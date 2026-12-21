@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874930;
-	b=Ugm/cr5HhcIMOVhIPlwKNfiZcuILFgWjDR2OyWwpCkWDNEZ+BW1Iv4HxKv8m/+1e56pG
-	 UDAAmaCIut8udKXDOQUETnN/Nqeh5619oJGTo+uxjsxrgjYTUtpePDvz+RR1uAn4l2LCY
-	 VGTTP8aqF5GQDxVXxLWD2Hf2eti3TVsiCoQVwQCPt/YLIBcP2XGzA5M7IeLYLq9IgJJGi
-	 sHHBlSf9m2F2yTNfML6B2bnauRG1ywVJsy7nyAzDUs6Iwz5dEzvh+jgqi61RPkXe5Lw26
-	 kXOt83VZKbr1Kleaofk6bcLa2kL/o2IdW0xjC37FfPRYJXswjKva8so7SeHemBOiQng==
+	t=1797874938;
+	b=GIIPjEdFf1Io9rtLTbWj45hZPcpWGNDehQ72axaF+yhHt5AMPuMqot/x+qxpiwMYg4Td
+	 FpAEpzXEQWFMM5yImJLxDr/4Bu6JrePBiEZ6rSLWAg4TFNyxGd9DeuG8Jl8g7GhoeVajq
+	 0OoLn85n7CE+kxU38Tjmp4Av18rGCLVaxFmgg2ceQ3UZtKCDKhuLwMT74DWTsnc6XNhW+
+	 IGVSPB9iU15K39bkuvFSM0VLsMi6ie7yiErTA8/s4zkKGIriWp7fVfQ00xKBjlfY8M7Q/
+	 Yy5V69xVd2Nhbi/l7Rau2r09jZLaz3xMxZV/GInPyak8PvADDBn/SR/btOm7jlpsMjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874938;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Ykrc+wQ1Afs8w6Y2M49bHdQ4sA06pXrkcbtcrEcCyzg=;
-	b=aecY/SZG7MDFCSj3XRP3cM5zXGc7Bp2gM+VBOYH50Mqi8HHTf3kXoHDjq0Ryo1HEZ1JB
-	 Ynx6eQ1x/8/hKnMkTaA11J87Bvxg8SutCtBqvwZI+2ie2KmCygQSTn9FoL/dUtp4aDt7C
-	 WSr052CHWDTkcFAg1p85CIz/vCPg7YSBXOBNj+jDniMZPSd6PUk0uOtukufJHn9SI+O6w
-	 P5LHnyu/HZ1NcjEa4IRzGhuCt+9LUxrlwlU9vI5mQwn38AUQ5ePQoFd/iZXK+YLMM1WKN
-	 FAWSQT61gOCXtgFPYSsRkTcSxqFkeQx+o7R3wMmzX88KT4i1yRTBUl3WOe6cKOn7hyg==
+	bh=7sf/8MHq8h0yZfxv1Nh4p0/c2W2m4SWSqjuA4Q1JleE=;
+	b=1cr+R1uVAzDhz/m8iXlM7bXj/20s7YZdavz5AQxF3X1+xCoR2kxo+PKqLBOVkk4w5+qM
+	 XCbQT1GvQxQlFollY8PnKRjf4kH2bHNHZ/gktMYS9ygRJk9g5RO4YKu205rdCvLAzDkJj
+	 zaDsASW74kMcfEJ772+n7UIebZ/0nnSctGcTT8OLMRzPpOy13to4of+yaWs5UpWHY/E5J
+	 YYJP85NRuhDfLmDGRHzs+oBhBmfbg0A54/R5l5RDXexIzCoWDpB/11XL2VwQaY4UD6O+U
+	 mAKHoll9h4niulqDaGr40jmbA+6UIiHHCxGZGMRFn+64m/am6MEltOGngLSVOKiOU1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nljFUen9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ol5lJDdE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE1F60730CA;
-	Mon, 21 Dec 2026 17:42:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD47E6085E0E;
+	Mon, 21 Dec 2026 17:42:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nljFUen9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 056D21F000DA;
-	Mon, 21 Dec 2026 17:42:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ol5lJDdE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 337081F000DE;
+	Mon, 21 Dec 2026 17:42:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874930;
-	bh=Ykrc+wQ1Afs8w6Y2M49bHdQ4sA06pXrkcbtcrEcCyzg=;
+	s=k20260515; t=1797874938;
+	bh=7sf/8MHq8h0yZfxv1Nh4p0/c2W2m4SWSqjuA4Q1JleE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nljFUen9ZTXmw/dviPM2AZvG3Ta4hMR1FJQol+v9hY/bRu7sLAKMdLbCskm4Qjbg6
-	 pONh/OOBmXEYBfcjac0/dbS71WxX1eZic7v3wu3EGBFNnI9rIX8Wt3l/2zSOBvHAF9
-	 zxXWZiHy83YVugy7dix0VekxbCsl8pmsq2p1GEYv5TEPW9Fq97Dolrv3cYvykozCcE
-	 SZUGu0jN/Z6ZKWBXrdo+esPsiEm5uxG3WbemdXr3OmNv2giR2a6ORAe1UbQb0U/AL3
-	 Ulk6hJAeMPyfVZmAK0W7XGd0C99YtJQTcxrx+T9rucyocMqmxYeS1b/eXWVTbLBOwn
-	 61AxPbXCkY88A==
+	b=ol5lJDdE5dSySVUijBcG6PqNNNURSNte87k43l2/eERoX66uLsX/NPXWklRmnTshj
+	 eY38fmZO4CO3iuyudN1OFiUFG70o30ufnhAzp506qS/8sRC8LYsck3vhKcsqysqkgA
+	 8pUM0epNMU4MVGJbS+Hbl4E2WQGaKFJ2n1KNs4OmxDz08MOIXvUlAa6z1rD/40FAzU
+	 H6cY6hzv7+aGjILvWk85Vsk/IrR6XYBJEnYQpbf+TNrWGAzGqooUZVDZveEVXS0MR1
+	 PVU2/AsUjlmQTcSLCvECC2nVb1XszNhT68u8uphX16f0AaKbe/Hqg5eIN/e99MQlnC
+	 Qcfr62jYrlciA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: luyuantao <luyuantao@kylinos.cn>,
-	Javier Martinez Canillas <javierm@redhat.com>,
-	Jocelyn Falempe <jfalempe@redhat.com>,
+Cc: Rouven Czerwinski <rouven.czerwinski@linaro.org>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
+	lxu@maxlinear.com,
+	hkallweit1@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/panic: Fix the loop that causes kmsg to not display correctly
-Date: Mon, 21 Dec 2026 12:04:19 -0500
-Message-ID: <20261221171316.1184659-944-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: phy: mxl-gpy: add 2.5G for MXL86211C
+Date: Mon, 21 Dec 2026 12:04:23 -0500
+Message-ID: <20261221171316.1184659-948-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,258 +75,318 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: luyuantao <luyuantao@kylinos.cn>
+From: Rouven Czerwinski <rouven.czerwinski@linaro.org>
 
-[ Upstream commit b537d87d2632c9a72afa08755b2de89a5b3ab70f ]
+[ Upstream commit 83cfac9d70cbc502c763f6ef259fb18f9d27081f ]
 
-When kmsg_buf completes drawing the screen and yoffset is less than 0,
-kmsg_dump_get_buffer continues to obtain the buffer. This potential loop
-may cause panic_flush not to be executed immediately or even not to be
-executed at all, resulting in a garbled screen display instead of normal
-logs
+The MXL86211C also supports 2.5G via 2500BASEX, switch the config init
+to indicate support for that mode. Datasheet checks indicate that the
+2.5G speed indication is the same between GPY211 & MXL86211C.
 
-So, the loop should be exited immediately after drawing kmsg_buf
+The same should be true for MXL86252 & MXL86282, those are not modified
+for a lack of testing hardware.
 
-Signed-off-by: luyuantao <luyuantao@kylinos.cn>
-Acked-by: Javier Martinez Canillas <javierm@redhat.com>
-Reviewed-by: Jocelyn Falempe <jfalempe@redhat.com>
-Link: https://patch.msgid.link/20260126100732.365-1-luyuantao01@163.com
-Signed-off-by: Jocelyn Falempe <jfalempe@redhat.com>
+With this change 2.5G negotiates correctly with a Mikrotik
+CRS310-8G+2S+IN.
+
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Signed-off-by: Rouven Czerwinski <rouven.czerwinski@linaro.org>
+Link: https://patch.msgid.link/20260924-mainline-rouven-mxl2g5-v2-1-fc8367a4c3ad@linaro.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I'm recommending YES for 7.3.6. The commit is upstream as b537d87d2632c
-(in v7.4-rc). It is a one-line, risk-free fix: once the kmsg panic
-screen is full, the kernel keeps walking the rest of the log buffer for
-nothing, and that walk delays the screen flush. A later fix to the same
-loop is already in this tree, and this one applies cleanly.
+Backport `83cfac9d70cb` to the checked-out **v7.3.6** tree. Its
+MxL86211C driver already recognizes a negotiated 2.5 Gb/s link, but its
+initializer omits the MAC-facing interface mode needed for phylink to
+validate that speed. The one-line fix applies cleanly, and the author
+verified 2.5 Gb/s negotiation with a MikroTik CRS310-8G+2S+IN. [Local
+driver entry](/home/sasha/linux-cve/drivers/net/phy/mxl-gpy.c:1405) ·
+[Hardware test report](https://lore.kernel.org/netdev/20260924-mainline-
+rouven-mxl2g5-v2-1-fc8367a4c3ad@linaro.org/)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-**Step 1.1. Record:** The subsystem is `drm/panic`. The verb is "Fix".
-The claimed intent is to stop the kmsg panic-screen loop once the screen
-is full, so the panic flush runs promptly.
+- **1.1 Record:** Subsystem `net: phy: mxl-gpy`, verb `add`. The stated
+  intent is to enable 2.5 Gb/s negotiation on an MxL86211C through
+  2500BASE-X.
+- **1.2 Record:** The committed trailers are `Reviewed-by: Andrew Lunn
+  <andrew@lunn.ch>`, `Signed-off-by: Rouven Czerwinski
+  <rouven.czerwinski@linaro.org>`, `Link:
+  https://patch.msgid.link/20260924-mainline-rouven-
+  mxl2g5-v2-1-fc8367a4c3ad@linaro.org`, and `Signed-off-by: Jakub
+  Kicinski <kuba@kernel.org>`. The original v2 email additionally
+  carries a `Fixes:` trailer. There is no independent `Tested-by` or
+  `Reported-by` in the commit.
+  [Commit](https://git.kernel.org/netdev/net-next/c/83cfac9d70cb) ·
+  [Posted v2](https://lore.kernel.org/netdev/20260924-mainline-rouven-
+  mxl2g5-v2-1-fc8367a4c3ad@linaro.org/)
+- **1.3 Record:** The author reports successful 2.5 Gb/s negotiation
+  after correcting the initializer. The message identifies the switch
+  and explains the compatible speed encoding. It gives neither an
+  affected kernel version nor the exact pre-fix link speed.
+- **1.4 Record:** Despite the verb `add`, this corrects incomplete
+  support for a PHY already bound to the driver. Both the silicon and
+  the existing driver status path support 2.5 Gb/s. [MaxLinear product s
+  pecification](https://www.maxlinear.com/product/interface/ethernet/eth
+  ernet-transceivers-phy/mxl86211c) · [Driver status
+  path](/home/sasha/linux-cve/drivers/net/phy/mxl-gpy.c:652)
 
-**Step 1.2. Record:**
-- Acked-by: Javier Martinez Canillas (Red Hat, DRM developer).
-- Reviewed-by: Jocelyn Falempe (author of drm_panic).
-- Link: patch.msgid.link/20260126100732.365-1-luyuantao01@163.com.
-- Signed-off-by: the author, then Jocelyn Falempe, who committed it.
-- There is no Fixes:, Reported-by:, Tested-by: or Cc: stable tag.
+### Phase 2 — Diff
 
-**Step 1.3. Record:** Once `yoffset < 0` (screen full), the outer loop
-keeps calling `kmsg_dump_get_buffer()`. The commit says this can stop
-`panic_flush` from running promptly, or at all, which leaves a garbled
-screen instead of the log. No stack trace and no version information are
-given.
+- **2.1 Record:** One file, `drivers/net/phy/mxl-gpy.c`, with one
+  insertion and one deletion. The sole hunk changes `.config_init` in
+  the MxL86211C entry of `gpy_drivers[]`. No function body changes.
+- **2.2 Record:** Before the patch, `gpy_config_init()` programs the
+  receive-error counter. Afterward, `gpy21x_config_init()` sets the
+  `2500BASEX` and `SGMII` bits in `phydev->possible_interfaces`, then
+  calls `gpy_config_init()` and returns its result. This is the normal
+  PHY initialization path. [Both callbacks](/home/sasha/linux-
+  cve/drivers/net/phy/mxl-gpy.c:338)
+- **2.3 Record:** The bug is an incomplete declaration of MAC-facing
+  interfaces. The driver already decodes 2.5 Gb/s and selects 2500BASE-X
+  for that speed. The patch makes that information available earlier,
+  when phylink validates supported and advertised link modes. [Speed
+  handling](/home/sasha/linux-cve/drivers/net/phy/mxl-gpy.c:585) ·
+  [phylink validation](/home/sasha/linux-
+  cve/drivers/net/phy/phylink.c:2015)
+- **2.4 Record:** Regression risk is low. The wrapper preserves the
+  original register write and error return. The material behavior change
+  is that phylink now validates the intersection of the declared PHY
+  interfaces and the host interfaces. A host declaring neither mode
+  would fail that validation. [Interface check](/home/sasha/linux-
+  cve/drivers/net/phy/phylink.c:2025)
 
-**Step 1.4. Record:** This is an explicit fix, not one disguised as a
-cleanup. The bug is an unbounded amount of useless work in the panic
-path.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** `git blame` traces the callback assignment to
+  `9d844da693d6`, which introduced the MxL86211C driver entry. Ancestry
+  checks place it after v6.18 and in v6.19-rc1, v6.19, and local `HEAD`.
+  Its first mainline release was v6.19.
+- **3.2 Record:** Although the committed message has no `Fixes:`
+  trailer, posted v2 names `9d844da693d6` explicitly. Its diff confirms
+  that the model was registered with `gpy_config_init` from the start.
+  Subsequent local file history includes SGMII in-band configuration and
+  PHY statistics. The original assignment persists. [Introducing commit]
+  (https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/co
+  mmit/?id=9d844da693d6d0813714d9b5b7a58ac05c4cf7f0)
+- **3.3 Record:** The relevant earlier change is `59f95f5da813`, which
+  introduced `gpy21x_config_init()` to populate the GPY21x interface
+  bitmap. The two posted revisions each contain one patch.
+- **3.4 Record:** Rouven Czerwinski authored the change and reported the
+  hardware result. A path-limited author search through the candidate
+  found only this commit under `drivers/net/phy/`. `MAINTAINERS` lists
+  Xu Liang for the MaxLinear driver and reviewer Andrew Lunn as an
+  Ethernet PHY Library maintainer. [Driver
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:16238) · [PHY
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:9760)
+- **3.5 Record:** Both the model entry and the helper are ancestors of
+  local `HEAD`. The candidate introduces no new symbol and requires no
+  companion patch.
 
-**Step 2.1. Record:** One file, `drivers/gpu/drm/drm_panic.c`, changes
-by +2/-1, all in `draw_panic_screen_kmsg()`. It is a surgical change.
+### Phase 4 — Mailing-list and hardware evidence
 
-**Step 2.2. Record:**
-- **Before:** the outer `while (kmsg_dump_get_buffer(...))` runs until
-  the whole log buffer has been read, back to `clear_seq`. Once `yoffset
-  < 0`, the inner loop (`while (start > kmsg_buf && yoffset >= 0)`)
-  draws nothing, so every later iteration is wasted.
-- **After:** the outer loop checks `yoffset >= 0` before fetching the
-  next chunk. Drawing output is identical; only the wasted fetches are
-  skipped.
+- **4.1 Record:** `b4 dig` matched v1 by patch ID. Its `-a` output
+  listed only v1, but retrieving the threads by message ID recovered
+  both v1 and v2. They have identical patch IDs. V2 corrected the part
+  and switch names and added the `Fixes:` trailer after automated
+  review. Andrew Lunn reviewed v1. The retrieved threads contain no code
+  objection or NAK. V2 was the latest revision found. [V1
+  discussion](https://lore.kernel.org/netdev/20260922-mainline-rouven-
+  mxl2g5-v1-1-a0ed53631a5f@linaro.org/) · [V2
+  submission](https://lore.kernel.org/netdev/20260924-mainline-rouven-
+  mxl2g5-v2-1-fc8367a4c3ad@linaro.org/)
+- **4.2 Record:** `b4 dig -w` confirmed that Xu Liang, Andrew Lunn,
+  Heiner Kallweit, Russell King, networking maintainers, `netdev`, and
+  `linux-kernel` were included. Andrew supplied the recorded review.
+  [Review reply](https://lore.kernel.org/netdev/b281721e-fcb3-4302-9bb8-
+  589333d9cda8@lunn.ch/)
+- **4.3 Record:** The author’s MikroTik test is the firsthand hardware
+  result I found. The MaxLinear datasheets independently confirm that
+  both chips encode 2.5 Gb/s as `0b100` in `PHY_MIISTAT.SPEED[2:0]`,
+  matching the local driver. The number of affected installations is
+  unknown. [MxL86211C datasheet](https://mm.digikey.com/Volume0/opasdata
+  /d220001/medias/docus/8880/MXL86211C-AQB-T.pdf) · [GPY211 datasheet](h
+  ttps://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8893/61781
+  0.pdf)
+- **4.4 Record:** This is a standalone change. The author explicitly
+  excluded MxL86252 and MxL86282 because testing hardware was
+  unavailable. [V2
+  submission](https://lore.kernel.org/netdev/20260924-mainline-rouven-
+  mxl2g5-v2-1-fc8367a4c3ad@linaro.org/)
+- **4.5 Record:** The automated netdev reviewer suggested identifying
+  the introducing commit so stable users could receive the fix. No human
+  reviewer explicitly nominated it in the retrieved discussion. A
+  broader archive search returned the submission and netdev replies.
+  Direct stable-list queries failed, so separate stable-list discussion
+  remains unverified. [Review discussion](https://lore.kernel.org/netdev
+  /179021686449.2160803.8908232708246171616@kernel.org/)
 
-**Step 2.3. Record:** This is a logic/termination bug that costs a lot
-of time. `kmsg_dump_get_buffer()` calls `find_first_fitting_seq()`
-(kernel/printk/printk.c:1539). That function walks every record from
-`cur_seq` to `next_seq` twice on each call, and each call moves back by
-only about one buffer's worth of records. Reading the whole buffer is
-therefore O(n²/k), where n is the number of log records and k the
-records per buffer. It runs on every kmsg panic screen once the log is
-longer than one screen, which is almost always the case after a panic.
-With a large `log_buf_len` this becomes a very long stall in panic
-context, before the flush and before the reboot timer starts.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.4. Record:** The fix is obviously correct. When `yoffset < 0`,
-the inner loop is already a no-op, so skipping the fetch cannot change
-what is drawn. I see no regression risk.
+- **5.1 Record:** The changed object is `gpy_drivers[]`. The two
+  relevant existing functions are `gpy_config_init()` and
+  `gpy21x_config_init()`.
+- **5.2 Record:** `phy_init_hw()` clears `possible_interfaces`
+  immediately before invoking `phydev->drv->config_init()`.
+  Consequently, the old callback leaves the bitmap empty.
+  `phy_attach_direct()` calls `phy_init_hw()` during attachment.
+  [Callback dispatch](/home/sasha/linux-
+  cve/drivers/net/phy/phy_device.c:1364) ·
+  [Attachment](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:1875)
+- **5.3 Record:** With the two bits set, `phylink_validate_phy()`
+  validates the modes common to the MAC and PHY. With an empty bitmap it
+  uses a fallback whose behavior depends on the starting interface,
+  Clause 45 status, and rate matching. The old code therefore does not
+  establish a universal 1 Gb/s ceiling on every board. [Validation and
+  fallback](/home/sasha/linux-cve/drivers/net/phy/phylink.c:2025)
+- **5.4 Record:** One verified administrative bring-up path is
+  `stmmac_open()` → `stmmac_init_phy()` → `phylink_fwnode_phy_connect()`
+  → `phy_attach_direct()` → `phy_init_hw()`. After attachment, phylink
+  calls `phylink_bringup_phy()` and validates the bitmap. This
+  establishes ordinary interface-open reachability. The author did not
+  identify the test system’s MAC driver. [MAC open](/home/sasha/linux-
+  cve/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c:4225) · [Attach
+  and validate](/home/sasha/linux-cve/drivers/net/phy/phylink.c:2337)
+- **5.5 Record:** The GPY211B/C, GPY212B/C, and GPY215B/C entries
+  already use the same wrapper. The candidate changes only the tested
+  MxL86211C entry. [Sibling entries](/home/sasha/linux-
+  cve/drivers/net/phy/mxl-gpy.c:1185)
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1. Record:** `git blame` puts the loop in 54034bebb22fd4
-("drm/panic: Add a kmsg panic screen"), merged for v6.11. That code is
-in this tree.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138e`. The Makefile agrees. The checked-out MxL86211C entry
+  still selects the generic initializer. [Local
+  assignment](/home/sasha/linux-cve/drivers/net/phy/mxl-gpy.c:1408)
+- **6.2 Record:** The entire local driver file has the same Git blob ID,
+  `0da2d4e9d8548…`, as the candidate’s parent. `git apply --check
+  --verbose` succeeded on the upstream diff. No backport adjustment is
+  needed.
+- **6.3 Record:** The path-limited history search found the earlier
+  GPY21x helper change. Inspection of the MxL86211C entry and the
+  bitmap-clearing call confirms the omission is still present in this
+  checkout.
 
-**Step 3.2. Record:** The commit has no Fixes: tag. The effective origin
-is 54034bebb22f, which is present here.
+### Phase 7 — Subsystem context
 
-**Step 3.3. Record:**
-- The commit is standalone.
-- Upstream order is b537d87d2632c ("Fix the loop…") followed by
-  1ba6405638439 ("Fix kmsg screen hang on a long log line", Cc: stable).
-- This tree already carries 1ba64… as 5a9230cfe7b5d. That fix enlarged
-  `kmsg_buf` to a static 2048 bytes and added `if (!kmsg_len) break;`.
-- So 7.3.6 has the later fix to this loop but not the earlier one.
+- **7.1 Record:** **PERIPHERAL** for this decision. The changed line
+  selects a callback for one hardware model within the Ethernet PHY
+  subsystem.
+- **7.2 Record:** The local PHY subsystem is active. Its latest 20
+  commits include November fixes for Marvell, Realtek, and Qualcomm
+  PHYs. The latest local change to `mxl-gpy.c` was the March statistics
+  commit `05c1fc56d37b`.
 
-**Step 3.4. Record:** The author has no other drm commits; this is a
-one-off contribution. It was reviewed and committed by Jocelyn Falempe,
-who wrote drm_panic.
+### Phase 8 — Impact and risk
 
-**Step 3.5. Record:** It has no dependencies. `git apply --check`
-against HEAD succeeds ("Hunk #1 succeeded at 573 (offset 3 lines)").
+- **8.1 Record:** Affected users have an MxL86211C bound to
+  `CONFIG_MAXLINEAR_GPHY` and a host and link partner capable of using
+  the 2.5 Gb/s path. [Driver build selection](/home/sasha/linux-
+  cve/drivers/net/phy/Makefile:75)
+- **8.2 Record:** The omission occurs during normal initialization of
+  this model. Its visible effect depends on the MAC interface
+  configuration and link partner. The traced userspace interface-up path
+  requires `CAP_NET_ADMIN` in the relevant network namespace. The
+  evidence establishes a hardware functionality issue. [Rtnetlink
+  capability check](/home/sasha/linux-cve/net/core/rtnetlink.c:7068)
+- **8.3 Record:** **MEDIUM severity.** The user-visible failure is loss
+  of the PHY’s rated 2.5 Gb/s operation on the reported setup. The exact
+  fallback speed was not measured in the published report.
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** The patch restores a documented operating speed by reusing a
+  tested callback. The main verification limit is coverage of other MAC
+  and board configurations.
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis
 
-**Step 4.1. Record:** `b4 dig -a` found two revisions on 2026-01-26:
-- In v1 the author fixed the loop differently. Jocelyn agreed: "You're
-  right, the loop should stop when the screen is filled". She asked for
-  the `while (yoffset >= 0 && kmsg_dump_get_buffer(...))` form.
-- v2 uses that form and is what was committed.
-- No NAKs. Jocelyn said she would push it to drm-misc-next, so it was
-  routed as a normal change rather than as a fix.
+- **9.1 Record:** Evidence for backporting includes the original faulty
+  assignment in `HEAD`, matching register documentation, a successful
+  hardware test, PHY maintainer review, existing use of the helper, and
+  a clean apply. The principal counterweight is that explicit interface
+  validation can reject a host with no common mode. No such regression
+  was reported in the retrieved threads. Wider hardware coverage and
+  separate stable-list discussion remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
-**Step 4.2. Record:** It was reviewed by the drm_panic author (Reviewed-
-by) and acked by Javier Martinez Canillas. It went to dri-devel.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Callback semantics and both
+  datasheets agree. The author tested negotiation on hardware. |
+  | Fixes a real user-visible bug | PASS | The existing driver omitted a
+  mode needed for 2.5 Gb/s operation on the reported setup. |
+  | Important issue | PASS | Loss of the device’s rated link speed is a
+  material hardware functionality failure. |
+  | Small and contained | PASS | One callback assignment in one model
+  entry, +1/−1. |
+  | No new feature or API | PASS | Reuses an existing driver path for a
+  documented capability of an already-supported PHY. |
+  | Applies to the local tree | PASS | Identical preimage and successful
+  `git apply --check`. |
 
-**Step 4.3. Record:** There is no separate bug report and no reporter.
+- **9.3 Record:** No exception is needed. This qualifies under the
+  ordinary rule for a real hardware bug affecting users.
+- **9.4 Record:** Recommend backporting the upstream change unchanged to
+  the checked-out v7.3.6 tree.
 
-**Step 4.4. Record:** It is a single patch, not part of a series.
+### Verification
 
-**Step 4.5. Record:** A `lei` search of mail addressed to stable for
-this subject found nothing.
-
-## Phase 5: Code semantics
-
-**Step 5.1. Record:** The only function modified is
-`draw_panic_screen_kmsg()`.
-
-**Step 5.2. Record:** It is called only from the panic-screen dispatch
-(`drm_panic.c:892`) when `panic_screen` is `kmsg`. That dispatch runs
-from the drm_panic kmsg dumper during `panic()`.
-
-**Step 5.3. Record:** The key callees are `kmsg_dump_get_buffer()` and
-`find_first_fitting_seq()`, both O(n) per call over the remaining
-records, plus `draw_line_with_wrap()`.
-
-**Step 5.4. Record:** The path is reached on any panic or oops-to-panic
-when the kmsg screen is selected. That screen is opt-in: the Kconfig
-default is "user", and it can be changed with `drm.panic_screen=kmsg` or
-through sysfs.
-
-**Step 5.5. Record:** The inner loop already has the same `yoffset >= 0`
-guard; the fix applies it to the outer loop as well.
-
-## Phase 6: This tree (v7.3.6)
-
-**Step 6.1. Record:** The buggy loop exists in this tree at
-`drivers/gpu/drm/drm_panic.c:576` and has been there since v6.11.
-
-**Step 6.2. Record:** The patch applies cleanly with a 3-line offset.
-
-**Step 6.3. Record:** b537d87d2632c is not an ancestor of HEAD. The
-related long-log-line fix (5a9230cfe7b5d) is present, does not conflict,
-and stays correct with this change.
-
-## Phase 7: Subsystem
-
-**Step 7.1. Record:** The code is the DRM panic handler, the graphical
-panic output. Its criticality is IMPORTANT for users who enable the kmsg
-screen.
-
-**Step 7.2. Record:** The subsystem is actively developed and has had a
-steady stream of fixes in 7.3.y.
-
-## Phase 8: Impact and risk
-
-**Step 8.1. Record:** Users affected are those with `DRM_PANIC` and the
-kmsg panic screen enabled.
-
-**Step 8.2. Record:** The trigger is every kmsg panic screen once the
-log is longer than one screen, which is essentially always. The cost
-grows quadratically with log buffer size. Users cannot trigger it
-without first causing a panic.
-
-**Step 8.3. Record:** The failure mode is a long stall in panic context
-with IRQs off. That delays or stops the flush (the screen stays garbled
-or blank) and delays later dumpers and the reboot. Severity is MEDIUM-
-HIGH for panic-path reliability.
-
-**Step 8.4. Record:** The benefit is moderate. The risk is close to
-zero: one condition, with drawing output unchanged.
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- It is a real defect, confirmed by reading printk's O(n) per-call cost.
-- It affects every kmsg panic screen.
-- It is a trivially correct one-liner, reviewed by the subsystem author.
-- It applies cleanly.
-- The sibling fix to the same loop (1ba64…) is already in this tree.
-
-**Against backporting:**
-- The kmsg screen is opt-in.
-- There is no reported user crash.
-- The maintainer routed it to drm-misc-next rather than to fixes.
-
-**Unresolved:** I did not measure the real-world stall time.
-
-**Stable rules checklist:**
-
-1. Obviously correct: PASS.
-2. Fixes a real bug: PASS.
-3. Important: PASS (panic output may never be flushed).
-4. Small: PASS (+2/-1).
-5. No new feature: PASS.
-6. Applies: PASS.
-
-**Exception categories:** none apply.
-
-## Verification
-- [Phase 1] Read the full upstream commit b537d87d2632c and its tags
-  (Acked-by Javier, Reviewed-by Jocelyn, no Fixes:).
-- [Phase 2] Read `kmsg_dump_get_buffer()` and `find_first_fitting_seq()`
-  in kernel/printk/printk.c. Each call walks all remaining records
-  twice, which confirms the quadratic waste after the screen fills.
-- [Phase 3] `git blame`: the loop comes from 54034bebb22fd4, which `git
-  describe --contains` places in the drm-next-2024-07-18 merge (v6.11).
-- [Phase 3] `git show 5a9230cfe7b5d`: the long-log-line fix is already
-  in 7.3.6, and upstream it comes after b537.
-- [Phase 3] `git merge-base --is-ancestor`: b537 is not in HEAD. `git
-  describe --contains` gives next-20261020, so it went into v7.4-rc.
-- [Phase 4] `b4 dig -a` found v1 and v2. The thread mbox shows Jocelyn
-  asking for the v2 form, her Reviewed-by, and her plan to apply it to
-  drm-misc-next. No NAKs.
-- [Phase 4] `lei` search of mail addressed to stable found no prior
-  discussion.
-- [Phase 5] Kconfig default for `DRM_PANIC_SCREEN` is "user", so the
-  kmsg screen is opt-in. The only caller is `drm_panic.c:892`.
-- [Phase 6] `git apply --check` succeeds on 7.3.6 (offset 3 lines).
-- UNVERIFIED: how long the stall actually is on real systems with large
-  `log_buf_len`.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked repository root, `HEAD`, `git describe`, and Makefile
+version. Located the candidate with a range- and path-limited subject
+search. Read its full message and trailers. |
+| 2 | Inspected `git show --numstat --patch`, the driver table, and both
+initializer bodies. Confirmed one changed assignment and preservation of
+the original register write and return value. |
+| 3 | Blamed the entry and wrapper, inspected both introducing commits,
+checked release and `HEAD` ancestry, and searched file history, callback
+history, author history, and `MAINTAINERS`. |
+| 4 | Ran `b4 dig`, `-a`, and `-w`, retrieved both threads with `b4 mbox
+-c`, read the replies, and compared patch IDs. Searched by part number,
+switch, author, and stable list. Direct web archive reads failed,
+including HTTP 403 on retry. An initial uninitialized b4 library query
+was corrected. The broader search succeeded, while stable-only queries
+remained unavailable. Compared both vendor register tables with the
+driver constants. |
+| 5 | Semcode was unavailable. Used scoped source searches and function
+reads to trace callback dispatch, attachment, MAC open, phylink
+validation, speed handling, and the six sibling entries. |
+| 6 | Compared driver blob IDs, checked for local file changes,
+inspected targeted history, checked candidate ancestry, and dry-ran the
+upstream patch. The file matched the upstream preimage and the dry run
+passed. |
+| 7 | Read driver and PHY library maintainer entries and the latest 20
+path-limited subsystem commits. |
+| 8 | Checked Kconfig, Makefile selection, the rtnetlink privilege
+check, and the reported hardware result. I did not independently build
+the kernel or repeat the physical link test. |
+| 9 | Read the local stable rules and ran `checkpatch.pl` on the commit.
+It reported zero errors and zero warnings. The verdict relies on the
+verified code, hardware documentation, and reported test. |
 
 **YES**
 
- drivers/gpu/drm/drm_panic.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/phy/mxl-gpy.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/drm_panic.c b/drivers/gpu/drm/drm_panic.c
-index 1dca0b05e9240..d8afb63c2eeab 100644
---- a/drivers/gpu/drm/drm_panic.c
-+++ b/drivers/gpu/drm/drm_panic.c
-@@ -573,7 +573,8 @@ static void draw_panic_screen_kmsg(struct drm_scanout_buffer *sb)
- 	drm_panic_fill(sb, &r_screen, bg_color);
- 
- 	kmsg_dump_rewind(&iter);
--	while (kmsg_dump_get_buffer(&iter, false, kmsg_buf, sizeof(kmsg_buf), &kmsg_len)) {
-+	while (yoffset >= 0 && kmsg_dump_get_buffer(&iter, false, kmsg_buf,
-+	       sizeof(kmsg_buf), &kmsg_len)) {
- 		char *start;
- 		char *end;
- 
+diff --git a/drivers/net/phy/mxl-gpy.c b/drivers/net/phy/mxl-gpy.c
+index 0da2d4e9d8548..089a1a9e5bc61 100644
+--- a/drivers/net/phy/mxl-gpy.c
++++ b/drivers/net/phy/mxl-gpy.c
+@@ -1405,7 +1405,7 @@ static struct phy_driver gpy_drivers[] = {
+ 		PHY_ID_MATCH_MODEL(PHY_ID_MXL86211C),
+ 		.name		= "Maxlinear Ethernet MxL86211C",
+ 		.get_features	= genphy_c45_pma_read_abilities,
+-		.config_init	= gpy_config_init,
++		.config_init	= gpy21x_config_init,
+ 		.probe		= gpy_probe,
+ 		.inband_caps	= gpy_inband_caps,
+ 		.config_inband	= gpy_config_inband,
 -- 
 2.53.0
 
