@@ -1,57 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868991;
-	b=lMqWbUor5WNz3+1BAm39yx4QvAh8pfE/hLB0LophRgIX/9P3LDSdVtddh9pvgPM9dJPA
-	 miVc5lirmS29eHlQsyHDeV12QSHnypgmVlf/xWom4VYS4ySUbgBcCRqYA0ydYGhvQZZGA
-	 2Wnoy8weqUK5Zw2yrLqWIub7X7NtK/U5oc6kHv7DlWu+4Sa4N4wNOlHXlsyfdz9fz1ckH
-	 IreEQitwIkhRgY2KAV7RhTS70N6s5HZWtqtCtdV6KUPKJT1Y1WUiFcvnSR+jr/P8AlxqM
-	 MF5jykigMpzFYn773oeVnft6+LWZP6DJl7gUimhqXbhgN6laARdijuSCfBIwjtbptKA==
+	t=1797868993;
+	b=UMUJ36wIzU8SqS+FfuJlmgYVmExSJW0uincl9AtVWpLEupO9jFvutgo75kKm8VlZaZ36
+	 Qy6Sds94bNRyPH2XFZSfBEQRwfXW4WqeOOx4lG93siUY0+sfl3ElF7H/0R8I1n9VLRaHE
+	 o7Ct7yHKmMdp+ij0G0qseK9sDgBD0KWsGYDhpgBZymsV5adDR789XVShAqA6ngONYHEHz
+	 Yhmwr+18i1XQdD2A/rDf8GvMLjg8wTOVz1NRN7eBrg7zOQRqsq/zBIaLalV1Ss+Y2Cas9
+	 LSty/afxFxHMeiHo46if2wmwsbbbDupmyU68DAs5YTGUstGzMeXBuzcYv0xaiMd8q4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868991;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=l0e/Iir+I4wEyqBTFbFnzFzE20xFyY+92NH4PtdJXKk=;
-	b=MzEeULpszONlPoNfgEf+0j+0crrWdGX1hpOzoyY3TQwrprGeIBGYy4PVi+grCbS7lDpw
-	 s/va4ON/NwneksyLUawhr/1HHOWV4P4Mj/UjlMSY4u1FhY7+4SBzm/VVTm0fmt4CtUyD1
-	 VdXJeeWgHTu8twPIEK7cfomp9oB2xpet9b2oUqcDuruky2nKC7qkStH5Ea7GuPnKUxTYM
-	 2Bh4kS75Ja3kpC6Ep+Su2CkQv87CdkIiAFn4pbiaDTFHGny5zm2fu4ukK7Gasw3Vl8QHl
-	 0vtgznLYq8/3FYzNCnbbNCC4QNYMF7Fp/C62TZbbg9JpeGyDiQfuJ39jRqvijTwnlPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868993;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=fuWK+6Tbm97Nqh/2NSWX3U4ZCnN8B4uceugbjG9qd+Y=;
+	b=IOjBHOf4NIGEDIO1kXW/e5bD47SIZpQpqG3pN9Y7pU4/z1tfmC+XPbCHDBJMVjNZLDtR
+	 +IaMlO4lMRi1MCglHGwUBxvriljJp7sFfeR1SFzoO3EcXBLNs0ej0hTKrsYeaviGae5Gs
+	 tO5dVv+aYuHW7GjHXFLHe/6nE8TUwUAkHM484QCkB9lWA+S5xoa1cPE5jN9RfaznB1gVm
+	 kDTWkY2g5H3iZzcH/m3VXbj39GLo2H0mlKex7q4EP96MkZnJ4zwO+7Y7/zd2VFKIAr7lw
+	 XyPMDeSm3uPbY8WCKZtejJQTMMf/lnEPp23Mhn/ZOcNDpt32EiSz3qKTw6tLa1NegBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eBheoVYj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PIcNF7FN;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=sBbcmS6n;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E3A5606A33D;
-	Mon, 21 Dec 2026 16:03:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D6A8606A68F
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:03:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D6A8606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eBheoVYj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0A5B1F000DA;
-	Mon, 21 Dec 2026 16:03:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868991;
-	bh=l0e/Iir+I4wEyqBTFbFnzFzE20xFyY+92NH4PtdJXKk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eBheoVYjHoNKxnnFiqZAeNcyBUQUNT+Xt7ZcunFwdG3yyWNhjxsvKhXLifSB5agpJ
-	 11y+5RsvMypUuJq4Kv/opsby2VD9xXYO9CW4pMQgzDxixCSiM/gaKnMOMDojm5wbwy
-	 hdeke4k79Eu6/CgVsE4iASbpd6ZogcqxEE7W+wlo=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>
-Subject: [PATCH 7.3 216/359] KVM: x86: Fully reset APIC timer when disarming/postponing deadline/expiration
-Date: Mon, 21 Dec 2026 16:51:56 +0100
-Message-ID: <20261221155111.083083061@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
-References: <20261221155105.993400613@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PIcNF7FN;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=sBbcmS6n
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797868991;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fuWK+6Tbm97Nqh/2NSWX3U4ZCnN8B4uceugbjG9qd+Y=;
+	b=PIcNF7FNNGOgZEeVIYKAhflN8dF92+eDgQMZQdkCkE9oPMUQKis+Ypt3QP8Utq4sXSW5Qe
+	Wzz19iWlHEq7lPA5Z9vT9WFtPEDenlsenCl+4lBd5z+QoIIxQgIecmxD75YGLW9nR835Cn
+	uBfqlXsPttX7ZmIK3eoDQNWqvpgDx8c=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-101-su64REiiN-y4RQSyFBl0Wg-1; Mon, 21 Dec 2026 16:03:07 +0000
+X-MC-Unique: su64REiiN-y4RQSyFBl0Wg-1
+X-Mimecast-MFC-AGG-ID: su64REiiN-y4RQSyFBl0Wg_1797868986
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bb818d8dcfso29224865e9.3
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 08:03:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797868986; x=1798473786; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fuWK+6Tbm97Nqh/2NSWX3U4ZCnN8B4uceugbjG9qd+Y=;
+        b=sBbcmS6n7vPnuv8+F1E/2fxMgWCyQwR19wqT8//U8tzgC3jKJYl75xYHRfBXcA7V1t
+         7UQCDiWUnezGbzwQ9xjv4UOkGAbUb+JL2j8Kus0DvblxSlq8hSawxOcd1xg2ho209vdl
+         YJdNYVjBw0Fxli3lFXt6oDCSsr2y8Muqe+Kmey6ZcZb5MN67F8aNZBKFZ8hddJXkTq/i
+         EZDEju0pPIDdSWGWr5Kv0vySAoYFuAQxEzHz8inL7HiZ1ScDzKloO95/iiS14J+1JJhy
+         pMxtz5Wdu+gUD2V4VAuzW2AcocOrKFGW6pnYgV+2Z3/2x096/SaRxRQfUzc2P8KrXUYN
+         AcGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797868986; x=1798473786;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fuWK+6Tbm97Nqh/2NSWX3U4ZCnN8B4uceugbjG9qd+Y=;
+        b=r/GJrPa4Q0MygYesgsyzDlRNQhfA5SR5g48sska7cbblXvE3kXmRznlvmE0MEHD9x7
+         MgI6HpShrWTCNZsx0+RxOZKuIp+r6VTh1Nwjmxo4LMSuTHzYRupQyvpVco7KsNNZlIJ7
+         CpUQWFuAec2dX6X3323jWov5SZ3m9WaY/bWRDPNZNfay4uDC7fj0yK32l7Sozly+W7tn
+         g56mBmGVCs/nzs0o7700ZyhsU3gfw/K7lamnZlShwsKsizc+PrQIxRjLirVNLdZGO32P
+         tDLSpMlLyqy3v7I+8Xy2n6xjDHnpv9QJxXPxZYzPWsD9L4n2wVFSZ6yB+gbd1kn++BaT
+         q1Mw==
+X-Forwarded-Encrypted: i=1; AL+hErFCkyIeuaRm9kKLyBfVbBXV1xq8XJhAiyB+HR19aFkqeZtjorAwwwJ50CKIEVUjcg7h8M/FfuY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH278g4Jczo/PFX4wiE5My35OiMK4x7Kg7wpglaVgzysrOO6x0X
+	Wyyof2gJfneBU0ZWUbU+dbi28jRd3Ya9wxBewaZj4svB/2yclFTomAYeG7Z9vVsN2Eu4RFS51K0
+	TlJG8U329JCJ/kAEqOs/JRVpuM8ya11bERSHhO4fOoRIn3MtqZRiZkmkG+g==
+X-Gm-Gg: AZFdTZePmbKv+2zIdpmWRoIlX/Ur+5QIJbaOXTMI44J30Piu8EjIAlDGsAJgl87QgW8
+	woLERgOAhzQ1/x1hrA1gY9dJR0LkcG08t4r7bOpY48FbvffiLp38bkfXRJ43nRJckblWwhJmpLf
+	L5wZg7JCjv0VoWIaPlwWB6j2sd9V/x69vSjR4zKPhwwFg5uADR+gcGu3PNBI/bC48Nd6HIBd0HX
+	ii+RHk0X90e2ViGHqmd0TVdEWpsoeXL9xCTFVceL7Pftb1LKB/PGYXA3au8UcCwzdEpNI6+D9yC
+	Ij6gM+oP6t5oUxvEOcOMcPbPlC21mdjdahQ+5qreGfXphbsmS7SI2K6iw6T2DLKhyiC84N9Qmic
+	9OFm5ndirDzBBetki0314XgOFdu9bDMaaOJPmlukqUtFefe8Jpd8Pow==
+X-Received: by 2002:a05:600c:4e52:b0:4bc:39f8:eae4 with SMTP id 5b1f17b1804b1-4bdb28ccf43mr125111255e9.30.1797868985934;
+        Mon, 21 Dec 2026 08:03:05 -0800 (PST)
+X-Received: by 2002:a05:600c:4e52:b0:4bc:39f8:eae4 with SMTP id 5b1f17b1804b1-4bdb28ccf43mr125110465e9.30.1797868985237;
+        Mon, 21 Dec 2026 08:03:05 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e033bsm17839468f8f.36.2026.12.21.08.03.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 08:03:04 -0800 (PST)
+Date: Mon, 21 Dec 2026 11:03:01 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: James Widner <jameswidner2@gmail.com>
+Cc: Jason Wang <jasowangio@gmail.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	Yishai Hadas <yishaih@nvidia.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Shameer Kolothum <skolothumtho@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>, virtualization@lists.linux.dev,
+	kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] vfio/virtio: Clear device state buffers before DMA
+Message-ID: <20261221105824-mutt-send-email-mst@kernel.org>
+References: <CANY+HFeWL9NCaXnUeic9xu3BcTfqp4OfKhWXOcBznkdEgVXRNg@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,107 +122,194 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CANY+HFeWL9NCaXnUeic9xu3BcTfqp4OfKhWXOcBznkdEgVXRNg@mail.gmail.com>
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+On Mon, Dec 21, 2026 at 10:51:39AM -0500, James Widner wrote:
+> The device reports the length of a DEV_PARTS_GET result. It can report
+> bytes that it did not write. The VFIO migration save file can then
+> return old page data or data from an earlier PRE_COPY result.
 
-------------------
+So what? Sashiko seems to say uninited data leaks to userspace?
+But I simply do not get it. If the device is lying to you about
+how much it wrote then what are you going to do about it?
 
-From: Sean Christopherson <seanjc@google.com>
-
-commit f5619e3f3af376b4eb1fc4b1f63875b9508620bb upstream.
-
-Fully reset the APIC timer metadata when disarming or postponing the
-deadline/expiration in response to a write to TMICT or the TSC Deadline MSR,
-as there is zero reason to risk bleeding state from the old instance into
-the new instance.  E.g. expired_tscdeadline could be set by a racing
-apic_timer_expired() and tscdeadline could be leftover when in one-shot or
-periodic mode.
-
-Purge all of the state after canceling the timer to harden against goofs,
-and to make it easier to understand that the metadata is _supposed_ to be
-computed every time the timer is armed.
-
-Deliberately keep cancel_apic_timer() so that it can be used when updating
-the divide count, as writes to the TDCR need to cancel the backing timer so
-that it can be safely reprogrammed, but should not clear pending timer IRQs.
-
-Cc: stable@vger.kernel.org
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261216154456.93771-8-seanjc@google.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- arch/x86/kvm/lapic.c |   24 +++++++++++-------------
- 1 file changed, 11 insertions(+), 13 deletions(-)
-
---- a/arch/x86/kvm/lapic.c
-+++ b/arch/x86/kvm/lapic.c
-@@ -1901,7 +1901,7 @@ static void limit_periodic_timer_frequen
- 
- static void cancel_hv_timer(struct kvm_lapic *apic);
- 
--static bool cancel_apic_timer(struct kvm_lapic *apic)
-+static void cancel_apic_timer(struct kvm_lapic *apic)
- {
- 	/*
- 	 * Cancel the hypervisor timer *before* canceling the hrimter, as KVM
-@@ -1914,30 +1914,28 @@ static bool cancel_apic_timer(struct kvm
- 		cancel_hv_timer(apic);
- 	preempt_enable();
- 	hrtimer_cancel(&apic->lapic_timer.timer);
--
--	if (!atomic_read(&apic->lapic_timer.pending))
--		return false;
--
--	atomic_set(&apic->lapic_timer.pending, 0);
--	return true;
- }
- 
- static void __kvm_lapic_reset_timer(struct kvm_lapic *apic, bool is_full_reload)
- {
- 	struct kvm_timer *ktimer = &apic->lapic_timer;
- 
-+	cancel_apic_timer(apic);
-+
- 	/*
--	 * Preserve expired_tscdeadline if the timer itself was NOT pending and
-+	 * Preserve expired_tscdeadline if the timer itself is NOT pending and
- 	 * KVM isn't reloading all APIC state.  If a pending timer IRQ has been
- 	 * moved from the timer to the PIR, IRR, or ISR, but hasn't been fully
- 	 * delivered to the guest, then the expiration time is still needed by
--	 * kvm_wait_lapic_expire().  If the timer itself was pending, then that
--	 * pending IRQ has been canceled (and apic_timer_fn() already clobbered
-+	 * kvm_wait_lapic_expire().  If the timer itself is pending, then that
-+	 * pending IRQ is being dropped (and apic_timer_fn() already clobbered
- 	 * expired_tscdeadline if there was an in-flight timer IRQ elsewhere).
- 	 */
--	if (cancel_apic_timer(apic) || is_full_reload)
-+	if (atomic_read(&ktimer->pending) || is_full_reload)
- 		ktimer->expired_tscdeadline = 0;
- 
-+	atomic_set(&ktimer->pending, 0);
-+
- 	ktimer->period = 0;
- 	ktimer->target_expiration = 0;
- }
-@@ -2613,7 +2611,7 @@ static int kvm_lapic_reg_write(struct kv
- 		if (apic_lvtt_tscdeadline(apic))
- 			break;
- 
--		cancel_apic_timer(apic);
-+		kvm_lapic_reset_timer(apic, false);
- 		kvm_lapic_set_reg(apic, APIC_TMICT, val);
- 		start_apic_timer(apic);
- 		break;
-@@ -2831,7 +2829,7 @@ void kvm_set_lapic_tscdeadline_msr(struc
- 	if (!kvm_apic_present(vcpu) || !apic_lvtt_tscdeadline(apic))
- 		return;
- 
--	cancel_apic_timer(apic);
-+	kvm_lapic_reset_timer(apic, false);
- 	apic->lapic_timer.tscdeadline = data;
- 	start_apic_timer(apic);
- }
+> Clear each new buffer before the command. Clear a reused buffer after
+> a complete read. After each clear, map and unmap the buffer for
+> DMA_TO_DEVICE. This step puts the zeros in memory before a
+> DMA_FROM_DEVICE map can discard dirty CPU cache lines. Yield between
+> pages. Free final buffers after the read because they cannot be reused.
+> 
+> The submitted scatterlist can be larger than the size in the metadata.
+> Accept a result if it fits the submitted scatterlist. This lets a VF
+> grow its state during PRE_COPY. Keep the pointer to the marked last
+> entry while the driver counts the scatterlist capacity.
 
 
+
+Can we get a summary with motivation in cover lettter and commit
+logs and not blind repetition of what the code does?
+
+
+> The Sashiko review identified the old page data.
+
+Battle of the bots.
+
+> I built an x86_64
+> kernel and tested the VFIO save file in a QEMU/KVM guest. Five cases
+> passed. A device result that exceeded the submitted buffer returned
+> EIO. When the device wrote 16 bytes and reported 6000 bytes, the
+> remaining 5984 bytes were zero. I did not test physical virtio hardware
+> or a noncoherent system.
+
+So what?
+
+> Link: https://lore.kernel.org/all/178835473723.3394541.8002424749068111766@kernel.org/
+> Fixes: 0bbc82e4ec79 ("vfio/virtio: Add support for the basic live
+> migration functionality")
+> Cc: stable@vger.kernel.org # 6.13+
+> Signed-off-by: James Widner <jameswidner2@gmail.com>
+> 
+> ---
+> Changes in v2:
+> - Clear new and reused buffers before the device writes a result.
+> - Sync zeros for DMA and yield between cleared pages.
+> - Free final buffers after the read.
+> - Accept results that fit the submitted scatterlist.
+> - Keep the marked last entry for the end-mark restore.
+> ---
+>  drivers/vfio/pci/virtio/migrate.c | 57 ++++++++++++++++++++++++++++---
+>  1 file changed, 53 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/vfio/pci/virtio/migrate.c
+> b/drivers/vfio/pci/virtio/migrate.c
+> index 5e47f3495..cbe44df73 100644
+> --- a/drivers/vfio/pci/virtio/migrate.c
+> +++ b/drivers/vfio/pci/virtio/migrate.c
+> @@ -4,6 +4,8 @@
+>   */
+> 
+>  #include <linux/device.h>
+> +#include <linux/dma-mapping.h>
+> +#include <linux/highmem.h>
+>  #include <linux/module.h>
+>  #include <linux/mutex.h>
+>  #include <linux/pci.h>
+> @@ -140,8 +142,33 @@ virtiovf_alloc_data_buffer(struct
+> virtiovf_migration_file *migf, size_t length)
+>         return ERR_PTR(ret);
+>  }
+> 
+> +/* Keep unwritten result bytes zero even after DMA_FROM_DEVICE
+> invalidates caches. */
+> +static int virtiovf_clear_data_buffer(struct virtiovf_data_buffer *buf)
+> +{
+> +       struct pci_dev *pf = pci_physfn(buf->migf->virtvdev->core_device.pdev);
+> +       struct sg_page_iter sg_iter;
+> +       int ret;
+> +
+> +       for_each_sgtable_page(&buf->table.sgt, &sg_iter, 0) {
+> +               clear_highpage(sg_page_iter_page(&sg_iter));
+> +               cond_resched();
+> +       }
+> +
+> +       /* A later DMA_FROM_DEVICE map may discard dirty CPU cache lines. */
+> +       ret = dma_map_sgtable(&pf->dev, &buf->table.sgt, DMA_TO_DEVICE, 0);
+> +       if (ret)
+> +               return ret;
+> +       dma_unmap_sgtable(&pf->dev, &buf->table.sgt, DMA_TO_DEVICE, 0);
+> +       return 0;
+> +}
+> +
+>  static void virtiovf_put_data_buffer(struct virtiovf_data_buffer *buf)
+>  {
+> +       if (virtiovf_clear_data_buffer(buf)) {
+> +               virtiovf_free_data_buffer(buf);
+> +               return;
+> +       }
+> +
+>         guard(mutex)(&buf->migf->list_lock);
+>         list_add_tail(&buf->buf_elm, &buf->migf->avail_list);
+>  }
+> @@ -185,6 +212,14 @@ virtiovf_get_data_buffer(struct
+> virtiovf_migration_file *migf, size_t length)
+>         }
+>         mutex_unlock(&migf->list_lock);
+>         buf = virtiovf_alloc_data_buffer(migf, length);
+> +       if (!IS_ERR(buf)) {
+> +               int ret = virtiovf_clear_data_buffer(buf);
+> +
+> +               if (ret) {
+> +                       virtiovf_free_data_buffer(buf);
+> +                       buf = ERR_PTR(ret);
+> +               }
+> +       }
+> 
+>  found:
+>         while ((temp_buf = list_first_entry_or_null(&free_list,
+> @@ -363,9 +398,12 @@ static ssize_t virtiovf_buf_read(struct
+> virtiovf_data_buffer *vhca_buf,
+>         }
+> 
+>         if (*pos >= vhca_buf->start_pos + vhca_buf->length) {
+> -               guard(mutex)(&vhca_buf->migf->list_lock);
+> -               list_del_init(&vhca_buf->buf_elm);
+> -               list_add_tail(&vhca_buf->buf_elm, &vhca_buf->migf->avail_list);
+> +               scoped_guard(mutex, &vhca_buf->migf->list_lock)
+> +                       list_del_init(&vhca_buf->buf_elm);
+> +               if (vhca_buf->migf->state == VIRTIOVF_MIGF_STATE_COMPLETE)
+> +                       virtiovf_free_data_buffer(vhca_buf);
+> +               else
+> +                       virtiovf_put_data_buffer(vhca_buf);
+>         }
+> 
+>         return done;
+> @@ -545,7 +583,9 @@ virtiovf_read_device_context_chunk(struct
+> virtiovf_migration_file *migf,
+>         struct virtiovf_data_buffer *header_buf;
+>         struct virtiovf_data_buffer *buf;
+>         bool unmark_end = false;
+> +       struct scatterlist *last_sg;
+>         struct scatterlist *sg;
+> +       u64 capacity = 0;
+>         unsigned int i;
+>         u32 res_size;
+>         int nent;
+> @@ -568,22 +608,31 @@ virtiovf_read_device_context_chunk(struct
+> virtiovf_migration_file *migf,
+>          */
+>         for_each_sg(buf->table.sgt.sgl, sg, nent - 1, i)
+>                 ;
+> +       last_sg = sg;
+> 
+>         if (!sg_is_last(sg)) {
+>                 unmark_end = true;
+>                 sg_mark_end(sg);
+>         }
+> 
+> +       for_each_sg(buf->table.sgt.sgl, sg, nent, i)
+> +               capacity += sg->length;
+> +
+>         ret = virtio_pci_admin_dev_parts_get(migf->virtvdev->core_device.pdev,
+>                                              VIRTIO_RESOURCE_OBJ_DEV_PARTS,
+>                                              migf->obj_id,
+> 
+> VIRTIO_ADMIN_CMD_DEV_PARTS_GET_TYPE_ALL,
+>                                              buf->table.sgt.sgl, &res_size);
+> +
+>         /* Restore the original SG mark end */
+>         if (unmark_end)
+> -               sg_unmark_end(sg);
+> +               sg_unmark_end(last_sg);
+>         if (ret)
+>                 goto out;
+> +       if (res_size > capacity) {
+> +               ret = -EIO;
+> +               goto out;
+> +       }
+> 
+>         buf->length = res_size;
+>         header_buf = virtiovf_get_data_buffer(migf,
+> --
+> 2.43.0
