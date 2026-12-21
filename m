@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875217;
-	b=4X8JaNe4ebq/EhHzHL/4ljLheM71AXv+GQ7HCe2YRBkX8qiPM6h4nxsvJWKJJs/R5YtW
-	 BfnmkD1BtilGkNqF8FHh/jCE24G4LOcTbt0fS/8/T1uEJXvAUzqu3okr4VCHvgA8UOmKA
-	 /EmZXKGp2KBaQFUMm8pzTWP0I58pkvWYznl4vaNJ9ERBER4vWEL25M2lj1xL/2WAKPjaJ
-	 MEUMZ5tRkhzYTRxKqdEGUQCVSEuScrGM/jDs8GnIv8/NWXPxeA1F/QawrfrVxOEkXkuPg
-	 dc4lA4BsVQdgMZGKij4wj3rtkNq4RbNTCiLg0PwOv1QNpVFZCDamsdBk6ITDKlo8T2A==
+	t=1797875222;
+	b=gmko9641vspKMdR1Ydkx5U57OA2fcFQlceh7GUl2XQlKu1udngZCZD2BAVdllPcoVKgy
+	 Pk3VfV8iz9zWhj1tGXIoAAQNjoaQRy64NMmBuTlU+NmYaKof4KY2ZuIx+PF7VcicwoqND
+	 5rwYTIa/ogfI+aZqYyoUuRzwWI3wsAce9ev5G3X/TLiNR9fNi9FoNP+ahw6VWWOgSkVPh
+	 RsI2KaavMaPlxk8B/prjRhZgQS6aSv1r+5Ec8TJlypxxME4ft6x/RyQzz3D+Ai2QG875b
+	 Mzn4I/W+CLLqDLYuCAJvkAQC7UVgQQXLcknXZSdDlvrmA5Za2fOP6d87a2StKCmtSKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875222;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=EOGyHr6HoRCLVYYhT6Ygk2MnotjN776igBWy3RvM2b0=;
-	b=jH+8aeBLqw4QoDNApxQQV4xF3y+3jvPDapSHXiWpRIeCGG3hrEvcHVvUErMM9gSElv+w
-	 vqMeSF/eahulyOakxgH8BFn8wDehkABz3yiVTKfgj8i4pBLDci1Iy4aVvg0lGw0q2CRDU
-	 ZPCJD63KptiAYyNQr+5o0Tha+g0KFknuxYzIC78U5/qf8cuQVqkzq6q66jalVaDpEk7vl
-	 oKRZiguhVcozdiNksuPQ0mutMgnG8AqR6PtM96gxyxMF+n2PmVNCJ0M4PvrzDPqPL1dPf
-	 1sMxvAuROclQETPIarZmAwGJ4+r0HiXR2Eh4pk3lP4HYJejIrjGbdBdx02hliPKcvQA==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=QUeMth/TVnN1GmN2xfNg4ryxjiTmTbtytrqouXpEXss=;
+	b=GlRhmYHzHeRlChaj/KeWw4w6pnVCi2yigcKLHXZsHuAX6zZ83fX1Gg+/cbWKsBm0E+c1
+	 2gZfZK1Q7nUETZCllWrwvD1WymzgkGz3qhFrZn+wMit4XyJpal+hvhmWmN4v41agifmEd
+	 bPW8I5CJf7hJc597q11SHe4j1HE+ZBKheE0RB+3pned2dpOCu2k3I6h6JZq14215GDILe
+	 J+sjguA9uEhDp/ZdMkEWwiw7ECevRWfclBYV45v6COos9+67Xl4Zicx9sh7cjH5OG20Lk
+	 KVXo0iqq5Vzrao2Mpprr/b0d/+t8dJjgZosMuK7gOEvdC8xHUntrjqIQynEJpHYmV5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iJy/yguY";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjunPE9b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF4286074BEE;
-	Mon, 21 Dec 2026 17:46:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C03608C0D0;
+	Mon, 21 Dec 2026 17:47:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iJy/yguY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 804431F000E7;
-	Mon, 21 Dec 2026 17:46:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjunPE9b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7500A1F008B5;
+	Mon, 21 Dec 2026 17:47:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875217;
-	bh=EOGyHr6HoRCLVYYhT6Ygk2MnotjN776igBWy3RvM2b0=;
+	s=k20260515; t=1797875222;
+	bh=QUeMth/TVnN1GmN2xfNg4ryxjiTmTbtytrqouXpEXss=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iJy/yguY+7z1BtX/fBheuFOxKZRON6MF/cPp5zCGmewSofTXq3Z0a576Nzri+g1h4
-	 pdnHVlptpMy/JCDK31LHRE8gGqaRgSOAxBSGHcha0zMB6DJVpCnlEB8DD9JQACNxji
-	 V2yZYFjbgaLonUHBcSyZ7Za7D0Kyh/uu7JMrb2+LMPjKDVeAt42NAksXAA4aMUHOF1
-	 X/FVV+rVGuUS40npTCNW1gaZ6j8X8C1IjNHhBD0avlVofDQA5LKdOuN4nGrSocBhZ2
-	 BF6iWGXLUgJhMcxvm6SOl2A4QPJ29JwVIr9kRFiBonqf1CfEyRvfR5Gk7cJYt0e06E
-	 rG88kNEdgV8Rg==
+	b=TjunPE9bxRZUsFLkhqad6jCfYIGkUS82mz0tEMkAM2QZSYQDUZBlWtPIeJByKIdHA
+	 zXg7/zUgUE0RaH622tt5inNrwoBbzjxET1/tQf15tPNKPCP8I/OFgDD84olgLsgoTC
+	 xPnhnchsWBa/bHX57qdBLQ41b07WT2IAhZk8+rHWm2Z0UFtQ9Z70nKh8w/1nOoLuvR
+	 lVbAg7rk9MXLgVLkpyyXwJ+zTURBZ+vX8tMqg6pNUZb/YTlnsYHYMs8MrRhQ5bZqwy
+	 aq/u55XZQ9iYl9nT37hqoeN+uF+CXjX9eHu3VuTBIwNSg8rctdur0tlhDDWk5JeKke
+	 1Y3DwG9jgO1JA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Filipe Manana <fdmanana@suse.com>,
-	Qu Wenruo <wqu@suse.com>,
-	David Sterba <dsterba@suse.com>,
+Cc: David Engraf <david.engraf@sysgo.com>,
+	Tony Lindgren <tony.lindgren@linux.intel.com>,
+	Petr Mladek <pmladek@suse.com>,
+	John Ogness <john.ogness@linutronix.de>,
 	Sasha Levin <sashal@kernel.org>,
-	clm@fb.com,
-	josef@toxicpanda.com,
-	linux-btrfs@vger.kernel.org,
+	senozhatsky@chromium.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] btrfs: qgroup: fix leak of qgroups in rb tree after failure to enable quotas
-Date: Mon, 21 Dec 2026 12:06:58 -0500
-Message-ID: <20261221171316.1184659-1103-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] printk: Remove console options before decoding the name
+Date: Mon, 21 Dec 2026 12:07:01 -0500
+Message-ID: <20261221171316.1184659-1106-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,282 +68,341 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Filipe Manana <fdmanana@suse.com>
+From: David Engraf <david.engraf@sysgo.com>
 
-[ Upstream commit 1cf81f2196914c9a0ad192b68e1eb2ba7747a6d4 ]
+[ Upstream commit b80fc54890d44cd35360ca122b72224fe78061bf ]
 
-When enabling quotas we add struct btrfs_qroup items to the rbtree
-fs_info->qgroup_tree, however if there's an error during the quota enable
-operation after adding those items, we exit without removing the items
-from the rbtree and freeing them.
+This fixes a regression when a console option includes ':'. Commit
+7640f1a44eba ("printk: Add match_devname_and_update_preferred_console()")
+introduced console=DEVNAME:0.0 hardware style addressing by looking for a
+colon. If the colon is part of an option the name is handled as devname
+instead of ttyname.
 
-Fix this by calling btrfs_free_qgroup_config() on error, which also
-deletes all sysfs entries (it calls btrfs_sysfs_del_qgroups()).
+Fix by handling the options first which will add a NULL terminator to the
+string. Note that parsing the options first means that also idx parsing
+needs changing. Handle the idx parsing by refactoring the code (thanks to
+Petr Mladek).
 
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Reviewed-by: David Sterba <dsterba@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Engraf <david.engraf@sysgo.com>
+Reviewed-by: Tony Lindgren <tony.lindgren@linux.intel.com>
+Reviewed-by: Petr Mladek <pmladek@suse.com>
+Reviewed-by: John Ogness <john.ogness@linutronix.de>
+Link: https://patch.msgid.link/20260924070153.250783-2-david.engraf@sysgo.com
+[pmladek@suse.com: Updated the commit message as suggested by Tony Lindgren]
+Signed-off-by: Petr Mladek <pmladek@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport review: btrfs qgroup leak after a failed quota enable
-(1cf81f2196914), local tree v7.3.6
+# Should "printk: Remove console options before decoding the name" go to
+7.3.6?
 
-My verdict is YES. On its own the bug is minor: when quota enable fails,
-the btrfs_qgroup objects it allocated stay in memory until unmount. The
-patch is 7 lines, applies cleanly, and is safe on every path I traced.
-The stronger reason to take it: a later syzbot use-after-free fix in the
-same error block (58e844c3ba387) is missing from v7.3.6 and won't apply
-cleanly without this commit.
+**Tree:** v7.3.6 (`git describe HEAD`; Makefile says 7.3.6).
+**Upstream commit:** b80fc54890d4. It is in mainline for 7.4; `git
+describe --contains` gives next-20261009.
+
+**Recommendation: backport to 7.3.6.** It fixes a regression that has
+been in the tree since v6.11. With the old code, a `console=` argument
+whose options contain a ':' is ignored without any message, so that
+console never becomes preferred. The patch applies cleanly here. For
+every input without a ':' in the options, the new parsing gives exactly
+the same result as the old one.
+
+The main point against it: no in-tree console driver is known to put a
+':' in its options. The reporter hit the bug with their own out-of-tree
+hypervisor console.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject.** Record: subsystem `btrfs: qgroup:`; verb "fix";
-  claimed intent is to free the qgroups left in `fs_info->qgroup_tree`
-  when quota enable fails.
-- **1.2 Tags.** Record: Reviewed-by Qu Wenruo (btrfs qgroup developer);
-  Reviewed-by and Signed-off-by David Sterba (btrfs maintainer); author
-  Filipe Manana (btrfs maintainer). No Reported-by, Link, Fixes or Cc:
-  stable.
-- **1.3 Body.** Record: on an error after `add_qgroup_rb()` has run,
-  `btrfs_quota_enable()` exits without removing or freeing the rbtree
-  entries. The fix calls `btrfs_free_qgroup_config()`, which also
-  removes the sysfs entries. No symptom, stack trace or affected
-  versions are given.
-- **1.4 Hidden fix?** Record: no, it is an explicit leak fix on an error
-  path.
+- **1.1 Record:** Subsystem is `printk`. The verb is "Remove … before
+  decoding", which is a parse-order fix. Intent: options containing ':'
+  must not cause the name to be parsed as a DEVNAME.
+- **1.2 Record:** Tags are listed below. There is no Fixes: tag, no
+  Reported-by:, no Tested-by: and no Cc: stable.
+  - Signed-off-by: David Engraf (author).
+  - Reviewed-by: Tony Lindgren (author of the commit that caused the
+    bug), Petr Mladek (printk maintainer), John Ogness.
+  - Link:
+    patch.msgid.link/20260924070153.250783-2-david.engraf@sysgo.com.
+  - Petr Mladek added a note that he edited the commit message, and his
+    SoB.
+- **1.3 Record:**
+  - The bug: 7640f1a44eba ("printk: Add
+    match_devname_and_update_preferred_console()") decides a `console=`
+    argument is DEVNAME:0.0 style by looking for any ':' in the whole
+    string. A ':' inside the options makes the name be treated as a
+    devname instead of a tty name.
+  - Symptom: the requested console is not selected.
+  - The body says the idx refactoring is required by the fix, not a
+    separate cleanup.
+- **1.4 Record:** The commit message plainly calls it a regression fix,
+  so nothing is hidden.
 
 ## Phase 2: Diff analysis
 
-- **2.1 Scope.** Record: one file, `fs/btrfs/qgroup.c`, +7/-2, one hunk
-  at the `out:` label of `btrfs_quota_enable()`. Single-file surgical
-  fix.
-- **2.2 Before and after.** Record:
-  - Before: when `ret != 0`, only `btrfs_sysfs_del_qgroups()` ran. That
-    removes each qgroup's kobject and the `qgroups` kobject, but every
-    `struct btrfs_qgroup` stays in `fs_info->qgroup_tree`.
-  - After: `btrfs_free_qgroup_config()` erases and kfree()s each node
-    under `qgroup_lock`, removes each sysfs kobject, then calls
-    `btrfs_sysfs_del_qgroups()`. Its behaviour is a superset of the old
-    call.
-- **2.3 Bug type.** Record: memory/resource leak on an error path.
-  - The memory is not lost for good: `close_ctree()` (disk-io.c:4567)
-    calls `btrfs_free_qgroup_config()` unconditionally, so it is freed
-    at unmount.
-  - The objects stay reachable, so kmemleak would not report them.
-- **2.4 Fix quality.** Record: obviously correct, very low regression
-  risk.
-  - Whenever `ret != 0` at `out:`, quotas are not enabled:
-    `BTRFS_FS_QUOTA_ENABLED` and `fs_info->quota_root` are set only
-    after a successful commit, and from then on `ret` is forced to 0.
-  - Concurrent enable and disable are excluded by `subvol_sem` held for
-    write (lockdep-asserted).
-  - `btrfs_quota_disable()` already calls `btrfs_free_qgroup_config()`
-    under `qgroup_ioctl_lock`, so the locking context is the same as an
-    existing caller.
+- **2.1 Record:** One file, `kernel/printk/printk.c`, +19/−17, all
+  inside `console_setup()`. It is a surgical, single-function change.
+- **2.2 Record:**
+  - **Hunk 1.** Before: the ':' check runs on the full string, options
+    included, and `buf` is copied before the options are cut off. After:
+    the string is cut at the first ',' first, so the ':' check only sees
+    the name part.
+  - **Hunk 2.** Before: one loop breaks on a digit (tty case) or a ','
+    (devname case), then `*s = 0` runs. After:
+    - tty case: the name is truncated at the first digit and idx is
+      parsed, as before.
+    - devname case: idx = −1, as before.
+    - The ',' break became unreachable now that `buf` never contains
+      options. Petr Mladek reworked the code because Sashiko had flagged
+      exactly that.
+- **2.3 Record:** A logic/parse-order bug. A ':' in the options made
+  `devname` get set. The name was then copied into `c->devname` with
+  `name` = NULL and idx = −1. A devname entry only becomes active when
+  `match_devname_and_update_preferred_console()` finds a matching
+  serial-core `"%s:%d.%d"` string (`serial_base_bus.c`). A plain name
+  like "ttyS0" never matches, so the `console=` entry is silently dead.
+- **2.4 Record:** Quality is high. I checked equivalence with a
+  userspace copy of the old and new code over 18 inputs:
+  - Identical results for every input without a ':' in the options:
+    ttyS0, `ttyS0,115200n8`, `0,115200`, tty0, hvc0, ttyAMA0,
+    uart8250/uart early forms, `00:04:0.0[,opts]`,
+    `serial8250:0.1,9600`, and bare ttyS/tty.
+  - Only `ttyS0,foo:bar`, `hvc0,a:b` and `ttyX,1:2` change, from a wrong
+    devname to the correct tty name and idx.
+  - The code only runs at `__init` time, during command-line parsing.
+    Regression risk is minimal.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** Record: in this tree the `out:` label dates from 2012
-  (5b7ff5b3c44687), `btrfs_sysfs_del_qgroups()` from 2020
-  (49e5fb46211de0), and the current `add_qgroup_rb(prealloc)` form from
-  2023 (8d54518b5e52e5). The leaky error handling has existed for many
-  releases.
-- **3.2 Fixes: tag.** Record: none present, so nothing to follow.
-- **3.3 Related changes.** Record: this is patch 3/6 of Filipe's "btrfs:
-  some qgroup fixes and cleanups" v2.
-  - Two related qgroup fixes are already in 7.3.y: fbf5826ca9ccd
-    (swapped blocks check, 1/6 of this series) and eda6dba2125b1 (`ret >
-    0` on qgroup delete).
-  - aad3c3c84f065 ("merge error labels", 4/6) is built on top of this
-    patch.
-  - 58e844c3ba387 ("fix use-after-free on quota enable allocation
-    failure") is built on top of that.
-  - 7d69a15748fe ("always remove quota_root from dirty_cowonly_roots")
-    follows later.
-- **3.4 Author.** Record: Filipe Manana is a btrfs maintainer.
-- **3.5 Dependencies.** Record: none; this commit applies standalone.
+- **3.1 Record:** Blame shows the faulty ':' check came from
+  7640f1a44eba (Tony Lindgren, 2024-07-03). The surrounding code dates
+  from 2006–2014, plus e0550222e03b (strscpy, 2024).
+- **3.2 Record:** There is no Fixes: tag, but the body names
+  7640f1a44eba. That commit is in this tree (`merge-base --is-ancestor`
+  succeeds) and was merged for v6.11. No intermediate fix exists.
+- **3.3 Record:** Recent printk.c changes in 7.3.6 (Postpone kthread
+  startup, the console-registration cleanups) don't touch
+  `console_setup()`. The fix is standalone, not part of a series.
+- **3.4 Record:** The author (David Engraf) contributes occasionally
+  across subsystems and is not the printk maintainer. The patch was
+  reviewed and applied by Petr Mladek, who is.
+- **3.5 Record:** No prerequisites. Every identifier used already exists
+  in `console_setup()` in 7.3.6.
 
 ## Phase 4: Mailing list
 
-- **4.1 Original submission.** Record: `b4 dig` matched [PATCH v2 3/6]
-  at https://patch.msgid.link/2435981dcde450de7ffedc604e39168c19c2c4ab.1
-  791046651.git.fdmanana@suse.com. v1 was posted 2026-10-02 and v2 on
-  2026-10-03. The v2 cover letter says only a comment in 1/6 changed, so
-  this patch is the same in both versions.
-- **4.2 Reviewers.** Record: Qu Wenruo gave a plain Reviewed-by on v2
-  3/6; David Sterba added his own Reviewed-by when applying. No
-  objections and no stable nomination.
-- **4.3 Bug report.** Record: none exists; the leak was found by code
-  inspection.
-- **4.4 Series.** Record: the six patches are independent fixes and
-  cleanups; this one stands alone.
-- **4.5 Stable list.** Record: UNVERIFIED. A `lei` search for both
-  subjects returned nothing (empty output, possibly a tooling or network
-  failure). Neither SHA is in `~/stable-queue/queue-7.3`.
+- **4.1 Record:** `b4 dig -a` finds three versions:
+  - v1, 2026-09-16: Tony asked for a better code comment.
+  - v2, 2026-09-17: Tony gave R-b. Petr relayed Sashiko's note about the
+    now-dead ',' check and proposed the idx refactor.
+  - v3, 2026-09-24: the version applied. Tony asked for one message
+    tweak, which Petr made while committing.
+  - No NAKs and no explicit stable nomination.
+- **4.2 Record:** Reviewers were the printk maintainer (Petr Mladek),
+  John Ogness, and Tony Lindgren (author of the commit that caused the
+  bug).
+- **4.3 Record:**
+  - Tony asked which console the author hit this with. Answer: "a self-
+    developed console driver to access our hypervisor".
+  - Tony then asked whether any in-tree console drivers are affected.
+    The author said he knows of none, but there is no restriction on ':'
+    in console options, so it is a bug fix.
+  - So the only reported user is out of tree.
+- **4.4 Record:** Single patch, not a series.
+- **4.5 Record:** A `lei` search of the stable list returned only fuzzy
+  matches, i.e. release mails. The 7.3.7-rc2 review shortlog does not
+  mention this patch. No stable discussion found.
 
 ## Phase 5: Code semantics
 
-- **5.1 Functions.** Record: `btrfs_quota_enable()` (modified);
-  `btrfs_free_qgroup_config()` (newly called).
-- **5.2 Callers.** Record: `btrfs_quota_enable()` is reached from the
-  quota-ctl ioctl via `btrfs_ioctl_quota_ctl` (needs CAP_SYS_ADMIN).
-  `btrfs_free_qgroup_config()` is already used by `close_ctree()`, the
-  `open_ctree()` failure path and `btrfs_quota_disable()`.
-- **5.3 Callees.** Record: the new call takes the `qgroup_lock`
-  spinlock, does `rb_erase`/`__del_qgroup_rb`, removes sysfs entries and
-  calls `kfree`. All of these are safe under the `qgroup_ioctl_lock`
-  mutex, which is how the disable path already uses it.
-- **5.4 Reachability.** Record: the error paths that run after
-  `add_qgroup_rb()` are:
-  - item insert, search or sysfs failures, all of which abort the
-    transaction;
-  - the ENOMEM on the root prealloc, which does not abort in this tree;
-  - a commit failure.
-- **5.5 Similar code.** Record: `btrfs_read_qgroup_config()` has the
-  same "sysfs-only" cleanup on error, but there `open_ctree`
-  `fail_qgroup` frees the tree.
-- **5.6 Effect of the leftover entries (side check).** Record: harmless
-  in practice. If enable is retried, `add_qgroup_rb()` reuses them, and
-  `qgroup_release()` has zeroed their kobjects so sysfs re-adds them
-  correctly.
+- **5.1 Record:** One function modified: `console_setup()`.
+- **5.2 Record:** It is registered with `__setup("console=", …)` and
+  called once per `console=` argument during early boot.
+- **5.3 Record:** Callees are `strchr`, `scnprintf`/`strscpy`,
+  `simple_strtoul` and `__add_preferred_console()`. Devname entries are
+  matched later through
+  `serial_base_match_and_update_preferred_console()` →
+  `match_devname_and_update_preferred_console()`.
+- **5.4 Record:** It can be triggered only from the kernel command line
+  (admin/bootloader), not by unprivileged users.
+- **5.5 Record:** The documented `console=` forms (ttyS, ttyUSB,
+  DEVNAME:n.n, uart[8250] io/mmio, hvc, brl) don't use ':' in options. A
+  grep of tty/netconsole/console code found no driver parsing ':' out of
+  console options.
 
-## Phase 6: Local tree
+## Phase 6: This tree
 
-- **6.1 Code present?** Record: yes. `git describe` = v7.3.6, and
-  `btrfs_quota_enable()` has exactly the pre-patch `out:` block.
-- **6.2 Apply.** Record: `git apply --check` succeeds; one hunk, offset
-  -2.
-- **6.3 Related fixes here?** Record: neither this fix nor 58e844c3ba387
-  is present (no `list_del_init(&quota_root->dirty_list)` in the enable
-  path). The syzbot use-after-free it fixes exists in v7.3.6:
-  `btrfs_put_root(quota_root)` runs at `out_free_root` with no unlink
-  from `dirty_cowonly_roots`.
+- **6.1 Record:** The buggy code is in v7.3.6 at
+  `kernel/printk/printk.c:2649-2684`, identical to the upstream parent
+  of the fix. The bug has been present since v6.11.
+- **6.2 Record:** `git apply --check` of the upstream patch exits 0. It
+  applies cleanly.
+- **6.3 Record:** No other fix for this bug is in this tree, and there
+  are no upstream follow-ups referencing b80fc54890d4.
 
 ## Phase 7: Subsystem
 
-- **7.1 Subsystem.** Record: btrfs qgroups, IMPORTANT tier (a specific
-  filesystem).
-- **7.2 Activity.** Record: actively maintained; many qgroup fixes
-  landed in the v7.4 cycle.
+- **7.1 Record:** `kernel/printk` is core code, but this path only
+  matters at boot, for `console=` parsing.
+- **7.2 Record:** printk is actively developed (several for-7.4 merges),
+  and the parsing code itself is mature.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected.** Record: btrfs users who enable quotas.
-- **8.2 Trigger.** Record: a quota enable has to fail after qgroups were
-  added (ENOMEM, an I/O error, or an abort). Only a privileged user can
-  start it, and it is rare.
-- **8.3 Severity.** Record: LOW. Memory is held until unmount, and in
-  most of these paths the filesystem has already gone read-only after
-  the abort.
-- **8.4 Benefit vs risk.** Record:
-  - Benefit is low by itself, higher as the base for the syzbot use-
-    after-free fix 58e844c3ba387, which needs this commit plus
-    aad3c3c84f065 to apply cleanly.
-  - Risk is very low: 7 lines, and it calls an existing teardown helper
-    in the same lock context as an existing caller.
+- **8.1 Record:** Affected: anyone booting with `console=<name>,<options
+  containing ':'>`. No known in-tree driver uses such options; out-of-
+  tree console drivers do.
+- **8.2 Record:** It triggers deterministically on every boot with such
+  a command line. Only the boot command line can trigger it, so an
+  unprivileged user cannot.
+- **8.3 Record:** The requested console is silently not selected, so
+  kernel messages and `/dev/console` go elsewhere. This is a functional
+  regression in a documented interface, not a crash. Severity is MEDIUM-
+  LOW.
+- **8.4 Record:** Benefit is low-moderate: it restores pre-6.11
+  behaviour for a documented parameter. Risk is very low: 36 lines in
+  one `__init` parser, equivalent for every input without a ':' in the
+  options. The trade favours backporting.
 
 ## Phase 9: Synthesis
 
 **9.1 Evidence**
-- For:
-  - a real, if minor, leak on an error path;
-  - fixed by a maintainer and reviewed by two btrfs developers;
-  - trivially correct, applies cleanly, and the buggy code is present in
-    this tree;
-  - a context prerequisite for the follow-up syzbot use-after-free fix.
-- Against:
-  - the leak is bounded and freed at unmount;
-  - there is no reported user impact.
-- Unresolved: whether 58e844c3ba387 will be picked for 7.3.y (it has no
-  Fixes: or Cc: stable tag).
+- *For:*
+  - Real regression from 7640f1a44eba, present here since v6.11.
+  - Deterministic trigger and a clear mechanism.
+  - Reviewed by the printk maintainer, the original author and John
+    Ogness; went through three revisions.
+  - Clean apply; behaviour verified equivalent for every input without a
+    ':' in the options.
+- *Against:*
+  - The only reported user runs an out-of-tree driver.
+  - No in-tree driver is known to hit it.
+  - The maintainers didn't tag it Fixes:/stable, and Tony asked "fix or
+    feature".
+- *Unresolved:* whether any in-tree console takes options with ':'. None
+  found in the grep or the docs.
 
 **9.2 Stable rules**
+1. Obviously correct and tested: PASS. Three reviewers, and my harness
+   shows equivalence.
+2. Fixes a real bug: PASS. A user hit the regression, though with an
+   out-of-tree driver.
+3. Important issue: PASS, weakly. The documented `console=` option is
+   silently lost; this is not a crash.
+4. Small and contained: PASS. +19/−17 in one function.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS. Clean apply.
 
-| Criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | PASS (reviewed, in mainline since
-v7.4-rc1) |
-| 2. Fixes a real bug | PASS (objects stranded in the rbtree on error) |
-| 3. Important issue | FAIL on its own (low severity); value comes from
-the use-after-free fix built on it |
-| 4. Small and contained | PASS (+7/-2) |
-| 5. No new features | PASS |
-| 6. Applies to the local tree | PASS |
+**9.3 Exception category:** None.
 
-**9.3 Exception category.** None applies.
-
-**9.4 Decision.** Taking it costs almost nothing, fixes a real error-
-path leak, and keeps the error block in line with mainline. That lets
-the syzbot use-after-free fix 58e844c3ba387, which does affect v7.3.6,
-apply cleanly; it also needs aad3c3c84f065.
+**9.4 Decision:** It fixes a well-understood regression in a documented
+boot parameter with almost no risk. Nothing changes for normal command
+lines, and command lines with a ':' in the options work again as they
+did before 6.11.
 
 ## Verification
-- [Phase 1] Read the commit message and tags with `git show
-  1cf81f2196914`: no Reported-by, Fixes or Cc: stable; reviewed by Qu
-  Wenruo and David Sterba.
-- [Phase 2] Read `btrfs_quota_enable()` in the local tree
-  (qgroup.c:997-1305), `add_qgroup_rb()`, `btrfs_free_qgroup_config()`
-  (qgroup.c:667) and the sysfs helpers (sysfs.c:2533-2633). Confirmed:
-  - the old `out:` cleanup only removed sysfs entries;
-  - `qgroup_release()` memsets the kobject.
-- [Phase 2] `close_ctree()` frees the qgroup config unconditionally
-  (disk-io.c:4567), so the leak is bounded at unmount.
-- [Phase 2] `btrfs_quota_disable()` calls `btrfs_free_qgroup_config()`
-  under `qgroup_ioctl_lock` (qgroup.c:1391-1411), the same context as
-  the new call.
-- [Phase 3] `git blame` on the `out:` block: labels from 2012,
-  `btrfs_sysfs_del_qgroups()` call from 2020.
-- [Phase 3] Commits after this one upstream: aad3c3c84f065 merges the
-  labels on top of this change; 58e844c3ba387 (syzbot use-after-free)
-  needs both in its context.
-- [Phase 3] `git describe --contains`: this commit and 58e844c3ba387 are
-  both in v7.4-rc1.
-- [Phase 3] `git log v7.3..HEAD -- fs/btrfs/qgroup.c`: only
-  fbf5826ca9ccd and eda6dba2125b1 are backported; neither this commit
-  nor 58e844c3ba387.
-- [Phase 4] `b4 dig -c`: found v2 3/6 and saved the thread. Qu Wenruo's
-  Reviewed-by is there with no objections; the cover letter says only
-  patch 1/6 changed in v2.
-- [Phase 4] Searched `~/stable-queue/queue-7.3`: none of the three SHAs
-  is queued.
-- [Phase 6] `git apply --check` on v7.3.6: applies with offset -2.
-- [Phase 6] v7.3.6 lacks the `dirty_list` unlink in the enable error
-  path, so the use-after-free fixed by 58e844c3ba387 is present here.
-- UNVERIFIED: `lei` lore searches for stable-list discussion returned no
-  output.
-- UNVERIFIED: whether 58e844c3ba387 will be selected for 7.3.y.
+- [Phase 1] Read the commit message and tags of b80fc54890d4 in
+  `~/linux`: no Fixes:, Reported-by: or Cc: stable; three Reviewed-by.
+- [Phase 2] Compiled a userspace copy of the old and new parsing and ran
+  18 inputs. Results are identical except where the options contain ':',
+  where the old code returns a wrong devname.
+- [Phase 2] Read `match_devname_and_update_preferred_console()` and
+  `serial_base_match_and_update_preferred_console()`. A devname entry
+  only activates on a `"%s:%d.%d"` match, so a misparsed "ttyS0" entry
+  never does.
+- [Phase 3] `git blame`: the ':' check comes from 7640f1a44eba
+  (2024-07-03). `merge-base --is-ancestor` confirms it is in this tree;
+  `describe --contains` places it in the v6.11 merge window.
+- [Phase 3] `git log -- kernel/printk/printk.c`: no related or
+  prerequisite changes. No upstream commits reference b80fc54890d4.
+- [Phase 4] `b4 dig -a`: v1 → v2 → v3, and v3 was applied.
+- [Phase 4] Read the thread from `b4 dig -m`: R-b from Tony, Petr and
+  John; the Sashiko-driven refactor; the out-of-tree hypervisor console;
+  no NAKs.
+- [Phase 4] `lei` on the stable list: no request or discussion. The
+  7.3.7-rc2 shortlog does not mention it.
+- [Phase 5] Grepped the `console=` documentation and console drivers: no
+  in-tree option format uses ':'.
+- [Phase 6] `git describe HEAD` = v7.3.6. `console_setup()` there
+  matches the upstream parent, and `git apply --check` exits 0.
+- UNVERIFIED: whether any in-tree or common distro setup passes ':' in
+  `console=` options. The full-lore `lei` query timed out.
 
 **YES**
 
- fs/btrfs/qgroup.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ kernel/printk/printk.c | 36 +++++++++++++++++++-----------------
+ 1 file changed, 19 insertions(+), 17 deletions(-)
 
-diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
-index 1fedd2a6a4610..67140e5a8bbdc 100644
---- a/fs/btrfs/qgroup.c
-+++ b/fs/btrfs/qgroup.c
-@@ -1291,8 +1291,13 @@ int btrfs_quota_enable(struct btrfs_fs_info *fs_info,
- 	if (ret)
- 		btrfs_put_root(quota_root);
- out:
--	if (ret)
--		btrfs_sysfs_del_qgroups(fs_info);
-+	if (ret) {
-+		/*
-+		 * Free all qgroups previously added with add_qgroup_rb() and
-+		 * sysfs entries.
-+		 */
-+		btrfs_free_qgroup_config(fs_info);
+diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
+index a14ab648ee9bc..6566de0a46c46 100644
+--- a/kernel/printk/printk.c
++++ b/kernel/printk/printk.c
+@@ -2646,24 +2646,25 @@ static int __init console_setup(char *str)
+ 	if (_braille_console_setup(&str, &brl_options))
+ 		return 1;
+ 
++	/*
++	 * Decode str into name, index and options. Start with options, since
++	 * it might also contain a ':' used for DEVNAME.
++	 */
++	options = strchr(str, ',');
++	if (options)
++		*(options++) = 0;
++
+ 	/* For a DEVNAME:0.0 style console the character device is unknown early */
+ 	if (strchr(str, ':'))
+ 		devname = buf;
+ 	else
+ 		ttyname = buf;
+ 
+-	/*
+-	 * Decode str into name, index, options.
+-	 */
+ 	if (ttyname && isdigit(str[0]))
+ 		scnprintf(buf, sizeof(buf), "ttyS%s", str);
+ 	else
+ 		strscpy(buf, str);
+ 
+-	options = strchr(str, ',');
+-	if (options)
+-		*(options++) = 0;
+-
+ #ifdef __sparc__
+ 	if (!strcmp(str, "ttya"))
+ 		strscpy(buf, "ttyS0");
+@@ -2671,17 +2672,18 @@ static int __init console_setup(char *str)
+ 		strscpy(buf, "ttyS1");
+ #endif
+ 
+-	for (s = buf; *s; s++)
+-		if ((ttyname && isdigit(*s)) || *s == ',')
+-			break;
+-
+-	/* @idx will get defined when devname matches. */
+-	if (devname)
+-		idx = -1;
+-	else
++	if (ttyname) {
++		/* Detect @idx in ttyname and remove it. */
++		for (s = ttyname; *s; s++) {
++			if (isdigit(*s))
++				break;
++		}
+ 		idx = simple_strtoul(s, NULL, 10);
+-
+-	*s = 0;
++		*s = 0;
++	} else {
++		/* @idx will get defined when devname matches. */
++		idx = -1;
 +	}
- 	mutex_unlock(&fs_info->qgroup_ioctl_lock);
- 	if (ret && trans)
- 		btrfs_end_transaction(trans);
+ 
+ 	__add_preferred_console(ttyname, idx, devname, options, brl_options, true);
+ 	return 1;
 -- 
 2.53.0
 
