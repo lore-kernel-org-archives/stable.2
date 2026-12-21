@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874586;
-	b=c+d2UfJDiblmS9qTsuF/CXkFMA6UdJRsiDq4omdTAPLuSGXRCLBrd/SBELHq6a28mGbF
-	 sJGxH4rBdcagvbCq7M69cHi6D0nN7nLfDzZ19a3J0ivcWvlMWrGluq/CyJSLNdYpr2Tll
-	 mmunKyG4ivmbGNwyt73YrbB0028lKyti6pLKWJy3TFIGtEHNuztQ8VDbps6YFeG2y3tjY
-	 oYTZdqPWT9DIEJyRVo1fwuLaLHB/wY0rnthdXEZ1bOJQ4wz/jEfU05Kq7XN4prBdhdc9r
-	 B4FTVy/dYGLPkjXQE76Gqs8orXKd9/1GDJmoA0tBwk6zFaGTxniA7IpjD1gQjSwSABQ==
+	t=1797874594;
+	b=Rfrtaa2QFHKH9uoeGrFGPvoZC0EOanquo/nTJyBP2GfQ/0qJBZgVLmPu7nmoQhWGUL02
+	 VAezs1+tRy1P8rDdljhFtvCEwDSlCzGTwJlggW8wXFgbmju9wfDiWn/P4VJA1GYCOo8Xg
+	 Kl63S9delqS6rPWNR8yM6KQi+/vdGRXxLG6uYyYX2h3ruA1TfCTqPQWfBVWI5AvuDkU0n
+	 /pIJjyZasKYtN+5mXSC/8//u5e06nKQywufdUQMNVWu8zRhOkWv4k/gIuFx+d+FQE8olU
+	 hycboYMfNf2l/tN4lCT2D4dHIL8UHcj5v+F3Mf5jypIuYPOb6H0DZiCA1WhHkuS+zrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874594;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=VFaZqIDV5u/nF0OK0OgPRj3iTDW6Mb7g0w5URLakHMc=;
-	b=t20TiHV+rn3DxyvtWx/cgZBlCTkgxYgMw2uzsMeypaSNNSS3oXuYTi5GHsW28HfUviLG
-	 sTEKlm0YOTUCWPAN6feSvw8p+OqQ6kPkxozHoCjmhlgfF6PbwJIVo3lXrcGp0L6KldhLV
-	 hCaWzQPgtMzl7e+JPKGVQXJ7ZlVmgUY4K86cK06WMBXrh6uf1Nl4SbXxuH6e2m3y6ucbr
-	 C50wPz5pE+JguhZr1XhKXZDXDNf6WiKEeloiqlwrSDYpljPVDDDVz96nUKFYT7vfKEh2F
-	 9eo4rtWzvBJJH71yV7f3Ji+ctRKoX4YtLlFji27P5C1EsVB/JlWwRHdt8kQl8js/upw==
+	bh=tGk72AQFP6rj01zn131ttN6oXqPKewNqYTK0/QGKh2E=;
+	b=VX9dcPb8zPc4xUyfzZZOvAS61mDVLu/8Bi7jTpfjkzJ+8LYocJrCyw889qUmXF/BK15L
+	 u3ChNUD1hsr51W15676mKn94oiPpLpsP5MG3zpIUtJqr0gLLlqb/LEe2dSJmTfyI8V4ga
+	 PBKBwcks1DBrFph3eaEREhPt3ExxSHus0+8dpjH0BjCQ2U9HVQ1wB4JdkEIqEb03/nxgq
+	 TRzlLw8T65DBLJueoHO1Ws8rvspbuRrPgaPhMteTvgf/uHvlTZN/ZJXxa2wOZtzX2XJrT
+	 WVNlX1gx9Uwpi7WHqIim+pUnTusxWUdOC2xa8qUImd7VHLWtZ8Zyj0dyu//ffTp96ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgbcJcne;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ELxmb1Z/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B008B612EB0E;
-	Mon, 21 Dec 2026 17:36:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB5A060AFAEB;
+	Mon, 21 Dec 2026 17:36:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgbcJcne
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF0BF1F000DC;
-	Mon, 21 Dec 2026 17:36:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELxmb1Z/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 233E11F000D9;
+	Mon, 21 Dec 2026 17:36:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874586;
-	bh=VFaZqIDV5u/nF0OK0OgPRj3iTDW6Mb7g0w5URLakHMc=;
+	s=k20260515; t=1797874594;
+	bh=tGk72AQFP6rj01zn131ttN6oXqPKewNqYTK0/QGKh2E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dgbcJcnel9fuLT+ghXNAR/KlzRv7p7SPhWzmosDhdaCxsHPXG4/Lne3zDEiO00wpF
-	 dNsARrqnyoy5VMBF0EAR0xIZNyqDcjcujBbYfVUqPHJiPSfqyJnqa6Hd/wzsipRRG4
-	 Vvm/nToAoO5fFX+2Sg6TsdygWkXzSNbPRFsyqBLvy0A1QxIr3ij9WNDF6ymXGyhBrL
-	 wX9L8vbrNoDO+kItUiTqIRRN2cCEMrsW+8ukzrIsGkKmf4Koctbr9A5LH9/RLVIHFI
-	 l4emMQj2QkKKsw7d+CzzQJKOWmsdQK9FGRidzChi+iS6iPE25rm3tHTjHv1yX9x1X8
-	 i6hr9AIe7kAfA==
+	b=ELxmb1Z/OVX4sYh3wyBx9tQ3rGiwrcwOnzYM5/BRZ3ffw8XwCqaNdt6BHNnOxlwKv
+	 fjCYYxNhagbnlmJ7pyZwjUIe2rrv2sWXDSRBqOLra+1si6i4nvx7FdYFLi2vWt47CY
+	 o/0Y8Vs8kn8Ou7SzBCjjlo1sPERzkd/xCeyjeS8qdcAI01Gr53DJv9Yr4l22kd4pD0
+	 O2JD5rCN/Ki6O3IGTbQgj5PPrl/LJyi1Q7OgBgjBrTmzpX5/U8lacr+Z7Bqb+gBBUS
+	 XNc0N3tdFBM+3b2KNT7zcdF++wA+O9Ca8BHXicNRCyeglQoAoynxzyxM4eA7vv7O9Y
+	 Uy3EcnQxWv+Lg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shahar Tzarfati <shahar.tzarfati@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: fw: fix integer overflow in INI dump size calc
-Date: Mon, 21 Dec 2026 12:01:05 -0500
-Message-ID: <20261221171316.1184659-750-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: codecs: es8311: Move mclk acquisition to the i2c probe
+Date: Mon, 21 Dec 2026 12:01:09 -0500
+Message-ID: <20261221171316.1184659-754-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,292 +72,323 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shahar Tzarfati <shahar.tzarfati@intel.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 56fe437aef2dc9bd37ad2b0abd9404a65d69e102 ]
+[ Upstream commit 5cc3c8f7264ea83b2c597d3d71d1a4a4a515d65f ]
 
-The INI debug dump get_size handlers compute the region size as
-hdr_size + ranges * (size + sizeof(range)) using u32 arithmetic.
-Both the per-range size and the number of ranges originate from
-debug TLVs with no upper bound, so the multiplication and additions
-can overflow u32. A small value passes the
-size < sizeof(*header) check in iwl_dump_ini_mem_prep().
+component->dev is the underlying i2c device whose devres is only
+released on physical device removal, not on ASoC card unbind. Getting
+the mclk with devm_clk_get_optional(component->dev, ...) in the
+component probe therefore leaks a clk reference on every card
+bind/unbind cycle.
 
-Add the size computation in each handler using
-check_add_overflow()/check_mul_overflow() and return 0 when the
-result would overflow. For the block handler the variable per-pair
-sizes are summed with check_add_overflow() before computing size,
-since that accumulation can overflow on its own.
+Move the devm_clk_get_optional() to es8311_i2c_probe() so the clk
+reference is tied to the i2c device lifetime.
 
-Signed-off-by: Shahar Tzarfati <shahar.tzarfati@intel.com>
-Assisted-by: GitHub-Copilot:claude-opus-4-8
-Link: https://patch.msgid.link/20260921233730.0644f76cd8af.Id0d26b11fcdb33a5eff7824343caa6dc23385fd5@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-8-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Phase 1: Commit message forensics**
+**Backport `5cc3c8f7264e` to the checked-out v7.3.6 tree.** Each time an
+ES8311 sound card rebinds while its I²C codec stays attached, the
+current driver acquires another managed master-clock handle. Card
+teardown leaves those handles on the I²C device until its driver
+detaches. The patch acquires the handle once in I²C probe and still
+reads the clock rate on each card bind. It applies cleanly, compiles,
+and passed focused callback tests. ES8311 hardware testing remains
+unverified.
 
-- **1.1 Subject.** Subsystem `wifi: iwlwifi: fw:`, verb "fix". It claims
-  to fix u32 overflow in the INI debug-dump `get_size` handlers.
-- **1.2 Tags.**
-  - Signed-off-by: Shahar Tzarfati (Intel, the author) and Miri
-    Korenblit (the iwlwifi maintainer who applied it).
-  - Assisted-by: GitHub-Copilot.
-  - Link: patch.msgid.link/20260921233730.0644f76cd8af…
-  - There is no Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc:
-    stable tag.
-- **1.3 Body.** The region size is computed as `hdr + ranges * (size +
-  sizeof(range))` in u32 arithmetic. Both `size` and `ranges` come from
-  debug TLVs, and `size` has no upper bound. An overflow can produce a
-  small value that still passes the `size < sizeof(*header)` check in
-  `iwl_dump_ini_mem_prep()`. The fix computes the size with
-  `check_add_overflow()`/`check_mul_overflow()` and returns 0 on
-  overflow.
-- **1.4 Hidden fix?** No. It is an explicit memory-safety fix, and the
-  consequence (an undersized buffer followed by a large write) is only
-  implied in the message. I verified that consequence in Phase 2.
+### Phase 1 — Commit message
 
-**Phase 2: Diff analysis**
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `ASoC: codecs: es8311`, action `Move`. The stated intent
+is to acquire the master clock at I²C probe. |
+| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`,
+`Signed-off-by: Mark Brown <broonie@kernel.org>`, and one `Link` to the
+submission. These are the complete trailers. [Patch submission](https://
+patch.msgid.link/20260923061305.4041197-8-chancel.liu@oss.nxp.com) |
+| 1.3 Body | The author identifies a lifetime mismatch. The component
+probe runs at card bind, but `component->dev` owns resources for the
+longer I²C driver binding. The reported consequence is cumulative clock-
+reference retention. The message gives no affected version, crash trace,
+or hardware report. |
+| 1.4 Hidden fix | The subject describes a move. The body and diff
+establish a resource-leak fix because the move changes how often the
+driver acquires the clock. |
 
-- **2.1 Scope.** One file, `fw/dbg.c`, +31/−6. Three functions change:
-  `iwl_dump_ini_mem_get_size()`, `iwl_dump_ini_mem_block_get_size()` and
-  `iwl_dump_ini_mon_dbgi_get_size()`. This is a surgical, single-file
-  change.
-- **2.2 Before and after.** Each handler used to return a possibly
-  wrapped u32. Now each one returns 0 if any add or multiply overflows.
-  If nothing overflows, the result is exactly the same as before,
-  because the operations happen in the same order.
-- **2.3 Mechanism.** This is an integer overflow that leads to a heap
-  buffer overflow. I confirmed the path in this tree:
-  1. `iwl_dump_ini_mem_prep()` calls
-     `vzalloc(sizeof(*entry)+sizeof(*tlv)+size)` with the wrapped size.
-  2. `iwl_dump_ini_mem()` then calls `ops->fill_range()`.
-  3. For the device-memory regions, `iwl_dump_ini_dev_mem_iter()` calls
-     `iwl_trans_read_mem_bytes_no_grab(..., range->data,
-     le32_to_cpu(reg->dev_addr.size))`. That writes the full, unwrapped
-     size into the small buffer.
-  4. The `WARN(range_size > free_size)` check runs only after
-     `fill_range()` has written, so it does not prevent the overflow.
+### Phase 2 — Diff
 
-  Example: `dev_addr.size = 0xFFFFFFF4`. Then `size + 12` wraps, the
-computed region size becomes just the header size, and the check passes.
-- **2.4 Quality.** The fix is obviously correct. Returning 0 is the
-  existing "skip this region" path that `mem_prep` already handles.
-  Regression risk is minimal, because the results for non-overflowing
-  values are unchanged.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/codecs/es8311.c`, with **4
+insertions and 6 deletions** across `es8311_component_probe()` and
+`es8311_i2c_probe()`. |
+| 2.2 Both hunks | The first removes the lookup and its error branch
+from component probe. Rate reading, constraints, reset, and register
+writes still run there. The second adds the lookup after private-data
+allocation and before regmap setup and component registration.
+`dev_err_probe()` returns the lookup error, including `-EPROBE_DEFER`. |
+| 2.3 Mechanism | The managed clock helper adds a devres record on each
+successful lookup. With a supplied common clock, the lookup also
+allocates a consumer handle and takes a clock-core reference. Card
+unbind clears `component->card`, allowing another probe, while the I²C
+device retains the earlier record. [Managed clock
+helper](/home/sasha/linux-cve/drivers/clk/clk-devres.c:22) · [Clock
+consumer acquisition](/home/sasha/linux-cve/drivers/clk/clk.c:4261) |
+| 2.4 Quality and risk | Both sites use the same device and clock name.
+A missing optional clock still yields `NULL`, and `clk_get_rate(NULL)`
+returns zero. The material behavior change is that a clock error now
+fails or defers I²C probe earlier. Reverse devres release order keeps
+the clock available through component unregistration. |
 
-**Phase 3: Git history**
+### Phase 3 — Git history
 
-- **3.1 Blame.** The code comes from 8d534e96b5000a and c9fe75e9f34704
-  (Shahar S Matityahu, 2018–2019), 66125c42fd59b4 (2023), and
-  34bc27783a31a0 for the dbgi handler (2022). So the bug is old and is
-  present in this tree.
-- **3.2 Fixes: tag.** None to follow.
-- **3.3 Related commits.** Upstream this is 56fe437aef2dc (first in
-  next-20261014, v7.4 merge window). It is patch 6/15 of the "iwlwifi
-  updates 2026-09-21" series. That series has related hardening patches:
-  - ef292778d590e "validate TLV length before reading fields"
-  - 90f99edd71697 "validate txq_id in txq_disable"
-  - 5450e8b28cb4b "validate dram_alloc_id from debug TLV"
-  - 1f602dd4678ab "Don't allocate a DRAM buffer with an invalid ID"
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `baf9899122b0` introduced the lookup in the original
+ES8311 driver. Ancestry checks place it after v6.10, in v6.11-rc1 and
+v6.11, and in this checkout. |
+| 3.2 Introducing commit | There is no `Fixes` trailer to follow.
+Inspecting the blamed commit independently confirmed that the original
+component probe used `devm_clk_get_optional(component->dev, "mclk")`. |
+| 3.3 File history | Local commit `c15bc1681045` balances a clock enable
+after a register-update failure in `es8311_set_bias_level()`. It leaves
+the component-probe acquisition intact. The intervening upstream DAI-
+format change touches a different part of the file. |
+| 3.4 Author | Chancel Liu authored related ASoC codec fixes, including
+the analogous ES8316 and ES8323 changes. The local `MAINTAINERS` entry
+names Liam Girdwood and Mark Brown for ASoC. Brown signed this commit.
+[ASoC maintainer entry](/home/sasha/linux-cve/MAINTAINERS:25662) |
+| 3.5 Prerequisites | Both callbacks, the private `mclk` field, the
+clock helper, and `dev_err_probe()` exist locally. The candidate applies
+and builds independently of the other series patches. |
 
-  None of these is in this tree and none has a stable tag. This patch
-does not depend on any of them.
-- **3.4 Author.** Intel iwlwifi developer; applied by the iwlwifi
-  maintainer.
-- **3.5 Prerequisites.** None. `git apply --check` on v7.3.6 succeeds
-  cleanly. `check_add_overflow` and `check_mul_overflow` exist in
-  `include/linux/overflow.h` in this tree.
+### Phase 4 — Mailing lists
 
-**Phase 4: Mailing list**
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched patch 7/21 by patch ID.
+It found v1 on September 21 and v2 on September 23, 2026. I compared the
+archived ES8311 diffs and found them identical. The subject prefix
+changed following review. I found no ES8311-specific objection or later
+revision in the retrieved threads. [v1](https://lore.kernel.org/all/2026
+0921104640.1941554-8-chancel.liu@oss.nxp.com/) · [v2](https://lore.kerne
+l.org/all/20260923061305.4041197-8-chancel.liu@oss.nxp.com/) |
+| 4.2 Recipients | `b4 dig -w` and the mail headers confirm that
+Girdwood, Brown, Jaroslav Kysela, Takashi Iwai, and the `linux-sound`
+and `linux-kernel` lists received the patch. Brown acknowledged applying
+the series upstream. The ES8311 patch carries no individual `Reviewed-
+by` or `Tested-by`. [Maintainer reply](https://lore.kernel.org/all/17901
+6644123.322763.10859857651424691180.b4-ty@b4/) |
+| 4.3 Bug report | The commit links to the patch. The cover letter says
+the author reproduced the underlying pattern on **WM8962** and
+identified ES8311 by code analysis. I could verify neither an ES8311
+hardware reproduction nor an affected-user count. [Series cover letter](
+https://lore.kernel.org/all/20260923061305.4041197-1-
+chancel.liu@oss.nxp.com/) |
+| 4.4 Series | The series addresses resource lifetimes across 21 codec
+patches. The ES8316 and ES8323 patches make analogous changes in their
+own files. ES8311 uses no code from them. |
+| 4.5 Stable discussion | I found no stable nomination or objection in
+the retrieved threads. Direct stable-list searches returned HTTP 403,
+and a secondary archive returned no matches. A separate stable-list
+discussion remains unverified. |
 
-- **4.1 Original thread.** `b4 dig` found the submission as [PATCH
-  iwlwifi-next 06/15]. There was only one revision (v1). The thread mbox
-  has 16 messages: the cover letter plus the 15 patches, with no review
-  replies, NAKs or stable nominations.
-- **4.2 Reviewers.** The patch was posted to linux-wireless by the
-  maintainer. There is no separate review.
-- **4.3 Bug report.** There is no Reported-by. The bug was found by code
-  audit, AI-assisted.
-- **4.4 Series.** Covered in 3.3. This patch is standalone.
-- **4.5 Stable list.** A lei search found only the original posting and
-  no stable discussion.
+### Phase 5 — Code semantics
 
-**Phase 5: Semantic analysis**
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The two modified callbacks are `es8311_i2c_probe()`
+and `es8311_component_probe()`. |
+| 5.2 Callers | `i2c_device_probe()` dispatches the codec’s I²C
+`.probe`. During card binding, `snd_soc_bind_card()` calls
+`soc_probe_link_components()`, then `soc_probe_component()` and
+`snd_soc_component_probe()`, which dispatches the codec’s component
+`.probe`. [I²C dispatch](/home/sasha/linux-cve/drivers/i2c/i2c-core-
+base.c:593) · [ASoC card bind](/home/sasha/linux-cve/sound/soc/soc-
+core.c:2063) · [Callback dispatch](/home/sasha/linux-cve/sound/soc/soc-
+component.c:328) |
+| 5.3 Callees | I²C probe allocates private data, initializes regmap,
+sets client data, and registers the component with `&i2c_client->dev`.
+Component allocation saves that device in `component->dev`. Component
+probe reads the clock rate and initializes codec state. [ES8311 I²C
+probe](/home/sasha/linux-cve/sound/soc/codecs/es8311.c:936) · [Component
+allocation](/home/sasha/linux-cve/sound/soc/soc-component.c:32) |
+| 5.4 Reachability | A machine driver such as `simple-card` registers
+the card on its own device. Unregistering it reaches
+`snd_soc_unbind_card()` and removes the component from the card. The
+ES8311 has no component `.remove` that releases the clock. The codec I²C
+driver can remain bound throughout. Driver sysfs bind/unbind attributes
+provide an owner-write-only administrative path. [Machine-driver
+registration](/home/sasha/linux-cve/sound/soc/generic/simple-card.c:732)
+· [Component teardown](/home/sasha/linux-cve/sound/soc/soc-core.c:1425)
+· [Sysfs permissions](/home/sasha/linux-cve/drivers/base/bus.c:235) |
+| 5.5 Similar patterns | The local ES8316 and ES8323 component probes
+contain the same managed lookup. Their corresponding upstream fixes are
+`d009170e12ad` and `be9bc47e2569`. |
 
-- **5.1 Functions.** The three `get_size` ops changed.
-  `iwl_dump_ini_mem_get_size` is used by 6 region types and
-  `mem_block_get_size` by 2 (dbg.c ~1565–1640).
-- **5.2–5.4 Callers and reachability.** The call chain is
-  `iwl_dump_ini_mem_prep()`, reached from the INI dump on a firmware
-  error or a debug time point, or from the root-only debugfs dump. The
-  region TLVs come from the `.ucode` firmware file, parsed when
-  `enable_ini` is on, which is the default (`ENABLE_INI`). They can also
-  come from `iwl-debug-yoyo.bin`. `iwl_dbg_tlv_alloc_region()` validates
-  the id and type but does not bound `dev_addr.size`. An attacker would
-  have to control the firmware files, which needs root, so unprivileged
-  users cannot trigger this.
-- **5.5 Similar patterns.** The paging, txf and mon_dram `get_size`
-  handlers also do unchecked adds, but this patch leaves them alone.
+### Phase 6 — Local applicability
 
-**Phase 6: Local tree**
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` reports **v7.3.6**, at
+`1a0388846138`. The component probe still performs the lookup at line
+892. [Local acquisition](/home/sasha/linux-
+cve/sound/soc/codecs/es8311.c:892) |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted both
+hunks with a 17-line offset. The upstream parent differs here only by
+DAI-format declarations and fields. I applied the unmodified patch to a
+temporary copy of the local source and compiled `es8311.o` with ES8311,
+I²C regmap, and common clocks enabled. |
+| 6.3 Equivalent fixes | The path-limited history and current callback
+bodies show no equivalent lifetime fix. The earlier bias-level fix
+addresses an enable count on a different path. |
 
-- **6.1** The tree is v7.3.6. All three buggy expressions are present
-  exactly as in the patch's preimage.
-- **6.2** The patch applies cleanly.
-- **6.3** No other fix for this bug is present.
+### Phase 7 — Subsystem
 
-**Phase 7: Subsystem**
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **Peripheral, hardware-specific.** The change is
+confined to the Everest ES8311 ASoC codec driver.
+`CONFIG_SND_SOC_ES8311` depends on I²C. [Codec
+Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1281) |
+| 7.2 Activity | The latest 20 local codec-directory commits include
+clock, power-management, and unbind fixes. The ES8311 file itself has
+six commits in local history, with the original lookup still present. |
 
-- **7.1** iwlwifi, the Intel Wi-Fi driver. It is IMPORTANT and widely
-  deployed on laptops.
-- **7.2** The driver is very active. This dump code has been stable
-  since 2018–2022.
+### Phase 8 — Impact and risk
 
-**Phase 8: Impact and risk**
+| Step | Record: |
+|---|---|
+| 8.1 Population | Affected systems use the ES8311 driver and the
+managed clock implementation. With MCLK present, each repeated bind
+retains a clock handle and devres record. With the real clock helper
+active but the optional clock absent, it still retains a devres record.
+The no-clock-framework stub returns `NULL` directly. |
+| 8.2 Trigger | The card binds again while the same codec I²C driver
+binding persists. The retention follows directly from the callbacks and
+requires no race. Ordinary playback does not call either probe. I
+verified the administrative bind path and found no evidence of an
+unprivileged trigger or field frequency. |
+| 8.3 Severity | **Medium.** Kernel resource use grows with repeated
+card binds and is reclaimed on codec driver detach. The reviewed
+evidence establishes retention, with no documented ES8311 crash, OOM, or
+data loss. |
+| 8.4 Trade-off | **Moderate benefit for affected systems, low
+regression risk.** The fix bounds acquisition to one per codec binding.
+Rate discovery still occurs on every card bind. Earlier handling of
+lookup errors is the principal change in probe behavior. |
 
-- **8.1 Who is affected.** All iwlwifi users.
-- **8.2 Trigger.** It needs a malformed or corrupted firmware or debug
-  TLV with huge size fields, plus a dump being taken. That is rare in
-  practice and requires root to set up.
-- **8.3 Severity.** If triggered, it is a heap buffer overflow in a
-  vmalloc'd buffer: HIGH.
-- **8.4 Benefit vs risk.** The benefit is moderate: hardening against
-  out-of-bounds writes driven by the firmware file. The risk is very
-  low: 31 lines, results unchanged for valid input, and the existing
-  skip path is reused.
+### Phase 9 — Synthesis
 
-**Phase 9: Synthesis**
+**9.1 Record:** The case for backporting rests on the verified lifetime
+mismatch, a clean standalone application, a successful object build, and
+callback tests. The limitations are the narrow trigger, unknown field
+incidence, and lack of ES8311 hardware validation.
 
-- **For backporting:**
-  - It closes a real kernel heap overflow, verified through
-    `dev_mem_iter`.
-  - The code has existed since 2018 and is in this tree.
-  - The fix is small, self-contained, obviously correct and applies
-    cleanly.
-  - It changes nothing for valid input.
-- **Against backporting:**
-  - Only a malformed or malicious firmware file (root-controlled) can
-    trigger it.
-  - There are no user reports and no stable nomination.
-- **Unresolved:** I did not compile-test it here; it only uses helpers
-  that exist in this tree.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS (overflow leading to an out-of-bounds write).
-  3. Important: PASS (memory corruption), with the trigger limited by
-     privilege.
-  4. Small: PASS (+31/−6).
-  5. No new features: PASS.
-  6. Applies to this tree: PASS.
-- **Exception categories:** None apply.
-- **Decision:** This is a low-risk memory-safety hardening patch for a
-  widely used driver. Stable routinely takes this kind of fix for
-  firmware-TLV-driven out-of-bounds writes. The benefit outweighs the
-  near-zero regression risk.
+**9.2 Record:** I applied the requested criteria against the local
+stable rules. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**Verification**
-- [Phase 1] `git show 56fe437aef2dc`: tags are as listed above, with no
-  Fixes/Reported-by/stable.
-- [Phase 2] I read `iwl_dump_ini_mem_prep()`, `iwl_dump_ini_mem()` and
-  `iwl_dump_ini_dev_mem_iter()` in this tree. The `vzalloc` uses the
-  computed size, the `read_mem_bytes` uses the raw TLV size, and the
-  WARN check comes after the write.
-- [Phase 3] `git blame`: the lines come from
-  8d534e96b5000a/c9fe75e9f34704 (2018–19), 66125c42fd59b4 (2023) and
-  34bc27783a31a0 (2022).
-- [Phase 3] `git describe --contains`: next-20261014. The sibling series
-  patches are not in HEAD and have no stable tags.
-- [Phase 3] `git apply --check` on v7.3.6: clean.
-- [Phase 4] `b4 dig -c`, `-a` and `-m`: series 06/15, v1 only, 16
-  messages, no replies.
-- [Phase 4] lei lore search: only the original posting, nothing on
-  stable.
-- [Phase 5] `iwl-dbg-tlv.c`: `iwl_dbg_tlv_alloc_region()` does not bound
-  the size. The `enable_ini` default is ENABLE_INI, and region TLVs are
-  parsed from the firmware file and `iwl-debug-yoyo.bin`.
-- [Phase 6] `git describe HEAD` = v7.3.6, and the preimage code is
-  identical.
-- UNVERIFIED: no local compile test was done; the risk is low because
-  only existing overflow helpers are used.
+| Criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — ownership and teardown order
+verified. The object compiled and four mocked callback cases passed.
+Hardware validation remains open. |
+| Fixes a real bug | **PASS** — card teardown leaves the old managed
+acquisition on the still-bound codec device. |
+| Important issue | **PASS** — repeated binds accumulate kernel
+resources for the lifetime of the codec binding. |
+| Small and contained | **PASS** — 4 added lines and 6 removed lines in
+one driver. |
+| No new feature or API | **PASS** — the patch relocates an existing
+optional-clock lookup. |
+| Applies to this checkout | **PASS** — both hunks applied as written
+and the patched driver compiled. |
+
+**9.3 Record:** No exception category is needed. This is a resource-
+lifetime fix.
+
+**9.4 Record:** Backport the standalone commit as written to v7.3.6.
+
+### Verification
+
+- **Phase 1** — Located `5cc3c8f7264e` by a path-limited subject search
+  and checked the full commit message, authorship, and trailers against
+  the supplied candidate.
+- **Phase 2** — Compared `git show --numstat` and both diff hunks with
+  the local callbacks. Read the optional-clock, clock-rate,
+  `dev_err_probe()`, and reverse devres-release implementations to
+  verify ownership and error handling.
+- **Phase 3** — Blamed both probe regions, inspected `baf9899122b0`, and
+  checked release ancestry with `git merge-base --is-ancestor`. Reviewed
+  path-limited file, author, and function-name histories, the bias-level
+  fix, and `MAINTAINERS`.
+- **Phase 4** — Ran `b4 dig -c`, `-a`, and `-w`. Some individual lookups
+  returned 503, and direct web views failed. Downloaded both complete
+  revision-thread mboxes, compared their patch bodies, and read the
+  cover letters, recipients, and replies. Stable-list queries returned
+  403 on retry, and secondary searches yielded no matching discussion.
+- **Phase 5** — Semcode was unavailable. Used source searches and manual
+  tracing through I²C dispatch, ASoC registration, card bind/unbind,
+  clock acquisition/release, sysfs permissions, and the sibling codec
+  drivers.
+- **Phase 6** — Verified the tag and Makefile version, compared the
+  local file with the candidate parent, checked for equivalent fixes,
+  and ran the clean-apply check. Built the patched object in an isolated
+  configuration and used `nm` to confirm it references the real
+  `devm_clk_get_optional()` symbol. The checkout’s driver file was
+  untouched.
+- **Phase 7** — Checked the codec Kconfig and Makefile entries, the ASoC
+  maintainer entry, and the latest 20 local codec-directory commits.
+- **Phase 8** — Ran the two patched probe bodies in a host harness with
+  mocked kernel services. Present and absent clocks each produced one
+  lookup across three component-probe calls, with a fresh rate read each
+  time. Injected `-EPROBE_DEFER` and `-EIO` both returned before
+  component registration. These tests validate callback behavior.
+  Physical hardware behavior and field incidence remain unverified.
+- **Phase 9** — Read the local stable rules and weighed the verified
+  resource retention, application and test results, narrow trigger, and
+  hardware-testing gap.
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/fw/dbg.c | 37 +++++++++++++++++----
- 1 file changed, 31 insertions(+), 6 deletions(-)
+ sound/soc/codecs/es8311.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/fw/dbg.c b/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
-index 6621ef9358bce..a314fabbf06dc 100644
---- a/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
-+++ b/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
-@@ -1016,8 +1016,16 @@ static u32 iwl_dump_ini_mem_get_size(struct iwl_fw_runtime *fwrt,
- 	if (!size || !ranges)
- 		return 0;
+diff --git a/sound/soc/codecs/es8311.c b/sound/soc/codecs/es8311.c
+index 6fe3ae41afbd5..6c89cddacc13c 100644
+--- a/sound/soc/codecs/es8311.c
++++ b/sound/soc/codecs/es8311.c
+@@ -889,12 +889,6 @@ static int es8311_component_probe(struct snd_soc_component *component)
  
--	return sizeof(struct iwl_fw_ini_error_dump) + ranges *
--		(size + sizeof(struct iwl_fw_ini_error_dump_range));
-+	if (check_add_overflow(size,
-+			       (u32)sizeof(struct iwl_fw_ini_error_dump_range),
-+			       &size) ||
-+	    check_mul_overflow(ranges, size, &size) ||
-+	    check_add_overflow(size,
-+			       (u32)sizeof(struct iwl_fw_ini_error_dump),
-+			       &size))
-+		return 0;
+ 	es8311 = snd_soc_component_get_drvdata(component);
+ 
+-	es8311->mclk = devm_clk_get_optional(component->dev, "mclk");
+-	if (IS_ERR(es8311->mclk)) {
+-		dev_err(component->dev, "invalid mclk\n");
+-		return PTR_ERR(es8311->mclk);
+-	}
+-
+ 	es8311->mclk_freq = clk_get_rate(es8311->mclk);
+ 	if (es8311->mclk_freq > 0 && es8311->mclk_freq < ES8311_MCLK_MAX_FREQ)
+ 		es8311_set_sysclk_constraints(es8311->mclk_freq, es8311);
+@@ -943,6 +937,10 @@ static int es8311_i2c_probe(struct i2c_client *i2c_client)
+ 	if (es8311 == NULL)
+ 		return -ENOMEM;
+ 
++	es8311->mclk = devm_clk_get_optional(dev, "mclk");
++	if (IS_ERR(es8311->mclk))
++		return dev_err_probe(dev, PTR_ERR(es8311->mclk), "invalid mclk\n");
 +
-+	return size;
- }
- 
- static u32
-@@ -1028,15 +1036,24 @@ iwl_dump_ini_mem_block_get_size(struct iwl_fw_runtime *fwrt,
- 	struct iwl_fw_ini_addr_size *pairs = (void *)reg->addrs;
- 	u32 ranges = iwl_dump_ini_mem_block_ranges(fwrt, reg_data);
- 	u32 size = sizeof(struct iwl_fw_ini_error_dump);
-+	u32 range_hdrs;
- 	int range;
- 
- 	if (!ranges)
- 		return 0;
- 
- 	for (range = 0; range < ranges; range++)
--		size += le32_to_cpu(pairs[range].size);
-+		if (check_add_overflow(size, le32_to_cpu(pairs[range].size),
-+				       &size))
-+			return 0;
-+
-+	if (check_mul_overflow(ranges,
-+			       (u32)sizeof(struct iwl_fw_ini_error_dump_range),
-+			       &range_hdrs) ||
-+	    check_add_overflow(size, range_hdrs, &size))
-+		return 0;
- 
--	return size + ranges * sizeof(struct iwl_fw_ini_error_dump_range);
-+	return size;
- }
- 
- static u32
-@@ -1112,8 +1129,16 @@ static u32 iwl_dump_ini_mon_dbgi_get_size(struct iwl_fw_runtime *fwrt,
- 	if (!size || !ranges)
- 		return 0;
- 
--	return sizeof(struct iwl_fw_ini_monitor_dump) + ranges *
--		(size + sizeof(struct iwl_fw_ini_error_dump_range));
-+	if (check_add_overflow(size,
-+			       (u32)sizeof(struct iwl_fw_ini_error_dump_range),
-+			       &size) ||
-+	    check_mul_overflow(ranges, size, &size) ||
-+	    check_add_overflow(size,
-+			       (u32)sizeof(struct iwl_fw_ini_monitor_dump),
-+			       &size))
-+		return 0;
-+
-+	return size;
- }
- 
- static u32 iwl_dump_ini_txf_get_size(struct iwl_fw_runtime *fwrt,
+ 	es8311->regmap =
+ 		devm_regmap_init_i2c(i2c_client, &es8311_regmap_config);
+ 	if (IS_ERR(es8311->regmap))
 -- 
 2.53.0
 
