@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797886578;
-	b=vlYZPIAU6yezqFct9GxWJmOqOgED085bLU7wqmgBn+WFJ540C3VcZbEJYl7FpLdnk0mV
-	 OdFyfkF5heHnjP+kiUs6pg2S/OH3ZrGm4ItgU+OxOGq58W2XvWzzOR69jlX2VOWEKz5Kx
-	 eRJgiLNSItgfJCKvDMpPLXa1If1TroBx9e5+bXCChGC4PYaYFem43X9J3Jn3eex2BNVF+
-	 r8i8dhu1R8dkLJRULcvGzaeWypQ4+t4ebS8Fek6eMVxNfrb7MS0ydKSsYpW/+1V9mVBGC
-	 Bp6Bsi8Hg2OpUH4R/SLBBIlNNLP4DBFJbw8rFigmnDuAvtJgvyOI6K45YFcUgo8S7oQ==
+	t=1797886830;
+	b=U1ta70EuB+uc5y+M+d3SUXE72yIlkIujcojnLj2gByW4HvF6XXSwTnWypkao89K/3PWx
+	 YLz4+BCigjaREWfmexVoVGDuz5mhAMnVFZRQ1pHAIjfSDRqqsAVxWxRl0NKM+Qta9Ny/X
+	 BJOwjZ4HGQO5tjzmTJ/A8t8aZ9bc8oXbnZg/wT+RgRzdwXstMrCK7l/3fJ8f8RnaWxSRi
+	 qA6OkgFWIeiU46TfAV1T+nGKkZ3JLoQLPDFPAr2tpihDmkqSRDAERFe4m/iHojjWEbSYY
+	 iyfP+X7rzNeGP/O1XLZdG9lRFBGvZJ6XCeKpSwp0jp8B75tkVGVHHXTbd1+thSTysCQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797886578;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797886830;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=o3ys6dvnM+I4IOaeoYOZiPGh3iCcY3jv3NJed4Hgtns=;
-	b=E0pvTcZPRMJHXx+M5AU390WZ8Gm6cFCZf6T3xKObz0HryoxpdHKjEXy+MT4uENplSYMX
-	 CZAA7ueRuP/BlnmTFDO5wG6zQ3Nw2o4XQv0mrLLyokasv1toFNlkUdUlx62vkxCgnV3iX
-	 ZyvSQoEuS7PAfPymTNG2DABG72VYANQgC5Ok7adwr4W9vJl80BpzhBMAeWMW3OWVhjFBv
-	 pQkir2nK3pE+787OpavBzHqzqnvTNILsQkg656HJ3y2sGdpB2eetbculHXGAe53SumZZ9
-	 i/RAax5OPUkqwPtwg4PZWYZkr58QQ0pLDU6Ln/DQ1h4eVAeCl4p0+tIRMjp9mv7Mqzw==
+	bh=n2mgEOiUXTBsnZdwUeEF2wOzEo7dIbcMgA21Melp76w=;
+	b=3r+iJsQzkP3yayQdk3DAAn8Evyzl77ETMxfrmY9lqXKkLTYY4liOmNutkeXpG9Kdlgy1
+	 leVu5mM1ANXaQ3nZ+Oeqwzvk60ZtPyDLKwIsuENpyHHizuJTyVFrHqpl2NkrrrJU31J8V
+	 4mLFAk1rpz9QrGN4VMnsK7QXmgUBukJlf2lKKZu8uvCgaF881YQDm72/fSlW4H7OIDM8b
+	 G6SBKRBrNNOw4Gin3wELzJJ7VbYWYOaFlYStyaZExfM9wVFfNuQFAS/csvcVLY886UfWz
+	 w0XYdjBRlQCV4PyUQVLh31Y6pSHiJqFZBjKCa42jQq596mEBlGMAJYlesZriMilP3zA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ScR8Qt4R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MXjv28af;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A603F606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 20:56:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC45606A338;
+	Mon, 21 Dec 2026 21:00:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ScR8Qt4R
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MXjv28af
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797886578;
-	b=YE3Xa8/QG6WvufZFKrX5Kp4Kzpugvj4oNnlj1OpMBYPLQKgjRlGRNE4sQqxzPMroARK4
-	 eKP9XWRRAvBJmSduJZWBkW0m0ghAjwkWDuNu4kS5CLm7Sxe2NwMRIaENvKvKncc8kTYfV
-	 l4FHBwvltECCsJmx9Ygq2W99mmQLLCg34UxH+s4qqnBE5Zj1DWJ/LaGPfaTk/mcTCwU+K
-	 JaM2MOtLFDB5qWEhSqCwWokF3qrZ0R9OyIy9Kkmx+m/lqWZYFKQFizr5ivd6fRRl4EIAU
-	 hZXLPK0XFjCpDu/AtHNM8rmVkP8blpSKqV7sK0oYotMGAPKvG4ArJD3Q8wZ9qU4B+xg==
+	t=1797886829;
+	b=RdGXr3ZRjrofgFuS89jiuYWmwzIU3PjuQ+wA5+1BP11TeMe0fGsSH5Dow+LvDxM+DLZM
+	 aZxC/dciACiQ0MuawVKdtfzX0NEbL6sQuPm2pp6D5bUk5CPZ5WpgodC5WgoN5GgrMfZCj
+	 WDcZz8Q4vaIwwNdBYLvJfJLHZyjJrvjwEOtZx1GeqGpKbUow8RyK+y/AvTmaIty3uY0vu
+	 KM1/OBnDV7Ep28Txv4VBWDdWHgM5Efn83Yc+XgtiyAxT1639ZPjDVrxqvGxEaECCMKOIu
+	 tV5G11LGNdUAZuxou+QyW+qhOop59owP/rbb61N96KMcXO4Glqihu/SUBWN+vYirEgQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797886578;
+	c=relaxed/relaxed; t=1797886829;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=o3ys6dvnM+I4IOaeoYOZiPGh3iCcY3jv3NJed4Hgtns=;
-	b=tZGuy6U6jrNBDOI13SyfNFHhZfbsbDRv2Hlc0pzvsthJcYf229btHtncJ35ncS+I5IQJ
-	 w7lrHucDPdbJX1xPtd2XePImRYxeoCCRV9VDytwbjckdL9QyBJId0ToJwLxHy/S58Lrho
-	 OPWjqGUFE5w+Qq144WKljUEuHCFJMlxhOJBNvXYGONHiXhKuNr4DS11MiduL0CYj04wxF
-	 ua0LvgtFINwb38rIJNkLp7T32HMcOQ/fyjQbTw3ycblTUeznHFmoFegx7HL2Rjb1gGCOC
-	 bv7snDYKtPkjaarKrV2JmYZ1771E7N/Fw98DQxi/X4tG01F51hw1eOyKfHt1Vgpnp/g==
+	bh=n2mgEOiUXTBsnZdwUeEF2wOzEo7dIbcMgA21Melp76w=;
+	b=Y+QloRnuXOvlXq6ooHlQCGFIMWZIJtCfuFAuMeEHtcEnUZUH3UaU9tLgOYcLNBj1VfyI
+	 eILWi/LltzNkqBvP2DhIy43HYRy0T6p8SQaf7VxNT7Rfx4WHxVuLLfjh10RUyljVimyOn
+	 E5hhb0jVmhj0DC7hWGrz3as3q6QcZCQnQR4SKq9deFu7GkfOsmHKUGTW0ZxBl8kIunj+V
+	 ZRt6h5r1QJGJLgKQ73IcNXNiqEvoyFSKgQqfAmrE6Sa/WqORCknmMLLpiR91+Tb9DycVj
+	 r2KOWJ/sQ+cgfKZUyGvuaDLIrSHk3GVUF/ZZbLA32LunCAztJzrJCJ8oJkDq5+OEqdg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DAAAF1F000D9;
-	Mon, 21 Dec 2026 20:56:17 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DBC621F000D9;
+	Mon, 21 Dec 2026 21:00:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797886578;
-	bh=o3ys6dvnM+I4IOaeoYOZiPGh3iCcY3jv3NJed4Hgtns=;
+	s=k20260515; t=1797886829;
+	bh=n2mgEOiUXTBsnZdwUeEF2wOzEo7dIbcMgA21Melp76w=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ScR8Qt4RbSnUNtiujbiKQBKmnEArlzPDbPyFB22Qv+iozVjzearEFgp3xc4TFLc89
-	 8GmLsURV7Abq0Nu2Ys4/Z/VoJ3KayZna3aEgPC8UC8h/JHgH88scsqekSy9XevsLKL
-	 2tgFrRRb8rlB+J+voaSffPIzU9vehuFZKS/xOUq9jMyVOLResx1GlEK/iIXTGh5rFV
-	 ZaAHLWreDA3kUZnSSOBivtFOBmXK5GcJcZ9/9WP6i/i189I+uatuycMoxeU43XC+Vp
-	 pT2mbshSMivQ/RjTk1nOUuQAsM5IcBquehNJ21m4pJLWzJPPLxS5MSi6znCDYItUUK
-	 UOaCb47FoXyhA==
+	b=MXjv28afbD1Q4J1hkRDnq8VGGab+QXIQJrgkADJnxMS/42jbnUOtvPXlY1Z0k1ht4
+	 CNSlYglXGXwOdwe3cb2ZK6KwauMU5HtRLU0tjDbhjvItmXtND5VKC6KjGzTEqYdtiW
+	 z0IDwJGf4NQnZdM5WFrRJdgDo+4q0MD+IOVzgTH5xt+4Q+RBTEZ7L8FVKWFiizNCLI
+	 y/ebKOwMtjAM0NBE3wO6kfzfg77BS0A7zuf3BYvk1pvX95ZqBZPzWJ4jBXk7f5ohPP
+	 WI/xrPXRGwcXlD9j1Mh6f0hIhYpPeJyPccJKfMoS4dDbBzKaVhdxJd3Bc6UxtfP8CJ
+	 4w1n2SGoTyqJQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3CDF456460;
-	Mon, 21 Dec 2026 20:56:17 +0000 (UTC)
-From: Ani Aggarwal via B4 Relay <devnull+antiani100.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 12:56:16 -0800
-Subject: [PATCH v3] drm/i915/psr: Add quirk to override PSR setup time on
- Dell XPS 15 9520
+	by lkml.kernel.org (Postfix) with ESMTP id 3AFE856460;
+	Mon, 21 Dec 2026 21:00:28 +0000 (UTC)
+From: Shivam Kalra via B4 Relay <devnull+shivamkalra98.zohomail.in@kernel.org>
+Date: Tue, 22 Dec 2026 02:29:06 +0530
+Subject: [PATCH] drm/nouveau/disp: Ignore ACPI_VIDEO_NOTIFY_PROBE for other
+ GPUs
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,167 +84,106 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-xps9520-psr-setup-time-v3-1-7e9a47e21eb1@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOwW6DMBBEfyXyuZvYS4DQU/+j6sGYDWwVDPI6i
- Cri32snqppLjjOaeXo3JRSYRL3vbirQwsKTT6F42yk3WN8TcJeyQo2VMXiEdZamRA2zBBCK1xk
- ijwQOj11RGnRnbFU6z4HOvN7Bn1+PLNf2m1zMtLxorRC0wXo35GoK3LM/dGEE9pEu4GmNeTewx
- Cn83A0Xk3l/MvUrmcWAgapBZ+pT2RTafPSj5cveTaPKMgv+YzDdX2EwYXRT2aqzp1pj/YzZtu0
- XAr+s8z0BAAA=
-X-Change-ID: 20261124-xps9520-psr-setup-time-c24d3512cf2b
-To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Cc: Jani Nikula <jani.nikula@linux.intel.com>, 
- =?utf-8?q?Jouni_H=C3=B6gander?= <jouni.hogander@intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, stable@vger.kernel.org, 
- Ani Aggarwal <antiani100@gmail.com>
+Message-Id: <20261222-b4-nouveau-acpi-probe-filter-v1-1-bad7230b6774@zohomail.in>
+X-B4-Tracking: v=1; b=H4sIABmTKWsC/yXMwQrCMAwA0F8ZORuwUXrwV8RDE1ONSFvadQzG/
+ t2qx3d5GzStpg0u0wZVF2uW04A7TCDPkB6Kdh8GOpJ3RIR8xpT7oqFjkGJYambFaO9ZK0pkz+L
+ dKQYPoyhVo62//nr7u3V+qczfE/b9Ayi4d5qAAAAA
+X-Change-ID: 20261222-b4-nouveau-acpi-probe-filter-cfb6bc613fa6
+To: Lyude Paul <lyude.paul@maintainer.cc>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Hans de Goede <hansg@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Shivam Kalra <shivamkalra98@zohomail.in>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797886576; l=5645;
- i=antiani100@gmail.com; s=20261125; h=from:subject:message-id;
- bh=afwQqjIT1t+vcYvjH7YMNo8/ADCjs5LYPklYwn1TIWE=;
- b=tOOG1h6/jDmlNjM3Dx6FO2nLVQhHFw6QcYdsG8tA/6so3hq+lvvfe7ieDzo3H7x2G8OaDrYsW
- yON4LcXcDo2D+R4K80FbYy8Vt0xr9Wgf7yLoJ81M34wS6dyTmJKKmo/
-X-Developer-Key: i=antiani100@gmail.com; a=ed25519;
- pk=lKco5sHiv9Mkqd7wU58OKQWw9dm6Hv4Pe7jGlp3eSsw=
-X-Endpoint-Received: by B4 Relay for antiani100@gmail.com/20261125 with
- auth_id=1668
-X-Original-From: Ani Aggarwal <antiani100@gmail.com>
-Reply-To: antiani100@gmail.com
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797886827; l=3069;
+ i=shivamkalra98@zohomail.in; s=20260402; h=from:subject:message-id;
+ bh=mycAbcsdIxl1d2YdPT5knaXih7/DE+9xeW5Lx9QilhY=;
+ b=3mB79QgXe5brfQAT0f1a80u5cN4AX5Z7eM+WHEexVJgmkRmHUI1StLG8r7bl5pgGttG7lg+DL
+ kO7gh0hY114BK2xBOk088Hxe3TLa849MP4Ag9UQe/813JIFBNZOq73W
+X-Developer-Key: i=shivamkalra98@zohomail.in; a=ed25519;
+ pk=U8kQSxcte8P8iZ6zB7phIj+Yl+i/5ntifBGuclgypx8=
+X-Endpoint-Received: by B4 Relay for shivamkalra98@zohomail.in/20260402
+ with auth_id=716
+X-Original-From: Shivam Kalra <shivamkalra98@zohomail.in>
+Reply-To: shivamkalra98@zohomail.in
 Content-Transfer-Encoding: 7bit
 
-From: Ani Aggarwal <antiani100@gmail.com>
+From: Shivam Kalra <shivamkalra98@zohomail.in>
 
-The Samsung OLED panel (EDID SDC 0x414d, sink OUI ba:41:59) in the
-Dell XPS 15 9520 reports a PSR setup time of 330 us: DPCD 0x071 bits
-3:1 are 000b, the default encoding. Its only mode, 3456x2160@60 with a
-528.19 MHz pixel clock, htotal 4016 and vtotal 2192, has a 32 line
-vertical blank of about 243 us. intel_psr_entry_setup_frames()
-therefore rejects PSR on this ADL-P machine:
+nouveau_display_acpi_ntfy() handles every ACPI_VIDEO_NOTIFY_PROBE (0x81)
+event on the global ACPI notifier chain regardless of which ACPI video
+device emitted it.
 
-  PSR condition failed: PSR setup time (330 us) too long
+On hybrid AMD + NVIDIA laptops (observed on an HP OMEN 16), power-source
+changes emit AMD ATIF's Notify(VGA_, 0x81) for the AMD iGPU. Ignoring
+info->bus_id causes nouveau to spuriously wake the dGPU from D3cold and
+return NOTIFY_BAD, stopping the notifier chain so amdgpu_acpi_event()
+never receives the event when nouveau registers first.
 
-so the panel never gets PSR, DC5/DC6 are never entered and the package
-does not go below PC3 with the panel on.
+When the nouveau device's ACPI companion is an ACPI video device, check
+info->bus_id against acpi_device_bid(adev) and return NOTIFY_DONE on
+mismatch. Keep the existing behavior when no ACPI video companion exists.
 
-Intel's Windows driver overrides the PSR1 setup time for this panel to
-220 us. Its registry key on this machine (driver 32.0.101.6881, INF
-section iADLPD_w11_DS, matched on PCI\VEN_8086&DEV_46A6&SUBSYS_0B191028)
-contains
-
-  "Psr1SetupTime_4C834D41000000000000"=dword:00000002
-
-where 4C834D41 is the panel's EDID manufacturer and product ID (SDC
-0x414d) and the value 2 means 220 us. The other panel choice for the
-XPS 15 9520 (SHP 0x1516) did not have this entry.
-
-Add a DPCD quirk for this machine and panel that does the same. 220 us
-is 29 lines in this mode, which fits the vblank, so PSR1 gets enabled.
-The sink enters self refresh on a static screen, no PSR aux or sink
-errors were seen, and idle package C-state residency moves from PC2/PC3
-to PC6 and PC8.
-
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17943
-Cc: stable@vger.kernel.org
-Signed-off-by: Ani Aggarwal <antiani100@gmail.com>
+Fixes: 3a6536c51d5d ("drm/nouveau: Intercept ACPI_VIDEO_NOTIFY_PROBE")
+Cc: stable@vger.kernel.org # v7.3+
+Signed-off-by: Shivam Kalra <shivamkalra98@zohomail.in>
 ---
-Tested with v3 backported to 6.18.64 on the XPS 15 9520: the quirk
-applies, PSR1 is enabled and the sink stays in SRDENT on a still
-screen. Two 60 s idle runs on battery spent about 20 % in PC6 and
-52-55 % in PC8, with no PSR, aux or underrun errors in the log. v1,
-which skipped the setup time check instead, was my daily kernel from
-Nov 24 with no display problems. Build-tested with W=1 on
-drm-intel-next for i915 and xe.
----
-Changes in v3:
-- Override the setup time to 220 us, as the Windows driver does,
-  instead of skipping the setup time check (Jouni)
-- Drop the display version check (Jouni)
-- Rename the quirk to QUIRK_PSR_SETUP_TIME_220US and reword the
-  commit message to match the code
-- Link to v2: https://patch.msgid.link/20261220-xps9520-psr-setup-time-v2-1-096a6da87027@gmail.com
+Tested on an HP OMEN 16 (AMD Rembrandt iGPU at VGA_, NVIDIA GA104 dGPU
+at PEGP) with nouveau probing ahead of amdgpu, tracing an AC unplug via
+ftrace on a TTY (display manager stopped to isolate kernel ACPI handling):
 
-Changes in v2:
-- Keep only the quirk check in intel_psr.c; move the display version
-  check and its comment into quirk_ignore_psr_setup_time() (Jani)
-- Note in the commit message and a code comment that Intel's Windows
-  driver also overrides the PSR1 setup time for this panel (Jouni)
-- Rebase on drm-intel-next
-- Link to v1: https://patch.msgid.link/20261127-xps9520-psr-setup-time-v1-1-692c17859301@gmail.com
----
- drivers/gpu/drm/i915/display/intel_psr.c    |  3 +++
- drivers/gpu/drm/i915/display/intel_quirks.c | 20 ++++++++++++++++++++
- drivers/gpu/drm/i915/display/intel_quirks.h |  1 +
- 3 files changed, 24 insertions(+)
+Before (nouveau wakes 0000:01:00.0 from D3cold and returns NOTIFY_BAD,
+skipping amdgpu_acpi_event on the acpi_video_bus_notify kworker):
+  kworker/6:2-236   [006]  405.219556: acpi_video_bus_notify
+  kworker/6:2-236   [006]  405.220653: nouveau_display_acpi_ntfy
+  kworker/6:2-236   [006]  405.220659: rpm_resume: 0000:01:00.0 flags-5 cnt-1 ...
 
-diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
-index 6c68d63a2..f42baad13 100644
---- a/drivers/gpu/drm/i915/display/intel_psr.c
-+++ b/drivers/gpu/drm/i915/display/intel_psr.c
-@@ -1340,6 +1340,9 @@ static int intel_psr_entry_setup_frames(struct intel_dp *intel_dp,
- 	int psr_setup_time = drm_dp_psr_setup_time(connector->dp.psr_caps.dpcd);
- 	int entry_setup_frames = 0;
+After (nouveau returns NOTIFY_DONE, amdgpu_acpi_event receives the event,
+and 0000:01:00.0 has zero rpm_resume events and remains suspended):
+  kworker/8:1-45434 [008] 8330.037814: acpi_video_bus_notify
+  kworker/8:1-45434 [008] 8330.038678: nouveau_display_acpi_ntfy
+  kworker/8:1-45434 [008] 8330.038686: amdgpu_acpi_event
+---
+ drivers/gpu/drm/nouveau/nouveau_display.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/gpu/drm/nouveau/nouveau_display.c b/drivers/gpu/drm/nouveau/nouveau_display.c
+index 07882624a7f6..ae397a73ac5d 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_display.c
++++ b/drivers/gpu/drm/nouveau/nouveau_display.c
+@@ -36,6 +36,8 @@
+ #include <drm/drm_probe_helper.h>
+ #include <drm/drm_vblank.h>
  
-+	if (intel_has_dpcd_quirk(intel_dp, QUIRK_PSR_SETUP_TIME_220US))
-+		psr_setup_time = 220;
++#include <linux/acpi.h>
 +
- 	if (psr_setup_time < 0) {
- 		drm_dbg_kms(display->drm,
- 			    "PSR condition failed: Invalid PSR setup time (0x%02x)\n",
-diff --git a/drivers/gpu/drm/i915/display/intel_quirks.c b/drivers/gpu/drm/i915/display/intel_quirks.c
-index ec3a79c87..039268a4f 100644
---- a/drivers/gpu/drm/i915/display/intel_quirks.c
-+++ b/drivers/gpu/drm/i915/display/intel_quirks.c
-@@ -94,6 +94,14 @@ static void quirk_disable_edp_panel_replay(struct intel_dp *intel_dp)
- 	drm_info(display->drm, "Applying disable Panel Replay quirk\n");
- }
+ #include "nouveau_crtc.h"
+ #include "nouveau_gem.h"
+ #include "nouveau_connector.h"
+@@ -517,6 +519,12 @@ nouveau_display_acpi_ntfy(struct notifier_block *nb, unsigned long val,
  
-+static void quirk_psr_setup_time_220us(struct intel_dp *intel_dp)
-+{
-+	struct intel_display *display = to_intel_display(intel_dp);
+ 	if (!strcmp(info->device_class, ACPI_VIDEO_CLASS)) {
+ 		if (info->type == ACPI_VIDEO_NOTIFY_PROBE) {
++			struct acpi_device *adev = ACPI_COMPANION(drm->dev->dev);
 +
-+	intel_set_dpcd_quirk(intel_dp, QUIRK_PSR_SETUP_TIME_220US);
-+	drm_info(display->drm, "Applying 220 us PSR setup time quirk\n");
-+}
++			if (acpi_dev_is_video_device(adev) &&
++			    strcmp(info->bus_id, acpi_device_bid(adev)))
++				return NOTIFY_DONE;
 +
- static void quirk_disable_psr2(struct intel_display *display)
- {
- 	intel_set_quirk(display, QUIRK_DISABLE_PSR2);
-@@ -303,6 +311,18 @@ static const struct intel_dpcd_quirk intel_dpcd_quirks[] = {
- 		.sink_oui = SINK_OUI(0x00, 0x22, 0xb9),
- 		.hook = quirk_disable_edp_panel_replay,
- 	},
-+	/*
-+	 * Dell XPS 15 9520 with the 3.5K OLED panel. The panel reports a PSR
-+	 * setup time of 330 us. Intel's Windows driver also overrides it to
-+	 * 220 us.
-+	 */
-+	{
-+		.device = 0x46a6,
-+		.subsystem_vendor = 0x1028,
-+		.subsystem_device = 0x0b19,
-+		.sink_oui = SINK_OUI(0xba, 0x41, 0x59),
-+		.hook = quirk_psr_setup_time_220us,
-+	},
- 	/* Dell XPS 16 DA16260 */
- 	{
- 		.device = DEVICE_ID_ANY,
-diff --git a/drivers/gpu/drm/i915/display/intel_quirks.h b/drivers/gpu/drm/i915/display/intel_quirks.h
-index c64d0fc39..85576e218 100644
---- a/drivers/gpu/drm/i915/display/intel_quirks.h
-+++ b/drivers/gpu/drm/i915/display/intel_quirks.h
-@@ -25,6 +25,7 @@ enum intel_quirk_id {
- 	QUIRK_DISABLE_PSR2,
- 	QUIRK_ENABLE_DPCD_BACKLIGHT,
- 	QUIRK_ALLOW_EDP_JOINER,
-+	QUIRK_PSR_SETUP_TIME_220US,
- };
- 
- void intel_init_quirks(struct intel_display *display);
+ 			ret = pm_runtime_get(drm->dev->dev);
+ 			if (ret == 1 || ret == -EACCES) {
+ 				/* If the GPU is already awake, or in a state
 
 ---
-base-commit: cc523b0b9a50a29cdefb23b51a53850df4def4e9
-change-id: 20261124-xps9520-psr-setup-time-c24d3512cf2b
+base-commit: 5fe591913550e288e3f19ef56d22f50481b397e8
+change-id: 20261222-b4-nouveau-acpi-probe-filter-cfb6bc613fa6
 
 Best regards,
 --  
-Ani Aggarwal <antiani100@gmail.com>
+Shivam Kalra <shivamkalra98@zohomail.in>
 
 
