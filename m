@@ -1,62 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874813;
-	b=cFLe3210JFqaW6sx3BQyhemXywfyVuWiFRBbr+aqic+o4dgTEaeIzgea+zfZkdR60h/U
-	 g1htJM0bEuqv6Yp6yy4n4pxATq54YNuRN66umFWVleskBrEQ+0YZlI3k/5GFBzllmA//T
-	 ERfh9Rpemk2zkGysOHpQuvx0W+QZFTc4wMY3E7MpfOJd0kWNqVQ6j01YViCO3qW0gckwt
-	 JOVEyOemfl0/4gb9yvRpGCskBGT32XUN438TV+hanKJN7jkYn1kl6a86bAp79OqYXSvn3
-	 Np4HdTLVV6ZJqQwT7ryh2dy4OC1ZX+Jz97kfwOS6yfHPqElKhmJJell53Hw5CZballw==
+	t=1797874809;
+	b=VCe3OuXA1Dr1rqjix3Pq7UrUcpUTb8QbW8GXD9AABjcz+Tu27cXIlmEJG81hDKRNwjyj
+	 tjt7psBq/C7Zwp96I/oWCZFV/l9vMNk9/znysVK+rmLTgJPXNtPbOVnV+Zln+kMbte0Gy
+	 nv0id0fR05BVZ6cbDt1qI7CPVJv8GldoYQTSzuZKcTopYU1rZKyKPrGilqlRh0qluikiO
+	 tlUV7aP2fpK7lXog2xO1HcZnDOQdejLa5dHZllyZqciojKZB8Rq49RXA6tuxTYTk/fzVP
+	 uL4KJJ1+GSBnKuyHP5JPJ9eN5OysQm4Y8FJdM6QJ3V6jdYrED13xLBvfra1J+v4ybLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874809;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=BBhiI6HG/EVgbrnlxWbVqekeU7Y7NBmb3nNjQxLllwI=;
-	b=04ZLI7MudGcBTeoFkohBhi0EfRMsE2bYqiw6g1xMih5HWN3nOCXK/VRZ3o/mjXz6UjWJ
-	 cjAtRBItl4b1UG/HEG1j4Wv7r0MAeg7zKtMRA9Ri++0cRVjD6FvJLYSm+UMB/IXKd93Zj
-	 +9Ztsr4ZwwbsEz91Z8apTyRlXmRDitlnhp5y/byiP3BQp7/9v/BWKrlN8UWdZUEBBbtq1
-	 PM9d3bBfHn7RmH09BaSuSjUNnbiQEVxsShruf0zweCW1pimdh84d10p680EwfgTyEVQpT
-	 VEn3XpYa5KnI1Z/epGxp99G/K1k0fDbJpegUuw/DKip54F9k5zPseJ2mMQoLPTj/4QQ==
+	bh=6Dh5fC09Yqxoco/nzxP2az8ZvKTtGtpSmI+AH4Z9cqE=;
+	b=evXYzXiuCu7Ex5wUrVsYZwyOC0Bi/xaF/JBsgiJx2pSC4d0LL+jTF/aQrErCIIhx2ChZ
+	 CpGnNIXnFLvl8yLo1pxjB4gSHl5bCC+tFOoY4nmFlzo1paPTxCKRgHCzYX74nxT0aHSJX
+	 r7YvSDTD/+S/tzpvAgzW+28aAvSmpB/ecaJP3bvitrA0Y6Hi/ENEE8iP4L4CHBQdMvUG3
+	 /I/zs0IVgai57jOlSY9u3NnXunzWPWqqsFcSJz5P0K8zTr+kJmPdZ1NtuYbkLjOOx4Kfy
+	 Dqag5441h2TrLXrBZN7Rtmy2vr9TYU6ZsAoWj4We5GgT+umB+8OHnRQFG+Ixa0UH7bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y20/isBU";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DOox54X6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 064DB60839C8;
-	Mon, 21 Dec 2026 17:40:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B991F614D4CE;
+	Mon, 21 Dec 2026 17:40:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y20/isBU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C1F01F000DA;
-	Mon, 21 Dec 2026 17:40:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DOox54X6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB0CA1F000D9;
+	Mon, 21 Dec 2026 17:40:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874812;
-	bh=BBhiI6HG/EVgbrnlxWbVqekeU7Y7NBmb3nNjQxLllwI=;
+	s=k20260515; t=1797874809;
+	bh=6Dh5fC09Yqxoco/nzxP2az8ZvKTtGtpSmI+AH4Z9cqE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y20/isBUvgtjHjVANtxU9JnyZBdcIja7dk81gltRli/dMlGmaxrnuPmfEp5mQnjT8
-	 K3RP6SYq/w+MgUbT4se1YQmrrLVhU82REsTvNuq+7N3C6lTEkTV9zy8ItFA027Jqp9
-	 JmEsCQMkyQbgQkkkst4dk78PVRz3XjhSs2ipYLDz1uIZn8E0YNLmU5RFV5mYn2+3cO
-	 NsePvE32k163D0JmDkVia7gtOLPXottOv4W7zYTAAHnC5yGKvltFAfWOQstHXcJDAC
-	 syoeMxlYJFCtFezZZNh6V7pQlZG1VGNljLvwkEW89Uo3Gx8N5nGCG7QwzP5Tn4Z0k7
-	 bvh1VR9Q6opOQ==
+	b=DOox54X64LS8QHddh1S1ZeBWaQtyLpo8C6c1zoofIErcb20bCH6YGMRmD6bWXjLnx
+	 lLTklevaA6cxsXjIbtKw7idy3Ojmazf8q1trruICSgS1te5HnQgxO8nAiXvC8rp46f
+	 ERfdqwLfT2kz+pX1BIK5CQ57yohNzPAQ+uXb8Kqm17hgMeZAqqj5mzNd4cC2TvEhZ3
+	 C68ScH8TjgMZEVcFs3Zov3X92ZKYTGb/xgFbazKB8P4rA78u7WOLU9BjkTtqWFV9LV
+	 2CgyLaUOs1roA5aH629GgEB0thAgj4QTznPIxbt+Zjqs0p4fOaQD6y4NS1V6TFmEG1
+	 RWqbanxv5B8cw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Thorsten Blum <blum@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+Cc: Sridevi Arvindekar <sridevi.arvindekar@amd.com>,
+	Wenjing Liu <wenjing.liu@amd.com>,
+	Ivan Lipski <ivan.lipski@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	tudor.ambarus@microchip.com,
-	davem@davemloft.net,
-	nicolas.ferre@microchip.com,
-	alexandre.belloni@bootlin.com,
-	claudiu.beznea@microchip.com,
-	linux-crypto@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] crypto: atmel-ecc - add support for atecc608a
-Date: Mon, 21 Dec 2026 12:03:09 -0500
-Message-ID: <20261221171316.1184659-874-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fixes for HPO test regressions
+Date: Mon, 21 Dec 2026 12:03:07 -0500
+Message-ID: <20261221171316.1184659-872-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,309 +80,538 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Thorsten Blum <blum@kernel.org>
+From: Sridevi Arvindekar <sridevi.arvindekar@amd.com>
 
-[ Upstream commit 9e06d371730b841ad8fe79ebfccf0def9470201f ]
+[ Upstream commit fc01ce8c85af4f78da448b4d54dd69e17d917c15 ]
 
-The driver already supports the ATECC508A and ATECC608B and uses only
-commands shared by these devices.
+[Why&How]
+Updates and fixes to HPO functionality, initialization, encoder
+configuration and platform-specific behavior.
 
-Microchip documents the ATECC608B as a backwards-compatible, functional
-drop-in replacement for the ATECC608A, with the same device structure
-and command interface [1]. Therefore, add support for the ATECC608A.
-
-ATECC608A hardware was not available for testing.
-
-Signed-off-by: Thorsten Blum <blum@kernel.org>
-Link: https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-the-ATECC608A-to-the-ATECC608B-DS40002237A.pdf [1]
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Reviewed-by: Wenjing Liu <wenjing.liu@amd.com>
+Signed-off-by: Sridevi Arvindekar <sridevi.arvindekar@amd.com>
+Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `9e06d371730b` to the checked-out **Linux v7.3.6** tree. The
-patch adds the two identifiers needed for an ATECC608A to match the
-existing driver. It applies cleanly, and a before-and-after build
-verified that it adds only the expected module aliases. The remaining
-uncertainty is whether probe and ECDH succeed on physical ATECC608A
-hardware.
+The local tree is Linux 7.3.6. This commit is not in it, and the pre-
+change code is. It should be backported: it repairs HDMI FRL link-
+encoder programming, DisplayPort AUX on DCN6 I3C pads, and virtual-link
+encoder assignment.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `crypto: atmel-ecc`. Action `add`. The stated intent
-is to recognize the ATECC608A in the existing ECC driver. |
-| 1.2 | The complete trailers are `Signed-off-by: Thorsten Blum
-<blum@kernel.org>`, `Link:
-https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-the-
-ATECC608A-to-the-ATECC608B-DS40002237A.pdf [1]`, and `Signed-off-by:
-Herbert Xu <herbert@gondor.apana.org.au>`. There are no `Fixes`,
-`Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers.
-|
-| 1.3 | The author identifies a missing device match and cites the
-shared command interface. The message gives no affected kernel version,
-crash, or user report. It explicitly says ATECC608A hardware was
-unavailable for testing. [Original
-submission](https://lore.kernel.org/linux-
-crypto/20260830220151.21469-4-blum@kernel.org/) |
-| 1.4 | The subject describes the change accurately. Its standalone
-value is enabling a device ID, an express category in the local stable
-rules. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
+**Step 1.1:** Record: [drm/amd/display] [Fixes] HPO (High Performance
+Output: HDMI FRL and DP UHBR) test regressions — initialization, encoder
+configuration, and platform-specific behavior.
 
-### Phase 2 — Diff
+**Step 1.2:** Record: Reviewed-by: Wenjing Liu <wenjing.liu@amd.com>
+(AMD display). Signed-off-by: Sridevi Arvindekar (author), Ivan Lipski
+(submitter), Alex Deucher (amdgpu maintainer). Tested-by: Dan Wheeler
+(AMD display CI). No Fixes:, Reported-by:, Cc: stable, or Link:. Sasha
+Levin’s tag is absent. Missing stable tags are expected for this review
+and are not a negative signal.
 
-| Step | Record: |
-|---|---|
-| 2.1 | `drivers/crypto/atmel-ecc.c`, **+2/−0**. Two static tables
-change. No function changes. `atmel_ecc_remove()` appears only as diff
-context. |
-| 2.2 | The OF table gains `atmel,atecc608a`, and the I²C ID table gains
-`atecc608a`. Before the change, each table listed only the 508A and
-608B. Afterward, an A-only device description can match during normal
-driver binding. [Local match tables](/home/sasha/linux-
-cve/drivers/crypto/atmel-ecc.c:349) |
-| 2.3 | The mechanism is missing hardware identification. Neither new
-entry supplies model-specific data. Both lead to the existing probe and
-P-256 ECDH implementation. |
-| 2.4 | The change is surgical. Comparing generated aliases before and
-after confirmed that both existing models keep their aliases. The
-residual risk is hardware behavior on the newly matched model. |
+**Step 1.3:** Record: The body does not name a crash, oops, or user
+report. It says HPO init, encoder setup, and platform behavior were
+wrong in testing. The diff comments are more specific: virtual links are
+not in `pool->link_encoders[]`, DPCD reads time out unless the I3C pad
+receiver is enabled, and the HPO HDMI FRL link encoder is never set up.
 
-### Phase 3 — Git history
+**Step 1.4:** Record: Yes, this is a hidden bug fix. The subject says
+“test regressions,” but the code changes missing hardware programming
+and a wrong encoder lookup, not a new feature.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame and release-boundary checks trace the original 508A driver
-and tables to `11105693fa05`, first released in v4.14. `b668edaf8dcc`
-added the 608B in v7.2. Later commits `8e4e40b0d03a` and `59f61b242400`
-explain the current table formatting. The missing 608A entry is a
-longstanding support gap. |
-| 3.2 | No `Fixes` target to follow. The related 608B commit is an
-ancestor of local `HEAD`. Its message records successful hardware
-binding, sanity checks, key generation, and shared-secret computation
-**on the 608B**. |
-| 3.3 | The recent file history includes ECDH error handling and
-cleanup. The submitted series has two patches. Its companion,
-`e619f9b99148`, changes only `Documentation/devicetree/bindings/trivial-
-devices.yaml`. |
-| 3.4 | The local `MAINTAINERS` file lists author Thorsten Blum as the
-Microchip ECC driver maintainer. He also authored the 608B enablement
-and subsequent changes to this driver. Herbert Xu is a listed Crypto API
-maintainer. [ECC maintainership](/home/sasha/linux-
-cve/MAINTAINERS:17733) · [Crypto API maintainership](/home/sasha/linux-
-cve/MAINTAINERS:6961) |
-| 3.5 | No runtime prerequisite is missing. The local driver blob,
-`075f38a67935`, is identical to the candidate’s parent. The companion
-schema entry documents the compatible for DT validation and is
-independent of driver compilation and matching. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing list and vendor evidence
+**Step 2.1:** Record: 7 files, about +46/−17. Functions:
+`find_fixed_dio_link_enc`, `add_dio_link_enc_to_ctx`,
+`acquire_aux_engine_without_ddc_pin`, `dal_hw_ddc_set_config_i3cpad`,
+`dcn30_setup_hdmi_frl_link`, `dcn401_unblank_stream`,
+`enable_hpo_dp_link_output`, `link_decide_link_settings`. Scope: one
+subsystem (`drivers/gpu/drm/amd/display`), several call paths, still
+small.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched patch 2/2 by exact patch ID. `b4 dig -a` found
-v1 only. Herbert Xu acknowledged applying the upstream series. An
-automated review raised a pre-existing removal-path concern. The diff
-confirms that the candidate does not modify that path. The retrieved
-thread contains no NAK or stable nomination. [Patch
-thread](https://lore.kernel.org/linux-
-crypto/20260830220151.21469-4-blum@kernel.org/) |
-| 4.2 | `b4 dig -w` confirmed that Herbert Xu, David S. Miller, DT
-maintainers, and the `linux-crypto`, `devicetree`, `linux-kernel`, and
-`linux-arm-kernel` lists were included. Conor Dooley’s acknowledgement
-applies specifically to the **binding** patch. [Binding
-acknowledgement](https://lore.kernel.org/all/20260831-irritably-
-bacteria-e3ddad58fd80@spud/) |
-| 4.3 | The linked document is a Microchip migration note. It confirms
-shared device structure, commands, and command modes. It also documents
-a 608A-specific erratum involving an **idle** device on a shared I²C bus
-at **300 kHz or below**. The driver sends **Sleep** after a successful
-transaction. No 608A test result or affected-user count appeared in the
-submission thread. [Microchip AN2237,
-§§1–2](https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-
-the-ATECC608A-to-the-ATECC608B-DS40002237A.pdf) · [Driver transaction
-path](/home/sasha/linux-cve/drivers/crypto/atmel-i2c.c:240) |
-| 4.4 | Patch 1/2 adds the 608A compatible to the schema. Patch 2/2 adds
-the runtime matches. The driver change can be backported independently.
-[Companion submission](https://lore.kernel.org/all/20260830220151.21469-
-3-blum@kernel.org/) |
-| 4.5 | Targeted stable-archive searches returned no matching 608A
-discussion. No stable-specific endorsement or objection was verified. |
+**Step 2.2:** Record:
 
-### Phase 5 — Code semantics
+- `find_fixed_dio_link_enc`: virtual connectors return −1 instead of
+  `link->eng_id`.
+- `add_dio_link_enc_to_ctx`: if no pool index is found, use
+  `stream->link->link_enc` instead of leaving `dio_link_enc` untouched
+  and failing when it is NULL.
+- `acquire_aux_engine_without_ddc_pin`: if a DDC object exists, open it
+  in AUX mode so the pad `set_config` hook runs; on engine-acquire
+  failure, store `engine->ddc` before `release_engine()` so
+  `dal_ddc_close()` closes the pin that was just opened.
+- `dal_hw_ddc_set_config_i3cpad`: I2C and AUX both write
+  `DC_I3CPAD_RXSEL = 0`. AUX used to return success without enabling the
+  receiver.
+- `dcn30_setup_hdmi_frl_link`: after PHY enable, call
+  `setup_link_encoder()` with the FRL lane count.
+- `dcn401_unblank_stream`: the same condition is stored in
+  `unblank_required`. No behavior change.
+- `enable_hpo_dp_link_output`: the same statements are wrapped in an
+  extra block. No behavior change.
+- `link_decide_link_settings`: `stream->signal == SIGNAL_TYPE_VIRTUAL`
+  becomes `dc_is_virtual_signal()`, which is that same comparison, plus
+  a comment.
 
-| Step | Record: |
-|---|---|
-| 5.1 | No functions are added or modified. The two changed objects are
-`atmel_ecc_dt_ids` and `atmel_ecc_id`. |
-| 5.2 | `atmel_ecc_driver` references them through `.of_match_table` and
-`.id_table`. The I²C core consults those tables in `i2c_device_match()`
-and dispatches a successful match through `i2c_device_probe()`. [Driver
-registration](/home/sasha/linux-cve/drivers/crypto/atmel-ecc.c:363) ·
-[I²C matching](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:140) |
-| 5.3 | `atmel_ecc_probe()` calls `atmel_i2c_probe()`, which checks the
-adapter and reads the device configuration to verify the lock state. On
-success the ECC driver registers its existing `ecdh-nist-p256`
-implementation. The hardware paths use the existing GenKey and ECDH
-commands. [ECC probe](/home/sasha/linux-cve/drivers/crypto/atmel-
-ecc.c:293) · [Device sanity check](/home/sasha/linux-
-cve/drivers/crypto/atmel-i2c.c:318) |
-| 5.4 | The normal path is adapter enumeration → I²C client registration
-→ bus match → driver probe. Administrative client creation through I²C
-sysfs also reaches matching. Its `new_device` attribute is owner-write-
-only by default. No unprivileged action is required for firmware-
-enumerated hardware to encounter the missing match. [OF
-enumeration](/home/sasha/linux-cve/drivers/i2c/i2c-core-of.c:64) ·
-[Sysfs client creation](/home/sasha/linux-cve/drivers/i2c/i2c-core-
-base.c:1265) |
-| 5.5 | The 608B enablement used the same two-table change. The
-neighboring `atmel-sha204a` driver also uses paired OF and I²C tables. |
+**Step 2.3:** Record: Logic/hardware-init fixes.
 
-### Phase 6 — Applicability to the checkout
+- Virtual links are `kzalloc`’d in `dc.c` with `connector_signal =
+  SIGNAL_TYPE_VIRTUAL` and a private virtual encoder. `eng_id` stays 0
+  (`ENGINE_ID_DIGA`) and `is_dig_mapping_flexible` stays false. Fixed
+  lookup therefore handed them `pool->link_encoders[0]`, a real DIG. The
+  guard skips that, and the fallback uses `link->link_enc`.
+- On DCN6, I3C pad AUX mode did not enable RX. The I2C case already
+  documents that RX is disabled by default. Without RX, the sink reply
+  is never seen and the AUX transaction times out.
+- `hpo_frl_link_enc3_setup_link_encoder()` enables the link clock, sets
+  lane count, soft-resets, and sets `HDMI_LINK_ENC_ENABLE`.
+  `disable_link_encoder()` clears those bits and is called from
+  `disable_hpo_frl_link_output()`. Nothing in this tree calls
+  `setup_link_encoder`. HDMI FRL training (`link_hdmi_frl.c`) calls
+  `setup_hdmi_frl_link()` and then `disable_link_output()`, so a failed
+  attempt leaves the digital encoder off for the retry.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
-The Makefile independently reports `7.3.6`. Both local match tables lack
-the A identifier. |
-| 6.2 | **Clean apply.** `git apply --check --index` succeeded. Applying
-the patch to a temporary copy of the local driver produced blob
-`0904bb47fd0a`, exactly matching the upstream result. |
-| 6.3 | The local tables and path-limited history show no equivalent
-runtime match. The companion schema entry is also absent from this
-checkout. |
+**Step 2.4:** Record: The three functional edits are small and match
+existing helpers. I2C behavior on the I3C pad is unchanged (fall-through
+does the same register write). Both DCN3 and DCN6 HPO FRL vtables set
+`setup_link_encoder`, and `dcn30_setup_hdmi_frl_link()` already rejects
+a NULL `hpo_frl_link_enc`. The extra braces, the local bool, and
+`dc_is_virtual_signal()` do not change behavior. Residual risk: the
+`enc_index < 0` fallback is not limited to virtual links. In this tree
+`is_dig_mapping_flexible` is set only for DPIA links, whose `link_enc`
+is typically NULL, so that path still fails the `!= NULL` check. A
+physical fixed link uses `eng_id >= 0` and does not take the fallback.
 
-### Phase 7 — Subsystem context
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** by impact scope. This is the Microchip I²C ECC
-accelerator under `drivers/crypto`. `CONFIG_CRYPTO_DEV_ATMEL_ECC`
-depends on I²C and selects ECDH and the Atmel I²C helper. [Driver
-Kconfig](/home/sasha/linux-cve/drivers/crypto/Kconfig:468) |
-| 7.2 | The path-limited 20-commit logs show active maintenance in both
-`drivers/crypto` and this driver, including registration, error-
-handling, and ECDH fixes. |
+**Step 3.1:** Record:
 
-### Phase 8 — Impact and risk
+- `find_fixed_dio_link_enc` comes from `a1d79eae960ce1` (Peichen Huang,
+  2024-12-23).
+- `acquire_aux_engine_without_ddc_pin` comes from `6750a2316f3f3` (“Add
+  no_native_i2c codepath”, Matthew Stewart, 2026-05-18). It explicitly
+  ignored `ddc`.
+- The I3C AUX case that skips RX comes from `992694ad28584` (“Enable
+  DCN6 sources compilation”, Aurabindo Pillai, 2026-07-21).
+- `dcn30_setup_hdmi_frl_link`’s body comes from `6cb49315791ec` (“Tie
+  FRL programming together in HWSS”, Harry Wentland, 2026-04-24) and
+  never called `setup_link_encoder`.
+- `git log -S '->setup_link_encoder' -- drivers/gpu/drm/amd/display` is
+  empty: this tree has never had a call site.
 
-| Step | Record: |
-|---|---|
-| 8.1 | The beneficiaries are systems with the driver enabled and an I²C
-ATECC608A identified by its own compatible or device name. |
-| 8.2 | The omission is deterministic. An A-only description misses both
-existing tables whenever matching runs. The trigger requires neither a
-race nor unusual load. Deployment frequency is unverified. |
-| 8.3 | **MEDIUM** for affected hardware. The missing match prevents the
-named device from reaching this driver’s probe and supplying its
-hardware ECDH implementation. The candidate makes no crash, corruption,
-or security-fix claim. |
-| 8.4 | The benefit is direct for those systems. Regression risk is low
-because the change adds exact IDs and preserves the existing aliases and
-command paths. Physical 608A operation remains the material testing gap.
-|
+**Step 3.2:** Record: No Fixes: tag. Not applicable.
 
-### Phase 9 — Synthesis
+**Step 3.3:** Record: Recent history on these files is DCN6 enablement,
+the no-native-I2C AUX path, and the FRL HWSS tie-up. Those are the
+commits that left the bugs. This patch does not depend on a later
+refactor; its “before” context matches 7.3.6 line for line. It was sent
+as `[PATCH 02/82]` in the 17 Aug 2026 weekly DC series. That index is
+the weekly bundle, not a functional “2/3” dependency.
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For backporting:** both IDs are missing locally, the patch
-applies exactly, the aliases were verified, and Microchip documents
-command compatibility. **Against:** there is no physical 608A test, and
-the vendor documents a model-specific I²C erratum. **Unresolved:**
-actual probe and ECDH results on the A, including on boards subject to
-that erratum. |
-| 9.2 | The six stable criteria are assessed below. |
-| 9.3 | **Exception applies:** new device IDs in an existing driver. The
-local rules expressly allow this as an independent ground for inclusion.
-[Stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:15) |
-| 9.4 | The two-line match-table change qualifies for this checkout. The
-software test directly covers the changed behavior, and the hardware
-limitation remains explicit. |
+**Step 3.4:** Record: Sridevi Arvindekar is an AMD display contributor
+(HPO encoder and test fixes). Wenjing Liu reviewed it. Alex Deucher
+signed it off. Dan Wheeler tested it.
 
-| Stable criterion | Assessment |
-|---|---|
-| 1. Obviously correct and tested | **PASS for device matching.** The
-patched object compiled, and before-and-after alias tests distinguished
-the 608A correctly. Hardware probe and ECDH remain unverified. |
-| 2. Real user-facing bug or device ID | **PASS.** A correctly named
-device gains a match under the explicit device-ID rule. |
-| 3. Important crash, security, corruption, or deadlock fix | **FAIL.**
-The demonstrated impact is hardware availability. The device-ID
-exception applies independently. |
-| 4. Small and contained | **PASS.** One file, two insertions, no
-executable code changed. |
-| 5. No new feature or API beyond the allowed ID addition | **PASS.**
-The new entries select the existing driver and algorithm. |
-| 6. Applies to the local tree | **PASS.** The apply check succeeded and
-the patched file matched the upstream blob. |
+**Step 3.5:** Record: Callees already exist here: `dal_ddc_open`,
+`dc_is_virtual_signal`, `setup_link_encoder` on both HPO FRL ops tables,
+and `link->link_enc` for virtual links. No prerequisite commit is
+required for it to build.
 
-### Verification
+## Phase 4: Mailing list
 
-- **Phase 1.** Located the exact subject in path-limited upstream
-  history and read the complete commit body and trailers with `git
-  show`.
-- **Phase 2.** Inspected the patch, numstat, hunk context, local table
-  declarations, and driver registration. Confirmed two insertions and no
-  function changes.
-- **Phase 3.** Ran line-limited blame, path-limited file and author
-  histories, targeted commit searches, `git show` on the driver and 608B
-  introductions, release-boundary ancestry checks, and a `MAINTAINERS`
-  lookup. Compared the local and upstream preimage hashes.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read
-  all five messages in the retrieved mailbox and the vendor PDF. Direct
-  Lore HTML retrieval was blocked, but `b4` recovered the thread. The
-  stable-list 608A queries returned no-match responses. Archive coverage
-  beyond those searches is unverified.
-- **Phase 5.** Semcode was unavailable. Used source searches and
-  function-body inspection to trace enumeration, both matching paths,
-  probe, lock checks, crypto registration, command construction, and
-  Sleep. Checked the sysfs attribute mode and sibling driver tables.
-- **Phase 6.** Verified the tag, SHA, Makefile version, exact preimage,
-  clean indexed apply check, patched blob, and absence of an equivalent
-  local change.
-- **Phase 7.** Checked Kconfig, the driver Makefile, maintainership
-  entries, and the latest 20 path-limited history entries.
-- **Phase 8.** Compiled baseline and patched driver objects in temporary
-  directories against the prepared v7.3.6 tree. `modpost` generated
-  exactly one additional I²C alias and two OF alias forms. Matching
-  checks passed for the 608A, both existing IDs, and an unrelated
-  negative control. The checkout lacks `Module.symvers`, so this
-  verified object compilation and alias generation only. No module load
-  or hardware test was performed.
-- **Phase 9.** Compared those results with the checked-out stable rules,
-  including the explicit device-ID provision. The decision is limited to
-  v7.3.6.
+**Step 4.1:** Record: No commit SHA is in this checkout, so `b4 dig -c`
+could not be used. The submission is https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg149217.html (Ivan Lipski, 18 Aug 2026),
+cover letter msg149215, later listed in the 10 Sep 2026 `drm-next-7.4`
+pull. The mail-archive page shows the patch and no review replies, NAKs,
+or stable nomination. linux-yocto-dev records the commit on 2026-08-25.
+No revert showed up in search.
+
+**Step 4.2:** Record: Sent to amd-gfx. Reviewed-by Wenjing Liu is in the
+message. Recipients beyond that were not available without `b4 dig -w`.
+
+**Step 4.3:** Record: No Reported-by, bugzilla, or syzbot link. The
+failure modes are in the code comments (DPCD timeout, virtual encoder
+not in the pool, HPO encoder left disabled), not in a public bug
+tracker.
+
+**Step 4.4:** Record: Standalone inside the 82-patch weekly dump. One
+patch from this author in that series. It does not cite another patch as
+a dependency.
+
+**Step 4.5:** Record: No stable-list discussion found for this subject.
+Absence of a stable nomination is expected here.
+
+## Phase 5: Call chains
+
+**Step 5.1:** Record: `find_fixed_dio_link_enc`,
+`add_dio_link_enc_to_ctx`, `acquire_aux_engine_without_ddc_pin`,
+`dal_hw_ddc_set_config_i3cpad`, `dcn30_setup_hdmi_frl_link`,
+`dcn401_unblank_stream`, `enable_hpo_dp_link_output`,
+`link_decide_link_settings`.
+
+**Step 5.2:** Record:
+
+- `add_dio_link_enc_to_ctx` is used from stream resource allocation in
+  `dc_resource.c` (HDMI FRL, and whenever `unify_link_enc_assignment` is
+  set). That flag is set in `amdgpu_dm.c` for DCN 4.2 and newer.
+- `acquire_aux_engine_without_ddc_pin` is used by
+  `dce_aux_transfer_raw_without_ddc_pin` and
+  `dce_aux_transfer_dmub_raw`, reached from `link_aux_transfer_raw` /
+  `dce_aux_transfer_raw` during DP detection and training.
+- `dal_hw_ddc_set_config_i3cpad` is only the `set_config` op for I3C
+  pads. Only DCN6’s GPIO factory uses `dal_hw_ddc_init_i3cpad`.
+  `dal_ddc_open(..., MODE_AUX)` reaches it via `dal_gpio_set_config`.
+  The normal AUX `acquire()` path already does that open when a pin
+  exists.
+- `dcn30_setup_hdmi_frl_link` is the HWSS hook for
+  DCN30/31/314/32/35/351/401/42/60. Callers include `link_hdmi_frl.c`
+  (training and fallback) and `link_dpms.c`.
+
+**Step 5.3:** Record: FRL setup calls VBIOS `transmitter_control`
+(`enable_frl_phy_output`) and, after the patch, the register sequence in
+`hpo_frl_link_enc3_setup_link_encoder`. AUX open calls `dal_ddc_open` →
+I3C `set_config` → `DC_I3CPAD_RXSEL`. Release calls
+`dal_ddc_close(engine->ddc)`.
+
+**Step 5.4:** Record: Reachable from userspace modeset and connector
+detection. HDMI 2.1 FRL is a normal hotplug/modeset path. DP AUX is how
+sinks are detected. Virtual links are the writeback connector created
+for DCN 3.0+ (`num_virtual_links = 1`). Phantom streams also use
+`SIGNAL_TYPE_VIRTUAL`, but they keep the physical link; the new check is
+`link->connector_signal == SIGNAL_TYPE_VIRTUAL`, so SubVP phantoms are
+not redirected.
+
+**Step 5.5:** Record: The I2C arm of the same switch already enabled RX.
+AUX was the missing twin. `disable_link_encoder` is the inverse of
+`setup_link_encoder` and was already wired; setup was not.
+
+One limitation verified in this tree: `force_to_use_aux` (set when
+`dp_connector_no_native_i2c && no_ddc_pin`, which DCN42B and DCN60
+enable) never creates `ddc_pin`. The new open is guarded by `ddc !=
+NULL`, so the no-pin transfer still does not run `set_config`. DCN6
+`dcn60_init_hw` also does not do the one-time `dal_ddc_open` that
+`dcn401_init_hw` does. Connectors that do have an I3C DDC pin still take
+normal `acquire()` → `dal_ddc_open(MODE_AUX)`, and the fall-through
+fixes those DPCD timeouts. The new open is harmless when `ddc` is NULL.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`). `git log --grep` did not find this
+subject. The comments and the new calls are absent. The pre-patch
+functions are present and match the diff context, including DCN6 and the
+no-native-I2C path that introduced the AUX bug.
+
+**Step 6.2:** Record: Clean apply expected. Hunk context matches the
+current files. No conflicting local edit in these functions.
+
+**Step 6.3:** Record: No earlier fix for “virtual links own their link
+encoder”, I3C AUX `RXSEL`, or an existing `setup_link_encoder` call.
+`git log --grep` on the subject found nothing.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: AMD display core (`drivers/gpu/drm/amd/display`).
+Criticality: IMPORTANT (GPU display for AMD DCN3+ HDMI 2.1 and DCN6 DP).
+Not core mm/scheduler, not staging.
+
+**Step 7.2:** Record: Actively developed. The bugs sit in code added in
+2026 (FRL HWSS tie-up, no-native-I2C, DCN6 compile enablement) that this
+stable tree already contains.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Driver-specific. HDMI FRL users on every ASIC that
+uses `dcn30_setup_hdmi_frl_link` (DCN3 through DCN6). DP AUX on DCN6 I3C
+pads that have a DDC pin. Writeback/virtual connectors on DCN 4.2+ where
+unified link-encoder assignment is on.
+
+**Step 8.2:** Record: Triggered by HDMI 2.1 modeset and FRL rate
+fallback, by DP AUX/DPCD on DCN6 I3C pads, and by modeset on the
+virtual/writeback link. Not an unprivileged memory-safety bug. A normal
+desktop user with that hardware hits it.
+
+**Step 8.3:** Record: Failure mode is loss of display, not a panic. FRL
+training leaves the link encoder disabled after `disable_link_output`,
+so retries and the following enable run with the clock and
+`HDMI_LINK_ENC_ENABLE` cleared. DPCD times out, so the sink is not
+detected or does not train. A virtual link can be given DIG A. Severity:
+HIGH for the two link-up failures, MEDIUM for the writeback encoder
+steal.
+
+**Step 8.4:** Record: Benefit is high for HDMI 2.1 and DCN6 DP, which
+otherwise fail link setup. Risk is low: tens of lines, no new API, no-op
+hunks are inert, I2C pad behavior stays the same, and the FRL call is
+the documented pair of an existing disable. The untracked-encoder
+fallback is only taken when lookup already failed, and the DPIA case
+still returns failure if `link_enc` is NULL.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** For: real link-up bugs already in 7.3.6; missing FRL
+encoder enable against an existing disable; I3C AUX RX matches the I2C
+workaround; virtual links stop consuming a physical DIG; reviewed,
+tested, and maintainer-signed; small; context matches this tree; in drm-
+next for 7.4 since August 2026 with no revert found.
+
+Against: vague “test regression” wording; three hunks do nothing; the
+no-pin AUX open does not run when `ddc_pin` was never created; the
+encoder fallback is slightly broader than the virtual-link comment; FRL
+register programming changes a path shared by all DCN3+ HDMI FRL.
+
+Unresolved: whether VBIOS `transmitter_control` also sets
+`HDMI_LINK_ENC_ENABLE` on older ASICs. The driver still owns a disable
+of those bits with no matching enable, and the training loop disables
+the link between attempts. No public bug count. `b4 dig` was not run (no
+local SHA).
+
+**Step 9.2:**
+
+1. Obviously correct and tested? PASS. The functional edits are the
+   missing pair of existing code. Dan Wheeler tested; Wenjing Liu
+   reviewed. No-op hunks do not affect correctness.
+2. Fixes a real bug that affects users? PASS. FRL encoder left disabled,
+   DPCD timeout on DCN6 I3C AUX, virtual link assigned a real DIG.
+3. Important? PASS. Display link failure (no HDMI 2.1, no DP detect),
+   severity HIGH. Not a panic or CVE.
+4. Small and contained? PASS. About 46 lines in AMD display only.
+5. No new features or APIs? PASS. No new uAPI, parameter, or driver.
+6. Applies to this tree? PASS. Preimage matches v7.3.6; required symbols
+   exist.
+
+**Step 9.3:** Record: The I3C `RXSEL` write is a hardware workaround for
+a pad that ignores the sink until RX is turned on. Not a new device ID.
+The rest are driver bug fixes, not an exception category.
+
+**Step 9.4:** Backport it to this 7.3.y tree. The bugs are in code 7.3.6
+already ships. The useful parts are a missing encoder enable, a missing
+pad-receiver enable, and a wrong encoder index for virtual links. The
+no-op hunks do not add risk, and the patch does not need the rest of the
+82-patch series.
+
+Verification:
+
+- [Phase 1] Parsed subject and tags from the supplied message: Reviewed-
+  by Wenjing Liu, Tested-by Dan Wheeler, SOB Arvindekar/Lipski/Deucher;
+  no Fixes, Reported-by, or Cc stable
+- [Phase 2] Compared each hunk with the current functions; confirmed the
+  unblank local, the extra braces, and `dc_is_virtual_signal()` (`signal
+  == SIGNAL_TYPE_VIRTUAL` in `signal_types.h`) do not change behavior
+- [Phase 2] `dc.c` virtual-link creation leaves `eng_id` 0 and sets
+  `connector_signal = SIGNAL_TYPE_VIRTUAL`;
+  `virtual_link_encoder_construct` sets `preferred_engine =
+  ENGINE_ID_VIRTUAL` but that is not copied to `link->eng_id`
+- [Phase 2] `hpo_frl_link_enc3_setup_link_encoder` writes clock, lane
+  count, soft reset, and `HDMI_LINK_ENC_ENABLE`;
+  `hpo_frl_link_enc3_disable` clears them
+- [Phase 3] `git blame` on the four functional sites: `a1d79eae960ce1`,
+  `6750a2316f3f3`, `992694ad28584`, `6cb49315791ec`
+- [Phase 3] `git log -S '->setup_link_encoder' --
+  drivers/gpu/drm/amd/display` returned no commits
+- [Phase 3] `git log --grep='Fixes for HPO test regressions'` returned
+  nothing
+- [Phase 4] Web search found the amd-gfx posting (02/82, 18 Aug 2026)
+  and the drm-next-7.4 pull (10 Sep 2026). Fetched the mail-archive
+  patch; no replies on that page
+- [Phase 4] `b4 dig` not run: commit is not in this clone, so there is
+  no SHA. UNVERIFIED: full recipient list and any lore replies that
+  mail-archive did not show
+- [Phase 5] `disable_hpo_frl_link_output` in
+  `dc/link/hwss/link_hwss_hpo_frl.c` calls `disable_link_encoder`; that
+  file is what `dc/link/Makefile` builds
+- [Phase 5] `unify_link_enc_assignment` is set only for DCN IP ≥ 4.2.0;
+  `dp_connector_no_native_i2c` is set in DCN42B and DCN60 resource init
+- [Phase 5] Only `dcn60` GPIO factory uses `dal_hw_ddc_init_i3cpad`.
+  `force_to_use_aux` skips `ddc_pin` creation in
+  `ddc_service_construct`, so the new open is skipped when `ddc` is NULL
+- [Phase 6] `git describe HEAD` → `v7.3.6`; Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Pre-patch source matches the
+  diff
+- [Phase 8] FRL training loop in
+  `hdmi_frl_perform_link_training_with_fallback` calls
+  `setup_hdmi_frl_link` then `disable_link_output` on every attempt,
+  including success
+- UNVERIFIED: no revert search beyond web results; no proof that VBIOS
+  never programs `HDMI_LINK_ENC_ENABLE` on older DCN3
 
 **YES**
 
- drivers/crypto/atmel-ecc.c | 2 ++
- 1 file changed, 2 insertions(+)
+ .../gpu/drm/amd/display/dc/core/dc_resource.c |  7 ++++++
+ drivers/gpu/drm/amd/display/dc/dce/dce_aux.c  | 12 +++++++++-
+ drivers/gpu/drm/amd/display/dc/gpio/hw_ddc.c  |  7 +++---
+ .../amd/display/dc/hwss/dcn30/dcn30_hwseq.c   |  6 +++++
+ .../amd/display/dc/hwss/dcn401/dcn401_hwseq.c |  5 +++-
+ .../display/dc/link/hwss/link_hwss_hpo_dp.c   | 23 ++++++++++---------
+ .../dc/link/protocols/link_dp_capability.c    |  3 ++-
+ 7 files changed, 46 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/crypto/atmel-ecc.c b/drivers/crypto/atmel-ecc.c
-index 075f38a67935c..0904bb47fd0a9 100644
---- a/drivers/crypto/atmel-ecc.c
-+++ b/drivers/crypto/atmel-ecc.c
-@@ -348,6 +348,7 @@ static void atmel_ecc_remove(struct i2c_client *client)
+diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_resource.c b/drivers/gpu/drm/amd/display/dc/core/dc_resource.c
+index 2c2da00138c8e..697929cc7fa0f 100644
+--- a/drivers/gpu/drm/amd/display/dc/core/dc_resource.c
++++ b/drivers/gpu/drm/amd/display/dc/core/dc_resource.c
+@@ -3010,6 +3010,11 @@ static inline int find_acquired_dio_link_enc_for_link(
  
- static const struct of_device_id atmel_ecc_dt_ids[] = {
- 	{ .compatible = "atmel,atecc508a", },
-+	{ .compatible = "atmel,atecc608a", },
- 	{ .compatible = "atmel,atecc608b", },
- 	{ }
- };
-@@ -355,6 +356,7 @@ MODULE_DEVICE_TABLE(of, atmel_ecc_dt_ids);
+ static inline int find_fixed_dio_link_enc(const struct dc_link *link)
+ {
++	/* virtual links own their link encoder directly and are never
++	 * registered into pool->link_encoders[]. */
++	if (link->connector_signal == SIGNAL_TYPE_VIRTUAL)
++		return -1;
++
+ 	/* the 8b10b dp phy can only use fixed link encoder */
+ 	return link->eng_id;
+ }
+@@ -3155,6 +3160,8 @@ static bool add_dio_link_enc_to_ctx(const struct dc *dc,
  
- static const struct i2c_device_id atmel_ecc_id[] = {
- 	{ .name = "atecc508a" },
-+	{ .name = "atecc608a" },
- 	{ .name = "atecc608b" },
- 	{ }
- };
+ 	if (enc_index >= 0)
+ 		pipe_ctx->link_res.dio_link_enc = pool->link_encoders[enc_index];
++	else
++		pipe_ctx->link_res.dio_link_enc = stream->link->link_enc;
+ 
+ 	return pipe_ctx->link_res.dio_link_enc != NULL;
+ }
+diff --git a/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c b/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c
+index 6cb5e8152cf10..4abf51c8ab52c 100644
+--- a/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c
++++ b/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c
+@@ -432,14 +432,24 @@ static bool acquire_aux_engine_without_ddc_pin(
+ 	struct dce_aux *engine,
+ 	struct ddc *ddc)
+ {
+-	(void)ddc;
+ 	if ((engine == NULL) || !is_engine_available(engine))
+ 		return false;
+ 
++	/* Open the DDC in AUX mode so the I3C PAD set_config hook runs and
++	 * enables the PAD RX (disabled by default); otherwise DPCD reads time
++	 * out even though the connector has no native I2C/DDC pin. */
++	if (ddc != NULL &&
++		dal_ddc_open(ddc, GPIO_MODE_HARDWARE,
++			GPIO_DDC_CONFIG_TYPE_MODE_AUX) != GPIO_RESULT_OK)
++		return false;
++
+ 	if (!acquire_engine(engine)) {
++		engine->ddc = ddc;
+ 		release_engine(engine);
+ 		return false;
+ 	}
++
++	engine->ddc = ddc;
+ 	return true;
+ }
+ 
+diff --git a/drivers/gpu/drm/amd/display/dc/gpio/hw_ddc.c b/drivers/gpu/drm/amd/display/dc/gpio/hw_ddc.c
+index cf9c7a2089a18..c7c98a03ba7f2 100644
+--- a/drivers/gpu/drm/amd/display/dc/gpio/hw_ddc.c
++++ b/drivers/gpu/drm/amd/display/dc/gpio/hw_ddc.c
+@@ -469,10 +469,11 @@ static enum gpio_result dal_hw_ddc_set_config_i3cpad(
+ 	switch (config_data->config.ddc.type) {
+ 	/* For ASICs with i3cpad module there is no dual pad mode for i3cpads */
+ 	case GPIO_DDC_CONFIG_TYPE_MODE_I2C:
+-		/* Enable the RX for the PAD (it is disabled by default). */
+-		REG_UPDATE(dc_i3cpad_control1, DC_I3CPAD_RXSEL, 0);
+-		return GPIO_RESULT_OK;
+ 	case GPIO_DDC_CONFIG_TYPE_MODE_AUX:
++		/* Enable the RX for the PAD (it is disabled by default). Required for
++		 * both I2C (EDID) and AUX (DPCD); without it the sink reply is never
++		 * received and the transaction times out. */
++		REG_UPDATE(dc_i3cpad_control1, DC_I3CPAD_RXSEL, 0);
+ 		return GPIO_RESULT_OK;
+ 
+ 	case GPIO_DDC_CONFIG_TYPE_POLL_FOR_CONNECT:
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_hwseq.c
+index a6144da65254c..79f40b483caf9 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_hwseq.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_hwseq.c
+@@ -961,6 +961,12 @@ enum dc_status dcn30_setup_hdmi_frl_link(
+ 		frl_phy_clock_source_id,
+ 		link->frl_link_settings.frl_link_rate);
+ 	link->phy_state.symclk_state = SYMCLK_ON_TX_ON;
++
++	/* Enable HPO link encoder */
++	link->hpo_frl_link_enc->funcs->setup_link_encoder(
++			link->hpo_frl_link_enc,
++			link->frl_link_settings.frl_num_lanes);
++
+ 	return status;
+ }
+ 
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
+index 6d839f45b0854..addcf410edf14 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
+@@ -1843,7 +1843,10 @@ void dcn401_unblank_stream(struct pipe_ctx *pipe_ctx,
+ 	}
+ 
+ 	if (dc_is_hdmi_frl_signal(pipe_ctx->stream->signal)) {
+-		if (link->link_status.link_active && link->frl_link_settings.frl_link_rate != 0)
++		bool unblank_required =
++			link->link_status.link_active && link->frl_link_settings.frl_link_rate != 0;
++
++		if (unblank_required)
+ 			pipe_ctx->stream_res.hpo_frl_stream_enc->funcs->hdmi_frl_unblank(
+ 					pipe_ctx->stream_res.hpo_frl_stream_enc,
+ 					pipe_ctx->stream_res.tg->inst);
+diff --git a/drivers/gpu/drm/amd/display/dc/link/hwss/link_hwss_hpo_dp.c b/drivers/gpu/drm/amd/display/dc/link/hwss/link_hwss_hpo_dp.c
+index 04df75114dd5b..8110481234012 100644
+--- a/drivers/gpu/drm/amd/display/dc/link/hwss/link_hwss_hpo_dp.c
++++ b/drivers/gpu/drm/amd/display/dc/link/hwss/link_hwss_hpo_dp.c
+@@ -117,16 +117,18 @@ void enable_hpo_dp_link_output(struct dc_link *link,
+ 		return;
+ 	}
+ 
+-	if (link->dc->res_pool->dccg->funcs->set_symclk32_le_root_clock_gating)
+-		link->dc->res_pool->dccg->funcs->set_symclk32_le_root_clock_gating(
+-				link->dc->res_pool->dccg,
+-				link_res->hpo_dp_link_enc->inst,
+-				true);
+-	link_res->hpo_dp_link_enc->funcs->enable_link_phy(
+-			link_res->hpo_dp_link_enc,
+-			link_settings,
+-			link->link_enc->transmitter,
+-			link->link_enc->hpd_source);
++	{
++		if (link->dc->res_pool->dccg->funcs->set_symclk32_le_root_clock_gating)
++			link->dc->res_pool->dccg->funcs->set_symclk32_le_root_clock_gating(
++					link->dc->res_pool->dccg,
++					link_res->hpo_dp_link_enc->inst,
++					true);
++		link_res->hpo_dp_link_enc->funcs->enable_link_phy(
++				link_res->hpo_dp_link_enc,
++				link_settings,
++				link->link_enc->transmitter,
++				link->link_enc->hpd_source);
++	}
+ }
+ 
+ void disable_hpo_dp_link_output(struct dc_link *link,
+@@ -231,4 +233,3 @@ const struct link_hwss *get_hpo_dp_link_hwss(void)
+ {
+ 	return &hpo_dp_link_hwss;
+ }
+-
+diff --git a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_capability.c b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_capability.c
+index 8ff364d465de0..c487c5b87dfd7 100644
+--- a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_capability.c
++++ b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_capability.c
+@@ -997,7 +997,8 @@ bool link_decide_link_settings(struct dc_stream_state *stream,
+ 		 * TODO: add MST specific link training routine
+ 		 */
+ 		decide_mst_link_settings(link, link_setting);
+-	} else if (stream->signal == SIGNAL_TYPE_VIRTUAL) {
++	} else if (dc_is_virtual_signal(stream->signal)) {
++		/* virtual signals skip link training; use a valid dummy setting. */
+ 		link_setting->lane_count = LANE_COUNT_FOUR;
+ 		link_setting->link_rate = LINK_RATE_HIGH3;
+ 	} else if (link->connector_signal == SIGNAL_TYPE_EDP) {
 -- 
 2.53.0
 
