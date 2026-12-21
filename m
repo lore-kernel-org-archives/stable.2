@@ -1,64 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874111;
-	b=H9x3QO6fsMKygvU75CYCNYJO/enDaQZhAAo9GxmTG/qWqMIcc0p27fIcu3DvmrVZqUZ8
-	 zMfXZLCpGqcSzEBV+SEItRTgUMrJqw82QB8ROMcgUStvty4wmEY7B4MHJUcDEj6Nx35Gf
-	 orYAzYEkTizuNu5hHn3wtBeiyTK1ET/v9dL7R3IYggRuCeDLeh2EMMAJLAWuUB9Qo5Pno
-	 HcdSSd1isQzd+KJYstidc0dLdRLRObAhz1RdSyNklgSFgAgZfuhhJaRL27IdwtP66IWXi
-	 QURnldg9wMRNyk5UHJtYMqhoSVybZqAFEsLAQTyk70qop1Db7ImXAWkJHhvdzGACe5w==
+	t=1797874120;
+	b=rZOCPu941eBIHvi/762Vpaucf0hmEgRBZhE472Yp8Z4RNz++f0bbMjhvJFX22ywd3LSG
+	 NoMO2xgLtLFQNjQX0lL2g7+vGvszBg9O9IiAEfNl68EAJBsGQXjOI/FmSXQLVR5BBQYua
+	 akQbYqCEPinP3rkFAXuANBq4NT5TeALgE5vwEoqibtyCnm/Kq79q9hmgE7Q0hYKqpcsSY
+	 4xig9cq8kAtVRjhpuQ3u2rrave70wejrsGLJ5E/joUOtphyESR7XtWu3wX8ncw7/C8h6Z
+	 az638lbGYOjgOji+adZo78HbPy/s4pIRTEWwi579RuGF0dZEWkEhARwbq3KQP9016PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874111;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874120;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=QS0QY0/RmkF8qTrDNnGBc7mcONvTeeK2Om0tykQlXwU=;
-	b=iWjftu1E9OoDu2qafBMh1rY7yFfxOveNYvssm6gG4FZ5GNxnp6GJOxOR+Vi7w/sicygg
-	 g157Dyz+FeLUOXSk5jVuMoHTevXzzLrMfhCTGEbbD2KmWFABY2y0xZZGkZOYr6NKC9cVY
-	 9xmiIPsr8kL5hzFZ0gBms/+X4wy4Axb4Bd6Zk2epcbK+81xglA91r+3hBROsf+TYlSQTZ
-	 TblQJ6VPQRIaibXQDF7eUaklqgAOQjeWIPgkAlRKOd/TGLwzWmNxRcS8s+NrrzREd+Q6H
-	 V/0UNwTKjifXKGI/RvciPgx1RMdfaDkmaeJU+130pnKMAIn8ezUeE52WAxG5MWk7vCg==
+	bh=W9iCpPVSjxgdXqoaaHiPp25QLXt+v2C7QyoCamRB1rg=;
+	b=aT/uj4TN1eXV3p7lvs+7g9Xvlu4tnZ7+IvPu57iFWuDdechrjt3i8d2vCYGPSBDJJEqY
+	 cXnZkLY+a8Q+UftJBYaY8ZfaX+GtKShvQ5O/ugqpOR7Z/1razvHwK82JxZrtJTOXWO1nL
+	 1CFrwqXhf5SfFyukvfkGwjWMp7jymax8LGAeQMl82FxAIrnx/0JtFeTVP6gNQPVCqGc7i
+	 vjB+dtbG/H845qcnnP3cOKi/spv6pSYpSe6PXGyDGe+SMkq2P0YS39PBXijDzRN3PsH6r
+	 rkZg5G20FDIOY5drX1qb44HCu/FnV0NhZg68yNJFITu4J8GOR0r0UPe18hTDt/JdbZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b9/gymU3";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SA88RnOS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B9BC60A44FE;
-	Mon, 21 Dec 2026 17:28:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F2760929F2;
+	Mon, 21 Dec 2026 17:28:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9/gymU3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F171F000DC;
-	Mon, 21 Dec 2026 17:28:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SA88RnOS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10B761F000DB;
+	Mon, 21 Dec 2026 17:28:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874111;
-	bh=QS0QY0/RmkF8qTrDNnGBc7mcONvTeeK2Om0tykQlXwU=;
+	s=k20260515; t=1797874120;
+	bh=W9iCpPVSjxgdXqoaaHiPp25QLXt+v2C7QyoCamRB1rg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b9/gymU3A0MAS1EKolMbioKImX/7IElLM3l3eramyQWNUp6Wq7iXx8d6Ut36/KP+H
-	 nPfSYkDringQjAaHtr3YPYC5tF+Z/QLnU2FqZa2pY0R69F9kiQljq0HaqSeDLjcwK2
-	 fb8DNtQOw1zvW3xBgzeYuSZO9YkA/4QOG6x99O1BUruJPQWSV+iwjSRk9Vnd4V4lg6
-	 9OgOt0cHc+BUvha7wHOW/UAfR/CyIIo/Xop2Xs1u3PlENU7TJzlVlkyhkd0/HuEGdi
-	 aqJjr0c0R0Hc+8qNCUGgJO/9p/X02UYLwGAgVzcsNAL2rZQvSP4mJRqxpfVXyrEL9Z
-	 yxGjtMDFsXTkQ==
+	b=SA88RnOSAmuuINnmJdK2hGHUtHt7QXsdHz9oJYVD9LMVd349eXJKL0PHIGxIN9s1E
+	 9QHlSSMZI9y8AVVK+lnST9c8arfslbRgWL0rfhQ8PwkMSeQhxJ34MqzAUNrAWpd28A
+	 0SOFPWZKTgqV7cyFkh54MYYvCBaIsL1Nf5I6EJfcwwFYUzA1/C5fmeJOb8jRAGNkg7
+	 or/4S51yqrM8M0DdQZmctJUJcsi4sjA4NCe5q/cpBkdugN039WikiNre4k3KKEfCv9
+	 qSgcfo7pw/vv9ULpfTEJ+jx/+1I6hPnkMopc1y1UNa5Cvrs0H2rOBRxYQeCnhBeF9g
+	 v3av7t6CFEmPA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pauli Virtanen <pav@iki.fi>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+Cc: Divyanshu Jha <divyanshuj2006@gmail.com>,
+	Nicolai Buchwitz <nb@tipi-net.de>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	marcel@holtmann.org,
-	johan.hedberg@gmail.com,
-	luiz.dentz@gmail.com,
+	oliver@neukum.org,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-bluetooth@vger.kernel.org,
+	linux-usb@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] Bluetooth: L2CAP: make concurrent l2cap_set_timer() refcounting safe
-Date: Mon, 21 Dec 2026 11:56:41 -0500
-Message-ID: <20261221171316.1184659-486-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: usb: cdc_ncm: add Apple Silicon MacBook Air (05ac:1903) device ID
+Date: Mon, 21 Dec 2026 11:56:46 -0500
+Message-ID: <20261221171316.1184659-491-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,263 +75,371 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pauli Virtanen <pav@iki.fi>
+From: Divyanshu Jha <divyanshuj2006@gmail.com>
 
-[ Upstream commit aba67d585b993a5a2d6c93181bd2ec50a25cf4c7 ]
+[ Upstream commit a8d0451967fc0a34c4b0c21368986a81b4e14862 ]
 
-Since l2cap_set_timer() does not check return value of
-schedule_delayed_work(), two concurrent calls may result to l2cap_chan
-refcount leak.
+The Apple Silicon MacBook Air exposes a CDC-NCM interface (05ac:1903)
+when connected host-to-host over USB-C.
 
-Change the refcounting by using mod_delayed_work() and checking its
-return value.
+The device tested is an Apple MacBook Air (13-inch, M1, 2020), Model A2337
+(MacBookAir10,1) with an Apple M1 chip. Unlike
+commit a5148bc2fa27 ("net: usb: cdc_ncm: add Apple Mac USB-C direct networking quirk")
+which hypothesized all Apple Silicon Macs share PID 0x1905 ("Mac"), this
+M1 MacBook Air exposes PID 0x1903 with iProduct string "MacBook Air".
 
-Code paths aside from l2cap_chan_busy() hold chan->lock, so this has
-little correctness impact.
+Like other Apple CDC-NCM peripherals (0x1902 and 0x1905), Apple's
+firmware omits the CDC status interrupt endpoint. This causes the
+standard cdc_ncm probe to fail with a missing endpoint error:
 
-Signed-off-by: Pauli Virtanen <pav@iki.fi>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+  cdc_ncm 1-7:1.0: bind() failure
+  cdc_ncm: probe of 1-7:1.0 failed with error -22
+
+Add device ID 05ac:1903 to cdc_devs binding to
+apple_private_interface_info so the driver bypasses the interrupt
+check and initializes host-to-host networking successfully:
+
+  cdc_ncm 1-7:1.0 usb0: register 'cdc_ncm' at usb-...,
+  CDC NCM (Apple Private), ...
+
+Relevant 'lsusb -v' descriptor output:
+
+  Device Descriptor:
+    bcdUSB               2.10
+    idVendor           0x05ac Apple, Inc.
+    idProduct          0x1903 MacBook Air
+    bcdDevice           10.01
+    iManufacturer           1 Apple Inc.
+    iProduct                2 MacBook Air
+    Configuration Descriptor:
+      Interface Descriptor:
+        bInterfaceNumber        0
+        bInterfaceClass         2 Communications
+        bInterfaceSubClass     13 CDC NCM
+        bNumEndpoints           0
+      Interface Descriptor:
+        bInterfaceNumber        1
+        bInterfaceClass        10 CDC Data
+        bNumEndpoints           2
+      Interface Descriptor:
+        bInterfaceNumber        2
+        bInterfaceClass         2 Communications
+        bInterfaceSubClass     13 CDC NCM
+        bNumEndpoints           0
+      Interface Descriptor:
+        bInterfaceNumber        3
+        bInterfaceClass        10 CDC Data
+        bNumEndpoints           2
+
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
+Signed-off-by: Divyanshu Jha <divyanshuj2006@gmail.com>
+Link: https://patch.msgid.link/20261024122051.14427-1-divyanshuj2006@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Recommendation: YES for 7.3.y.** It fixes a real but narrow refcount
-leak in a path userspace can reach. The change is four lines, applies
-cleanly to v7.3.6 with no prerequisites, and the rest of its series is
-already here.
+Backport `a8d0451967fc` to the checked-out **Linux v7.3.6** tree
+(`1a0388846138`). Its CDC-NCM driver has the Apple private-interface
+profile, but the M1 MacBook Air’s `05ac:1903` interfaces fall through to
+a generic profile that requires a status endpoint the device does not
+provide. The six-line patch applies cleanly. The author documented
+successful network-interface registration on the affected hardware.
+[Hardware report and
+patch](https://lists.openwall.net/netdev/2026/10/24/83)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject.** "Bluetooth: L2CAP:", verb "make … safe". It hardens
-  timer refcounting against concurrent callers.
-- **1.2 Tags.** Author SoB is Pauli Virtanen. Committer SoB is Luiz
-  Augusto von Dentz, the Bluetooth maintainer. There are no Reported-by,
-  Tested-by, Reviewed-by, Fixes, Link or Cc: stable tags.
-- **1.3 Body.** `l2cap_set_timer()` ignores the return value of
-  `schedule_delayed_work()`. Two concurrent calls can each take a
-  channel reference while only one work item ends up queued, so one
-  reference leaks. The author says every caller except
-  `l2cap_chan_busy()` holds `chan->lock`, so the impact is small. No
-  symptom, stack trace or version is mentioned.
-- **1.4 Hidden fix?** Yes. This is a refcount-leak fix written up as a
-  safety improvement.
-
-## Phase 2: Diff
-
-- **2.1 Scope.** One file, `include/net/bluetooth/l2cap.h`, +4/−5, only
-  in the inline `l2cap_set_timer()`. A single-function surgical change.
-- **2.2 Before and after.**
-  - Before: `if (!cancel_delayed_work(work)) hold(chan);
-    schedule_delayed_work(work, timeout);`. Cancel and schedule are two
-    separate steps.
-    - If two callers both see "not pending", both take a reference, but
-      the second `schedule_delayed_work()` returns false. That leaves 2
-      references for 1 queued work, which is a leak.
-    - The same happens if one caller's cancel succeeds (it keeps the old
-      reference) while the other's cancel fails (it takes a new one).
-  - After: take the reference first, then call `mod_delayed_work()`. If
-    it returns true, the work was already pending and already owned a
-    reference, so the new one is dropped. `mod_delayed_work()` grabs the
-    pending bit and requeues as one step (`work_grab_pending` with
-    interrupts disabled), so concurrent callers keep exactly one
-    reference per queued work.
-- **2.3 Bug class.** Reference counting: an extra `l2cap_chan_hold()`
-  with no matching put, so the channel is never freed.
-- **2.4 Fix quality.** Obviously correct. `l2cap_clear_timer()` already
-  uses the same "hold per queued instance" rule.
-  - The workqueue is unchanged: in this tree `schedule_delayed_work()`
-    already queues on `system_percpu_wq`.
-  - Disabled work behaves the same as before. Channel timers are never
-    disabled anyway; `disable_delayed_work_sync` is only used on the
-    conn timers, at l2cap_core.c:1886-1887.
-  - No new locking. Regression risk is very low.
-
-## Phase 3: Git history
-
-- **3.1 Blame.** The hold/cancel/schedule logic comes from c2ec9c1bbd17,
-  371fd8356325, 17cd3f374be6 and 6f74b6f36fc0 (2011-2012, around v3.3).
-  The pattern has been in every tree since.
-- **3.2 Fixes tag.** None, so there is nothing to follow.
-- **3.3 Series.** This is patch 14/16 of "Bluetooth: L2CAP: fix and
-  annotate l2cap_conn::chan_l locking". Upstream it is aba67d585b993.
-  - Nine series members are already in v7.3.6: patches 01–04, 06, 07
-    (878dd63b2828), 08, 11 and 16.
-  - Patches 10 and 15 are absent, and 05/09/12/13 were not checked.
-    Patch 14 does not depend on any of them; it only touches the inline
-    helper.
-- **3.4 Author.** Regular Bluetooth contributor with many L2CAP locking
-  fixes in this cycle; the maintainer applied it.
-- **3.5 Dependencies.** `system_percpu_wq` exists in this tree
-  (workqueue.h:466). `git apply --check` succeeds cleanly on v7.3.6.
-
-## Phase 4: Mailing list
-
-- **4.1 Thread.** `b4 dig` finds https://patch.msgid.link/c7b6bea07c6617
-  1e17ead1faeec6a9b07d307e00.1788013041.git.pav@iki.fi. There is a
-  single revision (v1).
-  - The only replies are BlueZ CI (build, sparse and l2cap-tester pass;
-    checkpatch notes are on other patches), the patchwork applied
-    notice, and a maintainer note about conflicts in other patches.
-  - No NAKs and no comments on patch 14.
-- **4.2 Reviewers.** Sent to linux-bluetooth and applied by the
-  maintainer. No explicit Reviewed-by.
-- **4.3 Bug report.** None. The cover letter says the bugs were found by
-  adding context-analysis lock annotations.
-- **4.4 Series.** See 3.3. Patch 14 stands alone.
-- **4.5 Stable list.** A `lei` search for `l2cap_set_timer` finds only
-  this patch and a 2012 jiffies fix. No stable discussion.
-
-## Phase 5: Code semantics
-
-- **5.1 Function.** `l2cap_set_timer()`, reached through
-  `__set_chan_timer`, `__set_ack_timer`, `__set_retrans_timer` and
-  `__set_monitor_timer`. About 30 call sites in l2cap_core.c, plus
-  l2cap_sock.c:1605.
-- **5.2 Unlocked caller.** Verified: `l2cap_sock_recvmsg()` holds only
-  `lock_sock` and calls `l2cap_chan_busy(pi->chan, 0)` at
-  l2cap_sock.c:1347.
-  - That calls `l2cap_tx(LOCAL_BUSY_CLEAR)`. If `CONN_RNR_SENT` is set,
-    it calls `__set_monitor_timer()` without `chan->lock`
-    (l2cap_core.c:2917-2933 and 2985-2998).
-  - Mainline still has this unlocked call.
-- **5.3 Racing callers.** These hold `chan->lock` and can set the same
-  timers concurrently:
-  - `l2cap_monitor_timeout()` takes the lock and drives `MONITOR_TO`,
-    which calls `__set_monitor_timer`.
-  - Receive-path `RECV_FBIT` handling calls `__set_retrans_timer`.
-- **5.4 Reachability.** Requires an ERTM channel, the local-busy state
-  (socket receive buffer was full), a userspace `recvmsg()`, and
-  incoming frames or a timer expiring at the same moment. A local
-  process can trigger it; the timing window is narrow.
-- **5.5 Similar patterns.** `l2cap_clear_timer()` already conditions its
-  put on the `cancel_delayed_work()` return value. Only the set side was
-  unsafe.
-
-## Phase 6: This tree
-
-- **6.1** The tree is v7.3.6 (Makefile 7.3.6). The buggy code is present
-  at l2cap.h:844-856.
-- **6.2** Clean apply verified. Mainline's version is identical to the
-  patch, with no later changes.
-- **6.3** No other fix for this race is present, and mainline has no
-  follow-up fixing aba67d585b993.
-
-## Phase 7: Subsystem
-
-- **7.1** Bluetooth L2CAP is IMPORTANT: it is used widely on laptops,
-  phones and embedded devices. ERTM users include classic profiles such
-  as OBEX/GOEP over L2CAP; that profile list is from memory, not
-  verified.
-- **7.2** The subsystem is very active, with heavy locking-fix churn
-  this cycle, much of it already in 7.3.y.
-
-## Phase 8: Impact and risk
-
-- **8.1 Affected users.** Bluetooth users with ERTM channels.
-- **8.2 Trigger.** A race between userspace `recvmsg()` clearing local
-  busy and the locked receive or timer paths. It is rare, can be driven
-  by an unprivileged local socket user, and depends on timing.
-- **8.3 Failure mode.** An `l2cap_chan` reference leaks and the channel
-  is never released. That is a memory/resource leak per hit, not a
-  crash. Severity is LOW-MEDIUM.
-- **8.4 Risk vs. benefit.** Benefit is low-moderate: it closes a real
-  refcount leak on a userspace-reachable path. Risk is very low: a four-
-  line inline change using standard workqueue semantics. The balance
-  favours backporting.
-
-## Phase 9: Synthesis
-
-**For:**
-- A verified unlocked concurrent caller exists in this tree, so the
-  refcount bug is real.
-- The fix is tiny, obviously correct, maintainer-applied and CI-tested.
-- No dependencies, clean apply, and the code has been there since around
-  v3.3.
-- The rest of the series is already in 7.3.6.
-
-**Against:**
-- The author says it has "little correctness impact".
-- There is no report or reproducer.
-- The worst outcome is a leak, not a crash.
-
-**Unresolved:** how often this happens in practice is unknown.
-
-**Stable rules:**
-
-| Rule | Result |
+| Step | Record: |
 |---|---|
-| 1. Obviously correct and tested | PASS (CI l2cap-tester; in mainline
-since Sept 2026) |
-| 2. Fixes a real bug | PASS (verified unlocked caller) |
-| 3. Important issue | PASS, marginally (refcount leak) |
-| 4. Small and contained | PASS (+4/−5, one function) |
-| 5. No new features or APIs | PASS |
-| 6. Applies to this tree | PASS (`git apply --check`) |
+| 1.1 Subject | Subsystem `net: usb: cdc_ncm`. Action `add`. The intent
+is to match the MacBook Air’s USB product ID to the existing Apple
+profile. |
+| 1.2 Tags | `Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>` · `Signed-
+off-by: Divyanshu Jha <divyanshuj2006@gmail.com>` · `Link: https://patch
+.msgid.link/20261024122051.14427-1-divyanshuj2006@gmail.com` · `Signed-
+off-by: Jakub Kicinski <kuba@kernel.org>`. No `Fixes`, `Reported-by`,
+`Tested-by`, `Acked-by`, or stable `Cc` trailer. |
+| 1.3 Body | The author identified a 13-inch M1 MacBook Air, model A2337
+(`MacBookAir10,1`). Its descriptors show zero endpoints on NCM control
+interfaces **0 and 2**, and two endpoints each on data interfaces **1
+and 3**. The author reported bind failure before the patch and `usb0`
+registration afterward. The test kernel version was unspecified.
+[Original submission](https://lists.openwall.net/netdev/2026/10/24/83) |
+| 1.4 Hidden fix | The subject describes a device-ID addition. The body
+explicitly documents its user-visible purpose: recovering a USB network
+interface that fails to register. |
 
-**Exception categories:** none.
+### Phase 2 — Diff
 
-**Decision:** the fix is small and safe, has no dependencies, and closes
-a real refcount leak in a path userspace can reach. It also keeps 7.3.y
-consistent with the rest of this series, which is already here.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `drivers/net/usb/cdc_ncm.c`, **6
+additions, 0 deletions**. Only the `cdc_devs[]` table changes. |
+| 2.2 Before and after | During normal USB probe, the generic NCM match
+selects `cdc_ncm_info`. The two new entries take precedence for
+`05ac:1903` interfaces 0 and 2 and select
+`apple_private_interface_info`. [Local ID table and generic
+fallback](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:2001) |
+| 2.3 Mechanism | `cdc_ncm_bind_common()` requires bulk IN and OUT for
+both profiles. It requires a status endpoint only when `FLAG_LINK_INTR`
+is set. The generic profile sets that flag. The Apple private profile
+omits it. [Endpoint check](/home/sasha/linux-
+cve/drivers/net/usb/cdc_ncm.c:937) · [Profile
+definitions](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:1918) |
+| 2.4 Quality | The USB match macro checks vendor, product, and
+interface number. Both entries correspond to control interfaces in the
+descriptor dump. The patch reuses the full Apple profile, including its
+existing `FLAG_SEND_ZLP` behavior. Regression exposure is confined to
+those matches. [Match definition](/home/sasha/linux-
+cve/include/linux/usb.h:1077) |
 
-## Verification
+### Phase 3 — Git history
 
-- [Phase 1] Read the upstream commit aba67d585b993 via `git show`: tags
-  are the two SoBs only.
-- [Phase 2] Diff is +4/−5 in `l2cap_set_timer()`. Confirmed
-  `schedule_delayed_work()` uses `system_percpu_wq` in this tree
-  (workqueue.h:857).
-- [Phase 3] `git blame` puts the code in 2011-2012 (c2ec9c1bbd17,
-  17cd3f374be6, 371fd8356325, 6f74b6f36fc0).
-- [Phase 3] Subject search over v7.3..HEAD: nine of the eleven series
-  patches checked are present (07/16 is 878dd63b2828). Patches 10 and 15
-  are absent.
-- [Phase 3] `git apply --check` of the format-patch succeeds on v7.3.6.
-- [Phase 4] `b4 dig` and the saved thread: single v1, patch 14/16, no
-  reviewer comments or NAKs, CI passed (including l2cap-tester), applied
-  to bluetooth-next by Luiz.
-- [Phase 4] `lei` lore search for `l2cap_set_timer`: no stable requests
-  or related reports.
-- [Phase 5] Verified `l2cap_sock_recvmsg()` calls `l2cap_chan_busy(…,
-  0)` under `lock_sock` only. Verified `l2cap_tx` LOCAL_BUSY_CLEAR calls
-  `__set_monitor_timer()`. Verified `l2cap_monitor_timeout()` takes
-  `chan->lock`.
-- [Phase 5] Channel timers are never disabled; only the conn timers use
-  `disable_delayed_work_sync`.
-- [Phase 6] Mainline `l2cap_set_timer()` matches the patch, and there is
-  no follow-up fix.
-- UNVERIFIED: what else a leaked `l2cap_chan` keeps alive (for example
-  its membership in the global channel list).
-- UNVERIFIED: how often the race happens in practice; no reports were
-  found.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The original driver, `900d495a189d` (first released in
+v2.6.38), required a status endpoint. `3ec8d7572a69` (v6.11) introduced
+the conditional check and Apple private profile. `a5148bc2fa27` (v7.1)
+added Mac PID `1905`, and `746fc0787f61` (v7.3) added `1902`. This is a
+missing hardware ID. The first kernel on which someone observed the
+`1903` failure is unknown. |
+| 3.2 Fixes target | No `Fixes:` target. I inspected the body’s
+reference, `a5148bc2fa27`, and verified it is an ancestor of local
+`HEAD`. It added entries specifically for `1905`. |
+| 3.3 File history | The relevant follow-up was the analogous `1902`
+addition. The latest local file change, `8b70445ba6d5`, concerns
+transmit-side netpoll handling. The candidate is a standalone patch. |
+| 3.4 Author | The scoped `drivers/net/usb/` author search found this
+candidate upstream and no earlier commit by Divyanshu Jha in the local
+history. `MAINTAINERS` names Oliver Neukum for USB CDC Ethernet and
+Jakub Kicinski among the networking maintainers. [USB CDC
+maintainership](/home/sasha/linux-cve/MAINTAINERS:28189) · [Networking
+maintainership](/home/sasha/linux-cve/MAINTAINERS:18896) |
+| 3.5 Prerequisites | The conditional endpoint check, Apple profile,
+match macro, and neighboring Mac entries all exist locally. No
+prerequisite patch is needed. |
+
+### Phase 4 — Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` found v1 by patch ID. Nicolai
+Buchwitz requested the exact model, descriptors, probe logs, and a
+correction to the table name in the message. Jakub Kicinski invited
+resubmission to `net` and explicitly identified pure ID additions as
+acceptable for stable. V2 supplied the evidence and retained the same
+six-line change. V2 is the revision linked to the commit. I found no
+technical NAK. [V1 discussion](https://lore.landau.one/lkml/aee715a0295e
+51cf132e8897459ebb19@tipi-net.de/T/) · [V2 thread](https://lore-
+kernel.gnuweeb.org/linux-
+usb/179323440682.1500896.2425926317481165612.git-patchwork-
+notify@kernel.org/T/) |
+| 4.2 Reviewers and recipients | `b4 dig -w` confirmed Oliver Neukum and
+`netdev` were addressed, with Buchwitz, the networking maintainers,
+`linux-usb`, and `linux-kernel` included. Buchwitz supplied the review
+tag. Kicinski participated directly. [Review exchange](https://lore.land
+au.one/lkml/aee715a0295e51cf132e8897459ebb19@tipi-net.de/T/) |
+| 4.3 Bug report | The submission itself contains the hardware report
+and before-and-after logs. It documents one tested machine. The success
+excerpt establishes registration on interface 0. Independent testing,
+registration on interface 2, and packet transfer were not separately
+demonstrated. [Hardware
+report](https://lists.openwall.net/netdev/2026/10/24/83) |
+| 4.4 Series | V1 and v2 are revisions of one patch. The posted diff and
+the upstream commit contain the same two table entries. [V2 submission
+and changelog](https://lore-kernel.gnuweeb.org/linux-
+usb/179323440682.1500896.2425926317481165612.git-patchwork-
+notify@kernel.org/T/) |
+| 4.5 Stable discussion | Kicinski’s stable-suitability comment is
+verified. Searches of the stable archive did not establish a separate
+nomination or objection. Direct archive access was intermittent, so that
+search is inconclusive. [Maintainer’s reply](https://lore.landau.one/lkm
+l/aee715a0295e51cf132e8897459ebb19@tipi-net.de/T/) |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions changed | None. The changed object is the static
+`cdc_devs[]` table. |
+| 5.2 Callers and context | `cdc_ncm_driver.id_table` references the
+table. During interface probe, USB core’s `usb_match_id()` returns the
+first matching static entry and passes it to the driver’s `usbnet_probe`
+callback. [USB probe](/home/sasha/linux-
+cve/drivers/usb/core/driver.c:345) · [First-match
+lookup](/home/sasha/linux-cve/drivers/usb/core/driver.c:817) · [Driver
+registration](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:2136) |
+| 5.3 Callees | `usbnet_probe()` takes `driver_info` from the matched
+entry and calls its bind callback. Both profiles use `cdc_ncm_bind()`,
+which calls `cdc_ncm_bind_common()`. That function finds the endpoints
+and enforces the profile’s requirements. A bind error exits probe before
+`register_netdev()`. [Bind dispatch](/home/sasha/linux-
+cve/drivers/net/usb/usbnet.c:1822) · [NCM bind](/home/sasha/linux-
+cve/drivers/net/usb/cdc_ncm.c:1067) · [Network
+registration](/home/sasha/linux-cve/drivers/net/usb/usbnet.c:1906) |
+| 5.4 Reachability | Connecting the Mac in the reported USB-C networking
+mode reaches the driver through ordinary USB enumeration and interface
+probe. No userspace networking command is needed to reach the failing
+check. [USB interface creation](/home/sasha/linux-
+cve/drivers/usb/core/message.c:2275) · [Observed
+probe](https://lists.openwall.net/netdev/2026/10/24/83) |
+| 5.5 Similar patterns | The local `1902` and `1905` entries select the
+same private profile for interfaces 0 and 2. The iPhone and iPad entries
+also distinguish private from tethering interfaces. [Existing Apple
+matches](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:2001) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, consistent with
+the Makefile. The local table lacks `1903`, and the generic profile
+still requires the missing status endpoint. |
+| 6.2 Backport difficulty | **Clean apply.** The local `cdc_ncm.c` and
+the candidate’s upstream parent have the identical Git blob
+`3bd7cb66f3fc`. `git apply --check --index` succeeded on the upstream
+diff. No adjustment is needed. |
+| 6.3 Equivalent fixes | A local USB-network-driver ID search found no
+`0x1903`. The scoped file-history search found no MacBook Air fix. The
+existing Mac matches specify different product IDs. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this decision. The change affects
+a hardware-specific match in the USB CDC-NCM network driver. |
+| 7.2 Activity | The latest 20 local `drivers/net/usb/` commits include
+USB-network fixes through November 23, 2026. The most recent CDC-NCM
+change addressed netpoll. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Linux hosts using `CONFIG_USB_NET_CDC_NCM` with a
+Mac presenting `05ac:1903` in the reported USB-C mode. The driver
+depends on `USB_USBNET`. [Local Kconfig](/home/sasha/linux-
+cve/drivers/net/usb/Kconfig:258) |
+| 8.2 Trigger | Ordinary probe of the authorized device with the
+reported endpoint layout. The failure follows from the descriptor and
+selected flags, without a timing window. A user with physical access can
+initiate the connection. |
+| 8.3 Severity | **MEDIUM overall, with complete loss of this networking
+function on the reported device.** The local missing-endpoint path logs
+`bind() failure` and returns `-ENODEV` (`-19`). The author’s log gives
+`-22`. I could verify the bind failure mechanism, but could not
+reconcile that numeric difference with this checkout. [Local error
+return](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:987) · [Reported
+log](https://lists.openwall.net/netdev/2026/10/24/83) |
+| 8.4 Risk–benefit | **High benefit for the affected hardware, very low
+regression risk.** The change enables interface registration using an
+established profile, with the match limited to one vendor/product pair
+and two interface numbers. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The evidence for backporting is the documented probe
+failure and successful registration, the descriptor-to-table match, two
+local Mac precedents, maintainer review, and exact applicability. The
+limits are one documented hardware test, no independent packet-transfer
+result, and the unexplained errno difference. The local code establishes
+the endpoint rejection independently of the reported error number.
+
+**9.2 Record:** The checked-out stable rules explicitly admit device-ID
+additions and hardware quirks. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15)
+
+| Criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **PASS** — both entries match the
+submitted descriptors, and the author documented successful registration
+on the A2337. |
+| 2. Real user-visible bug | **PASS** — bind failure prevents the USB
+network device from appearing. |
+| 3. Important issue | **PASS** — complete loss of the affected USB
+networking function, covered by the hardware exception. |
+| 4. Small and contained | **PASS** — six added lines in one static
+table. |
+| 5. No new feature or API | **PASS** — the entries select an existing
+driver profile. |
+| 6. Applies to the local tree | **PASS** — identical preimage and
+successful index-aware dry run. |
+
+**9.3 Record:** The exception is a **new USB device ID in an existing
+driver**, selecting an existing hardware workaround.
+
+**9.4 Record:** The technical evidence supports taking the upstream
+change verbatim for the checked-out v7.3.6 tree.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked `HEAD`, the version tag, and Makefile. Located the exact
+candidate with path-limited Git searches. Read its full message, author,
+commit metadata, and trailers. |
+| 2 | Inspected the complete diff, file list, numstat, USB match macro,
+profile flags, and endpoint guard. A descriptor-to-table comparison
+verified that the added entries are exactly `05ac:1903` interfaces 0 and
+2 and precede the generic match. |
+| 3 | Blamed the endpoint guard, Apple profile, and adjacent IDs. Read
+the original driver and three Apple commits. Checked release-tag and
+local ancestry with `git merge-base --is-ancestor`. Searched the file
+and author histories and checked `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Intermittent HTTP 503 responses
+interrupted the first revision lookup. A retry identified v2. Direct
+lore fetches were unavailable, so I verified both revisions, review
+comments, recipients, and the hardware report through archived copies of
+the original mail. Web and `lei` stable-list searches established no
+separate stable-specific discussion. [V1 thread](https://lore.landau.one
+/lkml/aee715a0295e51cf132e8897459ebb19@tipi-net.de/T/) · [V2
+thread](https://lore-kernel.gnuweeb.org/linux-
+usb/179323440682.1500896.2425926317481165612.git-patchwork-
+notify@kernel.org/T/) |
+| 5 | Semcode was unavailable. Used source searches and direct reads to
+trace USB enumeration, ID lookup, bind dispatch, endpoint validation,
+error propagation, and netdev registration. Compared the neighboring
+Apple entries. |
+| 6 | Compared local and upstream-parent blob IDs, searched local driver
+IDs and history for an equivalent fix, and ran `git diff --check` and
+`git apply --check --index`. Both checks passed. The driver file was
+left untouched. |
+| 7 | Checked the USB CDC and networking maintainer entries and read the
+20 most recent local USB-network-driver commits. |
+| 8 | Checked Kconfig, the module build rule, USB probe authorization,
+and local errno definitions. Compared the local failure and registration
+paths with the author’s reported logs. The numeric discrepancy remains
+unverified. |
+| 9 | Checked the six criteria against the local stable rules and the
+evidence above. Verification here was source analysis and a patch-
+application dry run. I did not perform a local kernel build, hardware
+test, or traffic test. |
 
 **YES**
 
- include/net/bluetooth/l2cap.h | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ drivers/net/usb/cdc_ncm.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
-index 9dc7fc5b2a275..84d024900385d 100644
---- a/include/net/bluetooth/l2cap.h
-+++ b/include/net/bluetooth/l2cap.h
-@@ -853,12 +853,11 @@ static inline void l2cap_set_timer(struct l2cap_chan *chan,
- 	BT_DBG("chan %p state %s timeout %ld", chan,
- 	       state_to_string(chan->state), timeout);
- 
--	/* If delayed work cancelled do not hold(chan)
--	   since it is already done with previous set_timer */
--	if (!cancel_delayed_work(work))
--		l2cap_chan_hold(chan);
-+	l2cap_chan_hold(chan);
- 
--	schedule_delayed_work(work, timeout);
-+	/* put(chan) if timer was already queued so it already has a ref */
-+	if (mod_delayed_work(system_percpu_wq, work, timeout))
-+		l2cap_chan_put(chan);
- }
- 
- static inline bool l2cap_clear_timer(struct l2cap_chan *chan,
+diff --git a/drivers/net/usb/cdc_ncm.c b/drivers/net/usb/cdc_ncm.c
+index 3c6ac561fe863..e92dc7f011ea7 100644
+--- a/drivers/net/usb/cdc_ncm.c
++++ b/drivers/net/usb/cdc_ncm.c
+@@ -2022,6 +2022,12 @@ static const struct usb_device_id cdc_devs[] = {
+ 	{ USB_DEVICE_INTERFACE_NUMBER(0x05ac, 0x1902, 2),
+ 		.driver_info = (unsigned long)&apple_private_interface_info,
+ 	},
++	{ USB_DEVICE_INTERFACE_NUMBER(0x05ac, 0x1903, 0),
++		.driver_info = (unsigned long)&apple_private_interface_info,
++	},
++	{ USB_DEVICE_INTERFACE_NUMBER(0x05ac, 0x1903, 2),
++		.driver_info = (unsigned long)&apple_private_interface_info,
++	},
+ 	{ USB_DEVICE_INTERFACE_NUMBER(0x05ac, 0x1905, 0),
+ 		.driver_info = (unsigned long)&apple_private_interface_info,
+ 	},
 -- 
 2.53.0
 
