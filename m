@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797812712;
-	b=K7JL5CgWJ4P+jN4ngwsiWTthyAZ9fTj0OhntujNnDDY+T1vtUw1gw+zv0bzmd+uJ4fXu
-	 qL+yoaumroB6UnM7cB/X7rVLHx6ND5FV4HCOEKnX1+VOGJbhoBU1udpfV5iVEAHHqCRmh
-	 e0ApmTnShx8rVWD75ki7EBy87b/ZhJEyoMCkRNlI4PM7lJKbGaPT9GqbrvA0p+mUmK7Xm
-	 bvvqFMgXTia5ihYFH8IMcHcFBa5RUMXesNV1XDgfZShXuDrrXfhjdKgctJ5qpZjLLu1cg
-	 Fgj/t+B7qUwcLax9JOxVsnfZ/OVilaPYTmGrtv6wAVllGymhAwBj5GhYvqJlSjc5ZgA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797812712;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GFN6atq7SJ+yG69rC4kmaglGYnHh9MLXiIqScFHgD6A=;
-	b=RgwAoDN0jJU1pkbm1DSatyAgFtXY5aa1BsUeqWnxpuxWR9aoq+xPe7Jel0Dpd9lKqW/x
-	 8Rr2ssetELgcizk3O/EOtZhmedpqEwcy9sYMd+Jzmc/aMDVJy5eHt43ZOy522D6+E9VMb
-	 aOv0J964R3saRuTy8eXAxucjI3SU8pHO6L6QahcMaBXJJSwl1jKC4U9t6l5XzEGGmi68I
-	 +/6jyGu9Ri18+HnDnMAx0ckbiHkqvI4+oI1RkC+hclHE67j+Ce60ZT2XNsAPOHLseiBXa
-	 2iy4w7Z5qkifhdLmbF8Y6bsYO8cAtiMHj4zsAG6iy2Q8xqImZobzbgbtYL6RUU8E13A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rc2Df8oZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797813347;
+	b=jwv+p0X9eDL/gmHyc+BiXKOxeWRvCC5peXbBCv5vd+WWsS3pgDVU4UAxYypzkrUntWe6
+	 yL+NpTV0rN4ZnY3C4S3Ml1K7vmIkQ/smeQSzYzlmwXZ8F3TAWOU65p9T3a7MIqYAVCR+4
+	 IYO7z/yKFhD9Nb5YKHAzS3+Ch3Ouv2e8GjoknngqFPKntIVlzaPhwVRuEFjESSQcMe1c+
+	 BXwL1P4PLXUnOc2Ow3cAitRfanC1mes2UHxulLIX9elIDllqwVs3MWXCvftOFEVhatZdM
+	 CRZOqPZflxG1k8Ew4u18pI4+ZWQqeMuYpJQi1ZCwS6J55AXrV2dbx5RuHxTAXpxkAJA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797813347;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZPz+dsRw7iG52bLDMmrvEuVAYFULXcKdT3uc1ASRlT8=;
+	b=Y6DSyJVycYklvjSD26OofwOJgJEbUoJMal82uP/bakHi3LTp+enk6QFL0rOC9boLsLBP
+	 n4Vdk+n4Shh6NREv0PPzQV/Az4RPR5fvjfh1YrozXsibFu3hzjN3bdXp+qnCrpz8mVdAk
+	 69Db/ioOHl6qmcz3HypIQuKUIApGXYv3Sm4I3NhiKHM43i6kOZM7JJWIBVUtkVKuI8lg4
+	 Ha0Da0JARRlooXewk58VK4YS45PFBnzuIYEcEitsruO3xqA2hnB34chTeKtXAAmnH69MQ
+	 +LNWxHTdgy1XE2iZ2r3RguCE3HqP/29s+w4eUczCsPwoPU89cV6yONr7YmD6dyowc/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iav.lv;
+	spf=pass smtp.mailfrom=iav.lv;
+	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=HKAerDrb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.11
+Received: from sender-op-o11.zoho.eu (sender-op-o11.zoho.eu [136.143.169.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BF0606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 00:25:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE47606A334;
+	Mon, 21 Dec 2026 00:35:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DE47606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rc2Df8oZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18F961F000D9;
-	Mon, 21 Dec 2026 00:25:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797812711;
-	bh=GFN6atq7SJ+yG69rC4kmaglGYnHh9MLXiIqScFHgD6A=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Rc2Df8oZUdADCL8nXMEjSbPZy00ixDFVcEkImjf1UDuNA84V8svZ4oOvrkQqVXQpq
-	 qncJ0yWrMw2jguLu6N8G9C1ojUeGZNy1tR+hTYFf2TG6lYjJTaVS1q3aGW3Pxxe8c5
-	 IzIN/tV7RmbVg1sKJc3jKO5nmhcX1Dvxcn0USg3h1H5/Rps+YMmBi0r2epvGm/BMPr
-	 tJRMM0+oY7i2oea1V67uiaOMdXT1cXFXiZXS1q3MIV2bJajErTFI/WMzXXCrGU1+le
-	 /3JuZvFZEmZWBCa8erbYEhOuvgiKtLoq4jSdwFg20JBKr0M/+GPZU65bOIt1dfdTwK
-	 VeO1dJ91quI7w==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Vitor Soares <vitor.soares@toradex.com>,
-	Francesco Dolcini <francesco.dolcini@toradex.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	Advait Dhamorikar <advaitd@mechasystems.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] pmdomain: imx8mp-blk-ctrl: fix suspend/resume order
-Date: Sun, 20 Dec 2026 19:25:10 -0500
-Message-ID: <20261221002503.242622-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122050-crept-gizmo-499e@gregkh>
-References: <2026122050-crept-gizmo-499e@gregkh>
+	dkim=pass (1024-bit key, unprotected) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=HKAerDrb
+ARC-Seal: i=1; a=rsa-sha256; t=1797813305; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=eN0elXgyuMqkSn5roZnvE6aVHCX9762xPZMBwCPFPppAnN9rsTy3u9XQLCDk+fO8xVSbGYnVeGyjLmF9ay1joJjVRtYQcg5sTvgC74ROVQ2e6pLhJ+i5OX7kL84tbVtSSbeTns9m/IbMk4SNnHOlvNAJh5EfptUr4PAcmhkUuwE=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1797813305; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=ZPz+dsRw7iG52bLDMmrvEuVAYFULXcKdT3uc1ASRlT8=; 
+	b=WlRZdGfFo+v0nLS2Eir/I/zLdNWKZT5lQpAxml9imLg2p3CCZiNKwq8HPtT5TZaq92z7L1H2ULI8T09bEEjLfuighHS2JJr/8UWWAoQSzkx1Q9G8ZmVcNYdrfk8j9p5kmjJnUtW++fenvLdXRDWG3yNKg/I+vdB6OaytwgyhK6E=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=iav.lv;
+	spf=pass  smtp.mailfrom=iav@iav.lv;
+	dmarc=pass header.from=<iav@iav.lv>
+DKIM-Signature: a=rsa-sha256; b=HKAerDrb+K18UT80m1tRzWsR7CXYId1qMHmziggHhU75r1bAY00G8/nmiyLXQ5bfsbFF4FAegWi6OZhsL59ORgkFvRSbLXMq4S+B1zPgC5cVVyqFkULCRM4ctS9IwlrbR2SeOR2/bH+CZppR93MCJ8KI9iQvRSNBmI+koiFTVnA=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=ZPz+dsRw7iG52bLDMmrvEuVAYFULXcKdT3uc1ASRlT8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1797813303234227.26450810647134;
+	Mon, 21 Dec 2026 01:35:03 +0100 (CET)
+Date: Mon, 21 Dec 2026 02:35:00 +0200
+From: Igor Velkov <iav@iav.lv>
+To: Willem de Bruijn <willemb@google.com>
+Cc: netdev-bot+sashiko@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shenwei.wang@nxp.com, f.fainelli@gmail.com, kmehltretter@gmail.com, xiaoning.wang@nxp.com, netdev@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net] net: phy: realtek: restore the RTL8211F interrupt enable on resume
+Message-ID: <20261221-010353-re-willem-rtl8211f@iav.lv>
+In-Reply-To: <willemb.10497252ac82b@google.com>
+References: <20261213-b4-rtl8211f-iner-v1-1-43b0b9e619ac@iav.lv> <179734835269.3136.6403872952382996258@kernel.org> <20261215-194226-re-c732d033@iav.lv> <willemb.10497252ac82b@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,125 +64,17 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Vitor Soares <vitor.soares@toradex.com>
+On Fri, Dec 18, 2026 at 15:06 -0500, Willem de Bruijn wrote:
+> If this is causing real reported issues for this device (only) and a
+> higher level fix has obvious risk to untested HW, then we can take as is.
 
-[ Upstream commit f7185c1b07dc2441d2d8a659f224e27edca04d0d ]
+The higher level fix is stalled: Biju has been waiting for Marvell on
+the mv643xx_eth case since April and offers the series to whoever
+takes it over [1]. I have no mv643xx hardware to settle that.
 
-As in imx8m-blk-ctrl, the GPC domains behind the HSIO and HDMI blk-ctrl
-are driven through the virtual devices from
-dev_pm_domain_attach_by_name(), which have no parent and no device link
-to the blk-ctrl or its consumers, so nothing orders them in dpm_list.
+[1] https://lore.kernel.org/all/OSZPR01MB6600327E9F971ABDDDBB70E6865A2@OSZPR01MB6600.jpnprd01.prod.outlook.com/
 
-On Verdin iMX8MP, with the phy-fsl-imx8m-pcie module loaded after the
-HSIO blk-ctrl has probed, the virtual devices are suspended before the
-PCIe PHY, and the CPU hangs in genpd_suspend_noirq() of
-32f00000.pcie-phy with the HSIO bus domain already off. The system
-never completes suspend to mem.
-
-Add a stateless device link from the blk-ctrl to each virtual device,
-bus domain included, so they are suspended after and resumed before the
-blk-ctrl and its consumers.
-
-Fixes: 556f5cf9568a ("soc: imx: add i.MX8MP HSIO blk-ctrl")
-Cc: stable@vger.kernel.org
-Co-developed-by: Francesco Dolcini <francesco.dolcini@toradex.com>
-Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
-Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
-Reviewed-by: Peng Fan <peng.fan@nxp.com>
-Tested-by: Advait Dhamorikar <advaitd@mechasystems.com>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/soc/imx/imx8mp-blk-ctrl.c | 29 +++++++++++++++++++++++++++--
- 1 file changed, 27 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/soc/imx/imx8mp-blk-ctrl.c b/drivers/soc/imx/imx8mp-blk-ctrl.c
-index 5357711b2584c..bac93db9271e7 100644
---- a/drivers/soc/imx/imx8mp-blk-ctrl.c
-+++ b/drivers/soc/imx/imx8mp-blk-ctrl.c
-@@ -557,6 +557,17 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, PTR_ERR(bc->bus_power_dev),
- 				     "failed to attach bus power domain\n");
- 
-+	/*
-+	 * Make the genpd virtual devices suppliers of the blk-ctrl so that
-+	 * they are suspended after and resumed before the blk-ctrl and all
-+	 * its consumers.
-+	 */
-+	if (!device_link_add(dev, bc->bus_power_dev, DL_FLAG_STATELESS)) {
-+		ret = dev_err_probe(dev, -EINVAL, "failed to link to bus\n");
-+		dev_pm_domain_detach(bc->bus_power_dev, true);
-+		return ret;
-+	}
-+
- 	bc->power_off = bc_data->power_off;
- 	bc->power_on = bc_data->power_on;
- 
-@@ -613,6 +624,15 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
- 			goto cleanup_pds;
- 		}
- 
-+		if (!device_link_add(dev, domain->power_dev, DL_FLAG_STATELESS)) {
-+			ret = -EINVAL;
-+			dev_err_probe(dev, ret, "failed to link to %s\n",
-+				      data->gpc_name);
-+			dev_pm_genpd_remove_notifier(domain->power_dev);
-+			dev_pm_domain_detach(domain->power_dev, true);
-+			goto cleanup_pds;
-+		}
-+
- 		domain->genpd.name = data->name;
- 		domain->genpd.power_on = imx8mp_blk_ctrl_power_on;
- 		domain->genpd.power_off = imx8mp_blk_ctrl_power_off;
-@@ -623,6 +643,7 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
- 		ret = pm_genpd_init(&domain->genpd, NULL, true);
- 		if (ret) {
- 			dev_err_probe(dev, ret, "failed to init power domain\n");
-+			device_link_remove(dev, domain->power_dev);
- 			dev_pm_genpd_remove_notifier(domain->power_dev);
- 			dev_pm_domain_detach(domain->power_dev, true);
- 			goto cleanup_pds;
-@@ -666,10 +687,12 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
- cleanup_pds:
- 	for (i--; i >= 0; i--) {
- 		pm_genpd_remove(&bc->domains[i].genpd);
-+		device_link_remove(dev, bc->domains[i].power_dev);
- 		dev_pm_genpd_remove_notifier(bc->domains[i].power_dev);
- 		dev_pm_domain_detach(bc->domains[i].power_dev, true);
- 	}
- 
-+	device_link_remove(dev, bc->bus_power_dev);
- 	dev_pm_domain_detach(bc->bus_power_dev, true);
- 
- 	return ret;
-@@ -686,12 +709,14 @@ static int imx8mp_blk_ctrl_remove(struct platform_device *pdev)
- 		struct imx8mp_blk_ctrl_domain *domain = &bc->domains[i];
- 
- 		pm_genpd_remove(&domain->genpd);
-+		device_link_remove(&pdev->dev, domain->power_dev);
- 		dev_pm_genpd_remove_notifier(domain->power_dev);
- 		dev_pm_domain_detach(domain->power_dev, true);
- 	}
- 
- 	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
- 
-+	device_link_remove(&pdev->dev, bc->bus_power_dev);
- 	dev_pm_domain_detach(bc->bus_power_dev, true);
- 
- 	return 0;
-@@ -708,8 +733,8 @@ static int imx8mp_blk_ctrl_suspend(struct device *dev)
- 	 * can power down our domains and more importantly power them up again
- 	 * after resume, without tripping over our usage of runtime PM to
- 	 * control the upstream GPC domains. Things happen in the right order
--	 * in the system suspend/resume paths due to the device parent/child
--	 * hierarchy.
-+	 * in the system suspend/resume paths due to the device links to the
-+	 * genpd virtual devices added in probe.
- 	 */
- 	ret = pm_runtime_get_sync(bc->bus_power_dev);
- 	if (ret < 0) {
--- 
-2.53.0
-
+Igor
