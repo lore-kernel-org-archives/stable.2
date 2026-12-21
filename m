@@ -1,87 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797881698;
-	b=VpFSUI5g58HNjnYAeKlWDHhnqo7SHNvZzr3lw+Zsv3GY+t5VBw6Kwko1NJ93ABroRzby
-	 ynkXu4YMXkpblc32nAkoeFL/NiH1z/K3P0u0XrGeR1SIH8+UB+UF/f+q+kx85cHLzb3VB
-	 h4kKgMABjijkperLRTN5gtMWqoa7kCHLgav+CkNYhmPPrlTl963bLR0RYW8KzMdYYpyJ6
-	 HJCg/SxlmHzw65RQ02bu+jZD592kTyi6WONorcASrLEPEYtvjC8/EMPoskQZGWFdsUfP5
-	 u1Fl4cQsJaAj4LUnrywdrOre/uUjNtd/GGYSxl1vOXLf1gcxph8g3gLO+AGDtSF1pEA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797881698;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=j3l8Vy1w4LCBw2wpZ810w2sEu4yUGw8K92ZigKavyCY=;
-	b=CWisj/fuq/4ik1TFNOSaUMIHj0MYBu1uMwQozdpH/tP6DRLZFv8Mpo2hoT0+iOO9E9dB
-	 gFPLwqj0B20hkDPVis+IXHm5Ae1JJ47GlbmjSs6RMUwEZ9/1pZCkOysGL+MTE7CaTD8qu
-	 25065MBQxWQh8qfYK1H1qCp6DN9OAEpywPuluJOVlq5AEPLiCm24MabF7WUcp1Ov3Vnn7
-	 D89XIBy2iTOHkAmQ2vMFW3QNerMdwdwIifgAgGjJqqSXd/q0wSSP5wUfHNVB1fhmM2ihn
-	 QAtFAHeL+ZxSbScBluEkLjqxNtXNxe9D/CYyz8RvH11qIWeG2gveZovUSbHqNCYhXAQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=noaOo5BY;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797882165;
+	b=1zRKkip+1TWeg5YDET7qocxLj09IZsxXclJ5OMrLU7ndRG4ssJrTjQHxe6fQR+YHYNYA
+	 q3tTwrBUc1Dz/vAU0LVFMo6Xhk+9cAz5Rqv1jhZ+cV4iJ4VnaH6btK044JItspD4guga2
+	 BWFLQUaDfjD9uIzJs+QFP6Hh6yAUcflkWtBi+mcfwjolms8GAGldXLOG5/0l1Qu4NVmL4
+	 YDWDWi5hqsXJ41JRSnRg4ZhE/GlOmIFaiFX9GmnbcjTNgixWMCHceZZBdRMg2eHVZ2EVr
+	 CdlzgZIjbhoeYaV36YPOBJk3Mow+SDGjX/GfF3hF9ESuv/g2EoUKC5e5cd8ipa3u1UQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797882165;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=gz4hfB80OGf1BOEzuUTSfpm0HOj4KvVP+CFC1xXDgyE=;
+	b=Usv2SclQoZjD/pAh+yIOfOZamma8gVV9AoF1pZ14h3HxxjFIq2pzsJ/eokVHKZ4rG15f
+	 5dUUF8Gac6nYARlIoNN+K2V6gN7tdXxtuHMiMjuCYIF3NP8gI0oBpzQZrzHPBD1eNtsMl
+	 aysZNVh3pW9NfOTqKp2xP+A2JiO0R95stuIGbo07BdwsbfrPEm4VKjynJSV8UPgyBbcH+
+	 Yxg8bulyZI0cfA5P7Oml8gUAFTyleYxLgi4DkrdS1P22WXWQcY5Tnnrm98NETY3nqnCzi
+	 DpPgSRX2KYbWl+qmWA7UVAfjxMqS7b+fyhGLyRaALYhHXZqdMNr1NEvF2U8fLAGdnmg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cI2ndJlh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EFEA606A31A;
+	Mon, 21 Dec 2026 19:42:45 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cI2ndJlh
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797882165;
+	b=1pVyRMeikHLSTYNe+acYllZ0ktM6asMHFQOhncCFrYuj1kphoD6vLJrVox6i9HJzG6xY
+	 AY8IRHnFBcnthm5/ESgBa+3QVLoqXzIIPku8+jMjOEgmNL8hBjNEinbLqPSap1WgKy7CQ
+	 TwgCf5eSfgiV3RW9MLUs+XqLYu46J55H+bJNHkuqccyvjheqpi0meYCVwwA+EnJy0BHp4
+	 Ug3Q/E+iwVfPPRowM4RPyuSab/4w0Yn8G5idK4/WPGRQ/35rm4ScW8HGZJOUA9rws67NY
+	 7troghCTT0kIaPZJQDbS2uGIGFUPGqqb4Qz97s1nSps/vcSIGuHdHqbVpyrcBuVoP0A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797882165;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=gz4hfB80OGf1BOEzuUTSfpm0HOj4KvVP+CFC1xXDgyE=;
+	b=Cao+Mtc2RaSk67KPvpNqZrQqHtQwfmfxKGDYQqqiONEVCvFL7IWXl1B2jESLSHULl5EB
+	 IQ2XvVA6BqGH7clUZhH7GEL0sC75TN5vCw/OMxMOhBZwwbCVOgIeBVOoP9+h7ODP3K6I/
+	 ygyq/AcRZBOtcfCP/wfZb+Bjd9oB356CV2jGIUgfMvAqaMyfLNkFQfPuPMrLWhPGuvqVv
+	 wJJ7xGX3OaurWzVbce5f851WuxdhDbMHSRY6yURM5ZOaijjsKU+bwxqOsI+GpBoKquBpc
+	 HBtlg5YDoJ+QAJFK7trGjDxmgJ1PAhp/rDceb0JhAoj+u5ijVK+BsiMs/al6N4b8CPg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B3CC606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 19:34:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B3CC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=noaOo5BY
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ed488691d9so2352889f8f.1
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 11:34:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797881697; x=1798486497; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j3l8Vy1w4LCBw2wpZ810w2sEu4yUGw8K92ZigKavyCY=;
-        b=noaOo5BYk3RScO5daEK4T3krB+qgIBR8oVfRjGW+F2WKc/hWM3eZvm59vT+SFEof9y
-         k2jitJZhqfFRdRrry3ufwhLv9VnVTxy1fHVDTzTUfbAyQfWiYoDooyX1W6L9svtKz3TP
-         os+RHB3x8HK96PdGveenvvoOo91cqg376KCzZBXwJPA8NqBm/1vNXNvcCSHrcCZs1KnC
-         lTNgtiz/FL64ZTV8iwmeFCRaHGaln9xJhq2TY8+WE03YjadWE4Bit3SAPF3TzcLBPuls
-         2JFQPbliEzVXJRCjBjWYT3JTDk3bMHXgYP+uhgZn+KYyKlkj3SBY4kzQbk30RjGvsmBF
-         3S6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797881697; x=1798486497;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=j3l8Vy1w4LCBw2wpZ810w2sEu4yUGw8K92ZigKavyCY=;
-        b=LJuYJXnIORnNOqfDSd2KMNlwyiJKAP70y3bsV1k3nPHWFS819gNNF10RLPDePEJdRC
-         F/+Tjh82yrY544IMBD/jPy2E/j7/TpNoO4xVkftdDc4wF3bnbQIaaBuZR8lKaSiG1spc
-         Sai6yqNEorgaDUyoEirDO54P93mfQxgME08LWHyFIOxzvaOvLgYNCXtBs0gcy8mv4TEt
-         X++tytkovKu2KOBeCIdzfR5PjQZFkI4z1Q2iJsEtS0gMHZpAUUH43dUkl/X6tAfD4ejh
-         zKgaFsaUs5YHIAWRPmemLkcxPcUTbUE7Esa7q9A19tuRjKDLEy2Ujmjc9xQf14LcE8LT
-         vkZA==
-X-Gm-Message-State: AB4q+uFuMgBGHfI9uxXtogBWtfTO6+6wxvyVemU4NqBxe0u+jGikC0oX
-	UuzhXvSlvvoiRyRpQZ7vb+bc+2Tc1C+WvVUjr37vqf9u1BmYtlCwDGVfbjFBGA4lOaw=
-X-Gm-Gg: AZFdTZe+1RmEtOqT3OdpxUmiyy5YhB+/0My/DyokzTuXLV5dHJMPZStMKGEXf0ywwxd
-	/Aq8TFsMKprpHjcox3sBzDVVjQNlRJzOnPVZ5okA6wem5ycqr566B8RdglzAjzvhP2GoYXvi4lE
-	qQ9aldUhDKkBIvnwk5z+AJZVRvVSXsY0Y23HDiLvgJO+vJe5cxEmjXWZnPR3jG9YUH2i+FUxPuS
-	EacrnBTuwPWcJts9Jfc/6F10hhglfAv+VMHME41r57+PLWe4dY/JMb1g5wt6jjOajZyZK/d5X4m
-	f4xhcz0JKVSixC8tv/xLVTpa4YvxoLBNRJcrWHIRq7z9eZqjrlxWBT2S1TGTErdo3Gk9Ya2Kx7i
-	c1VwdGPfoWyFs5OV4q9JpteggdlEgCzGqawlCptR3eDPVUSNu4VdRGH3vv0riyE7nek1pZuP5nB
-	+4p1/Y7qY1odwVqyEvBlCnfUIdUAEoDxQWMqpmNO1qxPpU2ozIqRTSFgvTWnNHYZP86eBfsqwvo
-	l5dh27qAOaJz0fggfLmoeAMWVZkOmkzA1IBeq8h6HexD9Fk/x5YcfgGQfDN/YqavCw/1tvhNGZK
-	QJonCH5Q7JNc0T+Himzr
-X-Received: by 2002:a05:6000:25c2:b0:4ec:afe8:b04 with SMTP id ffacd0b85a97d-4eee443b050mr12828587f8f.45.1797881696509;
-        Mon, 21 Dec 2026 11:34:56 -0800 (PST)
-Received: from MSI.. ([2a02:6ea0:c31f:6215::11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef133a58cesm19391482f8f.17.2026.12.21.11.34.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:34:56 -0800 (PST)
-From: Marcos Arias <matiux@gmail.com>
-To: stable@vger.kernel.org
-Cc: gregkh@linuxfoundation.org
-Subject: [PATCH 6.12.y] wifi: mt76: mt7921: add MBSSID support
-Date: Mon, 21 Dec 2026 20:34:00 +0100
-Message-ID: <20261221193400.10913-1-matiux@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	by smtp.kernel.org (Postfix) with ESMTPS id AA7A91F000DA;
+	Mon, 21 Dec 2026 19:42:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797882165;
+	bh=gz4hfB80OGf1BOEzuUTSfpm0HOj4KvVP+CFC1xXDgyE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=cI2ndJlh3xvF5LPNweJ2u5nueUJG6H+LaNMSbh2bf3jcf3dvULHRhRBed/lwVxNnW
+	 6cUuFQqY1bmffGtOVjJNbOjKphO23e76R/HDYezot9WPlRjWHhOCrHMwGOngK/tdG0
+	 CnhKdFK8NzZzUQezmjcuQ9MNK4XAW5HJPV528Ucx9PUWolK/JcX2tBujXeXVytD5ou
+	 /LbgbgEZptTQijLjlVPLvNNHOPdUhXX6bodNT2TZQlbcAp1ghYllxA7htcAivjVxH5
+	 tRY3ObRqzCKsZ7jqNuF0aSbLjkEBLAdibcH6TRuJHCfHAd/OCn9E9sjfpgFmkc8RH8
+	 w7QUprnAVx8Xg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 235EF56419;
+	Mon, 21 Dec 2026 19:42:44 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Mon, 21 Dec 2026 19:42:41 +0000
+Subject: [PATCH v2] PCI: meson: Raise N_FTS and advertise the matching L0s
+ exit latency
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -91,94 +83,211 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-b4-pci-meson-n-fts-v2-1-55d95465c3c9@iav.lv>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0Jm7Rin2EpZeQ/DouBUJtFCWtJoC
+ He3cgCX7yX//RUSR+EEbbVC5CxJplBAHSoYRhcejHIvDOqkDCmy2J9xHgRfnKaAAf2SsLfsanP
+ hRhsLZThH9vLeo7eu8ChpmeJn/8j0s39zmZDQaNto9g3RUF/F5eMzQ7dt2xepyPbCsQAAAA==
+X-Change-ID: 20261219-b4-pci-meson-n-fts-b9ea367e8569
+To: Yue Wang <yue.wang@Amlogic.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Heiko Stuebner <heiko@sntech.de>, Hanjie Lin <hanjie.lin@amlogic.com>
+Cc: linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Lucas Tanure <tanure@linux.com>, 
+ Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
+ linux-rockchip@lists.infradead.org, stable@vger.kernel.org, 
+ Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5903; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=VZbKPDjT8aNjIvKMQV144GSzTbguutdCg/CD/vDw/bg=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNmajcbbfnyfZFz2uveB5GaNRZcrlCq15TnSryYHTt8gz
+ 36v+VFYRykLgxgXg6yYIsuEQxq3MpZc/evvYf4AZg4rE8gQBi5OAZhIZznDX2kTZ8Gpy/dmVjv/
+ //5vZbf009d2h9fvOTvZa+6z+xtP3WRl+B9l732pgXFO6W7nlEkr3Js36YfNzNjQxHTnkKTNptw
+ L7xkB
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Reply-To: iav@iav.lv
+Content-Transfer-Encoding: 7bit
 
-From: Ming Yen Hsieh <mingyen.hsieh@mediatek.com>
+From: Igor Velkov <iav@iav.lv>
 
-commit 7ae99dd459ba1ea83a9b3d8de254f374182e602c upstream.
+The driver leaves N_FTS, the number of Fast Training Sequences the Root
+Port needs to get out of L0s, at the hardware default of 44.  On
+ODROID-HC4 (SM1, ASM1061 SATA behind the port, 5 GT/s x1) the link then
+drops when ASPM L0s and L1 are both on: rebinding ahci, which resets the
+SATA ports, loses the ASM1061 after 2 to 17 rounds, and it stays lost
+until PERST#.
+Since v6.18 the ASPM core turns both states on by default on devicetree
+platforms if both ends of the link support them.
 
-Enable MBSSID support for MT7921 by setting the
-appropriate capability to the firmware.
+More FTS make the loss rarer: it came in rounds 6 and 11 with 128, in
+round 101 with 192, and not at all in 1700 rounds with 255.  Set 255, the
+maximum, as pcie-dw-rockchip does.
 
-Signed-off-by: Ming Yen Hsieh <mingyen.hsieh@mediatek.com>
-Link: https://patch.msgid.link/20250812111642.3620845-1-mingyen.hsieh@mediatek.com
-Signed-off-by: Felix Fietkau <nbd@nbd.name>
-[Marcos: Adapt to 6.12.y and restrict MBSSID capability flags to
-is_mt7921(), since the MT7925 MBSSID support is absent in 6.12.y.
+255 FTS take 4.08 us at 2.5 GT/s, but the Root Port advertises an L0s
+exit latency of 512 ns to 1 us.  Advertise more than 4 us, so that the
+ASPM core leaves L0s towards the Root Port off for any endpoint that sets
+a limit.  The ASM1061 accepts at most 1 us; ODROID-HC4 now runs with L1
+only.
 
-On an MT7922 associated with a non-transmitted 6 GHz BSSID, the
-unpatched driver reports repeated beacon loss and the connection
-can drop during scans.
+Keep both values in match data, so that a controller that needs other
+ones can have them.
 
-I used the newer firmware because the earlier backport revision
-still showed disconnects during scans with the November 2024
-firmware.
-
-Built and tested this revision on an MT7922 with Debian 6.12.122
-and firmware built on 2026-12-02. During a five-minute test on
-6 GHz with MBSSID enabled, all 300 pings to the access point
-succeeded. The association did not change and the beacon loss
-counter stayed at zero. MT7925 was not tested.
-
-Debian bug: https://bugs.debian.org/1158397]
-Signed-off-by: Marcos Arias <matiux@gmail.com>
+Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
+Cc: stable@vger.kernel.org # 6.18.x
+Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
- .../wireless/mediatek/mt76/mt76_connac_mcu.c  | 25 +++++++++++++++++++
- .../net/wireless/mediatek/mt76/mt792x_core.c  |  5 ++++
- 2 files changed, 30 insertions(+)
+This is the N_FTS change that the cover letter of the meson PCIe suspend
+series v3 mentions; it does not depend on that series.
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.c b/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.c
-index 800d107..6076219 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.c
-@@ -1669,6 +1669,31 @@ int mt76_connac_mcu_uni_add_bss(struct mt76_phy *phy,
- 			return err;
- 	}
+The 1700 rounds with 255 were run with L0s on and the old latency.  With
+v2, L0s stays off on ODROID-HC4: 200 rebinds, then 3 s2idle, 5
+suspend-to-RAM and 3 hibernation cycles (on top of the suspend series),
+no loss and no error in AER.
+
+On SM1 the common clock N_FTS field of PORT_AFAC (bits 23:16) still
+reads 44 after the write; the other two N_FTS fields read 255.
+
+The 6.18 backport needs dw_pcie_find_capability() instead of
+dw_pcie_get_pcie_cap(); I will send it.
+
+With L0s on, the Root Port logged a Replay Timer Timeout in every round I
+checked, with N_FTS 44, 128, 192 and 255, and with 255 mostly a replay
+number rollover too; with L1 alone there was none.  I do not know which
+end of the link is at fault.
+
+Tested on one board with one endpoint, at 5 GT/s only.  I have no G12A,
+G12B or AXG board to try it on.  If you have one and see a device drop
+off the link with ASPM on, please try this patch.
+
+Yue, which N_FTS does Amlogic recommend for this controller?
+---
+Changes in v2:
+- Keep N_FTS and the L0s exit latency in match data (Krishna)
+- Advertise an L0s exit latency of more than 4 us instead of 2 us to
+  4 us: 255 FTS take 4.08 us at 2.5 GT/s (Sashiko)
+- Link to v1: https://lore.kernel.org/r/20261219-b4-pci-meson-n-fts-v1-1-65985ef811c3@iav.lv
+---
+ drivers/pci/controller/dwc/pci-meson.c | 38 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+
+diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
+index fcfdd032d925..a1c2ffcb7db3 100644
+--- a/drivers/pci/controller/dwc/pci-meson.c
++++ b/drivers/pci/controller/dwc/pci-meson.c
+@@ -9,6 +9,7 @@
+ #include <linux/clk.h>
+ #include <linux/delay.h>
+ #include <linux/gpio/consumer.h>
++#include <linux/of.h>
+ #include <linux/pci.h>
+ #include <linux/platform_device.h>
+ #include <linux/reset.h>
+@@ -59,6 +60,11 @@ struct meson_pcie_rc_reset {
+ 	struct reset_control *apb;
+ };
  
-+	if (enable && vif->bss_conf.bssid_indicator) {
-+		struct {
-+			struct {
-+				u8 bss_idx;
-+				u8 pad[3];
-+			} __packed hdr;
-+			struct bss_info_uni_mbssid mbssid;
-+		} mbssid_req = {
-+			.hdr = {
-+				.bss_idx = mvif->idx,
-+			},
-+			.mbssid = {
-+				.tag = cpu_to_le16(UNI_BSS_INFO_11V_MBSSID),
-+				.len = cpu_to_le16(sizeof(struct bss_info_uni_mbssid)),
-+				.max_indicator = vif->bss_conf.bssid_indicator,
-+				.mbss_idx =  vif->bss_conf.bssid_index,
-+			},
-+		};
++struct meson_pcie_of_data {
++	u8 n_fts;		/* N_FTS for Gen1 and Gen2 */
++	u8 l0s_exit_latency;	/* PCI_EXP_LNKCAP_L0SEL value that covers n_fts */
++};
 +
-+		err = mt76_mcu_send_msg(mdev, MCU_UNI_CMD(BSS_INFO_UPDATE),
-+					&mbssid_req, sizeof(mbssid_req), true);
-+		if (err < 0)
-+			return err;
-+	}
-+
- 	return mt76_connac_mcu_uni_set_chctx(phy, mvif, ctx);
+ struct meson_pcie {
+ 	struct dw_pcie pci;
+ 	void __iomem *cfg_base;
+@@ -66,6 +72,7 @@ struct meson_pcie {
+ 	struct meson_pcie_rc_reset mrst;
+ 	struct gpio_desc *reset_gpio;
+ 	struct phy *phy;
++	const struct meson_pcie_of_data *data;
+ };
+ 
+ static struct reset_control *meson_pcie_get_reset(struct meson_pcie *mp,
+@@ -287,6 +294,21 @@ static void meson_set_max_rd_req_size(struct meson_pcie *mp, int size)
+ 	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
  }
- EXPORT_SYMBOL_GPL(mt76_connac_mcu_uni_add_bss);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_core.c b/drivers/net/wireless/mediatek/mt76/mt792x_core.c
-index 86b4580..0da617b 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x_core.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x_core.c
-@@ -650,6 +650,11 @@ int mt792x_init_wiphy(struct ieee80211_hw *hw)
- 	ieee80211_hw_set(hw, SUPPORTS_VHT_EXT_NSS_BW);
- 	ieee80211_hw_set(hw, CONNECTION_MONITOR);
  
-+	if (is_mt7921(&dev->mt76)) {
-+		ieee80211_hw_set(hw, SUPPORTS_MULTI_BSSID);
-+		ieee80211_hw_set(hw, SUPPORTS_ONLY_HE_MULTI_BSSID);
-+	}
++static void meson_set_l0s_exit_latency(struct meson_pcie *mp)
++{
++	struct dw_pcie *pci = &mp->pci;
++	u8 offset = dw_pcie_get_pcie_cap(pci);
++	u32 val;
 +
- 	if (dev->pm.enable)
- 		ieee80211_hw_set(hw, CONNECTION_MONITOR);
++	dw_pcie_dbi_ro_wr_en(pci);
++
++	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_LNKCAP);
++	FIELD_MODIFY(PCI_EXP_LNKCAP_L0SEL, &val, mp->data->l0s_exit_latency);
++	dw_pcie_writel_dbi(pci, offset + PCI_EXP_LNKCAP, val);
++
++	dw_pcie_dbi_ro_wr_dis(pci);
++}
++
+ static int meson_pcie_start_link(struct dw_pcie *pci)
+ {
+ 	struct meson_pcie *mp = to_meson_pcie(pci);
+@@ -346,6 +368,7 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
+ 	pp->bridge->ops = &meson_pci_ops;
  
+ 	meson_set_max_rd_req_size(mp, MAX_READ_REQ_SIZE);
++	meson_set_l0s_exit_latency(mp);
+ 
+ 	return 0;
+ }
+@@ -370,9 +393,15 @@ static int meson_pcie_probe(struct platform_device *pdev)
+ 	if (!mp)
+ 		return -ENOMEM;
+ 
++	mp->data = of_device_get_match_data(dev);
++	if (!mp->data)
++		return -EINVAL;
++
+ 	pci = &mp->pci;
+ 	pci->dev = dev;
+ 	pci->ops = &dw_pcie_ops;
++	pci->n_fts[0] = mp->data->n_fts; /* Gen1 */
++	pci->n_fts[1] = mp->data->n_fts; /* Gen2 */
+ 	pci->pp.ops = &meson_pcie_host_ops;
+ 	pci->num_lanes = 1;
+ 
+@@ -441,12 +470,21 @@ static void meson_pcie_remove(struct platform_device *pdev)
+ 	meson_pcie_power_off(mp);
+ }
+ 
++/* With the default N_FTS of 44 the link can drop with L0s and L1 on */
++static const struct meson_pcie_of_data meson_pcie_data = {
++	.n_fts = 255,
++	/* More than 4 us: 255 FTS take 4.08 us at 2.5 GT/s */
++	.l0s_exit_latency = 0x7,
++};
++
+ static const struct of_device_id meson_pcie_of_match[] = {
+ 	{
+ 		.compatible = "amlogic,axg-pcie",
++		.data = &meson_pcie_data,
+ 	},
+ 	{
+ 		.compatible = "amlogic,g12a-pcie",
++		.data = &meson_pcie_data,
+ 	},
+ 	{},
+ };
+
+---
+base-commit: 42afe1f0e3020f9235be74e308c649a25470ac51
+change-id: 20261219-b4-pci-meson-n-fts-b9ea367e8569
+
+Best regards,
 -- 
-2.47.3
+Igor Velkov <iav@iav.lv>
+
 
