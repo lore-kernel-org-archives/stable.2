@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874901;
-	b=gaELzagNyVdeq2cfQkOXJPA16F7MwZDm393Wm6AtGBFrL41Dz9MEpD4+XSPZYjHl+TWM
-	 3v0Q/LIjp0lbITqtVeWCM3OXFSnajLG43sxJ9TCmX4StM6RpbiAnBlWOZozXFOLKc4kj/
-	 /fyGTgL7DIOgEOFYuoXzqOcpPoDdQMjJNGJE5HVepWKPSvXwz1L3eVywZZLwjkQW4HJAO
-	 v4PnHQpAlheknGdBLDQslRveLiPVxuzZeMbeS2f2pPFkHbqSiczHNoX0ViQ1SrizSypRV
-	 IIX6lUMPMfbU1gnRYezjqMq9p5UEVwjDkNvlqRjuFgQwK+xnLZX9vX39NmurF4Py7qA==
+	t=1797874907;
+	b=xlz6B/RUh0Mrs+HlKBhChRLqma94cQq4GMqZGu/Kg+cEE9Zpvc3hhvY+E1RSDOLNPOcz
+	 sjkBV7fRmZY8APErdDl7/3O+dXRa+LoKhrO9IsLp+r8BhYmDlOSLeCDo6stPeSrCV+CwJ
+	 NWSUcgGBvz3+L4QeXlWdwbEuzMnVSZal+Cnk7TkBQFYU7JOGVQI3ggUIBsHn32sumRuOK
+	 9qUljcIPiXsAc4paunw2yV+/NiUIqUMm6MFQLRig2o0GW1YLz3cTm3vu7FXX/ORoPoL4M
+	 i1QdU2TO0efwTvW2ccylHNarkxzFCja9BlGLdgjMnbYqh1nFV0OA8VbSwEIcvhT42Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874907;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=nT7iPsZUppC54Ia9TAsvG1TXdraBtY48SbAgUF1E3FI=;
-	b=grv8eN1KXvdBGz5Omlat76U2+w3Lk0AaPNfRUMwMrH1umjOBW+S2GLK1z/K2G4D+VArk
-	 lOprQeOjSC7byYD4CkO+C8g81O/GZ6wg+LJUTdvPWWuFPsTp4GK9YlIBWtc9eEjJ3RzXg
-	 VFCBxiBZCoiG8+KN2DVRb2SP1dDm2sybz1Km2G0XkR91mYqQnPFgk5LAL275JF+JyQyj+
-	 VzOcHbGlwZjh6Chry+Hv78d7978KANTk1SfEcx/zG+bKIKmlOrT3tFJgA/b4S72xhI1+Z
-	 YcYyeU8rMTSc25gnsSQtR4bWv/V1vnbvv0yZFkCk9Dkzidiq39YqQv4ROukjzrifr6g==
+	bh=6SKDCj4Ac70bb8tWDhsSOaCBF/JBJiMFFYTbRkwej0Q=;
+	b=xq/dcxES58ychlJQJPvYkn0xrErqLML5dUIHzvQ1yutEGuB4RDagNL236uOpLnq5FY29
+	 4GlsvKnfFHjsteaTv7b9NzLFigAUTY0cmShqcv2C/mTnTCpbwhUJ0ZPS8Zvb/Obzio/lt
+	 +0PMlmP1bSxjt7N+Fi4xbm27zRnBgRrflsjrdABaB0QTPNbsRYh/k0EhCPx9LRJBm7e4I
+	 uBkp/hZMXOf6jeYtIHgnFkfwkHTs4PwZ6T7/nuDU2oDzrVEhB+Zpl9iiFspqeK2x2elkI
+	 ojhD0Zgo4nNmk1hgngwCMhjZXoN1J+EA7M4Ba9RpFRbdkH57sF/tYCKYyyOIo4rjblA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPj+Xy+t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ky6bEXE+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88659615D03E;
-	Mon, 21 Dec 2026 17:41:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B51608555B;
+	Mon, 21 Dec 2026 17:41:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPj+Xy+t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4895D1F000DA;
-	Mon, 21 Dec 2026 17:41:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ky6bEXE+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5EB11F008B4;
+	Mon, 21 Dec 2026 17:41:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874901;
-	bh=nT7iPsZUppC54Ia9TAsvG1TXdraBtY48SbAgUF1E3FI=;
+	s=k20260515; t=1797874907;
+	bh=6SKDCj4Ac70bb8tWDhsSOaCBF/JBJiMFFYTbRkwej0Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gPj+Xy+t1dIN1imIL+bB3S/zorTYjINc0Klh1v//VgcN82EJpNzxq5BQ0Vctm/C9i
-	 dfWSh125WcQKCYPGUgSGFjqQ0x5gJLvf9qjJuBPCqrQWUdilrOu/g/jbCqwmaCgIZF
-	 UjkbWF4q5gpFZ1PYehhW39TcBZia0x7vo06hjBl4fdVvwpOMhbb8OtTdWugrYgREBX
-	 OvcRzx6+u4jNWzMaV3QliD1DKJYHnhZDjXGaVptPCP08xwHFS97AbKEVho3KUbuVFD
-	 +RwoolS36HrgtwbeJ97HtgoK4wNilmzCKFBSzx8YLclSythQi4nQgzganLP0nP+TbQ
-	 y8vqYyCSm9nBg==
+	b=ky6bEXE+waguCQqMB63WUNtZ6lU1IBRoOsp8T2kgzC8o/8Ic1uPJdOvtS86YrTbi8
+	 1KkyPOJCCJD8JHeB8+Gy7h2EDBdIZ/XzcYT5xhOZB1jUN3TnV7XdmbvsegUzO96uZf
+	 /l1U24QsPmExyi0p1JYIcrzqhNprh1eds+6rNr4ZKLzFr3awE/EViKZfdfi71QXD+l
+	 /1V99hefCyNvHViczWQ9rm/6ngeclrWql6Wjz54jNHQJ2lLBQ8FYXxlygGYMmNNqvg
+	 5nn5vpfX31btLQ3NHtyWD/bzXYPb/ZOJMz9JgjYm+cVbFQHzO8yyHC1PuIhIz0nEtM
+	 JVbyn0jA97eLg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	richard@nod.at,
-	anton.ivanov@cambridgegreys.com,
-	johannes@sipsolutions.net,
-	linux-um@lists.infradead.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	corbet@lwn.net,
+	netdev@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] um: use %pB to print functions in stack traces
-Date: Mon, 21 Dec 2026 12:04:02 -0500
-Message-ID: <20261221171316.1184659-927-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] docs: networking: radiotap: Fix bracket
+Date: Mon, 21 Dec 2026 12:04:05 -0500
+Message-ID: <20261221171316.1184659-930-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,293 +75,267 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Manuel Ebner <manuelebnerli@mailbox.org>
 
-[ Upstream commit ca6b181232d7d76d40075c80959c6a2cbed4b353 ]
+[ Upstream commit 49969c37035bb6c22cd9d0b32a4e2bfa4b2c86fc ]
 
-In a stack trace we get the return address, so if the call is at
-the end of a function, it can get printed as the next function,
-e.g.
+Remove needless ')' from code.
 
-  vpanic+0x1d3/0x435
-  abort+0x0/0x4e
-  do_exit+0x29c/0xcb7
-  sys_exit_group+0x0/0x16
-  pid_child_should_wake+0x0/0x83
-
-Use %pB like on x86, which resolves the name with address - 1,
-in the same example I get:
-
-  vpanic+0x1d3/0x435
-  panic+0x55/0x55
-  do_exit+0x29c/0xcb7
-  do_group_exit+0xbe/0xbe
-  sys_exit_group+0x16/0x16
-
-Link: https://patch.msgid.link/20260924085002.3ff9ca1de60a.I5ff299b6f3196ad3c51c3032a90c7158c1bbccda@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
+Acked-by: Randy Dunlap <rdunlap@infradead.org>
+Link: https://patch.msgid.link/20260916123458.314458-8-manuelebnerli@mailbox.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `ca6b181232d7` to the checked-out **Linux
-v7.3.6** tree. The author demonstrated a UML panic trace in which three
-of five frames named the wrong function. One frame identified `abort()`
-where the caller was `panic()`. The local tree has the same formatter,
-and a focused test against its kallsyms code confirmed the boundary
-error. The patch applies cleanly and changes one format specifier. [UML
-trace printer](/home/sasha/linux-cve/arch/um/kernel/sysrq.c:17) ·
-[Original patch and traces](https://lore.kernel.org/linux-um/20260924085
-002.3ff9ca1de60a.I5ff299b6f3196ad3c51c3032a90c7158c1bbccda@changeid/)
-
-## Phase 1 — Commit message
-
-- **1.1 Record:** Subsystem `um`, action `use`. The stated intent is to
-  print saved return addresses using the kernel’s backtrace symbol
-  formatter.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Johannes
-  Berg <johannes.berg@intel.com>` and the `Link:` to the [original submi
-  ssion](https://patch.msgid.link/20260924085002.3ff9ca1de60a.I5ff299b6f
-  3196ad3c51c3032a90c7158c1bbccda@changeid). There are no reporter,
-  tester, reviewer, acknowledgment, `Fixes:`, or `Cc:` trailers.
-- **1.3 Record:** A call at the end of a function can leave a return
-  address equal to the start of the next symbol. The author showed three
-  corrected names, `abort` → `panic`, `sys_exit_group` →
-  `do_group_exit`, and `pid_child_should_wake` → `sys_exit_group`. The
-  message gives no affected release.
-- **1.4 Record:** This is an explicit diagnostic correctness fix despite
-  the neutral subject verb. The before-and-after output demonstrates
-  incorrect function identities.
-
-## Phase 2 — Diff
-
-- **2.1 Record:** One file, `arch/um/kernel/sysrq.c`, one insertion and
-  one deletion, one hunk in `_print_addr()`.
-- **2.2 Record:** `%pS` resolves the supplied address directly. `%pB`
-  looks up `address - 1`, then kallsyms restores the displayed offset to
-  the original return address. This explains why `panic+0x55/0x55` is
-  correct at the boundary. [Formatter dispatch](/home/sasha/linux-
-  cve/lib/vsprintf.c:985) · [Offset calculation](/home/sasha/linux-
-  cve/kernel/kallsyms.c:471)
-- **2.3 Record:** The bug is a symbol-lookup boundary error in the
-  stack-printing path. The stack walker supplies the address, and the
-  callback chooses how to label it.
-- **2.4 Record:** The fix uses the documented formatter for backtraces.
-  A limited risk applies to stack words marked `?`. If a guessed word is
-  a direct function pointer at a symbol start, `%pB` can label it with
-  the preceding symbol. The raw address and uncertainty marker remain
-  available to the reader. [Format documentation](/home/sasha/linux-
-  cve/Documentation/core-api/printk-formats.rst:108) · [UML stack
-  scan](/home/sasha/linux-cve/arch/um/kernel/stacktrace.c:16)
-
-## Phase 3 — Git history
-
-- **3.1 Record:** Blame attributes the current `printk` line to
-  `1ad87824f4cf1`, which added log-level handling. `d75f773c86a2b`
-  introduced the literal `%pS` for v5.2. The underlying direct lookup is
-  older. The initial Git snapshot, `1da177e4c3f41` at v2.6.12-rc2,
-  already passed the unadjusted UML stack address through
-  `print_symbol()` to `kallsyms_lookup()`. Its exact pre-Git origin is
-  unverified.
-- **3.2 Record:** There is no `Fixes:` target to follow. Ancestry checks
-  confirmed both the `%pS` conversion and the later log-level change are
-  in local `HEAD`.
-- **3.3 Record:** Related file history includes `2975e4a282964`, which
-  addressed KASAN reports during stack dumping, and `0f659ff362eac`,
-  which corrected which task was dumped. The candidate is a standalone
-  change to the output callback.
-- **3.4 Record:** The local `MAINTAINERS` file lists Johannes Berg as a
-  UML maintainer. His recent UML history includes linker-layout, stub-
-  compilation, and memory-protection work. [UML maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:28498)
-- **3.5 Record:** No prerequisite backport is needed. The callback,
-  `%pB` dispatch, and `sprint_backtrace()` implementation all exist
-  locally. [Backtrace helper](/home/sasha/linux-
-  cve/kernel/kallsyms.c:568)
-
-## Phase 4 — Mailing list
-
-- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
-  Its revision lookup found one v1 dated September 24, 2026. The
-  retrieved thread contained one message, with no reviewer reply,
-  objection, or stable nomination. [Archived
-  thread](https://lore.kernel.org/linux-um/20260924085002.3ff9ca1de60a.I
-  5ff299b6f3196ad3c51c3032a90c7158c1bbccda@changeid/t.mbox.gz)
-- **4.2 Record:** `b4 dig -w` and the message headers identify Berg as
-  sender, `linux-um@lists.infradead.org` as recipient, and Berg’s Intel
-  address on Cc. No independent review was recorded in that thread.
-- **4.3 Record:** The linked submission contains the author’s observed
-  traces. A separate reporter and the number of affected installations
-  are unverified.
-- **4.4 Record:** The submission was a single unnumbered `[PATCH]`. The
-  patch-ID match, revision lookup, and thread agree.
-- **4.5 Record:** Broader lore and stable-list searches returned HTTP
-  403. A web search found no indexed match. Discussion outside the
-  retrieved thread is **unverified** and carries no weight in the
-  decision.
-
-## Phase 5 — Code semantics
-
-- **5.1 Record:** `_print_addr()` is the sole modified function.
-- **5.2 Record:** It is registered as `stackops.address`. UML
-  `show_stack()` passes those operations to `dump_trace()`, which calls
-  `ops->address()` for candidate kernel-text addresses. The management-
-  console stack command can reach this path in UML interrupt context.
-  [Callback registration](/home/sasha/linux-
-  cve/arch/um/kernel/sysrq.c:25) · [Callback
-  invocation](/home/sasha/linux-cve/arch/um/kernel/stacktrace.c:38) ·
-  [Console dispatch](/home/sasha/linux-
-  cve/arch/um/drivers/mconsole_kern.c:78)
-- **5.3 Record:** `_print_addr()` calls `printk()`. With
-  `CONFIG_KALLSYMS`, the changed conversion selects `sprint_backtrace()`
-  in place of `sprint_symbol()`. Without kallsyms, both conversions use
-  the same hexadecimal-address fallback. [Formatter
-  dispatch](/home/sasha/linux-cve/lib/vsprintf.c:985)
-- **5.4 Record:** A verified panic path is `vpanic()` → `dump_stack()` →
-  `dump_stack_lvl()` → `__dump_stack()` → `show_stack()` →
-  `dump_trace()` → `_print_addr()`, when the panic stack-dump condition
-  is met. A host user with access to the UML management socket can also
-  request a task stack through `mconsole_stack()`. [Panic
-  path](/home/sasha/linux-cve/kernel/panic.c:659) · [Generic stack
-  dump](/home/sasha/linux-cve/lib/dump_stack.c:91) · [Management-console
-  command](/home/sasha/linux-cve/arch/um/drivers/mconsole_kern.c:662)
-- **5.5 Record:** Local x86 code uses `%pBb` for backtrace entries and
-  `%pS` for the register instruction pointer. UML’s separate
-  `save_addr()` callback stores reliable raw addresses and bypasses the
-  printer. [x86 stack printer](/home/sasha/linux-
-  cve/arch/x86/kernel/dumpstack.c:70) · [UML address
-  capture](/home/sasha/linux-cve/arch/um/kernel/stacktrace.c:44)
-
-## Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and the
-  Makefile confirmed 7.3.6. The affected `%pS` is present at [sysrq.c
-  line 21](/home/sasha/linux-cve/arch/um/kernel/sysrq.c:21).
-- **6.2 Record:** Local `HEAD` and the candidate’s parent have the
-  identical target-file blob,
-  `13ee5666668dd450ed377289a3c222b566467c16`. `git apply --check
-  --verbose` succeeded without adjustment.
-- **6.3 Record:** The file history and current implementation show no
-  equivalent local correction. The callback still passes the unadjusted
-  address to `%pS`.
-
-## Phase 7 — Subsystem
-
-- **7.1 Record:** **PERIPHERAL**, architecture-specific UML diagnostics.
-  The patch changes only UML’s caller of the shared formatter.
-- **7.2 Record:** UML is maintained and active. The last 20 local
-  `arch/um` history entries include November 2026 scheduler-yield and
-  host-compatibility fixes. The trace printer itself has a much longer
-  history.
-
-## Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is people reading symbolic
-  stack dumps from UML kernels with `CONFIG_KALLSYMS`.
-- **8.2 Record:** A printed saved return address must coincide with the
-  next symbol’s start. The result follows deterministically from the
-  address layout. The author observed three instances in one trace.
-  Population-wide frequency and an unprivileged guest trigger are
-  unverified.
-- **8.3 Record:** **MEDIUM diagnostic severity.** The demonstrated
-  failure supplies false caller identities during panic diagnosis. The
-  panic itself occurs independently of this output bug.
-- **8.4 Record:** The benefit is accurate attribution of boundary frames
-  in UML failure reports. Regression risk is **very low** given the
-  single formatter change, the existing x86 precedent, and the retained
-  raw addresses. The main qualification is the interpretation of `?`
-  entries described in Phase 2.
-
-## Phase 9 — Stable decision
-
-- **9.1 Record:** The case for inclusion is the demonstrated false call
-  chain, the matching local code, the established formatter, and the
-  clean application. The limiting factors are the UML-only scope, the
-  diagnostic-only impact, and the ambiguity of guessed stack entries. I
-  verified the formatter with a synthetic symbol table. I did not boot a
-  patched UML kernel or independently reproduce Berg’s exact panic.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Author’s before-and-after trace,
-documented formatter semantics, and four focused local test cases |
-| Fixes a real user-visible bug | PASS | Three incorrect caller names in
-the submitted trace |
-| Important issue | PASS | In my assessment, falsely identifying several
-callers in a panic report materially impairs its diagnostic purpose |
-| Small and contained | PASS | One format character in one UML callback
-|
-| No new feature or API | PASS | Uses existing `%pB` support |
-| Applies to this tree | PASS | Identical preimage and successful `git
-apply --check` |
-
-- **9.3 Record:** No device-ID, quirk, device-tree, build, or
-  documentation exception applies.
-- **9.4 Record:** Accurate caller attribution warrants this backport on
-  its own technical merits.
+Backport `49969c37035b` to the checked-out **Linux v7.3.6** tree. The
+radiotap guide contains an unmatched `)` in the antenna assignment. I
+extracted that statement and checked it with a C compiler. The local
+version fails, the corrected version passes, and the upstream patch
+applies cleanly. The benefit is modest and concrete for developers using
+the example. The change affects one character in documentation and
+qualifies under the requested documentation-fix exception. [Local
+example](/home/sasha/linux-cve/Documentation/networking/radiotap-
+headers.rst:136)
 
 ## Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the workspace and Git root, checked project-memory
-indexes, and located the candidate with a single-file subject search.
-`git log --format=fuller` verified the author, message, example, and
-trailers. Initial sandbox commands failed because `/tmp` had exhausted
-its inodes. The read-only checks succeeded on retry outside the sandbox.
-|
-| 2 | `git show --numstat` and the function-context diff verified the
-one-line replacement. Read `symbol_string()`, `get_symbol_pos()`,
-`__sprint_symbol()`, both formatter helpers, and the local printk format
-documentation. |
-| 3 | Ran line-limited blame, inspected the historical diffs and initial
-Git snapshot, checked release ancestry, and searched file- and author-
-scoped history. Read the UML maintainer entry. |
-| 4 | Ran `b4 dig -c ca6b181232d7`, then `-a` and `-w`. Fetched and
-parsed the compressed thread to verify its count, headers, and body.
-Direct web retrieval and broader archive queries failed, as recorded
-above. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
-reads to trace callback registration, panic and management-console
-callers, the separate address-saving path, and x86’s stack and register
-formatters. |
-| 6 | Checked the tag and Makefile, compared `HEAD`, the working file,
-and the candidate parent, ran the clean-apply check, and searched the
-target file’s history for related fixes. |
-| 7 | Read the last 20 local `arch/um` history entries and the UML
-`MAINTAINERS` and Kconfig entries. |
-| 8 | Compiled the checkout’s symbol-position and formatting functions
-against a synthetic symbol table. After correcting a test-stub
-signature, all four cases passed. At the boundary, direct lookup
-selected `next` and backtrace lookup produced `caller+0x55/0x55`. Two
-interior addresses and an unmapped address gave matching results across
-both formatters. |
-| 9 | Compared the verified impact, scope, test evidence, and
-applicability with the checked-out stable rules. The recommendation does
-not depend on unverified mailing-list history or trigger frequency. |
+### Phase 1 — Commit message
+
+- **1.1 Record:** A path-limited subject search identified
+  `49969c37035b`. `git show` gives the subsystem as `docs: networking:
+  radiotap`, the action as “Fix,” and the intent as removing a stray
+  closing parenthesis.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Manuel Ebner
+  <manuelebnerli@mailbox.org>`, `Acked-by: Randy Dunlap
+  <rdunlap@infradead.org>`, the `Link` below, and `Signed-off-by: Jakub
+  Kicinski <kuba@kernel.org>`. There are no `Fixes`, `Reported-by`,
+  `Tested-by`, `Reviewed-by`, or stable `Cc` trailers. [Commit’s Link tr
+  ailer](https://patch.msgid.link/20260916123458.314458-8-
+  manuelebnerli@mailbox.org)
+- **1.3 Record:** The body identifies the extra `)` as the cause. It
+  gives no affected version, user report, or crash. The compiler
+  diagnostic was verified independently in Phase 2.
+- **1.4 Record:** The subject describes the defect directly. Inspection
+  of the full diff found only the documentation correction.
+
+### Phase 2 — Diff and correctness
+
+- **2.1 Record:** `git show --stat --patch` and `git diff --numstat`
+  show one hunk in `Documentation/networking/radiotap-headers.rst`,
+  **+1/−1**. It edits the illustrative `MyFunction()` under “Using the
+  Radiotap Parser.”
+- **2.2 Record:** In the `IEEE80211_RADIOTAP_ANTENNA` switch case,
+  `antenna = *iterator.this_arg);` becomes `antenna =
+  *iterator.this_arg;`. The example still reads the antenna value and
+  breaks from the case. [Switch case](/home/sasha/linux-
+  cve/Documentation/networking/radiotap-headers.rst:134)
+- **2.3 Record:** This is a C syntax error. I extracted the assignment
+  from `HEAD` and from the candidate into otherwise identical minimal
+  functions. `cc -fsyntax-only` returned **1** for `HEAD`, reporting
+  `expected ‘;’ before ‘)’ token`, and **0** for the candidate.
+- **2.4 Record:** The correction also matches the field semantics.
+  `this_arg` is an `unsigned char *`, and the parser defines the antenna
+  field as one byte. The test establishes correctness of the edited
+  statement. The surrounding example independently passes three
+  arguments to an initializer whose local prototype requires four, so
+  the full example still needs adaptation. [Iterator
+  declaration](/home/sasha/linux-cve/include/net/cfg80211.h:7657) ·
+  [Antenna field size](/home/sasha/linux-cve/net/wireless/radiotap.c:29)
+  · [Example call](/home/sasha/linux-
+  cve/Documentation/networking/radiotap-headers.rst:109) · [Local
+  prototype](/home/sasha/linux-cve/include/net/cfg80211.h:7670)
+
+### Phase 3 — Git history and prerequisites
+
+- **3.1 Record:** Plain `git blame` attributes the current line to the
+  2020 reStructuredText conversion, `66d495d0a5aec`. `git blame -w`
+  traces the typo through that conversion to Andy Green’s
+  `179f831bc3310`, “cfg80211: Radiotap parser.” `git show` confirms the
+  original added line already had the `)`. Ancestry checks place the
+  introduction after v2.6.22, by v2.6.23-rc1, and in the local `HEAD`.
+  Its first final release was **v2.6.23**.
+- **3.2 Record:** There is no `Fixes` target to follow. The original
+  diff and ancestry check independently establish the introducing
+  commit.
+- **3.3 Record:** Path-limited `git log -20` and rename-following
+  history show the parser example’s introduction and the later markup
+  conversion. The local `.rst` history contains no intervening
+  correction to the assignment.
+- **3.4 Record:** Path-limited author searches found Manuel Ebner’s
+  contemporaneous ethtool and DSA documentation corrections,
+  `35a4b983c5112` and `a0afc297a048c`. The local `MAINTAINERS` file
+  identifies Randy Dunlap as a documentation reviewer and Jakub Kicinski
+  as a networking maintainer. Ebner is the patch contributor.
+  [Documentation reviewers](/home/sasha/linux-cve/MAINTAINERS:7793) ·
+  [Networking maintainers](/home/sasha/linux-cve/MAINTAINERS:19014)
+- **3.5 Record:** A path-limited history search for the sample function,
+  iterator, and bracket fix found no prerequisite. The candidate changes
+  no declaration or implementation. The identical file contents and
+  clean application check in Phase 6 establish that it can stand alone.
+
+### Phase 4 — Mailing-list evidence
+
+- **4.1 Record:** `b4 dig -c 49969c37035b` matched the submitted patch
+  by patch ID. `b4 dig -a` grouped differently titled DSA, ethtool,
+  radiotap, and SCSI postings as apparent revisions. Checking message
+  IDs, subjects, the author’s archive results, and the `b4 dig -m`
+  mailbox identified one radiotap submission. Its direct replies were
+  Randy Dunlap’s acknowledgment and the netdev patchwork notification.
+  Neither raised an objection or requested stable inclusion. [Submission
+  ](https://lore.kernel.org/all/20260916123458.314458-8-
+  manuelebnerli@mailbox.org/) · [Dunlap’s
+  acknowledgment](https://lore.kernel.org/all/239ec20e-103b-4dbe-
+  add5-61241fad7e19@infradead.org/)
+- **4.2 Record:** `b4 dig -w` lists networking maintainers David Miller,
+  Eric Dumazet, Jakub Kicinski, and Paolo Abeni, along with Simon
+  Horman, Jonathan Corbet, Shuah Khan, Randy Dunlap, and the `netdev`,
+  `linux-doc`, and `linux-kernel` lists. The mailbox verifies Dunlap’s
+  acknowledgment specifically.
+- **4.3 Record:** The commit link leads to the patch submission. The
+  matched thread contains no separate bug report, test report, or
+  affected-user count. The number of readers who encountered the typo is
+  **unverified**.
+- **4.4 Record:** The archive search and `b4` output identify sibling
+  documentation edits in other files. The radiotap mail contains its
+  complete one-line correction. No sibling patch is needed to apply it.
+- **4.5 Record:** Direct web fetches were inaccessible, and direct HTTP
+  searches returned 403. `b4` recovered the thread. Independent `lei`
+  searches found the original submission in the general archive and
+  returned no stable-list matches for the radiotap/bracket subject or
+  the filename plus “bracket.” No stable-specific discussion was found
+  in those searches.
+
+### Phase 5 — Code semantics and reachability
+
+- **5.1 Record:** Semcode was unavailable. Hunk and source inspection
+  identified one edited example function, `MyFunction()`.
+- **5.2 Record:** `git grep` across tracked C sources, headers, and
+  networking documentation found `MyFunction` only in the guide. There
+  is no compiled caller of the edited example.
+- **5.3 Record:** The sample calls `ieee80211_radiotap_iterator_init()`
+  and `ieee80211_radiotap_iterator_next()`. The edited assignment itself
+  has no callee. The parser implementation explicitly directs readers to
+  this document for example code. [Parser’s example
+  reference](/home/sasha/linux-cve/net/wireless/radiotap.c:85)
+- **5.4 Record:** Following the sample shows iterator initialization,
+  advancement, field-index dispatch, then the antenna assignment. The
+  defect is encountered when compiling code copied from the guide. There
+  is no syscall, interrupt, or packet-processing path into the
+  documentation.
+- **5.5 Record:** The neighboring transmit-power case already uses `pwr
+  = *iterator.this_arg;`. An exact-pattern search found the malformed
+  antenna assignment only in the guide among the networking
+  documentation, wireless core, and mac80211 paths searched.
+  [Neighboring case](/home/sasha/linux-
+  cve/Documentation/networking/radiotap-headers.rst:139)
+
+### Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, `HEAD` is
+  `1a0388846138`, and the Makefile confirms version 7.3.6. Line 136
+  contains the original defective assignment. [Local
+  version](/home/sasha/linux-cve/Makefile:2) · [Affected
+  line](/home/sasha/linux-cve/Documentation/networking/radiotap-
+  headers.rst:136)
+- **6.2 Record:** `git rev-parse` returned the identical blob
+  `1a1bd1ec065002df5a0f58b741046955ab060db0` for the local file and the
+  candidate’s parent file. Piping the upstream diff to `git apply
+  --check --verbose` succeeded. **Clean application, no adjustments
+  required.**
+- **6.3 Record:** The path-limited related-fix search returned no match.
+  Direct inspection of the line rules out an equivalent local
+  correction. The path-specific worktree status was clean before and
+  after verification.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** The networking documentation index includes the guide,
+  and `MAINTAINERS` covers the path under networking and documentation.
+  **PERIPHERAL** for this change’s impact, which is confined to
+  developers consulting the wireless parser example. [Networking
+  index](/home/sasha/linux-cve/Documentation/networking/index.rst:103)
+- **7.2 Record:** `git log -20 HEAD -- Documentation/networking` shows
+  recent activity through November 23, 2026. The history of this
+  specific guide is sparse, with the 2020 conversion its latest local
+  edit.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is developers reading or
+  reusing the radiotap example. The documentation index and the
+  reference from the parser establish how readers encounter it.
+- **8.2 Record:** Compiling the copied assignment triggers the
+  diagnostic deterministically. This requires no privileges, hardware,
+  kernel configuration, or timing condition. Frequency of real-world
+  encounters is **unverified**.
+- **8.3 Record:** **LOW severity.** The demonstrated failure is a
+  compiler error in a copied example. The one-file diff and caller
+  search establish that the installed kernel has no runtime exposure to
+  this typo.
+- **8.4 Record:** **Modest benefit, negligible regression risk.** The
+  patch removes a verified obstacle for readers of the example. Its one-
+  character scope, correct field type, and identical local file context
+  make the trade-off favorable.
+
+### Phase 9 — Stable decision
+
+- **9.1 Record:** Evidence for backporting is the local defect, the
+  before-and-after compiler result, the documentation reviewer’s
+  acknowledgment, and clean standalone application. The limiting factors
+  are low severity and the example’s separate outdated initializer call.
+  Reader incidence and independent testing by a submitter or reviewer
+  remain unverified. Neither is needed to establish the syntax error.
+- **9.2 Record:** The checklist below uses the local stable rules and
+  the requested documentation exception. The local rules exclude trivial
+  edits without user benefit. The compiler result establishes a specific
+  benefit here. An ancestry check also verified the candidate in a
+  mainline release-candidate tag. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | The extracted statement fails
+  before the edit and passes afterward. |
+  | Fixes a real user-facing defect | PASS | The guide publishes invalid
+  C in the antenna case. |
+  | Fixes a serious stability issue | FAIL | Low-severity documentation
+  defect with no runtime failure. |
+  | Small and contained | PASS | One character in one line of one `.rst`
+  file. |
+  | No new feature or API | PASS | Only punctuation in an example
+  changes. |
+  | Applies to this checkout | PASS | Identical preimage and successful
+  `git apply --check`. |
+
+- **9.3 Record:** The applicable exception is **correction of incorrect
+  documentation**. The edit repairs C syntax in an example that the
+  parser source directs developers to use.
+- **9.4 Record:** The verified documentation benefit and clean, one-
+  character change justify backporting to **v7.3.6** under that
+  exception.
 
 **YES**
 
- arch/um/kernel/sysrq.c | 2 +-
+ Documentation/networking/radiotap-headers.rst | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/um/kernel/sysrq.c b/arch/um/kernel/sysrq.c
-index 13ee5666668dd..5a2c28e092949 100644
---- a/arch/um/kernel/sysrq.c
-+++ b/arch/um/kernel/sysrq.c
-@@ -18,7 +18,7 @@ static void _print_addr(void *data, unsigned long address, int reliable)
- {
- 	const char *loglvl = data;
+diff --git a/Documentation/networking/radiotap-headers.rst b/Documentation/networking/radiotap-headers.rst
+index 1a1bd1ec06500..aadc7bc6b43b8 100644
+--- a/Documentation/networking/radiotap-headers.rst
++++ b/Documentation/networking/radiotap-headers.rst
+@@ -133,7 +133,7 @@ its prototypes available in include/net/cfg80211.h.  You use it like this::
  
--	printk("%s [<%08lx>] %s%pS\n", loglvl, address, reliable ? "" : "? ",
-+	printk("%s [<%08lx>] %s%pB\n", loglvl, address, reliable ? "" : "? ",
- 		(void *)address);
- }
+ 		    case IEEE80211_RADIOTAP_ANTENNA:
+ 			    /* radiotap uses 0 for 1st ant */
+-			    antenna = *iterator.this_arg);
++			    antenna = *iterator.this_arg;
+ 			    break;
  
+ 		    case IEEE80211_RADIOTAP_DBM_TX_POWER:
 -- 
 2.53.0
 
