@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797859035;
-	b=UQzhQ+F2OKgMH3a4mbbw4pV8md9Zd7eUtL/+rbXebj6aCSDpjzCR+DxMBIIH2uQIzzf5
-	 uYztqDNcV1WfTZFoWdl6aIkBKb1R3aG743678z/HDfFKk6ud5edqHuBC+fHxk7O2YF8Cd
-	 ywJeAgdqqp6nNCB1IAetOcoKY/jWUWPpfHl48KyeNYpDEt6epI1hIN2JbzIGn81RZJ5W8
-	 cZ+U/HooduAHV2/WjYeBmUY7Vv4Yq+TFdFhvytCy2NdTXqxQHbl1d0k6AjxgXK+0391Bt
-	 sl+tpqSqN3YuiV1yVUL9eiu3+nNcq+TpA2sXpFk4htCXKEyRnrtf82bfemiBAe0Q4rw==
+	t=1797859091;
+	b=h5hvcD/GG8ODYafv2YFtZFTosKnZ/gVjrxr9XWzGTDUhzmYDoHoO/ekwP45QEGmgJMnL
+	 7Z63hTrAz7aNliIxVhc+nTUs/7p3VNds7/+93GIiwCXeOsWwCxlipQjCS65b6nH8vwNRb
+	 G5Jl2Ih6nclV07WtWzw7WGcJpzZCHVjfIO3fzcGfRk5iAEGn48cE9Xc9kdD34NsBAnMDX
+	 T8H/03m3ha/88LfwZMymOvb/eMBCg2ki7+H6RJ/CaUVRILGMv6egKJaQecak3SVJ8xpUi
+	 0cBErzWsU5vQteypko/Njo6YeKF2fNIUzi047wnncxODjUzMwW6w5yrnBoG0qvlwLdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859035;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=dSq+IcpFf29nfHp0EB9DDDnJNPnGkUnevDvMBnXkMqo=;
-	b=FqxK1mgaMWrOTrHoscNwOab7tieD1M2EV73WOy87frTUXw8ULkfTVPH0xd4bZlzwkuUg
-	 jhCu0RZ4EoR1oFfik70DPksZv/OcW47GWM8KJfjlVlDnPliBpDWcPNDMtqHUzoTwvHaBS
-	 NWL1ruPfaEnJjyimIKcKlqJJbLJMd+oTU1a6GAjBLVn62dfzdSE5le38SVtmwZQbjlisH
-	 2a8Mk1Y/072F/hNWQhEWOSfth7dDnwYjNYBOdUlNiHz/h8n/ED/Vnj/EpEaF12NudMlN0
-	 lFgiZGs+TIZ1h/FNgkPun/7WeeUYv2GEJBl3ySP2+Rq94G7gF/vsbo7zhJL9kddBL1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859091;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=eejYvEszLGu3JZUujOYQxH8YCxCKL98krYSX5HQJxQw=;
+	b=yN9C315EPSw8xXKi/fx0y5rwP9RSFQM8d8aLawfUviLEfXO35olk/g6mqiilRHFEXqC5
+	 ysQC8DDw5c+dtQVQJxcxRqvESrMUCxd0dHeKUVD2BTHEFm9dzdQ0bgN1lGn4VfNp03iQU
+	 jwlVc9/n4ugVKHQNnJnBIIsTXLPHOo2K6FMnQduh5+5q+GRGFWlWtJR+Onf3oHJ2AinYQ
+	 cmdtDJ2kiZwW6FSsVW/8mFHMPHyjElnMH3TPCWytpwlEry7NKE+zBaZEG5i/kEOEBPLrq
+	 eqyFChS62Nln2/xx+iwOR75Tb0umB6/49VfLeODpeEP8litZXbhSWXs0HRCBcD8ctzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ujx/Abq1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoESw3OA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBDB4606A337;
-	Mon, 21 Dec 2026 13:17:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 883B3606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 13:18:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ujx/Abq1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D920F1F000DB;
-	Mon, 21 Dec 2026 13:17:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797859035;
-	bh=dSq+IcpFf29nfHp0EB9DDDnJNPnGkUnevDvMBnXkMqo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ujx/Abq18gkPUWss+RgzCw6wmYcPXXY3u9oBUghdOK/MFo1QlQ6ymEkx7MlssqD7a
-	 jqXMWNAaWDrDpihRgezgf85Olg/wYizzsKoLOE0TVZN9YshAqpEyzLesJBm6550FQF
-	 vXkzkVfYTRN9ttMI/Jmy1ggOGDGhhTX4mQdK8LPM=
-Date: Mon, 21 Dec 2026 14:17:51 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Ivaylo Dimitrov <ivo.g.dimitrov.75@gmail.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoESw3OA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87BD11F000D9;
+	Mon, 21 Dec 2026 13:18:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797859091;
+	bh=eejYvEszLGu3JZUujOYQxH8YCxCKL98krYSX5HQJxQw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=NoESw3OAIEsoqbVWKJGpA96VpuTGldMW5o2kpFk2nOTtCCg1a4yaYlUz9j5f7SCH5
+	 emtFsVNysyRgnL+W8V3CgZD55ADXZp73FXRWYb0txfzFi5KCfxFsKMPNYXXiB9UdPk
+	 mRvJd1Bs+GsizsIuOI+WjA6f3X/1wrOYjFwNR2Z4+doMfSarBNIGJUxPRI5430aJrZ
+	 eOQbNgWLxJ7CS/GrsAU0qJ6PI6JbgheS5LvbCKBYTWuAvykZzXd/dXnABHA7h5II+h
+	 M3l2S8RlEpb8hBxEQ88wmszRlVMI8SZsAsjgQK4Q4GEUAKrA7XdMfxnHru0EhLhbcP
+	 vvGV3NK8hOhLA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Priya Hosur <Priya.Hosur@amd.com>,
+	Strahinja Stamenkovic <strahinja.stamenkovic@amd.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>,
-	Mark Brown <broonie@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-mmc@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] mmc: core: Skip power class compare in
- mmc_compare_ext_csds() for EXT_CSD rev < 4
-Message-ID: <2026122139-accompany-glutton-a7dc@gregkh>
-References: <20261220100958.58271-1-ivo.g.dimitrov.75@gmail.com>
- <2026122125-aftermath-rummage-9de8@gregkh>
- <3e758368-87d6-4afa-9f70-48f602ded88f@gmail.com>
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] drm/amdkfd: bound APU available memory by host available memory
+Date: Mon, 21 Dec 2026 08:18:09 -0500
+Message-ID: <20261221130646.2646441-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026122035-itinerary-tutu-0298@gregkh>
+References: <2026122035-itinerary-tutu-0298@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,41 +61,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <3e758368-87d6-4afa-9f70-48f602ded88f@gmail.com>
 
-On Mon, Dec 21, 2026 at 03:06:37PM +0200, Ivaylo Dimitrov wrote:
-> 
-> 
-> On 21.12.26 г. 12:43 ч., Greg Kroah-Hartman wrote:
-> > On Sun, Dec 20, 2026 at 12:09:58PM +0200, Ivaylo Dimitrov wrote:
-> > > mmc_decode_ext_csd() saves the raw power class values into card->ext_csd
-> > > only for EXT_CSD revision >= 4, so on older cards (e.g. the MMC 4.3 /
-> > > EXT_CSD rev 3 eMMC in the Nokia N900) the raw_pwr_cl_* fields are left
-> > > zeroed. mmc_compare_ext_csds() nevertheless compares those fields
-> > > unconditionally against the raw EXT_CSD bytes re-read after a bus width
-> > > switch. Such cards do report non-zero power classes (the N900 eMMC has
-> > > PWR_CL_26_360/PWR_CL_52_360 = 0x02 and PWR_CL_26_195/PWR_CL_52_195 =
-> > > 0x06), so the comparison always fails and mmc_select_bus_width() gives
-> > > up on 8-bit and 4-bit, leaving the card in 1-bit mode:
-> > > 
-> > >    mmc1: switch to bus width 8 failed
-> > >    mmc1: switch to bus width 4 failed
-> > > 
-> > > Skip the power class comparisons for cards with EXT_CSD revision < 4,
-> > > as those fields have not been decoded anyway.
-> > > 
-> > > Tested on Nokia N900 (RX-51): internal eMMC now negotiates bus width 8.
-> > > 
-> > > Fixes: 60443712195b ("mmc: core: Fix select power class after resume")
-> > > Cc: stable@vger.kernel.org
-> > > Link: https://pastebin.com/QZy6eULR
-> > 
-> > Please don't link to unknown things that can change at any point in time.
-> 
-> Shall I re-send with Link: dropped?
-> 
+From: Priya Hosur <Priya.Hosur@amd.com>
 
-Why wouldn't you?  After 48 hours please. :)
+[ Upstream commit 3f0f7c8ddb4b2a0c3ab50b0badb225f268848882 ]
+
+On APUs where the VRAM carve-out is smaller than GTT (apu_prefer_gtt),
+KFD serves VRAM allocations from GTT, which is ordinary system memory.
+amdgpu_amdkfd_get_available_memory() then reports the minimum of the
+static KFD system limit, the TTM limit and the XCP size, each reduced
+only by KFD's own allocations. Memory used by the rest of the system is
+never subtracted, so AMDKFD_IOC_AVAILABLE_MEMORY, and hipMemGetInfo() on
+top of it, overstates what can be allocated.
+
+On a Ryzen AI MAX+ 395 (gfx1151, 62 GiB RAM, ttm.pages_limit 80 GiB)
+with 40 GiB held by another process, hipMemGetInfo() reports 59.67 GiB
+free while MemAvailable is 20.39 GiB. Applications that size buffers
+from it (e.g. a KV cache) overcommit and, without swap, trigger the OOM
+killer instead of failing cleanly.
+
+Bound the reported value by si_mem_available() when apu_prefer_gtt is
+set, unless no_system_mem_limit is set, which explicitly allows KFD to
+overcommit system memory. si_mem_available() includes reclaimable page
+cache, so this does not under-report on an idle system.
+
+Apply the bound in amdgpu_amdkfd_get_available_memory() rather than in
+__get_available_memory(), which is also used by the allocation path for
+is_app_apu. Allocation limits are unchanged; only the reported value is
+affected.
+
+Co-developed-by: Strahinja Stamenkovic <strahinja.stamenkovic@amd.com>
+Signed-off-by: Strahinja Stamenkovic <strahinja.stamenkovic@amd.com>
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Priya Hosur <Priya.Hosur@amd.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 04b6dfda4dd6df2f6f55e5f28ea6d4412a318d0a)
+Cc: stable@vger.kernel.org
+[ sashal: replaced adev->apu_prefer_gtt with (adev->flags & AMD_IS_APU) ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+index 318d731bf9ecd..d588f584f1fba 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+@@ -1716,6 +1716,16 @@ size_t amdgpu_amdkfd_get_available_memory(struct amdgpu_device *adev,
+ 	if (available < 0)
+ 		available = 0;
+ 
++	/*
++	 * In GTT mode, KFD allocations are backed by ordinary system pages, so
++	 * memory used elsewhere on the host is not available to the GPU either.
++	 * KFD only tracks its own usage, so also bound the reported value by the
++	 * host's available memory. This affects reporting only, not the limits.
++	 */
++	if ((adev->flags & AMD_IS_APU) && !no_system_mem_limit)
++		available = min_t(size_t, available,
++				  (size_t)si_mem_available() << PAGE_SHIFT);
++
+ 	return available;
+ }
+ 
+-- 
+2.53.0
+
