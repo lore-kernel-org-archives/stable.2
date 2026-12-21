@@ -1,55 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873313;
-	b=Us0Cg5rnd7sKODWQnP1QmmWHweP7WtVd8iMvYS9hYT7g/VUC2a2evhz5Ng1Ly7PXjeI1
-	 w+3aZ3SkMe3FeaE5Gg7DusSj2XFLk4lGzZYngb1Fdejpx2afxBdRQYgZnCn6TEgAC9UQr
-	 jhZTJRf1S4k7QHUvBQ13OR4npRPL9fxnJZSEDQvSNrC/wiH5jo7wPB+XgojwBKTIeESNB
-	 8RJ43Vet5bQmRjBgyzJ0Oee/ZgwVU4T8xCWn7mamtKUzYghkeLhKCf3llOsGHHWVfMNaX
-	 HrqC1ekAEHfepAmJEJCjxp2lRPANLpxKBRgQdRvV3BjnYNmbI8FbcHUAYNUFvXEI2+Q==
+	t=1797873308;
+	b=GDwWzoY0a+drvRslVrErXCPEGM9iBcRE0H0W2Wm5y3w8p8He0jtW7dS5xNlUFdKYTLb4
+	 mY/l+hustYJhedBgg1AkA/mQ9gFk2AZehdsdEAW8HBOp7uhunMxrzcCA8yZEIhRKrRQ/l
+	 F/LaMlGH/ANtCCnT9GuPpovFI9yd2je+EITpt0WMBZBWewTxbn9B0lFPcMLKIfnH/RGq1
+	 zfIdkAgEpvjoJQ7CDPYN4cFiEocbnhERv1Ak6ZTyBEfMh+Qk2h1u1wocanzJkzBtrVjaW
+	 NFUVDYBTTaqCXfnC/tL5TwVu+t+XjpwKZBAkzzDoniIH4ul2otKdhJKxsrie7L70m7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873313;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873308;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Ry0BeLPjUQ4zZTDp4Qr5Q32MrYAQih0gMZon7nopcng=;
-	b=vNIjSDe9TLyKCDWpo9Hf+t6T7rhxnj1bn5ziBPejIeZhl3UpktsOicUkg8Z8sJCJ672u
-	 7HiKXrUjiMm7GBoq0Yl/UtAgmOaEzjOOYOFpbI8DxUVjkUoahugnq6bMQHg9YeVT4RjJD
-	 iBHubohNRKfnqr1h7MQumJmzkPc3dgKlhRkzl7dlGrfqlkh5LyZwyVPL3AhOnxolEpmYj
-	 fd6Kdyxt1JsOmUqdzAwOSGA554sMF+MaITfEiRd0iGZPFo9hdoLOXlG8IXtHSbDKtgExz
-	 rnJTB+yC0Fu2Yc66JH+zXujx2vNKJt/QAoiY/jIIZlUPgorf5QQZILmOu8h5NIWy3TA==
+	bh=JTCKLYmx1lvQ/CYSzqJAXr9R7KkHQ6Jss8P2MFJnWMc=;
+	b=hYpK8H+aT05eQS9k7fa/EjOIwBAshQNSSA+d6RE7dM2DOPu0qGk+o+/Rxy4+uwh4RFz4
+	 m3DBjwdq9GGbvgacO98rQRFvmoYVGph55CQ4qWrVU2id0NsHTPPlKc93NhbapE8GtrZwm
+	 cau3Bh0H58YviKND+wKBIuRrc5ek5qE3YG1ZBhtD35DfSGny7RQfwa4w14aBMNebBpwHe
+	 cXeuAhNfP66I/fSAIYcMWc+bSVZBdBO7Pg08RrEDHFQwe35JfGTY8WwB+8HhnQAwjFToX
+	 tNqz4Y/TCponOw0Vv0c4ItnGWpzRnI4OEFfxl1PSwAfyAA3NX4/nwVVOBybSSS0t9Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jm49HmPy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fm12D4GJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A9E606A664;
-	Mon, 21 Dec 2026 17:15:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 378CA60A5BCE;
+	Mon, 21 Dec 2026 17:15:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jm49HmPy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E3171F008B4;
-	Mon, 21 Dec 2026 17:15:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fm12D4GJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 659261F008B4;
+	Mon, 21 Dec 2026 17:15:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873313;
-	bh=Ry0BeLPjUQ4zZTDp4Qr5Q32MrYAQih0gMZon7nopcng=;
+	s=k20260515; t=1797873307;
+	bh=JTCKLYmx1lvQ/CYSzqJAXr9R7KkHQ6Jss8P2MFJnWMc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jm49HmPyNbVIeUPD7OfXrVzzJdFpCsuXp7q7a1Xo1/vufnQo7qShae0FpAA1gwCPn
-	 iwgcFa96XSh4ROkQOr4aFXHtlJF9GzB7RpF5RCA1d2zZrg0d36JJh2zWabPQlL3I+m
-	 ZtKNyvlBlo2gRiLLm/lHytyoaHvRPYHYmB9olaJF8SPOjpPupNXRack2GQmtdCQgbL
-	 fQGCgpvwTZ1+VmGBhO3BJHtyOYvnZgpkEpKw/wD4+W8Cds1DA5CuiO3Z1FCrY2YEeo
-	 qKo1eRBNyVtSuDy0NpJW+cxlpNiEfTGcZOtAqg3M0AdGDMkMggdQ+6lfnZOCh7CLSr
-	 nlIY/5avR4qXA==
+	b=Fm12D4GJhYULyEGt0Zb2XJKer4JmraaUYBs2n15hOppPWa//7hFcuqL3UIg9Xlro3
+	 VQ53I/Z2xR8S89u07VqYkBKTbFqfRJwbX6jYXS5Y+4SLqBapmtwN0RfYE1abtRoEia
+	 ZU0DPInbT9Mt3r4CtX+zT64E/J7PqQXlF0HJxHZ98qM0xDSjf/ieqFtGsUu23Josz3
+	 1acggB20/JZxRyCcTmTheiwnnpK5Yd7SUkb6yp1NnPwL5/qFZK6Vc0l/wFur1aCR9Z
+	 IrNj09cltdX8/iisBafgiXGCThc3CfVui7qpgcSgb21jXsd6o/djqwtFF69LM8yGZ5
+	 QKTZx0OgCHB1Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mike Marshall <hubcap@omnibond.com>,
+Cc: Tianyi Gao <tianyi@cloudflare.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	devel@lists.orangefs.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	shuah@kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] orangefs: don't continue on to gpf if client dies on write.
-Date: Mon, 21 Dec 2026 11:49:38 -0500
-Message-ID: <20261221171316.1184659-63-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] selftests: net: veth: test XDP_TX to a peer with GRO enabled
+Date: Mon, 21 Dec 2026 11:49:35 -0500
+Message-ID: <20261221171316.1184659-60-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,328 +74,299 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mike Marshall <hubcap@omnibond.com>
+From: Tianyi Gao <tianyi@cloudflare.com>
 
-[ Upstream commit 2bc09cb0e9e44c7e622b956332ebfb9b638fd5f7 ]
+[ Upstream commit a70575ae9e812908acf658ec785f81daeba1a23b ]
 
-I got a message from Farhad Alemi (farhad.alemi@berkeley.edu)
-showing that this can happen:
+Test that XDP_TX frames reach a peer that has GRO enabled and no XDP
+program. GRO enables NAPI on the peer, so the frames are queued on the
+peer's ring, and the peer's NAPI must be scheduled to process them.
 
-Oops: general protection fault, probably for non-canonical address
-0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI
-  KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
-  RIP: 0010:orangefs_writepages_callback fs/orangefs/inode.c:144 [inline]
-  RIP: 0010:orangefs_writepages+0x642/0xc60 fs/orangefs/inode.c:205
-  Call Trace:
-   orangefs_writepages+0x642/0xc60 fs/orangefs/inode.c:205
-   do_writepages+0x328/0x550 mm/page-writeback.c:2571
-   filemap_write_and_wait_range+0x332/0x3f0 mm/filemap.c:685
-   orangefs_flush+0x44/0x60 fs/orangefs/file.c:566
-   filp_flush+0xbd/0x190 fs/open.c:1467
-   filp_close+0x1d/0x40 fs/open.c:1480
-   close_files fs/file.c:494 [inline]
-   put_files_struct+0x1b6/0x340 fs/file.c:509
-   do_exit+0x6a8/0x2360 kernel/exit.c:971
+Attach a program that returns XDP_TX for every frame, send 5 echo
+requests and check that all of them were sent back and that the peer's
+NAPI received them, as counted in its xdp_packets statistic. IPv6 is
+disabled on both devices, so that only the echo requests are counted.
 
-With the help of Grok I created a reproducer program that
-causes a gpf on the same line: "ow->folios[ow->nfolios++] = folio;"
-in orangefs_writepages_callback. The reproducer program flows into
-this new code after this patch.
+Add the program to xdp_dummy.bpf.c in a section of its own, so that the
+tests that load "section xdp" still get XDP_PASS.
 
-Signed-off-by: Mike Marshall <hubcap@omnibond.com>
+Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
+Link: https://patch.msgid.link/20261016214217.16942-3-tianyi@cloudflare.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `2bc09cb0e9e44` to the checked-out v7.3.6 tree with one
-adjustment: assign `ow->maxpages = maxpages` from the value the patch
-already checked.** The local tree contains the reported OrangeFS
-writeback crash, and the patch applies cleanly. As submitted, it reads
-the buffer-map size a second time before allocation. Client teardown can
-clear the map between the two reads and leave the original fault
-reachable. Both the submitted and adjusted versions compiled against
-this checkout.
+## Analysis: "selftests: net: veth: test XDP_TX to a peer with GRO
+enabled" (upstream a70575ae9e812) for the local tree, 7.3.6
 
-### Phase 1 — Commit message
+### Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `orangefs`. Action “don't continue.” The
-  intent is to prevent a general protection fault when the userspace
-  client dies during writeback.
-- **1.2 Record:** The sole trailer is `Signed-off-by: Mike Marshall
-  <hubcap@omnibond.com>`. The body credits Farhad Alemi
-  `<farhad.alemi@berkeley.edu>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers.
-- **1.3 Record:** Alemi reported a KASAN near-NULL dereference in
-  `orangefs_writepages_callback()` during file close at process exit.
-  Marshall independently reproduced the fault at the first folio-array
-  store and reported that his test entered the new branch after
-  patching. The message gives no affected release or post-patch data-
-  integrity result. [Original report](https://lore.kernel.org/linux-fsde
-  vel/CA+0ovChOY+cRnRkfRWr5X9gcdXsz_L6BkBpXvL6=zdFBWFfUwg@mail.gmail.com
-  /) · [Patch submission](https://patch.msgid.link/20260908154152.230936
-  -1-hubcap@kernel.org)
-- **1.4 Record:** This is an explicit crash fix. The stack trace and the
-  author’s test identify the same failing store.
+**Step 1.1.** Subsystem is `selftests: net: veth`. The verb is "test".
+This is a test-only change: it adds a regression test for XDP_TX sent to
+a veth peer that has GRO enabled and no XDP program.
+Record: [selftests/net/veth] [test] [regression test for the missing
+peer NAPI schedule after XDP_TX]
 
-### Phase 2 — Diff
+**Step 1.2. Tags.** Signed-off-by Tianyi Gao (Cloudflare) and Jakub
+Kicinski (netdev maintainer). Link:
+patch.msgid.link/20261016214217.16942-3. There is no Fixes:, Reported-
+by:, Tested-by:, Reviewed-by: or Cc: stable. In the thread, the reviews
+(Mohsin Bashir R-b, Lorenzo Bianconi Ack, Jesper Brouer Ack) were given
+on patch 1/2, the kernel fix.
+Record: maintainer sign-off only; this is patch 2/2 of a `[PATCH net]`
+series.
 
-- **2.1 Record:** One hunk changes `orangefs_writepages()` in
-  `fs/orangefs/inode.c`, with 20 insertions and one deletion. The
-  callback named in the trace is an existing consumer of the affected
-  allocation.
-- **2.2 Record:** Originally, writeback allocated two arrays using the
-  buffer-map capacity and then entered the batching callback. The patch
-  initializes `error`, checks the capacity, and sends each folio
-  returned by `writeback_iter()` through the existing single-folio
-  helper when capacity is below one page. It records the mapping error,
-  unlocks the folio, ends writeback, and returns the iterator’s error.
-- **2.3 Record:** With no buffer map, the size query returns zero. A
-  zero-byte kernel allocation can return `ZERO_SIZE_PTR`, whose value is
-  `0x10`. That passes the existing NULL checks. The callback then writes
-  the first folio pointer at index zero, matching the reported KASAN
-  range `0x10–0x17`. [Local allocation contract](/home/sasha/linux-
-  cve/include/linux/slab.h:264) · [Faulting store](/home/sasha/linux-
-  cve/fs/orangefs/inode.c:144)
-- **2.4 Record:** The fallback correctly pairs the helper’s
-  `folio_start_writeback()` with `folio_end_writeback()`. The remaining
-  defect is the second size query. Each query drops
-  `orangefs_bufmap_lock` before returning, and client-device release can
-  clear the map under that lock. Reusing the checked count makes the
-  guard cover both allocations. [Size query](/home/sasha/linux-
-  cve/fs/orangefs/orangefs-bufmap.c:207) · [Map
-  teardown](/home/sasha/linux-cve/fs/orangefs/orangefs-bufmap.c:585)
+**Step 1.3. Body.** The test attaches an XDP_TX program to veth$DST,
+turns on GRO on veth$SRC, and sends 5 pings. It then checks two
+counters: 5 frames counted as `xdp_tx` on DST, and 5 frames counted as
+`xdp_packets` by the peer's NAPI on SRC. IPv6 is disabled so that only
+the echo requests are counted. The new program goes in its own `xdp_tx`
+section, so tests that load `section xdp` still get XDP_PASS.
+Record: no bug is fixed in the kernel. This is test coverage for the bug
+fixed by patch 1/2.
 
-### Phase 3 — Git history
+**Step 1.4.** This is not a hidden bug fix. It is a test.
 
-- **3.1 Record:** `8f04e1be7848` introduced the unchecked capacity and
-  first array store in the page-based implementation, first present in
-  v5.2. `73f233b972ce` converted the array to folios, first present in
-  v6.15. Both commits are ancestors of this checkout.
-- **3.2 Record:** There is no `Fixes` trailer to follow. The original
-  diff and release ancestry independently establish the origin.
-- **3.3 Record:** File history shows the folio conversion and later
-  allocator-helper conversions. The candidate was submitted as a
-  standalone patch. The other changes in the maintainer pull concern
-  shutdown and debugfs. [Maintainer pull](https://kernel.googlesource.co
-  m/pub/scm/linux/kernel/git/torvalds/linux.git/+/9206d6c40b52fab9bd59e8
-  a8f7dd2d9a68d71a21)
-- **3.4 Record:** `MAINTAINERS` lists Marshall as the OrangeFS
-  maintainer. His local subsystem history includes buffer-map folio
-  management (`e61bc5e4d874`) and a readahead buffer-slot fix
-  (`415e507cdefc`). [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:20579)
-- **3.5 Record:** No prerequisite is missing. The iterator, single-folio
-  write helper, mapping-error helper, and buffer-map query are present.
-  The complete local inode source is byte-identical to the candidate’s
-  parent version.
+### Phase 2: Diff
 
-### Phase 4 — Mailing list
+**Step 2.1.** Two files change:
+- `lib/xdp_dummy.bpf.c`: +6, a new `SEC("xdp_tx")` program that returns
+  XDP_TX.
+- `veth.sh`: +25, one new test block between the GRO/TSO block and the
+  channels block.
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. `b4 dig
-  -a` found one revision, v1, dated September 8, 2026. The retrieved
-  thread contains Alemi’s report, Marshall’s request for the reproducer,
-  and the patch. It contains no NAK, requested revision, or stable
-  nomination. [Patch thread](https://patch.msgid.link/20260908154152.230
-  936-1-hubcap@kernel.org)
-- **4.2 Record:** `b4 dig -w` identified linux-fsdevel, the OrangeFS
-  development list, Alemi, Marshall, and VFS maintainers Al Viro and
-  Christian Brauner. The thread contains no review endorsement from
-  either VFS maintainer.
-- **4.3 Record:** Alemi reported the kernel oops and offered to test.
-  Marshall documented his own reproduction. One original reporter is
-  identifiable. Independent post-patch testing and the number of
-  affected installations remain unverified. [Report
-  thread](https://lore.kernel.org/linux-fsdevel/CA+0ovChOY+cRnRkfRWr5X9g
-  cdXsz_L6BkBpXvL6=zdFBWFfUwg@mail.gmail.com/)
-- **4.4 Record:** The archive and maintainer pull identify a single
-  writeback patch. The adjacent pull commits modify `super.c` and
-  `orangefs-debugfs.c`.
-- **4.5 Record:** I could not verify a separate stable-list discussion.
-  Direct lore searches returned HTTP 403 or an archive error, and the
-  fallback web search surfaced no substantive stable-specific review.
-  This carries no weight in the verdict.
+Total is +31/-0, all under tools/testing.
 
-### Phase 5 — Code semantics
+**Step 2.2.** Before the change, nothing tested this path. After it,
+veth.sh prints `xdp_tx to peer with gro on` as ok or fail.
 
-- **5.1 Record:** `orangefs_writepages()` is the only modified function.
-  OrangeFS registers it as its address-space `.writepages` operation.
-  [Registration](/home/sasha/linux-cve/fs/orangefs/inode.c:608)
-- **5.2 Record:** The direct dispatcher is `do_writepages()`. Both file
-  flush and background inode writeback reach it.
-  [Dispatcher](/home/sasha/linux-cve/mm/page-writeback.c:2551) ·
-  [Background caller](/home/sasha/linux-cve/fs/fs-writeback.c:1809)
-- **5.3 Record:** The fallback calls `orangefs_writepage_locked()`,
-  which starts writeback, attempts I/O, records failure, and detaches
-  the private write range. `wait_for_direct_io()` propagates buffer-slot
-  acquisition errors. `writeback_iter()` preserves the first error
-  during synchronous writeback and can stop at the first error during
-  background writeback. [Single-folio helper](/home/sasha/linux-
-  cve/fs/orangefs/inode.c:19) · [I/O helper](/home/sasha/linux-
-  cve/fs/orangefs/file.c:49) · [Iterator](/home/sasha/linux-cve/mm/page-
-  writeback.c:2462)
-- **5.4 Record:** The reported user-visible route is process exit → file
-  close → `orangefs_flush()` → `filemap_write_and_wait_range()` →
-  `do_writepages()` → OrangeFS. The local file operations and writeback
-  dispatcher confirm that route. [OrangeFS flush](/home/sasha/linux-
-  cve/fs/orangefs/file.c:554) · [Filemap writeback](/home/sasha/linux-
-  cve/mm/filemap.c:674)
-- **5.5 Record:** The existing callback already uses the same single-
-  folio write, error, unlock, and end-writeback sequence for folios it
-  cannot batch. `orangefs_launder_folio()` also uses the helper.
-  [Callback fallback](/home/sasha/linux-cve/fs/orangefs/inode.c:166) ·
-  [Launder operation](/home/sasha/linux-cve/fs/orangefs/inode.c:477)
+**Step 2.3.** Category: a test for a fix. No kernel code changes.
 
-### Phase 6 — Local applicability
+**Step 2.4.** The change is minimal, and it cannot cause a runtime
+regression in the kernel. I checked whether the extra BPF section could
+change what other users of `xdp_dummy.bpf.o` load. All of them (gro.py,
+hds.py, ping.py, xdp.py, hw/irq.py, hw/xsk_reconfig.py, hw/gro_hw.py,
+hw/nk_qlease.py) pass an explicit `sec xdp` or `sec xdp.frags`. The file
+already holds two sections (`xdp` and `xdp.frags`), so a third one
+follows existing practice.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The unchecked capacity and first-folio store are both
-  present. [Capacity calculation](/home/sasha/linux-
-  cve/fs/orangefs/inode.c:190)
-- **6.2 Record:** The local file and upstream preimage have blob ID
-  `cd3273c88e030`. `git apply --check` passed. The one-line adjustment
-  addresses correctness. No textual adaptation is needed.
-- **6.3 Record:** The local file still executes the faulty path.
-  Inspection of its history and a path-limited search for related fixes
-  found no equivalent guard.
+### Phase 3: Git history
 
-### Phase 7 — Subsystem
+**Step 3.1.** veth.sh in this tree already has the GRO/TSO and ndo-xmit
+blocks that the hunk's context needs. The ndo-xmit block came from
+c017800af5c71, which is in v7.3.
 
-- **7.1 Record:** **IMPORTANT**, filesystem-specific. OrangeFS registers
-  its own writeback operation. `CONFIG_ORANGEFS_FS` controls the build.
-  The checkout’s current `.config` disables it, while the source tree
-  supports it. [Kconfig](/home/sasha/linux-cve/fs/orangefs/Kconfig:2)
-- **7.2 Record:** The latest 20 local OrangeFS commits show active
-  maintenance, including readdir error handling, readahead bounds, and
-  buffer-map changes. Blame establishes that this particular batching
-  defect predates those changes.
+**Step 3.2.** There is no Fixes: tag, because this is a test. The fix it
+exercises is upstream f16b8c6a656e ("veth: schedule the peer's NAPI
+after XDP_TX when only GRO is enabled"), which has `Fixes:
+0e672f306a28`. That fix is already in this tree as 6a0eefa1faca1. It
+first shipped in v7.3.6; it is not in v7.3.4 or v7.3.5.
 
-### Phase 8 — Impact and risk
+**Step 3.3.** Upstream, the commits after this one touching veth.sh are
+109b08f37639d (a separate ndo-xmit test) and c1f04ea0aa0f8 (a carrier
+test). Neither is a follow-up fix to this test. There are no reverts and
+no flakiness fixes.
 
-- **8.1 Record:** The affected population is users of an enabled,
-  mounted OrangeFS filesystem with dirty file data.
-- **8.2 Record:** The observed case is writeback after the userspace
-  client has lost its buffer map. Ordinary file close or exit reaches
-  flush. Whether an unprivileged user can independently cause client
-  loss, and how often it occurs in production, remain unverified.
-- **8.3 Record:** **CRITICAL** under the requested rubric. The observed
-  outcome is a kernel oops during close. A system-wide panic was not
-  reported.
-- **8.4 Record:** **High benefit, low implementation risk with the one-
-  line adjustment.** The fallback gives writeback a defined error path
-  and releases each returned folio. It cannot recover data while the
-  client remains unavailable. Buffer-slot acquisition can wait for a
-  timeout per folio, so synchronous flush can still take time after
-  client loss. [Slot wait](/home/sasha/linux-cve/fs/orangefs/orangefs-
-  bufmap.c:81)
+**Step 3.4.** The author, from Cloudflare, also wrote the kernel fix.
+Jakub applied both.
 
-### Phase 9 — Synthesis
+**Step 3.5.** The only dependency is the kernel fix, and it is present.
+`git apply --check` of the upstream commit on HEAD succeeds cleanly.
 
-- **9.1 Record:** Evidence for backporting includes the reported oops,
-  the maintainer’s reproduction, the exact local preimage, existing
-  writeback helpers, and successful compilation. The substantive concern
-  is the unchecked second read. Outstanding evidence is runtime
-  validation of the adjusted version, independent post-patch testing,
-  and stable-specific discussion.
-- **9.2 Record:** The stable-rule assessment is below. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:10)
+### Phase 4: Mailing list
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **FAIL as submitted** | The author
-exercised the new branch, but the allocation uses a second, unchecked
-size. The adjusted version was compile-tested only. |
-| Fixes a real user-visible bug | **PASS** | Reporter’s KASAN trace and
-maintainer’s independent reproduction. |
-| Fixes an important issue | **PASS** | Kernel oops during filesystem
-writeback. |
-| Small and contained | **PASS** | One filesystem function, 20
-insertions and one deletion. |
-| No new feature or API | **PASS** | Uses existing internal writeback
-and error-handling interfaces. |
-| Applies to this tree | **PASS** | Identical preimage, successful apply
-check, and successful object compilation. |
+**Step 4.1.** `b4 dig -a` finds a single revision: v1, `[PATCH net
+0/2]`, 2026-10-16. The cover letter explains the impact of the bug: the
+peer ring fills and every XDP_TX frame is dropped. It also describes the
+usual workaround, a dummy XDP program on the peer, which cost about 33%
+of TCP throughput in the author's tests. It says "Patch 2 adds a test
+for this case to veth.sh."
 
-- **9.3 Record:** No exception category is needed. A reported kernel
-  oops meets the ordinary stable bug-fix criterion.
-- **9.4 Record:** The v7.3.6 backport should use the checked `maxpages`
-  for `ow->maxpages`. That single assignment closes the remaining zero-
-  capacity allocation window.
+**Step 4.2.** The series was sent to netdev and linux-kselftest. The
+reviewers (Bashir, Bianconi, Brouer) reviewed patch 1. Patchwork-bot
+shows Jakub applied the series to net.
+
+**Step 4.3.** There is no external bug report. The problem comes from
+Cloudflare production use.
+
+**Step 4.4.** This is the companion test to patch 1/2, which is already
+in this tree.
+
+**Step 4.5.** I found no stable-specific discussion in the thread. I did
+not do a separate lore stable search.
+
+### Phase 5: Code semantics
+
+**Step 5.1.** The only "function" added is the BPF program
+`xdp_dummy_tx`, plus the shell test block.
+
+**Steps 5.2–5.4.** I traced the path the test drives through this tree's
+`drivers/net/veth.c`:
+- veth$DST runs the XDP program and gets XDP_TX.
+- `veth_xdp_tx` → `veth_xdp_flush_bq` → `veth_xdp_xmit` queues the
+  frames on the peer ring, and `xdp_tx` is incremented at veth.c:598.
+- `veth_xdp_flush` at veth.c:605-623 now checks `rcv_rq->napi`, which is
+  the backported fix.
+- The peer's NAPI runs and counts `xdp_packets`.
+
+The `xdp_packets` and `xdp_tx` per-queue ethtool stats the test reads
+exist in this tree (veth.c:100, 105).
+
+**Step 5.5.** The BPF selftests have their own `xdp_dummy` in
+tools/testing/selftests/bpf/progs, a separate object that this change
+does not touch.
+
+### Phase 6: Local tree
+
+**Step 6.1.** `git describe` reports v7.3.6. Both the fix under test and
+all of the test's infrastructure are present.
+
+**Step 6.2.** The patch applies cleanly; `git apply --check` was
+verified.
+
+**Step 6.3.** The test is not already present. 109b08f37639d is not in
+HEAD, but this patch does not need it.
+
+### Phase 7: Subsystem
+
+**Step 7.1.** Networking selftests (veth/XDP). There is no runtime
+criticality, because this is test code.
+
+**Step 7.2.** Activity is high. 7.3.y has taken 86 selftest commits
+since v7.3, including net ones such as 781f1375270ef and d9af0b56bb2d3.
+
+### Phase 8: Impact and risk
+
+**Step 8.1.** This affects people who run kselftests on 7.3.y (CI,
+distros, KernelCI).
+
+**Step 8.2.** It only takes effect when veth.sh is run.
+
+**Step 8.3.** It fixes no kernel failure mode. Its benefit is that it
+checks the backported veth fix works and catches a future stable
+regression of it.
+
+**Step 8.4.** The kernel risk is zero. The test-side risk is very low:
+it is deterministic (static neighbour entry, IPv6 disabled, exactly 5
+frames) and should pass here because the fix is present.
+
+### Phase 9: Synthesis
+
+**Step 9.1. Evidence.**
+- For:
+  - It is the companion test of a fix already backported to 7.3.6.
+  - It applies cleanly.
+  - It is 31 lines, test-only.
+  - 7.3.y routinely takes net selftests.
+  - It gives stable CI coverage for a real fix (dropped XDP_TX frames,
+    ring exhaustion).
+- Against:
+  - It does not fix a kernel bug.
+- Unresolved:
+  - I did not run the test on a 7.3.6 kernel.
+
+**Step 9.2. Stable rules.**
+1. Correct: PASS (trivial, maintainer-applied).
+2. Real bug: test for a real bug, whose fix is present (PASS under the
+   selftest-accompanying-fix practice).
+3. Importance: the test covers a dropped-traffic bug.
+4. Small: PASS (+31).
+5. No new features or APIs: PASS (test only).
+6. Applies: PASS.
+
+**Step 9.3.** No exception category applies directly. It falls under the
+usual stable practice of taking selftests that accompany backported
+fixes.
+
+**Step 9.4.** The underlying fix 6a0eefa1faca1 is already in this tree.
+This is its upstream companion regression test, from the same 2-patch
+net series. It is self-contained, applies cleanly, and carries no kernel
+risk. Taking it keeps stable's veth.sh able to verify that fix.
 
 ### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the upstream commit object and full message. Confirmed the
-subject, sole trailer, named reporter, stack trace, and author’s stated
-test result. |
-| 2 | Compared the before/after blobs and `--numstat`. Read the
-allocator definition, callback, single-folio helper, buffer-map query,
-teardown, and device-release path. Confirmed the `0x10` sentinel and
-separately locked size reads. |
-| 3 | Ran targeted blame, inspected the introducing diff and original
-size query, checked release-boundary and `HEAD` ancestry, and reviewed
-path-limited file, function, and author history. Checked the maintainer
-entry and sibling pull commits. |
-| 4 | Ran `b4 dig`, `-a`, `-w`, and `b4 mbox` on both the patch and
-original report. Recovered the three-message thread. Direct web fetches
-and the stable archive query failed. The initialized b4 author/subject
-search recovered the same three messages. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-to trace dispatch, close/exit, background writeback, I/O errors,
-iterator behavior, and sibling helper use. |
-| 6 | Verified the tag, commit, Makefile version, blob identity, local
-history, and clean apply check. Compiled both inode objects in a
-temporary module build against the prepared v7.3.6 headers. Both
-succeeded. |
-| 7 | Checked OrangeFS Kconfig, Makefile, local `.config`,
-`MAINTAINERS`, and the latest 20 subsystem commits. |
-| 8 | Cross-checked the reported failure against the local close path,
-device release, buffer-slot wait, and synchronous iterator behavior.
-Production frequency and independent unprivileged control of client loss
-remain unverified. |
-| 9 | Compared the evidence with the checkout’s stable rules. Runtime
-behavior of the adjusted build remains unverified. |
+- [Phase 1] Parsed tags: author and Jakub Kicinski SoB, Link to -3
+  msgid. No Fixes, Reported-by or Cc: stable.
+- [Phase 2] Diff: +6 in xdp_dummy.bpf.c (new `xdp_tx` section), +25 in
+  veth.sh. No kernel code.
+- [Phase 2] Grepped every user of net/lib `xdp_dummy.bpf.o`: all pass
+  explicit `sec xdp` or `sec xdp.frags`, so the new section is not
+  picked up by mistake.
+- [Phase 3] `git show 6a0eefa1faca1`: the fix (upstream f16b8c6a656e) is
+  in HEAD. It is in v7.3.6 and not in v7.3.4 or v7.3.5.
+- [Phase 3] `git merge-base --is-ancestor`: a70575ae9e812 and
+  109b08f37639d are not in HEAD; c017800af5c71 (context) is in v7.3.
+- [Phase 3] `git log a70575ae9e812..origin/master`: no follow-up fixes
+  or reverts to this test.
+- [Phase 4] `b4 dig -a`: single revision v1, `[PATCH net 0/2]`. Cover
+  letter read; reviews and acks are on 1/2; patchwork-bot confirms it
+  was applied.
+- [Phase 5] veth.c in this tree: `xdp_packets`/`xdp_tx` stats exist
+  (lines 100, 105); `veth_xdp_flush` checks `napi` (line ~617).
+- [Phase 6] `git apply --check` of the upstream commit on v7.3.6: clean.
+- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests`: 86 commits,
+  so selftests are routinely taken into 7.3.y.
+- UNVERIFIED: I did not run veth.sh on a 7.3.6 kernel. That it passes is
+  inferred from reading the code path.
 
 **YES**
 
- fs/orangefs/inode.c | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ .../testing/selftests/net/lib/xdp_dummy.bpf.c |  6 +++++
+ tools/testing/selftests/net/veth.sh           | 25 +++++++++++++++++++
+ 2 files changed, 31 insertions(+)
 
-diff --git a/fs/orangefs/inode.c b/fs/orangefs/inode.c
-index cd3273c88e030..c088a02e8215a 100644
---- a/fs/orangefs/inode.c
-+++ b/fs/orangefs/inode.c
-@@ -181,8 +181,27 @@ static int orangefs_writepages(struct address_space *mapping,
- {
- 	struct orangefs_writepages *ow;
- 	struct blk_plug plug;
--	int error;
-+	int error = 0;
- 	struct folio *folio = NULL;
-+	int maxpages;
-+
-+	maxpages = orangefs_bufmap_size_query() / PAGE_SIZE;
-+	if (maxpages < 1) {
-+		/*
-+		 * Probably the client is dead and there's no bufmap.
-+		 * Walk writeback_iter anyway so each dirty folio is unlocked
-+		 * and writeback is ended. wait_for_direct_io will fail; the
-+		 * data is not written.
-+		 */
-+		gossip_err("%s: maxpages < 1. \n", __func__);
-+		while ((folio = writeback_iter(mapping, wbc, folio, &error))) {
-+			error = orangefs_writepage_locked(folio, wbc);
-+			mapping_set_error(mapping, error);
-+			folio_unlock(folio);
-+			folio_end_writeback(folio);
-+		}
-+		return error;
-+	}
+diff --git a/tools/testing/selftests/net/lib/xdp_dummy.bpf.c b/tools/testing/selftests/net/lib/xdp_dummy.bpf.c
+index e73fab3edd9f7..95abd67cc184f 100644
+--- a/tools/testing/selftests/net/lib/xdp_dummy.bpf.c
++++ b/tools/testing/selftests/net/lib/xdp_dummy.bpf.c
+@@ -16,4 +16,10 @@ int xdp_dummy_prog_frags(struct xdp_md *ctx)
+ 	return XDP_PASS;
+ }
  
- 	ow = kzalloc_obj(struct orangefs_writepages);
- 	if (!ow)
++SEC("xdp_tx")
++int xdp_dummy_tx(struct xdp_md *ctx)
++{
++	return XDP_TX;
++}
++
+ char _license[] SEC("license") = "GPL";
+diff --git a/tools/testing/selftests/net/veth.sh b/tools/testing/selftests/net/veth.sh
+index 8b867e0675a7c..0167f78604efd 100755
+--- a/tools/testing/selftests/net/veth.sh
++++ b/tools/testing/selftests/net/veth.sh
+@@ -334,6 +334,31 @@ ip netns exec $NS_DST ethtool -K veth$DST rx-udp-gro-forwarding on
+ chk_gro "        - aggregation with TSO off" 1
+ cleanup
+ 
++create_ns
++ip netns exec $NS_SRC sysctl -qw net.ipv6.conf.veth$SRC.disable_ipv6=1
++ip netns exec $NS_DST sysctl -qw net.ipv6.conf.veth$DST.disable_ipv6=1
++ip netns exec $NS_SRC ethtool -K veth$SRC gro on
++ip -n $NS_DST link set dev veth$DST xdp object ${BPF_FILE} section xdp_tx
++# veth$DST sends every frame back, so neither ARP nor ping gets an answer
++mac=`ip netns exec $NS_DST cat /sys/class/net/veth$DST/address`
++ip -n $NS_SRC neigh replace $BM_NET_V4$DST lladdr $mac dev veth$SRC
++ip netns exec $NS_SRC ping -qc 5 -i 0.01 -W 1 $BM_NET_V4$DST >/dev/null
++tx=`ip netns exec $NS_DST ethtool -S veth$DST | \
++    awk '/rx_queue_[0-9]+_xdp_tx:/ {s += $2} END {print s + 0}'`
++rx=`ip netns exec $NS_SRC ethtool -S veth$SRC | \
++    awk '/rx_queue_[0-9]+_xdp_packets:/ {s += $2} END {print s + 0}'`
++printf "%-60s" "xdp_tx to peer with gro on"
++if [ $tx -ne 5 ]; then
++	echo " fail - $tx frames sent back, expected 5"
++	ret=1
++elif [ $rx -ne 5 ]; then
++	echo " fail - $rx frames received by the peer NAPI, expected 5"
++	ret=1
++else
++	echo " ok "
++fi
++cleanup
++
+ create_ns
+ 
+ CUR_TX=1
 -- 
 2.53.0
 
