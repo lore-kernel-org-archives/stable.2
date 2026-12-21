@@ -1,57 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875104;
-	b=gP4dMCIQdR0cDYIkLjHl6YvsQS3nPTEwMIvCV26/lmCic43qC8oAmy3x3sux5p05LZ70
-	 1A54jgLBGFWHc50OVs5LuFLq9zeTjnuGGok5nECOsUvRMOCqSF0iPWQOj22iEBsSiAeiQ
-	 SGGPX+KEpCkAdYda3u3a946DM0fIDUv7xbF36v1WNTzdrexQLHcv3xe9XoSLUikWw7rnr
-	 HlxxKy7opAQ1j8LsMmtewuEfygk8ds6TNssdhoYbgyKAo/6c2/aEc3snUuq4aTfDY68Oz
-	 c9EviutYcXBA20nD0NE8+FUaZg0nFoAmLoSZqM2amW9J3+6tM+f0d3IVb/4nWizt+Qw==
+	t=1797875115;
+	b=0m+giXOpkp4yHhfskT4QeBKLHUINLf4itrvDB53KNNWGa+yQRz2VaT5rauDkAXGrqbVl
+	 kSdEQzLrvLzJ4dC8tHSj3QtI49J5GKXAk5CCVMKSJgPvR6PFoaNokit8070yq4aB7jcku
+	 HOg57JTxPf/MjZnIYOSYqHVenmKKKy+IY6ToCW0RUGLgeDLEr0KWoXI0UDjicryOtmD7L
+	 GBkQ9fd2HmX2nea1pWr8dlbGurKfqG1JBJVHHV4vKbAYnhE7SkqD+L+dMIvSZzGxeVwHc
+	 v8rQ2dbbfOtomVrEjWYkI83yYZpdcSgSh6kWwbwuiV9j2ER5ULZGTtRnTMNdJYOeSqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875115;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ilr9pxDRvXncEya6IqxLaARmENm61M5VUVIkOSzlMtw=;
-	b=M5VEVMIUJU2dF2C+T9cWeQofwAejMRhqE5GJceeSSu4M0HfDHx0mbcnhfRkwSTrjRN1h
-	 wtvoxNlMHjmIDxdvw2GQtVM2ATf3oW8yMlS7kH5FGbHlqRC9Jjwe1fpQ8YMtnV8zQuSGY
-	 n80S0XwOOluj6lLApj9sL5ACr+tFIiGjhPZ4jG5LlC1cc3a4RgL8wNsE+13A48wA8iKNm
-	 OVWeoxx5Y6DSD8BdrMsGuD8zezvhLQMHqDA6rWTKWbBmrN10Agbcsq9DA78gYQnZ1JW0y
-	 smXbRnRuyMypJFDKnPg+HGt7vK8Hh8E6iE8kcc2BZJ1zDX6Ee8gLeaLT7vMk3nSfs/g==
+	bh=FBYqGOxtYCs9pXO/PnxR0Ym3b1P5YIZ2DFl9aT1sgVo=;
+	b=VTSrKAUe8UJA+0agN1xPv0iV7WbZONgK8iZTA17V8KRAmF+GIVZdybxIeNeknTio4QHf
+	 YL7NCW8qyFtglxo0YrTcDWsdLwTr+zVaG2D6yWjPjgatkEDD/71jfVpaYXnXjRtk29ACY
+	 Fzq9oM0GYl69pT2Wx6eSaJzFBc3GNvt3ncO/f9lAOBk/pItpMdp13Bol2AVa9kun3yc7B
+	 Ff7NZwlFHgY4Hapm/z9TGg9YjMTsh1YRuPcASl4x4rQ4EW4T06TTeMj/iqA0z4/HPfAWm
+	 X5g9yKPsxG/s1FmJUx15feXCGj2difWdTIVAVyoTsy/MAqBSydxlGlyZKlqprG4nV1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WU1ftt/v";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m34B9Eee;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E2860CC0B1;
-	Mon, 21 Dec 2026 17:45:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E305760895D1;
+	Mon, 21 Dec 2026 17:45:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WU1ftt/v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 334041F000E8;
-	Mon, 21 Dec 2026 17:45:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m34B9Eee
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 037091F000DB;
+	Mon, 21 Dec 2026 17:45:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875104;
-	bh=ilr9pxDRvXncEya6IqxLaARmENm61M5VUVIkOSzlMtw=;
+	s=k20260515; t=1797875114;
+	bh=FBYqGOxtYCs9pXO/PnxR0Ym3b1P5YIZ2DFl9aT1sgVo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WU1ftt/vM74Zu9oeoc/TXU2QrbAe/ANEX9CbdkseCU241MCEaZUqW1QO7zAmSFuOk
-	 ZtoCxfH39FH6Let09DwPSN77xU6KY0MGpk0um6F21XM1b2ng4Ln844jL6kcFrn5TZa
-	 D+JkpKc0UGBeXT+hackfRJrwtjMcI1QtZXvgDF4rvVbAJj2JiAcNlxeToDZNU/fKEI
-	 UxHzNVBkBMJwLMWSGppV5LzLAhIUAcBgM2GjpE+NHV04HOkNjnibO8lAzzZlEeoDbX
-	 //t9lpc7BO7nWFjvFnC+8OUrn9opveVzWsQTosE3yOilha4YnydL0Y0zoYzTLNG+uU
-	 UzshHAWNpGcgA==
+	b=m34B9EeezfNKO3MCeJNyaMxxLSFmvk1Ikds4RnkXW64CveFwLXPPV2ohdW8+Yc9sk
+	 7lgShHQ6XPKRZQxA0DxGQq3KCGXp8vQLRt0ROWLQe8dCQEPqvDDZLkdLt3tjmRWRI9
+	 KKoBmpYWLhGJgyTdK3anXKPX8NorhT/S4XFlOP5ezJ2iouG3kPTwLv0tQGXjmfSFVm
+	 Om7Vfi5ytfrHJ24bvAQuqANcPcM7K/aOzNN4nd5I2Ar3hTzU+jVYwpjWbfv5Zt3LKh
+	 GoGolh8kO30qwdRjTZqshWd0mqz0lty6dy23diQpCniIFRrM6zVD6pqDEFf32yxgX0
+	 l5v2NOzwxzYAg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rosen Penev <rosenp@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Austin Zheng <Austin.Zheng@amd.com>,
+	Dillon Varone <dillon.varone@amd.com>,
+	Alex Hung <alex.hung@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	dmaengine@vger.kernel.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] dmaengine: bestcomm: use devm_platform_get_and_ioremap_resource() to simplify code
-Date: Mon, 21 Dec 2026 12:05:58 -0500
-Message-ID: <20261221171316.1184659-1043-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix Order Of Operation In Calculate Flip Schedule
+Date: Mon, 21 Dec 2026 12:06:04 -0500
+Message-ID: <20261221171316.1184659-1049-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,398 +80,384 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Austin Zheng <Austin.Zheng@amd.com>
 
-[ Upstream commit 0a8dda0a15d3926422d286567f945a05328a4ac6 ]
+[ Upstream commit fbb1f99de47c948c2b1df36cb240cfd9d69f3a30 ]
 
-Replace the open-coded resource lookup, request_mem_region, ioremap and
-the manual iounmap/release_mem_region cleanup in probe/remove with the
-managed devm_platform_get_and_ioremap_resource() helper. This removes the
-now-unused error-unmap/release paths and simplifies probing.
+[WHY/HOW]
+Tno_bw_flip is a time so it should be a part of the denominator in
+the bandwidth calculation.
+Fix order of operation so Tno_bw_flip is properly accounted for
+when calculating the lower bandwidth bound.
 
-Fix a resource size mismatch between allocating and freeing where
-request_mem_region() and release_mem_region() hopefully use the same size
-but is not guarenteed.
-
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260915072853.58587-1-rosenp@gmail.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Reviewed-by: Dillon Varone <dillon.varone@amd.com>
+Signed-off-by: Austin Zheng <Austin.Zheng@amd.com>
+Signed-off-by: Alex Hung <alex.hung@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0a8dda0a15d3` to the checked-out Linux 7.3.6 tree.** Four
-in-tree MPC5200 hardware descriptions reserve `0x80` bytes for BestComm.
-The driver tries to release `0x84` bytes on removal and on two probe
-failure paths. The kernel requires an exact range match, so the
-reservation survives cleanup and a subsequent probe fails with `-EBUSY`.
-I verified the size on a PowerPC build, tested the release behavior with
-a synthetic resource, and compile-tested the backport. [Local
-driver](/home/sasha/linux-cve/drivers/dma/bestcomm/bestcomm.c:413) ·
-[Resource release implementation](/home/sasha/linux-
-cve/kernel/resource.c:1409)
+The checkout is v7.3.6. The flip-schedule formula in that tree still
+subtracts a time from a bandwidth, and the correction belongs in this
+tree.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `dmaengine: bestcomm`. Action verb `use`. The
-stated intent is to simplify probe and removal with
-`devm_platform_get_and_ioremap_resource()`. |
-| 1.2 Tags | `Signed-off-by: Rosen Penev <rosenp@gmail.com>`, `Reviewed-
-by: Frank Li <Frank.Li@nxp.com>`, `Link:
-https://patch.msgid.link/20260915072853.58587-1-rosenp@gmail.com`,
-`Signed-off-by: Vinod Koul <vkoul@kernel.org>`. These are all the
-trailers. |
-| 1.3 Body | The author identifies different sources for the reservation
-and release lengths. The message gives no affected version, field
-report, stack trace, or reproduction. The local code establishes the
-failed-release and reprobe consequences. |
-| 1.4 Hidden fix | The simplification also repairs a resource leak. The
-mismatch described as possible in the message is present in the checked-
-out board descriptions. |
+**Step 1.1**
+Record: [drm/amd/display] [Fix] order of operations in the DCN flip-
+schedule bandwidth floor so `Tno_bw_flip` is treated as a time.
 
-### Phase 2 — Diff and mechanism
+**Step 1.2**
+Record: Reviewed-by: Dillon Varone <dillon.varone@amd.com>. Signed-off-
+by: Austin Zheng, Alex Hung, Alex Deucher (Sasha Levin ignored). Tested-
+by: Dan Wheeler. No Fixes:, Reported-by:, Cc: stable, or Link: tag.
+Absence of Fixes/Cc stable is expected for this review and is not a
+negative signal.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/dma/bestcomm/bestcomm.c`, with 10
-additions and 35 deletions. The modified functions are
-`mpc52xx_bcom_probe()` and `mpc52xx_bcom_remove()`. |
-| 2.2 Hunks | **1.** Drops the unused OF address header. **2.** Obtains,
-reserves, and maps memory resource 0 before taking the OF node reference
-or initializing SRAM. **3.** Stores the returned mapping and physical
-base, replacing the manual acquisition block, and redirects engine-init
-failure to the existing cleanup. **4.** Deletes the manual probe-error
-unmap and release. **5.** Deletes the manual remove-time unmap and
-release. |
-| 2.3 Mechanism | **MMIO reservation leak.** `__release_region()`
-compares both endpoints. Releasing 132 bytes cannot remove the 128-byte
-reservation. It emits `Trying to free nonexistent resource` and leaves
-the range busy. The managed helper reserves the DT length and records
-that same start and length for release. [Resource
-manager](/home/sasha/linux-cve/kernel/resource.c:1409) · [Managed
-reservation](/home/sasha/linux-cve/kernel/resource.c:1759) |
-| 2.4 Quality and risk | The substantive changes are earlier acquisition
-and a 128-byte mapping on the checked boards. BestComm’s register
-accesses fit that range. Lite5200 resume does access the final
-`PTDDebug` word at offset `0x80`, but obtains its own mapping of the
-larger register block. Engine shutdown still runs while the driver
-mapping is valid. [Register layout](/home/sasha/linux-
-cve/arch/powerpc/include/asm/mpc52xx.h:77) · [Suspend
-mapping](/home/sasha/linux-
-cve/arch/powerpc/platforms/52xx/lite5200_pm.c:71) |
+**Step 1.3**
+Record: `Tno_bw_flip` is a time and must sit in the denominator of the
+lower-bound bandwidth calculation. The message does not include a stack
+trace, a user report, or a kernel version. Root cause as stated by the
+author: operator grouping, so the time is subtracted from a bandwidth
+instead of from the time budget.
 
-### Phase 3 — Git history
+**Step 1.4**
+Record: Not a hidden bug fix. The subject and body both describe a real
+arithmetic correction.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | The original driver, `2f9ea1bde0d1`, used `sizeof` on both
-sides. **`b5961f86802a` introduced the mismatch** by changing only the
-request to `resource_size()`. Its message explains that the structure
-has an extra undocumented field. Ancestry places the change after v3.8,
-in v3.9-rc1, and in local `HEAD`. |
-| 3.2 Fixes tag | No `Fixes:` trailer. Blame and the introducing diff
-independently identify `b5961f86802a`. |
-| 3.3 File history | Local history includes allocator conversions and
-platform remove-callback changes. The one source difference between
-local `HEAD` and the candidate’s parent is an error-path `bcom_eng =
-NULL` added by `140ebb6d10559`. |
-| 3.4 Author | Path-limited history shows Rosen Penev is a repeat DMA
-contributor, including BestComm ATA and `gen_bd` changes. The local
-maintainer file lists Vinod Koul as DMA maintainer and Frank Li as
-reviewer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:7700) |
-| 3.5 Prerequisites | The platform helper and its devres implementation
-exist locally. The pointer reset is an independent fix. The MMIO change
-builds and applies through a three-way merge without importing it. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list investigation
+**Step 2.1**
+Record: Two files, four changed lines of logic plus the matching debug
+prints.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched v5 by patch ID. `-a`
-found two postings under the final subject. Searching the earlier
-subject located v1–v3; the September 9 posting identifies itself as v4
-in its changelog. Vinod requested a rebase when that posting failed to
-apply. Frank reviewed v5, and the maintainer’s reply identifies the
-exact upstream commit. No outstanding objection appeared in the v5
-thread. [Earlier review]‌(https://lore.kernel.org/all/20260909232623.893
-21-1-rosenp@gmail.com/T/) · [v5 thread](https://lore.kernel.org/all/2026
-0915072853.58587-1-rosenp@gmail.com/T/) |
-| 4.2 Reviewers | `b4 dig -w` identified Rosen Penev, Vinod Koul, Frank
-Li, `dmaengine@vger.kernel.org`, and `linux-kernel@vger.kernel.org`.
-Frank supplied the review trailer. |
-| 4.3 Bug report | The commit link leads to the patch. Earlier
-correspondence discussed the size mismatch. I found no independent
-hardware failure report, affected-user count, or hardware test result.
-[Early discussion](https://lore.kernel.org/all/20260823044900.11466-1-
-rosenp@gmail.com/T/) |
-| 4.4 Series | An earlier proposal bundled IRQ handling. Frank requested
-that it be split out. The final submission is one patch and changes no
-IRQ handling. [Original proposal and review](https://lore.kernel.org/all
-/20260817004500.59251-1-rosenp@gmail.com/T/) |
-| 4.5 Stable discussion | The stable-list search found discussions about
-BestComm engine-pointer publication and SRAM allocation. I found no
-nomination or objection specific to this MMIO mismatch in the results or
-review threads. |
+- `dml2_core_dcn5_calcs_dchub.c` in `dcn5_calculate_flip_schedule`
+- `dml2_core_dcn6_calcs_dchub.c` in `dcn6_calculate_flip_schedule`
 
-### Phase 5 — Code semantics and reachability
+Scope: single-subsystem, surgical. No API or structure changes.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The diff changes the platform probe and remove
-callbacks. `bcom_engine_cleanup()` appears as hunk context. |
-| 5.2 Callers | `mpc52xx_bcom_of_platform_driver` registers both
-callbacks. The platform bus invokes them through `platform_probe()` and
-`platform_remove()` during binding and detachment. [Driver
-registration](/home/sasha/linux-cve/drivers/dma/bestcomm/bestcomm.c:487)
-· [Platform dispatch](/home/sasha/linux-
-cve/drivers/base/platform.c:1481) |
-| 5.3 Callees | Probe initializes SRAM and the engine. Engine SRAM
-allocation can return `-ENOMEM` after register reservation. Remove stops
-the tasks and cleans up SRAM. The driver core releases managed resources
-after remove and during failed-probe cleanup. [Engine
-initialization](/home/sasha/linux-
-cve/drivers/dma/bestcomm/bestcomm.c:274) · [Driver-core
-cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) |
-| 5.4 Reachability | MPC52xx platform population creates the OF device
-and translates its `reg` property into a platform resource.
-Administrative sysfs unbind/rebind reaches the callbacks.
-`CONFIG_DEBUG_TEST_DRIVER_REMOVE` also performs probe/remove/probe
-automatically when enabled. [Platform population](/home/sasha/linux-
-cve/arch/powerpc/platforms/52xx/mpc52xx_common.c:99) · [OF
-resources](/home/sasha/linux-cve/drivers/of/platform.c:97) · [Driver-
-core reprobe](/home/sasha/linux-cve/drivers/base/dd.c:740) |
-| 5.5 Similar code | The sibling SRAM allocator already releases the
-requested DT length on both its error and normal cleanup paths. The two
-mismatched releases are in the BestComm register handling. [SRAM
-resource handling](/home/sasha/linux-cve/drivers/dma/bestcomm/sram.c:67)
-|
+**Step 2.2**
+Before, the VM register-limit candidate is:
 
-### Phase 6 — Applicability to this checkout
+`hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip`
 
-| Step | Record: |
-|---|---|
-| 6.1 Local bug | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`; the Makefile agrees. The driver contains both faulty
-releases. `charon.dts`, `lite5200.dts`, `tqm5200.dts`, and
-`mpc5200b.dtsi` each specify `reg = <0x1200 0x80>`. PowerPC compile-time
-assertions confirmed `sizeof(struct mpc52xx_sdma) == 0x84` and
-`offsetof(…, PTDDebug) == 0x80`. [MPC5200B device
-tree](/home/sasha/linux-cve/arch/powerpc/boot/dts/mpc5200b.dtsi:168) |
-| 6.2 Backport difficulty | **Minor context difference.** Default `git
-apply --check` failed on the absent pointer-reset line. `git apply -C2`
-and an independent three-way file merge produced the same backport. I
-compared that result with upstream and compiled it using
-`mpc5200_defconfig`. |
-| 6.3 Existing fixes | The local driver still requests the DT length and
-releases the structure length at both sites. File history and direct
-inspection found no equivalent fix. |
+That is `(bytes / time) - time`. After, it is:
 
-### Phase 7 — Subsystem context
+`hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip)`
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** in kernel-wide scope, but important
-on MPC5200. Its on-chip FEC Ethernet driver depends on BestComm and
-acquires both RX and TX DMA tasks during probe. [BestComm
-Kconfig](/home/sasha/linux-cve/drivers/dma/bestcomm/Kconfig:6) · [FEC
-probe](/home/sasha/linux-
-cve/drivers/net/ethernet/freescale/fec_mpc52xx.c:872) |
-| 7.2 Activity | The latest 20 path-limited commits show active
-maintenance across DMA. Local BestComm history is comparatively sparse,
-and its register-release expressions survived the intervening changes. |
+That is `bytes / (time - time)`. The path is the immediate-flip lower
+bound inside mode validation (`use_lb_flip_bw` on DCN5, `GPUVMEnable &&
+flip_enable` on DCN6), not an error path.
 
-### Phase 8 — Impact and risk
+**Step 2.3**
+Record: Logic/correctness bug. `31 * LineTime` is the hardware line
+budget for the VM fetch (the same function rejects `dst_y_per_vm_flip >=
+32` on DCN6). The siblings in the same `math_max3` already subtract
+`Tno_bw_flip` from a time before dividing. The old expression
+underestimates that floor, and if `Tno_bw_flip` is larger than the
+bandwidth number the term goes negative and `math_max3` drops it. The
+corrected term is strictly larger whenever `0 < Tno_bw_flip < 31 *
+LineTime`.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Platform- and configuration-specific.
-`CONFIG_PPC_BESTCOMM` depends on `PPC_MPC52xx`, and the in-tree
-`mpc5200_defconfig` enables it. |
-| 8.2 Trigger | Driver removal, a failed register mapping after
-successful reservation, or engine initialization failure after mapping.
-On the verified DT sizes, the mismatch is deterministic once cleanup is
-reached. The sysfs bind/unbind attributes have mode `0200`. I verified
-no ordinary unprivileged trigger. [Sysfs handlers](/home/sasha/linux-
-cve/drivers/base/bus.c:235) |
-| 8.3 Severity | **HIGH for device availability.** A subsequent probe
-encounters its own stale reservation and returns `-EBUSY`, preventing
-BestComm from coming back. The evidence establishes loss of the DMA
-engine on reprobe. |
-| 8.4 Trade-off | **High benefit on affected systems, low regression
-risk.** The change restores recovery after a failed bind or detach. The
-earlier acquisition and shorter mapping are confined to this driver, and
-the only identified user of the trailing register has a separate
-mapping. |
+**Step 2.4**
+Record: Obviously correct and minimal. It matches the other terms in the
+same function. Regression risk is low: the floor can only go up, so a
+mode that was accepted on an underestimated budget can now fail QoS or
+request more bandwidth. That is the safe direction. No new lock, no
+public API. A non-positive denominator is the same class of assumption
+already made by `max_flip_time - Tno_bw_flip` a few lines above.
 
-### Phase 9 — Synthesis and stable criteria
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** concrete board sizes, exact-match release
-semantics, blocked reprobe, a reviewed single-file fix, a passing
-resource test, and a successful target build. **Against:** platform-
-limited impact, changed acquisition order and mapping length, and a
-minor patch-context difference. **Unresolved:** hardware runtime
-behavior and field incidence. |
-| 9.2 Stable checklist | **1. Correct and tested — PASS.** Target
-compile, layout assertions, and synthetic release test passed. **2. Real
-bug — PASS.** Shipped DT descriptions disagree with the release length.
-**3. Important issue — PASS.** A leaked reservation blocks driver
-recovery. **4. Small and contained — PASS.** One file, +10/−35. **5. No
-new feature or API — PASS.** Uses an existing helper. **6. Applicable
-locally — PASS.** Verified three-way result and compiled it. [Local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10) |
-| 9.3 Exception | No exception is needed. This qualifies as a functional
-resource-management fix. |
-| 9.4 Decision basis | The deciding evidence is that Linux 7.3.6
-demonstrably retains the busy range and has all the code needed to
-release it correctly. |
+**Step 3.1**
+Record: `git blame` attributes both DCN5 and DCN6 sites to
+`7f7d7ea1fa5151` ("drm/amd/display: Add new sources for DCN6", Aurabindo
+Pillai, 2026-07-22). The same expression in DCN4 comes from
+`70839da6360500` (2024-04-19). Both are ancestors of HEAD (`git merge-
+base --is-ancestor` exit 0).
 
-### Verification
+**Step 3.2**
+Record: No Fixes: tag. Not applicable.
 
-- **Phase 1:** Read the upstream Git object, full message, author, and
-  trailers. Matched it to the supplied diff and confirmed upstream
-  ancestry.
-- **Phase 2:** Inspected all five hunks and `--numstat`. Traced request,
-  map, release, and busy-conflict handling through
-  `drivers/base/platform.c`, `lib/devres.c`, `include/linux/ioport.h`,
-  and `kernel/resource.c`.
-- **Phase 3:** Ran line-limited blame, inspected the original driver and
-  `b5961f86802a`, checked release-tag and `HEAD` ancestry, and compared
-  local and upstream file histories. Author searches and `MAINTAINERS`
-  established contributor and reviewer roles.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `b4 mbox`. Direct web
-  fetches were inaccessible or returned HTTP 403. b4 retrieved the
-  review threads. After correcting an archive-client initialization
-  error, the earlier-subject and stable-list searches succeeded. Two
-  narrower bug-report queries returned HTTP 404, so the absence of a
-  field report remains unverified.
-- **Phase 5:** No semcode tool was available. Traced callbacks, OF
-  resource creation, devres cleanup, debug reprobe, sysfs permissions,
-  sibling SRAM releases, and the independent Lite5200 suspend mapping
-  directly in source.
-- **Phase 6:** Checked the tag, Makefile, four DT declarations, both
-  release sites, and patch applicability. Compared the three-way merge
-  byte-for-byte with the tested backport. Two partial build snapshots
-  lacked build-system inputs. The completed snapshot produced a 32-bit
-  big-endian PowerPC object and passed both layout assertions. The
-  checkout’s driver file had no working-tree changes.
-- **Phase 7:** Checked the driver and FEC Kconfig entries, MPC5200
-  defconfig, FEC probe, and the latest 20 path-limited commits for DMA
-  and BestComm.
-- **Phase 8:** Ran the checkout’s `__release_region()` and
-  `devm_region_release()` in an isolated host test with a synthetic
-  128-byte busy resource. The 132-byte release warned and retained it.
-  The managed callback released it. The `-EBUSY` consequence was
-  verified separately in the kernel request path.
-- **Phase 9:** Checked the result against the local stable rules.
-  **Unverified:** execution on physical MPC5200 hardware, including
-  suspend/resume, and the number of affected installations.
+**Step 3.3**
+Record: DCN5 history in this tree is the DCN6 import plus a bytes-per-
+pixel fix. DCN6 history adds `84298acf1c8be` (redundant GPUVM checks)
+and `2c1b4d2e2aeb4` (writeback plane index). Neither changes this
+formula. The parenthesized form does not exist anywhere in the tree.
+Standalone: the hunk context matches the current files exactly. The
+later "Unify CalculateFlipSchedule" work is not in this tree and is not
+required.
+
+**Step 3.4**
+Record: Austin Zheng is a regular DML author in
+`drivers/gpu/drm/amd/display/dc/dml2_0/` (bandwidth, flip schedule,
+watermarks). Dillon Varone reviewed it. Alex Deucher signed off.
+
+**Step 3.5**
+Record: No prerequisite commit. `dcn5_calculate_flip_schedule` and
+`dcn6_calculate_flip_schedule` already exist. The patch applies on its
+own. The identical wrong expression remains in the prefetch paths
+(`dml2_core_dcn5_calcs_dchub.c` around lines 2969 and 3228, and the DCN4
+copy). This commit does not claim to fix those.
+
+## Phase 4: Mailing list and external research
+
+**Step 4.1**
+Record: The commit is not in this checkout, so `b4 dig -c <sha>` could
+not be run. lore.kernel.org returned 403. Patchwork amd-gfx search
+returned count 0. Web search places the change in linux-yocto-dev on
+2026-09-02 and in Alex Deucher's amd-drm-next-7.4 pull (10 Sep 2026,
+https://lists.freedesktop.org/archives/amd-
+gfx/2026-September/152797.html). That pull also reverts a different
+patch, "Fix CalculateFlipSchedule Calculation". It does not revert this
+order-of-operations change. Full v1/v2 review thread: UNVERIFIED.
+
+**Step 4.2**
+Record: Recipients from `b4 dig -w`: UNVERIFIED. Commit tags show
+display review (Dillon Varone) and maintainer sign-off (Alex Deucher).
+
+**Step 4.3**
+Record: No bugzilla, syzbot, or Reported-by. No separate user report
+found.
+
+**Step 4.4**
+Record: It sits in the 7.4 amdgpu display series next to other flip-
+schedule patches, including one that was reverted. This change does not
+depend on the reverted unify/fix commits; its pre-image is what v7.3.6
+still has.
+
+**Step 4.5**
+Record: No stable-list discussion retrieved (lore 403).
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1**
+Record: `dcn5_calculate_flip_schedule`, `dcn6_calculate_flip_schedule`.
+
+**Step 5.2**
+Record:
+- DCN5: `dcn5_ms_calculate_flip_schedule` calls it with `use_lb_flip_bw
+  = 1` from `dcn5_ms_validate_prefetch`. `dml2_core_factory.c` selects
+  those funcs only for `dml2_project_dcn5x_utm`.
+  `dml21_dcn_revision_to_dml2_project_id` never returns that id. No
+  `DCN_VERSION_*` in this tree maps to DCN5. The DCN5 hunk is compiled
+  but not selected for any ASIC here.
+- DCN6: `dcn6_ms_calculate_flip_schedule` calls it from
+  `dcn6_ms_validate_prefetch`, which
+  `dml2_core_dcn6_funcs_validate_solution` uses. `DCN_VERSION_6_0`
+  (`AMDGPU_FAMILY_GC_13_0_1` in `dc_resource.c`) maps to
+  `dml2_project_dcn6x_soc_var_a`. That is a live mode-validation path.
+
+**Step 5.3**
+Record: The result is `*final_flip_bw`. On DCN6 it then drives
+`Tvm_flip`, `Tr0_flip`, `dst_y_per_vm_flip`, and
+`ImmediateFlipSupportedForPipe`, and is recomputed from those line
+counts. Callers fold it into urgent bandwidth and
+`bandwidth_upper_bound`, which `dcn6_ms_check_qos_bandwidth_support`
+tests against the SOP table.
+
+**Step 5.4**
+Record: Reachable from userspace mode sets. `dml21_translation_helper.c`
+sets `plane->immediate_flip = true` for every DAL plane. DCN6
+`init_sys_ctx` is `dcn31_init_sys_ctx`, and `dc_setup_system_context`
+sets `dc->dml2_options.gpuvm_enable = true`. The buggy block runs when
+GPUVM is on and flip is enabled, which is the normal DCN6 scanout
+validation path. DCN6 IP defaults are `max_flip_time_us = 80` and
+`max_flip_time_lines = 32` (`dml2_core_dcn6_funcs_initialize.c`).
+
+**Step 5.5**
+Record: The same wrong grouping remains in DCN4 flip schedule and in the
+DCN4/DCN5 prefetch bandwidth floors. This commit only corrects the two
+flip-schedule register-limit sites.
+
+The 31-line term changes `math_max3` only when it is the largest
+candidate. With the 80 µs flip cap, that is when `31 * LineTime` is the
+tighter VM window (short line time: high pixel clock / high refresh), or
+when the other denominators are larger than that window. On ordinary 60
+Hz timings, `31 * LineTime` is several times 80 µs, so the max-flip-time
+terms already dominate and this term does not move the result. When it
+does dominate, the old code keeps the floor too low. On DCN6 a too-small
+floor inflates `dst_y_per_vm_flip`; `>= 32` clears
+`ImmediateFlipSupportedForPipe`, and
+`dcn6_ms_check_immediate_flip_support` then fails the whole mode with
+`DML2_STATUS_VALIDATE_FAIL_MODE_SUPPORT_QOS_BANDWIDTH` because immediate
+flip is required. If the line count still passes, the urgent-bandwidth
+bound used for QoS is still too small, which is the underflow direction.
+
+## Phase 6: Local tree
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`). Both files contain the unfixed expression (DCN5 lines
+4105 and 4108, DCN6 lines 615 and 618). The bug arrived with DCN6
+sources on 2026-07-22, which is in this tree. The 2026-09-02 fix is not.
+
+**Step 6.2**
+Record: Clean apply. The lines to replace are textually identical to the
+patch's pre-image. No surrounding refactor in this tree.
+
+**Step 6.3**
+Record: `git log --grep='flip schedule'` on these files shows only
+`84298acf1c8be`, which does not touch the formula. No earlier fix is
+present.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: AMD display DML, driver-specific. Criticality: IMPORTANT for DCN
+6.0 (GC 13.0.1) mode validation, peripheral relative to the whole
+kernel. DCN5 project code in this tree is not bound to a shipping ASIC.
+
+**Step 7.2**
+Record: Active. These files were added in July 2026 and have had follow-
+up fixes since.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Driver-specific. DCN 6.0 mode validation. DCN4 users are not
+helped; DCN5 hardware is not selected by this tree's version map.
+
+**Step 8.2**
+Record: Every DCN6 mode validation with GPUVM and immediate flip
+evaluates the expression. The numeric result changes only when the
+31-line VM term is the binding lower bound (short line times, or a flip
+window longer than 31 lines). Not an unprivileged memory-safety trigger.
+It is a display timing/bandwidth calculation, timing-independent once
+the mode is chosen.
+
+**Step 8.3**
+Record: Wrong lower bound. Failure mode is a rejected mode
+(`VALIDATE_FAIL_MODE_SUPPORT_QOS_BANDWIDTH`) or an understated urgent
+bandwidth that QoS can accept. Severity HIGH for the modes where the
+term binds (failed mode set or display underflow). Not a panic, UAF, or
+disk corruption. For 60 Hz timings where the 80 µs cap already wins
+`math_max3`, the user-visible delta is zero.
+
+**Step 8.4**
+Record: Benefit is high on the DCN6 configs where the register limit is
+binding, and zero otherwise. Risk is very low: two parentheses, same
+pattern as the adjacent terms, tested in AMD's display pass (Dan
+Wheeler) and carried in drm-next-7.4 without being reverted. Benefit
+outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: unambiguous unit error; the fixed form matches the other
+denominators in the same function; the value feeds DCN6 immediate-flip
+admissibility and the QoS bandwidth bound; DCN6 is a real ASIC in this
+tree (`GC_13_0_1`); immediate flip is forced on in the DML21 translator;
+the patch is four lines and matches this tree; maintainer sign-off;
+included in drm-next for 7.4 and not reverted.
+
+Against: no user report and no stated symptom; the `math_max3` often
+hides the bad term behind the 80 µs cap; the same grouping is still
+present on the prefetch path and on DCN4; the DCN5 half is not wired to
+hardware here.
+
+Unresolved: the original lore thread (403 / no patchwork hit / no local
+SHA for `b4 dig`).
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. Parentheses match the surrounding
+   formulas; Tested-by Dan Wheeler; Reviewed-by Dillon Varone.
+2. Fixes a real bug that affects users? PASS. On DCN6 the bad floor is
+   an input to mode validation and urgent bandwidth.
+3. Important? PASS. Binding cases fail the mode or under-reserve flip
+   bandwidth (underflow). Not a crash, but it is a display-mode failure
+   on hardware this tree supports.
+4. Small and contained? PASS. Two functions, expression-only.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. Pre-image is present and unchanged.
+
+**Step 9.3**
+Record: No device-id, quirk, DT, build, or documentation exception. It
+qualifies as a normal bug fix.
+
+**Step 9.4**
+The bad expression is in v7.3.6 and is on the DCN6 validation path. The
+correction is the same grouping this function already uses for every
+other flip time budget. It should be backported here.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the provided message: Reviewed-
+  by Dillon Varone, Tested-by Dan Wheeler, SOB Austin Zheng / Alex Hung
+  / Alex Deucher; no Fixes, Reported-by, or Cc stable
+- [Phase 2] Diff is the denominator change in
+  `dcn5_calculate_flip_schedule` and `dcn6_calculate_flip_schedule`;
+  confirmed the current tree still has `hvm_scaled_vm_bytes / (31 *
+  LineTime) - Tno_bw_flip` and that sibling terms already use
+  `(max_flip_time - Tno_bw_flip)`
+- [Phase 3] `git blame`: DCN5/DCN6 lines from `7f7d7ea1fa5151`
+  (2026-07-22); DCN4 copy from `70839da6360500` (2024-04-19); both
+  ancestors of HEAD
+- [Phase 3] No Fixes: tag to follow. `git log` on the two files shows no
+  later edit of this formula. Grep found no parenthesized `/( (31 *
+  LineTime) - Tno_bw_flip )` anywhere
+- [Phase 4] `b4 dig` not run: commit is not in this tree and no SHA was
+  available. lore 403; patchwork count 0. Web search: commit dated
+  2026-09-02 in linux-yocto-dev and listed in amd-drm-next-7.4
+  (lists.freedesktop.org, 10 Sep 2026). That pull reverts a different
+  flip-schedule patch, not this one
+- [Phase 5] Callers: DCN6 `dcn6_ms_calculate_flip_schedule` from
+  `dcn6_ms_validate_prefetch`; DCN5 caller exists but
+  `dml21_translation_helper.c` never selects `dml2_project_dcn5x_utm`.
+  `DCN_VERSION_6_0` is `AMDGPU_FAMILY_GC_13_0_1`. `immediate_flip`
+  forced true at `dml21_translation_helper.c:793`. `gpuvm_enable` set in
+  `dc_setup_system_context`. DCN6 `max_flip_time_us = 80`. Failed
+  immediate flip returns
+  `DML2_STATUS_VALIDATE_FAIL_MODE_SUPPORT_QOS_BANDWIDTH`
+- [Phase 6] `git describe HEAD` = v7.3.6. Buggy lines present. No
+  conflicting local fix
+- [Phase 8] Failure mode when the 31-line term binds: mode rejected or
+  urgent flip bandwidth understated. Often masked by `math_max3` when
+  the 80 µs cap is tighter
+- UNVERIFIED: full mailing-list review thread and any stable@ discussion
 
 **YES**
 
- drivers/dma/bestcomm/bestcomm.c | 45 ++++++++-------------------------
- 1 file changed, 10 insertions(+), 35 deletions(-)
+ .../dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c   | 4 ++--
+ .../dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c   | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/dma/bestcomm/bestcomm.c b/drivers/dma/bestcomm/bestcomm.c
-index 432b43520ddc9..44ff4a42376b1 100644
---- a/drivers/dma/bestcomm/bestcomm.c
-+++ b/drivers/dma/bestcomm/bestcomm.c
-@@ -13,7 +13,6 @@
- #include <linux/kernel.h>
- #include <linux/slab.h>
- #include <linux/of.h>
--#include <linux/of_address.h>
- #include <linux/of_irq.h>
- #include <linux/platform_device.h>
- #include <asm/io.h>
-@@ -365,13 +364,19 @@ bcom_engine_cleanup(void)
- static int mpc52xx_bcom_probe(struct platform_device *op)
- {
- 	struct device_node *ofn_sram;
--	struct resource res_bcom;
-+	struct resource *res_bcom;
-+	void __iomem *regs;
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c
+index 3e074e1e8173b..12a8329f02d69 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c
+@@ -4102,10 +4102,10 @@ void dcn5_calculate_flip_schedule(
+ 					DML_LOG_VERBOSE("DML::%s: Tvm_trips_flip_rounded + 2*Tr0_trips_flip_rounded = %f\n", __func__, (Tvm_trips_flip_rounded + 2 * Tr0_trips_flip_rounded));
+ 				}
+ 				l->lb_flip_bw = math_max3(l->lb_flip_bw,
+-						l->hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip,
++						l->hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip),
+ 						(l->dpte_row_bytes * HostVMInefficiencyFactor + meta_row_bytes) / (15 * LineTime));
  
- 	int rv;
+-				DML_LOG_VERBOSE("DML::%s: lb_flip_bw for vm reg limit = %f\n", __func__, l->hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip);
++				DML_LOG_VERBOSE("DML::%s: lb_flip_bw for vm reg limit = %f\n", __func__, l->hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip));
+ 				DML_LOG_VERBOSE("DML::%s: lb_flip_bw for row reg limit = %f\n", __func__, (l->dpte_row_bytes * HostVMInefficiencyFactor + meta_row_bytes) / (15 * LineTime));
+ 			}
  
- 	/* Inform user we're ok so far */
- 	printk(KERN_INFO "DMA: MPC52xx BestComm driver\n");
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c
+index 60e873edf13c3..6c444fcf7de2b 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c
+@@ -612,10 +612,10 @@ void dcn6_calculate_flip_schedule(
+ 				DML_LOG_VERBOSE("DML::%s: Tvm_trips_flip_rounded + 2*Tr0_trips_flip_rounded = %f\n", __func__, (Tvm_trips_flip_rounded + 2 * Tr0_trips_flip_rounded));
+ 			}
+ 			l->lb_flip_bw = math_max3(l->lb_flip_bw,
+-				l->hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip,
++				l->hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip),
+ 				l->dpte_row_bytes * HostVMInefficiencyFactor / (15 * LineTime));
  
-+	/* Get, reserve & map io */
-+	regs = devm_platform_get_and_ioremap_resource(op, 0, &res_bcom);
-+	if (IS_ERR(regs))
-+		return PTR_ERR(regs);
-+
- 	/* Get the bestcomm node */
- 	of_node_get(op->dev.of_node);
+-			DML_LOG_VERBOSE("DML::%s: lb_flip_bw for vm reg limit = %f\n", __func__, l->hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip);
++			DML_LOG_VERBOSE("DML::%s: lb_flip_bw for vm reg limit = %f\n", __func__, l->hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip));
+ 		}
  
-@@ -402,35 +407,13 @@ static int mpc52xx_bcom_probe(struct platform_device *op)
- 	/* Save the node */
- 	bcom_eng->ofnode = op->dev.of_node;
- 
--	/* Get, reserve & map io */
--	if (of_address_to_resource(op->dev.of_node, 0, &res_bcom)) {
--		printk(KERN_ERR DRIVER_NAME ": "
--			"Can't get resource\n");
--		rv = -EINVAL;
--		goto error_sramclean;
--	}
--
--	if (!request_mem_region(res_bcom.start, resource_size(&res_bcom),
--				DRIVER_NAME)) {
--		printk(KERN_ERR DRIVER_NAME ": "
--			"Can't request registers region\n");
--		rv = -EBUSY;
--		goto error_sramclean;
--	}
--
--	bcom_eng->regs_base = res_bcom.start;
--	bcom_eng->regs = ioremap(res_bcom.start, sizeof(struct mpc52xx_sdma));
--	if (!bcom_eng->regs) {
--		printk(KERN_ERR DRIVER_NAME ": "
--			"Can't map registers\n");
--		rv = -ENOMEM;
--		goto error_release;
--	}
-+	bcom_eng->regs = regs;
-+	bcom_eng->regs_base = res_bcom->start;
- 
- 	/* Now, do the real init */
- 	rv = bcom_engine_init();
- 	if (rv)
--		goto error_unmap;
-+		goto error_sramclean;
- 
- 	/* Done ! */
- 	printk(KERN_INFO "DMA: MPC52xx BestComm engine @%08lx ok !\n",
-@@ -439,10 +422,6 @@ static int mpc52xx_bcom_probe(struct platform_device *op)
- 	return 0;
- 
- 	/* Error path */
--error_unmap:
--	iounmap(bcom_eng->regs);
--error_release:
--	release_mem_region(res_bcom.start, sizeof(struct mpc52xx_sdma));
- error_sramclean:
- 	kfree(bcom_eng);
- 	bcom_sram_cleanup();
-@@ -463,10 +442,6 @@ static void mpc52xx_bcom_remove(struct platform_device *op)
- 	/* Cleanup SRAM */
- 	bcom_sram_cleanup();
- 
--	/* Release regs */
--	iounmap(bcom_eng->regs);
--	release_mem_region(bcom_eng->regs_base, sizeof(struct mpc52xx_sdma));
--
- 	/* Release the node */
- 	of_node_put(bcom_eng->ofnode);
- 
+ 		*final_flip_bw = l->lb_flip_bw;
 -- 
 2.53.0
 
