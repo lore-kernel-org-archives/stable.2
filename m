@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874472;
-	b=2CHaPHpROjWZk/EX9bzczSUM+8MTReJQPKDm6ZncOuAD+HJTxMrQ88soDhxB8gZHjwJ8
-	 YDM0MbeJdErwftZkk4dJyiW5br5F3ElhnF2Dkoc4fJjca7WvGsnggiA619kZCVOglcmJO
-	 JoEHoH+zelTz/SHJYom/eCqU/UrHmIgs1vtomzkbZwQ8dy6VIciQmd3ZfzmKiMPwN91K9
-	 Q/NUFJu93Cc7F4Ol6s0uvQiAN6O0tAY3jmAJ9I8CfRm0gtLQIOCK73/ClforPfLUkZqAH
-	 ueKTdmLFUU/PexWZ2Ye8+4/CT9+nHlT3R8JMjYoOsRfuLkLN+3b1PKe+pHTCijgRm8Q==
+	t=1797874468;
+	b=x3PVidBEObOsFSqcrwc3h4ugFb6H66Ck77t//XZ7X0HyD4EjVYCt+p6gTKqU+RbpHld9
+	 sRQ1q6pNLTWv9glN7Uuh8x2r6huCQ4E1k5VgZM7qvEls5M1zByyMCXH2WTXqiqqlNXLUO
+	 +0HIMnKy+Rv7ObKSJYBJ3+2IvYW7CFlr3S/yt4dAzr8Ok1y0zLidj1cvoCl242hpMEkaw
+	 WxMCCFuaXll8Prw7EIoHBOqhGOUpMI3dkMJbt2Rqwk0pkFjJJannnzf70gq+l9Er/M/0Y
+	 JcV4y8tuhnRfAVg7Egkkx7AOq/dQdWiMI4bc2dqvfX6j/FUOzEJpNzQghKHEHAI3gwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874472;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874468;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=uzk9w4WNOmRKtT5d01cC4tYXGhnZoKToCmgkT/W28nw=;
-	b=eOgt7Gu04C83HiXEjZUJEwe0lFTWCxJes9+o+Na/Eh3K9swQ0PKL3E4JQLYghOsai1j6
-	 eVRX1VktS6aJICBtqhg1YecElSJcriZxN+H18i9fAmZ0KH3Vm1Ax4oE/aH/5jh8ik5Xnb
-	 tJ4ZB0qTBafJANvOZcoI4Vy9Vq6jMWYfArBXRVH2c9G0YLrOmBrXEcegwnWoGX2HXwzHU
-	 M+JSXmDEmH4M2bLknLuEA3Qf9EjlmS8VdcLmkJ1MEh+T0kyd1pCqZspJbp/rwzP7qjiDy
-	 te6K8QvFoxE5/+U6bT/YIyK+tPvYgtnM+yy+gr3WWl8WdtS2SdnkeDhTuCyr8Xu+WlQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=T1Qjs4E04WdvQZFyzYIHgjB6z0ZlzbnG+pYyg+8AC+U=;
+	b=4NnXbFRtian2z8bm2pQCCDBdXytvTdukNAuOlUB2W4xYTyeuYgfSR7Fhbrkw/4nm96L9
+	 a08eJW5kj7dFHavWlDCnBIKrodW/maG8MXCMUpfu1WHT2mEGELfhIHXHm99WJuZHSlSm9
+	 wl9oU5wdtuVRsDhDYbjXfF1cSfLD39/JS69vSL2jfybF182JA0mEsi1SkvOSuzmGWHoec
+	 jxMEJvT9hUjkXA9Q7I/RGPjk1Px7PdJmJW6cLKODWFynQrBQcaUCLIKXwPYM3rV43zFgS
+	 KHTpihy3/Ngp2pwNq6fIayWjAmvoP2Gi99Fta+ucKsom7nzFIO7aBB4LrRoMNF851aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZfUKo3G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9hqZNvY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA2A360A8D22;
-	Mon, 21 Dec 2026 17:34:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96AF160A86E1;
+	Mon, 21 Dec 2026 17:34:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZfUKo3G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7928F1F000DA;
-	Mon, 21 Dec 2026 17:34:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9hqZNvY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BBCC1F000DE;
+	Mon, 21 Dec 2026 17:34:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874472;
-	bh=uzk9w4WNOmRKtT5d01cC4tYXGhnZoKToCmgkT/W28nw=;
+	s=k20260515; t=1797874468;
+	bh=T1Qjs4E04WdvQZFyzYIHgjB6z0ZlzbnG+pYyg+8AC+U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YZfUKo3GSPbn/QIG2XUSLHF3QwwJf1mMyetn7F30Z+Aus3HnMTx3MNZl7hlapOmuu
-	 xF8ulqdbSJ8sVECJ7dMu8v8zGeyTSn42rkWJO0Ju1TXBJmRi046InDtXvh08vWsSTa
-	 y7ZQIJsXd/MXguOzFXk9lKlElFoN2i2mvdtKQ9GgwjwzV9A8maOJAixG8I9sXIU0Aq
-	 saFDL9y1afakUJaGMj4q6OPcTgqzRmvLA3rm07K96vPEcVUGBGMAWGTIHrqL8VgAiL
-	 FbsVtChh4MhjhkEb8lUhrPRhRYwdEx4wZ06Er82wb7E4zz2ahGySsBtWMKq1f9YzpE
-	 Ookq5WUxTediw==
+	b=B9hqZNvYgKt6U/TZ2BDm4MpwfeJLevYqvnqYoreSRynb71gv78pGLXop34MR4urqX
+	 gY0gJwi67XN5MrDkHc9iiQJ+b8Nk0eNjPuemrYqKqxsEMRKCnhtsLS13XaQUCB0nSz
+	 fyuAJRbbFiOldpGfj11FhYLXpVkienhEFbpXzMAO46ztiCCduivnShGIXrdHM+Uhr3
+	 LyQrBw8wCSMK7/qtT/JeOu59B52x7zxzJylcvdYe2RoGiiiMWbOc/Yk+QbOXesd6Bp
+	 OZgfn8jHxXG/i0ZeypEnxRCd+qVNFMzwX8PcD+nfpHZl62PHo7KbbvArPijm9jvnR9
+	 055/83Bh1LBQA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Link Mauve <linkmauve@linkmauve.fr>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
+Cc: Teshan Kannangara <tpk.teshan@gmail.com>,
+	Juergen Gross <jgross@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mpe@ellerman.id.au,
-	linuxppc-dev@lists.ozlabs.org,
+	sstabellini@kernel.org,
+	xen-devel@lists.xenproject.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] =?UTF-8?q?powerpc/sstep:=20Don=E2=80=99t?= =?UTF-8?q?=20define=20variables=20we=20won=E2=80=99t=20be=20using?=
-Date: Mon, 21 Dec 2026 12:00:00 -0500
-Message-ID: <20261221171316.1184659-685-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] xen/platform-pci: Disable device before releasing PCI regions
+Date: Mon, 21 Dec 2026 11:59:57 -0500
+Message-ID: <20261221171316.1184659-682-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,311 +64,312 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Link Mauve <linkmauve@linkmauve.fr>
+From: Teshan Kannangara <tpk.teshan@gmail.com>
 
-[ Upstream commit 16736e0587530a2ad074ef716a6a2f1d45f63827 ]
+[ Upstream commit 8fd530e85649c9cfb974605c8482aee5ff6d8091 ]
 
-When compiling with W=1 on 32-bit PowerPC, -Wunused-but-set-variable was
-set, and alongside -Werror caused the build to fail with this error:
-```
-../arch/powerpc/lib/sstep.c: In function 'analyse_instr':
-../arch/powerpc/lib/sstep.c:1350:28: error: variable 'suffix' set but not used [-Werror=unused-but-set-variable]
- 1350 |         unsigned int word, suffix;
-      |                            ^~~~~~
-../arch/powerpc/lib/sstep.c:1346:38: error: variable 'rc' set but not used [-Werror=unused-but-set-variable]
- 1346 |         unsigned int opcode, ra, rb, rc, rd, spr, u;
-      |                                      ^~
-cc1: all warnings being treated as errors
-```
+   The probe error paths release the PCI regions before disabling the
+   device. Documentation/PCI/pci.rst specifies that drivers should disable
+   the device before releasing its regions to prevent devices from
+   colliding on the same address range.
 
-Signed-off-by: Link Mauve <linkmauve@linkmauve.fr>
-Reviewed-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
-Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20260730065007.964703-3-linkmauve@linkmauve.fr
+   Track successfully requested BARs in a bitmask and use a common cleanup
+   path to disable the device before releasing those regions.
+
+Signed-off-by: Teshan Kannangara <tpk.teshan@gmail.com>
+Reviewed-by: Juergen Gross <jgross@suse.com>
+Signed-off-by: Juergen Gross <jgross@suse.com>
+Message-ID: <20261013053614.1337340-1-tpk.teshan@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `16736e058753` to the checked-out v7.3.6 tree.** GCC 15.2
-reproduced both reported errors in `analyse_instr()` with
-`pmac32_defconfig` and `W=1`. The backport cleared both errors, and the
-PPC64 control build also passed. One line of surrounding context differs
-from upstream. I applied and tested the fix without its companion
-cleanup.
-
-## Phase 1 — Commit message
-
-- **1.1 Record:** `powerpc/sstep` is the subsystem. “Don’t define” is
-  the action. The patch limits two decoder variables to the kernel
-  configuration that reads them.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Link Mauve
-  <linkmauve@linkmauve.fr>`, `Reviewed-by: Christophe Leroy (CS GROUP)
-  <chleroy@kernel.org>`, `Signed-off-by: Madhavan Srinivasan
-  <maddy@linux.ibm.com>`, and the `Link` to the original submission.
-  There are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or
-  stable `Cc` trailers. [Original submission](https://patch.msgid.link/2
-  0260730065007.964703-3-linkmauve@linkmauve.fr)
-- **1.3 Record:** The author supplied GCC diagnostics for both `suffix`
-  and `rc`. On PPC32, `W=1` exposes the unused-but-set warning, and
-  `-Werror` stops compilation. The message names the architecture and
-  flags but gives no affected release range.
-- **1.4 Record:** The cleanup wording describes a build fix. Both
-  diagnostics reproduced at the reported lines in this checkout.
-
-## Phase 2 — Diff
-
-- **2.1 Record:** The patch changes one function, `analyse_instr()`, in
-  one file, with seven lines added and two removed across two hunks.
-  [Decoder source](/home/sasha/linux-cve/arch/powerpc/lib/sstep.c:1340)
-- **2.2 Record:** The first hunk puts the `rc` and `suffix` declarations
-  and the `ppc_inst_suffix()` assignment under `CONFIG_PPC64`. The
-  second puts the extraction of `rc` from instruction bits 6–10 under
-  the same guard. Both affect normal decoder setup.
-- **2.3 Record:** Every read of `rc` is in 64-bit multiply-add handling.
-  Every read of `suffix` is in 64-bit prefixed-instruction handling. On
-  PPC32, `ppc_inst_suffix()` returns constant zero, and the `rc`
-  assignment is a shift and mask. Removing those evaluations discards no
-  side effect. [Instruction accessor](/home/sasha/linux-
-  cve/arch/powerpc/include/asm/inst.h:64)
-- **2.4 Record:** The guards cover exactly the two unused locals and
-  their assignments. The function signature, opcode cases, and return
-  paths are untouched. I assess regression risk as low.
-
-## Phase 3 — Git history
-
-- **3.1 Record:** `930d6288a267` introduced `rc` for multiply-add
-  decoding in the v5.1 development cycle. `650b55b707fd` introduced the
-  unconditional `suffix` assignment in the v5.8 cycle. Blame attributes
-  the current spelling of the `rc` assignment to `777e26f0edf8`, which
-  switched to the instruction accessor. All three commits are ancestors
-  of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target to follow. The introducing
-  diffs and release ancestry independently establish the source history.
-  They do not date the first compiler failure.
-- **3.3 Record:** The candidate was patch 2/2. Its immediate parent,
-  `a3b88f816f1b`, converted bit-width guards throughout `sstep.c` and is
-  absent locally. The latest local file changes include `cd54714e938d`
-  for scoped user access and `a26c4dbb3d9c` for VSX helper linkage.
-- **3.4 Record:** Link Mauve has prior PowerPC work in local history,
-  including `73b741adb264`. The local `MAINTAINERS` entry lists
-  Christophe Leroy as a PowerPC reviewer and Madhavan Srinivasan as
-  maintainer. [PowerPC maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:15018)
-- **3.5 Record:** The companion patch accounts for one context mismatch.
-  `git apply -C2` applied both fix hunks to an isolated copy of v7.3.6,
-  and both word sizes compiled. The guard conversion is unnecessary for
-  this backport.
-
-## Phase 4 — Mailing-list evidence
-
-- **4.1 Record:** `b4 dig` matched the patch by patch ID and found v1
-  and v2. On v1, Leroy independently observed the `W=1` condition and
-  requested `CONFIG_PPC64` and a shared declaration. V2 incorporated all
-  three points. He reviewed both patches. No NAK or stable nomination
-  appeared in the recovered discussion. [V1
-  review](https://lore.kernel.org/linuxppc-
-  dev/c48b748a-67d9-4fd4-b516-c54d2cf70704@kernel.org/) · [V2
-  review](https://lore.kernel.org/linuxppc-
-  dev/3c39b0e5-8265-4d39-ab39-196ccf560a05@kernel.org/)
-- **4.2 Record:** `b4 dig -w` confirmed that Srinivasan, Leroy, Michael
-  Ellerman, Nicholas Piggin, `linuxppc-dev`, and LKML were among the
-  recipients. Leroy supplied the recorded review.
-- **4.3 Record:** The author supplied the compiler output, and Leroy
-  confirmed the warning condition on his build. The number of affected
-  users is unknown.
-- **4.4 Record:** Patch 1/2 changed 51 guard lines in each direction.
-  Patch 2/2 contains the build fix. The isolated build verified that the
-  smaller change suffices here. [Series cover
-  letter](https://lore.kernel.org/linuxppc-
-  dev/20260730065007.964703-1-linkmauve@linkmauve.fr/)
-- **4.5 Record:** The global archive search recovered the submission and
-  review threads. Stable-specific archive requests returned errors, so
-  any separate stable-list discussion remains **unverified** and carries
-  no weight in the decision.
-
-## Phase 5 — Code semantics
-
-- **5.1 Record:** `analyse_instr()` is the only modified function.
-- **5.2 Record:** The direct PowerPC callers are `fix_alignment()`,
-  `wp_get_instr_detail()`, `mce_find_instr_ea_and_phys()`,
-  `can_optimize()`, `kvmppc_emulate_loadstore()`, `emulate_step()`, and
-  the test helper `emulate_compute_instr()`.
-- **5.3 Record:** The relevant helpers are `ppc_inst_val()`,
-  `ppc_inst_primary_opcode()`, and `ppc_inst_suffix()` for decoding, and
-  `mlsd_8lsd_ea()` for a 64-bit consumer of `suffix`. The multiply-add
-  cases read `regs->gpr[rc]`.
-- **5.4 Record:** One verified runtime chain is `alignment_exception()`
-  → `fix_alignment()` → `analyse_instr()`. It can decode a userspace
-  instruction. The reported failure occurs earlier, when Kbuild compiles
-  the unconditional `sstep.o` target. [Alignment
-  handler](/home/sasha/linux-cve/arch/powerpc/kernel/align.c:292) ·
-  [Kbuild target](/home/sasha/linux-cve/arch/powerpc/lib/Makefile:67)
-- **5.5 Record:** The neighboring `suffixopcode`, `prefixtype`, and
-  `prefix_r` declarations already use `CONFIG_PPC64`. The patch follows
-  that local pattern.
-
-## Phase 6 — Applicability to this checkout
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The local declarations are at lines 1346 and 1350, and
-  the unconditional assignments are at lines 1354 and 1472. [Local
-  decoder](/home/sasha/linux-cve/arch/powerpc/lib/sstep.c:1346)
-- **6.2 Record:** Plain `git apply --check` failed on the second hunk
-  because the following context says `#ifdef __powerpc64__` locally and
-  `#ifdef CONFIG_PPC64` upstream. `git apply -C2 --check` succeeded. I
-  inspected the applied diff and verified that it retained the local
-  guard and made exactly the intended edits.
-- **6.3 Record:** File history and a warning-specific commit search
-  found no equivalent fix. The unmodified checkout reproduced both
-  errors.
-
-## Phase 7 — Subsystem context
-
-- **7.1 Record:** **PERIPHERAL by architecture scope.** The affected
-  code is the PowerPC instruction decoder. Its object is built
-  unconditionally within the PowerPC library.
-- **7.2 Record:** The local PowerPC history is active. Its most recent
-  20 entries include interrupt, ftrace, BPF, and KASAN fixes. The unused
-  assignments have separate, older origins verified by blame.
-
-## Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is builders of 32-bit PowerPC
-  kernels with extra warnings and fatal warning handling.
-- **8.2 Record:** On `pmac32_defconfig`, `W=1` alone reproduced the
-  failure. That configuration enables `CONFIG_PPC_WERROR`, which adds
-  architecture-local `-Werror` even with global `CONFIG_WERROR`
-  disabled. No runtime action or timing condition is involved. [PowerPC
-  warning policy](/home/sasha/linux-cve/arch/powerpc/Kbuild:2) · [W=1
-  handling](/home/sasha/linux-cve/scripts/Makefile.warn:111)
-- **8.3 Record:** **MEDIUM severity overall.** The compiler cannot
-  produce a required object under the affected settings, blocking that
-  kernel build. The demonstrated impact is build availability.
-- **8.4 Record:** The benefit is high for affected builders and the
-  regression risk is low. Both patched object builds passed. PPC64
-  disassembly and relocations matched the baseline exactly. PPC32
-  disassembly differed even in a same-flags comparison, so the PPC32
-  correctness assessment rests on the verified dead assignments and
-  successful compilation. Runtime behavior was not tested.
-
-## Phase 9 — Decision
-
-- **9.1 Record:** The evidence for backporting is the independently
-  confirmed build condition, exact local reproduction, narrow source
-  change, subsystem review, and successful patched builds. The limiting
-  factors are the strict-warning trigger and the minor context
-  adjustment. Wider deployment impact and separate stable-list
-  discussion are unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | All consumers are 64-bit-only.
-  Both patched object builds passed. |
-  | Real bug affecting users | PASS | GCC reproduced both reported
-  errors on local PPC32. |
-  | Important issue | PASS | A required object fails to build. The
-  stable rules explicitly include build errors. |
-  | Small and contained | PASS | One function, one file, +7/−2. |
-  | No new feature or API | PASS | Only local declarations and
-  assignments change. |
-  | Applicable to the local tree | PASS | Tested with a context-only
-  adjustment and no companion commit. |
-
-- **9.3 Record:** The applicable exception is a **build fix**.
-- **9.4 Record:** Backport the two guard hunks to v7.3.6. The broader
-  guard conversion adds no required functionality for this fix.
+I recommend backporting `8fd530e85649` to the checked-out **Linux
+v7.3.6** tree. On a failed Xen platform probe, this tree can make a PCI
+address range available for another claimant before calling
+`pci_disable_device()`. The patch keeps each successfully requested BAR
+reserved through that call. It applies cleanly, the patched driver
+builds, and a controlled test verified the cleanup order. An actual
+address collision in a Xen guest remains unverified.
 
 ## Verification
 
-| Phase | Actions and results |
+### Phase 1 — Commit message
+
+| Step | Record: |
 |---|---|
-| 1 | Checked the project-memory location, checkout identity, Makefile
-version, and upstream commit message. The matching project had no memory
-directory. The initial sandbox launch failed because `/tmp` had
-exhausted its inodes. Subsequent checkout checks succeeded. |
-| 2 | Read the upstream diff and `--numstat`, mapped each variable use
-to its preprocessor guard, and inspected both accessor implementations.
-Confirmed two hunks and no PPC32 consumer. |
-| 3 | Ran bounded blame, inspected the introducing diffs, checked
-release and `HEAD` ancestry with `merge-base --is-ancestor`, and
-searched file, author, and function history by path. Confirmed both
-origins and the companion commit’s absence. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, read the recovered reviews,
-and searched by subject, author, and diagnostic. Direct web fetches
-failed, but `b4` recovered both revisions. The separate stable archive
-search remained inconclusive. |
-| 5 | Used source searches and manual call tracing because semcode was
-unavailable. Verified the seven direct PowerPC callers, representative
-runtime chain, helper behavior, sibling guards, and unconditional object
-selection. |
-| 6 | Matched the isolated source checksum to `HEAD`, checked default
-and reduced-context application, and inspected the resulting diff.
-Initial isolated builds lacked host-tool and preparation inputs.
-Supplying them from the same release allowed the tests to reach
-`sstep.c`. |
-| 7 | Read `MAINTAINERS` and the latest 20 path-limited PowerPC history
-entries to verify roles and subsystem activity. |
-| 8 | Cross-built `arch/powerpc/lib/sstep.o` with GCC 15.2 using
-`pmac32_defconfig` and `ppc64_defconfig`. Strict results before/after
-were **fail/pass on PPC32** and **pass/pass on PPC64**. Checked
-architecture warning flags, repeated the PPC32 control with only this
-diagnostic demoted, and compared `objdump -dr` output. |
-| 9 | Checked the local stable rules against the observed results.
-Removed the disposable build files and verified the checkout’s `sstep.c`
-still matched `HEAD`. Full kernel links and boots were outside the
-object-build test. |
+| 1.1 Subject | `xen/platform-pci` is the subsystem. **Disable** is the
+action. The stated intent is to disable the PCI device before releasing
+its regions on probe failure. |
+| 1.2 Tags | `git show` found `Signed-off-by: Teshan Kannangara
+<tpk.teshan@gmail.com>`, `Reviewed-by: Juergen Gross <jgross@suse.com>`,
+`Signed-off-by: Juergen Gross <jgross@suse.com>`, and `Message-ID:
+<20261013053614.1337340-1-tpk.teshan@gmail.com>`. There are no other
+trailers. |
+| 1.3 Body | The author identifies premature release as the defect and
+an address-range collision as the hazard. The body gives no incident,
+crash trace, reproducer, or affected version. The cited PCI guide does
+prescribe this exact ordering. [Local PCI
+documentation](/home/sasha/linux-cve/Documentation/PCI/pci.rst:246) |
+| 1.4 Hidden fix | The fix is explicit. The bitmask and common exit
+implement the ordering change while preserving which regions each
+failure path releases. |
+
+### Phase 2 — Diff and fix quality
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `git show --numstat` reports **7 insertions and 7
+deletions** in `drivers/xen/platform-pci.c`. All three hunks are in
+`platform_pci_probe()`. |
+| 2.2 Hunk behavior | The first hunk initializes an empty BAR mask. The
+second sets bit 1 after the BAR 1 request succeeds and bit 0 after the
+BAR 0 request succeeds. The third disables the device, then releases the
+recorded BARs. Missing resources or a failed BAR 1 request release
+nothing. A failed BAR 0 request releases only BAR 1. Later failures
+release BAR 0 followed by BAR 1. [Local probe](/home/sasha/linux-
+cve/drivers/xen/platform-pci.c:94) |
+| 2.3 Mechanism | This is a resource-lifetime ordering bug.
+`__release_region()` removes the busy reservation and drops
+`resource_lock` before returning. In the old probe, the subsequent
+disable call therefore runs after that reservation has ended. [Resource
+release](/home/sasha/linux-cve/kernel/resource.c:1409) |
+| 2.4 Quality | `pci_release_selected_regions()` iterates set bits in
+ascending BAR order and calls the same `pci_release_region()` helper the
+driver used directly. Inspection and the tests below verified the return
+codes, acquired resource sets, IRQ and grant cleanup, and successful
+probe behavior. Regression risk is low. [PCI helper](/home/sasha/linux-
+cve/drivers/pci/pci.c:3957) |
+
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | `git blame` and `git show` trace release-
+before-disable to `183d03cc4ff39` (“xen: Xen PCI platform device
+driver.”). Its original cleanup released the I/O and memory regions
+before disabling. Ancestry checks place it in v2.6.36, outside v2.6.35,
+and in local `HEAD`. `00f28e4037c8d` later switched to PCI
+request/release helpers and retained the order. |
+| 3.2 Introducing tag | There is no `Fixes:` target to follow. The
+original driver and the helper conversion were independently verified
+from their diffs and ancestry. |
+| 3.3 File history | The path-limited 20-commit history includes
+`c53717e1e3f0d`, which added missing IRQ cleanup, and `74b94fc5bb7a5`,
+which simplified the device ID table. The candidate preserves the IRQ
+cleanup. Neither change supplies a missing prerequisite. |
+| 3.4 Author | A path-limited author search through the candidate found
+this commit as Teshan Kannangara’s only match under `drivers/xen`.
+`MAINTAINERS` lists reviewer Juergen Gross as a Xen hypervisor interface
+maintainer covering this file. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:29780) |
+| 3.5 Dependencies | The function-name history search, local helper
+declaration and implementation, and successful build establish that the
+candidate can stand alone. [PCI declaration](/home/sasha/linux-
+cve/include/linux/pci.h:1586) |
+
+### Phase 4 — Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig -c 8fd530e85649` matched the
+October 13 submission by patch ID. `-a` identified v1. The `-m` thread
+contains the patch and Gross’s November 9 `Reviewed-by` reply. There was
+no objection, change request, test report, or stable nomination in that
+thread. [Original submission](https://lore.kernel.org/all/20261013053614
+.1337340-1-tpk.teshan@gmail.com/) · [Review
+reply](https://lists.xen.org/archives/html/xen-
+devel/2026-11/msg00776.html) |
+| 4.2 Recipients | `b4 dig -w` and the message headers identify Juergen
+Gross, Stefano Stabellini, Oleksandr Tyshchenko, `xen-devel`, and
+`linux-kernel`. Gross supplied the review. |
+| 4.3 Bug report | There is no `Reported-by:` or `Link:` trailer. The
+retrieved discussion supplies no affected-user count or observed
+collision. |
+| 4.4 Series | The author-and-subsystem archive search returned two
+unnumbered October 13 postings. I fetched both and computed their patch
+IDs. Both are `937500455f9ba4d19a524cc1428ddd7e850d189c`. They contain
+the same diff. No companion patch or later revision surfaced. |
+| 4.5 Stable discussion | Direct archive HTML fetches failed. The
+public-inbox mailbox endpoint worked. Stable-list searches for the exact
+subject and for Xen platform PCI address-range collisions both returned
+“No results found.” |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Changed function | Hunk headers identify only
+`platform_pci_probe()`. No function is added. Semcode was unavailable,
+so I traced symbols in the checkout. |
+| 5.2 Callers | `platform_driver.probe` points to
+`platform_pci_probe()`. The PCI core invokes it through
+`local_pci_probe()` after matching a device. This is driver-binding
+context. [Driver registration](/home/sasha/linux-
+cve/drivers/xen/platform-pci.c:186) · [PCI callback
+invocation](/home/sasha/linux-cve/drivers/pci/pci-driver.c:354) |
+| 5.3 Callees | The probe enables PCI, requests BAR 1 then BAR 0,
+optionally sets up an IRQ and event callback, and sets up grant frames
+and the grant table. Verified failure returns include `-EBUSY` from a
+region request and `-ENOMEM` from grant setup. Both can reach cleanup
+after at least one successful BAR request. [PCI
+request](/home/sasha/linux-cve/drivers/pci/pci.c:3900) · [Grant
+setup](/home/sasha/linux-cve/drivers/xen/grant-table.c:819) |
+| 5.4 Reachability | Driver attach reaches `pci_device_probe()` →
+`__pci_device_probe()` → `pci_call_probe()` → `local_pci_probe()` → the
+Xen probe. Manual binding also enters through an owner-write-only sysfs
+attribute, mode `0200`. I found no direct unprivileged trigger. [PCI
+matching](/home/sasha/linux-cve/drivers/pci/pci-driver.c:467) · [Sysfs
+bind](/home/sasha/linux-cve/drivers/base/bus.c:258) |
+| 5.5 Similar code | A search under `drivers/xen` found the relevant
+BAR-release sequence in this driver. The local `hpsa` driver provides an
+independent example of disabling PCI before releasing regions. [hpsa
+teardown](/home/sasha/linux-cve/drivers/scsi/hpsa.c:7934) |
+
+### Phase 6 — Applicability to the checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Target and defect | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Makefile agrees. The checked-out probe releases BARs
+at lines 168 and 170 and disables at line 172. [Local
+teardown](/home/sasha/linux-cve/drivers/xen/platform-pci.c:167) |
+| 6.2 Backport difficulty | The working file, `HEAD` blob, and
+candidate-parent blob all hash to
+`f2438232518c2cc93572e18643ea53f6dab39ac7`. `git apply --check
+--verbose` succeeded. No adjustment is needed. |
+| 6.3 Equivalent fixes | The local file history and cleanup body
+establish that the earlier IRQ fix is present and the BAR ordering
+defect persists. The candidate’s commit is outside local `HEAD`
+ancestry. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT, platform-specific.** This built-in Xen
+guest driver handles event callback and grant-table setup for matching
+Xen platform PCI devices. Its build is gated by
+`CONFIG_XEN_PVHVM_GUEST`, which depends on Xen and PCI. [Build
+rule](/home/sasha/linux-cve/drivers/xen/Makefile:25) ·
+[Kconfig](/home/sasha/linux-cve/arch/x86/xen/Kconfig:53) |
+| 7.2 Activity | The local 20-commit Xen directory history shows active
+maintenance, including `gntdev` and `xen-pciback` fixes. The narrower
+file history and blame show that this specific teardown order dates back
+to the original driver. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Xen guests with this driver enabled and a
+matching platform device. The table contains the Xen platform and
+XenServer 6.1 platform device IDs. [Device table](/home/sasha/linux-
+cve/drivers/xen/platform-pci.c:176) |
+| 8.2 Trigger | Probe must fail after at least one BAR request has
+succeeded. The faulty order occurs deterministically on those exits. A
+competing claim during the interval would be timing-dependent. Its
+frequency is unknown. |
+| 8.3 Severity | **MEDIUM for the verified defect.** The driver
+surrenders its busy reservation before completing its PCI disable call.
+The PCI guide identifies overlapping use as the hazard. The generic
+disable path conditionally clears bus mastering and calls platform
+hooks. The x86 hook handles IRQ disable. Neither establishes that this
+patch turns off BAR decoding or that a guest experienced corruption.
+[Generic PCI disable](/home/sasha/linux-cve/drivers/pci/pci.c:2218) ·
+[x86 hook](/home/sasha/linux-cve/arch/x86/pci/common.c:703) |
+| 8.4 Benefit and risk | **Targeted benefit, low regression risk.** I
+compiled and ran the original and patched probe bodies with mocked
+PCI/Xen services across 20 cases each, covering partial acquisition,
+later failures, both callback modes, and success. Eight original cases
+released a BAR before disable. Zero patched cases did. All expected
+return values, resource sets, and teardown sequences passed. I also
+built the patched `platform-pci.o` against the local tree with x86-64,
+Xen PVHVM guest support, and PCI enabled. |
+
+### Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | The documented ordering violation, reachable
+error exits, exact source match, maintainer review, successful build,
+and controlled tests favor inclusion. The benefit is confined to failed
+probes. **Unverified:** live Xen behavior, occurrence of a competing
+claim, and any resulting guest-visible damage. The recommendation rests
+on the verified reservation-lifetime defect. |
+| 9.2 Stable rules | **1. Correct and tested — PASS.** Driver-object
+build and 20 patched control-flow cases. **2. Real bug — PASS.**
+Reachable exits give up an acquired reservation prematurely. **3.
+Important issue — PASS.** Preserving ownership of I/O and MMIO ranges
+through teardown meets the local rules’ correctness threshold. **4.
+Small and contained — PASS.** One function, +7/−7. **5. No new feature
+or API — PASS.** Uses the existing PCI release helper. **6. Applies
+locally — PASS.** Identical preimage and successful dry-run application.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:7) |
+| 9.3 Exceptions | No exception is needed. This is a driver error-path
+correction. |
+| 9.4 Decision | Backport the candidate unchanged to **v7.3.6**. |
 
 **YES**
 
- arch/powerpc/lib/sstep.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ drivers/xen/platform-pci.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/arch/powerpc/lib/sstep.c b/arch/powerpc/lib/sstep.c
-index f0d6aa657c1ac..971a00d6a07f6 100644
---- a/arch/powerpc/lib/sstep.c
-+++ b/arch/powerpc/lib/sstep.c
-@@ -1342,16 +1342,19 @@ int analyse_instr(struct instruction_op *op, const struct pt_regs *regs,
+diff --git a/drivers/xen/platform-pci.c b/drivers/xen/platform-pci.c
+index f2438232518c2..a12ac57274a69 100644
+--- a/drivers/xen/platform-pci.c
++++ b/drivers/xen/platform-pci.c
+@@ -95,6 +95,7 @@ static int platform_pci_probe(struct pci_dev *pdev,
+ 			      const struct pci_device_id *ent)
  {
- #ifdef CONFIG_PPC64
- 	unsigned int suffixopcode, prefixtype, prefix_r;
-+	unsigned int rc, suffix;
- #endif
--	unsigned int opcode, ra, rb, rc, rd, spr, u;
-+	unsigned int opcode, ra, rb, rd, spr, u;
- 	unsigned long int imm;
- 	unsigned long int val, val2;
- 	unsigned int mb, me, sh;
--	unsigned int word, suffix;
-+	unsigned int word;
- 	long ival;
+ 	int i, ret;
++	int requested_bars = 0;
+ 	long ioaddr;
+ 	long mmio_addr, mmio_len;
+ 	unsigned int max_nr_gframes;
+@@ -115,16 +116,18 @@ static int platform_pci_probe(struct pci_dev *pdev,
+ 	if (mmio_addr == 0 || ioaddr == 0) {
+ 		dev_err(&pdev->dev, "no resources found\n");
+ 		ret = -ENOENT;
+-		goto pci_out;
++		goto out;
+ 	}
  
- 	word = ppc_inst_val(instr);
-+#ifdef CONFIG_PPC64
- 	suffix = ppc_inst_suffix(instr);
-+#endif
+ 	ret = pci_request_region(pdev, 1, DRV_NAME);
+ 	if (ret < 0)
+-		goto pci_out;
++		goto out;
++	requested_bars |= BIT(1);
  
- 	op->type = COMPUTE;
+ 	ret = pci_request_region(pdev, 0, DRV_NAME);
+ 	if (ret < 0)
+-		goto mem_out;
++		goto out;
++	requested_bars |= BIT(0);
  
-@@ -1469,7 +1472,9 @@ int analyse_instr(struct instruction_op *op, const struct pt_regs *regs,
- 	rd = (word >> 21) & 0x1f;
- 	ra = (word >> 16) & 0x1f;
- 	rb = (word >> 11) & 0x1f;
-+#ifdef CONFIG_PPC64
- 	rc = (word >> 6) & 0x1f;
-+#endif
+ 	platform_mmio = mmio_addr;
+ 	platform_mmiolen = mmio_len;
+@@ -165,11 +168,8 @@ static int platform_pci_probe(struct pci_dev *pdev,
+ 	if (!xen_have_vector_callback)
+ 		free_irq(pdev->irq, pdev);
+ out:
+-	pci_release_region(pdev, 0);
+-mem_out:
+-	pci_release_region(pdev, 1);
+-pci_out:
+ 	pci_disable_device(pdev);
++	pci_release_selected_regions(pdev, requested_bars);
+ 	return ret;
+ }
  
- 	switch (opcode) {
- #ifdef __powerpc64__
 -- 
 2.53.0
 
