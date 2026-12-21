@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874514;
-	b=wbGMDx303YJEjhWVOButncJnFbPIjdG9I3b05U7vfFMFrBqDFXMewhg4e3FJih1WoD6Y
-	 6JuGVw2A+FO5/GsbELyvz/BLunyv4v4YqQzz/e8Ov/L1h0mXoufiphBXLM1lpSoxoP8Si
-	 qv9XnNjQed7ndRawKEt+CGIo4rn/kbxdMoFR9DnS0vXjtqhxj2GbDDEATezrc0YC/1rWP
-	 Hnu8oA5KC010tPWRQfVyaTy3z8OdUPHA+dK+eI3FsEaSynXf1LTOLMgCUPmSaeiQdDeji
-	 u7Rdz7Yn9bIHtC9yMt3q51TMLML/kFUxMvJU/ESTj4E3YnfPIcJ1EO82Rl02XHD9hBA==
+	t=1797874519;
+	b=kfrdRGaHDdi0lJYJ3YYLTbL1AblwR1WdPGdV+jUna/FLfCSoExD4EzpCYK2/k0yp7VXb
+	 hh5UTeDNAideWgPvmFw66VJ1mwZE9i9XY5n8AeKzVZQj5ozgwde3F1QyQ9lpqF3/ameTi
+	 bprPGVUWyOHMnObLvSiRj5cGZqa8W6KUOl7JVTcOSNluHvaUcpEBD9XVtSsSORMhNVBLP
+	 kS3djxJXoKZiRCJ20j865eJlFY364SNDOKWXzqZaZ0bOmXoUPsKmzl+nS+u3VnaHwtcxM
+	 sKOxI2lDG+sMIb9EkMCQUbhIkPYzexXymPkE370RMRzXbK1jQznjkVN1f720yUAj3Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874514;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874519;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=HPzonDbEgBxutrWw2VRTXibFKIWALsk6pEUUGtLMGH4=;
-	b=K4y6lC4moBQ21QAABJQBqwp/vvd9qPXZ3K/e39drANwbt4v89vAQOT9GvlpFwLrtsm7m
-	 mUAEUjvtB3H5Nvi/sjH7syqdXyC5A/SUKH4I7tWMWXZWRGpAfu6zgsxNZN7A1+GPPilMm
-	 VFVIiTEpOokwOUNypgbaQ/DEjz72Iaf15nnW+WNOO02vayDvoITBvcodud88PtxfsA3T3
-	 yZYSyWXDnCEtLaS+wc81ePPGla0s8KU5bvZzczD7F3J4NoE4Ws2yLed3qZsZN8mh1DM7z
-	 QKcXleZy9Wj3kIIv5A1ikOO68mrhYuYmxQhyVi421SN1NfM0uNVqfMVVVn+8aqS2INQ==
+	bh=2EGneVHQTJJlcX5IHMTSpDugUFHDg0GSu8atFrhmCF0=;
+	b=bKP93ma5n/FegaIlcsI2l8meVaKWmJM4mgl4TclLAG+VsFC9vf87IlplQLp90tP3vGsW
+	 H3gsczJ5W53BzQhrc9FIERt/+gYfcCrhX4I3NHAIXWiTOHx7PkbBcqbSHXlPuZ4YSTJ7a
+	 KcXZkvdq7984OLHMMNPeWlMZLnll4QyzZtxHwhfrymM2hViKum7+gkyMokNkiLniHo70P
+	 ERLPxcffwKJvv7gN+6JuMUMEKyF1RcB6/NTX1whQHnP4Ew+OtP5rE/Dh1fHD1rFCOcDo+
+	 06kLlbNX9+Gebk1QJuPBPJqBZMiDPwoU4MzY50OIIxJ8gbUBT3g/6jxAURr1f9N68vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGKVkQI8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bBT29cbe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 972AC607F3A8;
-	Mon, 21 Dec 2026 17:35:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC2C960AB5D8;
+	Mon, 21 Dec 2026 17:35:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGKVkQI8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC2841F000DC;
-	Mon, 21 Dec 2026 17:35:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bBT29cbe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 375231F000D9;
+	Mon, 21 Dec 2026 17:35:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874514;
-	bh=HPzonDbEgBxutrWw2VRTXibFKIWALsk6pEUUGtLMGH4=;
+	s=k20260515; t=1797874519;
+	bh=2EGneVHQTJJlcX5IHMTSpDugUFHDg0GSu8atFrhmCF0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GGKVkQI8njAVYmEU1m/rQZ4YvtVipSwi4vO5ion8MQqRWQN4H690h0IKf1GAMIRFf
-	 XRtpmP/DuuaO9EbeXGdN1jZ3slTtqvETqW1KB4FDYDuYf+Z0kQbfiUjYRR9MIhxk/r
-	 PeaLoM2UHly2VHzdv4hEP5eip2dDYDRYn1D0+TL4XFsrcq055NWzsGe+MeQa3/51nn
-	 HlSAIOZb61yDzOJj9i9v9XZSEIeOGw++YAYd29Wsfu8QFznvXwMvYBzq7QPgxaPxIi
-	 21uFR3jcbvzNXntfHmxKuOXNhnGBLsNa/6COK+u8WztwVe2QUJP/vM2LB3uSKDLBu4
-	 35iJ0j4FOxU2w==
+	b=bBT29cbeUH4R2auutb4HV73p0v5sGTf7h8ngvvJUt/CKqGe9rzetFR9EWd54CeSSC
+	 cHOqg9sTSfD9q2WoUuruEzfLEgtGEmLdERiyy/qDcBqEJhGSt9FR/A4pbai9e1/Ddx
+	 nHKt5mz/BJsd/+6PvpyweoHgFTOa3SQ87PXAsNpTIQ0hqaD4Cq4VSiFndoYoKp5s2K
+	 9tsRlqRW5JyElLoqRYjrVYDl9dibvignLd1++CGxcXJr855sroORJ6KEAgvW+/lGyf
+	 H+9pPQvIxIETHA4YD6SXY7gGi78hY0bRZU5pNo4zaLtbVU0crX/frAyXg1J6mFAxB6
+	 TnRnxTdOVZPow==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Harry Wentland <harry.wentland@amd.com>,
-	Alex Hung <alex.hung@amd.com>,
+Cc: Sven Eckelmann <sven@narfation.org>,
+	Sashiko <sashiko-bot@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	sunpeng.li@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	alexander.deucher@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	mareklindner@neomailbox.ch,
+	sw@simonwunderlich.de,
+	a@unstable.cc,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	b.a.t.m.a.n@lists.open-mesh.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: pull colorops into state when recreating a plane
-Date: Mon, 21 Dec 2026 12:00:26 -0500
-Message-ID: <20261221171316.1184659-711-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] batman-adv: bat_v: fix bonding candidate selection
+Date: Mon, 21 Dec 2026 12:00:29 -0500
+Message-ID: <20261221171316.1184659-714-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,460 +77,362 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Harry Wentland <harry.wentland@amd.com>
+From: Sven Eckelmann <sven@narfation.org>
 
-[ Upstream commit 20331505df9c7d8b29f2f9309231607a41a74120 ]
+[ Upstream commit 77f653e6f7223634111366a1f5b6b0340770105e ]
 
-[Why]
-When should_reset_plane() forces a plane's dc_plane_state to be
-recreated (e.g. on every ALLOW_MODESET commit on DCN < 3.2),
-fill_dc_plane_attributes() re-derives the plane's color pipeline from
-the DRM colorop states. The per-stage helpers look up each colorop
-with for_each_new_colorop_in_state(), which only iterates colorops
-attached to the current commit. If userspace didn't touch color in
-that commit the colorops are absent, so the fixed matrix (YUV->RGB),
-shaper, 3D LUT and regamma all silently fall back to bypass. This
-corrupts the plane's colors - e.g. an HDR P010 video losing its
-color-space conversion - until the pipeline happens to be re-committed.
+batadv_v_neigh_is_sob() implements the metric (throughput) similarity check
+as:
 
-[How]
-When recreating a plane that has an active color_pipeline, call
-drm_atomic_add_affected_colorops() so the plane's colorops are pulled
-into the commit and the derivation sees the current pipeline instead
-of defaulting every stage to bypass. This mirrors what the core
-already does on a modeset via drm_atomic_add_affected_planes().
+  neigh2 (the reference) has a better throughput than 3/4 of the neigh1
+  (candidate) throughput
 
-Assisted-by: Copilot:claude-opus-4.8
-Signed-off-by: Harry Wentland <harry.wentland@amd.com>
-Reviewed-by: Alex Hung <alex.hung@amd.com>
-Link: https://patch.msgid.link/20260825153539.213495-1-harry.wentland@amd.com
+But this results in a selection of bonding candidates in
+batadv_find_router() which have a really low throughput. But the goal must
+be to select candidates which have a good throughput.
+
+The neigh1/neigh2 operands must be swapped in the comparison to use the
+reference as such and select only neighbor+interface combinations with good
+throughput.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Signed-off-by: Sven Eckelmann <sven@narfation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The plane-recreation path in this 7.3.6 tree drops an active AMD color
-pipeline whenever the commit does not already contain the colorops. The
-fix is a 13-line call to an existing helper and should be backported
-here.
+The bonding check in this tree is inverted. With B.A.T.M.A.N. V and
+bonding enabled, `batadv_find_router()` accepts next hops of arbitrarily
+low throughput. The patch swaps the comparison so a candidate must be
+above three quarters of the reference, which matches the callback
+contract and the B.A.T.M.A.N. IV implementation. It is a four-line logic
+fix and applies to the code in this checkout.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1**
-Record: [drm/amd/display] [pull] When `should_reset_plane()` recreates a
-plane, pull that plane's colorops into the atomic commit so the color
-pipeline is reprogrammed from the current state.
+**Step 1.1.** Subject: `batman-adv: bat_v: fix bonding candidate
+selection`. Subsystem is batman-adv B.A.T.M.A.N. V. The verb is "fix".
+The claim is that neighbor bonding picks the wrong throughput
+candidates.
 
-**Step 1.2**
-Record: Tags present:
-- `Reviewed-by: Alex Hung <alex.hung@amd.com>`
-- `Signed-off-by: Harry Wentland <harry.wentland@amd.com>` (author; AMD
-  display color maintainer)
-- `Link: https://patch.msgid.link/20260825153539.213495-1-
-  harry.wentland@amd.com`
-- `Assisted-by: Copilot:claude-opus-4.8`
-- No `Fixes:`, no `Reported-by:`, no `Cc: stable@vger.kernel.org`, no
-  `Tested-by:`. Absence of `Fixes:` and `Cc: stable` is expected for
-  this review and is not a negative signal.
-- Single reviewer, the AMD color-pipeline developer. No syzbot report.
+**Step 1.2.** Tags in the candidate message:
+- `Reported-by: Sashiko <sashiko-bot@kernel.org>` (automated reviewer,
+  not a user or syzbot)
+- `Signed-off-by: Sven Eckelmann <sven@narfation.org>` (author; also a
+  batman-adv maintainer)
 
-**Step 1.3**
-Record: On a plane recreate, `fill_dc_plane_attributes()` rebuilds the
-DC color pipeline by looking up each colorop with
-`for_each_new_colorop_in_state()`. That iterator only sees colorops
-attached to the current commit. If userspace did not touch color, every
-stage is derived as bypass: the fixed YUV-to-RGB matrix, shaper, 3D LUT,
-and regamma. An HDR P010 plane loses its color-space conversion until
-some later commit happens to include the colorops. The stated trigger is
-`should_reset_plane()` returning true, including every `ALLOW_MODESET`
-commit on DCN older than 3.2. The fix calls
-`drm_atomic_add_affected_colorops()` so the derivation sees the current
-pipeline. No kernel version range is named. No stack trace.
+No `Fixes:`, no `Cc: stable`, no `Tested-by`, no `Reviewed-by`. The
+absence of `Fixes:` and `Cc: stable` is expected for this review and is
+not a negative signal. The mailing-list copy also carries `Signed-off-
+by: Simon Wunderlich <sw@simonwunderlich.de>` (maintainer pull).
 
-**Step 1.4**
-Record: This is an explicit bug fix, not a disguised cleanup. The
-subject is "pull ... into state", and the body describes silent color
-corruption.
+**Step 1.3.** `batadv_v_neigh_is_sob()` treats the candidate (`neigh1`)
+as the reference and accepts `neigh2` when its throughput is above three
+quarters of the candidate. `batadv_find_router()` then keeps neighbors
+whose throughput is very low. The operands need to be swapped so only
+good neighbor and interface pairs are bonding candidates. No crash,
+oops, or version range is stated. The failure mode is wrong next-hop
+selection.
+
+**Step 1.4.** This is an explicit bug fix, not a disguised cleanup. The
+commit body describes an inverted comparison and the user-visible
+result.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1**
-Record: One file, `drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c`,
-+13/−0. One function modified: `dm_update_plane_state()`, in the
-enable/recreate branch, after `amdgpu_dm_plane_helper_check_state()` and
-before `dc_create_plane_state()`. Single-file surgical fix.
+**Step 2.1.** One file, `net/batman-adv/bat_v.c`. The functional change
+is four lines in `batadv_v_neigh_is_sob()` plus a kernel-doc update.
+Scope is a single-function logic fix. The stat on the list is 5
+insertions and 5 deletions.
 
-**Step 2.2**
-Record: Before, a plane that `should_reset_plane()` marked for
-recreation went straight to `dc_create_plane_state()` and
-`fill_dc_plane_attributes()` with whatever colorops userspace had put in
-that commit. After, if `new_plane_state->color_pipeline` is set, the
-driver first calls `drm_atomic_add_affected_colorops(state, plane)` and
-aborts the check on error. That is the normal atomic-check path for an
-already-enabled plane whose DC plane state is being rebuilt. Cursor
-planes never get a color pipeline (`dm_plane_init_colorops()` returns
-before creating one), so the new condition does not run for them.
+**Step 2.2.** Before, the threshold is `ifinfo1->bat_v.throughput -
+throughput/4` (three quarters of the candidate) and the function returns
+true when `ifinfo2->bat_v.throughput > threshold`. After, the threshold
+is taken from `ifinfo2` (the reference) and the function returns true
+when `ifinfo1->bat_v.throughput > threshold`. The path is the bonding
+candidate check, not probe or error cleanup.
 
-**Step 2.3**
-Record: Logic/correctness fix. `drm_atomic_get_colorop_state()` (used by
-`drm_atomic_add_affected_colorops()`) duplicates the colorop's current
-state into the commit. The per-stage helpers in `amdgpu_dm_color.c` then
-find those states.
+**Step 2.3.** Logic/correctness. The callback contract in `types.h` says
+`is_similar_or_better` is true when neigh1 is similar or better than
+neigh2. `batadv_find_router()` calls it as `(cand_router,
+cand->if_outgoing, router, recv_if)`, so neigh1 is the candidate and
+neigh2 is the selected router. B.A.T.M.A.N. IV implements that order in
+`batadv_iv_ogm_neigh_is_sob()` (`diff >
+-BATADV_TQ_SIMILARITY_THRESHOLD`). The V helper does the opposite: a
+candidate of throughput 10 against a router of 100 yields threshold 7
+and `100 > 7`, so the bad candidate is accepted. A candidate of 200
+against a router of 100 yields threshold 150 and `100 > 150`, so the
+better candidate is rejected. After the swap, the candidate must be
+strictly above three quarters of the reference.
 
-Verified failure when the colorops are absent:
-- `__set_dm_plane_colorop_degamma()` returns `-EINVAL` when its colorop
-  is not in the commit, so `amdgpu_dm_plane_set_colorop_properties()`
-  returns before programming the matrix, multiplier, shaper, 3D LUT, or
-  blend.
-- `amdgpu_dm_update_plane_color_mgmt()` then falls through to
-  `amdgpu_dm_plane_set_color_properties()`. The public color-pipeline
-  build does not define `AMD_PRIVATE_COLOR` (no Makefile sets it), so
-  those legacy blobs stay empty and the stages stay bypassed. The atomic
-  check still returns success.
-- Earlier in the same function, a NULL plane CTM forces
-  `gamut_remap_matrix.enable_remap = false`.
-- `fill_plane_color_attributes()` returns immediately with
-  `COLOR_SPACE_SRGB` when the client has
-  `DRM_CLIENT_CAP_PLANE_COLOR_PIPELINE`, so the YUV encoding property is
-  not applied either.
-- The 3x4, multiplier, shaper, 3D LUT, and blend helpers themselves
-  treat a missing colorop state as bypass and return 0. Degamma fails
-  first, so they are not reached on a commit that contains no colorops.
-  The visible result is the same: the recreated plane is programmed
-  without the active pipeline.
-
-The 3x4 matrix colorop is the YUV-to-RGB stage in
-`amdgpu_dm_build_default_pipeline()`.
-
-**Step 2.4**
-Record: The fix is obviously correct and matches the existing core
-pattern. `drm_atomic_add_affected_planes()` already calls
-`drm_atomic_add_affected_colorops()` for a plane whose `color_pipeline`
-is set, and `drm_atomic_helper_check_modeset()` uses that on a real
-modeset. A second call is idempotent: `drm_atomic_get_colorop_state()`
-returns the state already in the commit. Errors are `-EDEADLK` or
-`-ENOMEM`; `amdgpu_dm_atomic_check()` returns them, and the DRM core
-restarts on `-EDEADLK`. The plane mutex is taken with the commit's
-acquire context, the same way the core helper does it. No new API, no
-data-structure change, no unrelated edits. Regression risk is low.
+**Step 2.4.** The swap is obviously correct and matches the only caller
+and the IV callback. No locks, allocations, or API changes. The strict
+`>` is unchanged, so an exact three-quarter value still returns false.
+That mismatch with the words "at least" is pre-existing and is corrected
+only in a later comment patch. Regression risk is limited to nodes that
+already depend on the inverted selection.
 
 ## Phase 3: Git history
 
-**Step 3.1**
-Record: The recreate site (`fill_dc_plane_attributes()` after
-`needs_reset`) dates to 2018–2019 (`9e869063b002`, `f6ff2a08f49d`,
-`695af5f9a519`). The DCN &lt; 3.2 `allow_modeset` force-reset is from
-`70a1efac712c` (2019), retargeted to `IP_VERSION` in `ed342a2e78c4`
-(2023). The colorop programming that makes the bug reachable landed
-2025-11-26: `9ba25915efba` (colorop path in
-`amdgpu_dm_update_plane_color_mgmt()`) and `16e0f785b87fe` (3x4 matrix
-lookup via `for_each_new_colorop_in_state()`). Both are ancestors of
-this tree. The bug has been in the tree since the color pipeline was
-wired up, through v7.3.6 (2026-11-23).
+**Step 3.1.** `git blame` shows the comparison lines coming from
+`9786906022eba3` ("batman-adv: B.A.T.M.A.N. V - implement neighbor
+comparison API calls", Antonio Quartulli, author date 2016-01-16, commit
+date 2016-02-29). `git merge-base --is-ancestor 9786906022eba3 HEAD`
+succeeds. The same inverted arithmetic is in that commit's original
+`batadv_v_neigh_is_sob()`.
 
-**Step 3.2**
-Record: No `Fixes:` tag. Not applicable. The introducing behavior is the
-combination of plane recreation (2018/2019) and colorop lookup that only
-sees colorops already in the commit (2025-11-26).
+**Step 3.2.** No `Fixes:` tag. The introducing commit is the one above
+and is in this tree. No intermediate commit changes the comparison. `git
+log --grep='neigh_is_sob' -- net/batman-adv/` only finds `a45e932a3c58e`
+(NULL-deref avoidance), which does not fix the operand order.
 
-**Step 3.3**
-Record: Recent `amdgpu_dm.c` history is unrelated display fixes (IPS,
-DVI EDID, runtime PM, self-refresh, backlight, lock leak). Related color
-commits already in this tree:
-- `6bf7969a145e` duplicates colorops only inside
-  `drm_atomic_helper_duplicate_state()` (suspend/resume). It does not
-  cover a normal atomic commit.
-- `6955d6bca053` adds colorops from `drm_atomic_add_affected_planes()`,
-  which the helper runs when the CRTC actually needs a modeset.
-- `88f8113ab118` (2026-09-03) restores `plane->color_mgmt_changed`
-  tracking so a colorop update itself is programmed. Its message says
-  gamescope night mode (shaper/3D LUT) was broken without that. It does
-  not pull untouched colorops in when the plane is recreated for another
-  reason.
+**Step 3.3.** Recent history of `bat_v.c` is style, kernel-doc, and
+unrelated protocol work. This change is not patch `X/Y` in the commit
+subject. On the list it is patch 3 of a 15-patch net-next pull. Patch 4
+only changes "at least" to "more than" in the comment. Patch 5 renames
+variables. Neither is required for the comparison fix.
 
-`git log --grep='affected_colorops'` and `--grep='colorops'` on
-`amdgpu_dm.c` show no existing copy of this fix. Standalone patch: the
-message-id is `...-1-...` and the lore thread is a single patch, not
-`X/Y`.
+**Step 3.4.** Sven Eckelmann is listed in `MAINTAINERS` for BATMAN
+ADVANCED and is a regular author of fixes in `net/batman-adv/`. Simon
+Wunderlich, also a maintainer, sent the pull.
 
-**Step 3.4**
-Record: Harry Wentland is a long-standing AMD display contributor;
-recent commits in this tree include color and bounds fixes
-(`e4c3ab59021e`, `4f40873f8a41`, `1e453f7e776b`). Alex Hung, who
-reviewed, is the author of the colorop programming this fix depends on.
-
-**Step 3.5**
-Record: The only dependency is `drm_atomic_add_affected_colorops()`,
-exported from `drivers/gpu/drm/drm_atomic.c` and present in this tree.
-`new_plane_state->color_pipeline` exists on `struct drm_plane_state`. No
-earlier commit in a series is required. The patch applies at the
-existing `goto out` / `WARN_ON(dm_new_plane_state->dc_state)` site
-(local lines 5931–5935).
+**Step 3.5.** The diff uses only fields and helpers already in this
+file. It does not depend on the other patches in the series. It can be
+applied alone.
 
 ## Phase 4: Mailing list
 
-**Step 4.1**
-Record: `b4 dig` needs a commit object, and this commit is not in the
-checkout. The message-id fetch of `https://lore.kernel.org/amd-
-gfx/20260825153539.213495-1-harry.wentland@amd.com/t.mbox.gz` is the
-original thread. Submitted 2026-08-25 as `[PATCH]` (one revision). Alex
-Hung replied 2026-08-26 with only `Reviewed-by: Alex Hung
-<alex.hung@amd.com>`. No NAK, no requested changes, no stable nomination
-in review. The posted diff matches the candidate exactly.
+**Step 4.1.** `b4` is installed, but the commit is not in this tree, so
+`b4 dig -c <sha>` cannot be run. lore.kernel.org returned an Anubis
+challenge. The thread is on the netdev archive:
 
-**Step 4.2**
-Record: To/Cc on the submission is `amd-gfx@lists.freedesktop.org`. The
-reviewer is the AMD color-pipeline developer. No separate `b4 dig -w`
-result, because there is no local commit object.
+- Cover: https://lists.openwall.net/netdev/2026/08/31/388
+  (`20260831135117.574836-1-sw@simonwunderlich.de`), "pull request for
+  net-next: batman-adv 2026-08-31", described as a cleanup pull
+- Patch: https://lists.openwall.net/netdev/2026/08/31/423 (patch 03/15)
+- Follow-up comment-only patch 04/15 and rename patch 05/15
 
-**Step 4.3**
-Record: No `Reported-by:` and no bugzilla/syzbot link. The failure mode
-is described by the author and matches the code. Real userspace is
-corroborated by `88f8113ab118` in this tree, which names gamescope
-shaper/3D LUT updates as a broken colorop path.
+Simon included this patch in the pull. A review bot asked whether the
+new kernel-doc still says "at least" while the code uses `>`. Sven
+replied that this is out of scope and adjusted in a later patch (patch
+04, comment only). The same review asked for a `Fixes:` tag and a stable
+indication, noting that every kernel containing `9786906022eb` still
+accepts arbitrarily low-throughput bonding candidates. Sven replied that
+he is not allowed to add `Fixes:` lines on patches targeting net-next.
+That is a process constraint, not a rejection of the bug. No NAK.
 
-**Step 4.4**
-Record: The thread contains only this patch. No companion patches.
+**Step 4.2.** Recipients were netdev, the batman-adv list, David Miller,
+Eric Dumazet, Jakub Kicinski, Paolo Abeni, Simon Horman, and Sven. The
+maintainer sent it.
 
-**Step 4.5**
-Record: A lore search of `stable` for "pull colorops into state" does
-not find this patch. Fuzzy hits are an older series, `drm/colorop: Keep
-colorop state consistent across atomic commits`, which is the
-suspend/resume duplication already in this tree as `6bf7969a145e`. No
-stable discussion says this fix was rejected.
+**Step 4.3.** `Reported-by` is Sashiko, an automated review bot. No
+syzkaller report, no bugzilla, no human user report. The open-mesh
+changelog for 2026.4 lists this under "bugs squashed" as "bat_v: fix
+bonding candidate selection".
 
-## Phase 5: Code semantic analysis
+**Step 4.4.** The functional fix is self-contained. Patches 04 and 05
+are documentation and renaming. The rest of the 15-patch series is DAT,
+alignment, and translation-table work and does not touch this
+comparison.
 
-**Step 5.1**
-Record: Modified function: `dm_update_plane_state()`. Callees that
-matter: `drm_atomic_add_affected_colorops()`,
-`fill_dc_plane_attributes()`, `amdgpu_dm_update_plane_color_mgmt()`,
-`amdgpu_dm_plane_set_colorop_properties()`, and the per-stage
-`__set_dm_plane_colorop_*()` helpers.
+**Step 4.5.** No stable-list thread was found. The only stable
+discussion is the netdev review above. lore search itself was blocked.
 
-**Step 5.2**
-Record: `dm_update_plane_state()` is static. Both call sites are in
-`amdgpu_dm_atomic_check()`: first with `enable=false` (remove), then
-`enable=true` (add). The new code is only in the enable branch.
-`amdgpu_dm_atomic_check()` is the amdgpu DM atomic-check hook, reached
-from `DRM_IOCTL_MODE_ATOMIC`.
+## Phase 5: Code semantics
 
-**Step 5.3**
-Record: `drm_atomic_add_affected_colorops()` walks every colorop owned
-by the plane and calls `drm_atomic_get_colorop_state()`, which
-duplicates `colorop->state` into the commit under the plane's modeset
-lock. `fill_dc_plane_attributes()` then calls
-`amdgpu_dm_update_plane_color_mgmt()`, which programs DC from those
-states.
+**Step 5.1.** The only modified function is `batadv_v_neigh_is_sob()`.
+It is installed as `batadv_batman_v.neigh.is_similar_or_better`.
 
-**Step 5.4**
-Record: Userspace atomic commits that recreate a plane with
-`color_pipeline` set reach this path. Color pipelines are created for
-non-cursor planes when `dce_version >= DCN_VERSION_3_0`
-(`dm_plane_init_colorops()`). `should_reset_plane()` returns true for
-every `state->allow_modeset` commit when `DCE_HWIP < IP_VERSION(3, 2,
-0)`, and also for modeset, scaling, rotation, format, zpos, blending,
-and adding or removing another plane on the CRTC. A true CRTC modeset
-already pulls colorops in via `drm_atomic_helper_check_modeset()` →
-`drm_atomic_add_affected_planes()`. The broken cases are the non-modeset
-recreates, including the DCN 3.0/3.1 `ALLOW_MODESET` hammer. Those ASICs
-are exactly the ones that both have a color pipeline and force a reset.
-DCN 3.2 and newer still hit it on scale, format, zpos, and overlay
-changes.
+**Step 5.2.** The only call of `is_similar_or_better` is
+`batadv_find_router()` in `net/batman-adv/routing.c`. That runs only
+when `recv_if == BATADV_IF_DEFAULT` (NULL) and `bat_priv->bonding` is
+set. Callers that pass NULL, and therefore can bond, include locally
+originated unicast in `batadv_send_skb_unicast()` (`send.c`), ICMP echo
+replies, the throughput meter, and TVLV. Forwarded unicast passes the
+receive interface, so bonding is skipped. `BATADV_IF_DEFAULT` is NULL
+and is a real ifinfo key, not an error. Throughput for that key is the
+`u32` path metric written from OGMv2.
 
-**Step 5.5**
-Record: The same "add affected colorops when `color_pipeline` is set"
-pattern already exists in `drm_atomic_add_affected_planes()` and in
-`drm_atomic_helper_duplicate_state()`. No sibling driver bug was
-searched beyond amdgpu; Intel has its own color-pipeline code and this
-patch does not touch it.
+**Step 5.3.** The helper gets two `batadv_neigh_ifinfo` objects,
+compares `bat_v.throughput`, and puts both references. No allocation and
+no locks of its own.
+
+**Step 5.4.** Reachable from the mesh transmit path when a user sets the
+routing algorithm to `BATMAN_V` and enables bonding. The default
+algorithm is `BATMAN_IV` (`bat_algo.c`) and bonding is initialized to 0
+(`mesh-interface.c`). `CONFIG_BATMAN_ADV_BATMAN_V` defaults to y but is
+described in Kconfig as experimental and not compatible with IV. An
+unprivileged process cannot enable this by itself. It requires the
+ability to configure the mesh interface.
+
+**Step 5.5.** The IV callback already uses candidate-versus-reference
+order. No other V site has this inverted threshold.
 
 ## Phase 6: This tree
 
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6`; Makefile is `VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`. The buggy sequence is in
-`dm_update_plane_state()` at lines 5928–5950: `needs_reset` is required,
-then `fill_dc_plane_attributes()` runs with no
-`drm_atomic_add_affected_colorops()` call. The colorop helpers and
-`drm_atomic_add_affected_colorops()` are present. The bug was introduced
-when colorop programming landed (2025-11-26) on top of the older reset
-path.
+**Step 6.1.** `git describe HEAD` is `v7.3.6` (`VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`). `net/batman-adv/bat_v.c` still has the
+old comparison:
 
-**Step 6.2**
-Record: Clean apply. The local lines around the insertion match the
-patch context (`amdgpu_dm_plane_helper_check_state()`, `goto out`,
-`WARN_ON(dm_new_plane_state->dc_state)`, `dc_create_plane_state()`).
-Only the line numbers differ (local ~5933 versus the submitted @@ 6337).
+```543:546:net/batman-adv/bat_v.c
+        threshold = ifinfo1->bat_v.throughput / 4;
+        threshold = ifinfo1->bat_v.throughput - threshold;
 
-**Step 6.3**
-Record: No commit in this tree adds `drm_atomic_add_affected_colorops()`
-inside `dm_update_plane_state()`. The suspend/resume and modeset paths
-do not cover this recreate path.
+        ret = ifinfo2->bat_v.throughput > threshold;
+```
+
+The bug has been in this lineage since the 2016 introduction of the V
+neighbor API.
+
+**Step 6.2.** The pre-image text matches this file, including the
+kernel-doc sentence being replaced. Expected to apply cleanly. Line
+numbers differ slightly from the patch context, but the function body
+matches.
+
+**Step 6.3.** `git log --grep` on `net/batman-adv/` shows no earlier fix
+of this comparison.
 
 ## Phase 7: Subsystem
 
-**Step 7.1**
-Record: AMDGPU display (`drivers/gpu/drm/amd/display`). Criticality:
-IMPORTANT. It is a widely used GPU display driver, not core
-mm/scheduler, and the bug only fires when a color pipeline is selected.
+**Step 7.1.** Networking, batman-adv mesh routing. Criticality is
+important for mesh users and peripheral for everyone else. It is not in
+`drivers/staging`.
 
-**Step 7.2**
-Record: Actively maintained. The last 20 commits on `amdgpu_dm.c` in
-this tree are 2026 fixes. The color-pipeline code itself is mature
-enough to be the default (not under `AMD_PRIVATE_COLOR`) and is used by
-gamescope.
+**Step 7.2.** The subsystem is actively maintained. The file's recent
+commits are mostly maintenance, while the broken comparison has been
+stable since 2016.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1**
-Record: Driver-specific and config-specific. Affected users are AMD DCN
-3.0 and newer (RDNA2 and later, including Van Gogh / Steam Deck class
-parts, which are DCN 3.0.x and therefore both have a pipeline and take
-the `ALLOW_MODESET` reset) running userspace that set
-`DRM_CLIENT_CAP_PLANE_COLOR_PIPELINE` and selected a pipeline. Gamescope
-is a known user of these colorops in this kernel.
+**Step 8.1.** Config-specific: `CONFIG_BATMAN_ADV` plus `BATMAN_V`
+selected as the routing algorithm, plus bonding enabled, plus more than
+one candidate neighbor. Defaults do not hit it.
 
-**Step 8.2**
-Record: Trigger is a successful atomic commit that recreates the DC
-plane without including colorops. On DCN 3.0 and 3.1 that is every
-commit with `DRM_MODE_ATOMIC_ALLOW_MODESET`, which compositors set
-whenever a modeset is permitted. On all DCN 3.x it is also a scale,
-rotate, format, zpos, blend, or overlay change. An unprivileged local
-client that can issue atomic commits on the DRM device can trigger it.
-It is not a timing race.
+**Step 8.2.** Trigger is ordinary locally originated traffic once those
+settings are on. It is not a rare race. It is not reachable by an
+unprivileged user who cannot configure the mesh.
 
-**Step 8.3**
-Record: Failure mode is silent wrong colors: HDR/P010 loses YUV-to-RGB,
-and shaper, 3D LUT, and regamma drop to bypass, while the ioctl
-succeeds. It stays wrong until a later commit includes the colorops.
-Severity: HIGH for color-managed scanout (persistent visual corruption),
-not a panic or a memory-safety bug.
+**Step 8.3.** Failure mode is wrong next hop. A share of that node's own
+traffic is sent over neighbors that can be far below the selected
+router, including very low throughput. That is severe throughput loss
+and practical packet loss on those flows. It is not an oops, deadlock,
+memory corruption, or privilege boundary. Severity is high for users of
+the feature and none for the default configuration.
 
-**Step 8.4**
-Record: Benefit is high for that population: the pipeline survives the
-plane recreates compositors already perform. Risk is low: 13 lines, one
-existing helper, error codes the atomic check already returns, no change
-when `color_pipeline` is NULL (DCN 2.x and cursors). Benefit outweighs
-risk.
+**Step 8.4.** Benefit is restoring the bonding rule that already exists
+for B.A.T.M.A.N. IV: only similar or better links are used. Risk is very
+low: four arithmetic lines, no new state, no effect when bonding is off.
+The behavior change is the fix.
 
 ## Phase 9: Synthesis
 
-**Step 9.1**
-For: real, silent, persistent color corruption; reachable from normal
-atomic commits; gamescope already depends on this pipeline in 7.3; fix
-is tiny and matches core; reviewed by the color-pipeline author; helper
-and call site both exist here; clean context match; not already fixed.
+**For:** The comparison is inverted relative to its only caller, the
+ops-table comment, and the IV implementation. It has been wrong since
+the feature was added and is still wrong in v7.3.6. When bonding is on,
+candidates with arbitrarily low throughput are accepted and much better
+ones can be rejected. The fix is tiny, obviously correct, maintainer-
+authored, and carried in the maintainer's pull. It needs no other patch.
+The project changelog lists it as a bug fix. The missing `Fixes:` tag is
+because the series was sent to net-next, which the author said does not
+allow that tag.
 
-Against: no crash, CVE, or syzbot report; only clients that opted into
-the color pipeline; no `Tested-by`; no stable nomination on the list.
-Those do not outweigh a successful commit that programs bypass over an
-active HDR pipeline.
+**Against:** Bonding defaults off, the default algorithm is still IV,
+and Kconfig calls V experimental. The report is from a review bot, not a
+user, and the bug sat unnoticed since 2016. The cover letter calls the
+batch a cleanup pull. It does not fix a crash, hang, or memory-safety
+bug.
 
-Unresolved: no user bug report beyond the author's description and the
-gamescope note in `88f8113ab118`. The mechanism was confirmed in this
-tree's code, so that gap does not decide the verdict.
+**Unresolved:** lore.kernel.org could not be fetched directly (Anubis).
+No separate stable-list discussion was found. No human reproduction
+report was found. The openwall copy of the patch and Sven's reply were
+fetched.
 
-**Step 9.2**
-1. Obviously correct and tested? PASS. The helper is the same one core
-   uses on modeset; Alex Hung reviewed; behavior follows directly from
-   `drm_atomic_get_colorop_state()` duplicating current state. No
-   separate `Tested-by`.
-2. Fixes a real bug that affects users? PASS. Recreate without colorops
-   programs bypass and returns success. Gamescope uses this pipeline.
-3. Important? PASS. Persistent wrong colors on HDR and color-managed
-   planes, including every `ALLOW_MODESET` commit on DCN 3.0/3.1. Not a
-   panic; it is user-visible display corruption on a path compositors
-   hit routinely.
-4. Small and contained? PASS. +13 lines, one function, one file.
-5. No new features or APIs? PASS. Calls an existing exported helper.
-6. Applies to this tree? PASS. Context matches v7.3.6; dependency is
-   already present.
+**Stable rules:**
+1. Obviously correct and tested? PASS. The arithmetic matches the caller
+   and the IV callback. No separate `Tested-by`. The maintainer
+   submitted it.
+2. Fixes a real bug that affects users? PASS. Bonding on V selects bad
+   next hops for locally originated traffic.
+3. Important? PASS as an "oh, that's not good" misroute of user traffic
+   onto arbitrarily poor links. It is not an oops or a security bug.
+4. Small and contained? PASS. One function, about ten lines with
+   context.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. The buggy code is present and the pre-
+   image matches.
 
-**Step 9.3**
-Record: No exception category. It is a correctness fix, not a device ID,
-quirk, DT update, build fix, or documentation change.
+**Exception category:** None. This is a normal bug fix.
 
-**Step 9.4**
-Backport to this 7.3.6 tree. The bug is present, the fix is self-
-contained, and leaving it out keeps color-managed AMD planes wrong
-across ordinary atomic updates.
+The users who turn bonding on are the ones this path exists for, and for
+them the feature currently does the opposite of what it is specified to
+do. The patch does not change any other configuration.
 
-## Verification
-
-- [Phase 1] Parsed subject and body from the candidate. Tags: Reviewed-
-  by Alex Hung, SOB Harry Wentland, Link to message-id
-  `20260825153539.213495-1`. No Fixes, Reported-by, or Cc stable.
-- [Phase 2] Diff is +13 in `dm_update_plane_state()`: call
-  `drm_atomic_add_affected_colorops()` when `color_pipeline` is set,
-  before `dc_create_plane_state()`.
-- [Phase 2] Read `amdgpu_dm_update_plane_color_mgmt()`,
-  `amdgpu_dm_plane_set_colorop_properties()`, and the per-stage helpers.
-  Missing degamma state returns `-EINVAL` and the legacy fallback leaves
-  CTM/shaper/3D LUT/blend bypassed. `fill_plane_color_attributes()`
-  forces `COLOR_SPACE_SRGB` when the plane color-pipeline cap is set.
-- [Phase 2] Read `drm_atomic_add_affected_colorops()` and
-  `drm_atomic_get_colorop_state()`: they duplicate the current colorop
-  state. `amdgpu_dm_atomic_check()` returns the error, including
-  `-EDEADLK`.
-- [Phase 3] `git blame` on the reset site, the DCN &lt; 3.2 check, the
-  3x4 lookup, and the colorop call in
-  `amdgpu_dm_update_plane_color_mgmt()`.
-- [Phase 3] `git log --oneline -20 -- amdgpu_dm.c` and `--grep` for
-  `affected_colorops` / `colorops`: this fix is not in the tree.
-  `6bf7969a145e` is suspend/resume only. `88f8113ab118` only tracks
-  colorop changes.
-- [Phase 3] `git show 6bf7969a145e`: colorop duplication is inside
-  `drm_atomic_helper_duplicate_state()` only.
-- [Phase 4] Fetched `https://lore.kernel.org/amd-
-  gfx/20260825153539.213495-1-harry.wentland@amd.com/t.mbox.gz`. Thread
-  is the patch plus Alex Hung's Reviewed-by on 2026-08-26. No NAK, no
-  v2, no Cc stable. `msgid.link` WebFetch returned 403; the lore mbox
-  succeeded. `b4 dig -c` was not run: the commit is not in this
-  checkout.
-- [Phase 4] Lore stable search for the subject does not list this patch.
-- [Phase 5] `dm_update_plane_state()` callers are the two sites in
-  `amdgpu_dm_atomic_check()` (lines 6312 and 6352). Color pipelines are
-  created for non-cursor planes on DCN &gt;= 3.0. `AMD_PRIVATE_COLOR` is
-  not set by any Makefile.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Insertion context at lines
-  5931–5935 matches the patch. `drm_atomic_add_affected_colorops` is
-  exported and is not called from `amdgpu_dm.c`.
-- [Phase 8] Failure mode verified in code: successful commit, color
-  stages left in bypass. Severity HIGH for color-managed scanout.
-- UNVERIFIED: No independent user report or `Tested-by` was found. The
-  gamescope connection is from the commit message of `88f8113ab118`,
-  which is in this tree, not from a runtime test here.
+Verification:
+- [Phase 1] Parsed the candidate message: fix subject, `Reported-by:
+  Sashiko`, `Signed-off-by: Sven Eckelmann`. No `Fixes:` or `Cc:
+  stable`.
+- [Phase 2] Diff is four comparison lines plus kernel-doc in
+  `batadv_v_neigh_is_sob()`. Confirmed against the local function body.
+- [Phase 2] Caller in `routing.c` passes `(cand_router,
+  cand->if_outgoing, router, recv_if)`. `types.h` defines neigh1 as the
+  one that should be similar or better. IV uses that order
+  (`bat_iv_ogm.c`).
+- [Phase 3] `git blame`: comparison from `9786906022eba3` (2016). `git
+  merge-base --is-ancestor` confirms it is in HEAD. `git show` of that
+  commit shows the same inverted threshold.
+- [Phase 3] `git log --grep` on `net/batman-adv/` found no prior operand
+  fix. Author is a listed batman-adv maintainer.
+- [Phase 4] Openwall patch 03/15 matches this diff. Patch 04 is comment-
+  only. Sven declined `Fixes:` because the target was net-next, and did
+  not dispute the bug. lore fetch blocked by Anubis. `b4 dig` not run
+  because the commit is not in this tree.
+- [Phase 5] `is_similar_or_better` is only called from
+  `batadv_find_router()`, and only when `bonding` is set and `recv_if`
+  is NULL. Bonding default is 0. Default algorithm string is
+  `BATMAN_IV`.
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Lines 543–546 of
+  `net/batman-adv/bat_v.c` still contain the buggy comparison. No
+  conflicting fix in this file's history.
+- [Phase 8] Failure mode is selection of arbitrarily low-throughput
+  bonding candidates for locally originated mesh traffic. Not a crash.
+- UNVERIFIED: No human bug report or runtime test log was found. No
+  stable-list thread was retrieved.
 
 **YES**
 
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ net/batman-adv/bat_v.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 3ca3af44cd7f3..efd50296863e6 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -6062,6 +6062,19 @@ static int dm_update_plane_state(struct dc *dc,
- 		if (ret)
- 			goto out;
+diff --git a/net/batman-adv/bat_v.c b/net/batman-adv/bat_v.c
+index 0c27447cf6889..2d3045733db1d 100644
+--- a/net/batman-adv/bat_v.c
++++ b/net/batman-adv/bat_v.c
+@@ -519,8 +519,8 @@ static int batadv_v_neigh_cmp(struct batadv_neigh_node *neigh1,
+  * @neigh2: second neighbour to compare
+  * @if_outgoing2: outgoing interface to use for @neigh2
+  *
+- * Return: true if the throughput of @neigh2 is at least 3/4 of the
+- *  @neigh1 throughput
++ * Return: true if the throughput of @neigh1 is at least 3/4 of the
++ *  @neigh2 throughput
+  */
+ static bool batadv_v_neigh_is_sob(struct batadv_neigh_node *neigh1,
+ 				  struct batadv_hard_iface *if_outgoing1,
+@@ -540,10 +540,10 @@ static bool batadv_v_neigh_is_sob(struct batadv_neigh_node *neigh1,
+ 	if (!ifinfo2)
+ 		goto err_ifinfo2;
  
-+		/*
-+		 * Recreating the plane re-derives its DC color pipeline from the
-+		 * colorop states in this commit. Pull the plane's colorops in so
-+		 * the derivation sees the current pipeline; otherwise every stage
-+		 * silently defaults to bypass (dropping YUV->RGB, shaper, 3D LUT
-+		 * and regamma) when userspace didn't touch color in this commit.
-+		 */
-+		if (new_plane_state->color_pipeline) {
-+			ret = drm_atomic_add_affected_colorops(state, plane);
-+			if (ret)
-+				goto out;
-+		}
-+
- 		WARN_ON(dm_new_plane_state->dc_state);
+-	threshold = ifinfo1->bat_v.throughput / 4;
+-	threshold = ifinfo1->bat_v.throughput - threshold;
++	threshold = ifinfo2->bat_v.throughput / 4;
++	threshold = ifinfo2->bat_v.throughput - threshold;
  
- 		dc_new_plane_state = dc_create_plane_state(dc);
+-	ret = ifinfo2->bat_v.throughput > threshold;
++	ret = ifinfo1->bat_v.throughput > threshold;
+ 
+ 	batadv_neigh_ifinfo_put(ifinfo2);
+ err_ifinfo2:
 -- 
 2.53.0
 
