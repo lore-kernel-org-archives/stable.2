@@ -1,58 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873739;
-	b=xTIg5ONtpcTuztzFyT/8bnNWJGvXjNxJrmdRmX6/G6mCaT/hGl8rD9SNlIgocP/leQNN
-	 dudUGV7NiKiu2vIACt1GwuQCglGuOCgmLw577FdwwWHOxO9d5B0eSvhYSIgcr1A5Y2e5N
-	 WPWLT5IyQ5EGkSA/5C756vFr2tcNQR3Jj46EI0+2NMKqgCjU2hjuomKiJPYswyU4Tap3R
-	 cE8T/7GIb6yuqZ60mjt93PF+Q74FgMJ73ZdEsQQifbPswa3lOwBtZH/Iq7Umh1nc4Cc51
-	 8BnD+0i2ndtmfoH14Bw4ajWS8c/zoOto5GIyoWRbvwsWiGGUP1omPka+gQU4wfayTrg==
+	t=1797873749;
+	b=1lLb6qk1nLDs9m2YkoFKyxCjKDM6AC7d/FzMxTODyd1KeG7ly2G7cCvPtljd7+8LpkbU
+	 4Fvm/2d4IwrZYCT0d9SU7uq4Rhu6YyEFTMHWHYGFnauu5NtbEU2HRTVq4NIBs+QnLDi2d
+	 dglBU8FPURwhF7O8RZDTA5i9FQTX2CwGE3QWVkYPUSd94phGXgXwt0QEwMbrlO4eHal0I
+	 ACnKPmGcuowLExmTxco+GRRoLyekYG+grYI0VbhTGSKZW6G42g5NNbrMOpzg5YbmO3mjT
+	 k6f8vOlKykSyzS/wn+mcG8t3JzK6vZyhjOHYZ5RmdHQS1n9bgv6Y6eyH5YtcRXhoRVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873739;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873749;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=wI1BTWZ0sdK5bhFHjqlE/1bm9SRTXuQOjQCKvAHSL8g=;
-	b=0SaoM7OAyowD+b5gutzzm9s+Obk/lRWgPILvW1iUbqrKrfuj6E5kWgoJyeNfh0LJVrMK
-	 rGC7VUNAteb3rQYyFs42K4vY5kD7Wqco1E0jdaKy80bQVZbh3yzm21IrdpOdpC3akfD70
-	 cttk/izswL5sO8tJU+FhT4SjsiP+zuD23hGBbfSk1GccgA5mJr2VURyWM3enlwbZIp7j6
-	 huUZHHZHGVNfSSGvWGzo3C/KxBLmJpizkE8Q1FAWjOvv6aumqgisMwACLcDJgHsuLv881
-	 E5LU5WmZH5QB3Q7F2Tp6OYB57lfYmpDSui4W4BKB1JAh5sGj5Uztu2omUIpCCY3E0ag==
+	bh=aydPh3bxOBAFhVZM0RBzdxoF8CCyIdxqgkfAtNfBI3U=;
+	b=gFw0x2T2tVEFxYLbIP4JVNmMGP4bkZls8KCBk92pbZP6xhjjFmx3AVqQQJPYAxCRkWPn
+	 U30gzJGKiz6EUUxzhtcAzZor/ySB0eEVfbyWqzBNTeBGHCLBizgs6iyHMIfqw06emal0C
+	 NAjFK70eRVIJ0XC8mcW/BNMME3KX5SeFwLmrzLotzMsC5nCwpb8uMTXxjoSp0eoKH9adL
+	 DRhO2wzjQIupLP8eDFl4nN1DlDyj7DimUcgzvptLUMcrCOfBpapSKJP/XIcYhC7osLULh
+	 l7Nz4bDNuDLFsE7/C/6UfyKdDG0IBux5X8luFNuBP7LgpFDlRjMzQRacWoliWW/gVHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuRQswzh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgxHNpQF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 488E5607FD6B;
-	Mon, 21 Dec 2026 17:22:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3EA860B13A2;
+	Mon, 21 Dec 2026 17:22:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuRQswzh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 213FD1F000DB;
-	Mon, 21 Dec 2026 17:22:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgxHNpQF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C0081F000DA;
+	Mon, 21 Dec 2026 17:22:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873739;
-	bh=wI1BTWZ0sdK5bhFHjqlE/1bm9SRTXuQOjQCKvAHSL8g=;
+	s=k20260515; t=1797873749;
+	bh=aydPh3bxOBAFhVZM0RBzdxoF8CCyIdxqgkfAtNfBI3U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TuRQswzhkRZykopqw0hO8SFjLUTH48UEse67ukkxRwKp2nyve9c8YtGgbHCHek1XA
-	 erbte+WSovVnBEuGKNMaFZLTc372FJfdhuwkab0yVn3at1UIIAWudv+7djbz8y8I5P
-	 2VdweLOHOrtmttCuqwkKQQm3CEXbF/ajrmY8uALeZlGcjWF+tYabOlj+vkrK5GTtFB
-	 ZvhZTZa03oiMyljUHKM5y0qRKsTRC51hqPlFhSpsOQ+7mVs7+qjz6a3NdH2lsVkZoO
-	 hG0elmSKljGqdeoLm3j+RA4qyRzg2dQ+ip5PRgafjlXTU5CMwWSXRe/93LwXgp1aQf
-	 CnT7kyPqjm+Og==
+	b=cgxHNpQFPCRH7OJL2K8D2DXpVtnmRg9pmHIKtnf4bNFE/aiKixJTg78YroHNfJc+Q
+	 PG353hebno3RJDwho4nRq7hl0dkoq6QbuKMYqAbkKOuLCFCzGe0meVrMQ3rSXBiHCK
+	 /FSBW1YwG3iQ6Q5V/gZGMy3I8dTP4uibXLnWz8yzBZm5RoMZ2eq1EDD5fCWuMC6Ydy
+	 5mnoGLCJ6i+xHX8hFMKRAL+zOzMu6lgQaXPDGW03vxwA6Kh2dfQTItjxcGVFJ8WSAd
+	 tDPx8V+Yk/QlbqDiuaQ4SB42iGOZ3tn6DxoujDi/uP+e+jde01VUyuUt/d9OH62QOI
+	 jjV2nPPuDMNjA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Omkar Chandorkar <gotenksIN@aospa.co>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+Cc: Philip Yang <Philip.Yang@amd.com>,
+	Mukul Joshi <mukul.joshi@amd.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	sfrench@samba.org,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
+	Felix.Kuehling@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] smb: compress: relax trailing flags in chained decompression
-Date: Mon, 21 Dec 2026 11:53:31 -0500
-Message-ID: <20261221171316.1184659-296-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] drm/amdkfd: Fix svm_bo use after free in svm_range_clone
+Date: Mon, 21 Dec 2026 11:53:36 -0500
+Message-ID: <20261221171316.1184659-301-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,300 +77,273 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Omkar Chandorkar <gotenksIN@aospa.co>
+From: Philip Yang <Philip.Yang@amd.com>
 
-[ Upstream commit ee495de59cd738892acfd13b4898c205465068e5 ]
+[ Upstream commit 955418796b2933be41c197b8b210da9191da29f7 ]
 
-In SMB 3.1.1, clients such as Windows 11 send chained compressed
-write requests containing multiple payload segments (for example,
-None + Pattern_V1) when transferring zero-heavy or compressible
-files.
+prange->svm_bo stays set after the range drops its reference in
+svm_range_vram_node_free(), it is only cleared later by
+svm_range_bo_release(). Taking a new reference based on old->svm_bo can
+therefore hit a svm_bo with refcount 0 and svm_range_bo_release_async()
+pending, leaving the clone with a freed svm_bo.
 
-According to MS-SMB2 section 2.2.42.2.1, the first payload header in
-a chained compression transform MUST have SMB2_COMPRESSION_FLAG_CHAINED
-(0x0001) set. Trailing payload headers in the chain correspond to
-subsequent payloads, where the specification defines
-SMB2_COMPRESSION_FLAG_NONE (0x0000).
+Use svm_bo_ref_unless_zero() under old->lock to only share the svm_bo if
+it is still alive, same as svm_range_validate_svm_bo() does.
 
-However, Windows clients do not always explicitly zero the 16-bit
-Flags field on subsequent payload headers during chunk construction
-(as described in MS-SMB2 section 3.1.4.4 step 2), leaving residual
-bits in the Flags field.
+A range only holds a svm_bo reference while ttm_res is set, so drop the
+reference again if old had already dropped its own. The clone keeps the
+svm_bo pointer and stays on svm_bo->range_list, so svm_range_bo_release()
+clears the pointer when the svm_bo goes away. The unref must be done
+outside old->lock because svm_range_bo_release() takes the lock of every
+range on the list, including old.
 
-smb_decompress_chained() currently enforces:
-    (!first && flags != cpu_to_le16(SMB2_COMPRESSION_FLAG_NONE))
-returning -EINVAL if any trailing payload has non-zero flags. When
-this occurs during large file writes (such as copying VHDX files),
-ksmbd breaks the connection receive loop and abruptly terminates
-the TCP connection with ECONNRESET (-104), causing Windows clients to
-fail with error 0x8007003B (ERROR_UNEXP_NET_ERR).
+v3: drop the reference if ttm_res is not set, don't leak it.
+v2: use svm_bo_ref_unless_zero instead of checking old->ttm_res, to keep
+    sharing the svm_bo when the range dropped its own reference (Felix).
 
-Fix this by relaxing the flags requirement on trailing payloads in
-smb_decompress_chained(). Conforming chains still strictly require
-SMB2_COMPRESSION_FLAG_CHAINED on the first payload header, but for
-subsequent payloads, only reject headers that attempt to initiate an
-invalid nested chain (SMB2_COMPRESSION_FLAG_CHAINED). All payload
-lengths, decompression algorithms, and total uncompressed output sizes
-continue to be strictly validated against the transform's
-OriginalCompressedSegmentSize.
-
-Assisted-by: OpenCode:gpt-6-astra
-Signed-off-by: Omkar Chandorkar <gotenksIN@aospa.co>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Philip Yang <Philip.Yang@amd.com>
+Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 0f862d8774161af543fdf6bbc279ba9182c3f8de)
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "smb: compress: relax trailing flags in chained decompression"
-go into v7.3.6? Yes.
-
-**Tree:** v7.3.6 (`git describe HEAD` = `v7.3.6`; Makefile 7.3.6). The
-mainline commit is `ee495de59cd73`, which went in during the v7.4 merge
-window.
+I recommend backporting this to 7.3.y (YES). It's a small, reviewed fix
+for a use-after-free that has existed since the SVM code was added, and
+it applies cleanly to this 7.3.6 tree.
 
 ## Phase 1: Commit message
 
-- **1.1** The subsystem is `smb: compress:` (common SMB2 compression,
-  used by ksmbd). The verb is "relax". The commit stops rejecting
-  chained compressed requests whose later payload headers have nonzero
-  Flags.
-  Record: [smb/compress] [relax] [accept stray Flags bits on trailing
-  chained payloads].
-- **1.2** Tags:
-  - Assisted-by: OpenCode:gpt-6-astra
-  - SoB: Omkar Chandorkar (author)
-  - SoB: Namjae Jeon (ksmbd maintainer, who applied it)
-  - No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable.
-  Record: author plus maintainer SoB only.
-- **1.3** The bug report and symptom:
-  - Windows 11 sends chained compressed WRITEs (for example None +
-    Pattern_V1) when copying zero-heavy or compressible files such as
-    VHDX.
-  - It leaves stray bits in the Flags field of the second and later
-    payload headers.
-  - `smb_decompress_chained()` requires Flags == NONE on those headers
-    and returns -EINVAL.
-  - ksmbd then drops the TCP connection (ECONNRESET), and the Windows
-    copy fails with 0x8007003B.
-  Record: interop failure that aborts file copies; reproduced on live
-Windows 11 clients, according to the cover letter.
-- **1.4** Record: this is a bug fix (a too-strict check rejects real
-  client traffic and kills the connection), not a feature.
+- **1.1 Subject.** Record: `drm/amdkfd:`, verb "Fix". It fixes a use-
+  after-free of `svm_bo` in `svm_range_clone()`.
+- **1.2 Tags.** Record: Author SoB Philip Yang (AMD). SoBs from Mukul
+  Joshi and Alex Deucher (the amdgpu maintainer). Reviewed-by Felix
+  Kuehling, the amdkfd maintainer. There is a `(cherry picked from
+  commit 0f862d8774161...)` line. There is no Reported-by, Tested-by,
+  Link or Fixes tag.
+- **1.3 Body.** Record:
+  - `svm_range_vram_node_free()` drops the range's reference and clears
+    `ttm_res`, but leaves `prange->svm_bo` set.
+  - The pointer is only cleared later, by `svm_range_bo_release()`.
+  - In between, `svm_range_clone()` can take a reference on a `svm_bo`
+    whose refcount is already 0, with an async release already
+    scheduled. The clone then holds a freed object.
+  - The v2/v3 changelog shows two review rounds.
+- **1.4 Hidden fix?** Record: not hidden; it is an explicit UAF fix. It
+  also quietly fixes a reference leak. In the old code, when
+  `old->ttm_res` was NULL the clone took a reference, but
+  `svm_range_vram_node_free()` only drops a reference when `ttm_res` is
+  set, so that reference was never dropped.
 
-## Phase 2: Diff
+## Phase 2: The diff
 
-- **2.1** One file, `fs/smb/common/compress/compress.c`, +11/-5, all
-  inside `smb_decompress_chained()`. Record: single-function surgical
-  change.
-- **2.2** Before and after:
-  - Before: the first payload had to be exactly CHAINED, and every later
-    payload exactly NONE.
-  - After: the first payload must still be exactly CHAINED; later
-    payloads are rejected only if Flags == CHAINED.
-  - Record: only the check on trailing payloads changes.
-- **2.3** Record: logic/correctness bug. The validation is stricter than
-  the main client's real behaviour.
-- **2.4** Fix quality:
-  - The trailing payload's Flags value is not used anywhere after the
-    check.
-  - Algorithm selection, the length and bounds checks in
-    `smb_decompress_none/pattern/lz77_payload`, and the final
-    `out_remaining` and `orig_size == dlen` checks are unchanged.
-  - So loosening the check cannot widen any memory-safety surface.
-  - Record: obviously safe, minimal regression risk.
+- **2.1 Scope.** Record: one file, `kfd_svm.c`, +13/−2, one function
+  (`svm_range_clone`). A single-file surgical fix.
+- **2.2 Before and after.** Record:
+  - Before: `if (old->svm_bo)` followed by an unconditional `kref_get`
+    (`svm_range_bo_ref`), with no lock held.
+  - After: under `old->lock`, it calls `svm_bo_ref_unless_zero()` and
+    shares the `svm_bo` only if the object is still alive. After
+    unlocking, if the new range has a `svm_bo` but no `ttm_res`, it
+    drops the extra reference again.
+- **2.3 Mechanism.** Record: UAF / refcount bug.
+  - `svm_range_bo_release()` clears `prange->svm_bo` under
+    `prange->lock`, so holding `old->lock` guarantees the pointer read
+    is either valid or NULL.
+  - `kref_get_unless_zero` refuses to resurrect an object whose refcount
+    has reached 0.
+  - The rule matches the existing invariant: a range owns a reference
+    only while `ttm_res` is set.
+- **2.4 Quality.** Record: this is the same pattern
+  `svm_range_validate_svm_bo()` already uses in this tree (lock →
+  `ref_unless_zero` → unlock → unref). The unref happens outside
+  `old->lock`, so the release path, which locks every range on the list,
+  cannot deadlock against it. Regression risk is low.
 
 ## Phase 3: Git history
 
-- **3.1** Record: `smb_decompress_chained()` came from `6234f50105fbb`
-  ("smb: add common SMB2 compression transform helpers"), first in
-  v7.2-rc1. Ksmbd decompression has had this strict check since it was
-  introduced.
-- **3.2** Record: no Fixes: tag. In effect the bug comes from
-  `6234f50105fbb`, which is in this tree.
-- **3.3** Mainline history after the helpers:
-  - `0710dd08824a6`, `ba3afa8ccd154`, `ab88cb66cb002` and
-    `6639b6928ba22` are all ancestors of v7.3.6.
-  - `bc0e0f5ac1d7b` is not, and it is unrelated (WRITE stale data).
-  - `git diff ee495de59cd73^ HEAD -- fs/smb/common/compress/` is empty,
-    so the file here is identical to the patch's parent.
-  - Record: no prerequisites; the patch is standalone.
-- **3.4** Record: the author is an outside contributor (only these two
-  ksmbd commits). The maintainer applied the patch.
-- **3.5** Record: `git apply --check` succeeds on v7.3.6, so it applies
-  cleanly.
+- **3.1 Blame.** Record: the `if (old->svm_bo)` block comes from
+  e49fe4040a10c1 (Felix Kuehling, 2021-02), which is from the original
+  SVM work around v5.14. The bug is present in this tree.
+- **3.2 Fixes tag.** Record: none, so there was nothing to follow.
+- **3.3 File history.** Record: the fix is standalone, not part of a
+  series. Upstream it sits on top of commits already in this tree
+  (b96f261049466, 6aabceae65e77, 25f0b322ffb5b, aa7e29cf9a370). Two
+  commits it sits on (a69f4d4076eab, 093cf8842ace3) are not here, but
+  the patch doesn't depend on them.
+- **3.4 Author.** Record: Philip Yang is a long-time amdkfd SVM
+  developer and wrote much of `kfd_svm.c`.
+- **3.5 Dependencies.** Record: the fix needs
+  `svm_bo_ref_unless_zero()`, which exists at `kfd_svm.c:382`. `git
+  apply --check` succeeds; the hunk applies at an offset of −8 lines.
 
 ## Phase 4: Mailing list
 
-- **4.1** `b4 dig` traces the patch to v1 [PATCH v1 1/3] on 2026-09-19
-  and v2 [PATCH v2 1/2] on 2026-09-20
-  (`20260920053126.28654-2-gotenksIN@aospa.co`).
-  - The committed version is v2.
-  - The cover letter says the change was "verified against live Windows
-    11 clients".
-  - Namjae Jeon replied "Applied them to #ksmbd-for-next."
-  - Record: no NAKs, concerns or stable discussion.
-- **4.2** Record: Cc list was Namjae Jeon, Steve French, Sergey
-  Senozhatsky, Tom Talpey, linux-cifs and linux-fsdevel; the right
-  maintainers saw it.
-- **4.3** Record: no separate bug report; the cover letter describes the
-  reproduction (copying `.vhdx` files from Windows 11).
-- **4.4** Record: patch 2/2 (FSCTL_PIPE_TRANSCEIVE, mainline
-  `00aee99cf53b0`) touches only `smb2pdu.c` and is independent.
-- **4.5** Record: the lei subject search returned only unrelated release
-  and shortlog mails; I found no stable discussion of this patch.
+- **4.1 Original submission.** Record: `b4 dig -a` found v1, v2 and v3
+  (2026-10-05/06). The committed version is v3 (msgid
+  20261006135641.312419-1-Philip.Yang@amd.com).
+  - v1 checked `old->ttm_res`. Felix objected that this lost legitimate
+    `svm_bo` sharing and suggested `svm_bo_ref_unless_zero`.
+  - v2 adopted that. Xiaogang Chen questioned whether the lock really
+    protects the pointer; Philip explained that release clears it under
+    `prange->lock`.
+  - v3 added the unref when `ttm_res` is NULL, closing the leak.
+- **4.2 Reviewers.** Record: Felix gave Reviewed-by on both v2 and v3.
+  On v3 his only nit was to comment why the unref sits after the unlock,
+  and that comment is in the committed version. Xiaogang suggested
+  `old->ttm_res && ref_unless_zero` on v3, which is essentially the v1
+  design Felix had already rejected. No NAKs.
+- **4.3 Bug report.** Record: none; the bug was found by code analysis.
+- **4.4 Series.** Record: single patch.
+- **4.5 Stable discussion.** Record: a lore search on `svm_range_clone`
+  returned only the 10 messages of this thread, none on the stable list.
 
-## Phase 5: Code reach
+## Phase 5: Code semantics
 
-- **5.1** Record: `smb_decompress_chained()` is the only function
-  modified.
-- **5.2** Call chain:
-  - `smb_compression_decompress()` → `__ksmbd_decompress_request()`
-    (`fs/smb/server/compress.c:69`).
-  - That is reached from `ksmbd_decompress_request()` in the connection
-    receive loop (`connection.c:799`) and from
-    `ksmbd_decompress_work_request()`.
-  - Record: the only caller is ksmbd's receive path.
-- **5.3** Record: the callees are the per-payload decoders, which do all
-  the bounds checking.
-- **5.4** Failure path and trigger:
-  - In `connection.c:799`, `if (ksmbd_decompress_request(conn)) break;`,
-    so the connection is torn down.
-  - Compression is negotiated whenever the client offers LZ77
-    (`decode_compress_ctxt`, `smb2pdu.c:1710`), with no server-side opt-
-    in.
-  - Chained mode and Pattern_V1 are enabled when the client offers them.
-  - Record: any Windows 11 client that negotiates chained compression
-    and sends compressed writes reaches this path.
-- **5.5** Record: no other copies of this check.
+- **5.1 Function.** Record: `svm_range_clone()`.
+- **5.2 Caller.** Record: `svm_range_add()`, which runs under
+  `svms->lock` from the `KFD_IOCTL_SVM` SET_ATTR path. It clones a range
+  when an attribute update only partly overlaps it.
+- **5.3 How the refcount reaches 0.** Record:
+  - `svm_migrate_folio_free()` (`kfd_migrate.c`) calls
+    `svm_range_bo_unref_async()` → `svm_range_bo_release_async()` →
+    `schedule_work`.
+  - `svm_range_vram_node_free()` (called from `kfd_migrate.c:560/884`
+    after migrating to RAM) drops the range's reference but leaves the
+    pointer set.
+- **5.4 Reachability.** Record: a range is migrated VRAM→RAM, and its
+  last device pages are freed, so the refcount hits 0 and the release is
+  queued. Before the worker runs, userspace issues SET_ATTR on part of
+  that range, and `svm_range_clone` then does a `kref_get` on 0. Any
+  process with `/dev/kfd` access can reach this; it is a timing window.
+- **5.5 Similar patterns.** Record: `svm_range_split_nodes()` also takes
+  a reference via `svm_range_bo_ref`, but its caller only does so when
+  `old->actual_loc && old->ttm_res` (line 1109), so it is safe.
+  `svm_range_clone` was the only unguarded site.
 
 ## Phase 6: This tree
 
-- **6.1** Record: the buggy check is present verbatim in v7.3.6 at
-  `compress.c` lines 133–139; the code dates from v7.2.
-- **6.2** Record: applies cleanly.
-- **6.3** Record: no other fix for this is in the tree, and mainline has
-  no follow-up carrying `Fixes: ee495de59cd7`.
+- **6.1 Buggy code present?** Record: the tree is v7.3.6, and the buggy
+  code is at `kfd_svm.c:2153-2160`. The upstream commit (0f862d8774161)
+  is not in HEAD. The cherry-pick (955418796b293) reached mainline in
+  v7.4-rc1.
+- **6.2 Backport difficulty.** Record: applies cleanly.
+- **6.3 Already fixed here?** Record: no other fix for this bug is in
+  the tree. Nothing in linux-next up to next-20261127 references it as a
+  fix target or reverts it.
 
 ## Phase 7: Subsystem
 
-- **7.1** Record: fs/smb ksmbd (in-kernel SMB server); IMPORTANT for
-  users serving Windows clients.
-- **7.2** Record: very active; SMB2 compression support is new (v7.2)
-  and still settling.
+- **7.1** Record: amdkfd SVM/HMM, the ROCm compute stack. Criticality is
+  IMPORTANT for AMD GPU compute users.
+- **7.2** Record: actively developed; many SVM fixes are landing in this
+  period.
 
 ## Phase 8: Impact and risk
 
-- **8.1** Record: ksmbd servers with Windows 11 clients that negotiate
-  compression.
-- **8.2** Record: triggered by ordinary large or compressible file
-  copies from Windows 11; a normal client is enough.
-- **8.3** Record: the connection is reset and the copy fails. That is a
-  MEDIUM-HIGH functional failure; there is no crash or memory-safety
-  problem.
-- **8.4** Record: benefit is real for an interop feature v7.3 already
-  ships; risk is very low (5 lines changed, the value is otherwise
-  unused, all length checks are kept).
+- **8.1 Who is affected.** Record: ROCm users of the SVM/HMM API on AMD
+  GPUs.
+- **8.2 Trigger.** Record: a race between async freeing of device pages
+  and an attribute ioctl that splits the range. Userspace can drive it;
+  it is timing-dependent.
+- **8.3 Failure mode.** Record:
+  - `kref_get` on 0 produces a "refcount_t: addition on 0; use-after-
+    free" warning.
+  - The clone keeps a dangling `svm_bo` pointer, or is linked into the
+    `range_list` of an object that is being freed.
+  - Severity is HIGH (UAF in kernel memory). The secondary `svm_bo` leak
+    pins VRAM.
+- **8.4 Risk vs benefit.** Record: medium-high benefit; low risk, since
+  the change is about 13 lines and copies an established in-file
+  pattern.
 
 ## Phase 9: Synthesis
 
 **For backporting:**
-- The bug is in v7.3.6, and Windows 11 clients hit it in ordinary file
-  copies, which break the connection.
-- The fix is tiny and applies cleanly.
-- The maintainer applied it, and the author says it was tested against
-  live Windows 11 clients.
+- It is a real UAF that userspace can reach and that has existed since
+  SVM was introduced.
+- The fix is small, reviewed by the maintainer, refined over three
+  revisions, and already in mainline v7.4-rc.
+- It applies cleanly, and the only helper it needs is already here.
 
 **Against:**
-- No crash or security impact.
-- The claim about Windows leaving stray bits cannot be checked
-  independently.
+- There is no observed crash report or reproducer; the bug was found by
+  code analysis.
 
-**Unresolved:** whether Windows 11 compresses writes by default or only
-with compression enabled. This does not change the outcome.
+**Stable rules:**
+1. Correct and reviewed: PASS.
+2. Real bug: PASS.
+3. Important (UAF): PASS.
+4. Small (+13/−2): PASS.
+5. No new feature or API: PASS.
+6. Applies to this tree: PASS.
 
-**Stable rules checklist:**
-
-| Rule | Result |
-|---|---|
-| 1. Obviously correct and tested | PASS (reads correctly; author tested
-on Windows 11) |
-| 2. Fixes a real bug | PASS |
-| 3. Important issue | PASS, as a real-world data-transfer failure in a
-shipped feature (borderline on severity) |
-| 4. Small and contained | PASS (+11/-5, one function) |
-| 5. No new features | PASS |
-| 6. Applies to this tree | PASS |
-
-**Exception category:** none formally; this is effectively an interop
-workaround for a Windows client quirk.
+**Exception category:** none applies.
 
 ## Verification
 
-- [Phase 1] Read the full commit message of `ee495de59cd73` on
-  origin/master: no Fixes:/Reported-by:/Cc: stable; it has Assisted-by
-  and the maintainer's SoB.
-- [Phase 2] Read `smb_decompress_chained()` in v7.3.6: the old check is
-  present, and Flags is not used after the check.
-- [Phase 3] `git describe --contains 6234f50105fbb` gives
-  v7.2-rc1~111^2~13, so the code predates v7.3.
-- [Phase 3] `git merge-base --is-ancestor` shows `ba3afa8ccd154`,
-  `ab88cb66cb002`, `6639b6928ba22` and `0710dd08824a6` are all in the
-  tree; the compress diff against the patch's parent is empty.
-- [Phase 3] `git apply --check` of the format-patch on v7.3.6 succeeds.
-- [Phase 4] `b4 dig -a` found v1 and v2; the applied version is v2. `b4
-  dig -m` thread: cover letter claims live Windows 11 testing, and the
-  maintainer replied "Applied them to #ksmbd-for-next." with no
-  objections.
-- [Phase 5] `git grep` shows the only caller is
-  `fs/smb/server/compress.c:69`; `connection.c:799` breaks the receive
-  loop on failure.
-- [Phase 5] `decode_compress_ctxt()` turns compression and chaining on
-  whenever the client offers them; I saw no server-side config gate.
-- [Phase 6] `git log ee495de59cd73..origin/master` shows no follow-up
-  Fixes: for this commit.
-- UNVERIFIED: that Windows 11 actually sets non-NONE, non-CHAINED Flags
-  on trailing payloads. This rests on the author's live testing, which
-  the maintainer accepted.
-- UNVERIFIED: how often Windows 11 compresses writes by default.
-
-This is a small, safe fix for a real failure in a feature v7.3 already
-ships: Windows 11 clients get their connections reset during ordinary
-file copies to ksmbd.
+- [Phase 1] Read the upstream message with `git show 0f862d8774161`:
+  tags as listed above, no Reported-by or Fixes.
+- [Phase 2] Read `svm_range_clone`, `svm_range_vram_node_free`,
+  `svm_range_bo_release`, `svm_range_validate_svm_bo` and
+  `svm_bo_ref_unless_zero` in this tree: the mechanism is as described.
+- [Phase 3] `git blame`: the block comes from e49fe4040a10c1 (2021).
+- [Phase 3] `git merge-base --is-ancestor 0f862d8774161 HEAD`: not in
+  this tree.
+- [Phase 3] `git describe --contains 955418796b293`: v7.4-rc1.
+- [Phase 3] `git apply --check`: clean, offset −8.
+- [Phase 4] `b4 dig -a`: v1, v2 and v3 found. Read the thread mboxes:
+  Felix's Reviewed-by, the design discussion, and Xiaogang's questions.
+  No NAK and no stable nomination.
+- [Phase 5] Callers: the only caller is `svm_range_add()` (ioctl path).
+  Async unref happens in `svm_migrate_folio_free()`, and
+  `svm_range_vram_node_free()` is called from `kfd_migrate.c:560/884`.
+  The split path is guarded by `ttm_res` (line 1109).
+- [Phase 6] Searched linux-next up to next-20261127 for follow-up fixes
+  or reverts: none found.
+- UNVERIFIED: no runtime reproduction. Severity is inferred from the
+  code: `kref_get` on a zero refcount, plus the async release.
 
 **YES**
 
- fs/smb/common/compress/compress.c | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/fs/smb/common/compress/compress.c b/fs/smb/common/compress/compress.c
-index a4123c8f1c0ab..4e5164b6dc333 100644
---- a/fs/smb/common/compress/compress.c
-+++ b/fs/smb/common/compress/compress.c
-@@ -130,12 +130,18 @@ static int smb_decompress_chained(__le16 alg, bool allow_chained,
- 		len = le32_to_cpu(payload->Length);
- 
- 		/*
--		 * CHAINED marks only the first payload. Requiring NONE on every
--		 * later payload rejects ambiguous or independently chained data.
-+		 * Conforming chains must set CHAINED on the first payload.
-+		 * Windows 11 clients leave uninitialized residual bits in
-+		 * Flags on subsequent payload headers. Only reject trailing
-+		 * payloads that attempt to initiate an invalid nested chain.
- 		 */
--		if ((first && flags != cpu_to_le16(SMB2_COMPRESSION_FLAG_CHAINED)) ||
--		    (!first && flags != cpu_to_le16(SMB2_COMPRESSION_FLAG_NONE)))
--			return -EINVAL;
-+		if (first) {
-+			if (flags != cpu_to_le16(SMB2_COMPRESSION_FLAG_CHAINED))
-+				return -EINVAL;
-+		} else {
-+			if (flags == cpu_to_le16(SMB2_COMPRESSION_FLAG_CHAINED))
-+				return -EINVAL;
-+		}
- 
- 		src += SMB2_COMPRESSION_PAYLOAD_BASE_LEN;
- 		remaining -= SMB2_COMPRESSION_PAYLOAD_BASE_LEN;
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+index 7db703eec0d2c..9489daff04002 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+@@ -2214,14 +2214,25 @@ static struct svm_range *svm_range_clone(struct svm_range *old)
+ 		svm_range_free(new, false);
+ 		return NULL;
+ 	}
+-	if (old->svm_bo) {
++
++	/* old->lock keeps old->svm_bo alive while taking the reference */
++	mutex_lock(&old->lock);
++	if (svm_bo_ref_unless_zero(old->svm_bo)) {
+ 		new->ttm_res = old->ttm_res;
+ 		new->offset = old->offset;
+-		new->svm_bo = svm_range_bo_ref(old->svm_bo);
++		new->svm_bo = old->svm_bo;
+ 		spin_lock(&new->svm_bo->list_lock);
+ 		list_add(&new->svm_bo_list, &new->svm_bo->range_list);
+ 		spin_unlock(&new->svm_bo->list_lock);
+ 	}
++	mutex_unlock(&old->lock);
++
++	/* prange only holds an svm_bo reference while ttm_res is set, unref
++	 * outside old->lock, svm_range_bo_release takes it and would deadlock.
++	 */
++	if (new->svm_bo && !new->ttm_res)
++		svm_range_bo_unref(new->svm_bo);
++
+ 	new->flags = old->flags;
+ 	new->preferred_loc = old->preferred_loc;
+ 	new->prefetch_loc = old->prefetch_loc;
 -- 
 2.53.0
 
