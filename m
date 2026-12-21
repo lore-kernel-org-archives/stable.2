@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873399;
-	b=YvDs/CYz9sh4t1PYMTFL/15pAwaxqJokkHfXb9Y3y3VuPicynzFKFtjGEDdXqb0A7nIv
-	 uam7wP7RjtPS+fwrHM9fA4rCitzF81/IoFLXywIaOjVYk7isFkvf4v0nIvKQOpxMZyBw8
-	 ju8pLPIDG/wssHFM1GDNnRAOmUBjL3jlKx0CAsv9kj9xaEAKWe0n6Ji87vcccX56z3/Ct
-	 XueDty8n2lXc4RtQvlaem47A/yrCYU6SfD4+72VQ/Yecx5JzbXPYLZlaz2pby+z7ABHuQ
-	 JcFqrEg/hrnBBPmlWoBwX7VpV+Tf7q2sxesSFvQQrc9vpCRWsV04TwRjV5iltKUDceQ==
+	t=1797873406;
+	b=0ShKq5Ee0VkgkbLIDpQmiRyRuuTgJqhM47voWk6BKxj9rXr96wRrFXwOK4YZ/NHz/opL
+	 4xVE9k1CalVFoz+9Ioi8IEeMUmQpSewHvvOn7p0XwLSEb2XeSXLbOeLzCpU6TeIt5vLLi
+	 OzzpCrrYv1uliv6/PIePmIrnnO/Sq2rMSrIwOfLGAeu98hV7I5pRK4N9Q1KdX64f9XjYI
+	 h5VGhUoSfGNt6ddo9fZJ5axC3qn4yuyaWj2uwbulJ4JA1G69mZpQgU+7GLpHB7hvlYhHX
+	 7XWwOcgUhc7z0+R7IlskI5s/31JewgY4xwUR062vF3PGTI4PMJOEOVwHX8NqHlsb8bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873399;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873406;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=a5H6D56KG8YabjFqGVEkW5PfgT+5IZrt7WkSJPzuziU=;
-	b=WzXx+zOEEB6Syk+hYOVLct/dOFAYW2BTvHNgueFIrviMQo4MwdAWQHFn4/g3SLpWRmkS
-	 9L/iHbjTsx054Cq4QWMXpsn7GBurahqJlvfjfWtVc81GiNqSFk4phXVVq81LzMnjLWjNW
-	 Aok17aixSOhlgQwQYuJROKCXy2CDjNocUXeRRLvSknbvVGzs9Eqgxzxg7v0NJFQ03QDWM
-	 UbfEmdfd/9L3eBoNLqsUOxi6/Fk5kWSziyIvnxgu16bTgqf5WI00FRvjFRIVZlZIB9p8j
-	 E31lhnuHayiDe0/efYtM3PVazDcxHQ9J00GdRFHIySZdaXmGwQ2ZUp3QORJBRwQ6hBQ==
+	bh=D4ITaGNuUOAYpAipfNrrkqBga0pg2CMM/qdYggbiuVE=;
+	b=L3i1XMIT2KkykNKSC9WGk/6OkN2ebHT/X26L8Aha86xsFt+QQMhZiJHX0crn9d37Edvc
+	 AdXX0NC64565vVivhIR6WI/HCEMnggvxlF1xC3F5L91yfXVQgDvP51c+tvuBMJldFbS1h
+	 9CLcF7U5vBdpmR04a7jfKqhetNqWKaBcEtoPcfmepdpoAFPPInQ06HQAAA/uhz0StxsbA
+	 n1DMxZDz69y0EWI6o1aWJZZG3MvVjUT86yXEvdn2VYQKs5HnQ961lwcrIxvsJYdXzdwuR
+	 iOHOWbaXcPCJV2+e2Biw6KP8XLIJpmDA7jdDOYKqD+iPy/hmJ3PL2mOBEkqp0xlSTtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baTCAthy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQYGpJPD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7147B606A66B;
-	Mon, 21 Dec 2026 17:16:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03098606A6B2;
+	Mon, 21 Dec 2026 17:16:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baTCAthy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAEF71F000DB;
-	Mon, 21 Dec 2026 17:16:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQYGpJPD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F1B91F000DA;
+	Mon, 21 Dec 2026 17:16:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873399;
-	bh=a5H6D56KG8YabjFqGVEkW5PfgT+5IZrt7WkSJPzuziU=;
+	s=k20260515; t=1797873405;
+	bh=D4ITaGNuUOAYpAipfNrrkqBga0pg2CMM/qdYggbiuVE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=baTCAthyeNJMB8m07Pq6186E9QfyYdvo/a2RV2dD3pH0XRMWUmJq228mNWyN2yGi7
-	 WinLOCNn7xOS0woaCWxIgNJAQsPgBvhuYkK1LqLLxR1cNwSHwUQz33e9DQhxH13u+Y
-	 5SEbjLcZcJSH2GrzrxBXXpP2klHx7/kFO5oKqMGS3BeMDgYU9ETCYJ8HkipAZAInzA
-	 lkrOwBbCJKDiao7BQlaw4EC5tez6J3RXyy5K4MX58FYHXCiUdnrLV1RknxzdnfDNze
-	 MfDSI6vOiSIvd2OcQRZ6vC5/Nnqwk1uThcmPLqHO6keGp2Ir6iCdnOqJuR/KLBbSSH
-	 dBPivFT9oYobA==
+	b=lQYGpJPDTM49Nab3REB392AbPQ7l+Fn+DEogsuxJ2Sn8mzOYSRGRW6lwTf1T4etUM
+	 k8MUjd55H7bZjtLG82UatiomLZ9aTqKXoCPaK5wot6CT3DqEzpAcb6oc/xH7B1kFW+
+	 wT0dpROV3O4lGFRbWC1QiKg8HgfWGXkTeaYSwktskwm9uNIGOKKbr/BEVQXLHYRm3M
+	 l/pTWEBGmBruxXWY7YmuhmDwHzKMP43bnmnCIGFajsVLnYUN0b1EXvbp9v9MSHiUcf
+	 XfaPD2RUHopEz2pL74NGNGIeKrb8IrgCtIJ00THH/QUXY1LDpCPhF9XEX1txmkyAxE
+	 iclVKZrXyuA4w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] arm64: defconfig: Enable PMIC5 Gen3 ADC thermal monitor
-Date: Mon, 21 Dec 2026 11:50:24 -0500
-Message-ID: <20261221171316.1184659-109-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: mac80211_hwsim: call cfg80211 event with wiphy mutex
+Date: Mon, 21 Dec 2026 11:50:27 -0500
+Message-ID: <20261221171316.1184659-112-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,311 +74,280 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit 897cf6d54f366885e190e75b3a221e7b3ae35065 ]
+[ Upstream commit 666a90322677f3444aa64674a5dd57e728414e07 ]
 
-All Qualcomm Hamoa-based devices uses PMIC5 Gen3 ADC connected to
-thermistors for measuring temperature across the system.
+These functions really require the wiphy mutex (though
+they're not yet documented as such), call them with it.
 
-Enable the Qualcomm PMIC Gen3 ADC, and it's associated ADC_TM auxiliary,
-drivers to enable these use cases.
-
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Tested-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Signed-off-by: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
-Link: https://lore.kernel.org/r/20260905-hamoa-sys-therm-v2-3-1cb8c958c981@oss.qualcomm.com
-Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+Link: https://patch.msgid.link/20261006120655.34c6cd54cb9d.I4a45533cc3a020c472f7d90f33e854d7a89b2d3a@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `897cf6d54f36` to the checked-out v7.3.6 tree.** Its arm64
-defconfig builds the Qualcomm PMIC temperature-alarm driver but omits
-the Gen3 ADC that eight Hamoa alarm nodes now reference. When that
-provider is missing, the alarm probe returns `-EPROBE_DEFER` before
-registering its thermal zone or requesting its alarm interrupt. Enabling
-the ADC as a module corrects that regression. The companion thermal-
-monitor module also has consumers in this tree. [Hamoa alarm
-node](/home/sasha/linux-cve/arch/arm64/boot/dts/qcom/hamoa-
-pmics.dtsi:419) · [IIO provider lookup](/home/sasha/linux-
-cve/drivers/iio/inkern.c:158) · [Alarm probe](/home/sasha/linux-
-cve/drivers/thermal/qcom/qcom-spmi-temp-alarm.c:788)
+**Backport `666a90322677` to the checked-out v7.3.6 tree.** The debugfs
+writer checks a simulated radio’s background channel and passes that
+same channel definition to cfg80211. CAC completion can clear it under
+the wiphy mutex. Taking the mutex before the check keeps the channel
+valid through event reporting. The patch applies cleanly and the patched
+driver object compiles.
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-- **1.1 Record:** `arm64: defconfig` · `Enable` · Build the Qualcomm
-  PMIC5 Gen3 ADC and its auxiliary thermal monitor as modules.
-- **1.2 Record:** `Reviewed-by` Abel Vesa
-  `<abel.vesa@oss.qualcomm.com>`, `Acked-by` Krzysztof Kozlowski
-  `<krzysztof.kozlowski@oss.qualcomm.com>`, `Tested-by` Shawn Guo
-  `<shengchao.guo@oss.qualcomm.com>`, and two `Signed-off-by` entries
-  from Bjorn Andersson, `<bjorn.andersson@oss.qualcomm.com>` and
-  `<andersson@kernel.org>`. The `Link` identifies the v2 submission.
-  There are no `Fixes`, `Reported-by`, or stable `Cc` trailers.
-  [Original patch](https://lore.kernel.org/r/20260905-hamoa-sys-
-  therm-v2-3-1cb8c958c981@oss.qualcomm.com)
-- **1.3 Record:** The author describes system thermistors wired to the
-  ADC on Hamoa devices. The message gives no affected release, crash
-  trace, or report of overheating.
-- **1.4 Record:** There is a fix behind the enablement wording. Local
-  commit `f969097d49663` added named ADC references to *existing* PMIC
-  alarms. Before that change the alarm driver could proceed without an
-  ADC. With a named but unregistered provider, it must defer.
-
-### Phase 2 — Diff
-
-- **2.1 Record:** One file, `arch/arm64/configs/defconfig`, two
-  additions, zero removals. No function changes.
-- **2.2 Record:** The first hunk selects
-  `CONFIG_QCOM_SPMI_ADC_TM5_GEN3=m`. The second selects its provider,
-  `CONFIG_QCOM_SPMI_ADC5_GEN3=m`. Generating the defconfig before and
-  after the patch confirmed both modules become enabled.
-- **2.3 Record:** The defect is a configuration mismatch between a
-  device-tree consumer and its provider. The older `QCOM_SPMI_ADC5`
-  driver already selected by defconfig has a different OF match table
-  and cannot bind `qcom,spmi-adc5-gen3`. [Older
-  driver](/home/sasha/linux-cve/drivers/iio/adc/qcom-spmi-adc5.c:805) ·
-  [Gen3 driver](/home/sasha/linux-cve/drivers/iio/adc/qcom-spmi-
-  adc5-gen3.c:542)
-- **2.4 Record:** Both additions select existing drivers. The change
-  introduces no interface or thermal thresholds. Its runtime risk comes
-  from activating those drivers on matching hardware. One known multi-
-  instance limitation is recorded in Phase 8.
-
-### Phase 3 — Git history
-
-- **3.1 Record:** Blame attributes the adjacent older-generation
-  defconfig entries to `57d6ca98ba38` and `2dcb404529f4`. The relevant
-  regression dates to `f969097d49663`, which added `io-channels` to
-  alarm nodes that already existed. Ancestry places it in v7.3 starting
-  with v7.3-rc1.
-- **3.2 Record:** There is no `Fixes` target to follow. Comparing
-  `f969097d49663` with its parent independently identified the change in
-  probe behavior.
-- **3.3 Record:** The ADC implementation (`baff45179e902`), shared-
-  interrupt support (`b39f9b4b21df8`), thermal-monitor support
-  (`948ee3a74f356`), and its missing-source-file correction
-  (`cebe359188013`) are all ancestors of local `HEAD`.
-- **3.4 Record:** `MAINTAINERS` lists Bjorn Andersson as an ARM/Qualcomm
-  maintainer. His path-limited history includes other Qualcomm defconfig
-  work, including `3871b51a6842`, and both Hamoa device-tree companions
-  in this series. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:3432)
-- **3.5 Record:** The two config selections stand alone for the existing
-  PMIC alarms. The series’ Hamoa CRD board-level throttling policy
-  separately needs `aac6b2ca472ee` and `4d80ac275534f`. Neither is in
-  this checkout, so that policy earns no credit in this verdict.
-
-### Phase 4 — Mailing-list evidence
-
-- **4.1 Record:** `b4 dig` matched patch 3/3 by patch ID. It found v1 on
-  August 30 and v2 on September 5. Both contained the same two config
-  additions. Krzysztof suggested wording changes and acknowledged the
-  patch. Review concerns about fan behavior and trip points concerned
-  the companion device-tree policy, which changed in v2. I found no
-  objection to the config selections in either retrieved thread. [v1 rev
-  iew](https://lore.kernel.org/r/06e15a0c-d87c-4e0d-8f04-
-  9e25dfc5021a@kernel.org) · [v2 thread](https://lore-
-  kernel.gnuweeb.org/all/20260905-hamoa-sys-
-  therm-v2-0-1cb8c958c981@oss.qualcomm.com/T/)
-- **4.2 Record:** `b4 dig -w` identified Qualcomm maintainers Bjorn
-  Andersson and Konrad Dybcio, DT maintainers Rob Herring, Krzysztof
-  Kozlowski and Conor Dooley, and the `linux-arm-msm`, `devicetree`, and
-  `linux-kernel` lists. Abel Vesa reviewed the config patch. Shawn Guo
-  explicitly reported testing it on **Nord**. [Tester’s
-  reply](https://lore.kernel.org/r/apjg5Ta-PatEeqC3@QCOM-aGQu4IUr3Y)
-- **4.3 Record:** The commit links to the submission. The retrieved
-  discussion supplies a platform test, but no incident report or
-  affected-user count for the Hamoa probe regression.
-- **4.4 Record:** Patch 1 declares the Hamoa ADC a thermal-sensor
-  provider. Patch 2 supplies seven CRD thermistor zones and board
-  cooling policy. Patch 3 selects the drivers. The first two patches are
-  unnecessary for the existing alarms’ IIO channel lookup. [Series and
-  diffs](https://lore-kernel.gnuweeb.org/all/20260905-hamoa-sys-
-  therm-v2-0-1cb8c958c981@oss.qualcomm.com/T/)
-- **4.5 Record:** Neither retrieved thread contained a stable nomination
-  or objection. Direct stable-archive queries returned errors, and an
-  indexed search yielded no stable-specific discussion. The wider
-  stable-list history remains **unverified**.
-
-### Phase 5 — Code semantics
-
-- **5.1 Record:** The diff changes no functions. The relevant existing
-  entry points are `adc5_gen3_probe()`, `qpnp_tm_probe()`, and
-  `adc_tm5_probe()`.
-- **5.2 Record:** The SPMI PMIC driver populates its DT children as
-  platform devices. The ADC and PMIC alarm bind through platform-driver
-  match tables. The Gen3 thermal monitor binds through the auxiliary
-  bus. [PMIC child enumeration](/home/sasha/linux-cve/drivers/mfd/qcom-
-  spmi-pmic.c:284)
-- **5.3 Record:** `adc5_gen3_probe()` registers the IIO provider. It
-  creates the auxiliary device when it finds channels marked `qcom,adc-
-  tm`. `adc_tm5_probe()` registers the corresponding thermal zones and
-  requests interrupts. [ADC probe](/home/sasha/linux-
-  cve/drivers/iio/adc/qcom-spmi-adc5-gen3.c:801) · [Thermal monitor
-  probe](/home/sasha/linux-cve/drivers/thermal/qcom/qcom-spmi-adc-
-  tm5-gen3.c:342)
-- **5.4 Record:** The decisive path is `qpnp_tm_probe()` →
-  `devm_iio_channel_get("thermal")` → firmware-node lookup →
-  `-EPROBE_DEFER` when the IIO provider is absent. The probe returns
-  before zone registration and IRQ setup. Device probing triggers the
-  failure. Userspace observes the missing temperature zone. [Probe
-  return](/home/sasha/linux-cve/drivers/thermal/qcom/qcom-spmi-temp-
-  alarm.c:793) · [Zone and IRQ registration](/home/sasha/linux-
-  cve/drivers/thermal/qcom/qcom-spmi-temp-alarm.c:867)
-- **5.5 Record:** The compiled local SM8650 QRD device tree contains one
-  Gen3 ADC and seven `qcom,adc-tm` channels. Its skin, camera-flash, and
-  other thermal zones give the auxiliary module a concrete use
-  independent of the missing Hamoa CRD policy. [SM8650 QRD
-  zones](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/qcom/sm8650-qrd.dts:162)
-
-### Phase 6 — Applicability to the checkout
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138e`. Its generated arm64 defconfig has
-  `QCOM_SPMI_TEMP_ALARM=m` and the Gen3 ADC disabled. The compiled
-  X1E80100 CRD device tree contains eight references to that ADC and
-  zero `qcom,adc-tm` flags. The provider alone resolves the missing
-  dependency for those alarms.
-- **6.2 Record:** `git apply --check --verbose` accepted both hunks. The
-  second applied with a three-line offset. With the exact patch applied
-  to an isolated copy, both driver objects cross-compiled for AArch64.
-- **6.3 Record:** The generated baseline configuration, current match
-  tables, and path-limited defconfig history show no equivalent local
-  fix. The later `e5f18210c8e8c` corrects temperature-map indexing in
-  the alarm driver and leaves the missing provider untouched.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **IMPORTANT, platform-specific.** The affected
-  functions are Qualcomm PMIC temperature measurement and Linux thermal-
-  alarm handling. The changed file is the arm64 default build
-  configuration.
-- **7.2 Record:** The local history shows active development in both the
-  defconfig and Qualcomm thermal drivers, including the Gen3
-  implementation, shared-IRQ support, and subsequent alarm-driver fixes.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is arm64 defconfig users
-  booting a DT with these Qualcomm devices. A kernel configuration that
-  already builds the provider avoids this omission.
-- **8.2 Record:** Normal device enumeration is sufficient. A declared
-  ADC channel and an absent provider produce the deferral without a
-  race, an unprivileged action, or a thermal trip.
-- **8.3 Record:** **High functional impact on affected hardware.** Linux
-  loses monitoring and alarm IRQ handling for the affected PMIC zones.
-  For example, `pm8550-thermal` already declares a 95°C passive trip and
-  a 115°C hot trip. Actual overheating, a shutdown failure, or a crash
-  was not verified. [Local trip definitions](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/qcom/hamoa-pmics.dtsi:15)
-- **8.4 Record:** **High benefit on affected boards, low backport
-  risk.** One limitation is real: the local driver gives auxiliary
-  devices the same instance ID. Later commit `25d15b4192b9a` fixes a
-  collision when two ADC instances both have monitored channels. Each of
-  the two compiled board DTs examined here has only one Gen3 ADC. That
-  later fix is independent of restoring the Hamoa alarm provider. [Local
-  auxiliary-device creation](/home/sasha/linux-cve/drivers/iio/adc/qcom-
-  spmi-adc5-gen3.c:613)
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** The evidence for backporting is the existing alarm
-  regression, an independent in-tree consumer of the auxiliary module, a
-  clean apply, successful object builds, and a reported platform test.
-  The limits are the absent CRD board policy and the multi-instance
-  issue. Runtime behavior on local v7.3.6 hardware and the number of
-  affected users remain unverified.
-- **9.2 Record:**
-
-  | Stable criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Kconfig resolves both symbols,
-  both objects compile, and Shawn Guo tested the change on Nord. |
-  | Fixes a real user-visible bug | PASS | A missing named provider
-  prevents registration of existing PMIC thermal zones. |
-  | Important issue | PASS | The affected alarm drivers cannot provide
-  temperature monitoring or handle their IRQs. |
-  | Small and contained | PASS | Two additions in one defconfig. |
-  | No new feature or API implementation | PASS | Both drivers and their
-  interfaces exist in v7.3.6. |
-  | Applies to this tree | PASS | Both hunks apply without modification.
-  |
-
-- **9.3 Record:** No special exception is needed. This qualifies under
-  the ordinary real-bug criterion. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8)
-- **9.4 Record:** The existing Hamoa alarm dependency justifies taking
-  the candidate on its own. The SM8650 QRD device tree provides a
-  separate reason to retain the second module selection.
-
-### Verification
-
-| Phase | Actions and results |
+| Step | Record: |
 |---|---|
-| 1 | Matched the exact non-merge subject on `origin/master`. `git show`
-verified commit `897cf6d54f36`, its body, author, and trailers. |
-| 2 | Inspected `git show --numstat`, both diff hunks, both Kconfig
-definitions, the Kbuild object mappings, and the legacy and Gen3 OF
-match tables. |
-| 3 | Blamed both defconfig insertion points and the Hamoa alarm
-properties. Compared `f969097d49663` with its parent. Used path-limited
-file and author histories, release-tag ancestry, and `git merge-base
---is-ancestor` for the driver and DT commits. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, retrieved the v1 mailbox,
-and read both revisions and replies. A thread mirror confirmed v2.
-Direct lore requests and stable searches returned access or server
-errors. |
-| 5 | Semcode was unavailable. Traced the PMIC enumeration, IIO lookup,
-probe returns, thermal registration, IRQ requests, and sysfs temperature
-read in local source. Compiled and decompiled both board DTs to check
-their resolved references. |
-| 6 | Verified the tag and Makefile version, checked patch application,
-generated baseline and patched arm64 defconfigs, and compared them with
-`scripts/diffconfig`. The initial out-of-tree build encountered existing
-generated files in the checkout. An isolated source export, completed
-with the required build inputs, produced both AArch64 driver objects.
-The tracked checkout remained clean. |
-| 7 | Checked `MAINTAINERS` and recent path-limited histories for arm64
-defconfig and Qualcomm thermal drivers. |
-| 8 | Checked the eight Hamoa ADC references, the PM8550 trip
-definitions, and the seven SM8650 QRD monitor flags. Compared local
-auxiliary-ID handling with `25d15b4192b9a`. No local hardware boot or
-thermal test was performed. |
-| 9 | Compared the verified failure, scope, test evidence, and
-applicability with this checkout’s `Documentation/process/stable-kernel-
-rules.rst`. |
+| 1.1 | Subsystem `wifi: mac80211_hwsim`. Action `call`. The stated
+intent is to hold the wiphy mutex when reporting background radar and
+CAC cancellation. |
+| 1.2 | Two trailers. `Signed-off-by: Johannes Berg
+<johannes.berg@intel.com>` and the `Link` to the [original submission](h
+ttps://patch.msgid.link/20261006120655.34c6cd54cb9d.I4a45533cc3a020c472f
+7d90f33e854d7a89b2d3a@changeid). |
+| 1.3 | Berg says the calls require the mutex and that the requirement
+was undocumented. The message gives no affected version, user report,
+trace, or observed failure. |
+| 1.4 | This is a synchronization fix. Its placement protects both the
+driver’s channel check and subsequent use of that channel. |
+
+## Phase 2 — Diff
+
+| Step | Record: |
+|---|---|
+| 2.1 | One file, one function, one hunk.
+`drivers/net/wireless/virtual/mac80211_hwsim_main.c` gains two lines in
+`hwsim_background_cac_write()`, one guard and one blank line. Zero
+deletions. |
+| 2.2 | Previously, a successful userspace copy led directly to an
+unlocked channel check and event dispatch. The guard now acquires the
+mutex after the copy and holds it through the check and dispatch. Scope
+cleanup releases it on every subsequent return. |
+| 2.3 | The driver’s setter assigns or zeroes the whole channel
+definition. The old writer could pass its `.chan` check and then supply
+an invalid definition to the radar path. The guard serializes those
+accesses with the setter. |
+| 2.4 | The lock matches the one held by CAC configuration and
+completion. The handler runs in process context. Cancellation queues
+work whose callback takes the mutex later. The change adds no
+synchronous wait for that callback. [Driver handler](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:1122) · [CAC
+workers](/home/sasha/linux-cve/net/wireless/mlme.c:1270) |
+
+## Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 | Blame attributes the handler, unlocked check, and both event
+calls to Janusz Dziedzic’s `668b233b7a3e`, “wifi: mac80211_hwsim:
+background CAC support.” Ancestry places its first mainline release at
+v7.1. It is an ancestor of this checkout. |
+| 3.2 | There is no `Fixes:` trailer. I checked the introducing commit
+identified by blame directly. |
+| 3.3 | The candidate was part of a wireless locking series. The
+preceding hwsim file change, `81a6e0248d83`, added module ownership to
+debugfs operations. It changes context visible in the supplied excerpt
+but is unnecessary for this hunk. |
+| 3.4 | `MAINTAINERS` lists Johannes Berg for both mac80211 and
+cfg80211. His local hwsim history includes `87840d4a3a21`, a fix to
+frame delivery during shutdown. [mac80211 entry](/home/sasha/linux-
+cve/MAINTAINERS:15661) · [cfg80211 entry](/home/sasha/linux-
+cve/MAINTAINERS:112) |
+| 3.5 | The local tree already has `f42d22d3f796`, which defines the
+wiphy guard. The adjacent DFS locking change `18b54e7928b4` and
+documentation change `d35dec0124b7` are absent. Neither is needed to
+protect hwsim’s channel definition here. |
+
+## Phase 4 — Mailing-list research
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the commit by patch ID. The same guard appeared
+in v1 08/18, v2 08/18, and v3 09/19. V3 was the latest match. Its cover
+letter reports that the series passed internal CI. Across the retrieved
+threads, I found no direct review reply, objection, or stable nomination
+for this hunk. [V3 patch](https://lore.kernel.org/linux-wireless/2026100
+6120655.34c6cd54cb9d.I4a45533cc3a020c472f7d90f33e854d7a89b2d3a@changeid/
+) · [V3 cover letter](https://lore.kernel.org/linux-
+wireless/20261006100655.2687533-21-johannes@sipsolutions.net/) |
+| 4.2 | `b4 dig -w` and the original headers identify Berg as sender,
+`linux-wireless@vger.kernel.org` as recipient, and Berg’s Intel address
+on Cc. An independent reviewer or tester for this hunk was not
+identified. |
+| 4.3 | The linked message is the patch submission. The wireless archive
+search found no matching hwsim race report. The number of affected users
+and the frequency of failure are unknown. |
+| 4.4 | V3 patch 8 changes cfg80211 DFS-state locking and patch 10
+documents the radar/CAC locking contract. Brian Norris raised a worker
+lock-order concern for **mwifiex** on the documentation thread. The
+hwsim change acquires the lock in a debugfs write callback. [Review
+discussion](https://lore.kernel.org/linux-
+wireless/asPuIvquaejUkaLE@google.com/) |
+| 4.5 | Stable-list searches for the exact subject and for
+`dfs_background_cac` with `race` returned no matches. |
+
+## Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 | `hwsim_background_cac_write()` is the only modified function. |
+| 5.2 | Its sole registration is `.write` in `hwsim_background_cac_ops`.
+The driver installs those operations on `dfs_background_cac` when the
+simulated radio has background radar enabled.
+[Registration](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6168) |
+| 5.3 | The two branches differ. `cfg80211_background_radar_event()`
+immediately uses the supplied channel to update DFS state and notify
+userspace. `cfg80211_background_cac_abort()` only queues work in v7.3.6.
+Both branches share the driver’s channel check. [Radar
+implementation](/home/sasha/linux-cve/net/wireless/mlme.c:1155) · [Abort
+implementation](/home/sasha/linux-cve/net/wireless/mlme.c:1303) |
+| 5.4 | VFS and debugfs dispatch a userspace write to this handler. On
+the other side, cfg80211’s CAC start, stop, and completion paths call
+`rdev_set_radar_background()` under the wiphy mutex. mac80211 forwards
+that call to the hwsim setter that assigns or clears the same field.
+[mac80211 forwarding](/home/sasha/linux-cve/net/mac80211/cfg.c:5812) ·
+[hwsim setter](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:4279) |
+| 5.5 | The ordinary mac80211 radar worker already asserts that the
+wiphy mutex is held before reporting radar. This provides a local
+example of the intended calling convention. [Radar
+worker](/home/sasha/linux-cve/net/mac80211/util.c:3720) |
+
+## Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. The
+Makefile independently reports 7.3.6. The checked-out handler contains
+the unlocked access. |
+| 6.2 | `git apply --check --verbose` succeeded with a one-line offset.
+No edit was required. I applied the upstream diff to a temporary copy of
+the local driver and compiled `mac80211_hwsim_main.o` against the
+checkout’s configured kernel headers. |
+| 6.3 | The path-limited history and current function body show no
+equivalent guard. Earlier background-CAC changes in cfg80211 coexist
+with the unlocked driver read. |
+
+## Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL.** `MAC80211_HWSIM` is a simulated-radio testing
+driver. The patch changes its debugfs handler. [Driver
+Kconfig](/home/sasha/linux-cve/drivers/net/wireless/virtual/Kconfig:1) |
+| 7.2 | The 20-entry local virtual-wireless history shows active
+maintenance, including hwsim fixes for shutdown, PMSR abort handling,
+and queue draining. |
+
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is users testing background radar with
+hwsim and debugfs. The checkout’s current `.config` disables hwsim,
+although the affected driver is present in the source tree. |
+| 8.2 | The failure is timing-dependent. An event write must overlap a
+change to the simulated channel. The debugfs file is created with mode
+`0200`, and debugfs defaults to root-only access. Ordinary unprivileged
+access was not established. |
+| 8.3 | **MEDIUM.** An invalidated channel can reach
+`WARN_ON(!cfg80211_chandef_valid(chandef))`. If the channel is invalid
+during netlink encoding, cfg80211 discards the notification. These are
+code-supported consequences. I found no observed crash or evidence of
+security impact. [DFS validation](/home/sasha/linux-
+cve/net/wireless/chan.c:867) · [Netlink encoding](/home/sasha/linux-
+cve/net/wireless/nl80211.c:4607) · [Notification error
+path](/home/sasha/linux-cve/net/wireless/nl80211.c:22782) |
+| 8.4 | **Benefit exceeds risk.** The fix gives radar tests a consistent
+channel for state updates and notification. The added serialization is
+confined to a debugfs operation and uses the setter’s existing mutex. |
+
+## Phase 9 — Synthesis
+
+**9.1 Record:** The case for backporting rests on the verified reader
+and writer accessing the same field, the warning and notification
+failure paths, and a one-line fix that builds independently on v7.3.6.
+The limitations are narrow exposure and the absence of a reported
+incident or race-specific runtime test.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The guard covers the check
+through dispatch. The patched object compiled locally, and the author
+reported series-level CI success. |
+| Fixes a real bug affecting users | PASS | The unlocked handler
+consumes channel state that CAC completion clears under the mutex. |
+| Important issue | PASS | The race can trigger a kernel warning and
+suppress the radar notification the test requested. |
+| Small and contained | PASS | Two added lines, including whitespace, in
+one driver function. |
+| No new feature or API | PASS | The only executable addition is mutex
+acquisition through an existing guard. |
+| Applies to this tree | PASS | Clean applicability check and successful
+patched-object build. |
+
+**9.3 Record:** No exception category is needed. This is a driver
+synchronization fix.
+
+**9.4 Record:** The local locking defect and the independently
+applicable fix justify backporting to v7.3.6.
+
+## Verification
+
+- **Phases 1–2.** Matched the subject in path-limited upstream history.
+  `git show` confirmed the author, complete trailers, file count, line
+  count, and guard placement. Compared the hunk with the checked-out
+  function.
+- **Phase 3.** Ran line-limited blame, inspected the introducing and
+  adjacent commits, checked ancestry, read `MAINTAINERS`, and examined
+  path-limited file and author history. The introducing commit is absent
+  from v7.0 and present in v7.1-rc1 and `HEAD`.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. The
+  combined `-a -w` invocation was rejected, so I ran them separately.
+  The web viewer could not fetch lore, and direct page requests returned
+  HTTP 403. Lore’s mailbox endpoint succeeded. I inspected the
+  20-message v3 thread, the 65-message cross-revision result, the
+  related review, and the stable and wireless search results.
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body inspection traced VFS/debugfs dispatch, the event callees, the
+  setter and its callers, and the sibling radar worker.
+- **Phase 6.** Verified the release by tag and Makefile, checked local
+  ancestry and relevant history, ran the apply check, and compiled the
+  patched translation unit in a temporary directory. The tracked driver
+  file remained unchanged. Initial sandbox reads failed from `/tmp`
+  inode exhaustion and succeeded on retry.
+- **Phases 7–8.** Inspected Kconfig, `.config`, debugfs registration and
+  permissions, subsystem history, DFS validation, netlink failure
+  handling, and the CAC workers. These support the stated scope,
+  severity, and locking assessment.
+- **Phase 9.** Checked the local stable rules against those findings.
+  **Unverified:** runtime reproduction, race-specific CI coverage, and
+  incident frequency. The recommendation relies on the verified code
+  paths. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
 **YES**
 
- arch/arm64/configs/defconfig | 2 ++
+ drivers/net/wireless/virtual/mac80211_hwsim_main.c | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-index 6ec8d3a69c98e..08ff68643e216 100644
---- a/arch/arm64/configs/defconfig
-+++ b/arch/arm64/configs/defconfig
-@@ -800,6 +800,7 @@ CONFIG_TEGRA_BPMP_THERMAL=m
- CONFIG_GENERIC_ADC_THERMAL=m
- CONFIG_QCOM_TSENS=y
- CONFIG_QCOM_SPMI_ADC_TM5=m
-+CONFIG_QCOM_SPMI_ADC_TM5_GEN3=m
- CONFIG_QCOM_SPMI_TEMP_ALARM=m
- CONFIG_QCOM_LMH=m
- CONFIG_UNIPHIER_THERMAL=y
-@@ -1699,6 +1700,7 @@ CONFIG_MEDIATEK_MT6359_AUXADC=m
- CONFIG_MEDIATEK_MT6577_AUXADC=m
- CONFIG_QCOM_SPMI_VADC=m
- CONFIG_QCOM_SPMI_ADC5=m
-+CONFIG_QCOM_SPMI_ADC5_GEN3=m
- CONFIG_ROCKCHIP_SARADC=m
- CONFIG_RZG2L_ADC=m
- CONFIG_RZT2H_ADC=m
+diff --git a/drivers/net/wireless/virtual/mac80211_hwsim_main.c b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
+index 9bd03bb639201..b4d733d22b361 100644
+--- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
++++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
+@@ -1132,6 +1132,8 @@ static ssize_t hwsim_background_cac_write(struct file *file,
+ 	if (copy_from_user(buf, user_buf, count))
+ 		return -EFAULT;
+ 
++	guard(wiphy)(data->hw->wiphy);
++
+ 	/* Check if background radar channel is configured */
+ 	if (!data->radar_background_chandef.chan)
+ 		return -ENOENT;
 -- 
 2.53.0
 
