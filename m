@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874796;
-	b=mKYqT/3r5n0+PdMlq6kivKZ6UlIQHnvoB1X/dIqAJZec0Z/AhSJLb9IglsM5U8dpoOj9
-	 lcaCs3SfFTCF4kQRGx+0TJUl7rkkAyp59Rc1NyQMf74JlN2h2GfdaArh6FjaFzJopw/l8
-	 XlBaIaga3FGL1wrLxu3oHYvJh06wAMVBLH0RINvGCy3gOmrzdoMnMcXd+vR7JgdZNpKvV
-	 1LMf8Am+0TpmGx5KwsEDsJmAsiJDVSul0rN3qguiBDphLH/Cu3R77f4FGxmBjirl2H5Om
-	 JoR+5gXoog7/NGQXtBL+ZznSsD28/0kxouEnib4Cn1RWnVKKWwv4HcNilY2QBGqsIug==
+	t=1797874800;
+	b=LX+u2EFbNBfpRN0ztCrCRPPQp+gC+Sz1N0c7kXRcHctqiGFySa/ooP11eREsEZ+C/y1v
+	 F0XkDJfRIFToAb3wLCtjHyq1DaXU3Cr80xpyL+owihxPikT8krxfpvFCP9ulxb4EkNyRi
+	 VUPlF1vfrLU2vnJil0XofuKFPnWSdaSAiJQk19j+9ngHT+yH/ljLMhX4IZIAsLSNhBDaM
+	 H9lqIwZsGAJYSeHXzBE+aanC+6jBKf6LsPndRUG0ANrAhHXo56YiVwJl48opIap8PERQK
+	 BAxUmmPyYE3usjlEIJZRhCxWfjpyPY3UqJoE4Y8IxQ1B1UkS4swJHcuAddjj1FDFqqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874796;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874800;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=tkXUCQ0lDn9h8o0HbnrsIorU28v9T0H7UsUlNKX8PRI=;
-	b=pPAkjkXvzyt8QkZyQ1/8H1cODd8B7wdKL2R7yfeoJOIwFZQE174Mo75UB5obGHUTlfNs
-	 RP7xL6j3Cbjp0E8+sUDmrh+e3oyH3ZFF7hoMqQMCiscYmSiOGpfcHD1UtB9hOZd+k5NW8
-	 qwkSU2TQ4+Ixqd+MWnhU4tcpduyVtQ4B+oNm0tyMbHoJibovlbj/NqiDGFio3v5cXggvU
-	 ScBCtqQpIL7Zox5Yx9CpRbDNZAUgGR9oAc3Lm9WgtzRGB1TnTNY3eMy+hEMACx0vWHpz1
-	 03Ch+ht9MV9IKG3gNSrmsuUe4Q7zSFpdnHuVeEB3Ntcn5dvigG66U9UzB6s0UG+dnEw==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=Jc8YMOJ8AgiCNoCJqcdLKby12pjw8/laGpF7oiyE43E=;
+	b=DqL0VgrT0OryCDkDZmVDmbMqcCuQZ+/vsTVVr9hoza6wqiv/jeusq4ZOvU7ZCNhsce9B
+	 TzHyCMW2RL1cE5s4ADttvtJhfUEVsxzCXTrgSCCAbAYmtVBM81awzLCrPTmNrWRZo9qEc
+	 wnhkwv52C/wRhSeyBOSaU3zw4b6Fqt/VG5o4Acv+FiqGRt4Yf8BHwAu8cn1277aFfRFcp
+	 CRt82a/Sry0e3VZwY11r0PX1SOWdHrwhlflqxETNkdC88/KYMKkVSwiqfUL3Hh6aTQZvg
+	 rJPh8pfEOw7a4FuQ4cgI1FZDCYucoNqpro4mSmP5cJ6k4iUI9IzcmsdQDjBeRrcNo2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHG3VORL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dl64kKuB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C82C2606F67E;
-	Mon, 21 Dec 2026 17:39:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDFA760BAC15;
+	Mon, 21 Dec 2026 17:40:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHG3VORL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 721711F000D9;
-	Mon, 21 Dec 2026 17:39:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dl64kKuB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C3DB1F000E7;
+	Mon, 21 Dec 2026 17:39:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874796;
-	bh=tkXUCQ0lDn9h8o0HbnrsIorU28v9T0H7UsUlNKX8PRI=;
+	s=k20260515; t=1797874800;
+	bh=Jc8YMOJ8AgiCNoCJqcdLKby12pjw8/laGpF7oiyE43E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cHG3VORLWnTuFTtAaUeBI5iuzpV35HW9PajSUbL0lbGZd+gB6baMYudLcIKqQERwO
-	 x+/A/uYuEfcKrFpvEOITIyWpSiRcH5Yq141Y9v1fEIke3tgcrb6X4zfFd1OoOnT9pm
-	 roJSYtv0byCeMidvY/ZufBGcv1Htm5vV0fW8H01ZtlGB03JzmuSc5vuZWrNFFES+2i
-	 IwR8tNE1LwqIfc2Dbu9KT3Jad6wkw6X5m1Pblmu/THw9UujCr+VuQq8wQW5LDCQz7H
-	 qnb9dzUkx5PRZLxfM2Ks99ZcS65C3i9W45t1ht2sqk5SFP+lwWWcjC9qLvmvsQQOXt
-	 veR4p7z1DIDkw==
+	b=Dl64kKuBz02iXdJaOUeWnmvW9e8yOxJm5iV31aGNIRK7VVApDMMyTlNqt2gJzobGc
+	 BJv10azm9+3mXx4V+yfF1GLM7vpjGgt0HsqWuRFOmFxp0682tPw4mPRwqjQXDUGFB+
+	 JATNgtvIVogPK0+o3DvEkqBzdH09MJTjFTmyWydnXJMFHhTXUn2R2qQLcjZDKyrRgQ
+	 4dWTfuXnQm3C4j349ugCciBAByWCpiKC1yN8iDPgoJ2rg4mkjIoyzNyU6pS4HoYJ0X
+	 ZuTGQIt99+Jx5taiR1GeZoiifKL+0jvX69M5qOuS+snE7DizbjNj0omZheM2kTALWe
+	 hxDczASsmAjcA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	johannes@sipsolutions.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Respect noretry flag for retry faults on GFX12.1
-Date: Mon, 21 Dec 2026 12:03:00 -0500
-Message-ID: <20261221171316.1184659-865-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: mac80211: don't read runt headers in injection
+Date: Mon, 21 Dec 2026 12:03:02 -0500
+Message-ID: <20261221171316.1184659-867-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,343 +68,326 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Timur Kristóf <timur.kristof@gmail.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit 169dfc920c282675c3f9a43f60bbff4d94a668d2 ]
+[ Upstream commit a5f361bc57aed2beb44580474fbe05c610df32a5 ]
 
-When retry faults are disabled (amdgpu.noretry=1),
-we should program the RETRY_PERMISSION_OR_INVALID_PAGE_FAULT
-bit to zero.
+For injection we only check the header is in the skb
+head, but e.g. ACK/CTS are really short, and we then
+try to use A2 anyway. Require A1 (no S1G extension
+frames) and use A2 only when present.
 
-Note that retry faults are enabled by default on GFX12.1
-so this just fixes the case when they are explicitly disabled.
-
-Signed-off-by: Timur Kristóf <timur.kristof@gmail.com>
-Reviewed-by: Christian König <christian.koenig@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Assisted-by: LLM
+Link: https://patch.msgid.link/20261005224950.0f3c3e88abde.I03477f2444a9f2cb2888d00320ac7c4504f150a3@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The GFX12.1 hub programs retry faults on even when the driver has turned
-them off. That one-line correction belongs in this 7.3.6 tree.
+**Backport `a5f361bc57ae` to the checked-out Linux v7.3.6 tree**
+(`1a0388846138`). Its monitor transmit path can compare a six-byte
+transmitter address that an ACK or CTS frame does not contain. The patch
+preserves those frames, skips the invalid comparison, and requires
+enough linear data for the first address. Both hunks apply cleanly. The
+patched source compiled, and an isolated test of the two guards passed
+8,060,928 cases.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** [drm/amdgpu] [Respect] one-line summary: honor
-`amdgpu.noretry` when programming GFX12.1 retry faults. The verb is not
-“fix,” but the body is a hardware-programming correction.
+- **1.1 Record:** `wifi: mac80211`; action “don't read”; intent is to
+  prevent address reads beyond short injected headers.
+- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
+  off-by: Johannes Berg <johannes.berg@intel.com>`, and the `Link:` to
+  the [original submission](https://patch.msgid.link/20261005224950.0f3c
+  3e88abde.I03477f2444a9f2cb2888d00320ac7c4504f150a3@changeid). There
+  are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`,
+  or stable `Cc` trailers.
+- **1.3 Record:** The author identifies a mismatch between checking the
+  frame’s computed header length and subsequently assuming a second
+  address exists. ACK and CTS are the stated examples. The message gives
+  no affected release, crash trace, or observed user symptom.
+- **1.4 Record:** This is an explicit bounds fix. The invalid read is
+  identifiable directly from the comparison and the header layout.
 
-**Step 1.2:** Tags present:
-- Signed-off-by: Timur Kristóf <timur.kristof@gmail.com> (author)
-- Reviewed-by: Christian König <christian.koenig@amd.com> (amdgpu VM
-  maintainer)
-- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
-  maintainer)
-- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
-  Fixes/Cc stable is expected for this review and is not a negative
-  signal.
+### Phase 2 — Diff
 
-**Step 1.3:** When `amdgpu.noretry=1`,
-`GCVM_CONTEXT1_CNTL.RETRY_PERMISSION_OR_INVALID_PAGE_FAULT` must be 0.
-The author says retry faults are on by default on GFX12.1, so the patch
-only changes the explicitly disabled case. No stack trace, crash log, or
-affected-version list. Root cause, as stated: the bit is hardcoded on
-and ignores the flag.
+- **2.1 Record:** One file, `net/mac80211/tx.c`, with 5 insertions and 2
+  deletions in `ieee80211_monitor_start_xmit()`. Both hunks affect
+  monitor transmission. [Local function](/home/sasha/linux-
+  cve/net/mac80211/tx.c:2427)
+- **2.2 Record:** The first hunk changes the minimum linear data after
+  radiotap from `hdrlen` to `max(hdrlen, end of addr1)`. A shortfall
+  takes the existing skb drop path. The second hunk permits the
+  interface-address comparison only when `hdrlen` reaches the end of
+  `addr2`.
+- **2.3 Record:** A1 ends at byte 10 and A2 at byte 16.
+  `ieee80211_hdrlen()` returns 10 for ACK/CTS and 4 for extension
+  frames. The old comparison reads six bytes beyond an ACK/CTS header.
+  The new A2 guard uses the header length, so trailing bytes cannot be
+  mistaken for a transmitter address. [Header layout](/home/sasha/linux-
+  cve/include/linux/ieee80211.h:297) · [Header-length
+  calculation](/home/sasha/linux-cve/net/wireless/util.c:506) · [Address
+  comparison](/home/sasha/linux-cve/include/linux/etherdevice.h:381)
+- **2.4 Record:** The two checks address different requirements. A1
+  needs accessible linear bytes, while the A2 lookup needs a field that
+  belongs to the header. A complete ACK/CTS passes the first check and
+  skips the lookup. The patch adds no lock, allocation, or API. One
+  scope detail matters: it imposes a 10-byte linear minimum on extension
+  frames, without categorically rejecting every extension frame.
 
-**Step 1.4:** This is a bug fix, not a hidden cleanup. It restores a
-policy the rest of amdgpu already applies.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** Blame through the function move traced the unguarded
+  A2 comparison to `25d834e16294`, first released in v2.6.28.
+  `5d9cf4a5d7d4` moved it into the current callback, and `b203ca39126b`
+  changed the comparison helper. The four-byte extension-header case
+  came from `1d47f1198d58`, first released in v5.10. Both lines of
+  history are present in this checkout.
+- **3.2 Record:** There is no `Fixes:` target to follow. The introducing
+  changes above were verified from their diffs and release ancestry.
+- **3.3 Record:** Local commit `6f63e919fe1e` changed the validation
+  from total skb length to linear head length. It still accepts a
+  complete 10-byte ACK/CTS before the unconditional A2 comparison.
+  Nearby changes `a9da56f46b23` and `4755b3876cba` address radiotap
+  iterator initialization and injected rates.
+- **3.4 Record:** Johannes Berg is the listed mac80211 maintainer. His
+  nearby commits include the iterator and rate fixes. The candidate
+  carries his sign-off. [MAINTAINERS](/home/sasha/linux-
+  cve/MAINTAINERS:15662)
+- **3.5 Record:** The candidate has no missing prerequisite here. A
+  later upstream change, `339564c7ac50`, rechecks the header *after*
+  radiotap FCS removal. That addresses a separate point at which the skb
+  can become shorter. Its additional check is absent locally and does
+  not protect the earlier A2 comparison.
 
-**Step 2.1:** `drivers/gpu/drm/amd/amdgpu/gfxhub_v12_1.c`, +1/−1,
-function `gfxhub_v12_1_xcc_setup_vmid_config`. Single-file surgical
-change.
+### Phase 4 — Mailing list
 
-**Step 2.2:** Before, every VMID 0–14 context wrote
-`RETRY_PERMISSION_OR_INVALID_PAGE_FAULT` as 1 during GFXHUB GART setup.
-After, the field is `!adev->gmc.noretry`. Default retry-on (`gmc.noretry
-== 0`) still writes 1. Retry-off writes 0. Init path only, not an error
-path.
+- **4.1 Record:** `b4 dig` matched the exact patch ID to **09/10**,
+  posted October 5, 2026. Its revision search found v1 only. The
+  recovered thread contained the cover letter and ten patches, with no
+  review reply, objection, or stable nomination. [Patch
+  thread](https://lore.kernel.org/linux-wireless/20261005224950.0f3c3e88
+  abde.I03477f2444a9f2cb2888d00320ac7c4504f150a3@changeid/T/)
+- **4.2 Record:** `b4 dig -w` listed `linux-wireless@vger.kernel.org`
+  and Berg’s posting and Intel addresses. The appropriate list received
+  the patch. The thread supplies no independent review or test
+  endorsement.
+- **4.3 Record:** The cover letter attributes the series to private
+  Sashiko reports. The candidate links to its submission. I found no
+  public candidate-specific crash report, sanitizer result, or affected-
+  user count in the recovered material. [Series cover
+  letter](https://lore.kernel.org/linux-
+  wireless/20261005204950.2303430-12-johannes@sipsolutions.net/)
+- **4.4 Record:** The series covers several independent defects,
+  including radiotap parsing, rate validation, and beacon allocation.
+  Applying and compiling 09/10 alone on the local source verified its
+  standalone applicability.
+- **4.5 Record:** The archive search for the candidate wording surfaced
+  the wireless series and upstream pull traffic. Direct stable-archive
+  access returned HTTP 403, and the exact stable-list query through b4
+  returned HTTP 404. Stable-specific nomination or objection outside the
+  recovered thread remains unverified.
 
-**Step 2.3:** Logic/correctness fix for hardware programming. Same
-expression already used by `gfxhub_v12_0.c`, `mmhub_v4_1_0.c`,
-`mmhub_v4_2_0.c`, and the older hubs. The comment on the line says this
-field is how the driver sends a no-retry XNACK to suppress a VM fault
-storm.
+### Phase 5 — Code semantics
 
-**Step 2.4:** Obviously correct and minimal. `gmc.noretry` is the
-resolved 0/1 policy, not the raw module parameter (which can be −1 for
-“auto”). No new API, no lock, no data-structure change. Behavior is
-unchanged whenever noretry is already 0.
+- **5.1 Record:** `ieee80211_monitor_start_xmit()` is the only modified
+  function.
+- **5.2 Record:** Its registered caller is the network-device transmit
+  operation. mac80211 installs `ieee80211_monitorif_ops` for
+  `NL80211_IFTYPE_MONITOR`. This is a transmit callback on a running
+  monitor interface. [Callback registration](/home/sasha/linux-
+  cve/net/mac80211/iface.c:1008) · [Interface setup](/home/sasha/linux-
+  cve/net/mac80211/iface.c:1986)
+- **5.3 Record:** The callback validates radiotap, computes the 802.11
+  header length, and uses `ether_addr_equal()` to select a local
+  interface. It subsequently performs channel checks, parses radiotap,
+  and calls `ieee80211_xmit()`. Transmit preparation uses A1 for station
+  and multicast handling. [Interface lookup](/home/sasha/linux-
+  cve/net/mac80211/tx.c:2502) · [Downstream A1 use](/home/sasha/linux-
+  cve/net/mac80211/tx.c:1292)
+- **5.4 Record:** Monitor injection is a documented userspace operation.
+  The packet-socket send path reaches device transmission and its
+  `ndo_start_xmit` callback. Creating that socket requires `CAP_NET_RAW`
+  in the user namespace governing the network namespace. [Injection
+  documentation](/home/sasha/linux-
+  cve/Documentation/networking/mac80211-injection.rst:7) · [Packet-
+  socket capability check](/home/sasha/linux-
+  cve/net/packet/af_packet.c:3404)
+- **5.5 Record:** `ieee80211_tx()` and `ieee80211_get_hdrlen_from_skb()`
+  already enforce a 10-byte total-length minimum elsewhere. The monitor
+  queue selector also checks the computed header length, but does not
+  perform this A2 interface lookup. None supplies the missing guard at
+  the comparison. [TX minimum](/home/sasha/linux-
+  cve/net/mac80211/tx.c:2013) · [Wireless helper](/home/sasha/linux-
+  cve/net/wireless/util.c:552) · [Monitor queue
+  selector](/home/sasha/linux-cve/net/mac80211/iface.c:980)
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1:** `git blame` shows the hardcoded `1` comes from
-`6f894c92490be` (“drm/amdgpu: Enable retry faults for GFX 12.1”, Mukul
-Joshi, authored 2025-03-26, committed 2025-12-10). That commit replaced
-`!amdgpu_noretry` with `1`. The surrounding setup was added in
-`e87bfaf55e731` (“drm/amdgpu: Add gfxhub v12_1 support”, Hawking Zhang,
-2025-02-24). Both commits are in this tree.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, consistent with
+  the Makefile. The reviewed source matches `HEAD`. It contains both the
+  header-length-only check and the unconditional A2 comparison. [Length
+  check](/home/sasha/linux-cve/net/mac80211/tx.c:2474) ·
+  [Comparison](/home/sasha/linux-cve/net/mac80211/tx.c:2508)
+- **6.2 Record:** Both working-tree and index `git apply --check`
+  passed. An isolated copy accepted the patch with zero fuzz and
+  compiled to `tx.o` against the checkout’s configured headers. No
+  backport adjustment was needed.
+- **6.3 Record:** The related linear-head and radiotap fixes are
+  present. Inspection of the callback and path-limited history found no
+  equivalent guard. The later post-FCS recheck is also absent.
 
-**Step 3.2:** No Fixes: tag. The introducing change is `6f894c92490be`,
-and it is in this checkout. Using the raw module parameter was already
-wrong (`amdgpu_noretry` defaults to −1, and `!(-1)` is 0), which is why
-later hubs use `adev->gmc.noretry`. Hardcoding 1 fixed the default-on
-case and dropped the off case.
+### Phase 7 — Subsystem
 
-**Step 3.3:** Recent `gfxhub_v12_1.c` history is GFX12.1 bring-up
-(aperture, XCC id, PDE invalidation, crash-on-fault bits). Nothing else
-adjusts this field. `bfeb7b28e9f8c` (“Set default xnack mode for
-gfx_v12.1 A0/B0”) only changes the default in
-`amdgpu_gmc_noretry_set()`: A0 xnack off, B0 xnack on. It does not touch
-the hub register.
+- **7.1 Record:** **IMPORTANT.** mac80211 is the hardware-independent
+  802.11 stack. The affected operation is specific to monitor
+  transmission. This checkout’s configuration enables mac80211,
+  cfg80211, and packet sockets. [mac80211 Kconfig](/home/sasha/linux-
+  cve/net/mac80211/Kconfig:2)
+- **7.2 Record:** The latest 20 local mac80211 commits show active
+  maintenance across injection, encryption, beacon handling, and TX
+  scheduling. The blame history independently establishes the age of
+  this particular defect.
 
-**Step 3.4:** Timur Kristóf has many amdgpu fixes in this tree (mostly
-older GFX). Christian König reviewed this one; Alex Deucher applied it.
-Not a maintainer-authored patch, but maintainer-reviewed.
+### Phase 8 — Impact and risk
 
-**Step 3.5:** No prerequisite commit. `adev->gmc.noretry` already exists
-(`amdgpu_gmc.h`) and is set in `amdgpu_gmc_noretry_set()` at
-`amdgpu_device.c:3988`, before `amdgpu_device_ip_init()` at line 4120,
-which runs GFX `hw_init`. The patch stands alone.
+- **8.1 Record:** The affected population is users of mac80211 monitor
+  injection. The A2 comparison is reached when the interface scan
+  encounters a running interface other than monitor or AP-VLAN.
+- **8.2 Record:** A valid short control header suffices for the field
+  mismatch. Timing is immaterial. The verified userspace route requires
+  access to a packet socket; creating one is capability-gated. How often
+  users encounter the defect in practice is unknown.
+- **8.3 Record:** **HIGH for the kernel bounds violation.** The
+  established failure is a kernel read outside the declared frame
+  header, potentially beyond the linear packet data, during interface
+  selection. Allocation-boundary crossing, panic, disclosure, and
+  privilege escalation were not demonstrated.
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** The patch removes a concrete invalid read while retaining
+  valid one-address control frames. Headers containing both addresses
+  retain their interface lookup. The change uses the existing drop path,
+  and its boundary behavior passed isolated testing.
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis
 
-**Step 4.1:** The commit is not in this tree, so `b4 dig -c <sha>`
-cannot be run. List archive matches:
+- **9.1 Record:** Evidence for backporting includes the verified local
+  read, documented reachability, long history, clean application,
+  successful compile, and boundary tests. The limits are restricted
+  exposure, no independent runtime report, and no live-radio test. The
+  separate FCS issue limits what this candidate fixes. None of those
+  limitations undermines the demonstrated A2 defect.
+- **9.2 Record:** The six requested criteria are assessed below. The
+  candidate is also an ancestor of the locally available upstream
+  mainline ref. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
 
-- May 2026 series “Improve retry fault handling (v2)”:
-  https://lists.freedesktop.org/archives/amd-gfx/2026-May/145213.html.
-  An earlier patch with this subject only changed
-  `ENABLE_RETRY_FAULT_INTERRUPT`.
-- June 2026: Tvrtko Ursulin pointed at `6f894c92490b` and asked whether
-  `RETRY_PERMISSION_OR_INVALID_PAGE_FAULT` should follow noretry too.
-  The author replied that they do not have a GFX12.1 GPU and did not
-  want to change that bit without being sure:
-  https://lists.freedesktop.org/archives/amd-gfx/2026-June/146805.html.
-- July 2026 [PATCH 01/14] changed both the interrupt enable and this
-  bit, in gfxhub and mmhub. Christian König replied Reviewed-by:
-  https://lists.freedesktop.org/archives/amd-gfx/2026-July/147890.html
-  and https://lists.freedesktop.org/archives/amd-
-  gfx/2026-July/147911.html.
-- The candidate diff is the later, narrower form (v4, 2026-08-28, patch
-  1/11 of “improve retry fault handling”). Same index (`15d2a8ec55a6` →
-  `7fa451b373fc`), same one-line change, same Reviewed-by. The v4 cover
-  says Alex and Christian asked that `ENABLE_RETRY_FAULT_INTERRUPT` stay
-  1, not follow noretry. This commit does only the context bit they
-  accepted.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The guards match the verified
+field offsets. The patched object compiled and the isolated predicate
+tests passed. |
+| Fixes a real user-reachable bug | PASS | The documented monitor TX
+path compares an absent A2 on short control headers. |
+| Important issue | PASS | Kernel packet-bounds violation in a reachable
+transmit operation. |
+| Small and contained | PASS | One function, one file, +5/−2. |
+| No new feature or API | PASS | Two validation conditions using
+existing primitives. |
+| Applies to this tree | PASS | Both apply checks and the isolated
+patched build succeeded. |
 
-No NAK on the committed one-line form. No stable nomination found.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  direct bug fix.
+- **9.4 Record:** Backport the candidate on its own technical merits to
+  v7.3.6.
 
-**Step 4.2:** Reviewed by Christian König; applied by Alex Deucher.
-Tvrtko Ursulin raised the exact bit on the earlier revision.
+### Verification
 
-**Step 4.3:** No Reported-by, bugzilla, or syzbot report. The bug was
-found by reading `6f894c92490be` against the other hubs.
-
-**Step 4.4:** It was sent as patch 1/11. The rest of that series turns
-on retry-fault interrupts and the retry CAM so `noretry=0` does not hang
-Navi 3/4. Those patches are not required for this register write. In
-this tree, MMHUB context1 already uses `!adev->gmc.noretry`. Leaving
-`ENABLE_RETRY_FAULT_INTERRUPT` at 1 matches the v4 maintainer request.
-
-**Step 4.5:** lore.kernel.org returned 403 for a direct search. No
-stable-list discussion was found in the amd-gfx threads above.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1:** Modified function: `gfxhub_v12_1_xcc_setup_vmid_config`.
-
-**Step 5.2:** Call chain, all in this tree:
-- `gfxhub_v12_1_xcc_setup_vmid_config` ← `gfxhub_v12_1_xcc_gart_enable`
-- that is called from `gfxhub_v12_1_gart_enable` (`.gart_enable` on
-  `gfxhub_v12_1_funcs`) and from `gfxhub_v12_1_xcp_resume` for non-VF
-  XCP resume
-- `gfx_v12_1_gfxhub_enable` calls `adev->gfxhub.funcs->gart_enable`
-- `gfx_v12_1_hw_init` calls `gfx_v12_1_gfxhub_enable`
-  (`gfx_v12_1.c:3115`)
-
-Reached on every GFX 12.1.0 init and on XCP resume. Not a syscall hot
-path. `gmc_v12_0_set_gfxhub_funcs` selects this hub only for
-`IP_VERSION(12, 1, 0)`.
-
-**Step 5.3:** The function RMWs `GCVM_CONTEXT1_CNTL` and writes page-
-table bounds. No allocation, no lock.
-
-**Step 5.4:** Reachable for every GFX12.1 device the driver binds. An
-unprivileged user does not toggle it at runtime; `amdgpu.noretry` is a
-load-time module parameter, and the per-ASIC default is applied in
-`amdgpu_gmc_noretry_set`. In this tree that default is retry off for
-every GC 12.1.0 except B0 (`rev_id & 0xf == 0x1`), where `bfeb7b28e9f8c`
-forces retry on. So on A0 and any non-B0 stepping the buggy value is the
-default, not only an explicit override. The commit message’s “explicitly
-disabled” note matches B0, which is the stepping that commit treats as
-xnack-on.
-
-**Step 5.5:** Every other gfxhub and mmhub in this tree already uses
-`!adev->gmc.noretry` for context1.
-`gfx_v12_1_xcc_xnack_set_chicken_bits` also honors `adev->gmc.noretry`
-for the SQ/TCP xnack chicken bit. MMHUB v4.1 and v4.2 context1 already
-do. Only GFXHUB v12.1 context1 is stuck at 1.
-`amdgpu_sriov_xnack_support` forces noretry only for a GFX 9.4.2 VF, so
-it does not change the GFX12.1 case.
-
-## Phase 6: This tree
-
-**Step 6.1:** Local tree is v7.3.6 (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`, `git describe` → `v7.3.6`). The buggy assignment is still
-at `gfxhub_v12_1.c:448-450`. The hub, `gmc.noretry`, and the B0 default
-all exist here. The bug was introduced in this tree by `6f894c92490be`.
-
-**Step 6.2:** The hunk context matches the file exactly (page-table
-block size, the no-retry comment, then the field). Clean apply. No
-conflicting local edit.
-
-**Step 6.3:** `git log --grep='Respect noretry' --
-drivers/gpu/drm/amd/amdgpu/gfxhub_v12_1.c` is empty. No earlier fix for
-this bit is present.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** DRM amdgpu, GFXHUB VM setup. Driver-specific, but it is
-the GPU memory subsystem for GFX12.1: page-fault and retry behavior.
-Criticality: IMPORTANT for users of that GPU, PERIPHERAL relative to the
-whole kernel.
-
-**Step 7.2:** `gfxhub_v12_1.c` is actively developed (bring-up commits
-through this tree). The bug has been present since the “enable retry
-faults” commit that is already in 7.3.6.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** GFX 12.1.0 GPUs only. Other ASICs already program this bit
-from `gmc.noretry`.
-
-**Step 8.2:** Programmed once per GFX init and on XCP resume. Trigger is
-`gmc.noretry == 1`: module parameter `amdgpu.noretry=1`, or the driver’s
-own default on any GFX12.1 revision other than B0. Not an unprivileged
-runtime trigger. On B0 with the default (retry on), the new value is
-still 1, so those users see no change.
-
-**Step 8.3:** With the bit stuck at 1, permission and invalid-page
-faults keep being retried while the SQ chicken bit has already turned
-xnack off. The driver comment describes the 0 setting as the way to
-suppress a VM fault storm. That class of mismatch is a GPU hang or a
-retry-interrupt storm, which is why `noretry` exists (`amdgpu_drv.c`:
-“Disable retry faults”). Severity HIGH on the affected configuration,
-not a default-B0 failure. No evidence in the message of a specific oops
-or CVE.
-
-**Step 8.4:** Benefit is high for the broken configuration and zero for
-the B0 default. Risk is very low: one field, same expression as every
-sibling hub, maintainer-reviewed, default B0 encoding unchanged.
-
-## Phase 9: Synthesis
-
-**For:** Real register-programming bug introduced in this tree;
-disagrees with MMHUB, with the SQ xnack chicken bit, and with the per-
-ASIC noretry default on non-B0; fault-storm/hang class failure; one
-line; clean apply; Reviewed-by Christian König; no dependency on the
-rest of the retry-CAM series.
-
-**Against:** No user report or syzbot crash; the author could not test
-GFX12.1 when the bit was first suggested; the B0 default path does not
-change; population is one GPU generation.
-
-**Unresolved:** Exact upstream SHA (commit is not in this checkout).
-Whether production GFX12.1 is only B0. That does not weaken the fix:
-non-B0 defaults are wrong today, and `amdgpu.noretry=1` is wrong on
-every stepping.
-
-**Stable rules:**
-1. Obviously correct and tested? PASS — same pattern as the other hubs,
-   VM maintainer Reviewed-by. Hardware test by the author was not shown.
-2. Fixes a real bug that affects users? PASS — noretry is ignored, so
-   the no-retry XNACK is never sent.
-3. Important? PASS — VM fault storms and GPU hangs are the failure this
-   bit is documented to prevent. Not a universal crash.
-4. Small and contained? PASS — one line, one function.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS — context matches `gfxhub_v12_1.c` in
-   v7.3.6.
-
-**Exception category:** None of the automatic ones (not a device ID, DT,
-or build fix). It still qualifies as a small hardware-correctness fix.
-
-Default B0 behavior stays retry-on. Anywhere this tree asked for no-
-retry, the GFX hub now follows that, which is what stops the fault
-storm.
+| Phase | Actions and results |
+|---|---|
+| 1 | Resolved the exact subject in path-limited upstream history and
+read the commit object. The subject, body, trailers, and author match
+the supplied candidate. Local `master` did not contain the match;
+`origin/master` and `v7.4-rc1` resolved the same object. |
+| 2 | Inspected `git show --numstat -p`, both hunks, the complete
+callback, `struct ieee80211_hdr`, `ETH_ALEN`, `offsetofend`,
+`skb_headlen()`, `ieee80211_hdrlen()`, and `ether_addr_equal()`.
+Verified the change count, offsets, length values, six-byte comparison,
+and drop behavior. |
+| 3 | Ran narrow blames in `tx.c` and `util.c`, followed the comparison
+through its move and helper conversion, and inspected the original diff.
+Release-tag and `HEAD` ancestry checks established the introduction
+dates and local presence. Path-limited file, function-name, and author
+history identified the iterator, rate, queue, and post-FCS changes.
+Checked Berg’s role in `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Read the
+recovered mbox and cover letter. Direct web reads failed, but b4
+recovered the original thread. A supplementary b4 query initially lacked
+configuration; the initialized search returned the series and pull
+traffic. The exact stable-list lookup remained inconclusive. |
+| 5 | Semantic-index tools were unavailable. Used `git grep`, `rg`, and
+source reads to verify callback registration, packet-socket transmission
+and capability checks, downstream A1 uses, queue selection, and sibling
+length guards. Also checked the monitor-injection documentation. |
+| 6 | Verified `HEAD`, Makefile version, reviewed-source identity,
+working-tree and index applicability, zero-fuzz application, and
+compilation in a temporary directory. An isolated harness exercised the
+patched predicates with the local header-length function and kernel
+field definitions. Its first build lacked the kernel’s anonymous-
+structure compiler option. With the configured option, all 65,536 frame-
+control values × 41 linear lengths × 3 radiotap lengths passed. The
+checkout’s `tx.c` still matched `HEAD` afterward. Initial sandbox
+launches failed from `/tmp` inode exhaustion; the repository checks were
+rerun successfully. |
+| 7 | Read Kconfig, `.config`, the subsystem maintainer entry, and the
+latest 20 path-limited subsystem commits to establish scope, enabled
+configuration, and activity. |
+| 8 | Checked the loop filters, packet-socket permission gate, short-
+header cases, and interface assignment against the local code. These
+establish conditional reachability and the invalid read. Live failure
+frequency and consequences beyond that read remain unverified. |
+| 9 | Read this checkout’s stable rules, verified upstream ancestry, and
+assessed the six criteria against the local source, apply checks,
+compile, and predicate tests. |
 
 **YES**
 
-Verification:
-- [Phase 1] Parsed subject and body from the candidate; tags are Timur
-  Kristóf SOB, Christian König Reviewed-by, Alex Deucher SOB; no
-  Fixes/Reported-by/Cc stable
-- [Phase 2] Diff is one field in `gfxhub_v12_1_xcc_setup_vmid_config`:
-  `1` → `!adev->gmc.noretry`
-- [Phase 2] Sibling hubs (`gfxhub_v12_0.c:329`, `mmhub_v4_1_0.c:337`,
-  `mmhub_v4_2_0.c:522`) already use `!adev->gmc.noretry`; this file
-  still has `1` at line 450
-- [Phase 3] `git blame -L 440,455`: hardcoded `1` from `6f894c92490be`;
-  `git show` of that commit confirms it replaced `!amdgpu_noretry`
-- [Phase 3] `git show bfeb7b28e9f8c`: B0 (`rev_id & 0xf == 0x1`) sets
-  `noretry_default = false`; other GFX12.1 keep the `gc_ver >= 10.1.0`
-  default of noretry on
-- [Phase 3] `amdgpu_gmc_noretry_set` at `amdgpu_gmc.c:1000-1019` and
-  call site `amdgpu_device.c:3988`, before `amdgpu_device_ip_init` at
-  line 4120
-- [Phase 3] `git log --grep='Respect noretry'` on the amdgpu path: no
-  match in this tree
-- [Phase 4] Fetched May, June, and July amd-gfx threads; July 01/14 has
-  Christian König Reviewed-by; June thread has the author saying they
-  have no GFX12.1 board
-- [Phase 4] v4 (2026-08-28) patch text matches this diff, including
-  index `15d2a8ec55a6`→`7fa451b373fc`; v4 cover says interrupt-enable
-  stays 1 by maintainer request
-- [Phase 4] lore.kernel.org search URL returned 403; `b4 dig` not run
-  (no local SHA)
-- [Phase 5] Callers: `gfxhub_v12_1_xcc_gart_enable` ←
-  `gfx_v12_1_gfxhub_enable` ← `gfx_v12_1_hw_init:3115`; also
-  `gfxhub_v12_1_xcp_resume`
-- [Phase 5] Hub selected only for `IP_VERSION(12, 1, 0)` in
-  `gmc_v12_0_set_gfxhub_funcs`
-- [Phase 5] `gfx_v12_1_xcc_xnack_set_chicken_bits` honors
-  `adev->gmc.noretry`; `ENABLE_RETRY_FAULT_INTERRUPT` stays hardcoded
-  `0x1` in gfxhub v12.1 and mmhub v4.2
-- [Phase 5] `amdgpu_sriov_xnack_support` forces noretry off only for GFX
-  9.4.2 VFs
-- [Phase 6] `git describe HEAD` = v7.3.6; Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6; buggy lines present
-- [Phase 8] Failure mode is inferred from the in-tree comment (“suppress
-  VM fault storm”) and the SQ/hub mismatch, not from a captured oops
-- UNVERIFIED: upstream commit SHA; whether shipping GFX12.1 is B0-only;
-  no first-hand confirmation the author reproduced a hang on GFX12.1
+ net/mac80211/tx.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
- drivers/gpu/drm/amd/amdgpu/gfxhub_v12_1.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfxhub_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gfxhub_v12_1.c
-index acb1daf922457..7d959bf911919 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfxhub_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfxhub_v12_1.c
-@@ -450,7 +450,7 @@ static void gfxhub_v12_1_xcc_setup_vmid_config(struct amdgpu_device *adev,
- 			/* Send no-retry XNACK on fault to suppress VM fault storm */
- 			tmp = REG_SET_FIELD(tmp, GCVM_CONTEXT1_CNTL,
- 					    RETRY_PERMISSION_OR_INVALID_PAGE_FAULT,
--					    1);
-+					    !adev->gmc.noretry);
- 			WREG32_SOC15_OFFSET(GC, GET_INST(GC, j), regGCVM_CONTEXT1_CNTL,
- 					    i * hub->ctx_distance, tmp);
- 			WREG32_SOC15_OFFSET(GC, GET_INST(GC, j),
+diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
+index 65b4cb501ebce..0b04e66122ece 100644
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -2478,7 +2478,9 @@ netdev_tx_t ieee80211_monitor_start_xmit(struct sk_buff *skb,
+ 	hdr = (struct ieee80211_hdr *)(skb->data + len_rthdr);
+ 	hdrlen = ieee80211_hdrlen(hdr->frame_control);
+ 
+-	if (skb_headlen(skb) < len_rthdr + hdrlen)
++	if (skb_headlen(skb) < len_rthdr +
++			       max_t(int, hdrlen,
++				     offsetofend(struct ieee80211_hdr, addr1)))
+ 		goto fail;
+ 
+ 	/*
+@@ -2512,7 +2514,8 @@ netdev_tx_t ieee80211_monitor_start_xmit(struct sk_buff *skb,
+ 		if (tmp_sdata->vif.type == NL80211_IFTYPE_MONITOR ||
+ 		    tmp_sdata->vif.type == NL80211_IFTYPE_AP_VLAN)
+ 			continue;
+-		if (ether_addr_equal(tmp_sdata->vif.addr, hdr->addr2)) {
++		if (hdrlen >= offsetofend(struct ieee80211_hdr, addr2) &&
++		    ether_addr_equal(tmp_sdata->vif.addr, hdr->addr2)) {
+ 			sdata = tmp_sdata;
+ 			break;
+ 		}
 -- 
 2.53.0
 
