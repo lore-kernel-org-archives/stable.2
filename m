@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873639;
-	b=UmKEaZJPE3zT83phHx/+PKLJ7vju4KeVXB3bQQPzXsqG/tjM5zurjS6/Tr26W+jFmnH/
-	 PfgBNaFWHsUU2vkmMNU9u8yb+MyyvT7o3/D47jLQBK9MQp4+RzZxvQmQDmXlu4uVdBy6F
-	 PU2Db4sVcs8XEcJQZ7/2mVgblLwMfpsaWIPQ7Zt4PbDD8+Y8UaAhxd5Pf45dUO3Jrn4XL
-	 UME21Qbfpd1wuwvwXTBNt57v7jvH1JQnhtJbdy0peWH1JnZsXmlVGJ2hNW+Z4+1ZTMeBu
-	 GuqWWkLE1QxSQQlxPikoMe8mb33I7AWhurYprnl4jzIsWUYH5DXyHhvgxnYpXI+onzQ==
+	t=1797873642;
+	b=k3HKHFhYPcwx15R+WkV39DcrYNFAFDktQoUBbotTNHXshfZyW4A93S/2TJSYxRChZ2bd
+	 mJ+sJTuBHljPeLQ4Xg8mw7n88GXDhuRE4XUBF2cwpSVGbup9uHj3mrvZ+I9DZTj1O7Vpu
+	 Hw4cQBkrQ/MO8iqRlSjEeXXN2yO3VhG5wArJ7TAuGHNskrSk0UIMsOyxUkFO3PI9rrEHr
+	 c1UzmtfwygAgXiHxsjrxvxclPliKLlemvMXGrPHXzWhxrvq9fPRi+PFrOV1ikPjAc0bYd
+	 95JGPQklV6UnHtbzn36aOPwTM3loEf2skKLM+dzRvvBUvzQheEqrFoI1PgiEYIhzZUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873642;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=PfF5kcghcNUqcKKNNaZYcX+REvy2OaYE9PSCj81RkZQ=;
-	b=MY8Sd6DGmd8o/DvdEW9y2wHkElGWCaqhgIgKuu5HwasOpbuvg/zo97wC1GiP/AcEsvHs
-	 zYRJLzima0E9TpJGq8dR8nQq84VmjgqIbUcXPP2oQIvGk1cx8dHRx7Hs7ZK4q2+Pi9jIA
-	 YCMWnxmH3D8jbc7jYjUmt79nE3Vejt9bG4T3euQaLL8PZsqM43WB7qooYNCvw2FJrB2Fs
-	 rvTWowRDiSH2EVE9Vqth5rmnALIdkClYR4ymrFyW+6c5HnPjW7II37hQ/fCl1CL3rNgj+
-	 tKlJ/2y0McJiFgG/OsJnrlllJjLFAN8sf6xok9kZ8tkiqB5Bx7NO3hXaN9+HeA+wuaQ==
+	bh=cKsB/FzwYr/bCXnawIw5hDmm676WrEFbQrhwamndI/4=;
+	b=fVPKOMB2bQlvmm/8sJuRz2MIfoJac50iiZ+r+I4h+F0m2kVLtYtVt3qq7J05mSHQvF5l
+	 R/+m7/Ljj2S1WeXLoMbcwlKIETJ+54fHXuATpNBsjPdvFL9pM/Py/nivkeg2QOh7mVz84
+	 1id6fKYOVz5Dtbv5LAvBGSNElaZivFLyZ7agFLZ8IumiZYfvoTFsGjXA4HDgCtxMGNU7T
+	 pUT0chLNWYBiYpzBll9McPGxrDStQ+thOqCVqG1TusDBgHC2W6hl06OcNJlLjF4//6ArK
+	 Xkq7MNE/fXemVDaqcPCVLMbMHJ5/jc6n0hcEM7/c/M2vmFuqeJ2cpGpub+fUTGKrKXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9vPt69K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcivAp05;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FAB5609BFDB;
-	Mon, 21 Dec 2026 17:20:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C478C607B8C1;
+	Mon, 21 Dec 2026 17:20:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9vPt69K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF3961F000DE;
-	Mon, 21 Dec 2026 17:20:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcivAp05
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CA301F00AEA;
+	Mon, 21 Dec 2026 17:20:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873639;
-	bh=PfF5kcghcNUqcKKNNaZYcX+REvy2OaYE9PSCj81RkZQ=;
+	s=k20260515; t=1797873642;
+	bh=cKsB/FzwYr/bCXnawIw5hDmm676WrEFbQrhwamndI/4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z9vPt69Kq2pjJ2UNhfoENvpEtZxmGP5ySZv6XRee8rnKZGj0hQKdh5XTojoQG5z3o
-	 j0P4fSL70H6UpglkMtgZ4IY5XqpW+7mRrRDS/I2xkNB3cLHvCTpxJsFjhiQQZn6VK5
-	 +ftYhxf8nfiTIZBIJ0uYyWkSS62OwbA8Msa5yNgv9Hf+C6UGy8EezVhl0bJ1wMVGo3
-	 8bdSjEMjocvq2uxfxH6UPv/2hnxB0vKOtjW7dx8BA3VAnxpnO+G1oBTPyRQdp/zFzq
-	 LlGHDq0jRft+3khsla6bMPgtFKjtKMPQBv8H4Q0+3xcUlAlMUJcmie6CjyqImbLOdb
-	 mDbZwwAI0tvPg==
+	b=EcivAp05yZyp6XTRuy7zjMlx4Ig44mGuwJ9eP4QtFy+ogO+vThNisD1on58Khnclm
+	 4o+Gbf4kQD/RnGvrGjqDNm2f/q6ZAwHpHe0vf5Gz30Mu61vV5rlvoTar5x5bEt0G/n
+	 HuI3krbNH2AiPDCxLQsiVyemQN5aNVd/QiYJqa2WPTYk8S7OlqvXAn5/V8gU3ZUyxA
+	 OhuXmQpbkRH3piWa+L5cp8ALiYsDRYcfahpr6XNaPadleBOtDNZ3579hgoas2DUJoU
+	 UIPCZEzTR3aNnu5PT3YuBO38VyijB7MUBJ/YciA9rsO7E74+FMB+mobloao4uDcHNY
+	 7JUwrz34dQSvQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Golla Nagendra <nagendra.golla@amd.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Eric Dumazet <edumazet@google.com>,
+	Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>,
+	Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	michal.simek@xilinx.com,
-	dmaengine@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	quic_subashab@quicinc.com,
+	quic_stranche@quicinc.com,
+	davem@davemloft.net,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] dmaengine: zynqmp_dma: Use of_dma_is_coherent for dma-coherent
-Date: Mon, 21 Dec 2026 11:52:35 -0500
-Message-ID: <20261221171316.1184659-240-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: rmnet: annotate data-races around mux_id
+Date: Mon, 21 Dec 2026 11:52:37 -0500
+Message-ID: <20261221171316.1184659-242-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,342 +75,400 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Golla Nagendra <nagendra.golla@amd.com>
+From: Eric Dumazet <edumazet@google.com>
 
-[ Upstream commit bff5f96e79333f129b9ce1e177eb89e9a738a7fc ]
+[ Upstream commit 0067187dbe15ca963f671fc009801a80939d6c41 ]
 
-Use of_dma_is_coherent() instead of parsing the common dma-coherent
-device-tree property directly.
+priv->mux_id is written under RTNL from rmnet_vnd_newlink() and
+rmnet_changelink(), but rmnet_egress_handler() reads it from the
+transmit path without any lock.
 
-Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260814045616.1661199-7-nagendra.golla@amd.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Likewise ep->mux_id is written under RTNL from rmnet_changelink(),
+while rmnet_get_endpoint() reads it from the receive path under
+RCU only.
+
+Add the missing READ_ONCE()/WRITE_ONCE() annotations.
+
+While at it, publish ep->mux_id before inserting the endpoint in
+its new bucket in rmnet_changelink(). Otherwise a concurrent
+rmnet_get_endpoint() walking the new bucket could find the
+endpoint still carrying its old mux_id, and drop the packet.
+
+Signed-off-by: Eric Dumazet <edumazet@google.com>
+Cc: Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>
+Reviewed-by: Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260916132231.1780091-3-edumazet@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bff5f96e7933` to the checked-out v7.3.6 tree.** When a DMA
-controller inherits `dma-coherent` from a parent, the platform DMA layer
-treats the device as coherent, but the local ZynqMP driver leaves the
-coherent-transfer bits clear in its descriptors. The patch makes both
-decisions use the same device-tree lookup. I verified the discrepancy
-against a compiled board device tree, checked that the patch applies
-independently, and cross-compiled the patched driver for arm64. [Driver
-lookup](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:951) ·
-[Platform DMA setup](/home/sasha/linux-cve/drivers/of/device.c:147) ·
-[Descriptor programming](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:327)
+**Backport `0067187dbe15c` to the checked-out Linux v7.3.6 tree.**
+During a live mux-ID change, RMNET can put an endpoint in its new
+receive bucket while it still carries its old ID. A packet for the new
+ID can then reach the right bucket, fail the ID comparison, and be
+freed. The patch corrects that ordering. It applies cleanly, builds
+against v7.3.6, and passed a focused check that looked up the endpoint
+at the moment of publication. [Local bucket update](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c:333) · [Local
+receive failure path](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c:79)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `dmaengine: zynqmp_dma`. Action verb `Use`.
-  The stated intent is to use `of_dma_is_coherent()` for the common
-  device-tree property.
-- **1.2 Record:** The four trailers are `Signed-off-by: Golla Nagendra
-  <nagendra.golla@amd.com>`, `Reviewed-by: Frank Li <Frank.Li@nxp.com>`,
-  `Link` to the submission below, and `Signed-off-by: Vinod Koul
-  <vkoul@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
-  `Acked-by`, or stable `Cc` trailer. [Commit’s Link trailer](https://pa
-  tch.msgid.link/20260814045616.1661199-7-nagendra.golla@amd.com)
-- **1.3 Record:** The body describes the helper substitution. It gives
-  no affected version, failing board, observed symptom, reproducer, or
-  test result. [Original submission](https://patch.msgid.link/2026081404
-  5616.1661199-7-nagendra.golla@amd.com)
-- **1.4 Record:** This is a correctness fix behind a cleanup-style
-  subject. The two expressions can return different values for the same
-  node, and the result controls hardware programming. [OF
-  lookup](/home/sasha/linux-cve/drivers/of/address.c:1017) · [Channel
-  initialization](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:345)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `net: rmnet`. The verb is “annotate.” The
+stated intent is to mark concurrent accesses to the transmit and receive
+mux IDs. |
+| 1.2 Tags | `Signed-off-by: Eric Dumazet <edumazet@google.com>` · `Cc:
+Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>` · `Reviewed-by:
+Subash Abhinov Kasiviswanathan
+<subash.a.kasiviswanathan@oss.qualcomm.com>` · `Signed-off-by: Jakub
+Kicinski <kuba@kernel.org>`. The sole `Link:` points to the [original su
+bmission](https://patch.msgid.link/20260916132231.1780091-3-
+edumazet@google.com). There are no `Fixes:`, `Reported-by:`, `Tested-
+by:`, `Acked-by:`, or stable Cc trailers. |
+| 1.3 Body | RTNL serializes the configuration writers. Transmit reads
+`priv->mux_id` without RTNL, and receive reads `ep->mux_id` under RCU.
+The author identifies a dropped receive packet as the consequence of
+publishing the endpoint before updating its ID. The message gives no
+affected version, crash trace, reproducer, or measured loss rate. |
+| 1.4 Hidden fix | The last paragraph describes the functional fix. Even
+if every byte access happened exactly once, a reader could still run
+between bucket insertion and the following ID store. Moving the store
+closes that window. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `drivers/dma/xilinx/zynqmp_dma.c`, with two
-  additions and one deletion. The only modified function is
-  `zynqmp_dma_chan_probe()`.
-- **2.2 Record:** The first hunk adds `<linux/of_address.h>`, which
-  declares the helper. The second replaces the node-only boolean read
-  during normal channel probe. The helper checks the node, walks its DMA
-  parents, honors the first explicit coherent or noncoherent setting,
-  and falls back to `dma_default_coherent`.
-  [Declaration](/home/sasha/linux-cve/include/linux/of_address.h:92) ·
-  [Implementation](/home/sasha/linux-cve/drivers/of/address.c:1017)
-- **2.3 Record:** The bug is a mismatch between software’s DMA coherency
-  decision and the controller’s transaction attributes. With inherited
-  coherency, the old driver skips programming the coherent descriptor-
-  read and data-cache attributes. It also builds source and destination
-  descriptors with `ZYNQMP_DMA_DESC_CTRL_COHRNT` clear. [Register
-  writes](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:353) ·
-  [Descriptor construction](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:315)
-- **2.4 Record:** The fix is surgical. It reuses the same helper the
-  platform DMA layer calls for this device. The main regression
-  consideration is firmware accuracy: an inherited coherent declaration
-  now affects controller programming. A closer `dma-noncoherent`
-  declaration takes precedence, which I also checked in the lookup test.
-  [Platform configuration](/home/sasha/linux-
-  cve/drivers/base/platform.c:1540) · [OF helper](/home/sasha/linux-
-  cve/drivers/of/address.c:1021)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `rmnet_config.c` +3/−3, `rmnet_handlers.c` +1/−1,
+`rmnet_vnd.c` +1/−1. Four functions, four hunks, five lines added and
+five removed, all within one driver. |
+| 2.2 Hunk behavior | **`rmnet_changelink()`** moves the endpoint ID
+store ahead of insertion into the new bucket and marks both ID writes
+with `WRITE_ONCE()`. **`rmnet_get_endpoint()`** uses `READ_ONCE()` for
+the endpoint comparison. **`rmnet_egress_handler()`** uses `READ_ONCE()`
+for the private ID used to build the outgoing MAP header.
+**`rmnet_vnd_newlink()`** uses `WRITE_ONCE()` for the initial private ID
+after successful device registration. These affect live configuration,
+lookup, transmit, and creation respectively. |
+| 2.3 Mechanism | This is a synchronization and publication-order bug.
+`hlist_add_head_rcu()` publishes the node through
+`rcu_assign_pointer()`. Putting the ID store before that release
+publication makes it visible to an RCU reader that obtains the node from
+the new bucket during this move. The access annotations cover the
+concurrently read and written fields. [RCU insertion](/home/sasha/linux-
+cve/include/linux/rculist.h:672) · [RCU traversal](/home/sasha/linux-
+cve/include/linux/rculist.h:792) · [Release store](/home/sasha/linux-
+cve/include/linux/rcupdate.h:567) |
+| 2.4 Quality | The change uses the driver's existing RCU mechanism. It
+adds no lock, allocation, error path, structure change, or API. Its
+guarantee is narrow: it removes the stale-ID rejection **after
+publication**. A lookup before insertion can still miss. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame identifies `b0cc417c1637`, *dmaengine: Add
-  Xilinx zynqmp dma engine driver support*. The original driver
-  introduced both the direct property read and the flag-controlled
-  hardware programming. Ancestry checks place it after v4.7, in v4.8-rc1
-  and v4.8, and in local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target to follow. I verified the
-  introducing commit from blame and its original diff.
-- **3.3 Record:** Recent local driver changes include PM rollback
-  (`1af5e66d6bb2`), descriptor allocation cleanup (`dd0d85dfcf77`),
-  channel probe/remove error handling (`c91df62a47c8`), and redundant-
-  label removal (`3ccd8b91a214`). The candidate was submitted in the
-  same series as the first three. Its lookup change applies
-  independently.
-- **3.4 Record:** Golla Nagendra is a repeat contributor to this driver,
-  including its runtime-PM and probe fixes. The local `MAINTAINERS`
-  entry lists Vinod Koul as DMAengine maintainer and Frank Li as
-  reviewer. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:7700)
-- **3.5 Record:** There is no missing prerequisite. The declaration and
-  GPL-exported implementation exist locally, the driver is GPL-licensed,
-  and the patched arm64 object compiled with a reference to
-  `of_dma_is_coherent`. [Helper export](/home/sasha/linux-
-  cve/drivers/of/address.c:1032) · [Driver license](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:1212)
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Current blame attributes the update block to
+`2abb5792387e` from 2020. Its parent already has the same insertion-
+before-store order. Blaming that parent and reading `23790ef12082` shows
+that the original `rmnet_changelink()` introduced the order. That commit
+is an ancestor of `v4.16-rc1` and local `HEAD`, and is absent from
+`v4.15`. The lookup comparison itself traces to `3352e6c45760`, the TX
+read to `56470c927f1b`, and the initial private-ID write to
+`032ee46828e7`. |
+| 3.2 `Fixes:` target | The candidate has no `Fixes:` trailer. The
+introducing commit above was verified independently from its diff and
+ancestry. |
+| 3.3 File history | Local `4fa0619d039f` added a lockdep condition to
+express that endpoint lookup can run under RTNL. It retained the plain
+ID comparison and the publication order. Other recent changes include
+ingress frame-length validation and endpoint lifetime handling during
+deletion. |
+| 3.4 Author | `MAINTAINERS` lists Eric Dumazet and Jakub Kicinski as
+general networking maintainers. Subash Abhinov Kasiviswanathan and Sean
+Tranchetti maintain RMNET. Dumazet also authored the adjacent
+`data_format` and `rmnet_fill_info()` patches. [Networking
+maintainers](/home/sasha/linux-cve/MAINTAINERS:19014) · [RMNET
+maintainers](/home/sasha/linux-cve/MAINTAINERS:22618) |
+| 3.5 Dependencies | The upstream parent, `c863bf6a7d7d`, changes
+`port->data_format`. The following commit, `d7c9ba103b06`, converts
+`rmnet_fill_info()` to RCU and uses the annotations. Applying and
+compiling the mux-ID patch alone on v7.3.6 verified that neither
+companion is required here. |
 
 ### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the commit by patch ID to v2 patch
-  6/8. In the August 6 v1 review, Frank Li spotted the direct property
-  read in a whitespace patch and asked for the common helper. Golla made
-  it a dedicated patch on August 14, and Frank reviewed it. V2 was the
-  latest revision found. An automated reply raised pre-existing resume
-  and endianness concerns. I found no objection to the lookup change or
-  stable nomination in the retrieved thread. [V1
-  review](https://lore.kernel.org/r/anSt9mL_Ttla4Wnn@SMW015318) · [V2
-  review](https://lkml.iu.edu/hypermail/linux/kernel/2608.1/13146.html)
-- **4.2 Record:** `b4 dig -w` identified Vinod Koul, Frank Li, Michal
-  Simek, the DMAengine, Linux ARM, and Linux kernel lists, the author,
-  and AMD’s Git address. Frank supplied the review. [Submission
-  thread](https://lore-kernel.gnuweeb.org/linux-arm-kernel/178845509608.
-  1711546.18424966399852946639.b4-ty%40kernel.org/T/)
-- **4.3 Record:** The `Link` identifies a patch submission. Neither the
-  author nor the reviewer reports a failing transfer attributable to
-  this lookup. There is no verified affected-user count. [Patch and
-  review](https://lkml.iu.edu/hypermail/linux/kernel/2608.1/13146.html)
-- **4.4 Record:** The cover letter separates this change from allocation
-  and probe error handling, kernel-doc, whitespace, zero-length memcpy
-  handling, and interrupt-mask cleanup. None is required for the tested
-  backport. [Series cover
-  letter](https://lkml.iu.edu/hypermail/linux/kernel/2608.1/11874.html)
-- **4.5 Record:** I found no stable-specific rationale or objection in
-  the material retrieved. Direct stable-archive searches returned HTTP
-  403 or 404, so the wider stable-list history is **unverified**.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
+net-next patch 2/3, submitted September 16, 2026. `b4 dig -a` found v1
+only. Subash reviewed the series and raised no concern. An automated
+reviewer identified the packet drop and suggested a `Fixes:` trailer for
+stable discovery. Its suggested 2020 commit is where current blame
+stops; the parent diff establishes the earlier origin. No human NAK or
+explicit human stable nomination appeared in the retrieved thread. [Subm
+ission](https://patch.msgid.link/20260916132231.1780091-3-
+edumazet@google.com) · [Automated review](https://lore.kernel.org/netdev
+/178965135397.22033.7805558701631671967@kernel.org/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that both RMNET maintainers,
+the networking maintainers, and `netdev@vger.kernel.org` received the
+patch. Subash supplied the series-wide `Reviewed-by`. |
+| 4.3 Bug report | The commit link leads to the patch submission. The
+archive search returned the eight-message series thread. I found no
+independent user report, sanitizer result, affected-user count, or
+traffic measurement. |
+| 4.4 Series | The cover letter explains the division: patch 1 makes
+packet-format reads consistent, patch 2 fixes mux-ID access and
+publication, and patch 3 removes the RTNL dependency from
+`rmnet_fill_info()`. Patch 2 has an independently verifiable receive-
+path benefit. [Series cover letter](https://lore.kernel.org/netdev/20260
+916132231.1780091-1-edumazet@google.com/) |
+| 4.5 Stable discussion | Stable-archive queries for the exact subject
+and for the bucket issue returned no matches. A control query found the
+v7.3.6 release correspondence. The stable-related suggestion I could
+verify was the automated reply on netdev. |
 
 ### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `zynqmp_dma_chan_probe()` is the sole modified
-  function. `zynqmp_dma_init()` and `zynqmp_dma_config_sg_ll_desc()` are
-  the two functions that consume the flag. [Driver](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:315)
-- **5.2 Record:** The sole direct caller is `zynqmp_dma_probe()`, the
-  platform driver’s `.probe` callback. The lookup runs when a matching
-  device binds. [Caller](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:1140) · [Platform
-  registration](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:1199)
-- **5.3 Record:** Channel probe reads the firmware configuration, sets
-  the flag, initializes the channel registers, and obtains and requests
-  the IRQ. On the transfer path, `zynqmp_dma_prep_memcpy()` calls the
-  linked-list descriptor builder. [Probe](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:913) · [Memcpy
-  preparation](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:872)
-- **5.4 Record:** The driver core configures DMA before invoking driver
-  probe. On arm64, that setup records the effective coherency on the
-  device. The direct DMA synchronization path gates architecture cache
-  maintenance on that device flag. DMAengine clients subsequently reach
-  the driver’s registered memcpy callback. This establishes an ordinary
-  kernel DMA path. A direct unprivileged userspace trigger was not
-  established. [Probe ordering](/home/sasha/linux-
-  cve/drivers/base/dd.c:689) · [arm64 DMA setup](/home/sasha/linux-
-  cve/arch/arm64/mm/dma-mapping.c:41) · [Cache
-  synchronization](/home/sasha/linux-cve/kernel/dma/direct.h:60) ·
-  [Memcpy registration](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:1105)
-- **5.5 Record:** The nearby AXI DMAC driver also uses
-  `of_dma_is_coherent()` in probe when checking hardware coherency
-  support. [AXI DMAC](/home/sasha/linux-cve/drivers/dma/dma-axi-
-  dmac.c:1286)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The four changed functions are `rmnet_changelink()`,
+`rmnet_get_endpoint()`, `rmnet_egress_handler()`, and
+`rmnet_vnd_newlink()`. |
+| 5.2 Callers | Rtnetlink dispatches `rmnet_changelink()` through
+`.changelink`. `rmnet_newlink()` calls `rmnet_vnd_newlink()`. The
+driver's `.ndo_start_xmit` callback calls `rmnet_egress_handler()`.
+Endpoint lookup is used by receive data processing, receive flow-control
+processing, link creation, link deletion, and twice during a mux-ID
+change. |
+| 5.3 Callees | The configuration writer checks the current and
+requested IDs, unlinks the endpoint, and inserts it into the new bucket.
+The lookup walks that bucket and compares IDs. The transmit handler
+passes its sampled ID to `rmnet_map_egress_handler()`, which puts it in
+the MAP header. The creation helper checks for a duplicate and registers
+the virtual device. |
+| 5.4 Reachability | An existing-device `RTM_NEWLINK` request reaches
+`.changelink` under RTNL. The receive core independently invokes the
+registered `rmnet_rx_handler()` under RCU. In virtual-device mode it
+calls `rmnet_map_ingress_handler()` and then
+`__rmnet_map_ingress_handler()`. A failed lookup there reaches
+`kfree_skb()`. The MAP flow-control handler also frees its packet on a
+lookup miss. [RTNL dispatch](/home/sasha/linux-
+cve/net/core/rtnetlink.c:4223) · [RX dispatch](/home/sasha/linux-
+cve/net/core/dev.c:6200) · [Data lookup](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c:79) · [Flow-
+control lookup](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c:28) |
+| 5.5 Similar patterns | Link creation already initializes `ep->mux_id`
+before `rmnet_newlink()` publishes the endpoint. The patch brings live
+moves into line with that ordering. The driver also already pairs
+`READ_ONCE()` and `WRITE_ONCE()` for the TX aggregation count.
+[Creation-time initialization](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c:330) · [Initial
+publication](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c:168) |
 
-### Phase 6 — Local-tree applicability
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. The old lookup is present at line 951. The tree
-  includes a concrete inheritance example: the Versal NET VNX revA board
-  declares `dma-coherent` at its root, and its eight matching ADMA
-  children have no local coherency declaration. **All eight are disabled
-  in the stock DTB.** [Board root](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/xilinx/versal-net-vn-x-b2197-01-revA.dts:17) ·
-  [ADMA nodes](/home/sasha/linux-cve/arch/arm64/boot/dts/xilinx/versal-
-  net.dtsi:745)
-- **6.2 Record:** `git apply --check --index --verbose` passed. The
-  second hunk matched with a one-line offset. The unmodified patch then
-  applied with zero fuzz to a temporary copy of the local driver and
-  compiled under arm64 `defconfig`.
-- **6.3 Record:** The local driver still has the original read and no
-  equivalent correction. The earlier `e9f92b999905`, *Sync DMA and
-  coherent masks*, sets the DMA address width to 44 bits. It does not
-  resolve transaction coherency. [Address-mask setup](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:1098)
+| Step | Record: |
+|---|---|
+| 6.1 Tree and bug presence | `git describe HEAD` returned **v7.3.6**,
+commit `1a0388846138e`. The Makefile agrees. Local `rmnet_changelink()`
+inserts at line 334 and updates `ep->mux_id` at line 337. The receive
+comparison and both private-ID accesses are present. [Local
+update](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c:334) |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted all
+four hunks with line offsets only. I applied the upstream diff to a
+temporary copy of the driver from `HEAD` and built the combined x86-64
+`rmnet.o` against the checkout with `CONFIG_RMNET=m`. All four changed
+functions were present in the object. |
+| 6.3 Equivalent fixes | Local history and source inspection found no
+equivalent fix. In particular, the earlier lockdep annotation documents
+the lookup's valid locking contexts and leaves the stale-ID window
+intact. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL**, specifically the Xilinx/AMD platform
-  DMAengine driver. The changed code is confined to devices matched by
-  this driver. [Match table](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:1192)
-- **7.2 Record:** The subsystem is active. The last 20 local changes
-  under `drivers/dma/xilinx/` include descriptor handling, channel
-  teardown, runtime PM, and timeout fixes. Blame establishes that this
-  particular lookup predates that recent activity.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT, driver-specific.** Qualcomm RMNET uses
+the MAP mux ID to deliver incoming packets to the logical device for the
+corresponding data network. [RMNET documentation](/home/sasha/linux-cve/
+Documentation/networking/device_drivers/cellular/qualcomm/rmnet.rst:9) |
+| 7.2 Activity | The path-limited local history shows active maintenance
+in 2026, including fixes for endpoint lifetime, frame validation,
+lockdep coverage, and deaggregated receive frames. The live-move
+publication order predates these changes. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure is driver- and firmware-specific. It requires
-  an enabled matching controller with `CONFIG_XILINX_ZYNQMP_DMA`. The
-  arm64 defconfig builds the driver as a module.
-  [Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:720) · [arm64
-  defconfig](/home/sasha/linux-cve/arch/arm64/configs/defconfig:1395)
-- **8.2 Record:** The mismatch occurs deterministically when the direct
-  read returns false and the effective DMA policy is coherent. In a
-  temporary copy of the compiled VNX DTB, enabling one ADMA node
-  produced exactly that result. Deployment frequency and unprivileged
-  reachability are unverified.
-- **8.3 Record:** **HIGH data-integrity risk on affected
-  configurations.** Software can omit cache maintenance while the
-  controller issues transactions without the required coherency
-  attributes. A DMA read can then see stale descriptors or source data,
-  or the CPU can see stale destination data. This is a conditional
-  consequence of the verified mismatch. I did not observe corruption on
-  hardware. AMD documents the descriptor-read bit and distinguishes
-  coherent-capable ZynqMP low-power-domain DMA from full-power-domain
-  DMA. [AMD register reference](https://docs.amd.com/r/en-
-  US/ug1087-zynq-ultrascale-registers/ZDMA_CH_DSCR_ATTR-ZDMA-Register) ·
-  [AMD cache-coherency demonstration](https://xilinx-
-  wiki.atlassian.net/wiki/spaces/A/pages/18842098/Zynq)
-- **8.4 Record:** **High benefit for affected users, low backport
-  risk.** The fix aligns hardware programming with the coherency policy
-  Linux already uses. The lookup runs at probe, the existing transfer
-  code consumes its result, and the local build and lookup checks
-  passed.
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Systems using `CONFIG_RMNET` and an active
+RMNET virtual data link. The checkout's saved build configuration
+disables RMNET, so the validation build explicitly enabled the driver as
+a module target. |
+| 8.2 Trigger | A change to an unused mux ID overlaps receive traffic
+for that new ID. The writer requires `CAP_NET_ADMIN` over the netlink
+socket's network namespace. An unprivileged application can experience
+the loss during an authorized reconfiguration. Deployment frequency is
+unverified. [Capability check](/home/sasha/linux-
+cve/net/core/rtnetlink.c:7068) |
+| 8.3 Severity | **MEDIUM.** The code establishes loss of an otherwise
+deliverable packet during reconfiguration. The evidence supports that
+specific networking failure; there is no demonstrated crash, persistent
+outage, or security impact. |
+| 8.4 Risk versus benefit | **Moderate benefit, low regression risk.**
+The patch closes a specific packet-loss window with five replacement
+lines. The control path keeps its duplicate-ID rejection, and the data
+path acquires no new lock. |
 
 ### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting is the demonstrated old/new
-  discrepancy, its effect on both descriptors and transaction
-  attributes, independent subsystem review, clean application, and
-  successful arm64 compilation. The limits are the disabled channels in
-  the stock example, lack of a field report or hardware transfer test,
-  and incomplete stable-list search.
-- **9.2 Record:** The six requested criteria against the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:7) are:
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For:** the bug exists locally, the drop path
+is explicit, publication ordering addresses it, the RMNET maintainer
+reviewed it, and the standalone patch applies, builds, and passes a
+focused check. **Against:** the window requires live reconfiguration,
+and there is no independent field report or measured incidence.
+**Unresolved:** behavior on live modem hardware under concurrent traffic
+was not tested. |
+| 9.2 Stable rules | The six criterion results are below. Packet loss
+during normal, authorized link reconfiguration qualifies under the local
+rules' user-visible problem criterion. [Stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10) |
+| 9.3 Exception | No exception is needed. This is a runtime networking
+correctness fix. |
+| 9.4 Decision | Backport the mux-ID commit on its own to this checkout.
+|
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Matches the platform’s helper.
-  Patched arm64 object built and five host-side lookup cases passed.
-  Hardware validation remains open. |
-  | Fixes a real bug affecting users | PASS | An enabled controller
-  inheriting coherency gets hardware programming inconsistent with the
-  DMA layer. The configuration mismatch was demonstrated. |
-  | Important issue | PASS | Coherency controls whether DMA and the CPU
-  see one another’s writes. Incorrect settings put transfer integrity at
-  risk. |
-  | Small and contained | PASS | One driver file, two additions, one
-  deletion, one modified function. |
-  | No new feature or API | PASS | Reuses an existing exported helper
-  and the driver’s existing coherent-transfer support. |
-  | Applies to this tree | PASS | Clean apply to v7.3.6 and successful
-  arm64 object build. |
-
-- **9.3 Record:** No exception category is needed. This is a driver
-  correctness fix.
-- **9.4 Record:** The verified difference in controller programming and
-  the low risk of the isolated change justify backporting it to this
-  checkout.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | **PASS** | The ID store precedes RCU
+publication. The driver compiled, and a focused test checked lookup at
+publication across all 255 valid destination IDs. |
+| 2. Fixes a real user-visible bug | **PASS** | A new-bucket lookup can
+reject the endpoint and cause a valid inbound packet to be freed. |
+| 3. Important issue | **PASS** | Preventable receive packet loss on an
+active link, assessed as medium severity. |
+| 4. Small and contained | **PASS** | +5/−5 across four functions in one
+driver. |
+| 5. No new features or APIs | **PASS** | Only internal access
+annotations and store placement change. |
+| 6. Applies to the local tree | **PASS** | All four hunks apply
+directly to v7.3.6 and the resulting driver object builds. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the supplied subject and blob IDs to `bff5f96e7933`. Read
-the full Git message and all four trailers. |
-| 2 | Inspected `git show --numstat -p`, both hunks, the OF declaration
-and implementation, and every driver reference to `is_dmacoherent`.
-Confirmed the count and both hardware consumers. |
-| 3 | Ran targeted blame, inspected `b0cc417c1637`, checked ancestry
-against v4.7, v4.8-rc1, v4.8 and `HEAD`, and searched file- and author-
-scoped history. Checked reviewer roles in `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately because this
-b4 version makes those options mutually exclusive. The initial thread
-download hit HTTP 503. A retry recovered the 20-message v2 thread. `b4
-mbox -c` recovered v1 and the newer revision, including Frank’s original
-request. Checked public archive copies. Stable-scoped searches remained
-inconclusive. |
-| 5 | Semcode was unavailable. Used source searches to trace the
-platform bus, OF setup, arm64 DMA setup, driver probe, IRQ setup,
-descriptor allocation and construction, memcpy registration, DMA
-synchronization, and the sibling AXI DMAC lookup. |
-| 6 | Checked `git describe`, `HEAD`, the Makefile version, the actual
-source line, file history, the earlier address-mask fix, and clean
-application. Cross-compiled the patched driver object under arm64
-`defconfig`. `file` confirmed AArch64 and `nm` confirmed the reference
-to `of_dma_is_coherent`. The checkout’s driver file was unchanged after
-testing. |
-| 7 | Read the driver match table, Kconfig, Makefile and arm64
-defconfig, and inspected the last 20 local Xilinx DMA changes. |
-| 8 | Compiled and inspected the stock VNX DTB. A host harness used the
-actual old and patched lookup expressions and the local helper body,
-with libfdt supplying properties and ordinary parent links. Results, old
-→ patched: inherited coherent **0→1**, explicit noncoherent child
-**0→0**, explicit coherent child **1→1**, unmarked with noncoherent
-default **0→0**, unmarked with coherent default **0→1**. Checked AMD’s
-hardware documentation against the driver’s register writes. |
-| 9 | Read the local stable rules and weighed the demonstrated
-programming mismatch against the patch scope and test coverage.
-**Unverified:** physical DMA transfers, field incidence, direct
-unprivileged reachability, and complete stable-list history. |
+- **Phase 1.** Located the exact subject in path-limited upstream
+  history and read the Git commit message, author, and trailers. The
+  candidate matches `0067187dbe15c`.
+- **Phase 2.** Read the commit diff and `--numstat`, both `u8` field
+  declarations, the access macros, and the RCU insertion and traversal
+  definitions. These establish the change counts and the ordering
+  argument.
+- **Phase 3.** Ran targeted blame on all changed areas, inspected the
+  2020 commit and its parent, followed the assignment history to the
+  original `rmnet_changelink()`, and checked release and `HEAD` ancestry
+  with `git merge-base --is-ancestor`. Inspected recent file, author,
+  and function history, adjacent series commits, and `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c 0067187dbe15c`, `-a`, `-w`, and `-m`. Read
+  the eight-message mbox, including the maintainer and automated
+  replies. Direct HTML fetches failed with access errors, but `b4`
+  retrieved the thread. Public-inbox searches checked for a separate
+  report and stable discussion, with a successful stable-list control
+  query.
+- **Phase 5.** Semcode was unavailable. Searched local call sites and
+  read the driver callbacks, netlink dispatch and capability check,
+  networking-core receive and transmit paths, RX failure branches, MAP
+  header write, and sibling initialization and aggregation code.
+- **Phase 6.** Verified the tag, commit, Makefile version, exact local
+  source, and clean patch application. Built the patched combined driver
+  object in `/tmp` and checked its symbols. A final path-limited Git
+  diff confirmed the checkout's driver sources were untouched.
+- **Phase 7.** Read the RMNET Kconfig, driver documentation, maintainer
+  entry, and last 20 path-limited driver commits to establish scope and
+  activity.
+- **Phase 8.** Checked the RTNL lock, namespace capability gate, RCU
+  reader, and packet-free branch. The focused userspace test exercised
+  the patched mux-change branch and lookup with an instrumented
+  publication hook. All 255 publication-time lookups passed, as did the
+  same-ID and occupied-ID cases. This was a deterministic ordering
+  check; live hardware behavior and field frequency remain
+  **unverified**.
+- **Phase 9.** Compared the verified failure, test scope, patch size,
+  and local applicability against the checkout's stable rules. The
+  decision rests on the local packet-drop path and the effect of the
+  patch.
 
 **YES**
 
- drivers/dma/xilinx/zynqmp_dma.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c   | 6 +++---
+ drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c | 2 +-
+ drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c      | 2 +-
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
-index c703b83f945d5..ccc40730a74c9 100644
---- a/drivers/dma/xilinx/zynqmp_dma.c
-+++ b/drivers/dma/xilinx/zynqmp_dma.c
-@@ -12,6 +12,7 @@
- #include <linux/io.h>
- #include <linux/module.h>
- #include <linux/of.h>
-+#include <linux/of_address.h>
- #include <linux/of_dma.h>
- #include <linux/platform_device.h>
- #include <linux/slab.h>
-@@ -951,7 +952,7 @@ static int zynqmp_dma_chan_probe(struct zynqmp_dma_device *zdev,
- 	if (match_data)
- 		chan->irq_offset = match_data->offset;
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
+index 0316888d964fb..e7b3e4f927317 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
+@@ -337,11 +337,11 @@ static int rmnet_changelink(struct net_device *dev, struct nlattr *tb[],
+ 			}
  
--	chan->is_dmacoherent =  of_property_read_bool(node, "dma-coherent");
-+	chan->is_dmacoherent = of_dma_is_coherent(node);
- 	zdev->chan = chan;
- 	tasklet_setup(&chan->tasklet, zynqmp_dma_do_tasklet);
- 	spin_lock_init(&chan->lock);
+ 			hlist_del_init_rcu(&ep->hlnode);
++			WRITE_ONCE(ep->mux_id, mux_id);
+ 			hlist_add_head_rcu(&ep->hlnode,
+ 					   &port->muxed_ep[mux_id]);
+ 
+-			ep->mux_id = mux_id;
+-			priv->mux_id = mux_id;
++			WRITE_ONCE(priv->mux_id, mux_id);
+ 		}
+ 	}
+ 
+@@ -433,7 +433,7 @@ struct rmnet_endpoint *rmnet_get_endpoint(struct rmnet_port *port, u8 mux_id)
+ 
+ 	hlist_for_each_entry_rcu(ep, &port->muxed_ep[mux_id], hlnode,
+ 				 lockdep_rtnl_is_held()) {
+-		if (ep->mux_id == mux_id)
++		if (READ_ONCE(ep->mux_id) == mux_id)
+ 			return ep;
+ 	}
+ 
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
+index d4fec2fff227c..aa5523f4618eb 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
+@@ -261,7 +261,7 @@ void rmnet_egress_handler(struct sk_buff *skb)
+ 	orig_dev = skb->dev;
+ 	priv = netdev_priv(orig_dev);
+ 	skb->dev = priv->real_dev;
+-	mux_id = priv->mux_id;
++	mux_id = READ_ONCE(priv->mux_id);
+ 
+ 	port = rmnet_get_port_rcu(skb->dev);
+ 	if (!port)
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
+index 53802b485a813..5f921cddf82b4 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
+@@ -341,7 +341,7 @@ int rmnet_vnd_newlink(u8 id, struct net_device *rmnet_dev,
+ 
+ 		rmnet_dev->rtnl_link_ops = &rmnet_link_ops;
+ 
+-		priv->mux_id = id;
++		WRITE_ONCE(priv->mux_id, id);
+ 
+ 		netdev_dbg(rmnet_dev, "rmnet dev created\n");
+ 	}
 -- 
 2.53.0
 
