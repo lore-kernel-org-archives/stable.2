@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875290;
-	b=wnxV/VMuxQQYWM8UEnO7H01KEdTXe+Mq10bU2GoQ5b8OmphcknBHh6lXuL+rgJHlzHFA
-	 8a5WQeHSIRdb5zsEutOcFTsw0FD05P0vNJ8sf0RaWZ1mgT+rXbl7qq+wzSLQl0on6euUw
-	 oSAGX6pgPu9O/0hRWAQyc2TExf7KHFkQS0adlZjcXkgv5nqt5vF7W8f26fcffoFhy9Pmo
-	 2azLZGJjMXgVBsuxhZKV8RdMqWfLdfIEVO87DJPmgIX82iG2OxnvPwTT7C1hyIDFXKaDE
-	 pEEnps7wH9XQ+111lGeEMiZ6soQERU7/pOtqvqB1Vrw226hFfTlNOls9AEowwrAEzKA==
+	t=1797875285;
+	b=Otvw8PB2yDnzacATxwQvigPBt5+NKHw7+K4MeHARvNeBfj6Red/IrEDL0xISuo85L3db
+	 +n6blkAjhbtwdBGG/cveWa67ER9EOEWZrSbOImG1qsIQ1Uhy8chLmPY4iunFrnZ6JR/js
+	 jkYl0Y0HjxdD7wyyRC0Zzuzv2kMDFsd4drw45Pm97RscM7I/TjL49p/ZjCy5bbm+qd0sn
+	 xlbEJgZBQrqHgVeEq6JiDt43p+l+md2H34K+sfxisBXpPClxhDgMydR46vX49pGp+gwzi
+	 gm7NrfOgp99fwiANUPHOhbCv7Y/aw+P7fP8sd6WmsVpIoSJbd1WC2l2h2lUCoM0fcJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875290;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875285;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=FuLvuhxK2XHbSPU5Jjf8ukH8hivXRi8OrQcz1pyxSog=;
-	b=pQCn+Bd50ifMAPmkpaYxAUl8zbgNTd8/WNTf+w/azRJf3R5Hc5Jr+WkRaoKQcXcS420h
-	 oY0Y/byxgKbv5FILY212TVocGyEpYh5ukML9qYzc6BV7dw5gkHtaOyHA570DxVea6SuO8
-	 qJmVrhamFzNA4e0cWWcllGvnR96N/b8kNShyaaRORtM5JfeIx+W4TOk8YNapGBUyyaDdt
-	 /1YnOlVAbNaMX34lh7Eci4kZStuSTKoTo88J03u5X7S0TBVJMC/Jd8nusjFPZBKa/hIyy
-	 hm25E99eRtZNsdt9D8CxmcXYPj5yvMavp+tMUN+kQ5h7TH+sVckaixTEH8qiUQ5XkNA==
+	bh=sMDglsUbKOPKVR0tKFiwHQnO+FNNPt9P5tXIojeLh3w=;
+	b=FNdF5Adj75saZfbFcVUiFzzb065BVQqp2yTFFmh6BvedXdpALuqh4IuEPGIy0Udwiwc0
+	 Btj1zKMTxJ42PT2XRkZ3GPXzPFga0VAvn643AP/pSrE6vbR9X1AAtPnC8+Uso6BfdrZJS
+	 cAznzx8pizxz+ruOxjCUEjU9+M6KitIYsHVbio4k6N3dmPfLcrQQ1H/ri4qjnUOLO/CpV
+	 CtkyKG3lXOVxwoEHELTb3PvXFoZHlQtv8EIZCBg8ZraMxX/kYx6Zac1vCSqxrp5t2hqQ5
+	 Gl/4uSvRuDInLPf/OuvltQmcIPxSpbIbLbEOqJrupsFxWTngLAi1NM9ZhtapKjeaU9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WUWn3/27";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaTT0QwL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2705E6074F93;
-	Mon, 21 Dec 2026 17:48:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABAD3619A0E5;
+	Mon, 21 Dec 2026 17:48:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUWn3/27
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F7501F000E8;
-	Mon, 21 Dec 2026 17:48:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaTT0QwL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4569C1F00AC4;
+	Mon, 21 Dec 2026 17:48:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875290;
-	bh=FuLvuhxK2XHbSPU5Jjf8ukH8hivXRi8OrQcz1pyxSog=;
+	s=k20260515; t=1797875285;
+	bh=sMDglsUbKOPKVR0tKFiwHQnO+FNNPt9P5tXIojeLh3w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WUWn3/27mwS9ddlIIiS1E430oUdDnhu9MCpRt3jnSzmNnpJPfz+I8zDe5rtraVlud
-	 +4BqtSu60mrPJDLz7G+OH2ZeBAwvTj0pSX6fxgWWd+iqZDqbdBNYDPVb99fgEHy/2G
-	 SLWYNZWJRxjk4jjd+NN6OXAe9mFfUNrkMO/AKdK+hsmeDyueefjavnq+egVgZnMeG3
-	 NJRYX0BK7E/5k7hd82ZHPOvwmJovn0Usq2e9/vINQeLHCKQjPiqWCZfF1tPAffbk1T
-	 ipmOX8+Z2IQAf9dfuXceTrjlMOvuQOJcwHNqq4Y6/FaWM2C05YaKdkvMoDi3GjPeHW
-	 O2tN59VLNIkKg==
+	b=EaTT0QwLPvj5zaR+VcXKTPUlabpk+Kdr0CwZDbTQ2WSxjaGITHwTqXU2FBHWKPjbR
+	 XGlkiwNdy3Yd7DVMmRofgeuAQdLOwkkFgNOoLHiwvpwmRowsfSHuHz3n/903IhAsC6
+	 0kcbDZ3RM4vGp5yiWngsbbrMiNVbS623HVSCpSwtxc7733UkyN01Fz5UH+mSvFJcKn
+	 zIWRYgs89lr5fuQN4KGRxHNuEYGdSyI6YNtq6mmmNUStS4PDP3Qh/PPcckPOzBiLGj
+	 E1eDO8LOhTaTpFFknh2yfDwnlfgl7aQkU0r+2AgD0/Vz+DpeinlGtTQ77e5emh60pN
+	 0VdaWFyiMdixg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Anton Danilov <littlesmilingcloud@gmail.com>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	kvalo@kernel.org,
 	davem@davemloft.net,
-	yoshfuji@linux-ipv6.org,
-	dsahern@kernel.org,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ip6_gre: let collect_md ip6gretap send from the unspecified address
-Date: Mon, 21 Dec 2026 12:07:33 -0500
-Message-ID: <20261221171316.1184659-1138-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: mac80211_hwsim: fix potential channel crash
+Date: Mon, 21 Dec 2026 12:07:31 -0500
+Message-ID: <20261221171316.1184659-1136-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,355 +74,405 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Anton Danilov <littlesmilingcloud@gmail.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit f3f5d7ab19b53b7a93584e5b16d5ec4c2fa9a06b ]
+[ Upstream commit abc142dab56c649ec11ec3615f2b3b6f50478de5 ]
 
-ip6gre_xmit_ipv6() drops an IPv6 packet whose source address equals the
-tunnel remote, to avoid a trivial tunneling loop. On a collect_md
-ip6gretap device t->parms.raddr is not the exit point: the outer
-destination comes from the per-packet tunnel metadata. Such devices are
-normally created without a remote, so raddr is ::, and the check never
-matches a real tunnel endpoint. It matches every frame sent from the
-unspecified address instead.
+If wmediumd is used together with a hwsim radio that has
+channel contexts enabled, the channel pointer can be NULL.
 
-On an L2 tunnel those frames are regular link traffic. Duplicate Address
-Detection sends its Neighbor Solicitations from :: (RFC 4862, section
-5.4.2), and MLD reports are sent from :: while an interface has no
-link-local address yet (RFC 3590, section 4). Frames bridged into a
-collect_md ip6gretap device, e.g. with tc tunnel_key and mirred, are
-dropped even though they carry valid metadata, so DAD cannot detect a
-duplicate address on the other side of the tunnel.
+Track the frequency so we don't need it at that point,
+avoiding the crash but still reporting the right freq.
 
-Skip the check for collect_md devices of type ARPHRD_ETHER. It stays for
-L3 ip6gre, where sending a packet with an unspecified source means
-forwarding it (RFC 4291, section 2.5.2), and for ip6gretap without
-collect_md. ip6erspan does not run this check in collect_md mode either.
-
-Signed-off-by: Anton Danilov <littlesmilingcloud@gmail.com>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261005191227.894665-1-littlesmilingcloud@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Link: https://patch.msgid.link/20260911154632.44cf5d8492c2.I9448bd3cea76eb90554ae73fc77e0a3092ff1271@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f3f5d7ab19b5` to the checked-out Linux v7.3.6 tree.** The
-tunnel drops valid IPv6 Duplicate Address Detection (DAD) probes before
-it reads the metadata that identifies their destination. A host can
-therefore miss a duplicate address across the tunnel. The author
-demonstrated the packet loss and verified the fix in a VM. The patch
-applies cleanly to v7.3.6, and only one combination of tunnel mode,
-device type, and address equality changes behavior. [Local transmit
-check](/home/sasha/linux-cve/net/ipv6/ip6_gre.c:834) · [Author’s test re
-sults](https://lore.kernel.org/netdev/20261005233843.936597-1-
-littlesmilingcloud@gmail.com/)
+Backport `abc142dab56c` to the checked-out **Linux v7.3.6** tree. Its
+transmit-status handler can pass a NULL radio-wide channel to the
+monitor even though the frame was transmitted on a valid channel. The
+patch saves the frequency with the frame, so both the frame report and
+its ACK report use the correct value. It applies cleanly, and the
+patched driver compiled against this checkout. [Local completion
+handler](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6444)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 1.1 Subject | Subsystem `ip6_gre`, verb **let**. The stated intent is
-to allow metadata-driven `ip6gretap` devices to transmit Ethernet frames
-whose inner IPv6 source is `::`. |
-| 1.2 Tags | The commit has four trailers, in order. `Signed-off-by:
-Anton Danilov <littlesmilingcloud@gmail.com>`, `Reviewed-by: Ido
-Schimmel <idosch@nvidia.com>`, `Link: https://patch.msgid.link/202610051
-91227.894665-1-littlesmilingcloud@gmail.com`, and `Signed-off-by: Jakub
-Kicinski <kuba@kernel.org>`. The original submission had additional
-trailers, recorded in Phase 4. |
-| 1.3 Body | The loop check compares the inner IPv6 source with the
-configured remote. Omitting the remote leaves it at `::`, while the
-actual outer destination comes from each packet’s metadata. DAD probes
-and early Multicast Listener Discovery (MLD) reports legitimately use
-`::`. The body describes silent loss and the resulting DAD failure. It
-specifies neither a kernel version nor a crash. |
-| 1.4 Hidden fix | “Let … send” describes a protocol correctness fix.
-The affected frames are part of normal IPv6 link operation. DAD uses
-`::` for solicitations, and MLD uses it for reports when no valid link-
-local source is available. The separate rule against forwarding such
-packets at Layer 3 explains the device-type restriction. [RFC 4862
-§5.4.2](https://www.rfc-editor.org/rfc/rfc4862#section-5.4.2) · [RFC
-3590 §4](https://www.rfc-editor.org/rfc/rfc3590#section-4) · [RFC 4291
-§2.5.2](https://www.rfc-editor.org/rfc/rfc4291#section-2.5.2) |
+| 1.1 | **Record:** Subsystem `wifi: mac80211_hwsim`. Action `fix`. The
+claimed intent is to prevent a channel-related crash during monitoring.
+|
+| 1.2 | **Record:** The complete trailer list is `Signed-off-by:
+Johannes Berg <johannes.berg@intel.com>` and one `Link:` to the
+[original submission](https://patch.msgid.link/20260911154632.44cf5d8492
+c2.I9448bd3cea76eb90554ae73fc77e0a3092ff1271@changeid). |
+| 1.3 | **Record:** The author identifies wmediumd operating with a
+channel-context radio, a potentially NULL channel pointer, and a crash.
+The proposed fix tracks the transmit frequency. The message gives no
+affected release, crash trace, or test result. |
+| 1.4 | **Record:** This is an explicit crash fix. Tracking frequency
+also preserves the information the monitor needs to report the frame
+correctly. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff and correctness
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 2.1 Inventory | One file, `net/ipv6/ip6_gre.c`, one hunk, one
-function, `ip6gre_xmit_ipv6()`. Six lines added and one removed. Four
-added lines are a comment. |
-| 2.2 Before and after | Previously, address equality always returned
-`-1` on the IPv6 transmit path. The new condition bypasses that
-comparison when both `collect_md` and `dev->type == ARPHRD_ETHER` hold.
-The frame then proceeds through offload handling and normal
-encapsulation. |
-| 2.3 Mechanism | A false loop detection causes packet loss.
-`__gre6_xmit()` validates the transmit metadata and takes `fl6->daddr`
-from `key->u.ipv6.dst`. The configured `raddr` used in the earlier
-comparison does not identify the exit point in this mode. [Metadata
-transmit path](/home/sasha/linux-cve/net/ipv6/ip6_gre.c:738) |
-| 2.4 Quality and risk | I evaluated both predicates for all eight
-combinations of metadata mode, Ethernet type, and address equality. Only
-the tuple with all three true changes. Metadata validation still runs,
-and the downstream tunnel code still rejects a route that sends the
-encapsulated packet back to the same device. [Route-loop
-check](/home/sasha/linux-cve/net/ipv6/ip6_tunnel.c:1199) |
+| 2.1 | **Record:** One file,
+`drivers/net/wireless/virtual/mac80211_hwsim_main.c`, with 14 insertions
+and 12 deletions across six functions. The ordinary three-line-context
+diff contains 92 changed and context lines. |
+| 2.2 | **Record:** Hunks 1–4 change `mac80211_hwsim_monitor_rx()` and
+`mac80211_hwsim_monitor_ack()` to accept a frequency and write it into
+their radiotap headers. Hunk 5 saves `channel->center_freq` in the
+original skb’s `rate_driver_data[1]`. Hunks 6–7 update the synchronous
+RX and ACK callers to pass their transmit channel’s frequency. Hunks
+8–11 declare and recover the saved frequency in the completion handler,
+move the skb control-block lookup ahead of status clearing, and pass the
+value to both monitor calls. |
+| 2.3 | **Record:** The bug is a NULL dereference on the normal
+completion path. Channel-context TX can select `chanctx_conf->def.chan`
+while `data->channel` is NULL. Completion currently passes
+`data2->channel` to helpers that dereference it when the monitor is
+running. The frame-report call occurs before the ACK decision, so the
+crash does not require an acknowledged frame. |
+| 2.4 | **Record:** The fix records the same `u32` frequency already
+sent in `HWSIM_ATTR_FREQ`. Slot 0 retains the cookie. Slot 1 has room in
+the existing driver-private array, and completion copies it to a local
+variable before `ieee80211_tx_info_clear_status()` wipes the array. Both
+radiotap fields retain their existing little-endian encoding. Regression
+risk is low. [TX frequency](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:1708) · [TX
+control-block layout](/home/sasha/linux-cve/include/net/mac80211.h:1417)
+· [Status clearing](/home/sasha/linux-cve/include/net/mac80211.h:1518) |
 
 ### Phase 3 — Git history
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 3.1 Blame | `c12b395a4664` introduced the address comparison, first
-released in v3.7. `6712abc168eb` added metadata mode for IPv6 GRE and
-GRETAP, first released in v4.16, and retained the comparison. That
-second change created the affected combination. Both commits are
-ancestors of the local `HEAD`. |
-| 3.2 Introducing commit | The committed message has no `Fixes:`
-trailer. The original submission identifies `6712abc168eb`. Its diff
-confirms that it added per-packet destination selection while leaving
-the source comparison ahead of it. |
-| 3.3 File history | Two local changes are especially relevant.
-`e5f7e211b6aa` adjusted error accounting for MLD/DAD packets **missing**
-metadata. `97cc84dad1d7` cached metadata status before transmit for
-accurate error accounting. Neither addresses the loss of a frame
-carrying valid metadata. |
-| 3.4 Author | Path-limited history shows prior IPv6 work by Anton
-Danilov, including `3cb8d4b9bfeb` on UDP multicast delivery.
-`MAINTAINERS` lists reviewer Ido Schimmel for IPv4/IPv6 and signatory
-Jakub Kicinski for general networking. [IPv4/IPv6
-maintainers](/home/sasha/linux-cve/MAINTAINERS:19127) |
-| 3.5 Dependencies | The patch uses existing fields, an existing device
-type, and the existing comparison. The related drop-reason work is
-independent. No prerequisite change is needed on this checkout. |
+| 3.1 | **Record:** Blame identifies two origins. `e75129031f1c` moved
+frame monitoring into deferred completion, first present in v7.2. The
+ACK call dates to `c0e30763f7ef`, first present in v3.13, whose
+rationale assumed wmediumd lacked multichannel support. `361c3e0485c7`,
+first present in v3.15, allowed a **single-channel** radio to use
+channel contexts. All three changes are ancestors of this checkout. |
+| 3.2 | **Record:** The candidate has no `Fixes:` trailer. The
+originating diffs and release ancestry above were checked directly. |
+| 3.3 | **Record:** Local file history includes `f15350104130` for TX-
+status link reporting, `3dc723ac78a6` for TX-info length validation, and
+`87840d4a3a21` for receive handling during stop. The current completion
+handler still contains both radio-wide channel uses. |
+| 3.4 | **Record:** Johannes Berg is the listed maintainer for this
+driver and a regular contributor. His local history includes
+`87840d4a3a21` and `847f7ead7bdc` in hwsim.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:15661) |
+| 3.5 | **Record:** The private storage, cookie handling, pending queue,
+and both monitor helpers exist locally. The candidate works as the first
+patch of its series and applies independently. |
 
-### Phase 4 — Mailing list and external research
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID. `-a`
-found one standalone v1. Ido Schimmel reviewed it for `net-next` because
-he considered the behavior longstanding rather than a regression. He
-suggested dropping the explanatory comment if a v2 became necessary. The
-retrieved thread contains no technical NAK or reviewer request for
-stable. [Original submission](https://lore.kernel.org/netdev/20261005191
-227.894665-1-littlesmilingcloud@gmail.com/) · [Maintainer review](https:
-//lore.kernel.org/netdev/20261008141420.GA1454005@shredder/) |
-| 4.2 Recipients | `b4 dig -w` showed `netdev`, `linux-kernel`,
-`stable`, IPv4/IPv6 maintainers David Ahern and Ido Schimmel, general
-networking maintainers, and William Tu, author of the metadata-mode
-change. Ido supplied the recorded review. |
-| 4.3 Bug report and testing | In response to a bot asking whether the
-issue had been triggered, Danilov reported a VM test. Five DAD-style
-solicitations from `::` produced **five TX errors, five drops, and zero
-underlay packets**. Link-local-source controls transmitted. With the
-patch, the `::` frames transmitted too. He also verified that native
-GRETAP and metadata-mode Layer 3 GRE still rejected their control cases.
-He identified this as a development test. Production incidence is
-unknown. [Test report](https://lore.kernel.org/netdev/20261005233843.936
-597-1-littlesmilingcloud@gmail.com/) |
-| 4.4 Related series | The issue surfaced during review of patch
-**13/14** in a drop-reason series. The author explicitly split out this
-behavior fix. The candidate does not depend on those annotations.
-[Related discussion](https://lore.kernel.org/netdev/20261005174649.85323
-6-1-littlesmilingcloud@gmail.com/) |
-| 4.5 Stable discussion | The original email carried `Fixes:
-6712abc168eb`, `Cc: stable@vger.kernel.org`, and `Assisted-by: LLM`.
-Stable-list searches by subject and by DAD/`ip6gretap` returned the same
-five-message thread. I found the author’s nomination and the reviewer’s
-preference for `net-next`, with no separate stable-maintainer assessment
-in those results. The recommendation here rests on the measured loss and
-local code. |
+| 4.1 | **Record:** `b4 dig` matched the exact patch ID. It found v1,
+posted September 11, 2026, as patch 1/2. The retrieved thread contains
+the two submissions and no review replies, objections, revision
+requests, or stable nominations. [Original
+thread](https://lore.kernel.org/linux-wireless/20260911154632.44cf5d8492
+c2.I9448bd3cea76eb90554ae73fc77e0a3092ff1271@changeid/) |
+| 4.2 | **Record:** `b4 dig -w` and the message headers identify `linux-
+wireless@vger.kernel.org` and Johannes Berg at his `sipsolutions.net`
+and Intel addresses. The maintainer authored the patch. Independent
+review is unverified. |
+| 4.3 | **Record:** The link leads to the patch submission. The wireless
+archive search returned the series. I found no separate incident report,
+sanitizer trace, or affected-user count. |
+| 4.4 | **Record:** Patch 2/2, `41416127e37e`, changes which skb is
+reported and adds a monitor-suppression attribute. Neither is needed to
+save and recover the transmit frequency. [Companion submission](https://
+patch.msgid.link/20260911154632.c06da6d18055.Iaba24acec4c5765fbad7737641
+8b17d1b863791b@changeid) |
+| 4.5 | **Record:** Exact-subject and date-limited underlying-bug
+searches found no matching stable-list discussion. The broader search
+surfaced unrelated hwsim patches. No stable-specific endorsement or
+objection was verified. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Call paths
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 5.1 Modified function | `ip6gre_xmit_ipv6()` is the sole modified
-function. |
-| 5.2 Callers | `git grep` found one direct caller,
-`ip6gre_tunnel_xmit()`, in its `ETH_P_IPV6` branch. Both IPv6 GRE and
-GRETAP register this transmit callback. GRETAP uses `ether_setup()`,
-which sets `ARPHRD_ETHER`. [Protocol dispatch](/home/sasha/linux-
-cve/net/ipv6/ip6_gre.c:895) · [GRETAP device setup](/home/sasha/linux-
-cve/net/ipv6/ip6_gre.c:1889) |
-| 5.3 Callees | After the guard, the helper conditionally prepares a
-native tunnel, handles offloads, and calls `__gre6_xmit()`. The latter
-rejects absent, non-TX, or non-IPv6 metadata before building the GRE
-header. On the old guard failure, the caller increments `tx_dropped`,
-increments `tx_errors` for valid metadata, and frees the packet.
-[Transmit error path](/home/sasha/linux-cve/net/ipv6/ip6_gre.c:914) |
-| 5.4 Reachability | In the tested path, TC `tunnel_key` attaches
-transmit metadata, `mirred` queues the Ethernet frame to the tunnel
-device, and the device transmit callback dispatches it to
-`ip6gre_xmit_ipv6()`. Linux’s own DAD worker supplies `in6addr_any` to
-`ndisc_send_ns()`, and MLD report construction has the same source
-fallback. [TC metadata action](/home/sasha/linux-
-cve/net/sched/act_tunnel_key.c:42) · [TC egress
-redirect](/home/sasha/linux-cve/net/sched/act_mirred.c:237) · [DAD
-sender](/home/sasha/linux-cve/net/ipv6/addrconf.c:4339) · [MLD
-sender](/home/sasha/linux-cve/net/ipv6/mcast.c:1829) |
-| 5.5 Sibling behavior | `ip6erspan_tunnel_xmit()` already takes its
-destination from metadata in `collect_md` mode. Its equivalent source
-comparison is confined to the native branch. [ERSPAN transmit
-path](/home/sasha/linux-cve/net/ipv6/ip6_gre.c:972) |
+| 5.1 | **Record:** The six modified functions are
+`mac80211_hwsim_monitor_rx`, `mac80211_hwsim_monitor_ack`,
+`mac80211_hwsim_tx_frame_nl`, `mac80211_hwsim_tx_frame_no_nl`,
+`mac80211_hwsim_tx`, and `hwsim_tx_info_frame_received_nl`. |
+| 5.2 | **Record:** `monitor_rx` is called by `tx_frame_no_nl` and the
+completion handler. `monitor_ack` is called by `tx` and the completion
+handler. Both `tx_frame_*` functions are called by `tx` and
+`mac80211_hwsim_tx_frame`. `tx` is a mac80211 driver callback and is
+called by `ieee80211_hwsim_wake_tx_queue`. Generic netlink and the
+virtio receive dispatcher both call the completion handler. |
+| 5.3 | **Record:** The netlink TX helper sends the frame description
+and queues the original skb. Completion unlinks the cookie-matched skb
+under the pending-queue lock, reports it to the monitor, and calls
+`ieee80211_tx_status_irqsafe()`. The monitor helpers allocate or copy a
+report skb and deliver it through `netif_rx()`. |
+| 5.4 | **Record:** The userspace path is reachable during ordinary
+wmediumd operation. Radio creation permits channel contexts with one
+channel, while wmediumd registration checks the channel count.
+Consequently, registration can succeed for a radio whose transmit path
+uses a context-specific channel. [Radio
+configuration](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6838) ·
+[Registration check](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6611) |
+| 5.5 | **Record:** The synchronous path already uses the frame’s
+selected channel. The sibling cloned-frame receive handler separately
+handles channel contexts and checks for a missing channel before its
+fallback frequency dereference. [Cloned-frame
+handler](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6488) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the checkout
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, commit
-`1a0388846138`. The Makefile agrees. The checked-out file contains the
-unconditional guard. Netlink parameter parsing zero-initializes `raddr`
-and assigns it only when a remote attribute is supplied. [Local
-guard](/home/sasha/linux-cve/net/ipv6/ip6_gre.c:834) · [Parameter
-parsing](/home/sasha/linux-cve/net/ipv6/ip6_gre.c:1755) |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted the
-upstream diff. The single hunk matched with a three-line offset. No
-edits are needed. |
-| 6.3 Alternative local fix | The path-limited history and current
-function body confirm that the earlier metadata-accounting fixes leave
-this drop in place. |
+| 6.1 | **Record:** `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. Both unsafe arguments are present in this checkout at
+lines 6444 and 6474. [Frame report](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6444) · [ACK
+report](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6474) |
+| 6.2 | **Record:** `git apply --check --index` passed for the upstream
+diff. I also applied it to a temporary copy of the exact `HEAD` sources
+and compiled the combined x86-64 `mac80211_hwsim.o`. No adaptation was
+needed. |
+| 6.3 | **Record:** A path-limited history search and direct inspection
+found no equivalent local repair. The local driver stores the cookie but
+does not save a per-frame frequency for completion. |
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 7.1 Criticality | **IMPORTANT** — IPv6 networking, specifically the
-GRE tunnel driver built by `CONFIG_IPV6_GRE`. The affected population is
-operators using metadata-driven Ethernet-over-IPv6 GRE.
-[Kconfig](/home/sasha/linux-cve/net/ipv6/Kconfig:210) |
-| 7.2 Activity | The latest 20 local `net/ipv6/` history entries include
-routing, multicast, fragmentation, and tunnel fixes. The subsystem is
-actively maintained. Blame establishes the age of this particular defect
-independently. |
+| 7.1 | **Record:** **PERIPHERAL.** `CONFIG_MAC80211_HWSIM` is the
+optional simulated-radio driver used to test the mac80211 networking
+stack. Exposure is specific to hosts using that driver. [Driver
+Kconfig](/home/sasha/linux-cve/drivers/net/wireless/virtual/Kconfig:1) |
+| 7.2 | **Record:** The subsystem is active. The latest 20 local
+virtual-wireless changes include fixes to TX status, queue draining,
+userspace message validation, and shutdown handling. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 8.1 Affected users | Systems carrying IPv6 link traffic across a
-`collect_md` `ip6gretap` device with the configured remote omitted.
-Hosts on the bridged link experience the loss. |
-| 8.2 Trigger | A valid metadata-bearing IPv6 frame arrives with inner
-source `::`, matching the omitted remote. The loss is deterministic
-under those conditions. Tunnel setup requires `CAP_NET_ADMIN` in the
-applicable namespace. Once configured, ordinary host DAD traffic reaches
-the path without any privileged action by an application. Deployment
-frequency is unknown. [Rtnetlink permission check](/home/sasha/linux-
-cve/net/core/rtnetlink.c:7068) |
-| 8.3 Severity | **MEDIUM** — silent, repeatable loss of control
-traffic. If a DAD solicitation cannot reach a peer that already owns the
-address, the sender can complete DAD without learning about that peer.
-The VM test measured packet loss and recovery. An actual duplicate
-assignment in production was not reported. |
-| 8.4 Trade-off | **High benefit for affected links, low regression
-risk.** DAD depends on these probes crossing the link. The change is
-confined to one predicate, the author tested both boundaries of the
-exemption, and the local tree has the downstream metadata and routing
-checks. |
+| 8.1 | **Record:** The affected population is hwsim users monitoring
+simulated wireless traffic, including test hosts running wmediumd with
+channel-context radios. |
+| 8.2 | **Record:** A valid TX completion can reach the dereference when
+the radio-wide channel is NULL, the monitor is running, and report
+allocation succeeds. This follows from the configured state without a
+timing race. Wmediumd registration requires `CAP_NET_ADMIN` in the
+relevant network namespace’s owning user namespace, and ordinary netlink
+completions must match the registered sender. Incident frequency and
+independent unprivileged setup are unverified. [Netlink
+permissions](/home/sasha/linux-cve/net/netlink/genetlink.c:1186) |
+| 8.3 | **Record:** **CRITICAL under the requested oops
+classification.** The handler can dereference NULL in kernel context. A
+host panic was not observed, and the evidence does not establish
+privilege escalation or data corruption. |
+| 8.4 | **Record:** Benefit is high for affected test hosts. Risk is low
+because the patch carries one scalar through existing per-skb storage,
+preserves the cookie and queue locking, and leaves the userspace
+interface intact. |
 
 ### Phase 9 — Stable decision
 
-**9.1 Record:** The evidence for backporting is the measured before-and-
-after result, the exact faulty comparison in v7.3.6, maintainer review,
-verified control cases, and clean applicability. The counterweights are
-the narrow configuration, the absence of a reported production incident,
-and the reviewer’s view that this longstanding behavior was not a
-regression. I did not build or boot a patched v7.3.6 kernel. The runtime
-evidence is the author’s published test.
+**9.1 Record:** The evidence for backporting is a reachable kernel fault
+in local code, correct per-frame frequency reporting, a clean
+application, and successful build and focused data-path checks. The
+considerations against are limited exposure and the absence of an end-
+to-end runtime test. Independent incident frequency and external testing
+remain unverified.
 
-**9.2 Record:** I applied the requested criteria against the checkout’s
-[stable kernel rules](/home/sasha/linux-
+| 9.2 Record: stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS.** The selected TX frequency
+survives through completion. The driver compiled, and a focused test
+verified frame and ACK frequency reporting across status clearing. |
+| Fixes a real user-affecting bug | **PASS.** A supported hwsim
+configuration reaches a NULL channel dereference with the monitor
+running. |
+| Important issue | **PASS.** Kernel oops in the simulated-radio
+transmit-status path. |
+| Small and contained | **PASS.** One driver file, 26 changed lines, 92
+lines including ordinary diff context. |
+| No new feature or API | **PASS.** The patch changes driver-private
+storage and internal helper arguments. |
+| Applies to this tree | **PASS.** Exact upstream diff accepted and
+patched driver object built on v7.3.6. |
+
+**9.3 Record:** No exception category is needed. This qualifies as an
+ordinary crash fix under the [local stable rules](/home/sasha/linux-
 cve/Documentation/process/stable-kernel-rules.rst:8).
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The destination comes from
-metadata. The VM test covered the repaired case and both boundaries of
-the condition. |
-| Fixes a real user-visible bug | PASS | Five valid frames were dropped
-before the fix. Transmission succeeded afterward. |
-| Important issue | PASS | Losing DAD probes can hide an address
-conflict across the link. |
-| Small and contained | PASS | One function, one hunk, `+6/−1` including
-the comment. |
-| No new feature or API | PASS | Only an existing packet-rejection
-condition changes. |
-| Applies to the local tree | PASS | The exact upstream diff passed `git
-apply --check`. |
-
-**9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
-documentation exception is needed.
-
-**9.4 Record:** The reproduced loss of required link traffic and the
-tested scope of the correction justify backporting this commit to
-v7.3.6.
+**9.4 Record:** Backport the candidate alone to v7.3.6. The companion
+patch is unnecessary for this fix.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the supplied subject and body against `git show
-f3f5d7ab19b5`. Verified the four committed trailers and checked the
-three cited RFC sections. |
-| 2 | Inspected the patch and `--numstat`, read the local transmit and
-route-loop paths, and evaluated the old and new guards across eight
-input combinations. Exactly one changed. `git show --check` found no
-whitespace errors. |
-| 3 | Used line-limited blame, inspected both introducing commits, and
-checked ancestry against `HEAD` and adjacent release tags. Reviewed
-path-limited file, function, and author histories and the applicable
-`MAINTAINERS` entries. |
-| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`, read the five-message thread,
-and retrieved the related drop-reason discussion with `b4 mbox`. Direct
-archive requests returned HTTP 403, and `/tmp` inode exhaustion
-prevented a temporary mbox. Streaming through `b4` recovered the
-messages. After initializing the `b4` search configuration, both stable-
-list queries returned the original thread. |
-| 5 | Used `git grep` and source inspection to trace TC metadata
-attachment, egress redirect, device operations, IPv6 dispatch, drop
-accounting, and encapsulation. Checked the DAD and MLD senders and the
-ERSPAN sibling implementation. |
-| 6 | Checked `git describe HEAD`, the Makefile, current source, and
-related local commits. The forward patch dry-run succeeded at a three-
-line offset. `git diff HEAD` confirmed the target file was unchanged by
-the investigation. |
-| 7 | Checked Kconfig, Makefile object selection, maintainer coverage,
-and the latest 20 path-limited IPv6 history entries. |
-| 8 | Checked rtnetlink permissions, kernel-generated DAD traffic, the
-reported packet counters, and the control tests. Production prevalence,
-a production address collision, and a local runtime rerun remain
-unverified. |
-| 9 | Read the checkout’s stable rules, verified the candidate in
-mainline history, and assessed the six criteria against the local
-implementation and published test. |
+- **Phase 1:** Located the upstream object by path-limited subject
+  search and read its full message and trailers with `git show`. The
+  initial searches of local `master` and `HEAD` had no subject match.
+  The mainline release-candidate history supplied the exact object.
+- **Phase 2:** Read the complete diff, counted its hunks and context,
+  and checked the frequency type, radiotap fields, private-array
+  capacity, and status-clearing implementation against the checkout.
+- **Phase 3:** Ran line-limited `git blame`, inspected the originating
+  diffs, checked ancestry against `HEAD` and the bounding release tags,
+  and searched path-limited file, author, and function history.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both
+  archived messages. Direct HTML retrieval failed, but the public-inbox
+  mbox endpoint returned the thread and answered the wireless and stable
+  searches.
+- **Phase 5:** Traced definitions, callers, pending-queue operations,
+  radio configuration, sender checks, and virtio dispatch in the source.
+  Semcode was unavailable, so the call review used repository searches
+  and direct source reads.
+- **Phase 6:** Verified the tag, commit, Makefile version, exact
+  application against the index and worktree, and successful build of
+  the combined driver object from patched temporary sources. The tracked
+  driver files remained untouched.
+- **Phase 7:** Checked `MAINTAINERS`, driver Kconfig, hwsim
+  documentation, and the latest 20 path-limited subsystem changes.
+- **Phase 8:** Checked the monitor-running and allocation guards,
+  channel selection, netlink capability check, and registered-sender
+  check. A focused userspace test using the local kernel types, the
+  patch’s frequency operations, and the actual status-clearing helper
+  passed two pairs of frequencies completed in reverse order. Both frame
+  and ACK fields retained the expected values.
+- **Phase 9:** Compared the results with the checkout’s stable rules.
+  **Unverified:** end-to-end wmediumd execution on a booted patched
+  kernel, an independently observed crash or panic, and the number of
+  affected users.
 
 **YES**
 
- net/ipv6/ip6_gre.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../wireless/virtual/mac80211_hwsim_main.c    | 26 ++++++++++---------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
-diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-index 6747b43a2e697..b68afe534fadf 100644
---- a/net/ipv6/ip6_gre.c
-+++ b/net/ipv6/ip6_gre.c
-@@ -831,7 +831,12 @@ static inline int ip6gre_xmit_ipv6(struct sk_buff *skb, struct net_device *dev)
- 	__u32 mtu;
- 	int err;
+diff --git a/drivers/net/wireless/virtual/mac80211_hwsim_main.c b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
+index bcc24eb87107d..7b9843dc233af 100644
+--- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
++++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
+@@ -1337,7 +1337,7 @@ mac80211_hwsim_get_tx_rate(struct ieee80211_hw *hw,
  
--	if (ipv6_addr_equal(&t->parms.raddr, &ipv6h->saddr))
-+	/* The outer destination of a collect_md tunnel comes from the
-+	 * metadata, so raddr is not its exit point, and hosts on the link
-+	 * bridged into an L2 one do send from :: (DAD, early MLD).
-+	 */
-+	if (!(t->parms.collect_md && dev->type == ARPHRD_ETHER) &&
-+	    ipv6_addr_equal(&t->parms.raddr, &ipv6h->saddr))
- 		return -1;
+ static void mac80211_hwsim_monitor_rx(struct ieee80211_hw *hw,
+ 				      struct sk_buff *tx_skb,
+-				      struct ieee80211_channel *chan)
++				      u32 freq)
+ {
+ 	struct mac80211_hwsim_data *data = hw->priv;
+ 	struct sk_buff *skb;
+@@ -1369,7 +1369,7 @@ static void mac80211_hwsim_monitor_rx(struct ieee80211_hw *hw,
+ 	hdr->rt_tsft = __mac80211_hwsim_get_tsf(data);
+ 	hdr->rt_flags = 0;
+ 	hdr->rt_rate = bitrate / 5;
+-	hdr->rt_channel = cpu_to_le16(chan->center_freq);
++	hdr->rt_channel = cpu_to_le16(freq);
+ 	flags = IEEE80211_CHAN_2GHZ;
+ 	if (txrate && txrate->flags & IEEE80211_RATE_ERP_G)
+ 		flags |= IEEE80211_CHAN_OFDM;
+@@ -1387,8 +1387,7 @@ static void mac80211_hwsim_monitor_rx(struct ieee80211_hw *hw,
+ }
  
- 	if (!t->parms.collect_md &&
+ 
+-static void mac80211_hwsim_monitor_ack(struct ieee80211_channel *chan,
+-				       const u8 *addr)
++static void mac80211_hwsim_monitor_ack(u32 freq, const u8 *addr)
+ {
+ 	struct sk_buff *skb;
+ 	struct hwsim_radiotap_ack_hdr *hdr;
+@@ -1410,7 +1409,7 @@ static void mac80211_hwsim_monitor_ack(struct ieee80211_channel *chan,
+ 					  (1 << IEEE80211_RADIOTAP_CHANNEL));
+ 	hdr->rt_flags = 0;
+ 	hdr->pad = 0;
+-	hdr->rt_channel = cpu_to_le16(chan->center_freq);
++	hdr->rt_channel = cpu_to_le16(freq);
+ 	flags = IEEE80211_CHAN_2GHZ;
+ 	hdr->rt_chbitmask = cpu_to_le16(flags);
+ 
+@@ -1735,6 +1734,9 @@ static void mac80211_hwsim_tx_frame_nl(struct ieee80211_hw *hw,
+ 	if (nla_put_u64_64bit(skb, HWSIM_ATTR_COOKIE, cookie, HWSIM_ATTR_PAD))
+ 		goto nla_put_failure;
+ 
++	/* track the frequency */
++	info->rate_driver_data[1] = (void *)(uintptr_t)channel->center_freq;
++
+ 	genlmsg_end(skb, msg_head);
+ 
+ 	if (hwsim_virtio_enabled) {
+@@ -1912,7 +1914,7 @@ static bool mac80211_hwsim_tx_frame_no_nl(struct ieee80211_hw *hw,
+ 
+ 	mac80211_hwsim_write_tsf(data, skb, sim_tsf);
+ 
+-	mac80211_hwsim_monitor_rx(hw, skb, chan);
++	mac80211_hwsim_monitor_rx(hw, skb, chan->center_freq);
+ 
+ 	memset(&rx_status, 0, sizeof(rx_status));
+ 	rx_status.flag |= RX_FLAG_MACTIME_START;
+@@ -2276,7 +2278,7 @@ static void mac80211_hwsim_tx(struct ieee80211_hw *hw,
+ 	ack = mac80211_hwsim_tx_frame_no_nl(hw, skb, channel);
+ 
+ 	if (ack && skb->len >= 16)
+-		mac80211_hwsim_monitor_ack(channel, hdr->addr2);
++		mac80211_hwsim_monitor_ack(channel->center_freq, hdr->addr2);
+ 
+ 	ieee80211_tx_info_clear_status(txi);
+ 
+@@ -6397,6 +6399,7 @@ static int hwsim_tx_info_frame_received_nl(struct sk_buff *skb_2,
+ 	int i;
+ 	unsigned long flags;
+ 	bool found = false;
++	u32 freq;
+ 
+ 	if (!info->attrs[HWSIM_ATTR_ADDR_TRANSMITTER] ||
+ 	    !info->attrs[HWSIM_ATTR_FLAGS] ||
+@@ -6442,7 +6445,9 @@ static int hwsim_tx_info_frame_received_nl(struct sk_buff *skb_2,
+ 	if (!found)
+ 		goto out;
+ 
+-	mac80211_hwsim_monitor_rx(data2->hw, skb, data2->channel);
++	txi = IEEE80211_SKB_CB(skb);
++	freq = (uintptr_t)txi->rate_driver_data[1];
++	mac80211_hwsim_monitor_rx(data2->hw, skb, freq);
+ 
+ 	/* Tx info received because the frame was broadcasted on user space,
+ 	 so we get all the necessary info: tx attempts and skb control buff */
+@@ -6451,8 +6456,6 @@ static int hwsim_tx_info_frame_received_nl(struct sk_buff *skb_2,
+ 		       info->attrs[HWSIM_ATTR_TX_INFO]);
+ 
+ 	/* now send back TX status */
+-	txi = IEEE80211_SKB_CB(skb);
+-
+ 	ieee80211_tx_info_clear_status(txi);
+ 
+ 	for (i = 0; i < IEEE80211_TX_MAX_RATES; i++) {
+@@ -6472,8 +6475,7 @@ static int hwsim_tx_info_frame_received_nl(struct sk_buff *skb_2,
+ 	if (!(hwsim_flags & HWSIM_TX_CTL_NO_ACK) &&
+ 	   (hwsim_flags & HWSIM_TX_STAT_ACK)) {
+ 		if (skb->len >= 16)
+-			mac80211_hwsim_monitor_ack(data2->channel,
+-						   hdr->addr2);
++			mac80211_hwsim_monitor_ack(freq, hdr->addr2);
+ 		txi->flags |= IEEE80211_TX_STAT_ACK;
+ 	}
+ 
 -- 
 2.53.0
 
