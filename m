@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875112;
-	b=CcOy40S6rWhoC7UM1/1LkOyOQonWFFLczMoDGfIIoKQYbABjZSC55aujejf9iyrsD0v2
-	 ZxXKvw3S9ytZ3Adqdkel4uXEh5bvZoHwU3+ugs3Bopy/ctp7K/tV5otpAPSuSAbsyMRTP
-	 7fDa1Wz1wdEwFtLawDRuLoX7+juMjY3evpGPfGLg4WBpPBWt5jw9JK4DDXw3ROlu+DDoL
-	 SWV+jO+TsrgWHfSNRL4dFd0y75rEbc88Y/iA874c0jIvRhnXfsLjRSEfQw+Kjq6PYTG7H
-	 LDorfyI41m27LfN00LxvhfHj/rWZFWqsGlTDMn5APNWpIq/VY+zGroIi96rtpkrAPcQ==
+	t=1797875104;
+	b=gP4dMCIQdR0cDYIkLjHl6YvsQS3nPTEwMIvCV26/lmCic43qC8oAmy3x3sux5p05LZ70
+	 1A54jgLBGFWHc50OVs5LuFLq9zeTjnuGGok5nECOsUvRMOCqSF0iPWQOj22iEBsSiAeiQ
+	 SGGPX+KEpCkAdYda3u3a946DM0fIDUv7xbF36v1WNTzdrexQLHcv3xe9XoSLUikWw7rnr
+	 HlxxKy7opAQ1j8LsMmtewuEfygk8ds6TNssdhoYbgyKAo/6c2/aEc3snUuq4aTfDY68Oz
+	 c9EviutYcXBA20nD0NE8+FUaZg0nFoAmLoSZqM2amW9J3+6tM+f0d3IVb/4nWizt+Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875104;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ama4NqCgmVpkfxiVgolVYfoRn1f1MlxemV5JxtqFQY4=;
-	b=DrhxertwMkR1xPsc1vaWko7KLmCvJ/h6ywH1+llU6LNQ6KeBwvDNNK18gJ0lNYH6pXhk
-	 hbcaZxGbEYW3std8/tE08grnCr4sFjbperbiQsFpZmHa3ltPBhr+XArzS8doJUHQnV3b5
-	 vhI6ZvMJ27RXacdDXHSIchpguTaUr3xnKQjcNBd8XH1O1dHGeaD8rVwQp52XkRkBmLzjV
-	 r+ajWs0Mrbweuiamr/2T2kwzhiGIOZrf4FkV355zr9qxvOQ0cnYGPelKrDI6peffJ+zpQ
-	 9EbQMNs1Lp2r6g8p9E1As96vEHXCG/ZMCA9apGSL19AV1/eykHVFXrq1272HNxY81Ug==
+	bh=ilr9pxDRvXncEya6IqxLaARmENm61M5VUVIkOSzlMtw=;
+	b=M5VEVMIUJU2dF2C+T9cWeQofwAejMRhqE5GJceeSSu4M0HfDHx0mbcnhfRkwSTrjRN1h
+	 wtvoxNlMHjmIDxdvw2GQtVM2ATf3oW8yMlS7kH5FGbHlqRC9Jjwe1fpQ8YMtnV8zQuSGY
+	 n80S0XwOOluj6lLApj9sL5ACr+tFIiGjhPZ4jG5LlC1cc3a4RgL8wNsE+13A48wA8iKNm
+	 OVWeoxx5Y6DSD8BdrMsGuD8zezvhLQMHqDA6rWTKWbBmrN10Agbcsq9DA78gYQnZ1JW0y
+	 smXbRnRuyMypJFDKnPg+HGt7vK8Hh8E6iE8kcc2BZJ1zDX6Ee8gLeaLT7vMk3nSfs/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NnNBrLP9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WU1ftt/v";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C920D617E577;
-	Mon, 21 Dec 2026 17:45:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E2860CC0B1;
+	Mon, 21 Dec 2026 17:45:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NnNBrLP9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FC5B1F000DD;
-	Mon, 21 Dec 2026 17:45:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WU1ftt/v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 334041F000E8;
+	Mon, 21 Dec 2026 17:45:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875112;
-	bh=ama4NqCgmVpkfxiVgolVYfoRn1f1MlxemV5JxtqFQY4=;
+	s=k20260515; t=1797875104;
+	bh=ilr9pxDRvXncEya6IqxLaARmENm61M5VUVIkOSzlMtw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NnNBrLP9RsaSYl734QpBgJOHrOtahRPnT6uB0XvmWex1UqwMa7NX0svDWf1xl0t70
-	 ITRHJKIKw/o0s7WIjIucqkiN7ep2x9MfLslumB+lZjNqCbW0isjbKHZM2/9jSjyAVQ
-	 AMI9qATrQMtYpQJPfAwB4NDEh94Gpw5kowfLj8Hsk2tSUsHWKdJR5KV9s8SVQEMHKd
-	 UMyxq0gkwV9IeDuW7kqtlU3Ah3gRTv6WdrKHZmCYEosaV7+6nkAwnPa1fwqwC4dbRW
-	 YXI8O50cT8XTQfxSjwrVtQxZQX1Ypgeack7KLZlq5Q6DfYeIYCS0d/f6763c48vBc/
-	 JHl547JY6Zdsg==
+	b=WU1ftt/vM74Zu9oeoc/TXU2QrbAe/ANEX9CbdkseCU241MCEaZUqW1QO7zAmSFuOk
+	 ZtoCxfH39FH6Let09DwPSN77xU6KY0MGpk0um6F21XM1b2ng4Ln844jL6kcFrn5TZa
+	 D+JkpKc0UGBeXT+hackfRJrwtjMcI1QtZXvgDF4rvVbAJj2JiAcNlxeToDZNU/fKEI
+	 UxHzNVBkBMJwLMWSGppV5LzLAhIUAcBgM2GjpE+NHV04HOkNjnibO8lAzzZlEeoDbX
+	 //t9lpc7BO7nWFjvFnC+8OUrn9opveVzWsQTosE3yOilha4YnydL0Y0zoYzTLNG+uU
+	 UzshHAWNpGcgA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Peter Zijlstra <peterz@infradead.org>,
-	dangyuyan0427@gmail.com,
-	vineash <vineash30640@gmail.com>,
+Cc: Rosen Penev <rosenp@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mingo@redhat.com,
-	acme@kernel.org,
-	linux-perf-users@vger.kernel.org,
+	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] perf: Fix refcount_t underflow / UAF in detach_task_ctx_data()
-Date: Mon, 21 Dec 2026 12:06:03 -0500
-Message-ID: <20261221171316.1184659-1048-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] dmaengine: bestcomm: use devm_platform_get_and_ioremap_resource() to simplify code
+Date: Mon, 21 Dec 2026 12:05:58 -0500
+Message-ID: <20261221171316.1184659-1043-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,398 +70,397 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Peter Zijlstra <peterz@infradead.org>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit 4ce5a917c2c09bdf0891365634514a9461629045 ]
+[ Upstream commit 0a8dda0a15d3926422d286567f945a05328a4ac6 ]
 
-Both Yuyan and Vineash found a refcount underflow race between
-__detach_global_ctx_data() and perf_event_exit_task(); both can observe
-cd->global and cause a double decrement.
+Replace the open-coded resource lookup, request_mem_region, ioremap and
+the manual iounmap/release_mem_region cleanup in probe/remove with the
+managed devm_platform_get_and_ioremap_resource() helper. This removes the
+now-unused error-unmap/release paths and simplifies probing.
 
-  CPU0                               CPU1 (task T exiting)
-  __detach_global_ctx_data()
-    cd->global = 0;
-    detach_task_ctx_data(T)
-      refcount_dec_and_test() == true
-                                     perf_event_exit_task(T)
-                                       detach_task_ctx_data(T)
-                                         cd = T->perf_ctx_data;
-                                         // still set: underflow
-                                         refcount_dec_and_test()
-      try_cmpxchg(&T->perf_ctx_data,
-                  &cd, NULL)
+Fix a resource size mismatch between allocating and freeing where
+request_mem_region() and release_mem_region() hopefully use the same size
+but is not guarenteed.
 
-The observation is that since the task is exiting the refcount is immaterial,
-the ctx data needs to get freed unconditionally. So ignore the refcount and
-simply free the data on the exit path.
-
-Reported-by: dangyuyan0427@gmail.com
-Reported-by: vineash <vineash30640@gmail.com>
-Tested-by: vineash <vineash30640@gmail.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Link: https://patch.msgid.link/20261208093645.GT2668564@noisy.programming.kicks-ass.net
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260915072853.58587-1-rosenp@gmail.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit should be backported to this 7.3.6 tree. It closes a
-syzkaller-reproducible `refcount_t` underflow in perf that becomes a
-kernel BUG when data-corruption checks are enabled, and the vulnerable
-code is present here unchanged.
+**Backport `0a8dda0a15d3` to the checked-out Linux 7.3.6 tree.** Four
+in-tree MPC5200 hardware descriptions reserve `0x80` bytes for BestComm.
+The driver tries to release `0x84` bytes on removal and on two probe
+failure paths. The kernel requires an exact range match, so the
+reservation survives cleanup and a subsequent probe fails with `-EBUSY`.
+I verified the size on a PowerPC build, tested the release behavior with
+a synthetic resource, and compile-tested the backport. [Local
+driver](/home/sasha/linux-cve/drivers/dma/bestcomm/bestcomm.c:413) ·
+[Resource release implementation](/home/sasha/linux-
+cve/kernel/resource.c:1409)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1**
-Record: [perf] [Fix] refcount underflow / use-after-free in
-`detach_task_ctx_data()`.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `dmaengine: bestcomm`. Action verb `use`. The
+stated intent is to simplify probe and removal with
+`devm_platform_get_and_ioremap_resource()`. |
+| 1.2 Tags | `Signed-off-by: Rosen Penev <rosenp@gmail.com>`, `Reviewed-
+by: Frank Li <Frank.Li@nxp.com>`, `Link:
+https://patch.msgid.link/20260915072853.58587-1-rosenp@gmail.com`,
+`Signed-off-by: Vinod Koul <vkoul@kernel.org>`. These are all the
+trailers. |
+| 1.3 Body | The author identifies different sources for the reservation
+and release lengths. The message gives no affected version, field
+report, stack trace, or reproduction. The local code establishes the
+failed-release and reprobe consequences. |
+| 1.4 Hidden fix | The simplification also repairs a resource leak. The
+mismatch described as possible in the message is present in the checked-
+out board descriptions. |
 
-**Step 1.2**
-Record: Reported-by: dangyuyan0427@gmail.com; Reported-by: vineash
-<vineash30640@gmail.com>; Tested-by: vineash; Signed-off-by: Peter
-Zijlstra (Intel); Link: https://patch.msgid.link/20261208093645.GT266856
-4@noisy.programming.kicks-ass.net. No Fixes: tag and no Cc: stable
-(expected for this review). Two reporters, one independent tester,
-author is the perf maintainer.
+### Phase 2 — Diff and mechanism
 
-**Step 1.3**
-Record: `__detach_global_ctx_data()` and `perf_event_exit_task()` can
-both see `cd->global` and each call `refcount_dec_and_test()` on the
-same `perf_ctx_data`. The second decrement underflows. On task exit the
-refcount no longer matters, so the exit path frees the object directly.
-The public report (yy d, 8 Dec 2026) is a syzkaller crash on v7.4-rc6:
-`refcount_t: underflow; use-after-free` and `kernel BUG at
-lib/refcount.c:37`, reproducible in about two seconds from
-`perf_event_open`. The stack is `__free_event` →
-`detach_global_ctx_data` → `__detach_global_ctx_data` →
-`detach_task_ctx_data`, racing with task exit. The reporter stated that
-this `kernel/events/core.c` logic was still unfixed in linux-next
-(next-20261204).
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/dma/bestcomm/bestcomm.c`, with 10
+additions and 35 deletions. The modified functions are
+`mpc52xx_bcom_probe()` and `mpc52xx_bcom_remove()`. |
+| 2.2 Hunks | **1.** Drops the unused OF address header. **2.** Obtains,
+reserves, and maps memory resource 0 before taking the OF node reference
+or initializing SRAM. **3.** Stores the returned mapping and physical
+base, replacing the manual acquisition block, and redirects engine-init
+failure to the existing cleanup. **4.** Deletes the manual probe-error
+unmap and release. **5.** Deletes the manual remove-time unmap and
+release. |
+| 2.3 Mechanism | **MMIO reservation leak.** `__release_region()`
+compares both endpoints. Releasing 132 bytes cannot remove the 128-byte
+reservation. It emits `Trying to free nonexistent resource` and leaves
+the range busy. The managed helper reserves the DT length and records
+that same start and length for release. [Resource
+manager](/home/sasha/linux-cve/kernel/resource.c:1409) · [Managed
+reservation](/home/sasha/linux-cve/kernel/resource.c:1759) |
+| 2.4 Quality and risk | The substantive changes are earlier acquisition
+and a 128-byte mapping on the checked boards. BestComm’s register
+accesses fit that range. Lite5200 resume does access the final
+`PTDDebug` word at offset `0x80`, but obtains its own mapping of the
+larger register block. Engine shutdown still runs while the driver
+mapping is valid. [Register layout](/home/sasha/linux-
+cve/arch/powerpc/include/asm/mpc52xx.h:77) · [Suspend
+mapping](/home/sasha/linux-
+cve/arch/powerpc/platforms/52xx/lite5200_pm.c:71) |
 
-**Step 1.4**
-Record: This is an explicit bug fix, not a cleanup disguised as one.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The original driver, `2f9ea1bde0d1`, used `sizeof` on both
+sides. **`b5961f86802a` introduced the mismatch** by changing only the
+request to `resource_size()`. Its message explains that the structure
+has an extra undocumented field. Ancestry places the change after v3.8,
+in v3.9-rc1, and in local `HEAD`. |
+| 3.2 Fixes tag | No `Fixes:` trailer. Blame and the introducing diff
+independently identify `b5961f86802a`. |
+| 3.3 File history | Local history includes allocator conversions and
+platform remove-callback changes. The one source difference between
+local `HEAD` and the candidate’s parent is an error-path `bcom_eng =
+NULL` added by `140ebb6d10559`. |
+| 3.4 Author | Path-limited history shows Rosen Penev is a repeat DMA
+contributor, including BestComm ATA and `gen_bd` changes. The local
+maintainer file lists Vinod Koul as DMA maintainer and Frank Li as
+reviewer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:7700) |
+| 3.5 Prerequisites | The platform helper and its devres implementation
+exist locally. The pointer reset is an independent fix. The MMIO change
+builds and applies through a three-way merge without importing it. |
 
-**Step 2.1**
-Record: `kernel/events/core.c` only. Upstream diff is +11/−1 in
-`detach_task_ctx_data()`. Single-function change.
+### Phase 4 — Mailing-list investigation
 
-**Step 2.2**
-Record: Before, any caller that observed a non-NULL `perf_ctx_data`
-dropped the refcount and freed only when it hit zero. After, a missing
-`cd` still returns. If `p == current` and `PF_EXITING` is set, the
-function leaves the RCU section without touching the refcount and still
-publishes NULL with `try_cmpxchg` before `perf_free_ctx_data_rcu()`.
-Every other caller keeps `refcount_dec_and_test()`.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched v5 by patch ID. `-a`
+found two postings under the final subject. Searching the earlier
+subject located v1–v3; the September 9 posting identifies itself as v4
+in its changelog. Vinod requested a rebase when that posting failed to
+apply. Frank reviewed v5, and the maintainer’s reply identifies the
+exact upstream commit. No outstanding objection appeared in the v5
+thread. [Earlier review]‌(https://lore.kernel.org/all/20260909232623.893
+21-1-rosenp@gmail.com/T/) · [v5 thread](https://lore.kernel.org/all/2026
+0915072853.58587-1-rosenp@gmail.com/T/) |
+| 4.2 Reviewers | `b4 dig -w` identified Rosen Penev, Vinod Koul, Frank
+Li, `dmaengine@vger.kernel.org`, and `linux-kernel@vger.kernel.org`.
+Frank supplied the review trailer. |
+| 4.3 Bug report | The commit link leads to the patch. Earlier
+correspondence discussed the size mismatch. I found no independent
+hardware failure report, affected-user count, or hardware test result.
+[Early discussion](https://lore.kernel.org/all/20260823044900.11466-1-
+rosenp@gmail.com/T/) |
+| 4.4 Series | An earlier proposal bundled IRQ handling. Frank requested
+that it be split out. The final submission is one patch and changes no
+IRQ handling. [Original proposal and review](https://lore.kernel.org/all
+/20260817004500.59251-1-rosenp@gmail.com/T/) |
+| 4.5 Stable discussion | The stable-list search found discussions about
+BestComm engine-pointer publication and SRAM allocation. I found no
+nomination or objection specific to this MMIO mismatch in the results or
+review threads. |
 
-**Step 2.3**
-Record: Reference-counting / use-after-free race. Two paths dropped the
-single global reference. `refcount_dec_and_test()` on a count that is
-already 0 takes the `REFCOUNT_SUB_UAF` path in `lib/refcount.c`
-(`"underflow; use-after-free"`). `try_cmpxchg` still allows only one
-caller to schedule the RCU free. Peter’s explanation on the list: per-
-task users sit in `cd->refcount`, CPU-wide users sit in
-`global_ctx_data_ref` and add one counted reference marked `cd->global`.
-On task exit the task is going away, so that per-task buffer can be
-freed unconditionally.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.4**
-Record: The condition matches the real exit caller.
-`perf_event_exit_task()` does `WARN_ON_ONCE(task != current)`, and
-`do_exit()` calls `exit_signals()` (which sets `PF_EXITING` in
-`kernel/signal.c`) before `perf_event_exit_task()`. Operator precedence
-makes `p == current && p->flags & PF_EXITING` mean `(p == current) &&
-(p->flags & PF_EXITING)`. The setuid `exec` path also calls
-`perf_event_exit_task()` (`fs/exec.c`) but does not set `PF_EXITING`, so
-that path still balances the refcount. Regression risk is low: the free
-stays behind the existing `try_cmpxchg`, and the object is released with
-`call_rcu` while the global walk holds RCU.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The diff changes the platform probe and remove
+callbacks. `bcom_engine_cleanup()` appears as hunk context. |
+| 5.2 Callers | `mpc52xx_bcom_of_platform_driver` registers both
+callbacks. The platform bus invokes them through `platform_probe()` and
+`platform_remove()` during binding and detachment. [Driver
+registration](/home/sasha/linux-cve/drivers/dma/bestcomm/bestcomm.c:487)
+· [Platform dispatch](/home/sasha/linux-
+cve/drivers/base/platform.c:1481) |
+| 5.3 Callees | Probe initializes SRAM and the engine. Engine SRAM
+allocation can return `-ENOMEM` after register reservation. Remove stops
+the tasks and cleans up SRAM. The driver core releases managed resources
+after remove and during failed-probe cleanup. [Engine
+initialization](/home/sasha/linux-
+cve/drivers/dma/bestcomm/bestcomm.c:274) · [Driver-core
+cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) |
+| 5.4 Reachability | MPC52xx platform population creates the OF device
+and translates its `reg` property into a platform resource.
+Administrative sysfs unbind/rebind reaches the callbacks.
+`CONFIG_DEBUG_TEST_DRIVER_REMOVE` also performs probe/remove/probe
+automatically when enabled. [Platform population](/home/sasha/linux-
+cve/arch/powerpc/platforms/52xx/mpc52xx_common.c:99) · [OF
+resources](/home/sasha/linux-cve/drivers/of/platform.c:97) · [Driver-
+core reprobe](/home/sasha/linux-cve/drivers/base/dd.c:740) |
+| 5.5 Similar code | The sibling SRAM allocator already releases the
+requested DT length on both its error and normal cleanup paths. The two
+mismatched releases are in the BestComm register handling. [SRAM
+resource handling](/home/sasha/linux-cve/drivers/dma/bestcomm/sram.c:67)
+|
 
-## Phase 3: Git history
+### Phase 6 — Applicability to this checkout
 
-**Step 3.1**
-Record: `detach_task_ctx_data()` was introduced by `506e64e710ff95`
-(“perf: attach/detach PMU specific data”, Kan Liang, 14 Mar 2025,
-committed by Peter Zijlstra). `git describe` on that commit is `perf-
-urgent-2025-03-07-52-g506e64e710ff9`. It is an ancestor of `v7.3.6`.
+| Step | Record: |
+|---|---|
+| 6.1 Local bug | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`; the Makefile agrees. The driver contains both faulty
+releases. `charon.dts`, `lite5200.dts`, `tqm5200.dts`, and
+`mpc5200b.dtsi` each specify `reg = <0x1200 0x80>`. PowerPC compile-time
+assertions confirmed `sizeof(struct mpc52xx_sdma) == 0x84` and
+`offsetof(…, PTDDebug) == 0x80`. [MPC5200B device
+tree](/home/sasha/linux-cve/arch/powerpc/boot/dts/mpc5200b.dtsi:168) |
+| 6.2 Backport difficulty | **Minor context difference.** Default `git
+apply --check` failed on the absent pointer-reset line. `git apply -C2`
+and an independent three-way file merge produced the same backport. I
+compared that result with upstream and compiled it using
+`mpc5200_defconfig`. |
+| 6.3 Existing fixes | The local driver still requests the DT length and
+releases the structure length at both sites. File history and direct
+inspection found no equivalent fix. |
 
-**Step 3.2**
-Record: No Fixes: tag. The race depends on both the exit call and
-`__detach_global_ctx_data()` clearing `cd->global` and then calling
-`detach_task_ctx_data()`. That shape was already present before Namhyung
-Kim’s `da45c8d5f05143` (11 Feb 2026, “perf/core: Simplify
-__detach_global_ctx_data()”), which only moved the detach inside the RCU
-walk. `da45c8d5f05143` is an ancestor of `v7.3.6`.
+### Phase 7 — Subsystem context
 
-**Step 3.3**
-Record: Related history on this file includes `b455bcb135026` (“perf:
-Fix UAF in attach_task_ctx_data()”) and `cca4980630b3c` (“perf/core: Fix
-a refcount leak in attach_perf_ctx_data()”), both ancestors of `v7.3.6`.
-This patch is a single change, not part of a numbered series. Between
-the fix (`4ce5a917c2c09`, committed 10 Dec 2026) and `v7.4` there is no
-later change to this function. `4ce5a917c2c09` is an ancestor of `v7.4`
-(`v7.4-rc5-297-g4ce5a917c2c09`) and is not an ancestor of `v7.3.6` or
-`v7.3.10`.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** in kernel-wide scope, but important
+on MPC5200. Its on-chip FEC Ethernet driver depends on BestComm and
+acquires both RX and TX DMA tasks during probe. [BestComm
+Kconfig](/home/sasha/linux-cve/drivers/dma/bestcomm/Kconfig:6) · [FEC
+probe](/home/sasha/linux-
+cve/drivers/net/ethernet/freescale/fec_mpc52xx.c:872) |
+| 7.2 Activity | The latest 20 path-limited commits show active
+maintenance across DMA. Local BestComm history is comparatively sparse,
+and its register-release expressions survived the intervening changes. |
 
-**Step 3.4**
-Record: Peter Zijlstra maintains this code (he committed the original
-attach/detach work and this fix into `perf/urgent`).
+### Phase 8 — Impact and risk
 
-**Step 3.5**
-Record: No prerequisite commit is missing. `git diff --stat v7.3.6
-4ce5a917c2c09^ -- kernel/events/core.c` is 352 insertions and 122
-deletions elsewhere in the file, but `detach_task_ctx_data()`,
-`__detach_global_ctx_data()`, and the exit-path call in `v7.3.6` match
-the pre-fix code the patch edits. The patch uses only `PF_EXITING`,
-`current`, `scoped_guard(rcu)`, and `refcount_dec_and_test()`, all
-already present.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Platform- and configuration-specific.
+`CONFIG_PPC_BESTCOMM` depends on `PPC_MPC52xx`, and the in-tree
+`mpc5200_defconfig` enables it. |
+| 8.2 Trigger | Driver removal, a failed register mapping after
+successful reservation, or engine initialization failure after mapping.
+On the verified DT sizes, the mismatch is deterministic once cleanup is
+reached. The sysfs bind/unbind attributes have mode `0200`. I verified
+no ordinary unprivileged trigger. [Sysfs handlers](/home/sasha/linux-
+cve/drivers/base/bus.c:235) |
+| 8.3 Severity | **HIGH for device availability.** A subsequent probe
+encounters its own stale reservation and returns `-EBUSY`, preventing
+BestComm from coming back. The evidence establishes loss of the DMA
+engine on reprobe. |
+| 8.4 Trade-off | **High benefit on affected systems, low regression
+risk.** The change restores recovery after a failed bind or detach. The
+earlier acquisition and shorter mapping are confined to this driver, and
+the only identified user of the trailing register has a separate
+mapping. |
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis and stable criteria
 
-**Step 4.1**
-Record: `b4 dig -c 4ce5a917c2c09` found the tip commit notice and the
-original reply. Bug report: https://lore.kernel.org/all/CADCevRa+3A-
-b9_Ws1qzaXBpzpC5+o_ZbJ4MxUcK5GJ=3w8XYhg@mail.gmail.com/ (“[BUG]
-perf/core: refcount_t underflow / UAF in detach_task_ctx_data()”, yy d,
-8 Dec 2026). Fix: https://lore.kernel.org/all/20261208093645.GT2668564@n
-oisy.programming.kicks-ass.net/ (Peter’s reply the same day). Merged as
-`[tip: perf/urgent]` on 10 Dec 2026. One revision; the reply diff is the
-committed diff. No NAK in the saved thread. No Cc: stable in the
-discussion.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** concrete board sizes, exact-match release
+semantics, blocked reprobe, a reviewed single-file fix, a passing
+resource test, and a successful target build. **Against:** platform-
+limited impact, changed acquisition order and mapping length, and a
+minor patch-context difference. **Unresolved:** hardware runtime
+behavior and field incidence. |
+| 9.2 Stable checklist | **1. Correct and tested — PASS.** Target
+compile, layout assertions, and synthetic release test passed. **2. Real
+bug — PASS.** Shipped DT descriptions disagree with the release length.
+**3. Important issue — PASS.** A leaked reservation blocks driver
+recovery. **4. Small and contained — PASS.** One file, +10/−35. **5. No
+new feature or API — PASS.** Uses an existing helper. **6. Applicable
+locally — PASS.** Verified three-way result and compiled it. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10) |
+| 9.3 Exception | No exception is needed. This qualifies as a functional
+resource-management fix. |
+| 9.4 Decision basis | The deciding evidence is that Linux 7.3.6
+demonstrably retains the busy range and has all the code needed to
+release it correctly. |
 
-**Step 4.2**
-Record: The reply was sent to yy d and Cc’d Ingo Molnar, Arnaldo
-Carvalho de Melo, Namhyung Kim, Mark Rutland, Alexander Shishkin, Jiri
-Olsa, Ian Rogers, Adrian Hunter, James Clark, linux-perf-users, and
-linux-kernel. The tip-bot commit notice lists the two reporters, Peter,
-x86@kernel.org, and linux-kernel.
+### Verification
 
-**Step 4.3**
-Record: Syzkaller on v7.4-rc6, UID 0, `syz.2.4259`, QEMU i440FX. Crash
-is an invalid-opcode oops in `refcount_warn_saturate` via
-`perf_event_open`. The reporter also described a separate window where
-`attach_global_ctx_data()` sets `cd->global = 1` before
-`refcount_inc_not_zero()` succeeds. Peter’s committed fix addresses the
-exit-versus-global double drop, which is the crash he answered. Nothing
-in `4ce5a917c2c09..v7.4` for this file revisits
-`detach_task_ctx_data()`.
-
-**Step 4.4**
-Record: Standalone fix, not a multi-patch series.
-
-**Step 4.5**
-Record: A lore stable search URL returned HTTP 404, so no stable-list
-thread was retrieved. The perf-users thread does not discuss stable.
-
-## Phase 5: Code paths
-
-**Step 5.1**
-Record: `detach_task_ctx_data()` is the only function modified.
-
-**Step 5.2**
-Record: Callers in this tree are `__detach_global_ctx_data()` (last CPU-
-wide event teardown), `detach_perf_ctx_data()` for per-task events, and
-`perf_event_exit_task()`. The syzkaller stack reaches the global walk
-from `__free_event()` during a failed `perf_event_alloc()` inside
-`__do_sys_perf_event_open()`. `perf_event_exit_task()` is called from
-`do_exit()` and from setuid `setup_new_exec()`.
-
-**Step 5.3**
-Record: The function RCU-reads `task->perf_ctx_data`, optionally drops
-`cd->refcount`, swaps the pointer to NULL, and `call_rcu`s
-`free_perf_ctx_data()` (cache free of `cd->data`, then `kfree`). Intel
-LBR call-stack save/restore reads the same pointer in
-`intel_pmu_lbr_sched_task()` under RCU (`arch/x86/events/intel/lbr.c`).
-
-**Step 5.4**
-Record: Reachable from the `perf_event_open` syscall on the failure
-unwind, concurrently with task exit. That is the published reproducer.
-The buffer itself is only allocated when a PMU has `task_ctx_cache` (LBR
-call stack), but the crashing decrement is in generic perf core.
-
-**Step 5.5**
-Record: The same double-drop pattern is specific to this global-plus-
-exit pair. Earlier fixes in this file (`b455bcb135026`, `cca4980630b3c`)
-cover different attach-path bugs and are already in `v7.3.6`.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`. Makefile is
-`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. `make kernelversion` is
-`7.3.6`. `v7.3.6:kernel/events/core.c` still has `if (!cd ||
-!refcount_dec_and_test(&cd->refcount))` in `detach_task_ctx_data()`, and
-`perf_event_exit_task()` still calls it without `global_ctx_data_rwsem`.
-The same line is at `v7.3.10:kernel/events/core.c:5613`. `v7.3.10` (19
-Dec 2026) does not contain `4ce5a917c2c09`. The bug dates from the March
-2025 introduction and is in this tree.
-
-**Step 6.2**
-Record: Clean apply. The hunk context is present at `v7.3.6` with a line
-offset only (function starts at line 5557 there, versus about 5610
-upstream).
-
-**Step 6.3**
-Record: No other commit in `v7.3.6` or `v7.3.10` adds the `PF_EXITING`
-bypass. `git grep immaterial v7.3.10 -- kernel/events/core.c` does not
-find this fix’s comment.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: Performance events core (`kernel/events/core.c`). Important: it
-is a syscall-reachable core subsystem, and the crash requires a PMU that
-uses `perf_ctx_data` (Intel LBR call stack / system-wide
-`task_ctx_cache`), not every perf user.
-
-**Step 7.2**
-Record: Actively maintained. The mechanism has been in the tree since
-2025 and is unchanged in the 7.3 stable series through 7.3.10.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Users of system-wide perf events that attach `perf_ctx_data`, on
-kernels with `CONFIG_PERF_EVENTS`. The published crash is from
-`perf_event_open` as root. Whether an unprivileged user can open the
-same events depends on `perf_event_paranoid`; that was not re-tested
-here. The oops itself was demonstrated for a privileged syscall.
-
-**Step 8.2**
-Record: Task exit concurrent with teardown of the last global ctx-data
-event, including the `perf_event_open` error path. Syzkaller hit it in
-about two seconds. Timing-dependent, but the window is wide enough to be
-reliable under fuzzing.
-
-**Step 8.3**
-Record: `REFCOUNT_SUB_UAF`. With `CONFIG_BUG_ON_DATA_CORRUPTION`
-(default N in `security/Kconfig.hardening`) `lib/refcount.c` calls
-`BUG()` and the report is an oops. Without that option the same site is
-`WARN_ONCE`. The refcount saturates instead of wrapping, and the second
-`refcount_dec_and_test()` returns false, so this particular double drop
-does not by itself double-`call_rcu`. Severity is high: a reproducible
-refcount use-after-free warning, and a kernel BUG on hardened configs,
-on a syscall path.
-
-**Step 8.4**
-Record: Benefit is high for anyone who can hit system-wide ctx-data
-events (stable users running perf, and hardened kernels that turn this
-into an oops). Risk is low: about a dozen lines, one function, free
-still serialized by `try_cmpxchg` and RCU, maintainer-authored, tester-
-acked, and already in v7.4 with no follow-up revert.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: real syzkaller crash with an oops trace; two reporters; tested;
-maintainer fix merged to `perf/urgent` and v7.4; identical vulnerable
-sequence in this 7.3.6 tree and in 7.3.10; small and local; exit-path
-free matches `PF_EXITING` being set before `perf_event_exit_task()`.
-
-Against: limited to perf ctx-data users; `CONFIG_BUG_ON_DATA_CORRUPTION`
-is off by default, so many kernels warn rather than BUG; the reporter’s
-second note (setting `cd->global` before `refcount_inc_not_zero()`) is
-not what this patch changes.
-
-Unresolved: vineash’s original mail was not fetched separately (the
-commit records Reported-by and Tested-by). The stable-list search URL
-404’d.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. The bypass matches the documented
-   exit caller; vineash tested it; it landed in v7.4 unchanged.
-2. Fixes a real bug that affects users? PASS. Syzkaller oops via
-   `perf_event_open`, and the same code is in this tree.
-3. Important? PASS. Refcount use-after-free; kernel BUG when corruption
-   checks are on, otherwise a warning on a syscall path.
-4. Small and contained? PASS. One function, +11/−1.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. Context is present in v7.3.6.
-
-**Step 9.3**
-Record: No device-id, quirk, DT, build, or documentation exception. It
-qualifies as an ordinary memory-safety fix.
-
-**Step 9.4**
-This 7.3 tree still double-drops `perf_ctx_data` when task exit races
-with global detach. The fix is the one that went upstream for that
-crash, and it applies as written.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the commit message; two
-  Reported-by, one Tested-by, Peter’s Signed-off-by, msgid link. No
-  Fixes: and no Cc: stable.
-- [Phase 1] Curl of https://lore.kernel.org/all/20261208093645.GT2668564
-  @noisy.programming.kicks-ass.net/raw quotes yy d’s syzkaller BUG on
-  v7.4-rc6 and the stack through `perf_event_open`.
-- [Phase 2] Local `detach_task_ctx_data()` (`kernel/events/core.c`
-  around 5566) skips `refcount_dec_and_test` only for `p == current &&
-  PF_EXITING`, then `try_cmpxchg` + `perf_free_ctx_data_rcu`. Parent of
-  the local commit still has `if (!cd ||
-  !refcount_dec_and_test(&cd->refcount))`.
-- [Phase 2] `include/linux/refcount.h` `__refcount_sub_and_test` warns
-  with `REFCOUNT_SUB_UAF` when `old <= 0` and returns false.
-  `lib/refcount.c` turns that into `BUG()` only if
-  `CONFIG_BUG_ON_DATA_CORRUPTION`.
-- [Phase 3] `git blame` on the function: introduced by `506e64e710ff95`;
-  `PF_EXITING` lines attributed to the Dec 2026 fix. `506e64e710ff95`
-  and `da45c8d5f05143` are ancestors of `v7.3.6`.
-- [Phase 3] `git merge-base --is-ancestor 4ce5a917c2c09 v7.4` succeeded;
-  the same check failed for `v7.3.6`, `v7.3.10`, and HEAD. `git log
-  4ce5a917c2c09..v7.4 -- kernel/events/core.c` has no follow-up to this
-  function.
-- [Phase 3] `git diff --stat v7.3.6 4ce5a917c2c09^ --
-  kernel/events/core.c` shows other drift in the file; the detach and
-  exit snippets at `v7.3.6` match the pre-fix body.
-- [Phase 4] `b4 dig -c 4ce5a917c2c09` and `-a`/`-w` found one applied
-  version and the tip-bot recipient list. Curl retrieved the bug mail
-  and Peter’s reply. WebFetch to lore returned 403. Stable-list search
-  URL returned 404.
-- [Phase 5] Grep: callers are `__detach_global_ctx_data`,
-  `detach_perf_ctx_data`, and `perf_event_exit_task`. `do_exit` calls
-  `perf_event_exit_task` after `exit_signals()`. `kernel/signal.c`
-  `exit_signals()` sets `PF_EXITING`. `fs/exec.c` calls
-  `perf_event_exit_task` on non-owner-dumpable exec. LBR sched-task
-  reads `task->perf_ctx_data` under RCU.
-- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
-  and `make kernelversion` are 7.3.6. `v7.3.6` and `v7.3.10` both still
-  contain the single `refcount_dec_and_test(&cd->refcount)` check.
-  `v7.3.10` does not contain the fix.
-- [Phase 8] Failure mode taken from the fetched syzkaller oops and from
-  `lib/refcount.c` / `security/Kconfig.hardening`
-  (`BUG_ON_DATA_CORRUPTION` default N).
-- UNVERIFIED: vineash’s separate report mail was not fetched; only the
-  commit trailer and Peter’s reply were read. Unprivileged
-  `perf_event_open` reachability was not executed on this tree.
+- **Phase 1:** Read the upstream Git object, full message, author, and
+  trailers. Matched it to the supplied diff and confirmed upstream
+  ancestry.
+- **Phase 2:** Inspected all five hunks and `--numstat`. Traced request,
+  map, release, and busy-conflict handling through
+  `drivers/base/platform.c`, `lib/devres.c`, `include/linux/ioport.h`,
+  and `kernel/resource.c`.
+- **Phase 3:** Ran line-limited blame, inspected the original driver and
+  `b5961f86802a`, checked release-tag and `HEAD` ancestry, and compared
+  local and upstream file histories. Author searches and `MAINTAINERS`
+  established contributor and reviewer roles.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `b4 mbox`. Direct web
+  fetches were inaccessible or returned HTTP 403. b4 retrieved the
+  review threads. After correcting an archive-client initialization
+  error, the earlier-subject and stable-list searches succeeded. Two
+  narrower bug-report queries returned HTTP 404, so the absence of a
+  field report remains unverified.
+- **Phase 5:** No semcode tool was available. Traced callbacks, OF
+  resource creation, devres cleanup, debug reprobe, sysfs permissions,
+  sibling SRAM releases, and the independent Lite5200 suspend mapping
+  directly in source.
+- **Phase 6:** Checked the tag, Makefile, four DT declarations, both
+  release sites, and patch applicability. Compared the three-way merge
+  byte-for-byte with the tested backport. Two partial build snapshots
+  lacked build-system inputs. The completed snapshot produced a 32-bit
+  big-endian PowerPC object and passed both layout assertions. The
+  checkout’s driver file had no working-tree changes.
+- **Phase 7:** Checked the driver and FEC Kconfig entries, MPC5200
+  defconfig, FEC probe, and the latest 20 path-limited commits for DMA
+  and BestComm.
+- **Phase 8:** Ran the checkout’s `__release_region()` and
+  `devm_region_release()` in an isolated host test with a synthetic
+  128-byte busy resource. The 132-byte release warned and retained it.
+  The managed callback released it. The `-EBUSY` consequence was
+  verified separately in the kernel request path.
+- **Phase 9:** Checked the result against the local stable rules.
+  **Unverified:** execution on physical MPC5200 hardware, including
+  suspend/resume, and the number of affected installations.
 
 **YES**
 
- kernel/events/core.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ drivers/dma/bestcomm/bestcomm.c | 45 ++++++++-------------------------
+ 1 file changed, 10 insertions(+), 35 deletions(-)
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 6f83fe43085a1..d683a66813e28 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -5610,7 +5610,17 @@ detach_task_ctx_data(struct task_struct *p)
+diff --git a/drivers/dma/bestcomm/bestcomm.c b/drivers/dma/bestcomm/bestcomm.c
+index 432b43520ddc9..44ff4a42376b1 100644
+--- a/drivers/dma/bestcomm/bestcomm.c
++++ b/drivers/dma/bestcomm/bestcomm.c
+@@ -13,7 +13,6 @@
+ #include <linux/kernel.h>
+ #include <linux/slab.h>
+ #include <linux/of.h>
+-#include <linux/of_address.h>
+ #include <linux/of_irq.h>
+ #include <linux/platform_device.h>
+ #include <asm/io.h>
+@@ -365,13 +364,19 @@ bcom_engine_cleanup(void)
+ static int mpc52xx_bcom_probe(struct platform_device *op)
+ {
+ 	struct device_node *ofn_sram;
+-	struct resource res_bcom;
++	struct resource *res_bcom;
++	void __iomem *regs;
  
- 	scoped_guard (rcu) {
- 		cd = rcu_dereference(p->perf_ctx_data);
--		if (!cd || !refcount_dec_and_test(&cd->refcount))
-+		if (!cd)
-+			return;
+ 	int rv;
+ 
+ 	/* Inform user we're ok so far */
+ 	printk(KERN_INFO "DMA: MPC52xx BestComm driver\n");
+ 
++	/* Get, reserve & map io */
++	regs = devm_platform_get_and_ioremap_resource(op, 0, &res_bcom);
++	if (IS_ERR(regs))
++		return PTR_ERR(regs);
 +
-+		/*
-+		 * When called from perf_event_exit_task(); the refcount is
-+		 * immaterial; simply free the cd.
-+		 */
-+		if (p == current && p->flags & PF_EXITING)
-+			break;
-+
-+		if (!refcount_dec_and_test(&cd->refcount))
- 			return;
- 	}
+ 	/* Get the bestcomm node */
+ 	of_node_get(op->dev.of_node);
+ 
+@@ -402,35 +407,13 @@ static int mpc52xx_bcom_probe(struct platform_device *op)
+ 	/* Save the node */
+ 	bcom_eng->ofnode = op->dev.of_node;
+ 
+-	/* Get, reserve & map io */
+-	if (of_address_to_resource(op->dev.of_node, 0, &res_bcom)) {
+-		printk(KERN_ERR DRIVER_NAME ": "
+-			"Can't get resource\n");
+-		rv = -EINVAL;
+-		goto error_sramclean;
+-	}
+-
+-	if (!request_mem_region(res_bcom.start, resource_size(&res_bcom),
+-				DRIVER_NAME)) {
+-		printk(KERN_ERR DRIVER_NAME ": "
+-			"Can't request registers region\n");
+-		rv = -EBUSY;
+-		goto error_sramclean;
+-	}
+-
+-	bcom_eng->regs_base = res_bcom.start;
+-	bcom_eng->regs = ioremap(res_bcom.start, sizeof(struct mpc52xx_sdma));
+-	if (!bcom_eng->regs) {
+-		printk(KERN_ERR DRIVER_NAME ": "
+-			"Can't map registers\n");
+-		rv = -ENOMEM;
+-		goto error_release;
+-	}
++	bcom_eng->regs = regs;
++	bcom_eng->regs_base = res_bcom->start;
+ 
+ 	/* Now, do the real init */
+ 	rv = bcom_engine_init();
+ 	if (rv)
+-		goto error_unmap;
++		goto error_sramclean;
+ 
+ 	/* Done ! */
+ 	printk(KERN_INFO "DMA: MPC52xx BestComm engine @%08lx ok !\n",
+@@ -439,10 +422,6 @@ static int mpc52xx_bcom_probe(struct platform_device *op)
+ 	return 0;
+ 
+ 	/* Error path */
+-error_unmap:
+-	iounmap(bcom_eng->regs);
+-error_release:
+-	release_mem_region(res_bcom.start, sizeof(struct mpc52xx_sdma));
+ error_sramclean:
+ 	kfree(bcom_eng);
+ 	bcom_sram_cleanup();
+@@ -463,10 +442,6 @@ static void mpc52xx_bcom_remove(struct platform_device *op)
+ 	/* Cleanup SRAM */
+ 	bcom_sram_cleanup();
+ 
+-	/* Release regs */
+-	iounmap(bcom_eng->regs);
+-	release_mem_region(bcom_eng->regs_base, sizeof(struct mpc52xx_sdma));
+-
+ 	/* Release the node */
+ 	of_node_put(bcom_eng->ofnode);
  
 -- 
 2.53.0
