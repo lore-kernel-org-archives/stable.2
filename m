@@ -1,61 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874172;
-	b=x763PA9lwCDMEwdxhR/kvx/8HxhzG+BCCbK8Da6akA9aTwhi4G0BlfBkkuuGoQXkLa7v
-	 /uhJvI9ynbMjhvt3z/15L6z+2XoAJstC9Dbn2EG+gSiNPrT30R3rNnVOjs9Aoc5nmrAAx
-	 aseE/zXDOXnuHkLw40DDWRi461EyamdG1mxjCSri5UFzuKNTHWHH984ekjMsTihTAdff0
-	 YZHcgP+KsAgScA6Zw6sMx+qICejzBQ5ZTbl51nWzDtjbnNqY3tm97dTXF0kiNDdakBoE4
-	 XEI0IFSy+xZJO//n2yx9kJmJqUDVo16NDzehXqM6w/PEUkh1pr9mZeyoAoqouz5+LCA==
+	t=1797874175;
+	b=RXMqBcFNQeGZZWhzVXg/zhFqxOVw6RYqhxps7EQv+/S1q/+ZLIq1JqBM6ZYoVKxk27Ql
+	 z+PFJCCgJYt8o7StMjSfR7/3X2keecuhxKK/3eQOgLKfa9RWicoR9jVtezvzyu/ita2YN
+	 AvJcUBsh1ykUq3V7fPgbc/mQzSdS2A32fguFNgNuxG3nxXAwEj9VSVH3mH4rihM45YXoO
+	 xCSlPSJBc8fGkcODqnUhVlOmInvXDu5OmK6N7xzPHXQ932iOqOyhDGf2PtMaQ0GF9/ovL
+	 G8EDj5kVPG76aphyAI3M3nA2d6RlurDwNRApJe0W9Ivl8ATY2T080aN/Aei0fZ1a4aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874175;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=4oGpyn32Gg8chFNZoTmCHuooH7iJKkPgqYXoIfjUi5A=;
-	b=HTcNkDhikpFwdolP94bOwd8sj/KeWaO2eyvP3A47/Flboh2ZCQafMyjYGnhrTaSRY9sv
-	 NfppjRd/syVCRO8WMhvB6Sf6tIRgOcGI1wiqhGu6ikndCjsQvaIHZKZB+t/kZ1eejoygj
-	 weyN5dQEMDByhLzkc7I5/zieyk5VLIsiY+uBlRvWNku1W/hntqmQhrtnkyxxIEh754QS0
-	 WA25ECJ6+PjlzsrTue5AqkF5BOW9Ko7f/W5100F1FgZd9ce8vdK9yGnnWk1X3RYGUQY5s
-	 cBIzEEy51Frl1BrQT1B9QMrsKaVC5ennqDdlEesKhvTNhCqt4CV8/wuQ28FCj2DIhcw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=tKKFn21k1R9kPg8BP0epKFsA0sBesU3A44vC4N7NcdM=;
+	b=msQLWIwNETtshGU+lPrtLCKV+U1vVRrzF0CYjyQxZyEMnGaB1LBdlB5UShpG4vSNio5W
+	 caCjguzsAjTLfmJK94xMwFttj56PqLKy4GizpdleKnLgA7AoDPDF1OBW4uAnG36uWkexm
+	 zbmB2b8ZaIvKMvPhmIitYj9K63FKc3Ke9V4DDhF5oUfIEvkD+t1YhvKPufI5vzh0Mt950
+	 30bWVuljMqtZNi9uOvcCajH0PDcsVstvqssIkIWZRiM4vOyxzQwWaenneIniNi6WiJz2K
+	 CcUEKv1UsKvnB2dZDqmJJ9f/KDuc5tbyNFgCqdgdPAtCriSst9cN9kxZ7/dUk5oTgRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TnGFfeUk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h407QMNt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06C0D6094BA1;
-	Mon, 21 Dec 2026 17:29:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B10006093171;
+	Mon, 21 Dec 2026 17:29:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TnGFfeUk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E26E1F000D9;
-	Mon, 21 Dec 2026 17:29:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h407QMNt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA2C01F000D9;
+	Mon, 21 Dec 2026 17:29:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874171;
-	bh=4oGpyn32Gg8chFNZoTmCHuooH7iJKkPgqYXoIfjUi5A=;
+	s=k20260515; t=1797874175;
+	bh=tKKFn21k1R9kPg8BP0epKFsA0sBesU3A44vC4N7NcdM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TnGFfeUkVhUp64IsCIdsEhN8aEr8/ILFzd9GzBUeEzHEfVK7geSMH0n4h80j76XBC
-	 sVnhKNAB+7ZVqRBjD2lpdU3UXmEMnFFGM18ugvnUWmazAyOGKMLzEqw6uLy+h/f8ZW
-	 TH8KbFcRNzBgKLAQkLuE58pvQCvogAXvLxj6foUx20XgQzxJj+VegrnS9XFkvUQT5Z
-	 IjagNwSBC4l6mbKoMBSIY6P3wRHNedSLg1nUc1eA+hriM+w/ungo60Ezf5C6+Q1U8f
-	 YhBBxx5tV9Uwj0I7itrImv81U4Cv9KnRgYVbdHgfjeRm+JPNdK2ZH7cyIvQBGqC4x5
-	 pMMBMN2D20oVg==
+	b=h407QMNtDIyTTvhOg9KEZB0tDarbgtVDPrSwjzRqKG2EMojlTYTu7M2DxrJPNCnb7
+	 PBe0Oo9c1UV1gqKWAD8F05fsn7T2J7W4XDiHHMU/orFCvDPcJKLqdUza0RD0FRhQU5
+	 xC0BuLXFYw9HBo/SwwFU6yBdSr7URYSJoiLD2Ftr6vauSzdYwIZlxNW3JCGxF6dssh
+	 a/KmCFHlkTvMDe3u8fJRD980Re4RMP4v7V+SEXh4IeudHvS/1Hhjn0w0Beil5eyKGh
+	 sgdYip/E/q1Igy/HrmOZkqOxzpstlbvI9exusi5GLMtovWtUTjp0tqI3RrsoCxM5kE
+	 5WU33APv8Webw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: =?UTF-8?q?=C8=98tefan=20Ghe=C8=9Bu?= <stefanghetu9@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	andrew@lunn.ch,
-	f.fainelli@gmail.com,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	netdev@vger.kernel.org,
+	pierre-louis.bossart@linux.intel.com,
+	lgirdwood@gmail.com,
+	peter.ujfalusi@linux.intel.com,
+	yung-chuan.liao@linux.intel.com,
+	ranjani.sridharan@linux.intel.com,
+	daniel.baluta@nxp.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	shawnguo@kernel.org,
+	sound-open-firmware@alsa-project.org,
+	alsa-devel@alsa-project.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: dsa: mv88e6xxx: check the port when reading back a policy rule
-Date: Mon, 21 Dec 2026 11:57:13 -0500
-Message-ID: <20261221171316.1184659-518-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: SOF: imx8: check imx_sc_pm_cpu_start() return value
+Date: Mon, 21 Dec 2026 11:57:15 -0500
+Message-ID: <20261221171316.1184659-520-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,315 +74,392 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Ștefan Ghețu <stefanghetu9@gmail.com>
 
-[ Upstream commit e3624f5eeac40e2f95e54e5ed684222438d56e23 ]
+[ Upstream commit 88be49b2f8482a438068243e36b50debc56c4d4a ]
 
-chip->policies is one IDR for the whole switch, so the location an
-ETHTOOL_GRXCLSRULE caller supplies can name a rule belonging to any port.
-mv88e6xxx_get_rxnfc() copies it out without looking at policy->port, which
-lets a user on one user port read the MAC address and VID of a policy an
-admin installed on another.  ETHTOOL_GRXCLSRULE needs no CAP_NET_ADMIN.
+imx8_run(), imx8x_run() and imx8_shutdown() check the return value of
+every imx_sc_misc_set_control() call but ignore the one from
+imx_sc_pm_cpu_start(), which propagates errors from imx_scu_call_rpc()
+and can fail with -ETIMEDOUT, -EINVAL or -EPERM.
 
-The GRXCLSRLCNT and GRXCLSRLALL arms of the same switch statement already
-filter on policy->port, which makes the GRXCLSRULE omission look
-unintentional. Nonetheless, changing this does carry some regression
-risk.
+Reporting success after a failed start leaves the caller loading
+firmware onto a core that is not running, and a failed shutdown is
+similarly hidden from imx_chip_core_shutdown() callers, which do act on
+the return value.
 
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Link: https://patch.msgid.link/20260918185326.3940857-2-kuba@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Propagate the error, matching imx95_core_shutdown() in imx9.c.
+
+Signed-off-by: Ștefan Ghețu <stefanghetu9@gmail.com>
+Link: https://patch.msgid.link/20260902175517.209406-1-stefanghetu9@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `e3624f5eeac4` to the checked-out **Linux v7.3.6** tree. An
-unprivileged ethtool read on one Marvell switch port can return another
-port’s configured MAC filter and optional VLAN ID. The one-line fix
-applies cleanly. I tested the patched getter in isolation and verified
-that it returns the rule on its owning port and `-ENOENT` on another
-port. The remaining compatibility risk is limited to software that
-relies on cross-port reads.
+The ignored `imx_sc_pm_cpu_start()` result is a real bug in this 7.3.6
+tree. On i.MX8 and i.MX8X, a failed DSP stall is reported as success, so
+suspend continues and the stall that protects the firmware image is
+skipped.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `net: dsa: mv88e6xxx`. The action verb is
-**check**. The intended change is to verify that a policy belongs to the
-requesting port before returning it. |
-| 1.2 Tags | `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. `Link:
-https://patch.msgid.link/20260918185326.3940857-2-kuba@kernel.org`.
-`Signed-off-by: Paolo Abeni <pabeni@redhat.com>`. These are the complete
-upstream trailers. |
-| 1.3 Body | The author identifies a switch-wide policy table, a single-
-rule lookup that omits the port check, and an unprivileged read that
-exposes the stored flow specification. The count and list operations
-already filter by port. The author flags compatibility risk and gives no
-affected version, crash trace, or user incident. |
-| 1.4 Hidden fix | The message explicitly describes an information
-disclosure. The subject’s modest wording understates the consequence of
-the missing check. |
+**Step 1.1.** Record: [ASoC: SOF: imx8] [check] [propagate
+`imx_sc_pm_cpu_start()` failures from `imx8_run()`, `imx8x_run()`, and
+`imx8_shutdown()`].
 
-### Phase 2 — Diff analysis
+**Step 1.2.** Record: Tags present are `Signed-off-by: Ștefan Ghețu
+<stefanghetu9@gmail.com>`, `Link: https://patch.msgid.link/2026090217551
+7.209406-1-stefanghetu9@gmail.com`, and `Signed-off-by: Mark Brown
+<broonie@kernel.org>`. There is no `Fixes:`, `Reported-by:`, `Tested-
+by:`, `Reviewed-by:`, `Acked-by:`, or `Cc: stable`. Upstream object
+`88be49b2f848` matches that message. Absence of a stable tag is expected
+for this review.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/net/dsa/mv88e6xxx/chip.c`, with one
-insertion and one deletion in `mv88e6xxx_get_rxnfc()`. |
-| 2.2 Before and after | Previously, any successful `idr_find()` caused
-the driver to copy `policy->fs` and return success. The new condition
-also requires `policy->port == port`. A foreign or absent rule follows
-the existing `-ENOENT` path. |
-| 2.3 Mechanism | This is a missing ownership check. Insertion saves
-both the flow specification and its owning port in a per-switch IDR.
-Looking up a location alone therefore establishes that the rule exists
-somewhere on the switch. [Policy insertion](/home/sasha/linux-
-cve/drivers/net/dsa/mv88e6xxx/chip.c:2399) |
-| 2.4 Quality | The comparison uses the port already recorded by
-insertion, under the existing register mutex. The patch changes one
-readback decision. A caller deliberately using another port as a handle
-will now receive `ENOENT`. [Local getter](/home/sasha/linux-
-cve/drivers/net/dsa/mv88e6xxx/chip.c:2435) |
+**Step 1.3.** Record: The three helpers already check every
+`imx_sc_misc_set_control()` call and ignore `imx_sc_pm_cpu_start()`,
+which returns errors from `imx_scu_call_rpc()`. The stated failures are
+`-ETIMEDOUT`, `-EINVAL`, and `-EPERM`. A failed start is reported as
+success; a failed shutdown is hidden from `imx_chip_core_shutdown()`
+callers that already use the return value. The patch propagates the
+error, as `imx95_core_shutdown()` does. No stack trace, reproducer, or
+version range is given.
 
-### Phase 3 — Git history
+The `-EPERM` claim does not match this tree. `imx_sc_to_linux_errno()`
+maps `IMX_SC_ERR_NOACCESS` and `IMX_SC_ERR_LOCKED` to `-EACCES`.
+Verified failures are `-ETIMEDOUT` (RPC wait), `-EINVAL` (bad arguments
+or SCU version/config/parm), and the rest of that map (`-EACCES`,
+`-EIO`, `-EBUSY`, and others).
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` attributes the unchecked lookup and copy to
-`da7dc87553046`, “net: dsa: mv88e6xxx: add RXNFC support.” Release-tag
-ancestry places its first mainline release at **v5.4**. It is an
-ancestor of local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. I
-inspected the blame-identified commit directly. It introduced per-port
-Layer 2 policy configuration through ethtool, including MAC matching and
-optional VLAN matching. |
-| 3.3 File history | `b1fffc273112e` fixed the rule-list buffer bound in
-this getter. It is present locally and addresses a different command.
-The candidate was submitted as patch 1 of 2. |
-| 3.4 Author | `MAINTAINERS` lists Jakub Kicinski for networking drivers
-and ethtool. His path-limited history includes the earlier mv88e6xxx
-rule-list fix and the corresponding Broadcom fix. Andrew Lunn is the
-listed mv88e6xxx maintainer. [Driver maintainership](/home/sasha/linux-
-cve/MAINTAINERS:15749) |
-| 3.5 Dependencies | The getter already has the requesting port, stored
-owner, lookup, lock, and error path. Companion commit `242ebf4c51148`
-changes deletion and has the readback commit as its parent. The readback
-fix applies independently. |
+The “loading firmware onto a core that is not running” sentence does not
+match this tree’s order. `sof_probe_continue()` and
+`snd_sof_boot_dsp_firmware()` call `snd_sof_load_firmware()` before
+`snd_sof_run_firmware()`.
 
-### Phase 4 — Mailing-list research
+**Step 1.4.** Record: This is an explicit error-propagation fix, not a
+cleanup disguised as one.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID.
-`-a` found v1 only. The cover letter says the author build-tested the
-series, considered the scenario unlikely, and chose `net-next`.
-Sashiko’s automated reply asked about a `Fixes:` tag for stable
-tracking. The six-message thread contains no human NAK or explicit human
-stable nomination. [Cover letter](https://lore.kernel.org/netdev/2026091
-8185326.3940857-1-kuba@kernel.org/) · [Review reply](https://lore.kernel
-.org/netdev/179001694253.2160803.16390239637008123615@kernel.org/) |
-| 4.2 Review participants | `b4 dig -w` confirmed that netdev, Andrew
-Lunn, Vladimir Oltean, Florian Fainelli, Vivien Didelot, and networking
-maintainers including Paolo Abeni received the patch. Paolo signed it.
-The commit records no `Reviewed-by:` or `Tested-by:` trailer. [Original
-submission](https://lore.kernel.org/netdev/20260918185326.3940857-2-
-kuba@kernel.org/) |
-| 4.3 Bug report | The commit link leads to the patch. The cover letter
-attributes discovery to review of the earlier rule-list fix. I found no
-separate user report or hardware reproduction in the retrieved
-discussion. The number of affected deployments is unknown. |
-| 4.4 Series | Patch 1 fixes readback. Patch 2 checks ownership during
-deletion in `mv88e6xxx_set_rxnfc()`. The readback verdict relies solely
-on patch 1. [Companion patch](https://lore.kernel.org/netdev/20260918185
-326.3940857-3-kuba@kernel.org/) |
-| 4.5 Stable discussion | Stable-archive searches for the exact subject
-and for the driver, command, and policy terms returned no matches.
-Control queries returned stable-list messages. I found no stable-
-specific objection or request in those searches. |
+## Phase 2: Diff analysis
 
-### Phase 5 — Code semantics
+**Step 2.1.** Record: `sound/soc/sof/imx/imx8.c`, +19/−6. Functions
+modified: `imx8_shutdown()`, `imx8x_run()`, `imx8_run()`. Single-file,
+three identical checks. `imx8m_run()` and `imx8ulp_run()` are untouched;
+they do not call this API.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | Only `mv88e6xxx_get_rxnfc()` changes. |
-| 5.2 Callers | The driver registers the function as its DSA
-`.get_rxnfc` operation. `dsa_user_get_rxnfc()` derives the port from the
-addressed netdevice and passes `dp->index` to the driver. The ethtool
-core also has channel and RSS checks that read locations first listed on
-the same device. [DSA callback](/home/sasha/linux-
-cve/net/dsa/user.c:1753) · [Et­htool core](/home/sasha/linux-
-cve/net/ethtool/common.c:698) |
-| 5.3 Callees | The single-rule arm takes the chip mutex, calls
-`idr_find()`, conditionally copies the saved specification, and releases
-the mutex. This arm performs no switch-register I/O. |
-| 5.4 Reachability | The socket ioctl path dispatches to ethtool on the
-named interface. `dev_ethtool_locked()` explicitly allows
-`ETHTOOL_GRXCLSRULE` without `CAP_NET_ADMIN`. `ethtool_get_rxnfc()`
-calls the driver and copies the result to userspace only after success.
-That last check is why returning `-ENOENT` closes the disclosure.
-[Permission check](/home/sasha/linux-cve/net/ethtool/ioctl.c:3318) ·
-[Userspace copy](/home/sasha/linux-cve/net/ethtool/ioctl.c:1277) |
-| 5.5 Similar patterns | The same driver filters count and list by
-`policy->port`. The Broadcom SF2 DSA driver likewise matches both port
-and location for individual rule reads. Local mv88e6xxx deletion has a
-separate ownership omission covered by patch 2. [Broadcom
-lookup](/home/sasha/linux-cve/drivers/net/dsa/bcm_sf2_cfp.c:567) |
+**Step 2.2.** Record:
+- `imx8_shutdown()`: called `imx_sc_pm_cpu_start(..., false, ...)` and
+  always returned 0. Now returns the negative error after
+  `dev_err("Error stalling DSP core %d")`.
+- `imx8x_run()` and `imx8_run()`: same change on the `enable=true` call,
+  message `"Error starting DSP %d"`. Success still returns 0.
 
-### Phase 6 — Local applicability
+**Step 2.3.** Record: [logic / ignored-error] The SCU start/stall result
+was discarded. Callers that already branch on `< 0` never saw a stall or
+start failure. The new checks match the `imx_sc_misc_set_control()`
+checks in the same functions. `imx_sc_pm_cpu_start()` returns
+`imx_scu_call_rpc()`, which returns 0 or a negative errno, so `ret < 0`
+is the right test.
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile agrees. The local single-rule arm still
-says `if (policy)` immediately before the copy. [Unchecked
-condition](/home/sasha/linux-cve/drivers/net/dsa/mv88e6xxx/chip.c:2457)
-|
-| 6.2 Backport difficulty | The entire local getter matches the upstream
-parent’s getter byte for byte. `git apply --check --verbose` passed on
-the exact upstream diff. I also applied it to a temporary copy for
-testing. No adaptation is needed. |
-| 6.3 Alternative fix | The local source and path-limited history show
-the earlier list-bound fix. Direct inspection confirms the single-rule
-path still returns a foreign-port policy, so that earlier change does
-not resolve this issue. |
+**Step 2.4.** Record: Obviously correct and limited to the failure path.
+No new lock, API, or structure change. Regression risk is low: the
+success path is unchanged; system suspend now fails instead of
+continuing after a failed stall.
 
-### Phase 7 — Subsystem context
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, driver-specific.** This is the Marvell
-88E6xxx Ethernet switch driver under DSA. `CONFIG_NET_DSA_MV88E6XXX`
-depends on `NET_DSA`, and policy installation requires chip support for
-`port_set_policy`. [Driver configuration](/home/sasha/linux-
-cve/drivers/net/dsa/mv88e6xxx/Kconfig:2) |
-| 7.2 Activity | The latest 20 local directory commits include November
-statistics fixes, September PTP and policy-list fixes, and earlier PCS
-and SERDES changes. The unchecked read itself dates to the original
-RXNFC implementation. |
+**Step 3.1.** Record: `imx8_run()` / `imx8x_run()` ignoring the return
+value come from `acfa52027bb64b` (2020-02-11, i.MX8QM ops) and
+`202acc565a1f05` (2019-08-22, original i.MX8 SOF support), with the call
+updated by `645753d01356f` (2025-02-07, common chip interface).
+`imx8_shutdown()` was added by `b081d8564e4a3` (2025-06-16) and has
+ignored the return since then. That shutdown commit is in this tree. Its
+message says an unstalled i.MX8QM/QXP DSP can modify the firmware image
+while it is being loaded, and the stall during suspend exists to prevent
+that.
 
-### Phase 8 — Impact and risk
+**Step 3.2.** Record: No `Fixes:` tag. The ignored start return dates to
+the original driver; the ignored stall return dates to `b081d8564e4a3`,
+which is an ancestor of HEAD.
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected population | Users of policy-capable mv88e6xxx switches
-with a rule installed on another user port of the same switch. |
-| 8.2 Trigger | A read through an accessible port names a location owned
-by another port. Installation is privileged, but the read is
-unprivileged. The mismatch is deterministic and requires no race.
-Deployment frequency is unverified. |
-| 8.3 Severity | **CRITICAL under the requested information-disclosure
-rubric.** The verified exposure is bounded to the stored filter
-specification, including the matched MAC address and optional VLAN ID.
-The read path establishes a confidentiality impact. |
-| 8.4 Trade-off | The benefit is restoring port-scoped policy
-visibility. Regression risk is low and specific: software relying on
-switch-wide single-rule reads will receive `ENOENT` on the wrong port.
-Same-port reads and per-port enumeration passed the isolated tests. |
+**Step 3.3.** Record: Recent `imx8.c` history in this tree includes the
+shutdown op, reset-controller conversion, and the imx8/imx8m/imx8ulp
+merge. Not a numbered series. Upstream commit `a95505795efe9` (“remove
+unused regmap field from imx8m_chip_data”) sits before `88be49b2f848`
+and is not in HEAD. `git diff HEAD 88be49b2f848^ --
+sound/soc/sof/imx/imx8.c` is only that unused `struct regmap *regmap`
+line. The field has no readers in this file. It is not a functional
+prerequisite.
 
-### Phase 9 — Synthesis
+**Step 3.4.** Record: Ștefan Ghețu is a SOF i.MX contributor. This tree
+already contains his later fix `7e79f0a2da50e` (“Prevent stack OOB read
+in DSP panic dump”). Daniel Baluta is the NXP SOF maintainer and was on
+the original recipients; he did not send a public reply on this patch.
+Mark Brown, the ASoC maintainer, applied it.
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** a verified unprivileged disclosure in the
-local tree, an existing ownership field, consistent sibling operations,
-a one-line fix, clean application, and passing isolated tests.
-**Against:** the author identified compatibility risk and reported build
-testing only. **Unresolved:** physical-switch behavior, incident
-frequency, and whether deployed tools rely on cross-port reads. |
-| 9.2 Stable rules | The six requested criteria are assessed below
-against the [local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9). |
-| 9.3 Exceptions | None needed. This qualifies as a security and
-correctness fix. |
-| 9.4 Decision basis | The verified disclosure and narrow fix outweigh
-the compatibility risk. The existing count and list operations already
-direct callers to rules owned by the addressed port. |
+**Step 3.5.** Record: No dependency on another functional commit. `git
+apply --check` of `88be49b2f848` against this tree succeeded (three
+hunks, offset 1). Standalone.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **PASS** | Direct owner comparison,
-author-reported build test, and five passing isolated behavior checks.
-Hardware validation remains unverified. |
-| 2. Fixes a real user-visible bug | **PASS** | The local driver returns
-a foreign rule, and the ioctl copies it to userspace. |
-| 3. Important issue | **PASS** | An unprivileged read discloses another
-port’s configured filter. |
-| 4. Small and contained | **PASS** | One predicate in one function,
-`+1/−1`. |
-| 5. No new features or APIs | **PASS** | The existing operation uses
-its existing `-ENOENT` result for a rule outside the addressed port. |
-| 6. Applies to this tree | **PASS** | Exact getter preimage and
-successful clean-apply check on v7.3.6. |
+## Phase 4: Mailing list
 
-### Verification
+**Step 4.1.** Record: `b4 dig -c 88be49b2f848` found one revision, v1,
+at
+https://patch.msgid.link/20260902175517.209406-1-stefanghetu9@gmail.com
+(2026-09-02). The thread has two messages: the patch, and Mark Brown
+applying it to `broonie/sound.git for-7.4` as `88be49b2f848`
+(2026-09-07). No NAK, no change request, no stable nomination.
+lore.kernel.org itself returned 403 to direct fetch; the mbox from `b4
+dig -m` is the discussion.
 
-- **Phase 1.** Resolved the subject in path-limited upstream history and
-  read the full commit, author, committer, body, and trailers. The local
-  `master` search had no match. `origin/master` supplied the exact
-  object `e3624f5eeac4`.
-- **Phase 2.** Inspected the upstream diff, `--numstat`, local policy
-  structure, insertion path, and complete getter. Verified one changed
-  condition, the saved owner and specification, and the existing error
-  and lock handling.
-- **Phase 3.** Ran bounded line blame, inspected the introducing and
-  related commits, checked file and author history, and tested ancestry
-  with `git merge-base --is-ancestor`. The introducing commit is absent
-  from v5.3 and present in v5.4-rc1, v5.4, and local `HEAD`. Verified
-  the companion patch’s parent.
-- **Phase 4.** Ran `b4 dig` with the commit, `-a`, `-w`, and `-m`. Read
-  all six recovered messages. Direct web fetches failed and direct
-  archive requests returned HTTP 403, including on retry. The b4/liblore
-  archive interface recovered the thread and completed the subject, bug-
-  term, series, and stable-list searches. Stable-list control queries
-  succeeded.
-- **Phase 5.** Semcode was unavailable. Traced the operations tables,
-  socket and ethtool dispatch, capability check, DSA port argument,
-  driver lookup, and userspace copy directly in source. Checked the
-  count, list, deletion, and Broadcom lookup paths. A filename glob
-  matched no ethtool source files, so I repeated the search across
-  `net/ethtool/`.
-- **Phase 6.** Checked `HEAD`, the release description, Makefile
-  version, file history, and getter preimage. Ran the exact patch
-  through `git apply --check` and applied it to a temporary copy of the
-  local source. The checkout’s driver file had no diff against `HEAD`.
-- **Phase 7.** Read `Kconfig`, `MAINTAINERS`, the chip policy-operation
-  tables, and the latest 20 commits scoped to the driver directory.
-- **Phase 8.** Compiled the exact patched getter from the temporary copy
-  with stand-ins for the IDR and mutex. Five checks passed: owning-port
-  read, foreign-port rejection, absent-rule rejection, per-port count,
-  and per-port list. Both rejected reads preserved the output
-  specification. This was an isolated function test. No physical-switch
-  test was performed.
-- **Phase 9.** Compared the verified behavior and test coverage with the
-  checkout’s stable rules. Deployment prevalence and reliance on the
-  former behavior remain unverified and did not determine the verdict.
+**Step 4.2.** Record: Original recipients include the SOF maintainers
+(Liam Girdwood, Peter Ujfalusi, Bard Liao, Daniel Baluta), reviewers Kai
+Vehmanen and Pierre-Louis Bossart, Mark Brown, and the `sound-open-
+firmware`, `linux-sound`, and `linux-kernel` lists.
+
+**Step 4.3.** Record: No `Reported-by` and no bug-tracker link. This was
+found by reading the driver, not from a user or syzbot report.
+
+**Step 4.4.** Record: Single patch, not part of a multi-patch functional
+series. The regmap-field removal is a separate cleanup and is not
+required here.
+
+**Step 4.5.** Record: No stable-list discussion found. The maintainer
+queued it for 7.4 rather than a 7.3 fix branch. `git merge-base --is-
+ancestor 88be49b2f848 HEAD` is false, so 7.3.6 does not contain it.
+
+## Phase 5: Call chain
+
+**Step 5.1.** Record: `imx8_shutdown`, `imx8_run`, `imx8x_run`.
+
+**Step 5.2.** Record:
+- `imx8_chip_ops` uses `imx8_run` / `imx8_shutdown`. `imx8x_chip_ops`
+  uses `imx8x_run` / `imx8_shutdown`. i.MX8M and i.MX8ULP use other ops.
+- `imx_chip_core_kick()` is `sof_imx_ops.run`, invoked by
+  `snd_sof_dsp_run()` from `snd_sof_run_firmware()`. That runs from
+  `sof_probe_continue()` and from `snd_sof_boot_dsp_firmware()` on
+  resume.
+- `imx_chip_core_shutdown()` is called from `imx_common_suspend()`
+  (system and runtime suspend) and from `imx_remove()`.
+
+**Step 5.3.** Record: Both paths call `imx_sc_pm_cpu_start()` →
+`imx_scu_call_rpc()` (mailbox RPC, completion timeout). The run helpers
+also call `imx_sc_misc_set_control()` first and already abort on those
+errors.
+
+**Step 5.4.** Record: Reachable on DSP probe/boot and on suspend/remove
+for `fsl,imx8qm-dsp` and `fsl,imx8qxp-dsp`. Not a direct unprivileged
+syscall. If the SCU call fails, every boot or suspend of that DSP hits
+it. `snd_sof_run_firmware()` treats `run()` `< 0` as immediate failure.
+A return of 0 is treated as success and then waits `sdev->boot_timeout`
+(`TIMEOUT_DEFAULT_BOOT_MS` is 2000) before returning `-EIO`. A failed
+start is therefore a false success followed by a boot timeout, not a
+completed boot. A failed shutdown returned as 0 makes
+`imx_common_suspend()` free the MU channels and disable clocks, and
+`imx_suspend()` does not abort. That skips the stall `b081d8564e4a3`
+added so the DSP cannot modify the image during the next load.
+
+**Step 5.5.** Record: `drivers/remoteproc/imx_dsp_rproc.c` already
+returns `imx_sc_pm_cpu_start()` from both start and stop.
+`imx95_core_shutdown()` returns its SCMI result directly. The SOF
+i.MX8/i.MX8X helpers are the inconsistent callers.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: `git describe HEAD` is `v7.3.6`; Makefile is
+`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. The three call sites
+still ignore the return value (`sound/soc/sof/imx/imx8.c` lines 50–53,
+92–95, 109–112). The bug is in this tree. The start-path half has been
+there since 2019/2020; the shutdown half since June 2025.
+
+**Step 6.2.** Record: Clean apply. `git apply --check` of `88be49b2f848`
+succeeded with a one-line offset. The only nearby upstream delta is the
+unused `regmap` member, and the hunks do not depend on deleting it.
+
+**Step 6.3.** Record: `git log --grep='imx_sc_pm_cpu_start' --
+sound/soc/sof/imx/` is empty. No other fix for this bug is in this tree.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: [ASoC SOF, i.MX8/i.MX8X DSP] [PERIPHERAL]. It
+matters for those SoCs’ audio DSP, not for every kernel user. i.MX8M and
+i.MX8ULP are unaffected.
+
+**Step 7.2.** Record: `sound/soc/sof/imx/` is active (common-ops merge,
+shutdown op, reset-controller conversion, panic-dump fix through 2026).
+The buggy calls are old relative to 7.3 and are not code that appeared
+after this branch.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Platform-specific. Boards using the i.MX8QM/QXP
+SOF DSP (`fsl,imx8qm-dsp`, `fsl,imx8qxp-dsp`).
+
+**Step 8.2.** Record: Trigger is `imx_sc_pm_cpu_start()` failing: SCU
+timeout, bad parameter, no access, no power, and the other
+`imx_scu_call_rpc()` errors. That is the error path, not every boot. It
+runs on DSP boot and on suspend/remove. A user who can suspend the
+system can hit the stall path; a failed RPC at probe needs no extra
+privilege.
+
+**Step 8.3.** Record: [wrong DSP power state treated as success] [HIGH].
+System suspend proceeds, clocks are gated, and IPC channels are freed
+after a stall that did not happen. The in-tree reason for that stall is
+to stop the DSP changing the firmware image during the following load. A
+failed start becomes a 2-second boot timeout and `-EIO` instead of the
+real errno. This is not, by itself, a host oops or a privilege
+escalation.
+
+**Step 8.4.** Record: Benefit is high for i.MX8/8X SOF users on the
+suspend/boot failure path, and none elsewhere. Risk is very low: about
+13 lines, failure path only, same pattern as the checks already in these
+functions, applies cleanly. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: the bug is present and longstanding; callers of
+shutdown already abort on error, so dropping the stall error defeats
+them; the stall exists to protect the firmware image; the fix is tiny,
+obvious, and applies cleanly; the ASoC maintainer applied it; sibling
+drivers already propagate this return value.
+
+Against: no user or syzbot report; the start-path wording in the commit
+message does not match load-then-run order; `-EPERM` is not what this
+tree returns; runtime suspend in `imx_runtime_suspend()` still logs a
+shutdown error and returns the power-state result, so only system
+suspend newly aborts; the failure is conditional on an SCU error.
+
+Unresolved: no public test report beyond the maintainer applying the
+patch. Direct lore fetch was 403; the thread contents come from `b4`.
+
+**Step 9.2.**
+1. Obviously correct and tested? PASS. The checks match the adjacent
+   code and the function’s documented negative errnos. Mark Brown
+   applied it. There is no separate `Tested-by`.
+2. Fixes a real bug that affects users? PASS. Failed DSP start/stall on
+   i.MX8 and i.MX8X is reported as success.
+3. Important issue? PASS. A hidden stall failure lets suspend tear down
+   around a DSP that is still allowed to run, which is the firmware-
+   image corruption case `b081d8564e4a3` describes. Severity is high for
+   that path, not a universal crash.
+4. Small and contained? PASS. One file, +19/−6.
+5. No new features or APIs? PASS.
+6. Can apply to this tree? PASS. `git apply --check` of `88be49b2f848`
+   succeeded on v7.3.6.
+
+**Step 9.3.** Record: No device-ID, quirk, DT, build, or documentation
+exception. It qualifies as a bug fix.
+
+**Step 9.4.** Backport it to this 7.3.6 tree. The success path does not
+change. On SCU failure, DSP start fails immediately with the real errno,
+and system suspend stops instead of continuing after a stall that did
+not occur.
+
+Verification:
+- [Phase 1] Parsed `88be49b2f848`: SOB Ștefan Ghețu and Mark Brown,
+  msgid link; no Fixes/Reported-by/Cc stable.
+- [Phase 1] `imx_sc_to_linux_errno()` in `drivers/firmware/imx/imx-
+  scu.c` maps permission errors to `-EACCES`, not `-EPERM`; timeout is
+  `-ETIMEDOUT` at line 244.
+- [Phase 2] Diff is three `ret < 0` returns in `imx8_shutdown`,
+  `imx8x_run`, `imx8_run` only.
+- [Phase 3] `git blame`: run-path ignore from 2019/2020
+  (`202acc565a1f05`, `acfa52027bb64b`); shutdown from `b081d8564e4a3`
+  (2025-06-16), whose message describes firmware-image modification if
+  the DSP is not stalled.
+- [Phase 3] `git diff HEAD 88be49b2f848^ -- sound/soc/sof/imx/imx8.c` is
+  only the unused `regmap` field. `a95505795efe9` is not in HEAD and is
+  not required.
+- [Phase 4] `b4 dig -c 88be49b2f848`: v1 only, https://patch.msgid.link/
+  20260902175517.209406-1-stefanghetu9@gmail.com
+- [Phase 4] `b4 dig -w`: SOF and ASoC maintainers, including Daniel
+  Baluta and Mark Brown, were addressed.
+- [Phase 4] Thread mbox: author plus Mark Brown “Applied to … for-7.4”.
+  No NAK and no stable nomination.
+- [Phase 5] `imx_chip_core_shutdown()` callers: `imx_common_suspend()`
+  (returns before clock gating on error) and `imx_remove()`.
+  `imx_suspend()` returns that error. `.run` goes through
+  `snd_sof_dsp_run()`; `ret >= 0` waits `boot_timeout` (default 2000
+  ms).
+- [Phase 5] remoteproc `imx_dsp_rproc_scu_api_start/stop` already return
+  this call’s result.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Buggy calls still present.
+  `git merge-base --is-ancestor 88be49b2f848 HEAD` exit 1.
+- [Phase 6] `git apply --check` of `88be49b2f848` succeeded (offset 1).
+  Worktree file left unmodified.
+- [Phase 8] Failure mode: stall/start failure treated as success; system
+  suspend continues and the firmware-stall guarantee is skipped.
+  Severity HIGH on that path.
+- UNVERIFIED: No user report that an SCU failure has corrupted a
+  firmware image in the field. The consequence is the one documented by
+  `b081d8564e4a3` plus the caller logic in this tree.
 
 **YES**
 
- drivers/net/dsa/mv88e6xxx/chip.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/soc/sof/imx/imx8.c | 25 +++++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
-index 070086cda0618..ee25a4695bc18 100644
---- a/drivers/net/dsa/mv88e6xxx/chip.c
-+++ b/drivers/net/dsa/mv88e6xxx/chip.c
-@@ -2457,7 +2457,7 @@ static int mv88e6xxx_get_rxnfc(struct dsa_switch *ds, int port,
- 	case ETHTOOL_GRXCLSRULE:
- 		err = -ENOENT;
- 		policy = idr_find(&chip->policies, fs->location);
--		if (policy) {
-+		if (policy && policy->port == port) {
- 			memcpy(fs, &policy->fs, sizeof(*fs));
- 			err = 0;
- 		}
+diff --git a/sound/soc/sof/imx/imx8.c b/sound/soc/sof/imx/imx8.c
+index 7e9eab2e30347..f2ce65e6d0350 100644
+--- a/sound/soc/sof/imx/imx8.c
++++ b/sound/soc/sof/imx/imx8.c
+@@ -42,13 +42,18 @@ struct imx8m_chip_data {
+ 
+ static int imx8_shutdown(struct snd_sof_dev *sdev)
+ {
++	int ret;
+ 	/*
+ 	 * Force the DSP to stall. After the firmware image is loaded,
+ 	 * the stall will be removed during run() by a matching
+ 	 * imx_sc_pm_cpu_start() call.
+ 	 */
+-	imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, false,
+-			    RESET_VECTOR_VADDR);
++	ret = imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, false,
++				  RESET_VECTOR_VADDR);
++	if (ret < 0) {
++		dev_err(sdev->dev, "Error stalling DSP core %d\n", ret);
++		return ret;
++	}
+ 
+ 	return 0;
+ }
+@@ -89,8 +94,12 @@ static int imx8x_run(struct snd_sof_dev *sdev)
+ 		return ret;
+ 	}
+ 
+-	imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, true,
+-			    RESET_VECTOR_VADDR);
++	ret = imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, true,
++				  RESET_VECTOR_VADDR);
++	if (ret < 0) {
++		dev_err(sdev->dev, "Error starting DSP %d\n", ret);
++		return ret;
++	}
+ 
+ 	return 0;
+ }
+@@ -106,8 +115,12 @@ static int imx8_run(struct snd_sof_dev *sdev)
+ 		return ret;
+ 	}
+ 
+-	imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, true,
+-			    RESET_VECTOR_VADDR);
++	ret = imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, true,
++				  RESET_VECTOR_VADDR);
++	if (ret < 0) {
++		dev_err(sdev->dev, "Error starting DSP %d\n", ret);
++		return ret;
++	}
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
