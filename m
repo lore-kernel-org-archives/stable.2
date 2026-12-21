@@ -1,59 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.218.115.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868938;
-	b=U30jBWZllX7EcCelxij6VxgzgRWIjxVk9NHTxFQ8f+R8Z0iVTtYxpPL3MC9hQsjyXAKn
-	 DunORs1WR4CDLgvmayS5iQcgGLBrg1OZWQkGauVVE5jjrYL4lZXY4g4KAmoVliImlGYKB
-	 ZPh/4FElNyigOXpDQ897SrsQYXzI5lZ2fRAfBvThFR09GTalh3fvGdWhLooHCJz8VFOdy
-	 sS44aclqK6slTwNissgVs1joaoAeUivKSn8IiqoSl8WiP0NxgW1AiMtEK4kfHsEop6zaK
-	 9cdYXcLCKJch2xlzjWNZa/CYjp69wlcFbxSaDGMrEb550W4otWOuOX8BckcXObnheeg==
+	t=1797868939;
+	b=zT1pMescetupK1z+4ABIk+pRJCImLgjBVhJZNZnCgFZFatptANyaaqIkHb5wr32/6kGJ
+	 rAF+OZMp2LaCjHRQaBNAhamL2b3nN3wb7bLLVF7INVleymJU/13b8sktDbEm70oZOCDdU
+	 qtw4/iDYlxPHK3X+noZ56Qz73DZ5x9kg2uNK1wllUmzoSESgPPefVaND9Rc87cIJtCKAa
+	 qMbUfGuj8+nGgkhU75AAgXULTyh81Ki2BTxTbIx2Kr8gJ9mGyWpsE2Hl/FuW2iJD7SYP9
+	 brsyQIAf81EuWxvpuXchNiRItlLaONRiA/9fJIO8OgdV27bdNWQCtOh+hBn541mLKCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868938;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=NYbh1YjbtIGg2xeLaaaS2yZF7Z7005nP4h2WySbdWt4=;
-	b=wzr6Si+aqQGH4IAMzCzuTuRTs9L86zyqfkGauM+OuuzDUU6QBmyEOAbcivLVWvpgWToL
-	 5nhmEulU7P+TqqeDOx1x8dOkImrqBjoRc74GxF+ThOXKsX9alYVvyoHuDfFePkxH7ymqF
-	 tvWRHEY2TLuYwCOCAuP8xCvA1jt+LJbtYpdyOg3vfqZPQF4EeeZfiRm5LnJfgXv2COTyt
-	 1CbP8gisxmNWW/9EsdU6Z9gGJJF8VGJ63bFluyrY35PotEFZBjgSxiANlxS3Bu6rgKxNS
-	 TUJ8fJ4pHag6ZCWYWcVZroIs+jFLihQ2UW1T0f5VI7zFrGpiZ4xn22UF1gYXejr4xRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868939;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=NYL0BMkrT1dDlOFywtNEQtPuPdxFN8IFmKD8d85bVzk=;
+	b=JYxAaZH6JwVYDB2MhTd/Jq4a7sI8CUmsWXtRKsNJdoejcTZHEIVumRHDiCxVWVETHPns
+	 5PY0h6WqsEsGkdzr57ofPCx0svOgNUEHtd0HM0EIbJ8wDfM1U/MOIFMGXnfqhTUVGgr4p
+	 NIOZqqIRUeMzpfEpZBFxsMH+0lXfMHryq+aQFdTnAyEOhMjCXamogbWhdbCJdu4KpeOUR
+	 FCYdfaPEKkJXk76z1nrDv1GXr1XkjQaZb7BhUDscfduzs0uhuMP0uuBwIQwX+oOMvnfw3
+	 L/uO9wMl2BIfXxZ5OQGb6nM03RcC503RTBXW5DRvJpkuGvpLUgm9bPHa2m06qSxSxwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OHbQUp47;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="tl/KcYPs";
+	arc=none smtp.remote-ip=34.218.115.239
+Received: from pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com [34.218.115.239])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6686606A31A;
-	Mon, 21 Dec 2026 16:02:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8436E606A334
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:02:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8436E606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OHbQUp47
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4469C1F000D9;
-	Mon, 21 Dec 2026 16:02:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868938;
-	bh=NYbh1YjbtIGg2xeLaaaS2yZF7Z7005nP4h2WySbdWt4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OHbQUp47lsyAfi1tXDNl71671IdSd4319MLN+T6lNwKLKoXHGfmYhjy1ur+tthcZs
-	 O+4TdXAKPjViH58FI9nLCHsRyN0YepEgin/24pj64rxJG1NYskWWMbjgkBWh6RtRI/
-	 ak5yXLY5kz2RUN1f/5AAv6g8ktSC5pp1cnHQE7MY=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Strahinja Stamenkovic <strahinja.stamenkovic@amd.com>,
-	Priya Hosur <Priya.Hosur@amd.com>,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 197/359] drm/amdkfd: bound the APU GTT pool size by KFDs system memory limit
-Date: Mon, 21 Dec 2026 16:51:37 +0100
-Message-ID: <20261221155110.646498285@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
-References: <20261221155105.993400613@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=tl/KcYPs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797868939; x=1829404939;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=NYL0BMkrT1dDlOFywtNEQtPuPdxFN8IFmKD8d85bVzk=;
+  b=tl/KcYPsN7FM2BDjTJdKvUs8G72rNZbOuvKt/b3d3IUlTxsFSrKw79ay
+   hUGBYpxRfWrwZn0b71g188RT3kwX2bEmlpqgHCWCkLcp/OCszYxq/VY2U
+   OJPK2yCqbgPp5jmpb+a7iSGb/jeNOYCJCJGnSPAZGzu7P7ZbwU8rSJRij
+   DmmzJDQluPRBwSpy/dpAyt08tE6REcHIaCz1kzjEYd9A9DCRv3nx1HvzA
+   cCDpcX+fgUyvuQZzhKgkufOsML33QjuyZPRHVQ+y3v/cojp4ai4LNvj1E
+   EE8Eprc5DJbD6GhRFh0p0f6Bgatnc+wONC56ml5ep+Nw7b7+8zCU4RGTR
+   g==;
+X-CSE-ConnectionGUID: Kw4emk+HQ7qi7GgbovAEtw==
+X-CSE-MsgGUID: zeUjn7elQWCIaj9vchJXJw==
+X-IronPort-AV: E=Sophos;i="6.29,118,1794873600"; 
+   d="scan'208";a="37421267"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 16:02:19 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:2801]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.70:2525] with esmtp (Farcaster)
+ id f27c7d30-6b98-4dd0-8c55-de75bd2f185b; Mon, 21 Dec 2026 16:02:18 +0000 (UTC)
+X-Farcaster-Flow-ID: f27c7d30-6b98-4dd0-8c55-de75bd2f185b
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Mon, 21 Dec 2026 16:02:18 +0000
+Received: from dev-dsk-mkbund-2b-9ea2efba.us-west-2.amazon.com (10.2.100.138)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Mon, 21 Dec 2026 16:02:18 +0000
+From: Mark Bundschuh <mkbund@amazon.com>
+To: <stable@vger.kernel.org>
+CC: Mark Bundschuh <mkbund@amazon.com>, Paulo Alcantara <pc@manguebit.org>
+Subject: [PATCH 6.1.y 3/3] smb: client: handle zero DataOffset in CIFSSMBRead()
+Date: Mon, 21 Dec 2026 16:02:13 +0000
+Message-ID: <20261221160045.412190-4-mkbund@amazon.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261221160045.412190-1-mkbund@amazon.com>
+References: <20261221160045.412190-1-mkbund@amazon.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,124 +84,60 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+[ Upstream commit 5449fa133d3aa0e0fe497b1fe793496b5c8f499f ]
 
-------------------
+commit 5be5bdda5863 ("smb: client: reject out-of-bounds DataOffset in
+CIFSSMBRead()") rejects any reply whose DataOffset points inside the
+READ_ANDX header, including a DataOffset of 0. Windows sends a DataOffset
+of 0 for a read at or beyond EOF, which cifs_readv_receive() and
+SMB2_read() both accept by treating the data as starting right after the
+header.
 
-From: Priya Hosur <Priya.Hosur@amd.com>
+Handle it the same way in CIFSSMBRead() rather than rejecting it, and
+keep the check that DataOffset + DataLength lies within the received
+response.
 
-commit 90bdd84ebe984e1f633c819c21e2c83dd1cec557 upstream.
-
-With apu_prefer_gtt, KFD reports ttm_tt_pages_limit() as the local
-memory size, which HIP exposes as the device's total memory. TTM may
-legitimately be configured above physical memory, since it can swap
-buffers out, but KFD allocations are additionally bounded by
-kfd_mem_limit.max_system_mem_limit, which is derived from physical
-memory. KFD therefore advertises a pool it will never allocate from: on
-a Ryzen AI MAX+ 395 with 62 GiB RAM and ttm.pages_limit set to 80 GiB,
-HIP reports 80 GiB total while KFD caps allocations at 59.69 GiB, so
-applications sizing against a fraction of total fail.
-
-Report the smaller of the TTM limit and KFD's system memory limit, via a
-new amdgpu_amdkfd_system_mem_limit() accessor, rounded down to PAGE_SIZE
-since max_system_mem_limit is not necessarily page aligned while KFD
-allocations are. When no_system_mem_limit is set to allow overcommit,
-the TTM limit is reported unchanged. GTT and TTM sizing are not
-affected.
-
-Co-developed-by: Strahinja Stamenkovic <strahinja.stamenkovic@amd.com>
-Signed-off-by: Strahinja Stamenkovic <strahinja.stamenkovic@amd.com>
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Priya Hosur <Priya.Hosur@amd.com>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 0406f7372fecac17eb33955de906eea3d1431aa3)
-Cc: stable@vger.kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 5be5bdda5863 ("smb: client: reject out-of-bounds DataOffset in CIFSSMBRead()")
+Cc: stable@vger.kernel.org # 6.19.x
+Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ - 83bfbd0bb902 ("cifs: Remove the RFC1002 header from smb_hdr") is not
+    backported because it reworks SMB1 framing in 19 files, so the
+    DataOffset bounds account for the 4-byte length in rsp_iov.
+  - Context differs due to commit: f80ac7eda1cf ]
+Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c       |   15 +++++++++++++--
- drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h       |    6 ++++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c |    9 +++++++++
- 3 files changed, 28 insertions(+), 2 deletions(-)
+ fs/smb/client/cifssmb.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c
-@@ -504,6 +504,17 @@ uint32_t amdgpu_amdkfd_get_fw_version(st
- 	return 0;
- }
+diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
+index ac89cb2b6f59..58702d6bbb35 100644
+--- a/fs/smb/client/cifssmb.c
++++ b/fs/smb/client/cifssmb.c
+@@ -1455,6 +1455,9 @@ CIFSSMBRead(const unsigned int xid, struct cifs_io_parms *io_parms,
+ 		data_length += le16_to_cpu(pSMBr->DataLength);
+ 		*nbytes = data_length;
  
-+/*
-+ * Size of the GTT-backed pool reported on APUs. TTM may be configured above
-+ * physical RAM, but KFD will not allocate beyond its system memory limit, so
-+ * don't report more than that.
-+ */
-+static u64 amdgpu_amdkfd_gtt_pool_size(void)
-+{
-+	return ALIGN_DOWN(min((u64)ttm_tt_pages_limit() << PAGE_SHIFT,
-+			      amdgpu_amdkfd_system_mem_limit()), PAGE_SIZE);
-+}
++		if (data_offset < sizeof(*pSMBr) - 4)
++			data_offset = sizeof(*pSMBr) - 4;
 +
- void amdgpu_amdkfd_get_local_mem_info(struct amdgpu_device *adev,
- 				      struct kfd_local_mem_info *mem_info,
- 				      struct amdgpu_xcp *xcp)
-@@ -518,7 +529,7 @@ void amdgpu_amdkfd_get_local_mem_info(st
- 			mem_info->local_mem_size_private =
- 					KFD_XCP_MEMORY_SIZE(adev, xcp->id);
- 	} else if (adev->apu_prefer_gtt) {
--		mem_info->local_mem_size_public = (ttm_tt_pages_limit() << PAGE_SHIFT);
-+		mem_info->local_mem_size_public = amdgpu_amdkfd_gtt_pool_size();
- 		mem_info->local_mem_size_private = 0;
- 	} else {
- 		mem_info->local_mem_size_public = adev->gmc.visible_vram_size;
-@@ -856,7 +867,7 @@ u64 amdgpu_amdkfd_xcp_memory_size(struct
- 
- 		return ALIGN_DOWN(tmp, PAGE_SIZE);
- 	} else if (adev->apu_prefer_gtt) {
--		return (ttm_tt_pages_limit() << PAGE_SHIFT);
-+		return amdgpu_amdkfd_gtt_pool_size();
- 	} else {
- 		return adev->gmc.real_vram_size;
- 	}
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
-@@ -401,6 +401,7 @@ void amdgpu_amdkfd_release_notify(struct
- void amdgpu_amdkfd_account_vram_pin(struct amdgpu_bo *bo, int xcp_id);
- void amdgpu_amdkfd_account_vram_unpin(struct amdgpu_bo *bo, int xcp_id);
- void amdgpu_amdkfd_reserve_system_mem(uint64_t size);
-+u64 amdgpu_amdkfd_system_mem_limit(void);
- #else
- static inline
- void amdgpu_amdkfd_gpuvm_init_mem_limits(void)
-@@ -427,6 +428,11 @@ static inline
- void amdgpu_amdkfd_account_vram_unpin(struct amdgpu_bo *bo, int xcp_id)
- {
- }
-+
-+static inline u64 amdgpu_amdkfd_system_mem_limit(void)
-+{
-+	return U64_MAX;
-+}
- #endif
- 
- #if IS_ENABLED(CONFIG_HSA_AMD_SVM)
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-@@ -130,6 +130,15 @@ void amdgpu_amdkfd_gpuvm_init_mem_limits
- 		(kfd_mem_limit.max_ttm_mem_limit >> 20));
- }
- 
-+/* Returns U64_MAX if the system memory limit is disabled or not yet set up. */
-+u64 amdgpu_amdkfd_system_mem_limit(void)
-+{
-+	if (no_system_mem_limit || !kfd_mem_limit.max_system_mem_limit)
-+		return U64_MAX;
-+
-+	return kfd_mem_limit.max_system_mem_limit;
-+}
-+
- void amdgpu_amdkfd_reserve_system_mem(uint64_t size)
- {
- 	kfd_mem_limit.system_mem_used += size;
-
+ 		/*check that DataLength would not go beyond end of SMB */
+ 		if ((data_length > CIFSMaxBufSize)
+ 				|| (data_length > count)) {
+@@ -1462,8 +1465,7 @@ CIFSSMBRead(const unsigned int xid, struct cifs_io_parms *io_parms,
+ 				 __func__, data_length, count);
+ 			rc = -EIO;
+ 			*nbytes = 0;
+-		} else if (data_offset < sizeof(*pSMBr) - 4 ||
+-			   (size_t)data_offset + 4 + data_length > rsp_iov.iov_len) {
++		} else if ((size_t)data_offset + 4 + data_length > rsp_iov.iov_len) {
+ 			/* check that the data lies within the received response */
+ 			/* (DataOffset is relative to Protocol, past the 4-byte length) */
+ 			cifs_dbg(FYI, "%s: bad data offset %u length %u for response of %zu\n",
+-- 
+2.39.5
 
