@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873284;
-	b=kkc0W2qrPo+UZWjfcpufgu/2eIHDNHSQtVU6FV3U1ACyu5IqGC/se6m3rhIZfkjgFeWO
-	 LIXJpXqZOx9kKJ1QV7FSFjfegBmreNVKpRCkmhqle7nSc53ZNsrv2K3jyHvHRLZk/CiV6
-	 AaWS9AQZLIsZfXwnaSRxDILM6u5kzTxp67DnIheEHKqXoNkXAz8bkJIG4J0ngmhJYOwuf
-	 u/IPvHEdizvbFe1hG6kgnpvAZI7plPdip7M/TNFWLfLzUx+UPko/IUY63eL5mEqpby5gx
-	 X1iZIUFZyPhXOMPphbTT6S4ZnT78Z+DnYmboVX5/fNhZKoNgwEvctG08lydZj2DOEUw==
+	t=1797873281;
+	b=tIPpSnH4FktK13+c1SIeo7L2fvQC8QmtftHpAKSC6LpiMZRzhyx5Ba/Dr9SMtbHEEhXF
+	 itDkhufCZuze4kjPewImOmHdNfD8FR0Vq0lI+b2B/YQK42rnDKtCHmB39+irB3fLUHM6S
+	 x4En2IBIREd1McAO/IlprzD38UuIjZEI7Kpkdoq/9gvtGMGyD6pWmrMlYWqh0a4AzpR2W
+	 YfRqatI3M3XuecYIAdaCojnniPAS8AmWEOocMJSKD/yg1zI0XZJFTDbLgLXwNXKAOqaPp
+	 Vb/4sY2G1xSjm4sTDsQ8vTY5kswMbDD8h0xKpugKA6oiufA4uFmVvw2FHa1KGKr9wyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873281;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=BF8qNayPED9iKxuNQKiRR0tquHwDy64J1ydwos3+rb4=;
-	b=YVyui8keYHZ6UuYDqSZCabcvlbX3vgUHXoiT12gVTsvN198AIevNbX57sKZjeg11yOPi
-	 Xjufu8aCnDJRAxR7OQO4aotAkBGR0UGw0cvRs/hE+HtErfHTnNO2SAH5eyt40s2Ys/30p
-	 etkjfu0EHcmiGYEQ5hgVG3MCdt4odT5aNnQF23ouROoaCDYfVA1S176QINMawRYfvqKxJ
-	 CGetuRlVCvEBGaDN/Rd7LgEv7ygTIX3erM7bIEjKWeyqrGh/bYHcxVAdaWVJ31fwf0oGP
-	 RaioBAk/csJAGr6F5VbdEDMXJsbwCVOjEoBHuMxFYTQ/uFWxRbmLkCHRc3dlA84Trrg==
+	bh=ljzCWLl2aqufVpT0KgfdOgvsXf1vDFbDx5m0HJ2BCWU=;
+	b=RmFkIMK9LOZME8H8EDnhJYzZRC14oWJgZVs90e0LRTj/XTxSin5S9o8KUi1IjCuO9QG+
+	 X8X2+/IJC8Znr8h5incd5DKLL1G2bl9Jsmd0c2EJZVH91ypiUoKRqgkbVHJKclzDCtsJ4
+	 4X3ObT8a/NQ2mcQJv9h/VaklX0e2jmdxcG592d8VeXMjJhHVa/hQgdYAX7qivqiVeBkfx
+	 Pcg/zSsUBgZ7ye+UBYUOTKFkh9C4OqnOHeWI4CmB0EIriOLGPWdvTAxVvbGafyptnWYNc
+	 AgLgvksuxP1Hv3QNvicKGC3UMZLEnEqG9sKs102/U2SgN++smZdP3WmBYChd0vPDuEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+n0+WJY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6w8ac1G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8516606F649;
-	Mon, 21 Dec 2026 17:14:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 911BB60A261C;
+	Mon, 21 Dec 2026 17:14:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+n0+WJY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 751BC1F000E4;
-	Mon, 21 Dec 2026 17:14:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6w8ac1G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F8501F008B3;
+	Mon, 21 Dec 2026 17:14:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873284;
-	bh=BF8qNayPED9iKxuNQKiRR0tquHwDy64J1ydwos3+rb4=;
+	s=k20260515; t=1797873281;
+	bh=ljzCWLl2aqufVpT0KgfdOgvsXf1vDFbDx5m0HJ2BCWU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N+n0+WJYVPtyfxMpIyvTxp2PDH3hIF8THugUnEVReypThroRW5INMKLVKinYdE45o
-	 TaPASjW5EvyS3ruCG1cNrFxyd3O8AExC8TcR1JE8T17VztRIPLGP8FxEMy6x8Y72aI
-	 JG45fB1CgTqUZ7Gfboh8n1FohbhUFf8oE4mUCGs+dUIK6MHSqMOj9AqU5rJ13MUMcJ
-	 c1UDsCn3YVUAt9cyKAv9wHrYCIWY65e6WyCxG+ay54ZimBHxZecGqkN3/bBh1RyI44
-	 oJ6E+tHwKSA5WJbI14og4IIju4JMe0WUKgkS5JJbMeUkAVvSMLQeZtKJCIkQkUEy6D
-	 T1tDsKuyAEcFQ==
+	b=m6w8ac1GXBgSr5O7dvxtOt+4QkCMWGN36Kw/XgbjAUfZSTdjb3FlizEreX0iQ1aut
+	 CL7hY9YS88eTcKwZuzkN5mlzEi/XjvDotgtSRvzEu6jy2NiszeY/IKEZKzb2qjBQ6K
+	 Mrm6/toK8l6NtNtF2bUfot6K9NNhTcEpSw24AT4OqcpAYgc/SUM51qFIMjL7AB0Bci
+	 ALGEzTYT4zjckFPeRYDpp+FW4sGg7YQmILN7PUJGA9X4oagPiMmh1NcOrUkREK+/9W
+	 y7BwBChyYap9NDwfL6OnUou8hcod1e+Lj6hFff+FlXzLtUzP4KHk2IpMZiRs0T16tE
+	 kWu83v5R05Vzg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	Jonathan Corbet <corbet@lwn.net>,
+Cc: Kaixuan Li <kaixuanli0131@gmail.com>,
+	Jan Kara <jack@suse.cz>,
+	Theodore Ts'o <tytso@mit.edu>,
 	Sasha Levin <sashal@kernel.org>,
-	michal.simek@xilinx.com,
-	linux-arm-kernel@lists.infradead.org,
+	adilger.kernel@dilger.ca,
+	linux-ext4@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] firmware: zynqmp: use literal blocks for commands
-Date: Mon, 21 Dec 2026 11:49:22 -0500
-Message-ID: <20261221171316.1184659-47-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ext4: stop verify_reserved_gdb() one entry short of the block
+Date: Mon, 21 Dec 2026 11:49:20 -0500
+Message-ID: <20261221171316.1184659-45-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,377 +71,317 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Kaixuan Li <kaixuanli0131@gmail.com>
 
-[ Upstream commit 227c6bd8d3639f10375f557e611d56183e2e46b6 ]
+[ Upstream commit eb63eca72747d85cc0ac3e7d8044bba77080a3f1 ]
 
-Use literal blocks for 'cat' and 'echo' commands to separate them from
-the surrounding text. Otherwise the lines run together, without any
-clear break before or after the commands.
+verify_reserved_gdb() walks the backup group list, reading one __le32 from
+the reserved GDT block per iteration, and bounds the walk after the read:
 
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-Message-ID: <20260914060615.1398531-1-rdunlap@infradead.org>
+	if (le32_to_cpu(*p++) !=
+	    grp * EXT4_BLOCKS_PER_GROUP(sb) + blk){
+		...
+		return -EINVAL;
+	}
+	if (++gdbackups > EXT4_ADDR_PER_BLOCK(sb))
+		return -EFBIG;
+
+The block holds exactly EXT4_ADDR_PER_BLOCK(sb) entries, so when gdbackups
+reaches that value the test is false, the loop runs once more, and *p++
+reads one entry past the block before -EFBIG is returned. The same value is
+also the largest gdbackups the function can return, and
+reserve_backup_gdb() then uses it as an index into a block of exactly that
+many entries:
+
+	data = (__le32 *)primary[i]->b_data;
+	data[gdbackups] = cpu_to_le32(blk + primary[i]->b_blocknr);
+
+which writes one entry past. Comparing with >= stops the walk before the
+read and caps the return value one lower, which closes both.
+
+The walk enumerates the groups ext4_list_backups() produces -- the powers
+of 3, 5 and 7 below the group being added -- so EXT4_ADDR_PER_BLOCK of
+them, 256 at a 1K block size and 1024 at 4K, cannot occur within a 32-bit
+group number. The entry the old bound went on to read was therefore never a
+real backup.
+
+Signed-off-by: Kaixuan Li <kaixuanli0131@gmail.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20260919113940.1823559-1-kaixuanli0131@gmail.com
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `227c6bd8d3639` to the checked-out **v7.3.6**
-tree under the documentation-fix exception. I rendered the affected ABI
-entries with this tree’s Sphinx extension. Before the patch, all 20
-examples ran into prose. Afterward, all 26 command lines appeared
-verbatim in 20 literal blocks, and all 10 expected results appeared in
-separate paragraphs. The patch applies cleanly.
+Backport `eb63eca72747` to the checked-out **Linux v7.3.6** tree. The
+original submission reports a KASAN-detected out-of-bounds write during
+an ext4 resize that returned success. The patch rejected that resize
+with `-EFBIG`, also prevented a separately observed out-of-bounds read,
+and passed an ordinary resize control. The three relevant functions in
+this checkout are byte-identical to the versions in the author’s tested
+kernel. The one-line fix applies cleanly and compiles locally. [Original
+submission and test results](https://patch.msgid.link/20260919113940.182
+3559-1-kaixuanli0131@gmail.com)
 
-### Phase 1 — Commit message
+## Verification
 
-| Step | Record: |
-|---|---|
-| 1.1 | **`firmware: zynqmp` · `use`**. Mark the existing `cat` and
-`echo` examples as literal blocks. |
-| 1.2 | `Signed-off-by: Randy Dunlap <rdunlap@infradead.org>`, `Signed-
-off-by: Jonathan Corbet <corbet@lwn.net>`, `Message-ID:
-<20260914060615.1398531-1-rdunlap@infradead.org>`. These are all the
-commit trailers. |
-| 1.3 | The author describes a rendering defect. Command lines lack a
-visible break from the instructions before them and the expected results
-after them. The message names no affected version and reports no
-firmware failure. |
-| 1.4 | The stated intent accounts for the whole diff. It fixes
-documentation output directly. |
+### Phase 1 — Commit message forensics
 
-### Phase 2 — Diff
+- **1.1 Record:** `git show` identified the subsystem as `ext4`, the
+  action as *stop*, and the intent as keeping reserved group descriptor
+  table (GDT) verification within one block.
+- **1.2 Record:** The complete commit trailers, in order, are `Signed-
+  off-by: Kaixuan Li <kaixuanli0131@gmail.com>`, `Reviewed-by: Jan Kara
+  <jack@suse.cz>`, `Link: https://patch.msgid.link/20260919113940.182355
+  9-1-kaixuanli0131@gmail.com`, and `Signed-off-by: Theodore Ts'o
+  <tytso@mit.edu>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
+  `Acked-by`, or stable `Cc` trailers. The author’s test results appear
+  in the submission below the commit-message separator. [Upstream commit
+  ](https://linux.googlesource.com/linux/kernel/git/torvalds/linux/+/eb6
+  3eca72747d85cc0ac3e7d8044bba77080a3f1)
+- **1.3 Record:** The body describes two consequences of accepting a
+  full block. The verifier can read one more entry, and its caller can
+  use the full count as an array index. The body gives no affected
+  release or crash trace. Its powers-of-3/5/7 argument covers the sparse
+  layout. The local iterator also has a branch that returns every
+  consecutive group. [Backup-group iterator](/home/sasha/linux-
+  cve/fs/ext4/resize.c:732)
+- **1.4 Record:** This is an explicit memory-safety fix. The commit
+  identifies both the invalid read and the subsequent use of the count
+  for a write.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One ABI documentation file, **50 insertions and 20 deletions**.
-The two affected entries are `feature_config_id` and
-`feature_config_value`. No function changes. [Local ABI
-file](/home/sasha/linux-cve/Documentation/ABI/stable/sysfs-driver-
-firmware-zynqmp:117) |
-| 2.2 | The first entry separates eight examples for selecting and
-reading four configuration IDs. The second separates twelve examples for
-setting and checking over-temperature and external-watchdog values. Each
-instruction gains `::` and a blank line before its command. Each
-readback gains a blank line before its expected result. |
-| 2.3 | ReStructuredText paragraph parsing caused the defect. The local
-HTML build placed commands inside ordinary paragraphs before the patch
-and in `<pre>` blocks afterward. |
-| 2.4 | The rendered command text and ordering match all 26 source
-command lines after the fix. The change is confined to markup, so
-regression exposure is limited to documentation rendering. |
+### Phase 2 — Diff analysis
+
+- **2.1 Record:** `git show --numstat --patch` found one hunk, one
+  insertion, and one deletion, all in `verify_reserved_gdb()` in
+  `fs/ext4/resize.c`. The only edit is `>` to `>=`. [Local
+  comparison](/home/sasha/linux-cve/fs/ext4/resize.c:799)
+- **2.2 Record:** Let `N` be `EXT4_ADDR_PER_BLOCK(sb)`, the block size
+  divided by four. After validating entry `N - 1`, the old code
+  increments the count to `N` and continues. If iteration ends there, it
+  returns `N`. If another group follows, it first reads entry `N`. The
+  patch returns `-EFBIG` immediately after validating entry `N - 1`.
+  Every successful return is therefore a valid append index. [Capacity
+  definition](/home/sasha/linux-cve/fs/ext4/ext4.h:343) · [Verification
+  loop](/home/sasha/linux-cve/fs/ext4/resize.c:788)
+- **2.3 Record:** `reserve_backup_gdb()` propagates a negative result
+  before requesting journal write access. On success, it writes one
+  `__le32` at `data[gdbackups]`. That connects the old equality case
+  directly to a four-byte write past the block. [Error
+  handling](/home/sasha/linux-cve/fs/ext4/resize.c:1066) · [Append
+  operation](/home/sasha/linux-cve/fs/ext4/resize.c:1094)
+- **2.4 Record:** The fix is surgical and introduces no API, allocation,
+  locking, or disk-format change. Its behavioral cost is precise. Both
+  callers now reject a completely full list, including `add_new_gdb()`,
+  which uses the count for accounting. The author’s ordinary resize
+  control succeeded with the same resulting size before and after the
+  change. [Second caller](/home/sasha/linux-cve/fs/ext4/resize.c:843) ·
+  [Test results](https://patch.msgid.link/20260919113940.1823559-1-
+  kaixuanli0131@gmail.com)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes both example sections to Ronak Jain’s
-`de8512339520a`, *firmware: zynqmp: Add documentation for runtime
-feature config*. It first appeared in v5.18. Both entries also declare
-`KernelVersion: 5.18`. |
-| 3.2 | There is no `Fixes:` trailer to follow. Independently, ancestry
-checks placed the introducing commit in v5.18 and local `HEAD`, and
-outside v5.17. |
-| 3.3 | File history shows no intervening change from `de8512339520a` to
-local `HEAD`. The earlier `002a9c2f99c77` corrected ReST syntax
-elsewhere in the file before these entries existed. |
-| 3.4 | `MAINTAINERS` lists Randy Dunlap as a documentation reviewer and
-Jonathan Corbet as documentation maintainer. Dunlap’s path-limited
-history includes ABI rendering fixes such as `b056f21a38276` and
-`72f4d6fca699a`. |
-| 3.5 | The candidate references no prerequisite commit. Local `HEAD`
-contains the exact preimage blob, and the local renderer supports the
-markup. |
+- **3.1 Record:** Range-limited `git blame` attributed the current
+  comparison to `617ba13b31fb`, the 2006 ext4 symbol rename. Inspecting
+  `ac27a0ec112a`, the initial ext3-to-ext4 copy, found both the same `>`
+  comparison and the indexed write. `fs/ext4` is absent from `v2.6.18`,
+  and both lines are present in `v2.6.19`. The initial ext4 commit is an
+  ancestor of local `HEAD`.
+- **3.2 Record:** No `Fixes` trailer was present to follow. The blame
+  and historical file checks independently established the origin in
+  ext4.
+- **3.3 Record:** The path-limited file history identified
+  `c72df9f928efd`, which passed the group limit into the verifier, and
+  `b1489186cc839`, which rejects online resize with `sparse_super2`.
+  Both changes are reflected in the local source. Neither corrects the
+  full-block comparison. The candidate is a standalone patch.
+- **3.4 Record:** Author-filtered `fs/ext4` history identified another
+  resize-related contribution by Kaixuan Li, `46b2ccfab37b4`, concerning
+  the `GROUP_ADD` userspace structure. `MAINTAINERS` lists Theodore Ts’o
+  as ext4 maintainer and Jan Kara as an ext4 reviewer. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:9852)
+- **3.5 Record:** Comparing the candidate’s parent with local `HEAD`
+  found differences elsewhere in `resize.c`. Hashing the complete bodies
+  of `ext4_list_backups()`, `verify_reserved_gdb()`, and
+  `reserve_backup_gdb()` found all three identical across local `HEAD`,
+  the candidate’s parent, and the author’s tested `v7.2.4` source. No
+  prerequisite is needed.
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing list and external evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` recovered the submission by author and subject after
-its patch-ID query failed. `-a` found only v1. Corbet questioned whether
-the unindented commands would render correctly, then confirmed that
-Sphinx handled them. Dunlap confirmed he had tested and inspected the
-output. The four-message thread contains no NAK or stable nomination.
-[Original thread](https://lore.kernel.org/all/20260914060615.1398531-1-
-rdunlap@infradead.org/T/) |
-| 4.2 | `b4 dig -w` listed Michal Simek, Ronak Jain, Greg Kroah-Hartman,
-Jonathan Corbet, Shuah Khan, and the `linux-kernel`, `linux-arm-kernel`,
-and `linux-doc` lists. Corbet’s reply provides direct review evidence.
-[Maintainer
-reply](https://lore.kernel.org/all/87ik469wd4.fsf@trenco.lwn.net/) |
-| 4.3 | The commit has no `Reported-by:` or bug-report link. The
-author’s report and the local render establish the symptom. The number
-of affected readers is unknown. |
-| 4.4 | The archive identifies a standalone `[PATCH]`. No companion
-patch appeared in the thread or revision results. |
-| 4.5 | **Unverified:** separate stable-list discussion. Direct archive
-searches returned HTTP 403, and the b4 search backend returned HTTP 404
-for both subject and symptom queries. This uncertainty carries no weight
-in the verdict. |
+- **4.1 Record:** `b4 dig -c eb63eca72747` recovered the original thread
+  by author and subject after its patch-ID lookup returned a server
+  error. `b4 dig -a` found one revision, v1. Applying the posted and
+  committed patches separately to copies of the local file produced
+  byte-identical results. Jan Kara gave his review on October 21. The
+  five-message thread contained no NAK, requested code change, or
+  explicit stable nomination. [Original
+  thread](https://lore.kernel.org/linux-
+  ext4/20260919113940.1823559-1-kaixuanli0131@gmail.com/T/) · [Jan
+  Kara’s review](https://lore.kernel.org/linux-
+  ext4/mlx7il3nok35qeppdkafrqgztvazj3fc44xrp2umziye5ox24m@xwg43blfi3jn/)
+- **4.2 Record:** `b4 dig -w` and the original mail headers confirmed
+  that Theodore Ts’o and Andreas Dilger were addressed. Jan Kara, Baokun
+  Li, Ojaswin Mujoo, Ritesh Harjani, Zhang Yi, `linux-ext4`, and `linux-
+  kernel` were copied.
+- **4.3 Record:** Reading the mbox from `b4 dig -m` verified the
+  author’s stock-versus-patched results. The stock kernel reported a
+  KASAN fault on the write while returning resize success. A separate
+  test reported a KASAN fault on the read. The patched kernel returned
+  `-EFBIG` in both cases, and the ordinary control resize succeeded. The
+  report came from the author. Separately, Syzbot CI recorded successful
+  patched build, boot, and fuzz checks. The number of affected
+  production users is unknown. [Author’s
+  report](https://lists.openwall.net/linux-ext4/2026/09/19/1) · [CI resu
+  lts](https://ci.syzbot.org/series/043bbdcc-18aa-452f-a389-
+  f14aa2d58ca5)
+- **4.4 Record:** The submission and maintainer reply identify a single
+  patch. The November follow-up was a reminder referring to the existing
+  reviewed change. No companion patch was requested. [Author follow-
+  up](https://lists.openwall.net/linux-kernel/2026/11/16/917)
+- **4.5 Record:** Direct stable-archive requests returned HTTP 403,
+  including on retry. The archive mirror returned “No results found” for
+  the subject and for the verifier name over the submission-to-review
+  period. A control search on the mirror found the five ext4 messages.
+  No separate stable discussion was verified.
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 | No function is added or modified. Both changes are inside ABI
-`Description` fields. |
-| 5.2 | Runtime callers are inapplicable. The consumer is the admin
-guide’s `kernel-abi:: stable` directive. [Admin guide
-source](/home/sasha/linux-cve/Documentation/admin-guide/abi-
-stable.rst:15) |
-| 5.3 | The directive obtains ReST from `AbiParser.doc()` and passes it
-to Sphinx for parsing. The local render exercised that path. [Sphinx
-extension](/home/sasha/linux-cve/Documentation/sphinx/kernel_abi.py) |
-| 5.4 | Readers encounter the defect by viewing the generated ABI
-documentation. The sysfs attributes and their show/store handlers exist
-in the local firmware driver and are outside the diff. [Local
-driver](/home/sasha/linux-cve/drivers/firmware/xilinx/zynqmp.c:2075) |
-| 5.5 | Earlier entries in the same file already use literal blocks for
-`ggs0`, `pggs0`, `shutdown_scope`, and `health_status` commands.
-[Existing example](/home/sasha/linux-cve/Documentation/ABI/stable/sysfs-
-driver-firmware-zynqmp:15) |
+- **5.1 Record:** The diff modifies only `verify_reserved_gdb()`.
+  Semcode was unavailable, so I used scoped `git grep` and read the
+  function bodies.
+- **5.2 Record:** The helper has two direct callers. `add_new_gdb()`
+  verifies a reserved block before consuming it as a descriptor block.
+  `reserve_backup_gdb()` verifies reserved blocks before appending
+  backup addresses. Both run during online group addition. [Descriptor-
+  block caller](/home/sasha/linux-cve/fs/ext4/resize.c:843) · [Append
+  caller](/home/sasha/linux-cve/fs/ext4/resize.c:1066)
+- **5.3 Record:** The verifier calls `ext4_list_backups()`, reads and
+  endian-converts each stored address, and calls `ext4_warning()` on
+  mismatch. Its error results distinguish an address mismatch
+  (`-EINVAL`) from exhausting capacity (`-EFBIG`). [Verifier
+  body](/home/sasha/linux-cve/fs/ext4/resize.c:776)
+- **5.4 Record:** Tracing the resize and group-add ioctls showed that
+  both routes reach `ext4_flex_group_add()` and `ext4_add_new_descs()`,
+  which selects the appropriate caller. Both ioctl routes require a
+  writable mount and pass through `ext4_resize_begin()`, which enforces
+  `CAP_SYS_RESOURCE`. This is a privileged userspace operation. [Ioctl
+  entry](/home/sasha/linux-cve/fs/ext4/ioctl.c:1736) · [Capability
+  check](/home/sasha/linux-cve/fs/ext4/resize.c:46) · [Caller
+  selection](/home/sasha/linux-cve/fs/ext4/resize.c:1252)
+- **5.5 Record:** A scoped search found one `data[gdbackups]` append in
+  `resize.c`. The nearby double-indirect pointer walk already wraps on
+  `++data >= end`. That check bounds a different pointer and does not
+  protect the append. [Adjacent boundary check](/home/sasha/linux-
+  cve/fs/ext4/resize.c:1072)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the local tree
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **`v7.3.6`**, commit
-`1a0388846138e`. Both affected entries are present, and the before-patch
-render reproduced the defect. |
-| 6.2 | **Clean apply.** Local `HEAD` and the candidate’s parent both
-have blob `c3fec3c835af3` for this file. `git apply --check --verbose`
-passed without adjustments. |
-| 6.3 | File history, the matching preimage, and the local HTML output
-establish that the checkout still has the original formatting. |
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
+  `1a0388846138`. The Makefile independently identifies version 7.3.6.
+  The checked-out source contains both the old comparison and the
+  append. [Kernel version](/home/sasha/linux-cve/Makefile:2) · [Local
+  comparison](/home/sasha/linux-cve/fs/ext4/resize.c:799)
+- **6.2 Record:** `git apply --check --verbose` succeeded with a one-
+  line offset and no edits required. I also applied the actual diff to a
+  temporary copy of the local file and compiled it with this checkout’s
+  Kbuild configuration. It produced an x86-64 `resize.o`. I did not boot
+  or runtime-test the patched v7.3.6 kernel.
+- **6.3 Record:** Scoped history searches and source inspection found no
+  equivalent fix. The related `b55c3cd102a6` check rejects reserved GDT
+  blocks when the resize-inode feature is missing. It does not bound the
+  count returned by the verifier. [Existing guard](/home/sasha/linux-
+  cve/fs/ext4/resize.c:54)
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem and maintainer context
 
-| Step | Record: |
-|---|---|
-| 7.1 | **Peripheral scope:** platform-specific firmware ABI
-documentation. The administrative interfaces described are specific to
-ZynqMP. |
-| 7.2 | Path-limited history shows ongoing work in
-`Documentation/ABI/stable`, including formatting corrections. This
-particular file has had no local history changes since the examples were
-added in 2022. |
+- **7.1 Record:** **IMPORTANT, filesystem-specific.** The affected code
+  is ext4 online resize. The ext4 Makefile includes `resize.o`, and the
+  local configuration enables `CONFIG_EXT4_FS=y`. [Build
+  definition](/home/sasha/linux-cve/fs/ext4/Makefile:6)
+- **7.2 Record:** The last 20 local `fs/ext4` commits show active
+  maintenance, including bounds, locking, and mount fixes. The narrower
+  `resize.c` history and blame establish that this particular comparison
+  dates to ext4’s introduction.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users are readers consulting the ZynqMP feature-
-configuration examples. |
-| 8.2 | The trigger is deterministic. Building and viewing the
-documentation exposes the issue without hardware, privileges, or timing
-conditions. |
-| 8.3 | **Low severity.** Instructions, commands, and expected values
-visually run together. The verified failure is readability. |
-| 8.4 | **Modest benefit, very low risk.** The patch makes twenty
-operational examples readable, preserves every command, applies
-directly, and changes no executable file. |
+- **8.1 Record:** Exposure is limited to privileged online growth of an
+  ext4 filesystem using reserved GDT blocks. The author demonstrated the
+  fault with a specially prepared non-sparse layout. The `mke2fs` source
+  rejects enabling the resize inode without sparse superblocks, which
+  explains why an ordinary newly formatted filesystem is unlikely to
+  encounter it. [Formatter check](https://github.com/tytso/e2fsprogs/blo
+  b/master/misc/mke2fs.c#L2775-L2781)
+- **8.2 Record:** The trigger is a full backup-address list during
+  growth. The local non-sparse iterator enumerates consecutive groups,
+  so the commit body’s sparse-layout argument cannot establish
+  unreachability. The author observed the fault through privileged
+  resize. No timing race is required. [Iterator](/home/sasha/linux-
+  cve/fs/ext4/resize.c:750) · [Author’s
+  report](https://lists.openwall.net/linux-ext4/2026/09/19/1)
+- **8.3 Record:** **High severity.** The evidence establishes an invalid
+  kernel-memory read and write. The write case matters particularly
+  because the operation reported success. Production data loss and
+  privilege escalation are unverified and do not factor into the
+  recommendation.
+- **8.4 Record:** The benefit is preventing demonstrated kernel-memory
+  corruption in a narrow administrative path. Regression risk is low.
+  The change affects the full-block boundary, both callers already
+  propagate the error, and the ordinary resize control passed.
 
-### Phase 9 — Decision
+### Phase 9 — Stable rules and decision
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** reproduced reader-visible defect, verified correction,
-maintainer and author inspection, exact preimage, standalone patch.
-**Against:** low severity and a conventional diff exceeding the local
-rules’ nominal 100-line limit with context. **Unresolved:** separate
-stable-list discussion and readership count. |
-| 9.2 | **1. Correct and tested — PASS.** Author, maintainer, and local
-rendering checks agree. **2. Real user-visible bug — PASS.** The
-generated HTML demonstrates it. **3. Serious failure — FAIL.** Severity
-is low. **4. Small and contained — PASS on scope.** Two documentation
-entries, 20 instructions. The separate literal 100-line-with-context
-test **fails** at 134 hunk-body lines, including 64 unchanged lines.
-**5. No new feature or API — PASS.** **6. Applies to this tree — PASS.**
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:10) |
-| 9.3 | **Documentation-fix exception.** The rendered difference
-provides a concrete reader benefit beyond source whitespace cleanup. |
-| 9.4 | The documentation exception, verified output, and clean
-application favor backporting to v7.3.6. The contextual line count is
-the only mechanical qualification. |
+- **9.1 Record:** Evidence for backporting includes the author’s KASAN
+  results, identical relevant code in this checkout, subsystem review,
+  clean application, and successful local compilation. The limiting
+  factors are the unusual filesystem layout and the lack of a local
+  runtime test. Production incidence remains unknown.
+- **9.2 Record:** Applying the requested criteria against the [local
+  stable-kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:6):
 
-### Verification
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | The bound preserves a valid
+  append index. The author tested both failures and a successful
+  control. |
+  | Fixes a real bug affecting users | PASS | A privileged userspace
+  resize completed after an invalid kernel write. |
+  | Fixes an important issue | PASS | KASAN independently identified the
+  read and write cases in the author’s tests. |
+  | Small and contained | PASS | One comparison in one private helper,
+  `+1/-1`. |
+  | No new feature or API | PASS | The existing error return handles the
+  full-block case. |
+  | Applies to this tree | PASS | Clean dry run and successful build of
+  the patched local translation unit. |
 
-- **Phase 1:** Read the original git commit and compared its subject,
-  body, and complete trailers with the supplied candidate.
-- **Phase 2:** Inspected the commit stat, both blobs, both diff regions,
-  and the contextual line count. `git diff --check` passed.
-- **Phase 3:** Ran targeted blame, file and author logs, `git show` on
-  the introducing commit, release-blob comparisons, and ancestry checks.
-  Checked the documentation roles in `MAINTAINERS`.
-- **Phase 4:** Ran `b4 dig` in default, revision, recipient, and mailbox
-  modes. Read all four archived messages. Direct web access failed; the
-  downloaded b4 mailbox supplied the thread. Separate stable-list
-  searches remained unverified.
-- **Phase 5:** Read the admin-guide directive, Sphinx extension, ABI
-  parser, nearby examples, and driver attribute definitions. Built
-  isolated before-and-after HTML pages with Sphinx 9.2.0 and the
-  checkout’s extension.
-- **Phase 6:** Verified the tag, Makefile version, `HEAD`, preimage
-  identity, path history, and clean patch application. The tracked ABI
-  file remained unchanged.
-- **Phase 7:** Checked recent history for both the individual ABI file
-  and its containing stable ABI directory.
-- **Phase 8:** Compared generated HTML elements. Command-containing
-  paragraphs fell from **20 to 0**, literal command blocks rose from **0
-  to 20**, and standalone expected-result paragraphs rose from **0 to
-  10**. All **26** rendered command lines matched the source in order.
-- **Phase 9:** Checked the local stable rules against the diff and
-  render results. The initial sandbox launch failed because `/tmp` had
-  exhausted its inodes. The local verification completed through
-  approved commands, and every command finished before this verdict.
+- **9.3 Record:** No exception category is needed. The patch qualifies
+  as a tested memory-safety correction.
+- **9.4 Record:** The demonstrated write past the block, including a
+  successful return to userspace, warrants the one-line correction in
+  v7.3.6.
 
 **YES**
 
- .../ABI/stable/sysfs-driver-firmware-zynqmp   | 70 +++++++++++++------
- 1 file changed, 50 insertions(+), 20 deletions(-)
+ fs/ext4/resize.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/Documentation/ABI/stable/sysfs-driver-firmware-zynqmp b/Documentation/ABI/stable/sysfs-driver-firmware-zynqmp
-index c3fec3c835af3..214e9ed4564e5 100644
---- a/Documentation/ABI/stable/sysfs-driver-firmware-zynqmp
-+++ b/Documentation/ABI/stable/sysfs-driver-firmware-zynqmp
-@@ -141,32 +141,44 @@ Description:
+diff --git a/fs/ext4/resize.c b/fs/ext4/resize.c
+index 2c5b851c552a6..229623eb6092a 100644
+--- a/fs/ext4/resize.c
++++ b/fs/ext4/resize.c
+@@ -796,7 +796,7 @@ static int verify_reserved_gdb(struct super_block *sb,
+ 				     blk);
+ 			return -EINVAL;
+ 		}
+-		if (++gdbackups > EXT4_ADDR_PER_BLOCK(sb))
++		if (++gdbackups >= EXT4_ADDR_PER_BLOCK(sb))
+ 			return -EFBIG;
+ 	}
  
- 		Usage:
- 
--		Select over temperature config ID to enable/disable feature
-+		Select over temperature config ID to enable/disable feature::
-+
- 		# echo 1 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
- 
--		Check over temperature config ID is selected or not
-+		Check over temperature config ID is selected or not::
-+
- 		# cat /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
-+
- 		The expected result is 1.
- 
--		Select over temperature config ID to configure OT limit
-+		Select over temperature config ID to configure OT limit::
-+
- 		# echo 2 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
- 
--		Check over temperature config ID is selected or not
-+		Check over temperature config ID is selected or not::
-+
- 		# cat /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
-+
- 		The expected result is 2.
- 
--		Select external watchdog config ID to enable/disable feature
-+		Select external watchdog config ID to enable/disable feature::
-+
- 		# echo 3 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
- 
--		Check external watchdog config ID is selected or not
-+		Check external watchdog config ID is selected or not::
-+
- 		# cat /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
-+
- 		The expected result is 3.
- 
--		Select external watchdog config ID to configure time interval
-+		Select external watchdog config ID to configure time interval::
-+
- 		# echo 4 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
- 
--		Check external watchdog config ID is selected or not
-+		Check external watchdog config ID is selected or not::
-+
- 		# cat /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
-+
- 		The expected result is 4.
- 
- Users:		Xilinx
-@@ -205,52 +217,70 @@ Description:
- 
- 		Usage:
- 
--		Enable over temperature feature
-+		Enable over temperature feature::
-+
- 		# echo 1 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
- 		# echo 1 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
- 
--		Check whether the over temperature feature is enabled or not
-+		Check whether the over temperature feature is enabled or not::
-+
- 		# cat /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
-+
- 		The expected result is 1.
- 
--		Disable over temperature feature
-+		Disable over temperature feature::
-+
- 		# echo 1 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
- 		# echo 0 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
- 
--		Check whether the over temperature feature is disabled or not
-+		Check whether the over temperature feature is disabled or not::
-+
- 		# cat /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
-+
- 		The expected result is 0.
- 
--		Configure over temperature limit to 50 Degree Celsius
-+		Configure over temperature limit to 50 Degree Celsius::
-+
- 		# echo 2 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
- 		# echo 50 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
- 
--		Check whether the over temperature limit is configured or not
-+		Check whether the over temperature limit is configured or not::
-+
- 		# cat /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
-+
- 		The expected result is 50.
- 
--		Enable external watchdog feature
-+		Enable external watchdog feature::
-+
- 		# echo 3 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
- 		# echo 1 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
- 
--		Check whether the external watchdog feature is enabled or not
-+		Check whether the external watchdog feature is enabled or not::
-+
- 		# cat /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
-+
- 		The expected result is 1.
- 
--		Disable external watchdog feature
-+		Disable external watchdog feature::
-+
- 		# echo 3 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
- 		# echo 0 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
- 
--		Check whether the external watchdog feature is disabled or not
-+		Check whether the external watchdog feature is disabled or not::
-+
- 		# cat /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
-+
- 		The expected result is 0.
- 
--		Configure external watchdog timer interval to 500ms
-+		Configure external watchdog timer interval to 500ms::
-+
- 		# echo 4 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
- 		# echo 500 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
- 
--		Check whether the external watchdog timer interval is configured or not
-+		Check whether the external watchdog timer interval is configured or not::
-+
- 		# cat /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
-+
- 		The expected result is 500.
- 
- Users:		Xilinx
 -- 
 2.53.0
 
