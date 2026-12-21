@@ -1,60 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874542;
-	b=e6jKXzIjpizBDTp7WAVTBGqPWNHQdodMO6E85DTovvrtqgZqel//Ww4sI6q/uiAfYYuu
-	 niC6nIh+4s/CIScVtbRLzHcr3HJMmOR5Lq1xVehyAFcLeRLioRNy8jfiWAEI8Q/4SWMHj
-	 +ikcpxmqwBm21hNFoHGwbFdRNY8hcSpYRI0/JL1UJ4LpPEY47DmoUCaqagoTSmeVFbcHG
-	 pxvE2lH7XgHQL0UhJfgoj6kO8/wrJ9YX9DD3NPRRyiz9eW2PbFUk3iEvMIQjQwOuR/90e
-	 TUR1/1L4cBmVvQqKlPCb1xkMzDunu996UkRJJaNLaS15uhZSu8dwnfYAq31gEO4Zyrg==
+	t=1797874548;
+	b=nJgX2xQbHVUkln0jvnXesq0vUrhW2rAG1Xy66Uh06MfTPf0pfJme4JJoHWXF946gugpc
+	 QPGvaVjFLwKTIA6lkHk3W/Zf1CQ/nvaG5DNHJRar7IBmF0hlg/quWmvFjM2+yphOg/nmX
+	 sbCVspzhYws0RuDzuED53mrDlYqh1MemL+pATRHRTbWFkaA+O0vhtBVTPP23xndv3sMob
+	 7+q86IePZpMvrryIOHueu114lobt2Gt0JDzOVN5Zv5oH/oO55J/hacW54BQ2sD4YIuCTX
+	 pmwI5mSpishdyrA8XGpsv70o5kaomuK/uQalyzWqMtEOXXgUoX3Nh0K7iRCB1sQMkBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874542;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874548;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=YwHuvyOPvaBTvQ4epLYdctyU2cnGgrw5WU3gmsf9km0=;
-	b=tR36FtOve78SJSZbs10LZh4c7ySeQyYenAOP8RFFEQvwhQivWCXdwbieojj6UUQClqmk
-	 TON1Sh7C6B2HsJIQ3n31D6KKliMtszrILG3H7+vUL6mY55uAJl+nCVtAM51YRpeBstd9h
-	 W2wYf8eUAPwQ2mfUBlJqQPpuCwKz30ROpo2x899SOX4/mnBRKBJ3wZtfht2wA/QfHZ9EJ
-	 g/1bH95oxOEeKiZz55RXTpSiUZthlN5XrGDhzxdp5/a92idNUuhxX6Ms7q9nFD5H9Lx4d
-	 igTidCSCVR0kTO7xu6+onKYjZCk7II7+kArEVay51ktr6xq9t/PX/KTCw5lS/mRYV/A==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=3yEwqyQdzI8/IPO6kQcpn3xd/5dPuqvhQwntAzdjK/Y=;
+	b=XY271XiFoNG+fs+wLIlc6NDksuHlwZeCwO7Ev3Iwog1dqPyc6/leRMY8xC9bXCtprWEU
+	 /R51vU+gDjU8pYThVQfYFwVc1fx9rtpdG0298Hh6WZAoAo3I90eTdJJx2T9oLLP0hKTHc
+	 zRG784XzWZI2Aor+uVUte5L5aXYM9nc8CirCpzrPcSsZvhiir5/knlZkMOlfjuXjDsE9Q
+	 Zs3RJTg2z6VkF6JI2MjwPTC30GheB4bSbqlwFffwYX/LahaiKDQstDZF+zxCjfRl1hoXw
+	 RkFanYkuYdQPTEyFXuBbIiU8vUJsgL++dhrV7Npp/z8CplBRV56D3v4Mt9hNuwpsmPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmg4RRk6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAmIgbr7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E53A60AC56B;
-	Mon, 21 Dec 2026 17:35:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F5A3606A6A3;
+	Mon, 21 Dec 2026 17:35:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmg4RRk6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C33221F000D9;
-	Mon, 21 Dec 2026 17:35:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAmIgbr7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA22C1F000DA;
+	Mon, 21 Dec 2026 17:35:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874542;
-	bh=YwHuvyOPvaBTvQ4epLYdctyU2cnGgrw5WU3gmsf9km0=;
+	s=k20260515; t=1797874548;
+	bh=3yEwqyQdzI8/IPO6kQcpn3xd/5dPuqvhQwntAzdjK/Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dmg4RRk6xRiBhsYjp9ibDXDpvPf8kz8a/yGkxv9OJVZWfXqRqxBhAcodTLc8NI+vY
-	 zp3M+EfKH6tyCIsBOG2AEDd++RG0SqhOucEp8wat10qaw7FEEz8cCTUWFpPKkpOH1O
-	 w7mBdB2ykXoYGjAm07gGVFXx/TPLPfbocO5/8QnQpvFRww1vdzF9dnbZ7uKwlX0s7t
-	 Lg8dDlgzT7M3vW2WpYIR2Y7rIGhrM8h98aoIkip3U4PztMK06WjkUkMc6EkEYFY4c7
-	 5VOeK4u0cBCBl+BUcw3jb7zLdJzcZhRS0cCitdfLPv5+Hy24qYBcb7oFtEPV9K2j6p
-	 IOadPdcdAPhcA==
+	b=OAmIgbr7c8lY6BsmrCh4ZXHZu5s71pHE181WHUvy4e1zH3piSws5j/LQ1KXrTfPzz
+	 6/vqu9JXhQ//Pj+3rRHzXgiyyz9VAOZk+nZ6Oq1NJG1cFJQs+eg/53vI0xADeggUIH
+	 S08h9Kn4M6pexYg1YbY3ewEa7e3E/GCJzAlB0DaruXXiFuiGk3YImsuRsrZ6Ka+MZ2
+	 mp3rxQSv6HfGVoUAd8UoTJnP3Uk6kSEn3utEjTsBmhU5PDXEW2gJeubPzAbfiTUMNx
+	 oGex0Ldvi/TAQ7+s0tnIc6j521OCXZXV16+MuN5bldgMwdH4WDPFwNInC5zfXPWrLW
+	 W9pPfL/TauIoA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Qu Wenruo <wqu@suse.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	David Sterba <dsterba@suse.com>,
+Cc: Priyansh Jain <priyansh.jain@oss.qualcomm.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	clm@fb.com,
-	josef@toxicpanda.com,
-	linux-btrfs@vger.kernel.org,
+	amitk@kernel.org,
+	thara.gopinath@gmail.com,
+	agross@kernel.org,
+	andersson@kernel.org,
+	rafael@kernel.org,
+	daniel.lezcano@linaro.org,
+	linux-pm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] btrfs: props: validate property values loaded from disk
-Date: Mon, 21 Dec 2026 12:00:41 -0500
-Message-ID: <20261221171316.1184659-726-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] thermal/drivers/qcom/tsens: Widen temperature limits to match hardware range
+Date: Mon, 21 Dec 2026 12:00:44 -0500
+Message-ID: <20261221171316.1184659-729-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,370 +71,352 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Qu Wenruo <wqu@suse.com>
+From: Priyansh Jain <priyansh.jain@oss.qualcomm.com>
 
-[ Upstream commit 9616d86bedb5b74c862e0956ee4941abc278c30c ]
+[ Upstream commit eca1247443d41f695c389e4109c2d7986f8fd95e ]
 
-Sashiko reported an out-of-bounds read during prop_compression_apply().
-It only checks the length for "no" and "none", but not for "lzo", "zlib"
-and "zstd". A crafted or corrupted image with a short value such as "lz"
-makes strncmp() read past the end of the buffer.
+The TSENS v2 software driver currently clamps trip_min_temp and
+trip_max_temp to -40°C and 120°C respectively. However, the
+TSENS v2 hardware temperature threshold registers support a wider
+programmable range from -204°C to +204°C.
 
-Normally a prop is validated before applying, but that only applies to
-set and inherit paths, not the loading-from-disk path.
+On newer chipsets using TSENS v2, devices may legitimately operate
+beyond the existing software limits (for example, up to 130°C). When a
+trip temperature is programmed outside the software clamped range, it is
+constrained to 120°C on the upper end or -40°C on the lower end.
+If the actual temperature continues to exceed this clamped limit, the
+threshold is immediately violated again, which can result in a
+continuous interrupt storm.
 
-Hardening the behavior by calling handler->validate() for non-empty values
-before applying them, the same as the set and inherit paths do. Invalid
-values are skipped with a warning.
+Expand the TSENS v2 software trip temperature limits to match the full
+hardware supported range (-204°C to +204°C). This avoids repeated
+threshold reprogramming and ensures correct trip handling on TSENS v2
+based platforms.
 
-This may cause a behavior change: validate also rejects compression on
-inodes that cannot be compressed (NODATACOW or NODATASUM). Such an inode
-with an existing compression xattr, e.g. one set before "chattr +C" on
-an empty file, used to get BTRFS_INODE_COMPRESS applied on load. Now the
-property is skipped with a warning.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-c5d0a07b-d18d-495f-96b7-9dadef420b95
-Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Signed-off-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Priyansh Jain <priyansh.jain@oss.qualcomm.com>
+Signed-off-by: Daniel Lezcano <daniel.lezcano@kernel.org>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260508100700.772985-3-priyansh.jain@oss.qualcomm.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The out-of-bounds read is present in this 7.3.6 tree, and the fix is a
-small, maintainer-acked validation of on-disk property values before
-they are applied. It should be backported here.
+**Backport `eca1247443d41` to the checked-out v7.3.6 tree.** This tree
+has a concrete mismatch. Kaanapali configures a 120°C hot trip followed
+by a 125°C critical trip on a level-triggered TSENS v2 sensor. After the
+hot trip is crossed, the driver can program 120°C again when the thermal
+core asks for 125°C. The interrupt can then remain asserted while the
+temperature is still below the next trip. The patch lets the driver
+program the requested 125°C threshold. It applies cleanly. [Kaanapali
+trips](/home/sasha/linux-
+cve/arch/arm64/boot/dts/qcom/kaanapali.dtsi:6259) · [Interrupt
+configuration](/home/sasha/linux-
+cve/arch/arm64/boot/dts/qcom/kaanapali.dtsi:3723) · [Driver
+clamp](/home/sasha/linux-cve/drivers/thermal/qcom/tsens.c:770)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1**
-Record: [btrfs] [validate] [property values loaded from disk must be
-checked before `prop_compression_apply()`]
+- **1.1 Record:** Subsystem `thermal/drivers/qcom/tsens`. Action
+  `Widen`. The author intends to align the generic TSENS v2 trip limits
+  with its programmable threshold range.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Priyansh
+  Jain <priyansh.jain@oss.qualcomm.com>`, `Signed-off-by: Daniel Lezcano
+  <daniel.lezcano@kernel.org>`, `Reviewed-by: Konrad Dybcio
+  <konrad.dybcio@oss.qualcomm.com>`, and the linked submission. There
+  are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
+  trailers. [Commit’s Link trailer](https://patch.msgid.link/20260508100
+  700.772985-3-priyansh.jain@oss.qualcomm.com)
+- **1.3 Record:** The author describes valid temperatures beyond the old
+  software bounds, gives 130°C as an example, and identifies a
+  continuous interrupt storm as the possible symptom. The message gives
+  no kernel release, IRQ measurements, or crash trace. [Author’s
+  submission](https://lists.openwall.net/linux-kernel/2026/05/08/725)
+- **1.4 Record:** The subject describes a range increase, but the body
+  identifies a functional bug. The existing driver accepts a trip
+  request and returns success after writing a different threshold.
+  [Threshold writes and return value](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens.c:770)
 
-**Step 1.2**
-Record: Reported-by: Sashiko <sashiko-bot@kernel.org>. Link:
-https://sashiko.dev/#/bug/linux-c5d0a07b-d18d-495f-96b7-9dadef420b95.
-Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>. Signed-
-off-by: Qu Wenruo <wqu@suse.com>, David Sterba <dsterba@suse.com>. No
-Fixes: tag and no Cc: stable (expected for this review). Upstream object
-`9616d86bedb5b74c862e0956ee4941abc278c30c` has the same body and was
-committed by David Sterba.
+### Phase 2 — Diff
 
-**Step 1.3**
-Record: A short compression property such as `"lz"` is passed to
-`strncmp()` for `"lzo"` (3), `"zlib"` (4), and `"zstd"` (4). The on-disk
-value is not NUL-terminated and is only `data_len` bytes long, so those
-comparisons read past the buffer. Set and inherit already call
-`handler->validate()`; the load-from-disk path does not. Invalid values
-are skipped with a warning. The author also records a behavior change:
-`validate()` rejects compression on `NODATACOW` / `NODATASUM` inodes, so
-an existing compression xattr on such an inode is no longer applied at
-load.
+- **2.1 Record:** One file, `drivers/thermal/qcom/tsens-v2.c`, one hunk,
+  two additions and two deletions. Only the `tsens_v2_feat` initializer
+  changes. No function changes. [Feature table](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens-v2.c:50)
+- **2.2 Record:** On the normal trip-programming path, the old bounds
+  are −40,000 and 120,000 millidegrees Celsius. The new bounds are
+  −204,000 and 204,000. Requests inside the old interval produce the
+  same values. A 125,000 request changes from register value `1200` to
+  `1250`.
+- **2.3 Record:** This is a threshold-programming logic error. The v2
+  driver uses deci-Celsius and 12-bit upper and lower fields. The
+  proposed endpoints encode as −2040 and +2040, both representable in a
+  signed 12-bit field. [Conversion](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens.c:412) · [Register
+  definitions](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens-v2.c:102)
+- **2.4 Record:** The correction is surgical. It changes neither the
+  configured thermal policy nor the critical-threshold register. The
+  meaningful regression question is how older devices sharing
+  `tsens_v2_feat` handle the wider values, including when the core
+  requests an open-ended window. The reviewer raised that question
+  explicitly. [Core window defaults](/home/sasha/linux-
+  cve/drivers/thermal/thermal_core.c:551) · [Reviewer’s
+  question](https://lkml.rescloud.iu.edu/2604.3/12389.html)
 
-**Step 1.4**
-Record: This is an explicit memory-safety fix, not a cleanup disguised
-as one. The `NODATACOW` note is a documented side effect of reusing the
-existing validator.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** Blame attributes the current initializer lines to
+  `f63baced3839f`, first present in v6.2. The restriction itself dates
+  to `634e11d5b450a`, first present in v5.5, which introduced the
+  literal clamp with interrupt support. `a7ff82976122e` subsequently
+  moved that code into `tsens.c`. All three are ancestors of local
+  `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target. Inspecting the historical
+  diffs independently established that `f63baced3839f` preserved the
+  earlier generic limits when it made them configurable per platform.
+- **3.3 Record:** Later file history includes IPQ8074 support, v2
+  calibration, suspend, and wake-IRQ changes. The candidate was
+  submitted as patch 2/2. Its two assignments have standalone effect.
+- **3.4 Record:** Priyansh Jain is a recurring TSENS contributor. Local
+  history includes his suspend, temperature-read, and wake-IRQ work.
+  `MAINTAINERS` names Amit Kucheria and Thara Gopinath for TSENS, Daniel
+  Lezcano for thermal, and Konrad Dybcio for ARM/Qualcomm. [TSENS
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:22642) · [Thermal
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:27135) · [Qualcomm
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:3432)
+- **3.5 Record:** No prerequisite needs backporting. The companion
+  temperature-read change, `e28ef2f3ccea2`, is already an ancestor of
+  `HEAD`. It changes sampling in `tsens.c` and `tsens.h`. The range
+  correction uses existing fields and conversion code.
 
-**Step 2.1**
-Record: `fs/btrfs/props.c` only. The submitted patch is +15 lines in
-`inode_prop_iterator()`. Scope: single-function, single-file.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2**
-Record: Before, `inode_prop_iterator()` always calls `handler->apply()`.
-After, a non-empty value is passed through `handler->validate()` first;
-a non-zero result logs `invalid prop ...` and returns without applying
-or setting `BTRFS_INODE_HAS_PROPS`. `len == 0` still goes straight to
-`apply()`, which resets compression to defaults. This is the inode-load
-path (`btrfs_load_inode_props()` → `iterate_object_props()`).
+- **4.1 Record:** The author posted v1 on April 30 and v2 on May 8,
+  2026. Both propose the same two limits. On v1, Konrad asked whether
+  they also hold for MSM8996 and MSM8953. He gave v2 his `Reviewed-by`.
+  I found no NAK or later author revision of the range change. The later
+  v5 submission concerns the companion read patch. [v1
+  submission](https://lists.openwall.net/linux-kernel/2026/04/30/369) ·
+  [v1 review](https://lkml.rescloud.iu.edu/2604.3/12389.html) · [v2 revi
+  ew](https://lore.kernel.org/r/c97ffe81-7664-4647-b60d-
+  fd2cd6f54708@oss.qualcomm.com)
+- **4.2 Record:** `b4 dig -w` and the original headers identify Amit
+  Kucheria, Thara Gopinath, Rafael Wysocki, Daniel Lezcano, Zhang Rui,
+  and Lukasz Luba as recipients. The submission copied `linux-pm`,
+  `linux-arm-msm`, `linux-kernel`, Manaf Pallikunhi, and the author.
+  Konrad supplied the recorded review. [Original submission and
+  headers](https://lists.openwall.net/linux-kernel/2026/05/08/725)
+- **4.3 Record:** The `Link:` leads to the patch. I found no separate
+  field report, affected-user count, or hardware test result. Two
+  kernel-test-robot replies reported misleading indentation in
+  `get_temp_tsens_valid()` from the companion patch. The range hunk
+  contains no such code. [GCC report](https://lists.openwall.net/linux-
+  kernel/2026/05/14/1506) · [Clang
+  report](https://lists.openwall.net/linux-kernel/2026/05/14/1661)
+- **4.4 Record:** The cover letter distinguishes atomic sensor sampling
+  in patch 1 from threshold programming in patch 2. The later standalone
+  sampling submission confirms that distinction. [Series cover letter](h
+  ttps://lkml.rescloud.iu.edu/hypermail/linux/kernel/2605.1/00554.html)
+  · [Standalone sampling patch](https://lore.kernel.org/r/20260514113643
+  .1954111-1-priyansh.jain@oss.qualcomm.com)
+- **4.5 Record:** No stable nomination or objection appeared in the
+  retrieved review threads. Direct stable-archive searches failed, and
+  fallback searches yielded no independently verifiable stable
+  discussion. The broader stable-list history is **unverified**.
 
-**Step 2.3**
-Record: Memory safety / bounds. `iterate_object_props()` allocates
-`value_buf` with `kmalloc(data_len)` and copies exactly `data_len`
-bytes. In v7.3.6, `prop_compression_apply()` length-checks only `"no"`
-and `"none"`, then does `strncmp(value, "lzo", 3)`, `strncmp(value,
-"zlib", 4)`, and `strncmp(value, "zstd", 4)`. A 1–3 byte value reads 1–3
-bytes past the allocation. `prop_compression_validate()` rejects that
-value: `btrfs_compress_is_valid_type()` skips `strncmp` when `len <
-comp_len`, and the `"no"` / `"none"` checks require an exact length.
+### Phase 5 — Code semantics
 
-**Step 2.4**
-Record: The change matches the set and inherit paths. The only handler
-in `prop_handlers[]` at v7.3.6 is compression, and its `.validate` is
-`prop_compression_validate` (non-NULL). Regression surface is the
-documented `NODATACOW` / `NODATASUM` case. Johannes Thumshirn reviewed
-that side effect as correct. No API or locking change.
+- **5.1 Record:** No function is added or modified. The runtime consumer
+  of the changed fields is `tsens_set_trips()`. [Driver
+  callback](/home/sasha/linux-cve/drivers/thermal/qcom/tsens.c:750)
+- **5.2 Record:** `tsens_probe()` selects the platform feature table.
+  `tsens_register()` registers `tsens_of_ops` with each thermal zone.
+  The thermal core calls its `.set_trips` callback when the requested
+  window changes. [Platform-data selection](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens.c:1425) · [Zone
+  registration](/home/sasha/linux-cve/drivers/thermal/qcom/tsens.c:1326)
+  · [Callback dispatch](/home/sasha/linux-
+  cve/drivers/thermal/thermal_trip.c:54)
+- **5.3 Record:** `tsens_set_trips()` clamps and converts both bounds,
+  writes `LOW_THRESH` and `UP_THRESH` under the existing lock, then
+  unmasks both interrupts. The v2 enable operation clears the
+  corresponding mask bit. [Threshold programming](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens.c:770) · [v2 IRQ
+  control](/home/sasha/linux-cve/drivers/thermal/qcom/tsens.c:448)
+- **5.4 Record:** The threaded upper/lower IRQ handler checks violation
+  status and calls `thermal_zone_device_update()`. The core computes the
+  next window and caches the **requested** bounds. If that request stays
+  at 125°C while hardware was programmed to 120°C, the core can skip the
+  register write on subsequent updates. Repeated IRQs therefore do not
+  require repeated writes. This path is hardware-driven and requires no
+  userspace action. [IRQ handler](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens.c:685) · [Window
+  calculation](/home/sasha/linux-cve/drivers/thermal/thermal_core.c:534)
+  · [Window cache](/home/sasha/linux-
+  cve/drivers/thermal/thermal_trip.c:63)
+- **5.5 Record:** Generic v2, legacy MSM8996, and automotive v2 platform
+  data share the changed table. The separate IPQ8074 and IPQ5332 feature
+  tables specify 0–204°C. Older TSENS generations also have their own
+  tables. [Platform-data mappings](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens-v2.c:268) · [IPQ
+  bounds](/home/sasha/linux-cve/drivers/thermal/qcom/tsens-v2.c:61)
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1**
-Record: At v7.3.6, the unchecked `strncmp` lines are from
-`3dcf96c7b9fe80` (Anand Jain, 2019-03-01). The `"no"` / `"none"` length
-checks are from `5548c8c6f55bf0` (David Sterba, 2021-06-14). Both
-commits are ancestors of v7.3.6. The exact-sized `value_buf` allocation
-is in v7.3.6.
+- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6` at
+  `1a0388846138`. The old limits are present at lines 57–58. [Local
+  feature values](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens-v2.c:57)
+- **6.2 Record:** The complete local `tsens-v2.c` and the candidate’s
+  parent version have the identical blob ID
+  `2ee117aa91baeab7aa52c96d8f5512efef5d1f16`. `git apply --check
+  --index` passed on the candidate diff. No backport adjustment is
+  needed.
+- **6.3 Record:** Path-limited history searches and inspection of the
+  active callback found no equivalent correction. The local driver still
+  clamps both bounds to the old table values and enables both IRQs.
 
-**Step 3.2**
-Record: No Fixes: tag. The upstream fix `9616d86bedb5` is not an
-ancestor of v7.3.6 (`git merge-base --is-ancestor` exit 1). The bug-
-introducing commits are in this tree.
+### Phase 7 — Subsystem
 
-**Step 3.3**
-Record: Between v7.3.6 and this change, `fs/btrfs/props.c` also has
-`a0fac8a8efcae` (`btrfs: remove fs_info argument from
-btrfs_block_rsv_add()`). That hunk is only the `btrfs_block_rsv_add()`
-call in `btrfs_inode_inherit_props()`. It does not overlap
-`inode_prop_iterator()`. Standalone fix.
+- **7.1 Record:** **PERIPHERAL** by reach. This affects Qualcomm SoC
+  thermal monitoring on devices using the shared v2 feature table, built
+  through `CONFIG_QCOM_TSENS`. [Kconfig](/home/sasha/linux-
+  cve/drivers/thermal/qcom/Kconfig:2) · [Driver build
+  rule](/home/sasha/linux-cve/drivers/thermal/qcom/Makefile:2)
+- **7.2 Record:** The subsystem is actively maintained. The latest 20
+  local Qualcomm thermal commits include TSENS sampling and wake-IRQ
+  work alongside other Qualcomm thermal-driver changes. The threshold
+  restriction predates that activity.
 
-**Step 3.4**
-Record: Qu Wenruo is a long-time btrfs developer. David Sterba (btrfs
-maintainer) committed the upstream patch. Other recent props.c work from
-Qu in this history is unrelated (`btrfs: make module init/exit match
-their sequence`).
+### Phase 8 — Impact and risk
 
-**Step 3.5**
-Record: `handler->validate`, `prop_compression_validate()`, and
-`btrfs_compress_is_valid_type()` already exist at v7.3.6. The patch
-context matches v7.3.6's `inode_prop_iterator()` exactly. No
-prerequisite commit.
+- **8.1 Record:** The affected population is platform- and
+  configuration-specific. Kaanapali is a verified in-tree example. Its
+  `tsens0` uses the generic v2 compatible and a level-high `uplow`
+  interrupt. [Sensor and interrupt binding](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/qcom/kaanapali.dtsi:3723)
+- **8.2 Record:** With Kaanapali’s 125°C trip pending, a temperature
+  between 120°C and 125°C can keep the old hardware threshold violated.
+  This follows from the configured trips and driver path. Field
+  frequency and deliberate unprivileged triggering are unverified.
+  [Configured trip sequence](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/qcom/kaanapali.dtsi:6262)
+- **8.3 Record:** **HIGH** on an affected device. The failure mode is a
+  persistent thermal IRQ storm while the temperature remains outside the
+  incorrectly programmed window. I found no measured IRQ rate,
+  demonstrated system hang, or security impact. [Author’s failure
+  description](https://lists.openwall.net/linux-kernel/2026/05/08/725)
+- **8.4 Record:** **High benefit when triggered, low regression risk.**
+  The fix restores an actual in-tree trip value, fits the existing
+  register encoding, and changes only two constants. The remaining
+  uncertainty is hardware validation across older users of the shared
+  table.
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis
 
-**Step 4.1**
-Record: `b4 dig` found a single revision: https://patch.msgid.link/27eb7
-29ab79e98927812e0e1df9e699716df6036.1794522787.git.wqu@suse.com
-(2026-11-13, Qu Wenruo). Johannes Thumshirn replied on 2026-11-17 that
-skipping compression on inodes that cannot be compressed “is the correct
-thing to do either way” and added Reviewed-by. No NAK, no v2.
+- **9.1 Record:** Evidence for backporting includes the concrete 125°C
+  configuration, the level-triggered IRQ path, representable endpoints,
+  maintainer review, successful software tests, and exact local
+  applicability. The evidence against is limited to the shared table’s
+  reach and the absence of a verified per-chip hardware test. Hardware
+  storm measurements and comprehensive stable-list history remain
+  unresolved.
+- **9.2 Record:** The six requested stable criteria are assessed below.
+  [Local stable-kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
-**Step 4.2**
-Record: Sent to linux-btrfs@vger.kernel.org, Cc Sashiko. Reviewed by
-Johannes Thumshirn; committed by David Sterba.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Register layout and conversion
+agree. The patched object built with `W=1`. Seven trip-window cases
+passed with mocked I/O. Hardware validation remains unverified. |
+| Real bug affecting users | PASS | An actual platform configuration
+requests 125°C through a driver that writes 120°C. |
+| Important issue | PASS | A persistently violated level interrupt can
+repeatedly invoke the thermal handler. |
+| Small and contained | PASS | Two constants replaced in one driver
+initializer. |
+| No new feature or API | PASS | The existing thermal callback and
+register interface implement the correction. |
+| Applies to this checkout | PASS | Identical preimage and successful
+indexed apply check. |
 
-**Step 4.3**
-Record: The Sashiko URL is a client-rendered page; the fetch returned
-the project description, not the bug body. The report content used here
-is the one quoted by the author and present on lore. Trigger described
-there: short on-disk value `"lz"` during `prop_compression_apply()`.
+- **9.3 Record:** Ordinary hardware-driver correctness fix. No exception
+  category is needed.
+- **9.4 Record:** Backport the two-line change as submitted to this
+  checkout.
 
-**Step 4.4**
-Record: One-patch series. The load-path check is self-contained.
+### Verification
 
-**Step 4.5**
-Record: A lore stable search for this subject returned only routine
-stable-release mail, not a discussion of this patch. Linux 7.3.6 was
-announced on 2026-11-23, after the 2026-11-13 submission and 2026-11-17
-review, which is consistent with the fix missing that tag.
-
-## Phase 5: Code paths
-
-**Step 5.1**
-Record: Modified function: `inode_prop_iterator()`. Callees relied on:
-`prop_compression_validate()`, `btrfs_compress_is_valid_type()`,
-`prop_compression_apply()`.
-
-**Step 5.2**
-Record: `btrfs_load_inode_props()` has one caller,
-`btrfs_read_locked_inode()` in `fs/btrfs/inode.c`, when the inode item
-is followed by an xattr. That runs on ordinary inode instantiation
-(lookup, open, stat) for any inode that has xattrs.
-
-**Step 5.3**
-Record: `validate()` checks `btrfs_inode_can_compress()` and the value
-length, then `apply()` updates inode compression flags. The value buffer
-is not NUL-terminated.
-
-**Step 5.4**
-Record: Reachable from userspace by mounting a filesystem whose
-compression xattr is short and then accessing the inode.
-`btrfs_xattr_handler_set_prop()` calls `btrfs_validate_prop()` before
-`btrfs_set_prop()`, so a normal `setxattr` of `"lz"` is rejected. The
-bad value comes from disk corruption or a crafted image.
-
-**Step 5.5**
-Record: Set (`btrfs_set_prop()`) and inherit
-(`btrfs_inode_inherit_props()`) already validate before apply. The load
-iterator was the remaining path. `"no"` and `"none"` were already
-length-checked inside `apply()`; the algorithm names were not.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: This checkout is 7.3.6 (`Makefile` `VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`; `git describe` base tag `v7.3.6`). v7.3.6's
-`inode_prop_iterator()` calls `apply()` with no preceding `validate()`.
-The short-value `strncmp` and the exact-sized `value_buf` are both
-present. Upstream fix `9616d86bedb5` is not in v7.3.6.
-
-**Step 6.2**
-Record: Clean apply. v7.3.6's iterator matches the patch context.
-`a0fac8a8efcae` does not touch this function.
-
-**Step 6.3**
-Record: No other fix for this load-path overread is in v7.3.6. `git log
-v7.3.6..bb5412cb9f669 -- fs/btrfs/props.c` shows only the unrelated
-`btrfs_block_rsv_add()` signature change and this patch.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: btrfs, filesystem. Criticality: IMPORTANT (widely used
-filesystem; inode load is a common path).
-
-**Step 7.2**
-Record: props.c has a long history (property support from 2014,
-compression-value parsing since 2019). The missing length check has been
-in this tree's history since those commits.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Users of btrfs who mount a corrupted or crafted filesystem and
-access an inode whose compression property is shorter than the algorithm
-name.
-
-**Step 8.2**
-Record: Trigger is a compression xattr of length 1, 2, or 3 (anything
-shorter than `"zstd"` / `"zlib"`, or shorter than `"lzo"`). Not a normal
-`setxattr`. It runs on every load of that inode. An unprivileged user
-reaches it if they can mount such an image.
-
-**Step 8.3**
-Record: Out-of-bounds read of 1–3 bytes. With KASAN this is a slab-out-
-of-bounds report. Those bytes are leftover object contents; a match
-makes `apply()` treat the property as lzo, zlib, or zstd and can set the
-compression type and the filesystem incompat bit from bytes that are not
-part of the xattr. Severity: HIGH.
-
-**Step 8.4**
-Record: Benefit is high for a memory-safety bug on inode load. Risk is
-low: 15 lines, existing validator, one handler. The `NODATACOW` /
-`NODATASUM` change only drops an in-memory compression flag that
-`btrfs_inode_can_compress()` already refuses to honor
-(`inode_need_compress()` returns 0). The reviewer explicitly accepted
-that. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: real overread of a non-terminated, exact-sized disk buffer; common
-inode-read path; fix is the same check the set and inherit paths already
-use; 15 lines; maintainer commit and reviewer endorsement of the only
-behavior change; buggy code is in v7.3.6 and the upstream fix is not.
-Against: trigger is a corrupt or crafted image, not a normal syscall;
-overread is a few bytes; inodes that cannot be compressed stop receiving
-`BTRFS_INODE_COMPRESS` from a leftover compression xattr.
-Unresolved: the Sashiko page did not render the original report body.
-The lore mail already contains the bug description used above.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. Same validator as the other
-   paths; length checks are in `btrfs_compress_is_valid_type()` and the
-   `"no"` / `"none"` comparisons; reviewed and merged upstream.
-2. Fixes a real bug that affects users? PASS. Short on-disk compression
-   values overread on inode load.
-3. Important? PASS. Out-of-bounds read that can also mis-classify the
-   compression type. Severity HIGH.
-4. Small and contained? PASS. +15 lines, one function, one file.
-5. No new features or APIs? PASS. It refuses values the set path already
-   refuses.
-6. Applies to this tree? PASS. v7.3.6 context matches; dependencies are
-   already present.
-
-**Step 9.3**
-Record: No device-ID, quirk, devicetree, build, or documentation
-exception. It qualifies as a normal bugfix.
-
-**Step 9.4**
-This 7.3.6 tree still loads compression properties from disk without the
-length check that set and inherit already perform. The repair is the
-existing validator, it applies as written, and the only behavior change
-was reviewed as the right outcome.
-
-Verification:
-- [Phase 1] Parsed the supplied message and `git log -1` of upstream
-  `9616d86bedb5`: Reported-by Sashiko, Link, Reviewed-by Johannes
-  Thumshirn, SOB Qu Wenruo and David Sterba. No Fixes: tag.
-- [Phase 2] Diff is +15 lines in `inode_prop_iterator()` calling
-  `handler->validate()` before `apply()` when `len > 0`.
-- [Phase 2] v7.3.6 `iterate_object_props()` uses `kmalloc(data_len)` and
-  `read_extent_buffer(..., data_len)`; name buffer is the one that gets
-  a trailing NUL.
-- [Phase 2] v7.3.6 `prop_compression_apply()` length-checks `"no"` /
-  `"none"` only, then `strncmp` of 3 or 4 bytes for lzo/zlib/zstd.
-- [Phase 2] v7.3.6 `btrfs_compress_is_valid_type()` continues when `len
-  < comp_len` before `strncmp`.
-- [Phase 2] v7.3.6 `prop_handlers[]` has one entry, `.validate =
-  prop_compression_validate`.
-- [Phase 3] `git merge-base --is-ancestor 3dcf96c7b9fe80 v7.3.6` and
-  `5548c8c6f55bf0 v7.3.6` both exit 0. Upstream `9616d86bedb5` vs v7.3.6
-  exits 1.
-- [Phase 3] `git blame -L 314,355 v7.3.6 -- fs/btrfs/props.c` assigns
-  the unchecked `strncmp` to `3dcf96c7b9fe80` (2019-03-01).
-- [Phase 3] `a0fac8a8efcae` changes only `btrfs_block_rsv_add()` in
-  `btrfs_inode_inherit_props()` (`@@ -440`).
-- [Phase 4] `b4 dig -c 9616d86bedb5` and `-a`: single v1 at the msgid
-  above. `b4 dig -m` review: Johannes Thumshirn, “correct thing to do
-  either way”, Reviewed-by.
-- [Phase 4] `b4 dig -w`: To linux-btrfs, Cc Sashiko.
-- [Phase 4] WebFetch of the Sashiko URL returned the site description;
-  bug-body details are UNVERIFIED beyond the lore text.
-- [Phase 4] lore stable search did not show a dedicated thread for this
-  patch.
-- [Phase 5] `btrfs_load_inode_props()` caller is
-  `btrfs_read_locked_inode()` (`fs/btrfs/inode.c` around the xattr
-  slot). `btrfs_xattr_handler_set_prop()` calls `btrfs_validate_prop()`
-  before `btrfs_set_prop()`.
-- [Phase 5] `inode_need_compress()` returns 0 when
-  `btrfs_inode_can_compress()` is false (`NODATACOW`, `NODATASUM`, or
-  data-reloc root).
-- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
-  Makefile is 7.3.6. v7.3.6 `inode_prop_iterator()` matches the pre-
-  patch code.
-- [Phase 8] Failure mode is a 1–3 byte read past a `kmalloc(data_len)`
-  buffer on inode load. Severity HIGH.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, Makefile, exact tag, and `HEAD`.
+Located the exact candidate by path-limited subject search and read its
+complete Git message and trailers. The matching project directory had no
+`memory/` index. |
+| 2 | Inspected `git show`, `--numstat`, the feature structures, field
+widths, signed readback, conversion, and regmap masking. Confirmed one
+hunk and `+2/−2`. `git diff --check` passed. |
+| 3 | Blamed the initializer and consumer, read the original hard-coded
+clamp and its later move, and checked release boundaries with `git
+merge-base --is-ancestor`. Checked file, author, and subsystem histories
+and the companion commit. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Lore search
+requests returned errors, but message-ID retrieval supplied the v2
+thread. Retrieved v1 and the standalone v5 companion with `b4 mbox`.
+Cross-checked dates, recipients, reviewer replies, CI warnings, and
+series contents against the archived mail. Direct stable queries and
+mirror fallbacks did not establish a complete stable history. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
+reads to follow platform matching, DT trip parsing, zone registration,
+thermal-core dispatch and caching, field writes, IRQ unmasking, and
+threaded IRQ handling. Checked sibling feature tables. |
+| 6 | Compared Git blob IDs, checked the working files against `HEAD`,
+ran the indexed dry-run apply, and searched path-limited history for an
+equivalent fix. The preimage matched and the apply check passed. |
+| 7 | Read `MAINTAINERS`, Kconfig, the driver Makefile, and the latest
+20 Qualcomm thermal commits to verify ownership, build scope, and
+activity. |
+| 8 | Traced Kaanapali’s trips to its v2 sensor and level-high IRQ.
+Built the patched `tsens-v2.o` against the checkout’s configured x86-64
+headers. Ran the local setter and conversion code with mocked I/O
+against both feature tables. All seven cases passed for each table,
+including open bounds, negative values, unchanged in-range trips, 125°C,
+and 130°C. |
+| 9 | Checked the conclusions against the local stable rules. Physical
+testing, per-chip endpoint behavior, deployment incidence, and an
+unprivileged trigger remain **unverified**. A supplemental full-source
+fetch for an older downstream driver timed out. The verdict rests on the
+local driver, DT, register encoding, and software checks. |
 
 **YES**
 
- fs/btrfs/props.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ drivers/thermal/qcom/tsens-v2.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/fs/btrfs/props.c b/fs/btrfs/props.c
-index bb77d46376d4b..5f706fe73127f 100644
---- a/fs/btrfs/props.c
-+++ b/fs/btrfs/props.c
-@@ -273,6 +273,21 @@ static void inode_prop_iterator(void *ctx,
- 	struct btrfs_root *root = BTRFS_I(inode)->root;
- 	int ret;
+diff --git a/drivers/thermal/qcom/tsens-v2.c b/drivers/thermal/qcom/tsens-v2.c
+index 2ee117aa91bae..843dd29fad2e3 100644
+--- a/drivers/thermal/qcom/tsens-v2.c
++++ b/drivers/thermal/qcom/tsens-v2.c
+@@ -54,8 +54,8 @@ static struct tsens_features tsens_v2_feat = {
+ 	.adc		= 0,
+ 	.srot_split	= 1,
+ 	.max_sensors	= 16,
+-	.trip_min_temp	= -40000,
+-	.trip_max_temp	= 120000,
++	.trip_min_temp	= -204000,
++	.trip_max_temp	= 204000,
+ };
  
-+	/*
-+	 * The value comes from disk and is not trustworthy, nor NUL terminated.
-+	 * An empty value is valid and just resets the property to defaults.
-+	 */
-+	if (len > 0) {
-+		ret = handler->validate(BTRFS_I(inode), value, len);
-+		if (unlikely(ret)) {
-+			btrfs_warn(root->fs_info,
-+				   "invalid prop %s for ino %llu (root %llu): %d",
-+				   handler->xattr_name, btrfs_ino(BTRFS_I(inode)),
-+				   btrfs_root_id(root), ret);
-+			return;
-+		}
-+	}
-+
- 	ret = handler->apply(BTRFS_I(inode), value, len);
- 	if (unlikely(ret))
- 		btrfs_warn(root->fs_info,
+ static struct tsens_features ipq8074_feat = {
 -- 
 2.53.0
 
