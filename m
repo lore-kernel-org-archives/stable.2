@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797859607;
-	b=4c9PAHIzeGDipq6RzLtdCXnH6hYC1UZLFV1dE4urZFE7Jg6zmI+2bqp3ThCA9ihC0xAf
-	 PtB0bjWFOLxKs2PELuRpE998MyjiARklFZbIxuYEhSOEWfbHPNpmL8hMkx0/KBRBHVMeV
-	 1Tf4RWRJJFmyaRg8zhSE8+CXLNL6YOsD/Z2W7DRiCBzETLH9dtmg85Kvp47hsLWpcxkj2
-	 ONviV6Jmbt2b63tRWMgnOiYxud1AaqL1e+onfGp8abw32XOObh+0K3++I3Jz8STeYgYpF
-	 qRYcLfpxdXO39AMF3Ntt8jB12JqaeDenDoTzSfGc0ZoxdnVT0+XbNtUEyiFI6AVFvEw==
+	t=1797859629;
+	b=JGWoNRfvYQBFUlKUJp5/6e1g2COXENaQ9IqdY2O9M5kpOOkpr98lWM1xzHyFpBI4EV7t
+	 TBw0gwt/t1La4qqQaSiLEwv5WHkxEq1gd689j3iv2BqNy3hgLuC8h3FSSmgEUTMBMm1XH
+	 IKreS3wTciRILFaHulIzCLDJiF0lrAxnf++l3Ogz1Ewu4Gtei/IPTrT30kLOEpz6WThW7
+	 hkfhMnjd6QgddDS3txgFXWRTCOMfC18wFZJxuMbJDAYZt2+1IQkLduP3433slD1eF3kAh
+	 nyjd8KWPkRRVU+PbFnOY8A7D4ZNXGt4bqJXRuyar1dsuWLdWva+wTuDponPaZ5l4XMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859629;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=V4NkLzUGG6Dky4lJJf8p2b0aIxWrsf6CwDOnKmbejMI=;
-	b=cybYy/9a8DNCajVJ2VIET72nmwVcDHaQGoJynbUf+YM27/H+nfPOc+2AiGdXzstlBsAS
-	 phDUjoBdEEX4sn49f4QnB/fgDmt4TrE5mEQbX9GWDmezgLM6FYgDICAoh0hGMhT4yoIVZ
-	 e0iQoN9kaps1ihcakCRikPauMd+MFZkwj3L901Mdw1gIIWoPl+BEwkjQUiYbN7Hu9KEIw
-	 X/nRQq8tWf4+5yTAITbEsoDQWFUx90ZkCv/WdqFXETZbzVM286cbk7/8JAqamQ742v2yn
-	 mNeYS7RRWnMLmqDUAHdYzrZPo9eDB83XjyZ6BfLaxFo/BM8u6Zpzs0AjcmTqoqccZhQ==
+	bh=hTAVih1GKmvtnv90OC+72Gnptn/V9MNs20z8EWmqVcU=;
+	b=S1SmhYV2aZ+cnF7gWyk+GVx30ZhwBYuH5Kq4cZfNHmXA/3cbg8/zVPFSCqYZ9qwsiSRH
+	 KJ2slkcgUbXxtQqk6G/UqyGMGxQu8gqr46qN9NNTdRGPRzNTvDb5fnluyoT+VRV2rmB2E
+	 Ri+EFev0Pq27rGuCXBL5K84DqABIuMPafgAwY5zB34vwpO78Eb/9EZprPgQ8Z1KXnCSTp
+	 98jpgpXOdyEvkccZxhgOeTaNDY/nfCIfBdCkNDII01j9FzMspNdy6afdhyeZ0IZYNbv6p
+	 eTA/i3enwtXEHi2OsMIMKo5YM0qghiy/BYJzg8YZ2LzCD7L+dK3rUpdKbfdrYd76pcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a7R8EdY2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDQMpAc7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A96A606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 13:26:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AB86606A333
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 13:27:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a7R8EdY2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43EC51F000D9;
-	Mon, 21 Dec 2026 13:26:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDQMpAc7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB8591F000D9;
+	Mon, 21 Dec 2026 13:27:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797859606;
-	bh=V4NkLzUGG6Dky4lJJf8p2b0aIxWrsf6CwDOnKmbejMI=;
+	s=k20260515; t=1797859629;
+	bh=hTAVih1GKmvtnv90OC+72Gnptn/V9MNs20z8EWmqVcU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a7R8EdY2Sy85VKcsu77pfa9N0QX9z4vaNrf8oNdAABQM9DpytJts7ay83BBPGAxVm
-	 nmBXctTbYDycm9Bv1R7pvlJRYh1UUpIq7kpvYcCy0Fm2JtsRVxOcthfsYnTq9ljrRZ
-	 LeyBm5GSGxfc8I5Cr/7eB2inrDu8UuyFlZbtK/eJsWmGegE1Q5IOQuCPnGZbypDYp/
-	 cQID82NtUsPD9B7ux9ElRzyuPAHNwzV0fllbQMn2mP4v7d+TyU69YFoSdLCuMRrO1r
-	 NcQdbWEypF74lBTY862XwQzlacGo9MmcyO6ib814O3X8Tr7B2ads2kLqLEM31st0I8
-	 RnZcIrC1dGcHA==
+	b=dDQMpAc7OLb2bHlwh2FxBbnyJnGPmXkjH1I9B5KeH64qyjcAsNs/Fgc4/LBz0Vshm
+	 BxEq6DVjzEa9YdDJpDq01FKHtTZy3Obs+zolgeRI30zhHuTSPvoF/ztA5P2Bhy/9o1
+	 nNHixZRSCSA4OvGzEt/seMXVwDFUUr/A3XFTdClK1QagqrWp55WLIzkvAu1JU28R1H
+	 PHghfJlF7PyTFG7c4XMQ63xbTvH76/xCsbQtXMWPp+0ytwiSuTN01UvY6Zxxj4FaVh
+	 4hJZ56I9cj9JP17l7I6Iyu011X1rTyBkjUj8hE7aD67IqPXDjG0EEbmQMd2oHxcUls
+	 i2hyuFtwxDaJA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Priya Hosur <Priya.Hosur@amd.com>,
-	Strahinja Stamenkovic <strahinja.stamenkovic@amd.com>,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Steffen Eiden <seiden@linux.ibm.com>,
+	Janosch Frank <frankja@linux.ibm.com>,
+	Christoph Schlameuss <schlameuss@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] drm/amdkfd: bound APU available memory by host available memory
-Date: Mon, 21 Dec 2026 08:26:45 -0500
-Message-ID: <20261221132149.1860727-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y 1/2] s390/uvdevice: Increase indent in IOCTL definitions
+Date: Mon, 21 Dec 2026 08:27:06 -0500
+Message-ID: <20261221132649.1861594-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122036-esteemed-crept-756f@gregkh>
-References: <2026122036-esteemed-crept-756f@gregkh>
+In-Reply-To: <2026122048-marshland-moaner-fcf9@gregkh>
+References: <2026122048-marshland-moaner-fcf9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,69 +63,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Priya Hosur <Priya.Hosur@amd.com>
+From: Steffen Eiden <seiden@linux.ibm.com>
 
-[ Upstream commit 3f0f7c8ddb4b2a0c3ab50b0badb225f268848882 ]
+[ Upstream commit d35613718784937a7222266cb512ead1333cd430 ]
 
-On APUs where the VRAM carve-out is smaller than GTT (apu_prefer_gtt),
-KFD serves VRAM allocations from GTT, which is ordinary system memory.
-amdgpu_amdkfd_get_available_memory() then reports the minimum of the
-static KFD system limit, the TTM limit and the XCP size, each reduced
-only by KFD's own allocations. Memory used by the rest of the system is
-never subtracted, so AMDKFD_IOC_AVAILABLE_MEMORY, and hipMemGetInfo() on
-top of it, overstates what can be allocated.
+Increase the indentations in the IOCTL defines so that we will not have
+problems with upcoming, longer constant names.
+While at it, fix a minor typo.
 
-On a Ryzen AI MAX+ 395 (gfx1151, 62 GiB RAM, ttm.pages_limit 80 GiB)
-with 40 GiB held by another process, hipMemGetInfo() reports 59.67 GiB
-free while MemAvailable is 20.39 GiB. Applications that size buffers
-from it (e.g. a KV cache) overcommit and, without swap, trigger the OOM
-killer instead of failing cleanly.
-
-Bound the reported value by si_mem_available() when apu_prefer_gtt is
-set, unless no_system_mem_limit is set, which explicitly allows KFD to
-overcommit system memory. si_mem_available() includes reclaimable page
-cache, so this does not under-report on an idle system.
-
-Apply the bound in amdgpu_amdkfd_get_available_memory() rather than in
-__get_available_memory(), which is also used by the allocation path for
-is_app_apu. Allocation limits are unchanged; only the reported value is
-affected.
-
-Co-developed-by: Strahinja Stamenkovic <strahinja.stamenkovic@amd.com>
-Signed-off-by: Strahinja Stamenkovic <strahinja.stamenkovic@amd.com>
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Priya Hosur <Priya.Hosur@amd.com>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 04b6dfda4dd6df2f6f55e5f28ea6d4412a318d0a)
-Cc: stable@vger.kernel.org
-[ sashal: replaced adev->apu_prefer_gtt with an AMD_IS_APU flag check ]
+Reviewed-by: Janosch Frank <frankja@linux.ibm.com>
+Reviewed-by: Christoph Schlameuss <schlameuss@linux.ibm.com>
+Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
+Link: https://lore.kernel.org/r/20241024062638.1465970-5-seiden@linux.ibm.com
+Signed-off-by: Janosch Frank <frankja@linux.ibm.com>
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+Stable-dep-of: f4688a0803ff ("s390/uvdevice: Fix UVIO_SUPP_UDEV_INFO definition")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ arch/s390/include/uapi/asm/uvdevice.h | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-index ab04dce3c7ea9..85dff8ef92032 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-@@ -1644,6 +1644,16 @@ size_t amdgpu_amdkfd_get_available_memory(struct amdgpu_device *adev,
- 	if (available < 0)
- 		available = 0;
+diff --git a/arch/s390/include/uapi/asm/uvdevice.h b/arch/s390/include/uapi/asm/uvdevice.h
+index b9c2f14a6af31..2f05768f76cc4 100644
+--- a/arch/s390/include/uapi/asm/uvdevice.h
++++ b/arch/s390/include/uapi/asm/uvdevice.h
+@@ -52,7 +52,7 @@ struct uvio_uvdev_info {
+ 	__u64 supp_uvio_cmds;
+ 	/*
+ 	 * If bit `n` is set, the Ultravisor(UV) supports the UV-call
+-	 * corresponding to the IOCTL with nr `n` in the calling contextx (host
++	 * corresponding to the IOCTL with nr `n` in the calling context (host
+ 	 * or guest).  The value is only valid if the corresponding bit in
+ 	 * @supp_uvio_cmds is set as well.
+ 	 */
+@@ -85,18 +85,18 @@ enum UVIO_IOCTL_NR {
+ 	UVIO_IOCTL_NUM_IOCTLS
+ };
  
-+	/*
-+	 * In GTT mode, KFD allocations are backed by ordinary system pages, so
-+	 * memory used elsewhere on the host is not available to the GPU either.
-+	 * KFD only tracks its own usage, so also bound the reported value by the
-+	 * host's available memory. This affects reporting only, not the limits.
-+	 */
-+	if ((adev->flags & AMD_IS_APU) && !no_system_mem_limit)
-+		available = min_t(size_t, available,
-+				  (size_t)si_mem_available() << PAGE_SHIFT);
-+
- 	return available;
- }
+-#define UVIO_IOCTL(nr)		_IOWR(UVIO_TYPE_UVC, nr, struct uvio_ioctl_cb)
+-#define UVIO_IOCTL_UVDEV_INFO	UVIO_IOCTL(UVIO_IOCTL_UVDEV_INFO_NR)
+-#define UVIO_IOCTL_ATT		UVIO_IOCTL(UVIO_IOCTL_ATT_NR)
+-#define UVIO_IOCTL_ADD_SECRET	UVIO_IOCTL(UVIO_IOCTL_ADD_SECRET_NR)
+-#define UVIO_IOCTL_LIST_SECRETS	UVIO_IOCTL(UVIO_IOCTL_LIST_SECRETS_NR)
+-#define UVIO_IOCTL_LOCK_SECRETS	UVIO_IOCTL(UVIO_IOCTL_LOCK_SECRETS_NR)
++#define UVIO_IOCTL(nr)			_IOWR(UVIO_TYPE_UVC, nr, struct uvio_ioctl_cb)
++#define UVIO_IOCTL_UVDEV_INFO		UVIO_IOCTL(UVIO_IOCTL_UVDEV_INFO_NR)
++#define UVIO_IOCTL_ATT			UVIO_IOCTL(UVIO_IOCTL_ATT_NR)
++#define UVIO_IOCTL_ADD_SECRET		UVIO_IOCTL(UVIO_IOCTL_ADD_SECRET_NR)
++#define UVIO_IOCTL_LIST_SECRETS		UVIO_IOCTL(UVIO_IOCTL_LIST_SECRETS_NR)
++#define UVIO_IOCTL_LOCK_SECRETS		UVIO_IOCTL(UVIO_IOCTL_LOCK_SECRETS_NR)
  
+-#define UVIO_SUPP_CALL(nr)	(1ULL << (nr))
+-#define UVIO_SUPP_UDEV_INFO	UVIO_SUPP_CALL(UVIO_IOCTL_UDEV_INFO_NR)
+-#define UVIO_SUPP_ATT		UVIO_SUPP_CALL(UVIO_IOCTL_ATT_NR)
+-#define UVIO_SUPP_ADD_SECRET	UVIO_SUPP_CALL(UVIO_IOCTL_ADD_SECRET_NR)
+-#define UVIO_SUPP_LIST_SECRETS	UVIO_SUPP_CALL(UVIO_IOCTL_LIST_SECRETS_NR)
+-#define UVIO_SUPP_LOCK_SECRETS	UVIO_SUPP_CALL(UVIO_IOCTL_LOCK_SECRETS_NR)
++#define UVIO_SUPP_CALL(nr)		(1ULL << (nr))
++#define UVIO_SUPP_UDEV_INFO		UVIO_SUPP_CALL(UVIO_IOCTL_UDEV_INFO_NR)
++#define UVIO_SUPP_ATT			UVIO_SUPP_CALL(UVIO_IOCTL_ATT_NR)
++#define UVIO_SUPP_ADD_SECRET		UVIO_SUPP_CALL(UVIO_IOCTL_ADD_SECRET_NR)
++#define UVIO_SUPP_LIST_SECRETS		UVIO_SUPP_CALL(UVIO_IOCTL_LIST_SECRETS_NR)
++#define UVIO_SUPP_LOCK_SECRETS		UVIO_SUPP_CALL(UVIO_IOCTL_LOCK_SECRETS_NR)
+ 
+ #endif /* __S390_ASM_UVDEVICE_H */
 -- 
 2.53.0
 
