@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874807;
-	b=xp+PMpP9V2uRUGnDVjXwowrEUFgsPnzi7YDtXYgJ8F4EaYNGT8BJ58u6z5of3cS/wQGx
-	 GBqLrlGXOghzkHhXy529LJ8GsUegvnzNfD/Ntborh09VX1isQ+nenNLVpKLYBANafK38d
-	 ptOhQ45NZ5gc8967maMGr/bR9tDcwjvWhkxzV5AtyQmDkUpRVqBFmca8FIyXO7RMacnff
-	 Gq+9uKefFXxrHUlDrfjfcHEhyJAslN1eS4uc3NY29IItj2CuxPt3h0TbdkL+/X9Mqp+gp
-	 bofBMPWbBegxBoiOTWM3tnnGu+sRg6LKnvrCFzIjOj6ouNv5+nXQyu/gjNQyLGPXMvQ==
+	t=1797874811;
+	b=Tw49C4lkjloTtAsjt0Q5jud0pjfv76xafNxJcuCu5UySKaLB5ockz4cUsjjUNg/1m4c1
+	 j0Jy/bJ+x1u4mNmxaTqOme5FFzv5EYZjFTXNK7j2RcrABBNKxXv4FiJpLCYvO6xTRTJit
+	 M61HiS+l8ZtArJ9qXfyRG+DOlPfYCDxJpCjIcsHHgoag0hA/v5rQQqXZUSSqWCPg+tHk+
+	 8PgKlMgmdRB4F54/ybsjQ8BOYkzNVujOnXNTuOaz1kTG2MRREWk7dnlM97edAGGo8FBKm
+	 DamaXb3jMNshNFnMQen6doQGqSWwQ1w/1tGyXjrHx3uYIL6gq3jC6ccyB4ZQgwgWHZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874807;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874811;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=blSoU2o8A2dU3C3cfVkdGG/6bcT9oxy1H/UqW0NFJRQ=;
-	b=aZvsoQJ7jB8v9j11hp72dmuE+ns1A2hfmdUixlryeIS/plWJc79jtXSeiQy03qA8r5We
-	 mtpLJWMzBOXLpnFFxeWPe4YNRLHyEdzp0tykjN4Y15mpqjrLV8hRBOXxYD71DpzWZNqXw
-	 H0ku/ULuWyyS4bjDINcrQ6D57B+1ppcOTuhbfM4TjJEtlXg6i3SgcjL3llI17wz+IiI4t
-	 KOvPnJKc446p8FaB2evUhd9dA7VWnuEhn9pN2Yl9QYQcT2KNhKsPpkI3vZd8CF8e2W5Kl
-	 Obdoy3vCC3BheiJ2zvaB/pDrWXEYXcR5vmiFvCdwfyleLgKb1XJmIk/X+AOviaEeS0g==
+	bh=gt8t3PMXbKJXS6a4FQAYYoGiPf4bqQgZmOizhTvfnIE=;
+	b=X1tFI6TL10wcakesYs+QQZy42SmiR6h6dRc4dtEn9ELVVkOhNVRZCw2aFumh4/m6f7eM
+	 6zThJKIE6l/SfdY/agOTe9xBge/UR61HJSpStMCoVHwfwI/2/CXOhyMPePC461+O/c/G7
+	 flTxp7FKG6BQje0P8OyP0DU4LtpdTOg1p/tJiplfcEiGS4Z+/Nx+H8fetuA1POpdg3Iwj
+	 ZUiysr06pNuoc2fv5GCfazGbQjQN/Rf1OZnf50xQnha7eJqCsUDaNrVhrF5I+YO3aqLL8
+	 AkTWjMKw1sOtQtf65wmkoS7MWgLVOecqHcEPEMxsTmPhMPqXIpPwep1OBIbpQEKLuDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OeReaW1o;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URohhZ7V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4030A60839E5;
-	Mon, 21 Dec 2026 17:40:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC85614D4E1;
+	Mon, 21 Dec 2026 17:40:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OeReaW1o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E5F41F000D9;
-	Mon, 21 Dec 2026 17:40:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URohhZ7V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0753C1F000DA;
+	Mon, 21 Dec 2026 17:40:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874807;
-	bh=blSoU2o8A2dU3C3cfVkdGG/6bcT9oxy1H/UqW0NFJRQ=;
+	s=k20260515; t=1797874811;
+	bh=gt8t3PMXbKJXS6a4FQAYYoGiPf4bqQgZmOizhTvfnIE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OeReaW1oxzH/t9mKxFgXqlV+LTE5SfHo3DrIwcepNIxYemQP4/J5nkQRTPK5fdOMo
-	 5ECRHyDuo6KqbzDphIhVjqblgfGmlcf8QzxAUUuNdk6SmYoNMFCn7MKsKNumRCuFu+
-	 q6bPJWrvtfeGacFQBMOj9PahKNceFkdhDurHqfMOiujfd7QyuiaVFgO35e/jcav8Mj
-	 9wD1cBVW15LX3q3CKtCSMI0mbLys78UReazBwS3yaa8cHPBLgD3X2WoMn0fedgCOK9
-	 Jw5+RWwNesJMukLTWujY6etDlLmdix6UtmFfXpAsgrLCPGhGUBs0ulowwRzIMudXDL
-	 t66cC8jgMJ5lw==
+	b=URohhZ7V2ijt2NKZZdqkGy74HzxzbIecGBFEsJmSnxoexKSIiuHakcR6xLF85oOA3
+	 lmBjCdZLZwa6HcrbRBSZCL/jnGdCf22mXZoNzq4HWrvHQ0HWmjH0Ka7zCwgIMss7ap
+	 zN06Fgz+LLLnVl1Ta32aTghrjPaXA+17iUbDtNJipJ5v/t75Ysqeg8VFHlETK8xBgA
+	 HCQxpNC28l7neLoCYQw4bsj5xO3QSJ/DH6f2KMq31vAeC+bTZtQkbvMvOErQe2z7Qk
+	 BbdI8M2WJfsz3w8BNSXcGpnzthZlRUT3E6qNcQr6c8Jafw84yhbLPFEynpD3ah0+Tg
+	 mWjK235tJ+r8w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+Cc: Boris Burkov <boris@bur.io>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	john.allen@amd.com,
-	linux-crypto@vger.kernel.org,
+	clm@fb.com,
+	josef@toxicpanda.com,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] crypto: ccp - repair all kernel-doc comments
-Date: Mon, 21 Dec 2026 12:03:06 -0500
-Message-ID: <20261221171316.1184659-871-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] btrfs: fix block group ref leak when scrub races with unused bg deletion
+Date: Mon, 21 Dec 2026 12:03:08 -0500
+Message-ID: <20261221171316.1184659-873-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,595 +73,354 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Boris Burkov <boris@bur.io>
 
-[ Upstream commit 75ed7550da436aeefbe86c1d3e46d9d7e4fcc940 ]
+[ Upstream commit 94973b2c0914743da136fe3dd05a06e00af0ec37 ]
 
-Eliminate all kernel-doc warnings in <linux/ccp.h>:
-- add Returns: for function return values
-- use the enum keyword when describing an enum in kernel-doc
-- add missing enum value descriptions
-- add or repair missing struct member descriptions
-- use nested struct notation as needed
+btrfs_delete_unused_bgs() takes a block group off fs_info->unused_bgs
+with list_del_init() and, when discard is on, later moves it onto the
+transaction's deleted_bgs list and takes a reference for that list
+membership. Meanwhile, it is possible for scrub to add it back to the
+unused block groups list:
 
-Warning: include/linux/ccp.h:30 No description found for return value
- of 'ccp_present'
-Warning: include/linux/ccp.h:42 No description found for return value
- of 'ccp_version'
-Warning: include/linux/ccp.h:67 No description found for return value
- of 'ccp_enqueue_cmd'
-Warning: include/linux/ccp.h:97 cannot understand function prototype:
- 'enum ccp_aes_type'
-Warning: include/linux/ccp.h:114 cannot understand function prototype:
- 'enum ccp_aes_mode'
-Warning: include/linux/ccp.h:128 Enum value 'CCP_AES_MODE_GHASH' not
- described in enum 'ccp_aes_mode'
-Warning: include/linux/ccp.h:128 Enum value 'CCP_AES_MODE_GCTR' not
- described in enum 'ccp_aes_mode'
-Warning: include/linux/ccp.h:128 Enum value 'CCP_AES_MODE_GCM' not
- described in enum 'ccp_aes_mode'
-Warning: include/linux/ccp.h:128 Enum value 'CCP_AES_MODE_GMAC' not
- described in enum 'ccp_aes_mode'
-Warning: include/linux/ccp.h:134 cannot understand function prototype:
- 'enum ccp_aes_action'
-Warning: include/linux/ccp.h:190 struct member 'authsize' not described
- in 'ccp_aes_engine'
-Warning: include/linux/ccp.h:190 struct member 'aad_len' not described
- in 'ccp_aes_engine'
-Warning: include/linux/ccp.h:202 cannot understand function prototype:
- 'enum ccp_xts_aes_unit_size'
-Warning: include/linux/ccp.h:245 struct member 'type' not described in
- 'ccp_xts_aes_engine'
-Warning: include/linux/ccp.h:255 cannot understand function prototype:
- 'enum ccp_sha_type'
-Warning: include/linux/ccp.h:394 cannot understand function prototype:
- 'enum ccp_passthru_bitwise'
-Warning: include/linux/ccp.h:410 cannot understand function prototype:
- 'enum ccp_passthru_byteswap'
-Warning: include/linux/ccp.h:472 struct member 'src_dma' not described
- in 'ccp_passthru_nomap_engine'
-Warning: include/linux/ccp.h:472 struct member 'dst_dma' not described
- in 'ccp_passthru_nomap_engine'
-Warning: include/linux/ccp.h:472 Excess struct member 'src' description in
- 'ccp_passthru_nomap_engine' (did you mean one of: 'src_len', 'src_dma')
-Warning: include/linux/ccp.h:472 Excess struct member 'dst' description in
- 'ccp_passthru_nomap_engine' (did you mean one of: 'dst_dma')
-Warning: include/linux/ccp.h:489 cannot understand function prototype:
- 'enum ccp_ecc_function'
-Warning: include/linux/ccp.h:587 struct member 'u' not described in
- 'ccp_ecc_engine'
-Warning: include/linux/ccp.h:587 Excess struct member 'mm' description in
- 'ccp_ecc_engine' (did you mean one of: 'u.mm')
-Warning: include/linux/ccp.h:587 Excess struct member 'pm' description in
- 'ccp_ecc_engine' (did you mean one of: 'u.pm')
-Warning: include/linux/ccp.h:602 cannot understand function prototype:
- 'enum ccp_engine'
+         CLEANER                               SCRUB
+  btrfs_delete_unused_bgs()
+    list_del_init(&bg->bg_list)
+                                        scrub_enumerate_chunks()
+                                          btrfs_mark_bg_unused(bg)
+                                            if (list_empty(&bg->bg_list))
+                                              btrfs_get_block_group(bg)
+                                              list_add_tail(unused_bgs)
+    list_move(&bg->bg_list, deleted_bgs)
+    btrfs_get_block_group(bg)
 
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Acked-by: Tom Lendacky <thomas.lendacky@amd.com>
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Other users of list_move() for bg->bg_list (like btrfs_mark_bg_unused
+itself) ensure that the list was empty under the bg spin lock to decide
+whether it merits a fresh reference for being linked to the list, and
+we need to apply that pattern here as well.
+
+Note that this is not abstracted to a helper function because some of
+the callers have additional logic deciding whether to link it or not and
+I think a twice used, twice unused helper would be more confusing than it
+would be helpful.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-821034ac-556f-4d72-af2c-d04468879af8
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Boris Burkov <boris@bur.io>
+Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport the documentation fix to the checked-out Linux v7.3.6 tree,
-with one wording correction.** The patch applies cleanly and takes the
-local strict kernel-doc check from 35 warning emissions and exit status
-3 to zero warnings and exit status 0. Change the proposed `@authsize`
-description to `length in bytes of the GCM authentication tag`. The
-driver uses that value to copy and verify the tag, and the corrected
-wording also passed the strict check. [GCM request
-setup](/home/sasha/linux-cve/drivers/crypto/ccp/ccp-crypto-aes-
-galois.c:120) · [Tag handling](/home/sasha/linux-
-cve/drivers/crypto/ccp/ccp-ops.c:881)
+**Backport `94973b2c0914` to the checked-out Linux v7.3.6 tree.** Scrub
+can requeue an unused Btrfs block group and take a reference for its
+list membership. When the cleaner later moves that same entry to the
+transaction’s deleted list, v7.3.6 takes a second reference. Transaction
+cleanup releases one, leaving the block-group object allocated. The
+patch fixes that imbalance under the existing lock. A three-way merge
+produced the exact intended change, the patched source compiled, and a
+focused test passed for both possible list states.
 
-### Phase 1 — Commit message
+### Phase 1 — Commit message forensics
 
-| Step | Record: findings |
+| Step | Record: |
 |---|---|
-| 1.1 Subject | `crypto: ccp`, verb `repair`. Commit `75ed7550da43`
-repairs kernel-doc comments in the AMD Cryptographic Coprocessor header.
-|
-| 1.2 Tags | `Signed-off-by: Randy Dunlap <rdunlap@infradead.org>` ·
-`Acked-by: Tom Lendacky <thomas.lendacky@amd.com>` · `Signed-off-by:
-Herbert Xu <herbert@gondor.apana.org.au>`. These are the complete commit
-trailers. |
-| 1.3 Body | The author lists 26 warnings covering return sections,
-unrecognized enum headings, undocumented values and fields, obsolete
-field names, and incorrect ECC union paths. The reported symptom is
-documentation extraction failure or warnings. The message identifies no
-affected release, runtime failure, or separate bug report. |
-| 1.4 Hidden fix | The documentation defect is explicit. Comparing the
-header text outside comments found identical C declarations and
-definitions. |
+| 1.1 Subject | Subsystem `btrfs`, action `fix`. The claimed defect is a
+block-group reference leak when scrub overlaps unused block-group
+deletion. |
+| 1.2 Tags | `Reported-by: Sashiko <sashiko-bot@kernel.org>` · `Link:
+https://sashiko.dev/#/bug/linux-821034ac-556f-4d72-af2c-d04468879af8` ·
+`Reviewed-by: Qu Wenruo <wqu@suse.com>` · `Signed-off-by: Boris Burkov
+<boris@bur.io>` · `Reviewed-by: David Sterba <dsterba@suse.com>` ·
+`Signed-off-by: David Sterba <dsterba@suse.com>`. There is one reporter
+and no `Fixes`, `Tested-by`, `Acked-by`, or stable `Cc` trailer. |
+| 1.3 Body | The author identifies the point where the cleaner has
+unlinked the group and scrub can link it again. The claimed consequence
+is an extra reference. The message gives the interleaving and explains
+the ownership change. It gives no affected version, crash trace, or
+runtime test result. |
+| 1.4 Hidden fix | This is an explicit resource-leak fix. The comment
+change documents why the reference follows a list move. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-| Step | Record: findings |
+| Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `include/linux/ccp.h`, with 38 insertions
-and 20 deletions. No function body changes. |
-| 2.2 Before and after | **First supplied hunk:** marks the return
-sections for `ccp_present`, `ccp_version`, and `ccp_enqueue_cmd`. It
-identifies the AES, XTS, and SHA enums by type, corrects the duplicated
-AES action heading, documents four GCM-related modes and two SHA
-variants, describes AES `authsize` and `aad_len` and XTS `type`, and
-marks internal enum sentinels private. **Second hunk:** fixes the
-passthrough and ECC enum headings, marks passthrough sentinels private,
-and replaces `src` and `dst` with the actual `src_dma` and `dst_dma`
-field names. **Third hunk:** documents `u`, `u.mm`, and `u.pm`, fixes
-the engine enum heading and its XTS and 3DES identifiers, and marks its
-sentinel private. |
-| 2.3 Mechanism | Kernel-doc uses headings and member paths to associate
-prose with declarations. The old text names fields that do not exist and
-leaves real fields undescribed. The patch repairs those associations. |
-| 2.4 Quality | The parser accepts the entire patched header. One new
-description is inaccurate: `authsize` is the GCM authentication-tag
-length. The driver accepts lengths including 4, 8, and 12 bytes and uses
-the selected length when comparing tags. [Size
-validation](/home/sasha/linux-cve/drivers/crypto/ccp/ccp-ops.c:673) ·
-[Tag comparison](/home/sasha/linux-cve/drivers/crypto/ccp/ccp-ops.c:896)
-|
+| 2.1 Inventory | One file, `fs/btrfs/block-group.c`, **5 insertions and
+2 deletions**. One hunk changes `btrfs_delete_unused_bgs()`. |
+| 2.2 Before and after | On successful chunk removal with trimming
+enabled, the old code moves the entry under `unused_bgs_lock`, unlocks,
+and always takes a reference. The patch checks `list_empty()` while
+holding that lock, takes a reference only for an unlinked group, then
+moves the entry. |
+| 2.3 Mechanism | An unlinked group needs a new reference for
+`deleted_bgs`. A group requeued by scrub already owns one for
+`unused_bgs`, and `list_move()` transfers its sole list entry. Both
+transaction completion and abort cleanup release one reference per
+entry. The old code therefore leaves one extra reference in the requeued
+case. |
+| 2.4 Quality | The membership test, conditional increment, and move use
+the same lock that protects scrub’s insertion. `btrfs_get_block_group()`
+is a refcount increment. The change introduces no lock acquisition,
+allocation, error return, or interface. Regression risk is low. |
+
+The last `btrfs_put_block_group()` frees the block-group object and its
+free-space control structure only when the count reaches zero. That
+makes the unmatched reference a concrete memory leak. [Reference
+release](/home/sasha/linux-cve/fs/btrfs/block-group.c:187) · [Commit
+cleanup](/home/sasha/linux-cve/fs/btrfs/extent-tree.c:3062) · [Abort
+cleanup](/home/sasha/linux-cve/fs/btrfs/transaction.c:153)
 
 ### Phase 3 — Git history
 
-| Step | Record: findings |
+| Step | Record: |
 |---|---|
-| 3.1 Blame | The original enum headings, enqueue prose, and ECC labels
-trace to `63b945091a07`, first present in v3.14. Later omissions
-accumulated with CCP versioning, DMA support, GCM, SHA-384/512, 3DES,
-and XTS. `9f00baf74e4b` introduced `authsize` in v5.3. These are
-historical introduction points. The backport target is v7.3.6. |
-| 3.2 Fixes target | No `Fixes:` trailer. Blame independently identified
-the relevant introducing commits and ancestry checks confirmed their
-presence in local `HEAD`. |
-| 3.3 Related history | The latest local header change was
-`a24d22b225ce`, the 2020 SHA header split. Earlier changes explain the
-stale comments, including `58ea8abf4904` for DMA and `36cf515b9bbe` for
-GCM. The candidate needs neither a preparatory refactor nor another
-patch in a series. |
-| 3.4 Author | Randy Dunlap authored this patch and a separate CCP
-documentation cleanup, `360094ceb235`, for `psp-sev.h`. Local
-`MAINTAINERS` lists Tom Lendacky and John Allen for CCP, and Herbert Xu
-for the Crypto API. Lendacky supplied the acknowledgment. [CCP
-maintainers](/home/sasha/linux-cve/MAINTAINERS:1078) · [Crypto API
-maintainers](/home/sasha/linux-cve/MAINTAINERS:6961) |
-| 3.5 Prerequisites | The candidate’s parent header and the local header
-have the same Git blob ID. The local parser understands the added
-syntax. No prerequisite or conflict resolution is needed. |
+| 3.1 Blame and origin | Blame points to `e3e0520b32bc`, the 2019 move
+into `block-group.c`. Following the code into `extent-tree.c` showed
+that `e33e17ee1098` added the unconditional get and `758f2dfcf8a2` later
+introduced scrub’s requeue-with-reference path. `348a0013d54a` then
+protected the list move while retaining the unconditional get. Both
+sides of the leak were present by **v4.4**. |
+| 3.2 `Fixes` target | No `Fixes` trailer to follow. Independent
+ancestry checks place all three historical changes in local `HEAD`. The
+log for `348a0013d54a` also records an fstest reproducing the
+scrub/cleaner overlap. That is historical evidence for the overlap, not
+a runtime test of this candidate. |
+| 3.3 File history | Nearby upstream commits `3bb5ed05c1ea` and
+`5612507486cd` changed failed-pass handling and low-system-space
+transaction handling. They explain surrounding differences in v7.3.6.
+Neither supplies part of the reference fix. |
+| 3.4 Author | Boris Burkov is a recurring Btrfs contributor and
+authored both nearby cleaner changes. Local `MAINTAINERS` lists David
+Sterba, who reviewed and signed this fix, as Btrfs maintainer. |
+| 3.5 Prerequisites | The list node, lock, reference helper, scrub
+requeue, and transaction cleanup all exist locally. No prerequisite
+commit is needed. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list and bug report
 
-| Step | Record: findings |
+| Step | Record: |
 |---|---|
-| 4.1 Submission and review | `b4 dig` received server errors from lore.
-The archive mirror yielded Dunlap’s September 1 submission, Lendacky’s
-September 9 acknowledgment, and Xu’s September 16 acceptance. All 58
-added and removed lines in the mailed diff match the commit. The subject
-search found those three messages and no later revision, objection, or
-stable nomination. [Original
-submission](https://lists.openwall.net/linux-kernel/2026/09/01/2915) ·
-[Review thread](https://lore-kernel.gnuweeb.org/linux-
-crypto/20260901185438.31038-1-rdunlap@infradead.org/T/) |
-| 4.2 Recipients | The original went to LKML and copied `linux-crypto`,
-Lendacky, Allen, Xu, David S. Miller, and Dunlap. The acknowledgment
-came from a listed CCP maintainer. [Original mail
-headers](https://lists.openwall.net/linux-kernel/2026/09/01/2915) |
-| 4.3 Bug report | The submission itself contains the diagnostic report.
-It identifies no separate reporter, affected-user count, or runtime
-incident. [Author’s report](https://lkml.iu.edu/2609.0/02438.html) |
-| 4.4 Series | The submission is a standalone `[PATCH]`. The separate
-`psp-sev.h` cleanup touches a different header and is unnecessary for
-this fix. [Original submission](https://lists.openwall.net/linux-
-kernel/2026/09/01/2915) |
-| 4.5 Stable discussion | The stable archive mirror returned no results
-for the subject. A broader diagnostic-text search timed out and its
-retry reached an anti-bot page. Stable discussion under a different
-subject remains unverified and carries no weight in the verdict. [Stable
-subject search](https://lore-
-kernel.gnuweeb.org/stable/?q=s%3A%22repair+all+kernel-
-doc+comments%22+AND+s%3Accp) |
+| 4.1 Original discussion | `b4 dig` matched the submission by patch ID.
+`b4 dig -a` found one standalone v1. The downloaded thread contains
+Boris’s submission and Qu Wenruo’s review. It contains no objection,
+revision request, or stable nomination. [Original
+thread](https://lore.kernel.org/linux-btrfs/52f2ee4b5d0879b99ea8c863ee40
+403bb06c5345.1794441990.git.boris@bur.io/) |
+| 4.2 Review routing | `b4 dig -w` identified Boris, `linux-
+btrfs@vger.kernel.org`, and `kernel-team@fb.com`. Qu replied with
+`Reviewed-by`. David’s review is recorded in the commit. [Qu’s
+review](https://lore.kernel.org/linux-
+btrfs/bb7bfec5-eb4a-4f8b-9dc6-d5eabdec9bc7@suse.com/) |
+| 4.3 Report | Sashiko reports a permanent block-group reference leak,
+rates it **Medium**, lists no duplicates, and marks the report as having
+no reproducer. The number of affected users is unknown. [Sashiko report]
+(https://sashiko.dev/#/bug/linux-821034ac-556f-4d72-af2c-d04468879af8) |
+| 4.4 Series | The revision lookup, original subject, thread, and Btrfs
+archive search identify a single patch. No companion patch was found. |
+| 4.5 Stable discussion | Searches of the stable archive mirror by
+subject, author/subject, and report ID returned no matching discussion.
+Direct lore web requests were inaccessible, so this finding is limited
+to the mirror and the downloaded thread. [Stable archive search](https:/
+/yhbt.net/lore/stable/?q=s%3A%22scrub+races+with+unused+bg+deletion%22)
+|
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: findings |
+| Step | Record: |
 |---|---|
-| 5.1 Functions | Zero functions modified or added. Three existing
-function declarations receive revised documentation. |
-| 5.2 Callers | Within the driver, `ccp_present()` serves crypto
-initialization and v5 debugfs teardown. `ccp_version()` serves algorithm
-registration and XTS operations. `ccp_enqueue_cmd()` serves crypto
-request submission, completion processing, and DMA command issue. |
-| 5.3 Callees and behavior | The presence and version implementations
-inspect the device list under its read lock. The enqueue implementation
-returns `-EINPROGRESS` for ordinary queueing and `-EBUSY` when it
-accepts a backlogged command. The revised return prose agrees with these
-paths. [Implementations](/home/sasha/linux-cve/drivers/crypto/ccp/ccp-
-dev.c:232) |
-| 5.4 Reachability | A GCM request reaches `ccp_aes_gcm_crypt()`, then
-`ccp_crypto_enqueue_request()`, `ccp_crypto_enqueue_cmd()`, and
-`ccp_enqueue_cmd()`. The changed comments enter a separate, directly
-tested path when kernel-doc reads the header. Reproducing the warnings
-requires neither hardware nor a crypto request. [GCM
-submission](/home/sasha/linux-cve/drivers/crypto/ccp/ccp-crypto-aes-
-galois.c:135) · [Queue submission](/home/sasha/linux-
-cve/drivers/crypto/ccp/ccp-crypto-main.c:237) |
-| 5.5 Similar patterns | `ccp-dev.c` also has free-form return prose for
-these functions. The candidate is scoped to the header. The `/* private:
-*/` convention also appears in local kernel headers. [CCP source
-comments](/home/sasha/linux-cve/drivers/crypto/ccp/ccp-dev.c:227) ·
-[Private-member example](/home/sasha/linux-
-cve/include/linux/skbuff.h:953) |
+| 5.1 Modified function | Only `btrfs_delete_unused_bgs()` changes. |
+| 5.2 Callers | Six direct local callers were found:
+`cleaner_kthread()`, `btrfs_reclaim_block_groups()`, `flush_space()`,
+`btrfs_relocate_block_group()`, `btrfs_remount_ro()`, and
+`close_ctree()`. The cleaner thread is the caller relevant to the
+reported race. |
+| 5.3 Callees and lifetime | The cleaner dequeues the group, releases
+`unused_bgs_lock`, removes the chunk, and on the trimming path links the
+group to `deleted_bgs`. Its `next` path drops the cleaner’s reference.
+`btrfs_finish_extent_commit()` or, on abort, `btrfs_put_transaction()`
+drops the separate list reference. |
+| 5.4 Reachability | `BTRFS_IOC_SCRUB` → `btrfs_ioctl_scrub()` →
+`btrfs_scrub_dev()` → `scrub_enumerate_chunks()` →
+`btrfs_mark_bg_unused()`. The ioctl checks `CAP_SYS_ADMIN`. Scrub checks
+that the group is still eligible and, with async discard off, can
+requeue it under `unused_bgs_lock`. The cleaner releases that lock
+between dequeue and final transfer. [Ioctl permission
+check](/home/sasha/linux-cve/fs/btrfs/ioctl.c:3096) · [Scrub
+requeue](/home/sasha/linux-cve/fs/btrfs/scrub.c:2874) · [Cleaner
+dequeue](/home/sasha/linux-cve/fs/btrfs/block-group.c:1605) |
+| 5.5 Similar patterns | `btrfs_mark_bg_unused()` and the fully-remapped
+list handling already acquire a reference for a fresh insertion and move
+an existing entry without another get. The patch follows that local
+convention. [Unused-list handling](/home/sasha/linux-cve/fs/btrfs/block-
+group.c:1866) · [Fully-remapped list handling](/home/sasha/linux-
+cve/fs/btrfs/block-group.c:5001) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the checked-out tree
 
-| Step | Record: findings |
+| Step | Record: |
 |---|---|
-| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile independently reports 7.3.6. The checked-
-out header and `HEAD:include/linux/ccp.h` both match the candidate
-preimage `868924dec5a17`. [Local version](/home/sasha/linux-
-cve/Makefile:2) · [Local header](/home/sasha/linux-
-cve/include/linux/ccp.h:26) |
-| 6.2 Application | `git apply --check --verbose` passed against the
-checkout. The proposed one-line wording adjustment is for documentation
-accuracy. It is unnecessary for mechanical application. |
-| 6.3 Equivalent fix | The exact preimage match, path-limited history
-search, and reproduced diagnostics establish that the documentation
-defect is present locally. |
+| 6.1 Local code | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The local cleaner still performs the unconditional get
+immediately after the move and unlock. [Affected local
+code](/home/sasha/linux-cve/fs/btrfs/block-group.c:1833) |
+| 6.2 Backport difficulty | Plain `git apply --check` fails because
+upstream context after `end_trans` starts with a comment and v7.3.6
+immediately calls `btrfs_end_transaction()`. `git apply -C2 --check`
+succeeds. A three-way file merge also succeeded, and its added and
+removed lines matched the upstream change exactly. **Context adjustment
+only.** |
+| 6.3 Related fixes | The older list-locking fix is present. A separate
+reclaim-list fix, `48f091fd50b2`, addresses concurrent list insertion
+elsewhere. Neither balances the unconditional get at the local deletion
+site. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: findings |
+| Step | Record: |
 |---|---|
-| 7.1 Criticality | **Peripheral, driver-specific.** The affected
-interface belongs to the AMD CCP driver. The observed defect affects
-readers and checkers of its documentation. |
-| 7.2 Activity | The driver is active. Its recent local history includes
-IRQ teardown and ioctl fixes in November 2026. The public CCP header has
-had little churn, with its latest local change in 2020. |
+| 7.1 Criticality | **IMPORTANT**, filesystem-specific. This is Btrfs
+block-group lifetime management, built when `CONFIG_BTRFS_FS` is
+enabled. [Btrfs Kconfig](/home/sasha/linux-cve/fs/btrfs/Kconfig:3) |
+| 7.2 Activity | The latest 20 local Btrfs commits include fixes to
+ordered extents, qgroups, zoned block groups, and RAID56. The subsystem
+is active. The blame and older diffs independently establish the age of
+this defect. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: findings |
+| Step | Record: |
 |---|---|
-| 8.1 Population | Developers and builders who check this header, and
-readers of its extracted API documentation. |
-| 8.2 Trigger | Running the local checker directly on the header
-reproduces the issue without elevated privileges or CCP hardware. With
-`-none -Wall -Werror`, it emitted 35 warnings, including repeated
-diagnostics, and exited 3. |
-| 8.3 Severity | **Low.** The strict documentation check fails and the
-extracted interface descriptions are incomplete. A full kernel or Sphinx
-build failure was not established. |
-| 8.4 Trade-off | The benefit is a reproducibly clean check and accurate
-names for existing fields and enum values. Runtime regression risk is
-negligible because the C text outside comments is identical. The
-verified documentation risk is the new `authsize` wording, which the
-one-line adjustment resolves. |
+| 8.1 Affected users | Users of Btrfs filesystems where deletion enters
+the trimming branch. In this tree the branch condition is synchronous
+discard **or** a zoned filesystem. [Trimming
+condition](/home/sasha/linux-cve/fs/btrfs/block-group.c:1810) |
+| 8.2 Trigger | Scrub must requeue the same eligible group between the
+cleaner’s dequeue and its transfer to `deleted_bgs`. The direct scrub
+requeue takes the non-async-discard branch. This is timing-dependent.
+Direct scrub initiation requires `CAP_SYS_ADMIN`. Trigger frequency and
+independent unprivileged triggering were not verified. |
+| 8.3 Failure mode | **MEDIUM.** Each affected deletion retains a kernel
+block-group allocation. Repeated occurrences can accumulate. The
+evidence establishes the leak. It does not establish a crash, OOM, or
+data loss. |
+| 8.4 Trade-off | **Favorable.** The benefit is reclaiming memory that
+otherwise remains allocated. The change is confined to one ownership
+decision, uses existing serialization, and preserves the required
+reference in the ordinary unlinked case. |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Synthesis
 
-**9.1 Record:** The exact preimage match, clean application, reproduced
-warnings, successful post-patch check, and maintainer acknowledgment
-favor the backport. Its limited audience, inaccurate `authsize` wording,
-and size with context weigh against taking it verbatim. Full-build
-impact and stable discussion under other subjects remain unverified.
+**9.1 Record:** The case for backporting rests on the local reference
+imbalance, historical evidence that scrub can requeue the group, a
+maintainer-reviewed correction, and successful local applicability and
+ownership checks. The limitations are the narrow timing window, unknown
+field incidence, and lack of a live filesystem regression test. None
+changes the reference count established from the code.
 
-**9.2 Record:**
+**9.2 Record:** Assessment against the requested stable criteria and the
+checkout’s [stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8).
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| 1. Obviously correct and tested | **FAIL as written** | Both parser
-tests pass after the patch, but the new `authsize` description conflicts
-with the implementation. The corrected wording also passed. |
-| 2. Fixes a real bug affecting users | **PASS** | The checked-out
-documentation checker fails in strict mode, and the old comments
-identify nonexistent members. |
-| 3. Fixes an important operational issue | **FAIL** | The demonstrated
-failure is confined to documentation checking. Severity is low. |
-| 4. Small and contained | **FAIL on the literal size limit** | The
-change is confined to one header and 58 edited lines. Its standard
-three-line-context diff also contains 155 context lines, exceeding the
-local rule’s 100 lines with context. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 5. Introduces no feature or API | **PASS** | The non-comment C text is
-identical. |
-| 6. Applies to the local tree | **PASS** | Exact preimage and
-successful `git apply --check`. |
+| Obviously correct and tested | **PASS** | Both ownership cases passed
+a focused test using the merged transfer code. The patched translation
+unit compiled. Test coverage was limited to those checks. |
+| Fixes a real bug affecting users | **PASS** | The confirmed overlap
+leaves an unmatched reference in local code. |
+| Important issue | **PASS** | Permanent kernel memory leak on a
+reachable filesystem maintenance path, assessed **MEDIUM**. |
+| Small and contained | **PASS** | One function, one hunk, +5/−2 lines
+including comments. |
+| No new feature or API | **PASS** | Only internal reference accounting
+changes. |
+| Applies to the local tree | **PASS** | Verified three-way merge with
+identical changed lines. |
 
-**9.3 Record:** The documentation-fix exception specified in the review
-criteria applies. The verified failure is in a strict header
-documentation check.
+**9.3 Record:** No exception category applies. This qualifies as a
+resource-leak fix.
 
-**9.4 Record:** Backport the repair to v7.3.6 with the corrected tag-
-length description. That preserves the demonstrated benefit and
-addresses the substantive accuracy issue found in review.
+**9.4 Record:** Backport the reference-accounting change on its own to
+v7.3.6. The neighboring transaction and space-management changes are
+unnecessary.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the candidate by subject in path-limited Git history. Read
-its full message, counted 26 `Warning:` entries, and recorded all three
-trailers. |
-| 2 | Inspected `git show --numstat` and the zero-context and standard-
-context diffs. Counted 38 additions, 20 removals, 22 standard-context
-hunks, and 155 context lines. `git diff --check` passed. Compared both
-headers after stripping C comments and normalizing whitespace. They
-matched. |
-| 3 | Ran line-range blame, path-limited header and author logs, and
-`git merge-base --is-ancestor` against local `HEAD` and release tags.
-Checked author and reviewer roles in `MAINTAINERS`. |
-| 4 | Tried `b4 dig -c`, `-a`, and `-w`. Direct lore access failed.
-Retrieved the original mail and replies from mirrors, compared the
-posted edits with Git, and searched the crypto and stable archives. The
-broader stable diagnostic search remained unverified. |
-| 5 | Used `git grep` and source inspection for callers, queue return
-paths, GCM field assignment, tag comparison, and sibling comment
-conventions. Semcode was unavailable. |
-| 6 | Verified `HEAD`, the Makefile version, both local header blob IDs,
-and the candidate’s parent blob. Ran the clean-application check and
-searched local history for an equivalent repair. |
-| 7 | Inspected the latest 20 CCP-driver changes, the header history,
-and subsystem ownership. |
-| 8 | Ran local `scripts/kernel-doc -none -Werror` before and after:
-**29 warning emissions to 0**. Repeated with `-Wall`: **35 to 0**. Both
-baseline runs exited 3 and both candidate runs exited 0. Repeated the
-strict check on a temporary copy with corrected `authsize` wording: **0
-warnings, exit 0**. |
-| 9 | Compared the evidence with the checkout’s stable rules and the
-requested documentation exception. Verified the tracked header was
-untouched. The initial sandbox startup failed from exhausted temporary
-inodes. The local checks completed outside it, and all commands finished
-before the verdict. |
+- **Phase 1.** Read the checkout Makefile, resolved `HEAD`, and checked
+  `git describe`. The matching project directory had no memory index. A
+  path-limited upstream history search and `git show` confirmed the
+  candidate SHA, author, subject, body, and all trailers.
+- **Phase 2.** Compared the supplied Git blobs and inspected the commit
+  patch and numstat. Read both list-ownership branches, `list_move()`,
+  `btrfs_get_block_group()`, the final put, and the normal and abort
+  transaction drains.
+- **Phase 3.** Ran line-limited blame on the cleaner and scrub, followed
+  the file move, inspected the historical diffs and surrounding commits,
+  and checked ancestry against release tags and `HEAD`. Read the
+  historical fstest account, the path-limited file and author histories,
+  and the Btrfs `MAINTAINERS` entry.
+- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and mbox
+  modes. Read both messages. Retrieved the linked Sashiko report through
+  its public API. Direct lore web access failed for the archive queries,
+  so I cross-checked the thread and searched the Btrfs and stable
+  archive mirrors.
+- **Phase 5.** Semcode was unavailable. Used scoped `git grep`, `rg`,
+  and source inspection to enumerate callers, trace the scrub ioctl,
+  verify the capability and requeue checks, and compare sibling list
+  operations.
+- **Phase 6.** Checked local file history, ancestry, and source for an
+  equivalent fix. Ran plain and reduced-context apply checks. Repeated
+  the three-way merge with regular input files and compared every
+  changed line with upstream. The checkout’s Btrfs source matched `HEAD`
+  after verification.
+- **Phase 7.** Checked Btrfs Kconfig, Kbuild, maintainer coverage, and
+  the latest 20 path-limited subsystem commits.
+- **Phase 8.** Checked the trimming predicate, scrub eligibility, both
+  release paths, and the zero-ref destructor. Compiled the merged
+  `block-group.c` as an isolated x86-64 kernel object and verified the
+  target symbol. The checkout’s existing `.config` has Btrfs disabled,
+  so this was a translation-unit build.
+- **Phase 9.** Ran a single-threaded ownership test with the exact
+  merged conditional and move, the checkout’s tools list implementation,
+  and a modeled reference counter. Starting unlinked and starting
+  already linked both left one list reference plus the cleaner’s
+  reference, then zero after both releases. Read the local stable rules
+  and verified upstream ancestry.
+- **Unverified.** No live scrub/cleaner test was run on the patched
+  kernel. Production frequency, affected-user count, and an
+  independently unprivileged trigger remain unknown.
 
 **YES**
 
- include/linux/ccp.h | 58 +++++++++++++++++++++++++++++----------------
- 1 file changed, 38 insertions(+), 20 deletions(-)
+ fs/btrfs/block-group.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/ccp.h b/include/linux/ccp.h
-index 868924dec5a17..e6c599243f116 100644
---- a/include/linux/ccp.h
-+++ b/include/linux/ccp.h
-@@ -26,7 +26,7 @@ struct ccp_cmd;
- /**
-  * ccp_present - check if a CCP device is present
-  *
-- * Returns zero if a CCP device is present, -ENODEV otherwise.
-+ * Returns: zero if a CCP device is present, -ENODEV otherwise.
-  */
- int ccp_present(void);
- 
-@@ -38,7 +38,7 @@ int ccp_present(void);
- /**
-  * ccp_version - get the version of the CCP
-  *
-- * Returns a positive version number, or zero if no CCP
-+ * Returns: a positive version number, or zero if no CCP
-  */
- unsigned int ccp_version(void);
- 
-@@ -61,9 +61,9 @@ unsigned int ccp_version(void);
-  * will be -EINPROGRESS. Any other "err" value during callback is
-  * the result of the operation.
-  *
-- * The cmd has been successfully queued if:
-- *   the return code is -EINPROGRESS or
-- *   the return code is -EBUSY and CCP_CMD_MAY_BACKLOG flag is set
-+ * Returns: The cmd has been successfully queued if:
-+ * * the return code is -EINPROGRESS or
-+ * * the return code is -EBUSY and CCP_CMD_MAY_BACKLOG flag is set
-  */
- int ccp_enqueue_cmd(struct ccp_cmd *cmd);
- 
-@@ -89,7 +89,7 @@ static inline int ccp_enqueue_cmd(struct ccp_cmd *cmd)
- 
- /***** AES engine *****/
- /**
-- * ccp_aes_type - AES key size
-+ * enum ccp_aes_type - AES key size
-  *
-  * @CCP_AES_TYPE_128: 128-bit key
-  * @CCP_AES_TYPE_192: 192-bit key
-@@ -99,11 +99,12 @@ enum ccp_aes_type {
- 	CCP_AES_TYPE_128 = 0,
- 	CCP_AES_TYPE_192,
- 	CCP_AES_TYPE_256,
-+	/* private: */
- 	CCP_AES_TYPE__LAST,
- };
- 
- /**
-- * ccp_aes_mode - AES operation mode
-+ * enum ccp_aes_mode - AES operation mode
-  *
-  * @CCP_AES_MODE_ECB: ECB mode
-  * @CCP_AES_MODE_CBC: CBC mode
-@@ -111,6 +112,10 @@ enum ccp_aes_type {
-  * @CCP_AES_MODE_CFB: CFB mode
-  * @CCP_AES_MODE_CTR: CTR mode
-  * @CCP_AES_MODE_CMAC: CMAC mode
-+ * @CCP_AES_MODE_GHASH: GHASH mode
-+ * @CCP_AES_MODE_GCTR: GCTR mode
-+ * @CCP_AES_MODE_GCM: GCM mode
-+ * @CCP_AES_MODE_GMAC: GMAC mode
-  */
- enum ccp_aes_mode {
- 	CCP_AES_MODE_ECB = 0,
-@@ -123,11 +128,12 @@ enum ccp_aes_mode {
- 	CCP_AES_MODE_GCTR,
- 	CCP_AES_MODE_GCM,
- 	CCP_AES_MODE_GMAC,
-+	/* private: */
- 	CCP_AES_MODE__LAST,
- };
- 
- /**
-- * ccp_aes_mode - AES operation mode
-+ * enum ccp_aes_action - AES operation mode
-  *
-  * @CCP_AES_ACTION_DECRYPT: AES decrypt operation
-  * @CCP_AES_ACTION_ENCRYPT: AES encrypt operation
-@@ -135,6 +141,7 @@ enum ccp_aes_mode {
- enum ccp_aes_action {
- 	CCP_AES_ACTION_DECRYPT = 0,
- 	CCP_AES_ACTION_ENCRYPT,
-+	/* private: */
- 	CCP_AES_ACTION__LAST,
- };
- /* Overloaded field */
-@@ -146,6 +153,7 @@ enum ccp_aes_action {
-  * @type: AES operation key size
-  * @mode: AES operation mode
-  * @action: AES operation (decrypt/encrypt)
-+ * @authsize: AES block request size
-  * @key: key to be used for this AES operation
-  * @key_len: length in bytes of key
-  * @iv: IV to be used for this AES operation
-@@ -156,6 +164,7 @@ enum ccp_aes_action {
-  * @cmac_final: indicates final operation when running in CMAC mode
-  * @cmac_key: K1/K2 key used in final CMAC operation
-  * @cmac_key_len: length in bytes of cmac_key
-+ * @aad_len: length in bytes of Additional Authenticated Data
-  *
-  * Variables required to be set when calling ccp_enqueue_cmd():
-  *   - type, mode, action, key, key_len, src, dst, src_len
-@@ -192,7 +201,7 @@ struct ccp_aes_engine {
- 
- /***** XTS-AES engine *****/
- /**
-- * ccp_xts_aes_unit_size - XTS unit size
-+ * enum ccp_xts_aes_unit_size - XTS unit size
-  *
-  * @CCP_XTS_AES_UNIT_SIZE_16: Unit size of 16 bytes
-  * @CCP_XTS_AES_UNIT_SIZE_512: Unit size of 512 bytes
-@@ -206,11 +215,13 @@ enum ccp_xts_aes_unit_size {
- 	CCP_XTS_AES_UNIT_SIZE_1024,
- 	CCP_XTS_AES_UNIT_SIZE_2048,
- 	CCP_XTS_AES_UNIT_SIZE_4096,
-+	/* private: */
- 	CCP_XTS_AES_UNIT_SIZE__LAST,
- };
- 
- /**
-  * struct ccp_xts_aes_engine - CCP XTS AES operation
-+ * @type: ccp_aes_type - AES key size
-  * @action: AES operation (decrypt/encrypt)
-  * @unit_size: unit size of the XTS operation
-  * @key: key to be used for this XTS AES operation
-@@ -247,11 +258,13 @@ struct ccp_xts_aes_engine {
- 
- /***** SHA engine *****/
- /**
-- * ccp_sha_type - type of SHA operation
-+ * enum ccp_sha_type - type of SHA operation
-  *
-  * @CCP_SHA_TYPE_1: SHA-1 operation
-  * @CCP_SHA_TYPE_224: SHA-224 operation
-  * @CCP_SHA_TYPE_256: SHA-256 operation
-+ * @CCP_SHA_TYPE_384: SHA-384 operation
-+ * @CCP_SHA_TYPE_512: SHA-512 operation
-  */
- enum ccp_sha_type {
- 	CCP_SHA_TYPE_1 = 1,
-@@ -259,6 +272,7 @@ enum ccp_sha_type {
- 	CCP_SHA_TYPE_256,
- 	CCP_SHA_TYPE_384,
- 	CCP_SHA_TYPE_512,
-+	/* private: */
- 	CCP_SHA_TYPE__LAST,
- };
- 
-@@ -384,7 +398,7 @@ struct ccp_rsa_engine {
- 
- /***** Passthru engine *****/
- /**
-- * ccp_passthru_bitwise - type of bitwise passthru operation
-+ * enum ccp_passthru_bitwise - type of bitwise passthru operation
-  *
-  * @CCP_PASSTHRU_BITWISE_NOOP: no bitwise operation performed
-  * @CCP_PASSTHRU_BITWISE_AND: perform bitwise AND of src with mask
-@@ -398,11 +412,12 @@ enum ccp_passthru_bitwise {
- 	CCP_PASSTHRU_BITWISE_OR,
- 	CCP_PASSTHRU_BITWISE_XOR,
- 	CCP_PASSTHRU_BITWISE_MASK,
-+	/* private: */
- 	CCP_PASSTHRU_BITWISE__LAST,
- };
- 
- /**
-- * ccp_passthru_byteswap - type of byteswap passthru operation
-+ * enum ccp_passthru_byteswap - type of byteswap passthru operation
-  *
-  * @CCP_PASSTHRU_BYTESWAP_NOOP: no byte swapping performed
-  * @CCP_PASSTHRU_BYTESWAP_32BIT: swap bytes within 32-bit words
-@@ -412,6 +427,7 @@ enum ccp_passthru_byteswap {
- 	CCP_PASSTHRU_BYTESWAP_NOOP = 0,
- 	CCP_PASSTHRU_BYTESWAP_32BIT,
- 	CCP_PASSTHRU_BYTESWAP_256BIT,
-+	/* private: */
- 	CCP_PASSTHRU_BYTESWAP__LAST,
- };
- 
-@@ -450,8 +466,8 @@ struct ccp_passthru_engine {
-  * @byte_swap: byteswap operation to perform
-  * @mask: mask to be applied to data
-  * @mask_len: length in bytes of mask
-- * @src: data to be used for this operation
-- * @dst: data produced by this operation
-+ * @src_dma: data to be used for this operation
-+ * @dst_dma: data produced by this operation
-  * @src_len: length in bytes of data used for this operation
-  * @final: indicate final pass-through operation
-  *
-@@ -478,7 +494,7 @@ struct ccp_passthru_nomap_engine {
- #define CCP_ECC_MAX_OUTPUTS	3
- 
- /**
-- * ccp_ecc_function - type of ECC function
-+ * enum ccp_ecc_function - type of ECC function
-  *
-  * @CCP_ECC_FUNCTION_MMUL_384BIT: 384-bit modular multiplication
-  * @CCP_ECC_FUNCTION_MADD_384BIT: 384-bit modular addition
-@@ -564,8 +580,9 @@ struct ccp_ecc_point_math {
-  * @function: ECC function to perform
-  * @mod: ECC modulus
-  * @mod_len: length in bytes of modulus
-- * @mm: module math parameters
-- * @pm: point math parameters
-+ * @u: union for math parameters
-+ * @u.mm: module math parameters
-+ * @u.pm: point math parameters
-  * @ecc_result: result of the ECC operation
-  *
-  * Variables required to be set when calling ccp_enqueue_cmd():
-@@ -589,11 +606,11 @@ struct ccp_ecc_engine {
- 
- 
- /**
-- * ccp_engine - CCP operation identifiers
-+ * enum ccp_engine - CCP operation identifiers
-  *
-  * @CCP_ENGINE_AES: AES operation
-- * @CCP_ENGINE_XTS_AES: 128-bit XTS AES operation
-- * @CCP_ENGINE_RSVD1: unused
-+ * @CCP_ENGINE_XTS_AES_128: 128-bit XTS AES operation
-+ * @CCP_ENGINE_DES3: 3DES operation
-  * @CCP_ENGINE_SHA: SHA operation
-  * @CCP_ENGINE_RSA: RSA operation
-  * @CCP_ENGINE_PASSTHRU: pass-through operation
-@@ -609,6 +626,7 @@ enum ccp_engine {
- 	CCP_ENGINE_PASSTHRU,
- 	CCP_ENGINE_ZLIB_DECOMPRESS,
- 	CCP_ENGINE_ECC,
-+	/* private: */
- 	CCP_ENGINE__LAST,
- };
- 
+diff --git a/fs/btrfs/block-group.c b/fs/btrfs/block-group.c
+index d9e19fd6e70b2..ddbdbfaca1824 100644
+--- a/fs/btrfs/block-group.c
++++ b/fs/btrfs/block-group.c
+@@ -1838,12 +1838,15 @@ void btrfs_delete_unused_bgs(struct btrfs_fs_info *fs_info)
+ 			/*
+ 			 * A concurrent scrub might have added us to the list
+ 			 * fs_info->unused_bgs, so use a list_move operation
+-			 * to add the block group to the deleted_bgs list.
++			 * to add the block group to the deleted_bgs list. In
++			 * that case the list reference moves along with it,
++			 * so only take a new one if we were not on any list.
+ 			 */
++			if (list_empty(&block_group->bg_list))
++				btrfs_get_block_group(block_group);
+ 			list_move(&block_group->bg_list,
+ 				  &trans->transaction->deleted_bgs);
+ 			spin_unlock(&fs_info->unused_bgs_lock);
+-			btrfs_get_block_group(block_group);
+ 		}
+ end_trans:
+ 		btrfs_end_transaction(trans);
 -- 
 2.53.0
 
