@@ -1,79 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797849780;
-	b=Jw7BxJYrKaEbMM4HiXagAihcTm9K/t/o3ijZ0SppWBcuI+rWzjPJ7i8dnqppAWY9oegk
-	 mgDmmcrkH5CyJsGama4msIJDl4C8eTb5TNjI208mKokuEN2YBkobF/TAInce8izukDkPo
-	 d5heCwz4UXvcK20XyYArz1jJ1B+4dwTwXXwVbdRJiGKUqtV0Amw6dzLz15YdYLTHBgIPV
-	 2r/N/9SsqBKXHoac4O8eCBWga1tnR0Y7q8NDjR9NQnxa8aitEk/rp/Q/kAiAtBiNOStwX
-	 VKYO+AbKipyvIBGzgBi8Hqcso0ELjGOZH6+EoM/8cp+fJYs+fPJlqqrEQcOfkqduLeQ==
+	t=1797849789;
+	b=1nr0t0lTfw5y0ydRxBrsqxE0RtaiJL+fBQN1FttkWwKBJlAP6zdReiws6fnenN5q7PIS
+	 p/zLJqoM+I58J76f8Aiyopel+peO7C3/YGR77AA42g5RQrQEGuP9s+EpoiIr17soneVyj
+	 De2lJWf0V0iSV9fIpZBs/ClLzJgCpJCnLJ1EZfqosILiRp/tNs2G6CNdRwx96ulNCWvBf
+	 /rWiITBVdDbnItOjfZvRQe61R6QmaHQYPhIFWaeO3hzarr23P3Qf+EN0NvDYP2Y2/Oqe/
+	 ImEUmf/PM8jt2PUTDy6Bkd5MjrE21jUXov/qudXwy4MjIitlxn5MSAye5sQRQh93zag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797849780;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=jifGb0iofdeUJyBb41Agd5Yc78DMj4Me2WFA2Xi3F1g=;
-	b=KFk5cDQGMWFW8bubrubjaH+fkRlP/Gxh49YIbCFGIQfDvgewM2/s6brNzpEa9jabTlN6
-	 TPMnpnaIlTepXGvxrbrh9KS8VYcrz7ZYB2Dpu6pl7oUXutYdjBgxsRIqEKCMJYfkZ3bRe
-	 3Hih/4ucIMOgw4+4G4biz95i5hv2knR0TQTpmfMp1YSglzU2kxLCZdLETm8gWZJnM771r
-	 e9TBZZOOCtv+HyIn8X/vGh32ZUF2HFT41hKzPkRMv4rH9NyN2WRnEmGL/cUKBCTzS63ju
-	 5QxXlotJx42V3uSlMVfPIDEvHd64BwygaC6Zfa321U/NKhfp3zfPPoRYyliU+Mjsq3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797849789;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=OFYoUOE7pTswQrbblUbVzQcJ8tOcirRSrb+F1Exz0ZY=;
+	b=G5cPptcPYBJYVJRISl5AhKF0GrEZqViYbRD3ucSPYrv2pCIixX24lKU0uAzJsxj5q/u7
+	 jmX2K0KqdImVJTbTqz6FRsgfDnz/9lIueBnfOhVhzfg2nRyuUt7EQQNpL+VzRwss+RoRE
+	 tql7bX1PEjO6yM73Ub2w3ejWKC0gEIxnGFosOSPDt1r2pZ3ews5fOh7ibxiE58CLTDvR3
+	 G+N/wIdQhHhyXjdQ07RooE261VTUY6/n1yc/NkX+NmTeMJpxnR53R2fzrJpxhf0pEZcdt
+	 Q+vorFl0NX/BDGCywWa08oZJKnIhIThqsISjXzIfSrcKdRysel/S4rg7Zt+RgwkTIWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WfCNJK54;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1fPkV13n;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26DCA606A332;
-	Mon, 21 Dec 2026 10:42:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26DCA606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29ED6606A31A;
+	Mon, 21 Dec 2026 10:43:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WfCNJK54
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797849781; x=1829385781;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=jifGb0iofdeUJyBb41Agd5Yc78DMj4Me2WFA2Xi3F1g=;
-  b=WfCNJK54abgg2ltUEtqNEfvkQkr94pfz7qmGmlV6/4a4tmbfEnN5Jgq3
-   PfRG0hImlY3nIRBflqoaMgZIUzpk1T2nSoD/hmpqzjF2nII9+PRU8Knoh
-   trEES7SWws9tip5TLZcMLqatHvHOE6mvdk+6OOldsn5UO3XBHo1j2OSMn
-   lgfaRuaOJ587znq0eXQEjuFFHo66RIio1mIV6216xXJHCcSafpuvstGJJ
-   SzisUYMjBjEhnEywZplmv3/EoD4UGkBZnc8UZqax9+OX/73z+9t+abise
-   QRSecXKMSdNunRVzrnkCS53MOA04TTmZcdEVM+lEwhwQDVHDCgcxxVYRn
-   A==;
-X-CSE-ConnectionGUID: H8CvwLxIRoy0omDmAnm4rw==
-X-CSE-MsgGUID: jYjgahXgTVaokLTrUadnSw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6793859"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6793859"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:42:59 -0800
-X-CSE-ConnectionGUID: v9pOqH4fQhCvi1gHOu4+6w==
-X-CSE-MsgGUID: MQPSXYYyQXa5wT2roZEWCQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18592390"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.149])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:42:56 -0800
-Date: Mon, 21 Dec 2026 12:42:54 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Ziheng Wei <zihengw03@163.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-media@vger.kernel.org, linux-staging@lists.linux.dev,
-	stable@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] media: atomisp: fix GPIO mapping error cleanup
-Message-ID: <aykCrl9-MVveVKlL@ashevche-desk.local>
-References: <20261220093301.183165-1-zihengw03@163.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1fPkV13n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 518BC1F000DA;
+	Mon, 21 Dec 2026 10:43:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797849788;
+	bh=OFYoUOE7pTswQrbblUbVzQcJ8tOcirRSrb+F1Exz0ZY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=1fPkV13npHYVnK3k1gaZpHcBqefqwNRK22HGSfOInElogND0PxdoKO3aDd5/oKOTj
+	 TJ7PoBKZ0ImW3u1Cb/ONBLMjfPm9rLFGKbSdZIxvX8GNhodybmkKC3QOWq5LSUjyOx
+	 WjkGb66IExHj8dEOEDGk8D8A45n205qOcylEL3RM=
+Date: Mon, 21 Dec 2026 11:43:45 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Ivaylo Dimitrov <ivo.g.dimitrov.75@gmail.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Mark Brown <broonie@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-mmc@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] mmc: core: Skip power class compare in
+ mmc_compare_ext_csds() for EXT_CSD rev < 4
+Message-ID: <2026122125-aftermath-rummage-9de8@gregkh>
+References: <20261220100958.58271-1-ivo.g.dimitrov.75@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,29 +59,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261220093301.183165-1-zihengw03@163.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <20261220100958.58271-1-ivo.g.dimitrov.75@gmail.com>
 
-On Sun, Dec 20, 2026 at 05:33:01PM +0800, Ziheng Wei wrote:
-> atomisp_csi2_add_gpio_mappings() allocates a faux int3472 object and
-> sensor_name, then calls int3472_discrete_parse_crs(). On failure it
-> runs int3472_discrete_cleanup() and frees int3472, but never frees
-> sensor_name.
+On Sun, Dec 20, 2026 at 12:09:58PM +0200, Ivaylo Dimitrov wrote:
+> mmc_decode_ext_csd() saves the raw power class values into card->ext_csd
+> only for EXT_CSD revision >= 4, so on older cards (e.g. the MMC 4.3 /
+> EXT_CSD rev 3 eMMC in the Nokia N900) the raw_pwr_cl_* fields are left
+> zeroed. mmc_compare_ext_csds() nevertheless compares those fields
+> unconditionally against the raw EXT_CSD bytes re-read after a bus width
+> switch. Such cards do report non-zero power classes (the N900 eMMC has
+> PWR_CL_26_360/PWR_CL_52_360 = 0x02 and PWR_CL_26_195/PWR_CL_52_195 =
+> 0x06), so the comparison always fails and mmc_select_bus_width() gives
+> up on 8-bit and 4-bit, leaving the card in 1-bit mode:
 > 
-> The object is zero-allocated, so gpios.list is not a valid empty list.
-> parse_crs() registers the lookup table only on success, therefore the
-> error path always reaches cleanup with an unregistered table.
-> int3472_discrete_cleanup() then calls gpiod_remove_lookup_table(),
-> which list_del()s that zeroed list head.
+>   mmc1: switch to bus width 8 failed
+>   mmc1: switch to bus width 4 failed
 > 
-> Initialise gpios.list before parse_crs(), matching the int3472 probe
-> path, and free sensor_name after cleanup.
+> Skip the power class comparisons for cards with EXT_CSD revision < 4,
+> as those fields have not been decoded anyway.
+> 
+> Tested on Nokia N900 (RX-51): internal eMMC now negotiates bus width 8.
+> 
+> Fixes: 60443712195b ("mmc: core: Fix select power class after resume")
+> Cc: stable@vger.kernel.org
+> Link: https://pastebin.com/QZy6eULR
 
-I think it should be done a bit differently. I will send a patch soon.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Please don't link to unknown things that can change at any point in time.
