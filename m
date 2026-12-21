@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869372;
-	b=vbYfB1sMqrnRFXOPdKg0fNmdlqDtTKxFfjC/8trKowjEjgSrrrSsL/YjDTVTt6Vrdkpc
-	 msKUSoNjKME2ULnE+dRScJZ7AmGtaiu3GuhgaUankcnNYwGKsIOw38rQJcGvyrK7SBl1u
-	 YNb6NLDYOcvBlqJaBWO65vRuyR+BczhBtVpYlESB0gGk1oflVubQQIB0LWRBhC3PJBPP/
-	 +Y4RLa2U3sXITSh9vvjJIFiRLSCONhmFaA9Yf/grsnJ3JP8NrEG0vxpc5PNbwE0OmyRR7
-	 9mzoGaHNTYTBbznLwvGHIbtyIV3gRVroEngVtKvFDeZq1MUURQr+W8CcgGogUTcqnXg==
+	t=1797869374;
+	b=Y3rGCcmdjCS6CI0pbrzajrkXuVbXLZ9mstN/6gpIjvnjG8ujX+h1L5QNEx4sI9JBy8xH
+	 OUmNdksA4F6ztDAaJ8HgrwGiId7xFtmDGAvfTb7pTxE6tErNb+ouHPeJep2szOhIR9kTQ
+	 GxIqc/sWWiime8qP1rNA0MTASjNt9uO9jHj+81lmjmdl7+68ikkMJNxjttD08uUGychd4
+	 xCJw3SrnUmpbOr++GH/G/mKCVkPYOPfx11dLqKuMkMFzrYg2BuSOzzLYXSF94Jh6M7t4G
+	 5XjSWijYmcuhzY2YTKxnItBWy3t0GozKD1/ztG731Uw7Pc61aCIhBDl6mjJgwX2+wuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869372;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869374;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=yrFG1D6sJTFaqkcoPssCPYZ0jk4XOhnhxQ4jVoY15aw=;
-	b=Dl3tC0Zr/f3WfKo0301zUEl8pxr6uUm2e1mhC4ujdJYc35is9dYK4Yl9LL6QxMnUEaJC
-	 bEidaHOL2GAsVfkM0bEo5q9Kq9hYOgC08vNlrgtjgtza+81ZBzSGZu01TxlDAvFQAFzIl
-	 J5LmAW2gSZpsXqJPeb51TJrDMqNnZDgQZ1lOO7iTnkinjASbLHe84Oz/cnXCJZC4EDLBg
-	 5FPyPTTJoSzZyEP/Ksk19LI98+D978rBXLeXNxXmzhPNXjxOGOSYW4zsZyfOF3mk63crq
-	 1tsZ0qj3HZ9WCwyzObdoZD2VNBXlU2KYAoNU1vAnQHpu7BjSEY4aEcqhyDLc3xx28KQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=lse1LhzQS4apEzvpogcyQHrD6xj4dpGilOMQCGD3tUs=;
+	b=ipbRpHvJr2xzuzxytAT1J1vsEgzuEUDRkB9a4Qpa0tGxx6Vjh+a5Gkg5D8uki38tIEC7
+	 /dUsMfH/bAYZmqBTeNbLs8dDrkxc25K0t7f9uDojNB04Qmkz59TzzyN98azSHi3gFnJts
+	 tv4L2OJxHFlfenuHmq8tPo0SKwi0lTpgslOIq6eEPRJ6Qt/pSVDTO83vuOy55wX8xIh5n
+	 UbAsMddscyE2cn+vAGP7xJCP3bJ9SjHFdkMH31Vmg0qAHyfFv95fEbaAqxnV5Mr/UuYHB
+	 mX4dKtSE++tRxPKjnei9TpgNmWGy6c6JlHh/bkVvtd+NqBHB7l54QbBbccJlDJW7kWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A7bEampm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QnPDUiCy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE1E606A31A;
-	Mon, 21 Dec 2026 16:09:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68860606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:09:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A7bEampm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C0711F000D9;
-	Mon, 21 Dec 2026 16:09:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869372;
-	bh=yrFG1D6sJTFaqkcoPssCPYZ0jk4XOhnhxQ4jVoY15aw=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QnPDUiCy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C19AB1F000D9;
+	Mon, 21 Dec 2026 16:09:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797869374;
+	bh=lse1LhzQS4apEzvpogcyQHrD6xj4dpGilOMQCGD3tUs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A7bEampmp0Qd0DQcECIrXe54+oVL4gVagFOiDI0L6eV9wYuQ6SX4IV0PgOWM1nweJ
-	 elqoy1I1dlvJhG7PY5hQTu4izjfkTa5n+XBdtmP9VscT0R5ujHGYKt5eqH3YMOfHBU
-	 qdp20sjL9Tg+2QyJdm5BXGf4ywuNsn5qXUj6qXQw=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=QnPDUiCyn9b2YMNUzMKEKgGlzVYvunNJgQ5T00ie9XGGqL0klZrA+aRPTk99yVqar
+	 2a58BjipD1hhX3YGcQheoiupFa3p2KmMGWILfvlW2eja/SEnip3jybtuLGUoPO0Esw
+	 PMQPp+OFsZanGoH/UPusRTAMXmQFdGAWjf1xaw/zod+PqM+zNo3KfnNA+87PmpICyX
+	 AtSvCtyRg4qx7T1Mlb4ct2mgL3ZcLTcBRiyd1PeEoa+Gix+kR+M/5yedb6Sv/VNwQ/
+	 RhNtGiTECPe4BXk4JE4xG1Oc0ZCi6h5gavNX1cF/HkLvYX7/A8rNaG3TUkM8FpR0SF
+	 N5XK5XszbzK9A==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Avishek Sen <x0rzavi@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 6.18 011/336] ALSA: hda/realtek: Add mute LED quirk for HP Laptop 15s-gr0xxx
-Date: Mon, 21 Dec 2026 16:49:12 +0100
-Message-ID: <20261221155103.580654840@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
-References: <20261221155103.306125005@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Cc: Fuad Tabba <fuad.tabba@linux.dev>,
+	Marc Zyngier <maz@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] KVM: arm64: Fix THP block mapping when the PMD level is folded
+Date: Mon, 21 Dec 2026 11:09:32 -0500
+Message-ID: <20261221160845.4156525-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026122026-safely-defensive-69d0@gregkh>
+References: <2026122026-safely-defensive-69d0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,39 +61,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+From: Fuad Tabba <fuad.tabba@linux.dev>
 
-------------------
+[ Upstream commit fb92b5981ae3c0c2ecea37c234c73d821cfff005 ]
 
-From: Avishek Sen <x0rzavi@gmail.com>
+When a THP backs guest memory, transparent_hugepage_adjust() rounds the
+faulting gfn and pfn down to the THP's first page, and KVM maps the
+whole THP with a PMD_SIZE block. However, the rounding uses a mask of
+PTRS_PER_PMD - 1, and PTRS_PER_PMD is 1 when the PMD level is folded
+(64K pages with a 42-bit VA, or 16K pages with a 36-bit VA). KVM then
+maps PMD_SIZE worth of pages starting at the faulting page, and the
+guest gets the host memory that follows the THP. With pKVM, the
+hypervisor rejects the unaligned block, so the guest doesn't get that
+memory.
 
-commit ff25daf0864e596581ac43a46549d66e7314e690 upstream.
+Before the conversion to the generic page-table API, the unrounded pfn
+went into a block descriptor, where the address bits below the block
+size aren't part of the output address, so only the THP was mapped.
 
-The mute LED on HP Laptop 15s-gr0xxx (SSID 103c:87d1, ALC236 codec)
-does not work. It is driven by bit 0 of COEF 0x07, like on other HP
-15s models, so apply ALC236_FIXUP_HP_MUTE_LED_COEFBIT2.
+Round to PMD_SIZE >> PAGE_SHIFT pages instead.
 
-Confirmed on an HP 15s-gr0009au by toggling the COEF bit with
-hda-verb, then tested with the quirk applied on the same machine.
-
-Signed-off-by: Avishek Sen <x0rzavi@gmail.com>
+Fixes: 6f745f1bb5bf2 ("KVM: arm64: Convert user_mem_abort() to generic page-table API")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261212190157.14579-1-x0rzavi@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+Link: https://patch.msgid.link/20261123103505.1006067-2-fuad.tabba@linux.dev
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+[ sashal: Omitted the gfn change because the existing code already aligns *ipap with PMD_MASK. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/hda/codecs/realtek/alc269.c |    1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/kvm/mmu.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -6968,6 +6968,7 @@ static const struct hda_quirk alc269_fix
- 	SND_PCI_QUIRK(0x103c, 0x87c8, "HP", ALC287_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x87cb, "HP Pavilion 15-eg0xxx", ALC287_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x87cc, "HP Pavilion 15-eg0xxx", ALC287_FIXUP_HP_GPIO_LED),
-+	SND_PCI_QUIRK(0x103c, 0x87d1, "HP Laptop 15s-gr0xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
- 	SND_PCI_QUIRK(0x103c, 0x87d3, "HP Laptop 15-gw0xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
- 	SND_PCI_QUIRK(0x103c, 0x87df, "HP ProBook 430 G8 Notebook PC", ALC236_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x87e5, "HP ProBook 440 G8 Notebook PC", ALC236_FIXUP_HP_GPIO_LED),
-
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index 2ccc623796429..12a498d6307bc 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -1066,7 +1066,7 @@ transparent_hugepage_adjust(struct kvm *kvm, struct kvm_memory_slot *memslot,
+ 		 */
+ 		*ipap &= PMD_MASK;
+ 		kvm_release_pfn_clean(pfn);
+-		pfn &= ~(PTRS_PER_PMD - 1);
++		pfn = ALIGN_DOWN(pfn, PMD_SIZE >> PAGE_SHIFT);
+ 		get_page(pfn_to_page(pfn));
+ 		*pfnp = pfn;
+ 
+-- 
+2.53.0
 
