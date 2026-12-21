@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875243;
-	b=B/9mfaGfKz6mlDQZ25XMGuAkW3d7UwX9346ovBXx/uwuM2j0Tzbmrjeej8Q/K3tqU4h5
-	 /4oyQJUPbQWLLsLQxH5T25jd97Wls+7jl0bdbInynd9npX68EpZRrjxGxM2U9bc9Cpbxl
-	 2R2s5hmOzh++Ht7LrOtGsV8CQ9t+jguxZodwNI8GWdwqbik1zR7aKnxFTWmDcLNBUNOBE
-	 rfne4KMZKFLXCnzHHUznn5Guf3xnjDr3rshHmHmY6B1fEhoSIQ5uLJpRt7bpL/O9+L+jw
-	 RDBv1oBjXGHTdKyG8ZmF9GAPEFxwD+KYxIb7YwuYUDzRKLxWBcvkULX9OxZooLmApbQ==
+	t=1797875247;
+	b=AHbZLX16w5syontkNHM3kNVNhXD5MEPT0N5wKoEBdHhvLeVfyyMgeQAtpwclC7F8OtnJ
+	 /nm6a30BFJ/ferlm71dibdtIFYXOFkDWYQsg9vT8Gv2Ww+JZO/Y1MqNi3oP3nzsHS+gCC
+	 G3Ut5/HhutCvD3xZqHgCiq7OPhCcvTfB51Cc0yYEVeprcm+oo4/Ut+k3B9rG5QqbjvEr0
+	 3NGz7Pbb0sA5+VTa/OF62xr+QjBNF4oWKBuCbgzqSdxe63RunSI4YlRW0r4uD9O/sEyst
+	 AqVQ+TXWeFkHzBddxYKawxW6xrAeKQw3sJbodW7+EtnOR72RPtxUJHt3wwR59wnCBXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875247;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=cYUoZE/43SfTtajmqQRWHkpeUpfZH7G2Jc0TfM6jO5U=;
-	b=XB7rX1DB3PkPs42aKuTw9oTxio4SyyAVua9jA+kks7jI/XDDgByD/xrmd+bbnEgIHRAu
-	 85W6jUpAIGwIBtKbBpk0OUbWVHhMiJQ+DYgLgnAz0NbX7poDtszJCsHSA/UsfDibhZYHq
-	 /i8DQyYD7iYUeo/FNVdLTTfUBCnPblT+m13KfGxjf44aozQh7BAljSBfQTO9YrpF6f29h
-	 9awoofTxsLBX0CUKqATXsFilgqvlL96n9Gkn3ibTtTs7LKZlEo/F2V6of3f8M4DKAqE2T
-	 GUMSi0KSjcyxnkUCPo/1HcVNOd7csMarcKFMIx1Jxwi4/MiE5BzYXYQ8kNL8HZqNSbw==
+	bh=N1kHLTR5kNqghX0AvkcF9mngqtI2gEuzmk3UJXf9RdM=;
+	b=t57hEMDyHYIiADuA+wdxTyEeKRpbgrs8SyQKJvQBvLTzUeDyyxCZwU8UFXtCh67zznoe
+	 If8jpDes3nDPHjUcdDP/jfNkIk9R7Bx9cRKuh7yE8l91Rm7mzWwZYXY+I4bitHOztgxDf
+	 n7QTCk7NEPMskcIyBiiwNMoA952nF4Ck2a9/DzHpg6d0GJ6kbWpzH3e8X/ylUzxBQeO9q
+	 BnSfNgTd3UeKZAyK5kktlbAgz3FMYYRa+Hg8zQc/UWkexD8Zd7ycareozCC2SQSFYSoov
+	 r3xQaa/iCVr0QuXqrkp65yqU8EHE0N+t419/8Xwnhme0Gv2y23j5m2UxQ7yBy9f43RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTswlWYO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8pTrRmO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37EEC6192CF5;
-	Mon, 21 Dec 2026 17:47:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62DA4608BA61;
+	Mon, 21 Dec 2026 17:47:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTswlWYO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F27E01F000E8;
-	Mon, 21 Dec 2026 17:47:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8pTrRmO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38D311F000D9;
+	Mon, 21 Dec 2026 17:47:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875243;
-	bh=cYUoZE/43SfTtajmqQRWHkpeUpfZH7G2Jc0TfM6jO5U=;
+	s=k20260515; t=1797875247;
+	bh=N1kHLTR5kNqghX0AvkcF9mngqtI2gEuzmk3UJXf9RdM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KTswlWYOh3D+3a/k8z4L9fXaV/NfVYR629z2tuDymHn/ESLOzZfZGzQP/qqPOdcO2
-	 76FWn51LfJTS9NIyPTD9svM7LRzBwi3z8be6MpBTWd/r1kvhu0GanEAIz9BFbC6f3s
-	 faWPsaWtFB1aiiEy77fyclAHYivIkyfWszpnR16Q+cMaban/6tUAKlj7JIde8GXv3w
-	 677hz+2CcLbccWqn15MrOpbxudh9O3Ab/C/LigWhk3mL11w6Ud5rHPZF9KtXuI9twc
-	 3F1uih5anh9Y6D3bQVq4Xhjqb2rMzJC+gy/OArSn6sGvcie3zZBMSoTEyIID+Gbazs
-	 Zl2Cx7ExLH26A==
+	b=c8pTrRmO+jnWpETOoCJ/0cwqx6y+1nKhTh1lz2HN+uM6ft8XC0SkuoRpj1FVZzm2I
+	 3e8Kyde1j36e9GelaBaoAck5WUi8/DQQHXq/sFuv9yFSmrbVlUpSp1ZnXc3RqLywaa
+	 ul+oJ9NipgDKRZ0kvkjk3ZuUBEswAF44NTmrArzufxc4VucuoxT1wqkyvvYp3t+6W4
+	 g7qEzUDyFoE2b8gB35zYVoV2tcvkL/0wWCcimO+uASTuZ63zSkfwg6z7E957yJDiBT
+	 LBvYDXO2KrMDuqgzObUTqEau4Fg5qkIZXbI7ygF+5xQymkJFuiaJ3eaycULxNOb6eq
+	 Y2OcF0VYQPWnA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Markus Paltian <paltian@gmx.de>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Viktor Sharha <vsharha07@gmail.com>,
+	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	jikos@kernel.org,
+	benjamin.tissoires@redhat.com,
+	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: amd: acp: Add Lenovo IdeaPad Slim 5 16AKP10 to ACP70 override table
-Date: Mon, 21 Dec 2026 12:07:11 -0500
-Message-ID: <20261221171316.1184659-1116-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] HID: quirks: add ALWAYS_POLL quirk for Keychron Link receiver
+Date: Mon, 21 Dec 2026 12:07:13 -0500
+Message-ID: <20261221171316.1184659-1118-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,320 +71,321 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Markus Paltian <paltian@gmx.de>
+From: Viktor Sharha <vsharha07@gmail.com>
 
-[ Upstream commit 655e2421d693b8829da3ce79942be6f1275965c0 ]
+[ Upstream commit 314f3a84a49480488e67fabbae70a2262ea2a33c ]
 
-The internal mic of the Lenovo IdeaPad Slim 5 16AKP10 (83HY) is wired to
-the Conexant SN6140 HDA codec, but the BIOS still sets the ACP ACPI config
-flag. Add 83HY to the override table, as for the Lenovo models 83W5, 83V9,
-83HN and 83Q6.
+The Keychron Link 2.4 GHz receiver (3434:d030) exposes a joystick on an
+interface of its own. Keychron's Hall-effect keyboards, such as the
+K4 HE, send a burst of joystick reports on that interface every time
+the user switches actuation profile, even when no profile uses the
+joystick.
 
-Signed-off-by: Markus Paltian <paltian@gmx.de>
-Link: https://patch.msgid.link/20261123213153.51026-1-paltian@gmx.de
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Desktop environments do not open joystick devices, so usbhid does not
+poll that interface and the reports are never read. The receiver then
+stops delivering keyboard input on its other interfaces until the host
+re-enumerates it or the keyboard is switched to wired mode and back. A
+key held during the switch also keeps auto-repeating, because its
+release never arrives.
+
+Holding the joystick device open, or booting with
+usbhid.quirks=0x3434:0xd030:0x00000400, avoids the problem. Windows is
+not affected, as it polls every HID interface.
+
+Link: https://github.com/Keychron/qmk_firmware/issues/532
+Signed-off-by: Viktor Sharha <vsharha07@gmail.com>
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `655e2421d693` to the checked-out Linux v7.3.6 tree.** The
-author tested the change on the Lenovo 83HY and confirmed that the
-unusable ACP capture card disappeared and the internal SN6140 microphone
-worked without blacklisting `snd_acp_pci`. The backport needs one
-context adjustment: insert the seven upstream lines after `83HN`,
-because this tree lacks the neighboring `83Q6` entry. I verified that
-the adjusted patch applies and that the resulting source compiles.
-[Author’s hardware
-test](https://patch.msgid.link/20261123213153.51026-1-paltian@gmx.de) ·
-[Verified v7.3.6 patch](/tmp/acp83hy.34Irpg9e/83HY-v7.3.6.patch)
+Backport `314f3a84a494` to the checked-out **Linux 7.3.6** tree. A K4 HE
+owner reproduced complete loss of wireless keyboard input on Linux 7.3
+and restored it by enabling the exact quirk this patch sets. The local
+driver implements that quirk, the receiver has no matching entry, and
+both patch hunks apply cleanly. [Hardware
+report](https://github.com/Keychron/qmk_firmware/issues/532) · [Local
+polling implementation](/home/sasha/linux-cve/drivers/hid/usbhid/hid-
+core.c:1194)
 
 ### Phase 1 — Commit message
 
-- **Record: 1.1** Subsystem `ASoC: amd: acp`. Action `Add`. The patch
-  adds the IdeaPad Slim 5 16AKP10 to the existing ACP70 firmware-
-  override table.
-- **Record: 1.2** The complete trailer list is `Signed-off-by: Markus
-  Paltian <paltian@gmx.de>`, `Link:
-  https://patch.msgid.link/20261123213153.51026-1-paltian@gmx.de`, and
-  `Signed-off-by: Mark Brown <broonie@kernel.org>`. There are no other
-  trailers. The hardware test appears below the separator in the
-  original email. [Original submission](https://patch.msgid.link/2026112
-  3213153.51026-1-paltian@gmx.de)
-- **Record: 1.3** The commit identifies a wiring mismatch. The BIOS sets
-  the ACP audio configuration flag, while the internal mic connects to
-  the Conexant SN6140 HDA codec. The commit names four Lenovo precedents
-  and gives no affected kernel version. The submission supplies the
-  user-visible symptom and test result. [Original submission](https://pa
-  tch.msgid.link/20261123213153.51026-1-paltian@gmx.de)
-- **Record: 1.4** This is a hardware fix under an “Add” subject. The new
-  entry prevents the legacy ACP driver from exposing a capture device
-  that cannot record this microphone.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `HID: quirks`. Action `add`. The patch enables
+`ALWAYS_POLL` for the Keychron Link receiver. |
+| 1.2 Tags | `Signed-off-by: Viktor Sharha <vsharha07@gmail.com>` and
+`Signed-off-by: Jiri Kosina <jkosina@suse.com>`. No `Fixes`, `Reported-
+by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailer. The sole
+`Link` trailer points to [Keychron issue
+532](https://github.com/Keychron/qmk_firmware/issues/532). |
+| 1.3 Body | Switching actuation profiles sends joystick reports even
+with no joystick mapping. When that interface is unopened, keyboard
+reports stop arriving. A held key can repeat because its release never
+arrives. The author reports recovery by switching to wired mode and
+back, and prevention by opening the joystick or setting the quirk. The
+commit gives no kernel version or stack trace. [Original submission](htt
+ps://lore.kernel.org/all/20261028232945.20169-1-vsharha07@gmail.com/) |
+| 1.4 Hidden fix | The subject describes a table addition. Its purpose
+is explicit in the body: preserve keyboard input during a normal
+hardware operation. |
 
 ### Phase 2 — Diff
 
-- **Record: 2.1** One file, one hunk, seven insertions, zero deletions.
-  The only changed object is `acp70_acpi_flag_override_table[]` in
-  `sound/soc/amd/acp-config.c`. No function changes.
-- **Record: 2.2** Before the patch, an 83HY reaches the ACP70 firmware-
-  property lookup. With the entry, matching board vendor `LENOVO` and
-  product name `83HY` makes `snd_amd_acp_find_config()` return zero
-  before reading the property. This happens during normal PCI probe.
-  [ACP configuration selector](/home/sasha/linux-cve/sound/soc/amd/acp-
-  config.c:275)
-- **Record: 2.3** The bug is incorrect driver selection caused by
-  firmware describing the wrong microphone path. The legacy PCI probe
-  accepts only `FLAG_AMD_LEGACY` or `FLAG_AMD_LEGACY_ONLY_DMIC`. A zero
-  result makes it return `-ENODEV` before it initializes hardware or
-  creates audio devices. [Legacy PCI probe](/home/sasha/linux-
-  cve/sound/soc/amd/acp/acp-pci.c:106)
-- **Record: 2.4** The fix reuses the existing override, preserves the
-  table terminator, and changes no shared algorithm or API. Regression
-  risk is low. `DMI_MATCH` uses substring matching, so the precise scope
-  is systems satisfying **both** vendor and product substrings within
-  the ACP70-or-later branch. [DMI matching
-  implementation](/home/sasha/linux-cve/drivers/firmware/dmi_scan.c:847)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `drivers/hid/hid-ids.h` gains three lines, including
+one blank line. `drivers/hid/hid-quirks.c` gains two. Total **+5/−0**,
+confined to HID. No function changes. |
+| 2.2 Before and after | The header hunk names vendor `0x3434` and
+product `0xd030`. The table hunk makes that USB pair select
+`HID_QUIRK_ALWAYS_POLL` during device setup. Previously the joystick
+interface followed normal open-driven polling. |
+| 2.3 Mechanism | Hardware interoperability. Scheduling interrupt-IN
+transfers allows the host to consume pending joystick reports while the
+interface has no listener. The reporter verified that doing so preserves
+keyboard input. The precise reason the receiver blocks its sibling
+interface is an inference about its firmware. [Hardware
+report](https://github.com/Keychron/qmk_firmware/issues/532) |
+| 2.4 Quality | The exact USB ID bounds the change. The flag applies to
+the receiver’s matching HID interfaces, so an otherwise idle endpoint
+can remain polled while active. That is the behavior exercised by the
+boot-parameter test. [USB match definition](/home/sasha/linux-
+cve/include/linux/hid.h:818) · [Quirk lookup](/home/sasha/linux-
+cve/drivers/hid/hid-quirks.c:1349) |
 
 ### Phase 3 — Git history
 
-- **Record: 3.1** Blame and release-tag ancestry trace firmware flag
-  selection to `8527ecc6cf25` in v6.8, the legacy probe’s support for
-  the reported PCI revision `0x72` to `a3b0e80428c8` in v6.17, and the
-  override table to `d0426510a9e1` in v7.0. All three are ancestors of
-  local `HEAD`. These dates establish when the code existed. The first
-  kernel on which this laptop exhibited the symptom is unverified.
-- **Record: 3.2** There is no `Fixes:` target to follow. Inspection of
-  the commits identified by blame confirms that the original selector
-  reads the BIOS flag and the later DMI override can bypass it.
-- **Record: 3.3** Local file history contains the same kind of
-  workaround for `83W5` (`fc12cf16df9a`), `83V9` (`9ad4c2331d23`), and
-  `83HN` (`5d35f9be9b54`). The upstream `83Q6` entry, `8f356232d0d5`,
-  supplies patch context only.
-- **Record: 3.4** A path-limited author search through the candidate
-  found this commit as Markus Paltian’s only change under
-  `sound/soc/amd/`. `MAINTAINERS` lists Vijendar Mukunda for AMD ASoC
-  and Mark Brown as an ASoC maintainer. Brown committed the patch. [AMD
-  ASoC maintainers](/home/sasha/linux-cve/MAINTAINERS:1048) · [ASoC
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:25662)
-- **Record: 3.5** The entry depends on the existing DMI table and its
-  zero-return behavior. Both are present. No sibling laptop quirk needs
-  to be imported.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Both target hunks are insertions. Blame identifies
+neighboring entries, including `2884e21b1861` for the AULA receiver.
+`0b750b3baa2d` introduced the polling workaround, first present in the
+v3.18 release. Neither commit dates the Keychron failure. Its first
+affected kernel is unknown. |
+| 3.2 Fixes target | No `Fixes` trailer or identified kernel regression
+to trace. The report establishes affected hardware on Linux 7.3. |
+| 3.3 File history | Local precedents include the AULA receiver
+(`2884e21b1861`), SDINNOVATION keyboard (`cdb669a3b8f8`) and Anne Pro 2
+(`eea6b9207e9a`). Each has its own match. No companion change is needed
+for Keychron. |
+| 3.4 Author | The path-limited author search found this patch alone in
+the candidate’s `drivers/hid/` history and no match in local `HEAD`.
+Sharha also filed the hardware report. Kosina, the second signatory, is
+a listed HID maintainer. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:11598) |
+| 3.5 Prerequisites | The table, USB match macro, quirk bit and polling
+implementation all exist locally. The submission is standalone. |
 
-### Phase 4 — Mailing lists and hardware evidence
+### Phase 4 — Mailing list and hardware evidence
 
-- **Record: 4.1** `b4 dig` matched the submission by patch ID. It found
-  one revision, v1. The two-message thread contains the patch and
-  Brown’s application reply. It records no objection, requested change,
-  or reviewer stable nomination. [Patch
-  thread](https://lore.kernel.org/linux-
-  sound/20261123213153.51026-1-paltian@gmx.de/T/)
-- **Record: 4.2** Recipients included Mark Brown, Vijendar Mukunda,
-  Venkata Prasad Potturu, Liam Girdwood, Jaroslav Kysela, Takashi Iwai,
-  `linux-sound`, and `linux-kernel`. Brown’s reply confirms maintainer
-  handling. The thread contains no independent `Reviewed-by` or `Tested-
-  by`. [Patch thread](https://lore.kernel.org/linux-
-  sound/20261123213153.51026-1-paltian@gmx.de/T/)
-- **Record: 4.3** Paltian loaded the patched `snd-acp-config` on a
-  physical 83HY running **7.2.12**. He reported that `snd_acp_pci`
-  stopped binding, `acppdmmach` disappeared, and the SN6140 mic recorded
-  successfully without a blacklist. Separately, Wolfgang Schanz reported
-  silent recordings on an 83HY and identified ACP PCI revision `0x72`.
-  Two forum participants also reported microphone failure on the named
-  laptop. Only Paltian’s report verifies the result of applying this
-  patch. [Hardware
-  test](https://patch.msgid.link/20261123213153.51026-1-paltian@gmx.de)
-  · [ALSA bug report](https://lore-kernel.gnuweeb.org/alsa-
-  devel/ecd2f852-10f1-4e17-8e38-ac39bd8cf0c4@schanzis.de/T/) · [User
-  reports](https://bbs.archlinux.org/viewtopic.php?id=309624)
-- **Record: 4.4** `b4 dig -a`, the maintainer’s `[1/1]` reply, and the
-  author/subject archive search identify a standalone submission. [Patch
-  thread](https://lore.kernel.org/linux-
-  sound/20261123213153.51026-1-paltian@gmx.de/T/)
-- **Record: 4.5** Stable-list searches found discussion of the separate
-  SN6140 pin quirk for this laptop. Searches for this ACP patch by
-  subject, message ID, and capture-card terms returned no matching
-  stable-specific discussion.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID and
+found one revision, v1, posted October 28. The retrieved thread contains
+the patch and Kosina’s November 19 acceptance. It contains no objection,
+change request or stable nomination. [Patch thread](https://lore.kernel.
+org/all/20261028232945.20169-1-vsharha07@gmail.com/T/) |
+| 4.2 Recipients | `b4 dig -w` identified Sharha, HID maintainers Jiri
+Kosina and Benjamin Tissoires, `linux-input`, and `linux-kernel`. Kosina
+replied. [Original submission](https://lists.openwall.net/linux-
+kernel/2026/10/28/2669) |
+| 4.3 Bug report | One firsthand reporter documented the K4 HE on
+CachyOS Linux 7.3 with KDE Plasma, using official keyboard firmware
+1.1.1 and 1.2.0. Both holding the joystick open and setting
+`usbhid.quirks=0x3434:0xd030:0x00000400` restored reliable profile
+switching. Those are two tests by the same person. [Keychron issue
+532](https://github.com/Keychron/qmk_firmware/issues/532) |
+| 4.4 Series | The revision search and author search found one
+unnumbered patch. The receiver-and-joystick search returned the
+submission and maintainer reply. |
+| 4.5 Stable discussion | The stable archive search for `"Keychron Link"
+OR "3434:d030"` returned no results. The verdict rests on the hardware
+test and local code. |
 
 ### Phase 5 — Code semantics
 
-- **Record: 5.1** The patch modifies no function. The table’s sole
-  consumer is `snd_amd_acp_find_config()`. [Table
-  lookup](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:289)
-- **Record: 5.2** Source search found twelve callers of the selector,
-  all PCI probes. Six are under AMD ASoC (`acp`, `acp7x`, `ps`,
-  `renoir`, `vangogh`, `yc`) and six under AMD SOF (`acp63`, `acp70`,
-  `acp7x`, `rmb`, `rn`, `vangogh`). The driver observed binding on the
-  83HY uses `acp_pci_probe()`. [Legacy probe
-  registration](/home/sasha/linux-cve/sound/soc/amd/acp/acp-pci.c:273) ·
-  [Hardware report](https://lore-kernel.gnuweeb.org/alsa-
-  devel/ecd2f852-10f1-4e17-8e38-ac39bd8cf0c4@schanzis.de/T/)
-- **Record: 5.3** On ACP70 or later, the selector calls
-  `dmi_check_system()`. A miss leads to
-  `snd_amd_acp_acpi_find_config()`, which reads `acp-audio-config-flag`
-  and defaults to `FLAG_AMD_LEGACY_ONLY_DMIC` when the property cannot
-  be read. A match returns zero immediately. [Selector and firmware
-  lookup](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:263)
-- **Record: 5.4** PCI enumeration invokes `acp_pci_probe()`. When the
-  legacy DMIC flag is accepted and a PDM device is detected,
-  `acp_machine_select()` can register `acp-pdm-mach`. The quirk makes
-  the legacy probe exit before that point. Users encounter the failure
-  when recording through ALSA. [Machine registration](/home/sasha/linux-
-  cve/sound/soc/amd/acp/acp-legacy-common.c:468) · [Recorded
-  symptoms](https://lore-kernel.gnuweeb.org/alsa-
-  devel/ecd2f852-10f1-4e17-8e38-ac39bd8cf0c4@schanzis.de/T/)
-- **Record: 5.5** The local `83HN` entry is a close precedent. Its
-  commit describes an HDA-wired microphone and a nonfunctional ACP PDM
-  capture device. It uses the same two DMI fields. [Local Lenovo
-  entries](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:47)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The patch modifies only ID definitions and
+`hid_quirks[]`. Its direct consumer is `hid_gets_squirk()`. [Table
+lookup](/home/sasha/linux-cve/drivers/hid/hid-quirks.c:1363) |
+| 5.2 Callers | `usbhid_probe()` creates a HID device per matching USB
+interface and copies the receiver’s VID/PID. `hid_add_device()` and
+`__hid_device_probe()` look up quirks. This makes the new row effective
+during enumeration and binding. [USB probe](/home/sasha/linux-
+cve/drivers/hid/usbhid/hid-core.c:1371) · [HID probe](/home/sasha/linux-
+cve/drivers/hid/hid-core.c:2835) |
+| 5.3 Callees | `hid_generic_probe()` calls `hid_hw_start()`, which
+dispatches to `usbhid_start()`. With the quirk set, it marks input
+polling active and calls `hid_start_in()` to submit the interrupt-IN
+transfer. When the interface is unopened, `hid_irq_in()` skips input-
+event delivery and resubmits the successful transfer. `usbhid_close()`
+preserves quirked polling. [Start](/home/sasha/linux-
+cve/drivers/hid/usbhid/hid-core.c:1194) ·
+[Completion](/home/sasha/linux-cve/drivers/hid/usbhid/hid-core.c:274) ·
+[Close](/home/sasha/linux-cve/drivers/hid/usbhid/hid-core.c:748) |
+| 5.4 Reachability | The physical profile switch reaches the failure
+during ordinary keyboard use. The alternative joystick-open workaround
+also agrees with the local call chain: `joydev_open()` →
+`input_open_device()` → input device open → `hidinput_open()` →
+`hid_hw_open()` → `usbhid_open()`. [Joystick open](/home/sasha/linux-
+cve/drivers/input/joydev.c:257) · [USB HID open](/home/sasha/linux-
+cve/drivers/hid/usbhid/hid-core.c:682) |
+| 5.5 Similar patterns | The adjacent AULA wireless keyboard receiver
+uses the same two-line table pattern and flag. [Local quirk
+table](/home/sasha/linux-cve/drivers/hid/hid-quirks.c:117) |
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-- **Record: 6.1** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The local tree contains the firmware selector, the
-  relevant PCI revision, and the override table. Its table lacks `83HY`.
-- **Record: 6.2** The upstream diff fails `git apply --check` because
-  its leading context names `83Q6`. A three-way file merge also
-  conflicts. Placing the identical seven-line entry after `83HN` passed
-  `git apply --check`, applied to a scratch copy of the `HEAD` file, and
-  produced the expected source byte for byte. The adapted `acp-config.o`
-  compiled against the checkout’s prepared v7.3.6 headers. [Verified
-  backport patch](/tmp/acp83hy.34Irpg9e/83HY-v7.3.6.patch)
-- **Record: 6.3** Local commit `f7c4968ae3af` already configures SN6140
-  pin `0x1a` for this laptop’s PCI subsystem ID `17aa:38b6`. That fix
-  operates inside the HDA codec. The ACP probe still reads its own
-  firmware flag and can register the unusable capture card. The two
-  fixes address distinct parts of the observed problem. [HDA pin
-  fix](/home/sasha/linux-cve/sound/hda/codecs/conexant.c:849) · [HDA
-  subsystem match](/home/sasha/linux-
-  cve/sound/hda/codecs/conexant.c:1155) · [ACP
-  selection](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:288)
+| Step | Record: |
+|---|---|
+| 6.1 Affected code | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile agrees. The local open-driven path is
+present, and the quirk table has no entry for `3434:d030`. |
+| 6.2 Backport difficulty | `git apply --check` passed for both the
+ordinary upstream diff and the supplied 20-line-context form. Only line
+offsets differed. No adjustment is required. |
+| 6.3 Equivalent fix | Searches by receiver name, numeric IDs and local
+file history found no equivalent quirk. The upstream candidate is not an
+ancestor of local `HEAD`. |
 
-### Phase 7 — Subsystem and maintainers
+### Phase 7 — Subsystem
 
-- **Record: 7.1** AMD ASoC platform audio. **PERIPHERAL** for this
-  change because the behavioral effect is gated by PCI revision and
-  laptop DMI fields.
-- **Record: 7.2** The last 20 local commits under `sound/soc/amd/`
-  include device quirks, DMA rollback fixes, and teardown fixes. Recent
-  changes to `acp-config.c` include comparable ASUS and Dell overrides.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** in scope. The USB HID driver serves
+keyboards generally, but this change selects one receiver ID. Loss of
+the affected keyboard’s input is significant to its user. |
+| 7.2 Activity | The latest 20 local `drivers/hid/` commits include
+November keyboard, mouse, controller and transport fixes. The always-
+poll implementation predates this recent activity. |
 
 ### Phase 8 — Impact and risk
 
-- **Record: 8.1** The affected population is users of the matching
-  Lenovo laptop with the relevant AMD audio drivers enabled. The
-  checkout’s current build configuration disables `CONFIG_SND_SOC`. The
-  source-tree decision covers configurations that enable it.
-- **Record: 8.2** The trigger is ordinary PCI driver probing on affected
-  hardware. A user with recording access can observe the failure during
-  normal microphone use. The configuration decision requires no timing
-  window or special userspace input.
-- **Record: 8.3** **MEDIUM severity.** Users reported losing usable
-  built-in microphone capture. The hardware test demonstrates a working
-  microphone and removal of the dead capture card after the fix. [Bug
-  report](https://lore-kernel.gnuweeb.org/alsa-
-  devel/ecd2f852-10f1-4e17-8e38-ac39bd8cf0c4@schanzis.de/T/) · [Hardware
-  test](https://patch.msgid.link/20261123213153.51026-1-paltian@gmx.de)
-- **Record: 8.4** **High benefit for affected users, low regression
-  risk.** The fix restores an everyday hardware function without
-  requiring a module blacklist. The change is confined to one
-  vendor/product entry, with the substring-match qualification noted in
-  Phase 2.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of the matching USB receiver with `usbhid`.
+Direct hardware evidence covers the K4 HE in 2.4 GHz mode. [Hardware
+report](https://github.com/Keychron/qmk_firmware/issues/532) |
+| 8.2 Trigger | The reporter observed the failure on every profile
+switch with the joystick interface unopened. A person using the keyboard
+can trigger it without kernel privileges. |
+| 8.3 Severity | **HIGH for the affected device.** Keyboard input stops,
+and a missed release can leave a key repeating. The documented impact is
+loss of keyboard control until recovery. |
+| 8.4 Trade-off | **High benefit, low regression risk.** The fix
+restores the keyboard after a routine user action. Its cost is polling
+otherwise idle interfaces on this receiver. The exact setting has
+hardware-test evidence. Its power impact was not measured. |
 
-### Phase 9 — Stable criteria and decision
+### Phase 9 — Synthesis and stable rules
 
-- **Record: 9.1** Evidence for backporting includes a successful test on
-  the exact model, independent failure reports, matching local probe
-  logic, and an existing HDA pin fix that leaves ACP selection to this
-  driver. The integration cost is a seven-line context adjustment.
-  Runtime behavior on physical hardware under exactly v7.3.6 remains
-  unverified.
-- **Record: 9.2** The six requested criteria are assessed below. The
-  local stable rules explicitly include hardware quirks. [Stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8)
+**9.1 Record:** Evidence for backporting includes a same-series hardware
+report, two successful workaround tests, a verified local polling path,
+an exact USB match, maintainer acceptance, and a clean apply. The trade-
+off is extra polling on that receiver. The first affected kernel,
+internal receiver firmware behavior, and power cost remain unverified. I
+did not run a local build or a patched 7.3.6 hardware test.
+
+**9.2 Record:** The six requested criteria evaluate as follows. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:7)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Existing override semantics,
-author’s exact-model hardware test, local object compilation |
-| Fixes a real user bug | PASS | Silent microphone reports and a
-verified working SN6140 capture path after patching |
-| Important issue | PASS | Loss of built-in microphone capture qualifies
-as a user-visible hardware quirk |
-| Small and contained | PASS | One table entry, one file, seven added
-lines |
-| No new feature or API | PASS | Reuses existing DMI matching and probe
-behavior |
-| Applies to this tree | PASS | Context-adjusted patch applied
-successfully to v7.3.6 source |
+| Obviously correct and tested | PASS | The reporter tested the exact ID
+and flag. Local static and parameter lookup feed that same bit to
+`usbhid_start()`. |
+| Real user bug | PASS | A K4 HE owner reproduced input loss and
+verified recovery. |
+| Important issue | PASS | Normal profile switching can disable the
+wireless keyboard. |
+| Small and contained | PASS | Five inserted lines in two HID files. |
+| No new feature or API | PASS | The change selects an existing quirk. |
+| Applies to this tree | PASS | Both patch-context checks succeeded
+against 7.3.6. |
 
-- **Record: 9.3** Exception category: **model-specific hardware quirk**.
-- **Record: 9.4** The exact-model test and local driver behavior justify
-  backporting the adjusted entry to this checkout.
+**9.3 Record:** This qualifies as a device-specific hardware workaround
+in an existing driver.
+
+**9.4 Record:** The tested workaround directly addresses the failure
+observed on this kernel series, and the checkout can take it without
+prerequisites or edits.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Compared the supplied message with `git show -s --format=fuller`
-for `655e2421d693`. Verified author, committer, subject, body, and all
-three trailers. |
-| 2 | Inspected the parent source, full hunk, and `--numstat`. Confirmed
-`+7/−0`, one table entry, and the unchanged selector. Read `DMI_MATCH`,
-`dmi_matches()`, and `dmi_check_system()` to verify match scope. |
-| 3 | Blamed the table, selector, and `case 0x72`. Inspected the
-originating and sibling commits. Used `git merge-base --is-ancestor` for
-release boundaries and local presence. Checked path-limited file,
-function, and author histories and the applicable `MAINTAINERS` entries.
-|
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both messages in the
-resulting mbox, the ALSA report, and its linked forum thread. Direct web
-fetches of some archive URLs failed, including an HTTP 403. The mbox,
-archive mirrors, and list-filtered lore searches supplied the results
-reported above. |
-| 5 | Semcode was unavailable. Used `git grep` and source reads to
-identify the sole table consumer and twelve probe callers. Checked the
-legacy probe registration, accepted flags, revision switch, and PDM
-machine registration. |
-| 6 | Checked the Makefile and `git describe HEAD`, searched local sound
-sources and path-limited history, and inspected the Conexant fix and its
-ancestry. Tested the upstream hunk, three-way merge, and adjusted hunk.
-Compiled the adapted object in scratch space and confirmed it contains
-`83HY`. |
-| 7 | Read the AMD and ASoC maintainer entries and the last 20 local AMD
-ASoC commits to verify ownership and activity. |
-| 8 | Cross-checked the reported PCI revision, ALSA capture devices,
-hardware test outcome, Kconfig, Makefiles, and local `.config` against
-the probe logic. Severity and risk are assessments based on those
-observations. |
-| 9 | Checked the candidate’s mainline ancestry and compared the
-verified scope, hardware result, and applicability with the checkout’s
-stable rules. **Unverified:** a physical v7.3.6 runtime test, the first
-affected laptop kernel, and the total affected population. |
+| 1 | Checked the repository root, project-memory location, `HEAD`,
+release description and Makefile. No matching memory index was present.
+A path-limited subject search located the candidate on `origin/master`.
+`git show` confirmed its subject, body, author and three trailers. |
+| 2 | Inspected the complete upstream diff, blob IDs, statistics and
+both local insertion sites. Confirmed two ID definitions, one quirk
+entry and no function edits. |
+| 3 | Blamed both insertion neighborhoods and the USB HID start/open
+code. Read the original quirk and AULA commits. Ancestry checks
+established the polling implementation’s release boundary and presence
+in `HEAD`. Path-limited file, author and function-history searches plus
+`MAINTAINERS` established the precedents and roles above. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`, then read both messages in
+the saved mailbox. Read the linked hardware report. Direct lore web
+requests failed, but the mailbox fetch succeeded. Public-inbox POST
+searches returned the original thread and reported no matching stable-
+list messages. |
+| 5 | Used `git grep`, `rg` and source reads to follow ID matching,
+static and parameter lookup, USB probe, generic HID start, joystick
+open, interrupt completion, close and stop. Confirmed
+`HID_QUIRK_ALWAYS_POLL` is `BIT(10)`, equal to the tested `0x400`. [Flag
+definition](/home/sasha/linux-cve/include/linux/hid.h:406) |
+| 6 | Checked the target files against `HEAD`, searched the local source
+and history for an equivalent match, checked candidate ancestry, and ran
+both apply checks. Both hunks passed without modifying the checkout. |
+| 7 | Read HID and USB HID `MAINTAINERS` and Kconfig entries and
+inspected the latest 20 local HID commits. |
+| 8 | Compared the reporter’s trigger, recovery and test results with
+the local polling and completion paths. Severity, benefit and risk are
+assessments of those observations. |
+| 9 | Checked the six criteria against the local stable rules, upstream
+diff, hardware report and apply results. Firmware internals, first
+affected release, power consumption and independent execution on patched
+7.3.6 remain unverified. |
 
 **YES**
 
- sound/soc/amd/acp-config.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/hid/hid-ids.h    | 3 +++
+ drivers/hid/hid-quirks.c | 2 ++
+ 2 files changed, 5 insertions(+)
 
-diff --git a/sound/soc/amd/acp-config.c b/sound/soc/amd/acp-config.c
-index 841c94824efdf..a5be11e1b1b8f 100644
---- a/sound/soc/amd/acp-config.c
-+++ b/sound/soc/amd/acp-config.c
-@@ -72,6 +72,13 @@ static const struct dmi_system_id acp70_acpi_flag_override_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "83Q6"),
- 		},
- 	},
-+	{
-+		/* Lenovo IdeaPad Slim 5 16AKP10 (Krackan Point, ACP 7.0) */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "83HY"),
-+		},
-+	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_BOARD_VENDOR, "ASUSTeK COMPUTER INC"),
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index 97b972accac18..a60351d7475cf 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -798,6 +798,9 @@
+ #define USB_VENDOR_ID_KENSINGTON	0x047d
+ #define USB_DEVICE_ID_KS_SLIMBLADE	0x2041
+ 
++#define USB_VENDOR_ID_KEYCHRON		0x3434
++#define USB_DEVICE_ID_KEYCHRON_LINK	0xd030
++
+ #define USB_VENDOR_ID_KWORLD		0x1b80
+ #define USB_DEVICE_ID_KWORLD_RADIO_FM700	0xd700
+ 
+diff --git a/drivers/hid/hid-quirks.c b/drivers/hid/hid-quirks.c
+index 952e1aec1ab69..dbc40bb9c3adf 100644
+--- a/drivers/hid/hid-quirks.c
++++ b/drivers/hid/hid-quirks.c
+@@ -117,6 +117,8 @@ static const struct hid_device_id hid_quirks[] = {
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_INNOMEDIA, USB_DEVICE_ID_INNEX_GENESIS_ATARI), HID_QUIRK_MULTI_INPUT },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_JESS, USB_DEVICE_ID_AULA_MINI_60_HE_PRO),
+ 		HID_QUIRK_ALWAYS_POLL },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_KEYCHRON, USB_DEVICE_ID_KEYCHRON_LINK),
++		HID_QUIRK_ALWAYS_POLL },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_KYE, USB_DEVICE_ID_PIXART_USB_OPTICAL_MOUSE_ID2), HID_QUIRK_ALWAYS_POLL },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_KYE, USB_DEVICE_ID_KYE_EASYPEN_M406), HID_QUIRK_MULTI_INPUT },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_KYE, USB_DEVICE_ID_KYE_EASYPEN_M506), HID_QUIRK_MULTI_INPUT },
 -- 
 2.53.0
 
