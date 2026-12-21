@@ -1,79 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797839046;
-	b=4ewBnxLcD2EAZS7AgPEi5EH8T+as2Hlgj4RDplc9+4O7L3+knN5WQPU1+0ubnQZf2j63
-	 npX6n8Umsj3ohJQpHsg38VNvA6wfY5CL7cdTjDIHGPm03nEWbrdLyjHwPx3s0I2ShAiI0
-	 tUvYuaf8mfqMKwuOKw/Fgh2DUwNHGTHhJMKDwRaCzXR43eu3XmVLWQsntzCdpkKcYBqAi
-	 59rga7L5LcAEiLHdeClopCT41xYNyjJ4ZO7H8jg6RToWTNx+HbLe+3oKHyEN0A51wSADX
-	 7h84hzxTfdjIXpjWOhX8zAsM3hrW4HyWL+I4IAyV2XTjqmoWw0Kwak5MibJPUx88oxg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839046;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CD80sf64M2MzfWNXCrVveGOI7uoAxMRECQAv8Hqxahw=;
-	b=MnnsK7xWU0klKie4BKZDQI+t/0gQUc/7fX40JUOs3/sGa5eWbJC5kvrXr8NO1PY+zM8M
-	 E0503QkywRD0FSG1P0NZscdWWqo/bR5fJ0tqmvPmypCFuKlu8ks1dQJJ56ibd5Wd3KBlr
-	 MmyJ3L08L/XGKTqDrVydvdDF8w0McjrTjhFTD+dMYk0nBwuJRPSLCQaOExjxFJeCCZ0YI
-	 h8/NdHT+OnxAsgEYXJuHBHr5Q2qYqEnTqad2GJ5S97tUN9avWWVbaJdxSdotZ/A93Bvq0
-	 NorNvbV3r44LHgCIo4XYy3751AcsP+DK4Zk6/3LERM/e9WcYK0BYhC7UX8HOiSTUvMg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5sQyV0o;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 329B9606A334
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 07:44:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5sQyV0o
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797839046;
-	b=pjo74744ChGKYaQotcfWQzB9d01luUyw6BbxBmwaSGZSoc0Axc/IUH9Pq0526pndr1yM
-	 ABLlpYbo60ZvUd0DYCI18uz3IBsFyhIkUr28NzywqY1wp5fMkR60JQ9XInzB13c8xQIeV
-	 DLFLQAc+xbiDG+bjIKVAShXDoTKsDqZ/yR42ZSxA10Xd6Nurspfxry9xxwOWnYbUiKtGS
-	 wY8l58ey1heUxbSeAuvIp8vFU/Y6kpGGpuDFDiyolS8Ol+wm7bw8XC31M6WAhBOfycGGS
-	 njoqzGAnztuOOCh400LdDh2/UhD1uA/6zEH7lVxx2Z0jzLEcBvM8PYvw2ZCtvbPO+GA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797839046;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CD80sf64M2MzfWNXCrVveGOI7uoAxMRECQAv8Hqxahw=;
-	b=ycVCjsl6MBuJR03DF/bVHWzR1dqb9Hcl+CHox5E7uCtVMkUMUzCAHXR040VVdoY8cZ6l
-	 q0gnb1KG8Ji/d/rvcqgFsUUCBsLgS44bvPjs+BxRGWW7+kDuFjgPiPfLj2DtZNWv2923X
-	 wxypTC78ZfThkGHApyBUwmH6LrDAkrYdVRuQu/5j0RVjlXPNidFWSR6SYciJF/lQ+4fB7
-	 UxFI3GtC6VQPnfZiqjj2iy+UFigUjgJxtx4eKj5Bx27yxBXjsgk+jGWwzXXpu1CVKxTVJ
-	 eLTziFCfa/hFfAfRs52WUtc1EHalMrDeonEsKBltol5bdOo4cCP0Ipi5Nw5nirN2WkQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797839331;
+	b=zAhx/w1XAZsvI4smw9GzQ6J7kCcgihB/dPuzSIMvD6SbG+a8vqIcy2yVlaQou7eAWG9U
+	 g12dDU9QCFqBLOCJTBdiGE6kpKOjE9n/Ec/XZQmX5tZV6z3qhFDfQlxIXLOuF035GZ+00
+	 w4X18dUebrj4Lqxu/s6RjN3254a9tjx3yLzaiEOFoUBb/nlJCqTLUYAUPdC4YaVjWnK2t
+	 UVASFwmaB9laZNFChtFkVFyCkql0IEVssutU1St19Q8PfyFupKRhxD17njuiSvmD087WD
+	 ohLgtmEUtyXu2xmgqT7fzrkyBWPCqeOmo58RU80rKeOsrNkv0kAWZWwcLJHBpp08j8g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839331;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
+	bh=MvkV81C1szPxsyv/vpFPMhkHBOPGo3wZuPYaRHjqGqk=;
+	b=wyRpAM8uCPU8qmKxqrZnSjn0ZR6pJL6NmtoBpKmiY8OVkdwnmMpj1sRLs/4eRe3YEOL5
+	 GPKsOyzj7jo3pQ/WQgAQv1DtklSaIyyVqYueQM8Pjn4fUcO7G4nSbjh6oENduRQQldopm
+	 tnqZeAgVCKZ6h0bf3ejyIKrQh/Z5IKGYSdeqF7OvzgPgbcU8DLu08Sk9QqFBa7grAph2M
+	 4Fs5NW41UBxxDKKIQczlC50Ed9XOx5+sDEXC3rth3zDG530oRmnAcUzBw4h2TRTCvFQAD
+	 gSIeMFTkpPX+u+dTFCYTr3SlCPAxDasWukCDrGhDEaCRCuXoE+wo8A91F69PqL1tFCg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dwJKArVM;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 771D81F000D9;
-	Mon, 21 Dec 2026 07:44:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797839046;
-	bh=CD80sf64M2MzfWNXCrVveGOI7uoAxMRECQAv8Hqxahw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=X5sQyV0ohIpjwmX/RemAHecsm0p9d4lMPjJ3kg0XrYi0Mm0Yo6hf2fO4a3uSLtNNy
-	 hp7notu1uW5FRnhR0/sZWhkYhXvud+GiWWT2XLGGqnDJUjcW09n6tkGnHQbCxpG0e4
-	 5nAZF79f6jmwYi0NvmCp8tBcRiJwWmXiFMOchU1bVTRD9JUecxcqQ/D3Mgi/hN2FSd
-	 N1blu1gB8GEk2fOrBxjhsMKZbgwJMZTFHufGvNjQJBuwevidPIChnqMCiP9YsqyrLs
-	 Q/LC+jopY//+YM38mHRKb7R08jscX0sgqTU4kyeLMxOn0NGzRGxGGlh5eEmu0GBjoQ
-	 SmZ8W79L7kutQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 03E1655FFC;
-	Mon, 21 Dec 2026 07:44:05 +0000 (UTC)
-From: Ani Aggarwal via B4 Relay <devnull+antiani100.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 23:43:35 -0800
-Subject: [PATCH v2] drm/i915/psr: Add quirk to ignore PSR setup time on
- Dell XPS 15 9520
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA678606A6AB
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 07:48:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA678606A6AB
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dwJKArVM
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so2686779b3a.3
+        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 23:48:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797839330; x=1798444130; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MvkV81C1szPxsyv/vpFPMhkHBOPGo3wZuPYaRHjqGqk=;
+        b=dwJKArVMEAyPc9+ExKcHOVBllPKaenInYxlkCgShF5GXoCvXS8IGNr5VuBrqViLTfP
+         nj2z9i4AlWFt1mONWz68vaJCuDMxPxc7mQsQ5eIHRgGAKdtnVEMsGLhnL/R+WdCW264e
+         ShXt5023g/uiRh8bhn4Zejvrq4qUoQPBvsQiBG1NPRaBQMF9cp4y10VNVJzuqBCTK7Kp
+         zs7cNIKlGPaNvRaw4kVL//BypkcZk1c2OjkDC8XPB1kUrFgMhpmct8S6P2Igr1ZzI4wy
+         gmrOJOr0hJH46ouFenOVBZTHqGNO4VqIJnKjh4gFpxNr2Y7hwfkU9QReFX4GSDIFiSkw
+         ictw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797839330; x=1798444130;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MvkV81C1szPxsyv/vpFPMhkHBOPGo3wZuPYaRHjqGqk=;
+        b=ks63ArrSbDPyRPF/Bv4sb2EVRFrG4jGoqyQMoJli2qPcGtwmqhN55X9fu7iysHnZMv
+         KqhSNDKRDKQiXRjmDGO1lM8gfSypaDeFpvz34mhXxrNNHyFR8dH6mpUVn8pwaehmRupe
+         jlQ6nhva/cwufqiZ7zSAFlLb/ZSTYiRDeVXhiThqgk0G1uO9Vc8FrFfrYPiFL7hmJC8x
+         zUoMk6fPuMbvYwM2rtV2GR1L1av4R5uljR8NHd5++/2Cp9gOFwt6zY/09LqWWW2/aJl/
+         fbR6J39gRPxEKyrwxMAjbP1stJtp2v7gBsnTnAKqHfiKQ5E2Y3sGNsAAx4NoHmEZJtKE
+         r35A==
+X-Forwarded-Encrypted: i=1; AL+hErF/Bko1P7Dpnl4LnoJgrHtcWWpVNr9aMXZyr9Gvxn5uB+Gnf/T17FfpcYxZNHORPlpS5L8SeJ4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIpUqUmvks6ruDL33oDZhJd47IaZr4kGOa+H5yhRSzScrcmdvH
+	uh/FzCsLPOLWbOyo0C71u5EazEAdA7jhNMdlbmeRy4W866G2alYgqQ/s
+X-Gm-Gg: AZFdTZcDV0ikNaH92MEGns/1ciJe4XVlI4OGHdjzyEZLHnOSK+PZNC0j8s2iQZATBQM
+	eSfspMp0vWiUk1KTfprdWwbW3x0W46q2eXBpEtos5MgsOV4MianYpK/Iyd11LypTFd1KJ6ct3yL
+	V/7ulpX1BivonYx+wvHoL4z8lZpv51iAawZOLes01rdofsn2A/WkyG6J6UyQEEkqlzp1pX7wbMD
+	he/4Td205Gog3PZbqwhajjXBE8Ec/wIoZZi4Vv3KmvaVRpFhmxjF/KvLTvioYu67eB+XRkokNIP
+	wWGL3s5Vl2l1vzKau32XN/JxH2bab017Rw2Xu/eJktxHsbVUf2vN8RhWGOfOSKPa4/EUstJYQoG
+	cM871bCSNp42BQlxlePkEcvZIyNgmJq0dFvDYRSmzgT8ZjJqkC2kFN7TLi5EqsjYlclyPB/kbpz
+	WSakLEJmbmwlafWQ8ZVDaCPNNgBxFn02/LBrovl5BON/CfassL53ozojBMG4ZtXXLjVFh9qbs0K
+	3fx5UWBhSBXoVo55Dtl8qbZU/9I2rrh87RrOIwfnoshHu8X7uMANsPmrO9lKJDF2rpmLmuA9Msh
+	lreohG9Ski5H+5A5lhEhwuk4k8jCA36gwrXRU17o/QhaxVdYaxDeVB5QdH3FjrLRu9qrXtUt6YZ
+	31268pU2uc9l0b3XyFIMs06EQg4jpJjnEMBRh1WJ7UlSKDy+2esR5suI1DEZtesc2im4D
+X-Received: by 2002:a05:6a00:b96:b0:8d8:35fe:f54 with SMTP id d2e1a72fcca58-8f246da6abcmr4795225b3a.32.1797839329790;
+        Sun, 20 Dec 2026 23:48:49 -0800 (PST)
+Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628b576sm4834615b3a.44.2026.12.20.23.48.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 23:48:49 -0800 (PST)
+From: Shengqiang Zeng <poilandgginchi@gmail.com>
+To: Andreas Hindborg <a.hindborg@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+	Asahi Lina <lina+kernel@asahilina.net>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Zhi Wang <zhiw@nvidia.com>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Carlos Llamas <cmllamas@google.com>,
+	Yingjie Wang <x-professor@outlook.com>,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v4 0/2] rnull: reject device size overflow
+Date: Mon, 21 Dec 2026 15:47:55 +0800
+Message-ID: <20261219-rnull-overflow-v4-v4-0-da6a7fdf7897@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,165 +119,70 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-xps9520-psr-setup-time-v2-1-096a6da87027@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOQQ6CQAxFr2JmbZUpoOLKexgWMFSokYFMB4Ih3
- F0G49Lla35f3qyEHJOo625WjkYW7uwKuN8p0xS2JuBqZYURnrTGBKZeshQj6MWBkB968NwSGEy
- qONVoHliq9bl39OBpE9/zL8tQPsn4YAuLshCC0hXWNOHUOa7ZHivXAltPL7A0+bBrWHzn3lvhq
- IPvF3P+FzNq0HDK0OjzJc3iSN/qtuDXwXStypdl+QDQSTDC9gAAAA==
-X-Change-ID: 20261124-xps9520-psr-setup-time-c24d3512cf2b
-To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Cc: Jani Nikula <jani.nikula@linux.intel.com>, 
- =?utf-8?q?Jouni_H=C3=B6gander?= <jouni.hogander@intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, stable@vger.kernel.org, 
- Ani Aggarwal <antiani100@gmail.com>
+X-Change-ID: 20261219-rnull-overflow-v4-554849d418bc
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797839044; l=5399;
- i=antiani100@gmail.com; s=20261125; h=from:subject:message-id;
- bh=QxrvuSgXHKlu1jhj/GLYn6TwIHZj0KhwVlDQRi3fS7Y=;
- b=9cETPxvjccAzXxKXkyK652obUjclEMfnaqV15AnoGs/Cu86A9HRVyTYw1jeEDUv1F7AC5skRj
- qZUC5V2uNmMB+zs25tE62XfenSbDVmQ6PgUPkw4xcHg0D9ech7px9ML
-X-Developer-Key: i=antiani100@gmail.com; a=ed25519;
- pk=lKco5sHiv9Mkqd7wU58OKQWw9dm6Hv4Pe7jGlp3eSsw=
-X-Endpoint-Received: by B4 Relay for antiani100@gmail.com/20261125 with
- auth_id=1668
-X-Original-From: Ani Aggarwal <antiani100@gmail.com>
-Reply-To: antiani100@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Ani Aggarwal <antiani100@gmail.com>
+Expose the existing block-device capacity limit and use it to reject
+rnull configfs sizes that would wrap during MiB conversion or be clamped
+by set_capacity().
 
-The Samsung OLED panel (EDID SDC 0x414d, sink OUI ba:41:59) in the
-Dell XPS 15 9520 reports a PSR setup time of 330 us: DPCD 0x071 bits
-3:1 are 000b, the default encoding. Its only mode, 3456x2160@60 with a
-528.19 MHz pixel clock, htotal 4016 and vtotal 2192, has a 32 line
-vertical blank of about 243 us. intel_psr_entry_setup_frames()
-therefore rejects PSR on this display version 13 (ADL-P) platform:
+Patch 1 moves BLK_DEV_MAX_SECTORS from the private block header to
+include/linux/blkdev.h. This makes the existing macro public without
+changing its value or C users. Patch 2 uses it in the Rust block
+abstraction and validates rnull sizes.
 
-  PSR condition failed: PSR setup time (330 us) too long
+The series applies to v7.4-rc5. Both intermediate commits were built on
+x86_64 with LLVM=1 and CLIPPY=1 for rust/kernel.o,
+drivers/block/rnull/rnull.o and block/genhd.o. Source-derived host tests
+exercise the store and constructor conversion boundaries, including
+rejected inputs leaving the saved configfs size unchanged. The final
+exported patch emails pass git am --whitespace=error on a clean base.
 
-so the panel never gets PSR, DC5/DC6 are never entered and the package
-does not go below PC3 with the panel on.
+Changes in v4:
+- Split the public-header macro move into a separate prerequisite patch
+  and explain the API visibility change (Andreas).
+- Rename the Rust capacity constant to DEV_MAX_SECTORS and document its
+  device-capacity units and set_capacity() clamping (Andreas).
+- Describe the constructor check as defensive validation for future
+  callers that bypass the configfs store (Andreas).
+- Refer to SECTOR_SIZE in the sectors-per-MiB documentation (Andreas).
+- Add a stable backport request to the rnull fix and identify its
+  prerequisite below the cut.
 
-Forcing the check to pass (a 220 us setup time, which fits the vblank)
-lets PSR1 enable. The sink enters self refresh on a static screen, no
-PSR aux or sink errors were seen, and idle package C-state residency
-moves from PC2/PC3 to PC6 and PC8.
+v3: https://lore.kernel.org/all/20261204145156.2564382-1-poilandgginchi@gmail.com/
 
-Intel's Windows driver also overrides the PSR1 setup time for this
-panel. Its registry key on this machine (driver 32.0.101.6881, INF
-section iADLPD_w11_DS, matched on PCI\VEN_8086&DEV_46A6&SUBSYS_0B191028)
-contains
+Changes in v3:
+- Move MAX_CAPACITY_MIB to configfs.rs and make it private (Andreas).
+- Include the maintainers listed in the v2 review in the recipients.
 
-  "Psr1SetupTime_4C834D41000000000000"=dword:00000002
+v2: https://lore.kernel.org/all/20261204094213.2149164-1-poilandgginchi@gmail.com/
 
-where 4C834D41 is the panel's EDID manufacturer and product ID (SDC
-0x414d). The other panel choice for the XPS 15 9520 (SHP 0x1516) did
-not have this entry.
-
-Before display version 20 the setup time is only compared with the
-vblank length and is not programmed into the hardware, so add a DPCD
-quirk for this machine and panel that skips the check.
-
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17943
-Cc: stable@vger.kernel.org
-Signed-off-by: Ani Aggarwal <antiani100@gmail.com>
----
-I've been running v1 backported to 6.18.64 as my daily kernel since
-Nov 24 (about four weeks) with no PSR errors or display problems. v2
-only moves the display version check and adds comments; build-tested
-with W=1 on drm-intel-next.
----
 Changes in v2:
-- Keep only the quirk check in intel_psr.c; move the display version
-  check and its comment into quirk_ignore_psr_setup_time() (Jani)
-- Note in the commit message and a code comment that Intel's Windows
-  driver also overrides the PSR1 setup time for this panel (Jouni)
-- Rebase on drm-intel-next
-- Link to v1: https://patch.msgid.link/20261127-xps9520-psr-setup-time-v1-1-692c17859301@gmail.com
----
- drivers/gpu/drm/i915/display/intel_psr.c    |  3 +++
- drivers/gpu/drm/i915/display/intel_quirks.c | 27 +++++++++++++++++++++++++++
- drivers/gpu/drm/i915/display/intel_quirks.h |  1 +
- 3 files changed, 31 insertions(+)
+- Move shared capacity and conversion constants to the block abstraction.
+- Reuse the C capacity macro through a public header and bindings.
 
-diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
-index 6c68d63a2..e50b95a5c 100644
---- a/drivers/gpu/drm/i915/display/intel_psr.c
-+++ b/drivers/gpu/drm/i915/display/intel_psr.c
-@@ -1347,6 +1347,9 @@ static int intel_psr_entry_setup_frames(struct intel_dp *intel_dp,
- 		return -ETIME;
- 	}
- 
-+	if (intel_has_dpcd_quirk(intel_dp, QUIRK_IGNORE_PSR_SETUP_TIME))
-+		return 0;
-+
- 	if (intel_usecs_to_scanlines(adjusted_mode, psr_setup_time) >
- 	    adjusted_mode->crtc_vtotal - adjusted_mode->crtc_vdisplay - 1) {
- 		if (DISPLAY_VER(display) >= 20) {
-diff --git a/drivers/gpu/drm/i915/display/intel_quirks.c b/drivers/gpu/drm/i915/display/intel_quirks.c
-index ec3a79c87..ab02aa2fc 100644
---- a/drivers/gpu/drm/i915/display/intel_quirks.c
-+++ b/drivers/gpu/drm/i915/display/intel_quirks.c
-@@ -94,6 +94,22 @@ static void quirk_disable_edp_panel_replay(struct intel_dp *intel_dp)
- 	drm_info(display->drm, "Applying disable Panel Replay quirk\n");
- }
- 
-+static void quirk_ignore_psr_setup_time(struct intel_dp *intel_dp)
-+{
-+	struct intel_display *display = to_intel_display(intel_dp);
-+
-+	/*
-+	 * Before display version 20 the setup time is only checked against
-+	 * the vblank length, not programmed, so the check can be skipped
-+	 * for panels that report a setup time they don't need.
-+	 */
-+	if (DISPLAY_VER(display) >= 20)
-+		return;
-+
-+	intel_set_dpcd_quirk(intel_dp, QUIRK_IGNORE_PSR_SETUP_TIME);
-+	drm_info(display->drm, "Applying ignore PSR setup time quirk\n");
-+}
-+
- static void quirk_disable_psr2(struct intel_display *display)
- {
- 	intel_set_quirk(display, QUIRK_DISABLE_PSR2);
-@@ -303,6 +319,17 @@ static const struct intel_dpcd_quirk intel_dpcd_quirks[] = {
- 		.sink_oui = SINK_OUI(0x00, 0x22, 0xb9),
- 		.hook = quirk_disable_edp_panel_replay,
- 	},
-+	/*
-+	 * Dell XPS 15 9520 with the 3.5K OLED panel. Intel's Windows driver
-+	 * also overrides the PSR1 setup time for this panel.
-+	 */
-+	{
-+		.device = 0x46a6,
-+		.subsystem_vendor = 0x1028,
-+		.subsystem_device = 0x0b19,
-+		.sink_oui = SINK_OUI(0xba, 0x41, 0x59),
-+		.hook = quirk_ignore_psr_setup_time,
-+	},
- 	/* Dell XPS 16 DA16260 */
- 	{
- 		.device = DEVICE_ID_ANY,
-diff --git a/drivers/gpu/drm/i915/display/intel_quirks.h b/drivers/gpu/drm/i915/display/intel_quirks.h
-index c64d0fc39..1d05fd439 100644
---- a/drivers/gpu/drm/i915/display/intel_quirks.h
-+++ b/drivers/gpu/drm/i915/display/intel_quirks.h
-@@ -25,6 +25,7 @@ enum intel_quirk_id {
- 	QUIRK_DISABLE_PSR2,
- 	QUIRK_ENABLE_DPCD_BACKLIGHT,
- 	QUIRK_ALLOW_EDP_JOINER,
-+	QUIRK_IGNORE_PSR_SETUP_TIME,
- };
- 
- void intel_init_quirks(struct intel_display *display);
+v1: https://lore.kernel.org/all/20261203115742.384873-1-poilandgginchi@gmail.com/
+
+Link: https://lore.kernel.org/all/179758821666.3884985.13618926476705991402.b4-review@b4/
 
 ---
-base-commit: cc523b0b9a50a29cdefb23b51a53850df4def4e9
-change-id: 20261124-xps9520-psr-setup-time-c24d3512cf2b
+Shengqiang Zeng (2):
+      block: move BLK_DEV_MAX_SECTORS to blkdev.h
+      rnull: reject device size overflow
+
+ block/blk.h                     |  1 -
+ drivers/block/rnull/configfs.rs | 21 ++++++++++++++++++---
+ drivers/block/rnull/rnull.rs    | 10 +++++++++-
+ include/linux/blkdev.h          |  2 ++
+ rust/bindings/bindings_helper.h |  1 +
+ rust/kernel/block.rs            |  8 ++++++++
+ 6 files changed, 38 insertions(+), 5 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261219-rnull-overflow-v4-554849d418bc
 
 Best regards,
 --  
-Ani Aggarwal <antiani100@gmail.com>
-
+Shengqiang Zeng <poilandgginchi@gmail.com>
 
