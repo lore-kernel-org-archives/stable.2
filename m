@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874284;
-	b=BEijM8b1pXugP8liG3P+w12EyeZpgAtzuUlVQMiL4kPDTg9L4TzpWblZh4fXpW/Xwu5x
-	 qK8HgySB89lbqPJYuPCMmYO1/VwBQwbHDvk1PtPV0tM1SgM5CJt8vFjl1yEka9qfMgajA
-	 bG/qiqRvsb+T7Jj37JA4uS3aXquZaUz2k3b/JJGmVRkC7onzcJoMHEJHgUrXxNTIpgkZJ
-	 a4F3SFTIfgv/lL5A/5JApbN94Qy247294pu7HwVN4N9dh5GfhLkJlRgANM4klRPa7Pm+r
-	 wNy6lI/vkUGDGBS7HKIdpHjsipLw8/vIXieSJ1SZu/tE6AxBTCAsDlBgRPa+IaOumdQ==
+	t=1797874291;
+	b=F9dN1kjW0+AihyJ/K/YwSLJ7/zueXhoIgRFq5NQQnwGQp0BZSckEttt1dL1a4ow9Gd0+
+	 KhvxdA7FJa92fG9koqwyz2g9x9K/i5IRGW9ISaoCfRtHKHS4neCDBMWoewIQzNACqor/o
+	 BRvFyopW1kjKreIzfDOTm4Fp98qbg+elmtkG9gB0XOP/WouGx14XvWJTFKptUt3HjLHMH
+	 d2yNh7J0QG0jPENmeT3626dXkfqvlaNw7fYs/K2Z7wuZriAh1kHPgQE5MqQFY1ovy1R4W
+	 oGLzSnvzv2CWjuRpn25jox93CMDtnA5dWH8KPkyDjDU5ULZylo3Kp4oUWmMIFKyNBjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874291;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=8UlUdeJNdHoCNNYLaRUZaEA63O2X6grTmQAaP/XbgJo=;
-	b=1X1chrv56hGq4smfFDN1FNsqphcqpAC4ZPBpGD3y5rz+2BbRRDar6Cpu+uNLAa9XcTwF
-	 hjXhndtXoYreynKDP+D6rHiqj5TP8FFBiGDjRDFw43YKEZP23KjoEHC1DqGTNDF9UuGXi
-	 qz622FEfsUFh9kTbpzCczwfPxUkRtpJwXo6Thoz0ESFNZl2LKGf7h2XjwKu/gHiimwPc2
-	 9dctDXssLNRtk03iEjenDibgXhOHLtKuVxq7tIWK0JlmFGlffJR4cFRHmv3thvipZmroG
-	 0IUC7vFnIutt0AkdMoDIHODPS2vJEbwXrHulWnnl26HBkUng7n8AxouVgDgnIPv+wnw==
+	bh=lhCceY6lYYM32ODpekmCM/F/GsAw2InwQJD+KWCldo4=;
+	b=U00DOeALQ2gpTRZWI1k13Eh+9aNd4UOeyzmid5wiNHQn7KsP77uX2QfsWzBzzY8/+UdL
+	 lnfzsGoVKcv0iFvUjgZg9hCB1Fi/pravxA+OELZBpF7Sq6RBJpnQVayI8nAo7gi4vveG6
+	 ScneQvOne/ZlL8TcvsgMV9vL/ZBXd8ZLLrKrinrQTWT6oG1n1JbK41e7RrWXcuoTbzaro
+	 4YzImBlmWbLNPlajxQ76IvJzNf9htFAwCrT91USevCbSPUmRizpOlHekhALI0qakQ/l4A
+	 tfgmrg7GaFHxUmou3JcgK+f0eA7uyw+6hiMMEqiJVAKHlsQZMaobbBv9VVp5LFGRq/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSAvRNUb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTY66gF7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4463C606A665;
-	Mon, 21 Dec 2026 17:31:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5BF2610237A;
+	Mon, 21 Dec 2026 17:31:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSAvRNUb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF94D1F008B5;
-	Mon, 21 Dec 2026 17:31:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTY66gF7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2882B1F000D9;
+	Mon, 21 Dec 2026 17:31:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874284;
-	bh=8UlUdeJNdHoCNNYLaRUZaEA63O2X6grTmQAaP/XbgJo=;
+	s=k20260515; t=1797874291;
+	bh=lhCceY6lYYM32ODpekmCM/F/GsAw2InwQJD+KWCldo4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KSAvRNUb0zs/b2p9p52QKj5FNy1OC35nyX+F3L9pi/Y0g2PAKT89V0Sh5mHlMzM0L
-	 qgiAAO9dcRDnPgHRvUNyzH+TJQ4zY5ZBVphYBEqSjCNtRMo1Ckvd4HQtYFMCGzM60W
-	 ITRcirIy/LGIsnfXEKn+uu9x8FhH+pDdrrJU1fD8dPCxff/5oiRvtoc7dD1w3aub4e
-	 IMCmkPyUw09NOPBuA8kGuJaWCuZCBl+9sYa9f/Jkez0BwSD/Zjvl1xYRi1IjDSu955
-	 xk6UNg+vHeZmjYiKZjXGFfbnTCdE/vdFOPbu/GTu2Wz4JNBtiTjaYZuW/Cfmm+fseC
-	 3AelfnPzp71bA==
+	b=JTY66gF7ifHmtoOQf6wWMp3Kd56V9iUBYQy1UkVQ11NObchJas5Kjg7MH7c8PLWZy
+	 dJuP2y8w6B+e1qIWFSe/7zPFFg+FXRfvYxN+lcy/MQ+r2t6vIrxpYK3/U1/Ek4IH4V
+	 3njFpfINk9ZsIn8wuLPq4VgYLZ6J5qIKMvOQ50M45HRf2wljiRTAy/T6tzOJbp6Xko
+	 4lSy0Mz+YooESxKatiQ4z31vIjOPHaxyvLtEQwntnFDoQdZfeV1K+Sot0ugut0f2T7
+	 jJScnavbPXUF7bXNK0fMYoAf34s/NE9bylNLBfQPetzH3gehJMqCmhEfo7VMe1OfW9
+	 CYSqv/cBi2lPg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Kamil Bienkiewicz <perceivalpercy@gmail.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
 	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
@@ -55,9 +55,9 @@ Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: iwlwifi: mvm: remove indirection_tbl debugfs entry
-Date: Mon, 21 Dec 2026 11:58:14 -0500
-Message-ID: <20261221171316.1184659-579-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: ath12k: advertise AP_VLAN interface mode for IPQ5332
+Date: Mon, 21 Dec 2026 11:58:18 -0500
+Message-ID: <20261221171316.1184659-583-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,272 +76,383 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+From: Kamil Bienkiewicz <perceivalpercy@gmail.com>
 
-[ Upstream commit b154c5bdb728491765f7b6cb24a3f989b962865a ]
+[ Upstream commit 6a0832c986f14518645714be87724f13e9d59a95 ]
 
-The RSS indirection table debugfs knob is not used, and its pattern
-repetition logic triggered a static analysis out-of-bounds report on
-the trailing copy that forms a one-past-the-end pointer.  Rather than
-reworking unused code, drop the entry entirely.
+Only the two QCN9274 hw_params advertise NL80211_IFTYPE_AP_VLAN; the
+IPQ5332 entry does not. ath12k sets SW_CRYPTO_CONTROL, so mac80211 does
+not add the mode on the driver's behalf either -- ieee80211_alloc_hw_nm()
+only does that for drivers that leave SW_CRYPTO_CONTROL clear, leaving
+the declaration to drivers that can transmit software-encrypted frames.
 
-Assisted-by: GitHub-Copilot:claude-opus-5
-Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Link: https://patch.msgid.link/20260923160318.bc19cf5a20b9.I04cbf6a929070775a7e0cb04c7330421e6777f4e@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+AP/VLAN is therefore absent from the wiphy, and creating an AP_VLAN
+interface without NL80211_ATTR_4ADDR is rejected by
+cfg80211_iftype_allowed():
+
+  nl80211: Failed to create interface <name>: -95 (Operation not supported)
+
+That is the path hostapd uses for dynamic per-station VLANs, in
+hostapd_vlan_if_add(). The 4-address (WDS) case is not affected, as
+cfg80211_iftype_allowed() short-circuits it on WIPHY_FLAG_4ADDR_AP,
+which mac80211 sets unconditionally at alloc time.
+
+The QCN9274 entries already declare AP_VLAN, and the transmit path is
+shared Wi-Fi 7 code with no per-chip or per-bus gating, so IPQ5332 can
+deliver it as well. AP_VLAN is a software interface type, so no
+interface combination changes are needed.
+
+On a mixed-bus single-wiphy group the effect is wider still, since
+ath12k_mac_get_ifmodes() intersects interface_modes across all radios:
+one IPQ5332 masks AP_VLAN for the QCN9274 radios too.
+
+Advertise AP_VLAN on IPQ5332 as QCN9274 does. With the mode advertised,
+a non-4addr AP_VLAN interface can be created on an AP interface of an
+IPQ5332 + 2x QCN9274 single-wiphy group:
+
+  # iw dev phy0.0-ap0 interface add tvlan0 type __ap_vlan
+  # iw dev tvlan0 info
+  Interface tvlan0
+  	ifindex 19
+  	wdev 0x9
+  	addr 00:03:7f:12:0b:0b
+  	type AP/VLAN
+  	wiphy 0
+  	Radios: 0 1 2
+
+RADIUS-assigned dynamic VLANs were not exercised end to end.
+
+Tested-on: IPQ5332 hw1.0 AHB WLAN.WBE.1.6-01270-QCAHKSWPL_SILICONZ-1
+Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
+
+Signed-off-by: Kamil Bienkiewicz <perceivalpercy@gmail.com>
+Reviewed-by: Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260828005126.1685832-1-perceivalpercy@gmail.com
+Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.y. The commit message says it is
-only cleaning up an unused knob, but in this tree (`v7.3.6`) the code it
-removes crashes the kernel when root writes 0 or 1 bytes to the debugfs
-file. Removing the file is how mainline fixed that crash.
+**Backport `6a0832c986f1` to the checked-out v7.3.6 tree.** The IPQ5332
+hardware table omits a capability that the local ath12k transmit path
+already implements. That omission makes the kernel reject the AP/VLAN
+interface hostapd needs for dynamic per-station VLANs. On a shared
+wireless device, one IPQ5332 also suppresses the capability for its
+QCN9274 peers. The patch applies cleanly, the changed object compiles,
+and the author verified interface creation on the affected three-radio
+configuration. End-to-end RADIUS VLAN operation remains unverified.
+[Upstream commit](https://kernel.googlesource.com/pub/scm/linux/kernel/g
+it/ath/ath/+/6a0832c986f14518645714be87724f13e9d59a95)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject.** Record: "wifi: iwlwifi: mvm:" / "remove" / drop the
-  RSS `indirection_tbl` debugfs write entry.
-- **1.2 Tags.** Record: Author SoB Emmanuel Grumbach (Intel). Committer
-  SoB Miri Korenblit, who sends the iwlwifi patches. One Link: to
-  patch.msgid.link. `Assisted-by: GitHub-Copilot`. There is no Reported-
-  by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
-- **1.3 Body.** Record: it says the knob is unused, and that a static
-  analyser flagged the trailing `memcpy`, which forms a one-past-the-end
-  pointer.
-- **1.4 Hidden fix?** Record: yes, and a different one from the one
-  described. The one-past-the-end report is harmless: it is a zero-
-  length copy. The real bug is that `nbytes = count / 2` is 0 when the
-  write is 0 or 1 bytes. The code then runs `ARRAY_SIZE(...) / nbytes`
-  and `% nbytes`, which is an integer divide-by-zero.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `wifi: ath12k`. Action `advertise`. The patch
+declares `NL80211_IFTYPE_AP_VLAN` for IPQ5332. |
+| 1.2 Tags | `Tested-on` IPQ5332 hw1.0 AHB
+`WLAN.WBE.1.6-01270-QCAHKSWPL_SILICONZ-1` and QCN9274 hw2.0 PCI
+`WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1`. `Signed-off-by` Kamil
+Bienkiewicz `<perceivalpercy@gmail.com>`. `Reviewed-by` Rameshkumar
+Sundaram `<rameshkumar.sundaram@oss.qualcomm.com>`. `Signed-off-by` Jeff
+Johnson `<jeff.johnson@oss.qualcomm.com>`. There are no `Fixes`,
+`Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailers. The
+`Link` trailer points to the [v3 submission](https://patch.msgid.link/20
+260828005126.1685832-1-perceivalpercy@gmail.com). |
+| 1.3 Body | The described failure is `-EOPNOTSUPP` (`-95`) on non-four-
+address AP/VLAN creation. The author shows `iw` successfully creating
+the interface after the change on one IPQ5332 plus two QCN9274 radios.
+The body gives hardware and firmware revisions, but no affected kernel
+release. One detail needs correction for this checkout: mac80211 adds
+the fallback AP/VLAN capability in `ieee80211_register_hw()`.
+`ieee80211_alloc_hw_nm()` sets the separate `WIPHY_FLAG_4ADDR_AP` flag.
+[Registration code](/home/sasha/linux-cve/net/mac80211/main.c:1365) ·
+[Allocation code](/home/sasha/linux-cve/net/mac80211/main.c:862) |
+| 1.4 Hidden fix | The verb “advertise” describes a real correctness
+fix. The missing bit directly controls whether nl80211 permits an
+existing interface-creation operation. [Rejection
+site](/home/sasha/linux-cve/net/wireless/nl80211.c:5163) |
 
-## Phase 2: Diff
+### Phase 2 — Diff
 
-- **2.1 Scope.** Record: one file, `mvm/debugfs.c`. 50 lines are deleted
-  and none added. It removes `iwl_dbgfs_indirection_tbl_write()`, its
-  `MVM_DEBUGFS_WRITE_FILE_OPS` line and its `MVM_DEBUGFS_ADD_FILE`
-  registration.
-- **2.2 Flow.** Record: before, a root write parsed hex, repeated the
-  pattern across the 128-entry table and sent `RSS_CONFIG_CMD` to the
-  firmware. After, the file no longer exists.
-- **2.3 Bug mechanism.** Record: logic/arithmetic bug.
-  - The wrapper in `mvm/debugfs.h:20-26` passes `count = min(count,
-    255)` straight to the handler.
-  - `hex2bin(dst, src, 0)` returns 0, which I checked in
-    `lib/hexdump.c:64-78`.
-  - So `echo -n 1 > .../indirection_tbl` reaches `128 / 0`, which gives
-    a #DE oops.
-  - For `nbytes` from 1 to 127 the copies stay in bounds, so the
-    analyser's report is a false positive.
-- **2.4 Quality.** Record: deleting self-contained static debug code is
-  obviously correct. The only regression risk is that debugfs users lose
-  the knob, and the maintainer says nobody uses it.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`drivers/net/wireless/ath/ath12k/wifi7/hw.c`, with two insertions and
+one deletion. The single hunk changes the IPQ5332 initializer in
+`ath12k_wifi7_hw_params[]`. No function changes. |
+| 2.2 Before and after | Before, IPQ5332 declares station, AP and mesh-
+point modes. After, it also declares AP/VLAN. Registration consumes this
+table, so the effect is visible when userspace queries capabilities or
+requests an interface. [IPQ5332 mode mask](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:665) |
+| 2.3 Mechanism | Capability-reporting error. `ath12k_mac_get_ifmodes()`
+intersects every radio’s mask. With `SW_CRYPTO_CONTROL` set, mac80211
+leaves AP/VLAN advertisement to the driver. The missing bit therefore
+survives through registration and fails the non-four-address creation
+check. [Radio intersection](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/mac.c:14414) · [Interface-type
+check](/home/sasha/linux-cve/net/wireless/util.c:3006) |
+| 2.4 Quality | The edit preserves all existing bits and matches both
+QCN9274 entries. It changes no transmit instructions, locking, firmware
+interface or UAPI. The residual risk is that the new advertisement
+allows traffic on configurations beyond the author’s interface-creation
+test. |
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame.** Record: the pattern logic came in with 43413a975d06e
-  ("iwlwifi: mvm: support rss queues configuration command", 2015-12-31,
-  about v4.5), so the bug is roughly ten years old and present here.
-- **3.2 Fixes: tag.** Record: none; the bug origin is 43413a975d06e
-  above.
-- **3.3 File history.** Record: the file has had unrelated churn (TAS,
-  the `suppress_cmd_error` changes, the d3 test code removal). This is
-  patch 01/15 of an iwlwifi-next batch, and it stands alone.
-- **3.4 Author.** Record: Emmanuel Grumbach is a long-time iwlwifi
-  developer at Intel. The patch went in through the iwlwifi maintainer
-  flow.
-- **3.5 Dependencies.** Record: none.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | All three original IPQ5332 mode lines trace to
+`5fa2fab69f59` (“wifi: ath12k: add ath12k_hw_params for IPQ5332”). The
+commit is absent from v6.15, present in v6.16-rc1 and v6.16, and an
+ancestor of local `HEAD`. The omission dates to the hardware entry’s
+first mainline release, v6.16. |
+| 3.2 Introducing commit | There is no `Fixes` trailer to follow.
+Inspecting the blame-identified commit independently confirmed it
+introduced the IPQ5332 table. |
+| 3.3 File history | `26dd8ccdba4d` introduced ath12k dynamic VLAN
+support. Two relevant follow-ups, `af1c6007a64e` for transmit metadata
+and `a5f95d3d02d9` for multicast duplication, are also ancestors of
+`HEAD`. Neither corrects the IPQ5332 mask. The candidate is a standalone
+patch. |
+| 3.4 Author and maintainer | A path-limited author search through the
+candidate found this as Kamil Bienkiewicz’s only ath12k commit under
+that name. Local `MAINTAINERS` identifies Jeff Johnson as the ath12k
+maintainer. Johnson signed off, and Rameshkumar Sundaram reviewed the
+change. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:22297) |
+| 3.5 Prerequisites | The existing interface type, per-chip masks,
+shared transmit handling and mixed-radio registration logic are present
+locally. No companion commit or backport adjustment is needed. |
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing-list investigation
 
-- **4.1 Submission.** Record: `b4 dig -a` finds a single revision: v1,
-  "[PATCH iwlwifi-next 01/15]", 2026-09-23. The thread has 16 messages
-  (cover letter plus 15 patches) and no replies, NAKs or stable
-  nominations.
-- **4.2 Reviewers.** Record: no review replies on the thread; the
-  committer is Miri Korenblit.
-- **4.3 Bug report.** Record: a lore search turned up "[PATCH iwlwifi-
-  fixes 1/5] wifi: iwlwifi: mvm: debugfs: avoid zero divisor in RSS
-  writer" from the same author, sent 2026-09-30. It adds `if (!nbytes ||
-  nbytes > sizeof(...)) return -EINVAL;`, which confirms the authors
-  knew about the divide-by-zero.
-- **4.4 Related series.** Record: patches 3/5, 4/5 and 5/5 of that fixes
-  series reached mainline (01d682fdd6e3e, b1d515352b883, f77034f1f5b11).
-  Patch 1/5 is not in mainline or in this tree. This removal
-  (b154c5bdb7284, in `v7.4-rc1`) is mainline's only fix for the crash.
-- **4.5 Stable list.** Record: no stable discussion found.
+| Step | Record: |
+|---|---|
+| 4.1 Revisions and review | `b4` and the retrieved mailboxes establish
+v1, v2 and v3. Jeff Johnson requested a rebase of v1. On v2, Rameshkumar
+Sundaram identified that four-address WDS bypasses this capability
+check. The author acknowledged that a concurrent hostapd change
+confounded the original WDS test. V3 kept the v2 code, corrected the
+rationale and added the relevant non-four-address hardware test. The
+newer-revision check returned the same v3 thread. [V1 discussion](https:
+//lore.kernel.org/ath12k/20260728193105.1064227-1-
+perceivalpercy@gmail.com/) · [V2 review](https://lore.kernel.org/ath12k/
+88d5042e-21e2-497c-b86d-3cdf8c0642dc@oss.qualcomm.com/) · [V3 thread](ht
+tps://lore.kernel.org/ath12k/20260828005126.1685832-1-
+perceivalpercy@gmail.com/) |
+| 4.2 Recipients | `b4 dig -w` returned the v2 recipients, including
+Jeff Johnson, `linux-wireless` and `ath12k`. The v3 headers confirm the
+same maintainer and lists, with Sundaram copied explicitly. |
+| 4.3 Bug report | The linked material is the author’s submission and
+hardware result. The evidence establishes successful post-fix interface
+creation on one mixed-radio setup. I found no independent reporter,
+affected-user count or end-to-end RADIUS test in those threads. |
+| 4.4 Series | The maintainer’s v3 reply identifies the submission as
+`1/1`. The revisions are successive versions of the same change.
+[Maintainer reply](https://lore.kernel.org/ath12k/178897666026.2048605.8
+140168520113839058.b4-ty@oss.qualcomm.com/) |
+| 4.5 Stable discussion | The retrieved review threads contained no
+stable nomination or outstanding objection. The direct stable-list query
+returned HTTP 403, and the list-filtered `b4` query returned a server
+error. Separate stable-list discussion remains **unverified** and
+carries no weight in the decision. |
 
-## Phase 5: Code reach
+### Phase 5 — Code semantics and reachability
 
-- **5.1–5.3 Functions and callees.** Record: the only function is the
-  debugfs write handler. It is reached from the `vfs_write` →
-  `_iwl_dbgfs_indirection_tbl_write` wrapper and calls `hex2bin`,
-  `memcpy`, `netdev_rss_key_fill` and `iwl_mvm_send_cmd_pdu`.
-- **5.4 Reachability.** Record: only a write by root to a `0200` debugfs
-  file. That needs `CONFIG_IWLWIFI_DEBUGFS` and an MVM-driven device.
-- **5.5 Similar patterns.** Record: none relevant. `hex2bin` and
-  `netdev_rss_key_fill` are still used elsewhere (`inject_packet`,
-  `inject_beacon_ie`, `fw.c:67`), so the removal leaves nothing unused.
+| Step | Record: |
+|---|---|
+| 5.1 Modified symbols | Only the static `ath12k_wifi7_hw_params[]`
+table changes. |
+| 5.2 Consumers | The Wi-Fi 7 AHB and PCI probe paths call
+`ath12k_wifi7_hw_init()`, which selects a table entry by hardware
+revision. Later, `ath12k_mac_hw_register()` obtains the group mask
+through `ath12k_mac_get_ifmodes()`. These are probe and registration
+paths. [Hardware selection](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:1221) · [Wiphy
+assignment](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/mac.c:14890) |
+| 5.3 Relevant callees | Registration sets `SW_CRYPTO_CONTROL` when the
+group is outside raw mode, then calls `ieee80211_register_hw()`. For
+transmission, the shared `ath12k_wifi7_mac_op_tx()` recognizes dynamic
+VLAN frames and calls `ath12k_wifi7_dp_tx()`. Its software-encrypted
+group-frame handling sets the firmware metadata and RAW/OPEN
+encapsulation and encryption fields without an IPQ5332- or bus-specific
+check. [Registration condition](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/mac.c:15008) · [Transmit
+dispatch](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:1014) · [Metadata
+handling](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c:346) |
+| 5.4 Userspace path | `hostapd_vlan_if_add()` requests an AP/VLAN
+interface. In the kernel, `NL80211_CMD_NEW_INTERFACE` reaches
+`_nl80211_new_interface()`, which calls `cfg80211_iftype_allowed()`.
+With four-address mode clear, the missing bit returns `-EOPNOTSUPP`
+before `rdev_add_virtual_intf()` can reach mac80211’s
+`ieee80211_add_iface()`. Four-address requests consult
+`WIPHY_FLAG_4ADDR_AP` instead. [Hostapd source](https://android.googleso
+urce.com/platform/external/wpa_supplicant_8/+/57c2d39/src/ap/ap_drv_ops.
+c) · [Kernel request path](/home/sasha/linux-
+cve/net/wireless/nl80211.c:5125) |
+| 5.5 Sibling patterns | QCN9274 hw1.0 and hw2.0 both declare AP/VLAN.
+The software-interface check used during interface-combination
+validation already accepts AP/VLAN through the four-address AP
+capability flag when needed. This explains why the patch requires no
+interface-combination edit. [QCN9274 hw1.0](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:394) · [QCN9274
+hw2.0](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:578) · [Combination
+check](/home/sasha/linux-cve/net/mac80211/util.c:4365) |
 
-## Phase 6: This tree
+### Phase 6 — Applicability to this checkout
 
-- **6.1 Buggy code present?** Record: yes. The identical function is at
-  `debugfs.c:1213`, and the 128-entry table is defined at
-  `fw/api/rx.h:902`.
-- **6.2 Backport difficulty.** Record: `git apply --check` succeeds with
-  offsets of 66–68 lines. After applying, no `indirection_tbl`
-  references remain.
-- **6.3 Related fixes already here?** Record: no `!nbytes` guard, so the
-  zero-divisor fix is absent.
+| Step | Record: |
+|---|---|
+| 6.1 Local bug | `git describe HEAD` reports **v7.3.6**, commit
+`1a0388846138`. Its IPQ5332 entry still omits AP/VLAN. |
+| 6.2 Backport difficulty | **Clean apply.** The entire local
+`wifi7/hw.c` has the same Git blob ID as the candidate’s parent,
+`7b86f324b2e68`. `git apply --check --verbose` passed. The patched
+`hw.o` also compiled against this checkout’s configured x86-64 headers
+in a temporary build directory. |
+| 6.3 Equivalent fixes | The file history and current mode mask show no
+equivalent IPQ5332 correction. The local transmit fixes address later
+stages of packet handling and cannot bypass the earlier interface-
+creation check. |
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Subsystem.** Record: an iwlwifi debug interface; IMPORTANT
-  driver, but a PERIPHERAL code path.
-- **7.2 Activity.** Record: the subsystem is very active.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL, hardware-specific.** The changed code
+belongs to the Qualcomm ath12k Wi-Fi 7 driver. The effect can extend
+across radios sharing the IPQ5332’s wiphy. |
+| 7.2 Activity | The 20 most recent local ath12k commits include AHB
+interrupt cleanup, transmit fixes and monitor receive fixes. The driver
+is actively maintained, and the target file still matches the patch
+preimage exactly. |
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Who is affected.** Record: Intel Wi-Fi (MVM) users whose kernel
-  is built with `CONFIG_IWLWIFI_DEBUGFS`.
-- **8.2 Trigger.** Record: root writes 0 or 1 bytes to the file. It
-  reproduces every time, but needs privilege.
-- **8.3 Severity.** Record: kernel oops from a divide error. That is
-  MEDIUM here, because only root can trigger it through debugfs.
-- **8.4 Risk vs benefit.** Record: the benefit is low to medium and the
-  risk is close to zero. The change only deletes code, touches no shared
-  state, and nothing else references what it removes.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Operators of ath12k IPQ5332 access points using
+non-four-address AP/VLAN interfaces, including mixed IPQ5332/QCN9274
+groups. The IPQ5332 probe is part of ath12k AHB support. [AHB device
+match](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/wifi7/ahb.c:31) |
+| 8.2 Trigger | On an affected non-raw-mode wiphy, the rejection is
+deterministic when the AP/VLAN interface is requested. Direct creation
+requires `CAP_NET_ADMIN` in the relevant network namespace. Deployment
+frequency is unknown. [nl80211 command permissions](/home/sasha/linux-
+cve/net/wireless/nl80211.c:19843) · [Capability
+enforcement](/home/sasha/linux-cve/net/netlink/genetlink.c:1186) |
+| 8.3 Failure severity | **MEDIUM.** A required network interface cannot
+be created, blocking setup of dynamic per-station VLANs. The verified
+failure is an operational one. The review provides no evidence of a
+kernel crash, data loss or VLAN isolation breach. |
+| 8.4 Risk versus benefit | **High benefit for affected deployments, low
+regression risk.** One capability bit removes a deterministic setup
+failure. Existing shared transmit support, the QCN9274 precedent and the
+hardware creation test support the change. End-to-end traffic and RADIUS
+assignment are the remaining test limits. |
 
-## Phase 9: Synthesis
+### Phase 9 — Stable decision
 
-- **9.1 Evidence.**
-  - For: a real, reproducible oops present since about v4.5. Mainline's
-    only fix for it is this removal, because the targeted fix was
-    dropped. The patch applies cleanly and only deletes code.
-  - Against: the trigger needs root and a debugfs-enabled build. The
-    commit message misdescribes the bug. Users lose a debugfs file, but
-    debugfs is not ABI.
-- **9.2 Stable rules checklist.**
-  1. Obviously correct and tested: PASS (pure removal, in mainline since
-     `v7.4-rc1`).
-  2. Fixes a real bug: PASS (the divide-by-zero).
-  3. Important issue: PASS, at the low end (an oops, root only).
-  4. Small and contained: PASS (−50 lines, one file).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS.
-- **9.3 Exception category.** Record: none applies.
-- **9.4 Decision.** Record: backport. It is a harmless pick that removes
-  a real crash and is the only upstream fix for it.
+**9.1 Record:** The evidence for backporting is the locally verified
+rejection, the wider shared-radio impact, existing transmit support,
+reviewer confirmation, successful hardware interface creation and an
+exact patch preimage. The evidence limiting confidence is the scope of
+runtime testing. The original WDS observation is excluded from the
+justification. Separate stable-list discussion and deployment prevalence
+remain unverified.
 
-## Verification
+**9.2 Record:** Applying the requested criteria and the checkout’s
+[stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:7):
 
-- [Phase 1] Read the commit tags: no Reported-by, Fixes: or Cc: stable.
-- [Phase 2] Read the wrapper in `debugfs.h:14-27`: it passes `min(count,
-  255)` to the handler.
-- [Phase 2] Read `hex2bin` in `lib/hexdump.c`: it returns 0 when the
-  length is 0, so the divide by `nbytes` is reached.
-- [Phase 3] `git log -S num_repeats`: the code was introduced by
-  43413a975d06e in 2015.
-- [Phase 3] Found the upstream commit as b154c5bdb7284 on
-  `origin/master`; it is in `v7.4-rc1` and later.
-- [Phase 4] `b4 dig -a`: only v1 of the patch exists. `b4 dig -m`: the
-  thread has 16 messages and no replies.
-- [Phase 4] `lei` found the iwlwifi-fixes 1/5 zero-divisor patch. Its
-  subject is not in mainline, and there is no `!nbytes` guard in this
-  tree.
-- [Phase 6] `git describe` shows `v7.3.6`. The patch applies with
-  offsets, and no `indirection_tbl` references remain afterwards.
-- [Phase 5] `hex2bin` and `netdev_rss_key_fill` are still used
-  elsewhere, so the removal leaves nothing unused.
-- UNVERIFIED: why the iwlwifi-fixes 1/5 patch was dropped. The likeliest
-  reason is that this removal superseded it, but I found no message
-  saying so.
-- UNVERIFIED: which distributions build with `CONFIG_IWLWIFI_DEBUGFS`,
-  and whether arbitrary queue indices sent to the firmware cause further
-  problems. Neither affects the verdict.
-- NOT DONE: I did not build the change.
+| Criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | PASS | The bit directly controls the
+failing check. The author tested the corrected operation on hardware,
+and the patched object compiled locally. |
+| 2. Fixes a real user-facing bug | PASS | The kernel rejects an
+interface required by hostapd’s dynamic VLAN path. |
+| 3. Important issue | PASS | A complete configuration operation fails
+on supported hardware and can fail across the shared radio group.
+Functional severity is medium. |
+| 4. Small and contained | PASS | One table entry, one bit, two lines
+added and one removed. |
+| 5. No new feature or API | PASS | The interface type and transmit
+implementation already exist in this tree. |
+| 6. Applies to the local tree | PASS | Identical preimage, successful
+`git apply --check`, successful object build. |
+
+**9.3 Record:** No exception is needed. This qualifies as a driver
+capability-reporting bug for existing hardware.
+
+**9.4 Record:** Backport the upstream change unchanged to this checkout.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the subject in path-limited Git history and read the full
+commit message and trailers. Confirmed the author, reviewer, firmware
+revisions, reported test and test limitation. |
+| 2 | Inspected `git show --numstat --stat` and the complete hunk.
+Confirmed one initializer edit and no function or API changes. |
+| 3 | Blamed the local and upstream-parent lines, inspected the
+introducing and transmit-support commits, and checked ancestry with `git
+merge-base --is-ancestor`. Searched the file and author histories with
+path limits and checked `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w` and `-m` variants. The revision
+listing had partial server errors, so I retrieved and read all three
+revision threads by message ID. The newer-revision lookup returned the
+same v3 mailbox. Direct web access to lore failed, but the retrieved
+mailboxes supplied the review. The separate stable-list search remained
+inconclusive. |
+| 5 | Traced AHB/PCI probe, hardware-table selection, radio-mask
+intersection, mac80211 registration, nl80211 creation, software-
+interface handling and Wi-Fi 7 transmit metadata in local source.
+Checked the hostapd AP/VLAN request against its source and the
+reviewer’s explanation. |
+| 6 | Verified `HEAD` with `git describe` and the Makefile, compared the
+target blob to the upstream parent, and dry-ran the patch. Built the
+exact patched `hw.c` as `hw.o` in a temporary copy and confirmed the
+object contains the Wi-Fi 7 hardware table. This was an object build,
+with no local hardware runtime test. |
+| 7 | Read the driver’s maintainer entry, Kconfig, Makefiles, AHB device
+match and 20 path-limited recent commits. |
+| 8 | Checked the nl80211 command permissions, generic-netlink
+capability enforcement, errno value and both branches of the interface-
+type check. Used the v3 hardware result only for the interface-creation
+outcome it demonstrates. |
+| 9 | Compared the verified behavior, patch size, test coverage and
+clean application against this checkout’s stable rules. RADIUS data-
+plane behavior, user prevalence and any separate stable-list discussion
+were excluded from the verdict. |
 
 **YES**
 
- .../net/wireless/intel/iwlwifi/mvm/debugfs.c  | 50 -------------------
- 1 file changed, 50 deletions(-)
+ drivers/net/wireless/ath/ath12k/wifi7/hw.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c b/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c
-index e6b9896dc4ac3..87060de48df7d 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c
-@@ -1211,53 +1211,6 @@ iwl_dbgfs_scan_ant_rxchain_write(struct iwl_mvm *mvm, char *buf,
- 	return count;
- }
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hw.c b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
+index 7b86f324b2e68..a20c218073449 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/hw.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
+@@ -664,7 +664,8 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
  
--static ssize_t iwl_dbgfs_indirection_tbl_write(struct iwl_mvm *mvm,
--					       char *buf, size_t count,
--					       loff_t *ppos)
--{
--	struct iwl_rss_config_cmd cmd = {
--		.flags = cpu_to_le32(IWL_RSS_ENABLE),
--		.hash_mask = IWL_RSS_HASH_TYPE_IPV4_TCP |
--			     IWL_RSS_HASH_TYPE_IPV4_UDP |
--			     IWL_RSS_HASH_TYPE_IPV4_PAYLOAD |
--			     IWL_RSS_HASH_TYPE_IPV6_TCP |
--			     IWL_RSS_HASH_TYPE_IPV6_UDP |
--			     IWL_RSS_HASH_TYPE_IPV6_PAYLOAD,
--	};
--	int ret, i, num_repeats, nbytes = count / 2;
--
--	ret = hex2bin(cmd.indirection_table, buf, nbytes);
--	if (ret)
--		return ret;
--
--	/*
--	 * The input is the redirection table, partial or full.
--	 * Repeat the pattern if needed.
--	 * For example, input of 01020F will be repeated 42 times,
--	 * indirecting RSS hash results to queues 1, 2, 15 (skipping
--	 * queues 3 - 14).
--	 */
--	num_repeats = ARRAY_SIZE(cmd.indirection_table) / nbytes;
--	for (i = 1; i < num_repeats; i++)
--		memcpy(&cmd.indirection_table[i * nbytes],
--		       cmd.indirection_table, nbytes);
--	/* handle cut in the middle pattern for the last places */
--	memcpy(&cmd.indirection_table[i * nbytes], cmd.indirection_table,
--	       ARRAY_SIZE(cmd.indirection_table) % nbytes);
--
--	netdev_rss_key_fill(cmd.secret_key, sizeof(cmd.secret_key));
--
--	mutex_lock(&mvm->mutex);
--	if (iwl_mvm_firmware_running(mvm))
--		ret = iwl_mvm_send_cmd_pdu(mvm, RSS_CONFIG_CMD, 0,
--					   sizeof(cmd), &cmd);
--	else
--		ret = 0;
--	mutex_unlock(&mvm->mutex);
--
--	return ret ?: count;
--}
--
- static ssize_t iwl_dbgfs_inject_packet_write(struct iwl_mvm *mvm,
- 					     char *buf, size_t count,
- 					     loff_t *ppos)
-@@ -1933,8 +1886,6 @@ MVM_DEBUGFS_READ_WRITE_FILE_OPS(scan_ant_rxchain, 8);
- MVM_DEBUGFS_READ_WRITE_FILE_OPS(fw_dbg_conf, 8);
- MVM_DEBUGFS_WRITE_FILE_OPS(fw_dbg_clear, 64);
- MVM_DEBUGFS_WRITE_FILE_OPS(dbg_time_point, 64);
--MVM_DEBUGFS_WRITE_FILE_OPS(indirection_tbl,
--			   (IWL_RSS_INDIRECTION_TABLE_SIZE * 2));
- MVM_DEBUGFS_WRITE_FILE_OPS(inject_packet, 512);
- MVM_DEBUGFS_WRITE_FILE_OPS(inject_beacon_ie, 512);
- MVM_DEBUGFS_WRITE_FILE_OPS(inject_beacon_ie_restore, 512);
-@@ -2134,7 +2085,6 @@ void iwl_mvm_dbgfs_register(struct iwl_mvm *mvm)
- 	MVM_DEBUGFS_ADD_FILE(fw_dbg_clear, mvm->debugfs_dir, 0200);
- 	MVM_DEBUGFS_ADD_FILE(dbg_time_point, mvm->debugfs_dir, 0200);
- 	MVM_DEBUGFS_ADD_FILE(send_echo_cmd, mvm->debugfs_dir, 0200);
--	MVM_DEBUGFS_ADD_FILE(indirection_tbl, mvm->debugfs_dir, 0200);
- 	MVM_DEBUGFS_ADD_FILE(inject_packet, mvm->debugfs_dir, 0200);
- 	MVM_DEBUGFS_ADD_FILE(inject_beacon_ie, mvm->debugfs_dir, 0200);
- 	MVM_DEBUGFS_ADD_FILE(inject_beacon_ie_restore, mvm->debugfs_dir, 0200);
+ 		.interface_modes = BIT(NL80211_IFTYPE_STATION) |
+ 				   BIT(NL80211_IFTYPE_AP) |
+-				   BIT(NL80211_IFTYPE_MESH_POINT),
++				   BIT(NL80211_IFTYPE_MESH_POINT) |
++				   BIT(NL80211_IFTYPE_AP_VLAN),
+ 		.supports_monitor = true,
+ 		.supports_cong_ctrl_max_msdus = true,
+ 
 -- 
 2.53.0
 
