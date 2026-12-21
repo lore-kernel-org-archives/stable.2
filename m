@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874308;
-	b=x/E40cSgklz+mec7cvRTmEJFi178qB9ekDgS6gSru+FMhO8X9tZdeCo9wNVl8ZW42nEo
-	 ABuHryJS8j/clprcxKISUHcDYVfm+/lxPFmI+4xG4ik5REiZJglTcftRZlJcmq3bOKosF
-	 X4XCpSFxVhP3f64isafr8ciBa68RrjTFGTz9VxtBwgoR7+kD4q8vqA435gnQz62qKjZ1o
-	 XyC5BnqZzbl9EddaESBwlBB4coN3n700n8so91DCX+lx8TaSBqPaxBB4d0xDJTW3GGEUx
-	 kaLq8EAq4cJMPuf0W+QZpKUUTtXdxSHYJ/1L9IP3PmW05oXP64WoVkMPE5dg+DmezbQ==
+	t=1797874304;
+	b=wfid/w45IDNV7ZR1DecuPyvxk1PMjaSWGH5LSwbvceGYDBE1/eA1v917EOjWZ0G6CDjV
+	 R9pQ+vjEmBCI/totne7bFVLk+0PceI+Yr6M3kFEWF0KAsyEV5oxw6IaIM5T8EiE2UPlDn
+	 rG2BiEvoRpwR90J8GRS8xBPqb3eG9nRhvRS5DeQiLdnrTvMzBSordYtPMH8pNztzRy7hJ
+	 xPHvWDq4K0FiW/pMDKoT+RXzYwmP7IQY0No6t39+dwdUD7WQHi0vk5dLAc/1kQkkl5PF+
+	 ZJKJtnYztV+VemFEpmJhHe5wCsutm4P3YxWOY2xEFa4Z+KeitMVyDcBk0OQlsZWcRvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874304;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=5x2KHL6SJ5AfZ8SbsD9O1EBwwub7cpdpPA0d1DD2Aao=;
-	b=OZUzaIC8mqIcyLd6sBsz4DRhWq20905o73HWso3JNndJ8nIt3zNBkxIX/NAeXDHvAlbi
-	 ar4yw9QPfp2p5OmUFZsG/Zhae3RW/6geDmzUQEM2uYwtajosPKFOW6PaKzB4ukZctB5I/
-	 /VAQdWpM3MV2Ov8otHN3DMaK+mcpwr9MUZoTLq5SUt7lm7m6u0qj5qPelzkFKjBWyMFS7
-	 nQJYGJyDyHTXQYkgUf5cPdi8/WpuMyaPsDinNOHOpd7rQn3rXe44kg+sZ0waEpxg8+mA3
-	 MRa2mbIR5CgFiULaRIGI6OI3i/AkWN/+8jscVwYln/sOD5LMqvbA83aXp0TmEP5Xjlw==
+	bh=SYqxNcjmOJh10MAoGuXbXJd73d033yufV0vGR/vcjuE=;
+	b=oVSI4d4/hPxMYjlQWphyTilpfj+mzi6aJqhojNuppwlIKCS57knFvzXVFzAbXJqYEQUH
+	 IvZHwyG3klX0scofouHD7VUHBUqnuAcz3+RkIUoRaVg+zKmLnClAcVzZywPiBoDO7nwzr
+	 u3Q3P8d1jjF/wRg95vSmSKIppBPi70veIfj/0wLDxQyfvvoT6kZf7WY6zOV10VzkTKMpf
+	 NXW2ISMpo44+Nx/66GLIMGJAPinfZI2baIFQf5nTx098Uv9h9rLw4ToReTTdFQlH1SXgO
+	 w9lUMD6sO+qCFPCVOahpDu0b38vOYgX3DuNEGnO22yPNjlftYWTl0Uf3LltjVFKGAsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMT8CmhR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UfIxcfv4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3455B606E10F;
-	Mon, 21 Dec 2026 17:31:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5DF261051F4;
+	Mon, 21 Dec 2026 17:31:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMT8CmhR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8E0A1F000D9;
-	Mon, 21 Dec 2026 17:31:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UfIxcfv4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BF331F000DA;
+	Mon, 21 Dec 2026 17:31:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874307;
-	bh=5x2KHL6SJ5AfZ8SbsD9O1EBwwub7cpdpPA0d1DD2Aao=;
+	s=k20260515; t=1797874303;
+	bh=SYqxNcjmOJh10MAoGuXbXJd73d033yufV0vGR/vcjuE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jMT8CmhRtJXbeiZInvKUqjM12cKCnHghN6TUc2WKOxOSFfLipNql6JKa2d3WKIZRx
-	 e33zIA5PKgayUnwdJcKfymMeXScjA/brCLy+jModhjo098NhJq8tFnbRh5kSxw/kXX
-	 uF9EYWATq74YivWpCXmU3oFuE8EqhWC4QjF0ewoXdK/vPnpPfoAdsxiFEzv/SX0T0Q
-	 hdMhBcJH4zEykynRz0CjwL+gxJ2GSJwf11wW1KYydyCXOS0Mk/4LzeX9ejUfnW+lkI
-	 lj7UVhxa1sN72VuEKLCxWrTcHnnYpzQew0hvxsc65juXPrG/BGol5uuBqggx1C8xZP
-	 UpyLDT6qtpwuQ==
+	b=UfIxcfv4ZFG5WrQDL0FOKZlu86BDIec2WHY2zNOxQdak46KMotFhW/dxlUgqyrS0+
+	 nEXqppSSOS9a757+gmlefh+rLsSpeaayNwAG+a1aseGL337JzFani4g/LGOFpi5sR3
+	 ogXtLSgh/fxBSCwKoOyPkXEOkrK5Dft7tAlARrPek27tD3eM7iBeSJLKC9mLJQL4sk
+	 PYkTa/OXqAFUsHILIkpwyaJx64qlgHI0Hp+Hxh10W9JgCrxqLurpWd9Ol8G1MdYqcT
+	 +tsjfUWcMgBBEL3DEN85U8C/hUrTVKeW5WraKKEKa9K2YW4u+FliuMPb1274quhuF0
+	 3n7qdkj6f02uw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Golla Nagendra <nagendra.golla@amd.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	Sasha Levin <sashal@kernel.org>,
-	michal.simek@xilinx.com,
-	dmaengine@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	a.zummo@towertech.it,
+	shuah@kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: zynqmp_dma: Fix stale kerneldoc comments
-Date: Mon, 21 Dec 2026 11:58:27 -0500
-Message-ID: <20261221171316.1184659-592-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftest: rtc: rtctest: make missing UIEs really skip
+Date: Mon, 21 Dec 2026 11:58:25 -0500
+Message-ID: <20261221171316.1184659-590-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,347 +72,291 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Golla Nagendra <nagendra.golla@amd.com>
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-[ Upstream commit 67bb1c0e00cfd6988bad3c29491b753945431e8a ]
+[ Upstream commit 7980352c78f5aac7160941569826a260c6232589 ]
 
-Correct kerneldoc comments that no longer matched the code.
+Use the proper framework call to mark a test as skipped. Currently, the
+test is considered good, only the printout mentions the skip.
 
-Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260814045616.1661199-5-nagendra.golla@amd.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Link: https://patch.msgid.link/20260916213108.9234-7-wsa+renesas@sang-engineering.com
+Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `67bb1c0e00cf` to the checked-out **v7.3.6** tree under the
-documentation-fix exception. Its generated kernel-doc tells readers that
-runtime resume puts the device into low power and always succeeds. The
-local implementation enables two clocks and can return an error from
-either operation. The patch corrects that contract and the description
-of descriptor recycling. It applies cleanly, and I verified the
-corrected text with the local kernel-doc tool.
+My recommendation is YES for v7.3.6. This is a selftest-only fix: when
+the RTC has no update interrupts, `uie_read` and `uie_select` now report
+SKIP instead of a false PASS. It applies cleanly to this tree on its
+own, and nothing in it runs in the kernel.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: finding |
-|---|---|
-| 1.1 Subject | `dmaengine: zynqmp_dma:` is the subsystem prefix. The
-verb is “Fix.” The stated intent is to bring stale kernel-doc into
-agreement with the driver. |
-| 1.2 Tags | `Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>` ·
-`Reviewed-by: Frank Li <Frank.Li@nxp.com>` · `Link:` to the [original su
-bmission](https://patch.msgid.link/20260814045616.1661199-5-
-nagendra.golla@amd.com) · `Signed-off-by: Vinod Koul
-<vkoul@kernel.org>`. These are all four trailers. |
-| 1.3 Body | The author identifies a mismatch between comments and code.
-The message gives no affected version, reporter, runtime symptom, trace,
-or reproduction procedure. |
-| 1.4 Hidden fix | The diff confirms the stated purpose. Every changed
-line is a comment or a blank line. |
+**Step 1.1 (subject)**
+Record: [selftest: rtc: rtctest] [make … really skip, i.e. correct wrong
+behaviour] [tests that never run are counted as passed; they should be
+counted as skipped]
 
-### Phase 2 — Diff analysis
+**Step 1.2 (tags)**
+Record:
+- Signed-off-by: Wolfram Sang (author) and Alexandre Belloni (RTC
+  maintainer, who applied it).
+- Link: patch.msgid.link/20260916213108.9234-7.
+- No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable tags
+  (no stable tag is expected for a candidate).
 
-| Step | Record: finding |
-|---|---|
-| 2.1 Inventory | One file, `drivers/dma/xilinx/zynqmp_dma.c`, with 6
-insertions and 7 deletions across five hunks. Four hunks edit kernel-doc
-and one removes a blank line. |
-| 2.2 Hunk behavior | **1.** Normalizes the `@idle` field markup and
-removes trailing punctuation. **2.** Describes
-`zynqmp_dma_free_descriptor()` as returning a descriptor to the free
-pool. **3.** Removes a blank line before
-`zynqmp_dma_chan_desc_cleanup()`. **4.** Specifies that
-`zynqmp_dma_chan_probe()` returns zero or a negative error. **5.**
-Corrects the operation, clock effect, and return contract of
-`zynqmp_dma_runtime_resume()`. |
-| 2.3 Mechanism | Two descriptions give materially wrong guidance. The
-descriptor helper moves the parent and its children onto `free_list` and
-increments `desc_free_cnt`. Runtime resume enables the main and APB
-clocks, propagates either enable error, and disables the main clock if
-APB enable fails. [Descriptor helper](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:442) · [Runtime
-resume](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1051) |
-| 2.4 Quality | The new descriptions agree with the local function
-bodies. Both source versions passed `scripts/kernel-doc -Wall -Werror`.
-Comparing the rendered output showed exactly the intended text
-corrections. This establishes a documentation benefit without claiming a
-build failure. |
+**Step 1.3 (body)**
+Record: when the `RTC_UIE_ON` ioctl fails with EINVAL, the test prints
+"skip" and returns, so kselftest records a PASS. The fix calls the
+harness `SKIP()` macro so the result is reported as a skip. No crash, no
+version information. The author's cover letter says patches 1 and 2
+"have been tested on HW".
 
-### Phase 3 — Git history
+**Step 1.4 (hidden fix?)**
+Record: not hidden. This is an open fix for wrong test-result reporting:
+a false PASS.
 
-| Step | Record: finding |
-|---|---|
-| 3.1 Blame | `b0cc417c163719` introduced the driver, including the
-descriptor, `idle`, and probe wording, first released in v4.8.
-`64c6f7da8c2cab` introduced runtime PM with the incorrect resume
-description, first released in v4.16. Both are ancestors of local
-`HEAD`. |
-| 3.2 Fixes target | There is no `Fixes:` trailer to follow. Blame
-identified the origins independently. |
-| 3.3 File history | Local history includes PM rollback
-(`1af5e66d6bb2`), descriptor-allocation cleanup (`dd0d85dfcf77`), and
-probe/remove error handling (`c91df62a47c8`). The candidate was a
-separate documentation patch in the same upstream series. |
-| 3.4 Author | Golla Nagendra also authored those three driver fixes and
-the earlier `zynqmp_dma_remove()` documentation correction,
-`f7e89cba18a1`. Local `MAINTAINERS` names Vinod Koul as DMAengine
-maintainer and Frank Li as reviewer. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:7700) |
-| 3.5 Prerequisites | The candidate introduces no symbol or API and
-names no prerequisite. All documented operations exist locally. The
-unmodified patch passes the local application check. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list research
+**Step 2.1 (inventory)**
+Record: one file, `tools/testing/selftests/rtc/rtctest.c`, +2/−4 lines.
+It changes the `uie_read` and `uie_select` test bodies. Single-file
+surgical change in test code only.
 
-| Step | Record: finding |
-|---|---|
-| 4.1 Submission and review | `b4 dig` found v1 patch 3/6 and v2 patch
-4/8. Both submissions and the commit have the same Git patch ID. Frank
-Li reviewed v1. The automated replies raised possible pre-existing
-issues in cleanup and PM code. Those reports are unverified here and do
-not describe effects of the comment edits. I found no objection to the
-wording or stable nomination in the retrieved discussion. [Frank Li’s
-review](https://lore.kernel.org/r/anStE5woQ3UWc08k@SMW015318) · [V2
-submission](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
-| 4.2 Recipients | `b4 dig -w` identified Vinod Koul, Frank Li, and
-Michal Simek as recipients, along with the DMAengine, ARM kernel, and
-Linux kernel lists, AMD’s Git address, and the author. [Submission
-headers](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
-| 4.3 Bug report | The commit link identifies the patch submission. It
-gives no independent user report, affected-user count, or runtime
-failure attributable to these comments. [Original
-submission](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
-| 4.4 Series | The cover letter identifies patch 4 as the kernel-doc
-correction and describes the allocation, probe, and transfer fixes
-separately. Vinod Koul acknowledged the series. [Cover
-letter](https://lists.openwall.net/linux-kernel/2026/08/14/253) ·
-[Maintainer reply](https://lists.infradead.org/pipermail/linux-arm-
-kernel/2026-September/1168245.html) |
-| 4.5 Stable discussion | The retrieved review and indexed search
-yielded no stable-specific rationale for or against this change. Direct
-stable-archive queries failed, so the wider archive history is
-**unverified** and carries no weight in the verdict. |
+**Step 2.2 (before → after)**
+Record: in both hunks, before the change the code ran `TH_LOG("skip …");
+return;`. The harness `exit_code` stays at PASS, so the test is reported
+as `ok`. After the change it runs `SKIP(return, "update IRQs are not
+supported.")`. That sets `_metadata->exit_code = KSFT_SKIP`
+(`kselftest_harness.h:140`) and returns, so the test is reported as `ok
+… # SKIP`.
 
-### Phase 5 — Code semantics
+**Step 2.3 (mechanism)**
+Record: logic/correctness fix, category (g). The test framework reports
+the wrong result.
 
-| Step | Record: finding |
-|---|---|
-| 5.1 Symbols | The documented symbols are `struct zynqmp_dma_chan`,
-`zynqmp_dma_free_descriptor()`, `zynqmp_dma_chan_probe()`, and
-`zynqmp_dma_runtime_resume()`. The blank-line edit falls between
-`zynqmp_dma_start_transfer()` and `zynqmp_dma_chan_desc_cleanup()`. |
-| 5.2 Callers | `zynqmp_dma_free_desc_list()` and
-`zynqmp_dma_chan_desc_cleanup()` call the descriptor helper. Platform
-probe calls channel probe. Runtime resume is registered in `dev_pm_ops`
-and is also called directly by probe when runtime PM is disabled.
-[Descriptor callers](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:466) · [Completion
-cleanup](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:643) ·
-[PM registration](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:1072) · [Probe
-calls](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1134) |
-| 5.3 Callees | `list_move_tail()` implements descriptor recycling.
-Channel probe can return `-ENOMEM`, `-EINVAL`, or a propagated resource,
-property, or IRQ error before its final `return 0`. Runtime resume
-checks both `clk_prepare_enable()` calls. [Channel
-probe](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:913) |
-| 5.4 Reachability | A completion IRQ schedules the tasklet, which calls
-descriptor cleanup and reaches the recycling helper. Device binding and
-power management reach the other documented functions. The documentation
-defect itself is observable by rendering the file, without hardware,
-privileges, or a timing condition. [IRQ handler](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:737) · [Tasklet](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:776) |
-| 5.5 Similar patterns | The old descriptor summary also appears on
-`zynqmp_dma_issue_pending()`, which actually starts pending work. The
-old resume description duplicates the adjacent runtime-suspend
-description, where disabling clocks and returning zero accurately
-describe the implementation. [Issue pending](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:667) · [Runtime
-suspend](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1027) |
+**Step 2.4 (quality)**
+Record: obviously correct, and it is the same `SKIP()` pattern this file
+already uses for missing devices and alarms. The only behaviour change
+is PASS→SKIP on RTCs without update interrupts. There is no kernel
+runtime risk.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: finding |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The Makefile confirms 7.3.6. All four original comment
-blocks and the extra blank line are present in that revision. |
-| 6.2 Backport difficulty | **Clean apply.** The sole difference in this
-file between the candidate’s parent and local `HEAD` is an unrelated
-label deletion in `zynqmp_dma_probe()`. `git apply --check --verbose`
-passed, and the patch applied to a temporary copy of the local source. |
-| 6.3 Equivalent fix | Local history includes earlier kernel-doc fixes
-for removal and the tasklet. Direct inspection and the pre-patch
-rendering establish that these specific descriptions still need
-correction. |
+**Step 3.1 (blame)**
+Record: the `TH_LOG`+`return` lines came from d8da8665e8e34 ("selftests:
+rtc: rework rtctest", 2018, v4.18). They have been present for years and
+exist in this tree.
 
-### Phase 7 — Subsystem context
+**Step 3.2 (Fixes: tag)**
+Record: there is no Fixes: tag. Following blame instead, the cause is
+d8da8665e8e34, which is in this tree.
 
-| Step | Record: finding |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. Its scope is the
-Xilinx ZynqMP DMA driver, built under `CONFIG_XILINX_ZYNQMP_DMA`. The
-affected audience is readers of that driver’s documentation.
-[Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:720) · [Build
-rule](/home/sasha/linux-cve/drivers/dma/xilinx/Makefile:4) |
-| 7.2 Activity | The latest 20 local commits under `drivers/dma/xilinx/`
-include descriptor, IRQ, probe, and PM work. The misleading descriptions
-predate that recent maintenance, as the line blame confirms. |
+**Step 3.3 (file history)**
+Record: this is patch 2/3 of the series "improve handling of skipped
+tests":
+- 1/3 ec55c6e9c5cfb reworded the SKIP messages. It is cosmetic and
+  **not** in this tree.
+- 3/3 bd55831c0bfc0 applies the same fix to the alarm tests. It was an
+  RFC and is independent of this patch.
+- 82e7babfb39fc, a separate flaky-test fix, is also upstream.
 
-### Phase 8 — Impact and risk
+**Step 3.4 (author)**
+Record: Wolfram Sang is an established kernel maintainer (I2C, Renesas).
+He found these problems while checking RTC drivers. The RTC maintainer
+applied the series.
 
-| Step | Record: finding |
-|---|---|
-| 8.1 Population | Developers and maintainers consulting this driver’s
-source or generated kernel-doc, particularly when investigating
-descriptor reuse or clock-enable failures. |
-| 8.2 Trigger | Reading or rendering the affected documentation exposes
-the incorrect statements deterministically. Runtime frequency and
-unprivileged syscall reachability do not apply to a documentation
-defect. |
-| 8.3 Severity | **LOW.** The observable failure is incorrect technical
-guidance. The patch changes no executable statement. |
-| 8.4 Trade-off | The benefit is modest and directly demonstrated in the
-rendered output. Runtime regression risk is negligible, and the clean
-application requires no backport adjustment. |
+**Step 3.5 (dependencies)**
+Record: none. The diff context includes 1/3's message text, but those
+lines are outside git's 3-line context window. `git apply --check`
+succeeds on v7.3.6 without 1/3 (offset −7 lines).
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list
 
-**9.1 Record:** The evidence for backporting is the incorrect local
-documentation, the verified replacement text, subsystem review, and
-clean application. The limiting consideration is severity: this corrects
-a driver reference and provides no crash, security, or runtime fix.
-Wider stable-list discussion remains unverified.
+**Step 4.1 (thread)**
+Record: `b4 dig` found the series at 20260916213108.9234-*. It is v1
+only, with no later revisions. Sashiko AI review of 2/3: "found no
+issues". On 2026-10-08 the author asked whether 1 and 2 were ready to
+go. Alexandre Belloni said he would take them (discussed at LPC) and
+applied all three on 2026-10-19. There were no NAKs and no objections to
+2/3. Only patch 3/3 was marked RFC as possibly needing discussion.
 
-**9.2 Record:** Applying the requested stable criteria gives the
-following results.
+**Step 4.2 (reviewers)**
+Record: the RTC maintainer handled and applied the series. There are no
+human Reviewed-by tags.
 
-| Criterion | Result | Evidence |
+**Step 4.3 (bug report)**
+Record: there is no external report. The author found it himself on real
+hardware.
+
+**Step 4.4 (series)**
+Record: the three patches are independent. 2/3 stands alone.
+
+**Step 4.5 (stable discussion)**
+Record: none found in the thread.
+
+## Phase 5: Code semantics
+
+**Step 5.1 (functions)**
+Record: the test functions `uie_read` and `uie_select` in rtctest.
+
+**Step 5.2 (callers)**
+Record: the kselftest harness calls them (`TEST_GEN_PROGS = rtctest`).
+CI systems run them through `make kselftest`.
+
+**Step 5.3 (callees)**
+Record: the `RTC_UIE_ON` ioctl. In this tree, `rtc_update_irq_enable()`
+returns −EINVAL when the RTC lacks `RTC_FEATURE_UPDATE_INTERRUPT` or
+`RTC_FEATURE_ALARM` (`drivers/rtc/interface.c:638-644`). That is exactly
+the path the test treats as "unsupported".
+
+**Step 5.4 (reachability)**
+Record: the bad result appears on any system whose RTC lacks update or
+alarm interrupts. This is a common hardware setup.
+
+**Step 5.5 (similar patterns)**
+Record: the alarm tests had the same false-PASS pattern. Patch 3/3 fixed
+it separately.
+
+## Phase 6: This tree
+
+**Step 6.1 (code present?)**
+Record: the tree is v7.3.6. The exact `TH_LOG("skip update IRQs not
+supported."); return;` code is at lines 163–168 and 192–197.
+
+**Step 6.2 (backport difficulty)**
+Record: clean apply, verified with `git apply --check`.
+
+**Step 6.3 (already fixed?)**
+Record: no. The file's history here has no equivalent change.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: RTC kselftests. PERIPHERAL. This is test infrastructure, not
+kernel code.
+
+**Step 7.2**
+Record: low activity. A handful of rtctest commits per year.
+
+## Phase 8: Impact and risk
+
+**Step 8.1 (who is affected)**
+Record: anyone running kselftests (LKFT, KernelCI, distribution QA) on
+stable kernels with an RTC that has no UIE support.
+
+**Step 8.2 (trigger)**
+Record: every run of rtctest on such hardware. Deterministic.
+
+**Step 8.3 (severity)**
+Record: tests that did no work are reported as passing, which hides
+missing coverage from stable CI. LOW–MEDIUM. No runtime kernel impact.
+
+**Step 8.4 (risk vs benefit)**
+Record: benefit low but real: correct test results on stable kernels.
+Risk essentially zero: 2 lines in userspace test code, using a pattern
+already in the same file. Favourable ratio.
+
+## Phase 9: Synthesis
+
+**Step 9.1 (evidence)**
+- For: real misreporting bug, 2018-era code present here, tested on
+  hardware by the author, applied by the maintainer, trivially correct,
+  applies cleanly, no kernel risk. Selftest fixes that correct pass/skip
+  results are regularly taken into stable so that stable CI results are
+  accurate.
+- Against: no crash, corruption or security impact. It only affects
+  test-result accuracy.
+- Unresolved: none that change the verdict.
+
+**Step 9.2 (stable rules)**
+
+| # | Criterion | Result |
 |---|---|---|
-| Obviously correct and tested | PASS | Checked against the
-implementations and rendered before and after with warnings treated as
-errors. |
-| Fixes a real bug affecting users | PASS | The generated reference
-gives readers incorrect descriptor semantics and an incorrect runtime-
-resume contract. |
-| Fixes an important runtime issue | FAIL | Documentation severity is
-low. |
-| Small and contained | PASS | One driver file, 6 insertions and 7
-deletions. |
-| No new features or APIs | PASS | Only kernel-doc and whitespace
-change. |
-| Applies to this tree | PASS | The exact patch passed the dry run and
-applied to a copy of v7.3.6 source. |
+| 1 | Obviously correct and tested | PASS (hardware-tested per the cover
+letter; trivial) |
+| 2 | Fixes a real bug | PASS (false PASS on hardware without UIE) |
+| 3 | Important issue | FAIL in the strict sense (test-reporting only),
+within the usual selftest-fix allowance |
+| 4 | Small and contained | PASS (+2/−4, one file) |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to this tree | PASS (verified) |
 
-**9.3 Record:** The documentation-fix exception specified for this
-review applies. The corrections to descriptor recycling and resume error
-handling establish a concrete benefit beyond the punctuation and
-whitespace edits.
+**Step 9.3 (exception category)**
+Record: none formally. It is closest to the low-risk test/build-
+correctness fixes that stable accepts.
 
-**9.4 Record:** Include the patch in this tree on that documentation
-merit.
+**Step 9.4 (decision)**
+Record: zero regression risk and a real correctness fix to the tree's
+own selftest results. Backport.
 
-### Verification
+## Summary
+- **What it fixes:** on RTCs without update-interrupt support,
+  `uie_read` and `uie_select` printed "skip" but were recorded as PASS.
+  Stable CI users therefore saw coverage that never ran.
+- **Stable rules:** obviously correct, small, no new feature, applies
+  cleanly. Severity is low, but the risk is nil because only selftest
+  userspace code changes.
+- **Dependencies:** none. The cosmetic 1/3 is not needed. 3/3 is an
+  independent sibling covering the alarm tests and is worth considering
+  on its own.
 
-- **Phase 1.** Located the commit with a subject search restricted to
-  the driver path. Read its subject, body, author, and complete trailers
-  with `git log`.
-- **Phase 2.** Used `git show --numstat --patch`, read all five hunks
-  and their surrounding function bodies, and ran `git diff --check`.
-  Confirmed one file, the 6/7 line counts, and comment-only changes plus
-  one blank line.
-- **Phase 3.** Ran line-range `git blame` against both the candidate
-  parent and `HEAD`. Inspected both originating commits and checked
-  ancestry against `HEAD` and adjacent release tags with `git merge-base
-  --is-ancestor`. File-, function-, and author-scoped history
-  established the related work.
-- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and saved-
-  thread modes. Read the v1 review and v2 thread, checked the public
-  mailing-list copy, and compared both emailed patches with the commit
-  using `git patch-id --stable`. Direct Lore access returned HTTP
-  errors. The saved threads verified the review history. The separate
-  stable-list search remains inconclusive.
-- **Phase 5.** Semcode was unavailable. Used `git grep` and read the
-  driver’s call sites, callback registrations, error returns, list
-  operations, clock calls, and neighboring comments.
-- **Phase 6.** Checked the tag, Makefile, `HEAD` hash, and driver blob.
-  Compared the candidate parent with the local file, ran `git apply
-  --check --verbose`, and applied the patch to a temporary copy. The
-  checkout’s driver file remained unchanged.
-- **Phases 7–8.** Read Kconfig, Kbuild, `MAINTAINERS`, and the last 20
-  commits scoped to the Xilinx DMA directory. Ran `scripts/kernel-doc
-  -Wall -Werror` on both local-source copies. Both exited zero without
-  diagnostics. The output diff verified the corrected `idle`,
-  descriptor, probe, and resume descriptions.
-- **Phase 9.** Compared those findings with the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8) and the documentation exception in the request.
-  Validation covered the changed documentation. No kernel build or
-  hardware test was performed.
+## Verification
+- [Phase 1] Read the commit message: only SoB and Link tags. The cover
+  letter says patch 2 was tested on hardware.
+- [Phase 2] Diff: two hunks replace `TH_LOG`+`return` with `SKIP(return,
+  …)`. Confirmed in `kselftest_harness.h:133-143` that `SKIP` sets
+  `exit_code = KSFT_SKIP`.
+- [Phase 3] `git blame`: lines 163–168 come from d8da8665e8e34 (2018).
+- [Phase 3] `git log` upstream: series is ec55c6e9c5cfb (1/3),
+  7980352c78f5a (2/3), bd55831c0bfc0 (3/3). `git merge-base --is-
+  ancestor ec55c6e9c5cfb HEAD` returned 1, so 1/3 is absent from this
+  tree.
+- [Phase 4] `b4 dig -a`: v1 only. Saved the thread with `b4 dig -m` and
+  read it:
+  - Sashiko found no issues.
+  - Belloni said "I'll take the patches", then "Applied, thanks!" on
+    2026-10-19.
+  - No NAKs.
+- [Phase 5] `drivers/rtc/interface.c:638-644`: `rtc_update_irq_enable`
+  returns −EINVAL without the UIE or ALARM feature, so the skip path is
+  real.
+- [Phase 6] `git describe HEAD` = v7.3.6. The local file has the unfixed
+  code. `git apply --check` succeeds (offset −7).
+- UNVERIFIED: how many stable CI labs currently run rtctest on RTCs
+  without UIE. This doesn't drive the verdict.
 
 **YES**
 
- drivers/dma/xilinx/zynqmp_dma.c | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ tools/testing/selftests/rtc/rtctest.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
-index 56464b6dc283f..41620facab31d 100644
---- a/drivers/dma/xilinx/zynqmp_dma.c
-+++ b/drivers/dma/xilinx/zynqmp_dma.c
-@@ -208,7 +208,7 @@ struct zynqmp_dma_desc_sw {
-  * @irq: Linux IRQ number, or -1 when not registered
-  * @is_dmacoherent: Tells whether dma operations are coherent or not
-  * @tasklet: Cleanup work after irq
-- * @idle : Channel status;
-+ * @idle: Channel status
-  * @desc_size: Size of the low level descriptor
-  * @err: Channel has errors
-  * @bus_width: Bus width
-@@ -435,7 +435,7 @@ zynqmp_dma_get_descriptor(struct zynqmp_dma_chan *chan)
- }
+diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc/rtctest.c
+index 8047d9879039c..edc97bbd6a1a7 100644
+--- a/tools/testing/selftests/rtc/rtctest.c
++++ b/tools/testing/selftests/rtc/rtctest.c
+@@ -163,8 +163,7 @@ TEST_F_TIMEOUT(rtc, uie_read, NUM_UIE + 2) {
+ 	rc = ioctl(self->fd, RTC_UIE_ON, 0);
+ 	if (rc == -1) {
+ 		ASSERT_EQ(EINVAL, errno);
+-		TH_LOG("skip update IRQs not supported.");
+-		return;
++		SKIP(return, "update IRQs are not supported.");
+ 	}
  
- /**
-- * zynqmp_dma_free_descriptor - Issue pending transactions
-+ * zynqmp_dma_free_descriptor - Return a descriptor to the free pool
-  * @chan: ZynqMP DMA channel pointer
-  * @sdesc: Transaction descriptor pointer
-  */
-@@ -617,7 +617,6 @@ static void zynqmp_dma_start_transfer(struct zynqmp_dma_chan *chan)
- 	zynqmp_dma_start(chan);
- }
+ 	for (i = 0; i < NUM_UIE; i++) {
+@@ -192,8 +191,7 @@ TEST_F(rtc, uie_select) {
+ 	rc = ioctl(self->fd, RTC_UIE_ON, 0);
+ 	if (rc == -1) {
+ 		ASSERT_EQ(EINVAL, errno);
+-		TH_LOG("skip update IRQs not supported.");
+-		return;
++		SKIP(return, "update IRQs are not supported.");
+ 	}
  
--
- /**
-  * zynqmp_dma_chan_desc_cleanup - Cleanup the completed descriptors
-  * @chan: ZynqMP DMA channel
-@@ -908,7 +907,7 @@ static void zynqmp_dma_chan_remove(struct zynqmp_dma_chan *chan)
-  * @zdev: Driver specific device structure
-  * @pdev: Pointer to the platform_device structure
-  *
-- * Return: '0' on success and failure value on error
-+ * Return: 0 on success and negative error code on failure
-  */
- static int zynqmp_dma_chan_probe(struct zynqmp_dma_device *zdev,
- 			   struct platform_device *pdev)
-@@ -1042,11 +1041,11 @@ static int __maybe_unused zynqmp_dma_runtime_suspend(struct device *dev)
- }
- 
- /**
-- * zynqmp_dma_runtime_resume - Runtime suspend method for the driver
-+ * zynqmp_dma_runtime_resume - Runtime resume method for the driver
-  * @dev:	Address of the device structure
-  *
-- * Put the driver into low power mode.
-- * Return: 0 always
-+ * Enable device clocks.
-+ * Return: 0 on success and failure value on error
-  */
- static int __maybe_unused zynqmp_dma_runtime_resume(struct device *dev)
- {
+ 	for (i = 0; i < NUM_UIE; i++) {
 -- 
 2.53.0
 
