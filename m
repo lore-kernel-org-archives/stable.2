@@ -1,96 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797886320;
-	b=EY5lasirba+k2LQxPjsz37c13KKUwFxAkffaN3rtzRNnSRqQXGf/9W1wODqBBlOKLZ8h
-	 TNlTlPQHwxNvCdJe9wBxt/nR+JO0H54NwHoSGVcakUBp0T2IA4Q+irEoIw/nKayjItzc5
-	 eUi2tPLfdtWFGoLFRtSxklWdJFdcDEGzFCF/E67lcbJpVqK79GyHwWwdpY+F1PdETuNel
-	 hq5uRbG5D5lMoNC6NZmreF71JuLSvTXtqL5Y+8NK38l4s2UP5xS55TIhsQgiUmDpgkH7I
-	 vEA9OTWLnGd6Fl9/1yN1l6H8vFZ00WV0/GNw7/PBj4p1sVstOCRHn7gxoA9zXNCjz6w==
+	t=1797886545;
+	b=BujCNndy+19uTB0Km8TBsv/uXr1mmyMWorwEbdDzPQCxGTqoWvLvfA3sFALeyiBEmKAc
+	 9CWzT1TImln/WsKpFiU1n7wepmjzba40xdar4sqZC3E5cKDVY4psV47nypJA4K89w7VHQ
+	 hVMGBCEii1qJ0kEMyZWfgHpBCOOT4chqueIA0olMAdD/SNbzKjnxNCq7q0SQtn1xmgvxF
+	 tNCR6zJ4+yAMyQn433QC3uKsuBG1x0U/jkTMY1D7uvklIx6lgJEPeVuO9TdAP289Qdp0m
+	 lHbDk8Z64USrv3Fr0Rr4AtJj63gyfot/0c0DMP67tjzZnZeHHYPYLdatMPxPqNhAibQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797886320;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=TwQRhh8B6nfYrOfIrOWFWgJ8CC3+2ylmU1OOP8oJb2k=;
-	b=c1+n4YSyYXS9+y480bCNqXlieNsW1p8EJBuTJ+woLz+Blc3+8NaI7/4e5DaeekLoXWFB
-	 WfydAk5IhMxE5as3K8N9UdiJZ9r5OSMdqpHciJeQvjExIsnN9rc1CGPEJbiERPkpfA3hB
-	 kWNUZw7te3DAGHTsoZkO+fUFF3Mjl1NubmPHAjyJ0q8hi3XKg+zyW2hTfSBOWU8LE7ymd
-	 fGvfKD7T3iqCkSuevBVYyZwhMfHLj3pNzeCmkLMfo3y15Qkksbm59TePTB/egVQ/rwX8o
-	 iMPO8kB/EtTKc+zhkcvPdHkKc7CwJdglbm2EE/m9LB19rfxNAX+EE+T0HXo7pn0jLvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797886545;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=+tHR4cQ6CI0VOWO48vrLZpkIbkkXTNg+ZezGrlgiECs=;
+	b=eZ9aWPp8RBgecsRyExXfFuNoHd30flwnSYRRQqWYQy32vbQOSrNPEMtB5cU/c9HDc1bL
+	 v9F0FJ/0L5ifXQ4ppEXiZSPLyK9pyRKlpPWIKFilPerzbz6axhwJWi9+YZ/joIAbF2Jjq
+	 L7aziAF/iquDSJIHURDs5rFG+KZQmuihbNWcKV3wkBPrHas+do2I0cw9nCFh1PO9HKdaG
+	 4nw5ExoS6WR3/c1RHVxukZrFPtfnx4K56LphUI2jrH8MEDLLwwjmiFT2cHFcppDlaShW2
+	 va8Hmf92jEEvdUy6dgnV0KKIN/l5fEJECgL4PcWJEiHC/AdmN0DX/WvT41erOlguL9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ionos.com;
-	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=GyHzMZKC;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d0O74gpb;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SDq8b9hG;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F8E606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 20:51:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54F8E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24D06606A333
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 20:55:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24D06606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=GyHzMZKC
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so830575e9.1
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 12:51:59 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d0O74gpb;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SDq8b9hG
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLJdpRi1452335
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 20:55:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	+tHR4cQ6CI0VOWO48vrLZpkIbkkXTNg+ZezGrlgiECs=; b=d0O74gpboHv8GPCq
+	3Av4JFzjpuqROhCsS6OxoOofqoZl3ECFL3rniu/FwWMv7jKbdoeMGArWrWIzZ0SQ
+	X6CW8jHW0l/vQPn9NNW4S7+g8uiRyf/vGXuk8hV9ymznE1xk0NrDs/9jYpi2r4Lj
+	yufeMg+hBk+mdyuESuLlHRWsNJ/Fs2Ygz8Kz0vKxJHvcmWvyyobsaW6jMzDn7cyD
+	jxjEoXsrjB3tvH8eDS5WYiEyfDnZXsWDqdl4hYo1RrcQm5dF1dqmkjckhU99mohs
+	GM4m/MSeXE7WM+eC1T/O1I6AKTJGZivgr0i1JWk4fMbHgLikGLm5Ph9aFxAzzQuo
+	svaESw==
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq2nu28kr-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 20:55:44 +0000 (GMT)
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5d5e0a8cdso53238c88.0
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 12:55:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ionos.com; s=google; t=1797886318; x=1798491118; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TwQRhh8B6nfYrOfIrOWFWgJ8CC3+2ylmU1OOP8oJb2k=;
-        b=GyHzMZKCZEBD3jDlHs9om19F/qEtgk9jJystp6ZsUhRUk23ytXDQ/w1YNEHwj5XoUU
-         7eZIDTdzkiCKqerYP0ywxVhSZuHA4FtjbYLF/rXIjrW9VXaH2g469u3rwmzql7N/FSmw
-         LZ01YJRZC8A6/HHVUfQd44KRj5dox1IbAIN1pZ3j2Q1N1jRfDsL6SysnRx6+6ayBnvx/
-         lV7D95NgJ6peHY7j7Nc3jon8sQUaPHuRcg2CNqbWc4mScbOMXuYg1Vw43UhziWL3j2Mv
-         w8vDggBryPYmFeTSmXKx6PNmHmOCaBFJ0MDySJK/b6VxDQY9dG9ZVKEI+RnLqEEwpmLs
-         QvLg==
+        d=oss.qualcomm.com; s=google; t=1797886543; x=1798491343; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+tHR4cQ6CI0VOWO48vrLZpkIbkkXTNg+ZezGrlgiECs=;
+        b=SDq8b9hG8b7kmLARFzZu28g/urhZhke2ODzJPRA4tMNTI1gyFjOI4FfHX3xF2WaeOd
+         2yUkw4TbrUQfgwzCnfDZNG6sH/I3Wx5N5mE0posnzD3veJYTS5U3jEpNwMSARWSPa3Gy
+         4UJt9xleqmYZ2DP1CMaT1qK1Wfyb+dVkO9NnHXikt2c1R+Vu0lrd06y7FlV4wShg0gO6
+         DPd+ZBQovrpyupjFrhbS7NXgIC808kJMr6Pn+P3BPkRcWCfET2qaD2Pvgd83xdWNpIxo
+         bClx5hYamhqpUM/snclTsHsbR7GKdWpLFkb1jloqh/0lf+wngsoj1t3C7UhpG48ft27y
+         cw0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797886318; x=1798491118;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797886543; x=1798491343;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TwQRhh8B6nfYrOfIrOWFWgJ8CC3+2ylmU1OOP8oJb2k=;
-        b=J5Qx5TVK7F0pJV/JxA6DbZxU8Us7H7voMmvnxrtqTEBCaVWdOobE8bGL9mNZ13tTs5
-         cXwrkFnIzxGrJNqGDoL5NdDbVQXD0/H9lMxF6gjkpWflEmwmFRepDk4Y8R6J/jwp1WHi
-         e4mKFu6WeOzeqxuv8xlOJtg4wG/eFTGb+vYCXjbNLTPwxcJFpQcFlNqexYMZbPB2cQwY
-         E+7+yqgI/nL4ooOO0vzJoAKPGkcZOsEXW7Chv2ezOTUF/0j8PmXyUbXnpMnNlRej44a+
-         pUZL4+7Q4zOkHAWClIjSdH8dMnmRGle5CK0rL1V27WkCl7QHpVXgNLArX+VaPyct84WD
-         +CFg==
-X-Forwarded-Encrypted: i=1; AL+hErFc7RDNTOylSifdt7yzg3p/lY7Of8Flz5yliyiHg3irYGFzSXxY1IEIUtiaD3sPh4iohCjz+tU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIogljsUyDO5DBCKdojqQlpL9vsB+0BO7hlP6Oc42wfyXL30lT
-	l7fC3ZTfxIa/ZPG0tUrivwGuZu2+dhZGitDBrr1j09+wj0MRctBeifWzhaSyFZC/0fw=
-X-Gm-Gg: AZFdTZfY1gyW6gIzOhkjkilF1a99g1x8NCXq0CG3uTQJIdfuTMW8Kx07zucx0DRhK7D
-	jK2SF0AJF6hPR20pH8xlTY0GikVQfVZh2fX3YrWQMITcdsQoaHGSh27K0Md786QQB0yLHwT6PAX
-	fy4zgqLYYnEpGHRxCb9xQxshZImBZZcHnivU6/sTwnuET/dub0mFoVLmP01ZsBcL3zeFol0nu8b
-	G297MAnAShALmKpMWVJltET8uFSRyWRWwjC1/UrBU1L41/yxKmmWEcDE47I/EsARVp1AGYCu2/A
-	FvLA0573LzxzI4dBi5r9JblS7XLis90GDseahu5FlPBLBzY7X+oIJfWalMgE3nthK0caiVK9OW6
-	84MW2OJxs5KAEXJp4cvbQ7OJsmZlle19AUYxuBwIJeWK2wZ4o00uVEEuFiMr2Q/fTdjbCEq1Dca
-	UGFeobpYEBiWkuwikT5Scpbz+vduHGj5mDfxIBuBiGPISksSn5kynESYQ5RmzSbLz0vBIsTQzng
-	oZSsp7zL9MgcCwdTcuSLC4ZsraetpZ2//gE14Ep9KhBDm1RXrHzIqlJXGppdo5J9zSRgdYPvqeK
-	BqzMGM2HtAwyhxCoAHIjp/4IqyCvJG5nv39+2lZsS9/iDAj+37PRQi7buq5Uhpr0nAP0KQKJroT
-	F2FSi6jnvQVTaSpjwzc3Dtmx1hvJay3F0rSZIhCRdNX2NzuWv5Lgzk2+PDHnmfcIGJ8jQ4psi6w
-	==
-X-Received: by 2002:a05:600c:c107:b0:4bd:c114:f278 with SMTP id 5b1f17b1804b1-4bdcf8a16f6mr226515e9.17.1797886317730;
-        Mon, 21 Dec 2026 12:51:57 -0800 (PST)
-Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad3e6esm206733445e9.2.2026.12.21.12.51.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 12:51:57 -0800 (PST)
-From: Max Kellermann <max.kellermann@ionos.com>
-To: David Howells <dhowells@redhat.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Christian Brauner <brauner@kernel.org>
-Cc: Max Kellermann <max.kellermann@ionos.com>,
-	stable@vger.kernel.org,
-	netfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org
-Subject: [PATCH] netfs: don't enter FS reclaim from the collectors
-Date: Mon, 21 Dec 2026 21:51:48 +0100
-Message-ID: <20261221205151.915740-1-max.kellermann@ionos.com>
-X-Mailer: git-send-email 2.53.0
+        bh=+tHR4cQ6CI0VOWO48vrLZpkIbkkXTNg+ZezGrlgiECs=;
+        b=ZEJdMu9r+pX84Xbl5LkhCLzrS0m1Gsxzw443Hh+43B+rfDaleGCDfaiXKXk5uhmc9G
+         F0k+k9F34Pgc5ap8ZtlR0DiOpCQZgT0MJmwPGrGD6+dUidjTCXhZ1nztvMPOKye1g4+T
+         cQiSMahCNHJ4ily6KuMQLEs6vBE8COualvvetUUE7r/uX4PoQxTtYuqigJfJ6g4WJRI2
+         LRrCeZb7qacsW6ZyLExc57Sv13LLMnmgH3vI4W5ByWIdgm+YhEsoFu+RA33Sz4Oj2htd
+         jfMf+pySXJt6zsoNCQGRFyMD0a7Fp4XQE6MNcjl77/pbyvbnRw/9d7AOvgksqaG5UwVE
+         4v9Q==
+X-Forwarded-Encrypted: i=1; AL+hErGayF2rogoDXw1dP434hmU+yV/DD9H1qJizJffJFWnVc9Aamt/XpjFQdoUKpCPYvw5jbQEWePY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGsAkOHRwL9jk6xUfk8mhKLPNyCFY36Prs2t9usMTs/ksmOn2S2
+	g4ILvrCq6ctHBjrQNHgVnYr8RQ/g+ORY9dAm1NmVZlzy7gsB0jT+MBK5ew2SrK/61qGBAxWeiDa
+	mn+9VizFZI0PLpHgfG/aIBP4aC80z6SYfnTITgnsddlKRWgaPatQ5XASwtEE=
+X-Gm-Gg: AZFdTZcO28qvzfFeWJcMXFXJmoghdEKd2wgQjauNXEgECXO0zL/bPak2uhpJEBk3Q8l
+	/ca3rqgtsvGapUW3U3cH36zFkW/M/ws8cr/nyMya0DuOwNyrsB1xbST9GGzMf1RTrppH1vonLYD
+	VIg6rsKnifm3r+AMYyaKQYOHnpS9p6iRcs5rOCw30kcpk8q75WzRdll//kxPNQyJHzaTn7t8Lhj
+	PVu++tjf07H0rSLucld18Tl+s81h3OXwbPEhjuD00GYcqHqAznelUu0N2rCDmWHen3c/PU6hcu1
+	2RfkOxoOzdXWJ0fipXgYZhm6Bm2j0OPeooQGDnbTQtByZSKyM4CNK+uW0cCjHHkm/WIN23dGWcd
+	oIS1PXtEKogkovrJl4L38ySuQah6FNtZzjQEfyFSkiZPyVaCImLYGjFxOTeZ4kJZiqTGzm3/o2U
+	UceMw6BpJU0zPM2Z1K08vZQRBMhSl93UyYWwlWln0=
+X-Received: by 2002:a05:7022:b052:20b0:1b5:f642:c9ac with SMTP id a92af1059eb24-1c1c3519bd8mr7843453c88.19.1797886543305;
+        Mon, 21 Dec 2026 12:55:43 -0800 (PST)
+X-Received: by 2002:a05:7022:b052:20b0:1b5:f642:c9ac with SMTP id a92af1059eb24-1c1c3519bd8mr7843429c88.19.1797886542726;
+        Mon, 21 Dec 2026 12:55:42 -0800 (PST)
+Received: from [10.62.37.63] (i-global254.qualcomm.com. [199.106.103.254])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb45204sm26811486c88.6.2026.12.21.12.55.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 12:55:42 -0800 (PST)
+Message-ID: <7a3f240a-2cdd-4f65-80dd-1d532ba51f4e@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 12:55:41 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,134 +116,131 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: qcom: camss: Fix frame height clamping for
+ line-based video nodes
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Todor Tomov
+ <todor.too@gmail.com>, Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        stable@vger.kernel.org
+References: <20261221-fix-camss-height-clamping-v1-1-08f4bd28eec4@oss.qualcomm.com>
+Content-Language: en-US
+From: Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>
+In-Reply-To: <20261221-fix-camss-height-clamping-v1-1-08f4bd28eec4@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA1MSBTYWx0ZWRfX822hwqyW7R77
+ I3GLLE3EvSyap7Kv2jgS8hLdRDZEzYFmShUqn4Q6C56EFd3oFKyYnffSP1h3HRXo7OOK1BQHSrV
+ 4tV0UGpcKzkBGWdfkeTd+SNSVxDoS0AFRRitOeWYDPBq3iqvF/F842nh0/H2qJTN7h4SOmB4dkj
+ AzOHPG06YJVTJbWN2owjM8iMWQPFekv8TEJIVixipLsqMUdBLYlyGWr4WVpgF79xBViV3bC8zwc
+ 3OGgL9qYj0LSNynoahMRk/6urTtEmYQRqNyGT49bgW02jXMi6QTIU1bK4hnuVRCdchLxTU6vT+7
+ B6jSy/W6rmtAQN5e5x6hM6iV2dPEl7VfPwMPZ3bjqyYQfmeAiML0YNhMLdA8jRwtQBGhVEBoqjx
+ h4EdMNqy/HxKa+2o4Y4e/umsZzjHI5noutISEf4yL9nvoqFv+AFY4De9OnjsKN3jwkDji2WYQMI
+ WaaI/xRNjEX+cD9hdRQ==
+X-Proofpoint-ORIG-GUID: _ug26QPXk1xj0BoDeUFNMqk1uGYudnD5
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA1MSBTYWx0ZWRfXwFqRXOtMt9DM
+ NGWZYyR2LR/IY8KDlAda2BCLnnyUZce7IrHL8T5b4/ovqCCQjhWiGSu4ALHsbQc+TabfXw6eHbH
+ 8WDyO4WGiScmz9BQqEfKGSzzHnTRyL8=
+X-Authority-Analysis: v=2.4 cv=XaccX455 c=1 sm=1 tr=0 ts=6b299250 cx=c_pps
+ a=kVLUcbK0zfr7ocalXnG1qA==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=c92rfblmAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=o6_F7G54ZOg0XrE7OcEA:9
+ a=QEXdDO2ut3YA:10 a=vr4QvYf-bLy2KjpDp97w:22 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-GUID: _ug26QPXk1xj0BoDeUFNMqk1uGYudnD5
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_06,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 priorityscore=1501 spamscore=0 phishscore=0 suspectscore=0
+ malwarescore=0 lowpriorityscore=0 bulkscore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210051
 
-With PG_private_2 copy-to-cache, the read collector unlocks the folios
-to be copied and appends them to the copy request, but their cache
-writes are only issued later (when a subrequest is full, or at the end
-of the read), and PG_private_2 stays set until they complete.  The copy
-request's write collector ends PG_private_2 and may reissue short cache
-writes.  Both make GFP_KERNEL allocations (subrequests, the rolling
-buffer, the cachefiles kiocb, read retries) while such folios are
-pending.  Direct reclaim can then reach netfs_release_folio(), which
-waits for PG_private_2 on a folio that only this thread would ever
-finish.  The thread deadlocks in an uninterruptible wait.
+Hi Loic,
 
-This happens easily when collecting inline in the app thread of a
-memcg near its limit, as memcg reclaim scans the very folios that
-thread has just read.
+On 12/21/2026 7:41 AM, Loic Poulain wrote:
+> __video_try_fmt() unconditionally clamps the requested frame height to
+> CAMSS_FRAME_MAX_HEIGHT_RDI (8191), while for line-based (PIX) video
+> nodes the plane sizeimage is capped to CAMSS_FRAME_MAX_HEIGHT_PIX (4096)
+> lines.
+> 
+> A line-based node can therefore accept a height of up to 8191 lines
+> with buffers only sized for 4096 lines. As pix_mp->height is later used
+> to program the VFE write master, the hardware can DMA past the end of
+> the buffer and corrupt memory.
+> 
+> Compute the maximum height once, based on the node type, and use it for
+> both the height and the sizeimage clamping.
+> 
+> Fixes: 7b4aff6f8104 ("media: camss: vfe: Support for frame padding")
+> Cc: stable@vger.kernel.org
+> Link: https://sashiko.dev/#/bug/linux-3a25c105-f8a3-4839-9583-7899449acf5a
+> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+> ---
+>   drivers/media/platform/qcom/camss/camss-video.c | 8 +++++---
+>   1 file changed, 5 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/media/platform/qcom/camss/camss-video.c b/drivers/media/platform/qcom/camss/camss-video.c
+> index 678d1cae8dae..02f339ace4a3 100644
+> --- a/drivers/media/platform/qcom/camss/camss-video.c
+> +++ b/drivers/media/platform/qcom/camss/camss-video.c
+> @@ -476,6 +476,8 @@ static int video_g_fmt(struct file *file, void *fh, struct v4l2_format *f)
+>   static int __video_try_fmt(struct camss_video *video, struct v4l2_format *f)
+>   {
+>   	unsigned int alignment = video->bpl_alignment;
+> +	u32 max_height = video->line_based ? CAMSS_FRAME_MAX_HEIGHT_PIX :
+> +					     CAMSS_FRAME_MAX_HEIGHT_RDI;
+>   	struct v4l2_pix_format_mplane *pix_mp;
+>   	const struct camss_format_info *fi;
+>   	struct v4l2_plane_pix_format *p;
+> @@ -494,7 +496,7 @@ static int __video_try_fmt(struct camss_video *video, struct v4l2_format *f)
+>   						  1, 65528);
+>   			sizeimage[i] = clamp_t(u32, p->sizeimage,
+>   					       bytesperline[i],
+> -					       bytesperline[i] * CAMSS_FRAME_MAX_HEIGHT_PIX);
+> +					       bytesperline[i] * max_height);
+>   		}
+>   
+>   	for (j = 0; j < video->nformats; j++)
+> @@ -515,7 +517,7 @@ static int __video_try_fmt(struct camss_video *video, struct v4l2_format *f)
+>   
+>   	pix_mp->pixelformat = fi->pixelformat;
+>   	pix_mp->width = clamp_t(u32, width, 1, CAMSS_FRAME_MAX_WIDTH);
+> -	pix_mp->height = clamp_t(u32, height, 1, CAMSS_FRAME_MAX_HEIGHT_RDI);
+> +	pix_mp->height = clamp_t(u32, height, 1, max_height);
+>   	pix_mp->num_planes = fi->planes;
+>   	for (i = 0; i < pix_mp->num_planes; i++) {
+>   		bpl = pix_mp->width / fi->hsub[i].numerator *
+> @@ -541,7 +543,7 @@ static int __video_try_fmt(struct camss_video *video, struct v4l2_format *f)
+>   						  1, 65528);
+>   			p->sizeimage = clamp_t(u32, p->sizeimage,
+>   					       p->bytesperline,
+> -					       p->bytesperline * CAMSS_FRAME_MAX_HEIGHT_PIX);
+> +					       p->bytesperline * max_height);
+Is my understanding correct that pix_mp->height represents the image 
+height (i.e, number of Y rows only, in NV21 for ex)? If yes, this image 
+size clamping based on that looks incorrect, if this is a V4L2 memory 
+plane consisting of all the image planes (Y and VU)? Do we need to do 
+the clamping based on fi->vsub as well, like this function is doing 
+above? Btw, this seems to have existed before as well but we could 
+consider fixing this, if we intend to fix the buffer overrun fully.
+>   			lines = p->sizeimage / p->bytesperline;
+>   
+>   			if (p->bytesperline < bytesperline[i])
+> 
+> ---
+> base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+> change-id: 20261221-fix-camss-height-clamping-4f1dadacb4fe
+> 
+> Best regards,
+> --
+> Loic Poulain <loic.poulain@oss.qualcomm.com>
 
-Run the collectors in a memalloc_nofs scope, both in the workers and
-when collecting inline in the app thread.  netfs_release_folio()
-does not wait without __GFP_FS.
-
-Fixes: ee4cdf7ba857 ("netfs: Speed up buffered reading")
-Cc: stable@vger.kernel.org
-Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
----
- fs/netfs/misc.c          | 9 ++++++++-
- fs/netfs/read_collect.c  | 7 +++++++
- fs/netfs/write_collect.c | 5 +++++
- 3 files changed, 20 insertions(+), 1 deletion(-)
-
-diff --git a/fs/netfs/misc.c b/fs/netfs/misc.c
-index a0cc248a284d..b99257e86162 100644
---- a/fs/netfs/misc.c
-+++ b/fs/netfs/misc.c
-@@ -7,6 +7,7 @@
- 
- #include <linux/swap.h>
- #include <linux/rmap.h>
-+#include <linux/sched/mm.h>
- #include "internal.h"
- 
- /*
-@@ -306,6 +307,8 @@ static int netfs_collect_in_app(struct netfs_io_request *rreq,
- 				bool (*collector)(struct netfs_io_request *rreq))
- {
- 	bool need_collect = false, inactive = true, done = true;
-+	unsigned int nofs;
-+	bool collected;
- 
- 	if (!netfs_check_rreq_in_progress(rreq)) {
- 		trace_netfs_rreq(rreq, netfs_rreq_trace_recollect);
-@@ -337,7 +340,11 @@ static int netfs_collect_in_app(struct netfs_io_request *rreq,
- 		return 0; /* Sleep */
- 
- 	__set_current_state(TASK_RUNNING);
--	if (collector(rreq)) {
-+	/* See netfs_read_collection_worker(). */
-+	nofs = memalloc_nofs_save();
-+	collected = collector(rreq);
-+	memalloc_nofs_restore(nofs);
-+	if (collected) {
- 		/* Drop the ref from the NETFS_RREQ_IN_PROGRESS flag. */
- 		netfs_put_request(rreq, netfs_rreq_trace_put_work_ip);
- 		return 1; /* Done */
-diff --git a/fs/netfs/read_collect.c b/fs/netfs/read_collect.c
-index 75c8874ec459..77daf3722d5a 100644
---- a/fs/netfs/read_collect.c
-+++ b/fs/netfs/read_collect.c
-@@ -10,6 +10,7 @@
- #include <linux/fs.h>
- #include <linux/mm.h>
- #include <linux/pagemap.h>
-+#include <linux/sched/mm.h>
- #include <linux/slab.h>
- #include <linux/task_io_accounting_ops.h>
- #include "internal.h"
-@@ -530,14 +531,20 @@ bool netfs_read_collection(struct netfs_io_request *rreq)
- void netfs_read_collection_worker(struct work_struct *work)
- {
- 	struct netfs_io_request *rreq = container_of(work, struct netfs_io_request, work);
-+	unsigned int nofs;
- 
- 	netfs_see_request(rreq, netfs_rreq_trace_see_work);
- 	if (netfs_check_rreq_in_progress(rreq)) {
-+		/* The collectors issue and complete PG_private_2 cache writes;
-+		 * FS reclaim could wait on those folios.
-+		 */
-+		nofs = memalloc_nofs_save();
- 		if (netfs_read_collection(rreq))
- 			/* Drop the ref from the IN_PROGRESS flag. */
- 			netfs_put_request(rreq, netfs_rreq_trace_put_work_ip);
- 		else
- 			netfs_see_request(rreq, netfs_rreq_trace_see_work_complete);
-+		memalloc_nofs_restore(nofs);
- 	}
- }
- 
-diff --git a/fs/netfs/write_collect.c b/fs/netfs/write_collect.c
-index 532f44af83be..270fa619ea75 100644
---- a/fs/netfs/write_collect.c
-+++ b/fs/netfs/write_collect.c
-@@ -10,6 +10,7 @@
- #include <linux/fs.h>
- #include <linux/mm.h>
- #include <linux/pagemap.h>
-+#include <linux/sched/mm.h>
- #include <linux/slab.h>
- #include "internal.h"
- 
-@@ -512,14 +513,18 @@ bool netfs_write_collection(struct netfs_io_request *wreq)
- void netfs_write_collection_worker(struct work_struct *work)
- {
- 	struct netfs_io_request *rreq = container_of(work, struct netfs_io_request, work);
-+	unsigned int nofs;
- 
- 	netfs_see_request(rreq, netfs_rreq_trace_see_work);
- 	if (netfs_check_rreq_in_progress(rreq)) {
-+		/* See netfs_read_collection_worker(). */
-+		nofs = memalloc_nofs_save();
- 		if (netfs_write_collection(rreq))
- 			/* Drop the ref from the IN_PROGRESS flag. */
- 			netfs_put_request(rreq, netfs_rreq_trace_put_work_ip);
- 		else
- 			netfs_see_request(rreq, netfs_rreq_trace_see_work_complete);
-+		memalloc_nofs_restore(nofs);
- 	}
- }
- 
--- 
-2.53.0
+Thanks,
+Vijay.
 
