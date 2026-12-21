@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873306;
-	b=XnMytNJsroQeAWs4Uv8hCmmD2BOMjnQiAeyMMpG4nM20DX2uAsLuj+yWAinQ2McLTfAR
-	 P3/qR+avMvUClR5rp5skaaUB/Ncq9at4vKPZbxb/U2E+JTm9EyV8XrFhmDdOMbcyWqd86
-	 vOcCDjJEZ5pjIV5IBicPHDXpEDXM10T/wkR/Ifp5x++bw3npeajx3ouoKR0n0xF266gtK
-	 pcndJa1p3+d1+gpNtoXFYwH9qOQfvSLxY67YU2kFVf0qDrK0CskH9x2vB+lt8TiC3sv3B
-	 SVwHALHcyXjgR5bfAEI0T2R57uiUBbOpQo1ravW1GHDSyxQMd3YONaSNQJHkqO6cAiQ==
+	t=1797873302;
+	b=ZuLbw0g3Eg4U3PyOvURlz8XjIJIDXczKk/kcBhXg8IacW6LdyvfHIt4sdeO7Y6cQw1Kv
+	 92116IJ2czWckVko9fma/CKmELjTlmgqW57PLDiGddEGuyGjX6UvDlNwRzIlEsLl4JYL0
+	 63cOyKxbOZe5afbdyKtXmvSSf01AwhqnUA3fnlinqC/jOTUy0dyICvTlsBFLFqFdNbifU
+	 i+nivQOqOXuGAVtXzcCJEGCYbZth6MvykYgKJqE82OWnr7JmVEC3CVhfaHUO/v2cJ35Ib
+	 WuwJICiSGatxIhJ7hu5kS94tVYwep/cEv8TU4JBm4M2sj7DfIDSnuSZBLIB4lKCI0qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873306;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873302;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=tOvv5p8srwtjf4+RIJu3V0mT3fHTvEXCS8r0cXlr1sc=;
-	b=xcKwUTEGGGl0p4Q0ATPN0RjINWTdAu8v7hrzdYZNPpqQE08z+s9UC8XA7kfGLgBrMIw7
-	 YlLQZF95+7JHCHfN7rGstkJ5XdPr8DS0bP8L8G4uLHrHkKEZ/zNSngGmZ0QozIpX1HGDO
-	 nYHVPPtaNjpNssOTxRxCoJE+SvEcR72akuh9XsymaRDi9wviFclYiS9+pqJdNfLuuAPfE
-	 Y6kMRNW1w83MOOhUHWsZb7eG9rZB6LvGI45chW8kO0l6DVLh6rUSNaR2/PXwLjJxBsM9Q
-	 sjOvnQgG312MrGPLACb/xF0cW/4vy/nsVEIKu+8cpj1svX3N1+ltoPiishZ7VrNy9zA==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=hZOcIZz4kUdWLIAM4aHM71bnv4Lbers4aAGcrrbKpaw=;
+	b=5Yy1WIZnmex9k0i8S1Jlp9hipRD7318RsR0wRZtrz7kWhV1fXpGfMMcTX51PVCghQNZQ
+	 IDGQvrwjX8xispVNfMGXQ2asxiCTrClcUXNsR7GT3ScsW9YKtgOPM4/HUsV3P8UzWoX5S
+	 tkVbi9b1RGeDjkl2T2mGUiYHhYP6G1+L6gE8RDKFXmzr3bBgX3dN1Og1FcYlK8vOr8XaS
+	 GZuwN7ZEbZqaCd+t3vU5VkivVEKqyvAXqBgSAN3UzvPCY+CRjrmrXnZyqN3S53AeDalj0
+	 dZdDncL+E5ATaFpLoniz4HeN3GUQNP9/o0GjJQjI5vjsaP7q8DuMDU76HjPhb23OxNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QcmYwKz0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EF6d7sME;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A54F606A686;
-	Mon, 21 Dec 2026 17:15:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 824EC606CB94;
+	Mon, 21 Dec 2026 17:15:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QcmYwKz0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FACE1F000DA;
-	Mon, 21 Dec 2026 17:15:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EF6d7sME
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A3E01F000DB;
+	Mon, 21 Dec 2026 17:15:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873305;
-	bh=tOvv5p8srwtjf4+RIJu3V0mT3fHTvEXCS8r0cXlr1sc=;
+	s=k20260515; t=1797873302;
+	bh=hZOcIZz4kUdWLIAM4aHM71bnv4Lbers4aAGcrrbKpaw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QcmYwKz052St1bikMxAeV0GwdAGWMNSg8vel1heeqZN12kYinmJaUyLOTJrdjZTg7
-	 jzi6jnBMGE1xb208ZwPzMyqe/HSCVUMdy9qA2CCMnB+YnX/mGJT/rcKxiuRVduS/QU
-	 euzNe8EMdXJ95qJAfwFdlHz3Wp8kQX5bX0q1Iisyi6BIaMocD+BW4OhoCzQp9rJ7vq
-	 h198ZlLlhWW+Z/9dog0FKO7tmIEQkOPqV+n54h4UI/uoV3ikiSp9CaZ4qHeKTNkAEx
-	 UINeyIgRvi4JDJHoBMErA2CzuCrutGoe3Of0cCeU1t0iAntVhv2u+2Zk7XBDhac4aw
-	 Q96AxFmiy8IYA==
+	b=EF6d7sMEUf3e2yu2qUjCOJRJewRm1PT1eOv8h6QZwALa2Ve/ehrK9S8EUFuFoDr+6
+	 nvkXx0SmzmPLW8hXwNt8WkQiO2MXx7jbh2BEun5g6t/G4VTuW0jwCjbI4L16frnEMK
+	 o/wcGsTDGH+GDU1u3Kk0ozU/oz1Eb2LiA1ZN+uOIM2gfyZOUC75B32Z10XSLOimKOB
+	 xzgjIZQO8u+3tGdJ5j7T2xBNf7yZ7hPYFxN55JOLmzdvRleaG+hggIEJ2wG+SQqA0W
+	 6+eOOwX32XGpR5UIwZvZwApkyzss4hcm6G4D3hGybZHH/SB5BkwySxAelEUnCCAdjV
+	 Ddhj4u/lL+Itw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: =?UTF-8?q?Mert=20Erdo=C4=9Fan?= <mrterdo75@gmail.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	xiyou.wangcong@gmail.com,
-	jiri@resnulli.us,
-	shuah@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests: tc-testing: add duplicate action delete batch test
-Date: Mon, 21 Dec 2026 11:49:34 -0500
-Message-ID: <20261221171316.1184659-59-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: hp-wmi: Add Victus 16-d1xxx board 8A26 support
+Date: Mon, 21 Dec 2026 11:49:32 -0500
+Message-ID: <20261221171316.1184659-57-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,204 +65,265 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Jamal Hadi Salim <jhs@mojatatu.com>
+From: Mert Erdoğan <mrterdo75@gmail.com>
 
-[ Upstream commit 044ad3c90d9d2df2c5cb3325ae17b4e9603a311f ]
+[ Upstream commit 42ae226dee4e506bec95f497421b3235a66a4341 ]
 
-tca_action_gd() takes one reference per nested TCA_ACT_TAB entry while
-tcf_action_delete() consumes two per slot, so three duplicate
-TCA_ACT_INDEX entries in one RTM_DELACTION free the action mid-walk and
-the next slot dereferences it.  Assert a duplicate batch is rejected and
-the action survives.
+The Victus 16-d1xxx ships with at least two DMI board names. 8A25 is
+already listed in victus_thermal_profile_boards, but 8A26 is not, so
+on those machines the driver falls back to the generic thermal policy.
+Selecting a platform profile then never issues the Victus performance
+mode WMI call (HPWMI_SET_PERFORMANCE_MODE via HPWMI_GM), and the
+firmware keeps the GPU's +15 W configurable TGP offset disabled.
 
-Conditions to recreate the bug:
-  tc actions add action pass index 1
-  tc actions delete action gact index 1 action gact index 1 \
-                     action gact index 1
+Add 8A26 to the list so these machines use the same Victus thermal
+profile path as 8A25.
 
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
-Link: https://patch.msgid.link/QDISC-K1TH.v1.r3.20261012134653-2@mojatatu.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Assisted-by: claude-opus-5-5
+Signed-off-by: Mert Erdoğan <mrterdo75@gmail.com>
+Link: https://patch.msgid.link/20261015-hp-wmi-victus-8a26-v2-1-3a9e40e00e64@gmail.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: "selftests: tc-testing: add duplicate action delete batch
-test" (upstream 044ad3c90d9d), checked against the local v7.3.6 tree
+I've finished checking the code, history and lore thread. The verdict is
+YES: this is a one-line board-ID addition for hardware the driver
+already supports.
 
-### Phase 1: Commit message
-- **1.1 Subject:** `selftests: tc-testing:`. The verb is "add". It adds
-  a regression test for a duplicate-action RTM_DELACTION batch.
-- **1.2 Tags:** SoB from Jamal Hadi Salim (net/sched maintainer). SoB
-  from Jakub Kicinski (net maintainer). One Link: to patch.msgid.link.
-  There are no Fixes:, Reported-by: or Cc: stable tags, as expected for
-  a test patch.
-- **1.3 Body:** It describes the kernel bug. `tca_action_gd()` takes one
-  reference per TCA_ACT_TAB slot, but `tcf_action_delete()` drops two
-  per slot. Three duplicate indices therefore free the action mid-walk,
-  and the next slot uses it after free. The test checks that such a
-  batch is rejected and that the action survives.
-- **1.4 Hidden fix?** No. This is test-only. It is the regression test
-  for a UAF fix.
+## Phase 1: Commit message forensics
 
-### Phase 2: Diff
-- **2.1:** One JSON file, about 33 lines added. It appends test `8135`
-  to `tc-tests/actions/batch-delete.json`. No kernel code changes.
-- **2.2:** Setup adds `gact pass index 1`. The test deletes index 1
-  three times in one batch and expects exit 255. It then expects `index
-  1 ref 1 bind 0`.
-- **2.3:** This is a test for a refcount/UAF fix (category c/d) and does
-  not fix anything itself.
-- **2.4:** I traced the expected result against the in-tree fix:
-  - Slot 0 takes a reference.
-  - Slot 1 finds a duplicate, drops its own reference and returns
-    -EINVAL.
-  - `tcf_action_put_many()` then drops slot 0's reference.
-  - The refcount ends at 1, which matches the pattern.
+**Step 1.1.** Record: [platform/x86: hp-wmi] [Add] [add DMI board name
+8A26 to the Victus thermal profile board list]
 
-  There is no runtime risk.
+**Step 1.2.** Record:
+- Upstream commit: 42ae226dee4e5 (in `platform-drivers-x86-v7.4-1`).
+- Author: Mert Erdoğan.
+- Reviewed-by and Signed-off-by: Ilpo Järvinen, the pdx86 maintainer.
+- Link: patch.msgid.link/20261015-hp-wmi-victus-8a26-v2-1-…
+- Assisted-by: claude-opus-5-5.
+- There is no Fixes:, Reported-by: or Cc: stable tag. Missing Fixes: and
+  Cc: stable is expected for this review. The lore thread carries a
+  `Tested-by: Ege Kundakçıoğlu` (on patch 2/2, the 88EE board).
 
-### Phase 3: Git history
-- **3.1:** The bug comes from 16af6067392c ("implement reference counted
-  action release"). That commit is the Fixes: target of the kernel patch
-  and dates from v5.1, so it is in this tree.
-- **3.2:** The companion kernel fix f67b3ed1308d is already in 7.3.y as
-  d6c2174294977. The duplicate check is present at
-  `net/sched/act_api.c:2059-2070`.
-- **3.3:** The test's context is the previous entry, from 14c5eb685cdef
-  ("test action batch deletion failure cleanup"). That commit is in
-  v7.3.
-- **3.4:** The author is the tc maintainer. This is patch 2/2 of his
-  series, and 1/2 is the fix.
-- **3.5:** Its only dependencies are the kernel fix and 14c5eb685cdef,
-  and both are present. `git apply --check` succeeds on this tree.
+**Step 1.3.** Record: The Victus 16-d1xxx ships with board name 8A25 or
+8A26, and only 8A25 is listed. On 8A26 the driver uses the generic
+thermal policy, so selecting a platform profile never issues
+`HPWMI_SET_PERFORMANCE_MODE` via `HPWMI_GM`. The user-visible symptom is
+that "performance" leaves the GPU's +15 W cTGP offset disabled. The
+cover letter measured the GPU power limit at 60 W unpatched and 75 W
+patched in performance mode on an RTX 3050. The firmware feature only
+works on these machines through an acpi_call workaround.
 
-### Phase 4: Mailing list
-- **4.1:** I fetched the thread with lei (msgid
-  `QDISC-K1TH.v1.r3.20261012134653-2`). It is "[PATCH net 2/2 repost3]",
-  posted 2026-10-12.
-- **4.2:** The patchwork bot shows Jakub applied both patches to
-  netdev/net: 1/2 as f67b3ed1308d and 2/2 as 044ad3c90d9d. It went to
-  the net tree, which carries fixes.
-- **4.3:** The kernel fix credits Sashiko (gemini) as reporter and
-  quotes a refcount underflow / UAF splat.
-- **4.4:** The series has two patches. The fix is already backported
-  here; this test is the missing half.
-- **4.5:** I did not search stable@ separately.
+**Step 1.4.** Record: This is not a hidden memory-safety fix. It is a
+hardware-enablement / quirk-table entry for an existing driver path, and
+the behaviour is wrong without it on real hardware.
 
-### Phase 5: Code semantics
-- `tca_action_gd()` is reached from `tc_ctl_action()` (RTM_DELACTION),
-  so the path the test exercises is reachable from userspace netlink.
-- The test ID `8135` is not used anywhere else in tc-testing.
+## Phase 2: Diff analysis
 
-### Phase 6: Local tree
-- **6.1:** The fix is in this tree, so the test will pass here.
-- **6.2:** The patch applies cleanly; `git apply --check` succeeds.
-- **6.3:** The test itself is not in the tree yet. The only commit
-  touching batch-delete.json is 14c5eb685cdef.
+**Step 2.1.** Record: One file, +1/−0, in the static array
+`victus_thermal_profile_boards[]`. It is a single-line, surgical change.
 
-### Phase 7: Subsystem
-- net/sched tc-testing selftests. This tree already carries many tc-
-  testing regression tests that pair with net/sched fixes.
+**Step 2.2.** Record: Before, `is_victus_thermal_profile()` returns
+false on 8A26, so `thermal_profile_setup()` picks the generic
+`hp_wmi_platform_profile_ops`. After, it returns true, so the driver
+uses `platform_profile_victus_ops`. The set path is
+`platform_profile_victus_set_ec()` → `omen_thermal_profile_set()` →
+`hp_wmi_perform_query(HPWMI_SET_PERFORMANCE_MODE, HPWMI_GM, …)`. The
+probe also offers QUIET, BALANCED and PERFORMANCE, and the power-source
+notifier re-applies the profile.
 
-### Phase 8: Impact and risk
-- It affects only people running the tc-testing selftests.
-- Benefit: it gives regression coverage in 7.3.y for a UAF fix that has
-  already been backported, so a bad future backport to act_api.c would
-  be caught.
-- Risk: essentially none, since it is a JSON test file only.
+**Step 2.3.** Record: (h) Hardware workaround, a DMI board-ID table
+entry. 8A26 joins the code path already used by 8A25 (same laptop
+family) and 88F8.
 
-### Phase 9: Synthesis
-**For:**
-- It is the companion test of a fix that is already in this tree.
-- It applies cleanly and has no runtime risk.
-- It came from the maintainer and went through net.
-- Stable routinely takes selftests that go with backported fixes.
+**Step 2.4.** Record: The change is obviously correct and only takes
+effect when DMI_BOARD_NAME is exactly "8A26". I confirmed with grep that
+8A26 appears in no other table: not omen, not victus_s, not
+feature_boards. Regression risk to other machines is zero.
 
-**Against:**
-- It does not fix a bug by itself.
+## Phase 3: Git history
 
-**Stable rules:**
-1. Correct and tested: PASS
-2. Real bug: PASS (it tests a real UAF fix)
-3. Important: PASS (the bug it covers is a UAF)
-4. Small: PASS
-5. No new features: PASS
-6. Applies to this tree: PASS
+**Step 3.1.** Record: The array came from 2515e54267c98, "Add thermal
+profile for Victus 16-d1xxx" (v6.5 merge window). It is present in this
+tree.
 
-**Exception category:** a selftest that accompanies a backported fix.
+**Step 3.2.** Record: No Fixes: tag to follow. Functionally the omission
+dates back to 2515e54267c98, which listed only 8A25.
 
-### Verification
-- [Phase 1] Parsed the tags: two SoBs (Jamal, Jakub) and a Link:. No
-  Fixes: or Reported-by: on the test itself.
-- [Phase 2] Read the diff: one new JSON test, id 8135, about 33 lines.
-- [Phase 3] `git describe`: v7.3.6.
-- [Phase 3] `git show d6c2174294977`: this is upstream f67b3ed1308d, it
-  is in 7.3.y, and its Fixes: target is 16af6067392c.
-- [Phase 3] Read `tca_action_gd()` at act_api.c:2028-2093. The duplicate
-  rejection and the `tcf_action_put_many()` error path match the
-  expected `ref 1 bind 0`.
-- [Phase 3] 14c5eb685cdef (the context commit) is an ancestor of v7.3.
-- [Phase 4] lei thread: 3 messages. The patchwork-bot reply confirms
-  both patches were applied to net, with the test as 044ad3c90d9d.
-- [Phase 6] `git apply --check` on the original patch succeeded.
-- [Phase 6] `grep '"8135"'` finds no ID collision in tc-testing.
-- UNVERIFIED: I did not run tdc.py locally.
+**Step 3.3.** Record: The file has had many recent board-ID additions
+(8A17, 8A43, 8D88, 8BB3, 8BA9, 8BAA, Victus 15-fb0xxx). The sibling
+patch ae4710d689c86 (88EE) is a separate, independent one-liner. This
+commit stands alone.
+
+**Step 3.4.** Record: The author is a new contributor. The patch was
+reviewed and applied by the subsystem maintainer.
+
+**Step 3.5.** Record: No prerequisites. `git apply --check` on v7.3.6
+succeeds (hunk at line 236, offset −3).
+
+## Phase 4: Mailing list
+
+**Step 4.1.** Record: `b4 dig -a` shows v1 on 2026-10-07 and v2 (series
+0/2 with 88EE) on 2026-10-15. v2 only shortened the changelogs and
+merged the two patches into one series; the applied version is the
+latest. The cover letter has test data (nvidia-smi power limits, and
+behaviour after replugging AC) from the patched module built on 7.2.9.
+Ilpo's b4-ty applied both, with no objections or NAKs. There was no
+explicit stable nomination.
+
+**Step 4.2.** Record: Sent to Hans de Goede and Ilpo Järvinen, Cc
+platform-driver-x86 and LKML. The maintainer reviewed it.
+
+**Step 4.3.** Record: No bug tracker link. The real-hardware problem is
+documented in the cover letter, with numbers from the author and a
+tester.
+
+**Step 4.4.** Record: The 2/2 sibling (88EE) is an independent board-ID
+addition and not needed for this one.
+
+**Step 4.5.** Record: No stable-specific discussion found. As precedent,
+the similar board addition b49027f170171 (OMEN 8A17) is already in this
+7.3.y tree.
+
+## Phase 5: Semantic analysis
+
+**Step 5.1.** Record: Data only; the effect is through
+`is_victus_thermal_profile()`.
+
+**Step 5.2.** Record: Callers are `thermal_profile_setup()`,
+`hp_wmi_platform_profile_probe()`, the resume path and the init code at
+lines 3006 and 3030 (hwmon/powersource notifier). They run at probe and
+at profile change.
+
+**Step 5.3.** Record: `omen_thermal_profile_set()` makes the WMI GM 0x1A
+query, the same as on 8A25.
+
+**Step 5.4.** Record: Reachable on 8A26 hardware through the sysfs/ACPI
+platform_profile interface (power-profiles-daemon and similar).
+
+**Step 5.5.** Record: The same pattern has been applied many times for
+other Omen/Victus boards.
+
+## Phase 6: Local tree
+
+**Step 6.1.** Record: The tree is v7.3.6.
+`victus_thermal_profile_boards[]` lists 88F8 and 8A25, and 8A26 is
+missing, so the problem exists here.
+
+**Step 6.2.** Record: Clean apply (offset −3).
+
+**Step 6.3.** Record: No other fix for 8A26 is present.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: drivers/platform/x86/hp, a laptop vendor driver.
+PERIPHERAL, but used on a widely sold consumer laptop line.
+
+**Step 7.2.** Record: Very active, with frequent board-ID additions that
+are routinely taken into stable.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Only HP Victus 16-d1xxx owners whose board name is
+8A26.
+
+**Step 8.2.** Record: Triggered every time on those machines whenever a
+platform profile is selected.
+
+**Step 8.3.** Record: The failure mode is a firmware feature never being
+enabled (about 15 W less GPU power in performance mode) and the wrong
+profile set offered. There is no crash. Severity is LOW-MEDIUM as
+functional hardware misbehaviour, the typical quirk/ID category.
+
+**Step 8.4.** Record: Benefit is moderate for the affected users. Risk
+is close to zero: one string, exact DMI match, using an existing and
+tested code path. The ratio is favourable.
+
+## Phase 9: Synthesis
+
+**For backporting:**
+- A board-ID quirk entry for an existing driver path; this exception
+  category is routinely accepted.
+- One line, maintainer-reviewed, and tested on real hardware with
+  measured results.
+- Applies cleanly.
+- A similar entry (8A17) is already in this 7.3.y tree.
+
+**Against backporting:** No crash or security impact. It is a hardware-
+enablement fix.
+
+**Unresolved:** None material.
+
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS.
+2. Real bug: PASS (the firmware performance mode is never set on 8A26).
+3. Important: PASS under the device-ID/quirk exception.
+4. Small: PASS (+1 line).
+5. No new feature or API: PASS (an existing path enabled for one more
+   board).
+6. Applies: PASS.
+
+**Exception category:** Device ID / DMI quirk-table addition to an
+existing driver.
+
+## Verification
+- [Phase 1] Parsed the tags in the provided message and in upstream
+  42ae226dee4e5 (`git show`): Reviewed-by and SoB from Ilpo; no Fixes:
+  or Reported-by:.
+- [Phase 2] Diff is +1 line in `victus_thermal_profile_boards[]`. `grep
+  8A26` in the local file shows it is absent from every other table.
+- [Phase 2/5] I read `is_victus_thermal_profile()` (line 1915),
+  `platform_profile_victus_set_ec()` (line 1959),
+  `omen_thermal_profile_set()` (line 830, issues
+  `HPWMI_SET_PERFORMANCE_MODE` / `HPWMI_GM`) and the ops selection in
+  `thermal_profile_setup()`. This confirms the path the commit message
+  describes.
+- [Phase 3] `git log -S` shows the array came from 2515e54267c98
+  (`platform-drivers-x86-v6.5-1`).
+- [Phase 3] The upstream commit is in `platform-drivers-x86-v7.4-1`, and
+  its sibling ae4710d689c86 is independent.
+- [Phase 4] `b4 dig -a`: v1 on 2026-10-07, v2 on 2026-10-15, and the
+  applied version is v2. In the thread mbox, the cover letter has test
+  data and Ilpo's b4-ty applied both, with no objections.
+- [Phase 6] `git describe HEAD` gives v7.3.6. The array lacks 8A26, and
+  `git apply --check` succeeds (offset −3).
+- [Phase 6] `git merge-base --is-ancestor` shows b49027f170171 (OMEN
+  8A17 board addition) is in this tree, a precedent for this kind of
+  entry in 7.3.y.
+- UNVERIFIED: I did not test on 8A26 hardware myself; I relied on the
+  author's and tester's results in the cover letter.
+
+This is a one-line DMI board-ID addition that routes an existing laptop
+variant through the driver path its twin (8A25) already uses. It fixes
+real, measured misbehaviour on that hardware, carries no risk to other
+systems, and applies cleanly to 7.3.6.
 
 **YES**
 
- .../tc-tests/actions/batch-delete.json        | 33 +++++++++++++++++++
- 1 file changed, 33 insertions(+)
+ drivers/platform/x86/hp/hp-wmi.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/actions/batch-delete.json b/tools/testing/selftests/tc-testing/tc-tests/actions/batch-delete.json
-index ef7ca4a6775bc..7620e927ae2cd 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/actions/batch-delete.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/actions/batch-delete.json
-@@ -111,5 +111,38 @@
-                 255
-             ]
-         ]
-+    },
-+    {
-+        "id": "8135",
-+        "name": "Reject duplicate action in a delete batch",
-+        "category": [
-+            "actions",
-+            "gact"
-+        ],
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action gact",
-+                0,
-+                1,
-+                255
-+            ],
-+            "$TC actions add action pass index 1"
-+        ],
-+        "cmdUnderTest": "$TC actions del action gact index 1 action gact index 1 action gact index 1",
-+        "expExitCode": "255",
-+        "verifyCmd": "$TC actions ls action gact",
-+        "matchPattern": "total acts 1\\b.*index 1 ref 1 bind 0\\b",
-+        "matchCount": "1",
-+        "teardown": [
-+            [
-+                "$TC actions flush action gact",
-+                0,
-+                1,
-+                255
-+            ]
-+        ]
-     }
- ]
+diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+index 1a597ad1478ae..2ad694a0a8e1b 100644
+--- a/drivers/platform/x86/hp/hp-wmi.c
++++ b/drivers/platform/x86/hp/hp-wmi.c
+@@ -236,6 +236,7 @@ static const char * const omen_timed_thermal_profile_boards[] = {
+ static const char * const victus_thermal_profile_boards[] = {
+ 	"88F8",
+ 	"8A25",
++	"8A26",
+ };
+ 
+ /* DMI board-specific feature data for Omen and Victus laptops. */
 -- 
 2.53.0
 
