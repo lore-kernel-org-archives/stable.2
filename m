@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874839;
-	b=nIYchl5cWw1GDD/hI4AWHzYL8XTkTLccU23mMdQwqPuK3J42DS9GxtbIIWA4K+6DMBdn
-	 bWqZzDYanjgqQ97lQLINLBvgGiED+oLzJpioLm88e9FYTlzz9/eRaJS73MTeynlGlYbaw
-	 337lLIINab7OvaaIXUGoRtKLHRJlxL/SdQBlRwwDGcygkfAZWzIKiPo9+E8JdYiZ4juKx
-	 5GZVcN9BRdGL2P7QXyqtzgC+Ow+dX7nZFbvo6BCfNpCk5eXE28OyoIOGSM2bgDC9m54RR
-	 M18/DkDu1FSkgHtx6SN8e06gkVXHU/YwzVpgjMFvi7VafPFmpqkaquqHqawgBMTbLKg==
+	t=1797874843;
+	b=Nj80o+yiZHQk+wIs3t+Q5+atNZymISiBCJEKeYZUCt7qcONIGYjM5uOdnL+bDHGCyzrM
+	 0cQjX8xzgXxScxMonKMwGW+iv85nMmf1BAEx43oXphJBjbSalyCJADvr9aTdEJldFMQsN
+	 iHZm9Dg/0Z5GFp4keCjODtwi6lL5VMWYRk7cUIqqQgMTXOX+AUcclySSueheJO7sKgNSN
+	 pj889bft8u2CqZFiCj+sIiTXjFpcni21TDE06ivPk7CJc55FBuwwM6DPT2dtx7Lhw0kZu
+	 /IXEpgqnOSy4biYmAWlLZ5QFwiZvEsYeHfHCOgeouNxugt7MQQNStjCWG6SL/d8yuKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874843;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=VeKJplQ9YzdvyH0AHZgivXsW5uk37ZvjA5cXXSUXxyA=;
-	b=v53JSG0iujwLbOTTu61XFaEaTQvLn7bQe8Gu5CALFKK2MVxOHl80e566dEEfd6350XIW
-	 gPPrLQPEo+95MK9mAEq2+FeSrlSEqjc7Xm3zaYNCRDtcImIRB5hoKdOAlIE8a1u3djVHq
-	 Q5dF+a1l+hHWc8uGIqqNjSRETyAho/G7mJMVOGCwFeWIHZENNoKLXmF0d6jvZa2ubRwSL
-	 TmPeQHS0bzQ786F/ftMCpGNRkscSsS5q4PyL1SFyNwfgy2IbzuBSm10JtLWs5B0ZLrk70
-	 FguDNkWcsUbhks+GJnoxmsRCS26Ub143s8zsXO7NGYsu3/tygqP+xbgAH76Iemuw66w==
+	bh=7l6YYUGsXKllnFiqVwKMPCwum2R/eEis+Mn/zKF5R5M=;
+	b=gnl3jfC4q3b/yG0bJCpP4bUclvSluAqXNOtY7FZUfw+VRaRxRsH/3Y6TqwK2cC3zP7Bf
+	 kwH3lSnxazyt0YCYNS4oCsYb867LATF6CMUj8giR9eXVoyoyGJXMNpu3hq4m+L3aTUlxI
+	 45RKe4iXCG1WGsP4KAMPTka8pArC2HbOoPzKimc1LLlIqpItvj/NeE7TgBAeBwayl0y6E
+	 9I45w0R1z/DzlVL4n/NUCgssIsMr2M2xAQwTNPkqtSnscXN08P4DeWvTWAWx1VMnzuL6i
+	 lmfhCrHcdTbfR0ubGM02mqMPT2g9WpFBCppxHBADvDpiqHuE58v+P3mgHlqNURqoqdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GhwLHD0s;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hmiT6/6j";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 764C46153106;
-	Mon, 21 Dec 2026 17:40:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0901960A6F75;
+	Mon, 21 Dec 2026 17:40:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GhwLHD0s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 175AA1F008B3;
-	Mon, 21 Dec 2026 17:40:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hmiT6/6j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 705E81F000D9;
+	Mon, 21 Dec 2026 17:40:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874839;
-	bh=VeKJplQ9YzdvyH0AHZgivXsW5uk37ZvjA5cXXSUXxyA=;
+	s=k20260515; t=1797874842;
+	bh=7l6YYUGsXKllnFiqVwKMPCwum2R/eEis+Mn/zKF5R5M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GhwLHD0s2wDY1rwatwaQSpTe86zC+p/htw9oaISGBDMlr9Wc+i4AW/3fTvAVUFKxB
-	 WCUHhsrFS0O44sKbObIxq5fbwmPjJ+sGzv35UmNHP/NCaymQ0c8XxndtFu5X5qsrGg
-	 SmlmrfPa78ypO5sWQCSuGDA2vEfuWu5tsbX+1hf1fKXMbGGizFw/jRTQa8CWUBOXzY
-	 w0F3kjRbg+P0X4OcumxGPU41NdTFgsFK4yBSqBCKef1q48qtwUaTeqynbTPiV8lzl6
-	 aiRnL8I92JGRRcOWfxCqiaX6Un0ULRyfXX14n3bRA21oNI8EH5RdursbShy75Lj5bZ
-	 jekt13IaDu2Yg==
+	b=hmiT6/6jXE96K7tUF8NBD3XCN2lxCOyoUUIXDaRn+W55wS7lY/53Ls/k4CeeS8Ytr
+	 r4V5LZxzyc3TwMtIsrPqsNkmaG4pqJUsma6V5kdTkVKMsifulRY+rkAI5dCgBKlUvQ
+	 eug64d7rKR8l1xO3wK7t4HZ06jclOJAKuhip6kaNSY7rbUeY61DwPuCt3uEnEenqO+
+	 Jveghfd+W8SiCBgzWZe3NkbBq4oLJQO0LRfn7t3Bq0/BgJbUcwjN5dnQ/v2Eli6kK7
+	 P98c+RgjRu82BvaaNn47ZBnj/f2ELUuFKg1jiBI1v2uB4H60Fi/5+c8K0wiQTZPhiZ
+	 5VyFb67jYLkKQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Qu Wenruo <wqu@suse.com>,
-	Filipe Manana <fdmanana@suse.com>,
-	David Sterba <dsterba@suse.com>,
+Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	clm@fb.com,
-	josef@toxicpanda.com,
-	linux-btrfs@vger.kernel.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] btrfs: skip fast sync for inodes with encoded writes
-Date: Mon, 21 Dec 2026 12:03:25 -0500
-Message-ID: <20261221171316.1184659-890-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: ath12k: align QMI target memory to 64 KB
+Date: Mon, 21 Dec 2026 12:03:27 -0500
+Message-ID: <20261221171316.1184659-892-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,382 +76,514 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Qu Wenruo <wqu@suse.com>
+From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
 
-[ Upstream commit aec8248642ce734dcc2991c069e8edfcf90770c8 ]
+[ Upstream commit f7f05c443361ebaa503e054e882633913273b3fa ]
 
-[BUG REPORT]
-Sashiko reported a bug that encoded writes can have its file extents
-recorded before their data reach disks.
+ath12k_qmi_alloc_chunk() allocates the target memory chunks the firmware
+requests via dma_alloc_coherent() and hands the resulting physical
+addresses to the firmware. The firmware does not require every chunk to
+be aligned, but each unaligned chunk consumes extra TLB entries when the
+firmware maps it, and too many unaligned chunks exhaust the TLB and make
+the firmware crash. The firmware team recommends aligning the chunks to
+64 KB so that the TLB stays within budget. dma_alloc_coherent() only
+guarantees page alignment, so a chunk can end up unaligned.
 
-[CAUSE]
-An encoded write returns to the caller as soon as its bio is submitted,
-and its folios are not in the inode's page cache:
+Align the physical address handed to the firmware to 64 KB. A natural
+allocation is often already 64 KB aligned, so try the exact size first
+and keep it when it happens to be aligned; only when it is not, free it
+and over-allocate by SZ_64K - PAGE_SIZE and round the base up. Since the
+DMA allocator already guarantees page alignment, that padding is enough
+to reach the next 64 KB boundary. Record the raw allocation in
+paddr_unaligned/vaddr_unaligned/total_size so the chunk can still be
+freed correctly.
 
-  btrfs_ioctl_encoded_write()
-   \- btrfs_do_encoded_write()
-       |- btrfs_alloc_ordered_extent()
-       \- btrfs_submit_compressed_write()   <- returns before the bio ends
+Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c5-00302-QCAHMTSWPL_V1.0_V2.0_SILICONZ-1.115823.3
+Tested-on: QCC2072 hw1.0 PCI WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1
 
-A fast fsync only waits for writeback of the folios in the page cache,
-so it has nothing to wait for on such an ordered extent:
-
-  btrfs_sync_file()
-   |- btrfs_get_ordered_extents_for_logging()
-   |- filemap_fdatawait_range()             <- no folio under writeback
-   \- btrfs_log_dentry_safe()
-       \- ...
-           \- log_extent_csums()
-               \- log_csums()               <- csum_list may be in flight
-
-This has two problems:
-
-- fsync can return before the data of the encoded write is on disk, while
-  the log tree describing it is already persisted.
-
-- With async data checksum generation, the sums are attached to
-  ordered->csum_list by btrfs_csum_one_bio() before the checksums are
-  calculated.  log_extent_csums() can then log zeroed or partially
-  calculated checksums.
-
-For buffered writes this is not a problem, as writeback of a folio ends
-after the bio endio, which in turn runs after the checksums are
-generated.
-
-[FIX]
-Fix it by requiring full sync for the inode which went through encoded
-writes.
-
-Encoded writes are mostly utilized by btrfs-receive, so it's never on
-the hot path.
-And received subvolumes are set read-only, so normally no one should
-even call fsync() on those inodes. Thus the cost of full fsync on encoded
-writes should be very acceptable.
-
-Link: https://sashiko.dev/#/patchset/8eb322321cac98013cc46dfe8d89fa58c1ad3dee.1793766229.git.wqu%40suse.com
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Reviewed-by: Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260730-ath12k-align-qmi-memory-v1-3-0fef98dda614@oss.qualcomm.com
+Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `aec8248642ce` to the checked-out `v7.3.6` tree.** A
-successful fast `fsync()` can leave a non-inline encoded write
-outstanding after its extent has been logged. A crash can then lose data
-the application was told was durable, or replay checksums that do not
-match the data. The fix adds one executable statement, applies cleanly,
-and the patched source compiles. Runtime crash-recovery testing remains
-unverified.
+**Backport `f7f05c443361` to the checked-out Linux v7.3.6 tree with a
+small adaptation.** This tree passes the DMA address returned by
+`dma_alloc_coherent()` directly to ath12k firmware. Qualcomm reports
+that enough misaligned chunks can exhaust the firmware TLB and crash the
+device. The candidate fixes that path, and the author records testing on
+two PCI chipsets. I verified that an adaptation applies and compiles
+without either preceding commit in the upstream series. I did not run it
+on hardware. [Local allocator](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:2636) · [Original
+submission](https://lore.kernel.org/ath12k/20260730-ath12k-align-qmi-
+memory-v1-3-0fef98dda614@oss.qualcomm.com/)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `btrfs` is the subsystem. “Skip” is the action. The
-intent is to require full inode sync after an encoded write. |
-| 1.2 Trailers | `Reviewed-by: Filipe Manana <fdmanana@suse.com>`.
-`Signed-off-by: Qu Wenruo <wqu@suse.com>`. `Signed-off-by: David Sterba
-<dsterba@suse.com>`. The body credits Sashiko. There is no formal
-`Reported-by`, `Tested-by`, `Acked-by`, `Fixes`, or stable `Cc` trailer.
-The remaining trailer is the [Sashiko report link](https://sashiko.dev/#
-/patchset/8eb322321cac98013cc46dfe8d89fa58c1ad3dee.1793766229.git.wqu%40
-suse.com). |
-| 1.3 Body | The author describes two failures. The log can reach disk
-ahead of the encoded data, and the logger can copy checksums while they
-are being calculated. The encoded bio uses private folios, so waiting on
-the inode’s page-cache writeback misses it. The message supplies call
-paths but gives no affected release, crash trace, or runtime test
-result. |
-| 1.4 Hidden fix | The subject describes a change in fsync mode. Its
-purpose is an explicit durability and checksum-ordering fix. |
+| 1.1 Subject | Subsystem `wifi: ath12k`. Verb `align`. The driver
+should give firmware a 64 KiB-aligned base for dynamically allocated QMI
+target memory. |
+| 1.2 Tags | `Tested-on:` WCN7850 hw2.0 PCI,
+`WLAN.HMT.1.1.c5-00302-QCAHMTSWPL_V1.0_V2.0_SILICONZ-1.115823.3`.
+`Tested-on:` QCC2072 hw1.0 PCI,
+`WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1`. `Signed-off-by:`
+Baochen Qiang `<baochen.qiang@oss.qualcomm.com>`. `Reviewed-by:`
+Rameshkumar Sundaram `<rameshkumar.sundaram@oss.qualcomm.com>`. `Signed-
+off-by:` Jeff Johnson `<jeff.johnson@oss.qualcomm.com>`. The message has
+no `Fixes:`, `Reported-by:`, `Tested-by:`, `Acked-by:`, or stable `Cc:`.
+[Commit Link trailer](https://patch.msgid.link/20260730-ath12k-align-
+qmi-memory-v1-3-0fef98dda614@oss.qualcomm.com) |
+| 1.3 Body | The author attributes the firmware crash to the extra TLB
+entries needed to map misaligned chunks. The message identifies the
+firmware team’s recommended alignment and the tested firmware builds. It
+gives no affected kernel version, crash trace, or observed failure rate.
+|
+| 1.4 Hidden fix | “Align” describes the implementation. The body
+explicitly identifies firmware crash prevention as its purpose. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff and correctness
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One hunk in `fs/btrfs/inode.c`, **+10/−0**, entirely
-inside `btrfs_do_encoded_write()`. Nine lines are a comment. |
-| 2.2 Before and after | After allocating the encoded ordered extent,
-the old code proceeds toward bio submission. The patch first calls
-`btrfs_set_inode_full_sync(inode)`. The allocation-error exit precedes
-the addition. A successful inline write exits earlier and already
-requests full sync in its own path. [Encoded write](/home/sasha/linux-
-cve/fs/btrfs/inode.c:10086) · [Inline write](/home/sasha/linux-
-cve/fs/btrfs/inode.c:666) |
-| 2.3 Mechanism | This is a synchronization bug. Fast fsync takes
-references to ordered extents, then waits on folios tagged for
-writeback. Taking a reference keeps the extent alive but does not wait
-for its I/O. The full-sync branch waits for ordered-extent completion
-before logging. [Fsync branch](/home/sasha/linux-
-cve/fs/btrfs/file.c:1611) · [Ordered-extent wait](/home/sasha/linux-
-cve/fs/btrfs/ordered-data.c:904) |
-| 2.4 Quality | The encoded-write caller holds the exclusive inode lock
-required by the existing helper. Fsync checks the flag under that lock.
-The principal regression risk is additional latency when that inode is
-synced. Full inode sync can still use the tree log without forcing a
-filesystem-wide transaction commit. [Writer locking](/home/sasha/linux-
-cve/fs/btrfs/file.c:1372) · [Helper contract](/home/sasha/linux-
-cve/fs/btrfs/btrfs_inode.h:425) · [Log sync](/home/sasha/linux-
-cve/fs/btrfs/file.c:1733) |
+| 2.1 Inventory | `qmi.c` gains 61 lines and loses 18. `qmi.h` gains
+four. Six hunks change three functions, one private structure, and an
+include. |
+| 2.2 Hunk behavior | **1.** Include `linux/sizes.h` for `SZ_64K`.
+**2.** `ath12k_qmi_free_mlo_mem_chunk()` frees shared coherent memory
+using the original allocation and clears the owner and alias records.
+**3.** `ath12k_qmi_free_target_mem_chunk()` does the same for ordinary
+chunks, preserving `iounmap()` for fixed memory. **4.**
+`ath12k_qmi_alloc_chunk()` gains local variables for the raw allocation.
+**5.** It frees mismatched old allocations using the saved tuple, tries
+the exact size first, retries with padding only after a successful
+misaligned allocation, and applies the same byte offset to the DMA and
+CPU addresses. Diagnostics report the attempted size. **6.**
+`target_mem_chunk` gains the raw DMA address, CPU pointer, and
+allocation size. |
+| 2.3 Mechanism | This is a firmware mapping constraint. The local DMA
+documentation gives a size-dependent alignment guarantee, which does not
+give every small allocation a 64 KiB base. From a 4 KiB-aligned base,
+the maximum adjustment is 60 KiB. Saving the original tuple also
+satisfies the DMA API’s free contract. [DMA
+alignment](/home/sasha/linux-cve/Documentation/core-api/dma-api-
+howto.rst:451) · [DMA free contract](/home/sasha/linux-
+cve/Documentation/core-api/dma-api.rst:66) |
+| 2.4 Quality and risk | The aligned fast path keeps the first
+allocation. The fallback costs a second allocation and can fail under
+memory pressure. I found one detail worth adjusting locally. When
+retiring a mismatched chunk, upstream clears `v.addr` but leaves the old
+public `paddr` until replacement succeeds. The local PCI dump code uses
+`paddr` as its validity check. The verified adaptation clears `paddr` at
+retirement too. I found no report of a crash from that stale field. [PCI
+dump check](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/pci.c:1431) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `7c0c7269f7b5` introduced `BTRFS_IOC_ENCODED_WRITE`,
-private write pages, and return after compressed-write submission. It is
-an ancestor of `HEAD` and `v5.18-rc1`, and absent from `v5.17`. The
-fast-fsync page-cache wait also existed at `v5.18-rc1`. This dates the
-underlying durability gap to the introduction of encoded writes. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. I checked the
-introducing commit and release ancestry directly. |
-| 3.3 File history | Recent local commit `a7dbe28d630c` drops extent
-maps after an ordered extent fails. It does not make fsync wait for a
-successful write still in flight. `dd57c78aec39`, also in this checkout,
-introduced the separate async checksum worker relevant to the second
-failure. |
-| 3.4 Author | Qu Wenruo is a regular Btrfs contributor. Local history
-includes his data-checksum changes, and `e1bc83f8b157` changed the
-encoded-write submission code itself. `MAINTAINERS` names signatory
-David Sterba as Btrfs maintainer. |
-| 3.5 Prerequisites | The writer, full-sync helper, flag check, and
-ordered-extent wait are all present. The separate proposal to enable
-async checksumming more broadly is unnecessary for this fix. The patch
-stands alone. |
+| 3.1 Blame | `786f34b5b4a4` moved the allocation into its current
+helper, first present in v6.14-rc1. The underlying behavior is older.
+Initial ath12k commit `d889913205cf` already allocated the exact size
+and sent the resulting address to firmware. It first appeared in
+v6.3-rc1. Both commits are ancestors of this checkout. This dates the
+host behavior. The first affected firmware build is unknown. |
+| 3.2 Fixes tag | No `Fixes:` target to follow. Inspection of the
+original driver and the helper-extraction commit established provenance
+independently. |
+| 3.3 Related changes | The candidate is patch 3/3. `4e286c780d75`
+changes the retry-size threshold per device. `a1af8645cf2d` changes
+ordinary teardown to use a local chunk pointer and clears `paddr` and
+`size`. Neither commit is an ancestor of local `HEAD`. |
+| 3.4 Author | Baochen Qiang co-developed the original driver and
+authored `303c017821d8`, an earlier QMI allocation-lifetime fix for
+resume. The local `MAINTAINERS` entry names final signatory Jeff Johnson
+as ath12k maintainer. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:22297) |
+| 3.5 Dependencies | Both earlier patches affect the textual context.
+The alignment calculation needs neither the per-device threshold nor the
+local pointer spelling. I verified a backport retaining v7.3.6’s
+`ATH12K_QMI_MAX_CHUNK_SIZE` and indexed teardown accesses. The threshold
+change addresses a separate retry-policy issue. |
 
-### Phase 4 — Mailing-list and report research
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | The default `b4 dig` match pointed to
-the checksum proposal that prompted the report. `b4 dig -a` exposed the
-actual submission. Its changelog and the archived RFC establish **RFC →
-v1**. The RFC added a special wait inside fast fsync. V1 instead reused
-the full-sync flag. The committed code retains v1’s executable change
-and expands the comment. No later posted revision surfaced in the
-searches. [RFC](https://lore.kernel.org/linux-btrfs/c284dccd8c27a6434e56
-ed067b0ef4ea67935d8c.1793776224.git.wqu@suse.com/) · [V1
-thread](https://lore.kernel.org/linux-btrfs/14e0d19262452be0d9e08478f47b
-e08ec6fa6d6f.1793852473.git.wqu@suse.com/) |
-| 4.2 Review | `b4 dig -w` also selected the checksum proposal, so I
-verified recipients from the actual v1 headers. Qu sent it to `linux-
-btrfs@vger.kernel.org`. Filipe Manana reviewed it and asked that the
-comment explain the missing I/O wait before inode unlock. The four-
-message v1 thread contains his `Reviewed-by` and no NAK or stable
-nomination. [Review reply](https://lore.kernel.org/linux-btrfs/CAL3q7H7J
-CSuTuGvmwrf3ckBwhm-5Wnnub-6C1mXGX=ZTi0Yo8g@mail.gmail.com/) |
-| 4.3 Bug report | Sashiko rated the checksum issue critical and
-identified the specific race between publishing checksum storage and
-filling it. Qu acknowledged the fast-fsync issue in the originating
-thread. I found no affected-user count or observed crash-recovery
-result. [Sashiko report](https://sashiko.dev/#/patchset/8eb322321cac9801
-3cc46dfe8d89fa58c1ad3dee.1793766229.git.wqu%40suse.com) · [Originating
-thread](https://lore.kernel.org/linux-btrfs/8eb322321cac98013cc46dfe8d89
-fa58c1ad3dee.1793766229.git.wqu@suse.com/) |
-| 4.4 Series | V1 is a standalone patch. The RFC discussion corrected
-assumptions about direct I/O. The separate checksum proposal explains
-how the bug was discovered. [RFC
-discussion](https://lore.kernel.org/linux-btrfs/c284dccd8c27a6434e56ed06
-7b0ef4ea67935d8c.1793776224.git.wqu@suse.com/) |
-| 4.5 Stable discussion | Exact-subject and broader encoded-write/fsync
-searches returned no matching stable-list discussion. I found no stable-
-specific objection or nomination in the material checked. |
-
-### Phase 5 — Code semantics
+### Phase 4 — Mailing lists
 
 | Step | Record: |
 |---|---|
-| 5.1 Modified function | Only `btrfs_do_encoded_write()` changes. |
-| 5.2 Callers | Its sole direct caller is `btrfs_encoded_write()`,
-through `btrfs_do_write_iter()`. Both the encoded-write ioctl and the
-io_uring encoded-write command reach it. [Write
-dispatch](/home/sasha/linux-cve/fs/btrfs/file.c:1397) ·
-[Ioctl](/home/sasha/linux-cve/fs/btrfs/ioctl.c:4570) ·
-[io_uring](/home/sasha/linux-cve/fs/btrfs/ioctl.c:5021) |
-| 5.3 Callees | The writer creates a modified extent map, allocates an
-ordered extent, and submits a compressed bio with `writeback` clear. Its
-completion callback finishes the ordered extent. When async checksumming
-is active, bio end-I/O waits for checksum work before invoking that
-callback. Waiting for ordered completion therefore covers both the data
-and its checksums. [Compressed write](/home/sasha/linux-
-cve/fs/btrfs/compression.c:290) · [Bio completion](/home/sasha/linux-
-cve/fs/btrfs/bio.c:112) |
-| 5.4 Reachability | VFS fsync dispatches to `btrfs_sync_file()`. The
-fast path can reach `btrfs_log_changed_extents()`, `log_one_extent()`,
-and `log_extent_csums()`, which copies entries from
-`ordered->csum_list`. Its pending-extent accounting makes a later
-**transaction commit** wait. A successful **log sync** can return
-earlier. [Checksum logging](/home/sasha/linux-cve/fs/btrfs/tree-
-log.c:4992) · [Pending accounting](/home/sasha/linux-cve/fs/btrfs/tree-
-log.c:5413) · [Transaction wait](/home/sasha/linux-
-cve/fs/btrfs/transaction.c:2412) |
-| 5.5 Similar paths | Successful inline extent insertion already sets
-the same full-sync flag. Buffered compressed writes clear page-cache
-writeback at completion. The non-inline encoded path explicitly uses
-private folios and has no corresponding page-cache wait. [Inline
-extent](/home/sasha/linux-cve/fs/btrfs/inode.c:666) · [Compressed
-writeback](/home/sasha/linux-cve/fs/btrfs/compression.c:250) |
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
+Its revision search returned v1, posted July 30, 2026. In the six-
+message thread, Sundaram reviewed the series and Johnson confirmed
+upstream application. I found no objection, requested revision, or
+stable nomination in that thread. [Series
+thread](https://lore.kernel.org/ath12k/20260730-ath12k-align-qmi-
+memory-v1-0-0fef98dda614@oss.qualcomm.com/) |
+| 4.2 Recipients | `b4 dig -w` identified Baochen Qiang, Jeff Johnson,
+`linux-wireless@vger.kernel.org`, and `ath12k@lists.infradead.org`.
+Sundaram supplied the review in a reply to the cover letter. [Review rep
+ly](https://lore.kernel.org/ath12k/65b0de31-7bce-4ef7-af43-
+7f298d867bc9@oss.qualcomm.com/) |
+| 4.3 Bug report | The commit link points to the patch. The archive
+search for the TLB-exhaustion description returned that submission. The
+firmware diagnosis and two test configurations are documented. An
+independent incident report and affected-user count remain unverified. |
+| 4.4 Series | Patch 1 explains the 512 KiB firmware retry size on
+WCN7850 and QCC2072. Patch 2 explains its teardown cleanup. The cover
+letter and all three patches were present in the retrieved mailbox.
+[Patch 1](https://lore.kernel.org/ath12k/20260730-ath12k-align-qmi-
+memory-v1-1-0fef98dda614@oss.qualcomm.com/) · [Patch
+2](https://lore.kernel.org/ath12k/20260730-ath12k-align-qmi-
+memory-v1-2-0fef98dda614@oss.qualcomm.com/) |
+| 4.5 Stable discussion | Stable-list searches by exact subject and by
+the TLB failure description returned no matches. No stable-specific
+technical objection or nomination was verified. |
+
+### Phase 5 — Call paths
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `ath12k_qmi_alloc_chunk()`,
+`ath12k_qmi_free_target_mem_chunk()`, and
+`ath12k_qmi_free_mlo_mem_chunk()`. |
+| 5.2 Callers | `ath12k_qmi_alloc_target_mem_chunk()` calls the
+allocator for ordinary chunks and for the shared multi-link operation
+(MLO) owner. Target cleanup is called from allocation failure,
+allocation or assignment unwind, QMI deinitialization, and
+`ath12k_qmi_free_resource()`. Its MLO branch calls the MLO free helper.
+|
+| 5.3 Callees and ownership | The helpers allocate and free coherent DMA
+memory. Fixed mappings use `iounmap()`. The MLO group owns the
+allocation, and the per-device record receives the usable address and
+pointer. The group mutex covers dynamic allocation. [Allocation and MLO
+ownership](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:2677) |
+| 5.4 Reachability | QMI receive work dispatches the firmware memory-
+request indication to `ath12k_qmi_msg_mem_request_cb()`. In dynamic mode
+that callback allocates chunks, then queues the response event. The
+response sends each chunk’s `paddr` and requested `size`. This is a
+firmware startup or reload path. I found no direct unprivileged trigger.
+[Request callback](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:3841) · [Firmware
+response](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:2489) |
+| 5.5 Similar patterns | ath12k’s data-ring code already keeps raw
+addresses for freeing and derives an aligned usable address. The local
+QMI target allocator has no equivalent alignment step. [Ring
+allocation](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/dp.c:249) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, commit
-`1a0388846138`. Its encoded writer submits without setting the flag, and
-its fast fsync still uses `filemap_fdatawait_range()`. The source
-directly establishes applicability. |
-| 6.2 Backport difficulty | The upstream diff passed both worktree and
-index `git apply --check` with 20 lines of context. The sole hunk moved
-by 56 lines and required no edits. The patched `inode.o` compiled in a
-temporary copy using the checkout’s prepared x86-64 headers and Btrfs
-module build flags. |
-| 6.3 Equivalent fix | The path-limited history search found no
-equivalent fix. Inspection confirmed the successful non-inline write
-still reaches submission without the full-sync flag or an equivalent
-completion wait. |
+| 6.1 Target tree | `git describe HEAD` returned `v7.3.6`, commit
+`1a0388846138e`. The Makefile agrees. The exact-size allocator and
+direct address handoff are both present. [Kernel
+Makefile](/home/sasha/linux-cve/Makefile:2) |
+| 6.2 Backport difficulty | **Minor adaptation.** The unmodified
+upstream diff fails `git apply --check` in ordinary teardown. The
+adapted version passes the check against `HEAD`. I also applied it in
+two stages to temporary copies of the local source and compiled `qmi.o`
+after each stage. The checkout’s driver sources were untouched.
+[Allocation bookkeeping
+diff](/tmp/ath12k-alignment-v736.kQFsx8NF/01-track-allocation.diff) ·
+[Alignment diff](/tmp/ath12k-alignment-v736.kQFsx8NF/02-align-
+allocation.diff) |
+| 6.3 Equivalent fix | The local source and path-limited history show
+allocation reuse and smaller-chunk retry handling. Neither enforces the
+firmware-facing 64 KiB alignment. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT.** This is Btrfs file-data durability
-and log replay. The affected population is filesystem-specific. |
-| 7.2 Activity | The latest 20 local `fs/btrfs` commits include fixes
-for ordered extents, logged extent allocation, defrag, and error
-handling. The affected writer itself predates that recent activity. |
+| 7.1 Criticality | **PERIPHERAL**, specific to the ath12k Wi-Fi driver.
+The exposure is on supported hardware using dynamic QMI target memory.
+The callback sends fixed-region devices through a separate assignment
+path. [Driver configuration](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/Kconfig:2) |
+| 7.2 Activity | The 20 most recent local ath12k history entries include
+DMA, IRQ, and resource-lifetime fixes. The driver is actively
+maintained, while this allocation behavior dates to its introduction. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Btrfs users whose workload performs non-inline
-encoded writes. Qu identifies `btrfs receive` as the usual consumer.
-Both local write interfaces require `CAP_SYS_ADMIN` and a writable file.
-|
-| 8.2 Trigger | An encoded write returns, then fsync takes the fast path
-while the ordered extent is outstanding. The local zoned path already
-waits. `CONFIG_BTRFS_EXPERIMENTAL` enables the separate checksum worker
-described in the report. The underlying omission of the data-completion
-wait also exists with that option disabled. Trigger frequency is
-unmeasured. [Fsync decision](/home/sasha/linux-cve/fs/btrfs/file.c:1628)
-· [Checksum configuration](/home/sasha/linux-cve/fs/btrfs/bio.c:572) |
-| 8.3 Severity | **CRITICAL for affected data.** After a successful
-fsync and a crash, replay can restore an extent whose data was not
-durable, or install checksums that cause subsequent reads to fail
-verification. This is a code-verified failure mechanism. No field
-incident was verified. [Replay checksum lookup](/home/sasha/linux-
-cve/fs/btrfs/tree-log.c:899) · [Replay insertion](/home/sasha/linux-
-cve/fs/btrfs/tree-log.c:978) |
-| 8.4 Trade-off | **High benefit for affected files, low regression
-risk.** The extra wait and full inode logging cost time on fsync
-following an encoded write. The flag is per-inode and can be cleared
-after it has served its purpose. The patch adds no work to the ordinary
-buffered-write path. [Flag clearing](/home/sasha/linux-
-cve/fs/btrfs/tree-log.c:7067) |
+| 8.1 Population | Users of ath12k devices running affected firmware in
+dynamic-memory mode. The local hardware table includes both tested
+chipsets. [WCN7850](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:451) ·
+[QCC2072](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:718) |
+| 8.2 Trigger | Firmware requests host memory and enough returned
+addresses are misaligned to exhaust its mapping budget. The call path is
+verified. The number of chunks needed, frequency in production, and
+unprivileged reachability are unverified. |
+| 8.3 Severity | **HIGH for the affected device.** The reported failure
+is a Wi-Fi firmware crash. The PCI driver handles firmware crash
+notifications through its recovery path. The evidence establishes no
+host panic or security impact from the reported TLB exhaustion. [PCI
+firmware crash handling](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/mhi.c:145) |
+| 8.4 Trade-off | **High benefit, low-to-moderate regression risk.** The
+fix prevents a reported device crash on a normal firmware path. The
+costs are extra memory and another allocation attempt for misaligned
+chunks, plus the need to preserve correct DMA ownership through reload
+and teardown. |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Stable decision
 
-**9.1 Record:** The evidence for backporting is the missing wait in this
-checkout, the crash-replay consequence, subsystem review, and clean
-application of one executable line. The costs are additional fsync
-latency for the affected inode and uncertainty about runtime test
-coverage. Neither field incidence nor performance was measured.
+**9.1 Record:** The deciding evidence is the firmware team’s diagnosis,
+the exact matching host behavior in v7.3.6, hardware testing on two
+supported devices, and a build-verified local adaptation. The concerns
+are increased allocation pressure, the upstream diff’s size with
+context, and the stale-`paddr` detail addressed in the adaptation.
+Incident frequency and local hardware behavior remain unverified.
 
-**9.2 Record:** The six requested criteria, assessed against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8), are:
+**9.2 Record:**
 
-| Criterion | Result |
+| Stable criterion | Result |
 |---|---|
-| Obviously correct and tested | **FAIL on demonstrated runtime
-testing.** The locking and completion ordering check out, and the
-patched object builds. I could not verify a behavioral regression test.
+| Correct and tested | **PASS.** The padding covers the maximum offset,
+coherent frees use the original tuple, upstream records two hardware
+tests, and the local adaptation compiles. |
+| Real user-affecting bug | **PASS.** The author reports firmware TLB
+exhaustion and a device crash. The relevant host path exists locally. |
+| Important issue | **PASS.** Loss of Wi-Fi firmware operation is a
+serious device failure. |
+| Small and contained | **PASS for the split backport.** The change is
+confined to ath12k QMI. The single upstream diff exceeds the local
+rule’s 100-line limit with context. The two verified local diffs are 96
+and 81 lines including headers and context. [Stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| No new feature or API | **PASS.** The change affects private
+allocation metadata and the address placed in the existing QMI response.
 |
-| Fixes a real user-visible bug | **PASS.** A successful fsync can
-acknowledge an encoded write before its data is durable. |
-| Important issue | **PASS.** Crash recovery can lose acknowledged data
-or restore incorrect checksums. |
-| Small and contained | **PASS.** One function, +10/−0, one executable
-statement. |
-| No new feature or API | **PASS.** Uses an existing runtime flag and
-fsync implementation. |
-| Applies to this tree | **PASS.** Clean worktree and index checks,
-followed by a successful patched-object build. |
+| Applies to this tree | **PASS with adaptation.** Both stages apply and
+compile against v7.3.6. |
 
-**9.3 Record:** No exception category applies. This qualifies on
-filesystem correctness.
+**9.3 Record:** This qualifies as a firmware workaround for a hardware-
+specific crash.
 
-**9.4 Record:** Backport the upstream hunk unchanged to `v7.3.6`. The
-source establishes both the durability failure and the ordering supplied
-by the fix.
+**9.4 Record:** Backport the alignment fix to v7.3.6 using the local
+allocation and teardown interfaces. Its technical benefit is independent
+of the separate retry-threshold change.
 
 ### Verification
 
-- **Phase 1.** Checked the repository root, Makefile, `HEAD`, and
-  release tag. Matched the supplied subject and blob IDs to
-  `aec8248642ce` in mainline history, then read its full message and
-  trailers. The matching project directory had no memory index.
-- **Phase 2.** Compared the before/after blobs and inspected the commit
-  diff, inline exit, allocation-error exit, helper contract, caller
-  lock, and fsync branch. Confirmed one hunk and one executable
-  addition.
-- **Phase 3.** Ran bounded `git blame`, read the introducing and
-  checksum-worker commits, checked ancestry with `git merge-base --is-
-  ancestor`, and inspected the historical fsync code. File- and author-
-  limited logs established the related changes and contributor history.
-- **Phase 4.** Ran `b4 dig`, `-a`, and `-w`. The exact patch-ID lookup
-  failed and the default fallback selected the related proposal.
-  Retrieved the actual four-message v1 thread, six-message RFC thread,
-  and two-message originating thread by Message-ID. Direct lore page
-  fetches failed, but the mboxes and Sashiko report API were readable.
-  Lore mailbox searches found the v1 discussion and no matching later
-  revision, stable discussion, or targeted fstests submission.
-- **Phase 5.** Used source searches and direct reads to trace both write
-  entry points, the VFS fsync dispatch, page-cache wait, checksum
-  worker, bio completion, ordered-extent wait, logging, transaction
-  accounting, and replay. Compared the inline and buffered paths.
-- **Phase 6.** Checked the upstream hunk against both worktree and
-  index. Applied it to a temporary copy of `HEAD`’s Btrfs sources, built
-  `inode.o`, and verified the x86-64 object contains
-  `btrfs_do_encoded_write`. The checkout’s saved configuration has Btrfs
-  disabled, so the isolated object build explicitly selected module
-  mode.
-- **Phases 7–8.** Read `MAINTAINERS`, the 20 most recent local subsystem
-  commits, Kconfig, both capability checks, and the zoned/full-sync
-  branch. Severity follows from the verified persistence and replay
-  paths. The latency assessment is qualitative.
-- **Phase 9.** Checked the local stable rules and mainline ancestry.
-  **Unverified:** runtime crash-recovery testing, affected-user count,
-  trigger frequency, and measured performance cost.
+| Phase | Actions and results |
+|---|---|
+| 1 | A path-limited subject search located `f7f05c443361` on an
+upstream ref. `git show` matched the supplied subject, mechanism,
+firmware builds, and trailers. |
+| 2 | `git show --numstat --patch` confirmed six hunks and `+65/−18`.
+Read all three functions, the private structure, DMA documentation, and
+the PCI dump checks. Enumerated page-aligned offsets for 4, 8, 16, 32,
+and 64 KiB pages. In each case the maximum offset equaled `64 KiB −
+PAGE_SIZE`. |
+| 3 | Range-limited `git blame`, original-file inspection, and `git
+merge-base --is-ancestor` established the driver and helper release
+boundaries. Path-limited file, function, and author histories identified
+the reuse fix, the two series predecessors, and the author’s driver
+work. Checked the maintainer entry. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read all six retrieved
+messages. Direct archive page fetches failed, including an HTTP 403 on
+retry. Mailbox queries recovered the original discussion. The exact-
+subject and list-filtered stable queries returned the archive’s no-match
+response. |
+| 5 | Semcode was unavailable. Searched the driver and read the QMI
+dispatcher, callback registration, allocator, event worker, response
+builder, ordinary and MLO cleanup, and sibling DMA-ring implementation.
+|
+| 6 | Checked `git describe HEAD`, the Makefile, source blobs, recent
+file history, and worktree differences. The original apply check failed.
+The adapted combined check passed. Both split diffs applied sequentially
+and produced an x86-64 `qmi.o` at each stage. The resulting source
+matched the combined adaptation. |
+| 7 | Read ath12k `Kconfig`, `MAINTAINERS`, hardware entries in
+`wifi7/hw.c`, and the last 20 path-limited driver commits. |
+| 8 | Cross-checked the author’s failure description against the local
+allocation, firmware response, and PCI recovery paths. Hardware testing
+is upstream-reported. Local validation covered compilation and source
+inspection. |
+| 9 | Read the checkout’s stable rules, counted the upstream diff with
+context, and measured both split diffs. No local firmware run,
+independent crash count, or direct unprivileged trigger was verified or
+used to justify the verdict. |
 
 **YES**
 
- fs/btrfs/inode.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/net/wireless/ath/ath12k/qmi.c | 79 +++++++++++++++++++++------
+ drivers/net/wireless/ath/ath12k/qmi.h |  4 ++
+ 2 files changed, 65 insertions(+), 18 deletions(-)
 
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index 9cc5464d05fe8..4498cf3994fbc 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -10075,6 +10075,16 @@ ssize_t btrfs_do_encoded_write(struct kiocb *iocb, struct iov_iter *from,
- 		ret = PTR_ERR(ordered);
- 		goto out_free_reserved;
- 	}
-+	/*
-+	 * A fast fsync can't deal with encoded writes because it neither
-+	 * dirties folios nor it waits for ordered extent completion (or finish
-+	 * its IO only) before unlocking the inode.
-+	 * The consequence is that it results in a race that can make the fast
-+	 * fsync log file extent items with the incorrect csum items,
-+	 * as the data may not reach disks, or the csum is not properly
-+	 * generated yet.
-+	 */
-+	btrfs_set_inode_full_sync(inode);
- 	btrfs_dec_block_group_reservations(fs_info, ins.objectid);
+diff --git a/drivers/net/wireless/ath/ath12k/qmi.c b/drivers/net/wireless/ath/ath12k/qmi.c
+index 6ac78db67b8eb..2549a35be9eab 100644
+--- a/drivers/net/wireless/ath/ath12k/qmi.c
++++ b/drivers/net/wireless/ath/ath12k/qmi.c
+@@ -14,6 +14,7 @@
+ #include <linux/of_address.h>
+ #include <linux/ioport.h>
+ #include <linux/of_reserved_mem.h>
++#include <linux/sizes.h>
  
- 	if (start + encoded->len > inode->vfs_inode.i_size)
+ #define SLEEP_CLOCK_SELECT_INTERNAL_BIT	0x02
+ #define HOST_CSTATE_BIT			0x04
+@@ -2583,20 +2584,28 @@ static void ath12k_qmi_free_mlo_mem_chunk(struct ath12k_base *ab,
+ 		mlo_chunk->v.ioaddr = NULL;
+ 	} else if (mlo_chunk->v.addr) {
+ 		dma_free_coherent(ab->dev,
+-				  mlo_chunk->size,
+-				  mlo_chunk->v.addr,
+-				  mlo_chunk->paddr);
++				  mlo_chunk->total_size,
++				  mlo_chunk->vaddr_unaligned,
++				  mlo_chunk->paddr_unaligned);
++		mlo_chunk->vaddr_unaligned = NULL;
+ 		mlo_chunk->v.addr = NULL;
+ 	}
+ 
+ 	mlo_chunk->paddr = 0;
++	mlo_chunk->paddr_unaligned = 0;
+ 	mlo_chunk->size = 0;
+-	if (fixed_mem)
++	mlo_chunk->total_size = 0;
++
++	if (fixed_mem) {
+ 		chunk->v.ioaddr = NULL;
+-	else
++	} else {
+ 		chunk->v.addr = NULL;
++		chunk->vaddr_unaligned = NULL;
++	}
+ 	chunk->paddr = 0;
++	chunk->paddr_unaligned = 0;
+ 	chunk->size = 0;
++	chunk->total_size = 0;
+ }
+ 
+ static void ath12k_qmi_free_target_mem_chunk(struct ath12k_base *ab)
+@@ -2621,14 +2630,17 @@ static void ath12k_qmi_free_target_mem_chunk(struct ath12k_base *ab)
+ 				if (!chunk->v.addr)
+ 					continue;
+ 				dma_free_coherent(ab->dev,
+-						  chunk->prev_size,
+-						  chunk->v.addr,
+-						  chunk->paddr);
++						  chunk->total_size,
++						  chunk->vaddr_unaligned,
++						  chunk->paddr_unaligned);
++				chunk->vaddr_unaligned = NULL;
+ 				chunk->v.addr = NULL;
+ 			}
+ 
+ 			chunk->paddr = 0;
++			chunk->paddr_unaligned = 0;
+ 			chunk->size = 0;
++			chunk->total_size = 0;
+ 		}
+ 	}
+ 
+@@ -2641,6 +2653,10 @@ static void ath12k_qmi_free_target_mem_chunk(struct ath12k_base *ab)
+ static int ath12k_qmi_alloc_chunk(struct ath12k_base *ab,
+ 				  struct target_mem_chunk *chunk)
+ {
++	dma_addr_t paddr;
++	size_t size;
++	void *vaddr;
++
+ 	/* Firmware reloads in recovery/resume.
+ 	 * In such cases, no need to allocate memory for FW again.
+ 	 */
+@@ -2650,29 +2666,56 @@ static int ath12k_qmi_alloc_chunk(struct ath12k_base *ab,
+ 			goto this_chunk_done;
+ 
+ 		/* cannot reuse the existing chunk */
+-		dma_free_coherent(ab->dev, chunk->prev_size,
+-				  chunk->v.addr, chunk->paddr);
++		dma_free_coherent(ab->dev, chunk->total_size,
++				  chunk->vaddr_unaligned, chunk->paddr_unaligned);
+ 		chunk->v.addr = NULL;
++		chunk->vaddr_unaligned = NULL;
++		chunk->paddr_unaligned = 0;
++		chunk->total_size = 0;
+ 	}
+ 
+-	chunk->v.addr = dma_alloc_coherent(ab->dev,
+-					   chunk->size,
+-					   &chunk->paddr,
++	/*
++	 * Each unaligned chunk costs the firmware extra TLB entries when
++	 * mapping it, and too many unaligned chunks exhaust the TLB and
++	 * crash the firmware, so align the base to 64 KB. The DMA
++	 * allocator only guarantees page alignment, but a natural
++	 * allocation is often already 64 KB aligned. Try the exact size
++	 * first and keep it when it happens to be aligned; only fall back
++	 * to over-allocating and rounding up when it is not.
++	 */
++	size = chunk->size;
++	vaddr = dma_alloc_coherent(ab->dev, size, &paddr,
++				   GFP_KERNEL | __GFP_NOWARN);
++	if (vaddr && !IS_ALIGNED(paddr, SZ_64K)) {
++		dma_free_coherent(ab->dev, size, vaddr, paddr);
++
++		size = chunk->size + SZ_64K - PAGE_SIZE;
++		vaddr = dma_alloc_coherent(ab->dev, size, &paddr,
+ 					   GFP_KERNEL | __GFP_NOWARN);
+-	if (!chunk->v.addr) {
++	}
++
++	if (!vaddr) {
+ 		if (chunk->size > ab->hw_params->qmi_max_chunk_size) {
+ 			ab->qmi.target_mem_delayed = true;
+ 			ath12k_warn(ab,
+-				    "qmi dma allocation failed (%u B type %u), will try later with small size\n",
+-				    chunk->size,
++				    "qmi dma allocation failed (%zu B type %u), will try later with small size\n",
++				    size,
+ 				    chunk->type);
+ 			ath12k_qmi_free_target_mem_chunk(ab);
+ 			return -EAGAIN;
+ 		}
+-		ath12k_warn(ab, "memory allocation failure for %u size: %u\n",
+-			    chunk->type, chunk->size);
++		ath12k_warn(ab, "memory allocation failure for %u size: %zu\n",
++			    chunk->type, size);
+ 		return -ENOMEM;
+ 	}
++
++	chunk->vaddr_unaligned = vaddr;
++	chunk->paddr_unaligned = paddr;
++	chunk->total_size = size;
++
++	chunk->paddr = ALIGN(paddr, SZ_64K);
++	chunk->v.addr = (u8 *)vaddr + (chunk->paddr - paddr);
++
+ 	chunk->prev_type = chunk->type;
+ 	chunk->prev_size = chunk->size;
+ this_chunk_done:
+diff --git a/drivers/net/wireless/ath/ath12k/qmi.h b/drivers/net/wireless/ath/ath12k/qmi.h
+index 6da10f3cb597c..1b1c88906f1e9 100644
+--- a/drivers/net/wireless/ath/ath12k/qmi.h
++++ b/drivers/net/wireless/ath/ath12k/qmi.h
+@@ -100,6 +100,10 @@ struct target_mem_chunk {
+ 		void __iomem *ioaddr;
+ 		void *addr;
+ 	} v;
++
++	dma_addr_t paddr_unaligned;
++	void *vaddr_unaligned;
++	u32 total_size;
+ };
+ 
+ struct target_info {
 -- 
 2.53.0
 
