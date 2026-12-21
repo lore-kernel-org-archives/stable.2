@@ -1,71 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861651;
-	b=Qvdw83W7iHSV5kzDPficH0tnG/SEBjGrhogqCAPE1ErZBOOg+GouWm+7CUmUZtpV3ZK0
-	 lTeXYVNBclul0n44a1vfU4xd0Fv9+aqPVieNMfOM3rrnWqRGU3/J86SzbWqvpEEH8ydqp
-	 I1SQPv753Syj7mqS+Q6InPZWZS223HsThYC6kP3mhzCgUJAFtfLBldrbGS3Ga6BGkasB/
-	 wjmlNeEx0ZQ4S3e8urR/uRmYqjIhBC69NmhSsjFyrQcGvGpoHO9OaKWDAMjWF39y9lK0E
-	 fxc9hP5SEbYVaVdbL/Uxf3ons/eqpRe6QITAalfwpGzVeUkXfkThr9BlnJRxlMPG5MQ==
+	t=1797862004;
+	b=IJhXv1hDE8LexupN1rIpHMVC9lj/U0FaWwdnT6foDD3HHWrzumys0o3cr+WXSh7CNydP
+	 0wUv83ZUJ2NO0qljH6quiam5AmInaEvBhkA6xwCNCxtoGfxyanO2v/IhS+xfvvUZ20Ncl
+	 uF8SvJMvBW1ZV6V5BFF6pvd41kfnv8Cv0ztjSTSnqhehaARkqpRC0sa8OBsoQUwb6NXIs
+	 nNhib844GITWHcQjlv7AtudF8vaZmc5oj9YM0IY+zN3AVsi+W80oRokp9XLb2a+29QYsB
+	 GW3oqY5h/OSVbeMf39/1vNTmNw1jIhsIn2uEq9qxsD137Vp9/kWPcddZpYscFTrj6NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861651;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+qDLpaH0FbLKUF9e97Ixl+Zwk8DBHqnqfqBzLHmwoBQ=;
-	b=mzOqWLpCcCE4Bb36MOhDK666zFMHo22J9UWt0/UXmGwo6K4ine5QiJvGyjYJ0HAc5sYq
-	 jKFY7Z18nC9lkKgHJkt2J3MU6hNrz0/LDbGJ3LC01A2EMylLM/JlCZHg72lBp+3rr1HIZ
-	 4djlOKa+iK74gEt3caom5sgETIhUZTLRYhYnBjC/joZqHXJRyyIfMDBnYwEy/BhZRLKLI
-	 SGdLikzN4Sy3Dj6OxMMzKi97K79W2SSbldBqNp3QH5ZhiyQMId7jz5mCRPKmiizMi31h+
-	 mskfrJU1aTrMUYQtT1L8XEaUGuDwI/GXusHkDetN1AuM1e/Z9LBFJBFXOee1rauEKMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797862004;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=556GK+5HxzOvavd1QPQ9LcxD5tZqscrbjG6dCHpPJgU=;
+	b=oEUIwyBKtXEGLcmHwMF1T/rAnTTgF06aZJSp4DVAW8St61whPyKKkWlHvI3H63G4hM0q
+	 fkVUJopM7rTnAunkNOKwJ1Y6qmgqxWZZ5Om6dhupGYRNTvsQrSFX+f57HlJceLCNouHCE
+	 pem4mXEa1Mjn1cRVpSP73BdqSwUAbPgyYvgFkyoUkw3H+rmehtDDB2963Pq4Tzuj23Uk7
+	 pvVQElylECkJIB4ArW0+F6Gm8wdFuEUvU12Opp6G5Bph9BO1QyrYZ7OyHNbMqLQjnZW/c
+	 R7FfLTW6HNxJNqVS6za0ZbotvOl+PrBOr9PaJN3XUfqpjH0s8Q+P4JhkyzCfPQQEvOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VNBoNKXS;
-	arc=none smtp.remote-ip=95.215.58.53
-Received: from mta1.migadu.com (out-53.mta1.migadu.com [95.215.58.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOkx+KKL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3344606A333
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 14:00:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3344606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83ADD606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 14:06:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VNBoNKXS
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=+qDLpaH0FbLKUF9e97Ixl+Zwk8DBHqnqfqBzLHmwoBQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797861644; v=1; x=1798466444;
- b=VNBoNKXSafbnPCmfJwfE7kpLZu4TNOVeomdKtw+9CBR5UqvVENEZHWgfhYGEn8tD21h/L8cm
- 5hk4bZoKeK9yIVSW5G3IH/5dT952QTSUXoFQvS66RxH2DQ54ffz6dHgcwpLo8XLur/TV3Pfdynf
- qmD7SKbST2TqNzfG7ReXBkmY=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5ee0190c104cbc56;
-	Mon, 21 Dec 2026 14:00:31 +0000
-X-Mizu-Trace-ID: 5ee0190c104cbc56
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-To: "Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Jan Kara <jack@suse.cz>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Vishal Moola <vishal.moola@gmail.com>,
-	fujunjie <fujunjie1@qq.com>
-Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] mm/filemap: read ahead for mmap readers that move backwards
-Date: Mon, 21 Dec 2026 09:00:20 -0500
-Message-ID: <20261221140020.40770-1-qiliang.yuan@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev>
-References: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOkx+KKL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B73E1F000D9;
+	Mon, 21 Dec 2026 14:06:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797862004;
+	bh=556GK+5HxzOvavd1QPQ9LcxD5tZqscrbjG6dCHpPJgU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=AOkx+KKLwBN2fkaEnxtzZUT2AFtXkZaRV37huhHH/JMMc2H4Q5xMWbj3yHMbt2Qem
+	 Cd/R5jdGJ5ZjTaH4btWduv2WW9p7HQvPP2M4YBdaDi2H3NIk2HjJHDwdMSrxjNLT2h
+	 avOMRGXeG/IFHhBTAH8sEGmAhuWlyIgu29zd1TrJxCwM2UCMaRovsIiZHnjVL7aULT
+	 U6ND40WRLo/SUCIOFrRAQvOMQtucnS1KDHDrPk2kuR0IO7kTwxJywwXmCTGEbkHLD/
+	 Qx35r2ym9KX6E/A4iyJ6dnCI5EpEzVSCrpPy+nLWV+cYHKC1fc2fiffxWMocC6rLfX
+	 mycO7tTipqGoA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sean Christopherson <seanjc@google.com>,
+	Stefan Teodorescu <fane@google.com>,
+	Kyeongmin Kim <hareh4ru@gmail.com>,
+	Chris Mason <mason@kernel.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] KVM: x86/mmu: Allocate shadow paging metadata under slots_lock, not slots_arch_lock
+Date: Mon, 21 Dec 2026 09:06:42 -0500
+Message-ID: <20261221140515.2213443-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026122020-placard-geography-8ed2@gregkh>
+References: <2026122020-placard-geography-8ed2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,26 +64,193 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Mon, 09 Nov 2026 05:34:10 -0500, Qiliang Yuan wrote:
-> A reader that walks a file mapping towards lower offsets gets almost no
-> readahead from mmap faults when the mapping asks for it.
-[...]
-> MADV_HUGEPAGE
-> became much slower in 7.2: since commit 0b9c0aeba938 ("mm/filemap:
-> count only the faulting address as a mmap hit"), the PTEs mapped around
-> a fault no longer count as hits and PMD mappings never did, so a
-> backward reader's mmap_miss passes MMAP_LOTSAMISS after about a hundred
-> folios and readahead stops. Each page after that is read on its own.
-[...]
+From: Sean Christopherson <seanjc@google.com>
 
-Hi Willy, Jan, Andrew,
+[ Upstream commit b8d5fa9aed0d2d1f497331b827e0ce9f33436401 ]
 
-Gentle ping on this series. Patch 2 fixes a regression from 7.2: a
-backward MADV_HUGEPAGE reader of a 2 GiB file takes 42.23 s on
-v7.4-rc2 and 0.58 s with the series. It still applies cleanly on top
-of v7.4.
+Protect on-demand shadow paging metadata allocations, e.g. for rmaps and
+write tracking, with slots_lock, not slots_arch_lock.  Guarding the overall
+slots and individual slot metadata with separate locks is fundamentally
+flawed, as it allows for a race where KVM can allocate metadata for the
+inactive slots.  KVM has papered over that flaw since the very beginning
+(of support for on-demand metadata allocation), by copying the metadata
+from the inactive slot to the new, active slot.
 
-Any comments would be appreciated.
+However, eventual consistency doesn't suffice, as readers can see and use
+the active slots in the window between setting shadow_root_allocated (or
+external_write_tracking_enabled) and copying the metadata to the active
+slot.  If that happens, KVM will hit a NULL pointer dereference due to the
+metadata being invalid.  E.g. if the race is hit by a page fault handler:
 
-Thanks,
-Qiliang
+  BUG: unable to handle page fault for address: 0000000000007000
+  #PF: supervisor read access in kernel mode
+  #PF: error_code(0x0000) - not-present page
+  PGD 11ecfe067 P4D 12118c067 PUD 12118d067 PMD 0
+  Oops: Oops: 0000 [#1] SMP
+  CPU: 2 UID: 1000 PID: 1069 Comm: null_rmap Not tainted 7.3.0-rc7-5a9bd5177c75d-x86_pre_alloc_meta-lock #5 PREEMPTLAZY
+  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 0.0.0 02/06/2015
+  RIP: 0010:kvm_gfn_is_write_tracked+0x37/0x230 [kvm]
+  Call Trace:
+   <TASK>
+   mmu_try_to_unsync_pages+0x2b/0x3f0 [kvm]
+   make_spte+0x377/0x570 [kvm]
+   kvm_tdp_mmu_map+0x65a/0xa60 [kvm]
+   kvm_tdp_page_fault+0x12f/0x170 [kvm]
+   kvm_mmu_do_page_fault+0x102/0x200 [kvm]
+   kvm_mmu_page_fault+0x84/0x910 [kvm]
+   vt_handle_exit+0x1e/0x50 [kvm_intel]
+   kvm_arch_vcpu_ioctl_run+0x1891/0x23a0 [kvm]
+   kvm_vcpu_ioctl+0x2d4/0xa30 [kvm]
+   __x64_sys_ioctl+0x90/0xd0
+   do_syscall_64+0xc8/0x600
+   entry_SYSCALL_64_after_hwframe+0x4b/0x53
+   </TASK>
+
+Or in the case of external write tracking, as spelled out by Chris:
+
+        KVMGT                   memslot update        vCPU
+        =====                   ==============        ====
+        srcu_read_lock()
+        old = gfn_to_memslot()
+                                activate new
+                                drop slots_arch_lock
+                                synchronize_srcu()
+                                                      take slots_arch_lock
+                                                      allocate new's rmaps
+                                                      set the flag
+        write_lock(&kvm->mmu_lock)
+        kvm_mmu_slot_gfn_write_protect(old)
+          the flag is set
+          rmap_write_protect(&old->arch.rmap[0][idx])
+
+Simply ignoring the missing pointers is not an option, as that would lead
+to all manner of impossible-to-predict behavior.
+
+Forcing page faults to retry, e.g. by bumping the MMU invalidation sequence
+counter, would address the most obvious problem, but wouldn't be a complete
+fix as there multiple paths that query write-tracking without any guards
+beyond holding kvm->srcu (because that is supposed to be _the_ guard).
+
+The only remotely viable alternatively would be copy metadata from the
+inactive slot to the active slot, but that would pile on more complexity
+and hacks, and would require bleeding information across the core memslot
+routines and x86 shadow paging logic.
+
+Lastly, using slots_lock will allow KVM to drops slots_arch_lock entirely.
+
+Fixes: d501f747ef5c ("KVM: x86/mmu: Lazily allocate memslot rmaps")
+Fixes: deae4a10f166 ("KVM: x86: only allocate gfn_track when necessary")
+Reported-by: Stefan Teodorescu <fane@google.com>
+Reported-by: Kyeongmin Kim <hareh4ru@gmail.com>
+Reported-by: Chris Mason <mason@kernel.org>
+Cc: stable@vger.kernel.org
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Link: https://patch.msgid.link/20261208000541.76134-3-seanjc@google.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+[ sashal: Adapted shadow paging metadata allocation to mmu_alloc_shadow_roots() because the dedicated upstream helper is missing. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ arch/x86/kvm/mmu/mmu.c        | 28 ++++++++++++++++++++--------
+ arch/x86/kvm/mmu/page_track.c |  4 ++--
+ 2 files changed, 22 insertions(+), 10 deletions(-)
+
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index 8580ff1eb9801..584970a4b6a98 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -3823,8 +3823,9 @@ static int kvm_mmu_alloc_page_hash(struct kvm *kvm)
+ 	return 0;
+ }
+ 
+-static int mmu_first_shadow_root_alloc(struct kvm *kvm)
++static int mmu_first_shadow_root_alloc(struct kvm_vcpu *vcpu)
+ {
++	struct kvm *kvm = vcpu->kvm;
+ 	struct kvm_memslots *slots;
+ 	struct kvm_memory_slot *slot;
+ 	int r = 0, i, bkt;
+@@ -3836,7 +3837,12 @@ static int mmu_first_shadow_root_alloc(struct kvm *kvm)
+ 	if (kvm_shadow_root_allocated(kvm))
+ 		return 0;
+ 
+-	mutex_lock(&kvm->slots_arch_lock);
++	kvm_vcpu_srcu_read_unlock(vcpu);
++
++	lockdep_assert_once(!debug_lockdep_rcu_enabled() ||
++			    !srcu_read_lock_held(&kvm->srcu));
++
++	mutex_lock(&kvm->slots_lock);
+ 
+ 	/* Recheck, under the lock, whether this is the first shadow root. */
+ 	if (kvm_shadow_root_allocated(kvm))
+@@ -3880,7 +3886,8 @@ static int mmu_first_shadow_root_alloc(struct kvm *kvm)
+ 	smp_store_release(&kvm->arch.shadow_root_allocated, true);
+ 
+ out_unlock:
+-	mutex_unlock(&kvm->slots_arch_lock);
++	mutex_unlock(&kvm->slots_lock);
++	kvm_vcpu_srcu_read_lock(vcpu);
+ 	return r;
+ }
+ 
+@@ -3892,6 +3899,11 @@ static int mmu_alloc_shadow_roots(struct kvm_vcpu *vcpu)
+ 	int quadrant, i, r;
+ 	hpa_t root;
+ 
++	/* Check memslot visibility only after the allocator reacquires SRCU. */
++	r = mmu_first_shadow_root_alloc(vcpu);
++	if (r)
++		return r;
++
+ 	root_pgd = kvm_mmu_get_guest_pgd(vcpu, mmu);
+ 	root_gfn = (root_pgd & __PT_BASE_ADDR_MASK) >> PAGE_SHIFT;
+ 
+@@ -3915,10 +3927,6 @@ static int mmu_alloc_shadow_roots(struct kvm_vcpu *vcpu)
+ 		}
+ 	}
+ 
+-	r = mmu_first_shadow_root_alloc(vcpu->kvm);
+-	if (r)
+-		return r;
+-
+ 	write_lock(&vcpu->kvm->mmu_lock);
+ 	r = make_mmu_pages_available(vcpu);
+ 	if (r < 0)
+@@ -4839,7 +4847,11 @@ long kvm_arch_vcpu_pre_fault_memory(struct kvm_vcpu *vcpu,
+ 	u64 end;
+ 	int r;
+ 
+-	if (!vcpu->kvm->arch.pre_fault_allowed)
++	/*
++	 * The caller holds SRCU with a local index.  Reject indirect roots
++	 * before kvm_mmu_reload() can drop SRCU using the vCPU's index.
++	 */
++	if (!vcpu->kvm->arch.pre_fault_allowed || !vcpu->arch.mmu->root_role.direct)
+ 		return -EOPNOTSUPP;
+ 
+ 	/*
+diff --git a/arch/x86/kvm/mmu/page_track.c b/arch/x86/kvm/mmu/page_track.c
+index b1e73ff51fc3d..a074e6c3283c3 100644
+--- a/arch/x86/kvm/mmu/page_track.c
++++ b/arch/x86/kvm/mmu/page_track.c
+@@ -192,7 +192,7 @@ static int kvm_enable_external_write_tracking(struct kvm *kvm)
+ 	struct kvm_memory_slot *slot;
+ 	int r = 0, i, bkt;
+ 
+-	mutex_lock(&kvm->slots_arch_lock);
++	mutex_lock(&kvm->slots_lock);
+ 
+ 	/*
+ 	 * Check for *any* write tracking user (not just external users) under
+@@ -226,7 +226,7 @@ static int kvm_enable_external_write_tracking(struct kvm *kvm)
+ 	 */
+ 	smp_store_release(&kvm->arch.external_write_tracking_enabled, true);
+ out_unlock:
+-	mutex_unlock(&kvm->slots_arch_lock);
++	mutex_unlock(&kvm->slots_lock);
+ 	return r;
+ }
+ 
+-- 
+2.53.0
+
