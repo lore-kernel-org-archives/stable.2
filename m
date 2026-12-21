@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874991;
-	b=Mj4VVBBoPYkt4SPsKfKNTg/z2eTR1iVn/3XfweJtfqZoS5j1EjeheTO0vaR9mqhMCUhr
-	 9wtkfCv4WNksRtmN1fV6q3oJqSUoUgw7KRnJ/g8hp3+TsxE7ZpcSKE/Qx33g8dFHeDjZX
-	 BwTrolNcOOPkcSkr4AyakKVuIfMTdHb7YrSuypinyMrF+3QDs/kQw7nBSIuI0wDXfOJwJ
-	 h/xbobHEEKAhzxsYOF0WaCiy7K++cU7cyFpjWPeuDGnJ+KX2zfppEkJA4uAfiV/mSBIeT
-	 GI/1VkOyUbd9Gn5FPgThsp0pkzCjcESb3GZM6fmbFR2sfGISiFtbq15I114eAEksSCQ==
+	t=1797874987;
+	b=jHteTyHsjxPGtAsayITNRTMjJZstFqqcjn9kUFxFMhQvW/uhC5BIPkMiUyRz1giJbACz
+	 Qga3U52TwB3RLJfNeQFZkJTmZjjrQOmg0OyCrdJrY7wSaIhU7zTV5xDukmouCB99EQuqf
+	 OwRM3ZDB0kU5nZyx43Bg552fMllhH+ffRCMgxLoF0QBJtXoWGhSf8Z2IFMr08eQd81mC+
+	 Hha51/1QEM2zJns6RGybxKkT/KD3leHYEYqtqIrprkRtJa1Xbub1HZTX7Aq7lHLoDyPYO
+	 E2puWPcRgEXw8kKdBRor4WseNVTFIZs9zkKXgxKLnz/5ATCXO1qPiNqCHDQw1/Hj5cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874991;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874987;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=pE+cVJYFUHVKHB6P1pG7vq+a8ZhcByoA3Km5TZRPLl8=;
-	b=B3lXNEwDoWwL0ZbS8hXnK+205JnfIKm5BuklreWlT5hXyHdYPfedElDpvNzhaEfd17h4
-	 UxBensoJCB4V+Pmr7ci8amQYr5VPOQhkTLa+wVSAIRp2BXI5tcbSiWbhJth8mgljGhVN7
-	 tozr+LnXPu0WpR80GH5oc+bNyHWDL4Vq/6LUrMyYfxrwJXTed4q0ry/91UlZ3jbueIb+X
-	 CWMVO3uWkEhTqXoSi/+PZFl8KdStzTpDSY5wrPBmviLv1LMGABgmoZDqLftk8J5LcKFGm
-	 sNN0Hm7zaT3hGzPtnDLb/ys7aj+byV6msPloT3FSZAG7+9dtpXXFeAfd4VP9efESGvw==
+	bh=yYArGpYeDtntzHo2M8LMlO+cR0K8zQVxou0CIWrYUdk=;
+	b=DTQV5tsqWuLcDc6IM89A7+eRTAgQagwDBJCbnaS3/2mhGwGpcEasIqyXU/dikr7dnown
+	 ZmB2zT54T62WpXVMTFt/r/XeLzcxkUpFdT7DgGfTUGlGO/zjx36ohncfOgva09PT4H5Js
+	 Mk4f81KaTxuHUtP8CQj+/aODPkv/1SK0Z823iRl3Txd8Q/zpIJN2V4tpKTpLFN+oNfNBq
+	 0dRje7hF/32RXJ93ZQ7WaGKDCzCkJCTToPGvXlx5DdGLD1jMXactz7VSqYy/LmMkscw2p
+	 2DgQ4fZxwpcGxYzcVMaSbLlblK9ynMRyZ7W7idLOLfEgvEFK1V7DTt5nSzWxiWcfc1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBB7hCLZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMlF27F3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 910D460C6555;
-	Mon, 21 Dec 2026 17:43:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E257760C62AB;
+	Mon, 21 Dec 2026 17:43:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBB7hCLZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B20E1F000E8;
-	Mon, 21 Dec 2026 17:43:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMlF27F3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A2711F000DB;
+	Mon, 21 Dec 2026 17:43:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874991;
-	bh=pE+cVJYFUHVKHB6P1pG7vq+a8ZhcByoA3Km5TZRPLl8=;
+	s=k20260515; t=1797874986;
+	bh=yYArGpYeDtntzHo2M8LMlO+cR0K8zQVxou0CIWrYUdk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WBB7hCLZwug0SWVKPGsXZTaeg9bNU420hE5LduTvXNUiEiSF4RfP3zC/lfNjpAXhU
-	 3xLiSUAQSOAi+W4IMtaYzZXYBreH2Bc9PPhgn8FKq5jIQ56hLA/akyyYNwBPx37DZL
-	 p8SOVhso7SngukhZGlNFkSNXzivvhOzCptS6Mjx+mlK05nhJmm1D9LjyvLHQZkB6EL
-	 fceMfnc5s190eUm/5GPT3CVqmUza/pXwXiQGhdJFhLaAAywYC0zThubJ4eH99bkgCb
-	 rnk2AcP9k5tbLNu+8sl2COX2DybQc0qhbLB7BK6bz4ZBJ5QF4NIzlG5iwlroADTZ3F
-	 VYpdiXkbBNfUw==
+	b=JMlF27F363GXLF5qdUfHhcxdWsWVFZdeeBaikIaDmNrzfH4RHwv4Wae4ion1RmIs1
+	 KU4xusXej8mA3iv4vJDk3eZsuPDMifyy6QBHwHVwd94mHWdmn+uDCIrldO47yborD9
+	 gnYzdyGGExIQgJcMgoBEY/4Ovlb6vUpWhp1UQV5qdU0Zj+/ZOIlkD3n12UoIwUajL2
+	 yn1msuWsuJ/q+/aYJ4xiHZrIbvUnM120S9dIZPiYWjnntN5IBQfCt65jtmuUE49ncp
+	 0P8NAzXNIz/401WTJlP2X065IFSMqwAx0G+JZXT+NOKQiwkHR8lkVyZKv8A23ROPT9
+	 Jo6Nk6y490Y9g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sanan Hasanov <sanan.hasanov@ucf.edu>,
-	syzbot+e353ad4408c4f9fac965@syzkaller.appspotmail.com,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: Peng Fan <peng.fan@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	linux-spi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] minix: restore uptodate on bitmap buffers before redirtying them
-Date: Mon, 21 Dec 2026 12:04:55 -0500
-Message-ID: <20261221171316.1184659-980-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] spi: use dmaengine_get_dma_device() for DMA mapping
+Date: Mon, 21 Dec 2026 12:04:52 -0500
+Message-ID: <20261221171316.1184659-977-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,349 +70,357 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sanan Hasanov <sanan.hasanov@ucf.edu>
+From: Peng Fan <peng.fan@nxp.com>
 
-[ Upstream commit 60e23b13980bbc950655ba3f0e819180aa82a8aa ]
+[ Upstream commit cb5a15943d7d9c78cc5bef86ee080010c1029c70 ]
 
-The inode and zone bitmap buffers are read once at mount time and stay
-pinned in sbi->s_imap[] and sbi->s_zmap[] until unmount. Their in-memory
-contents are the authoritative copy of the allocation state.
+Replace chan->device->dev with dmaengine_get_dma_device(chan) in the
+SPI core (spi.c) and SPI mem (spi-mem.c) DMA mapping helpers so that
+DMA mapping goes through the correct device when the DMA controller
+has per-channel IOMMU domains (chan_dma_dev=true).
 
-If writeback of one of these buffers fails, the buffer write completion
-handler marks a write I/O error and clears BH_Uptodate. The next bitmap
-update then calls mark_buffer_dirty() on a buffer that is no longer
-uptodate and trips:
-
-  WARNING: fs/buffer.c:991 at mark_buffer_dirty+0x299/0x410
-  ...
-   minix_free_block fs/minix/bitmap.c
-   free_data fs/minix/itree_common.c:272 [inline]
-   truncate fs/minix/itree_common.c:321 [inline]
-   V1_minix_truncate+0x310/0x10c0 fs/minix/itree_v1.c:61
-   minix_evict_inode+0x1c9/0x260 fs/minix/inode.c:52
-   evict+0x624/0xb50 fs/inode.c:822
-   minix_mkdir+0xdc/0x120 fs/minix/namei.c:136
-
-syzbot hits this by shrinking the loop device under a mounted minix
-filesystem so that bitmap writeback fails, then letting a failed mkdir
-evict the new inode and free its blocks.
-
-Since the buffer data is still valid, do what ext2 and ext4 do for their
-long-lived superblock buffers: clear the write I/O error and set the
-buffer uptodate again before dirtying it, so the bitmap is written out
-again on the next writeback. Do this under the buffer lock so it cannot
-interleave with a write that is still in flight and about to fail. The
-original failure has already been logged and recorded in the block
-device mapping by mark_buffer_write_io_error(), so clearing the per-buffer
-flag does not hide it.
-
-Reported-by: syzbot+e353ad4408c4f9fac965@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=e353ad4408c4f9fac965
-Signed-off-by: Sanan Hasanov <sanan.hasanov@ucf.edu>
-Link: https://patch.msgid.link/20261019013645.40834-1-sanan.hasanou@gmail.com
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Assisted-by: Claude:claude-opus-4-6
+Signed-off-by: Peng Fan <peng.fan@nxp.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260916-spi-dma-v1-1-2b30657d373d@nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this commit (upstream 60e23b13980bb) to v7.3.6:
-a syzbot-reported warning, a 26-line fix in one file, and it applies
-cleanly.
+Backport `cb5a15943d7d` to the checked-out **v7.3.6** tree. Its SPI code
+still maps buffers through the DMA controller device even when the
+channel has its own mapping device. On hardware with a separate IOMMU
+domain for that channel, the resulting DMA address need not be valid for
+the transfer. The patch applies cleanly, both changed files compiled,
+and a before-and-after test verified the device chosen for mapping and
+unmapping. [SPI message mapping](/home/sasha/linux-
+cve/drivers/spi/spi.c:1449) · [DMAengine device
+selection](/home/sasha/linux-cve/include/linux/dmaengine.h:1806)
 
-## Phase 1: Commit message forensics
-**Step 1.1.** Record: [minix] [restore] [mark the pinned inode/zone
-bitmap buffers uptodate again before redirtying them after a failed
-writeback]. "Restore" here means fixing a broken state, so this is a bug
-fix.
+### Phase 1 — Commit message
 
-**Step 1.2.** Record: tags present:
-- `Reported-by: syzbot+e353ad4408c4f9fac965`
-- `Closes:` link to the syzkaller report
-- the author's `Signed-off-by:` (Sanan Hasanov)
-- `Link:` to the patch.msgid submission
-- `Signed-off-by:` Christian Brauner (VFS maintainer)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `spi`, action `use`. The stated intent is to
+use the DMAengine channel’s mapping device for SPI messages and SPI-
+memory operations. |
+| 1.2 Tags | `Assisted-by: Claude:claude-opus-4-6` · `Signed-off-by:
+Peng Fan <peng.fan@nxp.com>` · `Reviewed-by: Frank Li
+<Frank.Li@nxp.com>` · `Link: https://patch.msgid.link/20260916-spi-
+dma-v1-1-2b30657d373d@nxp.com` · `Signed-off-by: Mark Brown
+<broonie@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
+`Acked-by`, or stable `Cc` trailer. |
+| 1.3 Body | The author identifies the root cause and the condition that
+exposes it. SPI reads `chan->device->dev` directly, bypassing channel-
+specific mapping when `chan_dma_dev` is set. The message gives no
+affected release, observed fault, reproducer, or crash trace. |
+| 1.4 Hidden fix | The neutral verb “use” describes a correctness fix.
+The old and new expressions return different devices on a supported
+DMAengine configuration. |
 
-There are no Fixes:, Cc: stable, Tested-by or Reviewed-by tags. That is
-expected for this review.
+### Phase 2 — Diff
 
-**Step 1.3.** Record: the inode and zone bitmap buffers are read at
-mount and stay pinned in `s_imap[]`/`s_zmap[]`. A failed writeback calls
-`mark_buffer_write_io_error()` and `clear_buffer_uptodate()`. The next
-bitmap update then calls `mark_buffer_dirty()` on a buffer that is not
-uptodate, which fires `WARN_ON_ONCE(!buffer_uptodate(bh))`
-(fs/buffer.c:991). The message includes a full stack trace through
-evict, truncate and `minix_free_block`.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `drivers/spi/spi-mem.c` +4/−4 and `drivers/spi/spi.c`
++2/−2. Six assignments change across three functions in one subsystem. |
+| 2.2 Hunk behavior | `spi_controller_dma_map_mem_op_data()` selects the
+channel’s mapping device for outgoing TX or incoming RX.
+`spi_controller_dma_unmap_mem_op_data()` makes the identical directional
+selection on completion. `__spi_map_msg()` resolves TX and RX
+independently before mapping transfers. Its saved devices are
+subsequently used for synchronization, normal unmap, and partial-failure
+cleanup. |
+| 2.3 Mechanism | DMA mapping takes a `struct device *`. The IOMMU
+scatterlist mapper looks up the domain for that device and installs the
+mapping there. Passing the controller device can therefore leave the
+buffer unmapped in the channel’s domain. [IOMMU scatterlist
+mapping](/home/sasha/linux-cve/drivers/iommu/dma-iommu.c:1412) |
+| 2.4 Quality | The helper returns the channel device when
+`chan_dma_dev` is set and the original controller device otherwise. The
+SPI core’s `dma_map_dev` and parent fallbacks, and SPI-memory’s parent
+fallback, retain their existing precedence. Regression risk is low. The
+OMAP ordering caveat is recorded below. |
 
-**Step 1.4.** Record: this is an explicit fix, not a disguised one.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
-**Step 2.1.** Record: one file, fs/minix/bitmap.c, +22/-4. It adds a
-static helper `minix_mark_bitmap_dirty()` and changes four call sites:
-`minix_free_block`, `minix_new_block`, `minix_free_inode` and
-`minix_new_inode`. Scope: a surgical fix in a single file.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | Core blame points to the
+`master`-to-`controller` rename `8caab75fd2c2`. Following the expression
+backward found `3fc25421f55e`, first released in v3.17. SPI-memory
+inherited the choice in `c36ff266dc82`, first released in v4.18. The
+relevant semantic change came later: `ab650ef6d548` introduced per-
+channel device selection in v5.11. Tegra’s per-channel IOMMU
+implementation, `321c0a15f027`, first appeared in v7.2 and is in this
+checkout. |
+| 3.2 `Fixes` target | No trailer to follow. Direct ancestry checks
+confirmed the original core and SPI-memory code, the DMAengine helper,
+and the Tegra provider change are ancestors of local `HEAD`. |
+| 3.3 Related history | `367cea239fc9` corrected partial-map cleanup,
+`af6aaacd42f7` cleared cached devices on unmap, and `9b81a87c5244` added
+KUnit coverage. These address mapping lifetime and ownership. The six
+assignments under review still select the controller device. |
+| 3.4 Author | Path-limited history shows prior SPI contributions by
+Peng Fan, including `cc1273dfac26` and `2d9a744685bc`. The local
+`MAINTAINERS` entry names Mark Brown as SPI maintainer. [SPI maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:25838) |
+| 3.5 Prerequisites | Both files already include `<linux/dmaengine.h>`.
+The local helper implements the required semantics, and the patch
+applies independently. The subsequent upstream file-history search found
+no follow-up mentioning this helper or per-channel IOMMU in the searched
+commit messages. |
 
-**Step 2.2.** Record:
-- **Before:** a plain `mark_buffer_dirty(bh)` on a buffer that may have
-  lost BH_Uptodate.
-- **After:** under `lock_buffer`, if the buffer is not uptodate, clear
-  BH_Write_EIO and set BH_Uptodate, then dirty it and unlock.
-- The memory copy is authoritative, so setting uptodate again is
-  correct.
+### Phase 4 — Mailing list
 
-**Step 2.3.** Record: category is (g) logic / error-recovery handling.
-- It stops the WARN on every later bitmap update after a write error.
-- It brings the buffer state back in line, so the next writeback writes
-  the bitmap again.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID. `-a`
+found one revision, v1. Frank Li reviewed it. Mark Brown raised a
+specific concern about OMAP McSPI using different channels per chip
+select, then accepted the patch upstream. The five-message thread
+contains no NAK or stable nomination.
+[Submission](https://patch.msgid.link/20260916-spi-
+dma-v1-1-2b30657d373d@nxp.com) · [Brown’s review
+comment](https://lore.kernel.org/r/fb9f84f1-15cc-44d5-93bc-
+dd19e6ab9690@sirena.org.uk) |
+| 4.2 Recipients | `b4 dig -w` identified Peng Fan’s two addresses, Mark
+Brown, Frank Li, `imx@lists.linux.dev`, `linux-spi@vger.kernel.org`, and
+`linux-kernel@vger.kernel.org`. Li’s two replies carry the same review
+and count as one reviewer. |
+| 4.3 Bug report | The commit link leads to the patch submission. The
+thread and targeted archive search supplied no separate incident report,
+hardware test result, or affected-user count. |
+| 4.4 Series | The archive returned one standalone patch. The maintainer
+acknowledgment identifies it as `[1/1]`. |
+| 4.5 Stable discussion | Searches of the stable archive by subject,
+helper name, and `chan_dma_dev` returned no matching discussion. A
+control query on the same endpoint retrieved the v7.3.6 release
+discussion. This establishes the search result only. |
 
-**Step 2.4.** Record: the fix is obviously correct and follows the
-existing ext2 pattern. In fs/ext2/super.c:1239-1252,
-`ext2_clear_super_error` does the same `clear_buffer_write_io_error`
-plus `set_buffer_uptodate` on its long-lived superblock buffer.
-- The regression risk is `lock_buffer()`, which can sleep.
-- I checked all four call sites. Each one runs after
-  `spin_unlock(&bitmap_lock)`, and the itree callers run outside
-  `pointers_lock`: `splice_branch` calls free after `write_unlock`, and
-  `truncate`/`free_data`/`free_branches` hold no lock.
-- The error is not lost: `mark_buffer_write_io_error()` has already
-  recorded it in the mapping with `mapping_set_error`.
+### Phase 5 — Code semantics
 
-## Phase 3: Git history
-**Step 3.1.** Record: the `mark_buffer_dirty(bh)` lines in bitmap.c date
-back to `^1da177e4c3f41` (2.6.12-rc2). The WARN in `mark_buffer_dirty`
-came in with 787d2214c19bcc (2007). The bug is old and present in this
-tree.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `__spi_map_msg()`,
+`spi_controller_dma_map_mem_op_data()`, and
+`spi_controller_dma_unmap_mem_op_data()`. |
+| 5.2 Callers | `spi_map_msg()` calls `__spi_map_msg()` from the
+transfer pump. Four KUnit cases also call it. Both SPI-memory helpers
+are called by `atmel_qspi_dma_transfer()`, `atcspi_dma_trans()`,
+`stm32_ospi_tx_dma()`, `stm32_qspi_tx_dma()`, and
+`ti_qspi_exec_mem_op()`. |
+| 5.3 Callees | Core mapping reaches `spi_map_buf_attrs()` and
+`dma_map_sgtable()`. SPI-memory goes through `spi_map_buf()` and
+`spi_unmap_buf()`. The core retains a separate mapping device for each
+direction. The DMAengine client documentation explicitly prescribes this
+helper for scatterlist mapping. [DMAengine client
+contract](/home/sasha/linux-cve/Documentation/driver-
+api/dmaengine/client.rst:130) |
+| 5.4 Reachability | An authorized `spidev` caller can reach the core
+path through `SPI_IOC_MESSAGE`, `spidev_message()`, `spi_sync()`, the
+transfer pump, and `spi_map_msg()`. For SPI-memory, `spi_mem_exec_op()`
+can dispatch to `atcspi_exec_mem_op()`, which calls `atcspi_dma_trans()`
+for eligible transfers. That function passes the mapped scatterlist to
+the selected DMA channel. [spidev dispatch](/home/sasha/linux-
+cve/drivers/spi/spidev.c:494) · [ATCSPI DMA transfer](/home/sasha/linux-
+cve/drivers/spi/spi-atcspi200.c:304) |
+| 5.5 Similar patterns | Tegra Quad SPI already uses
+`dmaengine_get_dma_device()` separately for RX and TX. Driver-private
+direct accesses also exist, including in `spi-ep93xx.c`. Their exposure
+would require a separate provider and call-path analysis. [Tegra Quad
+SPI](/home/sasha/linux-cve/drivers/spi/spi-tegra210-quad.c:787) |
 
-**Step 3.2.** Record: there is no Fixes: tag. The bug is a long-standing
-interaction between old code and the buffer layer.
+### Phase 6 — Local tree
 
-**Step 3.3.** Record: upstream has a few later minix commits:
-- ff4e824eba982
-- ccb8bbf93985d
-- 1037134824e9d
-- fc9577079df8a
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. All six old assignments are present. The local Tegra
+GPCDMA driver configures the channel device’s IOMMU, sets
+`chan_dma_dev`, and programs the channel stream ID. The Tegra264 device
+tree supplies `iommu-map`. TI K3 also uses the flag for channel-specific
+coherency. [Tegra provider](/home/sasha/linux-
+cve/drivers/dma/tegra186-gpc-dma.c:1547) · [Tegra264 device
+tree](/home/sasha/linux-cve/arch/arm64/boot/dts/nvidia/tegra264.dtsi:99)
+· [TI K3 provider](/home/sasha/linux-cve/drivers/dma/ti/k3-udma.c:423) |
+| 6.2 Applicability | `git apply --check --verbose` succeeded. The
+`spi.c` hunk moved by nine lines. Both patched translation units
+compiled to x86-64 objects with SPI and SPI-memory enabled for the
+check. |
+| 6.3 Equivalent fix | Direct inspection of the assignments and the
+related local history found no equivalent local fix. The earlier cleanup
+changes use whichever devices SPI selected. |
 
-None of them is a prerequisite. The fix stands alone; `b4 dig -a` shows
-a single v1 patch.
+### Phase 7 — Subsystem
 
-**Step 3.4.** Record: this is the author's only commit under fs/ in
-origin/master. The maintainer applying it (Brauner) carries the weight.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT.** These are shared SPI message and SPI-
+memory paths. Exposure depends on the controller’s DMA configuration. |
+| 7.2 Activity | The last 20 local `drivers/spi/` commits include OMAP
+DMA setup, Meson DMA unmap, and Tegra chip-select fixes. The subsystem
+is actively maintained. |
 
-**Step 3.5.** Record: the fix uses only `lock_buffer`, `unlock_buffer`,
-`buffer_uptodate`, `clear_buffer_write_io_error`, `set_buffer_uptodate`
-and `mark_buffer_dirty`, all long-standing. There are no dependencies.
-`git apply --check` succeeds on v7.3.6.
+### Phase 8 — Impact and risk
 
-## Phase 4: Mailing list
-**Step 4.1.** Record: `b4 dig` found
-https://patch.msgid.link/20261019013645.40834-1-sanan.hasanou@gmail.com,
-v1 only. Brauner replied "Applied to the vfs.fixes branch", so the
-maintainer treats it as a fix. There were no NAKs or objections.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Platform- and configuration-specific. The affected
+path requires SPI DMA and a channel whose DMA mapping device differs
+from the controller device. |
+| 8.2 Trigger | An ordinary DMA-eligible message or SPI-memory data
+operation is sufficient under that configuration. Device selection is
+deterministic. A process with access to a suitable spidev node can
+submit a message. Deployment permissions and field frequency are
+unverified. |
+| 8.3 Severity | **HIGH for affected I/O.** Selecting the wrong device
+can produce a DMA address that the active channel cannot use, causing
+the transfer to fail. The wrong device was demonstrated locally. A
+physical IOMMU fault, corruption, or system crash was not observed. |
+| 8.4 Trade-off | High benefit for affected transfers and low regression
+risk. One limitation is concrete: OMAP’s `omap2_mcspi_can_dma()` assigns
+channels for the current chip select, while `__spi_map_msg()` reads the
+controller’s channel pointers before calling `can_dma()` in its transfer
+loop. This patch cannot correct a stale channel pointer on entry. The
+review and source establish the ordering concern, but no new OMAP
+regression was demonstrated. [OMAP channel selection](/home/sasha/linux-
+cve/drivers/spi/spi-omap2-mcspi.c:1438) · [SPI mapping
+order](/home/sasha/linux-cve/drivers/spi/spi.c:1458) |
 
-**Step 4.2.** Record: Brauner, Jan Kara, Al Viro, linux-fsdevel and LKML
-were all on the recipient list.
+### Phase 9 — Synthesis
 
-**Step 4.3.** Record: the syzbot report "[syzbot] [fs?] WARNING in
-V1_minix_truncate (2)" is against v7.3-rc6 (b88c841d1164). syzbot later
-found a C reproducer on 58161ead29e5. The console shows "IO error
-syncing minix inode" followed by `!buffer_uptodate(bh)` at
-fs/buffer.c:991.
+**9.1 Record:** The case for backporting rests on the local DMAengine
+contract, a provider that implements per-channel domains, six verified
+wrong-device selections in the source, and a clean standalone
+correction. The limits are the OMAP channel-publication order, the
+absence of a field report, and the lack of an end-to-end hardware test.
 
-**Step 4.4.** Record: no series; standalone.
+**9.2 Record:** Assessment against the requested stable criteria. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:7)
 
-**Step 4.5.** Record: a lei search of the stable list found no specific
-discussion; the only hits were unrelated release announcements.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The helper implements the
+documented contract. Both files compiled, and the before-and-after test
+exercised both directions and both fallback policies. |
+| Fixes a real bug | PASS | The local functions demonstrably pass the
+wrong device when a channel advertises its own mapping device. |
+| Important issue | PASS | The wrong mapping domain can prevent SPI DMA
+I/O from completing successfully. |
+| Small and contained | PASS | Six assignment replacements in three SPI
+functions. |
+| No new feature or API | PASS | Uses an existing inline helper. |
+| Applies to the local tree | PASS | Clean application and successful
+object builds against this checkout. |
 
-## Phase 5: Code semantics
-**Step 5.1.** Record: `minix_free_block`, `minix_new_block`,
-`minix_free_inode`, `minix_new_inode`, plus the new helper.
+**9.3 Record:** No exception is needed. This is a runtime DMA
+correctness fix.
 
-**Step 5.2.** Record: callers:
-- **Block bitmap functions:** `alloc_branch`, `splice_branch`,
-  `free_data` and `free_branches` in itree_common.c, reached from
-  get_block (write path) and truncate.
-- **`minix_new_inode`:** create, mknod, symlink and mkdir in namei.c.
-- **`minix_free_inode`:** `minix_evict_inode`.
+**9.4 Record:** The demonstrated device-selection error and the narrow
+correction justify backporting to this checkout.
 
-**Step 5.3.** Record: the callees are plain buffer-head flag helpers. No
-allocation is involved.
+### Verification
 
-**Step 5.4.** Record: the path is `mkdirat` → `vfs_mkdir` →
-`minix_mkdir` → `iput` → `evict` → `minix_evict_inode` →
-`V1_minix_truncate` → `free_data` → `minix_free_block`. It is reachable
-from syscalls on a mounted minix fs after any bitmap write failure.
-Mounting minix needs CAP_SYS_ADMIN.
-
-**Step 5.5.** Record: ext2 already uses the same pattern for its
-superblock buffer.
-
-## Phase 6: Local tree
-**Step 6.1.** Record: the tree is v7.3.6 (Makefile 7.3.6). All four call
-sites exist exactly as in the diff context. The trace line numbers match
-this tree: buffer.c:991 is the WARN, and namei.c:136 is the `iput` on
-`minix_mkdir`'s error path.
-
-**Step 6.2.** Record: applies cleanly (`git apply --check` → APPLY_OK).
-
-**Step 6.3.** Record: no earlier or alternative fix is in this tree.
-
-## Phase 7: Subsystem
-**Step 7.1.** Record: fs/minix is a peripheral filesystem, but it gets a
-steady stream of syzbot fixes.
-
-**Step 7.2.** Record: the subsystem is mature with low activity, so the
-bug is long-standing.
-
-## Phase 8: Impact and risk
-**Step 8.1.** Record: users who mount minix filesystems.
-
-**Step 8.2.** Record: any bitmap writeback I/O error, such as a shrunk
-loop device, a pulled USB stick or a transient media error, followed by
-a bitmap update. syzbot reproduces it reliably with a C reproducer. It
-needs privileges to mount.
-
-**Step 8.3.** Record:
-- A WARN on every boot-lifetime where this happens; it is a panic when
-  `panic_on_warn` is set, which syzbot and some hardened setups use.
-- Without the fix, the bitmap buffer also stays not-uptodate with
-  BH_Write_EIO set, so its later state is inconsistent.
-
-Severity: MEDIUM.
-
-**Step 8.4.** Record: benefit is moderate: it fixes a syzbot-
-reproducible WARN and restores correct buffer state. Risk is very low:
-22 lines in one file with a known-good pattern, and the call contexts
-allow sleeping. The ratio is favorable.
-
-## Phase 9: Synthesis
-**Step 9.1.** Record:
-- **For:** syzbot report with a C reproducer; small, obviously correct
-  fix; applied to vfs.fixes by the maintainer; mirrors ext2; clean
-  apply; the bug has existed since 2.6.12.
-- **Against:** minix is niche; the failure is a WARN rather than an
-  oops; triggering it needs mount privileges plus an I/O error.
-- **Unresolved:** I did not trace whether bdev writeback writes a not-
-  uptodate dirty buffer, or whether a later read could overwrite the in-
-  memory bitmap. This does not drive the decision.
-
-**Step 9.2.** Record:
-1. **Obviously correct and tested:** PASS. Maintainer-applied, ext2
-   precedent, syzbot reproducer.
-2. **Real bug:** PASS. syzbot report on v7.3-rc6.
-3. **Important:** PASS (borderline). It is a WARN, which becomes a panic
-   with `panic_on_warn`, plus inconsistent bitmap buffer state after an
-   I/O error.
-4. **Small and contained:** PASS. +22/-4 in one file.
-5. **No new features or APIs:** PASS. Only a static helper is added.
-6. **Applies to this tree:** PASS. Clean apply.
-
-**Step 9.3.** Record: none of the exception categories applies; this is
-a plain bug fix.
-
-**Step 9.4.** The fix is a small, surgical correction for a syzbot-
-reproducible warning, accepted on the maintainer's fixes branch. It
-applies cleanly to this tree, has no prerequisites and carries minimal
-risk.
-
-## Verification
-- [Phase 1] Read the upstream commit 60e23b13980bb (origin/master): its
-  tags are syzbot Reported-by, Closes, Link, and Brauner's SoB.
-- [Phase 2] Diff: +22/-4 in fs/minix/bitmap.c across the four call
-  sites. The ext2 equivalent is at fs/ext2/super.c:1239-1252.
-- [Phase 2] fs/buffer.c in this tree: line 991 is
-  `WARN_ON_ONCE(!buffer_uptodate(bh))`. `bh_end_write` (lines 209-210)
-  and the async write end (lines 414-415) call
-  `mark_buffer_write_io_error` and then `clear_buffer_uptodate`.
-- [Phase 2] Locking: `bitmap_lock` is released before each dirty call.
-  In itree_common.c, `splice_branch` frees after `write_unlock`, and
-  `truncate`/`free_data`/`free_branches` hold no lock. `lock_buffer` is
-  safe at every site.
-- [Phase 3] git blame: the `mark_buffer_dirty` calls date to
-  `^1da177e4c3f41` and the WARN to 787d2214c19bcc (2007).
-- [Phase 3] `git log v7.3..origin/master -- fs/minix/` shows no
-  prerequisites.
-- [Phase 4] `b4 dig -a`: only v1 exists. `b4 dig -w`: Brauner, Kara,
-  Viro and fsdevel were included. The saved mbox shows Brauner's
-  "Applied to the vfs.fixes branch".
-- [Phase 4] lei: the syzbot report against v7.3-rc6 includes the trace
-  and a C reproducer on 58161ead29e5.
-- [Phase 4] lei on the stable list: no specific discussion found.
-- [Phase 6] `git describe` gives v7.3.6, and `git apply --check`
-  succeeds. The trace line numbers (namei.c:136 `iput`, buffer.c:991)
-  match this tree.
-- UNVERIFIED: the effect of a dirty, not-uptodate bitmap buffer on later
-  bdev writeback or reads. It is not used in the decision.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the subject on `origin/master`, read the full commit and
+trailers with `git show`, and verified upstream ancestry with `git
+merge-base --is-ancestor`. |
+| 2 | Inspected `git show --numstat` and every hunk. Read the local
+helper, both fallback paths, cached device uses, DMA mapping
+implementation, and IOMMU domain lookup. |
+| 3 | Ran line-limited blame, path-limited expression and message
+searches, recent file history, and author history. Read the origin and
+provider commits. Checked adjacent release tags by ancestry to establish
+the first releases cited above. |
+| 4 | Ran `b4 dig` with `-a`, `-w`, and `-m` and read all five archived
+messages. Direct HTML access failed, including HTTP 403 responses. The
+b4 mailbox supplied the thread. After initializing b4’s search
+configuration, the all-list query returned that same thread. The stable
+endpoint returned 404 for the candidate queries and results for control
+queries. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
+inspection to trace the message pump, spidev dispatch, the five SPI-
+memory callers, DMAengine registration, map/sync/unmap, and comparable
+driver code. |
+| 6 | Verified `HEAD`, Makefile version, prerequisite ancestry, local
+assignments, and DMA-provider configuration. Ran the clean-application
+check and compiled temporary patched copies of both files. The sandbox
+initially failed because `/tmp` had exhausted its inodes. The checks
+completed using a temporary directory in the checkout, which was
+removed. A final diff confirmed the reviewed sources match `HEAD`. |
+| 7 | Read the SPI `MAINTAINERS` entry and the 20 most recent path-
+limited subsystem commits. |
+| 8 | Compiled and ran the actual changed function bodies and local
+DMAengine helper with instrumented mapping calls. Tested absent,
+ordinary, and per-channel devices independently for TX and RX, with and
+without `dma_map_dev`. **Before:** wrong map/unmap device in 10/18
+message cases and 12/36 directional SPI-memory cases. **After:** 0/18
+and 0/36. Inspected OMAP’s callback ordering separately. |
+| 9 | Compared those results with the local stable rules.
+**Unverified:** physical DMA execution, a field incident or affected-
+user count, and runtime behavior when switching OMAP chip selects. The
+verdict rests on the verified mapping-device error. |
 
 **YES**
 
- fs/minix/bitmap.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+ drivers/spi/spi-mem.c | 8 ++++----
+ drivers/spi/spi.c     | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/fs/minix/bitmap.c b/fs/minix/bitmap.c
-index deac05472befc..3d5691111183d 100644
---- a/fs/minix/bitmap.c
-+++ b/fs/minix/bitmap.c
-@@ -39,6 +39,24 @@ static __u32 count_free(struct buffer_head *map[], unsigned blocksize, __u32 num
- 	return sum;
- }
+diff --git a/drivers/spi/spi-mem.c b/drivers/spi/spi-mem.c
+index 5f973ebfb8b6e..189d3c332c314 100644
+--- a/drivers/spi/spi-mem.c
++++ b/drivers/spi/spi-mem.c
+@@ -46,9 +46,9 @@ int spi_controller_dma_map_mem_op_data(struct spi_controller *ctlr,
+ 		return -EINVAL;
  
-+/*
-+ * The bitmap buffers stay pinned for the lifetime of the mount and their
-+ * in-memory contents are authoritative.  A failed writeback clears
-+ * BH_Uptodate on them, so restore it before redirtying the buffer instead
-+ * of tripping the warning in mark_buffer_dirty().  The buffer lock keeps
-+ * this from racing with a write that is still in flight.
-+ */
-+static void minix_mark_bitmap_dirty(struct buffer_head *bh)
-+{
-+	lock_buffer(bh);
-+	if (!buffer_uptodate(bh)) {
-+		clear_buffer_write_io_error(bh);
-+		set_buffer_uptodate(bh);
-+	}
-+	mark_buffer_dirty(bh);
-+	unlock_buffer(bh);
-+}
-+
- void minix_free_block(struct inode *inode, unsigned long block)
- {
- 	struct super_block *sb = inode->i_sb;
-@@ -64,7 +82,7 @@ void minix_free_block(struct inode *inode, unsigned long block)
- 		printk("minix_free_block (%s:%lu): bit already cleared\n",
- 		       sb->s_id, block);
- 	spin_unlock(&bitmap_lock);
--	mark_buffer_dirty(bh);
-+	minix_mark_bitmap_dirty(bh);
- 	return;
- }
+ 	if (op->data.dir == SPI_MEM_DATA_OUT && ctlr->dma_tx)
+-		dmadev = ctlr->dma_tx->device->dev;
++		dmadev = dmaengine_get_dma_device(ctlr->dma_tx);
+ 	else if (op->data.dir == SPI_MEM_DATA_IN && ctlr->dma_rx)
+-		dmadev = ctlr->dma_rx->device->dev;
++		dmadev = dmaengine_get_dma_device(ctlr->dma_rx);
+ 	else
+ 		dmadev = ctlr->dev.parent;
  
-@@ -83,7 +101,7 @@ int minix_new_block(struct inode * inode)
- 		if (j < bits_per_zone) {
- 			minix_set_bit(j, bh->b_data);
- 			spin_unlock(&bitmap_lock);
--			mark_buffer_dirty(bh);
-+			minix_mark_bitmap_dirty(bh);
- 			j += i * bits_per_zone + sbi->s_firstdatazone-1;
- 			if (j < sbi->s_firstdatazone || j >= sbi->s_nzones)
- 				break;
-@@ -216,7 +234,7 @@ void minix_free_inode(struct inode * inode)
- 	if (!minix_test_and_clear_bit(bit, bh->b_data))
- 		printk("minix_free_inode: bit %lu already cleared\n", bit);
- 	spin_unlock(&bitmap_lock);
--	mark_buffer_dirty(bh);
-+	minix_mark_bitmap_dirty(bh);
- }
+@@ -92,9 +92,9 @@ void spi_controller_dma_unmap_mem_op_data(struct spi_controller *ctlr,
+ 		return;
  
- struct inode *minix_new_inode(const struct inode *dir, umode_t mode)
-@@ -252,7 +270,7 @@ struct inode *minix_new_inode(const struct inode *dir, umode_t mode)
- 		return ERR_PTR(-ENOSPC);
- 	}
- 	spin_unlock(&bitmap_lock);
--	mark_buffer_dirty(bh);
-+	minix_mark_bitmap_dirty(bh);
- 	j += i * bits_per_zone;
- 	if (!j || j > sbi->s_ninodes) {
- 		iput(inode);
+ 	if (op->data.dir == SPI_MEM_DATA_OUT && ctlr->dma_tx)
+-		dmadev = ctlr->dma_tx->device->dev;
++		dmadev = dmaengine_get_dma_device(ctlr->dma_tx);
+ 	else if (op->data.dir == SPI_MEM_DATA_IN && ctlr->dma_rx)
+-		dmadev = ctlr->dma_rx->device->dev;
++		dmadev = dmaengine_get_dma_device(ctlr->dma_rx);
+ 	else
+ 		dmadev = ctlr->dev.parent;
+ 
+diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
+index c0bce20bac564..17bf07182358f 100644
+--- a/drivers/spi/spi.c
++++ b/drivers/spi/spi.c
+@@ -1456,14 +1456,14 @@ int __spi_map_msg(struct spi_controller *ctlr, struct spi_message *msg)
+ 		return 0;
+ 
+ 	if (ctlr->dma_tx)
+-		tx_dev = ctlr->dma_tx->device->dev;
++		tx_dev = dmaengine_get_dma_device(ctlr->dma_tx);
+ 	else if (ctlr->dma_map_dev)
+ 		tx_dev = ctlr->dma_map_dev;
+ 	else
+ 		tx_dev = ctlr->dev.parent;
+ 
+ 	if (ctlr->dma_rx)
+-		rx_dev = ctlr->dma_rx->device->dev;
++		rx_dev = dmaengine_get_dma_device(ctlr->dma_rx);
+ 	else if (ctlr->dma_map_dev)
+ 		rx_dev = ctlr->dma_map_dev;
+ 	else
 -- 
 2.53.0
 
