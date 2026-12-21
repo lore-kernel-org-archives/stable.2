@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874714;
-	b=s7ogX3s3hi5KJXBZsNxAqM2DzYw5fyHaB7LtDBhvxH4YjHNhRHd8ACEahRKy0zmMShbO
-	 CuRtWluWGvPVO736/RL3LgqtVscJVQp2W/aevwq9/GA9mSl27XK0Q13hV+yXp1/KmPLdw
-	 WQMrQZKwhWF4Cg3I/MUnGHT9+sSOhbct/eisdoCWbilVitw8XRhKXMccg/mo1/Hgq+zd7
-	 VyF2nnJxRnubCXyxDYQs3YuK3CgREb0dGWokwvSfkp3HYTqcaW5Jh9dNCvqQzZ+mZXlIs
-	 LLsQRB3ipt3ErC3LWxdteIyvKX3IoKtzdwZ3LLGqhX07ZaTLieck2iR7GZNXAErUCcQ==
+	t=1797874710;
+	b=mwtKMozJFhVIkT7qBqGqicXnl+If2fWVl/a5Nuv5c5k+xKRfbPh7EE3zsfIYZ/KZ7cv1
+	 HK+zUKf+1SKvyMqJvcEyHVgsmTMXuEMN5/YXdhNUSx0QPhDo2ksLt5bUheZTedFBiSsj5
+	 8BNGATqoplVS5poBs/Yr33WfgMY3Oiv8c7BMJWSrjOvrNxLw9JzBLO6D9yJu4o+78TFh+
+	 s8yNy8cNFnWZyCQHZhsDnTrrSarPqXn3la6Y6YAmny7FmLv87ZzNu8t6kHbYsSTPmDfMS
+	 7rZq4+9PHlCIdUfSr7H94K659V0lIPKWa9ycYlM90p5stXShWmaIBfzbzsgfhMJzHAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874710;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GcNwAZz5MToEKrhJi3cHrc3SYLBWj4NBVm0Lbq8V1Sw=;
-	b=KghiHoV/E3kIrzGriCtvX/SLn2qJNQJqMUF2gVP+hFb4lzQrXRFewQyHxD+M3cP6/AH1
-	 ZzFbb5kz25US30C3x8gFBoHDDL4Y1QydP3MS+vNFhsgaAf+mY+3hI2u4iwAQnAQUxPgfT
-	 JJbT1oWI8ynsIQMmA4sGkisj005QFzZ5hVfK2ssvCPM/GkCeeKLQgVdpXz07T5yQqeb2U
-	 BiCbhuOIQPvVuF48F9Q7UZJwmVwdlvw+wWeCpSHVndUk6x6KRv9h45Ghwuv30qB65nPB1
-	 3JN0IIk9HlhLM7vJmcCehqNAZ7ZAkp02vq7ZtatvXrWNXyciQgM0CVSqWM5sjStPwjQ==
+	bh=v7ZRp2pHotd/AF+pvOh4FSua7i4HQBrFMrfBL99CPcs=;
+	b=EnHWRCdhBHAlLtdfPwdz6FSDaFsdhkX4duQmCWz69khsFbU06etE+gClAc7zWgGrGq2r
+	 LOnaU/XR+fOgyTdU7LyBG707wWa8Fbaw6eogHLcFTipNFOipE9+ec/lxCCunNriZp2Hq8
+	 YFlnx6PY9zDl1YiUjAFGd52M+ig4WogKKayDgFpdC+UyMhXevI+eY7wQCt5h3vuE911zc
+	 UzYEV0txoeUs/zSROhl1EJYs+n4qCgrCXAyTHA14iTf0sx75zn4Ql+22LNXMuvFBPEKKM
+	 84PmNLggWnxHGYs993T5ret2DRDYIVWxt4JrNtpZX2TKXq/f+jXeg+E1O8+EqlYHzRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vx8QSZwV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KckcMZne;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82119606B9A4;
-	Mon, 21 Dec 2026 17:38:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE27613D2EA;
+	Mon, 21 Dec 2026 17:38:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vx8QSZwV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 881FC1F00AEC;
-	Mon, 21 Dec 2026 17:38:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KckcMZne
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 938B71F000E8;
+	Mon, 21 Dec 2026 17:38:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874714;
-	bh=GcNwAZz5MToEKrhJi3cHrc3SYLBWj4NBVm0Lbq8V1Sw=;
+	s=k20260515; t=1797874710;
+	bh=v7ZRp2pHotd/AF+pvOh4FSua7i4HQBrFMrfBL99CPcs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Vx8QSZwVq3m47BCmMK0y9kHdNbrH8HhUSQooBagh2UW4I8Fmgnwom4WbmqLUdUYWA
-	 4sRlC9n+cWRCXsNHqEsMmX+unKlwffNl5SV9q84purhctlPsJ/5bb256ERcESKCzP/
-	 VWSrUcSWAGayMd+0P0Pl1MauoQkIkGkzPFUT4zl4AZ9fX4aT2CwXW755185e8lU1By
-	 83lJgx4im5A5VM1PL++drUjgAvtPkk6Y3bCv01vfr8E1OpDQ38WJR3truYItMkUfh8
-	 dbzRUmZcxgKsbiuD8BnDeineYQpVra/1wO3sh6c4wfaglcLAUo34MqiVmmI6SQFoC9
-	 PcjM8og5o2eeA==
+	b=KckcMZne8mh0ExtlFgW/daP3Qi/VAz2iOEuLW4sO5WEwEMdL1I2uqVqeR/Z6fXN1I
+	 A8dkPfZyZTf+0C4jEj3I8V1lIaz9TT6+9N3u2VW5PF8T0lDesgj6WhXFPIKY3YJu34
+	 V8uVF+jXrP+jVc6nrs7oMMKnyK7jfa1Pvp4ulALisvTdVcTQ1MmQ2tWGsYxdWtkTYh
+	 MztjbqbLuo+N5RSAkbF8I1VHQ2r8Tn+Wqeg51F+YLlEygQV/Ck4F3LrqA8pZTziGe4
+	 5D9SYggjCu6FF+jh/2oGZh9iWePSDPa+VJ0jlsckV+VEvuJH20PbxWUA9ziSaonk0+
+	 tBN49j0dWhUag==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
+Cc: Jonas Jelonek <jonas@jonasjelonek.de>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
+	linux-spi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: devlink: add pad to the subsets carrying padded u64s
-Date: Mon, 21 Dec 2026 12:02:15 -0500
-Message-ID: <20261221171316.1184659-820-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] spi: realtek-rtl: add support for second CS
+Date: Mon, 21 Dec 2026 12:02:13 -0500
+Message-ID: <20261221171316.1184659-818-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,359 +69,392 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Jonas Jelonek <jonas@jonasjelonek.de>
 
-[ Upstream commit 826e2a736e333cb5a13461fa5098d692e84ccea8 ]
+[ Upstream commit 1f82e6956faacc6e0c1b402838ba188e19af5a3c ]
 
-We are missing the pad attribute in a number of subsets.
-Worse, dl-attr-stats which is a separate attr space doesn't
-define pad, but reuses the value from the root attr set
-(DEVLINK_ATTR_PAD). This would break parsing stats on
-an arch without CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS.
+The initial driver assumed that the controller's second chip select was
+vestigial because none of the devices examined at the time used it. This
+does not hold for all hardware: there are devices with a peripheral
+connected to CS1. Since the controller only advertises one chip select
+and keeps CS1 permanently deasserted, those peripherals cannot be used.
 
-Link: https://patch.msgid.link/20260915161341.1053476-9-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Advertise both native chip selects and select the appropriate CSBx bit in
+->set_cs(). Build the initial SFCSR control value from zero. The
+datasheet specifies CHIP_SEL for MMIO mode only, so keep it clear for
+this PIO driver and set only the two active-low CSB bits to leave both
+lines deasserted.
+
+Rename the callback argument from "active" to "level" while touching this
+code. ->set_cs() receives the physical line level, not a logical assertion
+state: after applying SPI_CS_HIGH, the core passes false to drive the line
+low and true to drive it high. The CSBx bits directly encode that level,
+and the native outputs are active-low, so clear the selected bit for a
+low/asserted line and set it for a high/deasserted line.
+
+Signed-off-by: Jonas Jelonek <jonas@jonasjelonek.de>
+Link: https://patch.msgid.link/20260921213145.671282-1-jonas@jonasjelonek.de
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `826e2a736e33` to the checked-out v7.3.6 tree.** Its strict
-Python YNL decoder rejects valid devlink replies containing padding
-attribute 61. I verified the failure in all six affected attribute sets.
-With only this patch applied to a temporary copy of the local
-specification, the same messages decoded correctly, unpadded messages
-still passed, and the generated kernel source and header were byte-for-
-byte identical.
+**Backport `1f82e6956faac` to the checked-out Linux v7.3.6 tree.** This
+driver rejects a peripheral on native chip select 1 and programs the
+wrong idle state at probe. OpenWrt documents a concrete affected board:
+the Zyxel XGS2220-30HP has a secondary boot flash at `reg = <1>` on this
+controller. The patch applies cleanly, cross-compiles for big-endian
+MIPS, and passed targeted register tests. [Board device tree](https://gi
+thub.com/openwrt/openwrt/blob/70247ad1c4f6cbf3b06f5d39a530ce0de95709f8/t
+arget/linux/realtek/dts/rtl9311_zyxel_xgs2220-30hp.dts#L256) ·
+[Controller compatible](https://github.com/openwrt/openwrt/blob/70247ad1
+c4f6cbf3b06f5d39a530ce0de95709f8/target/linux/realtek/dts/rtl931x.dtsi#L
+101)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `netlink: specs: devlink`. The action
-  is `add`. The stated intent is to describe padding already emitted
-  alongside 64-bit values.
-- **1.2 Record:** The complete trailers are `Link:
-  https://patch.msgid.link/20260915161341.1053476-9-kuba@kernel.org` and
-  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The commit carries
-  no reporter, tester, reviewer, acknowledgment, `Fixes`, or stable
-  trailer. [Original submission](https://patch.msgid.link/20260915161341
-  .1053476-9-kuba@kernel.org)
-- **1.3 Record:** The author identifies missing padding declarations in
-  several subsets. The statistics nest has its own numbering but the
-  kernel emits the root `DEVLINK_ATTR_PAD` inside it. The stated symptom
-  is a statistics parsing failure on architectures without
-  `CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS`. The message gives no
-  affected release, user report, or crash trace.
-- **1.4 Record:** This is a functional fix despite the subject’s use of
-  “add.” The YAML controls attribute lookup in the in-tree decoder. The
-  missing entry causes an exception on a valid message. [Decoder
-  lookup](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1045)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `spi: realtek-rtl`. Action `add`. The stated
+intent is to make the controller’s second native chip select usable. |
+| 1.2 Tags | `Signed-off-by: Jonas Jelonek <jonas@jonasjelonek.de>` ·
+`Link:
+https://patch.msgid.link/20260921213145.671282-1-jonas@jonasjelonek.de`
+· `Signed-off-by: Mark Brown <broonie@kernel.org>`. These are the
+complete trailers. |
+| 1.3 Body | The author reports that peripherals wired to CS1 cannot be
+used because the driver advertises one select and only controls CS0. The
+submission gives no affected version, crash trace, or named board. One
+detail needs correction: it describes CS1 as permanently *deasserted*,
+whereas the local initialization actually writes its active-low bit
+*clear*. |
+| 1.4 Hidden fix | The `add support` subject understates the change.
+Alongside enabling CS1, the patch fixes a register mask that discards
+the idle state the driver just programmed. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file changes,
-  `Documentation/netlink/specs/devlink.yaml`, with 14 insertions and
-  zero deletions across six upstream hunks. No function is modified.
-  [Local specification](/home/sasha/linux-
-  cve/Documentation/netlink/specs/devlink.yaml:991)
-- **2.2 Record:** Five subsets gain a reference to the root `pad`. They
-  are `dl-dpipe-table`, `dl-dpipe-entry`, `dl-resource`, `dl-region-
-  chunk`, and `dl-health-reporter`. The sixth hunk gives `dl-attr-stats`
-  its own `pad` entry with type `pad` and explicit value 61. All six
-  changes affect normal reply decoding.
-- **2.3 Record:** This is a protocol-description error. Subsets inherit
-  the numeric ID of a listed root attribute. The independent stats set
-  numbers its counters 0, 1, and 2, so an implicit next entry would get
-  3. The explicit 61 matches the kernel UAPI. YNL looks up the numeric
-  ID before it can recognize and skip padding. [Attribute
-  numbering](/home/sasha/linux-
-  cve/tools/net/ynl/pyynl/lib/nlspec.py:213) · [Kernel
-  UAPI](/home/sasha/linux-cve/include/uapi/linux/devlink.h:486)
-- **2.4 Record:** The fix is surgical. Both schema versions validated.
-  The patched decoder preserved the tested counter values, and
-  regenerating the kernel devlink source and header produced identical
-  files. Regression risk is very low.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/spi/spi-realtek-rtl.c`, **24
+insertions and 12 deletions**. Four upstream hunks cover a register
+definition and three functions: `rt_set_cs()`, `init_hw()`, and
+`realtek_rtl_spi_probe()`. |
+| 2.2 Before and after | **Definition:** removes `RTL_SPI_SFCSR_CS`, bit
+24. **Callback:** replaces unconditional CSB0 updates with a CSB0 or
+CSB1 mask selected by `spi_get_chipselect(spi, 0)`. An invalid index
+returns before register I/O. **Initialization:** replaces the
+read/OR/AND sequence with a write of `BIT(31) \| BIT(30)`. **Probe:**
+sets `num_chipselect = 2` before registering the controller. |
+| 2.3 Mechanism | The old expression is effectively `(old \| BIT(30)) &
+BIT(24)`. Both active-low CSB bits therefore end up zero, regardless of
+the previous register value. Subsequent CS0 callbacks only modify bit
+31. The fix starts both outputs inactive and changes only the addressed
+bit on each callback. |
+| 2.4 Quality | The CS0 transfer polarity is preserved. The
+initialization write affects every matched controller, which is the main
+regression surface. V2 explicitly initializes the other control fields,
+addressing the maintainer’s concern about retaining arbitrary firmware
+values. The transfer and error-handling code are untouched. [Local
+driver](/home/sasha/linux-cve/drivers/spi/spi-realtek-rtl.c:132) ·
+[Maintainer review](https://lore.kernel.org/linux-
+spi/aq68SNTdUKzIm0K5@sirena.org.uk/) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame and the introducing diffs identify
-  `f2f9dd164db0` for the dpipe table, dpipe entry, and resource subsets,
-  first present in v6.7. Commit `68c84289bcc0` introduced the region
-  chunk, health reporter, and stats sets, first present in v6.8. Both
-  commits are ancestors of this checkout.
-- **3.2 Record:** There is no `Fixes:` target to follow. I checked the
-  introducing commits directly. The earlier partial devlink
-  specification, `74bf6477c18b`, contained none of these six sets.
-- **3.3 Record:** Recent local changes `496a3e469fe0` and `d9a8d1dc40a6`
-  describe nested devlink handles. Neither supplies the missing padding.
-  Upstream, the candidate was one member of a larger devlink
-  specification series.
-- **3.4 Record:** Jakub Kicinski is listed as a general networking
-  maintainer. His nearby commits cover devlink nested handles and region
-  attributes. Jiri Pirko is the listed devlink maintainer. [Networking
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:19014) · [Devlink
-  maintainer](/home/sasha/linux-cve/MAINTAINERS:7539)
-- **3.5 Record:** The patch references no prerequisite commit. The root
-  padding definition, all six sets, and YNL’s padding handling already
-  exist locally. Applying and testing this patch alone established that
-  no companion patch is required for this fix.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Both the CS0-only logic and the erroneous initialization
+mask trace to Bert Vermeulen’s original driver, `a8af5cc2ff1e8`. It
+first appeared in the v5.12 development cycle and is an ancestor of this
+checkout. The original message explicitly says the second select was
+omitted because the author had not seen hardware using it. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
+Inspection of the original commit and subsequent file history
+independently established the origin. None of the four intervening
+changes corrected the select logic. |
+| 3.3 File history | The intervening changes covered managed host
+allocation, a duplicate OF-node assignment, headers, and raw register
+access. The most recent, `4bc5a274edab3`, supplies the `__raw_readl()`
+and `__raw_writel()` context present locally. |
+| 3.4 Author | The path-limited author search found this candidate as
+Jelonek’s only `drivers/spi/` commit in the examined mainline history.
+Local `MAINTAINERS` lists Mark Brown as SPI maintainer. Brown reviewed
+v1 and signed off the resulting commit. |
+| 3.5 Prerequisites | The chip-select accessor, controller count field,
+raw accessors, and both CSB definitions exist locally. The patch is
+standalone. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list and hardware evidence
 
-- **4.1 Record:** `b4 dig` matched the upstream commit to v2 patch 8/9.
-  The first submission was patch 8/8. Both revisions have the same patch
-  ID, and the author marked v2 unchanged. Sashiko’s automated review
-  suggested a `Fixes:` trailer for backport tracking. I found no patch-
-  specific NAK or requested code change in the retrieved discussion. [V1
-  review](https://lists.openwall.net/netdev/2026/09/11/390) · [V2
-  submission](https://lists.openwall.net/netdev/2026/09/15/564) · [V2
-  review](https://lists.openwall.net/netdev/2026/09/16/517)
-- **4.2 Record:** `b4 dig -w` and the message headers confirm that the
-  patch went to David Miller and copied `netdev`, Jiri Pirko, and other
-  networking maintainers. The retrieved patch has no independent human
-  review or test trailer.
-- **4.3 Record:** The commit link leads to the patch submission. I found
-  no separate reporter, affected-user count, or hardware test report
-  there.
-- **4.4 Record:** The series also covered port-function policy, nested
-  handles, region multiplicity, and rate validation. The v2 cover letter
-  identifies changes to other patches. The local standalone test
-  establishes this patch’s independence. [Series cover
-  letter](https://lists.openwall.net/netdev/2026/09/15/548)
-- **4.5 Record:** The retrieved netdev discussion contains the automated
-  backport-tracking suggestion. Direct stable-list searches returned
-  HTTP 403, and indexed searches did not establish a separate stable
-  nomination or objection. Stable-list history is **unverified** and
-  carries no weight in the verdict.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched the exact patch ID to v2. It found
+v1 on September 18 and v2 on September 21, 2026. Brown questioned v1’s
+preservation of unspecified register values. Jelonek agreed that the
+length and I/O mode fields needed known zero values. V2 implements that
+change. Brown accepted v2. No NAK or stable nomination appeared in
+either retrieved thread. [V1 discussion](https://lore.kernel.org/linux-
+spi/20260918214740.3963349-1-jonas@jonasjelonek.de/) · [V2 submission](h
+ttps://patch.msgid.link/20260921213145.671282-1-jonas@jonasjelonek.de) |
+| 4.2 Recipients | `b4 dig -w` identified Jonas Jelonek, Mark Brown,
+`linux-spi@vger.kernel.org`, and `linux-kernel@vger.kernel.org`. Brown’s
+review is documented in his reply. There is no formal `Reviewed-by:` or
+`Tested-by:` trailer. |
+| 4.3 Report and impact | The submission links to the patch itself.
+Separate board evidence identifies two SPI NOR chips on the Zyxel
+XGS2220-30HP. Its DT describes CS1 as secondary boot flash exposed for
+raw backups. I found no separate failure log or count of affected users.
+[Board support commit](https://github.com/openwrt/openwrt/commit/a516fe3
+151abf787a4b1e428d692700a86626d3f) |
+| 4.4 Series | V1 and v2 are revisions of one patch. The maintainer’s
+reply identifies it as `[1/1]`. No companion patch is required by this
+driver change. [Maintainer reply](https://lore.kernel.org/linux-
+spi/179007403654.322763.9451673825610613813.b4-ty@b4/) |
+| 4.5 Stable discussion | Stable-list searches by subject and by driver
+filename plus `CS1` returned zero matches. I found no stable-specific
+objection or nomination in those searches. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The patch changes six schema definitions. The relevant
-  existing functions are the devlink reply builders,
-  `devlink_nl_put_u64()`, the netlink alignment helpers, and
-  `YnlFamily._decode()`.
-- **5.2 Record:** The kernel emits the affected values while
-  constructing dpipe table and entry replies, resource descriptions,
-  region-read chunks, health-reporter replies, and trap, trap-group, or
-  policer statistics. YNL’s normal `do()` and `dump()` reply path calls
-  `_decode()` with the operation’s attribute set.
-  [Dpipe](/home/sasha/linux-cve/net/devlink/dpipe.c:156) ·
-  [Resources](/home/sasha/linux-cve/net/devlink/resource.c:174) ·
-  [Regions](/home/sasha/linux-cve/net/devlink/region.c:764) ·
-  [Health](/home/sasha/linux-cve/net/devlink/health.c:259) · [YNL reply
-  path](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1427)
-- **5.3 Record:** `devlink_nl_put_u64()` passes `DEVLINK_ATTR_PAD` to
-  `nla_put_u64_64bit()`. When alignment requires it, `nla_align_64bit()`
-  emits a zero-payload attribute before the u64. On receipt, strict YNL
-  raises on an unknown ID and skips an attribute whose declared type is
-  `pad`. [Devlink emitter](/home/sasha/linux-
-  cve/net/devlink/devl_internal.h:227) · [Alignment test and
-  emission](/home/sasha/linux-cve/include/net/netlink.h:2364) ·
-  [Decoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1054)
-- **5.4 Record:** One verified path is `DEVLINK_CMD_TRAP_GET` →
-  `devlink_nl_trap_get_doit()` → `devlink_nl_trap_fill()` →
-  `devlink_trap_stats_put()` → `devlink_nl_put_u64()`. The handler
-  returns the message through `genlmsg_reply()`. This is reachable
-  through an ordinary userspace query against a device exposing the
-  trap. [Operation registration](/home/sasha/linux-
-  cve/net/devlink/netlink_gen.c:1191) · [Stats
-  serialization](/home/sasha/linux-cve/net/devlink/trap.c:209) · [Reply
-  handler](/home/sasha/linux-cve/net/devlink/trap.c:304)
-- **5.5 Record:** The devlink root already declares `pad`, and the
-  ethtool specification also uses typed padding. Upstream commit
-  `398f802dba01` applies the same subset-padding correction to DPLL.
-  [Devlink root padding](/home/sasha/linux-
-  cve/Documentation/netlink/specs/devlink.yaml:466) · [Ethtool
-  padding](/home/sasha/linux-
-  cve/Documentation/netlink/specs/ethtool.yaml:462)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `realtek_rtl_spi_probe()`, `init_hw()`, and
+`rt_set_cs()`. |
+| 5.2 Callers | The platform driver installs `realtek_rtl_spi_probe()`
+as `.probe`. Probe calls `init_hw()` and installs `rt_set_cs()` as
+`ctrl->set_cs`. The SPI core invokes the callback during device setup
+and normal message processing. |
+| 5.3 Callees | Probe allocates the host, maps its registers,
+initializes the hardware, and registers the controller. `init_hw()`
+programs SFCR and SFCSR. `rt_set_cs()` reads and writes SFCSR. The
+existing SPI core applies `SPI_CS_HIGH` polarity and passes `!enable` to
+the native callback, which explains the `active` to `level` rename. [SPI
+core polarity handling](/home/sasha/linux-cve/drivers/spi/spi.c:1286) |
+| 5.4 Reachability | Controller registration enumerates DT children.
+`of_spi_parse_dt()` reads `reg`; `spi_add_device()` reaches
+`__spi_add_device()`. For `reg = <1>` and the old controller count of
+one, the core returns `-EINVAL` at `cs >= ctlr->num_chipselect`, before
+the peripheral driver can bind. For a registered device,
+`spi_transfer_one_message()` drives the select through `spi_set_cs()`.
+[Registration bounds check](/home/sasha/linux-cve/drivers/spi/spi.c:879)
+· [Transfer path](/home/sasha/linux-cve/drivers/spi/spi.c:1803) |
+| 5.5 Similar patterns | `spi-ath79.c` likewise derives a per-device
+select mask and updates one output bit. A search for the Realtek CSB
+symbols found the offending mask sequence confined to this driver. |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile confirms 7.3.6. All six incomplete
-  definitions are present in the checked-out file. [Kernel
-  version](/home/sasha/linux-cve/Makefile:2) · [Local stats
-  definition](/home/sasha/linux-
-  cve/Documentation/netlink/specs/devlink.yaml:1276)
-- **6.2 Record:** `git apply --check --verbose` accepted all six
-  upstream hunks with line offsets only. Applying the same diff to a
-  temporary copy succeeded without edits.
-- **6.3 Record:** The scoped file history and current schema showed no
-  equivalent local repair. The unpatched decoder failed on attribute 61
-  in every affected set.
+| Step | Record: |
+|---|---|
+| 6.1 Local tree | `git describe HEAD` returned **`v7.3.6`**, at
+`1a0388846138e`. The checked-out driver contains the original mask and
+CS0-only callback. Its entire file blob matches the candidate’s parent,
+`e1c40ff2e49d3`. |
+| 6.2 Backport difficulty | `git apply --check --verbose` succeeded on
+the upstream diff. No adaptation was necessary. The patched driver
+object also built against this tree with `CONFIG_MACH_REALTEK_RTL=y`,
+`CONFIG_SPI=y`, and big-endian MIPS32r2. |
+| 6.3 Equivalent fixes | Local file history and source inspection found
+no equivalent fix. The local Realtek DTS search found a CS0 flash
+example and no CS1 child on this controller. The named Zyxel hardware
+example comes from OpenWrt’s board DT. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT** — devlink is a networking device-
-  management interface. The affected users are those reading the
-  relevant device information through a consumer of this specification.
-  [Devlink operations](/home/sasha/linux-
-  cve/net/devlink/netlink_gen.c:1191)
-- **7.2 Record:** The subsystem is active. The recent path-limited
-  history includes resource-dump support, health-reporter configuration,
-  nested-handle descriptions, and region fixes. Blame dates these
-  particular schema omissions to 2023.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL**, a platform-specific SPI controller
+driver. The affected peripheral can be boot flash. The patch changes
+only the Realtek driver. |
+| 7.2 Activity | The latest 20 local `drivers/spi/` commits show active
+maintenance across controllers. This particular driver has only five
+commits in the local file history, including its introduction. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The verified impact is configuration- and client-
-  specific. It affects strict schema-driven clients reading padded
-  replies from a devlink device that exposes the requested information.
-- **8.2 Record:** The kernel emits the pad when
-  `CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS` is unset and the message
-  position requires alignment. This is deterministic for a given layout.
-  Trap GET and dump have no generic-netlink admin-permission flag, so an
-  unprivileged reader can encounter the issue on a visible device. Field
-  frequency is unverified. [Alignment condition](/home/sasha/linux-
-  cve/include/net/netlink.h:2364) · [Trap operation
-  flags](/home/sasha/linux-cve/net/devlink/netlink_gen.c:1191) ·
-  [Permission checks](/home/sasha/linux-
-  cve/net/netlink/genetlink.c:1182)
-- **8.3 Record:** **MEDIUM** — userspace loses the requested reply. In
-  the nested-stats test, the local decoder raised `Space 'dl-attr-stats'
-  has no attribute with value '61'`. With the patch, the same bytes
-  returned 12 packets and 345 bytes.
-- **8.4 Record:** The benefit is restoring affected device queries. The
-  risk is very low given the existing UAPI value, successful padded and
-  unpadded controls, and identical generated kernel code. The benefit
-  outweighs the risk.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of a controller matched by `spi-realtek-rtl`
+with a peripheral wired to native CS1. The corrected probe-time idle
+state also applies to CS0-only boards using the driver. |
+| 8.2 Trigger | Deterministic on enumeration of a native CS1 child. No
+race, unusual load, or unprivileged action is required. The optional
+`CONFIG_SPI_DYNAMIC` creation path also checks the controller count and
+exposes an owner-write-only `new_device` attribute. |
+| 8.3 Severity | **HIGH for the affected peripheral:** its registration
+fails completely. On the documented board that prevents access to the
+secondary flash through this driver. I found no evidence of a failed
+boot, flash corruption, or security impact. |
+| 8.4 Trade-off | High benefit on affected boards and low regression
+risk. The change fixes the registration limit and the idle-state error
+together. The remaining uncertainty is physical behavior across
+controller variants. The build and register tests do not measure signals
+on hardware. |
 
 ### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting is the reproduced parser
-  failure, verified kernel encoding, clean standalone application, and
-  successful regression controls. The limiting factors are the
-  architecture- and client-specific exposure. Live affected-hardware
-  behavior, deployment prevalence, and separate stable-list discussion
-  remain unverified.
-- **9.2 Record:** The six requested stable criteria evaluate as follows.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+**9.1 Record:** The case for backporting is the reproducible
+registration failure in this exact tree, the independently documented
+CS1 flash, the incorrect probe write, and a small patch that applies
+without prerequisites. The evidence against is limited to the scope of
+the initialization change and the lack of a physical test on this
+checkout. Neither a claim of data corruption nor an assumption about how
+many boards are affected is needed for the decision.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | UAPI value checked at compile
-  time. Padded and unpadded decoder tests passed with the patch. |
-  | Fixes a real user-facing bug | PASS | The local strict decoder
-  rejected valid input in all six sets. |
-  | Important issue | PASS | A valid management query can lose its
-  entire reply. Severity is medium. |
-  | Small and contained | PASS | One YAML file, 14 additions, six hunks.
-  |
-  | No new feature or API | PASS | The patch describes an attribute the
-  kernel already emits. |
-  | Applies to this checkout | PASS | All upstream hunks applied without
-  adjustment. |
+**9.2 Record:** I applied the six requested criteria against the local
+[stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:8).
 
-- **9.3 Record:** The applicable exception is a
-  documentation/specification correction. Its demonstrated effect on the
-  decoder also qualifies it as a functional fix.
-- **9.4 Record:** Recommend backporting the upstream change as written
-  to this checkout.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Verified the core polarity
+contract, cross-compiled the driver, and exercised the old and new
+register logic. Physical testing remains unverified. |
+| Fixes a real user-visible bug | PASS | The local core rejects CS1, and
+a documented board has flash there. |
+| Important issue | PASS | An entire hardware peripheral is
+inaccessible. |
+| Small and contained | PASS | One driver, +24/−12, 73 lines in the
+standard diff including headers and context. |
+| No new feature or API | PASS | It corrects how an existing controller
+exposes and drives its native hardware through the existing SPI and DT
+interfaces. |
+| Applies to the local tree | PASS | Identical preimage, clean apply
+check, successful target-architecture object build. |
+
+**9.3 Record:** This is an existing-driver hardware correctness fix. It
+qualifies on the demonstrated failure without invoking an automatic
+device-ID, quirk-table, DT, build, or documentation exception.
+
+**9.4 Record:** The full patch is justified for v7.3.6. Changing only
+the advertised count would leave transfers toggling CS0 for either
+device. Changing only the callback would leave CS1 rejected before that
+callback could run.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited upstream history. `git
-show` verified the author, message, two trailers, and supplied blob IDs.
-|
-| 2 | Compared both Git blobs, inspected every hunk, and ran `git diff
---check`. Confirmed 14 additions, zero deletions, and a clean whitespace
-check. |
-| 3 | Ran line-limited blame, inspected both introducing diffs and the
-initial partial spec, and checked release and `HEAD` ancestry with `git
-merge-base --is-ancestor`. Read path-limited file and author histories
-and the relevant `MAINTAINERS` entries. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. The mbox helper
-encountered HTTP 503. Direct download of the compressed v2 thread
-succeeded and yielded 21 messages. Patchwork confirmed identical v1/v2
-patch IDs, and the thread verified recipients and feedback. Direct
-stable archive queries returned 403. |
-| 5 | Traced operation registration, reply builders, padding helpers,
-numeric lookup, and recursive userspace decoding in local source.
-Compiled assertions against the local UAPI confirming pad ID 61 and
-stats IDs 0, 1, and 2. Inspected the sibling DPLL diff. |
-| 6 | Checked the tag, Makefile, exact `HEAD`, current YAML, and scoped
-history. Dry-ran the patch, then applied it only to a temporary copy.
-Verified the reviewed checkout files still matched `HEAD`. |
-| 7 | Read the devlink maintainer entry, Kconfig/build wiring, and
-recent history under `net/devlink` and `Documentation/netlink/specs`. |
-| 8 | Validated both schemas and exercised the checkout’s actual Python
-decoder offline. All six padded fixtures failed before and passed after.
-All six unpadded controls passed both times. A nested stats reply
-preserved both counters. Read the generic-netlink permission checks and
-trap operation flags. The test host has efficient unaligned access, so
-live strict-alignment hardware was not exercised. |
-| 9 | Regenerated `netlink_gen.c` and `netlink_gen.h` from both
-specifications. Both outputs matched each other and the tracked files
-byte for byte. Compared the demonstrated functional impact and patch
-scope with the local stable rules. |
+- **Phase 1:** Located the exact subject on `origin/master`, read `git
+  show`, and parsed the trailers with `git interpret-trailers`. The
+  commit message and trailers matched the supplied candidate.
+- **Phase 2:** Read the complete diff, `--numstat`, local register
+  definitions, and all SFCSR writes. A compiled harness exercised the
+  actual `init_hw()` and `rt_set_cs()` bodies with mocked register I/O.
+  All **56 cases per revision** passed, confirming the old behavior and
+  checking the patched idle state, both line levels, preservation of
+  unrelated bits, and invalid-index handling.
+- **Phase 3:** Blamed the callback and probe lines, inspected the
+  introducing commit, and checked ancestry against v5.11, v5.12-rc1, and
+  `HEAD`. Ran file-limited history, author, and subject searches,
+  checked the accessor definition, and read `MAINTAINERS`.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both
+  revisions and their replies. Direct web fetches of the mail failed, so
+  I retrieved the messages with `b4` and `lei`. Initial `lei` output and
+  limit options were rejected; corrected queries completed. Checked the
+  board-support commit, board DTS, and parent controller DTS from
+  OpenWrt source after the web viewer missed those pages.
+- **Phase 5:** No semcode tool was available. Traced platform probe, DT
+  enumeration, registration, setup, polarity handling, and message
+  transfer in local source. Checked the corresponding select-mask
+  pattern in the ath79 driver.
+- **Phase 6:** Verified the tag, Makefile version, blob identity, and
+  clean apply. Built the patched object in isolation and confirmed it
+  was a 32-bit big-endian MIPS32r2 ELF object. Its source hash matched
+  the candidate. The reviewed checkout files had no tracked
+  modifications.
+- **Phase 7:** Read the driver build rule, MIPS Kconfig, SPI maintainer
+  entry, binding, OF match table, and the latest 20 path-limited SPI
+  subsystem commits.
+- **Phase 8:** Checked the controller allocator’s default of one, both
+  registration bounds checks, the sysfs attribute permissions, and the
+  board’s CS1 flash description. These establish the trigger and loss of
+  access.
+- **Phase 9:** Read the checked-out stable rules, measured the
+  contextual diff, and checked the candidate’s mainline ancestry.
+  **Unverified:** electrical behavior on a physical switch running this
+  checkout, the number of affected users, and independent datasheet
+  confirmation of the author’s MMIO-only `CHIP_SEL` statement. The
+  verdict rests on the verified registration and register-state defects.
 
 **YES**
 
- Documentation/netlink/specs/devlink.yaml | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ drivers/spi/spi-realtek-rtl.c | 36 +++++++++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 12 deletions(-)
 
-diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
-index d61b6bf14a9c5..85b6fb5a78afb 100644
---- a/Documentation/netlink/specs/devlink.yaml
-+++ b/Documentation/netlink/specs/devlink.yaml
-@@ -1030,6 +1030,8 @@ attribute-sets:
-         name: dpipe-table-resource-id
-       -
-         name: dpipe-table-resource-units
-+      -
-+        name: pad
+diff --git a/drivers/spi/spi-realtek-rtl.c b/drivers/spi/spi-realtek-rtl.c
+index e1c40ff2e49d3..7b250b447abfd 100644
+--- a/drivers/spi/spi-realtek-rtl.c
++++ b/drivers/spi/spi-realtek-rtl.c
+@@ -18,7 +18,6 @@ struct rtspi {
+ #define RTL_SPI_SFCSR_CSB0		BIT(31)
+ #define RTL_SPI_SFCSR_CSB1		BIT(30)
+ #define RTL_SPI_SFCSR_RDY		BIT(27)
+-#define RTL_SPI_SFCSR_CS		BIT(24)
+ #define RTL_SPI_SFCSR_LEN_MASK		~(0x03 << 28)
+ #define RTL_SPI_SFCSR_LEN1		(0x00 << 28)
+ #define RTL_SPI_SFCSR_LEN4		(0x03 << 28)
+@@ -29,17 +28,31 @@ struct rtspi {
+ #define REG(x)		(rtspi->base + x)
  
-   -
-     name: dl-dpipe-table-matches
-@@ -1064,6 +1066,8 @@ attribute-sets:
-         name: dpipe-entry-action-values
-       -
-         name: dpipe-entry-counter
-+      -
-+        name: pad
  
-   -
-     name: dl-dpipe-entry-match-values
-@@ -1202,6 +1206,8 @@ attribute-sets:
-         name: resource-unit
-       -
-         name: resource-occ
-+      -
-+        name: pad
+-static void rt_set_cs(struct spi_device *spi, bool active)
++static void rt_set_cs(struct spi_device *spi, bool level)
+ {
+ 	struct rtspi *rtspi = spi_controller_get_devdata(spi->controller);
+-	u32 value;
++	unsigned int cs = spi_get_chipselect(spi, 0);
++	u32 cs_mask, value;
++
++	switch (cs) {
++	case 0:
++		cs_mask = RTL_SPI_SFCSR_CSB0;
++		break;
++	case 1:
++		cs_mask = RTL_SPI_SFCSR_CSB1;
++		break;
++	default:
++		return;
++	}
  
-   -
-     name: dl-resource-list
-@@ -1252,6 +1258,8 @@ attribute-sets:
-         name: region-chunk-data
-       -
-         name: region-chunk-addr
-+      -
-+        name: pad
+-	/* CS0 bit is active low */
+ 	value = __raw_readl(REG(RTL_SPI_SFCSR));
+-	if (active)
+-		value |= RTL_SPI_SFCSR_CSB0;
++
++	/* CSBx is active low */
++	if (level)
++		value |= cs_mask;
+ 	else
+-		value &= ~RTL_SPI_SFCSR_CSB0;
++		value &= ~cs_mask;
++
+ 	__raw_writel(value, REG(RTL_SPI_SFCSR));
+ }
  
-   -
-     name: dl-fmsg
-@@ -1292,6 +1300,8 @@ attribute-sets:
-         name: health-reporter-auto-dump
-       -
-         name: health-reporter-burst-period
-+      -
-+        name: pad
+@@ -138,11 +151,9 @@ static void init_hw(struct rtspi *rtspi)
+ 	value |= RTL_SPI_SFCR_RBO | RTL_SPI_SFCR_WBO;
+ 	__raw_writel(value, REG(RTL_SPI_SFCR));
  
-   -
-     name: dl-attr-stats
-@@ -1306,6 +1316,10 @@ attribute-sets:
-       -
-         name: stats-rx-dropped
-         type: u64
-+      -
-+        name: pad
-+        type: pad
-+        value: 61
+-	value = __raw_readl(REG(RTL_SPI_SFCSR));
+-	/* Permanently disable CS1, since it's never used */
+-	value |= RTL_SPI_SFCSR_CSB1;
+-	/* Select CS0 for use */
+-	value &= RTL_SPI_SFCSR_CS;
++	/* CHIP_SEL is only used in MMIO mode; CSB0/CSB1 are active low. */
++	value = 0;
++	value |= RTL_SPI_SFCSR_CSB0 | RTL_SPI_SFCSR_CSB1;
+ 	__raw_writel(value, REG(RTL_SPI_SFCSR));
+ }
  
-   -
-     name: dl-trap-metadata
+@@ -171,6 +182,7 @@ static int realtek_rtl_spi_probe(struct platform_device *pdev)
+ 	ctrl->flags = SPI_CONTROLLER_HALF_DUPLEX;
+ 	ctrl->set_cs = rt_set_cs;
+ 	ctrl->transfer_one = transfer_one;
++	ctrl->num_chipselect = 2;
+ 
+ 	err = devm_spi_register_controller(&pdev->dev, ctrl);
+ 	if (err) {
 -- 
 2.53.0
 
