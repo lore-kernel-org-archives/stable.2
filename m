@@ -1,65 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874378;
-	b=f5W9uDi9NsxDipu1kGTlAdbVymrO9Pg87qVdcs7HndbebU6jzL4UNpg+VAfJrFfdx8SY
-	 xlyUVE1oQIPg6oV3ATj+g2uc5KQ8SM4w/5ataAvBa/3HRiO2JiQ8QMvAQL6mlIWMQoxMJ
-	 c6Zkm/iLKsDciqvvtODM5UQGv1h40WiZo1h9Cytq7lgJ0pCF79fEbyu4Iorr8JyE55iEG
-	 jy/2R4RpmQHDtpuIgJ9tJNBm5iwGMQveGrzWvu61uJ1VGyPCGf7dKLtYHnP2hz3dDtmPs
-	 VgMWsLY0GpztRNZMhnri/uUqFCFmIBnBoUILRc3L7cRK1OcTfvO2I1EoVUYf6Ew4bHA==
+	t=1797874384;
+	b=XmhPssgyZZAYcoQErFyRaFBj8Tbq9rWf6wGL+FQOcEkXI4ZksMZSO5LOl2DpiSJMHQmg
+	 +MfJk4zrpbkVnkOaVURWOVrbn/YsRiMKTgdNEBbz7j9ZkFSVbw291+s5fCExL3ansNuxX
+	 Lr9GUFY0LAr0pR6pnuM9zivK6rTtQSHYVyPuTs7PNkYIDLfhwC+EqiAd0Ia2uXiCF+kxY
+	 mdmuVNpA+lrkAr5r9EjywPpj8VyyQRjaBJZmY7qosZVNtlnv0HyYZh3awOD1SeP84sM3+
+	 KVeQS0VChQ1UH0kHovL83aH8ebBH+yfPR7xLPBQElPIZXApsnMipcjjyspJBxTQoK6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874384;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Z3Vvzh82mCucDFciNF1hH++vHsYeoNKYCudsQfZdw5c=;
-	b=nwvZgUHdrcKtfO9yXd3B7UEKE20/EJOL7pVhWgIbNuTb9+4Wig/JalJ5A8wIjFC/1t3Q
-	 zV6EuoSI3nUVBFCPdl97ZdfEEvp7vr6kPioRwkzlDNfiF4PaYRDGThgTR0MGkyUvykbiu
-	 SvLyPhQ1bWxq2AWBPPZHRZPTCfleXC8Yl30ly0c67SJQjtR7Jaz3eyt2jOdUaFn4NGELE
-	 1iAh3sKD1BFGRi7gi5ohk7ooCXuR6XoS8gOVS0Zo7DH7DsWfN+VSmq2rTnyFGI3T5xWtE
-	 cYuR2N+o8OqyHmBnNQ1YXyMQkd5oMgxz4lHK8BaAwRDu6wNB1CKAXkSvGOQDnd1wHSg==
+	bh=OzhYxff3zfLnAMinJNyonajdITfnOFK/lnT2VYC4P78=;
+	b=BrqkOc0/3rivo4/hTSI7X2Eo+hR8GfH9zLKEhWBavoYAbrooJiwxtTzI0uXn6bUWyJSL
+	 iKV8e/h6yBaYACjrHMJVXKeu4efI9o/9gYbLG09ii7KBoGczDrXt9X91p3G8NTO2YucQ/
+	 qU37neqDAO3uh5hcLa+vLQjrq0RPl397+x7EGDY4StZu9u9am19Q2kYtlg7jK5sK1PcJm
+	 jOUw2q+We+HXvqL9X2NqnKRY8dlv5ohCEU1kIjcTmQcQQyOaO3iP4B9xYK95ij1vOKJL9
+	 s03Yp5uaz9QiicudwSd8QjFQNQ5d+WlYqYwZno7Yir4Wu1K/I20ajuyuXTyIEpLIw2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtFFzTIz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WiZoODTM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37079606E131;
-	Mon, 21 Dec 2026 17:32:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC4F36111165;
+	Mon, 21 Dec 2026 17:33:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtFFzTIz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53B851F000DA;
-	Mon, 21 Dec 2026 17:32:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WiZoODTM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44D4A1F000DD;
+	Mon, 21 Dec 2026 17:33:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874378;
-	bh=Z3Vvzh82mCucDFciNF1hH++vHsYeoNKYCudsQfZdw5c=;
+	s=k20260515; t=1797874383;
+	bh=OzhYxff3zfLnAMinJNyonajdITfnOFK/lnT2VYC4P78=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mtFFzTIz8Z6ln2MAIaEEJlpVHo5OSihm9+dyoahzAGp7DM22x960irIqwC9kKj6TU
-	 LtH6ZOeE1WLoMQNF+0oaLFMddk/2mnaj7NOVJti0tddKs3yeZbRZJyADNP1cnPkAo4
-	 7z719OO5PvoB63er5NH7CltKCGYvcgvNOJrP6k7v7zOuGswdTZxTyUFDJPuuseT15e
-	 TnPCHrKIpm7jipv2+YUZwCWos2FlRzauDmEY+/6Jvu4/uuOKPjXo0K7kflP9YGvWic
-	 HGXC9hRhPVfYqBivZafWpE5HX2o/rK/cnPlIFo8nDGTeR3ychevye3XnIl3bZtnO+B
-	 pCc9j8stvCklw==
+	b=WiZoODTMsmbivG6Nr09DGVkfS5K0FELRGRbF0R9n5L2mu5/VMvE0Ttn41gGewvLH/
+	 Z6CzEYmWjdYa31G1QA2lCd+oM5Ebta1/IsDENcxc44zrdt/oyX1dJc7Ov4Eb0rVGws
+	 KXJ/etjYIyAOXu8SHzX5HvGscrTgrkPrrVKkAbOyRnNGgt6Dewdu85rGgaiiFJQlk+
+	 rqizlVIZqU1y5bDzeFLM3v7UMhm3JSoXuQVgY7KYW5ufevTdS7tjFfVqktrluCsFCJ
+	 Vy84zQH5G5YzPmhgyOGJswV2zqvakETD8kp3Q+pNKv53CaYddYmcAKhqwKspH3prYS
+	 dt5I8nxANvA6w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: John Hubbard <jhubbard@nvidia.com>,
-	Timur Tabi <ttabi@nvidia.com>,
-	Zhi Wang <zhiw@nvidia.com>,
-	Alexandre Courbot <acourbot@nvidia.com>,
+Cc: Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	corbet@lwn.net,
-	dri-devel@lists.freedesktop.org,
-	linux-doc@vger.kernel.org,
+	cezary.rojewski@intel.com,
+	pierre-louis.bossart@linux.intel.com,
+	liam.r.girdwood@linux.intel.com,
+	peter.ujfalusi@linux.intel.com,
+	ranjani.sridharan@linux.intel.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] gpu: nova-core: set MCTP transport header version to 1
-Date: Mon, 21 Dec 2026 11:59:04 -0500
-Message-ID: <20261221171316.1184659-629-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: Intel: soc-acpi-intel-rpl-match: add rt722 l0 support
+Date: Mon, 21 Dec 2026 11:59:07 -0500
+Message-ID: <20261221171316.1184659-632-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -78,351 +77,403 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: John Hubbard <jhubbard@nvidia.com>
+From: Bard Liao <yung-chuan.liao@linux.intel.com>
 
-[ Upstream commit 6f0bdccfff6c84bd33f0385517c6f1f331a5ea04 ]
+[ Upstream commit 003443a318c76f1558ac18eb3426b174c941a900 ]
 
-FSP, the GPU's Foundation Security Processor, receives the driver's
-messages as packets of MCTP, the Management Component Transport
-Protocol. It requires header version 1 in bits 3:0 of the MCTP transport
-header.
+Add a match table entry for the RPL platforms that have a single
+rt722 SDCA codec on SoundWire link 0:
 
-Nova-core left those bits at zero, so every Chain of Trust request and
-every Product Reconfiguration Control request that it sent carried an
-invalid transport header.
+  link 0 mfg_id 0x025d part_id 0x0722 version 0x3
 
-Declare the version field and set it. Declare the destination endpoint
-ID field as well. The driver leaves that field at zero.
-
-Assisted-by: LLM
-Signed-off-by: John Hubbard <jhubbard@nvidia.com>
-Reviewed-by: Timur Tabi <ttabi@nvidia.com>
-Reviewed-by: Zhi Wang <zhiw@nvidia.com>
-Link: https://patch.msgid.link/20260918010719.1176945-3-jhubbard@nvidia.com
-[acourbot: explicitly set deid field]
-Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
+Reviewed-by: Kai Vehmanen <kai.vehmanen@linux.intel.com>
+Link: https://patch.msgid.link/20261210055136.3908364-1-yung-chuan.liao@linux.intel.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6f0bdccfff6c` to the checked-out v7.3.6 tree.** Nova-core
-sends `0xc0000000` as the MCTP transport header on its Chain of Trust
-and Product Reconfiguration Control requests. The required value is
-`0xc0000001`. Both request paths are live in this checkout, and the
-patch applies cleanly. The malformed packet is verified. How often
-deployed firmware rejects it is unknown. [Local header
-constructor](/home/sasha/linux-cve/drivers/gpu/nova-core/mctp.rs:50) ·
-[DMTF MCTP Base Specification](https://www.dmtf.org/sites/default/files/
-standards/documents/DSP0236_1.3.pdf)
+The RPL SoundWire match table in this 7.3.6 tree has no entry for a
+single rt722 on link 0. That codec and the `sof_sdw` driver are already
+supported here; this commit only adds the ACPI match so those machines
+get a driver. It should be backported.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `gpu: nova-core`. Action `set`. The subject
-  specifies the required MCTP transport-header version.
-- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
-  off-by: John Hubbard <jhubbard@nvidia.com>`, `Reviewed-by: Timur Tabi
-  <ttabi@nvidia.com>`, `Reviewed-by: Zhi Wang <zhiw@nvidia.com>`, the
-  `Link` below, and `Signed-off-by: Alexandre Courbot
-  <acourbot@nvidia.com>`. Courbot also records that he explicitly set
-  `deid`. There are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`,
-  or stable `Cc` trailers. [Submission link from the commit](https://pat
-  ch.msgid.link/20260918010719.1176945-3-jhubbard@nvidia.com)
-- **1.3 Record:** The author identifies the failure at the firmware
-  interface. The constructor leaves bits 3:0 at zero on every outgoing
-  COT and PRC request. The message gives no affected kernel version,
-  observed boot failure, error log, or reproducer.
-- **1.4 Record:** This is an explicit protocol correctness fix. The
-  subject says “set,” and the body identifies both the invalid value and
-  the requests carrying it.
+**Step 1.1**
+Record: [ASoC: Intel / `soc-acpi-intel-rpl-match`] [add] [match-table
+entry for one rt722 SDCA codec on Raptor Lake SoundWire link 0].
 
-### Phase 2 — Diff
+**Step 1.2**
+Record: Tags present:
+- Reviewed-by: Kai Vehmanen `<kai.vehmanen@linux.intel.com>`
+- Link: `https://patch.msgid.link/20261210055136.3908364-1-yung-
+  chuan.liao@linux.intel.com`
+- Signed-off-by: Bard Liao `<yung-chuan.liao@linux.intel.com>`
+- Signed-off-by: Mark Brown `<broonie@kernel.org>`
 
-- **2.1 Record:** `drivers/gpu/nova-core/mctp.rs` changes by **+14/−2**.
-  `Documentation/gpu/nova/core/fsp.rst` changes by **+2/−0**. The only
-  hand-written function changed is `MctpHeader::single_packet()`. Total
-  scope is **+16/−2** within one driver and its documentation.
-- **2.2 Record:** The Rust hunk declares destination endpoint ID at bits
-  15:8 and version at bits 3:0. The constructor starts from zero, writes
-  version 1 and destination 0, and sets SOM and EOM. The documentation
-  hunk adds those two fields to the packet layout. [Local layout
-  documentation](/home/sasha/linux-
-  cve/Documentation/gpu/nova/core/fsp.rst:99)
-- **2.3 Record:** The bug is an omitted wire-format field on the normal
-  transmit path. Evaluating the old and new constructors gives an XOR of
-  `0x00000001`. Explicitly assigning destination zero contributes no
-  change to the transmitted value.
-- **2.4 Record:** Regression risk is low. The existing `u32` storage
-  accommodates both fields, the local bitfield macro checks constant
-  values against field width, and the diff leaves packet size and
-  receive validation intact. [Bitfield setter](/home/sasha/linux-
-  cve/rust/kernel/bitfield.rs:498)
+No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable tag. The
+original mail also lists `Deep.Harsora@Dell.com` (a Dell address) on Cc.
+Single-patch subject (`[PATCH]`, not `X/Y`).
 
-### Phase 3 — Git history
+**Step 1.3**
+Record: The body describes a missing machine match, not a crash.
+Platforms whose only SoundWire device is rt722 (mfg `0x025d`, part
+`0x0722`, version `0x3`) on link 0 are not in
+`snd_soc_acpi_intel_rpl_sdw_machines[]`. No stack trace, no version
+range, no stated root-cause commit.
 
-- **3.1 Record:** `944a0fedca7ed` introduced the constructor with the
-  version omitted. `d317e4585fa39` put it on the COT boot path. Both
-  first appeared in the v7.2 development cycle. Blame attributes the
-  current `Self::zeroed()` expression to `064375c89bd10`, a bitfield
-  conversion that preserved the original encoding. The adjacent
-  documentation came from `9b81ca3c96d21`.
-- **3.2 Record:** There is no `Fixes` target. I checked the original
-  constructor, its default implementation, the conversion diff, and
-  ancestry directly.
-- **3.3 Record:** `56006044df9c6` factored out the common FSP message
-  header. `29073113cf004` added the PRC vGPU-mode read. Both are
-  ancestors of local `HEAD`. The candidate was posted in a series but
-  has standalone value for these existing callers.
-- **3.4 Record:** John Hubbard is a regular contributor to this code.
-  His local history includes the MCTP types, FSP messaging, and
-  Hopper/Blackwell COT boot. The listed Nova-core maintainers are Danilo
-  Krummrich and Alexandre Courbot. [MAINTAINERS](/home/sasha/linux-
-  cve/MAINTAINERS:8373)
-- **3.5 Record:** The candidate needs the local bitfield macro and
-  existing constructor. Both are present. The neighboring NVDM
-  constructor already uses a generated `with_const_*` setter. No
-  additional commit is needed. [NVDM constructor](/home/sasha/linux-
-  cve/drivers/gpu/nova-core/mctp.rs:75)
+**Step 1.4**
+Record: This is not a hidden bugfix disguised as cleanup. It is an
+explicit hardware-ID addition. The failure it removes is real: those
+boards never bind `sof_sdw`.
 
-### Phase 4 — Mailing list and external evidence
+## Phase 2: Diff analysis
 
-- **4.1 Record:** The patch progressed from v1 **03/27**, through v2
-  **04/31**, to v3 **02/33**. Zhi Wang requested the documentation
-  update in v1. Courbot requested the explicit destination-zero
-  assignment in v3 and incorporated it. V3 was the latest revision
-  found. The patch-specific replies contain neither a NAK nor a stable
-  nomination. [v1
-  review](https://lore.kernel.org/all/20260820123819.20bc6289@inno-
-  dell/) · [v2 submission](https://lore.kernel.org/all/20260822015448.23
-  8214-5-jhubbard@nvidia.com/) · [v3 maintainer reply](https://lore.kern
-  el.org/all/DLLVM3MU2HNN.1XWJYDUX8954I@nvidia.com/)
-- **4.2 Record:** `b4 dig -w` and the original mail headers confirm that
-  both listed maintainers received the patch, along with the `nova-gpu`
-  and `linux-kernel` lists. Tabi and Wang supplied the review trailers.
-  [Original submission](https://lore.kernel.org/all/20260918010719.11769
-  45-3-jhubbard@nvidia.com/)
-- **4.3 Record:** The commit link leads to the submission. I found no
-  separate incident report or affected-user count. Hubbard reported
-  series testing on Turing, Ampere, and Blackwell, including an RTX PRO
-  6000 Blackwell. Blackwell exercises the relevant FSP boot
-  architecture. The report gives no isolated before-and-after test of
-  this patch. [Author’s test report](https://lore.kernel.org/all/2026091
-  8010719.1176945-1-jhubbard@nvidia.com/)
-- **4.4 Record:** The series moves Nova-core to the r000 firmware ABI at
-  patch 27. The author states that the earlier patches still boot r570.
-  Patch 2 corrects an existing packet constructor and uses none of the
-  later firmware interfaces. [Series cover letter](https://lore.kernel.o
-  rg/all/20260918010719.1176945-1-jhubbard@nvidia.com/)
-- **4.5 Record:** No stable-specific discussion surfaced in the
-  searches. Direct stable-list queries returned HTTP 403 or a server
-  error, so the archive-wide result is **unverified**. It carries no
-  weight in the decision.
+**Step 2.1**
+Record: `sound/soc/intel/common/soc-acpi-intel-rpl-match.c`, +45/−0. New
+data only: `rt722_endpoints[]`, `rt722_0_single_adr[]`,
+`rpl_rt722_only[]`, and one `snd_soc_acpi_intel_rpl_sdw_machines[]` row
+(`drv_name = "sof_sdw"`, `sof_tplg_filename = "sof-rpl-rt722-l0.tplg"`,
+`link_mask = BIT(0)`). Single-file static table. No function logic, no
+API, no Kconfig.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.2**
+Record:
+- Before: an RPL machine with only that rt722 address walks the table,
+  misses every ADR check, and is not selected.
+- After: `rpl_rt722_only` matches link 0 and selects `sof_sdw` with
+  `sof-rpl-rt722-l0.tplg`.
+- The new row sits after the 4-link and 3-link rows and before `rpl_rvp`
+  / `rpl_sdca_rvp` (both link 0, different codecs). Probe path only.
 
-- **5.1 Record:** The modified function is
-  `MctpHeader::single_packet()`. `MctpHeader::is_single_packet()` is a
-  separate receive-side predicate.
-- **5.2 Record:** The constructor has one direct caller,
-  `FspMessageHeader::new()`. Both `FspCotMessage::new()` and
-  `FspPrcMessage::new()` call it. [Common
-  constructor](/home/sasha/linux-cve/drivers/gpu/nova-core/fsp.rs:185) ·
-  [COT caller](/home/sasha/linux-cve/drivers/gpu/nova-core/fsp.rs:291) ·
-  [PRC caller](/home/sasha/linux-cve/drivers/gpu/nova-core/fsp.rs:328)
-- **5.3 Record:** The constructor calls only zero-initialization and
-  field setters. Downstream, `send_sync_fsp()` passes the message bytes
-  to `falcon.send_msg()`, which writes them to FSP memory and updates
-  the queue pointers. No later step supplies the missing version. [FSP
-  send path](/home/sasha/linux-cve/drivers/gpu/nova-core/fsp.rs:442) ·
-  [Falcon queue writer](/home/sasha/linux-cve/drivers/gpu/nova-
-  core/falcon/fsp.rs:135)
-- **5.4 Record:** PCI probe calls `Gpu::new()`. For COT, GPU
-  initialization calls `Gsp::boot()`, the chipset boot method, then
-  `Fsp::boot_fmc()`. For PRC, `VgpuManager::new()` calls
-  `detect_state()`, which calls `Fsp::read_vgpu_mode()` on eligible
-  hardware. This is device-probe context. I found no direct unprivileged
-  syscall caller. [PCI probe](/home/sasha/linux-cve/drivers/gpu/nova-
-  core/driver.rs:70) · [GPU initialization](/home/sasha/linux-
-  cve/drivers/gpu/nova-core/gpu.rs:369) · [COT boot](/home/sasha/linux-
-  cve/drivers/gpu/nova-core/gsp/hal/gh100.rs:175) · [PRC
-  detection](/home/sasha/linux-cve/drivers/gpu/nova-core/vgpu.rs:57)
-- **5.5 Record:** The generic kernel MCTP transmitter sets version 1.
-  Nouveau’s GH100 COT sender also omits the version when constructing
-  its header. That is a separate implementation outside this candidate’s
-  scope. [Generic MCTP transmitter](/home/sasha/linux-
-  cve/net/mctp/route.c:1200) · [Nouveau COT sender](/home/sasha/linux-
-  cve/drivers/gpu/drm/nouveau/nvkm/subdev/fsp/gh100.c:214)
+**Step 2.3**
+Record: [hardware ID / board match] The ADR `0x000030025D072201` decodes
+with the in-tree masks (`include/linux/soundwire/sdw.h`) to link 0,
+version 3, mfg `0x025d`, part `0x722`. Three endpoints (0, 1, 2) match
+the existing rt722 DAI set: jack, amp, dmic. Same shape as the MTL and
+LNL `rt722_0_single_adr` entries already in this tree.
 
-### Phase 6 — Local applicability
+**Step 2.4**
+Record: Obviously correct and minimal.
+`snd_soc_acpi_sdw_link_slaves_found()` requires mfg, part, link, and
+`sdw_version` to match, so rt711/rt714/cs42l43 rows cannot select this
+entry and this entry cannot select them. Regression risk is limited to
+boards that actually enumerate this ADR. No locking, no refcount, no
+userspace ABI.
 
-- **6.1 Record:** `git describe HEAD` reports **v7.3.6** at
-  `1a0388846138`. The Makefile agrees. The checked-out constructor still
-  sets only SOM and EOM. [Local constructor](/home/sasha/linux-
-  cve/drivers/gpu/nova-core/mctp.rs:50)
-- **6.2 Record:** Both affected files are byte-identical to the
-  candidate parent’s versions. `git apply --check --verbose` succeeded
-  for both. Backport difficulty is **clean apply**, with no adjustment.
-- **6.3 Record:** Local path history, the constructor, and the send path
-  show no equivalent correction. The earlier bitfield conversion and
-  shared-header refactor still produce version zero.
+## Phase 3: Git history
 
-### Phase 7 — Subsystem context
+**Step 3.1**
+Record: The file was added by `5f3db54cfbc2` (2022-08-16, “add ACPI
+matching tables for Raptor Lake”). At `v7.3.6` the link-0 sentinel is
+still `rpl_rvp` (`5f3db54cfbc2` / later tplg rename). There has never
+been an rt722 row on this table. The gap is as old as the RPL table.
 
-- **7.1 Record:** **IMPORTANT** for affected NVIDIA GPUs. This code
-  participates in GPU firmware boot. `CONFIG_NOVA_CORE` defaults off,
-  requires Rust and little-endian 64-bit PCI, and its Kconfig describes
-  the driver as work in progress. [Nova-core Kconfig](/home/sasha/linux-
-  cve/drivers/gpu/nova-core/Kconfig:1)
-- **7.2 Record:** The subsystem is active. The latest 20 local path-
-  history entries include firmware loading, FSP changes, and
-  `6eaaa743e3cc8`, which corrected initial RPC ordering during GSP boot.
+**Step 3.2**
+Record: No Fixes: tag. Nothing to follow. The missing row was never
+introduced by a later buggy commit; the configuration was simply never
+listed.
 
-### Phase 8 — Impact and risk
+**Step 3.3**
+Record: Recent history of this file is older match additions
+(`rt711-l0-rt1316-l12`, cs42l43, “add missing empty item”). Upstream
+`003443a318c7` is one standalone patch. The local range-diff against
+that commit changes only the commit message. It applies as +45 on
+`v7.3.6`.
 
-- **8.1 Record:** COT affects Nova-core on Hopper and Blackwell FSP
-  paths. The local PRC query is narrower: vGPU capability is enabled for
-  Blackwell GB20x, and detection requires SR-IOV with at least two total
-  VFs. [FSP chipset selection](/home/sasha/linux-cve/drivers/gpu/nova-
-  core/fsp/hal.rs:29) · [vGPU chipset selection](/home/sasha/linux-
-  cve/drivers/gpu/nova-core/vgpu/hal.rs:16)
-- **8.2 Record:** Every request that reaches either constructor gets the
-  wrong version. There is no timing window. Frequency of firmware
-  rejection is unverified.
-- **8.3 Record:** **HIGH device-level impact if firmware rejects COT:**
-  the boot error propagates through GPU construction and fails probe. A
-  PRC read error instead causes a warning and disables vGPU in the
-  driver’s detected state. The verified defect is the malformed
-  transmission. I found no report establishing a host crash, data loss,
-  or security impact. [COT error propagation](/home/sasha/linux-
-  cve/drivers/gpu/nova-core/fsp.rs:535) · [PRC error
-  handling](/home/sasha/linux-cve/drivers/gpu/nova-core/vgpu.rs:44)
-- **8.4 Record:** The benefit is correcting every affected request at
-  its shared source. The regression risk is low because exactly one
-  transmitted bit changes to its specified value. That trade-off favors
-  backporting even without a measured rejection rate.
+**Step 3.4**
+Record: Bard Liao is a regular Intel SoundWire/ASoC author (also
+reviewed the 2023 MTL rt722 match). Kai Vehmanen reviewed this patch.
+Mark Brown applied it. No sibling RPL rt722 patches sit next to it.
 
-### Phase 9 — Stable rules and decision
+**Step 3.5**
+Record: No prerequisite commit. `v7.3.6` already has
+`SND_SOC_RT722_SDCA_SDW`, `rt722-sdca.c`, and `soc_sdw_utils.c` entry
+`part_id = 0x722`, `version_id = 3`, `dai_num = 3`. `pci-tgl.c` already
+points `rpl_desc` and `rpls_desc` at
+`snd_soc_acpi_intel_rpl_sdw_machines`. Standalone.
 
-**9.1 Record:** The protocol requirement, incorrect local encoding, live
-callers, hardware-tested series, maintainer review, and clean
-application support inclusion. The limiting evidence is the driver’s
-opt-in status and the absence of a reported failure tied specifically to
-version zero. The decision rests on the verified protocol defect.
+## Phase 4: Mailing list
 
-**9.2 Record:** I applied the six requested criteria against the local
-rules. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:7)
+**Step 4.1**
+Record: `b4 dig` found one revision, v1, applied as `003443a318c7`.
+Thread: https://patch.msgid.link/20261210055136.3908364-1-yung-
+chuan.liao@linux.intel.com. Mark Brown applied it to `broonie/sound.git
+for-7.4`. No NAK, no requested changes, no stable nomination in the
+thread.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Specified encoding, one-bit
-numerical difference, reviewed patch, author-reported Blackwell series
-test |
-| Real bug affecting users | PASS | Existing device initialization sends
-malformed COT and eligible PRC requests |
-| Important issue | PASS | The incorrect field is on the required GPU
-firmware boot exchange |
-| Small and contained | PASS | +16/−2 across one driver source and its
-documentation |
-| No new feature or public API | PASS | Corrects serialization in an
-existing private constructor |
-| Applies to this tree | PASS | Exact preimages and successful `git
-apply --check` |
+**Step 4.2**
+Record: To: Mark Brown, Takashi Iwai. Cc: `linux-sound`, Bard Liao,
+Peter Ujfalusi, Deep Harsora (Dell). Maintainer path is the normal ASoC
+one. The Dell Cc is the only product hint in the thread.
 
-**9.3 Record:** No exception is needed. The documentation accompanies a
-runtime protocol fix.
+**Step 4.3**
+Record: No bugzilla, syzbot, or Reported-by. The report is the patch
+itself: this link-0 rt722 configuration has no machine row.
 
-**9.4 Record:** The individual commit is suitable for v7.3.6. It
-corrects the existing FSP exchange independently of the wider firmware
-series.
+**Step 4.4**
+Record: Not a series. `b4 dig -a` shows only v1. No companion patch is
+required for the match table.
 
-### Verification
+**Step 4.5**
+Record: The saved thread has no stable discussion. A lore stable search
+returned HTTP 403, so a separate stable-list thread was not read.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified `HEAD` with `git describe`, `rev-parse`, and the
-Makefile. Located the upstream candidate by path-limited subject search
-and read its full message and trailers. |
-| 2 | Inspected the patch, `--numstat`, both original files, and the
-setter implementation. A source-based encoding check produced
-`0xc0000000 → 0xc0000001`, XOR `1`. |
-| 3 | Blamed both changed regions, read the original constructor and
-macro conversion, checked release and `HEAD` ancestry, and searched file
-and author history. These established introduction, later consumers, and
-local prerequisites. |
-| 4 | Plain `b4 dig` timed out. The revision lookup succeeded on retry,
-and `-w` returned the v3 link and recipients. Read all three Lore thread
-mboxes, verified the reviews and cover-letter testing, and checked the
-DMTF specification. Direct web and stable-archive lookups had access
-errors. Separate indexed searches yielded no stable-specific discussion.
-|
-| 5 | Semcode was unavailable. `git grep`, `rg`, and direct source reads
-traced both request constructors through PCI probe and the firmware
-queue. Checked chipset dispatch, receive handling, generic MCTP, and
-Nouveau. |
-| 6 | Compared both candidate-parent blobs to `HEAD`, checked the
-working copies, searched local history for an equivalent fix, and ran
-the application and whitespace checks successfully. |
-| 7 | Read `MAINTAINERS`, Kconfig, and the latest 20 path-limited driver
-history entries to verify ownership, configuration, and activity. |
-| 8 | Traced COT error propagation and PRC fallback separately.
-**Unverified:** rejection frequency, affected-user count, and a direct
-unprivileged trigger. |
-| 9 | Read the checkout’s stable rules and confirmed candidate ancestry
-in the Torvalds remote. I did not build or hardware-test the patch
-locally. The hardware evidence comes from the author’s series report. |
+## Phase 5: Call chain
+
+**Step 5.1**
+Record: No function bodies change. Data added to
+`snd_soc_acpi_intel_rpl_sdw_machines[]`.
+
+**Step 5.2**
+Record: That array is `alt_machines` for Raptor Lake and Raptor Lake-S
+in `sound/soc/sof/intel/pci-tgl.c`. `hda_machine_select()` calls
+`hda_sdw_machine_select()` when I2S did not match, no external HDA codec
+is present, and ALH/SoundWire is enabled. Probe path, every boot on that
+hardware.
+
+**Step 5.3**
+Record: On a hit, SOF binds `sof_sdw` and requests `sof-rpl-
+rt722-l0.tplg`. Codec DAIs come from the existing rt722 row in
+`soc_sdw_utils.c` (`rt722-sdca-aif1/2/3`).
+
+**Step 5.4**
+Record: Reachable from normal RPL probe, not from an unprivileged
+syscall. RPL/RPL-S chip info is `SOF_INTEL_CAVS_2_5` (`tgl_chip_info` /
+`adls_chip_info`). `hda_sdw_machine_select()` returns NULL for anything
+older than `SOF_INTEL_ACE_2_0` when no static row matches, so the Lunar
+Lake-and-later function-topology fallback does not cover RPL. The log
+path is “No SoundWire machine driver found” and then “No matching ASoC
+machine driver found”.
+
+**Step 5.5**
+Record: The same three-endpoint, single-codec rt722 row already exists
+for MTL (`ed99878462cc`, 2023) and LNL (`7fa43af5b4cc`, 2024), both
+present in `v7.3.6`. ARL and PTL have different rt722-plus-amp rows,
+also already in this tree.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: Checkout is `v7.3.6-9106-gd1461b6bd0c5b`, Makefile `7.3.6`
+(`Baby Opossum Posse`). `v7.3.6` has the RPL file and no `rt722` string
+in it. Upstream `003443a318c7` is in `v7.4` (2026-12-20) and not in
+`v7.3` through `v7.3.10`. The table this commit edits is the one in this
+tree.
+
+**Step 6.2**
+Record: Clean apply. `git diff v7.3.6` for this change is the same +45
+lines. Surrounding `rpl_rvp` context matches the hunk. No backport edit
+required.
+
+**Step 6.3**
+Record: No other RPL rt722 match in `v7.3.6` or in `v7.3.10`. Nothing
+else in this tree implements the same ID.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: [ASoC Intel SOF / ACPI machine match] [IMPORTANT]. It affects
+Raptor Lake machines with this codec, not every user.
+
+**Step 7.2**
+Record: The RPL match file has been stable for years (origin 2022, last
+pre-existing touch 2024). rt722 support on newer Intel platforms has
+been in-tree since 2023. This is a missing ID on a mature table, not a
+new subsystem.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Platform- and codec-specific. Raptor Lake / Raptor Lake-S,
+SoundWire link 0, single rt722 SDCA version 3, no I2S codec and no
+external HDA codec. Dell was on the submission Cc list.
+
+**Step 8.2**
+Record: Every boot of that hardware. Not a race. Not triggerable by an
+unprivileged user as an attack; the machine simply never binds.
+
+**Step 8.3**
+Record: [no SoundWire audio; probe does not find a machine driver] [HIGH
+for those machines, not a panic or corruption]. `CAVS_2.5` cannot use
+the ACE 2.0+ default machine, so there is no in-kernel substitute.
+
+**Step 8.4**
+Record: Benefit is high for those boards (audio binds through the driver
+that already knows rt722). Risk is very low: 45 lines of const data,
+unique ADR, placed after more-specific multi-link rows. The topology
+name is firmware, same as every other row in this table.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: existing codec driver and `sof_sdw` profile; RPL has no generic
+fallback; unique address; same pattern as MTL/LNL already shipped in
+7.3.6; reviewed and applied by the ASoC maintainer; present in mainline
+v7.4; applies cleanly; Dell Cc.
+
+Against: not a crash, leak, or CVE. It adds support rather than
+repairing a logic error. No user bug report beyond the patch. The
+firmware file `sof-rpl-rt722-l0.tplg` is not in this kernel tree.
+
+Unresolved: whether that topology filename is already in the firmware
+package distros ship (not verifiable here). That does not change the
+kernel match; every neighboring row has the same split.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. Static copy of the in-tree
+   MTL/LNL rt722 row; ADR fields decode to the stated
+   link/version/mfg/part; maintainer applied it with no review changes.
+2. Fixes a real bug that affects users? PASS. Those RPL boards do not
+   bind `sof_sdw`, so the rt722 codec never comes up.
+3. Important issue? PASS as device-ID / board enablement. Severity is
+   lost audio on that hardware, not a crash or corruption.
+4. Small and contained? PASS. +45 in one file, under the 100-line stable
+   limit.
+5. No new features or APIs? PASS. No new driver, syscall, parameter, or
+   structure. New ID row only.
+6. Applies to this tree? PASS. Identical +45 against `v7.3.6`;
+   dependencies are already in `v7.3.6`.
+
+**Step 9.3**
+Record: Device-ID / ACPI machine-match addition for a driver that
+already exists (`sof_sdw` + rt722 SDCA). Same class as the other Intel
+SoundWire match rows stable kernels already carry.
+
+**Step 9.4**
+This 7.3.6 tree already probes RPL SoundWire through
+`snd_soc_acpi_intel_rpl_sdw_machines` and already drives rt722 version 3
+on other platforms. Without this row, a link-0-only rt722 board stops in
+`hda_sdw_machine_select()` because RPL is `SOF_INTEL_CAVS_2_5`. The
+patch is the ID that table is missing. It does not alter any other
+match.
+
+Verification:
+- [Phase 1] Parsed subject and tags from `003443a318c7` / local
+  `342a6c4176a01`. Reviewed-by Kai Vehmanen; Link msgid
+  `20261210055136.3908364-1`; no Fixes, Reported-by, or Cc: stable.
+- [Phase 1] `b4` mbox shows Cc `Deep.Harsora@Dell.com`.
+- [Phase 2] `git show --numstat 003443a318c7`: 45 insertions, 0
+  deletions, one file. ADR `0x000030025D072201` matches `SDW_*` masks:
+  link 0, version 3, mfg `0x025d`, part `0x722`.
+- [Phase 3] File added in `5f3db54cfbc2` (2022-08-16). `git blame
+  v7.3.6` shows the insertion point still the 2022 `rpl_rvp` row. No
+  Fixes target.
+- [Phase 3] `v7.3.6` already has `part_id = 0x722` / `version_id = 3` in
+  `sound/soc/sdw_utils/soc_sdw_utils.c`, `SND_SOC_RT722_SDCA_SDW` in
+  Kconfig, and `alt_machines = snd_soc_acpi_intel_rpl_sdw_machines` in
+  `pci-tgl.c`.
+- [Phase 3] Range-diff of upstream vs the prepared commit: code hunks
+  identical.
+- [Phase 4] `b4 dig -c 003443a318c7`: single v1, lore msgid above. `b4
+  dig -a`: no later revision. `b4 dig -w`: Brown, Iwai, linux-sound,
+  Ujfalusi, Dell. Mark’s apply reply targets `for-7.4`. No NAK.
+- [Phase 4] Lore stable search: HTTP 403, not read.
+- [Phase 5] Callers: `hda_machine_select()` → `hda_sdw_machine_select()`
+  in `sound/soc/sof/intel/hda.c`. RPL `hw_ip_version` is
+  `SOF_INTEL_CAVS_2_5` (`sound/soc/sof/intel/tgl.c`, `shim.h`). Fallback
+  at `hda.c` returns NULL when `hw_ip_version < SOF_INTEL_ACE_2_0`.
+- [Phase 5] MTL rt722 match `ed99878462cc` (2023-11-27) and LNL
+  `7fa43af5b4cc` (2024-02-08) are the same three-endpoint pattern.
+- [Phase 6] `git describe HEAD`: `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
+  `VERSION=7 PATCHLEVEL=3 SUBLEVEL=6`. `git grep rt722 v7.3.6 --
+  sound/soc/intel/common/soc-acpi-intel-rpl-match.c`: no match. Same for
+  `v7.3.10`. `git merge-base --is-ancestor 003443a318c7 v7.4`: ancestor.
+  Not an ancestor of `v7.4-rc1` or of `v7.3.6`.
+- [Phase 6] `git diff --stat v7.3.6 <commit> -- soc-acpi-intel-rpl-
+  match.c`: +45, context matches.
+- [Phase 8] Failure mode verified in `hda.c`: unmatched RPL SoundWire
+  logs “No SoundWire machine driver found” and does not build the
+  default machine.
+- UNVERIFIED: Whether `sof-rpl-rt722-l0.tplg` is already published in
+  the SOF firmware repo. Not present in this kernel tree; not used as a
+  reason to reject the match.
 
 **YES**
 
- Documentation/gpu/nova/core/fsp.rst |  2 ++
- drivers/gpu/nova-core/mctp.rs       | 16 ++++++++++++++--
- 2 files changed, 16 insertions(+), 2 deletions(-)
+ .../intel/common/soc-acpi-intel-rpl-match.c   | 45 +++++++++++++++++++
+ 1 file changed, 45 insertions(+)
 
-diff --git a/Documentation/gpu/nova/core/fsp.rst b/Documentation/gpu/nova/core/fsp.rst
-index 52d618d22bb89..60c647181da03 100644
---- a/Documentation/gpu/nova/core/fsp.rst
-+++ b/Documentation/gpu/nova/core/fsp.rst
-@@ -106,6 +106,8 @@ All FSP messages share a common header format consisting of two 32-bit words:
- - Bit 30: EOM (End of Message)
- - Bits 29:28: Packet sequence number
- - Bits 23:16: Source Endpoint ID
-+- Bits 15:8: Destination Endpoint ID
-+- Bits 3:0: MCTP header version (1)
+diff --git a/sound/soc/intel/common/soc-acpi-intel-rpl-match.c b/sound/soc/intel/common/soc-acpi-intel-rpl-match.c
+index b83ac2e6337cf..e798e88da8f3c 100644
+--- a/sound/soc/intel/common/soc-acpi-intel-rpl-match.c
++++ b/sound/soc/intel/common/soc-acpi-intel-rpl-match.c
+@@ -57,6 +57,27 @@ static const struct snd_soc_acpi_endpoint cs42l43_endpoints[] = {
+ 	},
+ };
  
- **NVDM header** (NVIDIA Vendor Defined Message):
- 
-diff --git a/drivers/gpu/nova-core/mctp.rs b/drivers/gpu/nova-core/mctp.rs
-index 90c642c91a724..f62e79f56b05a 100644
---- a/drivers/gpu/nova-core/mctp.rs
-+++ b/drivers/gpu/nova-core/mctp.rs
-@@ -42,13 +42,25 @@ bitfield! {
-         29:28 seq;
-         /// Source endpoint ID.
-         23:16 seid;
-+        /// Destination endpoint ID.
-+        15:8 deid;
-+        /// MCTP header version.
-+        3:0 version;
-     }
- }
- 
- impl MctpHeader {
--    /// Builds a single-packet MCTP header (`SOM=1`, `EOM=1`, `SEQ=0`, `SEID=0`).
-+    /// The MCTP header version that this driver uses.
-+    const VERSION: u32 = 1;
++static const struct snd_soc_acpi_endpoint rt722_endpoints[] = {
++	{
++		.num = 0,
++		.aggregated = 0,
++		.group_position = 0,
++		.group_id = 0,
++	},
++	{
++		.num = 1,
++		.aggregated = 0,
++		.group_position = 0,
++		.group_id = 0,
++	},
++	{
++		.num = 2,
++		.aggregated = 0,
++		.group_position = 0,
++		.group_id = 0,
++	},
++};
 +
-+    /// Builds the MCTP header of a message that fits in one packet: `SOM` and `EOM` set, the
-+    /// version set, and every other field zero.
-     pub(crate) fn single_packet() -> Self {
--        Self::zeroed().with_som(true).with_eom(true)
-+        Self::zeroed()
-+            .with_const_version::<{ Self::VERSION }>()
-+            .with_const_deid::<0>()
-+            .with_som(true)
-+            .with_eom(true)
-     }
+ static const struct snd_soc_acpi_adr_device cs42l43_0_adr[] = {
+ 	{
+ 		.adr = 0x00003001FA424301ull,
+@@ -192,6 +213,15 @@ static const struct snd_soc_acpi_adr_device rt714_3_adr[] = {
+ 	}
+ };
  
-     /// Returns whether this is a complete single-packet message (`SOM=1` and `EOM=1`).
++static const struct snd_soc_acpi_adr_device rt722_0_single_adr[] = {
++	{
++		.adr = 0x000030025D072201ull,
++		.num_endpoints = ARRAY_SIZE(rt722_endpoints),
++		.endpoints = rt722_endpoints,
++		.name_prefix = "rt722"
++	}
++};
++
+ static const struct snd_soc_acpi_link_adr rpl_cs42l43_l0[] = {
+ 	{
+ 		.mask = BIT(0),
+@@ -373,6 +403,15 @@ static const struct snd_soc_acpi_link_adr rpl_sdw_rt1316_link12_rt714_link0[] =
+ 	{}
+ };
+ 
++static const struct snd_soc_acpi_link_adr rpl_rt722_only[] = {
++	{
++		.mask = BIT(0),
++		.num_adr = ARRAY_SIZE(rt722_0_single_adr),
++		.adr_d = rt722_0_single_adr,
++	},
++	{}
++};
++
+ static const struct snd_soc_acpi_link_adr rpl_sdca_rvp[] = {
+ 	{
+ 		.mask = BIT(0),
+@@ -545,6 +584,12 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_rpl_sdw_machines[] = {
+ 		.drv_name = "sof_sdw",
+ 		.sof_tplg_filename = "sof-rpl-rt711-l2-rt1316-l01.tplg",
+ 	},
++	{
++		.link_mask = BIT(0),
++		.links = rpl_rt722_only,
++		.drv_name = "sof_sdw",
++		.sof_tplg_filename = "sof-rpl-rt722-l0.tplg",
++	},
+ 	{
+ 		.link_mask = 0x1, /* link0 required */
+ 		.links = rpl_rvp,
 -- 
 2.53.0
 
