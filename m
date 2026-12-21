@@ -1,95 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797816202;
-	b=1Rjenw14K1sDeqhq8OKibswVY2LjHOaRpr0B7sVupSk7Gw6oaMB+TkEClzhtSxZN9hwW
-	 Dylm2m30IOEpmIxAugf9/x9TK7t1Fh7OGmuQO0K+8mIso9E63YYY0fsWBXa6My0EiCSag
-	 Ce0cfX2ulz+rXeHX4jMPRtPP8FkXkQGBHqHPhmPHxI252MJtSy12JFIDNajslCGn5Ho5l
-	 zCAMrGRwwtu2b3P7VBdspkqthub0DkcLh/qtPFniH6/1UrpXFOR7Nyof5NCffGrsPl41N
-	 xsKqplRiFjKfRIMtiN6Z5+QG8vvncW4St2uoZh7GNNbTsLwPPzPINe5xBkOduMFBlig==
+	t=1797816231;
+	b=Otl6L9gtJZryxjkMkp+g+BJ+oNalRUWqhY7z9mxp100XiYhRsqWvkfBcDXxNF+eo1LCR
+	 u12myV//z7OkehGxNMZNniDTsXQJqsTVuZnKPRyNQzLTYp69HU8meoiZxW9ePsmtheemU
+	 qrJZOknPizXf5K9n8LjrpqlMVAbH4ILwPBYXSbDz+bAOPbb+HmUjcQyG32+OPgEHBC2AO
+	 kanlpOrnyYA7Vwkp7KpAcaAAP9xkaIOqw11pcVwOZG2xstVOCJZraTVuw9+gkeACfGD82
+	 tGORIdgT0+KMI/MCTQgO1+I/3Skayp4H3r1kvItkxMgEOV49aj35pdK/6UPtZtvCymw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797816202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797816231;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wkWa8bih/Lavz5nXNa+VKOmRQSCB+PNYOTOhczGxHDE=;
-	b=pcDuJUegEJ8wm3IsWkATK2gn8vW1dTKMSIv4bPBwawFvwyZRc2mi+TmHVQy2jnWhhdSO
-	 AUUJ2KH0aKU8Aq/ZJAwWu0JHvmlSr7mUetS79ht+Zka0+YwHDBvtt87hGmkg5awhK6PGI
-	 APBYSMZjbCTdswUw/5IarEit5AsBs+N5liaXv2u/XaZHqRXJGVvtdMEhsPEzwqnI2V7GH
-	 Pty/qx19WCNF+fLizLCBxkrqVP3Kmz+inXq7kfyFRjHWqxcSacXu1+QIRSCCNoNWUkm5X
-	 KnWkL9IAaMYESscKSpTxbrDbjagUUYLtTVN7KI1xv/388wHkof0cPnP6fl/mhOGB8ag==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4NU17JMV68mN+3v9n6TTwipE+deMbDc/vwdcRZsfLoo=;
+	b=x3xtyJSlU7hTyNwrTDxpW3+uqBxlWgcYUzmP8qpkcNyp3+wJYIkTnJEs/s1FW0cJcLah
+	 e1pGANFiAGl4e89sH0g08/uTqPBc/JUI9GQS63+e4eV7DIljWEjstlGb5nOuUVqBbBgMF
+	 5F6zo7yMo/zGMVUI9AMoxFETBim6r+xPuzxeSYH3CEyBgcCMx5M/k9LQl6brGB0lfT35N
+	 uFoEzyCn5/DZ/9Q6yYZ25bCQYAdQK1YEQDrDQTDr4KeW5z7wJrce9Gv1OC8hSZhInEjHo
+	 rFCG7d7gpi3/42fRccXpc6XV+1niVCtLlpcLHitHX6qNn+WeG+jzA1m6Avblc40x1Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ufE5JNrn;
-	arc=none smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZMisrIyr;
+	arc=none smtp.remote-ip=209.85.219.54
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78621606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 01:23:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78621606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54A73606A33A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 01:23:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54A73606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ufE5JNrn
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-924892c0677so5514086d6.2
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:23:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZMisrIyr
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-924848d319bso7627736d6.3
+        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:23:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797816201; x=1798421001; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wkWa8bih/Lavz5nXNa+VKOmRQSCB+PNYOTOhczGxHDE=;
-        b=ufE5JNrnescOWw/YfB5Rk0dX4dzBIzSkReJWMlbsB+4mhRGduAKiMsLUi3ZBNDnNZh
-         yDJlRjsH8zyNgOX1mrGKCHcuNlH2jkZF0SvIMT16pYxdIVXubbv7OFWPQBzVZ9SLA2rv
-         95A3MxVHWe6LeAMBpT1nW3T1ByS90/SjDBB2idryrvlfknnEbMf/7GUq8SqT6wD5XY7f
-         97xsV07ay8BBf5C+SkcMXGvU2m2oWqvxA+Puafh3cP2oYfFrokDoaXldNdNQnPRp0PYM
-         0HnkdXXYEeLRj8zAPXi6rP7tN7f3TsS27lK6ioTcGjJktXZRwdsnAJvn8vEItG8W19VW
-         NuNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797816201; x=1798421001;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797816230; x=1798421030; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wkWa8bih/Lavz5nXNa+VKOmRQSCB+PNYOTOhczGxHDE=;
-        b=SXi+k6fVYdStROyLAqppCEu5lHAQ8E9S16Um3uuu0POP5K3wXJP6bxqas6ZyVa6Ktu
-         TaYQybhUS+HIn1qh6Li1CUo3ab/pu0LN2kHxZrn+zCIlUx7ILLjnGtzzwj4c/6cSQmZQ
-         O76/c6QkdFXKLqdqBciByx18HcaErlwlub9ZDLKFOV/4cHPYi47YXBFJkwEX0ddsXWkS
-         ehCLe1CfmQoDl32kYH3kF1IhbWxnmBYWFseoDm9kB2Fy2wrv0AVxl+yrGbm5V+pagbEC
-         58866Yh+vrc1mlpzyiJThR4JIgus+7pS7oYT7btwcrTfcdoNQWZLoFroc/D5cgURomJ6
-         evgw==
-X-Forwarded-Encrypted: i=1; AL+hErEl5kz6QxgViiE7g4aQHo6XeSE6PxO/CCjR3lgli3tlACE7VGEceCEPJk1tcQiuQPAm4uZGjug=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvafOSJS1k0F54L4QUpfeoNdegJdXHQLv4nueAaZCjk/P2LZo4
-	S1Tcdf86PjHgXHgRFpQ/1UVIN9G9eYjsqBXWKC1irpndz8CxH2BnzfgzUB6p5g==
-X-Gm-Gg: AZFdTZdCaGZ0lvhsf27pNSHpH7GWHSd01hyoTeg+PYYoNK5YPGaXvnQ6MoM2mW4IYcZ
-	+d6H5CseLT3A7kf1d7l4SzP+09nhbPiAUxocKVcv6ixx/oyxd2dQ7XfOI4hNtbA/AvkS6Msrf7B
-	9Vz/vUdJpjy7cS2z4FsiKlcoqLzHSPlTI5St1d8JkHJCmMc1hhhxkfa+Pbp8+LFwhrwrGiJ9fNl
-	rOPvA+TcoWszW/L5eaRLNEPVtXSnGuMhjUMPnYq69V/TV0BJnEll8GmrvfTNPm1S48LCCRHDLh8
-	otNSfWt8wvfuCvaj+mYTzuOeWewfARUBvXrNb3a6nTjMgyS820RwiAGjT+LEd66F8U+H/T3Lab2
-	T52qZdYoKRRoNj6ShsxySRM2d5fN08zWD+2iNpIfI8tADghAgvCjD7LXxSxT+TjpVd2m1bMfyGG
-	cF3FztIzeJu49l3YMX2ud/Z8fsXV3CvDTM2ItNxpAkcTlMLotJxZGFeLME7X3pigqCrxBRVVa59
-	irHKtMMuWkQHO8PWGiLJx5v1m7UJzuBYmUpy21J8HLUzCKb7e+zR7t22URJJiYG0U6T8vjS4px1
-	IayUSvXweddVfVgVYi8Cv6R0hPQC3Xd9AKgJT83arV2HbWng5/4m4y1uqowxpkss3tyOPus5SpI
-	Zlter6dItDWtD78pxGpmXRfm7buZRzeEVg2KkWFQGkXe/s6qx140=
-X-Received: by 2002:a05:6214:3d08:b0:924:8fab:cb9d with SMTP id 6a1803df08f44-9248fabd07cmr27126426d6.48.1797816201536;
-        Sun, 20 Dec 2026 17:23:21 -0800 (PST)
+        bh=4NU17JMV68mN+3v9n6TTwipE+deMbDc/vwdcRZsfLoo=;
+        b=ZMisrIyrXX27lNm5kgs6AJ4zoC+yKl2W2cpJXgazJVVYcVz/9NZQher/vu31SnLIpV
+         5eBvRShN0Rgain05U0hIhygCWrGtHxkkOdCBf/F1bIhyBeGOLiCa8mdCy+Z4gmUdQKlr
+         7SQg9SoZsQGBTXIBM1DY4iDf2w9Xnx3ve0RfSRm8Wqu1xXjUJ3hBxbrjJLB5dY3mXP43
+         YN3cGBYaQS0l2KximfJVjmhQ8X6MAEpU7k8jplu3ezJooDqR/ESm0s+MjhWyAe1lGSC4
+         VuNdq9J024dGP/jDcpBlHt//Hxo/EjOglTWG5VEMDCmv9q01IRSzoBB0H4IiCQAsdHU1
+         25wQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797816230; x=1798421030;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4NU17JMV68mN+3v9n6TTwipE+deMbDc/vwdcRZsfLoo=;
+        b=m6P+RRjQBAzmSqKBY5Kmz/yJY5zt1iwmSsmuVOenQ3E8eEa7eDf6uU5kQIgYDN9CHc
+         T3WbCPyjsQEaoiS15BS11yOeyfDGCmEV3UEBliZ78Ynt1Vru4Ki5tO1KXvoG/ezfgXky
+         tGcG2JmufneL1iSPlJzWgFBEXylxn0aYGH1DehpSSjOQd1JbdZhEFKoGQP9ZETK9J1jj
+         fujQTi7ORbD/aCos/kFpnG5DTJijoK/9ieITNkEL/8nqTvZNIXUHjoEC2iRKe9fwLul+
+         EostSUGSGPAPpTitOEl0iDsyA+xiN7j7IDbEQ6iklqI4TpzxbbpNvmEgZnrm2nvUizMA
+         Nhew==
+X-Forwarded-Encrypted: i=1; AL+hErGOSnGyRS4VZBZ5pT3TQAMahfXsWkrL7aVSOATL6LerSXk/li2PMI5GTBH6bJ1NjXNWd7wJPzQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHP23KBTukEzcG95PB+YLgd3Zf27An1+O/zL9Zo4ZiAYExUezJp
+	paDo7u6dqTn99OSUvbePezmSPWMf1eTXlaa3zuw+r2PAj0ofNf1+4d7l
+X-Gm-Gg: AZFdTZcHj3MTPNoKAxgCAc83M+7OqkDIaiigIAickP8aZRKb7w5jDR1ouHqRqF6XcSX
+	5DHIPqmFa9cc7lV4V3qzbyK1gC86soFUlQlg/KGKqRhLx7YLTrSsHJLE/fUY6Eapr5XiyBxsicy
+	wmcf/Px/l2duBkz+6Wk3bC/n6rYQ7NO4tK6p1EpeB2zGX0smiV5P39uaiRXqMHHVcVi6FZYwZDv
+	pyL4mM6B7MejO0nPMAqHmbgnKItWgXdb8WHoPcLRl+J99yV4ifEBuDtc3uefzpZ9EthG4jeJB2v
+	cHB/v+3uXy57zhbvWFaFFM9TfkbovCsaMtEeCzsP+Y03qwr9mCwXQmY2OvJ3ue1h0f+O+wUpd/t
+	HTauejXBYtL9nMCo7itXpkPMd27YHnpCSBPgbHCgGyKmOiy8KIRq8ctdPpq/K40f2ulK56cl3Sk
+	Fsypg8akr7lYMLf0iKpT+dv/8GYeK1A6WiaLoGkGcx8Y4bZvsrvFr4zGiZGJLqeG8t50pfBPnIw
+	84qh7xZD0rFn3+YmNn1tsG4R+LU3xSW8xjzCvsOlY6XFaffj72MJpkEJjRylDIR6x00jXYSU1UX
+	+O0zuMVasnKU6OwlObNFUDD0Yu/bh0aCsCSRpzVgrreTAyw8F+fgZYPLS8MrEvx8Xvc2fluH5qF
+	wzzU2mr0/HUEkfjy0Eya2x1EMtQq2rpWCGW2jgAuaDrndiPBNAhI=
+X-Received: by 2002:a05:6214:3202:b0:924:948e:9dcd with SMTP id 6a1803df08f44-924948eaaf0mr9695486d6.31.1797816230475;
+        Sun, 20 Dec 2026 17:23:50 -0800 (PST)
 Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247821802fsm37273506d6.9.2026.12.20.17.23.21
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246edc5b2bsm42546856d6.3.2026.12.20.17.23.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 17:23:21 -0800 (PST)
+        Sun, 20 Dec 2026 17:23:50 -0800 (PST)
 From: Yifei Gao <gyf161023@gmail.com>
-To: Brad Warrum <bwarrum@linux.ibm.com>,
-	Ritu Agarwal <rituagar@linux.ibm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-kernel@vger.kernel.org,
+To: Srinivas Kandagatla <srini@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org,
+	linux-sound@vger.kernel.org,
 	Yifei Gao <gyf161023@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] misc: ibmvmc: serialize VMC_IOCTL_SETHMCID
-Date: Mon, 21 Dec 2026 01:23:13 +0000
-Message-ID: <20261221012315.23719-1-gyf161023@gmail.com>
+Subject: [PATCH 2/5] slimbus: qcom-ngd-ctrl: Cancel ngd_up_work before removing the NGD
+Date: Mon, 21 Dec 2026 01:23:34 +0000
+Message-ID: <20261221012340.24138-3-gyf161023@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221012340.24138-1-gyf161023@gmail.com>
+References: <20261221012340.24138-1-gyf161023@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,59 +102,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ibmvmc_ioctl_sethmcid() reserves an HMC and sends the open message
-without any locking. Two concurrent calls on the same file can both
-see session->hmc == NULL and reserve one HMC each. The first HMC is
-then unreachable from the session, so ibmvmc_close() neither closes
-it nor clears its file_session: the HMC is leaked, and a later CRQ
-reset writes through the stale file_session.
-Both calls can also pass the ibmhmc_state_initial check and send two
-open messages for one HMC.
+ngd_up_work is never cancelled, so qcom_slim_ngd_up_worker() can still
+run after qcom_slim_ngd_ctrl_remove() has removed the NGD device, which
+frees ctrl->ngd, and after ctrl itself or the module is gone. The probe
+error path also removes the NGD device before releasing the PDR handle,
+so a PDR callback can still run against it.
 
-Serialize the ioctl with a mutex.
+Cancel the work once the notifiers are unregistered. In the probe error
+path, release the PDR handle and cancel the work before removing the
+NGD device.
 
 Found by static analysis.
 
-Fixes: 0eca353e7ae7 ("misc: IBM Virtual Management Channel Driver (VMC)")
+Fixes: a899d324863a ("slimbus: qcom-ngd-ctrl: add Sub System Restart support")
+Fixes: 2a9d50e9ea40 ("slimbus: qcom-ngd-ctrl: Register callbacks after creating the ngd")
 Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Yifei Gao <gyf161023@gmail.com>
 ---
-Not compiled: no powerpc cross compiler available.
+Based on linux-next.
+Compile-tested only.
 
- drivers/misc/ibmvmc.c | 5 +++++
+ drivers/slimbus/qcom-ngd-ctrl.c | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/drivers/misc/ibmvmc.c b/drivers/misc/ibmvmc.c
-index b31efa87e..7c9a8c0c4 100644
---- a/drivers/misc/ibmvmc.c
-+++ b/drivers/misc/ibmvmc.c
-@@ -26,6 +26,7 @@
- #include <linux/uaccess.h>
- #include <linux/io.h>
- #include <linux/miscdevice.h>
-+#include <linux/mutex.h>
- #include <linux/sched/signal.h>
+diff --git a/drivers/slimbus/qcom-ngd-ctrl.c b/drivers/slimbus/qcom-ngd-ctrl.c
+index bfd7084c8..1f07d49bd 100644
+--- a/drivers/slimbus/qcom-ngd-ctrl.c
++++ b/drivers/slimbus/qcom-ngd-ctrl.c
+@@ -1758,7 +1758,11 @@ static int qcom_slim_ngd_ctrl_probe(struct platform_device *pdev)
+ 	return 0;
  
- #include <asm/byteorder.h>
-@@ -40,6 +41,8 @@
-  * Static global variables
-  */
- static DECLARE_WAIT_QUEUE_HEAD(ibmvmc_read_wait);
-+/* Serializes HMC reservation and the open sequence in VMC_IOCTL_SETHMCID */
-+static DEFINE_MUTEX(ibmvmc_sethmcid_mutex);
+ err_unregister_ngd:
++	/* PDR callbacks may already be running and use the NGD */
++	pdr_handle_release(ctrl->pdr);
++	cancel_work_sync(&ctrl->ngd_up_work);
+ 	qcom_slim_ngd_unregister(ctrl);
++	goto err_destroy_mwq;
+ err_pdr_release:
+ 	pdr_handle_release(ctrl->pdr);
+ err_destroy_mwq:
+@@ -1773,6 +1777,7 @@ static void qcom_slim_ngd_ctrl_remove(struct platform_device *pdev)
  
- static const char ibmvmc_driver_name[] = "ibmvmc";
+ 	pdr_handle_release(ctrl->pdr);
+ 	qcom_unregister_ssr_notifier(ctrl->notifier, &ctrl->nb);
++	cancel_work_sync(&ctrl->ngd_up_work);
  
-@@ -1222,6 +1225,8 @@ static long ibmvmc_ioctl_sethmcid(struct ibmvmc_file_session *session,
- 	unsigned long flags;
- 	long rc = 0;
+ 	qcom_slim_ngd_unregister(ctrl);
  
-+	guard(mutex)(&ibmvmc_sethmcid_mutex);
-+
- 	/* Reserve HMC session */
- 	hmc = session->hmc;
- 	if (!hmc) {
 -- 
 2.34.1
 
