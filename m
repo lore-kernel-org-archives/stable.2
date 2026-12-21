@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875303;
-	b=BfpjdinqS/tB6L5kD/qQckPwi8LCUnr2n1bmD1Y97XuaBIVmmUm2BvrUppF1gj/z4eGI
-	 Av56Y6RrVmp1ZBwhGV/spJvJV4ShwzjIDrvh5uZz0IdZ77C2t2VbSEaTV3bySrGKVYMJF
-	 xV2HbzcIUBpII+UoNRrE1egHAGkxsgLoiaVSadv1BhYvrnkC60FU15BuKdFEaHzeLlHFT
-	 D94OQ0LkFxp+Ws/1bUW5zM4UWE0fazd4r6mPps/qI6y4KAG5mPd+tpETRpse/i5Jh5b8t
-	 gvVdr5VZuesDagVcpGeP0Hsdhen6KQaHVi/nB8X5JloNyzv4OmWs6MBqy2SPYTw94hA==
+	t=1797875308;
+	b=RooncCjLhpQFIkAAbPXTHxV2bjNBXX9JCDiXvIGFLFzNZDpV8LSZZ5ROyNAP0TeCOIUI
+	 AUSpFRAZ/0bruzf9a4jTFKltsT82RlefrpSZmj2xFSVy1NMZT48wDZt3X82mlmy0c75rB
+	 jrGciSHZg75FfNfkjyE30bgxc4E7EgIxPfrjQcAb9tWFRzIGgz7bb5IV2s7Aurcfeo+3S
+	 roh1D+ohg9HuwxMwv8+3NWG2uZtUxQRvS9tvEf+TNEZOO71hQhdUuzA+gnwgAqdynaxWi
+	 E4BbKUBoyQ9W2GfrF/IAS+qdEFVMBHFkOt779OdmCC0jP4avnMdmbXhjrWxmpP8UtHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875308;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=DHLCyer3NMbnUImfv2jLg+Ab4NwoDHTsaPdhl543wek=;
-	b=BALg0PehzSnr4+e0lwx5SaDsQNarPCWZRwZ0f1EVtf0Txm2As1HQ5ytWyHGBQBotR8va
-	 24pY6Q+9r17Zpxcsme2IrRvC7uPCej+QQ12MhfH9QxRaz6y9VTnjkpbXRLFdzeofhQZVP
-	 F7Tg8qXsD6bR+akgDQNFp8YWW1Owi5hMGpJPOyoT+xHmeubAcbFGEx3XmYQ0gBroihPi+
-	 feftCinuB/RBHZX5PrWlBTv17cfhO6JKAgwA8zG7ngi9lsBCJvZFn4hlYwnDC7FpGYG2w
-	 ZTKCajhSHTu62PW5nWWrCeXeysBW1U6BkPaHHdGvPPyRTkg8LrD+Z9FPOagVCZGzpqQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=qBc4Kj//RN8mXKdXGAW1qB31ZqCHWNgB1MGPXT2j8MY=;
+	b=iLukSCdoq1knPVeOdGDcqPmFL5nfvh1XeCg0zhVZW1vD3vv/1M/PAJQu8+/5G8uiW4Q1
+	 hGVExaKjymyr0uQxKoud10qDY3/f662KgpYleicwFvKmsnHda01ur9Zc9vhu2Cwy2DmP8
+	 JJJ03z1Pe5NuMRUSKGbuF/WqmQfUS1Rg1oO2tJ3okdpU5VWCOcT0Yi8H6X9v15D3j71ml
+	 yJMQEp48qZj2itOyWvaY6daMC6FuAP5rHcWgY7LGp7CP9Nn1qChOnCKueA8f/JlGyF82m
+	 U9Bz8GTzobHLW4jDQVO3z195K2vHWacZL0ZzPXz497bHVYeLavQMNonGIBScXqXsutw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDLl43z6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fErE0FAL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C396074F92;
-	Mon, 21 Dec 2026 17:48:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00D1F60D51F1;
+	Mon, 21 Dec 2026 17:48:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDLl43z6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D64D51F000DA;
-	Mon, 21 Dec 2026 17:48:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fErE0FAL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70BEC1F000DA;
+	Mon, 21 Dec 2026 17:48:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875302;
-	bh=DHLCyer3NMbnUImfv2jLg+Ab4NwoDHTsaPdhl543wek=;
+	s=k20260515; t=1797875307;
+	bh=qBc4Kj//RN8mXKdXGAW1qB31ZqCHWNgB1MGPXT2j8MY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oDLl43z6rmbKMpcDf/ZnfBfzX9i9MHJEIEZ/roWPS4lGflB1Hgz9RqMiK/Xc1Qjjz
-	 Z6hflhFjeK9o095+bOoHiva1cYFWz2FA4HfYSM06a8q0jjXzKwATBkKVbG5yLA5CJN
-	 EBk3KKfeEImej12KHFntm0FMdojQHKKiaiddJadI88xphCe6bPI+tBaMJVF7H0Z5BA
-	 6xCq0ydI2E4uA8FkUZNaSm4YndSP44MpLGW7fHqCw2eRfricGd/cX28LleSW2xq6pO
-	 4/7kZnk89xVmo7psQtL528AUlcvzBqTouCL3LvrCTjTPhB3+0xIDOSR26oImgcXgGB
-	 3TB+R8Pz2Qgjw==
+	b=fErE0FALJ1eDwvQ8zdW19i6Vgw6HWq2O6X7GSpNum0GfnkqfdUTRNZwX2t68aM30X
+	 aP+EsC2WpW6b4J/ZiAlU9dwx+k17G7Gc/XQcw6aJAodwSGeNmzVmFNfx7s97Qi1fZY
+	 vRIYTPkrCKA+YSpKVcN3vZQo6cMGQoWNgkdbKB3dSCcqhqy+Bcll/+E7uhjTjFLAvN
+	 8n4rVqgYymwlOiBolZlgnSO/06V6kJH8K9O9Pr5k89fwHks2uMQl1fnEW7qekmShvu
+	 z5+nF1EeuysNdt28rt0xcq91bWs2CmFdCDd9GqJUOPYy0rPDKiQNylk2/33i4eqhZo
+	 2PvMk0gzvb4UA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Luis Henriques <luis@igalia.com>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <mszeredi@redhat.com>,
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
+	christopher.lee@cspi.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] selftests/fuse: check that fusectlfs is mounted
-Date: Mon, 21 Dec 2026 12:07:40 -0500
-Message-ID: <20261221171316.1184659-1145-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] myri10ge: fix arm64 build error
+Date: Mon, 21 Dec 2026 12:07:43 -0500
+Message-ID: <20261221171316.1184659-1148-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,235 +67,422 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Luis Henriques <luis@igalia.com>
+From: Linus Torvalds <torvalds@linux-foundation.org>
 
-[ Upstream commit f8c36bf9a9e5c6910be12905359a4403091978ea ]
+[ Upstream commit 36727e33dc6a7655d52370afb22696a0b418d70c ]
 
-The control filesystem for FUSE needs to be mounted for the fusectl_test to
-be successfully run.  Skip the test is that is not the case.
+On arm64, I see this
 
-Signed-off-by: Luis Henriques <luis@igalia.com>
-Reviewed-by: Amir Goldstein <amir73il@gmail.com>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+    In function ‘__const_memcpy_toio_aligned64’,
+        inlined from ‘__iowrite64_copy’ at ./arch/arm64/include/asm/io.h:260:3,
+        inlined from ‘myri10ge_dummy_rdma’ at drivers/net/ethernet/myricom/myri10ge/myri10ge.c:535:2:
+    ./arch/arm64/include/asm/io.h:217:17: error: ‘*(const u64 *)(&buf[6])’ is used uninitialized [-Werror=uninitialized]
+      217 |                 asm volatile("str %x0, [%8, #8 * 0]\n"
+          |                 ^~~
+    drivers/net/ethernet/myricom/myri10ge/myri10ge.c: In function ‘myri10ge_dummy_rdma’:
+    drivers/net/ethernet/myricom/myri10ge/myri10ge.c:511:16: note: ‘*(const u64 *)(&buf[6])’ was declared here
+      511 |         __be32 buf[16] __attribute__ ((__aligned__(8)));
+          |                ^~~
+
+and the fix would appear to just be to use an initializer here and
+move the code that initializes the first six fields up into it.
+
+This doesn't seem to be arm64-specific, it's just triggered on my arm64
+build by random compiler and/or header differences.
+
+[ This driver is orphaned, and I'm spending the day going through random
+  details I want fixed before a 7.4 release. This seems to have been
+  around for a while, and I just haven't done my arm64 builds as
+  religiously as I should have.
+
+  "Bad Linus! Where's my rolled-up newspaper?" ]
+
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport review: "selftests/fuse: check that fusectlfs is mounted"
-(upstream f8c36bf9a9e5c), local tree v7.3.6
+The arm64 build break is real on this 7.3.6 tree, and the change fixes
+it without altering the six command words the firmware already used.
 
-**Verdict: YES.** The test is in this tree and fails for a reason
-unrelated to the kernel. The fix changes only test code, is 8 lines, and
-applies cleanly.
+## Phase 1: Commit message forensics
 
-## Phase 1: Commit message
+**Step 1.1**
+Record: [net/myri10ge] [fix] arm64 `-Werror=uninitialized` build failure
+in `myri10ge_dummy_rdma`.
 
-- **1.1 Subject.** Prefix `selftests/fuse:`. Verb "check". It makes the
-  fusectl test skip when the FUSE control filesystem is not mounted.
-- **1.2 Tags.**
-  - Author: Luis Henriques (Igalia).
-  - Reviewed-by: Amir Goldstein.
-  - Signed-off-by: Miklos Szeredi, the FUSE maintainer.
-  - No Fixes:, Reported-by:, Link: or Cc: stable tags.
-- **1.3 Body.** The test needs fusectl mounted to run, so it should skip
-  when fusectl is missing. The current failure mode is a test FAIL, not
-  a kernel failure.
-- **1.4 Hidden fix?** Yes, a test-correctness fix. The test already
-  tries to skip in this case, but its check never catches it (see 2.3).
+**Step 1.2**
+Record: No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:,
+Link:, or Cc: stable tag. Author Signed-off-by: Linus Torvalds. Upstream
+commit recorded in the message is `36727e33dc6a`. Sasha Levin's Signed-
+off-by is pipeline metadata and is ignored.
 
-## Phase 2: The diff
+**Step 1.3**
+Record: GCC reports `*(const u64 *)(&buf[6])` used uninitialized inside
+`__const_memcpy_toio_aligned64`, inlined from `__iowrite64_copy` at
+`arch/arm64/include/asm/io.h:260`, inlined from `myri10ge_dummy_rdma`.
+The author says the buffer should be initialized at declaration, and
+that the warning showed up on arm64 because of compiler and header
+differences. The driver is orphaned. No stack trace beyond the compiler
+diagnostic. No version range is named.
 
-- **2.1 Scope.** One file,
-  `tools/testing/selftests/filesystems/fuse/fusectl_test.c`, +8/-1, all
-  in `TEST_F(fusectl, abort)`. It changes only test code.
-- **2.2 Before and after.**
-  - Before: the test builds `/sys/fs/fuse/connections/<dev>/abort` and
-    runs `ASSERT_EQ(0, access(...))`. If fusectl is not mounted, the
-    assert fails and the test reports FAIL.
-  - After: it first checks for `FUSECTL_MOUNTPOINT/<dev>`. If that is
-    missing it calls SKIP, then builds the abort path with `snprintf` as
-    before. It also replaces the hard-coded path with the existing
-    `FUSECTL_MOUNTPOINT` macro.
-- **2.3 Why the existing check misses this.** FIXTURE_SETUP already has
-  `if (access(FUSECTL_MOUNTPOINT, F_OK)) SKIP(...)` (lines 68-69). That
-  check is useless for this case:
-  - `fs/fuse/inode.c:2122` always creates `/sys/fs/fuse/connections`
-    with `sysfs_create_mount_point()` once fuse is loaded, so the
-    directory exists whether or not fusectl is mounted.
-  - `fuse_ctl_add_conn()` (`fs/fuse/control.c:251`) only creates the
-    per-connection directory when `fuse_control_sb` is set, i.e. when
-    fusectl is mounted.
-  - Result: with fuse loaded and fusectl unmounted, setup passes and the
-    test hard-fails.
-- **2.4 Quality and risk.** The fix is obviously correct. There is no
-  kernel runtime risk. One small side effect: if fusectl is mounted but
-  the connection directory is missing (which would be a kernel bug), the
-  test now SKIPs instead of failing. Minor.
+**Step 1.4**
+Record: This is an explicit build fix, not a disguised cleanup. The
+initializer also stops the 64-byte MMIO copy from reading the
+uninitialized tail of `buf`.
+
+## Phase 2: Diff analysis
+
+**Step 2.1**
+Record: One file, `drivers/net/ethernet/myricom/myri10ge/myri10ge.c`,
+about +10/−13. Only `myri10ge_dummy_rdma` changes. Single-function
+surgical fix.
+
+**Step 2.2**
+Record: Before, `buf[16]` was uninitialized and only `buf[0]`..`buf[5]`
+were assigned, then `myri10ge_pio_copy()` copied all 64 bytes. After,
+`dma_low`/`dma_high` are initialized first and those same six words are
+designated initializers. C zero-fills `buf[6]`..`buf[15]`. The copy, the
+wait loop, and the error message are unchanged. This is the normal
+command-submit path, not an error path.
+
+**Step 2.3**
+Record: Initialization / build-correctness fix. `myri10ge_pio_copy()` is
+`__iowrite64_copy(to, from, size/8)`. `sizeof(buf)` is 64, so the count
+is the constant 8. On arm64 that inlines `__const_memcpy_toio_aligned64`
+case 8, which reads eight `u64`s. `buf[0]`..`buf[5]` are three `u64`s;
+the next `u64` starts at `&buf[6]` and was never written. The six
+command fields keep the same values.
+
+**Step 2.4**
+Record: Obviously correct. `__aligned(8)` is
+`__attribute__((__aligned__(8)))`. No new API, no locking, no extra
+control flow. Regression risk is low: the defined words are unchanged,
+and the tail was previously stack contents. With
+`CONFIG_INIT_STACK_ALL_ZERO` the tail was often already zero; the
+warning still fired.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** Both the setup check and the hard-coded path come from
-  1a7b13781b0d4 ("selftests: filesystems: Add functional test for the
-  abort file in fusectl", Chen Linxuan). That commit is in this tree.
-- **3.2 Fixes: tag.** None to follow. Logically this fixes
-  1a7b13781b0d4, which is present here.
-- **3.3 File history and series.**
-  - Local history of the directory: 1a7b13781b0d4, e6fbd1759c9ec,
-    9acb102522b92, 60dbcce1567f6.
-  - Upstream, this is patch 3/8 of "fuse: caches documentation and
-    testing" (v5).
-  - Patch 2/8, 1ee5d3698ee66 (fuse3 conversion), only touches `Makefile`
-    and `fuse_mnt.c`, not this file.
-  - Upstream `fusectl_test.c` at f8c36bf9a9e5c~1 is identical to the
-    local file (the diff was empty).
-- **3.4 Author.** Luis Henriques contributes regularly to fs/fuse (for
-  example 5a6baf2046105, b4909ae8d4e95). The maintainer applied the
-  patch.
-- **3.5 Dependencies.** None. `git apply --check` succeeds on v7.3.6.
+**Step 3.1**
+Record: On `v7.3.6`, `git blame` shows `myri10ge_dummy_rdma` from
+`0da34b6dfe55` (Brice Goglin, 2006-05-23) and the aligned `buf[16]` from
+`f8fd57c11159` (2008-05-13, "myri10ge: properly align scratch buffers").
+Both are ancestors of `v7.3.6`. The warning itself comes from arm64's
+inlined `__iowrite64_copy`, added in `ead79118dae6f` (Jason Gunthorpe,
+2024-04-22, "arm64/io: Provide a WC friendly __iowriteXX_copy()"), also
+an ancestor of `v7.3.6`.
 
-## Phase 4: Mailing list
+**Step 3.2**
+Record: No Fixes: tag. Not applicable. The alignment commit Mark
+Nicholson later cited, `f8fd57c11159`, is in this tree. It did not
+introduce the missing stores; it only forced 8-byte alignment, which is
+what lets the arm64 `u64` copy inline.
 
-- **4.1 Submission.** `b4 dig` matched [RFC PATCH v5 3/8] at
-  https://patch.msgid.link/20261001164916.15311-4-luis@igalia.com. The
-  series went through v1 to v5, and v5 is what was applied. Miklos
-  replied "Applied, thanks." The thread has 10 messages and no
-  objections.
-- **4.2 Recipients.** Miklos Szeredi, Amir Goldstein, Chen Linxuan (the
-  test's author), Shuah Khan, linux-kselftest, fuse-devel.
-- **4.3 Bug report.** None. The cover letter says the changes since v4
-  came mostly from Amir's review.
-- **4.4 Series.** The other 7 patches are documentation and new tests
-  (features). This patch stands alone.
-- **4.5 Stable discussion.** No mention of stable anywhere in the
-  thread.
+**Step 3.3**
+Record: Recent history on this file includes `fd24173439c03` ("myri10ge:
+avoid uninitialized variable use", Arnd Bergmann, 2026-02-05), which is
+already in `v7.3.6` and fixes a different uninitialized `struct
+myri10ge_cmd` in `myri10ge_send_cmd`. No prerequisite refactor is
+required. This commit is standalone, not "patch X/Y".
 
-## Phase 5: Code reach
+**Step 3.4**
+Record: Author is Linus Torvalds. MAINTAINERS lists MYRI10GE as Orphan
+(`netdev@vger.kernel.org`). `git log -S "= {}"` on this file shows
+Arnd's earlier `= {}` form never landed. The uninitialized declaration
+is still in `v7.3.6`.
 
-- **5.1-5.4** Only `TEST_F(fusectl, abort)` changes. kselftest runs it
-  through `TARGETS += filesystems/fuse`
-  (`tools/testing/selftests/Makefile:48`) and `TEST_GEN_PROGS :=
-  fusectl_test`. No kernel code path is involved.
-- **5.5** The same mistake (checking the always-present sysfs mount
-  point) appears only in this test.
+**Step 3.5**
+Record: The fix uses only symbols already in this file
+(`MYRI10GE_LOWPART_TO_U32`, `htonl`, `MYRI10GE_NO_CONFIRM_DATA`,
+`__aligned`). `git diff v7.3.6 53e9912c9476d --
+drivers/net/ethernet/myricom/myri10ge/myri10ge.c` is exactly this hunk.
+It applies to `v7.3.6` as written.
 
-## Phase 6: Local tree
+## Phase 4: Mailing list and external research
 
-- **6.1** The buggy test code exists here: v7.3.6 has fusectl_test.c
-  from 1a7b13781b0d4.
-- **6.2** The patch applies cleanly.
-- **6.3** f8c36bf9a9e5c is not in the tree. Upstream has no later
-  commits touching this file and no commits referencing it.
+**Step 4.1**
+Record: `b4 dig -c 53e9912c9476d` failed: lore returned a server error
+for patch-id, author, and subject searches. WebFetch of lore.kernel.org
+returned 403. Upstream commit `36727e33dc6a` matches this diff (GitHub,
+2026-12-07). No series revisions were available from lore. No NAK was
+found in the sources that could be fetched.
 
-## Phase 7: Subsystem
+**Step 4.2**
+Record: `b4 dig -w` did not run to completion because the lookup failed.
+The commit has only Linus's Signed-off-by. Two earlier netdev
+submissions describe the same diagnostic: Arnd Bergmann, 2026-02-04,
+"[PATCH 1/2] myri10ge: avoid passing uninitialized data to inline asm"
+(`= {}` on `dummy_rdma` only), and Mark Nicholson, 2026-11-09, "[PATCH]
+myri10ge: correct uninitialized variable use" (`= { 0 }` on both
+`dummy_rdma` and `myri10ge_load_firmware`). Neither form is in `v7.3.6`.
 
-- **7.1** FUSE kselftests. Peripheral: test-only.
-- **7.2** The FUSE selftests are actively developed.
+**Step 4.3**
+Record: No syzbot or bugzilla report. The bug report is the compiler
+diagnostic, reproduced independently by Arnd (gcc-16.0.1), Mark
+Nicholson (GCC 16.2.1, aarch64), and Linus. Reproduced here as well
+(Verification).
+
+**Step 4.4**
+Record: Linus's commit is a single patch. Arnd's mail was 1/2, but that
+series is not what landed; `v7.3.6` still has the uninitialized `buf`.
+Mark's patch also zeroed `myri10ge_load_firmware`. A real arm64
+`-Werror` build of the pre-fix `v7.3.6` file emits only the
+`myri10ge_dummy_rdma` error, so the sibling does not need to be part of
+this fix for the build to succeed.
+
+**Step 4.5**
+Record: No stable-list discussion could be retrieved. lore searches
+failed. Absence of a stable tag is expected for this review and is not
+evidence against the fix.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1**
+Record: Function modified: `myri10ge_dummy_rdma`.
+
+**Step 5.2**
+Record: Callers in this tree, all in the same file:
+- `myri10ge_load_firmware` (lines 749 and 793), itself called from
+  reset, `myri10ge_probe_slices`, and `myri10ge_probe`
+- `myri10ge_suspend` (3306) and `myri10ge_resume` (3331), wired through
+  `myri10ge_pm_ops`
+- `myri10ge_probe` error path (3935)
+- `myri10ge_remove` (3981)
+
+The build failure does not need any of these to run. Compiling the file
+is enough. At runtime the path is PCI probe, suspend/resume, and remove.
+
+**Step 5.3**
+Record: Callees that matter: `MYRI10GE_LOWPART_TO_U32` /
+`HIGHPART_TO_U32`, `htonl`, `myri10ge_pio_copy` → `__iowrite64_copy` →
+`__const_memcpy_toio_aligned64`, then `msleep` and `dev_err`.
+
+**Step 5.4**
+Record: Reachable from driver probe and power management when
+`CONFIG_MYRI10GE` is enabled (`depends on PCI && INET`, not
+`CONFIG_BROKEN`). The failing path is the compile of that object on
+arm64. Unprivileged users cannot hit it unless the driver is loaded and
+the device is present; the stable issue is the build error.
+
+**Step 5.5**
+Record: `myri10ge_load_firmware` has the same `buf[16]` and also copies
+`sizeof(buf)`, but it initializes `buf[0]`..`buf[6]`. A kernel build of
+the pre-fix file with this tree's flags produced one error, only in
+`myri10ge_dummy_rdma`. The post-fix object build was clean. A reduced
+standalone repro warned for both functions; that does not match the real
+kernel compile, so it is not used as evidence that the fix is
+incomplete.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`. Makefile is
+`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. `v7.3.6:myri10ge.c` still has
+the uninitialized `buf[16]` and the six later stores.
+`arch/arm64/include/asm/io.h` in `v7.3.6` already has
+`__const_memcpy_toio_aligned64` and the `__iowrite64_copy` inline at the
+lines in the diagnostic. The bug is in this tree. The fix commit is not
+an ancestor of `v7.3.6`.
+
+**Step 6.2**
+Record: Clean apply. The only difference between `v7.3.6` and the fix,
+for this file, is this hunk. `__aligned` exists in
+`include/linux/compiler_attributes.h`.
+
+**Step 6.3**
+Record: No earlier initializer fix is in `v7.3.6`. `fd24173439c03` is a
+different uninitialized-variable fix and is already in the tag.
+
+## Phase 7: Subsystem context
+
+**Step 7.1**
+Record: Ethernet driver, orphaned Myricom Myri-10G. Peripheral hardware,
+but the failure is a build error of an in-tree driver that is not marked
+broken.
+
+**Step 7.2**
+Record: The driver is old and quiet. The arm64 header that makes the old
+code fail the build has been in the tree since 2024 and is part of
+7.3.6. The same class of uninitialized-use fix (`fd24173439c03`) is
+already in this release.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected.** Anyone running kselftests on 7.3.y, for
-  example stable CI, with fuse available but fusectl not mounted. That
-  is typical of minimal rootfs or CI images.
-- **8.2 Trigger.** Deterministic in that environment.
-- **8.3 Severity.** LOW. It is a false test FAIL, which is noise for
-  stable regression testing.
-- **8.4 Risk versus benefit.** Small benefit (cleaner stable selftest
-  results), essentially zero risk (test-only, 8 lines).
+**Step 8.1**
+Record: Anyone building `CONFIG_MYRI10GE` for arm64 with warnings-as-
+errors. `CONFIG_WERROR` defaults to `COMPILE_TEST` (`init/Kconfig`) and
+adds `-Werror` via `scripts/Makefile.warn`. The driver is optional (`PCI
+&& INET`). Not a universal runtime bug.
+
+**Step 8.2**
+Record: Trigger is compilation, not a race and not a specific NIC.
+Reproduced with GCC 16.2.0, `ARCH=arm64`, this tree's `defconfig` flags
+including `-O2 -Wall -Werror -ftrivial-auto-var-init=zero`
+(`CONFIG_INIT_STACK_ALL_ZERO=y`). Pre-fix `v7.3.6` source fails. Current
+fixed source produces `myri10ge.o` with exit status 0.
+
+**Step 8.3**
+Record: Failure mode is a hard build error (`-Werror=uninitialized`),
+which `Documentation/process/stable-kernel-rules.rst` lists alongside
+oops, hang, corruption, and security issues. Severity for the build is
+high for that config. Runtime severity is lower: the undefined bytes are
+command padding copied to NIC SRAM. Default arm64 defconfig already
+zero-inits stack locals, and the warning still fires.
+
+**Step 8.4**
+Record: Benefit is high for arm64 builds that enable this driver or
+`COMPILE_TEST`/`WERROR`. Risk is very low: one function, same six
+command words, tail explicitly zero, no API change. The fixed object
+actually compiles here.
 
 ## Phase 9: Synthesis
 
-**For backporting:**
-- Fixes a real, deterministic false failure in a test this tree ships.
-- The setup check meant to catch this case cannot work.
-- Small, test-only, reviewed by Amir and applied by the FUSE maintainer.
-- Applies cleanly with no dependencies.
+**Step 9.1**
+For: exact diagnostic reproduced on `v7.3.6` sources against this tree's
+arm64 `io.h`; fix makes that object build; small and obvious; same bug
+reported by Arnd, Mark Nicholson, and Linus; stable rules explicitly
+accept build errors for drivers that are not `CONFIG_BROKEN`; the
+triggering arm64 inline has been in this tree since v7.3's history, not
+added after the branch point.
 
-**Against:**
-- It does not fix kernel behavior.
-- It arrived as part of a feature series.
+Against: orphaned, uncommon NIC; `CONFIG_WERROR` is not on for every
+config, so some builds only warn; no Cc: stable tag (expected, not used
+as a negative). The sibling buffer in `myri10ge_load_firmware` does not
+fail this compiler.
 
-**Stable rules checklist:**
+Unresolved: lore thread for Linus's direct commit could not be read
+(`b4` server error, lore 403). No evidence of a NAK in the openwall
+copies of the earlier patches.
 
-| Rule | Result |
-|---|---|
-| 1. Obviously correct and tested | PASS |
-| 2. Fixes a real bug | PASS (a test bug) |
-| 3. Important issue | FAIL in the strict sense (low severity), but test
-fixes are routinely taken |
-| 4. Small and contained | PASS (+8/-1) |
-| 5. No new features | PASS |
-| 6. Applies to this tree | PASS |
+**Step 9.2**
+1. Obviously correct and tested? PASS. Field values are unchanged; pre-
+   fix fails and post-fix builds with this tree's arm64 flags.
+2. Fixes a real bug that affects users? PASS. arm64 build error,
+   reproduced.
+3. Important issue? PASS. Stable rules call out a build error. Not a
+   crash.
+4. Small and contained? PASS. One function, well under 100 lines.
+5. No new features or APIs? PASS.
+6. Can apply to the local tree? PASS. The hunk is the entire `v7.3.6`
+   delta for this file.
 
-**Exception category:** close to a build/test-infrastructure fix.
-Selftest fixes that turn a false FAIL into a SKIP are regularly taken
-into stable so stable test runs stay accurate.
+**Step 9.3**
+Record: Build fix. Not a device ID, quirk, DT, or documentation patch.
+
+**Step 9.4**
+This 7.3.6 tree contains both the uninitialized `myri10ge_dummy_rdma`
+buffer and the arm64 `__iowrite64_copy` inline that turns it into
+`-Werror=uninitialized`. The patch is the upstream fix, applies cleanly,
+and is sufficient for the object to build.
 
 ## Verification
 
-- [Phase 1] Read the upstream commit f8c36bf9a9e5c: tags are Reviewed-by
-  Amir Goldstein plus Signed-off-by Luis Henriques and Miklos Szeredi;
-  no Fixes/Reported-by/Link.
-- [Phase 2] Read the local `fusectl_test.c`: the setup check at lines
-  68-69 only tests `/sys/fs/fuse/connections`.
-- [Phase 2] `fs/fuse/inode.c:2122`: `sysfs_create_mount_point(fuse_kobj,
-  "connections")`, so the directory always exists once fuse is loaded.
-- [Phase 2] `fs/fuse/control.c:251`: per-connection directories are
-  created only when `fuse_control_sb` is set (fusectl mounted).
-- [Phase 3] `git blame`: lines 68-69 and 109 come from 1a7b13781b0d4.
-- [Phase 3] `git describe --contains 1a7b13781b0d4` returned `fuse-
-  update-6.18`. I did not pin the exact first release beyond that tag,
-  but the commit is in this tree.
-- [Phase 3] `git show 1ee5d3698ee66 --stat`: the preceding series patch
-  does not touch `fusectl_test.c`.
-- [Phase 3] `git diff HEAD f8c36bf9a9e5c~1 -- fusectl_test.c`: empty, so
-  the file is identical to upstream's parent.
-- [Phase 3] `git apply --check`: succeeds on v7.3.6.
-- [Phase 3] `git merge-base --is-ancestor f8c36bf9a9e5c HEAD`: not in
-  the tree.
-- [Phase 4] `b4 dig -c` / `-a` / `-m`: found RFC v5 3/8, series v1 to
-  v5; the 10-message thread has only "Applied, thanks." from Miklos, and
-  grep found no "stable" in it.
-- [Phase 5] `tools/testing/selftests/Makefile:48` includes
-  `filesystems/fuse`; the fuse Makefile builds `fusectl_test`.
-- [Phase 6] `git log f8c36bf9a9e5c..origin/master -- fusectl_test.c` is
-  empty, and a grep for commits referencing the sha found nothing: no
-  follow-ups or reverts.
-- UNVERIFIED: I did not run the test on a system without fusectl
-  mounted. The FAIL-instead-of-SKIP behavior is inferred from the code
-  paths above.
+- [Phase 1] Commit `53e9912c9476d` body matches the supplied message.
+  Tags: Linus Signed-off-by only, plus the upstream marker
+  `36727e33dc6a`. No Fixes/Reported-by/Cc stable.
+- [Phase 2] Diff is only `myri10ge_dummy_rdma`. `myri10ge_pio_copy` is
+  `#define myri10ge_pio_copy(to,from,size)
+  __iowrite64_copy(to,from,size/8)` at line 355. `buf[16]` is 64 bytes,
+  so the copy count is 8.
+- [Phase 2] `__const_memcpy_toio_aligned64` case 8 reads
+  `from[0]`..`from[7]` (`arch/arm64/include/asm/io.h` lines 216–228).
+  `__aligned` is defined in `include/linux/compiler_attributes.h`.
+- [Phase 3] `git blame v7.3.6 -- myri10ge.c` for the function:
+  `0da34b6dfe55` (2006) and `f8fd57c11159` (2008). `git merge-base --is-
+  ancestor f8fd57c11159d v7.3.6` exit 0. `ead79118dae6f` and
+  `5c40e428aea644` are ancestors of `v7.3.6`.
+- [Phase 3] `fd24173439c03` is an ancestor of `v7.3.6` and fixes
+  `cmd.data0`/`data1`/`data2`, not this buffer. `git log -S "= {}"` on
+  this file is empty.
+- [Phase 3] `git diff v7.3.6 53e9912c9476d --
+  drivers/net/ethernet/myricom/myri10ge/myri10ge.c` is only this change.
+  `git merge-base --is-ancestor 53e9912c9476d v7.3.6` exit 1.
+- [Phase 4] `b4 dig -c 53e9912c9476d` failed with lore server errors.
+  WebFetch of the Nicholson lore URL returned 403.
+- [Phase 4] Web search found upstream `36727e33dc6a` and the same diff.
+  WebFetch of openwall got Arnd's 2026-02-04 patch and Nicholson's
+  2026-11-09 patch; both cite this same diagnostic. Neither patch is in
+  `v7.3.6`.
+- [Phase 5] Call sites confirmed by search: `myri10ge_load_firmware`,
+  suspend, resume, probe error path, remove. `MYRI10GE` in
+  `drivers/net/ethernet/myricom/Kconfig` depends on `PCI && INET`.
+  MAINTAINERS status is Orphan.
+- [Phase 6] `git describe HEAD` → `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
+  `7.3.6`. `v7.3.6` `io.h` contains `__const_memcpy_toio_aligned64` at
+  the lines in the error.
+- [Phase 6] `CONFIG_WERROR` defaults to `COMPILE_TEST` (`init/Kconfig`).
+  `scripts/Makefile.warn` adds `-Werror` when `CONFIG_WERROR` is set.
+  `scripts/Makefile.warn` also always adds `-Wall` and, for GCC, `-Wno-
+  maybe-uninitialized`. This diagnostic is `-Wuninitialized`, not maybe-
+  uninitialized.
+- [Phase 8] arm64 defconfig build in `/tmp/myribuild` with
+  `CONFIG_WERROR=y` and `CONFIG_INIT_STACK_ALL_ZERO=y` (`-ftrivial-auto-
+  var-init=zero`). Fixed `myri10ge.o` built, exit 0.
+- [Phase 8] Same command line on `git show v7.3.6:.../myri10ge.c`, plus
+  `-I` for `myri10ge_mcp.h`: one error, text matches Linus's message
+  exactly (`&buf[6]`, line 511, inlined from line 535). Exit 1.
+- UNVERIFIED: Full lore review thread for Linus's commit (direct commit;
+  lore blocked). No evidence found that the tail bytes are interpreted
+  by firmware; zeroing them matches what Arnd and Nicholson proposed and
+  what stack auto-init already did on arm64 defconfig.
 
 **YES**
 
- tools/testing/selftests/filesystems/fuse/fusectl_test.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../net/ethernet/myricom/myri10ge/myri10ge.c  | 23 ++++++++-----------
+ 1 file changed, 10 insertions(+), 13 deletions(-)
 
-diff --git a/tools/testing/selftests/filesystems/fuse/fusectl_test.c b/tools/testing/selftests/filesystems/fuse/fusectl_test.c
-index 0d1d012c35eda..b828173c01bd2 100644
---- a/tools/testing/selftests/filesystems/fuse/fusectl_test.c
-+++ b/tools/testing/selftests/filesystems/fuse/fusectl_test.c
-@@ -106,8 +106,15 @@ TEST_F(fusectl, abort)
- 	char path_buf[PATH_MAX];
- 	int abort_fd, test_fd, ret;
+diff --git a/drivers/net/ethernet/myricom/myri10ge/myri10ge.c b/drivers/net/ethernet/myricom/myri10ge/myri10ge.c
+index e5e51d021b2c0..932821db24648 100644
+--- a/drivers/net/ethernet/myricom/myri10ge/myri10ge.c
++++ b/drivers/net/ethernet/myricom/myri10ge/myri10ge.c
+@@ -504,12 +504,19 @@ static int myri10ge_read_mac_addr(struct myri10ge_priv *mgp)
+  * Enable or disable periodic RDMAs from the host to make certain
+  * chipsets resend dropped PCIe messages
+  */
+-
+ static void myri10ge_dummy_rdma(struct myri10ge_priv *mgp, int enable)
+ {
+ 	char __iomem *submit;
+-	__be32 buf[16] __attribute__ ((__aligned__(8)));
+-	u32 dma_low, dma_high;
++	u32 dma_low = MYRI10GE_LOWPART_TO_U32(mgp->cmd_bus);
++	u32 dma_high = MYRI10GE_HIGHPART_TO_U32(mgp->cmd_bus);
++	__be32 buf[16] __aligned(8) = {
++		[0] = htonl(dma_high),			/* confirm addr MSW */
++		[1] = htonl(dma_low),			/* confirm addr LSW */
++		[2] = MYRI10GE_NO_CONFIRM_DATA,		/* confirm data */
++		[3] = htonl(dma_high),			/* dummy addr MSW */
++		[4] = htonl(dma_low),			/* dummy addr LSW */
++		[5] = htonl(enable),			/* enable? */
++	};
+ 	int i;
  
--	sprintf(path_buf, "/sys/fs/fuse/connections/%d/abort", self->connection);
-+	snprintf(path_buf, PATH_MAX, "%s/%d", FUSECTL_MOUNTPOINT,
-+		 self->connection);
-+	if (access(path_buf, F_OK) != 0)
-+		SKIP(return,
-+		     "fusectl doesn't seem to be mounted: %s",
-+		     strerror(errno));
+ 	/* clear confirmation addr */
+@@ -520,16 +527,6 @@ static void myri10ge_dummy_rdma(struct myri10ge_priv *mgp, int enable)
+ 	 * response in the confirmation address.  The firmware should
+ 	 * write a -1 there to indicate it is alive and well
+ 	 */
+-	dma_low = MYRI10GE_LOWPART_TO_U32(mgp->cmd_bus);
+-	dma_high = MYRI10GE_HIGHPART_TO_U32(mgp->cmd_bus);
+-
+-	buf[0] = htonl(dma_high);	/* confirm addr MSW */
+-	buf[1] = htonl(dma_low);	/* confirm addr LSW */
+-	buf[2] = MYRI10GE_NO_CONFIRM_DATA;	/* confirm data */
+-	buf[3] = htonl(dma_high);	/* dummy addr MSW */
+-	buf[4] = htonl(dma_low);	/* dummy addr LSW */
+-	buf[5] = htonl(enable);	/* enable? */
+-
+ 	submit = mgp->sram + MXGEFW_BOOT_DUMMY_RDMA;
  
-+	snprintf(path_buf, PATH_MAX, "%s/%d/abort", FUSECTL_MOUNTPOINT,
-+		 self->connection);
- 	ASSERT_EQ(0, access(path_buf, F_OK));
- 
- 	abort_fd = open(path_buf, O_WRONLY);
+ 	myri10ge_pio_copy(submit, &buf, sizeof(buf));
 -- 
 2.53.0
 
