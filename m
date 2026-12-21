@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873342;
-	b=00EhW1Von0QGzWLAIwX3yQ1GbHdQFRfBoxXtrZ982YK86Np9u9cqtgwAbCz+IJHl7j0h
-	 HZSu1/ED176ElilUiEJQchi2R9LSx5yPBQvdzYnQeB5cTWNqi9FG8zeNgEwDHCG1vrDz7
-	 NHhQGdiloYpMxTSbn3EMBd9LYo3dfNxtRiF9FEFzpnVvnA9DCzhH08WzGtGb+DpYmxpKu
-	 yj+Inqp3ePB98PQXnxukDzUn4Rkh3usqe4Eq7kOJjK+jyVj/lCEjyYelUQQ1hmzHno0/4
-	 yvIcUc6zGrGjj1EUq3Yrp2xtt40xXxxWXZ/7hTTdi9Ps/O/wcV7PK38g0E2wEUduS5A==
+	t=1797873338;
+	b=eoXpHgrS8prd3OuDDnXPNNi4ATuwzOqFP8GZtgxNAAddMf/wunJa+VJNq96g//bb5J/U
+	 KAYsA5Rv5osrygRNAc+DWHCHfWZO1kSZmGYtRV6zNS9A9YpaiQYqk4jlIcc16TTaNPL+H
+	 NcpKup692s42Nh780mDAVbOQTHzd+Q/o5mH7mctaCiT2FHeh4oTtOhsowQGSRTyf6XyGU
+	 Z1HTWDgdMgDPkFNk3uFAQdlkIyfScfG2D2mKbLiTZVdjjW9A3jiY8xYH9juEr6TDD5+jD
+	 c6VAR0HOAzCj6p9wC73FQ6sH9wCzdKYibyD73FYfRXjPW+6BVZBR7q/g78CRTjnfC4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873342;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873338;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Igfb91e6TwSvsFAd4YMFSEIDC8HT+HJfjXnrnOll/3Q=;
-	b=bvHWiPv+od/4CvZCQBSyi4YOgrSTgTKitZeOLD/QGdpyDyEnVu0RmaDbqiazXHFm+bNT
-	 jdHxleHQDD7MBuV/KBDkvZPxZvKvhb/E7xDL20kzCip06/2+wcLbgbJEFx5HybfdFbR6c
-	 KIlh9dpGa8GzisDVUV7tEOdn4g7empRbrQ9Kmu4aOJmMCi6Mz4misozTj3XzARM3lFnpP
-	 hi+ZREe/15aTESDmikXAwLaueFBN84q5rx665G2Cj2bWkt6uCMHLwkD9WjQZdwPNIT1Zj
-	 Pgy1R+QOtxTWkGtCAAldvs6i9J9ae3SlILi3NbPKCbWpcCBf6PYOOBu3kOgw+uwZ6mw==
+	bh=fRy5ra02V7dD8WDXP1NBazfG9CFJwNXk5b3ZSv2dJLE=;
+	b=QIksHs9O7O4asRW2ZOfY1IB8ZIsH+dRCp7bTEH7+YUr1Mw/L2Hn1iKldBGqImd7dJM5w
+	 7OsuBmxNzd7atggVN15P/dDRl13wTeVEWDVMuwGFWDy6jDArIc0tYiQnGac5VYeETk1Xb
+	 henVYMUY7Uehdv+qIEUjc+imVV1D412PeJ2JxmfzaiH2ohV5mCrCdvl0I2C/j6otBVhzC
+	 jJI/6Ic40bAYSXPgWcIQBlHAyjVsLZOjF4L+Cbgfb6yBcBYe/PR7BEXZ5mH1pZrbM5KyF
+	 XE2r/pEKDt/h35gwD24Jz4xAi87R6nNs/8zAxYcZtkaURUKXlsnEFNtiyM5sL/t9hZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSH68s4H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Phz4+yva;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E728C60A261A;
-	Mon, 21 Dec 2026 17:15:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BCDD606B9A0;
+	Mon, 21 Dec 2026 17:15:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSH68s4H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A83FB1F000E7;
-	Mon, 21 Dec 2026 17:15:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Phz4+yva
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 962871F000DE;
+	Mon, 21 Dec 2026 17:15:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873341;
-	bh=Igfb91e6TwSvsFAd4YMFSEIDC8HT+HJfjXnrnOll/3Q=;
+	s=k20260515; t=1797873338;
+	bh=fRy5ra02V7dD8WDXP1NBazfG9CFJwNXk5b3ZSv2dJLE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LSH68s4HuVRf5GReDTgzqQRNE2UawNdEC/Q6aN8NREKEY7jSRclK5W5oEERAWz16x
-	 3OKHdkH9Ng2cdhxmnw0ADixrv7kv+fABksxB6vz9egKtBGaAYpphdOxdF2yl882y4W
-	 BLi6PEnid0W9Wuhaqyl1Chg0kWJ7N2LZfsprm7yzJwQjSM/1WDCxsfGV1nJARe4OC+
-	 sh4JDiK0AG8z5GFFSApbu8Q1ueTiLVVXYWJtXVX1/x9CKG10JPsB+WlWEG4kLYC9kT
-	 G8UQv4lpdAETNYTM9a2CFJhgMbvStF4Gqw3dWsWFPfea35ZkPMeVZQexe4dAZ4BMdl
-	 dLdkwMIIfpGRg==
+	b=Phz4+yvacBf2BStJIr2MVx6F++y/SjbJlWGzuAGS5zUYpYFuIaLYZlZPguQQiY9ge
+	 kx8ilklLeZAeDeWnyFIh29orPScLjw+Njh4jfQVF9FZ8PNXN/4Oye26ofeNvmsLqd1
+	 RiEiOtitvOhnKawBsWkJdqHMZkfKyk/SlcwAF+QLg1XhNtxm3Z1+x2e/fGvoHi+HQm
+	 ysncmHavKQkNv8OQ8OQkDJ3f4LG63ebWVpUtaIIFPUvB0NR1GPqOuVM3Aoysm4Km9w
+	 UyfDwaAYB3dBM/8kz4HMAd7dxQwaNCavjDHQ7XCe5dU4NtfQjqM+ZoSSwEHYbhdbuY
+	 zqsD8BYgxATlA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+	Huacai Chen <chenhuacai@loongson.cn>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	chenhuacai@kernel.org,
+	loongarch@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: amd: yc: Add DMI quirk for Acer Nitro AN515-46
-Date: Mon, 21 Dec 2026 11:49:54 -0500
-Message-ID: <20261221171316.1184659-79-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] LoongArch: Set NX compat flag in PE/COFF efi header
+Date: Mon, 21 Dec 2026 11:49:52 -0500
+Message-ID: <20261221171316.1184659-77-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,298 +70,233 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
 
-[ Upstream commit 874d50f9be871d1ded0452d3807b04484e7745a6 ]
+[ Upstream commit 21e3af1bc639c4bd2376d155def53fe0e9ea1264 ]
 
-Add a DMI match entry so the ACP6x sound card is selected on the
-Acer Nitro AN515-46.
+The flag IMAGE_DLLCHARACTERISTICS_NX_COMPAT informs the firmware that
+the EFI stub binary does not rely on pages that are both executable and
+writable.
 
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222239
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Link: https://patch.msgid.link/20261110025236.206625-1-zhangheng@kylinos.cn
-Signed-off-by: Mark Brown <broonie@kernel.org>
+As the Linux kernel neither has RWX sections nor needs RWX pages for
+relocation we should set the flag.
+
+Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The Acer Nitro AN515-46 quirk should be backported to this 7.3.6 tree.
-The Yellow Carp ACP6x machine driver is already here, the laptop's ACPI
-does not enable the digital mic, and one DMI table entry turns it on.
+I recommend **YES** for 7.3.6. It's a one-line PE/COFF header change
+that applies cleanly and matches the same change already taken into
+stable for arm64, RISC-V and zboot. The main caveat: no user has
+reported a failure on LoongArch.
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
 
-**Step 1.1:** Record: [ASoC: amd: yc] [Add] [DMI quirk so the ACP6x card
-is selected on the Acer Nitro AN515-46].
+- **1.1 Subject:** `LoongArch:` with the verb "Set". It sets the NX-
+  compatible flag in the EFI PE/COFF header.
+- **1.2 Tags:** only two Signed-off-by lines (Heinrich Schuchardt of
+  Canonical, the author, and Huacai Chen, the LoongArch maintainer).
+  There is no Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Link: or
+  Cc: stable.
+- **1.3 Body:** `IMAGE_DLLCHARACTERISTICS_NX_COMPAT` tells the firmware
+  or loader that the image never needs memory that is both writable and
+  executable. The kernel has no RWX sections and needs no RWX pages to
+  relocate, so the flag should be set. No crash or reproducer is
+  described. The practical effect comes from the identical RISC-V commit
+  by the same author (d41373a4b9109): "The flag is used by some distro
+  versions of GRUB to decide if the EFI binary may be executed."
+- **1.4 Hidden bug fix?** Partly. Leaving the flag at 0 under-declares
+  the image, so loaders or firmware that require NX compatibility (for
+  example under Secure Boot policies) can refuse to load it or relax
+  protections. Upstream treated the same omission as a stable-worthy bug
+  on RISC-V (Fixes: + Cc: stable) and on arm64 (Cc: stable).
 
-**Step 1.2:** Record:
-- Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222239
-- Link:
-  https://patch.msgid.link/20261110025236.206625-1-zhangheng@kylinos.cn
-- Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-- Signed-off-by: Mark Brown <broonie@kernel.org>
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, or Acked-by on the
-  upstream commit `874d50f9be871d1ded0452d3807b04484e7745a6`
-- Upstream author date 2026-11-10, committed by Mark Brown 2026-11-30
+## Phase 2: Diff
 
-**Step 1.3:** Record: The internal ACP6x DMIC is not created on the Acer
-Nitro AN515-46, so capture falls back to the muffled ALC287 analog mic.
-The author states the fix is a DMI match that selects `acp6x_card`. Bug
-222239 was filed against 7.2.15-300.fc45 on an AN515-46 (Ryzen 7 6800H,
-AMD ACP `[1022:15e2]` rev 60) with `product_name=Nitro AN515-46`,
-`board_vendor=RB`, `board_name=Jimny_RBH`. Zhang Heng wrote that the
-acpidump shows this machine needs the quirk.
-
-**Step 1.4:** Record: This is not a hidden bug fix. It is an explicit
-hardware-quirk addition.
-
-## Phase 2: Diff analysis
-
-**Step 2.1:** Record: `sound/soc/amd/yc/acp6x-mach.c`, +7/−0. One new
-element in `yc_acp_quirk_table`. Single-file, surgical.
-
-**Step 2.2:** Record: Before, `dmi_first_match()` skips this laptop and
-`acp6x_probe()` returns `-ENODEV` when ACPI also does not set the card.
-After, board vendor `RB` plus product name `Nitro AN515-46` sets driver
-data to `&acp6x_card`, and the probe registers the DMIC card. Normal
-probe path only; other machines are unchanged.
-
-**Step 2.3:** Record: Hardware quirk. `DMI_MATCH` is a substring match
-(`strstr` in `dmi_matches()`). The pair matches the reporter's DMI
-strings and follows the existing `RB` + `Nitro ANV15-41` / `Nitro
-AN17-41` entries. Those product names do not overlap `Nitro AN515-46`.
-
-**Step 2.4:** Record: Obviously correct and minimal. A non-match leaves
-the bug in place; it does not change other laptops. No new API, lock, or
-data structure. The bugzilla draft matched `DMI_PRODUCT_NAME` against
-`Jimny_RBH` (that is the board name). The committed patch uses `Nitro
-AN515-46`, which is the product name the reporter published.
+- **2.1** One file, `arch/loongarch/kernel/efi-header.S`: one line
+  added, one removed. It changes data in the header macro only; no code.
+- **2.2** Before, the DllCharacteristics field was `0`. After, it is
+  `IMAGE_DLLCHARACTERISTICS_NX_COMPAT` (0x0100). Nothing changes in the
+  kernel at run time; only how the firmware or loader treats the image.
+- **2.3** Category: firmware compatibility metadata, like a quirk. The
+  real question is whether the claim it makes is true. I checked:
+  - The PE `.text` section, from `.Lefi_header_end` to `__inittext_end`,
+    is marked CODE|READ|EXECUTE. It holds head, text and init/exit text.
+  - The PE `.data` section, from `__initdata_begin` to `_end`, is marked
+    DATA|READ|WRITE.
+  - The stub is built with `--prefix-alloc-sections=.init`. Its globals
+    land in `INIT_DATA_SECTION`/`.init.bss`, which sit in the RW region,
+    and `.got` is also in the RW region.
+  - So no section is RWX.
+- **2.4** The change is trivially correct as written. The only possible
+  regression is firmware changing its policy because the flag is set;
+  Phase 8 covers that.
 
 ## Phase 3: Git history
 
-**Step 3.1:** Record: The machine driver dates to `fa991481b8b22`
-(2021-10-18, "ASoC: amd: add YC machine driver using dmic"), which is in
-`v7.3.6`. The surrounding Swift SFA16-41 and IRBIS 15NBC1011 entries are
-in `v7.3.6` at the insertion point. `git blame` attributes the new entry
-to `3c3bb5b9f99cc` (Zhang Heng, 2026-11-10).
+- **3.1 Blame:** the `.short 0` line comes from ead384d956345
+  ("efi/loongarch: Add efistub booting support", 2022, the v6.1 cycle).
+  It has never been changed since.
+- **3.2 Fixes:** there is no Fixes: tag. The logical origin is
+  ead384d956345, which is in this tree.
+- **3.3 File history:** 7b2afeafaf9c2, 46550e2b878d6 (which renamed the
+  macro to `IMAGE_DLLCHARACTERISTICS_NX_COMPAT`, v6.16 cycle),
+  414cefc798a30 and ead384d956345. The renamed macro exists in this tree
+  (`include/linux/pe.h:150`). The patch is standalone; it is not part of
+  a series.
+- **3.4 Author:** Heinrich made the RISC-V equivalent and many other
+  RISC-V/EFI commits. The maintainer, Huacai Chen, applied this one.
+- **3.5 Dependencies:** none beyond the macro, which is present.
 
-**Step 3.2:** Record: No Fixes: tag. Nothing to follow.
+## Phase 4: Mailing list
 
-**Step 3.3:** Record: The file is a long series of one-entry DMI quirks.
-This patch is standalone, not "patch X/Y". The same author also wrote
-`c1418abd81f5a` ("Fall back to DMI quirk table when `_WOV` returns 0").
-That change is not in the `v7.3.6` tag. It is not required for this
-laptop (Phase 5).
-
-**Step 3.4:** Record: Zhang Heng is a regular contributor of `yc` DMI
-quirks. Mark Brown, the ASoC maintainer, applied the patch.
-
-**Step 3.5:** Record: The patch only needs `yc_acp_quirk_table`,
-`acp6x_card`, and the existing `check_dmi_entry` path. All three are in
-`v7.3.6`. It applies at the Swift SFA16-41 / IRBIS boundary with no
-context drift.
-
-## Phase 4: Mailing list and bug report
-
-**Step 4.1:** Record: `b4 dig` found a single v1,
-https://patch.msgid.link/20261110025236.206625-1-zhangheng@kylinos.cn.
-The saved thread has the submission and Mark Brown's apply message only.
-He applied it to `broonie/sound.git for-7.4` as commit `874d50f9be87`.
-No NAK, no requested changes, no stable nomination in the thread.
-
-**Step 4.2:** Record: Recipients were Mark Brown, `linux-
-sound@vger.kernel.org`, and `linux-kernel@vger.kernel.org`.
-
-**Step 4.3:** Record: Bug 222239, status NEW, importance P3, one
-reporter (AstomKhan, 2026-11-06). Modules `snd_acp6x_pdm_dma`,
-`snd_soc_dmic`, and `snd_soc_acp6x_mach` load with use count 0; `arecord
--l` shows only ALC287 analog. Zhang's 2026-11-10 comment says the
-attached acpidump confirms a DMI entry is required. No user Tested-by
-after the final strings.
-
-**Step 4.4:** Record: Not part of a multi-patch series.
-
-**Step 4.5:** Record: No stable-list discussion in the thread. Lore web
-fetch returned 403; the mbox from `b4 dig -m` is the discussion that was
-available.
+- **4.1** `b4 dig` found a single version: "[PATCH 1/1] loongarch: efi:
+  Set NX compat flag in PE/COFF header", 2026-09-20,
+  <20260920091237.136637-1-heinrich.schuchardt@canonical.com>. The
+  thread is two messages. The only reply is Huacai's "Applied, thanks."
+  There were no objections and no stable discussion.
+- **4.2** Huacai's reply was Cc'd to WANG Xuerui, Arnd Bergmann, Jiaxun
+  Yang, Ard Biesheuvel, loongarch@lists.linux.dev and LKML, so the EFI
+  maintainer (Ard) saw it.
+- **4.3** No bug report is linked.
+- **4.4** Siblings on other architectures, all upstream:
+  - x86: 24b72bb12e84c (2022)
+  - zboot: c7d9e628b8ff4, "Cc: stable # v6.2+"
+  - arm64: 3c66bb1918c26, Cc: stable
+  - riscv: d41373a4b9109, Cc: stable + Fixes:, acked by Ard
+- **4.5** A `lei` search for NX_COMPAT + LoongArch found no stable
+  discussion.
 
 ## Phase 5: Code semantics
 
-**Step 5.1:** Record: `yc_acp_quirk_table` only. The probe that consumes
-it is `acp6x_probe()`.
-
-**Step 5.2:** Record: `yc_acp_quirk_table` is used only from
-`acp6x_probe()` via `dmi_first_match()`. `acp6x_probe()` is the probe of
-platform device `acp_yc_mach`, registered from `snd_acp6x_probe()` in
-`sound/soc/amd/yc/pci-acp6x.c` when the PCI revision is 0x60, 0x6f, or
-0x62 and the pin config selects PDM mode. The bug report's device is rev
-60, which this PCI probe accepts. This runs at device enumeration on
-boot.
-
-**Step 5.3:** Record: On match, the probe sets platform driver data to
-`&acp6x_card` and calls `devm_snd_soc_register_card()`.
-
-**Step 5.4:** Record: Reachable on this laptop whenever the ACP6x PCI
-driver binds. The acpidump shows why the quirk is the path that works:
-
-- `\_SB.PCI0.GP17.ACP._WOV` exists and returns `\F5WV`.
-- `\F5WV` is a `Name` initialized to `0x01` in `ssdt5` and is not
-  written by any other table, so `_WOV` returns 1.
-- `AcpDmicConnected` does not appear in any extracted table, so
-  `is_dmic_enable` stays false.
-
-In `v7.3.6`, a successful non-zero `_WOV` does not return early. With
-`AcpDmicConnected` absent, the probe falls through to the DMI table and
-returns `-ENODEV` when nothing matches. This entry is what makes `card`
-non-NULL. The separate `_WOV == 0` fallback is a different path; this
-machine's `_WOV` returns 1.
-
-**Step 5.5:** Record: `v7.3.6` already has the same shape of entry for
-`RB` / `Nitro ANV15-41` and `RB` / `Nitro AN17-41`. No existing string
-matches `Nitro AN515-46`.
+- **5.1–5.3** The changed field is read by UEFI firmware and PE loaders
+  (GRUB, shim) when they load `vmlinux.efi`. The LoongArch stub then
+  copies the kernel into an `EFI_LOADER_DATA` allocation
+  (`efi_relocate_kernel`) and jumps to it after ExitBootServices
+  (`efi_boot_kernel`).
+- **5.4** Both LoongArch defconfigs set `CONFIG_EFI_ZBOOT=y`, so the
+  default image is `vmlinuz.efi`. The zboot header
+  (`drivers/firmware/efi/libstub/zboot-header.S:66`) already sets
+  NX_COMPAT, and zboot reaches the same `efi_stub_common` →
+  `handle_kernel_image` → relocate-and-jump path. That path has been
+  booting with the flag declared since 2023. This patch only affects
+  users who boot the uncompressed `vmlinux.efi` (EFI_ZBOOT=n).
+- **5.5** Every other EFI-stub architecture in this tree already sets
+  the flag: arm64, riscv, x86 and zboot. LoongArch was the only one
+  missing it.
 
 ## Phase 6: This tree
 
-**Step 6.1:** Record: Local tree is `v7.3.6-9106-gd1461b6bd0c5b`,
-Makefile `7.3.6`. `sound/soc/amd/yc/acp6x-mach.c` and `acp6x_probe()`
-exist in tag `v7.3.6`. `git merge-base --is-ancestor
-874d50f9be871d1ded0452d3807b04484e7745a6 v7.3.6` is false, and `v7.3.6`
-has no `Nitro AN515-46` entry. The bug is present on this baseline. The
-reporter hit it on 7.2.15, which uses the same probe logic.
-
-**Step 6.2:** Record: Clean apply. The pre- and post-context lines
-(Swift SFA16-41, then IRBIS 15NBC1011) are unchanged in `v7.3.6`.
-
-**Step 6.3:** Record: No other commit in `v7.3.6` adds this product.
-`git log --grep='Nitro AN515-46' -- sound/soc/amd/yc/acp6x-mach.c` shows
-only this change.
+- **6.1** The tree is v7.3.6. The buggy line exists here, unchanged
+  since v6.1.
+- **6.2** The file blob here (6df56241cb95a) is identical to the
+  upstream parent's blob, and `git apply --check` passes. It applies
+  cleanly.
+- **6.3** No other fix for this is present.
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** Record: `sound/soc/amd` machine driver. Driver-specific.
-Importance is the laptop's internal microphone, not a core kernel path.
-
-**Step 7.2:** Record: The quirk table is actively extended; `v7.3.6`
-already carries many equivalent entries, and the driver itself has been
-in-tree since 2021. `CONFIG_SND_SOC_AMD_YC_MACH` depends on
-`SND_SOC_AMD_ACP6x` and `ACPI` (`X86 && PCI`). Fedora's 7.2 kernel built
-it.
+- **7.1** This is LoongArch EFI boot, which is architecture-specific:
+  important for LoongArch users, peripheral overall.
+- **7.2** The file rarely changes (five commits since 2022).
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Record: Users of the Acer Nitro AN515-46 (board vendor
-`RB`). Every other machine keeps its current behavior.
-
-**Step 8.2:** Record: Trigger is boot-time probe on that DMI identity.
-Not an unprivileged syscall attack. The reporter's machine hits it on
-every boot: DMIC card absent, only the analog mic is listed.
-
-**Step 8.3:** Record: Missing internal digital microphone. Severity
-MEDIUM (broken audio function on that laptop; the analog mic still
-enumerates). No oops, leak, or corruption. This is the hardware-quirk
-exception: a one-entry workaround so existing driver code binds to
-broken/incomplete BIOS data.
-
-**Step 8.4:** Record: Benefit is a working DMIC for this laptop, which
-is what bug 222239 asks for. Risk is very low: seven lines, data only,
-same pattern as quirks already in this file. Benefit outweighs risk.
+- **8.1 Who is affected:** LoongArch systems that boot `vmlinux.efi`
+  through UEFI.
+- **8.2 Trigger:** a loader or firmware policy that requires or honours
+  NX_COMPAT. Without the flag, the image can be refused or loaded with
+  weaker protections. I did not verify which LoongArch distro GRUB or
+  shim builds enforce this.
+- **8.3 Severity:** if a loader refuses the image, the kernel does not
+  boot (high, but only under that policy). Otherwise the effect is
+  reduced hardening (low/medium).
+- **8.4 Benefit vs risk:** the benefit is moderate (bootability and
+  consistency with every other architecture). The risk is very low: a
+  one-line metadata change whose claim holds for the section layout, and
+  whose boot path is already exercised by zboot images that set the
+  flag.
 
 ## Phase 9: Synthesis
 
-**Step 9.1:** For: real user bug with DMI strings and an acpidump;
-`_WOV` returns 1 and `AcpDmicConnected` is absent, so the DMI table is
-the enabling path in `v7.3.6`; strings match the report; identical to
-quirks already shipped in this driver; maintainer applied it; tiny and
-machine-specific.
+**For backporting:**
+- It's one line, applies cleanly and has no dependencies.
+- The same change was taken as a stable fix on arm64, RISC-V (with
+  Fixes:) and zboot.
+- The section layout shows no RWX.
+- The default zboot images have run the same stub path with the flag
+  declared for years.
 
-Against: no runtime Tested-by from the reporter, and the failure is a
-missing mic rather than a crash. The draft bugzilla patch used the board
-name in the product field; the committed patch uses the product name the
-reporter gave.
+**Against backporting:**
+- No reported failure.
+- No stable tag from the maintainer.
+- It only affects non-zboot images.
 
-Unresolved: none that affect the verdict. The acpidump return value of
-`_WOV` was checked directly.
+**Stable rules checklist:**
 
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Table entry matches reported DMI;
-   maintainer applied it; acpidump confirms the probe reaches the table.
-   No separate runtime Tested-by.
-2. Fixes a real bug that affects users? PASS. Bug 222239, internal DMIC
-   not created.
-3. Important issue? PASS as a hardware quirk for non-functional onboard
-   audio. Failure severity itself is MEDIUM.
-4. Small and contained? PASS. +7 lines, one file.
-5. No new features or APIs? PASS. Existing card, new match only.
-6. Can apply to this tree? PASS. Context is present in `v7.3.6` and the
-   dependency path does not need the `_WOV == 0` fallback.
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Obviously correct | PASS (section flags checked) |
+| 2 | Fixes a real problem | PASS, weak (wrong capability declaration;
+enforcement by specific loaders not verified) |
+| 3 | Important | PASS, borderline (bootability under NX-enforcing
+loaders) |
+| 4 | Small | PASS (1 line) |
+| 5 | No new features | PASS (header metadata; the same class as the
+stable-tagged siblings) |
+| 6 | Applies | PASS |
 
-**Step 9.3:** Record: Hardware quirk / workaround for an existing
-driver. That category is stable material.
+**Exception category:** firmware compatibility workaround, similar to a
+quirk.
 
-**Step 9.4:** Backport it. Owners of this Nitro lose the internal
-digital mic on 7.3.6, the fix is the same seven-line DMI pattern this
-file already uses, and the ACPI tables show the quirk is sufficient on
-this baseline.
+## Verification
 
-Verification:
-- [Phase 1] Upstream `874d50f9be87`: subject, Closes bug 222239, SOBs
-  from Zhang Heng and Mark Brown; no Fixes/Reported-by/Tested-by
-- [Phase 2] Diff is +7 in `yc_acp_quirk_table`: `DMI_BOARD_VENDOR "RB"`
-  and `DMI_PRODUCT_NAME "Nitro AN515-46"`
-- [Phase 2] `dmi_matches()` in `drivers/firmware/dmi_scan.c` uses
-  `strstr` unless `exact_match` is set
-- [Phase 3] Driver introduced by `fa991481b8b22` (2021-10-18), ancestor
-  of `v7.3.6`; insertion context Swift SFA16-41 / 15NBC1011 present in
-  `v7.3.6`
-- [Phase 3] `c1418abd81f5a` / upstream `cadc502ad7ec` (`_WOV == 0`
-  fallback) is not an ancestor of `v7.3.6`
-- [Phase 4] `b4 dig -c 874d50f9be87`: single v1; `b4 dig -w`: Brown,
-  linux-sound, linux-kernel; mbox contains only the patch and Brown's
-  for-7.4 apply
-- [Phase 4] Bugzilla 222239: reporter on 7.2.15, DMI strings as cited,
-  Zhang confirmed from acpidump; attachment 311416 used product name
-  `Jimny_RBH`; committed patch uses `Nitro AN515-46`
-- [Phase 5] `acp6x_probe()` calls `dmi_first_match(yc_acp_quirk_table)`;
-  `snd_acp6x_probe()` accepts PCI rev 0x60 and registers `acp_yc_mach`
-- [Phase 5] `v7.3.6` probe returns `-ENODEV` only when `_WOV` evaluates
-  successfully and is 0; otherwise it reaches the DMI table
-- [Phase 5] acpidump from attachment 311420, `iasl -d ssdt5.dat`: `_WOV`
-  returns `\F5WV`; `Name (F5WV, 0x01)`; `F5WV` occurs only in
-  `ssdt5.dat`; no `AcpDmicConnected` in any extracted table
-- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
-  VERSION/PATCHLEVEL/SUBLEVEL = 7.3.6; quirk ancestor check against
-  `v7.3.6` failed; `git grep Nitro AN515-46 v7.3.6` found nothing
-- [Phase 6] `v7.3.6` already has `RB` / `Nitro ANV15-41` and `RB` /
-  `Nitro AN17-41`
-- [Phase 7] `CONFIG_SND_SOC_AMD_YC_MACH` depends on `SND_SOC_AMD_ACP6x
-  && ACPI`
-- [Phase 8] Failure mode is a missing DMIC card on one laptop model,
-  triggered at probe
+- [Phase 1] Read the upstream commit 21e3af1bc639c (`git describe
+  --contains`: v7.4-rc1); its only tags are two SoBs.
+- [Phase 2] `efi-header.S:70-96`: `.text` is CODE|READ|EXECUTE and
+  `.data` is DATA|READ|WRITE. `vmlinux.lds.S:44-112` puts
+  `.init.data`/`.init.bss`/`.got` after `__initdata_begin`. Stub section
+  prefixing is at `drivers/firmware/efi/libstub/Makefile:154`.
+- [Phase 3] `git blame -L54`: the line comes from ead384d956345 (v6.1
+  cycle). The macro is at `include/linux/pe.h:150`.
+- [Phase 3] `git show` of 3c66bb1918c26 (arm64), c7d9e628b8ff4 (zboot)
+  and d41373a4b9109 (riscv): all carry Cc: stable. 24b72bb12e84c (x86)
+  is in this tree.
+- [Phase 4] `b4 dig -a`: v1 only. The mbox has two messages; the only
+  reply is Huacai's "Applied, thanks."
+- [Phase 4] `lei` search: no stable-list discussion found.
+- [Phase 5] `loongarch-stub.c:39-123` and `loongarch.c:60-104`:
+  relocation into `EFI_LOADER_DATA`, then a jump after ExitBootServices.
+- [Phase 5] `zboot-header.S:66` sets NX_COMPAT;
+  `loongson32/64_defconfig` have `CONFIG_EFI_ZBOOT=y`.
+- [Phase 6] `git describe`: v7.3.6. The file blob matches the upstream
+  parent exactly; `git apply --check` passes.
+- UNVERIFIED: which LoongArch GRUB/shim/firmware builds actually refuse
+  images without NX_COMPAT. I also don't know whether LoongArch UEFI
+  firmware enforces NX on `EFI_LOADER_DATA` depending on this flag; that
+  risk is the same one the zboot path already carries.
 
 **YES**
 
- sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ arch/loongarch/kernel/efi-header.S | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
-index 5325ecd0515db..2d5772370aaa2 100644
---- a/sound/soc/amd/yc/acp6x-mach.c
-+++ b/sound/soc/amd/yc/acp6x-mach.c
-@@ -682,6 +682,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "Swift SFA16-41"),
- 		}
- 	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "RB"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN515-46"),
-+		}
-+	},
- 	{
- 		.driver_data = &acp6x_card,
- 		.matches = {
+diff --git a/arch/loongarch/kernel/efi-header.S b/arch/loongarch/kernel/efi-header.S
+index 6df56241cb95a..c041dad5bbb6c 100644
+--- a/arch/loongarch/kernel/efi-header.S
++++ b/arch/loongarch/kernel/efi-header.S
+@@ -51,7 +51,7 @@
+ 	.long	.Lefi_header_end - _head		/* SizeOfHeaders */
+ 	.long	0					/* CheckSum */
+ 	.short	IMAGE_SUBSYSTEM_EFI_APPLICATION		/* Subsystem */
+-	.short	0					/* DllCharacteristics */
++	.short	IMAGE_DLLCHARACTERISTICS_NX_COMPAT	/* DllCharacteristics */
+ 	.quad	0					/* SizeOfStackReserve */
+ 	.quad	0					/* SizeOfStackCommit */
+ 	.quad	0					/* SizeOfHeapReserve */
 -- 
 2.53.0
 
