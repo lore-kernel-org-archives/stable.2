@@ -1,58 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873863;
-	b=iQ4ET1cwuREmm8tCGDTHgWhuKDmlrsmhppDSMZdzHE1A28NfiGnZri6ZDxOH4Q5+3D+v
-	 JhWml1U632diXrEQngVdn3p8ZVXbgnhTBpYroBEa1CAvOXvyx9U9jlDS4T5D37JgAkS7s
-	 IUtEXqiplijX9zO2cUMXyag4o8rsBbptQBRRZjPCUkRnT+NnmIHtZnSvMhPyBmqA5FRWp
-	 0IZg+t/0tsB8V/frx2T72L1mHBcHq4DOY8FUFu+IM1Bb5SfxiUNHrVY+GNejvE7NaUYNT
-	 5egkWr5AXx+QeROiPZ0aDqKYHpwVkzwBYlEiPRy1k6dz39m0CW/god1Gx/TnwK1r5ag==
+	t=1797873859;
+	b=pRj7wC+UDwfK76rHDC8h2rQ4i91FsVjbrE8C59zUl0gut8g3QRHTymg9rDcG0dU+riuV
+	 OvppVHzkVhjUAK+LUGprMHINNbGs3AR3+84zRc7DTrHh20dayGONzq0g3Gqcy6naClWvm
+	 A9Dp7A9pQpX6GnC5dgq/dTGkz7Nmb7CZ4DddGg0hyhRQ7KC1COWvDXV9CDN60pa7hpTeS
+	 nL2GjDP7qvsEsRmg16UiM57GuYvjfnhQBGqPD72Toixpd2Ixpobo0WMHkdPPzQEexp31U
+	 aY3qL3aKDrEVUUBkW8eaUvpBxT8ohXtgN4yDXPEprKrRiUG/daYq8RM9KXqVACWi+TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873859;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=YYaImqa9sLk7V5zeUsPdoBzTU9SLMwOKzyMBQHgrhKk=;
-	b=dNBGe1/2yG7JdlRCJ5QsshmYXwGkPG1UuZLGUy47VaPjI77U7FJO8s6K85+B2wEPKULC
-	 RYEYpwcFP3/3FXyJ2GcML3GUo9kgn8uKdTGe8T2c9V9ZdVvuPMq/jK7U2wjng3NvfLAdd
-	 2uwuLWwNmI329JZRidcKQujvtnuH90CtKrqHJPUjanWiOdiHFtb5WhOYXkPqjxd+AXDc5
-	 w7BhnfoFIbkPeSrBn5efMAArNSTP80Yla6Jx3NnjfXFIpz2PosUqvd7gOlT+EtB17VgIi
-	 Od7otoo9sHUBk1yKLysOrR3W14bX035wgV7S1D0eeHTRBGaSwVzyKOj4/T0XAKdojYg==
+	bh=6o+3hfh7XgFKn/39lVs7HP2vYuodBKaaSMAodzzjJac=;
+	b=P7saMo77G8YRRbA7BK+DddAib6SOgA1mdCBH60ye88sh6ho3AdJMB+kCLrYKrCKfp3ct
+	 Hta/gErzYXBYfZq2i/iKwQQl9gzSl+pR9DxhwwuspBQCHWZG54jGcTkn29U60K54HbUdm
+	 flyzsMDoloHa2hRXBAQfUIqG45vhMk6Q5Pzc0mLkmmZsxyAVHz7In/tQN60ZaNntBWgD5
+	 iZV0RpQ14f1qMR8qGjgBdZGBlLsuzSOapUi6PbhDF7iIHSBGaQ6w/zdvleN6RDB24CUgp
+	 +P+SGwNl5SQndi/U3L+rbOiVwZ5jMVmUtZ2UhBjFuFPfLUSc1W3YCSTXkC4AuS5H5jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RR5z3IZ4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fh8EXWu4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C66E760730E6;
-	Mon, 21 Dec 2026 17:24:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B2606085E14;
+	Mon, 21 Dec 2026 17:24:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RR5z3IZ4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A6491F000DC;
-	Mon, 21 Dec 2026 17:24:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fh8EXWu4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1EED1F000E8;
+	Mon, 21 Dec 2026 17:24:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873863;
-	bh=YYaImqa9sLk7V5zeUsPdoBzTU9SLMwOKzyMBQHgrhKk=;
+	s=k20260515; t=1797873859;
+	bh=6o+3hfh7XgFKn/39lVs7HP2vYuodBKaaSMAodzzjJac=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RR5z3IZ4Ao14128XZaskvbSxOIyGn1XFaFIHuvMZ8VZPAaXU1HvAOXAFxBxY286hm
-	 mQIbOgLUcI7QaTvx4PCa52VFVIKG205CqV75VOE/fuV/Z3aVEiMcU3MQ4V4PhBxMae
-	 XeFIrMJl9O2daNV/3sb0WHOTXx0wj3lI7rAmaubR/dAI51XmoPwwRFIpQ8BFDiz9jD
-	 oeVNrVCV4lVhTUKbaRjtEFxRK3uyV32Rsix6z0E2kjlmS+S+zNIkdgQIvRqvcZH/mz
-	 CNXDM4CA35TfLr/RtT4QJ7xnOCirj6E1Vo/kVUlxtH2kiE2bGLRi+EL+l0pUA4Weem
-	 ZfVGfcIOlaoSw==
+	b=fh8EXWu4ddbigYi/8F8mOIFpiWktSGKuAfYozO6C05l64/mHHE/lmv/HCHCQpZJO0
+	 oxFmH5kA0b8VjTS3waseCkvhAa6sambiePGS5ugynYJhxzljhMuSUVAFFGoDlpO/nX
+	 x/HcSzzAn+mKp32pyrZqFvuOFuVK/LxK+MNQ/JX8eAl61YRpwMLRj84RbEboEKDF6U
+	 qeefYVUJYEBYV5QT4TtloIba+tYrIBvbDZLcM5Ims77loladZ9FPhcmWfWJi013EUf
+	 3jxyyF12hCltQUNTkDDcRtfHRC/QKdyA7ostkV6fXyrkmr/9nqVmkNYmh3T1HZUjoR
+	 nENF9ilxlUaXw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zqiang <qiang.zhang@linux.dev>,
-	Alexander Aring <aahringo@redhat.com>,
-	David Teigland <teigland@redhat.com>,
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
+	"Sashiko (nipa)" <sashiko-bot@kernel.org>,
+	Xin Long <lucien.xin@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ccaulfie@redhat.com,
-	cluster-devel@redhat.com,
+	xiyou.wangcong@gmail.com,
+	jiri@resnulli.us,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] dlm: wait for outstanding SRCU callbacks to complete in exit paths
-Date: Mon, 21 Dec 2026 11:54:38 -0500
-Message-ID: <20261221171316.1184659-363-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net/sched: cls_flower: exact-match ERSPAN key when no mask supplied
+Date: Mon, 21 Dec 2026 11:54:36 -0500
+Message-ID: <20261221171316.1184659-361-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,346 +77,435 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zqiang <qiang.zhang@linux.dev>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
 
-[ Upstream commit ed9b6a1296f10e4881d93dfe6d76013fbbaeee87 ]
+[ Upstream commit e0edf25f141a7acc03748902bcb43974bd885353 ]
 
-The dlm_lowcomms_exit() and dlm_midcomms_exit() iterate over the
-srcu protected connection and node hash tables and hand each
-element to call_srcu() for deferred freeing (connection_release()
-and midcomms_node_release()). call_srcu() is asynchronous: the
-callbacks are invoked only after an SRCU grace period, which may
-happen after the exit function has already returned.
+Commit 292207809486 ("net: sched: fix erspan_opt settings in cls_flower")
+removed the unconditional memset of the erspan_metadata mask in
+fl_set_erspan_opt(). On the mask-parse pass, when userspace supplies the
+encap option key but no mask (TCA_FLOWER_KEY_ENC_OPTS without
+TCA_FLOWER_KEY_ENC_OPTS_MASK), the !depth early return leaves the mask
+zeroed -- a wildcard. A filter keyed on an ERSPAN index (v1), or dir/hwid
+(v2), then matches every ERSPAN packet's values instead of exact-matching.
 
-These exit functions are reached from exit_dlm() on module unload.
-Once they return, module teardown continues and the module text
-may be unloaded while call_srcu() callbacks are still pending. When
-such a callback finally runs, it executes freed module code and
-touches the static SRCU domains that are being torn down, resulting
-in a use-after-free.
+Default the match fields on the no-mask path the same way the with-mask
+branches default them: v1 index to 0xff, v2 dir and hwid to their
+exact-match masks. The union cannot just be memset to 0xff -- that would
+re-mask the overlapping timestamp/sgt bytes of the v2 header that the
+commit deliberately left to 0.
 
-Add an srcu_barrier() after the call_srcu() loop in each exit function
-to wait for all outstanding callbacks of the respective SRCU domain to
-complete before returning. In dlm_midcomms_exit() the barrier is issued
-before dlm_lowcomms_exit() so that node callbacks are drained prior to
-tearing down the lower layer.
+A mask and a key that declare different ERSPAN versions describe different
+union layouts, so the mask would silently wildcard the key's matched
+fields. Reject that combination. Have fl_set_erspan_opt() report the
+parsed key's version back through a u8 pointer so the mask pass uses it
+without re-reading the union.
 
-Signed-off-by: Zqiang <qiang.zhang@linux.dev>
-Acked-by: Alexander Aring <aahringo@redhat.com>
-Signed-off-by: Alexander Aring <aahringo@redhat.com>
-Signed-off-by: David Teigland <teigland@redhat.com>
+This is a follow-up to commit fee10655709c ("net/sched: cls_flower:
+validate mask pointer after nla_next()").
+
+Conditions to recreate the bug: add an ERSPAN encap-opts flower filter
+with a key but no mask (raw netlink, TCA_FLOWER_KEY_ENC_OPTS present,
+TCA_FLOWER_KEY_ENC_OPTS_MASK absent); dump the filter and observe the
+match mask is zero (wildcard) instead of exact for the supplied fields.
+For the mismatch case, pair a v1 key with a v2 mask (or vice versa) and
+observe the request is accepted with a mask of the other version.
+
+Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260826025123.62758-1-ljp1205831794@gmail.com
+Link: https://lore.kernel.org/netdev/20260826025123.62758-1-ljp1205831794@gmail.com/
+Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/netdev/179003833955.2160803.1077681716391858800@kernel.org/
+Suggested-by: Xin Long <lucien.xin@gmail.com>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Reviewed-by: Xin Long <lucien.xin@gmail.com>
+Link: https://patch.msgid.link/QDISC-4CSL.v2.20260924114800@mojatatu.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The DLM module-unload path in this tree queues `call_srcu()` callbacks
-and returns without waiting. That is a use-after-free of module text and
-of the SRCU per-CPU callback lists, and it can also free DLM slab caches
-before callbacks posted from those SRCU handlers have run. The two-line
-`srcu_barrier()` fix belongs in v7.3.6.
+Backport `e0edf25f141a` to the checked-out **v7.3.6** tree
+(`1a0388846138`). A flower rule can silently ignore the ERSPAN fields
+that distinguish the traffic it is supposed to match. All five patch
+hunks apply without edits. The patched classifier compiled against this
+checkout, and isolated tests passed for both ERSPAN versions.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Subsystem `dlm`, action "wait". The patch waits for
-outstanding SRCU callbacks in `dlm_lowcomms_exit()` and
-`dlm_midcomms_exit()` before those functions return.
+- **1.1 Record:** `net/sched: cls_flower` is the subsystem and
+  classifier. The action is “exact-match.” The intent is to honor a
+  supplied ERSPAN key when userspace omits the mask.
+- **1.2 Record:** The committed trailers are listed below. The commit
+  has no `Fixes`, `Tested-by`, `Acked-by`, or stable `Cc` trailer. The
+  posted patch carries additional trailers, recorded in Phase 4.
 
-**Step 1.2.** Tags present:
-- `Signed-off-by: Zqiang <qiang.zhang@linux.dev>` (author)
-- `Acked-by: Alexander Aring <aahringo@redhat.com>` (DLM maintainer)
-- `Signed-off-by: Alexander Aring <aahringo@redhat.com>`
-- `Signed-off-by: David Teigland <teigland@redhat.com>` (DLM maintainer)
-- No `Fixes:`, no `Reported-by:`, no `Cc: stable`, no `Link:`. Absence
-  of those tags is expected for this review.
+  | Trailer | Value |
+  |---|---|
+  | `Closes` | [Sashiko report on the August patch](https://netdev-ai.bo
+  ts.linux.dev/sashiko/#/patchset/20260826025123.62758-1-
+  ljp1205831794@gmail.com) |
+  | `Link` | [August netdev submission](https://lore.kernel.org/netdev/2
+  0260826025123.62758-1-ljp1205831794@gmail.com/) |
+  | `Reported-by` | Sashiko (nipa) `<sashiko-bot@kernel.org>` |
+  | `Link` | [Sashiko review of v1](https://lore.kernel.org/netdev/17900
+  3833955.2160803.1077681716391858800@kernel.org/) |
+  | `Suggested-by` | Xin Long `<lucien.xin@gmail.com>` |
+  | `Signed-off-by` | Jamal Hadi Salim `<jhs@mojatatu.com>` |
+  | `Reviewed-by` | Simon Horman `<horms@kernel.org>` |
+  | `Reviewed-by` | Xin Long `<lucien.xin@gmail.com>` |
+  | `Link` | [v2 submission](https://patch.msgid.link/QDISC-
+  4CSL.v2.20260924114800@mojatatu.com) |
+  | `Signed-off-by` | Jakub Kicinski `<kuba@kernel.org>` |
 
-**Step 1.3.** `dlm_lowcomms_exit()` and `dlm_midcomms_exit()` walk the
-SRCU-protected connection and node hashes and pass each object to
-`call_srcu()` (`connection_release()`, `midcomms_node_release()`).
-`call_srcu()` is asynchronous. Both exits are reached from `exit_dlm()`
-on `rmmod`. After they return, module teardown continues and the module
-text can be unmapped while the callbacks are still pending. A late
-callback then executes freed module code and touches SRCU state that is
-being torn down. The fix adds `srcu_barrier()` after each `call_srcu()`
-loop. The node barrier runs before `dlm_lowcomms_exit()` so node
-callbacks finish before the lower layer is torn down.
+- **1.3 Record:** The body traces the regression to `292207809486`. With
+  no mask attribute, the parser returns before setting the mask for the
+  v1 index or the v2 direction and hardware ID. A filter dump exposes
+  the incorrect mask. The body also identifies acceptance of conflicting
+  key and mask versions. It gives no affected release number or crash
+  trace.
+- **1.4 Record:** This is an explicit packet-classification fix. The
+  observable failure is that a configured rule can select traffic with
+  different ERSPAN field values.
 
-**Step 1.4.** This is an explicit bug fix, not a disguised cleanup. The
-failure mode is use-after-free on module unload.
+### Phase 2 — Diff
 
-## Phase 2: Diff analysis
+- **2.1 Record:** One file, `net/sched/cls_flower.c`, changes by **34
+  insertions and 5 deletions**. The only modified functions are
+  `fl_set_erspan_opt()` and `fl_set_enc_opt()`.
+- **2.2 Record:** Hunk 1 sets the missing mask according to the key
+  version before the early return. Hunk 2 records the parsed key version
+  and rejects an explicit mask whose effective version differs. Hunk 3
+  adds a local `u8 key_ver`. Hunks 4 and 5 pass its address through the
+  key and mask calls, respectively. These changes run during rule or
+  template configuration.
+- **2.3 Record:** This is a mask-initialization and validation bug. The
+  fix sets all 32 v1 index bits, or the one direction bit and six
+  hardware-ID bits for v2. It leaves the v2 timestamp, security-group
+  tag and unrelated bits wildcarded. The local UAPI layout and
+  `set_hwid()` confirm those widths. [ERSPAN layout](/home/sasha/linux-
+  cve/include/uapi/linux/erspan.h:20) · [Hardware-ID
+  helper](/home/sasha/linux-cve/include/net/erspan.h:144)
+- **2.4 Record:** The main compatibility change is precise. An explicit
+  mask with no version still defaults to v1. A v1 key accepts it, while
+  a v2 key now receives `-EINVAL`. Omitting the *entire mask* remains
+  valid for both versions. Explicit same-version partial masks retain
+  their supplied values. The isolated tests covered each case.
 
-**Step 2.1.** Two files, two insertions, no deletions.
-- `fs/dlm/lowcomms.c`: `srcu_barrier(&connections_srcu)` at the end of
-  `dlm_lowcomms_exit()`
-- `fs/dlm/midcomms.c`: `srcu_barrier(&nodes_srcu)` in
-  `dlm_midcomms_exit()`, after the read-side unlock and before
-  `dlm_lowcomms_exit()`
+### Phase 3 — Git history
 
-Single-subsystem, surgical change.
+- **3.1 Record:** Blame attributes the early return to `79b1011cb33d`,
+  which introduced flower ERSPAN matching in v5.5. The early return
+  originally followed whole-structure initialization. `292207809486`
+  removed that initialization and placed the relevant field defaults
+  below the return. Tag ancestry puts the regression first in mainline
+  **v6.13-rc2**.
+- **3.2 Record:** The commit body names `292207809486`, and the posted
+  v2 explicitly identifies it in `Fixes`. I inspected its diff and
+  confirmed it is an ancestor of local `HEAD`. It corrected excessive
+  matching of unrelated metadata, which explains why restoring the old
+  whole-structure `memset` would be wrong. [Posted
+  v2](https://lists.openwall.net/netdev/2026/09/24/338)
+- **3.3 Record:** The recent file history includes `fee10655709c`, which
+  validates the advanced mask cursor, and `0cc691a899a4`, which fixes
+  mask lifetime after deletion. Neither initializes the missing ERSPAN
+  field masks. The candidate is a standalone follow-up.
+- **3.4 Record:** Jamal Hadi Salim is a listed TC maintainer. His local
+  subsystem history includes classifier error-path and action-validation
+  fixes. Xin Long authored both the original ERSPAN support and
+  `292207809486`. [TC maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:26672)
+- **3.5 Record:** Both referenced commits are ancestors of local `HEAD`.
+  The metadata layout, setters and both parser calls are present. The
+  clean application and object build confirm that no prerequisite change
+  is needed here.
 
-**Step 2.2.** Before: each exit drops its `srcu_read_lock` and returns
-while `call_srcu()` callbacks are still queued. After: each exit waits
-until every callback already queued on that `srcu_struct` has finished.
-The node domain is drained first, then the connection domain. Normal I/O
-paths are unchanged. The affected paths are module exit and the
-`init_dlm()` error path, both process context.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.3.** Memory safety / module-unload UAF, plus a slab-lifetime
-bug. `midcomms_node_release()` calls `dlm_send_queue_flush()`, which
-posts `call_rcu()` for `dlm_mhandle` objects. `exit_dlm()` then calls
-`dlm_memory_exit()`, whose `rcu_barrier()` runs only after
-`dlm_midcomms_exit()` returns. Without the SRCU barrier, those
-`call_rcu()` callbacks may not exist yet when `rcu_barrier()` runs, so
-`kmem_cache_destroy()` of `mhandle_cache` and `msg_cache` can race with
-`dlm_free_mhandle()` / `dlm_free_msg()`.
+- **4.1 Record:** `b4 dig` matched the patch ID. It found Jamal’s v1
+  dated September 19 and v2 dated September 24, 2026. Xin suggested
+  returning the parsed version through a pointer. Sashiko flagged the
+  handling of explicit versionless masks and conflicting layouts. V2
+  addressed both points. The recovered v2 thread contains reviews from
+  Simon and Xin and no NAK. V2 was the latest revision found. [Xin’s
+  suggestion](https://lists.openwall.net/netdev/2026/09/21/3) · [Sashiko
+  review](https://lists.openwall.net/netdev/2026/09/22/40) · [v2 submiss
+  ion](https://patch.msgid.link/QDISC-
+  4CSL.v2.20260924114800@mojatatu.com)
+- **4.2 Record:** `b4 dig -w` confirmed that netdev, TC maintainer Jiri
+  Pirko, networking maintainers, Simon Horman, Xin Long and the stable
+  list were included. The posted v2 also carries `Tested-by: hybris
+  <hybris@mojatatu.ai>`. The thread does not specify the test
+  environment. [Posted
+  patch](https://lists.openwall.net/netdev/2026/09/24/338) · [Simon’s
+  review](https://lists.openwall.net/netdev/2026/09/25/303) · [Xin’s
+  review](https://lists.openwall.net/netdev/2026/09/25/312)
+- **4.3 Record:** The linked August thread concerns cursor validation.
+  The September bot report rates its two v1 review findings medium. The
+  posted patch credits two Sashiko reports from the same bot address. I
+  found no verified affected-user count or production incident. [August
+  submission](https://lore.kernel.org/netdev/20260826025123.62758-1-
+  ljp1205831794@gmail.com/) · [September
+  report](https://lists.openwall.net/netdev/2026/09/22/40)
+- **4.4 Record:** The August patch is separate. V1 and v2 are revisions
+  of the same single patch. The review history identifies no companion
+  patch required for the correction.
+- **4.5 Record:** The stable-list subject search returned the copied
+  netdev discussion. I found no separate reviewer request for a stable
+  backport or stable-specific technical objection in those messages.
 
-**Step 2.4.** The fix matches `Documentation/RCU/rcubarrier.rst`: after
-the last `call_srcu()`, call `srcu_barrier()` on that same `srcu_struct`
-before the module exits. The read-side lock is dropped first, so the
-barrier cannot wait on a grace period this thread is holding.
-`connection_release()` only `kfree`s. `midcomms_node_release()` flushes
-the send queue and `kfree`s; it does not wait for the exit path.
-`srcu_barrier()` sleeps (`mutex` + `wait_for_completion`), which is
-legal in `module_exit` and in the init error path. No new API, no data-
-structure change. Regression risk is low.
+### Phase 5 — Code semantics
 
-## Phase 3: Git history
+- **5.1 Record:** `fl_set_erspan_opt()` parses one ERSPAN key or mask.
+  `fl_set_enc_opt()` dispatches the tunnel-option parser and checks the
+  resulting lengths.
+- **5.2 Record:** `fl_set_enc_opt()` is the only direct caller of
+  `fl_set_erspan_opt()` and calls it twice, key first. `fl_set_key()`
+  calls `fl_set_enc_opt()` for encapsulation options. Both `fl_change()`
+  and `fl_tmplt_create()` call `fl_set_key()`. [ERSPAN
+  calls](/home/sasha/linux-cve/net/sched/cls_flower.c:1608) · [Filter
+  setup](/home/sasha/linux-cve/net/sched/cls_flower.c:2475) · [Template
+  setup](/home/sasha/linux-cve/net/sched/cls_flower.c:2839)
+- **5.3 Record:** The helper uses `nla_parse_nested()`, attribute
+  accessors and `set_hwid()`. `fl_change()` supplies a zero-allocated
+  mask. The existing early return therefore leaves the ERSPAN union mask
+  zero even though the separate version member is set to 1.
+  [Allocation](/home/sasha/linux-cve/net/sched/cls_flower.c:2386) ·
+  [Early return](/home/sasha/linux-cve/net/sched/cls_flower.c:1373)
+- **5.4 Record:** `RTM_NEWTFILTER` reaches `tc_new_tfilter()`, then
+  flower’s `.change` callback. During software classification,
+  `fl_classify()` obtains tunnel metadata, looks up the masked packet
+  key and executes the matching filter’s actions. `fl_set_masked_key()`
+  computes a bitwise AND for both rule and packet lookup. A zero mask
+  therefore removes the field from the decision even when all other
+  selectors match. [TC dispatch](/home/sasha/linux-
+  cve/net/sched/cls_api.c:2453) · [Mask operation](/home/sasha/linux-
+  cve/net/sched/cls_flower.c:185) · [Packet lookup and
+  action](/home/sasha/linux-cve/net/sched/cls_flower.c:349)
+- **5.5 Record:** The adjacent Geneve parser explicitly documents exact
+  matching when the mask is absent. VXLAN, GTP and PFCP also initialize
+  mask data before their early returns. ERSPAN needs field-specific
+  initialization because the two versions use different union layouts.
+  [Sibling parsers](/home/sasha/linux-cve/net/sched/cls_flower.c:1240)
 
-**Step 3.1.** `git blame` on this tree:
-- `call_srcu()` in `dlm_lowcomms_exit()` comes from `6f0b0b5d7ae704`
-  ("fs: dlm: remove dlm_node_addrs lookup list", Alexander Aring,
-  2022-11-21).
-- `call_srcu()` in `dlm_midcomms_exit()` and `midcomms_node_release()`
-  come from `63e711b0816097` ("fs: dlm: create midcomms nodes when
-  configure", 2023-08-10).
-- The surrounding `hlist_for_each_entry_srcu()` calls are from
-  `a1ed04430f8053` (2026-05-08), which is already in this tree. The
-  patch context matches that code.
+### Phase 6 — Local applicability
 
-**Step 3.2.** No `Fixes:` tag. The introducing commits above are in this
-checkout (they show up in `git blame` of `HEAD`).
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and the
+  Makefile agrees. The checked-out parser contains both the early return
+  and the independent key and mask version parsing.
+- **6.2 Record:** `git apply --check --verbose` accepted all five hunks,
+  each with a six-line offset. The patch also applied to a temporary
+  copy with fuzz disabled. The patched `cls_flower.o` compiled against
+  this checkout.
+- **6.3 Record:** The path-limited history and direct inspection found
+  no equivalent correction. The recent local mask-lifetime fix accounts
+  for unrelated context differences. The reviewed source in the checkout
+  matches `HEAD`.
 
-**Step 3.3.** Recent history of these files is ordinary DLM maintenance
-(send-queue ordering, debugfs init, SRCU iterator lockdep). Nothing in
-this tree adds `srcu_barrier()` on these domains. The patch is
-standalone, not "patch X/Y".
+### Phase 7 — Subsystem
 
-**Step 3.4.** Zqiang is an RCU developer. Both DLM maintainers in
-`MAINTAINERS` (Alexander Aring and David Teigland) signed off.
+- **7.1 Record:** **IMPORTANT.** This is the networking traffic-control
+  flower classifier. The affected population is deployments that use
+  flower with ERSPAN metadata. The driver is selectable through
+  `CONFIG_NET_CLS_FLOWER`. [Kconfig](/home/sasha/linux-
+  cve/net/sched/Kconfig:572)
+- **7.2 Record:** The latest 20 commits under `net/sched/` show active
+  maintenance across classifiers, qdiscs and actions, including flower’s
+  separate mask-lifetime fix.
 
-**Step 3.5.** `srcu_barrier()` is already declared in
-`include/linux/srcutree.h` and `EXPORT_SYMBOL_GPL` from
-`kernel/rcu/srcutree.c`. `DEFINE_STATIC_SRCU(connections_srcu)` and
-`DEFINE_STATIC_SRCU(nodes_srcu)` already exist. No prerequisite commit
-is required. Paul McKenney's later comment on `DEFINE_SRCU()`
-(`2a20fcf8bd8f`, mentioned on the list) is documentation only and is not
-in this tree; the DLM fix does not depend on it.
+### Phase 8 — Impact and risk
 
-## Phase 4: Mailing list
+- **8.1 Record:** Configurations with flower built in or loaded can
+  encounter this defect. The workspace’s current `.config` disables
+  flower. The source tree supports it, and the isolated object build
+  explicitly enabled the module code path.
+- **8.2 Record:** The omitted-mask bug is deterministic for clients that
+  send an ERSPAN key without the outer mask. The inspected iproute2 `tc`
+  implementation synthesizes and sends a same-version mask when its user
+  omits one on the command line. This narrows exposure. Creating the
+  filter requires `CAP_NET_ADMIN` in the relevant network namespace.
+  Deployment frequency is unverified. [iproute2 flower parser](https://g
+  ithub.com/iproute2/iproute2/blob/main/tc/f_flower.c#L1296-L1334) ·
+  [Rtnetlink permission check](/home/sasha/linux-
+  cve/net/core/rtnetlink.c:7068)
+- **8.3 Record:** **MEDIUM severity** for silent traffic
+  misclassification. An overbroad rule can apply its configured action
+  to otherwise matching traffic with the wrong ERSPAN metadata. The in-
+  tree forwarding selftest uses ERSPAN-specific drop rules, illustrating
+  why the distinction matters. The evidence establishes a classifier
+  correctness defect. [ERSPAN forwarding test](/home/sasha/linux-
+  cve/tools/testing/selftests/net/forwarding/tc_flower.sh:679)
+- **8.4 Record:** **High benefit for affected configurations, low
+  regression risk.** The patch restores the requested match during
+  configuration and leaves the per-packet lookup implementation alone.
+  The compatibility cost is rejection of previously accepted,
+  inconsistent key/mask layouts.
 
-The original posting is [lore/patchew `20260901091836.16906-1-
-qiang.zhang@linux.dev`](https://patchew.org/linux/20260901091836.16906-
-1-qiang.zhang@linux.dev/) (1 Sep 2026). One revision; the committed diff
-is that patch.
+### Phase 9 — Synthesis
 
-Review:
-- Alexander Aring first argued that `DEFINE_STATIC_SRCU()` plus
-  `srcu_module_going()` already waits, and asked for a revert.
-- Zqiang pointed at `cleanup_srcu_struct()` in this tree, which warns
-  and leaks if callbacks are still queued ("Forgot srcu_barrier()"), and
-  at `dlm_memory_exit()`'s `rcu_barrier()` needing the SRCU callback to
-  have already posted its `call_rcu()`s.
-- Paul McKenney confirmed that `cleanup_srcu_struct()` does not itself
-  drain `call_srcu()` callbacks, and that a module `DEFINE_SRCU()`
-  passed to `call_srcu()` must call `srcu_barrier()` before exit.
-- Alexander then agreed on both the slab ordering for `nodes_srcu` and
-  the API requirement for `connections_srcu`, and sent `Acked-by`.
+- **9.1 Record:** The case for backporting rests on the locally verified
+  wrong mask, its direct effect on packet actions, a clean apply, a
+  successful build and passing helper tests. The counterweights are
+  limited reach through ordinary `tc` usage and stricter validation of
+  inconsistent masks. Production prevalence and end-to-end behavior on a
+  booted patched kernel remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:7)
 
-No NAK remains. No stable nomination appears in the thread. Recipients
-included the DLM maintainers, `gfs2@lists.linux.dev`, and
-`rcu@vger.kernel.org`.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Field masks agree with the
+  UAPI layout. Both versions passed isolated tests. Posted v2 carries a
+  testing credit. |
+  | Fixes a real user-visible bug | PASS | A zero field mask
+  demonstrably discards a configured selector during lookup. |
+  | Important issue | PASS | A valid traffic-control rule can silently
+  apply its action too broadly. |
+  | Small and contained | PASS | One file, two private functions, 34
+  insertions and 5 deletions. |
+  | No new feature or API | PASS | Existing ERSPAN attributes gain
+  correct defaults and consistent validation. |
+  | Applies to this tree | PASS | Five clean hunks and a successful
+  local object build. |
 
-## Phase 5: Call graph
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  functional correction to an existing classifier.
+- **9.4 Record:** The local defect and the verified correction justify
+  backporting the candidate unchanged.
 
-Modified functions: `dlm_lowcomms_exit()`, `dlm_midcomms_exit()`.
+### Verification
 
-Callers, from this tree:
-- `dlm_lowcomms_exit()` is called only from `dlm_midcomms_exit()`.
-- `dlm_midcomms_exit()` is called from `exit_dlm()` (`module_exit`) and
-  from the `init_dlm()` failure path (`fs/dlm/main.c`).
-
-`exit_dlm()` order is `dlm_midcomms_exit()` then `dlm_memory_exit()`.
-`dlm_memory_exit()` does `rcu_barrier()` and then `kmem_cache_destroy()`
-of `mhandle_cache` and `msg_cache`. `dlm_free_mhandle()` /
-`dlm_free_msg()` are `kmem_cache_free()` into those caches.
-`dlm_mhandle_release()` (the `call_rcu` callback) calls
-`dlm_lowcomms_put_msg()` and `dlm_free_mhandle()`. `dlm_msg_release()`
-only drops a page kref and calls `dlm_free_msg()`; it does not touch the
-connection object.
-
-Module core (`kernel/module/main.c`) runs `mod->exit()` and only then
-`MODULE_STATE_GOING`. `srcu_module_going()` then calls
-`cleanup_srcu_struct()` and `free_percpu()` on the module's SRCU per-CPU
-data. That notifier runs after `exit_dlm()` returns, so a barrier inside
-the exit is what makes the callbacks finish before that teardown.
-
-The path is reached by `rmmod dlm` (`CAP_SYS_MODULE`) and by a failed
-module init. It is not a syscall hot path.
-
-The same `call_srcu()` pattern also exists in `dlm_lowcomms_close()` and
-`dlm_midcomms_close()`. `srcu_barrier()` waits for every callback
-already queued on that domain, including those, not only the ones queued
-in the exit loop.
-
-## Phase 6: This tree
-
-`git describe HEAD` is `v7.3.6` (`VERSION = 7`, `PATCHLEVEL = 3`,
-`SUBLEVEL = 6`).
-
-The buggy code is present. `dlm_lowcomms_exit()` ends at
-`srcu_read_unlock(&connections_srcu, idx)` with no barrier.
-`dlm_midcomms_exit()` does the same for `nodes_srcu` and then calls
-`dlm_lowcomms_exit()`. `git log --grep` on `fs/dlm` found no commit with
-this subject. There is no `srcu_barrier` anywhere under `fs/dlm`.
-
-The hunks match the current functions, including
-`hlist_for_each_entry_srcu()`. They should apply with a line-offset
-only. No earlier fix for this bug is in the tree. The bug dates from the
-2022/2023 commits above, long before 7.3.
-
-## Phase 7: Subsystem
-
-`fs/dlm/` is the Distributed Lock Manager used by clustered storage
-(GFS2 and userspace DLM). Criticality is important for cluster nodes,
-not universal. The subsystem is actively maintained; this particular bug
-has been present since 2022/2023.
-
-## Phase 8: Impact and risk
-
-Affected users are systems that load `CONFIG_DLM` (depends on `INET`,
-`SYSFS`, `CONFIGFS_FS`) and unload the module, which is normal when
-stopping a cluster. An unprivileged user cannot `rmmod`.
-
-Trigger: unload while a connection or midcomms node is still hashed, or
-while a `call_srcu()` from `dlm_*_close()` has not finished. Cluster
-shutdown does both. It is not a one-instruction race window;
-`call_srcu()` is defined to return before the callback runs.
-
-Failure mode when it hits:
-- `cleanup_srcu_struct()` hits the "Forgot srcu_barrier()" `WARN_ON` and
-  returns early, then `srcu_module_going()` still `free_percpu()`s the
-  per-CPU `srcu_data` that holds those callbacks.
-- The callback later runs in unmapped module text (`connection_release`
-  / `midcomms_node_release`).
-- `dlm_memory_exit()` can destroy `mhandle_cache` and `msg_cache` before
-  the `call_rcu()` work posted from `midcomms_node_release()` has run,
-  so the RCU callback `kmem_cache_free()`s into a destroyed cache.
-
-Severity is high: kernel warning plus use-after-free and slab use-after-
-destroy on module unload. Privileged trigger, but a deterministic crash
-on a real cluster shutdown path.
-
-Benefit is high for DLM users. Risk is very low: two lines, existing
-exported helper, process context, lock dropped first, maintainer ack
-after RCU review.
-
-## Phase 9: Synthesis
-
-For backporting: real unload UAF and slab lifetime bug; two lines;
-matches the documented `srcu_barrier()` contract; both DLM maintainers
-accepted it; Paul McKenney confirmed the API requirement; the buggy code
-and `srcu_barrier()` both exist in v7.3.6; the patch context matches
-this tree.
-
-Against: trigger requires `CAP_SYS_MODULE`; the first review mail
-doubted it. That doubt was withdrawn, and the ack is on the patch that
-was applied. No dependency is missing here.
-
-Stable-rules checklist:
-1. Obviously correct and tested: PASS. Standard barrier placement;
-   maintainer ack after review by the RCU maintainer.
-2. Fixes a real bug: PASS. Pending `call_srcu()` across `module_exit`,
-   confirmed in this tree's exit and module-notifier order.
-3. Important: PASS. Use-after-free and slab use-after-destroy, severity
-   high.
-4. Small and contained: PASS. Two insertions, two functions, one
-   subsystem.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS. Same functions, same call sequence,
-   `srcu_barrier()` already exported.
-
-Not a device-ID, quirk, DT, build, or documentation exception. It
-qualifies as a normal bug fix.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the supplied message. No
-  `Fixes:`, `Reported-by`, `Cc: stable`, or `Link:`.
-- [Phase 2] Compared the diff with `fs/dlm/lowcomms.c`
-  `dlm_lowcomms_exit()` and `fs/dlm/midcomms.c` `dlm_midcomms_exit()`.
-  Current code matches the pre-change side. Read `connection_release()`,
-  `midcomms_node_release()`, `dlm_send_queue_flush()`,
-  `dlm_mhandle_release()`, `dlm_msg_release()`.
-- [Phase 2] `srcu_barrier()` sleeps via `mutex_lock` and
-  `wait_for_completion` (`kernel/rcu/srcutree.c`). Callers are
-  `module_exit` and init error path.
-- [Phase 3] `git blame -L 1965,1985 -- fs/dlm/lowcomms.c` and `-L
-  1153,1183 -- fs/dlm/midcomms.c`: `call_srcu()` from `6f0b0b5d7ae704`
-  and `63e711b0816097`. `git show -s` of those commits.
-- [Phase 3] `srcu_barrier` is `EXPORT_SYMBOL_GPL` and declared in
-  `include/linux/srcutree.h`. The McKenney comment text is not in this
-  header.
-- [Phase 4] Web search and the patchew thread
-  `20260901091836.16906-1-qiang.zhang@linux.dev`. Read the full thread:
-  initial objection, Paul McKenney's reply, Zqiang's `rcu_barrier`
-  argument, Alexander Aring's ack. `b4 dig` was not used because this
-  checkout has no SHA for the commit.
-- [Phase 5] `git grep` of `dlm_midcomms_exit` / `dlm_lowcomms_exit`:
-  only `fs/dlm/main.c` and `dlm_midcomms_exit()` itself. Read
-  `exit_dlm()`, `dlm_memory_exit()`, `delete_module` path at
-  `kernel/module/main.c` lines 862–865, `srcu_module_going()`, and
-  `cleanup_srcu_struct()` (the "Forgot srcu_barrier()" return).
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Source has the
-  `call_srcu()` loops and no `srcu_barrier` under `fs/dlm`. `git log
-  --grep="wait for outstanding SRCU" -- fs/dlm` returned nothing.
-- [Phase 7] `MAINTAINERS` lists Alexander Aring and David Teigland for
-  `fs/dlm/`. `fs/dlm/Kconfig` is `tristate` "Distributed Lock Manager
-  (DLM)".
-- [Phase 8] `Documentation/RCU/rcubarrier.rst` requires `srcu_barrier()`
-  before unload when the module uses `call_srcu()`.
-- UNVERIFIED: no local SHA, so `git merge-base --is-ancestor` was not
-  run. Absence was checked by source and path-limited log instead. No
-  syzbot report or crash log was attached to the thread; severity is
-  from the code path, not from a captured oops.
+| Phase | Verification action and result |
+|---|---|
+| 1 | Identified the checkout with `git describe HEAD`, `git rev-parse
+HEAD` and the Makefile. Located the candidate by a path-limited subject
+search and checked its full message and trailers. The matching project
+directory had no memory index. |
+| 2 | Compared both Git blobs, inspected the five hunks, checked
+`--numstat` and read the ERSPAN layout and bitfield setters. `git diff
+--check` passed. |
+| 3 | Used line-limited blame, inspected `79b1011cb33d`, `8e1b3ac47866`,
+`292207809486` and `fee10655709c`, tested ancestry against `HEAD` and
+release tags, and checked path-limited file and author history plus
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, then `-a`, `-w` and `-m` separately. Initial
+archive requests returned HTTP errors, and the combined options were
+rejected. Separate retries recovered the revisions, recipients and v2
+mbox. Read the reviews and linked report, checked archive mirrors, and
+searched the stable-list subject. The Sashiko dashboard fetch exposed
+only its landing page. |
+| 5 | Semcode was unavailable. Source searches and direct reads traced
+both setup callers, zero allocation, tunnel metadata extraction, masked-
+key lookup, action execution, filter dumping and sibling parser
+behavior. |
+| 6 | Compared the working source to `HEAD`, searched local history for
+equivalent fixes, dry-ran the patch, applied it to a temporary copy with
+zero fuzz, and built the patched x86-64 classifier object. |
+| 7 | Checked TC ownership, the `net/sched/` history, Kconfig, Makefile
+wiring and the workspace configuration. |
+| 8 | Read the namespace capability check, iproute2 encoder and
+forwarding selftest. Compiled and ran the actual patched helper with
+stubbed attribute decoding. Both versions passed absent-mask, explicit-
+default, partial-mask, conflicting-version and versionless-mask checks.
+The first harness compile used an overly broad header search path. The
+corrected build passed with warnings treated as errors. |
+| 9 | Compared the findings with the checkout’s stable rules and
+verified upstream ancestry. No live-kernel packet test, hardware-offload
+test or production impact count was verified. |
 
 **YES**
 
- fs/dlm/lowcomms.c | 1 +
- fs/dlm/midcomms.c | 1 +
- 2 files changed, 2 insertions(+)
+ net/sched/cls_flower.c | 39 ++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 34 insertions(+), 5 deletions(-)
 
-diff --git a/fs/dlm/lowcomms.c b/fs/dlm/lowcomms.c
-index abe9ae4c643fa..277aefd3c3d85 100644
---- a/fs/dlm/lowcomms.c
-+++ b/fs/dlm/lowcomms.c
-@@ -1982,4 +1982,5 @@ void dlm_lowcomms_exit(void)
- 		}
- 	}
- 	srcu_read_unlock(&connections_srcu, idx);
-+	srcu_barrier(&connections_srcu);
- }
-diff --git a/fs/dlm/midcomms.c b/fs/dlm/midcomms.c
-index 8964164600d2d..0454315244945 100644
---- a/fs/dlm/midcomms.c
-+++ b/fs/dlm/midcomms.c
-@@ -1178,6 +1178,7 @@ void dlm_midcomms_exit(void)
- 		}
- 	}
- 	srcu_read_unlock(&nodes_srcu, idx);
-+	srcu_barrier(&nodes_srcu);
+diff --git a/net/sched/cls_flower.c b/net/sched/cls_flower.c
+index 92a7f2d6efc02..32c2e0f60a63e 100644
+--- a/net/sched/cls_flower.c
++++ b/net/sched/cls_flower.c
+@@ -1364,17 +1364,29 @@ static int fl_set_vxlan_opt(const struct nlattr *nla, struct fl_flow_key *key,
  
- 	dlm_lowcomms_exit();
- }
+ static int fl_set_erspan_opt(const struct nlattr *nla, struct fl_flow_key *key,
+ 			     int depth, int option_len,
+-			     struct netlink_ext_ack *extack)
++			     struct netlink_ext_ack *extack, u8 *key_ver)
+ {
+ 	struct nlattr *tb[TCA_FLOWER_KEY_ENC_OPT_ERSPAN_MAX + 1];
+ 	struct erspan_metadata *md;
+ 	int err;
+ 
+ 	md = (struct erspan_metadata *)&key->enc_opts.data[key->enc_opts.len];
+-	md->version = 1;
+ 
+-	if (!depth)
++	if (!depth) {
++		/* No mask attribute supplied: exact-match every field the
++		 * key set, keyed off the key's own version so the v2 dir/hwid
++		 * bytes are masked without touching the overlapping
++		 * timestamp/sgt bytes of the union (see 292207809486).
++		 */
++		md->version = *key_ver;
++		if (md->version == 1) {
++			memset(&md->u.index, 0xff, sizeof(md->u.index));
++		} else if (md->version == 2) {
++			md->u.md2.dir = 1;
++			set_hwid(&md->u.md2, 0xff);
++		}
+ 		return sizeof(*md);
++	}
+ 
+ 	if (nla_type(nla) != TCA_FLOWER_KEY_ENC_OPTS_ERSPAN) {
+ 		NL_SET_ERR_MSG(extack, "Non-erspan option type for mask");
+@@ -1393,6 +1405,22 @@ static int fl_set_erspan_opt(const struct nlattr *nla, struct fl_flow_key *key,
+ 
+ 	if (tb[TCA_FLOWER_KEY_ENC_OPT_ERSPAN_VER])
+ 		md->version = nla_get_u8(tb[TCA_FLOWER_KEY_ENC_OPT_ERSPAN_VER]);
++	else
++		md->version = 1;
++
++	/* The key and mask must describe the same union layout: the
++	 * per-version default below only exact-matches the fields of its own
++	 * version, so a mask version that differs from the key's would
++	 * silently wildcard the key's matched fields.  A mask without a
++	 * version keeps the historical v1 default.
++	 */
++	if (option_len && md->version != *key_ver) {
++		NL_SET_ERR_MSG(extack, "Tunnel key erspan option ver mismatch");
++		return -EINVAL;
++	}
++
++	if (!option_len)
++		*key_ver = md->version;
+ 
+ 	if (md->version == 1) {
+ 		if (!option_len && !tb[TCA_FLOWER_KEY_ENC_OPT_ERSPAN_INDEX]) {
+@@ -1515,6 +1543,7 @@ static int fl_set_enc_opt(struct nlattr **tb, struct fl_flow_key *key,
+ {
+ 	const struct nlattr *nla_enc_key, *nla_opt_key, *nla_opt_msk = NULL;
+ 	int err, option_len, key_depth, msk_depth = 0;
++	u8 key_ver = 1;
+ 
+ 	err = nla_validate_nested_deprecated(tb[TCA_FLOWER_KEY_ENC_OPTS],
+ 					     TCA_FLOWER_KEY_ENC_OPTS_MAX,
+@@ -1613,7 +1642,7 @@ static int fl_set_enc_opt(struct nlattr **tb, struct fl_flow_key *key,
+ 			key->enc_opts.dst_opt_type = IP_TUNNEL_ERSPAN_OPT_BIT;
+ 			option_len = fl_set_erspan_opt(nla_opt_key, key,
+ 						       key_depth, option_len,
+-						       extack);
++						       extack, &key_ver);
+ 			if (option_len < 0)
+ 				return option_len;
+ 
+@@ -1624,7 +1653,7 @@ static int fl_set_enc_opt(struct nlattr **tb, struct fl_flow_key *key,
+ 			mask->enc_opts.dst_opt_type = IP_TUNNEL_ERSPAN_OPT_BIT;
+ 			option_len = fl_set_erspan_opt(nla_opt_msk, mask,
+ 						       msk_depth, option_len,
+-						       extack);
++						       extack, &key_ver);
+ 			if (option_len < 0)
+ 				return option_len;
+ 
 -- 
 2.53.0
 
