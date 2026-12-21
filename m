@@ -1,85 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868746;
-	b=y0a4f1OP4zW9NjAgHLW9nUrDKYyK1ZS9+UTBqYr62sOfOsO+6UfFITWho5cYnnKdDSaM
-	 /w9tlBg4oQR8bGcxTy0bGYo6g9/X3/T8TJ7/+iMyDQkH1p+O9/LjvO6FDjKQdxf0YXmpr
-	 fszEOeoevbbXmjwS1sGSYw0ECfnn/BdoJblzGQyj01oT+h6mUJLpQfxjxP4mbrRL394hl
-	 Mhi3fzIz3ueBS0WiTlnBMyxUYi3vHXgehesUjO/WuF4ETXKeLG9XqAyv53OnuykCEFnYu
-	 mMXHiYtTDnwtKA5yzfJElcbNzokZbp5CRl+nvsIsb3JPLf70RY5ox2lK4hZk5cpgaxw==
+	t=1797868749;
+	b=zepyZNImDvnWRiH+u9DWLWV1OKfpwxLt5ljJrgOfEJhlmQoFzBbQQ5NXXnN6UXQ4Id4B
+	 hY3nYfZuTZ1HxSSlNmCcrBsnkykEFbxi35VdWnTfOQ1uFV7kZ4O+BZ+LTWwq3r/ez5BoL
+	 K3gKG5Sh4lBdK3CYVJrEhJMz8RWbw2PhS0bnr7kF0neBghGsojIp0v0keguhoAHo18WRl
+	 XY5aRihQfs7+3osjoxv2c3Rh/tgwBJkqbyD0vCyIX/ENV2hQegxyy+CoXo4zGMN14Rm0q
+	 uftjVfFUFLMe45yVttEBa3gWcU6cz4nhP2j8j66qGuxZX8zL4eg+hjrCo/GQ6yU67/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868746;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
-	 Date:Message-ID;
-	bh=J3yzyhDGzwCjZ/ZJXa1YXoHhDFmIkIw7T4ixB+4pvXc=;
-	b=LkU4mr6+JhnudQANKdhnz94ajejlMKJ4GBOnAJefyLa7SUG8iM5zs++DCht2kVgTIo2Q
-	 y2HJs/tjk5GYL5quxsnd3CLLYCL86mTLzjUK2g/tVkF+fqztJFNB6jyQv3dv/DS2JMTiN
-	 oQjmFUNnczisujKzcz/4+4EqQxJ12896zDTveLVZYKTLl3UxdQ+AAvbIQ9rOc8Ui8Rwd6
-	 cy1YYOtjCTvywqwvcQc/nHGxJKEl3qUYGHJJcau8znzEbLiT4qvAHtgNBYLr0gLjj0aBd
-	 KaCFhyA+D+0KjV2xX6kr75yWCfRQ5yWkY23wuT6neRBwInbHdbfLUL0ZXV0T7u1AvhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868749;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fWDt5vibOVhOdd+Qvv2MlIk+t4fE3d8bv4gu5oc46XM=;
+	b=kPoK/QyKKA2zFKghI7N0+Y1KmW+b/jodS7DivnNXlT+lI2Jg+2LyY+SKn6bJ3I5AWGyq
+	 wmoPcG3X4swwMfIDA+gxr5IBCMnlggM5le5OgiTNeTls72NqRqrSM5GmStHfDfFAYsH7w
+	 B+R+bzVt2usYyAeu+UfBugHfvfezYduWG4mK0YC8l/Q9fmifh1gQGHapezBWYDglfrCtP
+	 vANy1Za9/y36GBgwMuvRbb8qvHS1AxLVPE/ZaXWg5dXtH72HWv4DfbblcMXhxyjxpLzom
+	 TJqrgAIqOQMe7IfQmJAA9JEDkvd/iGBNCh6H3pKPoeR3kSgIS2IvacvBN/rnUKkAcfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernelci.org;
-	spf=pass smtp.mailfrom=kernelci.org;
-	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=LaXiTlBi;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aTS2s7YQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 347CB606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 15:59:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 347CB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03774606A31A;
+	Mon, 21 Dec 2026 15:59:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=LaXiTlBi
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38aa699ce1cso3286007eec.1
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 07:59:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernelci.org; s=google; t=1797868745; x=1798473545; darn=vger.kernel.org;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=J3yzyhDGzwCjZ/ZJXa1YXoHhDFmIkIw7T4ixB+4pvXc=;
-        b=LaXiTlBiMuscgofPS8fg7XsgTMyXAseHE+AKm2TcgT6Wk39cqS/cuyg9+MNPLqTrIg
-         Od20OYuMK4nptaZupfl4Wbrl2FrN2as9AVW3yRGq3YajO/ltEOvLIR52Ws5cL8eQ83g0
-         9eQ1/y8cch2spl5F04C5/Kg3tDQc6fH7yCaIiDcO+kc/xRkDE70YdvOlRSD9Wt6ui+LU
-         E+VbTiKIFzRvRj0QB+MXQXWMo9Vlgghu7/vmMDkTuxm/ytMxTWQw3Nb/CUczwdOfWjDm
-         NRA5u02pbY1uVVXCF9zTFcIIuCayUb3pQ6o5q8Ubh0BzrfiB4lfLcrEWTlJh6bMCig1p
-         cIeA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797868745; x=1798473545;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J3yzyhDGzwCjZ/ZJXa1YXoHhDFmIkIw7T4ixB+4pvXc=;
-        b=ehtrp1xI/mmuYBqH4n3B9TUyKUrUxV9LdOqwXg5lu8bru4wZuEs55BDnsjAp3oJzbd
-         RdvuMc08dcVY6Qqna9IPS59U+J0TSMAAtssR5vDc1OpW3lXS/576ewNNK7/+1Smgv2Q8
-         8VKe/vVyUXEAR8Jdyk5kU8T1zRcOanadIwLbtGTs5qTlpH9THU+T6IqiQB7C04U54DIJ
-         VAdyaQIvkxfMWcxe4DlJF66pWifMZj1xU5E61HQfHON/zmbh5azlSWIFpyKI32nrQikK
-         62ahZu9cBe3BV+9Q4qiZQeajYeUVuatEYULZT74H11zdKVF+6INlxAUct5oGBpaj+9TU
-         V0sw==
-X-Gm-Message-State: AB4q+uH7kMk0GX9Dmh5GaYpb49OZi+IB8aeVfGfLSymQGzG7+0ejCM77
-	gF8JP7Kx5c3qMOHhgq4Hoz3ZOHqBSmAylWG0rJgoXO6qFYp9iDL1C02ymgFBSR4Ec854LRQAkXK
-	W26qz
-X-Gm-Gg: AZFdTZfKEF8L+Z3/49zfyn2LvI7asf66tNafDsso6mqsTA/mLAdYmecCdYiZMiNqLax
-	9XROnS0SZ7UuJXPOwrGlpOYVToDohkGfDcNP6gwavmiT0dS5WsQxZhjrxbhUdQw5ARG7xa1ucQw
-	/l0WbtGEEOZVrC5uTj5MArHQlcu3m3YbNOpEpAmKvLXSOXlIgCdZKuStcMEy6FJ53b1E78oZZm0
-	xZfyJ7pwR6JK1keTrgGpI5UWtGv9FH5/VA/2Si+M5rAoArTEMybnnik5UYApICC5J1zOGPRLej0
-	QqKz852Pu7gjJ6oW9a2qpwtuZ3BPR0HAo3000iO3BeBWcr5LpRlHNXUYpDdarjkcJpkDpiBQGMD
-	lRIICh6RYQgymaE548giABqL0vPR+axVqQCwjfG4HuFOfgk4z0hYNcSUSai+1pSmI10T71tPitj
-	+zHlXoj/wTO7wBqdAuRr814UoYXojWf+esZKwifTSsdQBGGIFecm+dGJ2dtx1eDjVODYxtLnGlU
-	5uwCkmfSnzbHxUWYkQeW0SrGw+POqUNQhyoXzayGPg144n+euQyuOpWiq570Zo321HBLE07tj8b
-	TWcJww0cmPez+X2xB4CypQdLCKRNm1OO+QaHwRD8c74=
-X-Received: by 2002:a05:7301:5f82:b0:38a:c7c7:8f5b with SMTP id 5a478bee46e88-38ac7c793a3mr3079985eec.12.1797868745108;
-        Mon, 21 Dec 2026 07:59:05 -0800 (PST)
-Received: from 9d4d863af3b0 ([20.38.40.137])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm31888375eec.24.2026.12.21.07.59.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:59:04 -0800 (PST)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aTS2s7YQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65CD71F000D9;
+	Mon, 21 Dec 2026 15:59:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797868748;
+	bh=fWDt5vibOVhOdd+Qvv2MlIk+t4fE3d8bv4gu5oc46XM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=aTS2s7YQZq1M/PiE4+p7Vc6Dz+yIU81EZDbdYA98wb8e7VVTbwmYad4nkmuFybJZR
+	 gPTrL3uneJAT5ApIgqrAyK9dqGFDcs4sMeN59bes8YTgLWNUkK0hDXDiQ/w7T+LAUX
+	 vlkZiV9hQ4Pubtwc7aMDXycQy+FcVg3OybX/fOCE=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Sanman Pradhan <psanman@juniper.net>,
+	Andi Shyti <andi.shyti@kernel.org>
+Subject: [PATCH 7.3 119/359] i2c: muxes: pca954x: fix cleanup ordering in pca954x_cleanup()
+Date: Mon, 21 Dec 2026 16:50:19 +0100
+Message-ID: <20261221155108.834143055@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
+References: <20261221155105.993400613@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,60 +61,58 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Subject: [REGRESSION] stable-rc/linux-6.1.y:
- (build)/tmp/kci/linux/fs/smb/client/cifsglob.h:2149:34: error: incompatibl...
-From: KernelCI bot <bot@kernelci.org>
-To: kernelci-results@groups.io
-Cc: stable@vger.kernel.org
-Reply-To: kernelci@lists.linux.dev
-Date: Mon, 21 Dec 2026 15:59:04 -0000
-Message-ID: <179786874427.584960.18145911521546784231@kernelci.org>
+Content-Transfer-Encoding: 8bit
 
-Cc from: regression/stable-rc.yaml
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-New build issue found on stable-rc/linux-6.1.y:
+------------------
 
+From: Sanman Pradhan <psanman@juniper.net>
+
+commit 95b79af127deacc0ab70a0993375bdce71e030fd upstream.
+
+pca954x_cleanup() disabled the regulator supply before removing the
+child mux adapters via i2c_mux_del_adapters().  Removing a child adapter
+runs the teardown of the devices behind that channel, and such teardown
+may issue I2C transfers through the mux.  For example, the lm75 driver
+registers a devm action that restores the chip's original configuration
+with regmap_write() on removal.  Those transfers require the mux to
+still be powered.
+
+Remove the child adapters first, then tear down the IRQ domain, and
+disable the regulator supply last so the device stays powered while its
+children are removed.
+
+Fixes: 6c30ac917a46 ("i2c: muxes: pca954x: Add regulator support")
+Signed-off-by: Sanman Pradhan <psanman@juniper.net>
+Cc: <stable@vger.kernel.org> # v6.6+
+Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
+Link: https://patch.msgid.link/20260903234410.1896930-2-sanman.pradhan@hpe.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
-/tmp/kci/linux/fs/smb/client/cifsglob.h:2149:34: error: incompatible integer to pointer conversion passing 'unsigned long' to parameter of type 'const void *' [-Wint-conversion] in fs/smb/client/cifsfs.o (fs/smb/client/cifsfs.c) [logspec:kbuild,kbuild.compiler.error]
----
+ drivers/i2c/muxes/i2c-mux-pca954x.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Log excerpt:
-=====================================================
-In file included from /tmp/kci/linux/fs/smb/client/cifsfs.c:34:
-/tmp/kci/linux/fs/smb/client/cifsglob.h:2149:34: error: incompatible integer to pointer conversion passing 'unsigned long' to parameter of type 'const void *' [-Wint-conversion]
- 2149 |                 sg_set_page(sg++, virt_to_page(addr), buflen, off);
-      |                                                ^~~~
-/tmp/kci/linux/arch/arm/include/asm/memory.h:296:53: note: passing argument to parameter 'p' here
-  296 | static inline unsigned long virt_to_pfn(const void *p)
-      |                                                     ^
-1 error generated.
+--- a/drivers/i2c/muxes/i2c-mux-pca954x.c
++++ b/drivers/i2c/muxes/i2c-mux-pca954x.c
+@@ -466,7 +466,7 @@ static void pca954x_cleanup(struct i2c_m
+ 	struct pca954x *data = i2c_mux_priv(muxc);
+ 	int c, irq;
+ 
+-	regulator_disable(data->supply);
++	i2c_mux_del_adapters(muxc);
+ 
+ 	if (data->irq) {
+ 		for (c = 0; c < data->chip->nchans; c++) {
+@@ -475,7 +475,8 @@ static void pca954x_cleanup(struct i2c_m
+ 		}
+ 		irq_domain_remove(data->irq);
+ 	}
+-	i2c_mux_del_adapters(muxc);
++
++	regulator_disable(data->supply);
+ }
+ 
+ static int pca954x_init(struct i2c_client *client, struct pca954x *data)
 
-=====================================================
 
-When fixing this issue, please attribute this report according to the
-patch submission rules:
-
-Reported-by: kernelci.org bot <bot@kernelci.org>
-
-For complete logs and details about the environment used, see the issue
-on the KernelCI dashboard:
-
-- dashboard: https://d.kernelci.org/i/maestro:c958e236b4c8e2e7a6b7f7b65ee7431c632065ac
-- giturl: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
-- commit HEAD:  add787dc1b81f619b25e0aadc8ffcd5896828e84
-
-# Builds where the incident occurred:
-
-## defconfig+allmodconfig+CONFIG_FRAME_WARN=2048 on (arm):
-- compiler: clang-23
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b2935fbc296ef0aaa88505f
-
-#kernelci issue maestro:c958e236b4c8e2e7a6b7f7b65ee7431c632065ac
-
---
-This is an experimental report format. Please send feedback in!
-Talk to us at kernelci@lists.linux.dev
-
-Made with love by the KernelCI team - https://kernelci.org
