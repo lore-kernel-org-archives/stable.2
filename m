@@ -1,55 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875395;
-	b=AQdTsx3MCONuFrCROVFipI0HYiBxq3rlHJAenhtNgdXkddh5SIiDUZfzYPBE0T/ioBZf
-	 U1GDRDzhHV63xe+D6EXflYae81HUl509z9lbAGCuzLFGSNPvvN4BNRzUewBOI+Op523sc
-	 AV/O1W0XpxwoGQ0UiNKYTrwKQb7YxIFNWnXn3qFVw5e+tjmLnqANovRadLzd/rRTTH8Lh
-	 8Z6fOB9lLCOrQMkdeXYFIYrYKHLwX9RzLyHEMKVJWJBMXVi+nhsyt372gv781G+22dZe3
-	 TZQWg5p78cRHkQphFFeRsuRIY+qIv7z/nAkIESTbwomxsraCNmz3z0PnL0a3feTeIiQ==
+	t=1797875392;
+	b=ZIZOoiU2/Gx6RAK4+R1QIqX4RuWtqjj3C29KMQKNliFJEGg7pwjrRERSQ7CsyGGuUHYv
+	 GYw77dDx1ZA9si1d8Fz0FO2cvpmiHsKPM8dhX74T3Y/2WujbzbDdDYlSVKwOc1Mkxcxq3
+	 uWjRrL1CnwbG7JZve/7sPTqfwBewDE5PWJ8lmsl15Ovyz62Y7y06nQ3KguemOVcxZfM/D
+	 0WF1jMIBctA9CnZQM7CQ2yyPQsEK5DEdKKZS0ESHVVypJkkn48XlALwQOA3pzsCUVXlDD
+	 Hi1bXOOhntqNMAE20LX6iEDuukLIPjiVa+KC6DinjOoTOT2KEifCmbSXCzNgL1HLtrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875392;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=q7soixd7OLbaWLKarNO0Qp5rDi2yfeIA1ReLL5awwc0=;
-	b=Q6bka6ytbKYO66AzMNjlblJTnBPD2eksZcXLksRHveaN0GfH+Pw1MAH3m4L0u8vtgfgS
-	 CVd7+MegQyPQBg9UpP0R8YgkAM+BEJ6ZWZ8Hcu0HBlGoTm7hIraJjrECq9Qy0bmI21MbB
-	 2hqdf7CbwTbgJJQVTnZ3Hxj+HFpVnzZxKD3Vx8OnaqtP1ysT1Wax/L7XJ6b3z2g45LRYA
-	 U0SNdT8u9qMroFEp0BPga4A5OFHxal8Fh2DJqnfMbiy3sfwAn7hN3UzIoCk6Hfofu+S+1
-	 c8T9Ax/DASoI3qdLwnflwZQxe7ysmc1GhUwqxdpTXm8fX3NjqGP4/73sUCWC3sqF8Fw==
+	bh=ug/+nt1nMOM/nLSSmUDGQ3p/XM7GmEoigSdcFCzZ1Zs=;
+	b=TkBR4Tscq57XK26/Z2tshv7CluSkcBjHTseHz9+YEGaYjH0pprnVJOED6ug2uwNc6+qA
+	 c1okZeruhiyDOX3cFiwqfat7BorE24yO65/UcHWWAMtbFO4b5a51gPKVej3n57o8T24ut
+	 CArMABCiPhG/er28dgyKLEtPXx+V48cCNfHwj9NkFp9aqnzNGwtdwggT0pDJ+YvxiT8QX
+	 Ki7iXLjqQRcAPBXRKZ9l9x9A/l31kqD+mtX/efFgXZkwmBdMVIgNlWLeW81QmA/TInIV9
+	 tS68pmVMuJ6SUVkj6xZgJppKcu2jfS15JaLgSZaOTLbp6ow1jGjXH6f3w9waEew8TkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxDlvPpf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHJjFDHw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEB83608EA88;
-	Mon, 21 Dec 2026 17:49:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 982B360D8AF2;
+	Mon, 21 Dec 2026 17:49:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxDlvPpf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 196FB1F008B4;
-	Mon, 21 Dec 2026 17:49:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHJjFDHw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC0F51F000D9;
+	Mon, 21 Dec 2026 17:49:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875395;
-	bh=q7soixd7OLbaWLKarNO0Qp5rDi2yfeIA1ReLL5awwc0=;
+	s=k20260515; t=1797875392;
+	bh=ug/+nt1nMOM/nLSSmUDGQ3p/XM7GmEoigSdcFCzZ1Zs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VxDlvPpfXhwb7q2AR8QpRtAG4D/5j3psnUXkjrt5BIyldPURWoF2eCJryGBnf0uFk
-	 yuKm3nsd7EsMh/hEC7YhqIEzQhVO311bbG1UvFAIbx8GPJHw4H1CIWzpSNsNk+qtsD
-	 uuJbs30sa8lPn+LHN4VCKXKup4U+1g7sWyWoVMRd4i8lhj0cTr6ma2DhKlsHBjqFN9
-	 1D3ZvNwun2AVot+IFXxPQkW0uGyCbLuZCOhLJxRyAzyWonDbNoBebZuwy+MNGteCoi
-	 kdJzq29iYKdcWV2yL6SGe6hmwKx7wkWIwLWTBNTBZBowgug785CvmJchjJP4IUj/cN
-	 pc0TGdRibVLWg==
+	b=OHJjFDHwVuDlPbH1ZCmUF8Cd7KuONxdwKwi5pW65eaT5UJMeMNsW/ChRXPCAFxbSt
+	 2v0PJ5yTIJVbv15gxe1qtuoOahRe62ZQ8rZq6j0152X0CJvA7c8hwwcaNQD9okiKwX
+	 KdDBoTiEX5X2tTDM3U4b/ptl90CQr8+uqc+Ex0xddRendqA+3lmRiKd6kK4yQxfrvr
+	 /N1KY76fM/JYRcCbmKpQsXOTkxbZEWjnU6kE3J3XrUZm9lAPFrmLkYsO9YIHAfYX6Y
+	 vVTnGBaF8pXQZWr+WdEAjHyCK/CKTTJ/2HYJsQGg/MOoqvUH1JzzseV6Gbq39CNPSa
+	 Di5zwCBZMltjg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Cezary Rojewski <cezary.rojewski@intel.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ntfs3@lists.linux.dev,
+	pierre-louis.bossart@linux.intel.com,
+	liam.r.girdwood@linux.intel.com,
+	peter.ujfalusi@linux.intel.com,
+	yung-chuan.liao@linux.intel.com,
+	ranjani.sridharan@linux.intel.com,
+	kai.vehmanen@linux.intel.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] fs/ntfs3: reserve a compression unit in maxbytes_sparse
-Date: Mon, 21 Dec 2026 12:08:31 -0500
-Message-ID: <20261221171316.1184659-1196-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: intel: boards: Switch to use acpi_bus_get_primary_device()
+Date: Mon, 21 Dec 2026 12:08:29 -0500
+Message-ID: <20261221171316.1184659-1194-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,221 +78,454 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-[ Upstream commit 4bc61b5e98d4815ce062a0f95ab0da382018e857 ]
+[ Upstream commit e1aee48abfaeed1fe1a88018066d2f06c98c065f ]
 
-With 32-bit clusters, the maximum size of a sparse file was computed
-as the largest offset addressable by a 32-bit VCN.
+Replace acpi_get_first_physical_node() that is slated for removal
+with acpi_bus_get_primary_device() that takes a reference to the
+device it is about to return.
 
-Reserve one compression unit below the limit so the rounded-up VCN
-still fits.
+This addresses a potential use-after-free that may occur if the
+device returned by acpi_get_first_physical_node() is removed right
+after dropping its ACPI companion's physical_node_lock in that
+function.
 
-Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Acked-by: Cezary Rojewski <cezary.rojewski@intel.com>
+Acked-by: Mark Brown <broonie@kernel.org>
+Link: https://patch.msgid.link/15844908.tv2OnDr8pf@rafael.j.wysocki
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: fs/ntfs3: reserve a compression unit in maxbytes_sparse
-(mainline 4bc61b5e98d48, v7.4-rc1)
+**Backport `e1aee48abfaee` to the checked-out Linux v7.3.6 tree.** All
+six affected sites still use a physical-device pointer after ACPI
+releases the lock that protects the lookup. The replacement helper
+already exists in this tree and takes the device reference while holding
+that lock. The patch applies without edits, and all six patched objects
+compiled. Hardware runtime behavior remains unverified.
 
-**Local tree:** v7.3.6 (`git describe HEAD`, Makefile 7/3/6).
+### Phase 1 — Commit message forensics
 
-### Phase 1: Commit message
-- **1.1** Subsystem `fs/ntfs3`. The verb is "reserve", meaning a limit
-  is tightened. Intent: lower `maxbytes_sparse` so that the size,
-  rounded up to the compression unit, still fits in a 32-bit VCN.
-- **1.2** Tags: only the author's SoB. Konstantin Komarov is the NTFS3
-  maintainer in MAINTAINERS. There is no Reported-by, Tested-by,
-  Reviewed-by or Link tag.
-- **1.3** The body says that with 32-bit clusters, `maxbytes_sparse` was
-  the largest offset a 32-bit VCN can address. Rounding that up to a
-  compression unit overflows. The code comment adds "xfstest 308 on
-  sparse file", so the bug was found with xfstests generic/308. No
-  version information is given.
-- **1.4** This is a bug fix: it prevents a 32-bit integer overflow, even
-  though the message never says "overflow".
+| Step | Record: |
+|---|---|
+| 1.1 | **ASoC: intel: boards**. The action is “Switch.” The claimed
+intent is to acquire a reference as part of locating the codec or
+amplifier device. |
+| 1.2 | `Signed-off-by` Rafael J. Wysocki
+`<rafael.j.wysocki@intel.com>`. `Acked-by` Cezary Rojewski
+`<cezary.rojewski@intel.com>` and Mark Brown `<broonie@kernel.org>`.
+There are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, or
+stable `Cc` tags. The sole `Link` identifies the [original submission](h
+ttps://patch.msgid.link/15844908.tv2OnDr8pf@rafael.j.wysocki). |
+| 1.3 | The author describes a potential use-after-free if the physical
+device disappears after `acpi_get_first_physical_node()` releases
+`physical_node_lock`. The message gives no observed crash, stack trace,
+reproducer, or affected release. |
+| 1.4 | This is a lifetime fix behind an API-migration subject. Moving
+the reference acquisition under the lock closes a specific interval in
+which the returned pointer can become stale. |
 
-### Phase 2: Diff
-- **2.1** One file, `fs/ntfs3/super.c`, about +7/-2 lines in
-  `ntfs_init_from_boot()`, inside the `#else`
-  (non-`CONFIG_NTFS3_64BIT_CLUSTER`) branch. Surgical.
-- **2.2** Before: `maxbytes_sparse = 2^(cb+32) - 1`. After: the same
-  value minus `cluster_size << 4` (16 clusters). `s_maxbytes` is
-  unchanged.
-- **2.3** Integer overflow (wrap) bug. I checked the mechanism in this
-  tree:
-  - `CLST` is `u32` when 64-bit clusters are off (`ntfs.h:77`). That
-    Kconfig option defaults to off ("recommended to say N").
-  - In `attr_set_size_ex()` (`fs/ntfs3/attrib.c:482-496`),
-    sparse/compressed attributes use `align = cluster_size << c_unit`.
-    Compressed files get `c_unit = NTFS_LZNT_CUNIT` (4) (`inode.c:1688`,
-    `frecord.c:1774`), so `align` is 16 clusters. The code then computes
-    `new_alloc = round_up(new_size, align)` and `new_alen = new_alloc >>
-    cluster_bits`, with `new_alen` declared `CLST`.
-  - The only size check is in `ntfs_set_size()` (`inode.c:899`), against
-    `maxbytes_sparse`. With the old limit, any `new_size` in the last 16
-    clusters of the 2^32-cluster range passes. It then rounds up to
-    `2^(cb+32)`, so `new_alen` wraps to 0.
-  - In the grow path, `to_allocate = new_alen - old_alen`
-    (`attrib.c:589`) then underflows. That feeds `run_add_entry()` and
-    `mi_pack_runs()`, and `data_size` and `alloc_size` are written from
-    inconsistent values.
-  - The same wrap exists in `attr_data_get_block_locked()`
-    (`attrib.c:1151`): `((vcn0 + clen + clst_per_frame - 1) & cmask)`
-    overflows when `vcn0 + clen` is close to 2^32.
-  - With the new limit, the highest size rounds to `2^32 - 16` clusters,
-    which fits.
-- **2.4** The fix is obviously correct arithmetic. The only behaviour
-  change: sparse/compressed files cannot grow into the last 16 clusters
-  of a 16 TB (4K-cluster) range and get -EFBIG instead. Regression risk
-  is negligible. The new comment has a trailing space, which is
-  cosmetic.
+### Phase 2 — Diff analysis
 
-### Phase 3: Git history
-- **3.1** The formula dates back to 82cae269cfa95 ("Add initialization
-  of super block", v5.15); 96de65a9413e0 (v6.3) last reformatted it. So
-  the bug has been in every ntfs3 release, including 7.3.
-- **3.2** There is no Fixes: tag. The effective origin is the initial
-  ntfs3 import.
-- **3.3** The commit is patch 08/11 of "Bugfix and refactoring". It is
-  standalone: it only changes a constant expression and needs no other
-  patch. Patch 09/11 of the same series (312d2d9bf2e88, "take ni_lock()
-  once in ntfs_readdir()") is already in v7.3.6.
-- **3.4** The author is the subsystem maintainer.
-- **3.5** No dependencies. `NTFS_LZNT_CUNIT` and `sbi->cluster_size`
-  exist in this tree.
+**2.1–2.2 Record:** The seven hunks change six files under
+`sound/soc/intel/boards`, with **11 insertions and 12 deletions**. Every
+change affects device discovery during probe or card setup.
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig` found the thread
-  `20261009171704.11379-1-almaz.alexandrovich@paragon-software.com`.
-  There is only one revision (v1). The cover letter lists patches 02,
-  05, 07 and 08 as fixes for "cluster allocation and sparse file size
-  handling".
-- **4.2** The thread holds 12 messages: the cover letter and 11 patches.
-  There are no replies, no review and no NAK.
-- **4.3** There is no external bug report. The trigger is xfstests
-  generic/308, per the code comment.
-- **4.4** The fix is standalone. Its siblings are independent.
-- **4.5** A lei search for the subject found no stable-specific
-  discussion.
+| Local file and changed function | +/− | Before and after |
+|---|---:|---|
+| [bytcht_es8316.c](/home/sasha/linux-
+cve/sound/soc/intel/boards/bytcht_es8316.c:604),
+`snd_byt_cht_es8316_mc_probe` | 2/2 | Previously took a reference after
+the lookup and `acpi_dev_put(adev)`. Now stores the reference returned
+by the lookup in `priv->codec_dev`. |
+| [bytcr_rt5640.c](/home/sasha/linux-
+cve/sound/soc/intel/boards/bytcr_rt5640.c:1747),
+`snd_byt_rt5640_mc_probe` | 2/2 | Makes the same ownership transfer on
+the successful ACPI path. A missing ACPI physical device still takes the
+existing Android-tablet I²C fallback. |
+| [bytcr_rt5651.c](/home/sasha/linux-
+cve/sound/soc/intel/boards/bytcr_rt5651.c:963),
+`snd_byt_rt5651_mc_probe` | 2/2 | Stores the already-referenced codec. A
+missing device still defers probe. |
+| [cht_bsw_rt5645.c](/home/sasha/linux-
+cve/sound/soc/intel/boards/cht_bsw_rt5645.c:587), `snd_cht_mc_probe` |
+2/3 | Removes the old declaration and borrowed-reference comment. The
+replacement local owns a reference across both `rt5645_components()`
+calls and releases it on function exit via `__free(put_device)`. |
+| [sof_cirrus_common.c](/home/sasha/linux-
+cve/sound/soc/intel/boards/sof_cirrus_common.c:171),
+`cs35l41_compute_codec_conf` | 1/1 | Replaces
+`get_device(acpi_get_first_physical_node(adev))` with one locked lookup
+per amplifier. The old nested expression still called `get_device()`
+*after* the inner function unlocked. |
+| [sof_es8336.c](/home/sasha/linux-
+cve/sound/soc/intel/boards/sof_es8336.c:705), `sof_es8336_probe` | 2/2 |
+Transfers the lookup reference to `priv->codec_dev`. The existing error
+and remove paths continue to release it. |
 
-### Phase 5: Semantics
-- **5.1–5.2** `maxbytes_sparse` is used in four places:
-  - `ntfs_set_size()`, which the write-extend path (`file.c:1290`),
-    truncate/setattr (`file.c:744`) and fallocate (`file.c:658,682`) all
-    call
-  - `attr_insert_range()`
-  - `ntfs_get_maxbytes()`, used by llseek and the iomap report path
-- **5.4** It is reachable from userspace. Any user with write access to
-  a compressed file can write at an offset near 16 TiB (with 4K
-  clusters). For example, files created in a compressed directory
-  inherit compression (`inode.c:1481`). Since the file is
-  sparse/compressed, no real space is needed. Generic checks allow this,
-  because `s_maxbytes` is `0xFFFFFFFF << cb`, which is above the new
-  limit.
-- **5.5** The same frame-rounding pattern in
-  `attr_data_get_block_locked()` is also protected by the tighter limit.
+| Step | Record: |
+|---|---|
+| 2.3 | **Reference acquisition race with potential use-after-free.**
+Both helpers select the same first physical node. Only
+`acpi_bus_get_primary_device()` executes `get_device()` under
+`physical_node_lock`. `acpi_unbind_one()` removes the node under that
+same lock and subsequently drops its device reference. The separate
+reference to `adev` protects the ACPI companion. [ACPI lookup
+helpers](/home/sasha/linux-cve/drivers/acpi/bus.c:778) · [ACPI
+unbind](/home/sasha/linux-cve/drivers/acpi/glue.c:324) · [Companion
+reference handling](/home/sasha/linux-cve/include/acpi/acpi_bus.h:934) |
+| 2.4 | The four private-pointer paths retain their existing release
+sites. RT5645’s scoped release is appropriate because
+`rt5645_components()` reads the device and returns a static string
+buffer. Cirrus retains one reference per successful lookup in both
+versions and stores `dev_name()` pointers. Its helper has no matching
+`put_device()` for that reference, a pre-existing lifetime concern
+outside this change. [RT5645 component handling](/home/sasha/linux-
+cve/sound/soc/codecs/rt5645.c:3979) · [Cirrus
+configuration](/home/sasha/linux-
+cve/sound/soc/intel/boards/sof_cirrus_common.c:157) |
 
-### Phase 6: Local tree
-- **6.1** The buggy line is at `fs/ntfs3/super.c:1239`, identical to the
-  parent of the upstream commit.
-- **6.2** `git apply --check` of the upstream patch on v7.3.6 succeeds,
-  so it applies cleanly.
-- **6.3** There is no earlier or alternative fix in this tree.
+### Phase 3 — Git history
 
-### Phase 7: Subsystem
-- **7.1** Filesystem (ntfs3), criticality IMPORTANT: it is used for
-  Windows and dual-boot volumes and removable media.
-- **7.2** Very active: many fixes per release, and many already
-  backported to 7.3.y.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame, introduction diffs, and release-tag ancestry trace the
+borrowed lookup to `d3409eb20d3ed` for ES8316, RT5640, and RT5651
+(v5.15-rc1), `42302b205f03c` for SOF ES8336 (v5.18-rc1), `1ca726424a129`
+for Cirrus (v6.1-rc1), and `f87b4402163be` for CHT RT5645 (v6.8-rc1).
+All four commits are ancestors of this checkout. |
+| 3.2 | There is no `Fixes` target to follow. Examining the introduction
+diffs distinguished the original borrowed lookups from later changes to
+`acpi_dev_put()` and the RT5640 fallback. |
+| 3.3 | Recent file history includes clock-error fixes and board quirks.
+`058924644f959` added a missing-device check to the Cirrus helper, but
+retained its unlocked `get_device()`. `1b41beaa7a584` fixed delayed-work
+cancellation in SOF ES8336 removal, a separate lifetime issue. |
+| 3.4 | Rafael J. Wysocki is the ACPI maintainer and authored both the
+replacement helper and related ACPI consumer conversions. The two
+acknowledgments cover Intel ASoC and the ASoC core. [ACPI
+maintainers](/home/sasha/linux-cve/MAINTAINERS:278) · [Intel ASoC
+maintainers](/home/sasha/linux-cve/MAINTAINERS:12988) · [ASoC
+maintainers](/home/sasha/linux-cve/MAINTAINERS:25662) |
+| 3.5 | The functional prerequisite is `72530e1f72b05`, which introduced
+and exported `acpi_bus_get_primary_device()`. It is an ancestor of
+`HEAD`. The local tree also defines `__free(put_device)`. The series-
+wide header change is addressed below. [Helper and
+export](/home/sasha/linux-cve/drivers/acpi/bus.c:801) · [Cleanup
+definition](/home/sasha/linux-cve/include/linux/device.h:1369) |
 
-### Phase 8: Impact and risk
-- **8.1** Affects ntfs3 users with the default 32-bit `CLST`, on
-  compressed files (and sparse files with `c_unit=4`).
-- **8.2** Triggered by extending a compressed/sparse file to within 16
-  clusters of the 32-bit VCN limit. That is cheap to do with a single
-  pwrite at a large offset and needs no privilege beyond write access.
-  Uncommon in normal use, but deterministic, and xfstests hits it.
-- **8.3** Failure mode: u32 wraparound in the allocation/run arithmetic,
-  leaving inconsistent attribute sizes and runs on disk. That is
-  metadata corruption, MEDIUM-HIGH severity. The exact downstream
-  symptom (corruption vs. error vs. crash) is not runtime-verified.
-- **8.4** Benefit is moderate. Risk is very low: one constant, mount-
-  time only.
+### Phase 4 — Mailing-list investigation
 
-### Phase 9: Synthesis
-- **For:** the overflow is real and confirmed in this tree's code. The
-  fix is a single obviously-correct line from the maintainer, has no
-  dependencies and applies cleanly. The bug can be reached from
-  userspace and has been present since v5.15.
-- **Against:** the commit message is terse and the patch had no external
-  review. The trigger is an edge case near the 16 TB logical size.
-- **Unresolved:** the exact runtime symptom when `new_alen` wraps was
-  not reproduced.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the exact patch ID to **v1 15/17**, posted
+September 21, 2026. Its revision search found only v1. The two replies
+to patch 15 were acknowledgments. Neither requested changes, raised an
+objection, or nominated it for stable. [Patch thread](https://lore.kerne
+l.org/all/15844908.tv2OnDr8pf@rafael.j.wysocki/) |
+| 4.2 | Original recipients included `linux-acpi`, `linux-sound`, LKML,
+Cezary Rojewski, Mark Brown, and the Intel ASoC maintainers. Both
+acknowledgments were confirmed in the replies. [Rojewski’s reply](https:
+//lore.kernel.org/all/eda00412-92f6-4fce-b5d9-95e278aca04c@intel.com/) ·
+[Brown’s
+reply](https://lore.kernel.org/all/arI6QPLCu5zU0N3j@sirena.co.uk/) |
+| 4.3 | The commit link leads to the patch submission. The thread and
+targeted archive search yielded no independent Intel-board crash report,
+sanitizer trace, affected-user count, or hardware test result. |
+| 4.4 | The cover letter identifies patch 1, `e7280ab196ba4`, as
+preparation for exposing the helper with `CONFIG_ACPI=n`. That commit is
+absent from local ancestry. Every affected machine-driver configuration
+here requires ACPI, including the SSP amplifier driver that selects the
+Cirrus helper. With ACPI enabled, the local header already supplies the
+declaration. Patch 15 therefore builds independently. [Series cover lett
+er](https://lore.kernel.org/all/7995179.EvYhyI6sBW@rafael.j.wysocki/) ·
+[Local ACPI include](/home/sasha/linux-cve/include/linux/acpi.h:30) ·
+[Board Kconfig](/home/sasha/linux-
+cve/sound/soc/intel/boards/Kconfig:466) |
+| 4.5 | A stable-list search specific to Intel ASoC and the helper found
+no patch-specific discussion. The broader search found general review
+traffic. No technical objection or independent stable nomination was
+identified. |
 
-**Stable rules:**
-1. Obviously correct: PASS.
-2. Real bug: PASS (u32 VCN wrap, verified by reading the code).
-3. Important: PASS, metadata corruption of the attribute.
-4. Small: PASS, one line.
-5. No new features: PASS.
-6. Applies: PASS.
+### Phase 5 — Code semantics and reachability
 
-**Exception category:** none applies.
+| Step | Record: |
+|---|---|
+| 5.1 | The changed functions are the five platform probes and one
+Cirrus configuration helper listed in Phase 2. |
+| 5.2 | Each of the five probes is registered as its platform driver’s
+`.probe`. For Cirrus, the verified chain is `sof_ssp_amp_probe()` →
+`sof_card_dai_links_create()` → `cs35l41_set_dai_link()` →
+`cs35l41_compute_codec_conf()`, on the `CODEC_CS35L41` branch. [Platform
+probe dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1481) ·
+[SSP amplifier caller](/home/sasha/linux-
+cve/sound/soc/intel/boards/sof_ssp_amp.c:98) · [Cirrus helper
+caller](/home/sasha/linux-
+cve/sound/soc/intel/boards/sof_cirrus_common.c:190) |
+| 5.3 | The four private-pointer probes look up the ACPI companion and
+use the physical device during card setup. RT5645 reads codec
+configuration through `rt5645_get_pdata()`. Cirrus reads the physical
+device name for the DAI link and codec configuration. |
+| 5.4 | The competing removal path exists in this tree. ACPI removal can
+lead to I²C client unregister. Device deletion invokes ACPI unbinding,
+and the I²C client release callback frees the client when the last
+reference goes away. A platform probe can also be initiated through the
+owner-write-only driver `bind` attribute. Direct unprivileged triggering
+was not established. [I²C ACPI removal](/home/sasha/linux-
+cve/drivers/i2c/i2c-core-acpi.c:500) · [Device
+unregister](/home/sasha/linux-cve/drivers/base/core.c:4005) · [I²C
+client release](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:661) ·
+[Driver binding](/home/sasha/linux-cve/drivers/base/bus.c:258) |
+| 5.5 | The two AMD ES83xx ASoC paths in this checkout already use the
+reference-taking helper. All six Intel sites still use the borrowed
+lookup. [AMD ES8336 example](/home/sasha/linux-cve/sound/soc/amd/acp-
+es8336.c:201) |
+
+### Phase 6 — Applicability to the checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138e`.
+All six vulnerable call sites are present at the local source lines
+linked in Phase 2. |
+| 6.2 | `git apply --check --verbose` succeeded for all six files. The
+RT5651 hunk applied with a 17-line offset caused by a Chuwi Hi8 DMI
+entry elsewhere in the file. No edits were required. All six patched
+objects compiled with the affected drivers configured as modules. |
+| 6.3 | Direct source inspection and path-limited history found no
+equivalent fix at these sites. The existing Cirrus NULL check cannot
+protect a non-NULL pointer whose lifetime has ended. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL**, in the requested impact classification. These
+are Intel ASoC machine drivers and an amplifier helper. The patch
+changes no shared ACPI or driver-core implementation. |
+| 7.2 | The last 20 commits under `sound/soc/intel/boards/` show active
+maintenance, including board quirks, codec support, and error-path
+fixes. The introduction history establishes that this lifetime issue
+predates that recent activity. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Exposure is hardware- and configuration-specific. It covers the
+listed Bay Trail/Cherry Trail codec drivers, SOF ES8336/ES8326 boards,
+and the SOF SSP amplifier path using CS35L41. |
+| 8.2 | The timing condition is physical-device removal during probe-
+time lookup or use. The code establishes both sides of that race. Its
+frequency on deployed hardware and unprivileged reachability are
+unverified. |
+| 8.3 | **HIGH severity** if triggered. A stale `struct device` can be
+used to acquire a reference or read codec properties. The evidence
+establishes a potential kernel use-after-free. I found no confirmed
+Intel-board crash or privilege escalation. |
+| 8.4 | **High benefit on exposed systems, low regression risk.** The
+fix acquires the reference while ACPI still guarantees the device is on
+the protected list. It changes 23 source lines, preserves the existing
+missing-device handling, and introduces no public interface. |
+
+### Phase 9 — Stable-rule decision
+
+**9.1 Record:** The strongest evidence for backporting is the verified
+lookup/removal race, the presence of the required helper, and a clean
+six-object build. The limits are the narrow hardware scope, unknown
+incidence, and lack of a hardware runtime test. The pre-existing Cirrus
+reference retention does not change the benefit of acquiring that
+reference safely.
+
+**9.2 Record:**
+
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS.** The shared mutex establishes
+the lifetime guarantee. All six patched objects compiled. Testing was
+compile-only. |
+| Fixes a real bug | **PASS.** The local lookup and teardown paths
+permit a physical-device pointer to outlive its reference. |
+| Important issue | **PASS.** Potential kernel use-after-free during
+device probe. |
+| Small and contained | **PASS.** Six Intel board files, seven hunks,
++11/−12, or 77 source lines including standard diff context. |
+| No new features or APIs | **PASS.** Uses an existing exported helper
+and existing cleanup support. |
+| Applies to the local tree | **PASS.** Clean application and successful
+compilation against v7.3.6. |
+
+**9.3 Record:** No exception category is needed. This qualifies as a
+memory-safety fix.
+
+**9.4 Record:** Apply the candidate by itself to this checkout.
 
 ### Verification
-- [Phase 1] Read the commit: SoB only. The author is the NTFS3
-  maintainer (checked in MAINTAINERS).
-- [Phase 2] Confirmed `typedef u32 CLST` (`ntfs.h:77`) and that
-  `new_alen`/`to_allocate` are `CLST` in `attr_set_size_ex()`. Confirmed
-  that compressed files use `c_unit=4` and `align = cluster_size <<
-  c_unit`. Confirmed that `ntfs_set_size()` is the only gate against
-  `maxbytes_sparse`.
-- [Phase 3] `git blame`: the line comes from 82cae269cfa95 (v5.15),
-  reformatted in 96de65a9413e0 (v6.3).
-- [Phase 3] Sibling 312d2d9bf2e88 (patch 09/11) is already in v7.3.6.
-- [Phase 4] `b4 dig -a`: one revision. The saved mbox has 12 messages
-  and no replies. lei found no stable discussion.
-- [Phase 5] Checked the callers of `ntfs_set_size` in `file.c` (write,
-  setattr, fallocate) and the `s_maxbytes` value.
-- [Phase 6] v7.3.6 `super.c:1239` matches the pre-image. `git apply
-  --check` succeeds.
-- [Phase 6] Kconfig: `NTFS3_64BIT_CLUSTER` is off by default, so the
-  buggy branch is the common one.
-- UNVERIFIED: whether generic/308 crashes or only corrupts metadata on
-  an unpatched 7.3. The concrete runtime symptom was not reproduced.
 
-The fix is one obviously-correct line that stops a u32 cluster-count
-wrap on compressed/sparse ntfs3 files near the size limit. It has no
-dependencies and applies cleanly to v7.3.6.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked repository identity, `git describe HEAD`, Makefile version
+fields, and the upstream commit message. Located `e1aee48abfaee` on
+`origin/master` and verified its ancestry there. |
+| 2 | Inspected `git show`, `--numstat`, each hunk, the board
+error/remove paths, both ACPI lookup implementations, unbinding, and the
+cleanup definition. Counted seven hunks and 77 source lines with three
+lines of context. |
+| 3 | Ran line-range `git blame` on all six files, path-limited `git log
+-S`, introduction diffs, author and related-fix searches, and `git
+merge-base --is-ancestor` against release boundaries and `HEAD`. Checked
+maintainer roles in `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. The installed version
+required the latter modes as separate invocations. Direct web access
+failed and raw HTTP returned 403. `b4` recovered the 38-message thread,
+including the cover letter and both replies. Used `lei` for targeted
+revision, bug-report, and stable-list searches. [Retrieved
+thread](/tmp/asoc-736-review.wFZZYKa9/thread.mbox) |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
+inspection to trace platform probe dispatch, the Cirrus caller chain,
+codec access, ACPI/I²C removal, physical-device release, and sibling
+ASoC users. |
+| 6 | Compared `HEAD` with the candidate parent, checked application
+against the checkout, then applied the patch to an isolated copy of the
+v7.3.6 sources. The checkout’s saved config had ASoC disabled, so I
+enabled the relevant drivers in the temporary build config. Initial
+snapshot/build attempts lacked build inputs. After restoring those
+inputs from `HEAD`, all six objects compiled. `nm -u` confirmed every
+object references the replacement helper and RT5645 references
+`put_device`. [Successful build
+log](/tmp/asoc-736-review.wFZZYKa9/compile3.log) |
+| 7 | Inspected board Kconfig and Makefile selections, `MAINTAINERS`,
+and the last 20 path-limited board commits. |
+| 8 | Checked the trigger against probe registration, ACPI notification,
+I²C unregister and release, and driver-bind permissions. Hardware
+incidence, an observed Intel crash, and unprivileged triggering remain
+**unverified**. |
+| 9 | Compared the findings with the checked-out stable rules. Verified
+the reviewed source files have no tracked changes from this
+investigation. [Local stable-kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:6) |
 
 **YES**
 
- fs/ntfs3/super.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ sound/soc/intel/boards/bytcht_es8316.c     | 4 ++--
+ sound/soc/intel/boards/bytcr_rt5640.c      | 4 ++--
+ sound/soc/intel/boards/bytcr_rt5651.c      | 4 ++--
+ sound/soc/intel/boards/cht_bsw_rt5645.c    | 5 ++---
+ sound/soc/intel/boards/sof_cirrus_common.c | 2 +-
+ sound/soc/intel/boards/sof_es8336.c        | 4 ++--
+ 6 files changed, 11 insertions(+), 12 deletions(-)
 
-diff --git a/fs/ntfs3/super.c b/fs/ntfs3/super.c
-index 58ef6be3286b1..3320deaa779f7 100644
---- a/fs/ntfs3/super.c
-+++ b/fs/ntfs3/super.c
-@@ -1235,8 +1235,13 @@ static int ntfs_init_from_boot(struct super_block *sb, u32 sector_size,
- 	sbi->maxbytes_sparse = MAX_LFS_FILESIZE;
- 	sb->s_maxbytes = MAX_LFS_FILESIZE;
- #else
--	/* Maximum size for sparse file. */
--	sbi->maxbytes_sparse = (1ull << (cluster_bits + 32)) - 1;
-+	/* 
-+	 * Maximum size for sparse file:
-+	 * 16 aligned up clusters should fit in 32 bits.
-+	 * xfstest 308 on sparse file.
-+	 */
-+	sbi->maxbytes_sparse = (1ull << (cluster_bits + 32)) - 1 -
-+			       (sbi->cluster_size << NTFS_LZNT_CUNIT);
- 	sb->s_maxbytes = 0xFFFFFFFFull << cluster_bits;
- #endif
+diff --git a/sound/soc/intel/boards/bytcht_es8316.c b/sound/soc/intel/boards/bytcht_es8316.c
+index ea387dc742738..4d8d1d176a49f 100644
+--- a/sound/soc/intel/boards/bytcht_es8316.c
++++ b/sound/soc/intel/boards/bytcht_es8316.c
+@@ -601,11 +601,11 @@ static int snd_byt_cht_es8316_mc_probe(struct platform_device *pdev)
+ 		return -ENOENT;
+ 	}
  
+-	codec_dev = acpi_get_first_physical_node(adev);
++	codec_dev = acpi_bus_get_primary_device(adev);
+ 	acpi_dev_put(adev);
+ 	if (!codec_dev)
+ 		return -EPROBE_DEFER;
+-	priv->codec_dev = get_device(codec_dev);
++	priv->codec_dev = codec_dev;
+ 
+ 	/* override platform name, if required */
+ 	byt_cht_es8316_card.dev = dev;
+diff --git a/sound/soc/intel/boards/bytcr_rt5640.c b/sound/soc/intel/boards/bytcr_rt5640.c
+index 40da3eea5fa72..c84b9a0fe65a0 100644
+--- a/sound/soc/intel/boards/bytcr_rt5640.c
++++ b/sound/soc/intel/boards/bytcr_rt5640.c
+@@ -1744,11 +1744,11 @@ static int snd_byt_rt5640_mc_probe(struct platform_device *pdev)
+ 		return -ENOENT;
+ 	}
+ 
+-	codec_dev = acpi_get_first_physical_node(adev);
++	codec_dev = acpi_bus_get_primary_device(adev);
+ 	acpi_dev_put(adev);
+ 
+ 	if (codec_dev) {
+-		priv->codec_dev = get_device(codec_dev);
++		priv->codec_dev = codec_dev;
+ 	} else {
+ 		/*
+ 		 * Special case for Android tablets where the codec i2c_client
+diff --git a/sound/soc/intel/boards/bytcr_rt5651.c b/sound/soc/intel/boards/bytcr_rt5651.c
+index c9b1053205de5..fbfaf0b351c9f 100644
+--- a/sound/soc/intel/boards/bytcr_rt5651.c
++++ b/sound/soc/intel/boards/bytcr_rt5651.c
+@@ -960,11 +960,11 @@ static int snd_byt_rt5651_mc_probe(struct platform_device *pdev)
+ 		return -ENOENT;
+ 	}
+ 
+-	codec_dev = acpi_get_first_physical_node(adev);
++	codec_dev = acpi_bus_get_primary_device(adev);
+ 	acpi_dev_put(adev);
+ 	if (!codec_dev)
+ 		return -EPROBE_DEFER;
+-	priv->codec_dev = get_device(codec_dev);
++	priv->codec_dev = codec_dev;
+ 
+ 	/*
+ 	 * swap SSP0 if bytcr is detected
+diff --git a/sound/soc/intel/boards/cht_bsw_rt5645.c b/sound/soc/intel/boards/cht_bsw_rt5645.c
+index 249be121be157..4f20928a3604a 100644
+--- a/sound/soc/intel/boards/cht_bsw_rt5645.c
++++ b/sound/soc/intel/boards/cht_bsw_rt5645.c
+@@ -529,7 +529,6 @@ static int snd_cht_mc_probe(struct platform_device *pdev)
+ 	const char *platform_name;
+ 	struct cht_mc_private *drv;
+ 	struct acpi_device *adev;
+-	struct device *codec_dev;
+ 	bool sof_parent;
+ 	bool found = false;
+ 	bool is_bytcr = false;
+@@ -583,8 +582,8 @@ static int snd_cht_mc_probe(struct platform_device *pdev)
+ 		return -ENOENT;
+ 	}
+ 
+-	/* acpi_get_first_physical_node() returns a borrowed ref, no need to deref */
+-	codec_dev = acpi_get_first_physical_node(adev);
++	struct device *codec_dev __free(put_device) = acpi_bus_get_primary_device(adev);
++
+ 	acpi_dev_put(adev);
+ 	if (!codec_dev)
+ 		return -EPROBE_DEFER;
+diff --git a/sound/soc/intel/boards/sof_cirrus_common.c b/sound/soc/intel/boards/sof_cirrus_common.c
+index 88fc6cb2bfd49..a4ecb1f9a6154 100644
+--- a/sound/soc/intel/boards/sof_cirrus_common.c
++++ b/sound/soc/intel/boards/sof_cirrus_common.c
+@@ -168,7 +168,7 @@ static int cs35l41_compute_codec_conf(void)
+ 				 cs35l41_name_prefixes[uid]);
+ 			continue;
+ 		}
+-		physdev = get_device(acpi_get_first_physical_node(adev));
++		physdev = acpi_bus_get_primary_device(adev);
+ 		acpi_dev_put(adev);
+ 		if (!physdev) {
+ 			pr_devel("Cannot find physical node for HID %s UID %u (%s)\n", CS35L41_HID,
+diff --git a/sound/soc/intel/boards/sof_es8336.c b/sound/soc/intel/boards/sof_es8336.c
+index f1e62c2e79fef..d40f10c6ae54a 100644
+--- a/sound/soc/intel/boards/sof_es8336.c
++++ b/sound/soc/intel/boards/sof_es8336.c
+@@ -702,11 +702,11 @@ static int sof_es8336_probe(struct platform_device *pdev)
+ 		return -ENOENT;
+ 	}
+ 
+-	codec_dev = acpi_get_first_physical_node(adev);
++	codec_dev = acpi_bus_get_primary_device(adev);
+ 	acpi_dev_put(adev);
+ 	if (!codec_dev)
+ 		return -EPROBE_DEFER;
+-	priv->codec_dev = get_device(codec_dev);
++	priv->codec_dev = codec_dev;
+ 
+ 	ret = snd_soc_fixup_dai_links_platform_name(&sof_es8336_card,
+ 						    mach->mach_params.platform);
 -- 
 2.53.0
 
