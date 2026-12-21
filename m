@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873451;
-	b=my6VABtzrQpbXxpFGx89An6+Nn144UaEjMf7zj0hJN7DTo6bxzIbMy98J84TzZc6qpMJ
-	 ZjoeLGt66vsj+2w0UZ8NsE0WTFe0qqtO714m97dn9WlBVHvxNsxlbqLHR+AcA4ojCxkvT
-	 lvgWwdkVqMTGLm0a4TTqgvuDKoxd8IOg6DAIlVa95pigJTxma+mB/6b7MjXbLNP9y9zDv
-	 srGckibFOF8ZLtKv4+nKfWhlm5n6Bu4zDaH7GrzMlw4knI0Ek0xICtfus6m9gr0wXl8C7
-	 PxjodL/Bk5LrUVJ9HjgfFz3WaEw02AZDFAlfttmSZQDTr7Nn4VX5uqpBcSepIQtBYCA==
+	t=1797873453;
+	b=d+atK5AiM52iUwoPFAoWTqPgsu7iM2NoUJZJY/zqbjgtoB1cDujGLSuPg5lgtBxIWsWz
+	 V6h4PlvYnSvLDUeYcJBO7eYpMXazLrGFviN09/7hRFC/QzOHeVdbo4OPCIRySAzAwTbki
+	 cVfcg/blnfuqLgfMUa/uA3vtfuqARb2F7Ee4vA0z/bp6FL/r0WyjdynfI47Bg3tloCgD2
+	 6Tlg/1Yps1dt66GhdE+7Csrg5wmzqt5zb3l66RyAipMrf3o76NtsXFeWc4/I3YM38L8W0
+	 UuC+Czs7B7w2jjdpQSpQobNlhQEGRxy9AAeIjfyXmbzglm61esax76GpzbUbJ2JsqxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873451;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873453;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=NnNhTBiGxGLMouFjQmyn7/uSta6JMjq+xA1x2uMWFsY=;
-	b=qwKIuB001VOpZjDo8dbAlyhnsYN4oMcsjiuxKThlIsppM+gceVltM2Z8pKVoTFr3xUG2
-	 2SJ/oPTkf1jmEpli5GhhYRtq+IwhNhA0rf2V21bPotj1kURMA0MAS7l4ainvOByluYBn/
-	 /4OD/SJtSqMnBAOmUArHIaEY2/mYYiOyz37CqoceT3Z7/sNH2kOm4ZzUtHAm0HNVuHFcQ
-	 xhjXgfssY95wwQz32xhtcSw9muUoi81WFagSBmalinqRanbuD9o8MBgnvXoq1f9ZHTQYm
-	 SehZbvRWUUYOWtSxKqnDB3Tjte7eitKU0xBz3aSmKp31XWKzhW4eDwitfoj76cwwOqw==
+	bh=bZre7xDBODlPyUfN6by2H7X3QWv272oEp1aOpxEU6e8=;
+	b=48CRtu1aQD/c1vXpiIhI1Cav4W1XIcj2+hUUmPtjdFXFCji05tNsixKWSVMnSQp0O4sL
+	 LmgzqhF2ZaREX5Wy9k0Cj55FmrG9xCwCyS7hHrEBrosow3FT3D79vAWJEhnVLvDmamLIv
+	 WUHraDGIga3AjdhAN8ggs7N73HTk90kkFNdA9OZakH5WX5AEwdLLPqZpVHrkZe6+EGUvo
+	 TEXWQXClkM9KelTuccFpbzNe3PVc0UKrxMCz5dS4wADVz9es1ptYZViMCPf9P2stqx0C3
+	 sxGFHN89um1Rxxl9BLvruUprxnL1IfzcRSDKZTFe0+v9O/evQJ/9auxQX9XQ1CGXlrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZq5n5XD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iggFGCCd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0158606B85B;
-	Mon, 21 Dec 2026 17:17:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9274606F662;
+	Mon, 21 Dec 2026 17:17:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZq5n5XD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8F221F00AEA;
-	Mon, 21 Dec 2026 17:17:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iggFGCCd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDBAD1F000E8;
+	Mon, 21 Dec 2026 17:17:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873450;
-	bh=NnNhTBiGxGLMouFjQmyn7/uSta6JMjq+xA1x2uMWFsY=;
+	s=k20260515; t=1797873453;
+	bh=bZre7xDBODlPyUfN6by2H7X3QWv272oEp1aOpxEU6e8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UZq5n5XDN3jFyvL5ObZjaFEsAe9wClVbKD74j31QZuNgmh844NAzUZBhDNmpxucZz
-	 GO4vwFOtpXC4Bwhf1E6Xl5jPJ7OjoaPRGEIrS0S3B8ijRt39nk7pbZo1Yd+Hh5Ly9+
-	 4AcdaHkVKMDOpUUqBsAD0o2NjjO8WL5rZ22GVFgGb1tkykUJQXd320z50HpRuQo8Sg
-	 dFBekG/v+aY/iouAOkrcCg1FEqRkYCEknbW/BRWawAMQPJ3n1qUlS38t0XTMk7fW3y
-	 pUeL41ClJUpF9NGrupWZ9bKGt2RHng5nWvZU0EuhFO+xtBThDWdLYy6mqkBHRctgnp
-	 UH5azN8nuPG8A==
+	b=iggFGCCdN7xjqtEE7OXVaBf+2MwuTKs7xTovGXcB4EYwkmqBOQAt2hMX/kjwqq+7c
+	 34f2VdVUux3AuhAkCMCXTg1rLyUmZy10cfh5P1MfHP5VQEuVwmr4OKk2/hTdswOrq3
+	 4EVBBt7OnXYcvX1LQut6RTbAY/4A3LRHZgsWgEBnu6xTS08DpRl246jxO7/SsNPlr4
+	 6P7+LeMUuc1gGoXvcy3j5xo/SsyNZLOB2lqnrvYb95IDHkx901hHrorxQsQK3FiFhf
+	 LcV8+pQRsmiR7dvOQQk4/dVUw4/pOiGBHrZPS5SLLjOtF3BZ0hSwB+dTGZHDzoX4eL
+	 LviCyB0OFRWFA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Antonio Quartulli <antonio@openvpn.net>,
+Cc: Greg Ungerer <gerg@linux-m68k.org>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	geert@linux-m68k.org,
+	linux-m68k@lists.linux-m68k.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ovpn: Fix the return value in ovpn_bind_from_sockaddr() kernel-doc
-Date: Mon, 21 Dec 2026 11:50:50 -0500
-Message-ID: <20261221171316.1184659-135-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] m68knommu: fix compile breakage for 5407 cleopatra board
+Date: Mon, 21 Dec 2026 11:50:52 -0500
+Message-ID: <20261221171316.1184659-137-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,282 +69,203 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Greg Ungerer <gerg@linux-m68k.org>
 
-[ Upstream commit c73695b5c2973839ffa5a8f0ad994b6131700fbd ]
+[ Upstream commit 8b08200528431dbe4fce3ff2351ee2bc7830a357 ]
 
-ovpn_bind_from_sockaddr() returns an ERR_PTR() on failure, never NULL,
-but its kernel-doc says "NULL otherwise". Say ERR_PTR().
+Compiling for the Cleopatra target and specifying the ColdFire 5407 SoC
+will fail with the following errors:
 
-The wrong text came in with commit 80747caef33d ("ovpn: introduce the
-ovpn_peer object").
+  m68k-linux-ld: arch/m68k/coldfire/nettel.o: in function `init_nettel':
+  nettel.c:(.init.text+0x74): undefined reference to `ppdata'
+  m68k-linux-ld: nettel.c:(.init.text+0x9c): undefined reference to `ppdata'
+  m68k-linux-ld: nettel.c:(.init.text+0x6a): undefined reference to `ppdata'
+  m68k-linux-ld: nettel.c:(.init.text+0x7a): undefined reference to `ppdata'
+  m68k-linux-ld: nettel.c:(.init.text+0x92): undefined reference to `ppdata'
 
-Assisted-by: LLM
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Signed-off-by: Antonio Quartulli <antonio@openvpn.net>
+The fix is to define "ppdata" in the same way as is done for the 5307 and
+5272 - it is the same register setup in the 5407 as those other SoC parts.
+
+Signed-off-by: Greg Ungerer <gerg@linux-m68k.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c73695b5c297` to the checked-out v7.3.6 tree.** Its kernel-
-doc tells developers to expect `NULL` from `ovpn_bind_from_sockaddr()`.
-The function actually returns a newly allocated binding on success and
-an error pointer on every failure. The sole caller already handles that
-contract correctly. The patch corrects one line of documentation,
-applies cleanly, and passes a kernel-doc rendering check. It qualifies
-under the requested documentation-fix exception. [Local
-implementation](/home/sasha/linux-cve/drivers/net/ovpn/bind.c:21) ·
-[Caller](/home/sasha/linux-cve/drivers/net/ovpn/peer.c:154)
+Recommendation: **YES** for the local tree, v7.3.6. This is a real link
+failure fixed by five added lines, and the patch applies cleanly here.
+The fix is upstream as 8b08200528431, first released in v7.4, and is not
+in this tree.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
+- **1.1 Subject:** `m68knommu:`, verb "fix". It fixes a build break for
+  the Cleopatra board on the 5407 SoC.
+- **1.2 Tags:** only `Signed-off-by: Greg Ungerer`, who is the m68knommu
+  maintainer. There is no Reported-by, Tested-by, Reviewed-by or Link
+  tag.
+- **1.3 Body:** the commit quotes the linker errors: `undefined
+  reference to 'ppdata'` from `init_nettel` in `nettel.o`. The fix
+  defines `ppdata` in `m5407.c` the same way `m5307.c` and `m5272.c`
+  already do.
+- **1.4 Hidden fix?** No. It openly says it fixes a build break.
 
-| Step | Record: |
+## Phase 2: The diff
+- **2.1 Scope:** one file, `arch/m68k/coldfire/m5407.c`. Five lines
+  added: one global `unsigned short ppdata;` and a comment.
+- **2.2 Before and after:** before, the 5407 had no definition of
+  `ppdata`, so the link failed. After, the symbol exists and the link
+  succeeds.
+- **2.3 Bug type:** build fix (missing symbol definition).
+  - `CLEOPATRA` depends on `M5307 || M5407`
+    (`arch/m68k/Kconfig.machine:299`).
+  - `obj-$(CONFIG_CLEOPATRA) += nettel.o`
+    (`arch/m68k/coldfire/Makefile:39`).
+  - `nettel_smc91x_init()` calls `mcf_setppdata()` (`nettel.c:126,129`).
+  - Under `CONFIG_M5307 || CONFIG_M5407`, that inline uses `extern
+    volatile unsigned short ppdata` (`asm/nettel.h:43,60`).
+  - Only `m5272.c:30` and `m5307.c:29` define it.
+- **2.4 Risk:** essentially none.
+  - `m5407.o` is only built with `CONFIG_M5407`, and M5407 is an
+    exclusive entry in the SoC choice block (`Kconfig.cpu`, lines
+    135–310), so the new definition cannot clash with the 5307 or 5272
+    ones.
+  - The extern says `volatile` but the definition does not. That
+    mismatch already exists for the 5307 and 5272.
+
+## Phase 3: Git history
+- **3.1 Blame:** 136f148f61fb7 ("m68knommu: move the 5307 platform code
+  into the common ColdFire code directory", 2012, v3.5 merge window)
+  added `obj-$(CONFIG_CLEOPATRA) += nettel.o` to the common Makefile.
+  From then on, CLEOPATRA with M5407 builds `nettel.o` without a
+  `ppdata` definition. Nothing related to `ppdata` has changed since the
+  2011 directory merge.
+- **3.2 Fixes tag:** none. The cause identified in 3.1 is in this tree.
+- **3.3 File history:** the latest change to `m5407.c` here is
+  e1f3a00670d13 (coldfire IO accessor conversion), which is the same as
+  upstream right before the fix. No prerequisites; the fix is
+  standalone.
+- **3.4 Author:** Greg Ungerer, the m68knommu maintainer, who also wrote
+  the surrounding coldfire IO series.
+- **3.5 Dependencies:** none. `git apply --check` succeeds on this tree.
+
+## Phase 4: Mailing list
+- **4.1** `b4 dig`: v1 only, <20260923143538.2076420-1-gerg@kernel.org>,
+  sent 2026-09-24. The thread mbox has a single message: no replies, no
+  NAKs, no stable nomination.
+- **4.2** Sent to linux-m68k@lists.linux-m68k.org.
+- **4.3** No external bug report; the author found it.
+- **4.4** Standalone single patch.
+- **4.5** A lei search turned up no stable discussion. The query matched
+  loosely, so this check is limited.
+
+## Phase 5: Semantic impact
+- **5.1–5.4** Affected path: `init_nettel()` (arch_initcall) →
+  `nettel_smc91x_init()` → `mcf_setppdata()`. The problem shows up at
+  link time, so the impact is "this kernel config cannot be built".
+- **5.5** Same pattern already exists in `m5307.c` and `m5272.c`; the
+  5407 was the only SoC missing it.
+
+## Phase 6: Local tree
+- **6.1** v7.3.6 has the build break: `m5407.c` has no `ppdata`, and the
+  Kconfig and Makefile allow CLEOPATRA with M5407.
+- **6.2** Applies cleanly (verified with `git apply --check`).
+- **6.3** No other fix for this is present.
+
+## Phase 7: Subsystem
+- **7.1** arch/m68k ColdFire (nommu). Peripheral: one board/SoC
+  combination.
+- **7.2** Moderately active; the IO accessor rework landed recently.
+
+## Phase 8: Impact and risk
+- **8.1** Who is affected: anyone building m68knommu with M5407 +
+  CLEOPATRA, including randconfig build bots.
+- **8.2** The trigger is deterministic: every build of that config fails
+  to link.
+- **8.3** Severity is a build failure, so the config is unusable. It is
+  not a runtime crash.
+- **8.4** Benefit is low to medium (obscure board, but a real build
+  break). Risk is close to zero: five lines that only compile into 5407
+  builds. That ratio favours backporting.
+
+## Phase 9: Synthesis
+**For:**
+- The link failure is real and confirmed by reading this tree.
+- It has existed since about v3.5.
+- Five lines, copying the existing 5307 and 5272 pattern.
+- Written by the subsystem maintainer.
+- Applies cleanly.
+- Build fixes are an explicit stable exception.
+
+**Against:**
+- The board is obscure.
+- There was no review on the list.
+
+**Unresolved:** I could not run an m68k build because no cross toolchain
+is installed.
+
+Stable rules checklist:
+
+| Rule | Result |
 |---|---|
-| 1.1 Subject | Subsystem `ovpn`. Action `Fix`. The subject identifies
-the return-value documentation for `ovpn_bind_from_sockaddr()` as the
-target. |
-| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Karl Mehltretter
-<kmehltretter@gmail.com>` · `Signed-off-by: Antonio Quartulli
-<antonio@openvpn.net>`. These are the complete trailers. |
-| 1.3 Body | The author identifies the incorrect `NULL` promise and
-attributes it to `80747caef33d` (“ovpn: introduce the ovpn_peer
-object”). The message gives no affected version, crash, reproducer, or
-runtime symptom. |
-| 1.4 Hidden fix | The documentation defect is explicit. The diff
-contains no executable change, and the existing caller already checks
-for error pointers. |
+| Obviously correct | PASS (same as the 5307 and 5272 definitions) |
+| Fixes a real bug | PASS (link failure) |
+| Important issue | PASS under the build-fix exception |
+| Small and contained | PASS (+5 lines, one file) |
+| No new features or APIs | PASS |
+| Applies to this tree | PASS (clean apply) |
 
-### Phase 2 — Diff
+**Exception category:** build fix.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/net/ovpn/bind.c`, with one line
-added and one removed. Only the `Return:` field above
-`ovpn_bind_from_sockaddr()` changes. |
-| 2.2 Before and after | The old text describes finding a matching bind
-and returning `NULL` on a miss. The replacement describes allocating a
-new bind and returning `ERR_PTR()` on failure. It corrects both halves
-of the contract. |
-| 2.3 Mechanism | The function returns `ERR_PTR(-EAFNOSUPPORT)` for an
-unsupported address family and `ERR_PTR(-ENOMEM)` if allocation fails.
-Otherwise it copies the remote address into the allocation and returns
-it. |
-| 2.4 Quality | The replacement agrees with every return path. Both
-versions rendered successfully with warnings treated as errors. One
-wording issue remains outside the changed line: the opening summary
-still says “retrieve binding matching sockaddr.” |
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` attributes the incorrect line to
-`80747caef33d`. Ancestry checks place its first mainline release at
-v6.16 and confirm it is in local `HEAD`. |
-| 3.2 Origin | The body names the introducing commit directly. Its
-original diff created the comment and both `ERR_PTR()` exits together.
-The documentation was inaccurate from introduction. |
-| 3.3 File history | Local history shows `8534731dbf2d5` for packet
-processing and `69050f8d6d075` for the allocation-helper conversion
-after introduction. Neither corrected the return text. |
-| 3.4 Author | The path-limited author search found only this candidate
-in Karl Mehltretter’s OVPN history through the candidate commit. The
-listed OVPN maintainer is Antonio Quartulli, who signed off.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:20522) |
-| 3.5 Dependencies | The patch introduces no symbol and needs no
-companion change. The local `bind.c` is byte-for-byte identical to the
-candidate’s parent version. |
-
-### Phase 4 — Mailing list
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID. It
-found one revision, v1. The retrieved thread contained the submission
-and Quartulli’s acceptance reply, with no objection, requested change,
-or stable nomination. [Original thread](https://lore.kernel.org/netdev/2
-0260911231352.12706-1-kmehltretter@gmail.com/) |
-| 4.2 Review | Original recipients included Quartulli, listed OVPN
-reviewer Sabrina Dubroca, networking maintainers, `netdev`, and `linux-
-kernel`. The thread establishes Quartulli’s acceptance. It contains no
-independent review or test attestation. [Maintainer reply](https://lore.
-kernel.org/netdev/178937657696.1981013.15922073260198899920.b4-ty@b4/) |
-| 4.3 Bug report | The commit has no `Reported-by:` or `Link:` trailer.
-The retrieved discussion describes the documentation mismatch without
-reporting a runtime incident or affected-user count. |
-| 4.4 Series | The submission was a standalone `[PATCH net-next]`,
-identified as `[1/1]` in the reply. |
-| 4.5 Stable discussion | Two direct stable-archive searches, by subject
-and by function plus `kernel-doc`, returned “No results found.” This
-establishes the result of those searches only. |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Function | `ovpn_bind_from_sockaddr()` is the only function
-documented by the hunk. Its implementation and declaration are
-untouched. |
-| 5.2 Caller | A checkout-wide C-source search found one direct call, in
-`ovpn_peer_reset_sockaddr()`. It immediately tests `IS_ERR(bind)` and
-returns `PTR_ERR(bind)` before using the binding.
-[Caller](/home/sasha/linux-cve/drivers/net/ovpn/peer.c:154) |
-| 5.3 Callees | `kzalloc_obj(*bind, GFP_ATOMIC)` allocates the object.
-`memcpy()` fills its remote address. There is no lookup that could
-produce a “no match” result. [Implementation](/home/sasha/linux-
-cve/drivers/net/ovpn/bind.c:23) |
-| 5.4 Reachability | Generic Netlink peer creation and modification
-reach the helper through `ovpn_nl_peer_modify()` and
-`ovpn_peer_reset_sockaddr()`. Endpoint updates and IPv4/IPv6 UDP output
-also reach the reset helper. All use the same direct caller and its
-error-pointer check. [Netlink path](/home/sasha/linux-
-cve/drivers/net/ovpn/netlink.c:337) · [Endpoint
-update](/home/sasha/linux-cve/drivers/net/ovpn/peer.c:297) · [IPv4
-output](/home/sasha/linux-cve/drivers/net/ovpn/udp.c:286) · [IPv6
-output](/home/sasha/linux-cve/drivers/net/ovpn/udp.c:376) |
-| 5.5 Similar patterns | The driver’s `ovpn_peer_new()` also returns an
-error pointer on allocation failure. A genuine lookup,
-`ovpn_peer_get_by_id()`, can return `NULL` on a miss. The original bind
-comment described the lookup convention. [Peer
-allocation](/home/sasha/linux-cve/drivers/net/ovpn/peer.c:93) · [Peer
-lookup](/home/sasha/linux-cve/drivers/net/ovpn/peer.c:720) |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Target | `git describe HEAD` returned `v7.3.6` at `1a0388846138`;
-the Makefile independently reports 7.3.6. The inaccurate text is present
-at line 21. [Makefile](/home/sasha/linux-cve/Makefile:2) · [Local
-comment](/home/sasha/linux-cve/drivers/net/ovpn/bind.c:21) |
-| 6.2 Application | `git apply --check --verbose` accepted the exact
-candidate diff against the checkout. No backport adjustment is needed. |
-| 6.3 Equivalent fix | The local file retains the old text and matches
-the upstream preimage, blob `e42b60cd04a9`. A path-limited history
-search found no intervening return-documentation fix. |
-
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, driver-specific.** This is the OpenVPN
-data-channel offload driver, built under `CONFIG_OVPN`. The change
-concerns its internal developer documentation.
-[Kconfig](/home/sasha/linux-cve/drivers/net/Kconfig:103) |
-| 7.2 Activity | The last 20 local OVPN commits include peer-address
-validation, UDP route-cache changes, and endpoint handling. The narrower
-history of `bind.c` has only three commits, and blame shows the disputed
-line survived all three. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | The direct beneficiaries are developers and
-maintainers consulting the stable tree’s source or rendered kernel-doc.
-|
-| 8.2 Trigger | Reading the return documentation exposes the error.
-Userspace can reach the helper through peer configuration, but executing
-it does not trigger a failure attributable to the comment. |
-| 8.3 Severity | **LOW.** The verified impact is misleading guidance
-about allocation and error handling. The sole in-tree caller handles
-both error exits correctly. |
-| 8.4 Trade-off | **Modest benefit, negligible regression risk.**
-Stable-tree readers get the correct error-checking contract from a one-
-line edit. The patch changes no compiled statement, and the corrected
-documentation renders successfully. |
-
-### Phase 9 — Synthesis
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** verified mismatch, accurate replacement,
-maintainer acceptance, clean application, successful rendering.
-**Against:** low urgency and no demonstrated runtime consequence.
-**Unverified:** independent testing and downstream incidents. Neither is
-assumed in the decision. |
-| 9.2 Stable criteria | See the six checks below. The local rules
-require a real benefit and exclude trivial edits without user benefit.
-Correcting the documented failure sentinel gives readers a concrete
-benefit. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
-| 9.3 Exception | **Documentation correction.** The proposed wording
-changes how a reader should interpret a returned pointer. This qualifies
-under the review’s explicit documentation exception. |
-| 9.4 Decision basis | Backport the one-line correction to v7.3.6 on its
-documentation merits. |
-
-| Stable criterion | Assessment |
-|---|---|
-| 1. Obviously correct and tested | **PASS** — checked every return path
-and rendered the changed documentation with `-Werror`. |
-| 2. Fixes a real bug affecting users | **PASS** — readers of the local
-kernel-doc are given the wrong failure sentinel. |
-| 3. Fixes an important runtime issue | **FAIL** — low severity, with no
-demonstrated crash, corruption, hang, or security impact. |
-| 4. Small and contained | **PASS** — one comment line replaced in one
-file. |
-| 5. No new features or APIs | **PASS** — declarations and executable
-code are unchanged. |
-| 6. Applies to this tree | **PASS** — exact preimage match and
-successful `git apply --check`. |
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located `c73695b5c297` by a path-limited subject search. Read the
-full Git message and checked the subject, body, and three trailers
-against the supplied candidate. |
-| 2 | Inspected `git show --numstat -p`, the complete local helper, and
-every return. Rendered the original and corrected blobs with
-`scripts/kernel-doc -Werror -rst -function ovpn_bind_from_sockaddr`.
-Both exited 0 and emitted their respective return text. |
-| 3 | Ran line-limited blame, inspected `80747caef33d`, and checked
-ancestry against v6.15, v6.16-rc1, v6.16, and `HEAD`. Read path-limited
-file, author, and function history and the OVPN `MAINTAINERS` entry. |
-| 4 | Ran `b4 dig -c` with the default, `-a`, `-w`, and `-m` forms. Read
-both messages in the matched mailbox. Browser and direct HTTP GET
-attempts could not retrieve the thread; `b4` succeeded. The stable-index
-GET and initial library attempts also failed; direct public-inbox POST
-searches returned explicit empty results for both queries. A separate
-web search returned no matches. |
-| 5 | Searched checkout-wide C sources for the helper and inspected the
-caller, its Netlink and packet paths, and sibling allocation and lookup
-functions. The only direct call tests `IS_ERR()`. |
-| 6 | Checked `HEAD`, `git describe`, Makefile version fields, file
-status, preimage blob IDs, path history, and `git apply --check`. They
-establish the target and clean applicability. Initial sandbox mount
-failures were recovered by retrying the read-only checks. |
-| 7 | Checked the driver Makefile, `drivers/net/Kconfig`, `MAINTAINERS`,
-and the last 20 OVPN commits. The attempted driver-local `Kconfig` path
-does not exist; its definition is in the parent file. |
-| 8 | Compared the old and corrected rendered documentation with the
-implementation and caller. This verifies the documentation impact and
-supports the low severity assessment. No runtime test was performed. |
-| 9 | Read the checkout’s stable rules and applied all six requested
-criteria and the documentation exception. The recommendation depends on
-the verified return contract and local applicability. |
+## Verification
+- [Phase 1] `git show 8b08200528431` on `origin/master`: message and
+  tags match. The only tag is Greg Ungerer's Signed-off-by.
+- [Phase 2] `asm/nettel.h:28-62`: `extern volatile unsigned short
+  ppdata` is used by `mcf_setppdata()` under `CONFIG_M5307 ||
+  CONFIG_M5407`.
+- [Phase 2] grep: `ppdata` is defined only in `m5272.c:30` and
+  `m5307.c:29`, not in `m5407.c`.
+- [Phase 2] `Kconfig.machine:297-301`: `CLEOPATRA` depends on `(M5307 ||
+  M5407)`. `coldfire/Makefile:30,39`: `m5407.o` is built for M5407 and
+  `nettel.o` for CLEOPATRA.
+- [Phase 2] `Kconfig.cpu`: M5407 sits in the SoC choice block (lines
+  135–310), so there is no duplicate-symbol risk.
+- [Phase 3] `git show 136f148f61fb7`: added `nettel.o` for CLEOPATRA to
+  the common coldfire Makefile in 2012. `git describe --contains` gives
+  for-linus-20120531~….
+- [Phase 3] `git log -S ppdata`: only touched by the 2009 and 2011
+  directory/header merges since then.
+- [Phase 3] `git merge-base --is-ancestor 8b08200528431 HEAD`: not in
+  this tree. `git describe --contains` places it in v7.4.
+- [Phase 4] `b4 dig -a`: v1 only. `b4 dig -m`: one message, no replies.
+- [Phase 4] lei search of lore: no stable discussion found (the query
+  matched loosely).
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` of the
+  upstream patch succeeds.
+- UNVERIFIED: I did not reproduce the link error with a real build
+  because no m68k cross toolchain is installed. The code reading above
+  shows the undefined reference directly.
 
 **YES**
 
- drivers/net/ovpn/bind.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/m68k/coldfire/m5407.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/net/ovpn/bind.c b/drivers/net/ovpn/bind.c
-index e42b60cd04a98..62a5ccfd3502a 100644
---- a/drivers/net/ovpn/bind.c
-+++ b/drivers/net/ovpn/bind.c
-@@ -18,7 +18,7 @@
-  * ovpn_bind_from_sockaddr - retrieve binding matching sockaddr
-  * @ss: the sockaddr to match
-  *
-- * Return: the bind matching the passed sockaddr if found, NULL otherwise
-+ * Return: the new bind for the passed sockaddr, an ERR_PTR() on failure
-  */
- struct ovpn_bind *ovpn_bind_from_sockaddr(const struct sockaddr_storage *ss)
- {
+diff --git a/arch/m68k/coldfire/m5407.c b/arch/m68k/coldfire/m5407.c
+index 23a14416241c8..1f3e30b333982 100644
+--- a/arch/m68k/coldfire/m5407.c
++++ b/arch/m68k/coldfire/m5407.c
+@@ -22,6 +22,11 @@
+ 
+ /***************************************************************************/
+ 
++/*
++ *	Some platforms need software versions of the GPIO data registers.
++ */
++unsigned short ppdata;
++
+ DEFINE_CLK(pll, "pll.0", MCF_CLK);
+ DEFINE_CLK(sys, "sys.0", MCF_BUSCLK);
+ 
 -- 
 2.53.0
 
