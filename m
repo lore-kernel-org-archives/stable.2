@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873297;
-	b=mvNrqZCftdIB9l0THF2+F/jMTBRoKseGxsrqwltnZfRnqJ2xw7PXq+ibsBGgDF+hOpnL
-	 +/hBH1mi6bgMWua59MS7GNm+v5c3N/+RuYU2G3r76LI+cvj1rGHcOc6RLraAibJijWtg2
-	 yQhNw9Cm7bmBGz0pYlLSw6EflqEK63Sna7Nzw/r+MDEgri7FxCDUhcRL4XWstAe0eAFRC
-	 T6PpkIODfcP3tJqQpoa4E610TZxcWBOF/LFz9sU2+sIxYTyUHozLZaGisZ4GiaHFq1qhN
-	 Us1QV+T+MStLsIQIBcbmkHHDPytzvYcvw7UZ75zoyYw3LC6xtHDFDHjYJWraKSC6rkQ==
+	t=1797873304;
+	b=gorLhf1AFZ0Ej2Y25dmRokqo81ZgZKdoGKil0HNvkrjbR5uQIalILzzf+d7CvVQPSv7T
+	 MJw0ywJFVuq1TdUAZ2KioYFDQfTuT9TajfvlKtkzUO8vxy6vac5V8ZvNi9NEOGp38k4ul
+	 xo8fg9U6gTi6S6/70TaoGoq9a8qU8EzPk30WulBgp5ghKfOOpK3AoAJ3uwW1Cyd5jG3kK
+	 qsnAju8Y+iK9XftR9hcf29LQf4K8Z6PqEdvfPIQDToe0QCPs3YQIc9RSauwU8wislVEwb
+	 /erloDXJunryFYPw5IPraVEWz6R86bhwN6zvIoL6mOlt2YnjGRwhpWbORQ0ScC6O4jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873304;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=3Kv1WIBKe2xBNXZcs+kulBl6UkIqJ1W8B44/gNASvV4=;
-	b=YzJ5HH+xa4cTl30dtQbZY3XUZePJz7dmxJ4Z42CvXV5148ZZufp2Jejb7AjtjKstWJJI
-	 FkHKeOj+clM4TLChWpKuIOU9u9E3lt70OCccROjnx2bmQ4qhpg6pArO6dv40DxMPr7FjR
-	 /7Da0ztXhDJVDprLG7+WJ3z0CYj4a7C3AR5hkOln69Wf++v+45rykfmz1aqLiQvHBJVAR
-	 iS5ksefzLkhZ1PS8Xu+WydiOCBwOpdNFB09zlh50Bc03MVU6ZmBu5fHvf5DsTT4DYC8BG
-	 FX0j26Wz/sRdtppX+MJ82eS21TY3RtYWLjKF1ZvRk/GIGNNxNmSrhmu5lqzE/ZpeLQA==
+	bh=+PuYd0R0UYMyVp96HCz0KRTTM+LLaVdAJNmrB4YYnAQ=;
+	b=FaWsWiPP9mMuELkbrrRLcuc2jyxiCGxjBPqpAQmmjNEt7TXBeICmXaHGbedgjRU6wmhr
+	 16jP5T+uPlqRldwg07vbWC7T1vVUI8+IRKCWMtYF0HstYtYheLM8OzjNwwkbTpIZDU9Pp
+	 /sDgGsQ9CDKk1iJjQxjD8bNB660cA48BgTqNKheIAqrvKON6N8l6VG057MkiQQYYNdaz9
+	 XZCJASnrlpZaUQN3S8wHOhZkrNPg/DUvHAGtz3ZgvadZyBFQr6U8g/l9q3rAp8N6zuGjb
+	 AY8U+0v7bvt/Enk8QL2T4uEVcV0TnrQB2YNc4fsen1xmHotCVFXjbczDCERAaUxDuyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JcINp1cx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cfCXi249;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71189606BA71;
-	Mon, 21 Dec 2026 17:14:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38FCF606CBB6;
+	Mon, 21 Dec 2026 17:15:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JcINp1cx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B0841F000DB;
-	Mon, 21 Dec 2026 17:14:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cfCXi249
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED4971F000DB;
+	Mon, 21 Dec 2026 17:15:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873297;
-	bh=3Kv1WIBKe2xBNXZcs+kulBl6UkIqJ1W8B44/gNASvV4=;
+	s=k20260515; t=1797873304;
+	bh=+PuYd0R0UYMyVp96HCz0KRTTM+LLaVdAJNmrB4YYnAQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JcINp1cxnMbia1LHu+H0JmATFVBDNwxvppJC2E8CtV+7t/EpK8yUqC7d9d0oUcERj
-	 5WtqWaZUw1/zMmCmEw7S1n5nXfbU92OGRMCrn/GNNRRXO25aFdrA/2ZMvf0/rRxrCG
-	 2kDwdV2GPxv5K8Ygqhmdu3WHqqY1bVgkTcTdRbti9CZC9gUha+k67KGbkr2eo65ewX
-	 83hjIcwH3zCDQVLYjhfQ7IxaTJEDF2jtzruCB0ykuef/Ny3d1Fy78Yl56ylZizoJwK
-	 ZbhXXseilJX8yy51N27c3rskGkzs/JJStwSBraY9e+OUkZ5S/nx8lwhEmd0RNuBNuJ
-	 cvIXeN52xiYHw==
+	b=cfCXi2491hKENMoEE5zy30v2X8HQuaeNeux+X2RjtSSd3BxC855b+7Ao5TW5+SOL1
+	 PFdt2YrURCMjfQ9KU3QzD2XAXhONwUpOFjFbTQswFd7DQa+QiPgzaweu13a9eDnnt+
+	 5ir7QQUeKqKrITngOtlj8fg5d7bqH+wMX8M6zCCnPf9MahGj7FxF8yfbIS/A7ea/ag
+	 7VCNLubyTrsBXo8Q+DpyBak3C/kHzIQjRucJvu2J/6J37ETl9LcgWWQq8+DJt6ziLz
+	 aYo6tbKdvX4kgOvQFnxx230reA3Dt52+Qwblh1IzoNe2jdygyKaOrQbegzIRzP+sfn
+	 jJHmtPBL09LYQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Filipe Manana <fdmanana@suse.com>,
-	Qu Wenruo <wqu@suse.com>,
-	David Sterba <dsterba@suse.com>,
+Cc: Haobin Wu <853555@gmail.com>,
+	Christian Schoenebeck <linux_oss@crudebyte.com>,
+	Dominique Martinet <asmadeus@codewreck.org>,
 	Sasha Levin <sashal@kernel.org>,
-	clm@fb.com,
-	josef@toxicpanda.com,
-	linux-btrfs@vger.kernel.org,
+	ericvh@gmail.com,
+	lucho@ionkov.net,
+	v9fs-developer@lists.sourceforge.net,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] btrfs: wait for async dio before dirtying folio in btrfs_truncate_block()
-Date: Mon, 21 Dec 2026 11:49:29 -0500
-Message-ID: <20261221171316.1184659-54-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] 9p: skip over-long directory entry names for legacy 9p2000 too
+Date: Mon, 21 Dec 2026 11:49:33 -0500
+Message-ID: <20261221171316.1184659-58-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,370 +72,371 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Haobin Wu <853555@gmail.com>
 
-[ Upstream commit 43a288219c8fdd0fe4f7537d78fcc9be5cc2eb10 ]
+[ Upstream commit 55d6732b8015705a657d96fc5bd37fbed349624a ]
 
-Sashiko reported that we race with async direct IO during fallocate and
-truncation (to a larger i_size). For example for the truncation case:
+The legacy 9p2000 and 9p2000.u readdir path, v9fs_dir_readdir(), parses
+each entry with p9stat_read() and, unlike the 9p2000.L path, never had
+a 256-byte name limit: a name of any length up to the wire maximum was
+handed to dir_emit(). getdents64() therefore returned names longer than
+NAME_MAX that no later syscall can use, and failed with -EIO for names
+of PATH_MAX bytes or more.
 
-         CPU0                            CPU1
+Apply the same NAME_MAX check as the previous patch does for
+v9fs_dir_readdir_dotl(), so both protocol variants behave the same.
 
-  btrfs_setsize()
-    btrfs_cont_expand()
-      btrfs_truncate_block()
-        __filemap_get_folio()
-        btrfs_folio_set_dirty()
-                                  iomap_dio_complete()
-                                    kiocb_invalidate_post_direct_write()
-                                      invalidate_inode_pages2_range()
-                                      dio_warn_stale_pagecache()
-                                        --> calls errseq_set() on the
-                                            file's mapping
-                                        --> triggers a warning in syslog
+Note that this is a behaviour change for 9p2000 and 9p2000.u,
+Name length 256..4095:
+  - before: listed, but unusable (ENAMETOOLONG)
+  - now: entry skipped, fetch continues
+Name length >=4096:
+  - before: aborts the entire fetch (similar to 9p2000.L side)
+  - now: entry skipped, fetch continues
 
-The warning is annoying to have in syslog/dmesg and it's something not
-expected, but having errseq_set() called on the file's mapping results
-in the next fsync to fails with -EIO (returned by the call to
-file_check_and_advance_wb_err() made by fsync).
-
-Fix this by having btrfs_truncate_block() call inode_dio_wait() when we
-need to zero out the head or tail of a folio.
-
-Sashiko reported this for fallocate and truncate and not for reflinking
-(for example) because we have already called inode_dio_wait() before,
-through the call to generic_remap_file_range_prep() from the VFS layer.
-
-Link: https://sashiko.dev/#/bug/linux-05440703-4fc3-41f8-a693-9ffe4d9f4426
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Suggested-by: Christian Schoenebeck <linux_oss@crudebyte.com>
+Link: https://lore.kernel.org/all/3910569.MHq7AAxBmi@weasel/
+Signed-off-by: Haobin Wu <853555@gmail.com>
+Message-ID: <20260918024851.51229-4-853555@gmail.com>
+Signed-off-by: Dominique Martinet <asmadeus@codewreck.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checked-out tree is 7.3.6 (`v7.3.6-9106-gd1461b6bd0c5b`). Expanding
-truncate, fallocate, punch hole, and zero-range on btrfs can race async
-direct IO, mark the address space with `-EIO`, and make the next fsync
-fail. The one-line wait belongs in this tree.
+**Backport `55d6732b8015` to the checked-out Linux v7.3.6 tree
+(`1a0388846138e`).** On a legacy 9p mount, one directory entry with a
+name of 4096 bytes or more can keep `getdents64()` from reaching valid
+entries that follow it. The patch fixes that failure, applies cleanly on
+its own, and passed a focused iterator test. The compatibility cost is
+that names of 256–4095 bytes disappear from listings even though
+applications could previously see their spelling. The local 9p lookup
+path already rejects those names. [Legacy iterator](/home/sasha/linux-
+cve/fs/9p/vfs_dir.c:127) · [9p lookup](/home/sasha/linux-
+cve/fs/9p/vfs_inode.c:729) · [VFS name validation](/home/sasha/linux-
+cve/fs/readdir.c:155)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Subsystem `btrfs`, action `wait`. The subject says
-`btrfs_truncate_block()` must wait for async direct IO before it dirties
-a partial-block folio.
+- **1.1 Record:** Subsystem `9p`, action `skip`. The subject proposes
+  skipping overlong names during legacy directory enumeration.
+- **1.2 Record:** The complete trailers are `Suggested-by: Christian
+  Schoenebeck <linux_oss@crudebyte.com>`, `Link:
+  https://lore.kernel.org/all/3910569.MHq7AAxBmi@weasel/`, `Signed-off-
+  by: Haobin Wu <853555@gmail.com>`, `Message-ID:
+  <20260918024851.51229-4-853555@gmail.com>`, and `Signed-off-by:
+  Dominique Martinet <asmadeus@codewreck.org>`. There is no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`
+  trailer on this commit.
+- **1.3 Record:** The author identifies two symptoms. A 256–4095-byte
+  name can be listed but fails subsequent 9p lookup with `ENAMETOOLONG`.
+  A name of at least 4096 bytes can stop enumeration with `EIO`. The
+  body identifies the affected protocol variants, 9P2000 and 9P2000.u,
+  and gives no kernel release, stack trace, or legacy runtime report.
+- **1.4 Record:** This is an explicit correctness fix. Its standalone
+  benefit is that callers can enumerate valid entries after an overlong
+  one. Matching the `.L` policy is a secondary effect. [Candidate commit
+  ](https://github.com/martinetd/linux/commit/55d6732b8015705a657d96fc5b
+  d37fbed349624a)
 
-**Step 1.2.** Tags on upstream
-`43a288219c8fdd0fe4f7537d78fcc9be5cc2eb10`:
-- `Link:
-  https://sashiko.dev/#/bug/linux-05440703-4fc3-41f8-a693-9ffe4d9f4426`
-- `Reviewed-by: Qu Wenruo <wqu@suse.com>`
-- `Signed-off-by: Filipe Manana <fdmanana@suse.com>`
-- `Signed-off-by: David Sterba <dsterba@suse.com>` (btrfs maintainer; he
-  committed it on 10 Dec 2026)
-- No `Fixes:`, no `Cc: stable`, no `Tested-by`, no syzbot. That absence
-  is expected for this review.
+### Phase 2 — Diff
 
-**Step 1.3.** A user hit a race between async direct writes and
-fallocate or an expanding truncate. `btrfs_truncate_block()` dirties the
-partial head or tail folio. When the direct write later completes,
-`iomap_dio_complete()` → `kiocb_invalidate_post_direct_write()` →
-`invalidate_inode_pages2_range()` fails on that dirty folio and
-`dio_warn_stale_pagecache()` calls `errseq_set()` on the mapping. The
-kernel logs a critical stale-page-cache warning, and the next `fsync`
-returns `-EIO` from `file_check_and_advance_wb_err()`. Reflink is not in
-the report because `generic_remap_file_range_prep()` already calls
-`inode_dio_wait()`.
+- **2.1 Record:** `fs/9p/vfs_dir.c`, **12 additions and 3 deletions**,
+  all in `v9fs_dir_readdir()`. One file, one function, three diff hunks.
+- **2.2 Record:** The first hunk removes the function-wide `over`
+  variable. The second initializes `over = false` for each record and
+  declares `namelen`. The third measures the decoded name once, logs and
+  skips it above `NAME_MAX`, and calls `dir_emit()` for names within the
+  limit. Both branches reach `p9stat_free()`. A skipped entry advances
+  `rdir->head`, `ctx->pos`, and `rdir->offset`. If the actor declines a
+  valid entry, the function returns before advancing, so the caller can
+  retry it.
+- **2.3 Record:** The bug is a mismatch between enumeration and lookup
+  limits. On v7.3.6, `filldir64()` rejects a name of at least
+  `PATH_MAX`, and the legacy iterator leaves its position on that
+  record. If earlier records were copied, `getdents64()` can first
+  return a positive byte count. The next call at the same position then
+  returns `EIO`. This explains how later entries become inaccessible
+  through sequential enumeration. [VFS actor and syscall return
+  handling](/home/sasha/linux-cve/fs/readdir.c:346)
+- **2.4 Record:** The strict `>` comparison preserves a 255-byte name.
+  The decoded stat is freed once, and the existing byte-offset and
+  buffer-full rules still apply. The regression risk is observable and
+  confined to enumeration: software that used listings to discover the
+  spelling of otherwise inaccessible names will lose that information.
 
-**Step 1.4.** This is an explicit race fix, not a cleanup disguised as
-one.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** `git blame` attributes the current unchecked
+  `dir_emit()` call to `8f29843a5187`, the v3.11 readdir conversion. Its
+  predecessor already passed the full length to `filldir()`. I traced
+  that behavior to `e69e7fe5b0c8` in v2.6.14. The 9p lookup limit
+  arrived in `11e9b49b7fa0` in v2.6.34. The VFS `len >= PATH_MAX`
+  rejection arrived in `2c6b7bcd7472` in v5.5. These are distinct points
+  in the history of the two symptoms.
+- **3.2 Record:** No `Fixes:` target was supplied. The introduction
+  points above were verified independently from diffs and release-tag
+  ancestry.
+- **3.3 Record:** Recent local changes include `e661e17ddbed`, which
+  invalidates the readdir buffer on seek, and `b4d71bea1445`, which
+  changes buffer allocation. Both leave the unchecked legacy emission in
+  place. The candidate was submitted as patch 3 of 3.
+- **3.4 Record:** Haobin Wu authored all three series commits. The path-
+  limited author search found no earlier matching commit on local
+  `HEAD`. `MAINTAINERS` lists Dominique Martinet as a 9p maintainer and
+  Christian Schoenebeck as a reviewer. [9p maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:152)
+- **3.5 Record:** The preceding commits, `8bb0279930cc` and
+  `edd807dc2031`, change `.L` directory-entry decoding and filtering.
+  Neither is an ancestor of local `HEAD`. The legacy patch uses the
+  existing `p9_wstat` and `p9stat_read()` interface. Its independent
+  application and compilation confirm that neither sibling is a
+  prerequisite.
 
-**Step 2.1.** One file, `fs/btrfs/inode.c`, function
-`btrfs_truncate_block()`. About 16 lines added: a comment and one call.
-Single-file surgical change.
+### Phase 4 — Mailing list and reports
 
-**Step 2.2.** Before, once the function decided the head or tail block
-actually needed zeroing, it went straight to space reservation, folio
-allocation, and `btrfs_folio_set_dirty()`. After, it calls
-`inode_dio_wait(&inode->vfs_inode)` first. Early exits for fully aligned
-ranges are unchanged, so the wait runs only when a partial block will be
-zeroed and dirtied.
+- **4.1 Record:** `b4 dig` identified v3 patch 3/3. Its patch-ID search
+  encountered an archive error, then the author-and-subject search found
+  the submission. `b4 dig -a` found v2 and v3. The v3 cover letter also
+  identifies v1 and says the legacy patch first appeared in v3. A newer-
+  revision check found no later submission. Schoenebeck raised the
+  specific compatibility question of using `PATH_MAX` for legacy mounts.
+  Martinet retained `NAME_MAX`, reported that `stat` failed on the long
+  names he tried, and adopted the per-record initialization of `over`.
+  The recorded exchange contains neither a formal NAK nor a stable
+  nomination. [Original submission](https://lore.kernel.org/all/20260918
+  024851.51229-4-853555@gmail.com/) · [Reviewer’s
+  concern](https://lkml.iu.edu/2609.2/07825.html) · [Maintainer’s
+  reply](https://lkml.iu.edu/2609.2/16369.html)
+- **4.2 Record:** `b4 dig -w` confirmed that all three listed
+  maintainers, Schoenebeck, and the `v9fs`, `linux-fsdevel`, `netdev`,
+  and `linux-kernel` lists were included. Schoenebeck reviewed the
+  cutoff in discussion. His formal `Reviewed-by` trailers appear on
+  patches 1 and 2.
+- **4.3 Record:** The candidate’s `Link:` leads to Schoenebeck’s
+  suggestion to cover legacy 9p. The related WSL report documents one
+  reporter seeing an incomplete directory listing and `getdents64()`
+  returning `EIO` on a **257-byte** name. That report concerns the
+  fixed-size `.L` decoder addressed by patch 1. It does not establish a
+  legacy `EIO` at 257 bytes. Legacy incidence remains unknown. [Original
+  suggestion](https://lore.kernel.org/all/3910569.MHq7AAxBmi@weasel/) ·
+  [WSL report and syscall
+  trace](https://github.com/microsoft/WSL/issues/41192)
+- **4.4 Record:** The cover letter explicitly separates the legacy
+  behavior change. Patch 1 removes the `.L` fixed-buffer copy, patch 2
+  filters `.L` names, and patch 3 filters legacy names. [Series cover le
+  tter](https://lkml.rescloud.iu.edu/hypermail/linux/kernel/2609.2/06485
+  .html)
+- **4.5 Record:** Stable-list searches by subject and commit ID did not
+  establish a separate technical objection or nomination. The direct
+  stable archive returned HTTP 403, and mirror searches were
+  inconclusive. The absence of stable-specific discussion is
+  **unverified** and carries no weight in the verdict.
 
-**Step 2.3.** Synchronization fix. In-flight async direct IO still owns
-`i_dio_count` until `iomap_dio_complete()` has tried to invalidate the
-page cache and then called `inode_dio_end()`. Waiting drops that count
-to zero before the folio is dirtied, so completion no longer fails
-invalidation and records `wb_err`.
+### Phase 5 — Code semantics
 
-**Step 2.4.** The change matches the documented `inode_dio_wait()`
-contract: callers already hold `i_rwsem`. Shrinking truncate in
-`btrfs_setsize()` already uses the same wait. The new call sits before
-extent locks, folio locks, and transaction start.
-`btrfs_finish_ordered_extent()` only takes `ordered_tree_lock` and
-queues work; invalidation takes `address_space.i_mmap_rwsem`, which is
-not btrfs's own `i_mmap_lock`. A DSYNC `generic_write_sync()` runs after
-`inode_dio_end()`, so it blocks on the inode lock instead of nesting
-under the wait. Regression risk is low.
+- **5.1 Record:** `v9fs_dir_readdir()` is the sole modified function. I
+  used source inspection and `git grep` because semcode was unavailable.
+- **5.2 Record:** Its sole registration is
+  `v9fs_dir_operations.iterate_shared`. `v9fs_init_inode()` selects that
+  operations table for a directory on a non-`.L` session. The VFS
+  invokes it in the directory reader’s process context. [Operations
+  registration](/home/sasha/linux-cve/fs/9p/vfs_dir.c:251) · [Protocol
+  dispatch](/home/sasha/linux-cve/fs/9p/vfs_inode.c:313)
+- **5.3 Record:** `p9_client_read()` fills the directory buffer.
+  `p9stat_read()` decodes the record and returns the bytes consumed. Its
+  string decoder reads a 16-bit length, allocates `len + 1`, and appends
+  a NUL. Thus `strlen(st.name)` can exceed both local thresholds for a
+  record that fits the negotiated transfer. `dir_emit()` calls the
+  actor, and `p9stat_free()` releases the decoded strings. [String
+  decoder](/home/sasha/linux-cve/net/9p/protocol.c:304) · [Stat
+  decoder](/home/sasha/linux-cve/net/9p/protocol.c:719) · [Actor
+  dispatch](/home/sasha/linux-cve/include/linux/fs.h:3606)
+- **5.4 Record:** The relevant chain is `getdents64()` → `iterate_dir()`
+  → `v9fs_dir_readdir()` → `dir_emit()` → `filldir64()` →
+  `verify_dirent_name()`. A process with read access to an existing
+  mount can reach it through an ordinary directory read. `iterate_dir()`
+  copies `ctx->pos` back to the file position, which accounts for the
+  repeatable failure on the same entry. [Directory dispatch and position
+  handling](/home/sasha/linux-cve/fs/readdir.c:87)
+- **5.5 Record:** The sibling `.L` iterator uses `p9dirent_read()`,
+  whose local implementation copies into `d_name[256]` and can fail
+  earlier. The closest matching local policy is `v9fs_vfs_lookup()`
+  itself, which explicitly rejects components above `NAME_MAX`. [Sibling
+  decoder](/home/sasha/linux-cve/net/9p/protocol.c:768) · [Lookup
+  limit](/home/sasha/linux-cve/fs/9p/vfs_inode.c:729)
 
-## Phase 3: Git history
+### Phase 6 — Local-tree applicability
 
-**Step 3.1.** On `v7.3.6`, the insertion point is the fall-through after
-`need_truncate_head` / `need_truncate_tail`. That control flow comes
-from Qu Wenruo's `8e4f21f2b13d6c` (26 Apr 2025). Partial-block zeroing
-itself is much older (`btrfs_truncate_block()` dates to 2007). The
-missing wait is the bug, and that code is in this tree.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`; the Makefile
+  reports `7.3.6`. The actual checkout contains the unconditional
+  `dir_emit(ctx, st.name, strlen(st.name), …)` and both relevant VFS
+  thresholds. [Local emission](/home/sasha/linux-
+  cve/fs/9p/vfs_dir.c:135) · [Limit definitions](/home/sasha/linux-
+  cve/include/uapi/linux/limits.h:12)
+- **6.2 Record:** The candidate passed `git apply --check` against the
+  working tree and index. I also applied it with zero fuzz to a
+  temporary copy of the `HEAD` file and compiled `vfs_dir.o` with the
+  checkout’s configured x86-64 kernel build. No backport adjustment was
+  needed.
+- **6.3 Record:** The path-limited name-length history search led back
+  to the lookup fix. Inspection of the current iterator confirmed that
+  no equivalent legacy enumeration fix is present.
 
-**Step 3.2.** No `Fixes:` tag. The upstream commit is `43a288219c8f`,
-committed by David Sterba. `git merge-base --is-ancestor 43a288219c8f
-v7.3.6` is false, so 7.3.6 does not already contain it.
+### Phase 7 — Subsystem context
 
-**Step 3.3.** Recent `fs/btrfs/inode.c` history on this tree is
-unrelated btrfs fixes. Nothing else has to land first. v1 of the patch
-waited in `btrfs_cont_expand()`; v2, which was committed, moved the wait
-into `btrfs_truncate_block()` so punch hole and zero range are covered
-too. Standalone.
+- **7.1 Record:** **IMPORTANT, filesystem-specific.** The change is in
+  the 9p filesystem client. Its scope is directory enumeration on legacy
+  protocol mounts. [9p configuration](/home/sasha/linux-
+  cve/fs/9p/Kconfig:2)
+- **7.2 Record:** The last 20 commits under `fs/9p` and `net/9p` show
+  active maintenance, including inode, Xen, and USB transport fixes. The
+  separate history of `vfs_dir.c` shows that the unchecked name emission
+  predates this recent work.
 
-**Step 3.4.** Filipe Manana is a long-time btrfs developer. Qu Wenruo
-reviewed it. David Sterba (`MAINTAINERS`, BTRFS FILE SYSTEM) merged it.
+### Phase 8 — Impact and risk
 
-**Step 3.5.** `inode_dio_wait()`, `iomap_dio_complete()`, and
-`file_check_and_advance_wb_err()` all exist on `v7.3.6`. The hunk
-context matches `v7.3.6:fs/btrfs/inode.c` exactly. No prerequisite
-commit.
+- **8.1 Record:** Affected users are readers of 9P2000 or 9P2000.u
+  directories. The local configuration enables both `CONFIG_9P_FS` and
+  `CONFIG_NET_9P`.
+- **8.2 Record:** The trigger is a server-supplied, decodable directory
+  record with an overlong name. An unprivileged reader can encounter it
+  on an accessible mount. The result depends on the name length and
+  record order. Production frequency on legacy mounts is unverified.
+- **8.3 Record:** **MEDIUM severity.** At 4096 bytes and above, ordinary
+  sequential enumeration cannot reach later valid entries. For 256–4095
+  bytes, callers can receive names that fail 9p lookup. The demonstrated
+  harm is incomplete or unusable directory output.
+- **8.4 Record:** The benefit is substantial for an affected directory,
+  and implementation risk is low. The compatibility cost is concentrated
+  in the 256–4095-byte range. I give greater weight to recovering later
+  valid entries because the position failure is demonstrable and lookup
+  already enforces the same 255-byte boundary.
 
-## Phase 4: Mailing list
+### Phase 9 — Stable decision
 
-**Step 4.1.** `b4 dig` found the series:
-- v1 (19 Nov 2026): wait inside `btrfs_cont_expand()` — https://patch.ms
-  gid.link/a6b31fe34ababf35e0d9577589890ad637b09e20.1795104168.git.fdman
-  ana@suse.com
-- v2 (19 Nov 2026): wait moved to `btrfs_truncate_block()` — https://pat
-  ch.msgid.link/4881e4e5790a35e6e14af30198f4c83ae063dd6a.1795106352.git.
-  fdmanana@suse.com
+- **9.1 Record:** Evidence for backporting includes the local failure
+  path, successful boundary and retry tests, clean standalone
+  application, successful object compilation, and the maintainer’s
+  consideration of the compatibility issue. Evidence against is the loss
+  of visibility for previously listed names. Unresolved items are legacy
+  field incidence, end-to-end testing on a mounted legacy server, and
+  independent stable-list feedback.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable-kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-v2 is what was committed. The commit subject was updated to name
-`btrfs_truncate_block()`. Qu Wenruo replied the next day with `Reviewed-
-by:` and no changes requested. No NAKs and no stable nomination in the
-thread.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Patched object compiled.
+Isolated execution of the actual iterator tested boundaries, offset
+advancement, retry, EOF, and balanced frees. |
+| Fixes a real user-visible bug | PASS | The old iterator repeatedly
+stops on the same record and cannot enumerate a following valid entry. |
+| Important issue | PASS | A single record can prevent completion of a
+directory listing. This is a functional filesystem failure of medium
+severity. |
+| Small and contained | PASS | One function, one file, +12/−3. |
+| No new feature or API | PASS | The change filters records within the
+existing iterator and preserves its interface. |
+| Applies to this tree | PASS | Working-tree and index checks, zero-fuzz
+application, and object build succeeded. |
 
-**Step 4.2.** Recipients were the author and `linux-
-btrfs@vger.kernel.org`. The maintainer committed it.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  filesystem correctness fix.
+- **9.4 Record:** Backport the candidate as submitted to v7.3.6. The
+  other two series commits are unnecessary for this legacy fix.
 
-**Step 4.3.** The sashiko.dev link is a JavaScript app; the report body
-did not come back from a plain fetch. The failure mode in the message
-matches the code: `dio_warn_stale_pagecache()` in `mm/filemap.c` calls
-`errseq_set(&filp->f_mapping->wb_err, -EIO)` and logs "Possible data
-corruption due to collision with buffered I/O". `btrfs_sync_file()` on
-`v7.3.6` returns that error from `file_check_and_advance_wb_err()`.
+### Verification
 
-**Step 4.4.** Two revisions, one patch. v2 is self-contained and is the
-merged version.
-
-**Step 4.5.** No stable-list discussion showed up in the thread. Lore
-search via the page fetcher returned 403, so a separate stable-list
-search was not completed. Nothing in the review argues against a
-backport.
-
-## Phase 5: Call paths
-
-**Step 5.1.** The only modified function is `btrfs_truncate_block()`.
-
-**Step 5.2.** Callers on `v7.3.6`, all in process context and under
-`i_rwsem`:
-- `btrfs_cont_expand()` from expanding `btrfs_setsize()`
-  (`do_truncate()` holds `inode_lock`), extending writes
-  (`btrfs_write_check()`), fallocate, and clone
-- `btrfs_fallocate()` and `btrfs_punch_hole()` (`btrfs_inode_lock()`,
-  which takes `inode_lock`)
-- `btrfs_zero_range()` from fallocate, same lock
-- `btrfs_truncate()` for a shrinking truncate, which already called
-  `inode_dio_wait()` in `btrfs_setsize()` before this
-
-Reflink reaches `btrfs_cont_expand()` only after
-`btrfs_remap_file_range_prep()` → `generic_remap_file_range_prep()`,
-which already waits (`fs/remap_range.c`). A second wait there is
-redundant.
-
-**Step 5.3.** After the wait, the function reserves data and metadata
-space, gets and locks the folio, waits for writeback and ordered
-extents, then zeroes and dirties the partial block.
-
-**Step 5.4.** Reachable from `truncate`, `fallocate`
-(`FALLOC_FL_PUNCH_HOLE` and `FALLOC_FL_ZERO_RANGE` included), and
-extending writes. Any task that can write the file can race those with
-`O_DIRECT` `IOCB_NOWAIT`/async writes. `v7.3.6` `btrfs_dio_write()` uses
-`__iomap_dio_rw()` without `IOMAP_DIO_NO_INVALIDATE`. Async completion
-returns `-EIOCBQUEUED`, then `iomap_dio_complete()` invalidates and only
-then calls `inode_dio_end()`.
-
-**Step 5.5.** The same wait is already used for shrinking truncate and
-for reflink prep. This closes the expanding and hole-punch paths that
-were missing it.
-
-## Phase 6: This tree
-
-**Step 6.1.** `v7.3.6` `btrfs_truncate_block()` does not call
-`inode_dio_wait()`. Expanding `btrfs_setsize()` calls
-`btrfs_cont_expand()` with no direct-IO wait; the shrinking side does
-wait. `iomap_dio_complete()` and `dio_warn_stale_pagecache()` on this
-tag match the race. The bug is in this tree.
-
-**Step 6.2.** The pre-fix source at the tag matches the v2 hunk context.
-Clean apply. No conflicting local edit of this sequence.
-
-**Step 6.3.** No other commit on this tree adds that wait. Upstream
-`43a288219c8f` is not an ancestor of `v7.3.6`.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Filesystem, btrfs. Important: every btrfs user, not every
-kernel user.
-
-**Step 7.2.** Actively maintained through 7.3. The missing wait is in
-long-standing truncate/fallocate code, not in something added after
-7.3.6 branched.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Btrfs files that mix async direct writes with fallocate,
-an expanding truncate, punch hole, zero range, or an extending write
-that must zero a partial block. Databases and VM images do this.
-
-**Step 8.2.** Needs an unaligned head or tail block plus an in-flight
-async direct write whose completion invalidates that folio. A user who
-can write the file can trigger it. No extra privilege.
-
-**Step 8.3.** Failure is not an oops. It is a critical dmesg warning,
-`wb_err` set to `-EIO`, and the next fsync failing. Invalidation failed
-because the folio was dirty, which is the stale-page-cache collision the
-warning calls possible data corruption: a later writeback of the zeroed
-folio can overwrite the direct-IO data, or a buffered read can return
-the cache instead of what direct IO wrote. Severity: high.
-
-**Step 8.4.** Benefit is high for anyone who hits it: fsync stops
-returning a false I/O error and the page cache is not dirtied under an
-in-flight direct write. Risk is low: one wait, only on the partial-block
-path, under a lock the API already requires, same pattern as the shrink
-path already in this tree.
-
-## Phase 9: Synthesis
-
-For backporting: a real user-visible fsync `-EIO`, a stale-page-cache
-warning that documents data-corruption risk, a one-call fix, maintainer
-review, and the bug present on 7.3.6 with a clean context match.
-
-Against: no `Tested-by` tag, and the trigger is a race rather than every
-truncate. The race is the one the reporter hit, and the wait is the same
-primitive this filesystem already trusts for shrinking truncate.
-
-The bug-tracker page body itself was not readable (client-rendered). The
-kernel side of the report was checked in this tree.
-
-Stable rules:
-1. Obviously correct and tested: PASS. The wait covers
-   `inode_dio_end()`, which runs only after post-direct-write
-   invalidation. Reviewed by Qu Wenruo and merged by David Sterba. No
-   separate `Tested-by`.
-2. Fixes a real bug: PASS. Reported race; fsync returns `-EIO`.
-3. Important: PASS. False fsync failure and a failed page-cache
-   invalidation after direct IO (high).
-4. Small and contained: PASS. One call in one function.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS. `v7.3.6` has the buggy function and the
-   same surrounding lines.
-
-Not a device-id, quirk, devicetree, build, or documentation exception.
-It is a straight filesystem race fix.
-
-`inode_dio_wait()` in `btrfs_truncate_block()` stops async direct IO
-completion from seeing a folio that this function just dirtied. On 7.3.6
-that race still turns the next fsync into `-EIO` and logs a stale-page-
-cache warning. The patch is small, uses a lock the callers already hold,
-and applies as written.
-
-Verification:
-- [Phase 1] `git show -s 43a288219c8f` and `4edd2c9ab94b`: subject,
-  Link, Reviewed-by Qu Wenruo, SOB Filipe Manana and David Sterba. No
-  Fixes, Cc stable, Tested-by, or syzbot.
-- [Phase 2] Diff is `inode_dio_wait(&inode->vfs_inode)` in
-  `btrfs_truncate_block()` after the head/tail alignment checks and
-  before `block_start` reservation. Working-tree lines 5066–5080 match
-  that.
-- [Phase 2] `mm/filemap.c` `dio_warn_stale_pagecache()` calls
-  `errseq_set(&filp->f_mapping->wb_err, -EIO)` and prints the stale-
-  page-cache critical message. `fs/btrfs/file.c` `btrfs_sync_file()`
-  returns `file_check_and_advance_wb_err()`.
-- [Phase 2] `fs/iomap/direct-io.c` `iomap_dio_complete()` invalidates,
-  then `inode_dio_end()`, then optional `generic_write_sync()`.
-  `inode_dio_wait()` documents that it must run under `i_rwsem`.
-- [Phase 3] `git blame -L 5088,5105 v7.3.6 -- fs/btrfs/inode.c`:
-  alignment logic from `8e4f21f2b13d6c` (2025), no dio wait. `git merge-
-  base --is-ancestor 43a288219c8f v7.3.6` exit 1.
-- [Phase 3] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6.
-- [Phase 4] `b4 dig -c 43a288219c8f -a`: v1 wait in
-  `btrfs_cont_expand()`, v2 wait in `btrfs_truncate_block()`. `b4 dig
-  -w`: To `linux-btrfs`. Mbox: Qu Wenruo `Reviewed-by`, no NAK.
-- [Phase 4] curl of the sashiko.dev URL returned only the app shell.
-  Report narrative not independently read.
-- [Phase 4] Lore page fetch returned 403. Stable-list search not
-  completed.
-- [Phase 5] `git grep btrfs_truncate_block v7.3.6 -- fs/btrfs/*.c`:
-  inode.c cont_expand and shrink truncate; file.c punch hole, zero
-  range, fallocate. `do_truncate()` takes `inode_lock` before
-  `notify_change`. `btrfs_inode_lock()` takes `inode_lock`.
-  `generic_remap_file_range_prep()` calls `inode_dio_wait()` before
-  clone.
-- [Phase 5] `v7.3.6` `fs/iomap/direct-io.c` has `inode_dio_begin` and
-  returns `-EIOCBQUEUED`. `v7.3.6` `fs/btrfs/direct-io.c` dio flags are
-  `IOMAP_DIO_PARTIAL | IOMAP_DIO_FSBLOCK_ALIGNED` plus optional
-  `IOMAP_DIO_BOUNCE`, not `IOMAP_DIO_NO_INVALIDATE`.
-- [Phase 6] `git show v7.3.6:fs/btrfs/inode.c` `btrfs_setsize()`: expand
-  path calls `btrfs_cont_expand()` with no `inode_dio_wait`; shrink path
-  calls `inode_dio_wait()` after `truncate_setsize()`.
-- [Phase 6] `v7.3.6` `btrfs_sync_file()` line with
-  `file_check_and_advance_wb_err` confirmed.
-- [Phase 7] `MAINTAINERS` BTRFS FILE SYSTEM maintainer is David Sterba.
-- [Phase 8] Failure mode checked in code: warning plus mapping `wb_err`
-  `-EIO` surfaced by fsync. Not a panic path.
-- UNVERIFIED: full text of the sashiko.dev report; any stable-list
-  thread beyond the linux-btrfs review.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked repository root, `HEAD`, `git describe HEAD`, and Makefile
+version. Located the candidate by subject with a path-limited history
+search and read its full Git message and trailers. The matching project
+directory had no `memory/` index. |
+| 2 | Read the complete patch, `--numstat`, and the local iterator
+around all three hunks. `git diff --check` passed. Traced the free,
+early return, and three position updates. |
+| 3 | Blamed the emission, lookup check, and VFS validation lines. Read
+the introducing and conversion diffs and checked ancestry against
+release tags. Examined the last 20 file commits, author history,
+function-name history, series parents, and their ancestry against
+`HEAD`. |
+| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. Retried the initial HTTP 503
+and retrieved the eight-message v3 thread. Read the linked v2
+suggestion, cover letter, reviewer and maintainer replies, and WSL
+issue. `b4 mbox -c` reported no newer revision. Direct web fetches and
+stable-list searches had archive errors; the original review thread was
+recovered through `b4`. |
+| 5 | Used `git grep`, `rg`, and direct reads of the VFS, inode
+operations, 9p iterator, and protocol decoder. Confirmed the caller
+registration, protocol choice, decoder ownership, length checks, syscall
+return semantics, and separate `.L` path. |
+| 6 | Checked the target file against `HEAD`, searched local history for
+related name fixes, dry-applied the candidate against the working tree
+and index, applied it to a temporary copy, and compiled the patched
+x86-64 object. |
+| 7 | Read `MAINTAINERS`, 9p Kconfig, local `.config`, and the last 20
+subsystem commits. Confirmed maintainer roles, configuration, and recent
+activity. |
+| 8 | Ran the original and patched iterator bodies with the checkout’s
+actual `verify_dirent_name()` and mocked record input and actor. The
+original emitted lengths 255, 256, and 4095, then stopped twice at 4096
+at the same position. The patch emitted 255, consumed all three
+oversized entries, retried a following valid entry after the actor
+stopped, and reached EOF on an all-skipped buffer. Mocked allocations
+and frees balanced. This was an isolated test; no mounted-server run was
+performed. |
+| 9 | Read the checkout’s stable rules and confirmed the candidate is in
+upstream history. Weighed the verified enumeration failure against the
+compatibility concern documented in review. |
 
 **YES**
 
- fs/btrfs/inode.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ fs/9p/vfs_dir.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index 4a8fc72fc80de..71c0e5f5f6731 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -5083,6 +5083,22 @@ int btrfs_truncate_block(struct btrfs_inode *inode, u64 offset, u64 start, u64 e
- 	if (!need_truncate_head && !need_truncate_tail)
- 		goto out;
+diff --git a/fs/9p/vfs_dir.c b/fs/9p/vfs_dir.c
+index 733ec42258bc6..d7a8d23db8cd4 100644
+--- a/fs/9p/vfs_dir.c
++++ b/fs/9p/vfs_dir.c
+@@ -85,7 +85,6 @@ static struct p9_rdir *v9fs_alloc_rdir_buf(struct file *filp, int buflen)
  
-+	/*
-+	 * Before zeroing the tail or head of the block, wait for any async
-+	 * direct IO writes in progress to complete, otherwise if they complete
-+	 * after we dirty the folio, they will trigger a warning when trying to
-+	 * invalidate the page cache and call errseq_set() on the mapping (which
-+	 * makes the next fsync fail with -EIO), because the folio is dirty:
-+	 *
-+	 * iomap_dio_complete()
-+	 *    kiocb_invalidate_post_direct_write()
-+	 *       invalidate_inode_pages2_range()
-+	 *       dio_warn_stale_pagecache()
-+	 *          --> calls errseq_set() making next fsync fail
-+	 *          --> triggers warning
-+	 */
-+	inode_dio_wait(&inode->vfs_inode);
+ static int v9fs_dir_readdir(struct file *file, struct dir_context *ctx)
+ {
+-	bool over;
+ 	struct p9_wstat st;
+ 	int err = 0;
+ 	struct p9_fid *fid;
+@@ -125,6 +124,9 @@ static int v9fs_dir_readdir(struct file *file, struct dir_context *ctx)
+ 			rdir->offset = ctx->pos;
+ 		}
+ 		while (rdir->head < rdir->tail) {
++			bool over = false;
++			size_t namelen;
 +
- 	block_start = round_down(offset, blocksize);
- 	block_end = block_start + blocksize - 1;
+ 			err = p9stat_read(fid->clnt, rdir->buf + rdir->head,
+ 					  rdir->tail - rdir->head, &st);
+ 			if (err <= 0) {
+@@ -132,8 +134,15 @@ static int v9fs_dir_readdir(struct file *file, struct dir_context *ctx)
+ 				return -EIO;
+ 			}
  
+-			over = !dir_emit(ctx, st.name, strlen(st.name),
+-					QID2INO(&st.qid), dt_type(&st));
++			namelen = strlen(st.name);
++			if (namelen > NAME_MAX) {
++				p9_debug(P9_DEBUG_ERROR,
++					 "skip dentry: name length %zu > NAME_MAX\n",
++					 namelen);
++			} else {
++				over = !dir_emit(ctx, st.name, namelen,
++						 QID2INO(&st.qid), dt_type(&st));
++			}
+ 			p9stat_free(&st);
+ 			if (over)
+ 				return 0;
 -- 
 2.53.0
 
