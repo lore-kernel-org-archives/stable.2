@@ -1,74 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797867602;
-	b=ekhFytqrbyQHiZg1vyIFXt+1tTQlYGqiE+P8/1IGMLGfHYC1ZRBpqp0ag/MbnRTSl7d2
-	 DsZTsH9buMmCgdaj2odd4CfuP0Wj64TCGrxNeK1/OKF0kmcDlfzC0Za+UMNJuSFjJsqPH
-	 SvlJLehOGXPvLLuZ9qtCFM7HkSjnXnqALhI9WhzJpotspRYLgAZdQvuyxovIXqRKUnehx
-	 9QO/3i+bdkhVMow6h4NEyphtnY81tJEQNfShwAm08ApoNm0KDc35AyYe/XMpgbyTkzauu
-	 Sibu1iGnjd9Apf0ppVDIYcNOCU1k93c0WoQm9szyfIlDdSRD4rngsej04q8oBdLxrlQ==
+	t=1797867722;
+	b=nI4kYOMFGACGtlVfhShJ7cGC6lCkN0Stifv8VaM/G+75hU9HBJ8tZ4mRVEUEvTg3n+gg
+	 yr6rYCLQKU8BlgPVrZOfCSB/3v1PJCCNXrO8TloIX8A77J4gdGkBN+5j+1Ksgf/5kepHv
+	 el/6nJkHIencpfGuHFODpRnMiQUQdj0DFK9YQ4U3MLs1b+aPorAM6TBHOucvpZQOkeGXi
+	 mrc7Y8MzTYrUpZflwN9A/upRej71BEGNf6KLzVqz/eTcshshtwuXUXon72p8FVSBYBUXY
+	 vESP1MFik6UgJFwZMTjnp61bw9Zg/GqdmbgaIvc0c8y5KpQNhfeooUYxtNWJIDdHYQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797867602;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=v9+g8CmRE2FJnyLHHTOYTs7IPLCuRnbR7CZV++9yJMk=;
-	b=zPvouQ5RGHa5uFYcpY4tj0/uLId/sCxgFllcfa4KSUSYa5eecVl6ov2DTjeUo/qao7P2
-	 uITy662yYV/nJveXXrwa9xl4gP5L2T5MwIKMckYMmr0ZmYLdU6TQ7LcBohN03eVmXBBQP
-	 7mIYM+kq+ZhlJ6+ADhH1wKfsbEk1ZLoRzI1veK7QgHqqomZNwI9YGaRirk9CPw6xrmdig
-	 fvCgI8/0IfZiTvHlmGyhQ20mC0NskbXhhXkNq4PiGHQstPkODRt1L4Rp/mKBI65kX8YSc
-	 Ts/5BfgPMDy02nA4pXBDRqlkh+74tTjJVb7B+ABmEgLUwvEGlK+8FYjigaHcWWDZy4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797867722;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=bgIvwFt3pbJauqAeKtRgU+OHBrV7mt/29INfws6u0EQ=;
+	b=4KEtkofJOtzx62JZWDum9qKI9NeliBDdXd5p0FYiYp1tVmnkEESPrhmc/MRoxhX3Od4W
+	 DkRpF9f0QmyfkEZlanmjojduf7l8w/IvpyhJcKVyMhgtyZhBKQk4+iF1zGBuaoOD5TaDB
+	 /GPV3e4UeI7U/PZ7xa8rKGYWQfc9SuP8ucPMHFExrvzDuku+Ket95HoZSXyehTjDTmHZJ
+	 oM/ZYWp7VrGcppoqbJnBqbtd1ebp2a+DO6HKFDwl79jJm/JN4CJ0qwYQEKJvYu+eVDKAY
+	 h4JFDz54KM861YZxFozKte6rUejA1I4R4xSkC89tTOOfT40XoLnEaogMUMA3UputUHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ESEtd42h;
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fPBvu4LX;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RMUw7T8A;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B89606A687
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 15:40:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48B89606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26539606A334
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 15:42:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26539606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ESEtd42h
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b9c4f48a79so1940803a91.2
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 07:40:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fPBvu4LX;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RMUw7T8A
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFRVfi405800
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 15:41:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=bgIvwFt3pbJauqAeKtRgU+
+	OHBrV7mt/29INfws6u0EQ=; b=fPBvu4LX/ByJ2UGth9oLLtETz+tOaSwaJF7n3F
+	unJn9Tgpn/mmaPHVpaeVgpzv69rYvlnHzoRdO1ZrcHprcgNm8IfvVhNJ3RkkgC7I
+	Dld2bQuf5CEJbHJVmccurZrwzJiHoO+Lo+n5dA9gaNVq0FpWE/z0Hiahc/0YwdMD
+	sKRGV2q4HZt+uJy5dSgpSFal6s91wbYCvgc3OTWYSp2ez7Z1wF69IrbaiW96Ccax
+	HxNfgMiCZQ5qBbzfYtuCfQQCco+hJ/4ZUR3EgbjvbbhCYzN7OuwlabIoYDvPweSc
+	ZAbAd4FxxUCcw9g07bA+aQPQ3xv/VrnpFs3sqcLUTsEv52JA==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpxg6swj4-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 15:41:59 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9531089004bso59712885a.0
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 07:41:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797867601; x=1798472401; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=v9+g8CmRE2FJnyLHHTOYTs7IPLCuRnbR7CZV++9yJMk=;
-        b=ESEtd42hI6pE1JIkQSMerM5gtjMiNwLBnWZRHFpUoPGmjRpKFS8WIcbKND3rHzs11R
-         nhy0zkrS856DNbFeivesdKuP6XrKi2G1YKMV514dH+6ki3QrkhvsFXrOc5DamW42qbaD
-         dGUV174PWEjvy/rBhEGIH68F2/zw+aWsa+w4ZlBogzizJylkIinOZhhZdCdCnuH3hsU3
-         0n6AdfVzVEcvXJ/jFta54SWETkUF4ZH66z/sqmG68dhV5baL+uH5Kcz53xFMrURuRobj
-         qcCV73vmNKHqHUXreuKttqPHCh3jjh5TU7vdildZIMSsLTnah6skjUMkg5RpfewFlPKU
-         Qv4A==
+        d=oss.qualcomm.com; s=google; t=1797867719; x=1798472519; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=bgIvwFt3pbJauqAeKtRgU+OHBrV7mt/29INfws6u0EQ=;
+        b=RMUw7T8AWDmg0YBeu8og0YtmsUMCrAwDgcn09BjC2wVsI8iXq5HORdAyrJy4TAqtJ0
+         ZA2V6VaSQkmv997cNhQCsxQAsPrxukAOsrPXvIPwE0hTr2qvje8gKWSvYdGQp/EwLQ9u
+         lLHlUtbFm55cMc/E19pOjrPdj55/MwwFWfC2sUm1u7OizaTj1DMZaibWvI/3pTILNULp
+         VmsBzqZuelOoP6t1jveai312LVQmoIc+HFPJcS1WtJyIoZLm71Wz1P/8MY/ykx5X3/Kk
+         uvy1DkEozBIodBYTmcuH/LAI5wGzDPBw0gGQTwjz16dp372FLpSDO+8AUOkgHM/phgBk
+         jdIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797867601; x=1798472401;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=v9+g8CmRE2FJnyLHHTOYTs7IPLCuRnbR7CZV++9yJMk=;
-        b=vl55x/HWbrBiCYuS/xLNSmxnB5ZGO7ZeI8satJ/7fHIoX1+XfWFP4PyQ0KFkaAyO3h
-         Cu+8aKHiu0OOdVqrrAbvuXga+p4MYmtGA33q/GDH4UlF/oBKPjCNpoKgf6fKYHbAcJhI
-         Mlqz4j0q/vHemnNVORFDbr70pkCwNRr8FNwOaEhrNYr/xwXQkOwUVk3DpFRzoju99UBp
-         hBrk8M1zc9KaGT6sI0lPLFTkxpRcYQdwZZ4CyCbx3KLqmdqi9DSDySZXD5YWcQ8Elp0A
-         JjsLiPpIHKKSMAPEvCIRvV8uOKM9WkNqX5n4CnpXMyzfR4Ms264gTJvpucp6z1tRecdd
-         KFBA==
-X-Forwarded-Encrypted: i=1; AL+hErFqT2Klw6gtld1KSo3kn7N5IJRKS4IQReHAyOQNiII1dzg6it7oFKYXOqlfg31+Wdu0+g561dI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEn77KosxWxFX/CGWvqy3xSE2hGanz7l+tUKzpods5PT2aCyw0x
-	wwuuog9oCFYG57VEIjmL3TEuMRfe7srLLThgIl9XyvRzUlQuaOvIXGwTBCAIJ9NYUF54KhbLrci
-	J8408Tw==
-X-Received: from pjpe19.prod.google.com ([2002:a17:90a:9a93:b0:3b9:8687:ae8b])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4c8e:b0:3b9:ba40:2815
- with SMTP id 98e67ed59e1d1-3b9ba402881mr5867851a91.53.1797867600475; Mon, 21
- Dec 2026 07:40:00 -0800 (PST)
-Date: Mon, 21 Dec 2026 07:39:59 -0800
-In-Reply-To: <20261220194038.58967-2-ndokutovich@gmail.com>
+        d=1e100.net; s=20260707; t=1797867719; x=1798472519;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=bgIvwFt3pbJauqAeKtRgU+OHBrV7mt/29INfws6u0EQ=;
+        b=hxJppwjMO8Tr4wuUGS5zXcp4dU4J4DxwbIhiQJusHd6/iZo3W94XE3m2IcPjlp3dya
+         uxSMgA57kcUtlJO5Mh5AsHxE7hGagyy7B4LfQ5hIBSRCyXC50BQz4BqwKAWgZ9cVy44r
+         LijY2iCN0IY6fOpI42jZSFkU90F3nCjhBcxflqBsKGD1Yq0hrOgg0JYC+qpvpdM9PZDc
+         2T8ocU2Vc0XjZ8Kfxorpl/EvtnahoHfxPGcEtysJgxhWnbcQIk8HP7XTByYAYRy9xIIq
+         ua+vpZz7SnotutLWi/elBxg/eq7sKsFlc1zK0VDNX/GwP2z1lwfxKCgGmKGFPHevzeUe
+         /s4A==
+X-Forwarded-Encrypted: i=1; AL+hErElwJWfrVzgMLs0WMSRbhybNtZTom5JExB5w+ilwpIv3wk/k4jbYHQ1qEFzXzSiACT8G6JJ7Iw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvmS1LPosTvWDZRyeCkhg5IbIhr6gZhBFmCzWxtgSfjJyQqbsv
+	JmNVUvVhl91JDRBG94nHcYTzbAb1g7QWM4r/qDeCTcZ4hgwcuakra1+T5DDc61zw3omksWvE1Sr
+	1r/IqcS79fc55wAgNnfm92dgd4OfHmFR9iunQO05FdFNgaudosQynHN/+GYgcnHxGEIU=
+X-Gm-Gg: AZFdTZdHtvBAm2zeJtQ2mVAkjKPWAC3uw79TlOHZOs/E7Gt+OBQuQW+DV1CSbCTfSSU
+	R/DtBdgy/g3XZAqg+QBZnKMOZ6IpFaKyJjXrdRGDf3fBqSk9v3ZaEk1xP3LiRnFRvcvfJPiR1U3
+	yKuyXZCreAFRUkv3XdCN4esWHsuFcRtmtnbtVIwOtuo04PnUMhzr0gyXwSHq7QN2D6DsL8+yrsp
+	vWYe4EwOEmJbxVkXPkxryH9TQAu0h5tfDVc3GZ3SDdLW9XtTm+uPZ2JJqUv2q6Od/q9twlVNWle
+	b6jeihRIKJmZ8f0PJMNdnDbFe6fD3nNXtDy44fPaPwpo6VIq3zwUm2fqDUkkR/MXa0fZvumfSUc
+	Fm9ym3tn+BOmOe30ArAbR3XGUEE4t35clzzABAS6ls0EMSgCmpEu8nkzj0h5Oxb/zTUlqDYaDU9
+	hrcWNEGfRac9raDVieF1Xah7JEVyIiPZyLdjafZKbecHuWZT6tyh7sSZETyVIKu+JjUzSEgTDZ+
+	wBq9kVFL4i6Ww==
+X-Received: by 2002:a05:620a:2812:b0:93f:4a02:ed99 with SMTP id af79cd13be357-955a1c82813mr85507985a.20.1797867718901;
+        Mon, 21 Dec 2026 07:41:58 -0800 (PST)
+X-Received: by 2002:a05:620a:2812:b0:93f:4a02:ed99 with SMTP id af79cd13be357-955a1c82813mr85504585a.20.1797867718473;
+        Mon, 21 Dec 2026 07:41:58 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:e0a:830:450:b245:c39b:c5be:3ca9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm129439895e9.1.2026.12.21.07.41.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 07:41:57 -0800 (PST)
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 16:41:57 +0100
+Subject: [PATCH] media: qcom: camss: Fix frame height clamping for
+ line-based video nodes
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,118 +114,116 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261220194038.58967-1-ndokutovich@gmail.com> <20261220194038.58967-2-ndokutovich@gmail.com>
-Message-ID: <aylITxYzkh1WgA5C@seanjc-mac.roam.internal>
-Subject: Re: [PATCH v3 1/4] KVM: VMX: Report event vectoring error on EPT misconfig
-From: Sean Christopherson <seanjc@google.com>
-To: Nikolai Dokutovich <ndokutovich@gmail.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, weibeu <deepakrajko14@gmail.com>, 
-	regressions@lists.linux.dev, stable@vger.kernel.org
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261221-fix-camss-height-clamping-v1-1-08f4bd28eec4@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBCF4auUWTtgQnHhVaSL6WSSTGnTkqkil
+ N7dqMsP3vsPMKkqBvfugCovNV1Lg7t0wJlKEtTQDP7qb857h1HfyLSYYRZNeUeeadm0JOyjCxS
+ Ixz4KtP9WpY1/7cfwtz3HSXj/BuE8P8LneUZ9AAAA
+X-Change-ID: 20261221-fix-camss-height-clamping-4f1dadacb4fe
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Todor Tomov <todor.too@gmail.com>, Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        stable@vger.kernel.org, Loic Poulain <loic.poulain@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzOCBTYWx0ZWRfXxQdF0pFTVaON
+ 5oMTzlvQNelGxNroHceWBw7PvDrpuTTwtpg0GXjAXRTrEU8jWez+RoT5jbexFUR9M7XBtlIkYiH
+ ezhU4KI/bI9dXkBjY+46BNJWKbFSXRc=
+X-Authority-Analysis: v=2.4 cv=Ev5HPicA c=1 sm=1 tr=0 ts=6b2948c7 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=c92rfblmAAAA:8
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=GDvpT2jtYqnhNENhHWIA:9 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-ORIG-GUID: eKXwpISZYDxMXNpC9XT9rlKJ6XvGxSu7
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzOCBTYWx0ZWRfXwUoCZt/Azsc0
+ d36TykWTxjy2NqzDTqZRbME1ruIEvpE81NWoP+ZS14B8P2SJ3jHiGlqSYnw3XXosQl13KoeV7Zj
+ R7PSwmZS4SvvqXI7svcRy22azT8lAAB5BaqxV3+smv8hp0aYY2PTFyvtaJ4LkXXVKLRy6do1HRq
+ YYNrb1NWkqvkahec1HGVIx0eJwIWubp2WxRpFlJj04Ti6OI3Kv3VjbfYrJKYrZL6c2fBY88YdJh
+ K8/sUn26G2tOdYjXS49o6ko9+U8U8wx/l86bzBuJ5ZjxsyKkkUqGjNrKuJiqmk4CC3E1YW3IkkM
+ cbqA1ODuv6e/kK6oITpov6VdB+uiVfITxwZSvEOj/JVq4GXbOD51vBnwhgcyp4Z24C58VIDiIuS
+ TTP814PJuxNSaNfmAGb2/GNfH913OEDkxC7ZV3TkpKrJYd+cmg54XbWlf4IR5GXmtZVR9gyuY7M
+ JjuDHjoizoDtDMJYNzg==
+X-Proofpoint-GUID: eKXwpISZYDxMXNpC9XT9rlKJ6XvGxSu7
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 suspectscore=0 priorityscore=1501 malwarescore=0 clxscore=1015
+ adultscore=0 lowpriorityscore=0 impostorscore=0 phishscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210038
 
-Please don't spam patches.  Feedback from Sashiko doesn't change the rules on
-posting frequency.
+__video_try_fmt() unconditionally clamps the requested frame height to
+CAMSS_FRAME_MAX_HEIGHT_RDI (8191), while for line-based (PIX) video
+nodes the plane sizeimage is capped to CAMSS_FRAME_MAX_HEIGHT_PIX (4096)
+lines.
 
-On Sun, Dec 20, 2026, Nikolai Dokutovich wrote:
-> handle_ept_misconfig() treats any non-zero return from
-> vmx_check_emulate_instruction() as handled and returns 1, causing KVM to
-> re-enter the guest without clearing the pending event.  This regressed in
-> commit 47ef3ef843c0 ("KVM: VMX: Handle event vectoring error in check_emulate_instruction()"),
-> which made vmx_check_emulate_instruction() return
-> X86EMUL_UNHANDLEABLE_VECTORING when emulation is requested while the CPU
-> is delivering an event and the emulation type includes EMULTYPE_PF.  If an
-> EPT misconfig occurs on an IDT access while vectoring an exception, KVM
-> re-enters the guest with the event still pending, immediately takes the
-> same EPT misconfig exit, and loops in KVM_RUN without returning to
-> userspace.
-> 
-> Do not shortcut through KVM_FAST_MMIO_BUS when
-> vmx_check_emulate_instruction() returns X86EMUL_UNHANDLEABLE_VECTORING;
-> instead fall through to kvm_mmu_page_fault().  This lets
-> handle_mmio_page_fault() resolve stale or zapped MMIO SPTEs first, while
-> an active MMIO SPTE reaches x86_emulate_instruction(), which prepares
-> KVM_INTERNAL_ERROR_DELIVERY_EV and returns 0 so KVM exits to userspace.
-> 
-> Fixes: 47ef3ef843c0 ("KVM: VMX: Handle event vectoring error in check_emulate_instruction()")
-> Reported-by: weibeu <deepakrajko14@gmail.com>
-> Closes: https://lore.kernel.org/regressions/CAMCw+dkFnoSautmGEux9rvUcR7MY+aDLCWN25FfHYBvVmVf6pw@mail.gmail.com/
-> Cc: stable@vger.kernel.org
+A line-based node can therefore accept a height of up to 8191 lines
+with buffers only sized for 4096 lines. As pix_mp->height is later used
+to program the VFE write master, the hardware can DMA past the end of
+the buffer and corrupt memory.
 
-This is not stable material.
+Compute the maximum height once, based on the node type, and use it for
+both the height and the sizeimage clamping.
 
-> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
-> ---
->  arch/x86/kvm/vmx/vmx.c | 15 +++++++++++----
->  1 file changed, 11 insertions(+), 4 deletions(-)
-> 
-> diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
-> index af52568b551b..a6724fcbb6ee 100644
-> --- a/arch/x86/kvm/vmx/vmx.c
-> +++ b/arch/x86/kvm/vmx/vmx.c
-> @@ -6009,16 +6009,23 @@ static int handle_ept_violation(struct kvm_vcpu *vcpu)
->  static int handle_ept_misconfig(struct kvm_vcpu *vcpu)
->  {
->  	gpa_t gpa;
-> +	int r;
-> +
-> +	gpa = vmcs_read64(GUEST_PHYSICAL_ADDRESS);
->  
-> -	if (vmx_check_emulate_instruction(vcpu, EMULTYPE_PF, NULL, 0))
-> +	r = vmx_check_emulate_instruction(vcpu, EMULTYPE_PF, NULL, 0);
-> +	if (r && r != X86EMUL_UNHANDLEABLE_VECTORING)
->  		return 1;
+Fixes: 7b4aff6f8104 ("media: camss: vfe: Support for frame padding")
+Cc: stable@vger.kernel.org
+Link: https://sashiko.dev/#/bug/linux-3a25c105-f8a3-4839-9583-7899449acf5a
+Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+---
+ drivers/media/platform/qcom/camss/camss-video.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Isn't the fix just this?
-
-diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-index 057ff24b8aa5..25f6d74f7170 100644
---- a/arch/x86/kvm/svm/svm.c
-+++ b/arch/x86/kvm/svm/svm.c
-@@ -2036,8 +2036,13 @@ static int npf_interception(struct kvm_vcpu *vcpu)
- 	if ((error_code & PFERR_RSVD_MASK) && !is_guest_mode(vcpu)) {
- 		const int emul_type = EMULTYPE_PF | EMULTYPE_NO_DECODE;
-
--		if (svm_check_emulate_instruction(vcpu, emul_type, NULL, 0))
-+		rc = svm_check_emulate_instruction(vcpu, emul_type, NULL, 0);
-+		if (rc == X86EMUL_UNHANDLEABLE_VECTORING) {
-+			kvm_prepare_event_vectoring_exit(vcpu, gpa);
-+			return 0;
-+		} else if (rc) {
- 			return 1;
-+		}
-
- 		if (nrips && svm->vmcb->control.next_rip &&
- 		    !kvm_io_bus_write(vcpu, KVM_FAST_MMIO_BUS, gpa, 0, NULL)) {
-diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
-index 47608d6f015a..a9084303635f 100644
---- a/arch/x86/kvm/vmx/vmx.c
-+++ b/arch/x86/kvm/vmx/vmx.c
-@@ -6007,16 +6007,21 @@ static int handle_ept_violation(struct kvm_vcpu *vcpu)
-
- static int handle_ept_misconfig(struct kvm_vcpu *vcpu)
+diff --git a/drivers/media/platform/qcom/camss/camss-video.c b/drivers/media/platform/qcom/camss/camss-video.c
+index 678d1cae8dae..02f339ace4a3 100644
+--- a/drivers/media/platform/qcom/camss/camss-video.c
++++ b/drivers/media/platform/qcom/camss/camss-video.c
+@@ -476,6 +476,8 @@ static int video_g_fmt(struct file *file, void *fh, struct v4l2_format *f)
+ static int __video_try_fmt(struct camss_video *video, struct v4l2_format *f)
  {
--	gpa_t gpa;
-+	gpa_t gpa = vmcs_read64(GUEST_PHYSICAL_ADDRESS);
-+	int r;
+ 	unsigned int alignment = video->bpl_alignment;
++	u32 max_height = video->line_based ? CAMSS_FRAME_MAX_HEIGHT_PIX :
++					     CAMSS_FRAME_MAX_HEIGHT_RDI;
+ 	struct v4l2_pix_format_mplane *pix_mp;
+ 	const struct camss_format_info *fi;
+ 	struct v4l2_plane_pix_format *p;
+@@ -494,7 +496,7 @@ static int __video_try_fmt(struct camss_video *video, struct v4l2_format *f)
+ 						  1, 65528);
+ 			sizeimage[i] = clamp_t(u32, p->sizeimage,
+ 					       bytesperline[i],
+-					       bytesperline[i] * CAMSS_FRAME_MAX_HEIGHT_PIX);
++					       bytesperline[i] * max_height);
+ 		}
+ 
+ 	for (j = 0; j < video->nformats; j++)
+@@ -515,7 +517,7 @@ static int __video_try_fmt(struct camss_video *video, struct v4l2_format *f)
+ 
+ 	pix_mp->pixelformat = fi->pixelformat;
+ 	pix_mp->width = clamp_t(u32, width, 1, CAMSS_FRAME_MAX_WIDTH);
+-	pix_mp->height = clamp_t(u32, height, 1, CAMSS_FRAME_MAX_HEIGHT_RDI);
++	pix_mp->height = clamp_t(u32, height, 1, max_height);
+ 	pix_mp->num_planes = fi->planes;
+ 	for (i = 0; i < pix_mp->num_planes; i++) {
+ 		bpl = pix_mp->width / fi->hsub[i].numerator *
+@@ -541,7 +543,7 @@ static int __video_try_fmt(struct camss_video *video, struct v4l2_format *f)
+ 						  1, 65528);
+ 			p->sizeimage = clamp_t(u32, p->sizeimage,
+ 					       p->bytesperline,
+-					       p->bytesperline * CAMSS_FRAME_MAX_HEIGHT_PIX);
++					       p->bytesperline * max_height);
+ 			lines = p->sizeimage / p->bytesperline;
+ 
+ 			if (p->bytesperline < bytesperline[i])
 
--	if (vmx_check_emulate_instruction(vcpu, EMULTYPE_PF, NULL, 0))
-+	r = vmx_check_emulate_instruction(vcpu, EMULTYPE_PF, NULL, 0);
-+	if (r == X86EMUL_UNHANDLEABLE_VECTORING) {
-+		kvm_prepare_event_vectoring_exit(vcpu, gpa);
-+		return 0;
-+	} else if (r) {
- 		return 1;
-+	}
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261221-fix-camss-height-clamping-4f1dadacb4fe
 
- 	/*
- 	 * A nested guest cannot optimize MMIO vmexits, because we have an
- 	 * nGPA here instead of the required GPA.
- 	 */
--	gpa = vmcs_read64(GUEST_PHYSICAL_ADDRESS);
- 	if (!is_guest_mode(vcpu) &&
- 	    !kvm_io_bus_write(vcpu, KVM_FAST_MMIO_BUS, gpa, 0, NULL)) {
- 		trace_kvm_fast_mmio(gpa);
-
+Best regards,
+--  
+Loic Poulain <loic.poulain@oss.qualcomm.com>
 
