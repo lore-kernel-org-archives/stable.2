@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874921;
-	b=VQ/pB30W2V7LksLZ7rN5RkeDYCLBxMczMK6QB5Wh1t2jEwWxYpsZj2KZ9lp60EmY1waj
-	 XJcmlgIKhe+c8FJzbaPYuxsVTsFwsVmGfmjfc7DS6E42b/5E3AC3dWyZlpJJqXNcSDQod
-	 rA2W+gYgK4fo9SQ8YcP4E87GOsiyRHhoFQ132Hs5+sc8WTWRgMiobePSWQFPbXBWwLa4r
-	 5tl7NpXc6TFzAK/me3PRA5zwtDYfmXTwU9+UFwM9hADkLx4xn66xoCtdyVdh7BS4iT2Jl
-	 9Q30Mmw6nJYycalfyxegn/G46miiuOhrpFpokvERZao9jrGv7b9x47komYuYGyarffQ==
+	t=1797874925;
+	b=Uga+amZcUwR6SsEvM/6Bit3KZWBKATa9AkvbB2hgLF6yY+iUdWBOczH3fQMVNkXW5p4D
+	 +59OV1RWfpP3kEckhBpIlAAPif+gt9jL7OJAIQG2Ad5y/+33sQk+JvQC5cVDtYfWVD38w
+	 5e2qZk2XMGOBfPGpaKOENmAayb7wop6QG5F7aEBJZPgeg3WqjMddn8/WxF5LMjvl2gOT2
+	 HIC86GFUAEHn6m9yB18VlKCaOh46p4/M9383ZbNjPCi0PfvkQRZnxOn1OuEDJgA8n9K40
+	 SZVoFGpEuO55tw7SBI/Z3W0kRfZo6u9Gg0SuR612GE6D4K97FoOA/GyVzXfaQebanJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874921;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874925;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=AabJ1Sl5vagCZvXTe2tlTKv2OURxJM4ZAE52vi6aeqM=;
-	b=diITUFFs6Xvb9tQd2javNWEpYwFD4x+/Np9KgscgHIpGN1lCz5Sxjdc8xoLkr8CFxk2I
-	 CzowA4bfUwomO9yZa5eTyClzkGywZn/xTBsFIHz34Z+B7+oJmQ23omXQ/eRrQM9KQagUx
-	 5u710Le3+4J+dN2k1HgGyfg++Rg02t1PEifB+yGSSYTaw5BEUv7SUpGgY2dj0Vq1v26xQ
-	 9S45DiWepUqFREjCCxjox4zUVrdhTUNvZtu8xbdhJNRL5CzkO2ervB67EBkZdBMLiQr0c
-	 en3jCZZBYr3OXZUAm0P+JkYYuzHI8GloXU/YTPmDxDMN9rO8Cjxsqi7AZLDbTdUTkug==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=roTjj2zP7dqt1y95CivHyxk2qufgZ6FqXcrApxhw1m0=;
+	b=ZWgajc6B1hvFE9kvPghbvZFlc/E+83+AIoyMCEnDzMD0yMSYTd8VaV+6LG5ZqrrprIKQ
+	 85nKYRS+N4ph02FgDVsbh/+D+yTPLINhfkZIWmtNVnqO2ulKAz0G+H+ATJPMIJhG2kOGp
+	 vQyHU8YXLCU3QtalW7RRe8JetQvPBJfp9O8e+zre9HnJ4TkGPDhEpgnYhYEp74H+UiYu/
+	 E+5zwZaoIOuTmP+iXScKRZWugzmotjnfU9wmGTadAwLZpG8fMoN6DkKshWWd/zvQVcDRa
+	 s080c+1Y1lEaxieZUvZnpV2P4rt9meJBFNVT8vBRCvYJpMK6MxfMMIjuxg8w5hK3CXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gyxB/xLr";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dF5VLC8l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45D006161BAC;
-	Mon, 21 Dec 2026 17:42:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45EF460C2181;
+	Mon, 21 Dec 2026 17:42:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyxB/xLr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1798B1F000D9;
-	Mon, 21 Dec 2026 17:42:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dF5VLC8l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B58EC1F000DA;
+	Mon, 21 Dec 2026 17:42:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874921;
-	bh=AabJ1Sl5vagCZvXTe2tlTKv2OURxJM4ZAE52vi6aeqM=;
+	s=k20260515; t=1797874925;
+	bh=roTjj2zP7dqt1y95CivHyxk2qufgZ6FqXcrApxhw1m0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gyxB/xLrQQ1Un3AF/Fug/z+ZRapQgq6KpGUyvspb4xeMhZRwYf0trgeNbgP4sIrlY
-	 hxfg4eGrYMJrMsvPU36dkCbX21stHEea3ryLF79tJ9s6VoWHJvq5U59kVPEsTf90TE
-	 qJPo3J8owxp1SmTQGGxxJFgSsJjLt0yLHpOj+VDkGUSJ+j02POH4U+BA3vFFiiEZEN
-	 VgOI4bcPStaXqHqX4YsedWLT2IDGvEj2uWr5BroglawuNxuAHlZ9+I1wL91Kx7tJ+k
-	 Fp4hbW0PrtmglIycIjqxf5a2XSRRPqdYBRChXS2KF2YqR5Y+dWUQRKtffdsPuSzxkE
-	 mlhXwn2bNkfmw==
+	b=dF5VLC8lfz6blUPYwk52gSrumb7FImjLWzlH5SuCdOpLCVFcJJWW3Y7dy8jfk3TSZ
+	 ZUuPS+Q/TUCdP44ki6uTPju3tjae/X/Ywb4SLP/Fx1u2z5WCfq1U7lHumtVRhtzUbf
+	 85DwurO6HYydHYWcOnR3o1/Us7kHrkFnNdQIv6c2bbhnCcSoAI7LXP0O6exi7YLY7y
+	 HKys5qn1blvwjD/ZGxGO9xtr0KuIncif6UhjN4HmV23xngnlGj8qfk3wFTyAyUUY31
+	 uL4KKrb+4+lP3M2RWHfjWKNbexSUIs7T3bsDpJnCfmpCdmVvtyoHTG5u/r3hSqGrsw
+	 gUGf9aiez0Pig==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sophiel Zhou <sophiel@zzy040330.moe>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: usb-audio: Enable native DSD for iBasso Macaron
-Date: Mon, 21 Dec 2026 12:04:14 -0500
-Message-ID: <20261221171316.1184659-939-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: support for another device ID
+Date: Mon, 21 Dec 2026 12:04:16 -0500
+Message-ID: <20261221171316.1184659-941-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,295 +72,186 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sophiel Zhou <sophiel@zzy040330.moe>
+From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 
-[ Upstream commit 326e2cc4a65886d22f9de49a8e484db3d5cf1d29 ]
+[ Upstream commit 80b4900412e06a7b28a196c850f522915aad5836 ]
 
-The iBasso Macaron (USB ID 262a:1a0b) exposes a UAC2 RAW_DATA
-playback altsetting (altset 4, bmFormats 0x80000000, 32-bit
-subslot), but ALSA reports it as SPECIAL without the DSD_RAW
-quirk, preventing native DSD playback.
+Add support of another flavor of AX231.
 
-Add the device to the quirk flags table with QUIRK_FLAG_DSD_RAW.
-This makes the altsetting available as DSD_U32_BE.
-
-Tested with quirk_flags=262a:1a0b:dsd_raw and with the quirk
-enabled through the device table entry. DSD256 playback works.
-
-Signed-off-by: Sophiel Zhou <sophiel@zzy040330.moe>
-Link: https://patch.msgid.link/20261124090051.37375-1-sophiel@zzy040330.moe
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20260923160318.af9e8f9c1548.I1fd3aa97da28065966952c36edcdb99acd5313cb@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `326e2cc4a658` to the checked-out Linux `v7.3.6` tree.** Its
-USB-audio driver reports the iBasso Macaron’s raw playback setting as
-`SPECIAL`, so applications cannot select native DSD. The patch enables
-an existing format quirk for exactly `262a:1a0b`. The author verified
-DSD256 playback on the device, and the backported source compiled
-locally.
+I recommend backporting this to 7.3.y. It's a one-line entry that only
+affects AX231 cards with PCI subsystem ID 0x4294. Without it, the driver
+treats those cards as AX211 and turns on 6 GHz and 160 MHz, which AX231
+hardware doesn't support.
 
-There is one application detail. The committed diff fails a plain `git
-apply --check` because a neighboring Fosi Audio entry is absent from
-`v7.3.6`. A three-way application succeeds cleanly and produces a byte-
-for-byte match with the author’s original submission, which applies
-directly. The Fosi patch is unnecessary.
+## Phase 1: Commit message
 
-### Phase 1 — Commit message
+- **1.1 Subject.** Subsystem `wifi: iwlwifi:`; action "support for
+  another device ID"; it adds a second AX231 subsystem ID.
+- **1.2 Tags.** There is only a Link: tag
+  (`20260923160318.af9e8f9c1548...@changeid`) and the Signed-off-by of
+  Miri Korenblit, the iwlwifi maintainer. There is no Fixes:, Reported-
+  by:, Tested-by:, Reviewed-by: or Cc: stable.
+- **1.3 Body.** "Add support of another flavor of AX231." It names no
+  symptom. The AX231 commit it builds on (1821c068aa5ea) explains why it
+  matters: AX231 is an AX211 variant without 6E and limited to 80 MHz.
+  The subsystem ID is the only way the driver can tell the two apart.
+- **1.4 Hidden fix?** Yes. Without the entry, 0x4294 cards get the wrong
+  configuration (details in Phase 2).
+- Record: hardware identification fix; it adds a device ID to an
+  existing driver.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ALSA: usb-audio`. Action `Enable`. The intent
-is to expose native DSD playback on the iBasso Macaron. |
-| 1.2 Tags | `Signed-off-by: Sophiel Zhou <sophiel@zzy040330.moe>`, the
-`Link:` to the original patch, and `Signed-off-by: Takashi Iwai
-<tiwai@suse.de>` are the complete trailers. The hardware test is
-described in the body. [Original patch](https://patch.msgid.link/2026112
-4090051.37375-1-sophiel@zzy040330.moe) |
-| 1.3 Body | The author reports that playback alternate setting 4
-advertises UAC2 `bmFormats=0x80000000` with a 32-bit subslot. ALSA
-exposes it as `SPECIAL` by default. The author verified DSD256 playback
-both with `quirk_flags=262a:1a0b:dsd_raw` and with the table entry. The
-message gives no affected kernel version. [Upstream commit](https://linu
-x.googlesource.com/linux/kernel/git/tiwai/sound/%2B/326e2cc4a65886d22f9d
-e49a8e484db3d5cf1d29) |
-| 1.4 Hidden fix | “Enable” describes a hardware compatibility fix. The
-DAC already accepts the stream, and the driver already supports the
-format. The missing device match prevents applications from selecting
-it. |
+## Phase 2: Diff
 
-### Phase 2 — Diff
+- **2.1 Scope.** One file,
+  `drivers/net/wireless/intel/iwlwifi/pcie/drv.c`, +1/-0, a new row in
+  `iwl_dev_info_table[]`.
+- **2.2 Before and after.** `iwl_pci_find_dev_info()` searches the table
+  from the last entry to the first. The match must be exact on all 16
+  bits of the subdevice, because `SUBDEV()` sets `subdevice_m_h = 15`
+  and `m_l = 0`.
+  - Before: a GF radio with subdevice 0x4294 skips the AX231 0x0294
+    entry, the AX411 (CDB) entry and the AX210 entry (device 0x2725). It
+    then matches the generic `IWL_DEV_INFO(iwl_rf_gf, iwl_ax211_name,
+    RF_TYPE(GF))` entry.
+  - After: it matches `iwl_rf_ot` / `iwl_ax231_name`.
+- **2.3 Mechanism.** `iwl_rf_ot` is defined as `iwl_rf_hr_80mhz`, which
+  sets `.bw_limit = 80` and leaves 6 GHz support off. `iwl_rf_gf` sets
+  `.uhb_supported = true` and has no bandwidth limit. So today a 0x4294
+  AX231 is driven with 6 GHz and 160 MHz turned on and shows up as
+  "AX211 160MHz". Both configurations use firmware API 100, so firmware
+  loading is not affected.
+- **2.4 Quality.** It is obviously correct and copies the 0x0294 line
+  one row above. The same two-ID pattern already exists for AX221
+  (0x0514 and 0x4514). Only subdevice 0x4294 is affected, so regression
+  risk is close to zero.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `sound/usb/quirks.c`, **2 insertions, 0
-deletions**. It adds one initializer to `quirk_flags_table[]`. No
-function changes. |
-| 2.2 Before and after | During normal probe, the table lookup
-previously found no Macaron entry. With the new entry, it sets
-`QUIRK_FLAG_DSD_RAW`. When the parser examines the raw alternate
-setting, it exposes `DSD_U32_BE` in place of `SPECIAL`. |
-| 2.3 Mechanism | The driver requires both the device quirk and the
-alternate setting’s `fp->dsd_raw` marker. The Macaron’s descriptor
-supplies the latter. The patch supplies the former. [UAC2
-parser](/home/sasha/linux-cve/sound/usb/format.c:60) · [DSD format
-selection](/home/sasha/linux-cve/sound/usb/quirks.c:2113) |
-| 2.4 Quality | The entry matches one vendor/product pair. The raw-
-setting check limits its effect within that device. The patch changes no
-transfer code, locking, allocation, or public interface. |
+## Phase 3: Git history
 
-### Phase 3 — Git history
+- **3.1 Blame.** The 0x0294 line comes from 1821c068aa5ea ("wifi:
+  iwlwifi: add support for AX231"). That commit is in v7.2 and v7.3 and
+  not in v7.1.
+- **3.2 Fixes: tag.** None to follow.
+- **3.3 File history.** Upstream this is 80b4900412e06, first in
+  v7.4-rc1. Later commits touching these files do not change this area.
+- **3.4 Author.** Miri Korenblit, iwlwifi maintainer.
+- **3.5 Dependencies.** It uses `iwl_rf_ot` and `iwl_ax231_name`, both
+  present in v7.3.6 (`iwl-config.h:674`, `cfg/rf-gf.c:63`). `git apply
+  --check` on v7.3.6 succeeds.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `3a572d94bcff` introduced the raw-capable alternate-
-setting marker in the v4.18 development cycle. `68e851ee4cfd` moved
-generic raw DSD detection into quirk flags in the v5.15 cycle. Both are
-ancestors of local HEAD. Blame identifies the mechanism’s history. It
-cannot date when the missing Macaron entry first affected a user. |
-| 3.2 Fixes target | No `Fixes:` trailer identifies a regression-
-introducing commit. |
-| 3.3 Related changes | Local history includes equivalent DSD quirks for
-the ddHiFi TC44C (`c84bd6c810d1`), Cambridge Audio streamers
-(`4e1462e7cd6a`), and HiBy FC4 (`d24b03248ac6`). The upstream Fosi
-change (`e3abb0377619`) adds a separate product ID. |
-| 3.4 Author | The author-filtered `sound/usb/` history through the
-candidate returned only this commit for Sophiel Zhou. `MAINTAINERS`
-lists signatory Takashi Iwai as a sound maintainer. [SOUND
-maintainers](/home/sasha/linux-cve/MAINTAINERS:25610) |
-| 3.5 Prerequisites | The table macro, flag, UAC2 parser, and
-`DSD_U32_BE` format all exist locally. The Fosi entry affects patch
-context only. The isolated application and compilation confirmed the
-Macaron change stands alone. |
+## Phase 4: Mailing list
 
-### Phase 4 — Mailing list
+- **4.1 and 4.4.** b4 dig finds it as `[PATCH iwlwifi-next 13/15]` in
+  the "iwlwifi: updates - 2026-09-23" series. The mbox has 16 messages:
+  the cover letter plus 15 patches, with no replies. The other patches
+  are unrelated (debugfs, UEFI, UHR), so this one stands alone.
+- **4.2 Reviewers.** Posted by the maintainer, through the iwlwifi-next
+  tree.
+- **4.3 Bug report.** None.
+- **4.5 Stable discussion.** Nothing in the thread mentions stable.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` found one standalone v1 dated
-November 24, 2026. The retrieved thread contains the submission and
-Iwai’s acceptance. It contains no objection, revision request, or stable
-nomination. [Submission](https://patch.msgid.link/20261124090051.37375-
-1-sophiel@zzy040330.moe) · [Maintainer
-reply](https://lore.kernel.org/linux-sound/87zeuy9z40.wl-tiwai@suse.de/)
-|
-| 4.2 Recipients | Zhou sent the patch to `linux-sound@vger.kernel.org`
-and copied Jaroslav Kysela, Takashi Iwai, and herself. Both listed sound
-maintainers received it. Iwai replied and signed the commit. |
-| 4.3 Bug report | The submission itself documents the failure and the
-two successful hardware tests. The search found no separate reporter.
-The number of affected users is unknown. |
-| 4.4 Series | The original mail and `b4 dig -a` show a single patch.
-Its two added lines match the committed change. |
-| 4.5 Stable discussion | Stable-archive searches by device name and USB
-ID returned no matches. A control query against the same archive
-returned the `Linux 7.3.6` thread. The verdict rests on the code and
-hardware evidence. |
+## Phase 5: Code semantics
 
-### Phase 5 — Code semantics
+- `iwl_pci_find_dev_info()` is called from `iwl_pci_probe()`, so every
+  iwlwifi PCIe probe goes through it.
+- The selected `rf_cfg` decides which bands and channel widths are
+  advertised.
+- The KUnit `devinfo_table_order` test requires every row to be
+  reachable. The new row is reachable for the same reason the existing
+  AX221 0x4514 row is.
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The relevant consumers are
-`snd_usb_init_quirk_flags_table()` and
-`snd_usb_interface_dsd_format_quirks()`. |
-| 5.2 Callers | `usb_audio_probe()` creates the card through
-`snd_usb_audio_create()`, which calls `snd_usb_init_quirk_flags()` to
-load the table. During stream enumeration, `parse_audio_format_i_type()`
-calls the DSD helper. [Probe and initialization](/home/sasha/linux-
-cve/sound/usb/card.c:792) · [Format parser](/home/sasha/linux-
-cve/sound/usb/format.c:158) |
-| 5.3 Callees and effects | The lookup ORs the matched flags into
-`chip->quirk_flags`. For this device, the DSD helper returns
-`SNDRV_PCM_FMTBIT_DSD_U32_BE` when `fp->dsd_raw` is set. The parser uses
-that result as the alternate setting’s format mask. [Table
-lookup](/home/sasha/linux-cve/sound/usb/quirks.c:2739) |
-| 5.4 Userspace reachability | The UAC2 stream parser reads `bmFormats`
-and registers the resulting stream format. On PCM open,
-`setup_hw_info()` exposes the substream’s format mask. A playback
-application with PCM-device access can then request the format through
-`SNDRV_PCM_IOCTL_HW_PARAMS`. [Descriptor parsing](/home/sasha/linux-
-cve/sound/usb/stream.c:782) · [PCM format exposure](/home/sasha/linux-
-cve/sound/usb/pcm.c:1119) · [PCM ioctl](/home/sasha/linux-
-cve/sound/core/pcm_native.c:3444) |
-| 5.5 Similar patterns | The adjacent ddHiFi TC44C uses the same flag
-under the same vendor ID, `262a`, with a different product ID, `9302`.
-[Local table](/home/sasha/linux-cve/sound/usb/quirks.c:2530) |
+## Phase 6: This tree (v7.3.6)
 
-### Phase 6 — Local applicability
+- **6.1** The AX231 support and its 0x0294 entry are present
+  (`drv.c:1020`), so the gap exists in this tree.
+- **6.2** The patch applies cleanly, and the context is identical to
+  upstream.
+- **6.3** No 0x4294 entry or equivalent fix is in the tree.
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected code | HEAD is exactly `v7.3.6`, commit `1a0388846138e`.
-The stock driver contains the `SPECIAL` fallback and the DSD quirk path.
-A search of `sound/usb/` found neither a Macaron match nor a vendor-wide
-`262a` match. |
-| 6.2 Backport difficulty | Context-only difference. Plain application
-of the committed hunk fails. `git apply --cached --3way` against the
-exact HEAD file succeeds, as does direct application of the mailed v1.
-Both produce identical source with exactly two added lines. The
-resulting `quirks.o` compiled against the local kernel headers. |
-| 6.3 Equivalent fixes | The local device table, DSD helper, and path-
-limited history search found no equivalent Macaron fix. A user can set
-the existing module parameter manually, as the author did in the first
-test. |
+## Phase 7: Subsystem
 
-### Phase 7 — Subsystem
+Intel WiFi (iwlwifi) is a widely used laptop wireless driver and is
+actively developed.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL for this change.** The affected code is
-in ALSA’s USB-audio driver, and the new match is specific to one DAC. |
-| 7.2 Activity | The latest 20 local `sound/usb/` commits show active
-maintenance, including changes to stream quirks, mixer parsing, and
-device controls. The file history includes comparable native-DSD
-entries. |
+## Phase 8: Impact and risk
 
-### Phase 8 — Impact and risk
+- **8.1 Who is affected.** Laptops with an AX231 whose subsystem ID is
+  0x4294.
+- **8.2 Trigger.** Every boot or probe on that hardware.
+- **8.3 Severity.** Wrong capabilities are advertised (6 GHz and 160 MHz
+  on hardware without them), and the name is wrong. I could not confirm
+  whether this causes connection failures or firmware errors; firmware
+  or NVM may mask part of it. Rated MEDIUM.
+- **8.4 Benefit and risk.** The benefit is correct support for real
+  hardware. The risk is near zero: one table row that only that
+  subsystem ID can match.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Macaron users on kernels built with
-`CONFIG_SND_USB_AUDIO=y` or `m`. The workspace’s current `.config`
-disables this driver. The source-tree decision covers builds that enable
-it. [Driver configuration](/home/sasha/linux-cve/sound/usb/Kconfig:13) |
-| 8.2 Trigger | Connect the DAC with the default quirks and attempt
-native DSD playback. The wrong format follows from descriptor parsing at
-probe and is visible to a playback user with ordinary PCM-device access.
-No race or fault injection is involved. |
-| 8.3 Severity | **MEDIUM**, a functional loss for this device. The user
-cannot select its native DSD playback format. The reported successful
-DSD256 test demonstrates the practical impact of correcting it. |
-| 8.4 Trade-off | **High benefit for affected users, very low regression
-risk.** The entry removes the need for a manual override. Exact device
-matching and the per-setting raw-data check constrain the behavior
-change. |
+## Phase 9: Synthesis
 
-### Phase 9 — Decision
+- **For backporting:** this is a device ID addition to a driver already
+  in the tree. It is one line, applies cleanly, has no dependencies,
+  follows a pattern already in the table, and comes from the maintainer.
+- **Against:** no reported failure, and how badly the wrong
+  configuration behaves on real hardware is unverified.
+- **Stable rules checklist:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS (the hardware gets the wrong configuration).
+  3. Important issue: PASS through the device ID exception.
+  4. Small and contained: PASS (one line).
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS (clean apply verified).
+- **Exception category:** device ID or subsystem-ID addition to an
+  existing driver.
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | The local failure path, author’s hardware tests,
-maintainer acceptance, equivalent device entries, and compiled backport
-support inclusion. The only application issue is neighboring context,
-resolved and verified. Independent playback on local hardware and the
-first affected release remain unverified. |
-| 9.2 Stable rules | **1. Correct and tested — PASS**: code trace,
-author’s two hardware tests, local object build. **2. Real user bug —
-PASS**: native DSD is unavailable by default. **3. Important issue —
-PASS**: loss of a working hardware mode fits the explicit hardware-quirk
-criterion. **4. Small and contained — PASS**: two added lines in one
-table. **5. No new feature or API — PASS**: reuses an existing flag and
-PCM format. **6. Applies locally — PASS**: verified three-way
-application and directly applicable mailed patch. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) |
-| 9.3 Exception | Exact device-ID addition enabling an existing hardware
-quirk. |
-| 9.4 Decision | Include the two-line Macaron entry in this tree. |
+## Verification
 
-### Verification
-
-- **Phase 1.** Used path-limited subject history to locate the commit,
-  read its full message and trailers with `git show`, and confirmed its
-  ancestry in `origin/master`. The local `Makefile` and exact release
-  tag independently identify the target as `v7.3.6`.
-- **Phase 2.** Checked the patch, `--stat`, and `--numstat`. Read the
-  UAC2 raw-data definition, format parser, DSD helper, device-match
-  macro, and table lookup to verify the before-and-after behavior.
-- **Phase 3.** Ran bounded `git blame` on the parser, DSD gate, and
-  surrounding table entries. Checked release ancestry with `git merge-
-  base --is-ancestor`. Inspected the file history, author history, Fosi
-  diff, comparable quirks, and `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig` and its `-a`, `-w`, and `-m` modes. The
-  initial patch-ID lookup returned a server error. Author/subject
-  matching recovered the thread, and I read both messages. Direct
-  archive web requests failed, including an HTTP 403 on the stable
-  search. Searches through `liblore` recovered the sound-list results
-  and returned no device-specific stable match. The stable control query
-  succeeded.
-- **Phase 5.** Traced local definitions and call sites from USB probe
-  through UAC2 parsing, stream registration, PCM open, and hardware-
-  parameter selection. Confirmed the existing `DSD_U32_BE` userspace
-  format definition and sibling device entries.
-- **Phase 6.** Searched local code and history by product name and ID.
-  Tested the committed diff with ordinary and extended context, tested
-  three-way application in an isolated index, and applied the mailed
-  patch to a temporary copy. Compared the results byte-for-byte. Built
-  the patched `quirks.o` and verified its symbols. The inspected
-  checkout files had no diff against HEAD.
-- **Phases 7–8.** Inspected the latest 20 subsystem commits, Kconfig,
-  the driver Makefile, `.config`, PCM format checks, and attached USB
-  IDs. No Macaron was attached. Playback verification comes from the
-  author’s report.
-- **Phase 9.** Compared the verified scope, test evidence, user impact,
-  and application results with the checked-out stable rules. Neither the
-  unknown first affected release nor the unknown user count is needed to
-  establish applicability to `v7.3.6`.
+- [Phase 1] Read the commit message of 80b4900412e06: only a Link: tag
+  and the maintainer's Signed-off-by.
+- [Phase 2] `iwl_pci_find_dev_info()` at `drv.c:1104` searches backwards
+  with a 16-bit subdevice mask (`drv.c:564` and `:571`). Without the new
+  row, 0x4294 with a GF radio falls to the AX211 `iwl_rf_gf` entry.
+- [Phase 2] `iwl_rf_ot` is `iwl_rf_hr_80mhz` (from 1821c068aa5ea). `rf-
+  hr.c:49` sets `.bw_limit = 80`, and `rf-gf.c:31` sets `.uhb_supported
+  = true`. Both use firmware API 100.
+- [Phase 3] `git log -L` blames the 0x0294 line on 1821c068aa5ea;
+  `merge-base` shows it is in v7.2 and v7.3, not v7.1.
+- [Phase 3] The upstream commit 80b4900412e06 was found in origin/master
+  and is in v7.4-rc1.
+- [Phase 3] `git apply --check` of the format-patch on v7.3.6 succeeds.
+- [Phase 4] `b4 dig` places it as patch 13/15 of iwlwifi-next
+  2026-09-23; the thread mbox has no replies and no stable mention.
+- [Phase 5] The KUnit `devinfo_table_order` test exists. The AX221
+  0x0514/0x4514 pair, which is in v7.3, uses the same pattern.
+- [Phase 6] `git describe` gives v7.3.6; no iwlwifi change since v7.3
+  touches this table.
+- UNVERIFIED: whether 0x4294 AX231 hardware actually fails, or only
+  shows the wrong name and capabilities, with the AX211 configuration.
 
 **YES**
 
- sound/usb/quirks.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/wireless/intel/iwlwifi/pcie/drv.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index 55842484c706e..735e114962676 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2722,6 +2722,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_DSD_RAW),
- 	DEVICE_FLG(0x262a, 0x9302, /* ddHiFi TC44C */
- 		   QUIRK_FLAG_DSD_RAW),
-+	DEVICE_FLG(0x262a, 0x1a0b, /* iBasso Macaron */
-+		   QUIRK_FLAG_DSD_RAW),
- 	DEVICE_FLG(0x2772, 0x0502, /* Musical Fidelity M6s DAC */
- 		   0), /* for avoiding QUIRK_FLAG_DSD_RAW with vendor match */
- 	DEVICE_FLG(0x2912, 0x30c8, /* Audioengine D1 */
+diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/drv.c b/drivers/net/wireless/intel/iwlwifi/pcie/drv.c
+index a3e6c9e09a3be..a117c378b1f1e 100644
+--- a/drivers/net/wireless/intel/iwlwifi/pcie/drv.c
++++ b/drivers/net/wireless/intel/iwlwifi/pcie/drv.c
+@@ -1018,6 +1018,7 @@ VISIBLE_IF_IWLWIFI_KUNIT const struct iwl_dev_info iwl_dev_info_table[] = {
+ /* GF RF */
+ 	IWL_DEV_INFO(iwl_rf_gf, iwl_ax211_name, RF_TYPE(GF)),
+ 	IWL_DEV_INFO(iwl_rf_ot, iwl_ax231_name, RF_TYPE(GF), SUBDEV(0x0294)),
++	IWL_DEV_INFO(iwl_rf_ot, iwl_ax231_name, RF_TYPE(GF), SUBDEV(0x4294)),
+ 	IWL_DEV_INFO(iwl_rf_gf, iwl_ax411_name, RF_TYPE(GF), CDB),
+ 	IWL_DEV_INFO(iwl_rf_gf, iwl_ax210_name, DEVICE(0x2725)),
+ 
 -- 
 2.53.0
 
