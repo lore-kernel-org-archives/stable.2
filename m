@@ -1,55 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863128;
-	b=S6ACOW/xABXnZZLFC3aexShvR4sCa4uv5K/imy9pc7U1lQT7XcZA4wP7sxChxuRgSdO8
-	 nOngQOj7t2MRlXMZlTGptRusKmkD61BW3MIc/gw+1Hjv8knnWOsSi4gM2B1qKP43/WzUI
-	 HsTUx1vQ2bjHPLm8LRaEZoj/xEDWBNEQ31PHM79yxyiDV6sgS+WZ3jHFxFrysBpZ2QDEe
-	 YXA6yL8ERQqkC2IxLQxP4LtlyMMHzCrzkIva1yD6cSwjzZxNFj+K1QBQckWcMoT3nldAx
-	 vU6dmqIrLuelfu3FFI4SqFBblr2Ts1M4Y2D4XMdcgE414VIqF3DasK3oZ0UFAKA+6Iw==
+	t=1797863227;
+	b=WvpPhOWmvQVvW9Y/QiutHuG170XoVwh3yt7a73M8nTDQTuQJdKr9NSFAd8t1kbQEm6SI
+	 P0fj4Viv70aoZsmOT8l5k1TlIbADaIJdPv9zMFGZK1R2yk/Kjl8q/16MkgjTN1NSTd+sL
+	 v9xneYHklIBhmV149vBNvzjrm1Y1a9pMaxHZ1tSddp4usV+hdO4XTt4cmnEkk4ri28NCK
+	 YCcLnBUTYCtOka2kZQLG/5yWy26XVyVx2L+pALC+fU8/TFhuQVsPfJc7e2lz6ZuSCPq6x
+	 VDBD5lWcw3yeqV3T7dmsSqaA4LyUtVlhMR1/Xt+nRF5kELrpBquW8dIx7v7B7Dqs3zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863128;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=g2NV8mip1fqcpYhwr3DayWTG+RAiBM14eiJwUdOUlFU=;
-	b=FZJFIWrwx3s3/QIcjgFqSj1zCGGO0TQNDtYXyX2ERc93WMS6WPmyrIif1N9LJDxPWyjK
-	 WNFx2SjcaHlPQBPGxaCf5Zgx5/T66um2HO8OUS74xNFu3d4zanijXY2hc20KMI5Dno7LR
-	 p5YZ894jpQoBEmz9kIVq8P1QK46AOGq+oGfPdGeHWnXrxxWruR9d6pVnrOOyIaa6slifs
-	 bT84K37tWfohNzfWFp9zUlm766c7ehkHUMzjypNM5w5nDx4OcCC3jPkww8BsdCcc3BKN7
-	 aRkyXKL9U5910puS8GrYDzerQoV33R8QF+HfpK6KUJILOPvcWWn0zvpRE+g3eEOMNsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863227;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
+	bh=/h46b2mshNRLR++t5mRYO7T+BL1P2vMwJO/JTcTHg08=;
+	b=b9kiPDMoz7TANBDrjLfTOjnhA5g1GWKNeMzaiADsYEHTSyDMr+hp3H8haACCAtmoM+Cc
+	 90lEtAPe16aGmnjHbI0Ujhw+VjTXHQrKrvCwyoJv9EArs0WTCyiJYqNch6d4nWjWz9xz0
+	 uar96JI1JSaOm/S9SOARWvb1h/g9FwETP/H14JlLv3H1JDBcqoNDPvtSKLlRBaworJw3Q
+	 bydkloft+UvJQV+DsQ6CbdoKM+BV04HPXSxNjvsZsDVx7Sg+IDu0BjJpL7HSiQRVeRyL2
+	 y/6kW5Wqm9+6QIorZ3qkmrY2lQd5yrDtt/sBKrWVYM8qxEYeJsII8YB3oZcVdNSmWMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L20MayzO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=YWl0NGDv;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=PD8IdCiA;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PwgZcbYn;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ACBK8jcq;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83A2F606A338
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 14:25:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EDCF606A333;
+	Mon, 21 Dec 2026 14:27:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EDCF606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L20MayzO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADBF71F000DB;
-	Mon, 21 Dec 2026 14:25:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797863128;
-	bh=g2NV8mip1fqcpYhwr3DayWTG+RAiBM14eiJwUdOUlFU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L20MayzOrtZk/WDSmXd2SIj47oR+c10EdqwXCoSWfmaxRAjqpDuXYyFz7PVkrcGvt
-	 mOcOpXdvrIvrS9B4KI2kbYf5y1SgorQ48vCU49Iqs1CvQrDSKUAYvTBtRjZCihJGmW
-	 zzj/Nzgs1YyQAWmG/3VFEu61RAS+uGnA2OWoRyeQ1Nydyewd/sUTjE8R2LQ/BGPUMd
-	 MXjD0amXLjdT4UW50xAqEvxVkye+cC+2EPzh8kWyjDqTTg5u3CamS9NS1VLmMI+90Y
-	 b2nsZLes83jfnvuEdVgKu92hmIkW33q0LvqhGSWwLumfuJG3Ma6XHQMLNDOuFsJSbd
-	 ASFJoS7o4tpzA==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] KVM: x86: Compute the LVTT mask on-demand
-Date: Mon, 21 Dec 2026 09:25:26 -0500
-Message-ID: <20261221142429.2374796-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122006-bulldog-footsie-b442@gregkh>
-References: <2026122006-bulldog-footsie-b442@gregkh>
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=YWl0NGDv;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=PD8IdCiA;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PwgZcbYn;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ACBK8jcq
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id D0156220F4;
+	Mon, 21 Dec 2026 14:27:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797863225; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=/h46b2mshNRLR++t5mRYO7T+BL1P2vMwJO/JTcTHg08=;
+	b=YWl0NGDvELi7Pi+jKPHJrS5FPz0IKsu3p/D+KAztWIAKHiVzGElNVKvYmKiskr1yC29X59
+	qFv+LWn/GNK9aM2x24e96VUMSIfUm8Dep/HB9a12qjWKDpRv6oKq6YHvIuWYhPAUUebWMp
+	h7SLwtQRH0WjCzo0FGoSY0G81TfWerM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797863225;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=/h46b2mshNRLR++t5mRYO7T+BL1P2vMwJO/JTcTHg08=;
+	b=PD8IdCiADt6w0vlTDvpIhnwq1g0MdBQmGvPzn5aZtwHi9r0HINYt4lRXnVqD9PYi5Y9zV2
+	Z0wALcdS+QDQy8Cw==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797863224; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=/h46b2mshNRLR++t5mRYO7T+BL1P2vMwJO/JTcTHg08=;
+	b=PwgZcbYnE8IRznRqAaqyqfrsU/PNyzgfwh3wqxeL8Tm83eqpHdTPOLdn0iai5YScVFM5KE
+	MbCQWiDupuH5wSpq16J5p6eMnHHIBR4UMS6aaZH6Hskcz33xeyqRHUnvuhrHdEKT9EXftu
+	BmriI5Hm2Q5BMxPsSfgpfsAq7Js+7og=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797863224;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=/h46b2mshNRLR++t5mRYO7T+BL1P2vMwJO/JTcTHg08=;
+	b=ACBK8jcqFmVQ+zsAtTsG/FmCVpxPDhx9L0o17ftlf4Yy0BZH9WkIF1aB8oP3JR6wab1Sc+
+	38KtjX9LBSbFeBCg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 483A11339F;
+	Mon, 21 Dec 2026 14:27:04 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id Piw4DTg3KWskEgAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 21 Dec 2026 14:27:04 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id C6D4219261E; Mon, 21 Dec 2026 15:26:59 +0100 (CET)
+Date: Mon, 21 Dec 2026 15:26:59 +0100
+From: Jan Kara <jack@suse.cz>
+To: Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Theodore Ts'o <tytso@mit.edu>, Jan Kara <jack@suse.cz>, 
+	Andrew Morton <akpm@linux-foundation.org>, Heming Zhao <heming.zhao@suse.com>, 
+	Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, linux-ext4@vger.kernel.org, 
+	ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org, Kun Hu <huk23@m.fudan.edu.cn>, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] jbd2: fix NULL superblock deref and lost error on
+ journal load failure
+Message-ID: <ur7g5iyb7t4xncncyid4j75mikxfg5n5grb6datds5rg2fjqbd@esgioknac2bb>
+References: <20261219072958.1277992-1-joseph.qi@linux.alibaba.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,110 +113,122 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219072958.1277992-1-joseph.qi@linux.alibaba.com>
+X-Spam-Flag: NO
+X-Spam-Score: -12.80
+X-Spamd-Result: default: False [-12.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	ARC_NA(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[12];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_DN_SOME(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[fudan.edu.cn:email,suse.com:email,imap1.dmz-prg2.suse.org:helo,suse.cz:email,alibaba.com:email]
+X-Spam-Level: 
 
-From: Sean Christopherson <seanjc@google.com>
+On Sat 19-12-26 15:29:58, Joseph Qi wrote:
+> journal_fail_superblock() clears journal->j_sb_buffer when the journal
+> superblock cannot be validated or reset, so that jbd2_journal_destroy()
+> will not write back a bogus superblock.  Two problems remain on that
+> path.
+> 
+> First, jbd2_journal_destroy() calls jbd2_journal_abort() when
+> jbd2_check_fs_dev_write_error() reports a writeback error, before it
+> checks j_sb_buffer.  jbd2_journal_abort() -> jbd2_journal_update_sb_errno()
+> dereferences j_sb_buffer unconditionally, so a NULL j_sb_buffer crashes:
+> 
+>   BUG: KASAN: null-ptr-deref in jbd2_journal_update_sb_errno
+>   Write of size 8 at addr 0000000000000000
+>   jbd2_journal_update_sb_errno (fs/jbd2/journal.c:2056)
+>   jbd2_journal_abort (fs/jbd2/journal.c:2628)
+>   jbd2_journal_destroy (fs/jbd2/journal.c:2179)
+>   ocfs2_journal_shutdown (fs/ocfs2/journal.c:1126)
+>   ocfs2_mount_volume (fs/ocfs2/super.c:1817)
+> 
+> This is reachable when mounting a corrupted ocfs2 image:
+> ocfs2_journal_init() marks the journal loaded, then jbd2_journal_load()
+> -> journal_reset() fails with "Journal too short" and NULLs j_sb_buffer;
+> the mount error path destroys the journal and aborts it on a recorded
+> fs-dev writeback error.  Gating that abort on the fs-dev errseq, rather
+> than the checkpoint IO error flag, is what lets it fire on mount failure.
+> 
+> Second, that writeback error is passed to jbd2_journal_abort() but not
+> to the return value, and the only other place setting err (-EIO) is
+> inside the if (journal->j_sb_buffer) block.  With j_sb_buffer NULL,
+> jbd2_journal_destroy() returns 0 even though it aborted the journal.
+> ocfs2_journal_shutdown() then treats the destroy as successful and calls
+> ocfs2_journal_toggle_dirty(osb, 0, 0), clearing the dirty flag so the
+> next mount skips recovery that should have run.
+> 
+> Return early from jbd2_journal_update_sb_errno() when j_sb_buffer is
+> NULL (there is no superblock buffer to update; this also covers the
+> ext4 caller), and propagate the writeback error to
+> jbd2_journal_destroy()'s return value so the caller does not mark the
+> journal clean after a failed writeback.
+> 
+> Reported-by: Kun Hu <huk23@m.fudan.edu.cn>
+> Link: https://lore.kernel.org/ocfs2-devel/0FA09DCE-DC1E-4E56-A460-4E540C82A3AE@m.fudan.edu.cn/
+> Fixes: 62ec1707cb07 ("jbd2: replace journal state flag by checking errseq")
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 
-[ Upstream commit 534811e91ece8f5a7b75d59e9a48a96426c45b6a ]
+Yeah, even better. Still feel free to add:
 
-Compute the mask of legal bits for the LVTT (APIC Timer) on-demand instead
-of generating and caching the mask in response to guest CPUID changes.  If
-userspace sets CPUID multiple times, first with TSC_DEADLINE enabled and
-then without CPUID.0x1 at all, then KVM will incorrectly leave bit 18 set
-in the LVTT mask.
+Reviewed-by: Jan Kara <jack@suse.cz>
 
-Note!  Dropping bit 18 when TSC_DEADLINE isn't supported is subtly required
-for architectural correctness on both Intel and AMD, as the timer mode is
-controlled *only* by bit 17 when TSC_DEADLINE isn't supported.  Per the SDM:
+but my comment regarding BH_Verified still holds :)
 
-  If CPUID.01H:ECX.TSC_DEADLINE[24] = 0, the mode is determined by bit 17
-  of the register.
+								Honza
 
-and the APM:
 
-  The timer can operate in two modes, periodic and one-shot, under the
-  control of bit 17 (Timer Mode) in APIC Timer Local Vector Table Register.
-
-Fixes: a3e06bbe8445 ("KVM: emulate lapic tsc deadline timer for guest")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261216154456.93771-3-seanjc@google.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
-[ sashal: Replaced guest_cpu_cap_has() with guest_cpuid_has() for the TSC deadline timer feature check. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- arch/x86/kvm/cpuid.c |  8 +-------
- arch/x86/kvm/lapic.c | 10 ++++++++--
- arch/x86/kvm/lapic.h |  1 -
- 3 files changed, 9 insertions(+), 10 deletions(-)
-
-diff --git a/arch/x86/kvm/cpuid.c b/arch/x86/kvm/cpuid.c
-index 02df9cc1da311..d52f5acb41db7 100644
---- a/arch/x86/kvm/cpuid.c
-+++ b/arch/x86/kvm/cpuid.c
-@@ -373,14 +373,8 @@ static void kvm_vcpu_after_set_cpuid(struct kvm_vcpu *vcpu)
- 		kvm_governed_feature_set(vcpu, X86_FEATURE_GBPAGES);
- 
- 	best = kvm_find_cpuid_entry(vcpu, 1);
--	if (best && apic) {
--		if (cpuid_entry_has(best, X86_FEATURE_TSC_DEADLINE_TIMER))
--			apic->lapic_timer.timer_mode_mask = 3 << 17;
--		else
--			apic->lapic_timer.timer_mode_mask = 1 << 17;
--
-+	if (best && apic)
- 		kvm_apic_set_version(vcpu);
--	}
- 
- 	vcpu->arch.guest_supported_xcr0 =
- 		cpuid_get_supported_xcr0(vcpu->arch.cpuid_entries, vcpu->arch.cpuid_nent);
-diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
-index f3fc78ca6fbd6..a1f208f9ab829 100644
---- a/arch/x86/kvm/lapic.c
-+++ b/arch/x86/kvm/lapic.c
-@@ -610,6 +610,12 @@ void kvm_apic_after_set_mcg_cap(struct kvm_vcpu *vcpu)
- 	kvm_apic_set_version(vcpu);
- }
- 
-+static __always_inline unsigned int kvm_apic_get_lvtt_mode_mask(struct kvm_lapic *apic)
-+{
-+	return BIT(17) |
-+	       (guest_cpuid_has(apic->vcpu, X86_FEATURE_TSC_DEADLINE_TIMER) ? BIT(18) : 0);
-+}
-+
- static const unsigned int apic_lvt_mask[KVM_APIC_MAX_NR_LVT_ENTRIES] = {
- 	[LVT_TIMER] = LVT_MASK,      /* timer mode mask added at runtime */
- 	[LVT_THERMAL_MONITOR] = LVT_MASK | APIC_MODE_MASK,
-@@ -1800,7 +1806,7 @@ static void kvm_lapic_reset_timer(struct kvm_lapic *apic, bool is_full_reload)
- static void apic_update_lvtt(struct kvm_lapic *apic)
- {
- 	u32 timer_mode = kvm_lapic_get_reg(apic, APIC_LVTT) &
--			apic->lapic_timer.timer_mode_mask;
-+			 kvm_apic_get_lvtt_mode_mask(apic);
- 
- 	switch (timer_mode) {
- 	case APIC_LVT_TIMER_ONESHOT:
-@@ -2445,7 +2451,7 @@ static int kvm_lapic_reg_write(struct kvm_lapic *apic, u32 reg, u32 val)
- 	case APIC_LVTT:
- 		if (!kvm_apic_sw_enabled(apic))
- 			val |= APIC_LVT_MASKED;
--		val &= (apic_lvt_mask[0] | apic->lapic_timer.timer_mode_mask);
-+		val &= (apic_lvt_mask[LVT_TIMER] | kvm_apic_get_lvtt_mode_mask(apic));
- 		kvm_lapic_set_reg(apic, APIC_LVTT, val);
- 		apic_update_lvtt(apic);
- 		break;
-diff --git a/arch/x86/kvm/lapic.h b/arch/x86/kvm/lapic.h
-index 0dd069b8d6d11..994aeb650c6e2 100644
---- a/arch/x86/kvm/lapic.h
-+++ b/arch/x86/kvm/lapic.h
-@@ -48,7 +48,6 @@ struct kvm_timer {
- 	s64 period; 				/* unit: ns */
- 	ktime_t target_expiration;
- 	u32 timer_mode;
--	u32 timer_mode_mask;
- 	u64 tscdeadline;
- 	u64 expired_tscdeadline;
- 	u32 timer_advance_ns;
+> ---
+>  fs/jbd2/journal.c | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
+> 
+> diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
+> index a1d87655dde4..1351d6d012cc 100644
+> --- a/fs/jbd2/journal.c
+> +++ b/fs/jbd2/journal.c
+> @@ -2053,6 +2053,10 @@ void jbd2_journal_update_sb_errno(journal_t *journal)
+>  	journal_superblock_t *sb = journal->j_superblock;
+>  	int errcode;
+>  
+> +	/* j_sb_buffer is NULL after journal_fail_superblock(); nothing to write */
+> +	if (!journal->j_sb_buffer)
+> +		return;
+> +
+>  	lock_buffer(journal->j_sb_buffer);
+>  	errcode = journal->j_errno;
+>  	if (errcode == -ESHUTDOWN)
+> @@ -2175,8 +2179,10 @@ int jbd2_journal_destroy(journal_t *journal)
+>  	 */
+>  	if (!is_journal_aborted(journal)) {
+>  		int ret = jbd2_check_fs_dev_write_error(journal);
+> -		if (ret)
+> +		if (ret) {
+>  			jbd2_journal_abort(journal, ret);
+> +			err = ret;
+> +		}
+>  	}
+>  
+>  	if (journal->j_sb_buffer) {
+> -- 
+> 2.39.3
+> 
 -- 
-2.53.0
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
