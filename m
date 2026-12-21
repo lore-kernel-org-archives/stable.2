@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874312;
-	b=azfPdvgV78+SfE5T8BJ2rCvNNKgvu9GTGkqf9TbciPo/hi2p7e6s8CBYZJ+9jmVcnt13
-	 oXt8RCRTM3gvPyKpKoJCmiX1jHmnOn8ggfNmDYgNxSV6Ovvcovy0HF791ZhCVvPg2UVmY
-	 g9JAtBjzAovH8p0VIFtVXRPQLg2OyuwnQXw78gWBKxFbuMg/091smHsmGaFWXdR+Y9ndP
-	 eLHrsQ3P/woRPIUjg4LpJr4e6HlyCW/kpw4VwhC8yq5xGuhjczRa5c//+43b+Ls/0Ax2Z
-	 hDSCr861OCWprG6i8iDAYQYue23GhMMJy1FOMRcVjnKuU36Z0WxQHN6ODC8JIQMr9nQ==
+	t=1797874317;
+	b=YnpR3om0g9A9z3pMKF+GdH0qQ+dtUrjzVfGwji+w+xyI/1OreQpU2PECbn+VmDLRzc37
+	 69eZOu5RY4Uv+CMzmTstjXldA/AOUN+gtTFYuh3XmUwpeELjjL+t10krBMSHtRuuB4h7l
+	 T2lpnpL14zqG1I/3COXz3SsiZLh3g9BcMN6DBjazIIF3bT+BTvew8BqBAsKnMwf3k2miB
+	 CkBp1hpH0BX8yRXvcAXbKu5e6RHSMSAjfjpYEtX4lybHSaP5TL5779n2G+veV+DYp/eSZ
+	 QVpUr8QMFhldaaX0CkfCx/yBl4Fdhbl9TqyYtp0tOCf0459+Sdi9nQ0k9HvyQCRptqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874317;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9vBdsja0WjUWUKgm/gh9r2TTC8ygHh2W52EBAFM/thc=;
-	b=aHwlbdEqBpEzHLHiy655bp/P9UCME7fio3fCo9Ys/+CkWl9CehbRxGyXhEKogvU1J8ys
-	 NSZLA9Muar6Kfg/PBaebT3F4hYMQRWD6l1RIDKXneuRNzKEBc6rdLXtrdX4VhwK+ty+Ds
-	 wxGrWQJ/XriUou8i2WBON7ntMeEYtYyhipVr5GbIZUwdjnLVoaDJf8xmDZfZzJHJFuM2o
-	 BQBu28u2k4FQ/jDC9diM0fxAwPWINMBAb7dl3Jn/+wulLh3iGp0O1KcO8okSnt43cOBBx
-	 2Ne0b6Co74b838nWD3i7WkDOnkC2qrERGfvAlxaBta+6/gqHwaRSaBOndxloQi5VRtQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=zNABBhqUUFPXoILiCJRnsBB0EpN4ziK9VDk5lHkyUVw=;
+	b=5StJH9W179b//aYbCo9e0r67lfWpM0vTMGi+UPZgyEOXZvub2nMgTarMP+d8ecNHphre
+	 zz44hi7rfyXoQN7eyFmhKXWNpDAQLKsVgdzk8MOA9e1zb8xDA64oWCXILcKnVEuBu28wa
+	 zeHi3FxGSdzfDHA+7nry65J+ngYzyfTb8XGza07E57CKxqPwKpJsRUlyGM7feN9pgQtUM
+	 WKPSlgectHdbpkR0j58LiuphpxDuQDvS15eklDUfTiqMr0jcywTJnAEE/yM7gNeMohQD8
+	 baFolzB9PwvgJiAONwzEcZZOGjoem5G33pp5+V6Uzd+NQkTSgnSAf1hLligoBabG7Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YHPgjpK/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+Smdz+M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B43286106ECE;
-	Mon, 21 Dec 2026 17:31:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B1A607A8EC;
+	Mon, 21 Dec 2026 17:31:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHPgjpK/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86D2C1F008B3;
-	Mon, 21 Dec 2026 17:31:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+Smdz+M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99F111F000D9;
+	Mon, 21 Dec 2026 17:31:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874312;
-	bh=9vBdsja0WjUWUKgm/gh9r2TTC8ygHh2W52EBAFM/thc=;
+	s=k20260515; t=1797874316;
+	bh=zNABBhqUUFPXoILiCJRnsBB0EpN4ziK9VDk5lHkyUVw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YHPgjpK/yscoyd0weQX3hBhtW+nMzvyZmyX3wCBzMVlwtgrkcFBT0TJWAsP369ybM
-	 hbytmdZ+AyrmsXtqzZ0tNt5wkv6O0EuS+ognA/a3+R9uL0Nt5rpl2k5WshPLNEuR2M
-	 r4Q42FNmPflpmUzitJnhSH3hj9CLfIsDz2bC7LTfw3gCLRf3WpRKfcJM/d5jFucXWO
-	 esqwM58ep7xupWqJtG1Z7An0y9HkR6+g/dtFouRQTnpSEv4Kue/CdnjT7ydiTPU9ZQ
-	 nEx3Rjm6Ces+5uiak1/SbpyN7LGf4Z2/hq9olHltZG6TPos+m12eHdLjlojzFkoLgJ
-	 MyTW9LOGdsJQg==
+	b=n+Smdz+M0GNFI0zSaRguzee+BmRL8PpV+b8qg7wOREJV2vbYaNiFB5Og2MWZCSYq7
+	 AYBiDMqtuUN7/yEZy5PyFN44vtGmQSPPVmYFcaqCRHcrBfv5fWljgIIN7fs+kTDrEn
+	 cQpqfafyus+/F0x+ePc7cpV7N8Is7ss7BYwyOrPLXuZuPMgjS6W966DX8Ok3qJ1ewI
+	 35nF+nEnZ9+ISzpVsPjei2ZEWlufdzhXOdZgtB5mn7tsZpX4tz56nz7qVEXsmS4omK
+	 4rWsqlL4aEae1PnrG8SktxI/veEpV0SncHWPjveiweVobSQumWtWV0LsecBpLjB/vg
+	 x0fBzSoZkdM3w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	John Stultz <jstultz@google.com>,
+Cc: Nikolay Plastinin <plaztininikolai@gmail.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	tglx@linutronix.de,
-	shuah@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests: timers: Count what tick is worth in the drift estimate
-Date: Mon, 21 Dec 2026 11:58:30 -0500
-Message-ID: <20261221171316.1184659-595-sashal@kernel.org>
+	corentin.chary@gmail.com,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	acpi4asus-user@lists.sourceforge.net,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] platform/x86: asus-nb-wmi: add tablet mode quirk for ROG Flow X13 GV302X
+Date: Mon, 21 Dec 2026 11:58:32 -0500
+Message-ID: <20261221171316.1184659-597-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,236 +67,226 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+From: Nikolay Plastinin <plaztininikolai@gmail.com>
 
-[ Upstream commit a252cb93e1568d9f0754b9b2ac4829d896daa14e ]
+[ Upstream commit df1e0e62030849c5929d0e0cc13f21864fbeefd4 ]
 
-raw_skew measures the drift between CLOCK_MONOTONIC and
-CLOCK_MONOTONIC_RAW and compares it against the adjustment adjtimex()
-reports, but for the latter it reads only tx.freq. The kernel takes
-the tick value into the adjustment as well, worth a microsecond of the
-tick length per unit, a hundred ppm each, and a time synchronisation
-daemon does put the coarse part of its correction there.  Where it
-does, the two numbers cannot meet:
+The 2023 ROG Flow X13 (GV302X*) is a 360-degree convertible like the
+GV301, but the existing "GV301" DMI entry does not match it, so the
+driver does not register SW_TABLET_MODE and the desktop does not switch
+to tablet mode when the screen is folded back.
 
-  # Estimating clock drift: -51.724(est) 48.277(act)	[FAILED]
+With asus_nb_wmi.tablet_mode_sw=3 (lid-flip-rog) the "Asus WMI hotkeys"
+input device reports SW_TABLET_MODE on every fold and unfold, so apply
+quirk_asus_tablet_mode to GV302X* too. Apart from the tablet switch this
+quirk is the same as quirk_asus_unknown, which these models get today.
 
-On the machine measured, chronyd held freq at 48.278 ppm with tick at
-9999, so the correction really applied is -51.722 ppm, which is what
-the clocks show. The skip for an externally adjusted clock does not
-catch this: the clock is steady, the offset is zero, and neither freq
-nor tick moves during the run.
+DMI product name of the tested machine: "ROG Flow X13 GV302XV_GV302XV".
 
-Count what tick is worth alongside freq. On the same machine:
+Tested on GV302XV.
 
-  # Estimating clock drift: -51.724(est) -51.723(act)	[OK]
-
-Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Acked-by: John Stultz <jstultz@google.com>
-Link: https://patch.msgid.link/20260917015237.2462954-1-eva.kurchatova@virtuozzo.com
+Signed-off-by: Nikolay Plastinin <plaztininikolai@gmail.com>
+Link: https://patch.msgid.link/20260924-gv302-tablet-v1-1-a45dd3a383f1@gmail.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This one is a **YES** for 7.3.6. It only changes a test program, not the
-kernel. It stops the default `raw_skew` timers selftest from reporting a
-false FAILED when chronyd has adjusted the kernel's `tick` value. The
-patch applies cleanly here and carries no runtime risk to the kernel.
+**Verdict: YES for 7.3.6.** This is a 10-line DMI quirk entry for a
+convertible laptop that the driver already supports. It is the same kind
+of entry the stable trees have taken for this laptop family before. It
+applies cleanly with a 4-line offset and has no dependencies.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject:** the prefix is `selftests: timers:`. The verb "count"
-  means account for something that was being left out. The claimed
-  intent is to include the `tick` adjustment in the expected drift.
-- **1.2 Tags:**
-  - SoB from Eva Kurchatova (author) and Thomas Gleixner (tip
-    maintainer, who applied it).
-  - Acked-by John Stultz, who wrote the original test.
-  - `Link:` to patch.msgid.
-  - No Reported-by, Tested-by, Fixes: or Cc: stable.
-- **1.3 Body:** `raw_skew` compares the measured MONOTONIC-vs-RAW drift
-  with the adjustment it reads from `adjtimex()`, but it reads only
-  `tx.freq`. When chronyd puts the coarse part of its correction into
-  `tick`, the test fails:
-  - Before: `-51.724(est) 48.277(act) [FAILED]`
-  - After: `-51.724(est) -51.723(act) [OK]`
+- **1.1** Record: subsystem `platform/x86: asus-nb-wmi`; verb "add"; it
+  adds a tablet-mode quirk for the ROG Flow X13 GV302X.
+- **1.2** Record: tags are Signed-off-by from the author (Nikolay
+  Plastinin), Reviewed-by and Signed-off-by from Ilpo Järvinen
+  (platform/x86 maintainer), and a Link to patch.msgid.link. There is no
+  Fixes:, Reported-by:, Tested-by: tag or Cc: stable.
+- **1.3** Record: the bug is that the existing `"GV301"` DMI substring
+  doesn't match the 2023 GV302X. That model falls through to
+  `quirk_asus_unknown`, so SW_TABLET_MODE is never registered and the
+  desktop doesn't switch to tablet mode when the screen is folded back.
+  The author confirmed the hardware works with `tablet_mode_sw=3` and
+  tested on a GV302XV. No kernel versions are mentioned.
+- **1.4** Record: this is not a hidden fix. It is openly a hardware
+  quirk, one of the exception categories.
 
-  The SKIP path for an externally adjusted clock does not catch this
-case, because freq and tick stay constant during the run.
-- **1.4 Hidden fix?** It is openly a fix, but for a false test failure,
-  not a kernel bug.
+## Phase 2: Diff analysis
 
-## Phase 2: The diff
-
-- **2.1:** one file, `tools/testing/selftests/timers/raw_skew.c`,
-  +12/−0, all in `main()`.
-- **2.2:** after averaging `freq`, the patch adds `(tx1.tick + tx2.tick
-  − 2·tick_nom) · (USEC_PER_SEC/tick_nom) · 1000 / 2`, where `tick_nom =
-  USEC_PER_SEC / sysconf(_SC_CLK_TCK)`.
-- **2.3 Category:** a logic fix in the test's expected-value
-  calculation. The kernel counts `tick_usec` in the length of a second:
-  `second_length = tick_usec * NSEC_PER_USEC * USER_HZ <<
-  NTP_SCALE_SHIFT` (`kernel/time/ntp.c:267` in this tree). With
-  USER_HZ=100, one unit of tick is worth 100 ppm. The test ignored that.
-- **2.4 Quality:** I checked the arithmetic by hand. tick=9999 gives
-  (−2)·100·1000/2 = −100000, i.e. −100.000 ppm in the test's
-  thousandths-of-a-ppm units, so 48.277 − 100 = −51.723. That matches
-  the commit message. Only a userspace test changes, so there is no
-  kernel regression risk. The worst case is a wrong test verdict.
+- **2.1** Record: one file, `drivers/platform/x86/asus-nb-wmi.c`,
+  +10/−0, all in the `asus_quirks[]` table. Single-file, surgical.
+- **2.2** Record: before, GV302X* machines get `quirk_asus_unknown`
+  (`wapf=0`, `wmi_backlight_set_devstate=true`). After, they get
+  `quirk_asus_tablet_mode` (`wmi_backlight_set_devstate=true`,
+  `tablet_switch_mode=asus_wmi_lid_flip_rog_devid`). The only change in
+  behaviour is the tablet switch.
+- **2.3** Record: category (h), a DMI quirk table entry.
+- **2.4** Record: obviously correct. `dmi_check_system()` stops at the
+  first match whose callback returns 1. I checked every earlier
+  `DMI_PRODUCT_NAME` string in the table and none is a substring of "ROG
+  Flow X13 GV302XV_GV302XV", so the new entry is what matches. If the
+  firmware ever lacked the dev-id, `asus_wmi_tablet_sw_init()` only logs
+  `dev_err` and skips the switch; it does not fail probe. Regression
+  risk is close to zero.
 
 ## Phase 3: Git history
 
-- **3.1 Blame:** the freq-only calculation dates to 51f91cbdf5450b (John
-  Stultz, 2015). The average was later fixed in e8b03aef194c3 (2023). So
-  the gap is old and present in this tree.
-- **3.2 Fixes: tag:** there isn't one; the gap has existed since the
-  test was written.
-- **3.3 Related commits:** this is patch 1/2. Patch 2/2 (b03638013add0)
-  only touches `posix_timers.c`, so this patch stands alone. The latest
-  change to `raw_skew.c` in this tree is 54200b87489b3.
-- **3.4 Author:** an occasional selftests contributor; Thomas Gleixner
-  applied the patch.
-- **3.5 Dependencies:** `USEC_PER_SEC` comes from
-  `tools/testing/selftests/clock-helpers.h` (1000000LL), which this tree
-  already includes. No other prerequisites.
+- **3.1** Record: the neighbouring entries are e397c3c460bf38 (GV301,
+  2022), e352d685fde427 (broadened to "GV301", v6.3) and 4106a70ddad57e
+  (GV601V, v6.6). The `lid_flip_rog` support has been in the tree since
+  2022.
+- **3.2** Record: there is no Fixes: tag. The underlying gap is missing
+  hardware support, not a regression.
+- **3.3** Record: upstream it is df1e0e6203084 on origin/master. The
+  nearby commits aa5e0d0fa3cce (ProArt PX13 quirk) and f1a7b185f9854
+  (comment typo) are not in 7.3.6 and are not prerequisites; aa5e0d0
+  only shifts the line numbers. It is standalone, not part of a series.
+- **3.4** Record: the author is a first-time contributor. Ilpo, the
+  maintainer, reviewed it and applied it.
+- **3.5** Record: dependencies are `quirk_asus_tablet_mode`,
+  `dmi_matched` and `asus_wmi_lid_flip_rog_devid`, all present in this
+  tree. It applies standalone.
 
 ## Phase 4: Mailing list
 
-- **4.1:** `b4 dig -a` finds a single version, picked up by tip-bot2
-  into timers/core on 2026-09-29.
-- **4.2:** I pulled the thread with lei (6 messages). John Stultz acked
-  it: "I've not closely reviewed the math, but it looks roughly ok to
-  me… Thanks for fixing this!" The CC list covered the timekeeping
-  maintainers, Miroslav Lichvar (chrony) and linux-kselftest.
-- **4.3–4.5:** there is no bug report beyond the author's own
-  measurement. Nobody objected, and nobody discussed stable in the
-  thread.
+- **4.1** Record: `b4 dig -a` shows a single v1 at https://patch.msgid.l
+  ink/20260924-gv302-tablet-v1-1-a45dd3a383f1@gmail.com. The author
+  followed up to say the patch was written with AI assistance and that
+  they reviewed it and tested it on their GV302XV. Ilpo then applied it
+  to review-ilpo-next. There were no NAKs or objections, and nobody
+  nominated it for stable.
+- **4.2** Record: Corentin Chary, Luke D. Jones, Denis Benato, Hans de
+  Goede, Ilpo Järvinen, platform-driver-x86 and LKML were all on Cc.
+- **4.3** Record: there is no separate bug report; the author is the
+  affected user.
+- **4.4** Record: a separate, unrelated HID patch from the same author
+  exists ("HID: asus: report the airplane mode key on ROG Flow X13"). It
+  is not a dependency.
+- **4.5** Record: a lore search for GV302X found no stable-list
+  discussion.
 
-## Phase 5: Code reach
+## Phase 5: Code semantics
 
-The only function touched is `main()` of a userspace test. `raw_skew` is
-in the timers `TEST_GEN_PROGS` list, the non-destructive set that runs
-by default under `make run_tests`. CI systems that run kselftests on
-stable kernels will run it. No kernel code is reachable from this
-change.
+- **5.1** Record: no functions change; only the table does.
+- **5.2–5.4** Record: `asus_nb_wmi_quirks()` runs
+  `dmi_check_system(asus_quirks)` at probe. The matched quirk reaches
+  `asus_wmi_input_init()`, which calls
+  `asus_wmi_tablet_sw_init(ASUS_WMI_DEVID_LID_FLIP_ROG,
+  NOTIFY_LID_FLIP_ROG)`. This runs on every boot of a GV302X; it is not
+  userspace-triggerable.
+- **5.5** Record: GV301, GV601R and GV601V use the identical pattern.
 
-## Phase 6: This tree
+## Phase 6: Local tree
 
-- **6.1:** the tree is v7.3.6. The context in the file is identical to
-  the patch's preimage. The commit is not in the tree; it first appears
-  in v7.4-rc1.
-- **6.2:** `git apply --check` of the upstream patch succeeds.
-- **6.3:** no other fix for this is already present.
+- **6.1** Record: the tree is v7.3.6. The table, the quirk struct and
+  the lid-flip-rog support are all present, and there is no GV302 entry,
+  so the gap exists here.
+- **6.2** Record: `git apply --check` succeeds with "Hunk #1 succeeded
+  at 499 (offset -4 lines)".
+- **6.3** Record: no other fix for GV302X exists in this tree.
 
 ## Phase 7: Subsystem
 
-This is the timers selftests: peripheral test code, but used to validate
-core timekeeping on stable kernels.
+- **7.1** Record: platform/x86 ASUS laptop driver; PERIPHERAL, limited
+  to one laptop model.
+- **7.2** Record: actively maintained, with steady quirk additions.
 
 ## Phase 8: Impact and risk
 
-- **8.1–8.2 Who hits it:** anyone running the timers selftests while
-  chronyd (or similar) disciplines the clock through `tick`. Chrony on
-  Linux uses `tick` once the correction passes roughly 50 ppm, as in the
-  example. I did not check chrony's source for the exact threshold.
-- **8.3 Severity:** a false FAILED from a default selftest. That is low
-  severity for the kernel, but it is noise in stable validation.
-- **8.4 Risk vs benefit:** the benefit is small but real, and the risk
-  to the kernel is effectively zero.
+- **8.1** Record: only ASUS ROG Flow X13 2023 (GV302X*) owners are
+  affected.
+- **8.2** Record: it affects every boot of that machine.
+- **8.3** Record: the failure is functional: a convertible laptop never
+  enters tablet mode (no on-screen keyboard, no auto-rotate or input
+  changes). Severity is MEDIUM, but this is exactly what hardware quirks
+  exist to fix.
+- **8.4** Record: benefit is moderate for owners of this laptop; risk is
+  close to zero (a DMI-gated table entry, nothing else matches it, and a
+  missing dev-id fails gracefully).
 
 ## Phase 9: Synthesis
 
-**For:**
-- It fixes a real, reproducible false failure in a default kselftest.
-- The change is small and obviously correct; the math checks out against
-  `ntp.c`.
-- The test's original author acked it.
-- It applies cleanly and needs nothing else.
-- It cannot affect the running kernel.
-
-**Against:**
-- It does not fix a kernel bug.
-- It only shows up on systems where a time daemon has moved `tick`.
-
-**Stable rules:**
-1. Obviously correct and tested: PASS (the commit shows before and after
-   results; the arithmetic is verified).
-2. Fixes a real bug: PASS (a false test failure).
-3. Important issue: FAIL as written. Selftest fixes are routinely
-   accepted anyway because they keep stable test results clean.
-4. Small and contained: PASS (+12 lines, one file).
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS (checked with `git apply --check`).
-
-No exception category applies directly. The closest is a test or build-
-style fix with no runtime impact.
+- **9.1 For:** a DMI quirk entry following the existing GV301/GV601
+  pattern, tested on real hardware, reviewed by the maintainer, applies
+  cleanly, no dependencies. Earlier Flow tablet-mode quirks were taken
+  into stable: the GV301 broadening in 6.1.26 and 6.2.13, and GV601V in
+  6.1.56 and 6.5.6.
+  **Against:** no crash or corruption; the effect is only functional.
+  **Unresolved:** none that matter.
+- **9.2** Stable rules checklist:
+  1. Obviously correct and tested: PASS.
+  2. Real bug: PASS.
+  3. Important issue: PASS via the hardware-quirk exception.
+  4. Small: PASS (10 lines).
+  5. No new feature or API: PASS.
+  6. Applies here: PASS.
+- **9.3** Exception category: hardware quirk / DMI match for an existing
+  driver.
+- **9.4** Decision: YES.
 
 ## Verification
-- [Phase 1] Read the upstream commit message with `git show
-  a252cb93e1568`. Tags: two SoBs, Acked-by John Stultz, Link.
-- [Phase 2] Read the diff: +12 lines in `main()` of `raw_skew.c`.
-  Checked the formula against `kernel/time/ntp.c:267` in this tree.
-- [Phase 3] `git blame`: the freq-only average comes from 51f91cbdf5450b
-  (2015) and e8b03aef194c3 (2023).
-- [Phase 3] Confirmed `USEC_PER_SEC` is defined in
-  `tools/testing/selftests/clock-helpers.h`, which the test includes.
-- [Phase 3] Patch 2/2 (b03638013add0) only touches `posix_timers.c`, so
-  it is not needed here.
-- [Phase 4] `b4 dig -a`: single version, applied through tip
-  timers/core.
-- [Phase 4] Read the thread fetched with lei: John Stultz acked it, no
-  objections.
-- [Phase 5] Timers Makefile: `raw_skew` is in `TEST_GEN_PROGS` (the
-  default run).
-- [Phase 6] `git describe HEAD` gives v7.3.6. The preimage matches. The
-  commit is not an ancestor of HEAD (exit code 1) and first appears in
-  pm-7.4-rc1. `git apply --check` succeeds.
-- UNVERIFIED: chrony's exact threshold for moving `tick`, and how often
-  stable CI hits this failure.
+
+- [Phase 1] Read the upstream commit df1e0e6203084: tags as listed, no
+  Fixes:/Reported-by:.
+- [Phase 2] `sed` of asus-nb-wmi.c: confirmed that
+  `quirk_asus_tablet_mode` differs from `quirk_asus_unknown` only in
+  `tablet_switch_mode`, and that `asus_nb_wmi_quirks()` defaults to
+  `quirk_asus_unknown`.
+- [Phase 2] grep of every `DMI_PRODUCT_NAME` in the table: none is a
+  substring of "ROG Flow X13 GV302XV_GV302XV".
+- [Phase 2] Read `asus_wmi_tablet_sw_init()` (asus-wmi.c:722): failure
+  only logs `dev_err`.
+- [Phase 3] `git blame` of lines 490–520: GV301/GV601 entries from
+  e397c3c460bf38, e352d685fde427 (v6.3) and 4106a70ddad57e (v6.6).
+- [Phase 3] `git log origin/master -- asus-nb-wmi.c`: aa5e0d0fa3cce and
+  f1a7b185f9854 sit between this tree and the commit; neither is needed.
+- [Phase 4] `b4 dig -a`: v1 only. `b4 dig -w`: maintainers and lists
+  Cc'd. Thread mbox: author's AI-assist and tested note, Ilpo's applied
+  message, no objections.
+- [Phase 4] `lei q 's:GV302X'`: only this patch and the unrelated HID
+  patch; no stable discussion.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
+  succeeds at offset −4.
+- [Phase 9] stable-queue `releases/`: GV301 quirk patches in 6.1.26 and
+  6.2.13, GV601V in 6.1.56 and 6.5.6 (precedent).
 
 **YES**
 
- tools/testing/selftests/timers/raw_skew.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ drivers/platform/x86/asus-nb-wmi.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/tools/testing/selftests/timers/raw_skew.c b/tools/testing/selftests/timers/raw_skew.c
-index 0c87a8fb0d7f9..dfca3e2d50d2e 100644
---- a/tools/testing/selftests/timers/raw_skew.c
-+++ b/tools/testing/selftests/timers/raw_skew.c
-@@ -91,6 +91,7 @@ int main(int argc, char **argv)
- {
- 	struct timespec mon, raw, start, end;
- 	long long delta1, delta2, interval, eppm, ppm;
-+	long tick_nom;
- 	struct timex tx1, tx2;
- 
- 	setbuf(stdout, NULL);
-@@ -129,6 +130,17 @@ int main(int argc, char **argv)
- 	/* Avg the two actual freq samples adjtimex gave us */
- 	ppm = (long long)(tx1.freq + tx2.freq) * 1000 / 2;
- 	ppm = shift_right(ppm, 16);
-+
-+	/*
-+	 * The tick value holds the coarse part of the adjustment, a
-+	 * microsecond of the tick length per unit, and time sync daemons
-+	 * do put part of their correction there. What it is worth has to
-+	 * be counted in as well, or a clock disciplined through it looks
-+	 * off by a hundred ppm a unit against what the two clocks show.
-+	 */
-+	tick_nom = USEC_PER_SEC / sysconf(_SC_CLK_TCK);
-+	ppm += (long long)(tx1.tick + tx2.tick - 2 * tick_nom) *
-+	       (USEC_PER_SEC / tick_nom) * 1000 / 2;
- 	printf(" %lld.%i(act)", ppm/1000, abs((int)(ppm%1000)));
- 
- 	if (llabs(eppm - ppm) > 1000) {
+diff --git a/drivers/platform/x86/asus-nb-wmi.c b/drivers/platform/x86/asus-nb-wmi.c
+index 5f8cdd92aa59d..2d29530564dd2 100644
+--- a/drivers/platform/x86/asus-nb-wmi.c
++++ b/drivers/platform/x86/asus-nb-wmi.c
+@@ -503,6 +503,16 @@ static const struct dmi_system_id asus_quirks[] = {
+ 		},
+ 		.driver_data = &quirk_asus_tablet_mode,
+ 	},
++	{
++		.callback = dmi_matched,
++		.ident = "ASUS ROG FLOW X13",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
++			/* Match GV302X* */
++			DMI_MATCH(DMI_PRODUCT_NAME, "GV302X"),
++		},
++		.driver_data = &quirk_asus_tablet_mode,
++	},
+ 	{
+ 		.callback = dmi_matched,
+ 		.ident = "ASUS ROG FLOW X16",
 -- 
 2.53.0
 
