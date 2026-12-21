@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874235;
-	b=iBTqjyabb3g7I8KxYBaRTIIEuCuDb7KO2bsFBfCUNZau0V7XM75EJ4ijeALDax5zBLtu
-	 iAD3DwR4Z9QFC/kTYXSCJgP9VLQzz6nifkWg5YLOrMoeb/i8RUgV6FXjD5GpshkQarGH6
-	 LPMBD26WYfHsEajsOc5EFfaOPycvJ4ohrwtVpDychbqKWz7XRyzHMt4NLrkY+Mo+M84Z6
-	 nQtCES3H70oOLpYPwK9KoMdhIxUqaSb/hrxkv9FsqpTPWp1tvSB/gV/Puw28aaDAM9Gcp
-	 k7bGTs6iMT6i7HCi3Ec77+id+EyWQ5e9rzOrlgU74pQorb2j6oTD8BaOU+Sdci7ZoNA==
+	t=1797874240;
+	b=Cop87ZxPMpZ2R5q5X1iegYvPoubo3zf/xZqrTuGNXPgskimTEmHAGcQNQyTisOqTjDWX
+	 +mjR6CD/wLkIZliE5X9JLsLdCtOF5xQHALHj97hmTT00f6vfPzJk9N7QcWarg1CGTIw7Y
+	 Y2jXcG1k68xrrMkREC8RtJ527IZDY3IXoCZ5qUMHn0vh0S2uy9/bcyVYEzkl4bO20Ls+p
+	 GwNVojPQDnyVyvyNgQHANz3Jy6g6dGyYIrcfwfDYC+hwD08utMwRuJcihZn8sdbxzFUJ7
+	 SakMbB7BIdkjwhvk3FB8UHopB2Z54M/XtyyO8yfnxiF/0vY7mcFfI3R7YRrcyX0XOlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874235;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874240;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ls5PgnvSK8D8Yv72JL/C8Ehhym4zkWeuh3vnw04r4gY=;
-	b=EdnaLYvPguRFNybYB66k5VtcG9VxdseuTJb22v2zQ3dQkwGtFgzGYmdVyzjyv5DZ5b+p
-	 D0tMUZS29x8if8suyRdvJn79sVheA1CROqk7wWFpNPfhV2GFnmrpIx1GUDJSnItIinhk2
-	 kREsmu9Vj8qpszjT0n0UZMFIdmgyQ2T181whTvuPcgQBrLcCednylejRK3a4CGZWdvmJp
-	 ISmoGq32PMkOp8DEV/HApgbF39QNUxqtO7SLsDefaBfFhStR/HjvAuvFsciJ3wmhMK76b
-	 t/7C/oSDFsKI641saJnSmyhSkHsbNK1obqJsdjOmaRJFbtlOtcHNtzsNtJGPUICJvJw==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=uS2xVFBvnRuh8hQoULhCFNeDFjHJSDcDquU8LdX7d3c=;
+	b=dB7M5ny34drTJJGsdXuwl0R/FxBK7+Y6PbFMKX7+l8vGemAd+AwiqBn4IzLVGNehedyH
+	 f2uO7XPnNRVVSKNH+YrBoxCSfQ5qdDmaZMACrtavJMW6A7ULxY5PClvExz0g6sjmDKmMU
+	 vADiUaj1kiPB6AbcBi9RG2KCegzVBI/T0NChRQwOy15GWZ2FxRSHpyqp6ZyCCsVh8HWvS
+	 nGN0ZY++RI55+gHp4bz2gUXTuBCYOvskp3kxdHcu3FrX1XLjM11xoSK5tRDsx6mzIchnZ
+	 aDgM1lFkVfLeWUfT8lJXd2nTVGTSWuAd9EoAFBoDWJ2W6Rxsnzf+jkM8lUbwawpDeEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvVP2Ztx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRp2ZwMD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACBCA6097307;
-	Mon, 21 Dec 2026 17:30:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBEC360FB69D;
+	Mon, 21 Dec 2026 17:30:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvVP2Ztx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EBCE1F000DC;
-	Mon, 21 Dec 2026 17:30:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRp2ZwMD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C0FE1F008B4;
+	Mon, 21 Dec 2026 17:30:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874235;
-	bh=ls5PgnvSK8D8Yv72JL/C8Ehhym4zkWeuh3vnw04r4gY=;
+	s=k20260515; t=1797874240;
+	bh=uS2xVFBvnRuh8hQoULhCFNeDFjHJSDcDquU8LdX7d3c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YvVP2ZtxDHoatw0SF+ddm8W5fArYJei2nsk0CsqMJwH/wT2aRMUD+zsjGdP/UCGoE
-	 aA/sCSe1MIVGTFzJVlKlqNR/WNSsiSpZEjD24bo7iUY29yeACR6F2fQQ2a/AJz5rTf
-	 tA6dP21nXNLdLbp5/vSwe41SHVHqOdC6dDxjrCqwr4PwwHrDpnrPSZQhrh5DnXnoVg
-	 H576JPzyZSnCaiBFG3Qu4SyEPxSPLM5N+rpg/CijhaOg5XXPbqxudVQ6THDy4o5nBz
-	 h3DhUEA20mfK5Et5nJVXXljaVL6dZ34/0jKMgusVMzDPYdw8jPcRFDHKXjzSoU+KIh
-	 euvU9gKvJ3Sjg==
+	b=nRp2ZwMDpBQwxlNxisZLkFO1zCPa3gMJbV5uZgUxjU5/091aSgM073OOQxo8Q7vF9
+	 eM/JDXIwBWpquCoX/zV3fQPPaYgxeRtguAzsKRE5zyMwU2DJrEehB3E8PXVxoDAX3P
+	 HkwrqROgITkKyfi+jCaqsNJpU28+wYJGD2qil58xneb3c//oorZd8n0ckYVf8/5/m3
+	 0YNLyv/m/J3FOAcFoyHzPsX+4HhTFNP+HOq0P+06GXMSTp9OceITkBAFoQw7esrEpC
+	 rbYHJRqFOQKrO6gvL/Xdos1P56khj0WkVKJM1MifJaSES9wvbWKT72uK1QJS+sTkXe
+	 5tJRev1quSbIg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
+Cc: Daniel Golle <daniel@makrotopia.org>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	bpf@vger.kernel.org,
+	linux@armlinux.org.uk,
+	hkallweit1@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] bpf: Keep functions with address taken when removing dead code
-Date: Mon, 21 Dec 2026 11:57:49 -0500
-Message-ID: <20261221171316.1184659-554-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: sfp: add quirk for TP-LINK SM410U
+Date: Mon, 21 Dec 2026 11:57:52 -0500
+Message-ID: <20261221171316.1184659-557-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,325 +72,224 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Daniel Golle <daniel@makrotopia.org>
 
-[ Upstream commit fb1f5ac185b76e8e27c1d857dd8b1edc8c9e5a3d ]
+[ Upstream commit 01b99e9d0d6260846e4256abb0d500d7985a8215 ]
 
-ld_imm64 BPF_PSEUDO_FUNC may take the address of a function that
-nothing calls: the helper call that takes it as a callback is dead
-code, or the prog only stores or compares the pointer. The function is
-not seen by the main pass and bpf_opt_remove_dead_code() removes it,
-while ld_imm64 stays and points to whatever follows. If the function
-was the last one jit_subprogs() hits:
+The TP-LINK SM410U is a 2.5G copper module which is based on RealTek
+RTL8221B, but doesn't seem to offer any way to access the PHY over I2C.
+Add a quirk to disable in-band which isn't supported by the PHY.
 
-  verifier bug: No program to jit at insn 8 (subprog < 0)
-
-Otherwise the register gets the address of the next function.
-
-Keep the first insn of such function and make it a trap like
-sanitize_dead_code() does, so the address stays valid and unique.
-
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20260924031042.1690890-4-alexei.starovoitov@gmail.com
+Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Link: https://patch.msgid.link/172a4fed74d35b1be51f4e8aba2222aa33845b08.1791679663.git.daniel@makrotopia.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `fb1f5ac185b76` to the checked-out Linux 7.3.6 tree.** Its
-verifier can delete a subprogram while retaining a live reference to its
-address. The JIT can then reject a valid program with `-EFAULT` or
-assign the address of a different function. The patch preserves one
-instruction per affected function, applies cleanly, and works
-independently of the `callx` feature in the same series.
+# net: sfp: add quirk for TP-LINK SM410U: backport to 7.3.6?
 
-### Phase 1 — Commit message
+**Answer: YES.** This is a one-line SFP hardware quirk using a helper
+that already exists in this tree, and the patch applies cleanly.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `bpf` · `Keep` · Preserve the identity of address-taken
-functions during dead-code removal. |
-| 1.2 Tags | `Signed-off-by: Alexei Starovoitov <ast@kernel.org>` and
-`Link:` to the [original submission](https://patch.msgid.link/2026092403
-1042.1690890-4-alexei.starovoitov@gmail.com). These are the complete
-trailers. |
-| 1.3 Body | A live `BPF_PSEUDO_FUNC` load can refer to a function whose
-callback invocation is dead, or whose address is only stored or
-compared. The author reports a verifier diagnostic when the deleted
-function was last and incorrect address resolution when another function
-follows. The message specifies no affected release. |
-| 1.4 Hidden fix | The subject uses “Keep,” but the body identifies a
-specific correctness failure. Function identity remains observable even
-when the function body never executes. |
+## Phase 1: Commit message forensics
+- **Step 1.1** Record: subsystem `net: sfp:`. The verb is "add quirk".
+  It makes the TP-LINK TL-SM410U 2.5G copper SFP run without in-band
+  autonegotiation.
+- **Step 1.2** Record: tags are Signed-off-by Daniel Golle (author),
+  Reviewed-by Andrew Lunn (PHY/phylink maintainer), Link to
+  patch.msgid.link, and Signed-off-by Jakub Kicinski (netdev
+  maintainer). There is no Reported-by, Tested-by, Fixes: or Cc: stable.
+- **Step 1.3** Record: the module uses a RealTek RTL8221B PHY that
+  cannot be reached over I2C. The PHY does not support in-band
+  autonegotiation, so the host-side link has to run without it. The
+  symptom (a module that does not link properly) is implied, not stated.
+  No kernel versions are mentioned.
+- **Step 1.4** Record: this is not a hidden fix. It is an explicit
+  hardware quirk, which is an exception category.
 
-### Phase 2 — Diff
+## Phase 2: Diff analysis
+- **Step 2.1** Record: `drivers/net/phy/sfp.c` gains one line (plus a
+  blank line) in the `sfp_quirks[]` table. No functions change. It is a
+  single-file surgical change.
+- **Step 2.2** Record:
+  - Before: a module with vendor "TP-LINK" and part "TL-SM410U" matches
+    no quirk.
+  - After: `sfp_lookup_quirk()` matches it, and `sfp_quirk_oem_2_5g()`
+    runs through `quirk->support` (`sfp-bus.c:328`). That sets
+    2500baseT_Full, sets the 2500BASE-X interface and clears the Autoneg
+    bit.
+  - Matching is exact on vendor and part (`sfp_match` with
+    prefix=false), so no other module is affected.
+- **Step 2.3** Record: the category is (h), hardware workaround (quirk
+  table entry). Clearing Autoneg in the SFP caps makes phylink leave in-
+  band AN off for this PHY-less module (`phylink.c:3818-3840`, the
+  `phylink_sfp_config_optical` path).
+- **Step 2.4** Record: the change is obviously correct: one table entry
+  that reuses an existing, long-used helper. Regression risk is
+  essentially zero outside modules whose EEPROM reads exactly "TP-
+  LINK"/"TL-SM410U".
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `kernel/bpf/fixups.c`, with 29 insertions
-and zero deletions. The single hunk adds `keep_funcs_with_addr_taken()`
-and calls it from `bpf_opt_remove_dead_code()`. |
-| 2.2 Before and after | Previously, the load-time removal pass deleted
-every contiguous run of unseen instructions. The new pre-pass finds each
-seen function-address load whose target is unseen, replaces the target’s
-first instruction with `JA -1`, clears `zext_dst`, and marks that
-instruction seen. The removal loop can still delete the rest of the
-body. |
-| 2.3 Mechanism | This fixes an inconsistency between instruction
-removal and address resolution. Retaining a distinct entry for each
-referenced function gives the JIT an exact subprogram start to resolve
-after compaction. |
-| 2.4 Quality | The target offset is validated during subprogram
-discovery. The trap and `zext_dst` handling match the existing
-sanitizer. The subsequent NOP pass recognizes `JA 0`, so it preserves
-`JA -1`. The cost is one linear scan during program load. [Local removal
-and NOP passes](/home/sasha/linux-cve/kernel/bpf/fixups.c:656) · [Local
-sanitizer](/home/sasha/linux-cve/kernel/bpf/verifier.c:19652) |
+## Phase 3: Git history
+- **Step 3.1** Record:
+  - `sfp_quirk_oem_2_5g` was introduced by 50e96acbe1166 ("net: sfp: add
+    quirk for 2.5G copper SFP", ~v6.5) for an identical module class:
+    PHY not accessible, 2500base-X with no negotiation.
+  - It is also used by e27aca3760c08 (FS), cd4a32e600617 (FS), and
+    911e2c050963c (ZOERAX, YT8821-based).
+  - All of these are present in this tree.
+- **Step 3.2** Record: no Fixes: tag. This adds support for a device, so
+  there is no buggy commit to trace.
+- **Step 3.3** Record: the last sfp.c commits in this tree are
+  03fa69146f2fe (XGSPONST2001) and f53167e29b8e9 (prefix match), both
+  mainline v7.3. `git log v7.3..HEAD -- sfp.c` is empty. The patch is
+  standalone.
+- **Step 3.4** Record: Daniel Golle is a regular phy/sfp contributor
+  (OpenWrt/MediaTek). In linux-next his only other `drivers/net/phy`
+  commit is the unrelated 4b1d5d51528a2 (mii_bus hooks).
+- **Step 3.5** Record: the only dependency is `sfp_quirk_oem_2_5g` and
+  the `SFP_QUIRK_S` macro, and both exist in this tree. It can apply
+  standalone.
 
-### Phase 3 — Git history
+## Phase 4: Mailing list
+- **Step 4.1** Record:
+  - `b4 dig` found a single v1, "[PATCH net-next] net: sfp: add quirk
+    for TP-LINK SM410U" (2026-10-11), with no other revisions.
+  - Andrew Lunn gave Reviewed-by. The patchwork bot confirms it was
+    applied to net-next as 01b99e9d0d62.
+  - The submitted version appended the line after ZOERAX. The committed
+    version sits in alphabetical order before Turris, so Jakub reordered
+    it when applying.
+  - There were no NAKs and no stable discussion.
+- **Step 4.2** Record: Russell King, Andrew Lunn, Heiner Kallweit and
+  the netdev maintainers were all on To/Cc.
+- **Step 4.3** Record: there is no Reported-by or bug link to follow.
+- **Step 4.4** Record: it is a standalone single patch, not part of a
+  series.
+- **Step 4.5** Record: nothing about this patch on the stable list. The
+  stable-queue release history shows many similar SFP quirk additions
+  shipped, which is the relevant precedent:
+  - 6.5.13 and 6.6.3 (FS 2.5G copper quirk, which uses the same helper)
+  - 6.12.24, 6.12.50, 6.12.75, 6.12.83, 6.12.111, 6.12.117
+  - 6.18.16, 6.18.24, 6.18.53, 6.18.61
+  - 6.19.6, 6.19.14
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Blame reaches `449f08fa59dda`, which moved the code into
-`fixups.c`. Blaming the preceding `verifier.c` identifies
-`52875a04f4b26` as the original dead-code removal commit, first released
-in v5.1. `69c087ba6225b` added `BPF_PSEUDO_FUNC` in v5.13. Both are
-ancestors of this checkout. That dates the coexistence of the
-mechanisms; the earliest release exhibiting this exact diagnostic
-remains unverified. |
-| 3.2 Fixes tag | No `Fixes:` trailer to follow. The provenance above
-comes from blame, the introducing diffs, and release-tag ancestry. |
-| 3.3 File history | Local commits `aacd13e1eb68f`, `1969470a530e3`, and
-`4d7421b7cb529` concern deletion metadata, exception-callback numbering,
-and indirect jump targets respectively. The local deletion loop still
-lacks protection for a live function-address reference. |
-| 3.4 Author | `MAINTAINERS` lists Alexei Starovoitov as a BPF
-maintainer. His nearby series commit `f2c33a159190c` addresses a
-separate stack-depth traversal bug. [BPF maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:4918) |
-| 3.5 Prerequisites | Every instruction predicate, metadata field, and
-trap operation used by this patch exists locally. It introduces no
-dependency on indirect calls or on the preceding stack-depth fix. |
+## Phase 5: Code semantics
+- **Step 5.1** Record: no functions are modified, only table data.
+- **Step 5.2** Record: `sfp_lookup_quirk()` is called once at module
+  insertion (`sfp.c:2677`, `sfp_sm_mod_probe`).
+- **Step 5.3** Record: `quirk->support` is applied in
+  `sfp_module_parse_caps` (`sfp-bus.c:328`), and phylink consumes the
+  resulting caps.
+- **Step 5.4** Record: the path is reached when a user plugs this module
+  into an SFP cage. It is hardware-triggered, not a security path.
+- **Step 5.5** Record: four other entries use the same helper for the
+  same class of module.
 
-### Phase 4 — Mailing list
+## Phase 6: Local tree
+- **Step 6.1** Record: the tree is v7.3.6 (`git describe`, Makefile
+  7/3/6). `sfp_quirk_oem_2_5g` is at `sfp.c:486`, and the context lines
+  (XGSPONST2001, Turris) are present.
+- **Step 6.2** Record: `git apply --check` succeeds with "Hunk #1
+  succeeded at 632 (offset -13 lines)". The missing XikeStor entry sits
+  outside the diff context, so it applies cleanly.
+- **Step 6.3** Record: no TP-LINK entry exists in this tree, and none is
+  queued in `stable-queue/queue-*`.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
-v2 patch 03/17. It found v1 and v2 of the series. The author’s v2 cover
-letter says this fix was new in v2 and explains that the failure occurs
-independently of `callx`. The retrieved 36-message thread contained no
-direct reply, NAK, or stable nomination for patch 03. [Patch](https://pa
-tch.msgid.link/20260924031042.1690890-4-alexei.starovoitov@gmail.com) ·
-[Cover letter](https://patch.msgid.link/20260924031042.1690890-1-
-alexei.starovoitov@gmail.com) |
-| 4.2 Reviewers | `b4 dig -w` lists the BPF mailing list, Daniel
-Borkmann, Andrii Nakryiko, Eduard Zingerman, and Kumar Kartikeya Dwivedi
-among the recipients. The commit records no individual review or test
-endorsement. |
-| 4.3 Bug report | The `Link:` points to the patch. The author reports
-the verifier failure there. I could not establish an independent
-reporter or affected-user count. |
-| 4.4 Series | Test commit `e9b22d50796d7` covers a dead function at the
-end, one followed by another function, and a case without `callx`. The
-last case expects a successful load and return value `6`. The functional
-fix stands alone. [Regression tests](https://patch.msgid.link/2026092403
-1042.1690890-16-alexei.starovoitov@gmail.com) |
-| 4.5 Stable discussion | Stable-specific archive queries returned
-access or server errors. Separate stable-list discussion remains
-unverified and carries no weight in the decision. |
+## Phase 7: Subsystem
+- **Step 7.1** Record: `drivers/net/phy` (SFP). Importance is IMPORTANT
+  for routers and embedded networking (OpenWrt-class hardware).
+- **Step 7.2** Record: the quirk table is actively maintained, with
+  frequent device additions.
 
-### Phase 5 — Code semantics
+## Phase 8: Impact and risk
+- **Step 8.1** Record: only owners of the TP-LINK TL-SM410U module are
+  affected.
+- **Step 8.2** Record: the trigger is inserting the module. It is
+  deterministic, not a race.
+- **Step 8.3** Record: without the quirk, phylink would set up the link
+  with in-band AN, which the PHY does not support. The likely result is
+  no link or a wrong mode; this is inferred from the identical
+  50e96acbe1166 case and not directly confirmed for this module.
+  Severity is MEDIUM: hardware does not work, no crash.
+- **Step 8.4** Record: the benefit is moderate (the module works). The
+  risk is negligible: a one-line exact-match table entry. The ratio is
+  clearly favorable.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The candidate adds `keep_funcs_with_addr_taken()` and
-modifies `bpf_opt_remove_dead_code()`. |
-| 5.2 Callers | `bpf_check()` calls the removal pass after successful
-verification on the BPF-capable path. The new helper has one caller, the
-removal pass itself. [Verifier pass ordering](/home/sasha/linux-
-cve/kernel/bpf/verifier.c:21654) |
-| 5.3 Callees | The helper uses `bpf_pseudo_func()` and `memcpy()`. The
-existing removal path calls `verifier_remove_insns()`, which compacts
-the instruction stream and adjusts subprogram starts. Later,
-`jit_subprogs()` looks up an exact start and materializes the selected
-function’s JIT address. [Compaction](/home/sasha/linux-
-cve/kernel/bpf/core.c:519) · [JIT lookup](/home/sasha/linux-
-cve/kernel/bpf/fixups.c:1158) · [Address assignment](/home/sasha/linux-
-cve/kernel/bpf/fixups.c:1293) |
-| 5.4 Reachability | Userspace reaches the pass through `BPF_PROG_LOAD`
-→ `bpf_prog_load()` → `bpf_check()`. For a non-offloaded program
-requesting JIT, `bpf_fixup_call_args()` invokes `bpf_jit_subprogs()`.
-The latter calls `jit_subprogs()` when more than one subprogram remains.
-This qualification matters for the reported diagnostic. [Load
-dispatch](/home/sasha/linux-cve/kernel/bpf/syscall.c:6409) · [JIT
-gate](/home/sasha/linux-cve/kernel/bpf/fixups.c:1409) |
-| 5.5 Similar handling | `sanitize_dead_code()` already traps unseen
-instructions. The privileged removal pass needs the narrower treatment
-because it physically deletes those instructions. |
+## Phase 9: Synthesis
+- **Step 9.1** Evidence:
+  - For: a hardware quirk using an existing helper, applied the same way
+    as precedents already shipped in stable; reviewed by the phylink
+    maintainer; applies cleanly; zero risk to other hardware.
+  - Against: it went to net-next rather than net, and nobody tested it
+    besides the author.
+  - Unresolved: the exact failure symptom without the quirk.
+- **Step 9.2** Stable rules checklist:
+  1. Obviously correct and tested: PASS (one table line, maintainer-
+     reviewed).
+  2. Fixes a real issue for users: PASS (the module needs the quirk to
+     link correctly).
+  3. Important issue: PASS under the hardware quirk exception.
+  4. Small and contained: PASS (+2 lines, one file).
+  5. No new features or APIs: PASS (a quirk entry, no new code).
+  6. Applies to this tree: PASS (`git apply --check` clean).
+- **Step 9.3** Record: exception category is hardware quirk (an SFP
+  quirk table entry).
+- **Step 9.4** Record: YES.
 
-### Phase 6 — Applicability to this checkout
+**Summary:** without this entry, a TP-LINK TL-SM410U 2.5G copper SFP (an
+RTL8221B PHY the host cannot reach) is configured with in-band
+autonegotiation that its PHY does not support. The entry routes it to
+the existing `sfp_quirk_oem_2_5g` handling, the same as the OEM, FS and
+ZOERAX 2.5G copper modules. This is the standard SFP quirk exception,
+with clear precedent in stable and no dependencies for 7.3.y.
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The affected deletion loop and downstream JIT address
-lookup are both present. |
-| 6.2 Application | `git apply --check --verbose` succeeded on the
-upstream diff. The sole hunk matched at line 653 with a 34-line offset.
-No edit or prerequisite backport was necessary. |
-| 6.3 Equivalent fix | Source inspection and path-limited history found
-no equivalent protection. The local guard from `374b2c5561db8` rejects
-references to the main program. This candidate preserves references to
-ordinary static subprograms during later compaction. [Local reference
-checks](/home/sasha/linux-cve/kernel/bpf/verifier.c:17515) |
-
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** The affected code is shared BPF
-verifier and JIT infrastructure. Its impact is confined to applicable
-BPF program loads. |
-| 7.2 Activity | The latest 20 local commits under `kernel/bpf/` include
-active verifier, fixup, and lifetime maintenance. The historical blame
-establishes the age of this particular mechanism. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users loading JIT-compiled BPF programs with address-
-taken static subprograms. The source supports this configuration. The
-checkout’s current `.config` disables `CONFIG_BPF_SYSCALL` and
-`CONFIG_BPF_JIT`. |
-| 8.2 Trigger | A function-address load survives verification while the
-referenced body is unseen. The trigger depends on program structure
-during load. `add_subprogs()` rejects function references when the
-loader fails the token-aware BPF capability check. Production frequency
-is unknown. [Capability gate](/home/sasha/linux-
-cve/kernel/bpf/verifier.c:2982) |
-| 8.3 Severity | **MEDIUM, user-visible correctness.** A missing final
-target in the multi-subprogram JIT path produces a verifier diagnostic
-and a hard `-EFAULT`. A following function can instead acquire the
-removed function’s identity. The evidence establishes load failure and
-wrong-address behavior. |
-| 8.4 Trade-off | **Clear benefit, low regression risk.** The fix
-restores an observable property of valid programs. Its small load-time
-cost and one retained instruction per affected function are
-proportionate to that benefit. |
-
-### Phase 9 — Synthesis
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | In favor are the author-observed failure, matching
-local code, regression coverage without `callx`, focused validation, and
-clean application. The costs are the extra scan and retained
-instructions. Open questions are production frequency, independent
-stable-list discussion, and end-to-end results on this checkout. |
-| 9.2 Stable criteria | **1 PASS** — the existing trap semantics match
-and the isolated helper test passed. **2 PASS** — valid program loads
-and function identity are affected. **3 PASS** — hard load rejection and
-incorrect JIT address resolution are material correctness failures. **4
-PASS** — one file, 29 insertions. **5 PASS** — no new feature or API.
-**6 PASS** — the upstream diff applies cleanly. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) |
-| 9.3 Exceptions | None needed. This qualifies as an ordinary
-correctness fix. |
-| 9.4 Decision | Backport the single functional change to Linux 7.3.6. |
-
-### Verification
-
-- **Phase 1.** Read the full commit from the local upstream ref and
-  checked its subject, body, trailers, and upstream ancestry.
-- **Phase 2.** Inspected `git show --numstat`, the complete diff, and
-  the local sanitizer and NOP pass. Compiled the exact proposed helper
-  with the checkout’s instruction predicates and trap macro in an
-  isolated fixture. All **1,248 cases passed**, each checked twice. The
-  cases varied reference direction, load type, and source and target
-  visibility. The first compile required a retry with the UAPI export-
-  header macro.
-- **Phase 3.** Ran line-limited blame on both sides of the file move,
-  inspected the introducing commits, and checked release and `HEAD`
-  ancestry with `git merge-base --is-ancestor`. Reviewed file-scoped and
-  author-scoped history and `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the original
-  thread, cover letter, and upstream test descriptions. Direct web
-  retrieval failed, but b4 recovered the thread. Stable-specific
-  searches remained inconclusive.
-- **Phase 5.** Traced callers and callees in the local syscall,
-  verifier, compaction, and JIT code. Checked target validation,
-  privilege gating, subprogram-count gating, and `-EFAULT` propagation.
-- **Phase 6.** Checked `HEAD`, the Makefile version, relevant files
-  against `HEAD`, related local fixes, and dry-run patch application.
-  Initial sandbox reads failed because `/tmp` had exhausted its inodes.
-  The read-only checkout checks succeeded on retry.
-- **Phase 7.** Examined the last 20 path-limited subsystem commits and
-  the BPF build rules.
-- **Phase 8.** Checked the local `.config`, capability check, and JIT
-  error path. The helper test was host-side. I did not run an end-to-end
-  BPF load on a patched 7.3.6 kernel.
-- **Phase 9.** Compared the verified behavior, diff size, test evidence,
-  and applicability against the checkout’s stable rules. The decision
-  does not depend on an assumed crash, security impact, or stable
-  nomination.
+## Verification
+- [Phase 1] Read 01b99e9d0d626 in linux-next and confirmed the tags as
+  listed.
+- [Phase 2] Read `sfp_quirk_oem_2_5g`, `sfp_match` and
+  `sfp_lookup_quirk` in this tree (exact match, prefix=false). Confirmed
+  `quirk->support` is applied at `sfp-bus.c:328`, and that phylink's
+  `phylink_sfp_config_optical` handles Autoneg/inband.
+- [Phase 3] `git log -S sfp_quirk_oem_2_5g` shows 50e96acbe1166,
+  e27aca3760c08, cd4a32e600617 and 911e2c050963c. Read the 50e96acbe1166
+  message: same PHY-inaccessible, no-negotiation scenario.
+- [Phase 3] `git log v7.3..HEAD -- drivers/net/phy/sfp.c` is empty.
+- [Phase 4] `b4 dig -a` found a single v1 net-next submission. The lei
+  thread fetch showed Andrew Lunn's Reviewed-by and the patchwork-bot
+  apply notice. The submitted placement differs from the committed one
+  (reordered on apply).
+- [Phase 4] grep of `stable-queue/releases` found the SFP quirk
+  backports listed in 4.5, including the FS 2.5G copper quirk with the
+  same helper in 6.5.13 and 6.6.3.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` of the
+  format-patch succeeded with an offset of -13 lines.
+- UNVERIFIED: the exact runtime symptom on this module without the quirk
+  (no link vs. degraded mode). The commit only says in-band is
+  unsupported, and the conclusion does not depend on it.
 
 **YES**
 
- kernel/bpf/fixups.c | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+ drivers/net/phy/sfp.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-index b39e6acfd002f..d35839cd8758c 100644
---- a/kernel/bpf/fixups.c
-+++ b/kernel/bpf/fixups.c
-@@ -653,12 +653,41 @@ void bpf_opt_hard_wire_dead_code_branches(struct bpf_verifier_env *env)
- 	}
- }
+diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
+index 96361584791b4..85e57a16bb529 100644
+--- a/drivers/net/phy/sfp.c
++++ b/drivers/net/phy/sfp.c
+@@ -645,6 +645,8 @@ static const struct sfp_quirk sfp_quirks[] = {
+ 	// match the part as a prefix.
+ 	SFP_QUIRK_F_PREFIX("OEM", "XGSPONST2001", sfp_fixup_potron),
  
-+/*
-+ * The address of a function might be taken by the code that is not dead,
-+ * while the function itself is dead code, since nothing calls it. Keep the first
-+ * instruction of such function, so that the address remains valid and differs
-+ * from the addresses of other functions. Make it a trap like
-+ * sanitize_dead_code() does.
-+ */
-+static void keep_funcs_with_addr_taken(struct bpf_verifier_env *env)
-+{
-+	struct bpf_insn_aux_data *aux_data = env->insn_aux_data;
-+	struct bpf_insn trap = BPF_JMP_IMM(BPF_JA, 0, 0, -1);
-+	struct bpf_insn *insn = env->prog->insnsi;
-+	int insn_cnt = env->prog->len;
-+	int i, t;
++	SFP_QUIRK_S("TP-LINK", "TL-SM410U", sfp_quirk_oem_2_5g),
 +
-+	for (i = 0; i < insn_cnt; i++) {
-+		if (!aux_data[i].seen || !bpf_pseudo_func(insn + i))
-+			continue;
-+		t = i + insn[i].imm + 1;
-+		if (aux_data[t].seen)
-+			continue;
-+		memcpy(insn + t, &trap, sizeof(trap));
-+		aux_data[t].zext_dst = false;
-+		aux_data[t].seen = env->pass_cnt;
-+	}
-+}
-+
- int bpf_opt_remove_dead_code(struct bpf_verifier_env *env)
- {
- 	struct bpf_insn_aux_data *aux_data = env->insn_aux_data;
- 	int insn_cnt = env->prog->len;
- 	int i, err;
- 
-+	keep_funcs_with_addr_taken(env);
-+
- 	for (i = 0; i < insn_cnt; i++) {
- 		int j;
- 
+ 	SFP_QUIRK_F("Turris", "RTSFP-2.5G", sfp_fixup_rollball),
+ 	SFP_QUIRK_F("Turris", "RTSFP-10", sfp_fixup_rollball),
+ 	SFP_QUIRK_F("Turris", "RTSFP-10G", sfp_fixup_rollball),
 -- 
 2.53.0
 
