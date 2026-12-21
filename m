@@ -1,58 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874131;
-	b=Q7bITYyN7MtUEL9VBR9s/hiZAt+u8KUILOfR6thpmfUrbVfqhoRECNdoEH3kmPOv6HP3
-	 HiMXeUmBu3WjYJp/1i/MZmheaXLBb5zwmgphqkqaAIvnGDJgELG3ZDFIaZheE9u+SSRp9
-	 gmgpRd9no+J5+5daZhmveQqv87QLwl8ynxaX09IP402Q9bI+4Bp3z1Jn7nMwP5okMirom
-	 UhLm0GTV6F0A6pXLhkcfNrIgiOmIEEfSYJVamLUbA8vnTKC1IKJixIgFUd0er6PlYRy/3
-	 GeYZWhPZSnJKYK1eZCmCPu5jTmJSyZ6sduEeN988KMPOa9RyGzjYXhbVYY3XzWQiMow==
+	t=1797874138;
+	b=sk1ZmP392DrLkKrsgCtPncWkL9+5w2icZMAhTyYo3EiH01AbXo5k4bDI3290tn7UaW+Q
+	 airsJvYUTGm40IiCGrxZjwVUlr0mAvG/k22UtmFAj8mESQKet3mlwUksE5IZqhU4XUKVz
+	 xHHLujtjEm9GjmgAKwfdN/w654Zslpy7EhYFAyB3Byn/5J5T8U+zH1/etqO5UZqSXkUzn
+	 fKEFF8Qq6oe/OF/IHjBVHm/VGtYgUVsyUUVznNU77HtoUIxD53H0k00HNeMpG+2+46C/Q
+	 2rtItP0DUfSatkbrJZ4jrRWdRXbkHJFGGvik7GCgURLYxHzGeyhQh0rzRjLaPdKOVew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874138;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=QfrMCm7XwyTU8qabrBV5GY/sclUnczJeG3HzOIVh4MA=;
-	b=CHDSDR7jI9pqUFSqB1zi9326YOyHHCYb0ClurqWtG2qCG8Ls0Cfr3yRl3+ca0P00ufwD
-	 dxGrhAUVVMIt8BlkQBmBaAHoVgqp0G86/VSqd+WKhNy6F6A8bXvUbbhV8ksvuHVEMdyoq
-	 7mE03ossqwGkU822jUD+Q/CljSh7aFszA2jlrF0DnQ3qbUDHJAEmFObELuU5KMLW4Sxr3
-	 BUTgyb//VFWFUz9HcrtyzAMqZk/I7okHirwNBZXzP/VrDaDUQrlcrSlgz1qxh41jZFDK6
-	 rO+/4n/MSdjzs+3zEK75n+oelOmEf2RXaFU3+oGLNinsyru5PrK/H/BwHwuN3mLvv0Q==
+	bh=YWucGjdL2e1Jw5jBP1LZ2dZcGgUC+ehQsqtVwbv/CCg=;
+	b=TF7uvSmoEsjYsBY24TPt+fcXjdnf8iPIgpcY8oQi+UwTHuYqsXEwUkYKH9J+SRw8hlix
+	 jth9BlAZDM5a2v+ylnscmjQkj8bIUZXy8FgLT4vOF1Ezi1ttvd0gj5W1kRY4InP/ofto0
+	 P8Jj4z8wrkjWAuf8PP2mF1WwDR7FITS8kf8US3c0htmM2cmk9UBn4oUVc8DfPu4V2dWWD
+	 ZSYW4Bm4u8nl5R3WU+tldLLhGQ1HDlj3p+sCwjzMAZfDtQSlvcw/09cBRxv+j1q6Sryf4
+	 J5X69w8fqKadlpOIv/xrlo5kPwTWBc1d2TgTdu7zpJDTg6Gi5f78Ad2xQQXwsuwKJJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqNjTlfa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JAHoUMDA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 810CE606D417;
-	Mon, 21 Dec 2026 17:28:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 211FD60777A2;
+	Mon, 21 Dec 2026 17:28:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqNjTlfa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B06E1F008B4;
-	Mon, 21 Dec 2026 17:28:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JAHoUMDA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E685C1F000DB;
+	Mon, 21 Dec 2026 17:28:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874131;
-	bh=QfrMCm7XwyTU8qabrBV5GY/sclUnczJeG3HzOIVh4MA=;
+	s=k20260515; t=1797874137;
+	bh=YWucGjdL2e1Jw5jBP1LZ2dZcGgUC+ehQsqtVwbv/CCg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NqNjTlfaJe9wXLhXu6wXCqYKOI8/Sh3ErQBjZPsC94yvyKspiLmex7JfMA+B6CA7l
-	 IXDm+WSR5xqxHn2Vsp0w/IYN4dPX4+6RsqYsW98XO4gY72TJ5UbJ4IWGT+bcJXZRJ1
-	 6pdM2VF37dk1NpsQE6kE0YukxGNgeahAfxiJ9lHtQQWhH7FivbCkPwRrBhTPRGTek7
-	 juuz7rtKF+7l80lCY+WXa28HLVcmkOdgzjPxiywz5L8KmgReoZwuxHLvgrpnic8JYx
-	 J8aVqq62oQfKb1X2/SE5f6bQvYpfnx9j61mroMnOcOSZ5YVcqPpI4a/heWzj7yHlc/
-	 2qY2ZQ7ABCIUQ==
+	b=JAHoUMDAal4o3kM0pqn3J+wSWGasmaS8kYYOnscMWy5hr/idWmTssiQm/elMDRiAf
+	 nOVhPbgDJ7+yjCk8CykWAYtnA5Zdg/q2iiAuPUKPtTrvr2q7kw4LTCxNEOED9wl5p6
+	 7UI5Du9gN/t3TgjDfkZ0+jotSK64tIjsIE6psOHGvPqihWs/VildGgjdICz7LzFa7g
+	 d7eBujG4dagkM6meI/BeSVMDPWU22YInxpxZA6LOPkPw2DfOU1/naMx8IIAb2xJv5A
+	 S6KYrp/fzDQ6wVqqTboWHX3AKPqpV4tgejLahv37Dff8ZIOC7Pzk5+Nw7WRntnmYxl
+	 hIiWsidVUdW8A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
-	Alexei Starovoitov <ast@kernel.org>,
+Cc: Ilya Bakoulin <Ilya.Bakoulin@amd.com>,
+	Alvin Lee <alvin.lee2@amd.com>,
+	Ray Wu <ray.wu@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	bpf@vger.kernel.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] samples/bpf: Build the BPF programs with -fms-extensions
-Date: Mon, 21 Dec 2026 11:56:50 -0500
-Message-ID: <20261221171316.1184659-495-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix missing APG regs for DCN60 HDMI
+Date: Mon, 21 Dec 2026 11:56:53 -0500
+Message-ID: <20261221171316.1184659-498-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,323 +80,314 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+From: Ilya Bakoulin <Ilya.Bakoulin@amd.com>
 
-[ Upstream commit 12aa64bbce1247d24f410843e2b71dbc8316e3e7 ]
+[ Upstream commit 1bb5d7034166c5324ba8f045f6dc110d6c727583 ]
 
-Commit 835a50753579 ("selftests/bpf: Add -fms-extensions to bpf build
-flags") gave the selftests the flag because the kernel is built with
-it, and the generated vmlinux.h carries anonymous members declared by
-tag:
+[Why & How]
+Add missing APG instance for HDMI stream encoder.
 
-  struct slab {
-  	...
-  	struct freelist_counters;
-  };
-
-samples/bpf did not get it. clang without the flag reads such a line as
-a declaration that declares nothing, one warning per line for every
-sample that includes vmlinux.h:
-
-  ./vmlinux.h:34528:3: warning: declaration does not declare anything
-  [-Wmissing-declarations]
-
-and lays the struct out without the member, so the BTF of the object
-describes a struct the kernel does not have, and a program that touches
-the member does not build at all.
-
-Add the flag, and -Wno-microsoft-anon-tag with it, the way the
-selftests do.
-
-Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20260925154937.3677406-1-eva.kurchatova@virtuozzo.com
+Reviewed-by: Alvin Lee <alvin.lee2@amd.com>
+Signed-off-by: Ilya Bakoulin <Ilya.Bakoulin@amd.com>
+Signed-off-by: Ray Wu <ray.wu@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport commit `12aa64bbce12` to the checked-out Linux v7.3.6 tree.**
-With a header generated from this checkout’s own `struct slab`, the
-existing sample flags produced BTF that described a 64-byte kernel
-structure as 48 bytes. They also caused Clang to reject access to its
-`freelist` member. The proposed one-line change corrected both results
-and passed `git apply --check` without adjustment.
+**Backport `1bb5d7034166c` to the checked-out `v7.3.6` tree.** Its DCN60
+HDMI Fixed Rate Link (FRL) encoder requests audio packet generator (APG)
+instance 4, but the driver allocates register descriptors only for
+instances 0–3. HDMI audio setup then reads past the table to obtain
+register addresses. The patch adds and initializes the missing
+descriptor. Both hunks apply cleanly, and the patched source file
+compiled against this checkout. [Local table](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c:289)
+· [HDMI instance selection](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c:1455)
+· [APG register access](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dcn31/dcn31_apg.c:88)
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `samples/bpf` is the subsystem and “Build” is the
-action. The stated intent is to compile BPF samples with the C dialect
-their generated kernel header requires. |
-| 1.2 Tags | `Signed-off-by: Eva Kurchatova
-<eva.kurchatova@virtuozzo.com>` and `Signed-off-by: Alexei Starovoitov
-<ast@kernel.org>`. The sole other trailer is the `Link` to the [original
-submission](https://patch.msgid.link/20260925154937.3677406-1-
-eva.kurchatova@virtuozzo.com). |
-| 1.3 Body | The author reports that Clang warns about a tagged
-anonymous member in `vmlinux.h`, omits it from the enclosing structure,
-and rejects code that accesses the member. The body cites selftests
-commit `835a50753579` as precedent and names no affected release. |
-| 1.4 Hidden fix | The build-oriented subject understates the effect.
-Suppressing a warning alone would leave the layout wrong. The dialect
-flag restores the member, as the compiler and BTF tests below verified.
-|
+- **1.1 Record:** Subsystem `drm/amd/display`, action `Fix`. The subject
+  identifies missing APG registers for DCN60 HDMI.
+- **1.2 Record:** The five trailers, in commit order, are `Reviewed-by:
+  Alvin Lee <alvin.lee2@amd.com>`, `Signed-off-by: Ilya Bakoulin
+  <Ilya.Bakoulin@amd.com>`, `Signed-off-by: Ray Wu <ray.wu@amd.com>`,
+  `Tested-by: Dan Wheeler <daniel.wheeler@amd.com>`, and `Signed-off-by:
+  Alex Deucher <alexander.deucher@amd.com>`. There is no `Fixes`,
+  `Reported-by`, `Acked-by`, `Link`, or stable `Cc` trailer.
+- **1.3 Record:** The body identifies a missing HDMI encoder APG
+  instance. It gives no affected kernel version, observed audio symptom,
+  crash trace, or reproducer.
+- **1.4 Record:** This is an explicit bug fix. The detail established by
+  the code is that the missing instance leads to an out-of-bounds
+  descriptor read.
 
-## Phase 2 — Diff and correctness
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `samples/bpf/Makefile`, **+1/−0**. One hunk
-changes the `$(obj)/%.bpf.o` pattern rule. No C function changes. |
-| 2.2 Before and after | The normal `.bpf.c` compilation invokes `clang
--g -O2 --target=bpf`. The patch adds `-fms-extensions -Wno-microsoft-
-anon-tag` to that invocation. This rule compiles the BPF object side of
-the samples. [Sample build rule](/home/sasha/linux-
-cve/samples/bpf/Makefile:342) |
-| 2.3 Mechanism | Without the extension, Clang treats `struct
-freelist_counters;` inside `struct slab` as a declaration that
-contributes no member. `-fms-extensions` restores anonymous embedding.
-Testing that flag alone produced the correct layout and a `-Wmicrosoft-
-anon-tag` diagnostic. The second flag suppressed that specific
-diagnostic. |
-| 2.4 Quality | Both flags serve a verified purpose. Their scope is one
-compiler invocation, and the local BPF selftests use the same pair. All
-13 affected sample objects compiled with the change. [Selftest
-flags](/home/sasha/linux-cve/tools/testing/selftests/bpf/Makefile:472) |
+- **2.1 Record:** One file,
+  `drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c`, with
+  **3 insertions and 2 deletions**. The two hunks change a static array
+  declaration and `dcn60_apg_create()`.
+- **2.2 Record:** The first hunk grows `apg_regs` from four entries to
+  five. The second initializes index 4 alongside indices 0–3 before
+  passing `&apg_regs[inst]` to `apg31_construct()`. Both changes concern
+  normal resource initialization.
+- **2.3 Record:** The constructor stores the pointer. For instance 4,
+  forming that one-past-the-end pointer is legal. The invalid access
+  occurs later, when an audio callback reads a register offset through
+  it. The patch supplies both the storage and the values that those
+  callbacks require. [Constructor](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/dcn31/dcn31_apg.c:105) · [HDMI
+  audio setup](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/hpo/
+  dcn60/dcn60_hpo_frl_stream_encoder.c:291)
+- **2.4 Record:** Regression risk is low. The existing initialization
+  macro fills all four fields of the descriptor, and the local DCN60
+  hardware header defines each APG4 offset and base index. The change is
+  confined to private driver data. [Initializer](/home/sasha/linux-cve/d
+  rivers/gpu/drm/amd/display/dc/resource/dcn32/dcn32_resource.h:259) ·
+  [APG4 register definitions](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/include/asic_reg/dcn/dcn_6_0_0_offset.h:13614)
 
-## Phase 3 — Git history
+### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `3f19956010d2` introduced the sample rule in the v5.15
-development cycle. `3993ca9d6495` introduced the specific anonymous
-`freelist_counters` member in the v6.19 development cycle. Both are
-ancestors of local `HEAD`. The second commit establishes when the
-demonstrated slab case became relevant. |
-| 3.2 Fixes target | There is no `Fixes` trailer. I inspected the body’s
-cited commit, `835a50753579`. It added these two flags to the selftests
-alone and is an ancestor of this checkout. |
-| 3.3 File history | The local Makefile history includes `548762f05d19`
-for LoongArch compilation and `94f53edc64e1` for `VMLINUX_BTF` path
-selection. The local file still has the original flag omission. Its
-entire contents match the candidate’s upstream parent. |
-| 3.4 Author | The path-limited author search through the candidate
-found this submission and no other Eva Kurchatova commit in the BPF
-paths searched. Alexei Starovoitov, who signed off and committed it, is
-a listed maintainer for `samples/bpf/`. [BPF
-maintainers](/home/sasha/linux-cve/MAINTAINERS:4950) |
-| 3.5 Dependencies | The added line references no new variable, helper,
-generated file, or API. The selftests change provides precedent. The
-candidate applied and built independently. |
+- **3.1 Record:** `git blame` attributes both the four-entry table and
+  the HDMI assignment `apg_inst = 4` to `7f7d7ea1fa515`,
+  *drm/amd/display: Add new sources for DCN6*. Ancestry checks place its
+  first mainline release in **v7.3**. It is an ancestor of `v7.3-rc1`
+  and local `HEAD`, and is absent from `v7.2`.
+- **3.2 Record:** There is no `Fixes` target to follow. Inspecting the
+  introducing commit and its surviving lines independently established
+  the origin.
+- **3.3 Record:** The local file history has four commits. Subsequent
+  changes cover FFE defaults, color management, and allocation helpers.
+  Upstream `41eca7350d8a2`, *Fix audio test errors*, changes DisplayPort
+  encoder shift and mask tables. It supplies no dependency for APG4.
+- **3.4 Record:** Ilya Bakoulin is a recurring AMD display contributor.
+  His path-limited history includes DP link-training and display power-
+  management fixes. The local `MAINTAINERS` lists Harry Wentland and Leo
+  Li for AMD Display Core and final signer Alex Deucher for AMDGPU.
+  [Display Core maintainers](/home/sasha/linux-cve/MAINTAINERS:1112) ·
+  [AMDGPU maintainers](/home/sasha/linux-cve/MAINTAINERS:22684)
+- **3.5 Record:** The candidate references no prerequisite. The local
+  initializer, constructor, register definitions, and HDMI caller are
+  all present. The isolated object build confirmed that the patch stands
+  alone here.
 
-## Phase 4 — Mailing list and reports
+### Phase 4 — Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Original discussion | `b4 dig` matched the submission by exact
-patch ID. `-a` found one revision, v1. Both the saved thread and the
-directly fetched lore thread contained only the submission. Neither
-contained a reviewer objection, requested change, or stable nomination.
-[Original thread](https://lore.kernel.org/bpf/20260925154937.3677406-1-
-eva.kurchatova@virtuozzo.com/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that the recipients included
-BPF maintainers Alexei Starovoitov, Daniel Borkmann, Andrii Nakryiko,
-Eduard Zingerman, and Kumar Kartikeya Dwivedi, along with the BPF, LLVM,
-and Linux kernel lists. The commit records Alexei’s sign-off and
-contains no `Reviewed-by` or `Tested-by` trailer. |
-| 4.3 Bug report | The linked submission contains the compiler
-diagnostic. A lore search for the diagnostic, `freelist_counters`, and
-`samples/bpf` returned the submission itself. I found no independent
-reporter or verified count of affected users. |
-| 4.4 Series | The original subject was `[PATCH bpf-next]`, unnumbered.
-Revision and author searches found a standalone patch. |
-| 4.5 Stable discussion | **Unverified.** The stable archive’s direct
-search returned HTTP 403, including on retry. Stable-list-filtered
-mailbox queries returned HTTP 404, and a separate web search found no
-result. I gave this no weight in the verdict. |
+- **4.1 Record:** `b4 dig`, `-a`, and `-w` returned archive errors. The
+  AMD-GFX archive mirror yielded Ray Wu’s September 2 submission,
+  **patch 19/40**. Its Git patch ID matches the candidate exactly. The
+  exact-subject search found one revision, and the thread showed no
+  patch-specific objection or stable nomination. [Original submission
+  and thread](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260902050411.3473916-20-ray.wu@amd.com/)
+- **4.2 Record:** The original message went to `amd-gfx`, with both
+  Display Core maintainers, reviewer Alvin Lee, and tester Dan Wheeler
+  copied. Wheeler reported testing the series on two APUs and two
+  discrete GPUs, including audio/video playback. His report does not
+  identify a direct DCN60 FRL audio test. [Original
+  recipients](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260902050411.3473916-20-ray.wu@amd.com/) · [Test
+  report](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg151054.html)
+- **4.3 Record:** The commit and submission link no bug report. The
+  archive search established neither a field failure nor an affected-
+  user count.
+- **4.4 Record:** The submission was part of a 40-patch display series.
+  A later, separate patch assigns DisplayPort HPO to APG instances 5–8.
+  Its diff starts with the five-entry table produced by this HDMI fix.
+  It is downstream of this correction, with no prerequisite role here.
+  [Series cover letter](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg150486.html) · [Later DisplayPort
+  patch](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg155459.html)
+- **4.5 Record:** Exact-subject and `DCN60 APG HDMI` searches of the
+  stable-list mirror returned no results. I found no stable-specific
+  technical objection.
 
-## Phase 5 — Build-path analysis
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The changed executable logic is the
-`.bpf.o` make recipe. |
-| 5.2 Callers | The checkout contains 13 `samples/bpf/*.bpf.c` files.
-They include `vmlinux.h` directly or, for `xdp_sample.bpf.c`, through
-`xdp_sample.bpf.h`. The build reached the affected rule for all 13. |
-| 5.3 Callees | The prerequisite rule runs `bpftool btf dump ... format
-c` or copies a supplied `VMLINUX_H`. Clang then compiles the sample
-against that header. The XDP skeleton rules subsequently consume the
-compiled objects. [Header generation and object
-rules](/home/sasha/linux-cve/samples/bpf/Makefile:313) |
-| 5.4 Reachability | The documented user entry point is `make
-M=samples/bpf`. An ordinary user can reach the fault by compiling a
-sample. I ran the builds as UID 1000 without loading a BPF program.
-[Build instructions](/home/sasha/linux-cve/samples/bpf/README.rst:59) |
-| 5.5 Sibling patterns | The selftests already pass both flags. The
-local kernel build also selects an anonymous-member dialect through
-`CONFIG_CC_MS_EXTENSIONS`. The separate legacy sample `%.o` recipe has
-its own compiler pipeline. [Kernel dialect selection](/home/sasha/linux-
-cve/Makefile:814) |
+- **5.1 Record:** `dcn60_apg_create()` is the only modified function.
+- **5.2 Record:** It has three direct callers, all encoder constructors.
+  The local resource pool creates four DIO encoders and four HPO
+  DisplayPort encoders, whose current mappings use indices 0–3. Its one
+  HPO FRL encoder passes **4** for `ENGINE_ID_HPO_0`. [Resource
+  counts](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resource/
+  dcn60/dcn60_resource.c:571) · [Constructor
+  dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/core/dc_resource.c:519)
+- **5.3 Record:** `dcn60_apg_create()` allocates the APG object, fills
+  the register table, and calls `apg31_construct()`. The resulting APG
+  operations read the stored descriptor for audio setup, enable, and
+  disable. [APG operations](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/dcn31/dcn31_apg.c:52)
+- **5.4 Record:** An AMDGPU atomic modeset can reach
+  `dc_commit_streams()` and DCN60 hardware programming. With an audio
+  resource on an FRL stream, `dcn60_apply_single_controller_ctx_to_hw()`
+  calls the FRL audio setup callback. That reaches
+  `hpo_enc60_hdmi_audio_setup()` and `apg31_se_audio_setup()`, which
+  reads the descriptor for register updates. [Atomic
+  commit](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:5056) · [DCN60
+  audio dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.c:194) ·
+  [FRL callback](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/link/hwss/link_hwss_hpo_frl.c:67)
+- **5.5 Record:** The sibling DCN42 and DCN42B constructors also
+  explicitly initialize APG table entry 4. [DCN42](/home/sasha/linux-cve
+  /drivers/gpu/drm/amd/display/dc/resource/dcn42/dcn42_resource.c:1243)
+  · [DCN42B](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resour
+  ce/dcn42b/dcn42b_resource.c:1312)
 
-## Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138e`. The sample rule omits both flags and `mm/slab.h`
-contains the tagged anonymous member. I compiled a reference object
-against this checkout and generated a BTF header from it to test that
-exact declaration. [Local slab definition](/home/sasha/linux-
-cve/mm/slab.h:124) |
-| 6.2 Backport difficulty | **Clean apply.** The local Makefile and the
-upstream parent both have blob ID `95a4fa1f1e447`. `git apply --check`
-passed on the actual candidate diff. |
-| 6.3 Equivalent fix | The local selftest Makefile has the fix for its
-own builds. Inspection of the sample command, its file history, and an
-unmodified sample build confirmed that those flags do not reach this
-rule. |
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
+  `1a0388846138`. The checked-in source contains the four-entry table,
+  initializers 0–3, and the HDMI caller selecting 4.
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
+  line offsets of −3 and −7. No backport edits were needed. A temporary
+  copy of the patched translation unit compiled with AMD display support
+  enabled. `nm -S` showed `apg_regs` occupies `0x50` bytes, exactly five
+  16-byte descriptors.
+- **6.3 Record:** The candidate is not an ancestor of local `HEAD`.
+  Inspection of the table and its consumer confirms there is no
+  equivalent local correction.
 
-## Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. It affects the
-optional BPF sample build. The modified file contains no running-kernel
-BPF or allocator code. |
-| 7.2 Activity | The latest 20 local `samples/bpf` history entries show
-intermittent maintenance, including compilation fixes, removals, and
-cleanups. The sample recipe predates the slab declaration that exposes
-the defect. |
+- **7.1 Record:** **IMPORTANT**, with driver-specific scope. The
+  affected code is AMD Display Core’s DCN60 HDMI resource and audio
+  programming. Its resource-pool dispatch is gated by
+  `CONFIG_DRM_AMD_DC_FP`. [DCN60 dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/core/dc_resource.c:394)
+- **7.2 Record:** AMD display is active. The 20 most recent local
+  display commits include DCN6, HDMI, clock, and trace fixes. The
+  affected resource file itself has only four commits in local history.
 
-## Phase 8 — Impact and risk
+### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | People compiling BPF samples against a generated
-kernel header containing tagged anonymous members. |
-| 8.2 Trigger | Including the header is enough to produce the warnings.
-Accessing a field supplied by the discarded member produces a hard
-compilation error. Both conditions were demonstrated with Clang 21.1.8
-targeting BPF. |
-| 8.3 Severity | **MEDIUM, build correctness.** All 13 shipped sample
-objects built before and after. Using the host’s full BTF as input, they
-produced 117 `-Wmissing-declarations` warnings before and zero after.
-None of those objects emitted `struct slab`. A separate test against the
-**v7.3.6 checkout’s own definition** verified the incorrect BTF and the
-hard member-access failure. |
-| 8.4 Risk versus benefit | **Low regression risk, concrete benefit.**
-One recipe gains the flag pair already used by selftests. All affected
-objects built, the measured layout matched the kernel reference, and
-member access compiled. Cross-architecture and other compiler-version
-testing remain unverified. |
+- **8.1 Record:** The affected population is users of DCN60 hardware
+  running the AMD display driver and using HDMI FRL audio. The
+  workspace’s saved `.config` disables AMDGPU. The verdict concerns
+  builds supported by this source tree.
+- **8.2 Record:** Resource construction deterministically selects index
+  4. The out-of-bounds read occurs when the FRL audio callbacks use that
+  descriptor. A display client with modesetting authority can reach this
+  path. The atomic modeset ioctl requires `DRM_MASTER`. Field frequency
+  is unknown. [Ioctl authorization](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_ioctl.c:623) · [Atomic ioctl
+  registration](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714)
+- **8.3 Record:** **HIGH for the affected path.** The driver reads
+  outside a kernel array and uses the resulting values as register
+  addresses during audio programming. The precise hardware symptom is
+  unverified. The decision requires no assumption of a panic,
+  corruption, or security exploit.
+- **8.4 Record:** Benefit is high for the affected configuration.
+  Regression risk is low because the change supplies one verified
+  hardware mapping using the existing initializer.
 
-The local reference test distinguishes the compiler bug from the
-warnings observed in the shipped samples. Offsets below are in bytes.
+### Phase 9 — Stable decision
 
-| v7.3.6 reference test | `sizeof(struct slab)` | `__page_type` offset |
-`slab->freelist` |
-|---|---:|---:|---|
-| Kernel reference BTF | 64 | 48 | Member present |
-| BPF compilation with existing flags | 48 | 32 | Compile error |
-| BPF compilation with candidate flags | 64 | 48 | Compiles |
-
-## Phase 9 — Stable rules and decision
-
-**9.1 Record:** The case for backporting rests on a measured type-layout
-error, a verified compilation failure, successful builds of all affected
-sample objects, and an exact preimage match. The limiting evidence is
-that the shipped samples compiled before the patch and did not directly
-exercise the slab member. Independent user impact, broader toolchain
-coverage, and stable-list discussion remain unverified.
-
-**9.2 Record:** The local stable rules explicitly recognize build
-errors. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:17)
+- **9.1 Record:** Evidence for backporting includes a reachable bounds
+  error in this tree, matching hardware definitions, independent review,
+  series testing, a clean apply, and a successful object build. The
+  limits are the hardware-specific scope and lack of a direct DCN60
+  runtime result. No dependency or conflicting local fix was found.
+- **9.2 Record:** The six requested criteria assess as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:10)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The corrected BTF matches the
-kernel reference, member access compiles, and all 13 sample objects
-build. |
-| Fixes a real user-facing bug | PASS | An ordinary build emitted the
-reported warnings, and the checkout-derived header reproduced the
-compiler error. |
-| Important issue | PASS | Silently incorrect type metadata and a hard
-build failure meet the build-fix criterion. |
-| Small and contained | PASS | One added line in one Makefile recipe. |
-| No new feature or API | PASS | Only compiler options for existing
-targets change. |
-| Applies to the local tree | PASS | Identical parent blob and
-successful `git apply --check`. |
+| Obviously correct and tested | PASS | Exact caller-to-table mismatch,
+APG4 definitions, tester sign-off, series testing, local object build |
+| Fixes a real bug affecting users | PASS | FRL audio setup consumes a
+descriptor past the end of the local table |
+| Important issue | PASS | Out-of-bounds read supplies hardware register
+addresses |
+| Small and contained | PASS | One private driver file, +3/−2 |
+| No new feature or API | PASS | Corrects the mapping for an encoder the
+driver already constructs |
+| Applies to the local tree | PASS | Both hunks apply cleanly and the
+patched file compiles |
 
-**9.3 Record:** The applicable exception is a **build fix**.
+- **9.3 Record:** No exception is needed. This qualifies under the
+  ordinary driver correctness criteria.
+- **9.4 Record:** Backport the candidate on its own to `v7.3.6`.
 
-**9.4 Record:** Backport the upstream change unchanged to this checkout.
+### Verification
 
-## Verification
-
-- **Phase 1.** Located `12aa64bbce12` by a path-limited subject search
-  and read `git show --format=fuller`. The subject, message, author,
-  sign-offs, and link matched the supplied candidate.
-- **Phase 2.** Inspected the upstream patch, local sample recipe,
-  selftest flags, and kernel dialect selection. Tested the original
-  flags, the extension alone, and the candidate pair to distinguish
-  layout correction from warning suppression.
-- **Phase 3.** Ran line-limited blame on the sample Makefile,
-  `mm/slab.h`, and the selftest Makefile. Inspected the introducing and
-  cited commits. Bounded release-tag ancestry checks established the
-  introduction cycles, and `git merge-base --is-ancestor` confirmed
-  local presence. Path-limited file, subject, and author searches
-  supplied the history above.
-- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the saved
-  mailbox and the separately fetched compressed lore thread. Both
-  contained one message. Author and diagnostic queries found the
-  original patch. The stable-list searches had the access limitations
-  recorded in step 4.5.
-- **Phase 5.** Enumerated the tracked `.bpf.c` files, traced their
-  includes, and read the documented build entry point, header-generation
-  rule, Clang invocation, and skeleton dependencies. Source searches
-  found no direct use of the slab type or its freelist in those
-  programs.
-- **Phase 6.** Checked the kernel version and `HEAD`, compared Makefile
-  blob IDs, inspected the local declaration, and ran `git apply
-  --check`. The working-tree Makefile and slab header remained
-  unchanged.
-- **Phase 7.** Read the `BPF [GENERAL]` entry in `MAINTAINERS` and the
-  latest 20 path-limited `samples/bpf` history entries.
-- **Phase 8.** Built all 13 object targets through Kbuild in temporary
-  copies of the checkout’s samples, using the running host’s full BTF.
-  Both builds exited successfully. Separately compiled the checkout’s
-  own `mm/slab.h` into a reference object, encoded its BTF with
-  `pahole`, generated its C header with `bpftool`, and compared Clang’s
-  emitted BTF and member-access diagnostics. The two tests used distinct
-  BTF inputs as identified above. [Original build log](/tmp/bpf-cflags-
-  review.iZnaev0u/before-build.log) · [Patched build log](/tmp/bpf-
-  cflags-review.iZnaev0u/after-build.log)
-- **Phase 9.** Checked the measured results and patch scope against the
-  local stable rules, including their explicit build-error criterion.
-  All verification commands finished before the decision.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject on `origin/master`. Read the Git commit
+object and checked its body, identities, and all five trailers against
+the supplied message. |
+| 2 | Inspected `git show --stat --patch`, the descriptor type,
+initializer expansion, and all four APG4 offsets and base indices.
+Confirmed two hunks in one file. |
+| 3 | Ran range-limited blame, path-limited file and author histories,
+`git show` on the introducing and nearby audio commits, and ancestry
+checks against `HEAD` and release tags. Checked roles in `MAINTAINERS`.
+|
+| 4 | Tried the three `b4 dig` modes and retried the lookup. Canonical
+Lore returned access errors. Retrieved the original headers, diff,
+thread, test reply, and later DP patch from mirrors. Both the archived
+patch and commit produced patch ID
+`19505038e2da10e39ac74c0ab0e1cb14a74d063a`. Checked AMD-GFX revisions
+and stable-list results. |
+| 5 | Semcode was unavailable. Searched the local source for every APG
+constructor caller, traced modeset and audio callbacks, checked the
+Makefile selects the FRL implementation under `link/hwss/`, and compared
+sibling drivers. Searches that included nonexistent optional paths were
+resolved against the actual files. |
+| 6 | Checked the HEAD tag, Makefile version, ancestry, file history,
+and clean target-file status. Dry-applied the patch. The first isolated
+build lacked a DML include path. Repeating it with the driver’s DML
+include flags compiled the object successfully. Verified the symbol size
+with `nm -S`. |
+| 7 | Read display Kconfig, resource-pool dispatch, `MAINTAINERS`, and
+the 20-entry display history. |
+| 8 | Checked FRL resource assignment, audio callback guards, register
+accesses, DRM ioctl permissions, and the saved `.config`. Direct
+hardware behavior and incidence remain unverified. |
+| 9 | Compared the verified findings with the local stable rules. The
+conclusion rests on the bounds error, hardware mapping, and clean
+applicability. |
 
 **YES**
 
- samples/bpf/Makefile | 1 +
- 1 file changed, 1 insertion(+)
+ .../gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c   | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/samples/bpf/Makefile b/samples/bpf/Makefile
-index 95a4fa1f1e447..c28e65046986d 100644
---- a/samples/bpf/Makefile
-+++ b/samples/bpf/Makefile
-@@ -342,6 +342,7 @@ $(obj)/xdp_router_ipv4.bpf.o: $(obj)/xdp_sample.bpf.o
- $(obj)/%.bpf.o: $(src)/%.bpf.c $(obj)/vmlinux.h $(src)/xdp_sample.bpf.h $(src)/xdp_sample_shared.h
- 	@echo "  CLANG-BPF " $@
- 	$(Q)$(CLANG) -g -O2 --target=bpf -D__TARGET_ARCH_$(SRCARCH) \
-+		-fms-extensions -Wno-microsoft-anon-tag \
- 		-Wno-compare-distinct-pointer-types -I$(srctree)/include \
- 		-I$(srctree)/samples/bpf -I$(srctree)/tools/include \
- 		-I$(LIBBPF_INCLUDE) $(CLANG_SYS_INCLUDES) \
+diff --git a/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c b/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
+index e22a6b638a9da..0a34f5d9d9e07 100644
+--- a/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
++++ b/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
+@@ -286,7 +286,7 @@ static const struct dcn31_vpg_mask vpg_mask = {
+ #define apg_regs_init(id)\
+ 	APG_DCN31_REG_LIST_RI(id)
+ 
+-static struct dcn31_apg_registers apg_regs[4];
++static struct dcn31_apg_registers apg_regs[5];
+ 
+ static const struct dcn31_apg_shift apg_shift = {
+ 	DCN31_APG_MASK_SH_LIST(__SHIFT)
+@@ -1386,7 +1386,8 @@ static struct apg *dcn60_apg_create(
+ 	apg_regs_init(0),
+ 	apg_regs_init(1),
+ 	apg_regs_init(2),
+-	apg_regs_init(3);
++	apg_regs_init(3),
++	apg_regs_init(4);
+ 
+ 	apg31_construct(apg60, ctx, inst,
+ 			&apg_regs[inst],
 -- 
 2.53.0
 
