@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875195;
-	b=XfM0+sWZ9t7GKfKAleZqx6PFt/o8xXTXKCu/KZELHaP5862hssEn6GCXa39y/IWCmmJE
-	 QnDHJ3V1MV4ByddQ+XMK81dldRw+/3J9cW/4FiATzLWmUyAxAUFziGkFkrrwAG4e1TemU
-	 w2IxcpKMcFxbScDnysSBTompIDFBxEThVJvFSP4wzD4OkXI+Fwhj+SbQPnAc2T/RHJcCP
-	 vH8aWwoLwEtQFoIUwXqbbkqkU9rk8knTTg/1HwRg461osthRBpZBKOKCG5xiZECDAUeAy
-	 vhhffLuIoslsJ/92oahevy5FLQJuaRGwP859nn5AHrDWCqsm5IhcFkZdPMrXP+zAU+w==
+	t=1797875201;
+	b=sCjLmBjPo/CC07uTd6Wol5GsnyyMy0gND06sXlqnky7tOSaWP2F1JrpMpoZtdbER6hiB
+	 ZTYNlynSX2w8yfgvYBciyaBKeC6h3rofroQ0+IKZFuDCsSMJXDYqJVH5sDcYD44xvrNPF
+	 /c/cuJMdADog/8Cfi1Eq5I8Xva45M//YPz5Wn65n0VsTzN2IU1JjgUBij3zIUPft20g0R
+	 k4d8PHktDCvGQ4iRiGBqZXKOt4QC9v98/EwVuO0KWbWZWWKTGBEWE7JuXW6AhtTGr51eY
+	 58qLLXnanxgP1qDnLznmOvcotzDKrcrC13CvvpkCPMZCo3dGSM0YhWELnspTkc5+UGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875201;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=gMVgsJfNYLigRsmiX4sI2BLnHYwr4eTsa39N5NFUNYA=;
-	b=Oc/Swl6DLzXu0okKc/gEMQ7EjCZ5pqmDZL64iTOYOJ+OF8GnaThoYMpdFUY9I4qZYAXf
-	 reuD5SPoh3FF2g7WFQmu4xg9VSpJ3/T5u99VEOCU2v/QJShWDuFUXS74C/GwLRcL71c2e
-	 1mVsk9WK8e2wCevK+2KuS62YGoaQ9IqJrZ+Bed0YT6oxetkBt8Ml1w3sdLCA0gDNTA1tL
-	 owmKwb6ygDj8NKy2jCP8IM/rRidvANAOtskYl3aeK9BZPTyB0xC2bWUD/hXnKCt8gYXJE
-	 3eucchYqtK9xI7MHCXkKnTIFPjRIcs9H/vnaLg9GZkqxZ3F5caPvdZO/2lTbZA10mvg==
+	bh=W1VJURzKurPtJcs9533feQBZ/SjFl6GQhu56NFfn7T8=;
+	b=oQEQMBXvpB5TBwStp1Zb/BTWyi5XjNCAD0MhVCHE/HX18rBYUVIEfRAshLKEpANR5y5K
+	 H54jeBqG2Rbi9ChjMM98xuJ3JD53gdpv+q4RhjzcaWZJkk/bNSdNyZ7/9t3Q7GmWyjwtZ
+	 +vkeU4hyYG5jj0+Z433JSo0Dk6CTG5u/wi/ASJNYaeGRVI6ZmymMjIFiXn/gHgjteQjYE
+	 JzZK2/VIDUKn0fe4e46bLD1+jR0k8+koVQmWUvkybq/RcHRMDP0fi1uH1++qR8SF+SI16
+	 UIO4F+Hm8SYBR0kkYpmwwsC/TQtopDxNzh5faTFR7SxoILC47VEYmbbmi6/z4LPmtBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAkLmQIQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EVks9QFH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0086F6189286;
-	Mon, 21 Dec 2026 17:46:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D216608B3EC;
+	Mon, 21 Dec 2026 17:46:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAkLmQIQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC17D1F000D9;
-	Mon, 21 Dec 2026 17:46:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EVks9QFH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2D491F008B5;
+	Mon, 21 Dec 2026 17:46:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875194;
-	bh=gMVgsJfNYLigRsmiX4sI2BLnHYwr4eTsa39N5NFUNYA=;
+	s=k20260515; t=1797875201;
+	bh=W1VJURzKurPtJcs9533feQBZ/SjFl6GQhu56NFfn7T8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GAkLmQIQ9mpjSWKkH6jhWzH1zZ2AwNAt+lLEsS1iUW8ltms/S14mI9VQ1pfAUbTtx
-	 kQn6BwRVITm9yzVQpbTd9I7ELK1kcg0mSNgrhuOTBwrpgxbtQZa37hr+zsw7+X3uHU
-	 fvNBFKoDksckzCsX5TbxikZVSMoGpCfXPm6T6ReqY9ByO14LWwCh+u7babdDQgSMmJ
-	 XvenT3qAZTq88ljuPKE60z/Aeam/2vrBGZygzZ+9L8xFG+MX1D/VnYSyKI4952H+Xm
-	 lgzOJo9wv3D/xOKsIPBi8FR7u2UYs2xXEM3KmjpCt1bweDUb0mf/H0WfdTNiml4NFu
-	 xGeQYasgxejIw==
+	b=EVks9QFH28CRxjIX32TRncFPXp4GOqXGsf62dfedePk8fFAu8YG6WFBnZjgkusIhK
+	 fHyDolfpMSCHDg9Lmug1XxceoWc2Tpk64DKJheas4tlQyeQ1x2cp3m2+0QwspWSdB1
+	 YiwGa+kgpfDkqTohBD98zQBI8W7wFjmmv2rOCPCowlXSpcGeJknNUhsoOQN4Kk5/QD
+	 DOIox8qzLeS69UeBrlUXHtMhv0jL1L/bp3lUMfW8voI10sO+Crr9gykQjgVcVpWjNo
+	 2UZ6PfKbpV/YsXsnFiveiC6atZQSPNAJIA+Kh9FWSBdzbkMwrJlmqBFlIK6tIgBQPz
+	 2CMiE+uPp4YGA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Russell King <rmk+kernel@armlinux.org.uk>,
+Cc: Yalagada Pavan Kumar <pavankumaryalagada@gmail.com>,
+	syzbot+947286c775f432b073a8@syzkaller.appspotmail.com,
+	Boris Burkov <boris@bur.io>,
+	Qu Wenruo <wqu@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux@armlinux.org.uk,
-	linux-arm-kernel@lists.infradead.org,
+	clm@fb.com,
+	josef@toxicpanda.com,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ARM: 9493/1: asid: Do not replace active_asids if already 0
-Date: Mon, 21 Dec 2026 12:06:48 -0500
-Message-ID: <20261221171316.1184659-1093-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] btrfs: fix use-after-free on quota enable allocation failure
+Date: Mon, 21 Dec 2026 12:06:51 -0500
+Message-ID: <20261221171316.1184659-1096-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,392 +75,399 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Catalin Marinas <catalin.marinas@arm.com>
+From: Yalagada Pavan Kumar <pavankumaryalagada@gmail.com>
 
-[ Upstream commit c2bbeff6952a84282333ebcff59f9fde449f60dd ]
+[ Upstream commit cfeb5d28c0b877d1ef5fea50a2c20793c99464ae ]
 
-Under some uncommon timing conditions, a generation check and
-xchg(active_asids, A1) in check_and_switch_context() on P1 can race with
-an ASID roll-over on P2. If P2 has not seen the update to
-active_asids[P1], it can re-allocate A1 to a new task T2 on P2. P1 ends
-up waiting on the spinlock since the xchg() returned 0 while P2 can go
-through a second ASID roll-over with (T2,A1,G2) active on P2. This
-roll-over copies active_asids[P1] == A1,G1 into reserved_asids[P1] and
-active_asids[P2] == A1,G2 into reserved_asids[P2]. A subsequent
-scheduling of T1 on P1 and T2 on P2 would match reserved_asids and get
-their generation bumped to G3:
+[BUG]
+There is a syzbot report that a use-after-free bug is triggered after a
+failed btrfs_quota_enable():
 
-P1					P2
---                                      --
-TTBR0.BADDR = T0
-TTBR0.ASID = A0
-asid_generation = G1
-check_and_switch_context(T1,A1,G1)
-  generation match
-					check_and_switch_context(T2,A0,G0)
-					  new_context()
-					    ASID roll-over
-					    asid_generation = G2
-					    flush_context()
-					      active_asids[P1] = 0
-					      asid_map[A1] = 0
-					      reserved_asids[P1] = A0,G0
-  xchg(active_asids, A1)
-    active_asids[P1] = A1,G1
-    xchg returns 0
-  spin_lock_irqsave()
-					    allocated ASID (T2,A1,G2)
-					    asid_map[A1] = 1
-					  active_asids[P2] = A1,G2
-					...
-					check_and_switch_context(T3,A0,G0)
-					  new_context()
-					    ASID roll-over
-					    asid_generation = G3
-					    flush_context()
-					      active_asids[P1] = 0
-					      asid_map[A1] = 1
-					      reserved_asids[P1] = A1,G1
-					      reserved_asids[P2] = A1,G2
-					    allocated ASID (T3,A2,G3)
-					    asid_map[A2] = 1
-					  active_asids[P2] = A2,G3
-  new_context()
-    check_update_reserved_asid(A1,G1)
-      matches reserved_asid[P1]
-      reserved_asid[P1] = A1,G3
-  updated T1 ASID to (T1,A1,G3)
-					check_and_switch_context(T2,A1,G2)
-					  new_context()
-					    check_update_reserved_asid(A1,G2)
-					      matches reserved_asids[P2]
-					      reserved_asids[P2] = A1,G3
-					  updated T2 ASID to (T2,A1,G3)
+  loop0: detected capacity change from 32768 to 0
+  ==================================================================
+  BUG: KASAN: slab-use-after-free in __list_add_valid_or_report+0x4e/0x130 lib/list_debug.c:29
+  Read of size 8 at addr ffff888040e0a528 by task syz.0.0/5324
 
-At this point, we have two tasks, T1 and T2 both using ASID A1 with the
-latest generation G3. Any of them is allowed to be scheduled on the
-other CPU leading to two different tasks with the same ASID on the same
-CPU.
+  CPU: 0 UID: 0 PID: 5324 Comm: syz.0.0 Not tainted syzkaller #0 PREEMPT(full)
+  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+  Call Trace:
+   <TASK>
+   dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+   print_address_description+0x55/0x1e0 mm/kasan/report.c:378
+   print_report+0x58/0x70 mm/kasan/report.c:482
+   kasan_report+0x117/0x150 mm/kasan/report.c:595
+   __list_add_valid_or_report+0x4e/0x130 lib/list_debug.c:29
+   __list_add_valid include/linux/list.h:104 [inline]
+   __list_add include/linux/list.h:169 [inline]
+   list_add include/linux/list.h:192 [inline]
+   list_move include/linux/list.h:345 [inline]
+   add_root_to_dirty_list+0x38b/0x470 fs/btrfs/ctree.c:232
+   btrfs_force_cow_block+0xf09/0x1bf0 fs/btrfs/ctree.c:553
+   btrfs_cow_block+0x3f1/0xaf0 fs/btrfs/ctree.c:696
+   btrfs_search_slot+0xd70/0x2d20 fs/btrfs/ctree.c:-1
+   btrfs_search_prev_slot fs/btrfs/free-space-tree.c:134 [inline]
+   remove_free_space_extent fs/btrfs/free-space-tree.c:732 [inline]
+   __btrfs_remove_from_free_space_tree fs/btrfs/free-space-tree.c:837 [inline]
+   btrfs_remove_from_free_space_tree+0x4d6/0xda0 fs/btrfs/free-space-tree.c:866
+   alloc_reserved_extent+0x4a/0x2b0 fs/btrfs/extent-tree.c:4976
+   alloc_reserved_tree_block fs/btrfs/extent-tree.c:5155 [inline]
+   run_delayed_tree_ref fs/btrfs/extent-tree.c:1815 [inline]
+   run_one_delayed_ref fs/btrfs/extent-tree.c:1851 [inline]
+   btrfs_run_delayed_refs_for_head fs/btrfs/extent-tree.c:2058 [inline]
+   __btrfs_run_delayed_refs+0x18b5/0x43b0 fs/btrfs/extent-tree.c:2134
+   btrfs_run_delayed_refs+0xdc/0x2a0 fs/btrfs/extent-tree.c:2246
+   btrfs_commit_transaction+0x28a/0x3170 fs/btrfs/transaction.c:2267
+   sync_filesystem+0x1d2/0x240 fs/sync.c:66
+   btrfs_reconfigure+0x2dc/0x2100 fs/btrfs/super.c:1511
+   reconfigure_super+0x232/0x8f0 fs/super.c:1128
+   do_remount fs/namespace.c:3410 [inline]
+   path_mount+0xd4e/0x1050 fs/namespace.c:4160
+   do_mount fs/namespace.c:4181 [inline]
+   __do_sys_mount fs/namespace.c:4397 [inline]
+   __se_sys_mount+0x31d/0x420 fs/namespace.c:4374
+   do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+   do_syscall_64+0x166/0x520 arch/x86/entry/syscall_64.c:84
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  RIP: 0033:0x7f9c8dd9f3ca
+   </TASK>
 
-This patch changes the xchg to cmpxchg so that the active_asids is only
-updated if non-zero to avoid a race with an ASID roll-over on a
-different CPU.
+  Allocated by task 5323:
+   kasan_save_stack mm/kasan/common.c:57 [inline]
+   kasan_save_track+0x3e/0x80 mm/kasan/common.c:78
+   poison_kmalloc_redzone mm/kasan/common.c:409 [inline]
+   __kasan_kmalloc+0x93/0xb0 mm/kasan/common.c:426
+   kasan_kmalloc include/linux/kasan.h:263 [inline]
+   __kmalloc_cache_noprof+0x321/0x600 mm/slub.c:5563
+   _kmalloc_noprof include/linux/slab.h:991 [inline]
+   _kzalloc_noprof include/linux/slab.h:1312 [inline]
+   btrfs_alloc_root+0x75/0x840 fs/btrfs/disk-io.c:638
+   btrfs_create_tree+0xa8/0x5c0 fs/btrfs/disk-io.c:832
+   btrfs_quota_enable+0x3d6/0x1e20 fs/btrfs/qgroup.c:1074
+   btrfs_ioctl_quota_ctl+0x186/0x1f0 fs/btrfs/ioctl.c:3581
+   vfs_ioctl fs/ioctl.c:51 [inline]
+   __do_sys_ioctl fs/ioctl.c:597 [inline]
+   __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:583
+   do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+   do_syscall_64+0x166/0x520 arch/x86/entry/syscall_64.c:84
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-Cc: Will Deacon <will@kernel.org>
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
-Tested-by: Karl Mehltretter <kmehltretter@gmail.com>
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
+  Freed by task 5323:
+   kasan_save_stack mm/kasan/common.c:57 [inline]
+   kasan_save_track+0x3e/0x80 mm/kasan/common.c:78
+   kasan_save_free_info+0x40/0x50 mm/kasan/generic.c:584
+   poison_slab_object mm/kasan/common.c:264 [inline]
+   __kasan_slab_free+0x5c/0x80 mm/kasan/common.c:296
+   kasan_slab_free include/linux/kasan.h:235 [inline]
+   slab_free_hook mm/slub.c:2748 [inline]
+   slab_free mm/slub.c:6508 [inline]
+   kfree+0x1c5/0x650 mm/slub.c:6801
+   btrfs_quota_enable+0x1208/0x1e20 fs/btrfs/qgroup.c:1292
+   btrfs_ioctl_quota_ctl+0x186/0x1f0 fs/btrfs/ioctl.c:3581
+   vfs_ioctl fs/ioctl.c:51 [inline]
+   __do_sys_ioctl fs/ioctl.c:597 [inline]
+   __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:583
+   do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+   do_syscall_64+0x166/0x520 arch/x86/entry/syscall_64.c:84
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+[CAUSE]
+During btrfs_quota_enable(), a temporary quota_root is created, then
+qgroup items are created for each subvolume and inserted into that root.
+
+If there are enough subvolumes, the level of quota_root will be bumped,
+and add_root_to_dirty_list() will be called, adding
+quota_root->dirty_list into fs_info->dirty_cowonly_roots.
+
+But if a problem is hit during btrfs_quota_enable() later, that
+quota_root will be released through btrfs_put_root(), causing the whole
+quota_root structure to be released, while leaving
+fs_info->dirty_cowonly_roots still pointing to the released
+quota_root->dirty_list.
+
+Later access through fs_info->dirty_cowonly_roots will trigger a
+use-after-free bug.
+
+[FIX]
+We can just call list_del_init(&root->dirty_list) when
+btrfs_quota_enable() failed.
+
+Also to follow the existing error handling behavior, abort the
+transaction when the memory preallocation failed.
+
+Reported-by: syzbot+947286c775f432b073a8@syzkaller.appspotmail.com
+Link: https://lore.kernel.org/linux-btrfs/6ac5a5e1.9ad129c8.3ce5b3.0010.GAE@google.com/
+Closes: https://syzkaller.appspot.com/bug?extid=947286c775f432b073a8
+Signed-off-by: Yalagada Pavan Kumar <pavankumaryalagada@gmail.com>
+Reviewed-by: Boris Burkov <boris@bur.io>
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
+[ Change the commit message to include a proper analysis. ]
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checks are finished. Here is the full analysis.
+I recommend backporting this to 7.3.y, but it can't go in alone. It
+needs patch 2/3 from the same series, and either two small qgroup
+patches for context or a trivial hand fix.
 
 ## Phase 1: Commit message forensics
-
-**Step 1.1.** Record: subsystem is `ARM: asid` (arch/arm/mm, the 32-bit
-ARM ASID allocator). The verb is "Do not replace", which means
-preventing an incorrect state update. The claim is that a CPU's
-`active_asids` must not be overwritten while a rollover on another CPU
-has zeroed it, because that lets two tasks share one ASID.
-
-**Step 1.2.** Record:
-- Cc: Will Deacon
-- Signed-off-by: Catalin Marinas (original author, arm64 maintainer, co-
-  author of this allocator), Karl Mehltretter (resubmitter), Russell
-  King (ARM maintainer, patch system 9493/1)
-- Tested-by: Karl Mehltretter
-- No Fixes:, Reported-by: or Link: tags, which is expected for this
-  review.
-
-**Step 1.3.** Record: the message has a full two-CPU interleaving.
-- P1 passes the generation check. P2 then rolls over and zeroes
-  `active_asids[P1]`, and P1's `xchg` writes the stale (A1,G1) back.
-- P2 reallocates A1 to T2, and a second rollover copies both (A1,G1) and
-  (A1,G2) into `reserved_asids`.
-- After that, T1 and T2 both end up with (A1,G3).
-- Symptom: two different mms run with the same ASID on the same CPU, so
-  they share TLB entries. That means one process can use another
-  process's translations (memory corruption or a cross-process data
-  leak). No kernel versions are named. The trigger is described as
-  "uncommon timing conditions".
-
-**Step 1.4.** Record: this is an explicit correctness fix for a race,
-not a hidden one. It is the ARM32 twin of arm64 a8ffaaa060b8, which went
-upstream in 2018 (v4.16 cycle).
+- **1.1** Record: [btrfs] [fix] Fixes a use-after-free (UAF) that
+  `btrfs_quota_enable()` leaves behind when it fails.
+- **1.2** Record: Reported-by syzbot (`947286c775f432b073a8`); Link to
+  the linux-btrfs report; Closes to syzkaller. Reviewed-by Boris Burkov,
+  Qu Wenruo and Filipe Manana. Qu rewrote the commit message and David
+  Sterba signed off as maintainer. There is no Fixes: or Cc: stable tag.
+- **1.3** Record: The message includes a full KASAN "slab-use-after-
+  free" trace.
+  - The temporary `quota_root` is created with `BTRFS_ROOT_TRACK_DIRTY`.
+    With enough subvolumes its tree grows a level, and
+    `add_root_to_dirty_list()` links `quota_root->dirty_list` into
+    `fs_info->dirty_cowonly_roots`.
+  - If enable then fails, `btrfs_put_root()` frees the root while it is
+    still on that list.
+  - The next transaction commit (here a remount sync) does `list_move`
+    over the freed entry.
+  - It also adds a missing `btrfs_abort_transaction()` when the
+    `prealloc` allocation fails.
+- **1.4** Record: This is an explicit fix, not a disguised one.
 
 ## Phase 2: Diff analysis
-
-**Step 2.1.** Record: one file, `arch/arm/mm/context.c`, +12/-3 lines.
-Only `check_and_switch_context()` changes. Surgical, single file.
-
-**Step 2.2.** Record:
-- Before: if the mm's ASID matches the current generation, the code does
-  `atomic64_xchg(active_asids[cpu], asid)` unconditionally. It takes the
-  fast path if the old value was non-zero. When the old value was 0, it
-  has already stored the stale ASID before falling to the slow path.
-- After: it reads `old_active_asid` first. The fast path is taken only
-  if that value is non-zero, the generation matches, and
-  `atomic64_cmpxchg(old_active_asid -> asid)` succeeds. If
-  `active_asids` is 0 (a rollover is in progress or just happened),
-  nothing is written and the locked slow path runs. The slow path re-
-  checks the generation and calls `new_context()`.
-
-**Step 2.3.** Record: race condition (atomics). The cause is a lost-
-update ordering bug between a CPU's fast path and `flush_context()` on
-another CPU. Only two values can be in `active_asids[cpu]`: what this
-CPU last wrote, or 0 from `flush_context()`. So the cmpxchg either
-succeeds (and rollover will treat the ASID as reserved) or sees 0 and
-goes to the locked path.
-
-**Step 2.4.** Record: the fix is obviously correct when compared with
-arm64. arm64 has carried exactly this logic since 2018, and per that
-commit the algorithm was model-checked in TLA+. The only side effect is
-one extra slow-path entry per CPU after each rollover, and that already
-happens today because `xchg` returns 0 in the same case. Regression risk
-is very low.
+- **2.1** Record: `fs/btrfs/qgroup.c` only, +7/−0, all in
+  `btrfs_quota_enable()`. A small, single-file fix.
+- **2.2** Record: There are two hunks.
+  - **Hunk 1:** a `kzalloc` failure at `out_add_root` used to jump to
+    cleanup without aborting the transaction. It now aborts, like every
+    other failure in the function.
+  - **Hunk 2:** on the error path, the patch unlinks
+    `quota_root->dirty_list` (`list_del_init` under `trans_lock`) before
+    `btrfs_put_root()`.
+- **2.3** Record: Use-after-free: a freed object stays linked on a
+  global list. A secondary issue is error handling that left a half-
+  built quota tree in a transaction that was never aborted.
+- **2.4** Record: The fix is obviously correct. It uses the same lock
+  and list as `add_root_to_dirty_list()` and `btrfs_quota_disable()`,
+  and `list_del_init` is safe whether or not the entry is linked. There
+  is one regression concern, covered in Phase 4: `list_del_init` touches
+  the list neighbours, which may be freed if the commit itself failed
+  and `940983a300036` is missing.
 
 ## Phase 3: Git history
+- **3.1** Record: The `out_free_root:` label dates from 2012
+  (`5b7ff5b3c446`, v3.7). The `btrfs_put_root()` call dates from 2020
+  (`0024652895e3` and `8c38938c7bb0`). `TRACK_DIRTY` in
+  `btrfs_create_tree()` dates from 2014 (`27cdeb7096b8`). The bug has
+  existed for many releases and is present in 7.3.
+- **3.2** Record: There is no Fixes: tag to follow.
+- **3.3** Record: Upstream `qgroup.c` between v7.3 and the fix has two
+  relevant patches that this tree lacks:
+  - `1cf81f2196914` ("btrfs: qgroup: fix leak of qgroups in rb tree
+    after failure to enable quotas")
+  - `aad3c3c84f065` ("btrfs: qgroup: merge error labels in
+    btrfs_quota_enable()")
 
-**Step 3.1.** Record: blame shows the `xchg` fast path came from
-8a4e3a9ead7e (Will Deacon, 2013, first in v3.9-rc2), building on
-4b883160835f (v3.6 era). The bug has been in every tree since v3.9.
+  They create the single `out:` label that the fix's context expects.
+The fix is mainline commit `58e844c3ba387`. Mainline also has an
+identical duplicate, `cfeb5d28c0b87`: same parent (`940983a300036`),
+same diff, and the code contains the hunk only once.
+- **3.4** Record: The author is a one-off contributor. Qu Wenruo, a
+  btrfs maintainer, took over the series and fixed up the message.
+- **3.5** Record: Dependencies:
+  - **Context:** `1cf81f2196914` and `aad3c3c84f065`, or a hand
+    adaptation that puts the same four lines at `out_free_root:`.
+  - **Semantic:** `940983a300036` ("btrfs: prevent use-after-free in
+    btrfs_transaction::switch_commits"), patch 2/3 of the same series.
 
-**Step 3.2.** Record: there is no Fixes: tag. The effective origin is
-8a4e3a9ead7e, which is in this tree.
-
-**Step 3.3.** Record: the file is nearly static here. The last changes
-are d31e23aff011 (vmalloc_seq, 2022), fa191b711c32 and d2912cb15bdd
-(SPDX). There are no prerequisites, and the fix is standalone (a single
-patch, not a series).
-
-**Step 3.4.** Record: Catalin Marinas co-wrote the ARM ASID allocator
-and wrote the arm64 twin. The fix was merged through Russell King's ARM
-patch system.
-
-**Step 3.5.** Record: it only uses `atomic64_read` and
-`atomic64_cmpxchg`, which have always been available on ARM. No
-dependencies; it applies standalone.
-
-## Phase 4: Mailing list research
-
-**Step 4.1.** Record:
-- `b4 dig -a` found v1 (Catalin, 2018-01-04, never answered or merged)
-  and v2 (Karl, 2026-08-09, the version that was applied).
-- In the 2026 v1 thread, Catalin asked Karl to test and resend.
-- On v2 Catalin said: "The patch is still valid. It's safe to use the
-  relaxed accessors here if you want." That is an optional optimisation,
-  not a concern.
-- No NAKs or objections, and no stable nomination. Karl sent it to the
-  RMK patch system as 9493/1.
-
-**Step 4.2.** Record: Russell King (ARM maintainer) and Will Deacon (who
-wrote the existing allocator code) were Cc'd. Catalin endorsed it, and
-Russell applied it.
-
-**Step 4.3.** Record: there is no bug report. Karl tested on QEMU
-vexpress-a9 with four Cortex-A9 CPUs and 4×320 processes to force
-repeated rollovers. The race came from analysis and the model checker,
-not a field crash.
-
-**Step 4.4.** Record: single patch, no series.
-
-**Step 4.5.** Record: a lore search for "active_asids" since 2026-08
-found only the v1/v2 threads and no stable-list discussion.
+## Phase 4: Mailing list
+- **4.1** Record: `b4 dig` matched v4 3/3 of Qu's series "btrfs: fix a
+  UAF where btrfs_root::dirty_list is freed but still referred" (v2→v4).
+  Changes across versions:
+  - v3 switched to this author's explicit `list_del_init` approach.
+    Doing the unlink inside `btrfs_put_root()` was ruled unsafe, because
+    another ioctl can extend the root's lifetime.
+  - Boris questioned patch 1/3, which was locking consistency only to
+    satisfy Sashiko. Qu dropped it.
+  - Patch 2/3 and this one were merged. No NAKs.
+- **4.2** Record: Boris Burkov, Qu Wenruo and Filipe Manana all reviewed
+  it, and the maintainer applied it.
+- **4.3** Record: The bug is syzbot-reported with a KASAN trace. The
+  cover letter says patch 2/3 fixes "an existing bug exposed by Sashiko,
+  which also affects the last UAF fix".
+- **4.4** Record: Patch 2/3 (`940983a300036`) is needed. Later upstream
+  `7d69a15748fe3` and `6ad5b356020db` are labelled "enhancement" by
+  their own changelogs. They harden quota disable and `free_fs_roots`,
+  and are not needed for this fix.
+- **4.5** Record: This fix and its prerequisites are not in `~/stable-
+  queue` (queue-7.3 or releases), nor in `pending-7.3`. A lore search
+  timed out with irrelevant results, so I found no stable-list
+  discussion.
 
 ## Phase 5: Semantic analysis
+- **5.1** Record: Only `btrfs_quota_enable()` is modified.
+- **5.2** Record: The only caller is `btrfs_ioctl_quota_ctl()`
+  (`ioctl.c:3605`), which requires `CAP_SYS_ADMIN`.
+- **5.3** Record: The list is used by `add_root_to_dirty_list()`
+  (ctree.c, 3 call sites) and walked by `commit_cowonly_roots()` on
+  every transaction commit.
+- **5.4** Record: Trigger path: quota ioctl fails → freed root left on
+  `dirty_cowonly_roots` → any later commit (sync, remount, normal
+  writeback commit) does `list_move` on freed memory. Reaching it needs
+  a privileged ioctl plus a failure partway through.
+- **5.5** Record: `btrfs_quota_disable()` already does the same unlink
+  under `trans_lock`, so the pattern is established.
 
-**Step 5.1.** Record: `check_and_switch_context()` is the only function
-modified.
+## Phase 6: Local tree (v7.3.6)
+- **6.1** Record: The buggy code is present. `out_free_root:` calls
+  `btrfs_put_root(quota_root)` with no unlink, and the `kzalloc` failure
+  path jumps to cleanup without an abort.
+- **6.2** Record: The fix alone does not apply (`git apply --check`
+  fails at `qgroup.c:1207`). In a scratch worktree, the chain
+  `940983a300036` + `1cf81f2196914` + `aad3c3c84f065` + this fix applied
+  cleanly. `fs/btrfs/qgroup.o` and `fs/btrfs/disk-io.o` built with W=1
+  and BTRFS_ASSERT/BTRFS_DEBUG, with no warnings or errors.
+- **6.3** Record: No other fix for this bug is in the tree. In 7.3,
+  `btrfs_cleanup_one_transaction()` does not drain `switch_commits`, and
+  `cleanup_transaction()` puts the transaction twice. That is the gap
+  `940983a300036` closes.
 
-**Step 5.2.** Record: it is called from `switch_mm()`
-(`arch/arm/include/asm/mmu_context.h:134`), which runs on every context
-switch to a different mm, and from the EFI runtime mm switch
-(`asm/efi.h:47`). That is the hottest scheduler path on ARM.
-
-**Step 5.3.** Record: it calls `new_context()`, `flush_context()` (which
-zeroes every CPU's `active_asids`) and `check_update_reserved_asid()`.
-These decide which ASIDs survive a rollover.
-
-**Step 5.4.** Record: any user process can reach this by creating many
-mms (fork/exec churn) to exhaust the 8-bit ASID space (255 usable) and
-force rollovers. That is easy on 32-bit ARM. Hitting the exact
-interleaving still needs tight timing.
-
-**Step 5.5.** Record: arm64's `check_and_switch_context()` in this tree
-already has the identical cmpxchg logic from a8ffaaa060b8. ARM32 was the
-one remaining copy.
-
-## Phase 6: Local tree cross-reference
-
-**Step 6.1.** Record: the tree is v7.3.6. The buggy `xchg` fast path is
-present verbatim at `arch/arm/mm/context.c:252-255`. `git merge-base
---is-ancestor` confirms the fix is not in HEAD. Mainline has it from
-v7.4-rc1 onward.
-
-**Step 6.2.** Record: `git apply --check` of the upstream patch on
-v7.3.6 succeeds, so it applies cleanly.
-
-**Step 6.3.** Record: no other fix for this race exists in this tree.
-Between c2bbeff6952a and v7.4-rc5 there are no follow-ups or fixes-of-
-fix to this file.
-
-## Phase 7: Subsystem context
-
-**Step 7.1.** Record: ARM32 MMU context management. It is core for every
-ARMv6K/ARMv7 MMU system (CPU_V6, CPU_V6K and CPU_V7 select CPU_COPY_V6,
-which builds `context.o`). It is IMPORTANT, and core for that
-architecture.
-
-**Step 7.2.** Record: very low churn. The allocator has been mature
-since 2015 and this bug has existed for about 13 years.
+## Phase 7: Subsystem
+- **7.1** Record: fs/btrfs (qgroups). IMPORTANT: a widely used
+  filesystem.
+- **7.2** Record: Very active, with many qgroup error-path fixes in the
+  7.4 cycle.
 
 ## Phase 8: Impact and risk
-
-**Step 8.1.** Record: platform-specific, covering all SMP ARMv6K/v7
-systems with an MMU (Cortex-A7/A9/A15 boards, embedded, older
-Android/automotive).
-
-**Step 8.2.** Record: the trigger needs SMP plus ASID rollovers (common
-under process churn, since there are only 255 ASIDs) plus a narrow
-interleaving across two rollovers. Unprivileged users can drive
-rollovers, but the window is hard to hit. It is a real, timing-dependent
-race.
-
-**Step 8.3.** Record: two mms share one ASID on one CPU, so stale TLB
-entries from one address space are used by another. The result is silent
-memory corruption or a cross-process data leak and crash. Severity:
-CRITICAL when it hits.
-
-**Step 8.4.** Record: benefit is moderate-high (rare trigger, but a
-severe and silent consequence, plus a security angle). Risk is very low:
-12 lines, logic identical to what arm64 has shipped since 2018, and the
-slow path already handles the case it now diverts. The ratio is clearly
-favourable.
+- **8.1** Record: btrfs users who enable quotas.
+- **8.2** Record: The trigger needs `CAP_SYS_ADMIN` (or a container with
+  that capability), a filesystem with enough subvolumes to grow the
+  quota tree, and a failure during enable. In practice that failure is
+  the `kzalloc` failure (fault injection or memory pressure) or an abort
+  path. It is deterministic once the failure happens, and syzbot has a
+  reproducer.
+- **8.3** Record: Slab use-after-free and list corruption during a
+  transaction commit: a crash or silent memory corruption. Separately,
+  the missing abort could commit a half-built quota tree. Severity HIGH.
+- **8.4** Record: High benefit, very low risk. It is 7 lines on an error
+  path only, and the context prerequisites are themselves small error-
+  path changes.
 
 ## Phase 9: Synthesis
+**Problem and stable-user impact.** A failed quota enable leaves a freed
+`btrfs_root` linked on `fs_info->dirty_cowonly_roots`. The next commit,
+which every btrfs user hits routinely, corrupts slab memory (KASAN-
+confirmed by syzbot). The fix unlinks before freeing, and makes the one
+non-aborting failure path abort, as all the others already do.
 
-**Step 9.1.** Evidence:
-- For: a real race with a precise interleaving and a severe failure (TLB
-  aliasing between processes). The identical arm64 fix has been in
-  production since 2018 and was model-checked. Catalin re-validated it
-  in 2026, it was tested under forced rollovers, and the ARM maintainer
-  applied it. It is tiny, applies cleanly, and the bug is present here.
-- Against: no field report or reproducer of the actual corruption, and
-  the race window is narrow.
-- Unresolved: whether anyone has seen this in practice on ARM32.
+**Evidence for:** syzbot reproducer with a KASAN UAF trace; three btrfs
+reviewers including Qu and Filipe; a tiny, obviously correct error-path
+change; the bug has existed for years and is present in 7.3.6.
 
-**Step 9.2.**
-1. Obviously correct and tested: PASS (mirrors arm64, Tested-by,
-   maintainer endorsement).
-2. Fixes a real bug: PASS (a concrete interleaving is shown).
-3. Important issue: PASS (wrong ASID sharing, leading to memory
-   corruption or leaks between processes).
-4. Small and contained: PASS (+12/-3, one function).
+**Evidence against:** it only triggers after a privileged ioctl fails
+partway, so it's a rare path. The fix also does not apply to 7.3 as is.
+
+**Backport conditions for this tree:**
+- **`940983a300036` must go with it.** Without it, a failure inside
+  `btrfs_commit_transaction()` after `commit_cowonly_roots()` can leave
+  `quota_root->dirty_list` linked into the freed transaction's
+  `switch_commits` list. This fix's `list_del_init()` would then write
+  into that freed memory. The cover letter says patch 2/3 "also affects
+  the last UAF fix". It applies cleanly here.
+- **Context:** bring `1cf81f2196914` and `aad3c3c84f065` (both apply
+  cleanly and are small; `1cf81` is itself a leak fix), or put the four
+  unlink lines at `out_free_root:` by hand.
+
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS. Reviewed by three people, and
+   syzbot verified the fix.
+2. Fixes a real bug: PASS. Syzbot KASAN report.
+3. Important issue: PASS. Use-after-free / memory corruption.
+4. Small and contained: PASS. +7 lines in one function.
 5. No new features or APIs: PASS.
-6. Applies to the local tree: PASS (`git apply --check` clean on
-   v7.3.6).
+6. Applies to this tree: PASS, but only with the prerequisites listed
+   above. The chain applies and compiles.
 
-**Step 9.3.** Record: no exception category applies; it is a regular
-race fix.
-
-**Step 9.4.** Decision: backport.
-
-## Explanation
-
-The ARM32 ASID allocator's fast path writes the task's ASID into
-`active_asids[cpu]` with an unconditional `xchg`. If another CPU's
-rollover has just zeroed that slot, the write puts back a stale ASID
-that the rollover has already freed and may hand to another task. A
-second rollover then reserves both copies, and both tasks are promoted
-to the same ASID in the new generation. From then on, two address spaces
-can share TLB entries on one CPU, which can corrupt memory or leak data
-between processes with no warning.
-
-The fix uses cmpxchg against a non-zero snapshot, so the fast path never
-resurrects a zeroed slot. arm64 has run this exact fix since 2018, after
-it was formally model-checked. The ARM32 version was simply never merged
-until 2026. It is small, obviously correct, applies cleanly to 7.3.6,
-and the buggy code (since v3.9) is present here unchanged.
+**Exception category:** none applies.
 
 ## Verification
-- [Phase 1] Read the commit message and tags: SoB from Catalin, Karl and
-  RMK; Tested-by from Karl; no Reported-by or Link.
-- [Phase 2] Diff: +12/-3 in `check_and_switch_context()` only; the xchg
-  becomes a read followed by cmpxchg, guarded by a non-zero check.
-- [Phase 3] `git describe HEAD`: v7.3.6. Upstream commit is
-  c2bbeff6952a8, first in v7.4-rc1. `git merge-base --is-ancestor`: not
-  in HEAD.
-- [Phase 3] `git blame`: the fast-path lines come from 8a4e3a9ead7e
-  (v3.9-rc2) and 4b883160835f.
-- [Phase 3] `git show a8ffaaa060b8d`: the arm64 twin with the same
-  changelog, Reviewed-by Will Deacon, TLA+-verified. arm64 `context.c`
-  in this tree has the cmpxchg logic.
-- [Phase 3] File history in this tree: last real change d31e23aff011
-  (2022). No prerequisites.
-- [Phase 4] `b4 dig -a`: v1 from 2018 (never merged), v2 from 2026-08-09
-  (applied).
-- [Phase 4] Read the v2 thread mbox: Catalin says "The patch is still
-  valid"; the only suggestion is optional relaxed accessors; no NAKs.
-- [Phase 4] lei search of the 2018 thread's 2026 replies: Catalin asked
-  for a retest and resend to the RMK patch system.
-- [Phase 4] lei search for "active_asids" since 2026-08 and for patches
-  to this file since 2026-07: nothing stable-related and no regression
-  reports.
-- [Phase 5] grep: `check_and_switch_context()` is called from
-  `switch_mm()` (`mmu_context.h:134`) and the EFI mm switch
-  (`efi.h:47`).
-- [Phase 6] `git apply --check` of the upstream patch on v7.3.6: clean.
-- [Phase 6] `git log c2bbeff6952a8..v7.4-rc5 -- arch/arm/mm/context.c`:
-  empty, so no follow-up fixes.
-- [Phase 7] Kconfig: CPU_V6, CPU_V6K and CPU_V7 select CPU_COPY_V6,
-  which builds `context.o`.
-- UNVERIFIED: no field report of actual corruption on ARM32. Severity is
-  inferred from the code's semantics (same ASID used by two mms on one
-  CPU), not from an observed crash.
-- UNVERIFIED: did not build-test. The change uses only `atomic64_read`
-  and `atomic64_cmpxchg`, which this tree's ARM atomics already provide.
+- [Phase 1] Read the commit body and tags: syzbot Reported-by, Link and
+  Closes; three Reviewed-by; maintainer SOBs.
+- [Phase 2] Read the diff: two hunks, +7 lines, error path of
+  `btrfs_quota_enable()` only.
+- [Phase 3] `git describe HEAD` gives v7.3.6.
+- [Phase 3] Upstream: `58e844c3ba387` and `cfeb5d28c0b87` have the same
+  parent (`940983a300036`) and an identical `git show` diff.
+  `origin/master` has the hunk once (`qgroup.c:1301`).
+- [Phase 3] `git blame` dates the error-path lines to 2012 and 2020, and
+  `TRACK_DIRTY` to 2014.
+- [Phase 3] `git log v7.3..58e844c3ba387~ -- fs/btrfs/qgroup.c` showed
+  `1cf81f2196914` and `aad3c3c84f065` as the context prerequisites.
+- [Phase 3] `presence.sh` for 7.3: `1cf81f2196914`, `aad3c3c84f065`,
+  `940983a300036`, `58e844c3ba387`, `cfeb5d28c0b87`, `7d69a15748fe3` and
+  `6ad5b356020db` are all ABSENT.
+- [Phase 4] `b4 dig -a` showed series v2→v4; this is v4 3/3.
+- [Phase 4] Read the thread mbox: Boris's review led to 1/3 being
+  dropped, and the cover letter ties 2/3 to this fix. No NAKs.
+- [Phase 4] Grepped `~/stable-queue` (queue-7.3, releases): nothing
+  found.
+- [Phase 4] A follow-up check of `v7.4-rc2..origin/master` found no
+  later fix referencing this commit.
+- [Phase 5] `git grep` found the only caller at `ioctl.c:3605`, behind
+  `capable(CAP_SYS_ADMIN)`.
+- [Phase 5] Read `add_root_to_dirty_list()` (`list_move` under
+  `trans_lock`) and `btrfs_create_tree()` (sets `TRACK_DIRTY`).
+- [Phase 6] Read 7.3's `btrfs_cleanup_one_transaction()`: it does not
+  drain `switch_commits`.
+- [Phase 6] Read 7.3's `cleanup_transaction()`: it calls
+  `btrfs_put_transaction()` twice.
+- [Phase 6] Read `commit_cowonly_roots()`: it moves roots to
+  `switch_commits` before steps that can fail. This confirms the
+  dependency on `940983a300036`.
+- [Phase 6] `git apply --check` of the fix alone failed at
+  `qgroup.c:1207`.
+- [Phase 6] Scratch worktree: the 4-patch chain applied with `git am`.
+  `make W=1 fs/btrfs/qgroup.o fs/btrfs/disk-io.o` (defconfig +
+  BTRFS_FS/ASSERT/DEBUG) exited 0 with no output. The worktree and build
+  output were removed afterwards.
+- [Phase 6] Confirmed in 7.3: `btrfs_put_root()` is NULL-safe, and
+  `btrfs_free_qgroup_config()`, `btrfs_extent_io_tree_release()` and
+  `btrfs_qgroup_clean_swapped_blocks()` exist.
+- UNVERIFIED: I did not read the syzbot dashboard, so I can't say
+  whether the failure came from fault injection.
+- UNVERIFIED: the lore search of the stable list timed out.
+- UNVERIFIED: I did not run the reproducer.
 
 **YES**
 
- arch/arm/mm/context.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ fs/btrfs/qgroup.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/arch/arm/mm/context.c b/arch/arm/mm/context.c
-index 4204ffa2d104f..7c4e1e4ba77bb 100644
---- a/arch/arm/mm/context.c
-+++ b/arch/arm/mm/context.c
-@@ -238,7 +238,7 @@ void check_and_switch_context(struct mm_struct *mm, struct task_struct *tsk)
- {
- 	unsigned long flags;
- 	unsigned int cpu = smp_processor_id();
--	u64 asid;
-+	u64 asid, old_active_asid;
- 
- 	check_vmalloc_seq(mm);
- 
-@@ -250,8 +250,17 @@ void check_and_switch_context(struct mm_struct *mm, struct task_struct *tsk)
- 	cpu_set_reserved_ttbr0();
- 
- 	asid = atomic64_read(&mm->context.id);
--	if (!((asid ^ atomic64_read(&asid_generation)) >> ASID_BITS)
--	    && atomic64_xchg(&per_cpu(active_asids, cpu), asid))
+diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
+index 924ee3d0b528d..a5def7f1ed7a7 100644
+--- a/fs/btrfs/qgroup.c
++++ b/fs/btrfs/qgroup.c
+@@ -1205,6 +1205,7 @@ int btrfs_quota_enable(struct btrfs_fs_info *fs_info,
+ 	prealloc = kzalloc_obj(*prealloc, GFP_NOFS);
+ 	if (!prealloc) {
+ 		ret = -ENOMEM;
++		btrfs_abort_transaction(trans, ret);
+ 		goto out;
+ 	}
+ 	qgroup = add_qgroup_rb(fs_info, prealloc, BTRFS_FS_TREE_OBJECTID);
+@@ -1294,6 +1295,12 @@ int btrfs_quota_enable(struct btrfs_fs_info *fs_info,
+ 		 * sysfs entries.
+ 		 */
+ 		btrfs_free_qgroup_config(fs_info);
 +
-+	/*
-+	 * If our active_asids is zero, we are racing with an ASID roll-over
-+	 * on a different CPU, so skip the update (using cmpxchg if non-zero)
-+	 * and take the slow path.
-+	 */
-+	old_active_asid = atomic64_read(&per_cpu(active_asids, cpu));
-+	if (old_active_asid &&
-+	    !((asid ^ atomic64_read(&asid_generation)) >> ASID_BITS) &&
-+	    atomic64_cmpxchg(&per_cpu(active_asids, cpu),
-+			     old_active_asid, asid))
- 		goto switch_mm_fastpath;
- 
- 	raw_spin_lock_irqsave(&cpu_asid_lock, flags);
++		if (quota_root) {
++			spin_lock(&fs_info->trans_lock);
++			list_del_init(&quota_root->dirty_list);
++			spin_unlock(&fs_info->trans_lock);
++		}
+ 		btrfs_put_root(quota_root);
+ 	}
+ 	mutex_unlock(&fs_info->qgroup_ioctl_lock);
 -- 
 2.53.0
 
