@@ -1,49 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797859139;
-	b=H1YAdBBM9PkXXaHI7mhD5IoN8AkNSUe3490BiJfQDfffPYNi3eju2wb+dOL9GBdeRHKd
-	 oJYwaoDj5xfo7+Im39wg/sIOCzY0ylC8wweBle3zkKHlEzFXcuavsHy36gOhSZK7+d2B7
-	 izyaF5w298IQnH7fz1iB7e2hbSW2t85f09YA8Nui2KqtL+DoC8z8FEa2x/m3nsxrW885m
-	 zZbakNcdT0YuqKm0Ltp30uSx7N1tLYgwaG+KxaK6Jn2QhYyKfZGKbjFkFQnTIBTS9So2H
-	 ntzcmIrkqdwGT7NCNTJPMAPzaGkMCFW71axg0PETEIP8wAxYAIqZGlXBRSjdLjQoxmQ==
+	t=1797859243;
+	b=lvhTVf5JcrWqx+CKR2c5vEdi/RnqB6ytAW02YE8tseSyxybnrU0lW8VVVQIyEMFUqIR5
+	 6dSwUdPqY8/XufUuUFIpYPfboBAtPR4arxJpwyIngruXOdg/FvFBUxCBvu9lsjmtyxhWa
+	 14konkMjB4FsYQW9DPHhor5oDxhRLuQdYlBvJBWwgHzPilTF7W94o4QJ5WUaG0OJakafT
+	 aLPW1OqLwr9rLYBXTKFgVZPVnXShROuj5tjJ4lTnyoa9QZzZeSTN9vhDXzQIy46rvIJNs
+	 H0KgUHlCDepp4c4sIfAHAcZMCmYXLAqnW7wJFcgrEmD3+iaCbe3HDCe6/8sruAcoinw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859139;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9rEbw/pna+pEQT3civ44llB52/J+PcAyBGecRU9eQvM=;
-	b=HmN/nfdBBF2xYfhaiYcJfjZxVmQxIJIpZYDramSgztHtq9QSjksRei4jm9oKmT6Rfxsm
-	 fMMl//g191DSOi7c6TPKrZZuHSELtS2Hpe2RvBQeH8sjOvHpSCc2ZApFGhsjUAxuvI4Pi
-	 JRACifkU6Gi/IUfH8QE5AEZz0nAlu9ePv1j6vzmlxbLka9WUYUcy03W3cphm2fEhJMGTD
-	 7KHBXp6kJSAzAK2X0ZAEkHlH9hZ2MDYAxK48PgKyNfhp3KdFVy+TG5J+4/99M0OXe16XH
-	 +h85adCDjWoyJlHypBuZkgT2hVA5Z+S1W9jcJ9hAzPuffIMEPx/wJ5wXeNG/uSmnwWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859243;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=PSUqcbobwJCFSrtXcQU+di56Vlj7wu8IBz3r4EegJsQ=;
+	b=wMoFkLWJF6+vhXaNgprKwc90w0rTkpshPzdviWc8o5/lTk59LOhqWRvRqhsUA6rO6IS6
+	 TMciztjMzyjZjfURb57TtWQtBgoEtx/lp3N2jdl8nR9Xmmbigkakfu0cIpnWFBxvyxsTI
+	 rb8RLm+qrBnESH7C+oUbLXT/YcW80oLdFfpWSDDaZ2dSX7HOtobvQB5+Twblm4lNQ1Z5v
+	 aY1GAngegvia9dddW18GteU1JGpxPrzN4wOiC9y+l4DFBpjzAZzJr3RBg/obEetgEuurw
+	 CqD21BdB+Kpbs4EYvO0yaV/s7Asg31ydp03RVZ5SX4286E8HOsrBmEcTr1D1skBTNtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RE+Fr3uV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SB1ooKvY;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE67B606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 13:18:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64CE5606A338;
+	Mon, 21 Dec 2026 13:20:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64CE5606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RE+Fr3uV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C8FA1F000D9;
-	Mon, 21 Dec 2026 13:18:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797859139;
-	bh=9rEbw/pna+pEQT3civ44llB52/J+PcAyBGecRU9eQvM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RE+Fr3uVMwJ/37WSptsqAlMLRZeGch7OvO8c9rq+LVA8g2qZS75Lg8qcDhlZmacsf
-	 KIZAptVSnp79fqrjKjtnKkqEAKsu/rtmgg22SycyqannB2JH+rxVuxSJSgTViE6KqE
-	 VCaUDpVQDinqjG1qD84it62lLvh+n+PdMCgoh0vg=
-Date: Mon, 21 Dec 2026 14:19:36 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: ma2sl@proton.me
-Cc: "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: Re: Backport request for Linux 6.12.y: wifi: mt76: mt7921: add
- MBSSID support
-Message-ID: <2026122114-probation-danger-ee7e@gregkh>
-References: <w1RatkyjFkIv597gy0UAFJgejNCRgRu--D6HTR-S2yisdJbISKIYcBFXAvSt_Iq2b2XlPtLAXTD6AzG16f-fmfiCg_QxMPZsoMh2wNKWx5I=@proton.me>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SB1ooKvY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797859243; x=1829395243;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=PSUqcbobwJCFSrtXcQU+di56Vlj7wu8IBz3r4EegJsQ=;
+  b=SB1ooKvYDIvK3LSIj4iVwIIk3fMZTtFKDfLuWj/OjOgZtoxB+nFlqVij
+   KnWvJoiirKHhaX58r4lW9zm1QT5D4WGNjdmnJMeIoCoyEp/YdRn1ua+Gb
+   dVA2zV87WYcdSNH2knQs+ULq7M/VBENnx4NzAqM4UfRUrUz6V5oGK416C
+   Jk7naboGquRq9fm9edQ+iSJ8cz+BqRFiLdiHqA/7UnPponrxENyMYfr9m
+   I5q01ypbxHz6KZXDKNjjA7RJv/vOjPwR5HWC9Rhr472WSL5vqnVJfpoua
+   q8WX2KNpCMpsoDLwDskAqTDTbh4EcfxbO8G6LeDz9sq5yAK7TXO7ABHCM
+   w==;
+X-CSE-ConnectionGUID: cO8HpHgoSkCXrzX+9mCf4Q==
+X-CSE-MsgGUID: jHA87GpESyG79JUx85c+dQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6989865"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6989865"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 05:20:43 -0800
+X-CSE-ConnectionGUID: P1XzjGxAQh+exIC5Dfhl/A==
+X-CSE-MsgGUID: X2gx3cVfS4uDI5usifedHg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="19460125"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa010.fm.intel.com with ESMTP; 21 Dec 2026 05:20:42 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id B940D99; Mon, 21 Dec 2026 14:20:40 +0100 (CET)
+Date: Mon, 21 Dec 2026 14:20:40 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Zhang Hewei <memoriaru@foxmail.com>
+Cc: linux-usb@vger.kernel.org, badhri@google.com,
+	gregkh@linuxfoundation.org, stable@vger.kernel.org
+Subject: Re: [RESEND PATCH usb v5 0/2] tcpm: make responder Soft Reset
+ channel-aware and fix SOP' MessageID handling
+Message-ID: <ayknqOTGAFprpWCL@black.igk.intel.com>
+References: <tencent_DB8BADA6E57E06450A05209CE92D25EE7507@qq.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,27 +83,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <w1RatkyjFkIv597gy0UAFJgejNCRgRu--D6HTR-S2yisdJbISKIYcBFXAvSt_Iq2b2XlPtLAXTD6AzG16f-fmfiCg_QxMPZsoMh2wNKWx5I=@proton.me>
+In-Reply-To: <tencent_DB8BADA6E57E06450A05209CE92D25EE7507@qq.com>
 
-On Sun, Dec 20, 2026 at 05:06:18PM +0000, ma2sl@proton.me wrote:
-> Hi,
+On Wed, Dec 16, 2026 at 11:37:21PM +0800, Zhang Hewei wrote:
+> Hi Heikki,
 > 
-> Following a request from a Debian kernel maintainer, Salvatore Bonaccorso, I would like to request the backport of the following upstream commit to Linux 6.12.y:
+> This is a resend of the v5 series. The Dec 6 submission was broken by
+> my mail provider (foxmail): every mail went out twice, and the relay
+> rewrote the Message-ID headers, so the two patches ended up with
+> In-Reply-To references to Message-IDs that never existed and the
+> series did not show up as a thread. Resending it in a new thread as
+> you suggested. The patches themselves are unchanged.
 > 
-> 7ae99dd459ba1ea83a9b3d8de254f374182e602c
-> wifi: mt76: mt7921: add MBSSID support
+> The series is the complete solution you asked for on Nov 30:
 > 
-> On my MT7922 PCIe device, connecting to a non-transmitted 6 GHz BSSID causes continuous beacon loss notifications and disconnections during scanning. Disabling MBSSID on the AP eliminates the continuous beacon loss.
+> > It sounds like this patch needs more work. Please take your time,
+> > and prepare a complete solution.
 > 
-> I tested the attached backport on Debian Linux 6.12.122. Combined with the updated MT7922 firmware (build date 2026-12-02), no beacon loss notifications, disconnections or packet loss were observed during scanning tests.
+> It comes as two patches.
 > 
-> The attached patch also applies cleanly to upstream Linux 6.12.123, without fuzz or offsets. Runtime testing was performed on Debian 6.12.122 only. MT7925 was not tested.
+> While preparing it I found that the responder side of Soft Reset is
+> mis-handled beyond the duplicate check my v4 targeted: a Soft Reset
+> received on SOP' resets the SOP MessageID counters, sends
+> PD_CTRL_ACCEPT on TCPC_TX_SOP, and tears down the explicit contract
+> with the port partner -- none of which targets the cable plug.
 > 
-> Could you please consider this backport for Linux 6.12.y and review the adaptation?
+> Patch 1/2 fixes that by tracking the receive channel (mirroring the
+> existing tx_sop_type field) and handling the two channels separately
+> in the SOFT_RESET state, so the responder now mirrors the per-channel
+> handling that SOFT_RESET_SEND already has.
+> 
+> Patch 2/2 is the v4 duplicate-check exemption, unchanged in content,
+> rebased on top of 1/2.
+> 
+> Both are needed for a cable-initiated Soft Reset over SOP' to work end
+> to end. Each patch lists its changes below the scissors line. Both are
+> build-tested with CONFIG_TYPEC_TCPM=y.
 
-Please submit this in a format which we can apply it in (hint, look at
-the thousands of examples on this list...)
+Thanks for the patches. There were still some sashiko-bot findings.
 
-thanks,
+Thanks,
 
-greg k-h
+-- 
+heikki
