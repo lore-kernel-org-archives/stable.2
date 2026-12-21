@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873672;
-	b=Xrw8UfAZ8gL9TW+T834KUzeL6tTP6Kn7xjZIgq5JayTBCOfQOrK4rEnq7irRlKYCsNh5
-	 rtk8AfFdIjhyj18rH64/nYw2uaEgSH6ZhDQk9mc1amhuy50LnnCMR6RLnS1ojWTLePxjT
-	 qUmtCyKLu4f/RX7Pl+J4DbJNlcoc/KVxasb8bdWmL74YgCAyo5b22hyD/DDk81ByIOUn4
-	 0pSsxdG9uZyH0yiq8x9rJGyVpiFH7OZd15/tZCXKWGZ/aaWdW0wVfa5MN+fE/78KDZmnj
-	 8wbqVeegkDyu3AG9rs0VVqpGtqYMLR38QoKiW5m3GNdtYtDP4jW30pZsi7GbteKirnA==
+	t=1797873678;
+	b=07ptG+tLiLrKTmguYOxCVkjsoVzCTJHIoWc1xt9HwGfE5iUmlE/liPrTqU+y/qXRQhG8
+	 TDwN8MSLO2pXWPWUPC9BKx5BZuK/Hy8+rWxEkrYA1PF8uwquMQOHpGWCPq/fhW3Li5MyZ
+	 /n6TzA8GBEMVTmcC/HZ6NCj4rPsCYLRmX/zli95NQYta9vfmf/vF03HWAPqUmZ1ST+xGn
+	 2O6qbGiw9ZZ8uoXoygX+ahn9rpQNu+eYfz61jj1AQIosts03NcG9/vFWBE8djKZHragmL
+	 uS96ohuf1KB6qf9GMMOOJrhMJtXuKHVEq9XVUky7evDpoJBO5IW6bleloC9KpTRtBdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873672;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873678;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=aeXJr/7slYsvoAil+gvghcS+oIM/ZAlMzPv90Vbe+kQ=;
-	b=aQokNk4F0Hljbc9/QijERDjQJPhKS6eivZFPI46rbLLqGrlNrdQTl2opbeBLyidsfLAn
-	 msjhYcI+d7V75Q7Q2ObLN6oM4QcG1iytxNPar4OSamBDzhzUJuDi0le99hkgnZM4UykSA
-	 Ea4lG0BgYPrtfJFxihG6oGRuSMV4lo70MhwR2LA/mVjNcSVicTt3k1MiD8X32lmaVAZXT
-	 Q/kHbGN7cCfpZ3J2PQEbjXRH/wTcI/iNhS5IF8YwA4ahMXCTbDdSEAYDkuCgu2Bq5mkKC
-	 qjoG0CTyIUuRNZAkz23569PcMnBqjXQy/n10Uh9jVQIU3PPObfx0mFW5P+bglcQ6Mbw==
+	bh=S292Md848uGFy5ZLUTVhUL0WLCRJDzBWloM8b4G9Qkk=;
+	b=illVmGfNxHfkj44Ivr2Ou5DqKJEWgbnfb3f4JHp7uOExD6UOoBgkPCVs9Bl7teMF+qtl
+	 ZUz9eWJAwGdZbgEBVIBLDzOA7Rgeor5LZgPZIF1me5RUcUyk+1JNb0ZlvDKXMoB+myJOJ
+	 2mQwrWTjyj7he9pqmonXcSh4UIZTvWFBOCSsq14tjuH0mC9NUcFnXhiMSRZcvn3Kx67NX
+	 4ZMeWmU/m39uk0SWPbD2Ld80fh4ONPts+NGgKauG7dzp764b+WzNo7VFzoQAod+4Bg5xL
+	 ETl/7rV2jVBKA+RSDnB9xs5ffasdCJEA5tUBsF9FXTXa+SxOgewl8G7Qv61n85uz6Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KAhSKFoa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MhXQw3n/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EADA7607D6D8;
-	Mon, 21 Dec 2026 17:21:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFF56607C89A;
+	Mon, 21 Dec 2026 17:21:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KAhSKFoa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA9271F000DB;
-	Mon, 21 Dec 2026 17:21:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhXQw3n/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68C8E1F00AEA;
+	Mon, 21 Dec 2026 17:21:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873671;
-	bh=aeXJr/7slYsvoAil+gvghcS+oIM/ZAlMzPv90Vbe+kQ=;
+	s=k20260515; t=1797873678;
+	bh=S292Md848uGFy5ZLUTVhUL0WLCRJDzBWloM8b4G9Qkk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KAhSKFoaFwxKOpZFweVZGZ5DQC52POQRW61fwHcgCFhSGnmBC9sHzwaq3WGiL+jM+
-	 b44SgE5Pq7pTASTRjBX3MEOBG2tiRsTacK47FoczOpiNhOpVb1PQHQ0ZgjMolylCcn
-	 p5rr4+Jr/CoEBByL1Vc50UlRYrpJXIlb3ZZSUPnTGhBla6adst+ZqytuIXM2Ci48O/
-	 D0JEb+8cxj5NL+TZcrCCciEg3sTY4zirKpdNKmjRb4hIFOPdFrELjPF3OkzstS7z/r
-	 iimhelaM0X2k9gqb9jfPSIoSvaGgW/VL90M10Ih7wiwQyjJ43OyotbRLkDAIa63wyv
-	 /GW5nyqgeHScA==
+	b=MhXQw3n/3vIL8qR+7S0Me0KbSoGH5J4a69LZJudccE5Leah/NolNoYFgkgUfFAS0w
+	 umi2HgyG/OIaQ0UdlsGgyFw8JiFsmY52BPnUpIjOFJi/LltchwP3zyWZJnGEbihuUr
+	 zPLjCTJrYDAvu+kyKvkl/tSKi7DTf9DRauq2Ud8OnbvLLC7qDU52/6NVPPjPJC0HPX
+	 TM7fCefAKHHVEGab3QLn/FE29cUFTwZsdD7TJUeeZhDeSkuQIZ3FG2HzXWdJZNAEYO
+	 sLyeyFMDe2K6KLQfuaUH+A1Ovfkzq3kRzIVO60BzXG8b78+pYZDJBoyw7XGQufemHK
+	 apz1QkyH8tYGA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lianqin Hu <hulianqin@vivo.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	richard@nod.at,
+	anton.ivanov@cambridgegreys.com,
+	johannes@sipsolutions.net,
+	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Add iface reset and delay quirk for rongyuan GS20
-Date: Mon, 21 Dec 2026 11:52:53 -0500
-Message-ID: <20261221171316.1184659-258-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] um: mconsole: use bounded version string formatting
+Date: Mon, 21 Dec 2026 11:52:56 -0500
+Message-ID: <20261221171316.1184659-261-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,224 +72,300 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Lianqin Hu <hulianqin@vivo.com>
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
 
-[ Upstream commit 8af4d760f61fefa60d9e397d596f09a7d2c96be4 ]
+[ Upstream commit 5bde583d13efe2592803e3bffaf5462b05003c72 ]
 
-Setting up the interface when suspended/resuming fails on this card.
-Adding a reset and delay quirk will eliminate this problem.
+mconsole_version() formats several UTS strings into a fixed 256-byte
+local buffer with sprintf() and no length bound.
 
-usb 1-1: New USB device found, idVendor=1237, idProduct=17b8
-usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
-usb 1-1: Product: GS20
-usb 1-1: Manufacturer: rongyuan
-usb 1-1: SerialNumber: 20250228
+Use snprintf() so the version reply stays within the local buffer.
 
-Signed-off-by: Lianqin Hu <hulianqin@vivo.com>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/TYUPR06MB62171DFA33D7E17FD3F73D24D29F2@TYUPR06MB6217.apcprd06.prod.outlook.com
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Link: https://patch.msgid.link/20260408160001.1-um-mconsole-v2-pengpeng@iscas.ac.cn
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This is a two-line USB audio quirk entry for an existing driver. It
-applies cleanly to v7.3.6 and should be backported.
+**Backport commit `5bde583d13ef` to the checked-out Linux v7.3.6 tree.**
+Its UML management console still formats five UTS fields into a 256-byte
+stack buffer with `sprintf()`. The ordinary `Linux` / `x86_64` case
+fits, even with the other three fields at their maximum lengths. The
+consequential detail is that this tree permits a build-time override of
+`UTS_SYSNAME`. Individually valid, NUL-terminated fields can then
+produce a reply longer than the buffer. The patch applies cleanly and
+preserves every reply that already fits. [Local
+formatter](/home/sasha/linux-cve/arch/um/drivers/mconsole_kern.c:105) ·
+[UTS defaults](/home/sasha/linux-cve/include/linux/uts.h:8)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject:** the subsystem is `ALSA: usb-audio`. The verb is
-  "Add", which is the usual wording for a quirk entry. It adds an
-  interface reset and delay quirk for the rongyuan GS20 (USB 1237:17b8).
-  Record: hardware quirk.
-- **1.2 Tags:** Signed-off-by Lianqin Hu (vivo) and Signed-off-by
-  Takashi Iwai (ALSA maintainer). There is a Link: to patch.msgid.link.
-  There are no Fixes:, Reported-by:, Tested-by: or Cc: stable tags,
-  which is expected.
-- **1.3 Body:** setting up the interface fails on this card across
-  suspend/resume, and the quirk is said to fix it. The commit includes
-  the device's enumeration log (Mfr "rongyuan", Product "GS20").
-- **1.4 Hidden fix?** Not hidden. It is a plain device-specific
-  workaround for broken hardware behaviour.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `um: mconsole`. Action verb `use`. The stated
+intent is to bound formatting of the version reply. |
+| 1.2 Tags | `Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>` ·
+`Link: https://patch.msgid.link/20260408160001.1-um-
+mconsole-v2-pengpeng@iscas.ac.cn` · `Signed-off-by: Johannes Berg
+<johannes.berg@intel.com>`. These are the complete committed trailers. |
+| 1.3 Body | The author identifies the fixed 256-byte destination and
+the unbounded write. The message gives no observed crash, affected
+release, reproducer, or sanitizer report. |
+| 1.4 Hidden fix | The message describes the memory-safety issue
+directly. The technical question left open by the message is whether
+valid inputs can exceed the destination. |
 
-## Phase 2: Diff analysis
+### Phase 2 — Diff analysis
 
-- **2.1 Inventory:** `sound/usb/quirks.c`, +2/-0, one new entry in the
-  `quirk_flags_table[]` data table. No code changes.
-- **2.2 Flow change:**
-  - Before: the device 1237:17b8 matched no quirk and got default
-    handling.
-  - After: `chip->quirk_flags` gets `QUIRK_FLAG_FORCE_IFACE_RESET |
-    QUIRK_FLAG_IFACE_DELAY` for this device only.
-- **2.3 Mechanism:** this is a hardware workaround. In the local tree:
-  - `IFACE_DELAY` adds `msleep(50)` after `usb_set_interface`
-    (`sound/usb/endpoint.c:947`, `sound/usb/clock.c:659`).
-  - `FORCE_IFACE_RESET` sets `need_prepare` and `iface_ref->need_setup`
-    when an output endpoint stops (`sound/usb/endpoint.c:1711`), so the
-    interface is set up again on restart.
-- **2.4 Quality:** obviously correct. It is gated on one VID:PID, so
-  nothing changes for any other device. The same flag pair is already
-  used by about 20 other entries in this file, for example the HUAWEI
-  USB-C HEADSET entry right next to it. Regression risk is close to
-  zero.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `arch/um/drivers/mconsole_kern.c`, one
+function, `mconsole_version()`, one hunk, **3 insertions and 3
+deletions**. |
+| 2.2 Before and after | On the normal version-query path, `sprintf()`
+writes the full result and its terminator. The replacement passes
+`sizeof(version)` to `snprintf()`, which stores at most 255 payload
+bytes and a terminator. The five fields, their order, the separators,
+and the reply call are identical. |
+| 2.3 Mechanism | This is a stack out-of-bounds write when the formatted
+payload reaches 256 bytes. At exactly 256, the terminating NUL alone
+falls outside the array. The bound covers that edge case. |
+| 2.4 Quality and risk | The caller discards the formatting return
+value. `mconsole_reply()` uses `strlen()` on the stored string, so a
+truncated reply transmits only the bytes present. The observable trade-
+off is loss of the tail of an oversized version reply. [Reply
+implementation](/home/sasha/linux-
+cve/arch/um/drivers/mconsole_user.c:167) |
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame:** not applicable, since no existing lines change. Both
-  flags and the table already exist in this tree
-  (`sound/usb/usbaudio.h:313` and `:322`).
-- **3.2 Fixes: tag:** none. This is a quirk addition, not a regression
-  fix.
-- **3.3 File history:** the surrounding commits in mainline are
-  independent device quirk additions. The patch is standalone and was
-  not part of a series.
-- **3.4 Author:** Lianqin Hu has a steady record of identical "iface
-  reset and delay" quirk patches in mainline:
-  - 9575766a682f5 (HUAWEI)
-  - b5e24d6377f90 (Generic USB Headphone)
-  - 8c63f59dcf474 (JKY Q2A)
-  - later ones for RYDZ devices, among others
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The 256-byte buffer and unbounded five-field `sprintf()`
+are visible in `1da177e4c3f41`, the **v2.6.12-rc2 initial Git import**.
+This establishes a lower bound on the code’s age. Blame attributes later
+lines to `e9ff3990f08e9` and `ae2587e41254e`. |
+| 3.2 `Fixes` history | The committed message has no `Fixes:` trailer.
+Both mailed revisions named `e9ff3990f08e`, which is an ancestor of
+local `HEAD`. Its diff switched from `system_utsname` to the namespace
+accessor while retaining the existing buffer and `sprintf()`. The
+overflow-prone construction therefore predates the mailed attribution. |
+| 3.3 File history | Recent local changes include `69050f8d6d075` for
+allocation and `1a3a6a2a035bb` for stop/go handling. The intervening
+history and current source show no repair to the version formatter. |
+| 3.4 Author | Pengpeng Hou also authored adjacent UML bounds fix
+`2f897199494f8`, in `add_arg()`. The UML maintainer entry lists Johannes
+Berg, who signed off and committed this patch. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:28498) |
+| 3.5 Prerequisites | The adjacent fix touches
+`arch/um/kernel/um_arch.c`. This candidate changes one existing
+formatting call and applies independently to local `HEAD`. |
 
-  All of these went through Takashi Iwai.
-- **3.5 Dependencies:** none. The flags and table format are already in
-  v7.3.6.
+### Phase 4 — Mailing-list research
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched the patch ID. The recovered thread
+contains v1, Johannes Berg’s request to wrap the changelog, and v2. The
+v2 changelog identifies wrapping as its revision. The committed diff
+matches. The thread contains no technical objection, test result, or
+stable nomination. [Original submission](https://patch.msgid.link/202603
+29030946.32410-1-pengpeng@iscas.ac.cn) · [Reviewer reply](https://patch.
+msgid.link/cedc3888ff787d821508f51f54ae7876ebc71bda.camel@sipsolutions.n
+et) · [v2 submission](https://lkml.iu.edu/hypermail/linux/kernel/2604.1/
+00359.html) |
+| 4.2 Recipients | `b4 dig -w` identified all three listed UML
+maintainers, Richard Weinberger, Anton Ivanov, and Johannes Berg, plus
+the `linux-um` and `linux-kernel` lists. Berg’s reply is the review
+feedback visible in the thread. |
+| 4.3 Bug report | The commit link leads to the patch submission.
+Neither revision includes a crash report, `Reported-by`, or affected-
+user count. A separate incident remains unverified. |
+| 4.4 Series | Both revisions are standalone patches. The author-and-
+subject archive search returned the same two submissions and reviewer
+reply. |
+| 4.5 Stable discussion | Direct lore searches returned HTTP 403, and
+b4’s stable-specific searches returned server errors. A fallback web
+search surfaced no separate stable discussion. The wider stable-list
+history remains unverified. |
 
-- **4.1 Discussion:** `b4 dig` found the single v1 posting from
-  2026-10-12. Takashi Iwai replied "Applied to for-next branch. Thanks."
-  There were no objections and no other revisions.
-- **4.2 Recipients:** Jaroslav Kysela, Takashi Iwai, linux-sound and
-  LKML, so the right maintainers saw it.
-- **4.3 Bug report:** the only report is the reporter's own description.
-  There are no external links.
-- **4.4 Series:** none. It is a single patch.
-- **4.5 Stable discussion:** a lore subject search for "rongyuan GS20"
-  matched only the 7.4-rc1 sound pull request and a reply to it. There
-  was no stable discussion.
+### Phase 5 — Code semantics
 
-## Phase 5: Code semantics
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `mconsole_version()` is the sole modified function. |
+| 5.2 Callers | The command table registers `version` as
+`MCONSOLE_PROC`. Normal dispatch invokes its handler from
+`mc_work_proc()` after the socket interrupt queues work.
+`mconsole_stop()` can also dispatch it directly from the stopped-console
+loop. [Command table](/home/sasha/linux-
+cve/arch/um/drivers/mconsole_user.c:22) · [Worker](/home/sasha/linux-
+cve/arch/um/drivers/mconsole_kern.c:61) · [Stopped-console
+loop](/home/sasha/linux-cve/arch/um/drivers/mconsole_kern.c:225) |
+| 5.3 Callees | `utsname()` supplies the current UTS namespace’s fields.
+The formatter builds the text, then `mconsole_reply()` measures it and
+passes it to `mconsole_reply_len()` for transmission. |
+| 5.4 Reachability | The documented host-side client can request
+`version` over the UML instance’s Unix datagram socket. The request
+selects the command. Its payload does not supply the five strings. [UML
+management-console documentation](/home/sasha/linux-
+cve/Documentation/virt/uml/user_mode_linux_howto_v2.rst:772) |
+| 5.5 Similar code | `setup_hostinfo()` already formats the same five-
+field layout using `snprintf(buf, len, ...)`. [Sibling
+implementation](/home/sasha/linux-cve/arch/um/os-Linux/util.c:70) |
 
-- **5.1 Functions:** none are modified. Only table data changes.
-- **5.2–5.4 Reach:** the flags are used in the endpoint set-interface
-  and stop paths, which run during PCM prepare and stream restart. That
-  includes resume, which is when this device fails. The path is
-  reachable by any user playing audio on the device.
-- **5.5 Similar patterns:** about 20 entries in the local `quirks.c`
-  already use the same `FORCE_IFACE_RESET | IFACE_DELAY` pair.
+### Phase 6 — Local-tree applicability
 
-## Phase 6: Local tree
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138e`. The Makefile independently reports 7.3.6. The local
+file’s blob is `e2a9e8879f584`, exactly the candidate’s preimage. |
+| 6.2 Backport difficulty | `git apply --check --verbose` succeeded on
+the exact upstream diff. No context adjustment or prerequisite is
+needed. |
+| 6.3 Equivalent fix | The local function still calls `sprintf()`. The
+path-limited history search found no equivalent version-reply fix. |
 
-- **6.1 Code present:** the tree is v7.3.6, and the infrastructure is
-  present. There is no existing 1237:17b8 entry (grep found none). The
-  upstream commit 8af4d760f61fe landed for 7.4-rc1 (`next-20261012`) and
-  is not an ancestor of HEAD.
-- **6.2 Apply:** `git apply --check` succeeds, at offset -246 lines with
-  no fuzz. The context lines (Audioengine D1, HUAWEI, Jieli) are
-  identical to the local tree.
-- **6.3 Related fixes:** none are present for this device.
+### Phase 7 — Subsystem context
 
-## Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** in scope. This is the UML management-
+console driver. `CONFIG_MCONSOLE` depends on `PROC_FS` and defaults on
+when available. [Kconfig](/home/sasha/linux-cve/arch/um/Kconfig:195) |
+| 7.2 Activity | The last 20 local `arch/um` commits include November
+2026 fixes. The formatter itself has remained substantially the same
+since the initial Git import. |
 
-- **7.1:** USB audio is a common driver; its impact here is limited to
-  people who own this device.
-- **7.2:** the quirk table is very active, with frequent quirk additions
-  that routinely go to stable.
+### Phase 8 — Impact and risk
 
-## Phase 8: Impact and risk
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | UML instances with the management console
+enabled. The relevant subset has sufficiently long combined UTS values.
+|
+| 8.2 Conditions and access | With `Linux`, `x86_64`, and 64 bytes each
+for nodename, release, and version, the result is **207 payload bytes**,
+or 208 including NUL. A long hostname alone therefore does not establish
+an overflow. The local header permits an overridden system name, and the
+UTS initializer uses it. I verified that the header accepts a 64-byte
+system name and that the resulting field lengths can exceed the reply
+capacity. A host client needs access to the management socket. An
+unprivileged guest-only trigger and deployment frequency remain
+unverified. [UTS layout](/home/sasha/linux-
+cve/include/uapi/linux/utsname.h:24) · [UTS
+initializer](/home/sasha/linux-cve/init/version-timestamp.c:10) |
+| 8.3 Severity | **HIGH** for the conditional stack overwrite. The
+source establishes the out-of-bounds write. A particular crash outcome
+or privilege escalation remains unverified. |
+| 8.4 Benefit and risk | The fix prevents memory corruption in the
+affected configurations. Regression risk is very low. In a focused test
+of the patched function, replies through 255 bytes were preserved, and
+longer replies were correctly truncated and terminated. |
 
-- **8.1 Who is affected:** only owners of the rongyuan GS20.
-- **8.2 Trigger:** suspend and resume, or restarting a stream, with the
-  device attached. This is common for that hardware.
-- **8.3 Failure mode:** interface setup fails, so audio stops working
-  after resume. Severity is MEDIUM: a functional hardware failure, not a
-  crash.
-- **8.4 Risk and benefit:**
-  - Benefit is moderate: it makes a real device work across suspend.
-  - Risk is negligible: two data lines that only match this VID:PID.
+### Phase 9 — Synthesis
 
-## Phase 9: Synthesis
+**9.1 Record:** The evidence for backporting is the verified size
+mismatch, a reachable management command, a clean application, and a
+bounded replacement whose edge behavior was tested. The limiting
+evidence is the narrow configuration, the absence of a reported incident
+in the recovered thread, and the absence of a booted UML integration
+test. The decision does not depend on a crash or exploit claim.
 
-**9.1 Evidence.**
-- For backporting:
-  - It is a hardware quirk exception.
-  - It is two lines and data-only.
-  - The flags already exist in this tree.
-  - It applies cleanly.
-  - The maintainer applied it.
-  - The author has many identical quirk patches already in mainline.
-- Against backporting: no independent Tested-by, and it went to for-next
-  rather than for-linus.
-- Unresolved: none of significance.
+**9.2 Record:**
 
-**9.2 Stable rules checklist.**
-1. Obviously correct: PASS. Same pattern as about 20 existing entries;
-   the author tested on the device.
-2. Real bug: PASS. Interface setup fails on suspend/resume.
-3. Important: PASS under the quirk exception, because the device's audio
-   is broken.
-4. Small: PASS, +2 lines.
-5. No new features or APIs: PASS. Only existing flags are used.
-6. Applies to the local tree: PASS. Clean apply, offset only.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | The bound is the
+destination’s actual size. A host-side test of the exact patched handler
+verified the reply prefix and NUL termination at the boundary. |
+| Fixes a real bug affecting users | **PASS** | The host-facing command
+formats a combination of valid UTS field lengths that can exceed its
+stack destination. |
+| Important issue | **PASS** | A kernel-stack write past the destination
+warrants correction despite the narrow conditions. |
+| Small and contained | **PASS** | One function, one file, +3/−3 lines.
+|
+| No new feature or API | **PASS** | Existing command, fields, reply
+format, and interface. |
+| Applies to the local tree | **PASS** | Exact preimage and successful
+`git apply --check`. |
 
-**9.3 Exception category:** hardware quirk for an existing driver (USB
-audio quirk table).
+**9.3 Record:** No exception category applies. This qualifies as a
+memory-safety fix under the local [stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:7).
 
-**9.4 Decision:** backport. It is a device-specific workaround of
-exactly the kind stable takes routinely, it has essentially no
-regression risk, and it applies to v7.3.6 without changes.
+**9.4 Record:** The benefit of bounding a kernel-stack write outweighs
+the limited cost of truncating an oversized diagnostic reply on v7.3.6.
 
-## Verification
+### Verification
 
-- [Phase 1] Parsed tags: two SoBs (author, then maintainer Takashi Iwai)
-  and a Link:. No Reported-by, Tested-by or Fixes.
-- [Phase 2] Diff: one table entry, `DEVICE_FLG(0x1237, 0x17b8, ...)`,
-  with `FORCE_IFACE_RESET | IFACE_DELAY`.
-- [Phase 2] Flag consumers in the local tree: `sound/usb/endpoint.c:947`
-  (`msleep(50)` after set_interface), `sound/usb/clock.c:659`, and
-  `sound/usb/endpoint.c:1711` (forces re-setup on stop).
-- [Phase 3] Upstream commit is 8af4d760f61fe (`git describe --contains`
-  gives next-20261012~98^2~1). `git merge-base --is-ancestor` confirms
-  it is not in HEAD.
-- [Phase 3] Author history: 15 `sound/usb` commits by Lianqin Hu in
-  mainline, mostly the same quirk type.
-- [Phase 3] Sibling quirks (9575766a682f5, b5e24d6377f90, 8c63f59dcf474,
-  19eadf550ba51) are ancestors of HEAD, so they were in mainline before
-  v7.3.
-- [Phase 4] `b4 dig -c`: found the single v1 at the patch.msgid.link URL
-  above.
-- [Phase 4] `b4 dig -a`: only v1 exists.
-- [Phase 4] `b4 dig -w`: Kysela, Iwai, linux-sound and LKML were on Cc.
-- [Phase 4] Thread mbox: Takashi Iwai replied "Applied to for-next
-  branch". No objections.
-- [Phase 4] `lei` lore search: only hits are the 7.4-rc1 sound pull
-  request and a reply to it. No stable discussion.
-- [Phase 6] `git describe HEAD` gives v7.3.6.
-- [Phase 6] grep: no 0x1237/17b8/rongyuan entry in `sound/usb/quirks.c`.
-- [Phase 6] `git apply --check`: succeeds, hunk at offset -246.
-- [Phase 6] Both flags are defined at `sound/usb/usbaudio.h:313` and
-  `:322`, and about 20 table entries already use them.
-- UNVERIFIED: how the device behaves without the quirk, beyond the
-  author's description. No independent tester or bug report was found.
+- **Phase 1.** Located the candidate with path-limited Git history. Read
+  the full commit, authorship, and trailers with `git show`.
+- **Phase 2.** Compared both supplied blobs, checked `--numstat`, and
+  read local `sprintf()`, `snprintf()`, `vsnprintf()` termination, and
+  the reply-length implementation. [Kernel formatter](/home/sasha/linux-
+  cve/lib/vsprintf.c:2980)
+- **Phase 3.** Ran line-limited blame, inspected the initial import and
+  namespace conversion, checked ancestry with `merge-base --is-
+  ancestor`, and examined path-limited file, function, and author
+  histories. Compared the adjacent commit’s changed path and checked
+  UML’s `MAINTAINERS` entry.
+- **Phase 4.** Ran `b4 dig` by commit, revision, recipients, and
+  mailbox. Its patch ID matched local `git patch-id --stable`. Read the
+  recovered three-message thread and cross-checked v2 against the public
+  LKML archive. Direct web fetches and broader archive searches
+  encountered access or server errors. A b4 search initialization error
+  was corrected before retrying.
+- **Phase 5.** Semcode was unavailable. Traced the command table,
+  request parser, IRQ registration, workqueue, stopped-console dispatch,
+  namespace accessor, reply sender, and sibling formatter in source.
+  Checked the documented client operation.
+- **Phase 6.** Verified the root, HEAD, version tag, Makefile version,
+  local blob, clean patch application, and target-file diff. The initial
+  sandbox process could not start because `/tmp` had exhausted its
+  inodes. The local checks succeeded after retry. The matching project-
+  memory directory had no memory index.
+- **Phase 7.** Read UML Kconfig and the driver Makefile. Compared recent
+  `arch/um` history with the target file’s history and blame.
+- **Phase 8.** Inspected UTS initialization, release and version length
+  limits, hostname handling, sysctl permissions, and UML’s host-derived
+  machine name. Compiled the exact **patched** function body against
+  local UTS headers with host `snprintf()` and a reply stub. Input
+  payloads of 26, 207, 255, 256, and 266 bytes produced stored lengths
+  of 26, 207, 255, 255, and 255. All prefix and termination checks
+  passed. This was a formatter test, not a UML boot test.
+- **Phase 9.** Read the checkout’s stable rules and verified the
+  candidate’s mainline ancestry. Production incidence, an unprivileged
+  guest trigger, a specific crash outcome, and independent runtime
+  testing remain unverified.
 
 **YES**
 
- sound/usb/quirks.c | 2 ++
- 1 file changed, 2 insertions(+)
+ arch/um/drivers/mconsole_kern.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index c9657a4a9fd9e..b16d510463cba 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2584,6 +2584,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
- 	DEVICE_FLG(0x1101, 0x0003, /* Audioengine D1 */
- 		   QUIRK_FLAG_GET_SAMPLE_RATE),
-+	DEVICE_FLG(0x1237, 0x17b8, /* rongyuan GS20 */
-+		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
- 	DEVICE_FLG(0x12d1, 0x3a07, /* HUAWEI USB-C HEADSET */
- 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE | QUIRK_FLAG_MIXER_CAPTURE_MIN_MUTE |
- 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
+diff --git a/arch/um/drivers/mconsole_kern.c b/arch/um/drivers/mconsole_kern.c
+index e2a9e8879f584..18d0ec15557c9 100644
+--- a/arch/um/drivers/mconsole_kern.c
++++ b/arch/um/drivers/mconsole_kern.c
+@@ -106,9 +106,9 @@ void mconsole_version(struct mc_request *req)
+ {
+ 	char version[256];
+ 
+-	sprintf(version, "%s %s %s %s %s", utsname()->sysname,
+-		utsname()->nodename, utsname()->release, utsname()->version,
+-		utsname()->machine);
++	snprintf(version, sizeof(version), "%s %s %s %s %s",
++		 utsname()->sysname, utsname()->nodename, utsname()->release,
++		 utsname()->version, utsname()->machine);
+ 	mconsole_reply(req, version, 0, 0);
+ }
+ 
 -- 
 2.53.0
 
