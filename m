@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875309;
-	b=J7S1RWWb35vFN+U+4li6Iwq+qlFomn/0wuh2t0RGsy8WhQHCFEVOIGl9WwYR8M5pwUQu
-	 XBZlcQksB5D4EzHyarHyE5lDlL5ZbwQk2GjWde5dPM1aWm8sJ7vp75GvBL1UijiDmXpIc
-	 PAYBvSd+NCUggjP3tJuxBeE1aRe251m586J7Dn4mbgXiz/cR5f6hveHuXjYx/0lObFPeP
-	 rpQPRZaJknlii50uKEPHKew37nryXlEpBCq+8mMtr+yDfDulLNhrXAcF/42551/6uRNR6
-	 Uqsj8WJWMN23KHHXhsapLAKfUWkatYBZ27LJCmO8XH7GmgWvH1DazJ5+WZFOsyrJx0Q==
+	t=1797875304;
+	b=JpaoxcOFptoMlb7YsZg+rrxriyJ5Wmi+q4y0boWdxnZhcXPuyZnPkRSkM7qu6kxr46OB
+	 rF7PLp/6HyglwmZqScjd3S/GVY1fhW7SrEYbg1Cj3bQGb4smK7HuO/wyAEjCEeGMpz/wa
+	 bqmkJRMYey3vKAG7WORxdSjw7xsxlaVl+RhVFi4jotF/Dul29MoIhSfvhyXCzF5sN4eFl
+	 E54NebnTyALQVMLNbX/mKVknhNlQks/7ZSV5zGpADbfZOSSyWG8Yu8aEIl9bAFdZXay5a
+	 MSiV/6IVUBXnL4pbiZxvd36yF2vR3UXonUAdlYzZ5F2Niibu3VItnROqaO7adDynZHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875304;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=I1F4ZGW9xRhYat1o9DfBqjFRpmgC2BUUvXumGIWNGqE=;
-	b=1m/FKZfT3CkLBnGEs6WNjHbZLxgHZWZLtwoa+AXDfCzEOp8iGzUCLMAz5lEOXcnxONZa
-	 kAVjRS6e4174q9NPzdxD/WzjyLjqmXvhC3dBqpC+zUp0mg8/1ORECry++BqS5vsI0d47q
-	 X1qV5RgCGSJ6LX/eu6IAev39YMRfyAIBXpOPC4Z2Zta3nOtL6KrAFIc1LPOBOSKz0TofH
-	 a7aZpYCJNnPfNjmu+BGHIB5anDj4H+RnYuzc7Ch8yvLM35JuHRUD6wY75q1hFbC62OdT/
-	 pCobQGejkrQo7e9SYn/+XD9Nn5fQhYER0QlyPARe9CgAjOvJXyGy95XvA6SMlKjVR0w==
+	bh=6+7eUPPr6X6bDINlH1Q1nbyyJd9rM7fENCGjSmv+WyQ=;
+	b=GD5DjubXi39Y9O00IczF4izHeHYz8YInwmxeCgyQpQPcyMy8KmuPlTnlxGjUE3F0sX4V
+	 aZbj+d1V4J61Kc3PUytOdobIxvDgBqZf2Mvtvze0skH7/4Y0m2ssV95D4Af3GLDOPVms2
+	 4YOmvCBSm77DDwFtsdPWYYUEaNmwF++MNQoh05WtzIN+3d7W62+00S5uuy7uu0pFGv/hA
+	 SQ8lFJ6Ro9Z2ZQhFbvIVOfawQuqBJfBA/biARlu74cYlQi6tYFV2s82M8sfIf0zP0+iSZ
+	 wPvn+PIoGzoy6znbQKRmTHByKkFcCyGyww+bdrL52pCchaP+P70wox8Sb+z/JEdX5/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohTJc1T9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1623aWW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 467B0619E4B5;
-	Mon, 21 Dec 2026 17:48:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C5F06074FAE;
+	Mon, 21 Dec 2026 17:48:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohTJc1T9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BFE21F000D9;
-	Mon, 21 Dec 2026 17:48:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1623aWW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DB771F000D9;
+	Mon, 21 Dec 2026 17:48:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875309;
-	bh=I1F4ZGW9xRhYat1o9DfBqjFRpmgC2BUUvXumGIWNGqE=;
+	s=k20260515; t=1797875304;
+	bh=6+7eUPPr6X6bDINlH1Q1nbyyJd9rM7fENCGjSmv+WyQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ohTJc1T9xv4tKbjSDX1Fzhp1v6mPPcQ7cQ/cmMw2h9FX2DZ33FxG842upT5mXRjdE
-	 TCwOYCwGVijUREROCKhBgd+XQYua0zNJdOkF9wkNRWTK2fLtV5bc1wtSSnXHI/mXlH
-	 CBpkv6Wfvev5i8ncBYQNvpMJ3uA2U6zEPtDhx6l25swVZz9ilAuMZN9pxy7OrCKLmr
-	 aceduyjASX6SBBOLIETRO/hC6AtX10ovG3/Yrwx2dXtklQCyhsGnkrrhYVOWxCHpbi
-	 MZJqp2WXhuTQVBjtjTaVC513R28SVa7Xnv9iN8YYExo3f7mnORObQjntJrlFeZI/fo
-	 lofx69t4iQMkw==
+	b=Y1623aWWEftHJE1cMunyeZkg4p/yzhOr2M2rD1y7s/2euyY4T37V+mhvGovGXzF/5
+	 qJsiX9BaQn4N2hx8VNjmaQhVVmWYizt8Am/vDh/h2hlF96IjqpAZ8rWQoPer3HYAO3
+	 sZ9W2NLQVHyRYGBBRUum7jqcqvr+2XlYGpa1xlKCoxUKCstcpEGXtwASQIcqyq0mJi
+	 r+shWMg7IhT6ENLXTOghv+s9xY5kp5xyzSmij0QZ3WAkiwW5m56W3PdHcLjBca6zQi
+	 7XUdUQiF5eDCMSHbVJxmGaynLm/xVTZlUcXNsPE+1EdNVwQDXZmsdmApGTGCKM3DjL
+	 rGb+3W6wzgMPw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Haofeng Li <lihaofeng@kylinos.cn>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-usb@vger.kernel.org,
-	usb-storage@lists.one-eyed-alien.net,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] usb: storage: sddr09: fix OOB access in sddr09_read_map
-Date: Mon, 21 Dec 2026 12:07:44 -0500
-Message-ID: <20261221171316.1184659-1149-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: conntrack: fix the per-CPU stats reply
+Date: Mon, 21 Dec 2026 12:07:41 -0500
+Message-ID: <20261221171316.1184659-1146-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,330 +70,307 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Haofeng Li <lihaofeng@kylinos.cn>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 9165204c17a38f599713e22087404e32faf1aa7c ]
+[ Upstream commit f869aa4ceaa2daeb4320a0d83fa212dad3709785 ]
 
-sddr09_read_map() builds the LBA <-> PBA translation tables while
-servicing READ_CAPACITY.  The logical block address assigned to each
-physical block is decoded from device-controlled redundancy data:
+ctnetlink_ct_stat_cpu_fill_info() emits CTA_STATS_INVALID but
+does not emit CTA_STATS_SEARCHED. Update the attr list, and
+remove the false annotation of invalid as obsolete.
 
-	lba = short_pack(ptr[7], ptr[6]);	/* 16-bit device value */
-	lba = (lba & 0x07FF) >> 1;		/* 0..1023 */
-
-	if (lba >= 1000)
-		goto possibly_erase;
-
-	lba += 1000*(i/0x400);
-
-	if (info->lba_to_pba[lba] != UNDEF)	/* heap OOB read */
-		...
-	info->pba_to_lba[i] = lba;
-	info->lba_to_pba[lba] = i;		/* heap OOB write */
-
-The tables are allocated with numblocks entries each, where numblocks
-is derived from the device-reported NAND chip geometry.  For the
-smallest chip in nand_flash_ids[] (1 MB: chipshift=20, pageshift=8,
-blockshift=4):
-
-	numblocks = (1 << 20) >> (8 + 4) = 256
-
-so info->lba_to_pba[] only has indexes 0..255, while a hostile device
-may report any LBA up to 999 - the "lba >= 1000" check is the only
-limit on the value, and there is no check that lba < numblocks.  On a
-1 MB card indexes 256..999 (744 of them) index the table out of
-bounds, up to ~3 KB (744 * 4 bytes) past the end of the allocation.
-
-Attack chain (malicious USB storage device):
-
-  1. An attacker presents a USB Mass Storage device spoofing a unit
-     matched in sddr09_usb_ids, e.g. 0x04e6:0x0003 (SanDisk
-     ImageMate SDDR09) or 0x0781:0x0200, on the victim USB bus; the
-     device is enumerated as a normal storage device.
-  2. ums-sddr09 binds (sddr09_probe -> us->transport =
-     sddr09_transport) and the SCSI layer issues READ_CAPACITY, which
-     is handled via sddr09_get_cardinfo() (chip geometry from the
-     device ID, choosing numblocks) and sddr09_read_map().
-  3. The device reports a 1 MB chip (numblocks = 256) and fills the
-     per-block redundancy data with LBA values in the 256..999 range,
-     driving info->lba_to_pba[lba] and info->pba_to_lba[i] accesses
-     out of bounds: a heap OOB read used in the map-building
-     conditionals plus a heap OOB write of the loop index i (the
-     physical block number, 0..255) at an offset the attacker controls
-     via the reported LBA, corrupting adjacent heap memory.
-
-The device-controlled inputs, the missing bound check and the OOB
-indexing are confirmed by end-to-end reproduction with a FunctionFS
-based malicious device emulator; the driver logged out-of-bounds
-indexes such as:
-
-	sddr09: LBA 256 seen for PBA -858993460 and 201
-	sddr09: LBA 258 seen for PBA 4513 and 203
-
-Add the missing bounds check: since lba is unsigned it can only be
-too large, so bail out with "lba >= numblocks" and mark the physical
-block UNUSABLE instead of indexing the tables.  This mirrors the
-max_lba bounds checks already applied to the SCSI-address-derived LBA
-in sddr09_read_data()/sddr09_write_data() and in the related sddr55
-and alauda drivers.
-
-Signed-off-by: Haofeng Li <lihaofeng@kylinos.cn>
-Suggested-by: Alan Stern <stern@rowland.harvard.edu>
-Assisted-by: opencode:deepseek-v4-flash-free
-Acked-by: Alan Stern <stern@rowland.harvard.edu>
-Link: https://patch.msgid.link/20260821180116.3490884-1-lihaofeng@kylinos.cn
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20260910003852.2184031-7-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `9165204c17a3` to the checked-out Linux v7.3.6 tree.** During
-capacity discovery, the SDDR-09 driver can use a card-supplied logical
-block address beyond the end of its translation table. The nine-line fix
-checks the final index against the allocation size before either the
-read or the conditional write. The patch applies cleanly, the patched
-driver object builds, and a focused test passed for every table size in
-the driver.
-
-## Verification
+Backport `f869aa4ceaa2` to the checked-out **Linux v7.3.6** tree. Its
+generated `get-stats` documentation advertises `searched` and omits
+`invalid`. The local kernel emits `invalid` in every successful per-CPU
+stats record. I applied the candidate by itself to a copy of the v7.3.6
+specification and verified that the corrected reply lists all ten
+attributes emitted by the kernel, in order. [Local
+specification](/home/sasha/linux-
+cve/Documentation/netlink/specs/conntrack.yaml:638) · [Kernel reply
+encoder](/home/sasha/linux-
+cve/net/netfilter/nf_conntrack_netlink.c:2499)
 
 ### Phase 1 — Commit message
 
-| Step | Record: action and finding |
+| Step | Record: |
 |---|---|
-| 1.1 | Read the upstream subject. The subsystem is `usb: storage:
-sddr09`, the verb is `fix`, and the stated intent is to prevent an out-
-of-bounds access in `sddr09_read_map()`. |
-| 1.2 | `git log` on `origin/master`, restricted to `sddr09.c`,
-identified commit `9165204c17a38f599713e22087404e32faf1aa7c`. Its
-complete trailers are `Signed-off-by: Haofeng Li
-<lihaofeng@kylinos.cn>`, `Suggested-by: Alan Stern
-<stern@rowland.harvard.edu>`, `Assisted-by: opencode:deepseek-v4-flash-
-free`, `Acked-by: Alan Stern <stern@rowland.harvard.edu>`, `Link:` to
-the v2 submission, and `Signed-off-by: Greg Kroah-Hartman
-<gregkh@linuxfoundation.org>`. There are no `Fixes`, `Reported-by`,
-`Tested-by`, `Reviewed-by`, or stable `Cc` trailers. [Linked v2 submissi
-on](https://patch.msgid.link/20260821180116.3490884-1-
-lihaofeng@kylinos.cn) |
-| 1.3 | The author reports observing invalid table reads during
-`READ_CAPACITY`. The body identifies a supported 1 MiB geometry with 256
-table entries and a format-level check that accepts logical addresses up
-to 999. It gives diagnostic output, without reporting a crash, an
-observed write, or an affected kernel release. |
-| 1.4 | This is an explicit memory-safety fix. The subject, body, and
-diff all identify the missing allocation-bound check. |
+| 1.1 Subject | Subsystem `netlink: specs: conntrack`, verb `fix`. The
+stated intent is to correct the per-CPU statistics reply specification.
+|
+| 1.2 Tags | `Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>` and
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The only other
+trailer is the [Link to the submission](https://patch.msgid.link/2026091
+0003852.2184031-7-kuba@kernel.org). |
+| 1.3 Body | The author identifies two errors. The reply list
+substitutes `searched` for `invalid`, and the attribute definition
+labels `invalid` obsolete. The message gives no affected version, crash
+trace, or user incident. |
+| 1.4 Hidden fix | The subject and body describe the bug directly. The
+observable symptom is an incorrect published description of the reply. |
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff
 
-| Step | Record: action and finding |
+| Step | Record: |
 |---|---|
-| 2.1 | `git show --numstat` and the diff show **9 additions, 0
-deletions**, in one hunk of `drivers/usb/storage/sddr09.c`. Only
-`sddr09_read_map()` changes. |
-| 2.2 | Before the patch, the driver adjusted the logical address for
-the zone and immediately looked it up. The patch checks `lba >=
-numblocks` after that adjustment. On failure it emits a rate-limited
-warning, marks the current physical block `UNUSABLE`, and continues
-scanning. [Local mapping loop](/home/sasha/linux-
-cve/drivers/usb/storage/sddr09.c:1321) |
-| 2.3 | Both tables have `numblocks` entries. One detail in the commit
-body needs correction. **Only `lba_to_pba[lba]` is indexed out of bounds
-here.** Its duplicate check reads the entry, and the subsequent
-assignment can write it. The reverse lookup uses `pba_to_lba[i]`, where
-the loop guarantees `i < numblocks`. [Allocations and loop
-bound](/home/sasha/linux-cve/drivers/usb/storage/sddr09.c:1233) |
-| 2.4 | The check uses the allocation count, includes equality, and
-precedes the first logical-table access. The driver already uses
-`UNUSABLE` for malformed entries and excludes those blocks when counting
-capacity. Valid mappings follow the existing path. No locking,
-allocation, or interface changes are involved. [Capacity
-accounting](/home/sasha/linux-cve/drivers/usb/storage/sddr09.c:1370) |
+| 2.1 Inventory | One file,
+`Documentation/netlink/specs/conntrack.yaml`, with two insertions and
+two deletions in two hunks. No function changes. |
+| 2.2 Before and after | The first hunk replaces the `obsolete`
+description of `invalid` with “packets which could not be tracked.” The
+second removes `searched` from the `get-stats` dump reply and lists
+`invalid` immediately after `found`. |
+| 2.3 Mechanism | The machine-readable reply list disagrees with the
+encoder. The local UAPI header also marks `CTA_STATS_SEARCHED` as
+unused, and conntrack increments `invalid` when it cannot associate a
+packet with a connection. [UAPI enum](/home/sasha/linux-
+cve/include/uapi/linux/netfilter/nfnetlink_conntrack.h:246) · [Counter
+update](/home/sasha/linux-cve/net/netfilter/nf_conntrack_core.c:2050) |
+| 2.4 Quality | The corrected list matches every `nla_put_be32()` in the
+encoder. Local YNL parsing confirmed identical attribute IDs, types,
+byte orders, and operation IDs before and after. Regression risk is very
+low. |
 
 ### Phase 3 — Git history
 
-| Step | Record: action and finding |
+| Step | Record: |
 |---|---|
-| 3.1 | `git blame -L 1333,1351` traces the zone adjustment and
-unchecked accesses to the initial Git import, `1da177e4c3f41`. Its
-source already contains the allocation and lookup, its Makefile
-identifies Linux 2.6.12-rc2, and `git merge-base --is-ancestor` confirms
-it is an ancestor of `HEAD`. The precise pre-Git introduction is
-unverified. |
-| 3.2 | There is no `Fixes:` target to follow. The import and blame
-provide direct evidence of the bug’s age. |
-| 3.3 | The last 20 local commits touching the file include allocation-
-helper conversion `69050f8d6d075` and constification `5dc02c96e4f26`.
-The local source retains the unchecked lookup. The candidate is a
-standalone patch. |
-| 3.4 | Path-limited author history found this candidate as Haofeng Li’s
-only matching commit under `drivers/usb/storage/` on the inspected
-upstream ref. `MAINTAINERS` identifies Alan Stern as USB mass-storage
-maintainer and Greg Kroah-Hartman as USB subsystem maintainer.
-[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:28283) |
-| 3.5 | The function-name history search and diff identified no
-prerequisite. The tree supplies `numblocks`, the sentinel, the USB
-device pointer, and `dev_warn_ratelimited()`. The successful build
-independently verifies those dependencies. |
+| 3.1 Blame | Both errors originated in `23fc9311a526a`, Florian
+Westphal’s addition of the conntrack dump specification. Its first
+mainline release was v6.15, and it is an ancestor of local `HEAD`. The
+encoder history predates the specification. `392025f87a510` added the
+`invalid` output, and `8e8118f893138` later removed `searched` from the
+output. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
+Inspection of the commit identified by blame independently confirmed
+that it introduced both incorrect YAML entries. |
+| 3.3 File history | Local commits `2a004bfb62bdb` and `8b348496cbec0`
+corrected the filter type and dump masks. Both incorrect stats entries
+survived those edits. The candidate belongs to a seven-patch series. |
+| 3.4 Author | Jakub Kicinski is listed as a YNL and networking
+maintainer. His adjacent conntrack changes cover timestamps, reply
+lists, SCTP names, NAT IDs, and helper information. [YNL
+maintainers](/home/sasha/linux-cve/MAINTAINERS:30079) |
+| 3.5 Prerequisites | The patch uses attributes and an operation already
+defined in v7.3.6. Applying and validating patch 6 alone confirmed it
+has no prerequisite from the series. |
 
-### Phase 4 — Mailing-list review
+### Phase 4 — Mailing lists
 
-| Step | Record: action and finding |
+| Step | Record: |
 |---|---|
-| 4.1 | `b4 dig -c 9165204c17a3` matched v2 by patch ID. `b4 dig -a`
-found v1 and v2. I read the four-message thread retrieved by `b4`. Stern
-asked for a shorter comment, device-scoped rate-limited logging, and an
-assistance trailer. V2 addressed those points and received his
-acknowledgment. The retrieved thread contains no NAK or stable
-nomination. [V1 review](https://lore.kernel.org/r/05948dc6-b5f7-4916-
-8923-017f58fde4a2@rowland.harvard.edu) · [V2 acknowledgment](https://lor
-e.kernel.org/r/aac40fcc-9721-491e-8517-3288d34a6c73@rowland.harvard.edu)
+| 4.1 Original discussion | `b4 dig` matched the exact patch ID to
+`[PATCH net-next 6/7]` and found one revision, v1. Hangbin Liu reviewed
+the series and confirmed that the changes matched the conntrack code.
+The retrieved thread contained no objection or stable nomination. [Submi
+ssion](https://lore.kernel.org/netdev/20260910003852.2184031-7-
+kuba@kernel.org/) ·
+[Review](https://lore.kernel.org/netdev/aqJQ2rz2HDF5FTM3@fedora/) |
+| 4.2 Recipients | `b4 dig -w` confirmed the recipients included YNL
+maintainer Donald Hunter, Netfilter maintainers Pablo Neira Ayuso and
+Florian Westphal, and the `netdev` and `netfilter-devel` lists. Hangbin
+supplied the recorded review. [Cover thread](https://lore.kernel.org/net
+dev/20260910003852.2184031-1-kuba@kernel.org/T/) |
+| 4.3 Bug report | The commit link leads to the patch. The cover letter
+describes issues found during review. An archive search for both
+attribute names found the submission and historical patches. I found no
+separate incident report or affected-user count. |
+| 4.4 Series | Patches 1–5 cover other conntrack definitions. Patch 7
+adjusts other obsolete attributes. The isolated apply and validation
+establish that patch 6 can travel independently. [Series](https://lore.k
+ernel.org/netdev/20260910003852.2184031-1-kuba@kernel.org/T/) |
+| 4.5 Stable discussion | Two stable-list archive searches, one for the
+subject and one for both constants plus `conntrack`, returned “No
+results found.” The verdict rests on the local implementation and tests.
 |
-| 4.2 | `b4 dig -w` confirmed that Stern, Kroah-Hartman, `linux-usb`,
-`usb-storage`, and `linux-kernel` were included. Stern’s reply directly
-confirms maintainer review. |
-| 4.3 | The linked submission contains the author’s reproduction report
-and diagnostics. I found no separate reporter or independent hardware
-test in the thread. The number of affected users is unknown. [Original r
-eport](https://patch.msgid.link/20260821180116.3490884-1-
-lihaofeng@kylinos.cn) |
-| 4.4 | The archived subjects and `b4 dig -a` identify two revisions of
-one patch. There are no companion patches in the matched thread. |
-| 4.5 | Direct web retrieval and live stable-list searches failed,
-including an HTTP 403 on retry. A read-only search of the local indexed
-stable mail found no relevant discussion. Wider stable-list coverage is
-**unverified** and carries no weight in the verdict. |
 
-### Phase 5 — Code paths
+### Phase 5 — Code semantics
 
-| Step | Record: action and finding |
+| Step | Record: |
 |---|---|
-| 5.1 | Semcode was unavailable. The diff and source searches identified
-one modified function, `sddr09_read_map()`. |
-| 5.2 | Its sole direct caller is the `READ_CAPACITY` branch of
-`sddr09_transport()`. Probe selects that transport directly or selects
-`dpcm_transport()`, which delegates the SmartMedia logical unit to it.
-[Capacity handler](/home/sasha/linux-
-cve/drivers/usb/storage/sddr09.c:1586) |
-| 5.3 | The map builder allocates the tables, calls
-`sddr09_read_control()` to obtain block metadata, validates entries, and
-computes usable capacity. The new branch skips the invalid entry without
-issuing an erase. [Map builder](/home/sasha/linux-
-cve/drivers/usb/storage/sddr09.c:1197) |
-| 5.4 | Traced SCSI disk probe through revalidation and capacity reading
-to `READ_CAPACITY`. USB storage queues the command and invokes the
-selected transport from its control thread. Ordinary disk discovery can
-therefore reach the bug before a filesystem mount or user-issued I/O.
-[SCSI capacity command](/home/sasha/linux-cve/drivers/scsi/sd.c:2812) ·
-[USB storage control thread](/home/sasha/linux-
-cve/drivers/usb/storage/usb.c:380) |
-| 5.5 | The SDDR-09 data read and write paths already check logical
-addresses against a geometry-derived limit. Searches also found
-analogous bounds in SDDR-55 and Alauda. Those checks do not cover
-SDDR-09 map construction. [SDDR-09 read check](/home/sasha/linux-
-cve/drivers/usb/storage/sddr09.c:745) · [SDDR-55 map
-check](/home/sasha/linux-cve/drivers/usb/storage/sddr55.c:744) |
+| 5.1 Functions | The patch modifies YAML only. The corresponding kernel
+function is `ctnetlink_ct_stat_cpu_fill_info()`. |
+| 5.2 Callers | Its sole direct caller is
+`ctnetlink_ct_stat_cpu_dump()`, which iterates possible CPUs and obtains
+each CPU’s statistics for the network namespace. [Dump
+callback](/home/sasha/linux-
+cve/net/netfilter/nf_conntrack_netlink.c:2525) |
+| 5.3 Callees | The encoder builds the header with `nfnl_msg_put()`,
+emits ten big-endian counters with `nla_put_be32()`, and finishes with
+`nlmsg_end()`. It cancels an incomplete record on failure.
+[Encoder](/home/sasha/linux-
+cve/net/netfilter/nf_conntrack_netlink.c:2486) |
+| 5.4 Reachability | A userspace `IPCTNL_MSG_CT_GET_STATS_CPU` dump
+reaches `ctnetlink_stat_ct_cpu()`, which starts the dump callback.
+`nfnetlink_rcv()` requires `CAP_NET_ADMIN` in the user namespace
+governing the socket’s network namespace. [Dispatch](/home/sasha/linux-
+cve/net/netfilter/nf_conntrack_netlink.c:3791) · [Permission
+check](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:659) · [Namespace
+lookup](/home/sasha/linux-cve/net/netlink/af_netlink.c:899) |
+| 5.5 Similar patterns | A search of `include`, `net`, and `tools` found
+`CTA_STATS_SEARCHED` only in the UAPI enum. The separate proc statistics
+output also reads `st->invalid`, corroborating that the counter is
+active. [Proc statistics](/home/sasha/linux-
+cve/net/netfilter/nf_conntrack_standalone.c:456) |
 
 ### Phase 6 — Local applicability
 
-| Step | Record: action and finding |
+| Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138e`.
-The Makefile independently reports 7.3.6. I verified the affected
-geometry, allocations, and unchecked access in this checkout. [Geometry
-table](/home/sasha/linux-cve/drivers/usb/storage/sddr09.c:147) |
-| 6.2 | The entire local driver file and the candidate’s parent have
-identical blob ID `3d45e1b54c668`. `git apply --check --index` passed. I
-compiled the patched driver object against this checkout with SDDR-09
-module support enabled for the build. No backport adjustment was needed.
-|
-| 6.3 | A file-scoped history search found no equivalent fix. Inspection
-of the actual `HEAD` code confirms the final index still goes directly
-into the lookup. The tracked driver file remained untouched during
-verification. |
+| 6.1 Local tree | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile agreed. The false `obsolete` annotation is
+at line 513 and the erroneous reply list starts at line 648.
+[Annotation](/home/sasha/linux-
+cve/Documentation/netlink/specs/conntrack.yaml:513) · [Reply
+list](/home/sasha/linux-
+cve/Documentation/netlink/specs/conntrack.yaml:648) |
+| 6.2 Apply check | `git apply --check --verbose` accepted both upstream
+hunks with line offsets only. Applying the exact patch to a temporary
+copy of the `HEAD` file also succeeded. No backport adjustment is
+needed. |
+| 6.3 Equivalent fix | Path-limited history and direct inspection
+confirmed that both errors remain at `HEAD`. Generating the reference
+documentation from the unpatched file reproduced both. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: action and finding |
+| Step | Record: |
 |---|---|
-| 7.1 | **PERIPHERAL**, specific to the USB mass-storage SmartMedia
-driver. Kconfig exposes it as `CONFIG_USB_STORAGE_SDDR09`. [Driver
-configuration](/home/sasha/linux-cve/drivers/usb/storage/Kconfig:102) |
-| 7.2 | The last 20 local USB-storage commits show active maintenance,
-including Alauda bounds fix `f83f896d3d78d`. The file-specific history
-shows that the affected SDDR-09 logic is longstanding. |
+| 7.1 Criticality | **IMPORTANT**, scoped to the Netfilter conntrack
+statistics interface and its Netlink specification. |
+| 7.2 Activity | The last 20 commits touching
+`Documentation/netlink/specs` include active interface corrections,
+including the two local conntrack fixes identified in Phase 3. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: action and finding |
+| Step | Record: |
 |---|---|
-| 8.1 | Exposure is driver- and device-specific. The workspace `.config`
-disables SDDR-09, so that configuration does not expose the path. The
-v7.3.6 source supports builds with the driver enabled. |
-| 8.2 | The trigger is malformed mapping metadata encountered during
-capacity discovery on a supported device. It requires no timing race or
-privileged userspace command. A software-only trigger available to an
-ordinary local user was not established. |
-| 8.3 | **HIGH severity.** The local code establishes a kernel heap out-
-of-bounds read and a possible write. The author’s diagnostics support
-the read. An observed corrupting write, crash, or privilege escalation
-remains unverified. |
-| 8.4 | **High benefit for exposed systems, low regression risk.** I
-tested the patched mapping fragment across every distinct supported
-table size and every zone-local address accepted by the existing format
-check. It preserved 15,768 valid mappings and rejected 1,232 invalid
-ones. AddressSanitizer and UBSan reported no failures. This was an
-isolated logic test, with no physical-device run. [Focused
-test](/tmp/sddr09-review.dvVtQXAE/bounds.c) |
+| 8.1 Affected users | Readers of the conntrack reference and consumers
+relying on its reply list receive the incorrect description. Access to
+the running kernel’s interface depends on `CONFIG_NF_CT_NETLINK`.
+[Kconfig](/home/sasha/linux-cve/net/netfilter/Kconfig:366) |
+| 8.2 Trigger | Generating the reference from the shipped YAML
+reproduces the error deterministically. On the wire, every successful
+per-CPU record includes `invalid`, even when its value is zero. Reading
+the specification requires no privilege. Issuing the dump requires the
+capability identified in Phase 5. |
+| 8.3 Severity | **LOW** for kernel runtime. The demonstrated failure is
+an incorrect interface reference. A deployed application failure, data
+loss, or security impact is unverified. |
+| 8.4 Trade-off | The benefit is concrete and narrowly scoped. Stable
+users get an accurate definition of a counter the kernel already
+exposes. The two YAML edits carry very low regression risk and require
+no runtime change. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-| Step | Record: action and finding |
-|---|---|
-| 9.1 | **For inclusion:** a demonstrated invalid read, a code-confirmed
-possible write, automatic discovery-time reachability, maintainer
-acknowledgment, an exact source match, and successful build and bounds
-tests. **Limitations:** exposure is confined to enabled systems using
-this driver, and post-fix hardware behavior was not independently
-tested. |
-| 9.2 | Applied the six requested criteria against the [local stable
+**9.1 Record:** The case for backporting is the reproduced documentation
+error, exact agreement with the local encoder after patching,
+independent review, and clean standalone application. The limiting
+factor is severity. The number of affected users and any deployed client
+failure remain unknown.
+
+**9.2 Record:** The stable criteria evaluate as follows. [Local stable
 rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9). **1. Correct and tested — PASS** (source inspection,
-object build, focused test). **2. Real bug — PASS** (reported read and
-verified indexing). **3. Important issue — PASS** (kernel heap memory
-safety). **4. Small and contained — PASS** (nine lines, one function).
-**5. No new feature or API — PASS** (bounds guard only). **6. Applies
-locally — PASS** (identical preimage and clean apply check). |
-| 9.3 | No exception category is needed. This qualifies directly as a
-memory-safety repair. |
-| 9.4 | The checked-out tree contains the defect, and the candidate
-removes the unsafe access without prerequisites or backport changes. |
+rules.rst:10)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Local schema validation, YNL
+parsing, before-and-after documentation generation, and exact comparison
+with the encoder. |
+| Fixes a real user-facing bug | PASS | The generated reference
+demonstrably lists the wrong field and mislabels a live counter. |
+| Important crash, security, corruption, or deadlock issue | FAIL | The
+verified impact is documentation accuracy, with low runtime severity. |
+| Small and contained | PASS | Two insertions and two deletions in one
+specification. |
+| No new feature or API | PASS | Existing counters, IDs, types, and
+message encoding are preserved. |
+| Applies to this tree | PASS | Both original hunks apply cleanly to
+v7.3.6. |
+
+**9.3 Record:** This qualifies under the requested documentation-fix
+exception. It corrects the meaning and contents of a machine-readable
+interface used to generate the reference.
+
+**9.4 Record:** Backport the candidate independently to this checkout.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified the checkout with `git rev-parse`, `git describe HEAD`,
+and the Makefile. A path-limited subject search found the exact upstream
+commit on `origin/master`. `git show` confirmed the author, body, and
+three trailers. The optional `v7.4` final-tag lookup was unavailable and
+was unnecessary for identifying the candidate. |
+| 2 | `git show --numstat` and the two diff hunks established the scope.
+Read the local UAPI enum, the complete encoder, and the `invalid`
+increment paths. |
+| 3 | Ran line-limited blame on both YAML regions and the encoder.
+Inspected the introducing commits, checked ancestry against `HEAD` and
+the release boundaries, and examined path-limited file, author, and
+function-name history. Checked maintainer roles in `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read the saved
+11-message thread. Direct archive HTML access returned HTTP 403. The
+archive’s mailbox endpoint supplied the thread and search results,
+including explicit empty results for both stable-list queries. |
+| 5 | Semcode was unavailable. Used source searches and function-body
+inspection to verify the caller, dispatch table, dump registration,
+encoder, capability check, namespace lookup, UAPI constants, and proc
+counter. |
+| 6 | Checked local file history and searched for an equivalent
+correction. Ran a clean-apply check and applied the exact diff to a
+temporary copy. Validated both YAML versions against `netlink-raw.yaml`.
+YNL parsed all 15 attribute definitions with the same IDs and types and
+retained `0x104` for the request and reply. The patched reply matched
+all ten encoder fields in order. |
+| 7 | Read the YNL, Netfilter, and networking maintainer entries and
+examined the last 20 path-limited specification commits. |
+| 8 | Checked the Kconfig and Makefile wiring. Ran the in-tree RST
+generator before and after patching. Its output changed in exactly the
+reply list and the `invalid` description. No live kernel dump was run,
+and no deployed client failure was verified. |
+| 9 | Compared those results with the checked-out stable rules and the
+requested documentation exception. Verified that the tracked
+specification was untouched by the tests. |
 
 **YES**
 
- drivers/usb/storage/sddr09.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ Documentation/netlink/specs/conntrack.yaml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/usb/storage/sddr09.c b/drivers/usb/storage/sddr09.c
-index 3d45e1b54c668..313313508bde7 100644
---- a/drivers/usb/storage/sddr09.c
-+++ b/drivers/usb/storage/sddr09.c
-@@ -1339,6 +1339,15 @@ sddr09_read_map(struct us_data *us) {
- 
- 		lba += 1000*(i/0x400);
- 
-+		/* The LBA comes from the card and may exceed the table size */
-+		if (lba >= numblocks) {
-+			dev_warn_ratelimited(&us->pusb_dev->dev,
-+					"sddr09: Bad LBA %d for block %d exceeds the translation table size %d\n",
-+					lba, i, numblocks);
-+			info->pba_to_lba[i] = UNUSABLE;
-+			continue;
-+		}
-+
- 		if (info->lba_to_pba[lba] != UNDEF) {
- 			printk(KERN_WARNING
- 			       "sddr09: LBA %d seen for PBA %d and %d\n",
+diff --git a/Documentation/netlink/specs/conntrack.yaml b/Documentation/netlink/specs/conntrack.yaml
+index df19026243852..1357a34b88831 100644
+--- a/Documentation/netlink/specs/conntrack.yaml
++++ b/Documentation/netlink/specs/conntrack.yaml
+@@ -530,7 +530,7 @@ attribute-sets:
+         name: invalid
+         type: u32
+         byte-order: big-endian
+-        doc: obsolete
++        doc: packets which could not be tracked
+       -
+         name: ignore
+         type: u32
+@@ -665,8 +665,8 @@ operations:
+         reply:
+           value: 0x104
+           attributes:
+-            - searched
+             - found
++            - invalid
+             - insert
+             - insert-failed
+             - drop
 -- 
 2.53.0
 
