@@ -1,64 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873504;
-	b=eUCqY6b5RdbUETHtrcjyNMBmJncr6DZF/D6tUOiQq1C+ti/S3lCQHvf07/AVnOezmFCr
-	 0SZXDdlFXhUBVA+tR2+R3++hxcuNsLQu09SVpudSwrNB5PzoEf1fRdOhMhxYlyS4GhpVJ
-	 dOzSZBmH3D6sciCVqCA9s2oULo3aV+y3vU5OAxjVvruaHJScbpveX/k9E0p21a1WbKtkm
-	 khVcC9eQwmZo6rsDAmollyzEMGFFTKKJuI3D0Mf2+bSMNVKGV7QQXdKU3XafNcH9sqr0Y
-	 RSFVpXSf19/RflsjAXIN6TCgNyWUaFbgxvZzMAFlYXXk+FPrd8H2wguMa7hnMkBMw3w==
+	t=1797873499;
+	b=VEaJjcrdbEV8usIBoDlVOBl4xpwdGxMZO9TYGZBTaFOIZawxaoHXw+10U87hHF2oeo6w
+	 UneWhyVsKVgvFCXHldc2cE/wKdXEL7XcvVtG4hJeQGvJ8Pz2lFUZUaluPhgLude9fOF8c
+	 dHQU5j1co5EwHIMgkV39D5oPTTYV9y8sqqekPY0TRT428ILp82ONRi2TG29uGSDKZEy2B
+	 Wg+0okgApvhPeI08hxzzmHwEGryQGmk7WlTjqGajuDF8l0GZJX1qy1xPZluAFWdUHZ3jk
+	 OoW2fmjvE2wYsz/IOIR4WgQlmH/6EqOjjepCttZKNL6+f0gkxTy8Dplk/+9Sw0azVfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873504;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873499;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=DRSnaNokDr8lVHKupZzrnQtG/BZycR8K8Q0iV0KJq20=;
-	b=EDL8lB2aRB5rRcNfKGHBBhM4gjUjXG7v8sLY2X91BwzBAZQak2AYhONEAzt5i6IQINVp
-	 7LWgv3GIteUFLPsN37EBMA8p6nqiFcs10d5MQXAmhuoB6FhjgA13Tuaz9ovW3B5XYNJ8g
-	 NvLwysxnZt6GwzGX/GBOvoHo4FiK1EaVCAnJJs4dx7Lbv0d/umLJ+xGQQ0pXK8IZJ3Ykm
-	 fUW9foBESZGylHkHa3Uk5jfofyw/KEhKnFHcJluGGKOj2XVKyhS+QsC8ntDQSD1Ont5Ih
-	 qYM/kxc7zm2ic0Zkj1827TBOifmMGN2jYYDGh/0TuTFa6rCrZmNjw87YEeruxOGJPng==
+	bh=vS/QX2fg6qSyRDLIeJ8XSUm8nJwPvDEJQVsKr4nq1Is=;
+	b=fSA1Dbfe3RQS1qAGrWQIlaIAfD5P5O44qcXcYCPojLt0q6vUPkG6ndyll4KFfh5Wu9pO
+	 YQwVRvqiepgBk/wwhDIOaF12x7j0XSK3aP7LhAc5na9KzDhh4/llXLpR/GIO5X0v6pg6J
+	 eU9ED+rHXiux7a6qm+RW2j8PzKq0QXh1RJ8mjvu0ErrlsrIf6hc+MXnVe9mc107IvNOJ9
+	 ny3eTVIl/ASkjl9wX6wm5/PEnYvRlfV/I8leQzEiszHLkTPcp9ZH6V1XJzFf5hoV19xwV
+	 c4Q2pNiiGMSh3QS6pOM/VgVLhLi7KEW8JqG66C9MYawULHVqLb5/Q6HOgnsBTOpioHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNBl5arY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeCM8LQM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF03660894CB;
-	Mon, 21 Dec 2026 17:18:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0118C60726D0;
+	Mon, 21 Dec 2026 17:18:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNBl5arY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5312B1F000D9;
-	Mon, 21 Dec 2026 17:18:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeCM8LQM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42B771F000DE;
+	Mon, 21 Dec 2026 17:18:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873503;
-	bh=DRSnaNokDr8lVHKupZzrnQtG/BZycR8K8Q0iV0KJq20=;
+	s=k20260515; t=1797873498;
+	bh=vS/QX2fg6qSyRDLIeJ8XSUm8nJwPvDEJQVsKr4nq1Is=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KNBl5arYz6j+wUdQ4tXKxoQLZojXcsqLash7SUrxeGVNWcWXVKc83NqUncEkpAjpT
-	 VqmGLIt3jbetmH+49pWM8OP1+WLMJcjBxK3IC09d9IKB/yjGKKDxZP/IiV80HMKPkh
-	 /sP5tVbJwIeMUgWfRWGVHpgHRqvQdY7XEzPPrstOl2/OEWCOKe3RC4PuaW0Eqa1WUL
-	 BjztAgG71q1nfQru9Szap58iMS9RWMr6N+N2WtI18fJdj3dX97lyh7fyDFWVuPPCwt
-	 J8gjuC969gE45P+W5coy56j3x3/60Cv3ugXVPAhF+QoqfolcN4i1RXa3P5yQOlXwtV
-	 UgYDWPm4/NqzQ==
+	b=XeCM8LQMZOONOTacwTvqitNgOazsxaY6z24NJbWNTOWyp5DJ6SsX9y7Y6hTmwJRZa
+	 vmo8e/CTd1ISeSPCEgO/H8dnmr4UGrIbBToXpKHxKHh9xcA7WHNLb5ePMs/22oKZif
+	 5F12hRdHkU/dV/LCtkJ6zlpNbeHdAhFeu/l7UgFlmipGKvJ2Q7NCqOaMWDmEq6QCyQ
+	 BAZkaPj1EXsxQUgH2D+6lMcArR02DrTCMdnqRtYh4Xd+PjUEl+ZLO/LCsS5eFaQxyx
+	 vJI+RgzI1CvwKo5VgZC7nMSOYtKWllbGKoVzAu38rBX3RSREZ32x4COMTT2XRKxW6S
+	 JzhWSwPC0vZLA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Heyang Tan <thy15333007817@163.com>,
+	Jeff Chen <jeff.chen_1@nxp.com>,
 	Sasha Levin <sashal@kernel.org>,
-	james.schulman@cirrus.com,
-	david.rhodes@cirrus.com,
-	tanureal@opensource.cirrus.com,
-	rf@opensource.cirrus.com,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
-	patches@opensource.cirrus.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: cs42l52: Fix beep input device leak on card re-bind
-Date: Mon, 21 Dec 2026 11:51:20 -0500
-Message-ID: <20261221171316.1184659-165-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: nxpwifi: bound debug info output
+Date: Mon, 21 Dec 2026 11:51:17 -0500
+Message-ID: <20261221171316.1184659-162-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,344 +75,441 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Heyang Tan <thy15333007817@163.com>
 
-[ Upstream commit 115a5655bcbbcc79536c00fe07a5ffeffb3ac296 ]
+[ Upstream commit 93a443bb4e91183101f2a5faf826c41293aedcce ]
 
-cs42l52 allocates its beep input device with devm_input_allocate_device()
-from the ASoC component probe, but the associated devres cleanup is tied
-to the underlying I2C device, while cs42l52_free_beep() on the component
-remove path only clears the cs42l52->beep pointer.
+nxpwifi_debug_read() provides a PAGE_SIZE buffer to
+nxpwifi_debug_info_to_buffer(), which formats debug state with
+unbounded sprintf() calls. The same helper is also used for the firmware
+dump.
 
-The input device is only leaked when the sound card is unregistered and
-re-registered while the I2C device stays bound. On that path the
-component probe runs again and allocates and registers a new input
-device every time, leaking the previous one and its sysfs/input node.
+Pass the output size to the helper and use scnprintf() while formatting.
+Clamp the debug table counts and window size to the backing array lengths
+before accessing them.
 
-Allocate the beep device with input_allocate_device() and pair it with
-the component lifecycle: input_free_device() on registration failure and
-input_unregister_device() in cs42l52_free_beep().
-
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260913101531.2787654-6-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Assisted-by: LLM
+Signed-off-by: Heyang Tan <thy15333007817@163.com>
+Reviewed-by: Jeff Chen <jeff.chen_1@nxp.com>
+Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `115a5655bcbb` to the checked-out v7.3.6 tree, with one
-teardown-order adjustment.** Each successful card rebind leaves another
-CS42L52 beep input device registered while the I2C codec stays bound.
-The patch fixes that leak. For this tree, remove the `beep` attribute,
-unregister the input device, then call `cancel_work_sync()` before
-clearing the pointer. Unregistering can itself invoke the codec’s sound-
-event callback and queue beep work. [Local driver](/home/sasha/linux-
-cve/sound/soc/codecs/cs42l52.c:1035) · [Input close
-path](/home/sasha/linux-cve/drivers/input/input.c:699)
+**Backport `93a443bb4e911` to the checked-out Linux v7.3.6 tree.** Its
+`nxpwifi` debug reader allocates one page, but the formatter can produce
+more than 4,096 bytes from data that fits its declared arrays. The patch
+bounds both the writes and the length passed to userspace. It applies
+independently and the patched driver compiled against this checkout. The
+evidence establishes the capacity mismatch by inspection and arithmetic.
+Hardware reproduction remains unverified.
 
 ### Phase 1 · Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ASoC: cs42l52`. Action `Fix`. The stated
-purpose is to release the beep input device when its sound card is
-unbound. |
-| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` · `Link:
-https://patch.msgid.link/20260913101531.2787654-6-
-chancel.liu@oss.nxp.com` · `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. These are the complete commit trailers. A
-separate review appears in the mail thread. |
-| 1.3 Body | The author identifies two different lifetimes. Component
-probe registers the input device on every card bind, while devres
-releases it on I2C device teardown. The reported symptom is an
-accumulating input device and sysfs node. The message gives no affected
-version or crash trace. |
-| 1.4 Additional fix | The leak is explicit. Reading the diff reveals a
-second correction. Failed input registration previously cleared
-`cs42l52->beep` and continued to create a writable attribute whose
-callback uses that pointer. The new early return prevents publication of
-that attribute. [Beep attribute and registration](/home/sasha/linux-
-cve/sound/soc/codecs/cs42l52.c:980) |
+- **1.1 Record:** Subsystem `wifi: nxpwifi`. Action `bound`. The stated
+  intent is to keep formatted debug information within the caller’s
+  buffer.
+- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
+  off-by: Heyang Tan <thy15333007817@163.com>`, `Reviewed-by: Jeff Chen
+  <jeff.chen_1@nxp.com>`, and `Signed-off-by: Jeff Chen
+  <jeff.chen_1@nxp.com>`. There are no `Fixes`, `Reported-by`, `Tested-
+  by`, `Acked-by`, `Link`, or stable `Cc` trailers.
+- **1.3 Record:** The body identifies the one-page allocation, unbounded
+  `sprintf()` calls, and a second caller in the firmware-dump path. It
+  describes passing capacity and clamping array traversal. It gives no
+  affected version, observed crash, or stack trace.
+- **1.4 Record:** This is an explicit memory-bounds fix. The word
+  “debug” describes the interface. The writes themselves happen in
+  kernel memory.
 
-### Phase 2 · Diff
+### Phase 2 · Diff and correctness
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/cs42l52.c`, with **7
-insertions and 2 deletions** across `cs42l52_init_beep()` and
-`cs42l52_free_beep()`. |
-| 2.2 Three hunks | **Probe:** switch from managed to ordinary input
-allocation. **Registration failure:** free the unregistered device,
-clear the pointer, log the failure, and return before creating the
-attribute. **Removal:** unregister a successfully registered device
-before clearing the pointer. |
-| 2.3 Mechanism | Clearing the driver’s pointer leaves the input core
-registration intact. `input_unregister_device()` disconnects the
-handlers and removes the registered device. `input_free_device()` is the
-documented counterpart when registration fails. [Input ownership
-contract](/home/sasha/linux-cve/drivers/input/input.c:2363) |
-| 2.4 Quality | The ownership fix is small and follows the input API.
-The submitted removal hunk still cancels work **before** unregistering.
-During disconnect, evdev can close the device, and the input core can
-call the codec to turn off active sound feedback. That callback
-schedules `beep_work`. Moving cancellation immediately after unregister,
-inside the non-NULL guard, drains that work and also avoids cancelling
-an uninitialized work item after allocation failure. [evdev
-cleanup](/home/sasha/linux-cve/drivers/input/evdev.c:1323) · [Sound
-feedback teardown](/home/sasha/linux-cve/drivers/input/input.c:599) ·
-[Codec callback](/home/sasha/linux-cve/sound/soc/codecs/cs42l52.c:974) |
+- **2.1 Record:** All four files are in
+  `drivers/net/wireless/nxp/nxpwifi/`. `debugfs.c` changes by +1/−1,
+  `main.c` by +4/−1, `util.c` by +25/−18, and `util.h` by +1/−0. Total
+  **+31/−20**, confined to one formatter, its two callers, and its
+  declaration.
+- **2.2 Record:** `nxpwifi_debug_read()` passes `PAGE_SIZE`.
+  `nxpwifi_drv_info_dump()` passes the remaining dump capacity after its
+  prefix. The first `util.c` hunk introduces the capacity argument, byte
+  counter, table-count clamps, and bounded field-name write. The second
+  bounds the remaining scalar and table output, clamps each RX window
+  traversal, and returns the bytes stored. `util.h` updates the
+  prototype. These are diagnostic output paths.
+- **2.3 Record:** The primary bug is an out-of-bounds write. A
+  conservative count from the local field names, format strings, and
+  array dimensions gives **at least 4,141 bytes** for the fixed fields
+  and a full in-range RX snapshot, before TX output or the terminating
+  NUL. The configured page is 4,096 bytes. The old reader also passes
+  the resulting excessive length to `simple_read_from_buffer()`.
+  [Formatter](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/util.c:222) · [Array
+  dimensions](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/cfg.h:464) ·
+  [Reader](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:286)
+- **2.4 Record:** For a positive capacity, `scnprintf()` returns at most
+  the remaining capacity minus one. Accumulating that return value keeps
+  every subsequent write and the final read length within the page.
+  Oversized diagnostics can therefore truncate. One limitation matters
+  for the firmware caller. Its prefix includes unbounded writes, and it
+  still appends a footer with `sprintf()` after the helper. The patch
+  protects the helper given a valid remaining capacity. Exhaustion of
+  the 2 MiB firmware buffer was not established. [Formatting
+  semantics](/home/sasha/linux-cve/lib/vsprintf.c:3011) · [Firmware
+  caller and footer](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/main.c:1114)
 
 ### Phase 3 · Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Origin | Blame attributes the current allocation line to the 2018
-component conversion, `9665a74944b3`. The actual lifetime change was
-**`e958f8b806c3`**, which adopted devm allocation and deleted explicit
-unregister. It first appeared in **v3.9**, verified by ancestry against
-v3.8 and v3.9-rc1. The earlier driver unregistered the device before
-cancelling work. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer. The introducing
-diff was identified independently, and `git merge-base --is-ancestor`
-confirmed it is in local `HEAD`. |
-| 3.3 Related history | The latest local driver change, `8b08b98796d2`,
-corrects the noise-gate switch bit. Earlier DAPM, GPIO, and component
-conversions leave the beep ownership mismatch present. |
-| 3.4 Author | Chancel Liu has multiple prior ASoC changes in local
-history, including component setup in `fsl-asoc-card` and `cs42xx8`
-codec work. The listed Cirrus codec maintainers are David Rhodes and
-Richard Fitzgerald. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:6245) |
-| 3.5 Prerequisites | The candidate was submitted in a six-patch series.
-The other five patches change other codec drivers. The CS42L52 change
-uses input APIs already available here and builds independently. |
+- **3.1 Record:** Blame attributes the formatter and original calls to
+  `73b01e57ed3e3`, *wifi: nxp: add nxpwifi driver for IW61x*. Ancestry
+  places it after v7.2 and in v7.3-rc1, v7.3, and this checkout. Its
+  first final release was v7.3.
+- **3.2 Record:** There is no `Fixes` target to follow. Blame and
+  ancestry independently identify the introducing commit.
+- **3.3 Record:** Recent local changes in these files include
+  allocation-helper conversion, firmware-init error handling, station-
+  list protection, and channel-statistics initialization. Upstream, the
+  candidate immediately follows `5033daff1534a`, the histogram debugfs
+  fix. That commit changes a separate read handler.
+- **3.4 Record:** The path-limited author search found three upstream
+  `nxpwifi` commits by Heyang Tan, covering histogram output, debug-info
+  output, and monitor RX header validation. `MAINTAINERS` lists Jeff
+  Chen as the driver maintainer and Francesco Dolcini as reviewer. Chen
+  reviewed this patch. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:19769)
+- **3.5 Record:** The helper-name history search found the candidate.
+  All required functions and array definitions exist locally. The
+  independent apply check and build both succeeded with the histogram
+  patch absent.
 
-### Phase 4 · Mailing list
+### Phase 4 · Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the patch ID to **v1,
-patch 5/6**, submitted September 13, 2026. Charles Keepax gave this
-specific patch `Reviewed-by`. `b4` found one revision. The retrieved
-thread contains no objection or reviewer stable nomination.
-[Submission](https://lore.kernel.org/linux-
-sound/20260913101531.2787654-6-chancel.liu@oss.nxp.com/) · [Keepax’s
-review](https://lore.kernel.org/linux-
-sound/aqftzJeCiARDtRiS@opensource.cirrus.com/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that ASoC maintainers Mark
-Brown and Liam Girdwood, Cirrus maintainers David Rhodes and Richard
-Fitzgerald, Charles Keepax, `linux-sound`, and the Cirrus patches list
-received it. Brown signed off on the commit. |
-| 4.3 Bug report and testing | The commit links to the submission. The
-cover letter explicitly reports hardware verification on **WM8962**. I
-found no CS42L52 hardware test, separate user report, sanitizer report,
-or affected-user count in the retrieved thread. [Series cover
-letter](https://lore.kernel.org/linux-
-sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/) |
-| 4.4 Series | WM8962 and CS42L56 have analogous beep changes. The other
-patches address regulator notifier lifetimes. The notifier warning in
-the cover letter belongs to that separate issue. |
-| 4.5 Stable discussion | The targeted stable-list search returned no
-messages. Direct archive requests also encountered access errors, so a
-separate stable discussion remains unverified. |
+- **4.1 Record:** `b4 dig` matched v3 patch 2/2 by exact patch ID. Its
+  revision search found a combined v2 and split v3. Dolcini requested
+  separate patches and clearer commit messages, questioned the lack of
+  runtime testing, and said he had not reviewed the code. Chen
+  subsequently gave v3 his `Reviewed-by`. I found no later revision, v3
+  objection, or stable nomination in the retrieved discussion. [Original
+  submission](https://lore.kernel.org/linux-
+  wireless/20260919044439.1042-1-thy15333007817@163.com/) · [v2
+  feedback](https://lists.openwall.net/linux-kernel/2026/09/18/2068) ·
+  [v3 review](https://lists.openwall.net/linux-kernel/2026/09/21/877)
+- **4.2 Record:** `b4 dig -w` confirmed the submission included Chen,
+  Dolcini, Johannes Berg’s address, `linux-wireless`, and `linux-
+  kernel`. Chen’s reply verifies his review.
+- **4.3 Record:** The author reported an x86-64 build with the driver,
+  cfg80211, and debugfs enabled. In v2, the author explicitly described
+  the output-size estimate as static and reported having no hardware or
+  KASAN reproduction. I found no independent incident report or
+  affected-user count. [Author’s testing
+  statement](https://lists.openwall.net/linux-kernel/2026/09/18/1903) ·
+  [v3 cover letter](https://lists.openwall.net/linux-
+  kernel/2026/09/19/315)
+- **4.4 Record:** Patch 1/2 bounds histogram output. Patch 2/2 fixes the
+  shared debug-info formatter. They are independently applicable.
+- **4.5 Record:** Targeted stable-archive searches for the subject and
+  helper found no matching discussion. The broader `nxpwifi` control
+  search returned results. This establishes what the searches found,
+  without ruling out discussion under different wording.
 
-### Phase 5 · Code semantics
+### Phase 5 · Callers, callees, and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The two modified functions are the codec-local beep
-initialization and removal helpers. |
-| 5.2 Callers | `cs42l52_probe()` calls the initializer.
-`cs42l52_remove()` calls the removal helper. Both are registered ASoC
-component callbacks. [Callback registration](/home/sasha/linux-
-cve/sound/soc/codecs/cs42l52.c:1047) |
-| 5.3 Callees | Initialization allocates and registers the input device,
-then creates the codec’s `beep` attribute. Removal deletes the
-attribute, handles pending work, and disables the hardware beep. The
-patch adds input-device cleanup to the failure and removal paths. |
-| 5.4 Reachability | Card registration reaches `snd_soc_bind_card()`,
-link-component probing, and the codec probe. Card unregistration reaches
-`snd_soc_unbind_card()`, link-component removal, and the codec remove
-callback. The codec’s component is registered separately against the I2C
-client device. These paths establish how a card rebind can repeat probe
-while the I2C parent remains bound. [ASoC card
-lifecycle](/home/sasha/linux-cve/sound/soc/soc-core.c:1995) · [I2C
-component registration](/home/sasha/linux-
-cve/sound/soc/codecs/cs42l52.c:1217) |
-| 5.5 Siblings | Local `cs42l56.c` and `wm8962.c` both contain the
-managed beep allocation and pointer-only removal pattern described in
-the series. |
+- **5.1 Record:** The changed functions are `nxpwifi_debug_read()`,
+  `nxpwifi_drv_info_dump()`, and `nxpwifi_debug_info_to_buffer()`. The
+  header repeats the formatter declaration.
+- **5.2 Record:** The per-interface debugfs file operations dispatch
+  reads to `nxpwifi_debug_read()`. The SDIO device-dump worker calls
+  `nxpwifi_drv_info_dump()`. Both call the formatter. [File operations
+  and registration](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:998) · [SDIO
+  worker](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/sdio.c:2109)
+- **5.3 Record:** The debug reader allocates a page, gets a snapshot,
+  formats it, copies the requested data, and frees the page. The dump
+  caller formats a snapshot into its existing allocation. The snapshot
+  getters already cap the number of TX and RX entries. The formatter’s
+  new clamps independently bound its reads. The RX snapshot producer has
+  its own window-copy loop outside this diff. [Snapshot
+  getters](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/11n.c:633)
+- **5.4 Record:** Userspace can reach the formatter by reading the
+  registered debug file when permissions allow. The driver also queues
+  SDIO dump work from its coredump callback and command-timeout path.
+  Formatting occurs in the worker on that path. [Coredump
+  callback](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/sdio.c:446) · [Timeout
+  path](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/cmdevt.c:921)
+- **5.5 Record:** The local histogram reader uses the same one-page
+  allocation and unbounded formatting pattern. Its separate upstream fix
+  corroborates the series split. [Histogram reader](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:193)
 
-### Phase 6 · Local applicability
+### Phase 6 · Applicability to this checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 Target | `git describe HEAD` returned **`v7.3.6`** at
-`1a0388846138`. The Makefile agrees. The managed allocation and missing
-unregister are present in the checkout. [Allocation](/home/sasha/linux-
-cve/sound/soc/codecs/cs42l52.c:1003) · [Removal](/home/sasha/linux-
-cve/sound/soc/codecs/cs42l52.c:1039) |
-| 6.2 Application | `git apply --check` passed. The only difference
-between the upstream parent’s driver and the local file is the unrelated
-noise-gate bit. Both the submitted patch and the adjusted teardown
-compiled as driver objects against the local tree. |
-| 6.3 Equivalent fixes | The candidate is outside local `HEAD` ancestry.
-Inspection of the live removal path and path-limited history confirmed
-that this tree has no equivalent unregister fix. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138e`. The local reader and both formatter calls still have
+  the original three-argument interface and unbounded implementation.
+- **6.2 Record:** `git apply --verbose --check` accepted every hunk. The
+  debugfs hunk moved five lines. No source adjustment was needed. I
+  applied the patch to a temporary copy of the v7.3.6 driver and
+  compiled the combined `nxpwifi.o`. Its symbol table contains all three
+  changed functions.
+- **6.3 Record:** The candidate is not an ancestor of `HEAD`. Local file
+  history and direct source inspection also found no equivalent fix. The
+  latter check rules out the possibility that the bounds were already
+  present under a different commit ID.
 
-### Phase 7 · Subsystem
+### Phase 7 · Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL, driver-specific.** The change affects
-the Cirrus CS42L52 ASoC codec. `CONFIG_SND_SOC_CS42L52` depends on I2C
-and input support. [Codec Kconfig](/home/sasha/linux-
-cve/sound/soc/codecs/Kconfig:1023) |
-| 7.2 Activity | The latest 20 local ASoC codec commits include recent
-control, power-management, clock, and unbind fixes. This particular
-ownership bug predates that activity by many releases. |
+- **7.1 Record:** **PERIPHERAL**, in the requested classification. This
+  is the NXP IW61x wireless driver. The affected paths produce driver
+  diagnostics.
+- **7.2 Record:** The driver is actively maintained. Its 20 most recent
+  local history entries include fixes to SDIO timeouts, RX reorder
+  lifetime, firmware error handling, and beacon parsing.
 
 ### Phase 8 · Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems with a bound CS42L52 codec and an ASoC card
-using it. An attached evdev handler exposes an `eventN` device for each
-registration. [evdev registration](/home/sasha/linux-
-cve/drivers/input/evdev.c:1341) |
-| 8.2 Trigger | Each successful card rebind while the I2C device stays
-bound adds another registration. The leak requires no timing race.
-Driver bind and unbind controls are owner-write-only (`0200`). I found
-no ordinary unprivileged PCM operation that initiates this lifecycle.
-Frequency in deployed systems is unverified. [Driver-core
-controls](/home/sasha/linux-cve/drivers/base/bus.c:235) |
-| 8.3 Severity | **MEDIUM for the demonstrated leak.** Old registrations
-and their nodes accumulate until I2C teardown. The broken sysfs
-registration-error path gives a second concrete reason to fix the
-driver. No CS42L52 crash or system-wide exhaustion was verified. |
-| 8.4 Trade-off | The benefit is concrete on every affected rebind.
-Regression risk is low with unregister-before-cancel ordering. The
-change is confined to this driver’s setup and teardown and introduces no
-ABI or dependency. |
+- **8.1 Record:** Exposure is driver- and configuration-specific. The
+  debugfs object is built with `CONFIG_DEBUG_FS`. The firmware-dump
+  caller is in the SDIO path. [Driver Makefile](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/Makefile) · [Driver
+  Kconfig](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/Kconfig)
+- **8.2 Record:** The page overrun requires a debug read whose formatted
+  snapshot exceeds the allocation. Frequency on deployed hardware is
+  unknown. The file is created with mode `0644`, while the default
+  debugfs mount root is `0700`. Unprivileged reachability depends on
+  effective mount and directory permissions. [File
+  mode](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:998) · [Default mount
+  mode](/home/sasha/linux-cve/fs/debugfs/inode.c:33)
+- **8.3 Record:** **CRITICAL consequence if triggered** under the
+  requested severity scale. The formatter writes beyond a kernel
+  allocation. A field crash, privilege escalation, or disclosure was not
+  verified.
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** The patch removes the demonstrated page-capacity mismatch. Its
+  observable trade-off is truncation of long diagnostics. Inspection
+  found no change to packet handling, locking, or userspace interfaces.
 
-### Phase 9 · Synthesis
+### Phase 9 · Stable decision
 
-**9.1 Record:** The case for inclusion is the long-standing, repeatable
-resource leak, the registration-error correction, independent review,
-clean application, and successful object builds. The concerns are the
-submitted teardown order and the lack of direct CS42L52 hardware
-testing. The order can be corrected locally without expanding the
-patch’s scope.
+- **9.1 Record:** The case for backporting rests on the local unbounded
+  write, the independent size calculation, maintainer review, clean
+  application, and successful compilation. The limitations are the
+  absence of hardware runtime testing, unknown incidence, and the
+  firmware caller’s separate unbounded formatting.
+- **9.2 Record:** The six requested checks are below. The local rules
+  also contain a literal 100-line limit *with context*. The default
+  three-line-context diff has 111 hunk-body lines, including 60
+  unchanged lines. That is a size-guideline exception to weigh alongside
+  the 51 changed lines and narrow functional scope. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8)
 
-**9.2 Record:**
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Verified byte-accounting
+invariant, maintainer review, author build, and independent local object
+build. Testing was compile-only. |
+| Fixes a real user-facing bug | PASS | The debug read formats a
+variable-length snapshot into one fixed page. |
+| Important issue | PASS | Oversized output writes beyond kernel memory
+allocated for the read. |
+| Small and contained | PASS on scope | +31/−20 in one driver. The
+literal default-diff count with context exceeds 100. |
+| No new feature or API | PASS | The added parameter is private to the
+driver. |
+| Applies to the local tree | PASS | All hunks applied unchanged and the
+patched driver object compiled. |
 
-| Stable criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **FAIL as submitted** on teardown
-ordering. The adjusted version compiled and passed focused ownership
-tests. CS42L52 hardware behavior remains unverified. |
-| 2. Fixes a real user-affecting bug | **PASS.** The old registered
-input device survives card removal. |
-| 3. Important issue | **PASS.** Repeated rebinds accumulate kernel
-resources and user-visible input nodes. |
-| 4. Small and contained | **PASS.** One driver, two helpers, `+7/−2`
-upstream. |
-| 5. No new features or APIs | **PASS.** It pairs existing allocation,
-registration, and release APIs. |
-| 6. Applies to the local tree | **PASS.** Exact diff applies cleanly.
-The ordering adjustment also builds. |
-
-**9.3 Record:** No exception category is needed. This qualifies as a
-resource-lifetime bug fix.
-
-**9.4 Record:** Include the ownership fix in v7.3.6 with the final work
-cancellation after input unregister.
+- **9.3 Record:** No device-ID, quirk, DT, build-fix, or documentation
+  exception applies. The technical basis is the memory-corruption fix.
+- **9.4 Record:** The verified one-page overflow risk outweighs
+  diagnostic truncation and the context-line overage. The firmware-path
+  limitation does not diminish the protection established for the
+  debugfs reader.
 
 ### Verification
 
-- **Phase 1:** Matched the supplied subject, body, and complete trailers
-  against `git show 115a5655bcbb`. Read `beep_store()` and the
-  registration failure branch to verify the additional error-path
-  finding.
-- **Phase 2:** Checked the full diff, its `--numstat`, the input API
-  contract, and `checkpatch.pl`. Traced unregister through evdev
-  disconnect, input close, sound feedback, and the codec’s
-  `schedule_work()` call. The workqueue documentation confirms that
-  `cancel_work_sync()` permits a later enqueue. [Workqueue
-  contract](/home/sasha/linux-cve/kernel/workqueue.c:4585)
-- **Phase 3:** Ran targeted blame, path-limited pickaxe, file and author
-  histories, and ancestry checks. Read the original driver, the managed-
-  allocation conversion, and the later component conversion. An initial
-  two-ref shorthand lookup failed; named-ref and path-limited lookups
-  resolved the upstream commit and release ancestry.
-- **Phase 4:** Ran `b4 dig` in default, revision, recipient, and mbox
-  modes. Read the 12-message thread, including the cover letter,
-  Keepax’s review, and Brown’s reply. Direct web access failed, but `b4`
-  retrieved the thread. The stable-only `lei` query returned no
-  messages; direct stable archive queries returned HTTP 403/404.
-- **Phase 5:** Used `git grep` and source inspection because semcode was
-  unavailable. Checked the codec callbacks, card bind/unbind paths, I2C
-  parent assignment, input registration and disconnect, and the two
-  sibling drivers.
-- **Phase 6:** Verified the tag, Makefile, local source, ancestry,
-  parent-to-local diff, and clean patch application. Built both variants
-  in temporary directories and confirmed the compiled upstream variant
-  references the expected input release functions. The driver in the
-  checkout was left untouched.
-- **Phases 7–8:** Read `MAINTAINERS`, Kconfig, the latest 20 codec
-  commits, driver-core bind permissions, and evdev node creation. The
-  running environment exposed no CS42L52 I2C driver for a hardware
-  rebind test.
-- **Phase 9:** Checked the local stable rules. A temporary userspace
-  harness ran the actual patched helpers with mocked input and sysfs
-  operations. Both variants passed repeated bind/remove, input
-  registration failure, and attribute creation failure. These tests
-  verified ownership accounting. The teardown-order finding comes from
-  the kernel call path. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:11)
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject with path-limited Git searches. Read the
+commit object, author, body, and trailers. |
+| 2 | Checked `git show`, per-file `--numstat`, all five hunks, and
+local `scnprintf()` semantics. Counted 47 fixed fields and the RX text
+from the local formats and dimensions. The conservative totals were 923
++ 3,218 = 4,141 bytes. Verified the checkout’s 4 KiB page configuration.
+|
+| 3 | Ran line-limited blame on all four files, release-tag ancestry
+checks, and path-limited file, author, and helper-name history searches.
+Compared the parent histogram diff and checked the maintainer listing. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, and read the v2 and
+v3 mailboxes. This `b4` requires separate `-a` and `-m` invocations.
+Direct archive web fetches failed, but `b4` retrieved the
+correspondence. Checked the stable archive with targeted queries and a
+positive control. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
+inspection to trace file registration, both callers, snapshot producers,
+SDIO work scheduling, and the sibling histogram formatter. |
+| 6 | Checked `HEAD`, release metadata, ancestry, file history, worktree
+differences, and forward patch application. Built the patched x86-64
+`nxpwifi.o` in a temporary directory. `file` and `nm` verified the
+object and changed symbols. |
+| 7 | Read driver Kconfig, Makefile, `MAINTAINERS`, SDIO device
+matching, and 20 path-limited driver history entries. |
+| 8 | Verified access modes, copy length, firmware allocation size, and
+footer placement. **Unverified:** hardware reproduction, deployment
+frequency, actual crashes, and exhaustion of the firmware buffer. |
+| 9 | Read the checkout’s stable rules and counted the default diff’s
+changed and context lines. The recommendation uses the verified local
+bounds defect and build result. |
 
 **YES**
 
- sound/soc/codecs/cs42l52.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ drivers/net/wireless/nxp/nxpwifi/debugfs.c |  2 +-
+ drivers/net/wireless/nxp/nxpwifi/main.c    |  5 ++-
+ drivers/net/wireless/nxp/nxpwifi/util.c    | 43 +++++++++++++---------
+ drivers/net/wireless/nxp/nxpwifi/util.h    |  1 +
+ 4 files changed, 31 insertions(+), 20 deletions(-)
 
-diff --git a/sound/soc/codecs/cs42l52.c b/sound/soc/codecs/cs42l52.c
-index c55ae3532682f..f99609b5f3b8a 100644
---- a/sound/soc/codecs/cs42l52.c
-+++ b/sound/soc/codecs/cs42l52.c
-@@ -1000,7 +1000,7 @@ static void cs42l52_init_beep(struct snd_soc_component *component)
- 	struct cs42l52_private *cs42l52 = snd_soc_component_get_drvdata(component);
- 	int ret;
+diff --git a/drivers/net/wireless/nxp/nxpwifi/debugfs.c b/drivers/net/wireless/nxp/nxpwifi/debugfs.c
+index ccaf0eae37e3d..1ec4ab17b914c 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/debugfs.c
++++ b/drivers/net/wireless/nxp/nxpwifi/debugfs.c
+@@ -299,7 +299,7 @@ nxpwifi_debug_read(struct file *file, char __user *ubuf,
+ 	if (ret)
+ 		goto free_and_exit;
  
--	cs42l52->beep = devm_input_allocate_device(component->dev);
-+	cs42l52->beep = input_allocate_device();
- 	if (!cs42l52->beep) {
- 		dev_err(component->dev, "Failed to allocate beep device\n");
- 		return;
-@@ -1021,8 +1021,10 @@ static void cs42l52_init_beep(struct snd_soc_component *component)
+-	p += nxpwifi_debug_info_to_buffer(priv, p, &info);
++	p += nxpwifi_debug_info_to_buffer(priv, p, PAGE_SIZE, &info);
  
- 	ret = input_register_device(cs42l52->beep);
- 	if (ret != 0) {
-+		input_free_device(cs42l52->beep);
- 		cs42l52->beep = NULL;
- 		dev_err(component->dev, "Failed to register beep device\n");
-+		return;
+ 	ret = simple_read_from_buffer(ubuf, count, ppos, (char *)page,
+ 				      (unsigned long)p - page);
+diff --git a/drivers/net/wireless/nxp/nxpwifi/main.c b/drivers/net/wireless/nxp/nxpwifi/main.c
+index 8eefd57e92c93..505eee9e56700 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/main.c
++++ b/drivers/net/wireless/nxp/nxpwifi/main.c
+@@ -1119,7 +1119,10 @@ void nxpwifi_drv_info_dump(struct nxpwifi_adapter *adapter)
+ 				continue;
+ 			priv = adapter->priv[i];
+ 			nxpwifi_get_debug_info(priv, debug_info);
+-			p += nxpwifi_debug_info_to_buffer(priv, p, debug_info);
++			p += nxpwifi_debug_info_to_buffer(priv, p,
++					  NXPWIFI_FW_DUMP_SIZE -
++					  (p - (char *)adapter->devdump_data),
++					  debug_info);
+ 			break;
+ 		}
+ 		kfree(debug_info);
+diff --git a/drivers/net/wireless/nxp/nxpwifi/util.c b/drivers/net/wireless/nxp/nxpwifi/util.c
+index ae8444a141058..cf94fba22f791 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/util.c
++++ b/drivers/net/wireless/nxp/nxpwifi/util.c
+@@ -220,19 +220,24 @@ int nxpwifi_get_debug_info(struct nxpwifi_private *priv,
+ }
+ 
+ int nxpwifi_debug_info_to_buffer(struct nxpwifi_private *priv, char *buf,
++				 size_t buf_size,
+ 				 struct nxpwifi_debug_info *info)
+ {
+-	char *p = buf;
++	size_t used = 0;
+ 	struct nxpwifi_debug_data *d = &items[0];
+ 	size_t size, addr;
+ 	long val;
++	u32 tx_tbl_num, rx_tbl_num, win_size;
+ 	int i, j;
+ 
+ 	if (!info)
+ 		return 0;
+ 
++	tx_tbl_num = min_t(u32, info->tx_tbl_num, ARRAY_SIZE(info->tx_tbl));
++	rx_tbl_num = min_t(u32, info->rx_tbl_num, ARRAY_SIZE(info->rx_tbl));
++
+ 	for (i = 0; i < num_of_items; i++) {
+-		p += sprintf(p, "%s=", d[i].name);
++		used += scnprintf(buf + used, buf_size - used, "%s=", d[i].name);
+ 
+ 		size = d[i].size / d[i].num;
+ 
+@@ -260,41 +265,43 @@ int nxpwifi_debug_info_to_buffer(struct nxpwifi_private *priv, char *buf,
+ 				break;
+ 			}
+ 
+-			p += sprintf(p, "%#lx ", val);
++			used += scnprintf(buf + used, buf_size - used, "%#lx ", val);
+ 			addr += size;
+ 		}
+ 
+-		p += sprintf(p, "\n");
++		used += scnprintf(buf + used, buf_size - used, "\n");
  	}
  
- 	ret = device_create_file(component->dev, &dev_attr_beep);
-@@ -1038,7 +1040,10 @@ static void cs42l52_free_beep(struct snd_soc_component *component)
+-	if (info->tx_tbl_num) {
+-		p += sprintf(p, "Tx BA stream table:\n");
+-		for (i = 0; i < info->tx_tbl_num; i++)
+-			p += sprintf(p, "tid = %d, ra = %pM\n",
++	if (tx_tbl_num) {
++		used += scnprintf(buf + used, buf_size - used, "Tx BA stream table:\n");
++		for (i = 0; i < tx_tbl_num; i++)
++			used += scnprintf(buf + used, buf_size - used, "tid = %d, ra = %pM\n",
+ 				     info->tx_tbl[i].tid, info->tx_tbl[i].ra);
+ 	}
  
- 	device_remove_file(component->dev, &dev_attr_beep);
- 	cancel_work_sync(&cs42l52->beep_work);
--	cs42l52->beep = NULL;
-+	if (cs42l52->beep) {
-+		input_unregister_device(cs42l52->beep);
-+		cs42l52->beep = NULL;
-+	}
+-	if (info->rx_tbl_num) {
+-		p += sprintf(p, "Rx reorder table:\n");
+-		for (i = 0; i < info->rx_tbl_num; i++) {
+-			p += sprintf(p, "tid = %d, ta = %pM, ",
++	if (rx_tbl_num) {
++		used += scnprintf(buf + used, buf_size - used, "Rx reorder table:\n");
++		for (i = 0; i < rx_tbl_num; i++) {
++			used += scnprintf(buf + used, buf_size - used, "tid = %d, ta = %pM, ",
+ 				     info->rx_tbl[i].tid,
+ 				     info->rx_tbl[i].ta);
+-			p += sprintf(p, "start_win = %d, ",
++			used += scnprintf(buf + used, buf_size - used, "start_win = %d, ",
+ 				     info->rx_tbl[i].start_win);
+-			p += sprintf(p, "win_size = %d, buffer: ",
++			used += scnprintf(buf + used, buf_size - used, "win_size = %d, buffer: ",
+ 				     info->rx_tbl[i].win_size);
  
- 	snd_soc_component_update_bits(component, CS42L52_BEEP_TONE_CTL,
- 			    CS42L52_BEEP_EN_MASK, 0);
+-			for (j = 0; j < info->rx_tbl[i].win_size; j++)
+-				p += sprintf(p, "%c ",
++			win_size = min_t(u32, info->rx_tbl[i].win_size,
++					 ARRAY_SIZE(info->rx_tbl[i].buffer));
++			for (j = 0; j < win_size; j++)
++				used += scnprintf(buf + used, buf_size - used, "%c ",
+ 					     info->rx_tbl[i].buffer[j] ?
+ 					     '1' : '0');
+ 
+-			p += sprintf(p, "\n");
++			used += scnprintf(buf + used, buf_size - used, "\n");
+ 		}
+ 	}
+ 
+-	return p - buf;
++	return used;
+ }
+ 
+ bool nxpwifi_is_channel_setting_allowable(struct nxpwifi_private *priv,
+diff --git a/drivers/net/wireless/nxp/nxpwifi/util.h b/drivers/net/wireless/nxp/nxpwifi/util.h
+index 1a47c8c5b5302..a0ec722e6da5b 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/util.h
++++ b/drivers/net/wireless/nxp/nxpwifi/util.h
+@@ -82,6 +82,7 @@ static inline dma_addr_t NXPWIFI_SKB_DMA_ADDR(struct sk_buff *skb)
+ }
+ 
+ int nxpwifi_debug_info_to_buffer(struct nxpwifi_private *priv, char *buf,
++				 size_t buf_size,
+ 				 struct nxpwifi_debug_info *info);
+ 
+ static inline void le16_unaligned_add_cpu(__le16 *var, u16 val)
 -- 
 2.53.0
 
