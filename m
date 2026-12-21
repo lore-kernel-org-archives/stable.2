@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873222;
-	b=phVK5EsELaea7cv28zJBmAfV8WW2smsIGEt9X8ss8FzCe3gDZNBRt1uSbW7kIaJtVYov
-	 VQGsgXV5PE4UilLZ4mUIMUNkxZ54GnHOeqYgljueXgFg0peAQN0ugtCXNI4BmUxtQy1g5
-	 GvwJLIJQOcwPMWZOKOcF+bw5fxAsX0OM6wbjSlM3leufVCinqtNyDPblBmlKDwY7W5lfx
-	 fjwdtkmxMbELWmv+nYeExilKx7JeBP2NTGAPyJj6wkH+PZsKUfK4nR6NMp3SKRZKSFMMR
-	 gI/bGyBQ3gkqz+6Kbyl1r1KGK4NAp01/TIlpnTRY9x4+TNEWCDJAemhaafJwpXMQMQg==
+	t=1797873229;
+	b=jkjxITy7c+ymm/1Y+KeL06MZ4cFxphYk0jhbfUmLQ4Jz3YnawN/noGO0qEtXOB6vwBWA
+	 sTI0nSQDmBu3vEHdOLcSReIm+Y0iyNi0ipKDINZYsU4mRaa3Tcpxtlv3QBz1YGo5Md682
+	 wpxPqrAru1SGgEQpXPmi7qypGyot04UBDRouuF7qJXc/cNhBwU3iHDWnAnm1ASYDnEIBs
+	 BPB7UL+0TQX+1+Gay755n3e2H8eA2tw0GzatY8EMls8wL/0QQENO3LV+v1lgMJV/9MtPz
+	 D7520/WxvBNQTBPtX+8iGg66cY5WoLZh2TtRuucrK+2DsCNf4pRLYjkmJ0ej0M8DgrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873222;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873229;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=P8LBerhs3AzvaPtXT5A+4js32GNL9freqki25UJc6t0=;
-	b=Iem0OoCxZm9Iv9oHaI+ndZPD7rZ1lXvsTkeOZyl1fJ8gktvdr6swbR/DGP1nNapQNpJw
-	 mpzlyTkPBYYDnISb/BGOyOpROYlH832lkENd4XpeQZQZ+U3tKiuR7gZHw1PzPEJz83UtM
-	 8GE4Pj0cgmbWlV9Q0gYi/iFV0uKDY6sTTP0OOGwWijRIupq5jKKkpLq5D05ncCbAzSezv
-	 bjRu9QoDrNq9WwiTF/23Z49UUbnScSUJ/4gCT16nzc0zuWqK6QjYuBSMM1qDS6rV+IpqM
-	 RfRZK+M77fRMROp1FSlZ/inp2Mga45/FR9l/ssldXXMEhHGs4JLgPgV+lIW2jZfUA7A==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=pFEwEx4nj9UXG8Udz8AKKxfQrASvbREwMAoR1jEmhew=;
+	b=s+NOhCpfyVvrpQ9yv0RZm0fuQk8BmJxWaqx55dXe0jYa/WUmCWUiHpjEjzqBaRL6aq5O
+	 fGhBhkwXzQxvXyleDlt5AeiKIWFxjJazNlu9ASpif2FBYOA7ded+zozSbzX8wDghjGYbk
+	 8lBpk0XWhhM61VnGCME5nCDMbBwfYb+MBNCjG/hiPwlmb7iXxsf2HLI8GEPvPhd0r+/Rs
+	 PGvAiJI01JJtAmHHsr9p9BY4NWZO3Vsvmf8nMAdyHenp+5e1BqUYFcSGgFGHacwnWJ1Wh
+	 wb9xe5k1apvG5xW1sguSJJ9WeR/uZDWHrpH7ahzXEl85/uEn0RWKGCw+nxmvDqqDIvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kdR/qdr6";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TCVwL7/I";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F658606A68A;
-	Mon, 21 Dec 2026 17:13:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D051606A31A;
+	Mon, 21 Dec 2026 17:13:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdR/qdr6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 749491F000DC;
-	Mon, 21 Dec 2026 17:13:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCVwL7/I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 742C91F000DB;
+	Mon, 21 Dec 2026 17:13:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873222;
-	bh=P8LBerhs3AzvaPtXT5A+4js32GNL9freqki25UJc6t0=;
+	s=k20260515; t=1797873228;
+	bh=pFEwEx4nj9UXG8Udz8AKKxfQrASvbREwMAoR1jEmhew=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kdR/qdr67cNfyrQdV2UIDekzmUnnLJO9LkHZJlKgEYbIUrw4+EccsOvqBBOSfAUOH
-	 ezWxjjnZm9QMKCTvUFDKI+YzsNuseh3QYcMMF7b+sfVnme0C4lVu+V5ycTMHNK9Nz6
-	 EMSbo6bSuBAEacULVkfLuYY5ntAwdjXglJ/ndYMdpK+bgFibhxhouFiBVZbadqN/hy
-	 WILuotTrIoBnE0lVVBdwbYlm4HBMDV6dAY2vGCsf6AzTCRryKRmZKvMqGKqZ2jOyu4
-	 EtJUcroV+/Me2vpWpd8X/e/3VOenDo6dtOigFvfIITXZljaUUpcmToeFQiV8WSenuA
-	 WhaFfdkjqT+KA==
+	b=TCVwL7/Ij93dSkSFrFbOVNILhfaf6SWVAP8SLcWs/PD+GG3I90rD1XBiFrpg2gaQm
+	 O2S8SLsuP3tWAnJ6TShO2+B1Y8TQfSbDaEDb+1p3TARJpo7r5p8z711A5Spk+zeIh5
+	 2R/pbHxwhaZ3CvIku8kHGdp1sU8htyVDYbMQCoNVMA/8YhwGb94tuXrEdOu3mklExa
+	 Sp0T337+3zccU68Xey1YNbY8NiYc1zVaLJMkTH0CIYGYFHP994oVz6xOcW2SBfNzNT
+	 DO2k0I0X3sXhKFDp+CizcoJPSzsSQButBpr0KTNRSGJr2lXjskNd/djzlujHGnKgyy
+	 DVq6dA0EhfHrA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
+	syzbot+ac648b0525be1feba506@syzkaller.appspotmail.com,
 	Sasha Levin <sashal@kernel.org>,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
+	johannes@sipsolutions.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] selftests: breakpoints: Skip step_after_suspend_test on systems without a wakeup capable RTC
-Date: Mon, 21 Dec 2026 11:48:50 -0500
-Message-ID: <20261221171316.1184659-15-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mac80211: fix potential ack-skb leak on error path
+Date: Mon, 21 Dec 2026 11:48:53 -0500
+Message-ID: <20261221171316.1184659-18-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,232 +72,196 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit 368e5d4d12a802ee3708800319cd13904721286f ]
+[ Upstream commit 5cb31978dddd15e51112500000d48f02279118bb ]
 
-This test puts a system into suspend state and uses CLOCK_BOOTTIME_ALARM
-to wake the system up. This alarm can only wake up systems that have a
-wakeup capable RTC source. On systems without such an RTC (for example,
-most RISC-V boards), this test puts the system into suspend and just
-hangs, requiring power cycling.
+In case this warning hits, which shouldn't but could at
+least due to an unrelated mesh bug, an ack SKB will not
+be freed correctly if present. Fix that.
 
-clock_getres(CLOCK_BOOTTIME_ALARM) fails with EINVAL on such systems,
-so add a check based on that to skip this test on systems without a
-wakeup capable RTC source.
-
-Link: https://lore.kernel.org/r/20261002-breakpoints_rtc-v1-1-a3b6542a0fdf@oss.tenstorrent.com
-Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
+Reported-by: syzbot+ac648b0525be1feba506@syzkaller.appspotmail.com
+Link: https://patch.msgid.link/20260922144845.729cf61a017b.Iabf0248920a1e70c9f6f321fbf163fc10e5f0884@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: selftests: breakpoints: Skip step_after_suspend_test on
-systems without a wakeup capable RTC
+# Should "wifi: mac80211: fix potential ack-skb leak on error path" be
+backported to 7.3.6?
 
-The local tree is **v7.3.6**. Upstream this is commit `368e5d4d12a80`,
-merged for 7.4 (`next-20261021~27^2`), and it is not in this tree.
+Yes. It is a one-line, maintainer-written fix for a syzbot report that
+has a C reproducer, it applies cleanly to this tree, and the risk is
+close to zero. I could not trace exactly how syzbot's reproducer reaches
+the changed path; the details are under Phase 5.
 
-### Phase 1: Commit message
-- **1.1** Subsystem is `selftests: breakpoints:`. The verb is "Skip".
-  The intent is to stop the test from hanging machines that have no
-  wakeup-capable RTC.
-- **1.2** Tags: a Link to the v1 posting, a Signed-off-by from the
-  author (Anirudh Srinivasan, Tenstorrent) and one from Shuah Khan, the
-  kselftest maintainer, who applied it. There are no Reported-by,
-  Tested-by, Reviewed-by, Fixes: or Cc: stable tags.
-- **1.3** The bug: the test arms a `CLOCK_BOOTTIME_ALARM` timerfd and
-  then writes `mem` to `/sys/power/state`. If no RTC can wake the
-  system, nothing ever resumes it. The machine stays suspended and needs
-  a power cycle. The author names most RISC-V boards as affected.
-- **1.4** This is an openly described fix for a test-induced hang, not a
-  hidden fix.
+The tree is v7.3.6. The upstream commit is 5cb31978dddd1 and first
+shipped in v7.4-rc1.
 
-Record: a selftest hang fix that is clearly labelled.
+## Phase 1: Commit message
+- **1.1 Subject:** subsystem `wifi: mac80211:`, verb "fix", intent: an
+  ack skb leaks on the error path.
+- **1.2 Tags:**
+  - Reported-by: syzbot+ac648b0525be1feba506
+  - Link: patch.msgid.link/20260922144845…
+  - Signed-off-by: Johannes Berg (mac80211 maintainer)
+  - No Fixes:, Cc: stable, Reviewed-by or Tested-by tags.
+- **1.3 Body:** when the `WARN_ON(!chanctx_conf)` in
+  `ieee80211_tx_skb_tid()` fires, the ack skb attached to the frame is
+  not released. The author says this "shouldn't but could" happen, "at
+  least due to an unrelated mesh bug".
+- **1.4 Hidden fix?** No. It is an explicit leak fix.
 
-### Phase 2: Diff
-- **2.1** One file, +11/-0. It adds `#include <time.h>`, a `struct
-  timespec res`, and a `clock_getres()` check in `suspend()`. Surgical.
-- **2.2** Before: `suspend()` always armed the alarm and suspended.
-  After: if `clock_getres(CLOCK_BOOTTIME_ALARM)` fails, the test exits
-  with `ksft_exit_skip`. This happens before any timer is created and
-  before `ksft_set_plan()`, so the skip/plan ordering problem fixed
-  earlier by `f000a39c27cc5` does not come back.
-- **2.3** Category: logic fix, a missing precondition check. I verified
-  the mechanism in this tree:
-  - `alarm_clock_getres()` returns `-EINVAL` when
-    `!alarmtimer_get_rtcdev()` (`kernel/time/alarmtimer.c:600-603`).
-  - `timerfd_create()` checks only the clockid and `CAP_WAKE_ALARM`,
-    never the RTC (`fs/timerfd.c:433-444`). So the old code's
-    `timerfd_create` succeeded even with no RTC.
-  - `alarmtimer_suspend()` returns 0 without programming anything when
-    there is no rtcdev (`alarmtimer.c:232-235`). Suspend therefore
-    proceeds with no wake source, which is the hang.
-- **2.4** Obviously correct. When an RTC is present, `getres` returns 0
-  and behaviour is unchanged. It touches only test code, so kernel
-  regression risk is zero.
+## Phase 2: Diff
+- **2.1 Scope:** net/mac80211/tx.c, +1/−1, in `ieee80211_tx_skb_tid()`
+  only. Single-line surgical fix.
+- **2.2 Before and after:** on the non-MLD path with no channel context,
+  the skb used to be freed with `kfree_skb()`. Now it goes through
+  `ieee80211_free_txskb()`. That function calls
+  `ieee80211_report_used_skb(…, dropped=true)` and then
+  `dev_kfree_skb_any()`. The report call removes the `status_data_idr`
+  entry from `local->ack_status_frames` and handles the ack skb
+  (reported as not acked). It also handles MLME_CONN_TX and
+  `status_data` frames.
+- **2.3 Category:** resource leak, of both an IDR entry and the cloned
+  ack skb. The leftover IDR entry triggers `WARN_ONCE("Have pending ack
+  frames!")` in `ieee80211_free_ack_frame()` when the hardware is freed
+  (main.c:1755 here).
+- **2.4 Quality:** obviously correct. `ieee80211_free_txskb()` is
+  mac80211's standard way to drop a TX skb. The same caller already uses
+  it on its other error path: offchannel.c:1048, after
+  `ieee80211_start_roc_work()` fails. The context is safe because the
+  rcu lock is already dropped and `dev_kfree_skb_any` works in any
+  context. No regression risk is apparent.
 
-### Phase 3: Git history
-- **3.1** `suspend()` dates from `bfd092b8c2728` (2016, v4.6 era). The
-  success check comes from `07b7c2b4eca3f` (2025). The hang has existed
-  as long as the test has.
-- **3.2** No Fixes: tag. The underlying assumption goes back to the
-  original 2016 test.
-- **3.3** The file's index in the patch is `ca2aaab9e4caa`, the same
-  blob as
-  `HEAD:tools/testing/selftests/breakpoints/step_after_suspend_test.c`.
-  The patch is standalone, not part of a series.
-- **3.4** The author is an occasional contributor (a RISC-V platform
-  vendor). The maintainer applied it.
-- **3.5** No dependencies.
+## Phase 3: Git history
+- **3.1 Blame:** the lines come from eef25a6679adb3 ("remove band from
+  TX info in MLO", 2022). The same `WARN_ON(!chanctx_conf)` +
+  `kfree_skb()` pattern already existed in the older inline version in
+  ieee80211_i.h. The bug is long-standing and present here.
+- **3.2 Fixes: tag:** none, so nothing to follow.
+- **3.3 Related commits:** the companion fix 930336208fe2c ("mesh: don't
+  send peering close in listen") was posted 8 seconds earlier for a
+  different syzbot report. The two are independent. 930336208fe2c is not
+  in 7.3.6 either, and this fix does not need it.
+- **3.4 Author:** Johannes Berg, the mac80211 maintainer.
+- **3.5 Dependencies:** none. It only uses `ieee80211_free_txskb()`,
+  which already exists here.
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig -a` finds only v1 (2026-10-02). The thread has one
-  other message, the author's "Gentle ping" (2026-10-16). There is no
-  other review, no NAK and no stable discussion.
-- **4.2** It went to Shuah Khan, linux-kselftest and LKML. The
-  maintainer applied it.
-- **4.3** No external bug report. The symptom is described by the
-  author, a platform vendor.
-- **4.4** Single patch.
-- **4.5** A `lei` search finds no stable-list discussion. There is
-  precedent: two earlier fixes to this same test went to stable.
-  `c66be905cda24` shipped in 6.1.113, 6.6.55, 6.10.14 and 6.11.3.
-  `07b7c2b4eca3f` shipped in 6.12.42, 6.15.10 and 6.16.1.
+## Phase 4: Mailing list
+- **4.1** `b4 dig` found a single v1 (2026-09-22) with no replies in the
+  thread, so there were no objections and no stable nomination.
+- **4.2** Recipients: linux-wireless and syzbot.
+- **4.3** The syzbot report (extid ac648b0525be1feba506) is titled
+  "WARNING in ieee80211_free_ack_frame (2)". It has had a C reproducer
+  since 2021-11 and was seen on upstream, net and net-next up to
+  2026-07. The sample trace runs through the hwsim netns-exit teardown.
+  The syzbot page lists 5cb31978dddd as the fix commit.
+- **4.4** This is a standalone patch, not part of a series.
+- **4.5** I did not search the stable list. I grepped ~/stable-
+  queue/queue-7.3 for this fix and the mesh companion and found neither.
 
-### Phase 5: Code semantics
-- **5.1-5.3** Only `suspend()` changes. It is called from `main()` only
-  when `-n` is not given.
-- **5.4** `step_after_suspend_test` is in `TEST_GEN_PROGS` for every
-  architecture (breakpoints Makefile line 6). So a full kselftest run on
-  a RISC-V board, or any other platform without a wakeup RTC, hits it.
-- **5.5** No other kselftest has the same pattern that needs fixing
-  here.
+## Phase 5: Code semantics
+- **5.1–5.3 Paths:** `ieee80211_tx_skb_tid()` sends every internal
+  management frame through `ieee80211_tx_skb()`, from about 40 call
+  sites. Only one path attaches an ack skb before calling it:
+  `ieee80211_mgmt_tx()` (offchannel.c:1024–1032), reached from nl80211
+  `NL80211_CMD_FRAME`. SMPS, TTLM and UHR-OMP frames carry
+  `status_data`, and with this fix they also get their "dropped" status
+  callback.
+- **5.4 Reachability:** `ieee80211_mgmt_tx()` checks the channel context
+  under the wiphy lock before it sends. I could not work out how
+  syzbot's reproducer reaches the WARN with an ack skb attached (marked
+  UNVERIFIED below). The syzbot page does credit this commit as the fix.
+- **5.5 Similar patterns:** the same caller's ROC error path already
+  uses `ieee80211_free_txskb()`.
 
-### Phase 6: Local tree
-- **6.1** The buggy code is present in v7.3.6.
-- **6.2** `git apply --check` of the upstream patch succeeds, and the
-  pre-image blob is identical. Clean apply.
-- **6.3** This tree has no other fix for the same hang.
+## Phase 6: This tree
+- **6.1** The buggy code is present at net/mac80211/tx.c:6654–6656. The
+  function signature differs from mainline: no `sta` argument here.
+- **6.2** `git apply --check` succeeds, with "Hunk #1 succeeded at 6653
+  (offset 101 lines)". It applies cleanly.
+- **6.3** No earlier fix for this is in the tree.
 
-### Phase 7: Subsystem
-- **7.1** kselftest, test code only. It is peripheral to the kernel, but
-  it matters to stable validation: CI labs run kselftests against stable
-  RCs.
-- **7.2** The file changes rarely, about once a year.
+## Phase 7: Subsystem
+mac80211 is an important subsystem: every softmac Wi-Fi driver uses it.
+It is actively developed.
 
-### Phase 8: Impact and risk
-- **8.1** Affected: anyone running kselftests as root on hardware
-  without a wakeup-capable RTC, which includes many RISC-V and some
-  embedded boards.
-- **8.2** Triggered deterministically on every run on such hardware. It
-  needs root.
-- **8.3** The test machine hangs in suspend until someone power-cycles
-  it. For CI labs that means a lost board and a stalled test run.
-  Severity is MEDIUM-HIGH for test infrastructure and none for
-  production kernels.
-- **8.4** Benefit is moderate. Stable-kernel CI on these boards stops
-  hanging. Risk is close to zero: 11 lines, userspace test only, and
-  unchanged behaviour where an RTC exists.
+## Phase 8: Impact and risk
+- **8.1 Who is affected:** mac80211 users. Triggering needs
+  `CAP_NET_ADMIN`, which syzbot gets through hwsim in a user namespace.
+- **8.2 Trigger:** rare, since it requires a WARN path that "shouldn't"
+  fire.
+- **8.3 Severity:** medium. An skb and an IDR entry leak and a WARN
+  fires at teardown; with `panic_on_warn` set, that WARN becomes a
+  crash.
+- **8.4 Risk vs benefit:** small benefit against essentially zero risk.
 
-### Phase 9: Synthesis
-**For:**
-- It fixes a deterministic test-induced hang that needs a power cycle.
-- The kernel mechanism is verified in this tree.
-- It is tiny, test-only, and applies cleanly.
-- The maintainer applied it.
-- Earlier fixes to this exact test went to stable.
+## Phase 9: Synthesis
+- **9.1 Evidence:**
+  - For: syzbot report with a C reproducer, written by the maintainer,
+    one line, uses the standard API, applies cleanly, and the bug has
+    existed for a long time.
+  - Against: the trigger is rare, and nobody asked for it in stable.
+  - Open question: the exact reproducer path.
+- **9.2 Stable rules:**
 
-**Against:**
-- No kernel runtime bug is fixed.
-- No external reports or reviews beyond the maintainer applying it.
+| # | Rule | Result |
+|---|------|--------|
+| 1 | Obviously correct and tested | PASS |
+| 2 | Fixes a real bug | PASS (leak plus WARN, syzbot) |
+| 3 | Important issue | PASS, marginally (medium: leak plus WARN) |
+| 4 | Small and contained | PASS (1 line) |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to this tree | PASS (clean, with offset) |
 
-**Unresolved:** none that affect the decision.
+- **9.3 Exception category:** none applies.
 
-**Stable rules:**
-1. Obviously correct: PASS. The kernel `-EINVAL` path is verified.
-2. Real bug: PASS. The test hangs the system.
-3. Important: PASS for test infrastructure; it is a hang.
-4. Small: PASS, +11 lines in one file.
-5. No new features: PASS.
-6. Applies to this tree: PASS, verified.
-
-**Exception category:** a selftest fix. These are routinely taken, and
-this file has precedent.
-
-### Verification
-- [Phase 1] Read the full commit (`368e5d4d12a80`). Tags are Link plus
-  two Signed-off-by (author, Shuah Khan). No Reported-by or Tested-by.
-- [Phase 2] `alarmtimer.c:600-603`: `alarm_clock_getres` returns
-  `-EINVAL` without rtcdev. `timerfd.c:433-444`: no RTC check in
-  `timerfd_create`. `alarmtimer.c:232-235`: suspend returns 0 and
-  programs nothing without rtcdev. That is the hang mechanism.
-- [Phase 3] `git blame`: `suspend()` comes from `bfd092b8c2728` (2016),
-  with check lines from `07b7c2b4eca3f`/`c66be905cda24`. `git log` on
-  the file shows no dependent changes.
-- [Phase 3] `git merge-base --is-ancestor 368e5d4d12a80 HEAD`: not in
-  this tree. `git describe --contains` gives `next-20261021~27^2`.
-- [Phase 4] `b4 dig -a`: only v1 exists. `b4 dig -m`: the thread has 2
-  messages (patch plus the author's ping). No review, NAK or stable
-  discussion.
-- [Phase 4] `lei q` on lore: no other discussion since 2026-10-01.
-- [Phase 4] stable-queue releases: `c66be905cda24` and `07b7c2b4eca3f`
-  (same test) shipped in 6.1/6.6/6.10/6.11 and 6.12/6.15/6.16 stable.
-- [Phase 5] Breakpoints Makefile: `step_after_suspend_test` is built for
-  every ARCH.
-- [Phase 6] `git describe HEAD` gives v7.3.6. The `HEAD` blob
-  `ca2aaab9e4caa` matches the patch's pre-image, and `git apply --check`
-  succeeds.
-- UNVERIFIED: how many specific RISC-V boards lack a wakeup RTC (taken
-  from the author's statement; it does not drive the decision).
-
-This small, verified-correct, test-only fix stops a selftest from
-hanging machines without a wakeup-capable RTC. It applies cleanly to
-v7.3.6 and matches earlier stable backports of fixes to this same test.
+## Verification
+- [Phase 1] `git show 5cb31978dddd1`: the tags are as listed above.
+- [Phase 2] `ieee80211_free_txskb()` (status.c:1388) calls
+  `report_used_skb()`, whose `status_data_idr` branch handles the ack
+  skb, and then frees.
+- [Phase 3] `git blame`: the lines come from eef25a6679adb3 (2022), and
+  the same pattern exists in the older inline ieee80211_i.h version.
+- [Phase 3] Mesh companion 930336208fe2c: the mesh plink frames it
+  touches set NO_ACK and attach no ack skb, so it is independent of this
+  fix.
+- [Phase 4] `b4 dig -a`/`-w`/`-m`: single v1, one message in the thread,
+  sent to linux-wireless and syzbot.
+- [Phase 4] syzbot page: "WARNING in ieee80211_free_ack_frame (2)", has
+  a C reproducer, and lists 5cb31978dddd as the fix commit.
+- [Phase 5] grep: `ieee80211_mgmt_tx()` is the only path that attaches
+  an ack skb and then calls `ieee80211_tx_skb_tid()`.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check` succeeds. `git
+  describe --contains`: v7.4-rc1.
+- UNVERIFIED: the exact sequence by which syzbot's reproducer reaches
+  the WARN with an ack skb attached.
+- UNVERIFIED: whether syzbot has seen the crash stop since the fix
+  landed.
 
 **YES**
 
- .../selftests/breakpoints/step_after_suspend_test.c   | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ net/mac80211/tx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/breakpoints/step_after_suspend_test.c b/tools/testing/selftests/breakpoints/step_after_suspend_test.c
-index ca2aaab9e4caa..727790259429a 100644
---- a/tools/testing/selftests/breakpoints/step_after_suspend_test.c
-+++ b/tools/testing/selftests/breakpoints/step_after_suspend_test.c
-@@ -18,6 +18,7 @@
- #include <sys/timerfd.h>
- #include <sys/types.h>
- #include <sys/wait.h>
-+#include <time.h>
- 
- #include "kselftest.h"
- 
-@@ -158,11 +159,21 @@ void suspend(void)
- 	int err;
- 	int count_before;
- 	int count_after;
-+	struct timespec res;
- 	struct itimerspec spec = {};
- 
- 	if (getuid() != 0)
- 		ksft_exit_skip("Please run the test as root - Exiting.\n");
- 
-+	/*
-+	 * CLOCK_BOOTTIME_ALARM cannot wake up systems that don't have a
-+	 * wakeup capable RTC from suspend. Check if we have a wakeup-capable
-+	 * RTC to prevent this test from causing the system to hang after
-+	 * it suspends.
-+	 */
-+	if (clock_getres(CLOCK_BOOTTIME_ALARM, &res) != 0)
-+		ksft_exit_skip("No wakeup-capable RTC for CLOCK_BOOTTIME_ALARM\n");
-+
- 	timerfd = timerfd_create(CLOCK_BOOTTIME_ALARM, 0);
- 	if (timerfd < 0)
- 		ksft_exit_fail_msg("timerfd_create() failed\n");
+diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
+index 5854979be1958..25a4050450058 100644
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -6666,7 +6666,7 @@ void ieee80211_tx_skb_tid(struct ieee80211_sub_if_data *sdata,
+ 			rcu_dereference(sdata->vif.bss_conf.chanctx_conf);
+ 		if (WARN_ON(!chanctx_conf)) {
+ 			rcu_read_unlock();
+-			kfree_skb(skb);
++			ieee80211_free_txskb(&sdata->local->hw, skb);
+ 			return;
+ 		}
+ 		band = chanctx_conf->def.chan->band;
 -- 
 2.53.0
 
