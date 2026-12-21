@@ -1,96 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797871319;
-	b=4McL2K8od401r7Z5i2DtwcRJ/1T5aBGrncObWXF1Ft4r44YW1HUvF+CjxcWaNV2zDrJd
-	 qOnbAzrC0U+aMcEkIrWdLh0YtsEL/W5n2HbUNLm2/fiFhuUfb4sXSNyBBEkb8+4RiTDcv
-	 QK3Bke/ny98OSU3D/82vDi2HTY1rDMxXULgcALlTzxg/UfvMIyFjvLlVeFYlyg/GH2YcO
-	 Yw7iV2HuqIjIgzuVQIE6TwinnGhIXFw6AK4ggl+RxvZzGiUkHU2Atkzoij60217DK9q7o
-	 nJVcgdY5QS4ZykYlZJUXdtXztiEgxR0Ov0BVhQyFFFMPokIyetM+YSxQgubGOjEuuAQ==
+	t=1797871715;
+	b=SNiUIDw1JOgK/bGPX5Dsot2ltAu6e1Qz08afxAedhxQ9Mp0F7v9pgg4mb/z5UFEbD5k+
+	 Qu7m6LY3479yF4NNXZN4+BmJE2zPqDGV32JuWuDmth+TW1cHi3U1kI9+kAETxqO68WgTM
+	 1FGqzAoy4WnVQxNSunfR0KbGM53waWk89Gxj/hNwc2O6iUqjOkN/zmkI2PbpaIixBq6vV
+	 XRTt1Ynr7y0TJq3Q/5itraYUy1W+cACPsl7isd+5JqRDHL/gm3FKoiRYM/3vQ2eEm0ni2
+	 RNFj+2t61SUDd1Fob+nkAPXmssPuhVs8scktme46kFlMF05iW+Ql6nOQ4VF5Ec/qwYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797871319;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=dtoPf/hypTRrggGz1BDTeWn7cSMomovsQ27M65XfpHk=;
-	b=qq+b0XsfH/9O2/aWGoHcR03tZDTscs/027OgSfCzem/klHvZxBA/VjRr9q74HLHmwcyz
-	 q6WRBoF3tJuCA1SG5/xjUJQw27SnFDrv8qYsuLE2lt8Uo14rfQSlv4gofWJASGAFB+7O0
-	 Oc1s9+E0bpmDvXVvF9FXkCXEMC2BTsacjSBvM9ICgYvGefrADvAbAYess2JFIWgwgMy2W
-	 Ogr5XPFVq1qmLOhj80AOrMGnZnUCU8N2xroNc3qudoMfnW5wd+WwrYfjGN20RdfSmoSLV
-	 /45whn1OO7vSHmegVQkLPV/TtcbPT59wpXPQIJesZEB4nqnl+JwrDSP9bjDGjFFXC6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797871715;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 From:Subject:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=SSebE+ST6hsckt7BsoZWaCrfWED87E2Ve65oZGO3YSg=;
+	b=Mdi0IxyZDGqvouCBzRcqldPJ1JaICcraZAKQEPsub9MMjFLbHU6564eXKhrs0IseVyxb
+	 1RY2kjegJuAYql7vc2jqAttZSoeoKI5GO7ZkZIaVXs3aOmBQ9bXtvcJ4RPHmIbHy82dFZ
+	 Ktye7e5aFmvhnmnzl3t9EDpVAchhuA9b0vfDNBR3e/qHjXAvx7KqlMrtKdSbRFkqCGXca
+	 rXJY8vW7Iy0kRk8Wy4wcd0L1qsX0qbSDha6QvEpBvYtt+JYgtjPCuwAtAKZ87IUx4k0XY
+	 x8Qdu+uswCF1ArdQjHVXyw2JlNgYnmA4CEfE4eUZaZHfiRbaUdTBs+jI21wuq0rBTew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=CbTI+y7v;
-	arc=none smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=rwarsow@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=XB0JcQIT;
+	arc=none smtp.remote-ip=212.227.17.22
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07131606A330
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:41:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07131606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59541606A333
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:48:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59541606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=CbTI+y7v
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-56077e73778so13604671cf.2
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 08:41:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1797871318; x=1798476118; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dtoPf/hypTRrggGz1BDTeWn7cSMomovsQ27M65XfpHk=;
-        b=CbTI+y7vgZCNkbM2asaD0vBt5hqR6e5K9tb1uoi47il3w+FMpf1PlMchbH/tPxKAmG
-         oEIWztrzi+UDn1182zsgvZ/X+RpD/SO2K0QltP0GxDhs9jtft1CaqeNERFfU9QtVcUuD
-         Z+qaAYvBD76rMeiWonSDC/zjswNW4bl1Ly6gd6sRUH+PgcrYd1CHnawt1LYYXqCYExB4
-         EkaT4YJ0sAIt9EHx/RDjfU/AY3RmgURsk2H7+HZq79YzhYj2bZrc+HvJAuqkwgyPW8ta
-         Szw3LX1xb+66wCreFK1iihp8VFb8nqpWiX2zgSdeg2CQ2SwJW4SloVEfC1iL7emIU1jE
-         VMNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797871318; x=1798476118;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dtoPf/hypTRrggGz1BDTeWn7cSMomovsQ27M65XfpHk=;
-        b=vGteozbBMhWrqfppcYXlh61Y2DPfC5/OFWU+kuEj/wnEuoDJcyLCqE7FCO7ILuZktk
-         NmtAA9EZy0ylk7IoiUgO/lEhLlozcsGVXnlQh6WKpMa/z8EPdujyWChplHiB5URFT1Bw
-         qSXUEmYaa1gDsyZm+43jQ+bEqOdFA+Pwf6/hbwkiuA0ZnSp4IQiSh5lTc6Ed+b4Sq/X9
-         homLefdaxxk4I4ue1A+vTjpjm1NU058+xSeFJvL54uM76yvxssPE8LtLESRSMtF92XI+
-         j8ajtfA4sYYO3Virg1XUGTttPeiWk4Ku4ncRC/9m2548tB/gpp1LV6taEwfvTDRJglLr
-         ty6Q==
-X-Forwarded-Encrypted: i=1; AL+hErEH5FgVBeBdP1KGX/+XPN59bGHFFx/MyOF+XNOQzUvF6UASSAmHYql3xt6WxM6GFGK4NJlEYD0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjmrFHQOCQalWHu23Y3+/x35JMSQdHlhBaWOsTDxCVAeYAIoXD
-	d+LECuidzbYfCWroyS7TJUzqqnz0hcHWBHlXfKI67s3WpVkt1y+byGizeUyuESdD0w92ENZ+cF6
-	oFUSPhg==
-X-Gm-Gg: AZFdTZcv8zGYfKL4iTcc/g2mdWT2VlIyhtc9FIq3+arNyngZmYTvbvPaTmHnt4kvwmZ
-	blfnKAjADqUoDF6FDhUS9va143KzEUvvJ4wMSP02a261AxL0vcX8WyfrtnZW82xxluBeGe7cZAQ
-	8T9KGoPpE42BhGWA8IkbA5fwFyMX2RwKDZlFFcar7Gt20IjZ3NXvWBUBnry7vnY9iXWuPle+fmN
-	GcDIAYRUvvMmRVIdCEuOTQzaDO8MYXFJAHi5qfWxeXys1qjrbi02ypdFgobXibflZ5i+7YUUCAo
-	JH47ky6RaYfHbF7lu8uZnOa2cxZvEqgTKMl8zZjkwuNfxy1M7D+hGun/bg9FC6EYgKoFcpq4kY2
-	VYDAemX8Q7/TADZnmpCkZCi7nq2o18wbffLVv07gIs69UJg7bBMXJrfA/wZTNX8HCAQGxNfHcdC
-	Ol3dfNrQQEWuioPfZAen+cnJ1/pIQD/xzuqs/umF5R8u3lqD+eexaL36S3bDZbP8oc0azmuyLU6
-	+KLgIg/EIjR73dAO6V4b7Mq9+O5zN4gJC7b43rqb5vcwD2BI6/Fl05GvwgEtUEU+TpGas4neH0T
-	2lwMhWJXN/Hy/9GMz24XBP/zwV1TKUKLlixHFgAhiQgoxNcdrG5NHWqz+twuy9fwmMbW0xGxO5P
-	9Xj0802Mgv19ysbx3Tw==
-X-Received: by 2002:ac8:5ccf:0:b0:560:8c73:a767 with SMTP id d75a77b69052e-5608c73aafemr10933791cf.40.1797871317574;
-        Mon, 21 Dec 2026 08:41:57 -0800 (PST)
-Received: from rowland.harvard.edu ([2607:fb60:1011:2006:2008:aeb7:73d7:d8ff])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a63cc22sm66945441cf.9.2026.12.21.08.41.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:41:57 -0800 (PST)
-Date: Mon, 21 Dec 2026 11:41:54 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: Hafidh Musyafa <j5musyaf@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, usb-storage@lists.one-eyed-alien.net,
-	stable@vger.kernel.org
-Subject: Re: [usb-storage] [PATCH v2] usb: storage: Ignore UAS for Initio
- INIC-3639 (13fd:3961)
-Message-ID: <e542c5bb-e5fb-4246-9075-62b26cfc15d5@rowland.harvard.edu>
-References: <20261221104316.7654-1-j5musyaf@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=rwarsow@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=XB0JcQIT
+DKIM2-Signature:  i=1; m=1; t=1797871712;
+ mf=PHJ3YXJzb3dAZ214LmRlPg==;
+ rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:oC0Fy2OsOCyjAsqW/Wyr5Udqofph
+   qluFtFl52KXUkEA8VVV5TaXuD64wWHmPAJ54PkyVCMGi8R05MXQ8tyw5dFVG/RXYqNK9hhlZ4V+
+   mf/bTNgCxUa6AgpZHGlzkZIRqjqP4M9x3KD4R9oIjyKc3XmjSy+JY1bhr2wBTEhuCho2jMbY2sX
+   8UTzC+5Rg5kvC3Aesmy+vwn2hZ3chDcac6zsRWBZSP8lWhFLdHNiCx14kyUc1sTp+xEkONkQhPv
+   WPMtVMoupHEZbpJzNU4T1Vjvv+ePD4orvjCIiCLGozYB6gQKoeObrKphpUqzEVWnQOmTm3MMn1U
+   /h3PhdTEuaU77g==;
+Message-Instance:  m=1;
+ h=sha256:
+   vdbQKb6y3BmiDd2BBOr50nMFz8NsmeRyr+h8jBhi9+c=:
+   SSebE+ST6hsckt7BsoZWaCrfWED87E2Ve65oZGO3YSg=,
+  sha512:
+   ekMzkamu84Iz+CRwWqAf3/27G5KmQxYxRMjeN3wc5XdJ95txwfbVXWLcL256mrhwGWjolhSDVT4M6lO5FhRv5Q==:
+   2YrOd1GYvt7+qDNxT9rOtjMhT8UwUkOGaWX6YqIHrGD/2kzn7ayaDsVYdwseAafAO2j2jUkaM3NAZ3khe4EZsw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1797871706; x=1798476506; i=rwarsow@gmx.de;
+	bh=SSebE+ST6hsckt7BsoZWaCrfWED87E2Ve65oZGO3YSg=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:From:Subject:To:
+	 Cc:References:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=XB0JcQITMwBf72xbXsfHJrcDhXYz6S9QYyIKkLgkytG2aW1tha/8eQ8aHZHYD1uM
+	 fqD/wk+3Ed2WH0EnPKlUkyv18BF/gzKAeo01AFUeYa2ojRCSqjekjVkz+17ijehtI
+	 XoxlcV3LKBEHDv93du95qm65NpEOXHZEvk66AHuAM94gK6gxTVp7eGeH8qDTGV14a
+	 dS5AQIzFzgltbP0FvLgIgEQrETk1hV/mW38Day4k4Sg8YekoSB/Rrmqto18XxPwjR
+	 1Oqx+VoOX/ODVQTHU5dPu4XooJJnKZ5LB+83orudt9MRylf70H/r2OYUPcg5L3Lr8
+	 UodjGcybsCIlp7SpbA==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MsHru-1yUtX623v0-00sZ9l; Mon, 21
+ Dec 2026 17:48:26 +0100
+Message-ID: <1805ab61-4764-42c9-883a-2ab9fa59459a@gmx.de>
+Date: Mon, 21 Dec 2026 17:48:24 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,80 +80,135 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221104316.7654-1-j5musyaf@gmail.com>
+User-Agent: Mozilla Thunderbird
+From: Ronald Warsow <rwarsow@gmx.de>
+Subject: Re: [PATCH 7.3 000/359] 7.3.11-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, conor@kernel.org,
+ hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+ sr@sladewatkins.com
+References: <20261221155105.993400613@linuxfoundation.org>
+Content-Language: de-DE, en-US
+In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V03:K1:uaHhH4S8Gfg8HJhUkpFl7Guf8Ux8MbwxJ3kUyqKT0mMxX+374ds
+ xYCk42Vn4mwca/Pfu3AZf+RE13tmtb5VNdo3KJGng9TTsCXr/TI9dJruZe0PyhY4Z0WMgTx
+ ZkoF7MYc4vQij+wXEXhMyv+xHpf4VshmT6KYxNPgbhZf88kFprQ9L40EAj1hRzPH5r50ien
+ c6Apw2tjI7X0tVKWFuKlA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:RXP/HA9gos8=;xuEMTCXt2SSlo1ZHvsfm2IaknUm
+ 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
+ E6v5m+1ZPD91ZdM/sMoT8=
 
-On Mon, Dec 21, 2026 at 05:43:16PM +0700, Hafidh Musyafa wrote:
-> The Initio INIC-3639 USB 3.0 to SATA bridge (13fd:3961, bcdDevice 2.00)
-> does not work reliably with the uas driver when used with an ADATA
-> SU900 SSD (SM2258 controller). Plain READ(10) commands time out and the
-> host is reset; during early boot the partitions cannot be read and the
-> root filesystem is not found:
-> 
->   sd 0:0:0:0: [sda] tag#13 uas_eh_abort_handler 0 uas-tag 1 inflight: CMD IN
->   sd 0:0:0:0: [sda] tag#13 CDB: Read(10) 28 00 00 00 00 00 00 00 01 00
->   scsi host0: uas_eh_host_reset_handler start
->   usb 2-1: reset SuperSpeed USB device number 2 using xhci_hcd
->   scsi host0: uas_eh_host_reset_handler success
->   sd 0:0:0:0: [sda] tag#5 uas_eh_abort_handler 0 uas-tag 1 inflight: CMD IN
->   sd 0:0:0:0: [sda] tag#5 CDB: Read(10) 28 00 00 00 00 01 00 00 07 00
-> 
-> Booting with usb-storage.quirks=13fd:3961:t (US_FL_NO_ATA_1X) alone is
-> not enough, the same aborts and resets still occur. Since even a single
-> sector READ(10) of LBA 0 times out, the UAS quirks that only filter
-> specific commands do not help here. With usb-storage.quirks=13fd:3961:u
-> the device binds to usb-storage and works without errors. A different
-> SSD (PNY) worked in the same enclosure, so the failure may depend on the
-> attached drive.
-> 
-> Add an unusual_uas entry with US_FL_IGNORE_UAS, limited to the tested
-> bcdDevice 2.00.
+Hi
 
-It's not clear why this should be solved with an unususal_devs entry, 
-given that the USB-SATA bridge works with some drives and not with 
-others.  Adding the quirk entry would prevent people from using UAS with 
-drives where there aren't any problems, forcing them to do a manual 
-override to get improved performance (instead of you doing the 
-override).
+kernel build / boot test on x86_64 (Intel).
 
-Limiting the bcdDevice value doesn't change this, it merely restricts 
-the quirk to the particular type of bridge you've got.
+No regressions here.
 
-Alan Stern
+Thanks
 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hafidh Musyafa <j5musyaf@gmail.com>
-> ---
-> v2:
-> - Limit the entry to bcdDevice 0x0200, the only revision tested
-> - Add the timed out READ(10) CDBs and explain why no narrower quirk helps
-> ---
->  drivers/usb/storage/unusual_uas.h | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
-> diff --git a/drivers/usb/storage/unusual_uas.h b/drivers/usb/storage/unusual_uas.h
-> index d6f86d5db..b0cfc5ae7 100644
-> --- a/drivers/usb/storage/unusual_uas.h
-> +++ b/drivers/usb/storage/unusual_uas.h
-> @@ -104,6 +104,13 @@ UNUSUAL_DEV(0x13fd, 0x3940, 0x0000, 0x0309,
->  		USB_SC_DEVICE, USB_PR_DEVICE, NULL,
->  		US_FL_NO_ATA_1X | US_FL_IGNORE_RESIDUE),
->  
-> +/* Reported-by: Hafidh Musyafa <j5musyaf@gmail.com> */
-> +UNUSUAL_DEV(0x13fd, 0x3961, 0x0200, 0x0200,
-> +		"Initio Corporation",
-> +		"INIC-3639",
-> +		USB_SC_DEVICE, USB_PR_DEVICE, NULL,
-> +		US_FL_IGNORE_UAS),
-> +
->  /* Reported-by: Tom Arild Naess <tanaess@gmail.com> */
->  UNUSUAL_DEV(0x152d, 0x0539, 0x0000, 0x9999,
->  		"JMicron",
-> -- 
-> 2.56.1
-> 
-> -- 
-> You received this message because you are subscribed to the Google Groups "USB Mass Storage on Linux" group.
-> To unsubscribe from this group and stop receiving emails from it, send an email to usb-storage+unsubscribe@lists.one-eyed-alien.net.
-> To view this discussion visit https://groups.google.com/a/lists.one-eyed-alien.net/d/msgid/usb-storage/20261221104316.7654-1-j5musyaf%40gmail.com.
+Tested-by: Ronald Warsow <rwarsow@gmx.de>
