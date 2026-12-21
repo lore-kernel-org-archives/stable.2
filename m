@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875176;
-	b=apKvphegQKZ9xu3t5toNJDiKKdBpy9g3SC/9DiE0Ddq3odeoCpGwSG0j1rpg48F6gBxP
-	 vQjOg+BJVXeXAeCmYZgJhCiWqQmT9LjbQyoh+bYU9QM+vii/kh6A+7/TDenQkTYjiWy1n
-	 CvK/7FiX7UVGTtkKE9C0qd192+rwFPm8YDqaoAChu9iY4sJwlXMJkcXW5XdoF7Pu4dHkP
-	 Gi3Fq/hcC+EUpEu4a+pZUJDjBDTRpp9Xs5y2dgJl28FvMh405XQuvfQDYPodYEgkXaVIA
-	 OvgZS3Y8fNUjiuHyYvfJcKqZ8ktNOskhXcv8Hhjk+b1v5sy6byJ775J/jBDg91MObqQ==
+	t=1797875179;
+	b=XCbNcUl5flLBmjmiE5cfu/xvfysJAIVHzWqVG1cA4TzzWLk/GB4rOTlROJXZWBNjhZov
+	 uWMfqv+0xNaJkRqrNFs2TzxbZi7CTujwsauepHag7wkHTumtLDIUUKxw2Yift4vq3Vjt5
+	 pAnrsbXRJ2wr60Mw4yMEcRz6meZiKycB1iDgEYGiDtcoWR0HkyjoE094oqMKqjCG8iWvU
+	 gzNbDDzadLDalR0Nonn586V3JOSuLMy79UmicxCafLMTP8RTz1JYtKaTUIdoAVdyZPTr+
+	 J5ENR93XcXyYv7I6Mrct55SXJqfJOG0LvVVcy2QvkJg3xOVPXA7BGQekdf09NER/LWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875176;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875179;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=igQCyOJOdDcIAaCQhPs7fGsvtKzCJCmgbq/ANM9xzG8=;
-	b=nM5mrwP6USGjbfZxxZ9L3Y/8zlyGUWSFeOXx27rvsjmh+hPQtfILtKMSJqJjOKlUbdAm
-	 Lncw8YHyJbH3OWOtLSeTAesXDSqD9fFjdRvAu/yKAW2lkN2Pk067dT5BM1rlD3EL4GDUn
-	 uLRkH4Qj+lzapnCi/wJ5CVSiNyzJCubs310bqfj808q1WUXRK5xE5ZHC8vC9zwEbmSB6r
-	 JpAX51pkT+1FkCKj8rNXjhDjWsi+cRYBobxelAFiFp2nqbqY2Ms5lTrfFsCCgv63nAZ4l
-	 +BXFmHyE4II1zWuvQyFL5Gtjgv7r1IvcISCAVGEE68ZcdH3NOCSzVsoeS+xXlJqAqkw==
+	bh=aMM2rujUDtWazByD+caU3IqVGE3ZACymGu/4NcjgRBY=;
+	b=B9o9Aen4s0ETFA+9DUf8+1c8lyvOy9WK72rzYnSl+0PML7YUyYAFpst+A4ASYc3n52yp
+	 3THm4hXlaY8f007Z29uuNFzWa+T+ftE1zRp1Hrf/Z2VQdSHk3RZifRZyNtxK7RWkl+q7+
+	 T3uq6MPiyS/ZeQ1tetut7aN36Ngc5XEKckogjA5KCXRjjKg5w7xUCFQRwSGElnRlRC/mp
+	 7sN5sWmSbQjqINCDzsqW6Zdbfs84Wdw1NLaXT8rDdfCn1GPAGUwqLU33L7+5kOwPXgL0k
+	 bYIRTM74FouTpFPue8VraZEYD2TcBN1VjEQhqyuG3N57tyCx0Sotbb+6nJu0oKi4i7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OdXrDMPm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Su+b7EYM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA25618830B;
-	Mon, 21 Dec 2026 17:46:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89057606AB1B;
+	Mon, 21 Dec 2026 17:46:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OdXrDMPm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFD0A1F000D9;
-	Mon, 21 Dec 2026 17:46:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Su+b7EYM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 682B31F000DA;
+	Mon, 21 Dec 2026 17:46:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875176;
-	bh=igQCyOJOdDcIAaCQhPs7fGsvtKzCJCmgbq/ANM9xzG8=;
+	s=k20260515; t=1797875179;
+	bh=aMM2rujUDtWazByD+caU3IqVGE3ZACymGu/4NcjgRBY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OdXrDMPm3YVNt/2yHZ/2vAqVRZCnyhB2LJ7PrehqIQOJzgZwfVP9a1wRzRycHYex6
-	 MSmYLJQ4K3VOv70G48agD59AY1lWQdfinTRglYCg7qiZ8sTlWWYMUneXQ9nB1GeGSa
-	 Ouf/iPFSHOwf8s0nIUlSzGc1mTl212h6/Z1vF8wyuuzpnmno+pDr7NB0UaYMf5C4ca
-	 PLm4/MG/rEf8lBhVi5Ymvg2Cw8ux2pby7sbo8t4fQ5hrfa4uid5H/51evCQIW+fGM3
-	 weeKsWH4yQ9SepUYsUnVZku/EE7+mvIbibaCF3uRqf7cFC8O93txIb1QjfY8ULq4D0
-	 KnZsodZA/IeaQ==
+	b=Su+b7EYMqBHITpN37+TjsUAMU1CNONjGpntVN45wHn/F71YlysTMp3AYHMSGjusQ9
+	 +T+VTUGo4/hxobVKPtfy6uw92FoU1DQlGWlFgVMMs1M/bhYa4Zp2SBSeQPx8Ee6kVQ
+	 ccWXQo2/QP7uVGRlcc0AJ7zULWpI8RoG1faDMuD0zDs/YSCd0Fpos5zeB5VueNkV5d
+	 tUf8jUuJz2R/33jqB9cDPCxPODA8YyFlfTXlOiPv5hxxS6WnpMSESMLAdVRhvYlg7g
+	 JTiz+k3cm+1pvoUOWomEc/iv0/03fSER+xSSrttVhWt7BYDK1IzeO1mfB53mPw97fd
+	 v1c3DtXwQc0zQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Thierry Reding <treding@nvidia.com>,
+Cc: Ming Lei <tom.leiming@gmail.com>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>,
-	robh+dt@kernel.org,
-	krzysztof.kozlowski+dt@linaro.org,
-	thierry.reding@gmail.com,
-	jonathanh@nvidia.com,
-	devicetree@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] arm64: tegra: Add I2C aliases for Tegra264
-Date: Mon, 21 Dec 2026 12:06:38 -0500
-Message-ID: <20261221171316.1184659-1083-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests: ublk: stop a batch thread when PREP_IO_CMDS fails
+Date: Mon, 21 Dec 2026 12:06:40 -0500
+Message-ID: <20261221171316.1184659-1085-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,298 +71,301 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Thierry Reding <treding@nvidia.com>
+From: Ming Lei <tom.leiming@gmail.com>
 
-[ Upstream commit f9c64aeacd1f0d19c718e8f15350a8a0dfdab284 ]
+[ Upstream commit 9703575564aa7c74d6746e4ed2d3f8a99af7590c ]
 
-List all aliases for the I2C controllers found on Tegra264 so that they
-are numbered according to the TRM.
+Since STOP_DEV turns the server away until it closes /dev/ublkcN,
+UBLK_U_IO_PREP_IO_CMDS can complete with UBLK_IO_RES_ABORT when it
+races STOP_DEV. kublk asserts that PREP succeeds, so the daemon aborts
+before it reports to `kublk add`, which then waits for the start event
+forever.
 
-Signed-off-by: Thierry Reding <treding@nvidia.com>
+Stop the thread like a failed FETCH_IO_CMDS does. The daemon's
+START_DEV then fails, and `kublk add` gets the error.
+
+Reported-by: Josef Bacik <josef@toxicpanda.com>
+Closes: https://lore.kernel.org/linux-block/63d8149c093169706e7478e779116b61.josef@toxicpanda.com/
+Signed-off-by: Ming Lei <tom.leiming@gmail.com>
+Link: https://patch.msgid.link/20261011063555.1142277-11-tom.leiming@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f9c64aeacd1f0` to the checked-out v7.3.6 tree.** Both
-Tegra264 board DTBs in this checkout expose a BPMP I2C controller whose
-firmware bus ID is 5, but neither gives it a fixed Linux adapter number.
-The patch assigns it `i2c-5` and supplies the hardware numbers for the
-other 15 controllers. I compiled both board DTBs before and after
-applying the candidate alone. All 16 aliases resolved, and the aliases
-were the only node or property differences.
+The commit should go to 7.3.y. It keeps the `kublk` batch server in the
+selftests working with a kernel change that 7.3.6 already has, and the
+patch applies cleanly here.
 
-### Phase 1 — Commit message
+The kernel change is upstream c8b349f9daf6d ("ublk: let STOP_DEV cancel
+the server's commands before its release"), carried in this tree as
+301e34ccf9a63. With it, a `UBLK_U_IO_PREP_IO_CMDS` that races STOP_DEV
+completes with `UBLK_IO_RES_ABORT`. The batch server in this tree still
+asserts that PREP succeeds, so the daemon aborts and `kublk add -b`
+waits forever.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `arm64: tegra:` is the subsystem prefix. The verb is
-`Add`. The stated intent is to number Tegra264 I2C controllers according
-to the technical reference manual (TRM). |
-| 1.2 Tags | The complete trailer list is `Signed-off-by: Thierry Reding
-<treding@nvidia.com>`. There are no reporter, tester, reviewer,
-acknowledgement, link, fixes, or stable trailers. |
-| 1.3 Body | The author identifies a controller-numbering problem. The
-message gives no affected release, crash, failed transfer, or
-reproduction report. |
-| 1.4 Hidden fix | The word “Add” describes a functional correction.
-Linux reads these aliases when allocating adapter numbers, so the change
-affects the names users see. |
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+**Step 1.1.** Subsystem: `selftests: ublk:`. Verb: "stop". It makes a
+batch I/O thread stop cleanly when PREP_IO_CMDS fails, instead of
+asserting.
+Record: [selftests/ublk] [stop] [handle a PREP_IO_CMDS abort without
+killing the daemon]
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in
-`arch/arm64/boot/dts/nvidia/tegra264.dtsi`, **19 insertions, 0
-deletions**. No functions change. |
-| 2.2 Before and after | The hunk adds 16 properties under `/aliases`,
-covering `i2c0`–`i2c12` and `i2c14`–`i2c16`. Fifteen reference
-controller labels. `i2c5` references `/bpmp/i2c`. There is no `i2c13`
-controller node in the local DTS. |
-| 2.3 Mechanism | This fixes adapter-number allocation during
-registration. In particular, `nvidia,bpmp-bus-id = <5>` selects the bus
-for firmware transfers. The Linux adapter number is allocated
-separately, so that property alone cannot assign `i2c-5`. |
-| 2.4 Quality and risk | Every alias resolves to the intended existing
-node in both compiled DTBs. The compatibility risk is renumbering.
-Software that hard-codes a formerly dynamic `/dev/i2c-N` path may need
-to change. |
+**Step 1.2.** Tags:
+- Reported-by: Josef Bacik
+- Closes: lore link to Josef's test report on v1 of the series
+- Signed-off-by: Ming Lei (author, listed as a ublk maintainer at
+  `MAINTAINERS:27950`) and Jens Axboe (block maintainer)
+- Link: patch.msgid.link/20261011063555.1142277-11, which is patch 10/12
+  of v3
+- No Fixes:, no Cc: stable, no Tested-by on this patch
 
-### Phase 3 — Git history
+Record: one real reporter; maintainer author; merged through the block
+tree.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | `65ef237e4810f` introduced the Tegra264
-description and BPMP bus in v6.17. `e1899da95f592` added the MMIO I2C
-controllers in v6.18. Blame attributes the current BPMP lines to
-`96c5696a58fa5`, a later device reorder. A path-limited history search
-traced the property back to its introduction. |
-| 3.2 Fixes target | No `Fixes:` trailer. The introducing commits above
-were identified from the code history. |
-| 3.3 Related changes | The preceding upstream change, `b385a7d1fa071`,
-adds `#address-cells` and `#size-cells` to describe I2C children. The
-alias hunk references only the controller nodes themselves. |
-| 3.4 Author | `MAINTAINERS` lists Thierry Reding as a Tegra
-architecture maintainer. His local subsystem history includes Jetson AGX
-Thor board support and Tegra264 PCIe and PWM changes. |
-| 3.5 Prerequisites | All target nodes and the alias-consumption code
-exist at local `HEAD`. The preceding cells patch is absent from `HEAD`,
-and the standalone DTB builds verify that the alias patch works without
-it. |
+**Step 1.3.** STOP_DEV now turns the server away until it closes
+`/dev/ublkcN`. A PREP that races it gets ABORT. kublk asserts PREP
+success, so the daemon dies before signalling `kublk add`, which then
+blocks forever. The fix stops the thread the way a failed FETCH_IO_CMDS
+already does. START_DEV then fails and `kublk add` reports the error.
+Record: [the test server can't handle new kernel behaviour] [the `kublk
+add` parent hangs forever] [no versions named] [cause: an assert on
+`cqe->res == 0`]
 
-### Phase 4 — Mailing-list evidence
+**Step 1.4.** Not a hidden fix. The message says plainly what it fixes.
+Record: an explicit fix for a hang in the test tool.
 
-| Step | Record: |
-|---|---|
-| 4.1 Original discussion | `b4 dig` matched the exact patch ID to **v1,
-patch 2/5**, posted September 18, 2026. It found one revision. The only
-reply in the retrieved thread concerns a subject typo in patch 5. There
-was no objection, requested change, or stable nomination for patch 2 in
-that thread. [Original submission](https://lore.kernel.org/all/20260918-
-tegra264-i2c-v1-2-3adac7aae717@nvidia.com/) |
-| 4.2 Recipients and review | The original recipients included Tegra
-maintainers Thierry Reding and Jonathan Hunter, DT maintainers Rob
-Herring, Krzysztof Kozlowski, and Conor Dooley, and the `devicetree`,
-`linux-tegra`, and `linux-kernel` lists. The retrieved thread records no
-independent review or test of patch 2. |
-| 4.3 Bug report | The submission links no separate report. A published
-Jetson AGX Thor adapter listing independently shows the BPMP adapter at
-`i2c-5`. It corroborates that numbering on hardware. It does not
-establish a failure in v7.3.6 or a count of affected users. [Jetson AGX
-Thor adapter
-listing](https://forums.developer.nvidia.com/t/i2c-810c680000-i-o-
-expander-detection/366126) |
-| 4.4 Series context | The cover letter identifies consistent numbering
-as patch 2’s purpose. Patch 1 describes child address cells, patches 3
-and 4 add EEPROMs, and patch 5 adds a thermal sensor. None is needed to
-resolve the aliases. [Series cover letter](https://lore.kernel.org/all/2
-0260918-tegra264-i2c-v1-0-3adac7aae717@nvidia.com/) |
-| 4.5 Stable discussion | Targeted stable-list searches for the exact
-subject and for Tegra264 I2C alias or numbering subjects returned no
-matches. I found no stable-specific technical objection or nomination. |
+## Phase 2: Diff analysis
 
-### Phase 5 — Code semantics
+**Step 2.1.** One file, `tools/testing/selftests/ublk/batch.c`, +10/−3,
+one function: `ublk_batch_compl_commit_cmd()`.
+Record: a small fix in one file, selftests only.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified functions | None. The relevant existing consumers are the
-OF alias scanner, the Tegra adapter probes, and the I2C core. |
-| 5.2 Callers | `tegra_bpmp_i2c_probe()` calls `i2c_add_adapter()`
-directly. `tegra_i2c_probe()` calls `i2c_add_numbered_adapter()` with
-`pdev->id`. For these DT-created platform devices the ID is `-1`, which
-routes registration through `i2c_add_adapter()`. |
-| 5.3 Callees | `of_alias_scan()` records the node and numeric suffix.
-`i2c_add_adapter()` calls `of_alias_get_id()` and passes the result into
-adapter registration. With no alias, `i2c_allocate_adapter_id()`
-allocates from the dynamic range. `i2c_init()` places that range above
-the highest I2C alias, so this patch raises its lower bound to at least
-17 on these boards. |
-| 5.4 Reachability | Numbering occurs at driver probe. Registration
-names the adapter `i2c-N`. With `i2c-dev` enabled, opening `/dev/i2c-N`
-selects the adapter by that number. No userspace action is needed to
-trigger allocation. |
-| 5.5 Similar patterns | The local Tegra234 SoC DTS already assigns I2C
-aliases, including its BPMP adapter. Tegra194 board descriptions also
-alias `/bpmp/i2c`. |
+**Step 2.2.**
+- Before: a PREP CQE ran `ublk_assert(cqe->res == 0)`. Any negative
+  result called `assert()`, which aborts the daemon.
+- After: a negative result logs a debug line and sets
+  `UBLKS_T_STOPPING`. Otherwise the same assert runs.
+- The COMMIT branch and the `else` branch are unchanged.
+  `ublk_free_commit_buf()` still runs on every path.
 
-### Phase 6 — Applicability to the checked-out tree
+Record: an assert-abort becomes a graceful thread stop on the error
+path.
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. Both local Tegra264 DTBs contain all 16 target nodes and
-start with zero I2C aliases. Of those controllers, only `/bpmp/i2c` is
-enabled in the two stock board descriptions. |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` accepted the upstream hunk with a three-line offset. Both
-board trees compiled without warnings before and after. No edit to the
-patch was required. |
-| 6.3 Equivalent fix | The local path history showed no equivalent
-numbering change. Inspection of the unpatched compiled DTBs also ruled
-out aliases supplied by a board include. |
+**Step 2.3.** Category (g), logic/error handling: the test server didn't
+handle an error result that the kernel can now return.
 
-### Phase 7 — Subsystem context
+**Step 2.4.** The fix is obviously correct. It copies the existing FETCH
+failure handling (`t->state |= UBLKS_T_STOPPING` in
+`ublk_batch_compl_cmd()`). `ublk_thread_is_done()` (`kublk.c:889`) then
+ends the loop once nothing is in flight. It changes no kernel code, so
+stable kernel users carry no regression risk.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL**, under the requested classification.
-The change is confined to the arm64 NVIDIA Tegra264 hardware
-description. |
-| 7.2 Activity | The latest 20 local NVIDIA DTS commits include Tegra264
-PCIe, PWM, pinctrl, and interrupt changes. The platform description is
-actively maintained. |
+## Phase 3: Git history
 
-### Phase 8 — Impact and risk
+**Step 3.1.** Blame: the assert came with d468930a019df ("selftests:
+ublk: handle UBLK_U_IO_PREP_IO_CMDS"), merged for v7.0, so it is in this
+tree. The assert was harmless until the kernel started returning ABORT
+for PREP.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Tegra264 systems booting a DTB with this change. The
-BPMP mapping matters on both stock board descriptions. The MMIO mappings
-take effect for those controllers when a board enables them. |
-| 8.2 Trigger | Normal adapter registration with the corresponding
-driver enabled. An unprivileged process need not trigger the condition.
-Access to the resulting device node is a separate matter. |
-| 8.3 Severity | **LOW.** The verified defect is that Linux does not
-guarantee the documented hardware bus number. Neither the code change
-nor the retrieved discussion establishes a failed transfer, crash, or
-corruption. |
-| 8.4 Trade-off | **Modest benefit, low but real compatibility risk.**
-Users can identify a bus by its hardware number. In exchange, an
-existing numeric device path can move, including the path of an
-unrelated dynamically numbered adapter on the same board. The correction
-is confined to Tegra264 DTBs. |
+**Step 3.2.** No Fixes: tag. The real trigger is c8b349f9daf6d (patch
+7/12, Cc: stable). It is in this tree as 301e34ccf9a63 and adds
+`UB_STATE_STOPPING`:
+- `__ublk_fetch()` returns `UBLK_IO_RES_ABORT` while it is set
+  (`ublk_drv.c:3356`).
+- Batch PREP goes through `__ublk_fetch()` via `ublk_batch_prep_io()`
+  (`ublk_drv.c:3813`).
+- START_DEV returns -EBUSY while it is set (`ublk_drv.c:4657`).
 
-### Phase 9 — Stable decision
+**Step 3.3.** Of the 12-patch series, 7.3.y already has patches 1–7 and
+12. Patches 8 (refuse to go live), 9 (move control helpers to ctrl.c),
+10 (this one) and 11 (the new race test) are missing. Patch 10 does not
+depend on patch 9: `git apply --check` succeeds on this tree.
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** existing hardware, a verified userspace-
-visible numbering effect, all 16 targets present, successful standalone
-builds, and only the intended properties changed. **Against:** low
-severity and possible disruption to hard-coded bus paths.
-**Unverified:** a boot of this exact patch on v7.3.6 hardware, the full
-mapping against the TRM itself, and the number of affected deployments.
-|
-| 9.2 Stable rules | **1. Correct and tested — PASS** for the DT change,
-through compilation and property-level comparison on both boards. **2.
-Real user-visible issue — PASS** because the alias controls the adapter
-number exposed to userspace. **3. Serious failure — FAIL** because the
-demonstrated issue is numbering. **4. Small and contained — PASS**, 19
-added lines in one DTSI. **5. No new feature or API — PASS**, existing
-controllers and an existing alias mechanism. **6. Applies locally —
-PASS**, verified with the exact upstream diff. |
-| 9.3 Exception | **Device-tree correction for existing hardware.** The
-BPMP controller provides a concrete local case for applying that
-exception. |
-| 9.4 Decision | Backport the standalone commit to v7.3.6. The tested
-mapping corrects the platform description without pulling in the rest of
-the series. |
+**Step 3.4.** Ming Lei maintains ublk and wrote both this fix and the
+kernel change.
 
-### Verification
+**Step 3.5.** It needs no other commit. Everything it uses exists here:
+`UBLKS_T_STOPPING` (`kublk.h:250`), `ublk_dbg`, `UBLK_DBG_IO_CMD`
+(`utils.h:87`). It can be applied on its own.
 
-- **Phase 1.** Located the exact subject with a path-limited Git search
-  and read `git show --format=fuller`. The commit, body, trailer, and
-  before/after blob IDs match the supplied candidate.
-- **Phase 2.** Inspected the complete hunk and `--numstat`. Compared
-  alias indices with controller labels, reset names, and the BPMP
-  firmware bus property. [Local Tegra264 DTSI]( /home/sasha/linux-
-  cve/arch/arm64/boot/dts/nvidia/tegra264.dtsi:4293)
-- **Phase 3.** Ran line-limited blame, path-limited file and author
-  histories, a property-origin search, and `merge-base --is-ancestor`
-  checks against release tags and local `HEAD`. Read the adjacent cells
-  patch and the Tegra maintainer entry. [Tegra
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:26866)
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms, then
-  read all seven messages in the saved thread. Direct Lore web requests
-  failed. The `b4` retrieval succeeded, and targeted archive queries
-  supplied the stable-list search results. The separate Thor board
-  listing corroborated BPMP bus 5.
-- **Phase 5.** Semcode was unavailable. Traced OF platform creation,
-  alias lookup, both Tegra probes, I2C registration, and `i2c-dev` by
-  source inspection. Checked sibling Tegra DTS aliases. [BPMP
-  probe](/home/sasha/linux-cve/drivers/i2c/busses/i2c-tegra-bpmp.c:299)
-  · [MMIO probe](/home/sasha/linux-
-  cve/drivers/i2c/busses/i2c-tegra.c:2349) · [I2C alias
-  lookup](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:1685)
-- **Phase 6.** Verified the tag and Makefile version, dry-ran the patch,
-  then applied it to a temporary copy of the `HEAD` sources. Compiled
-  the P3971 and P4071 board DTBs before and after. The auxiliary
-  `fdtget` build and an initial text-decoding check failed, so I
-  compared the binary DTB node and property records directly. Both
-  comparisons passed with exactly 16 alias additions and zero other
-  differences. The checkout’s DTSI was unchanged. [Local DTB
-  targets](/home/sasha/linux-cve/arch/arm64/boot/dts/nvidia/Makefile:39)
-- **Phase 7.** Checked the file scope, `MAINTAINERS`, and the latest 20
-  path-limited NVIDIA DTS commits.
-- **Phase 8.** Checked controller status in both DTBs, the driver
-  Kconfig entries, the dynamic allocation bound, and how `i2c-dev` opens
-  an adapter by minor number. These establish the conditional
-  renumbering risk. [Dynamic allocation bound](/home/sasha/linux-
-  cve/drivers/i2c/i2c-core-base.c:2122) · [Userspace
-  interface](/home/sasha/linux-cve/Documentation/i2c/dev-
-  interface.rst:26)
-- **Phase 9.** Compared the verified scope, build results, user-visible
-  behavior, and compatibility risk with the local stable rules and the
-  requested existing-hardware DT exception. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9)
+## Phase 4: Mailing list
+
+**Step 4.1.**
+- `b4 dig` found v1 (Josef's 4-patch set), v2 (11 patches) and v3 (12
+  patches). The applied version is v3 10/12.
+- Jens applied all 12 on 2026-10-15.
+- Changelog for v2: "kublk: stop a batch thread when PREP_IO_CMDS is
+  aborted, instead of asserting and leaving `kublk add` waiting forever
+  (Josef)".
+- No NAKs. No stable nomination for this patch specifically.
+
+**Step 4.2.** Posted to linux-block and handled by Jens. Reviewed in
+practice by Josef.
+
+**Step 4.3.** Josef's report (2026-10-05, the Closes: link) ran the
+series with KASAN and lockdep. His point 1: with the STOPPING check, a
+batch PREP racing STOP_DEV completes with -ENODEV. kublk asserts, the
+daemon aborts before writing the start eventfd, and the parent of `kublk
+add` hangs in `eventfd_read()` forever. His ADD vs STOP_DEV/DEL_DEV race
+script "hangs on the first or second iteration with -b". He gave his
+Tested-by "with kublk fixed for 1". So the reporter made the kublk fix a
+condition of testing the kernel change.
+
+**Step 4.4.** This is one patch of the series. The parts of the series
+it depends on (patch 7) are already in this tree.
+
+**Step 4.5.** A lore search found only v2, v3 and the 7.4 pull. Nothing
+on the stable list.
+
+## Phase 5: Code semantics
+
+**Steps 5.1–5.3.**
+- Call chain: `ublk_batch_compl_commit_cmd()` ← `ublk_batch_compl_cmd()`
+  ← CQE reaping in each kublk I/O thread, during batch-mode setup and
+  I/O.
+- The thread posts `ready` before PREP (`kublk.c:1081`). The main thread
+  then calls START_DEV.
+- With the fix, START_DEV gets -EBUSY, the code goes to `fail_start`,
+  and the parent receives the error.
+
+**Step 5.4.** You reach it by running `kublk add -b` while a
+STOP_DEV/`kublk del` is issued at the same moment. The test suite itself
+is the only user.
+
+**Step 5.5.** It matches the existing FETCH failure handling in the same
+file.
+
+## Phase 6: This tree (v7.3.6)
+
+**Step 6.1.**
+- `git describe` gives v7.3.6.
+- The buggy assert is present.
+- The kernel behaviour that triggers it is present via 301e34ccf9a63.
+- So this tree has the mismatch.
+
+**Step 6.2.** It applies cleanly (`git apply --check` passes).
+
+**Step 6.3.** No other fix for this is in the tree.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Selftests for ublk (block). This is peripheral; it only
+matters to people running the ublk selftests or kublk.
+
+**Step 7.2.** Very active: 13 ublk commits in 7.3.y since v7.3.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Affects people running the ublk selftests or kublk in
+batch mode on 7.3.y.
+
+**Step 8.2.** Trigger: STOP_DEV racing a batch-mode `kublk add`. It is
+timing-dependent, but Josef hit it in one or two iterations. No test in
+7.3.y does this race explicitly (patch 11, which adds that test mode,
+isn't here). It needs privileges for ublk control.
+
+**Step 8.3.**
+- Failure: the test daemon aborts and the controlling `kublk add` hangs
+  forever, which also leaves the test harness stuck.
+- Severity: MEDIUM. It is a test-infrastructure hang, not a kernel
+  crash.
+
+**Step 8.4.** The benefit is small but real: it keeps the selftest tool
+in this tree matching the kernel behaviour this tree ships. The risk is
+essentially zero, because no kernel code changes and the patch is 10
+lines in a selftest. The ratio is favourable.
+
+## Phase 9: Decision
+
+**Step 9.1.**
+- For:
+  - It fixes a hang in kublk that only exists because a Cc: stable
+    kernel fix (c8b349f9daf6d) was backported to this tree.
+  - The reporter required it alongside that kernel fix.
+  - It is tiny, copies an existing pattern, applies cleanly and needs
+    nothing else.
+  - It touches no kernel code.
+- Against:
+  - Test-only.
+  - Needs a deliberate STOP_DEV-vs-add race; no in-tree 7.3.y test does
+    that race.
+- Unresolved: I did not run the selftests on 7.3.6.
+
+**Step 9.2.**
+1. Obviously correct: PASS. It is the same pattern as the FETCH failure
+   path.
+2. Real bug: PASS. Josef reproduced the hang.
+3. Important: PASS as a selftest fix. It is a permanent hang of the test
+   tool after a stable kernel change; it is not a kernel crash.
+4. Small: PASS (+10/−3, one file).
+5. No new features: PASS.
+6. Applies to this tree: PASS.
+
+**Step 9.3.** It is in the selftest-fix category: it keeps the in-tree
+selftests in step with kernel behaviour backported to this tree.
+
+**Step 9.4.** YES.
+
+## Verification
+- [Phase 1] Read the full commit (9703575564aa7 in origin/master,
+  v7.4-rc5) and its tags.
+- [Phase 2] Diff touches only `ublk_batch_compl_commit_cmd()`. Confirmed
+  `ublk_assert` calls `assert()` (`utils.h:125`), and FETCH failures
+  already set `UBLKS_T_STOPPING`.
+- [Phase 3] Blame on the assert gives d468930a019df (for-7.0 merge).
+  `git log v7.3..HEAD` shows 301e34ccf9a63 = upstream c8b349f9daf6d is
+  in 7.3.y. Commits 7bf71ecab1c22, cdf6e5de86a91 and bcab0b98566b8 are
+  not in it.
+- [Phase 3] Kernel side in this tree: `__ublk_fetch()` returns ABORT on
+  STOPPING (`ublk_drv.c:3356`), batch PREP calls it (`ublk_drv.c:3813`),
+  START_DEV returns -EBUSY on STOPPING (`ublk_drv.c:4657`).
+- [Phase 4] `b4 dig -a`: v1/v2/v3 found. Saved and read the v3 thread:
+  cover letter, patch 10, and Jens's "Applied" mail listing all 12 SHAs.
+- [Phase 4] `lei q` fetched Josef's Closes: message, describing the
+  assert, the abort and `kublk add` stuck in `eventfd_read()`. His
+  Tested-by was conditional on the kublk fix.
+- [Phase 4] `lei q` on the subject found only v2, v3 and the 7.4 pull.
+  No stable-list discussion.
+- [Phase 5] Read `__ublk_io_handler_fn()`, `ublk_thread_is_done()` and
+  the START_DEV failure path in `kublk.c` to confirm the clean-stop
+  flow.
+- [Phase 6] `git apply --check` of the upstream diff on v7.3.6 succeeds.
+- [Phase 6] grep of the 7.3.y test scripts: no test races STOP_DEV
+  against `add -b`.
+- UNVERIFIED: did not build or run the ublk selftests on this tree.
 
 **YES**
 
- arch/arm64/boot/dts/nvidia/tegra264.dtsi | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ tools/testing/selftests/ublk/batch.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/nvidia/tegra264.dtsi b/arch/arm64/boot/dts/nvidia/tegra264.dtsi
-index 3a8fc61949847..26994402a2682 100644
---- a/arch/arm64/boot/dts/nvidia/tegra264.dtsi
-+++ b/arch/arm64/boot/dts/nvidia/tegra264.dtsi
-@@ -14,6 +14,25 @@ / {
- 	#address-cells = <2>;
- 	#size-cells = <2>;
+diff --git a/tools/testing/selftests/ublk/batch.c b/tools/testing/selftests/ublk/batch.c
+index 00957d55c4494..625a9c32a80b1 100644
+--- a/tools/testing/selftests/ublk/batch.c
++++ b/tools/testing/selftests/ublk/batch.c
+@@ -410,9 +410,16 @@ static void ublk_batch_compl_commit_cmd(struct ublk_thread *t,
+ {
+ 	unsigned short buf_idx = user_data_to_tag(cqe->user_data);
  
-+	aliases {
-+		i2c0 = &i2c0;
-+		i2c1 = &i2c1;
-+		i2c2 = &i2c2;
-+		i2c3 = &i2c3;
-+		i2c4 = &i2c4;
-+		i2c5 = &{/bpmp/i2c};
-+		i2c6 = &i2c6;
-+		i2c7 = &i2c7;
-+		i2c8 = &i2c8;
-+		i2c9 = &i2c9;
-+		i2c10 = &i2c10;
-+		i2c11 = &i2c11;
-+		i2c12 = &i2c12;
-+		i2c14 = &i2c14;
-+		i2c15 = &i2c15;
-+		i2c16 = &i2c16;
-+	};
-+
- 	reserved-memory {
- 		#address-cells = <2>;
- 		#size-cells = <2>;
+-	if (op == _IOC_NR(UBLK_U_IO_PREP_IO_CMDS))
+-		ublk_assert(cqe->res == 0);
+-	else if (op == _IOC_NR(UBLK_U_IO_COMMIT_IO_CMDS)) {
++	if (op == _IOC_NR(UBLK_U_IO_PREP_IO_CMDS)) {
++		/* e.g. UBLK_IO_RES_ABORT after STOP_DEV: stop like a FETCH */
++		if (cqe->res < 0) {
++			ublk_dbg(UBLK_DBG_IO_CMD, "%s: prep failed %d\n",
++				 __func__, cqe->res);
++			t->state |= UBLKS_T_STOPPING;
++		} else {
++			ublk_assert(cqe->res == 0);
++		}
++	} else if (op == _IOC_NR(UBLK_U_IO_COMMIT_IO_CMDS)) {
+ 		int nr_elem = user_data_to_tgt_data(cqe->user_data);
+ 
+ 		ublk_assert(cqe->res == t->commit_buf_elem_size * nr_elem);
 -- 
 2.53.0
 
