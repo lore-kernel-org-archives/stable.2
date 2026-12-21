@@ -1,62 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874376;
-	b=MWvajQz/Nz7rOV0/pBcR4HVmW6Vl1bNi+byqphucCgC5lVp0BQ7WtIyGNTCKu4T00/oq
-	 sEWhUG/DGuYKNIdcRvPrCaj8fY5LZOm3iRTCjvAAoh0PrTY7R9ZQP0hB6Z/iyjS8mdRhl
-	 Cee784KXiwF8frrX1xQmhzmMxPMBjMXQ/Wz7Rar5Hxx0nr4Fn8XslN97DS+5LB36aZa+k
-	 c1xzXR5QKBkYKuYiDuUpeDn/UKYVO860AoLyQPOtu+vFl/mix06hFkdOAmAtzjhEA8ZuX
-	 ZPMAojH3EudLU6LklGwz3OjVzqVTVLq+pw7EdrL9Kme+F79PcJ07U8/+lJpst1iGBNg==
+	t=1797874380;
+	b=0BWATRlWbZq5ai0MoAjbOxf/vFBhgXZMCGQVWkJ6hOZ64pCFC48BlpTHA376swPc5nmy
+	 +M+CQIKyePIVLeEjPWoQF9uo+3whws62frq81MIDujpuCGeEawBbdEwA0bnwjXw2Iyt4W
+	 zkREzoYaHI/+j8JiY9aOTEdQ1VmmnUfk0KDb6FHntkCv3VOKgFp581EX7nDkEfZZm+GO+
+	 A8Bbus6ziEqz6q7+E+Oo86jwdewUCoLpMrqPThWOQio158hXQBhZfOx5pu0XOBiNb8vuM
+	 8h3F7Ac1MBqP9BX2aKZJIgeHZNHpTvGaUZkTTdtGX1GPUi5WzRTuyU0sOngDISobobQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874380;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=sjmAnSRHgZljL4LUTRObCQ3Mg33+SMym/rx4HhvFQuM=;
-	b=yd5s7PmCvewokOLml2KdCyJjQdWrC8Ekya2458dRmQNtTyzsC18IQgYTO4CqF5/Uijtk
-	 aaNintGQMLrrTPHdNaCxU81MfcQoecExPrYvzmQijb34YBg1jG0EMoHB1QTGx4lqMhShl
-	 PSvgrXVYGOVi8hTS0NySo2uio2J/6NQDTO5rrYkMitt0B+UOE4gq340WPKFL8xvzDuOKK
-	 BVTCihnaHBu2HKOrwM09kFgl+6fm3lTPKwfWCu6yyMltIwdANyL7AD4GecPlzra0a1lcR
-	 czPBYPBxx7ZirupwE11NdXvSLKuT3Wz/FGR9tcBB+QPlqoljWOEfhVe2kK3qbAdfehQ==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=PcKjupKeXF4Z9cyMmvCfeMfJHmGAg4hXmqbdY2RLCXU=;
+	b=SpqQ9oenvOqYkdaZu+cDJ2A/0rszU5mkaQmiIQbFYTO5JM9lWZA8ATPEjLI6QIQYTIVU
+	 L1LrVlWiWYvrviAKJuxLVEfl4BCYMzxi8bisFGfWjNNa9PG/ZzrVRXSvjY7RoSBvvWHhp
+	 1CI4a4LZxjArYuwPq7YjEVu3+aqtesWPYtRdcf1k833tA61gqC/phX7KXSL1FY7+evLio
+	 XhYtHyaxfpxXUPAT+fqr4uHr3SHDT9rRCvOLklRG373k3D1PFLdvsUsfTZBECfSubXtFZ
+	 368cyK0gLbsYByJuGokkKfHrqnvD9MnpuZRsuB1omdCdk5gE10zuNbBADtncTauf6dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKS3hOvS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgGg3AfQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2051E607C08E;
-	Mon, 21 Dec 2026 17:32:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B98F9607C0B7;
+	Mon, 21 Dec 2026 17:33:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKS3hOvS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A5CD1F000DA;
-	Mon, 21 Dec 2026 17:32:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgGg3AfQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 856191F000DA;
+	Mon, 21 Dec 2026 17:32:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874375;
-	bh=sjmAnSRHgZljL4LUTRObCQ3Mg33+SMym/rx4HhvFQuM=;
+	s=k20260515; t=1797874380;
+	bh=PcKjupKeXF4Z9cyMmvCfeMfJHmGAg4hXmqbdY2RLCXU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NKS3hOvSZLTqcR2AW4tdOQBs5xhxw4PJ9/k/udgnLS5AYDCkaqcYxyP1qkTnObCN7
-	 Siaw1tpqhZgFe1Mk+V+/TDt/HNlXVhUyDBHtJsW6YsIRbUNBOXyCXuhr0VXoHjh2vh
-	 LxhE7oyK4V33dA9j3kOYzBhTh4XkMVuU3xZCr0ocYiwvjDnnjv8Cy9GvAbdjG66w4H
-	 4eGWYX6C5pVKGDzArvcwX3UWJDJl7Dq0w1nTPLZdeaU5r86d5OWSi/YfSDEfG20cdO
-	 TnipLwEp2gCilQcxvRWTTbw3rcIaIXJcaNLUcI/+adK39sfbRKqERvKszp53P3VbXY
-	 0Z4g/NCJ44QxQ==
+	b=lgGg3AfQAIezWa9zfIgZgobTEoCQQm7+IoBIP5nnlnBJOUU4QF4rEtvRxFO1TMTWp
+	 IJraW7Wutf8kzjwkkR+VdvB/kRGQn73Yd/kJR1fY21u3mURVUzptJtGoRZNGZLKs1w
+	 cwmElRhY4WmPR7oupAkJezHm5e0D/pdXz+HaJZqFJDUVsxRGHTD/wjb+9WINNwCTVd
+	 NUY5NP2LPhwDLKI8NoK9wAb6SJd0duY5YOev8Qtb+rmsoAdwJ2UTikceXn5jrw1GWp
+	 axqL4vmyfGBg0We4fafv6MGgW4hyDQxBFBgiOXpRO0zDCDF+6Rs8sS+03I8dF1e3VJ
+	 umL74qWGZGEfw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Svyatoslav Ryhel <clamor95@gmail.com>,
-	Mikko Perttunen <mperttunen@nvidia.com>,
-	Thierry Reding <treding@nvidia.com>,
+Cc: Alex Hung <alex.hung@amd.com>,
+	Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>,
+	George Zhang <george.zhang@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	robh+dt@kernel.org,
-	krzysztof.kozlowski+dt@linaro.org,
-	thierry.reding@gmail.com,
-	jonathanh@nvidia.com,
-	devicetree@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ARM: tegra: tf701t: Add core-supply to PMC node
-Date: Mon, 21 Dec 2026 11:59:03 -0500
-Message-ID: <20261221171316.1184659-628-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Select KUnit helpers
+Date: Mon, 21 Dec 2026 11:59:05 -0500
+Message-ID: <20261221171316.1184659-630-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,185 +77,328 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Svyatoslav Ryhel <clamor95@gmail.com>
+From: Alex Hung <alex.hung@amd.com>
 
-[ Upstream commit abe9ba7d3808d6d82bb1a823902d43f43d54de3a ]
+[ Upstream commit 7c23fe74a152ea0fa0791e134d27c4a13cd8636c ]
 
-Add required core supply to Tegra PMC node.
+[WHAT]
+DRM_KUNIT_TEST_HELPERS has no prompt, so it can only be turned on by a
+select.  DRM_AMD_DC_KUNIT_TEST merely depended on it, which forced the
+amdgpu_dm KUnit config to enable CONFIG_DRM_KUNIT_TEST as well and drag
+in the entire core DRM test suite.
 
-Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
-Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
-Signed-off-by: Thierry Reding <treding@nvidia.com>
+[HOW]
+Select DRM_KUNIT_TEST_HELPERS from DRM_AMD_DC_KUNIT_TEST, matching what
+DRM_KUNIT_TEST and DRM_TTM_KUNIT_TEST already do, and drop
+CONFIG_DRM_KUNIT_TEST from the amdgpu_dm kunitconfig.  The amdgpu_dm
+tests now build standalone and a run executes only the amdgpu_dm suites.
+
+Assisted-by: Copilot:Claude-Opus-5
+Reviewed-by: Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>
+Signed-off-by: Alex Hung <alex.hung@amd.com>
+Signed-off-by: George Zhang <george.zhang@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "ARM: tegra: tf701t: Add core-supply to PMC node"
-(abe9ba7d3808d) go into 7.3.y?
+I recommend backporting `7c23fe74a152` to the checked-out **v7.3.6**
+tree. I reproduced a configuration regression: when the core DRM tests
+are disabled, KUnit rejects the requested AMD display test
+configuration. With the patch, the same configuration passes, and both
+the DRM helper and an AMD test that uses it compile. The benefit is
+specific to developers and CI building these tests.
 
-Yes. Without this one line, PMC probe fails on the ASUS TF701T, and that
-breaks most devices on the board in 7.3.y.
+### Phase 1 — Commit message
 
-**The problem.** This tree (v7.3.6) has commit 4cc90d4c043e ("ARM:
-tegra: Configure Tegra114 power domains", in mainline since v7.2). It
-added a `core-domain` node to the Tegra114 PMC. The PMC driver then
-looks up a `core` regulator for that domain, and probe fails when the
-supply is missing. Mikko's follow-up fa9ac42208aa added `core-supply` to
-Dalmore, SHIELD and TN7, and is already in this tree as 5df65669c2b21.
-On the list, Mikko wrote: *"This skips TF701T since there is already a
-patch on the mailing list for it."* This candidate is that patch. In
-this tree, tf701t is the only Tegra114 board without `core-supply`.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `drm/amd/display`, verb `Select`. The AMD display tests
+should enable their required DRM KUnit helpers directly. |
+| 1.2 Tags | `Assisted-by: Copilot:Claude-Opus-5` · `Reviewed-by:
+Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>` · `Signed-off-by: Alex
+Hung <alex.hung@amd.com>` · `Signed-off-by: George Zhang
+<george.zhang@amd.com>` · `Tested-by: Dan Wheeler
+<daniel.wheeler@amd.com>` · `Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>`. No `Fixes`, `Reported-by`, `Acked-by`,
+`Link`, or stable `Cc` trailer. |
+| 1.3 Body | The helper has no Kconfig prompt. The AMD tests depend on
+it, so the shipped fragment enables the core DRM tests to select it. The
+author reports that the change permits an AMD-only test run. The message
+names no affected release and describes no crash or compiler diagnostic.
+|
+| 1.4 Hidden fix | This corrects a build-configuration bug. Removing
+just the core-test setting on v7.3.6 makes KUnit report that the
+requested AMD tests and helpers are missing. |
 
-## Phase 1: Commit message
-- **1.1 Subject.** Record: [ARM: tegra: tf701t] [Add] the required core-
-  supply to the PMC node. It reads like a feature, but it completes a
-  regression fix.
-- **1.2 Tags.** Record: SoB from Svyatoslav Ryhel (the board
-  maintainer), Reviewed-by from Mikko Perttunen (NVIDIA), SoB from
-  Thierry Reding (Tegra maintainer). No Fixes:, Reported-by:, Link: or
-  Cc: stable.
-- **1.3 Body.** Record: one line, "Add required core supply to Tegra PMC
-  node". It doesn't describe a symptom.
-- **1.4 Hidden fix?** Record: yes. It is the tf701t half of
-  fa9ac42208aa, which carries `Fixes: 4cc90d4c043e`.
+### Phase 2 — Diff
 
-## Phase 2: Diff
-- **2.1 Scope.** Record: one line added to one file, in the
-  `pmc@7000e400` node.
-- **2.2 Behavior change.** Record: before,
-  `devm_pm_opp_set_regulators(pmc->dev, {"core"})` fails because the OPP
-  core uses `regulator_get_optional()` (`drivers/opp/core.c:2262`) and
-  there is no supply. That fails `tegra_pmc_core_pd_add()`
-  (`drivers/soc/tegra/pmc.c:1476`), then `tegra_powergate_init()`, then
-  PMC probe (`pmc.c:3144-3146`). After, the supply resolves to
-  `vdd_core` (palmas smps45, defined at line 1457 of the same file).
-- **2.3 Bug type.** Record: a DT hardware-description fix for a missing
-  required property, which causes probe failure.
-- **2.4 Quality.** Record: obviously correct. It is identical in form to
-  fa9ac42208aa, and the label already exists. Regression risk is close
-  to zero and limited to one board.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | AMD display `Kconfig` changes by +2/−1 and
+`amdgpu_dm/tests/.kunitconfig` by +0/−1. Total +2/−2. No C function
+changes. |
+| 2.2 Hunk behavior | The first hunk moves `DRM_KUNIT_TEST_HELPERS` from
+`depends on` to `select`. The AMD test still requires DC, KUnit and
+debugfs. The second hunk removes `CONFIG_DRM_KUNIT_TEST=y` from the
+fragment and retains the helper request. |
+| 2.3 Mechanism | A fragment cannot turn on this promptless helper
+merely by assigning it `y`. The new `select` supplies the missing
+relationship. The helper's own dependencies are satisfied: the enclosing
+menu requires DRM, and the AMD test requires KUnit. |
+| 2.4 Quality and risk | The change is confined to test configuration,
+follows the existing core DRM and TTM pattern, and changes no driver
+function or userspace API. Regression risk is low. [AMD test
+option](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/Kconfig:68) ·
+[DRM helper and test options](/home/sasha/linux-
+cve/drivers/gpu/drm/Kconfig.debug:53) |
 
-## Phase 3: Git history
-- **3.1 Blame.** Record: the pmc node is old. The breakage comes from
-  4cc90d4c043e, which is in v7.2 and v7.3, so in this tree.
-- **3.2 Fixes target.** Record: the implied target 4cc90d4c043e is in
-  this tree. The sibling fix fa9ac42208aa is also here as 5df65669c2b21.
-- **3.3 Related changes.** Record: this is patch 2/10 of "ARM: tegra:
-  tf701t: Add new features" v3. Patch 1/10 (dbfca36538f00, DFLL) is not
-  in this tree, but the two patches are independent.
-- **3.4 Author.** Record: Svyatoslav Ryhel wrote both 4cc90d4c043e and
-  the tf701t DT.
-- **3.5 Dependencies.** Record: none. `git apply --check` of
-  abe9ba7d3808d on v7.3.6 passes cleanly.
+### Phase 3 — Git history
 
-## Phase 4: Mailing list
-- **4.1 Thread.** Record: `b4 dig` found v1 (2026-06-04), v2
-  (2026-07-21) and v3 (2026-07-31). The applied patch is v3 02/10. No
-  NAKs; the author asked Thierry to pick the series.
-- **4.2 Reviewers.** Record: Mikko Perttunen reviewed it, and the DT
-  maintainers, the Tegra maintainers and the linux-tegra list were Cc'd.
-- **4.3 Bug report.** Record: the fa9ac42208aa thread confirms the
-  problem. Mikko says core-supply "is required" after 4cc90d4c043e and
-  that tf701t was skipped only because this patch was pending.
-  Svyatoslav tested it on TN7.
-- **4.4 Series.** Record: the other nine patches are new features (DFLL,
-  EMC, thermal and so on) and are not needed here.
-- **4.5 Stable list.** Record: my `lei` search for stable discussion
-  returned nothing relevant. The query was malformed, so this is
-  unverified.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `d28859a47058e` introduced the AMD test option.
+`2da6b0b28f87c` later added the colorop tests, the helper dependency,
+and the core-test workaround. The latter commit first appears in the
+v7.2 release cycle and is an ancestor of this checkout. |
+| 3.2 Introducing commit | There is no `Fixes` trailer. Inspecting the
+blame result independently confirmed that the colorop test needed a mock
+DRM device and introduced both lines involved in the regression. |
+| 3.3 File history | Subsequent changes to these files enabled warnings
+as errors, adjusted the stack-frame warning limit, and added DCE
+configuration. The helper dependency and workaround persisted through
+HEAD. |
+| 3.4 Author | Alex Hung authored the introducing change and multiple
+AMD display KUnit changes, including colorop and connector tests. The
+local `MAINTAINERS` entry names Harry Wentland and Leo Li as AMD Display
+Core maintainers. |
+| 3.5 Prerequisites | The suite, helper, and Kbuild rules all exist
+locally. Although submitted in a series, this patch applies and resolves
+the configuration independently. |
 
-## Phase 5: Code semantics
-- **5.1 Code involved.** Record: DT only. The consumer is
-  `tegra_pmc_core_pd_add()`.
-- **5.2 Callers.** Record: `tegra_powergate_init()` calls it from
-  `tegra_pmc_probe()`, so it runs on every boot.
-- **5.3 Callees.** Record: `devm_pm_opp_set_regulators()` calls
-  `regulator_get_optional()`.
-- **5.4 Reach.** Record: `tegra114.dtsi` has about 15 nodes with `power-
-  domains = <&pd_core>` (PWM, I2C, SPI and others), and the powergates
-  are registered after the core domain. If PMC probe fails, none of
-  those genpd providers exist.
-- **5.5 Similar cases.** Record: Dalmore, roth and tn7 were fixed the
-  same way. tf701t is the last one.
+### Phase 4 — Mailing lists
 
-## Phase 6: This tree
-- **6.1 Bug present?** Record: yes. Tree is v7.3.6, 4cc90d4c043e is
-  present, `tegra114_pmc_soc.supports_core_domain = true`, and tf701t
-  has no `core-supply`.
-- **6.2 Backport difficulty.** Record: applies cleanly with an offset.
-- **6.3 Already fixed?** Record: only the sibling boards
-  (5df65669c2b21). tf701t is still broken.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | George Zhang posted the matching diff
+on September 16 as patch 11/64. The AMD archive subject search found one
+posting. The thread shows zero direct replies to patch 11 and no patch-
+specific objection or stable nomination. [Original
+submission](https://lore.kernel.org/amd-
+gfx/20260916175301.368306-12-george.zhang@amd.com/) · [Archived
+thread](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260916175301.368306-64-george.zhang@amd.com/T/) |
+| 4.2 Review and testing | The post went to `amd-gfx` and copied both
+listed DC maintainers, reviewer Bhawanpreet Lakha, and tester Dan
+Wheeler. Wheeler reported testing the series on two APU and two
+discrete-GPU systems. That report documents series-level display
+testing. [Series test report](https://www.mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg151754.html) |
+| 4.3 Bug report | The commit provides no separate report or reporter.
+The posting describes the configuration problem. The number of affected
+users is unknown. |
+| 4.4 Series context | The batch included display fixes and test
+changes. Patch 10 changes `dmub_replay`, and patch 12 consolidates
+blending tests. Neither is required for the configuration fix tested
+here. [Series cover letter](https://mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg151503.html) |
+| 4.5 Stable discussion | A stable-archive subject search from September
+1 through November 27 returned zero matches. Discussion under another
+subject remains unverified and does not affect the verdict. |
 
-## Phase 7: Subsystem
-- **7.1** Record: ARM Tegra board DT. Peripheral, affects one device.
-- **7.2** Record: actively developed by the board maintainer.
+### Phase 5 — Code semantics
 
-## Phase 8: Impact and risk
-- **8.1 Who.** Record: ASUS TF701T owners.
-- **8.2 Trigger.** Record: every boot.
-- **8.3 Severity.** Record: PMC probe failure, which loses the core and
-  powergate power domains, so dependent devices never probe. HIGH for
-  that board; it's a boot-level regression that started in v7.2. The
-  exact list of devices lost on real hardware is unverified.
-- **8.4 Risk vs benefit.** Record: one DT line that only affects tf701t,
-  so risk is minimal. Benefit is high for that board.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | No functions are added or modified. The affected entry
+points are the Kconfig option and the KUnit fragment. |
+| 5.2 Consumers | The AMD display Makefiles use
+`CONFIG_DRM_AMD_DC_KUNIT_TEST` to include the tests. The DRM tests
+Makefile gates `drm_kunit_helpers.o` and the core DRM test objects
+separately. [AMD test objects](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/tests/Makefile:14) · [DRM test
+objects](/home/sasha/linux-cve/drivers/gpu/drm/tests/Makefile:3) |
+| 5.3 Helper use | The AMD colorop test calls
+`drm_kunit_helper_alloc_device()`,
+`__drm_kunit_helper_alloc_drm_device()`, and
+`drm_kunit_helper_create_primary_plane()`. This verifies why the AMD
+tests need the helper object. [Colorop test](/home/sasha/linux-cve/drive
+rs/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_colorop_test.c:186) |
+| 5.4 Reachability | A developer or CI job supplies the fragment to
+`kunit.py`, which runs `olddefconfig` and checks that the generated
+configuration satisfies the request. The failure occurs during that
+check, before kernel compilation, device probe, or a userspace graphics
+operation. [KUnit configuration validation](/home/sasha/linux-
+cve/tools/testing/kunit/kunit_kernel.py:281) |
+| 5.5 Similar patterns | Core DRM and TTM KUnit already select this same
+helper. VC4 and Xe also have helper selectors, so the core DRM suite is
+specifically the shipped AMD fragment’s workaround. |
 
-## Phase 9: Synthesis
-- **For:** it completes a fix whose sibling is already in this tree, it
-  fixes a regression present in this tree, it is one line, the
-  maintainer reviewed it, it applies cleanly, and the DT-fix exception
-  covers it.
-- **Against:** the commit message doesn't describe the failure, and it
-  came in through a feature series.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Fixes a real bug: PASS.
-  3. Important: PASS (probe or boot failure on the board).
-  4. Small: PASS (1 line).
-  5. No new feature: PASS.
-  6. Applies: PASS.
-- **Exception category:** DT fix for existing hardware.
+### Phase 6 — Local applicability
 
-## Verification
-- [Phase 1] Read the upstream commit abe9ba7d3808d (on origin/master):
-  tags as listed above.
-- [Phase 2] `pmc.c:1461-1497`: a missing supply makes
-  `tegra_pmc_core_pd_add` fail through `dev_err_probe`. `pmc.c:3144`
-  propagates that to probe failure. `opp/core.c:2262` uses
-  `regulator_get_optional`.
-- [Phase 3] `git describe` shows v7.3.6. `merge-base` shows 4cc90d4c043e
-  is in v7.2 and v7.3. 5df65669c2b21 is the backport of fa9ac42208aa and
-  covers only dalmore, roth and tn7. dbfca36538f00 is not in this tree.
-- [Phase 4] `b4 dig -a`: v1, v2 and v3, applied version is v3 02/10. In
-  the fa9ac42208aa thread, Mikko says he skipped TF701T because of this
-  patch.
-- [Phase 5] `grep` in `tegra114.dtsi`: the `pd_core` consumers and the
-  `core-domain` node are present.
-- [Phase 6] `grep core-supply` on the tegra114 boards: only tf701t has
-  0. `vdd_core` is defined at line 1457. `git apply --check` passes.
-- UNVERIFIED: I didn't do a dtb build, the stable-list `lei` search was
-  malformed, and I couldn't confirm on hardware which devices fail.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` identifies `v7.3.6` at
+`1a0388846138`. Both the dependency and its workaround are present. |
+| 6.2 Backport difficulty | Clean apply. Both local file blobs match the
+candidate’s parent exactly, and `git apply --check` passes for both
+hunks. |
+| 6.3 Equivalent fix | The local source still uses `depends on`. Path-
+limited history showed no replacement fix, and local KUnit configuration
+reproduced the failure. |
+
+The three UML configuration runs gave these results. `n` means the
+option was disabled in the generated configuration.
+
+| v7.3.6 configuration | AMD DC tests | DRM test helpers | Core DRM
+tests | `kunit.py config` |
+|---|---:|---:|---:|---|
+| Shipped fragment | `y` | `y` | `y` | Pass |
+| Focused fragment, original Kconfig | `n` | `n` | `n` | Fail |
+| Same focused fragment, patched Kconfig | `y` | `y` | `n` | Pass |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** subsystem, AMD DRM Display Core. The
+affected operation is narrower than the driver: configuring its KUnit
+tests. |
+| 7.2 Activity | The latest 20 local display commits include tracing,
+display timing, writeback, and link-encoder changes. The subsystem is
+active. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Developers and CI jobs building AMD display
+KUnit tests independently. |
+| 8.2 Trigger | Request the AMD tests with their normal prerequisites
+enabled and no other selector enabling the helper. This is
+deterministic. An unprivileged developer can encounter it while
+configuring a build. |
+| 8.3 Severity | **LOW** overall. The focused configuration fails
+validation, while the shipped workaround configures successfully and
+includes the core DRM suite. The investigation found no runtime display
+failure. |
+| 8.4 Risk versus benefit | The benefit is restoring an independently
+selectable test suite. Risk is low given the satisfied helper
+dependencies, two-file scope, successful configuration check, and
+targeted compilation. |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** The case for backporting is a reproduced configuration
+regression, an identified introducing commit in local history, an exact-
+context patch, and successful compilation of a helper and its consumer.
+The case against is the limited audience and a working, broader test
+configuration. A complete local kernel link and KUnit suite run remain
+unverified.
+
+**9.2 Record:** The stable criteria applied to this checkout are below.
+[Local stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:7)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Helper prerequisites hold. The
+same focused fragment fails before and passes after. Two representative
+objects compile. |
+| Real bug affecting users | PASS | KUnit rejects the requested AMD-only
+configuration on v7.3.6. |
+| Important issue or qualifying exception | PASS | Reproducible build-
+configuration failure under the stated Kconfig dependency exception.
+Runtime severity is low. |
+| Small and contained | PASS | Two insertions and two deletions across
+two test-configuration files. |
+| No new features or APIs | PASS | The change connects an existing suite
+to its existing helper. |
+| Applies to this checkout | PASS | Both preimages match, and the apply
+check passes. |
+
+**9.3 Record:** Build fix, specifically a Kconfig dependency correction.
+
+**9.4 Record:** Backport the candidate to v7.3.6. It restores the
+focused configuration with no prerequisite patches or backport
+adjustments.
+
+### Verification
+
+- **Phase 1:** Matched the supplied subject and diff to upstream commit
+  `7c23fe74a152`. Read the complete commit body and trailers with `git
+  show`.
+- **Phase 2:** Checked both hunks and `--numstat`. Located the helper
+  definitions and sibling selectors in `drivers/gpu/drm/Kconfig.debug`
+  after an initial lookup at `ttm/Kconfig` found no such file.
+- **Phase 3:** Ran line-limited blame on both files, inspected
+  `2da6b0b28f87c`, and checked ancestry at the v7.1 and v7.2-rc1
+  boundary and at HEAD. Reviewed path-limited file, subject, and author
+  history and the AMD Display Core maintainer entry.
+- **Phase 4:** `b4 dig`, including `-a` and `-w`, returned server
+  errors. Direct web access to lore also failed. Recovered the posting,
+  recipients, thread, and test report from the archived mail. After
+  temporary-storage, cache-access, and quoting issues, the corrected
+  `lei` queries completed with one matching AMD posting and zero stable-
+  list subjects in the stated interval.
+- **Phase 5:** Semcode was unavailable. Traced the configuration through
+  KUnit validation, AMD and DRM Makefiles, and the colorop test’s helper
+  calls using local source searches.
+- **Phase 6:** Checked the kernel version, HEAD, both preimage blobs,
+  clean application, and target-file status. Initial sandbox reads hit
+  temporary-storage exhaustion and were retried. The configured source
+  tree also blocked the first out-of-tree Kconfig run. All three
+  comparison runs completed in a clean temporary source view.
+- **Phase 7:** Read the subsystem entry in `MAINTAINERS` and the latest
+  20 path-limited display commits.
+- **Phase 8:** Compared generated `.config` files and KUnit exit
+  statuses. The failing run named exactly the AMD test and helper
+  options as missing. An initial direct AMD object target missed its
+  include path. The retry through the driver’s `amdgpu/../display`
+  Kbuild path compiled both `amdgpu_dm_colorop_test.o` and
+  `drm_kunit_helpers.o` with core DRM tests disabled.
+- **Phase 9:** Checked the local stable rules against the reproduced
+  failure, patch size, test results, and applicability. A full suite
+  run, affected-user count, and differently titled stable discussions
+  were not used as evidence.
 
 **YES**
 
- arch/arm/boot/dts/nvidia/tegra114-asus-tf701t.dts | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/amd/display/Kconfig                      | 3 ++-
+ drivers/gpu/drm/amd/display/amdgpu_dm/tests/.kunitconfig | 1 -
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm/boot/dts/nvidia/tegra114-asus-tf701t.dts b/arch/arm/boot/dts/nvidia/tegra114-asus-tf701t.dts
-index e563beaa2bb1d..89f81642a0a79 100644
---- a/arch/arm/boot/dts/nvidia/tegra114-asus-tf701t.dts
-+++ b/arch/arm/boot/dts/nvidia/tegra114-asus-tf701t.dts
-@@ -1599,6 +1599,7 @@ pmc@7000e400 {
- 		nvidia,core-pwr-off-time = <2000>;
- 		nvidia,core-power-req-active-high;
- 		nvidia,sys-clock-req-active-high;
-+		core-supply = <&vdd_core>;
+diff --git a/drivers/gpu/drm/amd/display/Kconfig b/drivers/gpu/drm/amd/display/Kconfig
+index 617bc1932524a..a319680c329b1 100644
+--- a/drivers/gpu/drm/amd/display/Kconfig
++++ b/drivers/gpu/drm/amd/display/Kconfig
+@@ -67,7 +67,8 @@ config DRM_AMD_SECURE_DISPLAY
  
- 		/* Clear DEV_ON bit in DEV_CTRL register of TPS65913 PMIC  */
- 		i2c-thermtrip {
+ config DRM_AMD_DC_KUNIT_TEST
+ 	tristate "KUnit tests for the AMD DC display driver" if !KUNIT_ALL_TESTS
+-	depends on DRM_AMD_DC && KUNIT && DEBUG_FS && DRM_KUNIT_TEST_HELPERS
++	depends on DRM_AMD_DC && KUNIT && DEBUG_FS
++	select DRM_KUNIT_TEST_HELPERS
+ 	default KUNIT_ALL_TESTS
+ 	help
+ 	  This option enables KUnit tests for the AMD Display Core driver.
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/.kunitconfig b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/.kunitconfig
+index c7c8527dbb106..0c26c510f7a52 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/.kunitconfig
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/.kunitconfig
+@@ -6,7 +6,6 @@ CONFIG_DRM_AMD_DC=y
+ CONFIG_DEBUG_FS=y
+ CONFIG_DRM_AMD_DC_KUNIT_TEST=y
+ CONFIG_FW_LOADER=y
+-CONFIG_DRM_KUNIT_TEST=y
+ CONFIG_DRM_KUNIT_TEST_HELPERS=y
+ CONFIG_DRM_KMS_HELPER=y
+ CONFIG_DRM_TTM=y
 -- 
 2.53.0
 
