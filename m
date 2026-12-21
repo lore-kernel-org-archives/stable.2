@@ -1,60 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874571;
-	b=g5D65ookW+GEjvXcNMC8PtiH2qo7MH7OiOAb2QxrZtC11hG/6f8q2SF3ZXlRAIshOfhI
-	 5OFDosdIeXyDVLJtgaIVrJqqmR/rnabLsLHzDqfBw0pjaZyhlM5tr+OcFUEV8FC7ej6m7
-	 VmikvLU6yDKqvkDBjlJUxdIbZM3bcnnPaRkAtrPjmLZgfCG5I8CVPmGbQ1tm8B6htYHMf
-	 V8z7yD7cCAzQtISNU1IgklBkyfJa+U6uIxbEvlfCICn+cB7yNAlXqh1RnQjMFPXkMJzyJ
-	 ybJ4qjudKTuDgpXtQhsXX+2M6qY9aqFR9mks9t6pKNlcMOkPdCLZZIu9iFbvLYHpjYQ==
+	t=1797874577;
+	b=3nv/YY5oGlWtcdKssBjwIzLns7jtA0Pg1qbSGt2Lt+d3BroRPvZEi1uKkAPOibbthWiv
+	 f4fe5AYSlxEoTzGbAVk1xX4qdWrthMUWJpalVAuGYIGxE5hyPenMxe2+2kFVfzfEHd/V5
+	 G22+s3cm2b7hhdLoK232NEAa6/L9ko6wfx5nB24yD9hmpURqZmT5s6pRy65gO240OLyqy
+	 eUmj2X95Db0oC/H9p7phq80SIBeRPmDzNkoQZgl1oS2X1b3XQ0VGBfTrUt6D9BEUTPflh
+	 d2soNduWkRhfL978rag8DqR2xknXuYYqX3UzGkRzzDzppB5uF5rtvw3bhXJdH+cQ7DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874577;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=JEFCK3EURNqAM9u97SphSHqWjmgX74MNAURkUKs5rd8=;
-	b=fntOHNBYTup3HasjBLLYB/S63UPgxgPsUB1M24b0xm4TWsJ0pvp8arlfuiQPnDhDZgkj
-	 K6PhzmCrbwwIM6r1pK98ML4n8lHG8lR2AHq52NAy5BaQhWqWPiSQHV+u2Qs3Pz6oeQAGh
-	 2M4BgOSjNSlo7B9NDIzlC9Nwc0hxUm/NxwrpWTRqEAJyx/zrJFy4HyVf+EUnaANzjh3jL
-	 T07cmIEGpqbIDSVHItPqtHGqm3HPRL+vgfVXWSIAGIiGIfFUbE24ailAffQZo0gD8fFnD
-	 hFb3OWW1+/qrNWmgzuze9PxVs5PnQDE4zaak/Qg/PfyzkihB8LcTmeSDV3vbDC4c2Og==
+	bh=SRuJeKkRtyjKE1UHJOG4mcW9fUc6bEofyrg4vc7CpbY=;
+	b=ol0H5LPJWpBHgtadaw7x1m3ha1Y3vJTxfVejXnG8yPleS4nKuQhjZypNZYzX+6Jrge9+
+	 CL5sr1UOxe2pvIZHTREkrANEnZREdpwVcP/Cbhn+x3glNcEMC1tQ5BWEnW90x/jUdj/+8
+	 lI6clWkI8qjz/RxotCeQzHpEeMuGRUC+xo2tKxChsFJkal/h0XfoVFbtJ6Asvj3NP/tsS
+	 ZvjV7eDUexV0LQgVDFf7RuXcCT3OSoFd2RbRGple6Cg8gex0QtBOEpxS7K1+3kgCTWuTH
+	 8tvNzavKgol81s1n7TXOyHylH4SATIf8wYgFQtKALP4ypp6pK9HttluTrkJMtxabU0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ5IcvVx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4E8W2NQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A297612BBB9;
-	Mon, 21 Dec 2026 17:36:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F958612CC78;
+	Mon, 21 Dec 2026 17:36:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ5IcvVx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D4651F000DA;
-	Mon, 21 Dec 2026 17:36:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4E8W2NQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F73A1F000DD;
+	Mon, 21 Dec 2026 17:36:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874571;
-	bh=JEFCK3EURNqAM9u97SphSHqWjmgX74MNAURkUKs5rd8=;
+	s=k20260515; t=1797874576;
+	bh=SRuJeKkRtyjKE1UHJOG4mcW9fUc6bEofyrg4vc7CpbY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gQ5IcvVxLUClSU4rdURlL0l0w+SVFKmkJ7rWLYfANTe4uX9KSSRWlxDtYg15bthlS
-	 QKwWCTzhzFg+e0Qe8yy/5fAYA5X2NTfKLn2WboX8XZFnOHaUuv8KiiF0jMEX0bsLH6
-	 MAaPEOB9VXNrcl4OfAyJfse6IHl+wCshT0MSyK3Pp60n/5i1jJtl7bWJ4gA9PLRmYm
-	 nodPJvuYZWCLvdFRLaCaXIb6UULPbJFADJUPcZlJ0D7Vk7iiSFm7c5hWrgJGG6q9s5
-	 1hUG7g8n/dXBD/oslKOTXmA/l83cLK8sViqdHqr093f+jQXFI4r7j4KytA8SSdQWHc
-	 mZ+iR9E2SeaVQ==
+	b=B4E8W2NQlo47PZaWW23Nfbo0wSMdWDmC2cbMKS6G3J5cCXmqyP4onp10b8RzNKaUG
+	 x6HMMfHbb3Jj+oLBMNONn1ny55yQgsQp7iM4DrLKFU84Hyx8H8VETXZ4zyQde6snU2
+	 zLABMe1ibEqDQBKf77PJk/d9NZq9L3Sddg39994uSre9/WUtTJ4R/0gsqKfiIt73Dg
+	 H5sNLgnirRyqOW/rGb5iSjjWX4bCD/YNJ5++QZNZsjBy67q9S+bPmOoYGhSoe8gHTd
+	 Wi8fSf/Ax6gAzTb2RazpdBK91DQ1tGRf7UsMmUuYXvXdKbvBsX28I1ezTB56kD4PIQ
+	 MOMLP7e37vgpg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alvin Sun <alvin.sun@linux.dev>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
+Cc: Ayala Beker <ayala.beker@intel.com>,
+	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	ojeda@kernel.org,
-	alex.gaynor@gmail.com,
-	wedsonaf@gmail.com,
-	rust-for-linux@vger.kernel.org,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] rust: block: gen_disk: set fops.owner from driver module pointer
-Date: Mon, 21 Dec 2026 12:00:57 -0500
-Message-ID: <20261221171316.1184659-742-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: iwlwifi: mld: remove NAN keys before removing internal stations
+Date: Mon, 21 Dec 2026 12:01:00 -0500
+Message-ID: <20261221171316.1184659-745-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,312 +77,296 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alvin Sun <alvin.sun@linux.dev>
+From: Ayala Beker <ayala.beker@intel.com>
 
-[ Upstream commit 67a11f2e076016f054dc4a4a637d9b37530b7908 ]
+[ Upstream commit 1fd7d929549476c6190b9a0d0a7057fd33a4277a ]
 
-Set `fops.owner` from the driver module pointer via
-`this_module::<T::OwnerModule>().as_ptr()` instead of defaulting to
-null, so the module cannot be unloaded while a block device is still
-in use.
+FW expects all keys to be removed before removing a station.
+On NAN teardown, iwl_mld_stop_nan() removed the NAN
+internal stations while their IGTK/BIGTK were still in FW.
+mac80211 frees NAN keys only after drv_stop_nan() returns, so
+they are available while NAN is still up.
 
-Signed-off-by: Alvin Sun <alvin.sun@linux.dev>
-Link: https://msgid.link/20260811-fix-gendisk-owner-v1-1-c0fe4a449ecb@linux.dev
-Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
-Link: https://patch.msgid.link/20260929-rust-block-for-v7-4-rc1-b4-v1-5-642a4c1aebd7@kernel.org
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Remove the NAN group keys before deleting the NAN internal stations.
+
+Signed-off-by: Ayala Beker <ayala.beker@intel.com>
+Reviewed-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Link: https://patch.msgid.link/20260921233731.6d541e506ee4.Idaed08b15314b26abb4dc9f4a8a41e61a021597e@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# rust: block: gen_disk: set fops.owner from driver module pointer —
-backport review for 7.3.6
+# wifi: iwlwifi: mld: remove NAN keys before removing internal stations
 
-**Recommendation: YES for this tree (v7.3.6).** Rust block drivers leave
-`block_device_operations.owner` as NULL. Root can then unload such a
-driver while one of its block devices is still open, and the later close
-reads the fops table from freed module memory and oopses. The fix is 10
-lines added and 24 removed, applies cleanly, and builds here. The
-earlier patches from the same series, which fixed miscdevice, DRM,
-configfs and binder, are already in v7.3. This patch fixes the one
-abstraction that series missed.
-
-The case for YES is modest. The only in-tree user is rnull, which is
-marked "(Experimental)". Triggering the bug takes root and a deliberate
-`rmmod` while a device is open. Nobody has reported hitting it.
+I recommend backporting this to v7.3.6. In this tree, every NAN shutdown
+with group keys installed hits a kernel WARN and leaves the driver's
+IGTK count wrong. The fix is small, self-contained and applies cleanly.
 
 ## Phase 1: Commit message
-- **1.1 Record:** Subsystem is `rust: block: gen_disk`. The verb is
-  "set". The intent is to fill in `fops.owner` so the module cannot be
-  unloaded while a block device is in use.
-- **1.2 Record:** Tags:
-  - Signed-off-by: Alvin Sun (author), Andreas Hindborg (Rust block
-    maintainer), Jens Axboe (block maintainer).
-  - Two Link: tags: the v1 posting, and Andreas's pull for 7.4.
-  - No Reported-by, Tested-by, Reviewed-by, Fixes or Cc: stable.
-- **1.3 Record:**
-  - **Bug:** `owner` is NULL, so `try_module_get(NULL)` in `bdev_open()`
-    pins nothing.
-  - **Symptom:** the module can be unloaded while a block device is in
-    use.
-  - **Version information:** none given.
-  - **Thread context:** the v1 posting says the earlier "fops.owner fix
-    series" (v9/v10) "covered DRM, miscdevice, configfs and binder, but
-    missed the block layer's `GenDisk` abstraction".
-- **1.4 Record:** This is a module-lifetime bug fix, not a cleanup. It
-  also removes the `// TODO: Set to THIS_MODULE` marker.
+
+- **1.1 Subject.** Record: `wifi: iwlwifi: mld:`; the verb is "remove …
+  before". It fixes the order of NAN teardown.
+- **1.2 Tags.** Record:
+  - Signed-off-by: Ayala Beker (Intel).
+  - Reviewed-by: Emmanuel Grumbach (senior iwlwifi developer).
+  - Signed-off-by: Miri Korenblit (iwlwifi maintainer).
+  - Link: the patch's msgid.
+  - There is no Fixes:, Reported-by:, Tested-by: or Cc: stable tag.
+- **1.3 Body.** Record:
+  - The firmware expects keys to be removed before their station.
+  - `iwl_mld_stop_nan()` removed the NAN internal stations while their
+    IGTK/BIGTK were still in firmware.
+  - mac80211 frees NAN keys only after `drv_stop_nan()` returns.
+  - The message does not say what the firmware does when the order is
+    wrong.
+- **1.4 Hidden fix?** Record: yes. It is a teardown-ordering bug. Phase
+  2 shows driver-side consequences the message does not mention.
 
 ## Phase 2: Diff analysis
-- **2.1 Record:** One file, `rust/kernel/block/mq/gen_disk.rs`, 10 lines
-  added and 24 removed. It touches `GenDiskBuilder::build()` and adds an
-  associated const `GenDisk<T>::VTABLE`. It is a surgical, single-file
-  change.
-- **2.2 Record:**
-  - **Before:** a function-local `const TABLE` listed every field
-    explicitly with `owner: null_mut()`.
-  - **After:** a per-`T` `VTABLE` sets `owner:
-    this_module::<T::OwnerModule>().as_ptr()` and fills the rest with
-    `..pin_init::zeroed()`. Every function pointer was None and `pr_ops`
-    was null before, so those values do not change.
-- **2.3 Record:** Reference counting / module lifetime.
-  - `block/bdev.c:994` calls `try_module_get(disk->fops->owner)`, and
-    lines 1040 and 1192 call `module_put(disk->fops->owner)`.
-  - With `owner` NULL these do nothing. After `rmmod`, `disk->fops`
-    points into the freed module's rodata.
-  - On the final close, `blkdev_put_whole()` (bdev.c:765) reads
-    `fops->release`, `bdev_release` calls
-    `module_put(disk->fops->owner)`, and `disk_release` reads
-    `fops->free_disk` (genhd.c:1318). Each of these reads freed module
-    memory.
-- **2.4 Record:** The fix is obviously correct and matches the pattern
-  already in this tree at `rust/kernel/miscdevice.rs:434-435`. The only
-  behaviour change is the intended one: `rmmod` now fails with EBUSY
-  while a disk is open, as it does for C block drivers. Regression risk
-  is very low.
+
+- **2.1 Scope.** Record: one file, +17/−0. It adds a `#include "key.h"`
+  and a new iterator `iwl_mld_remove_nan_keys_iter()`, plus one
+  `ieee80211_iter_keys()` call in `iwl_mld_stop_nan()`. It is a surgical
+  single-file fix.
+- **2.2 Before and after.** Record:
+  - **Before:** after the NAN_CFG_CMD remove, the driver flushes the
+    queues and removes the bcast and mgmt stations while vif-level keys
+    are still in firmware.
+  - **After:** every vif-level key (`sta == NULL`) that is still in
+    firmware is removed first. `iwl_mld_remove_key()` sends the firmware
+    removal, clears `nan.tx_igtk`, decrements `num_igtks` and sets
+    `hw_key_idx = STA_KEY_IDX_INVALID`.
+- **2.3 Mechanism.** Record: an ordering/state bug. I traced it in this
+  tree:
+  - `ieee80211_stop_nan()` (net/mac80211/cfg.c:338) calls
+    `drv_stop_nan()`, then `ieee80211_sdata_stop()`. That calls
+    `ieee80211_do_stop()`, whose NAN case calls `ieee80211_free_keys()`
+    (iface.c:664).
+  - Freeing a key calls `drv_set_key(DISABLE_KEY)`, which reaches
+    `iwl_mld_set_key_remove()`. `hw_key_idx` is still valid, so
+    `iwl_mld_remove_key()` runs.
+  - `iwl_mld_get_key_sta_mask()` (key.c:86-101) then hits
+    `WARN_ON(bcast_sta.sta_id == IWL_INVALID_STA || mgmt_sta.sta_id ==
+    IWL_INVALID_STA)`. The stations were already removed and reset to
+    `IWL_INVALID_STA` by `iwl_mld_init_internal_sta()`.
+  - The function returns 0, so `iwl_mld_remove_key()` returns early.
+    `mld->num_igtks` is never decremented and the firmware removal is
+    never sent.
+  - Result: one WARN per teardown with a NAN IGTK/BIGTK installed, plus
+    a leaked `num_igtks` count.
+  - `num_mcast_key_entries` defaults to 2 (iwl-drv.c:1668). Once the
+    count reaches that limit, `iwl_mld_add_key()` returns `-EOPNOTSUPP`
+    for every later IGTK, on any interface.
+  - `nan.tx_igtk` does not dangle: mac80211 zeroes `drv_priv` after
+    `drv_remove_interface` (iface.c:767). So I am not claiming a use-
+    after-free.
+- **2.4 Quality.** Record: obviously correct.
+  - `ieee80211_iter_keys()` requires the wiphy lock, and `stop_nan`
+    holds it (`lockdep_assert_wiphy`).
+  - Station keys are skipped.
+  - The later DISABLE_KEY sees `STA_KEY_IDX_INVALID` and stops at the
+    "We already removed it" check.
+  - BIGTK tracking (`iwl_mld_track_bigtk`) still runs on the DISABLE
+    path.
+  - Regression risk is very low and confined to NAN teardown.
 
 ## Phase 3: Git history
-- **3.1 Record:** The NULL-owner `TABLE` dates from 3253aba3408aa
-  ("rust: block: introduce `kernel::block::mq` module"), first released
-  in v6.11. It is present in this tree.
-- **3.2 Record:** There is no Fixes: tag. The effective origin is
-  3253aba3408aa, which is in this tree.
-- **3.3 Record:**
-  - The upstream commit is 67a11f2e07601, part of
-    `for-7.4/block-20261021`.
-  - There is no later follow-up that references it.
-  - Two upstream changes between 7.3 and this commit only touch import
-    style (020185c5f4a55, 06e75dbe894f2). The `Send` bound fix
-    e502b667ee70a is already here as acb67dcaf7c5a.
-- **3.4 Record:** Alvin Sun wrote the whole fops.owner series that went
-  into v7.3: 54f846db7b350, 98f256e272626, 7d3e99e93382f, 3ef975893041b
-  (DRM), f9a2e4f3d762d (miscdevice), 003c01b2f0bad (configfs),
-  d1ea160c4fbb4 (binder) and cdb7c5e018868. The block maintainer Andreas
-  Hindborg applied this patch.
-- **3.5 Record:** The prerequisites are `ModuleMetadata::THIS_MODULE`
-  and `this_module()` (54f846db7b350), and the automatic `OwnerModule`
-  in `#[vtable]` (7d3e99e93382f). Both are ancestors of HEAD and both
-  are in v7.3. `Operations` is already `#[macros::vtable]`
-  (`operations.rs:29`). The patch stands alone.
+
+- **3.1 Blame.** Record: the NAN key-to-station mapping in key.c:86-101
+  comes entirely from 927c7e8473897 ("set correct key mask for NAN").
+  The station-based teardown in nan.c:302 comes from 59a26553f1a03. Both
+  are in v7.2 and therefore in v7.3.
+- **3.2 Fixes: tag.** Record: none. The bug arises from combining the
+  two commits above, which are in this tree.
+- **3.3 Related commits.** Record: the patch is 15/15 of an iwlwifi-next
+  batch, but it only uses existing helpers (`iwl_mld_remove_key`,
+  `ieee80211_iter_keys`, `STA_KEY_IDX_INVALID`). It is standalone. There
+  are no later nan.c changes or follow-up "Fixes: 1fd7d9295494" commits
+  in an/linus-next.
+- **3.4 Author.** Record: Ayala Beker is a regular Intel iwlwifi
+  contributor. The patch was reviewed by Grumbach and applied by the
+  maintainer.
+- **3.5 Dependencies.** Record: none. All symbols exist in v7.3.6 with
+  matching signatures (key.c:260, mac80211.h:6922).
 
 ## Phase 4: Mailing list
-- **4.1 Record:** `b4 dig -a` found two postings:
-  - v1, 2026-08-11 (msgid `20260811-fix-gendisk-owner-v1-1`).
-  - The same patch as part of Andreas's 7.4 pull set, 2026-09-29.
-- **4.1 Record (thread):** Miguel Ojeda asked Andreas for an Acked-by.
-  Alvin explained that the block piece was overlooked when the series
-  was posted, and that Andreas had suggested sending it standalone.
-  There were no objections and no NAKs.
-- **4.2 Record:** It went through the Rust block maintainer (Andreas)
-  and the block maintainer (Jens). Miguel looked at it.
-- **4.3 Record:** There is no bug report. The bug was found by code
-  inspection while completing the series.
-- **4.4 Record:** It is the block-layer companion to the fops.owner
-  series, whose other parts are in v7.3.
-- **4.5 Record:** A lei search of the stable list for this subject found
-  nothing.
 
-## Phase 5: Semantic analysis
-- **5.1 Record:** Touches `GenDiskBuilder::build()` and the new
-  `GenDisk::<T>::VTABLE`.
-- **5.2 Record:** The only in-tree caller is rnull
-  (`drivers/block/rnull/rnull.rs` and `configfs.rs`). Disks are created
-  by writing `power=1` in configfs.
-- **5.3 Record:** In `build()`, `__blk_mq_alloc_disk` is followed by
-  setting `fops`, then `device_add_disk`. The block core then uses
-  `fops->owner` and `fops->release` on every open and close.
-- **5.4 Record:** It is reachable by root:
-  1. Write `power=1` to create the disk.
-  2. Open `/dev/rnullbN` and keep it open.
-  3. Write `power=0`, which drops `GenDisk` and calls `del_gendisk`.
-  4. `rmdir` the configfs item, which releases the configfs module pin
-     (`fs/configfs/dir.c:1582-1583`).
-  5. `rmmod rnull_mod` succeeds.
-  6. Close the fd, which reads fops from the unloaded module.
-- **5.5 Record:** The same bug class was fixed for miscdevice, DRM,
-  configfs and binder in v7.3. GenDisk is the only one left.
+- **4.1** Record: `b4 dig -a` shows a single v1, posted as [PATCH
+  iwlwifi-next 15/15] on 2026-09-21.
+- **4.2** Record: the posted thread has 16 messages, the cover letter
+  plus 15 patches, and no replies. So there was no NAK, no review
+  discussion and no stable nomination.
+- **4.3** Record: there is no bug report. The message describes a
+  firmware expectation.
+- **4.4** Record: the other patches in the series are unrelated. This
+  one does not depend on them.
+- **4.5** Record: my lei search of the stable list returned unrelated
+  results (query problem), so stable discussion is UNVERIFIED.
 
-## Phase 6: This tree
-- **6.1 Record:** The tree is v7.3.6 (`git describe HEAD` and the
-  Makefile agree). The buggy `TABLE` is at `gen_disk.rs:128-151`. The
-  bug has been present since v6.11.
-- **6.2 Record:** `git apply --check` applies cleanly, with only a -12
-  line offset caused by import-style churn.
-- **6.3 Record:** No other fix for this is present here.
+## Phase 5: Code semantics
+
+- **5.1** Record: functions involved are `iwl_mld_stop_nan()` and the
+  new `iwl_mld_remove_nan_keys_iter()`.
+- **5.2 Callers.** Record: `.stop_nan` is reached from
+  `nl80211_stop_nan` (a userspace NL80211_CMD_STOP_NAN) and from
+  cfg80211 teardown paths (core.c:435/1501/1612). It is also reached
+  from mac80211's own `start_nan` error path (cfg.c:444).
+- **5.3** Record: callees are `iwl_mld_remove_key()`, which leads to
+  `iwl_mld_remove_key_from_fw()`.
+- **5.4** Record: the path is reachable from userspace on any machine
+  whose firmware passes `iwl_mld_nan_supported()`. It needs a NAN
+  session with an IGTK/BIGTK installed (`keyidx` 4/5 maps to the mgmt
+  station, 6/7 to the bcast station) and newer firmware that uses NAN
+  stations.
+- **5.5** Record: AP mode already does the same thing in
+  `iwl_mld_remove_ap_keys()` (key.c:346-365), which removes group keys
+  before the broadcast/multicast stations.
+
+## Phase 6: This tree (v7.3.6)
+
+- **6.1** Record: the buggy code is present. `iwl_mld_stop_nan()` is
+  identical to the patch's pre-image (nan.c:282-314).
+- **6.2** Record: `git apply --check` of the upstream patch succeeds
+  cleanly.
+- **6.3** Record: no earlier or alternative fix is present.
 
 ## Phase 7: Subsystem
-- **7.1 Record:** Rust block abstraction. This is peripheral: one
-  experimental in-tree user, plus any Rust block drivers built on it.
-- **7.2 Record:** The area is actively developed (several fixes in 7.3
-  and 7.4).
+
+- **7.1** Record: iwlwifi MLD driver, Wi-Fi Aware/NAN feature. IMPORTANT
+  driver, narrow feature.
+- **7.2** Record: very active area. NAN support has landed steadily from
+  v7.2 on.
 
 ## Phase 8: Impact and risk
-- **8.1 Record:** Affects users with `CONFIG_RUST` and a Rust block
-  driver; in-tree that means `BLK_DEV_RUST_NULL`.
-- **8.2 Record:** Triggering requires `CAP_SYS_MODULE` (root) and
-  unloading the module while a device is open. It is deterministic, not
-  a race.
-- **8.3 Record:** The failure is reading freed module memory on close,
-  which oopses. Severity is HIGH as a failure mode, limited by the
-  narrow trigger.
-- **8.4 Record:** Benefit is moderate: it closes a real oops and
-  finishes a series already in this tree. Risk is very low: a tiny
-  change, a pattern already used here, and it compiles. Overall
-  favourable.
+
+- **8.1** Record: affects Intel MLD hardware with NAN-capable firmware
+  that uses NAN stations.
+- **8.2** Record: triggered on every NAN stop or NAN interface teardown
+  after group keys were installed. Starting and stopping NAN is a
+  userspace action.
+- **8.3** Record:
+  - A WARN splat on each teardown, which is a crash with
+    `panic_on_warn`.
+  - A permanently leaked `num_igtks` slot each time, which ends hardware
+    IGTK installs until the driver reloads.
+  - Station removal with keys still installed, against the firmware's
+    stated contract. The firmware's exact reaction is UNVERIFIED.
+  - Overall severity is MEDIUM.
+- **8.4** Record: benefit is moderate for NAN users. Risk is very low:
+  17 lines, the same pattern as the AP teardown, and only on the
+  teardown path.
 
 ## Phase 9: Synthesis
-- **9.1 Record:**
-  - **For:**
-    - Real module-lifetime bug (freed fops read on close).
-    - Tiny and obviously correct.
-    - Applies cleanly with all prerequisites in v7.3; build-tested here.
-    - Completes a fix series whose other parts are in v7.3.
-    - Went through both maintainers.
-  - **Against:**
-    - Only one experimental in-tree user.
-    - Root-only trigger.
-    - No user reports.
-  - **Unresolved:** runtime behaviour was not exercised; only a build
-    test was done.
-- **9.2 Record:** Stable rules checklist:
-  1. Obviously correct and tested: **PASS**. Same pattern as miscdevice
-     here; compiled; in mainline since the 7.4 merge.
-  2. Fixes a real bug: **PASS**. NULL owner leaves the module unpinned.
-  3. Important issue: **PASS (moderate)**. Oops / use-after-free of
-     module memory, root-triggered.
-  4. Small and contained: **PASS**. One file, 10 lines added and 24
-     removed.
-  5. No new features or APIs: **PASS**. `VTABLE` is a private associated
-     const.
-  6. Applies to this tree: **PASS**. `git apply --check` is clean.
-- **9.3 Record:** No exception category applies. It is the Rust
-  equivalent of the "missing `.owner = THIS_MODULE`" fixes that are
-  routinely taken for C drivers.
-- **9.4 Record:** YES.
+
+**For backporting:**
+- Real, reachable bug in the tree's own v7.2/v7.3 NAN code.
+- Verified WARN and state leak on each affected teardown.
+- Violates the firmware's stated key/station ordering.
+- Tiny, obviously correct fix, reviewed and applied by the maintainer.
+- Applies cleanly with no dependencies.
+
+**Against:**
+- NAN is a niche, recently added feature.
+- There is no user report.
+- The message does not describe the firmware's reaction.
+
+**Unresolved:** what the firmware does when a station is removed with
+keys still attached.
+
+**Stable rules:**
+1. Obviously correct: PASS.
+2. Real bug: PASS. WARN plus counter leak, verified by code trace.
+3. Important: PASS, borderline. WARN on a userspace-triggered path plus
+   loss of the IGTK-offload slot.
+4. Small: PASS (+17 lines, one file).
+5. No new features: PASS.
+6. Applies: PASS (clean).
+
+**Exception category:** none.
 
 ## Verification
-- [Phase 1] Read the full message of upstream 67a11f2e07601 with `git
-  show`: only SoB and Link tags.
-- [Phase 2] Diff: `TABLE` with NULL owner replaced by
-  `GenDisk::<T>::VTABLE` with `owner = this_module::<T::OwnerModule>()`;
-  other fields are zero, the same as before.
-- [Phase 2] `grep` in `block/bdev.c` and `block/genhd.c`:
-  `try_module_get(disk->fops->owner)` at 994, `module_put` at 1040 and
-  1192, `fops->release` at 765, `fops->free_disk` at 1318.
-- [Phase 3] `git blame`: the `TABLE` comes from 3253aba3408aa, which
-  `git describe --contains` places in the `for-6.11/block` merge.
-- [Phase 3] `git merge-base --is-ancestor` for 7d3e99e93382f and
-  54f846db7b350 against HEAD: both present, and both are in v7.3 (`--is-
-  ancestor v7.3`).
-- [Phase 3] `git log v7.2..v7.3 --author="Alvin Sun"`: the sibling
-  fops.owner commits (DRM, miscdevice, configfs, binder) are in v7.3,
-  and none carries a Fixes or stable tag.
-- [Phase 3] `git log 67a11f2e07601..origin/master` on
-  `rust/kernel/block` and `drivers/block/rnull`: no follow-up fix.
-- [Phase 4] `b4 dig -a`: v1 on 2026-08-11, then included in the
-  2026-09-29 7.4 pull set.
-- [Phase 4] Read the v1 thread via `lei`: Miguel asked for Andreas's
-  ack; Alvin explained the gap; no objections.
-- [Phase 4] `lei` search of the stable list: no matches.
-- [Phase 5] `git grep GenDiskBuilder`: only rnull uses it. Read the
-  rnull configfs power-store path and `fs/configfs/dir.c`
-  module_get/put.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check`: applies cleanly
-  with a -12 line offset.
-- [Phase 6] Confirmed `rust/kernel/miscdevice.rs:434-435` already uses
-  the same `owner: this_module::<T::OwnerModule>().as_ptr(),
-  ..pin_init::zeroed()` pattern, `pin_init::zeroed` is a `const fn`, and
-  bindgen derives `MaybeZeroable`.
-- [Phase 6] Build test in a detached scratch worktree under `~/build`:
-  - Config: tinyconfig plus `RUST=y`, `MODULES`, `CONFIGFS_FS`,
-    `BLK_DEV_RUST_NULL=m`, `LLVM=1`, rustc 1.100.0.
-  - `make vmlinux drivers/block/rnull/` exited with rc=0, no errors or
-    warnings.
-  - `rnull_mod.o` has a `.rela.rodata` relocation to `__this_module` at
-    offset 0x78, which is the offset of `owner` in `struct
-    block_device_operations`.
-  - The scratch worktree and output were removed afterwards.
-- [Phase 8] Trigger path (power=1, open, power=0, rmdir, rmmod, close)
-  worked out from the code. **UNVERIFIED** at runtime: no VM
-  reproduction was run.
+
+- [Phase 1] Tags parsed from upstream
+  1fd7d929549476c6190b9a0d0a7057fd33a4277a: Reviewed-by Grumbach and
+  maintainer SoB. No Fixes:, Reported-by: or Cc: stable.
+- [Phase 2] Read key.c:60-101, 215-283, 295-335 and
+  mac80211.c:2276-2319. Confirmed the WARN path, the skipped
+  `num_igtks--`, and the `STA_KEY_IDX_INVALID` early return.
+- [Phase 2] Read net/mac80211/cfg.c:338-352 and iface.c:640-686,
+  755-768. Confirmed the order: `drv_stop_nan`, then
+  `sdata_stop`/`do_stop`, `ieee80211_free_keys`, DISABLE_KEY, and
+  finally the `drv_priv` memset.
+- [Phase 2] sta.h:228-243 and sta.c:1228-1514: removing an internal
+  station resets `sta_id` to `IWL_INVALID_STA`.
+- [Phase 2] iwl-drv.c:1668: the default `num_mcast_key_entries` is 2.
+- [Phase 3] git blame: key.c NAN mask from 927c7e8473897, teardown line
+  from 59a26553f1a03. `merge-base --is-ancestor` shows both in v7.2 and
+  v7.3.
+- [Phase 3] No follow-up fixes or later nan.c changes after 1fd7d9295494
+  in an/linus-next.
+- [Phase 4] `b4 dig -a`: single v1, 15/15 of the iwlwifi-next 2026-09-21
+  batch. The `b4 mbox` of the thread had 16 messages and no review
+  replies.
+- [Phase 5] cfg80211 `stop_nan` callers found in nl80211.c:16764 and
+  core.c:435/1501/1612.
+- [Phase 6] `git describe HEAD` = v7.3.6. `stop_nan` matches the patch
+  context. `git apply --check` succeeds.
+- UNVERIFIED: the firmware's behaviour when a station is removed with
+  keys still attached (assert or silent).
+- UNVERIFIED: the real-world impact once `num_igtks` is exhausted (it is
+  likely a software BIP fallback, not a failure).
+- UNVERIFIED: stable-list discussion, because the lei search was
+  inconclusive.
 
 **YES**
 
- rust/kernel/block/mq/gen_disk.rs | 34 ++++++++++----------------------
- 1 file changed, 10 insertions(+), 24 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/mld/nan.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/rust/kernel/block/mq/gen_disk.rs b/rust/kernel/block/mq/gen_disk.rs
-index 4d49f33c6fab9..e7d4704719953 100644
---- a/rust/kernel/block/mq/gen_disk.rs
-+++ b/rust/kernel/block/mq/gen_disk.rs
-@@ -125,30 +125,9 @@ impl GenDiskBuilder {
-             )
-         })?;
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/nan.c b/drivers/net/wireless/intel/iwlwifi/mld/nan.c
+index 8853fcb2b4ecd..10df33a238d1a 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/nan.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/nan.c
+@@ -5,6 +5,7 @@
  
--        const TABLE: bindings::block_device_operations = bindings::block_device_operations {
--            submit_bio: None,
--            open: None,
--            release: None,
--            ioctl: None,
--            compat_ioctl: None,
--            check_events: None,
--            unlock_native_capacity: None,
--            getgeo: None,
--            set_read_only: None,
--            swap_slot_free_notify: None,
--            report_zones: None,
--            devnode: None,
--            alternative_gpt_sector: None,
--            get_unique_id: None,
--            // TODO: Set to `THIS_MODULE`.
--            owner: core::ptr::null_mut(),
--            pr_ops: core::ptr::null_mut(),
--            free_disk: None,
--            poll_bio: None,
--        };
--
--        // SAFETY: `gendisk` is a valid pointer as we initialized it above
--        unsafe { (*gendisk).fops = &TABLE };
-+        // SAFETY: `gendisk` is a valid pointer. We have exclusive access,
-+        // since the disk is not added to the VFS yet.
-+        unsafe { (*gendisk).fops = &GenDisk::<T>::VTABLE };
- 
-         let cleanup_failure = ScopeGuard::new_with_data((gendisk, data), |(gendisk, data)| {
-             // SAFETY: `gendisk` came from `__blk_mq_alloc_disk()` above and
-@@ -211,6 +190,13 @@ pub struct GenDisk<T: Operations> {
-     gendisk: *mut bindings::gendisk,
+ #include "mld.h"
+ #include "iface.h"
++#include "key.h"
+ #include "link.h"
+ #include "mlo.h"
+ #include "tlc.h"
+@@ -107,6 +108,20 @@ static void iwl_mld_nan_flush(struct iwl_mld *mld, struct ieee80211_vif *vif)
+ 	iwl_mld_flush_link_sta_txqs(mld, sta->sta_id);
  }
  
-+impl<T: Operations> GenDisk<T> {
-+    const VTABLE: bindings::block_device_operations = bindings::block_device_operations {
-+        owner: crate::module::this_module::<T::OwnerModule>().as_ptr(),
-+        ..pin_init::zeroed()
-+    };
++static void iwl_mld_remove_nan_keys_iter(struct ieee80211_hw *hw,
++					 struct ieee80211_vif *vif,
++					 struct ieee80211_sta *sta,
++					 struct ieee80211_key_conf *key,
++					 void *data)
++{
++	struct iwl_mld *mld = data;
++
++	if (sta || key->hw_key_idx == STA_KEY_IDX_INVALID)
++		return;
++
++	iwl_mld_remove_key(mld, vif, NULL, key);
 +}
 +
- // SAFETY: `GenDisk` is an owned pointer to a `struct gendisk` and an `Arc` to a
- // `TagSet`. It is safe to send this to other threads as long as these two are `Send`.
- unsafe impl<T> Send for GenDisk<T>
+ static void iwl_mld_nan_remove_stations(struct iwl_mld *mld,
+ 					struct ieee80211_vif *vif)
+ {
+@@ -296,6 +311,8 @@ int iwl_mld_stop_nan(struct ieee80211_hw *hw,
+ 	if (ret)
+ 		IWL_ERR(mld, "NAN: Failed to stop NAN. ret=%d\n", ret);
+ 
++	ieee80211_iter_keys(mld->hw, vif, iwl_mld_remove_nan_keys_iter, mld);
++
+ 	/* assume that higher layer guarantees that no additional frames are
+ 	 * added before calling this callback
+ 	 */
 -- 
 2.53.0
 
