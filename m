@@ -1,60 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874115;
-	b=gFfS/lCTALEAzyBlfKHyWwIrSYs5PIaZ0RmB221jtswQkh6U3y64OouZ0a+FFC5T7t6b
-	 PDxxnAezxIiL5c5BdtpXtwPIVb9v2wpzv3r4mVEQBbvwKDUMuY3iWdd/YdBUy31dINjxu
-	 hd5xQJXPHhI6vG+I7AUuz+rNBFWlzM86YF2wmQXFRAkI5UsjE/8nTv7nw4VQ8mzAmCNl+
-	 cVcuvJg20s9FVotZem74faQI1FjNnf6SrMDfPNQiOA69q6TJ0xP39g0Q4I+z5KiOJqpY7
-	 BVEuGZ2Z7jdCDye43JpaWSSlgBObJuYpxYbSDYQbvcWthwOtQTs4954G6gXFartoOgw==
+	t=1797874111;
+	b=H9x3QO6fsMKygvU75CYCNYJO/enDaQZhAAo9GxmTG/qWqMIcc0p27fIcu3DvmrVZqUZ8
+	 zMfXZLCpGqcSzEBV+SEItRTgUMrJqw82QB8ROMcgUStvty4wmEY7B4MHJUcDEj6Nx35Gf
+	 orYAzYEkTizuNu5hHn3wtBeiyTK1ET/v9dL7R3IYggRuCeDLeh2EMMAJLAWuUB9Qo5Pno
+	 HcdSSd1isQzd+KJYstidc0dLdRLRObAhz1RdSyNklgSFgAgZfuhhJaRL27IdwtP66IWXi
+	 QURnldg9wMRNyk5UHJtYMqhoSVybZqAFEsLAQTyk70qop1Db7ImXAWkJHhvdzGACe5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874115;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874111;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=bjDzGMETtVqS2HjeXcCG5Ed7R6pLDbq2UxfEHOu6zEg=;
-	b=UjW9HTaXozxNuLHlmS6Tue6Yxqp00s2cSQl1+pqG0wqqa/vwRH44G23VPOhiFa84bsY0
-	 He3ZV5fXnJ9lPZQOTAgIawb5MtOnmUNmHxTvab48MeuJa8T3ROWdH+Ngd4yf4J5ZwIFPW
-	 lG3PX+25MPiBIq/zBbJGJjmugpTjDv7Ut51wnq2j1Q5qB0tDTy6uiY/qBfRlspS+OfvJr
-	 4Et1vwdC71lCIfV+cXUXmGkv2E70UhHN8jXIVFIH5yLAFwCL2xqThRzLbdrrRvOkHcYaL
-	 VFptGR7j9ZO/MxNd1wsZqxjeTOF6OGWC09viTyLcTNffEDTbGkO58Ko91+M69uVALWw==
+	bh=QS0QY0/RmkF8qTrDNnGBc7mcONvTeeK2Om0tykQlXwU=;
+	b=iWjftu1E9OoDu2qafBMh1rY7yFfxOveNYvssm6gG4FZ5GNxnp6GJOxOR+Vi7w/sicygg
+	 g157Dyz+FeLUOXSk5jVuMoHTevXzzLrMfhCTGEbbD2KmWFABY2y0xZZGkZOYr6NKC9cVY
+	 9xmiIPsr8kL5hzFZ0gBms/+X4wy4Axb4Bd6Zk2epcbK+81xglA91r+3hBROsf+TYlSQTZ
+	 TblQJ6VPQRIaibXQDF7eUaklqgAOQjeWIPgkAlRKOd/TGLwzWmNxRcS8s+NrrzREd+Q6H
+	 V/0UNwTKjifXKGI/RvciPgx1RMdfaDkmaeJU+130pnKMAIn8ezUeE52WAxG5MWk7vCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDDTVAwa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b9/gymU3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0785D606CB97;
-	Mon, 21 Dec 2026 17:28:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B9BC60A44FE;
+	Mon, 21 Dec 2026 17:28:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDDTVAwa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B40651F000DC;
-	Mon, 21 Dec 2026 17:28:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9/gymU3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F171F000DC;
+	Mon, 21 Dec 2026 17:28:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874114;
-	bh=bjDzGMETtVqS2HjeXcCG5Ed7R6pLDbq2UxfEHOu6zEg=;
+	s=k20260515; t=1797874111;
+	bh=QS0QY0/RmkF8qTrDNnGBc7mcONvTeeK2Om0tykQlXwU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MDDTVAwaD7LguuH2FEJxHPp5WBI+0xKp07v5iS2HokrDzFNoSRuKM8SWr/gNvUqXv
-	 35RTH8FvCHWB9t0CXX6h6+c5YCqyoh1NuCJiiojS/qvj1Z6oEZw+ymimnjx1Z8kV6w
-	 /qS6ucnPFkqoHGJ+pATvfpETDxa7SgQmD1Ps+8dEDqKM0GM/feUs167aTGp+ax1mmz
-	 uArWkGmjZKT9/NhwVbjP12OnQAeXiKmM5ZbL42+x20dzxURW0wAlJkQn1EIvtaMULM
-	 nrp0yt/QQYiTpHT0HeK2WnC71p3BKj6cfopCD5QBfYRTH3Z14TQK5nVa6GOfCxZ5wq
-	 HzfWK3Z7cC4Ng==
+	b=b9/gymU3A0MAS1EKolMbioKImX/7IElLM3l3eramyQWNUp6Wq7iXx8d6Ut36/KP+H
+	 nPfSYkDringQjAaHtr3YPYC5tF+Z/QLnU2FqZa2pY0R69F9kiQljq0HaqSeDLjcwK2
+	 fb8DNtQOw1zvW3xBgzeYuSZO9YkA/4QOG6x99O1BUruJPQWSV+iwjSRk9Vnd4V4lg6
+	 9OgOt0cHc+BUvha7wHOW/UAfR/CyIIo/Xop2Xs1u3PlENU7TJzlVlkyhkd0/HuEGdi
+	 aqJjr0c0R0Hc+8qNCUGgJO/9p/X02UYLwGAgVzcsNAL2rZQvSP4mJRqxpfVXyrEL9Z
+	 yxGjtMDFsXTkQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	John Johansen <john.johansen@canonical.com>,
+Cc: Pauli Virtanen <pav@iki.fi>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	paul@paul-moore.com,
-	jmorris@namei.org,
-	serge@hallyn.com,
-	apparmor@lists.ubuntu.com,
-	linux-security-module@vger.kernel.org,
+	marcel@holtmann.org,
+	johan.hedberg@gmail.com,
+	luiz.dentz@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-bluetooth@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] apparmor: Fix the return value in split_token_from_name() kernel-doc
-Date: Mon, 21 Dec 2026 11:56:43 -0500
-Message-ID: <20261221171316.1184659-488-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] Bluetooth: L2CAP: make concurrent l2cap_set_timer() refcounting safe
+Date: Mon, 21 Dec 2026 11:56:41 -0500
+Message-ID: <20261221171316.1184659-486-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,288 +77,263 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Pauli Virtanen <pav@iki.fi>
 
-[ Upstream commit fcd621debff51f09cc665e1063a6025d7c1bfd48 ]
+[ Upstream commit aba67d585b993a5a2d6c93181bd2ec50a25cf4c7 ]
 
-split_token_from_name() returns ERR_PTR(-EINVAL) for malformed input,
-but its kernel-doc describes NULL as the failure result. NULL is instead
-a successful result when the name following the token is empty.
+Since l2cap_set_timer() does not check return value of
+schedule_delayed_work(), two concurrent calls may result to l2cap_chan
+refcount leak.
 
-Document all three results: the name, NULL for an empty name, and an
-error pointer for malformed input.
+Change the refcounting by using mod_delayed_work() and checking its
+return value.
 
-Assisted-by: LLM
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Signed-off-by: John Johansen <john.johansen@canonical.com>
+Code paths aside from l2cap_chan_busy() hold chan->lock, so this has
+little correctness impact.
+
+Signed-off-by: Pauli Virtanen <pav@iki.fi>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `fcd621debff51` to the checked-out Linux v7.3.6 tree under
-the documentation-fix exception.** The local kernel-doc tells readers
-that `NULL` means failure. The implementation returns `ERR_PTR(-EINVAL)`
-for malformed input and reserves `NULL` for an empty name after a parsed
-token. The sole caller relies on that distinction. The patch applies
-cleanly, and I verified that the local kernel-doc tool renders the
-corrected contract. [Local helper and caller](/home/sasha/linux-
-cve/security/apparmor/procattr.c:77)
+**Recommendation: YES for 7.3.y.** It fixes a real but narrow refcount
+leak in a path userspace can reach. The change is four lines, applies
+cleanly to v7.3.6 with no prerequisites, and the rest of its series is
+already here.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
+- **1.1 Subject.** "Bluetooth: L2CAP:", verb "make … safe". It hardens
+  timer refcounting against concurrent callers.
+- **1.2 Tags.** Author SoB is Pauli Virtanen. Committer SoB is Luiz
+  Augusto von Dentz, the Bluetooth maintainer. There are no Reported-by,
+  Tested-by, Reviewed-by, Fixes, Link or Cc: stable tags.
+- **1.3 Body.** `l2cap_set_timer()` ignores the return value of
+  `schedule_delayed_work()`. Two concurrent calls can each take a
+  channel reference while only one work item ends up queued, so one
+  reference leaks. The author says every caller except
+  `l2cap_chan_busy()` holds `chan->lock`, so the impact is small. No
+  symptom, stack trace or version is mentioned.
+- **1.4 Hidden fix?** Yes. This is a refcount-leak fix written up as a
+  safety improvement.
+
+## Phase 2: Diff
+
+- **2.1 Scope.** One file, `include/net/bluetooth/l2cap.h`, +4/−5, only
+  in the inline `l2cap_set_timer()`. A single-function surgical change.
+- **2.2 Before and after.**
+  - Before: `if (!cancel_delayed_work(work)) hold(chan);
+    schedule_delayed_work(work, timeout);`. Cancel and schedule are two
+    separate steps.
+    - If two callers both see "not pending", both take a reference, but
+      the second `schedule_delayed_work()` returns false. That leaves 2
+      references for 1 queued work, which is a leak.
+    - The same happens if one caller's cancel succeeds (it keeps the old
+      reference) while the other's cancel fails (it takes a new one).
+  - After: take the reference first, then call `mod_delayed_work()`. If
+    it returns true, the work was already pending and already owned a
+    reference, so the new one is dropped. `mod_delayed_work()` grabs the
+    pending bit and requeues as one step (`work_grab_pending` with
+    interrupts disabled), so concurrent callers keep exactly one
+    reference per queued work.
+- **2.3 Bug class.** Reference counting: an extra `l2cap_chan_hold()`
+  with no matching put, so the channel is never freed.
+- **2.4 Fix quality.** Obviously correct. `l2cap_clear_timer()` already
+  uses the same "hold per queued instance" rule.
+  - The workqueue is unchanged: in this tree `schedule_delayed_work()`
+    already queues on `system_percpu_wq`.
+  - Disabled work behaves the same as before. Channel timers are never
+    disabled anyway; `disable_delayed_work_sync` is only used on the
+    conn timers, at l2cap_core.c:1886-1887.
+  - No new locking. Regression risk is very low.
+
+## Phase 3: Git history
+
+- **3.1 Blame.** The hold/cancel/schedule logic comes from c2ec9c1bbd17,
+  371fd8356325, 17cd3f374be6 and 6f74b6f36fc0 (2011-2012, around v3.3).
+  The pattern has been in every tree since.
+- **3.2 Fixes tag.** None, so there is nothing to follow.
+- **3.3 Series.** This is patch 14/16 of "Bluetooth: L2CAP: fix and
+  annotate l2cap_conn::chan_l locking". Upstream it is aba67d585b993.
+  - Nine series members are already in v7.3.6: patches 01–04, 06, 07
+    (878dd63b2828), 08, 11 and 16.
+  - Patches 10 and 15 are absent, and 05/09/12/13 were not checked.
+    Patch 14 does not depend on any of them; it only touches the inline
+    helper.
+- **3.4 Author.** Regular Bluetooth contributor with many L2CAP locking
+  fixes in this cycle; the maintainer applied it.
+- **3.5 Dependencies.** `system_percpu_wq` exists in this tree
+  (workqueue.h:466). `git apply --check` succeeds cleanly on v7.3.6.
+
+## Phase 4: Mailing list
+
+- **4.1 Thread.** `b4 dig` finds https://patch.msgid.link/c7b6bea07c6617
+  1e17ead1faeec6a9b07d307e00.1788013041.git.pav@iki.fi. There is a
+  single revision (v1).
+  - The only replies are BlueZ CI (build, sparse and l2cap-tester pass;
+    checkpatch notes are on other patches), the patchwork applied
+    notice, and a maintainer note about conflicts in other patches.
+  - No NAKs and no comments on patch 14.
+- **4.2 Reviewers.** Sent to linux-bluetooth and applied by the
+  maintainer. No explicit Reviewed-by.
+- **4.3 Bug report.** None. The cover letter says the bugs were found by
+  adding context-analysis lock annotations.
+- **4.4 Series.** See 3.3. Patch 14 stands alone.
+- **4.5 Stable list.** A `lei` search for `l2cap_set_timer` finds only
+  this patch and a 2012 jiffies fix. No stable discussion.
+
+## Phase 5: Code semantics
+
+- **5.1 Function.** `l2cap_set_timer()`, reached through
+  `__set_chan_timer`, `__set_ack_timer`, `__set_retrans_timer` and
+  `__set_monitor_timer`. About 30 call sites in l2cap_core.c, plus
+  l2cap_sock.c:1605.
+- **5.2 Unlocked caller.** Verified: `l2cap_sock_recvmsg()` holds only
+  `lock_sock` and calls `l2cap_chan_busy(pi->chan, 0)` at
+  l2cap_sock.c:1347.
+  - That calls `l2cap_tx(LOCAL_BUSY_CLEAR)`. If `CONN_RNR_SENT` is set,
+    it calls `__set_monitor_timer()` without `chan->lock`
+    (l2cap_core.c:2917-2933 and 2985-2998).
+  - Mainline still has this unlocked call.
+- **5.3 Racing callers.** These hold `chan->lock` and can set the same
+  timers concurrently:
+  - `l2cap_monitor_timeout()` takes the lock and drives `MONITOR_TO`,
+    which calls `__set_monitor_timer`.
+  - Receive-path `RECV_FBIT` handling calls `__set_retrans_timer`.
+- **5.4 Reachability.** Requires an ERTM channel, the local-busy state
+  (socket receive buffer was full), a userspace `recvmsg()`, and
+  incoming frames or a timer expiring at the same moment. A local
+  process can trigger it; the timing window is narrow.
+- **5.5 Similar patterns.** `l2cap_clear_timer()` already conditions its
+  put on the `cancel_delayed_work()` return value. Only the set side was
+  unsafe.
+
+## Phase 6: This tree
+
+- **6.1** The tree is v7.3.6 (Makefile 7.3.6). The buggy code is present
+  at l2cap.h:844-856.
+- **6.2** Clean apply verified. Mainline's version is identical to the
+  patch, with no later changes.
+- **6.3** No other fix for this race is present, and mainline has no
+  follow-up fixing aba67d585b993.
+
+## Phase 7: Subsystem
+
+- **7.1** Bluetooth L2CAP is IMPORTANT: it is used widely on laptops,
+  phones and embedded devices. ERTM users include classic profiles such
+  as OBEX/GOEP over L2CAP; that profile list is from memory, not
+  verified.
+- **7.2** The subsystem is very active, with heavy locking-fix churn
+  this cycle, much of it already in 7.3.y.
+
+## Phase 8: Impact and risk
+
+- **8.1 Affected users.** Bluetooth users with ERTM channels.
+- **8.2 Trigger.** A race between userspace `recvmsg()` clearing local
+  busy and the locked receive or timer paths. It is rare, can be driven
+  by an unprivileged local socket user, and depends on timing.
+- **8.3 Failure mode.** An `l2cap_chan` reference leaks and the channel
+  is never released. That is a memory/resource leak per hit, not a
+  crash. Severity is LOW-MEDIUM.
+- **8.4 Risk vs. benefit.** Benefit is low-moderate: it closes a real
+  refcount leak on a userspace-reachable path. Risk is very low: a four-
+  line inline change using standard workqueue semantics. The balance
+  favours backporting.
+
+## Phase 9: Synthesis
+
+**For:**
+- A verified unlocked concurrent caller exists in this tree, so the
+  refcount bug is real.
+- The fix is tiny, obviously correct, maintainer-applied and CI-tested.
+- No dependencies, clean apply, and the code has been there since around
+  v3.3.
+- The rest of the series is already in 7.3.6.
+
+**Against:**
+- The author says it has "little correctness impact".
+- There is no report or reproducer.
+- The worst outcome is a leak, not a crash.
+
+**Unresolved:** how often this happens in practice is unknown.
+
+**Stable rules:**
+
+| Rule | Result |
 |---|---|
-| 1.1 Subject | Subsystem `apparmor`. Action `Fix`. The subject
-identifies the return-value documentation for `split_token_from_name()`.
-|
-| 1.2 Tags | The commit has exactly three trailers: `Assisted-by: LLM`,
-`Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>`, and `Signed-
-off-by: John Johansen <john.johansen@canonical.com>`. The original email
-also had a `Fixes:` trailer, and Johansen supplied an `Acked-by:` in his
-reply. |
-| 1.3 Body | The author describes a false failure result in the
-documentation and gives all three actual outcomes. The message reports
-no runtime symptom, affected release, crash, or reproducer. |
-| 1.4 Hidden fix | The stated intent accounts for the entire patch. The
-diff changes one documentation comment. |
+| 1. Obviously correct and tested | PASS (CI l2cap-tester; in mainline
+since Sept 2026) |
+| 2. Fixes a real bug | PASS (verified unlocked caller) |
+| 3. Important issue | PASS, marginally (refcount leak) |
+| 4. Small and contained | PASS (+4/−5, one function) |
+| 5. No new features or APIs | PASS |
+| 6. Applies to this tree | PASS (`git apply --check`) |
 
-### Phase 2 — Diff analysis
+**Exception categories:** none.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `security/apparmor/procattr.c`, one hunk,
-**+2/−1**. The comment belongs to `split_token_from_name()`.
-`aa_getprocattr()` appears only as hunk context. |
-| 2.2 Before and after | The old sentence assigns failure to `NULL`. The
-replacement documents a pointer to the name, `NULL` for an empty name,
-and `ERR_PTR(-EINVAL)` for malformed input. |
-| 2.3 Mechanism | The helper parses a hexadecimal token with
-`simple_strtoull()`. It returns the error pointer if parsing consumed
-nothing or the next character is not `^`. After the delimiter, it
-returns either the name pointer or `NULL` at the string terminator. |
-| 2.4 Quality | Each documented outcome corresponds to a branch in the
-local implementation. The local kernel-doc renderer accepted the change
-with warnings treated as errors. The hunk contains no executable
-statement or declaration. |
+**Decision:** the fix is small and safe, has no dependencies, and closes
+a real refcount leak in a path userspace can reach. It also keeps 7.3.y
+consistent with the rest of this series, which is already here.
 
-### Phase 3 — Git history
+## Verification
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `63e2b423771a` (“AppArmor: userspace interfaces”)
-introduced both the incorrect comment and the three return paths.
-Ancestry checks place it after v2.6.35 and in v2.6.36-rc1, v2.6.36, and
-local `HEAD`. |
-| 3.2 Introducing commit | The committed message has no `Fixes:`
-trailer. The original submission names `63e2b423771a`. Reading that
-revision confirms the mismatch existed from the first implementation. |
-| 3.3 File history | `47f6e5cc7355e` changed the operation parameter
-type. `fea23bf73f0ca`, the most recent local change to this file, fixed
-a leak in `aa_getprocattr()`. The intervening file history and current
-source show the helper’s return contract persisted. |
-| 3.4 Author | The author-filtered AppArmor history through the
-candidate returned this patch alone. The local `MAINTAINERS` entry names
-John Johansen and Georgia Garcia. Johansen committed the patch and
-acknowledged it on-list. |
-| 3.5 Prerequisites | The patch uses no new symbol or API. The complete
-local file matches the candidate’s parent blob, so no prerequisite or
-context adjustment is necessary. |
-
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched the patch by patch ID. `b4 dig -a`
-found one revision, v1, dated September 12, 2026. The retrieved thread
-contains the submission and Johansen’s October 27 acknowledgment.
-Neither message raises an objection or requests stable inclusion.
-[Original submission](https://lists.openwall.net/linux-
-kernel/2026/09/12/10) · [Maintainer reply](https://lore.kernel.org/r/247
-a50dd-9fc3-460d-8ad2-1da34c0c5678@canonical.com/) |
-| 4.2 Recipients | `b4 dig -w` confirmed both AppArmor maintainers, Paul
-Moore, James Morris, Serge Hallyn, and the AppArmor, Linux Security
-Module, and Linux kernel lists received the submission. Johansen
-supplied the acknowledgment. |
-| 4.3 Bug report | Neither the commit nor the retrieved thread
-identifies a separate reporter, runtime failure, or affected
-installation. The source itself verifies the documentation defect. |
-| 4.4 Series | The single v1 patch matches the committed diff. `b4`
-found no companion patch or later revision. |
-| 4.5 Stable discussion | The stable archive returned “No results found”
-for the helper name and for a subject search on the AppArmor return-
-value documentation. No stable-specific rationale was found in those
-searches. |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Function | `split_token_from_name()` is the only function
-documented by the change. It is `static`. |
-| 5.2 Caller | Its sole caller, `aa_setprocattr_changehat()`, checks
-`IS_ERR(hat)` first and propagates `PTR_ERR(hat)`. It separately rejects
-an empty name paired with a zero token. An empty name with a nonzero
-token reaches `aa_change_hat()` with zero names.
-[Caller](/home/sasha/linux-cve/security/apparmor/procattr.c:110) |
-| 5.3 Callees | The helper uses `simple_strtoull()` for parsing,
-`AA_ERROR()` for the malformed-input diagnostic, and `ERR_PTR()` to
-encode `-EINVAL`. |
-| 5.4 Reachability | Both a proc attribute write and
-`lsm_set_self_attr()` can reach AppArmor’s `do_setattr()`. For the
-current attribute, `changehat` and `permhat` dispatch to the caller
-above. In `aa_change_hat()`, a zero name count can lead to restoring the
-previous label with the token. This gives the empty-name case a concrete
-purpose. [Dispatch](/home/sasha/linux-cve/security/apparmor/lsm.c:882) ·
-[Restore path](/home/sasha/linux-cve/security/apparmor/domain.c:1418) |
-| 5.5 Similar patterns | Nearby `build_change_hat()` documents and
-implements its own label-or-error-pointer contract. Inspection found no
-sibling change needed for this correction. [Related
-helper](/home/sasha/linux-cve/security/apparmor/domain.c:1117) |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Target | `git describe HEAD` returned **v7.3.6** at
-`1a0388846138`. The Makefile independently reports 7.3.6. The incorrect
-sentence is present at line 77. |
-| 6.2 Clean application | The working file, `HEAD` blob, and candidate
-parent blob all hash to `c07b6e8fd9c93…`. `git apply --check --verbose`
-succeeded on the actual commit diff. |
-| 6.3 Equivalent fix | File history, the current source, and the
-rendered local documentation all confirm that the incorrect wording
-remains in this checkout. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** AppArmor is a security module.
-`CONFIG_SECURITY_APPARMOR` controls the build of `procattr.o`. The
-defect affects readers of this internal interface documentation. |
-| 7.2 Activity | The latest 20 local AppArmor commits include networking
-mediation, reference-count, and policy-load fixes dated November 10 and
-23, 2026. Blame independently establishes the age of this particular
-defect. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected population | Developers and maintainers consulting the
-stable source or extracting this helper’s kernel-doc receive incorrect
-guidance about error handling. |
-| 8.2 Trigger | Reading the old return section exposes the defect. An
-unprivileged task can reach the parser through its own current attribute
-when permitted. Executing that path does not trigger a failure
-attributable to the comment. |
-| 8.3 Severity | **LOW.** The demonstrated failure is a misleading API
-contract. The existing caller already distinguishes an error pointer
-from an empty name. |
-| 8.4 Risk versus benefit | The benefit is accurate guidance on a
-distinction the caller actually uses. Regression risk is minimal because
-the edit is confined to the comment, applies against an identical file,
-and passes the documentation check. |
-
-### Phase 9 — Stable decision
-
-**9.1 Record:** Evidence for backporting includes a demonstrably false
-contract in this checkout, a precise correction, maintainer
-acknowledgment, clean application, and verified rendering. The limiting
-factor is impact: no runtime failure or downstream misuse was
-established. Independent runtime testing and the number of affected
-readers are unverified and carry no weight in the verdict.
-
-**9.2 Record:** The local stable rules require a real benefit and
-exclude trivial changes without one. The supplied review rubric
-expressly admits corrections to inaccurate documentation. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9)
-
-| Criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **PASS** — verified against every
-return path and tested with the local kernel-doc renderer. |
-| 2. Fixes a real bug affecting users | **PASS** — readers of the
-extracted documentation receive a factually incorrect failure contract
-today. |
-| 3. Important runtime issue | **FAIL** — documentation severity is low.
-No crash, corruption, security failure, or deadlock was established. |
-| 4. Small and contained | **PASS** — one comment, two lines added and
-one removed. |
-| 5. No new features or APIs | **PASS** — the change is entirely within
-the comment. |
-| 6. Applies to the local tree | **PASS** — identical parent blob and
-successful dry run. |
-
-**9.3 Record:** The **documentation-fix exception** applies. The old
-wording directs a reader to the wrong failure value, and that error is
-visible in the rendered output.
-
-**9.4 Record:** Include the correction in v7.3.6. Its technical merit is
-the accurate distinction between a parse error and a valid empty name in
-the exact code shipped by this tree.
-
-### Verification
-
-- **Phase 1.** Located the candidate by a path-limited subject search
-  and read its full commit message and trailers with `git show`. The
-  matching project directory had no `memory/` index.
-- **Phase 2.** Checked `git show --numstat`, the complete hunk, and the
-  numbered local source. Rendered both versions with `tools/docs/kernel-
-  doc -Werror -s split_token_from_name`. Both exited successfully.
-  Comparing the output verified that the signature and parameter text
-  matched and that the new return section listed all three outcomes.
-- **Phase 3.** Ran line-limited blame, inspected the introducing
-  revision, tested release and `HEAD` ancestry, and examined path-
-  limited file, function-name, and author histories. Cross-checked the
-  maintainers in [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:2035).
-- **Phase 4.** Ran `b4 dig` and its `-a`, `-w`, and `-m` modes, then
-  read both messages in the saved mailbox. Direct Lore web and Atom
-  requests were inaccessible or returned HTTP 403. The mailbox and a
-  public mirror verified the thread. Lore’s mailbox search returned
-  explicit empty results for the targeted stable queries. [Submission
-  mirror](https://lists.openwall.net/linux-kernel/2026/09/12/10)
-- **Phase 5.** Semcode was unavailable. Used `git grep` and source
-  inspection to trace the sole caller, both LSM hooks, both userspace
-  entry points, the zero-name path, and the neighboring helper. [Proc
-  write](/home/sasha/linux-cve/fs/proc/base.c:2772) · [LSM
-  syscall](/home/sasha/linux-cve/security/lsm_syscalls.c:57)
-- **Phase 6.** Checked `git describe HEAD`, the Makefile version, blob
-  identities, ancestry, targeted history, and `git apply --check`. The
-  candidate is upstream, and its diff applies directly to the checked-
-  out file.
-- **Phase 7.** Read AppArmor’s Kconfig, Makefile, maintainer entry, and
-  the 20 most recent local subsystem commits. [Build
-  configuration](/home/sasha/linux-cve/security/apparmor/Makefile:4)
-- **Phase 8.** Checked proc attribute permissions, self-task
-  restrictions, the parser, and the caller’s error handling. The impact
-  assessment rests on the incorrect rendered text and the comment-only
-  diff. No running-kernel test was performed.
-- **Phase 9.** Compared those findings with the checkout’s stable rules
-  and the requested documentation exception. No independent `Tested-by`,
-  field incident, or downstream misuse was verified.
+- [Phase 1] Read the upstream commit aba67d585b993 via `git show`: tags
+  are the two SoBs only.
+- [Phase 2] Diff is +4/−5 in `l2cap_set_timer()`. Confirmed
+  `schedule_delayed_work()` uses `system_percpu_wq` in this tree
+  (workqueue.h:857).
+- [Phase 3] `git blame` puts the code in 2011-2012 (c2ec9c1bbd17,
+  17cd3f374be6, 371fd8356325, 6f74b6f36fc0).
+- [Phase 3] Subject search over v7.3..HEAD: nine of the eleven series
+  patches checked are present (07/16 is 878dd63b2828). Patches 10 and 15
+  are absent.
+- [Phase 3] `git apply --check` of the format-patch succeeds on v7.3.6.
+- [Phase 4] `b4 dig` and the saved thread: single v1, patch 14/16, no
+  reviewer comments or NAKs, CI passed (including l2cap-tester), applied
+  to bluetooth-next by Luiz.
+- [Phase 4] `lei` lore search for `l2cap_set_timer`: no stable requests
+  or related reports.
+- [Phase 5] Verified `l2cap_sock_recvmsg()` calls `l2cap_chan_busy(…,
+  0)` under `lock_sock` only. Verified `l2cap_tx` LOCAL_BUSY_CLEAR calls
+  `__set_monitor_timer()`. Verified `l2cap_monitor_timeout()` takes
+  `chan->lock`.
+- [Phase 5] Channel timers are never disabled; only the conn timers use
+  `disable_delayed_work_sync`.
+- [Phase 6] Mainline `l2cap_set_timer()` matches the patch, and there is
+  no follow-up fix.
+- UNVERIFIED: what else a leaked `l2cap_chan` keeps alive (for example
+  its membership in the global channel list).
+- UNVERIFIED: how often the race happens in practice; no reports were
+  found.
 
 **YES**
 
- security/apparmor/procattr.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ include/net/bluetooth/l2cap.h | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/security/apparmor/procattr.c b/security/apparmor/procattr.c
-index c07b6e8fd9c93..cfc45db43aa0c 100644
---- a/security/apparmor/procattr.c
-+++ b/security/apparmor/procattr.c
-@@ -74,7 +74,8 @@ int aa_getprocattr(struct aa_label *label, char **string, bool newline)
-  * @args: string to parse  (NOT NULL)
-  * @token: stores returned parsed token value  (NOT NULL)
-  *
-- * Returns: start position of name after token else NULL on failure
-+ * Returns: the name following the token, %NULL if the name is empty, or
-+ * ERR_PTR(-EINVAL) if the input is malformed.
-  */
- static char *split_token_from_name(const char *op, char *args, u64 *token)
- {
+diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
+index 9dc7fc5b2a275..84d024900385d 100644
+--- a/include/net/bluetooth/l2cap.h
++++ b/include/net/bluetooth/l2cap.h
+@@ -853,12 +853,11 @@ static inline void l2cap_set_timer(struct l2cap_chan *chan,
+ 	BT_DBG("chan %p state %s timeout %ld", chan,
+ 	       state_to_string(chan->state), timeout);
+ 
+-	/* If delayed work cancelled do not hold(chan)
+-	   since it is already done with previous set_timer */
+-	if (!cancel_delayed_work(work))
+-		l2cap_chan_hold(chan);
++	l2cap_chan_hold(chan);
+ 
+-	schedule_delayed_work(work, timeout);
++	/* put(chan) if timer was already queued so it already has a ref */
++	if (mod_delayed_work(system_percpu_wq, work, timeout))
++		l2cap_chan_put(chan);
+ }
+ 
+ static inline bool l2cap_clear_timer(struct l2cap_chan *chan,
 -- 
 2.53.0
 
