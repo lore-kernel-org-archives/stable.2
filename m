@@ -1,55 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797871151;
-	b=CiI7+A896mEghGzRWyK3iGldiTpsOqLI5iq8xdQzllviUZe33eEJxX4g7sXS+cO+quVK
-	 EaM3576dAkpK5wlcQwBDTJfeTxRtOw/FvN0IILiFzoX3NTgEN4xdpGmZ/ey1q27Ukyt/1
-	 SgubIGKqy9OL4co8mikqUM/I8Bsot2vJW2FtFKRjbIvlw2WARzDbGbY4LIGHTqPvyKa0o
-	 5tbNp0jLosjH4xM8+hytMUT06KOK7WaRzvshoobUvf+SpVHThMlHMKhi+KyTTLnUomtLV
-	 Nc5nHs5ofUM5AZjpObgs1LE05xShTnkSidX+KtlONWEefoM9+SbdkdZXdiR2eFXkcNA==
+	t=1797871296;
+	b=kURxPgcE0bc96PSsSCUdZ+Dud5iFGklld3icy2/zX61GEYtcJNjqXcfy8GLqNCF0OzLI
+	 6IOTZJy4Tev+a69gG9rR6kqgJGxXlK1bN5DnjJt3qBNX10o1Sd0irKLNCziluz/mhaOtq
+	 J/4HiD8EDdGzL26i/PmtFf72kQAyjz48JSAq6gvGhdu7Ti0W3Y3krr4QPyqs0Ul3dl1ut
+	 CoolQnqCony5uS8iu3d+cklWn/S8zmz7v6bJ3ztFQ/rMQRkqWkTAR+WSo0Rsqyyq4EWSA
+	 7DdNQDKT5fvQQkUyh7inOvqCZ/hlwuZpM1JvRykHKwSXRz1CTjVLOLjUpQ1XA8Tx+2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797871151;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=KI2CKJzVY9DKwDdqc2ctZK6OAacL0Jgis60Hy9pbWQ8=;
-	b=MQfMK3qkT1qSSDs2NYuhDhcU+T89EIOEgE0X06DFzCyLH6qmcs6ARpkXVAIxs22AQTue
-	 ATRXYqgf6tSSXtznakaJ5QlB6dWNbhSQJ1MFXD4SMUso89Zq4FaIF8960KxiL78CY3XcW
-	 C+I1K2gYSvwMCL5zAtC7ENv+7iVtobb2fRnwVzst7nHSg416Tuy//H4iavxVtWFfSIsAB
-	 a8IaX16xQyowlS2dK+Ok7aRvxrs+aQLZiJU6A04kjhml7qGmhn8nYW5YwfQtePSMp+Q45
-	 rmNJZKZ/MxajJWA76CZDspNC2ehtUY6gpWNNIiAAnrM+c3pcbJRlFjZXW/oqNVxwD1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797871296;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LFN6YAfrmLvPC7FqdBmqxmyLs7QG8qCykZwOFKzFozo=;
+	b=3JNAX7oCR0vQorqDlKbnQNzJRPxRRpe7V+8KtJ+u/HaH2TiedrIxJ+qg0NF3gSVp9Mzw
+	 H73nImcztp7jqgzZW/fTe2ESKR3TwbmLKK/QBvw5TFV6ugynyDqD7NA3362WvWdyQomqh
+	 G5YFrBbPPJKrv93xskCan0onF64gjIc8DcGF86JRcVRdhMGI26JzP1LWfdr4JDngH1V/w
+	 hbZPG/X6NlJ3PC2j8u3BqVv7l8qjt8hk5Nz5EpfbaNFVpQLwhfm0qMuIcnnnXoZ9AmLI3
+	 EicY2Dn6UVjdyIykpWfL7e6wtlB629JfliGlmu5MncGc1Qn8Vl6WbM1X9TirnhpOG2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxfYP1BO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIKShggE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57E9A606A334
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:39:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 063AF606A31A;
+	Mon, 21 Dec 2026 16:41:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxfYP1BO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 764561F000DA;
-	Mon, 21 Dec 2026 16:39:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIKShggE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF9B81F000D9;
+	Mon, 21 Dec 2026 16:41:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797871151;
-	bh=KI2CKJzVY9DKwDdqc2ctZK6OAacL0Jgis60Hy9pbWQ8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VxfYP1BOW3Zly9yW3HluNz1Gscxd3YXVbvwG2KXRSrlhiX7biWj8Hq5JVsHfbV0aJ
-	 Jl4PfldSHZwIS5tYCGvISebE2LyY0ATuxz5niUR0b8VjrJykNOwCpu3tiLxyTc7uJL
-	 7CetaW9MjfUtSx0xfYrpcwqCR2JZ+qMdlwzOpQNs8dgEb4ioL1DLXylayFExBPXF7F
-	 hP/aUGv3LE83Zd5EKLQKKxuUlPkKyX2KxVUGxwgNRxACwAf86hImUrzmZoOnMwoVX5
-	 pPOF+TAS5n4Ll7AD9Qrv5IwMF8uYDFha7i2pxRy2VIjJMZzneT++xYL1iIZwe2P0Xl
-	 w/g7B3y19RmZQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Claudio Imbrenda <imbrenda@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] KVM: s390: Fix potential leak in kvm_s390_get_io_int()
-Date: Mon, 21 Dec 2026 11:39:08 -0500
-Message-ID: <20261221163808.706490-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122054-cannabis-peroxide-e79c@gregkh>
-References: <2026122054-cannabis-peroxide-e79c@gregkh>
+	s=k20260515; t=1797871295;
+	bh=LFN6YAfrmLvPC7FqdBmqxmyLs7QG8qCykZwOFKzFozo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=GIKShggE5gigOrSbJvOEyitVkX97Wm9UQ0SwT2RCNij/M/P5L6nQb5RiaxzeHptxU
+	 G1vYg8LIJzEARqZOTPUtw8oEvFz5sHrGbxeEAqxgZ5nF/2BZWZfVoENT8BNWCayXay
+	 +nQ2JADaOL8aWHPI/AlJ9q7pcmDJRZyEEGj73+r9iR/Uhj9tjxzvRSU7TAq6cZybds
+	 mMoYYZilT8DVmNqjqzFaofEMban2m3LfjIJjQ1mDxmPNSGoV+c5lOxAPJEWiy1WSPA
+	 tZFqMm/C+wGMYR/Ol41JKFIqIoutwoC/Gl4A+8+rT2ltTdbV7VfYe2CUGmnA6izLG+
+	 vfWxdqqMmwgUg==
+Message-ID: <7fd58022-2fa3-4df8-be4e-74a5fb87a2a7@kernel.org>
+Date: Mon, 21 Dec 2026 17:41:31 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,68 +51,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH] iio: adc: ingenic: request IRQ with IRQF_NO_AUTOEN after
+ setup
+To: Yuansheng Yang <0xbeac@gmail.com>, Paul Cercueil <paul@crapouillou.net>,
+ Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-mips@vger.kernel.org, linux-iio@vger.kernel.org, stable@vger.kernel.org
+References: <20261221161034.557248-1-0xbeac@gmail.com>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <20261221161034.557248-1-0xbeac@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: Claudio Imbrenda <imbrenda@linux.ibm.com>
+On 21-Dec-26 17:10, Yuansheng Yang wrote:
+> @@ -778,6 +780,7 @@ static int ingenic_adc_buffer_disable(st
+>  {
+>  	struct ingenic_adc *adc = iio_priv(iio_dev);
+>  
+> +	disable_irq(adc->irq);
+>  	ingenic_adc_enable(adc, 2, false);
+>  
+>  	ingenic_adc_set_config(adc, JZ_ADC_REG_CFG_CMD_SEL, 0);
+> @@ -842,13 +845,7 @@ static int ingenic_adc_probe(struct plat
+>  	irq = platform_get_irq(pdev, 0);
+>  	if (irq < 0)
+>  		return irq;
+> -
+> -	ret = devm_request_irq(dev, irq, ingenic_adc_irq, 0,
+> -			       dev_name(dev), iio_dev);
+> -	if (ret < 0) {
+> -		dev_err(dev, "Failed to request irq: %d\n", ret);
+> -		return ret;
+> -	}
 
-[ Upstream commit a6cc7c2a5f0a9e0a0e9d584ff5b4b7f760b112f5 ]
++ blank line here.
 
-In case all of the following apply at the same time:
+Reviewed-by: Joshua Crofts <crofts@kernel.org>
 
-* a higher priority GISA interrupt is pending
-* a lower priority classic interrupt is also pending
-* the pending interrupt queue is full
-
-then kvm_s390_reinject_io_int() will fail, the classic interrupt is
-dropped and its memory is leaked.
-
-Fix by checking whether the reinjection of the interrupt succeeded, and
-in case of failure, inject the lower priority interrupt and keep the
-higher priority GISA interrupt pending.
-While this is technically a violation of the architecture, it's a
-smaller violation than dropping an interrupt completely.
-
-This is not expected to happen during normal guest operation, due to
-the large maximum size of the pending interrupt queue.
-
-Fixes: 4b35f65e67ee ("KVM: s390: make kvm_s390_get_io_int() aware of GISA")
-Cc: stable@vger.kernel.org
-Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
-Acked-by: Christian Borntraeger <borntraeger@linux.ibm.com>
-Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- arch/s390/kvm/interrupt.c | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
-
-diff --git a/arch/s390/kvm/interrupt.c b/arch/s390/kvm/interrupt.c
-index cd5f387c9b76b..a6e1be08f4de9 100644
---- a/arch/s390/kvm/interrupt.c
-+++ b/arch/s390/kvm/interrupt.c
-@@ -1803,8 +1803,21 @@ struct kvm_s390_interrupt_info *kvm_s390_get_io_int(struct kvm *kvm,
- 	if (tmp_inti) {
- 		tmp_inti->type = KVM_S390_INT_IO(1, 0, 0, 0);
- 		tmp_inti->io.io_int_word = isc_to_int_word(isc);
--		if (inti)
--			kvm_s390_reinject_io_int(kvm, inti);
-+		if (inti && kvm_s390_reinject_io_int(kvm, inti)) {
-+			/*
-+			 * The maximum number of pending interrupts is so
-+			 * high that this is impossible in practice during
-+			 * normal guest operation.
-+			 * If this happens anyway, deliver the lower
-+			 * priority interrupt, instead of discarding it. It
-+			 * is still technically a violation of the
-+			 * architecture, but it's not as bad as dropping an
-+			 * interrupt entirely.
-+			 */
-+			kfree(tmp_inti);
-+			gisa_set_ipm_gisc(gi->origin, isc);
-+			goto out;
-+		}
- 		inti = tmp_inti;
- 	} else
- 		gisa_set_ipm_gisc(gi->origin, isc);
 -- 
-2.53.0
+Kind regards,
+Joshua Crofts
 
