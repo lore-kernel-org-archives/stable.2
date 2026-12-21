@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874152;
-	b=W64a6brxR6QzYO/9WuK4ahBezpncxmZML41CzqnOLlu81dmhQg3tcSHbBjDjTeVsRMk7
-	 TEaSrEb7qB1Pxkyzf/PnGYlatatF/Q2XxEe++udeSequBRZyqJ7iB+na0R3SSNw/5YrXG
-	 jzjK3b3P2VeV5H4UuHbIxkOFOCMf2XHN2Awh2GrM5Vd2MFkMcVpa0HiKCKUFLx+ZKAXIx
-	 ekbgnQFYnOfOGsWxKEp9qGdR8Wz4jvPG325ivcJbW9qOIY9VP59qC5jodj2eSiJ4SKTwZ
-	 TXxhv0bTvfdI9LTQNS9KpgMVpc1gKJVfK9CbFmOmLR4hp35do/bzzELehmCAIAdLQXg==
+	t=1797874158;
+	b=g4IRcun9MksDWWI/F85wwWTUPjGlkZTe/ggOxZbmX40tIZsO7asigb2GG8ICnuofqOUH
+	 IgCexCBqBt/WpQv7H52ZIM2B76mmB9LbUWDVSM8DOf5hVrHUX/heBuxe+MBVAE0/2z72m
+	 UpeqFDcx9jCqV+3KPtlJSWAG5EaaUUvfqNVD0n/j/BMFMk4mk2cv6PneVQnlsH5lNnlxD
+	 pGjNerTMAbA0gzPYyKeZrcd1i3VM9FEM6eX6XUA89OUHC9k97Z36AtU3WAgbtjgRj96j4
+	 RifBHM8Ztcun7hV/BHKw3jncANDSqgrcIZkXbpOTLju8Lhp6Wgs4fJlQCQvOlNAdcaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874158;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=lIcKP7IH8kS7YUivcUho4b9BWcJKodefWQjo+pBrmcc=;
-	b=JjvKRaW1U4J2m47ZOYa8mBRvVAdceiNBcppG+d99isay7MYaQM57Y7tPC1oKvdPmu3Ei
-	 7j4MEY9Cd2DWNd3PTL11t+y3bfNEKbphk3Jps0imAXPs3eLxel88sapGutDW4kSdecgx6
-	 jpxKfNfxg5DzXEJfaqX9G/dagbLWtMmwoEw3ts3rbg4HB2sZxXyjgDdF6gEmUFaCHoOwY
-	 vXxW5X+9vdWA8flaARvuwO/kA8mMr8F8UfHWFPQehJjjTkGqGgGxaM4GLKhBZ5MEohLRX
-	 HbeVlNzNy3z8PxlO7+RPoZXwSDBWvyxU4lEKo56aXeAbaz5tNsAEkUJ2ueIqp7lM1dg==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=m1IBL7dBEnm1PGHk8FbjnDkUTcQ3k2uZ6Ca41niW7M8=;
+	b=QWebiEWtr6tVWb8kYqM6wBqBDxYFbLpofFeHjec4TNcWyjzeZkRRdn54IcWxulW0YIw7
+	 dRMSGeQDs9IrDHsUv2pRz4Ioy3/C68/EGJobUmqDPdDrrDg+QJ42C5PKxOZP4SO+KmHOK
+	 CtOTPijUe0IE4kwrt1UTBPGs1gm3//NkU3CrTU+VsDe7XnGXW5+RBsi8lwMRF+CEDJVoO
+	 eefeMtTmWT1BgSa/NO+HVL8EimPThc41TrnTJBQiyqskyt+kdJEqxwXv9jB1NeCm2VE0j
+	 V5zAKJ2TF2U+k5Tmm7r1eOZDbR3f9+JgC/H93D4tZcZSTVDl0jlUL4upWW37mtCObMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d54812mH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF22otv4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3722B6093EDD;
-	Mon, 21 Dec 2026 17:29:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC8160ED49D;
+	Mon, 21 Dec 2026 17:29:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d54812mH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5B791F008B4;
-	Mon, 21 Dec 2026 17:29:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF22otv4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6E161F000D9;
+	Mon, 21 Dec 2026 17:29:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874151;
-	bh=lIcKP7IH8kS7YUivcUho4b9BWcJKodefWQjo+pBrmcc=;
+	s=k20260515; t=1797874158;
+	bh=m1IBL7dBEnm1PGHk8FbjnDkUTcQ3k2uZ6Ca41niW7M8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d54812mHLVEdBFfMq1v3ET0rmLhVl1tRthNheXge+zHos6miWGuPWWAe4O10qcgdQ
-	 3QpciAC3QSFugNrR5iWeAMdh/+zgY2g+QEwNXyeYYutG7ndTdTXHPK9vPCxgLEXaHt
-	 ZhsckwAWYS8fN7jEQFTfjlCftntDZISVbmifLrsrNRv8sMX20hBaEvMf6f2fYlf9ws
-	 7NBE3vdxuQTZdkV8kLBSArpwts5yjNj2Ev+70ccusDLpREZay55N4zOUQiINuBh77Z
-	 OiFdmCF5Hx0TbU96eppuxTsioV7CjTSJQsJoqWuzUIjCZCXNkGXpxAbR5A7mSiEwC0
-	 rk+fXeulG+eKA==
+	b=JF22otv4iBObwZOhoXpbEXIwcTXzsdddgp76SAKgb1tTFMMDjaFJwUwSz+pAi73mS
+	 PyN4mpwZOEs3tuMKo2HnTNwvP5d5X8qVMD8KCaH3+mLSlZ4o9EQcLVczX8BGWHU7ap
+	 SSdUwHVfrOxd03tP1BA8va0TdKE8Qmgg/8jmBmLzGFzK42PFnAjvSvyAeRNrLX3G1Y
+	 KFaSq1maoEIKZdbEx0hc2uPpA9VS72vcUI4kEwFgzVrWuXaANQD9vg4j+IWaUIsPiR
+	 SpNzKVrRUN5jlhkpUrGcHQQ9kYaMPx/Fe47iibPBMrnQV5t84btbeyZvfvJJWTBHj/
+	 wWm88xyvxacdA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Filipe Manana <fdmanana@suse.com>,
-	Alex <linuxkernel+co@alexs.space>,
-	Qu Wenruo <wqu@suse.com>,
-	David Sterba <dsterba@suse.com>,
+Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
 	Sasha Levin <sashal@kernel.org>,
-	clm@fb.com,
-	josef@toxicpanda.com,
-	linux-btrfs@vger.kernel.org,
+	ntfs3@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] btrfs: drop the link count of a subvolume inode when deleting the subvolume
-Date: Mon, 21 Dec 2026 11:57:01 -0500
-Message-ID: <20261221171316.1184659-506-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] fs/ntfs3: reject unaligned hole punching on compressed files
+Date: Mon, 21 Dec 2026 11:57:05 -0500
+Message-ID: <20261221171316.1184659-510-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,437 +65,247 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 
-[ Upstream commit 016bbc403305b3d5d61e5a1b543bd69dc7c813c3 ]
+[ Upstream commit c9d3f5031aa911cf0da848d7f72ed0c7d626f713 ]
 
-When we delete a subvolume we don't drop the link count of the subvolume's
-inode. This is harmless in general, however if someone is holding an open
-file descriptor on the inode while and after the subvolume is deleted, the
-subvolume will still be listed by btrfs-progs.
+attr_punch_hole() handles a range that is not cluster aligned by
+reporting the frame size back to the caller, which zeroes the partial
+clusters and retries.
 
-Example reproducer:
+Return -EINVAL for an unaligned punch on a compressed attribute; the
+sparse case is unaffected.
 
-  $ cat test.sh
-  #!/bin/bash
-
-  DEV=/dev/sdi
-  MNT=/mnt/sdi
-
-  mkfs.btrfs -f $DEV
-  mount $DEV $MNT
-
-  btrfs subvolume create $MNT/sv
-
-  echo "*** Setting up inotify ***"
-  inotifywait -m $MNT/sv &
-  sleep 1
-  echo "*** Setup done ***"
-
-  echo "*** Deleting subvolume ***"
-  btrfs subvolume delete $MNT/sv
-  echo "*** Subvolume deleted ***"
-
-  echo "*** Sleeping and syncing ***"
-  sleep 30
-  btrfs filesystem sync $MNT
-
-  echo "*** Listing subvolumes ***"
-  btrfs subvolume list -d $MNT
-
-  echo "*** Killing inotify and syncing ***"
-  kill %1
-  sleep 5
-  btrfs filesystem sync $MNT
-
-  echo "*** Listing subvolumes again ***"
-  btrfs subvolume list -d $MNT
-  echo "*** Done ***"
-
-  umount $MNT
-
-When running this, the first subvolume listing still shows the deleted
-subvolume and inotify does not report the subvolume as deleted:
-
-  $ ./test.sh
-  (...)
-  Create subvolume '/mnt/sdi/sv'
-  *** Setting up inotify ***
-  Setting up watches.
-  Watches established.
-  *** Setup done ***
-  *** Deleting subvolume ***
-  Delete subvolume 256 (no-commit): '/mnt/sdi/sv'
-  /mnt/sdi/sv/ OPEN,ISDIR
-  /mnt/sdi/sv/ CLOSE_NOWRITE,CLOSE,ISDIR
-  *** Subvolume deleted ***
-  *** Sleeping and syncing ***
-  *** Listing subvolumes ***
-  ID 256 gen 9 top level 0 path DELETED
-  *** Killing inotify and syncing ***
-  *** Listing subvolumes again ***
-  *** Done ***
-
-Fix this by dropping the subvolume's inode link count when we delete a
-subvolume.
-
-After this, running the reproducer gives us:
-
-  $ ./test.sh
-  (...)
-  Create subvolume '/mnt/sdi/sv'
-  *** Setting up inotify ***
-  Setting up watches.
-  Watches established.
-  *** Setup done ***
-  *** Deleting subvolume ***
-  Delete subvolume 256 (no-commit): '/mnt/sdi/sv'
-  /mnt/sdi/sv/ OPEN,ISDIR
-  /mnt/sdi/sv/ CLOSE_NOWRITE,CLOSE,ISDIR
-  /mnt/sdi/sv/ DELETE_SELF
-  *** Subvolume deleted ***
-  *** Sleeping and syncing ***
-  *** Listing subvolumes ***
-  *** Killing inotify and syncing ***
-  *** Listing subvolumes again ***
-  *** Done ***
-
-The subvolume is no longer listed after deleting it while inotifywait is
-running and inotifywait reports the deletion.
-
-Reported-by: Alex <linuxkernel+co@alexs.space>
-Link: https://lore.kernel.org/linux-btrfs/18e431317f832f21-26f56778@a-workstation/
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Reviewed-by: David Sterba <dsterba@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `016bbc403305` to the checked-out v7.3.6 tree.** A Syncthing
-user reported that deleting a watched Btrfs subvolume removed its name
-but left the subvolume pending cleanup until Syncthing released its
-watch. The local source has the same missing link-count update. Both
-hunks apply cleanly, and the author’s before-and-after test demonstrates
-that the watcher receives `DELETE_SELF` and the deleted subvolume clears
-while the watcher is still running. [User
-report](https://lore.kernel.org/linux-
-btrfs/18e431317f832f21-26f56778@a-workstation/) · [Final patch and test
-output](https://lore.kernel.org/linux-btrfs/1b1749d57e2b5be1c47b04937f5d
-7b9e2546c178.1793994629.git.fdmanana@suse.com/)
+I recommend **YES** for 7.3.6, with medium confidence. The commit
+message describes no bug and has no Fixes:, reporter or stable tag. The
+case for it comes from my reading of the 7.3.6 code; I did not reproduce
+it on a running kernel.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `btrfs` is the subsystem. The verb is “drop.” The intent
-is to decrement the subvolume root inode’s link count when deletion
-succeeds. |
-| 1.2 Trailers | In order, `Reported-by: Alex
-<linuxkernel+co@alexs.space>`, `Link: https://lore.kernel.org/linux-
-btrfs/18e431317f832f21-26f56778@a-workstation/`, `Reviewed-by: Qu Wenruo
-<wqu@suse.com>`, `Signed-off-by: Filipe Manana <fdmanana@suse.com>`,
-`Reviewed-by: David Sterba <dsterba@suse.com>`, `Signed-off-by: David
-Sterba <dsterba@suse.com>`. No `Fixes`, `Tested-by`, `Acked-by`, or
-stable `Cc` trailer. |
-| 1.3 Body | Before the fix, `btrfs subvolume list -d` still showed
-`path DELETED` after a 30-second wait and a filesystem sync. The watch
-received open and close events but missed `DELETE_SELF`. After the fix,
-it received `DELETE_SELF` and the first listing was empty. The commit
-gives no kernel version. The linked report identifies a CachyOS 7.3.0
-build. |
-| 1.4 Hidden fix | The subject describes a bookkeeping operation. Its
-user-visible purpose is to deliver a missing deletion event and allow a
-watched subvolume to finish cleanup. The commit supplies output for both
-effects. |
+- **1.1 Subject:** `fs/ntfs3:`; verb "reject"; makes an unaligned hole
+  punch on a compressed NTFS file fail with -EINVAL.
+- **1.2 Tags:** only the author's Signed-off-by (Konstantin Komarov, the
+  ntfs3 maintainer). No Fixes:, Reported-by:, Tested-by:, Reviewed-by:,
+  Link: or Cc: stable.
+- **1.3 Body:** describes the current flow (`attr_punch_hole()` returns
+  the frame size and the caller zeroes the partial clusters itself, then
+  retries) and the new rule (-EINVAL when the attribute is compressed;
+  sparse files are unchanged). It names no symptom.
+- **1.4 Hidden fix?** Yes. It closes off a path that sends compressed
+  files through the generic iomap write path, which ntfs3 does not
+  support for them elsewhere (details in Phase 2).
 
-### Phase 2 — Diff
+## Phase 2: Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `fs/btrfs/inode.c`, **9 additions, 0 removals**, two
-functions. |
-| 2.2 Hunk behavior | In `btrfs_delete_subvolume()`, the `!ret` path now
-calls `drop_nlink(inode)` immediately before `d_invalidate()`. In
-`btrfs_evict_inode()`, a root-directory inode with zero Btrfs root
-references takes the existing `out` cleanup path before per-inode
-truncation. |
-| 2.3 Mechanism | Btrfs already set the deleted tree’s root-reference
-count to zero, but left the VFS inode link count at one. The VFS tests
-`i_nlink == 0` **and** an empty dentry-alias list before sending the
-self-deletion event and clearing marks. A surviving inotify mark can pin
-the inode, delaying dead-root cleanup. [Btrfs
-deletion](/home/sasha/linux-cve/fs/btrfs/inode.c:4838) · [VFS
-notification condition](/home/sasha/linux-cve/fs/dcache.c:459) |
-| 2.4 Quality and risk | Both changes belong together. Dropping the last
-link makes the old positive-link eviction shortcut inapplicable. The
-second hunk preserves the appropriate cleanup for the deleted root,
-whose B-tree is dropped as a whole. Its checks cover both the root-
-directory object ID and zero root references. Both deletion callers hold
-the target inode lock. [Local eviction path](/home/sasha/linux-
-cve/fs/btrfs/inode.c:5623) · [Deleted-tree cleanup](/home/sasha/linux-
-cve/fs/btrfs/transaction.c:2701) |
+- **2.1 Scope:** `fs/ntfs3/attrib.c`, +6 lines, one hunk in
+  `attr_punch_hole()`.
+- **2.2 Before and after:**
+  - Before: an unaligned range on a non-resident sparse or compressed
+    attribute returned `E_NTFS_NOTALIGNED` with `*frame_size = mask +
+    1`. `ntfs_fallocate()` then zeroed the head and tail with
+    `iomap_zero_range(..., &ntfs_iomap_ops, ...)` and punched the
+    aligned middle.
+  - After: a compressed attribute returns -EINVAL right away. Sparse
+    attributes behave as before.
+- **2.3 Bug mechanism** (logic error: wrong I/O path for compressed
+  files), all checked in this tree:
+  - `ntfs_aops_cmpr` (`fs/ntfs3/inode.c:2313`) has only `read_folio`,
+    `dirty_folio`, `release_folio` and `invalidate_folio`. It has **no
+    `writepages`**; only `ntfs_aops` has one (inode.c:2305).
+  - `do_writepages()` (`mm/page-writeback.c:2561`) returns 0 when
+    `->writepages` is missing, so the folio stays dirty and nothing is
+    written.
+  - Compressed writes never go through writeback. `ntfs_write_iter`
+    sends them to `ntfs_compress_write()`, which calls
+    `ni_write_frame()` directly (`file.c:1295`, `file.c:1081`). Writable
+    mmap of a compressed file is refused with "mmap(write) compressed
+    not supported" (`file.c:409`).
+  - `ntfs_fallocate` allows a punch when `is_sparsed(ni) ||
+    is_compressed(ni)`. The `NI_FLAG_COMPRESSED_MASK` WARN at
+    `file.c:514` covers only externally (WOF) compressed files, not
+    native NTFS compression.
+  - Result: the zeroed head and tail of the punch exist only in the page
+    cache and never reach disk, yet fallocate returns success. After the
+    inode is evicted or the volume remounted, the old data is back.
+  - In `ntfs_iomap_begin`, a lookup that hits the run cache returns the
+    raw LCN of compressed data clusters. A sub-block zero range then
+    reads raw compressed bytes into a folio and marks it uptodate.
+    Readers can see those bytes, and a later `ntfs_compress_write` in
+    the same frame skips re-reading uptodate folios, so it could
+    compress them and write them to disk.
+  - When the run is not cached, the slow path returns `COMPRESSED_LCN`,
+    which `ntfs_iomap_begin` rejects with -EOPNOTSUPP ("should never be
+    here").
+- **2.4 Fix quality:** the check is a plain early return, before
+  `run_lock` is taken and before any state changes. It cannot deadlock
+  or leak. The only behaviour change is that some calls now get -EINVAL
+  instead of a success that was not real.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | `76dda93c6ae2` introduced the destroy ioctl
-with the missing decrement and the positive-link eviction shortcut. It
-first reached v2.6.32, verified by release-tag ancestry and the original
-code. `f60a2364a4ee` later extracted the shared deletion helper. This
-dates the code defect. The directly verified runtime report is from
-7.3.0. |
-| 3.2 Fixes target | No `Fixes` trailer to follow. Inspection of
-`76dda93c6ae2` independently established the origin, and `git merge-base
---is-ancestor` confirmed it is in local `HEAD`. |
-| 3.3 Related history | `a79a464d5675` made empty-subvolume `rmdir()`
-use this path. `3324d0547861` changed deletion locking and
-`b7b1167c3635` simplified eviction exits. The current bodies retain the
-defect. The recent file history showed no prerequisite in an adjacent
-patch. |
-| 3.4 Author | Filipe Manana is a regular Btrfs contributor. The path-
-limited author log includes inode, xattr, and other filesystem fixes.
-Local `MAINTAINERS` names reviewer David Sterba as Btrfs maintainer.
-[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:5675) |
-| 3.5 Dependencies | The local tree provides `drop_nlink()`,
-`btrfs_ino()`, `BTRFS_FIRST_FREE_OBJECTID`, `btrfs_root_refs()`, and the
-common eviction exit. The fix stands alone. |
+- **3.1 Blame:** the unaligned-handling block in `attr_punch_hole` dates
+  from `be71b5cba2e64` (2021, the original ntfs3). The iomap zeroing in
+  the punch path comes from `099ef9ab9203d` ("fs/ntfs3: implement iomap-
+  based file operations"), which is in v7.0 and therefore in this tree.
+  Before that conversion `ntfs_aops_cmpr` had no `writepages` either.
+- **3.2 Fixes: tag:** none to follow.
+- **3.3 Series:** patch 10/11 of "[PATCH 00/11] Bugfix and refactoring".
+  The cover letter lists patch 11 as the main fix and says patch 10
+  "rejects unaligned hole punching on compressed attributes". Patch 10
+  does not depend on any other patch in the series.
+- **3.4 Author:** the ntfs3 maintainer.
+- **3.5 Dependencies:** none. `is_attr_compressed()` exists in this tree
+  (`ntfs.h:422`). `git apply --check` succeeds with a -10 line offset.
 
-### Phase 4 — Mailing lists
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` found v1, v2, and v3. V1 put the
-decrement in a helper also used by rename. V2 moved it into the ioctl
-after review identified a rename `BUG_ON()` concern. V3 put it in the
-shared deletion path to cover `rmdir()` and added the eviction guard. V3
-was the latest revision found. Its executable changes match the commit.
-A comment was reworded. [Revision notes](https://lore.kernel.org/linux-b
-trfs/1b1749d57e2b5be1c47b04937f5d7b9e2546c178.1793994629.git.fdmanana@su
-se.com/) |
-| 4.2 Recipients and reviewers | `b4 dig -w` identified
-`fdmanana@kernel.org` and `linux-btrfs@vger.kernel.org`. Qu Wenruo
-reviewed v3 and suggested a named helper for the root-directory
-predicate as a future cleanup. David Sterba’s review and sign-off appear
-in the commit. No outstanding objection appeared in the retrieved
-thread. [Qu’s review](https://lore.kernel.org/linux-
-btrfs/18b6b846-6af3-4c77-ad3e-4f203dc86fea@gmx.com/) |
-| 4.3 Bug report | One independent reporter, Alex, observed the problem
-with Syncthing and reproduced it with `inotifywait`. Alex reported
-missing `IN_DELETE_SELF` and `IN_IGNORED`, and the same behavior with
-`rmdir()` on an empty subvolume. Releasing the watch allowed cleanup.
-[Original report](https://lore.kernel.org/linux-
-btrfs/18e431317f832f21-26f56778@a-workstation/) |
-| 4.4 Series | Three revisions of one patch. Neither earlier revision
-needs to be applied. |
-| 4.5 Stable discussion | Searches of the stable archive by patch
-subject and by `subvolume` with `inotify` returned no matches. The
-retrieved review contained no stable nomination or stable-specific
-objection. |
+- **4.1** `b4 dig` found
+  `20261009171704.11379-11-almaz.alexandrovich@paragon-software.com`.
+  The saved mbox has no replies, so no review, objections or stable
+  nomination. Only one revision was found.
+- **4.2** Sent to ntfs3@lists.linux.dev, with Cc to linux-kernel and
+  linux-fsdevel.
+- **4.3** No bug report exists.
+- **4.4** No other patch in the series is needed.
+- **4.5** A `lei` search found no stable-list discussion. The search
+  matched loosely, so this is only a weak negative.
 
-### Phase 5 — Code semantics
+## Phase 5: Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `btrfs_delete_subvolume()` and `btrfs_evict_inode()`.
-|
-| 5.2 Callers | `btrfs_ioctl_snap_destroy()` and the empty-subvolume
-branch of `btrfs_rmdir()` call the deletion helper.
-`btrfs_evict_inode()` is the Btrfs `.evict_inode` callback invoked by
-VFS eviction. [Destroy ioctl](/home/sasha/linux-
-cve/fs/btrfs/ioctl.c:2451) · [Btrfs rmdir](/home/sasha/linux-
-cve/fs/btrfs/inode.c:4897) · [Eviction registration](/home/sasha/linux-
-cve/fs/btrfs/super.c:2535) |
-| 5.3 Callees | Deletion calls `btrfs_unlink_subvol()`, zeroes the
-tree’s root references, ends the transaction, invalidates the dentry,
-and prunes aliases. Ordinary zero-link eviction can call
-`btrfs_truncate_inode_items()`. The new guard takes the exit that still
-calls `btrfs_remove_delayed_node()` and `clear_inode()`. |
-| 5.4 Reachability | Both destroy ioctl variants and `rmdir()` reach the
-fix. On last-alias teardown, `dentry_unlink_inode()` checks the link
-count, then `fsnotify_inoderemove()` sends `FS_DELETE_SELF` and clears
-the marks. When the last inode leaves a zero-reference Btrfs root, Btrfs
-can queue that root for cleanup. A separately held directory descriptor
-can still delay last-alias teardown. The author’s demonstrated result is
-for an inotify watch. [fsnotify removal](/home/sasha/linux-
-cve/include/linux/fsnotify.h:310) · [Dead-root
-queuing](/home/sasha/linux-cve/fs/btrfs/inode.c:5865) |
-| 5.5 Similar paths | Ordinary `btrfs_unlink_inode()` already decrements
-the link count after successful unlink. Rename and exchange also use
-`btrfs_unlink_subvol()`, confirming the review concern about placing the
-decrement there. [Ordinary unlink](/home/sasha/linux-
-cve/fs/btrfs/inode.c:4497) · [Subvolume rename](/home/sasha/linux-
-cve/fs/btrfs/inode.c:8722) |
+- **5.1** One function changes: `attr_punch_hole()`.
+- **5.2** It is called only from `ntfs_fallocate()`, at file.c:539 (with
+  `frame_size`) and file.c:569 (aligned range, `NULL`). The second call
+  is not affected.
+- **5.3** The functions that matter are `iomap_zero_range`,
+  `ntfs_iomap_begin`, `attr_data_get_block` and `do_writepages`.
+- **5.4 Reachability:** `fallocate(FALLOC_FL_PUNCH_HOLE)` with an
+  unaligned range on a natively compressed ntfs3 file. Any user with
+  write access to such a file can trigger it.
+- **5.5 Same pattern elsewhere:** ntfs3 already refuses page-cache
+  writes for compressed files (mmap write, `ntfs_compress_write`). This
+  change makes the punch path follow the same rule.
 
-### Phase 6 — Local applicability
+## Phase 6: This tree
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected checkout | `git describe HEAD` returned **v7.3.6**,
-commit `1a0388846138`. Its successful deletion path goes directly to
-`d_invalidate()` with the link count still positive. Its eviction
-function lacks the companion guard. [Deletion site](/home/sasha/linux-
-cve/fs/btrfs/inode.c:4888) · [Eviction site](/home/sasha/linux-
-cve/fs/btrfs/inode.c:5645) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` accepted both upstream hunks with a 15-line offset each,
-including with the supplied 20 lines of context. No edits are needed. |
-| 6.3 Equivalent fix | Inspection of both function bodies and the path-
-limited history found no equivalent fix. The local source file matched
-`HEAD`. |
+- **6.1** This is v7.3.6. The code the patch touches is identical here,
+  and the iomap punch path has been present since v7.0.
+- **6.2** The patch applies cleanly at a -10 line offset.
+- **6.3** No related fix is in v7.3..v7.3.6. Upstream has no follow-up
+  or revert of `c9d3f5031aa9` up to v7.4-rc5.
 
-### Phase 7 — Subsystem
+## Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, filesystem-specific. Both changes are
-in Btrfs. The VFS and fsnotify code explain the effect but require no
-changes. |
-| 7.2 Activity | The latest 20 non-merge commits under `fs/btrfs`
-included recent inode, extent, qgroup, and deletion fixes. Blame and the
-original ioctl show that this particular omission is longstanding. |
+- **7.1** fs/ntfs3, a specific filesystem, rated IMPORTANT. Volumes
+  shared with Windows often use NTFS compression.
+- **7.2** ntfs3 is actively developed, with many fixes in v7.3.y.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected population | Btrfs users deleting watched subvolumes,
-with a documented Syncthing case. The demonstrated configuration
-requires Btrfs and userspace inotify support. |
-| 8.2 Trigger and privileges | A watch persists across successful
-deletion of the subvolume root. No timing race was needed in either
-published account. An unprivileged user with sufficient directory
-permissions can use `rmdir()` on an empty subvolume. Unprivileged use of
-the destroy ioctl additionally requires `user_subvol_rm_allowed` and its
-permission checks. Frequency in deployed systems is unknown. [VFS
-permissions](/home/sasha/linux-cve/fs/namei.c:5493) · [Ioctl
-permissions](/home/sasha/linux-cve/fs/btrfs/ioctl.c:2406) |
-| 8.3 Severity | **MEDIUM.** The watcher misses the deletion event, and
-the deleted subvolume can remain pending cleanup for the lifetime of the
-watch. The evidence establishes a filesystem lifecycle defect. Neither
-the report nor the test describes a crash, corruption, or security
-impact. |
-| 8.4 Trade-off | **Moderate benefit, low regression risk.** The fix
-restores observable behavior for a real workload. The decrement is
-confined to successful deletion, and the companion guard preserves
-whole-tree cleanup. The principal risk identified in review,
-decrementing a still-live subvolume during rename, was addressed before
-the final revision. |
+- **8.1 Who is affected:** ntfs3 users who punch holes in natively
+  compressed files.
+- **8.2 Trigger:** an unprivileged fallocate punch that is not aligned
+  to the compression frame (usually 64K). A 4K-aligned punch is enough.
+- **8.3 Severity:** HIGH for the affected users. The punched data is not
+  persistently removed despite a success return, raw compressed bytes
+  can show up in the page cache, and a later write to the same frame
+  could put that garbage on disk.
+- **8.4 Risk-benefit:** six lines, early return, low risk. The benefit
+  is moderate (a niche case, but a data-integrity one). The change to
+  -EINVAL is visible to applications, but the success it replaces was
+  false.
 
-### Phase 9 — Synthesis
+## Phase 9: Decision
 
-**9.1 Record:** The case for backporting is the matching defect in
-v7.3.6, an independent application-level report, the author’s before-
-and-after test, subsystem review, and a clean application of both hunks.
-The limiting factors are the filesystem-specific scope and the lack of a
-local runtime test. The available evidence does not establish how many
-installations are affected.
+**For:**
+- Stops a path that reports success while leaving the data on disk.
+- Stops a path that can put raw compressed bytes in the page cache and
+  possibly on disk.
+- Tiny and self-contained, written by the maintainer, applies cleanly,
+  no upstream follow-up needed.
 
-**9.2 Record:** The local stable rules accept a demonstrated bug that
-bothers users. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
+**Against:**
+- The commit message claims no bug, there is no report, and no one
+  reviewed it on the list.
+- It is a user-visible change from success to -EINVAL.
+- The corruption analysis is from code reading, not a runtime test.
 
-| Criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **PASS.** The local VFS predicate
-explains the failure. The author demonstrated the corrected event and
-completed cleanup. |
-| 2. Real user-facing bug | **PASS.** Independently reported with
-Syncthing and reproduced with `inotifywait`. |
-| 3. Important issue | **PASS.** A persistent watch can prevent deleted-
-subvolume cleanup and deprive the watcher of its deletion event. |
-| 4. Small and contained | **PASS.** Nine additions in two functions in
-one file. |
-| 5. No new feature or API | **PASS.** Uses existing inode accounting,
-notification, and cleanup interfaces. |
-| 6. Applies to this tree | **PASS.** Both hunks passed the local
-applicability check without adjustment. |
+**Stable rules:**
+1. Obviously correct: PASS (an early return before any state changes).
+2. Fixes a real bug: PASS from code analysis (not reproduced at
+   runtime).
+3. Important: PASS, a data-integrity problem on a filesystem.
+4. Small: PASS (+6 lines).
+5. No new feature: PASS (it removes a broken case).
+6. Applies here: PASS.
 
-**9.3 Record:** No exception category applies. This qualifies as a
-filesystem correctness fix.
+No exception category applies.
 
-**9.4 Record:** Take the complete two-hunk commit for v7.3.6. The
-eviction guard is part of the fix.
+## Verification
 
-### Verification
-
-- **Phase 1.** Located the exact non-merge commit in `origin/master`,
-  read its full message and trailers, and matched its before/after blob
-  IDs to the supplied diff. The older local `master` lookup had returned
-  no candidate.
-- **Phase 2.** Inspected the full upstream diff, `--numstat`, and both
-  local function bodies. Confirmed nine additions, the success
-  condition, the two-part eviction predicate, and common cleanup. `git
-  diff --check` passed.
-- **Phase 3.** Ran bounded blame on both changed regions, inspected the
-  original destroy ioctl and historical VFS link-count check, and tested
-  release-tag and `HEAD` ancestry. Checked path-limited file, function,
-  and author history plus `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Direct WebFetch
-  failed and direct HTTP GET returned 403. Recovered and read the patch
-  and report threads through `b4` and `lei`. Compared v3 against the
-  commit after their patch IDs differed and verified the sole changed
-  addition was comment wording. Confirmed the stable archive returned
-  “No results found” for the targeted searches and returned messages for
-  a control query.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  direct source reads to trace ioctl dispatch, `rmdir`, inode locking,
-  dentry teardown, mark pinning and removal, VFS eviction, and Btrfs
-  dead-root cleanup. An initial search included a nonexistent
-  `fs/notify/inode_mark.c` path. The relevant implementation was
-  verified in `fs/notify/mark.c` and `fs/notify/fsnotify.c`.
-- **Phase 6.** Verified the tag, `HEAD`, Makefile version, candidate
-  ancestry, clean target file, and absence of both changes. Ran read-
-  only application checks at standard and 20-line context. Both passed.
-- **Phase 7.** Checked subsystem ownership, filesystem scope, and the
-  latest 20 non-merge Btrfs commits in this tree.
-- **Phase 8.** Checked Btrfs and inotify configuration, ioctl privilege
-  and mount-option checks, and VFS `rmdir()` permissions. The severity
-  assessment uses the observed missing events and delayed cleanup.
-- **Phase 9.** Read the checkout’s stable rules and checked all six
-  criteria. **Unverified locally:** no patched runtime or build test was
-  performed. The workspace `.config` disables Btrfs and the running
-  kernel differs from the target. Runtime evidence comes from the
-  published report and author test.
+- [Phase 1] `git show c9d3f5031aa9`: only the author's SoB; dated Oct
+  2026; in origin/master before v7.4-rc5.
+- [Phase 2] Read `attr_punch_hole` (attrib.c:2323-2389), the
+  `ntfs_fallocate` punch path (file.c:469-575), and
+  `ntfs_iomap_begin`/`_end`/`put_folio` (inode.c:940-1162).
+- [Phase 2] Confirmed `ntfs_aops_cmpr` has no `writepages`
+  (inode.c:2313-2318) and that only `ntfs_aops` sets `.writepages`
+  (inode.c:2305).
+- [Phase 2] Confirmed `do_writepages` returns 0 without `->writepages`
+  (mm/page-writeback.c:2561-2565).
+- [Phase 2] Confirmed compressed writes use `ntfs_compress_write` and
+  `ni_write_frame` (file.c:1295, 987-1100), and that writable mmap is
+  refused for compressed files (file.c:409-414).
+- [Phase 2] Confirmed the fast path in `attr_data_get_block` returns
+  cached LCNs without checking for compression, and the slow path
+  returns `COMPRESSED_LCN` (attrib.c:963-971, 1107-1115).
+- [Phase 3] `git blame`: the unaligned branch is from `be71b5cba2e6`
+  (2021); the iomap zeroing in the punch path is from `099ef9ab9203d`
+  (in v7.0 and v7.1).
+- [Phase 3] `git log v7.3..v7.3.6 -- fs/ntfs3`: no related fix present.
+- [Phase 3] `git log c9d3f5031aa9..origin/master -- fs/ntfs3`: no revert
+  or follow-up.
+- [Phase 4] `b4 dig -c`: found patch 10/11; saved the mbox; no replies;
+  the cover letter describes patch 10 as rejecting unaligned compressed
+  punches.
+- [Phase 4] `lei` search: no stable-list discussion found (the query
+  matched loosely).
+- [Phase 6] `git describe HEAD` = v7.3.6; `git apply --check` succeeds
+  (Hunk #1 at 2376, offset -10).
+- UNVERIFIED: I did not run the pre-patch behaviour in a VM. The claims
+  that the punch data is not persisted and that raw compressed bytes
+  reach the page cache come from code reading only.
 
 **YES**
 
- fs/btrfs/inode.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ fs/ntfs3/attrib.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index 4498cf3994fbc..705e6b0635c96 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -4870,6 +4870,7 @@ int btrfs_delete_subvolume(struct btrfs_inode *dir, struct dentry *dentry)
- out_up_write:
- 	up_write(&fs_info->subvol_sem);
- 	if (!ret) {
-+		drop_nlink(inode);
- 		d_invalidate(dentry);
- 		btrfs_prune_dentries(dest);
- 		ASSERT(dest->send_in_progress == 0);
-@@ -5629,6 +5630,14 @@ void btrfs_evict_inode(struct inode *inode)
- 	if (is_bad_inode(inode))
- 		goto out;
+diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
+index 73ccb4816e691..03f1a68abb6c9 100644
+--- a/fs/ntfs3/attrib.c
++++ b/fs/ntfs3/attrib.c
+@@ -2383,6 +2383,12 @@ int attr_punch_hole(struct ntfs_inode *ni, u64 vbo, u64 bytes, u32 *frame_size)
  
-+	/*
-+	 * For a deleted subvolume we drop the link count to 0 and we don't need
-+	 * to truncate items in its btree (which is dropped all at once).
-+	 */
-+	if (btrfs_ino(BTRFS_I(inode)) == BTRFS_FIRST_FREE_OBJECTID &&
-+	    btrfs_root_refs(&root->root_item) == 0)
-+		goto out;
+ 	if ((vbo | bytes) & mask) {
+ 		/* We have to zero a range(s). */
++		if (is_attr_compressed(attr_b)) {
++			/* Compressed file punch must be frame aligned. */
++			return -EINVAL;
++		}
 +
- 	if (test_bit(BTRFS_FS_LOG_RECOVERING, &fs_info->flags))
- 		goto out;
- 
++		/* Sparse files can be punched. */
+ 		if (!frame_size) {
+ 			/* Caller insists range is aligned. */
+ 			return -EINVAL;
 -- 
 2.53.0
 
