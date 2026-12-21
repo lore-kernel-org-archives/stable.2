@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797842159;
-	b=p0Ex6+d1dyGtcfAHTx+mvViUdwgHxeeSyMtVf0e3gxbcHxzgwBjnL196iJJ1vi7zpyBm
-	 XhVlrb6YpfPxYbSVQ+T/PX7wrH0LSiwke/WIh61NUVrtS7VTXXbFrbBIaSbXb+GakVLkC
-	 6kTSja2zDXTOJoAKz21EVZFeOftRJ2kVbZyMiS13C8lG2wWemIVFjHYLRnTbqKrbbYOvN
-	 hI3n/w4B0249kmZBMasyNKF6q27FlR1NPqkpaZu7zs9onHxsHQQlOwqPTzH/Fi6c2m/PZ
-	 h3uyHpq7LKylINHnKqqiAJdivLfuSWK9Rxj3ig8Pc2juD9YbR7zydrNppA9ojOJ1WZw==
+	t=1797842349;
+	b=Axu9g0zdvmX16/Qd/+tt1XNzTTFS/s/xK+hm+s0Vbk+WLQ59PlQI6vdWotvAPlXP4qai
+	 Tq/tGtlve8OH5DtcL0Ob52S/RrSA09zsH03EFKPXWrr4uyLsRcuOohnOIpCJpoPAhtc3Z
+	 9WVrkFqdM62sZtvUZG6XYiKxloHo+ycmBzdx9MLRRPnEFA7LmJNIBP9cCBa/JRxVVzrWz
+	 zb007CUCrFgkhzL02k54Yv+cMfE3yIeb/S0U+sUR6cnXtZ4RuwxKMJQKoTv6KWHg4dD2B
+	 Vbv9KEAqSfFxC4aEMCHN1fUnFfAJbjlKBJSWkk8xSbUBd+uAuJpnZj/6j+puZTlk14Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797842159;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797842349;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=bFfWSAdi7DUkNSN6QUUu54MJrLZ90nehcLZjUrpzIFU=;
-	b=YeqHa+FJ6Bnhtl3UVOXLEh983niAfWPhUHC4Dl/5h1v4IlcMBtG3rAUPf7nLRAzayn+s
-	 rfAC+t4KselBKXll6oa2XV6ftZgeRMmIsT0qBQ32RSdkKzZlFkHo7k12u9JL4CXqJhSiA
-	 /vzVTrcWEigTKxsINdlzZ7ssVuo6HyVjKSKTerzbJPhfS11WLefX17vZvKFVCipew1Ew7
-	 +y0ByuJKNZ5jUMAyVMmYHvxmN6LubEGkaXZ/tgwj9RFD+01KwI6GPW/t4eeBG2tWAT863
-	 wpZuKZfmaFGVkbqCdHMncaZL+B3ncJYP2hZ4nZQE+6zTIjJhpA1PyzNJj9dlyK7dubw==
+	bh=X27UuJUdy0EkGdPzBh3xIWn4XsI/5riuTUmQv28tS5w=;
+	b=K3wSXDcKr6G0ScMLEZc8vqPLVNUm7Vv9tWHHFiwoyn/FaGmxcVtnqZKg7AP4Ak6Tf6jB
+	 YkjIOk4xz3h/apJVofEIKnFSwFlN51iMqFvPxK8IKYOxs6S5UyLuJ9bXEmInBrutpCZt9
+	 OCHUVc9KCitwq7/Np0pjmAYHdGfdeDTpawP1MnBvaLqBohyjzE6ZGHdSgWZKFMdQBwRkY
+	 X8/4DxOCks0OMP8R6EsI1PLU3uAt/0kid10OpuBVsdO0YuURFVzLFm5lY8mTaHYQT/Gmj
+	 LvuHiOTz30wZOBr0Msf99pHLUOGpWYD3uEMh0+aqTYRWWlIT0ZL0SDVW7v3kC4IVZTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4orq4L+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGlpD6p8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C90F8606A682;
-	Mon, 21 Dec 2026 08:35:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBBA6606A31A;
+	Mon, 21 Dec 2026 08:39:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4orq4L+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A851D1F00AC4;
-	Mon, 21 Dec 2026 08:35:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGlpD6p8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D7891F000D9;
+	Mon, 21 Dec 2026 08:39:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797842159;
-	bh=bFfWSAdi7DUkNSN6QUUu54MJrLZ90nehcLZjUrpzIFU=;
+	s=k20260515; t=1797842349;
+	bh=X27UuJUdy0EkGdPzBh3xIWn4XsI/5riuTUmQv28tS5w=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=n4orq4L+dDjCPoeH7nBiEZLZsFsbozwTKSrQQIy3+6gJP73jx99t65pfzHjzLWy+t
-	 N4e/jJuvMzuG1aNN+ccLi88zYF89jHARo2WMyFmUmO2SnqjSTQSn96QMFX7ISqda5F
-	 cZ959oz5wm3gWO8jfvf8P4weMBh7UbE9wpmT54cgaBjpXvCRUp2P7+hTnEvX7aZJhj
-	 Mq4UD+FJZChYO3lMD8FygGc6TWDac0oUFZOrUTUD1+YojOdv53w2iE9xuefPDplox0
-	 GZWubMuLA6uCh9qEaL5M++JEwAaB/o8ht4XuOHCCTcCKU2814+3Dp8X6OjmplssaP+
-	 dQ6kDkMZ+Bz2g==
-Subject: Re: [PATCH net 2/2] net: dsa: ignore the ageing time of ports outside
- of a bridge
+	b=aGlpD6p8tSssBD6ZfdUeJPcayLSqXBDjYrKpsmSmuWrE7MKxqHGuSKIRc88+qryUs
+	 h0zUq/YqI58AL88rfT5y5xPHPAaSMfNlmcSDsN+ATBp+kq96k5XM/NLm3dVwWWiiM7
+	 Ouc4T39shRpgBUzkuwDbbjEdtoqwSxOVPpzhAqC8+n3cQL54NfYNK2od/lsJ+LnJEy
+	 N2WZ/ZCReKGImvFq9jnH8f/0hR25JsBWCTS4P+6nBYFmI4uxlR5oFWTPScm4GL9zvg
+	 YH+DGN/y89dFHHWuFHWqX/biLyp+xSEVnGPqwwEuM4rOAjJyP8v++mIQ17P95++rlJ
+	 tr+6F1i5zLMkg==
+Subject: Re: [PATCH net] net: slicoss: reject transmit completions that name
+ an invalid buffer
 From: netdev-bot+sashiko@kernel.org
-To: ms@dev.tdt.de
-Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, jiri@resnulli.us, f.fainelli@gmail.com, linusw@kernel.org,
- vivien.didelot@gmail.com, john@phrozen.org, netdev@vger.kernel.org,
- stable@vger.kernel.org
-Date: Mon, 21 Dec 2026 08:35:58 +0000
-Message-ID: <179784215825.3147.10268393727653917779@kernel.org>
-In-Reply-To: <20261217-dsa-ageing-v1-2-d6f460b1b42f@dev.tdt.de>
-References: <20261217-dsa-ageing-v1-2-d6f460b1b42f@dev.tdt.de>
+To: guozh23@xiaopeng.com
+Cc: LinoSanfilippo@gmx.de, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Mon, 21 Dec 2026 08:39:08 +0000
+Message-ID: <179784234816.3147.3955582994654138773@kernel.org>
+In-Reply-To: <20261217072118.2322030-1-guozh23@xiaopeng.com>
+References: <20261217072118.2322030-1-guozh23@xiaopeng.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +64,10 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 (1) · Medium: 1 (1) · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,84 +75,151 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] When a port leaves its bridge, nothing reprograms the switch,
-  so the hardware keeps the ageing time of the bridge the port just left.
+- [Medium] The new check gives an out-of-range completion handle the same
+  return value as an empty status ring, even though the bad descriptor…
+- [Low] The commit message does not say that a working device cannot
+  produce an out-of-range index.
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the RX path
+  trusts a device-written DMA field in the same way the TX completion…
+- [Medium] This problem wasn't introduced by this patch, but
+  slic_next_compl_idx()…
 
 --
 
-net: dsa: ignore the ageing time of ports outside of a bridge
+net: slicoss: reject transmit completions that name an invalid buffer
 
-The commit changes dsa_switch_fastest_ageing_time() so it only counts
-ports that are currently in a bridge. A port that has left its bridge
-keeps a stale dp->ageing_time, and before this change that value could
-cap the ageing time of every bridge the switch offloads later. The commit
-message notes that the switch is still not reprogrammed when a port
-leaves its bridge.
+This patch adds a bounds check in slic_next_compl_idx(). A handle written
+by the device whose low 16 bits map outside txq->txbuffs[] now becomes
+SLIC_INVALID_STAT_DESC_IDX instead of being used as an index. This stops
+slic_xmit_complete() from unmapping and freeing entries past the end of
+txbuffs[].
 
-> diff --git a/net/dsa/switch.c b/net/dsa/switch.c
-> index a670a04edb723..4d2fe55eab930 100644
-> --- a/net/dsa/switch.c
-> +++ b/net/dsa/switch.c
-> @@ -25,8 +25,10 @@ static unsigned int dsa_switch_fastest_ageing_time(struct dsa_switch *ds,
->  {
->  	struct dsa_port *dp;
->
-> +	/* Ports that left their bridge keep a stale ageing time */
->  	dsa_switch_for_each_port(dp, ds)
-> -		if (dp->ageing_time && dp->ageing_time < ageing_time)
-> +		if (dp->bridge && dp->ageing_time &&
-> +		    dp->ageing_time < ageing_time)
->  			ageing_time = dp->ageing_time;
+> slic_next_compl_idx() derives the transmit buffer index from the status
+> descriptor the device writes:
+
+[ ... ]
+
+> A userspace copy of slic_xmit_complete(), given a status descriptor with
+> hnd = 0x101, indexes txbuffs[256] and is reported by AddressSanitizer:
+
+[Severity: Low]
+The handles that come back in the status descriptors are set by the
+driver in slic_init_tx_queue():
+
+		desc->hnd = cpu_to_le32((u32)(i + 1));
+
+Here i runs from 0 to SLIC_NUM_TX_DESCS - 1. A device that behaves
+correctly only echoes these values, so idx is always in range.
+
+Could the commit message say that this only triggers with faulty or
+malicious hardware? Could it also say that the ASan report comes from a
+userspace copy and not from real hardware? With Fixes: and Cc: stable
+present, that would help in deciding between net/stable and net-next.
+
+> diff --git a/drivers/net/ethernet/alacritech/slicoss.c b/drivers/net/ethernet/alacritech/slicoss.c
+> index 9456ffd5067e8..95fcabd556b2b 100644
+> --- a/drivers/net/ethernet/alacritech/slicoss.c
+> +++ b/drivers/net/ethernet/alacritech/slicoss.c
+> @@ -91,6 +91,8 @@ static unsigned int slic_next_compl_idx(struct slic_device *sdev)
+>  		return SLIC_INVALID_STAT_DESC_IDX;
+>  
+>  	idx = (le32_to_cpu(stat->hnd) & 0xffff) - 1;
 
 [Severity: Medium]
-Should the switch also be reprogrammed when a port leaves its bridge?
+This isn't a bug introduced by this patch, but is a dma_rmb() needed
+between the stat->status check and the stat->hnd load here?
 
-The new dp->bridge filter only takes effect when this helper runs. That
-happens only from dsa_switch_ageing_time() on DSA_NOTIFIER_AGEING_TIME.
-dsa_port_ageing_time() sends that event, and it is called from two places
-only:
+The device writes both fields into coherent DMA memory. On weakly
+ordered architectures the hnd load could complete before the status
+load. It would then read the stale 0 left by "stat->hnd = 0;". That gives
+idx = 0xffffffff, which equals SLIC_INVALID_STAT_DESC_IDX, and the
+descriptor is consumed anyway.
 
-  dsa_port_switchdev_sync_attrs() on bridge join:
-	err = dsa_port_ageing_time(dp, br_get_ageing_time(br));
+Would that lose the completion? The txbuffs[] skb and its DMA mapping
+would stay unreleased until slic_xmit() overwrites buff->skb.
 
-  the SWITCHDEV_ATTR_ID_BRIDGE_AGEING_TIME handler in net/dsa/user.c
+slic_irq() already uses dma_rmb() for the shared memory isr field.
 
-The leave path does not send it:
+> +	if (idx >= SLIC_NUM_TX_DESCS)
+> +		idx = SLIC_INVALID_STAT_DESC_IDX;
+>  	/* reset desc */
+>  	stat->hnd = 0;
+>  	stat->status = 0;
 
-  dsa_port_bridge_leave()
-    dsa_port_bridge_destroy()        /* dp->bridge = NULL */
-    dsa_broadcast(DSA_NOTIFIER_BRIDGE_LEAVE, &info)
-    dsa_port_switchdev_unsync_attrs()
+[Severity: Medium]
+Is this really handled the same way as the empty descriptor? The empty
+case returns before touching the ring:
 
-and dsa_port_switchdev_unsync_attrs() still ends with:
+	if (!stat->status)
+		return SLIC_INVALID_STAT_DESC_IDX;
 
-	/* Ageing time may be global to the switch chip, so don't change it
-	 * here because we have no good reason (or value) to change it to.
-	 */
+The new case only overwrites idx. The function still clears stat->hnd
+and stat->status and advances stq->done_idx. It may also rewrite
+SLIC_REG_RBAR and rotate active_array. Then it returns the same sentinel.
 
-Take lan1 in bridge A with 300 s and lan2 as the only port of bridge B
-with 10 s, so the switch is programmed with 10 s. If lan2 leaves B, or B
-is deleted, the switch stays at 10 s. Bridge A's FDB entries then age
-much faster than configured. This continues until bridge A's ageing time
-changes (from user config or an STP topology change) or a port joins a
-bridge. In a static setup without STP, that may never happen.
+slic_xmit_complete() reads that sentinel as "ring drained":
 
-The new comment calls a departed port's ageing time stale, but the
-hardware keeps applying it.
+		idx = slic_next_compl_idx(sdev);
+		if (idx == SLIC_INVALID_STAT_DESC_IDX)
+			break;
 
-With this patch, the minimum dp->ageing_time over ports where
-dp->bridge != NULL is well defined whenever other bridged ports remain on
-the switch. Does that weaken the "no good reason (or value)" reasoning in
-dsa_port_switchdev_unsync_attrs()? The value is only undefined when no
-bridged port remains, and then standalone ports have learning cleared
-anyway.
+Can completions the device already posted after the bad entry go
+unreclaimed in this pass? slic_poll() then calls napi_complete_done() and
+acks with slic_write(sdev, SLIC_REG_ISR, 0). Those entries are only seen
+again on a later SLIC_ISR_CMD.
 
-Could the leave path recompute and program the ageing time from the
-remaining bridged ports? That would cover the case where the departed
-port held the minimum.
+Say slic_xmit() stopped the queue, and the good completions behind the
+bad entry were needed to reach SLIC_MIN_TX_WAKEUP_DESCS. Could TX then
+stall, unless the hardware raises another CMD interrupt? The driver has
+no ndo_tx_timeout to recover.
 
->
->  	return ageing_time;
+A low field of zero already took this consume-then-break path before the
+patch. The patch extends it to every idx >= SLIC_NUM_TX_DESCS, and
+nothing is logged.
+
+The existing bogus completion check further down in the same loop warns
+and continues:
+
+		if (unlikely(!buff->skb)) {
+			netdev_warn(dev,
+				    "no skb found for desc idx %i\n", idx);
+			continue;
+		}
+
+Would a separate skip result from slic_next_compl_idx() fit better? The
+caller could then log a ratelimited warning and continue.
+
+The commit message also says:
+
+  Treat an index that does not describe a ring entry as an invalid
+  completion, the same way as the empty descriptor above.
+
+That doesn't quite match what the code does.
+
+[Severity: High]
+This is a pre-existing issue, and it is outside the lines changed here.
+If values written by the device are treated as untrusted, should the RX
+length in slic_handle_receive() be checked too?
+
+drivers/net/ethernet/alacritech/slicoss.c:slic_handle_receive() {
+    ...
+			len = le32_to_cpu(desc->length) & SLIC_IRHDDR_FLEN_MSK;
+			skb_put(skb, len);
+    ...
+}
+
+SLIC_IRHDDR_FLEN_MSK is 0xffff. slic_refill_rx_queue() allocates the skb
+with alloc_skb(maplen + ALIGN_MASK, gfp), where maplen is
+SLIC_RX_BUFF_SIZE (2048) and ALIGN_MASK is 255. Alignment and
+SLIC_RX_BUFF_HDR_SIZE are reserved after that.
+
+Can a device that reports a length larger than the remaining tailroom
+make skb_put() hit skb_over_panic() and BUG()?
+
+A check against SLIC_RX_BUFF_SIZE - SLIC_RX_BUFF_HDR_SIZE that drops the
+frame and counts an error would prevent that.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-dsa-ageing-v1-0-d6f460b1b42f%40dev.tdt.de
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217072118.2322030-1-guozh23%40xiaopeng.com
