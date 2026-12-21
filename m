@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873337;
-	b=xDTHseOnSChI7Ob+wrahPqoIVkGru5o6zL0UF+fb5GvSP8WfrJiq5YbgC846pckoKMv9
-	 hX3+nqGF6RdnrBCwiPY3NG5sQ/TpgDyMNGjQoKx9syY4EKRi3gsG+ItirSEOlq7t1tM4j
-	 DpMgQii1BuWcjUK8k7+dlwbeu+EbMB6ZIQua+VvidCF1PEccQOY3nEYxzx+C5c8vsACqw
-	 WF/DJrGplc4OKv/T+AqFP02Do1TnQJFbLo1et8oBVUdzWCNZhZ7a07DgbyiGHVphRnFx5
-	 rumKEO1ECY0Vqyr2IXZOxeegbJlIXw4tvrIJ4BzoovhjAcb04NvNuwTzRa5dNxlTWMw==
+	t=1797873340;
+	b=4NW9WljLvHEGdN/k+BBC2P+cXjkd7fklVD4/p095cfT98Vu5Vrz7Jh4TohPg5c9pzCqs
+	 WzQ7Hz+qGC1eUg9TulURkyptMjV6U6Xqc/UmJLxbngJguwxOj8zHtanXqw6jUJQqru6gt
+	 DVT51NgudPo3fzKjcoGTxkmg6Oby21md8hlnzSeo8lZHwQ6XriSgqywDtUSYs1raPYRc3
+	 bTm3j18egqGlOEIjZFRHFO4jbHy16PX4waFz7kic+RV8S80l5DqjoHMlWCF4DWJhEQFX9
+	 j4vc2T+TiQGr2Fmhfuh+qVW8nDi2895LKyYSxr13diY9uGZEXWsSjgV12Kj4bp1dZoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873340;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=SgG1glrI0F0j8DDmtg2+rmMvoxg+xoKQjwnQGo3A32E=;
-	b=vo+Zo80WYa1PRkLmpyqKa4XXizqzm6EnTtHuyXy8505fV2fXt2hGe9Z19IhxcXUQh+W8
-	 jcATH9bw4kKjSgUhkImYucfQ8LQ1juG6MMoITwnR25BNfuWdcITLMfcJ80G3O1GvRejSr
-	 DaBE1ZVGg5+bdfilNt/QPygqtacILh8yfWrYrv+3Tpv3dt628y1j9uuIQWfqOL7IA2B8L
-	 9m+J+r6DJb+599K9lELq803czHVrfqKSUIp9DN4PqqqJobPP0QLpGWzD9x7071dbl+ukc
-	 f6RCAKgQCtQ+eeq4UUiCmtaqu0xxx17KVdjK5DhbGCXNih4QobE9DHKsxNvI/Qbsf1g==
+	bh=1Yy4eWxgLuy6vfax+YGyvdZRxRIaoZKnNU7MDaye8xs=;
+	b=ox0KTBaECK1LA+6sHtsklIfoRxzGLGd2AHwkW76QQ6yGi9FTXHxrDGESfxpKo5LBshvL
+	 OPBB23TwLspvkReUdmJkpTuUaZnujZALMg043mq63Zefj43Atg9ks8NScJjQiboYBr/n1
+	 BaVK6rLr5+R7C9e4qxAG3idCGnXEgFBh/lVyk6y/RSvP4ZV/NThZQNY9xNSfyd3k/+rNW
+	 Zbw9LfHGozC0ZIo+8zngx7p3SdNsvbI+/waiEHCJkaj2RTXeYcOejlkpGh9YB9EUkegBv
+	 06W7KB6cizVHbuOBAh79eQpFnYL2yBu9C+/iwfDAuGdcDUDH0bnvhQzbZ4fyvfLEHfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wh0TZhab;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWGCn9pl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BADE606A697;
-	Mon, 21 Dec 2026 17:15:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E3C9606B9AE;
+	Mon, 21 Dec 2026 17:15:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wh0TZhab
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F54D1F000DA;
-	Mon, 21 Dec 2026 17:15:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWGCn9pl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F13321F000E7;
+	Mon, 21 Dec 2026 17:15:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873337;
-	bh=SgG1glrI0F0j8DDmtg2+rmMvoxg+xoKQjwnQGo3A32E=;
+	s=k20260515; t=1797873340;
+	bh=1Yy4eWxgLuy6vfax+YGyvdZRxRIaoZKnNU7MDaye8xs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Wh0TZhab6HnsAFlCv7/sOJKX6pYEYu/N4D50P/Bfiaiiy6+ZEb4Z9T+VBfWYVvxzk
-	 8Tqnye91VngcjFuYHXNw2QErOhUghfvX+i2b1e7/UQsz1hWi3+L3vM2NFYn9rTGEe5
-	 ftY7wJXeGy99ZCYgA0mvQwniD9g10//b2RZhn4FSEpomfyNoAHVrMPDef8GRHHhLr5
-	 Cor2NLUvKDxLtGfm6HjBJpKnFsbrxR7NZzu60omPnshrtrQNXPYXg/rfvAGejRX3ey
-	 RcO9WFY+s+l5zM0GGTX9wnF/81PirOiAip57nvb/cdkrcoOw6NhBMyXSBqYWuRrbl2
-	 xuHlB42u2SyHg==
+	b=bWGCn9plhcSksVDnIhMBlOPXuNwLDpMRL/HyVJIB9SWyBQDxl3veZ2RiwRN8i75Fi
+	 gq+6NuawYZZIT9/P61/EkIXWAR3PEXtNhXaJdk+asf1w+iU96BskkJfOdf7tH8iv19
+	 S5Ver1xytvRO3WVu7EaMjBerYB7uX7ZEQ61QDFA1mgFfPRThtttV+FHSrHXje0S46L
+	 sarEH2OLrRKWTnxTG/eJ4PBt2deO23u8qPV+ysrB1j6RzWpzaM2JQIdxZO1HvyGBS9
+	 jHSRWH6u2YiT/kBs8j8mEUqy6CPctUjKE3u9fs5jSimTl6com/8C9/9FUAFzmRER+g
+	 SpfNfPDI7YTLA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cen Zhang <zzzccc427@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: opl3: Shut down the timer after draining sequencer ports
-Date: Mon, 21 Dec 2026 11:49:51 -0500
-Message-ID: <20261221171316.1184659-76-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] netlink: specs: devlink: populate multi-attr attrs for region read and line card
+Date: Mon, 21 Dec 2026 11:49:53 -0500
+Message-ID: <20261221171316.1184659-78-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,248 +69,386 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 9194d8dd4196fa3fb457de2909df468d501c01c2 ]
+[ Upstream commit b1380f907cb0e02f12114a2d94a7e20a59fda723 ]
 
-The delayed-note timer is independent of the sequencer ports' use-locks
-and runs code in snd-opl3-synth. Deleting the client drains the event
-callbacks but does not cancel this timer. A direct fixed-duration NOTEON
-without a subscription can arm it without any unuse callback to stop it.
+Three attributes are emitted repeatedly inside their nest:
 
-A shutdown in only the native port's private_free callback is too early
-to finish shared voice cleanup when the OSS port is enabled:
+ - devlink_nl_region_read_fill() calls
+   devlink_nl_cmd_region_read_chunk_fill() once per 256 byte unit
+ - devlink_nl_region_snapshots_id_put() emits one
+   DEVLINK_ATTR_REGION_SNAPSHOT sub-nest per entry on the region's
+   snapshot list
+ - devlink_nl_linecard_fill() emits one DEVLINK_ATTR_LINECARD_TYPE per
+   linecard->types_count entry
 
-  Sequencer client deletion          In-flight OSS NOTEON
-  -------------------------          -------------------
-  drain native port
-    clear native voice aliases
-                                     snd_opl3_oss_event_input()
-                                       refill shared voice array
-  drain OSS port
-    clear voice aliases again
-    free OSS channel set
-  client deletion returns
+In all three cases we're missing the multi-attr properties, and the
+attributes themselves are missing from the attr list used by C code gen.
 
-The per-port voice cleanup prevents the timer from dereferencing a freed
-channel during that sequence, but a queued or running timer can still
-outlive client deletion and the sequencer driver itself.
-
-Shut the timer down synchronously after snd_seq_delete_kernel_client()
-has drained both ports. No event can then start it again, and shutdown
-waits for a callback already running and prevents callback self-rearming.
-Do this outside voice_lock and sys_timer_lock, which the callback takes.
-The probe initializes timer state before publishing ports on rebind.
-
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/pm-pmb-4552c4e605507d8d9b16-v9-70247b8436e10e26d324-3@gmail.com
+Link: https://patch.msgid.link/20260915161341.1053476-7-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: ALSA: opl3: Shut down the timer after draining sequencer
-ports (upstream 9194d8dd4196f, v7.4-rc1)
+**Backport `b1380f907cb0` to the checked-out v7.3.6 tree.** I reproduced
+the defect with the local YNL decoder. Given two 256-byte chunks in one
+reply, it returned only the chunk at offset 256. With the candidate
+applied, it returned both chunks at offsets 0 and 256. The same test
+confirmed that the fix preserves multiple snapshot IDs and supported
+line-card types. The patch applies cleanly, and the generated kernel C
+source and header are byte-identical before and after.
 
-The local tree is **v7.3.6** (`git describe HEAD`, Makefile 7/3/6). The
-commit is not in it (`merge-base --is-ancestor` fails).
+### Phase 1 — Commit message forensics
 
-### Phase 1: Commit message
-- **1.1** Subsystem `ALSA: opl3`. Verb is "Shut down", which is a
-  teardown fix in practice. The claim is that the delayed-note timer
-  must stop before the sequencer driver goes away.
-- **1.2** Tags: `Assisted-by: LLM`, SoB from Cen Zhang (author), SoB
-  from Takashi Iwai (ALSA maintainer), and a Link to the v4 3/3 msgid.
-  There is no Fixes:, Reported-by:, Tested-by: or Cc: stable.
-- **1.3** The message says the timer (`opl3->tlist`) is independent of
-  the port use-locks. A direct, unsubscribed NOTEON on a fixed-duration
-  instrument can arm it, and then no `unuse` callback runs to stop it.
-  `snd_seq_delete_kernel_client()` drains the event callbacks but does
-  not cancel the timer, so a queued or running timer can outlive client
-  deletion and the `snd-opl3-synth` module.
-- **1.4** This is a real lifetime fix: a timer can run after its owner
-  or its code is gone.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `netlink: specs: devlink`. Action `populate`.
+The intent is to describe repeated attributes in devlink replies and
+expose their enclosing attributes to C code generation. |
+| 1.2 Tags | `Link:
+https://patch.msgid.link/20260915161341.1053476-7-kuba@kernel.org` and
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>` are the complete
+trailers. |
+| 1.3 Body | The author identifies three kernel emission loops, one per
+region-read chunk, region snapshot, or supported line-card type. The
+spec omits their multiplicity and relevant reply attributes. The message
+gives no affected version, crash trace, or user report. |
+| 1.4 Hidden fix | The verb understates the effect. The local Python
+decoder overwrites earlier entries, and the generated C reply structures
+omit fields the kernel supplies. Both effects were verified locally. |
 
-### Phase 2: Diff
-- **2.1** One file, +2 lines, in `snd_opl3_seq_remove()`. It is a single
-  surgical change.
-- **2.2** Before the patch, remove deleted the client and returned with
-  `tlist` possibly still pending. After it,
-  `timer_shutdown_sync(&opl3->tlist)` runs once both ports are drained.
-  That call waits for a running callback and makes any later
-  `mod_timer()` (including the callback re-arming itself) a no-op.
-- **2.3** The bug class is UAF / lifetime. `snd_opl3_timer_func()`
-  (opl3_midi.c:233) takes `opl3->voice_lock`, walks `opl3->voices[]` and
-  calls `snd_opl3_note_off_unsafe(…, vp->chan)`, which dereferences
-  `chan`. It re-arms every jiffy until the note's deadline
-  (`fix_dur*HZ/100`, opl3_midi.c:538-542). `snd_opl3_free()`
-  (opl3_lib.c:297) does `kfree(opl3)` and never touches the timer. The
-  only other place that deletes it is `snd_opl3_synth_cleanup()`, which
-  runs from `unuse`, and that needs a subscription.
-- **2.4** The fix is obviously correct. It is called in process context
-  with no locks held, so there is no deadlock with
-  `voice_lock`/`sys_timer_lock`. On this tree `remove` only runs after a
-  successful probe, and probe always calls `timer_setup()` before
-  returning 0, so the timer is always initialized when it is shut down.
-  A rebind re-runs `timer_setup()`, so the shutdown is not permanent.
-  Regression risk is very low.
+### Phase 2 — Diff analysis
 
-### Phase 3: Git history
-- **3.1** Blame on `snd_opl3_seq_remove()` shows it is essentially
-  `^1da177e4c3f41` (2.6.12) plus later cosmetic changes. The missing
-  timer cancel has been there since the start of git history. `git log
-  -S del_timer` finds only the treewide rename and the initial import.
-- **3.2** There is no Fixes: tag. The bug predates git.
-- **3.3** This is patch 3/3 of "Fix sequencer timer and channel
-  lifetimes":
-  - 1/3 `a71cef6f64115`: init the timer before publishing the port.
-  - 2/3 `02b1d5127f376`: clear voice `chan` pointers before freeing
-    channel sets.
-  - 3/3 is this commit.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `Documentation/netlink/specs/devlink.yaml`,
+with 24 insertions and 4 deletions. No function is modified. |
+| 2.2 Hunk behavior | The first three changes mark `region-snapshot`,
+`region-chunk`, and nested `linecard-type` as repeatable. For `region-
+get`, the patch removes the request-list anchor and explicitly adds
+`region-size`, `region-max-snapshots`, and `region-snapshots` to the
+reply. The `region-read` dump reply gains `region-chunks`. The
+`linecard-get` reply gains `linecard-state`, `linecard-type`, `linecard-
+supported-types`, and `nested-devlink`. Both GET dump replies inherit
+the corrected lists. Every request description compares equal after YAML
+expansion. |
+| 2.3 Mechanism | This is a reply-decoding correctness bug. Python YNL
+assigns a scalar for an attribute declared singular, overwriting its
+previous value. The C generator uses each operation’s reply list to
+determine which fields its parser exposes. |
+| 2.4 Quality and risk | The change matches the kernel emitters and
+scopes multiplicity to the correct nests. In particular, the current
+line-card type still decodes as one string, while the supported types
+decode as a list. The compatibility consideration is the corrected
+Python result shape and the changed layout of regenerated userspace C
+reply structures. |
 
-  Neither 1/3 nor 2/3 is in 7.3.6.
-- **3.4** The author is an external contributor with a run of ALSA
-  lifetime fixes (aloop, pcm, ump, jack), all merged by Takashi.
-- **3.5** Dependencies:
-  - The hunk context is only `snd_opl3_seq_remove()`, and `git apply
-    --check` succeeds here (offset -1).
-  - `timer_shutdown_sync()` exists in include/linux/timer.h:168.
-  - It is functionally independent of 1/3 and 2/3. Without 2/3, the
-    timer could still read a freed `chset` in the short window between
-    port free and this shutdown, but this patch still closes the "timer
-    outlives the opl3 object / module / re-init" part.
-  - Without 1/3, rebind is no worse; it is actually better, because the
-    old timer is no longer pending when `timer_setup()` re-initializes
-    it.
+### Phase 3 — Git history
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig`: the history is v1 ("Stop delayed note-offs before
-  freeing the channel set", 2026-10-19), then v2, v3, v4 (2026-10-25).
-  The applied version is the latest. The v4 changelog says "Keep the
-  code in patches 1 and 3 unchanged."
-- **4.2** Takashi asked the author to address Sashiko findings on v1.
-  The series grew to three patches, and Takashi replied "Applied all
-  three patches now." Recipients were perex, tiwai, linux-sound and
-  LKML.
-- **4.3** The v1 message gives the concrete trigger: load a bank-127
-  instrument with nonzero `fix_dur` via the hwdep write, send a direct
-  NOTEON, then unbind the sequencer device through sysfs. There is no
-  syzbot report or reporter.
-- **4.4** Patches 1/3 and 2/3 are independent fixes that should be
-  evaluated separately.
-- **4.5** A lore search (`s:opl3`, since 2026-10-01) found no stable-
-  list discussion and no objections.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `7199c86247e9` introduced the abbreviated region and line-
+card GET descriptions, first released in v6.6. `f2f9dd164db0` introduced
+the abbreviated region-read reply, first released in v6.7.
+`68c84289bcc0` introduced the three subset entries without multiplicity,
+first released in v6.8. All three are ancestors of this checkout. |
+| 3.2 Fixes target | No `Fixes:` trailer was supplied. The provenance
+above comes from line blame and release-tag ancestry. |
+| 3.3 Related changes | This is patch 6 of a nine-patch series. The
+relevant earlier change describes `nested-devlink`, which the candidate
+names in the line-card reply. The local tree contains that definition in
+`d9a8d1dc40a6`. |
+| 3.4 Author | `MAINTAINERS` lists Jakub Kicinski for both YNL and
+general networking. His local spec history includes the `nested-devlink`
+definition and `496a3e469fe0`, which describes the parent-device
+namespace ID. |
+| 3.5 Prerequisites | The local generator supports subset overrides,
+repeated nests, and repeated strings. Applying only this candidate to
+the local spec was sufficient to generate, compile, and exercise the
+corrected userspace parsers. |
 
-### Phase 5: Code semantics
-- **5.1** The only modified function is `snd_opl3_seq_remove()`.
-- **5.2** Its caller is `snd_seq_bus_remove()`
-  (sound/core/seq_device.c:63). That runs when the seq device is deleted
-  (card free or disconnect), when snd-opl3-synth is unloaded, or on a
-  sysfs unbind.
-- **5.3** The callee is `timer_shutdown_sync()`.
-- **5.4** Userspace arms the timer through /dev/snd/seq (direct NOTEON)
-  after loading a fixed-duration patch through the hwdep. Teardown needs
-  root (rmmod or unbind) or removal of the card. An unsubscribed NOTEON
-  takes no module reference, so `rmmod snd-opl3-synth` succeeds with the
-  timer still pending, and the callback then runs from freed module
-  text.
-- **5.5** The same author fixed similar timer-outlives-owner bugs in
-  aloop (`762ef425cf0ac`, `a7d4d780f34b9`), so this is a recurring
-  pattern in ALSA.
+### Phase 4 — Mailing-list research
 
-### Phase 6: Local tree
-- **6.1** The buggy code is present: `snd_opl3_seq_remove()` at
-  opl3_seq.c:246-261 has no timer cancel.
-- **6.2** It applies cleanly (verified with `git apply --check`).
-- **6.3** No related fix is in this tree.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
+found v1 on September 10 and v2 on September 15. Automated review of v1
+identified that `region-get` still omitted its snapshot list. V2 added
+it along with region size and maximum snapshot count. V2 is the revision
+matching the commit. No NAK appeared in the retrieved thread. [V1
+review](https://lists.openwall.net/netdev/2026/09/11/393) · [V2
+submission](https://lists.openwall.net/netdev/2026/09/15/554) |
+| 4.2 Recipients | `b4 dig -w` confirmed that the submission included
+`netdev`, devlink maintainer Jiri Pirko, YNL maintainer Donald Hunter,
+and networking maintainers. The patch-specific v2 feedback I found was
+automated. [Original submission](https://patch.msgid.link/20260915161341
+.1053476-7-kuba@kernel.org) |
+| 4.3 Bug report | The commit link leads to the patch. The v2 review
+described last-value-wins decoding and suggested a `Fixes:` tag. I
+verified the decoding behavior independently. No separate field report
+or affected-user count was established. [V2
+review](https://lists.openwall.net/netdev/2026/09/16/554) |
+| 4.4 Series context | Patch 3 supplied the `nested-devlink` description
+already present locally. Patch 8, `826e2a736e33`, addresses a separate
+omission of alignment padding in several subsets, including `dl-region-
+chunk`. Its effect is distinguishable in testing below. |
+| 4.5 Stable discussion | The retrieved netdev thread contained no
+explicit stable nomination or objection. Direct stable-archive requests
+returned HTTP 403 or 503, and indexed searches found no separate
+request. The wider stable-list history remains unverified. |
 
-### Phase 7: Subsystem
-- **7.1** ALSA OPL3 FM synth. It is used by 29 card drivers in this tree
-  (ymfpci, cmipci, es1938, fm801, als4000, opl3sa2, sb, etc.).
-  Criticality is PERIPHERAL.
-- **7.2** The subsystem is mature and low-churn, so this is a long-
-  standing bug.
+### Phase 5 — Code semantics and reachability
 
-### Phase 8: Impact and risk
-- **8.1** Only users of OPL3-equipped (mostly legacy) cards with snd-
-  opl3-synth loaded are affected.
-- **8.2** Arming the timer needs seq/hwdep access, which is usually the
-  audio group. Teardown needs root or removal of the device. It is a
-  timing window of `fix_dur` duration.
-- **8.3** The failure mode is a timer callback running on a kfree'd
-  `opl3`, on freed module text, or a pending timer re-initialized by
-  `timer_setup()` on rebind (timer list corruption). These are UAF, oops
-  or corruption: HIGH severity, low likelihood.
-- **8.4** Benefit is moderate (it closes a teardown UAF). Risk is very
-  low: two lines, a standard API, a non-hot path.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The patch changes YAML. The three kernel producers
+named in the message are `devlink_nl_region_read_fill()`,
+`devlink_nl_region_snapshots_id_put()`, and
+`devlink_nl_linecard_fill()`. |
+| 5.2 Callers | `devlink_nl_region_read_dumpit()` calls the read filler.
+The region GET do and dump paths reach the snapshot helper through
+`devlink_nl_region_fill()`. Line-card GET do, dump, and notification
+paths call the line-card filler. |
+| 5.3 Callees | The read filler obtains at most 256 bytes per iteration
+and calls `devlink_nl_cmd_region_read_chunk_fill()` to emit data and
+address. The snapshot helper calls `devlink_nl_region_snapshot_id_put()`
+once per list entry. The line-card filler calls `nla_put_string()` once
+per supported type and emits the current type separately. |
+| 5.4 Reachability | Generic Netlink dispatch registers all three
+operations. Region GET and line-card GET allow unprivileged queries for
+visible objects. Region READ sets `GENL_ADMIN_PERM`, which dispatch
+checks against `CAP_NET_ADMIN`. |
+| 5.5 Similar patterns | The same spec already marks repeated DPIPE
+table nests and device-info version nests with `multi-attr`. The line-
+card change uses the subset override so that only the supported-types
+nest changes multiplicity. |
 
-### Phase 9: Synthesis
-- **For:** It is a real UAF and lifetime bug with a concrete reproducer,
-  present since 2.6.12. The fix is a one-call change, merged by the
-  subsystem maintainer after four review rounds. It applies cleanly and
-  has no hard dependency.
-- **Against:** Triggering it needs privileged teardown and rare
-  hardware, there is no crash report, and it is only part of the full
-  fix (2/3 closes the remaining `chset` window).
-- **Stable rules:**
+Sources for these paths are the local [region
+implementation](/home/sasha/linux-cve/net/devlink/region.c:94), [line-
+card implementation](/home/sasha/linux-cve/net/devlink/linecard.c:73),
+[operation registrations](/home/sasha/linux-
+cve/net/devlink/netlink_gen.c:1029), and [Python reply
+decoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:999).
 
-  | Rule | Result |
-  |---|---|
-  | Obviously correct | PASS |
-  | Real bug | PASS |
-  | Important (UAF) | PASS |
-  | Small (+2 lines) | PASS |
-  | No new features | PASS |
-  | Applies cleanly | PASS |
+### Phase 6 — Local applicability
 
-- **Exception category:** none.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `HEAD` is exactly `v7.3.6`, commit `1a0388846138`.
+Its spec contains all three singular subset entries and all three
+incomplete reply descriptions. |
+| 6.2 Backport difficulty | Clean apply. `git apply --check --verbose`
+accepted all seven default-context hunks with line offsets only. The
+local schema validated the patched YAML. |
+| 6.3 Other fixes | The local `nested-devlink` and parent-device
+corrections do not fix these replies. The baseline decoder and generated
+headers independently demonstrate that the defect persists at `HEAD`. |
+
+### Phase 7 — Subsystem and maintainer context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** for devlink diagnostics and
+management. The affected consumers use the machine-readable networking
+spec to interpret device replies. |
+| 7.2 Activity | The local 20-commit histories show active maintenance
+in both `net/devlink/` and `Documentation/netlink/specs/`, including
+region snapshot lifetime fixes and devlink specification corrections. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of spec-driven devlink clients querying devices
+with regions or line cards. Kernel support is gated by
+`CONFIG_NET_DEVLINK`. |
+| 8.2 Trigger | A reply containing two or more like-named entries in one
+nest deterministically loses earlier entries in the old Python decoder.
+Generated C clients lack the omitted reply fields even for one entry.
+The operation-specific privilege checks are recorded in step 5.4. |
+| 8.3 Severity | **MEDIUM.** A successful diagnostic read can silently
+return incomplete data to the application. In the two-chunk test, 256 of
+512 payload bytes were absent from the decoded result. The snapshot
+inventory and supported-type list were likewise truncated. |
+| 8.4 Trade-off | The benefit is complete diagnostic output on the
+affected paths. Kernel regression risk is very low: generated kernel
+source and header compared byte-for-byte equal. The practical risk is
+confined to consumers of the corrected userspace representations. |
+
+### Phase 9 — Synthesis and stable rules
+
+**9.1 Record:** The evidence for backporting is a reproduced loss of
+reply data, a clean standalone application, and successful Python and
+generated C parser tests. The considerations against are the userspace
+result-shape change and the separate padding limitation. A strict Python
+decoder rejected a chunk containing `DEVLINK_ATTR_PAD` both before and
+after this patch. That limitation does not diminish the demonstrated fix
+for repeated entries. Live-hardware behavior and deployment prevalence
+remain unverified.
+
+**9.2 Record:** Assessment against the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9).
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Local Python and generated C
+parsers preserved both entries in all three test cases. |
+| Fixes a real user-visible bug | PASS | The original Python decoder
+discarded data, and original C reply structures omitted it. |
+| Important issue | PASS | Silent loss of requested diagnostic data
+meets the rules’ user-visible correctness threshold. |
+| Small and contained | PASS | One YAML file, +24/−4. |
+| No new feature or kernel API | PASS | The kernel already emits these
+attributes. All parsed request descriptions and generated kernel code
+compare equal. |
+| Applies to this tree | PASS | The exact patch passed the apply check
+and worked against the v7.3.6 tools. |
+
+**9.3 Record:** The documentation/specification correction exception
+applies. The executable decoder tests also establish a functional
+benefit.
+
+**9.4 Record:** The verified benefit to devlink users and the small
+regression surface justify backporting this commit to v7.3.6.
 
 ### Verification
-- [Phase 1] Read the full commit message from `git show 9194d8dd4196f`;
-  the tags are as listed, with no Reported-by or Tested-by.
-- [Phase 2] Read `snd_opl3_timer_func()`, `snd_opl3_note_off_unsafe()`
-  (dereferences `chan`), `snd_opl3_free()` (`kfree(opl3)`, no timer
-  cancel) and `snd_opl3_synth_cleanup()` (the only `timer_delete`,
-  reached only through unuse).
-- [Phase 3] Blame shows the remove() body comes from 1da177e4c3f41
-  (2.6.12). Found the series 1/3 and 2/3 on origin/master; neither is an
-  ancestor of HEAD.
-- [Phase 3] `git describe --contains`: v7.4-rc1~7^2~11.
-- [Phase 4] Used `b4 dig -a`, `-m` and a lei query. Takashi applied the
-  series after asking about Sashiko findings on v1. There was no NAK and
-  no stable discussion.
-- [Phase 5] `snd_seq_bus_remove()` calls `sdrv->remove`.
-  `timer_shutdown_sync` is declared in include/linux/timer.h.
-- [Phase 6] `git apply --check` succeeds on v7.3.6 with a -1 line
-  offset.
-- UNVERIFIED: I did not reproduce the crash at runtime. Severity is
-  based on code reading and the author's described reproducer.
 
-This is a two-line, obviously correct fix that keeps a long-standing
-OPL3 delayed-note timer from outliving its object and module on
-teardown. It applies cleanly to 7.3.6 and stands on its own. Patches 1/3
-and 2/3 of the series are worth taking alongside it.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, Makefile version, exact HEAD tag, and
+project-memory location. The matching project had no `memory/` index. A
+path-limited subject lookup and `git show` confirmed the upstream SHA,
+author, body, and both trailers. |
+| 2 | Inspected the full diff, blob IDs, and `--numstat`. Compared
+parsed YAML before and after. Only the indicated replies gained
+attributes, and all request descriptions compared equal. |
+| 3 | Ran line-range blame, path-limited file and author histories, `git
+show`, and `git merge-base --is-ancestor` checks against HEAD and
+release tags. Read the maintainer entries and generator type handling. A
+malformed initial maintainer-search expression was corrected and rerun
+successfully. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved thread, the
+netdev archive copies, and the series patches. Direct archive access was
+intermittent. The stable-list search limitation is recorded in step 4.5.
+|
+| 5 | Semcode was unavailable. Used `git grep` and source inspection to
+trace registrations, callers, loops, attribute writes, sibling specs,
+and decoder assignment behavior. |
+| 6 | Ran `git apply --check`, applied the patch to a temporary copy of
+the local spec, validated it, and generated userspace and kernel C
+sources and headers before and after. Both userspace versions compiled.
+Both kernel outputs compared identical. The checkout’s reviewed files
+remained clean. |
+| 7 | Checked `MAINTAINERS`, `net/Kconfig`, `net/Makefile`, and path-
+limited subsystem histories for ownership, configuration, and activity.
+|
+| 8 | Ran local Python decoding against paired chunks, snapshot IDs, and
+type strings. Ran the three patched generated C reply parsers on in-
+memory Netlink messages and checked counts, values, chunk addresses, and
+payload bytes. Two initial test-harness compile errors in dump-list
+cleanup were corrected before the successful run. Separately confirmed
+the pre-existing strict-Python padding error. |
+| 9 | Checked the local stable rules, upstream ancestry, patch scope,
+apply result, and test results. No live-device test, field incidence
+estimate, or exhaustive stable-list result was used to decide the
+verdict. |
 
 **YES**
 
- sound/drivers/opl3/opl3_seq.c | 2 ++
- 1 file changed, 2 insertions(+)
+ Documentation/netlink/specs/devlink.yaml | 28 ++++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 4 deletions(-)
 
-diff --git a/sound/drivers/opl3/opl3_seq.c b/sound/drivers/opl3/opl3_seq.c
-index b77d8e8f12fb9..d981c9067c217 100644
---- a/sound/drivers/opl3/opl3_seq.c
-+++ b/sound/drivers/opl3/opl3_seq.c
-@@ -258,6 +258,8 @@ static void snd_opl3_seq_remove(struct snd_seq_device *dev)
- 		snd_seq_delete_kernel_client(opl3->seq_client);
- 		opl3->seq_client = -1;
- 	}
-+	/* Stop the shared timer after all event callbacks have been drained. */
-+	timer_shutdown_sync(&opl3->tlist);
- }
+diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
+index 85b6fb5a78afb..584fa11591b15 100644
+--- a/Documentation/netlink/specs/devlink.yaml
++++ b/Documentation/netlink/specs/devlink.yaml
+@@ -1235,6 +1235,7 @@ attribute-sets:
+     attributes:
+       -
+         name: region-snapshot
++        multi-attr: true
  
- static struct snd_seq_driver opl3_seq_driver = {
+   -
+     name: dl-region-snapshot
+@@ -1249,6 +1250,7 @@ attribute-sets:
+     attributes:
+       -
+         name: region-chunk
++        multi-attr: true
+ 
+   -
+     name: dl-region-chunk
+@@ -1339,6 +1341,7 @@ attribute-sets:
+     attributes:
+       -
+         name: linecard-type
++        multi-attr: true
+ 
+   -
+     name: dl-selftest-id
+@@ -1985,7 +1988,7 @@ operations:
+         post: devlink-nl-post-doit
+         request:
+           value: 42
+-          attributes: &region-id-attrs
++          attributes:
+             - bus-name
+             - dev-name
+             - index
+@@ -1993,7 +1996,15 @@ operations:
+             - region-name
+         reply: &region-get-reply
+           value: 42
+-          attributes: *region-id-attrs
++          attributes:
++            - bus-name
++            - dev-name
++            - index
++            - port-index
++            - region-name
++            - region-size
++            - region-max-snapshots
++            - region-snapshots
+       dump:
+         request:
+           attributes: *dev-id-attrs
+@@ -2059,6 +2070,7 @@ operations:
+             - index
+             - port-index
+             - region-name
++            - region-chunks
+ 
+     -
+       name: port-param-get
+@@ -2458,14 +2470,22 @@ operations:
+         post: devlink-nl-post-doit
+         request:
+           value: 78
+-          attributes: &linecard-id-attrs
++          attributes:
+             - bus-name
+             - dev-name
+             - index
+             - linecard-index
+         reply: &linecard-get-reply
+           value: 80
+-          attributes: *linecard-id-attrs
++          attributes:
++            - bus-name
++            - dev-name
++            - index
++            - linecard-index
++            - linecard-state
++            - linecard-type
++            - linecard-supported-types
++            - nested-devlink
+       dump:
+         request:
+           attributes: *dev-id-attrs
 -- 
 2.53.0
 
