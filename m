@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874738;
-	b=MsJHiRAQMX01Zf1Q+UFRhDTZRbRv/ydaVFldqSaNojVkYpKuTnMfZe+O4j2ZxU+xohZZ
-	 Z7aKFvv18UlhRCOWjPWAr58rRkPv1lA0S/9f9S9teA+w/FKjYOyd2+W4v0IA/iLjDAs3M
-	 7vFvhQkZmtiNgjuRmETEZcWyrO/mSU+Gn4aZHO0/jlSCmg0Qvlmw4Q+BZ4OtqIXIdXH78
-	 O4Cqn8506oRHnTJDSARQk6o8W8rC03CHZHwDh+a+JwpqJweRV3CGtIeCwqNxB503pZM20
-	 KstHknBKGEzgMHpeHFk0S3h4xsT/tRZlp7wLt5Lx9CJcj+BHMqB2iie0QGYPKzp6iJw==
+	t=1797874745;
+	b=2eObrkYcPZVu1bKUs5bensoN8TZNHeCefDC0HgLAZzDJK6mlF63LRKiJF9lGcvzUDo+a
+	 4slcZ/o5zOwHfJor9sIJ587ONTGeiHPCNnkHieRbM3JrIWGDrymtzluwUtxXUciLGwln7
+	 GGAa/9KZNsQ1EMm0W5L4sES9oYHmf47zG4edgk0DnBWIiAKoMNsMtkxzwmFXgUKQIQsiN
+	 K5amrlQ3Fu5aKSxeZr/YvMoi40TWxAFvwzhCtpBT1kpLxOaSzZQDkDqaWW3ElMWXHxXl1
+	 BwMBh1zqwdbTuli7SnAuTgCXNODUVncf+kcnMhMStd4Qib3Siw02iNlQQP6MulWDVHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874738;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874745;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=m9apWecMERxbUQHeOnU1Jos3iSfTrzoXs1R6eazi47M=;
-	b=IdX3gIFP2K/hsH/Tn5rUop0zfVo+QltPzMQqgoXlUu5+zBbf5x5gG3WabWdUZnAN7tg5
-	 aRVCuYuY0rL3RicpD2fvJOnl1NKrwKkdx+HT5mY146zJustVSb5d5d1HlhpnlKYSN2CPO
-	 d6iBw9as5o2Sk+f4nOpLgVQBcCZ8ywI2FyZlq3xnPV1DkNqWevj1RZk8QCLMn+p2+c0lo
-	 N5mp0R8Aah6V7DthHqXtr2FJoc88MWS2ANrZtcAVpLeGTSBr3SRoBW8phD3aXXWi594B1
-	 NIYZIYAjGITbJJqunrx2/koA+D2PIEzf2AqyMrbBI/p2xltPFp40dDNU7Wv3VE2Hkvw==
+	bh=n+OBlb5+VTNsLN2ap48Ug/T0VLxehtfRhmmud3d7A0U=;
+	b=VIBiZtF4+MnElW4WvI7G0LDFVSQZ2Q/8HGIC+8Apacr5lAb8et5P1nIzkJ4Ro1av5E/E
+	 qa03nEmjXvrfrrEejleMwaovBfTm4cDlAUDnpUoHrvV3yfPPtgiUjEdy1gH8spove+r5e
+	 0+GSaNzoE1BxrLkuUer2NEcSuK+VN3P4SMB8dCRtGOSzBQ+DgUw0mht5EH4cFkZJl48cY
+	 mCE03JiXGRx8kCztz+un4DxAXX0IF+Mu9we1bravxphnGYC7ktDKpZ5Ro131j0jPPN0fB
+	 h+zjCe10lXken/pQR5nx4cQkxR6Fwr/hy0bx0wFy5b6LrpFtVag0cYvEH1otA/mt7xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UvwB5Za/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GQ/1bwBj";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 615146071CB3;
-	Mon, 21 Dec 2026 17:38:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746A86072052;
+	Mon, 21 Dec 2026 17:39:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvwB5Za/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F07A1F000DA;
-	Mon, 21 Dec 2026 17:38:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQ/1bwBj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCB5D1F000DA;
+	Mon, 21 Dec 2026 17:39:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874738;
-	bh=m9apWecMERxbUQHeOnU1Jos3iSfTrzoXs1R6eazi47M=;
+	s=k20260515; t=1797874745;
+	bh=n+OBlb5+VTNsLN2ap48Ug/T0VLxehtfRhmmud3d7A0U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UvwB5Za/xfNzDgEjVL6kDgP6t8ci4y2pxc3jJN3qQ5KEAvu2lUbPtC7gr/mwNLKDs
-	 jchBZGG37S4y9JZZ3Em1E0jEDPwiVqD3yzcjM6/KyVNrG5xSA3/aR6wc8FB6DFLPRI
-	 uV9gQS/I8XZDO7pRtdxyICBseqdyZnaiJ42NXjQB8azshcOE/ZMerXk5UNx5BTbFAI
-	 62bqAPRt84g3+fFLqsO5F8SncBUrK2mzCLwlJ9LM8RsEXe3O52D18zTGFZjFY9d+iC
-	 YOCmS5WfuKjb68PuTRCmrZ1uikTjHXEjJpvdscpqthdqXbXYzn1VgJ+Q9eBJ3+kNXK
-	 v831OvyntpKWg==
+	b=GQ/1bwBjgRC0hHufaCkcLiBx5A7y8Uyi+9Tsl8890f64SgONJGNLYlDXDKUIsrxrU
+	 9tt2nenK0eVt6meSzkONX/AXWKOk9aZu2gGM5/w6fLCpsIl9paRt5ICiFnHHvVrYmC
+	 189fXszAxkfPD5pQXfqHhyrMGaPr8Itm/oecYC5MZM0PlGEgIXmO2c+WQVZ1q2KkSl
+	 0FcltJ0d1zowY8LhcZnJ54+tTejtmVWSPNnWCNwTSxTTulSWnSYvPLl0nrpAMgEEQX
+	 3Ivq6qIyJD3QuvWtvZoy1TakxM8vZuzoAMABo7Ca1avcNT5sBumxskS3HhrJhDtIZs
+	 UdGAmQxnN7USw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Robert Killick <robert@killick.dev>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
+Cc: Chih-Kang Chang <gary.chang@realtek.com>,
+	Maxim Skokov <skokovmaksimevg@gmail.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	sre@kernel.org,
-	linux-pm@vger.kernel.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] power: supply: sysfs: Ratelimit "unavailable enum value" warning
-Date: Mon, 21 Dec 2026 12:02:28 -0500
-Message-ID: <20261221171316.1184659-833-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: 8851b: avoid using CPUIO feature with old firmware
+Date: Mon, 21 Dec 2026 12:02:32 -0500
+Message-ID: <20261221171316.1184659-837-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,254 +76,320 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Robert Killick <robert@killick.dev>
+From: Chih-Kang Chang <gary.chang@realtek.com>
 
-[ Upstream commit 4d49915df53ddde71556e507bdc49b81cd4609c8 ]
+[ Upstream commit cb43c5421fb37c520b6a8bdb9dbf51a74e92ef46 ]
 
-power_supply_show_enum_with_available() warns every time a driver
-reports a value that is not in its declared set of available values.
-For usb_type this happens on every sysfs read and on every uevent, so a
-driver that reports such a value and calls power_supply_changed()
-frequently can flood the kernel log.
+The old firmware for RTL8851B doesn't support CPUIO feature. Add firmware
+feature check to avoid C2H register polling timeout.
 
-This can happen with drivers that pass a firmware-provided value
-through unchanged, as qcom_battmgr does for usb_type. On a OnePlus 10
-Pro (SM8450), whose firmware reports a vendor-specific usb_type, this
-produced ~128 warnings per second and kept systemd-journald at ~30% CPU.
-
-The bug that causes the bad value needs fixing in the driver itself,
-but one misbehaving driver should not be able to flood the kernel log.
-Use dev_warn_ratelimited(), as power_supply_show_property() already
-does for its own errors, so the problem is still reported, just not on
-every read.
-
-Signed-off-by: Robert Killick <robert@killick.dev>
-Link: https://patch.msgid.link/20261005-ratelimit-enum-warn-v1-1-b77b48de3c47@killick.dev
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Reported-by: Maxim Skokov <skokovmaksimevg@gmail.com>
+Closes: https://lore.kernel.org/linux-wireless/20260912193939.5565-1-skokovmaksimevg@gmail.com/
+Signed-off-by: Chih-Kang Chang <gary.chang@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Tested-by: Maxim Skokov <skokovmaksimevg@gmail.com>
+Link: https://patch.msgid.link/20260916074000.65960-1-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Backport analysis: power: supply: sysfs: Ratelimit "unavailable enum
-value" warning (upstream 4d49915df53dd)
+**Backport `cb43c5421fb37` to the checked-out Linux `v7.3.6` tree.** Its
+RTL8851B driver sends a Wake-on-WLAN (WoWLAN) command that older
+firmware never acknowledges. On an RTL8851BE, the reporter measured
+**22.2 seconds from suspend entry to task restart before the patch and
+3.2 seconds afterward**. All six register timeouts disappeared. The one-
+line change applies cleanly and the patched `fw.o` builds against this
+checkout. [Reporter’s before-and-after test](https://marc.info/?l=linux-
+wireless&m=178954695715450&w=4)
 
-**Verdict for the local v7.3.6 tree: YES.** The one-line change stops a
-misbehaving power-supply driver from flooding the kernel log, which the
-commit reports at ~128 warnings/s on real hardware. The patch applies
-cleanly here and carries essentially no risk.
+### Phase 1 — Commit message
 
-### Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `wifi: rtw89: 8851b` · **avoid** · Skip unsupported
+CPUIO on older RTL8851B firmware. |
+| 1.2 Tags | `Reported-by` and `Tested-by` both name Maxim Skokov
+`<skokovmaksimevg@gmail.com>`. The two `Signed-off-by` entries are Chih-
+Kang Chang `<gary.chang@realtek.com>` and Ping-Ke Shih
+`<pkshih@realtek.com>`. `Closes` points to the [original
+report](https://lore.kernel.org/linux-
+wireless/20260912193939.5565-1-skokovmaksimevg@gmail.com/). `Link`
+points to the [patch submission](https://patch.msgid.link/20260916074000
+.65960-1-pkshih@realtek.com). The commit has no `Fixes`, `Reviewed-by`,
+`Acked-by`, or stable `Cc` trailer. |
+| 1.3 Body | The author identifies a firmware capability mismatch. The
+driver waits for a controller-to-host (C2H) reply to an unsupported
+command until register polling times out. The body gives no kernel
+version, timings, or stack trace. The diff supplies the firmware cutoff
+and the reporter supplies the measurements. |
+| 1.4 Hidden fix | The subject and body describe the failure directly.
+The significant detail in the report is that the timeout recurs on both
+suspend and resume. [Original report](https://lists.openwall.net/linux-
+kernel/2026/09/12/786) |
 
-- **1.1 Subject.** Record: subsystem `power: supply: sysfs`; verb
-  "Ratelimit"; intent is to stop log flooding from a repeated warning.
-- **1.2 Tags.** Record:
-  - Signed-off-by: Robert Killick (author) and Sebastian Reichel (power-
-    supply maintainer).
-  - Link: patch.msgid.link/20261005-ratelimit-enum-
-    warn-v1-1-b77b48de3c47@killick.dev.
-  - No Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable tags.
-- **1.3 Body.** Record:
-  - **Bug:** `power_supply_show_enum_with_available()` calls
-    `dev_warn()` every time the driver value is not in the available
-    set. For `usb_type` this happens on every sysfs read and every
-    uevent.
-  - **Concrete case:** `qcom_battmgr` passes the firmware value through
-    unchanged. On a OnePlus 10 Pro (SM8450) this produced about 128
-    warnings per second and kept systemd-journald at about 30% CPU.
-  - **Scope:** the author says the driver itself still needs a fix, and
-    that this change only stops the core from flooding the log.
-- **1.4 Hidden fix?** Record: this is openly a fix for log flooding and
-  the CPU load that follows. It is not a cleanup.
+### Phase 2 — Diff
 
-### Phase 2: Diff
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/net/wireless/realtek/rtw89/fw.c`,
+**+1/−0**. The sole hunk adds an initializer to `fw_feat_tbl[]`. No
+function changes. |
+| 2.2 Before and after | Before, the table lacked an RTL8851B rule for
+`NO_WOW_CPU_IO_RX`. After, firmware recognition sets that flag for
+RTL8851B versions **strictly below `0.29.57.0`**. At exactly
+`0.29.57.0`, the predicate is false. [Local feature table and
+comparator](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:841) |
+| 2.3 Mechanism | Without the flag, the driver sends `WOW_CPUIO_RX_CTRL`
+and waits for its acknowledgement. With the flag, the existing helper
+returns success before sending it. An existing second check also skips
+the WoWLAN readiness-register write on entry. The AX caller ignores the
+command’s return value, which explains why the reported cycle completes
+after the delays. [Local MAC implementation](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/mac.c:7328) |
+| 2.4 Quality and risk | The rule reuses the driver’s existing
+compatibility path and matches both chip and firmware version. The
+substantive risk is choosing the wrong firmware boundary. The Realtek
+maintainer supplied that boundary, and the reporter verified the fix on
+`0.29.41.5`. [Maintainer’s cutoff](https://lists.openwall.net/linux-
+kernel/2026/09/15/51) · [Hardware test](https://marc.info/?l=linux-
+wireless&m=178954695715450&w=4) |
 
-- **2.1 Inventory.** Record: one file, +2/−1, in
-  `power_supply_show_enum_with_available()`. Surgical.
-- **2.2 Code flow.** Record: `dev_warn()` becomes
-  `dev_warn_ratelimited()` with the same message. The `-EINVAL` return
-  and everything else are unchanged.
-- **2.3 Bug class.** Record: log flood. An unbounded `printk` sits on a
-  path that userspace or the driver can trigger at a high rate.
-- **2.4 Quality.** Record: obviously correct. The only behaviour change
-  is that repeated warnings are suppressed. The same function already
-  uses `dev_err_ratelimited()` / `dev_dbg_ratelimited()` for its own
-  errors (lines 374 and 378). Regression risk is essentially zero.
+### Phase 3 — Git history
 
-### Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | Blame traces the AX command and its
+suspend/resume calls to `6a03a349be1b2`, authored by Chih-Kang Chang.
+RTL8851B WoWLAN support already existed in `2273dd724a6c6`. Ancestry
+checks place the command’s first mainline release at **v6.11**. Both
+commits are ancestors of local `HEAD`. |
+| 3.2 `Fixes` target | No `Fixes` trailer to follow. Inspection of
+`6a03a349be1b2` independently confirms that it added the command,
+acknowledgement check, and both AX call sites. |
+| 3.3 Related changes | `fc442560016d9` introduced the compatibility
+flag and guards for older RTL8852A/B firmware. `72dbc78594a19` added
+retries. Both are in this checkout. The candidate is a standalone table
+correction. |
+| 3.4 Author | Chang authored the original AX command change, RTL8851B
+WoWLAN support, and other rtw89 power-management changes. `MAINTAINERS`
+names co-signer Ping-Ke Shih as the rtw89 maintainer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:23044) |
+| 3.5 Prerequisites | The posted patch carries `prerequisite-patch-id:
+a874231735fadfceb48a05d7f3b8e9c698976037`. I matched it to
+`3b68565ba7674`, a separate block-acknowledgement CAM change. Its `fw.c`
+hunks affect BA CAM helpers. The firmware table, flag, and consumers
+needed here already exist locally, and the candidate compiled without
+that commit. |
 
-- **3.1 Blame.** Record: the `dev_warn` line comes from 322900ac7d82be
-  (Hans de Goede, 2024-08-31), first contained around v6.12-rc1 (`hid-
-  for-linus-2024092601`). It is present in this tree.
-- **3.2 Fixes: tag.** Record: none, so nothing to follow. In effect the
-  issue goes back to 322900ac7d82be, which routed `usb_type` through
-  this helper.
-- **3.3 File history.** Record: recent changes to the file are new enum
-  values and properties. There is no conflicting refactor, and this is a
-  standalone single patch.
-- **3.4 Author.** Record: this is the author's first contribution to the
-  subsystem. The patch was applied by maintainer Sebastian Reichel.
-- **3.5 Dependencies.** Record: none. `dev_warn_ratelimited` is long-
-  standing, and the patch applies standalone.
+### Phase 4 — Mailing lists
 
-### Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the patch ID. `b4 dig -a`
+found one revision, v1, dated September 16, 2026. The three-message
+thread contains the submission, Skokov’s hardware test, and Shih’s
+acknowledgement of application to `rtw-next`. It contains no objection,
+revision request, or stable nomination. [Original
+submission](https://marc.info/?l=linux-wireless&m=178954478313404&w=4) |
+| 4.2 Participants | `b4 dig -w` identified Shih, Chang, Skokov, and
+`linux-wireless@vger.kernel.org`. The maintainer submitted the patch and
+the reporter tested it independently of the author. |
+| 4.3 Bug report | One reporter reproduced the issue on RTL8851BE with
+firmware `0.29.41.3` and `0.29.41.5`. With WoWLAN armed, three of three
+cycles showed the problem. With it disabled, all three controls were
+quiet. The trace attributed all six waits to the same command. The
+patched comparison on `7.3.0-rc1` used `0.29.41.5`. [Original
+measurements](https://lists.openwall.net/linux-kernel/2026/09/12/786) ·
+[Patched comparison](https://marc.info/?l=linux-
+wireless&m=178954695715450&w=4) |
+| 4.4 Series | `b4` found a single, unnumbered patch. The submission’s
+prerequisite marker was resolved in step 3.5. |
+| 4.5 Stable discussion | The direct stable archive returned HTTP 403.
+Searches of its public-inbox mirror for `8851b` with `CPUIO`, and for
+`WOW_CPUIO_RX_CTRL`, returned no matches. I found no stable-specific
+nomination or objection in the records searched. |
 
-- **4.1 Thread.** Record: `b4 dig` found a single v1 posting
-  (2026-10-05) and no later revisions. The only reply is the
-  maintainer's "Applied, thanks!" (2026-10-17), with no objections and
-  no stable nomination.
-- **4.2 Reviewers.** Record: the patch went to sre@kernel.org, linux-pm
-  and LKML, and the maintainer applied it.
-- **4.3 Bug report.** Record: there is no separate report; the case is
-  the author's own device, described in the commit message.
-- **4.4 Series.** Record: none; this is a standalone patch.
-- **4.5 Stable discussion.** Record: my `lei` search returned unrelated
-  results, so I could not check this.
+### Phase 5 — Code semantics
 
-### Phase 5: Code semantics
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The changed object is the static
+`fw_feat_tbl[]` array. |
+| 5.2 Callers | `rtw89_fw_iterate_feature_cfg()` reads the table. Both
+early firmware recognition and `rtw89_fw_recognize_features()` call it.
+The latter uses the normal firmware image’s version. [Local table
+consumers](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:988) |
+| 5.3 Callees and effects | The iterator checks the chip ID, calls the
+version predicate, and sets the feature bit. On the unguarded path,
+`rtw89_fw_msg_reg()` writes the host command and calls
+`rtw89_fw_read_c2h_reg()`, which polls the reply register and warns on
+timeout. [Register polling](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:9243) |
+| 5.4 Reachability | The mac80211 suspend/resume callbacks reach
+`rtw89_wow_suspend()` and `rtw89_wow_resume()`. WoWLAN entry calls
+`rtw89_wow_enable_trx_post()` and exit calls
+`rtw89_wow_disable_trx_pre()`. Both dispatch to the AX MAC configuration
+on RTL8851B and invoke `rtw89_mac_cpu_io_rx()`. Its retry limit is three
+per transition. [WoWLAN call sites](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/wow.c:1382) · [Retry
+limit](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/mac.h:20) |
+| 5.5 Similar patterns | This checkout already sets the same flag for
+RTL8852A below `0.13.37.0` and RTL8852B below `0.29.30.0`. Both use the
+same early return. [Sibling rules](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:901) |
 
-- **5.1 Function.** Record: `power_supply_show_enum_with_available()`.
-- **5.2 Callers.** Record:
-  - `power_supply_format_property()` for `POWER_SUPPLY_PROP_USB_TYPE`.
-    This runs on both the sysfs-show path and the uevent path, because
-    the `usb_type` case has no `if (uevent)` bypass.
-  - `power_supply_charge_behaviour_show()` (exported).
-  - `power_supply_charge_types_show()` (exported).
-- **5.3 Callees.** Record: `sysfs_emit_at()`,
-  `power_supply_escape_spaces()`, and the warning itself.
-- **5.4 Reachability.** Record: the sysfs attributes have mode
-  `S_IRUSR|S_IRGRP|S_IROTH` (line 470), so they are world-readable. An
-  unprivileged user can therefore trigger the warning at will by reading
-  `usb_type` in a loop. Every `power_supply_changed()` call also
-  triggers it through uevent generation.
-- **5.5 Similar patterns.** Record: the neighbouring error paths in the
-  same file are already ratelimited.
+### Phase 6 — Local applicability
 
-### Phase 6: Local tree
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The top-level Makefile agrees. The checkout contains
+RTL8851B WoWLAN support, the AX command, and the retry loop. Its feature
+table omits the RTL8851B exemption. |
+| 6.2 Backport difficulty | **Clean apply.** The local `fw.c` matches
+`HEAD` and `git apply --check --verbose` passed. I then applied the
+unmodified patch to a temporary copy of the driver from `HEAD` and
+compiled `fw.o` against the prepared `7.3.6` tree. |
+| 6.3 Equivalent fix | The path-limited history and a driver-wide search
+for the flag found the sibling-chip fix. Inspection of both AX call
+sites and the complete local table found no equivalent RTL8851B guard. |
 
-- **6.1 Code present?** Record: the tree is v7.3.6 (`git describe`). The
-  identical `dev_warn` is at line 304.
-- **6.2 Backport difficulty.** Record: `git apply --check` of the
-  upstream patch succeeds, so it applies cleanly.
-- **6.3 Related fixes already here?** Record: none.
-  `qcom_battmgr.c:1544` still stores the firmware `usb_type` unchanged
-  (`le32_to_cpu(resp->intval.value)`), so the trigger exists in this
-  tree.
+### Phase 7 — Subsystem
 
-### Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this decision. The affected code
+is in the Realtek rtw89 wireless driver, with the new rule restricted to
+one chip’s firmware compatibility. |
+| 7.2 Activity | The last 20 local rtw89 commits show active
+maintenance, including November fixes to WoWLAN handling, firmware
+parsing, and RTL8851B calibration. The CPUIO command predates that
+recent work. |
 
-- **7.1 Subsystem.** Record: power-supply core class code, criticality
-  IMPORTANT. Every laptop and phone battery or charger goes through it.
-- **7.2 Activity.** Record: the subsystem is active, with steady
-  additions of new enum values.
+### Phase 8 — Impact and risk
 
-### Phase 8: Impact and risk
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Users of RTL8851B with firmware below `0.29.57.0`
+who use WoWLAN. The local callbacks are built under `CONFIG_PM`.
+RTL8851BE PCIe is the hardware independently tested. [Chip
+capabilities](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/rtw8851b.c:2566) |
+| 8.2 Trigger | System suspend and resume with WoWLAN armed. The test
+used magic-packet and disconnect wake settings. Configuring WoWLAN
+through `NL80211_CMD_SET_WOWLAN` requires `CAP_NET_ADMIN` in the
+relevant user namespace. Once configured, an ordinary system sleep cycle
+reaches the path. [Netlink operation](/home/sasha/linux-
+cve/net/wireless/nl80211.c:20284) · [Permission
+check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186) |
+| 8.3 Severity | **MEDIUM.** The verified failure is a recurring,
+roughly 19-second excess delay across a sleep/wake cycle. The reporter’s
+system resumed. The separate `Unknown wakeup reason 0` message appeared
+in both comparison runs. [Test results](https://marc.info/?l=linux-
+wireless&m=178954695715450&w=4) |
+| 8.4 Trade-off | **High benefit for affected users, very low backport
+risk.** One chip/version rule removes six failed transactions on the
+tested device. The patch changes no shared timeout, retry count,
+locking, or interface. |
 
-- **8.1 Who is affected.** Record: users of any power-supply driver that
-  reports an enum value outside its declared mask. `qcom_battmgr` is the
-  documented case; it covers Snapdragon phones and Qualcomm laptops.
-- **8.2 Trigger.** Record: it happens continuously on affected hardware
-  (every uevent), and any unprivileged local user can trigger it by
-  reading sysfs.
-- **8.3 Failure mode.** Record:
-  - Kernel log flood: the reported ~128 lines/s and ~30% CPU in
-    journald.
-  - Real messages get pushed out of the ring buffer.
-  - Unprivileged users can force the flood on demand.
-  - Severity: MEDIUM-HIGH.
-- **8.4 Risk vs benefit.** Record: benefit is moderate-to-high for
-  affected systems. Risk is near zero for a two-line printk-to-
-  ratelimited change. The ratio is strongly favourable.
+### Phase 9 — Stable rules and synthesis
 
-### Phase 9: Synthesis
+**9.1 Record:** The evidence for backporting is the controlled hardware
+comparison, a matching local call path, an established workaround, a
+maintainer-supplied cutoff, and a successful standalone build. The
+evidence is limited to one reporter’s hardware. Runtime behavior at the
+exact firmware boundary and on this exact `v7.3.6` checkout was not
+independently tested.
 
-- **9.1 Evidence.**
-  - **For:**
-    - It is a real, measured user-visible problem: CPU load and journal
-      spam.
-    - Unprivileged users can trigger it.
-    - The buggy code and the trigger (`qcom_battmgr`) both exist in this
-      tree.
-    - The fix is trivial, matches sibling code, was applied by the
-      maintainer and applies cleanly.
-  - **Against:** it does not fix the driver's bad value itself. That fix
-    is separate and not required here.
-  - **Unresolved:** whether the patch was discussed on the stable list.
-- **9.2 Stable rules.**
+| 9.2 Record: stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — chip and version matching
+lead to an existing guard. The reporter verified all six timeouts
+disappeared. |
+| Fixes a real user-visible bug | **PASS** — the reporter reproduced the
+delay with WoWLAN armed and measured the improvement after patching. |
+| Important issue | **PASS** — a repeatable, roughly 19-second
+suspend/resume penalty from a firmware incompatibility qualifies as a
+consequential hardware quirk under the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:12). |
+| Small and contained | **PASS** — one initializer added to one driver
+file. |
+| No new feature or API | **PASS** — uses an existing internal
+compatibility flag. |
+| Applies to this tree | **PASS** — unmodified patch passed the apply
+check and the patched object compiled. |
 
-  | # | Criterion | Result | Evidence |
-  |---|---|---|---|
-  | 1 | Obviously correct | PASS | Trivially correct, merged upstream |
-  | 2 | Fixes a real bug | PASS | Reproduced on real hardware |
-  | 3 | Important issue | PASS | Log flood and CPU use, unprivileged
-  trigger (moderate) |
-  | 4 | Small and contained | PASS | +2/−1 |
-  | 5 | No new features or APIs | PASS | |
-  | 6 | Applies to this tree | PASS | `git apply --check` succeeds |
+**9.3 Record:** Hardware/firmware compatibility workaround for an
+existing device.
 
-- **9.3 Exception category.** Record: none. It qualifies on its own
-  merits, like the usual "ratelimit a log-flooding message" fixes.
-- **9.4 Decision.** Record: YES.
-
-### Why it matters for stable users
-
-On affected hardware, stable users get a kernel log that is flooded
-continuously and a measurable CPU cost in journald. Any local user can
-also make it happen on demand. The change cannot alter functional
-behaviour: the same message is printed and the same `-EINVAL` is
-returned, only rate-limited. It has no dependencies and applies cleanly
-to v7.3.6.
+**9.4 Record:** Backport the single upstream commit to this checkout. No
+companion patch or adaptation is needed.
 
 ### Verification
 
-- [Phase 1] Read the upstream commit 4d49915df53dd on `origin/master`
-  with `git show`. The tags are as listed above: SoBs from the author
-  and Sebastian Reichel, plus a Link:.
-- [Phase 2] Diff confirmed as one file, +2/−1, `dev_warn` →
-  `dev_warn_ratelimited` in `power_supply_show_enum_with_available()`.
-- [Phase 3] `git blame` shows line 304 came from 322900ac7d82be
-  (2024-08-31). `git describe --contains` places it around v6.12-rc1.
-- [Phase 3] `git log` of the file shows no conflicting refactors and no
-  prerequisites.
-- [Phase 4] `b4 dig -c`: found the v1 thread.
-- [Phase 4] `b4 dig -a`: v1 is the only revision.
-- [Phase 4] Thread mbox: the only reply is the maintainer's "Applied",
-  with no objections and no stable nomination.
-- [Phase 5] `power_supply_format_property()`: the `USB_TYPE` case calls
-  the helper on both the sysfs and uevent paths.
-- [Phase 5] Sysfs mode at line 470 is `S_IRUSR|S_IRGRP|S_IROTH`, so the
-  files are world-readable.
-- [Phase 5] Same file, lines 374/378: `dev_dbg_ratelimited` and
-  `dev_err_ratelimited` are already used.
-- [Phase 6] `git describe HEAD` gives v7.3.6. The unchanged `dev_warn`
-  is at line 304.
-- [Phase 6] `git apply --check` of the upstream patch succeeds.
-- [Phase 6] `qcom_battmgr.c:1544` passes the firmware `usb_type` through
-  unchanged, so the trigger is present in this tree.
-- UNVERIFIED: the ~128 warnings/s and ~30% journald CPU figures come
-  from the commit message; I did not reproduce them.
-- UNVERIFIED: whether the patch was discussed on the stable list. The
-  `lei` search returned unrelated results.
+- **Phase 1.** Checked the repository root, `HEAD`, release description,
+  and Makefile. The matching project directory had no memory index. A
+  date- and path-limited subject lookup found the upstream object on
+  `origin/master`. `git show` confirmed the message and all trailers.
+- **Phase 2.** `git show --numstat` and the unified diff confirmed one
+  insertion. Read the table macro, packed-version comparison, feature
+  iterator, and both MAC guards to verify the exact boundary and
+  effects.
+- **Phase 3.** Ran line-limited blame, inspected the introducing and
+  follow-up commits, and checked ancestry with `git merge-base --is-
+  ancestor`. Reviewed path-limited file and author histories and
+  `MAINTAINERS`. The posted preimage blob was unavailable by its
+  abbreviated ID. Computing the prerequisite patch ID from path-limited
+  history identified `3b68565ba7674`; inspecting its hunks established
+  what it changed.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved
+  three-message thread, original bug report, maintainer’s reply, and
+  hardware test. Some direct archive requests returned 403/503 or a
+  cache miss. The saved thread and mailing-list mirrors supplied the
+  messages. The stable mirror searches returned no matches, while a
+  control query against its wireless archive returned all three patch-
+  thread messages.
+- **Phase 5.** Semcode was unavailable. Used source searches and
+  function-body inspection to trace firmware recognition, mac80211
+  callbacks, WoWLAN entry/exit, AX dispatch, retries, and register
+  polling. Searched the full driver for other consumers of the flag.
+- **Phase 6.** Checked `fw.c` against `HEAD`, reviewed its recent
+  history, searched for equivalent fixes, ran the non-modifying apply
+  check, and built the patched `fw.o` from temporary sources. The build
+  produced an x86-64 relocatable object.
+- **Phase 7.** Checked the driver’s maintainer entry, Kconfig, chip
+  definition, and 20 most recent path-limited subsystem commits.
+- **Phase 8.** Checked `CONFIG_PM` guards, WoWLAN capabilities, the
+  nl80211 permission flag, and its generic-netlink capability check.
+  Severity and timing come from the reporter’s trace and before/after
+  logs.
+- **Phase 9.** Compared the verified findings with this checkout’s
+  `Documentation/process/stable-kernel-rules.rst`. **Unverified:** an
+  independent hardware run on `v7.3.6`, runtime behavior at exactly
+  `0.29.57.0`, and prevalence beyond the reported adapter.
 
 **YES**
 
- drivers/power/supply/power_supply_sysfs.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/wireless/realtek/rtw89/fw.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/power/supply/power_supply_sysfs.c b/drivers/power/supply/power_supply_sysfs.c
-index 9d6b24856c8b0..b53135a6115bc 100644
---- a/drivers/power/supply/power_supply_sysfs.c
-+++ b/drivers/power/supply/power_supply_sysfs.c
-@@ -301,7 +301,8 @@ static ssize_t power_supply_show_enum_with_available(
- 	}
- 
- 	if (!match) {
--		dev_warn(dev, "driver reporting unavailable enum value %d\n", value);
-+		dev_warn_ratelimited(dev, "driver reporting unavailable enum value %d\n",
-+				     value);
- 		return -EINVAL;
- 	}
- 
+diff --git a/drivers/net/wireless/realtek/rtw89/fw.c b/drivers/net/wireless/realtek/rtw89/fw.c
+index 41d43746c61d5..79bc788e08e44 100644
+--- a/drivers/net/wireless/realtek/rtw89/fw.c
++++ b/drivers/net/wireless/realtek/rtw89/fw.c
+@@ -892,6 +892,7 @@ static const struct __fw_feat_cfg fw_feat_tbl[] = {
+ 	__CFG_FW_FEAT(RTL8851B, ge, 0, 29, 37, 1, TX_WAKE),
+ 	__CFG_FW_FEAT(RTL8851B, ge, 0, 29, 37, 1, SCAN_OFFLOAD),
+ 	__CFG_FW_FEAT(RTL8851B, ge, 0, 29, 41, 0, CRASH_TRIGGER_TYPE_0),
++	__CFG_FW_FEAT(RTL8851B, lt, 0, 29, 57, 0, NO_WOW_CPU_IO_RX),
+ 	__CFG_FW_FEAT(RTL8851B, ge, 0, 29, 127, 0, SER_L1_BY_EVENT),
+ 	__CFG_FW_FEAT(RTL8851B, ge, 0, 29, 130, 0, SIM_SER_L0L1_BY_HALT_H2C),
+ 	__CFG_FW_FEAT(RTL8852A, le, 0, 13, 29, 0, OLD_HT_RA_FORMAT),
 -- 
 2.53.0
 
