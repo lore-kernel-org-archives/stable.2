@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874293;
-	b=DWpmMNIkznzEQQAzHAkGOoFXEkQk+zoESZjbYsd7MJGqiMJptJMBceXCy7+jNamIfvYS
-	 poeAoT2PRSoc+Js9TJb7nDz+mnBpk/cT15F1PzFL4CCBAN8YQr0UK0gv48/kSXqJcTCDH
-	 ZSm5tvdXQjzJtAvpitcZ+rOc1rac5dxwr27FRk433fK9B+d3vOvp8ufnUd/PLxKLXDP9I
-	 8Mtoi2LmwATwXVPsHuYQ6D0ACz72V4IXqTSNE+v70+ZPFlQJpnEuvxs/WAiMUIFwkujUo
-	 QPUmv6okUNwf4I22EuySI6tArtEyjv4wScts2vurrc/LkUf7G8gEy1rREnNoFM5CAyA==
+	t=1797874289;
+	b=BXim4KTQUaNiZVRJCx3RYepGNcSgGe4uSbWGG2EtZphesH6iPj1FYBvztetgfh41kUbM
+	 RX5uPg2F1JpX1VsRm91PyxQ7Ys4N+2m1Iuu9bFyl6Zta/mbi5k7B3AvSlrXe6qprERtCP
+	 BVz/b7DhZJW+2sbUUbNKdgu12jyjHtxfTk4fZ5hx9/Vf9/Hdq78s3Qpk3jTZaqbZ2YE1p
+	 pPOugIIKttIvzeyUvD0aGyZldhsej3A6ZxcDPGwn8G7P922TfoNW19sIfGOJ5z1OJn+JF
+	 THm5LiDh5x2JabLrRdp7spcdCM9kZqytMUeezf2HZnAD3BZ9bizLnhK2/zYRbbAxC1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874293;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874289;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=edeFsPdlpbi2sRrsJ6WboAEXAraelAP/+7ZDOdWV+kQ=;
-	b=fklQFD9733iBKKWEH+ua1acg8mrV8wKLejrg8+p0RFYzF0r7vZY8Oj130mYW4VJIZon9
-	 DF1NPnAln7SuiaGrcaV5OPvRyerrTr4DmcdMj2r9O2uSPShawZsaiD3DGylPkrpXOqAGW
-	 hrbY0vSB2Au7OXkNKHucd88ZuvEoy+6C+SclE/HobEETvum5XYTECRb+fbnjDSMrrGp6o
-	 G+B4CgvEoFRnZqKpcz9CT2+nTp/f8vzhOS76d7EBEGMW+z14g8hDG52eVHmsxIwDPpVxR
-	 W2lxJS7q5Qoyc37DJba2OJvVrLn0Y/b7RE6Mxp/aKLq93RioOP7hfwTURLPFHKHfJFA==
+	bh=q1W3zaFihKT1TQ+21JDS0XVikfl6gexrKJuMOayH14s=;
+	b=a7y7cv6D22XOi43xtdDgKr314k++4zLiI/IDD0zIb/bGOocPbpa/crT/rnjp4pZ9vwtu
+	 dr6AlKxJNjiE+oUsfV5IS5ytP5YAGw1NeH2bmBwamuJ2SWltKqwsBw3kSB7NPqa3PZnQS
+	 /by3ThDiP4NqmKrR+0BGx65nfikhaCSTRBzdoIfwEYuRsFYCdVD2mzLcKmem+uGh2txQv
+	 e4BuhLQLmMnBk/QU0FB5dtzA1/ItFkTc8F4l5+JXTrfaylQlTtFxPBmroJM56dZ/8u/mM
+	 q7+2nSG1Yh7SFJ910TyHZMOifMSdQZJt7idXkDVNmmv+hRBsm3KaKamsqNrQxsuFe/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jjZLCyWh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J61403gg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE56609AACE;
-	Mon, 21 Dec 2026 17:31:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABBA66099C2C;
+	Mon, 21 Dec 2026 17:31:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jjZLCyWh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 166E31F000D9;
-	Mon, 21 Dec 2026 17:31:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J61403gg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 906E91F000D9;
+	Mon, 21 Dec 2026 17:31:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874292;
-	bh=edeFsPdlpbi2sRrsJ6WboAEXAraelAP/+7ZDOdWV+kQ=;
+	s=k20260515; t=1797874289;
+	bh=q1W3zaFihKT1TQ+21JDS0XVikfl6gexrKJuMOayH14s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jjZLCyWhdtMLaINuOACHJKsaM3XaI190Yw1Er232K9GkSr3mXXb3+MuPdIGDq0E9n
-	 ih5Nb5vzWYJMF6d7pdI7bdWF4WefTg0FqVFxNRtXyfysNUTms8F6sZoKW1r6+iJwgy
-	 PTBwu2GdcyA1eArswAQZbqTEX5zZH7iAjX83cgM/FkmcyCJOCGMW6UmFPRXNwUPPy2
-	 8hoSR7D0ic1NNChKEY55jawutKCSOcrHtBHfhEAy9X3Scmm1Sc8LpXCjCaFfPJsljg
-	 R5C8ByR1RIhH6H+q5Y/1Im5P9mJbGdK28JTmL7smhll5rT/BHyEGemaUXwPxmHCk7J
-	 W35N8QPQVwKUw==
+	b=J61403ggXQBFUYfzte0ZeWt+ldjne6W/Kci2Ea2WlqXBVRuivc4KdaXt9/e1UE1ye
+	 E3jII3pliMA3Fjf29rHbfAacEC6NolKOOr1ET3h5L7IWx+zIW5J+EyoZDeUvDpsgef
+	 ZXootdz/D4wfgXIdl8pajTr4hFBsccNgD8YO1LuAsNN/710f5R8t0kkccYafnafzbk
+	 tjWrWYyRh95XZcNo1dokMQAyLX/pTia34/u6V+REJIeGanUuGOrJxXliZDK6+6rQwM
+	 ZhIf8piE7QebAmFGsVwvuvYhctG7YXHqqZo/jK80TC4Rsmw4h1RXnnJHRP/mr8LJeS
+	 nDUcFj41LdURg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Frank Li <Frank.Li@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: James Barnette <calmasacow@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-spi@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] spi: ingenic: remove dmaengine_desc_free()
-Date: Mon, 21 Dec 2026 11:58:19 -0500
-Message-ID: <20261221171316.1184659-584-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: usb-audio: Add generic implicit feedback quirk for Elgato XLR Dock
+Date: Mon, 21 Dec 2026 11:58:17 -0500
+Message-ID: <20261221171316.1184659-582-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,272 +71,318 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Frank Li <Frank.Li@nxp.com>
+From: James Barnette <calmasacow@gmail.com>
 
-[ Upstream commit 69338914b1d98d2c0dcd6e9617c56907a1b3e2db ]
+[ Upstream commit 84ea739fa99f55d774817c885fc9deb69355d5c6 ]
 
-dmaengine_desc_free() is designed for DMA_CTRL_REUSE. If DMA_CTRL_REUSE
-is not set, dmaengine_desc_free() will return -EPERM.
+The Elgato XLR Dock (0fd9:00a6) returns digital silence from its
+microphone when the playback stream is started before the capture
+stream. Starting capture first works.
 
-	if (!dmaengine_desc_test_reuse(desc))
-		return -EPERM;
+Enforcing the generic implicit feedback mode
+(quirk_flags=0fd9:00a6:0x20000) fixes it: with the flag set, capture
+returned valid data in both start orders, while without it every
+playback-first trial captured 0 nonzero samples.
 
-So calling dmaengine_desc_free() does nothing.
-dmaengine_terminate_(a)sync() will free all already allocated descriptors.
+Add a quirk entry for the device.
 
-Signed-off-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260929190621.3516424-1-Frank.Li@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Suggested-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: James Barnette <calmasacow@gmail.com>
+Link: https://patch.msgid.link/20261123081549.2237366-1-calmasacow@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# spi: ingenic: remove dmaengine_desc_free(): backport review for 7.3.6
+**Backport commit `84ea739fa99f` to the checked-out Linux v7.3.6 tree.**
+The Elgato XLR Dock can deliver a recording of the expected length
+containing nothing but zeros when playback starts first. The reporter
+tested both stream orders on the physical dock and found that the
+existing implicit-feedback flag restored microphone audio. The candidate
+enables that flag for one USB ID. It applies cleanly to v7.3.6, and the
+patched `quirks.o` compiles. [Hardware test
+results](https://lore.kernel.org/linux-sound/CAOUQ8cqRBXwhrQRN1ASgNZGrAF
+k=JXv9zNyrYg67a7U7Ng0QDQ@mail.gmail.com/)
 
-The commit message calls this a cleanup ("calling dmaengine_desc_free()
-does nothing"). On this hardware the second removed call is also a use-
-after-free read. On Ingenic SoCs, `dmaengine_terminate_async()` frees
-`rx_desc` immediately. The old code then reads `rx_desc->flags` from
-that freed memory, and with slab poisoning on it calls a garbage
-function pointer.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ALSA: usb-audio`. Action `Add`. The stated
+intent is to enable generic implicit feedback for the Elgato XLR Dock. |
+| 1.2 Tags | `Suggested-by: Takashi Iwai <tiwai@suse.de>` · `Signed-off-
+by: James Barnette <calmasacow@gmail.com>` · `Link:` [original submissio
+n](https://patch.msgid.link/20261123081549.2237366-1-
+calmasacow@gmail.com) · `Signed-off-by: Takashi Iwai <tiwai@suse.de>`.
+These are all the trailers. |
+| 1.3 Body | Playback followed by capture produces digital silence.
+Capture followed by playback works. Forcing the flag produced valid
+capture in both orders. The body gives no affected-version range and
+makes no claim about an internal firmware defect. |
+| 1.4 Hidden fix | The subject describes a table addition. The body
+identifies the user-visible bug it corrects: a microphone that stops
+delivering audio during normal duplex use. |
 
-- **1.1** Record: subsystem `spi: ingenic:`; verb "remove"; claimed
-  intent is to drop no-op `dmaengine_desc_free()` calls.
-- **1.2** Record: Signed-off-by Frank Li (author) and Mark Brown (SPI
-  maintainer); Link:
-  patch.msgid.link/20260929190621.3516424-1-Frank.Li@oss.nxp.com. There
-  is no Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
-- **1.3** Record: the message says `dmaengine_desc_free()` only works
-  for `DMA_CTRL_REUSE` descriptors and returns -EPERM otherwise, and
-  that terminate_(a)sync already frees every descriptor. It does not
-  mention the freed-memory access.
-- **1.4** Record: this is a hidden bug fix. In `spi_ingenic_dma_tx()`
-  the removed call runs right after
-  `dmaengine_terminate_async(ctlr->dma_rx)`, which frees `rx_desc`
-  synchronously on dma-jz4780 (Phase 5).
+### Phase 2 — Diff
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/usb/quirks.c`, **+2/−0**. One hunk
+adds one initializer to `quirk_flags_table[]`. No function body changes.
+|
+| 2.2 Before and after | At probe, the built-in table previously
+supplied no flag for `0fd9:00a6`. The new `DEVICE_FLG` entry makes the
+existing lookup set `QUIRK_FLAG_GENERIC_IMPLICIT_FB` for that exact
+vendor/product pair. |
+| 2.3 Mechanism | Hardware-specific feedback selection. On the tested
+dock, the active playback feedback source changed from explicit endpoint
+`0x81` to capture endpoint `0x82`. Clearing the override and rebinding
+restored `0x81`. [Reporter’s endpoint
+observations](https://lore.kernel.org/linux-sound/CAOUQ8cqRBXwhrQRN1ASgN
+ZGrAFk=JXv9zNyrYg67a7U7Ng0QDQ@mail.gmail.com/) |
+| 2.4 Quality | The initializer sets the same bit tested on hardware.
+Its nonzero product ID makes it an exact match. Regression exposure is
+confined to that ID, including operating modes the reporter did not
+test. [Local table lookup](/home/sasha/linux-
+cve/sound/usb/quirks.c:2739) |
 
-- **2.1** Record: one file, `drivers/spi/spi-ingenic.c`, +1/−4.
-  Functions touched: `spi_ingenic_prepare_dma()` and
-  `spi_ingenic_dma_tx()`. A single-file surgical change.
-- **2.2** Record:
-  - **Hunk 1** (`dma_submit_error` path): the old code called
-    `dmaengine_desc_free(desc)`, a no-op because REUSE is never set, and
-    then returned an error. The new code just returns the error.
-    Behaviour is unchanged. `vchan_tx_submit()` never fails, so the path
-    is effectively dead anyway.
-  - **Hunk 2** (tx prep failure path): the old code ran
-    `dmaengine_terminate_async(dma_rx)` (which frees `rx_desc`) and then
-    `dmaengine_desc_free(rx_desc)` (which reads `rx_desc->flags`). The
-    new code only runs the terminate.
-- **2.3** Record: memory safety, a use-after-free read.
-  `dmaengine_desc_free()` evaluates `tx->flags & DMA_CTRL_REUSE` (bit 6,
-  0x40). `flags` sits at offset 4 of `struct dma_async_tx_descriptor`.
-  - Normally the stale flags read gives -EPERM and nothing else happens.
-  - KASAN reports a slab-use-after-free.
-  - With slab poisoning (0x6b bytes), bit 6 is set, so the code calls
-    `desc->desc_free`, which holds a poison pointer. That is an oops.
-    This is my own reasoning from the struct layout and was not
-    reproduced.
-- **2.4** Record: the fix is obviously correct. It only deletes calls
-  that cannot do anything legitimate, because the driver never sets
-  REUSE. Regression risk is effectively zero.
+### Phase 3 — Git history
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Blame on local `HEAD` and the candidate’s parent
+attributes the neighboring Hauppauge and SteelSeries rows to
+`ce47d47e5cc8` and `b98b69c38512`. Neither establishes when the dock
+first needed the missing entry. The enabling flag came from
+`0f1f7a666139`, first present in the v5.19 development cycle and an
+ancestor of local `HEAD`. The first affected kernel is unknown. |
+| 3.2 Fixes target | The commit has no `Fixes:` trailer. The original
+reporter also could not identify a regression. [Original bug
+report](https://lore.kernel.org/linux-
+sound/CAOUQ8cqoTYm-0xeh1jk6bPo7Qd81+rFBz+my-
+ByMudzZ_6E0wQ@mail.gmail.com/) |
+| 3.3 File history | Recent local changes include a Behringer boot-quirk
+correction (`e1fc6021ada9`) and a PreSonus sample-rate quirk
+(`b732d57875d8`). The candidate is a standalone entry. |
+| 3.4 Author | The path-limited author search found this candidate as
+James Barnette’s only `sound/usb` commit through the candidate revision.
+He supplied the hardware tests. Takashi Iwai, who suggested the flag and
+signed the commit, is listed as a sound maintainer.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25610) |
+| 3.5 Prerequisites | The macro, flag, table lookup and feedback
+implementation all exist locally. `sound/usb/implicit.c` is identical
+between v7.3.6 and the candidate’s parent. No prerequisite backport was
+identified. |
 
-- **3.1** Record: `git blame` puts all the removed lines in
-  ae5f94cc00a7f ("SPI: add Ingenic JZ47xx driver."), first in v5.16. The
-  buggy code has been present since then.
-- **3.2** Record: there is no Fixes: tag. The effective origin is
-  ae5f94cc00a7f, which is in this tree.
-- **3.3** Record: the file's history in this tree runs up to
-  3974a585be78a. Upstream, bb308b27016c9 (rx-request error path) sits
-  between this tree and the fix, but it touches a different hunk. The
-  fix is standalone (series of 1/1).
-- **3.4** Record: Frank Li (NXP) sent the same cleanup to other drivers:
-  0f6be986ad0eb (i2c: imx-lpi2c) and 71a77ab76e741 (net: allwinner).
-  None of them depend on each other.
-- **3.5** Record: no dependencies. `git apply --check` of the upstream
-  diff succeeds on v7.3.6.
+### Phase 4 — Mailing-list evidence
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched v2 by patch ID and
+found v1 and v2. Iwai requested a resend because the mailer damaged v1’s
+whitespace. V2 corrected the formatting, and Iwai accepted it. Neither
+review reply raised a technical objection or requested stable inclusion.
+[V1 review](https://lore.kernel.org/linux-sound/877bi56zxa.wl-
+tiwai@suse.de/) · [V2 review](https://lore.kernel.org/linux-
+sound/87zeuzdiro.wl-tiwai@suse.de/) |
+| 4.2 Recipients | `b4 dig -w` identified `linux-sound`, Takashi Iwai
+and Jaroslav Kysela. Both maintainers are listed in `MAINTAINERS`. Iwai
+replied. There is no formal `Reviewed-by:` or independent `Tested-by:`
+trailer. |
+| 4.3 Bug report | One dock owner reported repeated desktop microphone
+failures and reproduced them with direct ALSA access. On
+`7.2.5-3-omarchy`, playback-first failed 4/4 times and capture-first
+worked 4/4. In the controlled 48 kHz retest on `7.2.15-1-omarchy`,
+baseline playback-first returned **0/96,000 nonzero samples twice**.
+With the flag it returned **95,993 and 95,990**. Capture-first also
+worked in both flagged trials. [Initial
+report](https://lore.kernel.org/linux-
+sound/CAOUQ8cqoTYm-0xeh1jk6bPo7Qd81+rFBz+my-
+ByMudzZ_6E0wQ@mail.gmail.com/) · [Controlled
+retest](https://lore.kernel.org/linux-sound/CAOUQ8cqRBXwhrQRN1ASgNZGrAFk
+=JXv9zNyrYg67a7U7Ng0QDQ@mail.gmail.com/) |
+| 4.4 Related patches | V1 and v2 are revisions of one patch. A later
+submission applies the same flag to the Elgato Wave:3, a different
+product (`0fd9:0070`). The dock entry has no dependency on it. [Wave:3
+submission](https://lore.kernel.org/linux-sound/20261124-b4-implicit-
+fb-v1-1-99c0526a01f0@dennis.gg/) |
+| 4.5 Stable discussion | The stable archive returned “No results found”
+for `"XLR Dock" OR "0fd9:00a6"`. No stable-specific nomination or
+objection was found in the messages examined. |
 
-- **4.1** Record: `b4 dig` found a single revision, v1 [PATCH 1/1],
-  dated 2026-09-29. The thread holds only the patch and Mark Brown's b4
-  "Applied" reply. There was no review discussion, no NAK and no stable
-  nomination.
-- **4.2** Record: sent To: Mark Brown, Cc: Vinod Koul (dmaengine
-  maintainer), linux-spi, imx and LKML. The SPI maintainer applied it.
-- **4.3** Record: no bug report; there is no Reported-by or Link: to
-  one.
-- **4.4** Record: sibling per-driver patches exist (Phase 3.4); each is
-  independent.
-- **4.5** Record: a `lei` search turned up no stable-list discussion.
-  That search may simply have missed, so this is unverified.
+### Phase 5 — Code semantics and reachability
 
-## Phase 5: Code semantics
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The changed object is the static quirk
+table. |
+| 5.2 Callers | During USB probe, `usb_audio_probe()` calls
+`snd_usb_audio_create()`. Card creation calls
+`snd_usb_init_quirk_flags()`, which consults
+`snd_usb_init_quirk_flags_table()` on the default configuration path.
+[Card initialization](/home/sasha/linux-cve/sound/usb/card.c:710) |
+| 5.3 Callees | Stream parsing calls
+`snd_usb_audioformat_set_sync_ep()`, which checks the implicit-feedback
+quirk before ordinary explicit-feedback handling. For asynchronous
+playback, the generic helper checks neighboring interfaces for an
+asynchronous isochronous IN endpoint and records the matching endpoint
+in the playback format. [Sync selection](/home/sasha/linux-
+cve/sound/usb/pcm.c:330) · [Endpoint checks](/home/sasha/linux-
+cve/sound/usb/implicit.c:237) |
+| 5.4 Reachability | ALSA PCM hardware-parameter setup finds the
+matching capture format, opens the synchronization endpoint and
+associates it with playback. PCM preparation or trigger starts the
+endpoints. A user with access to the PCM device can encounter the
+failure through ordinary playback and recording, as the reporter
+demonstrated with `aplay` and `arecord`. [PCM setup](/home/sasha/linux-
+cve/sound/usb/pcm.c:506) · [Endpoint startup](/home/sasha/linux-
+cve/sound/usb/pcm.c:283) |
+| 5.5 Similar uses | Local entries for the Yamaha THR5, Steinberg UR22
+and M-Audio Fast Track C400 already use this flag on its own. [Existing
+entries](/home/sasha/linux-cve/sound/usb/quirks.c:2296) |
 
-- **5.1** Record: functions touched are `spi_ingenic_prepare_dma()` and
-  `spi_ingenic_dma_tx()`.
-- **5.2** Record: `spi_ingenic_dma_tx()` is called from the transfer_one
-  path (line 250) when `can_dma` allows DMA. That covers every DMA SPI
-  transfer on these SoCs.
-- **5.3** Record: `dmaengine_terminate_async()` calls
-  `device_terminate_all` directly, which is
-  `jz4780_dma_terminate_all()`. That function then:
-  - collects every descriptor list with `vchan_get_all_descriptors()`,
-    including `desc_submitted`, where `rx_desc` sits after submit;
-  - frees each descriptor through `vchan_dma_desc_free_list()` →
-    `vchan_vdesc_fini()` → `jz4780_dma_desc_free()` → `kfree()`. The
-    free is synchronous.
-- **5.4** Record: the bad path runs only when tx descriptor preparation
-  fails after rx succeeded. The realistic trigger is a `GFP_NOWAIT`
-  failure of `kzalloc` or `dma_pool_alloc` in `jz4780_dma_desc_alloc()`,
-  i.e. memory pressure on small embedded boards. The descriptor-count
-  limit cannot trigger it, because `can_dma` caps the length using
-  `max_sg_burst`. The path is reachable from ordinary SPI I/O, but
-  rarely.
-- **5.5** Record: the jz4780, x1000 and x1830 SPI nodes in the DTs use
-  `ingenic,*-dma` controllers, and all of those are handled by dma-
-  jz4780.c. So the synchronous free applies on every supported board.
+### Phase 6 — Local applicability
 
-## Phase 6: This tree
+| Step | Record: |
+|---|---|
+| 6.1 Target and affected code | `git describe HEAD` returned
+**`v7.3.6`**, commit `1a0388846138`. The Makefile agrees. The driver and
+feedback path are present. The local USB-audio sources contain an entry
+for Hauppauge `0fd9:0008` and none for the dock’s `0fd9:00a6`. [Local
+insertion point](/home/sasha/linux-cve/sound/usb/quirks.c:2410) |
+| 6.2 Application and build | `git apply --check --verbose` succeeded at
+line 2409 with a 275-line offset. No edit was needed. The patched
+`quirks.o` compiled against the prepared v7.3.6 tree. The checkout’s
+`.config` disables `CONFIG_SND_USB_AUDIO`, so the isolated object build
+explicitly selected it as a module. |
+| 6.3 Equivalent fixes | The local ID search, path-limited history
+search and feedback code inspection found no equivalent built-in dock
+fix. The existing manual override is how the reporter tested the change.
+|
 
-- **6.1** Record: this is v7.3.6, and both removed calls are present at
-  lines 168 and 189.
-- **6.2** Record: clean apply.
-- **6.3** Record: there is no other fix for this here. None of the
-  sibling patches are in v7.3..HEAD.
+### Phase 7 — Subsystem context
 
-## Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It affects ALSA USB-
+audio operation for one hardware ID. |
+| 7.2 Activity | The latest 20 local `sound/usb` commits include device
+quirks, mixer fixes and stream-locking fixes. The subsystem is actively
+maintained. |
 
-- **7.1** Record: SPI controller driver for Ingenic MIPS SoCs.
-  Criticality: PERIPHERAL (driver-specific, embedded).
-- **7.2** Record: low activity; only a handful of commits to this file
-  since 2021.
+### Phase 8 — Impact and risk
 
-## Phase 8: Impact and risk
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of `0fd9:00a6` on kernels built with
+`CONFIG_SND_USB_AUDIO=y` or `m`. [Driver
+configuration](/home/sasha/linux-cve/sound/usb/Kconfig:13) |
+| 8.2 Trigger | Playback is running when microphone capture starts. The
+reporter observed this during desktop use and reproduced it with direct
+PCM access. Triggering the audio failure requires access to the sound
+device. |
+| 8.3 Severity | **HIGH for affected users.** Recording appears to
+proceed, yet an entire capture can contain only zeros. The reporter
+observed completed USB capture transfers carrying silence. [USB and
+sample measurements](https://lore.kernel.org/linux-
+sound/CAOUQ8cqoTYm-0xeh1jk6bPo7Qd81+rFBz+my-
+ByMudzZ_6E0wQ@mail.gmail.com/) |
+| 8.4 Trade-off | **High benefit for dock users, low backport risk.**
+The controlled test restored a primary device function in the failing
+order and preserved capture-first operation. The two-line change uses
+the existing driver mechanism and matches one product. |
 
-- **8.1** Record: affects users of Ingenic JZ47xx, X1000 and X1830 SPI
-  with DMA.
-- **8.2** Record: needs a tx descriptor allocation failure after rx
-  succeeded. That is rare, not directly controllable by unprivileged
-  users, and depends on memory pressure.
-- **8.3** Record: KASAN UAF report, or an oops when slab poisoning is
-  on. The probability is low but the failure is a crash. Severity:
-  MEDIUM.
-- **8.4** Record: benefit is low to moderate, since this is a UAF on an
-  error path. Risk is effectively none, since it only deletes calls that
-  do nothing on this hardware. The ratio is favourable.
+### Phase 9 — Decision
 
-## Phase 9: Synthesis
+**9.1 Record:** The evidence for backporting is the measured failure and
+recovery, the endpoint change observed on hardware, the exact device
+match, and the clean local application and compile. The remaining
+uncertainty is hardware coverage. The published dock tests used 48 kHz
+on distribution kernels. Dock behavior at 96 kHz, the first affected
+release and a physical run on this exact checkout remain unverified.
 
-**For backporting:**
-- It removes a real use-after-free read of a just-freed descriptor,
-  present since v5.16.
-- The change is tiny (−4/+1), applies cleanly, has no dependencies and
-  was applied by the SPI maintainer.
+**9.2 Record:**
 
-**Against backporting:**
-- The commit is framed as a cleanup and has no bug report.
-- The trigger is rare (an allocation failure) and the driver is niche.
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — the entry sets bit 17, the
+exact bit verified on the physical dock. |
+| Fixes a real user-visible bug | **PASS** — the reporter reproduced
+silent recordings during ordinary duplex use. |
+| Important issue | **PASS** — complete loss of microphone audio on
+affected starts. Hardware quirks are explicitly covered by the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15). |
+| Small and contained | **PASS** — two added lines in one device table.
+|
+| No new feature or API | **PASS** — selects existing driver behavior
+for one USB ID. |
+| Applies to the local tree | **PASS** — clean apply check and
+successful patched-object compilation. |
 
-**Unresolved:**
-- No reproduction or KASAN log exists.
-- The slab-poison crash scenario is inferred from code, not observed.
+**9.3 Record:** The hardware-workaround exception applies. The driver
+already supports the dock, and the entry corrects its duplex behavior.
 
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS (trivially correct deletion; in
-   mainline/next since next-20261001).
-2. Fixes a real bug: PASS (the UAF read of `rx_desc` on the tx-failure
-   path).
-3. Important issue: PASS, marginally (memory-safety bug; crash under
-   poisoning; rare trigger).
-4. Small and contained: PASS (5 lines, one file).
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS (`git apply --check` succeeds).
+**9.4 Record:** Backport the candidate unchanged to the checked-out
+v7.3.6 tree.
 
-**Exception categories:** none apply.
+### Verification
 
-**Decision:** this is a zero-risk, tiny change that removes a genuine
-use-after-free on an error path in code present since v5.16. The benefit
-is modest but the risk is nil, so I lean YES.
-
-## Verification
-- [Phase 1] Read the upstream commit 69338914b1d98 (`git show`): tags
-  are only the two SoBs and the Link.
-- [Phase 2] `include/linux/dmaengine.h:1735-1747`:
-  `dmaengine_desc_free()` reads `tx->flags`, returns -EPERM unless REUSE
-  is set, and otherwise calls `desc->desc_free`. `DMA_CTRL_REUSE` =
-  1<<6. `flags` is the second field of `struct dma_async_tx_descriptor`
-  (line 624).
-- [Phase 3] `git blame -L 160,192`: the removed lines come from
-  ae5f94cc00a7f, which `git describe --contains` places in the v5.16
-  merge window.
-- [Phase 3] `git log v7.3..HEAD` for this file and the sibling drivers'
-  files: nothing related.
-- [Phase 3] `git show bb308b27016c9`: an independent hunk in
-  `spi_ingenic_request_dma()`, not needed.
-- [Phase 3] Upstream siblings 0f6be986ad0eb and 71a77ab76e741 exist and
-  are independent.
-- [Phase 4] `b4 dig -a`: single v1 1/1. `b4 dig -m`: the thread has 2
-  messages (patch plus Mark's Applied). Vinod Koul was on Cc.
-- [Phase 4] `lei` search for stable discussion: no results (UNVERIFIED
-  whether any exists).
-- [Phase 5] `drivers/dma/dma-jz4780.c:574-598`: `terminate_all` collects
-  all lists and frees them synchronously. `virt-dma.h:185-195` shows
-  `desc_submitted` is included. `virt-dma.c:112-120` with `virt-
-  dma.h:116-129` shows `desc_free`/`kfree` is reached when REUSE is
-  clear. `jz4780_dma_desc_free()` calls `kfree(desc)`.
-- [Phase 5] `jz4780_dma_desc_alloc()` uses `GFP_NOWAIT` for both
-  allocations, so a NULL return from prep is possible.
-  `spi_ingenic_can_dma()` bounds `len` by `max_sg_burst`.
-- [Phase 5] DTs `jz4780.dtsi`, `x1000.dtsi` and `x1830.dtsi`: the SPI
-  nodes use `ingenic,*-dma` controllers, all matched in `dma-
-  jz4780.c:1106-1118`.
-- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` of the
-  upstream diff passes.
-- UNVERIFIED: the oops under slab poisoning comes from code reasoning
-  about the 0x6b pattern having bit 6 set; it was not run.
-
-I couldn't delete the scratch directory `/tmp/ingenic-dig`, which holds
-the downloaded lore thread. The safety check blocked it because it had
-become the working directory. You can remove it with `rm -r
-/tmp/ingenic-dig`.
+| Phase | Actions and results |
+|---|---|
+| 1 | Resolved the exact subject in upstream history. `git show`
+confirmed the author, committer, message and four trailers. |
+| 2 | `git show --stat --numstat` and the full diff confirmed one hunk,
+one exact-ID initializer and +2/−0. Read the `DEVICE_FLG` definition and
+table matching code. |
+| 3 | Blamed the insertion site on both trees and the flag consumer
+locally. Inspected the flag-introduction commit. Ancestry checks placed
+it in local `HEAD` and v5.19-rc1, after v5.18. Examined path-limited
+file, function and author histories, plus `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`. Read both submission
+threads, the original report, the hardware retest, Iwai’s replies and
+the separate Wave:3 submission. Direct web access failed. B4 retrieved
+the messages and the stable archive’s explicit no-results response. |
+| 5 | Semcode was unavailable. Searched local definitions and call sites
+and read USB probe, stream parsing, feedback selection, PCM operations,
+endpoint startup and sibling quirk entries. Confirmed bit 17 is
+`0x20000`. |
+| 6 | Verified `HEAD`, the Makefile version, absence of the dock ID and
+identical `implicit.c` contents. Dry-applied the upstream diff, then
+applied it to a temporary copy of the local driver. A fresh out-of-tree
+configuration was declined because the checkout was already prepared.
+Used its existing v7.3.6 build headers to compile the temporary patched
+object and verified the resulting ELF object. |
+| 7 | Read the sound maintainer entry, USB-audio Kconfig and Makefile,
+and the latest 20 path-limited subsystem commits. |
+| 8 | Cross-checked the sample counts, endpoint addresses and tested
+rate against the reporter’s messages. Local USB enumeration found no
+`0fd9:00a6`, so local verification covers compilation and code paths
+only. |
+| 9 | Checked the six requested criteria against the local stable rules,
+hardware evidence and applicability results. The verdict does not depend
+on an inferred firmware cause, untested sample rate or assumed first
+affected release. |
 
 **YES**
 
- drivers/spi/spi-ingenic.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/spi/spi-ingenic.c b/drivers/spi/spi-ingenic.c
-index adcf85bccbcc0..65a7be2c70a19 100644
---- a/drivers/spi/spi-ingenic.c
-+++ b/drivers/spi/spi-ingenic.c
-@@ -164,10 +164,8 @@ spi_ingenic_prepare_dma(struct spi_controller *ctlr, struct dma_chan *chan,
- 	cookie = dmaengine_submit(desc);
- 
- 	ret = dma_submit_error(cookie);
--	if (ret) {
--		dmaengine_desc_free(desc);
-+	if (ret)
- 		return ERR_PTR(ret);
--	}
- 
- 	return desc;
- }
-@@ -186,7 +184,6 @@ static int spi_ingenic_dma_tx(struct spi_controller *ctlr,
- 					  &xfer->tx_sg, DMA_MEM_TO_DEV, bits);
- 	if (IS_ERR(tx_desc)) {
- 		dmaengine_terminate_async(ctlr->dma_rx);
--		dmaengine_desc_free(rx_desc);
- 		return PTR_ERR(tx_desc);
- 	}
- 
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 5817f44564dd5..6dfa262ab853d 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2594,6 +2594,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_FIXED_RATE),
+ 	DEVICE_FLG(0x0fd9, 0x0008, /* Hauppauge HVR-950Q */
+ 		   QUIRK_FLAG_SHARE_MEDIA_DEVICE | QUIRK_FLAG_ALIGN_TRANSFER),
++	DEVICE_FLG(0x0fd9, 0x00a6, /* Elgato XLR Dock */
++		   QUIRK_FLAG_GENERIC_IMPLICIT_FB),
+ 	DEVICE_FLG(0x1038, 0x1294, /* SteelSeries Arctis Pro Wireless */
+ 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
+ 	DEVICE_FLG(0x1101, 0x0003, /* Audioengine D1 */
 -- 
 2.53.0
 
