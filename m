@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.162.73.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868616;
-	b=veN/vadqsR0QMOpwscg5iKEs75C7nS/AUFD7bxvj7sFNrTvKvg+FEPzcJ04SDjWlf8VT
-	 iaVk+gIGuVz/7vdgpIoP9AXCNLEpUmGHzeHKhTknZdJeyrCxmrs+YwCPBlyasLlPKjBZi
-	 5iObJu1d0WQ2k5QPAKBn9Pq9H0Z9jFv72v5WaemDEYT7WrC6rYvcCu/VH0ZqJXyomieni
-	 WRK3gBoUDeQ5h0ZdI8zNQc0f2su0LGF9CyC5MhfQ0fOa60YrmtEkycs4X7FTM8jmSsEyq
-	 x/zFVbf5U+9ZJTGX7oZMvfszPQWMEU5wGDR4s9hKnJOKIfZExGXDLFVln01FIxbLtaQ==
+	t=1797868618;
+	b=d+CMBO55+/QwNWI8jft1zR7bped6juA9Gjtpp3WGZXRPivlsDsT4SGkuuvt21lqKHNWU
+	 MKi08eMt3+6LFsmfKsVrRjlyLnOpNMN6tyVXUxJQYPu8ln/E8CkX4VpUxYziszFCLhhdh
+	 FO4NbfoDeV/Chd8ZBPpXNFiQSu/lSeaFD/aQGW/n5sqr5IWI8JjlvcdlAvO1NVh05Vj2p
+	 jQUW7nek+JCU7iUFcP+dYMIHA93PRvlPMZjrumBu/QHvd7Ku4Jg/LT4CtTZYFm9lDEF+s
+	 Cznnazna2fdnk5bb7s+nUT+CviV/k+MzFRDoY87GgqrUdbhxxZlZiuCNO4jk3lg4SLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868616;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZaoOhYNFXh1ViJS8pekJ3NQAbBEo9oA20JU/5eNk5b8=;
-	b=CRftg1rb9j16RRfKTfvZAx63IQsX02RA8xP4IUsJpt/VC4uNWyQ3rk+kS8ryGBBV5a2X
-	 u1bU+EPeY5bZ++4nzNh6BB9gxKQPxs9R/vOu0XB7ribgHB/A49f4IThYcT5edcMMPExa3
-	 5iSCEo+Kq8PyRbqgonrycKCB4dRodP2PAagg6YT7zdIaA1poxxWrlwvjcGOZJyI5QOxOR
-	 1LRRXVpp5MmW4edOL6/Ic4ORPXGXQid2oHNy+1EMAmQsNTUHJANQKwq61FHetkZLJiz+Q
-	 XERrgeCPARtDc0YHOJCuB8obvCYl8DwbO0aAi1URqYOmle5BvxHB+EHItK9g8/Yh+0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868618;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=ByBmAri25o9m67csys3wNqYYFxe4rXk63CqYqRmGo24=;
+	b=gvawTiz4QQpPHYA5LgrGFADEgMaufYEdS0JUR4qcMirGEQ0gEaEijTUeF6tHpVMwkIGy
+	 iaGAE4gGiPxOcR6X7jI8gTd5dzjw/N0WWlrL8mg76DQDxoHnQMAIX+hyBpIALrhw379L6
+	 w9oKvsfHw1tbDbS68OYf/s1addyZEM6Ocx8ZZY/FD0/kaX0dcPJmUbRkBYvJHLnOQuLAQ
+	 SV5OhMpg+qPBhJ7lXVe5ChAUCe9DvFBU5JzqY+eTixqk3pp8SdMI3u4NDYt4MKKQ4qzKC
+	 fYFPu2UQWkBIYWVyyF8rg/dEkhYF73c4LnyDcNVc+gvbXMWv0vJcTLdVMXEsrhPUZog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n5xF91wb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Om4LviD0;
+	arc=none smtp.remote-ip=35.162.73.231
+Received: from pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.162.73.231])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D2DC606A31A;
-	Mon, 21 Dec 2026 15:56:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4552D606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 15:56:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4552D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n5xF91wb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E10BC1F000DA;
-	Mon, 21 Dec 2026 15:56:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868616;
-	bh=ZaoOhYNFXh1ViJS8pekJ3NQAbBEo9oA20JU/5eNk5b8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n5xF91wbXge7TTp9En2ZA5G1eJrJTOZwPXVslVxrrkyhILJUHWE83hmRtNAtobu2V
-	 xWnu/ZrYXjeghB5oqxdleSlfOzWn1StG9bOZP36b/7cdMzBpM0cDCF5kIuXVB90mKk
-	 oixHerWqHBcjJOP+ldT2Cq8VwoGRYPwtOepHuX2M=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Zhenwen Liang <zhenwenliang@google.com>,
-	Zi Yan <ziy@nvidia.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>
-Subject: [PATCH 7.3 066/359] mm/huge_memory: order the MMF_HUGE_ZERO_FOLIO test before the huge_zero_folio load
-Date: Mon, 21 Dec 2026 16:49:26 +0100
-Message-ID: <20261221155107.544341169@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
-References: <20261221155105.993400613@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Om4LviD0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797868618; x=1829404618;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=ByBmAri25o9m67csys3wNqYYFxe4rXk63CqYqRmGo24=;
+  b=Om4LviD0S4v8tQDsNF/uWdXG0U4SlY4YuQHwJ4L+BCuuGa89szc969sQ
+   0vwa/LRZ3Y2NB0Pd2rn3U6chlcXj3yUmsq/tgHoHb0xteWSYA4b+4nvgt
+   B1rCCIrZDj9sX5v1McAmQWbHdbO13ZIxYikCkvVyPWrZ9O5Yc72/1u5Et
+   HcFDFp+xZCAQBFgvgapQnncMJcNMxVt8pPKO4lHw2Ib/SnvM2AEZAlHnm
+   l3JOywfCkOqPwUDvC34Lfx7tMUJzZbe6Kh2ltDWy5N30oM0TgUVh25WWX
+   5loQK937ZtPpUYWPNkKYOxD3v9GDpVAp5z6Rh5QCBBYTivpmdEvt+spBG
+   w==;
+X-CSE-ConnectionGUID: jVkK3z6xSguLkJJY32ebgA==
+X-CSE-MsgGUID: tr5QBsDHTh2ofzk6rZcTqg==
+X-IronPort-AV: E=Sophos;i="6.29,118,1794873600"; 
+   d="scan'208";a="37441084"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 15:56:57 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:8178]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.47.108:2525] with esmtp (Farcaster)
+ id c2a67a6e-cd6f-4485-9c73-33030950c213; Mon, 21 Dec 2026 15:56:57 +0000 (UTC)
+X-Farcaster-Flow-ID: c2a67a6e-cd6f-4485-9c73-33030950c213
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Mon, 21 Dec 2026 15:56:57 +0000
+Received: from dev-dsk-mkbund-2b-9ea2efba.us-west-2.amazon.com (10.2.100.138)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Mon, 21 Dec 2026 15:56:56 +0000
+From: Mark Bundschuh <mkbund@amazon.com>
+To: <stable@vger.kernel.org>
+CC: Mark Bundschuh <mkbund@amazon.com>, Paulo Alcantara <pc@manguebit.org>
+Subject: [PATCH 6.6.y 3/3] smb: client: handle zero DataOffset in CIFSSMBRead()
+Date: Mon, 21 Dec 2026 15:56:51 +0000
+Message-ID: <20261221155630.185939-4-mkbund@amazon.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261221155630.185939-1-mkbund@amazon.com>
+References: <20261221155630.185939-1-mkbund@amazon.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,85 +84,60 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+[ Upstream commit 5449fa133d3aa0e0fe497b1fe793496b5c8f499f ]
 
-------------------
+commit 5be5bdda5863 ("smb: client: reject out-of-bounds DataOffset in
+CIFSSMBRead()") rejects any reply whose DataOffset points inside the
+READ_ANDX header, including a DataOffset of 0. Windows sends a DataOffset
+of 0 for a read at or beyond EOF, which cifs_readv_receive() and
+SMB2_read() both accept by treating the data as starting right after the
+header.
 
-From: Zhenwen Liang <zhenwenliang@google.com>
+Handle it the same way in CIFSSMBRead() rather than rejecting it, and
+keep the check that DataOffset + DataLength lies within the received
+response.
 
-commit 09462829c7cb71d458fe3214fbf169e15c031adf upstream.
-
-With CONFIG_PERSISTENT_HUGE_ZERO_FOLIO=n, mm_get_huge_zero_folio() tests
-MMF_HUGE_ZERO_FOLIO with a plain test_bit() and then loads
-huge_zero_folio, ordered only by a control dependency.
-
-A reader can see the flag set by another thread of the same mm and still
-load a stale huge_zero_folio value.
-
-If that value is NULL, the fault falls back to a normal page. But the
-stale value can also be an old huge zero folio that the shrinker has
-already freed:
-
-    faulting thread                 other CPUs
-    ===============                 ==========
-    loads huge_zero_folio early
-                                    shrinker frees that folio
-                                    sibling thread installs a new one
-                                    and sets MMF_HUGE_ZERO_FOLIO
-    sees MMF_HUGE_ZERO_FOLIO
-    maps the freed folio
-
-The faulting process then maps a freed page, through which it can
-read whatever data the page gets reused for.
-
-Add mm_flags_test_acquire() and use it for this test; it pairs with the
-full barrier of mm_flags_test_and_set().
-
-Fixes: 6fcb52a56ff6 ("thp: reduce usage of huge zero page's atomic counter")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261130125301.211855-1-zhenwenliang@google.com
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-[ david: adjust description ]
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 5be5bdda5863 ("smb: client: reject out-of-bounds DataOffset in CIFSSMBRead()")
+Cc: stable@vger.kernel.org # 6.19.x
+Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ - 83bfbd0bb902 ("cifs: Remove the RFC1002 header from smb_hdr") is not
+    backported because it reworks SMB1 framing in 19 files, so the
+    DataOffset bounds account for the 4-byte length in rsp_iov.
+  - Context differs due to commit: f80ac7eda1cf ]
+Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
 ---
- include/linux/mm.h |    5 +++++
- mm/huge_memory.c   |    6 +++++-
- 2 files changed, 10 insertions(+), 1 deletion(-)
+ fs/smb/client/cifssmb.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -961,6 +961,11 @@ static inline bool mm_flags_test(int fla
- 	return test_bit(flag, ACCESS_PRIVATE(&mm->flags, __mm_flags));
- }
+diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
+index 15ba7c779802..9696d19316aa 100644
+--- a/fs/smb/client/cifssmb.c
++++ b/fs/smb/client/cifssmb.c
+@@ -1462,6 +1462,9 @@ CIFSSMBRead(const unsigned int xid, struct cifs_io_parms *io_parms,
+ 		data_length += le16_to_cpu(pSMBr->DataLength);
+ 		*nbytes = data_length;
  
-+static inline bool mm_flags_test_acquire(int flag, const struct mm_struct *mm)
-+{
-+	return test_bit_acquire(flag, ACCESS_PRIVATE(&mm->flags, __mm_flags));
-+}
++		if (data_offset < sizeof(*pSMBr) - 4)
++			data_offset = sizeof(*pSMBr) - 4;
 +
- static inline bool mm_flags_test_and_set(int flag, struct mm_struct *mm)
- {
- 	return test_and_set_bit(flag, ACCESS_PRIVATE(&mm->flags, __mm_flags));
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -401,7 +401,11 @@ static void __init huge_zero_shrinker_ex
- 
- struct folio *mm_get_huge_zero_folio(struct mm_struct *mm)
- {
--	if (mm_flags_test(MMF_HUGE_ZERO_FOLIO, mm))
-+	/*
-+	 * Paired with the full barrier of mm_flags_test_and_set().
-+	 * The flag implies huge_zero_folio is visible.
-+	 */
-+	if (mm_flags_test_acquire(MMF_HUGE_ZERO_FOLIO, mm))
- 		return READ_ONCE(huge_zero_folio);
- 
- 	if (!get_huge_zero_folio())
-
+ 		/*check that DataLength would not go beyond end of SMB */
+ 		if ((data_length > CIFSMaxBufSize)
+ 				|| (data_length > count)) {
+@@ -1469,8 +1472,7 @@ CIFSSMBRead(const unsigned int xid, struct cifs_io_parms *io_parms,
+ 				 __func__, data_length, count);
+ 			rc = -EIO;
+ 			*nbytes = 0;
+-		} else if (data_offset < sizeof(*pSMBr) - 4 ||
+-			   (size_t)data_offset + 4 + data_length > rsp_iov.iov_len) {
++		} else if ((size_t)data_offset + 4 + data_length > rsp_iov.iov_len) {
+ 			/* check that the data lies within the received response */
+ 			/* (DataOffset is relative to Protocol, past the 4-byte length) */
+ 			cifs_dbg(FYI, "%s: bad data offset %u length %u for response of %zu\n",
+-- 
+2.39.5
 
