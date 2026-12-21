@@ -1,61 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797852836;
-	b=M3zED7h2Ejmf+W3ni4InD1QyKmG/Zm0j3CrmcVdrsKZOemj/Q0NUr59snP12mwUWFDlq
-	 RlWDnFfI9wWU907ctkG0cvtR63ovIEgk2mlw9B+Src6V8crOiWDrRXUFJsFXbQT8n1QEc
-	 mrMTNj/JvaJZZQuCvdg8ab6BNxyH1T4DJWgzTOHpQiIuz+BCc5V+AJRm/Q1esxZjlwbdj
-	 dXNCoT01omAAN0Cti3mcZxn6C13mOsp8NTKYOYzvdAK6UyWflgzDceiCjeYvHeDT94jiE
-	 p1VQSUsxK8d1Ie4O2Xqg1V3nuGAfTBQazzdVCw9ajayiP1V3zbnfGmO5pzDVmZGIoDA==
+	t=1797853080;
+	b=IArGccS+oUAx/mJ7W2aRdQvpq0Dj3oLUW9yPNhMFYGyOXUwdW92YRw9wJd/aRHf/2yhc
+	 i5upsIvaODhqWlHDhKG3r0WcVj5plVWeAO2gPqoH2AUTpvGs7dsLjy7/H4Ql0GJf4eBaB
+	 4mJGIspps1OxeQRZPqEep+mmcFaJId4CoZjCzJWPx5E23fSuOLvki05vJtbdG0bO5V+s9
+	 eBEHxXvVt7kBM6cNVEkZ6PhFIx1MDmvvuJYclZniHtAYebg63SSDLyhOij5LSzg2IY1Yk
+	 1v5NGub1cFXJEF7ofi4Vyb0lH32pdyJxPuhxvyD3WX6Wq/ooNPLHGM3WxHbNLd62esg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797852836;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=jlHt4fgqShAgFFqX8QDQL+dwtDOUgreA1jk57rkdqck+KO6LPx7Ad+0pxZV5JwDaQRUi
-	 TNLfEVgbTvdwM9XA8BfG699OEASvamcuJ2mv55HpFvaXeZhHaLKlzQI4i9Axf/n2IUMQS
-	 c2oaNtXMLJF4raxnEKfHCrOnzi9gDr7CW6q02++TdialpYE3a2+VXUXpGhbrCvtDu0ALQ
-	 7AHwHBS4F5nIvXOZqIPi7VWD7YDOQIQslAK1+vVbylUpYimib0vxjTgUABgM+WK/1Tvdz
-	 bpaYNH/oBGmdwp62F7O90t604NIa0fTef6Ub/bd2Mi6k8izIjyVDGp8kCo14FnNepyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797853080;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1sJ9A5+/ONVv36G2/ViywGwtngi48vpve4My8wDmftY=;
+	b=NHvQCqXo1C20impm0l497A3w5Jgr8gYvd9p4PSXvAO9ZI/vLb0LAtQbf0M/6zvXBsyTY
+	 PUUVjr071Jibni+2Os6D7XQSiLNnqDKHt/V7FmyJdo5STE4QvDQlfY/s5gm4njs8QRLPP
+	 wd8GGGLAEUGnTBwgsLPqiCs8DhVwK2/ytCCKypUCT4FsA9IDw34tXqJDg3k0nU85gQ/sh
+	 /SsLVOjR1iJV28Z42+37NUnzs9JLrKxUdjRdXeARepE2jYRLJ4RHnp/HCiInbKqmydP8C
+	 Bfj3C8QV/7p5s9EhobHlV2yTlfF3SydZppx+Qjua01svOwf9MGAOTjrIGU9YlVElH4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJeiDdiU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=nUbfkUee;
+	arc=none smtp.remote-ip=115.124.30.133
+Received: from out30-133.freemail.mail.aliyun.com (out30-133.freemail.mail.aliyun.com [115.124.30.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86033606A69B;
-	Mon, 21 Dec 2026 11:33:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E69606A31A;
+	Mon, 21 Dec 2026 11:37:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E69606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJeiDdiU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75CA81F000DE;
-	Mon, 21 Dec 2026 11:33:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797852836;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DJeiDdiUlz6jNWfBZ3glLnlaGa/XQN4NRrTQqyWK+S3hNIlk79ZymlSp2ej67JSTJ
-	 pXgTKGdKZPBSJfGMtoQd/x9FMpVdnyHOsn7GpfGxDlUC5ZuG8a+J3V1rAcL0Z9R8w0
-	 4in6lMQjnz4ancvEENgt9mzbinuL5dKKtQS9smw5UaZKRR1qWzKx68Mi2oSEdAmIRa
-	 lVrCvnmuW28ELq8SMIqGSN/+LngzD3LDAJaLkHNcxDYJWb071W/ysTkhlllKt0u+wU
-	 IBSvyIg4kTEmbMQusDuTXlWkUKeqGKfLPYsRV0uWVGUJdHbZcaXoSwKMn5PiLyGLGi
-	 sMSC8BV0yK40Q==
-From: netdev-bot+sinfo@kernel.org
-To: l1za0.sec@gmail.com
-Cc: aconole@redhat.com, echaudro@redhat.com, i.maximets@ovn.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, netdev@vger.kernel.org, dev@openvswitch.org,
- linux-kernel@vger.kernel.org, Yihe Zhang <l1zao@zju.edu.cn>,
- stable@vger.kernel.org
-Subject: 
- Re: [PATCH v2] net: openvswitch: only export ND data for zero ICMPv6 code
-Date: Mon, 21 Dec 2026 11:33:54 +0000
-Message-ID: <179785283498.382735.3126917876145801492@kernel.org>
-In-Reply-To: <20261221112817.585657-1-l1za0.sec@gmail.com>
-References: <20261221112817.585657-1-l1za0.sec@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=nUbfkUee
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797853071; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=1sJ9A5+/ONVv36G2/ViywGwtngi48vpve4My8wDmftY=;
+	b=nUbfkUeeFo4+uYDM/eixiwSaGZwMZkyaS+eyKwJwy7IA2j5mu4bC1samPmssJ61QwmcFjc5I/g5C3AjlNjgG35a+iwrJ5j7PzD9xuSohtMliuETkr/LkWvEm8pyv5BtwqokwlicWU3A/OxDIOtMeLclgOGg52M71fUl5PTfdMn8=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033032031034;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XHrqj3L_1797853056;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XHrqj3L_1797853056 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 21 Dec 2026 19:37:50 +0800
+From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+To: joro@8bytes.org,
+	vasant.hegde@amd.com,
+	suravee.suthikulpanit@amd.com,
+	will@kernel.org,
+	robin.murphy@arm.com
+Cc: iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Guanghui Feng <guanghuifeng@linux.alibaba.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] iommu/amd: Flush the full domain ID space in amd_iommu_flush_tlb_all()
+Date: Mon, 21 Dec 2026 19:37:08 +0800
+Message-ID: <20261221113708.2727944-1-guanghuifeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,22 +65,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi!
+last_bdf is the largest DeviceID (BDF) of a PCI segment, but DomainIDs
+are software-assigned tags from a global IDA. Commit a3cf6ab35751
+("iommu/amd: Flush upto last_bdf only") applied this DeviceID bound to
+the DomainID loop in amd_iommu_flush_tlb_all(); the DTE and IRT loops
+are indexed by DeviceID and remain correct. iommufd can allocate
+paging domains attached to no device, so DomainIDs can exceed last_bdf.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+On IOMMUs without IASup, amd_iommu_flush_all_caches() falls back to
+per-domain invalidation. A kdump kernel reusing the old device table
+never disables the IOMMU, so its TLB may hold entries for DomainIDs
+above last_bdf that no DTE references (e.g. a crash in detach_device()
+between clearing the DTE and flushing the domain). The loop misses
+them, and reusing those IDs lets DMA hit stale translations.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Restore the full ID space scan, as before the offending commit. The
+sweep runs only on hardware without IASup, once per IOMMU init or
+resume; IASup-capable hardware uses a single INVALIDATE_IOMMU_ALL,
+and IVRS tables with DEV_ALL entries already set last_bdf to 0xffff.
+The DTE and IRT flushes keep the last_bdf bound. Also fix the stale
+comment: the function is called during IOMMU initialization and resume.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Fixes: a3cf6ab35751 ("iommu/amd: Flush upto last_bdf only")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+---
+ drivers/iommu/amd/iommu.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
+index 0f04013f590d..303e056b7bfe 100644
+--- a/drivers/iommu/amd/iommu.c
++++ b/drivers/iommu/amd/iommu.c
+@@ -1536,14 +1536,19 @@ static void amd_iommu_flush_dte_all(struct amd_iommu *iommu)
+ 
+ /*
+  * This function uses heavy locking and may disable irqs for some time. But
+- * this is no issue because it is only called during resume.
++ * this is no issue because it is only called during IOMMU initialization and
++ * resume.
+  */
+ static void amd_iommu_flush_tlb_all(struct amd_iommu *iommu)
+ {
+ 	u32 dom_id;
+-	u16 last_bdf = iommu->pci_seg->last_bdf;
+ 
+-	for (dom_id = 0; dom_id <= last_bdf; ++dom_id) {
++	/*
++	 * DomainIDs are allocated independently of DeviceIDs, and a kdump
++	 * kernel may inherit stale TLB entries for any DomainID, so the
++	 * entire ID space must be invalidated.
++	 */
++	for (dom_id = 0; dom_id < MAX_DOMAIN_ID; ++dom_id) {
+ 		struct iommu_cmd cmd;
+ 		build_inv_iommu_pages(&cmd, 0, U64_MAX,
+ 				      dom_id, IOMMU_NO_PASID,
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.43.7
+
