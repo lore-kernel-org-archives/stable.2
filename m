@@ -1,95 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797874334;
-	b=JP9pNRJX/8olAi4NdjG1aaaFTQ/LiaH3nrZTHDXHtu8D3j1hj9x7bFEet/9o9lUsJGHa
-	 U5tNLagT1swmwbRPhIJKf+ZrrY2XxiHohxNSoJVcvBhj7EAAKYp7Qp+6Fen9jT8cpi+OB
-	 RW1//LiGbv1iCeJk09eo7+4VQ1LPEMSii9Nn13KdX9FYwY1KX29JD1+LDlcemayK9dbNt
-	 FHUrquqqQWWMBW7GR5lM9ibbfc7LI+LQoD/q/o+4WGtniYUAlQdFVmbfI9/i/t+JvluZT
-	 E2qLJPwh6oKrQrNwVXva+lS42WGKGT0fQtoWGmdZzcbMdTn+w9jKazRJXFd2ai/ToqQ==
+	b=QlTTpJ73cBdQyhlhheuhxszoGlYt3nSuEXNWpP1LyjUeVkIjKjFsSUttfn4CnkVVZ8JV
+	 RFy33jC1PVCQdBak4iySrmPJd2yD96r36+V3ZkgeB8jFEa56fY5xKJNHTZMT7TR8jo8mB
+	 7ZJtI+adaMbborPnMF0fYyTnixWLcYcbvTijOxpk9aHluJh1bZnH1DjW866t+W8nJe6xn
+	 wI5NDz9AxRvr3wh1kf/P/6d13h1xhFDxIyzuVSNF5cpwq9yMO2oCu0SkFpZ+9ajo74DzM
+	 ykyzOTukX0UIgpZAFogzY6sCbLco97sR2PNtGsCmQhlTm0/3irZn75vTdDLFpyVKYVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797874334;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4tziA80OdGKW2ugGBBCM2hNwbT6twYqIY5J4ErGDn3o=;
-	b=zUoenHl4hQJMpalepNVT3rjOABZSywsLH1wUcNKipKxWhjnqvvMnzj2eOqBckcq4dHDw
-	 n7lZVVnp8NqaZfed+xYRGYp82lkris7XFdoi7LW3LTrGN8X1XuxL/wKr77cNsU1ZyUkUS
-	 lPmtiacjJS6QQNe5xwSao+Oq7VrE2joXksnn7L9QvKs0b0HY5d5wRdiQ/K3/qjJlcUt35
-	 IV5AOW7C1UEFTouAcMxHu5NrKJXAlIUjXJv91FM8VlemVT17u+xsXGr4VyRQQ5T7qY+GF
-	 PJm8OHhKHvT6mYOvheLAl59O4SeoZCds0NLFnTASQBiGFsxyq5pYYpwCWiaIVj04NIg==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=681pM895WQwf13WlcxDz8uLs/gOeXELMVz1TXC3QCWY=;
+	b=40FuZXIJjFZ7o8CK28iuAL5ByGPaaryZPlhqcnMinm7twZNC+SthfOY2dTB0sJnVQT0i
+	 VvK6x+r7DPzGSsnxsIzzT5MO26IMgnz89gI35ecgFcliRmxdI6OKj7/Z/UpEATp8KIY9r
+	 2AK9D0BpjBFSTDQ/r6AaI1C6yrIa6aGe1hTdkB2yCm4hh4XlJCh9p0AYSpoj8FoGsW9Uy
+	 DkgwWWlyS7iiiO3uTdRmr6lTvuZ9o6AEs/27/tnxc/5wMOOeFDD5/ftmRqySu1Pi/0KYK
+	 eRI2Mp8YctMNZ2ONlhZGDx1KwzpSVkkSdJcw0uCfMEQXhBbanLf29smJ14lAXs8Iu6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lD3X8YwX;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7DmgPGn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38BBD6108EF7
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 17:32:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38BBD6108EF7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7042606A675;
+	Mon, 21 Dec 2026 17:32:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lD3X8YwX
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so129305e9.1
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 09:32:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797874332; x=1798479132; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4tziA80OdGKW2ugGBBCM2hNwbT6twYqIY5J4ErGDn3o=;
-        b=lD3X8YwXX5JhJnbr5spX6J/XlYfyCCMpjxtzkqBtiHx5jSCeNb9MW+nD23kdweBSVD
-         IWMenMuvstIxnVCCPNv6Jhir7Ej5lD8wPtHCBHp7ZPrpWxRPA407QQXan4QrGm755KVX
-         dS0a7DFpMClHTvPFGTwFqdVXlk+P220V48uWp8lrj0n819q80VpVOxooDBDEi+/9qbND
-         kEs0btbAlxe9+f/xH2hZPb0D3TIUJtcmDwQY6OkcILPEOlDdh8Ihhro5yx/a7XBIdny8
-         9m3NDZe+OQeGCLXBsxgLjg2WLkDnee9bDsA72mtc7HTKHtAgT4Lb/qFUZeAxOx0p40uG
-         fcJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797874332; x=1798479132;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4tziA80OdGKW2ugGBBCM2hNwbT6twYqIY5J4ErGDn3o=;
-        b=vpdizgvRhitmvamHVq+Kw5jR7oJbc8tN7DMbX7Rp9VB+oy1j+MXZEhXjndxv0WVt0h
-         RH5LJTDXsWKa+0/4+xLPz+kY7c4ulBsGHdRb7HfWcKLHf/MqS0+dsZzMa6YfoeOLAV/W
-         ewhwG9jpQOzaIUBX55w6qNnzgnMcNH31HbUERRNgI0y9lbS3Z/6M7XhHAdxv90NhI0AC
-         0QG4h+MlTk4/FqYGVs4aaR2kOPo3zDVTM7yGSNRE5ouySQcM+xfqVTykLy1zyFapr5ej
-         woTa+NG2qmasp29Qp/eRudRLCFEB4eZOFDQIr0Ckhpz88/tvEbWe4vYQLvKkpejeXRAF
-         slOQ==
-X-Forwarded-Encrypted: i=1; AL+hErGZbx++HLCBsEOWMxIL1WNXW3OTHzjXFQ6iu92vcWG8S9O3TCVWoMxgOsnOshZmbABZmCE4/+U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGadcwCoU4nvxksWY75T5XMxiePiSdSAkshcpfSOwFKO9K0xtJi
-	AGARO6NTw47qeJ/X+Rn+wLdVjHev+d2RdZX53nbqjRxllsZh2na9FjIT
-X-Gm-Gg: AZFdTZe5LRIKtF1Zm6WBbgT0fpC6+maxaSanov6DKAGf8HGMuiOB35DOc4DmxYwB9cJ
-	Iq3NajYvOf7UGOcGavWgdVYM5CNcMYhifILxmOYnDyxt9EvUlCNCciSb1kfhjt5kmmxwVDH2Scw
-	YRWKBpL0HUmok9xhdeR6P7bVo3Mtrp3v5JU4/Xyx1IW0VPjnoAh/e1t63y/ALgZfB7+153iWPRl
-	6mCCWYnyimHsI3uyRpRHTc1oQmOtgYP57PAA69Aih3Ss2RZ7UnxQ/vGUxIKcktD7v7wTkSuvJry
-	5SoRHE4pWbB5Pcab13SAklBskCR8anv5AJxqkpKKZrQOObcN6WmwFW5uPdMTgxG+ySTcL4wSpOB
-	SNEaxxz0EKvjOLqZjpQ8UOE6Af7tsQdkTFo0n5ECH/itwl5aH7Q6AWU0kFWvPMeZxFheMF7y2LK
-	pMstZUL3BEb7TeRnv6EVhaWEY7CVb3oVCCoLEMZ7EeouKbWSGLUTof2X+Yb30KLe7KWcGmxmhF2
-	TKO/EnY+xqBSlmhkrXQpZ69VWVCRiLI/bWRaBwFsNo8uAwawE/MjoSjPkE28uv4hJNnVlVcNAT+
-	zcTfTH9kyLc4Impa4K28bpsrIrPxHqUj0K8sVwK7KDgGuPKlFvKHlPDE/DB6CGaXcL3E2ZTPWX7
-	/Ygba/0h9FlB8X5OJ7hjQLCzLeeGYpkY04yQka68=
-X-Received: by 2002:a05:600c:698c:b0:4bd:b787:3d6c with SMTP id 5b1f17b1804b1-4bdb7873e21mr106277585e9.12.1797874332265;
-        Mon, 21 Dec 2026 09:32:12 -0800 (PST)
-Received: from JakeStone ([72.251.215.29])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm902153f8f.26.2026.12.21.09.32.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 09:32:11 -0800 (PST)
-From: JakeStone594 <bsnmyt594@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Chris Lew <christopher.lew@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	JakeStone594 <bsnmyt594@gmail.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7DmgPGn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 469A91F00AC4;
+	Mon, 21 Dec 2026 17:32:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797874334;
+	bh=681pM895WQwf13WlcxDz8uLs/gOeXELMVz1TXC3QCWY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=E7DmgPGnShBcTewrGi6DQW1BJLyuTuV5vKAKuKWTxFAMccBAVCtc0gEqFhKw6dYNy
+	 MVCD0KTZq4oQrBeMuNbEyIn2PPVoSDMWRLNjciLJGzQfYL1a90rOY8c0940tm4ZkIw
+	 5eVcF5xaaLXw00MWE6LbiGGN2zx7wm/icXKoFaQAA+SNxOfaA6bTt7QfzDORHq7YFn
+	 JD5YKUoeVzJ0naxJUDWDdWZk6iXB97IsT3fXpjwNzCEjSfiCbWnCqoemHXrrgSwoue
+	 Z8Z7kxVP182ZYPsCM93h7mLN9ATIq6ujgF8fodsiiCwmRMfvqk/dWsEZDYu/xsCsCQ
+	 McA0LJHSvrSsw==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Subject: [PATCH] soc: qcom: qmi_encdec: bound decoder reads by the remaining input
-Date: Mon, 21 Dec 2026 19:30:15 +0200
-Message-ID: <20261221173015.381607-1-bsnmyt594@gmail.com>
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: tlv320aic31xx: Register regulator notifier from the I2C probe
+Date: Mon, 21 Dec 2026 11:58:40 -0500
+Message-ID: <20261221171316.1184659-605-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,279 +66,353 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qmi_decode() walks the receiving driver's element table and reads what
-the table and the lengths found in the message dictate. It does not
-check each read against how much of the message is left. The loop
-condition guarantees one byte. A pass of the loop may then read a
-three-byte TLV header, a one- or two-byte array length, the basic
-elements themselves (their count times elem_size bytes), or a struct or
-a string out of tlv_len bytes, where at the top level tlv_len comes
-from the message and is not compared with the input. A message that
-ends early can be read past its end, and what is found there is then
-copied into the decoded structure handed to the client driver.
+From: Chancel Liu <chancel.liu@nxp.com>
 
-Bound each read where it is made:
+[ Upstream commit 10e2ccaae4971fa1812b40d37d7d6ed3fcfb9102 ]
 
- - qmi_decode_basic_elem() takes the number of input bytes left and
-   returns -EFAULT if the read does not fit; all its callers pass it;
- - a TLV header is only read when three bytes are left;
- - a struct or a string is refused when its tlv_len exceeds the input
-   left, which also covers "tlv_len -= data_len_sz" wrapping when a TLV
-   is shorter than its own array length field;
- - the characters of a string are bounded by tlv_len less its length
-   prefix;
- - qmi_decode_message() refuses a buffer shorter than a QMI header.
-   qmi_handle_message() already drops such packets, so this only
-   protects other users of the exported function, of which the tree
-   has none.
+aic31xx registers its regulator disable notifiers from the ASoC
+component probe, but the associated devres cleanup is tied to the
+underlying I2C device.
 
-The length of a top-level TLV is deliberately not compared with the
-input for basic elements. The existing code decodes messages whose TLV
-length does not match the element it carries, and this change keeps
-decoding every message that was decoded from within its buffer, with
-the same result. A message the old code read past is now refused, with
-one of the new rate-limited messages and the existing "failed to decode
-incoming message" line: a transaction waiting for it completes with the
-error, and a message meant for a handler is dropped without the handler
-being called. Some messages that already failed now fail with -EFAULT
-instead of another error code.
+The notifiers are only mishandled when the sound card is unregistered
+and re-registered while the I2C device stays bound. On that path the
+component probe runs again and re-registers the same notifier_block on
+the still-registered regulator notifier chain and corrupts the chain.
 
-Qualcomm's downstream msm-4.14 kernel has carried similar bounds since
-2023 ("soc: qcom: qmi_encdec: out of bound check for input buffer").
+Move the notifier registration to aic31xx_i2c_probe() so it runs once
+per I2C device bind, right after the supplies are requested there.
 
-Kernels up to v6.19 need adjustments. Older kernels lack more of this
-file's history; in v6.17 to v6.19 it lacks exactly these three commits:
-
-  commit 5a6d033c4905 ("soc: qcom: check QMI basic element error codes")
-  commit d9c83903be08 ("soc: qcom: fix QMI encoding/decoding for basic
-  elements")
-  commit fe099c387e06 ("soc: qcom: preserve CPU endianness for
-  QMI_DATA_LEN")
-
-The first added the error checks after the basic-element reads, which
-the new -EFAULT return of qmi_decode_basic_elem() relies on; the other
-two rewrote lines that this patch changes or carries as context. The
-third also makes the encoder read a 32-bit length from the client's
-structure, so a kernel that takes these three also needs
-commit da994db94e60 ("remoteproc: sysmon: Correct subsys_name_len type
-in QMI request"), which changed sysmon's 8-bit length field to match.
-
-Testing: on UML x86_64 with generic KASAN, a KUnit test that decodes a
-short message from an exact-size buffer reports a slab-out-of-bounds
-read in qmi_decode_basic_elem() without this change and passes with it.
-In userspace, the file was compiled unchanged, before and after this
-change, against stub headers and run on 21.9 million generated messages
-(well-formed, truncated, with a byte or a TLV length altered, with bytes
-removed or inserted, with an unknown TLV added, with TLVs duplicated or
-swapped, and random), each message and each destination placed against
-an inaccessible page. Where the old code succeeded without reading past
-the message (14.3 million) the new code returns the same value and the
-same decoded structure; where the old code returned an error (4.7
-million) or read past the message (2.9 million) the new code returns an
-error. The new code never faulted, and a build of it under
-AddressSanitizer, run on 4.9 million of these messages in exact-size
-buffers, reported nothing. The element tables were written for the test,
-not taken from in-tree drivers, and the host was little-endian.
-Compile-tested with W=1 on x86_64 and i386 (COMPILE_TEST), on arm64
-(defconfig) and on UML x86_64.
-
-The problem was found with the help of an AI assistant (Anthropic's
-Claude), and Claude Mythos 5.1 and 5.2 wrote this patch, its
-description and the tests.
-
-Fixes: 9b8a11e82615 ("soc: qcom: Introduce QMI encoder/decoder")
-Cc: stable@vger.kernel.org # see patch description, needs adjustments for <= 6.19
-Signed-off-by: JakeStone594 <bsnmyt594@gmail.com>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260913101531.2787654-4-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-The file is the same in v7.0, v7.1, v7.2, v7.3, v7.4-rc7 and v7.4, and
-in the stable releases 7.0.14, 7.1.13, 7.2.15 and 7.3.7, so this
-applies to them as it is. On v6.17, v6.18 and v6.19, and on 6.18.66,
-the three commits listed above, applied in that order, give that same
-file, and this patch then applies there too. That was tried by applying
-the patches; nothing was built or run on those kernels except v7.4-rc7,
-and stable releases newer than these were not looked at. linux-6.18.y
-has had the backport of da994db94e60 since 6.18.19. linux-6.12.y,
-6.6.y, 6.1.y, 5.15.y and 5.10.y have other versions of the file. For
-them, or if the three commits are not wanted in 6.18.y, I can send a
-backport.
 
-The KUnit test and the userspace reproducer are not posted:
-Documentation/process/security-bugs.rst asks that reproducers are not
-shared publicly. They go to the maintainers in a separate message.
+LLM Generated explanations, may be completely bogus:
 
-The tests ran on x86_64 only. For arm64 the patch was compiled, not run,
-and nothing was run on Qualcomm hardware.
+**Backport `10e2ccaae497` to the checked-out Linux v7.3.6 tree.** When
+the sound card rebinds while its I2C codec stays bound, the driver tries
+to register the same regulator notifier twice. On this tree, the
+notifier core warns and returns `-EEXIST` before modifying the chain.
+ASoC propagates that error and the sound card fails to register. This
+loss of audio is sufficient grounds for the backport. [Notifier
+duplicate check](/home/sasha/linux-cve/kernel/notifier.c:17) · [Card
+bind error path](/home/sasha/linux-cve/sound/soc/soc-core.c:2063)
 
- drivers/soc/qcom/qmi_encdec.c | 71 +++++++++++++++++++++++++++++------
- 1 file changed, 60 insertions(+), 11 deletions(-)
+### Phase 1 — Commit message
 
-diff --git a/drivers/soc/qcom/qmi_encdec.c b/drivers/soc/qcom/qmi_encdec.c
-index 28ce6f130b6ac..a605face83a5b 100644
---- a/drivers/soc/qcom/qmi_encdec.c
-+++ b/drivers/soc/qcom/qmi_encdec.c
-@@ -508,6 +508,7 @@ static int qmi_encode(const struct qmi_elem_info *ei_array, void *out_buf,
-  * @buf_src: Buffer containing the elements in QMI wire format.
-  * @elem_len: Number of elements to be decoded.
-  * @elem_size: Size of a single instance of the element to be decoded.
-+ * @src_len: Number of bytes of wire format available at @buf_src.
-  *
-  * This function decodes the "elem_len" number of elements in QMI wire format,
-  * each of size "elem_size" bytes from the source buffer "buf_src" and stores
-@@ -516,13 +517,24 @@ static int qmi_encode(const struct qmi_elem_info *ei_array, void *out_buf,
-  * function returns the number of bytes of decoded information.
-  *
-  * Return: The total size of the decoded data elements, in bytes, on success or
-- * negative errno on error.
-+ * negative errno on error. -EFAULT if @src_len is less than
-+ * @elem_len * @elem_size.
-  */
- static int qmi_decode_basic_elem(void *buf_dst, const void *buf_src,
--				 u32 elem_len, u32 elem_size)
-+				 u32 elem_len, u32 elem_size, u32 src_len)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ASoC: tlv320aic31xx`. Verb `Register`. The
+intent is to register regulator disable notifiers once per I2C bind. |
+| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`, `Link:
+https://patch.msgid.link/20260913101531.2787654-4-
+chancel.liu@oss.nxp.com`, and `Signed-off-by: Mark Brown
+<broonie@kernel.org>` are the complete trailers. There are no reporter,
+tester, reviewer, acknowledgement, `Fixes`, or stable Cc trailers. |
+| 1.3 Body | The author identifies a mismatch between component-probe
+registration and I2C-device cleanup. The message claims chain corruption
+on card rebind. It gives no affected version or codec-specific trace.
+The local code establishes the warning and failed card bind. |
+| 1.4 Hidden fix | This is a lifecycle fix. Moving the loop changes how
+often the driver registers a persistent notifier block. |
+
+### Phase 2 — Diff
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/codecs/tlv320aic31xx.c`, with 14
+insertions and 16 deletions across two functions. |
+| 2.2 Hunks | `aic31xx_codec_probe()` loses the notifier loop and its
+loop index. It still sets up the regcache, controls, widgets, and output
+voltage. `aic31xx_i2c_probe()` gains the loop immediately after
+successful supply acquisition. A registration error is logged against
+the I2C device and returned before the component is published. |
+| 2.3 Mechanism | Each of the six notifier blocks lives in the I2C
+driver's private data. Managed registration attaches cleanup to the
+regulator consumer device, which is the I2C device. Card teardown clears
+the component's card association while those registrations remain live.
+|
+| 2.4 Quality and risk | The callback uses the private data, optional
+reset GPIO, regmap, and device, all initialized before the new
+registration point. It can handle a disable event before component
+probe. Reverse devres release order removes successful registrations
+before releasing the supplies, including on partial I2C probe failure.
+[Callback](/home/sasha/linux-cve/sound/soc/codecs/tlv320aic31xx.c:1199)
+· [Managed registration](/home/sasha/linux-
+cve/drivers/regulator/devres.c:646) · [Devres release
+order](/home/sasha/linux-cve/drivers/base/devres.c:540) |
+
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | `e00447fafbf7` introduced the loop in v3.15 and
+paired it with explicit codec removal. **`0bb423f2eaaf` introduced the
+mismatch in v5.1** by switching to managed registration and deleting the
+component remove callback. Both commits are ancestors of local `HEAD`. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. The diff of
+`0bb423f2eaaf` independently establishes where the lifetime changed. |
+| 3.3 File history | Recent local changes include firmware cleanup
+(`e420e87ddc9a`), I2C ID initializers (`910714d4e79b`), and DAPM updates
+(`1ddafb83a431`). The registration loop remains in component probe. |
+| 3.4 Author | Chancel Liu has prior ASoC work in `fsl-asoc-card`,
+`fsl_sai`, and codec drivers. The local `MAINTAINERS` lists signatory
+Mark Brown and Liam Girdwood for ASoC. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:25662) |
+| 3.5 Dependencies | The change reuses the existing notifier API,
+callback, private data, supply array, and I2C probe. The other five
+series commits touch different codec files. This patch stands alone. |
+
+### Phase 4 — Mailing lists
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
+patch 3/6. `b4 dig -a` found v1 only. Mark Brown acknowledged applying
+the series upstream. The retrieved thread contains no objection, change
+request, or stable nomination for patch 3. [Original patch](https://patc
+h.msgid.link/20260913101531.2787654-4-chancel.liu@oss.nxp.com) ·
+[Maintainer reply](https://lore.kernel.org/all/178939428864.1239410.2921
+15422550832572.b4-ty@b4/) |
+| 4.2 Review | `b4 dig -w` confirmed both ASoC maintainers, `linux-
+sound`, and `linux-kernel` were included. Charles Keepax reviewed
+patches 1, 2, 5, and 6. His replies do not cover patch 3. |
+| 4.3 Bug report and testing | The commit link leads to the submission.
+The cover letter reports a duplicate-notifier warning and identifies
+**WM8962** as the codec tested. I found no TLV320AIC31xx hardware test,
+separate user report, or affected-user count in the thread. [Author’s
+cover letter](https://lists.openwall.net/linux-kernel/2026/09/13/380) |
+| 4.4 Series context | WM8962, WM8995, and TLV320AIC3x had related
+notifier fixes. CS42L52 and CS42L56 had beep-device lifetime fixes. None
+supplies code required by this patch. |
+| 4.5 Stable discussion | An exact-subject stable archive query returned
+“No results found”. A broader codec/notifier query returned 33 messages
+and yielded no discussion specific to this fix. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The two modified functions are `aic31xx_codec_probe()`
+and `aic31xx_i2c_probe()`. `aic31xx_regulator_event()` is the existing
+callback whose timing changes. |
+| 5.2 Callers | The I2C core dispatches the bus probe through
+`i2c_driver.probe`. ASoC dispatches the codec probe through
+`snd_soc_component_probe()` during card binding. These are driver and
+card lifecycle paths. [I2C dispatch](/home/sasha/linux-
+cve/drivers/i2c/i2c-core-base.c:593) · [ASoC
+dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:328) |
+| 5.3 Callees | `devm_regulator_register_notifier()` calls
+`regulator_register_notifier()`, which uses the blocking notifier chain.
+An identical block produces `WARN` and `-EEXIST` before either link
+assignment. The codec probe returns that error. [Regulator
+core](/home/sasha/linux-cve/drivers/regulator/core.c:5279) · [Notifier
+insertion](/home/sasha/linux-cve/kernel/notifier.c:17) |
+| 5.4 Reachability | The local FSL machine driver supports `fsl,imx-
+audio-tlv320aic31xx` and registers its card against the platform device.
+Card teardown clears `component->card`. Rebinding reaches
+`snd_soc_bind_card()` → `soc_probe_link_components()` →
+`soc_probe_component()` → codec probe. A duplicate-registration error
+takes the cleanup path before `snd_card_register()`. [Machine
+driver](/home/sasha/linux-cve/sound/soc/fsl/fsl-asoc-card.c:1374) ·
+[Component teardown](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) ·
+[ALSA registration](/home/sasha/linux-cve/sound/soc/soc-core.c:2172) |
+| 5.5 Siblings | Local WM8962, WM8995, and TLV320AIC3x sources also
+register managed regulator notifiers in component probe. The series
+addresses those drivers separately. |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Target and presence | `git describe HEAD` reports **v7.3.6**,
+commit `1a0388846138`. Its codec probe still contains the affected loop.
+[Local driver](/home/sasha/linux-
+cve/sound/soc/codecs/tlv320aic31xx.c:1375) |
+| 6.2 Application and build | The local driver blob exactly matches the
+candidate’s preimage, `43bcbc5449e1`. `git apply --check` passed. The
+patched codec object compiled in an isolated v7.3.6 build with ASoC,
+I2C, this codec, and real regulator support enabled. No backport
+adjustment is needed. |
+| 6.3 Equivalent fixes | The notifier core already guards against
+duplicate insertion. The driver still propagates `-EEXIST`, and local
+file history and source show no equivalent fix for card registration. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL**, specific to the TI codec driver. The
+failure affects the sound card using that codec. |
+| 7.2 Activity | The latest 20 local `sound/soc/codecs/` commits include
+power-management, GPIO, and control fixes. The subsystem is active,
+while blame dates this particular mismatch to 2019. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using this codec with
+`CONFIG_SND_SOC_TLV320AIC31XX` and `CONFIG_REGULATOR`. With regulator
+support disabled, the registration stub returns success. The checkout’s
+existing `.config` disables ASoC and regulators, so the compile check
+used a separate enabled configuration. [Codec
+Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2335) ·
+[Regulator stub](/home/sasha/linux-
+cve/include/linux/regulator/consumer.h:608) |
+| 8.2 Trigger | A subsequent card bind while the codec’s I2C binding
+persists. This requires no timing race. The driver-core bind controls
+are owner-write-only (`0200`). I verified an administrative path. An
+unprivileged trigger and field frequency are unverified. [Driver bind
+controls](/home/sasha/linux-cve/drivers/base/bus.c:235) |
+| 8.3 Severity | **High for availability of the affected card.** The
+warning is followed by failed card instantiation, leaving the card
+unavailable after rebind. The local duplicate check prevents the chain
+corruption claimed in the message. |
+| 8.4 Trade-off | **High benefit on affected rebinds, low regression
+risk.** The main behavior change is earlier callback availability and
+earlier reporting of registration failures. Source inspection and a
+mocked probe test verified the callback’s prerequisites at that point. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The evidence for backporting is a verified card-
+registration failure, an identifiable introducing commit in local
+ancestry, an exact preimage match, and a small fix that aligns
+registration with cleanup. The limits are the hardware-specific trigger
+and the absence of a direct TLV320AIC31xx hardware test. Field frequency
+remains unknown.
+
+**9.2 Record:** Stable rules assessment follows the checkout’s [stable
+kernel rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8).
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Callback dependencies and
+teardown order checked. Patched object compiled. Mocked probe tests
+passed. Hardware testing reported for the related WM8962 case only. |
+| Real user-visible bug | PASS | The propagated `-EEXIST` prevents ALSA
+card registration. |
+| Important issue | PASS | The affected sound card loses functionality
+after rebind. |
+| Small and contained | PASS | One driver, two functions, +14/−16 lines.
+|
+| No new feature or API | PASS | Moves existing registration using the
+same callback and API. |
+| Applies to this tree | PASS | Identical preimage, clean apply check,
+successful object build. |
+
+**9.3 Record:** No exception category is needed. This qualifies as a
+functional driver fix.
+
+**9.4 Record:** Backport the upstream change as written to v7.3.6.
+
+### Verification
+
+- **Phase 1.** Matched the supplied subject on `origin/master` and
+  `v7.4-rc1` with path-limited history. Read the full commit, author,
+  committer, and trailers with `git show`.
+- **Phase 2.** Checked `git show --numstat --patch`, both complete probe
+  bodies, the disable callback, regulator devres ownership, and reverse
+  cleanup order.
+- **Phase 3.** Blamed both modified regions, inspected the original
+  driver and managed-registration conversion, and checked release
+  boundaries and local ancestry with `git merge-base --is-ancestor`.
+  Inspected path-limited file, author, function, and series history.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`. The web reader could not
+  open lore directly, so I retrieved and read the 12-message thread
+  mbox. Initial stable archive requests returned HTTP 403. A subsequent
+  archive query succeeded, and the exact-subject search returned an
+  explicit empty result.
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body inspection verified I2C dispatch, card bind and teardown,
+  callback dependencies, notifier duplicate detection, error
+  propagation, and sibling patterns.
+- **Phase 6.** Checked the release and `HEAD`, compared driver blobs,
+  ran the apply check, and built `tlv320aic31xx.o`. `nm` confirmed
+  references to real regulator functions. Disassembly placed notifier
+  registration in the I2C probe after supply acquisition and before
+  component publication.
+- **Phase 7.** Checked the ASoC `MAINTAINERS` entry and the latest 20
+  codec-subsystem commits.
+- **Phase 8.** Checked Kconfig, the disabled-regulator stub, machine-
+  driver support, and bind permissions. A temporary harness exercised
+  the patched probe and callback bodies with mocked services. One I2C
+  probe followed by two component probes registered each of six supplies
+  exactly once. All six early disable callbacks marked the cache dirty
+  and asserted the mock reset. A simulated third registration failure
+  propagated `-ENOMEM` before component publication.
+- **Phase 9.** Compared the results with the local stable rules. Direct
+  TLV320AIC31xx hardware behavior, field frequency, and the number of
+  affected users remain unverified. The decision rests on the local code
+  path and the verified loss of card registration.
+
+**YES**
+
+ sound/soc/codecs/tlv320aic31xx.c | 30 ++++++++++++++----------------
+ 1 file changed, 14 insertions(+), 16 deletions(-)
+
+diff --git a/sound/soc/codecs/tlv320aic31xx.c b/sound/soc/codecs/tlv320aic31xx.c
+index 43bcbc5449e1a..b0df6e6435e7c 100644
+--- a/sound/soc/codecs/tlv320aic31xx.c
++++ b/sound/soc/codecs/tlv320aic31xx.c
+@@ -1366,27 +1366,12 @@ static int aic31xx_set_jack(struct snd_soc_component *component,
+ static int aic31xx_codec_probe(struct snd_soc_component *component)
  {
- 	u32 i, rc = 0;
+ 	struct aic31xx_priv *aic31xx = snd_soc_component_get_drvdata(component);
+-	int i, ret;
++	int ret;
  
-+	/*
-+	 * elem_len is a table constant or a count taken from the message and
-+	 * elem_size a table constant. Neither says how much input is left.
-+	 */
-+	if ((u64)elem_len * elem_size > src_len) {
-+		pr_err_ratelimited("%s: %u element(s) of %u byte(s), %u byte(s) of input left\n",
-+				   __func__, elem_len, elem_size, src_len);
-+		return -EFAULT;
+ 	dev_dbg(aic31xx->dev, "## %s\n", __func__);
+ 
+ 	aic31xx->component = component;
+ 
+-	for (i = 0; i < ARRAY_SIZE(aic31xx->supplies); i++) {
+-		aic31xx->disable_nb[i].nb.notifier_call =
+-			aic31xx_regulator_event;
+-		aic31xx->disable_nb[i].aic31xx = aic31xx;
+-		ret = devm_regulator_register_notifier(
+-						aic31xx->supplies[i].consumer,
+-						&aic31xx->disable_nb[i].nb);
+-		if (ret) {
+-			dev_err(component->dev,
+-				"Failed to request regulator notifier: %d\n",
+-				ret);
+-			return ret;
+-		}
+-	}
+-
+ 	regcache_cache_only(aic31xx->regmap, true);
+ 	regcache_mark_dirty(aic31xx->regmap);
+ 
+@@ -1791,6 +1776,19 @@ static int aic31xx_i2c_probe(struct i2c_client *i2c)
+ 	if (ret)
+ 		return dev_err_probe(aic31xx->dev, ret, "Failed to request supplies\n");
+ 
++	for (i = 0; i < ARRAY_SIZE(aic31xx->supplies); i++) {
++		aic31xx->disable_nb[i].nb.notifier_call = aic31xx_regulator_event;
++		aic31xx->disable_nb[i].aic31xx = aic31xx;
++		ret = devm_regulator_register_notifier(aic31xx->supplies[i].consumer,
++						       &aic31xx->disable_nb[i].nb);
++		if (ret) {
++			dev_err(aic31xx->dev,
++				"Failed to request regulator notifier: %d\n",
++				ret);
++			return ret;
++		}
 +	}
 +
- 	for (i = 0; i < elem_len; i++) {
- 		switch (elem_size) {
- 		case sizeof(u8):
-@@ -632,13 +644,13 @@ static int qmi_decode_string_elem(const struct qmi_elem_info *ei_array,
- 				sizeof(u8) : sizeof(u16);
- 		if (string_len_sz == sizeof(u8)) {
- 			rc = qmi_decode_basic_elem(&val8, buf_src,
--						   1, string_len_sz);
-+						   1, string_len_sz, tlv_len);
- 			if (rc < 0)
- 				return rc;
- 			string_len = (u32)val8;
- 		} else {
- 			rc = qmi_decode_basic_elem(&val16, buf_src,
--						   1, string_len_sz);
-+						   1, string_len_sz, tlv_len);
- 			if (rc < 0)
- 				return rc;
- 			string_len = (u32)val16;
-@@ -656,8 +668,10 @@ static int qmi_decode_string_elem(const struct qmi_elem_info *ei_array,
- 		return -EFAULT;
- 	}
+ 	aic31xx_configure_ocmv(aic31xx);
  
-+	/* string_len fits tlv_len, but behind a length prefix there is less */
- 	rc = qmi_decode_basic_elem(buf_dst, buf_src + decoded_bytes,
--				   string_len, temp_ei->elem_size);
-+				   string_len, temp_ei->elem_size,
-+				   tlv_len - decoded_bytes);
- 	if (rc < 0)
- 		return rc;
- 	*((char *)buf_dst + string_len) = '\0';
-@@ -726,6 +740,17 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
- 			return decoded_bytes;
- 
- 		if (dec_level == 1) {
-+			/*
-+			 * The loop test promises one byte, a TLV header
-+			 * is three.
-+			 */
-+			if (in_buf_len - decoded_bytes <
-+			    TLV_TYPE_SIZE + TLV_LEN_SIZE) {
-+				pr_err_ratelimited("%s: TLV header, %u byte(s) of input left\n",
-+						   __func__,
-+						   in_buf_len - decoded_bytes);
-+				return -EFAULT;
-+			}
- 			tlv_pointer = buf_src;
- 			QMI_ENCDEC_DECODE_TLV(&tlv_type,
- 					      &tlv_len, tlv_pointer);
-@@ -756,17 +781,19 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
- 		}
- 
- 		if (temp_ei->data_type == QMI_DATA_LEN) {
-+			u32 left = in_buf_len - decoded_bytes;
-+
- 			data_len_sz = temp_ei->elem_size == sizeof(u8) ?
- 					sizeof(u8) : sizeof(u16);
- 			if (data_len_sz == sizeof(u8)) {
--				rc = qmi_decode_basic_elem(&val8, buf_src,
--							   1, data_len_sz);
-+				rc = qmi_decode_basic_elem(&val8, buf_src, 1,
-+							   data_len_sz, left);
- 				if (rc < 0)
- 					return rc;
- 				data_len_value = (u32)val8;
- 			} else {
--				rc = qmi_decode_basic_elem(&val16, buf_src,
--							   1, data_len_sz);
-+				rc = qmi_decode_basic_elem(&val16, buf_src, 1,
-+							   data_len_sz, left);
- 				if (rc < 0)
- 					return rc;
- 				data_len_value = (u32)val16;
-@@ -774,6 +801,13 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
- 			memcpy(buf_dst, &data_len_value, sizeof(u32));
- 			temp_ei = temp_ei + 1;
- 			buf_dst = out_c_struct + temp_ei->offset;
-+			/*
-+			 * At the top level tlv_len is the sender's figure and
-+			 * may be smaller than the size of the length field just
-+			 * read, in which case this wraps. Basic elements do not
-+			 * use it; a struct or a string does and is refused
-+			 * below.
-+			 */
- 			tlv_len -= data_len_sz;
- 			UPDATE_DECODE_VARIABLES(buf_src, decoded_bytes, rc);
- 		}
-@@ -788,6 +822,20 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
- 			return -ETOOSMALL;
- 		}
- 
-+		/*
-+		 * A struct or a string is decoded out of the tlv_len bytes at
-+		 * buf_src. At the top level that is the length from the TLV
-+		 * header, which nothing has compared with the input yet.
-+		 */
-+		if ((temp_ei->data_type == QMI_STRUCT ||
-+		     temp_ei->data_type == QMI_STRING) &&
-+		    tlv_len > in_buf_len - decoded_bytes) {
-+			pr_err_ratelimited("%s: element 0x%x of %u byte(s), %u byte(s) of input left\n",
-+					   __func__, temp_ei->tlv_type, tlv_len,
-+					   in_buf_len - decoded_bytes);
-+			return -EFAULT;
-+		}
-+
- 		switch (temp_ei->data_type) {
- 		case QMI_UNSIGNED_1_BYTE:
- 		case QMI_UNSIGNED_2_BYTE:
-@@ -797,7 +845,8 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
- 		case QMI_SIGNED_4_BYTE_ENUM:
- 			rc = qmi_decode_basic_elem(buf_dst, buf_src,
- 						   data_len_value,
--						   temp_ei->elem_size);
-+						   temp_ei->elem_size,
-+						   in_buf_len - decoded_bytes);
- 			if (rc < 0)
- 				return rc;
- 			UPDATE_DECODE_VARIABLES(buf_src, decoded_bytes, rc);
-@@ -901,7 +950,7 @@ int qmi_decode_message(const void *buf, size_t len,
- 	if (!ei)
- 		return -EINVAL;
- 
--	if (!c_struct || !buf || !len)
-+	if (!c_struct || !buf || len < sizeof(struct qmi_header))
- 		return -EINVAL;
- 
- 	return qmi_decode(ei, c_struct, buf + sizeof(struct qmi_header),
-
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+ 	if (aic31xx->irq > 0) {
 -- 
 2.53.0
 
