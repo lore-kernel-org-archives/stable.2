@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874943;
-	b=pV4XREFVD1OZVx2X1sjQsAMIJKkoyRlxY3oKleMq+PQJtSJNRhx6al03E9DLfOI06IYC
-	 m3sAc5ZCPZNZ5hEcLjV1Srt5VL+tMEN3KKiD8g8Ernad+TrForZCtyAGNASTiYmmabK3O
-	 vJXN0cIXEx3gM6LDKxeBTbTC5Bjs0C605Z1Ky3HmhKItKlxS6R4OFhh22iOthRa7ZDrxG
-	 bf2+fXRdKbw7SSM+jowA1XdfJR/VwLq6AzkaBJEYw2j+5WjAFx9pQU4kepnqIhFtz8hEa
-	 gRXdDOrOvBm9nnSOKWMjxVxrWXO5DvDMHxHFqsmJpZQuuLYHxrNZV1t/ug+a+WMNT8A==
+	t=1797874946;
+	b=qpbKnwQ78tdWx1MvhcXY6PbC8cP2aD2u7KWj/DmAtptc8H6IVPYMZQ567qb2gGQicMlO
+	 8qSJsuzPwPR2B1m4Ts7tyx3jyFavPHHYpr9EFO0qzErCjrDwF/7GYjmN8DgD2Sv6wM/qF
+	 bSCPoz4Ql9se5tVWICkSnSNosqg0zLU2ooNahvgDXnfPJqh/qYqQqZG449o5NvUJiKEyZ
+	 c6Q76H76zV54d1O8eFzQviPX8Ow1ECwCGvygrGoxTqJM94qKOT6c0O2832rX0uH/NGLDG
+	 e4EpmjU50A2YFsNtXmVlLCbzZq6N6hj8LvIsJvJdsFTYgc2MLfzYgZWDEo0odFSIHnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874946;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=zp1Pzn3rc+S5gj9c32reAs7nKBOTHGYW42DES4nltSE=;
-	b=N4Qqxew1Bc5gjanRVpPCTWMYkr17PZc+7AJ3GYoiNi8+45HPHptdW/ByH/kqquFKsUhM
-	 7gn01XnM3zyLTRCK20vvemuR/V9VQ7xWZ4VWw2jozPWOcfze8Z1eop+tsRU990jMXP31b
-	 fOvmJNPPj1WhtBWluc/s+RILYvcupFgDPAw2czvyBLYsyGbrctDvNU0pxIgffWk4sVhji
-	 VqKmnE2i3NPb4YaFr2ejwe3DtfVMzehfMvUCOHZ/G81lPd7o/3CKkO4p9dz1xp4/Mszf5
-	 4oICddShm/IkKNTBpr/3uIv+K/e9Nz3Q96XmQy725lVoO9tP0KefghLKUI/fvGkE74Q==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=IBZM46xwM4AJLmJKfywOB9lY3cV8vDlcDSA1o1/fm1g=;
+	b=mG9fUBg8c6vw6KPwvO6znWIa0ptD9i0t8KG+lpOIJWHzKBzbRZcXXHGRL3Csx6xM6XYU
+	 +L9AUtMQVC9HI7rvo/tDHp8yCs4fhUEt7Lth94vxViD0h3eSh0+Wr09SuAt5OK4KyBwy2
+	 mrDfEL4BFVIgdMdU0m+on4GfjIDp3fVm0riYfNPE9WB5f/AOVR/0I7pc+LhC+915ys7QY
+	 /E643tuv6/1VVn+Rcj7+iQSGD0kyESO50XInPSRFhiEnMsf/J4WwqfznhbOt5BVLryd2r
+	 91tzcnh580eb/GXeBqdHZHxqTTVjmiVmip0Pc4R2+ic2n0ygXz9x9ylaMAG8qu+eQfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXQAHxpV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7PIvg1N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F24F60C3710;
-	Mon, 21 Dec 2026 17:42:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D863F6085E15;
+	Mon, 21 Dec 2026 17:42:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXQAHxpV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7996A1F000DB;
-	Mon, 21 Dec 2026 17:42:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7PIvg1N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D4E91F000D9;
+	Mon, 21 Dec 2026 17:42:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874943;
-	bh=zp1Pzn3rc+S5gj9c32reAs7nKBOTHGYW42DES4nltSE=;
+	s=k20260515; t=1797874946;
+	bh=IBZM46xwM4AJLmJKfywOB9lY3cV8vDlcDSA1o1/fm1g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dXQAHxpVhoaVilcK69XhGUzVcYfaBzFLZnVHGYyilhMEovpP84GJi107dRUVa2Wit
-	 YoWfHzQFjkrfwR9lPy+CU2YKLdn+IGJH5h4UrDR6wcCgH7Tit8trHsWcPankHBa48L
-	 oAhStxq3gnOPi8f0wXGGgkPvDi5Z8CxMkZIDogTZyETeA2imc9w18Q8TdDmeicN1xI
-	 GnWDDcT/tcFxBJwwLKohbHZ/SvExU51SLqSK87UH7/2uH96+AAjc+lNRXvBWGIS486
-	 8vl/uzHyJZFDR6zDVU5iBn6JeFr45ZX4bH96jG3+0aMQja87Fm49H02yn0mDIixVb5
-	 O7VN49PpYQmRA==
+	b=K7PIvg1NSwP0jQd6sjBxe2Dy5pKEHKFZEjOa/VySw+BEHmr6QbLnN23BqdJe1Ldor
+	 ZXsrvLAd/wMhOHIVatLN3bTHbzeh9m9AKpv1lwBxfjPtWTzMqVhsWL6o7SfX5GIGn3
+	 +Q16zw+Z5uOWlrPJSJMCZPiOFMvn45R5+igHoWP/rnBY338u53skOi49CtX5vW4Epa
+	 /C12GOnRtGA8L43X74yS4d4cMfpbhnvR4Ptd/Qymjt/kF1M13V6W6N15BGe9rzamNG
+	 fMAAcvaEnvebgVyzkT00DOd3p3KO6GapvAMMrXVDe7iUheMSNckp/QxnoKa6timP6T
+	 oJgVGsMrDMznQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Niranjan H Y <niranjan.hy@ti.com>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
+	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Yishai Hadas <yishaih@nvidia.com>,
+	Shameer Kolothum <skolothumtho@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Alex Williamson <alex@shazbot.org>,
+	kvm@vger.kernel.org,
+	intel-xe@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
 	Sasha Levin <sashal@kernel.org>,
-	alsa-devel@alsa-project.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] soundwire: intel_auxdevice: add tac5xx2 family to wake_capable_list
-Date: Mon, 21 Dec 2026 12:04:26 -0500
-Message-ID: <20261221171316.1184659-951-sashal@kernel.org>
+	alex.williamson@redhat.com
+Subject: [PATCH AUTOSEL 7.3] vfio/xe: Add CRI and NVL device IDs
+Date: Mon, 21 Dec 2026 12:04:28 -0500
+Message-ID: <20261221171316.1184659-953-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,340 +70,210 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Niranjan H Y <niranjan.hy@ti.com>
+From: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
 
-[ Upstream commit 1d4d3198ccce18ec1d58ac41c47e7b2aabba2e94 ]
+[ Upstream commit 60519dd563d91369bfae59f37895459a542eff66 ]
 
-Add tac5572, tac5682 to the wake_capable_list as it can generate jack
-events whilst the bus is stopped.
+Crescent Island (CRI), Nova Lake-S (NVL-S) and Nova Lake-P (NVL-P)
+support SR-IOV in the Xe driver. Add their PCI IDs to the xe-vfio-pci
+device table, so that the generated vfio_pci module aliases allow
+userspace to select this variant driver for their VFs.
 
-Signed-off-by: Niranjan H Y <niranjan.hy@ti.com>
-Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
-Link: https://patch.msgid.link/20260901012812.231057-1-yung-chuan.liao@linux.intel.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Also reordered the table entries.
+
+Signed-off-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
+Cc: Michał Winiarski <michal.winiarski@intel.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Yishai Hadas <yishaih@nvidia.com>
+Cc: Shameer Kolothum <skolothumtho@nvidia.com>
+Cc: Kevin Tian <kevin.tian@intel.com>
+Cc: Alex Williamson <alex@shazbot.org>
+Cc: kvm@vger.kernel.org
+Cc: intel-xe@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Reviewed-by: Michał Winiarski <michal.winiarski@intel.com>
+Link: https://lore.kernel.org/r/20261014131849.157593-2-satyanarayana.k.v.p@intel.com
+Signed-off-by: Alex Williamson <alex@shazbot.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is v7.3.6. TAC5572 and TAC5682 are already supported
-here, but they are missing from the Intel SoundWire wake-capable quirk
-list, so in-band wake while the bus is stopped is not programmed.
+**Recommendation: YES for 7.3.6.** This is a device-ID-only patch to a
+driver that already exists here, and the xe PF driver in this tree
+already marks all three platforms SR-IOV capable. Nothing else is needed
+for it to apply and build.
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
+- **1.1** Record: [vfio/xe] [add] adds the Crescent Island (CRI), Nova
+  Lake-S (NVL-S) and Nova Lake-P (NVL-P) PCI IDs to the xe-vfio-pci
+  variant driver table.
+- **1.2** Record: tags are SoB from Satyanarayana K V P (Intel) and from
+  Alex Williamson, the VFIO maintainer. Reviewed-by is Michał Winiarski,
+  who wrote xe-vfio-pci. The Link: points at the lore submission. There
+  are Cc's to the NVIDIA and Intel VFIO people, kvm and intel-xe. No
+  Reported-by, Tested-by, Fixes or stable tag.
+- **1.3** Record: these platforms already support SR-IOV in xe, but
+  their VFs don't get the vfio_pci aliases. So userspace that picks a
+  variant driver by modalias (libvirt managed hostdev, for example)
+  can't select xe-vfio-pci for them. The fallback is plain vfio-pci,
+  which has no VF live migration and no PF notification on VF reset. The
+  table was also reordered.
+- **1.4** Record: not a hidden bug fix. It is the standard "new device
+  IDs for an existing driver" case.
 
-**Step 1.1.** Subject prefix is `soundwire: intel_auxdevice`. The verb
-is `add`. The change puts the TI TAC5xx2 parts TAC5572 and TAC5682 on
-`wake_capable_list`.
-
-**Step 1.2.** Tags:
-- `Signed-off-by: Niranjan H Y <niranjan.hy@ti.com>` (codec author, TI)
-- `Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>` (Intel
-  SoundWire maintainer, submitter)
-- `Link: https://patch.msgid.link/20260901012812.231057-1-yung-
-  chuan.liao@linux.intel.com`
-- `Signed-off-by: Vinod Koul <vkoul@kernel.org>` (subsystem maintainer)
-- No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, or `Cc:
-  stable`. Absence of those tags is expected for this review.
-
-Upstream object `1d4d3198ccce18ec1d58ac41c47e7b2aabba2e94` matches this
-message. It is not an ancestor of `HEAD`.
-
-**Step 1.3.** The body says these parts can generate jack events while
-the SoundWire bus is stopped. That is the same failure mode used for
-every existing entry in this table (for example cs42l44, es9356). No
-stack trace and no version range in the message. The root cause is that
-the controller only treats listed parts as wake-capable at enumeration
-time.
-
-**Step 1.4.** This is a hardware quirk, not a hidden cleanup. The table
-exists because firmware does not report wake capability in time for
-device-number allocation.
-
-## Phase 2: Diff analysis
-
-**Step 2.1.** One file, `drivers/soundwire/intel_auxdevice.c`, two lines
-added, none removed. The only edit is two rows in `wake_capable_list[]`.
-Scope is a single-file quirk addition.
-
-**Step 2.2.** Before, manufacturer `0x0102` parts `0x5572` and `0x5682`
-fall through `is_wake_capable()` and return false. After, those IDs
-return true. Enumeration, device-number assignment, and `program_sdi`
-then treat them as wake-capable. No error-path or hot-path logic
-changes.
-
-**Step 2.3.** Hardware quirk / device-ID addition. `is_wake_capable()`
-is consulted from:
-- `intel_get_device_num_ida()` — wake-capable parts take system-wide
-  device numbers `SDW_INTEL_DEV_NUM_IDA_MIN` (6) through
-  `SDW_MAX_DEVICES` (11)
-- `intel_put_device_num_ida()` — those numbers are released from that
-  IDA
-- `generic_new_peripheral_assigned()` — calls `hw_ops->program_sdi()`
-  only when the part is wake-capable
-
-`intel_program_sdi()` (ACE 2.0+ ops) sets `BIT(dev_num)` in the HDA
-multi-link `LSDIID` register via `hdac_bus_eml_sdw_set_lsdiid()`. The
-register comment states that `LSDIID` is filled in by hardware for HDA
-links and must be programmed by software for alternate links, which is
-what SoundWire is.
-
-Device number assignment runs in `sdw_assign_device_num()` before the
-codec driver probe. `tac5xx2_sdw_read_prop()` runs only after probe
-(`drivers/soundwire/bus_type.c`), and it does not set `wake_capable`
-itself. At enumeration the slave property is still zero, so the quirk
-table is the only input. Clock-stop `WAKE_UP_EN` in
-`sdw_slave_clk_stop_prepare()` uses `slave->prop.wake_capable` later and
-is not what this patch changes.
-
-The IDs match the codec already in this tree: `SDW_SLAVE_ENTRY(0x0102,
-0x5572, 0)` and `SDW_SLAVE_ENTRY(0x0102, 0x5682, 0)` in
-`sound/soc/codecs/tac5xx2-sdw.c`, and the same vendor/part pairs in
-`sound/soc/sdw_utils/soc_sdw_utils.c`. The struct field order is
-`{mfg_id, part_id}`.
-
-**Step 2.4.** The change is obviously correct and limited to two part
-IDs. Machines without these parts do not match. The IDA pool is consumed
-only when such a device is actually enumerated. Vinod Koul applied it
-the same day with no requested changes.
+## Phase 2: Diff
+- **2.1** Record: one file, `drivers/vfio/pci/xe/main.c`, +4/-1. Only
+  the `xe_vfio_pci_table[]` initializer changes. Surgical.
+- **2.2** Record: before, the table held PTL, WCL and BMG. After, it
+  holds BMG, CRI, NVLS, NVLP, PTL and WCL. BMG only moved. The only
+  effect is new module aliases and new driver_override matches.
+- **2.3** Record: category (h), hardware enablement through a device ID
+  table.
+- **2.4** Record: obviously correct, since all it does is expand macros
+  that already exist. The new IDs can't affect any other device, so
+  regression risk is close to zero.
 
 ## Phase 3: Git history
-
-**Step 3.1.** `git blame` shows the table was introduced by
-`e66f91a2d10b9` (2023-07-31, Pierre-Louis Bossart), “add hybrid IDA-
-based device_number allocation”. That commit states ACPI does not
-provide wake information before enumeration, so a quirk table is
-required and is expected to grow for each new headset codec. Later rows
-(cs42l43, cs42l44, cs42l45, cs42l49, CS47L47, rt721, es9356) were added
-the same way and are already in this tree. The TAC rows are not.
-
-**Step 3.2.** No `Fixes:` tag. The behavior being corrected is the
-missing quirk, not a regression of a single later commit.
-
-**Step 3.3.** Recent history of this file is a sequence of one-line
-wake-list additions. This patch is standalone (not “patch X/Y”). The
-codec driver landed in this tree as `38c89fededd5a` (2026-05-07, “ASoC:
-tac5xx2-sdw: add soundwire based codec driver”). The MTL ACPI match is
-`c4e19a93df81a` the same day. Both are ancestors of `HEAD`. No
-prerequisite commit is missing.
-
-**Step 3.4.** Bard Liao is the Intel SoundWire maintainer and has a long
-series of commits under `drivers/soundwire/`. Niranjan H Y is the
-tac5xx2 codec author (`38c89fededd5a` and follow-ups). Vinod Koul is the
-SoundWire maintainer who applied it.
-
-**Step 3.5.** The patch uses only `wake_capable_list`, which is present.
-`program_sdi` exists on `sdw_intel_lnl_hw_ops`. No new helper or
-structure is required. It applies on its own.
+- **3.1** Record: the table came from 1f5556ec8b9ef ("vfio/xe: Add
+  device specific vfio_pci driver variant…", merged through drm-
+  next-2025-12-05). Its pre-image (PTL/WCL/BMG) is byte-identical in
+  this tree. `has_sriov` was enabled for CRI in 5e0de2dfbc1bd (drm-
+  next-2025-12-03) and for NVL-S/NVL-P in 86ebfbf1fb152 ("drm/xe/sriov:
+  Mark NVL as SR-IOV capable", next-20260519). Both are present in
+  7.3.6.
+- **3.2** Record: no Fixes: tag. Not applicable.
+- **3.3** Record: standalone, single patch (`[PATCH]`, not part of a
+  series). The only post-v7.3 change in this tree under
+  `drivers/vfio/pci/xe/` is 210156f67547a, which is unrelated.
+- **3.4** Record: the author is an Intel xe SR-IOV contributor. The
+  reviewer is the driver's author, and the maintainer applied it.
+- **3.5** Record: there are no dependencies. `INTEL_CRI_IDS`,
+  `INTEL_NVLS_IDS` and `INTEL_NVLP_IDS` exist in
+  `include/drm/intel/pciids.h:891-918`. `git apply --check` succeeds
+  with offset -1.
 
 ## Phase 4: Mailing list
+- **4.1** Record: `b4 dig` by subject found no local commit, because the
+  patch isn't in local master. I fetched the thread by message-id with
+  `lei`. Alex replied "LGTM. Michał?", then Michał gave his Reviewed-by,
+  then Alex wrote "Applied to vfio next branch for v7.4." There was one
+  revision and no objections.
+- **4.2** Record: the VFIO maintainer and the xe-vfio-pci author both
+  reviewed it. kvm and intel-xe were Cc'd. Intel CI (BAT, FULL, KUnit)
+  reported success.
+- **4.3** Record: no bug report. This is enablement.
+- **4.4** Record: standalone patch.
+- **4.5** Record: there was no stable discussion in the thread.
 
-**Step 4.1.** `b4 dig -c 1d4d3198ccce` found one revision only:
-
-https://patch.msgid.link/20260901012812.231057-1-yung-
-chuan.liao@linux.intel.com
-
-v1, 2026-09-01, Bard Liao. The applied commit is that v1. Openwall has
-the full message and Vinod Koul’s reply the same day: “Applied, thanks!”
-with commit `1d4d3198ccce`. No NAK, no revision requests, no stable
-nomination in the thread.
-
-**Step 4.2.** Original recipients from `b4 dig -w`: `linux-
-sound@vger.kernel.org`, Vinod Koul, Pierre-Louis Bossart, Peter
-Ujfalusi, Bard Liao, Niranjan H Y. The subsystem maintainer and the
-Intel SoundWire developers were on the patch.
-
-**Step 4.3.** No `Reported-by` or bug link in the commit. A later Ubuntu
-report, Launchpad 2167689 (mail archive, 2026-11-23), describes NVL
-systems with this codec family failing to resume from suspend because
-the codec was not wake-capable, and names `1d4d3198ccce` as the kernel
-fix. That report is distro text, not an upstream `Reported-by`. The code
-path above is what makes an in-band wake invisible: `LSDIID` never gets
-`BIT(dev_num)`.
-
-**Step 4.4.** Single patch, not a series. The 7.4 SoundWire pull lists
-it next to the same kind of additions for rt718 and rt766/rt767. Nothing
-else in the series is required for these two IDs.
-
-**Step 4.5.** No stable-list discussion turned up. Lore itself returned
-an anti-bot page to a direct fetch; `b4` and the openwall copies are the
-thread.
-
-## Phase 5: Call paths
-
-**Step 5.1.** Modified data, not a new function: `wake_capable_list`.
-Readers are `is_wake_capable()`, used by `intel_get_device_num_ida()`,
-`intel_put_device_num_ida()`, and `generic_new_peripheral_assigned()`.
-
-**Step 5.2.** `sdw_master_ops` in this file sets `.get_device_num`,
-`.put_device_num`, and `.new_peripheral_assigned` to those three
-functions. `sdw_assign_device_num()` in `drivers/soundwire/bus.c` calls
-them when a peripheral is enumerated. That runs for every Intel
-SoundWire peripheral on probe and after clock-stop re-enumeration.
-`hda_sdw_probe()` in `sound/soc/sof/intel/hda.c` selects
-`sdw_intel_lnl_hw_ops` (the ops that implement `program_sdi`) when
-`hw_ip_version >= SOF_INTEL_ACE_2_0`. This tree has Lunar Lake (ACE
-2.0), Panther Lake (ACE 3.0), and Nova Lake (ACE 4.0) on that path.
-Meteor Lake is ACE 1.0 and uses `sdw_intel_cnl_hw_ops`, which has no
-`program_sdi`; the device-number half of the quirk still runs there.
-
-**Step 5.3.** `program_sdi` calls `hdac_bus_eml_sdw_set_lsdiid()`, which
-ORs `BIT(dev_num)` into `LSDIID`.
-
-**Step 5.4.** Reachable on every boot that enumerates a TAC5572 or
-TAC5682 on an Intel SoundWire link. Jack insertion while audio is idle
-(bus clock-stopped) is the normal laptop path, not an error path. The
-codec’s UAJ/jack code is in `tac5xx2-sdw.c` (`tac5xx2_set_jack`,
-`tac5xx2_jack_init`).
-
-**Step 5.5.** The same two-line pattern is already used for Cirrus,
-Realtek, and Everest parts in this file. No second copy of the bug
-remains for these two part IDs. TAC5672 (`0x5672`) is a sibling with a
-jack DAI and is not in this patch; that does not make these two entries
-wrong.
+## Phase 5: Code semantics
+- **5.1** Record: no functions change. Only data changes.
+- **5.2–5.4** Record: the table only matters to PCI matching and
+  modalias generation. The VF probe path is `xe_vfio_pci_init_dev()` →
+  `xe_vfio_pci_vf_init()`, which needs `xe_sriov_vfio_get_pf()`. VFs can
+  only exist when the PF is bound to xe, so this can't put a device into
+  a broken state. Migration is offered only when
+  `xe_sriov_pf_migration_supported()` says so, and that check is generic
+  (memirq), not tied to a platform list.
+- **5.5** Record: in this tree the xe PF table (`xe_pci.c:532-537`)
+  already lists all six platform families. This patch brings the vfio
+  table in line with it.
 
 ## Phase 6: This tree
-
-**Step 6.1.** `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`). `wake_capable_list` is present and ends
-at `{0x04b3, 0x9356}`, which is the patch context. `{0x0102, 0x5572}`
-and `{0x0102, 0x5682}` are absent. `git merge-base --is-ancestor
-1d4d3198ccce HEAD` is false. The codec driver and the MTL machine
-entries for both parts are in this tree. ACE 2.0+ controllers that honor
-`program_sdi` are in this tree.
-
-**Step 6.2.** Clean apply. The surrounding entries and
-`is_wake_capable()` match the patch. No backport edit is required.
-
-**Step 6.3.** `git log --grep=tac5 -- drivers/soundwire/` is empty. No
-other fix for this gap is in the file.
+- **6.1** Record: the tree is v7.3.6. The variant driver, the ID macros
+  and SR-IOV support for all three platforms are all present.
+- **6.2** Record: the patch applies cleanly (offset -1).
+- **6.3** Record: no earlier version of this change is present.
 
 ## Phase 7: Subsystem
-
-**Step 7.1.** SoundWire Intel aux manager, `drivers/soundwire/`.
-Importance is driver-specific: Intel laptops with these TI codecs. The
-controller is on the suspend/resume and jack path, so a missed wake is a
-real functional failure for those machines.
-
-**Step 7.2.** The file is actively maintained. The quirk table has been
-extended repeatedly through 2026, which is the design the 2023 commit
-described.
+- **7.1** Record: VFIO PCI variant driver for Intel GPUs. Peripheral: it
+  only matters for Intel GPU SR-IOV virtualization.
+- **7.2** Record: active driver, with several fixes since it was added.
 
 ## Phase 8: Impact and risk
-
-**Step 8.1.** Users of TAC5572 or TAC5682 on Intel SoundWire. This tree
-already binds those parts on Meteor Lake (`soc-acpi-intel-mtl-match.c`,
-topologies `sof-mtl-tac5572.tplg` and `sof-mtl-tac5682.tplg`). ACE 2.0
-and newer controllers in this tree are where `program_sdi` makes the
-missing entries drop in-band wake.
-
-**Step 8.2.** Trigger is enumeration of those part IDs, then a jack or
-other peripheral wake while the bus clock is stopped (idle audio or
-suspend). An unprivileged user plugging in a headset hits the jack path.
-It is not a timing race.
-
-**Step 8.3.** Failure mode is a dropped in-band wake: jack events while
-the bus is stopped are not recognized, because the device number is
-outside the wake pool and `LSDIID` is not programmed. The Ubuntu NVL
-report describes a stronger symptom, resume from suspend failing until
-this list is updated. Severity is high for the machines that have the
-codec. It is not a memory-safety bug.
-
-**Step 8.4.** Benefit is restoring wake and jack detection for hardware
-this kernel already supports. Risk is two table entries gated on exact
-manufacturer and part IDs, the same change already used for the other
-codecs in the list. Benefit outweighs risk.
+- **8.1** Record: affects users of CRI, NVL-S or NVL-P who assign SR-IOV
+  VFs to VMs.
+- **8.2** Record: without the patch, these VFs fall back to generic
+  vfio-pci and lose migration support. CRI and NVL-P still need
+  `force_probe` for the PF in this tree, so in practice the main
+  beneficiary is NVL-S.
+- **8.3** Record: missing functionality, not a crash. Severity is
+  moderate for the affected users.
+- **8.4** Record: benefit is hardware enablement. Risk is very low (4
+  table lines, no logic change).
 
 ## Phase 9: Synthesis
+- **9.1** Evidence for: a pure device-ID addition to an existing driver.
+  The PF side already supports these platforms here, the patch applies
+  cleanly, and it was reviewed by the maintainer and the driver author.
+  Evidence against: it is not a bug fix, the platforms are new, and two
+  of them are still force-probe only. Unresolved: whether real users on
+  7.3.y will run these platforms under VFIO.
+- **9.2** Stable rules:
+  1. Obviously correct and tested: PASS (trivial, Intel CI green).
+  2. Fixes a real issue: PASS under the device-ID exception.
+  3. Important issue: FAIL as a bug, but the exception covers it.
+  4. Small: PASS (+4/-1).
+  5. No new features or APIs: PASS (new IDs only).
+  6. Applies to this tree: PASS.
+- **9.3** Record: exception category is "new device IDs for an existing
+  driver".
+- **9.4** Decision: YES.
 
-For backporting: the quirk infrastructure and both codecs are already in
-v7.3.6; without the IDs, ACE 2.0+ never programs `LSDIID` for them; the
-patch is two lines and matches this file; the SoundWire maintainer
-applied it; it is the same class of hardware quirk stable already
-carries in this file.
-
-Against: no upstream `Tested-by` or `Cc: stable`; the commit text only
-mentions jack events, and the suspend-resume wording comes from a distro
-bug rather than the patch discussion; Meteor Lake (the platform with
-explicit ACPI matches here) uses the CNL ops, so `program_sdi` is a no-
-op there and only the device-number pool changes; TAC5672 is not
-included.
-
-Stable checklist:
-1. Obviously correct and tested: PASS. Mechanical ID addition,
-   maintainer applied v1 unchanged. No separate `Tested-by`.
-2. Fixes a real bug that affects users: PASS. Wake-capable parts already
-   supported in this tree are omitted from the enumeration quirk.
-3. Important issue: PASS. Missed in-band wake while the bus is stopped
-   (jack detection; distro report also cites failed resume).
-4. Small and contained: PASS. Two lines, one table.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS. Context matches; dependencies are
-   present.
-
-Exception category: hardware quirk / device-ID addition to an existing
-driver.
-
-This should be backported to v7.3.6.
-
-Verification:
-- [Phase 1] Commit message tags recorded from the provided message and
-  confirmed with `git show -s 1d4d3198ccce`
-- [Phase 2] Local `wake_capable_list` read at
-  `drivers/soundwire/intel_auxdevice.c` lines 48–88 and call sites at
-  135–153, 265–284; IDs checked against `tac5xx2-sdw.c` slave entries
-  and `soc_sdw_utils.c`
-- [Phase 2] `sdw_slave_clk_stop_prepare()` uses `prop.wake_capable`
-  only; the quirk list is not on that path
-- [Phase 3] `git blame -L 53,77` attributes the table to
-  `e66f91a2d10b9`; codec added by `38c89fededd5a`; MTL match
-  `c4e19a93df81a`
-- [Phase 3] `git merge-base --is-ancestor 1d4d3198ccce HEAD` exit 1;
-  `git log --grep=tac5 -- drivers/soundwire/` empty
-- [Phase 4] `b4 dig -c 1d4d3198ccce`, `-a` (v1 only), `-w` (linux-sound,
-  Vinod Koul, Pierre-Louis Bossart, Peter Ujfalusi, Bard Liao, Niranjan
-  H Y)
-- [Phase 4] Openwall copies of the submission and Vinod Koul’s “Applied”
-  reply; direct lore fetch blocked by anti-bot
-- [Phase 4] Ubuntu LP 2167689 text seen via web search of the ubuntu-
-  bugs mail, naming this commit for NVL resume failure
-- [Phase 5] Call chain: `sdw_assign_device_num` →
-  `intel_get_device_num_ida` / `generic_new_peripheral_assigned` →
-  `intel_program_sdi` → `hdac_bus_eml_sdw_set_lsdiid`; ops selection in
-  `hda_sdw_probe()`
-- [Phase 6] `git describe HEAD` = v7.3.6; Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6; list context matches the patch
-- [Phase 7] File history is a series of wake-list additions through 2026
-- [Phase 8] `SDW_INTEL_DEV_NUM_IDA_MIN` is 6, `SDW_MAX_DEVICES` is 11;
-  LNL/PTL/NVL `hw_ip_version` values confirmed in `lnl.c`, `ptl.c`,
-  `nvl.c`; MTL is ACE 1.0 and does not use `program_sdi`
-- UNVERIFIED: Did not load the Launchpad page itself, only the mailed
-  bug text from search results. Did not run the codec on hardware.
+## Verification
+- [Phase 1] Parsed the tags: Reviewed-by from Michał Winiarski, SoB from
+  Alex Williamson, Link: to lore. No Fixes, Reported-by or stable tag.
+- [Phase 2] Diff touches only `xe_vfio_pci_table[]` (+4/-1).
+- [Phase 3] `git describe HEAD` gives v7.3.6. `git blame` on `xe_pci.c`
+  puts SR-IOV for CRI at 5e0de2dfbc1bd and for NVL at 86ebfbf1fb152,
+  both in this tree. The variant driver is 1f5556ec8b9ef, with the same
+  PTL/WCL/BMG table.
+- [Phase 3] `grep pciids.h`: all three new ID macros exist (lines 891,
+  901, 909).
+- [Phase 4] Read the thread via `lei q
+  m:20261014131849.157593-2-satyanarayana.k.v.p@intel.com`: Alex LGTM,
+  Michał R-b, "Applied to vfio next branch for v7.4", no objections, CI
+  success.
+- [Phase 4] `b4 dig -c <subject>` failed because the commit isn't in
+  local master. I used the lei lookup above instead.
+- [Phase 5] Read `xe_vfio_pci_vf_init()` and
+  `xe_sriov_pf_migration_supported()`: the probe needs an xe-bound PF,
+  and migration support has no platform list.
+- [Phase 6] `git apply --check` on the hunk: applies with offset -1.
+- [Phase 8] `nvlp_desc` and `cri_desc` have `require_force_probe = true`
+  in this tree. `nvls_desc` has no such line.
+- UNVERIFIED: how many 7.3.y users actually deploy these platforms with
+  VF passthrough.
 
 **YES**
 
- drivers/soundwire/intel_auxdevice.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/vfio/pci/xe/main.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/soundwire/intel_auxdevice.c b/drivers/soundwire/intel_auxdevice.c
-index 9b1465af26458..ece5fba7c6b76 100644
---- a/drivers/soundwire/intel_auxdevice.c
-+++ b/drivers/soundwire/intel_auxdevice.c
-@@ -74,6 +74,8 @@ static struct wake_capable_part wake_capable_list[] = {
- 	{0x025d, 0x721},
- 	{0x025d, 0x722},
- 	{0x04b3, 0x9356},
-+	{0x0102, 0x5572},
-+	{0x0102, 0x5682},
- };
+diff --git a/drivers/vfio/pci/xe/main.c b/drivers/vfio/pci/xe/main.c
+index fa6a29d8dfd2c..7dab3e024aa8a 100644
+--- a/drivers/vfio/pci/xe/main.c
++++ b/drivers/vfio/pci/xe/main.c
+@@ -577,9 +577,12 @@ static void xe_vfio_pci_remove(struct pci_dev *pdev)
+ }
  
- static bool is_wake_capable(struct sdw_slave *slave)
+ static const struct pci_device_id xe_vfio_pci_table[] = {
++	INTEL_BMG_IDS(INTEL_PCI_VFIO_DEVICE),
++	INTEL_CRI_IDS(INTEL_PCI_VFIO_DEVICE),
++	INTEL_NVLS_IDS(INTEL_PCI_VFIO_DEVICE),
++	INTEL_NVLP_IDS(INTEL_PCI_VFIO_DEVICE),
+ 	INTEL_PTL_IDS(INTEL_PCI_VFIO_DEVICE),
+ 	INTEL_WCL_IDS(INTEL_PCI_VFIO_DEVICE),
+-	INTEL_BMG_IDS(INTEL_PCI_VFIO_DEVICE),
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(pci, xe_vfio_pci_table);
 -- 
 2.53.0
 
