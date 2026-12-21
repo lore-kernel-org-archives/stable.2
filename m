@@ -1,57 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873695;
-	b=bQmdNDOm0VcBKI5m9m0QNbM2X4k5jHD9ULl2zEm8a2UuuPb9ZKA0njNVOlsSDO+70XID
-	 ma9SP/zMrMP11lnlNCJK6Px/JZvycgXq3YxIb8NWMhcXV4l+2zXVWKhxMqFTkIIm2uO6A
-	 KE1SswVrmkdw7uP3EdWhizfq5VW8d36zn1UqFm5mmoN0SgCEVog2KDKkRmB1Nb/FEGq6i
-	 I3M4TJYp5guMqL1vFTwW+Eh+WIjHhAjLI4n3pQZF5IWh2pMYpAHb/au2zcJdgUt9Tr8lg
-	 eWu052mqp+eyxhoGcrgJqLrdzSr3tqVJQbuAAa0U2q62OOe2pgj82s/XAr5Jkb6DfAA==
+	t=1797873699;
+	b=aTG3ytB46epLwbEFxPqxLJHazSSasjtWmlJhU0mu05XPSxcT3sFYT29+He5XlBbfYEZx
+	 oHkmLy1POyMYpT6RK9r+3NHQ9utBPHnd+CtdZf32QsHG+oJsHZ5wSlvcwujqyoEYjmGn/
+	 lExnp0aJUZh2ViPali6RnUmhSkSClXvZI05+x/5bPdf5e834vjxej6QjGGz/ZjIC5GbD3
+	 hvbR3Rya2R1O9p+fhl8AEgfTJ/GEG/ui9Ux9wVPwZvQR2tfYjwFBlH+QkZUPlGv+zw8c1
+	 WfVxDHebK0lKUSUkQfzs/aSx9stMzUzTq51tasyJs4DnboL+adHQMDGXkcYE5O7BS7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873695;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873699;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GlswkERKD11/gP860i2nNFuo+aA5iSLy2GS6y1swE4U=;
-	b=bsqwNh94icQ8PsJ9HOFtQAojPqTj4VfKq1fBzyocSNhRsyhPMXGWssvOt4bU5k7Trit/
-	 UVyPsgAas0qYsuyEt9kWgFW8jaA3PyJsTnkvZVMrMoLWsz9bsZcwW7KidbCsuJfyhn8vg
-	 QumGPnb0PUL9HMrGYCmZdqwM9udRyqdvUZtuAJv/7vWZlKi+xayT4LcmIO2vSx4CaGL9E
-	 ct9qRieiRPKGJ8Q8cZz59GXoBQwSkhxV0GDitQNiOGMB3UAEW5Lg6EwUhbxk02UXzIOFe
-	 3nSAFQPbdZBBDsA1xcHSTQDoWe1dNR4VhR0x2h0alZHXDjxX3pHA44WPPVa/ZEuE5rQ==
+	bh=PlsYN+rkpTbzrIFVqZ0He1w/AjmWyvfBr6n/kin7yVM=;
+	b=Gtv1pyau8EkH7QWgnM1g+KeH8Vy8MjuMPZnjYEhtRrY3zNpP8auVK+tAVbhCX2PkTw/N
+	 T3+sAC0OUGNO0/GZA6EGkVmcMHvuqCRqQRc2LII7Vbf/fBAlt9njH91NDAhK9AdE3lahI
+	 bItjCna6Vs6EgRpT16Lxv+52LNjM/axKPQCtvPQFhZxhmh2T7WdTkUF71qxBRejLJtevv
+	 ggKYvS9ep7KKHsqcfXK65jDpBFy22MfjvbIZYgjAiEhnMDbuzTXFdANJIGvjRK3q+u4kQ
+	 DAgBCndiF1ZYl+H40YCS1jZ74IMLHZoxzG4xPbRqAwvbHIdUYwrSXGP/OE+moGMvY6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSmkAi1j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ViM6/vp/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E235F60A86D8;
-	Mon, 21 Dec 2026 17:21:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD8C1606F3AE;
+	Mon, 21 Dec 2026 17:21:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSmkAi1j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7D401F000D9;
-	Mon, 21 Dec 2026 17:21:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViM6/vp/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD2121F000D9;
+	Mon, 21 Dec 2026 17:21:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873694;
-	bh=GlswkERKD11/gP860i2nNFuo+aA5iSLy2GS6y1swE4U=;
+	s=k20260515; t=1797873699;
+	bh=PlsYN+rkpTbzrIFVqZ0He1w/AjmWyvfBr6n/kin7yVM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OSmkAi1jy+eMXNb7WxnvtlbW8jFcPI/jv2H80HU59ahHQbp45HYX8wYPVbuCXwRAA
-	 mKGh2pvI8uu4UVK/qbjZQyKUKrxrQb00S17pkSBzKxrrXtrKaxUHhNonN7Qc4ySBiW
-	 4QaBB2qUteiyMVt3s5DHP8/D55kZyNY7UnGHfis++F3vVnFfP6y+EKS7BP4qWbGd2b
-	 oguwduKMeupqARrJbsjPxAV1k8irzjW2GPL9d9OtbCsJC72FXV9kh3YDCkJVpe9bHS
-	 GMNIzAyFYWvSUcoP56EI5yliURPJk0QP17QAF6GbEYeIWcVdgiiehWYZbIeD0R0dk+
-	 S1797SJ2canlA==
+	b=ViM6/vp/wL4lD0CRzonX2Dj9d74rx6+U6Prgf7PfE1lZtXDQwp0Of503Nl0tjh+aF
+	 AyLBBvPiUEUoMtWg7zGNqWVUDDhnC1lP+lur/fG2Kq5R1DgdQ7MsMXwoftfdwLph/L
+	 o9jF85rAglZBTI3akVBhWzPLUZ3Rquck0FflKJ8+7aRPgh2vtE9qi5O/rx5V22OJWH
+	 wcPnqhzMa66oBEvFvuu6ME2zWotGM2/MZQOFQ0eMdUhidGZhRwk/j0lHBl0WRTnPpb
+	 6Rd0i5aMRCIG4IBd9w+rCe2It+EvmQundnt6+BYPY1iGW8idMV5PZFWaSahI26/JJh
+	 T2S7ljXeFeF1g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
+Cc: Ranjan Kumar <ranjan.kumar@broadcom.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Chandrakanth Patil <chandrakanth.patil@broadcom.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	jasowang@redhat.com,
-	virtualization@lists.linux-foundation.org,
+	sathya.prakash@broadcom.com,
+	kashyap.desai@broadcom.com,
+	sumit.saxena@broadcom.com,
+	sreekanth.reddy@broadcom.com,
+	jejb@linux.ibm.com,
+	martin.petersen@oracle.com,
+	mpi3mr-linuxdrv.pdl@broadcom.com,
+	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] virtio_vdpa: implement synchronize_cbs()
-Date: Mon, 21 Dec 2026 11:53:05 -0500
-Message-ID: <20261221171316.1184659-270-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] scsi: mpi3mr: Fix performance regression caused by extended IRQ poll sleep
+Date: Mon, 21 Dec 2026 11:53:07 -0500
+Message-ID: <20261221171316.1184659-272-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,460 +78,632 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Ranjan Kumar <ranjan.kumar@broadcom.com>
 
-[ Upstream commit dd886653d2038a510a21bff476fa1be0422a4fb9 ]
+[ Upstream commit 7342b9f0e3065c086605f075a204972d270b267b ]
 
-virtio_vdpa relies on the core's synchronize_rcu() fallback for callback
-synchronization. That covers IRQ handlers and sections with interrupts,
-preemption or bottom halves disabled. virtio_vdpa does not enforce any
-of those contexts when a vDPA driver invokes a callback.
+Commit 24d7071d9645 ("scsi: mpi3mr: A performance fix") increased the
+threaded IRQ poll sleep range from 2-20 us to 20-21 us to work around a
+timer slack issue.
 
-Add an SRCU domain per device and enter it around the virtqueue and
-config callbacks. Implement synchronize_cbs() with synchronize_srcu()
-so it covers the callbacks regardless of the calling context.
+On kernels unaffected by the timer slack issue, the longer sleep interval
+reduces reply queue processing efficiency and causes an approximately 7%
+throughput regression on NVMe direct-attached RAID10 configurations.
 
-SRCU uses per-CPU reader accounting, avoiding a single callback lock
-shared by all queues. Cover the config callback too, as virtio-pci
-does for its config vector.
+Restore the IRQ poll sleep base to 2 us (widening the usleep_range() upper
+bound to 10x the base instead of a fixed +1 us) to recover the lost
+throughput, and skip the sleep entirely once pend_ios reaches 0 so the poll
+loop exits immediately at the tail of a completion burst.
 
-Assisted-by: LLM
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20260908053817.26065-7-kmehltretter@gmail.com>
+Additionally, resolve the following issues in the reply queue processing
+and polling logic:
+
+ 1. Add missing dma_rmb() memory barriers in the admin and operational
+    reply queue processing loops. This ensures that the descriptor payload
+    is only read after the phase bit check is complete, preventing weakly
+    ordered architectures from speculatively processing stale data.
+
+ 2. Add bounds checking for `request_queue_id` in
+    mpi3mr_process_op_reply_q(). An out-of-range id is now logged and the
+    descriptor is retired (consumer index advanced, phase toggled on
+    wraparound) rather than aborting the loop in place, which previously
+    left the same corrupted descriptor at the head of the ring forever and
+    stalled polling indefinitely. It is not counted toward pend_ios, since
+    no real completion was processed for it.
+
+ 3. Recheck for a late-arriving descriptor via dma_rmb() while still
+    holding op_reply_q->in_use, instead of releasing it and reclaiming it
+    afterward, which could race and reprocess a descriptor with stale
+    indices or double-decrement in_use.
+
+ 4. Replace a direct panic() call with a safe ioc_err() log and abort in
+    mpi3mr_process_op_reply_desc() when mpi3mr_get_reply_virt_addr()
+    returns NULL. This prevents a single malformed DMA reply address from
+    crashing the entire host OS. The reply_dma output parameter is also
+    cleared before returning, since it was already populated with the
+    unvalidated address before the NULL check. Leaving it set would make
+    the caller repost that unvalidated address back to the hardware.
+
+Note: The unbounded busy-wait loop (usleep_range) in mpi3mr_isr_poll()
+flagged by automated review is intentionally retained. This short sleep
+polling mechanism is critical for batching completions and achieving the
+target throughput on high-performance NVMe configurations.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20260626114109.43685-1-ranjan.kumar@broadcom.com?part=5
+Closes: https://sashiko.dev/#/patchset/20260708183305.244485-1-ranjan.kumar@broadcom.com?part=5
+Closes: https://sashiko.dev/#/patchset/20260724102505.115136-1-ranjan.kumar@broadcom.com?part=5
+Closes: https://sashiko.dev/#/patchset/20260805110634.346670-1-ranjan.kumar@broadcom.com?part=5
+Co-developed-by: Chandrakanth Patil <chandrakanth.patil@broadcom.com>
+Signed-off-by: Chandrakanth Patil <chandrakanth.patil@broadcom.com>
+Signed-off-by: Ranjan Kumar <ranjan.kumar@broadcom.com>
+Link: https://patch.msgid.link/20260916082705.44712-6-ranjan.kumar@broadcom.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checked-out tree is Linux 7.3.6. `virtio_vdpa` still has no
-`synchronize_cbs()` hook, so reset and shutdown fall back to
-`synchronize_rcu()` while vDPA parents invoke those callbacks from
-ordinary process context. This patch closes that hole and should be
-backported here.
+I recommend backporting `7342b9f0e306` to the checked-out **v7.3.6**
+tree. Its `mpi3mr` driver uses a firmware-supplied queue ID for an
+unchecked array write and explicitly panics when an operational reply-
+frame address fails validation. The candidate fixes both paths. The
+timing change also fits this tree: its timer implementation honors the
+requested sleep range, so the original reason for enforcing a 20 µs
+minimum no longer applies. The patch applies without edits, builds, and
+passes a focused polling test. The reported 7% throughput loss was not
+independently measured in this review. [Local queue
+processing](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:591) ·
+[Local panic path](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_os.c:3510) · [Local timer
+implementation](/home/sasha/linux-cve/kernel/time/sleep_timeout.c:189)
 
-## Phase 1: Commit message forensics
+## Verification
 
-**Step 1.1:** Record: [virtio_vdpa] [implement] [per-device SRCU around
-virtqueue and config callbacks, and a `synchronize_cbs()` op that calls
-`synchronize_srcu()`].
+### Phase 1 — Commit message
 
-**Step 1.2:** Record: No `Fixes:`, `Reported-by:`, `Tested-by:`,
-`Reviewed-by:`, `Acked-by:`, `Link:`, or `Cc: stable`. Present tags:
-`Assisted-by: LLM`; `Signed-off-by: Karl Mehltretter
-<kmehltretter@gmail.com>`; `Signed-off-by: Michael S. Tsirkin
-<mst@redhat.com>` (virtio maintainer); `Message-ID:
-<20260908053817.26065-7-kmehltretter@gmail.com>`. That id is patch 6/6
-of `[PATCH v3 0/6] virtio: fix and add callback synchronization hooks`
-(cover letter is `-1`, this patch is `-7`).
+**1.1 Record:** `git describe HEAD` returned `v7.3.6`, HEAD was
+`1a0388846138`, and the Makefile reported 7.3.6. A path-limited subject
+search identified the candidate as `7342b9f0e306`. Its subsystem is
+`scsi: mpi3mr`, its action is **Fix**, and its stated purpose is to
+recover throughput lost to extended threaded-IRQ sleeps.
 
-**Step 1.3:** Record: Bug: `virtio_vdpa` never implements
-`synchronize_cbs()`, so `virtio_synchronize_cbs()` uses
-`synchronize_rcu()`. That grace period waits for RCU readers and for
-sections with preemption, interrupts, or bottom halves disabled
-(`include/linux/rcupdate.h`). vDPA parents are not required to call the
-callback in any of those contexts. Symptom: after reset or shutdown, the
-core treats callbacks as finished while one is still running, and the
-driver tears down virtqueue state underneath it. The author roots this
-in the transport, and points at virtio-pci, which already synchronizes
-its config vector the same way.
+**1.2 Record:** `git show` gave the following complete trailer
+inventory. The four `Closes` entries refer to successive reviews by the
+same automated reviewer. The final commit has no `Fixes`, `Tested-by`,
+`Reviewed-by`, `Acked-by`, or stable `Cc` trailer.
 
-**Step 1.4:** Record: This is a direct bug fix. "Implement" here fills
-in an existing optional op whose absence makes the core's post-reset
-flush a no-op for this transport.
+| Trailer | Value |
+|---|---|
+| Reported-by | Sashiko `<sashiko-bot@kernel.org>` |
+| Closes | [June 26 review](https://sashiko.dev/#/patchset/2026062611410
+9.43685-1-ranjan.kumar@broadcom.com?part=5) |
+| Closes | [July 8 review](https://sashiko.dev/#/patchset/20260708183305
+.244485-1-ranjan.kumar@broadcom.com?part=5) |
+| Closes | [July 24 review](https://sashiko.dev/#/patchset/2026072410250
+5.115136-1-ranjan.kumar@broadcom.com?part=5) |
+| Closes | [August 5 review](https://sashiko.dev/#/patchset/202608051106
+34.346670-1-ranjan.kumar@broadcom.com?part=5) |
+| Co-developed-by | Chandrakanth Patil
+`<chandrakanth.patil@broadcom.com>` |
+| Signed-off-by | Chandrakanth Patil `<chandrakanth.patil@broadcom.com>`
+|
+| Signed-off-by | Ranjan Kumar `<ranjan.kumar@broadcom.com>` |
+| Link | [September 16 submission](https://patch.msgid.link/202609160827
+05.44712-6-ranjan.kumar@broadcom.com) |
+| Signed-off-by | Martin K. Petersen (Oracle) `<mkp@kernel.org>` |
 
-## Phase 2: Diff analysis
+**1.3 Record:** The author reports approximately 7% lower throughput on
+direct-attached NVMe RAID10 with the 20–21 µs sleep. The message gives
+the configuration and the earlier driver commit, but no benchmark
+output, exact tested kernel release, crash trace, or count of affected
+users. It separately describes DMA ordering, queue-ID validation, an
+ownership recheck, and invalid-address handling. [Original performance r
+eport](https://lore.kernel.org/r/20260626114109.43685-6-
+ranjan.kumar@broadcom.com)
 
-**Step 2.1:** Record: One file, `drivers/virtio/virtio_vdpa.c`. The v3
-submission is 34 insertions and 3 deletions. Functions touched:
-`virtio_vdpa_config_cb`, `virtio_vdpa_virtqueue_cb`, new
-`virtio_vdpa_synchronize_cbs`, `virtio_vdpa_config_ops`,
-`virtio_vdpa_release_dev`, `virtio_vdpa_probe`. Scope: single-file
-surgical fix. The blob of the file in this tree is `6bcf4567a9292…`,
-which is the patch's `index` line, so the preimage matches this
-checkout.
+**1.4 Record:** The subject understates the correctness fixes. Two
+statements in the body need qualification for this checkout. The local
+invalid-ID path indexes the array and writes through it. The local
+empty-ring path drops `in_use` and returns. The stalled-index and
+release/reclaim defects described in the message were findings against
+**v3** of the patch. I excluded both from the evidence of existing local
+failures. [Local operational loop](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:574) · [v3 review](https://lore.kern
+el.org/r/20260724105000.F135F1F000E9@smtp.kernel.org)
 
-**Step 2.2:** Record:
-- Config callback: calls `virtio_config_changed()` with no reader
-  section → same call inside `srcu_read_lock()` / `srcu_read_unlock()`.
-- Virtqueue callback: `return vring_interrupt(0, vq)` → look up the
-  device, enter SRCU, call `vring_interrupt()`, leave SRCU, return its
-  result.
-- New `virtio_vdpa_synchronize_cbs()` → `synchronize_srcu()`. Wired into
-  `.synchronize_cbs`.
-- `release_dev`: `kfree` → `cleanup_srcu_struct()` then `kfree`.
-- `probe`: after `kzalloc_obj`, `init_srcu_struct()`; failure frees the
-  device and returns `-ENOMEM`. The `register_virtio_device()` failure
-  path still uses `put_device()` (release cleans SRCU). The path that
-  never registers cleans SRCU and frees directly.
+### Phase 2 — Diff and fix quality
 
-**Step 2.3:** Record: Synchronization fix. In-flight callbacks become
-SRCU readers, so `virtio_reset_device()` and `virtio_device_shutdown()`
-wait for them in any context. Normal (not fast) `srcu_read_lock()`
-includes the memory barrier the op's contract requires: writes before
-`synchronize_cbs()` are visible to a later `vring_interrupt()`.
+**2.1 Record:** `git show --numstat` reported **56 insertions and 8
+deletions** across three files. The change stays inside one driver.
 
-**Step 2.4:** Record: The change is small and locally correct. Init
-failure, the unregistered error path, and `put_device()` → `release` do
-not double-clean the SRCU domain. `synchronize_srcu()` sleeps; callers
-already sleep because the fallback is `synchronize_rcu()`. Reader cost
-is a per-CPU counter, which is why the author dropped a per-device
-rwlock between revisions. A callback that itself called
-`synchronize_srcu()` on this domain would deadlock; the virtio config-
-ops comment already forbids reset from a virtqueue or config callback.
+| File | Added/deleted | Modified code |
+|---|---:|---|
+| `mpi3mr.h` | +1/−1 | `MPI3MR_IRQ_POLL_SLEEP` |
+| `mpi3mr_fw.c` | +49/−5 | `mpi3mr_process_admin_reply_q()`,
+`mpi3mr_process_op_reply_q()`, `mpi3mr_isr_poll()` |
+| `mpi3mr_os.c` | +6/−2 | `mpi3mr_process_op_reply_desc()` |
 
-## Phase 3: Git history
+**2.2 Record:** I compared every hunk with the local function and
+checked the surrounding accounting and return paths.
 
-**Step 3.1:** Record: Callbacks and the missing hook come from
-`c043b4a8cf3b1` ("virtio: introduce a vDPA based transport",
-2020-04-01), which is an ancestor of HEAD. `synchronize_cbs` itself
-arrived in `48b69959a8559` (2022-05-31); pci, mmio, and ccw implemented
-it in the same series. `virtio_vdpa` did not. The bug is present in this
-tree.
+| Path | Before | After |
+|---|---|---|
+| Admin ring, first and subsequent descriptors | A matching phase bit
+leads directly to payload reads. | Both successful phase checks order
+payload reads with `dma_rmb()`. |
+| Operational ring, first and subsequent descriptors | A phase mismatch
+returns or ends the drain. A match leads directly to payload access. | A
+mismatch gets one recheck while `in_use` is held. A successful check is
+followed by `dma_rmb()` before consuming the payload. |
+| Operational request-queue lookup | `request_queue_id - 1` indexes
+`req_qinfo`, then the driver writes the request consumer index. | An
+out-of-range index logs an error and skips that write. The driver
+advances the reply ring and toggles phase on wrap. |
+| Operational accounting | Each processed entry increments both the
+returned descriptor count and the count subtracted from `pend_ios`. | An
+invalid queue ID increments only the returned descriptor count. It
+contributes nothing to the `pend_ios` subtraction. |
+| Threaded IRQ polling | The thread requests 20–21 µs of sleep before
+checking whether the queue drained. | The thread checks `pend_ios`
+first. If work remains, it requests 2–20 µs. |
+| Operational address reply | A failed address lookup calls `panic()`. |
+The driver logs the error, clears `*reply_dma`, and exits the handler.
+The caller’s existing nonzero check suppresses reposting. |
 
-**Step 3.2:** Record: No `Fixes:` tag. The related core commit that is
-in this tree is `098ef0ee55ebf` ("virtio: synchronize callbacks after
-device reset", upstream `dd75508e6fe7`). It adds
-`virtio_synchronize_cbs()` after `reset()` and states that only
-transports which implement the hook actually flush an in-flight
-callback. `f49e6cf91942`, the linux-next commit the series was rebased
-onto, is a commit object but is not an ancestor of HEAD. The behavior it
-provided is the `098ef0ee55ebf` change, which is in this tree.
+**2.3 Record:** The verified bug classes are an unchecked firmware-
+derived array index, missing DMA read ordering, a host panic on a
+rejected reply address, and a polling delay after the last completion.
+The local request-queue allocation and `num_op_req_q` assignment support
+the new bound. The kernel’s DMA documentation describes this ownership-
+check-then-barrier pattern for coherent descriptors. [Queue
+allocation](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:2500)
+· [DMA ordering documentation](/home/sasha/linux-
+cve/Documentation/memory-barriers.txt:1927)
 
-**Step 3.3:** Record: Recent `virtio_vdpa.c` history is map ops,
-allocation helpers, and affinity fixes. None adds callback
-synchronization. Same-series patches already in this tree:
-`395c923d3946d` and `707cb4908186c` (virtio-ccw `synchronize_cbs` fixes,
-Message-IDs `…26065-2` and `…26065-3`). Remoteproc, UML, and tmfifo
-pieces of that series are not in this tree. This patch does not depend
-on them; it only uses `virtio_config_ops.synchronize_cbs` and the SRCU
-API, both present.
+**2.4 Record:** The bounds check precedes the first indexed write. The
+ring still advances on the error path, and the output address is cleared
+before control returns to the reposting caller. Two limits remain. A
+malformed operational address exits before `scsi_done()`, and the
+polling loop still has no elapsed-time limit if pending work makes no
+progress. The patch improves host survivability without establishing
+recovery of the affected command. [Completion and exit
+paths](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:3727) ·
+[Submitted polling change](https://lore.kernel.org/r/20260916082705.4471
+2-6-ranjan.kumar@broadcom.com)
 
-**Step 3.4:** Record: Karl Mehltretter already has virtio fixes in this
-tree (`3f9a0fceb730f` unregister UAF, `d7808b37da0a6` virtio_input
-callback ordering) and is `Reported-by` / `Tested-by` on the core reset-
-sync commit. Michael Tsirkin is listed under VIRTIO CORE in
-`MAINTAINERS` and signed off.
+### Phase 3 — Git history and prerequisites
 
-**Step 3.5:** Record: No prerequisite commit. `TREE_SRCU` defaults on
-when `TINY_RCU` is off, and `TINY_SRCU` defaults on when `TINY_RCU` is
-on, so SRCU is built for every config. The patch applies on its own.
+**3.1 Record:** Range-limited `git blame`, commit inspection, and
+release-tag ancestry checks traced the admin phase checks to
+`824a156633df`, the operational index and panic to `023ab2a9b4ed`, and
+the threaded poller to `463429f8dd5c`. All three first appear in the
+v5.14 mainline release. The 20 µs minimum traces to `24d7071d9645`,
+first in v6.12. These are introduction points for the code present in
+this checkout.
 
-## Phase 4: Mailing list
+**3.2 Record:** The final candidate has no `Fixes` trailer. I followed
+`24d7071d9645` from the body and confirmed that v1 explicitly named it
+in `Fixes`. `git merge-base --is-ancestor` confirmed it is in HEAD. Its
+author reported about a 30% loss in certain tests when RT timer handling
+reduced the sleep to 2 µs. That earlier result makes the local timer
+check important. [Original workaround discussion](https://lore.kernel.or
+g/r/20240903144729.37218-1-thenzl@redhat.com) · [Candidate v1](https://l
+ore.kernel.org/r/20260626114109.43685-6-ranjan.kumar@broadcom.com)
 
-**Step 4.1:** Record: `b4 mbox` of
-`20260908053817.26065-7-kmehltretter@gmail.com` saved a 17-message
-thread. Latest revision is v3; `b4` reported no newer revision. v3
-switched virtio_vdpa from a per-device rwlock to SRCU and extended
-coverage to the config callback. Michael Tsirkin replied to the cover
-letter: "Thanks I applied since this looks like a net improvement," and
-asked the author to say which patches were tested. No NAK on this patch.
-An automated review flagged a pre-existing use-after-free if
-`find_vqs()` fails midway; Tsirkin called that a false positive because
-IRQs are not allocated yet. No reviewer added `Cc: stable` on this
-patch.
+**3.3 Record:** Path-limited file history identified two relevant
+intervening fixes. `d5a68ed207f5` strengthened reply-frame bounds and
+alignment validation. `31693fbbfa21` initiates recovery when a
+completion cannot be associated with a SCSI command. The invalid-address
+panic occurs before that command lookup. Neither intervening change
+fixes the candidate’s queue-ID or panic path. [Local address
+validator](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:124) ·
+[Local command lookup](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_os.c:3548)
 
-**Step 4.2:** Record: The thread went to the virtio maintainer. Tsirkin
-applied the series. Jason Wang and Eugenio Pérez are the other VIRTIO
-CORE maintainers; the saved thread does not show a separate review from
-them on this patch.
+**3.4 Record:** The author-filtered driver log shows Ranjan Kumar also
+implemented queue-full tracking, invalid-completion recovery, and
+shutdown handling. He is a regular driver contributor. Local
+`MAINTAINERS` lists Sathya Prakash Veerichetty among the driver
+maintainers and Martin K. Petersen as a SCSI subsystem maintainer.
+[Driver maintainers](/home/sasha/linux-cve/MAINTAINERS:5514) · [SCSI
+maintainers](/home/sasha/linux-cve/MAINTAINERS:24586)
 
-**Step 4.3:** Record: No syzbot, bugzilla, or stack trace. The concrete
-failure mode is the one already documented by `098ef0ee55ebf`: a
-callback still running while the driver tears down the queues. That
-commit is already in 7.3.6.
+**3.5 Record:** I checked both timer commits and the live call path.
+`0c52310f2600` introduced the RT override that motivated the workaround.
+`ed4fb6d7ef68`, also an ancestor of HEAD, removed that override. Here
+`usleep_range_state()` computes `max - min`, and
+`schedule_hrtimeout_range_clock()` passes it to the hrtimer. The local
+source already supplies the queue fields, helpers, and accounting used
+by the patch. No sibling series patch was needed to apply or compile it.
+[Sleep-range calculation](/home/sasha/linux-
+cve/kernel/time/sleep_timeout.c:362) · [Timer setup](/home/sasha/linux-
+cve/kernel/time/sleep_timeout.c:210)
 
-**Step 4.4:** Record: Standalone relative to the other five patches.
-Cover letter: UML and tmfifo callbacks already run in contexts
-`synchronize_rcu()` covers; remoteproc callbacks can sleep; virtio_vdpa
-is the transport whose callback context is unconstrained. The two ccw
-patches from this series are already in this tree because they carried
-`Fixes:` tags. This one did not, which is why it is under manual review.
+### Phase 4 — Mailing-list and report investigation
 
-**Step 4.5:** Record: No stable-list discussion of this specific patch
-turned up in the lore thread. The core hook it implements was backported
-here as `098ef0ee55ebf`.
+**4.1 Record:** `b4 dig -c 7342b9f0e306` found an exact patch-ID match
+for **v5 05/10**. `b4 dig -a` conflated unrelated, similarly titled
+older series. I resolved the revision history using the v5 cover letter,
+the message IDs in the four `Closes` links, and the archived review
+replies. They establish v1 through v5. The v5 thread retrieved by `b4
+dig -m` contained the cover letter and ten patches. I found no later
+revision, v5 NAK, or patch-specific stable nomination in the retrieved
+material. [v5 patch](https://lore.kernel.org/r/20260916082705.44712-6-
+ranjan.kumar@broadcom.com) · [v5 cover letter and revision history](http
+s://lore.kernel.org/r/20260916082705.44712-1-ranjan.kumar@broadcom.com)
 
-## Phase 5: Code semantic analysis
+**4.2 Record:** `b4 dig -w` listed `linux-scsi`, Martin Petersen, Sathya
+Prakash, Chandrakanth Patil, Ranjan Kumar, `vishakhavc@google.com`,
+`ipylypiv@google.com`, and Sashiko. The appropriate subsystem and driver
+maintainers received the submission. Petersen signed the commit. I found
+no independent hardware-test endorsement in the retrieved thread.
+[Original submission](https://lore.kernel.org/r/20260916082705.44712-6-
+ranjan.kumar@broadcom.com)
 
-**Step 5.1:** Record: `virtio_vdpa_config_cb`,
-`virtio_vdpa_virtqueue_cb`, `virtio_vdpa_synchronize_cbs`,
-`virtio_vdpa_probe`, `virtio_vdpa_release_dev`.
+**4.3 Record:** I checked the four Sashiko records and read their
+archived review emails. The v1 review identified DMA ordering. The v2
+review flagged queue-ID validation, invalid-address panic, and polling
+concerns. The v3 review identified errors in the proposed retry and
+invalid-descriptor handling. The v4 review flagged incorrect pending-I/O
+accounting and raised separate concerns about the admin reply address
+and queue unlock ordering. These are automated code-review findings. The
+throughput figure comes from the author. I found no sanitizer trace,
+field crash count, or independent RAID10 benchmark. [v1 review](https://
+lore.kernel.org/r/20260626120254.B17191F000E9@smtp.kernel.org) · [v2 rev
+iew](https://lore.kernel.org/r/20260708193030.5E7511F000E9@smtp.kernel.o
+rg) · [v3 review](https://lore.kernel.org/r/20260724105000.F135F1F000E9@
+smtp.kernel.org) · [v4 review](https://lore.kernel.org/r/20260805113238.
+427781F00A3E@smtp.kernel.org)
 
-**Step 5.2:** Record: The two callbacks are registered with
-`ops->set_vq_cb()` and `ops->set_config_cb()` and invoked by the vDPA
-parent. `virtio_synchronize_cbs()` (`include/linux/virtio_config.h`)
-calls `.synchronize_cbs` when it is set. Call sites in this tree:
-`virtio_reset_device()` (after reset, unconditional; also before reset
-when notification hardening is on), `virtio_device_shutdown()`, and
-`virtio_device_ready()` under `CONFIG_VIRTIO_HARDEN_NOTIFICATION`.
-Drivers such as virtio_net, virtio_blk, virtio_scsi, and virtio_fs call
-`virtio_reset_device()` on remove.
+**4.4 Record:** The cover letter identifies the neighboring patches as
+shutdown policy, MPI headers, timestamp synchronization, NVMe page-size
+handling, resource cleanup, and a driver-version update. It specifically
+identifies excluding corrupt queue IDs from `pend_ios` accounting as the
+v5 change to patch 5. The isolated apply and compile checks confirmed
+patch 5 can stand alone here. [Series cover letter](https://lore.kernel.
+org/r/20260916082705.44712-1-ranjan.kumar@broadcom.com)
 
-**Step 5.3:** Record: Callbacks call `virtio_config_changed()` and
-`vring_interrupt()`. The new op calls `synchronize_srcu()`. Probe calls
-`init_srcu_struct()`; release calls `cleanup_srcu_struct()`.
+**4.5 Record:** Direct lore web requests returned HTTP 403, and the
+stable-list query through `b4` returned an error. I repeated the exact-
+subject and `mpi3mr`/`timer slack` searches against a public-inbox
+mirror. Both returned “No results found.” I found no stable-specific
+technical objection or nomination in those searches. [Stable archive
+search](https://lore-
+kernel.gnuweeb.org/stable/?q=%22extended+IRQ+poll+sleep%22)
 
-**Step 5.4:** Record: Reachable on device remove, reset, and shutdown of
-a virtio device bound through vDPA. Parents that call the callback
-outside an RCU-covered section, verified in this tree:
-- `mlx5_cvq_kick_handler()` is a work item on
-  `create_singlethread_workqueue("mlx5_vdpa_wq")` and calls
-  `vringh_notify()` → `mlx5_cvq_notify()` → the virtqueue callback with
-  no `local_bh_disable()` and no interrupt disable.
-- `update_carrier()` is on that same workqueue and calls the config
-  callback the same way.
-- `pds_vdpa_notify_handler()` runs from `blocking_notifier_call_chain()`
-  (`BLOCKING_NOTIFIER_HEAD(pds_notify_chain)`) and calls the config
-  callback from process context.
+### Phase 5 — Code semantics and reachability
 
-IRQ parents (ifcvf, vp_vdpa, eni, octep, solidrun, pds ISR, mlx5
-`mlx5_vdpa_int_handler`) and BH-disabled parents (vduse `spin_lock_bh`,
-vdpa_sim `local_bh_disable` around `vringh_notify`) are already covered
-by `synchronize_rcu()`. The workqueue and blocking-notifier paths are
-not.
+**5.1 Record:** Semcode was unavailable. I used the diff hunk headers,
+`git grep`, and local function bodies to identify the four modified
+functions listed in Phase 2.
 
-**Step 5.5:** Record: pci uses `synchronize_irq()` via
-`vp_synchronize_vectors()`; mmio uses `synchronize_irq()`; ccw takes the
-handler lock. virtio_vdpa is the transport in this tree that still has a
-NULL hook. No second copy of this bug in `virtio_vdpa.c`.
+**5.2 Record:** The direct callers establish the execution contexts.
 
-## Phase 6: This tree
+| Modified function | Verified callers or registration |
+|---|---|
+| `mpi3mr_process_admin_reply_q()` | Primary ISR, threaded poller,
+watchdog work, and task-management completion handling |
+| `mpi3mr_process_op_reply_q()` | Primary ISR, threaded poller, block
+multiqueue poll callback, request submission when the queue is full, and
+the pending-I/O drain helper |
+| `mpi3mr_isr_poll()` | Registered as the secondary IRQ handler on
+non-`PREEMPT_RT` builds |
+| `mpi3mr_process_op_reply_desc()` | Called by
+`mpi3mr_process_op_reply_q()` |
 
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`). `drivers/virtio/virtio_vdpa.c` has
-the unguarded callbacks and no `.synchronize_cbs`. The bug is in this
-tree, from the 2020 driver plus the 2022 core fallback.
+**5.3 Record:** The queue drain reads descriptors, invokes the
+descriptor handler, conditionally reposts a reply buffer, writes the
+hardware consumer index, and accounts for pending I/O. The normal
+operational descriptor path resolves a SCSI command and calls
+`scsi_done()`. The poller drains queues, conditionally sleeps, and re-
+enables the IRQ. These uses explain why ring progress, command
+completion, and pending-I/O accounting must be examined separately.
+[Operational drain](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:561) · [IRQ
+registration](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:798)
+· [SCSI completion](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_os.c:3734)
 
-**Step 6.2:** Record: Clean apply. Current probe, callbacks, ops table,
-and release match the patch context, and the file blob id matches.
+**5.4 Record:** I traced normal I/O from `scsi_queue_rq()` through
+`scsi_dispatch_cmd()`, the host template’s `mpi3mr_qcmd()`, and
+`mpi3mr_op_request_post()`. Completion returns through the IRQ handlers
+or the SCSI multiqueue poll callback. Ordinary I/O on a device using
+this driver therefore exercises the affected code. I found no evidence
+that an unprivileged process controls the firmware reply fields. [SCSI
+dispatch](/home/sasha/linux-cve/drivers/scsi/scsi_lib.c:1929) · [Driver
+host template](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_os.c:5410) · [Block poll
+callback](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:653)
 
-**Step 6.3:** Record: `git log --grep='synchronize_cbs' --
-drivers/virtio` shows the core flush and the pci/mmio/ccw
-implementations. Nothing in `virtio_vdpa.c` implements the hook. No
-earlier version of this fix is present.
+**5.5 Record:** The NVMe PCI completion loop uses `dma_rmb()` between
+its phase test and completion processing, providing a local comparison
+for the ordering fix. I also checked the sibling `mpi3mr` admin
+descriptor handler. On a failed lookup it can return with a nonzero
+`reply_dma` still set. The candidate’s address-clearing fix covers
+operational replies only. [NVMe completion ordering](/home/sasha/linux-
+cve/drivers/nvme/host/pci.c:1628) · [Admin address
+handling](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:402)
 
-## Phase 7: Subsystem
+### Phase 6 — Applicability to v7.3.6
 
-**Step 7.1:** Record: virtio transport, `drivers/virtio/virtio_vdpa.c`.
-Criticality IMPORTANT: virtio_net, virtio_blk, and similar drivers bound
-to vDPA devices (mlx5 offload, IFC, vduse, vdpa_sim, AMD PDS).
+**6.1 Record:** All three files exist and matched HEAD before the check.
+Direct inspection found the 20 µs constant, the sleep before the
+pending-count check, the unchecked queue lookup, phase checks without
+DMA barriers, and the explicit panic. [Sleep
+constant](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr.h:180) ·
+[Local poll loop](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:751)
 
-**Step 7.2:** Record: The file is still changing (map ops, allocation
-helpers, affinity). The missing hook dates from 2022, not from a commit
-that landed after 7.3 branched.
+**6.2 Record:** `git apply --check --verbose` passed. The header hunk
+moved by −2 lines and the OS hunk by +17 lines. I applied the patch with
+zero fuzz to a temporary driver copy and compiled it against this
+checkout’s prepared 7.3.6 headers, enabling the driver for that build.
+Both changed translation units compiled, and Kbuild linked `mpi3mr.o`.
 
-## Phase 8: Impact and risk
+I also exercised the patched `mpi3mr_isr_poll()` body with simulated
+normal completions. One completion produced zero sleeps. Two successive
+completions produced one sleep request with arguments `(2, 20)`. Both
+cases drained the queue and re-enabled the IRQ exactly once. This
+verifies the polling control flow. Hardware timing, DMA behavior, and
+RAID throughput were not exercised. The initial sandbox and patch-tool
+attempts failed because `/tmp` had exhausted its inodes. The retries
+completed using temporary workspace storage. The tracked driver sources
+were unchanged.
 
-**Step 8.1:** Record: Driver-specific. Hosts using virtio drivers on top
-of a vDPA device. mlx5_vdpa and PDS are production paths; vduse and
-vdpa_sim are software devices.
+**6.3 Record:** Path-limited history searches and direct code comparison
+found no equivalent local fix. The reply-frame validator already rejects
+malformed addresses, which makes the still-present operational `panic()`
+particularly relevant to this tree. [Validator](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:124) · [Caller](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_os.c:3510)
 
-**Step 8.2:** Record: Trigger is reset, remove, or shutdown while a
-parent invokes a callback from process context. Interface teardown,
-driver reload, and reboot do this. Not a typical unprivileged syscall.
-The window is real on mlx5's control-queue and link-update workqueue and
-on PDS's blocking notifier; it is timing-dependent.
+### Phase 7 — Subsystem context
 
-**Step 8.3:** Record: Failure mode is a virtqueue or config callback
-still executing after `virtio_reset_device()` has returned, while the
-virtio driver frees the queues. That is a use-after-free. Severity HIGH.
-`virtio_config_changed()` holds `config_lock` with IRQs disabled for the
-driver callback itself, so the config path is partly covered by the RCU
-fallback once that lock is taken. `vring_interrupt()` does not disable
-preemption around the driver callback, so the virtqueue path is not.
+**7.1 Record:** **IMPORTANT, driver-specific.** Kconfig identifies
+`CONFIG_SCSI_MPI3MR` as the Broadcom MPI3 storage and RAID controller
+driver and requires PCI and SCSI. The sampled local build configuration
+had the driver disabled, so I enabled it for the isolated compile check.
+The verdict concerns the checked-out kernel source available to users
+who enable that driver. [Driver Kconfig](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/Kconfig:3)
 
-**Step 8.4:** Record: Benefit is high for vDPA users because this tree
-already calls `virtio_synchronize_cbs()` after every reset and relies on
-the transport to make that wait real. Risk is low: one file, about 30
-lines, standard SRCU, no new API, clean apply. Reset waits a grace
-period, which is the point of the hook.
+**7.2 Record:** The latest 20 path-limited driver and SCSI history
+entries show active maintenance, including fixes to reply-frame access,
+sense-buffer access, PCI error recovery, and firmware-event lifetime.
+Blame establishes that the specific unchecked write and panic predate
+this recent work.
 
-## Phase 9: Synthesis
+### Phase 8 — Impact and risk
 
-**Step 9.1:** Record:
-- For: real use-after-free window on reset/shutdown; core fix already in
-  7.3.6 only works when the transport implements the hook; process-
-  context callers verified in mlx5 and PDS; same pattern as
-  pci/mmio/ccw; maintainer applied it; small; clean apply; SRCU always
-  built; sibling ccw fixes from the same series already in this tree.
-- Against: no crash report or `Tested-by` on this patch; maintainer
-  asked which patches were tested and the thread does not answer that;
-  some parents also flush their own work or share a lock with reset, so
-  those particular paths are already serialized inside `reset()`; hot-
-  path SRCU reader cost.
-- Unresolved: no stable@ discussion of this patch specifically; no
-  statement in the thread of which patches the author ran.
+**8.1 Record:** The completion fixes affect systems using an MPI3
+controller with `CONFIG_SCSI_MPI3MR` enabled. The sleep change has
+narrower scope: the dedicated poll handler is registered on
+non-`PREEMPT_RT` builds, and the ISR checks `threaded_isr_poll`, which
+defaults to true. The reported throughput impact is specific to the
+author’s direct-attached NVMe RAID10 configuration. [Polling
+switch](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:25) · [IRQ
+selection](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:798)
 
-The parent-side flush does not cover `virtio_device_shutdown()`, which
-synchronizes before `reset()`, and it is not a property the virtio core
-can rely on. The hook is how the core waits.
+**8.2 Record:** Normal I/O can activate threaded polling when the driver
+requests it and work is pending. The unchecked write and panic
+additionally require an invalid firmware reply field. Their production
+frequency and unprivileged triggerability are unverified. [Poll
+activation](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:716) ·
+[Submission-side pending count](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:2649)
 
-**Step 9.2:**
-1. Obviously correct and tested? PASS for correctness (SRCU readers
-   around both callbacks, cleanup on every free path, maintainer
-   applied). Testing is only the author's general virtio work and the
-   core commit's `Tested-by`, not a separate tag on this patch.
-2. Fixes a real bug that affects users? PASS. Process-context callbacks
-   are in this tree, and reset already claims they are finished.
-3. Important issue? PASS. Use-after-free on device
-   reset/remove/shutdown. Severity HIGH.
-4. Small and contained? PASS. One file, 34 insertions, 3 deletions.
-5. No new features or APIs? PASS. Fills an optional op added in 2022.
-6. Can apply to the local tree? PASS. Preimage blob matches HEAD.
+**8.3 Record:** **CRITICAL conditional failure severity.** A rejected
+operational address reaches an explicit host panic. An invalid queue ID
+can direct a write outside the request-queue array. Those consequences
+follow from the local code. The approximately 7% throughput regression
+is a separate, author-reported performance impact. [Unchecked
+write](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:591) ·
+[Panic](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:3512)
 
-**Step 9.3:** Record: Not a device-id, quirk, devicetree, build, or
-documentation exception. It qualifies as a normal bug fix.
+**8.4 Record:** **High benefit, moderate regression risk.** The patch
+removes two severe failure paths and restores a sleep range compatible
+with this tree’s timers. Risk comes from changing a storage completion
+hot path, adding DMA barriers, and altering poll timing. The clean build
+and normal-path test reduce implementation uncertainty. CPU cost, real-
+device throughput, and recovery of the individual malformed completion
+remain unmeasured.
 
-**Step 9.4:** Backport it. 7.3.6 already flushes callbacks after reset
-and already contains the rest of the virtio-ccw half of this series.
-`virtio_vdpa` is the transport where that flush is still
-`synchronize_rcu()`, and parents in this tree invoke the callback from
-workqueues and a blocking notifier. The patch makes that flush wait for
-those callbacks, applies as written, and does not add an API.
+### Phase 9 — Stable decision
 
-Verification:
-- [Phase 1] Parsed the message: no Fixes/Reported-by/syzbot; SOB Michael
-  Tsirkin; Message-ID `20260908053817.26065-7-kmehltretter@gmail.com`.
-- [Phase 2] Diff is `drivers/virtio/virtio_vdpa.c` only; SRCU around
-  both callbacks; `synchronize_srcu()`; init/cleanup on probe, release,
-  and the unregistered error path. v3 mail says 34 insertions, 3
-  deletions.
-- [Phase 3] `git blame` callbacks: `c043b4a8cf3b1` (2020), ancestor of
-  HEAD. `synchronize_cbs` op: `48b69959a8559`, ancestor. Core post-reset
-  flush: `098ef0ee55ebf`, ancestor. `f49e6cf91942` exists and is not an
-  ancestor.
-- [Phase 3] `git rev-parse HEAD:drivers/virtio/virtio_vdpa.c` starts
-  with `6bcf4567a9292`, the patch index.
-- [Phase 3] Author commits in-tree: `3f9a0fceb730f`, `d7808b37da0a6`.
-  Same-series ccw commits in-tree: `395c923d3946d`, `707cb4908186c`. No
-  `vq_srcu` / tmfifo / uml synchronize symbols in the tree.
-- [Phase 4] `b4 mbox` retrieved 17 messages. Tsirkin: "I applied since
-  this looks like a net improvement." v3 is the latest revision.
-  Automated UAF note dismissed by Tsirkin as a false positive.
-- [Phase 5] `virtio_synchronize_cbs()` callers: `virtio_reset_device`,
-  `virtio_device_shutdown`, `virtio_device_ready`. mlx5
-  `mlx5_cvq_kick_handler` / `update_carrier` run on a singlethread
-  workqueue and call callbacks with no BH/IRQ disable. PDS uses
-  `BLOCKING_NOTIFIER_HEAD` and calls the config callback from
-  `pds_vdpa_notify_handler`. `rcupdate.h` documents that
-  `synchronize_rcu()` waits for preempt-disabled, irq-disabled, and bh-
-  disabled regions.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. `synchronize_cbs` is absent
-  from `drivers/virtio/virtio_vdpa.c`.
-- [Phase 7] `MAINTAINERS` VIRTIO CORE: Michael S. Tsirkin.
-  `kernel/rcu/Kconfig`: `TINY_SRCU` / `TREE_SRCU` default y, so SRCU is
-  always built.
-- [Phase 8] Failure mode: callback still running after reset returns,
-  driver frees the virtqueue. Severity HIGH.
-- UNVERIFIED: No runtime test of the race in this checkout. No stable@
-  thread specifically about this patch. The thread does not say whether
-  the author booted virtio_vdpa with the patch.
+**9.1 Record:** The strongest evidence for backporting is the locally
+verified unchecked write and panic, supported by the DMA ordering check,
+timer history, clean application, and successful build. The evidence
+against is the breadth of behavior changed in one hot path, the retained
+unbounded polling condition, and the lack of independent hardware
+testing. I did not give decision weight to a claimed local double-
+decrement, a claimed existing stuck-descriptor loop, a specific field
+failure rate, or an unverified 7% improvement on v7.3.6.
+
+**9.2 Record:** I checked the six requested criteria against the local
+stable rules. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:6)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS, with limited test coverage |
+Verified the bounds, ordering, counter split, and error exit by
+inspection. The patched driver built and the normal poll-exit test
+passed. Hardware behavior remains unverified. |
+| Fixes a real user-affecting bug | PASS | A rejected operational reply
+address currently panics the host. The author also identifies a concrete
+storage configuration with a throughput loss. |
+| Important issue | PASS | Host panic and potential out-of-bounds kernel
+write. |
+| Small and contained | PASS on functional scope | +56/−8 in one driver.
+The local document’s 100-line size guideline is a caveat: the default
+diff has 125 hunk lines including context, or 88 with one context line.
+|
+| No new features or APIs | PASS | The changes are internal to existing
+queue processing and IRQ polling. |
+| Applies to this checkout | PASS | Clean `git apply --check`, zero-fuzz
+application, successful compilation and object link. |
+
+**9.3 Record:** No device-ID, hardware-quirk, device-tree, build-fix, or
+documentation exception is needed. This qualifies on storage-driver
+correctness.
+
+**9.4 Record:** Backport the commit to **v7.3.6**. The locally verified
+prevention of a host panic and an unchecked kernel write justifies the
+change even without relying on the reported throughput percentage.
 
 **YES**
 
- drivers/virtio/virtio_vdpa.c | 34 +++++++++++++++++++++++++++++++---
- 1 file changed, 31 insertions(+), 3 deletions(-)
+ drivers/scsi/mpi3mr/mpi3mr.h    |  2 +-
+ drivers/scsi/mpi3mr/mpi3mr_fw.c | 54 ++++++++++++++++++++++++++++++---
+ drivers/scsi/mpi3mr/mpi3mr_os.c |  8 +++--
+ 3 files changed, 56 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/virtio/virtio_vdpa.c b/drivers/virtio/virtio_vdpa.c
-index 6bcf4567a9292..f9559b6b2e0b6 100644
---- a/drivers/virtio/virtio_vdpa.c
-+++ b/drivers/virtio/virtio_vdpa.c
-@@ -12,6 +12,7 @@
- #include <linux/device.h>
- #include <linux/kernel.h>
- #include <linux/slab.h>
-+#include <linux/srcu.h>
- #include <linux/uuid.h>
- #include <linux/group_cpus.h>
- #include <linux/virtio.h>
-@@ -27,6 +28,7 @@
- struct virtio_vdpa_device {
- 	struct virtio_device vdev;
- 	struct vdpa_device *vdpa;
-+	struct srcu_struct cb_srcu;
- 	u64 features;
- };
+diff --git a/drivers/scsi/mpi3mr/mpi3mr.h b/drivers/scsi/mpi3mr/mpi3mr.h
+index 29c1f137e2fe6..f4d604c36ebc6 100644
+--- a/drivers/scsi/mpi3mr/mpi3mr.h
++++ b/drivers/scsi/mpi3mr/mpi3mr.h
+@@ -179,7 +179,7 @@ extern atomic64_t event_counter;
+ #define MPI3MR_DEFAULT_SDEV_QD	32
  
-@@ -114,8 +116,11 @@ static bool virtio_vdpa_notify_with_data(struct virtqueue *vq)
- static irqreturn_t virtio_vdpa_config_cb(void *private)
- {
- 	struct virtio_vdpa_device *vd_dev = private;
-+	int idx;
+ /* Definitions for Threaded IRQ poll*/
+-#define MPI3MR_IRQ_POLL_SLEEP			20
++#define MPI3MR_IRQ_POLL_SLEEP			2
+ #define MPI3MR_IRQ_POLL_TRIGGER_IOCOUNT		8
  
-+	idx = srcu_read_lock(&vd_dev->cb_srcu);
- 	virtio_config_changed(&vd_dev->vdev);
-+	srcu_read_unlock(&vd_dev->cb_srcu, idx);
+ /* Definitions for the controller security status*/
+diff --git a/drivers/scsi/mpi3mr/mpi3mr_fw.c b/drivers/scsi/mpi3mr/mpi3mr_fw.c
+index 3fb2a797ed766..80603d84a8f47 100644
+--- a/drivers/scsi/mpi3mr/mpi3mr_fw.c
++++ b/drivers/scsi/mpi3mr/mpi3mr_fw.c
+@@ -489,6 +489,12 @@ int mpi3mr_process_admin_reply_q(struct mpi3mr_ioc *mrioc)
+ 		return 0;
+ 	}
  
- 	return IRQ_HANDLED;
- }
-@@ -123,8 +128,22 @@ static irqreturn_t virtio_vdpa_config_cb(void *private)
- static irqreturn_t virtio_vdpa_virtqueue_cb(void *private)
- {
- 	struct virtqueue *vq = private;
-+	struct virtio_vdpa_device *vd_dev = to_virtio_vdpa_device(vq->vdev);
-+	irqreturn_t ret;
-+	int idx;
++	/*
++	 * Ensure that the descriptor payload is read only after
++	 * the phase bit check is complete.
++	 */
++	dma_rmb();
 +
-+	idx = srcu_read_lock(&vd_dev->cb_srcu);
-+	ret = vring_interrupt(0, vq);
-+	srcu_read_unlock(&vd_dev->cb_srcu, idx);
+ 	do {
+ 		if (mrioc->unrecoverable || mrioc->io_admin_reset_sync)
+ 			break;
+@@ -509,6 +515,13 @@ int mpi3mr_process_admin_reply_q(struct mpi3mr_ioc *mrioc)
+ 		if ((le16_to_cpu(reply_desc->reply_flags) &
+ 		    MPI3_REPLY_DESCRIPT_FLAGS_PHASE_MASK) != exp_phase)
+ 			break;
 +
-+	return ret;
-+}
++		/*
++		 * Ensure that the descriptor payload is read only after
++		 * the phase bit check is complete.
++		 */
++		dma_rmb();
 +
-+static void virtio_vdpa_synchronize_cbs(struct virtio_device *vdev)
-+{
-+	struct virtio_vdpa_device *vd_dev = to_virtio_vdpa_device(vdev);
+ 		if (threshold_comps == MPI3MR_THRESHOLD_REPLY_COUNT) {
+ 			writel(admin_reply_ci,
+ 			    &mrioc->sysif_regs->admin_reply_queue_ci);
+@@ -580,15 +593,33 @@ int mpi3mr_process_op_reply_q(struct mpi3mr_ioc *mrioc,
+ 	reply_desc = mpi3mr_get_reply_desc(op_reply_q, reply_ci);
+ 	if ((le16_to_cpu(reply_desc->reply_flags) &
+ 	    MPI3_REPLY_DESCRIPT_FLAGS_PHASE_MASK) != exp_phase) {
++		/* Recheck under in_use before releasing, to avoid a reclaim race */
++		dma_rmb();
++		if ((le16_to_cpu(reply_desc->reply_flags) &
++		    MPI3_REPLY_DESCRIPT_FLAGS_PHASE_MASK) == exp_phase)
++			goto process_desc;
+ 		atomic_dec(&op_reply_q->in_use);
+ 		return 0;
+ 	}
++process_desc:
++	/*
++	 * Ensure that the descriptor payload is read only after
++	 * the phase bit check is complete.
++	 */
++	dma_rmb();
  
--	return vring_interrupt(0, vq);
-+	synchronize_srcu(&vd_dev->cb_srcu);
- }
+ 	do {
+ 		if (mrioc->unrecoverable || mrioc->io_admin_reset_sync)
+ 			break;
  
- static struct virtqueue *
-@@ -440,6 +459,7 @@ static const struct virtio_config_ops virtio_vdpa_config_ops = {
- 	.reset		= virtio_vdpa_reset,
- 	.find_vqs	= virtio_vdpa_find_vqs,
- 	.del_vqs	= virtio_vdpa_del_vqs,
-+	.synchronize_cbs = virtio_vdpa_synchronize_cbs,
- 	.get_features	= virtio_vdpa_get_features,
- 	.finalize_features = virtio_vdpa_finalize_features,
- 	.bus_name	= virtio_vdpa_bus_name,
-@@ -454,6 +474,7 @@ static void virtio_vdpa_release_dev(struct device *_d)
- 	struct virtio_vdpa_device *vd_dev =
- 	       container_of(vdev, struct virtio_vdpa_device, vdev);
- 
-+	cleanup_srcu_struct(&vd_dev->cb_srcu);
- 	kfree(vd_dev);
- }
- 
-@@ -467,6 +488,11 @@ static int virtio_vdpa_probe(struct vdpa_device *vdpa)
- 	if (!vd_dev)
- 		return -ENOMEM;
- 
-+	if (init_srcu_struct(&vd_dev->cb_srcu)) {
-+		kfree(vd_dev);
-+		return -ENOMEM;
-+	}
+ 		req_q_idx = le16_to_cpu(reply_desc->request_queue_id) - 1;
 +
- 	vd_dev->vdev.dev.parent = vdpa->map ? &vdpa->dev :
- 				  vdpa_get_map(vdpa).dma_dev;
- 	vd_dev->vdev.dev.release = virtio_vdpa_release_dev;
-@@ -489,10 +515,12 @@ static int virtio_vdpa_probe(struct vdpa_device *vdpa)
- 	return 0;
++		if (unlikely(req_q_idx >= mrioc->num_op_req_q)) {
++			ioc_err(mrioc, "Invalid request queue id %d, skipping reply\n",
++			    req_q_idx + 1);
++			goto next_reply;
++		}
++
+ 		op_req_q = &mrioc->req_qinfo[req_q_idx];
  
- err:
--	if (reg_dev)
-+	if (reg_dev) {
- 		put_device(&vd_dev->vdev.dev);
--	else
-+	} else {
-+		cleanup_srcu_struct(&vd_dev->cb_srcu);
- 		kfree(vd_dev);
-+	}
- 	return ret;
- }
+ 		WRITE_ONCE(op_req_q->ci, le16_to_cpu(reply_desc->request_queue_ci));
+@@ -597,8 +628,9 @@ int mpi3mr_process_op_reply_q(struct mpi3mr_ioc *mrioc,
  
+ 		if (reply_dma)
+ 			mpi3mr_repost_reply_buf(mrioc, reply_dma);
+-		num_op_reply++;
+ 		threshold_comps++;
++next_reply:
++		num_op_reply++;
+ 
+ 		if (++reply_ci == op_reply_q->num_replies) {
+ 			reply_ci = 0;
+@@ -608,8 +640,19 @@ int mpi3mr_process_op_reply_q(struct mpi3mr_ioc *mrioc,
+ 		reply_desc = mpi3mr_get_reply_desc(op_reply_q, reply_ci);
+ 
+ 		if ((le16_to_cpu(reply_desc->reply_flags) &
+-		    MPI3_REPLY_DESCRIPT_FLAGS_PHASE_MASK) != exp_phase)
++		    MPI3_REPLY_DESCRIPT_FLAGS_PHASE_MASK) != exp_phase) {
++			dma_rmb();
++			if ((le16_to_cpu(reply_desc->reply_flags) &
++			    MPI3_REPLY_DESCRIPT_FLAGS_PHASE_MASK) == exp_phase)
++				goto reply_ready;
+ 			break;
++		}
++reply_ready:
++		/*
++		 * Ensure that the descriptor payload is read only after
++		 * the phase bit check is complete.
++		 */
++		dma_rmb();
+ #ifndef CONFIG_PREEMPT_RT
+ 		/*
+ 		 * Exit completion loop to avoid CPU lockup
+@@ -759,11 +802,12 @@ static irqreturn_t mpi3mr_isr_poll(int irq, void *privdata)
+ 			num_op_reply +=
+ 			    mpi3mr_process_op_reply_q(mrioc,
+ 				intr_info->op_reply_q);
++		if (!atomic_read(&intr_info->op_reply_q->pend_ios))
++			break;
+ 
+-		usleep_range(MPI3MR_IRQ_POLL_SLEEP, MPI3MR_IRQ_POLL_SLEEP + 1);
++		usleep_range(MPI3MR_IRQ_POLL_SLEEP, 10 * MPI3MR_IRQ_POLL_SLEEP);
+ 
+-	} while (atomic_read(&intr_info->op_reply_q->pend_ios) &&
+-	    (num_op_reply < mrioc->max_host_ios));
++	} while (num_op_reply < mrioc->max_host_ios);
+ 
+ 	intr_info->op_reply_q->enable_irq_poll = false;
+ 	enable_irq(intr_info->os_irq);
+diff --git a/drivers/scsi/mpi3mr/mpi3mr_os.c b/drivers/scsi/mpi3mr/mpi3mr_os.c
+index 36102e12489ac..eefd7cf48dcc6 100644
+--- a/drivers/scsi/mpi3mr/mpi3mr_os.c
++++ b/drivers/scsi/mpi3mr/mpi3mr_os.c
+@@ -3562,8 +3562,12 @@ void mpi3mr_process_op_reply_desc(struct mpi3mr_ioc *mrioc,
+ 		scsi_reply = mpi3mr_get_reply_virt_addr(mrioc,
+ 		    *reply_dma);
+ 		if (!scsi_reply) {
+-			panic("%s: scsi_reply is NULL, this shouldn't happen\n",
+-			    mrioc->name);
++			ioc_err(mrioc, "scsi_reply is NULL, invalid reply_frame_address\n");
++			/*
++			 * Do not let the caller repost an address that
++			 * failed virt-addr lookup back to the hardware.
++			 */
++			*reply_dma = 0;
+ 			goto out;
+ 		}
+ 		host_tag = le16_to_cpu(scsi_reply->host_tag);
 -- 
 2.53.0
 
