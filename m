@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873214;
-	b=1MOHYUfg4FzNzl+dzjQbVIXduRmAUZu9KaqTFQyydwDo4yvldBY4R1mDMaUox3AAhl1Z
-	 mpcmr5fiRZ48qiQ0CbushhE1OgAERFngRaMsvPQG4SJ5tmbKcMNG+buYI2smerH6UmZYJ
-	 E6nFqiCbNjZnaydu390JsSZgrYpkE5T/ODHBbm+VmC3CMBo+ypJ+zRfYAlDf5wjrYcSOI
-	 eMsu3yFst2Ls5Af8qzXyTqhG+5NIN44N9YpRC4CY+/rg7klCVF4IWgvtYAp38jGl3flVb
-	 F8cIcJJffUYhYMrMX4Neoibz8HOU67ndD2OXm24Zgrk30mwaF75o7+6ctMsXDj9JVkw==
+	t=1797873221;
+	b=hhkqKkxDOnXT9BEqVcGBYP5MnFfLj96q7MTjSj7MnWIR83abnNioBLg8AsGOp/wjuY44
+	 3H6qxKW3VfNt38qsuxFuclG1yXtzxOyiMciA+1SLqKGcBIi5BDqykRLatbUfS4NKshpEd
+	 NAJhP7045AcNT40hTX5tse6Ruf4kg7cca+2G3GzJHTnsX40/B4xl7ecWI13fXgbYGeDJx
+	 RCSkC3NdhQ0Xda+G+McdmP6oxhzyD3rZRcHCMEIgRFhy1B4LeyLG69+yvRFU2jKtCvrEb
+	 FtC6vg2g2o5gU8LI0YUrVA7d1QRwA9Wo2YfFRcEAFicdCaOOetOrXDbSa9UiT9O7H6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873221;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=h4t1o+uLDGlCl5WMIxzT59SpuhuQgznOMckFmXXTf0A=;
-	b=FINks9w9EWqPMGxnbjzZ+M8KrDmOF9+kymr07TOvKjsBOZvUoUymVifofbvpy3Nq5QQI
-	 NwIVuRWAl625E9xtlSUZibkfEufivJx9BSTtqE3jWG+EEm9pmpZhPK+388wW9aYTXG3pH
-	 HDMb2VLmaTULzOO6Dg89VZw98FVPiZ7+jb308f5FcwNzh8PAg28tUbfcK9vGsV50N4+Ym
-	 RPfalIG/fm29lMl83W5fmO5PM/MTT5/LT6PxZ+tqdKDcr1WHjsP6RQ/LoI8ZtGOs5nqcG
-	 FcJMZ1n/E3MA8qqx08QVNpt6L3sf9Yvge46iOxhlqlCNMRK21FedOwREQPpY1pJ7ABw==
+	bh=cR9NjTYAuWmJ2kqbtG1mI6B8MBUx83dB4BKICR6p/1E=;
+	b=CD76yKBvUe9KSO7GxpPM3FdL0Nav8mLlpR7097vRyQZzsPTUaQlKnRz50WKLAuDqzS3M
+	 ofxnRyMkr2AmnFzO9GtGfrwBQ7PK1XjYljVPQsgiQ9mvBR5Uar06EvndFdXChCM0wLRtR
+	 eXj0IhMFINFprUmuvTx2wfVp0uJTVoMtQmL/TiJC91dCnTs9dCe1BD88zlukGvx1dnLLo
+	 CYyGHJnLwSc0NGMmqK859eZDbDGqQqMJOzekLiS29aNilyD0lVOt8VItyA+vIJgfwOzaL
+	 Pi43OvoaAEwxCaJJPWJOSnD8UmToItGGxHeoqPDq7prG1BrK9yC+VDaH9ZQsHEp0U/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGURx4Mf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayU7Cj5Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83686606A689;
-	Mon, 21 Dec 2026 17:13:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2192606A697;
+	Mon, 21 Dec 2026 17:13:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGURx4Mf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566B21F000DA;
-	Mon, 21 Dec 2026 17:13:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayU7Cj5Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38F691F000DD;
+	Mon, 21 Dec 2026 17:13:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873214;
-	bh=h4t1o+uLDGlCl5WMIxzT59SpuhuQgznOMckFmXXTf0A=;
+	s=k20260515; t=1797873220;
+	bh=cR9NjTYAuWmJ2kqbtG1mI6B8MBUx83dB4BKICR6p/1E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cGURx4MfbLXLR59y3ZF/f/QIz8bsTuMv7crH5RBMvrL8Dp4EkRqCLRryhmPrCGtkw
-	 v11XWhnbEi0X2xVGy5qsOLBWihGs/ymUEFQT1l5vWXlYxsznxtspiRAHv8z0smHNdl
-	 GsdSJDdnW2vLtFxu7sZchP0aqbZRxqavq2xYOLnsha652rm5W3n3232vf4v0dO95pr
-	 yrz4Fgm/Og5l18EdEklOmzXs5eKbx/daJePXiT3PiGp0JdBjfnefIco0RA1E2YvXoA
-	 97Z2Avq7zZ2UPueKmmIosFggKMV7QugkJvmpPR6KCKO6dRaS3lc9FZdV5Ns6vvEA19
-	 FB6pbiECt49vA==
+	b=ayU7Cj5YLG5xaZMM9EwoEP/KTFw5NR1lpOV4ElyM4egWDJk8Mpgudez3VMAGDYHUM
+	 7Qs/LrnKgxoBG8D3jM5jHu/rREJxSp6qymtVd7Uu3JX3SvsKcT4zaLFMrp9+rx/dQl
+	 B5wOF1ocBF+H8+Dz2TTFfqpHKZgGNaai2p5+pJj9/uaNEUUCiUYMSrNwROUAVBKHQr
+	 YfSI9DfKK+DOfVtKml3vt8lLNB6a0Ty2OPlocDMtZa1+kSrnYX8zh91QTMrLnl3YHI
+	 pkxxsNKu2K++mvNYas1cWfo6fwCnWJogI18Dxfm98lsMy0rAAvruW0H62YkDcGzDuc
+	 q2iy+KrVSj2hA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yilin Chen <1479826151@qq.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ojeda@kernel.org,
-	alex.gaynor@gmail.com,
-	wedsonaf@gmail.com,
-	rust-for-linux@vger.kernel.org,
+	oder_chiou@realtek.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] rust: configfs: fix release safety documentation
-Date: Mon, 21 Dec 2026 11:48:46 -0500
-Message-ID: <20261221171316.1184659-11-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: rt5645: Free the hardware EQ parameters on component remove
+Date: Mon, 21 Dec 2026 11:48:49 -0500
+Message-ID: <20261221171316.1184659-14-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,292 +73,340 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yilin Chen <1479826151@qq.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 17ca0bc06bb246d9488556f3f16ad6f37a4fc5ad ]
+[ Upstream commit 6e7f4c5b30a3b0d47c44be2303d8370e0adfa361 ]
 
-ItemOperationsVTable<Group<Data>, Data>::release() receives a pointer
-to a config_item, not a config_group.
+component->dev is the underlying I2C bus device, whose devres lifetime
+follows the physical device's probe/remove rather than the ASoC card's
+bind/unbind. The eq_param array was allocated in rt5645_probe() via
+devm_kcalloc(component->dev, ...) but never released on component remove,
+so it leaked one allocation on every card bind/unbind cycle.
 
-The old Safety docs described the pointer as a config_group embedded in
-Group<Parent>. Update them to state that the pointer must be the cg_item
-field of a config_group embedded in a valid Group<Data>.
+Allocate eq_param with plain kcalloc() in rt5645_probe() and free it
+explicitly in rt5645_remove() to keep its lifetime tied to the component.
 
-Assisted-by: Codex:GPT-5
-Signed-off-by: Yilin Chen <1479826151@qq.com>
-Link: https://msgid.link/tencent_9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com
-Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-21-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `17ca0bc06bb24` to the checked-out **Linux
-v7.3.6** tree. Its safety documentation gives the wrong pointer type and
-names `Group<Parent>` in a callback parameterized by `Data`. The
-correction matches both the C caller and the Rust implementation. The
-upstream commit applies cleanly, and I verified that it changes only the
-two documentation lines. [Local callback](/home/sasha/linux-
-cve/rust/kernel/configfs.rs:469)
+I recommend backporting `6e7f4c5b30a3` to the checked-out **v7.3.6**
+tree. Each successful card bind allocates a 228-byte hardware EQ array.
+Card unbind leaves that allocation attached to the still-bound I²C
+codec, and the next bind overwrites the driver’s pointer. The patch
+releases the array when its last users are gone. It applies without
+edits, compiles, and passed an isolated test of the patched callbacks.
+RT5645 hardware testing remains unverified.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `rust: configfs`. Action `fix`. The subject
-  identifies the release callback’s safety documentation as the target.
-- **1.2 Record:** The four trailers are `Assisted-by: Codex:GPT-5`,
-  `Signed-off-by: Yilin Chen <1479826151@qq.com>`, `Link: https://msgid.
-  link/tencent_9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com`, and
-  `Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>`. There are
-  no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-  stable `Cc` trailers. [Original submission](https://msgid.link/tencent
-  _9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com)
-- **1.3 Record:** The author identifies two errors in the precondition.
-  The argument points to the `cg_item` field of a C `config_group`, and
-  that group belongs to a Rust `Group<Data>`. The message gives no
-  affected version, crash, reproducer, or runtime symptom.
-- **1.4 Record:** This is an explicit documentation fix. The diff
-  contains no hidden change to pointer arithmetic, ownership, or
-  teardown.
+- **1.1 Record:** `ASoC: codecs: rt5645` · `Free` · Release the hardware
+  EQ parameters when the audio component is removed.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Chancel Liu
+  <chancel.liu@nxp.com>`, `Link: https://patch.msgid.link/20260923061305
+  .4041197-21-chancel.liu@oss.nxp.com`, and `Signed-off-by: Mark Brown
+  <broonie@kernel.org>`. There are no reporter, tester, reviewer,
+  acknowledgment, `Fixes`, or stable trailers.
+- **1.3 Record:** The author identifies two different lifetimes. The
+  sound card can unbind and rebind while the physical codec stays
+  attached to its I²C driver. The symptom is accumulated kernel memory.
+  The message gives no affected version, crash trace, or observed audio
+  failure.
+- **1.4 Record:** This is an explicit resource-leak fix. The message
+  identifies the allocation, the missing release, and the event that
+  causes accumulation.
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `rust/kernel/configfs.rs`, one hunk, two
-  lines added and two removed. The only affected declaration is
-  `ItemOperationsVTable<Group<Data>, Data>::release()`.
-- **2.2 Record:** Before, the comment required a pointer to a
-  `config_group` embedded in `Group<Parent>`. After, it requires a
-  pointer to that C group’s `cg_item` field inside a valid
-  `Group<Data>`. The callback body is identical.
-- **2.3 Record:** The defect is an incorrect unsafe-callback contract. C
-  declares `release(struct config_item *)`, and `struct config_group`
-  declares `cg_item` as a `struct config_item`. Rust recovers the C
-  group through `cg_item`, then recovers `Group<Data>` through its
-  embedded group. The new wording describes both operations. [C group
-  layout](/home/sasha/linux-cve/include/linux/configfs.h:77) · [C
-  callback type](/home/sasha/linux-cve/include/linux/configfs.h:213) ·
-  [Rust projections](/home/sasha/linux-cve/rust/kernel/configfs.rs:474)
-- **2.4 Record:** The change is surgical and verifiable from both sides
-  of the interface. Applying it to a copy of the target file preserved
-  every non-rustdoc line. The extracted safety section also rendered
-  correctly with `rustdoc`.
+- **2.1 Record:** One file, `sound/soc/codecs/rt5645.c`, changes by
+  **+7/−4** across two functions.
+- **2.2 Record:** In `rt5645_probe()`, `devm_kcalloc(component->dev, …)`
+  becomes `kcalloc(…)`. The dimensions, zero initialization,
+  `GFP_KERNEL`, and `-ENOMEM` handling are preserved. In
+  `rt5645_remove()`, the driver still resets the codec, then frees
+  `eq_param` and clears the pointer.
+- **2.3 Record:** The bug is an ownership mismatch. Devres retains each
+  allocation until I²C driver detach. Component removal previously
+  performed only a register reset, so each subsequent successful probe
+  stored a new pointer while the prior allocation remained on the
+  device’s resource list.
+- **2.4 Record:** The fix is surgical. After allocation succeeds, the
+  codec probe has no later error return. If subsequent ASoC setup fails,
+  the core invokes component removal for the successfully probed
+  component. The main regression risk is freeing the array while an EQ
+  consumer can still use it. The teardown ordering checked in Phase 5
+  supports the earlier free. [Codec probe and remove](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5645.c:3448) · [ASoC probe
+  unwind](/home/sasha/linux-cve/sound/soc/soc-core.c:1493)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame on both local `HEAD` and the candidate’s parent
-  attributes the erroneous lines to `446cafc295bfc`, Andreas Hindborg’s
-  original Rust configfs implementation. Ancestry checks place its first
-  mainline release in v6.16. It is an ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected the
-  introducing commit identified by blame instead.
-- **3.3 Record:** Local file history includes `b91e8d8c2ed97`, which
-  corrected subsystem callback data offsets, and `30b2dd20a4d89`, which
-  added thread-safety bounds. Both address separate implementation
-  issues. The upstream merge `6c1fa55e287a6` likewise distinguishes the
-  safety-comment correction from the two functional fixes.
-- **3.4 Record:** Yilin Chen is a contributor to this code. The path-
-  limited author history includes the configfs thread-safety fix and
-  safety-documentation corrections for Rust miscdevice and DRM.
-  `MAINTAINERS` lists Andreas Hindborg as the Rust configfs maintainer.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:6609)
-- **3.5 Record:** The candidate introduces no symbol or type dependency.
-  The required callback, field, Rust container, and raw `Arc` conversion
-  all exist in this checkout. The clean application test confirms it
-  stands alone.
+- **3.1 Record:** Blame attributes the current `devm_kcalloc()` spelling
+  to `a86854d0c599`. The ownership bug goes back to `be77b38a3668`,
+  which introduced speaker HWEQ and allocated the array with
+  `devm_kzalloc(codec->dev, …)` in codec probe. Ancestry places that
+  commit in **v4.4-rc1** and outside v4.3. It is an ancestor of this
+  checkout.
+- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
+  the original diff establishes the introducing change independently.
+  `79223bf19091` converted the driver to component callbacks and
+  preserved the device-managed allocation.
+- **3.3 Record:** Recent local changes include initial jack detection at
+  probe (`54b279699279`) and button-timer shutdown on I²C removal
+  (`73c282c249ed`). Neither releases the EQ array. The candidate was
+  submitted in a series, but its change to this driver stands alone.
+- **3.4 Record:** Chancel Liu has prior ASoC contributions, including
+  `de27e0cadcce` in `fsl-asoc-card`, and authored related lifetime fixes
+  for RT1011 and RT5677-SPI. `MAINTAINERS` lists Oder Chiou for Realtek
+  codecs and Mark Brown and Liam Girdwood for ASoC. [Realtek
+  entry](/home/sasha/linux-cve/MAINTAINERS:22991) · [ASoC
+  entry](/home/sasha/linux-cve/MAINTAINERS:25662)
+- **3.5 Record:** The candidate introduces no helper, shared structure,
+  or dependency on another series member. Applying and compiling it
+  alone confirmed that the local tree supplies everything it needs.
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the commit to v2 by patch ID. It
-  found v1 on July 7, 2026, and v2 on July 8. Hindborg proposed the
-  exact field-and-container wording during v1 review. Chen adopted it in
-  v2. The six archived messages contain no NAK, outstanding technical
-  objection, or stable nomination. [Maintainer’s
-  review](https://lore.kernel.org/all/87se5ugeuq.fsf@t14s.mail-host-
-  address-is-not-set/) · [v2 thread](https://lore.kernel.org/all/tencent
-  _9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com/T/)
-- **4.2 Record:** `b4 dig -w` listed Yilin Chen, Andreas Hindborg, Breno
-  Leitao, Miguel Ojeda, `rust-for-linux`, and `linux-kernel`. Hindborg
-  provided the substantive review. The recipient list alone establishes
-  no review by the other recipients.
-- **4.3 Record:** The commit’s link leads to the patch submission. The
-  thread documents the contract mismatch. It contains no separate bug
-  report, sanitizer finding, or affected-user count.
-- **4.4 Record:** Both revisions were single-patch submissions. The
-  maintainer’s upstream acknowledgment identifies v2 as `[1/1]` and
-  names `17ca0bc06bb24`. [Upstream acknowledgment](https://lore.kernel.o
-  rg/all/179067728847.2045768.15220224494391872700.b4-ty@b4/)
-- **4.5 Record:** Stable-archive searches for the subject and commit ID
-  found no candidate-specific discussion. A broader search returned
-  release messages without an exact candidate match. This search result
-  carries no weight in the verdict.
+- **4.1 Record:** `b4 dig` matched patch 20/21 by patch ID. It found v1
+  on September 21 and v2 on September 23, 2026. Both RT5645 diffs have
+  the same patch ID, and v2 matches the commit. The retrieved threads
+  contained no reply directly referencing either RT5645 submission. Mark
+  Brown acknowledged applying the series upstream. No RT5645-specific
+  objection or stable nomination was visible in those threads. [v1 patch
+  ](https://patch.msgid.link/20260921104640.1941554-21-
+  chancel.liu@oss.nxp.com) · [v2 patch](https://patch.msgid.link/2026092
+  3061305.4041197-21-chancel.liu@oss.nxp.com) · [Maintainer
+  reply](https://lore.kernel.org/linux-
+  sound/179016644123.322763.10859857651424691180.b4-ty@b4/)
+- **4.2 Record:** `b4 dig -w` confirmed that Oder Chiou, Mark Brown,
+  Liam Girdwood, `linux-sound`, and `linux-kernel` were original
+  recipients. Brown signed off. No individual RT5645 `Reviewed-by` was
+  found.
+- **4.3 Record:** The commit link leads to the patch submission. The
+  author explicitly says the RT5645 finding came from code analysis and
+  that repeated hardware bind/unbind testing was performed on
+  **WM8962**. The retrieved material gives no RT5645 user count or
+  hardware test result. [Author’s v2 cover
+  letter](https://lists.openwall.net/linux-kernel/2026/09/23/611)
+- **4.4 Record:** The 21-patch series addresses resource lifetimes
+  across several codecs. The neighboring RT1011 and RT5514-SPI changes
+  touch their own drivers. The v2 changelog identifies no
+  RT5645-specific code revision. [Series and
+  changelog](https://lists.openwall.net/linux-kernel/2026/09/23/611)
+- **4.5 Record:** Stable-list searches produced no verifiable
+  discussion. Direct archive requests returned errors, and indexed
+  searches found no matching result. Stable-list history is therefore
+  **unverified** and carries no weight in the decision.
 
-### Phase 5 — Code semantics
+### Phase 5 — Call paths and resource lifetime
 
-- **5.1 Record:** `release()` is the sole function whose documentation
-  changes. No function is added or modified.
-- **5.2 Record:** The Rust group item-operations table installs
-  `Some(Self::release)`. The direct C caller is `config_item_cleanup()`,
-  which passes `item` to `ct_item_ops->release(item)`. The Rust
-  subsystem-root table has `release: None`. [Rust
-  vtables](/home/sasha/linux-cve/rust/kernel/configfs.rs:489) · [C
-  dispatch](/home/sasha/linux-cve/fs/configfs/item.c:117)
-- **5.3 Record:** `release()` uses `container_of!` on `cg_item`, calls
-  `Group::<Data>::container_of`, rebuilds the owning reference with
-  `Arc::from_raw`, and drops it. The corresponding `make_group()` path
-  calls `into_raw()` before returning the embedded C group.
-  [Creation](/home/sasha/linux-cve/rust/kernel/configfs.rs:385) ·
-  [Release](/home/sasha/linux-cve/rust/kernel/configfs.rs:474)
-- **5.4 Record:** A permitted userspace `rmdir()` can reach
-  `configfs_rmdir()`. Teardown puts the item reference. On the final
-  put, `config_item_release()` calls `config_item_cleanup()`, which
-  dispatches to the Rust callback. This establishes reachability of the
-  callback. The documentation error itself has no runtime trigger.
-  [Directory teardown](/home/sasha/linux-cve/fs/configfs/dir.c:1576) ·
-  [Final reference handling](/home/sasha/linux-
-  cve/fs/configfs/item.c:135)
-- **5.5 Record:** The neighboring `drop_item()` documents its child
-  argument as an item within a C group within `Group<Child>` and
-  performs the same two projections. Its `Group<Parent>` wording
-  concerns a separate argument that actually has type `config_group *`.
-  [Sibling callback](/home/sasha/linux-cve/rust/kernel/configfs.rs:401)
+- **5.1 Record:** The only modified functions are `rt5645_probe()` and
+  `rt5645_remove()`.
+- **5.2 Record:** `rt5645_i2c_probe()` registers
+  `soc_component_dev_rt5645` against `&i2c->dev`. The ASoC component
+  stores that device pointer. Its `.probe` and `.remove` callbacks run
+  through `snd_soc_component_probe()` and `snd_soc_component_remove()`
+  during card setup and teardown. [Codec
+  registration](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:4273) ·
+  [Component device assignment](/home/sasha/linux-cve/sound/soc/soc-
+  component.c:32) · [Callback dispatch](/home/sasha/linux-
+  cve/sound/soc/soc-component.c:328)
+- **5.3 Record:** The array consumers are the `Speaker HWEQ` mixer
+  get/put callbacks and `rt5645_enable_hweq()` on speaker power-up. Card
+  cleanup disconnects ALSA and waits for open files to close, shuts down
+  DAPM, and flushes card delayed work before removing link components.
+  The speaker power-down branch does not read `eq_param`. [EQ
+  controls](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:709) ·
+  [Speaker event](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:1849)
+  · [Teardown order](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) ·
+  [Disconnect semantics](/home/sasha/linux-cve/sound/core/init.c:582)
+- **5.4 Record:** The `cht-bsw-rt5645` machine driver provides a
+  concrete path. Its platform probe registers the card, card bind probes
+  the link components, and managed card unregister invokes card unbind
+  and component removal. The platform card and I²C codec are separate
+  devices. The machine driver exposes the standard owner-write-only
+  bind/unbind interface. [Machine driver](/home/sasha/linux-
+  cve/sound/soc/intel/boards/cht_bsw_rt5645.c:704) · [Card
+  unregister](/home/sasha/linux-cve/sound/soc/soc-core.c:2468) ·
+  [Bind/unbind permissions](/home/sasha/linux-
+  cve/drivers/base/bus.c:235)
+- **5.5 Record:** The local RT1011 driver has an analogous device-
+  managed coefficient allocation in component probe. Its separate series
+  patch is `48f1dfbfe4e5`. A search of RT5645 found one allocation site
+  for `eq_param`. [RT1011 allocation](/home/sasha/linux-
+  cve/sound/soc/codecs/rt1011.c:2056)
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
-  at `1a0388846138e`. The Makefile agrees. The incorrect contract is
-  present at lines 469–470 of the target file. [Target
-  source](/home/sasha/linux-cve/rust/kernel/configfs.rs:469)
-- **6.2 Record:** The standard upstream diff passed `git apply --check`,
-  with a 29-line offset. The longer hunk pasted in the request failed
-  because its context includes lines changed by the local thread-safety
-  fix. Using the upstream commit’s standard diff requires no manual
-  adjustment.
-- **6.3 Record:** The two related functional fixes are in the checkout.
-  Inspection of `HEAD` confirms that neither corrected these
-  documentation lines.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The Makefile agrees. The local allocation is at line
+  3491 and the reset-only remove callback at line 3505.
+  [Allocation](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:3491) ·
+  [Removal](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:3505)
+- **6.2 Record:** Both hunks passed `git apply --check` against the
+  worktree and index. Each applied with a one-line offset and required
+  no edit. An isolated x86-64 Kbuild with `CONFIG_SND_SOC_RT5645=y`
+  compiled the patched `rt5645.o`.
+- **6.3 Record:** Local history includes EQ allocation-failure handling
+  and EQ byte-order changes. The checked-out code still retains the
+  array at component removal. No equivalent lifetime fix was found.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT**, with a narrow affected audience. The
-  file implements Rust bindings for configfs. The contract applies to
-  release of Rust-backed groups. [Rust configfs maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:6609)
-- **7.2 Record:** The subsystem is active. The last 20 path-limited
-  commits include changes to C directory handling and Rust callback
-  correctness. Blame shows that the reviewed wording predates those
-  changes.
+- **7.1 Record:** **PERIPHERAL**, specific to the Realtek RT5645/RT5650
+  I²C audio codec driver. [Kconfig](/home/sasha/linux-
+  cve/sound/soc/codecs/Kconfig:1866)
+- **7.2 Record:** The codec subsystem is active. The latest 20 local
+  codec commits include GPIO, runtime-PM, channel-count, and clocking
+  fixes. The RT5645 file history also shows ongoing maintenance, while
+  the EQ ownership predates that recent work.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The direct beneficiaries are developers auditing or
-  maintaining Rust configfs groups on this stable tree. The Rust module
-  is gated on `CONFIG_CONFIGFS_FS`, and the in-tree Rust configfs sample
-  provides a concrete group implementation. [Module
-  gate](/home/sasha/linux-cve/rust/kernel/lib.rs:58) · [Sample
-  group](/home/sasha/linux-cve/samples/rust/rust_configfs.rs:73)
-- **8.2 Record:** A developer encounters the error when reading the
-  unsafe precondition. Ordinary group teardown can invoke the callback
-  subject to filesystem permissions. Neither privileged nor unprivileged
-  execution can trigger a failure attributable to these comment lines.
-- **8.3 Record:** **LOW runtime severity.** The verified consequence is
-  misleading guidance about which object the callback may recover. No
-  crash, corruption, leak, or security impact was established.
-- **8.4 Record:** The benefit is modest and concrete: a reviewer can
-  check both unsafe pointer conversions against the stated precondition.
-  Runtime regression risk is negligible because every executable line is
-  preserved.
+- **8.1 Record:** Affected systems use `CONFIG_SND_SOC_RT5645` and
+  instantiate a card with this codec driver. Probe allocates the table
+  regardless of whether anyone uses the EQ control.
+- **8.2 Record:** Accumulation requires repeated component probe/removal
+  while the codec remains bound to I²C. Ordinary playback and mixer
+  writes do not allocate another table. The verified manual trigger
+  requires write access to owner-only driver attributes. No ordinary
+  unprivileged trigger or field frequency was established.
+- **8.3 Record:** **LOW severity per cycle.** Each completed cycle
+  retains 57 four-byte entries, **228 bytes of payload**, plus devres
+  overhead, until codec-driver detach. The retained amount grows with
+  the number of cycles. No crash, OOM, or audio corruption was
+  demonstrated. [Entry count](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5645.c:57) · [Entry layout](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5645.c:405) · [Devres
+  lifetime](/home/sasha/linux-cve/drivers/base/devres.c:931)
+- **8.4 Record:** **Modest benefit, low regression risk.** The benefit
+  is recovery of a known allocation on every affected teardown. The
+  change preserves allocation size, initialization, failure handling,
+  and hardware reset order. The compiled driver and isolated callback
+  checks support the fix. Hardware validation is the remaining
+  limitation.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting is the demonstrably incorrect
-  local contract, maintainer-reviewed replacement wording, standalone
-  scope, and clean application. The limiting factor is the narrow
-  developer audience and absence of a runtime repair. Downstream
-  incidents and independent runtime testing remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows.
+- **9.1 Record:** The evidence for backporting is the confirmed local
+  leak, a reachable card lifecycle, paired allocation and release, clean
+  application, and successful compile and callback checks. The evidence
+  weighing against urgency is the small allocation and lifecycle-
+  specific trigger. RT5645 hardware behavior, frequency in deployed
+  systems, and complete stable-list history remain unverified.
+- **9.2 Record:** Applying the requested criteria to this checkout
+  yields the following results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:10)
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Checked both C types and Rust
-  projections, applied the patch to a target-file copy, and tested
-  rendering of the corrected section. |
-  | Fixes a real bug affecting users | PASS | Developers reading the
-  local unsafe contract are given the wrong argument and enclosing type.
-  |
-  | Fixes an important runtime issue | FAIL | Documentation severity is
-  low. No runtime failure was established. |
-  | Small and contained | PASS | One file, one hunk, two documentation
-  lines replaced. |
-  | No new feature or API | PASS | All non-rustdoc lines compare
-  identical. |
-  | Applies to this tree | PASS | The standard upstream patch applies
-  directly to v7.3.6. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | **PASS** | Ownership and teardown
+order checked. Patched object compiled. Isolated callback tests covered
+successful cycles and allocation failure. |
+| 2. Fixes a real user-affecting bug | **PASS** | Kernel memory
+accumulates across supported card lifecycle operations. |
+| 3. Important enough for stable | **PASS** | The per-cycle cost is
+small, but the cumulative leak is deterministic and the correction is
+low risk. |
+| 4. Small and contained | **PASS** | One driver, two callbacks, +7/−4.
+|
+| 5. No new feature or API | **PASS** | Only private allocation
+ownership changes. |
+| 6. Applies to this tree | **PASS** | Both hunks apply unchanged, and
+the patched codec object builds. |
 
-- **9.3 Record:** The **documentation-fix exception** in the requested
-  rubric applies. The checkout’s stable rules exclude trivial edits
-  without user benefit. Correctly identifying the object required by an
-  unsafe callback gives this change a specific technical benefit. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:15)
-- **9.4 Record:** The correction merits inclusion in v7.3.6 on that
-  documentation benefit and its verified applicability.
+- **9.3 Record:** No exception category is needed. This qualifies as an
+  ordinary resource-leak fix.
+- **9.4 Record:** Backport the commit unchanged to the checked-out
+  v7.3.6 tree.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Verified the repository root, `HEAD`, tag, and Makefile version. A
-path-limited exact-subject search located the upstream non-merge commit.
-Its body and trailers matched the submission supplied here. |
-| 2 | `git show`, `git diff-tree --numstat`, and inspection of the
-parent and result confirmed the single `+2/−2` rustdoc hunk. `git show
---check` and `checkpatch.pl` passed. |
-| 3 | Blamed the lines at `HEAD` and the upstream parent, inspected
-`446cafc295bfc`, and tested ancestry against v6.15, v6.16-rc1, v6.16,
-and `HEAD`. Checked file history, author history, related commit
-messages, function-name searches, the upstream merge, and `MAINTAINERS`.
-|
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Direct web
-fetches failed. `b4` and `lei` retrieved the six archived messages,
-including the review and acknowledgment. Separate author, subject, and
-stable-archive searches produced the results recorded above. |
-| 5 | Semcode was unavailable. Used `git grep` and direct source
-inspection to trace item-type construction, the C callback, Rust
-projections, `Arc` ownership, VFS removal, final-reference dispatch, and
-sibling callbacks. |
-| 6 | Compared the working file to `HEAD`, inspected the exact target
-lines, checked candidate ancestry, and searched the target file’s
-history. Tested both standard and expanded diff context. Applied the
-standard diff to an isolated copy and asserted that all non-rustdoc
-lines remained identical. |
-| 7 | Read the configfs maintainer entries and the last 20 commits
-scoped to configfs and its Rust bindings. |
-| 8 | Checked the configuration gate, sample, VFS permission checks, and
-group teardown. The impact assessment is limited to the documented
-mismatch. |
-| 9 | Read the checkout’s stable rules and rendered the extracted,
-patched safety section with `rustdoc`. The output contained `cg_item`
-and `Group<Data>`. No full kernel build or runtime test was performed. |
+| 1 | Checked the repository root, matching project-memory location,
+HEAD, `git describe`, and Makefile. The matching project had no memory
+directory. A path-limited subject search located the commit. `git show`
+confirmed its author, body, and three trailers. |
+| 2 | Inspected `git show --numstat -p`, both complete callbacks, the EQ
+count and entry layout, and both allocator definitions. Confirmed +7/−4,
+zero initialization, the unchanged failure return, and the reset-before-
+free order. |
+| 3 | Ran line-limited `git blame`, inspected the introducing and
+conversion diffs, and used `git merge-base --is-ancestor` against
+release tags and HEAD. Path-limited file, subject, and author histories
+distinguished the original ownership bug from later allocator, error-
+handling, jack, and timer changes. Checked author and maintainer roles
+against `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately because this
+b4 version rejects combining them. Compared the two submitted patch IDs
+and searched the retrieved v1 and v2 threads, containing 33 and 28
+messages respectively, for direct replies. Read the cover letter and
+maintainer reply. Direct web/archive requests returned access or server
+errors, including HTTP 403/503. A stable-list query through b4 and
+indexed web searches did not verify additional discussion. |
+| 5 | With no semcode tool available, searched and read the codec,
+machine driver, ASoC core, ALSA disconnect, DAPM, sysfs, and devres
+code. Traced registration, bind, failed-probe unwind, unbind, all direct
+EQ consumers, and the analogous RT1011 allocation. |
+| 6 | Checked the local file against HEAD, inspected recent path
+history, and ran worktree and index apply checks. Applied the patch to a
+temporary copy and built the codec with Kbuild. `file` and `nm`
+confirmed an x86-64 object containing both callbacks. The reviewed
+checkout’s driver file remained unchanged. |
+| 7 | Read codec Kconfig, Makefile, `MAINTAINERS`, and the last 20
+codec-subsystem commits to verify configuration, scope, ownership, and
+activity. |
+| 8 | Checked bind/unbind mode `0200` and physical-device devres
+release. An isolated harness executed the exact patched probe/remove
+bodies with hardware and kernel services stubbed. Four successful cycles
+matched four allocations with four frees, confirmed 228 zeroed bytes per
+allocation, and verified pointer clearing. An injected allocation
+failure returned `-ENOMEM`. No RT5645 hardware run was performed. |
+| 9 | Compared the verified scope, impact, test coverage, and
+applicability against the checkout’s `stable-kernel-rules.rst`. The
+recommendation relies on the local ownership defect and its tested
+correction. |
 
 **YES**
 
- rust/kernel/configfs.rs | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ sound/soc/codecs/rt5645.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/rust/kernel/configfs.rs b/rust/kernel/configfs.rs
-index ff53b3fb31c2d..0f506d3a3cf54 100644
---- a/rust/kernel/configfs.rs
-+++ b/rust/kernel/configfs.rs
-@@ -466,8 +466,8 @@ where
+diff --git a/sound/soc/codecs/rt5645.c b/sound/soc/codecs/rt5645.c
+index 3c4354d885093..0042dcb629a59 100644
+--- a/sound/soc/codecs/rt5645.c
++++ b/sound/soc/codecs/rt5645.c
+@@ -3488,10 +3488,8 @@ static int rt5645_probe(struct snd_soc_component *component)
+ 	if (rt5645->pdata.long_name)
+ 		component->card->long_name = rt5645->pdata.long_name;
+ 
+-	rt5645->eq_param = devm_kcalloc(component->dev,
+-		RT5645_HWEQ_NUM, sizeof(struct rt5645_eq_param_s),
+-		GFP_KERNEL);
+-
++	rt5645->eq_param = kcalloc(RT5645_HWEQ_NUM,
++				   sizeof(struct rt5645_eq_param_s), GFP_KERNEL);
+ 	if (!rt5645->eq_param)
+ 		return -ENOMEM;
+ 
+@@ -3504,7 +3502,12 @@ static int rt5645_probe(struct snd_soc_component *component)
+ 
+ static void rt5645_remove(struct snd_soc_component *component)
  {
-     /// # Safety
-     ///
--    /// `this` must be a pointer to a `bindings::config_group` embedded in a
--    /// `Group<Parent>`.
-+    /// `this` must be a pointer to the `cg_item` field of a `bindings::config_group` embedded in a
-+    /// valid `Group<Data>`.
-     ///
-     /// This function will destroy the pointee of `this`. The pointee of `this`
-     /// must not be accessed after the function returns.
++	struct rt5645_priv *rt5645 = snd_soc_component_get_drvdata(component);
++
+ 	rt5645_reset(component);
++
++	kfree(rt5645->eq_param);
++	rt5645->eq_param = NULL;
+ }
+ 
+ #ifdef CONFIG_PM
 -- 
 2.53.0
 
