@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797882165;
-	b=1zRKkip+1TWeg5YDET7qocxLj09IZsxXclJ5OMrLU7ndRG4ssJrTjQHxe6fQR+YHYNYA
-	 q3tTwrBUc1Dz/vAU0LVFMo6Xhk+9cAz5Rqv1jhZ+cV4iJ4VnaH6btK044JItspD4guga2
-	 BWFLQUaDfjD9uIzJs+QFP6Hh6yAUcflkWtBi+mcfwjolms8GAGldXLOG5/0l1Qu4NVmL4
-	 YDWDWi5hqsXJ41JRSnRg4ZhE/GlOmIFaiFX9GmnbcjTNgixWMCHceZZBdRMg2eHVZ2EVr
-	 CdlzgZIjbhoeYaV36YPOBJk3Mow+SDGjX/GfF3hF9ESuv/g2EoUKC5e5cd8ipa3u1UQ==
+	t=1797882193;
+	b=Pt/Y6Gr4hgBSU0+CKyO6BF75wkxY8wc2o0aRY2g9WUnci0YabfAW9d/12KSE+nyXHFGs
+	 KHiEiFQ2yJNxwvfcb0965pAztlcd64E08Voryf3WgQnLb/GUV7W1lGXMoaku9XYIClSrQ
+	 SUnir3pf/YuXnmoxsxO5PdByPJsFp7o+m4qCvmby4JzJD2esoNw/ezk+objmEgqGiGeUS
+	 hLN2BspzjsayfUrrQj4FBeC76djQFvF8nsX6c4SRkUDs4B6o6M8nYpuGLWcUIstsFYANz
+	 MljTQy4p2hSnXb68S9llmQ558V3aKY88lmbuZZFuOjT/PI1fflqciAqsFyHP2IUssRw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797882165;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gz4hfB80OGf1BOEzuUTSfpm0HOj4KvVP+CFC1xXDgyE=;
-	b=Usv2SclQoZjD/pAh+yIOfOZamma8gVV9AoF1pZ14h3HxxjFIq2pzsJ/eokVHKZ4rG15f
-	 5dUUF8Gac6nYARlIoNN+K2V6gN7tdXxtuHMiMjuCYIF3NP8gI0oBpzQZrzHPBD1eNtsMl
-	 aysZNVh3pW9NfOTqKp2xP+A2JiO0R95stuIGbo07BdwsbfrPEm4VKjynJSV8UPgyBbcH+
-	 Yxg8bulyZI0cfA5P7Oml8gUAFTyleYxLgi4DkrdS1P22WXWQcY5Tnnrm98NETY3nqnCzi
-	 DpPgSRX2KYbWl+qmWA7UVAfjxMqS7b+fyhGLyRaALYhHXZqdMNr1NEvF2U8fLAGdnmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797882193;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zdt4JXPngzeso6lh0rrtKVzH/LXca9i4+TWLm6KvHiA=;
+	b=oHLR/29HOUXY0rVbdqgkruJtiFJtJTGZmvQVSvV0tYD5UjjqdIB2q+6S/fB9zPgGui4j
+	 ZcHrKzDvfvnOcuuuLznk4kwLBRP9QxQGwzQQLIKgtrNn6f/bQay8wUEnZfnh7NOxYteT9
+	 rfPxB8Uo9WK0KmGU/oRptSaDPfztImtUJ1gNkrSmrr953INMjXMmNIR+T2rOyGAqpzZuf
+	 TGg3q+2T1r29LArEZ9jv5oS0JlNIfnJLfiW5R8qrS2JxZ9wK7BKLvn17de3as4XJzkcv2
+	 /pdfeVq90t1Vqiw3PbxWBka9L5Kf5dXsF3hR9DFSLRjTeuB5fW9x9hfC6xjKgVg4jnw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cI2ndJlh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EFEA606A31A;
-	Mon, 21 Dec 2026 19:42:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cI2ndJlh
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797882165;
-	b=1pVyRMeikHLSTYNe+acYllZ0ktM6asMHFQOhncCFrYuj1kphoD6vLJrVox6i9HJzG6xY
-	 AY8IRHnFBcnthm5/ESgBa+3QVLoqXzIIPku8+jMjOEgmNL8hBjNEinbLqPSap1WgKy7CQ
-	 TwgCf5eSfgiV3RW9MLUs+XqLYu46J55H+bJNHkuqccyvjheqpi0meYCVwwA+EnJy0BHp4
-	 Ug3Q/E+iwVfPPRowM4RPyuSab/4w0Yn8G5idK4/WPGRQ/35rm4ScW8HGZJOUA9rws67NY
-	 7troghCTT0kIaPZJQDbS2uGIGFUPGqqb4Qz97s1nSps/vcSIGuHdHqbVpyrcBuVoP0A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797882165;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gz4hfB80OGf1BOEzuUTSfpm0HOj4KvVP+CFC1xXDgyE=;
-	b=Cao+Mtc2RaSk67KPvpNqZrQqHtQwfmfxKGDYQqqiONEVCvFL7IWXl1B2jESLSHULl5EB
-	 IQ2XvVA6BqGH7clUZhH7GEL0sC75TN5vCw/OMxMOhBZwwbCVOgIeBVOoP9+h7ODP3K6I/
-	 ygyq/AcRZBOtcfCP/wfZb+Bjd9oB356CV2jGIUgfMvAqaMyfLNkFQfPuPMrLWhPGuvqVv
-	 wJJ7xGX3OaurWzVbce5f851WuxdhDbMHSRY6yURM5ZOaijjsKU+bwxqOsI+GpBoKquBpc
-	 HBtlg5YDoJ+QAJFK7trGjDxmgJ1PAhp/rDceb0JhAoj+u5ijVK+BsiMs/al6N4b8CPg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QCrGIzwe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AA7A91F000DA;
-	Mon, 21 Dec 2026 19:42:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797882165;
-	bh=gz4hfB80OGf1BOEzuUTSfpm0HOj4KvVP+CFC1xXDgyE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=cI2ndJlh3xvF5LPNweJ2u5nueUJG6H+LaNMSbh2bf3jcf3dvULHRhRBed/lwVxNnW
-	 6cUuFQqY1bmffGtOVjJNbOjKphO23e76R/HDYezot9WPlRjWHhOCrHMwGOngK/tdG0
-	 CnhKdFK8NzZzUQezmjcuQ9MNK4XAW5HJPV528Ucx9PUWolK/JcX2tBujXeXVytD5ou
-	 /LbgbgEZptTQijLjlVPLvNNHOPdUhXX6bodNT2TZQlbcAp1ghYllxA7htcAivjVxH5
-	 tRY3ObRqzCKsZ7jqNuF0aSbLjkEBLAdibcH6TRuJHCfHAd/OCn9E9sjfpgFmkc8RH8
-	 w7QUprnAVx8Xg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 235EF56419;
-	Mon, 21 Dec 2026 19:42:44 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Mon, 21 Dec 2026 19:42:41 +0000
-Subject: [PATCH v2] PCI: meson: Raise N_FTS and advertise the matching L0s
- exit latency
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7CC9606A336
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 19:43:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7CC9606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QCrGIzwe
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so1718a12.1
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 11:43:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797882191; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Uo+dyUQU18ZDXaL41EG3reenZOmjMfR+V3Sd7tVd4xi7Fa382lq8x4Bub0krauJF2W
+         1XkskdBToVEqoM9X9hj9ywmLroKPvBZjqGojvk84ajCjvTcMirpNnTsMtH/3xxkKLimE
+         GS1yRDVgTqz/3TdjUmEmdjCHEE9EUU57/PB1O2oUdJ3wljNuhQMei5C/geiLW9hOSVFx
+         19PVJWcSDk2CaMe1mG19NlNVaBO5AobGoXV515Dik+IBV9zi7ZKzs2jPzTkYxLTK5zF2
+         DcwCJFdub/Ck567L/y8aaxhJY8/uz6lEiHNzFdAk2jQwE2AarLnAszVmLjJiY710QXZl
+         lJxA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=zdt4JXPngzeso6lh0rrtKVzH/LXca9i4+TWLm6KvHiA=;
+        fh=2BMuUm/SP2LlfUt2nc/IWntRRFx9n5qKeFnepAPxSyk=;
+        b=IUNQcNi2mADRpavbAAv8HlUC+p9WbolOOwpNMYksTz1XfIWoVz6s5tsX/NGoFvym5M
+         54nY7N2TuIs9uzYldzNI3aKoowwGLNq/8hPOD0Y7lASr4yXcY18cdUraAh/Ix2XQCZJF
+         x+8Fp3GopgUTIL+owwR3rdhyHdZssF1/RZt2QrRKYqVch8isza8zx8NcskpO5sLlwLb0
+         b9A3+80PzRKXOSVbV6Rv+swFwbW7tjW+wUhCy3xECC1Zf++XPHOHcP6o4NTtro8q1lps
+         XtGiJqVhvSah60H26+YwaB6NBhQW7pYnv9PQCcnbgUAPBMzhl+hS6YiqC63CyBYsQeUt
+         a4Zg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797882191; x=1798486991; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zdt4JXPngzeso6lh0rrtKVzH/LXca9i4+TWLm6KvHiA=;
+        b=QCrGIzweTOufrEAj2QUvHetl2QV+3hDBJa8wuyKaihxSXzBUGsbSQahUd6feoh3V/c
+         WjRoaZf+CWbiId6uFmcnN/685YLuXcrkGTL2fk99QEoaJpmRYsjOkfrvOqrG1zyg9ALS
+         zJF8gU5dg5AFvZDx6ESeP1EXcHuBZVbJCoJMr56jnIDmxgeqJKA3oa1O3kmm3f84+JT1
+         qIlulEoEoFAnY92qMERJZ5YEv2cZmCY52ZH3m/fcXyvmPWKJfdj2I1NW29/Jk8eUuAx3
+         hbkCa2TycuxbWHiwJSFPzA6TqQfIrDNNdxq+fIrrFSWbKEAJOGQfEdTCzdPREeMz5c7Q
+         aPVg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797882191; x=1798486991;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zdt4JXPngzeso6lh0rrtKVzH/LXca9i4+TWLm6KvHiA=;
+        b=t87tTbBW6a5bemtaJzfKv13K9RJXsPrEpi1+34grzhzqIGsy/3/zrTKLcdKtx1WCVL
+         9x6CDyC4h6mBO3iEFTHtJYfGejcNuZ9hXxQ8VORikplX4BwzcGOBw/Iln6G6oab135Nu
+         ErOKfs6HLZyktdUeuebH9a62Enff/D4/bgDYeCmKUAPXzoufRQZcxutFX7L6xEnjhi4w
+         uNOuQmgrnkwLstjFvsP+0UHEaiUSRncqkQHdWXmsT0MA9XvuIHranCAVAHeSDQ35hQIy
+         8IYDmt9jQ5ylzcyZmITJIUAu9J7Ujvy6QX9qEogjQk+awTyUMAlYkFwtCkfSQLT4r6oY
+         wrRw==
+X-Forwarded-Encrypted: i=1; AL+hErHp2pmieArTH9bH5Bo04W2c5pvDZaEUNUnrb4S5Gu0o3hmltDqvzrW/Ino32YdSuPtARqTynl8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUouxwecMQPyDEiL5Q/oHtYpwFtt6J1dVeI3Fxjeux586cxQGW
+	ldm5dKox6jIqs/P3WA6fi2I3in4oz4uZ1H//1MhnE4K0T3l/+Gtdg7cZvT0hN15birWM61Je8kI
+	M40vYHED6SJ9Qj5GQmETpymdTLYKSRpVnJGl2gNSo
+X-Gm-Gg: AZFdTZcaaj4lD1Yr4UUqgDU2BIR6Gb+UOZlGPHF2+cfh9ObREou0uxiujdcogzvHVF5
+	S1K1llhyDDgguZOIsv7vMMYzxUCoYR9DDAZNaSjv0z4B1vg4rESUlyf5Feq3NNUYIUJdcwgk0Zn
+	iN4gh1AxXItPhubq4eeJdiz+VeZGpKPxRNuPfRGdQgAAL8NW9IoKkusce9lMYvjoYKdKGq/4xxm
+	VvzWopL+lVIDIaCZodbeTTHgPZyyZPDBUHKoUcXgNa76W0faYV4XevqrWHB23o0oL3Xh2UH0FR6
+	71rLCOQP6ICpNiUVuPIrvZsKyROCq/JjLenXrb31JQaCcXIDBtuatyHQSrIyqqClcL0de7NZI2K
+	MmUbuTA5gtByur0Y+rTgaPLPJ5NukvAWu/RFaE6IwQKtGwiPjfL+Tzu7K+9ux3N84phRHY4Oz0L
+	5BgpY0Z+hMCMXVgpOEoNkWv4jPfd/RQImrqam5Z+sYdGIZ3l4SCgPYZ7LBH+oXKthMcTnA0A==
+X-Received: by 2002:aa7:cb4d:0:b0:6d1:dff1:d7cc with SMTP id
+ 4fb4d7f45d1cf-6d2b58c054cmr4908a12.33.1797882190451; Mon, 21 Dec 2026
+ 11:43:10 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,211 +105,131 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-b4-pci-meson-n-fts-v2-1-55d95465c3c9@iav.lv>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0Jm7Rin2EpZeQ/DouBUJtFCWtJoC
- He3cgCX7yX//RUSR+EEbbVC5CxJplBAHSoYRhcejHIvDOqkDCmy2J9xHgRfnKaAAf2SsLfsanP
- hRhsLZThH9vLeo7eu8ChpmeJn/8j0s39zmZDQaNto9g3RUF/F5eMzQ7dt2xepyPbCsQAAAA==
-X-Change-ID: 20261219-b4-pci-meson-n-fts-b9ea367e8569
-To: Yue Wang <yue.wang@Amlogic.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Heiko Stuebner <heiko@sntech.de>, Hanjie Lin <hanjie.lin@amlogic.com>
-Cc: linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Lucas Tanure <tanure@linux.com>, 
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
- linux-rockchip@lists.infradead.org, stable@vger.kernel.org, 
- Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5903; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=VZbKPDjT8aNjIvKMQV144GSzTbguutdCg/CD/vDw/bg=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNmajcbbfnyfZFz2uveB5GaNRZcrlCq15TnSryYHTt8gz
- 36v+VFYRykLgxgXg6yYIsuEQxq3MpZc/evvYf4AZg4rE8gQBi5OAZhIZznDX2kTZ8Gpy/dmVjv/
- //5vZbf009d2h9fvOTvZa+6z+xtP3WRl+B9l732pgXFO6W7nlEkr3Js36YfNzNjQxHTnkKTNptw
- L7xkB
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Reply-To: iav@iav.lv
-Content-Transfer-Encoding: 7bit
+References: <20261211190049.1029532-1-almasrymina@google.com>
+ <20261211190049.1029532-2-almasrymina@google.com> <20261216140431.3ecf9385@shazbot.org>
+In-Reply-To: <20261216140431.3ecf9385@shazbot.org>
+From: Mina Almasry <almasrymina@google.com>
+Date: Mon, 21 Dec 2026 11:42:56 -0800
+X-Gm-Features: Aa3M54qZE4NuaGOxXdW9Gq_XwplDryKKNP-_7RThNY0UAg9l0FUx7DVeGJf6NIE
+Message-ID: <CAHS8izOq82Aap9kGGda6pkhYGF=2YU4saoM4Kh3uNLsyHKQy2g@mail.gmail.com>
+Subject: Re: [PATCH v4 1/3] vfio/pci: pass FAULT_FLAG_WRITE to vmf_insert_pfn_pmd/pud()
+To: Alex Williamson <alex@shazbot.org>
+Cc: Peter Xu <peterx@redhat.com>, Andrew Morton <akpm@linux-foundation.org>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	David Matlack <dmatlack@google.com>, Shuah Khan <shuah@kernel.org>, 
+	James Houghton <jthoughton@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Raghavendra Rao Ananta <rananta@google.com>, Simon Song <xinmengs@nvidia.com>, stable@vger.kernel.org, 
+	Ankit Agrawal <ankita@nvidia.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Igor Velkov <iav@iav.lv>
+On Wed, Dec 16, 2026 at 1:05=E2=80=AFPM Alex Williamson <alex@shazbot.org> =
+wrote:
+>
+> On Fri, 11 Dec 2026 19:00:47 +0000
+> Mina Almasry <almasrymina@google.com> wrote:
+>
+> > vfio_pci_vmf_insert_pfn() is the only caller of vmf_insert_pfn_pmd() an=
+d
+> > vmf_insert_pfn_pud() in the kernel that hardcodes write=3Dfalse instead=
+ of
+> > passing vmf->flags & FAULT_FLAG_WRITE (unlike drm, panthor, and mshv).
+> >
+> > On x86_64, normal MAP_SHARED | PROT_WRITE VFIO BAR mappings usually mas=
+k
+> > this bug because vma->vm_page_prot already has _PAGE_RW set. However,
+> > when vma->vm_page_prot starts read-only, insert_pmd() and insert_pud()
+> > with write=3Dfalse install a read-only huge entry without calling
+> > pmd_mkdirty()/maybe_pmd_mkwrite() (and similarly for PUD). Subsequent
+> > write-protection faults enter wp_huge_pmd() or wp_huge_pud(), which cal=
+l
+> > vma->vm_ops->huge_fault() to upgrade the entry in place. Because
+> > vfio_pci_vmf_insert_pfn() passes write=3Dfalse, insert_pmd() and
+> > insert_pud() see !pmd_none(*pmd) with !write, do nothing, and return
+> > VM_FAULT_NOPAGE, causing an unrecoverable infinite write page-fault loo=
+p
+> > and host CPU soft lockup on the next userspace or KVM guest MMIO store.
+> >
+> > In practice, this livelock is triggered with userspace soft-dirty
+> > tracking (CONFIG_MEM_SOFT_DIRTY) when a process such as CRIU (during
+> > pre-dump/checkpoint), a VMM live-migration loop, a memory profiler, or
+> > an unprivileged process holding a VFIO device fd writes "4"
+> > (CLEAR_REFS_SOFT_DIRTY) to /proc/<pid>/clear_refs. That clears
+> > VM_SOFTDIRTY on all VMAs (including VM_PFNMAP) and calls
+> > vma_set_page_prot(), stripping _PAGE_RW from vma->vm_page_prot for
+> > subsequent huge faults. On architectures with software dirty tracking
+> > such as arm64 without hardware DBM, passing write=3Dtrue also avoids an
+> > extra minor fault on initial write insertion (since pmd_mkdirty() clear=
+s
+> > PTE_RDONLY immediately rather than waiting for a second fault through
+> > huge_pmd_set_accessed()).
+> >
+> > This bug was found by code inspection while auditing huge_fault handler=
+s
+> > and reproduced with a VFIO PCI selftest on a QEMU pci-testdev 2 MiB and
+> > 1 GiB BAR mapping after writing "4" to /proc/self/clear_refs.
+> >
+> > Pass vmf->flags & FAULT_FLAG_WRITE to vmf_insert_pfn_pmd() and
+> > vmf_insert_pfn_pud() so write faults properly mark huge PFNMAP entries
+> > dirty and writable.
+> >
+> > Fixes: f9e54c3a2f5b ("vfio/pci: implement huge_fault support")
+> > Cc: stable@vger.kernel.org
+> > Cc: Ankit Agrawal <ankita@nvidia.com>
+> > Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+> > Cc: David Matlack <dmatlack@google.com>
+> > Reviewed-by: James Houghton <jthoughton@google.com>
+> > Signed-off-by: Mina Almasry <almasrymina@google.com>
+> > ---
+> > v3 -> v4:
+> > - Rebased onto vfio/next (no code changes).
+> > - Clarified commit message impact for arm64 without hardware DBM (avoid=
+s
+> >   an extra minor fault rather than livelocking).
+> > - Collected Reviewed-by from James Houghton.
+> >
+> > ---
+> >  drivers/vfio/pci/vfio_pci_core.c | 6 ++++--
+> >  1 file changed, 4 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_p=
+ci_core.c
+> > index 511dcb49d2f6..98b9d1f84536 100644
+> > --- a/drivers/vfio/pci/vfio_pci_core.c
+> > +++ b/drivers/vfio/pci/vfio_pci_core.c
+> > @@ -1747,6 +1747,8 @@ vm_fault_t vfio_pci_vmf_insert_pfn(struct vfio_pc=
+i_core_device *vdev,
+> >                                  unsigned long pfn,
+> >                                  unsigned int order)
+> >  {
+> > +     bool write =3D vmf->flags & FAULT_FLAG_WRITE;
+> > +
+> >       lockdep_assert_held_read(&vdev->memory_lock);
+> >
+> >       if (vdev->pm_runtime_engaged || !__vfio_pci_memory_enabled(vdev))
+> > @@ -1756,10 +1758,10 @@ vm_fault_t vfio_pci_vmf_insert_pfn(struct vfio_=
+pci_core_device *vdev,
+> >               return vmf_insert_pfn(vmf->vma, vmf->address, pfn);
+> >
+> >       if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PMD_PFNMAP) && order =3D=3D P=
+MD_ORDER)
+> > -             return vmf_insert_pfn_pmd(vmf, pfn, false);
+> > +             return vmf_insert_pfn_pmd(vmf, pfn, write);
+> >
+> >       if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PUD_PFNMAP) && order =3D=3D P=
+UD_ORDER)
+> > -             return vmf_insert_pfn_pud(vmf, pfn, false);
+> > +             return vmf_insert_pfn_pud(vmf, pfn, write);
+> >
+> >       return VM_FAULT_FALLBACK;
+> >  }
+>
+> Applied only the fix here to vfio next branch for v7.5.  We should
+> continue pursuing the selftests.  Thanks,
+>
 
-The driver leaves N_FTS, the number of Fast Training Sequences the Root
-Port needs to get out of L0s, at the hardware default of 44.  On
-ODROID-HC4 (SM1, ASM1061 SATA behind the port, 5 GT/s x1) the link then
-drops when ASPM L0s and L1 are both on: rebinding ahci, which resets the
-SATA ports, loses the ASM1061 after 2 to 17 rounds, and it stays lost
-until PERST#.
-Since v6.18 the ASPM core turns both states on by default on devicetree
-platforms if both ends of the link support them.
+Thank you sir; continuing to pursue the selftest.
 
-More FTS make the loss rarer: it came in rounds 6 and 11 with 128, in
-round 101 with 192, and not at all in 1700 rounds with 255.  Set 255, the
-maximum, as pcie-dw-rockchip does.
-
-255 FTS take 4.08 us at 2.5 GT/s, but the Root Port advertises an L0s
-exit latency of 512 ns to 1 us.  Advertise more than 4 us, so that the
-ASPM core leaves L0s towards the Root Port off for any endpoint that sets
-a limit.  The ASM1061 accepts at most 1 us; ODROID-HC4 now runs with L1
-only.
-
-Keep both values in match data, so that a controller that needs other
-ones can have them.
-
-Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
-Cc: stable@vger.kernel.org # 6.18.x
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
-This is the N_FTS change that the cover letter of the meson PCIe suspend
-series v3 mentions; it does not depend on that series.
-
-The 1700 rounds with 255 were run with L0s on and the old latency.  With
-v2, L0s stays off on ODROID-HC4: 200 rebinds, then 3 s2idle, 5
-suspend-to-RAM and 3 hibernation cycles (on top of the suspend series),
-no loss and no error in AER.
-
-On SM1 the common clock N_FTS field of PORT_AFAC (bits 23:16) still
-reads 44 after the write; the other two N_FTS fields read 255.
-
-The 6.18 backport needs dw_pcie_find_capability() instead of
-dw_pcie_get_pcie_cap(); I will send it.
-
-With L0s on, the Root Port logged a Replay Timer Timeout in every round I
-checked, with N_FTS 44, 128, 192 and 255, and with 255 mostly a replay
-number rollover too; with L1 alone there was none.  I do not know which
-end of the link is at fault.
-
-Tested on one board with one endpoint, at 5 GT/s only.  I have no G12A,
-G12B or AXG board to try it on.  If you have one and see a device drop
-off the link with ASPM on, please try this patch.
-
-Yue, which N_FTS does Amlogic recommend for this controller?
----
-Changes in v2:
-- Keep N_FTS and the L0s exit latency in match data (Krishna)
-- Advertise an L0s exit latency of more than 4 us instead of 2 us to
-  4 us: 255 FTS take 4.08 us at 2.5 GT/s (Sashiko)
-- Link to v1: https://lore.kernel.org/r/20261219-b4-pci-meson-n-fts-v1-1-65985ef811c3@iav.lv
----
- drivers/pci/controller/dwc/pci-meson.c | 38 ++++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
-
-diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
-index fcfdd032d925..a1c2ffcb7db3 100644
---- a/drivers/pci/controller/dwc/pci-meson.c
-+++ b/drivers/pci/controller/dwc/pci-meson.c
-@@ -9,6 +9,7 @@
- #include <linux/clk.h>
- #include <linux/delay.h>
- #include <linux/gpio/consumer.h>
-+#include <linux/of.h>
- #include <linux/pci.h>
- #include <linux/platform_device.h>
- #include <linux/reset.h>
-@@ -59,6 +60,11 @@ struct meson_pcie_rc_reset {
- 	struct reset_control *apb;
- };
- 
-+struct meson_pcie_of_data {
-+	u8 n_fts;		/* N_FTS for Gen1 and Gen2 */
-+	u8 l0s_exit_latency;	/* PCI_EXP_LNKCAP_L0SEL value that covers n_fts */
-+};
-+
- struct meson_pcie {
- 	struct dw_pcie pci;
- 	void __iomem *cfg_base;
-@@ -66,6 +72,7 @@ struct meson_pcie {
- 	struct meson_pcie_rc_reset mrst;
- 	struct gpio_desc *reset_gpio;
- 	struct phy *phy;
-+	const struct meson_pcie_of_data *data;
- };
- 
- static struct reset_control *meson_pcie_get_reset(struct meson_pcie *mp,
-@@ -287,6 +294,21 @@ static void meson_set_max_rd_req_size(struct meson_pcie *mp, int size)
- 	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
- }
- 
-+static void meson_set_l0s_exit_latency(struct meson_pcie *mp)
-+{
-+	struct dw_pcie *pci = &mp->pci;
-+	u8 offset = dw_pcie_get_pcie_cap(pci);
-+	u32 val;
-+
-+	dw_pcie_dbi_ro_wr_en(pci);
-+
-+	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_LNKCAP);
-+	FIELD_MODIFY(PCI_EXP_LNKCAP_L0SEL, &val, mp->data->l0s_exit_latency);
-+	dw_pcie_writel_dbi(pci, offset + PCI_EXP_LNKCAP, val);
-+
-+	dw_pcie_dbi_ro_wr_dis(pci);
-+}
-+
- static int meson_pcie_start_link(struct dw_pcie *pci)
- {
- 	struct meson_pcie *mp = to_meson_pcie(pci);
-@@ -346,6 +368,7 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
- 	pp->bridge->ops = &meson_pci_ops;
- 
- 	meson_set_max_rd_req_size(mp, MAX_READ_REQ_SIZE);
-+	meson_set_l0s_exit_latency(mp);
- 
- 	return 0;
- }
-@@ -370,9 +393,15 @@ static int meson_pcie_probe(struct platform_device *pdev)
- 	if (!mp)
- 		return -ENOMEM;
- 
-+	mp->data = of_device_get_match_data(dev);
-+	if (!mp->data)
-+		return -EINVAL;
-+
- 	pci = &mp->pci;
- 	pci->dev = dev;
- 	pci->ops = &dw_pcie_ops;
-+	pci->n_fts[0] = mp->data->n_fts; /* Gen1 */
-+	pci->n_fts[1] = mp->data->n_fts; /* Gen2 */
- 	pci->pp.ops = &meson_pcie_host_ops;
- 	pci->num_lanes = 1;
- 
-@@ -441,12 +470,21 @@ static void meson_pcie_remove(struct platform_device *pdev)
- 	meson_pcie_power_off(mp);
- }
- 
-+/* With the default N_FTS of 44 the link can drop with L0s and L1 on */
-+static const struct meson_pcie_of_data meson_pcie_data = {
-+	.n_fts = 255,
-+	/* More than 4 us: 255 FTS take 4.08 us at 2.5 GT/s */
-+	.l0s_exit_latency = 0x7,
-+};
-+
- static const struct of_device_id meson_pcie_of_match[] = {
- 	{
- 		.compatible = "amlogic,axg-pcie",
-+		.data = &meson_pcie_data,
- 	},
- 	{
- 		.compatible = "amlogic,g12a-pcie",
-+		.data = &meson_pcie_data,
- 	},
- 	{},
- };
-
----
-base-commit: 42afe1f0e3020f9235be74e308c649a25470ac51
-change-id: 20261219-b4-pci-meson-n-fts-b9ea367e8569
-
-Best regards,
--- 
-Igor Velkov <iav@iav.lv>
-
-
+--=20
+Thanks,
+Mina
