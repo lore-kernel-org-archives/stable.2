@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869434;
-	b=ZrbiXJL1wiAeca2LSrCEjhqSoZ6KjCDYaVprjf7OjsXHIp6Z3KkPpsi1sSMEeNRLaAH6
-	 a/rVRlcUdFhexLsYY+nH9ifk0jCRvt7y1v93g+YVF3BXWhMZR88Ijrc0ZQCbNU5BLJ2QG
-	 xRcndWUhHKq08ELngAfAGqw0L6/ieqWqWYh/StENo+YqEqkEMUo0o32l0ehQShKpx0wTD
-	 LIjMqKB+puM8+uR3WqDoRJKfwetTQgk9DM0Kuv3EGkbO1E5/6ploNicGJzfYvMWwnYp+r
-	 mtTwjPMCOZhJRQAIohkoWAYbFVn/j712S87iISUfTqlVcsdVTpl0208MLKYRVzRWr6w==
+	t=1797869435;
+	b=XYWz3kmuks07pNFamfVrpa16F3qTE/kpNDjsvOEebRJPaARyTMcRqdPk3SPp6gZ7pRJr
+	 PywkA/KXgUpyGuzKVY5SATiVld12GVrjGjXPMi11C7WLz/TcEjduBDr7OtkhBaKg0ua1s
+	 P8Zxp3j5EPXuitKvpFGmio1ktbAWzoDbvKZUZFVYggCABKwL0fJ9h0khoRoJ9DFN/iERS
+	 8a89h/YcBiAlxFX4oVV84/vriMP8piAqBn24dpEA4tEgNBgYHM9kYmKepBobd0zc+jaPx
+	 RGpMaMIL+CQlsUqzPIP3tyoKttDrjezDya9HZj38PIUiEWspWdYCcujbDxEmOPWh0EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869434;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Q9m1mDLOyf4pfe5zhi5znUTcTzNfx8INNxOiNPgB+IY=;
-	b=loYrC6xCgxjIhWG7GvIvYebz+sbNUFiXEP7+xa6tzwa9jm1RQjSSWMcwUD9oqIe2eyXO
-	 xu1HRa5ynwjJiqFbj/eAqdVpyOsWMtPVTI81f3ZBWpQvMf16Y4+oJGirZxowKOAKyuHao
-	 HWFcxOfr77UTig56Fgx8N+Lq9NznBUfyf6au7waNgrITXv65Wr1btvOAtioED9ABez6R1
-	 iELbKkzO1BLYcSv5zgKRzWpiOXuNU+t/VAM0gKaMIDBnCv9hW5PGo4JoYnEOYy75aOQAA
-	 sJCGzDxuEDUfC1CTFnGDcWpi/z8RgNzXHv7cdtf8c/nQ6sofkUgudL8BXemBp/YE5ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869435;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vWCpLEPu5ryDHk8wvgP84BaSgPN/DELMZG9G3JDpsxk=;
+	b=WtNszUFaob1+2RjDyQNMV4YgPb99tfPORiimXOYy55d2cllFXQbxooS/vdMUFmSx0xCI
+	 JyYslpl+qBlRuTJaq4mUgYGXWZOWxtwO8MHDavpXaI9h12QBPtQbr7YaapNbpjF4bvVXV
+	 L5i6HvU1TYkV1KzB42gy9vVZooeL7Y+KInB7jdIThsdbIwbnvdj0LORvnstIcttlWGOkh
+	 rNJta8VF62EFdkQxf6XVfc0kb39r8obhDa3Yb7kvgpK+n4f6jhl2maXue5qj+7hqP0lfv
+	 Rh/rzIDi5nYLh4OT65q+dSFZ0RmYr3me0CE6vQz60f6ipnAkcL11AtolbbPJePaOrGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t+2S8hpX;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=01r9nWJC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07A36606A337
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:10:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07A36606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870C6606A682;
+	Mon, 21 Dec 2026 16:10:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t+2S8hpX
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f721f49a7eso6117895ad.1
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 08:10:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797869433; x=1798474233; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q9m1mDLOyf4pfe5zhi5znUTcTzNfx8INNxOiNPgB+IY=;
-        b=t+2S8hpX6M/Lzje0hM+Zf4N5AMIUwFT0X5Bgk+71uZHPBVm/XKe4ay7YdXnCnesQRr
-         pLCllhxN8gky6LryKrreXr8kjGUTW845XCVw77EdrCvuyh1tLYr9UT44cTs+o8U6KI3L
-         B+dKsFmonSu9Z2UhcW++gMgGUve12/4j4unuovmQl+3OStxx7q7Dr0PA5L//unpA3R/6
-         6nlHP+ESskrpVkUTX/jPbNOYyb/8tGDov9BXC71gCsiSw2IKYknCXEc01ekVd9Q1cQkF
-         yYAXe8+ITAmAOzmEWOslBoIfF2HAUki9aA1HhaMa+oTlqfX5lrnKZbqA79MDaArKdb2n
-         Zurw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797869433; x=1798474233;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q9m1mDLOyf4pfe5zhi5znUTcTzNfx8INNxOiNPgB+IY=;
-        b=RDb7eentuM0whArVp3UkiLb5eKpYhBTXYIR/3F9r5+ZFeNPlSvykuJTR5LsYebBgxY
-         4CR+GyR8EQhCAd9aeVgG6AOSal+lmnWkU7VdntdG8XdqonCfEULy287gEnOfgY+aasqh
-         mRFB47I+ZTtFtWHzoD51KbLvbZ/uGGrFLKBb0yc/vTwT5Od1zeRFmWL3zzq9hpoh9K0l
-         738AnIx1uKL/+e1eC1byyCFLZ4ps9S8BteMWJ7htkq0SFDOhBc4aOU7RwWGI0QRtnzsL
-         F8y8AMD/8ra5+dmng1TO2WTadV9yEZGfVgtB5ye/u6/cIILSd+/ZUFUCJrKBPQJH8es3
-         vkbA==
-X-Forwarded-Encrypted: i=1; AL+hErE2bXalZKql5t85vvVguDtW7CKjrKWDdNLrSuywZ4zIx+T2i7WQjT7X8B7PzOtP/1k/l8XwRow=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGW9WdaP/OaPDkLG8mu3zAM8CYGWCmBCULT2MZDuRZff38KsMEK
-	OsR5eoFqmH1Q2Ex9+af/g+sYP+oay+4L3o2gKQnQw30s5FIaEhyAN1hF
-X-Gm-Gg: AZFdTZcL/SdKpvDNXWJUgdtYp6PJFFeycMJEPMkIRBxVhl4IC2d12ZJOXwSs9TQzQO7
-	PJDTKzVtz97OPu56WCBTWFU3kPmH+kMfsLzbrETEZOrJhHtza9MFX1xBrJ0BfgQr+ikHhvzfEIX
-	MnSlih1CpC/4khdOJM0QVex+hcn0J5nINHnexinoANzz3N6NMFigZEu+R+v+LXymM0uK6ozA3re
-	/mLoDgjbGg8Qq682H7ASQovfEo595Njw8ZL66DgJss/GZLGxQM+vsdYP21ja7B2hN9oobTMPzVQ
-	EX0mClNZBK/A6Dgh6tmBGyg1x8OAtCgZwzyvlm3jFSo32bLD/EEwfXKFhVxRbGS8EQhWfYqwhPu
-	Ijp1hemZr4/RHVn6wHiNl64tvGlRnC1cFlkN0+DaqW7C+6mS49CFB7niL+4cGVkORH58VJuQoJc
-	N1xOqvEwkCamaeoobKeAZJNyu3FOITCey65SWiXx60ECFN5c4lbO1qki/8/jlVTTHsmVYq9tdWu
-	s75DujsFfr6UaopKodO3DgMkiQxuqGvbz2voBe7ySEYIfFkMXq79up1HRLu11hv0QlqvgLSshb6
-	TvI9C8GnzszFUhRZGBN0HnFkBSfYr5z3Cy4k2wwv84435ssLDAkuamsIf9E5fh4yYEydWPyv7AH
-	aTL6kWoyD5m376xs=
-X-Received: by 2002:a17:903:3244:b0:2f7:1d68:7995 with SMTP id d9443c01a7336-2f71d687d9cmr38024575ad.10.1797869433200;
-        Mon, 21 Dec 2026 08:10:33 -0800 (PST)
-Received: from dell.vpn.host.chaitin.net (n220246052065.netvigator.com. [220.246.52.65])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f594cb6e6fsm47751665ad.30.2026.12.21.08.10.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:10:32 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: linux-wireless@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH wireless] wifi: rtw88: pci: free IRQ before tearing down NAPI and MMIO
-Date: Tue, 22 Dec 2026 00:10:29 +0800
-Message-ID: <20261221161029.557164-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=01r9nWJC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7AD71F000D9;
+	Mon, 21 Dec 2026 16:10:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797869435;
+	bh=vWCpLEPu5ryDHk8wvgP84BaSgPN/DELMZG9G3JDpsxk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=01r9nWJCqU80xoVM17FkpcJjqNYv4Zsab0Xu8ZO+u/avPNbn0w5WCbNGem+XKz45D
+	 0x+MDGR3KS44DnJrb/rDlUyoe4J3zp7Mo/z5vQXlKy22mId+0y7Dt7nYyUrytqlW8o
+	 K7L9cMffoVpfwKO6yKyMVOwdZNVwJyAFBvlAQeGU=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Lee Jones <lee@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH 6.18 028/336] gpio: davinci: Validate ngpio against MAX_REGS_BANKS in davinci_gpio_probe()
+Date: Mon, 21 Dec 2026 16:49:29 +0100
+Message-ID: <20261221155103.975146382@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
+References: <20261221155103.306125005@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,43 +63,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rtw_pci_remove() frees the PCI IRQ only after calling
-rtw_pci_napi_deinit(), rtw_pci_destroy(), and rtw_pci_declaim().
-Because the interrupt is registered with IRQF_SHARED and the top-half
-handler unconditionally wakes the threaded handler, an interrupt firing
-during removal runs rtw_pci_interrupt_threadfn() after BAR2 MMIO has
-been unmapped and NAPI/DMA resources have been released:
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
-  BUG: unable to handle page fault
-  rtw_pci_read32
-  rtw_pci_interrupt_threadfn
-  irq_thread_fn
-  irq_thread
+------------------
 
-Move rtw_pci_free_irq() right after rtw_pci_disable_interrupt() and
-before rtw_pci_napi_deinit().
+From: Lee Jones <lee@kernel.org>
 
-Fixes: e3037485c68e ("rtw88: new Realtek 802.11ac driver")
+commit 05a86b7a2153f94da495e48f5c57fa67c8a0039a upstream.
+
+davinci_gpio_probe() validates nirq against MAX_INT_PER_BANK (32) but
+never bounds ngpio against MAX_REGS_BANKS (5, supporting at most 160
+GPIOs).  A larger ti,ngpio value causes out-of-bounds reads past
+offset_array[] and out-of-bounds writes past chips->regs[] and
+chips->context[].
+
+Reject ngpio values greater than MAX_REGS_BANKS * 32 with -EINVAL and
+size offset_array with MAX_REGS_BANKS.
+
+Fixes: 8f7cf8c65746 ("gpio: davinci: Remove gpio2regs function")
+Closes: https://sashiko.dev/#/bug/linux-59cf1b6f-2241-467c-a82a-93a3d1bf5d16
 Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://patch.msgid.link/20261213164134.3360665-2-lee@kernel.org
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/wireless/realtek/rtw88/pci.c |  2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpio/gpio-davinci.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
---- a/drivers/net/wireless/realtek/rtw88/pci.c
-+++ b/drivers/net/wireless/realtek/rtw88/pci.c
-@@ -1936,10 +1936,10 @@ void rtw_pci_remove(struct pci_dev *pdev
+--- a/drivers/gpio/gpio-davinci.c
++++ b/drivers/gpio/gpio-davinci.c
+@@ -42,7 +42,9 @@ typedef struct irq_chip *(*gpio_get_irq_
  
- 	rtw_unregister_hw(rtwdev, hw);
- 	rtw_pci_disable_interrupt(rtwdev, rtwpci);
-+	rtw_pci_free_irq(rtwdev, pdev);
- 	rtw_pci_napi_deinit(rtwdev);
- 	rtw_pci_destroy(rtwdev, pdev);
- 	rtw_pci_declaim(rtwdev, pdev);
--	rtw_pci_free_irq(rtwdev, pdev);
- 	rtw_core_deinit(rtwdev);
- 	ieee80211_free_hw(hw);
- }
--- 
-2.47.3
+ #define BINTEN	0x8 /* GPIO Interrupt Per-Bank Enable Register */
+ 
+-static unsigned int offset_array[5] = {0x10, 0x38, 0x60, 0x88, 0xb0};
++static unsigned int offset_array[MAX_REGS_BANKS] = {
++	0x10, 0x38, 0x60, 0x88, 0xb0,
++};
+ 
+ struct davinci_gpio_irq_data {
+ 	void __iomem			*regs;
+@@ -162,6 +164,8 @@ static int davinci_gpio_probe(struct pla
+ 		return dev_err_probe(dev, ret, "Failed to get the number of GPIOs\n");
+ 	if (ngpio == 0)
+ 		return dev_err_probe(dev, -EINVAL, "How many GPIOs?\n");
++	if (ngpio > MAX_REGS_BANKS * 32)
++		return dev_err_probe(dev, -EINVAL, "Too many GPIOs\n");
+ 
+ 	/*
+ 	 * If there are unbanked interrupts then the number of
+
+
