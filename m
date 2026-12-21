@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873301;
-	b=WVgdIJnK4DZ6pvIz1227/rO9qmLk1L+YwD7omQx2Wok9zqyuT531ldxPZHvHbseizhWe
-	 0Loqw2JXfZ4W0I3j0Yvy1GZ98c5d+cnkzXAhBRg4FNi+Iab66+831eVDs0Ac7HC47VrZx
-	 6CnsnF+6Xk8Jc41EGQXLiZxcc7TI8JKOxkqZTeYcq8sa14m/zRZ1sik2iEA84VvPzT5Ao
-	 pHvl97ul+LKR5Iv0FTrkfZGR02NPyYYeYFcC7xGbVs+LIHyzU/Q4HkiTXPevS0OVobJ2S
-	 oX6dh+RDVmAckhAJCgF2S7zsvQMqiszHNNSqcxBX4rH+tEoAmNOUYdaVq5w9fES3sLw==
+	t=1797873297;
+	b=mvNrqZCftdIB9l0THF2+F/jMTBRoKseGxsrqwltnZfRnqJ2xw7PXq+ibsBGgDF+hOpnL
+	 +/hBH1mi6bgMWua59MS7GNm+v5c3N/+RuYU2G3r76LI+cvj1rGHcOc6RLraAibJijWtg2
+	 yQhNw9Cm7bmBGz0pYlLSw6EflqEK63Sna7Nzw/r+MDEgri7FxCDUhcRL4XWstAe0eAFRC
+	 T6PpkIODfcP3tJqQpoa4E610TZxcWBOF/LFz9sU2+sIxYTyUHozLZaGisZ4GiaHFq1qhN
+	 Us1QV+T+MStLsIQIBcbmkHHDPytzvYcvw7UZ75zoyYw3LC6xtHDFDHjYJWraKSC6rkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873301;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873297;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=rHUiU80OS9hIAgNs9C+B3z8lqIbo3rwUk/7YlVRDHzU=;
-	b=k8osVuzuIW0Mo8u+4UIhso01o82yhD0b/UCJYxc/IY0i+eWphf2r2nC1orawTjAknMNF
-	 oSVULzxU0rkGhaWUUa8VtUZNTMQLuP6XHV7q+YnnCYzqmffpUzIVmpoa06QBseugT/hoZ
-	 SIRE3pfp1FdQYJO28ZT+DJ/rqlWJNz1wZQB92mf+3RBI5YC4tinraoujIQWOVghQuntwa
-	 sfHMleJsoiazDS+pwh+TWhhWsDZL9dZe6PuvNI5fhAXdj29lpuO4ZROYLZol7WSBN/rgc
-	 Vs0r17mC2VSFRbqgRZoTk85Jw5Jm9mha5kM+MLrdVKA0uhP62ddlpQHIimK/8e218HQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=3Kv1WIBKe2xBNXZcs+kulBl6UkIqJ1W8B44/gNASvV4=;
+	b=YzJ5HH+xa4cTl30dtQbZY3XUZePJz7dmxJ4Z42CvXV5148ZZufp2Jejb7AjtjKstWJJI
+	 FkHKeOj+clM4TLChWpKuIOU9u9E3lt70OCccROjnx2bmQ4qhpg6pArO6dv40DxMPr7FjR
+	 /7Da0ztXhDJVDprLG7+WJ3z0CYj4a7C3AR5hkOln69Wf++v+45rykfmz1aqLiQvHBJVAR
+	 iS5ksefzLkhZ1PS8Xu+WydiOCBwOpdNFB09zlh50Bc03MVU6ZmBu5fHvf5DsTT4DYC8BG
+	 FX0j26Wz/sRdtppX+MJ82eS21TY3RtYWLjKF1ZvRk/GIGNNxNmSrhmu5lqzE/ZpeLQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZKeOcB+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JcINp1cx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2311A60A5BC2;
-	Mon, 21 Dec 2026 17:15:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71189606BA71;
+	Mon, 21 Dec 2026 17:14:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZKeOcB+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B52A1F000DD;
-	Mon, 21 Dec 2026 17:14:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JcINp1cx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B0841F000DB;
+	Mon, 21 Dec 2026 17:14:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873301;
-	bh=rHUiU80OS9hIAgNs9C+B3z8lqIbo3rwUk/7YlVRDHzU=;
+	s=k20260515; t=1797873297;
+	bh=3Kv1WIBKe2xBNXZcs+kulBl6UkIqJ1W8B44/gNASvV4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bZKeOcB+AGQV8u0F9bKN/P9naClknpSLZq5uxw5xPMm8jTbg5TrWrMrSvrjTzw8OL
-	 /Cme7DtTE7muQibnn9wUcHLanyJ7vc9NGSCDmA0uho7b31UoW1kY54+EWaQeX7YcKB
-	 7FtBSsK/6mu6+FnfmIGmNEL+7SpoapfXIzFq+fKyD0CFLjD+P/vj8wolLOEEJgUmul
-	 63dKptj9eLz2zl8TtPxh4EljB5TdIhm2Yj39YDWk5bnuupoCMseOoWapTz5ezmeZMF
-	 udQDvUYJEn/4yqsFIgjwgsOPQ4jDjmRG9OygNTi0mZZRnuHUvCfSYnSIJC/UBmK3zr
-	 trN6oQaPnopXw==
+	b=JcINp1cxnMbia1LHu+H0JmATFVBDNwxvppJC2E8CtV+7t/EpK8yUqC7d9d0oUcERj
+	 5WtqWaZUw1/zMmCmEw7S1n5nXfbU92OGRMCrn/GNNRRXO25aFdrA/2ZMvf0/rRxrCG
+	 2kDwdV2GPxv5K8Ygqhmdu3WHqqY1bVgkTcTdRbti9CZC9gUha+k67KGbkr2eo65ewX
+	 83hjIcwH3zCDQVLYjhfQ7IxaTJEDF2jtzruCB0ykuef/Ny3d1Fy78Yl56ylZizoJwK
+	 ZbhXXseilJX8yy51N27c3rskGkzs/JJStwSBraY9e+OUkZ5S/nx8lwhEmd0RNuBNuJ
+	 cvIXeN52xiYHw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Richard Cheng <icheng@nvidia.com>,
-	Chen Yu <yu.c.chen@intel.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Reinette Chatre <reinette.chatre@intel.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
+Cc: Filipe Manana <fdmanana@suse.com>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	fenghua.yu@intel.com,
-	shuah@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] selftests/resctrl: Skip L3_CAT when no exclusive cache portion exists
-Date: Mon, 21 Dec 2026 11:49:31 -0500
-Message-ID: <20261221171316.1184659-56-sashal@kernel.org>
+	clm@fb.com,
+	josef@toxicpanda.com,
+	linux-btrfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] btrfs: wait for async dio before dirtying folio in btrfs_truncate_block()
+Date: Mon, 21 Dec 2026 11:49:29 -0500
+Message-ID: <20261221171316.1184659-54-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,361 +66,376 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Richard Cheng <icheng@nvidia.com>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit 9793a67915f2191eb00d04d23d496d278c43ca02 ]
+[ Upstream commit 43a288219c8fdd0fe4f7537d78fcc9be5cc2eb10 ]
 
-L3_CAT requires an exclusive cache portion to test cache allocation.
-This means that the cache portion used by the test can't overlap with
-cache portions into which other agents may allocate.
+Sashiko reported that we race with async direct IO during fallocate and
+truncation (to a larger i_size). For example for the truncation case:
 
-Some platforms legitimately report every cache portion as shareable,
-leaving no exclusive cache portion for the test and causing L3_CAT to
-fail.
+         CPU0                            CPU1
 
-Skip the L3_CAT when the platform has no exclusive cache portion that
-the test can use.
+  btrfs_setsize()
+    btrfs_cont_expand()
+      btrfs_truncate_block()
+        __filemap_get_folio()
+        btrfs_folio_set_dirty()
+                                  iomap_dio_complete()
+                                    kiocb_invalidate_post_direct_write()
+                                      invalidate_inode_pages2_range()
+                                      dio_warn_stale_pagecache()
+                                        --> calls errseq_set() on the
+                                            file's mapping
+                                        --> triggers a warning in syslog
 
-Link: https://lore.kernel.org/r/20260821003908.12977-1-icheng@nvidia.com
-Tested-by: Chen Yu <yu.c.chen@intel.com>
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Richard Cheng <icheng@nvidia.com>
-Reviewed-by: Reinette Chatre <reinette.chatre@intel.com>
-Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
+The warning is annoying to have in syslog/dmesg and it's something not
+expected, but having errseq_set() called on the file's mapping results
+in the next fsync to fails with -EIO (returned by the call to
+file_check_and_advance_wb_err() made by fsync).
+
+Fix this by having btrfs_truncate_block() call inode_dio_wait() when we
+need to zero out the head or tail of a folio.
+
+Sashiko reported this for fallocate and truncate and not for reflinking
+(for example) because we have already called inode_dio_wait() before,
+through the call to generic_remap_file_range_prep() from the VFS layer.
+
+Link: https://sashiko.dev/#/bug/linux-05440703-4fc3-41f8-a693-9ffe4d9f4426
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `9793a67915f2` to the checked-out **v7.3.6** tree. Its Arm MPAM
-driver can legitimately report every L3 cache bit as shareable. On that
-configuration, `L3_CAT` returns a failure before it measures cache
-allocation. The patch gives the correct kselftest result, `SKIP`. It
-applies cleanly, and an independent tester reported one skip and zero
-failures. [Local MPAM implementation](/home/sasha/linux-
-cve/drivers/resctrl/mpam_resctrl.c:1226) · [Tester’s results](https://lo
-re.kernel.org/r/c9bee1ad-10f8-4e69-8d90-609cdd72580e@intel.com)
+The checked-out tree is 7.3.6 (`v7.3.6-9106-gd1461b6bd0c5b`). Expanding
+truncate, fallocate, punch hole, and zero-range on btrfs can race async
+direct IO, mark the address space with `-EIO`, and make the next fsync
+fail. The one-line wait belongs in this tree.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `selftests/resctrl`, action `Skip`. The
-  claimed intent is to skip `L3_CAT` when the platform provides no
-  exclusive cache portion for testing.
-- **1.2 Record:** The commit has six trailers, in order: `Link:` [v5 sub
-  mission](https://lore.kernel.org/r/20260821003908.12977-1-
-  icheng@nvidia.com), `Tested-by: Chen Yu <yu.c.chen@intel.com>`,
-  `Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>`, `Signed-
-  off-by: Richard Cheng <icheng@nvidia.com>`, `Reviewed-by: Reinette
-  Chatre <reinette.chatre@intel.com>`, and `Signed-off-by: Shuah Khan
-  <skhan@linuxfoundation.org>`. There are no `Fixes:`, `Reported-by:`,
-  `Acked-by:`, or stable `Cc:` trailers.
-- **1.3 Record:** The test requires cache capacity into which other
-  agents cannot allocate. The author describes a false test failure on
-  platforms that expose no such capacity. The message gives no affected
-  release, crash trace, or separate bug-report link. [Submission](https:
-  //lore.kernel.org/r/20260821003908.12977-1-icheng@nvidia.com)
-- **1.4 Record:** This is an explicit test-result bug. The word “Skip”
-  describes the correction to an observable failure.
+**Step 1.1.** Subsystem `btrfs`, action `wait`. The subject says
+`btrfs_truncate_block()` must wait for async direct IO before it dirties
+a partial-block folio.
 
-### Phase 2 — Diff analysis
+**Step 1.2.** Tags on upstream
+`43a288219c8fdd0fe4f7537d78fcc9be5cc2eb10`:
+- `Link:
+  https://sashiko.dev/#/bug/linux-05440703-4fc3-41f8-a693-9ffe4d9f4426`
+- `Reviewed-by: Qu Wenruo <wqu@suse.com>`
+- `Signed-off-by: Filipe Manana <fdmanana@suse.com>`
+- `Signed-off-by: David Sterba <dsterba@suse.com>` (btrfs maintainer; he
+  committed it on 10 Dec 2026)
+- No `Fixes:`, no `Cc: stable`, no `Tested-by`, no syzbot. That absence
+  is expected for this review.
 
-- **2.1 Record:** One file,
-  `tools/testing/selftests/resctrl/cat_test.c`, with **22 insertions and
-  one deletion**. The single hunk adds `cat_feature_check()` and changes
-  the `l3_cat_test.feature_check` initializer.
-- **2.2 Record:** Previously, L3 resource presence admitted the test.
-  `cat_run_test()` then returned the mask helper’s error, which the
-  runner counted as a failure. The new callback retains the resource
-  check and tests for an exclusive mask before admitting `L3_CAT`. A
-  false callback result takes the runner’s existing skip-and-cleanup
-  path. [Original test](/home/sasha/linux-
-  cve/tools/testing/selftests/resctrl/cat_test.c:224) ·
-  [Runner](/home/sasha/linux-
-  cve/tools/testing/selftests/resctrl/resctrl_tests.c:152)
-- **2.3 Record:** The bug is a missing eligibility check.
-  `get_mask_no_shareable()` computes the longest contiguous run in
-  `full_mask & ~shareable_mask`. When that expression is zero, the
-  helper returns `-1`. The old failure therefore occurs before the
-  allocation measurement. [Mask calculation](/home/sasha/linux-
-  cve/tools/testing/selftests/resctrl/resctrlfs.c:499)
-- **2.4 Record:** The fix is narrow and correct for an all-shareable
-  mask. There is one diagnostic drawback: the helper also returns `-1`
-  for mask-file errors. The patch can therefore classify a missing or
-  malformed file as a skip and print that all bits are shareable. I
-  confirmed both cases. Eligible runs also read the masks again inside
-  `cat_run_test()`. [Mask reader](/home/sasha/linux-
-  cve/tools/testing/selftests/resctrl/resctrlfs.c:341)
+**Step 1.3.** A user hit a race between async direct writes and
+fallocate or an expanding truncate. `btrfs_truncate_block()` dirties the
+partial head or tail folio. When the direct write later completes,
+`iomap_dio_complete()` → `kiocb_invalidate_post_direct_write()` →
+`invalidate_inode_pages2_range()` fails on that dirty folio and
+`dio_warn_stale_pagecache()` calls `errseq_set()` on the mapping. The
+kernel logs a critical stale-page-cache warning, and the next `fsync`
+returns `-EIO` from `file_check_and_advance_wb_err()`. Reflink is not in
+the report because `generic_remap_file_range_prep()` already calls
+`inode_dio_wait()`.
 
-### Phase 3 — Git history
+**Step 1.4.** This is an explicit race fix, not a cleanup disguised as
+one.
 
-- **3.1 Record:** Blame and the introducing diff identify
-  `b6dfac9486867`, “Exclude shareable bits from schemata in CAT test,”
-  as the origin of the empty-mask failure path. Ancestry checks place it
-  in **v6.9-rc1**, outside v6.8, and in local `HEAD`. `c603ff5bb830b`
-  subsequently introduced the generic feature callback used here.
-- **3.2 Record:** There is no `Fixes:` target to follow. I checked the
-  blame-identified introducing commit directly.
-- **3.3 Record:** Local file history includes `5339792bd64bd`, which
-  named `L3_CAT`, and `08d592641ed06`, which reduced L2 interference
-  during measurement. The latter is also the preceding change to this
-  file in the candidate’s history. Neither corrects empty-mask
-  classification.
-- **3.4 Record:** The path-limited author search found this candidate as
-  Richard Cheng’s only matching resctrl selftest commit on
-  `origin/master`. The local `MAINTAINERS` lists reviewer Reinette
-  Chatre for resctrl and committer Shuah Khan for kselftest. Reviewer
-  Ilpo Järvinen authored the mask helper. [Resctrl
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:22916) · [Kselftest
-  maintainer](/home/sasha/linux-cve/MAINTAINERS:14225)
-- **3.5 Record:** The resource check, mask helper, and runner skip path
-  all exist at `HEAD`. The patch introduces no dependency on another
-  commit in the submission series.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list investigation
+**Step 2.1.** One file, `fs/btrfs/inode.c`, function
+`btrfs_truncate_block()`. About 16 lines added: a comment and one call.
+Single-file surgical change.
 
-- **4.1 Record:** `b4 dig` matched the committed diff to **v5** by patch
-  ID and found v1 through v5. Ilpo reviewed v2. Reinette requested
-  platform-neutral wording and a standalone submission, reviewed v5, and
-  asked Shuah to take it into kselftest’s `next` tree. I found no NAK or
-  stable nomination in the retrieved review threads. [v2 review](https:/
-  /lore.kernel.org/r/caa75960-6f21-3ae8-cb29-
-  d5b08d89e74b@linux.intel.com) · [v4 feedback](https://lore.kernel.org/
-  r/1eb20140-66e6-4e2e-b6e9-5172cfa29bbc@intel.com) · [v5
-  discussion](https://lore-
-  kernel.gnuweeb.org/lkml/20260821003908.12977-1-icheng%40nvidia.com/T/)
-- **4.2 Record:** `b4 dig -w` confirmed that recipients included Tony
-  Luck, Reinette Chatre, the x86 maintainers, Shuah Khan, Chen Yu, Ilpo
-  Järvinen, `linux-kernel`, and `linux-kselftest`. The two recorded
-  reviewers were Ilpo and Reinette. [Original
-  recipients](https://lists.openwall.net/linux-kernel/2026/08/21/27)
-- **4.3 Record:** Richard reported the failure on arm64 MPAM. Chen
-  independently confirmed observing the issue and posted `resctrl_tests
-  -t L3_CAT` output with **one skip and zero failures** after the
-  change. The total affected population is unknown. [Author’s report](ht
-  tps://lore.kernel.org/r/20260526024251.7895-1-icheng@nvidia.com) ·
-  [Independent test](https://lore.kernel.org/r/c9bee1ad-10f8-4e69-8d90-
-  609cdd72580e@intel.com)
-- **4.4 Record:** In v2–v4 this was patch 1 of 3. Its siblings addressed
-  arm64 cache flushing and `L3_NONCONT_CAT` vendor detection. The author
-  split this fix out in v5 at Reinette’s request. The local build
-  confirms it stands alone. [Series](https://lore.kernel.org/r/202607220
-  35943.32337-1-icheng@nvidia.com) · [v5 changelog](https://lkml.indiana
-  .edu/hypermail/linux/kernel/2608.2/09169.html)
-- **4.5 Record:** Direct stable-archive searches returned HTTP 403/404,
-  and the fallback search produced no separate stable discussion I could
-  verify. Broader stable-list history remains **unverified** and carries
-  no weight in the decision.
+**Step 2.2.** Before, once the function decided the head or tail block
+actually needed zeroing, it went straight to space reservation, folio
+allocation, and `btrfs_folio_set_dirty()`. After, it calls
+`inode_dio_wait(&inode->vfs_inode)` first. Early exits for fully aligned
+ranges are unchanged, so the wait runs only when a partial block will be
+zeroed and dirtied.
 
-### Phase 5 — Code semantics
+**Step 2.3.** Synchronization fix. In-flight async direct IO still owns
+`i_dio_count` until `iomap_dio_complete()` has tried to invalidate the
+page cache and then called `inode_dio_end()`. Waiting drops that count
+to zero before the folio is dirtied, so completion no longer fails
+invalidation and records `wb_err`.
 
-- **5.1 Record:** `cat_feature_check()` is the only new function. The
-  only changed caller binding is `l3_cat_test.feature_check`.
-- **5.2 Record:** `main()` dispatches enabled tests to
-  `run_single_test()`, which calls the feature callback after
-  `test_prepare()` mounts resctrlfs. This runs in the userspace selftest
-  process. [Dispatch](/home/sasha/linux-
-  cve/tools/testing/selftests/resctrl/resctrl_tests.c:355) ·
-  [Preparation and callback](/home/sasha/linux-
-  cve/tools/testing/selftests/resctrl/resctrl_tests.c:96)
-- **5.3 Record:** The new callback calls
-  `test_resource_feature_check()`, `get_mask_no_shareable()`, and
-  `ksft_print_msg()`. The first checks resource presence. The second
-  reads `cbm_mask` and `shareable_bits` and computes the exclusive
-  portion. [Resource check](/home/sasha/linux-
-  cve/tools/testing/selftests/resctrl/resctrlfs.c:901) · [Mask
-  helper](/home/sasha/linux-
-  cve/tools/testing/selftests/resctrl/resctrlfs.c:499)
-- **5.4 Record:** A root invocation of `resctrl_tests -t L3_CAT`, or a
-  suite run including it, reaches this path when the setup checks pass.
-  The executable skips before dispatch for non-root users.
-  [Selection](/home/sasha/linux-
-  cve/tools/testing/selftests/resctrl/resctrl_tests.c:280) · [Effective-
-  UID check](/home/sasha/linux-
-  cve/tools/testing/selftests/resctrl/resctrl_tests.c:344)
-- **5.5 Record:** CMT and MBA already combine resource presence with
-  test-specific eligibility checks. The L2 and L3 non-contiguous CAT
-  tests have their own `sparse_masks` check. Only `L3_CAT` uses the
-  exclusive-mask helper in the local selftests. [CMT](/home/sasha/linux-
-  cve/tools/testing/selftests/resctrl/cmt_test.c:206) ·
-  [MBA](/home/sasha/linux-
-  cve/tools/testing/selftests/resctrl/mba_test.c:212) · [Non-contiguous
-  CAT](/home/sasha/linux-
-  cve/tools/testing/selftests/resctrl/cat_test.c:352)
+**Step 2.4.** The change matches the documented `inode_dio_wait()`
+contract: callers already hold `i_rwsem`. Shrinking truncate in
+`btrfs_setsize()` already uses the same wait. The new call sits before
+extent locks, folio locks, and transaction start.
+`btrfs_finish_ordered_extent()` only takes `ordered_tree_lock` and
+queues work; invalidation takes `address_space.i_mmap_rwsem`, which is
+not btrfs's own `i_mmap_lock`. A DSYNC `generic_write_sync()` runs after
+`inode_dio_end()`, so it blocks on the inode lock instead of nesting
+under the wait. Regression risk is low.
 
-### Phase 6 — Local-tree applicability
+## Phase 3: Git history
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. The unchecked callback and failing run path are
-  present. The local MPAM driver explicitly sets `shareable_bits` to the
-  full default mask for L3, and resctrlfs exports those values. This
-  verifies the triggering configuration from the target tree itself.
-  [MPAM assignment](/home/sasha/linux-
-  cve/drivers/resctrl/mpam_resctrl.c:1226) · [Default
-  bitmap](/home/sasha/linux-cve/include/linux/resctrl.h:405) · [Mask
-  export](/home/sasha/linux-cve/fs/resctrl/rdtgroup.c:1015)
-- **6.2 Record:** **Clean apply.** The local file and candidate preimage
-  have the identical blob ID `371a2f26dc47b`. `git apply --check
-  --index` passed. Applying the patch to a temporary copy produced the
-  upstream postimage `0a417267dd744`, and the selftest built
-  successfully.
-- **6.3 Record:** The local file history and current callback show no
-  equivalent fix. In a controlled test of the unpatched callbacks, equal
-  masks still made `cat_run_test()` return `-1`.
+**Step 3.1.** On `v7.3.6`, the insertion point is the fall-through after
+`need_truncate_head` / `need_truncate_tail`. That control flow comes
+from Qu Wenruo's `8e4f21f2b13d6c` (26 Apr 2025). Partial-block zeroing
+itself is much older (`btrfs_truncate_block()` dates to 2007). The
+missing wait is the bug, and that code is in this tree.
 
-### Phase 7 — Subsystem context
+**Step 3.2.** No `Fixes:` tag. The upstream commit is `43a288219c8f`,
+committed by David Sterba. `git merge-base --is-ancestor 43a288219c8f
+v7.3.6` is false, so 7.3.6 does not already contain it.
 
-- **7.1 Record:** **PERIPHERAL** for runtime criticality. The changed
-  file belongs to the userspace resctrl validation suite. The kernel’s
-  cache-allocation implementation and ABI are outside the diff.
-- **7.2 Record:** The local subsystem history shows active maintenance,
-  including CAT measurement changes in May 2026 and Hygon fixes in
-  January 2026. The exclusive-mask failure path predates both groups of
-  changes.
+**Step 3.3.** Recent `fs/btrfs/inode.c` history on this tree is
+unrelated btrfs fixes. Nothing else has to land first. v1 of the patch
+waited in `btrfs_cont_expand()`; v2, which was committed, moved the wait
+into `btrfs_truncate_block()` so punch hole and zero range are covered
+too. Standalone.
 
-### Phase 8 — Impact and risk
+**Step 3.4.** Filipe Manana is a long-time btrfs developer. Qu Wenruo
+reviewed it. David Sterba (`MAINTAINERS`, BTRFS FILE SYSTEM) merged it.
 
-- **8.1 Record:** Affected users are people validating kernels on
-  systems with L3 allocation support and no exclusive L3 portion. Arm
-  MPAM supplies a concrete example in this checkout.
-- **8.2 Record:** Once the test reaches the mask check, equal full and
-  shareable masks deterministically trigger the false failure. Timing
-  and load are irrelevant. An ordinary unprivileged invocation exits at
-  the root check.
-- **8.3 Record:** **MEDIUM for kernel validation.** A valid platform
-  receives a failed TAP result, and a failure affects the suite’s exit
-  status. The demonstrated impact is to testing. [Result
-  handling](/home/sasha/linux-
-  cve/tools/testing/selftests/resctrl/resctrl_tests.c:157) · [Suite exit
-  accounting](/home/sasha/linux-
-  cve/tools/testing/selftests/kselftest.h:399)
-- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
-  removes an independently observed false failure and preserves test
-  admission when an exclusive portion exists. The main cost is reduced
-  visibility of genuine mask-file errors in the TAP result, although the
-  reader still prints its error.
+**Step 3.5.** `inode_dio_wait()`, `iomap_dio_complete()`, and
+`file_check_and_advance_wb_err()` all exist on `v7.3.6`. The hunk
+context matches `v7.3.6:fs/btrfs/inode.c` exactly. No prerequisite
+commit.
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list
 
-- **9.1 Record:** Evidence for backporting includes a local driver that
-  produces the triggering masks, independent test output, subsystem
-  review, an exact preimage match, and successful local builds and
-  callback checks. Evidence against is confined to the overbroad skip on
-  mask-read errors and the test-only impact. A local hardware run and
-  exhaustive stable-list history remain unverified.
-- **9.2 Record:**
+**Step 4.1.** `b4 dig` found the series:
+- v1 (19 Nov 2026): wait inside `btrfs_cont_expand()` — https://patch.ms
+  gid.link/a6b31fe34ababf35e0d9577589890ad637b09e20.1795104168.git.fdman
+  ana@suse.com
+- v2 (19 Nov 2026): wait moved to `btrfs_truncate_block()` — https://pat
+  ch.msgid.link/4881e4e5790a35e6e14af30198f4c83ae063dd6a.1795106352.git.
+  fdmanana@suse.com
 
-  | Stable criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Equal masks leave no usable
-  portion. Independent TAP output and local callback checks confirm the
-  skip. |
-  | Fixes a real user-visible bug | PASS | Two correspondents observed
-  the false failure. |
-  | Important issue | PASS | A valid hardware configuration fails kernel
-  validation. Severity is medium under the local rule covering real bugs
-  that bother users. |
-  | Small and contained | PASS | One selftest file, 22 insertions and
-  one deletion. |
-  | No new feature or API | PASS | Uses the existing eligibility
-  callback and skip mechanism. |
-  | Applies to this tree | PASS | Exact preimage, clean apply check,
-  matching postimage, successful build. |
+v2 is what was committed. The commit subject was updated to name
+`btrfs_truncate_block()`. Qu Wenruo replied the next day with `Reviewed-
+by:` and no changes requested. No NAKs and no stable nomination in the
+thread.
 
-- **9.3 Record:** No special exception is needed. This qualifies as a
-  demonstrated correctness fix under the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9).
-- **9.4 Record:** The concrete improvement to v7.3.6 validation
-  outweighs the bounded diagnostic drawback. The upstream patch can be
-  used unchanged.
+**Step 4.2.** Recipients were the author and `linux-
+btrfs@vger.kernel.org`. The maintainer committed it.
 
-### Verification
+**Step 4.3.** The sashiko.dev link is a JavaScript app; the report body
+did not come back from a plain fetch. The failure mode in the message
+matches the code: `dio_warn_stale_pagecache()` in `mm/filemap.c` calls
+`errseq_set(&filp->f_mapping->wb_err, -EIO)` and logs "Possible data
+corruption due to collision with buffered I/O". `btrfs_sync_file()` on
+`v7.3.6` returns that error from `file_check_and_advance_wb_err()`.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit with a path-limited subject search on
-`origin/master`. `git show` confirmed the SHA, subject, body, author,
-committer, and six trailers. |
-| 2 | Inspected the patch, `--numstat`, test body, mask readers, and
-runner. Confirmed one hunk, its exact scope, both result paths, and the
-shared error return. |
-| 3 | Ran bounded `git blame`, inspected `b6dfac9486867`, checked
-ancestry against release tags and `HEAD`, and searched the file and
-author histories by path. Verified the introducing release, callback
-origin, neighboring commits, and existing prerequisites. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Retrieved all five revision
-threads and read the relevant reports and replies. The direct web view
-failed, but the downloaded mailboxes supplied the discussion. Stable-
-specific searches were inconclusive. |
-| 5 | Used `git grep` and source inspection to trace selection,
-privilege and mount checks, callback dispatch, helper calls, sibling
-callbacks, and TAP accounting. |
-| 6 | Checked the version with `git describe` and the Makefile. Compared
-Git blobs, ran the indexed apply check, applied the candidate in `/tmp`,
-and built the original and patched executables. Both listed `L3_CAT`.
-The reviewed checkout was unchanged. |
-| 7 | Read the relevant `MAINTAINERS` entries and the last 20 path-
-limited subsystem commits. Confirmed ownership, activity, and userspace
-scope. |
-| 8 | Exercised the real before-and-after callbacks with controlled
-resource presence and mask reads. Equal masks changed from `-1` during
-execution to skip during admission. A usable exclusive mask passed
-admission in both builds. Missing and malformed mask data also changed
-from failure to skip. A normal local invocation exited at the non-root
-check, so the local run did not exercise physical CAT hardware. |
-| 9 | Checked the evidence against `Documentation/process/stable-kernel-
-rules.rst`. The decision relies on verified local applicability,
-callback behavior, and the independent tester’s report. |
+**Step 4.4.** Two revisions, one patch. v2 is self-contained and is the
+merged version.
+
+**Step 4.5.** No stable-list discussion showed up in the thread. Lore
+search via the page fetcher returned 403, so a separate stable-list
+search was not completed. Nothing in the review argues against a
+backport.
+
+## Phase 5: Call paths
+
+**Step 5.1.** The only modified function is `btrfs_truncate_block()`.
+
+**Step 5.2.** Callers on `v7.3.6`, all in process context and under
+`i_rwsem`:
+- `btrfs_cont_expand()` from expanding `btrfs_setsize()`
+  (`do_truncate()` holds `inode_lock`), extending writes
+  (`btrfs_write_check()`), fallocate, and clone
+- `btrfs_fallocate()` and `btrfs_punch_hole()` (`btrfs_inode_lock()`,
+  which takes `inode_lock`)
+- `btrfs_zero_range()` from fallocate, same lock
+- `btrfs_truncate()` for a shrinking truncate, which already called
+  `inode_dio_wait()` in `btrfs_setsize()` before this
+
+Reflink reaches `btrfs_cont_expand()` only after
+`btrfs_remap_file_range_prep()` → `generic_remap_file_range_prep()`,
+which already waits (`fs/remap_range.c`). A second wait there is
+redundant.
+
+**Step 5.3.** After the wait, the function reserves data and metadata
+space, gets and locks the folio, waits for writeback and ordered
+extents, then zeroes and dirties the partial block.
+
+**Step 5.4.** Reachable from `truncate`, `fallocate`
+(`FALLOC_FL_PUNCH_HOLE` and `FALLOC_FL_ZERO_RANGE` included), and
+extending writes. Any task that can write the file can race those with
+`O_DIRECT` `IOCB_NOWAIT`/async writes. `v7.3.6` `btrfs_dio_write()` uses
+`__iomap_dio_rw()` without `IOMAP_DIO_NO_INVALIDATE`. Async completion
+returns `-EIOCBQUEUED`, then `iomap_dio_complete()` invalidates and only
+then calls `inode_dio_end()`.
+
+**Step 5.5.** The same wait is already used for shrinking truncate and
+for reflink prep. This closes the expanding and hole-punch paths that
+were missing it.
+
+## Phase 6: This tree
+
+**Step 6.1.** `v7.3.6` `btrfs_truncate_block()` does not call
+`inode_dio_wait()`. Expanding `btrfs_setsize()` calls
+`btrfs_cont_expand()` with no direct-IO wait; the shrinking side does
+wait. `iomap_dio_complete()` and `dio_warn_stale_pagecache()` on this
+tag match the race. The bug is in this tree.
+
+**Step 6.2.** The pre-fix source at the tag matches the v2 hunk context.
+Clean apply. No conflicting local edit of this sequence.
+
+**Step 6.3.** No other commit on this tree adds that wait. Upstream
+`43a288219c8f` is not an ancestor of `v7.3.6`.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Filesystem, btrfs. Important: every btrfs user, not every
+kernel user.
+
+**Step 7.2.** Actively maintained through 7.3. The missing wait is in
+long-standing truncate/fallocate code, not in something added after
+7.3.6 branched.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Btrfs files that mix async direct writes with fallocate,
+an expanding truncate, punch hole, zero range, or an extending write
+that must zero a partial block. Databases and VM images do this.
+
+**Step 8.2.** Needs an unaligned head or tail block plus an in-flight
+async direct write whose completion invalidates that folio. A user who
+can write the file can trigger it. No extra privilege.
+
+**Step 8.3.** Failure is not an oops. It is a critical dmesg warning,
+`wb_err` set to `-EIO`, and the next fsync failing. Invalidation failed
+because the folio was dirty, which is the stale-page-cache collision the
+warning calls possible data corruption: a later writeback of the zeroed
+folio can overwrite the direct-IO data, or a buffered read can return
+the cache instead of what direct IO wrote. Severity: high.
+
+**Step 8.4.** Benefit is high for anyone who hits it: fsync stops
+returning a false I/O error and the page cache is not dirtied under an
+in-flight direct write. Risk is low: one wait, only on the partial-block
+path, under a lock the API already requires, same pattern as the shrink
+path already in this tree.
+
+## Phase 9: Synthesis
+
+For backporting: a real user-visible fsync `-EIO`, a stale-page-cache
+warning that documents data-corruption risk, a one-call fix, maintainer
+review, and the bug present on 7.3.6 with a clean context match.
+
+Against: no `Tested-by` tag, and the trigger is a race rather than every
+truncate. The race is the one the reporter hit, and the wait is the same
+primitive this filesystem already trusts for shrinking truncate.
+
+The bug-tracker page body itself was not readable (client-rendered). The
+kernel side of the report was checked in this tree.
+
+Stable rules:
+1. Obviously correct and tested: PASS. The wait covers
+   `inode_dio_end()`, which runs only after post-direct-write
+   invalidation. Reviewed by Qu Wenruo and merged by David Sterba. No
+   separate `Tested-by`.
+2. Fixes a real bug: PASS. Reported race; fsync returns `-EIO`.
+3. Important: PASS. False fsync failure and a failed page-cache
+   invalidation after direct IO (high).
+4. Small and contained: PASS. One call in one function.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS. `v7.3.6` has the buggy function and the
+   same surrounding lines.
+
+Not a device-id, quirk, devicetree, build, or documentation exception.
+It is a straight filesystem race fix.
+
+`inode_dio_wait()` in `btrfs_truncate_block()` stops async direct IO
+completion from seeing a folio that this function just dirtied. On 7.3.6
+that race still turns the next fsync into `-EIO` and logs a stale-page-
+cache warning. The patch is small, uses a lock the callers already hold,
+and applies as written.
+
+Verification:
+- [Phase 1] `git show -s 43a288219c8f` and `4edd2c9ab94b`: subject,
+  Link, Reviewed-by Qu Wenruo, SOB Filipe Manana and David Sterba. No
+  Fixes, Cc stable, Tested-by, or syzbot.
+- [Phase 2] Diff is `inode_dio_wait(&inode->vfs_inode)` in
+  `btrfs_truncate_block()` after the head/tail alignment checks and
+  before `block_start` reservation. Working-tree lines 5066–5080 match
+  that.
+- [Phase 2] `mm/filemap.c` `dio_warn_stale_pagecache()` calls
+  `errseq_set(&filp->f_mapping->wb_err, -EIO)` and prints the stale-
+  page-cache critical message. `fs/btrfs/file.c` `btrfs_sync_file()`
+  returns `file_check_and_advance_wb_err()`.
+- [Phase 2] `fs/iomap/direct-io.c` `iomap_dio_complete()` invalidates,
+  then `inode_dio_end()`, then optional `generic_write_sync()`.
+  `inode_dio_wait()` documents that it must run under `i_rwsem`.
+- [Phase 3] `git blame -L 5088,5105 v7.3.6 -- fs/btrfs/inode.c`:
+  alignment logic from `8e4f21f2b13d6c` (2025), no dio wait. `git merge-
+  base --is-ancestor 43a288219c8f v7.3.6` exit 1.
+- [Phase 3] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6.
+- [Phase 4] `b4 dig -c 43a288219c8f -a`: v1 wait in
+  `btrfs_cont_expand()`, v2 wait in `btrfs_truncate_block()`. `b4 dig
+  -w`: To `linux-btrfs`. Mbox: Qu Wenruo `Reviewed-by`, no NAK.
+- [Phase 4] curl of the sashiko.dev URL returned only the app shell.
+  Report narrative not independently read.
+- [Phase 4] Lore page fetch returned 403. Stable-list search not
+  completed.
+- [Phase 5] `git grep btrfs_truncate_block v7.3.6 -- fs/btrfs/*.c`:
+  inode.c cont_expand and shrink truncate; file.c punch hole, zero
+  range, fallocate. `do_truncate()` takes `inode_lock` before
+  `notify_change`. `btrfs_inode_lock()` takes `inode_lock`.
+  `generic_remap_file_range_prep()` calls `inode_dio_wait()` before
+  clone.
+- [Phase 5] `v7.3.6` `fs/iomap/direct-io.c` has `inode_dio_begin` and
+  returns `-EIOCBQUEUED`. `v7.3.6` `fs/btrfs/direct-io.c` dio flags are
+  `IOMAP_DIO_PARTIAL | IOMAP_DIO_FSBLOCK_ALIGNED` plus optional
+  `IOMAP_DIO_BOUNCE`, not `IOMAP_DIO_NO_INVALIDATE`.
+- [Phase 6] `git show v7.3.6:fs/btrfs/inode.c` `btrfs_setsize()`: expand
+  path calls `btrfs_cont_expand()` with no `inode_dio_wait`; shrink path
+  calls `inode_dio_wait()` after `truncate_setsize()`.
+- [Phase 6] `v7.3.6` `btrfs_sync_file()` line with
+  `file_check_and_advance_wb_err` confirmed.
+- [Phase 7] `MAINTAINERS` BTRFS FILE SYSTEM maintainer is David Sterba.
+- [Phase 8] Failure mode checked in code: warning plus mapping `wb_err`
+  `-EIO` surfaced by fsync. Not a panic path.
+- UNVERIFIED: full text of the sashiko.dev report; any stable-list
+  thread beyond the linux-btrfs review.
 
 **YES**
 
- tools/testing/selftests/resctrl/cat_test.c | 23 +++++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+ fs/btrfs/inode.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/tools/testing/selftests/resctrl/cat_test.c b/tools/testing/selftests/resctrl/cat_test.c
-index 371a2f26dc47b..0a417267dd744 100644
---- a/tools/testing/selftests/resctrl/cat_test.c
-+++ b/tools/testing/selftests/resctrl/cat_test.c
-@@ -357,11 +357,32 @@ static bool noncont_cat_feature_check(const struct resctrl_test *test)
- 	return resource_info_file_exists(test->resource, "sparse_masks");
- }
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index 4a8fc72fc80de..71c0e5f5f6731 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -5083,6 +5083,22 @@ int btrfs_truncate_block(struct btrfs_inode *inode, u64 offset, u64 start, u64 e
+ 	if (!need_truncate_head && !need_truncate_tail)
+ 		goto out;
  
-+static bool cat_feature_check(const struct resctrl_test *test)
-+{
-+	unsigned long mask;
-+
-+	if (!test_resource_feature_check(test))
-+		return false;
-+
 +	/*
-+	 * Test requires an exclusive cache portion. Some platforms may
-+	 * legitimately report all bits as shareable, skip the test if that
-+	 * is the case.
++	 * Before zeroing the tail or head of the block, wait for any async
++	 * direct IO writes in progress to complete, otherwise if they complete
++	 * after we dirty the folio, they will trigger a warning when trying to
++	 * invalidate the page cache and call errseq_set() on the mapping (which
++	 * makes the next fsync fail with -EIO), because the folio is dirty:
++	 *
++	 * iomap_dio_complete()
++	 *    kiocb_invalidate_post_direct_write()
++	 *       invalidate_inode_pages2_range()
++	 *       dio_warn_stale_pagecache()
++	 *          --> calls errseq_set() making next fsync fail
++	 *          --> triggers warning
 +	 */
-+	if (get_mask_no_shareable(test->resource, &mask)) {
-+		ksft_print_msg("All %s bits are shareable, test requires an exclusive cache portion\n",
-+			       test->resource);
-+		return false;
-+	}
++	inode_dio_wait(&inode->vfs_inode);
 +
-+	return true;
-+}
-+
- struct resctrl_test l3_cat_test = {
- 	.name = "L3_CAT",
- 	.group = "CAT",
- 	.resource = "L3",
--	.feature_check = test_resource_feature_check,
-+	.feature_check = cat_feature_check,
- 	.run_test = cat_run_test,
- 	.cleanup = cat_test_cleanup,
- };
+ 	block_start = round_down(offset, blocksize);
+ 	block_end = block_start + blocksize - 1;
+ 
 -- 
 2.53.0
 
