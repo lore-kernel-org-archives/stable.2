@@ -1,49 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797838048;
-	b=IC0wVxdp2IwiLohjhYlMkylP6quvUEYme/0YBdUgL2re+kZEGwqM/UEe6OV2GSriITI9
-	 tq0BRZnei1ql5kbFUG5ehAUttO3zFZAcS8UwyGNA8bJKm+MOodIfMpe/iAzHPHfU/bjsM
-	 zY+25pFActyIf4LFxesMpHGhPVODdpb5kn4UINRn4qeiFulwPA0inBcl8f9H1nL8zbV8C
-	 MPAVvu13+Fz/vpkcxmnFmaXbv5FHBG7ZE5HunvYdxGrSAzHhdkP/r9mj54aSI2WX4jk9p
-	 Mrzy+8mxL0mIlhj0upAtJ4jNX6kMzY1LPe32H5gqLkelhVocCl+hqvbuTH4blUKW9mg==
+	t=1797838122;
+	b=aZOfSNyrpryem0eHVCyR/YAwRgz0Qvxv6Jx/VIw0tN6q7y1Zn8ncgnko+Cn1j78IkUFN
+	 0SGGPCV0jH/LHP7f1dXViNlgsWSZFbHmmakNdzRt6nJW9HgMMVuHYUOTJqm0pkGRnRJP5
+	 0xivy6Nk4bJsSxZ7gaYJtqqdo5rxUTf5gYi/GR+5uzR5yGkuU5/Y6MOi2Y/a+mYiWQ3w0
+	 sA8LcBClkhZYUrOsxJ0VBw3Ur7J4K+2Mbs1t+DNqbdu5QoKmYMOSVvjhDBs3vrO3cyvHL
+	 4ziLGhOEpudvtxQRDuz/MANZWqBrDHYdObinocv35Cpe9zs5pjrpjdjomd1SYk8U3vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838048;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Y1ab/Y4ZCk3zVAuUCQRDEZ3Wk3rdccnnjVdIEXc2r4g=;
-	b=ttt+8psZmLP6Sh5A7iJ//of90k+vHin9ZmofcEzZybPCTPcGuMpsTrNoUBynyx9rzYnH
-	 tVLM1cp6rb93Y0xwpXRoTadHYeHQ1gK1HgomzTPXLpWSRarOz9wYg0qeWBbCu8W7mbQ3n
-	 860X32uDKzEBJ/dKeSNVImrkQbvTz3/idhBSVXo+KnIMuRSpfjLkDqnoDbLWnSnQQgQZO
-	 +YBluYud6xjCsg4+HyBdgF3ZdfbZA1TiUZnOwd/cug+1Wa3QNh1a2lmwI4Fe8mUxhiFC1
-	 zzwRzZBeVX27wRlZCIVT/t2ugvpAlnu0VnySB5HcPynjJlcD7MD9Qp4+bIvfy3mJzqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838122;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=bNs/BGNn7f9oYZ/osZdeEYR3n2SbCMq/0YsZDibUW+w=;
+	b=GZxxtQkKUu0K+YLgSOQi4mvChMuOZrrLQGf4f1x5KHWxJ6Rqx+mGSvNlGP9xaIpE4Krc
+	 wzsxICu5EdvcaLqb9j5/8NsExMSyKDSL1scAXSYqCCx3DOmm/R8WqWMzKixi1noW57/ff
+	 bgcqxQXmaJfSuOSO2Mr69rERmZXXqRc9k1cfgb2jDSUevMC6LZVM/v5E+oL/70jA5mJKG
+	 fkLR/cLRSW7hLgZou7b6qR4WyJZ6BeG07lLsU8KrMvB5RFs9xChtBytovqD0SAauk77cu
+	 G/9CSJI51Bim9WMIxcN0kmvOw9n6iZl2mdEOMi6Eri1qUWOMx2Hy7jt5BEuzmmBx0+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=SWOJU5gG;
-	arc=none smtp.remote-ip=115.124.30.112
-Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F26A0606A31A;
-	Mon, 21 Dec 2026 07:27:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F26A0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IDCxiL2x;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EBEAE606A31A;
+	Mon, 21 Dec 2026 07:28:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBEAE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=SWOJU5gG
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797838044; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=Y1ab/Y4ZCk3zVAuUCQRDEZ3Wk3rdccnnjVdIEXc2r4g=;
-	b=SWOJU5gG2ANn6OAtkkMmu4f+uHQOUtoD9Vpkjbvk9ZQlTnTwIEimFpjlmm9mz6RX0JkkpuTyo8Xl7dVigcBTFCrt/rQt+w+7HSypE6X4KWO6hQTqzcdVfsI8Pc4RkvzkwX/c4K3m4tAGK3EKtwL/OBZTDkeMnTr2hkrqBZoUXK0=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R241e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038125;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHnFmCF_1797838042;
-Received: from 30.221.146.12(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XHnFmCF_1797838042 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 21 Dec 2026 15:27:23 +0800
-Message-ID: <b84e244d-b4d2-4241-8d01-19b61bf0408a@linux.alibaba.com>
-Date: Mon, 21 Dec 2026 15:27:22 +0800
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IDCxiL2x
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 41B041576;
+	Sun, 20 Dec 2026 23:28:38 -0800 (PST)
+Received: from localhost (a079125.arm.com [10.164.21.43])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3147C3F86F;
+	Sun, 20 Dec 2026 23:28:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797838120; bh=LZxBk5xScssF5m9saANaYWXfHj7yVDoQn03fW0xFeP4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=IDCxiL2xDkBCNPqnWpY3IQMuGlzcupXJtmdu6b9+1vHdGXF8Nnn3Z3GPONB47abWT
+	 FX2ti7raTbVoHDr+z3jvUZqAYLUnZrxcvO6oLv6f/pmoab5nfWR5keZHWp69Y8MQ+V
+	 077kYeEkwZQ9U8hQLQNSLZyWYC+X0WrnEhFYRG6s=
+Date: Mon, 21 Dec 2026 12:58:37 +0530
+From: Linu Cherian <linu.cherian@arm.com>
+To: Ryan Roberts <ryan.roberts@arm.com>
+Cc: David Hildenbrand <david@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Kevin Brodsky <kevin.brodsky@arm.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>, 
+	Cenk =?utf-8?Q?Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] mm/memory: Use a level-agnostic TLB flush for arm64
+ CoW faults
+Message-ID: <hqh7qesgwv2namqg2lr4gcgvnotzjgy4gjuwqqhrl7stzk4dw2@sjksgie5avpl>
+References: <20261215065636.3559103-1-linu.cherian@arm.com>
+ <20261215065636.3559103-2-linu.cherian@arm.com>
+ <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,92 +68,52 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ocfs2: reserve extend credits in
- ocfs2_add_refcount_flag()
-To: Heming Zhao <heming.zhao@suse.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
- Yifan Deng <cucdylandeng@gmail.com>, stable@vger.kernel.org
-References: <20261219133950.2368714-1-joseph.qi@linux.alibaba.com>
- <d1a2cc6e-be32-4181-86de-7eec1e199526@suse.com>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <d1a2cc6e-be32-4181-86de-7eec1e199526@suse.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
 
-Hi Andrew,
+Hi Ryan,
 
-Could you please pick this fix?
-Now it already has Heming's Reviewed-by.
+On Tue, Dec 15, 2026 at 08:12:59AM +0000, Ryan Roberts wrote:
+> On 15/12/2026 06:56, Linu Cherian wrote:
+> > Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
+> > flushes pending TLB invalidations before installing a CoW folio, but
+> > uses flush_tlb_page. On arm64, that issues an invalidation with
+> > a level 3 TTL hint. This can go wrong if the old entry was at the L2
+> > level (block mapped).
+> > 
+> > Use flush_tlb_page_any_level for this fault path, which defaults to
+> > flush_tlb_page for other architectures and flush_tlb_range for arm64.
+> 
+> No; either flush_tlb_page() is correctly spec'ed for this job and arm64's
+> implementation is wrong, or it is incorrectly spec'ed for this job and we must
+> use flush_tlb_range() for all arches.
+> 
+> I was the one who added the optimisation to the arm64 implementation. From the
+> generic docs at Documentation/core-api/cachetlb.rst:
+> 
+>   4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
+> 
+>         This time we need to remove the PAGE_SIZE sized translation from the
+>         TLB...
+> 
+> So my interpretation is that we can only use flush_tlb_page() when we know the
+> TLB translation is PAGE_SIZE. In this case we have no idea what might have been
+> there previously because we dropped the PTL before flushing, so we have to use
+> flush_tlb_range().
+> 
+> I vote for changing this to flush_tlb_range(). Alternatively, if others think
+> I've misinterpreted the spec, then we should improve the spec and fix
+> flush_tlb_page() to conform.
+
+Following the offline discussion, we concluded that
+* flush_tlb_page on arm64 doesn't match the API's expectations 
+* flush_tlb_page documentation should clarify the expectations  
+
+Hence I will drop this patch and send follow up patches for fixing the
+arm64 implementation and clarifying the documenation. 
 
 Thanks,
-Joseph
+Linu Cherian.
 
-On 12/21/26 9:13 AM, Heming Zhao wrote:
-> On 12/19/26 21:39, Joseph Qi wrote:
->> ocfs2_add_refcount_flag() reserves metadata blocks for a data extent tree
->> split via ocfs2_extend_meta_needed(data_et->et_root_el), but starts the
->> transaction with only credits = 1 plus the refcount-tree credits from
->> ocfs2_calc_refcount_meta_credits().  It never adds
->> ocfs2_calc_extend_credits() for data_et itself.
->>
->> ocfs2_mark_extent_refcounted() can split data_et and grow the tree
->> (ocfs2_grow_tree() -> ocfs2_shift_tree_depth() / ocfs2_add_branch()).
->> When the extent list is full, dirtying the root, the edge blocks, the new
->> extent block and the suballocator bitmap consumes more credits than were
->> reserved, so jbd2_journal_dirty_metadata() hits
->> WARN_ON_ONCE(jbd2_handle_buffer_credits(handle) <= 0), returns -ENOSPC and
->> aborts the journal, forcing the filesystem read-only:
->>
->>    WARNING: fs/jbd2/transaction.c:1598 at jbd2_journal_dirty_metadata
->>    ocfs2_journal_dirty (fs/ocfs2/journal.c:846)
->>    ocfs2_grow_tree (fs/ocfs2/alloc.c:1476)
->>    ocfs2_split_and_insert (fs/ocfs2/alloc.c:4990)
->>    ocfs2_split_extent (fs/ocfs2/alloc.c:5172)
->>    ocfs2_change_extent_flag (fs/ocfs2/alloc.c:5269)
->>    ocfs2_add_refcount_flag (fs/ocfs2/refcounttree.c:3753)
->>    ocfs2_reflink_remap_extent (fs/ocfs2/refcounttree.c:4613)
->>    ocfs2_remap_file_range (fs/ocfs2/file.c:2788)
->>    vfs_copy_file_range (fs/read_write.c:1581)
->>
->> This is reachable on a clean refcount-enabled volume with no fault
->> injection: a file whose inode extent list is full, reflinked in a way
->> that splits an extent.
->>
->> Initialize credits with ocfs2_calc_extend_credits(sb, data_et->et_root_el)
->> instead of 1.  That already accounts for the root_el / dinode update plus
->> the suballocator and extent-block updates, matching what
->> ocfs2_lock_refcount_allocators() does for ocfs2_add_refcounted_extent().
->>
->> Reported-by: Yifan Deng <cucdylandeng@gmail.com>
->> Closes: https://lore.kernel.org/ocfs2-devel/20261219061426.3847801-1-cucdylandeng@gmail.com/
->> Fixes: 110a045aca62 ("ocfs2: Add normal functions for reflink a normal file's extents.")
->> Cc: <stable@vger.kernel.org>
->> Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-> 
-> Looks good to me
-> Reviewed-by: Heming Zhao <heming.zhao@suse.com>
->> ---
->>   fs/ocfs2/refcounttree.c | 3 ++-
->>   1 file changed, 2 insertions(+), 1 deletion(-)
->>
->> diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
->> index 44a191f7e352..9aab4de178b3 100644
->> --- a/fs/ocfs2/refcounttree.c
->> +++ b/fs/ocfs2/refcounttree.c
->> @@ -3768,12 +3768,13 @@ int ocfs2_add_refcount_flag(struct inode *inode,
->>   {
->>       int ret;
->>       handle_t *handle;
->> -    int credits = 1, ref_blocks = 0;
->> +    int credits = 0, ref_blocks = 0;
->>       struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
->>       struct ocfs2_alloc_context *meta_ac = NULL;
->>         /* We need to be able to handle at least an extent tree split. */
->>       ref_blocks = ocfs2_extend_meta_needed(data_et->et_root_el);
->> +    credits = ocfs2_calc_extend_credits(inode->i_sb, data_et->et_root_el);
->>         ret = ocfs2_calc_refcount_meta_credits(inode->i_sb,
->>                              ref_ci, ref_root_bh,
-
+ 
