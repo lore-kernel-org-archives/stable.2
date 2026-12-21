@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874517;
-	b=5WcM0+A8auDkAe1/2oY49Ok7lOXtT68v2m5ulbGIuLYxKN+cSnlnPMW+31CpzajYQgbQ
-	 6t3t/IyspaPO5BVZjQar33hZr8Sk/22zUBwXOEIft3V6Z9fgkdGVffdLFnRWK6uZhGbdc
-	 zuNPua2JIh/2Fxj1T2uVn3gxn1MgVeMf9tUhnwXsiMEAkdj5S8CkFqWYPX/Y3sRxEBw7p
-	 z7cfksQjmZwYvzuA3c5kDZdi9ypKqk/u7nZg/2txMYEpQFrongaj+7mLxEK09tajyO7R2
-	 S0P7VTLl7eAMDwRuqCHgASt5RfHfNBrBX9h9Lv+T7aP4H+80rnW43bjyj4naicVFotg==
+	t=1797874523;
+	b=YOq9l/8EOztO5uPwE01X0FslrWuPPxZnmErAGMBz5qchnX6AimgzillCgS8i1XvEZ5l9
+	 Eds+EGgsyeRAzL7mehWAnXDVT/uSW8fLKZgmzBU/Pj1oSS3CVE+SPfJD5dbE1qSkQ1RAt
+	 PRtKHEVyR3xXZuoqGOFN61NAP9JAMwFpjLpVeB2ySSYIciwHm1tLko+b0fglRhwZfZl9/
+	 5/yfyXDJEYrv7efzEFI4VBzq4T6hIlkeeOcP2W35CpNrldhrufpidptIoPQ1v0ZiJewpg
+	 jp99EZ4DO9hDxEE/3gFVur7CzTMDFzKRfGQstY5H7dlfsAn8sUHAqHSKEDcBenKXB9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874523;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=50DjraKAdCULWJAMB6fdlm+/iXq9nKD35BQNlSWs4Rw=;
-	b=gSTCThJ+XOPk5rGBk+RKVxjVj/MAVrJ810SWLisoHHg4vEQgrCKrz8g4C+InEI3ktnnW
-	 uH2mpbBVG91zc6+VTDydpiUachD3LSS2Qh7LVaA+p6I1AyW0g/MQ7ObzBTt8Io+tZCxXl
-	 LgAwgCVUu1QkqQiibjphcBBuKdLlkP7rfi1B+/FUk7+/KAoyNSCODwckzBryT0nkgzpKQ
-	 lJwHww3/QfCVjtdDsLzmvgwmdsBjurKM1Vla6p/TF8GvmrFoBpxmYpCydR7/pSS831nFe
-	 uNKfn/1Xs2dvnEQ2eD4dghla0kOS9Ifgajtgpg0qaJ6I7D/hb1sS0Q/lbFc6IS4u1JA==
+	bh=UJrljBjSL9pR9Z4pAGZK8UqZINEXGi3g0GRhIIdHH2c=;
+	b=rKHiOymKohJS6dCjaycOOGASYzpx6EKNazrz5hsmzSAPa2BAXrAG7V+bKqZ/9Q6ZFh/+
+	 2p+1oZxF5EllTcZsSJxV7PQHlGrdOSCrBMIx/ZuyGkLlqBbyPAm5yrvgdykuP74f325gK
+	 GrTrtraCX+I7KuqN/ZRMl6v4etFxxNBvON0XttGDjMJ5JzOXuthfnKM58Zbi1nxUlEmd0
+	 XWs1qnuKDAL7xyGbGLnsAjSaZ10ZDBoT5gh50HhfGE4oV+nVwf5D/B2IPolv0G1XLGewc
+	 mbiMbq+tTLKh+fxeUBiPQphkgUT5ucKU7RVLTMzKiWqTgYvDT1Nc5eFOaucXvktulLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NwUE9eq0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ntez5XKO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDCA660AB5D0;
-	Mon, 21 Dec 2026 17:35:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8623C60AB5D0;
+	Mon, 21 Dec 2026 17:35:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NwUE9eq0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A299E1F000E4;
-	Mon, 21 Dec 2026 17:35:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ntez5XKO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BB481F000DB;
+	Mon, 21 Dec 2026 17:35:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874517;
-	bh=50DjraKAdCULWJAMB6fdlm+/iXq9nKD35BQNlSWs4Rw=;
+	s=k20260515; t=1797874523;
+	bh=UJrljBjSL9pR9Z4pAGZK8UqZINEXGi3g0GRhIIdHH2c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NwUE9eq0KvX59bPpj1q0XVdq02x+gnWdj0TpQVHTZsYPJ2enKMNqjRuUpZx1HeFEq
-	 W51yJgq0rcE1CY1lRM6ZSdiwTFBrkeu7Dmb0Z6wjncps1YOS6CVOT+tJIFIYLFTq9f
-	 jPmbYnvtKOtvyK+5CwHl92O54qdmP195V1GmlteU65ek+gugBruQEvIJOfTI+ssjik
-	 uEzxkpqmxgqJ3ewZKaHghibPaTLvmUa2wLzr6Zxj+2Eu21n+Q0IdKrIxl4qGJQanHT
-	 +30Ys56A6khEv+GKhWDF+qPaMpESShY1RG3VFncXCbcaSehVlg0wiG9eg7DvDwpccy
-	 Epqzw9bRVRKbA==
+	b=Ntez5XKOckoOD7AoDXBZqUo4BLVVIP2PIe2mf2zeFwLtbxLpcx6IVRjALQ0ozJnKA
+	 XH9j5tzt5vkQrdgqVHl+cDlgaWRZItAE0Ti86Y0nixCx3vkocA8JSFwGI9eNXv6r2F
+	 kvvnIvblkLwmlVKIYp4hT2OD3+NQm1flstNhVyQrw49ucTXO8cHpz3cI7ithTX8z0h
+	 /JKd3XYiZ7fTb/6m+3nTEFMH3gH9qQlqTd4UX8nYIV0AQP6bJT2PA6sQ2Blavh05wC
+	 UgPDBUYjRqBJAe4hj7Kts8BaEJ2++BIbsyIYKt4M1tK/QVMfym6FLiQ2m5n0KJp2W3
+	 K0mSNsuGwafNg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ihor Solodrai <ihor.solodrai@linux.dev>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
+Cc: Manuel Fombuena <fombuena@outlook.com>,
+	Lee Jones <lee@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	tglx@linutronix.de,
-	mingo@redhat.com,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org,
+	pavel@ucw.cz,
+	linux-leds@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] x86/cpu: Initialize boot CPU cpuinfo defaults early
-Date: Mon, 21 Dec 2026 12:00:28 -0500
-Message-ID: <20261221171316.1184659-713-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] leds: st1202: Give the channel current ceiling a single helper
+Date: Mon, 21 Dec 2026 12:00:31 -0500
+Message-ID: <20261221171316.1184659-716-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,331 +70,367 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ihor Solodrai <ihor.solodrai@linux.dev>
+From: Manuel Fombuena <fombuena@outlook.com>
 
-[ Upstream commit 7a762b51a149b7bfe431a7571bc7df4beea52e5c ]
+[ Upstream commit e264a106d8fc45fd82891cb0c4f8bd9e2c48c152 ]
 
-early_identify_cpu() clears the capability array, the CPUID table and
-extended_cpuid_level, but the architectural defaults for the rest of struct
-cpuinfo_x86 are set only later, in identify_cpu().
+The channel current register is 8 bits wide, while max_brightness comes
+from the device tree and can be larger. The brightness, pattern and
+blink paths each apply that limit on their own, open-coding the same
+min_t() against U8_MAX, and the blink path previously drifted from the
+others by ignoring max_brightness altogether.
 
-Use the same defaults from the start, so that the boot CPU does not
-depend on a later reset to end up with the right ones.
+Move the limit into st1202_iled_max() and use it in all three places.
+Each path programs the same value as before: the LED core already limits
+brightness to max_brightness, so capping it against st1202_iled_max() in
+st1202_led_set() gives the same result as capping it against U8_MAX.
 
-Signed-off-by: Ihor Solodrai <ihor.solodrai@linux.dev>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Link: https://patch.msgid.link/20260916195203.1099646-3-ihor.solodrai@linux.dev
+Signed-off-by: Manuel Fombuena <fombuena@outlook.com>
+Assisted-by: LLM
+Link: https://patch.msgid.link/GV1PR08MB8497935DA426302FB808A81EC5BA2@GV1PR08MB8497.eurprd08.prod.outlook.com
+Signed-off-by: Lee Jones <lee@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `7a762b51a149b` to the checked-out v7.3.6 tree.** On this
-tree, an x86-64 boot CPU that exposes CPUID leaf `0x80000008` but does
-not advertise CLFLUSH can retain a 32-byte cache alignment after boot.
-The kernel’s x86-64 default is 64 bytes. That value feeds slab alignment
-decisions and appears in `/proc/cpuinfo`. A focused test of the
-checkout’s detection code produced 32 bytes before the patch and 64
-after it. The upstream commit applies cleanly. [Local
-fallback](/home/sasha/linux-cve/arch/x86/kernel/cpu/common.c:1127) ·
-[Slab alignment](/home/sasha/linux-cve/mm/slab_common.c:141) · [Author’s
-explanation](https://lore.kernel.org/bpf/20260916195203.1099646-3-
-ihor.solodrai@linux.dev/)
+**Backport `e264a106d8fc` to the checked-out v7.3.6 tree.** The commit
+message says the LED core always limits brightness before calling the
+driver. In this tree, a second brightness request can bypass that limit
+while an earlier update is queued. With a board ceiling of 32 and a
+request of 255, a test using the local core and driver functions
+recorded a channel-current write of **255 before the patch and 32 after
+it**. The test used a mock register. [LED core queue
+path](/home/sasha/linux-cve/drivers/leds/led-core.c:312) · [Driver
+current write](/home/sasha/linux-cve/drivers/leds/leds-st1202.c:210)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `x86/cpu`, the verb is “Initialize,”
-  and the intent is to establish architectural defaults before the boot
-  CPU’s first identification pass.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Ihor
-  Solodrai <ihor.solodrai@linux.dev>`, `Signed-off-by: Borislav Petkov
-  (AMD) <bp@alien8.de>`, and `Link: https://patch.msgid.link/20260916195
-  203.1099646-3-ihor.solodrai@linux.dev`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
-  trailers.
-- **1.3 Record:** The body describes an initialization-order dependency.
-  Early detection clears capability and CPUID state, while the full
-  identification pass historically supplied the remaining defaults. The
-  commit body gives no affected version, crash, or reproducer. The
-  author’s note below the submitted patch explains the 32-versus-64-byte
-  consequence.
-- **1.4 Record:** This is a correctness fix on this checkout. The later
-  boot CPU reset on which the old code relied has been removed.
-  [Submission and author’s note](https://lore.kernel.org/bpf/20260916195
-  203.1099646-3-ihor.solodrai@linux.dev/) · [Local boot CPU
-  path](/home/sasha/linux-cve/arch/x86/kernel/cpu/common.c:2161)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `leds: st1202:`. Action verb **Give**. The
+stated intent is to share one channel-current ceiling across brightness,
+pattern and blink operations. |
+| 1.2 Tags | `Signed-off-by: Manuel Fombuena <fombuena@outlook.com>`,
+`Assisted-by: LLM`, `Link:` to the original submission, and `Signed-off-
+by: Lee Jones <lee@kernel.org>`. There are no `Fixes`, `Reported-by`,
+`Tested-by`, `Reviewed-by`, `Acked-by` or stable Cc trailers. [Original
+submission](https://patch.msgid.link/GV1PR08MB8497935DA426302FB808A81EC5
+BA2@GV1PR08MB8497.eurprd08.prod.outlook.com) |
+| 1.3 Body | The author describes an 8-bit current register, a firmware-
+supplied maximum and a historical blink bug. The message claims
+identical register values after factoring out the limit. It gives no
+affected version, crash, or failing example for this commit. |
+| 1.4 Hidden fix | The claim holds for pattern, blink and brightness
+requests that reach the ordinary core clamp. It fails for a queued
+brightness request. The new driver-side clamp enforces the board ceiling
+on that path. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `arch/x86/kernel/cpu/common.c`, changes by
-  **+3/−4**. The only executable change is in `early_identify_cpu()`.
-  The other edit updates its comment.
-- **2.2 Record:** Before the change, early detection clears
-  `x86_capability`, `cpuid`, and `extended_cpuid_level`. Afterwards it
-  calls the existing `init_cpu_info()`, which performs those clears and
-  establishes the vendor, model, cache, and address-width defaults,
-  including the conditional VMX capability reset. Detection then
-  proceeds in the same order.
-- **2.3 Record:** The mechanism is an incorrect initialization default.
-  `cpu_detect()` sets the cache-line size from leaf 1 only when CLFLUSH
-  is advertised. With extended leaf `0x80000008` available,
-  `get_cpu_address_sizes()` substitutes 32 if the size is still zero,
-  then copies it into `x86_cache_alignment`. Starting at 64 preserves
-  the x86-64 default through both identification passes. [CPU
-  detection](/home/sasha/linux-cve/arch/x86/kernel/cpu/common.c:943) ·
-  [Address-size handling](/home/sasha/linux-
-  cve/arch/x86/kernel/cpu/common.c:1102)
-- **2.4 Record:** The fix reuses the existing architecture-specific
-  initializer and adds no locking, allocation, or API. The main review
-  caveat concerns the comment: several fields are populated again during
-  early detection itself. The executable change is small and directly
-  addresses the observed value. [Initializer](/home/sasha/linux-
-  cve/arch/x86/kernel/cpu/common.c:1786) · [Comment review](https://lore
-  .kernel.org/all/e7ff3f8ea537dfb920e2eb4b8a10c729d4e40014cb801472f4be84
-  8eab69da2c@mail.kernel.org/)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/leds/leds-st1202.c`, **+9/−4**. One
+new private helper and three modified callbacks. |
+| 2.2 Four hunks | **Helper:** `st1202_iled_max()` returns
+`min(max_brightness, 255)`. **Brightness:** `st1202_led_set()`
+previously capped its input at 255 and now also caps it at the board
+maximum. **Pattern:** `st1202_led_pattern_set()` substitutes the helper
+for the identical expression used for PWM scaling and channel current.
+**Blink:** `st1202_blink_set()` substitutes the helper for the identical
+current-register argument. All three call sites are normal operating
+paths. |
+| 2.3 Mechanism | A range-enforcement bug. The old driver accepted a
+callback argument above a configured ceiling below 255. The new
+expression enforces both limits at the register write, regardless of how
+the core delivered the value. |
+| 2.4 Quality | The new bound is representable in `u8`. The patch
+preserves register addresses, write order, locking, channel enable logic
+and error handling. The behavior change is confined to brightness values
+that exceed a sub-255 board ceiling. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the 32-byte fallback to
-  `2a38e4ca3022`, present by v6.10. The early capability clear and
-  extended-level reset predate it. `fa6dcbc69ad4` added the CPUID-table
-  clear. The change that made the wrong default **persist after boot**
-  locally is `594e93600705`: its parent still called `init_cpu_info()`
-  in `identify_cpu()`. Ancestry places that change between v7.3.5 and
-  v7.3.6.
-- **3.2 Record:** The candidate has no `Fixes` trailer to follow. The
-  local regression point above was verified from the diff and its
-  parent.
-- **3.3 Record:** Recent file history includes `6621d3ab37f0`, which
-  extracted the initializer, `6ecdbbac2c7f`, which inlined generic
-  identification, and `594e93600705`, which restricted the full reset to
-  secondary CPUs. Upstream, the candidate was patch 2 of 5.
-- **3.4 Record:** Ihor Solodrai authored all five upstream series
-  commits. The local `MAINTAINERS` entry lists signatory Borislav Petkov
-  as an x86 maintainer. [x86 maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:29553)
-- **3.5 Record:** The prerequisite is `init_cpu_info()`, present locally
-  through `6621d3ab37f0`. The candidate can be applied on its own to
-  this checkout.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | Local blame attributes the brightness cap to
+`9a3c787e1773`, the pattern cap to `59f5b161bdc4` and the blink cap to
+`cf9dcbd303be`. The unchecked core queue assignment comes from
+`f92135f10066`, first present in v7.2. On this stable branch,
+`b6a6e9be5a2b` made ST1202 brightness updates use the blocking callback.
+That combination is present in v7.3.6. |
+| 3.2 Fixes target | The candidate has no `Fixes:` target. Blame and the
+introducing diffs establish the relevant history independently. |
+| 3.3 File history | The preceding fixes addressed three distinct
+issues. `9a3c787e1773` stopped brightness wrapping at the 8-bit
+boundary, `cf9dcbd303be` made blink honor the board ceiling, and
+`0bbbab24054d` programmed current for hardware patterns. None caps a
+deferred brightness request at a board limit below 255. |
+| 3.4 Author | Manuel Fombuena authored all ten entries in the path-
+limited author search, including the brightness and blink fixes. The
+local LED subsystem entry lists Lee Jones and Pavel Machek as
+maintainers. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:14779) |
+| 3.5 Prerequisites | The affected callbacks and the preceding
+functional changes are present in `HEAD`. The candidate applies on its
+own. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list research
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to **v3 2/5**. The
-  cover letters establish that the series went through v1, v2, and v3.
-  This patch was added in v2. Petkov questioned how much detail the
-  uncommon CLFLUSH case warranted and requested a shorter changelog. The
-  author retained the dependency explanation below the separator in v3.
-  I found no NAK or stable nomination for this patch in the retrieved
-  review. [v2 review](https://lore.kernel.org/all/20260915023115.GFaqit8
-  zcWHGkAdHD5@fat_crate.local/) · [v3 cover letter](https://lore.kernel.
-  org/bpf/20260916195203.1099646-1-ihor.solodrai@linux.dev/)
-- **4.2 Record:** `b4 dig -w` lists x86 maintainers Petkov, Dave Hansen,
-  Ingo Molnar, and Thomas Gleixner, along with the x86, LKML, BPF,
-  KASAN, and MM lists. Petkov participated in review and signed the
-  commit. The candidate carries no independent test trailer.
-- **4.3 Record:** The linked series grew out of a KASAN false positive
-  involving five-level paging and a transiently cleared LA57 capability.
-  Patch 5 addresses that failure; its local counterpart is
-  `594e93600705`. I found no report of a crash or data loss caused by
-  the 32-byte cache default itself. The number of users affected by that
-  default is unknown. [Original report](https://lore.kernel.org/bpf/2026
-  0610175651.647515-1-ihor.solodrai@linux.dev/) · [Patch 5](https://lore
-  .kernel.org/bpf/20260916195203.1099646-6-ihor.solodrai@linux.dev/)
-- **4.4 Record:** Patch 1 supplies the shared helper. Patch 2
-  establishes boot CPU defaults early. Patch 5 removes the late boot CPU
-  reset. The author explicitly identified the dependency between patches
-  2 and 5, and this checkout has the behavior that makes it matter.
-  [Series explanation](https://lore.kernel.org/bpf/20260814235134.346143
-  5-3-ihor.solodrai@linux.dev/)
-- **4.5 Record:** An exact-subject stable archive query returned no
-  candidate discussion. A separate query found the stable-list posting
-  of the related late-reset fix. The original report thread discussed a
-  possible stable workaround for KASAN. I found no stable-specific
-  technical objection to this candidate in the material retrieved.
-  [Related stable-list posting](https://lore.kernel.org/stable/202611181
-  50306.044937267@linuxfoundation.org/)
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched **v2 13/13** by patch
+ID. The series grew from 11 patches in v1 to 13 in v2. The cover letter
+identifies this helper as new in v2. The automated Sashiko reply raised
+no issue on patch 13. The author addressed a saturation-versus-scaling
+concern on patch 12, and Lee Jones acknowledged applying v2 upstream. No
+later revision or objection to patch 13 surfaced in the retrieved
+thread. [Cover letter](https://lore.kernel.org/linux-leds/GV1PR08MB84976
+68D389D43F680D2CE3CC5BA2@GV1PR08MB8497.eurprd08.prod.outlook.com/) ·
+[Patch 13 review](https://lore.kernel.org/linux-
+leds/20260915130040.486FD1F0089B@smtp.kernel.org/) |
+| 4.2 Recipients | `b4 dig -w` listed Manuel Fombuena, Lee Jones, Pavel
+Machek, device-binding maintainer Vicentiu Galanopulo, `linux-leds` and
+`linux-kernel`. The commit carries Lee’s sign-off. |
+| 4.3 Bug report and testing | The link leads to the patch submission.
+The author reports testing the series on an LED1202 connected over I²C
+to a Linksys MX4200v2 running OpenWrt, including brightness register
+values, patterns and timer blinking. The report does not identify a test
+of the queued lower-ceiling case. Field incidence is unverified. [Series
+test report](https://lore.kernel.org/linux-leds/GV1PR08MB8497668D389D43F
+680D2CE3CC5BA2@GV1PR08MB8497.eurprd08.prod.outlook.com/) |
+| 4.4 Series context | The author deliberately isolated the 8-bit
+saturation fix in patch 12 for backporting and described patch 13 as
+consolidation. The retrieved discussion does not address the core’s
+pending-work branch. |
+| 4.5 Stable discussion | The stable archive contains the separate
+brightness-width and blink fixes. I found no reviewer nomination,
+objection or stable-specific discussion of patch 13’s deferred-write
+effect. [Brightness-width fix](https://lore.kernel.org/stable/2026111815
+0311.636994800@linuxfoundation.org/) · [Blink fix](https://lore.kernel.o
+rg/stable/20261118150311.600375653@linuxfoundation.org/) |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** `early_identify_cpu()` is the sole modified function.
-  `init_cpu_info()` is its newly invoked helper.
-- **5.2 Record:** The sole executable caller is `early_cpu_init()`,
-  which passes `&boot_cpu_data`. This is the boot processor’s normal
-  initialization path. [Caller](/home/sasha/linux-
-  cve/arch/x86/kernel/cpu/common.c:1932)
-- **5.3 Record:** The relevant callees are `init_cpu_info()`,
-  `cpuid_scan_cpu()`, `cpu_detect()`, `get_cpu_cap()`, and
-  `get_cpu_address_sizes()`. The first establishes the software default,
-  while the detection routines can replace it with an enumerated value.
-  [Early identification](/home/sasha/linux-
-  cve/arch/x86/kernel/cpu/common.c:1821)
-- **5.4 Record:** `start_kernel()` disables interrupts before
-  `setup_arch()`, which calls `early_cpu_init()`. Later,
-  `arch_cpu_finalize_init()` calls `identify_boot_cpu()` and copies the
-  boot CPU data into the per-CPU record. There is no userspace call into
-  this initialization path. Userspace can read the resulting cache
-  fields through `/proc/cpuinfo`. [Boot order](/home/sasha/linux-
-  cve/init/main.c:999) · [Per-CPU copy](/home/sasha/linux-
-  cve/arch/x86/kernel/cpu/common.c:2641) · [CPU information
-  output](/home/sasha/linux-cve/arch/x86/kernel/cpu/proc.c:136)
-- **5.5 Record:** The sibling path `identify_secondary_cpu()` already
-  calls `init_cpu_info()` before detection. Consequently the boot and
-  secondary CPUs can start detection with different cache defaults even
-  when they expose the same CPUID information. [Secondary CPU
-  path](/home/sasha/linux-cve/arch/x86/kernel/cpu/common.c:2178)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `st1202_iled_max()` is new. Its only callers are
+`st1202_led_set()`, `st1202_led_pattern_set()` and `st1202_blink_set()`.
+|
+| 5.2 Callers | `st1202_dt_init()` installs these callbacks as
+`brightness_set_blocking`, `pattern_set` and `blink_set`. Brightness can
+arrive through the LED worker or the synchronous setter. The hardware-
+pattern trigger dispatches `pattern_set`. The timer trigger reaches
+`blink_set` through `led_blink_set()` and `led_blink_setup()`. [Driver
+registration](/home/sasha/linux-cve/drivers/leds/leds-st1202.c:437) ·
+[Pattern dispatch](/home/sasha/linux-cve/drivers/leds/trigger/ledtrig-
+pattern.c:170) · [Blink dispatch](/home/sasha/linux-
+cve/drivers/leds/led-core.c:220) |
+| 5.3 Callees | The brightness callback sets the PWM slots to full
+scale, writes the current byte through `st1202_write_reg()` and enables
+the channel for a nonzero request. The register helper uses
+`i2c_smbus_write_byte_data()`. An excessive byte therefore changes the
+programmed output current. [Brightness callback](/home/sasha/linux-
+cve/drivers/leds/leds-st1202.c:189) · [Register
+writer](/home/sasha/linux-cve/drivers/leds/leds-st1202.c:78) |
+| 5.4 Reachability | `brightness_store()` passes the parsed request to
+`led_set_brightness()`. Normally `led_set_brightness_nosleep()` clamps
+it. If `LED_SET_BRIGHTNESS` is already pending, `led_set_brightness()`
+copies the new request directly into `delayed_set_value` and returns.
+The worker passes that value to the blocking callback without another
+clamp. Two successive requests can take this path without software
+blinking. [Sysfs store](/home/sasha/linux-cve/drivers/leds/led-
+class.c:47) · [Pending branch](/home/sasha/linux-cve/drivers/leds/led-
+core.c:312) · [Worker dispatch](/home/sasha/linux-cve/drivers/leds/led-
+core.c:177) · [Ordinary clamp](/home/sasha/linux-cve/drivers/leds/led-
+core.c:368) |
+| 5.5 Similar paths | Both sibling operations already use the board-and-
+register minimum. Pattern clear writes zero. The synchronous brightness
+setter also clamps before dispatch. [Pattern cap](/home/sasha/linux-
+cve/drivers/leds/leds-st1202.c:261) · [Blink cap](/home/sasha/linux-
+cve/drivers/leds/leds-st1202.c:386) · [Synchronous
+setter](/home/sasha/linux-cve/drivers/leds/led-core.c:379) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Local tree
 
-- **6.1 Record:** `git describe HEAD` reports **v7.3.6**, commit
-  `1a0388846138`. The three manual early resets and the missing boot CPU
-  helper call are present in the checked-out source. The persistent
-  regression first appears in this stable series at v7.3.6.
-- **6.2 Record:** `git show 7a762b51a149b | git apply --check --verbose
-  -` passed with a one-line offset. The supplied expanded-context
-  rendering fails because it includes an adjacent Cyrix comment reworded
-  locally. The ordinary upstream patch applies without a code
-  adjustment.
-- **6.3 Record:** The local tree contains the helper extraction and
-  late-reset fix. Inspection of both boot identification passes confirms
-  that neither supplies the missing early 64-byte default. [Early
-  pass](/home/sasha/linux-cve/arch/x86/kernel/cpu/common.c:1823) · [Late
-  pass](/home/sasha/linux-cve/arch/x86/kernel/cpu/common.c:1997)
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The Makefile agrees. Both the raw queued assignment and
+the driver’s 255-only cap are in this checkout. The switch to the
+blocking-only ST1202 brightness path first appears in v7.3.6 on this
+branch. |
+| 6.2 Applicability | The standard Git diff passed both working-tree and
+index `git apply --check`. The supplied 20-line-context rendering fails
+on older neighboring type and prescaler spellings. Applying the commit’s
+standard diff in a temporary copy succeeded without edits or
+prerequisite cleanup. |
+| 6.3 Existing fixes | The tree already handles 8-bit saturation and the
+blink ceiling. The before-patch register test confirms that it still
+exceeds a lower ceiling on the deferred brightness path. |
 
 ### Phase 7 — Subsystem
 
-- **7.1 Record:** **CORE within x86.** The change is in architecture-
-  wide boot processor identification. The observable cache-default
-  defect requires a particular CPU feature combination.
-- **7.2 Record:** The latest 20 commits touching `arch/x86/kernel/cpu/`
-  show active maintenance, including CPU identification, mitigation,
-  resctrl, microcode, and machine-check changes.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **Peripheral.** The change is private to the
+STMicroelectronics LED1202 I²C driver. The affected hardware setting is
+per-channel output current. [Device binding](/home/sasha/linux-
+cve/Documentation/devicetree/bindings/leds/st,led1202.yaml:10) |
+| 7.2 Activity | The last 20 path-limited LED subsystem commits include
+ST1202 callback and current fixes, LED-class changes, and fixes to other
+drivers. The relevant code has recent functional history. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The verified affected population is x86-64 systems or
-  guests exposing address-size leaf `0x80000008` without CLFLUSH. QEMU
-  accepted this feature combination for its `qemu64` model.
-- **8.2 Record:** The trigger is deterministic during boot for the
-  tested CPUID inputs. It requires neither a race nor userspace action.
-  Deployment prevalence is unverified.
-- **8.3 Record:** **MEDIUM severity.** The boot CPU retains the wrong
-  software cache-line size. On x86, `cache_line_size()` reads
-  `boot_cpu_data.x86_cache_alignment` directly. Slab uses it when
-  calculating alignment for `SLAB_HWCACHE_ALIGN` caches, and
-  `/proc/cpuinfo` reports the stored values. A crash, corruption, or
-  measured performance loss from this discrepancy is unverified. [x86
-  cache-line accessor](/home/sasha/linux-
-  cve/arch/x86/include/asm/processor.h:237) · [Slab
-  calculation](/home/sasha/linux-cve/mm/slab_common.c:128)
-- **8.4 Record:** **Moderate benefit for affected systems, low backport
-  risk.** The patch restores the expected default while preserving
-  CPUID-reported sizes in the focused tests. The main residual
-  uncertainty is full-system behavior across hardware configurations
-  outside those tests.
+| Step | Record: |
+|---|---|
+| 8.1 Population | LED1202 systems using `CONFIG_LEDS_ST1202` with an
+effective board ceiling from 1 through 254. The driver defaults to 255
+and LED-class registration reads the firmware override.
+[Kconfig](/home/sasha/linux-cve/drivers/leds/Kconfig:993) · [Firmware
+limit](/home/sasha/linux-cve/drivers/leds/led-class.c:522) |
+| 8.2 Trigger | An above-ceiling, nonzero request arrives while an
+earlier brightness update is pending. The direct sysfs path requires
+write access to `brightness`, mode 0644 by default. Kernel triggers can
+also supply `LED_FULL`. Frequency in deployed systems and an
+unprivileged trigger on a particular board are unverified. |
+| 8.3 Severity | **Medium, hardware-specific.** A valid lower board
+ceiling can be exceeded up to full-scale current. The binding explicitly
+identifies protection against excessive brightness as a reason for that
+ceiling. The evidence establishes an incorrect register value. Physical
+damage on an affected board is unverified. [Binding
+rationale](/home/sasha/linux-
+cve/Documentation/devicetree/bindings/leds/common.yaml:176) |
+| 8.4 Trade-off | **Concrete benefit, low regression risk.** The patch
+enforces a configured hardware-output limit. The comparison tests
+preserved in-range values, ordinary clamped writes and saturation at 255
+for boards declaring a larger maximum. |
 
 ### Phase 9 — Synthesis
 
-- **9.1 Record:** The evidence for backporting is the local loss of the
-  late default, the author’s explicit dependency explanation, the
-  demonstrated 32-to-64 correction, and a clean apply. The limiting
-  evidence is the narrow trigger, unknown prevalence, and absence of an
-  affected-hardware boot test. The series’ KASAN hang is excluded from
-  this candidate’s severity assessment.
-- **9.2 Record:**
-
-  | Stable criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | A focused source-level test
-  verified the affected branch and controls. Full-kernel boot testing
-  remains unverified. |
-  | Fixes a real user-affecting bug | PASS | The incorrect value
-  persists, feeds slab alignment, and is exposed through
-  `/proc/cpuinfo`. |
-  | Important issue | PASS | A local stable regression changes the
-  hardware-cache alignment input used by the allocator. Severity is
-  medium. |
-  | Small and contained | PASS | One function and its comment, +3/−4 in
-  one file. |
-  | No new feature or API | PASS | Reuses the existing internal
-  initializer. |
-  | Applies to the local tree | PASS | Upstream patch passed `git apply
-  --check`. |
-
-- **9.3 Record:** No device-ID, quirk, device-tree, build, or
-  documentation exception is needed.
-- **9.4 Record:** The technical reason to backport is to restore the
-  boot CPU default that this tree’s late identification pass no longer
-  supplies.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** a reachable callback path, a demonstrated out-
+of-range register write, a board-defined limit, a small patch and clean
+application. **Against:** limited hardware population, timing-dependent
+exposure and two behavior-preserving hunks. **Unresolved:** field
+frequency, physical consequences and an on-device test of this exact
+case. |
+| 9.2 Stable rules | **1. Correct and tested — PASS.** Source trace,
+before/after callback test and author-reported series hardware testing.
+**2. Real bug — PASS.** The old callback writes above the board ceiling.
+**3. Important issue — PASS.** The patch restores a hardware-output
+limit with a documented protective purpose. **4. Small and contained —
+PASS.** One driver, +9/−4. **5. No new feature or API — PASS.** One
+private helper. **6. Applies locally — PASS.** The standard diff applies
+directly. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 9.3 Exception | No exception is needed. This qualifies as a driver
+correctness fix. |
+| 9.4 Decision | Backport the candidate for the deferred brightness
+path. The prior blink and register-width fixes address different cases.
+|
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the exact commit with `git show`, matched the supplied
-message and trailers, and compared it with the archived submission. |
-| 2 | Checked `--numstat`, the complete diff, the helper body, and both
-detection branches. Confirmed one executable edit and the precise
-condition for the 32-byte fallback. |
-| 3 | Ran bounded blame, inspected the fallback and late-reset commits
-and their parents, checked release ancestry, and searched file- and
-author-scoped history. Confirmed the helper, the series ordering, and
-the v7.3.6 regression boundary. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Cross-checked b4’s duplicate-
-message warnings against the actual v1–v3 cover letters and replies
-using `b4 mbox`. Direct web reads failed and `/tmp` could not hold a
-thread file, so the threads were streamed. Stable archive mbox searches
-returned the exact-subject and related-fix results above. A broader
-archive query was blocked, so an exhaustive absence of discussion is
-unverified. |
-| 5 | Used source searches and function-body inspection to trace early
-boot, late boot, secondary CPU identification, the per-CPU copy,
-`/proc/cpuinfo`, and slab alignment. Semcode was unavailable. |
-| 6 | Verified the Makefile version, tag, HEAD, prerequisite ancestry,
-file history, and both patch-context dry runs. Confirmed the reviewed
-source matched HEAD. |
-| 7 | Read the x86 `MAINTAINERS` entry and the most recent 20 subsystem
-commits. |
-| 8 | Compiled the checkout’s actual initializer, `cpu_detect()`, and
-`get_cpu_address_sizes()` in a temporary harness with simulated CPUID
-inputs. All 16 before/after cases passed across the two architecture
-branches, leaf availability, and CLFLUSH settings. The affected case
-changed from 32 to 64 after two detection passes. A QEMU model query
-independently confirmed that the feature combination can be configured.
-No full kernel was booted. |
-| 9 | Checked the findings against the checkout’s stable rules. The
-recommendation rests on the verified local regression and its
-correction. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:10) |
+- **Phase 1.** Resolved the supplied subject and blob IDs to
+  `e264a106d8fc`, read the full commit and checked its trailers. An
+  initial `git describe` invocation used an unsupported option. Plain
+  `git describe HEAD` succeeded and matched the Makefile.
+- **Phase 2.** `git show --numstat`, the four-hunk diff and the parent
+  driver source established the scope, both formulas and the register
+  write order.
+- **Phase 3.** Ran bounded blame on the upstream parent and `HEAD`,
+  file- and author-limited history searches, introducing-commit
+  inspection, release-tag source comparisons and ancestry checks. These
+  identified the earlier caps, the pending-work assignment and the local
+  switch to blocking brightness. The candidate is in the local Torvalds
+  `origin/master` history.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w` and `-m`. Read the 30-message
+  recovered thread, cover letter and replies. Some direct archive
+  requests returned 403 or 503, and two mirrors refused connections. The
+  Linux LED and stable Atom searches succeeded and supplied the archive
+  results reported above.
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body inspection traced sysfs, trigger dispatch, both core brightness
+  branches, worker flags, callback registration and the SMBus write. The
+  input-events trigger supplies a concrete in-tree `LED_FULL` caller.
+  [Trigger call](/home/sasha/linux-cve/drivers/leds/trigger/ledtrig-
+  input-events.c:61) · [Trigger dispatch](/home/sasha/linux-
+  cve/drivers/leds/led-triggers.c:436)
+- **Phase 6.** Compared `HEAD` with the candidate parent, checked that
+  the relevant working files matched `HEAD`, tested ordinary and
+  expanded diff context, and applied the ordinary diff to a temporary
+  copy.
+- **Phase 7.** Read the driver Kconfig, device binding, `MAINTAINERS`
+  and the last 20 LED subsystem commits.
+- **Phase 8.** Compiled the local LED core and brightness callback
+  function bodies before and after the patch in a userspace harness. The
+  harness controlled worker scheduling and recorded register writes. All
+  16 assertions about register values passed. Each pair below gives
+  **before → after**.
+
+  | Board ceiling | Request | Idle queue | Earlier brightness pending |
+  |---:|---:|---:|---:|
+  | 32 | 255 | 32 → 32 | **255 → 32** |
+  | 32 | 15 | 15 → 15 | 15 → 15 |
+  | 255 | 255 | 255 → 255 | 255 → 255 |
+  | 512 | 256 | 255 → 255 | 255 → 255 |
+
+- **Phase 9.** Checked the finding against the local stable rules. The
+  recommendation rests on the verified register-value difference. I did
+  not run a full kernel build or exercise physical hardware.
 
 **YES**
 
- arch/x86/kernel/cpu/common.c | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ drivers/leds/leds-st1202.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/arch/x86/kernel/cpu/common.c b/arch/x86/kernel/cpu/common.c
-index a81c1a367f5e9..40303018a7af8 100644
---- a/arch/x86/kernel/cpu/common.c
-+++ b/arch/x86/kernel/cpu/common.c
-@@ -1813,16 +1813,15 @@ static void init_cpu_info(struct cpuinfo_x86 *c)
-  * Do minimum CPU detection early.
-  * Fields really needed: vendor, cpuid_level, family, model, mask,
-  * cache alignment.
-- * The others are not touched to avoid unwanted side effects.
-+ * The others are reset to their defaults here and only filled in later,
-+ * by identify_cpu().
-  *
-  * WARNING: this function is only called on the boot CPU.  Don't add code
-  * here that is supposed to run on all CPUs.
-  */
- static void __init early_identify_cpu(struct cpuinfo_x86 *c)
- {
--	memset(&c->x86_capability, 0, sizeof(c->x86_capability));
--	memset(&c->cpuid, 0, sizeof(c->cpuid));
--	c->extended_cpuid_level = 0;
-+	init_cpu_info(c);
+diff --git a/drivers/leds/leds-st1202.c b/drivers/leds/leds-st1202.c
+index 2d34f9d06f607..930fc96662613 100644
+--- a/drivers/leds/leds-st1202.c
++++ b/drivers/leds/leds-st1202.c
+@@ -92,6 +92,12 @@ static uint8_t st1202_prescalar_to_miliseconds(unsigned int value)
+ 	return value / ST1202_MILLIS_PATTERN_DUR_MIN;
+ }
  
- 	if (!cpuid_feature())
- 		identify_cpu_without_cpuid(c);
++/* The channel current register is 8 bits wide, whatever max-brightness says */
++static u8 st1202_iled_max(struct led_classdev *led_cdev)
++{
++	return min_t(unsigned int, led_cdev->max_brightness, U8_MAX);
++}
++
+ static u16 st1202_brightness_to_pwm(int brightness, unsigned int max_brightness)
+ {
+ 	if (!max_brightness)
+@@ -208,7 +214,7 @@ static int st1202_led_set(struct led_classdev *ldev, enum led_brightness value)
+ 	}
+ 
+ 	ret = st1202_write_reg(chip, ST1202_ILED_REG0 + led->led_num,
+-				min_t(unsigned int, value, U8_MAX));
++				min_t(unsigned int, value, st1202_iled_max(ldev)));
+ 	if (ret)
+ 		return ret;
+ 
+@@ -258,7 +264,7 @@ static int st1202_led_pattern_set(struct led_classdev *ldev,
+ 	unsigned int max_brightness;
+ 	int ret;
+ 
+-	max_brightness = min_t(unsigned int, ldev->max_brightness, U8_MAX);
++	max_brightness = st1202_iled_max(ldev);
+ 
+ 	if (len > ST1202_MAX_PATTERNS)
+ 		return -EINVAL;
+@@ -383,8 +389,7 @@ static int st1202_blink_set(struct led_classdev *led_cdev,
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = st1202_write_reg(chip, ST1202_ILED_REG0 + led->led_num,
+-				min_t(unsigned int, led_cdev->max_brightness, U8_MAX));
++	ret = st1202_write_reg(chip, ST1202_ILED_REG0 + led->led_num, st1202_iled_max(led_cdev));
+ 	if (ret)
+ 		return ret;
+ 
 -- 
 2.53.0
 
