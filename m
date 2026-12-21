@@ -1,99 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861009;
-	b=5iq6FNxzcL2AlyIILmOBlsycajVON3bmaS3bfJcFCnNYksIkLw27uOeFg6P0eNsoj59J
-	 sN+M+wR/0giNat/cNTa4b5fck/a3bZdGb563zUkTs+dCCFlTrlqngTvtDhBQV7RgeaCZA
-	 d5hw5lhknsuWMXFSqjgb2oJG383jOPps3LHf2+BB7kJ/4WHQcbACsXanMtcVtQdUaRGB4
-	 x1n+ANw52d7Y1eRlRUQODqs4fd6k9eHxxA5jsy0ptUd8RF4szogrLgi5S0nb3kkxZprnP
-	 3KufFgt1V8BN+Z2PRVgPKfctB13CQftFW4+MnNSyFhER97pR1HYF7/JQLevWewkAqYw==
+	t=1797861230;
+	b=w2olKR9c+5xV0uuS0wRbbsrKjPh/Tde+bRktR8d/Sa95fRZBoQGP3MJ7rnyFWkhgW2G8
+	 004bPPPZBq6BVZ71M235+8bykmRrxZjEfD190JPh8JUMeLlrdxZ/5x5gSXgLtxrOLKriy
+	 I8LmUsintfGxQAt2wWlRCUliwkPwmRzNEe4jA3EAPGbnxECqTy2Mh3W5x6EdrCOld4bev
+	 9M9+bKusBAoRAbp+Q00eINKLSklOxals00pkrqsjU7cFH8pASJ6ifq/vDAJzyDKk1dE1W
+	 5m8Mr8sr9Ow0RDkGtYSoNU9XNvi0kzbhzGViciWzJN+lkDDHyWy6LJ2sIq4nKA0wPvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861009;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=fM/bTp/be7HVt56c88Xt8IrbGC/4F+Fwqp+mMDzncPQ=;
-	b=FMlmzZkVjnXbqHt7tDa8W9vmK8mZf+ggIgN4gcOBP5f7AzSZ8xSfSLYLGG8igt1mzouh
-	 7s5rXaiNw8/HM5ACGM2c5Q8tNSvAKm8ho+FWGhfaYnHGo25J310EcfphhJ0EOw0MatkpI
-	 BnCFERxMSnKaN5RcYlOPSdd8ubI97niRNNNQBJafOtOFWLBxpvqdXFRZdThqEwBN5nK/l
-	 +F4hJrfl+vxlX5ES0RXXvAwV3Q3GuDC7H4Hum7DSpr+zVT2qSpWm4mpvupNrEdDFpXbb3
-	 tUTILVBxUfyVA20pCDFsYNEZQ8aZUe4hZlsZFludJGYODXuBTQROJdAPP25LJWow6+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861230;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=DBNGp033BmWEOVlhKBX0L9brE7IpfnMtnZSO/qJRbBY=;
+	b=o2W87tVP1WNV/6l47ixrrLlmXhse4/KuzXrJBHXPzYRCe52jyKwTakD7ru93yWjvMvIb
+	 /e89siBr7WfzB1rS70iQPhVmaONFuhGKru0jxiFPhbe3IfD/UA+noT7qOkQLmrGFROvHT
+	 KIN4UyEO3d2eqjD/A7j3c2oCMCsqyhyXkNoJ2OLv6eWlQyTgrbMAapMKgfPcntUqacTeJ
+	 ggCMSNn4FDzyh0VUH3liTmvFcWL9qBM46Pot7J8HuHZSti4T3G+gyUYV5JYyzzpbYoQsV
+	 AmVaFK4I06R5vGzULRrwXPGnynYr3Q867gOSdvIn7l4hdOTNfPB5qb5Wgws8gGsnXPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ionos.com;
-	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=Wcy9KjF8;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DDMpEOQz;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76493606A680
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 13:50:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76493606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4EBD606A31A;
+	Mon, 21 Dec 2026 13:53:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4EBD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=Wcy9KjF8
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so1390865e9.0
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 05:50:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DDMpEOQz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ionos.com; s=google; t=1797861007; x=1798465807; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fM/bTp/be7HVt56c88Xt8IrbGC/4F+Fwqp+mMDzncPQ=;
-        b=Wcy9KjF8OCOqVmZwu03IrPZrDbmgAR+ZtrZC1akeOnD53F4vCIHx+zBe9V4entRlDE
-         0C9GYr27W2PxyHhMR09MIMXy4fq41JeCLsh1ITAhPyxdogkAdhPYQyefjOcWuVpSrPTq
-         subqP+0ojFavXf0rSUSnV+7dD5qkvG0Gw1n9vCCxfG4fH04Mmlk8e0WeEJF+VztGhzbV
-         o8SheqQxayQEX1WHpEPd2sI0G2TwmzqeVNj3uKR287l28VmmEUMEwirqANau4991xCSc
-         NhPhh5CyEJjORBbgySA+BkTweS2MJuS7GDvgbA56dyYmU0Tb1cB/HGBjMezLCr8K2hBN
-         nZVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797861007; x=1798465807;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fM/bTp/be7HVt56c88Xt8IrbGC/4F+Fwqp+mMDzncPQ=;
-        b=jYhSZEx/7PtrVwJD97d1G8bvUsii2nHTz9c23Y8TMvoaOjWz8BD1MpLEp+4if9kVcR
-         xsr6vAlcQfDNAqie79os+fbqZ0BjXsFsr0+5JSPFbAxMAdxog5nxPzE/ndtW1Dt/bmNb
-         xpFKODVBez2HP2KlqZczh2VPspZG1nRxrnKw8dywDxIy9YF2gjXGxg0G9UWrEobm/BTl
-         wzvCyWU7tQVPXtZpcULpea4Avrhl/ElcA1BhiSkxSuQBi82gQQtuCff+CWPC3td5akSL
-         L7nPOf+uehw+lEFK9ZpTzikBVAd9A+V6YFd00z2zPiRmgJoiwoutT0QbcSRcWwFRJhLn
-         RAEw==
-X-Forwarded-Encrypted: i=1; AL+hErGamLqFe0729mCZfdZwQqnYXX5/dKtnAgzteHmyT+rUPlL6p2cZKrlNPbNBsN6b+GE6k+26hZs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEEyEX5MKWQP0i77zyHDVpNbOJWoWXAXOi29rCQdW1ZA+w7jihB
-	chJglNwkmJIBhn60UMWYfcrd5sZ5op2qPPcVvMKKxv9pvceD926QoBRtwkeJhco5bKk=
-X-Gm-Gg: AZFdTZfVnq/tyrNz24AiryaeVTeayEiWUSBKJHGhgpM/6wkVc0Ikreyt/GirrqMWAhk
-	hylInXO8zyrTFyuqLVM2IkvT7JozzzBe3DUXJcftIYd+CQPbN+tcg9Tg6tTWJ/ymbWniJFm8cI5
-	3gvQuo17mdLr/0Oso03NnRrR8iZF/d0nxmfr8LKv0LaPG2ONr3KMc0pFJk0DvkX1yC5AiL6wCw/
-	TSKHWjm77FoRchHsY2dCe+NE7B4ol6WpRLdfyPWJ/tmDK1r8MOXdbJpIaubY3jMwB+yvUUQ/97s
-	YGYRjqjSiDrvzAckfqIZO/GOAPW2/IY5CAeqxcmasjYPLXUIgrCPIT3s1zbs2MwNBegg9R6C9gt
-	BtixYKTPoV26h4lRUfL5sP7tZgaNCmBETPCoSkpZs89tMSSy6uIo40f+aZyBxXb2mLi1Y2NC+lK
-	eyrFyQc0r/C+RON3VfQd8PuVSo93pPR3rqFkL7UOFgkFRdgReEaY4i642ieqqEq+cwd1T5Xx/Dn
-	tjq0CrYHrRaomcHvSEXxdi8iZylVYvYb+aNcI08nXdpG9WMRmFkRcklC18ROkbN1+H27fzw+03m
-	813vFJDpEByKWMFoVEhauGIZYqB5HNba23j87tap+/dWIqe+YPZLfqbrFhwoJBUixtn1P8XQzZQ
-	32N26+pEWaTZXsWCHNwMNabbp2hUgbbWedRrQMIJZPBIWVtz81SdBSgciN05UGi06G/ZJIZVkQw
-	==
-X-Received: by 2002:a05:600c:8594:b0:4bd:999d:9a99 with SMTP id 5b1f17b1804b1-4bdcce28f5emr655665e9.8.1797861006788;
-        Mon, 21 Dec 2026 05:50:06 -0800 (PST)
-Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46d19f1sm117271755e9.2.2026.12.21.05.50.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 05:50:06 -0800 (PST)
-From: Max Kellermann <max.kellermann@ionos.com>
-To: idryomov@gmail.com,
-	amarkuze@redhat.com,
-	xiubo.li@clyso.com,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Max Kellermann <max.kellermann@ionos.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 3/3] ceph: clamp the MDS result in ceph_async_create_cb()
-Date: Mon, 21 Dec 2026 14:49:58 +0100
-Message-ID: <20261221134958.810317-4-max.kellermann@ionos.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221134958.810317-1-max.kellermann@ionos.com>
-References: <20261221134958.810317-1-max.kellermann@ionos.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797861230; x=1829397230;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=DBNGp033BmWEOVlhKBX0L9brE7IpfnMtnZSO/qJRbBY=;
+  b=DDMpEOQzq05WocA+U9O+LYjEXkRAlDgOXdTnYgWRlrvqLNMm0nCN9tgm
+   xw4/qlSasp63+y22xn1qYiwZ/sEsPLDVEbRfNn9Pu//CleGsMSUuilm4U
+   5LMOwXnd1b08PkS7P+QL3tr8t3cUaCnOPRfB+//+T4lR4AXKI/1OTzEhq
+   HT6/FjDpbYg0eMiSjlyK/TJnLYKtzMQf5x29N73/bWjXUg9Tl1c/pk865
+   +fos+e711827USLD5rGp/k5rXglIAtC99OdEaIRrW0KIw+jBSwmtYKmtN
+   zoRCs/4fxmIixrUemHNAVt7NAo4eVnpp1LpGEkJx1jQbB5MZ4jBfUbSyS
+   A==;
+X-CSE-ConnectionGUID: 0Xe4C+ctQx+jMcNCxNnUzg==
+X-CSE-MsgGUID: ja9v/a0hRci9GjxwP9WBSw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6812498"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6812498"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 05:53:49 -0800
+X-CSE-ConnectionGUID: AK+Na+ygSta9BKelPDPanw==
+X-CSE-MsgGUID: zX+7UkokQO+XQrdJH1Fh6Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18519386"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa004.jf.intel.com with ESMTP; 21 Dec 2026 05:53:47 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id A2A1B99; Mon, 21 Dec 2026 14:53:45 +0100 (CET)
+Date: Mon, 21 Dec 2026 14:53:45 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Madhavadas Pottekkat <madhavadas@google.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Benson Leung <bleung@chromium.org>,
+	Andrei Kuchynski <akuchynski@chromium.org>, stable@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] usb: typec: ucsi: Handle GET_ERROR_STATUS as a
+ bitmask
+Message-ID: <aykvaZN48Yx_Ywg7@black.igk.intel.com>
+References: <20261217185756.3837321-1-madhavadas@google.com>
+ <20261217185756.3837321-2-madhavadas@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,34 +84,144 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217185756.3837321-2-madhavadas@google.com>
 
-ceph_async_create_cb() passes the server-controlled head->result to
-mapping_set_error() without a range check; values outside the errno
-range trigger the WARN in errseq_set().  Use ceph_mdsc_reply_result()
-like ceph_mdsc_wait_request() does.
+On Thu, Dec 17, 2026 at 06:57:55PM +0000, Madhavadas Pottekkat wrote:
+> Per the UCSI specification, the Error Information field returned by
+> GET_ERROR_STATUS is a 16-bit bitmask rather than a single enum value,
+> and a PPM may set multiple error bits simultaneously (for example,
+> UCSI_ERROR_OVERCURRENT | UCSI_ERROR_CC_COMMUNICATION_ERR = 0x90).
+> 
+> ucsi_read_error() currently evaluates the returned value with a scalar
+> switch statement. When multiple error bits are set, execution falls
+> through to the default branch, logging "unknown error" and returning
+> -EIO instead of reporting each set condition and returning an
+> appropriate error code such as -ECOMM.
+> 
+> Evaluate all defined UCSI_ERROR_* bits with bitwise checks so every
+> active condition is logged, specific errno mappings (-EINVAL, -EPERM,
+> -EOPNOTSUPP, -ECOMM, -EPROTO) are preserved for both single-bit and
+> composite error masks, and zero or unknown error bits are logged at the
+> end before returning.
+> 
+> Fixes: c1b0bc2dabfa ("usb: typec: Add support for UCSI interface")
+> Cc: stable@vger.kernel.org
+> Assisted-by: Google Gemini
+> Signed-off-by: Madhavadas Pottekkat <madhavadas@google.com>
 
-Fixes: 9a8d03ca2e2c ("ceph: attempt to do async create when possible")
-Cc: stable@vger.kernel.org
-Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
----
- fs/ceph/file.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 
-diff --git a/fs/ceph/file.c b/fs/ceph/file.c
-index b3e6da844762..5aa7ea0e693c 100644
---- a/fs/ceph/file.c
-+++ b/fs/ceph/file.c
-@@ -622,8 +622,7 @@ static void ceph_async_create_cb(struct ceph_mds_client *mdsc,
- 	struct dentry *dentry = req->r_dentry;
- 	struct inode *dinode = d_inode(dentry);
- 	struct inode *tinode = req->r_target_inode;
--	int result = req->r_err ? req->r_err :
--			le32_to_cpu(req->r_reply_info.head->result);
-+	int result = req->r_err ? req->r_err : ceph_mdsc_reply_result(req);
- 
- 	WARN_ON_ONCE(dinode && tinode && dinode != tinode);
- 
+> ---
+>  drivers/usb/typec/ucsi/ucsi.c | 74 +++++++++++++++++++----------------
+>  1 file changed, 41 insertions(+), 33 deletions(-)
+> 
+> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+> index 9e453d216c16..dbf3a80c9561 100644
+> --- a/drivers/usb/typec/ucsi/ucsi.c
+> +++ b/drivers/usb/typec/ucsi/ucsi.c
+> @@ -168,6 +168,21 @@ static int ucsi_run_command(struct ucsi *ucsi, u64 command, u32 *cci,
+>  
+>  static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
+>  {
+> +	const u16 driver_bug_errors = UCSI_ERROR_INVALID_CON_NUM |
+> +				      UCSI_ERROR_UNREGONIZED_CMD |
+> +				      UCSI_ERROR_INVALID_CMD_ARGUMENT;
+> +	const u16 known_errors = driver_bug_errors |
+> +				 UCSI_ERROR_INCOMPATIBLE_PARTNER |
+> +				 UCSI_ERROR_CC_COMMUNICATION_ERR |
+> +				 UCSI_ERROR_DEAD_BATTERY |
+> +				 UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL |
+> +				 UCSI_ERROR_OVERCURRENT |
+> +				 UCSI_ERROR_PARTNER_REJECTED_SWAP |
+> +				 UCSI_ERROR_HARD_RESET |
+> +				 UCSI_ERROR_PPM_POLICY_CONFLICT |
+> +				 UCSI_ERROR_SWAP_REJECTED |
+> +				 UCSI_ERROR_REVERSE_CURRENT_PROTECTION |
+> +				 UCSI_ERROR_SET_SINK_PATH_REJECTED;
+>  	u64 command;
+>  	u16 error;
+>  	u32 cci;
+> @@ -179,49 +194,42 @@ static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
+>  	if (ret < 0)
+>  		return ret;
+>  
+> -	switch (error) {
+> -	case UCSI_ERROR_INCOMPATIBLE_PARTNER:
+> -		return -EOPNOTSUPP;
+> -	case UCSI_ERROR_CC_COMMUNICATION_ERR:
+> -		return -ECOMM;
+> -	case UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL:
+> -		return -EPROTO;
+> -	case UCSI_ERROR_DEAD_BATTERY:
+> -		dev_warn(ucsi->dev, "Dead battery condition!\n");
+> -		return -EPERM;
+> -	case UCSI_ERROR_INVALID_CON_NUM:
+> -	case UCSI_ERROR_UNREGONIZED_CMD:
+> -	case UCSI_ERROR_INVALID_CMD_ARGUMENT:
+> +	if (error & driver_bug_errors)
+>  		dev_err(ucsi->dev, "possible UCSI driver bug %u\n", error);
+> -		return -EINVAL;
+> -	case UCSI_ERROR_OVERCURRENT:
+> +	if (error & UCSI_ERROR_DEAD_BATTERY)
+> +		dev_warn(ucsi->dev, "Dead battery condition!\n");
+> +	if (error & UCSI_ERROR_OVERCURRENT)
+>  		dev_warn(ucsi->dev, "Overcurrent condition\n");
+> -		break;
+> -	case UCSI_ERROR_PARTNER_REJECTED_SWAP:
+> +	if (error & UCSI_ERROR_PARTNER_REJECTED_SWAP)
+>  		dev_warn(ucsi->dev, "Partner rejected swap\n");
+> -		break;
+> -	case UCSI_ERROR_HARD_RESET:
+> +	if (error & UCSI_ERROR_HARD_RESET)
+>  		dev_warn(ucsi->dev, "Hard reset occurred\n");
+> -		break;
+> -	case UCSI_ERROR_PPM_POLICY_CONFLICT:
+> +	if (error & UCSI_ERROR_PPM_POLICY_CONFLICT)
+>  		dev_warn(ucsi->dev, "PPM Policy conflict\n");
+> -		break;
+> -	case UCSI_ERROR_SWAP_REJECTED:
+> +	if (error & UCSI_ERROR_SWAP_REJECTED)
+>  		dev_warn(ucsi->dev, "Swap rejected\n");
+> -		break;
+> -	case UCSI_ERROR_REVERSE_CURRENT_PROTECTION:
+> +	if (error & UCSI_ERROR_REVERSE_CURRENT_PROTECTION)
+>  		dev_warn(ucsi->dev, "Reverse Current Protection detected\n");
+> -		break;
+> -	case UCSI_ERROR_SET_SINK_PATH_REJECTED:
+> +	if (error & UCSI_ERROR_SET_SINK_PATH_REJECTED)
+>  		dev_warn(ucsi->dev, "Set Sink Path rejected\n");
+> -		break;
+> -	case UCSI_ERROR_UNDEFINED:
+> -	default:
+> +
+> +	if (error & driver_bug_errors)
+> +		ret = -EINVAL;
+> +	else if (error & UCSI_ERROR_DEAD_BATTERY)
+> +		ret = -EPERM;
+> +	else if (error & UCSI_ERROR_INCOMPATIBLE_PARTNER)
+> +		ret = -EOPNOTSUPP;
+> +	else if (error & UCSI_ERROR_CC_COMMUNICATION_ERR)
+> +		ret = -ECOMM;
+> +	else if (error & UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL)
+> +		ret = -EPROTO;
+> +	else
+> +		ret = -EIO;
+> +
+> +	if (!error || (error & ~known_errors))
+>  		dev_err(ucsi->dev, "unknown error %u\n", error);
+> -		break;
+> -	}
+>  
+> -	return -EIO;
+> +	return ret;
+>  }
+>  
+>  static int ucsi_send_command_common(struct ucsi *ucsi, u64 cmd,
+> -- 
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+> 
+
 -- 
-2.53.0
-
+heikki
