@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874361;
-	b=bfrhts/UHo5ABAJBh3GyUf14b9If03Le8PKEhpz31clzTdZPPmJlBYT7onf0Jw7iwBG7
-	 UtSQ5XAWSnVNHotnnZc1XTKBWTWH7ibWlVLYx2RQVEHjpx3bsi45wfX2W9LeXZjwn4pNG
-	 dodf7et421PA7eM7QwXsey5EE0Sm18Hz+PANMRGJugDrN2ENVyUOG6rYWy5Yfb/u+/Tzq
-	 XJFe7S9asbaBH2OQ+k2fHv4WcaymVvq7lJa2F4u9WNXNfBK+5ns3f28hTanmO9Ew+oTJ4
-	 y21jNWmvxCLGnZsVoBCrR7cxRGRla2pvvU1B4TBZLxFS2JJDg+v69DtRwH4RIX3u12A==
+	t=1797874367;
+	b=BKmMCI24JGbc0SpJRwKppzRidMdmOGMyai7fxC4hWM2RR9G7ozZENF10tNeTFKls0lAR
+	 Vvep2z9jgQzBiohdArCp6dMgOv2/BNRtm082locTmfwg7IVF/PwJEvOHX3TRslG3V5T1K
+	 PZJbj4ojK6jGGLeLDQ/niDvNL/pIr3IXEqvV5nKsi+61HdO9Ki+ELWuqZACdCcNm+xOWs
+	 YJUthrLcNrTQx4gmreDXVxORuPh+ivI6tmUGr/FqPCy5UEZAaQI7aZYB5kPyHL3lmlpMV
+	 sWPS47Lsd1ISDZNx7d6wYS3iq4tetPTtieBWOHbBAXprYV6RRkcv/FmJcmC5CqaAA9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874367;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=NVyjx2DpSSBGzBARfPewUch6jYRr9MLmq6j9q0uQG3E=;
-	b=wMGnAFhg9JPrBOR96PJ+1Xpkg7TJGhjPfHmHOaSGqxh0Ck/mPJ8bmu8OVA+TL/OEHAej
-	 yxGtVlr0uCkksioN7W75A0HVGodsGTxnBDUCcDPcrbvqqpsf1J3ZpPdRhSXsxNmPjiU2u
-	 ZG1g6HFFBZssLbfjNp4qOcaW1I60HRVFLR6S4qrAZT1saM+hUtiUJEPLdsHp25CLAQrp7
-	 1KLj5DoPrEtz8g467GL41Nqt5Wpr8GHMrUBCynANcUkAEqXNdbhQ+SB1HJo7vWxzedhyO
-	 zehDfBJFGJU35dL0fNHOf64Rkd9ViR/bCwxf2a3ZopqpjvvgwuedVj0Qqra/rXrLlEQ==
+	bh=ZC4+1Nkh8zNBgw2nLesWJKZv+8ptwD0td7yqOM6pZB8=;
+	b=ow/dA8I800JdgxyIfqGF3kLXldtn45T42aOdb+8dMLREBWJ9b2gs21+CjR6TXWp0/k/R
+	 RrBjZjv7SwVwLkoh7Ku8D4lywLl12Yk/IMrXncYAAgrKHV7WPUR7cGUXZ/pSiCPOnu82H
+	 9Hv2pxzZcsfACJlDgv0WyDNL4RPQwYeQXWoeQg1EPYcVCzsquf0FV0ZNjwJx2nSzcTwfP
+	 663+YaLET46a4tIhVkTkRt/QdF4LEtuJk+oBbSuXNJbJx0cpSmmFzSeVxe7UEPyXJZAYp
+	 SLlLzSPnh1aKxcni0SVH8ghDBN8bIlsoLx20CHjHWDllr4aHtF8JerlJ4CZavyupBOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8pmNl5p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGmRgpVV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43814607BAA1;
-	Mon, 21 Dec 2026 17:32:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F061607BAB4;
+	Mon, 21 Dec 2026 17:32:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8pmNl5p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B190D1F000D9;
-	Mon, 21 Dec 2026 17:32:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGmRgpVV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ECD31F000DD;
+	Mon, 21 Dec 2026 17:32:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874360;
-	bh=NVyjx2DpSSBGzBARfPewUch6jYRr9MLmq6j9q0uQG3E=;
+	s=k20260515; t=1797874366;
+	bh=ZC4+1Nkh8zNBgw2nLesWJKZv+8ptwD0td7yqOM6pZB8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G8pmNl5pDgqWG/bgcd912oMqqupIE8QhRp5EWyIBmbGtbY/UKFJ17jT6vQuyo60NA
-	 RkHltly1Q5iOFuOtz+V8eDjDOSM0VDtAcbceUoqcG3C4pARPrLwc4Sr13FIYK5cvfH
-	 v4yC5FHxiEhyGNAuXbT9Ulz3T6t/EEL1q/tSHNgeNNnCzChMZKOnGsMW4L4UJ6+L3A
-	 MI6KW8IYTkZBUmi4TLKlBYwxPofHZmdnQijPbWL85ELu2IrnFQ6lC0VgU1bFWmqw/N
-	 wsSrPuZBaYwd68wSDpJTtmK4ME9YTQkiKAlWZUGFB6JLLNXJ6yoNB4gEvkDY6kjry6
-	 oV4UH5XjuAMKA==
+	b=GGmRgpVVXIYK9LbeFkSIwruRf07ttYn+PUTzDGd1Tb7H9O2+a66tRUNBUEgSbn95Z
+	 r3e6Ro7Pa2AVrPUwAYyUKJxIU1+ga3otbxE/YeubQTQeMarVLv+R4tF9F+9ITfTpGy
+	 AaDUXMg9wS0NL6A8/iGrpsMv3T3VMQVqV9/SWpv9ivBRSrk0D3lkldKTf8e3UzyDTq
+	 UOiioCFkEfYfsOsxe3DyASQ/f0kQcFVgzWViEhn+MQMjqWEHV8w+PLPnHCsJF2jSdw
+	 E7TnGFfVjDWQJdj7CTv4xV9MV4SAPv5tKV0GfpHwc3IrYdhjvrR4Qc+uuZWrAmLtko
+	 mdz3YLJDxotlA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Vitalii Skorkin <nikroksm@mail.ru>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Erikas Bitovtas <xerikasxx@gmail.com>,
-	Bjorn Andersson <andersson@kernel.org>,
+Cc: Aniket Randive <aniket.randive@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Praveen Talari <praveen.talari@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
 	agross@kernel.org,
+	andersson@kernel.org,
+	jirislaby@kernel.org,
 	linux-arm-msm@vger.kernel.org,
+	linux-serial@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] firmware: qcom: tzmem: disable SHM bridge for SM7125 platform
-Date: Mon, 21 Dec 2026 11:58:55 -0500
-Message-ID: <20261221171316.1184659-620-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] serial: qcom-geni: Avoid double-free of PM domain list
+Date: Mon, 21 Dec 2026 11:58:58 -0500
+Message-ID: <20261221171316.1184659-623-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,319 +76,349 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Vitalii Skorkin <nikroksm@mail.ru>
+From: Aniket Randive <aniket.randive@oss.qualcomm.com>
 
-[ Upstream commit e2467151dcab02a7b134eac32b74fb8267bc2a24 ]
+[ Upstream commit 4a86249c87ec07c0fa89671c39f7b3c1075394fc ]
 
-Currently SHM bridge causes RCU stalls when booting. Disable it for
-SM7125 until a fix is available.
+The SA8255P UART variants attach PM domains through
+devm_pm_domain_attach_list(), which registers a devres cleanup action
+to detach and free the PM domain list automatically on probe failure
+or device removal.
 
-Signed-off-by: Vitalii Skorkin <nikroksm@mail.ru>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Acked-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Signed-off-by: Erikas Bitovtas <xerikasxx@gmail.com>
-Link: https://patch.msgid.link/20260910-sm7125-samsung-v3-2-c467bea0fb9c@gmail.com
-Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+Remove the manual dev_pm_domain_detach_list() calls from the probe
+error path and remove callback. These calls can operate on memory
+that has already been freed by the devres-managed cleanup, resulting
+in a potential double-free. Also remove the unused pm_domain.h header.
+
+Suggested-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Signed-off-by: Aniket Randive <aniket.randive@oss.qualcomm.com>
+Reviewed-by: Praveen Talari <praveen.talari@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260901-probe_cleanup_uart-v1-1-0bc2b00c970e@oss.qualcomm.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e2467151dcab` to the checked-out v7.3.6 tree.** It addresses
-a reported boot hang with one entry in an existing hardware quirk table.
-This tree already ships two SM7125 device trees and enables SHM Bridge
-in the arm64 defconfig. I verified that the patch applies cleanly and
-that, with either board’s compiled device tree, the patched initializer
-skips bridge enablement and returns success. That test verifies the
-kernel’s decision path. I did not boot physical SM7125 hardware. [Boot-
-hang report](https://lore.kernel.org/linux-arm-
-msm/20260910-sm7125-samsung-v3-0-c467bea0fb9c@gmail.com/) · [Local quirk
-table and initializer](/home/sasha/linux-
-cve/drivers/firmware/qcom/qcom_tzmem.c:79)
+**Backport `4a86249c87ec` to the checked-out v7.3.6 tree.** On SA8255P
+UART probe failure and device removal, the driver frees a PM-domain list
+that the driver core still owns. The core subsequently passes the freed
+pointer to the same detach routine. The patch removes both manual calls,
+applies cleanly, and builds for ARM64 with the UART and console enabled.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `firmware: qcom: tzmem`. Action `disable`. The
-intent is to disable SHM Bridge specifically for SM7125. |
-| 1.2 Tags | In commit order‎ — `Signed-off-by: Vitalii Skorkin
-<nikroksm@mail.ru>`, `Reviewed-by: Dmitry Baryshkov
-<dmitry.baryshkov@oss.qualcomm.com>`, `Acked-by: Bartosz Golaszewski
-<bartosz.golaszewski@oss.qualcomm.com>`, `Signed-off-by: Erikas Bitovtas
-<xerikasxx@gmail.com>`, `Link: https://patch.msgid.link/20260910-sm7125-
-samsung-v3-2-c467bea0fb9c@gmail.com`, `Signed-off-by: Bjorn Andersson
-<andersson@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-
-by`, or stable `Cc` trailer. |
-| 1.3 Body | The author reports RCU stalls during boot with SHM Bridge
-enabled. The added comment identifies RMTFS memory assignment as the
-operation that hangs. The author proposes disabling the bridge until a
-fix is available. The message gives no affected release, stack trace, or
-explanation of the underlying firmware defect. |
-| 1.4 Hidden fix | The fix is explicit. The cover letter describes a
-boot hang observed during Samsung Galaxy A52/A72 bring-up. [Original
-series](https://lore.kernel.org/linux-arm-
-msm/20260910-sm7125-samsung-v3-0-c467bea0fb9c@gmail.com/) |
+| 1.1 Subject | `serial: qcom-geni`. The action is **avoid**. The stated
+intent is to prevent duplicate release of the PM-domain list. |
+| 1.2 Tags | `Suggested-by` Konrad Dybcio
+`<konrad.dybcio@oss.qualcomm.com>`. `Signed-off-by` Aniket Randive
+`<aniket.randive@oss.qualcomm.com>` and Greg Kroah-Hartman
+`<gregkh@linuxfoundation.org>`. `Reviewed-by` Praveen Talari
+`<praveen.talari@oss.qualcomm.com>`, Konrad Dybcio
+`<konrad.dybcio@oss.qualcomm.com>`, and Abel Vesa
+`<abel.vesa@oss.qualcomm.com>`. One `Link` points to the [original submi
+ssion](https://patch.msgid.link/20260901-probe_cleanup_uart-v1-1-
+0bc2b00c970e@oss.qualcomm.com). No `Fixes`, `Reported-by`, `Tested-by`,
+`Acked-by`, or stable `Cc` trailer appears. |
+| 1.3 Body | The author identifies duplicate cleanup after managed
+attachment. The message supplies no affected release, crash trace, or
+reproducer. The ordinary ordering verified in this checkout is **manual
+detach first, devres detach second**. |
+| 1.4 Hidden fix | The double-free is the explicit purpose of the
+commit. Removing the unused header follows from deleting its two call
+sites. |
 
-### Phase 2 — Diff and fix quality
+### Phase 2 — Diff and ownership
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `drivers/firmware/qcom/qcom_tzmem.c`,
-**+1/−0**. The only hunk adds `"qcom,sm7125"` to
-`qcom_tzmem_blacklist[]`. No function body changes. |
-| 2.2 Execution change | Previously the two local SM7125 board
-compatibles fell through the list to `qcom_scm_shm_bridge_enable()`.
-With the entry, `qcom_tzmem_init()` takes `notsupp`, returns zero, and
-leaves `qcom_tzmem_using_shm_bridge` false. SCM probe can continue to
-create its memory pool. [Initializer](/home/sasha/linux-
-cve/drivers/firmware/qcom/qcom_tzmem.c:90) · [SCM
-probe](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_scm.c:2862) |
-| 2.3 Mechanism | Hardware/firmware workaround. The machine match
-bypasses bridge enablement before the later RMTFS assignment. It uses
-the same fallback as firmware reporting `-EOPNOTSUPP`. |
-| 2.4 Quality and risk | The change is confined to one SoC compatible.
-The trade-off is that all matching SM7125 systems forgo bridge-enforced
-buffer registration, including any firmware revision on which it might
-work. The local allocator already supports operating without that
-registration. [Allocator modes](/home/sasha/linux-
-cve/drivers/firmware/qcom/Kconfig:40) |
+| 2.1 Inventory | One file, `drivers/tty/serial/qcom_geni_serial.c`,
+with **0 additions and 4 deletions** across three hunks. The affected
+functions are `qcom_geni_serial_probe()` and
+`qcom_geni_serial_remove()`. |
+| 2.2 Hunk behavior | The first hunk drops `<linux/pm_domain.h>`. The
+second drops the manual detach at the probe `error` label. The third
+drops the manual detach and an adjacent blank line at the end of remove.
+The probe still returns its original error. |
+| 2.3 Mechanism | After successful attachment,
+`devm_pm_domain_attach_list()` registers the **list pointer itself** as
+the cleanup action’s argument. Each manual detach frees `list->pd_devs`
+and `list`. The registered action still holds that pointer. Its next
+detach reads `list->num_pds` from freed memory and can reach a second
+free. [Managed attachment](/home/sasha/linux-
+cve/drivers/base/power/common.c:329) · [Detach
+implementation](/home/sasha/linux-cve/drivers/base/power/common.c:377) |
+| 2.4 Quality | The patch leaves one owner responsible for release
+throughout both lifecycles. Successful SA8255P resource initialization
+requires successful managed attachment. The generic UART variants use a
+different initializer that does not allocate this list. The deletions
+therefore introduce no missing detach in the paths examined. [GENI
+initialization](/home/sasha/linux-cve/drivers/soc/qcom/qcom-geni-
+se.c:1166) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame and introduction | `git blame` attributes the table, machine
-check, and fallback to `f86c61498a573` (`firmware: qcom: tzmem: enable
-SHM Bridge support`). Ancestry places it in the v6.11 merge window and
-in local `HEAD`. Both local SM7125 board descriptions predate it. This
-dates the kernel path that permits the failure. The first observed
-failing boot is unknown. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. I verified the
-bridge-introduction commit directly. |
-| 3.3 File history | `3cc9a8cadaf66` added an SC7180 exception for an
-RMTFS hang. `db3de3ff2611f` added an SM7150 exception for an RMTFS
-reset. More recent changes address probe retry and one-time
-initialization. The SM7125 change was patch 2/3 in a board series and is
-independently applicable. |
-| 3.4 Author | Vitalii Skorkin authored the quirk. The scoped author
-history returned this candidate on its upstream lineage and no earlier
-Qualcomm firmware commit by that author on local `HEAD`. The listed TZ
-memory allocator maintainer is Bartosz Golaszewski, who acknowledged it.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:22634) |
-| 3.5 Prerequisites | The table, lookup, fallback, and SM7125 compatible
-all exist locally. The patch references no prerequisite commit or new
-symbol. Neither Samsung device-tree patch is required. |
+| 3.1 Blame | Both local detach lines blame to `5a425dcd533b4`, “Use
+common GENI resource initialisation helpers.” Its parent used unmanaged
+`dev_pm_domain_attach_list()`, for which manual detach was appropriate.
+The commit switched both SA8255P variants to the managed helper and
+retained both detaches. Ancestry places the regression in the v7.3
+development cycle, by v7.3-rc1. |
+| 3.2 Introducing commit | There is no `Fixes` trailer to follow.
+Inspection independently identified `5a425dcd533b4` as the ownership
+change and `f1a325d281279` as the introduction of the managed GENI
+helper. Both are ancestors of local `HEAD`. |
+| 3.3 File history | Intervening local changes include runtime-PM, baud-
+rate, and console fixes. Both detach calls survive at `HEAD`. The
+upstream parent also has `37d7703dbd6ab`, a separate port-ID cleanup
+touching nearby code. |
+| 3.4 Author | Path-limited author history identifies Aniket Randive as
+a repeat GENI UART contributor, including fixes for port-ID handling,
+close timeout, and debug-console probing. `MAINTAINERS` lists Greg
+Kroah-Hartman and Jiri Slaby for TTY/serial, and Konrad Dybcio among the
+Qualcomm maintainers. |
+| 3.5 Prerequisites | The managed helper and the UART conversion are
+present. `37d7703dbd6ab` is absent from local ancestry, and the
+candidate applies and compiles without it. No additional prerequisite
+was found. |
 
-### Phase 4 — Mailing-list investigation
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the August v3
-submission by patch ID. The commit links to its September resend. I
-compared v1 on July 3, v2 on July 5, v3 on August 7, and the September
-10 resend. All four quirk diffs have the upstream patch ID
-`afd8f6947cbc`. The v1 replies contain the review and acknowledgment. I
-found no objection, requested change, or stable nomination for this hunk
-in the retrieved discussion. [August
-submission](https://lore.kernel.org/linux-arm-
-msm/20260807-sm7125-samsung-v3-2-ac0139e5c612@gmail.com/) · [September
-resend](https://lore.kernel.org/linux-arm-
-msm/20260910-sm7125-samsung-v3-2-c467bea0fb9c@gmail.com/) |
-| 4.2 Reviewers | `b4 dig -w` showed allocator maintainer Bartosz
-Golaszewski, Qualcomm maintainers Bjorn Andersson and Konrad Dybcio, and
-the `linux-arm-msm`, `devicetree`, and `linux-kernel` lists among the
-recipients. Dmitry Baryshkov supplied the review and Bartosz supplied
-the acknowledgment. [Review reply](https://lore.kernel.org/all/mv66rmk4c
-kke62zpz7wjbbzrxfumsjmvf5bpfr4al6zy35tg4f@45iknynh6rcd/) · [Maintainer a
-cknowledgment](https://lore.kernel.org/all/CAMRc=MdgFa52SLZwmaNNfAvQqfAd
-J_6y3k62FoMZ7z8qdzjydw@mail.gmail.com/) |
-| 4.3 Bug report | The patch and cover letter are the direct SM7125
-report. They describe boot stalls and a hang. The cover letter’s linked
-SC7180 report is an analogous failure on another SoC. I found no SM7125
-boot trace, measured failure rate, or independent affected-user count.
-[SM7125 cover letter](https://lore.kernel.org/linux-arm-
-msm/20260910-sm7125-samsung-v3-0-c467bea0fb9c@gmail.com/) |
-| 4.4 Series | Patch 1 documents the Samsung board compatibles. Patch 3
-adds the Samsung device trees. Patch 2 matches the existing SoC-level
-compatible, which both local Xiaomi boards already supply. [Series and
-changelog](https://lore-kernel.gnuweeb.org/linux-arm-
-msm/20260910-sm7125-samsung-v3-0-c467bea0fb9c%40gmail.com/T/) |
-| 4.5 Stable discussion | A stable-archive subject search for SM7125
-returned no subject matching this quirk or the RMTFS hang. I found no
-stable-specific technical objection. Some archive queries failed, so
-this is a bounded search result. |
-
-### Phase 5 — Code semantics and reachability
+### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 5.1 Affected function | The table’s consumer is the SHM Bridge
-implementation of `qcom_tzmem_init()`. The generic-mode implementation
-is outside the changed conditional branch. |
-| 5.2 Callers | The SCM platform driver’s `qcom_scm_probe()` calls
-`qcom_tzmem_enable()`. Its `DO_ONCE_SLEEPABLE` callback,
-`qcom_tzmem_do_init()`, calls `qcom_tzmem_init()`. This is device-probe
-initialization. [Enable path](/home/sasha/linux-
-cve/drivers/firmware/qcom/qcom_tzmem.c:509) |
-| 5.3 Callees | `of_machine_is_compatible()` checks the root device-tree
-compatible list. On a miss, the initializer reaches
-`qcom_scm_shm_bridge_enable()`, which checks firmware call availability
-and issues the SCM call. On a table match, initialization succeeds
-without issuing that call. [Root matching](/home/sasha/linux-
-cve/drivers/of/base.c:439) · [Firmware call](/home/sasha/linux-
-cve/drivers/firmware/qcom/qcom_scm.c:1908) |
-| 5.4 Reachability | The local Xiaomi common DTS defines a `qcom,rmtfs-
-mem` region with `qcom,vmid`. When its platform driver probes and SCM is
-available, `qcom_rmtfs_mem_probe()` calls `qcom_scm_assign_mem()`. That
-function allocates a TZ buffer and invokes the secure assignment
-operation. The reported path requires no userspace syscall. [Board
-memory region](/home/sasha/linux-
-cve/arch/arm64/boot/dts/qcom/sm7125-xiaomi-common.dtsi:102) · [RMTFS
-probe](/home/sasha/linux-cve/drivers/soc/qcom/rmtfs_mem.c:254) · [SCM
-assignment](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_scm.c:1355)
-|
-| 5.5 Similar cases | The local table explicitly records an RMTFS
-assignment hang on SC7180 and resets on SDM845, SM7150, and SM8150. Each
-uses the same machine-level fallback. [Local quirk
-entries](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_tzmem.c:80) |
+| 4.1 Submission and revisions | `b4 dig` matched the upstream commit by
+patch ID. It found one revision, a standalone v1 dated September 1,
+2026. The five-message thread contains three human review endorsements.
+An automated reply raised pre-existing runtime-PM, port-ID, and wake-IRQ
+concerns. No reviewer objected to removing the two detaches or requested
+stable inclusion in that thread. [Patch and
+replies](https://lore.kernel.org/linux-serial/20260901-
+probe_cleanup_uart-v1-1-0bc2b00c970e@oss.qualcomm.com/T/) |
+| 4.2 Recipients | `b4 dig -w` identified Greg Kroah-Hartman, Jiri
+Slaby, Konrad Dybcio, Praveen Talari, Naresh Maramaina, and the `linux-
+serial`, `linux-arm-msm`, and `linux-kernel` lists. Praveen also
+authored the commit that introduced the ownership mismatch. |
+| 4.3 Bug report | The issue surfaced during review of the port-ID
+patch. Konrad identified the duplicate detach and suggested removing the
+manual calls. This was a code-review finding. I found no field crash,
+sanitizer report, hardware test, or affected-user count in the examined
+threads. [Konrad’s review](https://lore.kernel.org/linux-
+serial/5bb31efb-3855-41e7-b011-1a5a94fee59f@oss.qualcomm.com/) |
+| 4.4 Related patches | Aniket explained that the PM-domain bug already
+existed independently of the port-ID changes. Praveen and Konrad agreed
+to handle it in a separate patch. This agrees with the clean local
+application without the port-ID commit. [Author’s
+explanation](https://lore.kernel.org/linux-
+serial/5be318fd-5413-4d6e-a8c0-f1b1eb35393a@oss.qualcomm.com/) |
+| 4.5 Stable discussion | Subject- and helper-specific stable archive
+searches returned no matching discussion. I found no independent stable
+nomination or technical objection in those searches. |
 
-### Phase 6 — Applicability to this checkout
+### Phase 5 — Call paths
 
 | Step | Record: |
 |---|---|
-| 6.1 Local exposure | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. Both `curtana` and `joyeuse` have root compatible
-`qcom,sm7125`. Neither matches an existing quirk. Although `sm7125.dtsi`
-includes `sc7180.dtsi`, the existing `qcom,sc7180` entry does not match
-either compiled board root. [Curtana DTS](/home/sasha/linux-
-cve/arch/arm64/boot/dts/qcom/sm7125-xiaomi-curtana.dts:12) · [Joyeuse
-DTS](/home/sasha/linux-cve/arch/arm64/boot/dts/qcom/sm7125-xiaomi-
-joyeuse.dts:12) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check --index`
-succeeded against the checkout. I also applied the original diff to a
-temporary copy for testing. No adjustment is needed. |
-| 6.3 Equivalent fix | The local history search found the neighboring
-platform fixes. Inspection and the pre-patch test confirmed that both
-SM7125 boards still reach bridge enablement. |
+| 5.1 Functions | The patch changes the probe and remove callbacks. Both
+are registered on `qcom_geni_serial_platform_driver`. [Driver
+registration](/home/sasha/linux-
+cve/drivers/tty/serial/qcom_geni_serial.c:2220) |
+| 5.2 Callers | The platform bus invokes the callbacks through
+`platform_probe()` and `platform_remove()`. They run during device
+binding and removal. [Platform callbacks](/home/sasha/linux-
+cve/drivers/base/platform.c:1481) |
+| 5.3 Callees | Probe selects `geni_se_domain_attach()` for the SA8255P
+entries. The helper attaches the `power` and `perf` domains. After a
+later failure, such as `uart_add_one_port()` returning an error, probe
+enters the affected cleanup. Remove calls `uart_remove_one_port()`,
+handles RX DMA cleanup, then reaches the other manual detach.
+[Probe](/home/sasha/linux-
+cve/drivers/tty/serial/qcom_geni_serial.c:1921) ·
+[Remove](/home/sasha/linux-
+cve/drivers/tty/serial/qcom_geni_serial.c:2038) |
+| 5.4 Reachability | A failed driver probe returns to `really_probe()`,
+whose failure path calls `device_unbind_cleanup()` and
+`devres_release_all()`. On ordinary unbind, `__device_release_driver()`
+calls `device_remove()` before `device_unbind_cleanup()`. In both cases
+devres invokes the saved detach action after the driver’s manual
+release. Administrative device unbind is a verified userspace route.
+[Probe failure](/home/sasha/linux-cve/drivers/base/dd.c:707) · [Removal
+order](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Managed
+cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) |
+| 5.5 Siblings | The local GENI I²C and SPI drivers also select
+`geni_se_domain_attach()`. Neither driver contains a manual
+`dev_pm_domain_detach_list()` call. [I²C](/home/sasha/linux-
+cve/drivers/i2c/busses/i2c-qcom-geni.c:1334) · [SPI](/home/sasha/linux-
+cve/drivers/spi/spi-geni-qcom.c:1232) |
 
-### Phase 7 — Subsystem context
+### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT, platform-specific.** The Qualcomm
-TrustZone memory allocator supplies buffers for SCM firmware calls,
-including memory ownership assignment. |
-| 7.2 Activity | The latest 20 local Qualcomm firmware commits include
-SCM probe, cleanup, retry, and allocator fixes. The machine-matching
-fallback has persisted since `f86c61498a573`. |
+| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138e`. The checked-out source contains the managed attachment
+and both manual releases. [Probe-error detach](/home/sasha/linux-
+cve/drivers/tty/serial/qcom_geni_serial.c:2034) · [Remove
+detach](/home/sasha/linux-
+cve/drivers/tty/serial/qcom_geni_serial.c:2059) |
+| 6.2 Backport difficulty | `git apply --check --verbose` succeeded. The
+two function hunks moved by 31 and 30 lines. Applying the patch to an
+isolated copy with zero fuzz produced exactly the four expected
+deletions. The patched ARM64 driver object compiled with GENI UART and
+console support enabled. |
+| 6.3 Equivalent fix | The local file history and current ownership
+paths show no equivalent fix. Both manual calls still coexist with the
+registered cleanup action. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL**, in the requested classification. The
+defect is in a platform-specific Qualcomm serial driver. The patch
+changes neither serial core nor PM core. |
+| 7.2 Activity | The most recent 20 local serial-subsystem commits
+include active fixes across multiple drivers. The GENI file history also
+shows recent console and runtime-PM changes. Blame identifies the
+specific regression despite that surrounding activity. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | SM7125 systems using SHM Bridge mode. The local arm64
-defconfig selects `CONFIG_QCOM_TZMEM_MODE_SHMBRIDGE=y` and builds the
-RMTFS memory driver as a module. [Bridge config](/home/sasha/linux-
-cve/arch/arm64/configs/defconfig:275) · [RMTFS
-config](/home/sasha/linux-cve/arch/arm64/configs/defconfig:1659) |
-| 8.2 Trigger | Boot-time driver initialization with the bridge enabled
-and RMTFS memory assignment reached. The trace through the local code
-establishes reachability. The report gives no frequency, and I found no
-direct unprivileged trigger. |
-| 8.3 Severity | **CRITICAL on affected systems.** The series reports a
-boot hang accompanied by RCU stalls. The user-visible failure is loss of
-boot progress. [Boot
-report](https://lkml.iu.edu/hypermail/linux/kernel/2608.0/13380.html) |
-| 8.4 Benefit versus risk | **High benefit, low backport risk.**
-Avoiding a boot hang warrants disabling bridge registration on the
-affected SoC. The test confirmed that an existing quirk, an unlisted
-machine, and firmware returning `-EOPNOTSUPP` retain their respective
-behavior. |
+| 8.1 Population | Devices matching the SA8255P-compatible GENI UART or
+debug UART, with `CONFIG_SERIAL_QCOM_GENI` enabled. The debug-console
+match additionally requires `CONFIG_SERIAL_QCOM_GENI_CONSOLE`.
+[Kconfig](/home/sasha/linux-cve/drivers/tty/serial/Kconfig:916) ·
+[Device matches](/home/sasha/linux-
+cve/drivers/tty/serial/qcom_geni_serial.c:2197) |
+| 8.2 Trigger | Successful PM-domain attachment followed by a probe
+error reaching the cleanup label, or removal of a successfully bound
+port. The duplicate release requires no timing race. The sysfs unbind
+attribute is owner-write-only (`0200`). I found no ordinary unprivileged
+TTY I/O path to these callbacks. Field frequency is unknown. [Unbind
+permissions](/home/sasha/linux-cve/drivers/base/bus.c:235) |
+| 8.3 Severity | **HIGH.** The second invocation dereferences freed
+kernel memory and can free it again. A particular crash outcome on
+hardware remains unverified. |
+| 8.4 Trade-off | **High benefit for affected devices, low regression
+risk.** Four deletions restore single ownership on two reachable
+teardown paths. The managed action retains everything required to detach
+the domains and free the list. |
 
 ### Phase 9 — Synthesis and stable rules
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** documented boot hang, reachable local path,
-matching boards already shipped, existing fallback, maintainer
-acknowledgment, clean application, and a passing before/after logic
-test. **Against or unresolved:** the workaround covers the entire SoC.
-Firmware-revision coverage, failure frequency, and physical boot results
-on the local Xiaomi boards are unverified. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS** for the
-decision logic, with hardware verification outstanding. **2. Real user-
-affecting bug — PASS** on the bring-up report. **3. Important issue —
-PASS** for a boot hang. **4. Small and contained — PASS** at +1/−0 in
-one table. **5. No new feature or API — PASS. 6. Applies locally —
-PASS** by indexed apply check. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
-| 9.3 Exception | Hardware/firmware quirk for an existing platform. |
-| 9.4 Decision basis | The local tree exposes the affected path. The
-one-line change selects its existing fallback and can be backported
-independently. |
+**9.1 Record:** Evidence for backporting includes a verified local
+ownership regression, two reachable cleanup paths, three human reviews,
+clean application, and a successful ARM64 build. The limitation is
+runtime evidence. Neither a hardware teardown test nor failure frequency
+was established. The recommendation rests on the local release sequence.
+
+**9.2 Record:** Applying the requested checklist against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) gives the following results.
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Ownership and cleanup order
+verified in source. Patched ARM64 object compile-tested, including
+console support. Hardware execution remains unverified. |
+| Fixes a real user-affecting bug | PASS | Removal of a bound affected
+UART reaches duplicate cleanup. A post-attachment probe failure can
+reach it as well. |
+| Important issue | PASS | Kernel use-after-free and potential double-
+free. |
+| Small and contained | PASS | One driver file, four deletions, two
+callbacks. |
+| No new feature or API | PASS | The patch only removes code. |
+| Applies to this checkout | PASS | Direct applicability check, zero-
+fuzz application, and ARM64 compilation succeeded. |
+
+**9.3 Record:** No exception category is needed. This qualifies as a
+driver memory-safety fix.
+
+**9.4 Record:** Backport the upstream patch as written to the checked-
+out tree. It removes both duplicate releases without requiring the
+neighboring port-ID change.
 
 ### Verification
 
-- **Phase 1.** Located the upstream non-merge commit by exact subject
-  and path. `git show` confirmed the author, body, six trailers, and
-  absence of a hardware test trailer.
-- **Phase 2.** `git show --numstat --patch` confirmed one addition and
-  no deletions. Read the local initializer, bridge create/delete guards,
-  pool allocation, and allocator Kconfig to verify fallback behavior and
-  its trade-off.
-- **Phase 3.** Ran line-limited `git blame`, path-limited file and
-  author histories, and `git merge-base --is-ancestor`. Verified that
-  `f86c61498a573` is absent from v6.10 ancestry and present at v6.11-rc1
-  and local `HEAD`. Read the SC7180 and SM7150 quirk commits and checked
-  maintainer roles.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Examined the
-  archived series and replies and compared all four posted diffs with
-  `git patch-id --stable`. Direct web fetches failed, including HTTP 403
-  responses, but `b4` retrieved the mail. Some narrow stable queries
-  returned HTTP 404. The broader stable subject search succeeded and
-  found no matching quirk subject.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  source inspection to trace SCM probe, the one-time initializer, root
-  matching, RMTFS probe, and secure memory assignment. Followed the DTS
-  include chain to verify the SCM and RMTFS nodes.
-- **Phase 6.** `git describe HEAD`, the Makefile, and `make -s
-  kernelversion` agreed on v7.3.6. The indexed apply check passed.
-  Compiled both local Xiaomi DTBs and exercised the original and patched
-  initializer against their root compatibles using libfdt and a stubbed
-  firmware call. For **each board**, bridge-enable calls went from **one
-  to zero**, the active flag went from **true to false**, and
-  initialization returned **zero both times**.
-- **Phase 7.** Checked `MAINTAINERS` and the latest 20 path-limited
-  commits under `drivers/firmware/qcom/` for ownership and recent
-  subsystem changes.
-- **Phase 8.** Checked arm64 defconfig, the board VMID property, and
-  RMTFS probe conditions. The logic test also passed for the existing
-  SM7150 quirk, an unlisted compatible, and an unsupported firmware
-  response. **Unverified:** physical boot outcome on v7.3.6, exact
-  secure-firmware fault, affected firmware revisions, and incidence.
-- **Phase 9.** Compared the verified upstream diff, reported hang, local
-  applicability, and test results against the checkout’s stable rules.
-  The recommendation rests on the reported hardware failure and verified
-  local behavior.
+- **Phases 1–2.** Located the exact upstream commit by a path-limited
+  subject search. `git show`, `--numstat`, the pre- and post-image
+  blobs, and `git diff --check` confirmed the message, trailers, three
+  hunks, and four deletions. Read the local attach, action-registration,
+  and detach implementations to establish pointer identity and both
+  frees.
+- **Phase 3.** Ran line-limited blame on both detaches, the header, and
+  the common helper. Inspected the introducing diffs, release-boundary
+  ancestry, local and upstream file histories, path-limited author and
+  helper searches, and `MAINTAINERS`. The helper conversion is in local
+  ancestry. The neighboring port-ID fix is outside it.
+- **Phase 4.** Ran `b4 dig -c 4a86249c87ec` and its `-a`, `-w`, and `-m`
+  modes. Read the complete five-message thread and the earlier port-ID
+  discussion. Direct web and HTTP archive requests failed, including
+  HTTP 403 responses. The `b4` and `liblore` archive paths recovered the
+  original correspondence. Targeted stable queries returned no match.
+- **Phase 5.** Semcode was unavailable. Used source searches and
+  function-body reads to trace driver registration, platform dispatch,
+  managed attachment, both cleanup paths, devres action execution, and
+  administrative unbind. Compared the GENI I²C and SPI call sites.
+- **Phase 6.** Verified the tag, HEAD SHA, Makefile version, working
+  driver against `HEAD`, recent file history, and patch applicability. A
+  temporary build initially hit a filesystem space error. The retry
+  completed in an isolated build directory. `file` identified the result
+  as an AArch64 relocatable object. `nm` found both callbacks and the
+  managed GENI helper reference, with no reference to
+  `dev_pm_domain_detach_list`. A direct line diff confirmed the exact
+  four deletions.
+- **Phases 7–8.** Checked the path-limited serial history, Kconfig,
+  Makefile, device-tree binding, match table, error branches, and unbind
+  permissions. These establish the affected configuration and reachable
+  lifecycle events. Hardware crash behavior, field frequency, and an
+  unprivileged trigger remain unverified.
+- **Phase 9.** Compared those results with the checked-out
+  `Documentation/process/stable-kernel-rules.rst`. The worktree driver
+  remained identical to `HEAD` throughout verification.
 
 **YES**
 
- drivers/firmware/qcom/qcom_tzmem.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/tty/serial/qcom_geni_serial.c | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/drivers/firmware/qcom/qcom_tzmem.c b/drivers/firmware/qcom/qcom_tzmem.c
-index 4ba798fe01af1..e1d944d0eb63f 100644
---- a/drivers/firmware/qcom/qcom_tzmem.c
-+++ b/drivers/firmware/qcom/qcom_tzmem.c
-@@ -82,6 +82,7 @@ static const char *const qcom_tzmem_blacklist[] = {
- 	"qcom,sc8180x",
- 	"qcom,sdm670", /* failure in GPU firmware loading */
- 	"qcom,sdm845", /* reset in rmtfs memory assignment */
-+	"qcom,sm7125", /* hang in rmtfs memory assignment */
- 	"qcom,sm7150", /* reset in rmtfs memory assignment */
- 	"qcom,sm8150", /* reset in rmtfs memory assignment */
- 	NULL
+diff --git a/drivers/tty/serial/qcom_geni_serial.c b/drivers/tty/serial/qcom_geni_serial.c
+index dbb1bb7160cc1..81a250538df13 100644
+--- a/drivers/tty/serial/qcom_geni_serial.c
++++ b/drivers/tty/serial/qcom_geni_serial.c
+@@ -20,7 +20,6 @@
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/panic_notifier.h>
+-#include <linux/pm_domain.h>
+ #include <linux/pm_opp.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+@@ -2031,7 +2030,6 @@ static int qcom_geni_serial_probe(struct platform_device *pdev)
+ 				 DMA_RX_BUF_SIZE, DMA_FROM_DEVICE);
+ 		port->rx_dma_addr = 0;
+ 	}
+-	dev_pm_domain_detach_list(port->se.pd_list);
+ 	return ret;
+ }
+ 
+@@ -2055,8 +2053,6 @@ static void qcom_geni_serial_remove(struct platform_device *pdev)
+ 				 DMA_RX_BUF_SIZE, DMA_FROM_DEVICE);
+ 		port->rx_dma_addr = 0;
+ 	}
+-
+-	dev_pm_domain_detach_list(port->se.pd_list);
+ }
+ 
+ static int __maybe_unused qcom_geni_serial_runtime_suspend(struct device *dev)
 -- 
 2.53.0
 
