@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873210;
-	b=gZeGKgcMbUR/yf5Nx3KWte5cSPOHdwfOC1TAWlJm95L9eXus0/kzg5sTEnXaWw4m/j3O
-	 plQ/3i3U6JeqLVcAk0xd+nFGmlJ8zztiDMIDUPSf4/zV7GAfccTR7ZPgM7YShHF1gW/Na
-	 n4869VDPsk/KrVhDiTYVwLUeWE7DDbIrenE/6LL13F6p99nfHaLozrKl3k/Af1SceIdsH
-	 Iqf6rpMA+qfBYKQJR7uVniKLAokwfEGe9vyT1cMhK4p//ms0j942X+rD2/pZWHhp2IPpi
-	 SWod4BJ//pMAT93b9u9ykfXkqhQgOaEJhgTXHgHpoglGnnPgf2i4/z77edcrM+64QwQ==
+	t=1797873216;
+	b=hlXUzkafBPa2O430mt2wZiATafdGIeLPQT0vhDNbmXGNBMTZDbIDMQG8yEHUIjt6RYM5
+	 dT2kkA6BzZ/+/UqGt8lEkk2NnDO/wnI7GJ3XYBykUlQj439q6qB9hM18rMHLq/5A7Bie+
+	 qS0HFwJfrz18N4SUONuKa3Vic3cd4asNy8+FeawEIu0jW9fQF8aMBkIQ2stUtTPLh73/A
+	 i3XdcuGe9TwzSjkFptCBnkgedCJC2mSy1cH4UnITd2gxMt68i0vv2D1PQ5g5lI8eAHYhO
+	 G5IYZHOea+WOHioMMBiJi1oeJhE+Vrf0XJ9r/pLHeq66ivH1sNh3iMBDOPfHLi8trwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873216;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=ebOQuegyEGegWtf55n8UgDVLNogYp1m95O8BLSK9Q50=;
-	b=WGGauVU2Yl6a1kMD27Qjj/52l9st+tY15l1njxF6Hf46WYRJS2KOYNcVMDLFxJtCNZpe
-	 zO/qDfL9mp6ZezomS5oy24ADXC5/Q3I3Cr15Hj6EIsFMP/yzx/6ziLd652O2njDsCkjDb
-	 LuyTqNABMGrdrTLxBgn0H+CuYKUY1QuTY/d3iJNImMfnFs6ksFPD5Wc88wIo0pfJOXD4h
-	 QhvsYaZ3/lQoanv8qZy5Vkj79fogL3AUnAYYRtpI0CJDAX5drImQRfOHwIhI05jfUoVzR
-	 wOcaAabEHzm2qfuGhhTqWk5voD0g3YaRZAykn3a+eDgs2YqnWXW0XUOACxpbnwbdOoA==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=m2OSuf62u9ixEaTPAB2Ik0Kx/tZvj/ESPGelWR69UjY=;
+	b=1tYh3IGEXD+FbfMpdUXgNsMhldYduux25HMMpFLyDabmxhIh8HfdmNT7dXfIKQSpSXKk
+	 nQaI2EFp5Rht6b9fIjvOWvrHAbuImnJh2zpUAvMtk6p5MTYDT9wbQyV3py5tXJ3aRIXpM
+	 WIl2Rbvy+XjJQ0shvqmJxseEOuEe2SjZw2GbCOg2dirdKjoXg/iL6orqHD1cBwB8HkJX9
+	 yJT973qJ2vR9Jnb811By0w5lDtB5Xx4twr74ajicQBseO078dbmUptDuGEtPXCer7jVvO
+	 2VWh8k5VMrOPOCUtfKWznVvnT1wMBl+HQQ8GwmmPbukBtEspU+W5qXzfrR/REDVPjiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPUU4yuD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaWA5IvX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E1F606A6B5;
-	Mon, 21 Dec 2026 17:13:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 339EB606A685;
+	Mon, 21 Dec 2026 17:13:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPUU4yuD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F34A11F000DA;
-	Mon, 21 Dec 2026 17:13:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaWA5IvX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C41D1F000DD;
+	Mon, 21 Dec 2026 17:13:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873210;
-	bh=ebOQuegyEGegWtf55n8UgDVLNogYp1m95O8BLSK9Q50=;
+	s=k20260515; t=1797873216;
+	bh=m2OSuf62u9ixEaTPAB2Ik0Kx/tZvj/ESPGelWR69UjY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cPUU4yuDVjuByUdliE9gVDn5aCtjEQlj1wRNZ5f4yA49lwYFqXsnCimyxmovF211q
-	 DO5Qht/8HlAlqPNLoelgwWLvTqEX4w8nODFC1p7qfDN3rUTRy9XgrkPEp3CbtDGUpa
-	 lVSdAcZLVlqWFwLbaYo3KC4ZF8MVvKZnh0xAxaaYgMyKQNU2TFqYo2fx+LIrXhFtox
-	 IBZR8x+Pm8i0NefycIIZPFfs32bLemn6JTCJahXnDQ1DuAeE48oCykjKMUah7Y+TXn
-	 xD+uE9rsPQGefffp+uE+hiKnztAnE0tQEPKG8X9/wkkBfDzb9ZxeJsVix6RPvUiJgM
-	 sFgv4QBpQRwQw==
+	b=oaWA5IvXjuVCxbuRTOQGUkTHA4PGzTLEt9TppSjaeNQWC4cmlhbEPhZnYrG22791W
+	 EQlN3EiIsMufaSqbcHoTT3W+phmGYYSrIfcJgV8rJ83MpdaTu1TAo7PE9LipjuZHbP
+	 R2KGimXXYHsKLSdHA5F2zWWdgTjF9VFFgh1ftYkOMnnOwYrwWVATDqR5jyix1CDuk4
+	 JC7F0WDlTgup2uJvHjf2xy8gA2ILmOMYYPjV4E+80Z21iYRrV8oefsEi8CbIsqTzpa
+	 /dicl+hDFMiwXCcj1XP/o0ahNqYNiIF/1cGgOQqB3lFg+wp0ExP2jwBb3kQ6Y8Evc5
+	 zA+9YvGTeOZOQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Matt Atwood <matthew.s.atwood@intel.com>,
-	Violet Monti <violet.monti@intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	Sasha Levin <sashal@kernel.org>,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
+	a.zummo@towertech.it,
+	linux-rtc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] drm/xe/ptl: Add a new PTL PCI ID
-Date: Mon, 21 Dec 2026 11:48:43 -0500
-Message-ID: <20261221171316.1184659-8-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] rtc: pcf85063: use devm_of_clk_add_hw_provider() for clkout
+Date: Mon, 21 Dec 2026 11:48:47 -0500
+Message-ID: <20261221171316.1184659-12-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,181 +67,362 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Matt Atwood <matthew.s.atwood@intel.com>
+From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-[ Upstream commit aee2d33da882d2349ae1d69e4f81f0f341e2ded7 ]
+[ Upstream commit a451b6bb922ede877b141beb09c3d2eb3cc9edfe ]
 
-A new PCI ID for PTL.
+pcf85063_clkout_register_clk() registered the OF clock provider with the
+deprecated of_clk_add_provider() and never removed it, so the provider
+kept pointing at freed data after unbind, leading to a use-after-free the
+next time the device-tree clock was resolved.
 
-Bspec: 72574
+Switch to devm_clk_hw_register() and devm_of_clk_add_hw_provider(): both
+the clock and its OF provider are managed resources now, and the provider
+is torn down before the clock on unbind.
 
-Signed-off-by: Matt Atwood <matthew.s.atwood@intel.com>
-Signed-off-by: Violet Monti <violet.monti@intel.com>
-Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Link: https://patch.msgid.link/20260922165607.129560-2-violet.monti@intel.com
-Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Register the clock on the parent i2c device instead of the rtc device.
+devm_of_clk_add_hw_provider() must use the parent, which owns the
+of_node, and the clkout_hw it points at lives in the driver data
+allocated on the parent. Tying both to the parent releases them together
+on unbind, before the driver data is freed, and keeps their teardown
+ordering guaranteed by a single devres list. Registering the clock on the
+rtc device instead could defer its unregistration past unbind (e.g. while
+a /dev/rtcN fd is open), after clkout_hw has already been freed.
+
+Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+Link: https://patch.msgid.link/20260828164445.3907839-2-alexander.sverdlin@siemens.com
+Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This should go into 7.3.y. It adds one device ID, 0xB0A1, to a Panther
-Lake (PTL) driver that is already fully supported in this tree. Without
-it, machines with that GPU variant have no xe graphics and no i915
-display on 7.3.y.
+**Backport `a451b6bb922ed` to the checked-out v7.3.6 tree.** After the
+PCF85063 driver unbinds, its device-tree clock provider can remain
+registered with a pointer to a freed `struct clk`. The patch removes the
+provider before unregistering the clock and freeing its backing storage.
+It applies cleanly, the affected driver code compiles, and the fix
+stands on its own as patch 1 of 4. [Local driver](/home/sasha/linux-
+cve/drivers/rtc/rtc-pcf85063.c:498) · [Upstream patch](https://patch.msg
+id.link/20260828164445.3907839-2-alexander.sverdlin@siemens.com)
 
-## Phase 1: Commit message
-- **1.1** Subsystem `drm/xe/ptl`. Verb "Add". Claimed intent: add one
-  new PTL PCI ID.
-- **1.2** Tags:
-  - SoB: Matt Atwood, Violet Monti, Rodrigo Vivi.
-  - Reviewed-by: Rodrigo Vivi, who is the xe maintainer who merged it.
-  - Link:
-    patch.msgid.link/20260922165607.129560-2-violet.monti@intel.com
-  - Bspec: 72574
-  - There are no Reported-by, Fixes, or Cc: stable tags, and none were
-    expected.
-- **1.3** The body says only "A new PCI ID for PTL". Without the ID, a
-  PTL part with device 0xB0A1 does not bind to the driver.
-- **1.4** This is not a hidden bug fix. It falls under the device-ID
-  exception.
+### Phase 1 — Commit message
 
-## Phase 2: Diff
-- **2.1** One file, `include/drm/intel/pciids.h`, +1/-0, inside the
-  `INTEL_PTL_IDS()` macro.
-- **2.2** Before the patch, 0xB0A1 is in no ID table. After it, the
-  macro expands 0xB0A1 into every table that uses `INTEL_PTL_IDS`:
-  - `xe_pci.c:533` (`ptl_desc`)
-  - `intel_display_device.c:1514` (i915/xe display, `ptl_desc`)
-  - `vfio/pci/xe/main.c:580`
-- **2.3** Category: hardware enablement (h), a device ID addition.
-- **2.4** The change is obviously correct and minimal. It can only
-  change behaviour on a system that has a 0x8086:0xB0A1 device.
+- **1.1 Record:** Subsystem `rtc: pcf85063`. Action verb `use`. The
+  subject describes switching CLKOUT to managed OF clock-provider
+  registration.
+- **1.2 Record:** The complete trailers, in order, are `Signed-off-by:
+  Alexander Sverdlin <alexander.sverdlin@siemens.com>`, `Link: https://p
+  atch.msgid.link/20260828164445.3907839-2-
+  alexander.sverdlin@siemens.com`, and `Signed-off-by: Alexandre Belloni
+  <alexandre.belloni@bootlin.com>`. There are no `Fixes`, `Reported-by`,
+  `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers.
+- **1.3 Record:** The author describes an OF provider surviving driver
+  unbind and a later clock lookup using freed data. The message also
+  describes a possible lifetime mismatch between the RTC child and its
+  parent-owned `clkout_hw`. It gives no affected version, crash trace,
+  or runtime test result. The open-file example has a local-tree
+  qualification in Phase 5.
+- **1.4 Record:** The API-conversion subject understates the change. The
+  body explicitly identifies a use-after-free, and the diff adds the
+  missing provider teardown. [Original
+  submission](https://lkml.iu.edu/2608.3/10332.html)
 
-## Phase 3: Git history
-- **3.1** Blame shows the PTL list came from 7e6c0cb33f7c2a (2024-10),
-  16016ade13f691 (2025-01) and 32620e176443bf (2025-09, the WCL split).
-  The list matches upstream exactly.
-- **3.2** There is no Fixes: tag, so there was nothing to follow.
-- **3.3** The patch is standalone and not part of a series. b4 shows
-  only one posting, Matt's v1 from 2026-09-18. Violet resent the same
-  patch on 2026-09-22 to re-run CI.
-- **3.4** Matt Atwood is a regular xe/PTL contributor and wrote the
-  earlier PTL ID table update, 16016ade13f69.
-- **3.5** There are no prerequisites. `ptl_desc` and all three tables
-  that use the macro already exist in this tree.
+### Phase 2 — Diff
 
-## Phase 4: Mailing list
-- **4.1** `b4 dig -a` found a single revision. The applied version
-  (msgid ...-2-violet.monti) has the same diff as Matt's 2026-09-18
-  posting.
-  - Rodrigo first objected to the resend, not to the content. He then
-    gave his Reviewed-by and pushed it.
-  - He later fixed the authorship back to Matt and force-pushed.
-  - Nobody raised a technical concern, and there was no NAK.
-- **4.2** Rodrigo Vivi (xe maintainer) reviewed and merged it.
-- **4.3** There is no bug report. This is hardware enablement.
-- **4.4** The patch is standalone.
-- **4.5** The thread has no stable discussion.
-- CI notes: the "CI.FULL failure" on the resend was unrelated to the ID.
-  Violet said the earlier KUnit failure was also unrelated.
+- **2.1 Record:** One file, `drivers/rtc/rtc-pcf85063.c`, with **10
+  additions and 9 deletions**. Only `pcf85063_clkout_register_clk()`
+  changes.
+- **2.2 Record:** Hunk 1 takes the parent device once and changes the
+  helper’s return type to `int`. Hunk 2 returns `0` after dropping the
+  fixed-clock child reference, preserving that bypass. Hunk 3 registers
+  `clkout_hw` on the parent, stops if registration fails, then adds the
+  managed provider on the same parent. The sole caller continues to
+  ignore the helper’s result, so an optional CLKOUT failure still allows
+  RTC probe to proceed. [Probe call site](/home/sasha/linux-
+  cve/drivers/rtc/rtc-pcf85063.c:622)
+- **2.3 Record:** The bug is an object-lifetime error. The old provider
+  stores the clock pointer without taking ownership of it. Clock
+  unregistration frees that pointer, while the provider entry and its OF
+  node reference survive. The fix puts the provider, hardware clock, and
+  containing allocation on one device’s reverse-order cleanup list.
+  [Provider registration](/home/sasha/linux-cve/drivers/clk/clk.c:5105)
+  · [Clock unregistration](/home/sasha/linux-cve/drivers/clk/clk.c:4659)
+  · [Devres release order](/home/sasha/linux-
+  cve/drivers/base/devres.c:540)
+- **2.4 Record:** The fix is small and preserves the clock operations,
+  rates, name override, and fixed-clock bypass. One compatibility detail
+  merits attention. If the RTC node lacks `#clock-cells`, the managed
+  helper can select its parent’s OF node when that node has `#clock-
+  cells`. None of 29 sampled in-tree board DTs had that property on the
+  RTC’s direct DT parent. [Provider-node selection](/home/sasha/linux-
+  cve/drivers/clk/clk.c:5194)
 
-## Phase 5: Code semantics
-- **5.1** No functions change, only a macro list.
-- **5.2** The macro is used by the xe PCI driver probe table, the
-  display device-ID table and the xe-vfio-pci table.
-- **5.3/5.4** It is reached through PCI enumeration (`xe_pci_probe`) on
-  a system that has the device.
-- **5.5** Other single-ID additions in this header follow the same
-  pattern, for example ccfb15b8158c1 "drm/xe/bmg: Add one additional PCI
-  ID".
+### Phase 3 — Git history
 
-## Phase 6: The local tree
-- **6.1** The tree is v7.3.6.
-  - `ptl_desc` is at `drivers/gpu/drm/xe/xe_pci.c:439`. It has no
-    `.require_force_probe`, so PTL is officially supported here and
-    needs no `force_probe`.
-  - 0xB0A1 appears nowhere in the tree.
-- **6.2** `git apply --check` of aee2d33da882d against this tree applies
-  cleanly. The context lines are identical.
-- **6.3** No equivalent change is already present.
+- **3.1 Record:** Blame and release-tag ancestry separate two dates.
+  `8c229ab6048b7` introduced CLKOUT registration with the unmanaged
+  provider in **v5.7**. `03531606ef4cd` switched registration from the
+  RTC child’s normally null OF node to the bus device’s node in
+  **v5.13**, enabling the stale-provider lookup on the node used today.
+  Both commits are ancestors of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected
+  both originating diffs identified by blame.
+- **3.3 Record:** Intervening changes added the fixed-clock bypass
+  (`4c8a7b80d5f3c`), converted rate determination (`ad853657d7913`), and
+  initialized `clk_init_data` (`5ef3d51a3aaae`). The local driver still
+  has the original teardown defect.
+- **3.4 Record:** Alexander Sverdlin authored this four-patch RTC
+  series. Alexandre Belloni is the listed RTC maintainer and committed
+  the patch. The later patches address alarm interrupt handling, alarm-
+  flag preservation, and 1 Hz update interrupts. [RTC maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:22957)
+- **3.5 Record:** All three required interfaces exist locally:
+  `devm_clk_hw_register()`, `devm_of_clk_add_hw_provider()`, and
+  `of_clk_hw_simple_get()`. Patch 1 uses none of the changes in patches
+  2–4. [Clock provider interfaces](/home/sasha/linux-
+  cve/include/linux/clk-provider.h:1709)
 
-## Phase 7: Subsystem
-- **7.1** DRM xe/i915 Intel GPU driver. Criticality is IMPORTANT: PTL is
-  a current mainstream laptop platform.
-- **7.2** The subsystem is very active, and the PTL ID table has changed
-  several times.
+### Phase 4 — Mailing list
 
-## Phase 8: Impact and risk
-- **8.1** Only systems with the 0xB0A1 PTL variant are affected.
-- **8.2** The effect shows at every boot on that hardware.
-- **8.3** Without the ID, xe does not bind, so there is no GPU
-  acceleration or display through xe. Severity is MEDIUM-HIGH: the
-  hardware is unusable.
-- **8.4** Benefit is high for owners of that hardware. Risk is close to
-  zero: one line in a match table for an already-supported platform.
+- **4.1 Record:** `b4 dig` identified **v3 1/4**, and a subsequent
+  lookup matched its patch ID. The broader update-interrupt work had v1
+  and v2 submissions. V3 split out the lifetime fix. Sashiko’s reply to
+  patch 1 reported no issues, and Belloni’s reply identifies the exact
+  upstream commit. I found no objection, newer revision of patch 1, or
+  stable nomination in the retrieved thread. [V1](https://lkml.rescloud.
+  iu.edu/hypermail/linux/kernel/2608.0/13415.html) ·
+  [V2](https://lists.openwall.net/linux-kernel/2026/08/20/895) · [V3
+  cover letter](https://lists.openwall.net/linux-kernel/2026/08/28/1627)
+  · [Maintainer reply](https://lists.openwall.net/linux-
+  kernel/2026/10/29/1156)
+- **4.2 Record:** `b4 dig -w` listed Alexander Sverdlin, `linux-rtc`,
+  Alexandre Belloni, and `linux-kernel`. Belloni’s sign-off establishes
+  maintainer handling. The patch carries no independent testing or
+  formal human review trailer.
+- **4.3 Record:** The cover letter credits Sashiko with finding the pre-
+  existing bug during review. The earlier discussion specifically
+  identifies the missing provider removal. I found no field crash,
+  sanitizer report, or affected-user count. [Original review
+  discussion](https://lore-kernel.gnuweeb.org/linux-
+  rtc/202608260642.ydlr9qYE-lkp%40intel.com/T/)
+- **4.4 Record:** The cover letter distinguishes this pre-existing use-
+  after-free from the alarm fixes and new interrupt feature. Only the
+  first patch is needed for this backport. [Series
+  description](https://lists.openwall.net/linux-kernel/2026/08/28/1627)
+- **4.5 Record:** Indexed searches found no separate stable-specific
+  rationale or objection. Direct stable-archive queries returned HTTP
+  403, including on retry, so the stable-list history is **unverified**.
 
-## Phase 9: Synthesis
-- **For:**
-  - It is a pure device-ID addition to a driver and platform that are
-    already supported, not under `force_probe`.
-  - The maintainer reviewed it.
-  - It applies cleanly here.
-  - It is one line.
-- **Against:** none found.
-- **Stable rules:**
+### Phase 5 — Code semantics
 
-| Rule | Result |
+- **5.1 Record:** `pcf85063_clkout_register_clk()` is the only modified
+  function.
+- **5.2 Record:** Its sole caller is `pcf85063_probe()` under
+  `CONFIG_COMMON_CLK`. Both `pcf85063_i2c_probe()` and the RV8063 SPI
+  probe call that common function with their bus device. The parent
+  ownership chosen by the patch therefore fits both transports. [I²C
+  call site](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:702) ·
+  [SPI call site](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:772)
+- **5.3 Record:** The parent owns the `devm_kzalloc()` allocation
+  containing `clkout_hw`. The managed provider’s release callback calls
+  `of_clk_del_provider()`, which removes the entry and drops its node
+  reference. The subsequently released clock resource calls
+  `clk_hw_unregister()`. Both operations run while the containing
+  allocation is valid. [Driver allocation](/home/sasha/linux-
+  cve/drivers/rtc/rtc-pcf85063.c:552) · [Managed
+  clock](/home/sasha/linux-cve/drivers/clk/clk.c:4778) · [Provider
+  release](/home/sasha/linux-cve/drivers/clk/clk.c:5183)
+- **5.4 Record:** A device-tree consumer’s `clk_get()` reaches
+  `of_clk_get_hw()`. In the old provider path, `of_clk_src_simple_get()`
+  returns the saved pointer and `__clk_get_hw()` reads `clk->core->hw`.
+  That establishes the stale access after clock teardown. On this
+  checkout, normal RTC removal also calls `cdev_device_del()`, and
+  `device_del()` releases the child’s devres even if an open descriptor
+  retains a reference. **The use-after-free requires no open RTC
+  descriptor.** [Consumer lookup](/home/sasha/linux-
+  cve/drivers/clk/clkdev.c:100) · [Legacy provider
+  lookup](/home/sasha/linux-cve/drivers/clk/clk.c:5349) · [RTC
+  removal](/home/sasha/linux-cve/drivers/rtc/class.c:339) · [Device
+  deletion](/home/sasha/linux-cve/drivers/base/core.c:3982)
+- **5.5 Record:** The local MAX31335 RTC driver uses the same managed
+  clock-then-provider sequence. The local AC100 history also includes
+  `fcf0b58e976e8`, a fix for a clock provider outliving its backing
+  storage in a different RTC driver. [MAX31335
+  registration](/home/sasha/linux-cve/drivers/rtc/rtc-max31335.c:655)
+
+### Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. The old child-owned clock and unmanaged provider are
+  present at lines 527–530. [Local registration](/home/sasha/linux-
+  cve/drivers/rtc/rtc-pcf85063.c:527)
+- **6.2 Record:** The complete local driver blob matches the candidate’s
+  parent blob, `8cb9ffc73f6d9`. `git apply --check --index` succeeded.
+  No adjustment is needed.
+- **6.3 Record:** The path-limited history and current source show no
+  equivalent provider cleanup. The nearby CLKOUT fixes concern rate
+  handling and output control.
+
+### Phase 7 — Subsystem
+
+- **7.1 Record:** **PERIPHERAL** — a device-specific RTC driver exposing
+  a clock through the common clock framework.
+- **7.2 Record:** The last 20 commits under `drivers/rtc/` include fixes
+  for power-off handling, alarms, locking, and clock-resource lifetime.
+  The subsystem is active, and the affected registration code has
+  persisted across releases.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** Exposure is hardware- and configuration-specific. It
+  requires this driver, common-clock support, and successful OF provider
+  registration. The fixed-clock child path skips registration. The
+  checkout’s current `.config` disables the driver, OF, and common
+  clocks, but v7.3.6 supports affected configurations. [Driver
+  Kconfig](/home/sasha/linux-cve/drivers/rtc/Kconfig:1017) · [Fixed-
+  clock bypass](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:505)
+- **8.2 Record:** Unbind leaves the stale entry. A later lookup for that
+  provider reaches the freed clock. Without a later lookup, the provider
+  entry and its node reference still leak. The standard manual unbind
+  attribute is owner-write-only. Trigger frequency and an independent
+  unprivileged route are unverified. [Unbind
+  attribute](/home/sasha/linux-cve/drivers/base/bus.c:251)
+- **8.3 Record:** **HIGH** — verified kernel use-after-free by source
+  inspection. A runtime crash or privilege escalation was not
+  demonstrated.
+- **8.4 Record:** **High benefit for affected configurations, low
+  backport risk.** The change removes a dangling kernel pointer with a
+  single-function fix. Residual uncertainty concerns hardware testing
+  and downstream DT layouts that could exercise the parent-node
+  fallback.
+
+### Phase 9 — Synthesis
+
+- **9.1 Record:** The decisive evidence is the surviving provider, the
+  verified lookup of its freed clock, and the cleanly applicable
+  ownership fix. The limitations are narrow hardware exposure,
+  incomplete stable-archive visibility, and the absence of an on-device
+  teardown test.
+- **9.2 Record:** The six requested stable criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Reverse release order verified
+  in source. The patched driver object compiled, and five focused tests
+  of the patched helper passed with mocked registration calls. |
+  | Fixes a real bug | PASS | A registered provider retains a clock
+  pointer after `clk_unregister()` frees it. |
+  | Important issue | PASS | A subsequent lookup can read freed kernel
+  memory. |
+  | Small and contained | PASS | One helper, one file, +10/−9. |
+  | No new feature or API | PASS | Uses existing internal clock
+  interfaces and preserves the optional CLKOUT probe behavior. |
+  | Applies to this tree | PASS | Identical preimage and successful
+  indexed apply check. |
+
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  memory-safety fix.
+- **9.4 Record:** Recommend taking `a451b6bb922ed` alone for this
+  checkout.
+
+### Verification
+
+| Phase | Actions and results |
 |---|---|
-| 1. Obviously correct | PASS |
-| 2. Real user impact (hardware enablement) | PASS |
-| 3. Important (device-ID exception) | PASS |
-| 4. Small: 1 line | PASS |
-| 5. No new feature or API | PASS |
-| 6. Applies to this tree | PASS |
-
-- **Exception category:** device ID added to an existing driver.
-
-## Verification
-- [Phase 1] Read the tags in upstream commit aee2d33da882d (in
-  origin/master and linux-next): Reviewed-by and SoB from Rodrigo Vivi,
-  Link to the violet.monti msgid, no Reported-by.
-- [Phase 2] The diff is +1 line in `INTEL_PTL_IDS`. `grep INTEL_PTL_IDS`
-  found 3 users: xe_pci.c:533, intel_display_device.c:1514,
-  vfio/pci/xe/main.c:580.
-- [Phase 3] `git blame` on lines 880-883 shows the PTL list from
-  7e6c0cb33f7c2a, 16016ade13f691 and 32620e176443bf. `git describe
-  --contains` gives drm-next-2026-10-21.
-- [Phase 4] `b4 dig -a`: one revision, v1 from 2026-09-18. I fetched the
-  thread with lei (9 messages) and read every human reply: Rodrigo's
-  Reviewed-by, his push, and the authorship correction. There was no NAK
-  and no stable discussion.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `ptl_desc` has no
-  `require_force_probe`. `grep 0xB0A1` finds nothing in include/,
-  drivers/gpu or drivers/vfio. `git apply --check` succeeds.
-- UNVERIFIED: which SKU 0xB0A1 is and how many shipping systems use it.
-  Bspec 72574 is Intel-internal. This does not change the decision,
-  because device-ID additions qualify under the exception regardless.
+| 1 | Located the upstream commit with a file-limited subject search.
+`git show` verified the author, committer, message, and complete
+trailers. |
+| 2 | Inspected the three diff hunks, `--numstat`, helper, and caller.
+`git diff --check` and `checkpatch.pl` reported no issues. |
+| 3 | Ran line-range blame, inspected both originating commits, and
+checked ancestry against `HEAD` and the release boundaries. File-limited
+and author-limited logs verified the intervening changes and series
+order. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the 11-message thread
+and checked earlier submissions, the original report, and Belloni’s
+reply. Some lore requests returned 503 or 403. The retrieved thread
+verified patch review, while separate stable-list discussion remains
+unverified. |
+| 5 | With no semcode tool available, used `git grep` and direct source
+reads across RTC, CCF, devres, device core, and character-device code.
+Verified both bus callers, the legacy lookup, release order, RTC child
+deletion, and sibling-driver precedent. |
+| 6 | Matched `git describe HEAD`, the Makefile version, and the driver
+blob. Checked recent file history and ran `git apply --check --index`
+successfully. The driver worktree was left unchanged. |
+| 7 | Read `MAINTAINERS`, driver Kconfig and Makefile entries, and the
+last 20 path-limited RTC commits. |
+| 8 | Checked the binding, config guards, unbind permissions, and
+provider-node selection. Compiled 29 sample board DTs covering the 29
+RTC-compatible source declarations found. None of those RTC nodes or
+their direct DT parents declared `#clock-cells`. Downstream DTs and
+deployment frequency remain unverified. |
+| 9 | Built the patched object against local v7.3.6 headers with the
+clock, OF, and bus paths enabled for the compile. `nm` confirmed
+references to the managed helpers. Five host-side tests covered
+registration ownership and order, name override, clock failure, provider
+failure, and the fixed-child bypass. These tests used mocks. Hardware
+teardown was not exercised. |
 
 **YES**
 
- include/drm/intel/pciids.h | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/rtc/rtc-pcf85063.c | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/include/drm/intel/pciids.h b/include/drm/intel/pciids.h
-index dff389b56eb3b..32c88a690ad82 100644
---- a/include/drm/intel/pciids.h
-+++ b/include/drm/intel/pciids.h
-@@ -880,6 +880,7 @@
- 	MACRO__(0xB08F, ## __VA_ARGS__), \
- 	MACRO__(0xB090, ## __VA_ARGS__), \
- 	MACRO__(0xB0A0, ## __VA_ARGS__), \
-+	MACRO__(0xB0A1, ## __VA_ARGS__), \
- 	MACRO__(0xB0B0, ## __VA_ARGS__)
+diff --git a/drivers/rtc/rtc-pcf85063.c b/drivers/rtc/rtc-pcf85063.c
+index 8cb9ffc73f6d9..ac9ab1c376c0b 100644
+--- a/drivers/rtc/rtc-pcf85063.c
++++ b/drivers/rtc/rtc-pcf85063.c
+@@ -495,12 +495,13 @@ static const struct clk_ops pcf85063_clkout_ops = {
+ 	.set_rate = pcf85063_clkout_set_rate,
+ };
  
- /* WCL */
+-static struct clk *pcf85063_clkout_register_clk(struct pcf85063 *pcf85063)
++static int pcf85063_clkout_register_clk(struct pcf85063 *pcf85063)
+ {
+-	struct clk *clk;
++	struct device *dev = pcf85063->rtc->dev.parent;
+ 	struct clk_init_data init = {};
+-	struct device_node *node = pcf85063->rtc->dev.parent->of_node;
++	struct device_node *node = dev->of_node;
+ 	struct device_node *fixed_clock;
++	int ret;
+ 
+ 	fixed_clock = of_get_child_by_name(node, "clock");
+ 	if (fixed_clock) {
+@@ -510,7 +511,7 @@ static struct clk *pcf85063_clkout_register_clk(struct pcf85063 *pcf85063)
+ 		 * registered automatically when being referenced.
+ 		 */
+ 		of_node_put(fixed_clock);
+-		return NULL;
++		return 0;
+ 	}
+ 
+ 	init.name = "pcf85063-clkout";
+@@ -524,12 +525,12 @@ static struct clk *pcf85063_clkout_register_clk(struct pcf85063 *pcf85063)
+ 	of_property_read_string(node, "clock-output-names", &init.name);
+ 
+ 	/* register the clock */
+-	clk = devm_clk_register(&pcf85063->rtc->dev, &pcf85063->clkout_hw);
+-
+-	if (!IS_ERR(clk))
+-		of_clk_add_provider(node, of_clk_src_simple_get, clk);
++	ret = devm_clk_hw_register(dev, &pcf85063->clkout_hw);
++	if (ret)
++		return ret;
+ 
+-	return clk;
++	return devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get,
++					   &pcf85063->clkout_hw);
+ }
+ #endif
+ 
 -- 
 2.53.0
 
