@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873572;
-	b=riwTEpa/QrXNgkZuX1inf1ieXVBH6nEGQ2+ivLz1gUUYXbfrNsPgEczoMUHvd+mdNOCi
-	 Tu3i7Ro9eO4woBprPwNGy3yA8gCTBHh7ZLyTad9oqIuzyhZm5jrWnf1uzVDmpFqNWmHMO
-	 9EN7E9xW1hfvTy4gnfMTidy0j5R3E1CAVV4CLThmQP/JcrA5dXpVPp40pYKllESqdJxz0
-	 MZsl7W0i8clFolhERe4He2FY2hebwMcXUkoCOwJlyYskMLrHuVd7ijaeEU76r6YSjUUOJ
-	 oAaGujh0aOTVduAitTGqd1MLINPQxv2rcFZai0KKvbClFo98G1X7ySIXUWjGrsWn2ew==
+	t=1797873568;
+	b=uze/Dz1QN8Xy74Nb6u7MjOe+iaBGVRCBnDq6EcioecGHJGiVWL732Yuna+wpGR1ZRP67
+	 2f5DbyZouFKtPpRLb3R64/c1YybsQOqoJBRAoxRIxjQczkTJG6T5YpxQm7ilpRB9r8G/Y
+	 mEYrFYW74syjZ1aPIblQ5oQpm1ukBf+p1gFk3iYCgOO8H/wNhA97pQugizIbSaO2+DiLp
+	 nZNLjb41Vb9eoSB0P8a+1THKUTLb0ZjBw2LhHPKyoFa+g+78Gjvg1/gah3kctd3o2gkF0
+	 hTxTOwV1q/voX5h26Dd/4ZRlEIQnnl13qBYsr8fZeSAVYzmqqekD1c9TAMUCAtZBfPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873568;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=wvqy9VKeNlKU7DTinGkbSiOlxw4OR5zn65ms4WracTk=;
-	b=cvXrnhg/rvFaO2klzwUFTDBVopwfy6ZyZYyoH6yI0ovdkfYn1ouMp7vQDQVTnBzPEGan
-	 S9Iteh3PJ5AS+8kg3lYtRcahK0DFceJodixVJhsnc6GexlEKmHLJGTLynyC7B2K2UMsDD
-	 uIlbH3Sk1MpV8vc80Na1zV3NG+6MeO17B/WDHadB/lSQVbe7q+ynoESKr+xkyijfxsB3T
-	 eBAtne5UWLvM08i9hoYKUekAF3wiD/qTalI2tDjiPAoNph814JXBLMX7vGLzrrMyDq0cR
-	 cXKf4t3egNROz63XpQ8ufGskfGb6mcwl//jNK82fQVX+IEJdHYxm9oHOQMGItfecxsA==
+	bh=olc8gHw/3qTjaqEn3gHJy8DBZlK97aiN3U2WGaTi5YY=;
+	b=iCG9Rieib3URa73qCuH9v4gYhcwdoxFxbfmGNDPJImWaNGAEeP+JehY7lNAdbQrYcTXu
+	 cDw3jQPfjZHSFN12EWZerIysFHuchxdbkR1/c1ZlzBXQP0WBh488uUt7eVR6ZtGENCNI/
+	 3eENYckELIJAdwx0jp6sUBVajche1Wge2EHfYGybGDLHXHKj/3+4PLDrv6lsGSUSmUSB8
+	 WqEetY4cDKvs0jBWSgEHXM/gWyc91MCc9YNKQyfzVkBOgil7Dh/9V32amdwpMDgOWiPhr
+	 sXb/uu1xJ7Tlh5iCFDqEhAFcyOVX8kH/dK5bT0VdiIpEt39MyNtGq036pxR/q3q8W5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJoDoKc9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0DrI6jn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2716606CB9E;
-	Mon, 21 Dec 2026 17:19:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB59606CBA0;
+	Mon, 21 Dec 2026 17:19:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJoDoKc9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 483F81F000DB;
-	Mon, 21 Dec 2026 17:19:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0DrI6jn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E7CD1F008B3;
+	Mon, 21 Dec 2026 17:19:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873572;
-	bh=wvqy9VKeNlKU7DTinGkbSiOlxw4OR5zn65ms4WracTk=;
+	s=k20260515; t=1797873568;
+	bh=olc8gHw/3qTjaqEn3gHJy8DBZlK97aiN3U2WGaTi5YY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gJoDoKc9/LIlOA5yyYuXlT3+d+5wgeBfQ+QR1K0A7+D65lGn+/+ByGcIV6ld8jI07
-	 mVF4YhkdW/VJZ8I9/fwakHFOMzafafj1DAlukNA1HJb4AFZaaEjZM4NPNBeyaRVwJo
-	 MoqX3WFnSz4UoU4bl0CL2bJxPFaQ0FLt8PuekwJVPdUteldGOfq2qWpKCJB88yuKqX
-	 nI/p+O1gAJddB5tVqjVgh2gLmJMMS2ozImOAea5Wu07q0Jna1/r7dr40Q2Bd30bC8E
-	 Vp9gGXAmVzKhgu+tgI6Nl6/ZcDI3WcWDK91ueY3KgtY3LcvUSnd2D+Us/ALq/RXRIi
-	 n2D3SFI6Ww4Ow==
+	b=W0DrI6jnpFRPPJxErnfBY/Gwr4lX6BiHNThtCY2jSrRsBRRb/Y63Rkm7VB3889gbi
+	 HcL3+2fgeCDwRPQxzOzUGPLLcsvx3DtBfp7iHGyUvwNuWUTlGU2a+di+lH5T2SpRpH
+	 dBpTNRJMaDPrKWvQdPNwSUe1sLjJ9c/6TPJDhY8GJvOpkQa+YB5iKOXrq6nRYdEK2f
+	 rXBh7P+RpOjLYOhzDL5tGhZ9t4usp9n5FTHGsaYr1kXbjLne2aWGFUwwoqc+GURFPk
+	 1dbTN5jO1nIyD4NZLwzmnGXLhZ/fyJNgZWSuksMe+TR5mpJqqjHOIqpiInpa5Xo1nP
+	 5CCxv4Y3rmK1A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rosen Penev <rosenp@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	leoyang.li@nxp.com,
-	zw@zh-kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	dmaengine@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	corbet@lwn.net,
+	alsa-devel@alsa-project.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: fsldma: fix kernel-doc param names to match function signatures
-Date: Mon, 21 Dec 2026 11:51:56 -0500
-Message-ID: <20261221171316.1184659-201-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] docs: sound: hdspm: clean up driver doc.
+Date: Mon, 21 Dec 2026 11:51:54 -0500
+Message-ID: <20261221171316.1184659-199-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,337 +73,576 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit eb18901d481971c4ee938f59b0256ee8f02e0ce7 ]
+[ Upstream commit 4d4bc656580bcc448f8e6d6b3b3a903120eb29bb ]
 
-Fix kernel-doc warnings where the documented parameter names
-(@chan) no longer match the actual function signatures (@dchan),
-and add the missing @cookie and @txstate parameters to
-fsl_tx_status.
+Do some overall document cleanups:
 
-Assisted-by: opencode:big-pickle
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260910202453.47887-1-rosenp@gmail.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+- add driver name for clarification
+- fix some punctuation issues
+- correct some capitalization
+- correct some grammar
+- convert a few words from German to English
+- eliminate double use of "note:"
+- unindent Precise Pointer bullets so that they are not part of the Hint
+- drop precise_ptr documentation since it has been modified to be
+  "always on"
+
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Link: https://patch.msgid.link/20260914195806.1544938-1-rdunlap@infradead.org
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `eb18901d48197` to the checked-out **Linux v7.3.6** tree. Its
-copy of `drivers/dma/fsldma.c` exactly matches the candidate’s preimage.
-The patch removes **10 distinct kernel-doc parameter warnings** and
-changes the strict checker’s exit status from **3 to 0**. It applies
-cleanly, changes only comments, and qualifies under the documentation-
-fix exception.
+Backport `4d4bc656580b` to the checked-out **Linux v7.3.6** tree under
+the documentation exception. The HDSPM card guide tells users they can
+set `precise_ptr`, but the local driver has no such module parameter.
+Following the guide during module loading produces an unknown-parameter
+warning and leaves pointer behavior unchanged. The patch removes that
+advice, applies cleanly, and passes a standalone Sphinx build. [Card
+guide](/home/sasha/linux-cve/Documentation/sound/cards/hdspm.rst:355) ·
+[Driver parameters](/home/sasha/linux-cve/sound/pci/rme9652/hdspm.c:147)
+· [Module loader](/home/sasha/linux-cve/kernel/module/main.c:3377)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `dmaengine: fsldma`, action `fix`. The
-  stated intent is to make four kernel-doc comments agree with their
-  function signatures.
-- **1.2 Record:** The complete trailers are `Assisted-by: opencode:big-
-  pickle`, `Signed-off-by: Rosen Penev <rosenp@gmail.com>`, `Reviewed-
-  by: Frank Li <Frank.Li@nxp.com>`, `Link:
-  https://patch.msgid.link/20260910202453.47887-1-rosenp@gmail.com`, and
-  `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. There is no `Fixes`,
-  `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer.
-  [Original submission](https://patch.msgid.link/20260910202453.47887-1-
-  rosenp@gmail.com)
-- **1.3 Record:** Four comments document `chan` where the formal
-  parameter is `dchan`. The status callback also omits `cookie` and
-  `txstate`. The reported symptom is kernel-doc warnings. The message
-  gives no affected release, crash trace, or runtime symptom.
-- **1.4 Record:** The fix is explicit. Inspection of every changed line
-  found only kernel-doc parameter entries.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `docs: sound: hdspm`. Action **clean up**. The stated
+intent is to correct the driver guide and remove obsolete pointer
+configuration instructions. |
+| 1.2 | Complete trailers, in order: `Signed-off-by: Randy Dunlap
+<rdunlap@infradead.org>`, `Link: https://patch.msgid.link/20260914195806
+.1544938-1-rdunlap@infradead.org`, `Signed-off-by: Takashi Iwai
+<tiwai@suse.de>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
+`Reviewed-by`, `Acked-by`, or stable `Cc` trailers. |
+| 1.3 | The body describes an obsolete switch, editorial corrections,
+and a translation. It gives no affected release, crash, reproducer, or
+user report. Its “always on” explanation is too broad for this checkout.
+The local implementation selects the calculation by card type. |
+| 1.4 | The cleanup includes a factual fix. The guide gives an option
+name, type, and enable/disable instructions for a setting the driver no
+longer registers. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** One file, `drivers/dma/fsldma.c`, with **6 insertions
-  and 4 deletions** across four comment blocks. No function body or
-  declaration changes. [Driver source](</home/sasha/linux-
-  cve/drivers/dma/fsldma.c:683>)
-- **2.2 Record:** The allocation, free, and issue-pending hunks each
-  replace `@chan` with `@dchan`. The `fsl_tx_status` hunk makes the same
-  replacement and adds `@cookie` and `@txstate`. All four edits affect
-  documentation processing only.
-- **2.3 Record:** Each name mismatch produces two distinct diagnostics:
-  an undocumented `dchan` and an excess `chan`. The two missing status
-  arguments produce one each, accounting for all ten.
-- **2.4 Record:** Every replacement matches the local declaration. The
-  patched file passes `scripts/kernel-doc -none -Werror`. The edits are
-  confined to the reported problem and present negligible runtime
-  regression risk.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `Documentation/sound/cards/hdspm.rst`, with **40
+insertions and 69 deletions**. No functions, driver code, build files,
+or interfaces change. |
+| 2.2 | By original hunk start: **6** adds the module name and edits the
+introduction. **18, 29** correct channel and sample-format wording.
+**67** deletes the two-mode pointer explanation, hint, and on/off
+bullets. **104, 112, 127, 145, 165, 179** edit controller, latency,
+clock, sync, and TX descriptions. **200, 222** translate or standardize
+Safe Mode wording. **240, 250, 280, 315** edit mixer, line-out,
+external-rate, and status text. **352** deletes the `precise_ptr`
+parameter entry and edits the monitoring note. **375** normalizes the
+final note directive and wording. |
+| 2.3 | The defect is a mismatch between the documented configuration
+and the driver. The final diff deletes the pointer bullets entirely. The
+commit message’s reference to unindenting them describes v1. |
+| 2.4 | The substantive deletion is correct across the driver’s card
+types. The revised guide also avoids repeating the overly broad “always
+on” claim. Runtime regression risk is negligible. The remaining edits
+are largely editorial. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `173acc7ce8538` introduced the driver in **v2.6.25**
-  with channel comments that already named the wrong variable and a
-  status callback that omitted `cookie`. `a1c0331901806` established the
-  current `@chan`/`dchan` spelling in **v2.6.34**. `0793448187643`
-  introduced `fsl_tx_status` and its undocumented `txstate` argument in
-  **v2.6.35**. All three commits are ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target. The three contributing
-  changes above were identified from blame and checked against their
-  actual diffs.
-- **3.3 Record:** Recent file history includes allocation-helper
-  conversions `bf4afc53b77ae` and `69050f8d6d075` and DMA-mask
-  correction `00ff4d68a9ae4`. The four mismatches persist at `HEAD`. The
-  mailing-list series history is relevant to provenance, but none of its
-  other patches is required here.
-- **3.4 Record:** Rosen Penev is a recurring DMAengine contributor. The
-  author-filtered history includes `fsl_raid` and `mv_xor` changes
-  around the submission date. Local `MAINTAINERS` lists Zhang Wei for
-  this driver, Vinod Koul as DMAengine maintainer, and Frank Li as
-  DMAengine reviewer. [Driver maintainership](</home/sasha/linux-
-  cve/MAINTAINERS:10379>) · [DMAengine
-  maintainership](</home/sasha/linux-cve/MAINTAINERS:7700>)
-- **3.5 Record:** The candidate references no prerequisite commit. The
-  patch uses only parameter names already present locally, and the
-  unmodified upstream diff passes `git apply --check`.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame and the original text trace the pointer instructions to
+`5470440a2a1f`, first released in v2.6.13. They became stale when
+`0dca1793063c` removed the parameter, first released in v2.6.39.
+`c79b5bb0a36f` later converted the guide to reStructuredText. |
+| 3.2 | There is no `Fixes` target. The driver history independently
+identifies `0dca1793063c`, whose diff deletes both
+`module_param_array(precise_ptr, …)` and the driver’s configurable
+branch. It is an ancestor of local `HEAD`. |
+| 3.3 | The reStructuredText conversion is the only commit in local
+`HEAD` history for the current guide path. A relevant driver follow-up,
+`483cee77d2be`, introduced the card-specific pointer calculation still
+present here. |
+| 3.4 | `MAINTAINERS` lists Randy Dunlap as a documentation reviewer.
+His sound documentation history includes a TAS675x build-warning fix
+(`e82c19d6a508`) and a sound-card heading fix (`1e9eb5c09076`). Takashi
+Iwai is a listed sound maintainer. |
+| 3.5 | The fix is standalone. Both the parameter removal and the later
+card-specific implementation are ancestors of this checkout. No
+prerequisite cherry-pick is needed. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list research
 
-- **4.1 Record:** `b4 dig` matched the September 10 standalone
-  `[PATCHv2]` by patch ID. Its revision search also found the June v1,
-  v3, and v4 series. The retrieved v3 and v4 postings contain this fix
-  as patch 15/15. The v1 message identified by `b4` concerns a different
-  change. In June, Frank Li reviewed the documentation fix and asked
-  that it appear first so it could be picked independently. In
-  September, Vinod Koul confirmed the standalone patch’s upstream commit
-  ID. The retrieved patch-specific replies contain no objection or
-  explicit stable nomination. [Frank Li’s
-  review](https://lore.kernel.org/dmaengine/airYBcTxaSuCMIhj@lizhi-
-  Precision-Tower-5810/) · [September
-  submission](https://lists.openwall.net/linux-kernel/2026/09/10/2798) ·
-  [Maintainer reply](https://lists.openwall.net/linux-
-  kernel/2026/09/15/2708)
-- **4.2 Record:** `b4 dig -w` lists Rosen Penev, Zhang Wei, Vinod Koul,
-  Frank Li, and the `dmaengine`, `linuxppc-dev`, and `linux-kernel`
-  lists. Frank Li supplied the review. [Submission
-  headers](https://lists.openwall.net/linux-kernel/2026/09/10/2798)
-- **4.3 Record:** The `Link` identifies the patch submission. It
-  describes the warnings directly. No separate bug report or affected-
-  user count was identified. [Original submission](https://patch.msgid.l
-  ink/20260910202453.47887-1-rosenp@gmail.com)
-- **4.4 Record:** The earlier series included driver lifecycle and
-  resource-management changes. The author explicitly recorded that the
-  September revision split this fix from the series. The exact preimage
-  match and local apply check independently establish that it stands
-  alone. [June series](https://lists.openwall.net/linux-
-  kernel/2026/06/11/177) · [Standalone
-  revision](https://lists.openwall.net/linux-kernel/2026/09/10/2798)
-- **4.5 Record:** No stable-specific rationale surfaced in the
-  accessible results. Direct stable-archive searches returned access or
-  retrieval errors, so the existence of a separate stable-list
-  discussion is **unverified**.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` found v2 by author and subject after its patch-ID
+search returned a server error. On v1, Dunlap asked whether the option
+existed. Iwai identified `0dca1793063c` and asked him to clean up the
+obsolete instructions. Dunlap did so in v2. Applying the archived v2
+produced exactly the committed file blob. [v1
+discussion](https://lore.kernel.org/all/87cxufombl.wl-tiwai@suse.de/) ·
+[v2 submission](https://lore.kernel.org/all/20260914195806.1544938-1-
+rdunlap@infradead.org/) |
+| 4.2 | `b4 dig -w` identified Jonathan Corbet, Shuah Khan, Jaroslav
+Kysela, Takashi Iwai, and the `linux-kernel`, `linux-doc`, and `linux-
+sound` lists. The v2 headers confirm the same recipients. Iwai replied
+to v2 confirming upstream application. [Maintainer
+reply](https://lore.kernel.org/all/87mrtggikn.wl-tiwai@suse.de/) |
+| 4.3 | The commit link leads to the patch submission. The retrieved
+threads contain the author’s observation and maintainer confirmation.
+They provide no independent user report or affected-user count. |
+| 4.4 | The archive shows two revisions of a single patch. `b4 dig -a`
+listed only v1, but the v2 submission, reply, and matching result blob
+establish which revision was committed. Neither thread contains a NAK or
+a stable nomination. |
+| 4.5 | A separate stable-list discussion is **unverified**. Direct
+stable archive searches returned HTTP 403, including on retry, and an
+indexed search returned no results. This did not affect the verdict. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The four documented functions are
-  `fsl_dma_alloc_chan_resources`, `fsl_dma_free_chan_resources`,
-  `fsl_dma_memcpy_issue_pending`, and `fsl_tx_status`.
-- **5.2 Record:** `fsldma_of_probe` installs all four as DMAengine
-  callbacks. `dma_chan_get` and `dma_chan_put` dispatch allocation and
-  release. Pending work is dispatched through `dma_async_issue_pending`,
-  `dma_issue_pending_all`, and `dma_run_dependencies`. Status is queried
-  through `dmaengine_tx_status` and `dma_async_is_tx_complete`.
-  [Callback registration](</home/sasha/linux-
-  cve/drivers/dma/fsldma.c:1245>) · [DMAengine core](</home/sasha/linux-
-  cve/drivers/dma/dmaengine.c:477>) · [DMAengine
-  wrappers](</home/sasha/linux-cve/include/linux/dmaengine.h:1375>)
-- **5.3 Record:** Allocation calls `dma_pool_create`. Release cleans
-  descriptors and destroys the pool. Issue-pending calls
-  `fsl_chan_xfer_ld_queue` under `desc_lock`. Status passes `dchan`,
-  `cookie`, and `txstate` to `dma_cookie_status` and can clean
-  descriptors before querying again. These bodies confirm the meaning of
-  the documented arguments. [Allocation](</home/sasha/linux-
-  cve/drivers/dma/fsldma.c:690>) · [Release](</home/sasha/linux-
-  cve/drivers/dma/fsldma.c:743>) · [Issue and
-  status](</home/sasha/linux-cve/drivers/dma/fsldma.c:878>)
-- **5.4 Record:** The diagnostic path is Kbuild’s optional extra-warning
-  check, or a direct userspace invocation of kernel-doc, parsing the
-  driver source. It requires neither a syscall into the driver nor
-  Freescale hardware. [Kbuild checker](</home/sasha/linux-
-  cve/scripts/Makefile.build:170>) · [Compile rule](</home/sasha/linux-
-  cve/scripts/Makefile.lib:270>)
-- **5.5 Record:** Nearby `fsldma_free_desc_list` correctly documents its
-  actual `chan` argument. The full-file checker found no parameter
-  warnings after the patch. With `-Wall`, four distinct return-value
-  documentation warnings persist outside the parameter corrections.
-  [Sibling function](</home/sasha/linux-cve/drivers/dma/fsldma.c:715>)
+| Step | Record: |
+|---|---|
+| 5.1 | No functions are modified. The relevant implementation for
+checking the documentation is `hdspm_hw_pointer()`. |
+| 5.2 | Its callers include the ALSA PCM pointer callback, the running-
+stream reset path, and the MADI and AES32 proc readers. The driver
+registers the PCM callback for both playback and capture. |
+| 5.3 | `hdspm_hw_pointer()` reads the status register through
+`hdspm_read()`. RayDAT and AIO use `HDSPM_BufferPositionMask` and
+convert bytes to samples. The default branch uses `HDSPM_BufferID` to
+select zero or one period. Neither branch consults a user setting.
+[Pointer implementation](/home/sasha/linux-
+cve/sound/pci/rme9652/hdspm.c:1466) |
+| 5.4 | The user-visible path is module loading. `parse_args()` checks
+the module’s registered parameters. For `precise_ptr`, the unknown-
+parameter handler warns, ignores the argument, and returns success. The
+option cannot select a pointer mode. [Argument
+parser](/home/sasha/linux-cve/kernel/params.c:117) · [Loader call
+site](/home/sasha/linux-cve/kernel/module/main.c:3560) |
+| 5.5 | The general ALSA configuration guide separately advertises
+`precise_ptr` for `snd-hdspm`. The candidate also leaves
+`line_outs_monitor` and `enable_monitor` in the card guide, although the
+driver registers neither. The correction is useful but partial. [General
+ALSA guide](/home/sasha/linux-cve/Documentation/sound/alsa-
+configuration.rst:1159) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The Makefile independently reports `7.3.6`. The
-  incorrect entries are present at lines 684, 741, 876, and 889.
-  [Version](</home/sasha/linux-cve/Makefile:2>) · [First affected
-  comment](</home/sasha/linux-cve/drivers/dma/fsldma.c:684>)
-- **6.2 Record:** **Clean apply.** Local `HEAD` and the candidate’s
-  parent both use file blob `22d62d958abd9`. `git apply --check
-  --verbose` accepted the upstream patch. No backport adjustment is
-  needed.
-- **6.3 Record:** A path-limited history search found no equivalent
-  correction. The local preimage and reproduced diagnostics directly
-  confirm the issue persists.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
+The guide advertises pointer selection at lines 70–93 and 355–360. The
+driver registers only `index`, `id`, and `enable`. |
+| 6.2 | **Clean apply.** The local guide and the upstream parent have
+the identical blob `5373e51ed076f`. `git apply --check --index`
+succeeded without adjustments. |
+| 6.3 | The local file still contains both obsolete passages, and the
+path-limited history shows no equivalent correction. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL**, specific to the Freescale Elo
-  DMAengine driver. `CONFIG_FSL_DMA` selects `fsldma.o` and depends on
-  `FSL_SOC`. [Kconfig](</home/sasha/linux-cve/drivers/dma/Kconfig:207>)
-  · [Driver Makefile](</home/sasha/linux-cve/drivers/dma/Makefile:36>)
-- **7.2 Record:** The last 20 local `drivers/dma/` changes show active
-  subsystem maintenance, including `ste_dma40` fixes. The most recent
-  local change to `fsldma.c` itself dates to February 2026. Blame
-  establishes the much greater age of these particular comments.
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** in impact. This is the ALSA guide for a specific
+RME PCI audio driver. Its audience is people configuring or maintaining
+`snd-hdspm`. [Driver Kconfig](/home/sasha/linux-
+cve/sound/pci/Kconfig:625) |
+| 7.2 | The sound documentation and `rme9652` driver directory both have
+recent activity in local history, including an HDSPM PCI ID addition.
+The card guide itself has had no local edit since its 2016 conversion. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The direct beneficiaries are people reading or
-  validating this driver’s documentation and builders running kernel-doc
-  checks on this file.
-- **8.2 Record:** Parsing the source reproduced the warnings
-  deterministically as an ordinary user. Kbuild invokes this check for
-  in-tree sources with extra warnings enabled and accepts checker flags
-  through `KDOCFLAGS`. [Kbuild rule](</home/sasha/linux-
-  cve/scripts/Makefile.build:170>) · [KDOCFLAGS
-  documentation](</home/sasha/linux-
-  cve/Documentation/kbuild/kbuild.rst:180>)
-- **8.3 Record:** **LOW severity.** The ordinary checker exits
-  successfully while reporting ten distinct parameter warnings. With
-  `-Werror`, the same file fails with exit status 3. The patched file is
-  silent and exits 0 in both modes. No runtime failure is claimed.
-- **8.4 Record:** The benefit is narrow and demonstrated: accurate
-  parameter documentation and a passing strict check. Regression risk is
-  negligible because all ten changed lines are inside comments. That
-  trade-off favors inclusion under the requested documentation
-  exception.
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is readers of this card guide,
+particularly administrators configuring `CONFIG_SND_HDSPM=m`. |
+| 8.2 | The concrete trigger is passing the documented option when
+loading the module. Direct module loading requires `CAP_SYS_MODULE`. No
+race or special timing is involved. The frequency of users following the
+advice is unknown. |
+| 8.3 | **LOW severity.** The requested setting has no effect and
+generates a warning. The review established no crash, data loss, or
+audio failure attributable to this documentation defect. |
+| 8.4 | **Modest benefit, negligible runtime risk.** The patch removes
+an instruction that cannot work. Its main costs are the volume of
+accompanying copyedits and the conflicting advice left in the general
+guide. |
 
 ### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for inclusion is the reproduced strict-check
-  failure, verified correction, subsystem review, exact file match, and
-  lack of dependencies. The limiting factor is low severity for ordinary
-  builds and deployed kernels. A separate stable-list discussion and a
-  full kernel build were not verified. Neither is needed to establish
-  the measured documentation defect.
-- **9.2 Record:** The six requested criteria evaluate as follows. The
-  local rules require user benefit and exclude trivial edits without it.
-  The strict-check result supplies a concrete benefit here. [Local
-  stable rules](</home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8>)
+**9.1 Record:** The case for backporting is the verified configuration
+error, the sound maintainer’s request to correct it, the exact local
+preimage, and successful rendering. The case against is low severity,
+two guides that will still disagree, and a diff exceeding the local
+stable rules’ 100-line limit. User incidence and separate stable-list
+discussion remain unverified.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Entries match the
-  declarations. The before/after checker test passes. |
-  | Fixes a real bug affecting users | PASS | Ten distinct diagnostics
-  reproduced, including a failing strict check. |
-  | Important operational issue | FAIL | Low-severity documentation
-  defect. No crash, corruption, or runtime malfunction identified. |
-  | Small and contained | PASS | One file, four comments, +6/−4. |
-  | No new feature or API | PASS | Every edited line is a comment. |
-  | Applies to the local tree | PASS | Identical preimage and successful
-  apply check. |
+**9.2 Record:**
 
-- **9.3 Record:** **Documentation correction.** The user’s stated
-  exception covers incorrect comments. The measured strict-check
-  improvement gives this correction value beyond wording alone.
-- **9.4 Record:** The technical evidence supports backporting the
-  standalone patch to v7.3.6 as written.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Driver source confirms the
+option is absent. The patched page built with Sphinx warnings treated as
+errors, and the rendered HTML omits the option. |
+| Fixes a real user-facing bug | PASS | The local guide instructs users
+to set an option the module loader ignores. |
+| Fixes an important runtime issue | FAIL | The verified consequence is
+ineffective configuration and a warning. |
+| Small and contained | FAIL | Scope is one guide, but 109 changed lines
+exceed the checkout’s 100-line limit even before context. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10) |
+| Introduces no feature or API | PASS | The entire diff is
+reStructuredText. |
+| Applies to this tree | PASS | Exact preimage match and successful
+indexed apply check. |
+
+**9.3 Record:** The requested **documentation-fix exception** applies.
+Removing a nonexistent configuration option gives this patch a concrete
+benefit beyond spelling and formatting.
+
+**9.4 Record:** For v7.3.6, that correction warrants the backport under
+the stated exception. The hardware-specific implementation also makes
+the final patch’s choice to remove the switch description technically
+sound.
 
 ### Verification
 
-| Phase | Actions performed and results |
-|---|---|
-| 1 | Checked the repository root, Makefile, `HEAD`, and project-memory
-location. The matching project has no `memory/` directory. Initial
-sandbox commands could not start because `/tmp` had exhausted its
-inodes. Read-only retries succeeded. A path-limited search on `master`
-returned no match and the `linus/master` ref was unavailable. Named
-release and origin refs identified `eb18901d48197`; its message and
-trailers match the supplied candidate. |
-| 2 | Inspected the commit stat, blob diff, all four hunks, and adjacent
-declarations. Confirmed +6/−4 in one file. The candidate passed the diff
-whitespace check. |
-| 3 | Ran bounded line-range blame, inspected the three historical
-changes, and checked ancestry against `HEAD` and adjacent release tags.
-Examined the last 20 file changes, path-limited subject searches, ten
-author-filtered DMAengine commits, and the two maintainer entries. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Checked the submission, June
-review, September reply, and original recipients using b4 and archive
-copies. Some direct web and b4 fetches failed. A b4 library query
-initially lacked configuration and succeeded after initialization.
-Direct stable-list and mirror queries did not yield a verifiable result.
-|
-| 5 | Semcode was unavailable. Used source searches and function-body
-reads to trace callback registration, dispatch, callees, the neighboring
-comment, and Kbuild’s checker invocation. |
-| 6 | Compared the working file, `HEAD` blob, and candidate-parent blob.
-Ran the upstream diff through `git apply --check --verbose`. Confirmed
-the working driver file was unchanged after the tests. |
-| 7 | Read the driver Kconfig and Makefile entries and compared path-
-limited driver and subsystem histories. |
-| 8 | Ran the local checker on the working source and a temporary copy
-of the exact candidate blob. `-none` returned 0 before and after, with
-ten distinct parameter diagnostics before and zero after. `-none
--Werror` changed from 3 to 0. The checker printed each diagnostic twice.
-With `-Wall`, four distinct return-value warnings persisted. |
-| 9 | Read the checkout’s stable rules and assessed all six requested
-criteria against the diff, checker output, and apply test. No full
-kernel build or hardware test was performed. |
+- **Phase 1.** Checked the repository root, detached `HEAD`, release
+  tag, and Makefile version. Located the upstream commit with a path-
+  limited subject search and read its full message and trailers. The
+  matching project directory had no memory directory.
+- **Phase 2.** Inspected the full commit diff, hunk headers, numeric
+  diffstat, and before/after blobs. `git diff --check` passed. The
+  standard three-line-context diff contains 261 hunk-body lines.
+- **Phase 3.** Ran line-limited blame on the guide and pointer helper,
+  inspected the original guide, searched `hdspm.c` history for
+  `precise_ptr`, and read the removal and hardware follow-up commits.
+  Release-tag and `HEAD` ancestry checks established the dates of
+  applicability. Path-limited file and author histories and
+  `MAINTAINERS` established authorship and subsystem roles.
+- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes.
+  Direct web opens failed, but the Lore mbox endpoints returned the
+  three-message v1 thread and two-message v2 thread. Applied both
+  archived patches to temporary copies of the local file. Only v2
+  produced the committed blob `deba922679422`. Separate stable-list
+  searches remained inconclusive.
+- **Phase 5.** Searched the local source and guides for the option,
+  pointer helper, callers, PCM registration, and monitoring parameters.
+  Read the register-access helper, module parameter parser, unknown-
+  argument callback, and dynamic-debug fallback to verify how the loader
+  handles the option.
+- **Phase 6.** Compared `HEAD`, working-file, and upstream-parent blob
+  IDs. Checked the candidate with `git apply --check --index`, searched
+  local file history for an equivalent fix, and confirmed the guide
+  remained unmodified.
+- **Phase 7.** Read the sound and documentation maintainer entries,
+  driver Kconfig and Makefile, and card-guide index. Inspected the last
+  20 path-limited commits for sound documentation and the driver
+  directory.
+- **Phase 8.** Checked the module-load capability gate and warning path.
+  Severity is based on source inspection. No hardware or module-load
+  test was performed, and the retrieved discussions give no incidence
+  data.
+- **Phase 9.** Read the checked-out stable rules and built both page
+  versions independently with `sphinx-build -W`. Both passed. The
+  rendered candidate names `snd-hdspm` and omits `precise_ptr`. This was
+  a standalone page test.
 
 **YES**
 
- drivers/dma/fsldma.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ Documentation/sound/cards/hdspm.rst | 109 ++++++++++------------------
+ 1 file changed, 40 insertions(+), 69 deletions(-)
 
-diff --git a/drivers/dma/fsldma.c b/drivers/dma/fsldma.c
-index 22d62d958abd9..6ce0e5668dc2a 100644
---- a/drivers/dma/fsldma.c
-+++ b/drivers/dma/fsldma.c
-@@ -681,7 +681,7 @@ static void fsldma_cleanup_descriptors(struct fsldma_chan *chan)
+diff --git a/Documentation/sound/cards/hdspm.rst b/Documentation/sound/cards/hdspm.rst
+index 5373e51ed076f..deba922679422 100644
+--- a/Documentation/sound/cards/hdspm.rst
++++ b/Documentation/sound/cards/hdspm.rst
+@@ -6,9 +6,11 @@ Software Interface ALSA-DSP MADI Driver
  
- /**
-  * fsl_dma_alloc_chan_resources - Allocate resources for DMA channel.
-- * @chan : Freescale DMA channel
-+ * @dchan : Freescale DMA channel
-  *
-  * This function will create a dma pool for descriptor allocation.
-  *
-@@ -738,7 +738,7 @@ static void fsldma_free_desc_list_reverse(struct fsldma_chan *chan,
+ 2004 - winfried ritsch
  
- /**
-  * fsl_dma_free_chan_resources - Free all resources of the channel.
-- * @chan : Freescale DMA channel
-+ * @dchan : Freescale DMA channel
-  */
- static void fsl_dma_free_chan_resources(struct dma_chan *dchan)
- {
-@@ -873,7 +873,7 @@ static int fsl_dma_device_config(struct dma_chan *dchan,
++driver name - snd-hdspm
++
  
- /**
-  * fsl_dma_memcpy_issue_pending - Issue the DMA start command
-- * @chan : Freescale DMA channel
-+ * @dchan : Freescale DMA channel
-  */
- static void fsl_dma_memcpy_issue_pending(struct dma_chan *dchan)
- {
-@@ -886,7 +886,9 @@ static void fsl_dma_memcpy_issue_pending(struct dma_chan *dchan)
+ Full functionality has been added to the driver. Since some of
+-the Controls and startup-options  are ALSA-Standard and only the
++the Controls and startup options are ALSA-Standard, only the
+ special Controls are described and discussed below.
  
- /**
-  * fsl_tx_status - Determine the DMA status
-- * @chan : Freescale DMA channel
-+ * @dchan : Freescale DMA channel
-+ * @cookie : DMA transaction identifier
-+ * @txstate : DMA transaction state
-  */
- static enum dma_status fsl_tx_status(struct dma_chan *dchan,
- 					dma_cookie_t cookie,
+ 
+@@ -18,7 +20,7 @@ Hardware functionality
+ Audio transmission
+ ------------------
+ 
+-* number of channels --  depends on transmission mode
++* number of channels -- depends on transmission mode
+ 
+ 		The number of channels chosen is from 1..Nmax. The reason to
+ 		use for a lower number of channels is only resource allocation,
+@@ -29,29 +31,29 @@ Audio transmission
+ * Single Speed -- 1..64 channels 
+ 
+ .. note::
+-		 (Note: Choosing the 56channel mode for transmission or as
++		 Choosing the 56-channel mode for transmission or as
+ 		 receiver, only 56 are transmitted/received over the MADI, but
+ 		 all 64 channels are available for the mixer, so channel count
+-		 for the driver)
++		 for the driver.
+ 
+ * Double Speed -- 1..32 channels
+ 
+ .. note::
+-		 Note: Choosing the 56-channel mode for
+-		 transmission/receive-mode , only 28 are transmitted/received
++		 Choosing the 56-channel mode for
++		 transmission/receive-mode, only 28 are transmitted/received
+ 		 over the MADI, but all 32 channels are available for the mixer,
+-		 so channel count for the driver
++		 so channel count for the driver.
+ 
+ 
+ * Quad Speed -- 1..16 channels 
+ 
+ .. note::
+ 		 Choosing the 56-channel mode for
+-		 transmission/receive-mode , only 14 are transmitted/received
++		 transmission/receive-mode, only 14 are transmitted/received
+ 		 over the MADI, but all 16 channels are available for the mixer,
+-		 so channel count for the driver
++		 so channel count for the driver.
+ 
+-* Format -- signed 32 Bit Little Endian (SNDRV_PCM_FMTBIT_S32_LE)
++* Format -- signed 32-bit Little Endian (SNDRV_PCM_FMTBIT_S32_LE)
+ 
+ * Sample Rates --
+ 
+@@ -67,30 +69,6 @@ Audio transmission
+ 
+ * fragments -- 2
+ 
+-* Hardware-pointer -- 2 Modi
+-
+-
+-		 The Card supports the readout of the actual Buffer-pointer,
+-		 where DMA reads/writes. Since of the bulk mode of PCI it is only
+-		 64 Byte accurate. SO it is not really usable for the
+-		 ALSA-mid-level functions (here the buffer-ID gives a better
+-		 result), but if MMAP is used by the application. Therefore it
+-		 can be configured at load-time with the parameter
+-		 precise-pointer.
+-
+-
+-.. hint::
+-		 (Hint: Experimenting I found that the pointer is maximum 64 to
+-		 large never to small. So if you subtract 64 you always have a
+-		 safe pointer for writing, which is used on this mode inside
+-		 ALSA. In theory now you can get now a latency as low as 16
+-		 Samples, which is a quarter of the interrupt possibilities.)
+-
+-   * Precise Pointer -- off
+-					interrupt used for pointer-calculation
+-				
+-   * Precise Pointer -- on
+-					hardware pointer used.
+ 
+ Controller
+ ----------
+@@ -104,7 +82,7 @@ hwdep-interface.
+ Also all 128+256 Peak and RMS-Meter can be accessed via the
+ hwdep-interface. Since it could be a performance problem always
+ copying and converting Peak and RMS-Levels even if you just need
+-one, I decided to export the hardware structure, so that of
++one, I decided to export the hardware structure, so that if
+ needed some driver-guru can implement a memory-mapping of mixer
+ or peak-meters over ioctl, or also to do only copying and no
+ conversion. A test-application shows the usage of the controller.
+@@ -112,9 +90,9 @@ conversion. A test-application shows the usage of the controller.
+ * Latency Controls --- not implemented !!!
+ 
+ .. note::
+-	   Note: Within the windows-driver the latency is accessible of a
+-	   control-panel, but buffer-sizes are controlled with ALSA from
+-	   hwparams-calls and should not be changed in run-state, I did not
++	   Within the Windows driver the latency is accessible via
++	   Control Panel, but buffer sizes are controlled with ALSA from
++	   hwparams calls and should not be changed in run-state. I did not
+ 	   implement it here.
+ 
+ 
+@@ -127,12 +105,12 @@ conversion. A test-application shows the usage of the controller.
+   * Values -- "Master" "Slave"
+ 
+ .. note::
+-		  !!!! This is a hardware-function but is in conflict with the
+-		  Clock-source controller, which is a kind of ALSA-standard. I
++		  !!!! This is a hardware function but is in conflict with the
++		  Clock-source controller, which is a kind of ALSA-standard. It
+ 		  makes sense to set the card to a special mode (master at some
+-		  frequency or slave), since even not using an Audio-application
++		  frequency or slave), since even not using an Audio application
+ 		  a studio should have working synchronisations setup. So use
+-		  Clock-source-controller instead !!!!
++		  Clock-source controller instead !!!!
+ 
+ * Clock Source  
+ 
+@@ -145,11 +123,11 @@ conversion. A test-application shows the usage of the controller.
+     "Internal 96.0 kHz"
+ 
+ 		 Choose between Master at a specific Frequency and so also the
+-		 Speed-mode or Slave (Autosync). Also see  "Preferred Sync Ref"
++		 Speed-mode or Slave (Autosync). Also see "Preferred Sync Ref".
+ 
+ .. warning::
+-       !!!! This is no pure hardware function but was implemented by
+-       ALSA by some ALSA-drivers before, so I use it also. !!!
++       !!!! This is not a pure hardware function but was implemented by
++       ALSA by some ALSA drivers before, so I use it also. !!!
+ 
+ 
+ * Preferred Sync Ref
+@@ -165,7 +143,7 @@ conversion. A test-application shows the usage of the controller.
+ 		 chosen. If it is not available another is used if possible.
+ 
+ .. note::
+-		 Note: Since MADI has a much higher bit-rate than word-clock, the
++		 Since MADI has a much higher bit-rate than word-clock, the
+ 		 card should synchronise better in MADI Mode. But since the
+ 		 RME-PLL is very good, there are almost no problems with
+ 		 word-clock too. I never found a difference.
+@@ -179,12 +157,12 @@ conversion. A test-application shows the usage of the controller.
+ 
+   * Values -- 0 1
+ 
+-		 Using 64-channel-modus (1) or 56-channel-modus for
++		 Using 64-channel mode (1) or 56-channel mode for
+ 		 MADI-transmission (0).
+ 
+ 
+ .. note::
+-		 Note: This control is for output only. Input-mode is detected
++		 This control is for output only. Input mode is detected
+ 		 automatically from hardware sending MADI.
+ 
+ 
+@@ -200,7 +178,7 @@ conversion. A test-application shows the usage of the controller.
+ 		 Don't use to lower 5 Audio-bits on AES as additional Bits.
+         
+ 
+-* Safe Mode oder Auto Input
++* Safe Mode or Auto Input
+ 
+   * Name -- "Safe Mode"
+ 
+@@ -222,7 +200,7 @@ conversion. A test-application shows the usage of the controller.
+   * Values -- optical coaxial
+ 
+ 
+-		 Choosing the Input, optical or coaxial. If Safe-mode is active,
++		 Choosing the Input, optical or coaxial. If Safe mode is active,
+ 		 this is the preferred Input.
+ 
+ Mixer
+@@ -240,7 +218,7 @@ Mixer
+ 		 Here as a first value the channel-index is taken to get/set the
+ 		 corresponding mixer channel, where 0-63 are the input to output
+ 		 fader and 64-127 the playback to outputs fader. Value 0
+-		 is channel muted 0 and 32768 an amplification of  1.
++		 is channel muted 0 and 32768 an amplification of 1.
+ 
+ * Chn 1-64
+ 
+@@ -250,14 +228,14 @@ Mixer
+ 
+ * Line Out
+ 
+-  * Name  -- "Line Out"
++  * Name -- "Line Out"
+ 
+   * Access -- Read Write
+ 
+   * Values -- 0 1
+ 
+ 		 Switching on and off the analog out, which has nothing to do
+-		 with mixing or routing. the analog outs reflects channel 63,64.
++		 with mixing or routing. The analog outs reflects channel 63,64.
+ 
+ 
+ Information (only read access)
+@@ -280,7 +258,7 @@ Information (only read access)
+ 
+ 
+ 		 Should be "Autosync Rate", but Name used is
+-		 ALSA-Scheme. External Sample frequency liked used on Autosync is
++		 ALSA-Scheme. External Sample frequency like used on Autosync is
+ 		 reported.
+ 
+ 
+@@ -315,19 +293,19 @@ Information (only read access)
+ 
+ 		 Sync-Reference is either "WordClock", "MADI" or none.
+ 
+-* RX 64ch --- noch nicht implementiert
++* RX 64ch --- not yet implemented
+ 
+-       MADI-Receiver is in 64 channel mode oder 56 channel mode.
++       MADI-Receiver is in 64-channel mode or 56-channel mode.
+ 
+ 
+-* AB_inp   --- not tested 
++* AB_inp --- not tested
+ 
+ 		 Used input for Auto-Input.
+ 
+ 
+ * actual Buffer Position --- not implemented
+ 
+-	   !!! this is a ALSA internal function, so no control is used !!!
++	   !!! This is an ALSA internal function, so no control is used !!!
+ 
+ 
+ 
+@@ -352,22 +330,15 @@ Calling Parameter
+ 
+      note: ALSA-standard
+ 
+-* precise_ptr int array (min = 1, max = 8)
+-
+-     Enable precise pointer, or disable.
+-
+-.. note::
+-     note: Use only when the application supports this (which is a special case).
+-
+ * line_outs_monitor int array (min = 1, max = 8)
+ 
+      Send playback streams to analog outs by default.
+ 
+ .. note::
+-	  note: each playback channel is mixed to the same numbered output
++	  Each playback channel is mixed to the same numbered output
+ 	  channel (routed). This is against the ALSA-convention, where all
+ 	  channels have to be muted on after loading the driver, but was
+-	  used before on other cards, so i historically use it again)
++	  used before on other cards, so I historically use it again.
+ 
+ 
+ 
+@@ -375,5 +346,5 @@ Calling Parameter
+ 
+      Enable Analog Out on Channel 63/64 by default.
+ 
+-.. note ::
+-      note: here the analog output is enabled (but not routed).
++.. note::
++      Here the analog output is enabled (but not routed).
 -- 
 2.53.0
 
