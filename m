@@ -1,67 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874075;
-	b=uYQufyvB24b733+SXBrgrQKgKA60Cl5JBV5R7TcnXJsMtdlaYkML/qRW2GlvweV0FZdO
-	 FFY+gCvXKIDas0Dx7RVko/S0eCR5Zx2T66DYtkzeEYaD55hx4yRftJiASbL1Etr8Yp3Wq
-	 jKvXo415Wz1xsU1uIEFf4g/FqQ3Sq9dHchCaIwH3xUM0kYve+5W+YXv1oP9a6ZSFwT+JR
-	 Agv5kZDALhDgSe5jdJnYx+DNDB+eOBHO6Z/jTCGR5h2CxHMzQpQTG+8ZkvbwxTBavSofO
-	 lD6KsdhUSTnfX5u9HevIH9qCtpHjVFPGf6hB2SJLJZ+ShdSZiGgvCG7lcVL3j9CWlxg==
+	t=1797874078;
+	b=owPGuwqqVBQhPc6sXvBeNMHSLdA+K/MaTTql66020u8cf1x0XYJYUNQfx1a2J3Dk90H3
+	 RkQk0+B3OK0J+StyyoEECsEA1VSoiGi5kfzPBBLrhz6hdtzClXHNpbFifWavV7t/wkv9F
+	 +n0AYheDNSZxELxRQ3E6jwxC7PPvTGinNBYN70Vg5d6waNwhTyd9aM9RGB9SHA1woXuiP
+	 6c2IAoD7FhyyS5B+Tnrhmas25ulJR6seDVseIqwScLxC2pbOza6Y9C11V77En23A8dxW9
+	 UVmYaFaFRLtkBe4IYijOGsyp/471uLoHx1rHftofVonaodObkM0yWIa+sE8HWDCteGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874078;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=JnPwoTHlBrenU/TwwRikTn/5ZPdjhGI+4NwpiUHK12Y=;
-	b=Gu+J8cUV/JMtBI3dkEy+XvdDzeoehGhlVE7Le8bc+MrEVIoACMcZ+pRc8qtH5zekJw7M
-	 sh2DMnN9KzBlPIWVw9BOAMt4/kORQ8ElnPFBUl0pRiVBU9AisPY5vlHSIRv05toNs6DYH
-	 gTQVGt0xYFbUFAYAo2P3Ivkgv7C4O8AwRB/Q5ygN74XsoV5iGBi49ttQXCm2gEWa08xTe
-	 qm67fMcA4JoGlOqWx4WS+WcVHwPb/8BXOYCYxRAFDPdC+596DG5qR+SQCuGqBDr9X4PhO
-	 /SpFGwNNp/ejcF5sSf29gVp1jXOSvhJsResrvmCPMJ7HdsiRjzSzPmH1WNMwpbXaKyg==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=bYFJr3DHmxikxG5rnFZTez5zHMza5ln5QZ3EiMoUBoU=;
+	b=FHZCFtAbS3Ruvih2fJQHtLDzo5QvpOwmABsc0jt3+vmQn/DUJyO+KYWGQM03Cr+Jk35P
+	 EL+iulrdWW2lZQBRKGV7DyYIY6NyC+45mvSFUl6R4fKmvNMMIjkhw0R1cgNGUQSAUEt8V
+	 68PGnzFcwXLu3k7Hh96nPZVwxo0YzMEAQ4S1OFgiAN6x3uCp7Bq4ShcNECigCvbs+Ni9r
+	 w6W3CuV2J8TDfn2uBTdFNvhvsPfJuRJf/RpMUwruQEZEM8RO0uAL2pOsuP9cvf54s70V/
+	 fZKZDiPOMBUBZFg+TzkPi6RDak6PAgZ6KK6J0UFWuukUu+tdaMoMzpZN4y65LLNOVkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qw5LWoLZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q6hYsMg/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2848860768BA;
-	Mon, 21 Dec 2026 17:27:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D3A460E0E59;
+	Mon, 21 Dec 2026 17:27:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qw5LWoLZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB5D31F000D9;
-	Mon, 21 Dec 2026 17:27:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6hYsMg/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1438A1F000D9;
+	Mon, 21 Dec 2026 17:27:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874074;
-	bh=JnPwoTHlBrenU/TwwRikTn/5ZPdjhGI+4NwpiUHK12Y=;
+	s=k20260515; t=1797874078;
+	bh=bYFJr3DHmxikxG5rnFZTez5zHMza5ln5QZ3EiMoUBoU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Qw5LWoLZYO8BtU6RdSg00Lr0a3hpvIVRlYZI0dm0PWcoB9CYGXsxft6EfOfvXatOD
-	 pRewWkmipRxbdj9sbaAa9fAR8Pf7Nb4qTgAUf798ealGGPCh7O+Stci1i5h1vyTc8Q
-	 GA+evW7AlCj1esJWqbvQ3V0J7su/JgxW2c/VjRlNvxYQKonPBHmClGJ0MqdxLZXy93
-	 NhFZdfRWDIFfhssjyzbmij6K87EFQk+OZV/pmjyaDdQp/hPOU99O0TCCIYdc491/MC
-	 7uDlzm9iMXbMBBbfvOuqo5CTB6ufAvjN86blDmjGI+Rpu0Lwjk8+NivO5Cjaqrztll
-	 5lO5TTiVpBkrA==
+	b=Q6hYsMg/gyTBVHlj4xKbCBB0TpECNBH35ZhtQH7BZ11BV2o16hN3BmYDTFW/2+yeM
+	 wmrqiHYLTHT2RPNqtjVMJNHleEG+uPazBdU1J9jMiQvUBL7/IlraSGv1ZbecCl1Ddt
+	 bgQICrrqwI9+dCrHXi/MSeKk/KktJf/4VrZu02oXU2Q1V66JgU+KgKvoZarTIRLg07
+	 pJKeYgLlXzYrJ7vc/yugG+ugRyrlg8IMc4UJ2V13d7PwVN8xPoFJF5ghv7eIEJ4lwM
+	 LK+HgHyCcb4p1LS4JaauFfeayy1qXz5MYSIRut+6+ygvNSUDnCp0IdeHOLgm9T31Hw
+	 SZw1E7VeLmFZw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sridevi Arvindekar <sridevi.arvindekar@amd.com>,
-	Dillon Varone <dillon.varone@amd.com>,
-	Tom Chung <chiahsuan.chung@amd.com>,
-	Daniel Wheeler <daniel.wheeler@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Kim Wooseok <5mghybrid@khu.ac.kr>,
+	Nicolai Buchwitz <nb@tipi-net.de>,
+	=?UTF-8?q?Th=C3=A9o=20Lebrun?= <theo.lebrun@bootlin.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	harry.wentland@amd.com,
-	sunpeng.li@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	nicolas.ferre@microchip.com,
+	claudiu.beznea@microchip.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix audio test errors
-Date: Mon, 21 Dec 2026 11:56:20 -0500
-Message-ID: <20261221171316.1184659-465-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: macb: Enable RX timestamping for specific PTPv1 filters
+Date: Mon, 21 Dec 2026 11:56:22 -0500
+Message-ID: <20261221171316.1184659-467-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,382 +70,352 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sridevi Arvindekar <sridevi.arvindekar@amd.com>
+From: Kim Wooseok <5mghybrid@khu.ac.kr>
 
-[ Upstream commit 41eca7350d8a253d82f43086fa26a3aedc28dda2 ]
+[ Upstream commit 059a5a238c22c11e29e55fe6908e4b73cb763ad5 ]
 
-[Why/How]
-Use appropriate audio register fields.
+Selecting a PTPv1 Sync or Delay_Req filter in gem_set_hwtst() returns
+success, but leaves rx_bd_control at its initial value of
+TSTAMP_DISABLED. The requested filter therefore appears to have been
+applied, even though received packets have no hardware timestamps.
 
-Reviewed-by: Dillon Varone <dillon.varone@amd.com>
-Signed-off-by: Sridevi Arvindekar <sridevi.arvindekar@amd.com>
-Signed-off-by: Tom Chung <chiahsuan.chung@amd.com>
-Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+The PTPv1 event case already enables timestamping for all frames, so
+use that path for Sync and Delay_Req as well. This enables timestamping
+for both requests and returns HWTSTAMP_FILTER_ALL to tell the caller
+which filter was actually applied.
+
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
+Reviewed-by: Théo Lebrun <theo.lebrun@bootlin.com>
+Tested-by: Nicolai Buchwitz <nb@tipi-net.de>
+Signed-off-by: Kim Wooseok <5mghybrid@khu.ac.kr>
+Link: https://patch.msgid.link/20260923-macb-hwtstamp-rework-v2-2-75c909b2676d@khu.ac.kr
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The DCN 6.0 HPO DisplayPort audio path never turns on the audio packet
-generator clock. This tree is Linux 7.3.6, the buggy tables are present,
-and the two-line correction matches the DCN 4.2 programming already used
-here.
+Backport `059a5a238c22` to the checked-out **Linux v7.3.6** tree. The
+driver accepts two PTPv1 receive filters, reports success, and programs
+the hardware with RX timestamping disabled. The author reproduced that
+failure on a Raspberry Pi 5. I verified that the upstream change applies
+cleanly with a three-way merge and that the resulting driver object
+builds. Neither neighboring commit in the series is required.
 
-## Phase 1: Commit message forensics
+## Verification
 
-**Step 1.1**
-Record: [drm/amd/display] [Fix] [audio test errors on DCN 6.0 by
-selecting the DCN 4.2 HPO DP stream-encoder shift/mask list]
+### Phase 1 · Commit message
 
-**Step 1.2**
-Record:
-- Reviewed-by: Dillon Varone <dillon.varone@amd.com>
-- Signed-off-by: Sridevi Arvindekar <sridevi.arvindekar@amd.com>
-  (author)
-- Signed-off-by: Tom Chung <chiahsuan.chung@amd.com> (display
-  maintainer)
-- Tested-by: Daniel Wheeler <daniel.wheeler@amd.com> (added when the
-  patch was applied; not on the original mailing-list copy)
-- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
-  maintainer)
-- No Fixes:, Reported-by:, Link:, or Cc: stable. That absence is
-  expected for this review. Sasha Levin’s sign-off is ignored.
+- **1.1 Record:** The subject prefix is `net: macb:` and the action verb
+  is `Enable`. The claimed intent is to supply hardware RX timestamps
+  for the existing PTPv1 Sync and Delay_Req filters.
+- **1.2 Record:** `git show` confirmed the following trailers. The
+  commit message has no `Fixes:`, `Reported-by:`, `Acked-by:`, or stable
+  `Cc:` trailer. The original submission’s `Fixes:` target is verified
+  in step 3.2. [Original
+  submission](https://patch.msgid.link/20260923-macb-hwtstamp-
+  rework-v2-2-75c909b2676d@khu.ac.kr)
 
-**Step 1.3**
-Record: The body only says “Use appropriate audio register fields.”
-There is no stack trace, no version range, and no user report. The
-failure mode named in the subject is audio test errors. The mechanism is
-the register-field list used to program HPO DP audio.
+  | Trailer | Value |
+  |---|---|
+  | `Reviewed-by` | Nicolai Buchwitz `<nb@tipi-net.de>` |
+  | `Reviewed-by` | Théo Lebrun `<theo.lebrun@bootlin.com>` |
+  | `Tested-by` | Nicolai Buchwitz `<nb@tipi-net.de>` |
+  | `Signed-off-by` | Kim Wooseok `<5mghybrid@khu.ac.kr>` |
+  | `Link` | [September 23 netdev
+  submission](https://patch.msgid.link/20260923-macb-hwtstamp-
+  rework-v2-2-75c909b2676d@khu.ac.kr) |
+  | `Signed-off-by` | Jakub Kicinski `<kuba@kernel.org>` |
 
-**Step 1.4**
-Record: This is a bug fix stated as a fix. It is not cleanup language
-hiding a change. It points the DCN 6.0 tables at the field list that
-includes `DP_STREAM_ENC_APG_CLOCK_EN`.
+- **1.3 Record:** The body describes a successful configuration request
+  followed by received packets with no hardware timestamps. It
+  identifies the cause as two `break` statements that leave
+  `rx_bd_control` at `TSTAMP_DISABLED`. The body specifies no affected
+  release. The packet test appears in the mailing-list discussion.
+- **1.4 Record:** The word *Enable* understates the defect. Both filter
+  values already exist in the UAPI, pass core validation, and have
+  explicit cases in the local driver. Applications can already request
+  them and receive a false confirmation. [UAPI filter
+  definitions](/home/sasha/linux-
+  cve/include/uapi/linux/net_tstamp.h:160) · [Core
+  validation](/home/sasha/linux-cve/net/core/dev_ioctl.c:214)
 
-## Phase 2: Diff analysis
+### Phase 2 · Diff
 
-**Step 2.1**
-Record: One file,
-`drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c`, two
-lines replaced. Functions are the static initializers `hpo_dp_se_shift`
-and `hpo_dp_se_mask`. Scope is a single-file surgical change.
+- **2.1 Record:** `git show --numstat` reports one file,
+  `drivers/net/ethernet/cadence/macb_ptp.c`, with **2 additions and 4
+  deletions**. Both hunks change `gem_set_hwtst()`.
+- **2.2 Record:** The first hunk removes the two cases that immediately
+  exit the RX switch. The second places their labels above
+  `HWTSTAMP_FILTER_PTP_V1_L4_EVENT` and `HWTSTAMP_FILTER_ALL`. On the
+  successful configuration path, both requests now select
+  `TSTAMP_ALL_FRAMES` and report `HWTSTAMP_FILTER_ALL`. [Local switch
+  and register-programming call](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb_ptp.c:438)
+- **2.3 Record:** This is a configuration correctness bug. The local
+  setter caches the requested filter, writes the disabled RX mode
+  through `gem_ptp_set_ts_mode()`, and returns zero. The getter then
+  returns that cached configuration. This accounts for both the missing
+  timestamp and the misleading readback. [Register writer and
+  getter](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb_ptp.c:377)
+- **2.4 Record:** The fix reuses the driver’s existing all-frame mode
+  and changes only which arm handles these two inputs. The broader
+  filter is intentional. The timestamping API permits a driver to
+  timestamp a superset of the requested packets and requires it to
+  report the effective filter. [Timestamping
+  contract](/home/sasha/linux-
+  cve/Documentation/networking/timestamping.rst:559)
 
-**Step 2.2**
-Record: Both hunks switch `DCN3_1_HPO_DP_STREAM_ENC_MASK_SH_LIST` to
-`DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST` for the shift and the mask. The
-DCN 4.2 list is the DCN 3.1 list plus one designated initializer:
+### Phase 3 · Git history
 
-```214:216:drivers/gpu/drm/amd/display/dc/hpo/dcn31/dcn31_hpo_dp_stream_
-encoder.h
-#define DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST(mask_sh)\
-        DCN3_1_HPO_DP_STREAM_ENC_MASK_SH_LIST(mask_sh),\
-        SE_SF(DP_STREAM_ENC0_DP_STREAM_ENC_AUDIO_CONTROL,
-DP_STREAM_ENC_APG_CLOCK_EN, mask_sh)
-```
+- **3.1 Record:** `git blame -L 438,465` attributes both empty cases and
+  the working all-frame fallback to `ab91f0a9b5f4` (`net: macb: Add
+  hardware PTP support`). Ancestry checks found that commit in
+  `v4.13-rc1` and local `HEAD`, and outside `v4.12`. The defect dates to
+  the v4.13 development cycle.
+- **3.2 Record:** The posted v2 patch names `ab91f0a9b5f4` in `Fixes:`.
+  I inspected its diff and the subsequent path-limited history. The
+  introducing commit added the disabled initializer and both empty cases
+  together. Both cases survive in this checkout. [Posted
+  patch](https://patch.msgid.link/20260923-macb-hwtstamp-
+  rework-v2-2-75c909b2676d@khu.ac.kr)
+- **3.3 Record:** The last 20 local file commits include `202cb220026e`
+  converting the setter to `ndo_hwtstamp_set`, `e1406330d70e` changing
+  PTP initialization order, and `9ca4ba2425918` fixing timestamp read
+  ordering. Inspection of the current switch confirms those changes left
+  the two empty cases in place.
+- **3.4 Record:** The author-filtered Cadence history showed Kim
+  Wooseok’s three commits in this upstream series and no earlier commit
+  by that author in the local Cadence history searched. The local
+  `MAINTAINERS` file names reviewer Théo Lebrun as the MACB maintainer
+  and signatory Jakub Kicinski as a networking-driver maintainer. [MACB
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:4304) · [Networking
+  drivers](/home/sasha/linux-cve/MAINTAINERS:18896)
+- **3.5 Record:** The upstream parent, `381cb968fa89`, reworks
+  validation, locking, and register writes. It is outside local `HEAD`.
+  The next commit, `7ca3702d40d9`, clears stale `SRTSM` state when
+  leaving PTPv2. Inspection of all three diffs and the standalone
+  application test in step 6.2 establish that neither is a prerequisite
+  for the two case-label moves.
 
-`SE_SF` is a designated initializer (`.field_name =
-reg__field__SHIFT/MASK`), so the extra member lands on
-`DP_STREAM_ENC_APG_CLOCK_EN`. Before the change that member stays 0
-because it is omitted from a static const initializer. After the change
-it is shift 8 / mask `0x100`, which is the value in
-`dcn_6_0_0_sh_mask.h`.
+### Phase 4 · Mailing-list evidence
 
-**Step 2.3**
-Record: Logic/correctness fix for hardware register programming.
-`dcn31_hpo_dp_stream_enc_audio_setup()` only enables the APG clock when
-the mask is non-zero:
+- **4.1 Record:** `b4 dig -c 059a5a238c22` matched the v2 submission by
+  exact patch ID. `b4 dig -a` identified net-next v1 on September 22 and
+  v2 on September 23. The archive also contains a September 11 `net`
+  resend. V2 was the latest matching revision found. Both reviewers
+  endorsed this patch. Lebrun’s objection concerned a separate TX-off
+  patch, which the author dropped in v2. [V1 review](https://lore.kernel
+  .org/netdev/DLM2T3FD87GC.2VFTTSYAIPXOR@bootlin.com/) · [V2 cover
+  letter and revision
+  notes](https://lore.kernel.org/netdev/20260923-macb-hwtstamp-
+  rework-v2-0-75c909b2676d@khu.ac.kr/)
+- **4.2 Record:** `b4 dig -w` and the original headers confirm that
+  netdev, linux-kernel, MACB maintainer Lebrun, MACB reviewer Conor
+  Dooley, original PTP author Rafal Ozieblo, Richard Cochran, Nicolai
+  Buchwitz, and the networking maintainers were included. Buchwitz also
+  identified his independent test platform as a Raspberry Pi CM5.
+  [Series test report](https://lore.kernel.org/netdev/1130cfbd992c343c4c
+  c32d08b9bad662@tipi-net.de/)
+- **4.3 Record:** The author reported that on a Raspberry Pi 5, **0 of
+  61** packets of the requested type had a hardware timestamp for each
+  affected filter before the fix. Afterward, the driver reported `ALL`,
+  and **60 of 60 Sync and 60 of 60 Delay_Req** test packets carried
+  timestamps. The tests measured raw hardware timestamp presence. The
+  report establishes a real hardware failure; the wider affected
+  population is unquantified. [Author’s hardware
+  results](https://lists.openwall.net/netdev/2026/09/11/136)
+- **4.4 Record:** I read the early submission and the v1 and v2 threads.
+  Earlier review raised surrounding issues involving NCR locking, PTPv2
+  reporting, and resume. The author separately explained why stale
+  `SRTSM` does not govern the descriptor timestamps used here. The v2
+  series kept rejected-request handling, PTPv1 filter selection, and
+  `SRTSM` handling in separate commits. [Author’s response](https://lore
+  .kernel.org/netdev/CAH1Bc_yQYJ6cWyYVvfWK0pAgrXW1TMkpzmNxZvAXAKZJdiOqWQ
+  @mail.gmail.com/) · [Series
+  layout](https://lore.kernel.org/netdev/20260923-macb-hwtstamp-
+  rework-v2-0-75c909b2676d@khu.ac.kr/)
+- **4.5 Record:** Stable-list searches with `lei` found no subject match
+  for MACB and PTPv1. A broader function-and-protocol search returned
+  older one-step-sync material. I found no stable-specific nomination or
+  objection for this RX fix. A netdev bot’s stable-tag comment concerned
+  the separate `SRTSM` patch. Direct web archive requests failed, as did
+  the first `b4` mbox fetch. A successful `b4` retry recovered the
+  discussion, and `lei` completed the archive searches. [SRTSM discussio
+  n](https://lore.kernel.org/netdev/179019787507.2160803.110616126490777
+  40296@kernel.org/)
 
-```643:647:drivers/gpu/drm/amd/display/dc/hpo/dcn31/dcn31_hpo_dp_stream_
-encoder.c
-        if (enc3->hpo_se_mask->DP_STREAM_ENC_APG_CLOCK_EN) {
-                /*enable apg clk*/
-                REG_UPDATE(DP_STREAM_ENC_AUDIO_CONTROL,
-                                DP_STREAM_ENC_APG_CLOCK_EN, 1);
-        }
-```
+### Phase 5 · Code semantics and reachability
 
-DCN 6.0 builds that encoder in `dcn60_hpo_dp_stream_encoder_create()`
-and passes `&hpo_dp_se_shift` / `&hpo_dp_se_mask`. With the DCN 3.1 list
-the check fails and the clock bit is never written. The same bit is
-already programmed on the DCN 6.0 HDMI FRL path
-(`HDMI_STREAM_ENC_APG_CLOCK_EN`) and the DIO path (`APG_CLOCK_ENABLE`).
-DCN 4.2 and DCN 4.2B resource files in this tree already use the DCN 4.2
-list.
+- **5.1 Record:** The diff headers identify `gem_set_hwtst()` as the
+  sole modified function. Semcode was unavailable, so I traced
+  definitions, operation tables, and call sites with `git grep` and
+  `rg`.
+- **5.2 Record:** `gem_ptp_info.set_hwtst` points to `gem_set_hwtst()`.
+  The driver’s `ndo_hwtstamp_set` callback, `macb_hwtstamp_set()`,
+  dispatches through that pointer after checking that the interface is
+  running and PTP operations exist. The changed function runs during
+  device configuration. [Operation table](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb_main.c:3810) · [Driver
+  callback](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb_main.c:4228)
+- **5.3 Record:** In the local setter, `macb_dma_ptp()` checks
+  capability and `gem_ptp_set_ts_mode()` writes `RXBDCTRL.RXTSMODE`. On
+  receive, `gem_rx()` calls `gem_ptp_do_rxstamp()`. `gem_ptp_rxstamp()`
+  attaches a timestamp to the skb when the descriptor has `DMA_RXVALID`.
+  [RX register write](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb_ptp.c:382) · [Receive
+  path](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb_main.c:1657) · [Descriptor
+  check](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb_ptp.c:285)
+- **5.4 Record:** Both `SIOCSHWTSTAMP` and ethtool `TSCONFIG_SET` reach
+  `dev_set_hwtstamp_phylib()`, which dispatches to the netdevice setter
+  for a MAC timestamp provider. The ioctl copies the driver-adjusted
+  configuration back to userspace. Both interfaces require
+  `CAP_NET_ADMIN` in the applicable namespace. [Ioctl dispatch and
+  copyback](/home/sasha/linux-cve/net/core/dev_ioctl.c:397) · [Ioctl
+  permission](/home/sasha/linux-cve/net/core/dev_ioctl.c:801) · [Ethtool
+  setter](/home/sasha/linux-cve/net/ethtool/tsconfig.c:426) · [Netlink
+  permission](/home/sasha/linux-cve/net/ethtool/netlink.c:1539)
+- **5.5 Record:** The closest analogue is in the same switch. The
+  generic PTPv1 event request already selects all-frame RX timestamping,
+  and the PTPv2 cases likewise normalize narrower requests to a
+  supported broader filter. `gem_get_ts_info()` advertises `NONE` and
+  `ALL` as RX modes. [Local fallback](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb_ptp.c:459) · [Advertised
+  modes](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb_main.c:3781)
 
-**Step 2.4**
-Record: The fix is obviously correct and minimal. It adds no fields
-beyond the one bit the DCN 6.0 register header already defines, and it
-does not change any other ASIC. Regression risk is low: the write is a
-single-field read-modify-write, gated by the same mask check DCN 4.2
-already relies on.
+### Phase 6 · Checked-out tree and applicability
 
-## Phase 3: Git history
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
+  `1a0388846138`. The Makefile independently reports `7.3.6`. The
+  checked-out file matches `HEAD`, with the two empty cases at lines
+  441–444. [Local Makefile](/home/sasha/linux-cve/Makefile:2) ·
+  [Affected lines](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb_ptp.c:441)
+- **6.2 Record:** Plain `git apply --check` on the upstream diff failed
+  because the local switch uses `tstamp_config->rx_filter` and has
+  different surrounding register code. **`git apply --cached --3way`
+  succeeded** against the exact `HEAD` file in an isolated index. Its
+  output was byte-identical to applying the author’s September 11 diff,
+  which also passed plain `git apply --check`. All six added or removed
+  lines match upstream. I compiled that result as `macb_ptp.o` with
+  `W=1` against the local x86-64 build tree, explicitly enabling the
+  hardware-timestamp code for the object. The build passed, and `nm`
+  confirmed it contains `gem_set_hwtst`. [Earlier source
+  patch](https://lists.openwall.net/netdev/2026/09/11/137)
+- **6.3 Record:** Local file history and path-limited searches for PTPv1
+  and receive-filter fixes found no equivalent correction. The unchanged
+  `HEAD` source independently confirms the defect. All application and
+  compilation checks used temporary files.
 
-**Step 3.1**
-Record: `git blame` attributes lines 374–380 of `dcn60_resource.c` to
-`7f7d7ea1fa515` (“drm/amd/display: Add new sources for DCN6”, Aurabindo
-Pillai, 2026-08-06). `git name-rev` places that commit at
-`v7.3-rc1~102^2~6^2~67`. The APG-clock check was added in
-`e56e3cff2a1bb2` (“drm/amd/display: Sync dcn42 with DC 3.2.373”,
-2026-03-11). The `DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST` macro was added
-in `6b2dd7d37badd` (“drm/amd/display: Enable dcn42 DC”, 2026-02-23). All
-three are ancestors of HEAD.
+### Phase 7 · Subsystem
 
-**Step 3.2**
-Record: No Fixes: tag. The buggy tables were introduced with the DCN 6.0
-resource file itself, which copied the DCN 3.1 list.
+- **7.1 Record:** **IMPORTANT, hardware-specific.** The affected
+  component is the Cadence MACB/GEM Ethernet driver’s PTP support. Its
+  Kconfig ties hardware timestamp support to MACB and the PTP clock
+  subsystem. [Driver Kconfig](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/Kconfig:37)
+- **7.2 Record:** The latest 20 Cadence commits in the checkout show
+  active maintenance, including TX-ring handling, DMA allocation
+  cleanup, and PTP read ordering. Blame independently establishes the
+  age of this particular defect.
 
-**Step 3.3**
-Record: Recent history of the file is the DCN 6.0 import, FFE defaults,
-color-manager migration, and a treewide `kmalloc_obj()` refresh. Nothing
-else in this tree corrects these two initializers. The mailing-list copy
-is `[PATCH 03/34]` of the 10 Aug 2026 DC series. The other patches in
-that series touch different bugs (GPUVM, HPD, FRL, KUnit). This patch
-does not depend on them.
+### Phase 8 · Impact and risk
 
-**Step 3.4**
-Record: Sridevi Arvindekar has earlier display commits in this tree (HPO
-link-encoder count, cursor, test crash on power gating). The patch was
-reviewed by Dillon Varone and applied through Tom Chung and Alex
-Deucher.
+- **8.1 Record:** Affected users run a PTP-capable Cadence GEM with
+  `CONFIG_MACB_USE_HWSTAMP`, use the MAC as timestamp provider, and
+  request either specific PTPv1 UDP filter. The capability check
+  requires `MACB_CAPS_DMA_PTP`. [Capability check](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb.h:1468)
+- **8.2 Record:** The trigger is an accepted configuration request on a
+  running interface with a supported TX setting. Each affected RX value
+  unconditionally takes its empty case. Timing is immaterial. An
+  administrator can trigger it; deployment frequency is unverified.
+- **8.3 Record:** **MEDIUM severity.** The application loses every
+  requested hardware RX timestamp in the reported test while receiving a
+  successful configuration result. That is a complete failure of the
+  requested operation. The verified impact is timestamp availability.
+  [Packet counts and test
+  scope](https://lists.openwall.net/netdev/2026/09/11/136)
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** The change restores a hardware-tested operation through a mode
+  the driver already supports. Its observable trade-off is that other
+  frames can also receive timestamps. The caller learns this from the
+  returned `HWTSTAMP_FILTER_ALL`.
 
-**Step 3.5**
-Record: No prerequisite commit is missing. The macro, the struct field,
-the audio-setup check, and the DCN 6.0.0 shift/mask symbols are all in
-this tree. The change applies to the current lines as written.
+### Phase 9 · Stable decision
 
-## Phase 4: Mailing list
+- **9.1 Record:** Evidence for backporting includes the defect in
+  `HEAD`, a before-and-after packet test, independent hardware testing,
+  driver-maintainer review, a clean three-way application, and a
+  successful object build. The limitations are the broader effective
+  filter and the context mismatch for plain patch application.
+  **Unverified locally:** runtime behavior on physical v7.3.6 hardware
+  and deployment prevalence. The hardware results above are the
+  submitter’s and tester’s reports.
+- **9.2 Record:** I checked the requested criteria against the local
+  stable rules, which allow an equivalent upstream fix for a real user-
+  visible problem. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
-**Step 4.1**
-Record: The commit is not in this checkout, so `b4 dig -c <sha>` cannot
-be used. The submission is https://lists.freedesktop.org/archives/amd-
-gfx/2026-August/149876.html (`[PATCH 03/34]`, 5 Aug 2026, from Sridevi
-Arvindekar via Tom Chung). The diff matches the candidate exactly. The
-cover letter (https://lists.freedesktop.org/archives/amd-
-gfx/2026-August/149874.html) lists it under “Fixes on … audio tests”.
-The next archive message is the following patch, so there is no on-list
-reply, NAK, or revision. It was later included in the amd-drm-next-7.4
-pull of 10 Sep 2026 (https://lists.freedesktop.org/archives/amd-
-gfx/2026-September/152797.html) under “Audio fixes”.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Existing fallback, before-and-
+  after hardware results, independent test, local object build |
+  | Fixes a real user bug | PASS | A successful request yielded zero
+  hardware timestamps |
+  | Important issue | PASS | Both accepted filter requests completely
+  fail their requested function |
+  | Small and contained | PASS | One function, one file, +2/−4 |
+  | No new feature or API | PASS | Existing filter values, register
+  mode, and reporting contract |
+  | Applies to this tree | PASS | Clean three-way application,
+  independently verified against the earlier diff |
 
-**Step 4.2**
-Record: Sent to amd-gfx. Reviewed-by Dillon Varone; Signed-off-by Tom
-Chung and, at apply time, Alex Deucher. Daniel Wheeler is on the cover-
-letter Cc and is the Tested-by on the applied commit.
-
-**Step 4.3**
-Record: No external bug report, syzbot report, or bugzilla link. The
-only stated symptom is AMD’s audio tests. The code path is also the
-normal modeset path, not only the CTS harness.
-
-**Step 4.4**
-Record: Standalone inside a 34-patch DC drop. No other patch in that
-series is required for this field list to work.
-
-**Step 4.5**
-Record: lore.kernel.org/stable is behind an anti-bot challenge and could
-not be searched. Nothing in the amd-gfx submission nominates or rejects
-stable.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1**
-Record: Modified objects are `hpo_dp_se_shift` and `hpo_dp_se_mask`. The
-behavior change is inside `dcn31_hpo_dp_stream_enc_audio_setup()`.
-
-**Step 5.2**
-Record: `dp_audio_setup` is `dcn31_hpo_dp_stream_enc_audio_setup`.
-Callers of that function pointer:
-- `setup_hpo_dp_audio_output()` in `link_hwss_hpo_dp.c`, installed for
-  HPO DP and HPO fixed-VS/PE-retimer DP.
-- That hook is called from `dcn60_apply_single_controller_ctx_to_hw()`
-  whenever `pipe_ctx->stream_res.audio != NULL`.
-- The same hook is also used by the DP CTS harness in `link_dp_cts.c`.
-`dcn60_init.c` wires `apply_single_controller_ctx_to_hw` to the DCN 6.0
-function, and that function calls itself from the DCN 6.0 apply path.
-This runs on a normal modeset that carries audio.
-
-**Step 5.3**
-Record: The setup function programs `DP_STREAM_ENC_AUDIO_CONTROL` (input
-mux, and the APG clock when the mask is set) and then calls
-`apg->funcs->se_audio_setup()`.
-
-**Step 5.4**
-Record: Reachable from userspace. Attaching audio to a DisplayPort
-stream on a DCN 6.0 GPU (`AMDGPU_FAMILY_GC_13_0_1`, `DCN_VERSION_6_0` in
-`dc_resource.c`) that is using an HPO DP encoder takes this path. DCN
-6.0 creates four HPO DP stream encoders. Standard 8b/10b DP uses the DIO
-encoder, which already enables its own APG clock. The broken path is HPO
-DP (128b/132b).
-
-**Step 5.5**
-Record: DCN 4.2 and DCN 4.2B already use
-`DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST`. Older DCN 3.x/4.01 resource
-files correctly keep the DCN 3.1 list because those ASICs do not have
-this bit in the same way; the mask stays 0 and the write is skipped. DCN
-6.0 is the only resource file that has the bit in its register header
-and still uses the DCN 3.1 list.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6`. Makefile is `VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`. The buggy initializers are at lines
-374–380 of `dcn60_resource.c`. The bug arrived with DCN 6.0 in v7.3-rc1
-and is still unfixed at 7.3.6.
-
-**Step 6.2**
-Record: Clean apply. The surrounding lines match the submitted patch.
-The required macro and `dcn_6_0_0_sh_mask.h` symbols are already
-included by this file.
-
-**Step 6.3**
-Record: `git log --grep="audio test" -- drivers/gpu/drm/amd/display`
-finds only an older “add automated audio test support” commit. No
-alternative fix for these two initializers is in this tree.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: DRM AMD display, DCN 6.0 resource tables. Criticality is
-IMPORTANT for users of that GPU, peripheral relative to the whole
-kernel. It is not staging.
-
-**Step 7.2**
-Record: DCN 6.0 was added in this series and is still receiving fixes
-(clkmgr, GPUVM, bandwidth). The wrong field list is an omission in that
-initial bring-up, not a bug in long-stable code.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Driver-specific. Affected users are those with
-`AMDGPU_FAMILY_GC_13_0_1` / DCN 6.0 (`DCN6_VARIANT*` in `dal_asic_id.h`)
-driving audio over an HPO DisplayPort link. Other DCN versions are
-unchanged.
-
-**Step 8.2**
-Record: Trigger is a modeset that attaches audio to an HPO DP stream,
-including the DP link-compliance audio tests named in the subject. It is
-not a race and not reachable by an unprivileged user who does not
-already control the display configuration. It happens on every such
-modeset, not only under stress.
-
-**Step 8.3**
-Record: The APG clock-enable bit stays clear, so the audio packet
-generator clock is not turned on for that encoder. HDMI FRL and DIO on
-the same ASIC explicitly set the analogous bit, and the HPO DP code’s
-own comment is “enable apg clk”. Failure mode is broken or non-compliant
-DisplayPort audio, not a panic. Severity is HIGH for that hardware path
-and MEDIUM against the stable tree as a whole.
-
-**Step 8.4**
-Record: Benefit is restoring a user-visible audio function on hardware
-this tree already supports. Risk is very low: two initializer lines, one
-extra bit that the register header and the existing consumer already
-understand, no API or behavior change for any other chip. Benefit
-outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: real functional bug on a path this tree ships; the hardware bit
-exists; the consumer already knows what to do when the mask is set;
-sibling ASICs in this tree already use the corrected list; two lines;
-maintainer sign-off and AMD test sign-off; clean apply.
-Against: limited to DCN 6.0 HPO DP audio; not a crash, leak, or security
-bug; the commit message does not describe the mechanism; no stable
-nomination was found.
-Unresolved: lore stable-list search was blocked. That does not change
-the code evidence.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. Same initializer DCN 4.2 already
-   uses; Tested-by Daniel Wheeler on the applied commit.
-2. Fixes a real bug that affects users? PASS. HPO DP audio setup on DCN
-   6.0 never enables the APG clock.
-3. Important issue? PASS. User-visible audio failure on a supported
-   GPU’s high-speed DP path. Not a crash or CVE.
-4. Small and contained? PASS. Two lines, one file.
-5. No new features or APIs? PASS.
-6. Can apply to the local tree? PASS. Lines and symbols match v7.3.6.
-
-**Step 9.3**
-Record: Not a device-ID, quirk-table, DT, build, or documentation
-exception. It qualifies as an ordinary small hardware-programming bug
-fix.
-
-**Step 9.4**
-DCN 6.0 support in 7.3 programs every other audio clock enable it has,
-and leaves this one out because the stream-encoder tables were copied
-from DCN 3.1. Filling in `DP_STREAM_ENC_APG_CLOCK_EN` makes the existing
-audio-setup code do what it already does on DCN 4.2. That is worth
-backporting to this tree.
-
-Verification:
-- [Phase 1] Parsed the supplied message: Reviewed-by Dillon Varone, SOB
-  Sridevi Arvindekar / Tom Chung / Alex Deucher, Tested-by Daniel
-  Wheeler. No Fixes, Reported-by, or Cc: stable.
-- [Phase 2] Diff is two substitutions in `hpo_dp_se_shift` and
-  `hpo_dp_se_mask`. `DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST` adds only
-  `DP_STREAM_ENC_APG_CLOCK_EN`.
-- [Phase 2] `dcn31_hpo_dp_stream_enc_audio_setup()` skips the clock
-  write when that mask is 0.
-- [Phase 2] `dcn_6_0_0_sh_mask.h` defines that field at shift `0x8`,
-  mask `0x00000100`. `dcn60_resource.c` includes that header.
-- [Phase 2] `dcn42_resource.c` and `dcn42b_resource.c` already use the
-  DCN 4.2 list. DCN 6.0 HDMI FRL and DIO paths already set their APG
-  clock bits.
-- [Phase 3] `git blame` on lines 374–380: `7f7d7ea1fa515`, ancestor of
-  HEAD, named `v7.3-rc1~102^2~6^2~67`.
-- [Phase 3] `git merge-base --is-ancestor` confirms `7f7d7ea1fa515` and
-  `e56e3cff2a1bb2` are in HEAD.
-- [Phase 4] Archive message 149876 is the original patch; diff matches.
-  Cover letter 149874. Applied in the 10 Sep 2026 amd-drm-next-7.4 pull.
-  No on-list replies between 149876 and 149877.
-- [Phase 4] `b4 dig` not run: the commit is not in this checkout.
-- [Phase 5] `dcn60_init.c` assigns `apply_single_controller_ctx_to_hw`
-  to `dcn60_apply_single_controller_ctx_to_hw`, which calls
-  `setup_audio_output` when audio is present. HPO DP’s hook calls
-  `dp_audio_setup`.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Buggy lines still use
-  `DCN3_1_HPO_DP_STREAM_ENC_MASK_SH_LIST`. No later commit in this file
-  replaces them.
-- [Phase 8] Failure mode is the APG clock left disabled on HPO DP audio
-  setup. Severity is broken audio on DCN 6.0, not an oops.
-- UNVERIFIED: stable-list discussion. lore.kernel.org returned an anti-
-  bot page.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  driver correctness fix.
+- **9.4 Record:** Backport the two case-label moves to v7.3.6. The
+  verified three-way result supplies the complete fix for this tree.
 
 **YES**
 
- .../gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/cadence/macb_ptp.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c b/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
-index d091ea55cb5d3..e22a6b638a9da 100644
---- a/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
-+++ b/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
-@@ -372,11 +372,11 @@ static const struct dcn30_hpo_frl_link_encoder_mask hpo_le_mask = {
- static struct dcn31_hpo_dp_stream_encoder_registers hpo_dp_stream_enc_regs[4];
- 
- static const struct dcn31_hpo_dp_stream_encoder_shift hpo_dp_se_shift = {
--	DCN3_1_HPO_DP_STREAM_ENC_MASK_SH_LIST(__SHIFT)
-+	DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST(__SHIFT)
- };
- 
- static const struct dcn31_hpo_dp_stream_encoder_mask hpo_dp_se_mask = {
--	DCN3_1_HPO_DP_STREAM_ENC_MASK_SH_LIST(_MASK)
-+	DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST(_MASK)
- };
- 
- #define hpo_dp_link_encoder_reg_init(id)\
+diff --git a/drivers/net/ethernet/cadence/macb_ptp.c b/drivers/net/ethernet/cadence/macb_ptp.c
+index 14ae57fa00cba..9565c5eee7ca9 100644
+--- a/drivers/net/ethernet/cadence/macb_ptp.c
++++ b/drivers/net/ethernet/cadence/macb_ptp.c
+@@ -438,10 +438,6 @@ int gem_set_hwtst(struct net_device *netdev,
+ 	switch (tstamp_config->rx_filter) {
+ 	case HWTSTAMP_FILTER_NONE:
+ 		break;
+-	case HWTSTAMP_FILTER_PTP_V1_L4_SYNC:
+-		break;
+-	case HWTSTAMP_FILTER_PTP_V1_L4_DELAY_REQ:
+-		break;
+ 	case HWTSTAMP_FILTER_PTP_V2_EVENT:
+ 	case HWTSTAMP_FILTER_PTP_V2_L2_EVENT:
+ 	case HWTSTAMP_FILTER_PTP_V2_L4_EVENT:
+@@ -456,6 +452,8 @@ int gem_set_hwtst(struct net_device *netdev,
+ 		regval = macb_readl(bp, NCR);
+ 		macb_writel(bp, NCR, (regval | MACB_BIT(SRTSM)));
+ 		break;
++	case HWTSTAMP_FILTER_PTP_V1_L4_SYNC:
++	case HWTSTAMP_FILTER_PTP_V1_L4_DELAY_REQ:
+ 	case HWTSTAMP_FILTER_PTP_V1_L4_EVENT:
+ 	case HWTSTAMP_FILTER_ALL:
+ 		rx_bd_control = TSTAMP_ALL_FRAMES;
 -- 
 2.53.0
 
