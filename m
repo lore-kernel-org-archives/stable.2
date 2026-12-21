@@ -1,62 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874391;
-	b=M9u3a4ihZ95El6Tfx9Y+6nyHux2dQ4fuG2mHYsdoNqxrG/2l+vjf1ucyNmV+uKQ/uEhu
-	 z6dHUlQh7jH6uMHIp7esJyMb0RUrCECeYLk6IchE2wK/EWn03tZ6TrLs7aIgS9u7XNPdf
-	 BtmYMoPS+dM3yKfaU3kmcnSlL1BopUUXuz3QCgUtEiC3/qwuw84gzSk5PEsE8aX9Jxmu/
-	 lwEpipp9jda1nhYuRHqiRwueIu8IjNhV33ltwtr4/ddsvd9F5eh2hOkrX46nsw4Y2Tx+4
-	 LBV2WEuseDFwhESFtrLYswr25f35q7r16IeWrJtbmK01CLjXBlEJxNmDe+OUHNyKzwQ==
+	t=1797874402;
+	b=c2tSYfvbzBKayonXmHchmiOYdAJ0QodCWjlM8zh5HHTlV/4w16OSMjMi/8OxSsv1qdDa
+	 vlWxC4kASOgF99AOX6KQoCV2U3oTkf62Aw5M2rCoEZWu3/MPEjntC5xUqQgdwYLjWj9kw
+	 FsmZDTeLfD7KAna1XpmCHBdaBlhCGKhsvZWvyASYvwhH/uZhSMtKB+N5zw/CF5wQtgUlG
+	 Ri9RB77/lPbS+FNXzRe0V/aFn05i/Oiyju7hNf3Pf/6RNR4XNRIPk93c5Rvwji48cM8Dt
+	 9lO9stWGa5fWn/2hrEj8hjrh6lCC1Clugi8GnT0hWsuMyQ3OieHHwVFRYhXPJ8BQfzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874402;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=/QM9CgWZ4+mdDPdaZU3vL5KZiHd/E2ejK1xDrFGgk30=;
-	b=BUGlTH80CKLi0YyWBxQ19Z693TIKkEAraK7rHUoxgjXAGIHmJDexAAImEbx5nEOXS116
-	 zi+dougF8cHV2X3XQvILAnCTuUo6SMv4Vs8mCFLQHnKQh/9OaGc6Sarq2kClZVTpNjxmp
-	 DqtLXZzEslCdY9zuAA5C20vjhFMW/Twz7tii4D7+jdwVVCgLVJ/4dBlMK01zrVE/WDJVO
-	 pcVL7b9yX2sxnzW7Y74u0slXmw91e8PeS0NoZcYtv2g3Y3OZnROaHthgNmVwpQcf/RQhK
-	 0EQPAOI71YL9CZZMF0Bz13jsRv+q4l0wCtLF7R7Mbu6BNLShiTjf5VL1J2BqqyehBsQ==
+	bh=iHj+zEhBSc+xm4CmJRJxvLZqb1G/nfoGctOpUXDUpIU=;
+	b=LaGYYbWyuJJ6fpfwlG3yhlAOuTjpa2Bo7YzELk2korHwhyrnfHKjUDEbQ+kmYP+TM7xN
+	 +8Jk0WHza6TZQ7s7NkZwO/fp9cUe4Zw4jju/qbxNKgf8qwO6h3yjWkYOPrc228fFg/oJD
+	 gKgGLLVSLJV3Ib441tXSZYAUhyc1Vo7zDEXap+hKhgVtoQ1LebMpAwHm0G2dnHyH0njeQ
+	 3bCVKFIJgEZKgix75rPEveYLanN1rsvlSEd8z+esogIC9wpd5JFZlvt2iAvGfDjpD8aOY
+	 idZrGFSeQ9cfe0HKhURNyS/86I6KdMBiiyCHZMgObUy3DW0FIkX6TaKCX+07FYzjjxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsvtdZ+U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6rD98bI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2A0A609DFB2;
-	Mon, 21 Dec 2026 17:33:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBED1609F199;
+	Mon, 21 Dec 2026 17:33:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsvtdZ+U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 734A31F000DA;
-	Mon, 21 Dec 2026 17:33:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6rD98bI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0416F1F000DC;
+	Mon, 21 Dec 2026 17:33:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874390;
-	bh=/QM9CgWZ4+mdDPdaZU3vL5KZiHd/E2ejK1xDrFGgk30=;
+	s=k20260515; t=1797874401;
+	bh=iHj+zEhBSc+xm4CmJRJxvLZqb1G/nfoGctOpUXDUpIU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PsvtdZ+UwS7raaeZ3aaX8P1KnCwKmvgbOH+2PejV71GDsNeJbZWs2C2ZoLIGMRaxv
-	 vrR9HBgnvXilXKZDafsia+2dgMznR9day1csAKTJZ8utClpV/xPDbBX6h84iliZX9r
-	 h/IuvHsW7i0DDIsKzZ9i3dAu9am12lF2ZCsQiaZhrC6mQqCDa5M87yYBf+MEXst/Ss
-	 PKIMqGPtl9sFoxFKQXs1roC6p6gZ/yyCSfTa1TMhRHkPr2fjON+NEGyuMvMtx68vTe
-	 3L+IOFsVQfse3g3CSKMf2+cs62oCyJFMnazKfMi8R1xRvI7AbliaqmwnVWtTi1Ajv8
-	 JZcD6LN2TUzEw==
+	b=i6rD98bIWkGwKn6CC6Qnm9h0WyLqulMnF/+PK4tbTX2uTPf5JMqMuBEuiRyGkfPFg
+	 oVTFwACocHmjUl0KZS4/RkzDI8/RltrVQsYkvgXqZb+xOKn+vQ0iZII926ZNhSBqs3
+	 C+bOudh3aoUocOYjbHOmXr10+pv5CgdsnSojOnk5MWm58OJtwXrX33pGYs3kIMiNS0
+	 2x8RzwvFHI+VHT3rsdc2joD9XpfvTimTIStWvvcSv1KpNVI0JuFRXSN+0vPKHX75c8
+	 b6DAaHGNR43M7uoWYOzN1mJeNiRz/Naf2cECzPCgnuqK3gvTslo9O+OAiWwPdJpKxm
+	 xXhr56sp0KOAQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shaoyun Liu <shaoyun.liu@amd.com>,
-	Hawking Zhang <Hawking.Zhang@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Mykyta Yatsenko <yatsenko@meta.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	davem@davemloft.net,
+	yoshfuji@linux-ipv6.org,
+	dsahern@kernel.org,
+	andrii@kernel.org,
+	tglx@linutronix.de,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: move tlb invalidation to mes sched pipe
-Date: Mon, 21 Dec 2026 11:59:11 -0500
-Message-ID: <20261221171316.1184659-636-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] bpf: Size backward jumps by the insns they jump over
+Date: Mon, 21 Dec 2026 11:59:16 -0500
+Message-ID: <20261221171316.1184659-641-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,303 +80,481 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shaoyun Liu <shaoyun.liu@amd.com>
+From: Mykyta Yatsenko <yatsenko@meta.com>
 
-[ Upstream commit 485a873e7a971b516c78fcdea17a6b0990fdcd7e ]
+[ Upstream commit ebf0ab370bcdcd17f4faa204e1d2cc8e817ca6b1 ]
 
-The heavy weight shootdown need special handling in MES sched pipe
+A backward jump is sized from its target's current-pass address and its
+own previous-pass address, so it can grow while other jumps shrink. Two
+passes may then give the same image length with jumps still changing,
+which ends in "bpf_jit: fatal error", and a jump growing in a padding
+pass ends in "unexpected jmp_cond padding".
 
-Signed-off-by: Shaoyun Liu <shaoyun.liu@amd.com>
-Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Shift the jump's previous-pass address by how far the current pass has
+moved it, so a backward jump is sized by the insns it jumps over, like
+a forward one. Also start every insn at BPF_MAX_INSN_SIZE instead of 64,
+so none can grow in the first pass. Then no insn grows from one pass to
+the next, and a repeated image length means nothing moved. The 123
+limit on imm8 offsets worked around that growth and is dropped. The
+ja -1 special case is subsumed, such a jump is now imm8 from the first
+pass.
+
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Mykyta Yatsenko <yatsenko@meta.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Acked-by: Daniel Borkmann <daniel@iogearbox.net>
+Link: https://patch.msgid.link/20261022-jit_size_fix-v2-1-4bee6921b218@meta.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The buggy pipe selection is still in this 7.3.6 tree, and the change is
-a small routing fix for GFX 12.1 TLB shootdown. It should be backported
-here.
+I recommend YES for 7.3.6: this is a real x86-64 BPF JIT bug in this
+tree, and the patch fixes it. On unpatched 7.3.6 the upstream selftest
+program fails to load; with the patch it loads and runs correctly.
+`lib/test_bpf` gives identical results with and without the patch.
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
 
-**Step 1.1.** Record: [drm/amdgpu] [move] TLB invalidation from the MES
-KIQ pipe to the MES scheduler pipe on GFX 12.1.
+**1.1 Subject.** Record: subsystem `bpf` (x86-64 JIT); verb "Size". It
+is a hidden fix: it corrects how backward jumps are sized so the JIT
+passes converge.
 
-**Step 1.2.** Tags present:
-- Signed-off-by: Shaoyun Liu (author)
-- Reviewed-by: Hawking Zhang
-- Signed-off-by: Alex Deucher (amdgpu maintainer)
+**1.2 Tags.** Record:
+- Suggested-by: Alexei Starovoitov (BPF maintainer).
+- Signed-off-by: Mykyta Yatsenko (author), then Alexei (applier).
+- Acked-by: Daniel Borkmann (BPF maintainer).
+- Link: patch.msgid.link/20261022-jit_size_fix-v2-1-…
+- No Fixes:, Reported-by:, or Cc: stable.
 
-No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That absence
-is expected for this review and is not a negative signal. Sasha Levin’s
-sign-off is ignored.
+**1.3 Body.** Record:
+- **Bug:** a backward jump is sized from its target's current-pass
+  address and its own previous-pass address. That lets it grow while
+  other jumps shrink.
+- **Symptoms:**
+  - Two passes can give the same image length while jumps are still
+    changing. The image pass then fails with "bpf_jit: fatal error".
+  - A jump that grows during a padding pass fails with "unexpected
+    jmp_cond padding".
+- **User impact:** the program fails to load (-ENOTSUPP when the JIT is
+  required). The cover letter says CI hit it with `cgroup_tcp_skb` after
+  an unrelated layout change.
 
-**Step 1.3.** Record: Heavyweight GPU TLB shootdown on GFX 12.1 must be
-handled by the MES scheduler pipe. The message does not include a stack
-trace, oops, or version range. The inline comment says
-`MES_MISC_OP_WRM_REG_WR_WAIT` is the TLB-invalidation op and must use
-the scheduler pipe on gfx_12_1.
-
-**Step 1.4.** Record: This is a hidden correctness fix. “Need special
-handling” means the current pipe is the wrong firmware queue for that
-operation.
+**1.4 Hidden fix?** Record: yes. It removes the root cause behind two
+earlier workarounds: the `ja -1` special case from 1612a981b766 (v4.17)
+and the 123-byte imm8 limit from c8831bdbfbab (v6.12, added for a sched-
+ext program).
 
 ## Phase 2: Diff analysis
 
-**Step 2.1.** Record: `drivers/gpu/drm/amd/amdgpu/mes_v12_1.c` only.
-About +3/−2. Functions: `mes_v12_1_misc_op`, `mes_v12_1_inv_tlbs_pasid`.
-Single-file surgical change.
+**2.1 Inventory.** Record: one file, `arch/x86/net/bpf_jit_comp.c`,
++31/−78. Touches `is_imm8_jmp_offset()` (removed), new `jmp_distance()`,
+`do_jit()` and `bpf_int_jit_compile()`. A single-file, surgical change.
 
-**Step 2.2.**
-- `mes_v12_1_misc_op`: with unified MES, every misc op was sent to
-  `AMDGPU_MES_KIQ_PIPE`. After the change, `MES_MISC_OP_WRM_REG_WR_WAIT`
-  stays on `AMDGPU_MES_SCHED_PIPE`. Other ops still use KIQ.
-  `MES_MISC_OP_SET_SHADER_DEBUGGER` already forces the scheduler pipe
-  later in the switch.
-- `mes_v12_1_inv_tlbs_pasid`: the `MES_SCH_API_INV_TLBS` packet was
-  submitted on `AMDGPU_MES_KIQ_PIPE`. It is now submitted on
-  `AMDGPU_MES_SCHED_PIPE`. The coop-mode master-XCC lookup already
-  indexed `MES_PIPE_INST(xcc_id, AMDGPU_MES_SCHED_PIPE)`, so the submit
-  pipe now matches that index.
+**2.2 Hunks, before → after.** Record:
+- **`moved`:** after each insn, `moved = addrs[i] - proglen` records how
+  far back this pass shifted the next insn.
+- **Backward jumps:** sized by `jmp_distance()` as current-pass target
+  minus (current start + own previous size). That covers only the insns
+  jumped over.
+- **Exit-to-cleanup jump:** this backward jump also gets `+ moved`.
+- **Initial estimate:** 128 bytes per insn (`BPF_MAX_INSN_SIZE`) instead
+  of 64, so no insn can grow in pass 1.
+- **Removed:** the 123 imm8 cap and the `ja -1` special case (both
+  subsumed).
 
-**Step 2.3.** Record: Logic/hardware-routing fix. GFX 12.1 TLB
-invalidation (register write-wait shootdown and the PASID `INV_TLBS`
-API) was queued to the KIQ pipe. Firmware requires the scheduler pipe
-for heavyweight shootdown (`flush_type` 2 in `struct INV_TLBS`).
+**2.3 Mechanism.** Record: a logic/convergence bug. With per-insn sizes
+non-increasing between passes, the same length twice really means
+nothing moved, and padding passes never see growth.
 
-**Step 2.4.** Record: The change is minimal and matches an existing
-exception in the same function. It does not change the packet contents,
-only the destination ring. Regression risk is low: the scheduler pipe
-already executes these ops when unified MES is off, and this file is
-only installed for GC 12.1.0. Side effect: `amdgpu_mes_hdp_flush()` also
-uses `WRM_REG_WR_WAIT`, so HDP flush moves to the scheduler pipe as
-well. That matches the readiness check in `amdgpu_kiq_hdp_flush()`,
-which already tests `mes.ring[0]` (scheduler pipe).
+**2.4 Quality.** Record:
+- I checked the `moved` arithmetic by hand.
+- In the final pass `moved` is 0, so the emitted offsets equal the old
+  formula.
+- The existing `proglen + ilen != addrs[i]` check still fails safe on
+  any mismatch.
+- The existing `ilen > BPF_MAX_INSN_SIZE` check (local line 2985)
+  guarantees the 128-byte starting estimate is an upper bound.
+- Regression risk: it affects the layout of every x86-64 JIT image.
+  Offsets 124–127 can now use imm8, and pass counts may change. Once
+  padding starts at pass 15 the image can no longer change size, so
+  convergence within MAX_PASSES=20 is guaranteed. Previously growth in a
+  padding pass could abort the load.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: `git blame` shows the misc-op KIQ choice comes
-from `e220edf2d6fd6d` (“drm/amdgpu/mes_v12_1: initial support”,
-committed 2025-12-08). The `INV_TLBS` KIQ submit comes from
-`d0c989a0aad3f` (“Use the MES INV_TLBS API for tlb invalidation on
-gfx12_1”, committed 2026-01-05). Both are ancestors of HEAD.
+**3.1 Blame.** Record: the sizing logic dates back to early x86-64 JIT
+code. The 123 workaround is c8831bdbfbab (v6.12) and the `ja -1` case is
+1612a981b766 (v4.17). Both are in this tree.
 
-**Step 3.2.** No Fixes: tag. The introducing commits are in this tree
-(`git merge-base --is-ancestor` succeeded for both).
+**3.2 Fixes: tag.** Record: none. The predecessor workarounds above are
+present in 7.3.
 
-**Step 3.3.** Recent history on this file includes `6a42895ac1b71`,
-which intentionally used KIQ (pipe 1) to distribute invalidations across
-XCCs. This commit moves the heavyweight path back to the scheduler pipe.
-It does not depend on that distribution change; it only replaces the
-pipe argument. Standalone, not “patch X/Y” in the subject. A same-day
-mail batch also contained an unrelated writeback-slot fix and a KFD
-teardown fix; neither is a prerequisite.
+**3.3 Related history.** Record: only two commits touch this file in
+v7.3..v7.3.6 (trampoline stack args, timed may_goto); neither is
+related. Mainline has nothing touching this file between ebf0ab370bcdc
+and v7.4-rc5 that references it.
 
-**Step 3.4.** Shaoyun Liu wrote the GFX 12.1 `INV_TLBS` support and the
-XCC distribution change. Hawking Zhang reviewed the original MES 12.1
-bring-up and this patch. Alex Deucher committed it.
+**3.4 Author.** Record: Mykyta Yatsenko is a regular BPF contributor at
+Meta. The design came from Alexei (v1 review).
 
-**Step 3.5.** No referenced prerequisite. `MES_MISC_OP_WRM_REG_WR_WAIT`,
-`AMDGPU_MES_SCHED_PIPE`, and
-`mes_v12_1_submit_pkt_and_poll_completion()` all exist here. The patch
-is standalone.
+**3.5 Dependencies.** Record: none. The selftest companion a938f51d3522
+targets `jit_insns.c`, which does not exist in 7.3; it isn't needed for
+the fix.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** `b4 dig` against the related in-tree commit failed (lore
-returned an error). Lore search via fetch returned 403. A web mirror of
-the 2026-08-21 submission by Alex Deucher shows the same diff, the same
-Reviewed-by, and no replies, NAKs, or later revisions. The committed
-text is the submitted text.
+**4.1 Thread.** Record: `b4 dig -a` finds v1 "Stop JIT passes only when
+no insn moves" (2026-10-21) and v2 (2026-10-22). On v1, Alexei asked for
+this approach ("It's the third time it bites us"). The applied patch is
+v2. It went to **bpf.git master (the fixes tree)**, not bpf-next.
 
-**Step 4.2.** Recipients could not be retrieved (`b4 dig -w` needs the
-commit object; this commit is not in the tree). The sign-off chain is
-author, Hawking Zhang, Alex Deucher.
+**4.2 Reviewers.** Record: Daniel Borkmann acked both patches. His only
+nit was the subject prefix. The bpf CI bot's comment concerned only the
+selftest.
 
-**Step 4.3.** No bug-report Link or Reported-by. No syzbot report.
+**4.3 Bug report.** Record: no external report beyond CI. On 2026-10-29,
+Shang En Sim asked on the thread for stable inclusion, after reproducing
+the failure on 6.18.59 (errno 524, "bpf_jit: fatal error"). That mail
+went to the bpf/netdev lists only, not stable@; there are no replies.
 
-**Step 4.4.** The mirror grouped this with two unrelated patches sent
-the same day. This change does not depend on them.
+**4.4 Series.** Record: two patches, fix plus selftest. The fix stands
+alone.
 
-**Step 4.5.** No stable-list discussion found. Lore stable search was
-not possible (lore fetch failed).
+**4.5 Stable list.** Record: lei searches of stable@ for the SHA and
+subject found nothing.
 
-## Phase 5: Call paths
+## Phase 5: Semantic analysis
 
-**Step 5.1.** Functions changed: `mes_v12_1_misc_op`,
-`mes_v12_1_inv_tlbs_pasid`.
+**5.1 Functions.** Record: `do_jit()`, `bpf_int_jit_compile()`, new
+`jmp_distance()`.
 
-**Step 5.2.** `misc_op` is `mes_v12_1_funcs.misc_op`.
-`MES_MISC_OP_WRM_REG_WR_WAIT` is issued by
-`amdgpu_mes_reg_write_reg_wait()`, used by:
-- `amdgpu_gmc_fw_reg_write_reg_wait()` → `gmc_v12_1_flush_gpu_tlb()`
-  (VMID TLB flush, invalidate engine 17)
-- `amdgpu_mes_hdp_flush()` → `amdgpu_kiq_hdp_flush()`
+**5.2 Callers.** Record: `bpf_int_jit_compile()` runs for every BPF
+program loaded on x86-64. That includes eBPF via `bpf(BPF_PROG_LOAD)`
+and classic BPF (socket filters, seccomp).
 
-`invalidate_tlbs_pasid` is called from `gmc_v12_1_flush_gpu_tlb_pasid()`
-when unified MES is on, `mes.ring[0]` is ready, and scheduler firmware
-is at least 0x6f. That GMC hook is `amdgpu_gmc_flush_gpu_tlb_pasid()`,
-used by `amdgpu_vm_flush_compute_tlb()` and `amdgpu_tlb_fence_work()`.
+**5.3 Callees.** Record: no new calls; the change is arithmetic on
+`addrs[]`.
 
-**Step 5.3.** Both paths end in
-`mes_v12_1_submit_pkt_and_poll_completion()`, which waits up to 2100 ms
-and logs `MES(%d, %d) failed to respond` on timeout.
-`gmc_v12_1_flush_gpu_tlb_pasid()` ignores the return value.
+**5.4 Reachability.** Record: reached by loading any program whose jump
+layout triggers the oscillation. I triggered it from userspace on 7.3.6
+(below).
 
-**Step 5.4.** Reachable from GPU VM use. `amdgpu_tlb_fence_work()`
-passes `flush_type` 2. `struct INV_TLBS` documents that as heavyweight.
-`amdgpu_uni_mes` defaults to 1, and GC 12.1.0 sets `enable_uni_mes` from
-that, so the KIQ route is the default. Any process that can submit GPU
-work can hit a TLB flush. Not an unprivileged host-kernel privilege
-escalation; it is the normal GPU map/unmap path.
+**5.5 Similar sites.** Record: in 7.3, the only jumps sized from
+`addrs[]` across BPF insns are the three patched sites. Every other
+`EMIT2(0xEB/Jcc)` uses a fixed in-insn offset.
 
-**Step 5.5.** `mes_v12_0_inv_tlbs_pasid()` still submits to KIQ. The
-comment limits the requirement to gfx_12_1, and this file is only bound
-for `IP_VERSION(12, 1, 0)`. No sibling change is required for this tree.
+## Phase 6: This tree (v7.3.6)
 
-## Phase 6: This tree
+**6.1 Code present?** Record: yes. `is_imm8_jmp_offset`, `proglen +=
+64`, the `ja -1` case and identical `MAX_PASSES`/`PADDING_PASSES` are
+all there. **Reproduced**: the selftest program fails here with errno
+524 and "bpf_jit: fatal error".
 
-**Step 6.1.** Record: `git describe HEAD` is `v7.3.6` (Makefile 7.3.6,
-tagged 2026-11-23). `mes_v12_1.c` is present. Lines 577–580 still send
-every unified-MES misc op to KIQ. Line 969 still submits `INV_TLBS` to
-KIQ. The bug is in this tree. It arrived with MES 12.1 (December 2025)
-and the `INV_TLBS` API (January 2026), both before 7.3.
+**6.2 Backport difficulty.** Record: `git apply` fails on context.
+`patch -p1` applies all 10 hunks, three with fuzz (`__LOAD_TCC_PTR`
+body, the `arena_vm_start` declaration, exit-case context). The
+resulting diff is identical in content to mainline. It compiles cleanly
+with W=1.
 
-**Step 6.2.** The pre-change lines match the patch. Expected to apply
-cleanly, possibly with a small line-number offset. No conflicting local
-edit.
-
-**Step 6.3.** `git log --grep` on this file found no earlier “move tlb
-invalidation to mes sched pipe”. The bug is still unfixed here.
+**6.3 Already fixed here?** Record: no; only the older workarounds are
+present.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: DRM amdgpu, GFX 12.1 MES / GPU VM. Important for
-users of that GPU, peripheral relative to the whole kernel.
+**7.1 Criticality.** Record: BPF x86-64 JIT. IMPORTANT, bordering on
+core: every x86-64 BPF user goes through it.
 
-**Step 7.2.** The file is actively changing (MES 12.1 is new and still
-being corrected). The bug is in code that already shipped in 7.3, not in
-a subsystem this tree lacks.
+**7.2 Activity.** Record: very active; many jit commits in 7.4.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: Driver-specific. GC 12.1.0 with unified MES, which
-is the default (`amdgpu_uni_mes = 1`).
+**8.1 Who is affected.** Record: all x86-64 BPF users whose programs hit
+the layout. Large or complex programs (sched-ext, cgroup progs) are more
+likely to.
 
-**Step 8.2.** Trigger: GPU VM TLB flush, including heavyweight
-`flush_type` 2 from the TLB fence worker, and the register shootdown in
-`gmc_v12_1_flush_gpu_tlb()`. Common for GFX 12.1 clients. A local user
-with access to the render node can hit it.
+**8.2 Trigger.** Record: deterministic for a given program layout, so a
+program that fails always fails. Not timing-dependent.
 
-**Step 8.3.** Record: If the KIQ pipe does not complete the shootdown,
-the submit helper times out after 2.1 s and the PASID caller drops the
-error, so the flush does not happen. A skipped heavyweight TLB
-invalidation leaves stale GPU translations (GPU faults or wrong GPU
-memory access). The commit text does not include a captured oops; the
-severity follows from the path, not from a filed crash. Severity: HIGH.
+**8.3 Failure mode.** Record: a valid program fails to load. That is
+fatal whenever the JIT is mandatory (JIT_ALWAYS_ON, kfuncs, subprogs,
+arena). Severity MEDIUM-HIGH: no crash, but a functional failure with no
+workaround short of changing the program.
 
-**Step 8.4.** Benefit is high for GFX 12.1 users on this tree: default
-configuration, VM flush path, wrong firmware queue. Risk is low: two
-call sites, no new API, no lock or data-structure change, scheduler pipe
-already implements these packets. Benefit outweighs risk.
+**8.4 Risk vs. benefit.** Record: benefit is moderate to high. Risk is
+low to medium. The change is small, only alters jump sizing, fails safe
+through the existing addrs check, and test_bpf results are identical.
+The ratio favours backporting.
 
 ## Phase 9: Synthesis
 
-For backporting: the wrong pipe is on the default GFX 12.1 TLB flush
-path; heavyweight flush type 2 is a real caller; failure is a timed-out
-or skipped shootdown; the fix is three lines, maintainer-reviewed, and
-matches code already in 7.3.6.
+**9.1 Evidence.**
+- **For:**
+  - Real, reproducible load failure on this tree.
+  - Root-cause fix requested by the maintainer, acked by a second
+    maintainer.
+  - Routed through the bpf fixes tree.
+  - A third party asked for stable after reproducing it.
+  - In mainline since v7.4-rc1 with no follow-up fixes through v7.4-rc5.
+- **Against:**
+  - Changes JIT layout globally.
+  - Needs fuzz to apply.
+- **Unresolved:** I did not run the full BPF selftest suite, only
+  `lib/test_bpf` and the reproducer.
 
-Against: no public crash report; the exact firmware failure string is
-not in the message; HDP flush moves with the same opcode; scheduler-pipe
-latency can increase versus the old KIQ shortcut. None of that makes the
-current routing correct.
-
-Stable checklist:
-1. Obviously correct and tested: PASS. Pipe-only change, reviewed by
-   Hawking Zhang, applied by Alex Deucher. The firmware constraint
-   itself is the vendor statement, not something re-derived here.
-2. Fixes a real bug that affects users: PASS. Default unified MES on GC
-   12.1.0 queues heavyweight shootdown to KIQ.
-3. Important: PASS. Failed TLB invalidation on a GPU VM path (HIGH).
-4. Small and contained: PASS. One file, two sites.
+**9.2 Stable rules.**
+1. Obviously correct and tested: PASS. The arithmetic checks out, and
+   it's tested by me plus upstream CI.
+2. Fixes a real bug: PASS (reproduced).
+3. Important issue: PASS. Valid programs are rejected and the JIT has no
+   other path.
+4. Small and contained: PASS (+31/−78, one file).
 5. No new features or APIs: PASS.
-6. Applies to this tree: PASS. Pre-image matches.
+6. Applies to this tree: PASS with fuzz (context only).
 
-Exception category: hardware/firmware routing workaround in an existing
-driver, not a new device ID or DT change. It still qualifies as a bugfix
-under the normal rules.
+**9.3 Exception category.** Record: none applies.
+
+**9.4 Decision.** Record: YES. Convergence becomes guaranteed and both
+fatal-error paths go away. The worst case for a mis-sized jump remains a
+failed load, not bad code.
 
 ## Verification
 
-- [Phase 1] Subject and body parsed from the candidate. Tags: Liu,
-  Hawking Zhang, Alex Deucher. No Fixes, Reported-by, or stable Cc.
-- [Phase 2] Diff is the `enable_uni_mes` condition in
-  `mes_v12_1_misc_op` plus `AMDGPU_MES_KIQ_PIPE` →
-  `AMDGPU_MES_SCHED_PIPE` in `mes_v12_1_inv_tlbs_pasid`. Current file
-  still has the old lines at 577–580 and 969.
-- [Phase 2] `MES_MISC_OP_SET_SHADER_DEBUGGER` already overrides `pipe`
-  to the scheduler pipe at line 631.
-- [Phase 3] Blame: misc-op pipe from `e220edf2d6fd6d`; `INV_TLBS` KIQ
-  submit from `d0c989a0aad3f`. Both are ancestors of HEAD.
-- [Phase 3] `git log --oneline` on `mes_v12_1.c` shows no prior copy of
-  this fix. `6a42895ac1b71` is the earlier “use KIQ to distribute
-  inv_tlbs” change and is already in the tree.
-- [Phase 4] `b4 dig -c d0c989a0aad3f` failed: lore server error. Lore
-  URL fetch returned 403. Web mirror of the 2026-08-21 posting shows
-  this diff, Reviewed-by Hawking Zhang, and no discussion. UNVERIFIED:
-  full lore recipient list and any stable-list thread.
-- [Phase 5] `amdgpu_uni_mes` defaults to 1 (`amdgpu_drv.c`). GC 12.1.0
-  sets `enable_uni_mes` in `amdgpu_discovery_set_mes_ip_blocks()`.
-- [Phase 5] `amdgpu_tlb_fence_work()` calls
-  `amdgpu_gmc_flush_gpu_tlb_pasid(..., flush_type=2, ...)`.
-  `mes_v12_api_def.h` defines flush type 2 as heavyweight.
-- [Phase 5] `gmc_v12_1_flush_gpu_tlb_pasid()` calls
-  `invalidate_tlbs_pasid` only when unified MES is on and `mes.ring[0]`
-  is ready, but the implementation submits to KIQ (`AMDGPU_MES_PIPE_1`).
-  `AMDGPU_MES_SCHED_PIPE` is pipe 0.
-- [Phase 5] Timeout path in `mes_v12_1_submit_pkt_and_poll_completion()`
-  is 2100 ms, then `-ETIMEDOUT`. The PASID caller ignores the return.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Blob of `mes_v12_1.c` is
-  `f1098118d5c05d…`, not the patch’s pre-image, but the changed
-  statements match. Bug present; fix absent.
-- [Phase 8] Affected population is GC 12.1.0 with unified MES. Exact
-  oops text from a user report: UNVERIFIED. That did not decide the
-  verdict; the mis-routed heavyweight shootdown on the default path did.
-
-The patch corrects GFX 12.1 TLB shootdown routing on the default
-unified-MES path, is limited to code this tree already has, and is small
-enough to take.
+- [Phase 1] `git show ebf0ab370bcdc`: tags as listed. Applied by Alexei;
+  Acked-by Daniel Borkmann; no Fixes/Reported-by.
+- [Phase 3] `git log -S`: `is_imm8_jmp_offset` comes from c8831bdbfbab
+  (in v6.12-rc1), `jmp_offset = -2` from 1612a981b766 (v4.17 cycle).
+  Both are in HEAD.
+- [Phase 3] `git log ebf0ab370bcdc..origin/master --
+  arch/x86/net/bpf_jit_comp.c` plus a `--grep` for the SHA: no follow-up
+  fix.
+- [Phase 3] `git merge-base --is-ancestor`: the commit is in v7.4-rc1
+  and not in HEAD.
+- [Phase 4] `b4 dig -a`: v1 → v2; applied version is v2. `b4 dig -m` and
+  `b4 mbox` of v1: Alexei's redesign request, Daniel's acks, the pwbot
+  note "applied to bpf/bpf.git (master)", and Shang En Sim's stable
+  request (Message-ID 20261029222340.870378-1-sim@shangen.org, To
+  ast/daniel, no stable@).
+- [Phase 4] lei searches of lore for the SHA, and of stable@ for
+  SHA/subject: no other discussion.
+- [Phase 5] grep of `addrs[` and jump emitters in the patched local
+  file: only the three patched sites size jumps across insns.
+- [Phase 6] `git describe HEAD`: v7.3.6. `patch -p1 --dry-run`: all
+  hunks apply, three with fuzz; the diff of the result is identical in
+  content to upstream.
+- [Phase 6] Scratch detached worktree under ~/build, x86_64 defconfig
+  plus BPF_JIT: `make W=1 arch/x86/net/bpf_jit_comp.o` produced no
+  warnings.
+- [Phase 6] Built both kernels (BPF_JIT_ALWAYS_ON) and booted each in
+  qemu/KVM with a static loader for the a938f51d3522 program:
+  - **Unpatched:** `load FAILED errno=524`, "bpf_jit: fatal error".
+  - **Patched:** `load OK jited_len=189`, test run gives res=11
+    (expected 11).
+- [Phase 8] `lib/test_bpf.ko` on both kernels: 1061 passed, 0 failed,
+  1049/1049 JIT'ed; tail calls 10/10; skb_segment 2/2. Identical before
+  and after.
+- Cleanup: removed the scratch worktree, the build output and
+  /tmp/bpfjit-chk. The reproducer source and boot logs remain in
+  /home/sasha/build/bpfjit-repro.
+- UNVERIFIED: BPF selftests (`test_progs`/`test_verifier`) were not run
+  on the patched 7.3 kernel.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/mes_v12_1.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ arch/x86/net/bpf_jit_comp.c | 109 ++++++++++--------------------------
+ 1 file changed, 31 insertions(+), 78 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
-index 6e8a1c8587921..86faa64a7c6a1 100644
---- a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
-@@ -566,7 +566,8 @@ static int mes_v12_1_misc_op(struct amdgpu_mes *mes,
- 	union MESAPI__MISC misc_pkt;
- 	int pipe;
+diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
+index 0b95d84259cc5..dc2bdbfc7fc45 100644
+--- a/arch/x86/net/bpf_jit_comp.c
++++ b/arch/x86/net/bpf_jit_comp.c
+@@ -69,56 +69,6 @@ static bool is_imm8(int value)
+ 	return value <= 127 && value >= -128;
+ }
  
--	if (mes->adev->enable_uni_mes)
-+	/*OP_WRM_REG_WR_WAIT is used to do tlb invalidation which need to be handled in sched pipe for gfx_12_1.*/
-+	if (mes->adev->enable_uni_mes && input->op != MES_MISC_OP_WRM_REG_WR_WAIT)
- 		pipe = AMDGPU_MES_KIQ_PIPE;
- 	else
- 		pipe = AMDGPU_MES_SCHED_PIPE;
-@@ -960,7 +961,7 @@ static int mes_v12_1_inv_tlbs_pasid(struct amdgpu_mes *mes,
- 	if (ret < 0)
- 		return -EINVAL;
- 	mes_inv_tlbs.invalidate_tlbs.hub_id = ret;
--	return mes_v12_1_submit_pkt_and_poll_completion(mes, xcc_id, AMDGPU_MES_KIQ_PIPE,
-+	return mes_v12_1_submit_pkt_and_poll_completion(mes, xcc_id, AMDGPU_MES_SCHED_PIPE,
- 			&mes_inv_tlbs, sizeof(mes_inv_tlbs),
- 			offsetof(union MESAPI__INV_TLBS, api_status));
+-/*
+- * Let us limit the positive offset to be <= 123.
+- * This is to ensure eventual jit convergence For the following patterns:
+- * ...
+- * pass4, final_proglen=4391:
+- *   ...
+- *   20e:    48 85 ff                test   rdi,rdi
+- *   211:    74 7d                   je     0x290
+- *   213:    48 8b 77 00             mov    rsi,QWORD PTR [rdi+0x0]
+- *   ...
+- *   289:    48 85 ff                test   rdi,rdi
+- *   28c:    74 17                   je     0x2a5
+- *   28e:    e9 7f ff ff ff          jmp    0x212
+- *   293:    bf 03 00 00 00          mov    edi,0x3
+- * Note that insn at 0x211 is 2-byte cond jump insn for offset 0x7d (-125)
+- * and insn at 0x28e is 5-byte jmp insn with offset -129.
+- *
+- * pass5, final_proglen=4392:
+- *   ...
+- *   20e:    48 85 ff                test   rdi,rdi
+- *   211:    0f 84 80 00 00 00       je     0x297
+- *   217:    48 8b 77 00             mov    rsi,QWORD PTR [rdi+0x0]
+- *   ...
+- *   28d:    48 85 ff                test   rdi,rdi
+- *   290:    74 1a                   je     0x2ac
+- *   292:    eb 84                   jmp    0x218
+- *   294:    bf 03 00 00 00          mov    edi,0x3
+- * Note that insn at 0x211 is 6-byte cond jump insn now since its offset
+- * becomes 0x80 based on previous round (0x293 - 0x213 = 0x80).
+- * At the same time, insn at 0x292 is a 2-byte insn since its offset is
+- * -124.
+- *
+- * pass6 will repeat the same code as in pass4 and this will prevent
+- * eventual convergence.
+- *
+- * To fix this issue, we need to break je (2->6 bytes) <-> jmp (5->2 bytes)
+- * cycle in the above. In the above example je offset <= 0x7c should work.
+- *
+- * For other cases, je <-> je needs offset <= 0x7b to avoid no convergence
+- * issue. For jmp <-> je and jmp <-> jmp cases, jmp offset <= 0x7c should
+- * avoid no convergence issue.
+- *
+- * Overall, let us limit the positive offset for 8bit cond/uncond jmp insn
+- * to maximum 123 (0x7b). This way, the jit pass can eventually converge.
+- */
+-static bool is_imm8_jmp_offset(int value)
+-{
+-	return value <= 123 && value >= -128;
+-}
+-
+ static bool is_simm32(s64 value)
+ {
+ 	return value == (s64)(s32)value;
+@@ -1631,6 +1581,17 @@ static void emit_priv_frame_ptr(u8 **pprog, void __percpu *priv_frame_ptr)
  
+ #define INSN_SZ_DIFF (((addrs[i] - addrs[i - 1]) - (prog - temp)))
+ 
++/*
++ * addrs[] below i are from this pass, addrs[i] and above are from the previous
++ * one. 'moved' is how far back this pass moved the start of the current insn.
++ * With it a jump in either direction is sized by the insns it jumps over, plus
++ * its own previous size for a backward jump, none of which grow.
++ */
++static int jmp_distance(const int *addrs, int i, int off, int moved)
++{
++	return addrs[i + off] - addrs[i] + (off < 0 ? moved : 0);
++}
++
+ #define __LOAD_TCC_PTR(off)			\
+ 	EMIT3_off32(0x48, 0x8B, 0x85, off)
+ /* mov rax, qword ptr [rbp - rounded_stack_depth - 16] */
+@@ -1741,7 +1702,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 	u64 arena_vm_start, user_vm_start;
+ 	void __percpu *priv_stack_ptr;
+ 	int i, excnt = 0;
+-	int ilen, proglen = 0;
++	int ilen, moved, proglen = 0;
+ 	u8 *ip, *prog = temp;
+ 	u32 stack_depth;
+ 	int callee_saved_size;
+@@ -1859,6 +1820,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 	if (rw_image)
+ 		memcpy(rw_image + proglen, temp, ilen);
+ 	proglen += ilen;
++	moved = addrs[0] - proglen;
+ 	addrs[0] = proglen;
+ 	prog = temp;
+ 
+@@ -2830,8 +2792,8 @@ st:			insn_off = insn->off;
+ 			default: /* to silence GCC warning */
+ 				return -EFAULT;
+ 			}
+-			jmp_offset = addrs[i + insn->off] - addrs[i];
+-			if (is_imm8_jmp_offset(jmp_offset)) {
++			jmp_offset = jmp_distance(addrs, i, insn->off, moved);
++			if (is_imm8(jmp_offset)) {
+ 				if (jmp_padding) {
+ 					/* To keep the jmp_offset valid, the extra bytes are
+ 					 * padded before the jump insn, so we subtract the
+@@ -2871,23 +2833,10 @@ st:			insn_off = insn->off;
+ 			break;
+ 		case BPF_JMP | BPF_JA:
+ 		case BPF_JMP32 | BPF_JA:
+-			if (BPF_CLASS(insn->code) == BPF_JMP) {
+-				if (insn->off == -1)
+-					/* -1 jmp instructions will always jump
+-					 * backwards two bytes. Explicitly handling
+-					 * this case avoids wasting too many passes
+-					 * when there are long sequences of replaced
+-					 * dead code.
+-					 */
+-					jmp_offset = -2;
+-				else
+-					jmp_offset = addrs[i + insn->off] - addrs[i];
+-			} else {
+-				if (insn->imm == -1)
+-					jmp_offset = -2;
+-				else
+-					jmp_offset = addrs[i + insn->imm] - addrs[i];
+-			}
++			if (BPF_CLASS(insn->code) == BPF_JMP)
++				jmp_offset = jmp_distance(addrs, i, insn->off, moved);
++			else
++				jmp_offset = jmp_distance(addrs, i, insn->imm, moved);
+ 
+ 			if (!jmp_offset) {
+ 				/*
+@@ -2916,7 +2865,7 @@ st:			insn_off = insn->off;
+ 				break;
+ 			}
+ emit_jmp:
+-			if (is_imm8_jmp_offset(jmp_offset)) {
++			if (is_imm8(jmp_offset)) {
+ 				if (jmp_padding) {
+ 					/* To avoid breaking jmp_offset, the extra bytes
+ 					 * are padded before the actual jmp insn, so
+@@ -2949,7 +2898,7 @@ st:			insn_off = insn->off;
+ 
+ 		case BPF_JMP | BPF_EXIT:
+ 			if (seen_exit) {
+-				jmp_offset = ctx->cleanup_addr - addrs[i];
++				jmp_offset = ctx->cleanup_addr - addrs[i] + moved;
+ 				goto emit_jmp;
+ 			}
+ 			seen_exit = true;
+@@ -3010,6 +2959,7 @@ st:			insn_off = insn->off;
+ 			memcpy(rw_image + proglen, temp, ilen);
+ 		}
+ 		proglen += ilen;
++		moved = addrs[i] - proglen;
+ 		addrs[i] = proglen;
+ 		prog = temp;
+ 	}
+@@ -4051,20 +4001,23 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
+ 
+ 	/*
+ 	 * Before first pass, make a rough estimation of addrs[]
+-	 * each BPF instruction is translated to less than 64 bytes
++	 * each BPF instruction is translated to at most BPF_MAX_INSN_SIZE
++	 * bytes, so no insn grows in the first pass
+ 	 */
+ 	for (proglen = 0, i = 0; i <= prog->len; i++) {
+-		proglen += 64;
++		proglen += BPF_MAX_INSN_SIZE;
+ 		addrs[i] = proglen;
+ 	}
+ 	ctx.cleanup_addr = proglen;
+ skip_init_addrs:
+ 
+ 	/*
+-	 * JITed image shrinks with every pass and the loop iterates
+-	 * until the image stops shrinking. Very large BPF programs
+-	 * may converge on the last pass. In such case do one more
+-	 * pass to emit the final image.
++	 * Jumps are sized by the insns they jump over, which start at
++	 * their maximum size, so no insn grows from one pass to the
++	 * next. The loop iterates until the image stops shrinking, at
++	 * which point no insn has moved. Very large BPF programs may
++	 * converge on the last pass. In such case do one more pass to
++	 * emit the final image.
+ 	 */
+ 	for (pass = 0; pass < MAX_PASSES || image; pass++) {
+ 		if (!padding && pass >= PADDING_PASSES)
 -- 
 2.53.0
 
