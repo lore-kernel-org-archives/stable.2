@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874741;
-	b=f62mC9IySLibJ9QUkw0ZK92t0HhmoNWkBk0e/gSyIEdDzfRe9ZPwXPChS1wog0hBnLNJ
-	 XH0OAdhPXNC7IX4Z21kOwzBpjJGWi83xHk9VFy4iZ/kFIOaZegYSB2wfDi1STa1bWQGS0
-	 arEPbdYoT9PflCQ1urWbYVBkqUcZW0/VAdiqGLYCprIuECsS+jp/rBXWjY5NaNSZBwLbB
-	 Fhbt/4l6RjHfIAP3N+4j+TVKF61uZvIuq9EM/7VEWtneU8k5JEgjHgX9Lk0RgGnyhLruH
-	 vBaRyffXVXXrqmN2QlfXdM90Qofh/MIc+gPLYUG/iL2dj/Yb19VyuN1Xanmpp9jWKog==
+	t=1797874736;
+	b=N+w7JPcB8+CJSVYbG1gh8hLTMU8b0vbigcjDqxXWs6xLT+8To0V/Lf1ZL57QuKiV+Gq+
+	 ttSUjRBkMm130Np1ccsON0azQ8B6fw2ROIVDMdgRfopaKhUKG+0qukYCFnCnE2Z95jBPO
+	 3OEurkwchQFF8gWItHcFun6GQApNP0QFzUlGjoltohBQbTjRe43RFnK856/gTth5SE8Ey
+	 igtTidIl5WdvFoTOe8k4lkVs8EqFBVlxW+mbEo+qvBal+bBso9R78enzi6gbyymfkpkaO
+	 FCKwsiMFCfm8GZ2uExLHuaK0UE2C/txs66BCpxFElcrMfGtCp0Grk8QM16hZWJUZQCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874736;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=cVdrxPQHxVGdhJu9oV4KQhRBwFUE/1hB8LzcwNREngc=;
-	b=IMMO5Lts0MKlQsJ1BJypIZnTLeMMJkUYt/tjqkkhd0/y/fgwKVNQc3P9pDYRfRl4rI1z
-	 oAARWgzq2bi3lzktMfFgoUvaZc4QhqWC6R937ecgBta6mYiC4xhXIX83dML9wKSruHatI
-	 7u4kOGhT+sp8yXbtPiGM5nTS8Po76YUQf+aQN3zJXRY51HQ2MCAz4Vj03+Q/yyA353efG
-	 dEu6vqx6ziABAnVJGmL74P6Rm0XswwcD/teH0vfjDMkayeXXeQE3020VzxIBJ8gb6mC23
-	 w0nFlftr/W/cxMVJQaz2tmKxvKtkDjQJKNYjAR/12TMG4StMvHDY3cEozxla0ieqhYQ==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=+92yLoWO6rFZ3JIaCalny2nPgKkIufWXzvzUF/fjtyk=;
+	b=vnI6NVW/G9Qub1N3qT1U57y6xo19j/rf91q+hUFq2jXHWOmt+qGzZU2DKLQnzIvYUMn0
+	 BDApXgP/BsTXxKivXoiB4C6/hlLC29W4/j2bTUt0faDUWrkket8XPdZujBNt4hUNtZp5l
+	 niGRHhTMmps5CuoU8iwytVvZ2x8lypgfUWyfZLT55AxjR+4e63YyIlKkJnUUWrN7wb7NJ
+	 56Ji8wXM4ZPYRSDzJBIDnSq6vBggTdOJ96jdxMbAUZzu+UO54Jl+I3q19ECZs+miCIp1Z
+	 8wYmfFoujVYNQP7Z2g8wdmlW3ztVifpWVGpDByglzB+qAx5w28M2wwtdqFH4gCAZE2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qmlj5FXW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjIqzPFK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F03606B9B5;
-	Mon, 21 Dec 2026 17:39:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA60360B8300;
+	Mon, 21 Dec 2026 17:38:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qmlj5FXW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E0441F000E7;
-	Mon, 21 Dec 2026 17:39:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjIqzPFK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E2B31F000DA;
+	Mon, 21 Dec 2026 17:38:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874741;
-	bh=cVdrxPQHxVGdhJu9oV4KQhRBwFUE/1hB8LzcwNREngc=;
+	s=k20260515; t=1797874736;
+	bh=+92yLoWO6rFZ3JIaCalny2nPgKkIufWXzvzUF/fjtyk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Qmlj5FXWhTL4FxoL7T+Rkr7qNK/J6Fgu32v57AdAuJablepHOIEJ9JMorPUy4yRhg
-	 yQ1/ZtEjmbx6X7MRLrE3oFd8S7wAJ+o6I1ZXA2ugJMA0g6+rrlxHCFAlykO7HC14ZP
-	 FBW+KRPlwWDh1W9QgPdn2UAnHEgttOLOIPBwkcSe/dis2efB2/p5kHpieXrLHkeg7c
-	 6ItBCWmwFp+zjKTnk9ANb3y3HWG+S6oFfhkHkd6iBN2takC5EI7RtJEJahM+qKV3wR
-	 g2wVlLiVptDPbBqaiFG9RV3hO9KTuvwjrvQJd6QX+1VTviBn6WkVl1m/VItErkHYZ7
-	 GgXaRCRbtZNkg==
+	b=JjIqzPFKUbxLk8BSY39kEwu7AKAe22U1/2X14ELnTFd7yYokGsmrgwNDbQpmw1Ogv
+	 VyTZqecFSn3OCoRJQhE/oHbyUx/pzpe3/WAivYbm7BFs12M+W+sTtqV8IK80gET4Eg
+	 qUu1IEIi1V12kEZ/zF3okWJAkd/R/RzYRrvz0DhYZdw3oKQ4P8Rj3chgWxV7oqgX5v
+	 8ktWHZSByxHY8qdkcyYz1bc1CqSPrQjBrFNMzOviKQcYUxWfKkBawn/mCbVkTYpFeS
+	 SoXBCVxx0GKja2e3m5kEfWMKwhdbZ1Nn9ES+hS12FMd0IcrmcZBuHnoGDVew5ryhqO
+	 H/CWReSmDbVhw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lincoln Wallace <locnnil0@gmail.com>,
-	Paul Moore <paul@paul-moore.com>,
+Cc: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>,
+	Xu Yilun <yilun.xu@intel.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
+	mdf@kernel.org,
+	hao.wu@intel.com,
+	linux-fpga@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] doc: fix LSM ordering description for /sys/kernel/security/lsm
-Date: Mon, 21 Dec 2026 12:02:30 -0500
-Message-ID: <20261221171316.1184659-835-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] fpga: altera-cvp: Add helper to disable CvP mode
+Date: Mon, 21 Dec 2026 12:02:27 -0500
+Message-ID: <20261221171316.1184659-832-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,311 +69,247 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Lincoln Wallace <locnnil0@gmail.com>
+From: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
 
-[ Upstream commit 7dfacee94c9cac9e62149791f91ce7777d6d870e ]
+[ Upstream commit 0dcfad56e527a0816f77b94d17ebf98130f1ae21 ]
 
-The LSM usage document states that the capability module will always
-be first in /sys/kernel/security/lsm, followed by any "minor" modules
-and then the one "major" module.
+Factor out the clearing of CVP_MODE and HIP_CLK_SEL in
+VSE_CVP_MODE_CTRL into altera_cvp_disable_cvp_mode() and use it for
+STEP 17 in altera_cvp_write_complete().
 
-This does not match the current LSM infrastructure:
+No functional change. This prepares for reusing the helper in the
+teardown recovery path.
 
- - When CONFIG_SECURITY_LOCKDOWN_LSM_EARLY is enabled, lockdown is
-   initialized as an early LSM, before all other modules including
-   capability, and appears first in the list.
-
- - The integrity modules (e.g. IMA and EVM) register with
-   LSM_ORDER_LAST and are always placed at the end of the list,
-   regardless of the position of the major module.
-
- - The relative order of the remaining modules is not fixed by the
-   framework; it follows CONFIG_LSM or the "lsm=" kernel command
-   line parameter.
-
-Rewrite the paragraph to describe the actual ordering: lockdown
-first when early lockdown is enabled, capability otherwise,
-integrity modules at the end, and the remaining modules in the
-configured order.
-
-Signed-off-by: Lincoln Wallace <locnnil0@gmail.com>
-[PM: subject tweak]
-Signed-off-by: Paul Moore <paul@paul-moore.com>
+Signed-off-by: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
+Reviewed-by: Xu Yilun <yilun.xu@intel.com>
+Link: https://lore.kernel.org/r/20260923053233.10890-2-muhammad.nazim.amirul.nazle.asmade@altera.com
+Signed-off-by: Xu Yilun <yilun.xu@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport the ordering correction to the checked-out v7.3.6 tree.** Its
-administrator guide says capability always comes first and a major LSM
-comes last. Both claims are demonstrably wrong here. Early lockdown
-precedes capability, and built-in IMA and EVM occupy the final group.
-The commit applies independently and changes one documentation
-paragraph. I would tighten its last sentence to cover two cases verified
-in this checkout.
+**Verdict: YES, but only together with its follow-up 093da48782df3.** On
+its own this commit changes nothing. Its only purpose is to provide the
+helper that the next patch in the series calls.
 
-### Phase 1 · Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** `doc` is the prefix and `fix` is the verb. Commit
-  `7dfacee94c9c` corrects the description of `/sys/kernel/security/lsm`.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Lincoln
-  Wallace <locnnil0@gmail.com>` and `Signed-off-by: Paul Moore
-  <paul@paul-moore.com>`. `[PM: subject tweak]` is an editorial note.
-  There are no other trailers.
-- **1.3 Record:** The author identifies three discrepancies involving
-  early lockdown, the final integrity modules, and the configured order
-  of the intervening modules. The symptom is an observable list that
-  contradicts the guide. The message gives no affected version, crash,
-  or user incident.
-- **1.4 Record:** This is an explicit documentation fix. The diff
-  contains no hidden change to enforcement or initialization.
+- **1.1 Subject:** `fpga: altera-cvp:`, verb "Add helper". It moves
+  existing code into a function that later code can reuse.
+- **1.2 Tags:**
+  - Author: Nazim Amirul (Altera).
+  - Reviewed-by and committed by Xu Yilun, the FPGA maintainer.
+  - Link: `20260923053233.10890-2-...@altera.com`.
+  - No Reported-by, Tested-by, Fixes: or Cc: stable.
+- **1.3 Body:** It says outright "No functional change. This prepares
+  for reusing the helper in the teardown recovery path."
+- **1.4 Hidden fix?** No. This is a pure preparatory refactor.
 
-### Phase 2 · Diff
+## Phase 2: Diff
 
-- **2.1 Record:** One file, `Documentation/admin-guide/LSM/index.rst`,
-  one hunk, nine lines added and three removed. No function changes.
-- **2.2 Record:** The old paragraph promises capability → minor modules
-  → major module. The replacement describes early lockdown when
-  configured, capability, modules in configured order, and the final
-  integrity group.
-- **2.3 Record:** The bug is incorrect documentation of an existing
-  userspace-readable interface. The correction matters when someone
-  compares a running system’s list with the guide.
-- **2.4 Record:** The first and last groups match the local
-  registrations. The final sentence has two qualifications. With
-  `security=` and no `lsm=`, the parser can append an otherwise unlisted
-  legacy module just before the integrity group. Also, TOMOYO carries
-  `LSM_FLAG_LEGACY_MAJOR` without `LSM_FLAG_EXCLUSIVE`, so it can appear
-  alongside SELinux. I would describe “the remaining active modules” and
-  mention the legacy append case. [Local ordering
-  code](/home/sasha/linux-cve/security/lsm_init.c:198) · [TOMOYO
-  registration](/home/sasha/linux-cve/security/tomoyo/tomoyo.c:614)
+- **2.1 Scope:** one file, `drivers/fpga/altera-cvp.c`, +11/-4.
+  - Adds `altera_cvp_disable_cvp_mode()`.
+  - Changes `altera_cvp_write_complete()` to call it.
+- **2.2 STEP 17:** before, it did an inline read of `VSE_CVP_MODE_CTRL`,
+  cleared `HIP_CLK_SEL` and `CVP_MODE`, and wrote it back. After, the
+  helper does the same read, the same two clears and the same write. The
+  register access sequence is identical.
+- **2.3 Bug mechanism:** none. It is a refactor.
+- **2.4 Risk:** essentially zero. The helper is defined before its only
+  caller, so it cannot be flagged as an unused static function.
 
-### Phase 3 · Git history
+## Phase 3: Git history
 
-- **3.1 Record:** Blame traces the old ordering claim to `d69dece5f5b6`,
-  which introduced the interface and its documentation in v4.11. The
-  prose went stale as the implementation evolved. `c91d8106b370` brought
-  major LSMs into configured ordering in v5.1, `000d388ed3bb` added
-  early lockdown in v5.4, and `cd3cec0a02c7` and `923831117611`
-  registered IMA and EVM individually in v6.9. All are ancestors of this
-  checkout.
-- **3.2 Record:** There is no `Fixes:` target. Blame, path-limited
-  history, and release-tag ancestry establish the chronology above.
-- **3.3 Record:** The immediately preceding upstream change to the file,
-  `5a06263597a8`, corrects the selection-mechanism paragraph near the
-  top. The local file history contains neither paragraph correction.
-- **3.4 Record:** Wallace also authored the companion documentation
-  patch and an IMA fix, `5ff232d31106`. The local `MAINTAINERS` file
-  lists Moore as a security subsystem maintainer. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:24772)
-- **3.5 Record:** The companion changes surrounding context only. The
-  candidate’s normal Git diff applies directly to the local file without
-  it.
+- **3.1 Blame:** the STEP 17 lines come from 34d1dc17ce978 ("fpga
+  manager: Add Altera CvP driver", 2017, first in v4.14). The read/write
+  accessors came later via eb12511f0d47b. All of this is in v7.3.6.
+- **3.2 Fixes: tag:** none to follow.
+- **3.3 Series:** this is patch 1/2 of "[PATCH v3 0/2] fpga: altera-cvp:
+  Retry teardown on CFG_RDY timeout". In linux-next, patch 2/2 is
+  093da48782df3, "fpga: altera-cvp: Retry teardown and reset CVP state
+  on failure".
+  - That patch adds `altera_cvp_recovery()`, which calls
+    `altera_cvp_disable_cvp_mode()`.
+  - Both `altera_cvp_write_init()` and `altera_cvp_write_complete()` are
+    switched over to use it.
+- **3.4 Author:** an Altera (vendor) engineer. These two patches are the
+  author's only commits under `drivers/fpga` in linux-next.
+- **3.5 Dependency:** `git apply --check` of 093da48782df3 **succeeds on
+  v7.3.6 without this commit**. The build would then fail on an
+  undeclared function. So the follow-up's dependency on this commit is
+  invisible at apply time, and the two must travel together.
 
-### Phase 4 · Mailing-list review
+## Phase 4: Mailing list
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to Wallace’s July
-  2026 submission, patch 2 of 2. The revision search found v1, and the
-  newer-revision check found no successor. Casey Schaufler raised a
-  possible Kconfig simplification on the cover letter. Wallace explained
-  why the documentation correction stood independently. Moore
-  subsequently confirmed the upstream merge. The seven-message thread
-  contains no objection to patch 2 or stable nomination. [Original patch
-  and discussion](https://lore.kernel.org/linux-security-
-  module/20260714013832.977443-3-locnnil0@gmail.com/) · [Moore’s reply](
-  https://lore.kernel.org/r/7af3da1c32e9b388771aa7406dd42098@paul-
-  moore.com)
-- **4.2 Record:** `b4 dig -w` confirmed that Moore, Jonathan Corbet, and
-  the LSM, documentation, and kernel mailing lists were included.
-  Moore’s reply establishes maintainer involvement. The commit carries
-  no formal `Reviewed-by` or `Tested-by`.
-- **4.3 Record:** The candidate has no `Reported-by` or bug-report link.
-  The thread documents the discrepancy directly. The number of affected
-  readers is unknown.
-- **4.4 Record:** Patch 1 concerns `CONFIG_LSM`, `lsm=`, and deprecated
-  `security=` selection. Its reference to a previously rejected wording
-  change concerns patch 1. [Series cover letter](https://lore.kernel.org
-  /r/20260714013832.977443-1-locnnil0@gmail.com)
-- **4.5 Record:** I could not verify the wider stable-list history.
-  Direct requests returned HTTP 403, alternate archive queries returned
-  HTTP 404, and a web search returned no matches. This uncertainty
-  carries no weight in the verdict.
+- **4.1 Revisions:** `b4 dig -a` finds the v3 series. v1 was posted
+  2026-06-18 and v2 2026-09-15.
+  - v3 split this helper out into its own preparatory patch.
+  - v3 also replaced v2's retry loop with a single retry.
+- **4.2 Review:** Xu Yilun replied to the cover letter on 2026-09-29
+  with Reviewed-by and "Applied to for-next". Moritz Fischer, Tom Rix
+  and linux-fpga were on Cc.
+- **4.3 Bug report:** the cover letter says: "After a bad bitstream, the
+  CFG_RDY poll at the end of teardown can time out because CVP_STATUS
+  gets stuck." There is no separate public bug report.
+- **4.4 / 4.5:** there were no NAKs and nobody proposed the series for
+  stable.
 
-### Phase 5 · Code semantics
+## Phase 5: Code semantics
 
-- **5.1 Record:** No functions are modified. The relevant implementation
-  is `early_security_init()`, `security_init()`, `lsm_order_parse()`,
-  `lsm_order_append()`, and `lsm_read()`.
-- **5.2 Record:** `start_kernel()` calls early security initialization
-  before regular security initialization. `security_init()` chooses the
-  boot-supplied or built-in ordering string. On the read side,
-  securityfs registers `lsm_read()` as the file’s `.read` callback.
-  [Boot sequence](/home/sasha/linux-cve/init/main.c:1014) · [Securityfs
-  file operations](/home/sasha/linux-cve/security/inode.c:356)
-- **5.3 Record:** The early path appends lockdown when built as an early
-  LSM. The regular parser appends `FIRST`, configured `MUTABLE` entries,
-  any outstanding legacy selection, then `LAST`. `lsm_order_append()`
-  records the IDs in that order. `lsm_read()` walks the same array from
-  index zero and emits comma-separated names. [Append
-  operation](/home/sasha/linux-cve/security/lsm_init.c:186) · [Read
-  implementation](/home/sasha/linux-cve/security/inode.c:315)
-- **5.4 Record:** An ordinary userspace read reaches this code when
-  securityfs is accessible. The file is created with mode `0444`. The
-  in-tree LSM selftest provides a concrete consumer that compares the
-  file’s sequence with `lsm_list_modules()`. [File
-  creation](/home/sasha/linux-cve/security/inode.c:375) · [Selftest
-  comparison](/home/sasha/linux-
-  cve/tools/testing/selftests/lsm/lsm_list_modules_test.c:85)
-- **5.5 Record:** Capability uses `LSM_ORDER_FIRST`. IMA and EVM both
-  use `LSM_ORDER_LAST`. Lockdown’s Kconfig help independently specifies
-  that early lockdown precedes every other LSM.
-  [Capability](/home/sasha/linux-cve/security/commoncap.c:1517) ·
-  [IMA](/home/sasha/linux-cve/security/integrity/ima/ima_main.c:1395) ·
-  [EVM](/home/sasha/linux-cve/security/integrity/evm/evm_main.c:1230) ·
-  [Lockdown](/home/sasha/linux-cve/security/lockdown/Kconfig:9)
+- **5.1 Functions:** `altera_cvp_disable_cvp_mode()` (new) and
+  `altera_cvp_write_complete()`.
+- **5.2 Callers:** `write_complete` and `write_init` are
+  `fpga_manager_ops` callbacks. They are reached through the FPGA
+  manager core when a CvP bitstream is loaded, for example via fpga-
+  region or firmware loading.
+- **5.3 What the helper touches:** `altera_read_config_dword()` and
+  `altera_write_config_dword()`, which are PCI config-space accesses.
+- **5.4 The failure the follow-up fixes, traced through the code:**
+  1. A bad bitstream leaves `CFG_RDY` stuck.
+  2. On the next attempt, `write_init` sees `CFG_RDY` already set (lines
+     346-351) and calls `altera_cvp_teardown()`.
+  3. The poll for `CFG_RDY == 0` times out and an error is returned.
+  4. Every later reprogramming attempt fails the same way.
+- **5.5 Safety of the follow-up's recovery:** `write_init` re-sets
+  `HIP_CLK_SEL` and `CVP_MODE` at STEP 2 (lines 357-365) after teardown.
+  So clearing them during recovery is safe.
 
-### Phase 6 · Local applicability
+## Phase 6: This tree (v7.3.6)
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The checked-out guide contains the erroneous
-  paragraph, and the implementation contains all the ordering mechanisms
-  relevant to the correction. [Affected paragraph](/home/sasha/linux-
-  cve/Documentation/admin-guide/LSM/index.rst:25)
-- **6.2 Record:** `git apply --check --verbose` accepted the commit’s
-  normal diff at line 25, with a two-line offset. The pasted 20-line-
-  context form fails because its leading context includes patch 1’s
-  rewritten introduction. Using the commit’s normal diff resolves that
-  mismatch without a prerequisite.
-- **6.3 Record:** The local file, blame, and path-limited history show
-  no equivalent correction. The existing Kconfig help accurately
-  describes initialization order, but the administrator guide still
-  gives the conflicting account. [Kconfig help](/home/sasha/linux-
-  cve/security/Kconfig:276)
+- **6.1:** all the affected code is present and unchanged since
+  2019/2021.
+- **6.2:** this commit applies cleanly, as checked with `git apply
+  --check`. 9da70a43b5fea, the commit that comes before it upstream, is
+  already in v7.3.6.
+- **6.3:** neither this commit nor 093da48782df3 is in this tree.
 
-### Phase 7 · Subsystem
+## Phase 7: Subsystem
 
-- **7.1 Record:** **CORE** for the LSM framework being described. The
-  patch scope is its administrator guide.
-- **7.2 Record:** The latest 20 local `security/` commits include LSM
-  core, AppArmor, IMA, and IPE work. The guide’s own history shows that
-  the ordering paragraph survived those implementation changes.
+- **7.1:** FPGA manager driver for Altera/Intel CvP over PCIe. This is a
+  peripheral driver, but it is used by deployed FPGA accelerator boards.
+- **7.2:** activity on this file is low.
 
-### Phase 8 · Impact and risk
+## Phase 8: Impact and risk
 
-- **8.1 Record:** The affected population is readers interpreting active
-  LSMs on systems with the securityfs interface. The output they see
-  depends on the build and boot configuration.
-- **8.2 Record:** The discrepancy is deterministic. An early-lockdown
-  build puts `lockdown` before `capability`. With SELinux and Yama
-  active, the configured list can put `selinux` before `yama`. An
-  unprivileged reader can observe the result where mount and access
-  policy permit.
-- **8.3 Record:** **LOW severity.** The guide can make a valid security
-  configuration look incorrectly ordered. The evidence establishes a
-  documentation defect and no enforcement failure.
-- **8.4 Record:** The benefit is accurate interpretation of a security
-  interface. Runtime regression risk is negligible because the patch
-  changes only prose. The residual risk is the wording about legacy
-  selection and the number of major modules.
+- **8.1 Who is affected:** users of Altera CvP-capable FPGA cards.
+- **8.2 Trigger:** the follow-up's bug is hit by any failed or bad
+  bitstream load. After that, every reprogram attempt fails.
+- **8.3 Severity:** the device stays wedged for CvP reprogramming,
+  presumably until a reboot or reset (not verified). That is medium-high
+  for affected users. There is no crash or corruption.
+- **8.4 Risk vs benefit:**
+  - This commit: zero risk.
+  - The follow-up: low risk. It is about 25 lines and only runs after a
+    teardown timeout. In practice it repeats the STEP 17 clear and
+    retries once.
 
-### Phase 9 · Decision
+## Phase 9: Synthesis
 
-- **9.1 Record:** The local mismatch, verified ordering logic,
-  independent applicability, and narrow scope favor backporting. The two
-  wording qualifications count against copying the last sentence
-  verbatim. Wider stable-list discussion, independent boot testing, and
-  incident counts remain unverified.
-- **9.2 Record:** The six requested checks give the following results.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+**For:**
+- It is a required prerequisite for 093da48782df3.
+- That follow-up is a small, vendor-written, maintainer-reviewed
+  hardware-recovery workaround for a real failure: the FPGA cannot be
+  reprogrammed after a bad bitstream.
+- This commit is verifiably behaviour-neutral and applies cleanly.
+- The follow-up applies cleanly without it but would not build. Shipping
+  the follow-up alone would break the build.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **FAIL as an exhaustive description** |
-The central ordering correction passed focused checks. Two verified edge
-cases qualify the final sentence. |
-| Fixes a real user-facing bug | **PASS** | The guide contradicts the
-list produced by this checkout. |
-| Important runtime or security failure | **FAIL** | The demonstrated
-impact is documentation accuracy. |
-| Small and contained | **PASS** | One paragraph, +9/−3. |
-| No new feature or API | **PASS** | Only an `.rst` file changes. |
-| Applies to this tree | **PASS** | The normal commit diff applied to a
-temporary copy of the local file. |
+**Against:**
+- On its own it fixes nothing.
+- Nobody nominated the series for stable, and the maintainer queued it
+  for the next merge window rather than as an urgent fix.
 
-- **9.3 Record:** The documentation-correction exception applies. The
-  edit corrects a factual claim about observable behavior.
-- **9.4 Record:** The correction merits backporting to v7.3.6. The local
-  implementation supports the substantive change, and the two
-  qualifications require only a prose adjustment.
+**Stable rules checklist:**
 
-### Verification
-
-| Phase | Actions and results |
+| Rule | Result |
 |---|---|
-| 1 | Located `7dfacee94c9c` by path-limited subject search. `git show
--s --format=fuller` verified the message, author, committer, trailers,
-and editorial note. |
-| 2 | `git show --numstat --patch` verified the single hunk and +9/−3
-scope. `git show --check` passed. A temporary copy of the patched
-paragraph rendered to HTML with zero Docutils warnings. |
-| 3 | Used targeted `git blame`, path-limited file and author histories,
-historical diffs, and `git merge-base --is-ancestor` against release
-tags and `HEAD`. These verified the prose origin, implementation
-chronology, companion change, and author history. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, read the seven-
-message mbox, and checked for newer revisions. These recovered the exact
-series, recipients, and review. The separate stable-archive searches
-were inconclusive. |
-| 5 | Traced callers, registrations, parser branches, list construction,
-file operations, and the selftest in the checkout. A temporary userspace
-harness compiled the local parser and append functions and passed four
-cases covering ordinary ordering, early lockdown, an unlisted legacy
-selection, and SELinux alongside TOMOYO. This was a parser test; no
-v7.3.6 boot test was performed. |
-| 6 | Checked the release tag, Makefile, local paragraph, file history,
-and candidate-parent diff. Tested both normal and 20-line patch context,
-then applied the normal diff to a temporary copy. |
-| 7 | Read the local security maintainer entry and the latest 20 path-
-limited `security/` commits. |
-| 8 | Checked securityfs build selection, file mode, read callback, and
-the userspace test consumer. The one-file diff establishes the runtime-
-risk assessment. |
-| 9 | Compared the verified findings with the checkout’s stable rules
-and the requested documentation exception. |
+| 1. Obviously correct | PASS |
+| 2. Fixes a real bug | FAIL alone; PASS together with 093da48782df3 |
+| 3. Important issue | Through the follow-up: wedged hardware state,
+medium |
+| 4. Small and contained | PASS (+11/-4) |
+| 5. No new features or APIs | PASS (static helper only) |
+| 6. Applies to this tree | PASS |
+
+**Exception category:** the pair falls under hardware workaround.
+
+**Decision:** YES, but only as a prerequisite, backported in the same
+batch as 093da48782df3 and ordered before it. If 093da48782df3 is not
+taken, this commit has no value and should be dropped with it.
+
+## Verification
+
+- [Phase 1] Read the commit message: the author says "No functional
+  change", and there are no Fixes:, Cc: stable or Reported-by tags.
+- [Phase 2] Compared the diff line by line: the helper does the same
+  read, the same two clears and the same write as the old inline STEP
+  17.
+- [Phase 3] `git blame`: STEP 17 comes from 34d1dc17ce978 (2017, v4.14)
+  and eb12511f0d47b (2019), and the `CFG_RDY` teardown call in
+  `write_init` from 34d1dc17ce978.
+- [Phase 3] `git log linux-next/master -- drivers/fpga/altera-cvp.c`:
+  this commit is 0dcfad56e527a, followed by 093da48782df3. `git show
+  093da48782df3` confirms it calls `altera_cvp_disable_cvp_mode()`.
+- [Phase 3] `git log --author="Nazim Amirul" linux-next/master --
+  drivers/fpga`: only these two commits.
+- [Phase 3] `git apply --check` of 093da48782df3 alone on v7.3.6: rc=0.
+  That shows the dependency is not caught at apply time.
+- [Phase 4] `b4 dig -c 0dcfad56e527a -a`: v3 0/2 series. The cover
+  letter links v1 (2026-06-18) and v2 (2026-09-15).
+- [Phase 4] `b4 mbox` of the thread: Xu Yilun gave Reviewed-by and
+  "Applied to for-next" on 2026-09-29. Searched the mbox for "stable"
+  and "Fixes:": no matches.
+- [Phase 5] Read `altera_cvp_write_init()` in this tree: it re-sets
+  `HIP_CLK_SEL` and `CVP_MODE` after teardown, so the recovery is safe.
+- [Phase 6] `git describe HEAD` is v7.3.6. `git merge-base --is-ancestor
+  9da70a43b5fea HEAD` succeeds. `git apply --check` of this commit
+  succeeds.
+- UNVERIFIED: whether a wedged CvP state needs a full reboot or just a
+  PCIe reset to recover. No public bug report or user report was found.
+- UNVERIFIED: no compile test of this commit on v7.3.6. It is a trivial
+  static-function extraction.
 
 **YES**
 
- Documentation/admin-guide/LSM/index.rst | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ drivers/fpga/altera-cvp.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/admin-guide/LSM/index.rst b/Documentation/admin-guide/LSM/index.rst
-index c24310c709dcd..9518495edfbc3 100644
---- a/Documentation/admin-guide/LSM/index.rst
-+++ b/Documentation/admin-guide/LSM/index.rst
-@@ -27,9 +27,15 @@ man-pages project.
- A list of the active security modules can be found by reading
- ``/sys/kernel/security/lsm``. This is a comma separated list, and
- will always include the capability module. The list reflects the
--order in which checks are made. The capability module will always
--be first, followed by any "minor" modules (e.g. Yama) and then
--the one "major" module (e.g. SELinux) if there is one configured.
-+order in which checks are made. The capability module will be
-+first, unless CONFIG_SECURITY_LOCKDOWN_LSM_EARLY is enabled, in
-+which case the lockdown module will precede it. The integrity
-+modules (e.g. IMA and EVM), if enabled in the kernel
-+configuration, are always placed at the end of the list. Any
-+other "minor" modules (e.g. Yama) and the one "major" module
-+(e.g. SELinux), if there is one configured, appear in between,
-+in the order given by CONFIG_LSM or the ``"lsm=..."`` kernel
-+command line parameter.
+diff --git a/drivers/fpga/altera-cvp.c b/drivers/fpga/altera-cvp.c
+index 070c025ee2154..99aa078e94cfe 100644
+--- a/drivers/fpga/altera-cvp.c
++++ b/drivers/fpga/altera-cvp.c
+@@ -280,6 +280,16 @@ static int altera_cvp_send_block(struct altera_cvp_conf *conf,
+ 	return 0;
+ }
  
- Process attributes associated with "major" security modules should
- be accessed and maintained using the special files in ``/proc/.../attr``.
++static void altera_cvp_disable_cvp_mode(struct altera_cvp_conf *conf)
++{
++	u32 val;
++
++	altera_read_config_dword(conf, VSE_CVP_MODE_CTRL, &val);
++	val &= ~VSE_CVP_MODE_CTRL_HIP_CLK_SEL;
++	val &= ~VSE_CVP_MODE_CTRL_CVP_MODE;
++	altera_write_config_dword(conf, VSE_CVP_MODE_CTRL, val);
++}
++
+ static int altera_cvp_teardown(struct fpga_manager *mgr,
+ 			       struct fpga_image_info *info)
+ {
+@@ -498,10 +508,7 @@ static int altera_cvp_write_complete(struct fpga_manager *mgr,
+ 	}
+ 
+ 	/* STEP 17 - reset CVP_MODE and HIP_CLK_SEL bit */
+-	altera_read_config_dword(conf, VSE_CVP_MODE_CTRL, &val);
+-	val &= ~VSE_CVP_MODE_CTRL_HIP_CLK_SEL;
+-	val &= ~VSE_CVP_MODE_CTRL_CVP_MODE;
+-	altera_write_config_dword(conf, VSE_CVP_MODE_CTRL, val);
++	altera_cvp_disable_cvp_mode(conf);
+ 
+ 	/* STEP 18 - poll PLD_CLK_IN_USE and USER_MODE bits */
+ 	mask = VSE_CVP_STATUS_PLD_CLK_IN_USE | VSE_CVP_STATUS_USERMODE;
 -- 
 2.53.0
 
