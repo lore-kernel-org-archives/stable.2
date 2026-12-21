@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874649;
-	b=zkjLDbHI0O8F/Fq5118E3SsWOIBgMHq4IUiCjIrkxrDilJ2ROZhGvN4eVev2T/dTccf6
-	 N+97K7ccMc83/MEaw08+Eot8CGmy0Hbu/wuUN+gRLaBb/fg13U185xM2TrZ/zV6IpTiFA
-	 cxEByZcAF/IM8YXlwA6GHiuix3DB7iNT7UeNc10I9DZIZMtPZ/iq9450C/1earvwaHK5b
-	 Fr3CcewaI/2PI2Lon0VRajiuQ1oTvQw0R9QrxmvtbiGUb+GX7KbvSv7aSNxWnrNNBJZ0m
-	 V0rh3nDfJWn9BogJEQKqRuHsVBqrBOhTh00UL9OPIeZ8NOOnjgz/+hhPn4OfdDSBYzA==
+	t=1797874652;
+	b=4IQS9wdbzceYejmQuvdwwxdIsitV8xR7TNZxqWGseT028ss3OQTDw6nXDIt/gsFyjIrv
+	 JQTzH09R6kccAD3fV0Bo1CKUY8xaoVZN8oyIF1AAFu+x33Rk13Bap07V9sxPSxu90huek
+	 hQWUVmdO9LOgNAjzBJ6GDJgBYwDCQAqpIH1Y7JK/ycox7bzvDh19kPtEVoyusEWVhrhrB
+	 nVMBkVyxcdkUpGWGiZ8Js1TE8Ubr/4iX2s2U9wMnerhBb4gKp1m4OzYGzPTqkWLkBEG3L
+	 tHJQybT1+mga+HnNFZCGz8ULNp79YOgyqYw2nONtPYpmbwaR9MAMWMnYn/Qp8SJPHgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874652;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=EgA2Y1wzqFoP23xm9thaUFfxYlFae4W6A99S8nKZUUc=;
-	b=c8GzMoytbYcYmGnI8QSkAMyWoN9hw1OQ5lnnl9t4kPaQ5KpemMILbZ4FRSevk3ua8AlA
-	 EWzBGafu9yo2lkXmbEL4Msd3V6dm5VlJ6fuJcnI0b+fTw6ibBa/M7Mqjs2p/xtV58aljX
-	 6Hnt0DYOWx9G7LZZ2w54uVeUjHooPSlfnZUixDTTwzS0UJl6yXOlgnr6MfZwQe/tuuAn1
-	 BrYnk96gHK25F+EfqyN1L1mBtO5QXsRotnNSQ+ePm+nfjRgCcZVJtW8IzqCZJyABXtL1K
-	 cS8FEK1sPZSlMp2acLT0JazNuaf5AWZHH8nCwEaDAce4kmObNNON/n6n+pJ/NVBXkfg==
+	bh=JM+R7nRVD5PzkbKpOLKOqkabB3RrOkvs9B8tcZ/6DZM=;
+	b=tCAtJgSogoSsFtlDmOq72Xg3iuBIhfFklAUSrlFMoYzBi2DskLdV7fupfZlQM0MiqDBm
+	 50rz0a5Y8lNrxQeqWFySrZnkNF8JxiCqFVfe0nvrk+gRTRk173WQAlaQNvnU8OCCs2iDX
+	 SfuT8QssLQtsd9TRpjVq4XIiE/bzALeUbe1uGFtS8xg+CZCbP22wv0DnnKA+4s43TTjzG
+	 TC9oLirjHJHrcugNZ7cnIyim1LGaoKxRI5gtnBy1k83BZAc3iofMpQn6++UPk2oEbyWoD
+	 1FoiHxJFI6KeFumNu7e9cLGiFDQ5HyPk2XMbAaS32swShx9aTbrp1J1xyfy6GFO31RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BydsSFbL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4ae4c0S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 219DD6137B80;
-	Mon, 21 Dec 2026 17:37:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D1960B3749;
+	Mon, 21 Dec 2026 17:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BydsSFbL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EF3A1F000E8;
-	Mon, 21 Dec 2026 17:37:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4ae4c0S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41EDA1F000D9;
+	Mon, 21 Dec 2026 17:37:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874648;
-	bh=EgA2Y1wzqFoP23xm9thaUFfxYlFae4W6A99S8nKZUUc=;
+	s=k20260515; t=1797874652;
+	bh=JM+R7nRVD5PzkbKpOLKOqkabB3RrOkvs9B8tcZ/6DZM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BydsSFbLLe42tgN5wemM4egqVig8x1BHPcdrWWdPiuod52XI6n3bG8rMXY/0py9gc
-	 QWL5Gr+4YKr5KumOZS9aW3dWpWmaTwxVeGQRWVamm/iu5wMo9w1eGD7AdczuRrlg18
-	 dtJFt/SBWY2UtFkrKS41fzavSjpKbzNtKo4gckz8jQKobtqpzrbIvtm23544Hh6HCn
-	 pxWbWysESjjbVktK3q37OnYQrKHORuTr3fZoenveRgukeNwRYZsCo/bE2bYF1nGRyc
-	 GZnLvyofPoCWi9llNLU6Bqu6VeVth7dH7nGAZLRqjCjmGvi1pNWb5UeONhTPUp2iNT
-	 0lG8MQOfwAxjg==
+	b=n4ae4c0S3h9OZfFOEtuXs5/quBJdFzGHKFqL0nEHnchgW6key7q5B8Ry/VoCWuI8/
+	 RGgiFHzZDQCzRvPOFYBmsvydPux87k+HdDUNvomD2qQeKmz3RU1XLGQnHbUjilRirH
+	 pWWfWNNTSF16mqgGPM6GOXyoDPbe2lv6p9ZNfodcUojlZWyahCN3sunhMfNdM2oL+9
+	 8dyV09FC/YY1a1cNn75CNYTqRrqEnwn2cIazwxzyoHvigjuSXYrnkNmACoaGWXZXB5
+	 Kdt6t2xs/FKn3IH7X/giHbIhTG4AKHZPhzR8DJJXuIeg4KMtDx0RwGiFBSPUVpLkiL
+	 XaXuQFW3gGEJQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Douglas Anderson <dianders@chromium.org>,
+Cc: Jan Kara <jack@suse.cz>,
 	Sasha Levin <sashal@kernel.org>,
-	thierry.reding@gmail.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
+	jack@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] drm/panel-edp: add CSOT MNE007QB1-1 entry
-Date: Mon, 21 Dec 2026 12:01:39 -0500
-Message-ID: <20261221171316.1184659-784-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] udf: Fix incorrect error code in udf_current_aext()
+Date: Mon, 21 Dec 2026 12:01:41 -0500
+Message-ID: <20261221171316.1184659-786-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,357 +68,287 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+From: Jan Kara <jack@suse.cz>
 
-[ Upstream commit 8a43738e56d9eb76a573cabab4c9c0e73eab23b2 ]
+[ Upstream commit e5801273f93eb7513850b1c38ea14d69f2de1592 ]
 
-14" 1920x1200 IPS panel used on Lenovo ThinkPad T14s Gen 7 (Mahua).
-The panel identifies as CSW 0x1465 over eDP AUX and is not in
-edp_panels[] today, so probe falls back to conservative timings.
+There are two places in udf_current_aext() that return -1 instead of
+proper error code. Fix them.
 
-EDID, read over the panel's DP AUX DDC bus:
-
-  00 ff ff ff ff ff ff 00 0e 77 65 14 00 00 00 00
-  00 23 01 04 a5 1e 13 78 07 37 3a a3 55 4d 9c 25
-  0c 50 55 00 00 00 01 01 01 01 01 01 01 01 01 01
-  01 01 01 01 01 01 35 3c 80 a0 70 b0 23 40 30 20
-  66 00 2d bc 10 00 00 18 00 00 00 fd 00 1e 3c 4a
-  4a 10 01 0a 20 20 20 20 20 20 00 00 00 fe 00 43
-  53 4f 54 20 54 33 0a 20 20 20 20 20 00 00 00 fc
-  00 4d 4e 45 30 30 37 51 42 31 2d 31 0a 20 01 6a
-
-  70 20 79 02 00 20 00 0c 40 8b f6 65 14 00 00 00
-  00 00 19 00 21 00 1d c8 0b 5d 07 80 07 b0 04 00
-  3d 7a 54 cc 94 99 66 52 0f 02 35 54 00 80 00 80
-  00 80 12 78 26 00 09 02 00 00 00 00 00 01 00 00
-  22 00 14 0f 5a 02 05 7f 07 9f 00 2f 00 1f 00 af
-  04 22 00 05 00 05 00 81 00 15 74 1a 00 00 03 51
-  1e 3c 00 00 00 00 00 00 3c 00 00 00 00 8d 00 00
-  00 00 00 00 00 00 00 00 00 00 00 00 00 00 11 90
-
-  Manufacturer: CSW
-  Model: 0x1465
-  Made in: 2025
-  Display Product Name: 'MNE007QB1-1'
-  ASCII String: 'CSOT T3'
-  DTD 1: 1920x1200 60.006199 Hz 16:10 (302 mm x 189 mm)
-
-Datasheet was not available, so timings are not datasheet-derived.
-The delay_200_500_e50 preset matches the sibling CSOT MNE007QB/QS
-entries already in the file.
-
-Assisted-by: Claude:claude-opus-4-7
-Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Reviewed-by: Douglas Anderson <dianders@chromium.org>
-Signed-off-by: Douglas Anderson <dianders@chromium.org>
-Link: https://patch.msgid.link/20260918120515.595782-3-srinivas.kandagatla@oss.qualcomm.com
+Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `8a43738e56d9` to the checked-out v7.3.6 tree.** The supplied
-EDID identifies a real panel that this tree treats as unknown. On a
-successful EDID read, the missing entry triggers `WARN_ON()` and selects
-a 200 ms enable delay. The one-line entry recognizes the panel and
-selects an existing 50 ms enable preset. The commit applies cleanly with
-normal Git context, and I cross-compiled the patched arm64 driver.
-[Local probe](﻿/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-edp.c:820) · [Timing preset](/home/sasha/linux-
-cve/drivers/gpu/drm/panel/panel-edp.c:1787)
+**Backport `e5801273f93eb` to the checked-out v7.3.6 tree.** Both
+affected checks are present. A UDF file shrink can return `EPERM` to an
+authorized caller when the kernel encounters corrupt extent metadata.
+The two-line fix reports `EUCLEAN`, applies cleanly, and passed a
+focused before-and-after test. [Local extent reader](/home/sasha/linux-
+cve/fs/udf/inode.c:2292) · [Upstream commit](https://linux.googlesource.
+com/linux/kernel/git/torvalds/linux/%2B/e5801273f93eb7513850b1c38ea14d69
+f2de1592)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `drm/panel-edp` · `add` · Recognize the CSOT MNE007QB1-1
-by its EDID identity. |
-| 1.2 Tags | `Assisted-by: Claude:claude-opus-4-7`. `Signed-off-by:
-Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>`. `Reviewed-
-by: Abel Vesa <abel.vesa@oss.qualcomm.com>`. `Reviewed-by: Douglas
-Anderson <dianders@chromium.org>`. `Signed-off-by: Douglas Anderson
-<dianders@chromium.org>`. The `Link` trailer points to the [v2 submissio
-n](https://patch.msgid.link/20260918120515.595782-3-
-srinivas.kandagatla@oss.qualcomm.com). |
-| 1.3 Body | The author identifies the panel in the ThinkPad T14s Gen 7
-LCD and reports that probe selects conservative power-sequencing delays.
-I decoded the supplied EDID and confirmed `CSW 0x1465`, `MNE007QB1-1`,
-1920×1200, and both block checksums. The message gives no affected
-kernel version, crash report, or measured latency. The author had no
-datasheet. |
-| 1.4 Hidden fix | The subject accurately describes a device-ID
-addition. Its additional effect is visible in the local source:
-recognizing the ID also avoids the unknown-panel kernel warning.
-[Warning branch](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-edp.c:829) |
+| 1.1 Subject | Subsystem `udf`, action `Fix`. The stated intent is to
+correct two error returns in `udf_current_aext()`. |
+| 1.2 Tags | The complete trailer list is `Signed-off-by: Jan Kara
+<jack@suse.cz>`. Jan Kara is also the author and committer. |
+| 1.3 Body | The author identifies two bare `-1` returns. The message
+gives no affected version, user report, trace, or test result. The
+specific failure conditions come from the diff. |
+| 1.4 Hidden fix | The subject explicitly identifies an errno bug. The
+caller analysis establishes its user-visible consequence. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | `drivers/gpu/drm/panel/panel-edp.c`, **+1/−0**. One
-initializer in `edp_panels[]`. No function changes. |
-| 2.2 Before and after | With a readable EDID, this ID currently misses
-the table. Probe warns, sets `enable = 200` and `unprepare = 2000`, and
-returns success. With the entry, probe copies `delay_200_500_e50`, with
-`enable = 50`, `unprepare = 500`, and `hpd_absent = 200`, all in
-milliseconds. The unprepare value sets the minimum interval before
-powering up again. It is not a fixed sleep on every shutdown.
-[Fallback](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:755)
-· [Power-up wait](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-edp.c:455) |
-| 2.3 Mechanism | Missing hardware identity in an existing lookup table.
-The new row supplies a name and a power-delay preset. Display modes
-still come from EDID. [Entry macro](/home/sasha/linux-
-cve/drivers/gpu/drm/panel/panel-edp.c:1929) |
-| 2.4 Quality | The EDID verifies the identity. Both immediate neighbors
-use the same preset. The remaining technical risk is whether the shorter
-delays meet this particular panel’s requirements across all power
-cycles. The author’s hardware test supports the choice, but the
-datasheet limits are unverified. [Neighboring
-entries](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:2141) |
+| 2.1 Inventory | One hunk in `fs/udf/inode.c`, two lines added and two
+removed, all in `udf_current_aext()`. |
+| 2.2 Code flow | The first replacement handles a descriptor header size
+plus on-disk length that cannot fit in `int alen`. The second handles a
+representable total larger than the containing buffer. Each branch
+changes `return -1` to `return -EFSCORRUPTED`. |
+| 2.3 Mechanism | Both checks already stop parsing. The defect is the
+failure classification. `EPERM` is errno 1, and `EFSCORRUPTED` aliases
+`EUCLEAN`. [Errno definitions](/home/sasha/linux-cve/include/uapi/asm-
+generic/errno.h:101) |
+| 2.4 Quality | The replacement matches the invalid-partition-reference
+error in the same function. The diff changes only the two return
+expressions. A compiled test exercised both branches, EOF, and a valid
+descriptor. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `5540cf8f3e8d` introduced generic EDID probing, the
-unknown-panel warning, and the preset in the v5.16 development cycle.
-`518867b09394` added the two adjacent CSOT IDs. The omission of this
-later panel has no separate bug-introducing commit identified. |
-| 3.2 Fixes target | No `Fixes:` trailer. There is no nominated
-introducing commit to follow. |
-| 3.3 File history | Related changes include identity-aware matching in
-`bf201127c1b8`, extraction of the fallback helper in `2cbee8ae55f5`, and
-other panel-ID additions. The candidate was submitted in a board series
-and is independently applicable. |
-| 3.4 Author | The panel-directory author search found the candidate on
-its upstream history and no earlier match on local `HEAD`. Srinivas
-Kandagatla also authored the ThinkPad board DTS. `MAINTAINERS` names
-Douglas Anderson as the generic eDP reviewer and Neil Armstrong as the
-panel subsystem maintainer. [Maintainer entries](/home/sasha/linux-
-cve/MAINTAINERS:8139) |
-| 3.5 Prerequisites | The macro, matcher, preset, and generic AUX probe
-all exist locally. Neither the board binding nor its DTS supplies a
-symbol or data structure needed by this row. |
+| 3.1 Blame | `264db9d666ad9` introduced the overflow guard and its `-1`
+return, first released in v6.12. `3bd5e45c2ce30` introduced the buffer-
+size guard and its `-1` return, first released in v6.18. Both are
+ancestors of local `HEAD`. |
+| 3.2 Fixes target | The candidate has no `Fixes:` trailer. Blame
+identified both originating commits. Their sanitizer reports concern the
+earlier bounds defects. The candidate corrects the errno returned by the
+guards those commits added. |
+| 3.3 File history | `ee703a7068f95` established the
+success/EOF/negative-errno contract. `b405c1e58b739` updated
+`udf_next_aext()` to handle errors. `120ec50984b86` added a corruption
+return for an invalid partition reference. All three behaviors are
+present locally. |
+| 3.4 Author | `MAINTAINERS` lists Jan Kara as UDF maintainer. His local
+subsystem history includes inode writeout and inline-file data-loss
+fixes. His immediately preceding upstream commit, `a3b98efdb320e`,
+changed free-space preallocation in `balloc.c`. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:27987) |
+| 3.5 Prerequisites | The local reader, return contract, and errno
+definition are sufficient. The candidate applies independently of the
+neighboring allocator changes. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list research
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the upstream commit by
-patch ID. The panel patch was v1 2/4 and v2 2/3, with identical diffs.
-Abel Vesa requested the EDID. Douglas Anderson also requested it and
-asked whether a datasheet could confirm the delays. V2 supplied the EDID
-and disclosed the missing datasheet. I found no panel NAK or stable
-nomination in either thread. [v1 review](https://lore.kernel.org/all/CAD
-=FV=X-Te1fieogNaMuyFAa2q33RKUCVXAUFcce_r7csXAwVg@mail.gmail.com/) · [v2
-submission](https://lore.kernel.org/all/20260918120515.595782-3-
-srinivas.kandagatla@oss.qualcomm.com/) |
-| 4.2 Reviewers | `b4 dig -w` confirmed Anderson, Armstrong, Vesa,
-Jessica Zhang, and `dri-devel` among the recipients. Vesa explicitly
-reviewed v2. The commit records reviews from Vesa and Anderson. [Vesa’s
-reply](https://lore.kernel.org/all/wgj5qfghiglcwzg5ouhjr4hv7mgsb5zlerwrm
-ouq4kt2o3ywsl@wkt7trsfjygh/) |
-| 4.3 Report and testing | The v1 cover lists the internal eDP display
-among the functions tested on the platform. V2 reports it working. The
-symptom search returned the v2 series and replies. I found no separate
-failure report, timing measurement, or count of affected users. [v1
-hardware test](https://lore.kernel.org/all/20260913201835.250085-1-
-srinivas.kandagatla@oss.qualcomm.com/) · [v2 hardware status](https://lo
-re.kernel.org/all/20260918120515.595782-1-
-srinivas.kandagatla@oss.qualcomm.com/) |
-| 4.4 Series | V2 comprised the board binding, panel entry, and board
-DTS. The later v3 board series explicitly dropped the panel patch. V2 is
-the last panel revision found. V1 also identified Qualcomm PHY work for
-platform bring-up. The panel entry itself builds independently on this
-checkout. [v3 cover](https://lore.kernel.org/all/20260928145122.1337186-
-1-srinivas.kandagatla@oss.qualcomm.com/) |
-| 4.5 Stable discussion | Direct stable-list searches for `MNE007QB1-1`
-and `CSW 0x1465` both returned “No results found.” No stable-specific
-endorsement or objection was identified. [Stable archive
-search](https://lore.kernel.org/stable/?q=MNE007QB1-1) |
+| 4.1 Original submission | `b4 dig -c e5801273f93eb` returned Lore
+server errors, including on retry. `b4 dig -a` also failed. Direct Lore
+and fallback web searches did not establish a candidate-specific
+submission, revision history, objection, or review outcome. |
+| 4.2 Reviewers | `b4 dig -w` encountered the same error. Original
+recipients and independent reviewers are unverified. |
+| 4.3 Bug report | The candidate has no `Link:` or `Reported-by:`
+trailer. I found no report establishing how many users encountered this
+errno. |
+| 4.4 Series | I verified the neighboring four-patch UDF free-space-
+table series. Its cover letter enumerates four different patches. Its
+tests and review apply to those patches. The errno correction stands on
+its own in the local code. [Mailing-list thread](https://lore.landau.one
+/lkml/81233decd91f4a48bf4d74e3d15b547c7711e39f.1793349907.git.matthias.g
+oergens%40gmail.com/T/) |
+| 4.5 Stable discussion | The direct stable archive query was
+inaccessible. Fallback searches did not establish a nomination,
+objection, or exclusion rationale specific to this fix. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | Only `edp_panels[]` changes. Its direct consumer is
-`find_edp_panel()`. |
-| 5.2 Callers | `generic_edp_panel_probe()` calls the matcher.
-`panel_edp_probe()` calls generic probe for the `edp-panel` compatible.
-The DP AUX endpoint probe reaches this path. The platform probe
-explicitly skips that generic compatible. [Probe
-dispatch](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:2235)
-|
-| 5.3 Callees | Generic probe powers the panel, reads the EDID base
-block, extracts the ID, and calls the matcher. The matcher tries ID plus
-name first, then ID alone. A power or EDID-read failure separately
-selects conservative timings. [Generic probe](/home/sasha/linux-
-cve/drivers/gpu/drm/panel/panel-edp.c:774) ·
-[Matcher](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:2211)
-|
-| 5.4 Reachability | Device enumeration performs identification. Later
-DRM display operations reach `panel_edp_enable()` through the panel
-bridge and consume the selected delay. No direct unprivileged syscall
-trigger for identification was identified. [Bridge
-enable](/home/sasha/linux-cve/drivers/gpu/drm/bridge/panel.c:148) ·
-[Panel enable](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-edp.c:557) |
-| 5.5 Similar cases | CSW `0x1462` and `0x1468` use the proposed preset.
-CSW `0x146e` uses different delays. The neighboring entries support the
-choice while showing why the missing datasheet still matters. [CSOT
-table](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:2141) |
+| 5.1 Changed function | `udf_current_aext()` is the sole modified
+function. |
+| 5.2 Direct callers | `udf_next_aext()` walks extent chains,
+`udf_setup_indirect_aext()` reads the last extent when making room for
+an indirect descriptor, and `udf_truncate_extents()` walks extents
+during truncation. All three recognize a negative return. |
+| 5.3 Callees | The changed checks use `le32_to_cpu()` and
+`check_add_overflow()`. They run before `udf_get_fileshortad()` or
+`udf_get_filelongad()` interprets the descriptor. |
+| 5.4 Userspace reachability | On a file shrink, `ftruncate()` reaches
+`notify_change()`, `udf_setattr()`, `udf_setsize()`, and
+`udf_truncate_extents()`. A negative extent-reader result propagates
+back. On this path, `udf_setsize()` can already have updated the in-
+memory file size before the extent walk reports failure. That makes a
+permission-denied diagnosis particularly misleading. [Size
+update](/home/sasha/linux-cve/fs/udf/inode.c:1325) · [Error
+propagation](/home/sasha/linux-cve/fs/udf/truncate.c:277) |
+| 5.5 Similar cases | `udf_current_aext()` already returns
+`-EFSCORRUPTED` for an invalid partition reference, as does
+`udf_next_aext()` for excessive indirection. Some higher-level callers
+translate errors. For example, the read-write mount check translates a
+damaged free-space table to `-EACCES`. [Mount
+handling](/home/sasha/linux-cve/fs/udf/super.c:1236) |
 
-### Phase 6 — Local-tree applicability
+### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Presence | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138e`. The generic driver and warning branch are present. The
-table lacks `CSW 0x1465`. This checkout also lacks the ThinkPad Gen 7
-LCD board DTS, so the stock tree does not describe the reported laptop.
-A system supplying a suitable device tree can use this driver entry. |
-| 6.2 Application | The actual upstream commit passed `git apply
---check` against the worktree and index, with a two-line offset. The
-**20-line-context diff in the request** fails because it includes the
-unrelated `0x1487` row, which is absent locally. Using the commit’s
-normal context requires no code adjustment. The patched arm64 `panel-
-edp.o` compiled successfully. |
-| 6.3 Equivalent fixes | The local file history search found no fix
-naming this model or ID. Inspection of the table and both lookup passes
-confirmed the missing match. |
+| 6.1 Local tree | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138e`. The Makefile agrees. Both bare returns are present at
+lines 2319 and 2322. [Local guards](/home/sasha/linux-
+cve/fs/udf/inode.c:2317) |
+| 6.2 Application | `git apply --check --verbose` succeeded with a
+14-line offset. Applying the actual diff to a temporary copy of the
+local file also succeeded without edits. |
+| 6.3 Equivalent fixes | The path-limited history and current source
+show related validation fixes. Both affected branches still return `-1`
+at `HEAD`. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. Its scope is one
-hardware identity in the DRM generic eDP panel driver. |
-| 7.2 Activity | The most recent 20 panel-directory commits include
-panel additions, timing changes, dependency fixes, and driver fixes. The
-local driver also has recent additions using the same table mechanism. |
+| 7.1 Criticality | **IMPORTANT**, filesystem-specific. The helper
+interprets allocation descriptors for the UDF filesystem. |
+| 7.2 Activity | The last 20 local `fs/udf/` commits include recent
+free-space validation, preallocation, block-mapping, and inode fixes.
+Blame dates the two affected returns independently of that recent
+activity. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Systems with this panel, a generic `edp-panel`
-endpoint, and `CONFIG_DRM_PANEL_EDP` enabled. The arm64 defconfig builds
-the driver as a module. [Kconfig](/home/sasha/linux-
-cve/drivers/gpu/drm/panel/Kconfig:1248) · [arm64
-defconfig](/home/sasha/linux-cve/arch/arm64/configs/defconfig:1032) |
-| 8.2 Trigger | A successful probe-time EDID read returning this
-identity reaches the warning on local `HEAD`. It requires neither a race
-nor an error injection. The delay also matters on subsequent panel
-enables and sufficiently rapid power cycles. |
-| 8.3 Severity | **MEDIUM under default settings.** Probe emits a kernel
-warning and continues with longer delays. The fixed enable sleep drops
-by 150 ms. A system explicitly configured with `panic_on_warn=1` can
-panic on this warning, but no such incident was reported. [Warning
-policy](/home/sasha/linux-cve/Documentation/admin-
-guide/sysctl/kernel.rst:893) |
-| 8.4 Trade-off | **Favorable, with narrow benefit and low regression
-risk.** Matching systems avoid the warning and excess waits. The one
-model-specific uncertainty is timing margin. End-to-end resume
-improvement and repeated power-cycle reliability were not measured in
-the material reviewed. |
+| 8.1 Affected users | Users of kernels built with `CONFIG_UDF_FS` that
+encounter the affected metadata. The workspace’s current `.config`
+disables UDF. |
+| 8.2 Trigger | UDF must traverse a buffer-backed allocation extent
+descriptor whose length fails either check. An ordinary caller with a
+writable regular-file descriptor can reach the shrink path on an already
+mounted filesystem. Trigger frequency in deployed systems is unverified.
+|
+| 8.3 Severity | **MEDIUM** for error reporting. A local caller can
+receive a permission error for filesystem damage. There is also a
+concrete protocol consequence on a UDF export. For an NFSv3 `SETATTR`
+size change, NFSD maps `-EPERM` to `NFSERR_PERM` and `-EUCLEAN` to
+`NFSERR_IO`. [NFSD mappings](/home/sasha/linux-cve/fs/nfsd/vfs.c:73) ·
+[NFSv3 SETATTR](/home/sasha/linux-cve/fs/nfsd/nfs3proc.c:162) |
+| 8.4 Trade-off | The benefit is accurate reporting of damaged media to
+local and remote callers. Regression risk is very low. Both malformed
+cases already fail at the same point, and the only intended observable
+change is which error reaches callers that preserve or translate it. |
 
 ### Phase 9 — Synthesis
 
-**9.1 Record:** The verified EDID, deterministic local warning, existing
-preset, on-device display test, two reviews, clean application, and
-successful arm64 compilation favor inclusion. The missing board DTS
-limits immediate benefit for stock configurations. The unavailable
-datasheet and lack of repeated-cycle results limit confidence in the
-timing margins.
+**9.1 Record:** The evidence for backporting is a verified user-visible
+errno defect, a distinct NFS status, a matching corruption convention in
+the same helper, clean application, and passing branch tests. The
+limiting factor is severity. The existing guards already protect the
+parser, so the candidate earns no credit for preventing the earlier
+sanitizer failures. Field incidence, independent review, and end-to-end
+runtime behavior remain unverified.
 
-**9.2 Record:**
+**9.2 Record:** I applied the six requested criteria against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8).
 
-| Stable criterion | Assessment |
-|---|---|
-| 1. Obviously correct and tested | **PASS.** The ID matches the
-hardware dump, the series author tested the internal display, and the
-patched local driver compiles. |
-| 2. Fixes a real issue | **PASS.** The observed hardware identity
-demonstrably enters the local unknown-panel warning and fallback
-branches. |
-| 3. Important failure | **FAIL** as a demonstrated serious incident.
-The ordinary effect is a warning and additional delay. No crash,
-corruption, or deadlock was reported. |
-| 4. Small and contained | **PASS.** One inserted table entry in one
-driver. |
-| 5. No new feature or API | **PASS.** Uses the existing identity and
-delay mechanism. |
-| 6. Applies to this tree | **PASS.** Normal-context application and
-patched arm64 object build both succeeded. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Both malformed cases returned
+the expected corruption errno in the patched helper. EOF and success
+controls passed. |
+| Real user-affecting bug | PASS | The incorrect errno propagates
+through a regular-file size change. |
+| Important issue | PASS | Moderate-severity correctness issue. The
+error misidentifies damaged metadata as an authorization failure,
+including in an NFS response. |
+| Small and contained | PASS | Two return expressions in one function. |
+| No new feature or API | PASS | Uses the existing UDF error contract
+and errno. |
+| Applies to this tree | PASS | The upstream hunk applied to v7.3.6
+without adjustment. |
 
-**9.3 Record:** The local stable rules explicitly admit a device-ID
-addition as an independent basis for inclusion. This EDID identity
-qualifies. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+**9.3 Record:** No exception category applies. This is a filesystem
+correctness fix.
 
-**9.4 Record:** The device-ID exception, verified local effect, and
-successful build support taking this commit on v7.3.6 independently of
-the board series.
+**9.4 Record:** The verified difference in what local and remote callers
+learn about a failed operation justifies the two-line backport to
+v7.3.6.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Matched the subject in path-limited upstream history, read the
-commit and trailers, and decoded the 256-byte EDID. Both block checksums
-passed. |
-| 2 | Inspected `git show --numstat --patch`, the entry macro, fallback
-helper, preset, and delay consumers. Confirmed one insertion and the
-before/after delay values. |
-| 3 | Blamed the preset, warning, and adjacent rows. Inspected the
-originating commits and checked ancestry against release tags and
-`HEAD`. Ran file-, function-, and author-scoped history searches and
-checked `MAINTAINERS`. |
-| 4 | Ran `b4 dig`, `-a`, and `-w`. Read the archived v1, v2, and v3
-threads and compared the v1/v2 patch IDs. Initial web and archive
-requests returned access or server errors. Direct mbox retrieval and
-archive searches succeeded. The fault-term search found eight messages
-in the v2 thread. Both stable-list searches returned no results. |
-| 5 | Semcode was unavailable. Used `git grep` and source reads to trace
-AUX dispatch, EDID decoding and matching, DRM panel callbacks, and
-neighboring table entries. |
-| 6 | Verified the tag, Makefile version, board-DTS absence, local
-history, standard-context application, and wide-context failure. Cross-
-compiled a patched copy of local `HEAD` with arm64 defconfig. Initial
-partial-source builds lacked generated-header inputs. After supplying
-the required source files, the object built successfully. Binutils
-confirmed one encoded `0x0e771465` in the compiled table. The checkout
-and index retained the original driver. |
-| 7 | Read the panel maintenance entries and inspected the 20 most
-recent path-limited subsystem commits. |
-| 8 | Checked the Kconfig gate, arm64 defconfig, enable sleep, minimum
-power-off interval, and warning policy. **Unverified:** datasheet
-minima, repeated-cycle behavior, measured end-to-end latency, and
-affected installation count. |
-| 9 | Checked the six criteria against the local stable rules and
-verified the candidate’s upstream ancestry. The recommendation relies on
-the device-ID exception and behavior verified in this checkout. |
+| 1 | Matched the subject in `origin/master`, inspected `git show`, and
+cross-checked the upstream record. The SHA, author, message, and sole
+trailer match. [Mainline record](https://linux.googlesource.com/linux/ke
+rnel/git/torvalds/linux/%2B/e5801273f93eb7513850b1c38ea14d69f2de1592) |
+| 2 | Compared the supplied blob IDs, upstream patch, and `--numstat`.
+Confirmed one file and two substitutions. Compiled the local helper and
+descriptor parsers against checkout headers with logging disabled. In
+order—overflow, oversized descriptor, EOF, valid descriptor—the local
+results were `-1, -1, 0, 1` and the patched results were `-117, -117, 0,
+1`. The first harness compile omitted the kernel’s anonymous-struct
+compiler option. Rebuilding with the configured option passed. |
+| 3 | Ran line-limited blame, inspected the originating commits, checked
+release-tag and `HEAD` ancestry with `merge-base --is-ancestor`, and
+reviewed path-limited file, author, and function histories. These
+established the introduction releases, existing contract, and maintainer
+role. |
+| 4 | Ran the exact, revision, and recipient `b4 dig` lookups. Tried
+direct Lore queries and fallback searches, then read the adjacent series
+thread. Candidate-specific recipients, revisions, reviews, field
+reports, and stable discussion remain unverified. |
+| 5 | Semcode was unavailable. Used `git grep` and source inspection to
+enumerate direct callers and trace return values through UDF, VFS, and
+NFSD. Checked the size update, the errno aliases, and the mount path’s
+error translation. |
+| 6 | Checked `git describe HEAD`, the Makefile, the local source, and
+path-limited history. Ran the apply check and applied the patch to a
+temporary copy. The tracked UDF source remained clean. |
+| 7 | Read the UDF maintainer entry and Kconfig, and reviewed the last
+20 local UDF commits. |
+| 8 | Checked the writable-file and security checks in `do_ftruncate()`,
+UDF’s export operations, and NFSD’s `SETATTR` and errno mappings.
+Syscall and NFS consequences are source-verified. The runtime test
+covered the helper only. |
+| 9 | Compared the evidence with the local stable rules. No mounted-
+filesystem test or NFS request was run, and the decision does not rely
+on an inferred crash, security impact, or field report. |
 
 **YES**
 
- drivers/gpu/drm/panel/panel-edp.c | 1 +
- 1 file changed, 1 insertion(+)
+ fs/udf/inode.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
-index b66751df502c4..29f250e6e64dc 100644
---- a/drivers/gpu/drm/panel/panel-edp.c
-+++ b/drivers/gpu/drm/panel/panel-edp.c
-@@ -2141,6 +2141,7 @@ static const struct edp_panel_entry edp_panels[] = {
- 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x144b, &delay_200_500_e80, "MNE001BS1-4"),
- 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1457, &delay_80_500_e80_p2e200, "MNE007QS3-8"),
- 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1462, &delay_200_500_e50, "MNE007QS5-2"),
-+	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1465, &delay_200_500_e50, "MNE007QB1-1"),
- 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1468, &delay_200_500_e50, "MNE007QB2-2"),
- 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x146e, &delay_80_500_e50_d50, "MNE007QB3-1"),
- 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x147c, &delay_200_500_e50_d100, "MNE007QB3-1"),
+diff --git a/fs/udf/inode.c b/fs/udf/inode.c
+index f852e99946131..33abca9d2dbf8 100644
+--- a/fs/udf/inode.c
++++ b/fs/udf/inode.c
+@@ -2315,10 +2315,10 @@ int udf_current_aext(struct inode *inode, struct extent_position *epos,
+ 		ptr = epos->bh->b_data + epos->offset;
+ 		if (check_add_overflow(sizeof(struct allocExtDesc),
+ 				le32_to_cpu(header->lengthAllocDescs), &alen))
+-			return -1;
++			return -EFSCORRUPTED;
+ 
+ 		if (alen > epos->bh->b_size)
+-			return -1;
++			return -EFSCORRUPTED;
+ 	}
+ 
+ 	switch (iinfo->i_alloc_type) {
 -- 
 2.53.0
 
