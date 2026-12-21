@@ -1,67 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873677;
-	b=c7zWSA73Zb1LMvsXdc+9MvjVrwWmUb6zLef+2V/MngT/0p9IQ1YPPYz6v0LZBdUQEUMZ
-	 yZXwBUpw/+jevahA63qToy5rxwSR40kfG57hdE5qWjAKuVogY4J1tqTCEfIZ0o9seOrKA
-	 XsycPF30Kxy0/Pdp0cegyfuv7YGC1YKe/n/FpIQvUdPgeMTkk8kRWr9Dvw9GpAjJziliV
-	 L2ApGs+qEbm9oDXkvs+1k7ivzKV6oaqzZB8hDd/Rp38ncCD9HLYnBONmd4H+6iaM6r0mh
-	 qFY5cwogtI1jy1jui9SorIhEpE0qXZr/+6sTPCoqgEAL4vsywFPMFc6Gst6o7snYBxA==
+	t=1797873672;
+	b=Xrw8UfAZ8gL9TW+T834KUzeL6tTP6Kn7xjZIgq5JayTBCOfQOrK4rEnq7irRlKYCsNh5
+	 rtk8AfFdIjhyj18rH64/nYw2uaEgSH6ZhDQk9mc1amhuy50LnnCMR6RLnS1ojWTLePxjT
+	 qUmtCyKLu4f/RX7Pl+J4DbJNlcoc/KVxasb8bdWmL74YgCAyo5b22hyD/DDk81ByIOUn4
+	 0pSsxdG9uZyH0yiq8x9rJGyVpiFH7OZd15/tZCXKWGZ/aaWdW0wVfa5MN+fE/78KDZmnj
+	 8wbqVeegkDyu3AG9rs0VVqpGtqYMLR38QoKiW5m3GNdtYtDP4jW30pZsi7GbteKirnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873677;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873672;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GI75t0A+4CUgjNw8dAlh6w0I28xAbpqm8Pv+hjyhQ5k=;
-	b=O4Jq1L+CC25vt8ND/TgWqc8HJhGVXEOOFAcoCj3sJi8FKiux+W1RMMwIAhzDeRjaniWE
-	 OIvoi+qGqd3hstvfycg3eUgNXiVQmjSSG+PUBL1QFrcfX8eYn+2XZiGB62nFTNUQjztXT
-	 Obyhmoaof+CKq0VSVN8zfIHyKRL+AGnqjx4ceyt65XsZw1VNCnUzozgyqXXMq34GEV20P
-	 2b/Em/ogMWdAYhH08saxMaHJ/Bg9aB8LdkdzF2cspG0gsBT2u29+XZWc75Yz6B6jnnvHv
-	 cngxNrE8lYpSdG5QsTbeujheM0DNjwQdTNTPow92c3YGD7B/15rzihPnVr+SWI7dXnw==
+	bh=aeXJr/7slYsvoAil+gvghcS+oIM/ZAlMzPv90Vbe+kQ=;
+	b=aQokNk4F0Hljbc9/QijERDjQJPhKS6eivZFPI46rbLLqGrlNrdQTl2opbeBLyidsfLAn
+	 msjhYcI+d7V75Q7Q2ObLN6oM4QcG1iytxNPar4OSamBDzhzUJuDi0le99hkgnZM4UykSA
+	 Ea4lG0BgYPrtfJFxihG6oGRuSMV4lo70MhwR2LA/mVjNcSVicTt3k1MiD8X32lmaVAZXT
+	 Q/kHbGN7cCfpZ3J2PQEbjXRH/wTcI/iNhS5IF8YwA4ahMXCTbDdSEAYDkuCgu2Bq5mkKC
+	 qjoG0CTyIUuRNZAkz23569PcMnBqjXQy/n10Uh9jVQIU3PPObfx0mFW5P+bglcQ6Mbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEGq7XWw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KAhSKFoa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A1B606EB02;
-	Mon, 21 Dec 2026 17:21:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EADA7607D6D8;
+	Mon, 21 Dec 2026 17:21:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEGq7XWw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3C161F00AE8;
-	Mon, 21 Dec 2026 17:21:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KAhSKFoa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA9271F000DB;
+	Mon, 21 Dec 2026 17:21:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873676;
-	bh=GI75t0A+4CUgjNw8dAlh6w0I28xAbpqm8Pv+hjyhQ5k=;
+	s=k20260515; t=1797873671;
+	bh=aeXJr/7slYsvoAil+gvghcS+oIM/ZAlMzPv90Vbe+kQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lEGq7XWwYrM25P8tkfnee4rEjuFmfQDX2lttDQC0QYdaoxrolQw0/LMWvJZx/bKV1
-	 iLTL72XYuK5nuIFjEwBEuq2Ro0ekSzgWptuW82F0PKK6ZM6M4YiP4pMLR6ZQ1GSIPx
-	 y2VkZ6TG8HrhnCtXZU/R6XuHIcf3N/KQqiEBQVLkiPFVbtE8Lm8CWnpPmoGYgegZVj
-	 VWlF7L7CA05Ov+bctAK2ia//eRYMqb575/Wbyh4tIigUFCBX5ZztW+J6vwosAammPG
-	 RpCP+d20R7SZbck8INpiP6hx3dMKxL6biVx9Fa5ATgot9WK/UxvfkuGGxK2+VOFQ5s
-	 voyJQ3d71fD0g==
+	b=KAhSKFoaFwxKOpZFweVZGZ5DQC52POQRW61fwHcgCFhSGnmBC9sHzwaq3WGiL+jM+
+	 b44SgE5Pq7pTASTRjBX3MEOBG2tiRsTacK47FoczOpiNhOpVb1PQHQ0ZgjMolylCcn
+	 p5rr4+Jr/CoEBByL1Vc50UlRYrpJXIlb3ZZSUPnTGhBla6adst+ZqytuIXM2Ci48O/
+	 D0JEb+8cxj5NL+TZcrCCciEg3sTY4zirKpdNKmjRb4hIFOPdFrELjPF3OkzstS7z/r
+	 iimhelaM0X2k9gqb9jfPSIoSvaGgW/VL90M10Ih7wiwQyjJ43OyotbRLkDAIa63wyv
+	 /GW5nyqgeHScA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ivan Lipski <ivan.lipski@amd.com>,
-	Jerry Zuo <jerry.zuo@amd.com>,
-	Leo Li <sunpeng.li@amd.com>,
-	Chenyu Chen <chen-yu.chen@amd.com>,
-	Daniel Wheeler <daniel.wheeler@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Lianqin Hu <hulianqin@vivo.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	harry.wentland@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Honor forced RGB pixel encoding
-Date: Mon, 21 Dec 2026 11:52:55 -0500
-Message-ID: <20261221171316.1184659-260-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Add iface reset and delay quirk for rongyuan GS20
+Date: Mon, 21 Dec 2026 11:52:53 -0500
+Message-ID: <20261221171316.1184659-258-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -80,341 +71,224 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ivan Lipski <ivan.lipski@amd.com>
+From: Lianqin Hu <hulianqin@vivo.com>
 
-[ Upstream commit 5bfc935af5352b8db7a512c3cb97c9fe76ca0618 ]
+[ Upstream commit 8af4d760f61fefa60d9e397d596f09a7d2c96be4 ]
 
-[Why&How]
-Forcing RGB format via debugfs on a monitor supporting YUV444 is ignored.
+Setting up the interface when suspended/resuming fails on this card.
+Adding a reset and delay quirk will eliminate this problem.
 
-Similarly to YUV format forcing, only use RGB pixel encoding if it is
-specified in the force_yuv_pixel_formats debugfs.
+usb 1-1: New USB device found, idVendor=1237, idProduct=17b8
+usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+usb 1-1: Product: GS20
+usb 1-1: Manufacturer: rongyuan
+usb 1-1: SerialNumber: 20250228
 
-Reviewed-by: Jerry Zuo <jerry.zuo@amd.com>
-Reviewed-by: Leo Li <sunpeng.li@amd.com>
-Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
-Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
-Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Lianqin Hu <hulianqin@vivo.com>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/TYUPR06MB62171DFA33D7E17FD3F73D24D29F2@TYUPR06MB6217.apcprd06.prod.outlook.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `5bfc935af535` to the checked-out **v7.3.6**
-tree. This tree already tries RGB first, which fixes the reported
-symptom whenever RGB validates. The remaining bug is that an explicit
-RGB request still permits a successful YCbCr fallback. Someone testing
-whether a display mode works in RGB can therefore get a successful
-modeset in a different encoding. The candidate closes that path with one
-condition and applies cleanly. [Local encoding
-selection](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2353)
+This is a two-line USB audio quirk entry for an existing driver. It
+applies cleanly to v7.3.6 and should be backported.
 
-## Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `drm/amd/display`. Verb **Honor**. The stated
-intent is to make stream validation respect an explicit RGB request. |
-| 1.2 Tags | `Reviewed-by` Jerry Zuo `<jerry.zuo@amd.com>` and Leo Li
-`<sunpeng.li@amd.com>`. `Signed-off-by` Ivan Lipski
-`<ivan.lipski@amd.com>` and Chenyu Chen `<chen-yu.chen@amd.com>`.
-`Tested-by` Daniel Wheeler `<daniel.wheeler@amd.com>`. Final `Signed-
-off-by` Alex Deucher `<alexander.deucher@amd.com>`. These are all six
-trailers. |
-| 1.3 Body | The author reports that a monitor advertising YCbCr 4:4:4
-can ignore an RGB request made through debugfs. The body gives no
-affected version, monitor model, or crash trace. The actual debugfs
-filename is singular, `force_yuv_pixel_format`. [Local setter and
-getter](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c:3198) |
-| 1.4 Hidden fix | This is an explicit correctness fix. The existing
-setter accepts `1` for RGB, and the getter returns that stored value.
-The discrepancy arises when the driver chooses the stream encoding. |
+- **1.1 Subject:** the subsystem is `ALSA: usb-audio`. The verb is
+  "Add", which is the usual wording for a quirk entry. It adds an
+  interface reset and delay quirk for the rongyuan GS20 (USB 1237:17b8).
+  Record: hardware quirk.
+- **1.2 Tags:** Signed-off-by Lianqin Hu (vivo) and Signed-off-by
+  Takashi Iwai (ALSA maintainer). There is a Link: to patch.msgid.link.
+  There are no Fixes:, Reported-by:, Tested-by: or Cc: stable tags,
+  which is expected.
+- **1.3 Body:** setting up the interface fails on this card across
+  suspend/resume, and the quirk is said to fix it. The commit includes
+  the device's enumeration log (Mfr "rongyuan", Product "GS20").
+- **1.4 Hidden fix?** Not hidden. It is a plain device-specific
+  workaround for broken hardware behaviour.
 
-## Phase 2 — Diff
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `amdgpu_dm_connector.c`, **+5/−2**. Both
-hunks are in `amdgpu_dm_create_validate_stream_for_sink()`. |
-| 2.2 Hunk behavior | The first hunk documents the RGB override. The
-second extends the RGB-only branch: either a debugfs RGB request or the
-existing DRM `RGB444` request selects `BIT(PIXEL_ENCODING_RGB)`.
-Previously only the DRM property selected that branch. |
-| 2.3 Mechanism | A missing condition let the debugfs request reach the
-automatic fallback mask. The validator tries the encodings in that mask
-and returns the first stream that passes. [Validation
-loop](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2426) |
-| 2.4 Quality and risk | The code change is narrow. If the RGB-only
-branch is reached and every RGB depth fails, validation now fails as the
-override requires. The new comment overstates “always honoured”: an
-`AUTO` request on a 4:2:0-only mode, or a matching explicit DRM YCbCr
-request, can still take an earlier branch. I verified both precedence
-cases. |
+- **2.1 Inventory:** `sound/usb/quirks.c`, +2/-0, one new entry in the
+  `quirk_flags_table[]` data table. No code changes.
+- **2.2 Flow change:**
+  - Before: the device 1237:17b8 matched no quirk and got default
+    handling.
+  - After: `chip->quirk_flags` gets `QUIRK_FLAG_FORCE_IFACE_RESET |
+    QUIRK_FLAG_IFACE_DELAY` for this device only.
+- **2.3 Mechanism:** this is a hardware workaround. In the local tree:
+  - `IFACE_DELAY` adds `msleep(50)` after `usb_set_interface`
+    (`sound/usb/endpoint.c:947`, `sound/usb/clock.c:659`).
+  - `FORCE_IFACE_RESET` sets `need_prepare` and `iface_ref->need_setup`
+    when an output endpoint stops (`sound/usb/endpoint.c:1711`), so the
+    interface is set up again on restart.
+- **2.4 Quality:** obviously correct. It is gated on one VID:PID, so
+  nothing changes for any other device. The same flag pair is already
+  used by about 20 other entries in this file, for example the HUAWEI
+  USB-C HEADSET entry right next to it. Regression risk is close to
+  zero.
 
-## Phase 3 — Git history
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | `0b0ff65d3ca1` introduced the encoding
-mask and DRM-property RGB branch. `664431d20317` then exposed RGB
-through the unified debugfs control and wired in the YCbCr choices while
-omitting RGB. The latter commit is present by `v7.3-rc1` and is an
-ancestor of local `HEAD`. |
-| 3.2 Fixes target | The candidate has no `Fixes:` trailer. I inspected
-the introducing commit identified from blame and its diff. Its setter
-explicitly documents `1=RGB`. |
-| 3.3 Related history | Local commit `106b4a2a78b2` moved RGB ahead of
-YCbCr 4:4:4. Its diff changes only the iteration order. Its commit
-message explicitly says the other encodings remain available when RGB
-fails. |
-| 3.4 Author | Ivan Lipski also authored both the mask refactor and the
-unified debugfs control. Leo Li, one of the candidate’s reviewers, is a
-listed AMD Display Core maintainer. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:1112) |
-| 3.5 Prerequisites | The connector field, RGB enum, DRM property, and
-mask branch all exist locally. The committed patch applies independently
-of its mailing-list batch. |
+- **3.1 Blame:** not applicable, since no existing lines change. Both
+  flags and the table already exist in this tree
+  (`sound/usb/usbaudio.h:313` and `:322`).
+- **3.2 Fixes: tag:** none. This is a quirk addition, not a regression
+  fix.
+- **3.3 File history:** the surrounding commits in mainline are
+  independent device quirk additions. The patch is standalone and was
+  not part of a series.
+- **3.4 Author:** Lianqin Hu has a steady record of identical "iface
+  reset and delay" quirk patches in mainline:
+  - 9575766a682f5 (HUAWEI)
+  - b5e24d6377f90 (Generic USB Headphone)
+  - 8c63f59dcf474 (JKY Q2A)
+  - later ones for RYDZ devices, among others
 
-## Phase 4 — Mailing-list evidence
+  All of these went through Takashi Iwai.
+- **3.5 Dependencies:** none. The flags and table format are already in
+  v7.3.6.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` returned archive errors. The
-archived original is Chenyu Chen’s September 8 posting, patch **33/66**.
-It added a separate RGB branch; the committed version folds the check
-into the existing DRM RGB branch. The archived patch has zero direct
-replies. I found one posted revision and could not establish a complete
-revision history. [Original patch](https://mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg150969.html) · [Thread and
-headers](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260908113338.2433445-34-chen-yu.chen%40amd.com/T/) |
-| 4.2 Recipients and testing | The patch went to `amd-gfx`, with display
-maintainers Harry Wentland and Leo Li copied. Wheeler reported testing
-the series on two APU and two discrete-GPU systems. He described manual
-and automated testing without identifying a forced-RGB-specific test
-result. [Thread headers](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260908113338.2433445-34-chen-yu.chen%40amd.com/T/) · [Test
-report](https://mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg151294.html) |
-| 4.3 Bug report | The author’s posting is the direct symptom report.
-The number of affected users is unknown. A separate distribution report
-requested the unified control to compare RGB and YCbCr during HDMI
-diagnosis. That establishes a practical use for the control; the report
-does not identify this candidate as fixing its color problem. [Author’s
-report](https://mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg150969.html) · [Distribution
-report](https://github.com/ublue-os/bazzite/issues/5756) |
-| 4.4 Series | Patches 32 and 34 concern an optional UCLK control and
-Replay residency. Neither supplies code this fix needs. [Series
-thread](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260908113338.2433445-34-chen-yu.chen%40amd.com/T/) |
-| 4.5 Stable discussion | I found no candidate-specific stable
-nomination, objection, or exclusion rationale in the accessible results.
-Direct stable-archive searches failed, so this finding is incomplete and
-carries no weight in the verdict. |
+## Phase 4: Mailing list
 
-## Phase 5 — Code semantics
+- **4.1 Discussion:** `b4 dig` found the single v1 posting from
+  2026-10-12. Takashi Iwai replied "Applied to for-next branch. Thanks."
+  There were no objections and no other revisions.
+- **4.2 Recipients:** Jaroslav Kysela, Takashi Iwai, linux-sound and
+  LKML, so the right maintainers saw it.
+- **4.3 Bug report:** the only report is the reporter's own description.
+  There are no external links.
+- **4.4 Series:** none. It is a single patch.
+- **4.5 Stable discussion:** a lore subject search for "rongyuan GS20"
+  matched only the 7.4-rc1 sound pull request and a reply to it. There
+  was no stable discussion.
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | The sole modified function is
-`amdgpu_dm_create_validate_stream_for_sink()`. |
-| 5.2 Callers | Its three production callers are connector mode
-validation, `dm_update_crtc_state()` during atomic modesetting, and
-`pre_validate_dsc()` during MST display-stream-compression checks. The
-local KUnit caller exercises the null-state exit. [Mode
-validation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2526) ·
-[Atomic modeset](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:5444) · [MST
-check](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c:1841) |
-| 5.3 Callees | `create_stream_for_sink()` passes the selected encoding
-into the stream timing. The loop calls `dc_validate_stream()`, checks
-the MST port when applicable, then checks the context and requested DRM
-color format. It releases rejected streams before trying the next
-candidate. [Timing assignment](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:908) ·
-[Validation and release](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2443) |
-| 5.4 Reachability | A debugfs write stores the request. A subsequent
-DRM atomic modeset reaches the helper through `amdgpu_dm_atomic_check()`
-and `dm_update_crtc_state()`. With the DRM property at `AUTO`, the final
-color-format check accepts a validated YCbCr stream. [Atomic
-ioctl](/home/sasha/linux-cve/drivers/gpu/drm/drm_atomic_uapi.c:1766) ·
-[Color-format check](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2239) |
-| 5.5 Similar patterns | The adjacent 4:2:0, 4:2:2, and 4:4:4 branches
-already read `force_yuv_pixel_format` and can select a single encoding.
-RGB was the omitted case. |
+## Phase 5: Code semantics
 
-## Phase 6 — Local applicability
+- **5.1 Functions:** none are modified. Only table data changes.
+- **5.2–5.4 Reach:** the flags are used in the endpoint set-interface
+  and stop paths, which run during PCM prepare and stream restart. That
+  includes resume, which is when this device fails. The path is
+  reachable by any user playing audio on the device.
+- **5.5 Similar patterns:** about 20 entries in the local `quirks.c`
+  already use the same `FORCE_IFACE_RESET | IFACE_DELAY` pair.
 
-| Step | Record: |
-|---|---|
-| 6.1 Tree and bug | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The local RGB-only condition still checks just the DRM
-property. [Local condition](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2371) |
-| 6.2 Apply check | `git apply --check --verbose` passed. Both hunks
-matched at a 22-line offset. No backport edits are needed. |
-| 6.3 Equivalent fixes | The local RGB-first change handles the case
-where RGB succeeds. If RGB fails, the local mask still permits YCbCr. No
-equivalent fix was found in the connector history or current code. |
+## Phase 6: Local tree
 
-## Phase 7 — Subsystem
+- **6.1 Code present:** the tree is v7.3.6, and the infrastructure is
+  present. There is no existing 1237:17b8 entry (grep found none). The
+  upstream commit 8af4d760f61fe landed for 7.4-rc1 (`next-20261012`) and
+  is not an ancestor of HEAD.
+- **6.2 Apply:** `git apply --check` succeeds, at offset -246 lines with
+  no fuzz. The context lines (Audioengine D1, HUAWEI, Jieli) are
+  identical to the local tree.
+- **6.3 Related fixes:** none are present for this device.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, driver-specific. The code is in AMD
-Display Core’s DRM connector and modeset validation path. |
-| 7.2 Activity | The last 20 local display commits include connector,
-HDMI/DP, clock, and writeback fixes. Blame dates this particular
-omission to the introduction of the unified control. |
+## Phase 7: Subsystem
 
-## Phase 8 — Impact and risk
+- **7.1:** USB audio is a common driver; its impact here is limited to
+  people who own this device.
+- **7.2:** the quirk table is very active, with frequent quirk additions
+  that routinely go to stable.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | AMD Display Core users who explicitly use the per-
-connector debugfs override. The driver builds the debugfs object under
-`CONFIG_DEBUG_FS`. [Build rules](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/Makefile:58) |
-| 8.2 Trigger | A writer sets RGB, then a mode is validated for which
-RGB fails and an eligible YCbCr encoding passes. A constrained link can
-distinguish the encodings: the driver’s TMDS clock calculation halves
-the pixel clock for 4:2:0. The debugfs file is `0644` and the default
-debugfs root is `0700`, so an ordinary unprivileged user cannot set the
-override under default permissions. Trigger frequency is unknown. [Link
-calculation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/link/link_validation.c:39) · [File
-permissions](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c:3878) ·
-[Mount default](/home/sasha/linux-cve/fs/debugfs/inode.c:33) |
-| 8.3 Severity | **MEDIUM for display diagnosis.** A successful modeset
-can give a false answer to “does this mode work in RGB?” The evidence
-establishes an encoding-selection error. It establishes no crash,
-security exposure, or data corruption. |
-| 8.4 Benefit and risk | Benefit is concrete for people diagnosing
-display links. Regression risk is low and confined to explicit RGB
-requests. In a compiled comparison of the local mask code before and
-after the patch, 224 of 3,600 synthetic input combinations changed.
-Every difference removed YCbCr alternatives from a forced-RGB request. |
+## Phase 8: Impact and risk
 
-## Phase 9 — Decision
+- **8.1 Who is affected:** only owners of the rongyuan GS20.
+- **8.2 Trigger:** suspend and resume, or restarting a stream, with the
+  device attached. This is common for that hardware.
+- **8.3 Failure mode:** interface setup fails, so audio stops working
+  after resume. Severity is MEDIUM: a functional hardware failure, not a
+  crash.
+- **8.4 Risk and benefit:**
+  - Benefit is moderate: it makes a real device work across suspend.
+  - Risk is negligible: two data lines that only match this VID:PID.
 
-**9.1 Record:** The existing interface promises RGB forcing, the local
-tree still permits silent fallback, and the reviewed fix applies
-cleanly. The principal limitation is reach: RGB-first ordering already
-handles ordinary RGB-capable modes. The comment also overstates
-precedence. A targeted physical-display result for this checkout remains
-unverified.
+## Phase 9: Synthesis
 
-**9.2 Record:** I applied the six criteria against the checked-out
-tree’s rules. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
+**9.1 Evidence.**
+- For backporting:
+  - It is a hardware quirk exception.
+  - It is two lines and data-only.
+  - The flags already exist in this tree.
+  - It applies cleanly.
+  - The maintainer applied it.
+  - The author has many identical quirk patches already in mainline.
+- Against backporting: no independent Tested-by, and it went to for-next
+  rather than for-linus.
+- Unresolved: none of significance.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | One additional predicate,
-two reviewers, series hardware testing, and a local before/after mask
-test. |
-| Real user-facing bug | **PASS** | The control accepts and reports RGB
-while the validator can accept another encoding. |
-| Important issue | **PASS** | A false success defeats the purpose of an
-explicit display diagnostic. This meets the documented functional-bug
-criterion at moderate severity. |
-| Small and contained | **PASS** | One function, +5/−2, including the
-comment. |
-| No new feature or API | **PASS** | The file, accepted RGB value, and
-RGB-only validation path already exist. |
-| Applies locally | **PASS** | Both upstream hunks passed the local
-apply check. |
+**9.2 Stable rules checklist.**
+1. Obviously correct: PASS. Same pattern as about 20 existing entries;
+   the author tested on the device.
+2. Real bug: PASS. Interface setup fails on suspend/resume.
+3. Important: PASS under the quirk exception, because the device's audio
+   is broken.
+4. Small: PASS, +2 lines.
+5. No new features or APIs: PASS. Only existing flags are used.
+6. Applies to the local tree: PASS. Clean apply, offset only.
 
-**9.3 Record:** No exception category is needed. This is a functional
-correction to an existing driver control.
+**9.3 Exception category:** hardware quirk for an existing driver (USB
+audio quirk table).
 
-**9.4 Record:** Backport the committed patch as written to v7.3.6. Its
-benefit is that a successful validation can no longer silently fall back
-from RGB on the affected branch.
+**9.4 Decision:** backport. It is a device-specific workaround of
+exactly the kind stable takes routinely, it has essentially no
+regression risk, and it applies to v7.3.6 without changes.
 
 ## Verification
 
-- **Phase 1:** Matched the supplied subject and blob IDs to
-  `5bfc935af535`. `git show` confirmed the author, body, six trailers,
-  and committed diff. The local debugfs table confirmed the filename.
-- **Phase 2:** Compared the preimage and postimage blobs, counted the
-  changes, and read the full local function, including earlier branches
-  and the fallback loop.
-- **Phase 3:** Ran line-limited `git blame` on local `HEAD` and the
-  candidate parent. Inspected `0b0ff65d3ca1`, `664431d20317`, and
-  `106b4a2a78b2`, path-limited file and author histories, `MAINTAINERS`,
-  and release-tag ancestry. Confirmed the candidate is in mainline
-  history.
-- **Phase 4:** Ran `b4 dig -c`, retried it, and ran the `-a` and `-w`
-  variants. All returned archive errors. Direct Lore fetches also
-  failed. Read the mirrored submission, thread headers, cover letter,
-  and test reply. Searched for later revisions, stable discussion, and
-  independent reports. [Submission](https://mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150969.html) · [Test reply](https://mail-
-  archive.com/amd-gfx@lists.freedesktop.org/msg151294.html)
-- **Phase 5:** Used `git grep` and source inspection to trace the
-  debugfs setter, getter, enum values, DRM ioctl dispatch, production
-  callers, KUnit caller, stream timing assignment, validation loop, and
-  link-bandwidth checks.
-- **Phase 6:** Checked `git describe HEAD`, `git rev-parse HEAD`, the
-  Makefile version, local ancestry and connector history. Dry-ran the
-  exact patch against the checkout and applied it to a temporary copy
-  for testing. The working-tree file remained clean.
-- **Phase 7:** Checked the AMD Display Core maintainer entry, driver
-  build rules, and the last 20 commits under
-  `drivers/gpu/drm/amd/display/`.
-- **Phase 8:** Checked debugfs registration and permissions. Compiled
-  the extracted before/after C mask logic using the tree’s enum
-  definitions and synthetic sink and mode inputs. In the HDMI `AUTO`,
-  forced-RGB, 4:2:0-also case, the mask changed from `0x1a` (RGB, 4:4:4,
-  4:2:0) to `0x02` (RGB alone). Also verified the earlier 4:2:0-only and
-  explicit 4:4:4 branches retain precedence.
-- **Phase 9:** Compared those findings with the local stable rules.
-  **Unverified:** physical RGB output on this checkout, field incidence,
-  and exhaustive mailing-list history. No local kernel or hardware test
-  was run; `/dev/dri` was unavailable. The local executable test covered
-  encoding-mask selection.
+- [Phase 1] Parsed tags: two SoBs (author, then maintainer Takashi Iwai)
+  and a Link:. No Reported-by, Tested-by or Fixes.
+- [Phase 2] Diff: one table entry, `DEVICE_FLG(0x1237, 0x17b8, ...)`,
+  with `FORCE_IFACE_RESET | IFACE_DELAY`.
+- [Phase 2] Flag consumers in the local tree: `sound/usb/endpoint.c:947`
+  (`msleep(50)` after set_interface), `sound/usb/clock.c:659`, and
+  `sound/usb/endpoint.c:1711` (forces re-setup on stop).
+- [Phase 3] Upstream commit is 8af4d760f61fe (`git describe --contains`
+  gives next-20261012~98^2~1). `git merge-base --is-ancestor` confirms
+  it is not in HEAD.
+- [Phase 3] Author history: 15 `sound/usb` commits by Lianqin Hu in
+  mainline, mostly the same quirk type.
+- [Phase 3] Sibling quirks (9575766a682f5, b5e24d6377f90, 8c63f59dcf474,
+  19eadf550ba51) are ancestors of HEAD, so they were in mainline before
+  v7.3.
+- [Phase 4] `b4 dig -c`: found the single v1 at the patch.msgid.link URL
+  above.
+- [Phase 4] `b4 dig -a`: only v1 exists.
+- [Phase 4] `b4 dig -w`: Kysela, Iwai, linux-sound and LKML were on Cc.
+- [Phase 4] Thread mbox: Takashi Iwai replied "Applied to for-next
+  branch". No objections.
+- [Phase 4] `lei` lore search: only hits are the 7.4-rc1 sound pull
+  request and a reply to it. No stable discussion.
+- [Phase 6] `git describe HEAD` gives v7.3.6.
+- [Phase 6] grep: no 0x1237/17b8/rongyuan entry in `sound/usb/quirks.c`.
+- [Phase 6] `git apply --check`: succeeds, hunk at offset -246.
+- [Phase 6] Both flags are defined at `sound/usb/usbaudio.h:313` and
+  `:322`, and about 20 table entries already use them.
+- UNVERIFIED: how the device behaves without the quirk, beyond the
+  author's description. No independent tester or bug report was found.
 
 **YES**
 
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c    | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index e50c1bc0cad1c..a2dd197eee53a 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -2353,7 +2353,9 @@ amdgpu_dm_create_validate_stream_for_sink(struct drm_connector *connector,
- 	 *    (drm_mode_is_420_also() clear), as required for HDMI compliance
- 	 *    testing; dc_validate_stream() still rejects anything the link
- 	 *    genuinely cannot carry. The YCbCr422/YCbCr444 forces stay gated on
--	 *    the sink's advertised caps.
-+	 *    the sink's advertised caps. An RGB force pins to RGB alone and is
-+	 *    always honoured, since RGB is the mandatory baseline every sink
-+	 *    (DP or HDMI) supports.
- 	 */
- 	want_420 = (aconnector->force_yuv_pixel_format == PIXEL_ENCODING_YCBCR420) ||
- 		(drm_state && drm_state->color_format == DRM_CONNECTOR_COLOR_FORMAT_YCBCR420);
-@@ -2373,7 +2375,8 @@ amdgpu_dm_create_validate_stream_for_sink(struct drm_connector *connector,
- 		   (info->color_formats & BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444)) &&
- 		   is_dp_or_hdmi) {
- 		encoding_mask = BIT(PIXEL_ENCODING_YCBCR444);
--	} else if (drm_state && drm_state->color_format == DRM_CONNECTOR_COLOR_FORMAT_RGB444) {
-+	} else if ((aconnector->force_yuv_pixel_format == PIXEL_ENCODING_RGB) ||
-+		   (drm_state && drm_state->color_format == DRM_CONNECTOR_COLOR_FORMAT_RGB444)) {
- 		encoding_mask = BIT(PIXEL_ENCODING_RGB);
- 	} else {
- 		encoding_mask = BIT(PIXEL_ENCODING_RGB);
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index c9657a4a9fd9e..b16d510463cba 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2584,6 +2584,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
+ 	DEVICE_FLG(0x1101, 0x0003, /* Audioengine D1 */
+ 		   QUIRK_FLAG_GET_SAMPLE_RATE),
++	DEVICE_FLG(0x1237, 0x17b8, /* rongyuan GS20 */
++		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
+ 	DEVICE_FLG(0x12d1, 0x3a07, /* HUAWEI USB-C HEADSET */
+ 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE | QUIRK_FLAG_MIXER_CAPTURE_MIN_MUTE |
+ 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
 -- 
 2.53.0
 
