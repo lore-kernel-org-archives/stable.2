@@ -1,102 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797874502;
-	b=da0Eya4gqMGAAqgBmKqtmfzwjOix8hzuvzbTJtqWU0xjLrqHsNq4FO3D4eE1+j7HhopR
-	 kdvTVVRdp4oEuapWCeHN7Z9MyloJN1HcN9VBufbUFEbkKu/+UfG3AMCILyAeS6BlX5ZQC
-	 OKECRdE6uuGxKGQdUdVps0jYwOW2zCoLcnYaHc+GqGzDbIC6CeWTJJ+NanxVOavsp2k3V
-	 w6IsfmuIMo4d9AulK+ADFFTUVCjqWgJbjHSE8ssQN8E4SjVqpK1+fipKRce/VSrSxNUq6
-	 1WcY2TvH8sWmBleICjCVn87tFwLhb3L5RK1dRQWe8ff6WKdMq+M/q+Vj5fdWMouUjlQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874502;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=9Gs5tghPuzPuvOZZeoQ3QsuMpoc9N3ZdBC8lZsFjCjo=;
-	b=qTO1iljnV5g2TObxryWnYmbLlcveLPkyPqjPy8+cx5y9inPAC4dQxflO8pYhHlqJL3Ak
-	 jJWu8jlEALbHnGkCTc8d4J77S9HU/CJ2oLpq1jE5ropH7irIJZo8uXBdWioGnpwh0/WbU
-	 M3eTgZWu2DYs1xd8DQ3Vjn0EzvvVVVQuFEkA1QqKWu3CNp2sHARgnpqua0ALLS35Xr4rp
-	 1EhMizQ5B7eFUjcY+wz3lJcH7jdAt/GANs/UC9oRLRuSflDFf/fAOuz7s8xMTGVpKIICl
-	 6LpkvDex2ilELA7w+rKd1F22KfMlE4qN18FVzx89dHLR7LlqOd0CrnwxDC4FQxnOc/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B7LiMjw5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
-Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797874504;
+	b=VzhDVqS7uxozgOpzmezDZdBaETYOjIEoQx9fp5L/3dH/IV+q66sTO8V7UFxynWHNz8Yg
+	 ULEKZqC2xwAplNSXnonwZz86M/RSnSYFCm4dNRaxs2wwA14H2wFjmiEB92MBYfrHf6Aw2
+	 YA/3T1cc0YB5QYzsqIiEaBw56b5EmIgIMmL7do4mUfZeY/OvlFgDnfDH69ZfAd6HMlth5
+	 UHGyXBS+YMLmdy+5BQV601vfUQeaQaVehVEiG8rTiPkyhWs9sH58DKF6oI4DdFNgcl9On
+	 Ihnsu8eeWv0HLddJAOf7L18CaBNRepbfznzKSg1J80pA2ncqj6kft100jUCA01X93Eg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874504;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=s8Vad6u+0NEbD1FayfT9nOvwvdh/2Ld6i141VtHKvbo=;
+	b=CNa7hcG4q8LsgfFWB1nUBz3PcmSXQ4ZWz6xsVGNFV8CRpwch+bB9WtuB15zM8TaPW8zU
+	 2OJpejCiwSfo/RBeBP0DUpVRtL1JUki1Qli5N8FVHKXvtJHq3KlRpX0INTV8mQczvwBpx
+	 i2LKkWS/dnrDy4NvS+PYOszYh5uAksgeajoyzUowcWcmLJLtMKwgoPAZD1WQB5isL+pPJ
+	 OXZYpC8+n3xtIT9qXSc2EQGFTalgF9bwBCLSb+YA7Ba8IKkXrZsqMt2pEvaDEaTYPjlV1
+	 TonBhOWQeF+FCyOcGwrp6vyRoP5T/NyyUdvhSLrk4gsCt1aJ0Ff4H1vawSGVG4zFnUA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hxxJQ8qn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9003B60AA829
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 17:35:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9003B60AA829
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BC1060A92F7;
+	Mon, 21 Dec 2026 17:35:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B7LiMjw5
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c39b7b65c3so131287e87.3
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 09:35:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797874501; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BHQxiuDa02HgwPOm6dA28yV2DVWAus1Cw6isMvnfheAbNnpWxBnr/FpSgSNI01X/46
-         G6dASkzCAPOsu1TMkA9ztUA5GMKJh/MHAC5M3nKqpeIXd/BqOEpOZU93s8eJ+3dONHIQ
-         pe2AL8zd+tIM13MXXzQmdhtqKnDspeGSaMynZ5LzJLykmP9+UH+ZqkYGMhMo5cpoEtY5
-         qsIAkAu4bCe7V41m7CQyRZVt4r7dCt5guZOwa7iYD3+ZnHSEFNtX2vX8anJbx3YiVK+0
-         svN5xXltuG1avtUzMLNo9w4U2/eO9cRwkPqXO0HZHSN/2QproeNs1WWVCCALrLZmjilP
-         TqAQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9Gs5tghPuzPuvOZZeoQ3QsuMpoc9N3ZdBC8lZsFjCjo=;
-        fh=LJwZOVvAHr2ZHG0KLdouUrIits+ykhmf6zvz55978EA=;
-        b=kTyNdjsIefQypxXxBRr0a8nTHansQann3kID9Jo9Dt68JxHPJaR4RCe/oXvUdTphLU
-         kkiTZZAH/NA9tP38aTqo9EcbpH/OHkZ8+WK1l1pT6XgupxU67s45ZvHlzlWyGXsc8jL/
-         swHOIVMaLOedSjG1FdkJqgAy99oP7wn9aTINLfILALf9yPdDNmb45GNaiL6JoOpgzx0/
-         ajOvxTFlV4+PZkOWVcCjbSuBsUs5k5jEjkVnIs0As9x9LWdZt2ZIvvNGIv1q3r3nsWvS
-         8vf3PlcwxBZCWKJM7bkUEiSJqL4UcZzuNHz4KHpdQbARNfeyatr4s/6oQsCnx1Y2NdEl
-         HrHQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797874501; x=1798479301; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9Gs5tghPuzPuvOZZeoQ3QsuMpoc9N3ZdBC8lZsFjCjo=;
-        b=B7LiMjw5jyayfxBLLv0oVZODHmMx/CfbRgRUYfQCL08cLs/wTkv4apfqIjCqFaUKp5
-         aLHiRXlV5oF3rFr0hdvQCB5IzH0hwF8ozdXEvjrq84CAVfs8f0c21ClHOfnxxMlp+4xd
-         SsnXxfJhtK0huXgxQkzCWRBiQYn1H94Pn1KjZG/iUo5qYvt+qZoAmnHE5d6h5yCDUhMO
-         BGqbPlyJETzSFOYs7VerSxTjyxrH+R47tvy6P2Q/8L5dpLdO0qF2iCs+svei4l4BBgoY
-         jCxV1DNTaiu0kC8yzwSkf9ijPauz4oa6Z7LVI9nlcmaX3sz2+QmzQd0T1B4khgd0BXti
-         Ovsg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797874501; x=1798479301;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9Gs5tghPuzPuvOZZeoQ3QsuMpoc9N3ZdBC8lZsFjCjo=;
-        b=yRDeWHKi6iJxkmm3wDyyB8FQboOtQAIftKvAT1kVvRsAUwUggaMWld4WVxpZ4jxhlm
-         PnF6+H68O6Md5eh+cO4hhSxFNQ5bag3Ll95PvPW0VjI9mssQMyjzMe40ewpVnN6hgZhm
-         AafaVwWHvgZ64AIpPHunZ5SNWOvcj4Dkl8eHK7WmBPRzJYnqT3aRPAN+NSqo4uaGNXUj
-         ZYpu2xNlZaNT3x9BpZJaXXFSrd7Ieah06+XfMeAAzlRgoHGbaN88B3qQmAeHW4WqMzyJ
-         qn7Zvhe8qziK5Tg+GUJfTU/iKh5J8J2Yh0Qi3VX2Cz/KGhrOdUDxPqjAUu+bqzeS+ARS
-         uwXg==
-X-Gm-Message-State: AB4q+uEa7+Q+2eBkw0ulDN2Uzf1NrYLHldP6041Khh7SzvKpM2IxfFRj
-	YvpYiI5B9WkJ7a+zfLc1OhQBRAjLxxDRRodkPcyO1iH7TupfWVIZTR+FwzhEt6Bkjagsz4KWTGj
-	HeB5io1bNgtJcdQIt517b+o0IJ2L9P6ksVw==
-X-Gm-Gg: AZFdTZd6uaTh6mKvMvOOxwuS5ZkcKcWtDJkcXtnBCpPJ2CjgyxLqs7oaGP4FjsVkYTW
-	YQFYab04Skvid8jpPI51L36EIhdX397+ko6kLqEhbRjiYgETVc7I11gvKamhMZw48W8yQi4j8X+
-	Q1Pni1BJjSWiLDTKw6vSqoGrUcz0sniAk12a5QVRePGpYPW7e5hy4T/dwh8RsfH5wlgSV0OHlAs
-	ZskMMoDX31Yd62jjc7cxQwqxXvgFJBLkKPausPHm1sebp3SJ315FtND4CIo2LAq99AnRn2M5YWl
-	+zM2tZLUTu07ving1lL+kS4FJ7ApxretOEYbeDzOGWwiAaUzs3FsJWpEjgCeVKNG2xxYIxDjf0S
-	irH3H2+gx3jnl7bBqTguHIM4hybMEBL1Odc/nPQNHJwl8msdKYin2TUOIS27gRMVJfcklaqtSn8
-	sXrlyxZaGGsfbUXbheyJs7VZF4RtfkzBjSPXcDMtk781QuQz/cqJS4V1Q/ob88IBQ7puqtPwF44
-	vif4MeBW7CCs1hzcVVcwuCOvZVKfZVGh3/hSMcGHewm+fb9LuXWkxw6qP2uk/9REUI42GrOInDo
-	7UTRP/Qthvk9X0PX6RoglPwKHL7pF0Lypeoanm0=
-X-Received: by 2002:ac2:4e12:0:b0:5c5:671f:53eb with SMTP id
- 2adb3069b0e04-5c5807371a8mr1894438e87.0.1797874500321; Mon, 21 Dec 2026
- 09:35:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hxxJQ8qn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22DDF1F000E8;
+	Mon, 21 Dec 2026 17:35:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797874504;
+	bh=s8Vad6u+0NEbD1FayfT9nOvwvdh/2Ld6i141VtHKvbo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hxxJQ8qnXPP5wTjQZ8izXJoD0w3Uz3s2K2N2SMaO59TxVwV4oqDRVDu9EefZb5NK+
+	 rMpkz2fGk+tfWLTAXDyRgz0Y8p/nREn30aJrXhasJhbOehLhphXJMZrcN0rBuauvmB
+	 UcZT66FvlhK8sAM6IkyNGFEYg6d5iJIxl44yFW9fuY+b4gdcJYA6tsxS9t72ffSKcT
+	 2w/qAc+l1krkXKb0F/tufNvxCgLKFOeLDl0K42OKELkUVM0Mrv+ss6WLogqt0ym8hh
+	 H+M6rdmpxWLBkPuIulwKW1eahf/8xKkMtTSiSeczrow/SxiCv2ViFZAhK9VXt7VldY
+	 /SMx2J3O1rzig==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Disha Goel <disgoel@linux.ibm.com>,
+	Yeswanth Krishna <yeswanth@linux.ibm.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] selftests/filesystems: skip listxattr kernfs test if xattrs are present
+Date: Mon, 21 Dec 2026 12:00:20 -0500
+Message-ID: <20261221171316.1184659-705-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,30 +65,344 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221023304.1543684-1-sashal@kernel.org>
-In-Reply-To: <20261221023304.1543684-1-sashal@kernel.org>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Mon, 21 Dec 2026 18:34:48 +0100
-X-Gm-Features: Aa3M54rY-Vmm9DD-iKhXVnpoq77J2pCAf3NjZ6zl7XoqpFBCRVYAoJkwaIAP0p8
-Message-ID: <CANiq72=D=bDhRUd7ua=t=jMjedTnE++ogKLuzLbOaYXXrwvesA@mail.gmail.com>
-Subject: Re: Patch "rust: introduce `.clippy.toml`" has been added to the
- 6.1-stable tree
-To: stable@vger.kernel.org
-Cc: stable-commits@vger.kernel.org, ojeda@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 3:33=E2=80=AFAM Sasha Levin <sashal@kernel.org> wro=
-te:
->
->     Stable-dep-of: 0af5ee5b900d ("kbuild: inhibit all Python bytecode wri=
-ting")
+From: Disha Goel <disgoel@linux.ibm.com>
 
-I was surprised at this since they are unrelated -- it seems it was
-only added to avoid the conflict in the context, right?
+[ Upstream commit f8f42dbbb9c6056a8ce50942ceb242c46cf91815 ]
 
-I guess it is fine since the config file added is essentially empty
-and `CLIPPY=3D1` is not meant for production anyway.
+kernfs_test assumes that flistxattr() on /sys/kernel/warn_count always
+returns an empty list. However, systems with SELinux enabled may expose
+security.selinux xattr via listxattr() during policy load, which makes
+the test fail even though kernfs is behaving correctly.
 
-Cheers,
-Miguel
+Skip the xattr content check if any xattrs are present, while still
+verifying that flistxattr() succeeds (returns >= 0) on a kernfs file.
+The existing user.foo getxattr check remains unchanged.
+
+This avoids false failures on SELinux-enabled systems while preserving
+the original purpose of the test.
+
+Tested-by: Yeswanth Krishna <yeswanth@linux.ibm.com>
+Signed-off-by: Disha Goel <disgoel@linux.ibm.com>
+Link: https://patch.msgid.link/20260803150837.91604-1-disgoel@linux.ibm.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+
+LLM Generated explanations, may be completely bogus:
+
+The `kernfs_listxattr` selftest in this tree treats any `listxattr()`
+result on `/sys/kernel/warn_count` as a failure. On a system with
+SELinux loaded, that call correctly returns `security.selinux`, so the
+test fails even though kernfs is behaving as designed. The change only
+adjusts the test.
+
+## Phase 1: Commit message forensics
+
+**Step 1.1:** Record: [selftests/filesystems] [skip] [do not require an
+empty `listxattr()` result on a kernfs file when any xattr is present].
+
+**Step 1.2:** Record: Tested-by: Yeswanth Krishna
+<yeswanth@linux.ibm.com>. Signed-off-by: Disha Goel
+<disgoel@linux.ibm.com>. Link:
+https://patch.msgid.link/20260803150837.91604-1-disgoel@linux.ibm.com.
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>. No
+Fixes:, Reported-by:, Cc: stable, or Reviewed-by in the committed text.
+The original submission subject was `[PATCH v3 2/2]`.
+
+**Step 1.3:** Record: `kernfs_test` assumes
+`flistxattr("/sys/kernel/warn_count")` is always 0. With SELinux loaded,
+`security.selinux` shows up in `listxattr()` and the assertion fails
+while kernfs is correct. Symptom is a false kselftest failure, not a
+kernel oops or data error. The fix still requires `flistxattr()` to
+return `>= 0`, skips the empty-list check when the length is positive,
+and leaves the `user.foo` / `ENODATA` getxattr test alone.
+
+**Step 1.4:** Record: This is a real test bug, not a disguised kernel
+fix. The kernel path is behaving as written.
+
+## Phase 2: Diff analysis
+
+**Step 2.1:** Record: One file,
+`tools/testing/selftests/filesystems/kernfs_test.c`, about +14/−2 in
+`TEST(kernfs_listxattr)`. `TEST(kernfs_getxattr)` is untouched. Single-
+file test change.
+
+**Step 2.2:** Record: Before, `ASSERT_EQ(flistxattr(fd, NULL, 0), 0)`
+fails whenever the size query is non-zero. After, a negative return
+still fails, a zero return still means “no names,” and a positive return
+closes the fd and `SKIP()`s. The empty-list check remains for the no-
+xattr case.
+
+**Step 2.3:** Record: [test logic] The size query is wrong for LSM-
+synthesized names. `kernfs_iop_listxattr()` calls `simple_xattr_list()`,
+which calls `security_inode_listsecurity()`.
+`selinux_inode_listsecurity()` adds `XATTR_NAME_SELINUX` once
+`selinux_initialized()` is true. With a NULL buffer, `xattr_list_one()`
+does not return `-ERANGE`; it subtracts `strlen("security.selinux")+1`
+from the remaining size, and `simple_xattr_list()` returns that positive
+length (17). The old assertion then fails. Smack’s
+`smack_inode_listsecurity()` lists `XATTR_NAME_SMACK` the same way.
+
+**Step 2.4:** Record: The change is obvious and limited to the test. On
+the skip path the fd is closed before `SKIP()`. Non-LSM hosts still
+require a zero-length list. The skip is broader than “only
+`security.selinux`”: any positive length skips the name check, so an
+unexpected kernfs xattr would also be skipped. That is the v3 behavior
+Ojaswin Mujoo asked for, replacing a v2 allowlist. No kernel API or
+locking change, so no runtime regression.
+
+## Phase 3: Git history
+
+**Step 3.1:** Record: `git blame` shows the assertion comes from
+`70619d40e8307` (“selftests/kernfs: test xattr retrieval”, Christian
+Brauner, 2025-07-02). `git merge-base --is-ancestor 70619d40e8307 HEAD`
+is true. It is in v7.3 (2026-10-18) and still present at v7.3.6. A later
+commit, `e6fbd1759c9ec`, only centralized kselftest includes and did not
+change this assertion.
+
+**Step 3.2:** Record: No Fixes: tag. The introducing commit is
+`70619d40e8307`, and it is in this tree. No later commit in this tree
+changes the assertion.
+
+**Step 3.3:** Record: Recent `tools/testing/selftests/filesystems/`
+history is unrelated mount and idmap tests. The lore series is two
+patches. Patch 1/2 only moves `file_stressor` into its own directory.
+This tree has no `filesystems/file_stressor/` directory, and this diff
+does not need that move.
+
+**Step 3.4:** Record: Author is Disha Goel (IBM), not the VFS
+maintainer. Christian Brauner wrote the original test and applied this
+fix. Ojaswin Mujoo reviewed v3.
+
+**Step 3.5:** Record: No kernel prerequisite. `SKIP()` already exists in
+`tools/testing/selftests/kselftest_harness.h`. `/sys/kernel/warn_count`
+is the read-only `warn_count` attribute in `kernel/panic.c`. The patch
+context matches the current file.
+
+## Phase 4: Mailing list
+
+**Step 4.1:** Record: The commit is not in this checkout, so `b4 dig -c
+<sha>` cannot be aimed at it. The Link message-id is https://lore.kernel
+.org/all/20260803150837.91604-1-disgoel@linux.ibm.com/ (v3, 2026-08-03).
+v2 (2026-05-21, `20260521101758.14639-2-disgoel@linux.ibm.com`)
+allowlisted `security.selinux`. v3 skips whenever any xattr is present,
+as Ojaswin requested. On 2026-09-20 Ojaswin replied “looks good now” and
+offered Reviewed-by. No NAK. No Cc: stable in the thread. On 2026-08-31
+Brauner had applied the v2 series to `vfs-7.4.misc` (`cc87d0a97bc0`);
+Disha pointed out that v3 had superseded patch 2/2. The commit under
+review is the v3 diff plus Brauner’s sign-off. The mainline SHA is not
+in this tree.
+
+**Step 4.2:** Record: To: shuah@kernel.org. Cc: brauner, cyphar,
+amir73il, jack, ojaswin, yeswanth, linux-kselftest, linux-kernel.
+Kselftest maintainer and the VFS maintainer were on the mail. The
+explicit review reply is from Ojaswin Mujoo.
+
+**Step 4.3:** Record: No bugzilla or syzbot report. The failure is
+described by the author and confirmed by Tested-by on an IBM system. The
+mechanism matches `selinux_inode_listsecurity()` in this tree.
+
+**Step 4.4:** Record: Patch 1/2 is an unrelated timeout/layout change
+for `file_stressor`. This patch stands alone.
+
+**Step 4.5:** Record: No stable-list thread for this subject (lore
+stable search returned nothing useful). Absence of a stable nomination
+is expected for this review.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1:** Record: Only userspace `TEST(kernfs_listxattr)` in
+`kernfs_test.c`. No kernel function is modified.
+
+**Step 5.2:** Record: The test is run by the kselftest harness
+(`TEST_HARNESS_MAIN`), not by a syscall or interrupt path. It opens
+`/sys/kernel/warn_count` and calls `flistxattr()`.
+
+**Step 5.3:** Record: Kernel side, unchanged: `vfs_listxattr()` →
+`kernfs_iop_listxattr()` → `simple_xattr_list()` →
+`security_inode_listsecurity()` → `selinux_inode_listsecurity()` /
+`smack_inode_listsecurity()`.
+
+**Step 5.4:** Record: A user hits this only by running `kernfs_test`. It
+is not reachable from normal workloads. The false failure happens on
+ordinary SELinux policy load, which is the common enterprise
+configuration, and also under Smack.
+
+**Step 5.5:** Record: `kernfs_getxattr` still expects `fgetxattr(...,
+"user.foo")` to return `ENODATA`. That check is still valid, because the
+LSM name is not `user.foo`. No sibling test in this file has the same
+empty-list assumption.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (VERSION 7,
+PATCHLEVEL 3, SUBLEVEL 6). The buggy assertion is at
+`tools/testing/selftests/filesystems/kernfs_test.c:20`. The bug has been
+in the tree since the test was added in July 2025.
+
+**Step 6.2:** Record: Clean apply. The pre-image matches this file,
+including the harness and `wrappers.h` includes. `SKIP()` is already
+defined.
+
+**Step 6.3:** Record: `git log --oneline --
+tools/testing/selftests/filesystems/kernfs_test.c` shows only the
+original test and the include centralization. Nothing in this tree
+already skips or allowlists the LSM xattr.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: [kselftest / VFS test] [PERIPHERAL]. It does not
+run in the kernel. It matters to anyone using kselftests to validate
+this tree, including SELinux distro CI.
+
+**Step 7.2:** Record: `tools/testing/selftests/filesystems/` is active.
+This 7.3.y series already carries selftest expectation fixes (for
+example `b808e1141a5b2`, a false failure in an overlay selftest, also
+reported by Disha Goel).
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Test-suite only. Production kernels do not execute
+this file. Affected users are people and CI jobs that run `kernfs_test`
+with an LSM that lists a security xattr. SELinux after policy load is
+the reported case.
+
+**Step 8.2:** Record: Trigger is deterministic, not a race: run the test
+on a host where `selinux_initialized()` is true. Unprivileged users
+cannot crash the kernel through this. They can only see a failed
+selftest.
+
+**Step 8.3:** Record: Failure mode is a false kselftest failure.
+Severity for a running system is LOW. Severity for validating this
+stable tree on SELinux is real: the test cannot pass on the
+configuration enterprise kernels actually use.
+
+**Step 8.4:** Record: Benefit is confined to kselftest results; it
+removes a false failure and keeps the success and `user.foo` checks.
+Risk is very low: one test function, no kernel code, and the no-xattr
+path is unchanged. Benefit outweighs risk for a tree that already ships
+this test.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** For: the false failure is explained by code in this tree;
+the test and the bug are present in v7.3.6; the fix is small, tested,
+and reviewed; it applies cleanly; patch 1/2 is not required; runtime
+risk is none. Against: it does not fix a crash, leak, corruption, or
+security bug in the kernel, and on LSM systems it no longer checks the
+xattr names, only that `listxattr()` succeeds. Unresolved: the mainline
+commit SHA is not in this checkout. The v3 diff and Brauner sign-off
+were verified against lore and the provided commit text.
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS. Tested-by plus a positive review;
+   the size-query path was checked against `simple_xattr_list()` and
+   `xattr_list_one()`.
+2. Fixes a real bug that affects users? PASS for kselftest users on
+   SELinux/Smack. The kernel behavior is not the bug.
+3. Important issue? PASS as a false failure of a test this tree ships.
+   It is not a crash, deadlock, or corruption bug.
+4. Small and contained? PASS. One function, well under 100 lines.
+5. No new features or APIs? PASS.
+6. Can apply to this tree? PASS. The pre-image matches v7.3.6.
+
+**Step 9.3:** Record: Not a device ID, quirk, DT update, build fix, or
+documentation fix. It is a selftest false-failure fix for code that
+already exists here.
+
+**Step 9.4:** Backport it. v7.3.6 contains the test that fails on a
+normal SELinux boot, the cause is the LSM `listsecurity` hook, and the
+repair does not touch the kernel. Leaving the assertion in place makes
+`kernfs_listxattr` fail on the systems most likely to run this stable
+tree’s selftests.
+
+Verification:
+- [Phase 1] Parsed the provided tags: Tested-by Yeswanth Krishna, SOB
+  Disha Goel, Link message-id
+  `20260803150837.91604-1-disgoel@linux.ibm.com`, SOB Christian Brauner.
+  No Fixes:, Reported-by:, or Cc: stable.
+- [Phase 2] Diff is only `TEST(kernfs_listxattr)` in `kernfs_test.c`:
+  `ASSERT_EQ(..., 0)` becomes `ASSERT_GE(len, 0)` plus `SKIP()` when
+  `len > 0`.
+- [Phase 2] `fs/kernfs/inode.c` `kernfs_iop_listxattr()` calls
+  `simple_xattr_list()`. `fs/xattr.c` `simple_xattr_list()` calls
+  `security_inode_listsecurity()`. `security/selinux/hooks.c`
+  `selinux_inode_listsecurity()` lists `XATTR_NAME_SELINUX` when
+  `selinux_initialized()` is true. `xattr_list_one()` with a NULL buffer
+  subtracts the name length and returns 0, so the size query becomes
+  positive. `smack_inode_listsecurity()` lists `XATTR_NAME_SMACK`
+  unconditionally.
+- [Phase 3] `git blame` and `git show 70619d40e8307`: assertion added
+  2025-07-02. `git merge-base --is-ancestor 70619d40e8307 HEAD`
+  succeeded. `git describe --contains` names `vfs-6.17-rc1.bpf^0`. No
+  Fixes: target to show.
+- [Phase 3] `git log --oneline -20 --
+  tools/testing/selftests/filesystems/kernfs_test.c`: only
+  `e6fbd1759c9ec` and `70619d40e8307`. `file_stressor/` is absent.
+- [Phase 4] Fetched lore raw for
+  `20260803150837.91604-1-disgoel@linux.ibm.com` (v3 skip) and the v2
+  allowlist `20260521101758.14639-2-disgoel@linux.ibm.com`. Ojaswin’s
+  2026-09-20 reply offers Reviewed-by. Brauner’s 2026-08-31 mail applied
+  v2 to `vfs-7.4.misc`; Disha noted v3 should replace it. No stable
+  nomination and no NAK.
+- [Phase 4] `b4 dig` was run on `70619d40e8307` only; it did not match
+  that parent commit. The candidate itself is not in this git tree, so
+  it was traced by message-id.
+- [Phase 5] Callers are the kselftest harness only.
+  `/sys/kernel/warn_count` is `__ATTR_RO(warn_count)` in
+  `kernel/panic.c`.
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Current `kernfs_test.c`
+  still has `ASSERT_EQ(flistxattr(fd, NULL, 0), 0)`. `SKIP()` is defined
+  in `kselftest_harness.h` and sets `KSFT_SKIP`.
+- [Phase 7] `git log v7.3..HEAD` includes selftest fixes such as
+  `b808e1141a5b2` (false overlay mountinfo expectations).
+- [Phase 8] Failure mode verified as a wrong test assertion, not a
+  kernel fault.
+- UNVERIFIED: the final mainline SHA. This checkout stops at v7.3.6 and
+  does not contain the applied v3 commit.
+
+**YES**
+
+ .../testing/selftests/filesystems/kernfs_test.c  | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/tools/testing/selftests/filesystems/kernfs_test.c b/tools/testing/selftests/filesystems/kernfs_test.c
+index 84c2b910a60db..ca13646c93281 100644
+--- a/tools/testing/selftests/filesystems/kernfs_test.c
++++ b/tools/testing/selftests/filesystems/kernfs_test.c
+@@ -12,12 +12,24 @@
+ 
+ TEST(kernfs_listxattr)
+ {
++	ssize_t len;
+ 	int fd;
+ 
+-	/* Read-only file that can never have any extended attributes set. */
++	/* Read-only file that can never have any extended attributes set.
++	 * However, on systems with SELinux enabled, security.selinux xattr
++	 * may be present. Skip the content check if any xattrs are found.
++	 */
+ 	fd = open("/sys/kernel/warn_count", O_RDONLY | O_CLOEXEC);
+ 	ASSERT_GE(fd, 0);
+-	ASSERT_EQ(flistxattr(fd, NULL, 0), 0);
++
++	len = flistxattr(fd, NULL, 0);
++	ASSERT_GE(len, 0);
++
++	if (len > 0) {
++		close(fd);
++		SKIP(return, "xattrs present on /sys/kernel/warn_count, skipping xattr content check");
++	}
++
+ 	EXPECT_EQ(close(fd), 0);
+ }
+ 
+-- 
+2.53.0
+
