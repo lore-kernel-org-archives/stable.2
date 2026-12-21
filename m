@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874265;
-	b=zDLu3ELt/qUKA3M9e7tW8jfWpfP8FyqlyyzDokJgiCDu7n2rb10HVOj6FCuPhn6xgDzG
-	 us7hj4QC2Ch/tAYlS6QQuXYFvrJ+MVu2/Q/y2Y0WdBcSBMA33jBQm7zs4/qQaLISN4hhn
-	 zLDmDlv5aJDwwAWHEsZ0CX40xcUA0UNI/Dg/8F7/37ixizEyE4v6askKLabrs5RU5PN4a
-	 iJlHxEfIXlcc+PPjg5oXgqyH/QjWKwSH0VwbP3mcvyOc4VG8OUiuPJErqVGzH7s9gSyc2
-	 2r3XsvNlXa0f8z9ExgCs+X/H7Iu5tEspHfz9n+/Ekmvq9Vh7rIz4msSleNH41Mz4pLQ==
+	t=1797874269;
+	b=gAllFc+3KAxCMEUbgcWAzy8htmnD5Ml2fRTk94abpJ8LXHqL1HgOeT8vJp1A3C72Xvt1
+	 Iu6JeguemxP0gGBSHwlYu5ZX+0NODaCi6J4Z4nv+Mai9RfkQ4eiz8zu4ZPpaSVz2boDHy
+	 mKv4hUx+cJPEitT/ZqziUJxhdg0o7XxJ7pMCn7+rwD73h1SF5e/4AFJF5fby4yWeda9T+
+	 iCiBO/0EipS4rIJ9dBuzn/1X/Hlk6TZRUlxqoP2CEseuqZgPyLJ3fQ/cVj7Y936ZmPaGk
+	 9BB4HrzEsIc/EMq29cRew7O/yhvGKveXQ64FIg0nT4Gqtj2ObUOCQYwONbly8tC3X9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874265;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874269;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=qxOecDsjv4PDDn1TYDrjSo4WkdTTLKuj+epLIy3XNRc=;
-	b=FIVjIyAmOUSEfOoNbWCW56VUbG2x78S783pPIQ6ZPzYQprM5KN1veSjSxZ8q9SqfKJlV
-	 j8+V99JOGS4jIZsLRj0bPaMKeAgRv6sJNdm/YwBjemmVWNRWls5bmphlwmU52xM8+H+Uu
-	 oTXjSOxAP4XWWxGrg9LmKnHy+sLyIMCCJAk0fmjO8dG19wax1qif2J9fBFm0IPuonCgQe
-	 Vf+iWBLy3taad1cjB7Ztt7KtzUHZER/ceN4tqkCNcsp/5K+aplt50dQuYjqJNuXnJ2FrN
-	 CpwM8s+zFtpd2Z782GSa6sj+z8KOoBiIQMRf7HpxH5lWh5TPWEfmLBSCiox53/13GMw==
+	bh=9rhZGdkLv0zFeJdRzu3OwCkUBTfxbNU4dgDVeO636LE=;
+	b=4uKUK6FetNVnBhn6mIlGebjZjl2E2HVS8QwvgiDj+L7PUhmsW+FWGGjFJlsS4i+qQJZn
+	 4lSCdSkqCgY6q8WhdpCYRswAqBVUlkhXm7YJaWjFBxpyPnRyTyS8VHX0aF84eSWyHkgRC
+	 M2yAV9AGuqGTJFuPPbgRefCX4odpK2sWtBbuilJhkxamrwjXg7CxYio7G4EbX8QBJVmwI
+	 x/8diIvrTYzDxNY1C3gZi9DyvxdEFaMs3mow6VuhjpAryYXoGREQNiHdl+7BnGpqsJf1w
+	 TAtXYoqNcNE2kM/lKESknKSQxZUb5wfsKEBYGh3e44tB6JDVcz4BsnZLsCKxHZM9EHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NAbe7i/c";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRnLOCrH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C7A160987F1;
-	Mon, 21 Dec 2026 17:31:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D39C8606AF5C;
+	Mon, 21 Dec 2026 17:31:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAbe7i/c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 640B31F000D9;
-	Mon, 21 Dec 2026 17:31:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRnLOCrH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AEE41F00ACA;
+	Mon, 21 Dec 2026 17:31:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874265;
-	bh=qxOecDsjv4PDDn1TYDrjSo4WkdTTLKuj+epLIy3XNRc=;
+	s=k20260515; t=1797874269;
+	bh=9rhZGdkLv0zFeJdRzu3OwCkUBTfxbNU4dgDVeO636LE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NAbe7i/cWjrgLdoBklIJ0VzUoOuWflCZcfx1/Ffznyj7nuEEw2Tkd2rGgUToV9L+r
-	 i8GB4w8PGpCkUSjpst1dxphcvav0QAEmXX7+s2RYj8aJ1svOSXpdXT4RidMaAxWkX4
-	 9ujrtZFcfsXlTVWHTmI8UP/3DGQ+2wLN0c4TdZboZboWln8BrXKSZNXFn+E8znF46e
-	 dWxtZ9d34lCH20fje5lZTvI3waHsnkcdOQY/gSy9kqdOW9M6rH+vcawGfAbDAmTJG3
-	 z/UGjHqaZEXWuIPgdup5Q+nrRvhgnh4XUH6wGfRMsliU2eqbCwcElHs/osvvTrYaMf
-	 s6ENCfLSHz+tg==
+	b=FRnLOCrH5EcmuJUMGjTmR7J7RMqqyBgHJM6aZAipVGAVMV73tkLoLFCh1xyWd1tiM
+	 OAWcvaegl9gN9cyEm6FHiRTY6U9YsndDgwNl6LbQxKZ4+bLhB+O8yeGxfXSUMmkcRh
+	 n6D4dXuEBWr2lwLjsMjT50tBW7VEiTlSWD1LbQ23JrIB6kl84e6XlxN/8H+2bKvu0k
+	 l7D6yKDHGPMCcaHcCvZai7zaPvcBI3mQhajqPfFJ4wW292QrvHR84xXInlZXL5k6EO
+	 9SMK+F+YsOI0h5nHOtvi211n6tm29FAfxMu8BbTWX7QPbBAROSTe6E6mxJHstTLNS/
+	 78uI0z4O57luA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Suryansh Singh <technosfan14@gmail.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Chen-Yu Yeh <chenyou910331@gmail.com>,
+	Dongliang Mu <dzm91@hust.edu.cn>,
+	Weijie Yuan <wy@wyuan.org>,
+	Alex Shi <alexs@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	src.res@email.cn,
+	corbet@lwn.net,
+	linux-doc-tw-discuss@lists.sourceforge.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: hp-wmi: Add OMEN board 8D40 thermal profile support
-Date: Mon, 21 Dec 2026 11:58:05 -0500
-Message-ID: <20261221171316.1184659-570-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] docs/zh_TW: process: localize terminology in 8.Conclusion.rst
+Date: Mon, 21 Dec 2026 11:58:07 -0500
+Message-ID: <20261221171316.1184659-572-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,227 +74,354 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Suryansh Singh <technosfan14@gmail.com>
+From: Chen-Yu Yeh <chenyou910331@gmail.com>
 
-[ Upstream commit 73acb8e40710f5b9e06b5d221e6208b279eab5fe ]
+[ Upstream commit d1bd27cb3af20cdd9e99f7b81303f96d0531c6b8 ]
 
-The HP OMEN Slim 16t-an000 (board ID: 8D40) uses the existing OMEN v1
-WMI interface but does not use the standard EC thermal profile
-parameters.
+Localize mainland terms to Taiwanese Mandarin (內核→核心, 代碼→程式碼,
+軟件→軟體, ...), normalize character conventions (爲→為, 裏→裡, 啓→啟,
+發佈→發布) to match the zh_TW glossary, fix the zh_CN cross-references
+to zh_TW, and rephrase a few sentences for fluency.
 
-Furthermore, it is the closest sibling of board 8D41 and 8D42, which
-are already included in the table with omen_v1_no_ec_board_params.
-
-Add the DMI board name to hp_wmi_feature_boards[] and map it to
-omen_v1_no_ec_board_params.
-
-This enables the existing board-specific handling for 8D40, including
-platform profile and fan control support.
-
-(Tested-by tag not included due to invalid email address, see the
-github link below.)
-
-Link: https://github.com/CachyOS/kernel-patches/issues/157
-Signed-off-by: Suryansh Singh <technosfan14@gmail.com>
-Link: https://patch.msgid.link/20260827152226.35186-1-technosfan14@gmail.com
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Reviewed-by: Dongliang Mu <dzm91@hust.edu.cn>
+Reviewed-by: Weijie Yuan <wy@wyuan.org>
+Assisted-by: Claude:claude-opus-5
+Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
+Signed-off-by: Alex Shi <alexs@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport review: hp-wmi 8D40 board entry (upstream 73acb8e40710f) for
-v7.3.6
+**Backport `d1bd27cb3af2` to the checked-out Linux v7.3.6 tree.** Both
+LWN links in the local Taiwanese developer guide return HTTP 404. Both
+replacements return HTTP 200 and lead to the resources named in the
+chapter. The patch also corrects two misleading internal link captions.
+It applies cleanly, and a focused Sphinx build verified the rendered
+result. [Local chapter](/home/sasha/linux-
+cve/Documentation/translations/zh_TW/process/8.Conclusion.rst:22) · [LWN
+kernel index](https://lwn.net/Kernel/Index/) · [Linux Device Drivers,
+Third Edition](https://lwn.net/Kernel/LDD3/)
 
-## Verdict: YES
+### Phase 1 — Commit message
 
-This commit adds one DMI board-ID entry to an existing driver table. It
-works like a device-ID addition. It applies cleanly, and 7.3.y has
-already taken a sibling entry of the same kind (8A17).
+- **1.1 Record:** Subsystem `docs/zh_TW: process`. The verb is
+  `localize`. The stated intent is to bring the conclusion into line
+  with Taiwanese Mandarin usage.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Dongliang Mu
+  <dzm91@hust.edu.cn>`, `Reviewed-by: Weijie Yuan <wy@wyuan.org>`,
+  `Assisted-by: Claude:claude-opus-5`, `Signed-off-by: Chen-Yu Yeh
+  <chenyou910331@gmail.com>`, and `Signed-off-by: Alex Shi
+  <alexs@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
+  `Acked-by`, `Link`, or stable `Cc` trailer.
+- **1.3 Record:** The body describes mainland terminology, inconsistent
+  character forms, and `zh_CN` references in the Taiwanese translation.
+  It gives no affected version or runtime symptom.
+- **1.4 Record:** The diff contains a fix the body omits. It repairs the
+  URLs for the LWN kernel index and the online driver book. A reviewer
+  independently reported the book link returning 404. [Review discussion
+  ](https://lkml.iu.edu/hypermail/linux/kernel/2607.3/00864.html)
 
-## Phase 1: Commit message forensics
+### Phase 2 — Diff
 
-**Step 1.1.** Subsystem is `platform/x86: hp-wmi`. The action is "Add" a
-board ID so it gets OMEN thermal profile support.
+- **2.1 Record:** One file,
+  `Documentation/translations/zh_TW/process/8.Conclusion.rst`, with 30
+  insertions and 28 deletions. No functions or build files change.
+- **2.2 Record:** The first Git hunk adds a proofreader credit, updates
+  terminology, corrects two displayed paths, replaces the two LWN URLs,
+  and corrects Greg Kroah-Hartman’s surname. The second revises the
+  conclusion’s wording and line wrapping.
+- **2.3 Record:** The external links used lowercase URL paths. Following
+  either old HTTP link redirected to HTTPS and ended at 404. The two
+  internal references had a different defect. Their visible captions
+  said `zh_CN`, while their Sphinx targets already resolved to the
+  Taiwanese documents.
+- **2.4 Record:** The replacements match the local English original.
+  Both versions of the translated chapter passed a focused Sphinx HTML
+  build with warnings treated as errors. The rendered links confirm the
+  intended changes. Regression risk is confined to the translated page.
+  [English original](/home/sasha/linux-
+  cve/Documentation/process/8.Conclusion.rst:21)
 
-**Step 1.2.** Tags:
-- Link to CachyOS GitHub issue #157 (user report).
-- Link to patch.msgid.
-- Reviewed-by and committed by Ilpo Järvinen, the pdx86 maintainer.
-- No Fixes:, no Cc: stable.
-- The commit says a Tested-by was dropped only because the tester's
-  email was invalid. The v1 posting carried `Tested-by: Otoniel Matute
-  <...noreply.github.com>`.
+### Phase 3 — Git history
 
-**Step 1.3.** Board 8D40 is the HP OMEN Slim 16t-an000. It uses the OMEN
-v1 WMI interface without EC thermal-profile readback, and it is the
-closest sibling of 8D41 and 8D42, which already use
-`omen_v1_no_ec_board_params`. Without the entry the board falls through
-to the generic path. On this firmware that path never registers
-`platform_profile`, so there is no fan control either. The GitHub issue
-gives the exact symptoms:
-- `/sys/firmware/acpi/platform_profile` is never created.
-- power-profiles-daemon and GNOME cannot switch thermal modes.
+- **3.1 Record:** Blame attributes the lowercase URLs to `390f915a12a6`,
+  which introduced the translation in v5.15. Commit `f949cb759051`,
+  first present in v6.7, changed the two displayed paths from `zh_TW` to
+  `zh_CN`. Both commits are ancestors of local `HEAD`. The URL history
+  establishes when the text appeared, not when LWN began returning 404.
+- **3.2 Record:** There is no `Fixes` trailer. Direct inspection of both
+  historical commits establishes the origins above.
+- **3.3 Record:** The latest local change to this chapter,
+  `335bbdf01d25`, updated an email address. The candidate belongs to a
+  broader localization series. Its edits are confined to this chapter.
+- **3.4 Record:** Chen-Yu Yeh and both reviewers are listed as
+  Traditional Chinese documentation maintainers. The author’s nearby
+  commits include corresponding edits to `howto.rst` and `submitting-
+  patches.rst`. [Local MAINTAINERS entry](/home/sasha/linux-
+  cve/MAINTAINERS:27795)
+- **3.5 Record:** No prerequisite was found. Both Sphinx targets exist
+  locally, and the chapter has no reference to the glossary added
+  elsewhere in the series.
 
-**Step 1.4.** This is not a hidden bug fix. It is a hardware enablement
-entry, the same class as a device-ID or quirk addition.
+### Phase 4 — Mailing lists
 
-## Phase 2: Diff analysis
+- **4.1 Record:** After initial HTTP 503 responses, `b4 dig -a` located
+  v1, v2, and v3. The committed file matches v3, the latest revision
+  found. Dongliang Mu reviewed the earlier terminology work. Weijie Yuan
+  flagged the LWN URLs, and v2 incorporated the corrections. No
+  objection to this chapter appeared in the recovered v3 thread.
+  [Review](https://lkml.iu.edu/hypermail/linux/kernel/2607.3/00864.html)
+  · [v2 submission](https://lists.openwall.net/linux-
+  kernel/2026/07/28/972) · [v3 submission](https://patch.msgid.link/2026
+  0806181949.65648-15-chenyou910331@gmail.com)
+- **4.2 Record:** `b4 dig -w` confirmed Jonathan Corbet and Alex Shi as
+  direct recipients. Cc included Dongliang Mu, Weijie Yuan, Yanteng Si,
+  Hu Haowen, Chen-Yu Yeh, `linux-doc`, and `linux-kernel`. [Archived
+  headers](https://lists.openwall.net/linux-kernel/2026/08/06/2018)
+- **4.3 Record:** Yuan reported the LDD3 404 during review. Direct HTTP
+  checks reproduced it and also found the index link broken. The number
+  of affected readers is unknown. [Reviewer’s
+  report](https://lkml.iu.edu/hypermail/linux/kernel/2607.3/00864.html)
+- **4.4 Record:** This was patch 14 of 16. The series updates individual
+  chapters and adds a glossary in patch 16. The author reported an HTML
+  documentation build without new warnings. The local applicability and
+  rendering checks succeeded independently for patch 14. [Series cover l
+  etter](https://patchew.org/linux/20260806181949.65648-1-
+  chenyou910331%40gmail.com/)
+- **4.5 Record:** No stable nomination or objection surfaced in the
+  recovered discussion or indexed search. The direct stable archive
+  query returned 403, and two mirror queries returned 404. Stable-list
+  history remains unverified and carries no weight in the decision.
 
-**Step 2.1.** One file, +4/-0, inside the `hp_wmi_feature_boards[]` DMI
-table. Single-file, data-only change.
+### Phase 5 — Semantic analysis
 
-**Step 2.2.** Before the change, on 8D40, `setup_active_board_params()`
-finds no match and `active_board_params` stays NULL. The board is also
-not in `omen_thermal_profile_boards[]` or
-`victus_thermal_profile_boards[]`. Result: no working platform profile.
-After the change, `dmi_first_match()` returns the new entry:
-- `active_board_params` becomes `omen_v1_no_ec_board_params`.
-- `is_victus_s_board` is set, so the victus_s/omen-v1 profile and fan
-  paths are used.
-- Because `ec_tp_offset` is `HP_NO_THERMAL_PROFILE_OFFSET`, EC readback
-  is skipped silently.
+- **5.1 Record:** No function was added or modified.
+- **5.2 Record:** The relevant incoming reference is the Taiwanese
+  development guide’s table of contents, which includes `8.Conclusion`.
+  [Guide contents](/home/sasha/linux-
+  cve/Documentation/translations/zh_TW/process/development-
+  process.rst:28)
+- **5.3 Record:** The two internal targets are `tw_process_howto` and
+  `tw_submittingpatches`. The rendered destinations were identical
+  before and after the change. [HOWTO target](/home/sasha/linux-
+  cve/Documentation/translations/zh_TW/process/howto.rst:3) · [Patch
+  submission target](/home/sasha/linux-
+  cve/Documentation/translations/zh_TW/process/submitting-patches.rst:5)
+- **5.4 Record:** A reader reaches the chapter through the guide and
+  encounters the failure by following either LWN link. There is no
+  kernel execution path or privilege requirement.
+- **5.5 Record:** The same `zh_CN` caption paired with a `tw_` target
+  appears in the local `4.Coding.rst` and `5.Posting.rst`. The English
+  conclusion already uses both working LWN URLs. [Coding
+  chapter](/home/sasha/linux-
+  cve/Documentation/translations/zh_TW/process/4.Coding.rst:35) ·
+  [Posting chapter](/home/sasha/linux-
+  cve/Documentation/translations/zh_TW/process/5.Posting.rst:25)
 
-**Step 2.3.** Category (h): a hardware ID / DMI table entry.
+### Phase 6 — Local applicability
 
-**Step 2.4.** The entry is plainly correct. It reuses a params struct
-already used by five boards in this tree (8BB3, 8D41, 8D87, 8D88, 8DD6),
-and it can only affect machines whose DMI board name is "8D40".
-Regression risk is about zero.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The incorrect captions are on lines 22 and 24. The
+  broken URLs are on lines 32 and 43. [Local chapter](/home/sasha/linux-
+  cve/Documentation/translations/zh_TW/process/8.Conclusion.rst:22)
+- **6.2 Record:** `HEAD`, the working-tree file, and the candidate’s
+  parent all have the same chapter blob, `d1634421b62c`. `git apply
+  --check --verbose` succeeded. No adjustment is needed.
+- **6.3 Record:** The local chapter history and file contents show no
+  equivalent correction.
 
-## Phase 3: Git history
+### Phase 7 — Subsystem
 
-**Step 3.1.** The neighbouring entries come from 8ca7515d3c76a (8D41)
-and 5badf5ebcd147 (8D87). The board-params framework is from
-08ecf6d131f38. All are in this tree.
+- **7.1 Record:** Traditional Chinese process documentation.
+  **PERIPHERAL** for kernel runtime criticality. The affected audience
+  is readers of this guide.
+- **7.2 Record:** The translation tree is maintained. Its recent local
+  history includes terminology, reference, and table fixes. This
+  particular chapter’s last local edit was in 2023.
 
-**Step 3.2.** No Fixes: tag. Not applicable.
+### Phase 8 — Impact and risk
 
-**Step 3.3.** Upstream 8D42 (84192e252ebef) is a sibling entry but is
-not a prerequisite. It only shows up in the posted diff's context. 7.3.y
-already has board additions 8A17 (b49027f170171, a stable backport of
-d35a1ea827a2e), 8D88, 8A43, 8BB3, 8BAA and 8BA9.
+- **8.1 Record:** The affected population is readers of the Taiwanese
+  developer guide, independent of hardware and kernel configuration.
+- **8.2 Record:** Ordinary navigation reproduced both failures. Reading
+  the chapter also exposes the incorrect captions. Reader frequency is
+  unknown.
+- **8.3 Record:** **LOW severity.** Two named development resources are
+  inaccessible through the published URLs. The internal links work but
+  display the wrong locale. The patch changes no executable code.
+- **8.4 Record:** The benefit is narrow and verified. Risk is very low
+  because the change touches one translated chapter, applies against
+  identical source, and renders successfully.
 
-**Step 3.4.** The author has several prior hp-wmi board additions in
-this tree (8D88, 8A43, 8BB3, 8BAA, 8BA9).
+### Phase 9 — Synthesis
 
-**Step 3.5.** The only dependency is `omen_v1_no_ec_board_params`, which
-is at `drivers/platform/x86/hp/hp-wmi.c:178`. The commit stands alone.
+- **9.1 Record:** Evidence for backporting includes two reproduced 404s,
+  two verified replacements, a reviewer’s report, and a clean standalone
+  application. The limitations are low severity and the inclusion of
+  wording edits beyond the link repairs. Reader count and complete
+  stable-list history are unknown.
+- **9.2 Record:** The requested stable checklist gives the following
+  results. The local rules exclude trivial changes without user benefit.
+  Restoring access to two documented resources provides that benefit.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:15)
 
-## Phase 4: Mailing list
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | HTTP checks, English-source
+  comparison, and focused HTML builds |
+  | Fixes a real user-facing bug | PASS | Both published LWN URLs ended
+  at 404 |
+  | Important runtime issue | FAIL | Low-severity documentation
+  navigation failure |
+  | Small and contained | PASS | One RST file, 97 diff lines including
+  headers and context |
+  | No new feature or API | PASS | Only documentation text and links
+  change |
+  | Applies to this tree | PASS | Identical source blob and successful
+  apply check |
 
-**Step 4.1.** `b4 dig` found a single revision, sent twice on
-2026-08-27: 20260827151018 (with the Tested-by) and 20260827152226 (the
-applied one). Ilpo applied it to review-ilpo-next on 2026-09-18. There
-were no objections or change requests.
+- **9.3 Record:** The requested **documentation-fix exception** applies.
+  The decisive edits repair incorrect references in the local guide.
+- **9.4 Record:** The verified reader benefit and very low regression
+  risk justify taking the complete commit for v7.3.6.
 
-**Step 4.2.** Recipients were Hans de Goede, Ilpo Järvinen, platform-
-driver-x86 and LKML, so the right maintainers saw it.
+### Verification
 
-**Step 4.3.** CachyOS issue 157: tested by the reporter on 7.0.9, it
-"boots, registers, and switches profiles without errors."
-
-**Step 4.4.** Not part of a series.
-
-**Step 4.5.** A lore search for 8D40 found no stable discussion.
-
-## Phase 5: Semantic analysis
-
-- **Steps 5.1–5.3.** The table is read only by `dmi_first_match()` in
-  `setup_active_board_params()`, called from `hp_wmi_init()`. That then
-  drives the platform_profile, fan and powersource handler setup.
-- **Step 5.4.** Reachable only at module init, on 8D40 hardware.
-- **Step 5.5.** Every other OMEN/Victus board entry follows the same
-  pattern.
-
-## Phase 6: Local tree (v7.3.6)
-
-- **Step 6.1.** The table, the params struct and the 8D41/8D87/8D88 no-
-  EC entries all exist here. 8D40 is absent.
-- **Step 6.2.** `git apply --check` succeeds; the hunk applies at offset
-  1.
-- **Step 6.3.** No equivalent change is present.
-
-## Phase 7: Subsystem
-
-- **Step 7.1.** platform/x86 laptop driver: peripheral, but used on a
-  consumer laptop line.
-- **Step 7.2.** Very active; board entries are added often, and 7.3.y
-  already takes them.
-
-## Phase 8: Impact and risk
-
-- **Step 8.1.** Affects only HP OMEN Slim 16t-an000 owners.
-- **Step 8.2.** Triggers on every boot on that hardware.
-- **Step 8.3.** Without the entry there is no platform_profile and no
-  fan or thermal mode control: a functional gap, MEDIUM severity.
-- **Step 8.4.** Benefit is real hardware support for a shipping laptop.
-  Risk is about zero: a DMI-gated table entry with already-proven
-  params.
-
-## Phase 9: Synthesis
-
-**For:** the hardware-ID/quirk exception; a 4-line data addition;
-maintainer-reviewed; tested on real hardware; clean apply; the same kind
-of entry (8A17) was already taken into 7.3.y.
-
-**Against:** none of substance.
-
-**Stable rules:**
-
-| Rule | Result |
+| Phase | Actions and results |
 |---|---|
-| Obviously correct and tested | PASS |
-| Fixes a real issue on shipping hardware | PASS |
-| Important enough | PASS (under the hardware-ID exception) |
-| Small and contained | PASS (+4 lines) |
-| No new features or APIs | PASS (hardware-ID exception) |
-| Applies to this tree | PASS |
-
-**Exception category:** device-ID / DMI hardware quirk entry.
-
-## Verification
-- [Phase 1] Read the commit tags; the v1 mbox confirmed the Tested-by
-  was dropped only for its noreply address.
-- [Phase 2] Read `setup_active_board_params()` and
-  `is_omen_thermal_profile()`: 8D40 is in no board list, and the entry
-  routes it through `omen_v1_no_ec_board_params`.
-- [Phase 3] `git log`/`git blame`: the params struct and sibling entries
-  are in HEAD, and 8A17 (b49027f170171) is an upstream-tagged stable
-  backport in 7.3.y.
-- [Phase 3] `git merge-base --is-ancestor`: neither 73acb8e40710f nor
-  84192e252ebef is in HEAD. Both are in v7.4-rc1.
-- [Phase 4] `b4 dig -c`, `-a`, `-w` and lei: one revision, Ilpo's thank-
-  you mail, no objections. A lore search for 8D40 found no stable
-  discussion.
-- [Phase 4] `gh issue view 157 -R CachyOS/kernel-patches`: confirms the
-  missing platform_profile symptom and the hardware test.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
-  succeeds (offset 1).
-- UNVERIFIED: I did not build the patched tree. The only symbol the
-  entry uses is present at `hp-wmi.c:178`.
+| 1 | Located the candidate by path-limited subject search. Read its
+complete Git message and trailers. |
+| 2 | Inspected `git show --numstat --patch`, counted 97 diff lines, and
+compared the English chapter. HTTP GETs confirmed both `301 → 404`
+failures and both replacement `200` responses. |
+| 3 | Ran line-limited blame, inspected the introducing diffs, checked
+release boundaries and local ancestry with `git merge-base --is-
+ancestor`, and examined path-limited file and author histories. Checked
+all three maintainer names locally. |
+| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. Recovered three revisions,
+recipient headers, and a 25-message v3 thread. Cross-checked the v1
+review and v2 changes in public archives. The separate stable-list
+lookup remained inconclusive. |
+| 5 | Searched local RST files for incoming references, target
+declarations, and sibling caption errors. Compared generated HTML and
+confirmed both internal destinations and all four external URL values. |
+| 6 | Checked `git describe HEAD`, Makefile version fields, file hashes,
+local file history, and `git apply --check --verbose`. The target is
+v7.3.6 and the patch applies directly. |
+| 7 | Read the Traditional Chinese `MAINTAINERS` entry and inspected the
+latest 20 path-limited translation-tree commits. |
+| 8 | Built the complete chapter before and after with Sphinx 9.2.0,
+using the local disclaimer and target-document excerpts. Both focused
+builds passed with warnings treated as errors. A full local
+documentation build was not run. |
+| 9 | Compared the verified impact, diff size, and applicability with
+the checked-out stable rules and the requested documentation exception.
+|
 
 **YES**
 
- drivers/platform/x86/hp/hp-wmi.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../zh_TW/process/8.Conclusion.rst            | 58 ++++++++++---------
+ 1 file changed, 30 insertions(+), 28 deletions(-)
 
-diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
-index 12ef91eb846d9..d6b8c7774f19c 100644
---- a/drivers/platform/x86/hp/hp-wmi.c
-+++ b/drivers/platform/x86/hp/hp-wmi.c
-@@ -324,6 +324,10 @@ static const struct dmi_system_id hp_wmi_feature_boards[] __initconst = {
- 		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8D26") },
- 		.driver_data = (void *)&omen_v1_legacy_board_params,
- 	},
-+	{
-+		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8D40") },
-+		.driver_data = (void *)&omen_v1_no_ec_board_params,
-+	},
- 	{
- 		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8D41") },
- 		.driver_data = (void *)&omen_v1_no_ec_board_params,
+diff --git a/Documentation/translations/zh_TW/process/8.Conclusion.rst b/Documentation/translations/zh_TW/process/8.Conclusion.rst
+index d1634421b62cc..8f9b4ec6845f6 100644
+--- a/Documentation/translations/zh_TW/process/8.Conclusion.rst
++++ b/Documentation/translations/zh_TW/process/8.Conclusion.rst
+@@ -11,45 +11,46 @@
+ 
+  吳想成 Wu XiangCheng <bobwxc@email.cn>
+  胡皓文 Hu Haowen <2023002089@link.tyut.edu.cn>
++ 葉宸佑 Chen-Yu Yeh <chenyou910331@gmail.com>
+ 
+ .. _tw_development_conclusion:
+ 
+-更多信息
++更多資訊
+ ========
+ 
+-關於Linux內核開發和相關主題的信息來源很多。首先是在內核源代碼分發中找到的
+-文檔目錄。頂級
+-:ref:`Documentation/translations/zh_CN/process/howto.rst <tw_process_howto>`
++關於Linux核心開發和相關主題的資訊來源很多。首先是在核心原始碼分發中找到的
++文件目錄。頂級
++:ref:`Documentation/translations/zh_TW/process/howto.rst <tw_process_howto>`
+ 文件是一個重要的起點；
+-:ref:`Documentation/translations/zh_CN/process/submitting-patches.rst <tw_submittingpatches>`
+-也是所有內核開發人員都應該閱讀的內容。許多內部內核API都是使用kerneldoc機制
+-記錄的；“make htmldocs”或“make pdfdocs”可用於以HTML或PDF格式生成這些文檔
+-（儘管某些發行版提供的tex版本會遇到內部限制，無法正確處理文檔）。
++:ref:`Documentation/translations/zh_TW/process/submitting-patches.rst <tw_submittingpatches>`
++也是所有核心開發人員都應該閱讀的內容。許多內部核心API都是使用kerneldoc機制
++記錄的；“make htmldocs”或“make pdfdocs”可用於以HTML或PDF格式產生這些文件
++（儘管某些發行版提供的tex版本會遇到內部限制，無法正確處理文件）。
+ 
+-不同的網站在各個細節層次上討論內核開發。本文作者想謙虛地建議用 https://lwn.net/
+-作爲來源；有關許多特定內核主題的信息可以通過以下網址的 LWN 內核索引找到：
++不同的網站在各個細節層次上討論核心開發。本文作者想謙虛地建議用 https://lwn.net/
++作為來源；有關許多特定核心主題的資訊可以透過以下網址的 LWN 核心索引找到：
+ 
+-  http://lwn.net/kernel/index/
++  https://lwn.net/Kernel/Index/
+ 
+-除此之外，內核開發人員的一個寶貴資源是：
++除此之外，核心開發人員的一個寶貴資源是：
+ 
+   https://kernelnewbies.org/
+ 
+-當然，也不應該忘記 https://kernel.org/ ，這是內核發佈信息的最終位置。
++當然，也不應該忘記 https://kernel.org/ ，這是核心發布資訊的最終位置。
+ 
+-關於內核開發有很多書：
++關於核心開發有很多書：
+ 
+-  《Linux設備驅動程序》第三版（Jonathan Corbet、Alessandro Rubini和Greg Kroah Hartman）
+-  線上版本在 http://lwn.net/kernel/ldd3/
++  《Linux設備驅動程序》第三版（Jonathan Corbet、Alessandro Rubini和Greg Kroah-Hartman）
++  線上版本在 https://lwn.net/Kernel/LDD3/
+ 
+-  《Linux內核設計與實現》（Robert Love）
++  《Linux核心設計與實現》（Robert Love）
+ 
+-  《深入理解Linux內核》(Daniel Bovet和Marco Cesati）
++  《深入理解Linux核心》(Daniel Bovet和Marco Cesati）
+ 
+ 然而，所有這些書都有一個共同的缺點：它們上架時就往往有些過時，而且已經上架
+-一段時間了。不過，在那裏還是可以找到相當多的好信息。
++一段時間了。不過，在那裡還是可以找到相當多的好資訊。
+ 
+-有關git的文檔，請訪問：
++有關git的文件，請造訪：
+ 
+   https://www.kernel.org/pub/software/scm/git/docs/
+ 
+@@ -58,16 +59,17 @@
+ 結論
+ ====
+ 
+-祝賀所有通過這篇冗長的文檔的人。希望它能夠幫助您理解Linux內核是如何開發的，
++祝賀所有通過這篇冗長的文件的人。希望它能夠幫助您理解Linux核心是如何開發的，
+ 以及您如何參與這個過程。
+ 
+-最後，重要的是參與。任何開源軟件項目都不會超過其貢獻者投入其中的總和。Linux
+-內核的發展速度和以前一樣快，因爲它得到了大量開發人員的幫助，他們都在努力使它
+-變得更好。內核是一個最成功的例子，說明了當成千上萬的人爲了一個共同的目標一起
++最後，重要的是參與。任何開源軟體專案都不會超過其貢獻者投入其中的總和。Linux
++核心的發展速度和以前一樣快，因為它得到了大量開發人員的幫助，他們都在努力使它
++變得更好。核心是一個最成功的例子，說明了當成千上萬的人為了一個共同的目標一起
+ 工作時，可以做出什麼。
+ 
+-不過，內核總是可以從更大的開發人員基礎中獲益。總有更多的工作要做。但是同樣
+-重要的是，Linux生態系統中的大多數其他參與者可以通過爲內核做出貢獻而受益。使
+-代碼進入主線是提高代碼質量、降低維護和分發成本、提高對內核開發方向的影響程度
+-等的關鍵。這是一種共贏的局面。啓動你的編輯器，來加入我們吧；你會非常受歡迎的。
++不過，核心總是可以從更大的開發人員基礎中獲益。總有更多的工作要做。但是同樣
++重要的是，Linux生態系統中的大多數其他參與者可以透過為核心做出貢獻而受益。
++使程式碼進入主線是提高程式碼品質、降低維護和分發成本、提高對核心開發方向的
++影響程度等的關鍵。這是一種共贏的局面。啟動你的編輯器，來加入我們吧；你會非
++常受歡迎的。
+ 
 -- 
 2.53.0
 
