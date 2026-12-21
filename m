@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874387;
-	b=3HOSFQ5ZwiP6bMXun1qkGAagRhGHsztoR7U6FgxIGLV+uBjE5+sv8EzVB+t084CcaN5f
-	 Y4Mv29QcvjZHZENLx1E500U6a7DNocQpPSeUS/q3DC2giPeRHvA7t5vJb+CUmFltGTtnT
-	 5yY+s5ic4VKcaYaaZGGlbYpSqOAGzI0P3pWwfpc6XADrMBR/K4PCXImtG+JoG3G+l29r/
-	 /KDbw5CfVF5zk1pfMIUjqn380uL5sPe+ogGM2qNyN5N/uT7cUkTffUrEVWHwx+jEPN1nj
-	 siElxyD7Cwp4RF7fDWN9+ZJPqInJQeKkfVFjFrTCeXGHFpP6vRvokS7R7H3TPnhp8bw==
+	t=1797874392;
+	b=jghAHfm6UpE2jqrpFmyMUCIev1v++dd4GlKTcsQHVCFHifLw77T1EYq8eHc4z7L9qqSO
+	 hILSbIaAfOwYw1XNVbZM0WB20x8r8Or/MPxoBBXIWqxwLd0al3ULkHRumujoS/pt/8qdE
+	 hwxk0SlBG+YIINR9KsDzNZxm4i8WALJU5+/8/i1YD9gUJ6r57lwb4lJwhuNLoHXG2wplw
+	 w9Ih4e9uAb5QSWduYCoTkEpF4txAJ1cdk9bRPszVL7ze5N6OPk8ZaJhFg7Bud+hOyOf8K
+	 xniNQPx+zZU8zr9SjUPoTuyRkerXcJ5sYPl3gcr2WGfET9PohNsbq939cQAttGjwBbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874387;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874392;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=2zgPOj3Zvq7wF+agH2m3crew3sThE+cfQ0baYN8LABc=;
-	b=pOAe9MwIpCBPO1sQItG2LYEQk3mL6XiHy60368oA/FAbjNau/sYRPlbZekcH+SPIEJ1n
-	 L9P+JWWT11zbfF/PLKOWzS+UI5koUGAcl0cUT7lXmNaT/wRcLLUT1G7e8q7iJbzTaV+q3
-	 Z6xgPlXIFm6iYrBjHb8Oc7ppfQZTuBwuifgbGLRfanlgjRQIdLHNiH0xMbs98ruwkB6zD
-	 aVA7i2K0cba4fU711GCqbQ1SsZAVnTMuoAqYDdi6FES8D9+4eCxlc+S0PDio0hp0/uPWY
-	 Ilm9nElMC6u2J4lGKlV8ybh/k2sHRtBR+gZx8AnjmYFgkCFB25K11YgP9QOHxHhwYzA==
+	bh=CFUj5MSBAKm4EhgbwIEuJLxoYEgEpHKjA6gS9anDdNU=;
+	b=nIX2zTurSEZIadNSsW0J2p/TJFyxmke/cCU4VYSzNOvEdT414/haf0W7kpsoK3cbLWcd
+	 rvDyocord0lFtg0QD8LZhgR4A07LMV+P+uget8h7eQgPbFsSY1c79YfzkkJFI63TYcQbN
+	 CHFwa/QeRMpnf4rSlOgGEm4etNA/PDC7MXAsIDf8r7LV+P/i7AQbWQQL9stc92hoprjL0
+	 XVhFXUpS2tFizo8/ZKfe/xZuI4Fk+Tf53updIYkpqSODCz/d01nYFGqJjLgboxVps/V+e
+	 tf+o26RHO8OdoxDmudTKzZ/E5HQecOqZbt7adQsmLsq6hEScdcE1rHhTrhcH6qpAaFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9UD9AIA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWesxDtw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1855B609DFA9;
-	Mon, 21 Dec 2026 17:33:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FB86112167;
+	Mon, 21 Dec 2026 17:33:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9UD9AIA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB7331F008B4;
-	Mon, 21 Dec 2026 17:33:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWesxDtw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45C531F000DA;
+	Mon, 21 Dec 2026 17:33:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874386;
-	bh=2zgPOj3Zvq7wF+agH2m3crew3sThE+cfQ0baYN8LABc=;
+	s=k20260515; t=1797874392;
+	bh=CFUj5MSBAKm4EhgbwIEuJLxoYEgEpHKjA6gS9anDdNU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X9UD9AIA7AsYqPub2iSrVTBA6nk8BzqP7ltfuo/GPI2tlk2uRWPTwFkcsDJMsX0i1
-	 kWwKlhbfsHmgoMUQ/rQ+zJIiriKqdCRl9TTz9cWs2y0YhKQ6KIvVjnt9HMJh36G7v4
-	 2HwQDnlQ1Ebw17JGLSa8dMr0qecxz98eyWrK9jPzLfDDeR4922pNZ+h/H666GULZA4
-	 VZ9Xa4DEhKiGY0c4iEkhH5W2qiLCBBOoo6hx5TgLuWZp9gaovwM3pUm76YhEKKJwBm
-	 fshzfeUAATptpyt2Z99z3OMvPCPHQNW6bemdOoXgaOI0upSOzWYAnmcgOkHsGhjo/h
-	 FDoVt4ypmmvJg==
+	b=aWesxDtwNUDA3/DonJN9pL8XdUAUEDx9PZNFxjciOedjlKQ/YZh6AUAKCJpDyk0mf
+	 XxiufAT7bsjm46L8CU50Eb6fvDutu1aU9pbf574PulSvYrOHz6hzi+H8corBgH5pak
+	 UXVCqrkejMzn4/UVRviGsoWjy2+GkkqndjpdaPVVbXiFu5ZHPQOqW5LcuUCVIlNvpO
+	 +ngYkn541BWs7scbIKz6srBH8BNqQgT+86Biy6BqsXcWDOabemoXMZ0HyMPTTQzDnp
+	 8ZE3xnQNIMAdHMljl2IUxlZvOkYePoIhMKfO48X0AlzF99975XHRDHsL+hoROrU7nI
+	 pf9p9igpUZB5w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Cezary Rojewski <cezary.rojewski@intel.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Mukul Joshi <mukul.joshi@amd.com>,
+	Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	oder_chiou@realtek.com,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	Felix.Kuehling@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: codecs: rt5514: Move clk acquisition to the i2c probe
-Date: Mon, 21 Dec 2026 11:59:09 -0500
-Message-ID: <20261221171316.1184659-634-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] drm/amdkfd: Skip pairwise CU mask check for GFX12.1
+Date: Mon, 21 Dec 2026 11:59:12 -0500
+Message-ID: <20261221171316.1184659-637-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,328 +76,346 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Mukul Joshi <mukul.joshi@amd.com>
 
-[ Upstream commit cc2977e802181ce6d239734be1ce02bfdbea2380 ]
+[ Upstream commit 155d09cc41dc13c9318cde90309d2e5daa9c1feb ]
 
-component->dev is the underlying i2c device whose devres is only
-released on physical device removal, not on ASoC card unbind. Getting
-the codec clocks with devm_clk_get*(component->dev, ...) in the
-component probe therefore leaks clk references on every card
-bind/unbind cycle.
+GFX12.1 doesn't follow the pair-wise CU mask requirement as
+is the case for GFX 10,GFX 11 and GFX 12.
+Currently, the ioctl call is returning error because of this
+incorrect condition of checking for a pair of CUs to be enabled
+in the CU mask.
+Fix the issue by removing this check for GFX 12.1.
 
-Move the mclk and dsp_calib_clk acquisition to rt5514_i2c_probe() so
-the clk references are tied to the physical device lifetime.
-
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>
-Link: https://patch.msgid.link/20260923061305.4041197-12-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
+Reviewed-by: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `cc2977e80218` to the checked-out **v7.3.6** tree. Each ASoC
-card rebind can acquire fresh clock references while the RT5514 I²C
-device still owns the previous ones. Moving the lookups to I²C probe
-stops that accumulation. The patch applies without edits, the patched
-codec object builds, and nine simulated probe cases passed. RT5514
-hardware testing remains unverified.
+The local tree is Linux 7.3.6. GFX 12.1 KFD support and its CU-mask
+mapper are already here, but `AMDKFD_IOC_SET_CU_MASK` still rejects
+valid masks. This one-line version check should be backported.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: finding |
-|---|---|
-| 1.1 Subject | `ASoC: codecs: rt5514` · `Move` · Acquire the codec
-clocks when the I²C driver probes. |
-| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` ·
-`Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>` · `Signed-
-off-by: Mark Brown <broonie@kernel.org>` · `Link:` points to the [v2 sub
-mission](https://patch.msgid.link/20260923061305.4041197-12-
-chancel.liu@oss.nxp.com). These are all four trailers. |
-| 1.3 Body | The author describes a cumulative clock-reference leak on
-card unbind/rebind while the codec stays bound to I²C. The message gives
-no affected release, crash trace, or measured memory loss. |
-| 1.4 Hidden fix | The subject sounds like code movement. The body
-explicitly identifies the ownership error, and the local acquisition and
-teardown paths confirm it. |
+**Step 1.1:** Record: [drm/amdkfd] [Skip] [pairwise CU-mask check for
+GFX 12.1]. The verb is “skip”: drop a validation that does not apply to
+this ASIC.
 
-### Phase 2 — Diff
+**Step 1.2:** Tags present:
+- Signed-off-by: Mukul Joshi <mukul.joshi@amd.com> (author)
+- Reviewed-by: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
+- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
+  maintainer)
 
-| Step | Record: finding |
-|---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/rt5514.c`, with 11
-insertions and 12 deletions across two probe functions. |
-| 2.2 Hunks | `rt5514_probe()` loses both clock lookups and the
-platform-device conversion. It still stores the component pointer and
-initializes `pll3_cal_value`. `rt5514_i2c_probe()` gains both lookups
-after platform data or firmware properties are read and before regmap
-setup and component registration. |
-| 2.3 Mechanism | The managed clock helper adds a devres entry to the
-I²C device on success. ASoC card teardown clears `component->card` and
-permits another probe, while the old entries remain on the I²C device. A
-subsequent successful lookup of a real clock adds another consumer
-reference. |
-| 2.4 Quality and risk | The lookups still use the same device and clock
-names. MCLK errors still propagate, and only `-EPROBE_DEFER` from the
-named calibration clock aborts probe. The behavior change to weigh is
-timing. These decisions now occur at I²C probe, so a card-only rebind no
-longer retries an absent clock or an ignored calibration-clock error. |
+No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
+Fixes: and Cc: stable is expected for this review and is not a negative
+signal. No syzbot report.
 
-### Phase 3 — Git history
+**Step 1.3:** Record: GFX 12.1 does not require user CU masks to enable
+CUs in adjacent pairs, unlike GFX 10, 11, and 12. `pqm_update_mqd()`
+still applies that check, so the set-CU-mask ioctl returns an error.
+Root cause is an incorrect version condition, not a hardware failure. No
+stack trace and no version range in the message.
 
-| Step | Record: finding |
-|---|---|
-| 3.1 Blame and introduction | `c9506bb84b62` introduced managed MCLK
-acquisition in codec probe, first released in v4.8. `fc9cab058376` added
-the calibration-clock lookup, first released in v4.16. `67e9bf093372`
-later converted MCLK to the optional helper. All three are ancestors of
-local `HEAD`. |
-| 3.2 Fixes target | There is no `Fixes:` trailer to follow. The
-introducing diffs and release ancestry establish provenance directly. |
-| 3.3 File history | Recent local changes include bias-restore error
-propagation and device-ID initializer updates. The candidate parent also
-has DAI-format metadata and a PM-ops naming change absent locally.
-Neither affects clock acquisition. |
-| 3.4 Author | Chancel Liu has multiple ASoC contributions in the local
-history, including machine-driver and clock-handling changes. Cezary
-Rojewski, the reviewer, authored the earlier RT5514 optional-MCLK
-conversion. Mark Brown is a listed ASoC maintainer. |
-| 3.5 Prerequisites | Both clock helpers, private fields, platform-data
-parsing, and callbacks already exist locally. The patch uses no symbol
-introduced by a sibling patch. |
+**Step 1.4:** Record: This is an explicit bug fix, not a cleanup in
+disguise. It removes a check that rejects valid userspace input on
+hardware this driver already supports.
 
-### Phase 4 — Mailing-list evidence
+## Phase 2: Diff analysis
 
-| Step | Record: finding |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` identified patch 11/21 in v1
-and v2. Both mailed diffs and the commit have the same patch ID. The
-subject gained `codecs:` in v2. Rojewski’s direct reply gives his review
-tag. I found no RT5514-specific objection or stable nomination in the
-retrieved discussion. [v1](https://patch.msgid.link/20260921104640.19415
-54-12-chancel.liu@oss.nxp.com) · [v2
-review](https://lore.kernel.org/linux-
-sound/061ae74c-6e3b-49e5-8725-09d104463d16@intel.com/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that ASoC maintainers Mark
-Brown and Liam Girdwood, RT5514 contributor Oder Chiou, reviewer Cezary
-Rojewski, `linux-sound`, and `linux-kernel` were included. |
-| 4.3 Bug report and testing | The author explicitly says the individual
-fixes came from code analysis and lacked hardware testing. The WM8962
-tests confirmed the broader card-rebind lifetime problem. They covered
-regulator notifiers and beep devices. I found no RT5514 field report or
-affected-user count. [Series cover
-letter](https://lore.kernel.org/linux-
-sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [WM8962 test
-context](https://lore.kernel.org/linux-
-sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/) |
-| 4.4 Series | The 21 patches address individual codec resources. Patch
-21 changes DSP context teardown in `rt5514-spi.c`. Patch 11 applies and
-builds independently. |
-| 4.5 Stable discussion | The stable archive returned HTTP errors, and
-the supplementary web search found no matching discussion. A separate
-stable nomination or objection remains unverified. |
+**Step 2.1:** Record: One file,
+`drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c`. Function
+`pqm_update_mqd()`. About +2/−1. Single-file surgical change.
 
-### Phase 5 — Code semantics
+**Step 2.2:** Record: Before, any GC version `>= 10.0.0` with a user CU
+mask walks the mask two bits at a time and returns `-EINVAL` unless each
+pair is `0x0` or `0x3`. After, that walk runs only for `10.0.0 <=
+version < 12.1.0`. GFX 10, 11, and 12.0 are unchanged. GFX 12.1 and
+anything newer skip the walk and continue into `update_queue()`. This is
+the normal ioctl path, not an error-path cleanup.
 
-| Step | Record: finding |
-|---|---|
-| 5.1 Functions | `rt5514_probe()` and `rt5514_i2c_probe()`. |
-| 5.2 Callers | ASoC invokes `rt5514_probe()` through
-`soc_component_dev_rt5514.probe` during card binding. The I²C core
-invokes `rt5514_i2c_probe()` through `rt5514_i2c_driver.probe` during
-device binding. |
-| 5.3 Callees | The relevant clock helpers reach `__devm_clk_get()`. Its
-release callback calls `clk_put()`. The I²C core releases its devres
-group on failed probe and driver removal. Since the patched driver
-acquires clocks before registering the component, reverse-order cleanup
-unregisters the component before releasing its clocks. |
-| 5.4 Reachability | The RK3399 Gru machine driver registers its card
-against the platform device. Card binding reaches
-`soc_probe_link_components()`, `soc_probe_component()`, then the RT5514
-callback. Unbinding that machine driver tears down the card while the
-separate I²C codec can stay bound. |
-| 5.5 Similar patterns | Local RT5616 and RT5640 also acquire optional
-MCLK in component probe. Separate patches in the series make the
-corresponding change for those codecs. |
+**Step 2.3:** Record: Logic/correctness fix, hardware-specific. The user
+bitmask on GFX 12.1 is one bit per logical CU. Adjacent bits are
+different XCCs, not a WGP pair. The 2022 WGP check treats them as pairs
+and rejects a legal mask before `mqd_symmetrically_map_cu_mask_v12_1()`
+can program it. That mapper still expands each accepted user bit to a
+hardware pair (`en_mask = 0x3`); this patch only stops rejecting the
+user format that mapper expects.
 
-### Phase 6 — Local applicability
+**Step 2.4:** Record: Obviously correct for this tree. GFX 10/11/12.0
+behavior is unchanged. The comment above the check still says every WGP
+ASIC must be pairwise; that comment is now slightly broad, and it does
+not change behavior. Regression risk is limited to GC versions `>=
+12.1.0`. In this tree the only such KFD device is GC 12.1.0
+(`kfd_device.c` default probe returns NULL for any other GC version).
 
-| Step | Record: finding |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. Both managed lookups are present in the [local component
-probe](/home/sasha/linux-cve/sound/soc/codecs/rt5514.c:1099). |
-| 6.2 Application | `git apply --check --verbose` succeeded. The second
-hunk moved by 12 lines and required no edit. The exact patch applied to
-a temporary copy of the local source, and that copy built with
-`CONFIG_SND_SOC_RT5514=m` and `CONFIG_COMMON_CLK=y`. |
-| 6.3 Equivalent fixes | The local driver still reacquires the clocks
-and has no component `.remove` callback or explicit clock put. File
-history and the card teardown implementation revealed no equivalent fix.
-|
+## Phase 3: Git history
 
-### Phase 7 — Subsystem context
+**Step 3.1:** Record: `git blame` attributes the pairwise test to
+`cff35798fad565` (“drm/amdkfd: fix cu mask for asics with wgps”,
+Jonathan Kim, 2022-06-30). That commit is an ancestor of HEAD. It
+correctly forced pairwise masks for GFX 10+ because KFD cannot tell CU
+mode from WGP mode. The condition has no upper bound, so it started
+applying to GFX 12.1 when that IP was added.
 
-| Step | Record: finding |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** in reach. The affected code is the
-Realtek RT5514 I²C codec driver. Both Rockchip RK3399 Gru and MediaTek
-MT8173 machine configurations select it. |
-| 7.2 Activity | The latest 20 local codec-subsystem commits include
-clock, power-down, and unbind fixes. The RT5514 file history shows that
-these particular clock acquisitions predate that recent activity. |
+**Step 3.2:** Record: No Fixes: tag. The behavior this patch corrects is
+the interaction of `cff35798fad565` with GFX 12.1 CU masking added later
+by `a0806e7fe7aa6` (2026-01-05, “drm/amdkfd: Implement CU Masking for
+GFX 12.1”), also an ancestor of HEAD. That commit installed a GFX 12.1
+mapper that consumes user bits one at a time, and left the ioctl gate
+unchanged.
 
-### Phase 8 — Impact and risk
+**Step 3.3:** Record: Recent history of this file is unrelated
+queue/CRIU work. `git log --grep=pairwise --
+drivers/gpu/drm/amd/amdkfd/` shows only `cff35798fad565`. No earlier fix
+for the GFX 12.1 case. The submitted mail was marked 01/13 inside a
+larger amd-gfx bundle, but this diff does not depend on the other
+subjects in that bundle (UALink, NPA, and similar 7.4 features).
 
-| Step | Record: finding |
-|---|---|
-| 8.1 Population | Systems using the RT5514 ASoC component and managed
-clock implementation. A real clock lookup retains a consumer reference.
-Even an absent optional MCLK can retain a devres allocation because the
-optional helper returns `NULL` and the managed wrapper records that
-successful result. |
-| 8.2 Trigger | Rebinding the sound card while the codec stays bound, or
-retrying card probe after a clock was acquired. Driver sysfs `bind` and
-`unbind` are owner-write-only and root-owned by default. I verified no
-ordinary unprivileged audio-operation trigger. Field frequency is
-unknown. |
-| 8.3 Severity | **MEDIUM.** Retained resources grow with repeated
-probes and are reclaimed on I²C driver teardown. No RT5514 crash, OOM,
-corruption, or security impact was established. |
-| 8.4 Trade-off | **Moderate benefit, low regression risk.** The fix
-removes repeatable accumulation with a two-function change. Earlier
-clock lookup is the material risk. The lookups occur after their
-configuration is available, and the error and deferral cases passed the
-focused test. |
+**Step 3.4:** Record: Mukul Joshi is the author of the GFX 12.1 KFD
+enablement in this tree, including `1fca2832e02e7` (KFD support),
+`01bbc4a4b9478` (MQD manager), and `a0806e7fe7aa6` (CU masking). Alex
+Deucher signed the patch off.
 
-### Phase 9 — Synthesis
+**Step 3.5:** Record: No prerequisite commit beyond code already in this
+tree (`KFD_GC_VERSION`, `IP_VERSION`, `pqm_update_mqd`, and the v12.1
+mapper). Standalone.
 
-**9.1 Record:** The evidence for backporting is the demonstrable local
-leak, correct cleanup ordering, independent review, clean application,
-successful build, and focused callback tests. The considerations against
-are the earlier lookup and limited trigger. RT5514 hardware behavior,
-field incidence, and separate stable-list discussion remain unverified.
+## Phase 4: Mailing list and external research
 
-**9.2 Record:**
+**Step 4.1:** Record: The commit is not in this checkout, so `b4 dig -c
+<sha>` cannot be run. lore.kernel.org returned an Anubis challenge
+(403). The submission text was recovered from the amd-gfx archive
+mirror: Alex Deucher sent Mukul Joshi’s patch on 2026-08-21, already
+carrying Harish Kasiviswanathan’s Reviewed-by. The body and diff match
+the candidate. It was later listed in the September 2026 `drm-next-7.4`
+pull. No NAK or revision request appeared in the retrieved submission.
+No Cc: stable in that text.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Ownership matches I²C cleanup.
-The configured object build and nine simulated probe cases passed.
-Hardware coverage is unverified. |
-| Fixes a real user-affecting bug | PASS | Card rebind can reacquire
-resources still retained by the codec device. |
-| Important issue | PASS | Repeated kernel resource retention on a
-verified lifecycle path, with medium severity. |
-| Small and contained | PASS | One driver, two functions, +11/−12 lines.
-|
-| No new features or APIs | PASS | The patch relocates existing lookups
-and introduces no interface. |
-| Applies to the local tree | PASS | Exact patch applied and compiled
-against v7.3.6. |
+**Step 4.2:** Record: Recipients from `b4 dig -w` are unverified (no
+local SHA, lore blocked). The patch reached mainline through Alex
+Deucher, the amdgpu maintainer, with an AMD reviewer already on it.
 
-**9.3 Record:** No exception is needed. This qualifies as a resource-
-leak fix.
+**Step 4.3:** Record: No bugzilla, syzbot, or Link: tag. The only
+failure description is the author’s: the ioctl returns an error.
+Severity from a public tracker is unverified.
 
-**9.4 Record:** The repeatable leak and low-risk, independently
-applicable fix justify backporting to this checkout.
+**Step 4.4:** Record: The 01/13 label is a bundle of separate amd-gfx
+patches. This hunk does not need them. The 7.4 pull also contains large
+new features from the same author; those are not part of this commit.
 
-### Verification
+**Step 4.5:** Record: Stable-list search could not be completed (lore
+blocked). No stable discussion was visible in the retrieved amd-gfx
+text. Unverified whether anyone later asked for or rejected a stable
+backport.
 
-- **Phase 1.** Matched the supplied subject, body, trailers, and diff to
-  upstream commit `cc2977e802181ce6d239734be1ce02bfdbea2380`. [Upstream
-  commit](https://git.kernel.org/broonie/sound/c/cc2977e80218)
-- **Phase 2.** Checked `git show --numstat`, both diff hunks, property
-  parsing, and clock consumers. The DSP path guards calibration-clock
-  errors, and bias handling enables and disables MCLK. [Codec
-  source](/home/sasha/linux-cve/sound/soc/codecs/rt5514.c:324)
-- **Phase 3.** Ran line-limited blame, inspected the introducing
-  commits, checked release-tag and `HEAD` ancestry, and searched path-
-  limited file and author history. Compared the candidate parent
-  directly with the local driver.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Retrieved both
-  revisions and the earlier WM8962 thread, compared patch IDs, and read
-  the cover letters and RT5514 review. `b4` recovered the messages
-  despite intermittent HTTP 503 responses. Direct stable-archive access
-  still failed on retry.
-- **Phase 5.** With semcode unavailable, traced registration, callback
-  dispatch, teardown, and clock release directly in source. [ASoC card
-  teardown](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) ·
-  [Component dispatch](/home/sasha/linux-cve/sound/soc/soc-
-  component.c:328) · [Managed clock acquisition](/home/sasha/linux-
-  cve/drivers/clk/clk-devres.c:22) · [I²C cleanup](/home/sasha/linux-
-  cve/drivers/i2c/i2c-core-base.c:583)
-- **Phase 6.** Verified the tag, Makefile version, original source,
-  forward application, and clean driver worktree. Built the patched
-  `rt5514.o` in isolation and checked its references to both managed
-  clock getters.
-- **Phase 7.** Read `MAINTAINERS`, codec and machine Kconfig entries,
-  and the latest 20 path-limited codec commits. [ASoC
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:25662) · [Rockchip
-  configuration](/home/sasha/linux-cve/sound/soc/rockchip/Kconfig:82) ·
-  [MediaTek configuration](/home/sasha/linux-
-  cve/sound/soc/mediatek/Kconfig:120)
-- **Phase 8.** Checked sysfs ownership and permissions. A temporary
-  harness exercised the patched probe bodies and local managed-clock
-  helper with simulated devices, providers, and cleanup. All nine cases
-  passed, covering present and absent clocks, fatal and deferred errors,
-  and a later device-ID failure. Each successful case ran ten component
-  probes without another clock acquisition. [Driver sysfs
-  controls](/home/sasha/linux-cve/drivers/base/bus.c:233) · [Optional
-  clock semantics](/home/sasha/linux-cve/include/linux/clk.h:1251)
-- **Phase 9.** Compared the observed scope, test results, lifecycle
-  behavior, and applicability with the checked-out [stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:6).
+## Phase 5: Code semantic analysis
+
+**Step 5.1:** Record: Only `pqm_update_mqd()` is modified.
+
+**Step 5.2:** Callers, from `git grep`:
+- `kfd_ioctl_set_cu_mask()` in `kfd_chardev.c`, the
+  `AMDKFD_IOC_SET_CU_MASK` handler (`kfd_ioctl.h`). This is the path
+  that passes `minfo.cu_mask.ptr`.
+- `set_perfcount()` in `kfd_device_queue_manager.c`. It passes a zeroed
+  `minfo` with only a perfcount flag, so `cu_mask.ptr` is NULL and the
+  pairwise check is not taken.
+
+**Step 5.3:** Record: On success, `pqm_update_mqd()` calls
+`dqm->ops.update_queue()`, which reaches the v12.1 MQD update and
+`mqd_symmetrically_map_cu_mask_v12_1()`. That function tests one user
+bit (`1U << (i % 32)`) and, if set, writes a hardware pair into the SE
+mask.
+
+**Step 5.4:** Record: Userspace `ioctl(AMDKFD_IOC_SET_CU_MASK)` →
+`kfd_ioctl` → `kfd_ioctl_set_cu_mask` → `pqm_update_mqd`. `kfd_open()`
+allows any 64-bit process that can open `/dev/kfd`; it does not require
+`CAP_SYS_ADMIN`. A mask with only bit 0 set yields `cu_pair == 0x1`,
+which is neither 0 nor `0x3`, so the ioctl returns `-EINVAL` and never
+programs the queue. A full mask of all ones still passes, so queues that
+do not use partial CU masks keep working.
+
+**Step 5.5:** Record: The pairwise test exists only in
+`pqm_update_mqd()`. The generic mapper in `kfd_mqd_manager.c` still uses
+`en_mask = 0x3` for GC `>= 10.0.0`. GFX 12.1 does not use that mapper;
+it has its own. No sibling copy of the ioctl check needs the same edit.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
+`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. The buggy condition is
+present at `kfd_process_queue_manager.c` lines 666–678:
+`KFD_GC_VERSION(...) >= IP_VERSION(10, 0, 0)` with no upper bound. KFD
+initializes GC 12.1.0 (`kfd_device.c`, `gfx_target_version = 120500`,
+`gfx_v12_1_kfd2kgd`). The v12.1 CU-mask implementation from
+`a0806e7fe7aa6` is in this tree. The string “Skip pairwise CU mask
+check” is not in the tree; the fix is not applied.
+
+**Step 6.2:** Record: The three-line context matches this file. The lore
+hunk was against line 663; here the same statement is at line 668.
+Expected to apply cleanly with a small line offset. No conflicting local
+change to this condition.
+
+**Step 6.3:** Record: `git log --grep=pairwise` and `--grep="CU mask"`
+on `drivers/gpu/drm/amd/amdkfd/` show no other fix for this ioctl
+failure. GFX 9.4.3 CU-mask commits are a different bug.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: DRM amdgpu/amdkfd, the compute userspace interface
+for AMD GPUs. Criticality: IMPORTANT for users of that GPU, peripheral
+relative to the whole kernel. Only GFX 12.1 is affected.
+
+**Step 7.2:** Record: The file and the GFX 12.1 KFD paths are actively
+developed (CU masking landed 2026-01-05; later 7.3 commits touch the
+same MQD manager). The bug is in code this stable series already ships,
+not in a subsystem added after the branch.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Driver-specific and ASIC-specific. Users of a GFX
+12.1 GPU who issue `AMDKFD_IOC_SET_CU_MASK` with a non-pairwise mask.
+Other ASICs and workloads that never set a partial CU mask are
+unaffected.
+
+**Step 8.2:** Record: Trigger is a normal ROCm/KFD ioctl, not a race and
+not an error path. Any process that can open `/dev/kfd` can issue it. On
+this ASIC, adjacent user bits are different XCCs, so the masks the v12.1
+mapper was written for fail the old check. How often ROCm sends a
+partial mask is not quantified beyond the author’s statement that the
+ioctl is returning an error.
+
+**Step 8.3:** Record: Failure mode is `-EINVAL` from an existing ioctl,
+so CU masking does not work. Not an oops, hang, memory corruption, or
+privilege boundary change. Severity: MEDIUM as a functional break of a
+supported userspace API on hardware this tree already enables. The
+hardware WGP pairing itself stays inside
+`mqd_symmetrically_map_cu_mask_v12_1()`.
+
+**Step 8.4:** Record: Benefit is high for GFX 12.1 compute users: the
+CU-mask feature added in this series actually accepts the masks its own
+mapper implements. Risk is very low: one extra comparison, no new API,
+no change for GC `< 12.1.0`, and no other KFD GC version in this tree
+sits above that line. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1:**
+
+For backporting:
+- Real, userspace-visible bug: `AMDKFD_IOC_SET_CU_MASK` returns
+  `-EINVAL` for masks GFX 12.1 is designed to accept.
+- The matching implementation (`mqd_symmetrically_map_cu_mask_v12_1`) is
+  already in 7.3.6 and consumes one user bit at a time.
+- Two-line condition, behavior of GFX 10/11/12.0 preserved.
+- Reviewed by an AMD KFD developer and applied by the amdgpu maintainer
+  in the 7.4 cycle.
+- Applies to this file with only a line-number offset.
+
+Against:
+- Not a crash, leak, UAF, deadlock, or data corruption.
+- Only GFX 12.1 users who set a non-pairwise CU mask hit it.
+- The upper bound also skips any future GC `>= 12.1.0`. This tree has no
+  such KFD device.
+- The comment above the check is not updated.
+- No public bug tracker or stable nomination was verified.
+
+Unresolved: full lore reply thread and any later stable-list discussion
+(lore blocked; commit SHA not in this tree). Neither is needed to see
+that the check and the v12.1 mapper disagree.
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS. The condition matches the v12.1
+   mapper already in this tree. Maintainer sign-off. No separate Tested-
+   by tag.
+2. Fixes a real bug that affects users? PASS. The ioctl fails on
+   supported hardware.
+3. Important issue? PASS at MEDIUM. It breaks a shipped userspace API on
+   an ASIC this stable tree supports. It is not a panic, but leaving the
+   GFX 12.1 CU-mask path gated by the wrong rule makes that feature fail
+   for its normal masks.
+4. Small and contained? PASS. One comparison in one function.
+5. No new features or APIs? PASS. Same ioctl, same structure. It stops
+   rejecting input the in-tree mapper already handles.
+6. Can apply to the local tree? PASS. The exact predicate is in
+   `pqm_update_mqd()`; prerequisites `cff35798fad565` and
+   `a0806e7fe7aa6` are ancestors of HEAD.
+
+**Step 9.3:** Record: Not a device-ID, DT, build, or documentation
+patch. It is a hardware-specific correctness fix of the same kind as a
+quirk: the generic GFX 10+ rule is wrong for GFX 12.1, which this tree
+already supports.
+
+**Step 9.4:** Backport it to this 7.3.6 tree. The CU-mask ioctl is wrong
+for the only GFX 12.1 device KFD supports here, the fix is tiny, and it
+does not change older ASICs.
+
+## Verification
+
+- [Phase 1] Parsed the supplied message: author Mukul Joshi, Reviewed-by
+  Harish Kasiviswanathan, SOB Alex Deucher. No Fixes:, Reported-by:,
+  Link:, or Cc: stable.
+- [Phase 2] Diff is the `pqm_update_mqd()` predicate: add
+  `KFD_GC_VERSION(...) < IP_VERSION(12, 1, 0)`.
+- [Phase 2] Read `mqd_symmetrically_map_cu_mask_v12_1()`: user bit test
+  is `1U << (i % 32)`; hardware write is still `en_mask = 0x3`.
+- [Phase 2] Read generic `mqd_symmetrically_map_cu_mask()`:
+  `wgp_mode_req` and `en_mask = 0x3` for GC `>= 10.0.0`.
+- [Phase 3] `git blame -L 650,690`: pairwise loop from `cff35798fad565`
+  (2022-06-30). `git merge-base --is-ancestor` confirms it is in HEAD.
+- [Phase 3] `git show a0806e7fe7aa6`: GFX 12.1 CU masking, 2026-01-05,
+  ancestor of HEAD. `git log --grep=pairwise` on amdkfd shows no other
+  fix.
+- [Phase 3] `git log --author='Mukul Joshi' --
+  drivers/gpu/drm/amd/amdkfd/` lists the GFX 12.1 enablement commits,
+  including CU masking.
+- [Phase 4] `b4` is installed. `b4 dig -c` was not run: the commit is
+  not in this tree and no SHA was provided.
+- [Phase 4] Web search found the 2026-08-21 amd-gfx submission and the
+  September 2026 `drm-next-7.4` pull listing this subject. Diff text
+  matches. No NAK in that excerpt.
+- [Phase 4] lore.kernel.org and lore stable search failed the Anubis
+  challenge. Stable-list history is UNVERIFIED.
+- [Phase 5] `git grep pqm_update_mqd`: callers are
+  `kfd_ioctl_set_cu_mask` and `set_perfcount`. Perfcount passes a zeroed
+  `minfo` with no CU mask.
+- [Phase 5] `AMDKFD_IOC_SET_CU_MASK` is in
+  `include/uapi/linux/kfd_ioctl.h` and the ioctl table. `kfd_open()`
+  rejects only 32-bit processes, not unprivileged 64-bit openers.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile `7.3.6`. Lines
+  666–678 still have the unbounded `>= IP_VERSION(10, 0, 0)` check.
+- [Phase 6] `kfd_device.c` KFD GC versions top out at `IP_VERSION(12, 1,
+  0)`. Unknown GC versions are not registered.
+- [Phase 6] No commit in this file’s history replaces this check.
+- [Phase 8] Failure mode verified in code: `cu_pair && cu_pair != 0x3`
+  returns `-EINVAL`. Not a crash path.
+- UNVERIFIED: full review replies on lore, any later stable nomination,
+  and how often production ROCm sends a partial mask. The code
+  disagreement does not depend on those.
 
 **YES**
 
- sound/soc/codecs/rt5514.c | 23 +++++++++++------------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/codecs/rt5514.c b/sound/soc/codecs/rt5514.c
-index 58aecd4c83a60..85c472ba2b1b9 100644
---- a/sound/soc/codecs/rt5514.c
-+++ b/sound/soc/codecs/rt5514.c
-@@ -1099,18 +1099,6 @@ static int rt5514_set_bias_level(struct snd_soc_component *component,
- static int rt5514_probe(struct snd_soc_component *component)
- {
- 	struct rt5514_priv *rt5514 = snd_soc_component_get_drvdata(component);
--	struct platform_device *pdev = to_platform_device(component->dev);
--
--	rt5514->mclk = devm_clk_get_optional(component->dev, "mclk");
--	if (IS_ERR(rt5514->mclk))
--		return PTR_ERR(rt5514->mclk);
--
--	if (rt5514->pdata.dsp_calib_clk_name) {
--		rt5514->dsp_calib_clk = devm_clk_get(&pdev->dev,
--				rt5514->pdata.dsp_calib_clk_name);
--		if (PTR_ERR(rt5514->dsp_calib_clk) == -EPROBE_DEFER)
--			return -EPROBE_DEFER;
--	}
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
+index 9316a5fceefd7..e4cc31826b008 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
+@@ -665,7 +665,8 @@ int pqm_update_mqd(struct process_queue_manager *pqm,
  
- 	rt5514->component = component;
- 	rt5514->pll3_cal_value = 0x0078b000;
-@@ -1273,6 +1261,17 @@ static int rt5514_i2c_probe(struct i2c_client *i2c)
- 	else
- 		rt5514_parse_dp(rt5514, &i2c->dev);
+ 	/* ASICs that have WGPs must enforce pairwise enabled mask checks. */
+ 	if (minfo && minfo->cu_mask.ptr &&
+-			KFD_GC_VERSION(pqn->q->device) >= IP_VERSION(10, 0, 0)) {
++			KFD_GC_VERSION(pqn->q->device) >= IP_VERSION(10, 0, 0) &&
++			KFD_GC_VERSION(pqn->q->device) < IP_VERSION(12, 1, 0)) {
+ 		int i;
  
-+	rt5514->mclk = devm_clk_get_optional(&i2c->dev, "mclk");
-+	if (IS_ERR(rt5514->mclk))
-+		return PTR_ERR(rt5514->mclk);
-+
-+	if (rt5514->pdata.dsp_calib_clk_name) {
-+		rt5514->dsp_calib_clk = devm_clk_get(&i2c->dev,
-+						     rt5514->pdata.dsp_calib_clk_name);
-+		if (PTR_ERR(rt5514->dsp_calib_clk) == -EPROBE_DEFER)
-+			return -EPROBE_DEFER;
-+	}
-+
- 	rt5514->i2c_regmap = devm_regmap_init_i2c(i2c, &rt5514_i2c_regmap);
- 	if (IS_ERR(rt5514->i2c_regmap)) {
- 		ret = PTR_ERR(rt5514->i2c_regmap);
+ 		for (i = 0; i < minfo->cu_mask.count; i += 2) {
 -- 
 2.53.0
 
