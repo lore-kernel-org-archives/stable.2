@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873648;
-	b=SYY4G45gl798JLhj+s2ArqD6kOO3uKyr1fDLDVSPGF7wOWhcrOdH2+En7anqdbtW8Kah
-	 NZoxT1vIoKyNQFqfqim1YxsvDbZUju2Oin1RkXCvoVpMBqiNW03KAl3/7oKx+iptfjh7W
-	 CesGtXr6wxAVB7gWXqIRh/zm3OdIjyZQpiwukUY5kflFSjTvP1BnLux+4YSnhsyaVBMnb
-	 27W96GSB/y03u+vj+J1pwWyFNld9xiRHQj1NNLCmsaa8XwvSKV7VuTWI4CSnWCd99X6aE
-	 BuZ2GIOYY3ROfUOUuDBKPl0ad1ysCuqnNqAUGaP5CQQnl/0e+Rn0AMWCvJIFgM+W46Q==
+	t=1797873655;
+	b=qOI9jZjyu2zio8JLYJKUkYnwG4OfWKAe4gmP9KjL1zs5quh464FKKmMtp7hWr1V1n4gD
+	 6zulSaNdSL8HFdcl/QRmsFBx0qg1vTJd2iTAKEPvCDoMEPRQ6FKX1Kt1mdqsLMTB8dERe
+	 0xAr+VChiTg47GmDQNaD6g7huymPxpc7nLsvOGiHOTFGwqj7mXWBWUMV353tJj1dnRAz2
+	 B/xCDBKV9RM/rRUnHMY2EGUyIcDm631lUQ2OlcFdHtl0kAsdQ/5RkUI6muQBe4521KcdM
+	 ruDDqG836SCaLkrAvWwTmASlAGjUk47MRyiB6hsFD4CPAUWBqTwOZsN5HTuKhgxaVtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873655;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=mbmy82hhz0W4kyat0ihdrIfL8PWVynkc71W/IwPI49g=;
-	b=rmXoSmDkWTzd2+Y+H1o+o+m+rUV71Yv1USYZ3mWHLrGer2M/eEJOe8BGMCg7MB+HK9OL
-	 aPrY3rC2fZ5YEk3/nLm8FKusVRc7ZEqdwRNbWJhHPUXDEMJvZc+QeoUtlpSbxQ/98g2H6
-	 FrfqVi87V80KlCxSvFx+vtdpE18XTeTQfXNN77Mh9vjnAXaRQFRZu9qihCzq5DdkqsVx7
-	 AP28Q3/PS95Gv7EB9ucNYYqJGpw00f9TC6o81nTqq4OyoSDa4MVWECx8UGKChVb2Zpt7L
-	 x5ALB0a188zea4aQnE18MdapevLirRfsIGWgrQL3ngxt0M0Ngyl+GzPG52i5TA/PWMw==
+	bh=pQ+fevp3A+oy4tg1RjO8TjHhUnMmy99T6HfOdQ/6vUI=;
+	b=RHbGLN8F/pak1oTsgws6b8nLrGJPJ1a1f4Oex+p4s8xqpw8SJBfIWeFRc65c7FT/iASO
+	 Cw3r9tUrXqFvaytBkLPWY7fflmQtBrX/psHarVVQvGymbHjd17WGJyl7Q5NJgI6MXspGm
+	 aErD0bu4FMnpjBSV2HFHQSCVOEuzdsEMd2IoQOnGfNN2cQihSyJOGGCkW205RtOWf4/wX
+	 /XHQt+VkmcPZMj1cA9TiEgwmMknlU7ssLJt3xhFm2GyZ7xYDGpLbPGHEN3YlPoVu6wv0Z
+	 6qfiBefjFbq3jbOOlXpMRIwXzWw8EnQ6mhFmT7kLhr3vNg1MV0Lw/ev9b87YN2NDBPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FaTcBUwR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mE98Ffmu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D602607B8E1;
-	Mon, 21 Dec 2026 17:20:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 081E0607B8E1;
+	Mon, 21 Dec 2026 17:20:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FaTcBUwR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CCD01F000DB;
-	Mon, 21 Dec 2026 17:20:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mE98Ffmu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDE941F000D9;
+	Mon, 21 Dec 2026 17:20:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873648;
-	bh=mbmy82hhz0W4kyat0ihdrIfL8PWVynkc71W/IwPI49g=;
+	s=k20260515; t=1797873654;
+	bh=pQ+fevp3A+oy4tg1RjO8TjHhUnMmy99T6HfOdQ/6vUI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FaTcBUwR/o3NxdURPIszVYUsYnMRQPWye38cn1htFN2HAtcYL8WN/k43WWBg9TP/U
-	 x/PCFAgaZfdpH35Id4xtflBDENOtXGC2/9G5CygRVY1MEPhIJyzs8VbVmYU66rCDXI
-	 ZSu3h7jiWoDqyiyv1UqWwwcWQzdxgsg6YLfY3h6NzkRRYrTS/FzXpFYvUjSDzdS5yj
-	 fvOECG+kBwPFZKa1FvmyEwvo282xe9ZUYeg5aoCVE7fAntJhdHYWFjj0a1g8b7DyQN
-	 xd1Sp5CvbMMA9Sx137XHtHTjiMRMTZQounDx5ItvX6nPjFtKTKEd3CoYjIZesP3hYf
-	 I5IEOU/snPvYg==
+	b=mE98Ffmu4E56M+gXkxKNkEkHsUFhp+OhGKOFgKJiQ7dw1UfuYFmQen421YtIJrxq0
+	 HoMdNaXgO/dntwqrAIoSGNjt5r+mW9yJO08WJOfkLsExeq+LF2vV8M1dvw4QE5y6rp
+	 CkPKtFwPoYeN1IKZ97Rg7jqNX/ExAWstqFRFPD4jtjWvOEvS3XT1z7xDn20bAys0Vz
+	 IcYe2LndAuEaMLTZ47+W+WhbQz2wkpIha/4DdLRDXxUWcFasP/aQNrnezTHqJRPE2E
+	 rrrDG7ouwl+juiXkO/Re3MLuYZiZ/zruH8LCtOwZQT5nlOGlzdDnUnXjRMjvY/jnd4
+	 g9ztSw17I2C6Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Ilya Maximets <i.maximets@ovn.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Munique Feitoza <muniquefeitoz4@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	shuah@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] selftests: forwarding: use KHDR_INCLUDES in CFLAGS
-Date: Mon, 21 Dec 2026 11:52:40 -0500
-Message-ID: <20261221171316.1184659-245-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Fix Mic Capture Volume resolution for WebCamera 32e6:9221
+Date: Mon, 21 Dec 2026 11:52:44 -0500
+Message-ID: <20261221171316.1184659-249-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,305 +71,291 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+From: Munique Feitoza <muniquefeitoz4@gmail.com>
 
-[ Upstream commit f1f4394a8bb466f05acd143057fbe2c5f6ed67a4 ]
+[ Upstream commit ea6e108b09b91c1686494ff77a6b750a574640fe ]
 
-KHDR_INCLUDES is typically used to include headers from the kernel
-source directory instead of only relying on the ones from the host: they
-can be missing or outdated.
+The WebCamera (32e6:9221) reports Mic Capture Volume with range 0..6144
+(0..24 dB) and resolution 1, triggering:
 
-The kselftest doc recommends assigning KHDR_INCLUDES to CFLAGS in a
-target Makefile. lib.mk will set KHDR_INCLUDES to "-isystem
-$(top_srcdir)/usr/include" if the user didn't set it, e.g. if the kernel
-was built in a different build directory.
+  Warning! Unlikely big volume step count (=6144), linear volume or
+  wrong cval->res?
+  [5] FU [Mic Capture Volume] ch = 1, val = 0/6144/1
 
-Other net targets have KHDR_INCLUDES added to their CFLAGS.
+Add QUIRK_FLAG_MIC_RES_384 for 0x32e6:0x9221 so the mixer uses a 384
+resolution step (16 steps of 1.5 dB across 0..24 dB).
 
-Link: https://docs.kernel.org/dev-tools/kselftest.html#contributing-new-tests-details
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Reviewed-by: Ilya Maximets <i.maximets@ovn.org>
-Link: https://patch.msgid.link/20260904-net-sft-nf-khdr_includes-v1-2-92455af428e9@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
+Link: https://patch.msgid.link/20261201183231.34279-1-muniquefeitoz4@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `f1f4394a8bb4` to the checked-out **Linux v7.3.6** tree. I
-reproduced a build failure in its `ipmr` forwarding selftest. With older
-multicast-routing headers in the compiler’s system search path, the
-unpatched build failed on undefined `MRT_FLUSH` and `MRT6_FLUSH`. The
-exact candidate patch built the same source successfully. GCC’s header
-trace confirmed that it selected the kernel tree’s exported headers.
+The WebCamera 32e6:9221 quirk belongs in this 7.3.6 tree. The mixer
+already knows how to fix this class of bogus mic volume, and this device
+is simply missing from the table.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `selftests: forwarding`. Action `use`. The intent is
-to pass the configured kernel-header include path to the forwarding
-selftest compiler. |
-| 1.2 | The committed trailers, in order, are `Link` to the kselftest
-documentation, `Signed-off-by: Matthieu Baerts (NGI0)
-<matttbe@kernel.org>`, `Reviewed-by: Ilya Maximets
-<i.maximets@ovn.org>`, `Link` to the patch submission, and `Signed-off-
-by: Jakub Kicinski <kuba@kernel.org>`. There are no other committed
-trailers. [Documentation](https://docs.kernel.org/dev-
-tools/kselftest.html#contributing-new-tests-details) ·
-[Submission](https://patch.msgid.link/20260904-net-sft-nf-
-khdr_includes-v1-2-92455af428e9@kernel.org) |
-| 1.3 | The author identifies missing or outdated host headers as the
-problem. The target omits `KHDR_INCLUDES` from `CFLAGS`, so setting the
-header directory in the selftest build system does not pass it to GCC.
-The message gives no compiler diagnostic or affected version. |
-| 1.4 | The subject reads like Makefile consistency work. The before-
-and-after build establishes that it fixes a compilation failure. |
+**Step 1.1:** Record: [ALSA usb-audio] [Fix] Mic Capture Volume
+resolution for WebCamera 32e6:9221. The subject is an explicit fix for
+one USB audio device.
 
-### Phase 2 — Diff
+**Step 1.2:** Record: Tags present:
+- Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com> (author)
+- Link: https://patch.msgid.link/20261201183231.34279-1-
+  muniquefeitoz4@gmail.com
+- Signed-off-by: Takashi Iwai <tiwai@suse.de> (ALSA maintainer, applied
+  the patch)
+- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
+  stable. Absence of Fixes: and Cc: stable is expected for this review
+  and is not a negative signal.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, one hunk, two insertions, zero deletions. The
-additions are `CFLAGS += $(KHDR_INCLUDES)` and a blank line. No function
-changes. [Forwarding Makefile](/home/sasha/linux-
-cve/tools/testing/selftests/net/forwarding/Makefile:1) |
-| 2.2 | Before the patch, the normal `ipmr.c` compile command omitted
-the configured kernel-header directory. Afterward, it included
-`-isystem` with that directory. The change affects compilation of the
-generated test executable. |
-| 2.3 | Build-system correctness. `ipmr.c` uses IPv4 and IPv6 multicast-
-routing definitions that older host headers can lack. Both sets of
-definitions were missing in the controlled failing build. [IPv4
-use](/home/sasha/linux-
-cve/tools/testing/selftests/net/forwarding/ipmr.c:66) · [IPv6
-use](/home/sasha/linux-
-cve/tools/testing/selftests/net/forwarding/ipmr.c:96) |
-| 2.4 | The fix is surgical. `+=` preserves the target’s other flags and
-uses the existing selftest header-selection mechanism. Both the default
-path and an explicitly configured path worked in testing. |
+**Step 1.3:** Record: The webcam reports Mic Capture Volume as 0..6144
+(0..24 dB) with resolution 1. On probe the driver logs `Warning!
+Unlikely big volume step count (=6144)` and `[5] FU [Mic Capture Volume]
+ch = 1, val = 0/6144/1`. The fix adds `QUIRK_FLAG_MIC_RES_384` so the
+control uses a 384-unit step: 6144/384 = 16 steps of 1.5 dB. No kernel
+version range is stated. Root cause, as written by the author, is a
+bogus descriptor resolution.
 
-### Phase 3 — Git history
+**Step 1.4:** Record: This is a direct bug fix, not a hidden one. It is
+also a device quirk, which stable rules treat as a real hardware
+workaround.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes the `TEST_GEN_PROGS := ipmr` entry to
-`05068eaa67b2`, which introduced the C test without the include flag.
-Its first mainline release was v7.1, verified by ancestry across the
-release boundary. [Target declaration](/home/sasha/linux-
-cve/tools/testing/selftests/net/forwarding/Makefile:136) |
-| 3.2 | The committed message has no `Fixes` trailer. The **posted v1**
-did name `05068eaa67b2`. Inspecting that commit confirmed the Makefile
-omission, and `git merge-base --is-ancestor` confirmed it is in local
-`HEAD`. Subsequent commit `e02bf5e7aa4a` extended the test to IPv6.
-[Posted patch](https://lore.kernel.org/all/20260904-net-sft-nf-
-khdr_includes-v1-2-92455af428e9@kernel.org/) |
-| 3.3 | The latest local change to the forwarding Makefile is the
-addition of `ipmr`. The IPv6 extension changed `ipmr.c`. The candidate
-was patch 2/2, and patch 1/2 changed only the netfilter Makefile. |
-| 3.4 | Baerts is listed as an MPTCP maintainer. His local networking-
-selftest history includes MPTCP, OpenVPN, and Open vSwitch changes. He
-also authored the companion netfilter header fix.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:19210) |
-| 3.5 | The required `KHDR_INCLUDES` support exists locally in `lib.mk`.
-The forwarding patch applied and built independently of the netfilter
-patch. [Shared header selection](/home/sasha/linux-
-cve/tools/testing/selftests/lib.mk:77) |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1:** Record: `sound/usb/quirks.c`, +2/−0. One new `DEVICE_FLG`
+entry in `quirk_flags_table[]`. Single-file, surgical. No function body
+changes.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the submission by patch ID. Its revision search
-found v1 only. Maximets supplied his review on patch 2/2. The thread
-contained no forwarding objection or reviewer request for stable.
-Kicinski attributed a CI interruption to a separate Rust build picking
-up the wrong worktree. [Review](https://lore.kernel.org/all/4c350065-
-7efa-4301-b287-95c1c554d427@ovn.org/) · [CI explanation](https://lore.ke
-rnel.org/all/20260904115127.1c316a33@kernel.org/) |
-| 4.2 | `b4 dig -w` confirmed recipients included networking maintainer
-Jakub Kicinski, kselftest maintainer Shuah Khan, reviewer Ilya Maximets,
-`netdev`, and `linux-kselftest`. Maximets is listed as an Open vSwitch
-maintainer. [Submission](https://lore.kernel.org/all/20260904-net-sft-
-nf-khdr_includes-v1-2-92455af428e9@kernel.org/) |
-| 4.3 | Maximets’s original report specifically concerned **netfilter**.
-He needed `USERCFLAGS` to pick up a UAPI change. Baerts identified the
-same omission in forwarding. The report establishes one netfilter
-reporter. The forwarding failure is independently verified by the local
-build below. [Original report](https://lore.kernel.org/all/275ba183-
-49fd-45b1-881d-0f362b4c74c0@ovn.org/) · [Author’s follow-up](https://lor
-e.kernel.org/all/d456834a-3b3b-4c6b-9c36-d71f7faf5d2d@kernel.org/) |
-| 4.4 | The two patches update separate Makefiles. The cover letter
-identifies CI and developers validating stable kernels as intended
-beneficiaries. [Series cover
-letter](https://lore.kernel.org/all/20260904-net-sft-nf-
-khdr_includes-v1-0-92455af428e9@kernel.org/) |
-| 4.5 | Stable-archive searches for the exact subject and for `ipmr`
-with `KHDR_INCLUDES` returned no matches. A control query for the local
-kernel release returned results. No stable-specific objection or
-nomination surfaced in those searches. |
+**Step 2.2:** Record: Before, 32e6:9221 matches no device entry, so
+`quirk_flags` stays clear and `volume_control_quirks()` leaves
+`cval->res` at the descriptor value 1. After, probe sets
+`QUIRK_FLAG_MIC_RES_384`. When the control name is `Mic Capture Volume`,
+`volume_control_quirks()` sets `cval->res = 384`. That runs from
+`get_min_max_with_quirks()` before `check_insane_volume_range()`.
 
-### Phase 5 — Build path and reachability
+**Step 2.3:** Record: Hardware quirk. USB audio volume units are 1/256
+dB, so range 6144 is 24 dB and resolution 1 is 6144 steps. With `min ==
+0` and `max > 0`, `check_insane_volume_range()` uses threshold 384 and
+warns. Resolution 384 yields 16 steps and stays under that threshold.
+The same flag is already used for other webcams in this file.
 
-| Step | Record: |
-|---|---|
-| 5.1 | No C function is modified. The affected build target is `ipmr`,
-the sole entry in forwarding’s `TEST_GEN_PROGS`. |
-| 5.2 | The selftests Makefile lists `net/forwarding` and invokes its
-submake. A developer can also invoke the directory Makefile directly.
-[Parent target](/home/sasha/linux-
-cve/tools/testing/selftests/Makefile:89) · [Submake](/home/sasha/linux-
-cve/tools/testing/selftests/Makefile:232) |
-| 5.3 | Forwarding includes `../../lib.mk`. Its `all` target depends on
-the generated programs, and its C pattern rule invokes `$(LINK.c)`. The
-compiler traces confirm the resulting flags. [Build
-dependency](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:100) ·
-[Compile rule](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:223)
-|
-| 5.4 | The path is selftest build → forwarding submake → `ipmr.c` →
-compiler header lookup. It is reachable by an ordinary build user. The
-failure occurs before the test runs. |
-| 5.5 | The local `net`, `net/mptcp`, and `net/openvswitch` Makefiles
-already include `$(KHDR_INCLUDES)` in `CFLAGS`. [Networking
-example](/home/sasha/linux-cve/tools/testing/selftests/net/Makefile:5) |
+**Step 2.4:** Record: Obviously correct and minimal.
+`snd_usb_init_quirk_flags_table()` does a linear ID match and returns on
+the first hit, so this entry cannot change any other device. Regression
+risk is limited to this VID:PID. The 384 step matches the reported range
+exactly (6144/384 = 16) and matches the existing webcam workaround.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe --exact-match HEAD` and `make -s kernelversion`
-identified **v7.3.6**, commit `1a0388846138`. This checkout contains
-both `ipmr.c` and the Makefile omission. |
-| 6.2 | The local Makefile and the candidate’s parent have the identical
-blob `bbaf4d937dd8b`. `git apply --check` passed. No backport adjustment
-is required. |
-| 6.3 | File history and the current compiler command show that no
-equivalent fix is effective here. The unpatched native build read both
-multicast-routing headers from `/usr/include/linux`. |
+**Step 3.1:** Record: The buggy behavior is a missing table entry, not a
+logic error in old lines. The mechanism it depends on is
+`QUIRK_FLAG_MIC_RES_384`, added by `d6e6b9218ced5` ("ALSA: usb-audio:
+Make mic volume workarounds globally applicable", Takashi Iwai,
+2024-11-05). `check_insane_volume_range()` and the warning text come
+from `52dc4b190a31d` (2026-03-04). Both are ancestors of tag `v7.3.6`.
 
-### Phase 7 — Subsystem
+**Step 3.2:** Record: No Fixes: tag. Not applicable. The descriptor bug
+is device firmware behavior; the kernel side has had the workaround flag
+since 2024.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** for production impact. The changed file builds
-userspace networking selftests. Its direct consumers are people and CI
-systems building forwarding tests. |
-| 7.2 | The last 20 directory commits show active work, including
-multicast and bridge tests, an IPv6 selftest fix, and the IPv6 extension
-to `ipmr`. The individual Makefile has had no change since `ipmr` was
-added. |
+**Step 3.3:** Record: Recent `sound/usb/quirks.c` history is a stream of
+per-device quirk lines. `658109ba39303` ("ALSA: usb-audio: Add mic
+resolution quirk for Logitech Webcam C200") is already in `v7.3.6` and
+describes the same warning and a "uselessly fine-grained mixer control",
+with `Cc: stable@vger.kernel.org`. This webcam patch is a single
+standalone patch, not "patch X/Y".
 
-### Phase 8 — Impact and risk
+**Step 3.4:** Record: Munique Feitoza has this one `sound/usb` commit.
+Takashi Iwai, the sound maintainer, applied it.
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is builders of `net/forwarding` whose
-default headers lack definitions needed by `ipmr`, or who need to select
-headers from a separate kernel build directory. |
-| 8.2 | A normal unprivileged build triggered the failure when given
-older multicast-routing headers. This host’s native headers were
-sufficiently recent for the unpatched build to succeed. The frequency
-across build environments is unverified. |
-| 8.3 | **MEDIUM** severity. Compilation fails and the builder loses the
-`ipmr` test executable. The observed failure is confined to the selftest
-build. |
-| 8.4 | The benefit is concrete for affected builders. Regression risk
-is low because the patch adds one existing include-path variable to one
-test Makefile. The successful builds with both supported path selections
-favor backporting. |
+**Step 3.5:** Record: No prerequisite commit. `volume_control_quirks()`
+in `v7.3.6` already does `cval->res = 384` for `QUIRK_FLAG_MIC_RES_384`
+when the control is named `Mic Capture Volume`. The new line only sets
+that existing flag.
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list
 
-**9.1 Record:** The evidence for backporting is the reproduced failure,
-successful patched builds, exact preimage match, and lack of a
-prerequisite patch. The limiting factors are the narrow build-only
-impact and the successful baseline on a host with suitable headers. The
-number of affected forwarding users is unknown, and runtime packet
-forwarding was not tested.
+**Step 4.1:** Record: `b4 dig` found one revision, submitted 2026-12-01:
+https://patch.msgid.link/20261201183231.34279-1-
+muniquefeitoz4@gmail.com. Takashi Iwai replied on 2026-12-02
+(`87wlpsxev0.wl-tiwai@suse.de`): "Applied now. Thanks." No NAK, no
+requested changes, no stable nomination in the thread.
 
-**9.2 Record:** Applying the requested criteria to v7.3.6 gives the
-following results. The local stable rules explicitly include build
-errors. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+**Step 4.2:** Record: Original recipients were Jaroslav Kysela, Takashi
+Iwai, linux-sound@vger.kernel.org, and linux-kernel@vger.kernel.org. The
+sound maintainer both received and applied it.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | GCC traced the intended
-headers and linked `ipmr` with both path selections. |
-| 2. Real bug affecting users | PASS | An unprivileged build of the
-local test failed with genuine older UAPI headers. |
-| 3. Important issue | PASS | The error prevents compilation of the
-forwarding test executable in the affected environment. |
-| 4. Small and contained | PASS | One Makefile, one functional line and
-one blank line. |
-| 5. No new features or APIs | PASS | Only compiler include-path
-selection changes. |
-| 6. Applies to the local tree | PASS | Identical preimage and clean
-application check. |
+**Step 4.3:** Record: No separate bugzilla or syzbot report. The bug
+report is the probe warning quoted in the patch. Impact is users of this
+webcam: a warning on mixer build and a 6144-step mic volume control.
 
-**9.3 Record:** The applicable exception is a **build fix**.
+**Step 4.4:** Record: Standalone v1. No companion patches.
 
-**9.4 Record:** The verified build failure and low-risk, standalone
-correction justify backporting to this checkout.
+**Step 4.5:** Record: The patch thread has no stable discussion. A lore
+stable search was blocked by the site's bot check (Anubis), so a prior
+stable-list thread was not confirmed.
 
-### Verification
+## Phase 5: Code paths
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Exact-subject, path-limited history lookup located `f1f4394a8bb4`.
-`git show` verified the subject, body, author, and complete committed
-trailers. |
-| 2 | `git show --patch --stat` and `git diff-tree --numstat` verified
-the sole hunk and `+2/−0` count. Read the referenced definitions in
-`ipmr.c` and the local UAPI headers. |
-| 3 | Blamed the Makefile insertion area, the generated-target
-declaration, and the C include lines. Inspected the introducing commit,
-checked ancestry against release tags and `HEAD`, and examined path-
-limited file and author histories, the companion patch, and
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the 10-message patch
-thread and used `b4 mbox` to retrieve the linked report’s 13-message
-thread. Direct lore page fetches failed, but the mailbox retrievals and
-public-inbox searches succeeded. Checked the linked documentation and
-used a positive control for the stable-archive search. |
-| 5 | Semcode was unavailable. Used `git grep` and read the parent,
-target, shared, and sibling Makefiles. GCC’s `-H` output verified which
-headers the build actually opened. |
-| 6 | Checked the release with Git and Make, compared the two blob IDs,
-searched local file history for an equivalent fix, and ran `git apply
---check`. The tracked forwarding files remained clean. |
-| 7 | Read the last 20 forwarding-directory commits and the Makefile-
-specific history to distinguish subsystem activity from changes to this
-build rule. |
-| 8 | Built as UID 1000. **Native, unpatched:** succeeded using host
-headers. **Older headers, unpatched:** exported the two multicast-
-routing headers from the v4.19 tag and supplied them through
-`C_INCLUDE_PATH`; compilation failed on both flush definitions. **Same
-setup, patched:** the exact candidate Makefile selected the checkout’s
-exported headers and linked successfully. **Explicit `KHDR_INCLUDES`:**
-the patched build selected a separate header directory and also linked
-successfully. The v4.19 headers served only as build input. |
-| 9 | Checked the six criteria against the local stable rules, patch
-scope, application check, and build results. Fleet prevalence and
-runtime behavior remain unverified and do not drive the decision. |
+**Step 5.1:** Record: No function is modified. The data change is
+consumed by `snd_usb_init_quirk_flags_table()` and
+`volume_control_quirks()`.
+
+**Step 5.2:** Record: `snd_usb_init_quirk_flags()` in `sound/usb/card.c`
+calls `snd_usb_init_quirk_flags_table()` while the USB audio device is
+created. `volume_control_quirks()` is called from
+`get_min_max_with_quirks()` when a `kctl` is passed. Call sites:
+`__build_feature_ctl()` (`mixer.c:2020`) and `mixer.c:1549`. That is
+device enumeration, not a syscall hot path.
+
+**Step 5.3:** Record: The flag path sets `chip->quirk_flags` and later
+assigns `cval->res`. It does not allocate, lock, or touch other devices.
+
+**Step 5.4:** Record: Plugging in 32e6:9221 reaches mixer construction,
+the warning, and the volume control. Any user of that webcam hits it. It
+is not a privilege boundary.
+
+**Step 5.5:** Record: `v7.3.6` already has 13 `QUIRK_FLAG_MIC_RES_384`
+uses in `sound/usb/quirks.c` (Logitech webcams and others) plus
+`QUIRK_FLAG_MIC_RES_16` entries such as the NexiGo N930W. This is the
+same pattern, not a new mechanism.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: This checkout is Linux 7.3.6 (`Makefile` VERSION
+7, PATCHLEVEL 3, SUBLEVEL 6; `git describe` is
+`v7.3.6-9106-gd1461b6bd0c5b`; tag `v7.3.6` is "Linux 7.3.6",
+2026-11-23). In tag `v7.3.6`, `QUIRK_FLAG_MIC_RES_384` and the warning
+exist, and `0x32e6` does not appear anywhere under `sound/`. The bug is
+present in this tree.
+
+**Step 6.2:** Record: Clean apply. In `v7.3.6`, `DEVICE_FLG(0x32bb,
+0x0004, /* HiBy FC4 */)` is immediately followed by `DEVICE_FLG(0x3302,
+0x17c2, /* TTGK Technology USB-C Audio */)`, which is the insertion
+point. The flag macro and the mixer handler match what the patch uses.
+
+**Step 6.3:** Record: No existing entry for 32e6:9221 in `v7.3.6`. No
+other fix for this ID.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: ALSA USB audio (`sound/usb`). The subsystem is
+important; this change is device-specific.
+
+**Step 7.2:** Record: `quirks.c` is actively extended with small device
+entries. The workaround flag itself has been stable since 2024.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Driver-specific. Only USB ID 32e6:9221.
+
+**Step 8.2:** Record: Trigger is probing the webcam's mixer (plug-in or
+driver bind). It is reliable, not a rare race. Any user of that camera
+hits it. It is not exploitable by an unprivileged process on a machine
+without the device.
+
+**Step 8.3:** Record: Failure mode is a kernel warning plus a mic
+capture control with 6144 steps instead of 16, so the volume control is
+effectively unusable. The control is still registered:
+`check_insane_volume_range()` only changes the log, and
+`snd_usb_mixer_add_control()` still runs. Severity for affected users is
+MEDIUM (broken mixer control and a warning), not a panic or data
+corruption.
+
+**Step 8.4:** Record: Benefit is real for owners of this camera and
+matches quirks already shipped in 7.3.6. Risk is very low: two lines,
+existing flag, exact ID match, maintainer applied the only submitted
+revision unchanged. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** Record: For: real probe warning, unusable mic volume
+granularity, existing tested quirk mechanism, two-line device ID, clean
+fit on 7.3.6, maintainer applied it, same class as the C200 quirk
+already in this tree. Against: one device, no crash or corruption, no
+separate Tested-by, no explicit stable nomination. Unresolved: stable-
+list search was blocked by the lore bot check; the patch thread itself
+contains no such discussion.
+
+**Step 9.2:** Stable rules:
+1. Obviously correct and tested? PASS. Same flag and control name as
+   existing webcam entries; maintainer applied v1 unchanged. The author
+   reported the live warning. There is no separate Tested-by.
+2. Fixes a real bug that affects users? PASS. Quoted probe warning and a
+   6144-step Mic Capture Volume on 32e6:9221.
+3. Important issue? PASS as a hardware quirk that makes the mic volume
+   control usable. It is not a crash, deadlock, or corruption bug.
+4. Small and contained? PASS. +2 lines in one table.
+5. No new features or APIs? PASS. Reuses `QUIRK_FLAG_MIC_RES_384`.
+6. Can apply to this tree? PASS. Flag, handler, and insertion anchors
+   are in `v7.3.6`; the device ID is not.
+
+**Step 9.3:** Record: Hardware quirk for a broken USB audio descriptor.
+That category is appropriate for stable.
+
+**Step 9.4:** This 7.3.6 tree already implements the 384-step mic
+workaround and warns on this exact descriptor. Adding 32e6:9221 fixes
+that camera without changing any other device.
+
+## Verification
+
+- [Phase 1] Commit message tags: author SOB, Link to msgid
+  `20261201183231.34279-1-muniquefeitoz4@gmail.com`, Takashi Iwai SOB.
+  No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, or Cc: stable.
+- [Phase 2] Diff is two lines in `quirk_flags_table[]`:
+  `DEVICE_FLG(0x32e6, 0x9221, QUIRK_FLAG_MIC_RES_384)`.
+- [Phase 2] `volume_control_quirks()` (`mixer.c`) sets `cval->res = 384`
+  only for the control name `Mic Capture Volume`.
+- [Phase 2] `check_insane_volume_range()` warns when `steps > 384` for a
+  `min == 0 < max` range; 6144/1 trips it, 6144/384 does not. The
+  control is still added afterward.
+- [Phase 2] `snd_usb_init_quirk_flags_table()` matches one USB ID and
+  returns.
+- [Phase 3] `git merge-base --is-ancestor d6e6b9218ced5 v7.3.6` and
+  `52dc4b190a31d v7.3.6` both succeeded. `0x32e6` is absent from the
+  parent of the quirk commit and from tag `v7.3.6`.
+- [Phase 3] C200 quirk `658109ba39303` is in `v7.3.6` history and its
+  message describes the same warning, calls the control uselessly fine-
+  grained, and has `Cc: stable@vger.kernel.org`.
+- [Phase 4] `b4 dig -c 30a396ee7444d1` and `-a`: single v1. `-w`:
+  Kysela, Iwai, linux-sound, linux-kernel. Mbox reply from Iwai:
+  "Applied now. Thanks."
+- [Phase 4] WebFetch of lore returned 403. Stable-list curl hit an
+  Anubis challenge, so a stable-list thread was not confirmed.
+  UNVERIFIED: any stable@ discussion outside the saved patch mbox.
+- [Phase 5] Call path: `card.c` quirk init at device create;
+  `volume_control_quirks()` from `get_min_max_with_quirks()` in
+  `__build_feature_ctl()` and at `mixer.c:1549`.
+- [Phase 6] `git describe`: `v7.3.6-9106-gd1461b6bd0c5b`. Makefile:
+  7.3.6. Tag date 2026-11-23. In `v7.3.6`, HiBy FC4 (`0x32bb:0x0004`) is
+  directly followed by TTGK (`0x3302:0x17c2`), and
+  `volume_control_quirks()` already assigns `cval->res = 384`.
+- [Phase 8] Failure mode verified in code: `usb_audio_warn` plus a
+  6144-step mixer control. Not an oops.
 
 **YES**
 
- tools/testing/selftests/net/forwarding/Makefile | 2 ++
+ sound/usb/quirks.c | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/tools/testing/selftests/net/forwarding/Makefile b/tools/testing/selftests/net/forwarding/Makefile
-index bbaf4d937dd8b..1bdfd141c0fb3 100644
---- a/tools/testing/selftests/net/forwarding/Makefile
-+++ b/tools/testing/selftests/net/forwarding/Makefile
-@@ -1,5 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0+ OR MIT
- 
-+CFLAGS += $(KHDR_INCLUDES)
-+
- TEST_PROGS := \
- 	bridge_activity_notify.sh \
- 	bridge_fdb_learning_limit.sh \
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 9e79f833122b2..16de668b98756 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2760,6 +2760,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_ITF_USB_DSD_DAC | QUIRK_FLAG_CTL_MSG_DELAY),
+ 	DEVICE_FLG(0x32bb, 0x0004, /* HiBy FC4 */
+ 		   QUIRK_FLAG_DSD_RAW),
++	DEVICE_FLG(0x32e6, 0x9221, /* WebCamera */
++		   QUIRK_FLAG_MIC_RES_384),
+ 	DEVICE_FLG(0x3302, 0x17c2, /* TTGK Technology USB-C Audio */
+ 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
+ 	DEVICE_FLG(0x3302, 0x39c3, /* NiceHCK Octave */
 -- 
 2.53.0
 
