@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874934;
-	b=ab1AD1L0zc1kCGGHYfxAw9+nwvCZFXHlYVp5q6ehSyPxOUsxaD4sVycYAGQRKxzryiQ3
-	 YwsS/EWKMQZykuUCw01WNOUZzCSGSLCv7NN7Q9uXrm1wmLIMK/Jll5trLAYinCQUS406I
-	 YDB8gFEWhdM+Q9qZu5nDtw6VKdOoJfC3LfRawIdLBaIjPoCXjRlhh7+UdOOvkzMmkcNv4
-	 Efe03fzC5fH+ytk8wfp1/fQVMMg0W7704QXUzr3yS8BTbyrST/Q7TJIGG6xe5MVTVfMcA
-	 pU1VVpfd2Hyy0rrT5GA6NpekX/Wth2yg2XGKjE3BhGg2S0Kgma+XmWkstSvtmuhzKBw==
+	t=1797874930;
+	b=Ugm/cr5HhcIMOVhIPlwKNfiZcuILFgWjDR2OyWwpCkWDNEZ+BW1Iv4HxKv8m/+1e56pG
+	 UDAAmaCIut8udKXDOQUETnN/Nqeh5619oJGTo+uxjsxrgjYTUtpePDvz+RR1uAn4l2LCY
+	 VGTTP8aqF5GQDxVXxLWD2Hf2eti3TVsiCoQVwQCPt/YLIBcP2XGzA5M7IeLYLq9IgJJGi
+	 sHHBlSf9m2F2yTNfML6B2bnauRG1ywVJsy7nyAzDUs6Iwz5dEzvh+jgqi61RPkXe5Lw26
+	 kXOt83VZKbr1Kleaofk6bcLa2kL/o2IdW0xjC37FfPRYJXswjKva8so7SeHemBOiQng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874934;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874930;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=T2VIPhfHtzJavdcTZ3HJyt+/HIdmzkBzKEZeLkierY4=;
-	b=uK+wzy3McDVT8CshXozT4WrzVBz0nUkwl4cgolM717nPruQHSXxP34fJ85qYs8voZAVk
-	 ALUQot+/5Oe/coyiX9qcK8O7fQTLkKwnj6N1U0JjHsiN5//CZE7wURDHrNxHdpZi1Sc0s
-	 tjUsg++MrnQEVYUdRIFUpxICQPExwm+bJLrCexf1Baq5mUPasG0BK9POqu/LK1p72ZwIS
-	 3rg0yvryqYS9m6S22kARyjoAGPsMVni9j3mlC9cKfOeFJrSaUXkIEjibnY8Q/rDFxAxfH
-	 63XNwmEKEdZApnKjk9WCm9o3ZZ2ty7MDGQI5SYzNy3KBQbhe0HBM+bb93jleAheTERw==
+	bh=Ykrc+wQ1Afs8w6Y2M49bHdQ4sA06pXrkcbtcrEcCyzg=;
+	b=aecY/SZG7MDFCSj3XRP3cM5zXGc7Bp2gM+VBOYH50Mqi8HHTf3kXoHDjq0Ryo1HEZ1JB
+	 Ynx6eQ1x/8/hKnMkTaA11J87Bvxg8SutCtBqvwZI+2ie2KmCygQSTn9FoL/dUtp4aDt7C
+	 WSr052CHWDTkcFAg1p85CIz/vCPg7YSBXOBNj+jDniMZPSd6PUk0uOtukufJHn9SI+O6w
+	 P5LHnyu/HZ1NcjEa4IRzGhuCt+9LUxrlwlU9vI5mQwn38AUQ5ePQoFd/iZXK+YLMM1WKN
+	 FAWSQT61gOCXtgFPYSsRkTcSxqFkeQx+o7R3wMmzX88KT4i1yRTBUl3WOe6cKOn7hyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pu44r9+2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nljFUen9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A74B061635A5;
-	Mon, 21 Dec 2026 17:42:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE1F60730CA;
+	Mon, 21 Dec 2026 17:42:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pu44r9+2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBF311F000D9;
-	Mon, 21 Dec 2026 17:42:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nljFUen9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 056D21F000DA;
+	Mon, 21 Dec 2026 17:42:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874934;
-	bh=T2VIPhfHtzJavdcTZ3HJyt+/HIdmzkBzKEZeLkierY4=;
+	s=k20260515; t=1797874930;
+	bh=Ykrc+wQ1Afs8w6Y2M49bHdQ4sA06pXrkcbtcrEcCyzg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Pu44r9+2bLtXbQ3pF5OaP3Qe27XKtYhYe52juQhQeFE+jEUN8QiP6q7fVwNzfGBo7
-	 9YFWMSMJ2VH5QBwLvd+qb9Dla78H6KcgFFyJt6hpWMnrNnoOxvqM7/m6O7fqyKS9LH
-	 O2pNBweB3yzCbQQ1AJLocA97+G5v5gC12K0dYKedTajzLEe2d53i/Esg6flnne7zvp
-	 YEGI3hDlolNilk2i7NBETUd4clOqkPwPyrPsJtDfBcinJqDD+WzS2XvcIehY6FeznE
-	 4qWCvyfSnX6aTA/AAFyqRr/7qa6l9ulVcpbzgmiGFdGIfwWGDcfT4Xgsgc2Q0txwLD
-	 NzMGAAOPETCDQ==
+	b=nljFUen9ZTXmw/dviPM2AZvG3Ta4hMR1FJQol+v9hY/bRu7sLAKMdLbCskm4Qjbg6
+	 pONh/OOBmXEYBfcjac0/dbS71WxX1eZic7v3wu3EGBFNnI9rIX8Wt3l/2zSOBvHAF9
+	 zxXWZiHy83YVugy7dix0VekxbCsl8pmsq2p1GEYv5TEPW9Fq97Dolrv3cYvykozCcE
+	 SZUGu0jN/Z6ZKWBXrdo+esPsiEm5uxG3WbemdXr3OmNv2giR2a6ORAe1UbQb0U/AL3
+	 Ulk6hJAeMPyfVZmAK0W7XGd0C99YtJQTcxrx+T9rucyocMqmxYeS1b/eXWVTbLBOwn
+	 61AxPbXCkY88A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chris Lu <chris.lu@mediatek.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+Cc: luyuantao <luyuantao@kylinos.cn>,
+	Javier Martinez Canillas <javierm@redhat.com>,
+	Jocelyn Falempe <jfalempe@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	marcel@holtmann.org,
-	johan.hedberg@gmail.com,
-	luiz.dentz@gmail.com,
-	matthias.bgg@gmail.com,
-	linux-bluetooth@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] Bluetooth: btmtk: Route firmware debug event to the diag channel
-Date: Mon, 21 Dec 2026 12:04:21 -0500
-Message-ID: <20261221171316.1184659-946-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] drm/panic: Fix the loop that causes kmsg to not display correctly
+Date: Mon, 21 Dec 2026 12:04:19 -0500
+Message-ID: <20261221171316.1184659-944-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,314 +75,258 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chris Lu <chris.lu@mediatek.com>
+From: luyuantao <luyuantao@kylinos.cn>
 
-[ Upstream commit 13095bb5ce1f3b5d720de252e1410d178cf1155b ]
+[ Upstream commit b537d87d2632c9a72afa08755b2de89a5b3ab70f ]
 
-MediaTek controllers may emit a firmware debug event on the ACL channel
-using the reserved handle 0x0efd, which shows up in the ACL header as
-0x2efd once the start fragment flag is included.
+When kmsg_buf completes drawing the screen and yoffset is less than 0,
+kmsg_dump_get_buffer continues to obtain the buffer. This potential loop
+may cause panic_flush not to be executed immediately or even not to be
+executed at all, resulting in a garbled screen display instead of normal
+logs
 
-Neither btmtk_usb_recv_acl() nor btmtksdio_recv_acl() recognizes it, so
-the packet is passed to the HCI core, which has no connection with that
-handle and complains:
+So, the loop should be exited immediately after drawing kmsg_buf
 
-  Bluetooth: hci0: ACL packet for unknown connection handle 3837
-
-Handle it the same way as the existing firmware debug logging packets and
-forward it to the diagnostic channel instead.
-
-Confirmed with MTK internally that this event's wire format is fixed:
-firmware always sends it as a single ACL_START packet and never splits
-it into a continuation (ACL_CONT, which would show up as 0x1efd). Add a
-comment above the switch spelling that out for this and the other
-vendor-reserved handles already handled here (0xfc6f, 0x05ff, 0x05fe),
-so review tooling doesn't keep flagging the apparent lack of a matching
-continuation case.
-
-Verified on MT7922: under the condition that triggers this firmware
-debug event, it is now routed to the diag channel instead of reaching
-the host as an unknown ACL packet.
-
-Signed-off-by: Chris Lu <chris.lu@mediatek.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: luyuantao <luyuantao@kylinos.cn>
+Acked-by: Javier Martinez Canillas <javierm@redhat.com>
+Reviewed-by: Jocelyn Falempe <jfalempe@redhat.com>
+Link: https://patch.msgid.link/20260126100732.365-1-luyuantao01@163.com
+Signed-off-by: Jocelyn Falempe <jfalempe@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I have what I need. My recommendation for 7.3.6 is **YES**: it's a two-
-line change with no realistic risk, it applies cleanly, and the error
-message it silences on popular MediaTek Bluetooth chips has been
-reported by many users. It's a borderline call, because the bug causes
-log noise and lost debug data, not a crash or corruption. The full
-walkthrough follows.
+I'm recommending YES for 7.3.6. The commit is upstream as b537d87d2632c
+(in v7.4-rc). It is a one-line, risk-free fix: once the kmsg panic
+screen is full, the kernel keeps walking the rest of the log buffer for
+nothing, and that walk delays the screen flush. A later fix to the same
+loop is already in this tree, and this one applies cleanly.
 
 ## Phase 1: Commit message
 
-**1.1 Subject.** Subsystem `Bluetooth: btmtk:`; verb "Route" (no "fix").
-Intent: send the MediaTek firmware debug event (ACL handle 0x2efd) to
-the diag channel instead of the HCI core.
+**Step 1.1. Record:** The subsystem is `drm/panic`. The verb is "Fix".
+The claimed intent is to stop the kmsg panic-screen loop once the screen
+is full, so the panic flush runs promptly.
 
-**1.2 Tags.**
-- Signed-off-by: Chris Lu (MediaTek, the author) and Luiz Augusto von
-  Dentz (Bluetooth maintainer, who applied it).
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Link: or Cc:
-  stable. That's expected for a commit under review.
+**Step 1.2. Record:**
+- Acked-by: Javier Martinez Canillas (Red Hat, DRM developer).
+- Reviewed-by: Jocelyn Falempe (author of drm_panic).
+- Link: patch.msgid.link/20260126100732.365-1-luyuantao01@163.com.
+- Signed-off-by: the author, then Jocelyn Falempe, who committed it.
+- There is no Fixes:, Reported-by:, Tested-by: or Cc: stable tag.
 
-**1.3 Body.**
-- MTK firmware sends a debug event on the ACL channel using reserved
-  handle 0x0efd (0x2efd with the start-fragment flag).
-- Neither `btmtk_usb_recv_acl()` nor `btmtksdio_recv_acl()` recognises
-  it, so it reaches the HCI core, which logs `Bluetooth: hci0: ACL
-  packet for unknown connection handle 3837`.
-- MTK confirms the event is always one ACL_START packet. The new comment
-  documents that for all the vendor-reserved handles.
-- Verified on MT7922.
+**Step 1.3. Record:** Once `yoffset < 0` (screen full), the outer loop
+keeps calling `kmsg_dump_get_buffer()`. The commit says this can stop
+`panic_flush` from running promptly, or at all, which leaves a garbled
+screen instead of the log. No stack trace and no version information are
+given.
 
-Record: symptom is a spurious error-level kernel message, and the
-firmware debug data never reaches the diag/monitor channel.
+**Step 1.4. Record:** This is an explicit fix, not one disguised as a
+cleanup. The bug is an unbounded amount of useless work in the panic
+path.
 
-**1.4 Hidden fix?** Yes, in a mild sense: it's quirk-style handling of a
-vendor-reserved handle, not a feature.
+## Phase 2: Diff analysis
 
-## Phase 2: Diff
+**Step 2.1. Record:** One file, `drivers/gpu/drm/drm_panic.c`, changes
+by +2/-1, all in `draw_panic_screen_kmsg()`. It is a surgical change.
 
-**2.1 Inventory.**
-- `drivers/bluetooth/btmtk.c`: +8 lines (7 comment, 1 `case 0x2efd:`) in
-  `btmtk_usb_recv_acl()`.
-- `drivers/bluetooth/btmtksdio.c`: +8 lines, same shape, in
-  `btmtksdio_recv_acl()`.
+**Step 2.2. Record:**
+- **Before:** the outer `while (kmsg_dump_get_buffer(...))` runs until
+  the whole log buffer has been read, back to `clear_seq`. Once `yoffset
+  < 0`, the inner loop (`while (start > kmsg_buf && yoffset >= 0)`)
+  draws nothing, so every later iteration is wasted.
+- **After:** the outer loop checks `yoffset >= 0` before fetching the
+  next chunk. Drawing output is identical; only the wasted fetches are
+  skipped.
 
-Record: two files, one real line each, surgical.
+**Step 2.3. Record:** This is a logic/termination bug that costs a lot
+of time. `kmsg_dump_get_buffer()` calls `find_first_fitting_seq()`
+(kernel/printk/printk.c:1539). That function walks every record from
+`cur_seq` to `next_seq` twice on each call, and each call moves back by
+only about one buffer's worth of records. Reading the whole buffer is
+therefore O(n²/k), where n is the number of log records and k the
+records per buffer. It runs on every kmsg panic screen once the log is
+longer than one screen, which is almost always the case after a panic.
+With a large `log_buf_len` this becomes a very long stall in panic
+context, before the flush and before the reboot timer starts.
 
-**2.2 Flow.**
-- Before: handle 0x2efd → `hci_recv_frame()` → `hci_acldata_packet()` →
-  `l2cap_recv_acldata()` finds no connection → `kfree_skb` →
-  `bt_dev_err(... 3837)`.
-- After: handle 0x2efd → `hci_recv_diag()` → marked `HCI_DIAG_PKT` →
-  `hci_rx_work` sends it to the monitor (btmon "vendor diag") →
-  `default: kfree_skb`.
-
-**2.3 Mechanism.** Category (h), hardware workaround: a missing vendor-
-reserved handle in an existing quirk table. It is handled exactly like
-0x05ff and 0x05fe.
-
-**2.4 Quality.** Obviously correct and identical to the neighbouring
-cases. The only theoretical risk is a real link that the controller
-assigns handle 0x0efd. MTK says the handle is reserved, and this path
-runs only for MTK controllers (`btusb_main.c:4393`, `btmtksdio.c:489`).
+**Step 2.4. Record:** The fix is obviously correct. When `yoffset < 0`,
+the inner loop is already a no-op, so skipping the fetch cannot change
+what is drawn. I see no regression risk.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** The `btmtk.c` switch comes from 6dc22ab9f085a (Chris
-  Lu, 2024, moved from btusb). The `btmtksdio.c` switch comes from
-  db57b625912ab (Sean Wang, 2021). Both are in 7.3.6.
-- **3.2 Fixes: tag.** None.
-- **3.3 Series.** Patch 1/3 of v2 "firmware debug event routing and WMT
-  FUNC_CTRL status fixes". The cover letter calls the three patches
-  "independent fixes". Patches 2/3 (78b6abd6c7a75) and 3/3
-  (8879e3e0a84a8) carried Fixes: tags and are already in this tree.
-- **3.4 Author.** Chris Lu is MediaTek's Bluetooth driver engineer and a
-  regular contributor to these files (he also wrote 857bb01373d39 here).
-- **3.5 Prerequisites.** None. `git apply --check` of upstream
-  13095bb5ce1f3 on v7.3.6 succeeds for both files.
+**Step 3.1. Record:** `git blame` puts the loop in 54034bebb22fd4
+("drm/panic: Add a kmsg panic screen"), merged for v6.11. That code is
+in this tree.
+
+**Step 3.2. Record:** The commit has no Fixes: tag. The effective origin
+is 54034bebb22f, which is present here.
+
+**Step 3.3. Record:**
+- The commit is standalone.
+- Upstream order is b537d87d2632c ("Fix the loop…") followed by
+  1ba6405638439 ("Fix kmsg screen hang on a long log line", Cc: stable).
+- This tree already carries 1ba64… as 5a9230cfe7b5d. That fix enlarged
+  `kmsg_buf` to a static 2048 bytes and added `if (!kmsg_len) break;`.
+- So 7.3.6 has the later fix to this loop but not the earlier one.
+
+**Step 3.4. Record:** The author has no other drm commits; this is a
+one-off contribution. It was reviewed and committed by Jocelyn Falempe,
+who wrote drm_panic.
+
+**Step 3.5. Record:** It has no dependencies. `git apply --check`
+against HEAD succeeds ("Hunk #1 succeeded at 573 (offset 3 lines)").
 
 ## Phase 4: Mailing list
 
-- **4.1 Revisions.** `b4 dig -a` shows v1 (2026-08-26, standalone, only
-  bluez.test.bot replied), v1 as 1/3 (2026-09-11), and v2 1/3
-  (2026-09-14, applied). The only v1→v2 change is the comment, added
-  after a review question about the missing ACL_CONT case. No NAKs.
-- **4.2 Recipients.** marcel, johan.hedberg, luiz.dentz, sean.wang
-  (MTK), linux-bluetooth, linux-mediatek, LKML. The patchwork bot
-  confirms it was applied to bluetooth-next.
-- **4.3 Bug reports.** `lei` on lore found the exact message on MediaTek
-  hardware in many reports:
-  - bugzilla 80791, comments 2023–2026 (one titled `must be hidden
-    behind "debug"`)
-  - bugzilla 220564, "ACL packet for unknown connection handle 3837 and
-    sound interruption", MT7925 0489:e111, several reporters
-  - bugzilla 221706/221707 (MT7921), where the reporter blamed the
-    message as the "root cause"
-  - bugzilla 222151 (MT7925), where the reporter notes it "doesn't
-    correlate with the failures"
-  - an MT7925 HFP report that ties 0x0EFD to firmware diag data
+**Step 4.1. Record:** `b4 dig -a` found two revisions on 2026-01-26:
+- In v1 the author fixed the loop differently. Jocelyn agreed: "You're
+  right, the loop should stop when the screen is filled". She asked for
+  the `while (yoffset >= 0 && kmsg_dump_get_buffer(...))` form.
+- v2 uses that form and is what was committed.
+- No NAKs. Jocelyn said she would push it to drm-misc-next, so it was
+  routed as a normal change rather than as a fix.
 
-  Frequency ranges from a few per minute to every few minutes. It's
-error level and not rate-limited, and it repeatedly sends people looking
-at the wrong cause.
-- **4.4** Siblings are independent and already in this tree.
-- **4.5** No stable-specific discussion found. Lore web search hit an
-  anti-bot page; `lei` worked.
+**Step 4.2. Record:** It was reviewed by the drm_panic author (Reviewed-
+by) and acked by Javier Martinez Canillas. It went to dri-devel.
 
-## Phase 5: Semantics
+**Step 4.3. Record:** There is no separate bug report and no reporter.
 
-- **Callers.** `btmtk_usb_recv_acl` is reached through `data->recv_acl`
-  for every MTK USB controller (MT7921/7922/7925 and others), on the RX
-  path for every ACL packet. `btmtksdio_recv_acl` is reached through the
-  H4 receive table.
-- **Callees.** `hci_recv_diag()` (hci_core.c:2953) only queues to `rx_q`
-  as a diag packet; `hci_rx_work` copies it to the monitor and frees it.
-- **Reachability.** The firmware emits it on its own; no user action is
-  needed beyond normal Bluetooth use.
-- **Similar pattern.** Qualcomm 0x2EDC (0b00bee940cb1, "Reclassify
-  Qualcomm WCN6855 debug packets"). It is not in the 6.18.y, 6.12.y,
-  6.6.y or 6.1.y stable branches, so that precedent was not backported.
+**Step 4.4. Record:** It is a single patch, not part of a series.
 
-## Phase 6: Local tree
+**Step 4.5. Record:** A `lei` search of mail addressed to stable for
+this subject found nothing.
 
-- `git describe` gives v7.3.6. Both switch statements exist without
-  0x2efd, so the bug is present.
-- The patch applies cleanly. The sibling fixes are already here; no
-  other fix for 0x2efd exists in the tree.
+## Phase 5: Code semantics
+
+**Step 5.1. Record:** The only function modified is
+`draw_panic_screen_kmsg()`.
+
+**Step 5.2. Record:** It is called only from the panic-screen dispatch
+(`drm_panic.c:892`) when `panic_screen` is `kmsg`. That dispatch runs
+from the drm_panic kmsg dumper during `panic()`.
+
+**Step 5.3. Record:** The key callees are `kmsg_dump_get_buffer()` and
+`find_first_fitting_seq()`, both O(n) per call over the remaining
+records, plus `draw_line_with_wrap()`.
+
+**Step 5.4. Record:** The path is reached on any panic or oops-to-panic
+when the kmsg screen is selected. That screen is opt-in: the Kconfig
+default is "user", and it can be changed with `drm.panic_screen=kmsg` or
+through sysfs.
+
+**Step 5.5. Record:** The inner loop already has the same `yoffset >= 0`
+guard; the fix applies it to the outer loop as well.
+
+## Phase 6: This tree (v7.3.6)
+
+**Step 6.1. Record:** The buggy loop exists in this tree at
+`drivers/gpu/drm/drm_panic.c:576` and has been there since v6.11.
+
+**Step 6.2. Record:** The patch applies cleanly with a 3-line offset.
+
+**Step 6.3. Record:** b537d87d2632c is not an ancestor of HEAD. The
+related long-log-line fix (5a9230cfe7b5d) is present, does not conflict,
+and stays correct with this change.
 
 ## Phase 7: Subsystem
 
-Bluetooth driver for very common laptop Wi-Fi/BT combo chips. Importance
-is IMPORTANT. The driver is actively maintained, with many recent btmtk
-fixes in 7.3.y.
+**Step 7.1. Record:** The code is the DRM panic handler, the graphical
+panic output. Its criticality is IMPORTANT for users who enable the kmsg
+screen.
+
+**Step 7.2. Record:** The subsystem is actively developed and has had a
+steady stream of fixes in 7.3.y.
 
 ## Phase 8: Impact and risk
 
-- **Who is affected:** users of MediaTek MT79xx Bluetooth (USB and
-  SDIO), common in current laptops (Lenovo Legion and others).
-- **Trigger:** firmware-initiated during normal use; frequency varies by
-  firmware and conditions.
-- **Failure mode:** a spurious error-level dmesg line, plus lost diag
-  data for btmon. Severity LOW-MEDIUM: no crash and no corruption, but
-  widely reported and it misleads debugging.
-- **Risk:** extremely low. One `case` label is added, behaviour is
-  identical to the existing debug handles, and the rest is a comment.
+**Step 8.1. Record:** Users affected are those with `DRM_PANIC` and the
+kmsg panic screen enabled.
+
+**Step 8.2. Record:** The trigger is every kmsg panic screen once the
+log is longer than one screen, which is essentially always. The cost
+grows quadratically with log buffer size. Users cannot trigger it
+without first causing a panic.
+
+**Step 8.3. Record:** The failure mode is a long stall in panic context
+with IRQs off. That delays or stops the flush (the screen stays garbled
+or blank) and delays later dumpers and the reboot. Severity is MEDIUM-
+HIGH for panic-path reliability.
+
+**Step 8.4. Record:** The benefit is moderate. The risk is close to
+zero: one condition, with drawing output unchanged.
 
 ## Phase 9: Synthesis
 
-**For:**
-- Many user reports of the spurious error on popular hardware.
-- Quirk-like hardware handling with a one-line functional change.
-- Tested by the vendor on MT7922.
-- Clean apply; siblings from the same series are already in 7.3.y.
-- It also makes the firmware debug data visible to btmon again.
+**For backporting:**
+- It is a real defect, confirmed by reading printk's O(n) per-call cost.
+- It affects every kmsg panic screen.
+- It is a trivially correct one-liner, reviewed by the subsystem author.
+- It applies cleanly.
+- The sibling fix to the same loop (1ba64…) is already in this tree.
 
-**Against:**
-- Cosmetic in effect: the packet was dropped either way.
-- No stable nomination from the author or maintainer.
-- The comparable Qualcomm fix was not taken into stable.
+**Against backporting:**
+- The kmsg screen is opt-in.
+- There is no reported user crash.
+- The maintainer routed it to drm-misc-next rather than to fixes.
+
+**Unresolved:** I did not measure the real-world stall time.
 
 **Stable rules checklist:**
-1. Obviously correct and tested: PASS (vendor-verified, mirrors the
-   existing cases).
-2. Fixes a real bug that bothers people: PASS (multiple bugzilla
-   reports).
-3. Important issue: FAIL in the strict sense. It's log noise and lost
-   diagnostics, not a crash.
-4. Small and contained: PASS (2 functional lines).
-5. No new features or APIs: PASS.
-6. Applies to the local tree: PASS.
 
-**Exception category:** close to a hardware quirk (a vendor-reserved
-handle filtered for one chip family).
+1. Obviously correct: PASS.
+2. Fixes a real bug: PASS.
+3. Important: PASS (panic output may never be flushed).
+4. Small: PASS (+2/-1).
+5. No new feature: PASS.
+6. Applies: PASS.
 
-**Decision:** borderline. The near-zero risk, the many real user reports
-on common hardware, and the quirk-like nature outweigh the low severity.
+**Exception categories:** none apply.
 
 ## Verification
-
-- [Phase 1] Read the upstream commit 13095bb5ce1f3 message: no Fixes,
-  Reported-by or stable tags.
-- [Phase 2] Diff read: one `case 0x2efd:` in each driver, plus a
-  comment.
-- [Phase 3] `git blame`: the switch statements come from 6dc22ab9f085a
-  and db57b625912ab, both in the tree.
-- [Phase 3] `git log` on both files: sibling patches 78b6abd6c7a75 and
-  8879e3e0a84a8 are already in 7.3.6.
-- [Phase 3] `git describe --contains`: first upstream release is
-  v7.4-rc1.
-- [Phase 3] `git apply --check` on v7.3.6: clean.
-- [Phase 4] `b4 dig -a`: v1 (08-26), v1 1/3 (09-11), v2 1/3 (09-14,
-  applied); v2 changes only the comment.
-- [Phase 4] v1 and v2 thread mboxes: only CI bot replies, no NAKs;
-  patchwork bot confirms the bluetooth-next apply; cover letter says the
-  three patches are independent.
-- [Phase 4] `lei` search found reports of "handle 3837" in bugzilla
-  80791, 220564, 221706/221707 and 222151 and in an MT7925 HFP report.
-- [Phase 5] `hci_acldata_packet` (hci_core.c:3843) and
-  `l2cap_recv_acldata` (l2cap_core.c:7985) confirmed: an unknown handle
-  means free plus `bt_dev_err`.
-- [Phase 5] `hci_recv_diag` and `hci_rx_work` confirmed: copy to
-  monitor, then free.
-- [Phase 5] `btmtk_usb_recv_acl` is wired only for MTK devices
-  (btusb_main.c:4393).
-- [Phase 5] Qualcomm precedent 0b00bee940cb1 is not present in the
-  stable 6.18.y, 6.12.y, 6.6.y or 6.1.y branches.
-- [Phase 6] `git describe HEAD` gives v7.3.6; the code without 0x2efd is
-  present at btmtk.c:1063 and btmtksdio.c:472.
-- UNVERIFIED: exact frequency of the event on any given firmware
-  version. It's based only on user reports, which range from several per
-  minute to roughly every 10 minutes.
-- UNVERIFIED: the "sound interruption" in bugzilla 220564 is not caused
-  by this. One reporter fixed it with a speaker factory reset, and the
-  bugzilla 222151 reporter found the message doesn't correlate with
-  their failures, so the fix is not claimed to fix audio.
+- [Phase 1] Read the full upstream commit b537d87d2632c and its tags
+  (Acked-by Javier, Reviewed-by Jocelyn, no Fixes:).
+- [Phase 2] Read `kmsg_dump_get_buffer()` and `find_first_fitting_seq()`
+  in kernel/printk/printk.c. Each call walks all remaining records
+  twice, which confirms the quadratic waste after the screen fills.
+- [Phase 3] `git blame`: the loop comes from 54034bebb22fd4, which `git
+  describe --contains` places in the drm-next-2024-07-18 merge (v6.11).
+- [Phase 3] `git show 5a9230cfe7b5d`: the long-log-line fix is already
+  in 7.3.6, and upstream it comes after b537.
+- [Phase 3] `git merge-base --is-ancestor`: b537 is not in HEAD. `git
+  describe --contains` gives next-20261020, so it went into v7.4-rc.
+- [Phase 4] `b4 dig -a` found v1 and v2. The thread mbox shows Jocelyn
+  asking for the v2 form, her Reviewed-by, and her plan to apply it to
+  drm-misc-next. No NAKs.
+- [Phase 4] `lei` search of mail addressed to stable found no prior
+  discussion.
+- [Phase 5] Kconfig default for `DRM_PANIC_SCREEN` is "user", so the
+  kmsg screen is opt-in. The only caller is `drm_panic.c:892`.
+- [Phase 6] `git apply --check` succeeds on 7.3.6 (offset 3 lines).
+- UNVERIFIED: how long the stall actually is on real systems with large
+  `log_buf_len`.
 
 **YES**
 
- drivers/bluetooth/btmtk.c     | 8 ++++++++
- drivers/bluetooth/btmtksdio.c | 8 ++++++++
- 2 files changed, 16 insertions(+)
+ drivers/gpu/drm/drm_panic.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/bluetooth/btmtk.c b/drivers/bluetooth/btmtk.c
-index ed53e1d8902ca..3ea0d1ef90168 100644
---- a/drivers/bluetooth/btmtk.c
-+++ b/drivers/bluetooth/btmtk.c
-@@ -1061,6 +1061,13 @@ int btmtk_usb_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
- 	struct btmtk_data *data = hci_get_priv(hdev);
- 	u16 handle = le16_to_cpu(hci_acl_hdr(skb)->handle);
+diff --git a/drivers/gpu/drm/drm_panic.c b/drivers/gpu/drm/drm_panic.c
+index 1dca0b05e9240..d8afb63c2eeab 100644
+--- a/drivers/gpu/drm/drm_panic.c
++++ b/drivers/gpu/drm/drm_panic.c
+@@ -573,7 +573,8 @@ static void draw_panic_screen_kmsg(struct drm_scanout_buffer *sb)
+ 	drm_panic_fill(sb, &r_screen, bg_color);
  
-+	/* The handles below are vendor-reserved values MTK firmware uses to
-+	 * tag out-of-band debug/dump data on the ACL channel rather than a
-+	 * real connection. Each is always sent as a single, complete
-+	 * ACL_START packet, so unlike genuine connection data they never
-+	 * arrive fragmented (e.g. 0x2efd is never followed by an ACL_CONT
-+	 * continuation, 0x1efd).
-+	 */
- 	switch (handle) {
- 	case 0xfc6f:		/* Firmware dump from device */
- 		/* When the firmware hangs, the device can no longer
-@@ -1082,6 +1089,7 @@ int btmtk_usb_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
- 		fallthrough;
- 	case 0x05ff:		/* Firmware debug logging 1 */
- 	case 0x05fe:		/* Firmware debug logging 2 */
-+	case 0x2efd:		/* Firmware debug event */
- 		return hci_recv_diag(hdev, skb);
- 	}
+ 	kmsg_dump_rewind(&iter);
+-	while (kmsg_dump_get_buffer(&iter, false, kmsg_buf, sizeof(kmsg_buf), &kmsg_len)) {
++	while (yoffset >= 0 && kmsg_dump_get_buffer(&iter, false, kmsg_buf,
++	       sizeof(kmsg_buf), &kmsg_len)) {
+ 		char *start;
+ 		char *end;
  
-diff --git a/drivers/bluetooth/btmtksdio.c b/drivers/bluetooth/btmtksdio.c
-index 4d996d18652c0..f7bdaebf660d1 100644
---- a/drivers/bluetooth/btmtksdio.c
-+++ b/drivers/bluetooth/btmtksdio.c
-@@ -469,6 +469,13 @@ static int btmtksdio_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
- 	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
- 	u16 handle = le16_to_cpu(hci_acl_hdr(skb)->handle);
- 
-+	/* The handles below are vendor-reserved values MTK firmware uses to
-+	 * tag out-of-band debug/dump data on the ACL channel rather than a
-+	 * real connection. Each is always sent as a single, complete
-+	 * ACL_START packet, so unlike genuine connection data they never
-+	 * arrive fragmented (e.g. 0x2efd is never followed by an ACL_CONT
-+	 * continuation, 0x1efd).
-+	 */
- 	switch (handle) {
- 	case 0xfc6f:
- 		/* Firmware dump from device: when the firmware hangs, the
-@@ -478,6 +485,7 @@ static int btmtksdio_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
- 		fallthrough;
- 	case 0x05ff:
- 	case 0x05fe:
-+	case 0x2efd:		/* Firmware debug event */
- 		/* Firmware debug logging */
- 		return hci_recv_diag(hdev, skb);
- 	}
 -- 
 2.53.0
 
