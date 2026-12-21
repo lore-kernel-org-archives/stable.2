@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873831;
-	b=O8s79b7BLdOKbrKpcNtCpeLPO+9AW7Y4cn2uW1vwi67YqUquFG+f7LvCSTMrenuMe6Sb
-	 3LIm0eQoryyaAl6KIBtWMbpcjV8oXKXyEIgfvSsL7qX2b6hjKHYphNTij1+u95w0z1YUE
-	 MlACdE8EmKUmgnfX9mq2pmvQ1ev8dipMqVZ4NOR9k18JY2PolzD/heIicrSrsfBj7XBBT
-	 4154FEVwabbpPQEh04S8gWi3yRzdRHF+kfqd2jkImOUfuqD1gFZLG6y0E5JpY2PLlrKH5
-	 6/wLnedFZvdiqXbXGsfqrPuGlDw7RdvN++lekxV9Joe1WEGCt5pqN1tE777EHGQHFeA==
+	t=1797873822;
+	b=I1Nc0iidrmg9rekDQDX6zIJW/fIEn03jZHp8ZsBErnlVGcbTn8Ldu5VgDwgpE138IrF9
+	 CUDbzu0ImWnO9+MGuJyySiRRNVgLQ/PZxDmPz9J1UZL03BWAaR7WEJ4wtZ9/8YTj1BhX1
+	 g56zlEEe8hmZYFWtzKy9F1H1+f1ffEjeVGnGNsYmus0X3bFeWvOIX0fTyQ7D6tPNM6Sii
+	 i0P2T7scvyhmzGXdvg59atfvB/exj8q8ruvZt0JXsFLtFU1FMsIKL6FFfJ4z1KGVsn/BG
+	 ryv5mGVwWWi/ZkFhl1g957EYlojeVpd1YMcMlevTPVjGM0ZBX8kZhP+upqp4HLQLwIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873822;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=XG216PvwYCyRbGlhTZb77GGcBtjlNzOj918/qSWxGIM=;
-	b=LGjUm2SM4lDN2VwW/mFon315Md+5U9bgYg6OBMpHNGeo/IDqhgzLzU9AskWjUzjFK+Gl
-	 3FiJExYuU2JHYIHGxAQbsvw4WAxuu7jas27gq7p41iO2JEULbopUQgGgZsPLle3SZw7CZ
-	 E4fCQBMElH/oDRoqSha76KFbigUI6tsdvit7Cdh4ZcZO9w1fChB1Ujn9dUPuYnh2QNKFR
-	 x46VkgXSgveexwQBgPKIw+ELg24+WKqRTpWbideccyw88P48nZAz5CcQGtBOELbJZsbLj
-	 a0XTsxUivN5AkjHMgjq/Yn4QG/g6vbNFjergfSlbhkUnqu5+vt0mb1dtTZUt4Fd8tfg==
+	bh=O49KjY42cMzxEF+mDK+/jnjuvUE01jOzTvQSILmnMMs=;
+	b=tohq2aPn8WrFK6ddYiXnQkOao+ED2ajqd2bh2lG0sLWACuPXigajYmbRVOj6fRc2t9Gr
+	 eCCIj1MERb1CfCMTCXIrsjDl4yateOeCJTZxO8KmdZx6fs2M2CwEVlqWZgpGYr3itbxiP
+	 lnbQVFnZEb3UC7AguCl0dm0h803UYFc/ZM0vmiRsH89lrcd4zEF2f18EKIcqN9SRWqioS
+	 bmtBvbx5NneqsCZ3kR1tlgsV7dHQZDYuE2FCoPX1CgNiMUBDkzQiUJQDKP2ODbmeIBCmc
+	 qdJcGSzB5QOGvID96AgNaNbYrbTXcZMei/GCm+p5YePDmFF6BsQCm72TVC8pIF3+hsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXsacF3L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5mOsZHr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CFB3606A337;
-	Mon, 21 Dec 2026 17:23:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A22326084258;
+	Mon, 21 Dec 2026 17:23:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXsacF3L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4E6A1F008B4;
-	Mon, 21 Dec 2026 17:23:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5mOsZHr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32AD61F00AC4;
+	Mon, 21 Dec 2026 17:23:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873831;
-	bh=XG216PvwYCyRbGlhTZb77GGcBtjlNzOj918/qSWxGIM=;
+	s=k20260515; t=1797873822;
+	bh=O49KjY42cMzxEF+mDK+/jnjuvUE01jOzTvQSILmnMMs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OXsacF3Lq/oWZ6s0cNSPHWk5w52Foevu6Cq0XJc5P3upsOmSL+LP/kFiwaQDP4oe2
-	 3cYEb6Ukf5C0K8W1Khr7JZ7egtokwilfhg0WkwwrF6cGTOcqsGUJw3OLneEIxwCyda
-	 7ryG1qmbnEc3cW3hl7fELb2e9M2PH5pfqXrh16/i6tDed+r2OxKDqNuWDrV4fJMDaa
-	 ZBBJd7K7NUEbK+Igg6tZ5UjMtnKjmZV/LAwBezQJ7wuUEc4M4cUogwSmmrc4LRJCmI
-	 NG7l1Y8Q9vAnJuGZ57Qsj7+HFX6a91vrDcYaoZN7kimeqo4onu7ln0U0V8O9+YZYA1
-	 mmmnGa9nfxDiw==
+	b=d5mOsZHrkzq3vW6q9SWFiWx7h6K1KPEjriTqVuaT4u2F1H+PaGUBw+giYvTnZH/Cv
+	 i0eLe8WzqHO12SjmYXejshxEScwY3dAy2bSNMs4RNhnMTfaGmPLzR/UNWeGdApHhl6
+	 l96ZOrJDaYwOGPlIRB98jCJEji9xxO4npbeXRkB0wi4zSRh9xUshoqfLkVPMvzL7xT
+	 6utruT3RzZIywHOQv/d35PGweXRxuxeB4CiUSLXj2IO7d6w27q6rLIJovwWTP91Hv9
+	 jcbup7vJjKDupbg1eY5ZiK1IogjOatofzowRmnaPlBmdqpLXd1zCODTwT4GXNcrwk6
+	 mlJXVOvHq8l6A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Tao Zhou <tao.zhou1@amd.com>,
-	Hawking Zhang <Hawking.Zhang@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/ras: set pa base and lfb size for uniras
-Date: Mon, 21 Dec 2026 11:54:20 -0500
-Message-ID: <20261221171316.1184659-345-sashal@kernel.org>
+	corbet@lwn.net,
+	jiri@nvidia.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] devlink: fix the enum behind DEVLINK_ATTR_RELOAD_LIMITS
+Date: Mon, 21 Dec 2026 11:54:15 -0500
+Message-ID: <20261221171316.1184659-340-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,392 +74,346 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tao Zhou <tao.zhou1@amd.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 9a94a53ba0706a5c7a0abcaa4a15a9d3944829fd ]
+[ Upstream commit 6c53effab88df871c5196b4f026cdac6943283e2 ]
 
-Avoid hardcode, get the parameters from amdgpu(retire SOCKET_LFB_SIZE
-macro).
-For the algorithms of ras address conversion and get_die_id,
-not only pa, (pa + pa_base) is also needed.
+DEVLINK_ATTR_RELOAD_LIMITS carries enum devlink_reload_limit, the spec
+says enum devlink_reload_action. The two are unrelated, and have
+a different set of values (bits 1, 2 vs bits 0, 1).
 
-Signed-off-by: Tao Zhou <tao.zhou1@amd.com>
-Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+AFAICT this is a cosmetic change - both DEVLINK_RELOAD_LIMIT_UNSPEC
+and the out of bounds bit 2 will be rejected either way because drivers
+don't declare them as supported. User will see either a policy
+validation failure or "Requested limit is not supported by the driver".
+
+While at it annotate the right enum for reload-stats-limit
+
+Link: https://patch.msgid.link/20260915161341.1053476-2-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The UMC v12 RAS address conversion in this 7.3.6 tree still treats every
-socket as 192GB of HBM and ignores the node’s hive physical-address
-base. That mis-maps ECC bad pages on GPUs whose framebuffer is not
-192GB, and on multi-GPU XGMI nodes. The patch replaces those constants
-with the sizes the rest of amdgpu already uses, and it applies to the
-code that is in this tree.
+**Backport `6c53effab88df` to the checked-out v7.3.6 tree.** The current
+kernel rejects the documented `devlink dev reload DEV action fw_activate
+limit no_reset` request before the driver sees it. iproute2 sends
+selector `0x3` and value `0x2`. In a focused test using v7.3.6’s own
+validator, that request returned `-EINVAL` with the current policy and
+passed with the candidate. This restores an existing administrative
+operation on supporting devices. [iproute2 request encoder](https://gith
+ub.com/iproute2/iproute2/blob/v6.12.0/devlink/devlink.c#L2476-L2483) ·
+[Kernel reload documentation](/home/sasha/linux-
+cve/Documentation/networking/devlink/devlink-reload.rst:49) · [Bitfield
+validator](/home/sasha/linux-cve/lib/nlattr.c:66)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-**Record:** [drm/amd/ras] [set] Replace the hardcoded per-socket
-framebuffer size with the device’s PA base and local framebuffer size
-for unified RAS address conversion.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `devlink`. Action `fix`. The stated intent is
+to associate `DEVLINK_ATTR_RELOAD_LIMITS` with the reload-limit enum. |
+| 1.2 Tags | The complete trailers are `Link:
+https://patch.msgid.link/20260915161341.1053476-2-kuba@kernel.org` and
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. |
+| 1.3 Body | The author identifies the wrong enum and expects only a
+difference in where unsupported values are rejected. The body also
+mentions annotating the statistics attribute. It gives no affected
+version, crash trace, or user report. |
+| 1.4 Hidden impact | The body considers which **value** bits drivers
+support. Netlink also validates the **selector** independently. iproute2
+sets selector bit 0 while leaving value bit 0 clear. That distinction
+explains the failure of a valid request. |
 
-Tags present:
-- Signed-off-by: Tao Zhou <tao.zhou1@amd.com> (author)
-- Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
-- Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-- No Fixes:, Reported-by:, Tested-by:, Cc: stable, or Link:. Absence of
-  those tags is expected for this review.
+### Phase 2 — Diff
 
-The body says the 192GB `SOCKET_LFB_SIZE` macro must go, and that RAS
-address conversion and `get_die_id` need `(pa + pa_base)`, not `pa`
-alone. The failure mode is a wrong system physical address and a wrong
-die id when replaying legacy EEPROM bad-page records. No stack trace or
-version range is given.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `Documentation/netlink/specs/devlink.yaml` changes by
++14/−1 and `net/devlink/netlink_gen.c` by +1/−1. Total +15/−2. The only
+changed C object is the static policy table `devlink_reload_nl_policy`.
+|
+| 2.2 Hunks | The first YAML hunk defines `reload-limit` with `unspec=0`
+and `no-reset=1`. The second assigns that enum to the request bitfield.
+The third assigns it to the `u8` statistics field. The generated C hunk
+changes the request mask from `0x6` to `0x3`. |
+| 2.3 Mechanism | Request-validation logic error. For selector `0x3`,
+the existing check evaluates `0x3 & ~0x6` to `0x1` and returns
+`-EINVAL`. With mask `0x3`, validation passes and the handler extracts
+`0x2 & 0x3 = 0x2`, selecting `NO_RESET` alone. |
+| 2.4 Quality | The new mask matches `DEVLINK_RELOAD_LIMITS_VALID_MASK`
+in the local UAPI. The compatibility risk is specific: a client sending
+undefined selector bit 2 alongside a valid value can now receive
+`-EINVAL`. The statistics annotation also changes how schema-aware tools
+can display the existing `u8`. [UAPI definition](/home/sasha/linux-
+cve/include/uapi/linux/devlink.h:370) |
 
-This is a bug fix written as “avoid the hardcode.” Wrong PA or die id
-retires the wrong HBM page.
+### Phase 3 — Git history
 
-## Phase 2: Diff
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `f2f9dd164db079` introduced both the wrong YAML enum and
+generated mask `6`. Its parent used the UAPI mask in the handwritten
+policy. `cebe7306073d4` removed the old small-ops table. The generated
+reload policy was in use by v6.7-rc1, and both commits are ancestors of
+local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
+Inspection of the blame-identified commit shows the error arose when
+devlink commands were described for generated split operations. |
+| 3.3 File history | Recent changes include devlink index support,
+resource dumping, and nested-device descriptions. The candidate is the
+first patch in its series and needs none of those other series patches
+to correct this mask. |
+| 3.4 Author | `MAINTAINERS` lists Jakub Kicinski as a general
+networking maintainer and Jiri Pirko as the devlink maintainer. Path-
+limited author history also shows Kicinski maintaining this
+specification, including its nested-device descriptions. |
+| 3.5 Prerequisites | The local tree already has the UAPI enum,
+`bitfield32` generator support, reload handler, and statistics field.
+Applying the candidate by itself and regenerating the C policy confirmed
+it is standalone. |
 
-**Record:** Six files, about +30/−13. Functions touched:
-`ras_umc_eeprom_rec2nps_addr_legacy`, `ras_umc_hw_init`,
-`umc_v12_0_ma2pa`, `umc_v12_0_get_die_id`,
-`amdgpu_ras_mgr_init_umc_config`. Internal structs `ras_umc_config`,
-`ras_umc`, and the `get_die_id` function pointer. Single-subsystem,
-surgical.
+### Phase 4 — Mailing-list research
 
-Before, `umc_v12_0_ma2pa` adds and subtracts `socket_id * 0x3000000000`
-(192GB) around the channel hash, and NPS2/4/8 section offsets are
-fractions of that same constant. `umc_v12_0_get_die_id` XORs bits of the
-node-local PA only. After, both use `pa_base` (`physical_node_id *
-node_segment_size`) and the NPS offsets use `lfb_size` from
-`adev->gmc.xgmi.node_segment_size`. The function pointer gains a
-`ras_core` argument so `get_die_id` can see `pa_base`.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID.
+It found v1 1/8 on September 10 and v2 1/9 on September 15, 2026. For
+this patch, v2 added the commit-message sentence about statistics. In v2
+review, Sashiko identified the full-selector failure and suggested a
+`Fixes:` tag. Kicinski replied that bit 1 was the only practically
+useful limit. The iproute2 encoder confirms the selected value is bit 1
+**and** the selector includes bit 0. [v1](https://lore.kernel.org/netdev
+/20260910200312.2665792-2-kuba@kernel.org/) · [v2](https://lore.kernel.o
+rg/netdev/20260915161341.1053476-2-kuba@kernel.org/) · [Author’s reply](
+https://lore.kernel.org/netdev/20260917181926.5bb21a6b@kernel.org/) |
+| 4.2 Reviewers | `b4 dig -w` confirmed that netdev, Jiri Pirko,
+networking maintainers, and driver contributors were included. The
+retrieved discussion contains automated review and the author’s
+response. It establishes neither an independent human test nor a formal
+NAK. |
+| 4.3 Bug report | The commit link leads to the patch submission. The
+selector issue was raised in review. I found no independent field report
+or affected-user count. |
+| 4.4 Series | The other v2 patches concern port, nested-device, region,
+line-card, padding, and rate attributes. The local application and
+regeneration checks succeeded with patch 1 alone. [Series cover letter](
+https://lore.kernel.org/netdev/20260915161341.1053476-1-
+kuba@kernel.org/) |
+| 4.5 Stable discussion | The reviewer explicitly raised stable-backport
+implications on netdev. The successful stable-list search returned
+unrelated results, and narrower archive queries encountered server
+errors. A separate stable-list request remains unverified. [Review messa
+ge](https://lore.kernel.org/netdev/178958611873.22033.170375096187910352
+32@kernel.org/) |
 
-**Record:** Logic/correctness fix. The channel-hash comment already says
-the hash is computed on the absolute address. The absolute offset was a
-fixed 192GB times `socket_id`. The die-id hash (bits 12, 13, 20, 27, 28,
-34, 41, 42) was missing that base. One implementation and one caller of
-`get_die_id` are both updated. No new userspace API. Regression risk is
-limited to NPS2/4/8 driver-side conversion if `node_segment_size` is
-still 0 (XGMI LFB not programmed); NPS1 and a zero `pa_base` match
-today’s socket-0 behavior. The value is the same one
-`amdgpu_xgmi_get_relative_phy_addr()` already uses for hive PAs.
+### Phase 5 — Code semantics
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 5.1 Affected code | No function body changes. `DEVLINK_CMD_RELOAD`
+references the modified `devlink_reload_nl_policy` table and dispatches
+to `devlink_nl_reload_doit()`. [Operation
+registration](/home/sasha/linux-cve/net/devlink/netlink_gen.c:992) |
+| 5.2 Callers | Generic Netlink parses the request attributes before
+invoking the operation’s `pre_doit` and `doit` callbacks. A policy
+failure returns immediately. [Dispatch](/home/sasha/linux-
+cve/net/netlink/genetlink.c:1092) |
+| 5.3 Callees | `validate_nla_bitfield32()` checks selector, value, and
+their consistency. Once parsing succeeds, `devlink_nl_reload_doit()`
+checks the selected limit, driver support, and action/limit combination
+before calling `devlink_reload()`. Statistics use
+`devlink_reload_stat_put()` to emit the limit as `u8`. [Reload
+handler](/home/sasha/linux-cve/net/devlink/dev.c:520) · [Statistics
+encoder](/home/sasha/linux-cve/net/devlink/dev.c:58) |
+| 5.4 Reachability | iproute2 parses `no_reset`, constructs
+`DEVLINK_CMD_RELOAD`, and emits the full UAPI selector. The command
+requires `CAP_NET_ADMIN`. Both mlx5 and bnxt implement a firmware live-
+patch path for `FW_ACTIVATE` with `NO_RESET`. [Permission
+check](/home/sasha/linux-cve/net/netlink/genetlink.c:1182) ·
+[mlx5](/home/sasha/linux-
+cve/drivers/net/ethernet/mellanox/mlx5/core/devlink.c:228) ·
+[bnxt](/home/sasha/linux-
+cve/drivers/net/ethernet/broadcom/bnxt/bnxt_devlink.c:468) |
+| 5.5 Sibling patterns | The flash-overwrite bitfield already uses its
+own enum and generated mask. The reload-actions-performed field
+correctly uses `reload-action`. The mismatch identified here is on
+`reload-limits`. |
 
-**Record:** `SOCKET_LFB_SIZE` and the `ma2pa` offset were introduced by
-`8bd7fe95a4990` (“drm/amd/ras: Add umc v12_0 ras functions”, YiPeng
-Chai, 2025-03-17, committed 2025-10-13). `umc_v12_0_get_die_id` was
-added by `220b9c3ad727b` (Tao Zhou, 2026-07-27, committed 2026-08-06)
-and is an ancestor of HEAD. Both commits are in this tree. There is no
-Fixes: tag. Recent history on these files is the uniras UMC v12 series
-by the same author (`220b9c3ad727b`, `bbda86fdf2e4f`, `2844ade998974`).
-This patch is a follow-up to that series, not patch N of a set, and it
-does not need a later commit. Tao Zhou is the UMC v12 RAS author;
-Hawking Zhang reviewed it.
+### Phase 6 — Local applicability
 
-`amdgpu_xgmi_get_relative_phy_addr()` and `gmc.xgmi.node_segment_size`
-already exist. `ras_umc_get_ip_func()` binds this code to UMC 12.0 and
-12.5 only. The patch stands alone on this tree.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe --exact-match HEAD` returned `v7.3.6`,
+commit `1a0388846138e`. Its YAML assigns `reload-action` to `reload-
+limits`, and the compiled-source policy still specifies `6`. [Local
+YAML](/home/sasha/linux-
+cve/Documentation/netlink/specs/devlink.yaml:776) · [Local
+policy](/home/sasha/linux-cve/net/devlink/netlink_gen.c:337) |
+| 6.2 Application | `git apply --check` passed for both files. I also
+applied the unmodified patch to temporary copies of the local files and
+regenerated the policy with this checkout’s YNL generator. The output
+matched the patched C file byte for byte. |
+| 6.3 Equivalent fixes | Path-limited history and direct inspection
+found no equivalent correction. The old mask is active in the registered
+reload operation. |
 
-## Phase 4: Mailing list
+### Phase 7 — Subsystem
 
-**Record:** Submitted to amd-gfx on 2026-08-10 by Tao Zhou. Hawking
-Zhang replied the same day with Reviewed-by and no comments or NAKs. It
-was a single patch (30 insertions, 13 deletions), not a multi-version
-series. Alex Deucher included it in the drm-next-7.4 pull on 2026-09-10,
-next to a separate EEPROM `hw_init` fix that is not a prerequisite.
-linux-yocto-dev records the commit on 2026-08-25, after the 7.3 RAS
-renames that are already in this tree. No stable nomination and no
-objection turned up. `b4 dig` could not be run because the commit is not
-in this checkout. lore.kernel.org returned 403; the thread content came
-from the amd-gfx archive mirror and the 7.4 pull message.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** — devlink is the networking device-
+management interface. This failure is confined to a privileged reload
+operation with an explicit limit. |
+| 7.2 Activity | The latest 20 local `net/devlink/` changes include
+active work on reload, regions, parameters, and rate management. The
+mask itself still blames to the original generated-policy change. |
 
-## Phase 5: Call paths
+### Phase 8 — Impact and risk
 
-**Record:** Modified functions are `umc_v12_0_ma2pa`,
-`umc_v12_0_get_die_id`, `ras_umc_hw_init`,
-`ras_umc_eeprom_rec2nps_addr_legacy`, `amdgpu_ras_mgr_init_umc_config`.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Administrators using iproute2 to request no-reset
+firmware activation on supporting devices. The local mlx5 and bnxt
+implementations establish concrete hardware paths. |
+| 8.2 Trigger | An authorized request with `action fw_activate limit
+no_reset`. The policy rejection is deterministic for iproute2’s encoding
+and occurs before hardware state matters. |
+| 8.3 Severity | **MEDIUM** — the kernel blocks a documented maintenance
+operation that lets an administrator require activation without reset or
+link flap. The observed failure is `-EINVAL` during validation. |
+| 8.4 Trade-off | **High benefit for affected users, low regression
+risk.** The patch restores the documented operation and confines
+stricter validation to an undefined selector bit. Passing validation
+still leaves firmware and device-specific checks in force. |
 
-`umc_v12_0_ma2pa` is reached from `ras_umc_ma2pa()` only when the RAS
-trusted application does not support `QUERY_ADDRESS`
-(`ras_psp_check_supported_cmd()` is true only if the TA was preloaded).
-Callers are bank-to-EEPROM conversion during ECC retirement and EEPROM
-record replay. `get_die_id` runs for legacy EEPROM records (no saved
-NPS, no channel-index v2), which the in-tree comment limits to NPS1, 16
-UMCs, HBM. `amdgpu_ras_mgr_lookup_bad_pages_in_a_row()` is called from
-address-validity checks used by error injection. Uniras itself is
-enabled only for MP0 13.0.6, 13.0.12, and 13.0.14
-(`amdgpu_ras_mgr_sw_init`). No second `get_die_id` implementation
-exists. The only config writer is `amdgpu_ras_mgr_init_umc_config()`.
+### Phase 9 — Synthesis
 
-## Phase 6: This tree
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For** — an established client sends the rejected
+encoding, two local drivers implement the operation, the focused test
+confirms the failure and correction, and the patch applies cleanly.
+**Against** — clients using undefined selector bit 2 can lose previously
+accepted behavior, and schema-aware statistics output can change.
+**Unresolved** — field prevalence, independent hardware testing, and
+separate stable-list discussion. |
+| 9.2 Stable rules | **1 PASS** — UAPI agreement, six validator cases,
+and byte-identical regeneration. **2 PASS** — a real iproute2 command is
+affected. **3 PASS** — a supported no-reset maintenance operation is
+blocked, a functional regression of medium severity. **4 PASS** — +15/−2
+across one spec and its generated policy. **5 PASS** — the UAPI already
+defines the operation and enum. **6 PASS** — clean application to
+v7.3.6. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9) |
+| 9.3 Exceptions | No exception is needed. The documentation change
+accompanies a verified runtime fix. |
+| 9.4 Decision basis | Restoring the established userspace request
+warrants the small, independently applicable correction on this
+checkout. |
 
-**Record:** HEAD is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`). `SOCKET_LFB_SIZE` is still `0x3000000000ULL` in
-`ras_umc_v12_0.h`, and `get_die_id` still takes only `(mca_addr, pa)`.
-The bug is present. The pre-change lines match this checkout, and the
-helpers the patch calls are already here, so it should apply cleanly.
-Nothing else in this tree replaces the hardcode (`git log -S
-SOCKET_LFB_SIZE` on the RAS and UMC v12 files finds only
-`8bd7fe95a4990`).
+### Verification
 
-## Phase 7: Subsystem
-
-**Record:** `drivers/gpu/drm/amd/ras/` plus the amdgpu RAS manager.
-Important for users of AMD datacenter GPUs with UMC 12 and uniras,
-peripheral for everyone else. The subsystem is under active development
-in this release; the buggy hardcode has been there since the UMC v12 RAS
-code was added, and the missing `pa_base` in `get_die_id` landed in 7.3
-itself.
-
-## Phase 8: Impact and risk
-
-**Record:** Driver-specific. Trigger is an ECC event, bad-page
-retirement, or replay of a legacy bad-page EEPROM on an uniras UMC
-12.0/12.5 GPU, especially when HBM size is not 192GB or the GPU is not
-XGMI node 0. Not an unprivileged syscall attack. Hardware ECC and root-
-only injection reach it.
-
-Failure mode: the retired physical page and, for legacy records, the die
-id are wrong, so a bad HBM page stays in use or a good page is offlined.
-That is GPU memory data corruption, severity HIGH. It is not a kernel
-oops.
-
-Benefit is high for those GPUs and low for everyone else. Risk is low:
-small, internal, reviewed by the RAS maintainer. The residual risk is
-NPS2/4/8 driver-side math if `node_segment_size` was never filled in
-(`gfxhub_v1_2_get_xgmi_info()` sets it only when `PF_MAX_REGION != 0` or
-the GPU is connected to the CPU). In that case `pa_base` is 0, which
-matches a socket-0 hash, and NPS1 does not use `lfb_size`.
-
-## Phase 9: Synthesis
-
-For backporting: the wrong constant is in this tree; `get_die_id`
-without `pa_base` was added in this tree; wrong retirement addresses
-corrupt GPU memory results; the change is small and internal; Hawking
-Zhang reviewed it and it shipped in 7.4; required helpers already exist.
-
-Against: no crash report or syzbot hit; the message says “avoid
-hardcode”; a zero `node_segment_size` changes NPS2/4/8 offsets versus
-the old 192GB constant when the TA is not preloaded; only uniras
-MI300-class parts hit the path.
-
-Stable checklist:
-1. Obviously correct and tested: PASS. Straight substitution of the
-   constant with the driver’s existing hive PA base and LFB size;
-   maintainer Reviewed-by.
-2. Fixes a real bug: PASS. Address conversion and die id use the wrong
-   base and size.
-3. Important: PASS. Wrong ECC page retirement on HBM (data integrity),
-   severity HIGH.
-4. Small and contained: PASS. About 30 lines, one driver, no UAPI.
-5. No new features or APIs: PASS. Internal struct fields and an internal
-   function-pointer argument.
-6. Applies to this tree: PASS. Pre-image matches v7.3.6.
-
-Not a device-ID, quirk, DT, build, or documentation exception. It
-qualifies as a normal bug fix.
-
-This should be backported to 7.3.6. It corrects ECC bad-page addresses
-for the UMC v12 uniras path that this tree already ships.
-
-Verification:
-- [Phase 1] Parsed subject and body; tags are author SOB, Hawking Zhang
-  Reviewed-by, Alex Deucher SOB; no Fixes/Reported-by/Cc stable
-- [Phase 2] Diff matches the six RAS files; `SOCKET_LFB_SIZE` is
-  `0x3000000000ULL`; `get_die_id` has one definition and one caller
-- [Phase 2] Channel hash uses PA bits 19–21, 26–28, 33–35, 40–42, 47
-  (`UMC_V12_0_CHANNEL_HASH_*`), so a non-192GB base changes the hash
-- [Phase 3] `git blame`: hardcode from `8bd7fe95a4990`; `get_die_id`
-  from `220b9c3ad727b`; both `git merge-base --is-ancestor` of HEAD
-  succeed
-- [Phase 3] `amdgpu_xgmi_get_relative_phy_addr()` returns `addr +
-  physical_node_id * node_segment_size` (amdgpu_xgmi.c)
-- [Phase 4] amd-gfx submission 2026-08-10, Reviewed-by Hawking Zhang the
-  same day, no NAK; included in drm-next-7.4 pull 2026-09-10
-- [Phase 4] lore.kernel.org fetch returned 403; `b4 dig` not run (commit
-  is not in this checkout)
-- [Phase 5] `ras_umc_ma2pa` uses driver `ma2pa` only when TA
-  `QUERY_ADDRESS` is unsupported; uniras gated on MP0 13.0.6/12/14; UMC
-  ops only for IP 12.0 and 12.5
-- [Phase 5] `gfxhub_v1_2_get_xgmi_info()` stores `node_segment_size`
-  only if `max_region` or `connected_to_cpu`
-- [Phase 6] `git describe HEAD` is v7.3.6; `SOCKET_LFB_SIZE` still
-  present; no later fix in this tree
-- [Phase 8] Failure mode is wrong HBM page retirement, not a kernel oops
-- UNVERIFIED: exact HBM size per MP0 13.0.12/13.0.14 SKU was not
-  confirmed from this tree; the 192GB comment is the only in-tree size
-  claim
+- **Phase 1.** Matched the supplied subject against path-limited
+  upstream history and read the full commit body and trailers with `git
+  show`.
+- **Phase 2.** Inspected `git diff`, `--numstat`, both UAPI enums, and
+  the generated policy. Confirmed four logical hunks, two files, and one
+  changed C initializer.
+- **Phase 3.** Ran line-limited `git blame`, inspected the introducing
+  commit and its parent, checked ancestry with `git merge-base --is-
+  ancestor`, and read path-limited file, author, and policy history.
+  This identifies the generated mask’s origin and the removal of the
+  handwritten policy.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants.
+  Read the archived v1 feedback, v2 thread, author response, and series
+  cover. Direct web access failed and some archive requests returned
+  HTTP 403/503. The retrieved mbox established the review discussion.
+  The stable-list results were inconclusive.
+- **Phase 5.** Traced registration, permission checking, attribute
+  parsing, handler dispatch, statistics encoding, and driver callbacks
+  in the checkout. Cross-checked the request construction against
+  iproute2’s released source and bundled UAPI header. [iproute2 encoder]
+  (https://github.com/iproute2/iproute2/blob/v6.12.0/devlink/devlink.c#L
+  2476-L2483) · [iproute2 UAPI header](https://github.com/iproute2/iprou
+  te2/blob/v6.12.0/include/uapi/linux/devlink.h#L362-L373)
+- **Phase 6.** Confirmed the exact release by Git tag and Makefile,
+  checked clean application, regenerated the C file from the patched
+  local YAML, and compared it byte for byte. The tracked files were
+  unchanged by the investigation.
+- **Phase 7.** Checked `MAINTAINERS`, devlink’s Kconfig entry, and the
+  latest 20 commits scoped to `net/devlink/`.
+- **Phase 8.** Compiled the checkout’s `validate_nla_bitfield32()` in a
+  focused harness. For `(selector, value) = (3, 2)`, the result changed
+  from `-22` to `0`. `(2, 2)` passed both policies, and `(6, 2)` changed
+  from `0` to `-22`, confirming the compatibility trade-off. All six
+  assertions passed. End-to-end firmware activation on physical hardware
+  was unverified.
+- **Phase 9.** Compared the verified operation failure, diff size, test
+  results, and local applicability against
+  `Documentation/process/stable-kernel-rules.rst`. The decision rests on
+  the userspace regression and its tested policy correction.
 
 **YES**
 
- drivers/gpu/drm/amd/ras/core/ras.h            |  4 ++++
- drivers/gpu/drm/amd/ras/core/ras_umc.c        |  7 +++++--
- drivers/gpu/drm/amd/ras/core/ras_umc.h        |  7 ++++++-
- drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c  | 20 ++++++++++++-------
- drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h  |  3 ---
- .../gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c  |  2 ++
- 6 files changed, 30 insertions(+), 13 deletions(-)
+ Documentation/netlink/specs/devlink.yaml | 15 ++++++++++++++-
+ net/devlink/netlink_gen.c                |  2 +-
+ 2 files changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/ras/core/ras.h b/drivers/gpu/drm/amd/ras/core/ras.h
-index b4e40d7cc0e05..ea01944b08904 100644
---- a/drivers/gpu/drm/amd/ras/core/ras.h
-+++ b/drivers/gpu/drm/amd/ras/core/ras.h
-@@ -280,6 +280,10 @@ struct ras_psp_config {
- struct ras_umc_config {
- 	uint32_t umc_vram_type;
- 	uint32_t num_umc;
-+	/* this node's base in the hive PA space: physical_node_id * lfb_size */
-+	uint64_t pa_base;
-+	/* local frame buffer size */
-+	uint64_t lfb_size;
- };
- 
- struct ras_eeprom_config {
-diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc.c b/drivers/gpu/drm/amd/ras/core/ras_umc.c
-index 95a98b411fc79..2dc1c0b6ac496 100644
---- a/drivers/gpu/drm/amd/ras/core/ras_umc.c
-+++ b/drivers/gpu/drm/amd/ras/core/ras_umc.c
-@@ -411,8 +411,9 @@ static int ras_umc_eeprom_rec2nps_addr_legacy(struct ras_core_context *ras_core,
- 	 * only ever existed on NPS1 systems)
- 	 */
- 	if (ras_core->ras_umc.ip_func && ras_core->ras_umc.ip_func->get_die_id) {
--		die_id = ras_core->ras_umc.ip_func->get_die_id(record->address,
--			RAS_PFN_TO_ADDR(EEPROM_RECORD_UMC_ADDR_PFN(record)));
-+		die_id = ras_core->ras_umc.ip_func->get_die_id(ras_core,
-+				record->address,
-+				RAS_PFN_TO_ADDR(EEPROM_RECORD_UMC_ADDR_PFN(record)));
- 	} else {
- 		RAS_DEV_ERR(ras_core->dev, "get_die_id is not supported!\n");
- 		return -EOPNOTSUPP;
-@@ -855,6 +856,8 @@ int ras_umc_hw_init(struct ras_core_context *ras_core)
- 			ras_umc->umc_vram_type);
- 		return -ENODATA;
- 	}
-+	ras_umc->pa_base = ras_core->config->umc_cfg.pa_base;
-+	ras_umc->lfb_size = ras_core->config->umc_cfg.lfb_size;
- 
- 	ras_umc->umc_ip_version = ras_core->config->umc_ip_version;
- 	ras_umc->ip_func = ras_umc_get_ip_func(ras_core, ras_umc->umc_ip_version);
-diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc.h b/drivers/gpu/drm/amd/ras/core/ras_umc.h
-index af76de70ddd1d..63b6c4210964a 100644
---- a/drivers/gpu/drm/amd/ras/core/ras_umc.h
-+++ b/drivers/gpu/drm/amd/ras/core/ras_umc.h
-@@ -139,7 +139,8 @@ struct ras_umc_ip_func {
- 		uint32_t nps);
- 	uint64_t (*nps_pa_to_row_pa)(struct ras_core_context *ras_core,
- 		uint64_t pa, enum umc_memory_partition_mode nps, bool zero_pfn_ok);
--	uint32_t (*get_die_id)(uint64_t mca_addr, uint64_t pa);
-+	uint32_t (*get_die_id)(struct ras_core_context *ras_core,
-+		uint64_t mca_addr, uint64_t pa);
- };
- 
- struct eeprom_store_record {
-@@ -168,6 +169,10 @@ struct ras_umc {
- 	u32 umc_ip_version;
- 	u32 umc_vram_type;
- 	u32 num_umc;
-+	/* this node's base in the hive PA space: physical_node_id * lfb_size */
-+	u64 pa_base;
-+	/* local frame buffer size */
-+	u64 lfb_size;
- 	const struct ras_umc_ip_func *ip_func;
- 	struct radix_tree_root root;
- 	struct mutex  tree_lock;
-diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c b/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c
-index ccdbc5c4bab1a..4bf993325a3f6 100644
---- a/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c
-+++ b/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c
-@@ -243,6 +243,8 @@ static int umc_v12_0_ma2pa(struct ras_core_context *ras_core,
- 	uint32_t socket_id = addr_in->socket_id;
- 	uint32_t channel_index;
- 	uint64_t err_addr = addr_in->err_addr;
-+	uint64_t pa_base = ras_core->ras_umc.pa_base;
-+	uint64_t lfb_size = ras_core->ras_umc.lfb_size;
- 
- 	if (node_inst != UMC_INV_AID_NODE) {
- 		if (ch_inst >= UMC_V12_0_CHANNEL_INSTANCE_NUM ||
-@@ -318,11 +320,11 @@ static int umc_v12_0_ma2pa(struct ras_core_context *ras_core,
- 		OFFSET_IN_256B_BLOCK(na);
- 
- 	/* calc channel hash based on absolute address */
--	soc_pa += socket_id * SOCKET_LFB_SIZE;
-+	soc_pa += pa_base;
- 	/* the umc channel bits are not original values, they are hashed */
- 	UMC_V12_0_SET_CHANNEL_HASH(channel_index, soc_pa);
- 	/* restore pa */
--	soc_pa -= socket_id * SOCKET_LFB_SIZE;
-+	soc_pa -= pa_base;
- 
- 	/* get some channel bits from na_nps directly and
- 	 * add nps section offset
-@@ -330,16 +332,16 @@ static int umc_v12_0_ma2pa(struct ras_core_context *ras_core,
- 	if (nps == UMC_MEMORY_PARTITION_MODE_NPS2) {
- 		soc_pa &= ~(0x1ULL << UMC_V12_0_PA_CH5_BIT);
- 		soc_pa |= ((na_nps & 0x100) << 5);
--		soc_pa += (node_inst >> 1) * (SOCKET_LFB_SIZE >> 1);
-+		soc_pa += (node_inst >> 1) * (lfb_size >> 1);
- 	} else if (nps == UMC_MEMORY_PARTITION_MODE_NPS4) {
- 		soc_pa &= ~(0x3ULL << UMC_V12_0_PA_CH4_BIT);
- 		soc_pa |= ((na_nps & 0x300) << 4);
--		soc_pa += node_inst * (SOCKET_LFB_SIZE >> 2);
-+		soc_pa += node_inst * (lfb_size >> 2);
- 	} else if (nps == UMC_MEMORY_PARTITION_MODE_NPS8) {
- 		soc_pa &= ~(0x7ULL << UMC_V12_0_PA_CH4_BIT);
- 		soc_pa |= ((na_nps & 0x700) << 4);
--		soc_pa += node_inst * (SOCKET_LFB_SIZE >> 2) +
--			(channel_index >> 4) * (SOCKET_LFB_SIZE >> 3);
-+		soc_pa += node_inst * (lfb_size >> 2) +
-+			(channel_index >> 4) * (lfb_size >> 3);
- 	}
- 
- 	addr_out->pa = soc_pa;
-@@ -496,10 +498,14 @@ static void umc_v12_0_mca_ipid_parse(struct ras_core_context *ras_core, uint64_t
-  * umc number: 16
-  * hbm type: UMC_VRAM_TYPE_HBM
-  */
--static uint32_t umc_v12_0_get_die_id(uint64_t mca_addr, uint64_t pa)
-+static uint32_t umc_v12_0_get_die_id(struct ras_core_context *ras_core,
-+		uint64_t mca_addr, uint64_t pa)
- {
- 	uint32_t die = 0;
- 
-+	/* use absolute PA */
-+	pa += ras_core->ras_umc.pa_base;
-+
- 	/* we only calculate die id for nps1 mode(save_nps == ch_idx_v2 == 0) */
- 	die += (((pa >> 12) & 0x1ULL) ^
- 			((pa >> 20) & 0x1ULL) ^
-diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h b/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h
-index 034da843a0086..6bddb8d94d43b 100644
---- a/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h
-+++ b/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h
-@@ -302,9 +302,6 @@
- #define UMC_V12_0_TOTAL_CHANNEL_NUM \
- 	(UMC_V12_0_AID_NUM_MAX * UMC_V12_0_UMC_INSTANCE_NUM * UMC_V12_0_CHANNEL_INSTANCE_NUM)
- 
--/* one device has 192GB HBM */
--#define SOCKET_LFB_SIZE   0x3000000000ULL
--
- extern const struct ras_umc_ip_func ras_umc_func_v12_0;
- 
- int ras_umc_get_badpage_count(struct ras_core_context *ras_core);
-diff --git a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c
-index e039249b41afe..77daa4e5103db 100644
---- a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c
-+++ b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c
-@@ -285,6 +285,8 @@ static int amdgpu_ras_mgr_init_umc_config(struct amdgpu_device *adev,
- 
- 	umc_cfg->umc_vram_type = adev->gmc.vram_type;
- 	umc_cfg->num_umc = adev->gmc.num_umc;
-+	umc_cfg->lfb_size = adev->gmc.xgmi.node_segment_size;
-+	umc_cfg->pa_base = amdgpu_xgmi_get_relative_phy_addr(adev, 0x0ULL);
- 
- 	return 0;
- }
+diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
+index 31667f43b8488..5a01304ef9715 100644
+--- a/Documentation/netlink/specs/devlink.yaml
++++ b/Documentation/netlink/specs/devlink.yaml
+@@ -174,6 +174,18 @@ definitions:
+         value: 1
+       -
+         name: fw-activate
++  -
++    type: enum
++    name: reload-limit
++    entries:
++      -
++        name: unspec
++        doc: no constraints
++      -
++        name: no-reset
++        doc: >-
++          No reset allowed, no down time allowed, no link flap and no
++          configuration is lost.
+   -
+     type: enum
+     name: param-cmode
+@@ -775,7 +787,7 @@ attribute-sets:
+       -
+         name: reload-limits
+         type: bitfield32
+-        enum: reload-action
++        enum: reload-limit
+         enum-as-flags: true
+       -
+         name: dev-stats
+@@ -793,6 +805,7 @@ attribute-sets:
+       -
+         name: reload-stats-limit
+         type: u8
++        enum: reload-limit
+       -
+         name: reload-stats-value
+         type: u32
+diff --git a/net/devlink/netlink_gen.c b/net/devlink/netlink_gen.c
+index dec00133178d1..30f01901b5877 100644
+--- a/net/devlink/netlink_gen.c
++++ b/net/devlink/netlink_gen.c
+@@ -334,7 +334,7 @@ static const struct nla_policy devlink_reload_nl_policy[DEVLINK_ATTR_INDEX + 1]
+ 	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
+ 	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
+ 	[DEVLINK_ATTR_RELOAD_ACTION] = NLA_POLICY_RANGE(NLA_U8, 1, 2),
+-	[DEVLINK_ATTR_RELOAD_LIMITS] = NLA_POLICY_BITFIELD32(6),
++	[DEVLINK_ATTR_RELOAD_LIMITS] = NLA_POLICY_BITFIELD32(3),
+ 	[DEVLINK_ATTR_NETNS_PID] = { .type = NLA_U32, },
+ 	[DEVLINK_ATTR_NETNS_FD] = { .type = NLA_U32, },
+ 	[DEVLINK_ATTR_NETNS_ID] = { .type = NLA_U32, },
 -- 
 2.53.0
 
