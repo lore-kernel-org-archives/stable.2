@@ -1,96 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863389;
-	b=CxzbXNquyGtkKA7+HNqZ2BwBIHBCUAEt8Ox1co6lu8DoBjjxQcn0C6b7W0sVq7SMpq4L
-	 6nc9iCAdkIB0L+rjBhj9exbJciS97RdkGI0kDEn8o4yHVpMWdKmauJ/r3KnqkOoihoJhv
-	 v6WtEPxjTIj2cn5UjdEJqFYkNLiN8mQr4pYn0w1Gat7NHu7Sy9aXMgWLMy7JQUaDu/PMt
-	 EifOlyNoporUGND3ElRMhgCPxurM/y1jR39H+p1glu5l4EvsyzVqwXvFblgmReeeFOzli
-	 +WyI71rvglBGBAJ/t/UdMwdicysD3TpYNpeDlxLZ/Ved5DpD8UG5FpPV5imMXbxSztw==
+	t=1797863785;
+	b=F/w2+KLpnMRGMYbg0xTo1SdwB13r9vFDxwf40qgF+L1h7mI4MQ4N7EOkbacj/E35qszN
+	 NRwdW2dp7TA6tWZc/yhd/wRVpgVCKP+VgkbQptJDuC60EgtoPsrH0noxlxFKkiyJl+ao6
+	 4zJ6loyikesgmCQ/C2rG5UIpe+j5TbbKprgZ1LQdDXS6cMPA5vLAbDNIlVFKR4Is9RAEI
+	 kBlB/HE9bmRZ0O3AsQHB1eG6OnDdfX5gUhB1dF6o5UIuX0QqliVKhdu5Uo7uAdDwnYzcU
+	 lFt03t7xz2tu53ZqZiDaHgIv+FUKbN9Xw6ZK2W5ow3dtoD0J6SudLlNEOobUMEwELxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863389;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863785;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cZv2sTcBesc4qeTi/r2L+dxoxsvk/ZARSyjR1qhDO2M=;
-	b=KCt+ml4j2AvB8/ZUdJJmAZJj5J7Dh4a9HP5U3/TSNaJGXOygXYcMLYAUn5Vm8cfheYRm
-	 euY36j7dbfHbvK072dhnz6LZzFPKOb3bHfBc6Vlnr9UjoDucwpZIZIfvLIiMCWEgHVbjV
-	 lwzFmXgE3hmyUFSSU2bvcc4EfDy+x728O+jCyyt7XIr/BcpRscNWMgkGgz8Yl0wlyg9UO
-	 W1gg2lXRhCqNWI94dHRDjht3WwTYsPPfLTkCOFWSw5Z9NWcbHdGdk0ACegeTiNMLSh3x3
-	 j8DM5MikgrJTjtLpAAFwSpQqQR4HseBuTCBsV71l5ritpht7rI6cHTZGjeN4uGIPSaw==
+	bh=e3DYnlp7zJGtR77fM9CeEEBunW09vG1aIWbHDexj7/c=;
+	b=qX93S3LlSFqJuZOvKVtRulxEqYZnzdk9ToOeQ6bEVMEfAi9fhXxUI2L/dJi7h+2hfGik
+	 THnE6FzUP+fkVN6GcSPTnPne9nG3RPeTzcVlQmAnSmWdtYXzey0iy8HxAcCKALFM+hD6Z
+	 /pXH83LjM82UOWvHcBrjVQ5N24rc25KG8LTxKS6GPMIzCzC4SlfeTRKFnYN/hO065obW0
+	 gRlSWA8zBWq2Sl03+F+TvedD3vRz6g4oAsWY0DJAA4nB70dpPO7PpTEcrK0qzTto9TrF7
+	 LsnF9ZDpd7Yhysd9H6XA6+Zb3sBYND7wPGUhUNYElvGIHfBoiM14FgKUhXGOBH1q+Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TSzcRS+n;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DpC9ZwTn;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D24EA606A333
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 14:29:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D24EA606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2E4A606A333
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 14:36:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2E4A606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TSzcRS+n
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b5f0fe6f68so809114a91.2
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 06:29:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DpC9ZwTn
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce3ef8368d2so155904a12.0
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 06:36:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797863388; x=1798468188; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797863784; x=1798468584; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cZv2sTcBesc4qeTi/r2L+dxoxsvk/ZARSyjR1qhDO2M=;
-        b=TSzcRS+na+7MI2VltGWWEGowJ7HN6gwop/dVFOP/vnbbz1DDXLXNeKGgHXh3u87HUx
-         kknWZ81rg51OVYVBQheXqN5aExuYMWJFfes8iiOQsGO5Qi7lV8Ksl2mXGutq9L5nfA9j
-         DHOzhWG8yrdRlwQ7lr901y8lwNz/ySnxYrd2+8Wax4/OTdeQmdxMfYMteryi4b89ZQfY
-         5QcUg/c6WlSYZC7QRQX1SHFXpa93N7yAHSdw9SnaMRkQdDOc7GiYsKzppd5a0tfsmU7W
-         vXG/zb+UserTJrq6FBtQVQXp8S52Gz9mnOz3J0YN1eFpUl5UffkAc8c1qrohPda3NakN
-         4vVw==
+        bh=e3DYnlp7zJGtR77fM9CeEEBunW09vG1aIWbHDexj7/c=;
+        b=DpC9ZwTnvuUCmmudcPeBuJKkF0AAA7Ptji7U2OxaZp+UtCgefrtLR1YqRFU0Yl2A3K
+         PLXnQHku+8X++dKnblbV8f+FIEu/XooXEYsQbBaYpLUbUMUtdFC7clDNVEcRzc+OELPU
+         hY9CfTJ9qnckChoK4jtQP1/PDb3dHUD+9m5AhRgIvrEv+wth4MBSwEkGb/5l2rYg4jrt
+         woPJdli45I5vubWNUrdgs1PAoXho+brK/WTSFu2fxxGzwpWZToGojLLLEZ/N18DGBA0d
+         UnwdI7DmBsPZH3hxGOPw1sdq3K2zoYdTmh59Mhrmm4PhklU6vkpY/y19JNM4uQ6f6Zvf
+         opCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797863388; x=1798468188;
+        d=1e100.net; s=20260707; t=1797863784; x=1798468584;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cZv2sTcBesc4qeTi/r2L+dxoxsvk/ZARSyjR1qhDO2M=;
-        b=SmWzOb2q7+fAFSkuMQCEXNGI6zKkG4LhZ6JZNyUs8mHlEx1XW5ueIvXi87F1vbwgow
-         KtlOQ3CBe/LKgdMVzTN/0P8TcCRYv/KmVXqwVy13AZKShTQv/2VCfRB+lYTR3NpHjABy
-         v39V3ozOYue/XeTYyp/hk0lowSJ4QWFwodb+qootPaNFXesoUTcnUYC3Wur2+q20mkBv
-         5/6WheahOhIWELMV7kEgIArckastYPhlAUkTx7isHa2v8MzMqiF0jeaK6N7Jve6TPGMo
-         mNN0Cc7V5sZHQNtbXl9oLVyQ2lsvo2np3/A+cwGhrFmRJjk1h+34bWUJK1fiPMnMJh4V
-         r/qA==
-X-Forwarded-Encrypted: i=1; AL+hErHv+Gd3947W/vCP7ZoYdmAkCig8rgA4PfIb3HH1GFBvsomQSWJltTuSIfHqiZ3i01HILFl8jGs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGooeXeatuiMaEO8OLEkeecuFqfuWlKvNSxWPiz+MCqFObzkuHM
-	1gl1bV4rf24cZxDnBCeK0B5XHqXrnwudTqr3QtzW3K9rO1wqdIeltTd7Iad/EQ==
-X-Gm-Gg: AZFdTZeU0n1msHpurOQkmNEbAqk6gemzxLG75RCHOAqdWrZjnIhORmIBmvVGDFiFIb7
-	TcdeZxSRw6usNyPNjdhqkVRzqMHC6V8tA7YrTh9/DTJ4BArGAf3LnUC/hOegzlRZy8hP8o4wrgK
-	YJRcL0FhCQYEILYTxU8EhoOLgnWcg3L+IAotb6jX43do6p/cN8NctVQwNstagPYCUG8uPXnFPKr
-	Ke9JH8kAWexTNXp6g7q6fEx0RWh3TUV9D4PLDs5QKZTW31Zz3BqLmqsBOQcAHjAfnqQy9nsLe9G
-	e2X5jNfKw1Z/22BDbjaTrkjztEytJpOVXQ2IaedTl+xVlO5WIXG2iZhifvx0b8ZxI/0SkALadmK
-	ma2il2EfayX8wV7dv0KMmody8LJoPamQmLxPcAN0Ai0yIopRBHIlYIGhO+XKm9wJdWlnpaOW0GZ
-	RLWiWcgXcn/CafVuWVOj4inGdYs2guLRO//owhOj+dhyAhrJJptBvtnrq9lUqbZ/9n/elqdEV9E
-	qGYlGYgbY3+XsvSOeE/vFfHz3OfLhDqK6JJrxp5CtlkGRIU5yS8IVUEo/Q1MicCqDgh9svIxfMz
-	+37Su5VPZgAdnC7Qw9Osg4VE6wj/o2WFp0vo2y9fxDWeimTinsXep3qzpWdq9ogw+0/loK+WMXD
-	VHBUYFjCkd6W81nC7yngxtrN5Zz4AhyLoRT20
-X-Received: by 2002:a17:90b:4c49:b0:3b9:a80e:6c45 with SMTP id 98e67ed59e1d1-3b9b3c4f62fmr9721047a91.5.1797863387690;
-        Mon, 21 Dec 2026 06:29:47 -0800 (PST)
-Received: from lima-ssd (60-198-96-189.dynamic.tfn.net.tw. [60.198.96.189])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b0932a87sm11945034a91.16.2026.12.21.06.29.45
+        bh=e3DYnlp7zJGtR77fM9CeEEBunW09vG1aIWbHDexj7/c=;
+        b=nKjaZtPP0/U6bpeaLOPGPNVsYkTRj58FrTib66A6zBsnEy9uFYUUYL0/+T+EED6Z7b
+         1nAXODQgd+26G049OyaBGXZeyx8ujOICwKx/TTDA/gDSYnispbC95NsA1F2WEH2znsO9
+         mXfa9NXPgxb6urI2BWM+thSPyLuD4zfLe6IJpPl8Nb2NGPZMF70PAm3DfWEEO7lmVALP
+         /dkmWMsSG0l2xhnkAjkvr3f/uoG4wQe41kxUbpj2jJqJtFO7DQ2i7y9VjUSyJiZJV2RV
+         TAs1lFXzUb1j1a5YPmbShWX5kL9ZbormNDnihoarq4DMhVLNqkeV5S9Xzm77eSyQ8/rg
+         biWw==
+X-Forwarded-Encrypted: i=1; AL+hErGIOU187lVVjo0IsgL71k9FIkPX2owheGAXEL1aJvS80KmQL057KCMWKqtlDwZALmtp/LIYo4E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbP01/kNR6NUwH6xbg2UG0iNjqEaT+KdBQ3FVstUk14G5dig6S
+	beK2DUw3OJ+Vf3OaO4bI8YjeBAMdFBr9+AAXcAl9POYvcuB0CG8f7wIYyMGi9yZvaBk=
+X-Gm-Gg: AZFdTZccf76lRPA5V8RC772J24Ah3BknWotEhegdmfv7Q0BBsHYPeomIlr1bAyPMt1M
+	t9VtSsb+KlIvR7yI7ha5uqBBvwoSKIqyC9U5F9HKO7x+4+j6RiH/2ZQewn+YqYdhTRIwA52U6sU
+	+0JTyIc5rclyFl7+qKdbH6knXfIFkPDG491w3ROLz5pObSKx5g+FItvhIKWTpPL5UlhyOB7GlZ7
+	l88V3P8jluWn4eaCYu2b/CNfaos5YKEAdmFQnlg/5ZMU6fkkr0T21ZjTleDtGdk4/hgtmGuUWDP
+	2QiG0LKDGFbkaC9Ll3QVOLjprihYzZxkVXXb+WFjH9llpo6UvEik+Fbts5yzyzvF0ZV+8sptIQA
+	ch/b4vqq6qXNd/r9N+9EvnIpiciW3tRaMOzmaFQ8qAEM81OiO8dlTxSv7qrX7MzOwejBm2Q3D0F
+	poL0bc+bagDAETek78fO7D3O361V5ZeUXJhuVC42yqRAmxR28xM0fiJw/mGG/RyN0gpoEFnBHZB
+	BY5NTPBd0IHlTfpD8DzP8c46cW811uZiYUBN0a9rTtR4r5nNcCzOvkGwL6z8R6jUx6HhAy6UBDe
+	ya66KKYR2ge86c9CtqoVARrWBmuJzB48aaXF5D2/pyUBsV+KyUGMMsI5sZeTjFEm8O5fb2p1nTS
+	vpJdCvGaVF/y4nQ5E7trVrmh6JU3icL0bVhzTcOehz9fnU6QmyjafHF3YKos/0UvZPoEtWQNgut
+	IL
+X-Received: by 2002:a17:90a:d005:b0:3bb:7e99:a198 with SMTP id 98e67ed59e1d1-3bbada0db41mr124993a91.32.1797863783849;
+        Mon, 21 Dec 2026 06:36:23 -0800 (PST)
+Received: from Dangel ([119.67.6.144])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b43a6fsm12831987a91.12.2026.12.21.06.36.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 06:29:47 -0800 (PST)
-From: Chung-Wei Lan <zwwe1f@gmail.com>
-To: David Sterba <dsterba@suse.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org,
+        Mon, 21 Dec 2026 06:36:23 -0800 (PST)
+From: Hyeonwoo So <sid753855@gmail.com>
+To: ms@dev.tdt.de
+Cc: linux-x25@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Hyeonwoo So <sid753855@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] affs: keep the file system type flags on remount
-Date: Mon, 21 Dec 2026 22:29:15 +0800
-Message-ID: <20261221142916.6723-2-zwwe1f@gmail.com>
+Subject: [PATCH 1/2] lapb: orphan skbs in lapb_data_request to prevent UAF
+Date: Mon, 21 Dec 2026 23:34:03 +0900
+Message-ID: <20261221143411.1737-2-sid753855@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221142916.6723-1-zwwe1f@gmail.com>
-References: <20261221142916.6723-1-zwwe1f@gmail.com>
+In-Reply-To: <20261221143411.1737-1-sid753855@gmail.com>
+References: <20261221143411.1737-1-sid753855@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,118 +103,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-affs_fill_super() sets SF_OFS, SF_INTL and SF_MUFS in sbi->s_flags from
-the file system type in the boot block, but affs_reconfigure() replaces
-sbi->s_flags with the options of the remount.  After any remount:
+When X.25 sends data through LAPB, lapb_kick() places the original
+skb (with sock_wfree destructor) in the ack_queue while transmitting
+a copy.  If the sending socket is closed before the LAPB acknowledgment
+arrives, lapb_frames_acked() frees the queued skb, triggering
+sock_wfree() -> sock_def_write_space() on an already-freed socket,
+causing a slab-use-after-free in sock_inode_cache.
 
-- On OFS, inodes read or created from then on get the FFS address space
-  operations.  A file written before the remount reads back with the
-  24-byte header of each data block in its data.  A file written after
-  it is stored without those headers, so it reads back wrong after the
-  next mount.
-- On the international types, names hash with the plain toupper():
-  names with lowercase Latin-1 letters (0xe0 to 0xfe) are not found any
-  more, and new ones go into a hash chain where the next mount does not
-  look for them.
-- On the MultiUser types, unless the remount passes mufs again, files
-  that root owns on the disk show up as owned by 65535, and files that
-  root creates are stored as owned by 0.  mount(8) passes mufs again,
-  as /proc/mounts shows it; mount(2) without options does not.
+Orphan the skb before queueing it in LAPB so that the protocol-agnostic
+LAPB layer does not hold socket references through skb destructors.
 
-Keep the flags that the file system type sets in their own field, and
-set them again on remount.
-
-Sashiko noted that a remount clears SF_OFS while reviewing an affs
-patch of mine [1].
-
-[1] https://lore.kernel.org/r/sashiko-outbox-277314@kernel.org
+This was found with AI assistance and reproduced on v7.4.0-rc6+ with
+KASAN enabled.
 
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
+Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
 ---
- fs/affs/affs.h  |  1 +
- fs/affs/super.c | 22 ++++++++++++----------
- 2 files changed, 13 insertions(+), 10 deletions(-)
+ net/lapb/lapb_iface.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/fs/affs/affs.h b/fs/affs/affs.h
-index 64c5bae92fa3..d65f9dee9137 100644
---- a/fs/affs/affs.h
-+++ b/fs/affs/affs.h
-@@ -86,6 +86,7 @@ struct affs_sb_info {
- 	u32 s_root_block;		/* FFS root block number. */
- 	int s_hashsize;			/* Size of hash table. */
- 	unsigned long s_flags;		/* See below. */
-+	unsigned long s_type_flags;	/* s_flags set by the fs type */
- 	kuid_t s_uid;			/* uid to override */
- 	kgid_t s_gid;			/* gid to override */
- 	umode_t s_mode;			/* mode to override */
-diff --git a/fs/affs/super.c b/fs/affs/super.c
-index 0957af26652d..4cdd0e850c63 100644
---- a/fs/affs/super.c
-+++ b/fs/affs/super.c
-@@ -444,32 +444,32 @@ static int affs_fill_super(struct super_block *sb, struct fs_context *fc)
- 	case MUFS_FS:
- 	case MUFS_INTLFFS:
- 	case MUFS_DCFFS:
--		affs_set_opt(sbi->s_flags, SF_MUFS);
-+		affs_set_opt(sbi->s_type_flags, SF_MUFS);
- 		fallthrough;
- 	case FS_INTLFFS:
- 	case FS_DCFFS:
--		affs_set_opt(sbi->s_flags, SF_INTL);
-+		affs_set_opt(sbi->s_type_flags, SF_INTL);
- 		break;
- 	case MUFS_FFS:
--		affs_set_opt(sbi->s_flags, SF_MUFS);
-+		affs_set_opt(sbi->s_type_flags, SF_MUFS);
- 		break;
- 	case FS_FFS:
- 		break;
- 	case MUFS_OFS:
--		affs_set_opt(sbi->s_flags, SF_MUFS);
-+		affs_set_opt(sbi->s_type_flags, SF_MUFS);
- 		fallthrough;
- 	case FS_OFS:
--		affs_set_opt(sbi->s_flags, SF_OFS);
-+		affs_set_opt(sbi->s_type_flags, SF_OFS);
- 		sb->s_flags |= SB_NOEXEC;
- 		break;
- 	case MUFS_DCOFS:
- 	case MUFS_INTLOFS:
--		affs_set_opt(sbi->s_flags, SF_MUFS);
-+		affs_set_opt(sbi->s_type_flags, SF_MUFS);
- 		fallthrough;
- 	case FS_DCOFS:
- 	case FS_INTLOFS:
--		affs_set_opt(sbi->s_flags, SF_INTL);
--		affs_set_opt(sbi->s_flags, SF_OFS);
-+		affs_set_opt(sbi->s_type_flags, SF_INTL);
-+		affs_set_opt(sbi->s_type_flags, SF_OFS);
- 		sb->s_flags |= SB_NOEXEC;
- 		break;
- 	default:
-@@ -477,6 +477,7 @@ static int affs_fill_super(struct super_block *sb, struct fs_context *fc)
- 		       sb->s_id, chksum);
- 		return -EINVAL;
- 	}
-+	sbi->s_flags |= sbi->s_type_flags;
+diff --git a/net/lapb/lapb_iface.c b/net/lapb/lapb_iface.c
+index 670e0859a3e..6153219a551 100644
+--- a/net/lapb/lapb_iface.c
++++ b/net/lapb/lapb_iface.c
+@@ -378,6 +378,13 @@ int lapb_data_request(struct net_device *dev, struct sk_buff *skb)
+ 	if (lapb->state != LAPB_STATE_3 && lapb->state != LAPB_STATE_4)
+ 		goto out_put;
  
- 	if (affs_test_opt(ctx->mount_flags, SF_VERBOSE)) {
- 		u8 len = AFFS_ROOT_TAIL(sb, root_bh)->disk_name[0];
-@@ -534,9 +535,10 @@ static int affs_reconfigure(struct fs_context *fc)
- 
- 	/*
- 	 * NB: Historically, only mount_flags, mode, uid, gic, prefix,
--	 * and volume are accepted during remount.
-+	 * and volume are accepted during remount.  The flags that
-+	 * affs_fill_super() set from the file system type stay.
- 	 */
--	sbi->s_flags = ctx->mount_flags;
-+	sbi->s_flags = ctx->mount_flags | sbi->s_type_flags;
- 	sbi->s_mode  = ctx->mode;
- 	sbi->s_uid   = ctx->uid;
- 	sbi->s_gid   = ctx->gid;
++	/*
++	 * Orphan the skb so that its destructor (e.g., sock_wfree) is not
++	 * called when LAPB frees acknowledged frames in lapb_frames_acked().
++	 * Without this, the socket may be freed before the LAPB ack arrives,
++	 * leading to a use-after-free in sock_def_write_space().
++	 */
++	skb_orphan(skb);
+ 	skb_queue_tail(&lapb->write_queue, skb);
+ 	lapb_kick(lapb);
+ 	rc = LAPB_OK;
 -- 
 2.53.0
 
