@@ -1,98 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797865093;
-	b=A7SMz6R4+kqrkJvkidmDMWjmYT4XvRiTaxQT4IKLZrG3RkIuDczk7fvx7e6+GaIlUH9r
-	 EAZXgh7AIdBThMsx6QZfzoWC8nAyHMscFqrKI1Nq3YPJC7oCwyO7ds3UvOWX08U6RFuab
-	 oPXhwqFclWollI1bkbkCuG9xmUntDU2rZhcKoP309uc4QhH6X3hCHjUEr6fUu4ji5vqdE
-	 HJ68KeTYixizFowbfJ5W/aSrWePSokXFWl7CbQbQ6P87vrGWE0qRetSEwPn27dPVQ4xrV
-	 op7r1UMyibzvxUCPzG8VCQ4cdY3UwhAT9roU2S1Ljr5pBj44IE81Mo52wCUOL2nUZrA==
+	t=1797865109;
+	b=RobqJfSJ8qWD5TspzeDWP6pQoMajrAsTqZwewDG4ptqoJtxHPKwxfFv+RaZUAi7vttjV
+	 IWF9z9J3oXgoVCkp1KmdFiBIjclTLo5kRPbIj9NLpcoTBXPLORDyB/RtZ5shO/K5pmcqO
+	 PMlL7N/yvkwJwZQcOzHSaOh+QI+0RDiFQPUm+aQiaCGtYQJWHoGR7OAxHOF++HdinEq1z
+	 wbI4j3KyJz8BLdXv3cp//HtqYkfVb0FQLAb2j0akJ2uQfIIOAoicscc/BYDXEDgu7uC9p
+	 gozcPKY2iPLhCqYTihAhaxBQ7ZoL/PkKHEg7XkjXtttItnbnyjx+gReSWg94MuoBfSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797865093;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=aFsma3KWkuw2VJNx7Zh1hteUKLnoYTYt5Y/6MY4XUxo=;
-	b=YH3+gVRPMtIzqvgICvNjrqIMt/8uMVXYPPlb21Q/cDow4ngdd+gI9hT7NhU3kEqqrJTC
-	 3C6H5fa0QNqviL9XiACb6RSePKNeAD5y6owMLQeS4Kbrq6kgge4jirb/68no79v70sRpv
-	 y3Mm/8p+IIoRli15oq/0JaTiXHpQ1IrdP4S5pfx7jJMr8PpdjQGD0lXVC4bgy+l6Y0OYp
-	 mRPX2x7OAF7NtsiGmux3QiXfrj9OzpcGA4Eiuq83lLj/WEWIWIVwYqtCPJaLxPIzgGRfF
-	 uUDZfjaXU6yiAdWwRM2eNxi9QpwoVo6dM0xrUZ6EZzoPpJAmxYa1n1x5dtKthCCt6CQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865109;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=2wvfC5so5GudO+5wZjeCH7YVXPsfRzs8RAbMeJcWSQA=;
+	b=U8XLUH2CpPnXcM9OT4OIbOlYaFyV1MadF4eU+pKaF9K0uNMDdND2Gevui6WVRNmkOYqX
+	 kZ2e9mSr46NWcM5NOOUQFPrAwJqvcRDn4TckD44tzIfibXm8rpIIfpNfj9nFHO1w560Ec
+	 6AeSrj6O2A5SryCruepWI15mJFiO8rn2G4QQF34oUbyjxGIjXyreCX4OiaJ1WFwaWgHWu
+	 jtuIiWWec9sqgKKAswEOnskokIHL5ojZmpoRWxLpr5Op/qAu+tXAYkcy1BSrAzfFsvCPb
+	 mHgEe63gL2N6xukBUEIZT7yDj2okO43zvKcTOOnBhz5SX9h3lEKJ3su6Q+ubLecUXLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h3UPMLxv;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f50t7WMs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33699606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 14:58:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33699606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBF71606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 14:58:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h3UPMLxv
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso136557b3a.1
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 06:58:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797865092; x=1798469892; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aFsma3KWkuw2VJNx7Zh1hteUKLnoYTYt5Y/6MY4XUxo=;
-        b=h3UPMLxvLFu3bxyEMKG1zNTUQWpLUA6aGSrhwQYoqjd8vJeZjX5EkxaOE7kXdFTDdM
-         5+9aFmNeqPMA3IBrCBEDs9QoLIblfotmZlE/EVmGagb+tg8a8V++JbxhIMhtJQWynidP
-         F/M4PpBirgIOfw/X6rfLv1F02AeOfFAS8vb2OhzAb4LH4xJ2rPZ6LQM/FCLtF1XbMuVL
-         szQMDHHk74WtLBPfFQk79EqqEy7WFhL78njr2Tn52UM/uOeXGXLjplLi93wCTjeUVlMn
-         vAHectigyEe3VZYNBRe7yHXfbvHesyrxN/Bk8QG+1dJOjnYD8MPCugOv2xBP/S42Qdtk
-         R3wg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797865092; x=1798469892;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aFsma3KWkuw2VJNx7Zh1hteUKLnoYTYt5Y/6MY4XUxo=;
-        b=2CCglRB/ep6LzR7ve6/JPgiAQTwgvYgFTe8LQLbtkKoChTGZ8Dj38NdsbWLP4wb+Mf
-         5KLWquvt7GS3iAPfTAqk6aVP4ECiZDfU0rcGJBAvbFDfo+K9nrliOqOq9Zh77iMKVLcR
-         lLci2gxwzqn97EP511h0EKELaqlemhxwVeZqI90dAkYE8r67IuG65lYGP+6mYByQF9Me
-         RMwE0JDq+ItwBU668f1PossAdVp/4PNYR67Qb8x6CZTJJ2nFtGJEOPSbyVrn67Jii4aw
-         wRfxiM2sc7ER7f5Y6qfwK1i3kAGt1n3GzueYoMw4ZvMtNFkPUYilACCXqK19JgHfRWtf
-         hH4g==
-X-Forwarded-Encrypted: i=1; AL+hErE0ker7PODn8S1mDopUMqPNexYZsXz3X49+fHrpRvDPBmG2er3zfooeXkpQZK6sYrPG8t8EFkI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrvEP1AVE2ZSYtnx+vbVWbtbZFHq4UWly6V5cu89rZXVRHnUGP
-	hFhycJJcQd0GhyEyPBYzH/gKg2/h15vhsdPH/slNZogASL9IIJ84y9RM
-X-Gm-Gg: AZFdTZfPYhsLsCJXDIAF+RrCMyjc/N5Q5he2Yc1NZ/BuMjRraxX+MqdX1Hdd02kBwMV
-	3aRfakJzaFHG/yTLdAElhka3bJnezz48Wdvm1wetHGDfu58CXpTD0qHxHOVtZ8DO2Q6y1jJfY4p
-	kxOQRaVf7NZq6VUvKXPuqx9ul4y/sRAtTvIuygiScgd6sxKprzZOFEmKJImxnLsTn80lWgv8cZb
-	VtoaJmSnzClZ0+t3WpR50MZErab6Dxe3ZZ7nicobFxOQZeEhy3RQNHGEdn9iQG+2XYkiT924ISO
-	hQRCZeYlCATjnN33qu2YeQpzgabIuJklI8QIzEUar97rz/fmoE4pQHZsgjYYZXZjgFZLZEC+FHM
-	D9fqH8OZhOot7K8dQj/GFUzT9aEaQFM4s5v4d81NXxtw2Qi2iGEzGHUyTjbg46xx785GaYhSR4T
-	ntB/5hgxmQr2m18c+OH2mMd7f4aAAv/Ny9VxhvA8aA5f4rjJc2/PRxINg1Teg5VQKLECtuddyNh
-	OPOQyTOjjzA4E8JmO/iVHs6kz5uNw9YXbSgXuxB349QEZoUQmIQzzA7PhQsExRiNbTxrTG2p7+X
-	15lNBLnCYNNzJTC3/iAGPxerKYz0vENIYaX06Vx7t2PyVzApHlHCFCAa3Pq9OXPnHF8FN5cmVi5
-	7aap+arD9VLD6hsAIStY9jl3uG3KmTSmLY2M1wkGITVIIMDdA7vums1CFGLzYeg80ud8u5+cXHy
-	Km
-X-Received: by 2002:a17:90b:4d83:b0:3ac:9669:8461 with SMTP id 98e67ed59e1d1-3bbada251cemr173301a91.15.1797865092445;
-        Mon, 21 Dec 2026 06:58:12 -0800 (PST)
-Received: from Dangel ([119.67.6.144])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a1a0115sm48628905ad.9.2026.12.21.06.58.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 06:58:12 -0800 (PST)
-From: Hyeonwoo So <sid753855@gmail.com>
-To: ms@dev.tdt.de
-Cc: linux-x25@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Hyeonwoo So <sid753855@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 1/1] lapb: orphan skbs in lapb_data_request to prevent UAF
-Date: Mon, 21 Dec 2026 23:57:51 +0900
-Message-ID: <20261221145751.504-2-sid753855@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f50t7WMs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAFD41F000D9;
+	Mon, 21 Dec 2026 14:58:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797865109;
+	bh=2wvfC5so5GudO+5wZjeCH7YVXPsfRzs8RAbMeJcWSQA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=f50t7WMsaAC5+htNHKcBZNrLUcXF794MLQgUdo2zXjVdWBvhq4ZRTjGNLOnrdVzgh
+	 BFb+WxPrBBa2jRu3YLt2SGrO6CJpqG7MbKlgto15CSBXr3AYRJh1TDreJtx4IoNZVi
+	 9Xi4H2euzsf1657l5oP8mhNNjzApVkkCU62aUPdsc2RAhGCeXiH8nr9k7YK5T67CY7
+	 FVhddYKOHynz8nlH9Xc/+V/ooOCAkg1SY9oCm7ndv+VqQ1ihLotPxk0OwZlokUVLvX
+	 Y1XgRj1FNtMJee1Xya7JerkN0Gla5abQzQOfFKWOYNfHMTrN56nuY0NtwzBdS7VnS2
+	 ELql5vjQFQilA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sean Christopherson <seanjc@google.com>,
+	Stefan Teodorescu <fane@google.com>,
+	Kyeongmin Kim <hareh4ru@gmail.com>,
+	Chris Mason <mason@kernel.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] KVM: x86/mmu: Allocate shadow paging metadata under slots_lock, not slots_arch_lock
+Date: Mon, 21 Dec 2026 09:58:27 -0500
+Message-ID: <20261221145726.2961976-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221145751.504-1-sid753855@gmail.com>
-References: <20261221143411.1737-1-sid753855@gmail.com>
- <20261221145751.504-1-sid753855@gmail.com>
+In-Reply-To: <2026122023-mammal-crisply-241f@gregkh>
+References: <2026122023-mammal-crisply-241f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,44 +64,157 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When X.25 sends data through LAPB, lapb_kick() places the original
-skb (with sock_wfree destructor) in the ack_queue while transmitting
-a copy.  If the sending socket is closed before the LAPB acknowledgment
-arrives, lapb_frames_acked() frees the queued skb, triggering
-sock_wfree() -> sock_def_write_space() on an already-freed socket,
-causing a slab-use-after-free in sock_inode_cache.
+From: Sean Christopherson <seanjc@google.com>
 
-Orphan the skb before queueing it in LAPB so that the protocol-agnostic
-LAPB layer does not hold socket references through skb destructors.
+[ Upstream commit b8d5fa9aed0d2d1f497331b827e0ce9f33436401 ]
 
-This was found with AI assistance and reproduced on v7.4.0-rc6+ with
-KASAN enabled.
+Protect on-demand shadow paging metadata allocations, e.g. for rmaps and
+write tracking, with slots_lock, not slots_arch_lock.  Guarding the overall
+slots and individual slot metadata with separate locks is fundamentally
+flawed, as it allows for a race where KVM can allocate metadata for the
+inactive slots.  KVM has papered over that flaw since the very beginning
+(of support for on-demand metadata allocation), by copying the metadata
+from the inactive slot to the new, active slot.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+However, eventual consistency doesn't suffice, as readers can see and use
+the active slots in the window between setting shadow_root_allocated (or
+external_write_tracking_enabled) and copying the metadata to the active
+slot.  If that happens, KVM will hit a NULL pointer dereference due to the
+metadata being invalid.  E.g. if the race is hit by a page fault handler:
+
+  BUG: unable to handle page fault for address: 0000000000007000
+  #PF: supervisor read access in kernel mode
+  #PF: error_code(0x0000) - not-present page
+  PGD 11ecfe067 P4D 12118c067 PUD 12118d067 PMD 0
+  Oops: Oops: 0000 [#1] SMP
+  CPU: 2 UID: 1000 PID: 1069 Comm: null_rmap Not tainted 7.3.0-rc7-5a9bd5177c75d-x86_pre_alloc_meta-lock #5 PREEMPTLAZY
+  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 0.0.0 02/06/2015
+  RIP: 0010:kvm_gfn_is_write_tracked+0x37/0x230 [kvm]
+  Call Trace:
+   <TASK>
+   mmu_try_to_unsync_pages+0x2b/0x3f0 [kvm]
+   make_spte+0x377/0x570 [kvm]
+   kvm_tdp_mmu_map+0x65a/0xa60 [kvm]
+   kvm_tdp_page_fault+0x12f/0x170 [kvm]
+   kvm_mmu_do_page_fault+0x102/0x200 [kvm]
+   kvm_mmu_page_fault+0x84/0x910 [kvm]
+   vt_handle_exit+0x1e/0x50 [kvm_intel]
+   kvm_arch_vcpu_ioctl_run+0x1891/0x23a0 [kvm]
+   kvm_vcpu_ioctl+0x2d4/0xa30 [kvm]
+   __x64_sys_ioctl+0x90/0xd0
+   do_syscall_64+0xc8/0x600
+   entry_SYSCALL_64_after_hwframe+0x4b/0x53
+   </TASK>
+
+Or in the case of external write tracking, as spelled out by Chris:
+
+        KVMGT                   memslot update        vCPU
+        =====                   ==============        ====
+        srcu_read_lock()
+        old = gfn_to_memslot()
+                                activate new
+                                drop slots_arch_lock
+                                synchronize_srcu()
+                                                      take slots_arch_lock
+                                                      allocate new's rmaps
+                                                      set the flag
+        write_lock(&kvm->mmu_lock)
+        kvm_mmu_slot_gfn_write_protect(old)
+          the flag is set
+          rmap_write_protect(&old->arch.rmap[0][idx])
+
+Simply ignoring the missing pointers is not an option, as that would lead
+to all manner of impossible-to-predict behavior.
+
+Forcing page faults to retry, e.g. by bumping the MMU invalidation sequence
+counter, would address the most obvious problem, but wouldn't be a complete
+fix as there multiple paths that query write-tracking without any guards
+beyond holding kvm->srcu (because that is supposed to be _the_ guard).
+
+The only remotely viable alternatively would be copy metadata from the
+inactive slot to the active slot, but that would pile on more complexity
+and hacks, and would require bleeding information across the core memslot
+routines and x86 shadow paging logic.
+
+Lastly, using slots_lock will allow KVM to drops slots_arch_lock entirely.
+
+Fixes: d501f747ef5c ("KVM: x86/mmu: Lazily allocate memslot rmaps")
+Fixes: deae4a10f166 ("KVM: x86: only allocate gfn_track when necessary")
+Reported-by: Stefan Teodorescu <fane@google.com>
+Reported-by: Kyeongmin Kim <hareh4ru@gmail.com>
+Reported-by: Chris Mason <mason@kernel.org>
 Cc: stable@vger.kernel.org
-Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Link: https://patch.msgid.link/20261208000541.76134-3-seanjc@google.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+[ sashal: Moved the mmu_first_shadow_root_alloc(vcpu) call to the start of mmu_alloc_shadow_roots() because __kvm_mmu_prepare_shadow_root() is absent. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/lapb/lapb_iface.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ arch/x86/kvm/mmu/mmu.c | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/net/lapb/lapb_iface.c b/net/lapb/lapb_iface.c
-index 98dc392da44..30ae1b365f0 100644
---- a/net/lapb/lapb_iface.c
-+++ b/net/lapb/lapb_iface.c
-@@ -419,6 +419,13 @@ int lapb_data_request(struct net_device *dev, struct sk_buff *skb)
- 	if (lapb->state != LAPB_STATE_3 && lapb->state != LAPB_STATE_4)
- 		goto out_put;
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index e3edbbf9cfb12..fbce4a1109dcf 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -3641,8 +3641,9 @@ static int mmu_alloc_direct_roots(struct kvm_vcpu *vcpu)
+ 	return r;
+ }
  
-+	/*
-+	 * Orphan the skb so that its destructor (e.g., sock_wfree) is not
-+	 * called when LAPB frees acknowledged frames in lapb_frames_acked().
-+	 * Without this, the socket may be freed before the LAPB ack arrives,
-+	 * leading to a use-after-free in sock_def_write_space().
-+	 */
-+	skb_orphan(skb);
- 	skb_queue_tail(&lapb->write_queue, skb);
- 	lapb_kick(lapb);
- 	rc = LAPB_OK;
+-static int mmu_first_shadow_root_alloc(struct kvm *kvm)
++static int mmu_first_shadow_root_alloc(struct kvm_vcpu *vcpu)
+ {
++	struct kvm *kvm = vcpu->kvm;
+ 	struct kvm_memslots *slots;
+ 	struct kvm_memory_slot *slot;
+ 	int r = 0, i, bkt;
+@@ -3654,7 +3655,12 @@ static int mmu_first_shadow_root_alloc(struct kvm *kvm)
+ 	if (kvm_shadow_root_allocated(kvm))
+ 		return 0;
+ 
+-	mutex_lock(&kvm->slots_arch_lock);
++	kvm_vcpu_srcu_read_unlock(vcpu);
++
++	lockdep_assert_once(!debug_lockdep_rcu_enabled() ||
++			    !srcu_read_lock_held(&kvm->srcu));
++
++	mutex_lock(&kvm->slots_lock);
+ 
+ 	/* Recheck, under the lock, whether this is the first shadow root. */
+ 	if (kvm_shadow_root_allocated(kvm))
+@@ -3698,7 +3704,8 @@ static int mmu_first_shadow_root_alloc(struct kvm *kvm)
+ 	smp_store_release(&kvm->arch.shadow_root_allocated, true);
+ 
+ out_unlock:
+-	mutex_unlock(&kvm->slots_arch_lock);
++	mutex_unlock(&kvm->slots_lock);
++	kvm_vcpu_srcu_read_lock(vcpu);
+ 	return r;
+ }
+ 
+@@ -3710,6 +3717,11 @@ static int mmu_alloc_shadow_roots(struct kvm_vcpu *vcpu)
+ 	int quadrant, i, r;
+ 	hpa_t root;
+ 
++	/* Memslots can change while mmu_first_shadow_root_alloc() drops SRCU. */
++	r = mmu_first_shadow_root_alloc(vcpu);
++	if (r)
++		return r;
++
+ 	root_pgd = kvm_mmu_get_guest_pgd(vcpu, mmu);
+ 	root_gfn = root_pgd >> PAGE_SHIFT;
+ 
+@@ -3731,10 +3743,6 @@ static int mmu_alloc_shadow_roots(struct kvm_vcpu *vcpu)
+ 		}
+ 	}
+ 
+-	r = mmu_first_shadow_root_alloc(vcpu->kvm);
+-	if (r)
+-		return r;
+-
+ 	write_lock(&vcpu->kvm->mmu_lock);
+ 	r = make_mmu_pages_available(vcpu);
+ 	if (r < 0)
 -- 
 2.53.0
 
