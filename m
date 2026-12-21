@@ -1,93 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797849915;
-	b=i7X27fOD7Wny8Q4J3R/rLe7EP7qEv9wPJVybtW5P2Vg+0iEwqEtHQipbPShyVVSOL3te
-	 INJ/6lZ7xKNfmFw6i826I+P/8R/un748giKx+sF+x5Py5Q68v2RZcscRNiZU3/z3uBFHS
-	 14Y3+1pCLyroyVG/B7dbuWejkiOmcB0jLIhKeow6sATcGm8oHsBqwxLF7duDdBqCby0zC
-	 iRap/yieuiIrUHrrMSMqeXef8AAMClWzwEd6C8HoeUqCD+EOag/jVp98HFzsKmMlYLxPI
-	 EiQ5b1oMaiv0Delq+giz7N00JwdLS0D12ixpo3rqwF6Bo2Flx2RIqi7sQxKww/55q4Q==
+	t=1797850238;
+	b=K5slMldQbvz03HcRdDoZANjHxn+MZ4gGov1mpIarmwAWq6YwwR6rhb+GHFsY3Vhu6mWU
+	 Wm7twCE8OhK2Zbcaxt6JM7d+lUttsxnI8/O4z/kT2vvRzwzSZQBq6h5/IerQzHY1Vkwjc
+	 ubVnJqv/ORWlsxjeyIVB6/ZqpIOHasPHjp+y+va7h803mzodOEk5vIhy+VMqOLITtPRbk
+	 y28OVXhLJjZdXRxbcKYCAMSc2yV7diEKg6B8baaY339u+uH6KeoVgMmgIKozgyhAbMJQ7
+	 BDwQwFzlaSIbVfCP4N18QSRTB4kgl/JtW/Y27O1nevZ7DTHtmbCsNSf1lIIBiOyIE0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797849915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850238;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uqUEBbVKrKi3ZWYieE5nGZOFAK/tdLVm8PRp8QWP/l0=;
-	b=lyFeFOc3Ti0VGC82X4aKBb1HwiUY1Buuh6xUKyJTT4eYtm4FWtNHkslSKyDgrOrTR/eL
-	 c7Vw4GZYaaKKnQhvygfoKdixzoFXwWg2kg58m9jIG21Fayr+w7NNs8gjwGoGvpeix/051
-	 kpcM8EYSJeHBUktZ6gR5smqTgTWkY+UcKom5NskCsPslofAVYZUdttB+IL/AoHGHGtWR2
-	 aWuZMKIjgCtMVg2MP5aOu94XsoZ9M5RM33tE9++mLuqPC1Ur+bJcjw+kSKgQ2nVYsgYY/
-	 MjO7Mx0pmukPXWydepZ91sYmVPmXKwCxtEN0UnB41rPiWNo4aQ1+OLPv674JstL2lQA==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=PQD7c52NaCrqQ+NhvYt83qkVkZD//aEYPcb1CZgTl40=;
+	b=AThKzOINXGIAlqDzG4543yOqzICDLYz3+PNodKdW+LwFPvhqsCy6HC3dgZp6X8lzXm1U
+	 TCDk49OTxuqbMeD2BoV49xCHFXwjyplghSeZP68q1Zva3TqokTFLW8okWuXm6HDeDIvZd
+	 SRSlPsbemGJzVCboHjkAGzRKn+5m28yMjvXzLLhQMH2huq7cjUH18Ld1I7FT+2uwIKTHi
+	 zmE7hhkfOJPfGSV3CXNg8w/4qQxuiXrRf16BzSqQVKhddgxLJsckfRC9rvnBW8vcqduuI
+	 5DytDryqSrBj009+8G8HywNOlNazZ2doR3IPGLm0y991HydM+M/+rq5LwHmwOotgMgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aaGfe8DD;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=FUJclJZr;
+	arc=none smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D425606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 10:45:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D425606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC96606A335
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 10:50:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AC96606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aaGfe8DD
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1a6b24b52so2122871a12.3
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 02:45:15 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=FUJclJZr
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6c7f70dd51aso5977674a12.3
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 02:50:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797849915; x=1798454715; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uqUEBbVKrKi3ZWYieE5nGZOFAK/tdLVm8PRp8QWP/l0=;
-        b=aaGfe8DDC/Adc3vguYoG+d3sJ+7t9SYRYKQyrOiW8HIwoTVpntBshfnl9bfevFc+9m
-         ptb0WLrCWI0It9k+FwYT7H+xIOSg0b2y/AR1U3TCZd7LKUKrRjDltAReqa1/FYh4Xcbo
-         Cu39bojJjNColWgHH6aIY/GkcsSY5w7klkG4Zp419oXE7L0DISCPANbeqLu3Q42q9EZb
-         YK1MMBVhC6lD55CuXIwfpj1vjp9o0g02a9n9DH56+ivDZz1YjF77FUYQn0/Nrmg7iOrc
-         tllYg53kcPHGpFFOBkbHveIeBH/6FIdiT+74ydZt6OtcipCv1q5zzBd2DH3hLb9B9hdM
-         AgXg==
+        d=flipper.net; s=google; t=1797850237; x=1798455037; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=PQD7c52NaCrqQ+NhvYt83qkVkZD//aEYPcb1CZgTl40=;
+        b=FUJclJZrR07Djq9VDYVvLE9Byq9b9/r3GDxFf2jLQVEBZdML3/nPU4/oTSmGl/fOGw
+         mD/QqNmVw4Yrb1DZuJXFMziY/2KU1dRwzvi9IaCDOQ6UYfXPabnyzbsVHCo/vIXZ/Qsz
+         lBIFCs7lWuxFJU1CXakvtQYD5kH8xrp0QViv2vi353yF6lUmPzgDOiZHaFoNFvnHaGRy
+         3+BnBw/Aib9cH27WPYl5NoEMXw/Ayr0Y6HBH5jx8AM6rjP9WSx5Jkujghh4u6BXxUZE8
+         U6shJcztQArcdje/djkmq4oQoF/BgsDM9OB9xLA+w/6lp1Cw4v/rI7xRuzffJufee6aL
+         M7ow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797849915; x=1798454715;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uqUEBbVKrKi3ZWYieE5nGZOFAK/tdLVm8PRp8QWP/l0=;
-        b=D89aD8QGB2j4EyhBp01Xb4l65BRZmP7s7c8MqHHSI4VNQSI/wFpWa5QT0W6OokkzR4
-         bnypYQ5lo6x5FiF0+hvfZImTL6K4OHcwrOnYkpozADzgKhgzpEC862KcbKJZqr/ALank
-         GcMI+AkiMvDKfwnzOtIV6q7k/xc/ZJb6iCnF1r/fbc5yw2nLLPTOKTLXNwiWO6MuytKD
-         QvsnlE89SKl5pNhzHPHMGGV2d+61FMkr61lqpufjbJ4TcMr2OTXtsqiNhmmqQyBZvN2w
-         VUS1/CLFu5Ah8xkwZN70ssk2yxDjfF0NXxs7P26g5uZt0+9YwYk5U6fZ8e0LPmeCg2J3
-         HjUA==
-X-Forwarded-Encrypted: i=1; AL+hErFBGfkvY4qkyLfJJSaleVjj8wEbc7+BpCtRsDEUXK3m6cfuU6Y+3V73xE/Kp0zyl0ao11sVT78=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcRuC/KdvgCwIQqJS6V/cQ3YrRYeUo+7nL6VbuhHXgF7ty8EO2
-	28VrASMiwWqPKcyZG6gF220KHQ/GYUJxAuC5XhS/vxvLYLW+s9IV8w6y
-X-Gm-Gg: AZFdTZeTGfqZaTMuYOvSKQ7rMLHToBb2gxYZ3AU52EbCSx+XXdjyu2CwhvMNUhnW3RM
-	BwE7v/Skz65NbSE4PSjrg11AA3df0bYWnRnswpA2JFTYjkTB4LxoHZaOXptUNMmgzz/UpMLC4LO
-	2oKvUNbkIPeGSx6Kt/6os+Yz9b62Ma4U7UIm8QymLQl5PO1j+bUx17zTVUQFTyKfF3DJerscgyB
-	WkNtteaSBWAxDBxGjM8OCezvd/ZKZ1eWAAuasXT9ZS3A7obupPxO7M82cXJUBN5ZuqtPD3Jxlsd
-	N5ODq0UUNQygNiFnxp2Ag4L6NKjCqpoHOY/w4HvSiC3dMgIJj/ei1KD2nvDNJ6TWUc2gpEMkDcE
-	/Fn5Tt0+fxR8FwMASqWcdbX8+ZUJF5/eg7PqgqyJiTjok8oYfzFWymgFU4zv7ZMnSsxajaWSHE7
-	hqL3xODKdsczd0Yd4uv4+oZhWj4r/tbwK8De462tXxkAOb0/CuOZovj6MTgqRBihGgCbwXp+H+G
-	8jd0KnZT8hXRYfjV7EeBWQQvHy+B0Z2XIbosWgByr2YxmRnkFx5LfgpqbNSPuO6SXGIeuiOcVVK
-	AXLnQk2F1u1IDOCD1qW1jjSgztbSnjH25waanV+UzaQ=
-X-Received: by 2002:a05:6a20:4322:b0:425:a4d2:7bcf with SMTP id adf61e73a8af0-42ccfd8937emr6135357637.24.1797849914511;
-        Mon, 21 Dec 2026 02:45:14 -0800 (PST)
-Received: from toolbx ([2404:c0:ba03:be99:cea4:273f:4568:bd79])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d08f7c0sm5488152a12.1.2026.12.21.02.45.12
+        d=1e100.net; s=20260707; t=1797850237; x=1798455037;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PQD7c52NaCrqQ+NhvYt83qkVkZD//aEYPcb1CZgTl40=;
+        b=xW/11AXB1zE2qdpr3R/WppBfCr+rgsVBygMJPCRIJ8xUPD4Bh21HiUnU1aauRj4NXh
+         Czzd38yoj89EiC8k+7ou84usJJvgzhI6kOiHflNHMYBIvf4ZwQj0O/GgjtMDUrwMtSBZ
+         4bWGTAfu3DOSSZSTrBs5G4uIift+3aAmT9iXjivef1vfH9c9BH3/OZCMoerEH2fmXPOm
+         HduKXSuKhNbIZap+rNYBKBrGuKYlJSkoVuKne1us4eL/8w5W6WJvKciDxhSGFhnhhMHH
+         uD/IZunYCRAi8UlGYIo2/164okTm0seDKqXhJuWFGPRBNLs0eFE0RAY3udmozi1HLqmv
+         ougg==
+X-Forwarded-Encrypted: i=1; AL+hErEhEBCekk5yc0asjFtyGgE5zwlgRk1+uJmKbEyaNzJtNwaR+sE7rh0nFGGS9qNffjs3zwpmr1A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGTQCLQ1uH9OnhAxw0eGcSrCZSR8WFoPy+6VgFiIFLeTj9ep/NH
+	inwyKWEDWaugApS3TJs/ZwkjfmztdAw4VNiWscwUI+AKuSw67DaxgH9PFISiOh42YX0=
+X-Gm-Gg: AZFdTZcITbElWGHo6trRH0QQkyLNW+eKAEReZuzYuB+A72S5dwoa7lDz4exVfK9H9dv
+	EJVFrWfOYlIbwCCfxQephQoPtNFI4uQixvptB3sJhCpIfSc71gMznif0022nvHK4p9hTywfg/Be
+	grY4ofWc3DaDb8HepM+9RDoNsKoVrq7cbR/urpB5bKnVUsNXr2fn19EB5ARJ6xvo/8vmb9QaAMg
+	wNR5O3BegCl5dnFy2dzibdYOf805E3Hc293pZbTM/toUqRkhkL/SH8S1Zk9GcQsvCo+w3/QD1Om
+	vMUjytyWZ1uWcw7pOOjaokU/aR/34IRxFObXJ/j9Aru5XiIfyETN2dXv+gSAPYSYchvXny7AbXf
+	Wm7l15SY5PETFCW+Ydi8E+2eE/4h9u86pvQr0Mk31S5nNMRcyGfpV8BIoUKIX+Kn7xNMxbirFIg
+	Zxdj83HrkV89hhgZbLcZXhf0D75uGSuJ17ZlMrsMF2xmLmiW7rUup9Lgv2JP6cYXdPqb1Q9WNUG
+	5wAEFUtivkpEqLdAg/fmPCSWKRLB0qZCcSPVV3QchYK1pwIDsjR6zSbg1JsgS0AmBmAL2tb7hQ5
+	Y8RGdJ2zGjn4WogMxiSmVfgVPF/HuZRpqGKYYyCe8rt7ZQflfLkd5g1irB2LArw8Tp6b8X6M8LZ
+	24hbcxxQt8FtE4a/JpMZgDt+m9lnq/Vh2vDfzohxlF24b5RXgw9rZHw==
+X-Received: by 2002:a05:6402:42c5:b0:6d0:6dbe:d960 with SMTP id 4fb4d7f45d1cf-6d06dbedbf7mr1845616a12.17.1797850236583;
+        Mon, 21 Dec 2026 02:50:36 -0800 (PST)
+Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d02e5279d1sm866941a12.25.2026.12.21.02.50.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 02:45:14 -0800 (PST)
-From: Hafidh Musyafa <j5musyaf@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>
-Cc: linux-usb@vger.kernel.org,
-	usb-storage@lists.one-eyed-alien.net,
-	Hafidh Musyafa <j5musyaf@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] usb: storage: Ignore UAS for Initio INIC-3639 (13fd:3961)
-Date: Mon, 21 Dec 2026 17:43:16 +0700
-Message-ID: <20261221104316.7654-1-j5musyaf@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Mon, 21 Dec 2026 02:50:36 -0800 (PST)
+From: Alexey Charkov <alchark@flipper.net>
+Subject: [PATCH 0/3] drm/display: hdmi: Keep TMDS rates without SCDC at or
+ below 340MHz
+Date: Mon, 21 Dec 2026 14:50:23 +0400
+Message-Id: <20261221-hdmi-scdc-max-rate-v1-0-d0c2a13cb690@flipper.net>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,61 +94,69 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAyA4VcZORtYAgr6KsNDl6Y2Qqc0UwZj7
+ 75Oj9/h/1dwraYOt26Fql9ze00NdOpAcpgeihabgXu+EDNhjsXQJQqWsGANs2LiK6VwHoUpQQv
+ fVZMtv+lw/9s/41NlPk6wbTtq70/7dgAAAA==
+X-Change-ID: 20261221-hdmi-scdc-max-rate-f291fa5bc21f
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Alexey Charkov <alchark@flipper.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1911; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=wDTEyJ/TXQOSrFx7Rsi+h/XxhbQlBkaScVtbApKySv0=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWRrstQum1eiPufMd9EjWu3Hfmbae6m9cnnln+BZ+jSz6
+ /tyYV/1joksDGJcDJZiiixzvy2xnWrEN2uXh8dXmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
+ 0EjHWMeIgYtTAKZ6CjvD/xyXpnuiEQwOJfoeUr7NaklH3jyd9DFfsFU7o+ugr+XGVwz/i+eL8uh
+ FeLLY7+9smpRzdGHOz8COxc9KrCKW8V9d5LOSAwA=
+X-Developer-Key: i=alchark@flipper.net; a=openpgp;
+ fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 
-The Initio INIC-3639 USB 3.0 to SATA bridge (13fd:3961, bcdDevice 2.00)
-does not work reliably with the uas driver when used with an ADATA
-SU900 SSD (SM2258 controller). Plain READ(10) commands time out and the
-host is reset; during early boot the partitions cannot be read and the
-root filesystem is not found:
+Some sinks advertise a Max_TMDS_Character_Rate above 340MHz in their HDMI
+Forum VSDB while leaving SCDC_Present clear. The HDMI state helper then
+accepts rates above 340MHz for them, flags them as needing scrambling,
+and only finds out at enable time that it may not set the sink up for it.
+The source goes on to send an unscrambled signal that the sink can't
+lock to, and the screen stays black.
 
-  sd 0:0:0:0: [sda] tag#13 uas_eh_abort_handler 0 uas-tag 1 inflight: CMD IN
-  sd 0:0:0:0: [sda] tag#13 CDB: Read(10) 28 00 00 00 00 00 00 00 01 00
-  scsi host0: uas_eh_host_reset_handler start
-  usb 2-1: reset SuperSpeed USB device number 2 using xhci_hcd
-  scsi host0: uas_eh_host_reset_handler success
-  sd 0:0:0:0: [sda] tag#5 uas_eh_abort_handler 0 uas-tag 1 inflight: CMD IN
-  sd 0:0:0:0: [sda] tag#5 CDB: Read(10) 28 00 00 00 00 01 00 00 07 00
+One such sink is the Acer V277U, which claims 600MHz. Its preferred
+2560x1440@75Hz mode fits in 296.8MHz at 8 bpc, but the helper picks
+10 bpc at 371MHz instead. On an RK3576 with dw-hdmi-qp this gives:
 
-Booting with usb-storage.quirks=13fd:3961:t (US_FL_NO_ATA_1X) alone is
-not enough, the same aborts and resets still occur. Since even a single
-sector READ(10) of LBA 0 times out, the UAS quirks that only filter
-specific commands do not help here. With usb-storage.quirks=13fd:3961:u
-the device binds to usb-storage and works without errors. A different
-SSD (PNY) worked in the same enclosure, so the failure may depend on the
-attached drive.
+  dwhdmiqp-rockchip 27da0000.hdmi: Failed to enable scrambling: -22
 
-Add an unusual_uas entry with US_FL_IGNORE_UAS, limited to the tested
-bcdDevice 2.00.
+and a black screen.
 
-Cc: stable@vger.kernel.org
-Signed-off-by: Hafidh Musyafa <j5musyaf@gmail.com>
+Patch 1 stops rates above 340MHz from passing mode validation and the
+atomic check when the sink doesn't advertise scrambling, the same way
+nouveau already caps such sinks at 340MHz. Patches 2 and 3 add an EDID
+modelled after the V277U and tests covering both paths. Both tests fail
+without patch 1.
+
+Sashiko flagged this gap on the patch that added scrambler_needed [1].
+
+[1] https://lore.kernel.org/all/20260901193938.547E11F000E9@smtp.kernel.org/
+
 ---
-v2:
-- Limit the entry to bcdDevice 0x0200, the only revision tested
-- Add the timed out READ(10) CDBs and explain why no narrower quirk helps
----
- drivers/usb/storage/unusual_uas.h | 7 +++++++
- 1 file changed, 7 insertions(+)
+Alexey Charkov (3):
+      drm/display: hdmi-state-helper: Reject scrambled rates without sink SCDC
+      drm/tests: edid: Add an EDID with 600MHz TMDS but no SCDC
+      drm/tests: hdmi: Cover sinks advertising high TMDS rates without SCDC
 
-diff --git a/drivers/usb/storage/unusual_uas.h b/drivers/usb/storage/unusual_uas.h
-index d6f86d5db..b0cfc5ae7 100644
---- a/drivers/usb/storage/unusual_uas.h
-+++ b/drivers/usb/storage/unusual_uas.h
-@@ -104,6 +104,13 @@ UNUSUAL_DEV(0x13fd, 0x3940, 0x0000, 0x0309,
- 		USB_SC_DEVICE, USB_PR_DEVICE, NULL,
- 		US_FL_NO_ATA_1X | US_FL_IGNORE_RESIDUE),
- 
-+/* Reported-by: Hafidh Musyafa <j5musyaf@gmail.com> */
-+UNUSUAL_DEV(0x13fd, 0x3961, 0x0200, 0x0200,
-+		"Initio Corporation",
-+		"INIC-3639",
-+		USB_SC_DEVICE, USB_PR_DEVICE, NULL,
-+		US_FL_IGNORE_UAS),
-+
- /* Reported-by: Tom Arild Naess <tanaess@gmail.com> */
- UNUSUAL_DEV(0x152d, 0x0539, 0x0000, 0x9999,
- 		"JMicron",
--- 
-2.56.1
+ drivers/gpu/drm/display/drm_hdmi_state_helper.c    |   5 +
+ drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 119 +++++++++++++++++++
+ drivers/gpu/drm/tests/drm_kunit_edid.c             | 126 +++++++++++++++++++++
+ drivers/gpu/drm/tests/drm_kunit_edid.h             |   1 +
+ 4 files changed, 251 insertions(+)
+---
+base-commit: 5fe591913550e288e3f19ef56d22f50481b397e8
+change-id: 20261221-hdmi-scdc-max-rate-f291fa5bc21f
+
+Best regards,
+--  
+Alexey Charkov <alchark@flipper.net>
 
