@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874620;
-	b=D2Hrw3FqFBDa44wX3qgNIlH+i7lffpGwH1GVDFFXj9qo+DzkK+lZE5kVe/9aUp9aGu3e
-	 aOgpSG9dC0Dl9GC4vi8usZZe1KPNG4jo6vLBZwYY7ht4swtRvnJJgnjTPJdFEv46z4JTX
-	 UUu0Tp5inl3X2SHcRTm+xIiY0YItHfu6F1vcKSmQYEkqpL2N8NlxYjdxkyui+WlHNocLp
-	 zafyLqgv8I1BD9L8UQEWX1Kmj00tClEsozOHkPjJMZUeixNCYk4w64ACgGB0VrlwWWnNZ
-	 Sae5Ghm/UsrEEzkbRljrCv8Lp5xuAsiUhjjc/r6ZFef6a9A2hfbfb8ob0g97Q9qL3zg==
+	t=1797874616;
+	b=AgWtRJZ1rSRpifb0K7/kkh15uVnstd7ZC8h1Km6scTC7hXPY027YYHjxbCiziorzRHZK
+	 02iYK651e2J6HKjZ75W5DRlrBNGdxCkcgQ6xRFIRBwQcO82GmOhM+B3Zb4jaub6rC5dPC
+	 GALNhNJiLSs2VhmK45Aj+NmNN0Bkr31y22fGBMV/TrT/yrXeZtHpEMSB0o+R+JSvt8Rf5
+	 A0SI6SePi5ztn6zExRFb61iYRWK5JKtVOTw4B9dxYW7n/onKN8ycozkZpEXAiMCCYB003
+	 A7tADxHUB+00SsuAQBUv5aY79iyCdxzWf8ttNrARN785a+LOD7eYh5dF4NEhWxbQdiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874616;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=RK4lIwPp+tIpbcowM4M1tr44twxw5uDREikA/FgTiyw=;
-	b=XKQMpKXBnWZcJ8xl+97zJI8cbFTXJHyp/x1oSub0eT/Rl2I7Dvx+hVRPuSxl6Bjme+6x
-	 e0iV9vfBXWgz8+gNSaqMhNTdPH7EIeh2Ms3uUpupsulzv/YKCJWyejAGY2nB/6w/xKzmz
-	 FxPboBFAJxhvDzYZcv5SqoGlJ59Pl3oVzZm7jb6g/T6R15rwo7shRcpKfXQrUxgUEBNIa
-	 qni8T1PAYtZEwB+H4sjLz1boMb7Y9GkPurubiK8t33Q3QXfAUvjPHf+k63t+dRvZVuRJ3
-	 2NfiqylhRV4cdgamtFark90sSbmXbQvNqXsoU9EHsVR+s362ua0csGZw3QDzHhBRQcQ==
+	bh=DzOJjeo9nJvoRGlwBFYRPatG7TQ2OnfLJlM0B1UFej8=;
+	b=seRmK4XB5P9eZ2jMBsDGLAF/atUYjxU+k1KH9ac12vjKn8HGgfZrAz1Ykjp1jzGMi/Iy
+	 5XYy9cLTRz7AWxZb3Fe27tI+RIvRtKKVOf60wvQtpKyrgHUF94nm7/KVxr/R3KU7SF6r0
+	 omWMQRsS72LwjkkKeIVSdB6+6WrlwU0tg6VoWnI/sMoyexpOZKgwivn5lstfpMWan3CQl
+	 vUeNLAzqvvCSbzFFDADPanLhip3L609TgYh+/p5V4hSckRnjoaIowriYPAogbGRVEkQwz
+	 CvxgJFEBPuK7aLp6ApbBOI3QcV5cNoA781+NMJxyhRB3Shp3WHJpBcVk814zFzYKH/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSv2ItCd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Elcs+x+D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FBAF6071072;
-	Mon, 21 Dec 2026 17:37:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C2D6132175;
+	Mon, 21 Dec 2026 17:36:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSv2ItCd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31EFF1F00AE7;
-	Mon, 21 Dec 2026 17:36:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Elcs+x+D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A7351F000E4;
+	Mon, 21 Dec 2026 17:36:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874620;
-	bh=RK4lIwPp+tIpbcowM4M1tr44twxw5uDREikA/FgTiyw=;
+	s=k20260515; t=1797874616;
+	bh=DzOJjeo9nJvoRGlwBFYRPatG7TQ2OnfLJlM0B1UFej8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TSv2ItCdXIl3HOotaUYmjJ3R+5s3yotEg0sHyJmIS/dEBtC23K5J/3YLsJIYa5fn2
-	 U/PjuPkkVgk+lIRzWwy8SK3o4dcdJWwSdcMnMfbwzd4mP4xFwOaJrqSpdVV7RDhfyL
-	 YeKkAE+ESbXW8CU9d5pe7dijnZCUmufDeiBCzwjp/R8TX5K+2z45lxhsVNQoIW4iKK
-	 MfXlyIwchAzMU9x9tfF7cdAAOHE7CXfNGwDP68x9beU/kHtyvfq+6S+qFxjJ4jIRZE
-	 KW2quESF+MlXOi4PDdX9LnB5vV6gqclO6ujiCb35vABAuMcNLQymXkVUbOaq48O93x
-	 oNZSMUmX/zNQg==
+	b=Elcs+x+DtGaIjRmSQfOwuBoShSgMHY7MzYvzEuYH7O/KKOw21aVnYmmg5bVaepwK0
+	 G/FcS1YvBL+n4lseHkQ9vUQaC7eQpd4ozz7yhHrjT+CBH2I11lXT/aKD8CeHM/Xanv
+	 6aBvsNbsD1h0Y62bpKTyjbHZUrI31YFPgOlAuhXOo0N++28jYnXje9R2Zn+nQQ2hBb
+	 MSJr/1addJRkUt7m+JEFYOQ7LoBSopFt+mXB9D54odgX2itAbHOJPc+bRJeIfDgqGq
+	 PWjPIPKjUbrM8iKR0kidJFdRE0jRvlJhjLYxBQGHrNf17sC3nnulmYvQA/iemE2p3w
+	 a5nQCqNvCuq7A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Denis Kulikov <dar1knessx@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Antoniu Miclaus <antoniu.miclaus@analog.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	lars@metafoo.de,
+	Michael.Hennerich@analog.com,
+	jic23@kernel.org,
+	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] ALSA: usb-audio: Rate-limit URB submission error at stream start
-Date: Mon, 21 Dec 2026 12:01:23 -0500
-Message-ID: <20261221171316.1184659-768-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] iio: adc: ad4080: add support for AD4885
+Date: Mon, 21 Dec 2026 12:01:21 -0500
+Message-ID: <20261221171316.1184659-766-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,273 +72,341 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Denis Kulikov <dar1knessx@gmail.com>
+From: Antoniu Miclaus <antoniu.miclaus@analog.com>
 
-[ Upstream commit 6b186281a11194be8349d6b14c3d605efcfaf037 ]
+[ Upstream commit cbd8da898f426d5c8065a75dce4a538df7e039ba ]
 
-When two USB audio devices share a USB 2.0 hub (here a headset and a
-microphone), there may not be enough isochronous bandwidth to start the
-second stream, and usb_submit_urb() fails with -ENOSPC. PipeWire keeps
-retrying to start the stream every ~20 ms, and every attempt logs
+Add support for the AD4885, a dual-channel, 16-bit, 10 MSPS SAR ADC.
 
-  usb 2-1.1: cannot submit urb 0, error -28: not enough bandwidth
+The AD4885 is the dual-channel variant of the AD4085, sharing the same
+register map and SPI interface as the rest of the AD4080 family. Like
+the AD4884, it uses two independent ADC channels, each with its own SPI
+configuration interface, but it runs at a lower maximum throughput and
+therefore uses the same maximum LVDS conversion clock count as the
+AD4085.
 
-On my desktop this was printed up to 94 times per second and flooded
-the kernel log.
-
-Use usb_audio_err_ratelimited() for this message, as commit
-2db2be5607c4 ("ALSA: usb-audio: Rate limit usb_set_interface error
-reporting") already did for a neighbouring message in the same file.
-
-Tested on that desktop (X79, Linux 7.3) with the headset and the
-microphone on one hub, starting playback and capture on both for 20
-seconds: the stock snd-usb-audio module printed the message 580 times,
-the patched one printed it 50 times and suppressed the rest.
-
-Signed-off-by: Denis Kulikov <dar1knessx@gmail.com>
-Link: https://patch.msgid.link/20261025231849.148149-1-dar1knessx@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Antoniu Miclaus <antoniu.miclaus@analog.com>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I'm recommending YES. The change swaps one `usb_audio_err()` for
-`usb_audio_err_ratelimited()`. That stops ordinary user activity from
-flooding the kernel log, and it applies cleanly to the 7.3.6 tree
-checked out here.
+Backport `cbd8da898f426` to the checked-out **Linux v7.3.6** tree. Its
+AD4080 driver already supports the two-channel layout and clock setting
+the AD4885 needs. The patch adds 18 lines of device-identification data,
+applies cleanly, and passes a driver-object build and compiled match-
+table checks. It qualifies under the stable rules’ explicit device-ID
+exception. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [ALSA: usb-audio] [Rate-limit] [throttle the
-"cannot submit urb" error printed when a stream fails to start]
+- **1.1 Record:** Subsystem `iio: adc: ad4080`. Action `add`. The stated
+  intent is to let the existing driver recognize the AD4885.
+- **1.2 Record:** The only trailers are `Signed-off-by: Antoniu Miclaus
+  <antoniu.miclaus@analog.com>` and `Signed-off-by: Jonathan Cameron
+  <jonathan.cameron@oss.qualcomm.com>`. The commit carries no report,
+  test, review, link, `Fixes:`, or stable trailer.
+- **1.3 Record:** The author describes a dual-channel, 16-bit, 10 MSPS
+  SAR ADC with the family register map and SPI interface. Its channel
+  layout follows the AD4884 and its maximum LVDS conversion clock count
+  follows the AD4085. The message identifies no crash, affected kernel
+  version, or regression. [Original
+  submission](https://lore.kernel.org/linux-
+  iio/20260907101944.9748-3-antoniu.miclaus@analog.com/)
+- **1.4 Record:** This is explicit hardware enablement. The diff
+  contains no hidden error-handling, synchronization, or resource-
+  lifetime fix.
 
-**Step 1.2:** Record: tags are:
-- Signed-off-by: Denis Kulikov (author)
-- Link: patch.msgid.link/20261025231849.148149-1-dar1knessx@gmail.com
-- Signed-off-by: Takashi Iwai (ALSA maintainer)
+### Phase 2 — Diff
 
-There are no Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc:
-stable tags. The author reported the bug and tested the fix on their own
-machine, and both are described in the body.
+- **2.1 Record:** One file, `drivers/iio/adc/ad4080.c`, with 18
+  additions, zero deletions, and five hunks. No function body changes.
+- **2.2 Record:** The five hunks add (1) product ID `0x005D`, (2) two
+  signed 16-bit channels at indices 0 and 1, (3) a chip descriptor using
+  the family scale table, two channels, and LVDS count `8`, (4) the SPI
+  name `ad4885`, and (5) the OF compatible `adi,ad4885`. Both match
+  entries point to the new descriptor.
+- **2.3 Record:** The missing match entries are what prevent normal
+  binding under the device’s own identity. The product-ID read happens
+  later during channel setup. A mismatch there logs an informational
+  message and does not abort probe. [SPI matching](/home/sasha/linux-
+  cve/drivers/spi/spi.c:558) · [Product-ID check](/home/sasha/linux-
+  cve/drivers/iio/adc/ad4080.c:693)
+- **2.4 Record:** Regression risk is low. The new names are exact
+  matches, existing entries retain their data, and the new values have
+  local precedents. The compiled object confirmed that both names select
+  the intended descriptor. Physical operation remains unverified.
+  [AD4884 channels](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:550)
+  · [AD4085 clock setting](/home/sasha/linux-
+  cve/drivers/iio/adc/ad4080.c:605)
 
-**Step 1.3:** Record:
-- **Bug:** a headset and a microphone share one USB 2.0 hub, and the hub
-  lacks the isochronous bandwidth for both. `usb_submit_urb()` returns
-  -ENOSPC.
-- **Trigger:** PipeWire retries the stream start every ~20 ms, and every
-  attempt logs `cannot submit urb 0, error -28: not enough bandwidth`.
-- **Symptom:** up to 94 messages per second, which floods the kernel
-  log.
-- **Version:** reproduced on Linux 7.3, the same series as this tree.
-- **Testing:** in 20 seconds the message printed 580 times before the
-  fix and 50 times after it.
+### Phase 3 — Git history
 
-**Step 1.4:** Record: this is not hidden memory-safety work. It is an
-openly described log-flood fix, and the flood comes from normal
-userspace behaviour.
+- **3.1 Record:** There is no bug-introducing line to blame. The base
+  driver came from `6b31ba1811b68` in v6.17. The dual-channel
+  infrastructure came from `370461ac8d51c` in v7.2. Blame identifies
+  `7853cf5b65d2b` as the source of the AD4884 channel layout and
+  `419a96f82474e` as the source of the AD4085 clock value. All are
+  present in this checkout.
+- **3.2 Record:** No `Fixes:` target was supplied. There is no
+  identified regression to trace.
+- **3.3 Record:** Local history includes AD4883 support
+  (`fa20007026186`), backend data-size configuration (`d39afd249d1ef`),
+  and a chip-identification fix (`dcffada9bf322`). Upstream submitted
+  the candidate as patch 2/2 alongside binding update `969b6583582ed`.
+- **3.4 Record:** Antoniu Miclaus is the listed AD4080 driver maintainer
+  and authored the dual-channel support, AD4884 support, and backend
+  data-size change. Jonathan Cameron is the listed IIO maintainer.
+  [Driver ownership](/home/sasha/linux-cve/MAINTAINERS:1510) · [IIO
+  ownership](/home/sasha/linux-cve/MAINTAINERS:12691)
+- **3.5 Record:** All runtime prerequisites are present. The companion
+  patch adds the compatible to the DT schema and its two-channel branch.
+  It matters for validating board descriptions. The driver builds and
+  its match tables work independently of the YAML change. [Local
+  binding](/home/sasha/linux-
+  cve/Documentation/devicetree/bindings/iio/adc/adi,ad4080.yaml:100)
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing-list research
 
-**Step 2.1:** Record: `sound/usb/endpoint.c`, +3/−3, all in
-`snd_usb_endpoint_start()`. It is a single-hunk surgical change.
+- **4.1 Record:** `b4 dig` matched the exact patch ID and found one
+  revision, v1. Cameron endorsed the driver patch on September 13,
+  initially waited for DT feedback, and recorded applying it upstream on
+  September 21. The retrieved thread contains no driver objection or
+  stable nomination. [Review](https://lore.kernel.org/linux-
+  iio/20260913232155.5b8d226f@jic23-hlaptop/) · [Follow-
+  up](https://lore.kernel.org/linux-
+  iio/20260921031321.45893860@jic23-hlaptop/)
+- **4.2 Record:** `b4 dig -w` confirmed that Cameron, IIO reviewers
+  David Lechner and Nuno Sá, DT maintainers, and the IIO, Device Tree,
+  and kernel lists received the patch. Cameron’s reply provides direct
+  evidence of review.
+- **4.3 Record:** There is no linked bug report or named reporter. The
+  six-message thread supplies neither a hardware-test result nor an
+  affected-user count.
+- **4.4 Record:** Patch 1/2 documents two chip selects and two IIO
+  backends. An automated reviewer flagged that the schema constrains the
+  number of `io-backends` entries when supplied, but does not require
+  the property itself. The local schema confirms that observation. The
+  driver checks each backend lookup and returns its error on failure.
+  [Binding submission](https://lore.kernel.org/linux-
+  iio/20260907101944.9748-2-antoniu.miclaus@analog.com/) · [Schema
+  review](https://lore.kernel.org/linux-
+  iio/20260907102827.02AA31F00A3A@smtp.kernel.org/) · [Backend
+  lookup](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:843)
+- **4.5 Record:** I found no stable-specific discussion. Direct archive
+  requests returned HTTP 403/503, and indexed searches produced no
+  matching discussion. The broader stable-list history remains
+  unverified and carries no weight in the verdict.
 
-**Step 2.2:** Record: before the change, every failed URB submission in
-the start loop printed through `dev_err`. After it, the same message
-goes through `dev_err_ratelimited`. The control flow is unchanged: the
-`goto __error` and the `shutdown` guard stay as they were.
+### Phase 5 — Code semantics
 
-**Step 2.3:** Record: category is (g) logic/robustness, specifically an
-unbounded log message on a path that userspace can retry.
+- **5.1 Record:** No functions were added or modified. The affected
+  consumers are the existing SPI match and AD4080 probe paths.
+- **5.2 Record:** The SPI bus uses `spi_match_device()` and
+  `spi_probe()`. The latter invokes the registered `ad4080_probe()`,
+  which retrieves the firmware or SPI-ID match data. [SPI bus
+  callbacks](/home/sasha/linux-cve/drivers/spi/spi.c:644) · [Driver
+  registration](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:906)
+- **5.3 Record:** With `num_channels = 2`, probe creates the ancillary
+  SPI device and regmap, obtains both backends, and calls
+  `ad4080_setup()`. Per-channel setup configures the backend data width
+  and, when LVDS conversion is enabled, programs the descriptor’s clock
+  count. [Probe](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:807) ·
+  [Channel setup](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:713)
+- **5.4 Record:** The normal path is hardware enumeration → SPI match →
+  driver probe → per-channel setup → IIO device registration. Userspace
+  gains access after successful registration. The relevant trigger is
+  device enumeration or binding. [IIO registration](/home/sasha/linux-
+  cve/drivers/iio/adc/ad4080.c:865)
+- **5.5 Record:** Both local AD4883 and AD4884 descriptors use the same
+  two 16-bit channel definitions. The AD4085 already uses clock count
+  `8`, and the local AD408X backend explicitly handles 16-bit samples.
+  [Sibling layouts](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:545)
+  · [Backend format handling](/home/sasha/linux-cve/drivers/iio/adc/adi-
+  axi-adc.c:443)
 
-**Step 2.4:** Record: the fix is obviously correct.
-`usb_audio_err_ratelimited` already exists (`sound/usb/usbaudio.h:85`)
-and is already used in this file (`endpoint.c:941`). The only behaviour
-change is that repeated messages get suppressed, so the regression risk
-is effectively zero.
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
+  `1a0388846138e`. The local driver has the required structures, macros,
+  and probe path. Its SPI and OF tables omit AD4885. [Local match
+  tables](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:872)
+- **6.2 Record:** `git apply --check --verbose` passed for the driver
+  patch with line offsets only. The companion schema patch also passed
+  independently. I applied the driver patch to a temporary copy and
+  built `ad4080.o` for x86-64 with `CONFIG_AD4080=m`, SPI, OF, and
+  `W=1`. The build passed.
+- **6.3 Record:** Scoped source and history searches found no equivalent
+  AD4885 support. The local address-ascension fix changes how the chip
+  ID is read. It does not provide an AD4885 match. The reviewed checkout
+  files remained untouched.
 
-**Step 3.1:** Record: git blame shows the message's current form came
-from ab574d1629552b (Takashi Iwai, 2023-08-28). The `goto __error` line
-dates back to 2012 (8fdff6a319e7da). The unthrottled message has been in
-the tree for years.
+### Phase 7 — Subsystem context
 
-**Step 3.2:** Record: there is no Fixes: tag. The commit cites
-2db2be5607c4 ("Rate limit usb_set_interface error reporting", v6.4 merge
-window), which added `usb_audio_err_ratelimited`, so that helper exists
-in this tree.
+- **7.1 Record:** **PERIPHERAL** for this decision. The change is
+  confined to one model in one Industrial I/O ADC driver. [Driver
+  configuration](/home/sasha/linux-cve/drivers/iio/adc/Kconfig:93)
+- **7.2 Record:** The scoped 20-commit ADC history shows active
+  maintenance, including match-data validation and sampling fixes. The
+  AD4080 file history separately establishes when its dual-channel
+  support arrived.
 
-**Step 3.3:** Record: recent changes to the file (dbd9d1cbf9700,
-76a986c980bb5, 69ee44e1a23be and others) don't touch these lines. The
-patch is a standalone v1, not part of a series.
+### Phase 8 — Impact and risk
 
-**Step 3.4:** Record: the author has no other commits under `sound/`.
-This is a first contribution, applied by the subsystem maintainer.
+- **8.1 Record:** The affected population is systems with an AD4885, the
+  AD4080 driver enabled, and the board resources needed for its two
+  channels.
+- **8.2 Record:** The limitation occurs on normal enumeration under
+  `ad4885` or `adi,ad4885`. It is deterministic and hardware-specific.
+  The traced path supplies no unprivileged syscall trigger. The generic
+  manual bind attribute has mode `0200`. [Manual
+  binding](/home/sasha/linux-cve/drivers/base/bus.c:258)
+- **8.3 Record:** **MEDIUM**, confined to hardware availability. An
+  AD4885 identified by its own name cannot reach normal IIO registration
+  through this driver. The evidence establishes no crash, corruption, or
+  security impact.
+- **8.4 Record:** Benefit is high for an affected board because the
+  change enables normal binding. Regression risk is low because all five
+  additions describe the new part, while probe and data handling use
+  existing code. The remaining uncertainty is physical ADC operation.
 
-**Step 3.5:** Record: no prerequisites. The macro and
-`usb_error_string()` are both present here.
+### Phase 9 — Synthesis
 
-## Phase 4: Mailing list
+- **9.1 Record:** Evidence for backporting includes the exact missing
+  IDs, existing runtime support, maintainer review, clean application,
+  successful build, and verified compiled descriptors. The limitations
+  are the lack of an on-hardware result and the local schema’s omission
+  of the compatible. Companion `969b6583582ed` addresses that omission
+  and also applies cleanly.
+- **9.2 Record:** The six requested checks are below. The local stable
+  rules explicitly allow a device ID as an alternative to a bug fix.
+  [Stable acceptance criteria](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**Step 4.1:** Record: `b4 dig -a` finds a single revision (v1,
-2026-10-26). Takashi Iwai's only reply is "Applied now. Thanks." There
-were no objections and no stable nomination.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Maintainer review, `W=1` object
+build, and compiled match-data checks. Test coverage stops short of
+hardware. |
+| Fixes a real user bug | FAIL | The submission adds recognition for a
+previously unsupported part. |
+| Fixes a serious fault | FAIL | The demonstrated impact is loss of
+device availability. |
+| Small and contained | PASS | One driver, 18 added lines, zero function
+changes. |
+| No new feature or API beyond device support | PASS | The new ID
+selects existing SPI, IIO, and backend operations. |
+| Applies to this checkout | PASS | Clean application and successful
+compilation against v7.3.6. |
 
-**Step 4.2:** Record: Takashi Iwai, Jaroslav Kysela and linux-sound were
-on Cc.
+- **9.3 Record:** The applicable exception is **a new device ID in an
+  existing driver**. The channel and timing data are necessary to
+  identify this variant correctly. An AD4884 alias would select clock
+  count `2` where the AD4885 descriptor specifies `8`.
+- **9.4 Record:** The device-ID exception resolves the ordinary bug-fix
+  criteria. The candidate is technically suitable for this checkout. Its
+  companion binding is appropriate alongside it for DT validation.
 
-**Step 4.3:** Record: there is no separate bug report. The author is the
-reporter, and the commit message carries the reproduction and the
-counts.
+### Verification
 
-**Step 4.4:** Record: standalone patch, no series.
-
-**Step 4.5:** Record: my lei query of the stable list returned nothing,
-but the query string was malformed, so this check is unverified. The
-precedent commit 2db2be5607c4 does not appear under `~/stable-
-queue/releases`, so it was not shipped to stable.
-
-## Phase 5: Semantic analysis
-
-**Step 5.1:** Record: one function is modified,
-`snd_usb_endpoint_start()`.
-
-**Step 5.2:** Record: callers are `sound/usb/pcm.c:291` and `pcm.c:300`,
-which start the data and sync endpoints when a PCM stream starts.
-
-**Step 5.3:** Record: the relevant callees are
-`usb_submit_urb(GFP_ATOMIC)` and the `__error` cleanup.
-
-**Step 5.4:** Record: the call chain runs from a PCM trigger to stream
-start to `snd_usb_endpoint_start()`. Any user allowed to open the audio
-device can reach it, and a sound server does so automatically.
-
-**Step 5.5:** Record: the neighbouring `usb_set_interface` error in the
-same file is already rate-limited (line 941). There is another
-unthrottled submit-error message at line 608 on a different path; this
-commit leaves it alone.
-
-## Phase 6: Local tree
-
-**Step 6.1:** Record: `git describe` reports v7.3.6. The unthrottled
-message is at `endpoint.c:1645-1647`, and 6b186281a1119 is not an
-ancestor of HEAD.
-
-**Step 6.2:** Record: `git apply --check` of the upstream patch succeeds
-cleanly.
-
-**Step 6.3:** Record: no related fix is already in the tree.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: sound/usb (snd-usb-audio). It is IMPORTANT: a very
-widely used driver covering every USB headset, microphone and DAC.
-
-**Step 7.2:** Record: the subsystem is actively developed, with many
-endpoint.c fixes in this tree.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: affects snd-usb-audio users with several
-isochronous devices on one bandwidth-limited hub, which is a common
-desktop setup.
-
-**Step 8.2:** Record: the trigger is a normal sound-server retry loop.
-No special privilege is needed beyond audio access, and it repeats
-continuously while the condition lasts.
-
-**Step 8.3:** Record: the failure mode is a dmesg/journal flood of up to
-~94 lines per second. It wipes out other useful kernel messages, and on
-slow consoles sustained printk floods add latency. Severity is
-LOW–MEDIUM: it is not a crash, but it is a real bug users notice.
-
-**Step 8.4:** Record: benefit is moderate and the risk is close to nil
-(a 3-line logging-macro swap), so the ratio favours backporting.
-
-## Phase 9: Synthesis
-
-**Step 9.1:**
-
-For backporting:
-- The bug was reproduced on the 7.3 series itself.
-- It is triggered by ordinary userspace (PipeWire) on common hardware
-  setups.
-- The fix uses an existing in-file pattern, is applied by the
-  maintainer, was tested with before/after counts, and applies cleanly.
-
-Against backporting:
-- It only fixes log spam; there is no crash or corruption.
-- The earlier precedent rate-limit commit was not taken into stable.
-
-Unresolved:
-- My stable-list search was malformed, so I couldn't confirm whether
-  there was any prior stable discussion.
-
-**Step 9.2:**
-1. Obviously correct and tested: PASS (trivial macro swap; tested by the
-   author on 7.3).
-2. Fixes a real bug: PASS (kernel log flooded at up to 94 lines per
-   second).
-3. Important issue: borderline PASS (log flooding that userspace can
-   trigger, not a crash).
-4. Small and contained: PASS (3 lines changed).
-5. No new features or APIs: PASS.
-6. Applies to the local tree: PASS (clean apply).
-
-**Step 9.3:** Record: no exception category applies. It is a
-robustness/log-flood fix.
-
-**Step 9.4:** Stable trees regularly take ratelimit fixes for messages
-that userspace can trigger without limit, and this one carries
-essentially no risk. The bug was observed on this exact kernel series,
-during normal desktop use.
-
-## Verification
-- [Phase 1] Read the upstream commit 6b186281a1119: the only tags are
-  the author SoB, a Link and the maintainer SoB.
-- [Phase 2] Diff is +3/−3 in `snd_usb_endpoint_start()`.
-  `usb_audio_err_ratelimited` is defined at `usbaudio.h:85` and is the
-  `dev_err_ratelimited` wrapper.
-- [Phase 3] git blame: the message comes from ab574d1629552b (2023), the
-  `goto` from 2012. 2db2be5607c4 is an ancestor and added the macro.
-- [Phase 3] File history: no prerequisite or conflicting changes. The
-  author has no other commits under `sound/`.
-- [Phase 4] `b4 dig -a`: only v1 exists. The thread mbox shows Takashi
-  Iwai's "Applied now. Thanks."
-- [Phase 4] `~/stable-queue/releases` has no entry for the precedent
-  2db2be5607c4.
-- [Phase 5] Callers are `pcm.c:291` and `pcm.c:300` (stream start). The
-  rate-limited neighbour is at `endpoint.c:941`.
-- [Phase 6] HEAD is v7.3.6, the fix is not in the tree, and `git apply
-  --check` passes.
-- UNVERIFIED: the lei query of the stable list was malformed and
-  returned nothing, so whether this was discussed on stable is unknown.
-- UNVERIFIED: no actual soft-lockup or console-latency report was found;
-  the severity claim rests on the log-flood rate the author measured.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the subject in path-limited upstream history. `git show`
+verified the SHA, author, committer, full body, and two trailers. |
+| 2 | `git show --numstat --patch`, zero-context diff, and `git show
+--check` verified all five additions, the 18/0 count, and clean
+whitespace. |
+| 3 | Targeted `git blame`, path- and author-limited `git log`, `git
+show`, tag ancestry checks, and `MAINTAINERS` verified provenance,
+release boundaries, related commits, and maintainer roles. |
+| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and read all
+six archived messages. Direct web fetches failed. The recovered mailbox
+verified the series and review. Separate stable-list and web searches
+were inconclusive. |
+| 5 | Semcode was unavailable. `git grep` and source reads traced SPI
+matching, probe dispatch, ancillary SPI setup, backend lookup, register
+programming, and IIO registration. Sibling descriptor and backend reads
+verified the channel and timing precedents. |
+| 6 | `git describe`, Makefile version fields, ancestry, local searches,
+and two apply checks verified the target and applicability. The
+temporary build succeeded. `nm`, `objdump`, and assertions against the
+compiled object verified both match pointers, product ID `0x005D`, two
+channels, the shared scales, the AD4884 channel layout, and clock count
+`8`. |
+| 7 | Read the ADC Kconfig and Makefile, relevant `MAINTAINERS` entries,
+and the last 20 path-limited ADC commits. |
+| 8 | Checked both local match tables, SPI matching, probe
+prerequisites, manual-bind permissions, and the registration path. These
+establish the hardware-specific availability impact. |
+| 9 | Compared the evidence with the checked-out stable rules and the
+companion schema diff. **Unverified:** physical sampling and timing on
+AD4885 hardware, affected installation count, and exhaustive stable-list
+history. |
 
 **YES**
 
- sound/usb/endpoint.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/iio/adc/ad4080.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
-index 2b2da0d6e674b..02f0049cacf32 100644
---- a/sound/usb/endpoint.c
-+++ b/sound/usb/endpoint.c
-@@ -1645,9 +1645,9 @@ int snd_usb_endpoint_start(struct snd_usb_endpoint *ep)
- 			err = -ENODEV;
- 		if (err < 0) {
- 			if (!atomic_read(&ep->chip->shutdown))
--				usb_audio_err(ep->chip,
--					      "cannot submit urb %d, error %d: %s\n",
--					      i, err, usb_error_string(err));
-+				usb_audio_err_ratelimited(ep->chip,
-+							  "cannot submit urb %d, error %d: %s\n",
-+							  i, err, usb_error_string(err));
- 			goto __error;
- 		}
- 		set_bit(i, &ep->active_mask);
+diff --git a/drivers/iio/adc/ad4080.c b/drivers/iio/adc/ad4080.c
+index 7b3b338886b47..dbdcd4f61c055 100644
+--- a/drivers/iio/adc/ad4080.c
++++ b/drivers/iio/adc/ad4080.c
+@@ -137,6 +137,7 @@
+ #define AD4880_CHIP_ID						0x0059
+ #define AD4883_CHIP_ID						0x005B
+ #define AD4884_CHIP_ID						0x005C
++#define AD4885_CHIP_ID						0x005D
+ 
+ #define AD4080_MAX_CHANNELS					2
+ 
+@@ -552,6 +553,11 @@ static const struct iio_chan_spec ad4884_channels[] = {
+ 	AD4880_CHANNEL_DEFINE(16, 16, 1),
+ };
+ 
++static const struct iio_chan_spec ad4885_channels[] = {
++	AD4880_CHANNEL_DEFINE(16, 16, 0),
++	AD4880_CHANNEL_DEFINE(16, 16, 1),
++};
++
+ static const struct ad4080_chip_info ad4080_chip_info = {
+ 	.name = "ad4080",
+ 	.product_id = AD4080_CHIP_ID,
+@@ -672,6 +678,16 @@ static const struct ad4080_chip_info ad4884_chip_info = {
+ 	.lvds_cnv_clk_cnt_max = 2,
+ };
+ 
++static const struct ad4080_chip_info ad4885_chip_info = {
++	.name = "ad4885",
++	.product_id = AD4885_CHIP_ID,
++	.scale_table = ad4080_scale_table,
++	.num_scales = ARRAY_SIZE(ad4080_scale_table),
++	.num_channels = 2,
++	.channels = ad4885_channels,
++	.lvds_cnv_clk_cnt_max = 8,
++};
++
+ static int ad4080_setup_channel(struct ad4080_state *st, unsigned int ch)
+ {
+ 	struct device *dev = regmap_get_device(st->regmap[ch]);
+@@ -882,6 +898,7 @@ static const struct spi_device_id ad4080_id[] = {
+ 	{ .name = "ad4880", .driver_data = (kernel_ulong_t)&ad4880_chip_info },
+ 	{ .name = "ad4883", .driver_data = (kernel_ulong_t)&ad4883_chip_info },
+ 	{ .name = "ad4884", .driver_data = (kernel_ulong_t)&ad4884_chip_info },
++	{ .name = "ad4885", .driver_data = (kernel_ulong_t)&ad4885_chip_info },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(spi, ad4080_id);
+@@ -899,6 +916,7 @@ static const struct of_device_id ad4080_of_match[] = {
+ 	{ .compatible = "adi,ad4880", &ad4880_chip_info },
+ 	{ .compatible = "adi,ad4883", &ad4883_chip_info },
+ 	{ .compatible = "adi,ad4884", &ad4884_chip_info },
++	{ .compatible = "adi,ad4885", &ad4885_chip_info },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, ad4080_of_match);
 -- 
 2.53.0
 
