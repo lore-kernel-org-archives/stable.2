@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874841;
-	b=nzA+LILb+Vs7AmUBTqheVx/I07ycug+7Og//4UG32cTSAAyl7hdMrve1P7+HUBTAgPzV
-	 VJC53ZUnsBvXN6o2BUrch1ODRv+z+rQ2WS13vtpvhBehKmGLePpao6cdK+BAZd5ShfB8F
-	 dYDnJ73tC1sDK6OMqnpNrT72YwAWy+Fh2RoE1jcodoBoC4HFzV9TZDj0bDqhaXqA2TdqC
-	 dJ4GF85ZnkYH3XgbaO3f7Xr7jxp+hSvk4OuQS8Zjb8+DBX037bQuKM1I578fGP8STE6hr
-	 sr/HiIOX3mdmPFjDtwx/z0apTWqE3dNZpgPonWmpo+xT2Jz7vMR66h8JR5hfxHaZW3w==
+	t=1797874846;
+	b=JuU1CRlKxVwo0tZBuBA6I+jRlpRxYG61rMRAGSlNk+A/UzsUqXg/FY24pm3ZxjzCLoA0
+	 +hfxaijaP6rwluQdHYvcksji8K+t8P18QR1ltR9YkvyaCGQbwnXG9tuXZ29/Pq0myNJWY
+	 sB2kgeT4GnatIBzA0AhFO500TMOjSLXN1QOJSkSySRd445eiIXN6RjXa9tCuSHR7MPkXD
+	 Uwo2OZTRO9ywCY2d91ze57N1WMymUxvnlOS/vBRRGRrEKN6/nheZc+PxsvpBJA4EJ3D4c
+	 quWmO8pxW3nqiMm06DXVctYO8pmf3uuz8xXumHukn1FoQPBwXvxCVgFTUZpgDbh2cqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874841;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874846;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=DZENVvLkyxlBYk8axRL06wKmdaEDTZKN+Iawg6mUD+8=;
-	b=uixYiLWgCdnpEj0XLGqATD+js5Equ3AJxNTm4qiHehLv24Yg6W7vg2hNDdP6Vlit58ST
-	 sRmKD4A9/FoKPs+LQ5qQBN5/QY/phOvG8ILxwI7xelqJFcO7OkTrCMurFpP24eXekGq6j
-	 orXujsH7cRlsh6E6Yx1E0Mo7jlP+8VPOz3mn6DRTvLxWHfxGjj6UGvv1tn7X7y8N0hxrB
-	 /kK5jXohw/HJCLE0mTbAFPTYeueI7NbUPCdMlNcuxN0w+urYBgcPXSXtEAmfWlkrQyrXP
-	 DvcdhlBPECuCjzPUBc3rbAW1JNU0SeXiy/w7TNNmA/lmafjeKFb+bNIgIRv23t22XHQ==
+	bh=vehSkntmGlnq5kU/rOq9OyJGnBWhPuaAb20FHCMbG4o=;
+	b=DY3NKBOJ4GmMuxvghlQc+OHoMA6hw1FY6xtIOoaDD2/IvCSjp59Wr4xGArLOHk2wED7e
+	 COM9UmyrV4gHPDURqUXP/OzjTmfBeafSj7mlj86ql3LYmNIXmBFyAqPvmq6A1N/FfSWRj
+	 SakfVWxrGcoM11ooJs+lGpJ0NQPnCWXpvmA2JWelrwzHPkP3V7klpp960dzbS5XdqJu8v
+	 AwWJO1MWQk9oteOZHxBLUdgJp9SOOHVqOyi4j0fZtgt3tpQ3VImvNdZNToiR/APMvDu11
+	 2m1Jh4ZM5tB+RfQfnUm5DRaJoQncyOJd4vhyeXN3FFW7hNlidwmBTXoZNLNsP7N0EaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbPmR5Z9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ro+aVFvB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39C1A615311D;
-	Mon, 21 Dec 2026 17:40:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B624F60BD4EE;
+	Mon, 21 Dec 2026 17:40:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbPmR5Z9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B89E1F000E7;
-	Mon, 21 Dec 2026 17:40:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ro+aVFvB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B46C1F000DE;
+	Mon, 21 Dec 2026 17:40:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874841;
-	bh=DZENVvLkyxlBYk8axRL06wKmdaEDTZKN+Iawg6mUD+8=;
+	s=k20260515; t=1797874846;
+	bh=vehSkntmGlnq5kU/rOq9OyJGnBWhPuaAb20FHCMbG4o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kbPmR5Z913AykbUQGPGxcT2Sz9FGwWfZ+rkiFI2IeSTTsuq/4Af1UB1eSlBeaR0Jd
-	 pPtH6UqEziow9+dxaLePlTNFFrfZgl6c9OqqBZOmRVRXgWN/mo7wPeyFRHHL9GCFAE
-	 auW09jr7WWFsclh8/QHiKNqRpPR1+H8vUCiYVIchNGMPmfRFejyQF7PhTz3E7jSH90
-	 JHGhfhgZ6m0gPkpkGrvjsAYPcXvNuTPIVnfdSvzuDUUmtSdODT2vO5I6tT5W+1OJDE
-	 P5I8ToaLkDlA8gJHUg5R78yZwqjih+pj/00m58IoFWiQulegjzi0vf9Atyr/2N701d
-	 gimydN6OG2UqQ==
+	b=Ro+aVFvBH6LVupf2v2h9abivj65zSS6fXGRWbPnMYyoRhwCxO8wx25YNVTSyaDPWB
+	 jD7cOHra3/TH6iUqhA791iN7cK74H4m1tsD8fSKwlTZSiwdPBKtBgSPkDdkIYgwIm6
+	 gnQJhwBcEMY2UnjZIc5SBOlDq+4Wk4ftgl+UbY9I5bOfopVzOt6ruCw3drgySpn3OX
+	 ooHalgnkzpuxVWz+WVjhoIBbrCdm8DkEb5rpGmEa8WbJf7R5zxTdMi8UJWexm5e9XT
+	 FIcKAobz7fW89Nt7VwO1VpqrV0g4Q8xi+LxNlypcnnjnpuBQ+lu+eUo20vAvNWeeMh
+	 xepSw+W7nrrQA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Nitin Rawat <nitin.rawat@oss.qualcomm.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+Cc: Helge Bahmann <hcb@chaoticmind.net>,
+	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	agross@kernel.org,
-	andersson@kernel.org,
-	jejb@linux.ibm.com,
-	martin.petersen@oracle.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
+	basavaraj.natikar@amd.com,
+	jikos@kernel.org,
+	benjamin.tissoires@redhat.com,
+	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] scsi: ufs: ufs-qcom: Enable only lane clocks in lane clock APIs
-Date: Mon, 21 Dec 2026 12:03:26 -0500
-Message-ID: <20261221171316.1184659-891-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] HID: amd_sfh: Add DMI quirk and module param to disable interrupts
+Date: Mon, 21 Dec 2026 12:03:29 -0500
+Message-ID: <20261221171316.1184659-894-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,411 +74,322 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Nitin Rawat <nitin.rawat@oss.qualcomm.com>
+From: Helge Bahmann <hcb@chaoticmind.net>
 
-[ Upstream commit f07317a8d57f382ec505597816271dd72ffa20c7 ]
+[ Upstream commit e24456115c87b96401647029049d9487b62a0fe4 ]
 
-ufs_qcom_enable_lane_clks() and ufs_qcom_disable_lane_clks() currently
-use clk_bulk_prepare_enable()/clk_bulk_disable_unprepare() on the entire
-host->clks array obtained from devm_clk_bulk_get_all(). This array
-contains all device clocks, not just lane symbol clocks.
+Expose intr_disable as a module parameter to allow runtime override.
+Add DMI quirk for ASUSTeK VivoBook TP420UA/TM420UA which requires
+interrupts disabled for correct sensor operation.
 
-Since the UFS core framework already manages the non-lane clocks via the
-setup_clocks callback, the bulk enable/disable in the lane clock APIs
-resulted in duplicate reference count increments on those shared
-clocks. The extra enable counts were never balanced by a corresponding
-disable from the framework's clock gating path, preventing the clock
-reference counts from reaching zero and ultimately blocking CXO shutdown
-during low-power states.
-
-Fix this by restricting the lane clock APIs to only prepare/enable and
-disable/unprepare the three lane symbol clocks (tx_lane0_sync_clk,
-rx_lane0_sync_clk, rx_lane1_sync_clk), leaving the handling of all other
-clocks to the UFS core framework. The lane clocks are now acquired
-individually via devm_clk_get() instead of being looked up in the bulk
-clock array.
-
-Signed-off-by: Nitin Rawat <nitin.rawat@oss.qualcomm.com>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Signed-off-by: Helge Bahmann <hcb@chaoticmind.net>
+Signed-off-by: Basavaraj Natikar <Basavaraj.Natikar@amd.com>
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f07317a8d57f` to the checked-out v7.3.6 tree.** On this
-tree, resuming from an off link can enable the same clocks twice through
-the Qualcomm driver. Its Boolean flag records only one enable, so a
-later disable can leave a reference outstanding even after the UFS core
-releases its own. The author reports that this prevents CXO shutdown.
-The patch applies cleanly, the patched driver builds for ARM64, and a
-focused test reproduced the reference imbalance before the fix and
-verified the corrected behavior. [Qualcomm clock
-helpers](/home/sasha/linux-cve/drivers/ufs/host/ufs-qcom.c:345) · [UFS
-resume path](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:10514) ·
-[Original submission](https://lore.kernel.org/linux-
-scsi/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com/)
+**Backport `e24456115c87b` to the checked-out v7.3.6 tree.** The ASUS
+VivoBook TP420UA/TM420UA needs the **interrupt-disable bit cleared** in
+MP2 v2 sensor commands. The commit message reverses that detail. The
+code implements the behavior Helge Bahmann described in his original
+submission, and a local before-and-after test confirmed that the ASUS
+match changes the command bit from `1` to `0`. The patch applies cleanly
+and the patched driver object builds. [Author’s original
+submission](https://lore.kernel.org/linux-
+input/6879487.lOV4Wx5bFT@lothlorien/) · [Local driver](
+/home/sasha/linux-cve/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c:59)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `scsi: ufs: ufs-qcom`. Action verb `Enable`.
-  The stated intent is to restrict the Qualcomm lane-clock helpers to
-  lane symbol clocks.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Nitin Rawat
-  <nitin.rawat@oss.qualcomm.com>`, `Reviewed-by: Manivannan Sadhasivam
-  <manivannan.sadhasivam@oss.qualcomm.com>`, `Link: https://patch.msgid.
-  link/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com`, and
-  `Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>`. There
-  is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
-  trailer. [Upstream
-  commit](https://git.kernel.org/mkp/scsi/c/f07317a8d57f)
-- **1.3 Record:** The author reports that extra enable references on
-  shared clocks block CXO shutdown during low-power states. The message
-  gives the mechanism and symptom, with no affected release, board,
-  power measurement, crash trace, or reproduction procedure.
-  [Submission](https://lore.kernel.org/linux-
-  scsi/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com/)
-- **1.4 Record:** Despite the subject’s use of “Enable,” this is a clock
-  reference-counting fix. The diff also restores the missing guard
-  against repeated enables.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `HID: amd_sfh`, action `Add`. The stated intent is to
+restore ASUS sensor operation with a DMI quirk and expose an interrupt
+setting. |
+| 1.2 Tags | `Signed-off-by: Helge Bahmann <hcb@chaoticmind.net>` ·
+`Signed-off-by: Basavaraj Natikar <Basavaraj.Natikar@amd.com>` ·
+`Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>` · `Signed-
+off-by: Jiri Kosina <jkosina@suse.com>`. These are all the trailers. |
+| 1.3 Body | The author identifies incorrect sensor operation on the
+TP420UA/TM420UA. The message gives no affected release, trace, or error
+code. Its descriptions of interrupt polarity and a “runtime override”
+both need qualification from the code. |
+| 1.4 Hidden fix | The DMI addition restores operation on existing
+hardware. The module parameter is a separate, user-visible addition. |
 
 ### Phase 2 — Diff analysis
 
-- **2.1 Record:** `drivers/ufs/host/ufs-qcom.c` changes by **+39/−8**
-  and `drivers/ufs/host/ufs-qcom.h` by **+3/−2**. The scope is three
-  static functions and one private host structure.
-- **2.2 Record:** `ufs_qcom_init_lane_clks()` switches from bulk
-  acquisition to named lookups for TX0 and RX0, plus RX1 when
-  `lanes_per_direction > 1`. Lookup errors propagate through
-  `dev_err_probe()`. `ufs_qcom_enable_lane_clks()` now returns
-  immediately when already enabled, enables those clocks in order, and
-  unwinds earlier successes on failure. `ufs_qcom_disable_lane_clks()`
-  releases them in reverse order. The header replaces the bulk array and
-  count with three clock pointers. [Candidate
-  diff](https://git.kernel.org/mkp/scsi/c/f07317a8d57f)
-- **2.3 Record:** The local UFS core tracks its own enable for each
-  clock in `clk_list_head`. The Qualcomm bulk helper independently
-  increments those same clocks, including non-lane clocks. Two
-  successful Qualcomm enables followed by one Qualcomm disable leave an
-  extra reference. The common clock framework skips hardware disable
-  while the count remains positive. [Core clock
-  management](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:9853) ·
-  [Clock reference counting](/home/sasha/linux-
-  cve/drivers/clk/clk.c:1251)
-- **2.4 Record:** The unwind matches each successful enable. Single-lane
-  and ACPI paths can leave clock pointers `NULL`, which the clock APIs
-  accept. The main compatibility risk is stricter lookup during probe.
-  All 25 Qualcomm ARM64 UFS controller nodes examined in this checkout
-  had the names required for their lane count. [Clock
-  API](/home/sasha/linux-cve/include/linux/clk.h:1188) · [Single-lane
-  example](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/qcom/sm6115.dtsi:1206)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/hid/amd-sfh-hid/amd_sfh_pcie.c`,
+**+9/−0**. Two lines declare and describe the parameter. Seven add a DMI
+entry. No function body changes. |
+| 2.2 Before and after | **Hunk 1:** `intr_disable` defaults to `true`
+and gains a Boolean boot/module-load parameter. Mode `0444` exposes it
+read-only in sysfs. **Hunk 2:** the ASUS previously retained `true`.
+Matching both its vendor and product now invokes `mp2_disable_intr()`,
+which assigns `false` during PCI probe. |
+| 2.3 Mechanism | The v2 start, stop, and stop-all routines copy that
+Boolean directly into the firmware command. The quirk clears the disable
+bit. PCI IRQ setup is a separate path. |
+| 2.4 Quality and risk | The quirk reuses the existing HP workaround.
+The principal limitation is parameter precedence: on either matching
+machine, probe overwrites an explicit `intr_disable=1`. On an unlisted
+v2 machine, the parameter changes behavior only when explicitly
+supplied. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes bulk acquisition, both bulk
-  operations, and the private bulk fields to `9caef8568831`, “Use
-  clk_bulk APIs for managing lane clocks.” Its diff also removed the
-  already-enabled guard. It first appeared in the v6.8 development cycle
-  and is an ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` target. I inspected
-  `9caef8568831` directly. Its stated purpose was to simplify handling
-  and rely on firmware to describe the clocks.
-- **3.3 Record:** `c1553fc105df` subsequently added lane-clock handling
-  during Hibern8 gating. The more recent local `7e7bd62d6dc7` changes
-  the Milos suspend policy. Both leave the bulk operations in place.
-- **3.4 Record:** Nitin Rawat is a recurring Qualcomm UFS contributor.
-  His related changes include `5127be409c6c` on UFS power-down and
-  `720fa0cb59e4` on `ufs_qcom_setup_clocks()`. Reviewer Manivannan
-  Sadhasivam is the listed Qualcomm UFS maintainer. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:28105)
-- **3.5 Record:** The patch uses existing clock APIs, the existing lane
-  count, and the existing enable flag. I found no prerequisite commit.
-  The clean application and ARM64 object build independently confirm
-  source compatibility.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `b300667b33b2b` began setting the disable bit in all three
+v2 commands, first released in v5.17. `c1db0073212ef` introduced the
+Boolean and HP exception, first released in v6.9. Both are ancestors of
+local `HEAD`. These dates establish the code history. The exact first
+failing ASUS release is unverified. |
+| 3.2 `Fixes:` target | The candidate has no `Fixes:` trailer. The
+earlier HP fix does name `b300667b33b2b` and explains that the HP
+firmware cannot handle the disable bit being set. |
+| 3.3 Related history | The local file history includes MP2 version
+tracking, tablet-mode registration, and PCI BAR validation. None
+supplies the ASUS match. The candidate is patch 1 of a four-patch
+submission. |
+| 3.4 Author | The path-limited HID history search found this candidate
+under Helge Bahmann’s name upstream. `MAINTAINERS` lists signatories
+Basavaraj Natikar for AMD SFH and Jiri Kosina for HID core. |
+| 3.5 Prerequisites | The Boolean, DMI callback, table, probe call, and
+v2 command writers all exist locally. Patches 2–4 are independent new-
+SoC work. |
 
-### Phase 4 — Mailing-list review
+### Phase 4 — Mailing lists and reports
 
-- **4.1 Record:** `b4 dig` found V1 dated July 13, 2026 and V2 dated
-  September 9, 2026. Konrad Dybcio asked for direct clock acquisition
-  and raised the downstream disable order. Rawat responded that the
-  controller was suspended and adopted direct lookup in V2. V2 was the
-  latest revision found, and its normalized patch ID matches the commit.
-  [V1 discussion](https://lore.kernel.org/linux-
-  scsi/20260713173434.883386-1-nitin.rawat@oss.qualcomm.com/) · [V2
-  discussion](https://lore.kernel.org/linux-
-  scsi/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com/)
-- **4.2 Record:** Original recipients included Sadhasivam, Dybcio, James
-  Bottomley, Martin Petersen, `linux-scsi`, `linux-arm-msm`, and LKML.
-  Sadhasivam gave `Reviewed-by` and suggested a future cleanup to
-  balance the callers directly. He accepted the guard in this fix.
-  [Maintainer review](https://lore.kernel.org/linux-
-  scsi/ogl5cq5updw4u3iy4tpnijozpengmkvskfuozxvfamgehtoobi@yb4a65wbuvbw/)
-- **4.3 Record:** The `Link:` leads to the patch and review. The author
-  describes the CXO symptom there. I found no independent hardware
-  report, measurement, or affected-user count in either thread.
-- **4.4 Record:** The maintainer’s application notice identifies V2 as
-  **1/1**. The two submissions were revisions of one standalone patch.
-  [Application notice](https://lore.kernel.org/linux-
-  scsi/178952247944.2757716.10567000988538089004.b4-ty@b4/)
-- **4.5 Record:** Neither recovered thread contains a stable nomination
-  or NAK. Separate stable-archive searches returned HTTP 403, so
-  discussion elsewhere on that list remains unverified.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the September 2 patch by
+patch ID. `-a` found v1 of this four-patch series. Earlier April and
+July submissions contain the same ASUS strings and callback. Bahmann
+explicitly described clearing the disable flag to restore operation. The
+September automated review flagged the reversed wording, parameter
+precedence, and read-only mode. The code confirms all three
+observations. No human NAK or stable nomination appeared in the
+retrieved thread. [Earlier discussion](https://lore-
+kernel.gnuweeb.org/linux-
+input/ecadaac8-e222-420a-ac5b-4d529fb3317e%40amd.com/T/) · [September
+review](https://lore-kernel.gnuweeb.org/linux-
+input/20260902135453.5C9351F000E9%40smtp.kernel.org/) |
+| 4.2 Recipients | `b4 dig -w` identified Basavaraj Natikar, Jiri
+Kosina, Benjamin Tissoires, `linux-input`, and Helge Bahmann. Mario
+Limonciello reviewed the series and Kosina acknowledged applying it
+upstream. [Series thread](https://lore-kernel.gnuweeb.org/linux-
+input/59682a31-49b9-4db2-b8b4-6abaf27fa9fc%40kernel.org/T/) |
+| 4.3 User impact | A TM420UA owner posted a sensor-discovery failure
+with zero sensors enabled and error `-95`. That establishes a real
+symptom on the named model. The report does not isolate this commit as
+the remedy. Bahmann’s submission is the direct evidence for the remedy.
+The affected population size is unknown. [TM420UA owner’s
+report](https://github.com/sebanc/brunch/issues/1940) · [Bahmann’s
+submission](https://lore.kernel.org/linux-
+input/6879487.lOV4Wx5bFT@lothlorien/) |
+| 4.4 Series context | The cover letter explicitly separates the ASUS
+quirk from patches 2–4, which add a PCI ID and change presence and
+device-mode reporting for newer SoCs. [Cover
+letter](https://lore.kernel.org/linux-
+input/20260902134431.3146117-1-Basavaraj.Natikar@amd.com/) |
+| 4.5 Stable discussion | Searches of the stable-list mirror by subject,
+model, and SHA returned no matches. A separate submission nominated a
+similar quirk for the **TP420IA** and reported hardware testing on that
+model. Its test and nomination apply to that different DMI entry.
+[TP420IA submission and test](https://lists.openwall.net/linux-
+kernel/2026/10/19/1674) |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** The modified functions are
-  `ufs_qcom_init_lane_clks()`, `ufs_qcom_enable_lane_clks()`, and
-  `ufs_qcom_disable_lane_clks()`.
-- **5.2 Record:** `ufs_qcom_init()` calls the lookup helper. HCE enable
-  notification, resume, and clock setup call the enable helper. Suspend,
-  clock setup, and driver exit call the disable helper. These are the
-  normal Qualcomm variant’s registered callbacks. [Variant
-  operations](/home/sasha/linux-cve/drivers/ufs/host/ufs-qcom.c:2919)
-- **5.3 Record:** The relevant callees change from bulk
-  get/enable/disable to `devm_clk_get()`, `clk_prepare_enable()`, and
-  `clk_disable_unprepare()`. The core still manages its own clock list.
-  The SM8150 device tree gives a concrete example where `ref_clk` maps
-  to `RPMH_CXO_CLK` alongside the lane clocks. [SM8150
-  controller](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/qcom/sm8150.dtsi:2072)
-- **5.4 Record:** On link-off resume, `__ufshcd_wl_resume()` first
-  invokes the Qualcomm resume callback, which enables lane clocks. It
-  then calls `ufshcd_reset_and_restore()`. Host restoration reaches
-  `ufshcd_hba_enable()`, whose pre-change notification enables lane
-  clocks again. Separately, ordinary SCSI I/O completion can release the
-  last request and queue the idle-gating worker. These are reachable PM
-  and storage paths. [Resume](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:10514) · [Host
-  restoration](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:8245) ·
-  [Idle gating](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:2107)
-- **5.5 Record:** The nearby Rockchip UFS driver also acquires clocks in
-  bulk, using `devm_clk_bulk_get_all_enabled()`. The search found no
-  second Qualcomm-style lane helper in the host drivers examined.
-  [Rockchip usage](/home/sasha/linux-cve/drivers/ufs/host/ufs-
-  rockchip.c:182)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | No functions are added or edited. The existing
+functions that determine the outcome are `mp2_disable_intr()`,
+`amd_start_sensor_v2()`, `amd_stop_sensor_v2()`, and
+`amd_stop_all_sensor_v2()`. |
+| 5.2 Callers | `amd_mp2_pci_probe()` passes the table to
+`dmi_check_system()`, which invokes the callback on a match. The v2
+operations table supplies start and stop during client initialization,
+power management, and teardown, and stop-all during removal and
+shutdown. |
+| 5.3 Callees | The callback assigns the Boolean and returns. The
+command writers encode it and use `writel()` to submit the command to
+MP2. The v2 IRQ handler separately clears pending interrupts. |
+| 5.4 Reachability | PCI probe selects the v2 operations and schedules
+`sfh_init_work()`. That calls `amd_sfh_hid_client_init()`, which starts
+sensors and checks their responses. If none enables, it returns
+`-EOPNOTSUPP` before registering sensor HID devices. In this checkout
+the failure occurs in deferred initialization. [PCI probe](
+/home/sasha/linux-cve/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c:544) ·
+[Sensor discovery]( /home/sasha/linux-cve/drivers/hid/amd-sfh-
+hid/amd_sfh_client.c:312) |
+| 5.5 Similar patterns | The HP ProBook x360 435 G7 uses this same
+callback. The SFH 1.1 command writers set their own bit directly. The
+new parameter controls the v2 writers that read the global. |
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
-  `1a0388846138`. The local file contains all three bulk operations and
-  lacks the enable guard. [Local driver](/home/sasha/linux-
-  cve/drivers/ufs/host/ufs-qcom.c:345)
-- **6.2 Record:** The upstream diff passed `git apply --check --index`
-  against both files. I applied it to an isolated copy of the local
-  source and cross-compiled `ufs-qcom.o` with ARM64 defconfig and
-  `CONFIG_SCSI_UFS_QCOM=m`. No backport edits were needed.
-- **6.3 Record:** Path-limited history and direct source inspection
-  found no equivalent fix in this checkout. The Hibern8 change adds
-  another caller while retaining the faulty helper.
+| Step | Record: |
+|---|---|
+| 6.1 Affected code | `git describe HEAD` returned `v7.3.6`, commit
+`1a0388846138e`, confirmed by the Makefile. The local table contains
+only the HP quirk, so the ASUS receives the default disable bit. |
+| 6.2 Backport difficulty | `git apply --check --index` passed. Compared
+with the candidate’s parent, the local file differs only by PCI BAR
+checks farther down in probe. The exact patch applied to a temporary
+copy and the patched `amd_sfh.o` compiled and linked. |
+| 6.3 Equivalent fix | Local source and path-limited history searches
+found no TP420UA/TM420UA entry or alternate workaround for it. The
+existing HP entry cannot match the ASUS vendor and product. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT** — Qualcomm UFS host-controller power
-  management. The affected code is hardware-specific and participates in
-  storage-controller initialization, suspend, resume, and idle gating.
-  [Driver configuration](/home/sasha/linux-
-  cve/drivers/ufs/host/Kconfig:57)
-- **7.2 Record:** The local UFS subsystem is active. Its latest 20 path-
-  limited commits include clock-scaling, Hibern8, error-handling, and
-  Qualcomm suspend fixes. Blame dates this particular defect to the
-  earlier bulk-clock conversion.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by population. This concerns the AMD
+Sensor Fusion Hub PCI/HID driver on specific convertibles. Loss of the
+sensor hub is material to their owners. |
+| 7.2 Activity | The latest 20 local subsystem commits include November
+HID-report fixes, September BAR validation, and August tablet-mode work.
+The interrupt workaround predates that activity. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is Qualcomm UFS systems using
-  the driver-managed clock path. ACPI skips lane lookup. The firmware-
-  managed SA8255P variant has separate init, HCE, and PM callbacks.
-  [Firmware-managed operations](/home/sasha/linux-
-  cve/drivers/ufs/host/ufs-qcom.c:2948)
-- **8.2 Record:** A link-off resume provides a concrete repeated-enable
-  sequence. Normal I/O and platform PM reach clock gating without a
-  special userspace interface. An unprivileged process’s ability to
-  force a particular platform power state, and the frequency of the
-  failure in deployments, remain unverified.
-- **8.3 Record:** **MEDIUM** — a retained clock reference can defeat
-  low-power operation. The reference imbalance is verified in code and
-  in the focused test. CXO shutdown failure is author-reported. The
-  available evidence gives no measured power delta.
-- **8.4 Record:** **Meaningful benefit, low regression risk.** The fix
-  removes a reproducible accounting error in a normal PM path. The
-  principal risk is probe failure with firmware missing a newly
-  mandatory clock name. The in-tree device descriptions, maintainer
-  review, successful build, and error-path tests support backporting.
+| Step | Record: |
+|---|---|
+| 8.1 Population | The automatic change requires the AMD SFH driver, the
+matching ASUS DMI strings, and a command path that consumes the v2 bit.
+The Kconfig option is `CONFIG_AMD_SFH_HID`. |
+| 8.2 Trigger | Normal driver binding and sensor initialization are
+sufficient. No application action, timing race, or elevated user action
+is needed to encounter the failure. Supplying a module-load option is a
+separate administrative action. |
+| 8.3 Severity | **MEDIUM** for the system, with loss of sensor
+functionality on the affected laptop. A discovery failure is documented.
+The evidence establishes no crash, corruption, or security impact. |
+| 8.4 Trade-off | **High benefit for affected owners, low default
+regression risk.** The automatic behavior change is gated by both DMI
+strings. The broader cost is a new load-time interface with the
+precedence limitation described above. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Decision
 
-- **9.1 Record:** Evidence for backporting includes the locally
-  reachable imbalance, successful before/after test, matching device-
-  tree names, maintainer review, clean application, and ARM64 build. The
-  remaining uncertainties are hardware power measurements, deployed
-  firmware outside the checkout, and separate stable-list discussion.
-- **9.2 Record:** The six requested checks give the following results.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+**9.1 Record:** The evidence for backporting is the author’s model-
+specific workaround, an independent report of sensor-discovery failure,
+the existing HP precedent, a clean local build, and a verified command-
+bit change. The evidence against is the unnecessary breadth of the
+module parameter and the misleading changelog. An end-to-end run of the
+final commit on a TP420UA/TM420UA remains unverified.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Reference accounting and
-  unwind verified with the actual helper bodies and mocked clocks. ARM64
-  object built. |
-  | Fixes a real user-affecting bug | PASS | Reachable duplicate enable,
-  retained reference, and author-reported CXO shutdown failure. |
-  | Important issue | PASS | A normal PM transition can leave hardware
-  clocked during low-power operation. |
-  | Small and contained | PASS | +42/−10 across one driver and its
-  private header. |
-  | No new features or APIs | PASS | Existing clock APIs and existing
-  driver entry points. |
-  | Applies to this tree | PASS | Exact patch applied and compiled on
-  v7.3.6. |
+**9.2 Record:**
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver bug fix.
-- **9.4 Record:** Backport the upstream commit as written to this
-  checkout.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** for the hardware fix | The
+author’s original description agrees with the command writers. The
+patched driver built, and before-and-after tests exercised DMI selection
+and command encoding. Hardware-test limits are stated above. |
+| Fixes a real user bug | **PASS** | The author reports restoring
+VivoBook operation. An owner independently documented failed discovery
+on the TM420UA. |
+| Important issue | **PASS** | Loss of sensor functionality qualifies
+under the local rules’ explicit hardware-quirk provision. |
+| Small and contained | **PASS** | Nine added lines in one existing
+driver. |
+| No new features or APIs | **FAIL** | `intr_disable` is a new user-
+visible boot/module-load parameter. |
+| Applies to this tree | **PASS** | Exact patch passed the index check
+and built against v7.3.6. |
+
+**9.3 Record:** The model-specific DMI entry qualifies for the hardware-
+workaround exception. [Local stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
+
+**9.4 Record:** I recommend the complete candidate for v7.3.6. The
+optional parameter has a documented limitation, but the ASUS workaround
+operates automatically and independently of it.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Read the commit object and trailers. Confirmed the subject,
-author, reviewer, sign-offs, link, and reported symptom. |
-| 2 | Inspected every diff hunk and `git show --numstat`. Checked NULL-
-clock behavior, reference counting, rollback order, lane-count parsing,
-bindings, and 25 local DT controller definitions. All five single-lane
-and 20 dual-lane definitions examined contained the required names. |
-| 3 | Ran line-limited blame on both files, inspected the introducing
-commit, and used ancestry checks against `HEAD` and release tags. It is
-absent from v6.7 and present in v6.8-rc1. Path-limited file, author, and
-function history identified the related changes above. |
-| 4 | Ran `b4 dig` with the default, `-a`, `-w`, and `-m` modes. Its
-remote patch-ID search errored, but author/subject lookup recovered the
-thread. Read both revision mboxes and independently matched V2’s
-normalized patch ID, `3a560368f8dc`. Direct web viewing failed. Separate
-stable-list queries returned 403. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
-reads to trace the variant callbacks, link-off resume, HCE re-enable,
-I/O completion, idle worker, core clock loop, and sibling bulk-clock
-usage. |
-| 6 | Verified the tag, Makefile version, local source, ancestry, clean
-patch application, and successful AArch64 object build. The two reviewed
-files in the working tree remained unchanged. |
-| 7 | Read Kconfig, `MAINTAINERS`, and the latest 20 local UFS commits.
-Confirmed driver scope, reviewer role, and subsystem activity. |
-| 8 | Ran the original and patched helper bodies against counted mock
-clocks. The original retained one non-lane reference after two enables
-and the corresponding lane and core releases. The patch passed single-
-lane, dual-lane, ACPI, repeated-call, lookup-error, enable-error,
-unwind, and retry cases. Physical CXO behavior was not independently
-measured. |
-| 9 | Compared the verified results with the checkout’s stable rules.
-The decision rests on the local defect, reachable call sequence, and
-tested correction. |
+| 1 | Checked the repository root, release, Makefile, and exact commit
+message. Compared the subject and all four trailers with the supplied
+candidate. The matching project directory had no memory index. |
+| 2 | Read `git show --numstat`, both hunks, the callback, all local
+`intr_disable` references, module-parameter declarations, and sysfs
+permission handling. Confirmed +9/−0, command-bit polarity, and `0444`
+behavior. |
+| 3 | Ran line-limited blame, inspected `b300667b33b2b` and
+`c1db0073212ef`, and checked ancestry against release boundaries and
+`HEAD`. Searched path-limited file, subsystem, and author history and
+checked `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read the ten-
+message September mbox and the sixteen-message earlier thread. Direct
+lore requests and some `b4` lookups returned access or server errors.
+The saved threads and archive mirror supplied the discussions. Checked
+the TM420UA report, the separate TP420IA test, and the stable-list
+mirror. The HP Bugzilla page blocked access. The Ubuntu tracker entry
+concerned Zen 6 enablement. |
+| 5 | With no semcode tool available, used `git grep` and source
+inspection to trace DMI matching, PCI probe, deferred initialization,
+HID registration, v2 MMIO writes, power management, teardown, and the
+separate SFH 1.1 path. |
+| 6 | Compared the candidate parent with `HEAD`, searched for equivalent
+fixes, checked the exact patch against the index, and applied it to an
+archived copy. Built `amd_sfh_pcie.o` and `amd_sfh.o` with
+`CONFIG_AMD_SFH_HID=m`. `readelf` confirmed Boolean parameter metadata.
+The checkout’s driver sources remained clean. |
+| 7 | Read the driver Kconfig, maintainer entries, and latest 20 path-
+limited subsystem commits to verify scope and activity. |
+| 8 | Compiled a userspace harness using the baseline and patched DMI
+table, callback, kernel matching logic, and v2 start-command writer with
+simulated MMIO. All six cases passed on each version. The ASUS default
+changed from `1` to `0`. The existing HP case, different product,
+different vendor, and explicit-setting cases behaved as predicted. |
+| 9 | Compared the verified behavior with the checked-out stable rules
+and all six requested criteria. The hardware behavior of the final
+binary on the exact ASUS model, the first failing ASUS release, and the
+number of affected owners remain **unverified**. |
 
 **YES**
 
- drivers/ufs/host/ufs-qcom.c | 47 ++++++++++++++++++++++++++++++-------
- drivers/ufs/host/ufs-qcom.h |  5 ++--
- 2 files changed, 42 insertions(+), 10 deletions(-)
+ drivers/hid/amd-sfh-hid/amd_sfh_pcie.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
-index e013d96213c49..4d7e651bc749e 100644
---- a/drivers/ufs/host/ufs-qcom.c
-+++ b/drivers/ufs/host/ufs-qcom.c
-@@ -347,7 +347,9 @@ static void ufs_qcom_disable_lane_clks(struct ufs_qcom_host *host)
- 	if (!host->is_lane_clks_enabled)
- 		return;
+diff --git a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
+index 061a63519d441..ac24811ca3aa3 100644
+--- a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
++++ b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
+@@ -41,6 +41,8 @@ module_param_named(sensor_mask, sensor_mask_override, int, 0444);
+ MODULE_PARM_DESC(sensor_mask, "override the detected sensors mask");
  
--	clk_bulk_disable_unprepare(host->num_clks, host->clks);
-+	clk_disable_unprepare(host->rx_lane1_sync_clk);
-+	clk_disable_unprepare(host->rx_lane0_sync_clk);
-+	clk_disable_unprepare(host->tx_lane0_sync_clk);
+ static bool intr_disable = true;
++module_param_named(intr_disable, intr_disable, bool, 0444);
++MODULE_PARM_DESC(intr_disable, "override the interrupt disable sensor bit");
  
- 	host->is_lane_clks_enabled = false;
- }
-@@ -356,28 +358,57 @@ static int ufs_qcom_enable_lane_clks(struct ufs_qcom_host *host)
+ static int amd_sfh_wait_response_v2(struct amd_mp2_dev *mp2, u8 sid, u32 sensor_sts)
  {
- 	int err;
+@@ -313,6 +315,13 @@ static const struct dmi_system_id dmi_sfh_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "HP ProBook x360 435 G7"),
+ 		},
+ 	},
++	{
++		.callback = mp2_disable_intr,
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "VivoBook_ASUSLaptop TP420UA_TM420UA"),
++		},
++	},
+ 	{}
+ };
  
--	err = clk_bulk_prepare_enable(host->num_clks, host->clks);
-+	if (host->is_lane_clks_enabled)
-+		return 0;
-+
-+	err = clk_prepare_enable(host->tx_lane0_sync_clk);
- 	if (err)
--		return err;
-+		goto out;
-+
-+	err = clk_prepare_enable(host->rx_lane0_sync_clk);
-+	if (err)
-+		goto out_disable_tx_lane0;
-+
-+	err = clk_prepare_enable(host->rx_lane1_sync_clk);
-+	if (err)
-+		goto out_disable_rx_lane0;
- 
- 	host->is_lane_clks_enabled = true;
- 
- 	return 0;
-+
-+out_disable_rx_lane0:
-+	clk_disable_unprepare(host->rx_lane0_sync_clk);
-+out_disable_tx_lane0:
-+	clk_disable_unprepare(host->tx_lane0_sync_clk);
-+out:
-+	return err;
- }
- 
- static int ufs_qcom_init_lane_clks(struct ufs_qcom_host *host)
- {
--	int err;
- 	struct device *dev = host->hba->dev;
- 
- 	if (has_acpi_companion(dev))
- 		return 0;
- 
--	err = devm_clk_bulk_get_all(dev, &host->clks);
--	if (err <= 0)
--		return err;
-+	host->tx_lane0_sync_clk = devm_clk_get(dev, "tx_lane0_sync_clk");
-+	if (IS_ERR(host->tx_lane0_sync_clk))
-+		return dev_err_probe(dev, PTR_ERR(host->tx_lane0_sync_clk),
-+				     "failed to get tx_lane0_sync_clk\n");
-+
-+	host->rx_lane0_sync_clk = devm_clk_get(dev, "rx_lane0_sync_clk");
-+	if (IS_ERR(host->rx_lane0_sync_clk))
-+		return dev_err_probe(dev, PTR_ERR(host->rx_lane0_sync_clk),
-+				     "failed to get rx_lane0_sync_clk\n");
- 
--	host->num_clks = err;
-+	/* In case of single lane per direction, don't read lane1 clocks */
-+	if (host->hba->lanes_per_direction > 1) {
-+		host->rx_lane1_sync_clk = devm_clk_get(dev, "rx_lane1_sync_clk");
-+		if (IS_ERR(host->rx_lane1_sync_clk))
-+			return dev_err_probe(dev, PTR_ERR(host->rx_lane1_sync_clk),
-+					     "failed to get rx_lane1_sync_clk\n");
-+	}
- 
- 	return 0;
- }
-diff --git a/drivers/ufs/host/ufs-qcom.h b/drivers/ufs/host/ufs-qcom.h
-index 1a20e007a546e..d2647695abe3a 100644
---- a/drivers/ufs/host/ufs-qcom.h
-+++ b/drivers/ufs/host/ufs-qcom.h
-@@ -331,8 +331,9 @@ struct ufs_qcom_host {
- 	struct phy *generic_phy;
- 	struct ufs_hba *hba;
- 	struct ufs_pa_layer_attr dev_req_params;
--	struct clk_bulk_data *clks;
--	u32 num_clks;
-+	struct clk *tx_lane0_sync_clk;
-+	struct clk *rx_lane0_sync_clk;
-+	struct clk *rx_lane1_sync_clk;
- 	bool is_lane_clks_enabled;
- 
- 	struct icc_path *icc_ddr;
 -- 
 2.53.0
 
