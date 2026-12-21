@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874987;
-	b=jHteTyHsjxPGtAsayITNRTMjJZstFqqcjn9kUFxFMhQvW/uhC5BIPkMiUyRz1giJbACz
-	 Qga3U52TwB3RLJfNeQFZkJTmZjjrQOmg0OyCrdJrY7wSaIhU7zTV5xDukmouCB99EQuqf
-	 OwRM3ZDB0kU5nZyx43Bg552fMllhH+ffRCMgxLoF0QBJtXoWGhSf8Z2IFMr08eQd81mC+
-	 Hha51/1QEM2zJns6RGybxKkT/KD3leHYEYqtqIrprkRtJa1Xbub1HZTX7Aq7lHLoDyPYO
-	 E2puWPcRgEXw8kKdBRor4WseNVTFIZs9zkKXgxKLnz/5ATCXO1qPiNqCHDQw1/Hj5cg==
+	t=1797874992;
+	b=lTMqiFQnFV4Zr1sasdSJf/5IFHqCJj1cicUUQY66jUKKzi0e8+R0VJ3WKzSa9j01xoxK
+	 zUkkiI3B67iF5aNbW/MmcMZ/dqU0wsKxWRZ2IGmRFKcyXcsxj16lrkdHTez4xohvvjZNx
+	 y6M/QTvM75Szsu1lOfAiA5xiZySR+nfL53RgYjbPo1O+k7NM4YC05L1qVhODzJkg8ekjj
+	 QPpoxlFi7k0lqubNAECxwmJ452vbhizaHPGTlpChxitO9h/2vmOX+5MTKIkSklxIwVz+Y
+	 /qnCaUFn7WEBJ5rLYFEgDncRkin/Wx3UlBP5cpK5S+IhIjkYkbTJ5QevvDGEFrIYWLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874992;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=yYArGpYeDtntzHo2M8LMlO+cR0K8zQVxou0CIWrYUdk=;
-	b=DTQV5tsqWuLcDc6IM89A7+eRTAgQagwDBJCbnaS3/2mhGwGpcEasIqyXU/dikr7dnown
-	 ZmB2zT54T62WpXVMTFt/r/XeLzcxkUpFdT7DgGfTUGlGO/zjx36ohncfOgva09PT4H5Js
-	 Mk4f81KaTxuHUtP8CQj+/aODPkv/1SK0Z823iRl3Txd8Q/zpIJN2V4tpKTpLFN+oNfNBq
-	 0dRje7hF/32RXJ93ZQ7WaGKDCzCkJCTToPGvXlx5DdGLD1jMXactz7VSqYy/LmMkscw2p
-	 2DgQ4fZxwpcGxYzcVMaSbLlblK9ynMRyZ7W7idLOLfEgvEFK1V7DTt5nSzWxiWcfc1g==
+	bh=/2616/RVA6q7xA4DryeCvfYkl6YH3MVM+F54/9vDjho=;
+	b=T1lBoP6tAb43S5sh4eYs5n9akjTH/nCs1bZyIVC1wOyYfSYQUUrgYyhwmekoBuZSMJzO
+	 P3NJSg/d/0wLbFE4U0VSkZIWlG+7BuVjkiP3EmOHgvTVRUwYckLLe0ILPxYiZ5unOSXGR
+	 NYTdSTYFXWphOvR2/WiY6Z/PG3dYwqJ4Pdbf2KpetPkI/DhxnuRR+1aMKMCQHV0IUrw4z
+	 okT8wVjWePHII3AdMBC7NAeXmKULhEwS9csliqmDFvKCoeudUEZ3gaohSQi6BPFOipQKL
+	 Fp4RxhgBeglheg4adhrzYG3yGBdskyY5kXp0nAOFae+s+1YOZ5jbEIjcUECeDC7upTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMlF27F3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M79DJpfP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E257760C62AB;
-	Mon, 21 Dec 2026 17:43:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D99C66086CCB;
+	Mon, 21 Dec 2026 17:43:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMlF27F3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A2711F000DB;
-	Mon, 21 Dec 2026 17:43:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M79DJpfP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB4641F000DA;
+	Mon, 21 Dec 2026 17:43:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874986;
-	bh=yYArGpYeDtntzHo2M8LMlO+cR0K8zQVxou0CIWrYUdk=;
+	s=k20260515; t=1797874992;
+	bh=/2616/RVA6q7xA4DryeCvfYkl6YH3MVM+F54/9vDjho=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JMlF27F363GXLF5qdUfHhcxdWsWVFZdeeBaikIaDmNrzfH4RHwv4Wae4ion1RmIs1
-	 KU4xusXej8mA3iv4vJDk3eZsuPDMifyy6QBHwHVwd94mHWdmn+uDCIrldO47yborD9
-	 gnYzdyGGExIQgJcMgoBEY/4Ovlb6vUpWhp1UQV5qdU0Zj+/ZOIlkD3n12UoIwUajL2
-	 yn1msuWsuJ/q+/aYJ4xiHZrIbvUnM120S9dIZPiYWjnntN5IBQfCt65jtmuUE49ncp
-	 0P8NAzXNIz/401WTJlP2X065IFSMqwAx0G+JZXT+NOKQiwkHR8lkVyZKv8A23ROPT9
-	 Jo6Nk6y490Y9g==
+	b=M79DJpfPTwMlF3HU4IBa5Y5fp3MbDbLMa0aWOOV4p80wpMXOclR206rrFFXTFWOvH
+	 D1a3wml4OQo1LCxWHmPYhsylE7CxyxFIrt6UplN7OlRgrMkk1KRDV5ypm391FbhnGG
+	 HdElVhjJlW6qhg1kWT4nkOUQY9RwXv+vL1AZVHBDhkAmxyi2XZcYL4c8Ia8OAeiY1b
+	 2VeNMUuaBfRXrXeKj8RwQVZf3fXn6dhFvDNIntwDF3v2ag2VTg2VUtLB8agPiG/l+0
+	 G0nnP3Iw7m6wiB1g8ieS44FNPqAkHhyMdBkm0uQuHnrvFNIjqjm+++n5rtXjkFqs3g
+	 vaW+ILP7QDilQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Peng Fan <peng.fan@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Vadym Shevchuk <0xsheff@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-spi@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] spi: use dmaengine_get_dma_device() for DMA mapping
-Date: Mon, 21 Dec 2026 12:04:52 -0500
-Message-ID: <20261221171316.1184659-977-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: usb-audio: Add quirk for Shanling UP4
+Date: Mon, 21 Dec 2026 12:04:56 -0500
+Message-ID: <20261221171316.1184659-981-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,357 +71,318 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Peng Fan <peng.fan@nxp.com>
+From: Vadym Shevchuk <0xsheff@gmail.com>
 
-[ Upstream commit cb5a15943d7d9c78cc5bef86ee080010c1029c70 ]
+[ Upstream commit b42663cecdf4403a230baafb31bae136e90fd142 ]
 
-Replace chan->device->dev with dmaengine_get_dma_device(chan) in the
-SPI core (spi.c) and SPI mem (spi-mem.c) DMA mapping helpers so that
-DMA mapping goes through the correct device when the DMA controller
-has per-channel IOMMU domains (chan_dma_dev=true).
+The Shanling UP4 (0a12:1244, CSR-based, UAC1, full speed) sets the
+MaxPacketsOnly bit in its AS isochronous endpoint descriptor. With
+UAC_EP_CS_ATTR_FILL_MAX set, the driver fills every 1 ms packet up to
+wMaxPacketSize, i.e. 48 frames, regardless of the sample rate. At
+44.1 kHz the device expects 44/45 frames per packet and outputs only
+silence. 48 kHz works because both packet sizes are the same there.
 
-Assisted-by: Claude:claude-opus-4-6
-Signed-off-by: Peng Fan <peng.fan@nxp.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260916-spi-dma-v1-1-2b30657d373d@nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Measured with aplay on hw:UP4,0, 4 s of S16_LE stereo:
+
+  before: 44.1 kHz consumed at ~48030 frames/s, done in 3.68 s, silent
+  after:  44.1 kHz consumed at ~44220 frames/s, done in 4.00 s, audible
+
+48 kHz plays fine both before and after the change. Regular music
+playback at 44.1 kHz through PipeWire sounds fine as well.
+
+Clear the attribute for this device, as is already done for the MOTU
+MicroBook IIc. Since the packet sizes are equal at 48 kHz, this does
+not change anything for other devices that may share this CSR USB ID
+and only use 48 kHz.
+
+Link: https://lore.kernel.org/all/CAPHAwzdUNRbZjBQuYKLf18EK_QGq0gR6Vx3YMZ=ffYKBogUtLA@mail.gmail.com/
+Signed-off-by: Vadym Shevchuk <0xsheff@gmail.com>
+Link: https://patch.msgid.link/20261005125953.190316-1-0xsheff@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `cb5a15943d7d` to the checked-out **v7.3.6** tree. Its SPI code
-still maps buffers through the DMA controller device even when the
-channel has its own mapping device. On hardware with a separate IOMMU
-domain for that channel, the resulting DMA address need not be valid for
-the transfer. The patch applies cleanly, both changed files compiled,
-and a before-and-after test verified the device chosen for mapping and
-unmapping. [SPI message mapping](/home/sasha/linux-
-cve/drivers/spi/spi.c:1449) · [DMAengine device
-selection](/home/sasha/linux-cve/include/linux/dmaengine.h:1806)
+**Backport `b42663cecdf4` to the checked-out Linux 7.3.6 tree.** The
+Shanling UP4 produces silence at 44.1 kHz because this tree honors an
+incorrect USB endpoint flag. The author measured audible, correctly
+timed playback after clearing that flag and confirmed that 48 kHz still
+worked. I verified that the eight-line patch applies cleanly and that
+the patched source compiles against this checkout. [Upstream
+commit](https://git.zx2c4.com/linux-
+rng/commit/sound/usb?id=b42663cecdf4403a230baafb31bae136e90fd142)
+
+## Verification
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 1.1 Subject | Subsystem `spi`, action `use`. The stated intent is to
-use the DMAengine channel’s mapping device for SPI messages and SPI-
-memory operations. |
-| 1.2 Tags | `Assisted-by: Claude:claude-opus-4-6` · `Signed-off-by:
-Peng Fan <peng.fan@nxp.com>` · `Reviewed-by: Frank Li
-<Frank.Li@nxp.com>` · `Link: https://patch.msgid.link/20260916-spi-
-dma-v1-1-2b30657d373d@nxp.com` · `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
-`Acked-by`, or stable `Cc` trailer. |
-| 1.3 Body | The author identifies the root cause and the condition that
-exposes it. SPI reads `chan->device->dev` directly, bypassing channel-
-specific mapping when `chan_dma_dev` is set. The message gives no
-affected release, observed fault, reproducer, or crash trace. |
-| 1.4 Hidden fix | The neutral verb “use” describes a correctness fix.
-The old and new expressions return different devices on a supported
-DMAengine configuration. |
+| 1.1 Subject | `git show` identifies the subsystem as `ALSA: usb-
+audio`, the verb as `Add`, and the intent as correcting packet sizing on
+the Shanling UP4. |
+| 1.2 Tags | Four trailers, in order: [Link to the bug report](https://l
+ore.kernel.org/all/CAPHAwzdUNRbZjBQuYKLf18EK_QGq0gR6Vx3YMZ=ffYKBogUtLA@m
+ail.gmail.com/), `Signed-off-by: Vadym Shevchuk <0xsheff@gmail.com>`,
+[Link to the v2 submission](https://patch.msgid.link/20261005125953.1903
+16-1-0xsheff@gmail.com), and `Signed-off-by: Takashi Iwai
+<tiwai@suse.de>`. The commit has no `Fixes`, `Reported-by`, `Tested-by`,
+`Reviewed-by`, `Acked-by`, or stable `Cc` trailer. |
+| 1.3 Body | The author played four seconds of S16_LE stereo through
+`aplay`. Before the fix, 44.1 kHz playback consumed about 48,030
+frames/s, finished in 3.68 seconds, and was silent. Afterward it
+consumed about 44,220 frames/s, finished in 4.00 seconds, and was
+audible. The author also tested 48 kHz before and after, and 44.1 kHz
+music through PipeWire. The commit gives no affected-version range.
+[Author’s test results](https://patch.msgid.link/20261005125953.190316-
+1-0xsheff@gmail.com) |
+| 1.4 Hidden fix | The subject describes a quirk addition. The body
+documents the functional defect directly: the driver already recognizes
+the device, but one of its two reported playback rates produces no
+sound. |
 
 ### Phase 2 — Diff
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 2.1 Inventory | `drivers/spi/spi-mem.c` +4/−4 and `drivers/spi/spi.c`
-+2/−2. Six assignments change across three functions in one subsystem. |
-| 2.2 Hunk behavior | `spi_controller_dma_map_mem_op_data()` selects the
-channel’s mapping device for outgoing TX or incoming RX.
-`spi_controller_dma_unmap_mem_op_data()` makes the identical directional
-selection on completion. `__spi_map_msg()` resolves TX and RX
-independently before mapping transfers. Its saved devices are
-subsequently used for synchronization, normal unmap, and partial-failure
-cleanup. |
-| 2.3 Mechanism | DMA mapping takes a `struct device *`. The IOMMU
-scatterlist mapper looks up the domain for that device and installs the
-mapping there. Passing the controller device can therefore leave the
-buffer unmapped in the channel’s domain. [IOMMU scatterlist
-mapping](/home/sasha/linux-cve/drivers/iommu/dma-iommu.c:1412) |
-| 2.4 Quality | The helper returns the channel device when
-`chan_dma_dev` is set and the original controller device otherwise. The
-SPI core’s `dma_map_dev` and parent fallbacks, and SPI-memory’s parent
-fallback, retain their existing precedence. Regression risk is low. The
-OMAP ordering caveat is recorded below. |
+| 2.1 Inventory | `git show --numstat` and the full diff show one hunk,
+**+8/−0**, entirely in `snd_usb_audioformat_attributes_quirk()` in
+`sound/usb/quirks.c`. |
+| 2.2 Before and after | Before the patch, USB ID `0a12:1244` passes
+through the switch with its descriptor attributes intact. The new case
+clears `UAC_EP_CS_ATTR_FILL_MAX` in the parsed audio format and breaks.
+This happens during normal stream discovery. [Local quirk
+switch](/home/sasha/linux-cve/sound/usb/quirks.c:2119) |
+| 2.3 Mechanism | The reported maximum packet is 192 bytes. At four
+bytes per stereo frame, that is 48 frames. The local driver returns
+`maxframesize` when `fill_max` is set. At 1,000 packets/s, the nominal
+calculation instead gives 44 or 45 frames at 44.1 kHz and exactly 48 at
+48 kHz. This explains both the failure and the successful control test.
+[Packet sizing](/home/sasha/linux-cve/sound/usb/endpoint.c:186) · [Rate
+calculation](/home/sasha/linux-cve/sound/usb/endpoint.c:1377) |
+| 2.4 Quality and risk | The patch clears one bit using the same
+operation as the adjacent MOTU quirk. It adds no allocation, locking, or
+interface change. Its scope is the USB ID: the case has no product-
+string or playback-direction check. The hardware evidence covers UP4
+playback. |
 
 ### Phase 3 — Git history
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 3.1 Blame and origin | Core blame points to the
-`master`-to-`controller` rename `8caab75fd2c2`. Following the expression
-backward found `3fc25421f55e`, first released in v3.17. SPI-memory
-inherited the choice in `c36ff266dc82`, first released in v4.18. The
-relevant semantic change came later: `ab650ef6d548` introduced per-
-channel device selection in v5.11. Tegra’s per-channel IOMMU
-implementation, `321c0a15f027`, first appeared in v7.2 and is in this
-checkout. |
-| 3.2 `Fixes` target | No trailer to follow. Direct ancestry checks
-confirmed the original core and SPI-memory code, the DMAengine helper,
-and the Tegra provider change are ancestors of local `HEAD`. |
-| 3.3 Related history | `367cea239fc9` corrected partial-map cleanup,
-`af6aaacd42f7` cleared cached devices on unmap, and `9b81a87c5244` added
-KUnit coverage. These address mapping lifetime and ownership. The six
-assignments under review still select the controller device. |
-| 3.4 Author | Path-limited history shows prior SPI contributions by
-Peng Fan, including `cc1273dfac26` and `2d9a744685bc`. The local
-`MAINTAINERS` entry names Mark Brown as SPI maintainer. [SPI maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:25838) |
-| 3.5 Prerequisites | Both files already include `<linux/dmaengine.h>`.
-The local helper implements the required semantics, and the patch
-applies independently. The subsequent upstream file-history search found
-no follow-up mentioning this helper or per-channel IOMMU in the searched
-commit messages. |
+| 3.1 Blame | Line-limited `git blame` attributes the existing MOTU
+workaround to `2edb84e3047b`, the endpoint maximum-size branch to
+`8fdff6a319e7`, and the attribute-to-flag assignment to `85f71932e5f2`.
+Looking further back, `git show v2.6.12-rc2:sound/usb/usbaudio.c`
+already shows the driver honoring this bit. That dates the generic
+behavior. The first kernel on which a UP4 user encountered the mismatch
+is unverified. |
+| 3.2 Introducing commit | There is no `Fixes` target to follow. The
+evidence identifies an incorrect device descriptor and a missing device
+exception. It does not establish a kernel regression that introduced the
+UP4 symptom. |
+| 3.3 File history | The last 20 local `quirks.c` changes include
+independent Logitech, PreSonus, and Behringer quirks. On the upstream
+side, the preceding change concerns a Yamaha sample-rate quirk. The UP4
+hunk uses none of those changes. |
+| 3.4 Author | Path-limited author searches found this candidate as
+Vadym Shevchuk’s only matching `sound/usb` commit through the candidate,
+with no later match through the inspected `origin/master`. The hardware
+report and testing came from Shevchuk. `MAINTAINERS` lists committer
+Takashi Iwai as a sound maintainer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:25610) |
+| 3.5 Prerequisites | Searches for the helper, flag, and related commit
+messages found all required code in this checkout. `git merge-base --is-
+ancestor` confirmed that the MOTU precedent is in `HEAD`. The UP4 patch
+stands alone. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list investigation
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID. `-a`
-found one revision, v1. Frank Li reviewed it. Mark Brown raised a
-specific concern about OMAP McSPI using different channels per chip
-select, then accepted the patch upstream. The five-message thread
-contains no NAK or stable nomination.
-[Submission](https://patch.msgid.link/20260916-spi-
-dma-v1-1-2b30657d373d@nxp.com) · [Brown’s review
-comment](https://lore.kernel.org/r/fb9f84f1-15cc-44d5-93bc-
-dd19e6ab9690@sirena.org.uk) |
-| 4.2 Recipients | `b4 dig -w` identified Peng Fan’s two addresses, Mark
-Brown, Frank Li, `imx@lists.linux.dev`, `linux-spi@vger.kernel.org`, and
-`linux-kernel@vger.kernel.org`. Li’s two replies carry the same review
-and count as one reviewer. |
-| 4.3 Bug report | The commit link leads to the patch submission. The
-thread and targeted archive search supplied no separate incident report,
-hardware test result, or affected-user count. |
-| 4.4 Series | The archive returned one standalone patch. The maintainer
-acknowledgment identifies it as `[1/1]`. |
-| 4.5 Stable discussion | Searches of the stable archive by subject,
-helper name, and `chan_dma_dev` returned no matching discussion. A
-control query on the same endpoint retrieved the v7.3.6 release
-discussion. This establishes the search result only. |
+| 4.1 Discussion and revisions | `b4 dig -c b42663cecdf4` matched v1.
+`b4 dig -a` listed only v1, but the downloaded thread contains **v1 and
+v2**. `git patch-id --stable` returned the same patch ID for both
+submissions and the commit. V2 supplied the author’s full name. Iwai
+requested a formal patch after hardware confirmation and acknowledged
+applying v2. The retrieved discussion contains no technical objection or
+stable nomination.
+[V1](https://patch.msgid.link/20261005094433.32960-1-0xsheff@gmail.com)
+·
+[V2](https://patch.msgid.link/20261005125953.190316-1-0xsheff@gmail.com)
+· [Maintainer reply](https://lore.kernel.org/linux-sound/87ece4s2us.wl-
+tiwai@suse.de/) |
+| 4.2 Recipients | `b4 dig -w` identified the author, sound maintainers
+Takashi Iwai and Jaroslav Kysela, and `linux-sound@vger.kernel.org`.
+Iwai replied. The retrieved thread establishes no review or test by
+Kysela. |
+| 4.3 Bug report | Direct retrieval of the original message failed, but
+`b4 mbox` recovered Iwai’s reply quoting the detailed report. One user
+documented the failure on Ubuntu kernel `7.0.0-34-generic`, including
+descriptor value `0x81`, 192-byte packets, PCM pointer measurements, and
+repeatable silence without a kernel error. The subsequent patch
+submission records the post-fix test. [Quoted original
+report](https://lore.kernel.org/linux-sound/87mrsvxi2e.wl-
+tiwai@suse.de/) |
+| 4.4 Series | The downloaded mboxes, newer-revision check, and
+author/subject searches identified two revisions of one patch. The v2
+change note and identical patch IDs confirm there is no companion code
+change. |
+| 4.5 Stable discussion | The subject search returned the sound-list
+discussion. Direct stable-archive requests and list-filtered queries
+returned access or lookup errors. Separate stable-list discussion is
+**unverified** and carries no weight in the verdict. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 5.1 Functions | `__spi_map_msg()`,
-`spi_controller_dma_map_mem_op_data()`, and
-`spi_controller_dma_unmap_mem_op_data()`. |
-| 5.2 Callers | `spi_map_msg()` calls `__spi_map_msg()` from the
-transfer pump. Four KUnit cases also call it. Both SPI-memory helpers
-are called by `atmel_qspi_dma_transfer()`, `atcspi_dma_trans()`,
-`stm32_ospi_tx_dma()`, `stm32_qspi_tx_dma()`, and
-`ti_qspi_exec_mem_op()`. |
-| 5.3 Callees | Core mapping reaches `spi_map_buf_attrs()` and
-`dma_map_sgtable()`. SPI-memory goes through `spi_map_buf()` and
-`spi_unmap_buf()`. The core retains a separate mapping device for each
-direction. The DMAengine client documentation explicitly prescribes this
-helper for scatterlist mapping. [DMAengine client
-contract](/home/sasha/linux-cve/Documentation/driver-
-api/dmaengine/client.rst:130) |
-| 5.4 Reachability | An authorized `spidev` caller can reach the core
-path through `SPI_IOC_MESSAGE`, `spidev_message()`, `spi_sync()`, the
-transfer pump, and `spi_map_msg()`. For SPI-memory, `spi_mem_exec_op()`
-can dispatch to `atcspi_exec_mem_op()`, which calls `atcspi_dma_trans()`
-for eligible transfers. That function passes the mapped scatterlist to
-the selected DMA channel. [spidev dispatch](/home/sasha/linux-
-cve/drivers/spi/spidev.c:494) · [ATCSPI DMA transfer](/home/sasha/linux-
-cve/drivers/spi/spi-atcspi200.c:304) |
-| 5.5 Similar patterns | Tegra Quad SPI already uses
-`dmaengine_get_dma_device()` separately for RX and TX. Driver-private
-direct accesses also exist, including in `spi-ep93xx.c`. Their exposure
-would require a separate provider and call-path analysis. [Tegra Quad
-SPI](/home/sasha/linux-cve/drivers/spi/spi-tegra210-quad.c:787) |
+| 5.1 Modified function | The diff changes only
+`snd_usb_audioformat_attributes_quirk()`. Semcode was unavailable, so I
+traced definitions and calls with `git grep` and source reads. |
+| 5.2 Callers | The sole direct call is in
+`snd_usb_get_audioformat_uac12()`, immediately after
+`parse_uac_endpoint_attributes()`. For UAC1, that parser copies the
+descriptor’s `bmAttributes`. [Descriptor parsing](/home/sasha/linux-
+cve/sound/usb/stream.c:585) · [Quirk call](/home/sasha/linux-
+cve/sound/usb/stream.c:848) |
+| 5.3 Callees | The new case calls no function. Its downstream consumer,
+`snd_usb_endpoint_set_params()`, reads the corrected bit into
+`ep->fill_max`. During playback, `prepare_playback_urb()` obtains frame
+counts through `snd_usb_endpoint_next_packet_size()`. [Endpoint
+setup](/home/sasha/linux-cve/sound/usb/endpoint.c:1379) · [Playback
+preparation](/home/sasha/linux-cve/sound/usb/pcm.c:1567) |
+| 5.4 Reachability | The USB probe creates streams, parses the audio
+interface, and reaches the UAC1 format helper. On the userspace side,
+ALSA PCM hardware parameters configure the endpoint and the playback
+trigger installs the URB preparation callback. Ordinary playback by a
+user with access to the PCM device reaches the affected behavior, as the
+`aplay` report confirms. [USB probe](/home/sasha/linux-
+cve/sound/usb/card.c:1065) · [PCM operations](/home/sasha/linux-
+cve/sound/usb/pcm.c:1807) |
+| 5.5 Similar patterns | The adjacent MOTU MicroBook IIc case clears the
+same erroneous bit. The Jieli case explicitly sets it for a microphone
+that needs maximum packets. Both support keeping the correction device-
+specific. [Neighboring quirks](/home/sasha/linux-
+cve/sound/usb/quirks.c:2150) |
 
-### Phase 6 — Local tree
+### Phase 6 — Application to the local tree
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. All six old assignments are present. The local Tegra
-GPCDMA driver configures the channel device’s IOMMU, sets
-`chan_dma_dev`, and programs the channel stream ID. The Tegra264 device
-tree supplies `iommu-map`. TI K3 also uses the flag for channel-specific
-coherency. [Tegra provider](/home/sasha/linux-
-cve/drivers/dma/tegra186-gpc-dma.c:1547) · [Tegra264 device
-tree](/home/sasha/linux-cve/arch/arm64/boot/dts/nvidia/tegra264.dtsi:99)
-· [TI K3 provider](/home/sasha/linux-cve/drivers/dma/ti/k3-udma.c:423) |
-| 6.2 Applicability | `git apply --check --verbose` succeeded. The
-`spi.c` hunk moved by nine lines. Both patched translation units
-compiled to x86-64 objects with SPI and SPI-memory enabled for the
-check. |
-| 6.3 Equivalent fix | Direct inspection of the assignments and the
-related local history found no equivalent local fix. The earlier cleanup
-changes use whichever devices SPI selected. |
+| 6.1 Local applicability | `git describe HEAD` returned **`v7.3.6`**,
+commit `1a0388846138`; the Makefile independently reports 7.3.6.
+Searches of `HEAD:sound/usb` found neither a UP4 entry nor product ID
+`0x1244`. The descriptor parser and forced-maximum packet sizing are
+present. [Kernel version](/home/sasha/linux-cve/Makefile:2) |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted the
+supplied 20-line-context diff with a −226-line offset and no edits. I
+applied it to a temporary copy of the local source, compiled `quirks.o`
+with this checkout’s Kbuild, and confirmed the quirk function in the
+object with `nm`. The tracked source remained unchanged. |
+| 6.3 Equivalent fixes | Path-limited history and code searches found no
+equivalent UP4 fix. Local commit `d0199ae1666f` corrects buffer
+allocation when `fill_max` is set. Inspection confirmed it still honors
+the flag, so it leaves the UP4 packet-size mismatch in place. [Local
+buffer sizing](/home/sasha/linux-cve/sound/usb/endpoint.c:1179) |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 7.1 Criticality | **IMPORTANT.** These are shared SPI message and SPI-
-memory paths. Exposure depends on the controller’s DMA configuration. |
-| 7.2 Activity | The last 20 local `drivers/spi/` commits include OMAP
-DMA setup, Meson DMA unmap, and Tegra chip-select fixes. The subsystem
-is actively maintained. |
+| 7.1 Subsystem | **IMPORTANT — ALSA USB audio.** The existing `snd-usb-
+audio` driver has a generic USB AudioControl class match. The candidate
+adjusts an already recognized device. [Driver match
+table](/home/sasha/linux-cve/sound/usb/card.c:1326) |
+| 7.2 Activity | `git log -20 -- sound/usb` showed active maintenance,
+including stream interval, mixer, and device-specific corrections. The
+author and subject searches found no subsequent UP4 correction in the
+inspected upstream history. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 8.1 Population | Platform- and configuration-specific. The affected
-path requires SPI DMA and a channel whose DMA mapping device differs
-from the controller device. |
-| 8.2 Trigger | An ordinary DMA-eligible message or SPI-memory data
-operation is sufficient under that configuration. Device selection is
-deterministic. A process with access to a suitable spidev node can
-submit a message. Deployment permissions and field frequency are
-unverified. |
-| 8.3 Severity | **HIGH for affected I/O.** Selecting the wrong device
-can produce a DMA address that the active channel cannot use, causing
-the transfer to fail. The wrong device was demonstrated locally. A
-physical IOMMU fault, corruption, or system crash was not observed. |
-| 8.4 Trade-off | High benefit for affected transfers and low regression
-risk. One limitation is concrete: OMAP’s `omap2_mcspi_can_dma()` assigns
-channels for the current chip select, while `__spi_map_msg()` reads the
-controller’s channel pointers before calling `can_dma()` in its transfer
-loop. This patch cannot correct a stale channel pointer on entry. The
-review and source establish the ordering concern, but no new OMAP
-regression was demonstrated. [OMAP channel selection](/home/sasha/linux-
-cve/drivers/spi/spi-omap2-mcspi.c:1438) · [SPI mapping
-order](/home/sasha/linux-cve/drivers/spi/spi.c:1458) |
+| 8.1 Affected population | Users of the UP4 in USB DAC mode with
+`CONFIG_SND_USB_AUDIO` enabled. This workspace’s `.config` disables the
+driver, but the affected code ships in the checked-out source and is
+selectable in Kconfig. [USB audio configuration](/home/sasha/linux-
+cve/sound/usb/Kconfig:13) |
+| 8.2 Trigger | Normal 44.1 kHz stereo playback on the reported device.
+The author reproduced it through both direct ALSA playback and PipeWire.
+The trigger requires PCM device access and has no reported timing or
+privilege requirement beyond that access. |
+| 8.3 Severity | **HIGH functional impact for the affected mode.**
+Playback appears to proceed but produces complete silence at 44.1 kHz.
+The evidence establishes a sound-output failure; it supplies no crash,
+corruption, or security claim. |
+| 8.4 Benefit and risk | **High benefit for affected users, low backport
+risk.** The fix restores an advertised rate and preserves measured 48
+kHz playback on the tested UP4. The residual risk is another product
+sharing `0a12:1244` with different endpoint requirements. History
+documents a CSR ID collision at `0a12:1243` in `5ebf6b1e4596`.
+Compatibility of every product using `0a12:1244` remains unverified. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** The case for backporting rests on the local DMAengine
-contract, a provider that implements per-channel domains, six verified
-wrong-device selections in the source, and a clean standalone
-correction. The limits are the OMAP channel-publication order, the
-absence of a field report, and the lack of an end-to-end hardware test.
+**9.1 Record:** The evidence for backporting is a measured playback
+failure, successful hardware retesting, a matching local code path, an
+established quirk pattern, and a clean application and object build. The
+main concern is the breadth of the USB ID match. No UP4 was visible in
+local USB sysfs, so hardware results are the author’s. Independent
+hardware testing, other products sharing the ID, and separate stable-
+list discussion remain unverified.
 
-**9.2 Record:** Assessment against the requested stable criteria. [Local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:7)
+**9.2 Record:** I checked the candidate against the [local stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8).
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The helper implements the
-documented contract. Both files compiled, and the before-and-after test
-exercised both directions and both fallback policies. |
-| Fixes a real bug | PASS | The local functions demonstrably pass the
-wrong device when a channel advertises its own mapping device. |
-| Important issue | PASS | The wrong mapping domain can prevent SPI DMA
-I/O from completing successfully. |
-| Small and contained | PASS | Six assignment replacements in three SPI
-functions. |
-| No new feature or API | PASS | Uses an existing inline helper. |
-| Applies to the local tree | PASS | Clean application and successful
-object builds against this checkout. |
+| Obviously correct and tested | **PASS** | The local packet arithmetic
+explains both rates, and the author tested both on hardware. |
+| Fixes a real user bug | **PASS** | Audible playback was restored at
+44.1 kHz. |
+| Important issue | **PASS** | Complete loss of output at a supported
+rate qualifies as a hardware quirk under the local rules. |
+| Small and contained | **PASS** | Eight added lines, one case, one
+function, one file. |
+| No new feature or API | **PASS** | Clears an existing descriptor bit
+for one USB ID. |
+| Applies to the local tree | **PASS** | Clean apply check and
+successful compilation of the patched translation unit against 7.3.6. |
 
-**9.3 Record:** No exception is needed. This is a runtime DMA
-correctness fix.
+**9.3 Record:** The applicable exception is a hardware workaround in an
+existing driver.
 
-**9.4 Record:** The demonstrated device-selection error and the narrow
-correction justify backporting to this checkout.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the subject on `origin/master`, read the full commit and
-trailers with `git show`, and verified upstream ancestry with `git
-merge-base --is-ancestor`. |
-| 2 | Inspected `git show --numstat` and every hunk. Read the local
-helper, both fallback paths, cached device uses, DMA mapping
-implementation, and IOMMU domain lookup. |
-| 3 | Ran line-limited blame, path-limited expression and message
-searches, recent file history, and author history. Read the origin and
-provider commits. Checked adjacent release tags by ancestry to establish
-the first releases cited above. |
-| 4 | Ran `b4 dig` with `-a`, `-w`, and `-m` and read all five archived
-messages. Direct HTML access failed, including HTTP 403 responses. The
-b4 mailbox supplied the thread. After initializing b4’s search
-configuration, the all-list query returned that same thread. The stable
-endpoint returned 404 for the candidate queries and results for control
-queries. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
-inspection to trace the message pump, spidev dispatch, the five SPI-
-memory callers, DMAengine registration, map/sync/unmap, and comparable
-driver code. |
-| 6 | Verified `HEAD`, Makefile version, prerequisite ancestry, local
-assignments, and DMA-provider configuration. Ran the clean-application
-check and compiled temporary patched copies of both files. The sandbox
-initially failed because `/tmp` had exhausted its inodes. The checks
-completed using a temporary directory in the checkout, which was
-removed. A final diff confirmed the reviewed sources match `HEAD`. |
-| 7 | Read the SPI `MAINTAINERS` entry and the 20 most recent path-
-limited subsystem commits. |
-| 8 | Compiled and ran the actual changed function bodies and local
-DMAengine helper with instrumented mapping calls. Tested absent,
-ordinary, and per-channel devices independently for TX and RX, with and
-without `dma_map_dev`. **Before:** wrong map/unmap device in 10/18
-message cases and 12/36 directional SPI-memory cases. **After:** 0/18
-and 0/36. Inspected OMAP’s callback ordering separately. |
-| 9 | Compared those results with the local stable rules.
-**Unverified:** physical DMA execution, a field incident or affected-
-user count, and runtime behavior when switching OMAP chip selects. The
-verdict rests on the verified mapping-device error. |
+**9.4 Record:** For this checkout, restoring verified 44.1 kHz playback
+justifies the narrowly scoped change.
 
 **YES**
 
- drivers/spi/spi-mem.c | 8 ++++----
- drivers/spi/spi.c     | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ sound/usb/quirks.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/spi/spi-mem.c b/drivers/spi/spi-mem.c
-index 5f973ebfb8b6e..189d3c332c314 100644
---- a/drivers/spi/spi-mem.c
-+++ b/drivers/spi/spi-mem.c
-@@ -46,9 +46,9 @@ int spi_controller_dma_map_mem_op_data(struct spi_controller *ctlr,
- 		return -EINVAL;
- 
- 	if (op->data.dir == SPI_MEM_DATA_OUT && ctlr->dma_tx)
--		dmadev = ctlr->dma_tx->device->dev;
-+		dmadev = dmaengine_get_dma_device(ctlr->dma_tx);
- 	else if (op->data.dir == SPI_MEM_DATA_IN && ctlr->dma_rx)
--		dmadev = ctlr->dma_rx->device->dev;
-+		dmadev = dmaengine_get_dma_device(ctlr->dma_rx);
- 	else
- 		dmadev = ctlr->dev.parent;
- 
-@@ -92,9 +92,9 @@ void spi_controller_dma_unmap_mem_op_data(struct spi_controller *ctlr,
- 		return;
- 
- 	if (op->data.dir == SPI_MEM_DATA_OUT && ctlr->dma_tx)
--		dmadev = ctlr->dma_tx->device->dev;
-+		dmadev = dmaengine_get_dma_device(ctlr->dma_tx);
- 	else if (op->data.dir == SPI_MEM_DATA_IN && ctlr->dma_rx)
--		dmadev = ctlr->dma_rx->device->dev;
-+		dmadev = dmaengine_get_dma_device(ctlr->dma_rx);
- 	else
- 		dmadev = ctlr->dev.parent;
- 
-diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
-index c0bce20bac564..17bf07182358f 100644
---- a/drivers/spi/spi.c
-+++ b/drivers/spi/spi.c
-@@ -1456,14 +1456,14 @@ int __spi_map_msg(struct spi_controller *ctlr, struct spi_message *msg)
- 		return 0;
- 
- 	if (ctlr->dma_tx)
--		tx_dev = ctlr->dma_tx->device->dev;
-+		tx_dev = dmaengine_get_dma_device(ctlr->dma_tx);
- 	else if (ctlr->dma_map_dev)
- 		tx_dev = ctlr->dma_map_dev;
- 	else
- 		tx_dev = ctlr->dev.parent;
- 
- 	if (ctlr->dma_rx)
--		rx_dev = ctlr->dma_rx->device->dev;
-+		rx_dev = dmaengine_get_dma_device(ctlr->dma_rx);
- 	else if (ctlr->dma_map_dev)
- 		rx_dev = ctlr->dma_map_dev;
- 	else
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index a69a7904a8c96..7aaf026b66d17 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2304,6 +2304,14 @@ void snd_usb_audioformat_attributes_quirk(struct snd_usb_audio *chip,
+ 		 */
+ 		fp->attributes &= ~UAC_EP_CS_ATTR_FILL_MAX;
+ 		break;
++	case USB_ID(0x0a12, 0x1244):  /* Shanling UP4 */
++		/*
++		 * MaxPacketsOnly is set, but the device expects nominal-size
++		 * packets. Filling 48 frames per packet at 44.1 kHz results
++		 * in silence. No effect at 48 kHz, where both sizes match.
++		 */
++		fp->attributes &= ~UAC_EP_CS_ATTR_FILL_MAX;
++		break;
+ 	case USB_ID(0x1224, 0x2a25):  /* Jieli Technology USB PHY 2.0 */
+ 		/* mic works only when ep packet size is set to wMaxPacketSize */
+ 		fp->attributes |= UAC_EP_CS_ATTR_FILL_MAX;
 -- 
 2.53.0
 
