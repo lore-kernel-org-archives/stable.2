@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873807;
-	b=p30oRr588l8SvhRMMJQ5dwISJFdVraTcX7M9cKux32p1kt6pcSLQz1JS7tab+LJIpKVL
-	 bqC7GEK031po1w6eVGeFtaOn4WumayH1JTd/lW13tWgNvoVWlkurP8Ekv0hDO15D9X0+Q
-	 D6Xxfj9Op3Bm2qXmtbG0kJSmR2ZcH/bXePWoEYmJ7p6dQLvKFLN2mPArrb1L0ah3wqual
-	 UVYR9ueqBHsr6EIYHeHNlKT2B6mXXAC14sVPlzYbeAkiK5PU8sEgAqIS21chZcx9W/0L2
-	 wmTvpglfTiPHA8E0N0t7wPZ75tDCHkB2lvwxJp/jfvV3N5UUaJB9LjeRSgUt2jM02cg==
+	t=1797873811;
+	b=CSd8NnGh+qX8u0i97yTqaVSJxraO4swan6qOigJLs6vSdPD3TRYL24N9/vSI13NBA9AO
+	 vjoyZYsi0wGxXQWEJqsdrbwy8/ncsPWWTmiiCPdOvELRp4Rdokj4ShLFJgnHwd0ETT4mP
+	 WkxnUIavfIJ8sA+4dBwuNI0VsMrZxYNEf87GjNalJnj+PnRIvvQlMErpZzxeI0ift8+5y
+	 ha2pqzRLnWub7Gzj++eLxlJC0n7nMhoAKJOaqsUIo34Kvgj65A9IBnVNS3mxfFseCJ7eH
+	 /Jomkcw83Op3AB96SDHmJU6iJDQ9s37vNyZvjyWLjZTayYYlermxLNUQ7BFUD4OBt+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873807;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873811;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=PxI8voKRYlQjfllv9KWTSMsPKy83Mr45E0cIFuoeemQ=;
-	b=UPqMwuIYiFOC9EVnU2a5U7A5at0xsk1Us2asF1rhZzNllrjnkWkjylaiOwQ33UJlFSiD
-	 sYg4d1uxfsVvgkkWh9AReln4+HoaAvgrMSl2rWAnp1jvZmXwQKM8IRVqflUI26Hq2kb16
-	 rp1Gsf+CvwsFgxl8rlX1h01pgHaB7CFNS0yFKHIKTo0ynEYypoUxVvuYHAdg7sCRmjHAK
-	 Hf2+P1lB1f6BDbkrtLfCg53vaUiqpfDNy8JlubqC9Lj88N5AcaQTFIgFgdPf0EUA0n7da
-	 JtSoC25hqN3XgwZ7pgNN+4KvjQxcvCZCVU6t9OeYTrFhi4db+T7IfXwwsOsPEWgBlUQ==
+	bh=5NaeowHEUsn4DRoGbJBWUruDeqbGofV9dJcnQ7nymRM=;
+	b=O2X4Vb+hfpjdkOqV/Y8Exb+cRrs6wmNxOJnFGNr5+CVz8z9584S1l+pRa4gtVfSqqzlO
+	 WXnbdE9gvpzbvkIJFhSl1qTOExxTIFoJuIHcmMVRbc921wCxCNiFtCBtqYBNESeMdVVvf
+	 TpZB/V0xfQT0SRKWJuaM2XtNOAIx6QsTyIApUAFPzSD9GLBhH8mPrZt6GmU2UbquBc44M
+	 GDafv3bi2awYqbwHtMBO8J8A9Ucvwel0fIloyoYq2HsE8DBHK1S0EZxNNjBruasTcNvHu
+	 twKDda1i9PGr8+Khagk2ibqPL8POplMfzCg5RRDF2LHZA2Enn9kxBpxVHt/wZUzlYqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcdPKCJL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0g5FI87;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55AA2607207D;
-	Mon, 21 Dec 2026 17:23:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0845F60839CB;
+	Mon, 21 Dec 2026 17:23:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcdPKCJL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D48C1F000DC;
-	Mon, 21 Dec 2026 17:23:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0g5FI87
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AAB21F000DB;
+	Mon, 21 Dec 2026 17:23:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873807;
-	bh=PxI8voKRYlQjfllv9KWTSMsPKy83Mr45E0cIFuoeemQ=;
+	s=k20260515; t=1797873810;
+	bh=5NaeowHEUsn4DRoGbJBWUruDeqbGofV9dJcnQ7nymRM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DcdPKCJLgqsuv2NClqoFl7ExS6gT1qscJL9qBPWI0wXgso+cgHROeIrd/emtznf77
-	 xtywQCkL+QpfRGuCeGKF+K8kfcnMxflj4fvvEZgvxZa+6TEi6wPWXaykZ+G/UlbQY0
-	 7DZqcZTBcrSzs9yEAm3p8JZ8nzhleZNxvfejACaiqMWwKMg9lOHzoQ1TDI1qJ/iZbV
-	 UsHustgGElqU1nP6uZjsGIRGNaEfDwdir0IBlDpn+3xqZn/mRRNwU379tRIAg3e/5Y
-	 gjNeRGmFnxVhCIbZ+rVO5oacZScQ8RmrM0dzh8fdn93+HiiJ4lgl6to5FVZKDTo5qM
-	 qCvKH3DjIjsWg==
+	b=V0g5FI87lqA2M1Xw+oGbA4IqwaugR2TxpFC1HIQAPM+6/msz9aTUmVsLlnmEtj5CJ
+	 Tp+QC/9iAh7dgIoa7Gsy3El91foRo10HGvW5uEo7KPkZS0NUU2QB9LgtnxSVnuPWYt
+	 irbvVScZ2kE/Ytzy74t9awMVBrIAyfBoUUAEm8ed0vDcFjd+34oRkMZdZILiGW3DJU
+	 a6aPUy/oC4H+yTdL+IMNL/aK6FHAbLuw8n/02AzvUmsOTs0nHfb+07XF2HcucO0IgO
+	 U61WjCCccmRou6DsJvo4xptW36tNCZzY35L0sxNNGHjFKfbAVBXWg3EcOwSNHKwlpN
+	 zCYghXm3t0WVg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shengyu Qu <wiagn@4d2.org>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Breno Rodrigues Alves <breno3011alves@gmail.com>,
+	Georgi Djakov <djakov@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Add native DSD support for NiceHCK Octave
-Date: Mon, 21 Dec 2026 11:54:07 -0500
-Message-ID: <20261221171316.1184659-332-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] interconnect: mediatek: fix Makefile typo for mt8196
+Date: Mon, 21 Dec 2026 11:54:09 -0500
+Message-ID: <20261221171316.1184659-334-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,317 +69,185 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shengyu Qu <wiagn@4d2.org>
+From: Breno Rodrigues Alves <breno3011alves@gmail.com>
 
-[ Upstream commit d2636407bf8c056619e0d975f49bd27778e0dca6 ]
+[ Upstream commit 0fd42eec3e7f8cbb94eee72879c5dc56f8c3504e ]
 
-NiceHCK Octave is an OEM of TTGK TT39039F01-PROMAX[1] and supports DSD64/
-DSD128/DSD256/DSD512[2].
+Correct a copy-paste typo in the MediaTek interconnect Makefile that
+mapped mt8196.o to CONFIG_INTERCONNECT_MTK_MT8195 instead of MT8196.
 
-It advertises the UAC2 RAW_DATA format on altsetting 4 of its playback
-interface, but without the DSD_RAW quirk flag the driver exposes it only as
-a SPECIAL format that cannot be used.
-
-Add QUIRK_FLAG_DSD_RAW for the device (USB ID 3302:39c3), so the altsetting
-is exposed as DSD_U32_BE, enabling native DSD playback.
-
-[1] https://www.audiosciencereview.com/forum/index.php?threads/nicehck-octave-dongle-dac.65535/post-2390027
-[2] https://szttgk.com/product/HIFIAUDIOMODULE/846.html
-
-Signed-off-by: Shengyu Qu <wiagn@4d2.org>
-Link: https://patch.msgid.link/20261112173131.86655-1-wiagn@4d2.org
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Assisted-by: OpenCode AI
+Signed-off-by: Breno Rodrigues Alves <breno3011alves@gmail.com>
+Link: https://patch.msgid.link/20260905140113.21638-1-breno3011alves@gmail.com
+Signed-off-by: Georgi Djakov <djakov@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d2636407bf8c` to the checked-out Linux v7.3.6 tree
-(`1a0388846138`).** The driver already knows how to expose native DSD.
-It is missing the NiceHCK Octave’s USB ID. I tested the reported
-descriptor against the local parser before and after applying the two-
-line change. The Octave’s format changed from `SPECIAL` to `DSD_U32_BE`,
-and all three control cases passed. The patched kernel object also
-compiled. Physical playback remains unverified.
+The checks are done. This is a one-line build fix, it applies cleanly to
+v7.3.6, and the verdict is YES.
 
-### Phase 1 — Commit message forensics
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ALSA: usb-audio`. Action `Add`. The stated
-intent is to enable native DSD playback on the NiceHCK Octave. |
-| 1.2 Tags | `Signed-off-by: Shengyu Qu <wiagn@4d2.org>` · `Link:
-https://patch.msgid.link/20261112173131.86655-1-wiagn@4d2.org` ·
-`Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are the complete
-trailers. |
-| 1.3 Body | The author reports that playback altsetting 4 advertises
-UAC2 `RAW_DATA`. Without the device quirk, ALSA exposes only `SPECIAL`
-for that setting, so an application cannot select native DSD. The
-message gives the USB ID `3302:39c3`, identifies the OEM module, and
-cites its supported rates. It gives no affected kernel version or crash
-report. [Original submission](https://patch.msgid.link/20261112173131.86
-655-1-wiagn@4d2.org) |
-| 1.4 Hidden fix | The word *Add* describes the table edit. The user-
-visible problem is a missing format on an already-supported USB DAC. The
-local before-and-after test reproduced that distinction. |
+- **1.1 Subject:** subsystem `interconnect: mediatek`; verb "fix"; it
+  corrects which Kconfig symbol builds `mt8196.o`.
+- **1.2 Tags:** `Assisted-by: OpenCode AI`, author's SoB (Breno
+  Rodrigues Alves), `Link:` to the patch, and the maintainer's SoB
+  (Georgi Djakov). There is no Reported-by, Tested-by, Reviewed-by,
+  Fixes: or Cc: stable.
+- **1.3 Body:** a copy-paste typo tied `mt8196.o` to
+  `CONFIG_INTERCONNECT_MTK_MT8195`. No crash or other symptom is
+  described.
+- **1.4 Hidden fix?** No. It openly calls itself a build/Kconfig fix.
 
-### Phase 2 — Diff analysis
+## Phase 2: Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `sound/usb/quirks.c`, **+2/−0**, one hunk in the
-static `quirk_flags_table[]` initializer. No function body changes.
-[Upstream commit](https://linux.googlesource.com/linux/kernel/git/torval
-ds/linux/+/d2636407bf8c056619e0d975f49bd27778e0dca6) |
-| 2.2 Behavior | Before the change, the default table lookup supplies no
-DSD flag for `3302:39c3`. Afterward, that exact ID receives
-`QUIRK_FLAG_DSD_RAW`. During format discovery, the existing helper
-returns `DSD_U32_BE` when the parsed altsetting also has `fp->dsd_raw`.
-|
-| 2.3 Mechanism | Device identification and format classification. The
-parser already recognizes `RAW_DATA` and records it as potentially DSD-
-capable. The missing table entry prevents the second half of that check
-from succeeding. [UAC2 parser](/home/sasha/linux-
-cve/sound/usb/format.c:60) · [DSD quirk check](/home/sasha/linux-
-cve/sound/usb/quirks.c:2113) |
-| 2.4 Quality | The patch follows an existing exact-ID pattern. The flag
-applies to raw-marked settings on that device. It adds no rate, transfer
-operation, lock, or allocation. Regression risk is very low. The
-physical device’s interpretation of the selected wire format is the
-remaining hardware assumption. |
+- **2.1** One line changed in `drivers/interconnect/mediatek/Makefile`.
+  No C code changes.
+- **2.2** Before: `mt8196.o` is built only when
+  `CONFIG_INTERCONNECT_MTK_MT8195` is set. After: it is built only when
+  `CONFIG_INTERCONNECT_MTK_MT8196` is set.
+- **2.3** This is a build-system logic error with two effects:
+  - Setting `INTERCONNECT_MTK_MT8196=y/m` alone silently builds nothing.
+    MT8196 boards then have no EMI interconnect provider, so their
+    interconnect consumers can't probe.
+  - Setting MT8195 builds the MT8196 driver even when the user didn't
+    select it.
+- **2.4** The fix is obviously correct: the Kconfig defines `config
+  INTERCONNECT_MTK_MT8196` (Kconfig:31), which nothing used until now.
+  One possible regression: a stable config that sets MT8195 but not
+  MT8196 would stop getting `mt8196.ko`. That only affects configs that
+  were relying on the bug.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `3a572d94bcff` introduced the UAC2 raw-DSD marker, first
-present in v4.18. `68e851ee4cfd` moved recognition into
-`QUIRK_FLAG_DSD_RAW`, first present in v5.15. Both are ancestors of
-local HEAD. These date the mechanism. An omitted device ID has no
-identifiable introducing line or first affected release. |
-| 3.2 Fixes target | No `Fixes:` trailer, so there is no claimed
-regression commit to follow. Blame and ancestry independently establish
-that the necessary code is local. |
-| 3.3 File history | Local commit `d24b03248ac6` added the adjacent HiBy
-FC4 DSD quirk. `2149c011510c` added reset and delay flags for the
-different TTGK product `3302:17c2`. Neither supplies a DSD match for the
-Octave. |
-| 3.4 Author | The path-limited author search found this submission in
-its upstream history and no earlier `sound/usb` commit by Shengyu Qu in
-local HEAD. `MAINTAINERS` lists Jaroslav Kysela and Takashi Iwai for
-sound. Iwai signed off and replied to the submission. |
-| 3.5 Prerequisites | The device-entry macro, flag, parser, and format-
-mask replacement are all present locally. The commit references no
-prerequisite patch. Applying and compiling it standalone confirmed that
-no accompanying table edits are needed. |
+- **3.1 Blame:** line 6 comes from ce69a970390ce ("interconnect:
+  mediatek: Add support for MediaTek MT8196 EMI ICC"). That commit is in
+  v7.0 (`merge-base --is-ancestor` passed), so the typo has been in
+  every release since then, including this tree.
+- **3.2** No Fixes: tag. The implicit target is ce69a970390ce, which is
+  present here.
+- **3.3** Recent history of `drivers/interconnect/mediatek/` is
+  995832b2cebe6, 6ffd02b82243d, 510f8214440c5 and ce69a970390ce. None of
+  them touch the Makefile line, and the fix needs no prerequisites.
+- **3.4** The author is an outside contributor. The patch went in
+  through the interconnect maintainer's tree.
+- **3.5** The fix stands alone. The other two patches in its series
+  touch different files.
 
-### Phase 4 — Mailing list and hardware evidence
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched the submission by patch ID. Its
-revision search found only **v1**. The complete thread contains the
-patch and Iwai’s acceptance. Neither message raises an objection,
-requests a revision, nominates it for stable, or reports a playback
-test. [Submission](https://patch.msgid.link/20261112173131.86655-1-
-wiagn@4d2.org) · [Maintainer reply](https://lore.kernel.org/linux-
-sound/87h5hlrj16.wl-tiwai@suse.de/) |
-| 4.2 Review coverage | `b4 dig -w` and the message headers confirm both
-sound maintainers were addressed and `linux-sound` and `linux-kernel`
-were copied. Iwai is the maintainer who replied. |
-| 4.3 Report and specifications | The author documents the Linux
-symptom. An owner identifies the OEM module, and an independent device
-table corroborates the exact USB ID. NiceHCK lists **DSD64, DSD128, and
-DSD256** for the retail Octave. TTGK also lists **DSD512** for its
-module. DSD512 on the retail unit is unverified. The patch adds no
-sample rates, so that discrepancy does not affect applicability. No
-affected-user count was established. [Owner’s post](https://www.audiosci
-encereview.com/forum/index.php?threads/nicehck-octave-dongle-
-dac.65535/post-2390027) · [Device ID
-table](https://github.com/Mooling0602/nicehck-linux) · [NiceHCK
-specifications](https://www.nicehck.cn/en/store/octave) · [TTGK
-specifications](https://szttgk.com/product/HIFIAUDIOMODULE/846.html) |
-| 4.4 Series | The archive and `b4` identify one standalone patch. The
-author-and-DSD search on `linux-sound` returned that submission alone. |
-| 4.5 Stable discussion | Targeted stable-list searches for the product
-name and `3302:39c3` returned no matches. The technical assessment rests
-on the local code and tests. |
+- **4.1** `b4 dig -a` shows many revisions on 2026-09-05; v11 1/3
+  (`20260905140113.21638-1-breno3011alves@gmail.com`) is the one that
+  was applied.
+- **4.2** The only reply in the thread is from sashiko-bot ("found no
+  issues"). There were no NAKs and no human review comments.
+- **4.3** No bug report exists.
+- **4.4** The series is v11 1/3. Patch 2/3 fixes the same kind of typo
+  in regulator mtk-spmi; patch 3/3 is an unrelated dvb-core change. This
+  patch doesn't depend on either.
+- **4.5** I didn't search for any stable-list discussion; the thread
+  itself has no stable nomination.
 
-### Phase 5 — Code semantics and reachability
+## Phase 5: Semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | Only table data changes. The relevant functions are
-`snd_usb_init_quirk_flags_table()`, `parse_audio_format_i_type()`, and
-`snd_usb_interface_dsd_format_quirks()`. |
-| 5.2 Callers | During USB probe, `snd_usb_audio_create()` calls
-`snd_usb_init_quirk_flags()`, which reads the built-in table on the
-default path. USB stream discovery later reaches the type-I parser,
-which calls the DSD helper. [Card initialization](/home/sasha/linux-
-cve/sound/usb/card.c:724) · [Format parser](/home/sasha/linux-
-cve/sound/usb/format.c:158) |
-| 5.3 Callees and results | The table lookup ORs the matching flags into
-`chip->quirk_flags`. The parser sets `fp->dsd_raw` from the descriptor.
-For this combination, the helper returns `SNDRV_PCM_FMTBIT_DSD_U32_BE`,
-and the parser uses it as the setting’s format mask. A separate function
-discovers supported rates. [Table lookup](/home/sasha/linux-
-cve/sound/usb/quirks.c:2739) · [Rate discovery](/home/sasha/linux-
-cve/sound/usb/format.c:790) |
-| 5.4 Userspace reachability | Probe creates the streams, the UAC2 path
-reads `bmFormats`, and `snd_usb_add_audio_stream()` accumulates the
-format bits. On PCM open, `setup_hw_info()` exposes that mask to
-applications. Local ALSA defines a 32-bit physical width for
-`DSD_U32_BE`. `SPECIAL` has no defined physical width. [Stream
-registration](/home/sasha/linux-cve/sound/usb/stream.c:520) · [PCM
-hardware capabilities](/home/sasha/linux-cve/sound/usb/pcm.c:1119) ·
-[ALSA format definitions](/home/sasha/linux-
-cve/sound/core/pcm_misc.c:149) |
-| 5.5 Similar patterns | The local HiBy FC4 entry uses the same single
-flag. It served as a positive control. The neighboring TTGK product
-served as a same-vendor negative control. |
+- **5.1–5.3** No functions are modified. The object being gated,
+  `mt8196.c`, registers the platform driver `emi-icc-mt8196` (compatible
+  `mediatek,mt8196-emi`), which probes through `mtk_emi_icc_probe`.
+- **5.4** The EMI node is a DT child of the DVFSRC node, which `mtk-
+  dvfsrc.c` populates with `devm_of_platform_populate` (line 690).
+  Neither this tree nor mainline has an MT8196 board DTS (only
+  `mt8196-gce.h` and `mt8196-pinfunc.h`), so the affected users are
+  those booting downstream DTs.
+- **5.5** The sibling patch 2/3 shows the same copy-paste mistake
+  elsewhere.
 
-### Phase 6 — Applicability to the local tree
+## Phase 6: Local tree
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, consistent
-with the Makefile. The local driver has the reported default behavior.
-Searches found neither `3302:39c3` nor a vendor-wide `0x3302` DSD match.
-|
-| 6.2 Application | The upstream commit’s ordinary diff passes `git
-apply --check` at a line offset of −272 and applies cleanly to a copy of
-the local file. The expanded 20-line-context diff in the question fails
-strict matching because surrounding entries differ. It passes with
-`-C3`. **Use the upstream commit as-is.** |
-| 6.3 Equivalent fixes | Local ID, product-name, and path-history
-searches found no equivalent built-in fix. The unpatched test returned
-exactly `SPECIAL` for the reported raw descriptor. |
+- **6.1** The tree is v7.3.6, and the typo is present verbatim in its
+  Makefile.
+- **6.2** `git apply --check` of upstream 0fd42eec3e7f8 succeeds
+  cleanly.
+- **6.3** No fix for this is in the tree yet.
 
-### Phase 7 — Subsystem context
+## Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this decision. The code belongs
-to the maintained ALSA USB-audio driver, while the changed behavior is
-scoped to one DAC ID. |
-| 7.2 Activity | The last 20 local `sound/usb` changes include ongoing
-device quirks, descriptor handling, and mixer fixes. The local quirk-
-file history includes comparable native-DSD additions. |
+- **7.1** MediaTek interconnect driver: peripheral, SoC-specific.
+- **7.2** Moderately active.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Owners of USB device `3302:39c3` using
-`CONFIG_SND_USB_AUDIO` and native DSD playback. |
-| 8.2 Trigger | With default quirks, enumeration classifies the reported
-raw setting as `SPECIAL`. An application with access to the playback PCM
-encounters the missing format when requesting native DSD. The tested
-result is deterministic and requires no timing race. |
-| 8.3 Severity | **MEDIUM**, a complete loss of a documented playback
-mode for affected users. The reported symptom is confined to that
-function. |
-| 8.4 Risk–benefit | **High benefit for affected owners, very low
-regression risk.** In the test, the two-line entry corrected the Octave
-raw setting. Ordinary PCM on the Octave, raw data on the other TTGK
-product, and native DSD on the HiBy all retained their expected results.
-|
+- **8.1** Affects anyone building for MT8196 (ARM64 MediaTek, for
+  example downstream Chromebook kernels).
+- **8.2** Triggered by configuration alone: anyone who sets the MT8196
+  option without the MT8195 one is hit every time.
+- **8.3** The driver is missing, so DVFSRC bandwidth voting is
+  unavailable and interconnect consumers may defer probing. Severity is
+  MEDIUM, a functional/build correctness problem rather than a crash.
+- **8.4** Benefit is moderate, risk is minimal: one Makefile line and no
+  code. The only downside is the config corner case described in 2.4.
 
-### Phase 9 — Synthesis
+## Phase 9: Synthesis
 
-**9.1 Record:** Evidence for backporting includes a documented hardware
-capability, a confirmed local format mismatch, an exact-ID fix, an
-existing driver precedent, a successful object build, and a passing
-behavioral test. The main limitation is the absence of end-to-end
-playback evidence. The retail DSD512 claim and the first affected
-release remain unresolved. Neither is required for this format fix.
+**For:** it's a real build/Kconfig bug in code present since v7.0, the
+fix is trivially verifiable, it's one line, and it applies cleanly.
+Makefile and Kconfig build fixes are an accepted stable exception.
 
-**9.2 Record:** The local stable rules expressly include device IDs and
-hardware quirks. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+**Against:** there is no in-tree MT8196 board DTS, there is no human
+review beyond the maintainer applying it, and a config that only enabled
+MT8195 would lose `mt8196.ko`.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **PASS** | Patched `quirks.o`
-compiled. Before-and-after parser tests passed for the target and three
-controls. Test coverage ends at format selection. |
-| 2. Real user-visible bug | **PASS** | The local parser lacks the
-native DSD format bit for the author-reported descriptor on a DAC sold
-with DSD support. |
-| 3. Important issue | **PASS** | Device-specific loss of native DSD
-qualifies under the documented hardware-quirk rule. |
-| 4. Small and contained | **PASS** | Two added lines in one existing
-table. |
-| 5. No new feature or API | **PASS** | The driver flag, native DSD
-implementation, and userspace format already exist. |
-| 6. Applies to this tree | **PASS** | The upstream commit applies
-directly to v7.3.6 and the patched object builds. |
+**Stable rules checklist:**
+1. Obviously correct: PASS. Symbol name is fixed to match the Kconfig
+   entry.
+2. Real bug: PASS. The Kconfig option has no effect in this tree.
+3. Important: PASS, borderline. A broken config option prevents driver
+   use.
+4. Small: PASS. One line.
+5. No new features: PASS.
+6. Applies to this tree: PASS. Clean apply confirmed.
 
-**9.3 Record:** The applicable exception is an exact device ID enabling
-an existing hardware quirk.
+**Exception category:** build fix (Kconfig/Makefile).
 
-**9.4 Record:** Backport the upstream commit without modification to
-this checkout.
+## Verification
+- [Phase 1] Read the upstream commit 0fd42eec3e7f8 message: the tags are
+  as listed above.
+- [Phase 2] Read the local Makefile and Kconfig: `mt8196.o` is gated by
+  MT8195, and `INTERCONNECT_MTK_MT8196` is defined at Kconfig:31.
+- [Phase 3] `git blame -L 6,6`: the line comes from ce69a970390ce, which
+  is an ancestor of v7.0.
+- [Phase 3] `git log -- drivers/interconnect/mediatek/`: no intervening
+  change to the Makefile line.
+- [Phase 4] `b4 dig -a`: v11 1/3 is the applied version. The thread mbox
+  has only a sashiko-bot "no issues" reply and no NAKs.
+- [Phase 5] Read `mt8196.c`: driver `emi-icc-mt8196` with compatible
+  `mediatek,mt8196-emi`; `mtk-dvfsrc.c:690` populates children.
+- [Phase 5] `git ls-tree` on local and origin/master DTS: no MT8196
+  board `.dts`.
+- [Phase 6] `git describe HEAD`: v7.3.6. `git apply --check` of the
+  upstream patch: clean.
+- UNVERIFIED: whether any distro config sets MT8195 without MT8196 and
+  so relies on the bug.
 
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the repository and version with `git rev-parse`, `git
-describe HEAD`, and the Makefile. Located the candidate with a path-
-limited subject search on `origin/master`. Read its full message and
-trailers with `git show`. |
-| 2 | Inspected the complete diff, stat, table initializer, flag lookup,
-and parser branches. Confirmed one file, one hunk, +2/−0. `git diff
---check` passed. |
-| 3 | Ran targeted blame on the table neighbors, raw marker, flag
-predicate, and mask replacement. Rechecked against the pinned checkout
-SHA. Compared release-tag source for the historical first appearances,
-checked ancestry with `git merge-base --is-ancestor`, and searched file,
-author, and function history with paths restricted to USB audio. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read both messages.
-Initial web and Atom archive requests did not return the thread or
-search results. The `b4` mailbox and archive mailbox searches succeeded.
-Retrieved the cited owner post and OEM page directly, and checked the
-retail specifications and independent USB ID listing. |
-| 5 | Semcode was unavailable. Used `git grep` and pinned source reads
-to trace probe, descriptor parsing, stream registration, PCM open,
-hardware-parameter handling, physical widths, and separate rate
-discovery. |
-| 6 | Compared the working file’s blob hash to pinned HEAD. Checked the
-ordinary and expanded diffs, applied the ordinary diff to a temporary
-copy, and searched local code and history for the ID or an equivalent
-match. The checkout’s source file remained clean. |
-| 7 | Read the sound entry in `MAINTAINERS`, USB-audio `Kconfig`, and
-the last 20 path-limited subsystem and quirk-file commits. |
-| 8 | Built the patched `quirks.o` with Kbuild. Compiled and ran an
-isolated host test using the local quirk table, lookup, and parser
-function bodies with synthetic descriptors. The Octave raw mask changed
-from `0x80000000` (`SPECIAL`) to `0x10000000000000` (`DSD_U32_BE`). All
-three controls passed before and after. |
-| 9 | Checked the six criteria against the local stable rules.
-**Unverified:** physical USB descriptors, audible playback, retail
-DSD512 operation, and affected-user count. No Octave was attached to the
-test host. |
+The fix is a one-line build fix to a Kconfig symbol that has had no
+effect in this tree since v7.0, with essentially no regression risk.
 
 **YES**
 
- sound/usb/quirks.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/interconnect/mediatek/Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index d94422e1b424f..1ed7e84ae7474 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2751,6 +2751,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_DSD_RAW),
- 	DEVICE_FLG(0x3302, 0x17c2, /* TTGK Technology USB-C Audio */
- 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
-+	DEVICE_FLG(0x3302, 0x39c3, /* NiceHCK Octave */
-+		   QUIRK_FLAG_DSD_RAW),
- 	DEVICE_FLG(0x339b, 0x3a07, /* Synaptics HONOR USB-C HEADSET */
- 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
- 	DEVICE_FLG(0x3443, 0x930d, /* NexiGo N930W 60fps Webcam */
+diff --git a/drivers/interconnect/mediatek/Makefile b/drivers/interconnect/mediatek/Makefile
+index 6bd656668f5d8..64170ab163ff7 100644
+--- a/drivers/interconnect/mediatek/Makefile
++++ b/drivers/interconnect/mediatek/Makefile
+@@ -3,4 +3,4 @@
+ obj-$(CONFIG_INTERCONNECT_MTK_DVFSRC_EMI) += icc-emi.o
+ obj-$(CONFIG_INTERCONNECT_MTK_MT8183) += mt8183.o
+ obj-$(CONFIG_INTERCONNECT_MTK_MT8195) += mt8195.o
+-obj-$(CONFIG_INTERCONNECT_MTK_MT8195) += mt8196.o
++obj-$(CONFIG_INTERCONNECT_MTK_MT8196) += mt8196.o
 -- 
 2.53.0
 
