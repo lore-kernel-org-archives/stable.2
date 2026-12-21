@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873548;
-	b=vnyw+M+HZ4XwY5aPAj8oIWaz5ArMcCi2yTRbRA7OGU7mC5EcAdQGDk+DgepSPb8MrlKV
-	 WvjZOckzLquQcV1clLfJVjlJoVi413EURc4e9ir83N8iehu4RIxca5OcbGe9ilDi4qBrH
-	 uLmXjp/PmkNbaHXXcLp+rj0GCgyBHH16QYP+/dXDkUuIgiA9ZxpxumBu3ANLV+dqdK+NN
-	 YHX5zNrL57uIlRwv8boqPfyofMPeQxQzvsFNFXGFngthBHWMIdbThYkI1tTDStu5JIRTD
-	 8wtIJbshcUJu4/nrU/ia9x38Y38OolXqX0/isdWJ+d33aB2y4PqZcb9FWOvGJ3ovA9g==
+	t=1797873554;
+	b=IBHKw6L+FyF5nfDIvemwKs373z/keGkxH+ijyebJw8yq5Bo0IHzSm+fgiJNgx6PlnZSl
+	 fT1/ySgbQ4pP8/2aFC7mboLxguTG5YPERglcumo2ShfNS9SEPfedAarV3NLSHQXeEe+PL
+	 gBj7a2xK03Eh5ctvZsPr2yo1q9xFo/KGOTyc5b/G/GHxJ8ehPabWXB71OkjgZc8AFFQYS
+	 qHRf5NQOhpDlLYzsUrZwC2QbKlRvCgAHV0/fUqI193mM1iURi3OSGvPaCzL7oRCN5nlVg
+	 8dDM52UDfekYQGPnZrQPxIwNuh552JquPY9Zf0eKS7DqBFX2zu99rNUI9tFQRIZCVOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873554;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=J+E1fUfZ4IF01qEIb3AhIIVJO0a2ZM5Sp3oDasofWkM=;
-	b=GrigRv6LziPLIDV1yHNp2tzgv5GX1Q4iGTHpSCX5qDajG0EE+JGJwSZyJUwHLevI/VR3
-	 U/LHkNYTTYGwpxOMT09xNa+R5wux2Q91BeTS5TilC6odBEU3nwv6IYNLimySeyZuL7wpN
-	 o2H4jpfWiVQRoUELIdK+ZvEKx7AxQPPNcXtd1x9wgU2J9dbQGmsNBh3jdkhgG2SBaXAIT
-	 HXWd2ndeqKXAmlLcR7kMCAkGSjspwXhZL4dvue+INcrZkiuY1ctAmr3t3aoyBfqqznG5U
-	 YuW44Juv5PpXVHOSQatZ4L+0j6k93XDueVoA3qI5i5Vj3Q9+VJ7Kb6MY2OyTOAAU75w==
+	bh=QWOItC9FoRfU9oxm+h9fsk7rbINEvrFMQIoMaesc5eA=;
+	b=MSMjpXo31teuhoSD11htKxSZlqipL8o6SPVkeI6RtOzG8PGmuAVX1/Rb4Od+F44hjVwd
+	 rVeNv4/y1nxl01d6rzpar2mpjK8cTWykkTEEeFhBkvv0pnzScO2zIulF3Yirb5SMNPLJz
+	 AJa4avuKwa3M6Tpp0FamUt7KpRQRfmbZMWJYXai+Zz1vC28oh4cNJ/QIu4JRENyNVUr6a
+	 b5j/HZO+p5+opPthfM6wzQ6GT/Cr8i5erwk3Meuys6iBn4vXLi61C7hDJDDaxh+IVdxDq
+	 w8nv8xuIaUD7ChgAYgCzpFtBmVr5+RXMpz3J4+nOtGGBAeimqdoa7Dt84+ZO6gKqlJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hG+vSIYj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brxu+VDI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4B1B606C89E;
-	Mon, 21 Dec 2026 17:19:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ADA36090855;
+	Mon, 21 Dec 2026 17:19:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hG+vSIYj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19D021F008B5;
-	Mon, 21 Dec 2026 17:19:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brxu+VDI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 946E21F000D9;
+	Mon, 21 Dec 2026 17:19:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873548;
-	bh=J+E1fUfZ4IF01qEIb3AhIIVJO0a2ZM5Sp3oDasofWkM=;
+	s=k20260515; t=1797873554;
+	bh=QWOItC9FoRfU9oxm+h9fsk7rbINEvrFMQIoMaesc5eA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hG+vSIYjE2/mpDpkrRaSlP5/4zdMgoefXDHLTFdg3oEU3Cb3zVtggANTsSUT9IhIT
-	 EuyqU7tn7jX+2p5ek/liIAT2EvN5dfSSStSUh3XYHVhSELpTaeeC3vRa0V8i6auGAN
-	 q4N5X41WsbZ7f0ZcIL3cxXvowGcOhEUj0OnmTboQ12d4yQsjL5pgkDeOCK5bqqCMWo
-	 7HysHsnEOzgiOgLz+mFIqLxn+z+OTtqDkj6h7qgvpsa2LEedWWCcHjHne0pk/WfNqJ
-	 p96Leh0arb+BIfn6p/qA9RwOHd1/dHqmMu3aCx4uNexdeMGiMChjJnPgs4rhAMeyE+
-	 4b8435zsMKT4Q==
+	b=brxu+VDIV5/+MUi1SPe6r/ITfvajjvXCa4VKii77a2p2hpLXYgADuvGZmYK3I2d6n
+	 LQm7tdOulubAgVqiXlI05UdfcuwjnS2mOCSln7f/y3TjEM2fYIomtzS3s+c/jR5B4m
+	 YRyZSm+xkXgSjbuYCdvS1rkdUE5D+nQRl0/JiturrT/ZxpBgXJ3nUptZH+ut7R3RDJ
+	 q0CwaVXhnm6NnYdRStDw+OtSMnJMxwCXQUH3RZV3+l4lS4G15DauU87fJBzHkMp5I6
+	 Xnm0bt82r+WW6QU0ZXz29NNZfQZFU+/5j8dQHbnEZepcUzUaVLSF4iEx0BtlNt0CVr
+	 Ks6ibEd4CJfvg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Martin George <martinus.gpy@gmail.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Martin George <marting@netapp.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
+Cc: Lijo Lazar <lijo.lazar@amd.com>,
+	Mukul Joshi <mukul.joshi@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	axboe@fb.com,
-	sagi@grimberg.me,
-	linux-nvme@lists.infradead.org,
+	Felix.Kuehling@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] nvme-sysfs: serialize DH-HMAC-CHAP secret updates
-Date: Mon, 21 Dec 2026 11:51:44 -0500
-Message-ID: <20261221171316.1184659-189-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Fix kfd device lock during partition
+Date: Mon, 21 Dec 2026 11:51:47 -0500
+Message-ID: <20261221171316.1184659-192-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,465 +76,545 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Martin George <martinus.gpy@gmail.com>
+From: Lijo Lazar <lijo.lazar@amd.com>
 
-[ Upstream commit bdd56686afbc4e84eebff90ae7be7c1c62e21c49 ]
+[ Upstream commit 09b336c57518f363eeca7d1e2f8da041fcb613ae ]
 
-dhchap_secret_store() and dhchap_ctrl_secret_store() free/replace the
-stored secret and swap ctrl->host_key / ctrl->ctrl_key, but hold
-dhchap_auth_mutex only around the key assignment; the free/replace and
-the show handlers run unlocked. Concurrent writes to the same attribute
-can thus double-free the secret or the old key, and a concurrent show()
-can read the secret as it is freed (use-after-free).
+The compute partition switch locked the kfd device, freed it during the
+pre-switch teardown, and then unlocked at the end - by which point
+adev->kfd.dev referenced the newly reinitialized device, so the unlock
+landed on the wrong object and the per-device lock was never balanced.
 
-Hold dhchap_auth_mutex across the whole update, and in the show handlers.
-Keep nvme_auth_stop() outside the mutex, since it waits for
-dhchap_auth_work, which itself takes dhchap_auth_mutex.
+Add a dedicated prepare function to unwind and clean up kfd device.
+Don't use the global lock during teardown. A new device is created after
+partition switch; hence there is no need to do 'unlock' on a different
+object after the switch.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20261116100244.7824-1-marting@netapp.com?part=1
-Signed-off-by: Martin George <marting@netapp.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+User is not supposed to run any process on the device during partition
+switch. Keep acquire/release semantics for init_complete so that the
+device remains unavailable for a process till its reinitialization is
+complete.
+
+Signed-off-by: Lijo Lazar <lijo.lazar@amd.com>
+Reviewed-by: Mukul Joshi <mukul.joshi@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The DH-HMAC-CHAP sysfs handlers in this 7.3.6 tree free and replace
-secrets outside `dhchap_auth_mutex`. That is a real double-free and use-
-after-free, and the fix is small enough to backport.
+**Backport `09b336c57518` to the checked-out v7.3.6 tree.** A successful
+compute-partition switch can leave two KFD counters at `-1`. Teardown
+decrements the global suspend counter even though the switch acquired
+only a per-device lock. After reprobe, the switch decrements the
+replacement device’s counter, which started at zero. The next KFD
+suspend can consequently skip process suspension. The patch fixes both
+accounting errors, applies cleanly, and builds against this checkout.
+[Local counter implementation](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_device.c:1124) · [Upstream diff](http
+s://git.kernel.org/linus/09b336c57518f363eeca7d1e2f8da041fcb613ae)
 
-## Phase 1: Commit message forensics
+## Phase 1 — Commit message
 
-**Step 1.1**
-Record: [nvme-sysfs] [serialize] [hold `dhchap_auth_mutex` across DH-
-HMAC-CHAP secret updates and shows]. The verb is “serialize”; the
-message describes a concurrency bug, not a feature.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `drm/amdgpu`, action `Fix`. The claimed intent
+is to correct KFD device locking across a compute-partition switch. |
+| 1.2 Tags | `Signed-off-by: Lijo Lazar <lijo.lazar@amd.com>`,
+`Reviewed-by: Mukul Joshi <mukul.joshi@amd.com>`, `Signed-off-by: Alex
+Deucher <alexander.deucher@amd.com>`. These are the complete trailers. |
+| 1.3 Body | The author describes locking one KFD device, destroying it,
+then unlocking its replacement. The proposed fix separates partition
+teardown from driver removal and publishes the replacement’s readiness
+before a process can bind to it. The message gives no affected release,
+observed crash, or test result. |
+| 1.4 Hidden fix | The lock fix is explicit. Inspection also establishes
+a concrete consequence of the global decrement that the message does not
+spell out: it changes when suspend and resume act on KFD processes. |
 
-**Step 1.2**
-Record:
-- Reported-by: Sashiko <sashiko-bot@kernel.org>
-- Closes: https://sashiko.dev/#/patchset/20261116100244.7824-1-
-  marting@netapp.com?part=1
-- Signed-off-by: Martin George <marting@netapp.com>
-- Reviewed-by: Christoph Hellwig <hch@lst.de>
-- Signed-off-by: Keith Busch <kbusch@kernel.org>
-- No Fixes: tag and no Cc: stable@vger.kernel.org (expected for this
-  review)
-- One reporter, an automated bot. The maintainer review is the stronger
-  signal.
+## Phase 2 — Diff analysis
 
-**Step 1.3**
-Record: `dhchap_secret_store()` and `dhchap_ctrl_secret_store()` free
-and replace the stored secret and swap `ctrl->host_key` /
-`ctrl->ctrl_key`, but the mutex covers only the pointer assignment. Show
-handlers read the secret with no lock. Concurrent stores can double-free
-the secret or the old key. A concurrent show can read the secret while
-it is freed. `nvme_auth_stop()` stays outside the mutex because it waits
-for `dhchap_auth_work`, and that work takes the same mutex. No kernel
-version range is named. No stack trace is included.
+**2.1 Record:** Seven files under `drivers/gpu/drm/amd`, with 45
+additions and 24 deletions. The following inventory covers the changed
+functions, declarations, and control paths.
 
-**Step 1.4**
-Record: This is an explicit memory-safety fix, not a cleanup disguised
-as one.
+| File | Added / removed | 2.2 Record: behavior before and after |
+|---|---:|---|
+| `amdgpu/amdgpu_amdkfd.c` | +19 / −0 | New
+`amdgpu_amdkfd_prepare_partition_switch()` checks the old device for
+users. On success it clears `adev->kfd.init_complete`, finalizes the old
+KFD, clears its pointer, and subtracts its VRAM contribution. A busy
+result returns before teardown. |
+| `amdgpu/amdgpu_amdkfd.h` | +6 / −0 | Declares the two new internal
+helpers and supplies the `kgd2kfd_device_fini()` stub for builds without
+KFD. |
+| `amdgpu/amdgpu_xcp.c` | +4 / −2 | `amdgpu_xcp_pre_partition_switch()`
+previously called ordinary removal and returned zero. It now calls
+partition preparation and propagates its error. |
+| `amdgpu/aqua_vanjaram.c` | +1 / −10 |
+`aqua_vanjaram_switch_partition_mode()` delegates the busy check to
+preparation, exits on failure, and drops the post-reprobe unlock. |
+| `amdgpu/soc_v1_0.c` | +1 / −10 | `soc_v1_0_switch_partition_mode()`
+makes the same three control-flow changes. |
+| `amdkfd/kfd_device.c` | +8 / −2 | `kgd2kfd_device_init()` publishes
+readiness with a release store after node initialization. The existing
+cleanup and free move into `kgd2kfd_device_fini()`. Ordinary
+`kgd2kfd_device_exit()` calls that helper and then performs its global
+unlock. |
+| `amdkfd/kfd_flat_memory.c` | +6 / −0 | `kfd_init_apertures()` acquire-
+loads the KFD readiness flag and skips an incomplete device before
+creating per-process device data. |
 
-## Phase 2: Diff analysis
+**2.3 Record:** This is a lock-counter and object-lifetime bug.
+`kgd2kfd_check_and_lock_kfd()` increments the old object’s
+`kfd_dev_lock` and releases `kfd_processes_mutex` before returning. The
+defect concerns which counter is decremented. In particular, the code
+establishes neither a stuck mutex nor a dereference of the freed object
+at the final unlock. [Lock and unlock
+implementations](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_device.c:1529) · [AMDGPU unlock
+wrapper](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c:828)
 
-**Step 2.1**
-Record: `drivers/nvme/host/sysfs.c`, +26/−8. Functions:
-`dhchap_secret_show`, `dhchap_secret_store`, `dhchap_ctrl_secret_show`,
-`dhchap_ctrl_secret_store`. Single-file, surgical. Both attributes are
-`DEVICE_ATTR_ADMIN_RW` (mode 0600).
+**2.4 Record:** The fix preserves the busy check, resource cleanup, VRAM
+accounting, and ordinary removal’s global unlock. It also distinguishes
+two readiness flags correctly: clearing the AMDGPU-side flag leaves the
+old KFD object’s own flag available to its cleanup routine. The main
+regression-sensitive area is process binding during reinitialization.
+The acquire/release pair covers publication of the new device’s
+initialized state. [Existing cleanup guard](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_device.c:980) · [Patch and
+review](https://lore.kernel.org/amd-
+gfx/20260909075121.598208-1-lijo.lazar@amd.com/)
 
-**Step 2.2**
-Record:
-- Show handlers: previously returned `sysfs_emit()` of
-  `opts->dhchap_secret` or `opts->dhchap_ctrl_secret` with no lock.
-  After the change they copy the string into the sysfs buffer while
-  `dhchap_auth_mutex` is held, then unlock and return.
-- Store handlers: previously called `nvme_auth_stop()`, then `strcmp`,
-  `kfree_sensitive` of the old secret, pointer replace, and a snapshot
-  of `host_key`/`ctrl_key` all unlocked. The mutex covered only
-  `ctrl->host_key = key` / `ctrl->ctrl_key = key`. After the change,
-  `nvme_auth_stop()` is still first, then the mutex covers compare,
-  parse, free/replace, and the key snapshot/swap. The old key is freed
-  after unlock. Every error and same-secret path unlocks before return.
+## Phase 3 — Git history
 
-**Step 2.3**
-Record: Synchronization fix for a double-free and a use-after-free. Two
-stores can both observe the same secret pointer and the same key
-pointer, then both free them. A show can be inside `sysfs_emit()` on
-that string while a store frees it. Moving the snapshot and the
-free/replace under the same mutex the show path takes closes those
-windows. `nvme_auth_transform_key()` copies key bytes into a new object,
-and the auth work calls it only while holding `dhchap_auth_mutex`
-(`nvme_auth_dhchap_setup_host_response` /
-`nvme_auth_dhchap_setup_ctrl_response`). Freeing the old key after the
-swap and unlock is consistent with that.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and release | `96f75f959446` changed partition locking from
+a global counter to a per-device counter while the switch continued to
+destroy and reprobe the device. It first appears in the v6.17 release
+cycle. `6cca686dfce7` later added the global decrement to device exit
+for hot-unplug support, first present in the v7.0 release cycle. Both
+commits are ancestors of local `HEAD`. |
+| 3.2 Fixes target | There is no `Fixes:` trailer. I inspected the two
+introducing diffs identified by blame and verified their ancestry
+directly. |
+| 3.3 Related history | `9cb18287d8f1` added the Aqua Vanjaram switch,
+`f268cef77e86` extracted the common pre/post helpers, and `a93689613563`
+added the SoC v1.0 callbacks. All are in this checkout. The candidate
+was submitted as patch 1 of 2. |
+| 3.4 Author | Lijo Lazar authored the original Aqua Vanjaram switching
+code and has recent AMDGPU contributions. Local `MAINTAINERS` lists Alex
+Deucher as an AMDGPU maintainer and Felix Kuehling as KFD maintainer. |
+| 3.5 Dependencies | All helpers, counters, and callbacks used by the
+candidate exist locally. Patch 2, `b75fec1cdedb`, deletes two wrappers
+left unused by patch 1. The candidate builds independently. |
 
-**Step 2.4**
-Record: The fix is obvious from the handlers. Lock is not held across
-`nvme_auth_stop()` (`cancel_work_sync` of work that takes this mutex),
-so the change does not add that deadlock. `nvme_auth_parse_key()` can
-sleep on `GFP_KERNEL`; a mutex allows that, and the parser does not take
-`dhchap_auth_mutex`. No new API, no data-structure change. Residual risk
-is low: the mutex is held a bit longer during key parse.
+## Phase 4 — Mailing-list research
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID and
+found one revision, posted September 9, 2026. Mukul Joshi asked about
+brace formatting and whether other readiness reads needed acquire
+semantics. Lazar explained that the check belongs before process
+binding. Joshi supplied his review. The retrieved thread contains no NAK
+or stable nomination. [Review thread](https://lore-
+kernel.gnuweeb.org/amd-
+gfx/20260909075121.598208-1-lijo.lazar%40amd.com/T/) |
+| 4.2 Recipients | `b4 dig -w` listed `amd-gfx`, Hawking Zhang, Alex
+Deucher, Felix Kuehling, Mukul Joshi, and Xiang Liu, along with the
+author. Joshi was the recorded reviewer. |
+| 4.3 Bug report | The commit has no `Reported-by:` or `Link:` trailer.
+The retrieved discussion contains no independent incident report,
+hardware test result, or affected-user count. |
+| 4.4 Series | Patch 2 removes unused wrappers. It adds no locking or
+initialization logic needed by patch 1. [Companion
+patch](https://lore.kernel.org/amd-
+gfx/20260909075121.598208-2-lijo.lazar@amd.com/) |
+| 4.5 Stable history | The stable-list mirror returned no exact-subject
+match. A broader search found discussion of `45da20e00d5d`, which checks
+for outstanding KFD process cleanup before switching. That fix is
+present locally and addresses a different failure. [Related stable-list
+discussion](https://lore-
+kernel.gnuweeb.org/stable/20251111004552.140560559@linuxfoundation.org/)
+|
 
-**Step 3.1**
-Record: On the v7.3.6 tag, the unlocked show and the narrow mutex are
-attributed to `942e21c042e6f7` (“nvme: move sysfs code to a dedicated
-sysfs.c file”, 2023-06-12). The secret store itself comes from
-`f50fff73d620c` (“nvme: implement In-Band authentication”, 2022-08-02).
-Both commits are ancestors of v7.3.6. The narrow lock has been in this
-tree’s baseline since the sysfs move.
+## Phase 5 — Code semantics and reachability
 
-**Step 3.2**
-Record: No Fixes: tag. Not applicable. The buggy pattern is the code at
-v7.3.6, confirmed by reading that version of
-`drivers/nvme/host/sysfs.c`.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | Eight implementation functions are added or changed,
+as listed in Phase 2. The header also gains the configuration stub. |
+| 5.2 Callers | Both hardware switch callbacks call common XCP
+preparation. With the patch, preparation calls the new AMDGPU helper,
+which calls KFD finalization. Ordinary device exit also calls
+finalization. The AMDGPU device-init wrapper calls
+`kgd2kfd_device_init()` during bring-up and reprobe. `create_process()`
+calls `kfd_init_apertures()`. |
+| 5.3 Callees | The busy check consults per-device process accounting
+under `kfd_processes_mutex`. Finalization cleans nodes, doorbells, GTT
+resources, and the old object. Reprobe allocates a zeroed `kfd_dev`.
+Initialization registers topology nodes before publishing completion,
+which explains why process enumeration needs the readiness check. |
+| 5.4 Reachability | The `current_compute_partition` sysfs store reaches
+`amdgpu_xcp_switch_partition_mode()` and then the platform callback
+under `xcp_lock`. On the process side, opening `/dev/kfd` reaches
+`kfd_create_process()`, `create_process()`, and aperture setup. These
+are process-context paths. [Sysfs store](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c:1643) · [KFD
+open](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c:193) |
+| 5.5 Similar paths | Both platform implementations contain the same
+wrong-object unlock. Ordinary device removal is a distinct caller that
+uses the global unlock. Splitting finalization lets each caller retain
+its intended accounting. |
 
-**Step 3.3**
-Record: Recent history on this file includes `3982d186cd1eb` (“nvme-
-sysfs: use kfree_sensitive() for DH-HMAC-CHAP secrets”), which only
-changes the free function. The locking fix does not depend on it for
-correctness. No later commit touches these four handlers. Standalone,
-not a “patch X/Y” series.
+## Phase 6 — Applicability to the checkout
 
-**Step 3.4**
-Record: Martin George has several recent NVMe auth and fabrics fixes.
-Christoph Hellwig and Keith Busch are listed maintainers of NVM EXPRESS
-DRIVER in `MAINTAINERS`. Hannes Reinecke maintains NVM EXPRESS FABRICS
-AUTHENTICATION. The patch was reviewed by Hellwig and committed by
-Busch.
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `HEAD` is `1a0388846138`, exactly `v7.3.6`. Both
+platform callbacks lock before teardown and unlock after reprobe. Common
+teardown reaches `kgd2kfd_unlock_kfd(NULL)`. [Aqua
+Vanjaram](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c:395) · [SoC
+v1.0](/home/sasha/linux-cve/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c:705) ·
+[Global decrement on exit](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_device.c:996) |
+| 6.2 Backport difficulty | Clean apply. `git apply --check --verbose`
+accepted all seven files, including both SoC v1.0 hunks despite their
+line offsets. The unmodified patch compiled against an isolated copy of
+this `HEAD`. |
+| 6.3 Equivalent fix | The local process-count check, disconnect cleanup
+(`6a0eed6acab0`), and mapping-clear guard (`7f9caa70aef0`) leave the two
+erroneous decrements in place. I found no equivalent local fix. |
 
-**Step 3.5**
-Record: Needs `struct nvme_ctrl`’s `dhchap_auth_mutex`, the four sysfs
-handlers, and `nvme_auth_stop()`. All of those exist at v7.3.6.
-`nvme_auth_parse_key()` is already what the tag’s store path calls
-(`0beeca72cf21c7`). The exact upstream diff context says
-`kfree_sensitive()`; v7.3.6 still has `kfree()` on those lines. The
-logic backports with a context adjustment if that earlier free change is
-absent. No missing helper.
+## Phase 7 — Subsystem context
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** for AMD GPU compute. The initiating
+operation is hardware-specific, while the damaged global counter is
+shared by KFD suspend and resume. |
+| 7.2 Activity | The most recent 20 AMD DRM changes include GPU power
+management, queue, display, and driver fixes. Blame and release ancestry
+establish the age of this bug independently of that recent activity. |
 
-**Step 4.1**
-Record: `b4 dig` matched upstream
-`bdd56686afbc4e84eebff90ae7be7c1c62e21c49` to
-https://lore.kernel.org/all/20261118100347.14832-1-marting@netapp.com/.
-Only v1. Christoph Hellwig replied “Looks good” and gave Reviewed-by:
-https://lore.kernel.org/all/20261120172742.GA1055@lst.de/. No NAK, no
-requested rewrite, no stable nomination in the replies.
+## Phase 8 — Impact and risk
 
-**Step 4.2**
-Record: To linux-nvme@lists.infradead.org. Cc: hch@lst.de,
-kbusch@kernel.org, sagi@grimberg.me, hare@kernel.org. Those are the NVMe
-and auth maintainers.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Systems using KFD on AMD hardware that supports
+the affected compute-partition callbacks. The switch path requires
+initialized KFD to set `AMDGPU_XCP_OPS_KFD`. |
+| 8.2 Trigger | A successful change to a different supported partition
+mode suffices. The sysfs attribute is owner-writable (`0644`) where
+switching is supported. An ordinary unprivileged KFD open reaches
+aperture creation. No timing race is required for the counter imbalance,
+and deployment frequency is unverified. |
+| 8.3 Severity | **HIGH for KFD correctness.** Starting from a balanced
+global count of zero, partition teardown takes it to `-1`. A subsequent
+first suspend increments it to zero, missing the `== 1` condition that
+calls `kfd_suspend_all_processes()`. The corresponding resume can reach
+the existing negative-counter warning. These are consequences verified
+from control flow. A field crash, hang, or data loss was not verified.
+[Suspend and resume conditions](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_device.c:1116) |
+| 8.4 Trade-off | High benefit on affected systems, with low-to-moderate
+regression risk. The patch fixes deterministic counter damage and
+retains the ordinary removal path. The residual uncertainty is hardware
+behavior during reconfiguration and concurrent process creation. |
 
-**Step 4.3**
-Record: Reported by Sashiko and closed against a sashiko.dev patchset
-URL. The lore copy did not include a crash log or a reproducer. The race
-is visible in the v7.3.6 source, so the report is not the only evidence.
+## Phase 9 — Synthesis and stable criteria
 
-**Step 4.4**
-Record: Single patch, not a multi-patch series. `b4 dig -a` shows only
-v1.
+**9.1 Record:** The local code, release ancestry, independent review,
+clean application, compilation, and isolated lifecycle tests support
+backporting. The considerations against are the seven-file
+synchronization change, the literal patch-size rule, and the lack of a
+hardware run. The recommendation rests on the demonstrated accounting
+failure.
 
-**Step 4.5**
-Record: The stable-list search URL returned 404. No stable discussion
-was retrieved.
+| 9.2 Record: stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Counter ownership follows
+directly from the code. The affected objects compiled, and isolated
+tests exercised success and failure paths. Hardware validation remains
+unverified. |
+| Fixes a real user-affecting bug | **PASS** | A supported
+administrative operation leaves shared KFD suspend accounting
+inconsistent. |
+| Important issue | **PASS** | The incorrect count can suppress KFD
+process suspension and reach a resume warning. |
+| Small and contained | **FAIL** under the literal documented size limit
+| The change is functionally contained and edits 69 lines. With standard
+three-line context, the hunks contain 157 lines, exceeding the local
+document’s 100-line limit. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9) |
+| No new feature or public API | **PASS** | The new helpers are driver-
+internal. The existing sysfs and KFD interfaces are preserved. |
+| Applies to this tree | **PASS** | All hunks apply without edits.
+Builds passed with KFD enabled and disabled. |
 
-## Phase 5: Code semantics
+**9.3 Record:** No device-ID, hardware-quirk, device-tree, build-only,
+or documentation exception applies.
 
-**Step 5.1**
-Record: `dhchap_secret_show`, `dhchap_secret_store`,
-`dhchap_ctrl_secret_show`, `dhchap_ctrl_secret_store`.
+**9.4 Record:** The demonstrated suspend-accounting failure warrants
+taking the complete fix on v7.3.6 despite its context-inclusive size.
+The companion cleanup is unnecessary.
 
-**Step 5.2**
-Record: These are device-attribute callbacks. `sysfs_kf_seq_show()`
-calls `ops->show`, and `sysfs_kf_write()` calls `ops->store`. kernfs
-locks `of->mutex` on that open file only, so two opens of the same
-attribute run concurrently. Callers are root (mode 0600) reads and
-writes of the controller `dhchap_secret` and `dhchap_ctrl_secret`
-attributes. Process context, not IRQ.
+## Verification
 
-**Step 5.3**
-Record: Store calls `nvme_auth_stop()` (`cancel_work_sync` of
-`dhchap_auth_work`), `nvme_auth_parse_key()`, `kfree_sensitive`/`kfree`,
-`nvme_auth_free_key()`, and `queue_work` of `dhchap_auth_work`. The work
-takes `dhchap_auth_mutex` around host and controller response setup.
-Show calls `sysfs_emit()`.
-
-**Step 5.4**
-Record: Reachable from userspace sysfs on a live NVMe controller when
-`CONFIG_NVME_HOST_AUTH` is set and a secret is already installed. Store
-returns `-EINVAL` when the corresponding secret pointer is NULL, so this
-path is secret rotation, not first-time provisioning. An admin reader
-during a rotation is enough for the use-after-free. Two overlapping
-writes are enough for the double-free.
-
-**Step 5.5**
-Record: The same hole is duplicated for the host secret and the
-controller secret, and the patch fixes both. Target configfs has its own
-secret handling and is not this host sysfs path.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: Checkout is `v7.3.6-9106-gd1461b6bd0c5b`. `Makefile` is `VERSION
-= 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. At the v7.3.6 tag, both show
-handlers emit the secret with no lock, and both store handlers free and
-replace it before taking `dhchap_auth_mutex` only for the key pointer
-write. The bug is in this tree. It dates from the 2022–2023 auth sysfs
-code, which is contained in v7.3.6.
-
-**Step 6.2**
-Record: The handlers, mutex, and `nvme_auth_stop()` match what the patch
-expects. Against the v7.3.6 tag the hunk context differs where that tag
-still uses `kfree()` and the submitted diff uses `kfree_sensitive()`.
-That is a trivial context fix. On the branch state that already contains
-the `kfree_sensitive()` conversion, the diff matches.
-
-**Step 6.3**
-Record: No other commit in this tree’s history of
-`drivers/nvme/host/sysfs.c` widens this mutex. The v7.3.6 tag does not
-contain the fix (`git merge-base --is-ancestor` of the fix against
-`v7.3.6` is false).
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: NVMe host sysfs / in-band DH-HMAC-CHAP authentication.
-Criticality: IMPORTANT for NVMe-oF hosts that use authentication,
-peripheral for everyone else. Gated by `CONFIG_NVME_HOST_AUTH`.
-
-**Step 7.2**
-Record: `drivers/nvme/host/sysfs.c` is still changing (timeouts, diag
-attributes, auth permissions). The buggy lock scope itself has been
-stable since 2023.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Config-specific and driver-specific. NVMe controllers with host
-authentication enabled. Attributes are mode 0600, so the actor is root.
-
-**Step 8.2**
-Record: Trigger is a concurrent read and write, or two writes, of
-`dhchap_secret` or `dhchap_ctrl_secret` while a secret is already set.
-Ordinary sysfs concurrency, not a single-instruction race. Not reachable
-by an unprivileged user in this tree.
-
-**Step 8.3**
-Record: Double-free of the secret string or the old `nvme_dhchap_key`,
-and use-after-free of the secret string in `sysfs_emit()`. Failure mode
-is kernel memory corruption and a likely oops. Severity: HIGH.
-
-**Step 8.4**
-Record: Benefit is high for hosts that rotate or display these secrets:
-it removes a memory-corruption crash in the auth control path. Risk is
-low: one file, lock scope extended, deadlock with `cancel_work_sync`
-left unchanged. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: real double-free and use-after-free; code is in v7.3.6; fix is
-small and local; maintainer reviewed it as “Looks good”; Keith Busch
-applied it; deadlock with the auth work is explicitly preserved; both
-secret attributes are fixed together.
-
-Against: root-only and `CONFIG_NVME_HOST_AUTH` only; trigger needs
-overlapping sysfs operations on an existing secret; the bot report has
-no public crash dump in the thread; exact patch context needs `kfree`
-versus `kfree_sensitive` adjusted if applied to the plain v7.3.6 tag.
-
-Unresolved: stable-list archive search returned 404, so prior stable
-discussion was not confirmed. That does not change the code-level
-finding.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. The lock movement matches the
-   race, and an NVMe maintainer reviewed it. No separate Tested-by tag.
-2. Fixes a real bug that affects users? PASS. Concurrent admin sysfs
-   access corrupts memory on the v7.3.6 handlers.
-3. Important issue? PASS. Double-free and use-after-free, severity HIGH.
-4. Small and contained? PASS. +26/−8, one file, four functions.
-5. No new features or APIs? PASS. Same attributes and same mutex.
-6. Can apply to the local tree? PASS. Handlers and mutex exist at
-   v7.3.6. Context adjustment only if `kfree_sensitive()` is not already
-   in the file.
-
-**Step 9.3**
-Record: No device-ID, quirk, devicetree, build, or documentation
-exception. It qualifies as a normal memory-safety bugfix.
-
-**Step 9.4**
-This should be backported to this 7.3.6 tree. The unlocked free/replace
-is present here, the mutex it needs is already here, and the patch only
-closes that race.
-
-Verification:
-- [Phase 1] Parsed the supplied message: Reported-by Sashiko, Closes
-  sashiko.dev, Reviewed-by Christoph Hellwig, Signed-off-by Martin
-  George and Keith Busch. No Fixes: tag and no Cc: stable.
-- [Phase 2] Diff is `drivers/nvme/host/sysfs.c`, +26/−8. Show paths take
-  `dhchap_auth_mutex` around `sysfs_emit`. Store paths take it around
-  compare, parse, free/replace, and key swap, and still call
-  `nvme_auth_stop()` before the lock.
-- [Phase 2] Read current handlers at `drivers/nvme/host/sysfs.c` lines
-  816–946 and `nvme_auth_stop()` at `drivers/nvme/host/auth.c` lines
-  1075–1078. `nvme_auth_stop()` is
-  `cancel_work_sync(&ctrl->dhchap_auth_work)`.
-- [Phase 2] Auth work uses `ctrl->host_key` / `ctrl->ctrl_key` only
-  inside `dhchap_auth_mutex` (`auth.c` 826–828 and 873–885).
-  `nvme_auth_transform_key()` copies into a new key
-  (`drivers/nvme/common/auth.c` 320–350). `nvme_auth_parse_key()` does
-  not take this mutex (`auth.c` 488–510).
-- [Phase 3] `git blame` on v7.3.6: unlocked show/store and the narrow
-  mutex come from `942e21c042e6f7`. Original store added in
-  `f50fff73d620c` (2022-08-02). Both are ancestors of `v7.3.6`.
-- [Phase 3] `git show v7.3.6:drivers/nvme/host/sysfs.c`: show has no
-  lock; store frees the secret and snapshots the key before `mutex_lock`
-  / assignment / `mutex_unlock` / `nvme_auth_free_key`.
-- [Phase 3] `git log --oneline -30 -- drivers/nvme/host/sysfs.c`:
-  `3982d186cd1eb` is the `kfree_sensitive()` change only. No follow-up
-  locking fix after this change on that file.
-- [Phase 3] `MAINTAINERS` NVM EXPRESS DRIVER: Keith Busch, Jens Axboe,
-  Christoph Hellwig, Sagi Grimberg. Fabrics auth: Hannes Reinecke.
-- [Phase 4] `b4 dig -c bdd56686afbc4e84eebff90ae7be7c1c62e21c49` found h
-  ttps://lore.kernel.org/all/20261118100347.14832-1-marting@netapp.com/.
-  `b4 dig -a`: v1 only. `b4 dig -w`: linux-nvme plus hch, kbusch, sagi,
-  hare.
-- [Phase 4] Fetched Christoph’s reply: “Looks good” and Reviewed-by. No
-  NAK.
-- [Phase 4] Stable-list query URL returned 404. UNVERIFIED: whether
-  stable@ discussed this patch.
-- [Phase 5] `fs/sysfs/file.c`: `sysfs_kf_seq_show` calls `ops->show`,
-  `sysfs_kf_write` calls `ops->store`. kernfs locks per-open-file
-  `of->mutex` (`fs/kernfs/file.c`), so separate opens are concurrent.
-- [Phase 5] `DEVICE_ATTR_ADMIN_RW` is mode 0600
-  (`include/linux/device.h` lines 255–262). In v7.3.6 these attributes
-  use that macro (`d13aa384a56ed`).
-- [Phase 6] `git describe HEAD`: `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
-  `7.3.6`. `dhchap_auth_mutex` exists in
-  `v7.3.6:drivers/nvme/host/nvme.h`. Fix commit is not an ancestor of
-  tag `v7.3.6`.
-- [Phase 8] Failure mode from the v7.3.6 store/show code: double-free
-  and use-after-free on admin sysfs access. Severity HIGH.
-- UNVERIFIED: no runtime reproducer was executed in this tree, and the
-  sashiko report body was not fetched.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, Makefile version, exact tag, and
+`HEAD`. Read the upstream commit object and all trailers. The older
+local `master` search missed the subject; the path-limited
+`origin/master` search identified `09b336c57518`. |
+| 2 | Read the full diff and parent implementations. `git show
+--numstat` confirmed +45/−24. Counted 69 changed lines and 157 hunk
+lines with three-line context. `checkpatch.pl` reported no diagnostics
+on the diff. |
+| 3 | Ran range-limited blame on all seven files, inspected the
+introducing diffs, and checked ancestry against release tags and `HEAD`.
+Reviewed path-limited file, author, dependency, and follow-up history. |
+| 4 | Ran `b4 dig -c` and separately `-a`, `-w`, and `-m`. The installed
+version rejected combining those options. The separate commands
+succeeded and yielded a five-message thread. Direct lore web access
+failed; the retrieved mbox and public mirrors supplied the discussion
+and stable-search results. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and function-body
+inspection to trace sysfs dispatch, platform callbacks, device
+allocation and cleanup, topology registration, process creation, and
+counter consumers. |
+| 6 | Ran the clean-apply check, applied the candidate in a temporary
+source tree, and verified all six changed C objects with
+`CONFIG_HSA_AMD=y` and all four applicable AMDGPU objects with KFD
+disabled. The first scratch build lacked a SELinux host-tool header;
+restoring the headers from the same `HEAD` resolved it. Checked emitted
+objects and helper symbols. The seven working-tree files had no diff. |
+| 7 | Read the AMD KFD and AMDGPU `MAINTAINERS` entries and the 20 most
+recent path-limited AMD DRM commits. |
+| 8 | Inspected sysfs permissions, flag guards, zero allocation, counter
+comparisons, and suspend/resume branches. Ran a userspace harness using
+five actual patched lifecycle functions with mocked KFD operations. It
+passed absent-device, flag-clear, busy, successful teardown/reprobe,
+ordinary removal, and failed-reinitialization cases. |
+| 9 | Compared the findings against the checked-out stable rules.
+**Unverified:** an end-to-end partition switch, concurrent binding on
+hardware, and field incidence. This host exposed neither `/dev/kfd` nor
+the partition-switch sysfs attribute. |
 
 **YES**
 
- drivers/nvme/host/sysfs.c | 34 ++++++++++++++++++++++++++--------
- 1 file changed, 26 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c   | 19 +++++++++++++++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h   |  6 ++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c      |  6 ++++--
+ drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c   | 11 +----------
+ drivers/gpu/drm/amd/amdgpu/soc_v1_0.c        | 11 +----------
+ drivers/gpu/drm/amd/amdkfd/kfd_device.c      | 10 ++++++++--
+ drivers/gpu/drm/amd/amdkfd/kfd_flat_memory.c |  6 ++++++
+ 7 files changed, 45 insertions(+), 24 deletions(-)
 
-diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
-index e26ef4d44de2e..b9a4b8f4b2d8a 100644
---- a/drivers/nvme/host/sysfs.c
-+++ b/drivers/nvme/host/sysfs.c
-@@ -817,10 +817,16 @@ static ssize_t dhchap_secret_show(struct device *dev,
- {
- 	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
- 	struct nvmf_ctrl_options *opts = ctrl->opts;
-+	int ret;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c
+index 6e5709e641c26..5f4b31a03da9e 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c
+@@ -245,6 +245,25 @@ void amdgpu_amdkfd_device_fini_sw(struct amdgpu_device *adev)
+ 	}
+ }
  
-+	mutex_lock(&ctrl->dhchap_auth_mutex);
- 	if (!opts->dhchap_secret)
--		return sysfs_emit(buf, "none\n");
--	return sysfs_emit(buf, "%s\n", opts->dhchap_secret);
-+		ret = sysfs_emit(buf, "none\n");
-+	else
-+		ret = sysfs_emit(buf, "%s\n", opts->dhchap_secret);
-+	mutex_unlock(&ctrl->dhchap_auth_mutex);
++int amdgpu_amdkfd_prepare_partition_switch(struct amdgpu_device *adev)
++{
++	struct kfd_dev *kfd = adev->kfd.dev;
++	int r;
 +
++	if (!kfd)
++		return 0;
++	r = kgd2kfd_check_and_lock_kfd(kfd);
++	if (r)
++		return r;
++
++	adev->kfd.init_complete = false;
++	kgd2kfd_device_fini(kfd);
++	adev->kfd.dev = NULL;
++	amdgpu_amdkfd_total_mem_size -= adev->gmc.real_vram_size;
++
++	return 0;
++}
++
+ void amdgpu_amdkfd_interrupt(struct amdgpu_device *adev,
+ 		const void *ih_ring_entry)
+ {
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
+index 8e0b3db5c15eb..71636d7b38a9c 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
+@@ -177,6 +177,7 @@ void amdgpu_amdkfd_interrupt(struct amdgpu_device *adev,
+ void amdgpu_amdkfd_device_probe(struct amdgpu_device *adev);
+ void amdgpu_amdkfd_device_init(struct amdgpu_device *adev);
+ void amdgpu_amdkfd_device_fini_sw(struct amdgpu_device *adev);
++int amdgpu_amdkfd_prepare_partition_switch(struct amdgpu_device *adev);
+ int amdgpu_amdkfd_check_and_lock_kfd(struct amdgpu_device *adev);
+ void amdgpu_amdkfd_unlock_kfd(struct amdgpu_device *adev);
+ int amdgpu_amdkfd_submit_ib(struct amdgpu_device *adev,
+@@ -451,6 +452,7 @@ struct kfd_dev *kgd2kfd_probe(struct amdgpu_device *adev, bool vf);
+ bool kgd2kfd_device_init(struct kfd_dev *kfd,
+ 			 const struct kgd2kfd_shared_resources *gpu_resources);
+ void kgd2kfd_device_exit(struct kfd_dev *kfd);
++void kgd2kfd_device_fini(struct kfd_dev *kfd);
+ void kgd2kfd_suspend(struct kfd_dev *kfd, bool suspend_proc);
+ int kgd2kfd_resume(struct kfd_dev *kfd, bool resume_proc);
+ void kgd2kfd_suspend_process(struct kfd_dev *kfd);
+@@ -505,6 +507,10 @@ static inline void kgd2kfd_device_exit(struct kfd_dev *kfd)
+ {
+ }
+ 
++static inline void kgd2kfd_device_fini(struct kfd_dev *kfd)
++{
++}
++
+ static inline void kgd2kfd_suspend(struct kfd_dev *kfd, bool suspend_proc)
+ {
+ }
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c
+index b15af318784b5..f4bfaf5e1e26b 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c
+@@ -689,14 +689,16 @@ void amdgpu_xcp_update_supported_modes(struct amdgpu_xcp_mgr *xcp_mgr)
+ 
+ int amdgpu_xcp_pre_partition_switch(struct amdgpu_xcp_mgr *xcp_mgr, u32 flags)
+ {
++	int ret = 0;
++
+ 	/* TODO:
+ 	 * Stop user queues and threads, and make sure GPU is empty of work.
+ 	 */
+ 
+ 	if (flags & AMDGPU_XCP_OPS_KFD)
+-		amdgpu_amdkfd_device_fini_sw(xcp_mgr->adev);
++		ret = amdgpu_amdkfd_prepare_partition_switch(xcp_mgr->adev);
+ 
+-	return 0;
 +	return ret;
  }
  
- static ssize_t dhchap_secret_store(struct device *dev,
-@@ -842,24 +848,27 @@ static ssize_t dhchap_secret_store(struct device *dev,
- 		return -ENOMEM;
- 	memcpy(dhchap_secret, buf, count);
- 	nvme_auth_stop(ctrl);
-+	mutex_lock(&ctrl->dhchap_auth_mutex);
- 	if (strcmp(dhchap_secret, opts->dhchap_secret)) {
- 		struct nvme_dhchap_key *key, *host_key;
- 		int ret;
+ int amdgpu_xcp_post_partition_switch(struct amdgpu_xcp_mgr *xcp_mgr, u32 flags)
+diff --git a/drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c b/drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c
+index cddfe4015f531..699e797679ec8 100644
+--- a/drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c
++++ b/drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c
+@@ -391,15 +391,9 @@ static int aqua_vanjaram_switch_partition_mode(struct amdgpu_xcp_mgr *xcp_mgr,
+ 		!adev->in_suspend)
+ 		flags |= AMDGPU_XCP_OPS_KFD;
  
- 		ret = nvme_auth_parse_key(dhchap_secret, &key);
- 		if (ret) {
-+			mutex_unlock(&ctrl->dhchap_auth_mutex);
- 			kfree_sensitive(dhchap_secret);
- 			return ret;
- 		}
- 		kfree_sensitive(opts->dhchap_secret);
- 		opts->dhchap_secret = dhchap_secret;
- 		host_key = ctrl->host_key;
--		mutex_lock(&ctrl->dhchap_auth_mutex);
- 		ctrl->host_key = key;
- 		mutex_unlock(&ctrl->dhchap_auth_mutex);
- 		nvme_auth_free_key(host_key);
--	} else
-+	} else {
-+		mutex_unlock(&ctrl->dhchap_auth_mutex);
- 		kfree_sensitive(dhchap_secret);
-+	}
- 	/* Start re-authentication */
- 	dev_info(ctrl->device, "re-authenticating controller\n");
- 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
-@@ -874,10 +883,16 @@ static ssize_t dhchap_ctrl_secret_show(struct device *dev,
- {
- 	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
- 	struct nvmf_ctrl_options *opts = ctrl->opts;
-+	int ret;
+-	if (flags & AMDGPU_XCP_OPS_KFD) {
+-		ret = amdgpu_amdkfd_check_and_lock_kfd(adev);
+-		if (ret)
+-			goto out;
+-	}
+-
+ 	ret = amdgpu_xcp_pre_partition_switch(xcp_mgr, flags);
+ 	if (ret)
+-		goto unlock;
++		goto out;
  
-+	mutex_lock(&ctrl->dhchap_auth_mutex);
- 	if (!opts->dhchap_ctrl_secret)
--		return sysfs_emit(buf, "none\n");
--	return sysfs_emit(buf, "%s\n", opts->dhchap_ctrl_secret);
-+		ret = sysfs_emit(buf, "none\n");
-+	else
-+		ret = sysfs_emit(buf, "%s\n", opts->dhchap_ctrl_secret);
-+	mutex_unlock(&ctrl->dhchap_auth_mutex);
-+
-+	return ret;
+ 	num_xcc_per_xcp = __aqua_vanjaram_get_xcc_per_xcp(xcp_mgr, mode);
+ 	if (adev->gfx.funcs->switch_partition_mode)
+@@ -413,9 +407,6 @@ static int aqua_vanjaram_switch_partition_mode(struct amdgpu_xcp_mgr *xcp_mgr,
+ 	ret = amdgpu_xcp_post_partition_switch(xcp_mgr, flags);
+ 	if (!ret)
+ 		__aqua_vanjaram_update_available_partition_mode(xcp_mgr);
+-unlock:
+-	if (flags & AMDGPU_XCP_OPS_KFD)
+-		amdgpu_amdkfd_unlock_kfd(adev);
+ out:
+ 	return ret;
+ }
+diff --git a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
+index 90d750d660b17..9bcbd262574b6 100644
+--- a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
+@@ -707,15 +707,9 @@ static int soc_v1_0_switch_partition_mode(struct amdgpu_xcp_mgr *xcp_mgr,
+ 	if (adev->kfd.init_complete && !amdgpu_in_reset(adev))
+ 		flags |= AMDGPU_XCP_OPS_KFD;
+ 
+-	if (flags & AMDGPU_XCP_OPS_KFD) {
+-		ret = amdgpu_amdkfd_check_and_lock_kfd(adev);
+-		if (ret)
+-			goto out;
+-	}
+-
+ 	ret = amdgpu_xcp_pre_partition_switch(xcp_mgr, flags);
+ 	if (ret)
+-		goto unlock;
++		goto out;
+ 
+ 	num_xcc_per_xcp = __soc_v1_0_get_xcc_per_xcp(xcp_mgr, mode);
+ 	if (adev->gfx.imu.funcs &&
+@@ -729,9 +723,6 @@ static int soc_v1_0_switch_partition_mode(struct amdgpu_xcp_mgr *xcp_mgr,
+ 	ret = amdgpu_xcp_post_partition_switch(xcp_mgr, flags);
+ 	if (!ret)
+ 		__soc_v1_0_update_available_partition_mode(xcp_mgr);
+-unlock:
+-	if (flags & AMDGPU_XCP_OPS_KFD)
+-		amdgpu_amdkfd_unlock_kfd(adev);
+ out:
+ 	return ret;
+ }
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device.c b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+index 43029b2022c02..b30f72fda2ff9 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+@@ -952,7 +952,8 @@ bool kgd2kfd_device_init(struct kfd_dev *kfd,
+ 
+ 	svm_range_set_max_pages(kfd->adev);
+ 
+-	kfd->init_complete = true;
++	/* Release pairs with the acquire in kfd_init_apertures(). */
++	smp_store_release(&kfd->init_complete, true);
+ 	dev_info(kfd_device, "added device %x:%x\n", kfd->adev->pdev->vendor,
+ 		 kfd->adev->pdev->device);
+ 
+@@ -977,7 +978,7 @@ bool kgd2kfd_device_init(struct kfd_dev *kfd,
+ 	return kfd->init_complete;
  }
  
- static ssize_t dhchap_ctrl_secret_store(struct device *dev,
-@@ -899,24 +914,27 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
- 		return -ENOMEM;
- 	memcpy(dhchap_secret, buf, count);
- 	nvme_auth_stop(ctrl);
-+	mutex_lock(&ctrl->dhchap_auth_mutex);
- 	if (strcmp(dhchap_secret, opts->dhchap_ctrl_secret)) {
- 		struct nvme_dhchap_key *key, *ctrl_key;
- 		int ret;
+-void kgd2kfd_device_exit(struct kfd_dev *kfd)
++void kgd2kfd_device_fini(struct kfd_dev *kfd)
+ {
+ 	if (kfd->init_complete) {
+ 		/* Cleanup KFD nodes */
+@@ -991,6 +992,11 @@ void kgd2kfd_device_exit(struct kfd_dev *kfd)
+ 	}
  
- 		ret = nvme_auth_parse_key(dhchap_secret, &key);
- 		if (ret) {
-+			mutex_unlock(&ctrl->dhchap_auth_mutex);
- 			kfree_sensitive(dhchap_secret);
- 			return ret;
+ 	kfree(kfd);
++}
++
++void kgd2kfd_device_exit(struct kfd_dev *kfd)
++{
++	kgd2kfd_device_fini(kfd);
+ 
+ 	/* after remove a kfd device unlock kfd driver */
+ 	kgd2kfd_unlock_kfd(NULL);
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_flat_memory.c b/drivers/gpu/drm/amd/amdkfd/kfd_flat_memory.c
+index 04c5e26f01ed9..da61d939b35c1 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_flat_memory.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_flat_memory.c
+@@ -396,6 +396,12 @@ int kfd_init_apertures(struct kfd_process *process)
+ 			continue;
  		}
- 		kfree_sensitive(opts->dhchap_ctrl_secret);
- 		opts->dhchap_ctrl_secret = dhchap_secret;
- 		ctrl_key = ctrl->ctrl_key;
--		mutex_lock(&ctrl->dhchap_auth_mutex);
- 		ctrl->ctrl_key = key;
- 		mutex_unlock(&ctrl->dhchap_auth_mutex);
- 		nvme_auth_free_key(ctrl_key);
--	} else
-+	} else {
-+		mutex_unlock(&ctrl->dhchap_auth_mutex);
- 		kfree_sensitive(dhchap_secret);
-+	}
- 	/* Start re-authentication */
- 	dev_info(ctrl->device, "re-authenticating controller\n");
- 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
+ 
++		/* acquire pairs with the release in kgd2kfd_device_init() */
++		if (!smp_load_acquire(&dev->kfd->init_complete)) {
++			id++;
++			continue;
++		}
++
+ 		pdd = kfd_create_process_device_data(dev, process);
+ 		if (!pdd) {
+ 			dev_err(dev->adev->dev,
 -- 
 2.53.0
 
