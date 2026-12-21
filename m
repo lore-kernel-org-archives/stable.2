@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873272;
-	b=KsmDRJEyRdoklk1xioIRJYV3aMVMD3DecdY0nSdizPOxfbMarl5LD8MTL2eI2xeMpwA8
-	 G4wjTUKHU/GjrCnHvvqzTywnI2r4ROo0Y64NAVzMrAKZFkCMoPcC+XxUSqXCBfMA2SO95
-	 Qeli9GVeJgEtOENaXORYV/7J3MClZP2HIFI5R0+1mp8/MJZsswmj+n29jeaLhfTrTfwIL
-	 lTVzgrW8n0JWlOWQl+dUFQBZApqF/kmrEhKvM6CYN1e/A/I628bbhsB/tSuUwG3ZkzOKA
-	 m8SoMyG0BBgi+vgWUiFd3dxNB+56bidGtvbO1uJmVriUCJeyku2vkkrkTzV9B8DcCUQ==
+	t=1797873278;
+	b=GmEEVubbwX1ulNJ2t91bE8hr3R/4tC+HGBEVSSbqlraddxZc14YcmFU7IlM8vUcBKJlw
+	 /4shaXQCBZwkUIR6yKD2HX/oozZixG6OqYpUEUw08/dRQ+P3L9tjQdRo32K60e9Gn/xCf
+	 BaIFssuW0zj2DslvGprSUeEYUtlzeFZARR4ldYMOeWP9kbHcuUFADZgcvGXoDcISUdR8Y
+	 e08j5j5JX9IInIrSJGnam8Lnkpi6ffGOKy8JGi+gXWRGTScG9cPC+FPk5SdzybDjNhleg
+	 8jWsx/ZGYjLTOfBs6Y1u8VqNnC6o9qmv4nAVRnHuXQ1wfR0zVo5XarPvH3mMoAxGxeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873278;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=p+chEZ+LvgFuHGk+t9s80ubdINoLII1+BtrptqWGdGQ=;
-	b=eGfKpRWLte/wE1A2uKZOOMwn7bnQOKv8UhAl4BLsEG3PuJvgQybgfjvp94G3g0jqTTn0
-	 okkmQgZGSUnXfKAgelL0CcwRCANHITltFxu7ITYs1as4LpbUelzvIkJ/zwj3i/Bkeeghl
-	 umeTyPqXyfSD+hqWt/7szLjXmg/Yn7WSrgsA+G3yzCVXhdbkihmNIlbIIuxjP0qaMA9UE
-	 vVIb6D6PXSt/DJ2P2U+VgsJUqUMrqB9fdPV/MEWFDp0KoiXRr/4dDXnGZpGemv0QBMpIb
-	 rTAxNvaMUSwmRbohXNWErHqeSrtuh3YtYQFUrp3cR9ABjszQFwcF1SXBxRc5SGC9gtQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=sOtZTkJq/8mitkjZVX9O6qCS2rCF/oWCi3HLjnEihYk=;
+	b=0/q8qkEFxpuPKQZggoLoKCyxOrjY5OBkEEixTYCx+bgJDMAvZ41uu9NEP3wPYfDjilg+
+	 HM5kjMuKmv6R+IVqP6JIgUeP/QyRjosp1WQdnWVQOMiEtDP34k/xZhXOSyDTddMh7Gavb
+	 6hOaVwhk7aMlI+PLuwpzeDgHuJZrH+a3PtUlI1uJm3KROqgbwVPPojGjOeG5MOoJdSko4
+	 oVxAYJdqGZ3v8Li1NKY9RwHp4OViUTqyqVxrCavLlGKkBb/YT7Ob2FFhfBcN7YWtD0BGY
+	 z/wmffSfb6fnAjy2xfP1RblOncfwxQBK+sJUrVn62IpVHOEe/jUluJezf960O6Fb0Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSTnq4sG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXvrDA1T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE30160A5BC4;
-	Mon, 21 Dec 2026 17:14:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 074D560A3826;
+	Mon, 21 Dec 2026 17:14:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSTnq4sG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1561A1F008B5;
-	Mon, 21 Dec 2026 17:14:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXvrDA1T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C44BB1F000DB;
+	Mon, 21 Dec 2026 17:14:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873272;
-	bh=p+chEZ+LvgFuHGk+t9s80ubdINoLII1+BtrptqWGdGQ=;
+	s=k20260515; t=1797873277;
+	bh=sOtZTkJq/8mitkjZVX9O6qCS2rCF/oWCi3HLjnEihYk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PSTnq4sG4UKYJavdqjAew+zMd/Hqn+xCa4gC/eSjUJgLiM36vtGFb6TQnGGa+c2Zn
-	 SUeUTMLSegHbWcERrrNyDnbmFIeLqze9LX/54GFWSinU3PZkfj5UlTfw86vX4WQo/R
-	 Dzipb6FZUtIL4Fd09QdteuK7SXdTKNZ9eW2WX9mBITUKo9f0U20/CBlcxNcX4Jpj7s
-	 vqTIo+z+wSUSGy1bUNC4w9/aI6yq+jA6KYwr0uLCEBM4cppUm9pdEsq2/h8XaBdCTT
-	 DuswDu9EMEiM4aZgEqm7UdaKPf+ntcxz8drKiA7DAcBe8CwpvpCSfy9sxPinWGBOx6
-	 t8xNQBO/1xGMg==
+	b=cXvrDA1TO+ouXYPyJV1y3Ny71cy7Z7b65CZswjXPrYiqdUPsFCfoRW9IEAR/W1n4V
+	 mUGRnamD5FRtMQ5gtsGutlU9ZzQuyamJJwpDUj0g1DAl0GDEvRG97E3yQryA65V0Dg
+	 XfMg7JNUfcAaizGdnOWgIfGJP2/0Q8cWn6XfkfWxSVijzL99Etdez77nigN6pCZH33
+	 tX0qWkxA2oZSDRcJsY74Cf9vcsB+IrmZHl2w3typ68itQdhS/L4NuRMljfO5MD5+8f
+	 p/10p0+Kt4XxYwmfxSfxMmFsbTk3j6mspCrCbHfSKtAey3qTgh0J/7H5TpEv6V8SZo
+	 vzBmP7VeuI0BQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jesse Zhang <Jesse.Zhang@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
+	Mirela Rabulea <mirela.rabulea@nxp.com>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
 	Sasha Levin <sashal@kernel.org>,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu/userq: reject mappings without a backing BO
-Date: Mon, 21 Dec 2026 11:49:15 -0500
-Message-ID: <20261221171316.1184659-40-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] media: Improve enable_streams and disable_streams documentation
+Date: Mon, 21 Dec 2026 11:49:18 -0500
+Message-ID: <20261221171316.1184659-43-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,289 +66,324 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jesse Zhang <Jesse.Zhang@amd.com>
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
 
-[ Upstream commit 24c946017bbd4ed40853072ab4ca16aa1bc4f5ab ]
+[ Upstream commit 96298497e15ba96f93d02db5a7eb7a8d8210b072 ]
 
-PRT mappings have a bo_va but no backing BO. Reject them when validating
-queue buffers and when looking up the WPTR for MES or USERQ_SIGNAL, before
-passing the BO to the reservation or CPU mapping helpers.
+Document that enable_streams may start additional streams and
+disable_streams may not disable requested streams if other related streams
+are still enabled.
 
-Repeat the check at the WPTR lookups because the VM reservation is dropped
-between initial validation and use.
-
-Without this, pointing a user queue's WPTR at a PRT (sparse) VA mapping
-makes mes_userq_create_wptr_mapping() dereference a NULL bo (base.bo) and
-oops in the reservation helper:
-
-  BUG: kernel NULL pointer dereference, address: 0000000000000158
-  Oops: 0000 [#1] SMP NOPTI
-  CPU: 0 UID: 0 PID: 4558 Comm: amd_fuzzing Tainted: G            E       7.1.0+
-  RIP: 0010:drm_exec_lock_obj+0x2b/0x140 [drm_exec]
-  CR2: 0000000000000158
-  Call Trace:
-   drm_exec_prepare_obj+0x25/0x60 [drm_exec]
-   mes_userq_create_wptr_mapping+0xc4/0x1c0 [amdgpu]
-   mes_userq_mqd_create+0x351/0x870 [amdgpu]
-   amdgpu_userq_ioctl+0x7ef/0xf80 [amdgpu]
-   drm_ioctl_kernel+0xac/0x110 [drm]
-   drm_ioctl+0x2c6/0x5b0 [drm]
-   amdgpu_drm_ioctl+0x4f/0x90 [amdgpu]
-   __x64_sys_ioctl+0xa0/0xf0
-   do_syscall_64+0xa3/0x4d0
-
-Reviewed-by: Christian König <christian.koenig@amd.com>
-Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+Reviewed-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+Reviewed-by: Mirela Rabulea <mirela.rabulea@nxp.com>
+Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.6. In this tree, any render-node
-client on a GPU with user queues turned on can trigger the NULL-pointer
-oops, and the fix is three extra NULL checks. The upstream patch does
-not apply here as-is: all three hunks fail because of a later refactor.
-Changing only the context lines is enough to make it apply.
+I recommend backporting `96298497e15b` to the checked-out **v7.3.6**
+tree. Its Cadence CSI-2 driver starts all controller outputs on the
+first stream request and stops them on the last. The current V4L2
+callback documentation describes the requested mask but omits that
+hardware behavior. The patch closes that gap in eight comment lines,
+applies cleanly, and passes kernel-doc validation. [Local callback
+documentation](/home/sasha/linux-cve/include/media/v4l2-subdev.h:807) ·
+[Cadence controller implementation](/home/sasha/linux-
+cve/drivers/media/platform/cadence/cdns-csi2rx.c:394)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1** Subsystem `drm/amdgpu/userq`. Verb "reject", which means
-  adding a validation check. It turns down VA mappings that have no
-  backing BO (PRT/sparse mappings) when they are used as user-queue
-  buffers.
-- **1.2** Tags: one Reviewed-by from Christian König (amdgpu/TTM
-  maintainer); SoBs from Jesse Zhang (author) and Alex Deucher (amdgpu
-  maintainer). There is no Fixes:, Cc: stable, Reported-by: or Link:.
-- **1.3** The message includes a full oops: `BUG: kernel NULL pointer
-  dereference, address: 0000000000000158` at `drm_exec_lock_obj`,
-  reached from `amdgpu_userq_ioctl → mes_userq_mqd_create →
-  mes_userq_create_wptr_mapping`. The process name is `amd_fuzzing`, so
-  a fuzzer found it from userspace. It also explains that the check is
-  repeated at the WPTR lookups because the VM reservation is dropped
-  between validation and use.
-- **1.4** This is a plainly stated crash fix, not one hidden behind
-  cleanup wording.
-
-## Phase 2: Diff
-
-- **2.1** Three files, 3 lines changed (+3/−3), each a one-condition
-  change. Functions: `amdgpu_userq_input_va_validate()`,
-  `amdgpu_userq_fence_read_wptr()`, `mes_userq_create_wptr_mapping()`.
-- **2.2** Each `if (!mapping)` becomes `if (!mapping ||
-  !mapping->bo_va->base.bo)` and returns -EINVAL. Before the change, a
-  PRT mapping passed the check and `bo_va->base.bo` (NULL) was passed to
-  `drm_exec_prepare_obj`/`drm_exec_lock_obj`, and later to
-  `amdgpu_bo_kmap`.
-- **2.3** Category: NULL pointer dereference (adds a missing check).
-- **2.4** The fix is obviously correct. It only adds an early -EINVAL on
-  a path that would otherwise crash. A user queue backed by a PRT
-  mapping cannot work anyway (there is no BO to kmap or put in GART), so
-  nothing valid is rejected. Regression risk is negligible.
-
-## Phase 3: Git history
-
-- **3.1** Blame in 7.3.6:
-  - `mes_userqueue.c:56-62` comes from 1fc6c8ab45dbe "drm/amdgpu/userq:
-    fix access to stale wptr mapping" (amd-drm-next-7.2).
-  - `amdgpu_userq_fence.c:386-392` comes from 3aab50410653f (7.2 cycle).
-  - The validate check at `amdgpu_userq.c:259` comes from ef7dc711a664b
-    (7.2 cycle).
-  - All of it is in v7.3.
-- **3.2** No Fixes: tag.
-- **3.3** Mainline v7.3..fix touched these files often. The relevant one
-  is 770fe0ab82f67 "make amdgpu_vm_bo_lookup_mapping() take a raw
-  address", an API refactor across 8 files. It is the only reason the
-  patch conflicts. It is not a semantic prerequisite.
-- **3.4** Jesse Zhang is a regular AMD amdgpu contributor. The patch
-  went through Alex Deucher's tree.
-- **3.5** No real dependencies. The fix uses only `bo_va->base.bo`,
-  which exists in 7.3.
-
-## Phase 4: Mailing list
-
-- **4.1** `b4 dig` found it at
-  https://patch.msgid.link/20260929085357.3900280-1-Jesse.Zhang@amd.com.
-  It is a single version (v1) and a standalone patch.
-- **4.2** The only reply is Christian König's Reviewed-by, with no other
-  comments. There were no NAKs and no stable discussion.
-- **4.3–4.5** No external bug report (the reporter is AMD's internal
-  fuzzer). I did not search the stable list for related discussion.
-
-## Phase 5: Code semantics
-
-- **Callers.** `amdgpu_userq_input_va_validate` is called from
-  `amdgpu_userq_create` (queue_va, rptr_va, wptr_va) and from
-  mes_userqueue.c (eop, shadow, csa VAs).
-  `mes_userq_create_wptr_mapping` is called from `mes_userq_mqd_create`.
-  `amdgpu_userq_fence_read_wptr` is called from
-  `amdgpu_userq_signal_ioctl`.
-- **Reachable from userspace.** Both ioctls are
-  `DRM_AUTH|DRM_RENDER_ALLOW` (`amdgpu_drv.c:3097-3098`). PRT mappings
-  need no BO handle: in `amdgpu_gem_va_ioctl` the `AMDGPU_VM_PAGE_PRT`
-  path uses `fpriv->prt_va` (amdgpu_gem.c:952). That `bo_va` was created
-  with `amdgpu_vm_bo_add(adev, &fpriv->vm, NULL)` (amdgpu_kms.c:1517),
-  so its `base.bo` is NULL.
-- **Crash path in 7.3.** Validation (amdgpu_userq.c:259) only checks
-  that a mapping exists, so a WPTR in a PRT range passes. Then `obj =
-  wptr_mapping->bo_va->base.bo; drm_exec_prepare_obj(&exec,
-  &obj->tbo.base, ...)` dereferences NULL. This matches the trace.
-
-## Phase 6: This tree (v7.3.6)
-
-- **6.1** All three buggy checks are present and identical in effect to
-  mainline before the fix.
-- **6.2** The patch does not apply as-is (`git apply` and `patch` fail
-  on all 3 hunks). The cause is that 770fe0ab82f67 is not in 7.3: here
-  the lookups still pass `start_page`, `addr >> PAGE_SHIFT` and `wptr >>
-  PAGE_SHIFT`. If only those context lines are rewritten, with the
-  `-`/`+` lines untouched, the patch passes `git apply --check -C1`. The
-  backport is trivial, but it is context-only manual work. Pulling in
-  the 8-file refactor as a prerequisite would be the wrong approach.
-- **6.3** No equivalent fix exists in 7.3.y. Related userq fixes are
-  already backported there (bbe9725329662 "fix reading the WPTR at a
-  non-zero BO offset", 6caf097214b89), so 7.3.y keeps up with fixes to
-  this code.
-
-## Phase 7: Subsystem
-
-- amdgpu user-mode queues (drivers/gpu/drm/amd). The amdgpu driver as a
-  whole is IMPORTANT. User queues are newer and under heavy development
-  (many mainline changes since v7.3).
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected.** AMD GPUs whose user queues are enabled. In
-  7.3, the gfx11/gfx12 and sdma6/sdma7 defaults (`user_queue=-1`) leave
-  user queues disabled. Users get them by booting with
-  `amdgpu.user_queue=1` or `2`.
-- **8.2 Trigger.** Once user queues are enabled, any unprivileged
-  render-node client can trigger it with a PRT VA map followed by a
-  USERQ create (or a USERQ_SIGNAL whose WPTR is in a PRT range). It is
-  deterministic, not a race.
-- **8.3 Severity.** Kernel NULL-deref oops reachable from an
-  unprivileged ioctl: HIGH or CRITICAL.
-- **8.4 Risk-benefit.** Real benefit (removes a user-triggerable oops)
-  against very low risk (3 conditions on an error path). The only
-  drawback is that the backport needs its context lines adjusted.
-
-## Phase 9: Synthesis
-
-**For:**
-- The crash is fuzzer-found, deterministic and reachable by unprivileged
-  users, with a full oops in the message.
-- The fix is 3 trivial lines and was reviewed by the TTM/amdgpu
-  maintainer.
-- The buggy code is fully present in 7.3.6.
-- 7.3.y already takes userq stability fixes.
-
-**Against:**
-- The upstream patch does not apply cleanly; it needs a context-only
-  adaptation.
-- User queues are opt-in on 7.3, which narrows the affected population.
-
-**Stable rules:**
-
-| Rule | Result |
+| Step | Record: |
 |---|---|
-| 1. Obviously correct | PASS |
-| 2. Fixes a real bug | PASS (oops reproduced) |
-| 3. Important issue | PASS (NULL-deref oops from an ioctl) |
-| 4. Small and contained | PASS (3 lines) |
-| 5. No new features or APIs | PASS |
-| 6. Applies to this tree | PASS only with trivial context adjustment;
-the upstream patch does not apply as-is |
+| 1.1 | Subsystem `media`. Action verb `Improve`. The stated intent is
+to document how hardware constraints affect stream enable and disable
+requests. |
+| 1.2 | `Signed-off-by`: Sakari Ailus `<sakari.ailus@linux.intel.com>`.
+`Reviewed-by`: Jacopo Mondi `<jacopo.mondi@ideasonboard.com>`, Mirela
+Rabulea `<mirela.rabulea@nxp.com>`, Laurent Pinchart
+`<laurent.pinchart@ideasonboard.com>`. These are the complete trailers.
+|
+| 1.3 | The author says enabling one stream can start others, and
+disabling one can leave it running while another remains enabled. The
+message identifies hardware coupling as the cause. It cites no failure
+report, reproducer, or affected release. |
+| 1.4 | The documentation correction is explicit. Neither the message
+nor the diff contains a hidden runtime fix. |
 
-**9.3** No exception category applies.
+### Phase 2 — Diff
 
-## Verification
+| Step | Record: |
+|---|---|
+| 2.1 | `include/media/v4l2-subdev.h` is the only changed file, with **8
+additions and 0 deletions**. Both hunks are inside the kernel-doc for
+`struct v4l2_subdev_pad_ops`. No function body or declaration changes. |
+| 2.2 | The enable hunk adds five lines explaining that the driver can
+start additional streams and defining a *stream group*. The disable hunk
+adds three lines explaining that physical streaming can continue until
+the last group member is disabled. Previously, both entries described
+only the requested mask. |
+| 2.3 | The defect is an incomplete driver-facing contract. The mask
+identifies the caller’s requested streams. It does not guarantee
+independent hardware control of each stream. |
+| 2.4 | Both paragraphs match a local implementation and render under
+the intended callbacks. The disable paragraph has a minor grammatical
+error, “the requested stream are,” but its meaning is clear from the
+commit body and review. Runtime regression risk is negligible. |
 
-- [Phase 1] `git show 24c946017bbd4`: confirmed the message and tags. It
-  is in next-20261006, after v7.3.
-- [Phase 2] Diff confirmed: 3 one-line condition changes in 3 files.
-- [Phase 3] `git blame` in 7.3.6: the buggy lookups come from
-  1fc6c8ab45dbe, 3aab50410653f and ef7dc711a664b, all in the 7.2 cycle.
-- [Phase 3] `git log v7.3..24c946017bbd4 -G`: the context conflict comes
-  from 770fe0ab82f67 (8-file API refactor, not a needed dependency).
-- [Phase 4] `b4 dig -c`: single v1 posting, msgid
-  `20260929085357.3900280-1-Jesse.Zhang@amd.com`. Saved mbox shows only
-  Christian König's Reviewed-by and no objections.
-- [Phase 5] `amdgpu_gem.c:905-975`: the PRT path uses `fpriv->prt_va`
-  without a BO handle. `amdgpu_kms.c:1517`: `prt_va` is added with a
-  NULL BO.
-- [Phase 5] `amdgpu_drv.c:3097-3098`: USERQ and USERQ_SIGNAL have
-  DRM_RENDER_ALLOW.
-- [Phase 5] `mes_userqueue.c:498`: `create_wptr_mapping` is called with
-  the user-supplied wptr address. `amdgpu_userq.c:709-718`: validation
-  only checks that a mapping exists.
-- [Phase 6] `git describe HEAD` = v7.3.6.
-- [Phase 6] `git apply --check` and `patch --dry-run` of the upstream
-  patch fail on all 3 hunks. A context-only rewritten copy (/tmp/userq-
-  prt-73.patch) passes `git apply --check -C1`. I did not build it.
-- [Phase 6] `git log v7.3..HEAD` shows userq fixes bbe9725329662 and
-  6caf097214b89 already in 7.3.y.
-- [Phase 8] gfx_v11_0, gfx_v12_0 and sdma_v6/v7 `early_init`:
-  `user_queue=-1` sets `disable_uq = true`, so the bug is reachable only
-  with user queues enabled.
-- UNVERIFIED: I did not compile the adapted patch, and did not check the
-  stable mailing list for an existing request.
+### Phase 3 — Git history
 
-The fix is small and obviously correct, and it closes an unprivileged
-NULL-deref oops whose code is fully present in 7.3.6. It needs only a
-context-line backport, not the refactor.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame attributes the original callback descriptions to
+`d0749adb3070`. Ancestry checks place them first in v6.3. Commit
+`646aed96d510` later added the single-stream mask guidance. |
+| 3.2 | There is no `Fixes:` target to follow. The original callback
+commit and the later documentation update are both ancestors of local
+`HEAD`. |
+| 3.3 | The related header changes include `646aed96d510` on single-
+stream drivers and `fd0e579bc62c` on the mask passed to the public
+helpers. Neither covers grouped hardware. |
+| 3.4 | Sakari Ailus is listed as a V4L2 camera sensor and Media
+Controller Framework maintainer. His local path-limited history includes
+the earlier callback documentation and subdevice routing work. |
+| 3.5 | The candidate uses only callbacks and documentation context
+already present. Its neighboring sensor and client-capability patches
+are unnecessary for this backport. |
+
+### Phase 4 — Mailing-list review
+
+| Step | Record: |
+|---|---|
+| 4.1 | The metadata-preparation series ran from its initial posting
+through v8. In v4, Laurent Pinchart identified a contradiction about
+when a group stops. In v5, he explained that the wording could make
+callers think *they* had to request extra streams. Ailus adopted his
+wording in v6, and Pinchart reviewed it. The latest submission found,
+v8, has the same Git patch ID as the candidate. [v4
+discussion](https://lore.kernel.org/linux-
+media/20260416154914.GA1823068@killaraus.ideasonboard.com/) · [v5
+discussion](https://lore.kernel.org/linux-
+media/20260608092916.GC772117@killaraus.ideasonboard.com/) · [v6
+review](https://lore.kernel.org/linux-
+media/20260720063404.GC2208631@killaraus.ideasonboard.com/) |
+| 4.2 | The v8 email went to `linux-media` and copied all three credited
+reviewers, along with Hans Verkuil and other media developers. The
+review trailers establish who reviewed it independently of the recipient
+list. [v8 submission](https://lore.kernel.org/linux-
+media/20260914114145.574791-7-sakari.ailus@linux.intel.com/) |
+| 4.3 | The commit has no `Reported-by:` or bug-report link. The review
+documents an actual ambiguity encountered by a reader. A field failure
+and affected-user count remain unverified. |
+| 4.4 | This was patch 6 of 13 in v8 of *Metadata series preparation*.
+Jacopo Mondi had already suggested that the documentation could proceed
+independently. [v8 series](https://patchwork.linuxtv.org/project/linux-
+media/list/?series=30358) · [Mondi’s
+review](https://lore.kernel.org/linux-
+media/6cptynkjq6zujvzmgbl5lwphodd2opgnvrac4ql27ayw6y5x7r@6ddxkpcsahks/)
+|
+| 4.5 | Stable-archive searches for the subject and for `stream group`
+with `disable_streams` returned no matches on the accessible mirror. I
+found no stable-specific nomination, objection, or exclusion in the
+material reviewed. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 | No functions are modified. The documented callback members are
+`enable_streams` and `disable_streams`. |
+| 5.2 | `v4l2_subdev_enable_streams()` and
+`v4l2_subdev_disable_streams()` dispatch the respective pad operations.
+The TI J721E capture driver calls these helpers during queue start and
+stop. [V4L2 dispatch](/home/sasha/linux-
+cve/drivers/media/v4l2-core/v4l2-subdev.c:2372) · [TI capture
+callbacks](/home/sasha/linux-
+cve/drivers/media/platform/ti/j721e-csi2rx/j721e-csi2rx.c:962) |
+| 5.3 | For stream-aware devices, the core validates the requested mask,
+passes it to the driver, and updates the corresponding logical stream
+flags after success. Cadence separately tracks active requests and
+issues start and stop commands to its controller outputs. [Core mask
+accounting](/home/sasha/linux-
+cve/drivers/media/v4l2-core/v4l2-subdev.c:2285) · [Cadence enable and
+disable callbacks](/home/sasha/linux-
+cve/drivers/media/platform/cadence/cdns-csi2rx.c:492) |
+| 5.4 | A concrete userspace path is `VIDIOC_STREAMON` or
+`VIDIOC_STREAMOFF` through videobuf2, the TI queue callback, and the
+subdevice helper to the pad operation. The TI wrapper also forwards the
+translated mask to its upstream subdevice. [TI ioctl
+registration](/home/sasha/linux-
+cve/drivers/media/platform/ti/j721e-csi2rx/j721e-csi2rx.c:420) ·
+[Upstream forwarding](/home/sasha/linux-
+cve/drivers/media/platform/ti/j721e-csi2rx/j721e-csi2rx.c:1192) |
+| 5.5 | Cadence explicitly documents the inability to control its
+outputs independently. Its start and stop routines loop over
+`max_streams`, and the disable callback invokes the stop routine when
+the request count reaches zero. This directly corroborates both
+paragraphs. [Start loop](/home/sasha/linux-
+cve/drivers/media/platform/cadence/cdns-csi2rx.c:394) · [Stop
+loop](/home/sasha/linux-cve/drivers/media/platform/cadence/cdns-
+csi2rx.c:421) · [Last-request check](/home/sasha/linux-
+cve/drivers/media/platform/cadence/cdns-csi2rx.c:559) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned `v7.3.6` at `1a0388846138`. The
+header contains the callback text originating in v6.3 and omits both
+group paragraphs. The Cadence pad callbacks are present in this
+checkout. |
+| 6.2 | The local header blob is `d256b7ec8f848`, exactly the
+candidate’s preimage. `git apply --check --verbose` succeeded. No
+adjustment is needed. |
+| 6.3 | The related local documentation explains single-stream masks and
+ordinary transmitter stopping. The header and driver-documentation
+searches found no equivalent group qualification. [Transmitter
+documentation](/home/sasha/linux-cve/Documentation/driver-api/media/tx-
+rx.rst:59) |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT** — the V4L2 media subdevice interface serves
+capture and bridge drivers. The specific documentation issue concerns
+devices with coupled streams. |
+| 7.2 | The local V4L2 core is active. Its 20 most recent path-limited
+commits include format, validation, and control fixes through November
+10, 2026. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | The direct beneficiaries are media driver authors and
+maintainers using this stable tree. The hardware behavior is device-
+specific, with `CONFIG_VIDEO_CADENCE_CSI2RX` providing a verified
+example. |
+| 8.2 | The distinction matters when starting part of a group or
+disabling one member while another remains requested. Capture
+applications with access to the device can exercise the streaming path.
+Trigger frequency and unprivileged device access were not measured. |
+| 8.3 | **LOW** severity. The verified failure is ambiguity about who
+starts additional streams and when physical stopping occurs. The
+evidence establishes no crash, corruption, or security incident. |
+| 8.4 | The benefit is accurate guidance for hardware already supported
+by v7.3.6. The cost is eight comment lines with negligible runtime risk.
+That trade-off favors inclusion under the requested documentation-fix
+exception. |
+
+### Phase 9 — Stable criteria and decision
+
+**9.1 Record:** Evidence for backporting includes the local Cadence
+implementation, a reviewer’s demonstrated misreading, three independent
+reviews, an exact preimage match, and successful documentation
+generation. The limitation is low severity and no verified field
+incident. Actual hardware testing and the number of affected users
+remain unverified.
+
+**9.2 Record:**
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Local code corroborates both
+behaviors. Kernel-doc rendered both paragraphs with warnings treated as
+errors. |
+| Fixes a real bug affecting users | PASS | The existing driver-facing
+documentation omits behavior present in this tree. Review shows why the
+distinction matters to readers. |
+| Fixes an important runtime issue | FAIL | The established impact is
+documentation accuracy. |
+| Small and contained | PASS | Eight insertions in one comment block. |
+| No new feature or API | PASS | Both callback declarations and all
+executable code are unchanged. |
+| Applies to the local tree | PASS | Exact input blob and successful
+apply check. |
+
+**9.3 Record:** The applicable exception is a documentation fix. It
+corrects the meaning of an existing driver interface for hardware
+present in the target tree.
+
+**9.4 Record:** The concrete local example establishes a stable-tree
+benefit sufficient to justify this low-risk correction.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the candidate by subject with a header-scoped Git search.
+Read the complete message and trailers with `git show`. The matching
+project directory had no `memory/` index. |
+| 2 | Inspected the full patch, blob IDs, and `--numstat`. Confirmed two
+comment hunks, eight insertions, and zero deletions. |
+| 3 | Ran line-limited blame, release-boundary ancestry checks, path-
+limited header and author histories, and related-subject searches. Read
+the two earlier documentation diffs and checked `MAINTAINERS`. |
+| 4 | `b4 dig` and its separate revision and recipient queries received
+server errors. Direct lore access returned HTTP 403. Recovered the
+submissions, headers, and reviews from Linux Media Patchwork and a lore
+mirror. Some archive endpoints timed out or returned HTTP 503. The v8
+raw email and Patchwork diff independently produced the candidate’s
+patch ID, `f368b365e7476a487d1d2825005d76d4ee2d72df`. Both stable-mirror
+searches returned no results. [Archived v8 email](https://lore-
+kernel.gnuweeb.org/linux-
+media/20260914114145.574791-7-sakari.ailus@linux.intel.com/) |
+| 5 | With semcode unavailable, searched call sites and read the V4L2
+ioctl dispatch, videobuf2 queue paths, TI forwarding, and Cadence
+callback bodies and register loops. |
+| 6 | Verified the tag, Makefile version, local header blob, related
+history, and clean apply. Ran `scripts/kernel-doc -Werror` on the
+original and candidate headers. Both exited successfully, and only the
+candidate output included both new paragraphs. |
+| 7 | Checked subsystem ownership with `MAINTAINERS` and
+`get_maintainer.pl`. Inspected the latest 20 local V4L2-core commits. |
+| 8 | Checked the Cadence and TI Kconfig entries and first-start/last-
+stop conditions. Hardware testing, field incidence, and device-node
+permissions were unverified and did not drive the decision. |
+| 9 | Compared the results with the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) and the requested documentation exception. The checkout
+remained unmodified. |
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c       | 2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c | 2 +-
- drivers/gpu/drm/amd/amdgpu/mes_userqueue.c      | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ include/media/v4l2-subdev.h | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-index 05148a3756ac1..1caaa71d3f352 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-@@ -253,7 +253,7 @@ int amdgpu_userq_input_va_validate(struct amdgpu_device *adev,
- 		return -EINVAL;
- 
- 	va_map = amdgpu_vm_bo_lookup_mapping(vm, start_addr);
--	if (!va_map)
-+	if (!va_map || !va_map->bo_va->base.bo)
- 		return -EINVAL;
- 
- 	/* Lookup guarantees start_addr is mapped; ensure full span is covered. */
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-index d080b695fed6f..e11836bd62871 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-@@ -384,7 +384,7 @@ static int amdgpu_userq_fence_read_wptr(struct amdgpu_device *adev,
- 			goto lock_error;
- 
- 		mapping = amdgpu_vm_bo_lookup_mapping(queue->vm, addr);
--		if (!mapping) {
-+		if (!mapping || !mapping->bo_va->base.bo) {
- 			ret = -EINVAL;
- 			goto lock_error;
- 		}
-diff --git a/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c b/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
-index 2be6db7242877..912efa378a1f7 100644
---- a/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
-+++ b/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
-@@ -54,7 +54,7 @@ mes_userq_create_wptr_mapping(struct amdgpu_device *adev,
- 			goto fail_lock;
- 
- 		wptr_mapping = amdgpu_vm_bo_lookup_mapping(vm, wptr);
--		if (!wptr_mapping) {
-+		if (!wptr_mapping || !wptr_mapping->bo_va->base.bo) {
- 			ret = -EINVAL;
- 			goto fail_lock;
- 		}
+diff --git a/include/media/v4l2-subdev.h b/include/media/v4l2-subdev.h
+index d256b7ec8f848..d9dca6905b333 100644
+--- a/include/media/v4l2-subdev.h
++++ b/include/media/v4l2-subdev.h
+@@ -814,6 +814,11 @@ struct v4l2_subdev_state {
+  *	V4L2_SUBDEV_CAP_STREAMS sub-device capability flag can ignore the mask
+  *	argument.
+  *
++ *	Due to device constraints, starting the requested streams may result in
++ *	additional streams also being started by the driver. Streams that are
++ *	started and stopped together due to the nature of the hardware are
++ *	called a stream group.
++ *
+  * @disable_streams: Disable the streams defined in streams_mask on the given
+  *	source pad. Subdevs that implement this operation must use the active
+  *	state management provided by the subdev core (enabled through a call to
+@@ -823,6 +828,9 @@ struct v4l2_subdev_state {
+  *	Drivers that support only a single stream without setting the
+  *	V4L2_SUBDEV_CAP_STREAMS sub-device capability flag can ignore the mask
+  *	argument.
++ *
++ *	When the requested stream are part of a stream group, they will be
++ *	stopped once all streams in the group are stopped.
+  */
+ struct v4l2_subdev_pad_ops {
+ 	int (*enum_mbus_code)(struct v4l2_subdev *sd,
 -- 
 2.53.0
 
