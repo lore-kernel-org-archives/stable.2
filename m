@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874590;
-	b=QSOeHNC2KUtWMDzIun6DOUfYG27bsEWzAdaLwWtv6We+NX2lFrAAX8wTXyNxfDADsWGH
-	 O0oCbkVjrXJetH0ymJpkiAKeTMkFIIGxBifW7UTexpnFG7VdSI/wO/eI/gq95M0ZzmWVM
-	 iURtPGu5zd6YFx2lriEF5kl7hoSCf0iKQacKGYVs377mr+b/g36GBnwPbVg0UmIsON7kf
-	 BN4m8AtSwGVbeZ5zmEH//uE32thgmKSX1a2DJ9GhLCM5/GoRFXKCU2s3eT8z01c95Zshz
-	 sT2eu/ZiWSvB5VUj0NlAWEY5Q8osSVacgGE+kzEmucGEVjuRhhi6+H1PwQHtiEMCbiw==
+	t=1797874595;
+	b=1YihLz2HoykNSN1G+BcuM/ZF8Ks2FjfvL83BxQveUMewElYzxLSe80HkU5ZEUGmprVfz
+	 ijPJY2OOlAQL+QtH8AYRYa3CvbdCjvFALnvyEPINGkxUfBbS262rungNij2Jiq8RNDd+8
+	 +5HBpe6O7Dzh7ZTmcFxoCTOhs5LObPVuA6wHJe/DoN83+BDkS+7AVCOiPmrgnEC2vaWvZ
+	 Jl3cy275i5f14UUdyI9+jL4awJa+sc7kU55D8XEDs4tnS5BByf5THcBfm8QsUz5xjJxxo
+	 NSE0sX+y9AA0gCxvxFCsMpIomEOzbyJuc07UEkECWxS6qSZgBz3IjiVivNbPgwiXyBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874595;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=VwlVTmQDbNL/KGs0ek7CmpTztxoL2Be2Jh8q1Z7zYTw=;
-	b=c7U/wGjdBh4lodhZGTdKJnC8IgWDmjbfP/j8rub0gSI1JYzs1nT/5MTaBSeh0eJs/l7A
-	 2GhGGZPl4r3olpF712zNBI+agwsrCwdVcRG96ezmm+S+Jhhzu2kcJ66CJR/jRjy2AZ/KE
-	 n+5K30iwz+LgQPGVo1mQ7fOUE9ZJ2Z9rFB/ZiWNz+ug5kdAlRf+3x1v6qXa0JhOqfOoQf
-	 Jc8ODTgfWZjd/btNTTKyIZarK/AVax5Q5kUn/hauqbvHKHNSjeHjsolVZo0NPifhUtlUN
-	 h/KBM/NIdXW3whTl8VZgC5zlJA4joHqXiruI278fjaf6n5/89TYYu9dXGxfuXVMQ/Xw==
+	bh=ulBjJCFALRxQNbZNFoZUVJXzsMSZhwfn0ewp3sem8pk=;
+	b=3jeW1JIvdUkiFnwlTu4EKj4UfWXEWPhvUZ/q9gG9bUbHB4tG06lacUVr/osDJiaO53PV
+	 wk3IE7B8PIokH8Ms29GjbRyP/3y0A7QAYRdySQ0uC688V+xFuI9UUBaTQuNCA62exN8IH
+	 9tU9nnYsSBYiT4BCp6lBLhB2gCftK38ZDoDBHqJPBiPYiBCuPPOHfh8H4/lEJ8PgiSuLT
+	 YsMKoi0CtT2Lx7W5ag2GCwEItbDwapDK1DEGC5ZWrR/CEodIWAm9KuD3wAVoAeW80QMMm
+	 cWF/4dlUwoXJz/oWXJFNUj5NSX82x8FDTWSCNs4lM9JJ3OBzuTo8O3fDxZFmGFkmeug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoKyhOnJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ea/9vXKi";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E434612EB3A;
-	Mon, 21 Dec 2026 17:36:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5DC46080635;
+	Mon, 21 Dec 2026 17:36:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoKyhOnJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35AD51F000DB;
-	Mon, 21 Dec 2026 17:36:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ea/9vXKi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1B561F000D9;
+	Mon, 21 Dec 2026 17:36:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874590;
-	bh=VwlVTmQDbNL/KGs0ek7CmpTztxoL2Be2Jh8q1Z7zYTw=;
+	s=k20260515; t=1797874595;
+	bh=ulBjJCFALRxQNbZNFoZUVJXzsMSZhwfn0ewp3sem8pk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RoKyhOnJairaoVAMT8d1fTP2aNozut4wdiJOs5EA90FzRbelv6o6jxWIo17MyqNX9
-	 GOuV6w5/SelXMpnrTfoR/OjuAvP4OGxs2wmX7OlXpSDOzFyKtszyhd3v9KFBxT6oEf
-	 4ewl3QUtm7YGG9YejPhM2hHBoKfJvI29OqgNJ3HX53yCnNc2IORGJsHEB1YuHV1JXp
-	 aZZpN/DO+fNC/6Dq9McX7Xa+OoRIVX8xogY/SwwoDY1EMWkk52PCHwr7PkQxt4KrDj
-	 egwpPrVCvB1kHjPyqMz3xP/o1MgVAN1GkHM5aHruU40SuObqXVsPmOsFZgiWbg1cBM
-	 IP4oQerpJYQ3A==
+	b=ea/9vXKi7q5sgDgGXlSva3jR9/YLRJnJuvdOi49c88zbbuW90Gyg8r62ifL4bkV9U
+	 4EFFs4aMyOYCjz2mIdz0gwGjPg9yw6EEckM9vQ6yKma4xOS9uJe9BIfuVvHS2s5fdr
+	 rjllVKFW7rRCcZAm3kzT+Xj2rDaj6h0cDO4qUL6Yc2ro1IsU5X1IHxKYMWhDY1icmn
+	 NAsy0WhgEhaWjAU6RSA78vx79RhCoeIKgd8Pmo2OH1zlewU6gV+CcQhCWfjHf/8nvw
+	 jbM1YBhZd0gY2QB5yC19eT6XLpPqEt5JcHKt9udHGAirNsrnTVzqMiyd3cnvf8fgLF
+	 0s8zmvV078gcQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
+Cc: Tianyi Chen <hi@tychen.cc>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	sfrench@samba.org,
-	linux-cifs@vger.kernel.org,
+	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ksmbd: correct POSIX file metadata in responses
-Date: Mon, 21 Dec 2026 12:01:07 -0500
-Message-ID: <20261221171316.1184659-752-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] memblock tests: use physical addresses for region removal
+Date: Mon, 21 Dec 2026 12:01:10 -0500
+Message-ID: <20261221171316.1184659-755-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,347 +69,388 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Namjae Jeon <linkinjeon@kernel.org>
+From: Tianyi Chen <hi@tychen.cc>
 
-[ Upstream commit f44f9f5e9e5a6536f63a6d19e92ffb8030c37930 ]
+[ Upstream commit 9357596afac61154e7f54048c0add9f1293b9eba ]
 
-POSIX responses omit special permission bits, and the create response
-reports a file identifier as its reparse tag without encoding the file
-type. Directory and file queries also report rdev as the filesystem
-device identifier.
+With BUILD=32, phys_addr_t remains 64-bit while pointers are 32-bit.
+Casting the address near PHYS_ADDR_MAX to void * truncates it before
+memblock_free() converts it back with __pa(). The reserved region is
+therefore left unchanged and memblock_free_near_max_check() fails.
 
-Report the POSIX mode and file type in create responses, include
-special permission bits in all three response paths, and use the
-special-file reparse tag consistently. Set the corresponding DOS
-attribute in directory and file queries, report the filesystem device
-identifier and initialize reserved fields.
+Use memblock_phys_free() for all synthetic physical ranges in the basic
+API tests. This also removes the integer-to-pointer cast warnings from
+the other removal checks. Retain the checks that freeing past
+PHYS_ADDR_MAX clips the removed region.
 
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Assisted-by: LLM
+Signed-off-by: Tianyi Chen <hi@tychen.cc>
+Link: https://patch.msgid.link/20260923023126.1910311-2-hi@tychen.cc
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# ksmbd: correct POSIX file metadata in responses (upstream
-f44f9f5e9e5a6), checked against v7.3.6
+**Backport commit `9357596afac6` to the checked-out v7.3.6 tree.** I
+reproduced the failure with `BUILD=32`. The original simulator aborted
+in `memblock_free_near_max_check()` at the region-size assertion. With
+this commit alone, the boundary check passed and the runner completed
+all 181 checks. The patch applies cleanly and changes only test code.
 
-**Recommendation: backport (YES).** The fix is small, applies cleanly to
-this tree, and corrects wrong file metadata that ksmbd has sent to
-POSIX-extension clients for years. The bug is not a crash or security
-issue, and only clients that opt into POSIX extensions see it.
+### Phase 1. Commit message
 
-## What the bug is
-When a client uses the SMB3.1.1 POSIX extensions, ksmbd describes each
-file to it in three places: the POSIX create-context response, POSIX
-directory listings, and POSIX file queries. In this tree all three are
-wrong:
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `memblock tests`, action `use`. The patch
+passes synthetic physical addresses directly to the physical-address
+removal API. |
+| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Tianyi Chen
+<hi@tychen.cc>` · `Link:
+https://patch.msgid.link/20260923023126.1910311-2-hi@tychen.cc` ·
+`Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>`. These are
+all the committed trailers. The posted patch also identified the
+introducing commit in a `Fixes:` trailer. [Original submission](https://
+patch.msgid.link/20260923023126.1910311-2-hi@tychen.cc) |
+| 1.3 Body | With `BUILD=32`, the simulator has 32-bit pointers and
+64-bit `phys_addr_t`. Casting the start of a range near `PHYS_ADDR_MAX`
+to `void *` loses its upper bits. The free then misses the reservation,
+leaving 2 MiB where the test expects 1 MiB. The message specifies the
+build configuration and gives no affected release. |
+| 1.4 Hidden fix | The neutral subject understates a reproducible
+assertion failure. The other seven call-site changes also remove
+compiler warnings. |
 
-- **Special permission bits are dropped.** The mode is masked with
-  `0777`, so setuid, setgid and sticky are never sent:
-  - `fs/smb/server/oplock.c:2398`
-  - `fs/smb/server/smb2pdu.c` (readdir path, ~line 6029)
-  - `fs/smb/server/smb2pdu.c:7488`
-- **The reparse tag in the create response is a file handle number.**
-  `oplock.c:2397` writes `fp->volatile_id` into `reparse_tag`, and the
-  mode in that response carries no file type.
-- **DeviceId carries the wrong value.** Directory and file queries send
-  `rdev` where the server's filesystem device id belongs.
-- **Directory listings leave ReparseTag and the reparse-point attribute
-  unset** for symlinks, device nodes, FIFOs and sockets.
+### Phase 2. Diff analysis
 
-The Linux SMB client decodes all twelve permission bits, including
-setuid/setgid/sticky (`wire_perms_to_posix()` in
-`fs/smb/client/inode.c`). So on a ksmbd share mounted with `-o posix`,
-users see:
-- `stat` and `ls -l` without setuid, setgid or sticky;
-- setuid programs that don't run setuid;
-- `cp -a`, `rsync -a` and `tar` copies from the share that silently lose
-  those bits.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `tools/testing/memblock/tests/basic_api.c`,
+with 10 insertions and 10 deletions. Eight test calls change. The
+remaining two edits rename the near-maximum test and update its caller.
+|
+| 2.2 Before and after | Each `memblock_free_*_check()` for `simple`,
+`absent`, `overlap_top`, `overlap_bottom`, `within`, `only_region`,
+`near_max`, and `overlap_two` passed its physical base through `void *`.
+Each now passes the same base and size to `memblock_phys_free()`. The
+`near_max` function becomes `memblock_phys_free_near_max_check()`, and
+`memblock_free_checks()` calls the new name. Every reservation and
+assertion is preserved. |
+| 2.3 Mechanism | This is address-width truncation in the test. The
+pointer wrapper uses `__pa(ptr)`, which the simulator defines as a cast
+to `unsigned long`. It cannot recover the discarded bits. Passing
+`phys_addr_t` directly lets `memblock_cap_size()` clip the request at
+`PHYS_ADDR_MAX` and remove the upper 1 MiB of the reservation. [Test
+case](/home/sasha/linux-
+cve/tools/testing/memblock/tests/basic_api.c:2006) · [Pointer
+conversion](/home/sasha/linux-cve/tools/include/linux/mm.h:19) · [Size
+clipping](/home/sasha/linux-cve/mm/memblock.c:190) |
+| 2.4 Quality | The replacement matches the type of the test input and
+preserves the boundary assertions. Regression risk is low. One coverage
+trade-off is that these eight checks now exercise the physical API
+directly and bypass the pointer wrapper. |
 
-The garbage reparse tag affects only clients that read the create
-context. The Linux client just logs it.
+### Phase 3. Git history
 
-## Phase 1: commit message
-- **1.1** Subsystem `ksmbd` (fs/smb/server). Verb "correct": a protocol-
-  correctness fix to reported metadata.
-- **1.2** Tags: only `Signed-off-by: Namjae Jeon`, the ksmbd maintainer.
-  No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Link: or Cc:
-  stable.
-- **1.3** The body lists four defects: missing special bits, file id
-  used as reparse tag, no file type in the create mode, rdev reported as
-  device id. No crash or user report is described.
-- **1.4** This is an explicit bug fix, not a disguised one.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `dd45dc071101` introduced the first five casts in v5.18.
+`21a233f68afe` introduced the other three, including the failing
+boundary check, in v6.1. Both commits are ancestors of local `HEAD`. |
+| 3.2 Introducing commit | The committed message has no `Fixes:`
+trailer. The mailed patch names `21a233f68afe`. Its diff confirms it
+added the near-maximum reservation, the pointer cast, and the size
+assertion together. |
+| 3.3 File history | Later changes added tests and changed empty-region
+accounting. The local file still matches the candidate’s parent byte for
+byte. This was patch 1 of 4. |
+| 3.4 Author | Tianyi Chen also authored the related dummy-memory
+conversion fix and low-address allocation tests in upstream history. The
+local `MAINTAINERS` entry names Mike Rapoport as memblock maintainer.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:17030) |
+| 3.5 Prerequisites | `memblock_phys_free(phys_addr_t, phys_addr_t)`
+exists in this checkout. The standalone build and run confirmed that
+none of the three sibling patches is required for this fix. [Local
+declaration](/home/sasha/linux-cve/include/linux/memblock.h:131) |
 
-## Phase 2: the diff
-- **2.1** 3 files, +37/−7:
-  - `oplock.c`, `create_posix_rsp_buf()`: +21/−2
-  - `smb2pdu.c`, `smb2_populate_readdir_entry()` POSIX case,
-    `find_file_posix_info()`, and `smb2_get_reparse_tag_special_file()`
-    (static → global)
-  - `smb2pdu.h`: one prototype added
-- **2.2** Per hunk:
-  - **create context:** reparse tag goes from volatile_id to the real
-    tag for the file type; mode goes from `&0777` to `&07777` plus file-
-    type bits, using the same switch the other two paths already have.
-  - **readdir:** `Zero=0`; DeviceId from rdev to dev; ReparseTag set;
-    mode includes `07777`; the reparse-point attribute is set when there
-    is a tag.
-  - **file query:** mode includes `07777`; DeviceId from rdev to dev;
-    `Zero=0`; ReparseTag set, with the reparse-point attribute when
-    there is a tag.
-- **2.3** Category: logic/correctness bug in wire-format field values.
-- **2.4** Each change can be checked by reading it. It reuses existing
-  helpers and the existing file-type encoding. It adds no locking,
-  allocation or error paths. Risk is small but real: on-the-wire values
-  change, and the Linux client now gets the reparse-point attribute in
-  POSIX readdir entries for special files. I traced that path in
-  `cifs_prime_dcache()` / `reparse_inode_match()`: at worst it causes an
-  extra revalidation, not wrong data.
+### Phase 4. Mailing-list evidence
 
-## Phase 3: history
-- **3.1** `git blame` in this tree:
-  - reparse tag = volatile_id: `e2f34481b24db2`, the original 2021 cifsd
-    import
-  - create-response `&0777`: `f6c2b201da7588` (2022)
-  - `find_file_posix_info` `&0777` and `rdev`: `5614c8c487f6af` (2024)
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched v2 by patch ID. The
+linked v1 changed only the boundary check. Rapoport asked about Clang
+without NUMA and requested cleanup of the GCC 32-bit warnings. Tianyi
+confirmed the Clang result and expanded v2 to all eight synthetic
+ranges. Rapoport acknowledged applying v2 to his upstream tree. The
+retrieved discussion contains no NAK or stable nomination. [v1 review](h
+ttps://lore.kernel.org/r/179007180279.508753.4595268983388589280.b4-
+review@b4) · [v2
+thread](https://lore.kernel.org/r/20260923023126.1910311-1-hi@tychen.cc)
+|
+| 4.2 Review participants | `b4 dig -w` identified Tianyi Chen, Mike
+Rapoport, `linux-mm@kvack.org`, and `linux-kernel@vger.kernel.org`.
+Rapoport participated directly in review. |
+| 4.3 Bug report and testing | The author described the failure in the
+submission. The v2 cover letter reports GCC 13.3 and Clang 18.1 testing
+with ASan, UBSan, and `-Werror` across seven configurations. Those
+results cover the **whole series**. The local results below isolate this
+commit. An independent reporter count is unverified. [Author’s test resu
+lts](https://lore.kernel.org/r/20260923023126.1910311-1-hi@tychen.cc) |
+| 4.4 Series | Patches 2–4 address sign extension in dummy-memory
+registration, conversion in `virt_to_phys()`, and a GCC warning about
+`end_rgn`. They address distinct issues. [Series cover
+letter](https://lore.kernel.org/r/20260923023126.1910311-1-hi@tychen.cc)
+|
+| 4.5 Stable discussion | I found no stable-specific discussion in the
+retrieved messages. Direct stable-archive queries returned errors, so a
+separate stable discussion remains unverified and carries no weight in
+the verdict. |
 
-  All of this code is in v7.3.6.
-- **3.2** No Fixes: tag to follow.
-- **3.3** The commit is patch 18 of a 22-patch series ("validate POSIX
-  negotiate contexts", "use requested mode in POSIX creates", "support
-  SMB2 quota query…", and others). None of the other POSIX patches from
-  the series that I checked by subject is in v7.3.6. The patch does not
-  depend on them: it applies alone.
-- **3.4** The author is the ksmbd maintainer.
-- **3.5** It needs nothing beyond what is in the tree. `POSIX_TYPE_*`,
-  `POSIX_FILETYPE_SHIFT` (`smb2pdu.h:457/464`) and
-  `FILE_ATTRIBUTE_REPARSE_POINT_LE` already exist here.
+### Phase 5. Code semantics
 
-## Phase 4: mailing list
-- **4.1** `b4 dig` failed ("Server returned an error"). `lei` found the
-  submission: `[PATCH 18/22] ksmbd: correct POSIX file metadata in
-  responses`, posted 2026-10-17 to linux-cifs, Message-Id
-  `<20261017010344.11478-18-linkinjeon@kernel.org>`. There was only one
-  revision.
-- **4.2** Cc included Sergey Senozhatsky, Tom Talpey and others.
-- **4.3** There is no bug report.
-- **4.4** The thread has 22 messages, exactly the patches. No review
-  replies, no NAKs, no stable nomination.
-- **4.5** I couldn't search the stable list: the query timed out
-  (UNVERIFIED).
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The eight leaf checks and `memblock_free_checks()` are
+the nine functions modified. |
+| 5.2 Callers | Each leaf has one caller, `memblock_free_checks()`. The
+runner reaches it through `main()` → `memblock_basic_checks()` →
+`memblock_free_checks()`. [Runner](/home/sasha/linux-
+cve/tools/testing/memblock/main.c:9) · [Dispatch](/home/sasha/linux-
+cve/tools/testing/memblock/tests/basic_api.c:2105) |
+| 5.3 Callees | The tests reset the region tables, reserve synthetic
+ranges, free a range, and check the resulting entries. The relevant
+allocator path is `memblock_phys_free()` → `memblock_remove_range()` →
+`memblock_isolate_range()` → `memblock_cap_size()`. [Physical free
+implementation](/home/sasha/linux-cve/mm/memblock.c:988) |
+| 5.4 Reachability | Running the userspace simulator executes the
+boundary check during its normal basic API tests. The failure aborts
+that process before it can finish subsequent tests. |
+| 5.5 Similar patterns | The sibling `memblock_remove_*` tests already
+pass physical bases directly, including their own near-maximum test. The
+eight changed calls account for every `memblock_free((void *)...)` in
+`basic_api.c`. [Sibling boundary check](/home/sasha/linux-
+cve/tools/testing/memblock/tests/basic_api.c:1602) |
 
-## Phase 5: code impact
-- **5.1** Functions touched: `create_posix_rsp_buf()`,
-  `smb2_populate_readdir_entry()` (POSIX case),
-  `find_file_posix_info()`, `smb2_get_reparse_tag_special_file()`.
-- **5.2 / 5.4** The paths are SMB2 CREATE with a POSIX context,
-  QUERY_DIRECTORY with POSIX info, and QUERY_INFO for POSIX file info.
-  All are reachable by any authenticated client that negotiates POSIX
-  extensions. ksmbd accepts POSIX extensions whenever the client asks
-  (`smb2pdu.c:1931`). The Linux client asks only with `-o posix`/`unix`;
-  `linux_ext` defaults to 0.
-- **5.3** Linux client side:
-  - readdir and query-info decode the full mode;
-  - `cifs_posix_to_fattr()` reads ReparseTag only when the reparse-point
-    attribute is set;
-  - DeviceId is ignored ("overridden on network mount");
-  - the create-context mode and reparse tag are only logged.
-- **5.5** The other two paths already encoded the file type; this brings
-  the create response in line.
+### Phase 6. Local applicability
 
-## Phase 6: this tree (v7.3.6)
-- **6.1** All the buggy code is present.
-- **6.2** `git format-patch -1 f44f9f5e9e5a6 | git apply --check`
-  passes: every hunk applies, only with line offsets.
-- **6.3** No related fix is already here. Mainline has no follow-up
-  carrying `Fixes: f44f9f5e9e5a` up to v7.4-rc5.
+| Step | Record: |
+|---|---|
+| 6.1 Affected checkout | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile enables 64-bit physical addresses and adds
+`-m32` for `BUILD=32`. The defective call is present at line 2029.
+[Build flags](/home/sasha/linux-cve/tools/testing/memblock/Makefile:5) ·
+[Defective call](/home/sasha/linux-
+cve/tools/testing/memblock/tests/basic_api.c:2029) |
+| 6.2 Backport difficulty | Clean application. The local and upstream-
+parent file blobs are both `01e836fba4888`, and `git apply --check`
+succeeded. No adjustment is required. |
+| 6.3 Equivalent fix | The local code still performs the cast, and the
+unmodified v7.3.6 executable reproduced the exact assertion failure. |
 
-## Phase 7: subsystem
-- **7.1** ksmbd, the in-kernel SMB server. Importance: IMPORTANT, but
-  this path matters only to POSIX-extension users.
-- **7.2** Very active subsystem; ksmbd fixes routinely go to stable.
+### Phase 7. Subsystem context
 
-## Phase 8: impact and risk
-- **8.1** Affected: ksmbd servers with clients that use SMB3.1.1 POSIX
-  extensions, which is the main Linux-to-Linux sharing setup.
-- **8.2** Triggers on every stat or listing of a file with
-  setuid/setgid/sticky, and on every special file. It is deterministic,
-  not a race.
-- **8.3** Failure mode: wrong POSIX metadata. Special bits are invisible
-  and lost by copy tools, and setuid doesn't take effect on exec.
-  Severity MEDIUM: no crash, no corruption of on-disk data.
-- **8.4** Benefit: medium. Risk: low; 37 lines that set values only.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL for runtime impact.** The changed file
+belongs to the userspace test suite for the core early-boot allocator.
+The patch changes no production allocator code. [Simulator
+documentation](/home/sasha/linux-cve/tools/testing/memblock/README:7) |
+| 7.2 Activity | The last 20 local commits touching the simulator
+include build maintenance, new checks, and `9588076ae43d`, a fix for
+stale NUMA reservation tests. The affected casts survived those changes.
+|
 
-## Phase 9: decision
-- **9.1** For: a long-standing, reproducible-by-reading metadata bug;
-  small; written by the maintainer; applies cleanly; no follow-up fixes.
-  Against: no crash or security impact; POSIX extensions are opt-in;
-  part of a large series with no review replies and no stable tag.
-- **9.2** Stable rules:
-  1. Obviously correct: PASS. It is in mainline since v7.4-rc1; I didn't
-     build it here.
-  2. Real bug: PASS, verified against the client decoder.
-  3. Important: PASS, borderline. It is metadata fidelity, not a crash.
-  4. Small: PASS, +37/−7.
-  5. No new features: PASS. Exporting the helper is internal only.
-  6. Applies: PASS.
-- **9.3** It doesn't fall into an automatic exception category.
-- **9.4** It meets the stable rules, and I don't see a net-negative way
-  it could regress users. I'd take it.
+### Phase 8. Impact and risk
 
-## Verification
-- [Phase 1] Read the full commit (`git show f44f9f5e9e5a6`). Only an
-  Author SoB; no other tags.
-- [Phase 2] Read the local `create_posix_rsp_buf()`
-  (`oplock.c:2360-2410`), the readdir POSIX case and
-  `find_file_posix_info()` (`smb2pdu.c:7446-7524`). Confirmed `&0777`,
-  `volatile_id` and `rdev` are all present.
-- [Phase 2] Response buffers are allocated zeroed (`ksmbd_work.c:210`,
-  `smb2pdu.c:1012`). So the unset `Zero`/`ReparseTag` fields were not a
-  kernel memory leak; initializing them is defensive.
-- [Phase 3] `git blame`: `e2f34481b24db2` (2021), `f6c2b201da7588`
-  (2022), `5614c8c487f6af` (2024).
-- [Phase 3] The commit first appears in v7.4-rc1. Five of its POSIX
-  series siblings, checked by subject, are not in v7.3.6.
-- [Phase 3] No mainline commit carries `Fixes: f44f9f5e9e5a` up to
-  origin/master (v7.4-rc5).
-- [Phase 4] `b4 dig -c`: lore server error, no match. `lei` found the
-  22-patch series; it has no replies.
-- [Phase 5] Linux client: `wire_perms_to_posix()` decodes
-  `POSIX_STICKY`, `SET_GID` and `SET_UID`. `cifs_posix_to_fattr()` reads
-  ReparseTag only with the reparse-point attribute set.
-  `smb311_posix_info_to_fattr()` ignores DeviceId. `parse_posix_ctxt()`
-  only logs `reparse_tag` and `mode`.
-- [Phase 5] ksmbd sets `posix_ext_supported` whenever the client sends
-  the POSIX negotiate context. The Linux client's `linux_ext` is set
-  only by the posix/unix mount options.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check`: all hunks
-  apply.
-- UNVERIFIED: stable-list discussion (lei query timed out).
-- UNVERIFIED: how non-Linux POSIX clients (such as Samba's client
-  library) handle the old garbage create-context reparse tag.
-- UNVERIFIED: I didn't compile it in this tree.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Developers and CI jobs running the memblock simulator
+with 32-bit pointers and 64-bit physical addresses. |
+| 8.2 Trigger | An ordinary, unprivileged run of the `BUILD=32`
+executable reaches the failing check. It requires no special hardware,
+memory pressure, or timing window. |
+| 8.3 Severity | **MEDIUM for validation.** The original runner exited
+134 on `rgn->size == total_size`. With only the patch applied, check 37
+passed. The patched 32-bit and native runners each passed all 181 checks
+with both `-v` and `-m -v`. |
+| 8.4 Risk and benefit | The benefit is restoring a complete run in a
+supported test configuration and removing eight misleading cast
+warnings. The change has low regression risk because it preserves the
+test inputs and expected results and uses an existing API. |
+
+### Phase 9. Stable decision
+
+**9.1 Record:** The exact failure reproduces locally, the patch alone
+corrects it, all assertions remain intact, and the diff applies cleanly.
+The limiting factors are the test-only impact and reduced direct
+coverage of the pointer wrapper. Separate stable-list discussion and the
+number of affected users remain unverified.
+
+**9.2 Record:** Applying the requested criteria and the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10):
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Preserves the physical address
+width. Verified by before-and-after execution. |
+| Fixes a real bug affecting users | PASS | The supported 32-bit
+simulator aborts on unmodified v7.3.6. |
+| Important issue | PASS | The false failure prevents the remainder of
+the validation suite from running. Its severity is confined to testing.
+|
+| Small and contained | PASS | One test file, +10/−10, 94 diff lines
+including headers and normal context. |
+| No new feature or API | PASS | Uses the existing
+`memblock_phys_free()` interface. |
+| Applies to this tree | PASS | Identical preimage, clean apply check,
+successful standalone build and execution. |
+
+**9.3 Record:** The compiler-warning aspect fits the build-fix
+exception. The reproduced assertion failure gives a separate reason to
+backport.
+
+**9.4 Record:** Include the commit in v7.3.6 on its own technical merit.
+It restores the boundary test and lets the rest of the suite run,
+without requiring the rest of the upstream series.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Read the commit object from `origin/master` and compared its
+subject, body, author, and trailers with the supplied message and the
+mailed patch. |
+| 2 | Compared the preimage and postimage blobs, inspected every changed
+line, and counted the diff. Confirmed eight API substitutions, a private
+function rename, and its caller update. |
+| 3 | Blamed all ten changed lines, inspected `21a233f68afe`, checked
+ancestry against release tags and `HEAD`, and read path-limited file and
+author histories. These establish the introduction releases, surviving
+calls, and related work. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, then fetched v1 with
+`b4 mbox -c`. Read both cover letters, the reviewer exchange, the four
+patch descriptions, and the maintainer reply. Direct web and stable-
+scoped archive requests failed. The broader archive search returned the
+relevant LKML threads. |
+| 5 | Traced definitions and callers with source searches. Read the
+simulator types, `__pa()`, assertion macro, test dispatch, allocator
+clipping logic, and sibling removal checks. |
+| 6 | Checked `git describe HEAD`, Makefile version and compiler flags,
+file-blob identity, path-limited history, and `git apply --check`. All
+applicability checks succeeded. |
+| 7 | Read `MAINTAINERS`, the simulator README, and the last 20 local
+commits touching `tools/testing/memblock/`. |
+| 8 | Built isolated local copies with GCC 16.2 and the default
+ASan/UBSan flags. Initial builds encountered missing development files,
+resolved by extracting dependencies into the temporary workspace.
+Confirmed both `BUILD=32` binaries were i386 ELF executables. The
+baseline aborted at line 2032. The patched build removed all eight
+`basic_api.c` cast warnings and passed both runs, as did the patched
+native build. |
+| 9 | Checked the local stable rules and upstream ancestry. Removed the
+temporary review files and verified the reviewed checkout paths were
+clean. |
 
 **YES**
 
- fs/smb/server/oplock.c  | 23 +++++++++++++++++++++--
- fs/smb/server/smb2pdu.c | 19 ++++++++++++++-----
- fs/smb/server/smb2pdu.h |  2 ++
- 3 files changed, 37 insertions(+), 7 deletions(-)
+ tools/testing/memblock/tests/basic_api.c | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/fs/smb/server/oplock.c b/fs/smb/server/oplock.c
-index 96b36b8329a66..26ce77de7aff8 100644
---- a/fs/smb/server/oplock.c
-+++ b/fs/smb/server/oplock.c
-@@ -2394,8 +2394,27 @@ void create_posix_rsp_buf(char *cc, struct ksmbd_file *fp)
- 	buf->Name[15] = 0x7C;
+diff --git a/tools/testing/memblock/tests/basic_api.c b/tools/testing/memblock/tests/basic_api.c
+index 01e836fba4888..47bcdcc115a50 100644
+--- a/tools/testing/memblock/tests/basic_api.c
++++ b/tools/testing/memblock/tests/basic_api.c
+@@ -1730,7 +1730,7 @@ static int memblock_free_simple_check(void)
+ 	reset_memblock_regions();
+ 	memblock_reserve(r1.base, r1.size);
+ 	memblock_reserve(r2.base, r2.size);
+-	memblock_free((void *)r1.base, r1.size);
++	memblock_phys_free(r1.base, r1.size);
  
- 	buf->nlink = cpu_to_le32(inode->i_nlink);
--	buf->reparse_tag = cpu_to_le32(fp->volatile_id);
--	buf->mode = cpu_to_le32(inode->i_mode & 0777);
-+	buf->reparse_tag = smb2_get_reparse_tag_special_file(inode->i_mode);
-+	buf->mode = cpu_to_le32(inode->i_mode & 07777);
-+	switch (inode->i_mode & S_IFMT) {
-+	case S_IFDIR:
-+		buf->mode |= cpu_to_le32(POSIX_TYPE_DIR << POSIX_FILETYPE_SHIFT);
-+		break;
-+	case S_IFLNK:
-+		buf->mode |= cpu_to_le32(POSIX_TYPE_SYMLINK << POSIX_FILETYPE_SHIFT);
-+		break;
-+	case S_IFCHR:
-+		buf->mode |= cpu_to_le32(POSIX_TYPE_CHARDEV << POSIX_FILETYPE_SHIFT);
-+		break;
-+	case S_IFBLK:
-+		buf->mode |= cpu_to_le32(POSIX_TYPE_BLKDEV << POSIX_FILETYPE_SHIFT);
-+		break;
-+	case S_IFIFO:
-+		buf->mode |= cpu_to_le32(POSIX_TYPE_FIFO << POSIX_FILETYPE_SHIFT);
-+		break;
-+	case S_IFSOCK:
-+		buf->mode |= cpu_to_le32(POSIX_TYPE_SOCKET << POSIX_FILETYPE_SHIFT);
-+	}
- 	/*
- 	 * SidBuffer(44) contain two sids(Domain sid(28), UNIX group sid(16)).
- 	 * Domain sid(28) = revision(1) + num_subauth(1) + authority(6) +
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 5c71093971fda..0d433c5c25fcb 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -1379,7 +1379,7 @@ void smb2_send_interim_resp(struct ksmbd_work *work, __le32 status)
- 	ksmbd_free_work_struct(in_work);
- }
+ 	ASSERT_EQ(rgn->base, r2.base);
+ 	ASSERT_EQ(rgn->size, r2.size);
+@@ -1778,7 +1778,7 @@ static int memblock_free_absent_check(void)
  
--static __le32 smb2_get_reparse_tag_special_file(umode_t mode)
-+__le32 smb2_get_reparse_tag_special_file(umode_t mode)
+ 	reset_memblock_regions();
+ 	memblock_reserve(r1.base, r1.size);
+-	memblock_free((void *)r2.base, r2.size);
++	memblock_phys_free(r2.base, r2.size);
+ 
+ 	ASSERT_EQ(rgn->base, r1.base);
+ 	ASSERT_EQ(rgn->size, r1.size);
+@@ -1832,7 +1832,7 @@ static int memblock_free_overlap_top_check(void)
+ 
+ 	reset_memblock_regions();
+ 	memblock_reserve(r1.base, r1.size);
+-	memblock_free((void *)r2.base, r2.size);
++	memblock_phys_free(r2.base, r2.size);
+ 
+ 	ASSERT_EQ(rgn->base, r2.base + r2.size);
+ 	ASSERT_EQ(rgn->size, total_size);
+@@ -1881,7 +1881,7 @@ static int memblock_free_overlap_bottom_check(void)
+ 
+ 	reset_memblock_regions();
+ 	memblock_reserve(r1.base, r1.size);
+-	memblock_free((void *)r2.base, r2.size);
++	memblock_phys_free(r2.base, r2.size);
+ 
+ 	ASSERT_EQ(rgn->base, r1.base);
+ 	ASSERT_EQ(rgn->size, total_size);
+@@ -1938,7 +1938,7 @@ static int memblock_free_within_check(void)
+ 
+ 	reset_memblock_regions();
+ 	memblock_reserve(r1.base, r1.size);
+-	memblock_free((void *)r2.base, r2.size);
++	memblock_phys_free(r2.base, r2.size);
+ 
+ 	ASSERT_EQ(rgn1->base, r1.base);
+ 	ASSERT_EQ(rgn1->size, r1_size);
+@@ -1976,7 +1976,7 @@ static int memblock_free_only_region_check(void)
+ 
+ 	reset_memblock_regions();
+ 	memblock_reserve(r1.base, r1.size);
+-	memblock_free((void *)r1.base, r1.size);
++	memblock_phys_free(r1.base, r1.size);
+ 
+ 	ASSERT_EQ(rgn->base, 0);
+ 	ASSERT_EQ(rgn->size, 0);
+@@ -2003,7 +2003,7 @@ static int memblock_free_only_region_check(void)
+  * Expect the total size of reserved memory to be updated and the counter to
+  * not be updated.
+  */
+-static int memblock_free_near_max_check(void)
++static int memblock_phys_free_near_max_check(void)
  {
- 	if (S_ISDIR(mode) || S_ISREG(mode))
- 		return 0;
-@@ -6068,6 +6068,7 @@ static int smb2_populate_readdir_entry(struct ksmbd_conn *conn, int info_level,
+ 	struct memblock_region *rgn;
+ 	phys_addr_t total_size;
+@@ -2026,7 +2026,7 @@ static int memblock_free_near_max_check(void)
  
- 		posix_info = (struct smb2_posix_info *)kstat;
- 		posix_info->Ignored = 0;
-+		posix_info->Zero = 0;
- 		posix_info->CreationTime = cpu_to_le64(ksmbd_kstat->create_time);
- 		time = ksmbd_UnixTimeToNT(ksmbd_kstat->kstat->ctime);
- 		posix_info->ChangeTime = cpu_to_le64(time);
-@@ -6077,9 +6078,11 @@ static int smb2_populate_readdir_entry(struct ksmbd_conn *conn, int info_level,
- 		posix_info->LastWriteTime = cpu_to_le64(time);
- 		posix_info->EndOfFile = cpu_to_le64(ksmbd_kstat->kstat->size);
- 		posix_info->AllocationSize = cpu_to_le64(ksmbd_kstat->kstat->blocks << 9);
--		posix_info->DeviceId = cpu_to_le32(ksmbd_kstat->kstat->rdev);
-+		posix_info->DeviceId = cpu_to_le32(ksmbd_kstat->kstat->dev);
- 		posix_info->HardLinks = cpu_to_le32(ksmbd_kstat->kstat->nlink);
--		posix_info->Mode = cpu_to_le32(ksmbd_kstat->kstat->mode & 0777);
-+		posix_info->ReparseTag =
-+			smb2_get_reparse_tag_special_file(ksmbd_kstat->kstat->mode);
-+		posix_info->Mode = cpu_to_le32(ksmbd_kstat->kstat->mode & 07777);
- 		switch (ksmbd_kstat->kstat->mode & S_IFMT) {
- 		case S_IFDIR:
- 			posix_info->Mode |= cpu_to_le32(POSIX_TYPE_DIR << POSIX_FILETYPE_SHIFT);
-@@ -6104,6 +6107,8 @@ static int smb2_populate_readdir_entry(struct ksmbd_conn *conn, int info_level,
- 		posix_info->DosAttributes =
- 			S_ISDIR(ksmbd_kstat->kstat->mode) ?
- 				FILE_ATTRIBUTE_DIRECTORY_LE : FILE_ATTRIBUTE_ARCHIVE_LE;
-+		if (posix_info->ReparseTag)
-+			posix_info->DosAttributes |= FILE_ATTRIBUTE_REPARSE_POINT_LE;
- 		if (d_info->hide_dot_file && d_info->name[0] == '.')
- 			posix_info->DosAttributes |= FILE_ATTRIBUTE_HIDDEN_LE;
- 		/*
-@@ -7536,7 +7541,7 @@ static int find_file_posix_info(struct smb2_query_info_rsp *rsp,
- 		file_info->AllocationSize = cpu_to_le64((u64)seof);
- 	}
- 	file_info->HardLinks = cpu_to_le32(stat.nlink);
--	file_info->Mode = cpu_to_le32(stat.mode & 0777);
-+	file_info->Mode = cpu_to_le32(stat.mode & 07777);
- 	switch (stat.mode & S_IFMT) {
- 	case S_IFDIR:
- 		file_info->Mode |= cpu_to_le32(POSIX_TYPE_DIR << POSIX_FILETYPE_SHIFT);
-@@ -7557,7 +7562,11 @@ static int find_file_posix_info(struct smb2_query_info_rsp *rsp,
- 		file_info->Mode |= cpu_to_le32(POSIX_TYPE_SOCKET << POSIX_FILETYPE_SHIFT);
- 	}
+ 	reset_memblock_regions();
+ 	memblock_reserve(r1.base, r1.size);
+-	memblock_free((void *)r2.base, r2.size);
++	memblock_phys_free(r2.base, r2.size);
  
--	file_info->DeviceId = cpu_to_le32(stat.rdev);
-+	file_info->DeviceId = cpu_to_le32(stat.dev);
-+	file_info->Zero = 0;
-+	file_info->ReparseTag = smb2_get_reparse_tag_special_file(stat.mode);
-+	if (file_info->ReparseTag)
-+		file_info->DosAttributes |= FILE_ATTRIBUTE_REPARSE_POINT_LE;
+ 	ASSERT_EQ(rgn->base, r1.base);
+ 	ASSERT_EQ(rgn->size, total_size);
+@@ -2086,7 +2086,7 @@ static int memblock_free_overlap_two_check(void)
+ 	reset_memblock_regions();
+ 	memblock_reserve(r1.base, r1.size);
+ 	memblock_reserve(r2.base, r2.size);
+-	memblock_free((void *)r3.base, r3.size);
++	memblock_phys_free(r3.base, r3.size);
  
- 	/*
- 	 * Sids(32) contain two sids(Domain sid(16), UNIX group sid(16)).
-diff --git a/fs/smb/server/smb2pdu.h b/fs/smb/server/smb2pdu.h
-index 38270130d1444..6102c01f3eb6b 100644
---- a/fs/smb/server/smb2pdu.h
-+++ b/fs/smb/server/smb2pdu.h
-@@ -169,6 +169,8 @@ struct create_posix_rsp {
- 	u8 SidBuffer[44];
- } __packed;
+ 	ASSERT_EQ(rgn1->base, r1.base);
+ 	ASSERT_EQ(rgn1->size, new_r1_size);
+@@ -2114,7 +2114,7 @@ static int memblock_free_checks(void)
+ 	memblock_free_overlap_bottom_check();
+ 	memblock_free_within_check();
+ 	memblock_free_only_region_check();
+-	memblock_free_near_max_check();
++	memblock_phys_free_near_max_check();
+ 	memblock_free_overlap_two_check();
  
-+__le32 smb2_get_reparse_tag_special_file(umode_t mode);
-+
- #define SMB2_0_IOCTL_IS_FSCTL 0x00000001
- 
- struct sockaddr_storage_rsp {
+ 	prefix_pop();
 -- 
 2.53.0
 
