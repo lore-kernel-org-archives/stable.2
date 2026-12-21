@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874575;
-	b=NaRuPYyUV7FMpBUxDTk1/1R2aFkxseEunar3ioTaTpTKTxX9tDNojepdVqM4T52JHkMD
-	 ydEt0dZqzsyNQb0n9S9/lNz4hz8muVfx4317t/fY1lsMmYhLBwxx6F8+7oZxd1GTgaulj
-	 BboRUWtFaLsAI3ftA4pbiVp6J5n/c+l3wAJgNYimRie1CmNNzVoFbPqpNtSooW1WFdeTc
-	 szVnenMrcOWXEZtRiG8oRMSupnBlCHulAdZYHuD7TALMblrQm4Sc9bVSWLFwx1o+T9rve
-	 qIfJLrRY0mOojDa5ow6eLBobKTzbKaIA5P4fkPwe/RQEomZiPAywTP2Rje3gxOTvd3A==
+	t=1797874571;
+	b=g5D65ookW+GEjvXcNMC8PtiH2qo7MH7OiOAb2QxrZtC11hG/6f8q2SF3ZXlRAIshOfhI
+	 5OFDosdIeXyDVLJtgaIVrJqqmR/rnabLsLHzDqfBw0pjaZyhlM5tr+OcFUEV8FC7ej6m7
+	 VmikvLU6yDKqvkDBjlJUxdIbZM3bcnnPaRkAtrPjmLZgfCG5I8CVPmGbQ1tm8B6htYHMf
+	 V8z7yD7cCAzQtISNU1IgklBkyfJa+U6uIxbEvlfCICn+cB7yNAlXqh1RnQjMFPXkMJzyJ
+	 ybJ4qjudKTuDgpXtQhsXX+2M6qY9aqFR9mks9t6pKNlcMOkPdCLZZIu9iFbvLYHpjYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874571;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=XqfiwrXkDilkhv1uAtA7O0hSP/ZYAkh3TCKihg2x0js=;
-	b=IzkLcW75p6eWlND9kbNPSR7toLft1I/I0CcOXWRS7wLNBDv2YK4VTKt1SVbEXluv4HD3
-	 V0J0IVA155feEHqaJSA9T+6jARViLi8VSUlAifYtRuVOL14Xg9DSDeVrodL5BO0d5JT4Y
-	 PlhmvlG67Bfd9oemWF1W5oydTncM3/jhuEK9q5V+8k/1RPSEWOsmtTZw7OLYu3Am2Wlca
-	 Dfr/+caWpt5HgZH4P5u8AF78wC1ViGgkVafQ2Q06dh+cUS6tVJGslV66fko/90hknrlw7
-	 AxnhNjp3fNMqVTIKVrUim0k644Jpca6AezXpX30fGHHod+X/fdXcEHnqygsg4ldBULQ==
+	bh=JEFCK3EURNqAM9u97SphSHqWjmgX74MNAURkUKs5rd8=;
+	b=fntOHNBYTup3HasjBLLYB/S63UPgxgPsUB1M24b0xm4TWsJ0pvp8arlfuiQPnDhDZgkj
+	 K6PhzmCrbwwIM6r1pK98ML4n8lHG8lR2AHq52NAy5BaQhWqWPiSQHV+u2Qs3Pz6oeQAGh
+	 2M4BgOSjNSlo7B9NDIzlC9Nwc0hxUm/NxwrpWTRqEAJyx/zrJFy4HyVf+EUnaANzjh3jL
+	 T07cmIEGpqbIDSVHItPqtHGqm3HPRL+vgfVXWSIAGIiGIfFUbE24ailAffQZo0gD8fFnD
+	 hFb3OWW1+/qrNWmgzuze9PxVs5PnQDE4zaak/Qg/PfyzkihB8LcTmeSDV3vbDC4c2Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j52UjkH9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ5IcvVx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13FB660AE6E0;
-	Mon, 21 Dec 2026 17:36:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A297612BBB9;
+	Mon, 21 Dec 2026 17:36:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j52UjkH9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 119331F000DD;
-	Mon, 21 Dec 2026 17:36:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ5IcvVx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D4651F000DA;
+	Mon, 21 Dec 2026 17:36:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874574;
-	bh=XqfiwrXkDilkhv1uAtA7O0hSP/ZYAkh3TCKihg2x0js=;
+	s=k20260515; t=1797874571;
+	bh=JEFCK3EURNqAM9u97SphSHqWjmgX74MNAURkUKs5rd8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j52UjkH9r6gxNRwL60ODmDjsO6Nt1haD8eNmTqjjOXM6hlpwKYH6zZB59Og/iG1zN
-	 HaTevNrFjmxNd2yipqqhCPQuM3DBg4rhBjHCo0jCUdfcUzy1rE+x39VZtFBCm1e4yE
-	 u+vDqhz47URSEIm5yVoZanMdKtXzQwOjOBWtvGavrYTVoEW0aUBWlM9jb5UyiktpnU
-	 Hcmnc4KI21UPB1HBMT9+Ot5lXYB/vpzbBjzmL+xlhgrGlfxphYEPiSbyzcszKFjOpJ
-	 kZQ8gYVZZ/1n29biaQ49rFFW5WaXUKuTEH+JEYJ1UWdI2nlJBKE5alGQ1Qgd4bqzpO
-	 D7aaMjvoQDpAQ==
+	b=gQ5IcvVxLUClSU4rdURlL0l0w+SVFKmkJ7rWLYfANTe4uX9KSSRWlxDtYg15bthlS
+	 QKwWCTzhzFg+e0Qe8yy/5fAYA5X2NTfKLn2WboX8XZFnOHaUuv8KiiF0jMEX0bsLH6
+	 MAaPEOB9VXNrcl4OfAyJfse6IHl+wCshT0MSyK3Pp60n/5i1jJtl7bWJ4gA9PLRmYm
+	 nodPJvuYZWCLvdFRLaCaXIb6UULPbJFADJUPcZlJ0D7Vk7iiSFm7c5hWrgJGG6q9s5
+	 1hUG7g8n/dXBD/oslKOTXmA/l83cLK8sViqdHqr093f+jQXFI4r7j4KytA8SSdQWHc
+	 mZ+iR9E2SeaVQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Ivan Vecera <ivecera@redhat.com>,
+Cc: Alvin Sun <alvin.sun@linux.dev>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
+	ojeda@kernel.org,
+	alex.gaynor@gmail.com,
+	wedsonaf@gmail.com,
+	rust-for-linux@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] netlink: specs: dpll: declare pad in the nests which carry 64-bit values
-Date: Mon, 21 Dec 2026 12:00:59 -0500
-Message-ID: <20261221171316.1184659-744-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] rust: block: gen_disk: set fops.owner from driver module pointer
+Date: Mon, 21 Dec 2026 12:00:57 -0500
+Message-ID: <20261221171316.1184659-742-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,296 +73,312 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Alvin Sun <alvin.sun@linux.dev>
 
-[ Upstream commit 398f802dba0108e37c4070096a7a223f11d0babb ]
+[ Upstream commit 67a11f2e076016f054dc4a4a637d9b37530b7908 ]
 
-Pads need to be propagated to subsets if they are used.
-Otherwise Python YNL can fail with:
+Set `fops.owner` from the driver module pointer via
+`this_module::<T::OwnerModule>().as_ptr()` instead of defaulting to
+null, so the module cannot be unloaded while a block device is still
+in use.
 
-  YnlException: Space 'frequency-range' has no attribute with value '4'
-
-This affects only platforms which care about alignment
-so not much real impact.
-
-Reviewed-by: Ivan Vecera <ivecera@redhat.com>
-Link: https://patch.msgid.link/20260924231211.568213-3-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Alvin Sun <alvin.sun@linux.dev>
+Link: https://msgid.link/20260811-fix-gendisk-owner-v1-1-c0fe4a449ecb@linux.dev
+Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+Link: https://patch.msgid.link/20260929-rust-block-for-v7-4-rc1-b4-v1-5-642a4c1aebd7@kernel.org
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `398f802dba01` to the checked-out **v7.3.6** tree. Its DPLL
-encoder can emit padding that the local Python YNL decoder rejects. I
-reproduced the failure in both affected attribute sets. With only the
-four-line patch applied, the same padded messages decoded correctly, and
-the unpadded controls returned the same values.
+# rust: block: gen_disk: set fops.owner from driver module pointer —
+backport review for 7.3.6
 
-### Phase 1 — Commit message
+**Recommendation: YES for this tree (v7.3.6).** Rust block drivers leave
+`block_device_operations.owner` as NULL. Root can then unload such a
+driver while one of its block devices is still open, and the later close
+reads the fops table from freed module memory and oopses. The fix is 10
+lines added and 24 removed, applies cleanly, and builds here. The
+earlier patches from the same series, which fixed miscdevice, DRM,
+configfs and binder, are already in v7.3. This patch fixes the one
+abstraction that series missed.
 
-- **1.1 Record:** `netlink: specs: dpll` is the subsystem prefix. The
-  action is *declare*. The patch declares an existing padding attribute
-  in two nested DPLL attribute sets.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Ivan Vecera
-  <ivecera@redhat.com>`, `Signed-off-by: Jakub Kicinski
-  <kuba@kernel.org>`, and the `Link:` to the [original submission](https
-  ://patch.msgid.link/20260924231211.568213-3-kuba@kernel.org).
-- **1.3 Record:** The author reports `YnlException: Space 'frequency-
-  range' has no attribute with value '4'` on platforms that need
-  alignment padding. The message identifies the missing subset
-  declaration and gives no affected release, hardware model, or user
-  count.
-- **1.4 Record:** This is a functional fix. Python YNL uses the
-  specification at runtime to decide whether it can decode a reply.
+The case for YES is modest. The only in-tree user is rnull, which is
+marked "(Experimental)". Triggering the bug takes root and a deliberate
+`rmmod` while a device is open. Nobody has reported hitting it.
 
-### Phase 2 — Diff analysis
+## Phase 1: Commit message
+- **1.1 Record:** Subsystem is `rust: block: gen_disk`. The verb is
+  "set". The intent is to fill in `fops.owner` so the module cannot be
+  unloaded while a block device is in use.
+- **1.2 Record:** Tags:
+  - Signed-off-by: Alvin Sun (author), Andreas Hindborg (Rust block
+    maintainer), Jens Axboe (block maintainer).
+  - Two Link: tags: the v1 posting, and Andreas's pull for 7.4.
+  - No Reported-by, Tested-by, Reviewed-by, Fixes or Cc: stable.
+- **1.3 Record:**
+  - **Bug:** `owner` is NULL, so `try_module_get(NULL)` in `bdev_open()`
+    pins nothing.
+  - **Symptom:** the module can be unloaded while a block device is in
+    use.
+  - **Version information:** none given.
+  - **Thread context:** the v1 posting says the earlier "fops.owner fix
+    series" (v9/v10) "covered DRM, miscdevice, configfs and binder, but
+    missed the block layer's `GenDisk` abstraction".
+- **1.4 Record:** This is a module-lifetime bug fix, not a cleanup. It
+  also removes the `// TODO: Set to THIS_MODULE` marker.
 
-- **2.1 Record:** One file changes,
-  `Documentation/netlink/specs/dpll.yaml`, with four additions and zero
-  deletions. No function changes.
-- **2.2 Record:** The first hunk adds `pad` to `pin-parent-device`,
-  which can carry a signed 64-bit phase offset. The second adds `pad` to
-  `frequency-range`, which carries unsigned 64-bit minimum and maximum
-  frequencies. Both affect ordinary reply decoding.
-- **2.3 Record:** The parent `pin` set already defines attribute 4 as
-  `pad`. YNL builds each subset’s numeric lookup table from its
-  explicitly listed members. A strict decoder therefore raises an
-  exception at lookup, before it reaches the existing code that skips
-  known padding. [Subset construction](/home/sasha/linux-
-  cve/tools/net/ynl/pyynl/lib/nlspec.py:228) ·
-  [Decoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1052)
-- **2.4 Record:** The fix reuses the parent attribute’s number and type.
-  Regenerating the kernel source, kernel header, and UAPI header
-  produced byte-identical files. The generated userspace C header also
-  matched, and its source gained exactly two `YNL_PT_IGNORE` entries.
+## Phase 2: Diff analysis
+- **2.1 Record:** One file, `rust/kernel/block/mq/gen_disk.rs`, 10 lines
+  added and 24 removed. It touches `GenDiskBuilder::build()` and adds an
+  associated const `GenDisk<T>::VTABLE`. It is a surgical, single-file
+  change.
+- **2.2 Record:**
+  - **Before:** a function-local `const TABLE` listed every field
+    explicitly with `owner: null_mut()`.
+  - **After:** a per-`T` `VTABLE` sets `owner:
+    this_module::<T::OwnerModule>().as_ptr()` and fills the rest with
+    `..pin_init::zeroed()`. Every function pointer was None and `pr_ops`
+    was null before, so those values do not change.
+- **2.3 Record:** Reference counting / module lifetime.
+  - `block/bdev.c:994` calls `try_module_get(disk->fops->owner)`, and
+    lines 1040 and 1192 call `module_put(disk->fops->owner)`.
+  - With `owner` NULL these do nothing. After `rmmod`, `disk->fops`
+    points into the freed module's rodata.
+  - On the final close, `blkdev_put_whole()` (bdev.c:765) reads
+    `fops->release`, `bdev_release` calls
+    `module_put(disk->fops->owner)`, and `disk_release` reads
+    `fops->free_disk` (genhd.c:1318). Each of these reads freed module
+    memory.
+- **2.4 Record:** The fix is obviously correct and matches the pattern
+  already in this tree at `rust/kernel/miscdevice.rs:434-435`. The only
+  behaviour change is the intended one: `rmmod` now fails with EBUSY
+  while a disk is open, as it does for C block drivers. Regression risk
+  is very low.
 
-### Phase 3 — Git history
+## Phase 3: Git history
+- **3.1 Record:** The NULL-owner `TABLE` dates from 3253aba3408aa
+  ("rust: block: introduce `kernel::block::mq` module"), first released
+  in v6.11. It is present in this tree.
+- **3.2 Record:** There is no Fixes: tag. The effective origin is
+  3253aba3408aa, which is in this tree.
+- **3.3 Record:**
+  - The upstream commit is 67a11f2e07601, part of
+    `for-7.4/block-20261021`.
+  - There is no later follow-up that references it.
+  - Two upstream changes between 7.3 and this commit only touch import
+    style (020185c5f4a55, 06e75dbe894f2). The `Send` bound fix
+    e502b667ee70a is already here as acb67dcaf7c5a.
+- **3.4 Record:** Alvin Sun wrote the whole fops.owner series that went
+  into v7.3: 54f846db7b350, 98f256e272626, 7d3e99e93382f, 3ef975893041b
+  (DRM), f9a2e4f3d762d (miscdevice), 003c01b2f0bad (configfs),
+  d1ea160c4fbb4 (binder) and cdb7c5e018868. The block maintainer Andreas
+  Hindborg applied this patch.
+- **3.5 Record:** The prerequisites are `ModuleMetadata::THIS_MODULE`
+  and `this_module()` (54f846db7b350), and the automatic `OwnerModule`
+  in `#[vtable]` (7d3e99e93382f). Both are ancestors of HEAD and both
+  are in v7.3. `Operations` is already `#[macros::vtable]`
+  (`operations.rs:29`). The patch stands alone.
 
-- **3.1 Record:** Blame traces the original subsets to `3badff3a25d8`
-  and the padded frequency-range encoder to `9d71b54b65b1`. The parent-
-  device phase-offset declaration and encoder came from `c3c6ab95c397`
-  and `d7fbc0b7e846`. Release-tag ancestry places all four in v6.7 for
-  the first time, and all four are ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` trailer to follow. The
-  introducing commits above were identified from the affected lines and
-  their history.
-- **3.3 Record:** Subsequent changes added `operstate` and fractional
-  frequency offsets to `pin-parent-device`. An earlier correction,
-  `520ad9e96937`, added missing fields to the `pin-get` reply
-  description. The local file history and current source still show both
-  padding omissions.
-- **3.4 Record:** `MAINTAINERS` lists Jakub Kicinski as a YNL and
-  general networking maintainer, and Ivan Vecera as a DPLL reviewer.
-  Kicinski’s nearby DPLL specification work includes `f4ac7c7a846d` on
-  `pin-get` and `28f363015aea` on `pin-set`. [YNL
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:30079) · [DPLL
-  maintainers and reviewer](/home/sasha/linux-cve/MAINTAINERS:7914)
-- **3.5 Record:** The local parser already supports inherited attribute
-  numbers and the `pad` type. The candidate applied and passed the
-  decoder test on its own.
+## Phase 4: Mailing list
+- **4.1 Record:** `b4 dig -a` found two postings:
+  - v1, 2026-08-11 (msgid `20260811-fix-gendisk-owner-v1-1`).
+  - The same patch as part of Andreas's 7.4 pull set, 2026-09-29.
+- **4.1 Record (thread):** Miguel Ojeda asked Andreas for an Acked-by.
+  Alvin explained that the block piece was overlooked when the series
+  was posted, and that Andreas had suggested sending it standalone.
+  There were no objections and no NAKs.
+- **4.2 Record:** It went through the Rust block maintainer (Andreas)
+  and the block maintainer (Jens). Miguel looked at it.
+- **4.3 Record:** There is no bug report. The bug was found by code
+  inspection while completing the series.
+- **4.4 Record:** It is the block-layer companion to the fops.owner
+  series, whose other parts are in v7.3.
+- **4.5 Record:** A lei search of the stable list for this subject found
+  nothing.
 
-### Phase 4 — Mailing-list evidence
+## Phase 5: Semantic analysis
+- **5.1 Record:** Touches `GenDiskBuilder::build()` and the new
+  `GenDisk::<T>::VTABLE`.
+- **5.2 Record:** The only in-tree caller is rnull
+  (`drivers/block/rnull/rnull.rs` and `configfs.rs`). Disks are created
+  by writing `power=1` in configfs.
+- **5.3 Record:** In `build()`, `__blk_mq_alloc_disk` is followed by
+  setting `fops`, then `device_add_disk`. The block core then uses
+  `fops->owner` and `fops->release` on every open and close.
+- **5.4 Record:** It is reachable by root:
+  1. Write `power=1` to create the disk.
+  2. Open `/dev/rnullbN` and keep it open.
+  3. Write `power=0`, which drops `GenDisk` and calls `del_gendisk`.
+  4. `rmdir` the configfs item, which releases the configfs module pin
+     (`fs/configfs/dir.c:1582-1583`).
+  5. `rmmod rnull_mod` succeeds.
+  6. Close the fd, which reads fops from the unloaded module.
+- **5.5 Record:** The same bug class was fixed for miscdevice, DRM,
+  configfs and binder in v7.3. GenDisk is the only one left.
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
-  search returned v1 only. The saved thread contains Vecera’s review,
-  with no objection, requested change, or stable nomination for this
-  patch. [Original patch](https://patch.msgid.link/20260924231211.568213
-  -3-kuba@kernel.org) · [Review reply](https://lore.kernel.org/netdev/d7
-  c2c701-cfca-4d97-bee7-757b6f31f0d8@redhat.com/)
-- **4.2 Record:** The original recipients included `netdev`, all three
-  listed DPLL maintainers, Vecera, and fellow YNL maintainer Donald
-  Hunter. Vecera supplied the review.
-- **4.3 Record:** The cover letter attributes discovery to a
-  specification scan. The patch gives the exact exception. The archive
-  search returned the series and its replies, without an independent
-  hardware report or affected-user count. [Cover letter](https://patch.m
-  sgid.link/20260924231211.568213-1-kuba@kernel.org)
-- **4.4 Record:** This was patch 2/3. Patch 1 changes frequency
-  validation on the *set* path. Patch 3 corrects text about
-  `DPLL_MODE_DETACHED`. Neither is required to decode padded replies. [S
-  eries](https://patch.msgid.link/20260924231211.568213-1-
-  kuba@kernel.org)
-- **4.5 Record:** The cross-list searches returned only `netdev`
-  messages. Direct stable-archive searches failed, so separate stable-
-  specific discussion remains unverified.
+## Phase 6: This tree
+- **6.1 Record:** The tree is v7.3.6 (`git describe HEAD` and the
+  Makefile agree). The buggy `TABLE` is at `gen_disk.rs:128-151`. The
+  bug has been present since v6.11.
+- **6.2 Record:** `git apply --check` applies cleanly, with only a -12
+  line offset caused by import-style churn.
+- **6.3 Record:** No other fix for this is present here.
 
-### Phase 5 — Code semantics and reachability
+## Phase 7: Subsystem
+- **7.1 Record:** Rust block abstraction. This is peripheral: one
+  experimental in-tree user, plus any Rust block drivers built on it.
+- **7.2 Record:** The area is actively developed (several fixes in 7.3
+  and 7.4).
 
-- **5.1 Record:** The modified objects are the `pin-parent-device` and
-  `frequency-range` attribute sets. The relevant consumer is
-  `YnlFamily._decode()`.
-- **5.2 Record:** `dpll_nl_pin_get_doit()`, `dpll_nl_pin_get_dumpit()`,
-  and `dpll_pin_event_send()` all call `dpll_cmd_pin_get_one()`. Thus
-  single-pin reads, dumps, and pin notifications can carry these nests.
-  [Reply builder](/home/sasha/linux-cve/drivers/dpll/dpll_netlink.c:713)
-  · [Notification sender](/home/sasha/linux-
-  cve/drivers/dpll/dpll_netlink.c:910)
-- **5.3 Record:** `dpll_msg_add_pin_freq()` and
-  `dpll_msg_add_pin_esync()` pass `DPLL_A_PIN_PAD` when writing
-  frequency bounds. `dpll_msg_add_pin_dplls()` calls
-  `dpll_msg_add_phase_offset()`, which passes the same pad ID. Netlink
-  emits the empty attribute when the next 64-bit payload needs
-  alignment. [Frequency bounds](/home/sasha/linux-
-  cve/drivers/dpll/dpll_netlink.c:505) · [Embedded-sync
-  bounds](/home/sasha/linux-cve/drivers/dpll/dpll_netlink.c:550) ·
-  [Phase offset](/home/sasha/linux-cve/drivers/dpll/dpll_netlink.c:416)
-  · [Alignment condition](/home/sasha/linux-
-  cve/include/net/netlink.h:2364)
-- **5.4 Record:** A userspace `pin-get` request reaches the reply
-  builder through Generic Netlink. On receipt, YNL’s `_ops()` calls
-  `_decode()`, which recursively selects the nested attribute set.
-  Notification handling uses the same decoder. [Request
-  registration](/home/sasha/linux-cve/drivers/dpll/dpll_nl.c:135) ·
-  [Python reply handling](/home/sasha/linux-
-  cve/tools/net/ynl/pyynl/lib/ynl.py:1365)
-- **5.5 Record:** Both regular and embedded-sync frequency ranges use
-  `frequency-range`, so one declaration fixes both. The sibling `pin-
-  parent-pin` and `reference-sync` nests carry 32-bit ID/state fields
-  and do not use the 64-bit padding helper.
+## Phase 8: Impact and risk
+- **8.1 Record:** Affects users with `CONFIG_RUST` and a Rust block
+  driver; in-tree that means `BLK_DEV_RUST_NULL`.
+- **8.2 Record:** Triggering requires `CAP_SYS_MODULE` (root) and
+  unloading the module while a device is open. It is deterministic, not
+  a race.
+- **8.3 Record:** The failure is reading freed module memory on close,
+  which oopses. Severity is HIGH as a failure mode, limited by the
+  narrow trigger.
+- **8.4 Record:** Benefit is moderate: it closes a real oops and
+  finishes a series already in this tree. Risk is very low: a tiny
+  change, a pattern already used here, and it compiles. Overall
+  favourable.
 
-### Phase 6 — Local applicability
+## Phase 9: Synthesis
+- **9.1 Record:**
+  - **For:**
+    - Real module-lifetime bug (freed fops read on close).
+    - Tiny and obviously correct.
+    - Applies cleanly with all prerequisites in v7.3; build-tested here.
+    - Completes a fix series whose other parts are in v7.3.
+    - Went through both maintainers.
+  - **Against:**
+    - Only one experimental in-tree user.
+    - Root-only trigger.
+    - No user reports.
+  - **Unresolved:** runtime behaviour was not exercised; only a build
+    test was done.
+- **9.2 Record:** Stable rules checklist:
+  1. Obviously correct and tested: **PASS**. Same pattern as miscdevice
+     here; compiled; in mainline since the 7.4 merge.
+  2. Fixes a real bug: **PASS**. NULL owner leaves the module unpinned.
+  3. Important issue: **PASS (moderate)**. Oops / use-after-free of
+     module memory, root-triggered.
+  4. Small and contained: **PASS**. One file, 10 lines added and 24
+     removed.
+  5. No new features or APIs: **PASS**. `VTABLE` is a private associated
+     const.
+  6. Applies to this tree: **PASS**. `git apply --check` is clean.
+- **9.3 Record:** No exception category applies. It is the Rust
+  equivalent of the "missing `.owner = THIS_MODULE`" fixes that are
+  routinely taken for C drivers.
+- **9.4 Record:** YES.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The local specification defines top-level pin padding
-  but omits it from both affected subsets. [Local
-  specification](/home/sasha/linux-
-  cve/Documentation/netlink/specs/dpll.yaml:548)
-- **6.2 Record:** `git apply --check --index` passed. The exact
-  candidate also applied cleanly to a temporary copy of the local file.
-  Differences from the candidate’s parent are in the operations section,
-  outside both hunks.
-- **6.3 Record:** The path-limited history search found no equivalent
-  padding correction. Running the local decoder against the original
-  specification confirmed the bug is present.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **PERIPHERAL** in impact scope. The change affects
-  consumers of DPLL pin information through the DPLL Generic Netlink
-  specification.
-- **7.2 Record:** The last 20 commits under `drivers/dpll` show active
-  maintenance, including frequency, embedded-sync, and reference-pin
-  fixes. Blame independently establishes that this particular mismatch
-  is longstanding.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is DPLL users whose kernel
-  emits alignment pads and whose Python YNL client rejects unknown
-  attributes. Strict handling is the local default when an explicit
-  specification path is supplied.
-- **8.2 Record:** The trigger requires an applicable pin attribute and a
-  message layout that needs padding on a kernel built without
-  `CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS`. It is deterministic for that
-  layout. Direct pin gets and dumps require `CAP_NET_ADMIN`. An
-  unprivileged listener can receive an affected event through the DPLL
-  `monitor` group, which has no capability flag. [Operation and group
-  flags](/home/sasha/linux-cve/drivers/dpll/dpll_nl.c:135) · [Generic
-  Netlink permission check](/home/sasha/linux-
-  cve/net/netlink/genetlink.c:1182) · [Multicast
-  permissions](/home/sasha/linux-cve/net/netlink/genetlink.c:1844)
-- **8.3 Record:** **MEDIUM** severity. The client loses a valid reply or
-  notification during decoding. The demonstrated failure is a userspace
-  exception.
-- **8.4 Record:** The benefit is narrow but concrete, and regression
-  risk is very low. All three tested padded cases recovered their
-  expected values. All three unpadded controls also passed.
-
-### Phase 9 — Stable decision
-
-**9.1 Record:** Evidence for backporting includes a demonstrated local
-failure, independent DPLL review, a clean standalone application, and
-unchanged generated kernel and UAPI files. The limiting factors are the
-alignment-dependent trigger and the limited user population. Live-
-hardware incidence and separate stable-list discussion remain
-unverified.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Local before/after decoder test
-covered both subsets and unpadded controls. |
-| Fixes a real user-visible bug | PASS | A valid padded message caused
-the reported exception. |
-| Important issue | PASS | Affected clients lose an entire management
-reply or notification. |
-| Small and contained | PASS | Four additions in one specification file.
-|
-| No new feature or API | PASS | The kernel already emits attribute 4,
-and the regenerated UAPI header matched byte for byte. |
-| Applies to this tree | PASS | Index applicability check and standalone
-application both succeeded. |
-
-**9.3 Record:** This qualifies as a correction to a machine-readable
-interface specification. It also has a directly tested runtime benefit
-for its userspace consumer.
-
-**9.4 Record:** Backport the candidate by itself to the checked-out
-tree.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact commit with a path-limited subject search. Read
-its body and all trailers with `git show`. |
-| 2 | Inspected both diff hunks, the parent pin enum, subset
-construction, and decoder. Regenerated and compared the kernel, UAPI,
-and userspace C outputs. |
-| 3 | Blamed both YAML subsets and both kernel emission sites. Inspected
-the introducing commits, checked release and `HEAD` ancestry, and
-searched path-limited file and author history. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read the
-eight-message thread and searched by subject and exception. Direct web
-access failed, and stable-specific searches returned HTTP 403 or 404.
-The working cross-list search returned only the `netdev` thread. |
-| 5 | Semcode was unavailable. Traced the kernel callers, emitters,
-alignment helpers, notification path, and Python decoder in local
-source. Checked sibling nests and their field widths. |
-| 6 | Verified the tag, Makefile version, source, and index. Compared
-the candidate parent with local `HEAD`, ran the applicability check, and
-applied the exact diff only to a temporary copy. |
-| 7 | Checked DPLL, networking, and YNL ownership in `MAINTAINERS`, and
-read the last 20 DPLL subsystem commits. |
-| 8 | Checked configuration and permission gates. Validated both
-specifications against the local schema and ran 12 offline decode cases:
-three message shapes, padded and unpadded, before and after. Only the
-three original padded cases failed. Live hardware and field frequency
-were not tested. |
-| 9 | Read the checkout’s stable rules and confirmed the candidate is in
-mainline ancestry. The decision rests on the local decoder test, patch
-scope, and clean applicability. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9) |
+## Verification
+- [Phase 1] Read the full message of upstream 67a11f2e07601 with `git
+  show`: only SoB and Link tags.
+- [Phase 2] Diff: `TABLE` with NULL owner replaced by
+  `GenDisk::<T>::VTABLE` with `owner = this_module::<T::OwnerModule>()`;
+  other fields are zero, the same as before.
+- [Phase 2] `grep` in `block/bdev.c` and `block/genhd.c`:
+  `try_module_get(disk->fops->owner)` at 994, `module_put` at 1040 and
+  1192, `fops->release` at 765, `fops->free_disk` at 1318.
+- [Phase 3] `git blame`: the `TABLE` comes from 3253aba3408aa, which
+  `git describe --contains` places in the `for-6.11/block` merge.
+- [Phase 3] `git merge-base --is-ancestor` for 7d3e99e93382f and
+  54f846db7b350 against HEAD: both present, and both are in v7.3 (`--is-
+  ancestor v7.3`).
+- [Phase 3] `git log v7.2..v7.3 --author="Alvin Sun"`: the sibling
+  fops.owner commits (DRM, miscdevice, configfs, binder) are in v7.3,
+  and none carries a Fixes or stable tag.
+- [Phase 3] `git log 67a11f2e07601..origin/master` on
+  `rust/kernel/block` and `drivers/block/rnull`: no follow-up fix.
+- [Phase 4] `b4 dig -a`: v1 on 2026-08-11, then included in the
+  2026-09-29 7.4 pull set.
+- [Phase 4] Read the v1 thread via `lei`: Miguel asked for Andreas's
+  ack; Alvin explained the gap; no objections.
+- [Phase 4] `lei` search of the stable list: no matches.
+- [Phase 5] `git grep GenDiskBuilder`: only rnull uses it. Read the
+  rnull configfs power-store path and `fs/configfs/dir.c`
+  module_get/put.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check`: applies cleanly
+  with a -12 line offset.
+- [Phase 6] Confirmed `rust/kernel/miscdevice.rs:434-435` already uses
+  the same `owner: this_module::<T::OwnerModule>().as_ptr(),
+  ..pin_init::zeroed()` pattern, `pin_init::zeroed` is a `const fn`, and
+  bindgen derives `MaybeZeroable`.
+- [Phase 6] Build test in a detached scratch worktree under `~/build`:
+  - Config: tinyconfig plus `RUST=y`, `MODULES`, `CONFIGFS_FS`,
+    `BLK_DEV_RUST_NULL=m`, `LLVM=1`, rustc 1.100.0.
+  - `make vmlinux drivers/block/rnull/` exited with rc=0, no errors or
+    warnings.
+  - `rnull_mod.o` has a `.rela.rodata` relocation to `__this_module` at
+    offset 0x78, which is the offset of `owner` in `struct
+    block_device_operations`.
+  - The scratch worktree and output were removed afterwards.
+- [Phase 8] Trigger path (power=1, open, power=0, rmdir, rmmod, close)
+  worked out from the code. **UNVERIFIED** at runtime: no VM
+  reproduction was run.
 
 **YES**
 
- Documentation/netlink/specs/dpll.yaml | 4 ++++
- 1 file changed, 4 insertions(+)
+ rust/kernel/block/mq/gen_disk.rs | 34 ++++++++++----------------------
+ 1 file changed, 10 insertions(+), 24 deletions(-)
 
-diff --git a/Documentation/netlink/specs/dpll.yaml b/Documentation/netlink/specs/dpll.yaml
-index 16cf8a7561cf7..7a8ae714c0448 100644
---- a/Documentation/netlink/specs/dpll.yaml
-+++ b/Documentation/netlink/specs/dpll.yaml
-@@ -549,6 +549,8 @@ attribute-sets:
-     attributes:
-       -
-         name: parent-id
-+      -
-+        name: pad
-       -
-         name: direction
-       -
-@@ -575,6 +577,8 @@ attribute-sets:
-     name: frequency-range
-     subset-of: pin
-     attributes:
-+      -
-+        name: pad
-       -
-         name: frequency-min
-       -
+diff --git a/rust/kernel/block/mq/gen_disk.rs b/rust/kernel/block/mq/gen_disk.rs
+index 4d49f33c6fab9..e7d4704719953 100644
+--- a/rust/kernel/block/mq/gen_disk.rs
++++ b/rust/kernel/block/mq/gen_disk.rs
+@@ -125,30 +125,9 @@ impl GenDiskBuilder {
+             )
+         })?;
+ 
+-        const TABLE: bindings::block_device_operations = bindings::block_device_operations {
+-            submit_bio: None,
+-            open: None,
+-            release: None,
+-            ioctl: None,
+-            compat_ioctl: None,
+-            check_events: None,
+-            unlock_native_capacity: None,
+-            getgeo: None,
+-            set_read_only: None,
+-            swap_slot_free_notify: None,
+-            report_zones: None,
+-            devnode: None,
+-            alternative_gpt_sector: None,
+-            get_unique_id: None,
+-            // TODO: Set to `THIS_MODULE`.
+-            owner: core::ptr::null_mut(),
+-            pr_ops: core::ptr::null_mut(),
+-            free_disk: None,
+-            poll_bio: None,
+-        };
+-
+-        // SAFETY: `gendisk` is a valid pointer as we initialized it above
+-        unsafe { (*gendisk).fops = &TABLE };
++        // SAFETY: `gendisk` is a valid pointer. We have exclusive access,
++        // since the disk is not added to the VFS yet.
++        unsafe { (*gendisk).fops = &GenDisk::<T>::VTABLE };
+ 
+         let cleanup_failure = ScopeGuard::new_with_data((gendisk, data), |(gendisk, data)| {
+             // SAFETY: `gendisk` came from `__blk_mq_alloc_disk()` above and
+@@ -211,6 +190,13 @@ pub struct GenDisk<T: Operations> {
+     gendisk: *mut bindings::gendisk,
+ }
+ 
++impl<T: Operations> GenDisk<T> {
++    const VTABLE: bindings::block_device_operations = bindings::block_device_operations {
++        owner: crate::module::this_module::<T::OwnerModule>().as_ptr(),
++        ..pin_init::zeroed()
++    };
++}
++
+ // SAFETY: `GenDisk` is an owned pointer to a `struct gendisk` and an `Arc` to a
+ // `TagSet`. It is safe to send this to other threads as long as these two are `Send`.
+ unsafe impl<T> Send for GenDisk<T>
 -- 
 2.53.0
 
