@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875346;
-	b=Lju8F5EZuOv0BFf7wlC/voqsPINfkNYYZfvgCzDR8pA91n5f7VUrMNwrRl825vHlfcji
-	 1QovtRnRQNNKB0kO+hDzSV8AnUFZipob/Gvs/urRpivfcAGdpuzzYkTwG0lPrybxba5te
-	 Houd/6taJEgmauGvpbO0OC1BB/1mALGaGnRZ/9fcjNozWVnI9Hl83+94cW1VK4ag3SK9h
-	 oNyP7Trhxgc7noVaPy3j5GIoUfrmL58RuZ8xyBdk23bqyP/tTCygUQlE+8ILm0lZDTN8S
-	 1BCt/Dk08R9kelmov8ohIlFeuMtaj4+evOMg6K45OsALzZl070IoOo6N2NBaB0w3Zhw==
+	t=1797875341;
+	b=QKRjhk+EWHq7rlN3GxlfMWz6b7RkbQhXA1SH30SwuC9qTcmjbjfLtkHGLT5IPmrQSqE6
+	 Oo7mP6OwTrt6/hn6wuSQPuNq6BI2ICGVkzAc1oaV5EWLcXRcNjZ3PE7N2K68ILIGhPRgf
+	 xUjUyzC4lOamV2Cv3wIxM2N3pHRrn/3MulMpzA/WWumPWaruuGdJ8x+4nMXT/G4qyUkKC
+	 vG2hdc/bpnVRx4Ki+x1LckF2kJ1bTFkOB7dGTWu06gxomgXeC3LyNuUWvdbvzpyDAZ6ct
+	 PAv9mSyvmK8sgWyf/j8bu+1MMUH0excYWTEQ4P6k1m9sZD44r5MB8RO8WsI2x6Xbz9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875346;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875341;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=RZc9f9YDsoRTdrRdXcavcs9jLxMSm6qU5WVSHZtIzA8=;
-	b=cyC7wJ9xl//HG7rL0yDrGUmnoxh6WnICc23bPXuTnvRC0ZAZ40lc3WCVAlmOi35TMVnW
-	 7Yv4vn0TwjMMU7vxvWyRHK88sVDgtW0bAfKnEWfxYTZXTcALfNI200MU2hSkcSxUPG1TS
-	 mMIMC32q52lpq/2OV3lIIBXLwD3WM328eHHoqlRz4WJxd3AdTC64F//fDp3YExTEWODYR
-	 Xb8RZj9BQUxiPPFeavSwSDLgV0EMol5eiyDFQe04Tq0vGNhiSw5AiAaBwlixBq3IPi7mR
-	 obgjGniWFRm5WogUOYpEzfY3xNO7rHeodI+wKAyE6htLEWGLCpdPGgotB37lFJPp12Q==
+	bh=k2iZNyF+kfleJR1q5K5RAkfdA6hs6H3L9QUaMGbU5Yc=;
+	b=5dM18uGnhsA4nK2Ad0GX4HpSQRYNZ/f2QVVcpbP9grdSGAMrbSQc7GEGd4qjK1hDi1Of
+	 oAdYzllxww4UaBHMooM+/womnLMWXz8yYHwI9ir+ZlWM65AMRgp8E9W7j5GmxkEwMdSWl
+	 1YXKf0I0iuZ/Sc/se+LBPzcirlS1zDJAAbUDaACZtaFKBtKPP3LOtHGj+239Y5dCs9jen
+	 6sSHtVpFLyi7tMDREgtd4LIo9q2qtWIYTaBJ/3Jmavb75BqPR2HAvtwi6arkVna1sLNMO
+	 8Kq42K6D2OnS4VGwKXWkkdCzmv2RxDQW6A2DU4jRYnkV39nCR4SC1/6PvY2RxAN2+IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfF9lRuB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LT+HF1jX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B7EA606BA67;
-	Mon, 21 Dec 2026 17:49:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F3F60D70DA;
+	Mon, 21 Dec 2026 17:49:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfF9lRuB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE8421F008B4;
-	Mon, 21 Dec 2026 17:49:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LT+HF1jX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25C851F000D9;
+	Mon, 21 Dec 2026 17:49:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875346;
-	bh=RZc9f9YDsoRTdrRdXcavcs9jLxMSm6qU5WVSHZtIzA8=;
+	s=k20260515; t=1797875341;
+	bh=k2iZNyF+kfleJR1q5K5RAkfdA6hs6H3L9QUaMGbU5Yc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hfF9lRuBRQb09CLl7ySHw6WaWVe0+u3XzRzIRW1KNqvYOzmuiLYPUeyrfe7v7e6ZW
-	 1BfwsJ/3yeOyJhvdqoPsGgoY13limWdhDLPs9tuNMTONbkSIcAOXgj+yo86TgEa+Ab
-	 F3PSSV5bXhAvX6rVNdd9ccPSr/nNWvirwMtheTb5ypa407lga9YKcnZgFtUfTLb2G1
-	 aWhSSyJLTaWq01KHNf9ex/W4/Ij6uWcdL81/qulSUH8Q9G//ddBQzQNsEHChlwrh3X
-	 jg1Eb6PIcMMp3cu2z/CnHnYpvUimi94MGE8On3iwMcVwZHmZZUQsr6oLBXNyBbKWRw
-	 ZpLdz91H2sqrg==
+	b=LT+HF1jX7V9QN3sEQJZvtYryGb6X5DXGp/ZSgnjaM0stMbQpHFOcPdjw8/w6DzNq/
+	 BjUVcwwDI9Fm4/7ZtOgLHZUaY0R8Bjw2ngOb6r414/71m6p/fg23Rv3rY96DBsgW/b
+	 DN9bqssbdpo6EQc9C6Yf3SYyiXbJRq81FNSWe+bFu5QP3mKtxRQ8Jd4FdO1+NDD0/v
+	 6oSt4TSA3a3B4zStqmgo6i8Am5qgXZCwlOr21RyI/bzBfDlnSFOIMVWxzc97QVtR48
+	 DpHmh+X4Nt0SpZEBDY5PTmtRoYR7SbO1jAvgnmck3ckuzivELF9EIVcG/YQ0aYE4Qi
+	 8zQpGT0s1kT3w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: bui duc phuc <phucduc.bui@gmail.com>,
+	Peter Chen <peter.chen@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	shawnguo@kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: trans: don't memset trans::conf when it is still needed
-Date: Mon, 21 Dec 2026 12:08:05 -0500
-Message-ID: <20261221171316.1184659-1170-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] usb: chipidea: ci_hdrc_imx: Propagate errors from optional IRQ lookup
+Date: Mon, 21 Dec 2026 12:08:02 -0500
+Message-ID: <20261221171316.1184659-1167-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,336 +73,330 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-[ Upstream commit bd212a6f298841dbc7e74c7726ca5f0e648f322e ]
+[ Upstream commit d32f8ff69d5fc33aa1979cfd85c3bede4305fecd ]
 
-Currently, trans::conf is cleared in opmode_leave(), which means that
-in the rest of the remove() it will be zeroed.
+platform_get_irq_optional() returns a positive IRQ number on success or
+a negative error code on failure. For an optional IRQ, -ENXIO indicates
+that no IRQ is available, while other errors should be propagated.
 
-But some of the freeing code still needs some data from it, for example
-the cmd_queue id.
+Propagate errors such as -EPROBE_DEFER and -EINVAL instead of continuing
+probe without the IRQ.
 
-For older devices that their cmd_queue id is not 0, it can cause us to
-free queue 0 as it was a command queue.
-
-A command queue is different from a regular queue, the first has its cmd as
-regular kmalloc'ed memory while a regular queue has it from a
-kmem_cache, so the two should be freed differently.
-
-To avoid that, don't clear the trans::conf, there won't be a new opmode
-anyway in the device's lifecycle.
-
-Reviewed-by: Johannes Berg <johannes.berg@intel.com>
-Link: https://patch.msgid.link/20260930122439.5ea1111fca04.I2214b2bee4d2051f3597d7ab8c7746f521d48cc4@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Acked-by: Peter Chen <peter.chen@kernel.org>
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260810093112.47807-1-phucduc.bui@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `bd212a6f29884` to the checked-out **Linux
-v7.3.6** tree. Its DVM driver uses command queue **4 or 9**, but device
-removal clears that ID to **0** before freeing the transmit queues.
-Teardown then skips the real command queue’s buffers and can pass data-
-queue pointers to the wrong cleanup routine. The one-line deletion
-applies cleanly, and the resulting file exactly matches the version
-posted for review. [DVM queue IDs](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/dvm/commands.h:149) · [Premature
-clear](/home/sasha/linux-cve/drivers/net/wireless/intel/iwlwifi/iwl-
-trans.c:424) · [Queue cleanup](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c:451)
+I recommend backporting `d32f8ff69d5f` to the checked-out **v7.3.6**
+tree. Its i.MX USB driver can bind successfully after the wake IRQ
+lookup returns `-EPROBE_DEFER`. That leaves the dedicated wake interrupt
+unregistered for the lifetime of that binding. The four-line fix returns
+the error through the existing cleanup path so the driver core can
+retry. It applies cleanly, cross-compiles for arm64, and passed focused
+error-path tests. Physical suspend and wake on i.MX95 hardware remain
+unverified.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: iwlwifi: trans`. The action is “don't
-memset.” The stated intent is to preserve transport configuration until
-its last consumer finishes. |
-| 1.2 Tags | The committed message has `Reviewed-by: Johannes Berg
-<johannes.berg@intel.com>`, `Signed-off-by: Miri Korenblit
-<miriam.rachel.korenblit@intel.com>`, and the `Link:` below. It has no
-`Fixes:`, `Reported-by:`, `Tested-by:`, `Acked-by:`, or stable `Cc:`.
-The posted version has a `Fixes:` tag examined in step 3.2. [Commit’s
-Link trailer](https://patch.msgid.link/20260930122439.5ea1111fca04.I2214
-b2bee4d2051f3597d7ab8c7746f521d48cc4@changeid) |
-| 1.3 Body | The author describes queue 0 being freed as the command
-queue on older hardware. Command and data queues allocate their command
-buffers differently. The message gives no affected release, crash trace,
-or observed user symptom. |
-| 1.4 Hidden fix | The deletion fixes an allocation-lifetime bug.
-Clearing the queue ID changes which buffers teardown frees. |
+- **1.1 Record:** The subsystem is `usb: chipidea: ci_hdrc_imx`. The
+  action is “Propagate.” The stated intent is to return meaningful
+  optional IRQ lookup errors to the driver core.
+- **1.2 Record:** The complete trailers are `Acked-by: Peter Chen
+  <peter.chen@kernel.org>`, `Signed-off-by: bui duc phuc
+  <phucduc.bui@gmail.com>`, `Reviewed-by: Frank Li <Frank.Li@nxp.com>`,
+  the `Link:` below, and `Signed-off-by: Greg Kroah-Hartman
+  <gregkh@linuxfoundation.org>`. The commit has no `Fixes:`, `Reported-
+  by:`, `Tested-by:`, or `Cc: stable` trailer. [Commit’s mailing-list li
+  nk](https://patch.msgid.link/20260810093112.47807-1-
+  phucduc.bui@gmail.com)
+- **1.3 Record:** The author identifies the root cause as continuing
+  probe on every negative lookup result. The message distinguishes a
+  missing optional IRQ (`-ENXIO`) from errors such as `-EPROBE_DEFER`
+  and `-EINVAL`. It supplies no crash trace, reproduction, affected
+  release, or board report.
+- **1.4 Record:** This is an explicit error-handling fix. Its user-
+  visible significance follows from what the suspend and interrupt
+  handlers do with the saved IRQ.
 
-### Phase 2 — Diff
+### Phase 2 — Diff and correctness
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/net/wireless/intel/iwlwifi/iwl-
-trans.c`. One function, `iwl_trans_op_mode_leave()`. Zero additions and
-one deletion. |
-| 2.2 Before and after | Previously, leave canceled restart work,
-cleared the op-mode pointer, zeroed `trans->conf`, and set
-`IWL_TRANS_NO_FW`. The patch removes only the zeroing. Later queue
-destruction can therefore read the configured ID. |
-| 2.3 Mechanism | `iwl_pcie_txq_alloc()` preallocates `entries[i].cmd`
-with `kmalloc_obj()` for the command queue. Ordinary TX commands come
-from `dev_cmd_pool`. At destruction, `iwl_pcie_txq_free()` uses the
-queue ID to select the `kfree_sensitive()` loop. With an ID of 0, it
-skips that loop for queue 4 or 9, then frees the entries array. It also
-runs the loop on queue 0, where a previously used entry can retain a
-data-command pointer. [Command allocation](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c:749) · [Data-
-command pool](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/internal.h:895) ·
-[Data entry assignment](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c:2185) |
-| 2.4 Quality and risk | The deletion restores agreement between
-allocation and destruction without changing locking or an interface. It
-preserves the entire configuration. That matters when assessing op-mode
-restart or reload separately from terminal PCI removal. |
+- **2.1 Record:** One file, `drivers/usb/chipidea/ci_hdrc_imx.c`,
+  changes by **+4/−0**. The single hunk modifies `ci_hdrc_imx_probe()`.
+- **2.2 Record:** Previously, a positive result requested the threaded
+  wake IRQ, and every negative result skipped registration and continued
+  initialization. The new branch assigns a negative result other than
+  `-ENXIO` to `ret` and jumps to `phy_shutdown`. A positive IRQ still
+  goes to registration. A missing optional IRQ still permits probe to
+  continue. [Local probe]( /home/sasha/linux-
+  cve/drivers/usb/chipidea/ci_hdrc_imx.c:527)
+- **2.3 Record:** This fixes a lost error and a lost opportunity to
+  retry probe. The local OF helper returns `-EPROBE_DEFER` when the
+  interrupt domain is unavailable, and the platform helper explicitly
+  passes that result through. The platform helper can also return
+  `-EINVAL` for an invalid zero IRQ. Some other OF lookup failures go
+  through resource fallback and can ultimately return `-ENXIO`. The
+  patch acts on the error the platform helper actually returns. [OF IRQ
+  lookup](/home/sasha/linux-cve/drivers/of/irq.c:528) · [Platform IRQ
+  lookup](/home/sasha/linux-cve/drivers/base/platform.c:196)
+- **2.4 Record:** The cleanup target is correct at this point in probe.
+  It shuts down an explicitly initialized PHY when applicable, disables
+  clocks, removes the optional PM QoS request, releases the USB-misc
+  device reference, and returns the saved error. The child device has
+  yet to be created. The compatibility risk is limited to a board whose
+  lookup returns a persistent error other than `-ENXIO`. Its controller
+  will now fail probe where it could previously bind with degraded wake
+  support. [Probe cleanup](/home/sasha/linux-
+  cve/drivers/usb/chipidea/ci_hdrc_imx.c:589)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Both local and upstream-parent blame identify
-`08e77d5edf706` (“wifi: iwlwifi: rework transport configuration”) as
-adding the exact `memset`. Ancestry checks place its first mainline
-release at v6.16 and confirm it is in local `HEAD`. |
-| 3.2 `Fixes:` investigation | The original email names `432a41232ca9`.
-That commit is in this checkout, but its entire change restores
-`n_no_reclaim_cmds` in DVM startup. Its own `Fixes:` points to
-`08e77d5edf706`. The latter commit introduced the premature clear. The
-report attached to `432a41232ca9` concerns firmware-notification
-warnings. [Original submission](https://lore.kernel.org/linux-wireless/2
-0260930122439.5ea1111fca04.I2214b2bee4d2051f3597d7ab8c7746f521d48cc4@cha
-ngeid/) |
-| 3.3 File history | Upstream commit `5567873198b2e` changed the nearby
-transport callback dispatch. The local tree calls the PCIe routines
-directly. Both implementations reach the same configuration clear after
-the callback. |
-| 3.4 Author | Local `MAINTAINERS` names Miri Korenblit as the iwlwifi
-maintainer. Her path-limited history includes transport changes and
-teardown work, including `c99bc4d4e0ba6`, which cancels MLD work before
-freeing the wiphy. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:13558) |
-| 3.5 Prerequisites | The fix needs no companion patch. `5567873198b2e`
-is absent from local `HEAD`, and the standard upstream diff applies
-successfully with the local dispatch intact. |
+- **3.1 Record:** `git blame` attributes both the lookup and its
+  positive-only check to Xu Yang’s `ee0dc2f7d522`, “usb: chipidea: imx:
+  add wakeup interrupt handling.” It introduced the dedicated wake IRQ
+  for i.MX95. The commit is an ancestor of local `HEAD`. Release
+  ancestry places its first mainline release at **v6.16**.
+- **3.2 Record:** There is no `Fixes:` target. I inspected the
+  introducing commit identified by blame and the intervening history of
+  this file.
+- **3.3 Record:** `854825367a1d` added i.MX95 out-of-band wake handling,
+  `2e9762f45efb` changed the IRQ name, and `1db5c6b0b983` fixed the
+  return value when allocating that name fails. All three concern nearby
+  code. The lookup on local `HEAD` still ignores deferral.
+- **3.4 Record:** The ChipIdea history through the candidate returned
+  only this commit for the author’s email. The local `MAINTAINERS` file
+  identifies Peter Chen as the ChipIdea maintainer and Frank Li as an
+  i.MX architecture maintainer. [ChipIdea entry](/home/sasha/linux-
+  cve/MAINTAINERS:6123) · [i.MX entry](/home/sasha/linux-
+  cve/MAINTAINERS:2935)
+- **3.5 Record:** The candidate uses the existing signed IRQ field,
+  `ret`, and `phy_shutdown` label. The second patch in the submission
+  addresses later failures after a positive lookup. This first patch
+  works independently.
 
-### Phase 4 — Mailing list and reports
+### Phase 4 — Mailing-list investigation
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID
-as **2/5**, posted September 30, 2026. `b4 dig -a` returned v1 only. The
-nine-message thread has no reply to patch 2. All four replies concern
-patch 3. No objection, later revision, or reviewer stable nomination for
-patch 2 was identified. [Archived thread](https://lore-
-kernel.gnuweeb.org/linux-wireless/20260930122439.5ea1111fca04.I2214b2bee
-4d2051f3597d7ab8c7746f521d48cc4@changeid/) |
-| 4.2 Review | `b4 dig -w` and the original headers identify Miri
-Korenblit, `linux-wireless@vger.kernel.org`, and Johannes Berg. Berg
-supplied the review and is listed locally as a mac80211 maintainer.
-[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:15661) |
-| 4.3 Bug report | The commit link leads to the submission. I found no
-separate report, affected-user count, or hardware test result for this
-issue. Syzbot CI lists the series as **skipped**. [CI
-record](https://ci.syzbot.org/series/027f82dc-
-fe73-4ded-b695-d30136cec581) |
-| 4.4 Series | The siblings address an RSS debugfs divisor, a 320 MHz
-regulatory flag, a firmware command, and VHT reporting. None supplies
-code required by the deletion. [Series overview](https://lore-
-kernel.gnuweeb.org/linux-wireless/20260930122439.f8a1ea3af242.I282fab02a
-b2f183633df0f070229fb5a2d5c9ec3@changeid/T/) |
-| 4.5 Stable discussion | Indexed searches found no stable-specific
-discussion of this defect. Direct stable-archive queries returned HTTP
-403 or were inaccessible, so the broader archive result is inconclusive.
-|
+- **4.1 Record:** `b4 dig` matched the committed diff to **v3 1/2** by
+  patch ID. `b4 dig -a` listed v2 and v3. The v2 changelog led to v1. V1
+  returned `-EPROBE_DEFER` directly, bypassing cleanup. V2 propagated
+  all errors except `-ENXIO` but jumped past PHY shutdown. Sashiko
+  flagged that omission, Frank Li asked the author to check it, and v3
+  corrected the jump. Frank then reviewed v3. I found no outstanding
+  objection to patch 1 in the retrieved discussion. [V1 thread](https://
+  lore.kernel.org/all/20260806065254.28204-1-phucduc.bui@gmail.com/) ·
+  [V2 review](https://lore.kernel.org/all/anYv8994aXbO4KU7@SMW015318/) ·
+  [V3 review](https://lore.kernel.org/all/anogrivri-VtE3Q_@SMW015318/)
+- **4.2 Record:** `b4 dig -w` confirmed that Peter Chen, Greg Kroah-
+  Hartman, Frank Li, the Linux USB list, the i.MX list, and the ARM
+  kernel list were included. Peter acknowledged the patch and Frank
+  reviewed it. [Original submission and
+  recipients](https://lists.openwall.net/linux-kernel/2026/08/10/671)
+- **4.3 Record:** In response to Greg’s testing question, the author
+  said they found the issue by code inspection, had compile-tested the
+  change, and lacked hardware for runtime testing. I found no
+  independent field report or affected-user count. [Author’s testing acc
+  ount](https://lore.kernel.org/all/CAABR9nEfPqXAt8wDo597qDS3b3KMaHeF6-
+  swAFg9RLanapDnBQ@mail.gmail.com/)
+- **4.4 Record:** Greg’s rebase request applied to **patch 2**. Its v4
+  addressed PHY cleanup after IRQ-name allocation or IRQ-request
+  failure. The local tree already contains the separate IRQ-name return-
+  value fix, `1db5c6b0b983`. Neither change is needed to propagate a
+  negative lookup result. [Companion patch and rebase explanation](https
+  ://lore.kernel.org/all/20260911051043.15962-1-phucduc.bui@gmail.com/)
+- **4.5 Record:** The stable archive’s exact-subject search returned no
+  matches. A broader search for the driver, wakeup, and `EPROBE_DEFER`
+  returned unrelated messages. I found no stable-specific nomination,
+  objection, or exclusion rationale for this fix in those results.
 
-### Phase 5 — Code semantics
+### Phase 5 — Call paths and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `iwl_trans_op_mode_leave()` is the only modified
-function. |
-| 5.2 Callers | There are seven direct call sites. DVM and MLD each call
-it from startup error handling and normal stop. MVM calls it from
-startup error handling, deferred MEI startup failure, and normal stop. |
-| 5.3 Callees | The local function calls `might_sleep()`, selects the
-generation-specific PCIe leave routine, then synchronously cancels
-delayed restart work. The legacy PCIe leave routine disables interrupts
-and synchronizes IRQs. Queue storage survives until transport teardown.
-[PCIe leave](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/trans.c:1845) |
-| 5.4 Reachability | `iwl_pci_remove()` calls
-`iwl_pcie_gen1_2_remove()`, which calls **`iwl_drv_stop()` before
-`iwl_trans_pcie_free()`**. DVM stop invokes the affected leave function.
-Transport free subsequently calls `iwl_pcie_tx_free()`, which iterates
-the allocated queues. Administrative PCI unbind reaches this ordinary
-removal path. [Removal ordering](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/trans.c:4385) · [DVM
-stop](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/dvm/main.c:1551) · [Queue
-iteration](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c:647) |
-| 5.5 Similar patterns | Gen2 teardown also compares the queue ID
-against `trans->conf.cmd_queue`. MVM configures command queue 0, so
-clearing that particular field does not change MVM’s queue number. DVM
-explicitly configures 4 or 9. The driver-wide search found one whole-
-configuration clear. [Gen2 teardown](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx-gen2.c:903) · [MVM
-queue constant](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/fw/api/txq.h:35) |
+- **5.1 Record:** `ci_hdrc_imx_probe()` is the only modified function.
+- **5.2 Record:** The `imx_usb` platform driver registers it as its
+  `.probe` callback. On device binding, `really_probe()` calls through
+  the platform bus to `platform_probe()`, which invokes the callback.
+  The changed code runs during device initialization. [Driver
+  registration](/home/sasha/linux-
+  cve/drivers/usb/chipidea/ci_hdrc_imx.c:769) · [Platform
+  callback](/home/sasha/linux-cve/drivers/base/platform.c:1506)
+- **5.3 Record:** The relevant callees are
+  `platform_get_irq_optional()`, `devm_request_threaded_irq()`, and,
+  later, `ci_hdrc_add_device()`. The registered wake handler calls
+  `pm_runtime_resume()` on the child. Suspend enables the dedicated line
+  only when the saved IRQ is positive. System suspend also uses that
+  condition before arming the line for wake. [Wake
+  handler](/home/sasha/linux-cve/drivers/usb/chipidea/ci_hdrc_imx.c:358)
+  · [Suspend path](/home/sasha/linux-
+  cve/drivers/usb/chipidea/ci_hdrc_imx.c:719)
+- **5.4 Record:** An unavailable IRQ domain can return deferral during
+  binding. If the glue probe subsequently returns success, the driver
+  core receives no deferral to retry. With the patch, the core can queue
+  the device and retry binding. I found no ordinary unprivileged USB
+  operation that invokes this lookup. The manual sysfs driver-bind
+  attribute has mode `0200`. [Deferred-probe
+  decision](/home/sasha/linux-cve/drivers/base/dd.c:893) · [Retry
+  worker](/home/sasha/linux-cve/drivers/base/dd.c:82) · [Manual
+  bind](/home/sasha/linux-cve/drivers/base/bus.c:258)
+- **5.5 Record:** The MediaTek xHCI driver provides a nearby precedent.
+  It explicitly propagates `-EPROBE_DEFER` from its optional wake IRQ
+  lookup. The i.MX lookup was the only `platform_get_irq_optional()`
+  call found in the local ChipIdea directory. [MediaTek wake IRQ
+  handling](/home/sasha/linux-cve/drivers/usb/host/xhci-mtk.c:552)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138e`. The premature clear is present at line 424. |
-| 6.2 Application | `git apply --check` passed for the upstream commit’s
-normal diff, with an 11-line offset. The supplied 20-line-context
-rendering fails on surrounding callback differences. Applying the normal
-diff to a temporary copy produced blob `486752d4da75`, exactly the
-posted patch’s result. No source adjustment is needed. |
-| 6.3 Equivalent fixes | The local file still clears the configuration,
-and the later free still reads the cleared field. Path-limited history
-and direct inspection found no intervening fix for this teardown. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
+  `1a0388846138`. The Makefile independently reports 7.3.6. The affected
+  check is present at line 528. [Local driver](/home/sasha/linux-
+  cve/drivers/usb/chipidea/ci_hdrc_imx.c:528)
+- **6.2 Record:** The local driver blob and the candidate’s parent blob
+  both resolve to `282314eea7fc1`. `git apply --check --index` passed.
+  Applying the patch to an isolated copy produced the candidate’s exact
+  postimage, `6a17b22047b39`. No adjustment is required.
+- **6.3 Record:** File history and direct inspection found no equivalent
+  lookup fix in the checkout. The nearby `-ENOMEM` correction runs only
+  after lookup has returned a positive IRQ.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, scoped to the Intel PCIe wireless
-driver. The demonstrated nonzero-queue case is DVM-specific. |
-| 7.2 Activity | The latest 20 local iwlwifi commits include ongoing
-maintenance. Examples are `13107a8c842e9` in MLD and `a94f50d95ba33` in
-MVM, both dated November 23, 2026. |
+- **7.1 Record:** **PERIPHERAL** by impact scope. This is the platform-
+  specific ChipIdea i.MX USB glue driver. Its build option is
+  `CONFIG_USB_CHIPIDEA_IMX`, under ChipIdea and dependent on OF.
+  [Kconfig](/home/sasha/linux-cve/drivers/usb/chipidea/Kconfig:50)
+- **7.2 Record:** The local 20-entry ChipIdea history shows ongoing
+  maintenance, including runtime-PM and error-handling fixes. The i.MX
+  file’s recent history includes both the IRQ-name change and its
+  allocation-error correction.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of DVM hardware with `CONFIG_IWLWIFI` and
-`CONFIG_IWLDVM` enabled. The workspace’s current build configuration
-disables iwlwifi, but the release tree supports it. [Driver
-configuration](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/Kconfig:66) |
-| 8.2 Trigger | Removal after TX queues have been allocated. The queue-
-ID mismatch follows from teardown order and requires no race. A wrong
-free on queue 0 additionally depends on its entries containing pointers.
-The verified sysfs unbind control is owner-write-only (`0200`). I found
-no evidence of an unprivileged trigger. [Unbind
-implementation](/home/sasha/linux-cve/drivers/base/bus.c:235) |
-| 8.3 Severity | **HIGH**. Teardown loses the real command queue’s
-preallocated buffers and can incorrectly free a data-command pointer. A
-field crash, panic, or security exploit was not verified. |
-| 8.4 Trade-off | **High benefit on affected devices, low backport
-risk.** The exact posted result builds and passes an isolated leave-
-state test. The remaining test gap is hardware teardown and op-mode
-reload. The local core supports startup retries and re-registration, so
-the author’s lifecycle rationale is strongest for terminal PCI removal.
-DVM startup explicitly sets its queue ID before entering the transport.
-[Retry logic](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/iwl-drv.c:1580) · [Re-
-registration](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/iwl-drv.c:2063) · [DVM
-setup](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/dvm/main.c:1352) |
+- **8.1 Record:** Users relying on a separate USB wake interrupt are the
+  affected population. The DT binding requires two IRQs for
+  `fsl,imx95-usb` and identifies the second as wakeup. The local i.MX95
+  description supplies both, and the 19×19 EVK enables that USB
+  controller. [Binding](/home/sasha/linux-
+  cve/Documentation/devicetree/bindings/usb/chipidea,usb2-imx.yaml:253)
+  · [SoC IRQs](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/freescale/imx95.dtsi:1920) · [EVK
+  configuration](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/freescale/imx95-19x19-evk.dts:671)
+- **8.2 Record:** The trigger is a lookup error other than `-ENXIO` at
+  probe time. The EVK’s DT establishes that the dedicated line exists.
+  Both IRQs use the GIC, and I did not verify that an ordinary EVK boot
+  encounters deferral. Field frequency is unknown.
+- **8.3 Record:** **MEDIUM** severity. If binding completes after the
+  error, this driver cannot receive or arm the dedicated USB wake line
+  for that binding. That can cost the user a USB wake source. The
+  evidence establishes this specific functional loss. I found no crash,
+  corruption, or security report for it.
+- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
+  restores retry for a transient failure and exposes a persistent lookup
+  error at probe. The two common supported outcomes, a valid IRQ and a
+  genuinely absent optional IRQ, follow their existing paths. The trade-
+  off is that a persistent lookup error can now leave USB unbound.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** The case for backporting rests on the verified
-allocation/free mismatch, the ordering of ordinary device removal, the
-independent review, and a clean one-line application. The main concern
-is that the deletion retains every configuration field across other
-leave paths. Hardware behavior across reload, field incidence, and any
-separate stable-list discussion remain unverified.
-
-**9.2 Record:** Assessment against the requested stable criteria and the
-[local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:8).
+- **9.1 Record:** Evidence for backporting includes a demonstrated
+  error-handling defect in this checkout, a dedicated wake source used
+  by supported hardware, maintainer review, clean application, a
+  successful arm64 build, and focused tests. The limits are the absence
+  of a physical wake test and the unknown field frequency. A board with
+  a persistent lookup error may lose the degraded binding it previously
+  obtained.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:10)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| 1. Obviously correct and tested | PASS | The allocation and
-destruction predicates agree after the change. The patched translation
-unit compiled, and six isolated state checks passed with PCIe and
-workqueue calls stubbed. |
-| 2. Fixes a real user-affecting bug | PASS | Normal removal of an
-initialized DVM device reaches the incorrect free decision. |
-| 3. Important issue | PASS | Lost command buffers and a possible
-invalid free during kernel driver teardown. |
-| 4. Small and contained | PASS | One deletion in one driver function. |
-| 5. No new feature or API | PASS | The diff removes one `memset`. |
-| 6. Applies to this tree | PASS | Clean application produced the
-reviewed postimage. |
+| Obviously correct and tested | PASS | Error and unwind paths verified.
+The patched arm64 driver compiled and 16 mocked branch-and-cleanup cases
+passed. |
+| Fixes a real bug | PASS | The current probe demonstrably consumes
+`-EPROBE_DEFER` and can proceed without registering the wake IRQ. |
+| Important issue | PASS | Loss of a hardware wake source is a
+functional power-management failure of medium severity. |
+| Small and contained | PASS | Four added lines in one probe function. |
+| No new feature or API | PASS | Uses the existing IRQ contract and
+cleanup labels. |
+| Applies to the local tree | PASS | Exact preimage, successful indexed
+apply check, and exact postimage. |
 
-**9.3 Record:** No exception category is needed. This is a driver
-memory-management fix.
-
-**9.4 Record:** The verified teardown defect and the small, directly
-applicable correction justify backporting to v7.3.6.
+- **9.3 Record:** No exception category is needed. This is a driver
+  correctness fix.
+- **9.4 Record:** Backport the candidate as written to v7.3.6. The
+  verified loss of deferred probing and dedicated wake handling
+  outweighs the narrow compatibility risk.
 
 ### Verification
 
-- **Phase 1.** Checked the repository root, project-memory location,
-  Makefile, exact tag, and `HEAD`. The matching project had no memory
-  directory. Located the candidate by a file-scoped subject search and
-  read its complete Git message and trailers.
-- **Phase 2.** Used `git show --numstat --patch`, the parent source, and
-  `git show --check` to verify the single deletion. Read the local
-  allocation, TX entry assignment, reclaim, pool-release, and queue-
-  destruction code.
-- **Phase 3.** Blamed the changed lines in both trees, inspected
-  `08e77d5edf706`, `432a41232ca9`, and `5567873198b2e`, and checked
-  ancestry against `HEAD` and release tags. Examined path-limited file,
-  function, and author histories and both maintainer entries.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. The `-m` fetch
-  returned HTTP 503. A direct download of the canonical Lore mbox
-  succeeded, allowing inspection of all nine messages. Cross-checked the
-  public mirror and CI record. Stable-list searches were inconclusive.
-  An optional vendor-history page also could not be fetched.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  source reads to enumerate the seven call sites, trace PCI removal
-  through DVM stop and TX destruction, compare generation-specific free
-  routines, and verify queue constants.
-- **Phase 6.** Checked the local file and scoped history for an
-  equivalent fix. Tested both diff context sizes, applied the normal
-  diff in a temporary copy, and verified the before/after blob IDs
-  against the posting. The checkout’s driver source was unchanged.
-- **Phase 7.** Inspected the driver’s Kconfig, Makefile, maintainer
-  entry, and latest 20 path-limited subsystem commits.
-- **Phase 8.** Traced driver-core unbind permissions and PCI callback
-  dispatch. Built the patched `iwl-trans.o` separately against the
-  checkout and confirmed it contains `iwl_trans_op_mode_leave`. An
-  isolated test of the patched function preserved IDs 0, 4, and 9 across
-  both dispatch branches and verified op-mode detachment, work
-  cancellation, and the no-firmware state. No hardware test was run.
-- **Phase 9.** Compared the verified defect, test scope, diff size,
-  upstream history, and local applicability with
-  `Documentation/process/stable-kernel-rules.rst`. The recommendation
-  does not depend on an assumed crash or an unverified nomination.
+| Phase | Checks performed and results |
+|---|---|
+| 1 | Located the candidate by path-limited subject search on
+`origin/master` after local `master` returned no match. Read the commit
+body, author, and every trailer with `git show`. |
+| 2 | Compared both blobs, checked `--stat` and `--numstat`, and
+inspected the probe, resource acquisition, cleanup labels, and IRQ
+helper implementations. Confirmed one four-line insertion and
+preservation of the returned error. |
+| 3 | Ran range-limited blame, inspected `ee0dc2f7d522`, and checked
+ancestry against `HEAD` and release boundaries. It is absent from v6.15
+and present in v6.16-rc1 and v6.16. Reviewed path-limited file, subject,
+and author histories and the relevant maintainer entries. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the v1, v2, v3, and
+companion-v4 discussions. Some direct web and raw archive requests
+failed, including HTTP 403 responses. The thread mailboxes and archive
+search endpoint supplied the evidence. The broader searches returned 32
+general-list and 21 stable-list messages, with no independent report or
+stable rationale identified for this defect. |
+| 5 | Used `git grep`, `rg`, and source inspection to trace the platform
+callback, IRQ lookup and registration, child creation, wake handler,
+suspend gates, deferred-probe queue and worker, and sysfs bind
+permissions. Compared the MediaTek wake IRQ handling. |
+| 6 | Checked `git describe HEAD`, the Makefile, driver blob IDs, local
+file status, and `git apply --check --index`. Built the exact patched
+driver object with arm64 defconfig and `CONFIG_USB_CHIPIDEA_IMX=y`.
+Initial isolated build attempts lacked build-support files. After
+supplying them from the same `HEAD`, the build produced an AArch64 ELF
+object. The checkout’s driver file was unchanged. |
+| 7 | Inspected the driver Kconfig and Makefile, `MAINTAINERS`, and 20
+path-limited subsystem history entries. |
+| 8 | Checked the DT binding, SoC and EVK descriptions, and runtime and
+system suspend paths. Ran a compiled harness using the actual preimage
+and patched lookup and cleanup blocks with mocked kernel calls. All 16
+cases passed across positive IRQ, `-ENXIO`, `-EPROBE_DEFER`, and
+`-EINVAL`, with PHY cleanup enabled and disabled. |
+| 9 | Compared the findings against the checkout’s stable rules.
+**Unverified:** physical i.MX95 suspend/wake behavior, occurrence of
+deferral on a shipping board, and affected-user count. The verdict
+relies on the verified code path and tests. |
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/iwl-trans.c | 1 -
- 1 file changed, 1 deletion(-)
+ drivers/usb/chipidea/ci_hdrc_imx.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-trans.c b/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
-index 73aae11250421..486752d4da75c 100644
---- a/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
-+++ b/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
-@@ -421,7 +421,6 @@ void iwl_trans_op_mode_leave(struct iwl_trans *trans)
- 	cancel_delayed_work_sync(&trans->restart.wk);
+diff --git a/drivers/usb/chipidea/ci_hdrc_imx.c b/drivers/usb/chipidea/ci_hdrc_imx.c
+index 282314eea7fc1..6a17b22047b39 100644
+--- a/drivers/usb/chipidea/ci_hdrc_imx.c
++++ b/drivers/usb/chipidea/ci_hdrc_imx.c
+@@ -525,6 +525,10 @@ static int ci_hdrc_imx_probe(struct platform_device *pdev)
+ 		data->supports_runtime_pm = true;
  
- 	trans->op_mode = NULL;
--	memset(&trans->conf, 0, sizeof(trans->conf));
- 
- 	trans->state = IWL_TRANS_NO_FW;
- }
+ 	data->wakeup_irq = platform_get_irq_optional(pdev, 1);
++	if (data->wakeup_irq < 0 && data->wakeup_irq != -ENXIO) {
++		ret = data->wakeup_irq;
++		goto phy_shutdown;
++	}
+ 	if (data->wakeup_irq > 0) {
+ 		irq_name = devm_kasprintf(dev, GFP_KERNEL, "%s:wakeup", pdata.name);
+ 		if (!irq_name) {
 -- 
 2.53.0
 
