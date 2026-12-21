@@ -1,112 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797824726;
-	b=Ealn8jH69iDVuIXyUX5H9YoGSdyMNY3x55SPMW1DHk1s9ZO6/K35ggi9gJZhvIvV4CYN
-	 lBSL4QQ1twP/HDBg89HSAfC06ysW4z8+aI91ITRSoIlSBP2mbmhamA/pV9+B1pE3vbMC+
-	 X9Wes8TXBv07Mff1JtVuUAQC72fGqAVi3pPE1i1/MuSWiNJ7QV55T5GmD6nEPrxu+LxQ3
-	 MKyF9jh/1gnnKgs4/EX1Po7ojN2Ef4S9kh5yfKT1vcx+nZiOe9CQyi3flTWqLlVZCzKeK
-	 Hg4mpApHCXwT+OEtR7FrzDqn0yKgsGYOS0RrT8rGMm8ICULQ4c3yKMh6WaY54gsCiLQ==
+	t=1797828621;
+	b=zExMq1uhdGruEyJLhuxFjxlI8q4nrdAk/uzfFm6DugFbKRVX0m01lN68Xk/e80P/ELM9
+	 NMxeWGJjzIY4ZfYPsdPL92PIXlFw4yy9tMfGLt5jj4Z7cgroA3n2PYwhBFUx4t8WRx2uX
+	 Dzfhqc3KDgST7VHgJzjO69U30KcIFT15ZHl6XEgOs+QrNwi2kG7Q4qTopN3KdEC1Ncvhy
+	 FSJfGU+ZOFAp+eyOdn7SjAghgIxdSRfGHqoW/+Fy41r9iBemyrYc/yMv6sVtvGoSRRGHD
+	 Pt6+1+Lz5H26ltsOayUk78NR+wGSCY6tupiSW8TsqZpma9vcy8cl60WqPJRsd9F0hmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797824726;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=J8vZ9CMLaKi7FNvw+uyntuVCfT9KdrSnj08HBuCZWqE=;
-	b=DmquJkCnp8jU8J+NvQJE7IUNDZXkS1s9V0YaHl3X4uhGwvWGv6P34nOFcniSeI0vqdbt
-	 HcgndDPwEjdB4Nf1Gx5DYMGzAqH9ay6xHMBzkSLYk50o5u/TuIyJSC3UpwYdCQrehkZ5c
-	 NvLNG0dv4YsZzOpqIRtm/rCUejIzrd8UPQr/rrk8XXRDpXmgMt5wVQi+M7aeZQ/JdX1CO
-	 Ovch60lbmyjwfQzOgB8dHYQ0sC5/Y5qHc6ca81XgsbnPSbbsiOxn4ymPNG2evmTc25y3M
-	 SMayzbvkAoxActbSqu2rzzdo0zU1N70ZCOXKuwkYKHwe1Zu3mnnVCYEhtzjic6OQg+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797828621;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=V8OZ8gcj3LhHhl3xe7IADPBFdGbcLNijzIxp3Pyo9GA=;
+	b=0UPYTTm45q1HZsz+cvs9qV6qiG45CvCoIN9wpWaWqjuqPjk9Z8b5iU+Csn8GfZnTf6EI
+	 tRSxMwTzOznQamdJ/+BL6uWJ82g0FBbBTG9TXYK4ilmqG+Qx8NrA4x/7o8dDJGdC4ekdv
+	 4CfjsaD7p3pkTZ2SG4cBJqtCggGKM7h3uCk6uEunIISQpz3cwiBxgv3RjC7hmGDwO/APU
+	 wJ+TIvXJ2xS0o7LvuqB/bsIPKJL7pJpJNd8+MU9B64px/L6NuJxJRV7Y0YQZaMuIqNyNM
+	 K5drwgfvvTzAXEdpKNgtJiIpttkG8u9Yq3NlKWzBBX6byES8SRDxwI2vhovLJvKmcxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=C11+I7Qt;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FDopOeKo;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CwKhBvFz;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202B4606A334
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 03:45:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 202B4606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C71606A333
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 04:50:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66C71606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=C11+I7Qt;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FDopOeKo
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL0vU6E2656276
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 03:45:24 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	J8vZ9CMLaKi7FNvw+uyntuVCfT9KdrSnj08HBuCZWqE=; b=C11+I7Qt8lrrHpQl
-	0E8YC27fGOVfUWS8dK1cXcFdVRJzgETcuX//xvyduAAIUaygwP8nfadml84ERafY
-	f0JKy6lrg3tTeHf3EUp1AV4lV8UrjN3ORg2zkJVT/LrBbzUxkFNRl+c4glQI4BNP
-	WtN/EIh3Hwkp7TGYIyHechlvYOMg0uouzqLDaH0r/2w4AXmKUKA8/qJtq1SYokNd
-	JK95d9f3vNrEnn0SxbhW9ryDYjkLwPGqj9cLaJyoZFqGOYqSs3/6GnPOdoZyjx2Q
-	1WdmghplFUtkLrYXN4RucsX07yyVo3TSI/PqS5+JN8Wh4cXNcLY+hKCvIYKLHkUl
-	6e3WTg==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnhgymjy8-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 03:45:23 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8f229e13935so2549307b3a.0
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 19:45:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CwKhBvFz
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso2779177a12.2
+        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 20:50:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797824723; x=1798429523; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J8vZ9CMLaKi7FNvw+uyntuVCfT9KdrSnj08HBuCZWqE=;
-        b=FDopOeKocZkqLjlq619WUlnqKIUiSQy885Jnh9ZOPQntzqztNh3uOHfuh1Z8LWUfpQ
-         2UEePHk2JbHACa4Lg5J9QnGwNtyEkUkLKJx/yDlgQnUJPCsQvlsCHJGhl6JgUfALEGAH
-         +cMR8Y4p2LUzn9i11AM6w0hewrsjYhwyYEhxLRX1y2Od+q5U66HEp4kZN+QaK6EhcjbT
-         rwfcDgsxWiETxfo80Eg8l0P6TIDhR0a0Ye+h99LC8nUlbjo7v1Vd4B6A1ZII2amiamJK
-         EEy2SYFR9inR6P31XC6Vt988q+LTYoNGB1tVC5e7N49DyqDAk7DST86kTQyEwDJgvV05
-         YtaA==
+        d=gmail.com; s=20260707; t=1797828621; x=1798433421; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=V8OZ8gcj3LhHhl3xe7IADPBFdGbcLNijzIxp3Pyo9GA=;
+        b=CwKhBvFz+38xQYqTkeLo/KGSA56xHn025N2h9JSFE1+ss1HZhcVczm3+v849G0oEyy
+         TnCAUA+bw2LjExvWwazmD3P67aygfCeWIysLzKNTm6c0adyvW+LnpRik3UWCaf4u/Tso
+         qQT5yXHMlkdNHrBmlhP98DZpe0D8FAyIGvKDiprfOsiXw4Ga2Bc+0aXdu82+cWOi2Mbt
+         VV51GtIG3VQcJf2MNKTXbDtbNA7BLQv7Y6AIb8q4F6uH4tBFm5YyjJMc0tmBQ6pBwydM
+         huLJ/uCVFhDZNytoE0LweLJJNa6lzJdwlDRHqtU7I1hUF+zLan2Bi7XdWi/Gsri7phTE
+         mFBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797824723; x=1798429523;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797828621; x=1798433421;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J8vZ9CMLaKi7FNvw+uyntuVCfT9KdrSnj08HBuCZWqE=;
-        b=KZREaim8XFt6A+cjenHZXZSv/PsCnq1cTHrvMq+9wtUswwRhKTiKRgdK2H5ZmnQI0l
-         UPHE7b8tU/vWS9eGQpBaxyTilQLhVHCOl4CGVBBOL4lLRBdkDGUoyGcJu0yP0/L8dtRg
-         eJiUnxwa+8zFe2v3vEqqIzDMlC3EOOtrfKMqen1Jacr0AowQlWlwLs9vTz+h75a+8y97
-         QiUP46FGumAG/1HyqNQwgInc1vLtRCUmLi5D2Y8hEjCdhrLlZ5zsb2EF3I9AwtDQko9a
-         GDuOmejZZSuTMPnq1vnnqYjew/RdtbnX7UTl/xVHkr1S6U2SmRT8fe+Wefk9pcgZQEve
-         h2Hw==
-X-Forwarded-Encrypted: i=1; AL+hErFa/vW1rHiw9lJl4w8VULoKnDA9eOfXn1wHX2DuoTzof2N76iT25CR2oI6544FxVD1AQFEdRes=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdoqaghvPogiaDMXgx9Um6ezFR1kbWvL7IkWSIFy+JeSE2AWLL
-	4dfacV/zaSF+8luU0hf9XF5PdyZW7bRx6hWYkEfPWFsRcM2SNdrscRJU6qnvIGVZ29t1rnhbzaK
-	zGPrDK0eyA0fxiNgb9ytpqa9NWe2smVHRYZw//m/++1J/BxKD3BXst/r6FnM=
-X-Gm-Gg: AZFdTZfaJdel0Bkjtc3DABQvY5DJqTEmin7B0yNtlU0NiTmr2TO0QjlOdKzVU5xVbtB
-	LLGbjVjgASRArMIUUwjyqCdyg52ADEAhafaNFFQxDZA57+fUBEcew/JKprDKsz65MGHNvHn09MZ
-	gRAcj/41eueLywKsYlrRR6HCzJdSa7/gnMsn2NK/5tDehA8tT1f1jZwvm0lmgGH4IADplIa2QQx
-	mvKLcMl7e3+JjbsnLzxY4iLNblnK+qc7Y88XQMT5YHf9ily9YhuzsURzTex7uxCwWUH/xsQ4Zdo
-	zoQ4KhEX+8F+/wZORHAya6Ali1+AavolGm/PIJwTQWTMqnXys3A02tsxk1zE+ccitCvYI2K/7n4
-	cz4jrnF9BheMWgGv153dB/6J5wCD0N2htW0gcPHOsgFwxCUNRssq8OhO29VtXMnwZZHBT74lAlK
-	aKedzGBb7eAfzieyVdeQ==
-X-Received: by 2002:a17:90b:4a0f:b0:3b9:47e8:159a with SMTP id 98e67ed59e1d1-3b9b41e8a0amr3802198a91.20.1797824722497;
-        Sun, 20 Dec 2026 19:45:22 -0800 (PST)
-X-Received: by 2002:a17:90b:4a0f:b0:3b9:47e8:159a with SMTP id 98e67ed59e1d1-3b9b41e8a0amr3802177a91.20.1797824721987;
-        Sun, 20 Dec 2026 19:45:21 -0800 (PST)
-Received: from [10.218.42.145] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b086e607sm8924183a91.7.2026.12.20.19.45.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 19:45:21 -0800 (PST)
-Message-ID: <c040920d-d656-419e-a137-0eea306057bd@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 09:15:15 +0530
+        bh=V8OZ8gcj3LhHhl3xe7IADPBFdGbcLNijzIxp3Pyo9GA=;
+        b=qVut9JzVoo84bFwyH6TtvvJM4rSd2qNQgtM4JSsDAa703Kk0Yu2rNlRTQsS7Z2T1uz
+         U3EuQjvKDcFDfgYwgHraMVge/pIiqYpI0Hsw60q0slXNUvRZIix9BMiaaR39HsqE0dgS
+         ALyu86l+XiPRojNMmlC6A2UpFvuyy3z5sER75VwQODYqOOcOJnML7BtO9XrKnodl0QPm
+         zoeXNIFk6eW2OEQZC2XVettq2XGIBKgmrE/BVFOOhHFtdwG13/H1zFDkwSoSHDJoeZIl
+         uZzIad7F6CJEmFaxChqeGEyq2MJRNr+R8bQUg20ODc0eXs5eSK01Tqus9kZ9Nb4mMwPE
+         2q7A==
+X-Forwarded-Encrypted: i=1; AL+hErGyaT+UkdzBcJKKzVX5woDriZDQsuKOqosl0Yzhd4ZNL/IG6tvuqnHzoSceJuCYRaERMYafl90=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAa6n1vl7GKiTTHf5XGv8a1DD+Y5TlDn/zhreKS6RWsThyUvyi
+	0dGRlFP3N1Ndwxo2vtatZGUke/6ltKxnPRWN6PwAy9YWz5FsJJE9BPta80BKUg==
+X-Gm-Gg: AZFdTZeRvFtdfIWaLomIou4MvhWWp7//uONc94+1CA99kARK3SHt6e1i8U5N/n08uws
+	zbW08q9cuMiA+072IIIdxuzJ4fhkYQaOmz3IWGdoCac8i5cuh2jxAbsRhELdoyuOzxXiVjBhgE1
+	0ri5CjmT15EuaznDIm8M184k7y9/zw0tffSnNOFZcCdmYQoXP7CzWOEUoCkJ57M5ZdoQjeFxbZ+
+	+YaZbxv19Utqrhr2u1kfjj6MBs7bclQtA78iVwDsgHNiiDP7OgbQZHzIlfu+nBvmVumyl8Ms063
+	FwSicmNJduYizfhSjlfCh9LFQkelpC4ni1BKlLzogeb4anlJuEP9k3bQs8rWwlFKE/Or985oN1X
+	NMb6TJbzNQXIeq8jzJggesesEms3XzckNy6gym3llrptPhpAICf0JTeUqGbUTFSXlUuqP2nMXCh
+	SJT4PkiTSCrxp5RQcYdcfd8EIwRWEhyRH0fBbUjuu3zCGmHwmRjLsXIggXiboyPV0R6rrWBbjNd
+	0CY/31zL3FAHVk14xtZ4q6COC9wbbN7DfE2koYjnvNNZh4tLRSQ/R5STZ7oIGffcaATFWdWDBVz
+	olSNcFdLLWXW/MzStRAoZ870aoTA2q6Qhd2GL0J5XE9Nu9ZVDImuW377kQMcDy8IgV3BNDm8jO3
+	IKK0NtQRjWnX8VCiOBtOxHJwAn//smKZzfQw=
+X-Received: by 2002:a05:6a20:a10a:b0:42f:cdd0:a023 with SMTP id adf61e73a8af0-42fcdd0af1amr232474637.19.1797828620491;
+        Sun, 20 Dec 2026 20:50:20 -0800 (PST)
+Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([58.103.2.201])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143adcsm4322261a12.14.2026.12.20.20.50.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 20:50:20 -0800 (PST)
+From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+To: Philipp Zabel <p.zabel@pengutronix.de>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] media: coda: Check the payload size in coda_jpeg_check_buffer()
+Date: Mon, 21 Dec 2026 13:50:06 +0900
+Message-Id: <20261221045006.47263-1-hyeonjunhong330@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -116,162 +97,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] PCI: meson: Raise N_FTS and advertise the matching L0s
- exit latency
-To: iav@iav.lv, Yue Wang <yue.wang@Amlogic.com>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Bjorn Helgaas <bhelgaas@google.com>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Kevin Hilman <khilman@baylibre.com>,
-        Jerome Brunet <jbrunet@baylibre.com>,
-        Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-        Lucas Tanure <tanure@linux.com>, stable@vger.kernel.org
-References: <20261219-b4-pci-meson-n-fts-v1-1-65985ef811c3@iav.lv>
-Content-Language: en-US
-From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-In-Reply-To: <20261219-b4-pci-meson-n-fts-v1-1-65985ef811c3@iav.lv>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxMCBTYWx0ZWRfX91Yrf11m1WPR
- oZu5+FtIa428P1JiAT/x/pVFxUg+cgLinpHdfp+PqIozGifrHdvU7sFVVVSu8FF6+k/qtgnFK6p
- 8tiQrdYv67NKGk6CeNOSFaUr2BkGIMU=
-X-Proofpoint-GUID: 01SMWX9CGAo8ziuXa0B1jL7j0zcnI5vq
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxMCBTYWx0ZWRfX3wiCT3U2ifw2
- n0NX5YJjdnOE3GILJJq7+eh8H1mdWJzqTReYAELHeQ2Goa8NPoXJ2AGNGBViULH/liKxRpHFMAn
- Y0sTSDxL/CkQ8f9NY3/EkYzaSSzTuSJUMTJnzCvMCplqE0BrujAhx1MHCKqJr6bvzipovjbnhOB
- KX661D6huvS4ZcwdOGipUiq4z1Ec1vDT7CIBi391bbcKB/kpkqfrtvlWBI8WFlLVGdeOztCDc+m
- TjZsv6ZKj+Ak6g66wBb+n21Qios645lacfJ84zD403LcXKEANhAZFoGufdKtx8s0D+nIbyehjIG
- JeVzLv4ErKueZNa8yqu5LorWaCIix+WNuBq1HdGkk/HrtpY7iCroc4lrpChsH7Q1CS8h1tvJaKA
- YyYwazOVzFswkJPxo6V5SZXdeMF/XY8fRpypb2Azeyn7LFR1QosmCqjfWgC/2QN40Z2pZSNLxTq
- vDqtZzJ3eqoSLcJgyEA==
-X-Authority-Analysis: v=2.4 cv=RYAFmFtv c=1 sm=1 tr=0 ts=6b28a0d3 cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=YG64nluAAAAA:20 a=VwQbUJbxAAAA:8 a=_5xAYZxb5ROwfIj3SJkA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=2VI0MkxyNR6bbpdq8BZq:22 a=bA3UWDv6hWIuX7UZL3qL:22
-X-Proofpoint-ORIG-GUID: 01SMWX9CGAo8ziuXa0B1jL7j0zcnI5vq
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_01,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 spamscore=0 suspectscore=0 malwarescore=0 bulkscore=0
- priorityscore=1501 clxscore=1015 impostorscore=0 lowpriorityscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210010
 
+coda_jpeg_check_buffer() looks for the EOI marker by reading backwards
+from the end of the payload, up to 33 bytes from it, without checking
+how large the payload is.
 
+The OUTPUT queue sets allow_zero_bytesused and coda_buf_prepare() does
+not check the payload, so userspace can queue a buffer with a payload
+of 0 to 32 bytes. If the buffer starts with an SOI marker, the search
+then reads up to 33 bytes before the start of the buffer. If those bytes
+happen to match the EOI marker, the payload is also set to a value
+derived from a negative length.
 
-On 12/19/2026 11:59 AM, Igor Velkov via B4 Relay wrote:
-> From: Igor Velkov <iav@iav.lv>
->
-> The driver leaves N_FTS, the number of Fast Training Sequences the Root
-> Port needs to get out of L0s, at the hardware default of 44.  On
-> ODROID-HC4 (SM1, ASM1061 SATA behind the port, 5 GT/s x1) the link then
-> drops when ASPM L0s and L1 are both on: rebinding ahci, which resets the
-> SATA ports, loses the ASM1061 after 2 to 17 rounds, until it gets PERST#.
-> Since v6.18 the ASPM core turns both states on by default on devicetree
-> platforms if both ends of the link support them.
->
-> More FTS make the loss rarer: it came in rounds 6 and 11 with 128, in
-> round 101 with 192, and not at all in 1700 rounds with 255.  Set 255, the
-> maximum, as pcie-dw-rockchip does.
->
-> 255 FTS take about 2 us at 5 GT/s, but the Root Port advertises an L0s
-> exit latency of 512 ns to 1 us.  Advertise 2 us to 4 us, which is what
-> the RK3568 Root Port reports, so that the ASPM core leaves L0s off for an
-> endpoint that accepts less.  The ASM1061 accepts at most 1 us, so
-> ODROID-HC4 now runs with L1 only.
->
-> Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
-> Cc: stable@vger.kernel.org # 6.18.x
-> Signed-off-by: Igor Velkov <iav@iav.lv>
-> ---
-> This is the N_FTS change that the cover letter of the meson PCIe suspend
-> series v3 mentions; it does not depend on that series.
->
-> The 1700 rounds with 255 were run with L0s on and the old latency.  With
-> this patch L0s stays off on ODROID-HC4: 200 rebinds, then 3 s2idle, 5
-> suspend-to-RAM and 3 hibernation cycles (on top of the suspend series),
-> no loss and no error in AER.
->
-> With L0s on, the Root Port logged a Replay Timer Timeout in every round I
-> checked, with N_FTS 44, 128, 192 and 255, and with 255 mostly a replay
-> number rollover too; with L1 alone there was none.  I do not know which
-> end of the link is at fault.
->
-> Tested on one board with one endpoint, at 5 GT/s only.  I have no G12A,
-> G12B or AXG board to try it on.  If you have one and see a device drop
-> off the link with ASPM on, please try this patch.
->
-> Yue, which N_FTS does Amlogic recommend for this controller?
-I would suggest to use devicetree[1] to pass this information for the platform
-you are using seeing the issue instead of hard cording in the driver.
+Reject payloads that are too short to hold both markers, and stop the
+search before it reaches the SOI marker.
 
-[1] dt-schema/dtschema/schemas/pci/pci-bus-common.yaml at main ·
-devicetree-org/dt-schema
-<https://github.com/devicetree-org/dt-schema/blob/main/dtschema/schemas/pci/pci-bus-common.yaml#L131>
+Fixes: edc16cb1159c ("[media] coda: drop JPEG buffers not framed by SOI and EOI markers")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+---
+I do not have CODA hardware, so this is not tested on a device. The
+function is only reached from the BIT processor JPEG decoder, which as
+far as I can see is registered for CODA7541 only.
 
-- Krishna Chaitanya.
-> ---
->  drivers/pci/controller/dwc/pci-meson.c | 20 ++++++++++++++++++++
->  1 file changed, 20 insertions(+)
->
-> diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
-> index fcfdd032d925..37d3a6780b93 100644
-> --- a/drivers/pci/controller/dwc/pci-meson.c
-> +++ b/drivers/pci/controller/dwc/pci-meson.c
-> @@ -287,6 +287,22 @@ static void meson_set_max_rd_req_size(struct meson_pcie *mp, int size)
->  	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
->  }
->  
-> +static void meson_set_l0s_exit_latency(struct meson_pcie *mp)
-> +{
-> +	struct dw_pcie *pci = &mp->pci;
-> +	u8 offset = dw_pcie_get_pcie_cap(pci);
-> +	u32 val;
-> +
-> +	dw_pcie_dbi_ro_wr_en(pci);
-> +
-> +	/* 2us to 4us: 255 FTS take 2us at 5 GT/s */
-> +	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_LNKCAP);
-> +	FIELD_MODIFY(PCI_EXP_LNKCAP_L0SEL, &val, 0x6);
-> +	dw_pcie_writel_dbi(pci, offset + PCI_EXP_LNKCAP, val);
-> +
-> +	dw_pcie_dbi_ro_wr_dis(pci);
-> +}
-> +
->  static int meson_pcie_start_link(struct dw_pcie *pci)
->  {
->  	struct meson_pcie *mp = to_meson_pcie(pci);
-> @@ -346,6 +362,7 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
->  	pp->bridge->ops = &meson_pci_ops;
->  
->  	meson_set_max_rd_req_size(mp, MAX_READ_REQ_SIZE);
-> +	meson_set_l0s_exit_latency(mp);
->  
->  	return 0;
->  }
-> @@ -373,6 +390,9 @@ static int meson_pcie_probe(struct platform_device *pdev)
->  	pci = &mp->pci;
->  	pci->dev = dev;
->  	pci->ops = &dw_pcie_ops;
-> +	/* With the default N_FTS of 44 the link can drop with L0s and L1 on */
-> +	pci->n_fts[0] = 255; /* Gen1 */
-> +	pci->n_fts[1] = 255; /* Gen2 */
->  	pci->pp.ops = &meson_pcie_host_ops;
->  	pci->num_lanes = 1;
->  
->
-> ---
-> base-commit: 42afe1f0e3020f9235be74e308c649a25470ac51
-> change-id: 20261219-b4-pci-meson-n-fts-b9ea367e8569
->
-> Best regards,
+What I did check:
+- A userspace model built from the unchanged function body with ASan
+  reports a read before the start of the buffer for payloads of 0, 2, 3
+  and 20 bytes, and none with this patch. Buffers that end with an EOI
+  marker, with or without trailing bytes, give the same result before
+  and after.
+- Compile-tested on arm64 with COMPILE_TEST and W=1.
+
+Found and fixed with the help of an LLM (Claude) while reading how media
+drivers use the OUTPUT buffers they get from userspace. I went through
+the code and the results myself before sending.
+
+ drivers/media/platform/chips-media/coda/coda-jpeg.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/platform/chips-media/coda/coda-jpeg.c b/drivers/media/platform/chips-media/coda/coda-jpeg.c
+index 835225383aa1..9d97f8bcd43e 100644
+--- a/drivers/media/platform/chips-media/coda/coda-jpeg.c
++++ b/drivers/media/platform/chips-media/coda/coda-jpeg.c
+@@ -244,13 +244,17 @@ bool coda_jpeg_check_buffer(struct coda_ctx *ctx, struct vb2_buffer *vb)
+ 	u16 soi, eoi;
+ 	int len, i;
+ 
++	len = vb2_get_plane_payload(vb, 0);
++	/* The buffer must at least hold the SOI and EOI markers */
++	if (len < 4)
++		return false;
++
+ 	soi = be16_to_cpup((__be16 *)vaddr);
+ 	if (soi != SOI_MARKER)
+ 		return false;
+ 
+-	len = vb2_get_plane_payload(vb, 0);
+ 	vaddr += len - 2;
+-	for (i = 0; i < 32; i++) {
++	for (i = 0; i < 32 && i <= len - 4; i++) {
+ 		eoi = be16_to_cpup((__be16 *)(vaddr - i));
+ 		if (eoi == EOI_MARKER) {
+ 			if (i > 0)
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+-- 
+2.34.1
 
