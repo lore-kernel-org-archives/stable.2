@@ -1,84 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797872347;
-	b=HiDVEMe602pY242hOZvoOO0CyZfOPnf/GQkBpCVju6pSbJtXmc5w01RwZxsRPtvxZmxW
-	 XbjiVnxV9yXvC68oUtKUobrxb7LURK5VZXM5wmeU011Ozew1RhovFISuibaQgLcJTaGQI
-	 ngkN0LA387PM59dFNp5lnCiuPxf49Loy7i3UzR+HXinrsMgTqkZqOWDzgo8xnykMrzu3t
-	 kTeCjPQEWe4403s+vIUtojpPG9CjqdCP55aU1Ypky792CAPN60FfOYwC45C8VJJWqlOhi
-	 t4/kpfdWR+RvvPQJ9KoiEPp0CcRvs9eu3Rv4EGfCcIYztE70zxbqM9ZR1fz16yrzQ9w==
+	t=1797872348;
+	b=LWXcpppif10clMbrPGkApPmDCxBpKZzaGRvPvy04GvyQODS+8I3Njrx84VxcEoSkKXOl
+	 WcT07ez8W37Vzb7pljVTHnqVh3QFMC6VhFbSKrEV2B+eCwFkMWcQjdjtR9JKDMP+MnY2v
+	 NCFqpasIVr/P+c6mJypNORMFe4oC4Uxs0wtJH1+f7VcIX4Y4Lxa8gESmh61LjSZ3Hhmmn
+	 Ppzs1fhVEYye0ikl2hcI6HRnfJY5HOyJaBzHJRrBr3/heXguG6SAc7Pwowe87NNr4YplB
+	 ZH6nrRoGPDC9fvLE9GR1ZmieenJtZ8LdGwEs1Yt0azKjwC2WxQNfpxSqeynf+qItoaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797872347;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
-	 Date:Message-ID;
-	bh=Z1zKEBL/WzX/gPKS1s0R2V6MTXLKY5PlhWzqAzwHdbo=;
-	b=3rnpx3rhTjGcykpWc+E2MfHsnSFwBXJEiCoIekrAOtyNmhXJg8o20S3E2TSwgMDFGAN4
-	 3KaN9GDqJDIcAzUAxvX/7mw+RKv+dPFY+gPdvkkPnbVv6cynaTjXN7PJNoawoXW+o0fPC
-	 dsNJgzXOimMd9pP8KPmeqRn4//zT1bkfE+vcIPQgp3hVFcqZQy3VyzfurNkZAvgVwsZse
-	 kHNU/M0esjxWJyaosmuydsBL9ZEPnYhHhdaAgZzNOILIvJJ5pCCssuKoDkzmQs2x+9/Gq
-	 5y/PRBNuNOvnLkay4N1v5hDiUWCj7US/xZ29EorsGZlJg/CCp8AGwnHjgOl5CDk5CEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797872348;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=hSx4oY7NBhZX4+/AlOlAtrfKxP2VeFrcrPnqQxfWSjw=;
+	b=eGU++ayHYOdykH2EywNfc4BuoU1e5tQ+Sb4yqcEmZ5C4AqdxY9KNe5EdsnjLOeAoKoVF
+	 /sgbqiiwcTVMFuw6ktcFkVM8YDO0LaQdnAN8aLzebtowTVFIlI0AlxLpHRWvBAWuMh7mz
+	 GmlTFqBpMCr9rOlgyMAvqcj+j0X29slSVcZig7Q4mByPfhAihru5aOmETzg5KW2aUWNXN
+	 Hq+ZER8YdJjtGeOQaFuVnmxj4+mO072YxhgctOhY/lnp3A6dMotj/m9qHZJClHdt4Zj+M
+	 UlsxQJJhGnExwk4EW7gtz+jyWA3mODcZyeCr64xkyc7ZifVjiWyNI/R98u+om4CdKXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernelci.org;
-	spf=pass smtp.mailfrom=kernelci.org;
-	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b="Ub0rVy/9";
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRVR2poF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6895606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:59:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6895606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF666606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:59:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=Ub0rVy/9
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38abd922fc3so1913166eec.0
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 08:59:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernelci.org; s=google; t=1797872346; x=1798477146; darn=vger.kernel.org;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Z1zKEBL/WzX/gPKS1s0R2V6MTXLKY5PlhWzqAzwHdbo=;
-        b=Ub0rVy/9IaZ5t/lXgTnknjRNQElAKEgXO0+aKpagi1/ncD1w0NpkLbdsFqy2+UCbFX
-         roZ1eV0/C8Mvb+QSpMkoYcINxl+D0REDfsWMBNOO3HwW5FOk080lwfu5jwID7eTF9WMO
-         nCtEvQdpslhik3VPnwxhYiTQY+mHn29sr2HjCdLdO28opOx/+R3YFTi9RDfYxAPzqeZ+
-         pUTPt4V3qcsuMAZ3oMAG9V8BeGPYec34rCMek3ZKFjs6Bs/fxYVsSilUm4OcqvxSHeF/
-         IEPqP8qyVClILfpduRgscTdjLxnbo5x05heZX5SUs7W21lAl3SVHVI3WE5kDfcHFiizz
-         1npg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797872346; x=1798477146;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Z1zKEBL/WzX/gPKS1s0R2V6MTXLKY5PlhWzqAzwHdbo=;
-        b=wUuvTusdNrlRgE8PbfyCNP0eFqMGWbcpwSKNoXdh3PJ3rwRzop3WHqVVISyrr6wp8W
-         qCgwFZ4z1kiXHQfZnO/6H3/rJ3Gk8nLXDhs4oy9Ze4OduxMjOI5WaE6RCctCkIxdBYtv
-         diq3W5bzXou2G0NPGmvgK7cc/MaygwQLyTl9N12y7g7xjmq6nHy3076EdzclSDKCFNjW
-         U0WDxU1p5bsYPbGDBE1EPINrLG9BFn8SLLPZg14ppyyAPMap+gv2YtG0qbi3kpE84q9H
-         M2WbhCTylDomd8paPMm0q085a2smw2OBPB94/iNVfZWr3yeiju3jV3/KKNOOYqXRAlgZ
-         VesQ==
-X-Gm-Message-State: AB4q+uFsyV+5egyH5Jvr0i/QqB5QusS+oxlSoK6cSc+7P3xpgs6QCZOL
-	gKBZ+uo9r6ouoAM96kQ5FIRu+nAA/O1g21pHLOj3YHJYC5dSgIWFMMT+rZnIqR9c5TU=
-X-Gm-Gg: AZFdTZeE7gE1jTmbsH3T7qVk+9SUPChDB05lrT0KeigHL9OLTDYNsBZdc+IskJXyNJz
-	IdqwkmLv0RQ/wjYaYjs3XGeh5nUpJI3/ZUJpQAgEqanVYTW3L1TGx2pKJHLjIPR0kq5aA+V2g1a
-	IwMXO21XROJyUzGggeZtjKF+YibBfR+VDaXM9EhF2i/DFIAQVU1axnCZPQ2Aoip/w8SwJ0SLJXg
-	r3PEO6H+2tMC7QKpOef0GLMh0IopxCRJT5+ohlkB38uDA1ySDeAku44FQlD3Ort0wp0q5kWPZEu
-	dVIRqS+07S0r50LXRPuoA6P5JrlB6sA4Twj/Fx0rnfvIQbjDBAsyehqpvHZT3WRdKGIIYyZhdow
-	pe8dwYK4tEEYFXdH8WHJNoV0i5knOnA6ggaFMcgFXWmZR/DPvI03AgYPjDupt3m1HoOJyx6GZhL
-	dIgw039hn8Ejx3IAsGOe1I7FCeyuO8QpSCCP5XCr8C0iru+26SIqAXDm0yHVXZMiw8+Bft4MKoA
-	LdFue5NyiXjfC4wd0p1vlNPiKtkJypscYFCutVNmOoXzqcTMtrmVW44FWBqE6zl1rv4D1VFUFAF
-	CTVI2l6czm/Zf5bAsGeG20ZR3Wtap/I0z+G9S+G02mU=
-X-Received: by 2002:a05:7300:72c3:b0:38a:3d57:ac0 with SMTP id 5a478bee46e88-38a99c8bdbfmr10463634eec.0.1797872345572;
-        Mon, 21 Dec 2026 08:59:05 -0800 (PST)
-Received: from 9d4d863af3b0 ([20.38.40.137])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a300527sm27889979eec.6.2026.12.21.08.59.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:59:05 -0800 (PST)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRVR2poF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBE511F000DB;
+	Mon, 21 Dec 2026 16:59:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797872347;
+	bh=hSx4oY7NBhZX4+/AlOlAtrfKxP2VeFrcrPnqQxfWSjw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ZRVR2poF1bXwf5H7qAucyamA94Cy4xDnOfiNer2rYjNKKZVrEb9s74lvzYm+nZHby
+	 twd9YTWBJN7ONuhFuQMWzxsdyz1qwa7W+yw/1+mOky2ak5q9SMFrh8i80AQMVCXO+X
+	 EsmqIWNTYGlb6bmbWbKfOEQhNZqLiaFfOxyts8T1KGc5JiuRotSq0EoLqOxTaEwtvd
+	 dhKKNuo3w363IhFPJROyV8GBQEzIyp4uTkhCG4PnpkluPr71Xez8upEwiIQd7Xbbxy
+	 m+hAfTF72aLiW6XBlj4znzIqu1WrtyazvOzWuDBZrXuXV4akVRIOmKglKFksRWW0+I
+	 eEKwc6bbptOfw==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Claudio Imbrenda <imbrenda@linux.ibm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Janosch Frank <frankja@linux.ibm.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] KVM: s390: Fix noinstr for sie64a()
+Date: Mon, 21 Dec 2026 11:59:05 -0500
+Message-ID: <20261221165654.285064-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026122029-frigidly-snort-42e1@gregkh>
+References: <2026122029-frigidly-snort-42e1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,62 +61,106 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: 
- =?utf-8?b?W1JFR1JFU1NJT05dIHN0YWJsZS1yYy9saW51eC02LjYueTogKGJ1aWxkKWltcGxp?=
- =?utf-8?b?Y2l0IGRlY2xhcmF0aW9uIG9mIGZ1bmN0aW9uIOKAmGlzX3NpZ25lZF9pbW0xNA==?=
- =?utf-8?b?4oCZOyBkaWQgeW91IG1lYW4g4oCYaS4uLg==?=
-From: KernelCI bot <bot@kernelci.org>
-To: kernelci-results@groups.io
+
+From: Claudio Imbrenda <imbrenda@linux.ibm.com>
+
+[ Upstream commit 98fdfb5130f70a143a59f6f9c674e8901062c746 ]
+
+The sie64a() wrapper for __sie64a() converts the virtual address of the
+state description to a physical address using virt_to_phys(), and is
+called by kvm_s390_enter_exit_sie(), which is marked noinstr.
+
+But virt_to_phys() is not inline, is not marked noinstr, and calls
+common code that is not marked noinstr.
+
+Fix by passing the physical address to kvm_s390_enter_exit_sie() as
+parameter, so it can be evaluated with instrumentation.
+
+The wrapper is now useless and can be removed, since __sie64a() is now
+called directly.
+
+Fixes: 57d88f02eb44 ("KVM: s390: Rework guest entry logic")
 Cc: stable@vger.kernel.org
-Reply-To: kernelci@lists.linux.dev
-Date: Mon, 21 Dec 2026 16:59:05 -0000
-Message-ID: <179787234430.587261.15330350814110350230@kernelci.org>
-
-Cc from: regression/stable-rc.yaml
-
-New build issue found on stable-rc/linux-6.6.y:
-
+Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
+Signed-off-by: Janosch Frank <frankja@linux.ibm.com>
+[ sashal: Adjusted the patch to match the file layout before the upstream reorganization. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-implicit declaration of function ‘is_signed_imm14’; did you mean ‘is_signed_imm12’? [-Wimplicit-function-declaration] in arch/loongarch/net/bpf_jit.o (arch/loongarch/net/bpf_jit.c) [logspec:kbuild,kbuild.compiler.error]
----
+ arch/s390/include/asm/kvm_host.h | 7 +------
+ arch/s390/kvm/kvm-s390.c         | 7 ++++---
+ arch/s390/kvm/vsie.c             | 3 ++-
+ 3 files changed, 7 insertions(+), 10 deletions(-)
 
-Log excerpt:
-=====================================================
-/tmp/kci/linux/arch/loongarch/net/bpf_jit.c:915:36: error: implicit declaration of function ‘is_signed_imm14’; did you mean ‘is_signed_imm12’? [-Wimplicit-function-declaration]
-  915 |                         } else if (is_signed_imm14(off)) {
-      |                                    ^~~~~~~~~~~~~~~
-      |                                    is_signed_imm12
+diff --git a/arch/s390/include/asm/kvm_host.h b/arch/s390/include/asm/kvm_host.h
+index c2ba3d4398c53..c87e938f4df89 100644
+--- a/arch/s390/include/asm/kvm_host.h
++++ b/arch/s390/include/asm/kvm_host.h
+@@ -706,17 +706,12 @@ void kvm_arch_crypto_set_masks(struct kvm *kvm, unsigned long *apm,
+ int __sie64a(phys_addr_t sie_block_phys, struct kvm_s390_sie_block *sie_block, u64 *rsa,
+ 	     unsigned long gasce);
+ 
+-static inline int sie64a(struct kvm_s390_sie_block *sie_block, u64 *rsa, unsigned long gasce)
+-{
+-	return __sie64a(virt_to_phys(sie_block), sie_block, rsa, gasce);
+-}
+-
+ extern char sie_exit;
+ 
+ bool kvm_s390_pv_is_protected(struct kvm *kvm);
+ bool kvm_s390_pv_cpu_is_protected(struct kvm_vcpu *vcpu);
+ 
+-extern int kvm_s390_enter_exit_sie(struct kvm_s390_sie_block *scb,
++extern int kvm_s390_enter_exit_sie(phys_addr_t sie_block_phys, struct kvm_s390_sie_block *scb,
+ 				   u64 *gprs, unsigned long gasce);
+ 
+ extern int kvm_s390_gisc_register(struct kvm *kvm, u32 gisc);
+diff --git a/arch/s390/kvm/kvm-s390.c b/arch/s390/kvm/kvm-s390.c
+index ed08e2f3a8ec5..a5edf751a10dd 100644
+--- a/arch/s390/kvm/kvm-s390.c
++++ b/arch/s390/kvm/kvm-s390.c
+@@ -5066,7 +5066,7 @@ static int vcpu_post_run(struct kvm_vcpu *vcpu, int exit_reason)
+ 	return vcpu_post_run_handle_fault(vcpu);
+ }
+ 
+-int noinstr kvm_s390_enter_exit_sie(struct kvm_s390_sie_block *scb,
++int noinstr kvm_s390_enter_exit_sie(phys_addr_t sie_block_phys, struct kvm_s390_sie_block *scb,
+ 				    u64 *gprs, unsigned long gasce)
+ {
+ 	int ret;
+@@ -5082,7 +5082,7 @@ int noinstr kvm_s390_enter_exit_sie(struct kvm_s390_sie_block *scb,
+ 	 * use the low-level arch_local_irq_*() helpers to enable/disable IRQs.
+ 	 */
+ 	arch_local_irq_enable();
+-	ret = sie64a(scb, gprs, gasce);
++	ret = __sie64a(sie_block_phys, scb, gprs, gasce);
+ 	arch_local_irq_disable();
+ 
+ 	guest_state_exit_irqoff();
+@@ -5123,7 +5123,8 @@ static int __vcpu_run(struct kvm_vcpu *vcpu)
+ 		guest_timing_enter_irqoff();
+ 		__disable_cpu_timer_accounting(vcpu);
+ 
+-		exit_reason = kvm_s390_enter_exit_sie(vcpu->arch.sie_block,
++		exit_reason = kvm_s390_enter_exit_sie(virt_to_phys(vcpu->arch.sie_block),
++						      vcpu->arch.sie_block,
+ 						      vcpu->run->s.regs.gprs,
+ 						      vcpu->arch.gmap->asce);
+ 
+diff --git a/arch/s390/kvm/vsie.c b/arch/s390/kvm/vsie.c
+index 56e82253bb7df..c408057b1e17e 100644
+--- a/arch/s390/kvm/vsie.c
++++ b/arch/s390/kvm/vsie.c
+@@ -1183,7 +1183,8 @@ static int do_vsie_run(struct kvm_vcpu *vcpu, struct vsie_page *vsie_page)
+ 	if (!kvm_s390_vcpu_sie_inhibited(vcpu)) {
+ 		local_irq_disable();
+ 		guest_timing_enter_irqoff();
+-		rc = kvm_s390_enter_exit_sie(scb_s, vcpu->run->s.regs.gprs, vsie_page->gmap->asce);
++		rc = kvm_s390_enter_exit_sie(virt_to_phys(scb_s), scb_s,
++					     vcpu->run->s.regs.gprs, vsie_page->gmap->asce);
+ 		guest_timing_exit_irqoff();
+ 		local_irq_enable();
+ 	}
+-- 
+2.53.0
 
-=====================================================
-
-When fixing this issue, please attribute this report according to the
-patch submission rules:
-
-Reported-by: kernelci.org bot <bot@kernelci.org>
-
-For complete logs and details about the environment used, see the issue
-on the KernelCI dashboard:
-
-- dashboard: https://d.kernelci.org/i/maestro:e004fd0f4cdc91cb05e47c4d1c35dc558a4e8a17
-- giturl: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
-- commit HEAD:  a6d57f8f6c3992ee0ae71658f9a5e2311bd40410
-
-# Builds where the incident occurred:
-
-## defconfig on (loongarch):
-- compiler: gcc-14
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b29376cc296ef0aaa8855f3
-
-## defconfig on (loongarch):
-- compiler: gcc-15
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b293771c296ef0aaa8855f6
-
-#kernelci issue maestro:e004fd0f4cdc91cb05e47c4d1c35dc558a4e8a17
-
---
-This is an experimental report format. Please send feedback in!
-Talk to us at kernelci@lists.linux.dev
-
-Made with love by the KernelCI team - https://kernelci.org
