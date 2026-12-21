@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875224;
-	b=FddnoNMvmX6efLb1UKQpew0hLHT/xM5vPBonkHJ+vAcV1cNsATZubgCKnhZ1/JF5r3de
-	 KUM+t7qi5kqXYALfneXht7ecgneGuGOAIN3H78Cuo/W9V5S2YcqLfnGATt9BOBgmucUad
-	 fPPDJNAy1t9jYO+o3Ag3q0PQXt2e/2/rvQcO38RRB71AfjVDyQzov8a/im6dImbKAMHCb
-	 7QYC/DPGTPJ68s+sFZoi/LWBMEfVfwIv90381j1Q8XPnOReMOvvWVL127aCGWCVwzofd5
-	 Yr1tTyiGF9iukhM85A35MP00xW5dTBx8aXLMWJec+dUEyvSQe/cIVOiYGBMmcK83qvQ==
+	t=1797875226;
+	b=UYsnBPuzea4RTU7nsw7mznpr7A/GpFKDvQctKtry8hWebafN34Z8UYRNY43vJ92Ff77s
+	 zWAqjvS2HBixwb5EIEfMQX1OabMgqd5y7epXmx7U4WQWUmdeEr+e19eYvULlye/eVU1hi
+	 sdcawvt1klQ1QzQ+rWVzETj1hBKcbxCTSvwvVIgVAgBZVaGuUl2lsRqVUSc4KYjDz9UXg
+	 zMWd6Wg/vpIcAZMMyLqK0PtfOiZP2mpxSi0D/5Itl1vH9ZhERLZhKJxVpgVvJMvoYN4Fa
+	 gFR5VbSBwQxUq/4iZGhFV+9ZMFHliNrc2x77MUj2pDi6YHphSB8GpFN4wsKHAO8l09w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875226;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=JhEyY6IT1rjfg9Gug2YwHCbi9/4PZeyfsh6z+hYTwL8=;
-	b=IL89n1ydaG+V6ommWC1ZfT2Cyzyw2FO11/7lwaHPCRanAKw/cetESwuyS/WGcOO3nyoW
-	 swWm11Y+pG7WSlRnx22EFuCg1oJACMn2gHf/iJOmEDTXJJ9t0Lfdh2JYGs8/jNmQLBqOS
-	 WgXJjgioA3ZNV6FChqhy95dOrUnzdBZRIJsFkn0B2j90vzdomcSJRZDlm70WMIecH+FlG
-	 xNXc9GiKrorJy7Rr8OYk8qbtWIS9iqZ8kO0ig5RmUw6c+S/f42cy8M0Qg+6UGX2Q+RMoR
-	 7wi/m430ru4FIp6V7TtFEeJYzM3WExowWnVKAxD19MV+h4DjaBTrWiNWncl86gTJrWw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=yi34bLEqZ9VEpWziCZr54ZDQKw5lMN0oZtYXXsVi8Rk=;
+	b=WCUbgyM5mvA2a0Do9ISKyXaXp/V2ZEY/IP2UuIsxeLjT13XHfITdwqM6Gf464lNI/Kvw
+	 xS+xkUIcHsGG24owAS3bb7X6s9Ud2X5SjqJOPhbQlPJxzEPspMcwC/dDnprWo8zmhG1D/
+	 8GAfNNnJeee/8cHhFJsqRJ3qBgvm1Bo36EYuG2z9/kO3oOmbul/eMttY6hMNMUSqlmp1h
+	 FV7/Opy4lFlaLl36JTCV3cUh62LWnaXLF4JXanHq2JMOuC/0hsWKCMxlpl7nSDBten/Up
+	 UqRVBDU4d/a+vyKmjzf8HMOSoEbCAOUqICtVpBKADl+MBPAWIIyTc9IbrM7z+OeNEQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTt4kTIZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSksEdjd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87D160D1464;
-	Mon, 21 Dec 2026 17:47:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5AFB619074A;
+	Mon, 21 Dec 2026 17:47:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTt4kTIZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47D681F008B4;
-	Mon, 21 Dec 2026 17:47:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSksEdjd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51DA91F00ACA;
+	Mon, 21 Dec 2026 17:47:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875224;
-	bh=JhEyY6IT1rjfg9Gug2YwHCbi9/4PZeyfsh6z+hYTwL8=;
+	s=k20260515; t=1797875226;
+	bh=yi34bLEqZ9VEpWziCZr54ZDQKw5lMN0oZtYXXsVi8Rk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KTt4kTIZRax6vP06EN5u1zWRjf6hUwMV57Seh2V42H4wMT6Clly1sKrH0CXxv6L0M
-	 0Bv42cC5H7GgkpdA+YtWMQQR164z/eGYhjf8/k9Y8w9aY7ZuiIeRk6dj871LQs+IDL
-	 MvysqNVTkUvlrd4G3E5ZP5aEQpgXKhV5KCFtDcEeuAVcZEgOXiiC0viei6Zdy5CWMX
-	 c0wVZBY9ZwIM7t0sKQtzVQ3vjeccBmDA0RcHTEJpyD9BxdIj866IQVO7sQAVL6Cwpi
-	 fmtb2dbp4wJ4TQ7hs4nTS28l85uLlb7EkH8rm8sgpcOpEjIfweMpdeNuSBiHt4zXkc
-	 jTdHQdtsKzsnQ==
+	b=bSksEdjdc3IulYdejmmQV3uRcgv+exwvSy5oFfUKgFdgaIvapW+MaRNeqKV2/NusQ
+	 6Hu9cAHlwGJxalvgKk8jQPele9g29pngL+OGruEqZpi8NvU7cu3MVZshCuvnXNhl6o
+	 7B+4PQMdQoInk8GbiTr92I6rTskrxNdMGDsN4EAoPfPWg9vFYeGlq3yfvgqDufyof6
+	 RD2md7sDSFO36kynym10Y9wZ2JNjm9a6TrqPSSXFOCWhpQTaDm4szGmlNH+3OD+REX
+	 2BcbTx5YwU6qYb4HqRYaFkkw87t16vE0gR3AHJNrJ7mI5PsX7km4z7AIWflak8hApW
+	 3oBbPgOCBE9YA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Nigel Kirkland <nkirkland2304@gmail.com>,
-	"Ewan D. Milne" <emilne@redhat.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+Cc: =?UTF-8?q?Mert=20Erdo=C4=9Fan?= <mrterdo75@gmail.com>,
+	=?UTF-8?q?Ege=20Kundak=C3=A7=C4=B1o=C4=9Flu?= <egekun67@gmail.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	james.smart@broadcom.com,
-	dick.kennedy@broadcom.com,
-	jejb@linux.ibm.com,
-	martin.petersen@oracle.com,
-	linux-scsi@vger.kernel.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] scsi: lpfc: Early return out of lpfc_els_abort() when HBA_SETUP flag is not set
-Date: Mon, 21 Dec 2026 12:07:02 -0500
-Message-ID: <20261221171316.1184659-1107-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: hp-wmi: Add Victus 16-e0xxx board 88EE support
+Date: Mon, 21 Dec 2026 12:07:03 -0500
+Message-ID: <20261221171316.1184659-1108-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,212 +66,215 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Nigel Kirkland <nkirkland2304@gmail.com>
+From: Mert Erdoğan <mrterdo75@gmail.com>
 
-[ Upstream commit 86866706d0a9bf0dc4261b6b05b7ec42459e5931 ]
+[ Upstream commit ae4710d689c86029f6bea51fc444616c266190ce ]
 
-It is possible that a dev_loss_tmo callback fires during an HBA reset.
-The ELS pring structure is cleared by the HBA reset path and the
-dev_loss_tmo callback executing lpfc_els_abort() could be using a stale
-ELS pring pointer. To significantly reduce exposure, check if HBA_SETUP
-flag is set before proceeding to use the ELS pring pointer in
-lpfc_els_abort(). There is no point to issue aborts when the SLI port is
-not setup anyways.
+The HP Victus 16-e0xxx (board 88EE) is not in any of the Omen or Victus
+board lists, so it falls back to the generic thermal profile handling
+and the GPU cTGP offset is never enabled.
 
-Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
-Reveiwed-by: Ewan D. Milne <emilne@redhat.com>
-Tested-by: Ewan D. Milne <emilne@redhat.com>
-Link: https://patch.msgid.link/20261013001648.62289-3-nkirkland2304@gmail.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Its firmware handles HPWMI_SET_PERFORMANCE_MODE like the 8A26 one: the
+mode is stored in the EC register at offset 0x95, which is what the
+Victus path reads back, and cTGP is enabled in performance mode. Add
+88EE to victus_thermal_profile_boards and update the comment above the
+list, which only mentioned the Victus 16-d.
+
+Tested-by: Ege Kundakçıoğlu <egekun67@gmail.com>
+Assisted-by: claude-opus-5-5
+Signed-off-by: Mert Erdoğan <mrterdo75@gmail.com>
+Link: https://patch.msgid.link/20261015-hp-wmi-victus-8a26-v2-2-3a9e40e00e64@gmail.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.6 (YES). It adds a 5-line early
-return that greatly reduces, but does not fully close, a real use-after-
-free window in lpfc during HBA reset. It applies cleanly here and is low
-risk.
+I recommend **YES** for 7.3.6. The commit adds the DMI board name "88EE"
+(HP Victus 16-e0xxx) to `victus_thermal_profile_boards` in hp-wmi. It is
+a quirk/ID addition to a code path that already exists in this tree. It
+is not a crash fix.
+
+It does not apply cleanly here. Its context includes the "8A26" line
+from its sibling patch 42ae226dee4e5, which this tree lacks. Either pick
+that sibling first (also a one-line board addition, and then both apply
+cleanly) or apply this one with reduced context (`git apply -C1`
+succeeds).
 
 ## Phase 1: Commit message
-- **1.1 Subject:** The subsystem is `scsi: lpfc`. The verb is "Early
-  return", which is a guard against touching a stale `pring`, i.e. a
-  hidden race/UAF fix.
-- **1.2 Tags:**
-  - Author: Nigel Kirkland (Broadcom lpfc team). Committed by Martin K.
-    Petersen, the SCSI maintainer.
-  - Tested-by: Ewan D. Milne (Red Hat). There is also a misspelled
-    "Reveiwed-by" from the same person.
-  - Link points to v6 patch 2/8 of the "Update lpfc to revision
-    15.0.0.1" series.
-  - No Reported-by, no syzbot.
-- **1.3 Body:** A `dev_loss_tmo` callback can fire during an HBA reset.
-  The reset path clears the ELS `pring`, so `lpfc_els_abort()` can end
-  up using a stale `pring` pointer. The author says the change
-  "significantly reduces exposure", so it narrows the race rather than
-  closing it.
-- **1.4 Hidden fix?** Yes. This is a UAF mitigation.
 
-## Phase 2: Diff analysis
-- **2.1 Scope:** One file, `drivers/scsi/lpfc/lpfc_nportdisc.c`, +5/-0,
-  in `lpfc_els_abort()` only.
-- **2.2 Behaviour:**
-  - Before: the function went straight to `lpfc_phba_elsring()`. It only
-    bailed if `pring` was NULL.
-  - After: on SLI4, it returns immediately if `HBA_SETUP` is clear.
-- **2.3 Mechanism:** This is a race/UAF fix. In this tree,
-  `lpfc_sli_brdrestart_s4()` runs `clear_bit(HBA_SETUP)`, then
-  `lpfc_sli4_queue_unset()`, which calls `lpfc_wq_destroy()`. That
-  function frees the ring (`kfree(wq->pring)`, `lpfc_sli.c:17899`).
-  After that, `lpfc_sli4_queue_destroy()` frees `els_wq`. A caller that
-  reads `pring` and then takes `pring->ring_lock` could touch freed
-  memory. Because `HBA_SETUP` is cleared *before* the teardown, checking
-  it first closes most of that window.
-- **2.4 Quality:** Trivially correct and self-contained. The same check
-  (`sli_rev == LPFC_SLI_REV4 && !test_bit(HBA_SETUP, ...)`) is already
-  used in `lpfc_dev_loss_tmo_callbk()` (`lpfc_hbadisc.c:186-187`) in
-  this tree.
-  - Regression risk is minimal. While `HBA_SETUP` is clear, the reset or
-    teardown path flushes the rings itself, so skipping software aborts
-    there loses nothing.
-  - `HBA_SETUP` is set at the end of `lpfc_sli4_hba_setup()`
-    (`lpfc_sli.c:9131`), after `init_link` is issued. Skipping ELS
-    aborts in that tiny window is harmless.
+- **1.1** Subsystem `platform/x86: hp-wmi`. Verb "Add". It routes board
+  88EE to the Victus thermal-profile path so performance mode enables
+  the GPU's configurable power-limit offset (cTGP).
+- **1.2** Tags:
+  - Tested-by: Ege Kundakçıoğlu (the 88EE owner).
+  - Reviewed-by and Signed-off-by: Ilpo Järvinen, the pdx86 maintainer.
+  - Link: patch.msgid.link/20261015-hp-wmi-victus-8a26-v2-2-….
+  - No Fixes:, no Reported-by:, no Cc: stable.
+- **1.3** Without the patch, 88EE falls back to the generic thermal
+  profile. The Victus performance-mode WMI call
+  (`HPWMI_SET_PERFORMANCE_MODE`) is never sent, so cTGP stays off. The
+  firmware stores the mode in EC register 0x95, which is the register
+  the Victus path reads back.
+- **1.4** This is hardware enablement in the form of a board quirk. The
+  user-visible effect is that performance mode loses GPU power.
+
+## Phase 2: Diff
+
+- **2.1** One file, +2/−1: one comment line and one array entry. Scope
+  is one array.
+- **2.2** `is_victus_thermal_profile()` now matches 88EE. Two things
+  change for that board:
+  - `thermal_profile_setup()` registers `platform_profile_victus_ops`.
+  - `hp_wmi_init()` registers the power-source event handler, which re-
+    applies the profile when AC is plugged back in.
+- **2.3** Category: hardware quirk / board-ID table entry.
+- **2.4** The change is obviously correct and only affects machines
+  whose DMI board name is 88EE. One residual risk: if EC 0x95 held an
+  unknown value, `platform_profile_victus_get_ec()` would return
+  -EOPNOTSUPP and no platform profile would be registered. The cover
+  letter says 0x95 was checked on 88EE and follows the selected profile.
 
 ## Phase 3: Git history
-- **3.1 Blame:** The `pring` lookup and NULL check date from 2017
-  (895427bd012ce5, 7c9fdfb7000715, 1234a6d54fed8a). The exposure is
+
+- **3.1** The list in 7.3.6 is {"88F8", "8A25"}. The Victus path is
   long-standing and present in this tree.
-- **3.2 Fixes: tag:** None.
-- **3.3 File history:** This is patch 2/8 of a series. The other patches
-  touch different code. The patch applies standalone, and no lpfc
-  changes landed between v7.3 and v7.3.6.
-- **3.4 Author:** Broadcom lpfc developer who posted the v4–v6 series.
-- **3.5 Dependencies:** None. `HBA_SETUP` and the bitmap `hba_flag` with
-  `test_bit` both exist here.
+- **3.2** No Fixes: tag to follow.
+- **3.3** This is patch 2/2. Patch 1/2 is 42ae226dee4e5 (adds 8A26) and
+  is not in this tree. Functionally the patches are independent; the
+  only link is diff context. Later upstream hp-wmi commits
+  (e931e54edb0fa, 4dd10fbbeb9c3) are unrelated, and no follow-up fix
+  mentions 88EE.
+- **3.4** The author is an occasional contributor; the maintainer
+  reviewed and applied the patch.
+- **3.5** No code dependency, only the context line.
 
 ## Phase 4: Mailing list
-- **4.1 Thread:** `b4 dig -a` shows the series went v1 → v6. The applied
-  version is v6.
-  - On v6 patch 2/8, the Sashiko bot flagged that the lockless check
-    still leaves a TOCTOU race.
-  - The author replied that these findings are preexisting flaws, and
-    that the set "contains important fixes that address real world
-    crashes. In some cases the window is significantly narrowed… The
-    changes have undergone many months of extensive testing."
-  - No NAK. MKP applied it to 7.4/scsi-queue.
-- **4.2 Reviewers:** The SCSI maintainer applied it, and Red Hat tested
-  it.
-- **4.3 Bug report:** No public report is linked. The real-world crash
-  claim comes from the author's cover-letter reply.
-- **4.4 Series:** The other patches are independent fixes. This one does
-  not need them.
-- **4.5 Stable discussion:** A lei search found nothing.
 
-## Phase 5: Semantic analysis
-- **Callers:** `lpfc_els_abort()` has about 16 callers. They include
-  `lpfc_cleanup_node()` (reached from the node release and dev-loss
-  paths), the discovery timeout handler, and many state-machine handlers
-  in `lpfc_nportdisc.c`.
-- **Reachability:** The race needs an HBA reset concurrent with node
-  cleanup or `dev_loss_tmo`. That happens through firmware errors, link
-  resets, or admin resets, on a fabric with remote ports going away.
+- **4.1** `b4 dig -a` finds v1 standalone (2026-10-10), then v2 2/2
+  (2026-10-15). The applied version is v2.
+- The cover letter gives nvidia-smi numbers for 88EE (RTX 3060):
+  performance mode goes from 80 W unpatched to 95 W patched. It also
+  confirms EC 0x95 follows the profile. Before the patch, users relied
+  on an acpi_call workaround.
+- There were no objections. Ilpo's b4-ty reply says it went to review-
+  ilpo-next, and it is in platform-drivers-x86-v7.4-1.
+- **4.2** Hans de Goede, Ilpo, platform-driver-x86 and LKML were all on
+  the patch.
+- **4.3** No bug report; the tester owns the hardware.
+- **4.4** The series is the 8A26 and 88EE board additions.
+- **4.5** No stable discussion of this patch. A related 88EE mute-LED
+  realtek quirk went to the 6.12 and 6.18 stable queues (2026-09-17), so
+  this machine has stable users.
 
-## Phase 6: This tree (v7.3.6)
-- **6.1** The code is present and identical to the patch's context.
-- **6.2** `git apply --check` is clean.
-- **6.3** No equivalent fix is already in this tree.
+## Phase 5: Code semantics
+
+- **5.1** No functions change; the data table is consumed by
+  `is_victus_thermal_profile()`.
+- **5.2** Its callers are `thermal_profile_setup()`, the platform-
+  profile helpers, and `hp_wmi_init()`/`hp_wmi_exit()` (power-source
+  handler register/unregister).
+- **5.3** The resulting calls are the EC read of 0x95 and the WMI query
+  0x1A.
+- **5.4** It is reached at module load on that board and through the
+  sysfs platform_profile interface.
+- **5.5** Precedent: the 8A17 OMEN board addition was backported to this
+  tree as b49027f170171 (upstream d35a1ea827a2).
+
+## Phase 6: This tree
+
+- **6.1** 7.3.6 has the Victus path and the list, and 88EE appears
+  nowhere in hp-wmi.c.
+- **6.2** `git apply --check` fails on the missing "8A26" context line;
+  `-C1` applies.
+- **6.3** No earlier 88EE fix in this tree.
 
 ## Phase 7: Subsystem
-The lpfc FC HBA driver (IMPORTANT tier). It is widely used in enterprise
-SAN deployments, which are core stable users. The driver is actively
-maintained.
+
+- **7.1** HP laptop platform driver: peripheral, but used by real
+  laptops.
+- **7.2** The file is active, and board-list additions are routinely
+  backported to 7.3.y.
 
 ## Phase 8: Impact and risk
-- **Who:** Users of Emulex/Broadcom LPe SLI4 HBAs.
-- **Trigger:** An HBA reset racing a dev-loss or node-cleanup abort. It
-  is a timing race, but resets during fabric events are realistic.
-- **Severity:** Use-after-free on a freed `pring`, specifically
-  `spin_lock` on freed memory and a list walk. That means an oops or
-  memory corruption, so HIGH.
-- **Risk:** Very low. Five lines, an early return mirroring an existing
-  guard, applies cleanly.
+
+- **8.1** Only HP Victus 16-e0xxx owners are affected.
+- **8.2** It triggers on every boot and every profile selection on that
+  machine.
+- **8.3** Without it, performance mode leaves 15 W of GPU power
+  unavailable and the profile is not re-applied after an AC replug. No
+  crash. Severity is medium, as a hardware-enablement problem.
+- **8.4** Benefit is moderate for affected users. Risk is very low: one
+  DMI string, a path already used by 88F8 and 8A25, and testing on the
+  real hardware.
 
 ## Phase 9: Synthesis
-**For:**
-- Real UAF exposure, with real-world crashes per the author.
-- Tested by Red Hat and accepted by the maintainer.
-- Tiny and obviously safe, standalone, applies cleanly.
-- The buggy code has been present since 2017.
 
-**Against:**
-- It narrows the race rather than closing it; the TOCTOU remains.
-- No public crash report.
-
-Narrowing a crash window with a near-zero-risk guard is still a net win.
-
-**Stable rules:**
-1. Obviously correct and tested: PASS
-2. Real bug: PASS
-3. Important (UAF/oops): PASS
-4. Small (+5): PASS
-5. No new features: PASS
-6. Applies: PASS
-
-**Exception category:** none applies.
+- **For:** a board-quirk addition to an existing driver, tested on the
+  hardware, reviewed by the maintainer, two lines, with same-file
+  precedent in this tree.
+- **Against:** it fixes a performance limit rather than a crash, and it
+  needs a context adjustment or the 8A26 sibling.
+- **Stable rules:**
+  1. Obviously correct and tested: PASS.
+  2. Fixes a real bug: PASS (missing hardware support).
+  3. Important issue: FAIL on severity, but covered by the quirk
+     exception.
+  4. Small and contained: PASS.
+  5. No new features or APIs: PASS (table entry only).
+  6. Applies to this tree: PASS with fuzz or with the sibling patch.
+- **Exception category:** hardware quirk / board-ID addition.
 
 ## Verification
-- [Phase 1] Read the commit at upstream 86866706d0a9b (`git describe
-  --contains` gives next-20261014; it is in v7.4-rc via scsi-misc).
-  Parsed tags: Tested-by Ewan Milne, misspelled Reviewed-by, Link to v6
-  2/8.
-- [Phase 2] Confirmed `lpfc_sli_brdrestart_s4()` clears `HBA_SETUP`
-  before `lpfc_sli4_queue_unset()` and `lpfc_sli4_queue_destroy()`
-  (`lpfc_sli.c:5263-5285`). `lpfc_wq_destroy()` frees `wq->pring`
-  (`lpfc_sli.c:17899`). `lpfc_phba_elsring()` returns `els_wq->pring`
-  (`lpfc.h:1645`).
-- [Phase 2] Confirmed the same `HBA_SETUP` guard already exists in
-  `lpfc_dev_loss_tmo_callbk()` (`lpfc_hbadisc.c:186`).
-- [Phase 3] `git blame`: the `pring` lookup and NULL check date from
-  2017. `git log v7.3..HEAD -- drivers/scsi/lpfc/` is empty. `git merge-
-  base --is-ancestor` shows the commit is not in this tree.
-- [Phase 4] `b4 dig -a` showed v1 through v6. `b4 mbox` of the v6 thread
-  showed the Sashiko TOCTOU comment, the author's "real world crashes /
-  months of testing" reply, and MKP's "Applied" mails. No NAK.
-- [Phase 5] `git grep`: about 16 callers of `lpfc_els_abort()`,
-  including `lpfc_cleanup_node()` and `lpfc_disc_timeout_handler`.
-- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` of the
-  upstream patch succeeds.
-- UNVERIFIED: the specific real-world crash reports the author mentions;
-  there is no public stack trace.
+
+- [Phase 1] Read the full message of ae4710d689c86 and of its sibling
+  42ae226dee4e5.
+- [Phase 2] Read `is_victus_thermal_profile()`,
+  `platform_profile_victus_get_ec/set_ec()`, `thermal_profile_setup()`
+  and the `hp_wmi_init()`/`hp_wmi_exit()` power-source handler code in
+  this tree.
+- [Phase 3] `git merge-base --is-ancestor 42ae226dee4e5 HEAD`: not in
+  this tree. `git log ae4710d689c86..origin/master` and a grep for 88EE:
+  no follow-up fixes.
+- [Phase 3] b49027f170171 in this tree carries "[ Upstream commit
+  d35a1ea827a2… ]", the 8A17 precedent.
+- [Phase 4] `b4 dig -a`, `-w` and `-m`: found v1 and v2, read the cover
+  letter's test data and Ilpo's applied reply. No NAKs.
+- [Phase 4] `lei q` for 88EE: only this series and the realtek 88EE
+  quirk in the 6.12/6.18 stable queues.
+- [Phase 6] `git describe HEAD`: v7.3.6. `grep 88EE hp-wmi.c`: absent.
+  `git apply --check` fails, `-C1` succeeds.
+- Not verified: the cTGP and wattage behaviour on 88EE, which comes only
+  from the author's and tester's report. Nothing was built or run on the
+  hardware here.
 
 **YES**
 
- drivers/scsi/lpfc/lpfc_nportdisc.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/platform/x86/hp/hp-wmi.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/scsi/lpfc/lpfc_nportdisc.c b/drivers/scsi/lpfc/lpfc_nportdisc.c
-index 9c449055a55e6..2c8d995a45bf8 100644
---- a/drivers/scsi/lpfc/lpfc_nportdisc.c
-+++ b/drivers/scsi/lpfc/lpfc_nportdisc.c
-@@ -227,6 +227,11 @@ lpfc_els_abort(struct lpfc_hba *phba, struct lpfc_nodelist *ndlp)
- 	struct lpfc_iocbq *iocb, *next_iocb;
- 	int retval = 0;
+diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+index 2ad694a0a8e1b..c2c093bc33f74 100644
+--- a/drivers/platform/x86/hp/hp-wmi.c
++++ b/drivers/platform/x86/hp/hp-wmi.c
+@@ -232,8 +232,9 @@ static const char * const omen_timed_thermal_profile_boards[] = {
+ 	"8BAD",
+ };
  
-+	/* Exit early to prevent race with queue teardown. */
-+	if (unlikely(phba->sli_rev == LPFC_SLI_REV4 &&
-+		     !test_bit(HBA_SETUP, &phba->hba_flag)))
-+		return;
-+
- 	pring = lpfc_phba_elsring(phba);
- 
- 	/* In case of error recovery path, we might have a NULL pring here */
+-/* DMI Board names of Victus 16-d laptops */
++/* DMI Board names of Victus 16-d and 16-e laptops */
+ static const char * const victus_thermal_profile_boards[] = {
++	"88EE",
+ 	"88F8",
+ 	"8A25",
+ 	"8A26",
 -- 
 2.53.0
 
