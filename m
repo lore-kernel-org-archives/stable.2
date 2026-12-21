@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874246;
-	b=krZaG8wkvr4eVELZaWtrMTWPSfkdvWSa4a3uCwkl++Njj9obO1Er4OgiChx2bvt3Qjns
-	 SywC7tqQxRVAijoNHctzH8tY2x+BHWJhf3Vbfd6spzIrQam7yAzAxMWF5PSTAYgPbRfZd
-	 3Q8RSQM4hH4lp/ucsHWMTp0THwdeIl5iLQTNTFlymMlnx8kRNGfIp2UdE+evZlXjiaK9v
-	 c9KmYBjCxRSzA7u9GL9FYHylMNmwry2n002GjExXEerheMn6Vn0B3kaQ2VFVjefv0DFEM
-	 SOff5jfh58/Oz3GINoS+RusleKfAOUsi6Thb7i9ZujuQySj3Nzg+Ju/fGWSyqxdnFcg==
+	t=1797874252;
+	b=J15z4S1sC5RjmDSzS6LGIpySgqaTOhRmVrMfOemI0WuSgXOReXBh7fCqXNC1DT4VU/Zd
+	 HE72wdAr+RQrzsjrdBcoJ4PTgrOveAJENnLpgp6nywWdfEGiLjnE//9TOKXaxh4O6RIx8
+	 dY+3auflygvi74kJY2+DcbYMIXeixeZCV+lE8rPjCHJhciE8NlAjgCRoOTStqdRz0Rcz+
+	 YKpJ2iVyRt31zaY4C4CmGPQIz0xzbnIqv1rKmit4sMau5hKszI9cfcbUADZBBwr249ut0
+	 mMWmCJur9v2KSeA/VieZi7XmmsVSFXzYm1V+tUhu/w3Y0bEmMm77eC8d9Mi88XPMLSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874252;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ct2X93/6yh0vRd9czMHutxMi12kv4sOUHYFhONF3uyE=;
-	b=uHRE/sJlP+LUWfJTWSFeAbkp497WLzUT3MdyQdBhZ94PPDQkh6GZT3XwK+7qHQ5hADi9
-	 A4n1tgtlZ4qid5mk9OVB0+caJvQWrYykCeX+GHoV8+tRHlQhakFk7LxW115rwDU3U2Ksn
-	 d8XhnNd5XDG4wRiyMWaR/pW6WDR1u/3KDqiMCItYrCKUoF8cklub04Oay7LDcYqX5Lt3l
-	 Q5rhtvuihBkr/D9Atas9GGjeUgGzz+ph798yq+eRmR/g72bZYQaSM59hxIM7VM9eNL1H7
-	 kxqHPEVTmA8jKWmmMh6MbMWg7u/nlv4wQ7MVNhVRGtCkv21nLxpYWQV9xT0wR9+scBw==
+	bh=1kQbLOMqxRZYObZmsoywKvGxMozbas5MAZB0uWlli2I=;
+	b=EXl1z/6oHg8+72N6I29wfmTtZaz7lhXVjStVwOWb5hZWMGbcMNYuImDV24BqhlqwttTZ
+	 sdy9EMgETcqd0FYzYOzf3ytt5tC9qo4rNmJamVqJazqF2a2rypbpv5TIn5y3a94BG0+2r
+	 OgC3uyHmAP02eoy+/lrNrchxJuFMOxsq2c/aXvMdJb9Hl2kZwEkD2j+Hkm7X70jW433OZ
+	 5qQXUagx+W7t5qwbAd18gyDiWOzKlRBL2nux0ZvR+Le3S2BIxLjhfjfH4CTXgBfvq389B
+	 6bHxJbdjjhyNl9KvlyFkIPNFQGRFjqf3eW/P5XLh0oBopVMPF7VPaJBYEKHPtIjjN8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEV2syMu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJRrr9pq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C71DF60A5BC0;
-	Mon, 21 Dec 2026 17:30:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DDE66098ACD;
+	Mon, 21 Dec 2026 17:30:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEV2syMu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A507F1F000DA;
-	Mon, 21 Dec 2026 17:30:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJRrr9pq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E59251F000D9;
+	Mon, 21 Dec 2026 17:30:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874246;
-	bh=ct2X93/6yh0vRd9czMHutxMi12kv4sOUHYFhONF3uyE=;
+	s=k20260515; t=1797874251;
+	bh=1kQbLOMqxRZYObZmsoywKvGxMozbas5MAZB0uWlli2I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CEV2syMuGPtmdbbNb5CpTn6WsgMvz7hDa+qFGth25+O5iuhjCvIFPC1DbzIueU54O
-	 frHxgCquTCgIV4l72yi6WcwodhvP6dyYUuZ1ihp3S3GphP907LFu+IncO1r52bhFAs
-	 Xy2rSUGQJhYp6NdponRh8foqsEQ8ECBhQsIXYdD/HGYEY5UcYgW5IQSANL8nJl+OzZ
-	 LgKlBLyHI9/M7lX/Z6HwWgCOVpNiCQ1uinpqOVL08c5wFxPQRHRNrhm+vvnKTKB98m
-	 +QQ81X8OBarhqhWDTXE3oDUjLfmwp1/FprbacRAx1fTgfVYshkJn14LgzE5NsQRyCi
-	 DFMc5QA43oBJQ==
+	b=BJRrr9pq33vftsa7YCUHV1zMGtJEW3Z7+4g77Om6mP/WLf8Jc/KAMndjcbNHB+bXZ
+	 wGsld7sxW8V5+GaaiY1HzPGQ/zhIAviFDi5CmQUGN6V0Ognd6r9B3BlvVXkqnQF4rH
+	 VLJR0XHrRb77x9tLYoCUAdO0SkojxkGw2D2GeVxzAc0cw8Lcf1hkcKxWplW9cF5s9k
+	 YpMxUqI7IGmcgXlLItAHNkAEmT2RKgGKDTxytuy2mAkh8ZpT6fl/um+uo6jzq2vaIN
+	 fb7mRtDZrvQj/8cGZrZPVzoiKXe81u+QIHChR93QmFC8jEHgmCezpjIXbaXbJP0t1b
+	 vIFD4SDDVmjJQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
-	sforshee@kernel.org,
-	shuah@kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+Cc: Lincoln Wallace <locnnil0@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Sasha Levin <sashal@kernel.org>,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests/mount_setattr: build with a 64-bit off_t
-Date: Mon, 21 Dec 2026 11:57:55 -0500
-Message-ID: <20261221171316.1184659-560-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] doc: describe CONFIG_LSM and lsm= as the selection mechanism
+Date: Mon, 21 Dec 2026 11:57:58 -0500
+Message-ID: <20261221171316.1184659-563-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,292 +70,306 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[ Upstream commit 8fa19db00bf36d334ef67b4a2157ecf3f28456cc ]
+From: Lincoln Wallace <locnnil0@gmail.com>
 
-With glibc on 32-bit architectures, off_t is 32 bits unless
-_FILE_OFFSET_BITS=64 is defined, so the 2 GB ftruncate() of the ext4
-image gets a negative length and the test fails:
+[ Upstream commit 5a06263597a8b7b528d92999cf654667f61d92a7 ]
 
-  mount_setattr_test.c:1048:30: warning: implicit conversion from 'long long' to '__off_t' (aka 'long') changes value from 2147483648 to -2147483648 [-Wconstant-conversion]
+The LSM usage document states that security modules are selectable at
+build time via CONFIG_DEFAULT_SECURITY and can be overridden at boot
+time via the "security=..." kernel command line argument.
 
-Build the test with -D_FILE_OFFSET_BITS=64.
+CONFIG_DEFAULT_SECURITY no longer exists: LSMs are enabled via
+CONFIG_LSM, an ordered list of the LSMs to initialize, which can be
+overridden at boot time with the "lsm=" parameter. The "security="
+parameter remains as a deprecated way to choose a legacy "major"
+security module, and is ignored when "lsm=" is specified; see commit
+89a9684ea158 ("LSM: Ignore "security=" when "lsm=" is specified").
 
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-Link: https://patch.msgid.link/20261103163924.641377-1-sashal@kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Update the paragraph to describe CONFIG_LSM and "lsm=" as the current
+selection mechanism, keeping "security=" documented as the deprecated
+legacy option, matching the wording in kernel-parameters.txt.
+
+Signed-off-by: Lincoln Wallace <locnnil0@gmail.com>
+[PM: subject tweak, dropped refs to earlier rejected revisions]
+Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `8fa19db00bf36` to the **Linux 7.3.6** tree checked out at the
-start of this review. I built its `mount_setattr_test` as a 32-bit glibc
-executable and ran all ten idmapped-mount tests. **Before the patch, all
-ten failed at the same `ftruncate()` assertion. With the one-line
-Makefile change, all ten passed.** [Test results](/tmp/mount-setattr-
-review.EkpVThBY/fixture.log)
+**Backport `5a06263597a8` to the checked-out Linux v7.3.6 tree.** Its
+LSM usage guide directs administrators to `CONFIG_DEFAULT_SECURITY`, a
+symbol this tree does not define. The proposed paragraph correctly
+identifies `CONFIG_LSM` as the default ordered list, `lsm=` as its boot-
+time override, and `security=` as the legacy major-module selector. The
+exact patch applies cleanly, and the corrected paragraph renders without
+warnings. [Current guide](/home/sasha/linux-cve/Documentation/admin-
+guide/LSM/index.rst:9) · [Kconfig definition](/home/sasha/linux-
+cve/security/Kconfig:268) · [Boot-time selection](/home/sasha/linux-
+cve/security/lsm_init.c:433)
 
-The shared checkout moved during verification. I pinned the assessment
-to its original `HEAD`, `1a0388846138e` (`v7.3.6`), and verified that
-the test source, Makefile, and harness used for the builds matched that
-snapshot. The runtime tests used a disposable VM with a Debian
-`7.3.4+deb14-amd64` guest kernel.
+## Verification
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `selftests/mount_setattr`. Action `build`.
-  The intent is to compile the mount selftest with a file-offset type
-  wide enough for its ext4 image.
-- **1.2 Record:** The trailers are `Signed-off-by: Sasha Levin
-  <sashal@kernel.org>`, `Link:
-  https://patch.msgid.link/20261103163924.641377-1-sashal@kernel.org`,
-  and `Signed-off-by: Christian Brauner (Amutable)
-  <brauner@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-
-  by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers. The verdict
-  rests on the code and test results.
-- **1.3 Record:** The message gives the compiler diagnostic and the
-  failure mechanism. On a glibc ABI with signed 32-bit `off_t`, the
-  requested 2,147,483,648 bytes converts to −2,147,483,648. The test
-  expects `ftruncate()` to return zero. The message names no affected
-  kernel release.
-- **1.4 Record:** The build-oriented subject describes a functional fix.
-  The narrowing makes fixture setup fail before the idmapped-mount test
-  body runs. [Original submission](https://patch.msgid.link/202611031639
-  24.641377-1-sashal@kernel.org)
+| Step | Record: finding and verification |
+|---|---|
+| 1.1 Subject | `git describe HEAD` returned `v7.3.6` at `1a0388846138`.
+The Makefile independently gives 7.3.6. A path-limited subject search
+found `5a06263597a8`. Prefix `doc`, verb `describe`, intent to correct
+the LSM selection instructions. |
+| 1.2 Tags | `git show` found exactly two trailers: `Signed-off-by:
+Lincoln Wallace <locnnil0@gmail.com>` and `Signed-off-by: Paul Moore
+<paul@paul-moore.com>`. Moore’s bracketed note records a subject edit
+and removal of references to earlier rejected revisions. There are no
+`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`,
+or `Cc` trailers in the commit. |
+| 1.3 Body | The author identifies an obsolete configuration symbol and
+explains the precedence of the two boot parameters. The body cites
+`89a9684ea158`. It gives no affected release, crash trace, reproducer,
+or report of a deployed system failure. |
+| 1.4 Hidden fix | The documentation defect is explicit. The diff
+confirms that the entire change is in the administrator guide. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff and fix quality
 
-- **2.1 Record:** One file, one hunk, `+1/−1` in
-  `tools/testing/selftests/mount_setattr/Makefile`. No C function
-  changes.
-- **2.2 Record:** The hunk appends `-D_FILE_OFFSET_BITS=64` to the
-  existing `CFLAGS` for `mount_setattr_test`. Its effect is visible
-  during normal fixture setup, when the test opens the image and sets
-  its size before invoking `mkfs.ext4`. [Makefile](/home/sasha/linux-
-  cve/tools/testing/selftests/mount_setattr/Makefile:3) ·
-  [Fixture](/home/sasha/linux-
-  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:1046)
-- **2.3 Record:** This is a userspace type-width bug. On i386, the
-  original executable imports `ftruncate`; the patched executable
-  imports `ftruncate64`. A focused runtime check measured `off_t`
-  growing from four bytes to eight and the resulting file size growing
-  from zero to exactly 2 GiB.
-- **2.4 Record:** The fix preserves the intended image size and corrects
-  the interface used to request it. The flag applies to the whole test
-  executable, so it can also select large-file variants for other libc
-  calls there. Both x86-64 builds succeeded, and the file-size check
-  succeeded before and after on x86-64.
+| Step | Record: finding and verification |
+|---|---|
+| 2.1 Inventory | `git show --numstat` and the patch show one hunk, **5
+additions and 3 deletions**, in `Documentation/admin-
+guide/LSM/index.rst`. No function changes. |
+| 2.2 Before and after | The old paragraph names
+`CONFIG_DEFAULT_SECURITY` and presents `security=` as the override. Its
+replacement names the ordered `CONFIG_LSM` list, gives `lsm=` as the
+override, and retains the narrower purpose of `security=`. |
+| 2.3 Mechanism | The defect is incorrect configuration guidance. The
+similar-looking `CONFIG_DEFAULT_SECURITY_*` choices still exist, but
+their Kconfig help explains their role in supplying a default during
+configuration migration. The actual list is `CONFIG_LSM`. [Compatibility
+choice](/home/sasha/linux-cve/security/Kconfig:234) · [Ordered list and
+help](/home/sasha/linux-cve/security/Kconfig:268) |
+| 2.4 Quality | The replacement agrees with both parameter-reference
+entries and the implementation. `git diff --check` passed. I rendered
+the edited heading and paragraph with Docutils, checked all three
+command-line literals, and got no warnings. The patch changes no
+executable code. [Parameter reference for `lsm=`](/home/sasha/linux-
+cve/Documentation/admin-guide/kernel-parameters.txt:3747) · [Entry for
+`security=`](/home/sasha/linux-cve/Documentation/admin-guide/kernel-
+parameters.txt:6938) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `git blame` traced the 2 GiB argument to
-  `d37d4720c3e79`, which increased the image from 2 MiB because the
-  smaller image could fail ext4 setup. The old size is present in
-  `v6.15` and the new size in `v6.16-rc1`. The introducing commit is an
-  ancestor of the local `v7.3.6` snapshot. The Makefile flags line was
-  last edited by `5d11f2d0eb39d` for a kernel-header search-path fix.
-- **3.2 Record:** There is no `Fixes` trailer to follow. I verified the
-  introduction independently from the blamed commit’s diff and release
-  ancestry.
-- **3.3 Record:** Recent history includes `c465f5591aa84`, which raised
-  the fixture’s tmpfs capacity, and `0bd92b9fe538b`, which moved a
-  wrapper header. Neither changes the width of the `ftruncate()`
-  argument.
-- **3.4 Record:** Sasha Levin’s path-limited history shows other
-  selftest work, including the same-day 32-bit `statmount` warning fix
-  `de48f2a93e4f2`. `MAINTAINERS` lists Christian Brauner and Seth
-  Forshee for the idmapped-mount tests. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:10093)
-- **3.5 Record:** The candidate references no prerequisite commit or new
-  helper. The exact patch applies and the patched test builds against
-  the local source.
+| Step | Record: finding and verification |
+|---|---|
+| 3.1 Blame and first affected release | `git blame -L 5,11` traces the
+wording to `e163bc8e4a0c`, first released in v3.3, with RST formatting
+from `504f231cda56`. The wording became obsolete in **v5.1**. Path-
+limited history found `13e735c0e953` introducing `CONFIG_LSM`,
+`79f7865d844c` introducing `lsm=`, and `70b62c25665f` removing `config
+DEFAULT_SECURITY`. Ancestry checks place all three in v5.1 and outside
+v5.0. The v5.1 guide still contained the old wording. |
+| 3.2 Referenced commit | There is no `Fixes:` target. I inspected the
+body reference `89a9684ea158`. Its diff explicitly gives `lsm=`
+precedence over `security=`, and `git merge-base --is-ancestor
+89a9684ea158 HEAD` succeeded. |
+| 3.3 File history and series | Local path history since `89a9684ea158`
+shows IPE and Landlock documentation additions. Upstream companion
+`7dfacee94c9c` edits a different paragraph about
+`/sys/kernel/security/lsm` display order. Its diff confirms that it is
+independent of the selection correction. |
+| 3.4 Author | Path-limited author logs show Wallace also authored the
+companion correction and the IMA fix `5ff232d31106`. `MAINTAINERS` lists
+signatory Paul Moore as a security subsystem maintainer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:24772) |
+| 3.5 Prerequisites | All four implementation commits identified above
+are ancestors of local `HEAD`. A function-name history search found
+later LSM initialization renames and reorganization. The proposed prose
+uses no internal function names, and the current implementation verifies
+the same behavior. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list review
 
-- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
-  Its revision search found one v1. The two-message thread contains the
-  submission and Brauner’s reply confirming application to `vfs.fixes`.
-  Neither message raises an objection or requests a stable backport. [Su
-  bmission](https://patch.msgid.link/20261103163924.641377-1-
-  sashal@kernel.org) · [Maintainer
-  reply](https://lore.kernel.org/all/20261105-beurteilen-derzeit-
-  auszog-9c0e0ea59233@brauner/)
-- **4.2 Record:** `b4 dig -w` and the message headers confirm that
-  Brauner and Forshee were addressed, with Shuah Khan, `linux-fsdevel`,
-  `linux-kselftest`, and `linux-kernel` copied. Brauner replied. The
-  thread has no individual review or testing trailers.
-- **4.3 Record:** The author reported testing with GCC 16 and Clang 21
-  using `-m32`, and reported the same warnings in KernelCI’s 32-bit ARM
-  builds. The linked message is the patch submission. I found no
-  separate bug report or affected-user count. I independently reproduced
-  the x86 failure.
-- **4.4 Record:** The maintainer’s reply identifies this as patch `1/1`.
-  The revision and author searches found no companion patch required for
-  this fix.
-- **4.5 Record:** The exact-subject stable-list search returned no
-  match. A broader search found older fixture-size and page-size
-  patches. I found no stable-specific nomination or objection for this
-  change in those results.
+| Step | Record: finding and verification |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig -c 5a06263597a8` matched the
+exact patch ID. `-a` returned v1, patch 1/2. The author-and-subject
+archive search found no later revision. Casey Schaufler raised a
+possible Kconfig simplification, Wallace treated it as separate work,
+and Moore accepted the documentation patch. I found no objection to this
+wording or stable nomination in the seven-message thread. [Submission
+and discussion](https://lore.kernel.org/all/20260714013832.977443-2-
+locnnil0@gmail.com/) · [Moore’s reply](https://lore.kernel.org/all/81cbd
+4589373304334c7df4c1eba3660@paul-moore.com/) |
+| 4.2 Recipients | `b4 dig -w` and the message headers confirm the patch
+went to Moore and documentation maintainer Jonathan Corbet, with the
+security, documentation, and kernel lists copied. Shuah Khan, Tetsuo
+Handa, and Randy Dunlap were also copied. Moore’s reply verifies his
+involvement. [Submission headers](https://lore.kernel.org/all/2026071401
+3832.977443-2-locnnil0@gmail.com/) · [Documentation
+maintainers](/home/sasha/linux-cve/MAINTAINERS:7793) |
+| 4.3 Original problem | The posted version links an earlier proposal by
+Dunlap. In that thread Handa and Moore explained why direct substitution
+changes the selected modules. Moore gave a concrete example:
+`security=apparmor` can preserve Yama from the built-in list, while
+`lsm=apparmor` omits Yama. This documents real confusion over the
+instructions. The number of affected installations is unknown. [Earlier
+discussion](https://lore.kernel.org/all/20250114225156.10458-1-
+rdunlap@infradead.org/) |
+| 4.4 Companion patch | The cover letter and patch 2 confirm that the
+companion corrects the *display order* of active modules. Patch 1 stands
+on its own. [Series cover letter](https://lore.kernel.org/all/2026071401
+3832.977443-1-locnnil0@gmail.com/) |
+| 4.5 Stable discussion and retrieval limits | Stable-archive searches
+by subject and by the two configuration symbols found no matching
+discussion. Direct web access to the lore pages failed. `b4 -m` and
+`lei` successfully retrieved the review thread, and `lei` retrieved all
+five messages in the earlier discussion. Two searches initially used an
+unsupported `lei` output option and succeeded when retried with JSONL. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** No function is edited. The affected code is
-  `FIXTURE_SETUP(mount_setattr_idmapped)`. [Setup
-  definition](/home/sasha/linux-
-  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:994)
-- **5.2 Record:** Ten `TEST_F(mount_setattr_idmapped, …)` cases share
-  this setup. The kselftest harness calls the fixture setup in the test
-  child and stops before the individual test body on setup failure.
-  [Harness call site](/home/sasha/linux-
-  cve/tools/testing/selftests/kselftest_harness.h:437)
-- **5.3 Record:** The relevant setup sequence is `openat()` →
-  `ftruncate()` → `mkfs.ext4` → loop mount. The assertion checks the
-  return from `ftruncate()` immediately. The local kernel’s
-  `ksys_ftruncate()` returns `-EINVAL` for a negative length. [Fixture
-  sequence](/home/sasha/linux-
-  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:1046) ·
-  [Kernel length check](/home/sasha/linux-cve/fs/open.c:198)
-- **5.4 Record:** Running the userspace selftest reaches this path
-  through the harness. The full fixture first creates a mount namespace
-  and performs mounts. The file-size failure itself was reproducible
-  with an unprivileged process and an ordinary temporary file.
-- **5.5 Record:** The local `memfd` and futex selftests also use
-  `-D_FILE_OFFSET_BITS=64`. There is one `ftruncate()` call in the
-  `mount_setattr` test directory. [memfd Makefile](/home/sasha/linux-
-  cve/tools/testing/selftests/memfd/Makefile:2) · [futex
-  Makefile](/home/sasha/linux-
-  cve/tools/testing/selftests/futex/functional/Makefile:6)
+`semcode` was unavailable. I checked the following paths with `git
+grep`, `rg`, and direct source reads.
 
-### Phase 6 — Applicability to the local tree
+| Step | Record: finding and verification |
+|---|---|
+| 5.1 Modified functions | None. The hunk is entirely prose. |
+| 5.2 Callers | For the behavior being documented, the `__setup`
+registrations connect `security=` to `lsm_choose_security()` and `lsm=`
+to `lsm_choose_lsm()`. Both run during boot argument processing.
+[Handler registrations](/home/sasha/linux-cve/security/lsm_init.c:67) ·
+[Boot argument parsing](/home/sasha/linux-cve/init/main.c:1025) |
+| 5.3 Callees | The handlers save separate values. `security_init()`
+clears the legacy choice when `lsm=` is present and passes the command-
+line list to `lsm_order_parse()`. Otherwise it parses the built-in list
+initialized from `CONFIG_LSM`. [Built-in value](/home/sasha/linux-
+cve/security/lsm_init.c:25) · [Precedence branch](/home/sasha/linux-
+cve/security/lsm_init.c:433) |
+| 5.4 Reachability | `start_kernel()` processes the boot arguments and
+later calls `security_init()`. The parser matches list entries to built-
+in mutable LSMs and handles fixed-order modules separately. The
+documented choice concerns kernel configuration and boot, with no
+syscall trigger for the documentation defect. [Boot call
+site](/home/sasha/linux-cve/init/main.c:1169) · [List
+parser](/home/sasha/linux-cve/security/lsm_init.c:198) |
+| 5.5 Similar guidance | An exact-symbol search found the obsolete name
+in the guide and in Kconfig’s migration explanation. The local AppArmor
+guide already describes `CONFIG_LSM` as controlling order and selection.
+[AppArmor guide](/home/sasha/linux-cve/Documentation/admin-
+guide/LSM/apparmor.rst:23) |
 
-- **6.1 Record:** At `1a0388846138e`, Makefile line 3 lacks the flag and
-  test line 1048 passes `2147483648` to `ftruncate()`. The checked-out
-  stable source contains both conditions needed for the bug.
-- **6.2 Record:** `git apply --check --verbose` passed. The target
-  Makefile and test source are each byte-for-byte identical to their
-  counterparts in the candidate’s parent. No adjustment is needed.
-- **6.3 Record:** The scoped history and source checks found no
-  equivalent local fix. Building and running the unpatched snapshot
-  confirmed the bug remains observable.
+### Phase 6 — Applicability to this checkout
+
+| Step | Record: finding and verification |
+|---|---|
+| 6.1 Defect present | Line 9 of the v7.3.6 guide still names the
+removed symbol. The local file, its `HEAD` blob, and the candidate’s
+parent blob have the same object ID, `b44ef68f6e4da…`. [Affected
+paragraph](/home/sasha/linux-cve/Documentation/admin-
+guide/LSM/index.rst:8) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` passed. Applying the exact diff to a temporary copy produced
+a byte-for-byte match with upstream blob `c24310c709dcd…`. The checkout
+remained unmodified. |
+| 6.3 Equivalent local fix | A path-limited history search found no
+equivalent correction. The identical preimage and the text at `HEAD`
+independently establish that the defect remains. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT**, with impact confined to filesystem
-  selftest coverage. The affected executable tests VFS idmapped mounts.
-  The patch changes only its build flags. [Selftest
-  target](/home/sasha/linux-cve/tools/testing/selftests/Makefile:81)
-- **7.2 Record:** The directory’s recent history shows ongoing
-  maintenance, including fixture sizing, new mount test cases, and
-  harness integration. The history identifies the 2 GiB size change
-  specifically as the origin of this failure.
+| Step | Record: finding and verification |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** for administrators configuring the
+Linux Security Module framework. The changed file is its administrator-
+facing usage guide. |
+| 7.2 Activity | The last 20 changes under `security/` and the LSM
+documentation include recent LSM, AppArmor, IPE, and LoadPin work. The
+index file’s own history and blame show that its opening instructions
+persisted across that activity. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users are developers and CI systems building
-  this selftest for a glibc ABI whose default `off_t` is 32 bits. The
-  failure removes coverage of all ten tests sharing the fixture.
-- **8.2 Record:** The trigger is deterministic whenever such a build
-  reaches image creation. It requires neither memory pressure nor a
-  race. Building the test also fails if the conversion diagnostic is
-  promoted to an error.
-- **8.3 Record:** **MEDIUM** severity for kernel validation. The
-  original executable failed all ten tests at line 1048, obscuring
-  whether the kernel’s idmapped-mount operations worked. The observed
-  failure was in the test process.
-- **8.4 Record:** **High benefit for affected test runs, low regression
-  risk.** The same guest ran both binaries: `0/10` passed before and
-  `10/10` after, with zero skips. The patch changes one compiler flag
-  for one executable. [Before-and-after test log](/tmp/mount-setattr-
-  review.EkpVThBY/fixture.log:56)
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** Evidence for backporting includes a reproduced runtime
-  failure, successful before-and-after testing, a maintainer-confirmed
-  standalone patch, and clean applicability. The limiting factor is the
-  narrow population affected. ARM execution and the total number of
-  affected users remain unverified.
-- **9.2 Record:** Applying the requested criteria to the local tree
-  gives the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Correct 2 GiB file size and
-  ten passing fixture tests |
-  | Fixes a real user-visible bug | PASS | Ten reproducible false
-  failures in the 32-bit selftest |
-  | Important issue | PASS | An entire fixture loses coverage; strict
-  builds also fail |
-  | Small and contained | PASS | One Makefile line replaced, `+1/−1` |
-  | No new feature or API | PASS | Uses an existing libc build flag |
-  | Applies to the local tree | PASS | Matching source blobs, clean
-  apply check, successful build |
-
-- **9.3 Record:** The **build-fix** exception applies. Correcting the
-  build also restores runtime test coverage.
-- **9.4 Record:** The direct backport is warranted for the starting
-  `v7.3.6` snapshot.
-
-### Verification
-
-| Phase | Actions and results |
+| Step | Record: finding and verification |
 |---|---|
-| 1 | Checked the repository root, `HEAD`, version Makefile, and `make
-kernelversion`. Found the exact candidate by path-limited subject search
-on `origin/master`; the local `master` search returned no match. Read
-its full message and trailers. |
-| 2 | Inspected the patch, line counts, local Makefile, fixture, and
-glibc declarations. Built the actual target before and after with Clang
-21.1.8. Both x86-64 builds passed. The initial i386 builds lacked
-development headers; after extracting matching glibc development files
-under `/tmp`, both built and only the original emitted the narrowing
-warning. `nm` confirmed the i386 symbol change. |
-| 3 | Blamed the flag and size lines, inspected the introducing diff,
-checked release-tag contents and ancestry, and searched file, subsystem,
-and author history with path limits. These checks distinguished the
-image-size regression from nearby fixture fixes. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both archived
-messages. Direct web requests failed, including HTTP 403 from the HTML
-endpoint. Public-inbox mailbox queries succeeded for the bug
-description, author, and stable-list searches. |
-| 5 | Semcode was unavailable. Inspected the harness macros, ten fixture
-registrations, libc prototypes, syscall length check, and analogous
-selftest Makefiles. The built executable’s test listing confirmed the
-ten cases. |
-| 6 | Compared Git blob IDs and ran the exact diff through `git apply
---check`. After detecting the concurrent checkout change in the reflog,
-rechecked the source and harness against the original commit. |
-| 7 | Read the idmapped-mount and kselftest `MAINTAINERS` entries, top-
-level selftest target list, and the latest 20 path-limited subsystem
-commits. |
-| 8 | Verified that `-Werror=constant-conversion` fails before and
-passes after. The sandbox blocked native i386 execution and mount
-namespace creation. A separate unprivileged i386 run returned `EINVAL`
-before and produced a 2 GiB file after. Both x86-64 probes produced 2
-GiB. The disposable VM then ran all ten actual i386 fixture cases with
-each binary and shut down successfully. |
-| 9 | Checked the local stable rules against the verified diff, build,
-and runtime results. The ARM observation is attributed to the submitter;
-the independent runtime evidence is from x86. |
+| 8.1 Population | Kernel builders and administrators selecting LSMs are
+the affected readers. The local `LSM` Kconfig entry depends on
+`SECURITY`. [Kconfig dependency](/home/sasha/linux-
+cve/security/Kconfig:268) |
+| 8.2 Trigger | Consulting the guide to choose the build default or boot
+override exposes the error. Any reader can encounter it. Changing the
+selected list requires control over the configuration or boot arguments.
+Frequency is unverified. |
+| 8.3 Severity | **LOW** for the demonstrated failure: incorrect
+administrative instructions. Reviewers established that choosing the
+wrong form can change which optional LSMs initialize. I found no report
+of a crash, data loss, or security incident attributable to this
+paragraph. [Review discussion](https://lore.kernel.org/all/2025011422515
+6.10458-1-rdunlap@infradead.org/) |
+| 8.4 Risk and benefit | **Concrete benefit, very low regression risk.**
+The correction tells readers how to select the intended LSM list and
+preserves the legacy option for those who need it. The single prose hunk
+applies exactly and changes no configuration default, parser, or ABI. |
+
+### Phase 9 — Stable rules and decision
+
+**9.1 Record:** The evidence for backporting is the demonstrably wrong
+symbol in this checkout, confirmed boot-parameter semantics, documented
+reader confusion, maintainer acceptance, and exact patch applicability.
+The limiting evidence is severity: the verified defect concerns
+instructions. The incidence of deployment mistakes is unknown. Testing
+covered the exact patch and the edited RST paragraph. I did not run a
+kernel boot test or a full documentation build.
+
+**9.2 Record:** I checked the six requested criteria against the local
+rules, which require a real user benefit and exclude trivial edits
+without one. [Local stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:7)
+
+| Criterion | Result | Basis |
+|---|---|---|
+| Obviously correct and tested | PASS | Verified against Kconfig, both
+boot handlers, the selection branch, and the parameter reference. The
+edited paragraph rendered cleanly. |
+| Fixes a real user-facing bug | PASS | The guide points readers to a
+removed symbol and omits the ordered-list override. |
+| Serious runtime issue | FAIL | No verified crash, corruption,
+deadlock, or security incident. |
+| Small and contained | PASS | One paragraph in one file, +5/−3. |
+| No new feature or API | PASS | Documents existing behavior. |
+| Applies to this tree | PASS | Dry run succeeded and an isolated
+application reproduced the upstream file exactly. |
+
+**9.3 Record:** The requested **documentation-fix exception** applies.
+This corrects operational instructions for selecting security modules.
+
+**9.4 Record:** Backport the patch unchanged to the checked-out v7.3.6
+tree. It corrects a verified error for administrators and requires no
+prerequisite backport.
 
 **YES**
 
- tools/testing/selftests/mount_setattr/Makefile | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ Documentation/admin-guide/LSM/index.rst | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/tools/testing/selftests/mount_setattr/Makefile b/tools/testing/selftests/mount_setattr/Makefile
-index 4d4f810cdf2c1..2e5b16fcdf10c 100644
---- a/tools/testing/selftests/mount_setattr/Makefile
-+++ b/tools/testing/selftests/mount_setattr/Makefile
-@@ -1,6 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0
- # Makefile for mount selftests.
--CFLAGS = -g $(KHDR_INCLUDES) -Wall -O2 -pthread
-+CFLAGS = -g $(KHDR_INCLUDES) -Wall -O2 -pthread -D_FILE_OFFSET_BITS=64
+diff --git a/Documentation/admin-guide/LSM/index.rst b/Documentation/admin-guide/LSM/index.rst
+index b44ef68f6e4da..c24310c709dcd 100644
+--- a/Documentation/admin-guide/LSM/index.rst
++++ b/Documentation/admin-guide/LSM/index.rst
+@@ -6,9 +6,11 @@ The Linux Security Module (LSM) framework provides a mechanism for
+ various security checks to be hooked by new kernel extensions. The name
+ "module" is a bit of a misnomer since these extensions are not actually
+ loadable kernel modules. Instead, they are selectable at build-time via
+-CONFIG_DEFAULT_SECURITY and can be overridden at boot-time via the
+-``"security=..."`` kernel command line argument, in the case where multiple
+-LSMs were built into a given kernel.
++CONFIG_LSM, an ordered list of the LSMs to enable, and can be
++overridden at boot-time via the ``"lsm=..."`` kernel command line
++argument. The ``"security=..."`` kernel command line argument remains
++available to choose a legacy "major" security module, but has been
++deprecated by the ``"lsm=..."`` parameter.
  
- LOCAL_HDRS += ../filesystems/wrappers.h
- 
+ The primary users of the LSM interface are Mandatory Access Control
+ (MAC) extensions which provide a comprehensive security policy. Examples
 -- 
 2.53.0
 
