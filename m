@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874250;
-	b=CdXb9Fgwdli31aecokxhRUCcRxjARSI8nxMP5LnTbHrHMr0iR3C5WuzETj3qV6BDYRrs
-	 niA8xTvlm+Pxwb97VxKwaFlmt4n79i2O+nH8mVKsfkAR2wX9xYttLQ8cAGfdyGiWwroO2
-	 STAqDzDUhAafCd+dZrdWhOGmT0zsxyhmr9Gfmd+8WF7o4QS3pkBr9av9qAvi9ffuZXky3
-	 F8dyaK8SnOFXJ+iOFsNgee/hgy1qmHv989PrIeI88o6nUxkvTJyHibG7oUiPBWIUlk1P+
-	 FcNdf+ovNYf4ggPW2/3oO/4BR5AFBxOAcLOMaRLm31gdDSoIOHd8wjI6oMYlV5qOC1g==
+	t=1797874246;
+	b=krZaG8wkvr4eVELZaWtrMTWPSfkdvWSa4a3uCwkl++Njj9obO1Er4OgiChx2bvt3Qjns
+	 SywC7tqQxRVAijoNHctzH8tY2x+BHWJhf3Vbfd6spzIrQam7yAzAxMWF5PSTAYgPbRfZd
+	 3Q8RSQM4hH4lp/ucsHWMTp0THwdeIl5iLQTNTFlymMlnx8kRNGfIp2UdE+evZlXjiaK9v
+	 c9KmYBjCxRSzA7u9GL9FYHylMNmwry2n002GjExXEerheMn6Vn0B3kaQ2VFVjefv0DFEM
+	 SOff5jfh58/Oz3GINoS+RusleKfAOUsi6Thb7i9ZujuQySj3Nzg+Ju/fGWSyqxdnFcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874250;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874246;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=pDFipGK/Kqwu1SjMoTazgX98Wy5Vds08EVUOyFvsd1o=;
-	b=qCw96lsZRrV8YXZGLuycZ+UU1T1OPwPw8AbT2BL/pJdC1Oew6IbPG1S0gEKVIHVL0Lo4
-	 omRtCBQbNMgrs2BWDHQ6Efjwq9HLQDVuhq9QUPrtXZ3cLE7bOkqTyUmS6BA+eUZRd2ma4
-	 5wS08fHgy5gPw01KHhhFmDlDu+1TlJOyCfzMQavjmrLlkC/oUiyfDOAiIUSZtKPLRPe8F
-	 9Pu8QfPtf5JY8gWZ4fgkymziF5QkJe3N9B7QkL+s0PgefoDp5ELlmnfLUnCfQFY4oB0RP
-	 KHck27ClQd/fPByUYcyTTLfE8txtDp4xlYp9GSmVzOXeswnzqSkmQWLyiYlVqV9udcQ==
+	bh=ct2X93/6yh0vRd9czMHutxMi12kv4sOUHYFhONF3uyE=;
+	b=uHRE/sJlP+LUWfJTWSFeAbkp497WLzUT3MdyQdBhZ94PPDQkh6GZT3XwK+7qHQ5hADi9
+	 A4n1tgtlZ4qid5mk9OVB0+caJvQWrYykCeX+GHoV8+tRHlQhakFk7LxW115rwDU3U2Ksn
+	 d8XhnNd5XDG4wRiyMWaR/pW6WDR1u/3KDqiMCItYrCKUoF8cklub04Oay7LDcYqX5Lt3l
+	 Q5rhtvuihBkr/D9Atas9GGjeUgGzz+ph798yq+eRmR/g72bZYQaSM59hxIM7VM9eNL1H7
+	 kxqHPEVTmA8jKWmmMh6MbMWg7u/nlv4wQ7MVNhVRGtCkv21nLxpYWQV9xT0wR9+scBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYUA1QGe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEV2syMu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F4560FD2EE;
-	Mon, 21 Dec 2026 17:30:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C71DF60A5BC0;
+	Mon, 21 Dec 2026 17:30:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYUA1QGe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFF641F000D9;
-	Mon, 21 Dec 2026 17:30:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEV2syMu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A507F1F000DA;
+	Mon, 21 Dec 2026 17:30:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874250;
-	bh=pDFipGK/Kqwu1SjMoTazgX98Wy5Vds08EVUOyFvsd1o=;
+	s=k20260515; t=1797874246;
+	bh=ct2X93/6yh0vRd9czMHutxMi12kv4sOUHYFhONF3uyE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iYUA1QGezC5Lx5dgN72anO7sRW11FtpgN4XiO7ENh2ziP3ruQIacNzxDfMO6Du+Y4
-	 ak/rAQPLfADByU4s1w1NKd4LQztlQQwdde/8Lduql6vpcSwAG+InvpHcudMf7EpkQs
-	 S40gTh4c87M6eBJWGcEheMbwbdCxiGcjWr9EWOQIOzLMmSb5PYFVAJ8w+cUR1KXBHB
-	 vGvs+lDms4ycwO7+YK5LSO5WWSbbFriTzKxswuWUxvAlJBhsvEW7cm7OPtPw4X/08o
-	 9zllOtbOEIWDxsStCdK/o7i+bA+WqdMyDeQAOvpyhhqlxoMTw+BmW2afwpMFrRQfWS
-	 3/pHyyeU3ozkw==
+	b=CEV2syMuGPtmdbbNb5CpTn6WsgMvz7hDa+qFGth25+O5iuhjCvIFPC1DbzIueU54O
+	 frHxgCquTCgIV4l72yi6WcwodhvP6dyYUuZ1ihp3S3GphP907LFu+IncO1r52bhFAs
+	 Xy2rSUGQJhYp6NdponRh8foqsEQ8ECBhQsIXYdD/HGYEY5UcYgW5IQSANL8nJl+OzZ
+	 LgKlBLyHI9/M7lX/Z6HwWgCOVpNiCQ1uinpqOVL08c5wFxPQRHRNrhm+vvnKTKB98m
+	 +QQ81X8OBarhqhWDTXE3oDUjLfmwp1/FprbacRAx1fTgfVYshkJn14LgzE5NsQRyCi
+	 DFMc5QA43oBJQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Heyang Tan <thy15333007817@163.com>,
-	Jeff Chen <jeff.chen_1@nxp.com>,
-	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+Cc: Sasha Levin <sashal@kernel.org>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	sforshee@kernel.org,
+	shuah@kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: nxpwifi: validate monitor RX extra-header length
-Date: Mon, 21 Dec 2026 11:57:57 -0500
-Message-ID: <20261221171316.1184659-562-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests/mount_setattr: build with a 64-bit off_t
+Date: Mon, 21 Dec 2026 11:57:55 -0500
+Message-ID: <20261221171316.1184659-560-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,322 +71,291 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Heyang Tan <thy15333007817@163.com>
+[ Upstream commit 8fa19db00bf36d334ef67b4a2157ecf3f28456cc ]
 
-[ Upstream commit e7c7c4ca5c41c38bcd6bb08ab57f6ce53f4ed0df ]
+With glibc on 32-bit architectures, off_t is 32 bits unless
+_FILE_OFFSET_BITS=64 is defined, so the 2 GB ftruncate() of the ext4
+image gets a negative length and the test fails:
 
-nxpwifi_recv_packet_to_monif() assumes that rxpd_extra_info fits
-between the rxpd header and the start of the 802.11 frame.  It ensures
-that rx_pkt_offset is at least sizeof(*rxpd), but the following check
-only proves that sizeof(struct ieee80211_hdr) bytes starting at
-rx_pkt_offset are present.
+  mount_setattr_test.c:1048:30: warning: implicit conversion from 'long long' to '__off_t' (aka 'long') changes value from 2147483648 to -2147483648 [-Wconstant-conversion]
 
-If a malformed descriptor sets RXPD_FLAG_EXTRA_HEADER with a
-rx_pkt_offset below sizeof(*rxpd) + sizeof(ext), the 32-byte copy from
-rxpd + 1 can extend past the descriptor-reported end of the frame.  For
-example, when rx_pkt_offset is sizeof(*rxpd), skb->len can be only
-sizeof(*rxpd) + sizeof(struct ieee80211_hdr), while the extra-header
-copy reads through offset sizeof(*rxpd) + sizeof(ext) - 1.
+Build the test with -D_FILE_OFFSET_BITS=64.
 
-Reject such descriptors before copying rxpd_extra_info.  A single check
-next to the existing flag extraction also covers the HE copy site.
-
-The normal skb allocation has enough slack that the over-read stays
-within the allocation, so this is a defensive bounds fix.
-
-Signed-off-by: Heyang Tan <thy15333007817@163.com>
-Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+Link: https://patch.msgid.link/20261103163924.641377-1-sashal@kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e7c7c4ca5c41c` to the checked-out Linux v7.3.6 tree.** Its
-nxpwifi driver accepts a monitor RX descriptor whose claimed metadata
-overlaps the 802.11 frame. That can produce incorrect radiotap
-timestamps or channel flags. In the shortest packet the existing checks
-accept, the 32-byte metadata copy can also read two bytes past
-`skb->len`. The four-line fix applies cleanly, compiles, and uses an
-error path that already frees the packet. [Local
-parser](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:590) · [Caller and error
-handling](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/sta_rx.c:194)
+Backport `8fa19db00bf36` to the **Linux 7.3.6** tree checked out at the
+start of this review. I built its `mount_setattr_test` as a 32-bit glibc
+executable and ran all ten idmapped-mount tests. **Before the patch, all
+ten failed at the same `ftruncate()` assertion. With the one-line
+Makefile change, all ten passed.** [Test results](/tmp/mount-setattr-
+review.EkpVThBY/fixture.log)
+
+The shared checkout moved during verification. I pinned the assessment
+to its original `HEAD`, `1a0388846138e` (`v7.3.6`), and verified that
+the test source, Makefile, and harness used for the builds matched that
+snapshot. The runtime tests used a disposable VM with a Debian
+`7.3.4+deb14-amd64` guest kernel.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `wifi: nxpwifi` is the subsystem. The verb is
-`validate`. The stated intent is to check that the optional RX metadata
-fits before the frame starts. |
-| 1.2 Tags | The complete trailer list is `Signed-off-by: Heyang Tan
-<thy15333007817@163.com>` and `Signed-off-by: Jeff Chen
-<jeff.chen_1@nxp.com>`. There are no other trailers. |
-| 1.3 Body | The author identifies a missing lower bound on
-`rx_pkt_offset`, describes the conditional over-read, and says the
-normal skb allocation has sufficient slack. The message gives no
-affected version, crash trace, or field report. |
-| 1.4 Hidden fix | The subject describes the fix directly. The
-underlying bug is accepting an inconsistent descriptor and interpreting
-frame bytes as receive metadata. |
+- **1.1 Record:** Subsystem `selftests/mount_setattr`. Action `build`.
+  The intent is to compile the mount selftest with a file-offset type
+  wide enough for its ext4 image.
+- **1.2 Record:** The trailers are `Signed-off-by: Sasha Levin
+  <sashal@kernel.org>`, `Link:
+  https://patch.msgid.link/20261103163924.641377-1-sashal@kernel.org`,
+  and `Signed-off-by: Christian Brauner (Amutable)
+  <brauner@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-
+  by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers. The verdict
+  rests on the code and test results.
+- **1.3 Record:** The message gives the compiler diagnostic and the
+  failure mechanism. On a glibc ABI with signed 32-bit `off_t`, the
+  requested 2,147,483,648 bytes converts to −2,147,483,648. The test
+  expects `ftruncate()` to return zero. The message names no affected
+  kernel release.
+- **1.4 Record:** The build-oriented subject describes a functional fix.
+  The narrowing makes fixture setup fail before the idmapped-mount test
+  body runs. [Original submission](https://patch.msgid.link/202611031639
+  24.641377-1-sashal@kernel.org)
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `drivers/net/wireless/nxp/nxpwifi/util.c`,
-one function, four lines added including a blank line, zero removed. |
-| 2.2 Before and after | Previously, the parser checked that the base
-descriptor fit before the frame and that an 802.11 header fit after the
-offset. It then copied the extension whenever its flag was set. The new
-guard returns `-EINVAL` if the flagged extension does not fit before the
-frame. It executes before both the initial copy and the later High
-Efficiency (HE) copy. |
-| 2.3 Mechanism | The local types measure 48 bytes for `struct rxpd`, 32
-for `struct rxpd_extra_info`, and 30 for `struct ieee80211_hdr`. The
-existing frame-length check therefore leaves a possible two-byte logical
-over-read. Even with ample skb data, overlapping the frame makes the
-metadata interpretation wrong. |
-| 2.4 Quality | Combined with the existing `rx_pkt_offset <= skb->len`
-check, the new lower bound proves that the complete extension lies
-inside the skb and ends by the frame start. Equality is accepted, the
-guard is inactive for unflagged descriptors, and the caller frees a
-rejected skb. Regression risk is very low. |
+- **2.1 Record:** One file, one hunk, `+1/−1` in
+  `tools/testing/selftests/mount_setattr/Makefile`. No C function
+  changes.
+- **2.2 Record:** The hunk appends `-D_FILE_OFFSET_BITS=64` to the
+  existing `CFLAGS` for `mount_setattr_test`. Its effect is visible
+  during normal fixture setup, when the test opens the image and sets
+  its size before invoking `mkfs.ext4`. [Makefile](/home/sasha/linux-
+  cve/tools/testing/selftests/mount_setattr/Makefile:3) ·
+  [Fixture](/home/sasha/linux-
+  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:1046)
+- **2.3 Record:** This is a userspace type-width bug. On i386, the
+  original executable imports `ftruncate`; the patched executable
+  imports `ftruncate64`. A focused runtime check measured `off_t`
+  growing from four bytes to eight and the resulting file size growing
+  from zero to exactly 2 GiB.
+- **2.4 Record:** The fix preserves the intended image size and corrects
+  the interface used to request it. The flag applies to the whole test
+  executable, so it can also select large-file variants for other libc
+  calls there. Both x86-64 builds succeeded, and the file-size check
+  succeeded before and after on x86-64.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Both copy sites and the original checks trace to
-`73b01e57ed3e3`, Jeff Chen’s addition of the IW61x driver. Ancestry
-checks place its first mainline release at v7.3 and confirm it is in
-local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. I
-inspected the introducing commit identified by blame and its subsequent
-local file history. |
-| 3.3 File history | The two later local `util.c` commits are
-`00c786a7581e6` (static-analysis fixes) and `ff9b465ddb95d` (station-
-list locking). Neither changed the blamed checks or copies. |
-| 3.4 Author | Heyang Tan also authored `93a443bb4e911` and
-`5033daff1534a`, two nxpwifi debug-output bounds fixes. `MAINTAINERS`
-lists Jeff Chen, the candidate’s committer and second signatory, as
-driver maintainer. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:19769) |
-| 3.5 Prerequisites | The flag, types, variables, and error handling all
-exist locally. Comparing local `util.c` to the candidate’s parent showed
-differences only in the unrelated debug-output function. The fix stands
-alone. |
+- **3.1 Record:** `git blame` traced the 2 GiB argument to
+  `d37d4720c3e79`, which increased the image from 2 MiB because the
+  smaller image could fail ext4 setup. The old size is present in
+  `v6.15` and the new size in `v6.16-rc1`. The introducing commit is an
+  ancestor of the local `v7.3.6` snapshot. The Makefile flags line was
+  last edited by `5d11f2d0eb39d` for a kernel-header search-path fix.
+- **3.2 Record:** There is no `Fixes` trailer to follow. I verified the
+  introduction independently from the blamed commit’s diff and release
+  ancestry.
+- **3.3 Record:** Recent history includes `c465f5591aa84`, which raised
+  the fixture’s tmpfs capacity, and `0bd92b9fe538b`, which moved a
+  wrapper header. Neither changes the width of the `ftruncate()`
+  argument.
+- **3.4 Record:** Sasha Levin’s path-limited history shows other
+  selftest work, including the same-day 32-bit `statmount` warning fix
+  `de48f2a93e4f2`. `MAINTAINERS` lists Christian Brauner and Seth
+  Forshee for the idmapped-mount tests. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:10093)
+- **3.5 Record:** The candidate references no prerequisite commit or new
+  helper. The exact patch applies and the patched test builds against
+  the local source.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched v2 by patch ID. It found
-v1 on October 29 and v2 on November 1, 2026. Jeff Chen questioned when
-the copy could exceed `skb->len` and suggested using the sizes of the
-actual objects. V2 addressed both points. The retrieved thread contained
-no NAK or stable nomination. [Maintainer
-review](https://lore.kernel.org/linux-
-wireless/20261030113042.3895883-1-jeff.chen_1@oss.nxp.com/) · [V2 and
-author response](https://lore.kernel.org/linux-
-wireless/20261101073039.589-1-thy15333007817@163.com/) |
-| 4.2 Recipients | `b4 dig -w` listed Jeff Chen, designated reviewer
-Francesco Dolcini, Johannes Berg, `linux-wireless`, and `linux-kernel`,
-as well as the author. The retrieved review reply was from Chen. |
-| 4.3 Bug report | V1 says static analysis found the issue and the
-author confirmed it with a KASAN reproducer. The retrieved thread
-contains no KASAN trace, independent test result, affected-user count,
-or production failure report. [Original
-submission](https://lore.kernel.org/linux-
-wireless/20261029032957.1422-1-thy15333007817@163.com/) |
-| 4.4 Series | Both revisions were single patches. Searches by author,
-function, and extra-header terminology returned v1, Chen’s reply, and
-v2. No companion patch or later revision appeared. |
-| 4.5 Stable discussion | Searches of the stable archive by subject and
-by driver plus extra-header terminology returned no matches. |
+- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
+  Its revision search found one v1. The two-message thread contains the
+  submission and Brauner’s reply confirming application to `vfs.fixes`.
+  Neither message raises an objection or requests a stable backport. [Su
+  bmission](https://patch.msgid.link/20261103163924.641377-1-
+  sashal@kernel.org) · [Maintainer
+  reply](https://lore.kernel.org/all/20261105-beurteilen-derzeit-
+  auszog-9c0e0ea59233@brauner/)
+- **4.2 Record:** `b4 dig -w` and the message headers confirm that
+  Brauner and Forshee were addressed, with Shuah Khan, `linux-fsdevel`,
+  `linux-kselftest`, and `linux-kernel` copied. Brauner replied. The
+  thread has no individual review or testing trailers.
+- **4.3 Record:** The author reported testing with GCC 16 and Clang 21
+  using `-m32`, and reported the same warnings in KernelCI’s 32-bit ARM
+  builds. The linked message is the patch submission. I found no
+  separate bug report or affected-user count. I independently reproduced
+  the x86 failure.
+- **4.4 Record:** The maintainer’s reply identifies this as patch `1/1`.
+  The revision and author searches found no companion patch required for
+  this fix.
+- **4.5 Record:** The exact-subject stable-list search returned no
+  match. A broader search found older fixture-size and page-size
+  patches. I found no stable-specific nomination or objection for this
+  change in those results.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | Only `nxpwifi_recv_packet_to_monif()` changes. |
-| 5.2 Callers | Its sole local call site is
-`nxpwifi_process_sta_rx_packet()`, gated by `enable_net_mon` and packet
-type `PKT_TYPE_802DOT11`. The caller’s earlier length checks do not
-validate the optional metadata region. [Station RX
-path](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/sta_rx.c:166) |
-| 5.3 Callees and output | The parser uses extension fields for radiotap
-data including timestamp and channel flags, removes the RX descriptor
-with `skb_pull()`, makes room with `skb_cow_head()`, prepends radiotap,
-and hands the skb to `netif_rx()`. The new rejection occurs before those
-operations. [Radiotap construction](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:633) |
-| 5.4 Reachability | SDIO receive or deaggregation, directly or through
-the RX workqueue, reaches `nxpwifi_handle_rx_packet()`, then station RX,
-then the monitor parser. Userspace can configure monitor operation. The
-descriptor comes from the device RX path. I found no evidence that an
-unprivileged user can directly choose its offset or flags. [SDIO
-dispatch](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/sdio.c:983) · [RX
-dispatch](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/txrx.c:18) |
-| 5.5 Similar patterns | The second copy is under `format ==
-NXPWIFI_RATE_FORMAT_HE && has_ext`, so the same guard covers it.
-Searching nxpwifi and the neighboring mwifiex driver found no additional
-parser using this extension type or flag. [HE copy](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:831) |
+- **5.1 Record:** No function is edited. The affected code is
+  `FIXTURE_SETUP(mount_setattr_idmapped)`. [Setup
+  definition](/home/sasha/linux-
+  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:994)
+- **5.2 Record:** Ten `TEST_F(mount_setattr_idmapped, …)` cases share
+  this setup. The kselftest harness calls the fixture setup in the test
+  child and stops before the individual test body on setup failure.
+  [Harness call site](/home/sasha/linux-
+  cve/tools/testing/selftests/kselftest_harness.h:437)
+- **5.3 Record:** The relevant setup sequence is `openat()` →
+  `ftruncate()` → `mkfs.ext4` → loop mount. The assertion checks the
+  return from `ftruncate()` immediately. The local kernel’s
+  `ksys_ftruncate()` returns `-EINVAL` for a negative length. [Fixture
+  sequence](/home/sasha/linux-
+  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:1046) ·
+  [Kernel length check](/home/sasha/linux-cve/fs/open.c:198)
+- **5.4 Record:** Running the userspace selftest reaches this path
+  through the harness. The full fixture first creates a mount namespace
+  and performs mounts. The file-size failure itself was reproducible
+  with an unprivileged process and an ordinary temporary file.
+- **5.5 Record:** The local `memfd` and futex selftests also use
+  `-D_FILE_OFFSET_BITS=64`. There is one `ftruncate()` call in the
+  `mount_setattr` test directory. [memfd Makefile](/home/sasha/linux-
+  cve/tools/testing/selftests/memfd/Makefile:2) · [futex
+  Makefile](/home/sasha/linux-
+  cve/tools/testing/selftests/futex/functional/Makefile:6)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the local tree
 
-| Step | Record: |
-|---|---|
-| 6.1 Target | `git describe HEAD` returned `v7.3.6`, commit
-`1a0388846138`. The Makefile agrees. Direct inspection confirmed both
-unchecked copies in this checkout. |
-| 6.2 Application | `git apply --check --verbose` succeeded with a
-seven-line offset and no conflict. I applied the exact diff to a
-temporary copy of the local driver and compiled the patched `util.o`
-against this checkout. No backport adjustment was needed. |
-| 6.3 Equivalent fix | Inspection of the parser and caller, local file
-history, and a path-limited history search found no equivalent guard in
-this tree. |
+- **6.1 Record:** At `1a0388846138e`, Makefile line 3 lacks the flag and
+  test line 1048 passes `2147483648` to `ftruncate()`. The checked-out
+  stable source contains both conditions needed for the bug.
+- **6.2 Record:** `git apply --check --verbose` passed. The target
+  Makefile and test source are each byte-for-byte identical to their
+  counterparts in the candidate’s parent. No adjustment is needed.
+- **6.3 Record:** The scoped history and source checks found no
+  equivalent local fix. Building and running the unpatched snapshot
+  confirmed the bug remains observable.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** in the requested classification. The
-affected code belongs to the NXP IW61x wireless driver’s monitor receive
-path. Its SDIO configuration depends on CFG80211 and MMC. [Driver
-Kconfig](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/Kconfig:12) |
-| 7.2 Activity | The latest 20 local driver commits show active
-maintenance, including beacon-length validation, RX reorder fixes, and
-SDIO error handling. Blame independently establishes the age of this
-particular bug. |
+- **7.1 Record:** **IMPORTANT**, with impact confined to filesystem
+  selftest coverage. The affected executable tests VFS idmapped mounts.
+  The patch changes only its build flags. [Selftest
+  target](/home/sasha/linux-cve/tools/testing/selftests/Makefile:81)
+- **7.2 Record:** The directory’s recent history shows ongoing
+  maintenance, including fixture sizing, new mount test cases, and
+  harness integration. The history identifies the 2 GiB size change
+  specifically as the origin of this failure.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users capturing monitor traffic with the affected
-driver. The current checkout’s saved `.config` disables NXPWIFI and MMC,
-so a kernel built with that configuration would not exercise the path. |
-| 8.2 Trigger | Monitor reception must be enabled, and the device must
-supply an 802.11 RX descriptor claiming an extension with insufficient
-space before the frame. Field frequency and unprivileged control of the
-descriptor are unverified. |
-| 8.3 Severity | **LOW for demonstrated operational impact.** Code
-inspection establishes incorrect capture metadata and a source-level
-copy extending up to two bytes beyond logical packet data. The SDIO path
-allocates aligned buffers and trims packets to their logical length,
-consistent with the author’s account of normal allocation slack. I found
-no demonstrated crash, disclosure, or corruption of kernel memory. [RX
-allocation](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:1122) |
-| 8.4 Trade-off | The benefit is specific: malformed input is discarded
-before it can produce a misleading capture record. The cost is one
-guarded comparison, with existing ownership and cleanup rules. That
-favors backporting even with limited field-impact evidence. |
+- **8.1 Record:** Affected users are developers and CI systems building
+  this selftest for a glibc ABI whose default `off_t` is 32 bits. The
+  failure removes coverage of all ten tests sharing the fixture.
+- **8.2 Record:** The trigger is deterministic whenever such a build
+  reaches image creation. It requires neither memory pressure nor a
+  race. Building the test also fails if the conversion diagnostic is
+  promoted to an error.
+- **8.3 Record:** **MEDIUM** severity for kernel validation. The
+  original executable failed all ten tests at line 1048, obscuring
+  whether the kernel’s idmapped-mount operations worked. The observed
+  failure was in the test process.
+- **8.4 Record:** **High benefit for affected test runs, low regression
+  risk.** The same guest ran both binaries: `0/10` passed before and
+  `10/10` after, with zero skips. The patch changes one compiler flag
+  for one executable. [Before-and-after test log](/tmp/mount-setattr-
+  review.EkpVThBY/fixture.log:56)
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for inclusion is the demonstrably incorrect
-parser bound, its presence in v7.3.6, maintainer review, and clean
-application and compilation. The limiting evidence is the narrow
-monitor-only path, normal allocation slack, and lack of a field report.
-The outstanding questions concern frequency and runtime consequences.
-Neither is needed to establish the parsing error.
+- **9.1 Record:** Evidence for backporting includes a reproduced runtime
+  failure, successful before-and-after testing, a maintainer-confirmed
+  standalone patch, and clean applicability. The limiting factor is the
+  narrow population affected. ARM execution and the total number of
+  affected users remain unverified.
+- **9.2 Record:** Applying the requested criteria to the local tree
+  gives the following results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:10)
 
-**9.2 Record:** I applied the six requested criteria using the
-checkout’s stable rules, which also allow concrete correctness problems
-below crash severity. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Correct 2 GiB file size and
+  ten passing fixture tests |
+  | Fixes a real user-visible bug | PASS | Ten reproducible false
+  failures in the 32-bit selftest |
+  | Important issue | PASS | An entire fixture loses coverage; strict
+  builds also fail |
+  | Small and contained | PASS | One Makefile line replaced, `+1/−1` |
+  | No new feature or API | PASS | Uses an existing libc build flag |
+  | Applies to the local tree | PASS | Matching source blobs, clean
+  apply check, successful build |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **PASS** | The bounds follow from
-the local types. The patched object built, and five compile-time
-boundary checks passed. Hardware runtime testing remains unverified. |
-| 2. Fixes a real user-affecting bug | **PASS** | The monitor output
-path consumes frame bytes as radiotap metadata when the regions overlap.
-|
-| 3. Important enough for stable | **PASS** | A concrete packet-boundary
-violation affects capture correctness. This judgment does not depend on
-a security or crash claim. |
-| 4. Small and contained | **PASS** | Four added lines in one driver
-function. |
-| 5. No new feature or API | **PASS** | The sole change rejects an
-inconsistent descriptor through an existing error return. |
-| 6. Applies to this tree | **PASS** | The exact upstream diff applied
-and the changed translation unit compiled against v7.3.6. |
-
-**9.3 Record:** No exception category is needed. This is a receive-
-parser bounds fix.
-
-**9.4 Record:** The technical merits support inclusion in this checkout.
-The guard enforces the layout the parser already assumes, covers both
-copies, and has a verified cleanup path.
+- **9.3 Record:** The **build-fix** exception applies. Correcting the
+  build also restores runtime test coverage.
+- **9.4 Record:** The direct backport is warranted for the starting
+  `v7.3.6` snapshot.
 
 ### Verification
 
-- **Phase 1** — Matched the subject in path-limited git history. `git
-  show` confirmed the full message, author, committer, and both
-  trailers.
-- **Phase 2** — Read the full function, diff, and type definitions. `git
-  show --numstat` confirmed `+4/−0`. Kernel compile-time assertions
-  verified the 48-, 32-, and 30-byte sizes. Five assertions using the
-  patch’s predicate checked the flag-clear case and the lower, exact,
-  and above-boundary cases.
-- **Phase 3** — Blamed both copy sites, inspected the introducing
-  commit, ran release-tag and `HEAD` ancestry checks, and searched path-
-  limited file and author histories. Checked roles in `MAINTAINERS`.
-- **Phase 4** — Ran `b4 dig` in default, revision, recipient, and mbox
-  modes. Read all three archived messages. Direct web opens and GET
-  searches failed, but the thread mbox and lore’s POST search interface
-  succeeded. The stable archive explicitly returned “No results found”
-  for both queries.
-- **Phase 5** — With no semcode tool available, used `git grep` and
-  direct reads of SDIO, RX workqueue, dispatch, station RX, monitor
-  configuration, and radiotap code. These established the caller, gates,
-  packet ownership, and both copy sites.
-- **Phase 6** — Checked `git describe`, the Makefile, local source,
-  candidate ancestry, parent diff, and local history. Dry-ran and
-  applied the diff, built `util.o` in a temporary directory, and
-  confirmed the resulting object contains the changed function. The
-  tracked driver files remained clean.
-- **Phase 7** — Read the driver Kconfig, maintainer entry, and the
-  latest 20 path-limited driver commits.
-- **Phase 8** — Checked the saved configuration, RX buffer allocation
-  and trimming, descriptor fields consumed, and monitor delivery.
-  **Unverified:** hardware runtime behavior, field frequency, direct
-  unprivileged control, and production crash or disclosure. The KASAN
-  result is the author’s report.
-- **Phase 9** — Compared the verified scope, failure mode, test
-  coverage, and apply result with the local stable rules. The decision
-  rests on capture correctness and the bounded change.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `HEAD`, version Makefile, and `make
+kernelversion`. Found the exact candidate by path-limited subject search
+on `origin/master`; the local `master` search returned no match. Read
+its full message and trailers. |
+| 2 | Inspected the patch, line counts, local Makefile, fixture, and
+glibc declarations. Built the actual target before and after with Clang
+21.1.8. Both x86-64 builds passed. The initial i386 builds lacked
+development headers; after extracting matching glibc development files
+under `/tmp`, both built and only the original emitted the narrowing
+warning. `nm` confirmed the i386 symbol change. |
+| 3 | Blamed the flag and size lines, inspected the introducing diff,
+checked release-tag contents and ancestry, and searched file, subsystem,
+and author history with path limits. These checks distinguished the
+image-size regression from nearby fixture fixes. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both archived
+messages. Direct web requests failed, including HTTP 403 from the HTML
+endpoint. Public-inbox mailbox queries succeeded for the bug
+description, author, and stable-list searches. |
+| 5 | Semcode was unavailable. Inspected the harness macros, ten fixture
+registrations, libc prototypes, syscall length check, and analogous
+selftest Makefiles. The built executable’s test listing confirmed the
+ten cases. |
+| 6 | Compared Git blob IDs and ran the exact diff through `git apply
+--check`. After detecting the concurrent checkout change in the reflog,
+rechecked the source and harness against the original commit. |
+| 7 | Read the idmapped-mount and kselftest `MAINTAINERS` entries, top-
+level selftest target list, and the latest 20 path-limited subsystem
+commits. |
+| 8 | Verified that `-Werror=constant-conversion` fails before and
+passes after. The sandbox blocked native i386 execution and mount
+namespace creation. A separate unprivileged i386 run returned `EINVAL`
+before and produced a 2 GiB file after. Both x86-64 probes produced 2
+GiB. The disposable VM then ran all ten actual i386 fixture cases with
+each binary and shut down successfully. |
+| 9 | Checked the local stable rules against the verified diff, build,
+and runtime results. The ARM observation is attributed to the submitter;
+the independent runtime evidence is from x86. |
 
 **YES**
 
- drivers/net/wireless/nxp/nxpwifi/util.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ tools/testing/selftests/mount_setattr/Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/nxp/nxpwifi/util.c b/drivers/net/wireless/nxp/nxpwifi/util.c
-index cf94fba22f791..7dd122f3c7f58 100644
---- a/drivers/net/wireless/nxp/nxpwifi/util.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/util.c
-@@ -623,6 +623,10 @@ int nxpwifi_recv_packet_to_monif(struct nxpwifi_private *priv,
+diff --git a/tools/testing/selftests/mount_setattr/Makefile b/tools/testing/selftests/mount_setattr/Makefile
+index 4d4f810cdf2c1..2e5b16fcdf10c 100644
+--- a/tools/testing/selftests/mount_setattr/Makefile
++++ b/tools/testing/selftests/mount_setattr/Makefile
+@@ -1,6 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0
+ # Makefile for mount selftests.
+-CFLAGS = -g $(KHDR_INCLUDES) -Wall -O2 -pthread
++CFLAGS = -g $(KHDR_INCLUDES) -Wall -O2 -pthread -D_FILE_OFFSET_BITS=64
  
- 	has_ext = rxpd->flags & RXPD_FLAG_EXTRA_HEADER;
- 
-+	if (has_ext &&
-+	    rx_pkt_offset < sizeof(*rxpd) + sizeof(ext))
-+		return -EINVAL;
-+
- 	if (has_ext)
- 		memcpy((void *)&ext, (void *)(rxpd + 1), sizeof(ext));
+ LOCAL_HDRS += ../filesystems/wrappers.h
  
 -- 
 2.53.0
