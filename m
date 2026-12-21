@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874611;
-	b=haV8mj5UfWdBw2siny8TKzKnyS9AnnFSHS6G6JW/DqQIf2CVdC/MNlMhkyEp0+/nKwDF
-	 pWPabH28JjY8e9In5ju4KVyRS1gyGJTK2uvHtezJe1gg+0i9nlbAXT0mlu/+q6ST3NxQn
-	 y6JSc30umaUbLOf58jnq7CnXxY0BuAX/NR+J8RfAxxib4A/qZalgygmLjKzDGCwwBvNgD
-	 Y/Wy6eRITWciES+aT6LGJDxzMN3UYcPQ9tuQA9N+K6UdNtwz+1CK7QcBdbUkCU2HEM+jP
-	 7L6+XRTLqr6y2Y5v36mOVcKqreUSXcnasi8rl9Z+3iW2mddRWF4pl9Y6hMnJq0S6xwQ==
+	t=1797874618;
+	b=SV6fYQaeFwQGEotgN5vvJhxNVhnkCDUQd6+rjZxTmnzSVFciyC4g5VCHxs5Bc8ByAnZi
+	 cqh4DsJHE9hqYUyO4OQZfInbvLRTvE2MxllDoBpcf5D1rkuAEVDLGvlj/6vlhsDkappxl
+	 KjSnAdXQtTlzRhdo5LQHiF7CJIuqjJLf5W9eMEeYQG20FBXgbCfquKBORM3TNo6b7wZfQ
+	 rhVL96/a7qjBP2UPAFCxR6exvbpBGeVCzOVOXb3/OEEQcQbYYQMn/T1Qo90yA206aSkjZ
+	 32w3S7pLLGYr5soMIQ5oDjYfwss0uxCCM+FyFfM8fQSFySrzLiM/YTCR868VpukY9Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874618;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=iQ4e/kEntM4tlhWp+ugMRoXB7J8rs/GnQKop/oiO2hc=;
-	b=Rec9/zH0qBAnFKEujM1MEqz9D2sIEnHlG14ZZGpkEAwtpBk9NzyU5x3FI2HEygzgR/pz
-	 EYKzsxEcoX7DGenzuCzqoQM2XGp+D8V0hbmyPiPaXMaoJ4YHwSTGirW5j4SvP2O9ieKvx
-	 nnL1PUzhtkWhRlJ00Uv3Km2EPo6mtW4thkH+dj+EAOxX2OQsbEZyCpAX7ZiKQeixyfxyF
-	 9AKjCyCy0vpuBXumLU64b6fdMe6aEgoGERWwU9DTIXb22R1ZrW32o+oqpWnshzbYbr8f7
-	 oTd8NdMNWdgH7ENkQ/ZBLcNoyxyNlNUIMOlpLrSY5KYLdEkmEnlTH8hehiAJOkNFg0w==
+	bh=fpChiRCT8OYpPjU+YDVLGC1RKMJOT6NeyOHFXjSshWg=;
+	b=RIa+ttPXGB0mVw7V3vSKmXmNtT2rL3xYwAnLMGtWK4E+Iua5ZpgGgJLn7FrQWQEYsDV8
+	 7BWptYBfpcimr7e5lx5kPTEnzZp4P1DbwdQrsC/EZSCd+EkN9HtUjfXBP2Ibwbeuq7a4c
+	 yOMRAaP5w5HjC6Cz6HOcH/Olu+8ky1hLVq98hSTcJIG3Ior7W2l/XzbRkVbkW7yc4KhFs
+	 Fxjff9m2PN/odaA3emcl1FtfR/8Vi1WUbLRTE/OcKam9uJeIdhVZ2kNOdPEMrfWr4iGA7
+	 W63ODicw8lvKsEPi8oSq7Nn+Vvl6fAH4f8x9H7rr2Ip8vShFMDZlfozCquvw0q7CJHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBOmrtHP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HngsWbD2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F121613214D;
-	Mon, 21 Dec 2026 17:36:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 873E4606F9DE;
+	Mon, 21 Dec 2026 17:36:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBOmrtHP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C474C1F000DC;
-	Mon, 21 Dec 2026 17:36:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HngsWbD2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14BA81F000DA;
+	Mon, 21 Dec 2026 17:36:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874610;
-	bh=iQ4e/kEntM4tlhWp+ugMRoXB7J8rs/GnQKop/oiO2hc=;
+	s=k20260515; t=1797874618;
+	bh=fpChiRCT8OYpPjU+YDVLGC1RKMJOT6NeyOHFXjSshWg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MBOmrtHPalMPRJWITpMUD0fn/F4LMMgj0uTupsjiacgwk+W8+XqRcLhwRAJYUWF7W
-	 ABBvXUucVTSGPhk2roC829MjA5qGtsyr5O8HBGxYgx/npFV4xeRHw0iRkQV4voiBx4
-	 5z6mEHRB2kX9bvhoxlgTfh9rs/7Z/KcGAzt6KwCYQALkwloNMOllLUOHEtxC68FpR5
-	 ifiQNhNIPPgBxueo5Kwy7O1HPEymx2uRCqcp7lxXPDG/+b9EuGGUamuftsUtas4j3P
-	 RDcy422yTIOfu+FpxR/3gIzhRdkPwjfUo7ADwwVsX1z05PkpS1c2KFDXvYu4RuBXtI
-	 7wExgdqsD5Jdg==
+	b=HngsWbD2eXoNhC1AiONaXcl86CYuT6JuP/dMk5Uq8Xhn7RTXGB4ctqcI+EDDo8vme
+	 h0F1m130avqFMu4niqxkbpaNq8e9yOnsBDkeKyUMmv6luXPxV0RN6cb79rYYxpnQDi
+	 nu0X8cqD5EE3hos7eUU9WplcHXQJW/oRg835b7RfXtAbPAS+zrDqZ/h86b/AnD7F/J
+	 VGdRLV9lKtxqZ+1eBvshLbUdZmToNjYUTrDGbChGCAbjXIvHE2h0QcB6Zw9E1FmhnQ
+	 rjG+c/xo7jTkbRb19PJs24o9Jar2dZPQXUtBA9ZBN+DPoLXVsk7J1hSaLgm7mc4pNf
+	 Bga80wPAmXi7Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Maninder Singh <maninder1.s@samsung.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Sander Vanheule <sander@svanheule.net>,
+	Kory Maincent <kory.maincent@bootlin.com>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Jonas Jelonek <jonas@jonasjelonek.de>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	richard@nod.at,
-	anton.ivanov@cambridgegreys.com,
-	johannes@sipsolutions.net,
-	linux-um@lists.infradead.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] um: take reference of stack before using it in get_wchan
-Date: Mon, 21 Dec 2026 12:01:18 -0500
-Message-ID: <20261221171316.1184659-763-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: pse-pd: realtek-pse-mcu: add gen1 I2C transport
+Date: Mon, 21 Dec 2026 12:01:22 -0500
+Message-ID: <20261221171316.1184659-767-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,340 +75,253 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Maninder Singh <maninder1.s@samsung.com>
+From: Sander Vanheule <sander@svanheule.net>
 
-[ Upstream commit 5b5df6678080e4852f9e56e13fe0988c82ac8a1b ]
+[ Upstream commit ca4bd46de863970281657004c4c536e05cc6b239 ]
 
-Stack of task can be freed earlier than task in case of
-THREAD_INFO_IN_TASK. So separate reference of stack should be there.
+Provide the required data for the gen1 raw I2C binding, which like for
+gen2 is simply the gen1 protocol data with the native_i2c flag set.
 
-Help of THREAD_INFO_IN_TASK config also suggests to take this
-reference before calling get_wchan.
-
-KASAN also reports it in case of manual race reproduction:
-[   18.400000] BUG: KASAN: vmalloc-out-of-bounds in __get_wchan+0x91/0xd9
-[   18.400000] Read of size 8 at addr 00000000648bfad0 by task cat/25
-..
-
-Adding try_get_task_stack() to make sure stack's sanity.
-
-Signed-off-by: Maninder Singh <maninder1.s@samsung.com>
-Link: https://patch.msgid.link/20260429060755.1541742-1-maninder1.s@samsung.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Sander Vanheule <sander@svanheule.net>
+Reviewed-by: Kory Maincent <kory.maincent@bootlin.com>
+Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Acked-by: Jonas Jelonek <jonas@jonasjelonek.de>
+Link: https://patch.msgid.link/20261018161248.376205-3-sander@svanheule.net
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `5b5df6678080` to the checked-out Linux v7.3.6 tree.** Its
-UML wait-channel walker can read a task’s kernel stack after the stack
-has been released. The author reported an eight-byte invalid read under
-KASAN. The patch applies cleanly, builds for 64-bit UML, and passed a
-focused test of reference handling on all four return paths.
+Recommendation: **YES** for this tree (v7.3.6). The patch adds a match
+entry for a new board to a driver that is already in 7.3, so it falls
+under the stable "new device ID" exception. It fixes no bug, but it
+applies cleanly, touches only 9 lines, and can't change behaviour for
+any existing user.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** The subsystem is `um`, the action is “take reference,”
-  and the intent is to keep another task’s kernel stack alive while
-  reading its wait channel.
-- **1.2 Record:** The committed message has three trailers, in order:
-  `Signed-off-by: Maninder Singh <maninder1.s@samsung.com>`, `Link: http
-  s://patch.msgid.link/20260429060755.1541742-1-
-  maninder1.s@samsung.com`, and `Signed-off-by: Johannes Berg
-  <johannes.berg@intel.com>`. The original submission also carried
-  `Fixes: 2f681ba4b352 ("um: move thread info into task")`. [Original
-  submission](https://lore-kernel.gnuweeb.org/linux-
-  um/20260429060755.1541742-1-maninder1.s@samsung.com/)
-- **1.3 Record:** The author manually reproduced a race and reported
-  `KASAN: vmalloc-out-of-bounds` in `__get_wchan`, an eight-byte read by
-  `cat/25`. The stated cause is the separate lifetime of the kernel
-  stack under `THREAD_INFO_IN_TASK`. The report gives no affected
-  release number. [Author’s report](https://lore-
-  kernel.gnuweeb.org/linux-
-  um/20260429060755.1541742-1-maninder1.s@samsung.com/)
-- **1.4 Record:** This is an explicit memory-safety fix. The message
-  identifies both the missing lifetime guarantee and an observed invalid
-  read.
+- **1.1 Subject:** subsystem `net: pse-pd: realtek-pse-mcu`. The verb is
+  "add" (gen1 raw-I2C transport). It reads like a feature, but the
+  change only adds a compatible string to an existing driver.
+- **1.2 Tags:** Reviewed-by Kory Maincent (PSE framework co-maintainer);
+  Acked-by Oleksij Rempel (PSE maintainer) and Jonas Jelonek (driver
+  author); Link to 20261018161248.376205-3; SoB Jakub Kicinski. There
+  are no Reported-by, Tested-by, Fixes: or Cc: stable tags.
+- **1.3 Body:** gen1 MCUs can be wired with raw I2C framing as well as
+  SMBus framing. The kernel already has match data for gen2 + raw I2C,
+  so this adds the gen1 equivalent. The cover letter says the Ubiquiti
+  UniFi Switch Lite 16 PoE uses gen1 over plain I2C, and that "this is
+  sufficient to let the existing code talk to the management MCU". So
+  without it, that board's PoE controller has no driver.
+- **1.4 Hidden fix?** No. This enables hardware; it fixes no defect.
 
-### Phase 2 — Diff
+## Phase 2: Diff
 
-- **2.1 Record:** `arch/um/kernel/process.c` is the only changed file,
-  with 18 insertions and 5 deletions. The existing `__get_wchan()`
-  becomes a wrapper around a new file-local `___get_wchan()`.
-- **2.2 Record:** The first hunk moves the existing walk into the
-  private helper and removes its raw stack-pointer NULL check. The
-  second hunk acquires a stack reference before calling the helper,
-  returns zero if acquisition fails, and releases the reference after
-  the helper returns. This covers a successful lookup, an exhausted
-  scan, and an out-of-range saved stack pointer.
-- **2.3 Record:** The bug is a stack-lifetime race. `task_stack_page()`
-  reads `task->stack`. A nonzero value establishes no ownership.
-  `try_get_task_stack()` increments the reference count only while it is
-  nonzero, and `put_task_stack()` releases the stack on the final
-  decrement. [Stack-reference helpers](/home/sasha/linux-
-  cve/include/linux/sched/task_stack.h:69) · [Release
-  implementation](/home/sasha/linux-cve/kernel/fork.c:517)
-- **2.4 Record:** Every successful acquisition reaches exactly one
-  release, including when the private helper returns early. The stack
-  bounds, symbol-selection logic, public function signature, and zero-
-  result convention are preserved. The main runtime cost is one
-  reference acquisition and release per successful pin.
+- **2.1 Scope:** 3 files, +9/−1.
+  - core.c gains a new `rtpse_mcu_gen1_i2c_data` (gen1 dialect,
+    `native_i2c = true`) plus its export, and a comment changes from
+    singular to plural.
+  - i2c.c gains one `of_device_id` entry, `realtek,pse-mcu-gen1-i2c`.
+  - The header gains one extern.
+- **2.2 Behaviour:** before, a node with this compatible didn't bind.
+  After, it binds and `rtpse_mcu_i2c_probe()` selects
+  `rtpse_mcu_i2c_native_ops` because `match->native_i2c` is true. That
+  ops set and `rtpse_mcu_dialect_gen1` both already exist, so no new
+  logic runs. Nodes with the existing compatibles are untouched.
+- **2.3 Category:** (h), a new device ID / match-table entry.
+- **2.4 Quality:** trivially correct. It mirrors the existing
+  `rtpse_mcu_gen2_i2c_data` exactly. Regression risk for current users
+  is essentially zero.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-- **3.1 Record:** Blame traces the walker and raw pointer check to
-  `c11274655558` (“uml: implement get_wchan”), first released in
-  v2.6.25. The relevant lifetime change came later: `2f681ba4b352` made
-  UML select `THREAD_INFO_IN_TASK`, first appearing in v6.13-rc1. It is
-  an ancestor of local `HEAD`. [UML configuration](/home/sasha/linux-
-  cve/arch/um/Kconfig:45)
-- **3.2 Record:** Although the committed message omits `Fixes:`, I
-  checked the target named in the submission. Its diff adds the UML
-  Kconfig selection. Eight subsequent local commits touched `process.c`,
-  including initial SMP support. The local walker still has the original
-  unpinned read. [Local walker](/home/sasha/linux-
-  cve/arch/um/kernel/process.c:279)
-- **3.3 Record:** File history identifies `42a20f86dc19` as the earlier
-  scheduler wrapper that keeps a task blocked while inspecting it. That
-  wrapper checks scheduler state under `p->pi_lock`. Stack ownership is
-  handled separately. The candidate was posted as `[PATCH 1/1]`.
-  [Scheduler wrapper](/home/sasha/linux-cve/kernel/sched/core.c:2166)
-- **3.4 Record:** The scoped author search found no earlier Maninder
-  Singh commit under `arch/um` in local `HEAD`. Johannes Berg, who
-  committed and signed off the fix, is a listed UML maintainer. [UML
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:28498)
-- **3.5 Record:** Both reference helpers and the required header are
-  present locally. The Kconfig help explicitly calls for using this pair
-  in `get_wchan()`. The build confirmed that the candidate needs no
-  prerequisite patch. [Kconfig contract](/home/sasha/linux-
-  cve/init/Kconfig:214)
+- **3.1:** the driver arrived in three commits:
+  - 44566e614d84a (core)
+  - 4c088d9eb32fe (I2C transport)
+  - 5cc93d9897496 (UART transport)
 
-### Phase 4 — Mailing lists
+  All three are ancestors of HEAD, from the 7.3 cycle (DT binding
+368990e9f6c61).
+- **3.2:** there is no Fixes: tag, because nothing is fixed.
+- **3.3:** this is patch 2/2. Patch 1/2, 9e6df8d57ee55, is a bindings-
+  only YAML change adding the compatible and `ubnt,usw-lite-16-poe-pse`.
+  It is not a build or runtime dependency. I found no later commits to
+  these driver files on master after this one.
+- **3.4:** the author, Sander Vanheule, is a regular Realtek Otto
+  platform contributor (realtek-otto watchdog fixes etc.). The driver
+  author acked the patch.
+- **3.5:** every referenced symbol (`rtpse_mcu_dialect_gen1`, the
+  `native_i2c` field, the native ops) exists in this tree, so the patch
+  stands alone.
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. Its
-  revision search found one version, dated April 29, 2026. The retrieved
-  thread contained the submission alone, with no reviewer objection,
-  requested revision, or stable nomination. [Patch thread](https://lore-
-  kernel.gnuweeb.org/linux-
-  um/20260429060755.1541742-1-maninder1.s@samsung.com/)
-- **4.2 Record:** `b4 dig -w` confirmed that all three listed UML
-  maintainers—Richard Weinberger, Anton Ivanov, and Johannes Berg—were
-  recipients, along with `linux-um` and `linux-kernel`. Berg’s sign-off
-  is verified. The commit has no `Reviewed-by:` or `Tested-by:` trailer.
-- **4.3 Record:** The author’s submission is the bug report found by the
-  UML archive search. It documents one manual KASAN reproduction. The
-  number of affected users and frequency in production are unknown.
-  [Archived report](https://lore-kernel.gnuweeb.org/linux-
-  um/20260429060755.1541742-1-maninder1.s@samsung.com/)
-- **4.4 Record:** The `[PATCH 1/1]` submission, revision search, and
-  author/subject search identified a standalone change.
-- **4.5 Record:** The stable archive mirror returned no exact-subject
-  match. A broader symptom search found older release-summary messages.
-  I found no stable-specific technical objection or nomination for this
-  change.
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics
+- **4.1:** `b4 dig -a` finds only v1: "[PATCH net-next 0/2] net: pse-pd:
+  Plain I2C transport for Realtek Gen1", 2026-10-18. The applied version
+  is that v1.
+- **4.2:** reviewers and ackers were the PSE maintainers (Rempel,
+  Maincent), the driver author (Jelonek), the DT maintainers on patch 1
+  (Krzysztof, Rob), and the netdev maintainers. All replies were acks or
+  reviews, with no objections.
+- **4.3:** not applicable; there was no bug report.
+- **4.4:** the series is 2 patches, and only the binding doc is a
+  companion.
+- **4.5:** the saved thread has no stable nomination and no stable
+  discussion.
 
-- **5.1 Record:** The affected functions are the architecture entry
-  point `__get_wchan()` and its new private stack walker
-  `___get_wchan()`.
-- **5.2 Record:** Generic `get_wchan()` calls the architecture entry
-  point. It excludes the current task and checks that the target is
-  neither running nor waking and is off the run queue. Its local procfs
-  caller is `proc_pid_wchan()`. The new private helper has one caller.
-  [Scheduler](/home/sasha/linux-cve/kernel/sched/core.c:2166) ·
-  [Procfs](/home/sasha/linux-cve/fs/proc/base.c:413)
-- **5.3 Record:** The walker reads the saved stack pointer and scans
-  stack words using `in_sched_functions()` and `kernel_text_address()`.
-  On the release side, `finish_task_switch()` calls
-  `put_task_stack(prev)` for a dead task. The generic wait-channel state
-  test permits an off-runqueue `TASK_DEAD` task, so holding the task
-  reference and scheduler lock leaves a genuine gap in stack ownership.
-  [Walker](/home/sasha/linux-cve/arch/um/kernel/process.c:284) ·
-  [Scheduler release](/home/sasha/linux-cve/kernel/sched/core.c:5422)
-- **5.4 Record:** A permitted `/proc/<pid>/wchan` read reaches
-  `proc_single_show()`, `proc_pid_wchan()`, generic `get_wchan()`, and
-  the UML walker. `proc_single_show()` holds a `task_struct` reference
-  across the callback. `proc_pid_wchan()` checks
-  `PTRACE_MODE_READ_FSCREDS`. This is reachable from ordinary process
-  context. [Procfs task reference](/home/sasha/linux-
-  cve/fs/proc/base.c:781) · [Access check](/home/sasha/linux-
-  cve/fs/proc/base.c:423)
-- **5.5 Record:** The local x86, arm64, and RISC-V wait-channel
-  implementations already use the same acquire/walk/release pattern.
-  [x86](/home/sasha/linux-cve/arch/x86/kernel/process.c:1041) ·
-  [arm64](/home/sasha/linux-cve/arch/arm64/kernel/process.c:813) ·
-  [RISC-V](/home/sasha/linux-cve/arch/riscv/kernel/stacktrace.c:168)
+## Phase 5: Code semantics
 
-### Phase 6 — Local applicability
+- **5.1:** no functions change; the change is data only (match table and
+  match data).
+- **5.2–5.4:** `rtpse_mcu_i2c_probe()` is reached only through an OF
+  match on the new compatible. It calls `device_get_match_data()`, then
+  the `native_i2c` branch, then `rtpse_mcu_register()`. That path is
+  identical to the existing gen2-i2c one. Userspace cannot reach it; it
+  needs a DT node on that board.
+- **5.5:** the same pattern already exists for gen2
+  (`rtpse_mcu_gen2_i2c_data`).
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The Makefile confirms 7.3.6. Both the UML Kconfig
-  selection and the unpinned walker are present.
-  [Makefile](/home/sasha/linux-cve/Makefile:2) · [Affected
-  code](/home/sasha/linux-cve/arch/um/kernel/process.c:279)
-- **6.2 Record:** The entire local `process.c` blob matches the patch
-  preimage, `63b38a3f73f78`. `git apply --check --verbose` succeeded.
-  The patched object compiled with the local tree’s 64-bit UML
-  `defconfig`. No adaptation is needed.
-- **6.3 Record:** The local source, scheduler wrapper, and path-limited
-  history show no equivalent fix. The procfs reader still reaches the
-  unpinned walk.
+## Phase 6: Local tree
 
-### Phase 7 — Subsystem
+- **6.1:** the tree is v7.3.6. All driver files are present and the
+  match table has the gen1-smbus, gen2-smbus and gen2-i2c entries.
+- **6.2:** `git apply --check` on the upstream patch succeeds
+  (APPLY_OK).
+- **6.3:** the tree has no gen1-i2c support yet. Neither this tree nor
+  master has an in-tree DTS that uses the compatible; it would come from
+  downstream (OpenWrt-style) device trees.
 
-- **7.1 Record:** **PERIPHERAL** in the requested classification. The
-  change is confined to User-Mode Linux architecture code.
-- **7.2 Record:** The last 20 `arch/um` commits show active maintenance,
-  including time-travel scheduling and vector-driver fixes. The scoped
-  file history and blame establish the age of this particular walker
-  independently of that activity.
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+- **7.1:** `drivers/net/pse-pd`, a PoE controller driver for Realtek
+  switch SoCs. PERIPHERAL.
+- **7.2:** the subsystem is active, and this driver is brand new (7.3).
 
-- **8.1 Record:** The affected population is UML guest users. The
-  verified userspace path uses procfs and `CONFIG_KALLSYMS`. Both were
-  enabled in the UML configuration used for the build.
-- **8.2 Record:** The timing condition is a permitted wait-channel read
-  overlapping release of the target’s stack. An unprivileged reader can
-  reach the lookup when the procfs and ptrace checks permit access. The
-  author demonstrated the race manually. Its natural frequency is
-  unverified. [Ptrace permissions](/home/sasha/linux-
-  cve/kernel/ptrace.c:305) · [Author’s report](https://lore-
-  kernel.gnuweeb.org/linux-
-  um/20260429060755.1541742-1-maninder1.s@samsung.com/)
-- **8.3 Record:** **HIGH** severity for the affected guest. KASAN
-  observed an invalid kernel-memory read. The published report does not
-  establish a panic, disclosure, or privilege escalation.
-- **8.4 Record:** **High benefit for affected UML users, low regression
-  risk.** The patch closes the observed lifetime gap with an existing
-  API. A focused test of the compiled function verified that failed
-  acquisition skips the walk and that all three acquired paths restore
-  the reference count.
+## Phase 8: Impact and risk
 
-### Phase 9 — Synthesis
+- **8.1 Who is affected:** owners of the Ubiquiti USW-Lite-16-PoE, or
+  other gen1-over-raw-I2C boards, running 7.3.y.
+- **8.2 Trigger:** only a DT node with the new compatible.
+- **8.3 Failure without the patch:** PoE management doesn't work on that
+  hardware, because nothing binds. That is a hardware-enablement gap,
+  not a crash.
+- **8.4 Risk vs benefit:** the benefit is modest (one board family, and
+  7.3.y is not an LTS). The risk is essentially zero, since only the new
+  compatible reaches the new data. That ratio is the usual one for
+  device-ID additions.
 
-- **9.1 Record:** Evidence for backporting includes the KASAN report,
-  confirmed local lifetime mismatch, documented helper contract,
-  matching architecture precedents, exact preimage, clean build, and
-  passing control-flow test. The limiting evidence is the UML-specific
-  reach and the absence of a post-fix KASAN run in a booted guest. No
-  missing dependency or conflicting local change was found.
-- **9.2 Record:** The six requested criteria give the following results.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:6)
+## Phase 9: Synthesis
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Balanced ownership by
-  inspection, successful UML build, four return paths exercised |
-  | Real user-reachable bug | PASS | Procfs call chain and author-
-  reported KASAN read |
-  | Important issue | PASS | Kernel stack memory-safety violation |
-  | Small and contained | PASS | One architecture file, 18 additions and
-  5 deletions |
-  | No new feature or API | PASS | Existing entry point and return
-  convention preserved |
-  | Applies to this tree | PASS | Identical preimage, clean apply check,
-  successful object build |
+**For backporting:**
+- It is a pure ID/match-data addition to a driver already in this tree.
+- It reuses existing code paths and is 9 lines.
+- The maintainers and the driver author acked it, and the cover letter
+  says it is enough to talk to the MCU.
+- It applies cleanly.
+- It cannot affect existing users.
 
-- **9.3 Record:** No exception category is needed. The patch qualifies
-  as a runtime memory-safety fix.
-- **9.4 Record:** The technical evidence supports applying the candidate
-  unchanged to this checkout.
+**Against backporting:**
+- It is not a bug fix.
+- No in-tree DTS uses the compatible.
+- 7.3.y is short-lived, and the audience is small.
 
-### Verification
+**Unresolved:** I could not confirm independent hardware testing beyond
+the author's cover-letter statement.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited upstream history, read
-the commit with `git show`, and parsed its trailers. Compared the
-committed text with the original email to verify the submission-only
-`Fixes:` line. |
-| 2 | Checked the full diff and `--numstat`, read both hunks, and
-inspected the helper definitions and final-release implementation.
-Confirmed one changed file and balanced ownership. |
-| 3 | Blamed the walker and Kconfig selection, inspected the introducing
-commits, and checked release boundaries and local ancestry with `git
-merge-base --is-ancestor`. Reviewed file history, intervening changes,
-author history, function-name history, and `MAINTAINERS`. The initial
-subject search on `master` and `HEAD` had no match. The path-limited
-`origin/master` search found the candidate. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read the matched
-message and checked original, related, bug-report, and stable-list
-searches. Direct lore HTTP requests returned 403 and web fetches failed.
-The public archive mirror supplied the original message and search
-results. |
-| 5 | Semcode was unavailable. Used source searches and direct reads of
-procfs, ptrace, scheduler, stack helpers, and UML code to trace access
-and release. Compared three sibling architectures. |
-| 6 | Checked the HEAD tag, Makefile, file identity, working-tree diff,
-related history, and `git apply --check`. The sandbox initially
-exhausted `/tmp` inodes. An initial disposable build attempt hit the
-same limit in `patch`. Retrying with temporary files inside the
-disposable workspace directory succeeded. |
-| 7 | Read the UML `MAINTAINERS` entry and the last 20 subsystem commits
-to verify ownership, scope, and activity. |
-| 8 | Built the patched `arch/um/kernel/process.o` with `ARCH=um`,
-`SUBARCH=x86_64`, and `defconfig`. Linked the compiled function to a
-controlled fixture with stand-ins for symbol classification and stack
-release. It passed unavailable-stack, symbol-found, exhausted-scan, and
-below-base cases, checking return values and reference balance. A
-booted-guest post-fix KASAN run, production frequency, and wider impact
-remain unverified. |
-| 9 | Compared the verified findings with the checkout’s stable rules.
-The decision rests on the observed invalid read, the local ownership
-gap, and the tested patch. |
+**Stable rules checklist:**
+1. Obviously correct: PASS. It mirrors the gen2-i2c data exactly.
+2. Fixes a real bug: FAIL as a bug fix; the device-ID exception applies
+   instead.
+3. Important issue: FAIL; covered by the exception.
+4. Small and contained: PASS (+9/−1, one driver).
+5. No new features or APIs: PASS. Only a match entry is added; the new
+   export is driver-internal.
+6. Applies to the local tree: PASS.
+
+**Exception category:** a device ID (OF compatible) addition to an
+existing driver. Patch 1/2 (9e6df8d57ee55) is a documentation-only
+binding update and is optional.
+
+## Verification
+- [Phase 1] Parsed the tags from the commit and from `git show
+  ca4bd46de8639`. There is no Reported-by, Tested-by or Fixes:.
+- [Phase 2] Read `drivers/net/pse-pd/realtek-pse-mcu-i2c.c`:
+  - probe picks the native ops from `match->native_i2c`.
+  - the native send/recv ops already exist.
+- [Phase 2] Read the `rtpse_mcu_match_data` struct in the header: it has
+  `dialect` + `native_i2c` only.
+- [Phase 3] `git log` on the driver files: three driver commits
+  (44566e614d84a, 4c088d9eb32fe, 5cc93d9897496), all reachable from HEAD
+  v7.3.6.
+- [Phase 3] `git log master`: companion binding commit 9e6df8d57ee55
+  (YAML only); no later driver commits after this one.
+- [Phase 3] `git log --author`: author contributes to Realtek Otto code.
+- [Phase 4] `b4 dig -a`: v1 only. Saved thread with `b4 dig -m` (11
+  messages): cover letter quoted above, acks from Rempel, Jelonek and
+  Maincent, DT acks on patch 1, no stable mention, no NAKs.
+- [Phase 6] `git describe HEAD`: v7.3.6. The local binding YAML lists no
+  gen1-i2c compatible.
+- [Phase 6] `git grep` in arch/ (HEAD and master): no DTS uses `usw-
+  lite-16` or `pse-mcu-gen1-i2c`.
+- [Phase 6] `git format-patch -1 | git apply --check`: clean (APPLY_OK).
+- UNVERIFIED: hardware testing beyond the author's cover-letter claim;
+  how many users run 7.3.y on this board.
+
+The change is a trivial compatible-string addition to an existing
+driver, which qualifies under the device-ID exception with essentially
+no regression risk.
 
 **YES**
 
- arch/um/kernel/process.c | 23 ++++++++++++++++++-----
- 1 file changed, 18 insertions(+), 5 deletions(-)
+ drivers/net/pse-pd/realtek-pse-mcu-core.c | 8 +++++++-
+ drivers/net/pse-pd/realtek-pse-mcu-i2c.c  | 1 +
+ drivers/net/pse-pd/realtek-pse-mcu.h      | 1 +
+ 3 files changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/arch/um/kernel/process.c b/arch/um/kernel/process.c
-index 63b38a3f73f78..dfca9e0aeec9c 100644
---- a/arch/um/kernel/process.c
-+++ b/arch/um/kernel/process.c
-@@ -276,16 +276,12 @@ unsigned long arch_align_stack(unsigned long sp)
- }
- #endif
+diff --git a/drivers/net/pse-pd/realtek-pse-mcu-core.c b/drivers/net/pse-pd/realtek-pse-mcu-core.c
+index e64f13ea6e4e3..c70b09ca20122 100644
+--- a/drivers/net/pse-pd/realtek-pse-mcu-core.c
++++ b/drivers/net/pse-pd/realtek-pse-mcu-core.c
+@@ -986,7 +986,13 @@ const struct rtpse_mcu_match_data rtpse_mcu_gen2_data = {
+ };
+ EXPORT_SYMBOL_GPL(rtpse_mcu_gen2_data);
  
--unsigned long __get_wchan(struct task_struct *p)
-+static unsigned long ___get_wchan(struct task_struct *p)
- {
- 	unsigned long stack_page, sp, ip;
- 	bool seen_sched = 0;
+-/* Same dialect as gen2, but the MCU expects raw-I2C framing. */
++/* Same dialects as above, but the MCU expects raw-I2C framing. */
++const struct rtpse_mcu_match_data rtpse_mcu_gen1_i2c_data = {
++	.dialect = &rtpse_mcu_dialect_gen1,
++	.native_i2c = true,
++};
++EXPORT_SYMBOL_GPL(rtpse_mcu_gen1_i2c_data);
++
+ const struct rtpse_mcu_match_data rtpse_mcu_gen2_i2c_data = {
+ 	.dialect = &rtpse_mcu_dialect_gen2,
+ 	.native_i2c = true,
+diff --git a/drivers/net/pse-pd/realtek-pse-mcu-i2c.c b/drivers/net/pse-pd/realtek-pse-mcu-i2c.c
+index b6769ac1d4707..bbded772eddfc 100644
+--- a/drivers/net/pse-pd/realtek-pse-mcu-i2c.c
++++ b/drivers/net/pse-pd/realtek-pse-mcu-i2c.c
+@@ -128,6 +128,7 @@ static int rtpse_mcu_i2c_probe(struct i2c_client *client)
  
- 	stack_page = (unsigned long) task_stack_page(p);
--	/* Bail if the process has no kernel stack for some reason */
--	if (stack_page == 0)
--		return 0;
--
- 	sp = p->thread.switch_buf->JB_SP;
- 	/*
- 	 * Bail if the stack pointer is below the bottom of the kernel
-@@ -306,4 +302,21 @@ unsigned long __get_wchan(struct task_struct *p)
- 	}
+ static const struct of_device_id rtpse_mcu_i2c_of_match[] = {
+ 	{ .compatible = "realtek,pse-mcu-gen1-smbus", .data = &rtpse_mcu_gen1_data },
++	{ .compatible = "realtek,pse-mcu-gen1-i2c", .data = &rtpse_mcu_gen1_i2c_data },
+ 	{ .compatible = "realtek,pse-mcu-gen2-smbus", .data = &rtpse_mcu_gen2_data },
+ 	{ .compatible = "realtek,pse-mcu-gen2-i2c", .data = &rtpse_mcu_gen2_i2c_data },
+ 	{ /* sentinel */ }
+diff --git a/drivers/net/pse-pd/realtek-pse-mcu.h b/drivers/net/pse-pd/realtek-pse-mcu.h
+index d75e91669b8fc..5e31dd0993dd2 100644
+--- a/drivers/net/pse-pd/realtek-pse-mcu.h
++++ b/drivers/net/pse-pd/realtek-pse-mcu.h
+@@ -88,6 +88,7 @@ struct rtpse_mcu_ctrl {
+ int rtpse_mcu_register(struct rtpse_mcu_ctrl *pse);
  
- 	return 0;
-+
-+}
-+
-+unsigned long __get_wchan(struct task_struct *p)
-+{
-+	unsigned long ret;
-+
-+	/* Bail if the process has no kernel stack for some reason */
-+	if (!try_get_task_stack(p))
-+		return 0;
-+
-+	ret = ___get_wchan(p);
-+
-+	put_task_stack(p);
-+
-+	return ret;
-+
- }
+ extern const struct rtpse_mcu_match_data rtpse_mcu_gen1_data;
++extern const struct rtpse_mcu_match_data rtpse_mcu_gen1_i2c_data;
+ extern const struct rtpse_mcu_match_data rtpse_mcu_gen2_data;
+ extern const struct rtpse_mcu_match_data rtpse_mcu_gen2_i2c_data;
+ 
 -- 
 2.53.0
 
