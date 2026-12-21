@@ -1,64 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875156;
-	b=ui1Fq8OimwPfYSIaEJasYxFYggAbL8AzDA7MaugHW2hsehIXzn3sSXo1en+JkdK92Jbn
-	 /m9XvErhsMtvwdno47fKwN1qOLiSdb8D6btH8+Eb65ROsHe9aHNqDQyy7CLupdLFUjT5k
-	 +k1VVvH2sPROm1JONQLYMEAK3SdwkbbpVvARbKKg5TlOtclRr/VCAKE+i8Ul9BrMNpSUD
-	 EcSejNDwcmWceXAOmWdWw40viR5S905/mmRGliEYPDn5/3ucAs3Pi80Z49H2WGYg+FNOf
-	 9gsQ0jWujz7NTGqkdS0n0gZCTB5JDmLfeHKPVQniyo1oG673+9yeRTvy2PC78kXnl2w==
+	t=1797875152;
+	b=cfuMzxslhdgVbjQ9gS63TmtAvJWAGKUmiLyKejERC4nmW37AtcxJBc0TaXGq/l/x9a21
+	 jwzHr7v3Q129ynI/MHUPRefFmcAk4PvUlluzZozvBD0FiHP0eT/6jXaR5UlD3ZYocgJZL
+	 dzBBe9SxezLjoy8p3eNsrdoyr8fbNbm1f3ST7Qxjpm8+AszG2oYm7OR7KCWod61V8X0ku
+	 AuOIe7wyelvkpGPOCWR6gbfa3xDhKWkch1UEieSGv4D1HxhzOxNLwPYpn8maRba6kcx7E
+	 ZMgBDCn3TKJplrdJ5bPnECwhwAVhXX0LDUBEyjP4FvIp2nR/+vrRcb6OyW0E4M0yh/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875152;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=v9xu9f48lTR0IyHMjKDrD9jXWz53m/BtIGqdnRhMy8k=;
-	b=DTAXZ7Dn7T6LWGvGX4GiXqqw3y7KFbWx5hockfn6cD4YzWxvhYtBbGzlt25yXMtgh2wb
-	 WkJg2O1KP4/okaM9ulUbsr06MNNlB/2DVonvlNDIg7vzQrrpnjdFjfsgtkrCwyX5Rl/w1
-	 T9G44KaMpyIC1IlNnjyMgmO281EzWSTSRHdXvTbiiNm5M7UysJkIFbNRTX8/meunohYEU
-	 pAGL+QUhvLq1ElornC2g1Fi6KRqC1GRf9b+vuvGeCSboS2SQ9xQLxAlUaQ8g0Sq5byXGP
-	 NT3QaVdRo7XUVv/io3nP6uY8Q9zVdV+Eag9RRj7l6q0IkO5GEhmF+ez55ZGKrC+0v4w==
+	bh=cKJ3tOEmABGkyP166VWihxtLB9QK530qwvilXF9cWPM=;
+	b=0e9IYah5bhMO5a3/xzdzWqdZv2qEu+fT3g64hjXq73Eh6v0PC5i4vrBongUmBa5nWSDh
+	 3wJMG9zZsIpbrPGw267D1qEs/hOXCPgFs1LNnVQcUf79ond4TbiPu+bFgmz54OApsu+Z5
+	 zqxT6WMx8JQDqRYhD4dtivCG8ceZgebf4zhkvC8H2QrDtNf0Jh7A4wZ1I3mIgkKXPuVGx
+	 iR/zcwHqeFXV+xHb2Gakl1lJWxX8zIH3EFkxVUjBn9lc0bTpqa4fhYn8LOb6uee/Z4N4W
+	 Zq87XmXGwhI7PHCuLQC05ZkoBRsTzCkYsb2ohQ5n470lX4akYSubq5j3/QRJb33cBQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bynphaFp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5I1GfsD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FAEA608A231;
-	Mon, 21 Dec 2026 17:45:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8576C608A220;
+	Mon, 21 Dec 2026 17:45:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bynphaFp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6CA71F008B4;
-	Mon, 21 Dec 2026 17:45:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5I1GfsD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 660A21F000DD;
+	Mon, 21 Dec 2026 17:45:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875156;
-	bh=v9xu9f48lTR0IyHMjKDrD9jXWz53m/BtIGqdnRhMy8k=;
+	s=k20260515; t=1797875152;
+	bh=cKJ3tOEmABGkyP166VWihxtLB9QK530qwvilXF9cWPM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bynphaFpYkOLeS/FNELmzYK5BIWU+CUeudk6vDr3pb/BukKffDwTAM8HCUNwtDWPl
-	 tsqOAWrLmdYrZYIrYdCujox7lrmR2d41FEuF2HgYQRa5k9kujjvgGT0kw0QqaYFlv6
-	 0YlYXWCHXxYft7woR6FC7pgerJe9lH5OlThjLhRChbd7CuyeXPnXJ7PkhHAr3RVmf5
-	 rrxTDdyqGO6ODiBJDqjIYml2E6jjYrFTIUKc/8cHj8hOf8ivSCQ4LDi181pYgw5+G+
-	 TZTf4mk0QkKqRBd/KUNA4zUMb+PgZIBZIei0OSk4acHvWmoSDtu0mJ4nQ1d16dFdvU
-	 UNIFzZjaf/Ueg==
+	b=E5I1GfsDw20K1SVl8gTO3GiOzTvAIhAnjzkc2XgGoFXrENaYTkuJQE+o8/LS6UCet
+	 NRCB94M1gGAwruEb6wfW/kpkTZ5TMA2kK7x9YgWkVbIPSIaGcrMz6Uos7BKs0os2Hh
+	 BywFLziuoV3iQVH64xXjwpC6LgzRbnMQfD6WnIajUpFeTqFlNPK5hZLT0xeXUwlwdP
+	 hT2Gh+ZlY05K8d0jYa+WnhvLMjB3R5I28PGWCG65vWAPKgTRoUWf6+OKx4stBLQMCJ
+	 nwDhjB2lAX2psgw1TvKZBTE5thAC/fg48d7ExA1b0G4mFjkBIcYSm9FA4vqYbEWYDQ
+	 hmwrsOF/M+NBw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
-	Jeff Roach <jeff.roach0@gmail.com>,
-	Christian Cortner <ccortner@gmail.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
+Cc: Slavin Liu <bolin.liu@seu.edu.cn>,
+	Frank Li <Frank.Li@nxp.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	agross@kernel.org,
-	mturquette@baylibre.com,
-	sboyd@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
+	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] clk: qcom: gcc-glymur: Use PWRSTS_RET_ON flag for USB GDSCs
-Date: Mon, 21 Dec 2026 12:06:27 -0500
-Message-ID: <20261221171316.1184659-1072-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] dmaengine: fsl-edma: check channel acquisition before use
+Date: Mon, 21 Dec 2026 12:06:25 -0500
+Message-ID: <20261221171316.1184659-1070-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,414 +70,322 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+From: Slavin Liu <bolin.liu@seu.edu.cn>
 
-[ Upstream commit 39477c344da4ecc63229d9d7518857ff37f7fa96 ]
+[ Upstream commit bfd958664fccd794377a8adb74b492498c824643 ]
 
-The USB GDSCs on Glymur are currently configured with PWRSTS_OFF_ON,
-which allows the GDSC framework to fully collapse these power domains
-during gdsc_disable(). When these GDSCs collapse, the corresponding USB
-configurations are not retained in USB host mode use-cases and this breaks
-the resume of USB controller from suspend.
+dma_get_slave_channel() can return NULL when acquiring a channel fails,
+for example if fsl_edma_alloc_chan_resources() cannot request an IRQ.
+fsl_edma3_xlate() dereferences that return value to update privatecnt.
 
-To avoid this, configure the USB GDSC power states to PWRSTS_RET_ON. This
-prevents the GDSC from powering off during gdsc_disable(), and allows
-hardware to retain the USB configurations across USB host mode use-cases.
+Acquire and check the channel before publishing its source ID and
+request parameters. A NULL-only check after the existing source-ID
+assignment would leave the failed request marked as in use, causing
+fsl_edma_srcid_in_use() to reject a subsequent request for that source.
+The channel resource-allocation callback does not consume these request
+parameters, so set them only after acquisition succeeds. The existing
+scoped mutex release and successful-channel return are preserved.
 
-Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
-Tested-by: Jeff Roach <jeff.roach0@gmail.com> # HP OmniBook X 16 (Mahua)
-Tested-by: Christian Cortner <ccortner@gmail.com> # Asus Zenbook A16 (UX3607OA)
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261016-glymur-usb-ret-on-v1-1-1790a523fd9c@oss.qualcomm.com
-Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+Detected by static analysis and reviewed with AI-assisted source auditing.
+
+Assisted-by: LLM
+Signed-off-by: Slavin Liu <bolin.liu@seu.edu.cn>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260911060902.94153-1-bolin.liu@seu.edu.cn
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The USB GDSC flags in this 7.3.6 tree still fully power-collapse Glymur
-USB host domains, which drops controller state across s2idle. The change
-only switches those existing domains to retention and should be
-backported.
+**Backport `bfd958664fcc` to the checked-out v7.3.6 tree.** A failed IRQ
+request can make `dma_get_slave_channel()` return NULL, which this
+tree’s eDMA driver immediately dereferences. The patch handles that
+failure before recording the channel as in use, so a later request for
+the same source can succeed. It applies cleanly, compiles for ARM64, and
+passed a focused failure-and-retry test.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [clk: qcom / gcc-glymur] [Use] [switch USB GDSC
-power states from `PWRSTS_OFF_ON` to `PWRSTS_RET_ON` so host-mode USB
-survives suspend].
+- **1.1 Record:** Subsystem `dmaengine: fsl-edma`. Action `check`. The
+  stated intent is to verify channel acquisition before using the
+  result.
+- **1.2 Record:** The committed trailers are `Assisted-by: LLM`,
+  `Signed-off-by: Slavin Liu <bolin.liu@seu.edu.cn>`, `Reviewed-by:
+  Frank Li <Frank.Li@nxp.com>`, `Link:
+  https://patch.msgid.link/20260911060902.94153-1-bolin.liu@seu.edu.cn`,
+  and `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. The commit has no
+  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
+  trailer. The original submission does identify the introducing commit.
+  [Original submission](https://patch.msgid.link/20260911060902.94153-1-
+  bolin.liu@seu.edu.cn)
+- **1.3 Record:** The author identifies an IRQ allocation failure as a
+  concrete path to a NULL dereference at `chan->device->privatecnt++`.
+  The message also explains why the acquisition must precede the source-
+  ID assignment. Static analysis found the defect. The message supplies
+  no crash trace, affected-version range, or hardware test result.
+- **1.4 Record:** This is an explicit correctness fix. The less obvious
+  part is preserving retry behavior after the immediate crash is fixed.
 
-**Step 1.2.** Record:
-- No `Fixes:` tag (expected for this review).
-- `Tested-by: Jeff Roach` — HP OmniBook X 16 (Mahua).
-- `Tested-by: Christian Cortner` — Asus Zenbook A16 (UX3607OA).
-- `Reviewed-by: Dmitry Baryshkov`, `Reviewed-by: Abel Vesa`.
-- `Link: https://patch.msgid.link/20261016-glymur-usb-ret-
-  on-v1-1-1790a523fd9c@oss.qualcomm.com`
-- `Signed-off-by: Jagadeesh Kona`, `Signed-off-by: Bjorn Andersson`.
-- No `Cc: stable` (not a negative signal). No syzbot tag.
-- Two independent testers on shipping laptops is a strong real-world
-  signal.
+### Phase 2 — Diff
 
-**Step 1.3.** Record: With `PWRSTS_OFF_ON`, `gdsc_disable()` fully
-collapses the USB GDSCs. Host-mode USB register state is not kept, so
-the USB controller fails to resume from suspend. The fix keeps those
-domains in `PWRSTS_RET_ON` so software does not power them off. No stack
-trace in the message itself; the failure mode is USB resume breakage. No
-version range is named.
+- **2.1 Record:** One file, `drivers/dma/fsl-edma-main.c`, with four
+  lines added and one removed. The single hunk changes only
+  `fsl_edma3_xlate()`.
+- **2.2 Record:** Previously, the translator selected a channel, wrote
+  five request fields, acquired the channel, and dereferenced the result
+  unconditionally. The patch first acquires the selected channel and
+  returns NULL on failure. On success it writes the same five fields,
+  increments `privatecnt`, and returns the acquired channel. [Local
+  translator](/home/sasha/linux-cve/drivers/dma/fsl-edma-main.c:294)
+- **2.3 Record:** The primary bug is a NULL pointer dereference. The
+  ordering also matters because `fsl_edma_srcid_in_use()` checks every
+  channel for a matching **nonzero** source ID. A NULL check placed
+  after the assignment would allow a failed request to block its own
+  retry. [Source-ID check](/home/sasha/linux-cve/drivers/dma/fsl-edma-
+  main.c:235)
+- **2.4 Record:** The allocation callback uses the channel clock,
+  descriptor pool, and IRQ information. It consumes none of the five
+  deferred fields. The existing scoped mutex covers the new return. The
+  principal limitation is that a failed acquisition ends this
+  translation attempt, even on hardware that could offer another
+  channel. [Allocation callback](/home/sasha/linux-cve/drivers/dma/fsl-
+  edma-common.c:842)
 
-**Step 1.4.** Record: This is an explicit bug fix, not a hidden one.
-“Use” here changes a power-state flag to stop a suspend/resume failure.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** Blame assigns the current dereference to
+  `2e7b5cf72e51`, but its parent already contained the same unchecked
+  operation. Inspecting `72f5801a4e2b` showed that it introduced
+  `fsl_edma3_xlate()` with the dereference. Ancestry checks place its
+  first mainline release at v6.6 and confirm it is in local `HEAD`.
+- **3.2 Record:** The committed message has no `Fixes` trailer. The
+  original RFC names `72f5801a4e2b` (“dmaengine: fsl-edma: integrate v3
+  support”), consistent with the introducing diff. Later local changes
+  added duplicate-source detection (`9542961494bf`) and moved the
+  source-ID write ahead of acquisition (`2e7b5cf72e51`). Both are
+  ancestors of this checkout.
+- **3.3 Record:** The file history also contains `3fa53518ad41`, an
+  earlier channel-selection fix, and `90d21f6e57a8`, the scoped-mutex
+  conversion. Both are present. The candidate is a standalone change.
+- **3.4 Record:** The path-limited author search found no earlier Slavin
+  Liu commit under `drivers/dma/` in local `HEAD`. The relevant driver
+  maintainer is Frank Li, who reviewed this patch and authored the
+  original translator. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:10394)
+- **3.5 Record:** No prerequisite backport is needed. The helper,
+  source-ID check, selection logic, and mutex guard are present. The
+  local driver blob matches the candidate’s parent blob exactly.
 
-**Step 2.1.** Record: `drivers/clk/qcom/gcc-glymur.c` only. Ten
-`.pwrsts` assignments change from `PWRSTS_OFF_ON` to `PWRSTS_RET_ON` (10
-insertions, 10 deletions). Structures touched: `gcc_usb20_prim_gdsc`,
-`gcc_usb30_mp_gdsc`, `gcc_usb30_prim_gdsc`, `gcc_usb30_sec_gdsc`,
-`gcc_usb30_tert_gdsc`, `gcc_usb3_mp_ss0_phy_gdsc`,
-`gcc_usb3_mp_ss1_phy_gdsc`, `gcc_usb_0_phy_gdsc`, `gcc_usb_1_phy_gdsc`,
-`gcc_usb_2_phy_gdsc`. `gcc_usb4_{0,1,2}_gdsc` stay `PWRSTS_OFF_ON`.
-Scope: single-file data change.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2.** Record: Before, those GDSCs advertise OFF and ON.
-`gdsc_disable()` therefore calls `gdsc_toggle_logic(..., GDSC_OFF)` and
-collapses the domain. After, `pwrsts == PWRSTS_RET_ON` makes
-`gdsc_disable()` return 0 and leave the domain on, so hardware can
-retain state and enter retention only when the parent domain drops.
-Affected path: genpd power-off during USB runtime suspend and system
-suspend, not probe.
+- **4.1 Record:** `b4 dig` matched the RFC by patch ID. It found one
+  revision, v1. Frank Li suggested removing the RFC label and including
+  Joy Zou, who had changed this logic. He then gave `Reviewed-by`. The
+  five-message thread contains no human NAK or stable nomination.
+  [Initial
+  review](https://lore.kernel.org/r/aqQWpnGmv1NxUGcr@SMW015318/) ·
+  [Final review](https://lore.kernel.org/r/aqgZmtQwpZoxuTzd@lizhi-
+  Precision-Tower-5810/)
+- **4.2 Record:** Original recipients included Frank Li, DMAengine
+  maintainer Vinod Koul, and the `imx`, `dmaengine`, and `linux-kernel`
+  lists. Vinod confirmed mainline application. [Maintainer reply](https:
+  //lore.kernel.org/r/178949379263.248239.2249782721178774310.b4-
+  ty@kernel.org/)
+- **4.3 Record:** The targeted bug-report search returned this patch
+  thread. It yielded no independent crash report, hardware reproduction,
+  or affected-user count. An automated reviewer asked whether
+  multiplexed allocation should try another channel and flagged pre-
+  existing concerns about `privatecnt`, legacy-translator cleanup, free-
+  time state updates, and pool allocation. The thread did not establish
+  those other concerns as consequences of this patch. [Automated review]
+  (https://lore.kernel.org/r/20260911062609.D49AE1F00893@smtp.kernel.org
+  /)
+- **4.4 Record:** `b4 dig -a`, the author/subject archive search, and
+  the maintainer’s `[1/1]` reply identified a single patch. No companion
+  change was found.
+- **4.5 Record:** Stable-list searches by exact subject and by the
+  specific dereference found no matching discussion. A broader search
+  found discussion of the earlier fixed-channel parameter change. No
+  stable-specific technical objection to this candidate surfaced.
 
-**Step 2.3.** Record: Hardware workaround / power-domain correctness.
-`PWRSTS_OFF` is what allows collapse (`drivers/clk/qcom/gdsc.c` checks
-`sc->pwrsts & PWRSTS_OFF`, then powers off unless `sc->pwrsts ==
-PWRSTS_RET_ON`). `RETAIN_FF_ENABLE` was already set and is not enough:
-the init comment says turning the GDSC off destroys the register
-contents the retain bit was meant to save. USB4 domains are deliberately
-unchanged.
+### Phase 5 — Code semantics
 
-**Step 2.4.** Record: The fix is obviously correct against the existing
-GDSC state machine. It adds no lock, no API, and no new control flow.
-Regression risk is limited to Glymur USB power domains staying in
-retention instead of OFF, which is the same pattern already used for USB
-on SM8650, SC8180X, and QCS8300 in this tree. Slightly higher idle power
-on those domains is the intended tradeoff so resume works.
+- **5.1 Record:** `fsl_edma3_xlate()` is the only modified function.
+- **5.2 Record:** `fsl_edma_probe()` registers it as the device-tree DMA
+  translation callback when `drvdata->dmamuxs` is zero. The OF DMA core
+  invokes that callback during channel requests and can also dispatch
+  through an OF DMA router. The direct request path runs under a mutex.
+  [Driver registration](/home/sasha/linux-cve/drivers/dma/fsl-edma-
+  main.c:885) · [OF request dispatch](/home/sasha/linux-
+  cve/drivers/dma/of-dma.c:292)
+- **5.3 Record:** The translator checks source ownership and calls
+  `dma_get_slave_channel()`. That helper calls `dma_chan_get()`, which
+  invokes the driver’s resource allocator. A negative allocator result
+  propagates back to the helper, which unwinds its private count and
+  returns NULL. Both per-channel IRQ request error paths in the driver
+  can return such an error. [DMA core acquisition](/home/sasha/linux-
+  cve/drivers/dma/dmaengine.c:455) · [NULL return](/home/sasha/linux-
+  cve/drivers/dma/dmaengine.c:710)
+- **5.4 Record:** An in-tree example is i.MX93 LPUART. Its device tree
+  specifies eDMA channels for RX and TX. Serial-port startup calls
+  `lpuart_request_dma()`, then `dma_request_chan()`, OF DMA, and the
+  translator. A user with device access can reach startup through
+  ordinary TTY use. The ability of an unprivileged user to *cause
+  acquisition to fail* was not established. [i.MX93 DMA
+  wiring](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/freescale/imx91_93_common.dtsi:299) · [UART
+  channel request](/home/sasha/linux-
+  cve/drivers/tty/serial/fsl_lpuart.c:1728)
+- **5.5 Record:** The sibling `fsl_edma_xlate()` already checks the
+  acquired pointer before dereferencing it. Both translators contain a
+  driver-side `privatecnt` increment on success, in addition to the core
+  increment. The candidate preserves that existing behavior. [Sibling
+  translator](/home/sasha/linux-cve/drivers/dma/fsl-edma-main.c:273)
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1.** Record: `git blame -L 7747,7756 v7.3.6 --
-drivers/clk/qcom/gcc-glymur.c` attributes `.pwrsts = PWRSTS_OFF_ON` to
-`efe504300a170` (“clk: qcom: gcc: Add support for Global Clock
-Controller”, Taniya Das, author date 2025-08-25, commit date
-2025-09-03). That commit is an ancestor of `v7.3.6`. The bug has been in
-this tree for the whole life of the Glymur GCC driver.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6** at
+  `1a0388846138`. The Makefile agrees. Lines 335–336 contain the
+  unchecked acquisition and dereference. [Affected
+  lines](/home/sasha/linux-cve/drivers/dma/fsl-edma-main.c:335)
+- **6.2 Record:** `git apply --check` passed. Applying the patch to an
+  isolated copy with zero fuzz produced blob `6934ac8826976`, exactly
+  matching the upstream result. No adjustment is required.
+- **6.3 Record:** The local history includes related selection and
+  parameter fixes. Direct inspection confirms the failure remains in
+  `HEAD`.
 
-**Step 3.2.** Record: No `Fixes:` tag. The introducing commit is
-`efe504300a170`, and it is in this tree. No intermediate change of these
-USB `.pwrsts` lines before this fix.
+### Phase 7 — Subsystem
 
-**Step 3.3.** Record: Recent history on this file is clock-flag and mux
-work (`halt check`, SDCC `shared_floor_ops`, runtime PM, UFS mux ops).
-None of those is a prerequisite for this flag change. Lore subject is
-`v1-1`: a single standalone patch, not `X/Y`.
+- **7.1 Record:** **PERIPHERAL** under the requested classification.
+  This is the Freescale/NXP eDMA platform driver. The patch changes one
+  translator and leaves the generic DMA core untouched.
+- **7.2 Record:** `drivers/dma/` is active. Its latest 20 local commits
+  include multiple driver fixes. The narrower eDMA history distinguishes
+  the long-standing dereference from the later parameter-ordering
+  change.
 
-**Step 3.4.** Record: Jagadeesh Kona is a regular Qualcomm clock
-contributor (GCC, CAMCC, videocc, GDSC), not the subsystem maintainer.
-The patch was reviewed by Dmitry Baryshkov and Abel Vesa and applied by
-Bjorn Andersson.
+### Phase 8 — Impact and risk
 
-**Step 3.5.** Record: `PWRSTS_RET_ON` and the early return in
-`gdsc_disable()` already exist at `v7.3.6`
-(`drivers/clk/qcom/gdsc.c:379`). `CONFIG_CLK_GLYMUR_GCC` selects
-`QCOM_GDSC`. The only `gcc-glymur.c` delta between `v7.3.6` and the
-parent of this change is the unrelated `subsys_platform_driver()`
-conversion at the driver registration site. The GDSC initializers match,
-so the patch stands alone.
+- **8.1 Record:** Exposure is platform- and configuration-specific. It
+  requires `CONFIG_FSL_EDMA`, an OF DMA consumer, and a controller using
+  this translator. The local match table includes affected i.MX8QM,
+  i.MX8ULP, i.MX93, and i.MX95 configurations. [Driver
+  configuration](/home/sasha/linux-cve/drivers/dma/Kconfig:218) ·
+  [Platform data](/home/sasha/linux-cve/drivers/dma/fsl-edma-main.c:562)
+- **8.2 Record:** An eligible channel must fail acquisition. IRQ
+  allocation is a verified error path. The defect requires no timing
+  race. Its field frequency is unknown.
+- **8.3 Record:** **CRITICAL under the supplied oops rubric.** The
+  unchecked access can turn a recoverable resource failure into a kernel
+  NULL dereference. No actual system-wide panic or security exploit was
+  verified.
+- **8.4 Record:** **High benefit, low regression risk.** The patch
+  removes a crash path and keeps the source available for retry. A
+  multiplexed request can still fail on its first eligible channel, as
+  the reviewer observed. The new failure return is understood by the OF
+  caller, and the successful path passed the focused test.
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis
 
-**Step 4.1.** Record: `b4 dig` found one revision only: v1, 2026-10-16,
-https://lore.kernel.org/linux-clk/20261016-glymur-usb-ret-
-on-v1-1-1790a523fd9c@oss.qualcomm.com/. No v2. No NAKs. Bjorn Andersson
-replied “Applied, thanks!” on 2026-11-08 (upstream commit
-`39477c344da4`). Testers:
-- Jeff Roach: usb_hs (webcam) died with an SMMU context fault after
-  s2idle resume on the HP OmniBook X 16; this patch fixes it.
-- Christian Cortner: without the patch, s2idle aborted with `-22` from
-  `xhci-hcd`; with it, 19 suspend/resume cycles and no USB errors.
-No reviewer asked for `Cc: stable`.
+- **9.1 Record:** Evidence for backporting includes the concrete error
+  propagation, local presence, exact patch fit, driver-maintainer
+  review, ARM64 compilation, and successful retry test. The remaining
+  limitations are the first-channel failure behavior, unknown field
+  incidence, and lack of a hardware run.
+- **9.2 Record:** The six requested stable checks yield the following
+  results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**Step 4.2.** Record: Original recipients include Bjorn Andersson, Abel
-Vesa, Stephen Boyd, `linux-arm-msm`, and `linux-clk`. The qcom
-maintainer applied it; two qcom clock reviewers gave `Reviewed-by`.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Verified allocator contract,
+  ARM64 compile, and mocked failure/retry test of the patched functions
+  |
+  | Fixes a real user-affecting bug | PASS | A normal driver request
+  reaches an unchecked nullable return |
+  | Important failure | PASS | Kernel NULL dereference on resource
+  failure |
+  | Small and contained | PASS | One function, one hunk, +4/−1 |
+  | No new feature or API | PASS | Existing helper, fields, lock, and
+  callback contract |
+  | Applies to this tree | PASS | Clean application and exact upstream
+  result blob |
 
-**Step 4.3.** Record: The bug report is the patch thread itself,
-confirmed by two laptop owners. Symptoms are s2idle abort and a post-
-resume SMMU fault that kills the USB host, not a theoretical warning.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  driver crash fix.
+- **9.4 Record:** The local tree contains the defect and accepts the
+  reviewed fix without adaptation. The remaining test limitation does
+  not outweigh the verified failure path.
 
-**Step 4.4.** Record: Not part of a multi-patch series. Same class of
-fix already exists in this tree for other SoCs (`8b75c2973997e` SM8650
-USB, `25bc96f26cd6c` SC8180X USB, `d8638610e0c9e` QCS8300 USB), each
-describing xHCI resume failure when USB GDSCs use `PWRSTS_OFF_ON`.
+### Verification
 
-**Step 4.5.** Record: A stable-list search for `gcc-glymur
-PWRSTS_RET_ON` did not find this USB patch. It only surfaced an older,
-separate PCIe GDSC series. Nothing there argues against this USB change.
+| Phase | Actions and results |
+|---|---|
+| 1 | Read the supplied message and the path-matched upstream Git
+commit. Compared the committed trailers with the original RFC. |
+| 2 | Checked the blob diff and `--numstat`. Read the translator,
+duplicate-ID lookup, complete allocator, and mutex-guard definitions. |
+| 3 | Ran targeted blame, inspected the introducing and reworking diffs,
+searched file and author history, and checked ancestry against `HEAD`
+and release tags. This distinguished the original defect from the later
+line attribution. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all five
+messages. Direct web/HTML fetches failed. Lore’s mailbox search
+interface succeeded for the author, bug-report, and stable-list queries.
+|
+| 5 | Semcode was unavailable. Source searches traced the OF dispatch
+sites, DMA core, IRQ allocation callback, sibling translator, TTY
+startup, and device-tree consumer. |
+| 6 | Checked `git describe`, the Makefile, driver blob IDs, local
+history, and `git apply --check`. A zero-fuzz application in an isolated
+copy reproduced the expected result. |
+| 7 | Read the DMAengine and Freescale entries in `MAINTAINERS`, driver
+Kconfig and platform data, and the latest 20 subsystem commits. |
+| 8 | Cross-compiled `fsl-edma-main.o` and `fsl-edma-common.o` with
+ARM64 defconfig and `CONFIG_FSL_EDMA=y`. Initial sandbox and isolated-
+build attempts hit exhausted `/tmp` inodes, missing build inputs, and an
+unavailable aggregate object target. Both individual ARM64 objects
+subsequently compiled. |
+| 9 | Ran the patched translator and source-ID helper with mocked
+acquisition in fixed and multiplexed modes. Failed acquisition preserved
+request state, same-source retry succeeded, and a duplicate request was
+rejected. Checked the six criteria against the local rules and removed
+the temporary test files. |
 
-## Phase 5: Code semantic analysis
-
-**Step 5.1.** Record: No functions are edited. The change is the ten
-`struct gdsc` initializers listed in Phase 2. The behavior change is
-inside existing `gdsc_disable()`.
-
-**Step 5.2.** Record: Those structs are installed in
-`gcc_glymur_gdscs[]` and registered through the GCC driver.
-`gdsc_init()` sets `sc->pd.power_off = gdsc_disable` unless already set.
-The PM core calls that on domain power-off. In DT, `usb_0`
-(`qcom,glymur-dwc3`) uses `power-domains = <&gcc GCC_USB30_PRIM_GDSC>`
-and `iommus = <&apps_smmu ...>`, which matches the reported xHCI and
-SMMU faults.
-
-**Step 5.3.** Record: On `PWRSTS_OFF_ON`, `gdsc_disable()` clears
-memory-on bits and calls `gdsc_toggle_logic(sc, GDSC_OFF)`. On
-`PWRSTS_RET_ON` it returns 0. Retention itself is a hardware transition
-when the parent domain drops (`gdsc.h` and the comment at `gdsc.c:372`).
-
-**Step 5.4.** Record: Reachable from normal laptop s2idle and from USB
-runtime PM. A user who can suspend the machine hits it. Not a privilege-
-escalation bug.
-
-**Step 5.5.** Record: The same OFF-versus-retention mistake was already
-fixed for USB on SM8650, SC8180X, and QCS8300. USB4 GDSCs on Glymur are
-left at `PWRSTS_OFF_ON`; testers’ failures are on the USB host
-controller, whose GDSC this patch does change.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: This checkout is `v7.3.6-9106-gd1461b6bd0c5b`,
-Makefile `7.3.6`. `drivers/clk/qcom/gcc-glymur.c` exists at `v7.3.6`
-with these USB GDSCs still set to `PWRSTS_OFF_ON`. The bug is in this
-tree. `gdsc_disable()`’s `PWRSTS_RET_ON` early-return is also in
-`v7.3.6`.
-
-**Step 6.2.** Record: Clean apply. Between `v7.3.6` and the patch
-parent, `gcc-glymur.c` differs only in the platform-driver registration
-block (`git diff --stat`: 12 lines at the bottom of the file). The GDSC
-initializers are unchanged, so the hunks match this tree.
-
-**Step 6.3.** Record: `git log v7.3.6..HEAD -- drivers/clk/qcom/gcc-
-glymur.c` shows no other fix for these USB power states. No alternate
-fix is in the 7.3.6 baseline.
-
-## Phase 7: Subsystem context
-
-**Step 7.1.** Record: Qualcomm clock / GDSC power domains
-(`drivers/clk/qcom`). Criticality: IMPORTANT for Glymur users (USB, and
-the GCC driver also feeds UART, UFS, SD), PERIPHERAL relative to all
-kernel users. The changed data is Glymur-only.
-
-**Step 7.2.** Record: The file is actively maintained (pipe-clock flags,
-SDCC ops, runtime PM, UFS muxes), but this particular bug dates from the
-original driver add in 2025, not from a follow-up refactor.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Platform-specific. Glymur devices with
-`CONFIG_CLK_GLYMUR_GCC` (default `ARCH_QCOM`), including the in-tree
-Asus Zenbook A16 DTB and the tested HP OmniBook X 16.
-
-**Step 8.2.** Record: Trigger is s2idle (and any genpd power-off of
-these USB domains). Both testers hit it on ordinary suspend. Not an
-unprivileged memory-safety exploit; it is a normal laptop suspend path.
-
-**Step 8.3.** Record: s2idle aborts with `-22` from `xhci-hcd`, or
-resume continues and the USB host (webcam on the HP) dies with an SMMU
-context fault. Severity HIGH for those machines: suspend is broken and
-USB does not come back. Not a universal panic.
-
-**Step 8.4.** Record: Benefit is high for every Glymur laptop that
-suspends. Risk is very low: ten flag stores, existing GDSC behavior,
-reviewed and tested on two boards, no API or locking change. Benefit
-outweighs risk.
-
-## Phase 9: Synthesis
-
-**For:** Real s2idle failure on two shipping laptops; mechanism matches
-`gdsc_disable()`; identical USB retention fixes already used on other
-Qualcomm GCCs; small; no new API; driver and bug both present in 7.3.6;
-`PWRSTS_RET_ON` support already in this tree’s GDSC core; maintainer-
-applied and reviewed.
-
-**Against:** Effect is limited to Glymur. Domains no longer fully
-collapse in software (accepted on the other SoCs so USB state survives).
-USB4 GDSCs are not changed; that does not block the reported host-mode
-bug. No stable-list nomination of this particular patch.
-
-**Unresolved:** None that affect the decision. Stable-list search did
-not discuss this USB patch.
-
-Stable rules:
-1. Obviously correct and tested? **PASS** — matches `gdsc_disable()`,
-   two `Tested-by`, two `Reviewed-by`, applied by the qcom maintainer.
-2. Fixes a real bug that affects users? **PASS** — s2idle abort and
-   post-resume USB/SMMU failure on two laptops.
-3. Important issue? **PASS** — suspend/resume failure and loss of the
-   USB host. Severity HIGH for Glymur users. This is a suspend quirk for
-   hardware that is already supported.
-4. Small and contained? **PASS** — one file, ten assignments.
-5. No new features or APIs? **PASS** — existing `PWRSTS_RET_ON` flag
-   only.
-6. Applies to this tree? **PASS** — buggy initializers are in `v7.3.6`;
-   GDSC core already implements the flag; surrounding context matches.
-
-Exception category: hardware suspend/resume workaround for an existing
-driver, same class as the other Qualcomm USB GDSC retention fixes.
-
-## Verification
-
-- [Phase 1] Parsed subject and body. Tags: two `Tested-by`, two
-  `Reviewed-by`, lore `Link`, author and maintainer `Signed-off-by`. No
-  `Fixes:`, no `Cc: stable`, no syzbot.
-- [Phase 2] Diff is ten `.pwrsts` flips in `drivers/clk/qcom/gcc-
-  glymur.c`. USB4 GDSCs stay `PWRSTS_OFF_ON`.
-- [Phase 2] `gdsc.c:369-380` at this tree: `PWRSTS_OFF` collapses the
-  domain; `PWRSTS_RET_ON` returns 0 from `gdsc_disable()`.
-  `gdsc.h:59-60` defines both flags.
-- [Phase 3] `git blame` at `v7.3.6`: USB20 `.pwrsts = PWRSTS_OFF_ON`
-  comes from `efe504300a170`. `git merge-base --is-ancestor
-  efe504300a170 v7.3.6` exit 0.
-- [Phase 3] `git log v7.3.6..HEAD -- drivers/clk/qcom/gcc-glymur.c`: no
-  other USB pwrsts fix. `git diff --stat v7.3.6 <fix-parent>` is only
-  the platform-driver block (12 lines).
-- [Phase 3] `v7.3.6:drivers/clk/qcom/gdsc.c:379` already has the
-  `PWRSTS_RET_ON` check. `8d4f342369d0d` (Glymur runtime PM) is an
-  ancestor of `v7.3.6`.
-- [Phase 3] Precedent messages read: `8b75c2973997e`, `25bc96f26cd6c`,
-  `d8638610e0c9e` (USB GDSC retention, xHCI resume errors).
-- [Phase 4] `b4 dig -c db9b0f6af26d2`: v1 only,
-  https://lore.kernel.org/linux-clk/20261016-glymur-usb-ret-
-  on-v1-1-1790a523fd9c@oss.qualcomm.com/
-- [Phase 4] `b4 dig -w`: Bjorn Andersson, Abel Vesa, Stephen Boyd,
-  `linux-arm-msm`, `linux-clk`.
-- [Phase 4] mbox: Jeff Roach SMMU fault on HP OmniBook X 16; Christian
-  Cortner xhci `-22` / 19 clean cycles on Zenbook A16; Dmitry and Abel
-  `Reviewed-by`; Bjorn “Applied”.
-- [Phase 4] lore.kernel.org/stable search for this USB change: no
-  discussion of this patch (only an older PCIe GDSC series).
-- [Phase 5] `gcc_glymur_gdscs[]` registers the structs. `glymur.dtsi`
-  `usb_0` uses `GCC_USB30_PRIM_GDSC` and `apps_smmu`.
-- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. `v7.3.6` file has
-  `PWRSTS_OFF_ON` on these USB GDSCs.
-- [Phase 6] `CONFIG_CLK_GLYMUR_GCC` exists, selects `QCOM_GDSC`, default
-  `ARCH_QCOM`.
-- [Phase 8] Failure mode taken from the testers’ mail, not inferred:
-  s2idle abort and SMMU context fault. Severity HIGH on Glymur, not
-  universal.
-
-This is a tested, one-file suspend fix for USB host domains that already
-exist in 7.3.6. The GDSC core in this tree already implements the
-retention behavior the patch selects.
+**Unverified:** On-hardware behavior, real-world failure frequency,
+affected-user count, and whether an unprivileged user can induce the
+underlying resource failure. The verdict relies on the local code path
+and the verified patch behavior.
 
 **YES**
 
- drivers/clk/qcom/gcc-glymur.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ drivers/dma/fsl-edma-main.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/clk/qcom/gcc-glymur.c b/drivers/clk/qcom/gcc-glymur.c
-index 7195d37bd7703..086c9d2081d0b 100644
---- a/drivers/clk/qcom/gcc-glymur.c
-+++ b/drivers/clk/qcom/gcc-glymur.c
-@@ -7778,7 +7778,7 @@ static struct gdsc gcc_usb20_prim_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb20_prim_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
+diff --git a/drivers/dma/fsl-edma-main.c b/drivers/dma/fsl-edma-main.c
+index d9fb717b5b53c..6934ac8826976 100644
+--- a/drivers/dma/fsl-edma-main.c
++++ b/drivers/dma/fsl-edma-main.c
+@@ -326,13 +326,16 @@ static struct dma_chan *fsl_edma3_xlate(struct of_phandle_args *dma_spec,
+ 		if ((dma_spec->args[2] & FSL_EDMA_ODD_CH) && !(i & 0x1))
+ 			continue;
  
-@@ -7790,7 +7790,7 @@ static struct gdsc gcc_usb30_mp_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb30_mp_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
++		chan = dma_get_slave_channel(chan);
++		if (!chan)
++			return NULL;
++
+ 		fsl_chan->srcid = dma_spec->args[0];
+ 		fsl_chan->priority = dma_spec->args[1];
+ 		fsl_chan->is_rxchan = dma_spec->args[2] & FSL_EDMA_RX;
+ 		fsl_chan->is_remote = dma_spec->args[2] & FSL_EDMA_REMOTE;
+ 		fsl_chan->is_multi_fifo = dma_spec->args[2] & FSL_EDMA_MULTI_FIFO;
  
-@@ -7802,7 +7802,7 @@ static struct gdsc gcc_usb30_prim_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb30_prim_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
-@@ -7814,7 +7814,7 @@ static struct gdsc gcc_usb30_sec_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb30_sec_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
-@@ -7826,7 +7826,7 @@ static struct gdsc gcc_usb30_tert_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb30_tert_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
-@@ -7838,7 +7838,7 @@ static struct gdsc gcc_usb3_mp_ss0_phy_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb3_mp_ss0_phy_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
-@@ -7850,7 +7850,7 @@ static struct gdsc gcc_usb3_mp_ss1_phy_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb3_mp_ss1_phy_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
-@@ -7898,7 +7898,7 @@ static struct gdsc gcc_usb_0_phy_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb_0_phy_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
-@@ -7910,7 +7910,7 @@ static struct gdsc gcc_usb_1_phy_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb_1_phy_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
-@@ -7922,7 +7922,7 @@ static struct gdsc gcc_usb_2_phy_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb_2_phy_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
+-		chan = dma_get_slave_channel(chan);
+ 		chan->device->privatecnt++;
+ 		return chan;
+ 	}
 -- 
 2.53.0
 
