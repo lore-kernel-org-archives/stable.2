@@ -1,58 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938707;
-	b=stbBayJEWty4g0nzIrwOK4OysJDIy2VckEahXsMV1TbtyIaeVYLB6dY5YCPOC3BEV/g6
-	 kHuJUMIjjs6DDRujo3apsHDkflTXvGAtXuE7uKS7OxIHYzXz0m760a33nWt99hHpHWjOn
-	 chCb3NFrls089Q6A+e3Kc2wbnxajZVRES1iiS1DDPGEthCayRcEqkVUgLxK5PhGE3tKef
-	 0uBlVy8ymD83fVZbn5x7yXRS/632/VaPdrqtVI6y8F6YxJZjPTX7OTYnSG0wLlDm1xYqW
-	 NqflRfhXqZz8cNeQuM2bHolXdaKMryQ+bHxQ+537ReFvZUaVu8694N+dkqkj5VukXaQ==
+	t=1797938756;
+	b=c8DxDOE9iJFjhX7Jlg79fwkmNLeqxZLIFFafIr9MUqd1rnWZ6g2eoGk4F/mfTV3VLORo
+	 JxnsuvcdOBGTLmow6GnRXnR3CZWZclcNeCtoOzq9Iu9GhEh7CHhoRf0OYaLJW1SD2yms+
+	 FRVm/jNmC9iuTaIDsoLvwrEMjcI+3dTfJOHxECV2M2mrAT/xYDiFyXwt07H/6D0yDC5NY
+	 +yjsJII7X4lRdQF5zgIVHfisVzE6YbJDRI+hChtsW6ayaU3L8Zhm0yPhyPIsCmqLtpgx0
+	 +RD54AqE5615RfkEk/SMO2tTfhJ46qU5xFnq+1VtKgCY13jrDHZQLz1q3hPSeiWDGXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938707;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797938756;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=iFPKvD0bH8QqMMXwpBNmVLbCio3T2gn9bWDEM+7ZPEE=;
-	b=DXaVrPCR0hJC/w7Mjx2IMmB1pYeaHdUG301iaPiQzc1hZ6iErj7UrID20nR/HIkW60iu
-	 lmvKe2hYBP/Ecf75eJ/p8VdKnOGN7QSA77RP3nCOtHpqfWQ9pisJwbIcx9jFa23wW+2uM
-	 B62gt9aTojZxW9O70FzptO9MikOLQegBkGKSr2ras/AA1Eaylv6NdVKhkPvsllwWeGxJP
-	 1+wDy09sNpjAASxMOQ9HGYj+4BHY1tjC/EvV5hk3seQdCwI6o7DKJstqQ3v7yx0Cc+Qsz
-	 XeFrKaMvAbQ9zpVGdyLwGWmkWsmwJ4VlEcIqiqXVwUOzsDTNpKplqg4ImNpFtLMCWRw==
+	bh=bce0Qru/Zx+0U/8OF1R+0mMTD4Hu7go9HK+KjHSG5uQ=;
+	b=KXcqxQpnkxqtJCrgECi3rT8JhrlLtdQsZHNTyVIe4vf4mDQqwXufyweYevAbt837ssNx
+	 huFRzxT53ClWqlZeEHpezypOLh8CQCFhq41bCIlYPDA3HMWfKmMR4HChfdl71VvlceEdI
+	 Qw5e3Uu1kALbED9WiWQjugs03/Ciop4FptOld/EZLnMGKShkH6tnlFPAg7Q9HKfBQN6oR
+	 JD7ZG8/Ll+U7Yaq4RSSYY5Ak84AlYrW4MNF76Ji3x4XgxLjIO4/+8hqKoewVnFzAwiF3y
+	 SuYUyQ2ryZawc5ofxEENPVG7fyAiu1SOZuFNVqaeszUcpmdQnZA776PLmLszMydeyzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DaC+UBU3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FvSLZdcU;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E585D606A33E;
-	Tue, 22 Dec 2026 11:25:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4231606A31A
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 11:25:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4231606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DaC+UBU3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B9ED1F000DA;
-	Tue, 22 Dec 2026 11:25:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797938706;
-	bh=iFPKvD0bH8QqMMXwpBNmVLbCio3T2gn9bWDEM+7ZPEE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=DaC+UBU3ebMDmtLxFshzjw9uW0WfHVXiVxYdXcuLQyN+fxntWDU/me9NNb2POtIRy
-	 N4g7WvnEEg9qhUcyt5+6CQ35gQnMmjPDnMjGl+7dz5JCkbQG1kEKKuKPHvnGUZI6gX
-	 oYQj2J+64610wD5I62UB5GU6Si77gSe/3Txo5ngietIfbYmIl3BWBH0V+wUjh89DAQ
-	 bBUkGVqUlVimAOrJHBGXaDVheGI36D1IIW0ArEj/aWmNDMEyKsCIT+6RYsUyk5S8WU
-	 1xtq+ZWTep7owfKe+Zgd2I0OSn1tZBojDe+Hai+8gGLtuVWuPcUtu2uo3VBFBUNsyQ
-	 rXGoywLasNGEg==
-Date: Tue, 22 Dec 2026 11:24:58 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Yuansheng Yang <0xbeac@gmail.com>
-Cc: Paul Cercueil <paul@crapouillou.net>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, linux-mips@vger.kernel.org,
- linux-iio@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] iio: adc: ingenic: request IRQ with IRQF_NO_AUTOEN
- after setup
-Message-ID: <20261222112458.0fc8ec5c@jic23-hlaptop>
-In-Reply-To: <20261221161034.557248-1-0xbeac@gmail.com>
-References: <20261221161034.557248-1-0xbeac@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FvSLZdcU
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so489474b3a.1
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 03:25:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797938755; x=1798543555; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bce0Qru/Zx+0U/8OF1R+0mMTD4Hu7go9HK+KjHSG5uQ=;
+        b=FvSLZdcUV30salyUgDwIwNuuAIdRTYhP2rI5NvHgKJDtOz3AUEor7enOzDTdA/63Ot
+         4hlI1QHFkn775d1xZbc+NQIqeLVvJL8gW+qJUQOV6+VV8NrpL4Y90eKASuARTDiZ5Wrm
+         QOgbIem9MjVYnsyjHgb0jdUbRcsGBZFVi3b4GwXXMicuM/P96X0+XBF+Y6C0eIPh3D3u
+         YDuCxHZjhrlZCNZjjxWvxf8JrQdD2E7vD7coXbvt2RNmUX5NAM7npTJvMcgp4kFDO4MI
+         kfTv/UY5TMLIOF7+B6JCJIqjNazvcd4W41eSeuY9p20wDGZYO3xVpVhISDF5loM8blf4
+         EPag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797938755; x=1798543555;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bce0Qru/Zx+0U/8OF1R+0mMTD4Hu7go9HK+KjHSG5uQ=;
+        b=F87pzKvDXlZgj8jGVHUXpPhK0D6ttQcQGddmLbJWUWEHWVfIPFPfgtHnbwDBzAf2E9
+         4S3GayQYvVYsxqcitfd31OvAAplS7EMfXbQEJeCZ9l46Osl1iAP0jA35/sTqJ//5m8cG
+         8X2VHMHQGZpaoIuz9nKIq4AixHbvpCYhoMId0evDUvPqqmsnCxwD381nFUaBIwZc0/Xn
+         vKtA4fE5WHwVl3v9eMoQvPPdwKAw1KZ1QL7cuVvVMWURO+mPmA/dAuqXhwvk1VsG+DvI
+         U8mviTCly7cuyXLdyPO/3QyEH50d0uILak2p7PkoNpSUwhUyCId2HCXMFCnwn9sAxzMU
+         81bA==
+X-Forwarded-Encrypted: i=1; AL+hErHR8nZOKTWxH/yUkD5z0Q4weU2+o8cerlhiOgJD3WkXLdC8sZ5qcKDmyRZ/0REhxoX2HCDY/e8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPVB0SDivwu0TUn1q+FJ7pzcVzkiXZiooN8IwTTEK72TPwJREF
+	ZXzR/dWKciVGJRyTysWA8PylXBX6Hstrj2TdQXYq8EXvInZkhCnb3mA=
+X-Gm-Gg: AZFdTZfQXif1dixHSH+P5uXEw1LxL0ru6IcL2FRfXiisiws9JItETVnpS18RtNc0Ikx
+	+HyZE8RulWGoXiGk8MAE/XoYdS2JTYEYkqkDr0++EAgvL65nZrMNcqb7u53aKqxZDnY3+nPO4Cj
+	omWYYax2GkQc2CiTQu7Sf6UYXYB3AMoYgeGRgbBAGkwFx7D21rGboP5iE0kOcct4t8+KzNpUffp
+	1rQyf4RIwCF15PjTSRdKlbiwca4ePiPCuoWdKhqPr+3ic7w2Ec3lVgPNcnbxBHQgEZlhQP3LBS+
+	cO8AjCmidDpTz/JFIf3l9ldYVEHFV7S+9ypGIHMvc5evfVogXlQ9/urpUaggnY61jJt53CVzo43
+	MWmQ1n17HYSJmvxXXq9iGRPv5HlKXIxefxcJkr9bHj0R5jY3Qsg4wF1nGrAYhXaIeDc8nYJBDK9
+	PYGEq3e6igY9UFpPf91d+ZNWPkaquYyGFPYxAjz4QMbO+ZqfY9rqsTvpdiS583fZ5Uh46mRePZa
+	SbKyAPNpYd81nGlbNRvsSUNriTDO3Wbv7yQqYrprIM7A7hPK3qktGwSDDpe26gG2KVGtSvGkZSH
+	jMZwD3x/0wlFqB3TnFAqc2Ww58FpCMc8caI46fpppR1LqW0GaPQvKBo56872BUX8YH0g4QV4lxb
+	vlmQBiPSHUl1Q094lnP9XO1oHKHpg79msD8w=
+X-Received: by 2002:a17:90b:48c1:b0:3bb:7f37:afe4 with SMTP id 98e67ed59e1d1-3bbbb9d8712mr1449920a91.57.1797938755161;
+        Tue, 22 Dec 2026 03:25:55 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:2dc7:b03b:1671:e534])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd176597dsm770384a91.11.2026.12.22.03.25.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 03:25:54 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Liu Haijun <haijun.liu@mediatek.com>,
+	Ricardo Martinez <ricardo.martinez@linux.intel.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: wwan: t7xx: reject a link id that is already in use
+Date: Tue, 22 Dec 2026 19:25:48 +0800
+Message-ID: <rc-900-20261212-vc-506-5d9325cacaae@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,129 +107,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Tue, 22 Dec 2026 00:10:34 +0800
-Yuansheng Yang <0xbeac@gmail.com> wrote:
+t7xx_ccmni_wwan_newlink() stores the new link in ctlb->ccmni_inst[if_id]
+without checking whether another link already owns that slot, and
+neither the WWAN core nor rtnetlink rejects a duplicate
+IFLA_WWAN_LINK_ID. After a user with CAP_NET_ADMIN adds a link with the
+id of an existing one, t7xx_ccmni_wwan_dellink() for the older link hits
+its WARN_ON() and returns without unregister_netdevice(), on "ip link
+del" and in wwan_unregister_ops() at removal alike. That netdev is never
+unregistered, and after PCI remove or unbind its open, stop and xmit
+callbacks dereference ctlb, which devres has freed.
 
-> ingenic_adc_probe() calls devm_request_irq() before mapping MMIO
-> registers, putting the hardware in a passive state, or enabling the
-> IIO buffer. If an interrupt arrives during probe before
-> devm_platform_ioremap_resource(), ingenic_adc_irq() accesses an
-> unmapped adc->base; if it fires before buffer enable, it dereferences
-> a NULL iio_dev->active_scan_mask:
-> 
->   KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
->   ingenic_adc_irq
->   __handle_irq_event_percpu
-> 
-> Save the IRQ number in struct ingenic_adc, request it with
-> IRQF_NO_AUTOEN after hardware initialization and IIO device setup, and
-> enable/disable it in ingenic_adc_buffer_enable() and
-> ingenic_adc_buffer_disable().
-> 
-> Fixes: b96952f498db ("IIO: Ingenic JZ47xx: Add touchscreen mode.")
-> Cc: stable@vger.kernel.org # v5.13+
-> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+Return -EBUSY when the slot is in use and fill the slot only after
+register_netdevice() has succeeded, as iosm does. Today a failed
+registration leaves the slot pointing into the netdev that rtnetlink
+frees right away, where the RX path (and, for ids 0 and 1, the modem
+state callbacks) can still reach it, and the new check would then
+report that id as busy for good. t7xx_ccmni_wwan_dellink() already
+clears the slot, so a deleted id can be reused.
 
-Generally where we can block the irq at the source end we try to do that
-rather than relying on the somewhat variable results of enable_irq / disable_irq
-at the sink end. For example you can see any left over interrupts when you
-reeenble which gives you spurious data.
-For an internal interrupt like this, I don't care about
-spurious interrupts, they aren't something that can happen, so the question
-becomes races with disabling.
+Fixes: 05d19bf500f8 ("net: wwan: t7xx: Add WWAN network interface")
+Cc: stable@vger.kernel.org # needs commit 905fe0845bb2 ("net: wwan: t7xx: Fix napi rx poll issue")
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
+Compile-tested: arm64, GCC 14.2, W=1, CONFIG_WWAN=m, CONFIG_MTK_T7XX=m (object only, no new warnings).
+Not runtime-tested.
+The path needs CAP_NET_ADMIN to add a wwan link whose id is already in use (e.g. linkid 0 while the default link exists); the use-after-free then needs root PCI remove/unbind, rmmod or physical removal of the modem.
+Found by our LLM-integrated static analysis tool under development.
 
-Moving the irq registration later has dealt with most of the problems here.
-The exception is the use of the active_scan_mask and potential paths where
-the irq is in flight when we are tearing down buffered capture.
-Nice way to handle that is if we actually have a check in the interrupt
-handler for the irq source having fired, but there isn't one of those here.
-So we'd need a flag to indicate it is enabled.  Given the irq is all we care
-about here is the buffer related stuff, check iio_buffer_enabled() in
-the irq handler.
+ drivers/net/wwan/t7xx/t7xx_netdev.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-The device clocks etc are stopped in predisable so I'm not sure if an irq
-hitting just after the clock is turned off, but before the buffer is disabled
-will cause problems.  That might want a call synchronize_irq() after the
-interrupt source is disabled, but before the clocks are.  If you can find
-a datasheet that answers the question of whether registers can be read
-with clocks off that would let us know if that bit is necessary.
+diff --git a/drivers/net/wwan/t7xx/t7xx_netdev.c b/drivers/net/wwan/t7xx/t7xx_netdev.c
+index ddafc11..3da0171 100644
+--- a/drivers/net/wwan/t7xx/t7xx_netdev.c
++++ b/drivers/net/wwan/t7xx/t7xx_netdev.c
+@@ -297,17 +297,20 @@ static int t7xx_ccmni_wwan_newlink(void *ctxt, struct net_device *dev, u32 if_id
+ 	if (if_id >= ARRAY_SIZE(ctlb->ccmni_inst))
+ 		return -EINVAL;
+ 
++	if (ctlb->ccmni_inst[if_id])
++		return -EBUSY;
++
+ 	ccmni = wwan_netdev_drvpriv(dev);
+ 	ccmni->index = if_id;
+ 	ccmni->ctlb = ctlb;
+ 	ccmni->dev = dev;
+ 	atomic_set(&ccmni->usage, 0);
+-	WRITE_ONCE(ctlb->ccmni_inst[if_id], ccmni);
+ 
+ 	ret = register_netdevice(dev);
+ 	if (ret)
+ 		return ret;
+ 
++	WRITE_ONCE(ctlb->ccmni_inst[if_id], ccmni);
+ 	netif_device_attach(dev);
+ 	return 0;
+ }
 
-Having said that I just checked the ordering of the update that drives
-iio_buffer_enabled() going to false and seems we might have a very
-narrow race though the synchronize irq would make that even harder to hit.
-I'll look at some more general improvements in this area in the near future.
-
-Starting point being to not allocate the scan mask on demand but instead
-copy the new mask in. That should cut off many of the null pointer problems
-in this area though drivers would possibly have to be careful that they might
-see torn values none the less.  The corner where that will cause a problem
-bigger than bad data is very very small..  Anyhow, I'll address that in
-a future patch set.
-
-Jonathan
-
-
-> ---
->  drivers/iio/adc/ingenic-adc.c | 18 +++++++++++-------
->  1 file changed, 11 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/ingenic-adc.c b/drivers/iio/adc/ingenic-adc.c
-> --- a/drivers/iio/adc/ingenic-adc.c
-> +++ b/drivers/iio/adc/ingenic-adc.c
-> @@ -109,6 +109,7 @@ struct ingenic_adc {
->  	struct mutex lock;
->  	struct mutex aux_lock;
->  	const struct ingenic_adc_soc_data *soc_data;
-> +	int irq;
->  	bool low_vref_mode;
->  };
->  
-> @@ -770,6 +771,7 @@ static int ingenic_adc_buffer_enable(str
->  	ingenic_adc_set_adcmd(iio_dev, iio_dev->active_scan_mask[0]);
->  
->  	ingenic_adc_enable(adc, 2, true);
-> +	enable_irq(adc->irq);
->  
->  	return 0;
->  }
-> @@ -778,6 +780,7 @@ static int ingenic_adc_buffer_disable(st
->  {
->  	struct ingenic_adc *adc = iio_priv(iio_dev);
->  
-> +	disable_irq(adc->irq);
->  	ingenic_adc_enable(adc, 2, false);
->  
->  	ingenic_adc_set_config(adc, JZ_ADC_REG_CFG_CMD_SEL, 0);
-> @@ -842,13 +845,7 @@ static int ingenic_adc_probe(struct plat
->  	irq = platform_get_irq(pdev, 0);
->  	if (irq < 0)
->  		return irq;
-> -
-> -	ret = devm_request_irq(dev, irq, ingenic_adc_irq, 0,
-> -			       dev_name(dev), iio_dev);
-> -	if (ret < 0) {
-> -		dev_err(dev, "Failed to request irq: %d\n", ret);
-> -		return ret;
-> -	}
-> +	adc->irq = irq;
->  
->  	adc->base = devm_platform_ioremap_resource(pdev, 0);
->  	if (IS_ERR(adc->base))
-> @@ -896,6 +893,13 @@ static int ingenic_adc_probe(struct plat
->  	iio_dev->num_channels = soc_data->num_channels;
->  	iio_dev->info = &ingenic_adc_info;
->  
-> +	ret = devm_request_irq(dev, adc->irq, ingenic_adc_irq, IRQF_NO_AUTOEN,
-> +			       dev_name(dev), iio_dev);
-> +	if (ret < 0) {
-> +		dev_err(dev, "Failed to request irq: %d\n", ret);
-> +		return ret;
-> +	}
-> +
->  	ret = devm_iio_device_register(dev, iio_dev);
->  	if (ret)
->  		dev_err(dev, "Unable to register IIO device\n");
-
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
