@@ -1,61 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797874024;
-	b=h94kSXKdZFDrYi2+4t0pEFEysJbGd0WrxiM31VD31VG5Sa4SRgv51kLgYlijYgVCJ0lB
-	 MpiQe6XsYJhVJI5SKbQA/qARF6wB+Kzf6IwltzNsFiNAd+m4jmVHHyTmbR3mV6371YtAh
-	 PZaIRLRynHUHgWtM/5FC9w/mNeFPiuGY0Y4soh9aSdLwQ9qEDnknI9/odcvrYApo8IRJP
-	 SO6+gWZArdx0L4+O96Y2/pFZCsZPTfyRsOFlsG0OS+/VyIYx2JYiTrUY/g2ilPCptyDSv
-	 S+mICHeM0+ITRECU/Z4xaH/ceDm2oGH/GPMrl+onIaF+rgRW2spFjINMptOHRo3lXDA==
+	b=skgUxWPn5swSRBadeAaLmV+/CG4+fotSX7N+VmtUgxGMc7Vt/L+4lfU5dEE40GaLV1PX
+	 ZfmzNXr5UUc1p5dLcW9iFcE8jcfYCm4+5YfW76fTo7Pj+7q0ZUNdHcIzDqVJzrE/7riCI
+	 0f/FcX7OzrL4tC2W5Qkv8ede12+z0OOtX2cWRNMO1n0pIcJeGvYw0kOFC1VUWQiX850SI
+	 ytejVlpLEACaeP0uWDFr2F70UPUnovFBLogQoJEDP7txqLPT3mY5AdFw/YF4ynws/zB30
+	 Q8aWgAsznzqxPSQsiTbGtD74r5SWRF0W8H1nni4AVIYte3+w0g2tLbv+ZUdjHgaESjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797874024;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=e429i266faAAh0oEUOas4HUr9DZpK1WdPT2s3vAg7+o=;
-	b=QDstjaO5gcMfiXch/lJbWowWMd6h9Bgp/iSogkDF3/HwnnkG4HmqYKF+QmxLmBz9+mU4
-	 NLP5j8NmhV+/N8dGYKl7IiY0n528EGW09UHNs5efNU2OME2+O4FQdCm8WGhqd8l3D9nbO
-	 MDu7IXVMJLLR1pCKZnn/Huvm5waScpsRQQP1bs6JauakA1CN/7WkaicMWplwCy3zU5fOj
-	 0eTlguGqoNRkSvR+FDpCkTet3fIeK4xvokUNA1wbeucjxOKIxBD7RJIxdwRLqnAKr/ylq
-	 NSo5fDe4sZONkaKExYybfytP4wOJ+bqVz/8Qplp/W/meN4w3yOMpXWBcri3NIpwAsVQ==
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=ZevwR5MNddz+ZCj24QVX3IfRdccr+laXImmsAHGJAEQ=;
+	b=0n0O8/rsv2IGH1llt8vD03sLUQyzo5j9wnkIR3jR0hIzlEr9OnHQ4Zh7Z0aseV/N4NDb
+	 bOHdK2PHSg2rZp14kaFh+gVK52o9G9HQYNxuZdw8wvkzncp9NyqQBHcwcwGSfUM0GgFR2
+	 MPk/J4aDhBncyRlY4Ng9QJNtnIVbf/LZipeAaLiHZq32TQPh5TFglWhXPvug0MqyrBQ98
+	 Tbjejq8PmtgppsmiiZTQ6Kzx7g8HVEv942O9TpQZ96cx07cIuJybzA2hHGahp3p3TbO06
+	 P83ehXMX1KQ5SXMC/XobTBqwcrIay5nT2FTZZb08PzQUH3NMJy6MVQEtI9eLA80XHfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JpVqoBX7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=BwvET7m7;
+	arc=none smtp.remote-ip=209.85.210.228
+Received: from mail-pf1-f228.google.com (mail-pf1-f228.google.com [209.85.210.228])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE5360D8AD3;
-	Mon, 21 Dec 2026 17:27:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62F0F60D8AE4
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 17:27:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62F0F60D8AE4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JpVqoBX7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93B831F000DD;
-	Mon, 21 Dec 2026 17:27:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874023;
-	bh=e429i266faAAh0oEUOas4HUr9DZpK1WdPT2s3vAg7+o=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JpVqoBX7bzvqQCE6TCEUiTNq62/EUJlkM6494hPuqCOdCHx7rv1GialRRZk1RaoM0
-	 wOjeKsSUxOt/DNMNdyZv7TDkSl7Tb/SLblH9pJMrWP90Gd3HAYcLMTKdKiaSLhtVSQ
-	 7uhj9m0+pc0cdvG14nW/K5jE5OGCC3Eu1P2xXvL9/NXGYvf8gq3PAwLZa3msv7gJT6
-	 NquTE8ghWwXcD51HF7vV997TVZ7uMZbP+L9LwcUAFqMUxxGn/JNcG8Wg+qjFW0+jh9
-	 eKVOL/3YWe1WzAfv9zyv/cwBgcMgMUA+HzuOMzhPK/I9V7U6ODNadzWZjMz4xduxrc
-	 tUFeV33YV6xVw==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=BwvET7m7
+Received: by mail-pf1-f228.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso3070223b3a.2
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 09:27:04 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797874024; x=1798478824;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZevwR5MNddz+ZCj24QVX3IfRdccr+laXImmsAHGJAEQ=;
+        b=ggLFIU/uzcGl9P6t3l826dzU/WlnDWB6q5ycRIzHogDr8DnQxj1x35I9PhqC5nF7wG
+         JqykOOhyLXcKzuuIp6Lf9aZCdqHge5LKBalB+UciPA15qCaQ6WRhLKeKbEifY1Kc5EvQ
+         zSr+z3lK+EpgmrC3Pt80tfoSkQt7DuWTd7kxHlFi49jVYM5LQK6ni167wg4eltw9cye1
+         5jjTGH42SIfEYoc+pTrq4GiztCqG47QrDzbJWVOGDIV0c8s3MdtjrgDcQXYU797D2Heb
+         NUs17Kx5r3Lx4CdNoSKAAcWc1WsyTO+ZwFwRWyPC+rB7d0eioMLDOQ/2XJf7r7q64NKe
+         6FLA==
+X-Forwarded-Encrypted: i=1; AL+hErHMEMVw50McV3eiIeFRynPYljysKlXoxV2UMmgqV+3G4b0VWUy9dwCsJABbsULrT7hsoEjXyVg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYclwaA27rLY0ii35OJVk66U9nCaODQVv56Renc5FzKQjJvYJH
+	W9/6+t38qvwzEFLAFGoy5HOG2XMwxonYQ36BQl1F6bXLBoNAU83+a087g2YPdq7zmzMKAjktFEU
+	aNQ4Qn3NQfyjiJl9MiLz4VHHryPY+RNSuS5WX5DvhdesmzqnLDmzcgnXfsQ3s0lvPNujHI8Sj1G
+	jwqDSwSVcZr5Mo75Az9lmfZb95S88t/BhhIO5Ci0FZpcHyvv1QqFcQaK0HToNFVvEwaehpMoRUA
+	bDy1ChGKaQrzQ==
+X-Gm-Gg: AZFdTZfMmQEH2B8TWghAbj9MTQ3TJKaBZPAsENlLWT8Nba6rWKjNbLrypMO5zwrzJqY
+	cg4MQDxW89CM1LN1ks2bbHhAds5y7yWZvtPPnIT4ROnKRYEzHe2J8tYuQNC3SmPRhbXCM45AL7I
+	B3WnijV8ba4OuPUu0iJpOCcXh8Fsojin2gXY0i8xTmwQj30WO+zzcj66YhrwbXeHBIt382771FS
+	5hBRYMyMbz9t3j5fl+g9GKBrGMYD6lBhL2/IXHgO2s1fch3QcsQNOSG3RmNZdWDrUZ7sm/y6SdW
+	g5EiaIhrs1sVKGlfZ9PnYYSU5jzyf/1XHhIcuAJwaaknXgKaejznUE2O+AmS/XV6zkD3qd2Y0ck
+	owLCS4n7S1qJtiZzt2ZEPjCo4bTPkqDxVFPFRVaMdUyCLZL+naEXdTwLl5BzcupXnaht5mxP1Wu
+	xE+umGY3l0nByPW+2yPoUME7RP9oDUTgb0fRokUAj3INTwNNJ5nIw=
+X-Received: by 2002:a05:6a00:174c:b0:8e2:37b3:cb5 with SMTP id d2e1a72fcca58-8f245da902bmr6026506b3a.4.1797874023569;
+        Mon, 21 Dec 2026 09:27:03 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
+        by smtp-relay.gmail.com with ESMTPS id d2e1a72fcca58-8f246273ee2sm162154b3a.7.2026.12.21.09.27.03
+        for <stable@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 21 Dec 2026 09:27:03 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-30bcb065bfdso6203928eec.0
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 09:27:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797874022; x=1798478822; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZevwR5MNddz+ZCj24QVX3IfRdccr+laXImmsAHGJAEQ=;
+        b=BwvET7m7XK0poRDroBsl1Tw+WzDi8smbhUJ67Hjn6QEl2OXDP5LvmtP9iqvmQBSxn7
+         Wh8xmW327eL4zHAovNvKAZaOEYFQf0oopDHOHOuy9AzQSJ83Hihu6I2ZhpWzPc+E+e7x
+         5i3jsE8m83Bq+QjDCOEQDV7k8j5dZfPsCK8jA=
+X-Forwarded-Encrypted: i=1; AL+hErGoE3sbek7XYNQs1HrnFrcAy7FqC+QnaU776SasIX4LgJHAmfIPyxNRpabj56SdTMGPJjfZ3nE=@vger.kernel.org
+X-Received: by 2002:a05:7023:c9e2:10b0:1ba:9ee4:112b with SMTP id a92af1059eb24-1c14ef97258mr7795692c88.17.1797874021842;
+        Mon, 21 Dec 2026 09:27:01 -0800 (PST)
+X-Received: by 2002:a05:7023:c9e2:10b0:1ba:9ee4:112b with SMTP id a92af1059eb24-1c14ef97258mr7795645c88.17.1797874021199;
+        Mon, 21 Dec 2026 09:27:01 -0800 (PST)
+Received: from dhcp-10-123-20-109.dhcp.broadcom.net ([192.19.234.250])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm15997222c88.2.2026.12.21.09.26.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 09:27:00 -0800 (PST)
+From: Sweeti Vandure <sweeti.vandure@broadcom.com>
+To: linux-scsi@vger.kernel.org,
+	"Martin K . Petersen" <mkp@kernel.org>
+Cc: Shivasharan S <shivasharan.srikanteshwara@broadcom.com>,
+	Chandrakanth patil <chandrakanth.patil@broadcom.com>,
+	Sathya Prakash Veerichetty <sathya.prakash@broadcom.com>,
 	stable@vger.kernel.org
-Cc: Jianjun Lang <jianjun.lang@ntu.edu.sg>,
-	Jiri Kosina <jkosina@suse.com>,
-	Sasha Levin <sashal@kernel.org>,
-	jikos@kernel.org,
-	benjamin.tissoires@redhat.com,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] HID: steelseries: Add MSI Raider A18 HX A7VHG to RGB DMI table
-Date: Mon, 21 Dec 2026 11:55:52 -0500
-Message-ID: <20261221171316.1184659-437-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+Subject: [PATCH 10/12] scsi: megaraid_sas: fix DMA/memory resource leak on probe failure path
+Date: Tue, 22 Dec 2026 07:04:58 +0530
+Message-ID: <20261222013500.1464892-11-sweeti.vandure@broadcom.com>
+X-Mailer: git-send-email 2.52.1
+In-Reply-To: <20261222013500.1464892-1-sweeti.vandure@broadcom.com>
+References: <20261222013500.1464892-1-sweeti.vandure@broadcom.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,293 +115,205 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-From: Jianjun Lang <jianjun.lang@ntu.edu.sg>
+Memory allocated during probe is not freed if a later probe step
+fails, and the PCI driver data is left pointing at the freed instance
+on that path.
 
-[ Upstream commit c77a6be2ec23afe969046cbee63fa5a4945b58c1 ]
+Free the memory on the failure path and clear the driver data.
 
-The MSI Raider A18 HX A7VHG (board MS-182K) uses the same internal
-SteelSeries KLC (1038:1122) and ALC (1038:1161) RGB controllers as the
-A9WJG, with the same 524-byte feature report layout and the same ALC
-LED IDs (0x00-0x02 lightbar segments, 0x03 lid logo).
-
-Add it to the DMI allow-list so the keyboard backlight and lightbar
-LED class devices are registered on this model as well.
-
-Tested on MSI Raider A18 HX A7VHG (BIOS E182KAMS.10D). Both devices
-bind on interface 0 and create steelseries::kbd_backlight and
-steelseries::lightbar. Writing multi_intensity and brightness changes
-the keyboard, lightbar and logo colors and brightness as expected.
-
-Signed-off-by: Jianjun Lang <jianjun.lang@ntu.edu.sg>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 9c915a8c99bc ("[SCSI] megaraid_sas: Add 9565/9285 specific code")
+Fixes: 229fe47cd046 ("[SCSI] megaraid_sas: Add Dell PowerEdge VRTX SR-IOV VF support")
+Fixes: fdd84e2514b0 ("scsi: megaraid_sas: SAS3.5 Generic Megaraid Controllers Stream Detection and IO Coalescing")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sweeti Vandure <sweeti.vandure@broadcom.com>
 ---
+ drivers/scsi/megaraid/megaraid_sas_base.c | 144 +++++++++++++---------
+ 1 file changed, 84 insertions(+), 60 deletions(-)
 
-LLM Generated explanations, may be completely bogus:
-
-**Backport `c77a6be2ec23` to the checked-out v7.3.6 tree.** This tree
-already supports both SteelSeries RGB controllers in the MSI Raider A18
-HX A7VHG. The missing DMI entry causes probe to skip registration of the
-keyboard-backlight and lightbar controls. The seven-line patch applies
-cleanly, and the author verified both controls on the named laptop.
-[Local probe path](/home/sasha/linux-cve/drivers/hid/hid-
-steelseries.c:588) · [Hardware test
-report](https://lore.kernel.org/linux-input/20261103-b4-a7vhg-
-dmi-v1-1-f57c90da16a9@ntu.edu.sg/)
-
-### Phase 1 — Commit message
-
-| Step | Record: findings |
-|---|---|
-| 1.1 | Subsystem `HID: steelseries`. Action `Add`. The patch identifies
-the Raider A18 HX A7VHG, board `MS-182K`, as compatible with the
-existing RGB driver. |
-| 1.2 | The complete trailers are `Signed-off-by: Jianjun Lang
-<jianjun.lang@ntu.edu.sg>` and `Signed-off-by: Jiri Kosina
-<jkosina@suse.com>`. The hardware test is described in the body. |
-| 1.3 | The author reports that the A7VHG uses the same keyboard
-controller (`1038:1122`), lightbar/logo controller (`1038:1161`),
-524-byte report, and four lighting-zone IDs as the supported A9WJG. On
-BIOS `E182KAMS.10D`, both controllers bound on interface 0. Writes to
-`multi_intensity` and `brightness` changed the keyboard, lightbar, and
-logo as expected. The message specifies no affected kernel version. |
-| 1.4 | The subject describes the change directly. Its user-visible
-purpose is to expose two existing LED class devices on compatible
-hardware. |
-
-### Phase 2 — Diff and behavior
-
-| Step | Record: findings |
-|---|---|
-| 2.1 | One file, `drivers/hid/hid-steelseries.c`, **+7/−0**. The sole
-hunk adds one initializer to `steelseries_msi_rgb_dmi_table`. It
-modifies no function. |
-| 2.2 | Before the patch, the table contains only A9WJG/MS-182L. On
-A7VHG, `steelseries_probe()` clears `STEELSERIES_MSI_RGB`, continues
-generic HID setup, and skips LED registration. With the new entry, a
-matching controller on interface 0 keeps the flag and reaches RGB
-registration after successful HID setup. |
-| 2.3 | The mechanism is a missing hardware identifier. The new entry
-requires the MSI vendor, A7VHG product, and MS-182K board strings
-together. |
-| 2.4 | Regression risk is low. `DMI_MATCH` uses substring matching, so
-the scope is bounded by the conjunction of three DMI fields, the
-existing USB IDs, and the interface-0 check. The tested report encoder
-and USB transfer code are reused verbatim. |
-
-### Phase 3 — Git history
-
-| Step | Record: findings |
-|---|---|
-| 3.1 | `git blame` attributes the original single-model table to
-`2346d6997b70`, David Glushkov’s A9WJG RGB support. Ancestry checks
-place its first mainline release at v7.3, present by v7.3-rc1. The A7VHG
-omission dates to that table’s introduction. |
-| 3.2 | There is no `Fixes:` target. Independently inspecting
-`2346d6997b70` confirmed the original author deliberately gated support
-by model because the keyboard controller ID is shared across laptops
-with different key layouts. That commit is an ancestor of local `HEAD`.
-|
-| 3.3 | The two subsequent local file commits concern an Arctis device
-label (`44300576b5bc`) and the headset-driver split (`3d569aafe310`).
-The local driver file and the candidate’s parent have the identical Git
-blob `7292da0313e1`. |
-| 3.4 | The scoped author search found this candidate as Jianjun Lang’s
-only `drivers/hid` commit through the candidate revision. The submission
-establishes the author as the A7VHG hardware tester. `MAINTAINERS`
-identifies signatory Jiri Kosina as a HID maintainer. |
-| 3.5 | The existing A9WJG implementation supplies the table, USB IDs,
-interface check, registration, and report encoder. All are present
-locally. The candidate needs no companion patch. |
-
-### Phase 4 — Mailing-list investigation
-
-| Step | Record: findings |
-|---|---|
-| 4.1 | `b4 dig` matched the submission by exact patch ID. `-a` found
-one revision, v1, submitted November 3. The retrieved thread contains
-the patch and Kosina’s November 19 acceptance, with no objection, change
-request, or stable nomination. [Original
-submission](https://lore.kernel.org/linux-input/20261103-b4-a7vhg-
-dmi-v1-1-f57c90da16a9@ntu.edu.sg/) · [Maintainer
-reply](https://lore.kernel.org/linux-
-input/81n25q38-45oq-3q6q-prq3-244qo78n15o9@xreary.bet/) |
-| 4.2 | `b4 dig -w` identified both HID maintainers, Jiri Kosina and
-Benjamin Tissoires, original RGB-support author David Glushkov, and the
-`linux-input` and `linux-kernel` lists. Kosina replied. |
-| 4.3 | The submission contains a first-hand test on one named machine.
-The model and board searches found no separate bug report or
-independently tested second machine. |
-| 4.4 | The archive identifies a standalone `[PATCH]`. The submission
-describes its dependency on the existing A9WJG implementation. |
-| 4.5 | Stable-list searches for `A7VHG` and `MS-182K` returned no
-matches. A control query returned messages from the same archive. I
-found no stable-specific technical objection or nomination. |
-
-### Phase 5 — Code semantics and reachability
-
-| Step | Record: findings |
-|---|---|
-| 5.1 | The only changed symbol is the static DMI table. |
-| 5.2 | Its only driver reference is in `steelseries_probe()`, the
-registered HID probe callback. HID core invokes that callback during
-device binding. |
-| 5.3 | Probe calls `dmi_check_system()` and
-`steelseries_msi_rgb_is_interface0()`. With the quirk active,
-`steelseries_msi_rgb_register()` selects `steelseries::kbd_backlight` or
-`steelseries::lightbar` by controller and calls
-`devm_led_classdev_multicolor_register()`. |
-| 5.4 | The missing controls are observable from userspace after probe.
-Once registered, the two sysfs store handlers call
-`led_set_brightness()`. The LED core can dispatch the driver’s blocking
-callback, which encodes the color values and sends the 524-byte USB
-feature report. |
-| 5.5 | The adjacent A9WJG entry uses the same three-field DMI pattern.
-Both models use the same existing controller IDs and report
-implementation. |
-
-### Phase 6 — Applicability to the checkout
-
-| Step | Record: findings |
-|---|---|
-| 6.1 | `git describe HEAD` returned **`v7.3.6`** at `1a0388846138`. Its
-checked-in table ends immediately after A9WJG/MS-182L. [Local DMI
-table](/home/sasha/linux-cve/drivers/hid/hid-steelseries.c:351) |
-| 6.2 | `git apply --check --index` succeeded against this checkout. The
-preimage is byte-identical. No backport adjustment is needed. |
-| 6.3 | Local HID source and path-limited history searches found neither
-an A7VHG/MS-182K entry nor an alternative fix for this omission. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: findings |
-|---|---|
-| 7.1 | **PERIPHERAL** for this change. It affects model identification
-in the SteelSeries USB HID lighting driver. [Driver ID
-table](/home/sasha/linux-cve/drivers/hid/hid-steelseries.c:655) |
-| 7.2 | HID is actively maintained. The 20 most recent local
-`drivers/hid` commits include device support and fixes across several
-drivers. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: findings |
-|---|---|
-| 8.1 | The affected population is A7VHG owners using the SteelSeries
-USB HID driver with reachable multicolor LED class support and DMI
-matching. |
-| 8.2 | The omission occurs deterministically at normal device probe on
-that configuration. No user action or race is required. Subsequent
-userspace control requires write access to the LED attributes, whose
-default mode is `0644`. |
-| 8.3 | **LOW system severity.** The concrete failure is loss of both
-driver-provided RGB controls. Generic HID setup continues. The patch and
-report identify no crash, corruption, or security consequence. |
-| 8.4 | The benefit is concrete for affected owners: working keyboard,
-lightbar, and logo control. Regression risk is low because the candidate
-adds only a tested identification entry behind the existing device and
-interface checks. |
-
-### Phase 9 — Stable decision
-
-| Step | Record: findings |
-|---|---|
-| 9.1 | **For backporting:** demonstrated hardware benefit, author
-testing on the exact model, existing local implementation, narrow
-matching, and a clean apply. **Against:** limited affected population
-and low failure severity. **Unverified:** behavior on other BIOS
-revisions and independent hardware testing. Neither is needed to
-establish the benefit on the reported configuration. |
-| 9.2 | The requested criteria are scored below against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9). |
-| 9.3 | The existing-driver hardware-ID exception applies. This is a DMI
-identification entry for controllers the driver already supports. |
-| 9.4 | Backport the patch unchanged to v7.3.6. |
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | One model entry and
-successful on-device tests of both controllers. |
-| 2. Real user-visible problem | PASS | Probe skips both LED class
-devices without the match. |
-| 3. Serious failure | FAIL | Loss of lighting control has low system
-severity. The hardware-ID exception independently qualifies it. |
-| 4. Small and contained | PASS | Seven added lines in one static table.
-|
-| 5. No new feature or API | PASS | Reuses the local multicolor LED
-interface and report implementation. |
-| 6. Applies to this tree | PASS | Identical driver preimage and
-successful indexed apply check. |
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the exact non-merge subject in `origin/master` and read
-the full Git message. Confirmed commit identity, both trailers, hardware
-identifiers, BIOS, and the author’s reported test. |
-| 2 | Inspected the full diff and `--numstat`, the local probe and
-registration bodies, and the DMI matching implementation. Confirmed one
-table hunk, three conjunctive substring checks, and generic HID
-fallback. [DMI matcher](/home/sasha/linux-
-cve/drivers/firmware/dmi_scan.c:847) |
-| 3 | Ran line-limited blame, inspected the introducing commit, checked
-release and `HEAD` ancestry, searched file and author history, compared
-blob IDs, and consulted `MAINTAINERS`. These established provenance, the
-local prerequisite, and maintainer roles. [HID maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:11598) |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes and
-read both messages. Direct HTML access failed. The mbox and public-inbox
-searches succeeded, including a positive control for the stable archive.
-|
-| 5 | Traced the table reference, HID callback, registration, both sysfs
-stores, LED work dispatch, and USB transfer. Compared the existing A9WJG
-match. [HID callback](/home/sasha/linux-cve/drivers/hid/hid-core.c:2838)
-· [RGB registration](/home/sasha/linux-cve/drivers/hid/hid-
-steelseries.c:540) · [USB transfer](/home/sasha/linux-
-cve/drivers/hid/hid-steelseries.c:481) |
-| 6 | Checked `git describe HEAD`, the Makefile version, driver source,
-path-limited history, and model-string searches. The indexed apply check
-exited successfully. |
-| 7 | Read the HID maintainer entry and the latest 20 local HID commits
-to establish scope and activity. |
-| 8 | Checked Kconfig, driver build guards, USB IDs, interface
-selection, LED attribute modes, and the author’s hardware report.
-Severity and risk are assessments of those verified effects. |
-| 9 | Compared the evidence with the checked-in stable rules and
-verified upstream ancestry. I did not independently build the patch or
-repeat the physical hardware test. |
-
-**YES**
-
- drivers/hid/hid-steelseries.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/drivers/hid/hid-steelseries.c b/drivers/hid/hid-steelseries.c
-index 7292da0313e11..116d5a01e6194 100644
---- a/drivers/hid/hid-steelseries.c
-+++ b/drivers/hid/hid-steelseries.c
-@@ -356,6 +356,13 @@ static const struct dmi_system_id steelseries_msi_rgb_dmi_table[] = {
- 			DMI_MATCH(DMI_BOARD_NAME, "MS-182L"),
- 		},
- 	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Micro-Star International Co., Ltd."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Raider A18 HX A7VHG"),
-+			DMI_MATCH(DMI_BOARD_NAME, "MS-182K"),
-+		},
-+	},
- 	{ }
- };
+diff --git a/drivers/scsi/megaraid/megaraid_sas_base.c b/drivers/scsi/megaraid/megaraid_sas_base.c
+index aed9f5446544..8499cc131387 100644
+--- a/drivers/scsi/megaraid/megaraid_sas_base.c
++++ b/drivers/scsi/megaraid/megaraid_sas_base.c
+@@ -7491,6 +7491,85 @@ static inline void megasas_init_ctrl_params(struct megasas_instance *instance)
+ 		INIT_WORK(&instance->work_init, process_fw_state_change_wq);
+ }
  
--- 
-2.53.0
-
++/**
++ * megasas_free_adapter_dma_resources - Free DMA/driver memory allocated
++ *	after a successful megasas_init_fw(). Shared by the
++ *	megasas_probe_one() failure path and megasas_detach_one() so both
++ *	free the same set of resources.
++ * @instance:		Adapter soft state
++ * @pdev:		PCI device structure
++ * @release_bar_cmds:	true: also call megasas_release_{fusion,mfi}()
++ *			false: caller already released the BAR-mapped
++ *			queues/commands itself
++ */
++static void megasas_free_adapter_dma_resources(struct megasas_instance *instance,
++					       struct pci_dev *pdev,
++						 bool release_bar_cmds)
++{
++	struct fusion_context *fusion = instance->ctrl_context;
++	size_t pd_seq_map_sz;
++	int i;
++
++	if (instance->adapter_type >= VENTURA_SERIES) {
++		for (i = 0; i < MAX_LOGICAL_DRIVES_EXT; ++i)
++			kfree(fusion->stream_detect_by_ld[i]);
++		kfree(fusion->stream_detect_by_ld);
++		fusion->stream_detect_by_ld = NULL;
++	}
++
++	if (instance->adapter_type != MFI_SERIES) {
++		if (release_bar_cmds)
++			megasas_release_fusion(instance);
++		pd_seq_map_sz =
++			struct_size_t(struct MR_PD_CFG_SEQ_NUM_SYNC,
++				      seq, MAX_PHYSICAL_DEVICES);
++		for (i = 0; i < 2 ; i++) {
++			if (fusion->ld_map[i])
++				dma_free_coherent(&instance->pdev->dev,
++						  fusion->max_map_sz,
++						  fusion->ld_map[i],
++						  fusion->ld_map_phys[i]);
++			if (fusion->ld_drv_map[i]) {
++				if (is_vmalloc_addr(fusion->ld_drv_map[i]))
++					vfree(fusion->ld_drv_map[i]);
++				else
++					free_pages((ulong)fusion->ld_drv_map[i],
++						   fusion->drv_map_pages);
++			}
++
++			if (fusion->pd_seq_sync[i])
++				dma_free_coherent(&instance->pdev->dev,
++						  pd_seq_map_sz,
++					fusion->pd_seq_sync[i],
++					fusion->pd_seq_phys[i]);
++		}
++	} else {
++		if (release_bar_cmds)
++			megasas_release_mfi(instance);
++	}
++
++	if (instance->vf_affiliation)
++		dma_free_coherent(&pdev->dev, (MAX_LOGICAL_DRIVES + 1) *
++				    sizeof(struct MR_LD_VF_AFFILIATION),
++				    instance->vf_affiliation,
++				    instance->vf_affiliation_h);
++
++	if (instance->vf_affiliation_111)
++		dma_free_coherent(&pdev->dev,
++				  sizeof(struct MR_LD_VF_AFFILIATION_111),
++				    instance->vf_affiliation_111,
++				    instance->vf_affiliation_111_h);
++
++	if (instance->hb_host_mem)
++		dma_free_coherent(&pdev->dev, sizeof(struct MR_CTRL_HB_HOST_MEM),
++				  instance->hb_host_mem,
++				    instance->hb_host_mem_h);
++
++	megasas_free_ctrl_dma_buffers(instance);
++
++	megasas_free_ctrl_mem(instance);
++}
++
+ /**
+  * megasas_probe_one -	PCI hotplug entry point
+  * @pdev:		PCI device structure
+@@ -7666,7 +7745,11 @@ static int megasas_probe_one(struct pci_dev *pdev,
+ 
+ 	if (instance->adapter_type != MFI_SERIES)
+ 		megasas_fusion_stop_watchdog(instance);
++
++	megasas_free_adapter_dma_resources(instance, pdev, false);
++
+ fail_init_mfi:
++	pci_set_drvdata(pdev, NULL);
+ 	scsi_host_put(host);
+ fail_alloc_instance:
+ 	pci_disable_device(pdev);
+@@ -8006,8 +8089,6 @@ static void megasas_detach_one(struct pci_dev *pdev)
+ 	int i;
+ 	struct Scsi_Host *host;
+ 	struct megasas_instance *instance;
+-	struct fusion_context *fusion;
+-	size_t pd_seq_map_sz;
+ 
+ 	instance = pci_get_drvdata(pdev);
+ 
+@@ -8015,7 +8096,6 @@ static void megasas_detach_one(struct pci_dev *pdev)
+ 		return;
+ 
+ 	host = instance->host;
+-	fusion = instance->ctrl_context;
+ 
+ 	/* Shutdown SR-IOV heartbeat timer */
+ 	if (instance->requestorId && !instance->skip_heartbeat_timer_del)
+@@ -8084,63 +8164,7 @@ static void megasas_detach_one(struct pci_dev *pdev)
+ 	 */
+ 	megasas_destroy_debugfs(instance);
+ 
+-	if (instance->adapter_type >= VENTURA_SERIES) {
+-		for (i = 0; i < MAX_LOGICAL_DRIVES_EXT; ++i)
+-			kfree(fusion->stream_detect_by_ld[i]);
+-		kfree(fusion->stream_detect_by_ld);
+-		fusion->stream_detect_by_ld = NULL;
+-	}
+-
+-
+-	if (instance->adapter_type != MFI_SERIES) {
+-		megasas_release_fusion(instance);
+-		pd_seq_map_sz =
+-			struct_size_t(struct MR_PD_CFG_SEQ_NUM_SYNC,
+-				      seq, MAX_PHYSICAL_DEVICES);
+-		for (i = 0; i < 2 ; i++) {
+-			if (fusion->ld_map[i])
+-				dma_free_coherent(&instance->pdev->dev,
+-						  fusion->max_map_sz,
+-						  fusion->ld_map[i],
+-						  fusion->ld_map_phys[i]);
+-			if (fusion->ld_drv_map[i]) {
+-				if (is_vmalloc_addr(fusion->ld_drv_map[i]))
+-					vfree(fusion->ld_drv_map[i]);
+-				else
+-					free_pages((ulong)fusion->ld_drv_map[i],
+-						   fusion->drv_map_pages);
+-			}
+-
+-			if (fusion->pd_seq_sync[i])
+-				dma_free_coherent(&instance->pdev->dev,
+-					pd_seq_map_sz,
+-					fusion->pd_seq_sync[i],
+-					fusion->pd_seq_phys[i]);
+-		}
+-	} else {
+-		megasas_release_mfi(instance);
+-	}
+-
+-	if (instance->vf_affiliation)
+-		dma_free_coherent(&pdev->dev, (MAX_LOGICAL_DRIVES + 1) *
+-				    sizeof(struct MR_LD_VF_AFFILIATION),
+-				    instance->vf_affiliation,
+-				    instance->vf_affiliation_h);
+-
+-	if (instance->vf_affiliation_111)
+-		dma_free_coherent(&pdev->dev,
+-				    sizeof(struct MR_LD_VF_AFFILIATION_111),
+-				    instance->vf_affiliation_111,
+-				    instance->vf_affiliation_111_h);
+-
+-	if (instance->hb_host_mem)
+-		dma_free_coherent(&pdev->dev, sizeof(struct MR_CTRL_HB_HOST_MEM),
+-				    instance->hb_host_mem,
+-				    instance->hb_host_mem_h);
+-
+-	megasas_free_ctrl_dma_buffers(instance);
+-
+-	megasas_free_ctrl_mem(instance);
++	megasas_free_adapter_dma_resources(instance, pdev, true);
+ 
+ 	scsi_host_put(host);
+ 
