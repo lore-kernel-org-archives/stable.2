@@ -1,58 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797974823;
-	b=3FQkeU84DJSDJPsxC6rr6gflUVqXLIRBjhEHFoD/QFO84ZZu/IOzIOfaTvA1jvnrIkRN
-	 WdBrGKay4ijTDrDy6EVmz0YR1ULLyqO7jEYDuJ+KH9hWKTWOH1zBMqu+s6PvNlnvLygAO
-	 xLGRb/nEncOdaiPkK8TW7B40dHHxAsdBSuOM85DXAYyPhLwqB5g8XZv0e9MXiEHfW0SEG
-	 MYHqv7xM67hQawF3KtyrEG9CG9YmRji5mbFrQ3baFR3IQOVUcYwgSm5aRmE/W+AM3JnX6
-	 eQbxba8XTEXuvwlWZUJBsCqRxnqQa6QmvOGozrj2IFqB7P35ZRAMX0SbJYOA8UDbN6A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797974823;
-	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
-	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=89Z4vph6gVIDHH3KDON+BALuUUixzfvcPlI9APBz1ZU=;
-	b=mpCkrt5vGe2L4e9U/N0LDdkTbhueue9SbWazdooQpfx06r5W+PzMYeGqznkVZnsMtkIs
-	 IxZRJoCtvizfjqckc4VuluaZ8kfJeVN7du1ThZzu72r7PzCue7mGY9Y0h2q4oJWI8fAMv
-	 kZ4Txib/Amr3qkgQaiEkABAFkCcRt3aTDSYSUPJ00IkVPInQYiOEqDc4n4bvWQiCz/CHf
-	 4CNA62sOrDWF5XBwBWBL48IPC/xULah5/yfWN7tsSixjGbQwd60Lx4j9r8TnUx0v206kG
-	 2algdyg3akBW1P/l8d6iFQlhjqx/aFgiprx0lskQm2npewXOPZ2dpLtWo1uRHfcCDog==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4KTa6cX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.177
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797975169;
+	b=ys29yYyWeKOSqMj6JEKqKaug51VbV6juSkPcsPw40b94oHnjJgu7eZTS+5n9Rhz/Q+rm
+	 56/6FM+TWNZOo81UPtQZkhW6YrK+UKnbS5LO70t6n9I34Hw8DsaqOOZ6kAql63oxOWBbe
+	 BvQzE3LAJPMW8APc1tz/a4oET9CJONEo1OjMv0UzzNqQeABUbgaOsCLaF+UO66um6zMjC
+	 K7wdLqGsUQCSMecJNk4D8qfaInDGBC8FIz/oU7A4VtS0K9v0L2o3LE53mTpmkyCgf3DLX
+	 ornMUJeNQ31AC0GZZOsqNmmXmx/94zieQyQ4ULPq/QcxvtguHmDLxx+TBjQ/w+oXTnQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797975169;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=3JPhWoaH7Z7PhfCWNPuwNymRkwKrTIEGQi2csAJv7rw=;
+	b=AhDdWVn8xo5+Tv1uDIwnK4bp6LaDLzRpwadMbrZlWl7wiROHOej/bG5gwAqoOm5nxBFj
+	 lF5utS+rxVoyTclP1t0MDibSBE1k+O5gUocXLSyNwp+ve6FiHdk2klevskeLNEYbYBTCr
+	 Jhbyygi/gMRYE6xib/fvt/x6iGOnHcOLXFJRN5aY7e0b5wNwMEYnuSv+yVz0yE+BkzhAL
+	 +vKZeQIbSFb5kFyekR5l++0IrihrxUxX5L10JRp/0PGbcBcGojfUER/+Dm7pZhYcu4HtC
+	 MRgSregwiZSwb/gvdsUyCz5AUPhonMxcD5Px2/lG8e3zmnjmdAOh18nI/VwjEq0dxAw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Utb7JOlv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.177
+Received: from mail-oi1-f177.google.com (mail-oi1-f177.google.com [209.85.167.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57003606A685;
-	Tue, 22 Dec 2026 21:27:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A48606A336
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 21:32:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33A48606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4KTa6cX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 321BD1F000DA;
-	Tue, 22 Dec 2026 21:27:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797974823;
-	bh=89Z4vph6gVIDHH3KDON+BALuUUixzfvcPlI9APBz1ZU=;
-	h=Date:From:To:Cc:Subject:References;
-	b=j4KTa6cXMPBSoY24Njim1gvtY2zQACcUvoe2aIv7ST0uLm9ItpFfrJZOCe0cBbGQx
-	 uOdLnQG+MbglCfvU+S6Gpvh7cpTTkGT/rJXDZ5+LdMT2Vow9MPflHZ+vCig7ljEuq9
-	 pzq/n0M0hEZ5Do/1wwyTQl5BPq3zvQRQgmoNDGMMWm6mokC9qu6BxbgfIQ6IKTyw4y
-	 L806dJzajxPDuP7GyTFksVfIg4YU5vTL0pdd7VhhWh5Vnc1V5Qvb7pqIvAjHkJXo6K
-	 EdwIjGghb1XB13pOp+O+YOiluz8JONJTM0MBkm3LLfVYDSr0EhpYv8q63reF+SfXv1
-	 7Wydf0kNAoayw==
-Received: from rostedt by gandalf with local (Exim 4.100.3)
-	(envelope-from <rostedt@kernel.org>)
-	id 1xg7Nu-00000008DHS-1sYO;
-	Tue, 22 Dec 2026 16:27:02 -0500
-Message-ID: <20261222212702.273259733@kernel.org>
-User-Agent: quilt/0.69
-Date: Tue, 22 Dec 2026 16:20:40 -0500
-From: Steven Rostedt <rostedt@kernel.org>
-To: linux-kernel@vger.kernel.org
-Cc: "John Warthog9 Hawley" <warthog9@kernel.org>,
- stable@vger.kernel.org,
- Steven Rostedt <skippy-the-bot@goodmis.org>
-Subject: [PATCH 3/5] [PATCH 3/5] ktest: Stop patchcheck when PATCHCHECK_START is not found
-References: <20261222212037.838167876@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Utb7JOlv
+Received: by mail-oi1-f177.google.com with SMTP id 5614622812f47-5848dfa446cso635887b6e.0
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 13:32:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797975168; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RQgkOAilLnAFda67PWqavd0cgqv0Bs/m8rf7w6VPe4RknZvFnZrvRsSGbxlraaMDgz
+         rBLej+w6plI6Dg+GAQGyCDEfsIRVlGgNp3vW0TvobFx0BTjwFXZ1TdNGjR1bUkw/gGyX
+         1icIiFjkeZUh/kJOKIQh3s3aSjP3D72QeuYfRiz2tPHZ4ddAeEzWv718qwHSJbyfSM3R
+         flQWVWPSZngPgBgnKl6PpI+WMWYzdVUk0FGdHNGyGw+kG9VRQccSKowgjCSf1JFsdnuq
+         Op3mCu3eG8YZOEfLtqvLbDK5ndpuFbazF4QgRJgCdP2f+uuT68gYNNR3VD4XCP0kFefd
+         XYhQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=3JPhWoaH7Z7PhfCWNPuwNymRkwKrTIEGQi2csAJv7rw=;
+        fh=k5mDF5d5EqkwKXvib/bAFm3sAFhnKo30XRXCe+pWkjo=;
+        b=i3sodIBlOlm0FRIk+uCJoXyCLfz47NFSFxbRAymDSiAkVPYubJpWVsLrBZzczyJtaB
+         jI2OXbCqGmR9sPaS8i0F0KX9zwyECoxSb6UCIJolxg3ZWOCA3GzssTuMnZHRj82V5gyY
+         a8l7grZv3BFVb3w/ykuUWZwRuzkztXGCRXX526sboj2y8PiB43Sz/oDXzEtJd+thr3Pj
+         k728opz2q94WR4Om/5y3lDjlFJmn5EctPwLvjJ4rn7xVbZGNpHlroSq80lnEVRKW4C3W
+         MbRWHVcYZhb7TqkxGznIvSw+tMgmpzUB7NkGXecQdUELaN7rFrIopbG5xcFZyXKnzBea
+         bFXg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797975168; x=1798579968; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3JPhWoaH7Z7PhfCWNPuwNymRkwKrTIEGQi2csAJv7rw=;
+        b=Utb7JOlvsvZnPBP/nhgmsdXRSwdpwJh8E17PShcefHDFCHa2nbtadQqVmcOa3DlB9X
+         eAiuhJRUNO/r8fc+wD0KvSDwYRzwYNBJ5vyhTVw8qFsrCE6L0kZkqNW8bc2KttKIJTn1
+         P/YygW/HLhGbgjp+xM9i+9Hkv6FJNEmuwvf0om91veIeyMYz1Rj2BC9FPSqyMEBxKCT0
+         +hC8WQvro9icoDlMNuaRPzLt4BJEELdD8mtiRRJPG6KY6TU06Wia2Qn1PRM49lpu047o
+         WuvJFlkM0K0JNQGypyc5knszDs2vJChaQVn6balp/ZUWYB0xObc/0/Joqb7yur3GYexZ
+         Djuw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797975168; x=1798579968;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3JPhWoaH7Z7PhfCWNPuwNymRkwKrTIEGQi2csAJv7rw=;
+        b=1b2RFWlGWVuESFyvZ1EWfPD+RCl/jZ/5h1w5+opdxr+3lYnUOi2c5TNCnO8uv59KFk
+         mGxj0D/PUmntZhi+yO4QW0O8oU1b703OtJN3dFgZu6SUpomjws8McKuRThva3g4Kbe5v
+         W3jd79P+u8VH2skbRnOIZeQzpmSbr1hKKFLTPXkZ9xK1CnDAImp9NV6jEbj5Bhy1Jhf/
+         YKUSGFC+6oPmZF1RruavU5vj90I8/2RMl+cQjLvRekQ4Js5byU08sXa6X0GWAGZujCXu
+         L3mwIgupIT2cttlApf+0GArSuJHwBPttJYxUzBI+HSeOrCvPqp0Hb7VQUi4mYHIOoyo+
+         o8cw==
+X-Forwarded-Encrypted: i=1; AL+hErG39F5E7c+gK4j6ggIHZaE//sKtghf2G2KUUhZ9LCinIsQm2hJyHUkEGWoxA083T271SSmAtoc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUcHBDP2tyZMlU89DwkzQyLvjH6JrbhbCeaz4lVHP5px9GnP0e
+	cvhfmxsE2k6PDflQxcO3Zkj+l2YbahrEszctrOGwGmED3oPSpYb6SpYiztTgb8Gq655BPH8k12B
+	JfQppm/Ez1Ja+ge6c8lksLcqZDsDPGJ2epOoFsyjP
+X-Gm-Gg: AZFdTZdJLSVW5JpKa0KjqZFZh/gQTkb7g3TnNYbsHe5jxXTzOyJ5Bv/0+jMJ5wuBJde
+	rAaGkwfHjN+ba8tEnbbEL5ECKnoY/vstcy7+6e88mTT83609aSrTHk6TXgfMo81jYcLK9cHidpZ
+	BCreLIj9AMZWJ3b58aD8rdqvlGvAzrgTKGa62oJginK2t5jCuYLwOY6c4xsmlgZ+uML0pUq7xrf
+	IkN2yTl8ieoFaO1gF33ZPWhA/8MrZCIV6Njxf56s7KujW6IGOXot0TfzxenZ8UXKIhBKTQt4oUK
+	2OIhRIT+GkYr86jcSfVFUzXWxwR/NuvkH0M+q/onFhI62CfHJkP8qH1fBDV3dkhg68HYumVd3WZ
+	6BZseeJub8zrEisCrbU+SJl9G847UOXMAAVy8odjwzythu0zEIeEey2myVPKLbmFquMwY/1imsi
+	RWjHKLLK9uyh2+g6QGVdCeOvqfzG8nI247
+X-Received: by 2002:a05:6808:6603:b0:587:a8d9:c7c9 with SMTP id
+ 5614622812f47-5899dfc122amr3123496b6e.67.1797975167625; Tue, 22 Dec 2026
+ 13:32:47 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,38 +105,67 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+References: <tencent_758FD31C4A57EBA75B14CB050CA514794008@qq.com>
+In-Reply-To: <tencent_758FD31C4A57EBA75B14CB050CA514794008@qq.com>
+From: RD Babiera <rdbabiera@google.com>
+Date: Tue, 22 Dec 2026 13:32:36 -0800
+X-Gm-Features: Aa3M54ptHSyLdDFGBG3v7tiycd_miZtho4KunAv6iYmdCjvsNZM6wK-_sA0dzxY
+Message-ID: <CALzBnUGvtb=xTSPQAvQzaNgct0YnTxuU60w2ETpgVq_TbrSY1w@mail.gmail.com>
+Subject: Re: [PATCH] usb: typec: tcpm: fix the SVID used to resume Discover Modes
+To: Zhang Hewei <memoriaru@foxmail.com>
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>, linux-usb@vger.kernel.org, 
+	badhri@google.com, gregkh@linuxfoundation.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-patchcheck() collects the commits from PATCHCHECK_END back to
-PATCHCHECK_START with "git log", and fails the test if PATCHCHECK_START
-was not among them. But it does not return after the failure. With
-DIE_ON_FAILURE = 0, fail() returns, and patchcheck goes on to check out
-and test every commit "git log" walked: the whole history reachable
-from PATCHCHECK_END, from its root commit onward, leaving the tree
-checked out at whichever commit that stops on.
+Hi Zhang,
 
-Return after failing, as the other callers of fail() do.
+Thanks for submitting the patch. I have one style nit here:
 
-Cc: stable@vger.kernel.org
-Fixes: 2b7d9b21426f ("ktest: Added continuing on success, clear log and timeout")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
----
- tools/testing/ktest/ktest.pl | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+On Mon, Dec 21, 2026 at 6:38=E2=80=AFAM Zhang Hewei <memoriaru@foxmail.com>=
+ wrote:
+> @@ -7401,7 +7401,9 @@ static void tcpm_vdm_discovery_work(struct kthread_=
+work *work)
+>         case VDM_DISCOVERY_PARTNER_MODES:
+>                 /* Not all modes have been discovered yet */
+>                 if (modep->svid_index < modep->nsvids) {
+> -                       msg[0] =3D VDO(modep_prime->svids[modep->svid_ind=
+ex], 1, svdm_version,
+> +                       u16 svid =3D modep->svids[modep->svid_index];
+> +
+> +                       msg[0] =3D VDO(svid, 1, svdm_version,
+>                                      CMD_DISCOVER_MODES);
 
-diff --git a/tools/testing/ktest/ktest.pl b/tools/testing/ktest/ktest.pl
-index ae00dba..fe0a163 100755
---- a/tools/testing/ktest/ktest.pl
-+++ b/tools/testing/ktest/ktest.pl
-@@ -3601,7 +3601,7 @@ sub patchcheck {
- 
-     if (!$cherry) {
- 	if ($list[$#list] !~ /^$start/) {
--	    fail "SHA1 $start not found";
-+	    fail "SHA1 $start not found" and return 0;
- 	}
- 
- 	# go backwards in the list
--- 
-2.56.0
+The entire statement now fits on one line:
+
+msg[0] =3D VDO(svid, 1, svdm_version, CMD_DISCOVER_MODES);
+
+>                 } else if (tcpm_can_communicate_sop_prime(port) && tcpm_c=
+able_vdm_supported(port)) {
+>                         tx_sop_type =3D TCPC_TX_SOP_PRIME;
+> @@ -7434,9 +7436,11 @@ static void tcpm_vdm_discovery_work(struct kthread=
+_work *work)
+>          */
+>         case VDM_DISCOVERY_CABLE_MODES:
+>                 if (modep_prime->svid_index < modep_prime->nsvids) {
+> +                       u16 svid =3D modep_prime->svids[modep_prime->svid=
+_index];
+> +
+>                         tx_sop_type =3D TCPC_TX_SOP_PRIME;
+>                         svdm_version =3D typec_get_cable_svdm_version(typ=
+ec);
+> -                       msg[0] =3D VDO(modep_prime->svids[modep->svid_ind=
+ex], 1, svdm_version,
+> +                       msg[0] =3D VDO(svid, 1, svdm_version,
+>                                      CMD_DISCOVER_MODES);
+
+Here as well.
+
+>                 } else {
+>                         goto unlock;
+> --
+> 2.39.5 (Apple Git-154)
+>
+
+Best,
+RD
