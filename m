@@ -1,61 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797907073;
-	b=0opGfmrYQyqnplC2X4gn7UEnloiYztPLlUxstRMILDc3SGRZPDcPVz9dWQ8LwuhdEd/q
-	 DVb3QJ8KAnzF3cDIF0GKo3FZh1lNHHfMogf/fSQVhTFcxItVdRgcS3BFLGzvJCdhNW66H
-	 sXvMGjuOryQfYsQy5aY7SO+A7WyDHCWZoXkCk4sMgUwho61mDQeXPFwDWXSIMy3zajiCU
-	 DLPTUYJu8DCvaCO0pYgd7jl02VUgYreQHeX6FKabC9Ty+Y4xg2AMLZGMglmfXXNU5REaF
-	 XCEQrZOkCyrMJEUoQRzBg7mcxFNkw7hz9kWRXPb8ih2Qnq/hohyqLb4Da2V+AqQE+cw==
+	t=1797907078;
+	b=H6bzkH7mygK4gQiyziC6+bLmzYIcm0wPDI1YPIEqHNK3ziu2IaLFOkwqkg0Mdka/Pf2P
+	 hLjE/w4cCZ6r1KSpaXq3oe7jkgJjB6LbIi55oCVxZyiuNCMiMWu38Y1mZ5gs+elYQ7YOw
+	 TDsIuholhXLSJ4SfAgPgrfQG4Lc5dqyBjLeEtnK14xzFrKORTGeanHmOOsu/6uEg2tv9A
+	 iHw8zZMRYo8VEVcW83EKLRjrGMBL1+pFKJidcEH87ChVwhAA4h2HBT6+4S8Wux9e79YT+
+	 6LSmJ0CvJ0kSDbTZiZiwaC9dais/1lOszzjRag51MXJ1tDMS6bLCKKHievdqEDS2Q3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907073;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907078;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wiItCS+xRAUaIS/lNYXho8z7ggTFL5pf2h+EZRu684c=;
-	b=gzw9DT4FhSCJv9740Wa+K1a07a/vG/BRh7g/0+HaEq5hQjXhINXjmwbEKiMMX3fpgxMa
-	 TGLY86ozvjUQQVm+uYwv5ySHAriUufAa1tUMBYsD+9G6GqAb5RR5t+PknK4NOBBULTrst
-	 /kFfwdKIeLwONEHPqVRymMCxT2je3ENjAawNy6lXaZ/THhs6jsWL828sshXLnOlqtrAGH
-	 q8+zmatHuTxLpFIW2eUj/K1hH9gVMTp7uSrh3sIOYhLMHYlOsEP6LvGQr8DDCNlnPcNny
-	 rR2fciuJovINpe/CstOs1rnEuSGRfQv5Tmu+g9Rg3ioytKWjOdIeQhjcxzpX+FlknJQ==
+	bh=Jg1awv0Ai0FPIgSLuPVHklzPwsnkyLiwknXHmX6VOyM=;
+	b=WgkxY2iGkZeAi4SmflwKzWNmn5/Fj/oEFskR+bOGJvGrwjQZb0wRKNYBOin3c0PJ6OZh
+	 +GZugUAxGv0aa+5Ldk29FHW9j6CXge4xRllaafIUDKi371X26Mnr+e5IDrdbYyAnHkDkB
+	 h4wwd84ilgN11/ssxNiW/2KX8IO4RNJ34LQ3XFD1AhM7eTpjIYqodgg4tVWPufN7O3iyK
+	 H65JhQEWuFv+ZWq/2iHULKv+d9mEZ24yqTEeOWrd8Z50YtiVtqPdSLtwWr5HC+Fy3Ru2B
+	 6DpoqIVQpcbwUwriHHwfaWj3zcxgwU/oStXdI4YMk2C8TMNTeclmFwoxYN9QgdIDiGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=fvG4XrUI;
-	arc=none smtp.remote-ip=115.124.28.98
-Received: from out28-98.mail.aliyun.com (out28-98.mail.aliyun.com [115.124.28.98])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="gD/hqIPC";
+	arc=none smtp.remote-ip=115.124.28.217
+Received: from out28-217.mail.aliyun.com (out28-217.mail.aliyun.com [115.124.28.217])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE8DD606A333;
-	Tue, 22 Dec 2026 02:37:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE8DD606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C26EB606A31A;
+	Tue, 22 Dec 2026 02:37:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C26EB606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=fvG4XrUI
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=gD/hqIPC
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797907069; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=wiItCS+xRAUaIS/lNYXho8z7ggTFL5pf2h+EZRu684c=;
-	b=fvG4XrUIY3BGgteBBOCLRfRBlthzw+iedb/xr0dh//loJMmKrvjAsQ6vsCYHg2XTe2JjkIsSUyzlkSJUbv7gemm7MovoR022CUVcwosMqP8sar8rnym6ZIU0PQM/y7/Ge6kQQIHmBABOm1+40gdf2Xe+TB0Y+5KDL32BeoBh560=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_social|0.00522078-0.000275444-0.994504;FP=13798020593927968371|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kTCo-cL_1797907068;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kTCo-cL_1797907068 cluster:ay29)
+	t=1797907068; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=Jg1awv0Ai0FPIgSLuPVHklzPwsnkyLiwknXHmX6VOyM=;
+	b=gD/hqIPCaYnzjq/qj5S55BAVpJIRIuTgEF9miTPZn8fvhd9DtTD8DmAHZrRPEkZXbH0CR6+gOlkQOnp/dBCPi5ld7MAif4lhJbF5E10EM3l3i2L+MCvQbnULcYaT5GlkHCFYCjXdyoaNHFetb+wQDx31enm37By4367vUg0Y2Ts=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07526238|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.130185-0.0352976-0.834517;FP=12787173465283849411|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kTK0SHV_1797907067;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kTK0SHV_1797907067 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 10:37:49 +0800
+          Tue, 22 Dec 2026 10:37:48 +0800
 From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: ardb@kernel.org
-Cc: linux-efi@vger.kernel.org,
+To: sudeep.holla@arm.com
+Cc: cristian.marussi@arm.com,
+	arm-scmi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	rathodpriyank@google.com,
-	Liu Weibin <liuwb@xiaopeng.com>,
-	guozh23@xiaopeng.com,
+	Liu Chao <liuc63@xiaopeng.com>,
+	fangxy@xiaopeng.com,
 	stable@vger.kernel.org
-Subject: [PATCH v3] efi/cper: bound the CXL protocol error dump by the section length
-Date: Tue, 22 Dec 2026 10:37:48 +0800
-Message-ID: <20261222023748.299461-1-zhugl3@xiaopeng.com>
+Subject: [PATCH v2] firmware: arm_scmi: reject a clock description without rates
+Date: Tue, 22 Dec 2026 10:37:47 +0800
+Message-ID: <20261222023747.299440-1-zhugl3@xiaopeng.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214082235.52793-1-zhugl3@xiaopeng.com>
-References: <20261214082235.52793-1-zhugl3@xiaopeng.com>
+In-Reply-To: <20261211101643.1859615-1-zhugl3@xiaopeng.com>
+References: <20261211101643.1859615-1-zhugl3@xiaopeng.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,156 +67,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Liu Weibin <liuwb@xiaopeng.com>
+From: Liu Chao <liuc63@xiaopeng.com>
 
-cxl_cper_print_prot_err() dumps the DVSEC and the error log of a CXL
-protocol error section, taking both sizes from the section itself:
+The supported rates of a clock are collected into an array that is sized
+after the number of rates the firmware reports, and the first entry of
+that array is read as the minimum rate.  A description that reports no
+rate at all leaves an empty allocation, so the driver dereferences the
+zero sized pointer it gets back while looking for the minimum.
 
-    print_hex_dump(pfx, "", DUMP_PREFIX_OFFSET, 16, 4, (prot_err + 1),
-                   prot_err->dvsec_len, 0);
-    ...
-    size_t size = sizeof(*prot_err) + prot_err->dvsec_len;
-    cxl_ras = (struct cxl_ras_capability_regs *)((long)prot_err + size);
+The number of rates that end up stored can also stay at zero when the
+firmware reports remaining rates but returns none, in which case the
+lookup of the maximum rate indexes the array with an unsigned underflow.
 
-The caller only checks that the section holds the fixed part of the
-record, and the function is not told how long the section is, so a record
-that declares a DVSEC longer than the section makes the log dump read past
-the end of the section, and the error log is then read through a pointer
-that is outside of it as well.
+Reject a description that reports no rates before the array is
+allocated, and one that stored no rate before the array is read.
 
-Pass the length of the section to the printer, as the ARM printer already
-gets, and refuse to dump either part when it does not fit.  The error log
-is also refused when the length the record gives for it is shorter than
-the RAS registers it is printed from, and those registers are copied out
-of the record before they are read, as the record is packed and they can
-start at an unaligned offset.
-
-Fixes: abdbf1a25daf ("efi/cper, cxl: Decode CXL Protocol Error Section")
-Fixes: 2fb6999dd06f ("efi/cper, cxl: Decode CXL Error Log")
+Fixes: 26d04d592a47 ("firmware: arm_scmi: Use bound iterators to minimize discovered rates")
 Cc: stable@vger.kernel.org
-Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
+Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
 Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 ---
- drivers/firmware/efi/cper.c     |  3 ++-
- drivers/firmware/efi/cper_cxl.c | 35 ++++++++++++++++++++++-----------
- include/linux/cper.h            |  3 ++-
- 3 files changed, 28 insertions(+), 13 deletions(-)
+ drivers/firmware/arm/scmi/clock.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-v3: also check err_len against the size of the RAS registers, compare
-sizeof(*prot_err) + dvsec_len with the section length directly instead of
-relying on the caller for the subtraction, and copy the registers out
-before reading them instead of reading them through a pointer at an
-arbitrary offset (Priyank).
+v2: also reject the reply in iter_clk_describe_update_state() when it
+announces no rate at all, so that no zero sized allocation is stored in
+the rate array, and test clkd->r.num_rates instead of clkd->tot_rates in
+scmi_clock_describe_rates_get(), as the latter counts the rates the
+firmware announced rather than the ones it returned (Sashiko report).
+Add the Fixes tag.  Rebased onto drivers/firmware/arm/scmi/.
 
 Compiled in an arm64 allmodconfig build, zero warnings.  Exercised
-with a userspace replica of the DVSEC and error log paths under ASan and
-UBSan, with the section in a heap block of exactly its declared length: a
-DVSEC longer than the section and an error log that ends inside the RAS
-registers are heap overflows on the current code and are rejected here,
-a padded section with err_len of zero is rejected here as well, and a
-five byte DVSEC that puts the registers on an odd offset is a misaligned
-load on the current and the previous version and reads fine from the
-copy here; a DVSEC that fits and an error log that fits are still dumped.
-Requires a firmware-generated APEI record with a CXL Protocol Error
-section; not exercised at runtime.
+with a userspace ASan replica of the clock iterator and of
+scmi_clock_describe_rates_get(), with the bytes past rx_len poisoned: a
+reply that announces four remaining rates and returns none makes the
+current code read rates[] with an index of UINT_MAX, and a reply without
+any rate makes it read through ZERO_SIZE_PTR; both are rejected here,
+while a discrete triplet, a triplet, a reply whose last rate is fetched
+on a second run, and a two-part reply still give the same minimum and
+maximum.  Requires an SCMI platform firmware behind a mailbox transport;
+not exercised at runtime.
 
-diff --git a/drivers/firmware/efi/cper.c b/drivers/firmware/efi/cper.c
-index 13b3e72c3..b303afa37 100644
---- a/drivers/firmware/efi/cper.c
-+++ b/drivers/firmware/efi/cper.c
-@@ -712,7 +712,8 @@ cper_estatus_print_section(const char *pfx, struct acpi_hest_generic_data *gdata
+diff --git a/drivers/firmware/arm/scmi/clock.c b/drivers/firmware/arm/scmi/clock.c
+index 6b5d50b35..d64ccb20f 100644
+--- a/drivers/firmware/arm/scmi/clock.c
++++ b/drivers/firmware/arm/scmi/clock.c
+@@ -484,6 +484,12 @@ iter_clk_describe_update_state(struct scmi_iterator_state *st,
+ 	if (!st->max_resources) {
+ 		unsigned int tot_rates = st->num_returned + st->num_remaining;
  
- 		printk("%ssection_type: CXL Protocol Error\n", newpfx);
- 		if (gdata->error_data_length >= sizeof(*prot_err))
--			cxl_cper_print_prot_err(newpfx, prot_err);
-+			cxl_cper_print_prot_err(newpfx, prot_err,
-+						gdata->error_data_length);
- 		else
- 			goto err_section_too_small;
- 	} else {
-diff --git a/drivers/firmware/efi/cper_cxl.c b/drivers/firmware/efi/cper_cxl.c
-index 8a7667faf..1f579b9dd 100644
---- a/drivers/firmware/efi/cper_cxl.c
-+++ b/drivers/firmware/efi/cper_cxl.c
-@@ -22,7 +22,8 @@ static const char * const prot_err_agent_type_strs[] = {
- };
- 
- void cxl_cper_print_prot_err(const char *pfx,
--			     const struct cxl_cper_sec_prot_err *prot_err)
-+			     const struct cxl_cper_sec_prot_err *prot_err,
-+			     u32 length)
- {
- 	if (prot_err->valid_bits & PROT_ERR_VALID_AGENT_TYPE)
- 		pr_info("%s agent_type: %d, %s\n", pfx, prot_err->agent_type,
-@@ -124,6 +125,11 @@ void cxl_cper_print_prot_err(const char *pfx,
- 	if (prot_err->valid_bits & PROT_ERR_VALID_DVSEC) {
- 		pr_info("%s DVSEC length: 0x%04x\n", pfx, prot_err->dvsec_len);
- 
-+		if (sizeof(*prot_err) + prot_err->dvsec_len > length) {
-+			pr_info("%ssection length is too small\n", pfx);
-+			return;
++		if (!tot_rates) {
++			dev_err(p->dev, "No rates returned for %s\n",
++				p->clkd->info.name);
++			return -EINVAL;
 +		}
 +
- 		pr_info("%s CXL DVSEC:\n", pfx);
- 		print_hex_dump(pfx, "", DUMP_PREFIX_OFFSET, 16, 4, (prot_err + 1),
- 			       prot_err->dvsec_len, 0);
-@@ -131,26 +137,33 @@ void cxl_cper_print_prot_err(const char *pfx,
+ 		p->clkd->r.rates = devm_kzalloc_objs(p->dev, *p->clkd->r.rates,
+ 						     tot_rates);
+ 		if (!p->clkd->r.rates)
+@@ -622,6 +628,9 @@ scmi_clock_describe_rates_get(const struct scmi_protocol_handle *ph,
+ 	if (ret)
+ 		return ret;
  
- 	if (prot_err->valid_bits & PROT_ERR_VALID_ERROR_LOG) {
- 		size_t size = sizeof(*prot_err) + prot_err->dvsec_len;
--		struct cxl_ras_capability_regs *cxl_ras;
-+		struct cxl_ras_capability_regs cxl_ras;
++	if (!clkd->r.num_rates)
++		return -EINVAL;
 +
-+		if (size > length || length - size < sizeof(cxl_ras) ||
-+		    prot_err->err_len < sizeof(cxl_ras)) {
-+			pr_info("%ssection length is too small\n", pfx);
-+			return;
-+		}
- 
- 		pr_info("%s Error log length: 0x%04x\n", pfx, prot_err->err_len);
- 
- 		pr_info("%s CXL Error Log:\n", pfx);
--		cxl_ras = (struct cxl_ras_capability_regs *)((long)prot_err + size);
-+		/* the record is packed, copy it out before reading it */
-+		memcpy(&cxl_ras, (const u8 *)prot_err + size, sizeof(cxl_ras));
- 		pr_info("%s cxl_ras_uncor_status: 0x%08x", pfx,
--			cxl_ras->uncor_status);
-+			cxl_ras.uncor_status);
- 		pr_info("%s cxl_ras_uncor_mask: 0x%08x\n", pfx,
--			cxl_ras->uncor_mask);
-+			cxl_ras.uncor_mask);
- 		pr_info("%s cxl_ras_uncor_severity: 0x%08x\n", pfx,
--			cxl_ras->uncor_severity);
-+			cxl_ras.uncor_severity);
- 		pr_info("%s cxl_ras_cor_status: 0x%08x", pfx,
--			cxl_ras->cor_status);
-+			cxl_ras.cor_status);
- 		pr_info("%s cxl_ras_cor_mask: 0x%08x\n", pfx,
--			cxl_ras->cor_mask);
-+			cxl_ras.cor_mask);
- 		pr_info("%s cap_control: 0x%08x\n", pfx,
--			cxl_ras->cap_control);
-+			cxl_ras.cap_control);
- 		pr_info("%s Header Log Registers:\n", pfx);
--		print_hex_dump(pfx, "", DUMP_PREFIX_OFFSET, 16, 4, cxl_ras->header_log,
--			       sizeof(cxl_ras->header_log), 0);
-+		print_hex_dump(pfx, "", DUMP_PREFIX_OFFSET, 16, 4, cxl_ras.header_log,
-+			       sizeof(cxl_ras.header_log), 0);
- 	}
- }
-diff --git a/include/linux/cper.h b/include/linux/cper.h
-index 440b35e45..8665620f0 100644
---- a/include/linux/cper.h
-+++ b/include/linux/cper.h
-@@ -610,6 +610,7 @@ int cper_estatus_check(const struct acpi_hest_generic_status *estatus);
- 
- struct cxl_cper_sec_prot_err;
- void cxl_cper_print_prot_err(const char *pfx,
--			     const struct cxl_cper_sec_prot_err *prot_err);
-+			     const struct cxl_cper_sec_prot_err *prot_err,
-+			     u32 length);
- 
- #endif
+ 	clkd->info.min_rate = clkd->r.rates[RATE_MIN];
+ 	if (!clkd->r.rate_discrete) {
+ 		clkd->info.max_rate = clkd->r.rates[RATE_MAX];
 -- 
 2.43.0
 
