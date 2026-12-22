@@ -1,88 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797970134;
-	b=Vs4eam30BjhqCvMY/F6mHIH+R3h1mg2I8ructHrSwUh7lIbnPh2t3FEZsxvO/CkyK5Jn
-	 VHQ3Vf77fJBuFEUcFWEX2Q9vSYARsfDBqWHujW4yNXee2TGYDzK+Ky3156MH88ALjGR6n
-	 JpoIgYDcT7fxKlbi0F12mK/VNz7KPuHXvh3H1wyn8rRJNrZ7+rSBypLIdEDcch402YL3T
-	 VGu0zF0pdmeHJLqapBiuKsn+qiRP7i9q1TZXv91wil9oNo2X9PbRV5CxXIgGeTDseOuNQ
-	 +IDj6nsoM7uqz6KUWORcJyRc1u0P4OypcQyh1gPhZTyugoRnaaXSNduwJ60tDEfpKWg==
+	t=1797970796;
+	b=NnuJcod6Bq9fV9w4Qgi+8N/+1Tqspfv7+yExIjn7mxsQuxzgMFCJlHYlcS5fBRB6DqWB
+	 /lbQj6lBiq0W0Qex+WZNpZhBU7YHMXf6zCFht4yTgHIxn8d69r1bJBK5/ZTZ3arCgAJ3l
+	 sM7kalja+YLwD3CtmTAd5lDcSdq9j4Kzi/JExjpOnb5fcT1unmI7RnET2lVo5pgAgEqqz
+	 u7PjcuFp8+XbcjmhoySRbF9nkCbtB+khDIRLSZefMAHFvDG5J8aZO10SkUS+GAHWROMWT
+	 MYGK+zHvp2CAkEHbG9I5kYycV4JkAT1tVeKRB7iNIsazTvpwSmQt3y0yPG8cdZcnA2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797970134;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797970796;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=w1JUmB9rECv/TNb9drB8MyjHZ59MyHFyYNPZmgiOZOc=;
-	b=cGpYvY0FjKw/ExTGGNNV1+6jHUQeBrH/2ILEEajK++my6wAs3U6af0NvXd3X4FXuvXrY
-	 uIAusjYb+3VH+nIysm+TrInC7M6jtl3mBBU/cbB9DGX/oKW04UR/103RskXwGrxzoUUZY
-	 dNpA9sqAyUGy03oS6Wj38x5qRepmR4avdo13adf2bFPKT20qH8ITuvq7cB+Eqh2WtUY/f
-	 HwondQym9aZdSoZBW/+ntTxzuWJ1Se3BHSnH/HIvTXqEcB9a0gLltTtBXxgDU4Sfs9kZj
-	 +ky7OP53CM7lHvdH8Muh/JpRF0U6qpuvDLQp0e284/OM3u5RBQobsOQ8kGYAYKd8Dqw==
+	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=3uIwGJgQ2JP4ASLzDv3LXZMeZsPrEhA2J8ngAOD8x5M=;
+	b=He+bdM/CVpf5Fj/g365pB8LRx+B/d1Ys1ym45vDSkKqRpi9vc8E4n240x0FDCjIxhzOq
+	 ySJ3xmGe57Bw6quP9I1BO+uUTcgT81ApKapJk+aOHU79yq2FIAiEk1LnM4vQSFBuNxIZ8
+	 HOZ4vukqPyp6AiGmSqJAXAv4nJFliHIqmIzGvNKp/s1QZWpiOMe5Y4zfKHfSu3lD7iUIQ
+	 rgiWcZ7N5C376KqVmKk04CuRQLkl+uzuhmQ4LWg3Yg908ZGFDfKlv3BsqCM4mOQIggHBI
+	 XUtq04ZSvz78u8B4Kd+2G6jyFWrdwHUzSEgtLF5Zvmg/FymnxfUtvbHkS36G4+NNc/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AFujgY1T;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="KO/ZFRtN";
+	arc=none smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AAC5606A333
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 20:08:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AAC5606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A03E606A333
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 20:19:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A03E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AFujgY1T
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c56c8410f28so248929266b.0
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 12:08:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KO/ZFRtN
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b7bf894fecso16990047b3.0
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 12:19:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797970133; x=1798574933; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=w1JUmB9rECv/TNb9drB8MyjHZ59MyHFyYNPZmgiOZOc=;
-        b=AFujgY1TaXyySedUC/eTbusBiBpt4/Nsm/mOZoXR/eUKkcCMzvyP3g1tvMsKEZ6G3Y
-         xYWDGtJ664tBzWO57gxxRfJY0NpkX6L6HZnJ7hThZvmHMjaUvWMMGXpbcWj39ygzHf0V
-         wsG0f3knhwHoExg64O0SeJAN02KrEFg2no2EzXidg1indPct24XuKXgseasMNy8IqM/J
-         MXNDrQvne62/Q3xsLzkFsZMrxzld8P05iSYKjl16qNFLBiklfzNoLOBMNG7AJHDTYmfj
-         i6dRsJ/ALlD2Lyd1pdzkGTV1ubmHdKLQhU9pNZSkgjdmLuYQpp7mjwX+iG/+TZlqDNfd
-         XPLw==
+        d=gmail.com; s=20260707; t=1797970795; x=1798575595; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=3uIwGJgQ2JP4ASLzDv3LXZMeZsPrEhA2J8ngAOD8x5M=;
+        b=KO/ZFRtNIr2FLzgOk8IYzOJqcm68MxCUEttD+k3j8pA5gD7h9+M1IViXGfWDvaxa89
+         YNzvqMR6CyyDmx4L/+ltLMMmCStFzIrfqZEZIXgvGdT5+qYCm6tCQzf0XMXAsRW+FIZe
+         XpOOvXgLAAEkDYlH6r/vrdv840fbIBpfx7XP3a1WOvJz8h1af/zXYHIu9+msjT210xp2
+         LW0FQkFjgH37VLcnpYqyPNGmJlgWMIzmJyGTgCAknK0zpgy+WE31EIN/veGCk2EiSN41
+         /y47JUlYFNW37hnbZwMN7TedxVQEm8KPdXTbRPGrWfq9/JLZfEgvc2XeuleMZfk+wADj
+         qZPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797970133; x=1798574933;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=w1JUmB9rECv/TNb9drB8MyjHZ59MyHFyYNPZmgiOZOc=;
-        b=q154sTR82y7YO1VpqyFGZe6ggAUOMYZQJFO0hucOWzMvDa88XfbTswey3ctHuyTYBZ
-         0OV2K9rNdtqMPJewWE5yusH05iwudNPpPkY4nG56/ecUmWFJoXFrNBfpr6RRy7/EUaJq
-         c4/H/hDnaJTZup3FIiVfsuyTfVy7lbFuNsqKErzmxSbHISmUQ/OiD/QSGaakEbpM16ac
-         BnJUJAuPGyvBpQfbrd80CPVrOMK93S0U8hOt+1InaO/8FL2Cq4GQIcUxhTr1xSI6UMCD
-         a6wUj+mUSx/yfwX1Az1lcDG+eyLkUksptO+O49eUHl5yAq7HfkwQFda6moKPpGPLJio9
-         TFwA==
-X-Forwarded-Encrypted: i=1; AL+hErG6Yy9p6BiMR9NF3rjUXBy4AgXMbroE6a1P482gjEStxb0n82AGL+qcDIk4pLTORDMqkqAcE1M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFD4ZQG/Iyj7+7qpz+JA9WJB4csmrXMI9j+0d4OjcPdk5Ibof87
-	3gCAi/SPo/0s4aBJTdkitUB1BrGxSmejDXmspi1ZaNb1RHbgqR0l6JCtQZfcIzBVdgU=
-X-Gm-Gg: AZFdTZf9VRkBaMvryqdIJ+KD7jlAHHfz2e4kBhcpdnzM6xLDEM+HO4U+EfpOtvZcjx1
-	s2yYtF+/zNSK5rZ5280wK+3TAS7rfT0EdOaWlRKu4fpmsehSZ8ds1zzE0uzju9vQy6oILehQ3yy
-	He3IbIZqR0B0rcuw1dtYZ8LxzT5IV2ny8edV0KkQGGtgWKl5lFLxnPhD7OytfYJqXxdiKd09/FD
-	EO7MwQuZ4cs2ke6z62Ubka4cdKubKEGFoJ9qyuPxriZ/52Rnp85AUxlFd2T6LX995b8NUmS6qlL
-	xdZNZVEWuWRj4EDM9MLPW3WKP8Hern+cd33mptPfx/8HgJEUmajdrQ2buf08YAoDKfpmD/iQzPy
-	izAOC10OigKvXGSmUr1stovOUxGV0J7sF3cN3OiaQRjFK3wLCIzoznXw6TmoCGfoxl4dcmZ4Wto
-	ycrgwlmwUICk+yQoZ3yYGUbCbjDB+XHOdRCoHoLt81krMOkmhMZy7KQGX6QwNWMXNum+CHx/qEr
-	kALJJbRzOAUDRauIgQL37uEYL2/78mNgUuduV+rSnxTujo1c/GQ+j7xI3Y1YCH+SG7PBlPS4YjM
-	JYFMbr0WpXxbTwOEzXfOPCKg9/g+yVvHZOTipkkeWcpOyYAgTD1vGohQ5T8ERDCsYoOiquG00Pv
-	xF/96Qns8rdsNd0BQvOw0HCzDFAYe7zOoSfN0zq0=
-X-Received: by 2002:a17:907:9d1a:b0:c52:75aa:9bc0 with SMTP id a640c23a62f3a-c59ea7f83cbmr241995066b.11.1797970132767;
-        Tue, 22 Dec 2026 12:08:52 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a632b6bsm273808266b.51.2026.12.22.12.08.51
+        d=1e100.net; s=20260707; t=1797970795; x=1798575595;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3uIwGJgQ2JP4ASLzDv3LXZMeZsPrEhA2J8ngAOD8x5M=;
+        b=zoD7iJ5wCStgN355MoywNEgiMH3Zu72Ki3E0uapjINMPMBUp7m28lh+E4gqd2bDH0U
+         RNJYYKXpBx+XqamvKqjkVFuTKTrUMmO2YfTMmBup3jyHiuwosS1RQcBmLIh/WTZipwDF
+         B2p33p5Wff121mldVB99AlbetuO+0E/PazY002YM/vrgj9R9yiaejBuWPNHqpuiSU4Ru
+         SlIlUbGMzwgDfHb87yIvaoZvedhDIG1QvLNm879PICvTEFjP4hqH6LSX76GyxhyRS4Lo
+         b1tX9xVoS9AK257TxdMiMaVzTBN1CfUx1UQWCu2tTjMg3MY21rulVyiZMDyzPtCZdgnX
+         WXgw==
+X-Forwarded-Encrypted: i=1; AL+hErFVIn4/xn1hn03IjDITVeN+KrC6Y/qDUeboYs58oYeI8ZDS7tc/KlKwUIXSmc1eg5/TZ5QH7X0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmetq3R5v8Txup2G/4hD2uFJ6dJxI2XH5oycQ+NVuuFjVuMd9s
+	D6m6hX2tfFnVqV5j+u4ujIhgGrDxoJnIqTvtqVG0zv4MKpQVDY6fd+M8
+X-Gm-Gg: AZFdTZcHaDEKJmkOwyLUJKxpD0ExWtoxON/pSNK5/KwwoCVThR6QGIJTo7ZWxOoCt/q
+	Sse/76CLjklRnqopZ+SKro+ituLhmdAsFK8oBJZX6+GSlw/6g9lhOPZOzLTLQUz0opOIa1/cFu+
+	Wm9AXqg6Wtck31gb7h1tkF2d2Ws4Es/RcMHoMkkmZXCeeWCUcgVakuVxowi3W3baPHuWQCcoz9+
+	vM9IIKttRxdmsxVFRmu+W6MY4+17aGKh7fHq9OvnnGrtiO37nI/rlVQJ0jVZz84pwlKzkhj/PYO
+	Hq/jUjYl/fCZ/A9AoNwH6JMSkFy+Jq2NGI1+OZngsu2BKW4dzg223V8vLkebzDXoYtu3r7y+zP5
+	s7XJOCRvwh0KCacRxbotPpSzSmFwqKbggu6O3cbh78ojJzd2g42ohOa/j8bhvze5NaQI9/2njDT
+	NEL+dWE4OUG8BGIFhUNSfZ23VBuKuUP3CENLWKHbelPG22KQudKEqHJvi5ku7YdiljyImXEdIcp
+	xevGeeFrOf6Yu0HPtQE+Zh+QfAEPSdr2U0EiiGSpC3Jn9N1HUac2Vsa0Mt1OP46hjMKzN+TLDbP
+	jzh099pjQS5hYP9bl5nTvc+MfaX8RnOPIwQyvI608upH5E/R9s6CoVkI4i559r4/O0IjZ9mpAwk
+	bwkPnlQ/qd3gGjIme0tgiJ63Hl2Y0mSJ70/d2osbLECvgwcv+t8QPtTbKpsTUtGw=
+X-Received: by 2002:a05:690c:298:b0:8b5:6b8d:140a with SMTP id 00721157ae682-8b9193353c6mr10372867b3.23.1797970795040;
+        Tue, 22 Dec 2026 12:19:55 -0800 (PST)
+Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8ffb5841bsm32968187b3.17.2026.12.22.12.19.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:08:52 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Tue, 22 Dec 2026 20:08:46 +0000
-Subject: [PATCH 4/4] phy: phy-google-usb: fix premature runtime suspend
+        Tue, 22 Dec 2026 12:19:53 -0800 (PST)
+Received: from [10.0.0.45] (wg-ocga2026 [203.0.113.45])
+	by framework [203.0.113.13] (msmtpd) with ESMTP;
+	Tue, 22 Dec 2026 15:19:52 -0500
+From: Matt Turner <mattst88@gmail.com>
+Subject: [PATCH 0/7] parisc: iommu: fixes for large mappings and IOVA
+ exhaustion
+Date: Tue, 22 Dec 2026 15:19:50 -0500
+Message-Id: <20261222-b4-parisc-sba-iommu-v1-0-a170480a6e26@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,129 +98,85 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261222-lga-usbphy-rpm-v1-4-e94f1ea817d5@linaro.org>
-References: <20261222-lga-usbphy-rpm-v1-0-e94f1ea817d5@linaro.org>
-In-Reply-To: <20261222-lga-usbphy-rpm-v1-0-e94f1ea817d5@linaro.org>
-To: Peter Griffin <peter.griffin@linaro.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, RD Babiera <rdbabiera@google.com>, 
- Neill Kapron <nkapron@google.com>, Naveen Kumar <mnkumar@google.com>, 
- Joy Chakraborty <joychakr@google.com>, Roy Luo <royluo@google.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-arm-kernel@lists.infradead.org, google-soc@lists.linux.dev, 
- linux-phy@lists.infradead.org, Juan Yescas <jyescas@google.com>, 
- kernel-team@android.com, linux-samsung-soc@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MPQqAMAxA4atIZgNtsQpeRRzSGjWDPzQogvTuF
+ sdveO8F5SSs0FcvJL5F5dgLbF1BXGlfGGUqBmdca50zGBo8KYlG1EAox7ZdaAJHb8l7Ch2U8kw
+ 8y/NfhzHnD0HUBw9lAAAA
+X-Change-ID: 20261220-b4-parisc-sba-iommu-0bec51a55ab7
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ Helge Deller <deller@gmx.de>
+Cc: linux-parisc@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
  stable@vger.kernel.org
-X-Mailer: b4 0.15.2
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2912; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=B0Q3smTm+rje0xJTGgALgvezVvZxTUKYnma797X8Lg4=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bqfPexLa9brXPkncPnDxdYa+KTuYTvBIKgtfya+cs
+ F657UtHx0QWBjEuBksxRZa49Yoss9p2LPU5Lf0LZg4rE8gQaZEGBiBgYeDLTcwrNdIx0jPVNtQz
+ BDJ0jBi4OAVgqifIMPwVXJD29UeVDyM/U/PSlE9fhVdZmjSG/1219ta+TIUV2xNvMzIsDYuakFG
+ XGd5at3j7xjfVT1s3LFsVdvDPed/kp/q7Q48xAwA=
+X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
+ fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-gphy->dev can runtime-suspend while the USB2 or USB3 PHY is still
-initialized, causing google_usb_set_orientation() to drop SYS_VBUSVALID
-and TCA updates and leaving gphy->dev marked RPM_SUSPENDED while its
-clocks and resets remain active.
+A Radeon in an HP C8000 hits two problems in sba_iommu. Mappings of more
+than BITS_PER_LONG IOVA pages get overlapped by later ones, which ends
+in an HPMC, and the driver panics when it runs out of IOVA space.
+ccio-dma panics in the same case.
 
-This is because both PHYs enable clocks, deassert resets, and program
-hardware in .init() until .exit(), while the driver relies solely on
-external runtime PM references. phy-core holds a runtime PM reference
-only across phy_power_on()..phy_power_off(), dropping it right after
-phy_init() and before phy_exit(). Without a fw_devlink=rpm supplier
-link holding the parent active, gphy->dev can therefore suspend between
-phy_init() and phy_power_on() (during dwc3_core_soft_reset()), between
-phy_power_off() and phy_exit(), or whenever a consumer suspends while
-keeping the PHYs initialized without holding them powered on.
+Helge, you already have patches 1 and 2 in for-next (cef480c3a10a and
+b382c5c88c2b). They are here so that the series is complete. The code is
+the same, but I corrected the commit message of patch 2. If you would
+rather keep what you have, patches 3-7 apply on top of for-next.
 
-Acquire a runtime PM reference on gphy->dev in google_usb2_phy_init()
-and google_usb3_phy_init() outside phy_mutex, and release it via
-pm_runtime_put() in google_usb2_phy_exit() and google_usb3_phy_exit().
+With an AGP bridge, half of the SBA's 1 GB of IOVA space is set aside
+for agpgart. The RV730's GTT is 1 GB by default, so piglit can use up
+what is left. With patches 3-7 the mapping fails and the driver gets an
+error.
 
-Fixes: cbce66669c82 ("phy: Add Google Tensor SoC USB PHY driver")
-Fixes: 8c2b331e6327 ("phy: Add USB3 PHY support to Google Tensor SoC USB PHY driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
+That does not make the default settings usable on this machine. When
+piglit's tex3d-maxsize takes all the IOVA space, mptspi and e1000 can't
+map anything either, and I had to reboot. With radeon.gartsize=256 and
+lower pages_limit and page_pool_size for TTM, full piglit runs finish.
+Those runs also had the changes listed below, my GPU reset series and a
+patch that clears new VRAM buffers.
+
+3D acceleration on the C8000 needs these fixes, but they are not enough.
+It also needs:
+
+- "parisc, drm/radeon: make GTT buffers coherent on PA-RISC", which I
+  will post as an RFC. Without it the GPU does not see what the CPU
+  writes to the ring, and the ring test fails.
+- "drm/radeon: bug fixes found on an HP C8000", for the VRAM address on
+  R100 and R200 and the ring read pointer on r600 and later.
+- big-endian fixes for Mesa's r600 driver.
+
+I tested the sba_iommu error paths by making allocations fail. The
+mappings were unwound, and data read from disk afterwards was intact.
+Patch 7 is only compile-tested. ccio-dma also still BUG()s on mappings
+of more than BITS_PER_LONG IOVA pages.
+
+I used Claude to write these patches.
+
+Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- drivers/phy/phy-google-usb.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+Matt Turner (7):
+      parisc: sba_iommu: clear undocumented ROPE_CFG bit 2 on Pluto
+      parisc: sba_iommu: fix mappings of more than BITS_PER_LONG IOVA pages
+      parisc: iommu-helpers: let iommu_coalesce_chunks() fail
+      parisc: sba_iommu: return errors when out of IOVA space
+      parisc: sba_iommu: move sba_alloc_range() below sba_free_range()
+      parisc: sba_iommu: release delayed frees before failing a mapping
+      parisc: ccio-dma: return errors when out of IOVA space
 
-diff --git a/drivers/phy/phy-google-usb.c b/drivers/phy/phy-google-usb.c
-index c28d6f080840..b1c4af309f9b 100644
---- a/drivers/phy/phy-google-usb.c
-+++ b/drivers/phy/phy-google-usb.c
-@@ -138,6 +138,8 @@ static inline void google_usb_phy_rst_disable(struct google_usb_phy_instance *in
- DEFINE_FREE(inst_rst_disable, struct google_usb_phy_instance *,
- 	    if (_T) google_usb_phy_rst_disable(_T))
- 
-+DEFINE_FREE(google_usb_phy_rpm_put, struct device *, if (_T) pm_runtime_put(_T))
-+
- /*
-  * combo_phy_state
-  *	COMBO_PHY_IDLE: The ComboPHY has been torn down and USB3 has not completed
-@@ -291,6 +293,11 @@ static int google_usb2_phy_init(struct phy *_phy)
- 
- 	dev_dbg(gphy->dev, "initializing usb2 phy\n");
- 
-+	ret = pm_runtime_resume_and_get(gphy->dev);
-+	if (ret)
-+		return ret;
-+	struct device *rpm_dev __free(google_usb_phy_rpm_put) = gphy->dev;
-+
- 	guard(mutex)(&gphy->phy_mutex);
- 
- 	regmap_read(gphy->usb_cfg_regmap, gphy->usb2_cfg_offset + USBCS_USB2PHY_CFG21_OFFSET, &reg);
-@@ -320,6 +327,7 @@ static int google_usb2_phy_init(struct phy *_phy)
- 	regmap_write(gphy->usb_cfg_regmap, gphy->usb2_cfg_offset + USBCS_USB2PHY_CFG21_OFFSET, reg);
- 
- 	retain_and_null_ptr(clk_dev);
-+	retain_and_null_ptr(rpm_dev);
- 
- 	return 0;
- }
-@@ -341,6 +349,8 @@ static int google_usb2_phy_exit(struct phy *_phy)
- 	reset_control_bulk_assert(inst->num_rsts, inst->rsts);
- 	clk_bulk_disable_unprepare(inst->num_clks, inst->clks);
- 
-+	pm_runtime_put(gphy->dev);
-+
- 	return 0;
- }
- 
-@@ -359,10 +369,17 @@ static int google_usb3_phy_init(struct phy *_phy)
- 
- 	dev_dbg(gphy->dev, "initializing usb3 phy\n");
- 
-+	ret = pm_runtime_resume_and_get(gphy->dev);
-+	if (ret)
-+		return ret;
-+	struct device *rpm_dev __free(google_usb_phy_rpm_put) = gphy->dev;
-+
- 	guard(mutex)(&gphy->phy_mutex);
- 
- 	if (gphy->phy_state != COMBO_PHY_IDLE) {
- 		dev_warn(gphy->dev, "usb3 phy init called when combo phy state is not idle\n");
-+		/* Keep the runtime PM reference for the matching .exit(). */
-+		retain_and_null_ptr(rpm_dev);
- 		return 0;
- 	}
- 
-@@ -415,6 +432,7 @@ static int google_usb3_phy_init(struct phy *_phy)
- 	retain_and_null_ptr(rst_dev);
- 	retain_and_null_ptr(clk_dev);
- 	retain_and_null_ptr(pmgt_ref_clk_req_dev);
-+	retain_and_null_ptr(rpm_dev);
- 
- 	return 0;
- }
-@@ -434,6 +452,8 @@ static int google_usb3_phy_exit(struct phy *_phy)
- 
- 	gphy->phy_state = COMBO_PHY_IDLE;
- 
-+	pm_runtime_put(gphy->dev);
-+
- 	return 0;
- }
- 
+ arch/parisc/include/asm/ropes.h |   1 +
+ drivers/parisc/ccio-dma.c       |  51 ++++++++---
+ drivers/parisc/iommu-helpers.h  |  29 ++++--
+ drivers/parisc/sba_iommu.c      | 193 +++++++++++++++++++++++++++-------------
+ 4 files changed, 193 insertions(+), 81 deletions(-)
+---
+base-commit: 1c5b0bce5176c740bba9b2aa189b97acf58faeec
+change-id: 20261220-b4-parisc-sba-iommu-0bec51a55ab7
 
+Best regards,
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
+Matt Turner <mattst88@gmail.com>
 
