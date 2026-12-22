@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797899136;
-	b=2Yp5+to3pu/k/UFe4a4XNFNNCcB14FjqpY0XlyYE+XieEpeAXGTCgqAYvQsIn/8fDpor
-	 y5l1bv5gzRCZpq8N/yUbKU1NFiEaPQSoHYdkO4bIbbA7edcgq4e98TbV0JA6AUXAX5Vbm
-	 i8AzKgGOzDoJ2S8jABHQ6JSiY36Nq3Iq28CSDujOOgehh3P+fiu96dH7c9JO92MSiXbhi
-	 aGXWuLHQwQE4hv9sfdAPpXKgN7TpsTAg+wr3be9bsLzPI1ToLStnTF0ZOytlnk5sHRNUM
-	 PPAJP+tYXqe4zG9gLKg8p7+mHOFZN6ibVXNbmwCrR4uiLAaCjdg24l686q4LmAbI6DA==
+	t=1797899137;
+	b=LRByMsM/C1tylj8FMiPphFbSHvkvO9LvGzN/xJREP6diYFi12EFHGy2Za/Gk9+CMDn2w
+	 cGF8uauaE0X9Sq6nu6N75sK2OYohuW6tXwlUGf/L3Lk3PGUzyOEe7Wguerv3dbD89RArx
+	 qI/0V5QyRUEqG1y04+aQIlF2OHERymsm3UfcvPkKlC39MIhxUaxSNOP+tSrEIterrk6tk
+	 sORw5IlJAdIKLrqvZEA56LgfDAHMeKwG8xhbSmbVV7bdvuoAbrr7I5Iv/IoB+22ycOsnz
+	 vpb8xMLr1E+B7WQ8Y+MCXYo4p0K++vlea2+5iDSwUZLu9qlp7baTiAK5jTrSY9St6UQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797899136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797899137;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hLSdzCAvQITMX5jVijkInY294aZfrmfOVfZEkoz3zkg=;
-	b=B92EBT58XglZA2AQNlgkDVopvYkmTBQOokavxNPQq1+ddMXFSQJpDg0InslJsDOzB4hb
-	 7mShKVND8IXdyCyB6NL7AQQd7pHn752c9y4tIQ1pICCz2SGTNucR867giL5UQZSoHauO/
-	 8HOMp5nMqOp8CYIS9RPv1oOJXs8IDEl2Ee8BadPITJl4MxDBFQiZBskkaT0s6W3ob4SDP
-	 v12y3ILlypD0FTbk8XS+zFTRVsKwNvgYI9JUQhMA0ZEJ6XjHMgAWLo3Gs3wnvT1TEsDcM
-	 QWfq2LZcQMgjSAeu7gL9TS5cFR4ciqRS8jAoJbSRDskdv0vdHxKh4Hb4PhF4cSW8QIw==
+	bh=KGtrBnLcY36wTMkoE7ZlvH94x2behIpZgHaB4OuZ5ZY=;
+	b=1JbXO+uH0mjeoTVCaRMv7lW4E8oW2MUyH4xCztJYYhunVkzGgTJWuIeMfCh+JWbzbYLG
+	 7qfm9OhIJRSq9bi9RtLrvPkLqxUKZJ+9NL+rs3jVvaNsIHGvDKB9agFarsSB5byUki9eN
+	 sqc0MmEbs3+QJt0VY7Ruw/nTSh9ROV5DdlQkO4YvH+9YAM40liSxEMVTrNAeGTt10CDyU
+	 Dsl9WtbBeB1tYtvjERivqYnCxVhTXg3CbHu+Ji0IxXoGlNxDUNWTSsjTn+cOMKuvnRLrc
+	 oIxN+RFaeu1Xsu3uTXrg3xg1bRTCVs1rCwGHyszaq7NvZSCf60euxNRV4JMahnN8bwQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AflPICck;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hyaKAJ0O;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DF8C606A33B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1413606A336;
 	Tue, 22 Dec 2026 00:25:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AflPICck
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hyaKAJ0O
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797899136;
-	b=GuW/HH9A2rX0tD/r31zKXz+0X7plSxPbj55P8jVFD9veOTu1XL32KlWivXk4c5gR3oY+
-	 G9PR7TtNLfouKpTsCtZPysKUsESepSawiSmmjawaTaZxJ6V09meyOAZbgnt+KFk837SG0
-	 5PzJgwxwSa07V6EdJBGCXuCHNF3EbMllfJ/I2otrwLyhBfZp4zYJmlJ8s6VXiMbTYYHTS
-	 F+h2ezYbrY0SJWOKSDpVNG3RI0FUK76NiR1y+IiDQ4vPg6Mgj/weMoQWV9xZfsa3rCglU
-	 DNrZ6Biy6IEO7kyQWxMUrUInhlJNfW1PxBkVNVDB/PbuU4wvtYgXNtT1PKgYDbKtFHA==
+	b=nC56zEla5sMpoODaRaJC3YwM6q4qMvY0IJZqzrZTCIot7u/efnfQ63+ko0XHpUOpL8Vr
+	 22LDbqREzPUzQf5S4fyHUEJyciSifOknWw3v3HJBHufM0JrVWeYLkrAkzQcC9Ig1JR9wv
+	 EiasZt9K2e60/6NWN9w2nFwkfUhQJAx8IWmuKE+vNEi7PstPRifkQb3iD+XW6qSv0/0L4
+	 TbN9VQ0NwfUnnZPTL3Y4qy1p07Qx5ub1QasBRr3iUvgCioFwb8CAMdAvgNa/AbcHf+T7C
+	 0XAiEZR8MFT7OIQV8KJ4m751UEN0C9IbxrkXAsltn8dl9L4Cn7LKLZfFHH1Ey+dovwg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797899136;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hLSdzCAvQITMX5jVijkInY294aZfrmfOVfZEkoz3zkg=;
-	b=s+iQ/ltVx1RmhyzXMIKWcO7twIWmaHF+OBWFB9DPEos4GteW2Kfa1IAYH1y/x5IqM3f0
-	 v+vWukUdyVXIPH2PFiIjbFXxoaQwoxiRPv3JVV06cYYvgKG1ahqNG854ihsU6vr8sa1Ze
-	 Re7XkRhHXOgT/412zlpJyLTaJ+Tye+hNrLtKwu0s+frrey9Ytkwmpil3VHwzlj/Y1MPAW
-	 wbyuMr3qomQme12KbyVXvnSN5Q6zFkScOa390GsnKg/xKGAflvVgmMgCsCqcjMaQf4/7Z
-	 xEoAtuy5Lyobj6muZxvWh2p4DKGYY4T3DckKeihw7WdpmKZ7YwSCG+3zHuGr8BlCxsg==
+	bh=KGtrBnLcY36wTMkoE7ZlvH94x2behIpZgHaB4OuZ5ZY=;
+	b=Pm5RsOz3IGtjDnew/ww1XoPIfkpHkgQIed7nRMzk+ZD4dy/yl3J4dNLzBDYaLbpmpGwe
+	 HV8b0UY57gaUhCswmDRHT0CtbFQwZQNFV2uryvRooz/sGE533nv4+hSLHgZV+EdZ0Boe3
+	 oD/bdDhkNR4uQ7RG3BTX5YWWyXNIoEkT54qKIK+vxhf2IAn0U9GeRyrEM2cuYrieLCuAa
+	 KDviIQcvr529mrhecN8ygDO1sF97yAGv79nV5/+OwR5+RGb9KIjpXiWvAAtQ/8PkY8fnV
+	 /nju1PkSuZAgUpJvJw8f525W5AuZlHpIg7eCag3gTcjqKq+G6XqYOHvdo0tLbw7fDuA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3C47E1F000E8;
+	by smtp.kernel.org (Postfix) with ESMTPS id B81131F000DB;
 	Tue, 22 Dec 2026 00:25:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797899135;
-	bh=hLSdzCAvQITMX5jVijkInY294aZfrmfOVfZEkoz3zkg=;
+	s=k20260515; t=1797899136;
+	bh=KGtrBnLcY36wTMkoE7ZlvH94x2behIpZgHaB4OuZ5ZY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=AflPICckbzL/Lz4B8+64g4Yq8fijb8YOcVUSfoE/ToKUxrknacaB2XCRppqdrLNlR
-	 +jbzxkxrJUjof3jC10+Or9V+nls9OBgnS+8TazBkk52ekNvPU9uoQn1tEoymqrnpyM
-	 dDaedQsPyIjsSus6RL6jlhLs1WolTzl7f3c8BunkVVQjmpDMX8ov7LMAct7ZdG7PPI
-	 haDqSaA/mHJzep3LP+IgFTmmrgscHv92zwyR1KtyJ9/ZDxxvKJ3Ox2+M/O8hNi8p9F
-	 t7B/p2h57sF1dJ6Pw/6Fg1d1N04VlKgMLb3Q4cXAdxCF4zXf/VA1JJCjpfSkSG10YJ
-	 ilSM++d9gdvfA==
+	b=hyaKAJ0OME64oFFuJKHGxwZQzeeJvgC4El5q2ndrRjeR4WfmZsmeZNJVaKzecXNZC
+	 9ktFu5aTiBs2lnnmJMF7D/FvcdurZH8Ov7/b9nQNRORHgFljrqWykVVC3pbta8ak+N
+	 5y0CxL3fKw71kZA/XpOViePG097sza6Fd99Sk8et5L/qfJFU0Evi9ajk/1NN+QYM0L
+	 JZazRV+Slt72air9zMkKvAyVL8zGm9SpvWnBL7FOKWjotWf7vpSsnFUNs/t4fVFO6R
+	 bB96VKJVVTgfWr/hC1s4YQf7Y7+cdpNjddGNN6JkSFHOo/KEZQ5t3wJ55JP9Vq63JU
+	 EvJl28pZljsdg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C086956538;
-	Tue, 22 Dec 2026 00:25:34 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3FCA25653F;
+	Tue, 22 Dec 2026 00:25:35 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Tue, 22 Dec 2026 01:25:36 +0100
-Subject: [PATCH v6 07/11] ntfs: do not compress a file that has clusters
- allocated
+Date: Tue, 22 Dec 2026 01:25:38 +0100
+Subject: [PATCH v6 09/11] ntfs: restore the runlist when a hole punch
+ cannot be written
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,21 +84,22 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-b4-ntfs-compress-fix-v6-7-3390e58438d8@proton.me>
+Message-Id: <20261222-b4-ntfs-compress-fix-v6-9-3390e58438d8@proton.me>
 References: <20261222-b4-ntfs-compress-fix-v6-0-3390e58438d8@proton.me>
 In-Reply-To: <20261222-b4-ntfs-compress-fix-v6-0-3390e58438d8@proton.me>
 To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
  Baolin Liu <liubaolin12138@163.com>
 Cc: ntfs@lists.linux.dev, stable@vger.kernel.org, 
- Ernest Borowski <ernest.borowski.git@proton.me>
+ Ernest Borowski <ernest.borowski.git@proton.me>, 
+ Baolin Liu <liubaolin@kylinos.cn>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2520;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6664;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=FoeoBV2KY44lFUZ1D+ZgNLrp8+WAvR0E+PDrtk4EdXE=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzNw1V53u90LHb3aCpOWesr/FGl73rhlZk2WvUsgbKrX
- kozdu7uKGVhEONikBVTZOn4fyPEJ+Tbp2VxWn0wc1iZQIYwcHEKwER+HGD4H3Js+bI1KTWl7rv+
- rGe4LXlnSsvvtUL6dr8NnZv+OQhLrWJkOGbA9NarwVdqjtEB8ZebZ5eKrDB8GCSgxsZ8f1Z1wpv
- jLAA=
+ bh=kDvyKfYeHCCTkDnkQLfVnGeEhSM5+W3mKk8KoqWflPI=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzNw9XT8/rmOF3P/SKis/a/84PjvA8vHQp23drllx+bs
+ VNJcebWjlIWBjEuBlkxRZaO/zdCfEK+fVoWp9UHM4eVCWQIAxenAEykehIjw7Jr/mnnS5ck5orO
+ cWo9vF/l8IJ5H1+FKJxt2d3xdd8u+SsM/0P0zSQFdCRSp33Q1J+3VG4H2+Gz3dnzP7QWfWU9FzI
+ 1jgUA
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
@@ -109,75 +110,168 @@ Content-Transfer-Encoding: 7bit
 
 From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-Setting FILE_ATTR_COMPRESSED through the system.ntfs_attrib extended
-attribute is refused for a file that holds data. It is allowed
-for an empty file with clusters that fallocate() with
-FALLOC_FL_KEEP_SIZE allocated past the end of the file. Compressed data
-is kept in blocks of 16 clusters, and nothing makes that allocation end
-on such a block.
+ntfs_non_resident_attr_punch_hole() punches the range in the in-memory
+runlist, frees the old runlist and only then writes the mapping pairs.
+When writing the mapping pairs fails, the runlist keeps the hole while
+the MFT record still describes the old runs. The caller gets the error,
+but until the inode is read from disk again the range reads as zeroes.
+After that, it returns the old data. The same happens when
+ntfs_write_cb() writes a compression block of zeroes, which it does
+by punching the block.
 
-A write that stays within the allocated size does not extend
-the allocation, so ntfs_write_cb() tries to replace the runs of a whole
-block that is allocated only in part, and the write fails with -EIO.
+Reproducer (fault injection): punch 256 KiB out of a 1 MiB file with
+fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE), or overwrite
+64 KiB of a compressed file with zeroes, with /proc/thread-self/fail-nth
+set to 1, 2, 3, ... and the file kept open. Then read it with the page
+cache dropped and again after a remount. On ntfs-next, the punch has one
+fault site at each cluster size tested (512 bytes, 4 KiB, 16 KiB and
+64 KiB) where the first read gives zeroes and the second the old data.
+The compressed write has one such site with 4 KiB clusters. With
+512-byte clusters, where it covers eight compression blocks,
+8 of its 41 fault sites leave the file different in memory and on disk.
 
-To reproduce it, fallocate() one cluster of an empty file with
-FALLOC_FL_KEEP_SIZE, set the compressed attribute, and write one
-cluster.
+Use ntfs_attr_replace_clusters() from the previous patch. It keeps
+the old runlist while writing the new mapping pairs, and frees
+the clusters of the range only after that succeeds. If writing the new
+mapping pairs fails, it puts the old runlist back and rewrites
+its mapping pairs. If freeing the clusters fails after that point,
+the error is logged and the volume is marked with errors, but the error
+is no longer returned, since the hole is already in place.
+ntfs_rl_punch_hole() has no users left, so remove it.
 
-Refuse to compress a file that has clusters allocated. Also refuse
-to write to a compressed file whose allocation does not end
-on a compression block, because a volume can already hold such a file.
-A later patch replaces a whole block in the runlist at once and relies
-on this.
-
-Fixes: fc053f05ca28 ("ntfs: add reparse and ea operations")
+Fixes: 495e90fa3348 ("ntfs: update attrib operations")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 ---
- fs/ntfs/ea.c   | 9 +++++++++
- fs/ntfs/file.c | 9 +++++++++
- 2 files changed, 18 insertions(+)
+ fs/ntfs/attrib.c  | 41 +++--------------------------------------
+ fs/ntfs/runlist.c | 26 ++++----------------------
+ fs/ntfs/runlist.h |  3 ---
+ 3 files changed, 7 insertions(+), 63 deletions(-)
 
-diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
-index 63c705a01df..1a49038e44b 100644
---- a/fs/ntfs/ea.c
-+++ b/fs/ntfs/ea.c
-@@ -759,6 +759,15 @@ static int ntfs_new_attr_flags(struct ntfs_inode *ni, __le32 fattr)
- 			err = -EOPNOTSUPP;
- 			goto err_out;
- 		}
-+		/*
-+		 * fallocate() can have allocated clusters past the end of the
-+		 * file.  They need not end on a compression block, and
-+		 * they hold no compressed data.
-+		 */
-+		if ((new_aflags & ATTR_IS_COMPRESSED) && ni->allocated_size) {
-+			err = -EOPNOTSUPP;
-+			goto err_out;
-+		}
- 	}
+diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+index 573a15520ad..c7c23bbe531 100644
+--- a/fs/ntfs/attrib.c
++++ b/fs/ntfs/attrib.c
+@@ -6138,11 +6138,8 @@ int ntfs_non_resident_attr_punch_hole(struct ntfs_inode *ni, s64 start_vcn, s64
+ {
+ 	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
+ 	struct ntfs_volume *vol = ni->vol;
+-	struct runlist_element *punch_rl, *rl;
+ 	s64 end_vcn;
+-	int dst_cnt;
+ 	int ret;
+-	size_t new_rl_count;
  
- 	old_name_ofs = le16_to_cpu(a->name_offset);
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 5a041108cec..82c3b2f205e 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -1125,6 +1125,15 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 		goto out_lock;
- 	}
+ 	if (ni->type != AT_DATA)
+ 		return -EOPNOTSUPP;
+@@ -6151,45 +6148,13 @@ int ntfs_non_resident_attr_punch_hole(struct ntfs_inode *ni, s64 start_vcn, s64
+ 	if (start_vcn >= end_vcn)
+ 		return -EINVAL;
  
-+	/* Compressed data is written in whole compression blocks. */
-+	if (NInoNonResident(ni) && NInoCompressed(ni) &&
-+	    ni->allocated_size & (ni->itype.compressed.block_size - 1)) {
-+		ntfs_error(vi->i_sb, "Inode 0x%llx has a partly allocated compression block",
-+			   ni->mft_no);
-+		ret = -EIO;
-+		goto out_lock;
-+	}
-+
- 	err = ntfs_file_modified(iocb);
- 	if (err) {
- 		ret = err;
+-	down_write(&ni->runlist.lock);
+-	ret = ntfs_attr_map_whole_runlist(ni);
+-	if (ret) {
+-		up_write(&ni->runlist.lock);
+-		return ret;
+-	}
+-
+ 	len = min(len, end_vcn - start_vcn + 1);
+-	for (rl = ni->runlist.rl, dst_cnt = 0; rl && rl->length; rl++)
+-		dst_cnt++;
+-	rl = ntfs_rl_find_vcn_nolock(ni->runlist.rl, start_vcn);
+-	if (!rl) {
+-		up_write(&ni->runlist.lock);
+-		return -EIO;
+-	}
+-
+-	rl = ntfs_rl_punch_hole(ni->runlist.rl, dst_cnt + 1,
+-				start_vcn, len, &punch_rl, &new_rl_count);
+-	if (IS_ERR(rl)) {
+-		up_write(&ni->runlist.lock);
+-		return PTR_ERR(rl);
+-	}
+-	ni->runlist.rl = rl;
+-	ni->runlist.count = new_rl_count;
+-
+-	ret = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
+-	up_write(&ni->runlist.lock);
+-	if (ret) {
+-		kvfree(punch_rl);
+-		return ret;
+-	}
+-
+-	ret = ntfs_cluster_free_from_rl(vol, punch_rl);
++	ret = ntfs_attr_replace_clusters(ni, start_vcn, len, NULL, NULL);
+ 	if (ret)
+-		ntfs_error(vol->sb, "Freeing of clusters failed");
++		return ret;
+ 
+-	kvfree(punch_rl);
+ 	mark_mft_record_dirty(base_ni);
+-	return ret;
++	return 0;
+ }
+ 
+ int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bool keep_size)
+diff --git a/fs/ntfs/runlist.c b/fs/ntfs/runlist.c
+index 9bf3d8fd50e..2815989a7cf 100644
+--- a/fs/ntfs/runlist.c
++++ b/fs/ntfs/runlist.c
+@@ -1867,9 +1867,10 @@ int ntfs_rl_insert_hole(struct runlist *runlist, s64 vcn, s64 len)
+  * @punch_rl: on success, set to a new runlist of the runs the hole replaced
+  * @new_rl_cnt: on success, set to the number of elements of the new runlist
+  *
+- * Like ntfs_rl_punch_hole(), but @dst_rl is neither modified nor deallocated,
+- * on success or on error, and remains the caller's to kvfree(), e.g. to
+- * restore it if a later step fails.
++ * Return a new runlist in which the hole replaces the runs of @start_vcn to
++ * @start_vcn + @len - 1, or an ERR_PTR.  @dst_rl is neither modified nor
++ * deallocated, on success or on error, and remains the caller's to kvfree(),
++ * e.g. to restore it if a later step fails.
+  */
+ struct runlist_element *ntfs_rl_punch_hole_keep_dst(struct runlist_element *dst_rl,
+ 		int dst_cnt, s64 start_vcn, s64 len,
+@@ -2020,25 +2021,6 @@ struct runlist_element *ntfs_rl_punch_hole_keep_dst(struct runlist_element *dst_
+ 	return new_rl;
+ }
+ 
+-/*
+- * ntfs_rl_punch_hole - punch a hole into a runlist
+- *
+- * See ntfs_rl_punch_hole_keep_dst().  On success, @dst_rl is deallocated.
+- */
+-struct runlist_element *ntfs_rl_punch_hole(struct runlist_element *dst_rl, int dst_cnt,
+-				    s64 start_vcn, s64 len,
+-				    struct runlist_element **punch_rl,
+-				    size_t *new_rl_cnt)
+-{
+-	struct runlist_element *new_rl;
+-
+-	new_rl = ntfs_rl_punch_hole_keep_dst(dst_rl, dst_cnt, start_vcn, len,
+-					     punch_rl, new_rl_cnt);
+-	if (!IS_ERR(new_rl))
+-		kvfree(dst_rl);
+-	return new_rl;
+-}
+-
+ struct runlist_element *ntfs_rl_collapse_range(struct runlist_element *dst_rl, int dst_cnt,
+ 					s64 start_vcn, s64 len,
+ 					struct runlist_element **punch_rl,
+diff --git a/fs/ntfs/runlist.h b/fs/ntfs/runlist.h
+index ece661f03d7..5cae67b1088 100644
+--- a/fs/ntfs/runlist.h
++++ b/fs/ntfs/runlist.h
+@@ -91,9 +91,6 @@ int ntfs_rl_insert_hole(struct runlist *runlist, s64 vcn, s64 len);
+ struct runlist_element *ntfs_rl_punch_hole_keep_dst(struct runlist_element *dst_rl,
+ 		int dst_cnt, s64 start_vcn, s64 len,
+ 		struct runlist_element **punch_rl, size_t *new_rl_cnt);
+-struct runlist_element *ntfs_rl_punch_hole(struct runlist_element *dst_rl, int dst_cnt,
+-		s64 start_vcn, s64 len, struct runlist_element **punch_rl,
+-		size_t *new_rl_cnt);
+ struct runlist_element *ntfs_rl_collapse_range(struct runlist_element *dst_rl, int dst_cnt,
+ 		s64 start_vcn, s64 len, struct runlist_element **punch_rl,
+ 		size_t *new_rl_cnt);
 
 -- 
 2.56.1
