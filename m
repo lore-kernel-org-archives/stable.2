@@ -1,65 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.155.198.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945606;
-	b=0n+miNc9ExMJOw4vDykPcdBGMXw5a9kgiygu3DnBonoVSwbLVKKcXazABQL1TN2p5d1+
-	 FkLB6I+8Q8y7rWv1jhXnvVipYtGyFzBgYbF5xoldP3fPpRzbpsBNJPjbdB+0pi9RsSxgM
-	 9uLl3ErzsOuExSePRFFSj73v5B2xAtlR7vF9M13m4cgxOTRSES6aiW786ahIVoMZEnsX2
-	 qT/bUv2rYs8jlKzRWoJbzf1JgY7pHGxucM5IxYcKjD/mqtPMYSTm77IIrOAzpPat/BMDZ
-	 bILXEjJ4iOoEz0L5Ckw+tAoMEjlHNFbbLz/wEuF7i8GE7u9R7Ub24VGOqUMD2crm0EA==
+	t=1797945764;
+	b=EgyEultluHDMAzz0FXaD88q9IbNEYB9bgnLdBifjYVtCdHEMbqIc+3ZCeCQZoK4+Q7SJ
+	 7VdEmvlBdLmpKefYh1XFM44GcmIe6zXTlVebq/8CopXcQJ5z13JT8F1EV95AF5O+Jq+1r
+	 Po2jegpSL6Z6PvAIi3TTtYA6qfgukEN6j9uwI1pp9EPC3W45zjR6jftEF+aevwqZQjaI/
+	 Vxzv5DQpRJwWz0d6vmqiNfFAqjRARCDDtR2Z37RNQy6d9OPf1QQ/I006OA3ti1AHhHdMf
+	 mVR5NDaQC0lqSKG9UhXBFDL5v9d79ARfVHtMoiFfbKSTTOFoROuSDEvF702qjD6681g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945606;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=0WWN+7+rrhiDgFPwgl+pOUulCRUD5QfaePhO6dPRICQ=;
-	b=vKo6eb9hKATdb8txIgaQqLHv3qLI8/UMqqnXUj2uplhTbfBli9o/HyReNbeeh14zib8p
-	 kX1v4vGiLN1ViCIVlr+Z5i/f0WKytYclH8BBi8tS9GEdnfnKy6/N6L5x0s5Tne7FkWSe0
-	 ghzw2YHuI+TLawIYcBH+NMgb6GwSgP5g2Ke3IPH+NuHGpyKpuaQv8pcxzk2ZSPdSwoh+q
-	 P/KpTQsJ7g2AMp1t5GyS415Kn4tA3zIi/BveQcdi25GcXGLvnlDgZPAD/GNMMYjQN4qX3
-	 tX7diri/LCCRxtKDFY3QZj9pVLRkexE49xp7ZJnwWFuFUU9wH6jl9o4abP+2E61yLRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945764;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=Vtbu9rAx6YQfxjTzk39e4P8gEI9LQ53xLJwCiQnKvXQ=;
+	b=ZrOff6+n25cHPuJRqOsj2zGr2mZuo/7nitX80BToV+xcCtT0/nnxwDKZ3w7zBdnCJREb
+	 Z8VuSC6QJut7soANGhlxt8AWzR4H9fUkUJqAVaq7ILjuGpTfUZKAvjajJVUCCfIU0xDWF
+	 Su1QEJ4XXEdFg2mPLsd1gTyS7Vr84A56SYTJXVBNHuJKYpTJ5lUS5rWkPWPn7ydvVm1J0
+	 WcnJBceLA2Dex7D8BsoHaXN99iS8RKeaPxnZaSzblXXu2qR4fiSFLoUQnsmDUEuQDR8I9
+	 /RuHqt1hJaVuIiS7ykISakeBK5v3tqeSl2gxBxM1Nk2iNrY1K8NxR84/7KRTbKOJfGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KeMq9sLy;
-	arc=none smtp.remote-ip=91.218.175.118
-Received: from mta0.migadu.com (out-118.mta0.migadu.com [91.218.175.118])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=Xszseso1;
+	arc=none smtp.remote-ip=35.155.198.111
+Received: from pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.155.198.111])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DC25606A31A
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 13:20:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DC25606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27926606A31A;
+	Tue, 22 Dec 2026 13:22:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27926606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KeMq9sLy
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=no1VtvkV+Vs1uQhQ3uRaIjhloLZxLRkrof1OV5YoMDo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797945602; v=1; x=1798550402;
- b=KeMq9sLyRhpln8sxnSEQl0/wVL+BmC1Un3geyB6eAoOdIKCxb7+6ZDr3lcZ4L5iTRzLnPNz0
- IUvLMpY5GLC3OI+hdA8SLTozjH9NEqYPASqAVpR0rNTRCQ+nsVQfELySlS7nq+M5io4NwFmBt6H
- ZF2E2RaEbgCYDuJOkD+zf4Hk=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f39b2a58b523b89a;
-	Tue, 22 Dec 2026 13:20:02 +0000
-X-Mizu-Trace-ID: f39b2a58b523b89a
-X-Migadu-Flow: FLOW_OUT
-From: Tao Cui <cui.tao@linux.dev>
-To: zhaotianrui@loongson.cn,
-	maobibo@loongson.cn,
-	chenhuacai@kernel.org
-Cc: kvm@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	kernel@xen0n.name,
-	cui.tao@linux.dev,
-	Tao Cui <cuitao@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] LoongArch: KVM: Reject ONE_REG access to GSTAT and GINTC
-Date: Tue, 22 Dec 2026 21:19:47 +0800
-Message-ID: <20261222131947.1014513-1-cui.tao@linux.dev>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=Xszseso1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1797945764; x=1829481764;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=Vtbu9rAx6YQfxjTzk39e4P8gEI9LQ53xLJwCiQnKvXQ=;
+  b=Xszseso1rsVVlz9mA/Jh4X+/jCtdN3xJReeBGHdRS5CMi+JBU4aQT/R4
+   53F1EwAkIp0nIwxz80w8uRPDYx2KDVBv9hQ9FuuzIbhgwiTs2i6VdIH3X
+   /nzN8FLvb8GcPocSAmbAF8tA0rwyj+iOAXtHLw8FOZBE4roGYTqsQWlio
+   6zmEWP9LHLLk3MITKvp/AdlpWYeFenb+BuwbNNWcYh6TSEV5Z1EnJo5I0
+   rzNRfasrcbvEN5YWI0nje+RRqCePKRabuMYL/lNSKCNoKDyGtEJTzdiQq
+   GEnVu/I/bsyMHtsq5cDSvkxPdi8QmsGxKyrXaXowqlei+Nd3NoD/TnFqc
+   g==;
+X-CSE-ConnectionGUID: peh6QpSBT4uYwBKOH4R8kA==
+X-CSE-MsgGUID: Igda5VNiSdmi8EFm/vJa8Q==
+X-IronPort-AV: E=Sophos;i="6.29,119,1794873600"; 
+   d="scan'208";a="37614107"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 13:22:41 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:30737]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.249:2525] with esmtp (Farcaster)
+ id 0d288053-2700-49df-a817-5ee1dadad14b; Tue, 22 Dec 2026 13:22:40 +0000 (UTC)
+X-Farcaster-Flow-ID: 0d288053-2700-49df-a817-5ee1dadad14b
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 22 Dec 2026 13:22:40 +0000
+Received: from dev-dsk-doebel-1a-7b355d76.us-east-1.amazon.com (10.169.119.5)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 22 Dec 2026 13:22:38 +0000
+From: Bjoern Doebel <doebel@amazon.de>
+To: <stable@vger.kernel.org>
+CC: David Hildenbrand <david@kernel.org>, Andrew Morton
+	<akpm@linux-foundation.org>, "David S . Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Chris Mason <mason@kernel.org>, Willem de Bruijn
+	<willemb@google.com>, Christoph Hellwig <hch@lst.de>, Greg Kroah-Hartman
+	<gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>, Bjoern Doebel
+	<doebel@amazon.de>, <linux-mm@kvack.org>, <netdev@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH 6.1.y 0/7] Backport of the pagecache folio refcount limit series to 6.1.y
+Date: Tue, 22 Dec 2026 13:22:18 +0000
+Message-ID: <20261222132225.1175764-1-doebel@amazon.de>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,84 +89,108 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-From: Tao Cui <cuitao@kylinos.cn>
+Hi,
 
-KVM reuses the guest CSR slots for GSTAT and GINTC to save and
-restore Root.GSTAT and Root.GINTC during vCPU context switches.
+this backports the remaining pieces of the pagecache folio/page refcount
+limit series (David Hildenbrand) to linux-6.1.y, completing the series
+for this tree. 6.1.y already carries commit 317bd7d28b24 ("mm/mmu_gather:
+flush pending references early before the folio limit", released in
+6.1.195) and commit c818150bf00b ("mm/huge_memory: flush dirty file PMDs
+before removing rmap", released in 6.1.196), and 6.1.196 also released
+commit 1024f1207161 ("net: splice: Drop unused @pipe") and commit
+ee511454c59ba ("net: skbuff: limit folio refcount when splicing from
+sockets").
 
-Neither CSR is registered in kvm_init_gcsr_flag(), so their flags
-default to zero.  Since _kvm_getcsr() and _kvm_setcsr() only reject
-CSRs marked with INVALID_GCSR, userspace can read and overwrite
-both slots through KVM_GET_ONE_REG and KVM_SET_ONE_REG.
+The series prevents folio refcount (and mapcount) overflows with large
+pagecache folios. The missing pieces for 6.1.y are the mapping/GUP/splice
+mm legs, the skb copy/rearrange/splice-in legs, and the TCP follow-up:
 
-On the next vCPU load, KVM writes the userspace-supplied values to
-the corresponding Root CSRs.
+  mm: limit pagecache folio refcount when mapping pages
+  mm: limit pagecache folio refcount when splicing into pipes
+  mm/gup: limit pagecache folio refcount when grabbing references
+  net: skbuff: limit folio refcount when copying skb frag references
+  net: skbuff: limit folio refcount when rearranging skb frags
+  net: skbuff: limit folio refcount when splicing pages into skbs
+  tcp: fall back to a copy at the folio refcount limit
 
-For GSTAT, this can leave the hardware GID inconsistent with the
-VPID assigned by KVM, since __kvm_check_vpid() only updates the
-GID when assigning a new VPID.  For GINTC, direct writes bypass
-the masking applied when setting ESTAT, which only updates the
-virtual interrupt pending bits in GINTC.
+Patch 7 is the follow-up fix for the TCP sendpage path (upstream commit
+165445225ae26 ("tcp: fall back to a copy at the folio refcount limit"),
+Fixes: the splice-in patch). It is not in a released stable tree yet,
+but the stable maintainers have already queued it for the newer stable
+trees. Without it, kernel_sendpage() users such as nvme-tcp see
+-EFAULT in the middle of a PDU when a page reaches the limit. On 6.1
+the refusal surfaces in tcp_sendpage_locked(), which falls back to the
+copy path via sock_no_sendpage_locked() - the same fallback it already
+uses when the device lacks scatter-gather. Zerocopy TLS offload still
+gets the error, as upstream.
 
-Mark both slots with INVALID_GCSR to reject direct userspace
-access.  KVM's internal accesses to these slots do not consult the
-flag table, and guest CSR emulation only checks SW_GCSR.
+The net patches follow the rollback convention of the linux-6.12.y
+backport of the copying patch (commit 79d03890b210a, "net: skbuff:
+limit folio refcount when copying skb frag references", released in
+v6.12.123): plain try_get_page() acquisition with plain-release
+rollbacks (__skb_frag_unref(..., false)) - the extra references do not
+own page-pool recycling, so they must not be released through the
+pp_recycle path.
 
-Fixes: 1f4c39b9892e ("LoongArch: KVM: Implement vcpu load and vcpu put operations")
-Fixes: aac656857e9f ("LoongArch: KVM: Move host CSR_GSTAT save and restore in context switch")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tao Cui <cuitao@kylinos.cn>
----
+User-visible differences from upstream on this tree:
 
-Tested on a Loongson 3A6000 running next-20261221.
+  - a refused splice() surfaces as -EAGAIN instead of -EFAULT,
+    because generic_file_splice_read() converts the read_iter's
+    -EFAULT into -EAGAIN here (patch 2);
+  - the hugetlb follow_hugetlb_page()/follow_huge_pmd_pte()/
+    follow_huge_pud() WARN_ON_ONCE()s on try_grab_*() failure are
+    dropped: the limit makes that failure reachable from userspace,
+    and the error paths stay (patch 3);
+  - the splice-in refusal is routed through tcp_build_frag() and
+    unix_stream_sendpage() instead of skb_splice_from_iter() (patch 6);
+  - the TCP copy fallback lives in tcp_sendpage_locked() instead of
+    tcp_sendmsg_locked() (patch 7).
 
-Verified that KVM_GET_ONE_REG and KVM_SET_ONE_REG succeed for
-GSTAT and GINTC before the fix and fail with EINVAL afterwards.
-Access to GCFG and CRMD is unchanged.  A KVM guest also booted
-with identical serial output before and after the fix.
+Testing: every commit compiles warning-free on its own with
+CONFIG_WERROR. The same adaptations are carried by the Amazon Linux
+6.1 tree (an older base carrying an earlier revision of these
+patches), where the series was boot-tested under QEMU: driving a
+folio's refcount towards the limit gets capped at
+FOLIO_REF_COUNT_LIMIT (SIGBUS plus the ratelimited "reached refcount
+limit" warning). The skb copy/rearrange paths were exercised under
+load; no reference-count regression was observed there, though those
+runs stayed on the healthy-refcount path and did not hit the new
+rollback paths at the limit.
 
- arch/loongarch/kvm/main.c | 23 ++++++++++++++++++-----
- 1 file changed, 18 insertions(+), 5 deletions(-)
+Chris Mason (1):
+  tcp: fall back to a copy at the folio refcount limit
 
-diff --git a/arch/loongarch/kvm/main.c b/arch/loongarch/kvm/main.c
-index fb3dc8237499..7b7f0fca5bf4 100644
---- a/arch/loongarch/kvm/main.c
-+++ b/arch/loongarch/kvm/main.c
-@@ -39,15 +39,28 @@ static inline void set_gcsr_hw_flag(int csr)
- 		gcsr_flag[csr] |= HW_GCSR;
- }
- 
-+static inline void set_gcsr_invalid_flag(int csr)
-+{
-+	if (csr < CSR_MAX_NUMS)
-+		gcsr_flag[csr] |= INVALID_GCSR;
-+}
-+
- /*
-- * The default value of gcsr_flag[CSR] is 0, and we use this
-- * function to set the flag to 1 (SW_GCSR) or 2 (HW_GCSR) if the
-- * gcsr is software or hardware. It will be used by get/set_gcsr,
-- * if gcsr_flag is HW we should use gcsrrd/gcsrwr to access it,
-- * else use software csr to emulate it.
-+ * SW_GCSR and HW_GCSR identify guest CSRs emulated in software
-+ * and implemented in hardware, respectively.  Unregistered CSR
-+ * slots remain accessible through ONE_REG unless explicitly
-+ * marked with INVALID_GCSR.
-  */
- static void kvm_init_gcsr_flag(void)
- {
-+	/*
-+	 * KVM uses these slots to save and restore Root.GSTAT and
-+	 * Root.GINTC during vCPU context switches.  Keep them
-+	 * inaccessible through ONE_REG.
-+	 */
-+	set_gcsr_invalid_flag(LOONGARCH_CSR_GSTAT);
-+	set_gcsr_invalid_flag(LOONGARCH_CSR_GINTC);
-+
- 	set_gcsr_hw_flag(LOONGARCH_CSR_CRMD);
- 	set_gcsr_hw_flag(LOONGARCH_CSR_PRMD);
- 	set_gcsr_hw_flag(LOONGARCH_CSR_EUEN);
+David Hildenbrand (Arm) (6):
+  mm: limit pagecache folio refcount when mapping pages
+  mm: limit pagecache folio refcount when splicing into pipes
+  mm/gup: limit pagecache folio refcount when grabbing references
+  net: skbuff: limit folio refcount when copying skb frag references
+  net: skbuff: limit folio refcount when rearranging skb frags
+  net: skbuff: limit folio refcount when splicing pages into skbs
+
+ fs/fuse/dev.c          |  4 +-
+ include/linux/mm.h     | 88 +++++++++++++++++++++++++++++++++++-------
+ include/linux/skbuff.h | 42 ++++++++++++++++++++
+ lib/iov_iter.c         |  5 ++-
+ mm/filemap.c           |  2 +
+ mm/gup.c               | 11 +++++-
+ mm/huge_memory.c       | 10 +++++
+ mm/hugetlb.c           | 12 +++---
+ mm/memory.c            | 32 ++++++++++++++-
+ mm/migrate.c           | 13 +++++++
+ mm/userfaultfd.c       |  4 ++
+ mm/util.c              | 27 +++++++++++++
+ net/core/skbuff.c      | 74 +++++++++++++++++++++++------------
+ net/ipv4/tcp.c         | 16 +++++++-
+ net/unix/af_unix.c     |  7 +++-
+ 15 files changed, 295 insertions(+), 52 deletions(-)
+
+
+base-commit: bba45698ca6fbf59c8640ade52f99d6085ef2b71
 -- 
-2.53.0
+2.50.1
 
