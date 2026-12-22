@@ -1,95 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.74
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797933271;
-	b=aw+fORpBQxetLiEskvJVVFB1Nmmcha/88+le3Mv6RrI7iEUfjjaMTh1RzYHKvB78fy7h
-	 ARGB97xML6N4v6vxtu3V6slgPZj7eNB38GdgxGPJGRs2l/TOWdhJHCy9GR370j4xE5cuC
-	 JlQ7HC8yzgZe5G4f1o4XbnDvEioSlw0ZaPMriUXFoSGUqj93bqGvM8ubVnWF55bDG0S0C
-	 uUQ75bT3APAUjxPHI4qHM7PO3LZBp8OL0PDYQuoev9isk5kwEiyh1ZoHmVfnUrPjjB12M
-	 Nb/Uyk8LpNn0XYPOXUOlJwtdvipsROsTxRyObnpJsGAnAZD6FPeGwOUf6aijkKCEasA==
+	t=1797933689;
+	b=MvccSJ9VqcKQsMPfAxErjQiyF9x+9hRoIJ01OUAiMzxYmT2LIksK2Kem9AMZ/lEth7tB
+	 xZ1izlc0edEVYpohC2/pDRovw6i612SAzJW0cL1+3eR2aMXlX0jcYzZJldPGT1sYgAA+r
+	 qGqXZ9XGbj0mcEokTmoao7lC5si0h9wdAqHgL2+yMBE3Ip8TvEQQcwjrlnDUHxOLdsAej
+	 Ek9hBlWPiMf2o8C9nbz3drH4zrGWx4SNMUY12x7/roo2pwPFMAqCMxWOW5JzvIEN7IYBE
+	 gCuo4KjcjV2obZZUaPrDgAffVJos/mWzTO7ydIsldUe4IV9Spa1Qm7VTC4RFtDOWc5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797933271;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797933689;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=awDqvIDekXSowHrleW/+BxDjAIgJC9wu84u8+MpA/BA=;
-	b=cUKmu4W9AXjaCislJ/SGlDjs54D0WY3pe7eve5wwd0cFJcALZapz6g7WkXg98f/kGXbl
-	 7MFOoxYCZ0vhubC8fWvYHVUF+b1sQgaceipVY7fDdELPx4S57fI46/JEhMj75JUI3ejhl
-	 Nnh2Gnw705JteV9XHrvvcTGBi+ynH3U8o0eOpNjHaj0AxPbu7qhUvedHekJGHtxoR1SD1
-	 pG8EfQAA5rqBPGyH81hgqEL7eIXWEDTgMtKxnmTMxJVaG0w+CnmIDZWh+gMsdF7pvV+jj
-	 0Fwx66rEcoGctxYONED9WjBbK2sDHjWBO1iWnlWNmaUiQOgQt77kMEQV8kkPSDyLWpQ==
+	bh=218i03rmUEg5epxDuDVKGOJKTDjTh+Nd/AlwaBDG+gg=;
+	b=Vcy1nIvM8qMlfZIRmW3LPtkI9Htphj6e221KEaN0OCASNGu3K91vJRg2h3YD/tja6XlW
+	 eMblnCZyZKaZcBeDgIbDEHcHv9WZCo1Q7rCiNUI2JFQEojKO61yOz4qhL/Wfq8w7/hO7Q
+	 uLXDsKPQcO70A694VVNC57WPidGdxjqZb7huKBJ4xpg89BPcbpnJeQnSkf5Ma2hxztwEt
+	 +2Ar6zYAuYrHkJ7kIBkZeQfWJX3EaS9PG/rQ2EZrrpM79qIFrb7JJPwYn9KQ8/3so4plY
+	 WFwRO0gCT+xCU+SjfI/gceeJq9F+QvaYPyAE/DJO9aJZ4KJ3f3ZKqIkAteJHo0TWydQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hYiVfvSx;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=ggq1j7hn;
+	arc=none smtp.remote-ip=115.124.28.74
+Received: from out28-74.mail.aliyun.com (out28-74.mail.aliyun.com [115.124.28.74])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2415606A334
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 09:54:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2415606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A981E606A33D;
+	Tue, 22 Dec 2026 10:01:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A981E606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hYiVfvSx
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so6779125e9.1
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 01:54:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797933269; x=1798538069; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=awDqvIDekXSowHrleW/+BxDjAIgJC9wu84u8+MpA/BA=;
-        b=hYiVfvSxrGrmybvmliPoUSw1pygXUJWhvMRC7wieA/z6ngXmFyce8gVBABZWLl3sv5
-         6OSvt2bb/BIefd3lqr54SKhbAbo++MGycWs3nveBwdge9yweKTrheHFp/7ogmWWsLQxd
-         9+JqVYXcg6z3ZdwHBBaQ+0XT1eNTpT4DRtvp8074LAvA2ru5J/HepFmiogDJmGL1zYkX
-         gQX8A/Tz5/1S/kgu8PfWPDGgM2ysZPm9/RpWKnoBI+luU43cWTY4FvcIYPZwsYXm9pg1
-         Oo9Yy3TZfX4DaaGFXPHseCz3R6mQky/NdwQRwy1d3rBhuwxcSObH4ckHNVv+7q1QOuMt
-         WoOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797933269; x=1798538069;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=awDqvIDekXSowHrleW/+BxDjAIgJC9wu84u8+MpA/BA=;
-        b=rS/jlDIYFgqE4v/UOTYxDEeXgiKQrfFvFtbhmBO+Je8oVGf3CXRRFZ96buX3zWKA4q
-         94M8hoH0H/NzRmu3ZVVLkfUCsfLDIkuWhb2DIkgac4bA2YziWZ56PMsxgygfIHNvWt6K
-         C1gEVxWeGI0N9mvWkkb57fjNWGuFYvXX6/axD5WwLMXVFJKK9ta95cHo20PQYfra6MEI
-         M6yeCD7I+53P1mKMUFkRyWzA0NATg3wruudO2VFRkaMojV1Zn56RAacUDIRWyQ79qmD8
-         9p2I1063RObjrufEY0xL+bVJzlZXm2ZxSeiAuySWrM9uFJOQthlebBkxxwMhCA7tQUD2
-         YTDw==
-X-Forwarded-Encrypted: i=1; AL+hErEC0gePE832+eTAiOFQb/m+BqV10oVyhKvTotZTLX+QW1ZEu4VlZad/5h2tgJohz9SpO3l7dIU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGkxeOzVT3gIRVLLsVZ+Zc6SV6OurzhsjHRZDOIVPG7C1gJdjZV
-	YLQPJsowONHlycOZSq2+PPDlVKgI9apOwKZi/2C4SEhP0Ks9CrpqcU34
-X-Gm-Gg: AZFdTZcWVi/WiqyDxqA9FDGA/5NPYpEYzFi6e2QQSTmObKzE5zcUaRiQq1Ps9pTX4SO
-	NNkZG6TWPQhm4yNSgk8eaFhFRutwD94M7D1m+bIOQfaHar2HoGUwT4l34Jj0BvV4x3/+cSg/VKu
-	FN5lV9P66s13E+XeaflOleRc3FZJm5C3ubFjAm37d5d7SijPUJUjdfNMMrOHOH+C7Nfh+BcY+87
-	UisV8mwnWI8RqBR1/wsDFUGyrB+mcCF8nxaYFhF2Ts/vBqEQC+K1c7GvWLajpaqH7XXAYEyye8P
-	JgLeR6DSTMWEONKp2Z2eyuNR50krPJR+PCzZ4wpo5wkeAdiOf99cgsdxs84Ju7uUCs25ApkOMx7
-	YVwVwiYUz9BJ+m9QjMTzm85Kd227EmFmC9cSm5EWbLiHB7n5tvYVjqFiGjPol6CESIROXdXyEjF
-	f60+5Een6FYgbx+6HJkLJ3nbDH6jZ15a0v3qd46G1VrH+Lf0+N74Gma8A2NRv05ii6icafbaWme
-	jFRJ5ut9NaMWzFqs7OdNxaVpYtCLx77a9XeDH5rfnEasITwAu6zN9u6bFGV0icmUTDYnzDfyT4w
-	5fxQwKsgWOWs3rtWNBvl1QXX5/aa18/TMMKUxkThF9U+pAsahrlAMOEChcBrqXWdEZTcOCz0dpX
-	8cn9++b2aCh/N
-X-Received: by 2002:a05:600c:a087:b0:4bd:999d:9a99 with SMTP id 5b1f17b1804b1-4bdcf895ad1mr26698425e9.8.1797933268944;
-        Tue, 22 Dec 2026 01:54:28 -0800 (PST)
-Received: from localhost.localdomain ([176.234.115.77])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm271484145e9.5.2026.12.22.01.54.27
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 01:54:28 -0800 (PST)
-From: Eren Sen <contact.sen.eren@gmail.com>
-To: rostedt@goodmis.org,
-	mhiramat@kernel.org
-Cc: mathieu.desnoyers@efficios.com,
-	linux-trace-kernel@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=ggq1j7hn
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797933680; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=218i03rmUEg5epxDuDVKGOJKTDjTh+Nd/AlwaBDG+gg=;
+	b=ggq1j7hnlYDwL/7kdwjV7O4ckj7KQo6Lcfxpsukl8k7esAkJM7V17Fi9qfs2xrWfLF0DXIxw194zK76yVNdiC8eBoC9R8dCrtDtRv+GTxkwaDK9Wg308Naj20a2GH16OKcvtIU0mhEkdFqPv9/3duxuBgBZZHFN/dtT5T3oc2lQ=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04436344|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00435553-6.99049e-05-0.995575;FP=18326245828818175203|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kTWGPV4_1797933679;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kTWGPV4_1797933679 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 22 Dec 2026 18:01:20 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>
+Cc: linux-mtd@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Eren Sen <contact.sen.eren@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] tracefs: make the root inode a tracefs_inode
-Date: Tue, 22 Dec 2026 12:54:23 +0300
-Message-ID: <20261222095423.5255-1-contact.sen.eren@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	stable@vger.kernel.org,
+	Liu Chao <liuc63@xiaopeng.com>
+Subject: [PATCH 2/2] mtd: rawnand: nuvoton: reject invalid BCH error addresses
+Date: Tue, 22 Dec 2026 18:01:16 +0800
+Message-ID: <20261222100116.76262-3-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261222100116.76262-1-fangxy@xiaopeng.com>
+References: <20261222100116.76262-1-fangxy@xiaopeng.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,99 +67,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tracefs_fill_super() calls simple_fill_super(), which allocates the
-root inode while sb->s_op is still the default, that is from the
-generic inode_cache, and only then switches s_op to
-tracefs_super_operations. When the superblock is shut down, the root
-inode goes through tracefs_drop_inode(), tracefs_destroy_inode() and
-tracefs_free_inode(). These treat it as a struct tracefs_inode: they
-access ti->flags and unlink ti->list beyond the end of the object, and
-free it into tracefs_inode_cachep.
+ma35_nfi_correct() takes the error byte address straight from the
+controller (NANDECCEAx & 0x07ff, up to 2047) and only classifies it by
+position.  An address in the padding between the three redundancy bytes
+and the parity code, or at or past ecc.size + padding_len, is not a
+byte of the codeword, yet the code still folds it into the parity
+offset below:
 
-This is normally hidden because tracefs is pinned once the tracing
-code creates its files at boot. With lockdown=confidentiality on the
-kernel command line, tracing_init_dentry() is refused, nothing pins
-tracefs, and mounting and unmounting it as root oopses (arm64, master
-at c912c0c963de):
+        corrected_index -= (chip->ecc.size + padding_len - parity_len);
 
-  pc : tracefs_destroy_inode+0x3c/0x5c
-  lr : tracefs_destroy_inode+0x24/0x5c
-  ...
-  evict
-  iput
-  dentry_unlink_inode
-  shrink_dcache_for_umount
-  kill_anon_super
+        offset = (readl(nand->regs + MA35_NFI_REG_NANDRACTL) & 0x1ff) -
+                (parity_len * chip->ecc.steps) +
+                (parity_len * index) + corrected_index;
 
-Reproducer: boot with lockdown=confidentiality, then as root:
+The subtraction underflows for an address in the padding gap.  For BCH
+T12 (512-byte field, padding_len 32, parity_len 23), address 515
+makes corrected_index wrap to 0xfffffffa.  The subsequent offset
+calculation can then wrap to an unrelated OOB offset, causing the
+read-modify-write to corrupt a byte outside this field's parity area.
 
-  mount -t tracefs nodev /mnt && umount /mnt
+An address past the codeword end remains large: with BCH T8, four
+steps and a 64-byte OOB area, address 0x7ff gives offset 0x61f,
+past the 0x600 bytes available after NANDRA0 in the 0x1000-byte
+register window.
 
-LTP's fanotify25 reaches the same path.
+Check all the addresses of the step before applying any correction,
+and return -EBADMSG for such an address, so no bit is corrected with a
+bogus offset and the read is reported as failed.  Also correct the
+comment in the same branch: the last parity code is at field size +
+padding size - 1, not at field size + padding size.
 
-Allocate the root inode with tracefs_get_inode() after s_op is set, so
-that it comes from tracefs_alloc_inode() like every other tracefs
-inode.
-
-Tested on arm64 with v6.18.70 and with master at c912c0c963de: without
-the patch the umount oopses under lockdown=confidentiality; with it,
-mount and umount succeed with and without lockdown.
-
-Fixes: ba37ff75e04b ("eventfs: Implement tracefs_inode_cache")
+Fixes: 5abb5d414d55 ("mtd: rawnand: nuvoton: add new driver for the Nuvoton MA35 SoC")
 Cc: stable@vger.kernel.org
-Signed-off-by: Eren Sen <contact.sen.eren@gmail.com>
+Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
 ---
- fs/tracefs/inode.c | 31 +++++++++++++++++++++++++------
- 1 file changed, 25 insertions(+), 6 deletions(-)
+ .../mtd/nand/raw/nuvoton-ma35d1-nand-controller.c  | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/fs/tracefs/inode.c b/fs/tracefs/inode.c
-index e0832b2..5d6bc23 100644
---- a/fs/tracefs/inode.c
-+++ b/fs/tracefs/inode.c
-@@ -464,15 +464,34 @@ static const struct dentry_operations tracefs_dentry_operations = {
+diff --git a/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c b/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
+index 5a4952a494e5..91628fb20ac0 100644
+--- a/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
++++ b/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
+@@ -343,6 +343,17 @@ static int ma35_nfi_correct(struct nand_chip *chip, u8 index,
+ 	/* pointer to begin address of field that with data error */
+ 	addr += index * chip->ecc.size;
  
- static int tracefs_fill_super(struct super_block *sb, struct fs_context *fc)
- {
--	static const struct tree_descr trace_files[] = {{""}};
--	int err;
--
--	err = simple_fill_super(sb, TRACEFS_MAGIC, trace_files);
--	if (err)
--		return err;
-+	struct inode *inode;
- 
-+	sb->s_blocksize = PAGE_SIZE;
-+	sb->s_blocksize_bits = PAGE_SHIFT;
-+	sb->s_magic = TRACEFS_MAGIC;
-+	sb->s_time_gran = 1;
- 	sb->s_op = &tracefs_super_operations;
- 	sb->s_iflags |= SB_I_NO_ATOMIC_MKDIR;
++	/* validate all error byte addresses before correcting */
++	for (i = 0; i < err_cnt; i++) {
++		u32 corrected_index = temp_addr[i];
 +
-+	/*
-+	 * The root inode is dropped, destroyed and freed through
-+	 * tracefs_super_operations like every other inode of this
-+	 * filesystem, so it must come from tracefs_alloc_inode() too.
-+	 * simple_fill_super() would allocate it from the generic inode
-+	 * cache before s_op is set.
-+	 */
-+	inode = tracefs_get_inode(sb);
-+	if (!inode)
-+		return -ENOMEM;
-+	inode->i_ino = 1;
-+	inode->i_mode = S_IFDIR | 0755;
-+	inode->i_op = &simple_dir_inode_operations;
-+	inode->i_fop = &simple_dir_operations;
-+	set_nlink(inode, 2);
-+	sb->s_root = d_make_root(inode);
-+	if (!sb->s_root)
-+		return -ENOMEM;
++		if (corrected_index >= chip->ecc.size + padding_len)
++			return -EBADMSG;
++		if (corrected_index >= chip->ecc.size + 3 &&
++		    corrected_index < chip->ecc.size + padding_len - parity_len)
++			return -EBADMSG;
++	}
 +
- 	tracefs_apply_options(sb, false);
- 	set_default_d_op(sb, &tracefs_dentry_operations);
- 
-
-base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
-
+ 	/* correct each error bytes */
+ 	for (i = 0; i < err_cnt; i++) {
+ 		u32 corrected_index = temp_addr[i];
+@@ -363,7 +374,8 @@ static int ma35_nfi_correct(struct nand_chip *chip, u8 index,
+ 			 * for wrong parity code in redundancy area
+ 			 * ERR_ADDRx = [data in field] + [3 bytes] + [xx] + [parity code]
+ 			 *                               |<--     padding bytes      -->|
+-			 * The ERR_ADDRx for last parity code always = field size + padding size.
++			 * The ERR_ADDRx for the last parity code always =
++			 * field size + padding size - 1.
+ 			 * The first parity code = field size + padding size - parity code length.
+ 			 * For example, for BCH T12, the first parity code = 512 + 32 - 23 = 521.
+ 			 * That is, error byte address offset within field is
 -- 
-2.54.0 (Apple Git-157)
+2.50.1
 
