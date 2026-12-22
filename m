@@ -1,105 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.104
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797923488;
-	b=MK+VKnNwFQMJQ+gFQI1U3xsgnhjZroloEC0Tce8u8+bgUJEJVgbdX50w6GGhu0LcjsKv
-	 1AOBatdXH/ebgyJC01xdiBEoQ9fOe6bRXnPJPq52ZOV0meob9W+l4rfvVEZmaP4c8QmGJ
-	 mGczj/Yl0T9lXo8aB1vghwWu65bb2m32yBZImEOiiZemm+TFSwFBJw3Z1yKpUJMnfL3mQ
-	 7R8gWYikjhSRjUOSsjJTl8wN5AX+kvwXGGJuEriFJ42iq0TSgdpR0/rOce27kNS/GOLVc
-	 WZ6McpZ4F0kY7yJfRggg29jNQD2uhWjazmWhtaQXd8Ljxpr+SAzR1T1NZ41sSgLQHyA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797923488;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:Date:
-	 Message-Id:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1UZQZTK49xVaTOhv99pv88AsM9rFtOppkOvJEWcmVTw=;
-	b=ptb9eABZ7XcaaGn+m27/DQpG/RWRkZu5B+dQWxLnDVHwsYZ/uyyQnoWAXfOGa6vOFNNY
-	 M2YmYUVdSAVwGZ8gv3Jt9tmjcoz7wOKedU1Px2tphvhmLU882AkuNmYeazJg1Q07y8XSa
-	 oMvW/K+LBNVSnJjsNh9qwUzVbpxdukeJeAqOl1x2ZjGFcehCAdqlSWN2KH9hSwwj2pkI5
-	 8wIN8kJjAvCHJRR5IzXQsGvEJ5ABa88VHw5DVSf4s9MTSfrP1DRgKaHNtDQwP+L3oiIzi
-	 9MO8P9Ht8rOvEMQhtvbekEyOwpOH9NiZMeUlqVjAVGQpkW1pABD/+d4f5VMvHBUxuTA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vaisala.com;
-	spf=(null) smtp.mailfrom=vaisala.com;
-	dkim=pass header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b="P/m3pIBU";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.104
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11021104.outbound.protection.outlook.com [40.107.130.104])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797923503;
+	b=hBQFocALFDST8Ekpb2SZFfFlQPRJjgSP44Sg97wZzug2JKErf8P+CnGZaVvfTksanAYa
+	 7YEG17qDWaKwTJdvTQyEFSHQGXksE7giWfhOyucXTvy86RCS+/7xgFS9TnJU8Oh2T5/JA
+	 kgBGMloWOMQiDDQBgGS6Y/JXnA4iJYK57lFOGSgRzPEUKg29VTTHUqUHaENvmXioXG8nd
+	 /wJeA54SGsYxm200/f6bCPS2+v5UbXLCv/uOIH9inRz7kn9i4Yz1uJmynfpwO7c97Zm+m
+	 BGDc7rCc+H2A4Xb0VrzKz+6csJCXUdYrgbVd5JvqqYMqy7bTiFGIdI341979/m30e7A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797923503;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=duD9wC8FkcEWA7dV/jKPD9tyR9pzW3ARfDAlJJhSfnA=;
+	b=IGJuNLAMt6HsZrntcF8R748PNZ5SXdPCy/2CRip6tfqpTSexbo29Fbfv0WlneuSahxaf
+	 sWJCljNKEDHmMcw2P/eeytltpPgfaYDIrpJxWZ8SCh6eEubNuavmlnXVVNmxBM0VXBSNl
+	 OPaMZAV7I6dkcNXZ56QwwPi1y7Qq1VzN6G+WjqVSuxRRf/ti52UF0wJKHlp11uPbeMbvt
+	 vDPCPKsYF15rpRmt0bDjfWHqGkyrJ0NJwvRQ1tbhGyzmVCu0mdT3rlqwK5n6DAU4s/oV/
+	 kzh8bz9BKR3x8ZEZ1R+j0nEzfmz3gfIG3sbbblgcxtI9SXR8Kb5HLZhT/ErR0HjD4bA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QgucXFWs;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1B5D606A337;
-	Tue, 22 Dec 2026 07:11:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1B5D606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vaisala.com
-Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=vaisala.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5161F606A338
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 07:11:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5161F606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=P/m3pIBU
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nWfUSt2gy8S0rPCxteYPihr/6Zyj7C31x6OynANrHTXcqcFteUpqg5yJlulacOpxur1UNhIiyFlQd1l/AYM6Tx1vZnQEX6Y6pUFOruy7bVtZ29vaFNuAeYjRaes3Um1kAkagmxsF8NjOQYSXJdY+y5odCKNk0/Kps5n8N+T/ZiNW3WjXylBxF3DO5i2JuFeGB2wVC7J+FvTRrDcqdxEDBJl4y+WT3FKconzYA04d4nvcoR0crDTM78KimVOgtAOAigZbl7UbyPgetgj9M4d2QPugwVD1UHvvQU+0XIuwu3QvAFistA070BprnK+V7GFVI1n5ZJtij1X+VqUwl+46Zg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1UZQZTK49xVaTOhv99pv88AsM9rFtOppkOvJEWcmVTw=;
- b=k24/H5wZJrwBTYIhjz7SdHQTYUioRrOoOK020y730BLzL8s7uZHwriilXghLz3qQ/rlXeU7r6yoXMt/GQbnX4/RL528uJu3shOm9XmwjQHJ2OQe2MH62tmGiYkRJqjGU8voSuqUB+4oWZLDPfHSveLbm35cZg87a498MbaDckClFtnEjfDZIHlpC/xRmF244oyNRkM/YEzxqp48D5Jy5qOij4Aou3G2V5jgCqmBlyQ3cDXNkpPf7QZ77sRABfp+sIa6DXcEtzKJs/hTo+NgMvF9HbjxL1VJPePhEQ/TLtZ3yMD/oJGP4QISPMK8GOHxQr5zy7JqlugmEe8zztPdK6g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=vaisala.com; dmarc=pass action=none header.from=vaisala.com;
- dkim=pass header.d=vaisala.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vaisala.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1UZQZTK49xVaTOhv99pv88AsM9rFtOppkOvJEWcmVTw=;
- b=P/m3pIBUAudbpCT+6YFtKwo/6BF+Cyo8GCD1YnpXSzD67MYibt0+Jrn+Hmz4IfsM4UD4qYJX5YWnA6E9HhPpWiHZg8uetNcPQeEE4tn4JDtSnIR5BS3Y5nIJ+L1hz1/ejSLviPAgW7yd/6vH2H1gumRPgRStTtOVpsqIXnXmxYJ1xck/hcj24zx8OUd4LuR0wRafZEVEnMYf1PjnITdFNyH9SaxK2NsRpLfddbHm6jq3Do71KZ6Egw0v8Ubqr1KXmbBKKa0zG5gFzUJOuxAjEvQVMHd6wWaiWWUix39+5NbHy6b/PEC99R1j17NjzEOuwnfdqdbAtFU9/GvfncncPw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=vaisala.com;
-Received: from AMBPR06MB107719.eurprd06.prod.outlook.com
- (2603:10a6:20b:819::9) by PA4PR06MB7294.eurprd06.prod.outlook.com with HTTP
- via P2P; Tue, 22 Dec 2026 07:11:20 +0000
-Received: from AMBPR06MB107719.eurprd06.prod.outlook.com
- ([fe80::6a5e:f07c:3763:6583]) by AMBPR06MB107719.eurprd06.prod.outlook.com
- ([fe80::6a5e:f07c:3763:6583%6]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 07:11:20 +0000
-From: Tapio Reijonen <tapio.reijonen@vaisala.com>
-Subject: [PATCH v5 0/2] serial: max310x: transmit path fixes
-Date: Tue, 22 Dec 2026 07:11:11 +0000
-Message-Id: <20261222-max310x-tx-fixes-v5-0-30a909335c9c@vaisala.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAI8iKmsC/23PwQ6CMAwG4FchOzuzdmyAJ9/DeBhs6BIFw8iCI
- by7hcSIgePfpl/bkQXXeRfYKRlZ56IPvm0oqEPCqrtpbo57S5mhQA0AyJ9mkCAG3g+89oML3JV
- G5kJCoYxjNPbq3NKgqcuV8t2Hvu3ey4YIc/WL6S0WgQuuoRJQQy4KgHM0PpiHOVbtk81cxDWR7
- RBIRCkLBahri9JuCfkjcPcKSYRJayuyUtF31ZZI18TeFSkRqkSb6iITKtf/xDRNH8b0aUp7AQA
- A
-X-Change-ID: 20261112-max310x-tx-fixes-eba3803195ae
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Hugo Villeneuve <hugo@hugovil.com>, 
- Tapio Reijonen <tapio.reijonen@vaisala.com>, stable@vger.kernel.org, 
- Sashiko <sashiko-bot@kernel.org>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797923479; l=7357;
- i=tapio.reijonen@vaisala.com; s=20250903; h=from:subject:message-id;
- bh=H1mIsUnm4uKmsXIb0rMNbGrOokvtMPKVs6VQ3aBPy2E=;
- b=Xcz5DkJU5gntMUdPZY4s2D+qtyRdbGrn7YnT6Q6xxh4CgaaeayVUuBiMArrCBDvr6BhgcY2wp
- jcCRdbNKSw8C7UtxuHIYDUYfvriDjL1uIaWYPp6RokHogXFDcNr0Jrr
-X-Developer-Key: i=tapio.reijonen@vaisala.com; a=ed25519;
- pk=jWBz3VD84WbWgfEgIqB5iFFiyVIHZr52zVBPOm7qiGo=
-X-ClientProxiedBy: GVX0EPF000982F6.SWEP280.PROD.OUTLOOK.COM
- (2603:10a6:158:400::1a4) To AMBPR06MB107719.eurprd06.prod.outlook.com
- (2603:10a6:20b:819::9)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QgucXFWs
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4efa6ffc0efso470892f8f.0
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 23:11:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797923501; x=1798528301; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=duD9wC8FkcEWA7dV/jKPD9tyR9pzW3ARfDAlJJhSfnA=;
+        b=QgucXFWsRNofL2ZdmrfcC3/o/AIGEgpN5Krj+rcGAaFa4efMHhYWxllB0Kaqtdz318
+         kYIsOCpL4b6M3sv+WBi0cwHYCXw3NwzCMGjk1Jtfr/DAS4opmWVrpIxkkGVIooBImLR4
+         Wmpq+kO8Q8m2rHE3FneCmwzbMlUJEbHM1+oDk1Zew2/hl8EkjhIgR4TkLnxGADD37QZX
+         5p7gi9/3cAX8VEBAg5XM0y7PhJWxdur6QtR5zBtaHF6eMc8ORAnAo1Ojq7NP3G4aBQeN
+         DZFGqtFTfI1L7pRz1gvs6o1FeDFxTUg25+lOHkDtCQUBrKZHK2tVNnA1nO5XwxjxTAMY
+         k4zQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797923501; x=1798528301;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=duD9wC8FkcEWA7dV/jKPD9tyR9pzW3ARfDAlJJhSfnA=;
+        b=BJKZNJXwK/LpxX8DqI0XzGmYfZ3e+0s25guPRy8Apt7oqdFIsCBO/aqveeGoe0UNxG
+         frslyL7lv9PVCrgfD//gsxfAbQM1loGutWlXp1m/5mXse8J9qOT2L25t2HCWONxXjkGH
+         nEZUfZonsiJWC6MaoH/a37sELDpS/AiN9IksfTv4/UaTlQ/5G2IEGbNbZvLrZhrbJA0R
+         Ox1GLc/BH0iv7werMokWmFkQXlex0yP4u/h9qrYu9yDUOdZ4A9PJgcofaXCaE16ptEEr
+         LVpOuOqOXCHOidUTBdsjKrHUoTbEPLRQf2VmtzlVPIw4LFWwHotes1RcanDDnspaCrtg
+         GSDA==
+X-Forwarded-Encrypted: i=1; AL+hErESxRI2Qt/Pp/IlAQ0eXJwaYTi+G3ciRSyzr7q5bYb3+kQVr9Fl3M2L+lEBpghF6E8k8t9ziEs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQlH89+CbbHUO3XeZVtTlpqZHMam/kLVzbByI+Wr5BTNpg83Rq
+	wpYBoBWTLpNeDUu5tNYcPXMXXJ5e1/5V/GMitInNkhJnvkRAOEubrh5b
+X-Gm-Gg: AZFdTZfN5Ltdo5eA8oRSkHjEVMVDP6KNhSyfINRQDc1iloCxSeWaVNQplq7j3+ML2PH
+	IHpcQLpG3lSgc6eCVaJjaISn9LEEASRNxtlFUcF8Rk6uD83sWGpMw2vbckdRAkaEugBFscdNXSR
+	vFLeLB2KYWOSMrR/poL4XPTTA/V6ulQleOQ6w7Ccm2LlrT7egjTTrgYi7iNOwi/gpwCfDNSbhkc
+	Vlo0/O5hdnmkmurcvxDQKUH5dhF0sJgatDmUtvNv2vP2fwEMfFZqO4NN7QvxBeXvDuk/Qf97Xqz
+	Wq0gPpGDtYiztDTvzqy2Y5cFGD8TpGTKH8oqsXJfC9Jvm6IdcboTu8QI8dvEu7hzkaMquVpqHEw
+	Vr0LGki6gEyPL7P24YpFPJjknHk4DJQwsZZpscnvIrU80DUUMdQI83lz9JZfFYUTmfReJb2Daps
+	JBNWKu1t9xAo+CkvRUa/HzB/CiRqNXqHViCgryH3zCpjI1I09hrIRBwwM4cF+vYrw5uqqK9VvA6
+	A9X+Tx8LCXEisRKYDS5kaEaBclnO3f00NwVCmdU729Y3RNeOhTPD4q+a7nEJ5WYoG6vEV3gYZSP
+	8GY3kjDYyIr8SE72ya1yWkbstGNxbMu0mcoBju9xR6PPDLSTWC7e
+X-Received: by 2002:a05:600c:c494:b0:4bd:9136:4190 with SMTP id 5b1f17b1804b1-4bdcf8ab589mr17281395e9.11.1797923501444;
+        Mon, 21 Dec 2026 23:11:41 -0800 (PST)
+Received: from Omama.local ([87.70.5.141])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda363559csm203220455e9.0.2026.12.21.23.11.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 23:11:40 -0800 (PST)
+From: Jeremy Fareau <jeremy.fareau@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	Luka Gejak <luka.gejak@linux.dev>,
+	Jeremy Fareau <jeremy.fareau@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH rtw-next v3] wifi: rtw88: restore the control frame filter after restart in monitor mode
+Date: Tue, 22 Dec 2026 09:11:28 +0200
+Message-ID: <20261222071128.40670-1-jeremy.fareau@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,226 +97,118 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AMBPR06MB107719:EE_|PA4PR06MB7294:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: afb6fc90-9efc-432a-916f-a07a1afe4952
-request-id: c1a4691b-f0c8-483d-87e0-08df5ffac742
-X-MS-Office365-Filtering-Correlation-Id: c1a4691b-f0c8-483d-87e0-08df5ffac742
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|366016|52116014|1800799024|10067099003|3023799007|261028144727099003|261022075727099003|261022105027099003|261021121427099003|261009223027099003|261021123027099003|261026121527099003|261026140227099003|261102123227099003|56012099006|5023799004|38350700014|11063799006|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	f0wnDrftP+jT1B+scE6RO9dY97QG81pOKKT2k1Q3oanqBuX9g3qWLJUhrEJV/TEVexOSBxOKWBV2hEAgsOrHF9Uq6UyAHhveljtP/aRJYy85NFiyUN77BTGzx8VpolOuPvfXS3WPhvUayqGjnxinVrXuGlqMd0GpTGNgRZNArJG/kU36X+v7zQteGXCClwz670jqWO65YX5P9NZZk2xdpfFdruploZRShR/BtuW2ePIRft1OyJb9sHln6c9B6gbK5THmGL5lfFJS5yMtYrlpQQ7pBnnu3ETKKxvcOyctchp39gblE0ndVtftijtN5SP8jwj2Scn/c6QIYHuDoLJbipYTgjhkXg6eMM43tziQx/Z7W2XV3pI96fzkH2gBn97R+CahdEJNeICnFt1M4i0aKzagMXEFXmNIay+zLHzfPbg+sD80lOZEKyrDU8KTYIzzbZczUgJo8Z4X0KRhZA47bCa0Serq0k+PVBr8lr5AGwirvwd/h3df3dpB8LL8g9Kybx0o6VHAH3EQLhTIQEnjCfbVe9bsmxK8pwdYZugCEVAtzkNWuTomMcteVgtbqdaumoeCsSDYBa1zGPVZm5i5PiMQNA/7eaz+9uIGzQxzHB1DltEA49OYCabjgqdLzVyLhyoHrHrtk7AuLp/51giAJf7Th/gdiTa5nyaeu17cG5M=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(52116014)(1800799024)(10067099003)(3023799007)(261028144727099003)(261022075727099003)(261022105027099003)(261021121427099003)(261009223027099003)(261021123027099003)(261026121527099003)(261026140227099003)(261102123227099003)(56012099006)(5023799004)(38350700014)(11063799006)(18002099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?SldWMEhaRjVKZ2hxU1Mvd0hGU1lMeE5FTGtyVUgwRU5XeUVHRys2YkhadW9J?=
- =?utf-8?B?Mm10ZFdFU2RQQlJtV0JIMFJtcHNsZldOQTdBanRpT2tOdXFJWVhwODdDemJY?=
- =?utf-8?B?dDFLTjFRK2YxTGlsenQySGdKUm53cVpyb0ZFU09oWG9uekxyMHlZU0VXTlhm?=
- =?utf-8?B?S2V2c2VFM1pRUFBlazQ0M3FEZ1BzQUt6dzZVK2xoMEw5RFZJUldMK0Zhck1V?=
- =?utf-8?B?RjliT1NUSjNrSEdtMG0xaWN1dFlxdlF3VWhKaHU2TWVXODV5R09NR2diemdB?=
- =?utf-8?B?YnZYcUdpcmFVNnRHenJUY1lFaERRMmtRMExpNThoTGRkNHQvRURKMmhrMnpP?=
- =?utf-8?B?WklYVlZqTGZVRmJ0VFRPZHhzbkVUTTJIV0NsNFE0Wks3MTIvRlpyYUZTWW1D?=
- =?utf-8?B?UWZPQXVBYTRHYUlJRGhaeTNTWS9vOUk0c2JVc0t6ZXJIOWFqemlVTU54aGx3?=
- =?utf-8?B?K0pjcldyenhuSEtyRGpUZHNrZDFVLzhCQ3g5VEJmZm1sWXVKWWZMVFdwL0hK?=
- =?utf-8?B?T3JNdlFYanFRUDF3b21CUUVyTDhXQkdQTmFzSnJqcDFVUUlVZXVGNXhTeUJt?=
- =?utf-8?B?REUwa1I4SUt0cndHaGR5bmlaWmI2R1YxN0hRME9NclNWMXZBRkR2NitMeHJJ?=
- =?utf-8?B?eFNidUM4QkEzMVZKdWxoUDZ2NGs4aXR0R2RLajlaREEwY1hNSUR6S1p6VlZK?=
- =?utf-8?B?N3pEUkpkZllVV2l4UjNzZUdVTEFQR3NaaWp1WkZLMEpSMktWMCs4djZCdUw4?=
- =?utf-8?B?cThDSFZYUHAzUU45ZThpcG9icGpBWUM5TjlUYmNZSm9zT3JGWGtLOEhYZkN0?=
- =?utf-8?B?em1jMTl1eXcxTm5YbzhQUjFmTDRpSjQwUW5MN2RSUXY3L21LL0ZRT0VpTjRl?=
- =?utf-8?B?Z2N1N0RBUUhpTEVTOW11VzRpYVlxaGxucGpDZTJtUGJ6TUVjaGF1V0JkK29W?=
- =?utf-8?B?UXQ3M3FPS2NrUWlmbVpJOHRXQytzSmVNeVBBaXBLazBvejhpVTNqVFh2c0V3?=
- =?utf-8?B?WTB5SG1sSEJpL3ZLL3ZwZlQzWk1pK0hZQkkxaTRoS2dhUXlqbk5hS2xLTVRW?=
- =?utf-8?B?c3VuMW1pNE9Dek5samV1UWdSa2J4TGxWVk1tWXp3RVk5eVRsb2JNWFNlclRt?=
- =?utf-8?B?Y3pKMXRGcDJIOVBybFh4WHRaU3NkZVQ0WklQaDd2cFFCN3J2dE1meUFNRldC?=
- =?utf-8?B?NTVJWVB3MFpyZnBuYUhaVkxvUkcvdUY4TVFtQVRndUdyYVc4VVA1Z3VmL1JE?=
- =?utf-8?B?bkRzb3dsUGIwL3FWZjl5RWZ0K0p1N2Q0dHlmREIxdHhGVmRnWngrZFRMSDhr?=
- =?utf-8?B?TUR4cmxmdmVTYjJFVFcwc1Z1blUwSDkzQjVUcGFud0dtWTd0aXh3RmtGdlp1?=
- =?utf-8?B?ZTBuRVFZOWdXV09XOXorNGVtWFREWFJoZmlIaGZlSGVqbFJ5NDVaRGZtQkND?=
- =?utf-8?B?T3o2bzRFZTlFQ2hMQkt3OHhMYTE3bE5vdUM4My9WQjZFcVpxY05MNWRKRVV6?=
- =?utf-8?B?RTc4SVBlNmdJR05VWnFndDdZT0VtZVFuQjFkekJUaVlSTVY5TWRiOHluazVx?=
- =?utf-8?B?em1yeTBzaWZlSFc4bDZyeHRFTHZVZzk3WndRQkZ4L2R1TGZEWXN1cG9OZVF1?=
- =?utf-8?B?S0hOTCtveFFxb3ZGaXZUR0FiVnkrWXA2UTlTV0ZRRHplZDhMQTZHbG1YMFFv?=
- =?utf-8?B?NHJPTldEZVZkUnBxR2RZME40S3Q1SjgvUVJkSjZ6eGx2V1ZwK1V1VnNVL0ZO?=
- =?utf-8?B?TGNkYUtZTkx2Wi83dENhNXFuOWpaUC83bm0zei9hQnhHUVR6L0tUdVlUMDdH?=
- =?utf-8?B?dEFDZ004VHlFRkR3R0Q5N1p2QUdzbGQ5UHBiSkpaa1JjVGd3bUNlQVRFNmJ4?=
- =?utf-8?B?clV3N09lVzUyMmVFdWpRREIxZU9GNjdZNDF6a3N0SXlVbUl6YVdBSHVxTC9I?=
- =?utf-8?B?NWMrLzExQkw5NlFkVFF4UWxQMzZqK0VMNHpUQjJWR2FibGd3WGJHVzZlNVhT?=
- =?utf-8?B?ZzNSb3BBTTBFUmdpMnUyL0NYeHNic0NrZG1pRVpDQlp0b3FDclh0bFlZdUNh?=
- =?utf-8?B?ZURFTUVkRHQzMDV5U3U4NlFYdUtrZVM4dnVmSktBd284M2UzUUx4aWtKcGRT?=
- =?utf-8?B?MUdzczZvUTZFZllpWFBUS2ZXSGNqTTlKM1ZXL0JZam0vY3N3MksxeXdTNjdJ?=
- =?utf-8?B?TU05ZmZLU1VrQStNZDNheG5QbGFySWxBbHlQMGVIckFpV1Y1RGR4bnlobEM2?=
- =?utf-8?B?QngxbUFOa1lDdmtEK0pha1pwamFuNXFWekZCcTMvUlQ2RU0zUmlFdEkwbkpV?=
- =?utf-8?B?a01RYUZhajNKeGdOeko5bzRoU2VhbzhnY3FoeW9OZnpLSGx3eG1zeHRSV2Ix?=
- =?utf-8?Q?WdMN6k0pZnDX/T0E=3D?=
-X-OriginatorOrg: vaisala.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c1a4691b-f0c8-483d-87e0-08df5ffac742
-X-MS-Exchange-CrossTenant-AuthSource: AMBPR06MB107719.eurprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 07:11:20.0422
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 6d7393e0-41f5-4c2e-9b12-4c2be5da5c57
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: U2C3ZzDxn/dnsOY+SLC3RCou4rwH8bCRLAo83DIN+lhos161zmjMAIGS2oIS61qtrJ1n16SKQtJgTx61q1Ykd9Bs1uouFWX+7m83QIHV7B8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR06MB7294
+Content-Transfer-Encoding: 8bit
 
-The two patches of v4 that are not applied, with the sashiko review
-of v4 handled. Patches 1, 2 and 4 of v4 are in tty-next, and this
-series applies on top of them. Patch 1 here was patch 3 and is
-unchanged in code; patch 2 was patch 5.
+In monitor mode, after an interface down/up cycle, the card does not
+receive any control frame anymore: no RTS, no CTS and no ACK.
 
-Both fix commit 33632215e1bb ("serial: max310x: drive RTS in software
-when hardware delays are too short"), which is in v7.4-rc1 and was
-backported to 7.3.y and 6.18.y:
+This happens because REG_RXFLTMAP1, the register that filters these
+frames, is reset to the chip default when the chip is powered back on.
+mac80211 does not call configure_filter() again, because from its point
+of view nothing has changed.
 
-- patch 1: a late TX-empty interrupt no longer pushes data or an
-  XON/XOFF character out before RTS is up;
-- patch 2: data that is only queued when a reconfigure moves the port
-  to software RTS waits for the before-send delay.
+Remember in configure_filter() whether control frames were requested.
+Write REG_RXFLTMAP1 when monitor mode is enabled and control frames
+were requested, to let all control frames through, and set it back to
+the normal value otherwise. Skip the write when the chip is powered off.
 
-By the code the two patches together also remove the RTS pulse that a
-reconfigure with stopped output caused; that was not measured.
+Tested on an RTL8814AU and an RTL8812AU: after a down/up cycle, both
+cards receive control frames again.
 
-The fault fixed by patch 1 loses data silently on an RS-485 line.
-
-The sashiko review of v4 had four points, two on each patch:
-
-- the chip FIFO level that decides a restart is read without the port
-  lock, so a running transmission could be put back into its wait
-  before send: fixed in patch 2. The restart no longer touches a send
-  state under software RTS;
-- a takeover could be run out while a TIOCSRS485 was pending: fixed
-  in patch 2;
-- an RTS work queued before a change to hardware RTS can start the
-  delay timer and write the RTS bit afterwards: not changed. The
-  timer then runs the state out by itself. The RTS bit does not reach
-  the pin while the chip times RTS: measured on a MAX14830 at rest,
-  the RTS pin had the same level with the bit set and cleared, for
-  both polarities;
-- the transmit work checks for the send phase once: not changed, see
-  below.
-
-Both carry Cc stable. On 7.3.y they apply as they are, after patches
-1, 2 and 4 of v4. On 6.18.y patch 1 applies with reduced context
-after patch 2 of v4, and patch 2 on top of it; patches 1 and 4 of v4
-need adapted versions there.
-
-Tested on a MAX14830 behind a single-core i.MX6SX, on v7.4-rc3, with
-all five patches of the series. New for v5, in 40 minutes:
-
-- TIOCSRS485 rewritten continuously while blocks are written, ten
-  minutes, 6758 block pairs and 209000 reconfigures: no block was
-  cut, and no running transmission was put back into its wait;
-- 7636 baud rate changes under traffic, on software RTS and between
-  the two RTS paths: no stall, every byte sent;
-- 3835 rounds of settings changed there and back around a write, with
-  and without a flush, and 1184 breaks: the port came back to rest
-  every time.
-
-The number of rounds in the same time is the same as with v4. The
-change for a pending TIOCSRS485 was not provoked.
-
-The same tests were repeated with these two patches on tty-next
-(c8b3ebc879ac), with the same results and the same number of rounds.
-
-The tests listed in the cover letters of v2 to v4 were run with v4
-and not repeated in full.
-
-The two patches were also checked on the wire, on tty-next: two
-MAX14830 ports on one RS-485 pair, a logic analyser on the pair,
-1200 to 115200 baud, with the delays timed by the chip and by the
-driver. Every byte arrived in both directions, also in blocks of 1000
-and 4096 bytes, no delay was shorter than asked, and with the driver
-timing RTS the pair stayed driven for the whole block. These wire
-tests pass without the two patches as well: they show no regression,
-not the faults.
-
-Known and not changed here; it is in the driver without this series:
-by the code, a TIOCSRS485 or a termios change applied at the very end
-of an envelope can arm the after-send hold while a new write is being
-pushed, and RTS then drops under that write. The tests did not
-provoke it.
-
-Also not changed (sashiko on v3 and v4): the transmit work checks for
-the send phase once, before it copies data. A reconfigure waits for a
-work that is running before it looks at the transmitter, and with
-patch 2 it no longer takes a software envelope out of its send phase.
-What is left is a work that passes the check just before the
-after-send hold is armed. A write that arrives then reopens the
-envelope without releasing RTS, so by the code its data goes out with
-RTS asserted.
-
-Three findings of the v1 review are in code this series does not
-touch and are not addressed here: the length of the batched receive
-read, the CTS change handled without the port lock, and port->status
-written without the port lock.
-
-Tool use: Claude Code (Anthropic) was used throughout. It drafted the
-code and the commit messages, wrote the test scripts and the hardware
-test plans, and analysed the function traces. I decided the approach
-of each fix, reviewed every change against the code, and ran the
-hardware tests. The code and the messages are mine to defend.
-
-Signed-off-by: Tapio Reijonen <tapio.reijonen@vaisala.com>
+Fixes: ed51a86b787f ("wifi: rtw88: Enable receiving control frames in monitor mode")
+Cc: stable@vger.kernel.org # 7.3.x: a8429ce158ef: wifi: rtw88: restore channel when leaving idle in monitor mode
+Signed-off-by: Jeremy Fareau <jeremy.fareau@gmail.com>
 ---
-Changes in v5:
-- Patches 1, 2 and 4 of v4 are applied and left out; patch 3 is now
-  patch 1 and patch 5 is now patch 2
-- Patch 2: a send state under software RTS is not put back into the
-  wait before send after a reconfigure (sashiko on v4)
-- Patch 2: a taken-over envelope is not run out while a TIOCSRS485 is
-  pending (sashiko on v4)
-- Patch 2: commit message and the comment above max310x_adopt_hw_tx()
-  shortened, no change in what they say
-- Patch 1: one sentence added to the commit message, no code change
-- Link to v4: https://lore.kernel.org/r/20261217-max310x-tx-fixes-v4-0-5b2d46970586@vaisala.com
+Hello,
 
-Changes in v4:
-- Patch 5: drop a wait state left behind when the port goes back to
-  hardware RTS (sashiko on v3, reproduced on hardware)
-- Patch 5: read the queue before the chip FIFO and under the port
-  lock when a transmission is taken over (sashiko on v3, two points)
-- Patch 5: a restarted takeover does not pass through the idle state
-  (sashiko on v3)
-- Patch 5: restart a takeover at the end of a break (sashiko on v3)
-- Patch 5: wait for a running transmit work before a transmission is
-  taken over (sashiko on v3)
-- Patches 1 to 4 unchanged
-- Link to v3: https://lore.kernel.org/r/20261216-max310x-tx-fixes-v3-0-a4fd07b5a38c@vaisala.com
+Thank you for your feedback, here is v3 of the patch, updated
+according to your comments.
 
-Changes in v3:
-- Patch 2: a pending XON/XOFF character keeps the envelope open
-- Patch 3: an XON/XOFF character is held until the send phase, like
-  data (sashiko on v2)
-- Patch 4: new subject, one comment reworded
-- New patch 5: queued data is not marked as sending during a
-  reconfigure (sashiko on v2, two points)
-- Patches 2 to 5: Cc stable added
-- Shorter commit messages
-- Link to v2: https://lore.kernel.org/r/20261117-max310x-tx-fixes-v2-0-b395126fd23d@vaisala.com
+v3:
+- Write 0xffff only when the monitor asked for control frames: a monitor
+  created without the "control" flag no longer receives them (Luka).
+- Remember FIF_CONTROL in a driver flag, RTW_FLAG_FIF_CONTROL, set in
+  configure_filter() and checked in config() together with
+  IEEE80211_CONF_MONITOR (Ping-Ke).
+- With two monitors, removing the one with the control flag now goes
+  back to the normal filter, which answers my question on v2.
+- Still no second copy of REG_RXFLTMAP1: bf.c remains its only writer.
+- Rebased onto rtw-next (f5a117028015).
 
-Changes in v2:
-- New patch 4: end the RTS envelope when a flush leaves nothing to
-  send (found by the sashiko review of v1, reproduced on hardware)
-- Patches 1 to 3 unchanged
-- Link to v1: https://lore.kernel.org/r/20261116-max310x-tx-fixes-v1-0-61c01f180911@vaisala.com
+v2:
+- Drop the channel patch (fixed by a8429ce158ef), write the register
+  from config() on IEEE80211_CONF_CHANGE_MONITOR, drop rxfltmap1_cur.
 
----
-Tapio Reijonen (2):
-      serial: max310x: hold TX data until the software RTS send phase
-      serial: max310x: do not mark queued data as sending during a reconfigure
+Testing (v3): RTL8814AU and RTL8812AU (USB), v7.0 with ed51a86b787f and
+a8429ce158ef backported. Monitor with "control otherbss": after a
+down/up cycle REG_RXFLTMAP1 stays at 0xffff and both cards receive
+control frames. Monitor with "otherbss" only: 0x0400, no control
+frames. Two monitors, the one with "control" removed: 0x0400. Station
+associated, monitor added then removed: 0x0400 -> 0xffff -> 0x0400.
+82 checks passed, details:
+https://github.com/jeremyfa55/rtw88-monitor-fixes/blob/main/bench-2026-12-20/RESULTS.md
+Not tested: PCI, SDIO, lockdep, and beamforming (config_bfee is NULL
+on 8814A and 8812A, so bf.c never runs on these chips).
 
- drivers/tty/serial/max310x.c | 135 +++++++++++++++++++++++++++++++++----------
- 1 file changed, 105 insertions(+), 30 deletions(-)
----
-base-commit: c8b3ebc879ac946457c9c316eec02c249f79c07d
-change-id: 20261112-max310x-tx-fixes-eba3803195ae
+The diagnosis and the code were written with the help of an AI coding
+assistant. The measurements were taken on real hardware.
 
-Best regards,
+v2: https://lore.kernel.org/linux-wireless/20261221064618.29704-1-jeremy.fareau@gmail.com/
+v1: https://lore.kernel.org/linux-wireless/20261007091225.413-1-jeremy.fareau@gmail.com/
+
+ drivers/net/wireless/realtek/rtw88/mac80211.c | 19 +++++++++++++++++++
+ drivers/net/wireless/realtek/rtw88/main.h     |  1 +
+ 2 files changed, 20 insertions(+)
+
+diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
+index 0349fc5bc5cd..4f80557865fa 100644
+--- a/drivers/net/wireless/realtek/rtw88/mac80211.c
++++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
+@@ -110,6 +110,19 @@ static int rtw_ops_config(struct ieee80211_hw *hw, int radio_idx, u32 changed)
+ 		}
+ 	}
+ 
++	/* power_on() resets REG_RXFLTMAP1, and mac80211 skips
++	 * configure_filter() when the filter flags are unchanged, so
++	 * restore the control frame filter here.
++	 */
++	if (changed & IEEE80211_CONF_CHANGE_MONITOR &&
++	    test_bit(RTW_FLAG_POWERON, rtwdev->flags)) {
++		if (hw->conf.flags & IEEE80211_CONF_MONITOR &&
++		    test_bit(RTW_FLAG_FIF_CONTROL, rtwdev->flags))
++			rtw_write16(rtwdev, REG_RXFLTMAP1, 0xffff);
++		else
++			rtw_write16(rtwdev, REG_RXFLTMAP1, rtwdev->hal.rxfltmap1);
++	}
++
+ 	if ((changed & IEEE80211_CONF_CHANGE_IDLE) &&
+ 	    (hw->conf.flags & IEEE80211_CONF_IDLE) &&
+ 	    !test_bit(RTW_FLAG_SCANNING, rtwdev->flags))
+@@ -310,6 +323,12 @@ static void rtw_ops_configure_filter(struct ieee80211_hw *hw,
+ 
+ 	rtw_leave_lps_deep(rtwdev);
+ 
++	/* rtw_ops_config() needs it to tell whether control frames are
++	 * wanted, after the chip has been powered on again
++	 */
++	assign_bit(RTW_FLAG_FIF_CONTROL, rtwdev->flags,
++		   *new_flags & FIF_CONTROL);
++
+ 	if (changed_flags & FIF_CONTROL) {
+ 		if (*new_flags & FIF_CONTROL)
+ 			rtw_write16(rtwdev, REG_RXFLTMAP1, 0xffff);
+diff --git a/drivers/net/wireless/realtek/rtw88/main.h b/drivers/net/wireless/realtek/rtw88/main.h
+index f10733ddfd76..7d6a03c67493 100644
+--- a/drivers/net/wireless/realtek/rtw88/main.h
++++ b/drivers/net/wireless/realtek/rtw88/main.h
+@@ -379,6 +379,7 @@ enum rtw_flags {
+ 	RTW_FLAG_RESTART_TRIGGERING,
+ 	RTW_FLAG_FORCE_LOWEST_RATE,
+ 	RTW_FLAG_SWITCHING_USB_MODE,
++	RTW_FLAG_FIF_CONTROL,
+ 
+ 	NUM_OF_RTW_FLAGS,
+ };
 -- 
-Tapio Reijonen <tapio.reijonen@vaisala.com>
+2.56.1
 
