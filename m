@@ -1,78 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.245
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797922622;
-	b=Hoc3Rphrc5YhNufLUYgJ70k6RJWVIvU2nwfzANn6z0diKyvjb/EV9WvKlvmu7IdxlFSg
-	 dYX10NDMsFlB29A0bigqzc8jQC2eWU3yojXYD7h8QRQFFo4O46ZoJjayibuhcZfigWUAk
-	 HbJEXUH7co3eyIBW5JIEg5QpWb7sLwzrt6k5raOqMw+984gvoMLPYDQD0qZQzhKZ3BHC8
-	 aA1snZyhhUl2ml3MlDGuc4BwfprA28oWKly8CcSIG/xgsRJAmbszrpYTyiDAL+YcxH34X
-	 vnDE0tykKKQzboTKwUSe0kEF4iwVj6mQYCcQrGDgmPazU84rPrmvYFikNVySYINSHYA==
+	t=1797922749;
+	b=yLPtUYiQC9N0/WvAVBIXcjBcJVQcYskkqvOROMeRDyLlWseRqykRzxuvkLIs1E3BObI4
+	 ljheZ5SrOMR7JIZK9xCAx72lQYKMYK362Mly1KFpj/jxWFAmkM7s0QSP+TwMR9lNH3ig1
+	 YHfBJ1041GcQpRQuRGvDtnIoNUi3EowTUGgV+bEUwAWqvPxpAjjSxxupPeWGMgtZSjYqo
+	 pUgsNogkSIhXltDbkRPaVMvFWtMaxQlN4bzIU9HTU6o2sQqhMw72fsoychkllVnzpkOmI
+	 MKm7A3q/hVlcNfCe0YoDevvfx8xQ1EE9yX1oq+Gf5befcdxsE1U4pIQ4tDMfwbZSXvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797922622;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=WrNDQ/0RbxlPArEcMovnGWUX0jZo/K50P7aTxMgILlI=;
-	b=zUJt82fqpp4kwLuYLJUBaS5N8QRZhrr7njB1+G0bgU/+nSCPMw9f1yrmxXRcxWvckGf4
-	 FtojokKrl0PO2XDb0uAf673VBVutAzw3jZ0BJ7u7/vg91O8PmxicyG64GLrwlvGnUUggd
-	 OPCvxCNk/nCJpgBHp/udWdm40BvHF5SP2eQS5ggK0FYVF1L8b4zoTu0JXrTzJBUuLr23e
-	 ZOKybciBE+IG2JMR2sK7CU2Ah4HBtqnPjWygW0MXlCCHVCAtt0fp/jNawI5KRuS8k5Nse
-	 kkTmVWgLfK6iMVB3fcRbpbFaLh6QS1RF9xzWeHZvrmCSTANdtkZP0leMEurZd9JHKHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797922749;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Developer-Key:X-Developer-Signature:X-Mailer:Message-ID:Subject:
+	 From:To:Cc:Content-Type;
+	bh=VSTyUcHQxu3SMYnrKWNaWlcUbRbTz3o0mK49X7JUC48=;
+	b=WsgvgG6AH5ijcXlhbM1doENbVrPDCE4L+qT1r+DKJC2sn4Nihui5O51goRWM/IDuX05i
+	 ZXzThViwTpIEDAvj7zxrU77fcK1gnAW0BVU6PHddU3cj5M6+YSlo8Uue42O7k+w9lRfUQ
+	 JAUjD/4bXjDV/igOdpqryHThPkB80QdbmG6oCC3hZS+VfYEV960nrDu7qmrrd06E5LVU1
+	 5XiCDun6Zfj6zFyzrR81FkfK4TdS2E+FSswLC+f+6nz0RSg/IjHikcdYQOv6gElIsy2u8
+	 T9a5eZLl9xQxP83RvUZUz+IN1Wclez8qBmPLPM/95e720QxP2kxXkAbiL7zs9ZX0Rug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="rryt3di/";
-	arc=none smtp.remote-ip=203.205.221.245
-Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rdbabiera.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dmv1Xf0l;
+	arc=none smtp.remote-ip=209.85.214.198
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1109E606A31A;
-	Tue, 22 Dec 2026 06:56:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1109E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87F22606A68C
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 06:59:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87F22606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rdbabiera.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=rryt3di/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797922612; bh=WrNDQ/0RbxlPArEcMovnGWUX0jZo/K50P7aTxMgILlI=;
-	h=From:To:Cc:Subject:Date;
-	b=rryt3di/SF3igQdlQ7zJLTrMNMC2WMxx43lfvtY9oX4jxMxsDPoKqtURZcp6wYZTT
-	 17iV4U25NN4acCaNdOpnl/h+D0u5F8oOy08ycS6uTXVdW4xzgzNYns7+r7ql9j6Kwj
-	 cgvBLn3GL5nwwFxK7CY3q3BLfx6f4m0aVmHA1pdg=
-Received: from tom-RLEFG-XX.. ([219.143.23.94])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id E31B06B2; Tue, 22 Dec 2026 14:56:49 +0800
-X-QQ-mid: xmsmtpt1797922609te3d4hhag
-Message-ID: <tencent_AC1AB2DD6441651A3BCC3FE70422381A4608@qq.com>
-X-QQ-XMAILINFO: OVFdYp27KdlJL/PxbpW93z1qd+UadhSQ6dxJ7gqJKv0g0YOUt+c203IEcA9QE5
-	 MnxaT65o+y4KUYvwm/vDUvxhupEfyo9LpSCdpYMtebK7wqjye9v5MWxmzN5XoSVccJUVFle50XTC
-	 Xtt7IR9tT48GG7Az3K1bi/E5TXVDSEolQ4mfICL2ReV1BQKCsrItrdMlQp4D842UT8R5njbLYYzt
-	 K0fR2ugN9ekEjZBfWifLIBtAVU5bwrFgUT1oB17twalWFGL+zbl0HBKu2sng01Fk3qPxICddLW0Z
-	 5RRdHGANDmhkj/FrXWHfMvFUvoJE9Dxv1JrdMz4sJK1umiucXTj9/vwOixP5/m3zXISopnL1Wjc4
-	 2lQyqg6XIB5+LQlsFpdqMaFUsTB6gMFRtCXRXJStWUyqZmz2YT1RjxJe/6W5PI/h22513cpzx5NY
-	 Mm8knfkdfPqoPPtMVW0vM+8IO/BxsmzkwRg80ZM45akIYcPfe3W/OIM7zpcvuM/1y+xoo2UxAdHb
-	 b9wRgezCQXa432M+mxFUNtpfC2eVyQjfrAD9T14wQ4GbP2E55z+nY4QBCAB7htGv/Y+ULmH/ej9N
-	 JSblBiWvHz0eZBKkGIpeL/TnOxziF9W9zYDKZpkbZHXc8Pa1OgH0ioQlHOyyLeeT6SF8PZHxkvZC
-	 gieeiEJZKxjdEm4gsFq7JgUWvyuKFfK5asvgLBxY3MZOK/iWP+stRu4OSY1GfHxxN+O0jhdSBqp0
-	 y5KnR2BCUrYRZyy/iuIrt/zEYr9cMhs6XDQdUZwGhWtHCq4H7EyUC4xHAJNpTS+n4ECQ5ZcYP4xe
-	 z1Hh9iX5T2v3PVbgpG2oN5ozea6prETVWyYZ/0QbidLZOPgDq/Z2EY2c2EI2hAPGLeBMIXn7uLAX
-	 BmaRJW650kkJ7MN8ThnNX13XHxBIzYUZCIgUpdThQRV437DJHRYjuuOsByfneDSDm4hiGj0mnEoz
-	 qeWjISHB8CHmAxhkCV4PnuzO/3DGWAZk6anBN0WGS1SK4uW551BhCZuXDKskpb38rfS4t5JBF6eE
-	 m4OWBnSkBbSzaKHgB00HlgHEgQ8Ad94KHD7ZIvD0LOgtYxzeL9QPz+onl2M2JDISPind1hlofzWo
-	 y7JE3to2f/kQQCB69p649LtDWT6gFavORHFtFi2josuSMern4jLcuFUlkXprVwC66REFAji6QlXh
-	 h5+rJzK0eGaEUJeIrsqrXChygW
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Dave Tian <3474749622@qq.com>
-To: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>
-Cc: Mark Brown <broonie@kernel.org>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Dave Tian <3474749622@qq.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ALSA: usb-audio: us144mkii: Verify interface 0 driver on probe
-Date: Tue, 22 Dec 2026 14:56:36 +0800
-X-OQ-MSGID: <20261222065636.217132-1-3474749622@qq.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dmv1Xf0l
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f53522770cso4880105ad.0
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 22:59:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797922748; x=1798527548; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VSTyUcHQxu3SMYnrKWNaWlcUbRbTz3o0mK49X7JUC48=;
+        b=dmv1Xf0lXhDDVxz0evS5XvsTgyFzX3lYNUP8Lys9KGUnN/XJNFraqCFN/aLSyYTjYX
+         oRagPB3RG3cU7PGxOIEnvjeA9OYD0j7PZZmtp2dgBqJXq8Ny8XL/WqY8OWlcUfbwf4nb
+         hiAzcuruGH158utYmwHNmc5UaDDgkx5syysG528SQFYeRy5NvlxbghcaRv2HuLeykDw0
+         nO6svYZowgXbT4pOt3TNRz++M/GMxFuCaPTz+gRstPJSiFLvo0tP6dybzPTIsU2jpbRN
+         OtM0GEy+gt91R2wtuJLgMg5PSW/K9XBJK6EG6bAigm14X2fLpMPjK3qrANROILPOYGBV
+         SDLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797922748; x=1798527548;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VSTyUcHQxu3SMYnrKWNaWlcUbRbTz3o0mK49X7JUC48=;
+        b=RSQbZaEc+KvisxmblpKUYh42tPBUkl5YlRGxTU45XudDsxvzCxLRrj4znZLICovdme
+         hcEkIPUPstPB/NEyjvLkVudLaAnOoCTUHKLWMdVvQF/3rLOQQJe6P3dV7dGFm8ij3FbZ
+         5MQKoDh+7Xn9eneUnfQAN8gE0DcblND1HAMJ3NAJU+0aMgLe0Fc8dc9hjWP29W0y4MPc
+         NqtXhEojRYTRsUtfSgXDMId0z59u+g6HaGeF/SP5CtoIZJInvfzZl7IZN3Z/gZlqbqLO
+         4z1Ye26smEd1rY0eO15AJMIwIO1EUzMJDiExiEmehgPGeOOMxQSGssW7ndQPFDwtSk2w
+         P+7g==
+X-Forwarded-Encrypted: i=1; AL+hErF5HzHB0A5KlJAMHvUbJRlWIS4yo60i/UbFrZWG5MoxNLxQQa6SpD+ijllgm4c81Ddv5Aj86IQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEulFocYdiF7pH00qeE6Oc4ubaA/FFoz+oTGLmL3Es2yDZAbGYy
+	Jx9097VSI5LwKwNomLOcxHk/1iNDK8Pn2VpQKVMRP51lTTFSjgJYHilZZc6uNlzKXOqno/H9Ix+
+	sMwnzV1vG6J1ipHhbrg==
+X-Received: from plei20.prod.google.com ([2002:a17:902:e494:b0:2f7:4961:94c8])
+ (user=rdbabiera job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:902:fc85:b0:2f7:13f8:9017 with SMTP id d9443c01a7336-2f772373accmr11354505ad.56.1797922747664;
+ Mon, 21 Dec 2026 22:59:07 -0800 (PST)
+Date: Tue, 22 Dec 2026 06:59:05 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,81 +76,169 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Developer-Key: i=rdbabiera@google.com; a=openpgp; fpr=0B74D21BCA57BD40083A73A0DB00FC8CD80B20A1
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5433; i=rdbabiera@google.com;
+ h=from:subject; bh=9rmHfgakuwI+pJXF8732O6b6IkCZMu11mvC7ei4N/Ck=;
+ b=owGbwMvMwCV2m+FPzw1uhYWMp9WSGLK15HfI6swQs/mv3P4nen3EjoM213Xzji7/luOw/uK0G
+ jmetRXiHaUsDGJcDLJiiizcJZekT4XvdeCwKl4AM4eVCWQIAxenAExk0wVGhtcXF1ctOqeg/HPy
+ 1z9RF5V2/Dm8d2e9duvUpHleHac7pKMY/mn2fOdge952UWrD8xlJfP+r1Aqy1DTjPfgev+c57vg gkAUA
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261222065904.3533035-2-rdbabiera@google.com>
+Subject: [PATCH v2] usb: typec: tcpm: stop VDM state machine and skip CC
+ updates on detach
+From: RD Babiera <rdbabiera@google.com>
+To: badhri@google.com, heikki.krogerus@linux.intel.com, 
+	gregkh@linuxfoundation.org
+Cc: kyletso@google.com, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, RD Babiera <rdbabiera@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-In tascam_probe(), when probing interface 1, the driver looks up
-interface 0 via usb_ifnum_to_if() and fetches its private data with
-usb_get_intfdata(intf_zero) without verifying that interface 0 is
-actually bound to tascam_alsa_driver.
+tcpm_reset_port() does not cancel vdm_state_machine_timer, clear VDM
+state, or reset port->pwr_role. If a Source port detaches with the timer
+armed, it can fire after DRP toggling restarts and reach
+tcpm_ams_finish(). With a stale TYPEC_SOURCE role, that sets static Rp
+and disables DRP while TCPM stays in TOGGLING, blocking detection of
+source-only chargers until a sink attaches or the system reboots.
+Incoming and local Hard Resets likewise leave the VDM timer and state
+active, allowing stale VDM work to clobber port->ams or CC during
+recovery.
 
-If interface 0 was bound to another driver (for example, snd-usb-audio
-with a struct snd_usb_audio * as intfdata), tascam_probe() treats that
-pointer as struct tascam_card * and writes tascam->iface1 = intf,
-corrupting chip->card (at the same offset in struct snd_usb_audio) with
-a struct usb_interface pointer. On disconnect, usb_audio_disconnect()
-passes this corrupted pointer to snd_card_disconnect(), triggering a
-spinlock bad magic error and a KASAN slab-out-of-bounds read:
+Add tcpm_reset_vdm_state_machine() to cancel the timer and clear VDM
+state in tcpm_reset_port(), _tcpm_pd_hard_reset(), and HARD_RESET_START.
+Gate vdm_run_state_machine() on port->attached and
+tcpm_can_send_vdm(port->state) on entry and after tcpm_pd_transmit()
+drops and reacquires port->lock, and skip source CC updates in
+tcpm_ams_finish() when detached.
 
-  BUG: spinlock bad magic on CPU#2, kworker/2:1/28689
-  BUG: KASAN: slab-out-of-bounds in spin_bug+0x17d/0x1d0
-  Read of size 4 at addr ffff8880167e1920 by task kworker/2:1/28689
-  Call Trace:
-   spin_bug+0x17d/0x1d0
-   do_raw_spin_lock+0x1f7/0x270
-   snd_card_disconnect.part.0+0x24/0x540
-   usb_audio_disconnect+0x1e3/0x2a0
-   usb_unbind_interface+0x197/0x860
-
-Fix this by verifying that intf_zero->dev.driver matches
-&tascam_alsa_driver.driver and that its intfdata is non-NULL before
-storing it on interface 1.
-
-Fixes: dee1bcf28a3d ("ALSA: usb-audio: Add initial driver for TASCAM US-144MKII")
+Fixes: 0908c5aca31e ("usb: typec: tcpm: AMS and Collision Avoidance")
+Fixes: f1fbd950b59b ("usb: typec: tcpm: Fix wrong handling for Not_Supported in VDM AMS")
 Cc: stable@vger.kernel.org
-Signed-off-by: Dave Tian <3474749622@qq.com>
+Signed-off-by: RD Babiera <rdbabiera@google.com>
+Reviewed-by: Badhri Jagan Sridharan <badhri@google.com>
 ---
- sound/usb/usx2y/us144mkii.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+Changes since v1:
+* Shortened commit message
+---
+ drivers/usb/typec/tcpm/tcpm.c | 59 +++++++++++++++++++++--------------
+ 1 file changed, 36 insertions(+), 23 deletions(-)
 
-This issue was found via Intel PT coverage-guided Syzkaller fuzzing.
-The fix and this changelog were drafted with an AI coding assistant; I
-reviewed the analysis and code change before sending. Compile-tested
-only (sound/usb/usx2y/us144mkii.o).
-
-diff --git a/sound/usb/usx2y/us144mkii.c b/sound/usb/usx2y/us144mkii.c
-index 58ef23146..36f94bdc3 100644
---- a/sound/usb/usx2y/us144mkii.c
-+++ b/sound/usb/usx2y/us144mkii.c
-@@ -29,6 +29,8 @@ static char *id[SNDRV_CARDS] = SNDRV_DEFAULT_STR;
- static bool enable[SNDRV_CARDS] = { 1, [1 ...(SNDRV_CARDS - 1)] = 0 };
- static int dev_idx;
+diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
+index d839695f6f34..9bac681eb34a 100644
+--- a/drivers/usb/typec/tcpm/tcpm.c
++++ b/drivers/usb/typec/tcpm/tcpm.c
+@@ -1122,13 +1122,15 @@ static void tcpm_ams_finish(struct tcpm_port *port)
+ {
+ 	tcpm_log(port, "AMS %s finished", tcpm_ams_str[port->ams]);
  
-+static struct usb_driver tascam_alsa_driver;
-+
- static int tascam_probe(struct usb_interface *intf,
- 			const struct usb_device_id *usb_id);
- static void tascam_disconnect(struct usb_interface *intf);
-@@ -422,13 +424,14 @@ static int tascam_probe(struct usb_interface *intf,
- 	if (intf->cur_altsetting->desc.bInterfaceNumber == 1) {
- 		struct usb_interface *intf_zero = usb_ifnum_to_if(dev, 0);
- 
--		if (!intf_zero)
-+		if (!intf_zero ||
-+		    intf_zero->dev.driver != &tascam_alsa_driver.driver)
- 			return -ENODEV;
- 		tascam = usb_get_intfdata(intf_zero);
--		if (tascam) {
--			usb_set_intfdata(intf, tascam);
--			tascam->iface1 = intf;
--		}
-+		if (!tascam)
-+			return -ENODEV;
-+		usb_set_intfdata(intf, tascam);
-+		tascam->iface1 = intf;
- 		return 0; /* Let the core handle this interface */
+-	if (port->pd_capable && port->pwr_role == TYPEC_SOURCE) {
+-		if (port->negotiated_rev >= PD_REV30)
+-			tcpm_set_cc(port, SINK_TX_OK);
+-		else
+-			tcpm_set_cc(port, SINK_TX_NG);
+-	} else if (port->pwr_role == TYPEC_SOURCE) {
+-		tcpm_set_cc(port, tcpm_rp_cc(port));
++	if (port->attached && port->pwr_role == TYPEC_SOURCE) {
++		if (port->pd_capable) {
++			if (port->negotiated_rev >= PD_REV30)
++				tcpm_set_cc(port, SINK_TX_OK);
++			else
++				tcpm_set_cc(port, SINK_TX_NG);
++		} else {
++			tcpm_set_cc(port, tcpm_rp_cc(port));
++		}
  	}
  
+ 	port->in_ams = false;
+@@ -1763,6 +1765,17 @@ static void mod_vdm_delayed_work(struct tcpm_port *port, unsigned int delay_ms)
+ 	}
+ }
+ 
++static void tcpm_reset_vdm_state_machine(struct tcpm_port *port)
++{
++	hrtimer_cancel(&port->vdm_state_machine_timer);
++	port->vdm_state = VDM_STATE_DONE;
++	port->vdm_retries = 0;
++	port->vdo_data[0] = 0;
++	port->vdo_count = 0;
++	port->vdo_retry = 0;
++	port->vdm_sm_running = false;
++}
++
+ static void mod_enable_frs_delayed_work(struct tcpm_port *port, unsigned int delay_ms)
+ {
+ 	if (delay_ms) {
+@@ -2981,23 +2994,15 @@ static void vdm_run_state_machine(struct tcpm_port *port)
+ 	u32 vdo_hdr = port->vdo_data[0];
+ 	u32 response[8] = { };
+ 
++	/* Only run VDM state machine if attached and in a VDM-eligible state */
++	if (!port->attached || !tcpm_can_send_vdm(port->state)) {
++		if (port->vdm_state > VDM_STATE_DONE)
++			port->vdm_state = VDM_STATE_ERR_BUSY;
++		return;
++	}
++
+ 	switch (port->vdm_state) {
+ 	case VDM_STATE_READY:
+-		/* Only transmit VDM if attached */
+-		if (!port->attached) {
+-			port->vdm_state = VDM_STATE_ERR_BUSY;
+-			break;
+-		}
+-
+-		/*
+-		 * if there's traffic or we're not in PDO ready state don't send
+-		 * a VDM.
+-		 */
+-		if (!tcpm_can_send_vdm(port->state)) {
+-			port->vdm_sm_running = false;
+-			break;
+-		}
+-
+ 		/* TODO: AMS operation for Unstructured VDM */
+ 		if (PD_VDO_SVDM(vdo_hdr) && PD_VDO_CMDT(vdo_hdr) == CMDT_INIT) {
+ 			switch (PD_VDO_CMD(vdo_hdr)) {
+@@ -3137,6 +3142,12 @@ static void vdm_run_state_machine(struct tcpm_port *port)
+ 		for (i = 0; i < port->vdo_count; i++)
+ 			msg.payload[i] = cpu_to_le32(port->vdo_data[i]);
+ 		res = tcpm_pd_transmit(port, port->tx_sop_type, &msg);
++		if (!port->attached || !tcpm_can_send_vdm(port->state) ||
++		    port->vdm_state != VDM_STATE_SEND_MESSAGE) {
++			if (port->vdm_state == VDM_STATE_SEND_MESSAGE)
++				port->vdm_state = VDM_STATE_ERR_BUSY;
++			break;
++		}
+ 		if (res < 0) {
+ 			port->vdm_state = VDM_STATE_ERR_SEND;
+ 		} else {
+@@ -5190,7 +5201,7 @@ static void tcpm_reset_port(struct tcpm_port *port)
+ 	tcpm_enable_auto_vbus_discharge(port, false);
+ 	port->in_ams = false;
+ 	port->ams = NONE_AMS;
+-	port->vdm_sm_running = false;
++	tcpm_reset_vdm_state_machine(port);
+ 	tcpm_update_vdm_discovery_state(port, VDM_DISCOVERY_UNKNOWN);
+ 	mod_vdm_discovery_cancel_delayed_work(port);
+ 	tcpm_unregister_altmodes(port);
+@@ -6118,6 +6129,7 @@ static void run_state_machine(struct tcpm_port *port)
+ 			port->tcpc->enable_frs(port->tcpc, false);
+ 		port->hard_reset_count++;
+ 		port->tcpc->set_pd_rx(port->tcpc, false);
++		tcpm_reset_vdm_state_machine(port);
+ 		tcpm_unregister_altmodes(port);
+ 		port->nr_sink_caps = 0;
+ 		tcpm_update_vdm_discovery_state(port, VDM_DISCOVERY_UNKNOWN);
+@@ -7115,6 +7127,7 @@ static void _tcpm_pd_hard_reset(struct tcpm_port *port)
+ 		break;
+ 	}
+ 
++	tcpm_reset_vdm_state_machine(port);
+ 	if (port->ams != NONE_AMS)
+ 		port->ams = NONE_AMS;
+ 	if (port->hard_reset_count < PD_N_HARD_RESET_COUNT)
+
+base-commit: 190437dbf86ed6ae20b8d57d45f9c559c49abfe9
 -- 
-2.34.1
+2.98.0.rc2.307.g244b56dba8-goog
 
