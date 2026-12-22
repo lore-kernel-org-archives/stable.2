@@ -1,53 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797978458;
-	b=J/VqeINBS0CidcBg7t7gEp2VBHZd6Pm9t28P3I9wVeCD5TeHJE0qQ4GN5m4mICen9oW5
-	 OkR3JQRQ/Xxwg5f339yC5IjIy1OXdFnT0wveKwcfgrT8TVsA2LRtYDaFQgfiWjpNzAgA3
-	 7Rqed0gfMEx35yc/hYle6xzxo71MxI7SvXMYHQdtLpZhfnNUvSgq6N4pxhGiHEYnzYvHy
-	 TKh+WlIJ81F/VOmxIy/Bf8CidOWn0UpRG7irHYu2mUWKUkk2ljPJBA1SIeqg3+NUP9Jo0
-	 BoRtk8oMy6hTMWw4DRQ1CV0U9v21nrb6LybnphX+vWIjpof2q60HYHuwdG/9+ZFbDPQ==
+	t=1797978606;
+	b=ln7UewVXxIwwEJZlDv4SJ0qN9XFr2hJHgq9Y51vXGXadmZxdECrSNSJRtbKCr4VyEOkH
+	 +2LTYEwUoIcDhOiIFxMuQMOGiQn9nr4nDYTvWxcOWblYN1d2aGxqdIHpjs41TJZW4jYMo
+	 UQYPZNvZ1ulbgSKJgWy/CF09AOJzjUX+tN0/bo0JQobeQInZFLSn+tRYXBxZSytLCOVxz
+	 EgFj3q43DgthUZOul75iFJQp7hby8Iu2k7eOdrvTL0zhMqXA8IB2RYtY+ZZH+K6xe8+n5
+	 pVcAELAVaPDrPYi1Zxlb5F2Fyft45jAanuf6eN9sWRvc4v3zG/LbD23fR8UTSLU/ddQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797978458;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iDqcrh+/5PlL2Ta5lfGB6EcOIr6YeKEmqbudU760j+Q=;
-	b=1HfqMmTYAmjFiy5WVxQcv0BZx1jQMjKEf+eQ6t26aot7XYlntvjWzhOnQ2PE+UHXq6bl
-	 rVpfSSQTWdPrxTSciGwGWPwhnn6JfASobVeEXasLKLUMpA3t4ZIPiOn81R9xWIMgZGPOc
-	 i/Lj9nub5z7VOmUSDaGserKlTelwNI6JzLhv2uzfpH8UJAFr5skbTa/WickFw96qFfiny
-	 8y7oZPJns6reNWZa/4HQmAtE1uzXcOFpXOgzFKKDD6WLzLB+Y+WmU34r+bnDz8LO6Gi58
-	 XhnShx8LGwW5SLrW5M/003wqUKa3Bx1rEXYKG+IiyWKkjXP4KKoveovrwtzaP/LuJnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797978606;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=G7QDxDGJSjuY1SOFfwzaz8gUTnvomIch3Xed+PbCIN4=;
+	b=uM30RZ8RO/0UX17NE2mof+VfAwvmI1SzvpMSJsgnp7RHZKmH56w7Cj9rEoURKnPIEy3E
+	 XMYaqm050elhEVMhgmACAIOLgSFw1FOfg4rxickIq5U4839CHRpUvSQCRsyijvPOZo/oZ
+	 FC3SzAQYfqdnH/knKPo6fBtMiXu4+N6C4dBSgF24UYinMNOmPENSFPwTx6lqhc6oWRN/E
+	 N5kzsQ7OQDhvz7dV3VLSxMfyIA4sLGCjN0hx16ZPKCUtuTuAZwDZhG9nSnkafNDMq0rx2
+	 GUk5rsqpVUsBf99oD89V1LGI8NSD5quvW02OLUm+30OePTp9Uxv69zq9/D9kwdb0JIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eY5k9BkX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHGegSne;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 03C29606A31A;
-	Tue, 22 Dec 2026 22:27:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E060606A334;
+	Tue, 22 Dec 2026 22:30:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eY5k9BkX
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 162491F000D9;
-	Tue, 22 Dec 2026 22:27:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHGegSne
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6E401F000DA;
+	Tue, 22 Dec 2026 22:30:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797978457;
-	bh=iDqcrh+/5PlL2Ta5lfGB6EcOIr6YeKEmqbudU760j+Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eY5k9BkXDYUgIkAqwAjCT3PhA45Jtk0mL3B5p9dA7FPdFjOcVLdzMgZa/mEHAkAMc
-	 Uqof8F+zilEZGh94wJucC/iUFEvf3t8+u6sPPYCAuQqZzZTXZnmHd9dfFulEMJkY+Q
-	 I93CiefBvcau98YKaAxQTlGtJeEYFHtzA80silydzSZioRz3vmyvRSQLyg9jeJhWfP
-	 NbuInyimuPCMxHGcoxDQ60LlO89UEOu4QaRyHIXLhAQv8eN/PpJ9J0v87x2tSm7wU0
-	 Ig4paucgopjCHGOgnDPvQ45JJuPPUzyuIVuYKd0Z8Q1XA4S2DJY4+GT2HRqVCSxVQL
-	 4OsmhYT+gdHjw==
-Date: Wed, 23 Dec 2026 00:27:34 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: l1za0.sec@gmail.com
-Cc: peterhuewe@gmx.de, jgg@ziepe.ca, ae878000@gmail.com, mhun512@gmail.com,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Subject: Re: [PATCH] tpm: nuvoton: balance IRQ disable after a raced interrupt
-Message-ID: <ayr5VmdfX23zpobN@kernel.org>
-References: <20261219081937.720847-1-l1za0.sec@gmail.com>
+	s=k20260515; t=1797978605;
+	bh=G7QDxDGJSjuY1SOFfwzaz8gUTnvomIch3Xed+PbCIN4=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=cHGegSnebKExqGxW0WRoxVU2Dd4gg3kYt04YmavEt+coYzZ+wgyspngkvZZRzOJUk
+	 wHrfq1h+rg2PZ63MSSRnxYfWu1Cv7FeI4DwnKksFFEEFyZjZ4xlGk/4lsLJi6dNrS7
+	 eOdc+ocE5+xRAv+6DtrPFfRz+AlIq248c/Z9RJ0aDNzhWF8ozrk6nOnNYdMZgo5Z2s
+	 sZOEa5dXaJf9+j4SYYTiK1OeZ+qPrDjA0SU8g5cBsuhYW1id8bD7tRUNckP7yoQhYr
+	 rMpD32kTl47YEaRuVOO8qLMExW1tgpumKAQuwMbnhEMTlHBMx+rrVk7lBwCacyUnjt
+	 oDfIBmvFJSZoQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACB903808236;
+	Tue, 22 Dec 2026 22:30:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,59 +53,50 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261219081937.720847-1-l1za0.sec@gmail.com>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v3] net/sched: sch_frag: keep the fragment state off
+ the
+ per-CPU lock
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179797860425.1319001.13221610550179095731.git-patchwork-notify@kernel.org>
+Date: Tue, 22 Dec 2026 22:30:04 +0000
+References: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
+In-Reply-To: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
+To: Jamal Hadi Salim <jhs@mojatatu.com>
+Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ rostedt@goodmis.org, linux-rt-devel@lists.linux.dev, stable@vger.kernel.org,
+ victor@mojatatu.com, sashiko-bot@kernel.org
 
-On Sat, Dec 19, 2026 at 04:19:37PM +0800, l1za0.sec@gmail.com wrote:
-> From: Haocheng Yu <l1za0.sec@gmail.com>
+Hello:
+
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Mon, 14 Dec 2026 12:33:14 -0500 you wrote:
+> This is a followup of commit 975b5b067f52 ("ipv6: sr: restore network
+> header before routing and forwarding") as reported by Sashiko. That change
+> fixed the negative L2 length that could reach sch_fragment(); this patch
+> addresses a separate pre-existing bug in the same fragment path.
 > 
-> An interrupt can arrive after the wait expires but before disable_irq().
-> The handler also disables the IRQ, leaving its disable depth at two.
-> After synchronizing with the handler, detect this race and balance the
-> extra disable so future commands can enable interrupts.
+> The issue:
+> sch_fragment() stores the per-packet fragment state in one per-CPU
+> sch_frag_data and protects it with a per-CPU local_lock_nested_bh() held
+> across ip_do_fragment()/ip6_fragment(). Their sch_frag_xmit() callback
+> calls data->xmit(), which is dev_queue_xmit() for a cascaded act_mirred
+> redirect and can re-enter TC egress on the same CPU:
 > 
-> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-> Fixes: 705c4ed06433 ("tpm: tpm_i2c_nuvoton: disable IRQ on wait timeout")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+> [...]
 
-I checked this through in detail because your resource manager change
-was unconsidered.
+Here is the summary with links:
+  - [net,v3] net/sched: sch_frag: keep the fragment state off the per-CPU lock
+    https://git.kernel.org/netdev/net/c/11329569f37b
 
-I think this holds but this would help:
-
-  Caller                       IRQ                    IRQ depth
-
-  enable_irq()                                        0
-  Wait expires                                        0
-                               priv->intrs++          0
-                               disable_irq_nosync()   1
-  disable_irq()                                       2
-  enable_irq()                                        1
-
-Also, check that I got it right at first. Did not spend enormous
-amount of time so mistakes are possible.
-
-> ---
-> diff --git a/drivers/char/tpm/tpm_i2c_nuvoton.c b/drivers/char/tpm/tpm_i2c_nuvoton.c
-> --- a/drivers/char/tpm/tpm_i2c_nuvoton.c
-> +++ b/drivers/char/tpm/tpm_i2c_nuvoton.c
-> @@ -184,6 +184,10 @@
->  			return 0;
->  
->  		disable_irq(priv->irq);
-> +		if (priv->intrs != cur_intrs) {
-> +			enable_irq(priv->irq);
-> +			return 0;
-> +		}
->  		if (rc < 0)
->  			return rc;
->  	} else {
-> 
-> base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
-> -- 
-> 2.43.0
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
-Br, Jarkko
