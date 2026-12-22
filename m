@@ -1,61 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797941355;
-	b=M6pT+6mtLRzMsPbkQDPqrr8l9Z3taMHjgLCxb5W4OE4AOgYiqs2mhr6z3MsBZFvXNnma
-	 ntYMomlo6loB8eTDFacsNdeVJRZlgVKaK745WOKTK3NEfx250CQKDW9OpRZmy+1G7utuU
-	 YB+alX/MJp49QAzc84Gjkh0+r40EuvUinwZcsjO3wtkYmm2pggOHWRL8hKYI6vEc1eS9x
-	 i7cgCYiZua1z2c069epMO+6kC90QZkZF2CGNLGxFcQ5TnTlvT2BW9l4KHbxhOE4+OBTjo
-	 N/N8EqcEeX6rbUcwJK88HcznVanJ/Vd3LYPOle7gEQkLd6EK+Qb9iJ+nilRandybUSA==
+	t=1797941730;
+	b=anuPcAFkLK2ahfY88yuoXqusBqLI5rTRcqbKvY228+/gMT5rokmlqY+SV9CApppch8W5
+	 /Sle9yuyTv4qz+6SmmgZKFCgdPQJbOhd/qN6l0Og9amlyB8cQFsY6KY5FtpMNrA8kbLRO
+	 HLAqvVGa17efe8IMpDBhOnwtO23h7udUwNGC5jcHkCxqqtCVmrIjRILoeP2TTP+LVstyc
+	 eoIG9TJSIwyYMU3S1PUzsGg3knVGNwp7u3O08XBIefqxHk/D+jdMELy8y/GWznHQvvQaf
+	 FoXld1o5bBwm3jZ44ddTdE2W7zQeYh3PCWpeGZyYYWpeaDF5aUv4JanAxWz1/7sQpBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797941355;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=q+2qfJD79lQaCNSiCcUaVtB53OR+MeoaDJ3RmAFQxeg=;
-	b=nUg7J23WmsuW43nm3k0eC0nZBTLa2FqroMvwd65JGkMsrNpvaTbMOL69NR6eoF3CsrIN
-	 //N2a4tnZilX1lthTnWAXxzz8HustoZ4tdHmyZjq7tHzz2hu2DdkmhOYY8PFulZ8LFs77
-	 M/v8TlU5iwO9MWRNVMGHosUDqQ8uSN60xmMl2CnPERMlSg+a5l3DdcPcdzjQzGdWzHqHT
-	 W2hASCBoYfi5gkFYBCfZdVgP72aJ0Jh24PU4gSy1v52RQtYYSkrxsdonDWZgUeREOTg6x
-	 BhNvcMDn0L7IPnxfyVyWVFk+8Lt6lhGN7bjc/7CLqAwF4D0z95Kzv8sdUKNuarNrnrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797941730;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9Uci0DSm+thB6Cd0rYFrtHFdve868oeUlLCq0UPoW9A=;
+	b=dh1ClOx03/p2IcCJS9eygGJvPBM1Vp49IP9WyjtN+4Uq+c90U14odhod5QJTewjSQBqX
+	 5uev82MYKtx6VYkXnzbtsoz7imz8L94N3VxEyLpcxLMHY41weSmT91ZB/26hW+SxMlf9A
+	 8ocL6tuPMMhN4d48xwjTb5p1c21onaMk0H/EUCVweqv2SV1Qzhlc2peCdyMOvRRhGL9+l
+	 vrXPlzWa5qGBA1sSD6sq37RUm8QgobVYsa1acX8Bv+LqNQ+fwFA8M3PSOvCy77ovIcMYo
+	 yl54cF7rjzIOVfkc5o96RERLMydmpYU+QNjGYcoFXmP+/1rxMtl2B6d+nDYT5Xl1opw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUVslapp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=googlemail.com;
+	spf=pass smtp.mailfrom=googlemail.com;
+	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b="x/J+Vj1q";
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65555606A689;
-	Tue, 22 Dec 2026 12:09:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4BA606A333
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 12:15:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A4BA606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUVslapp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34B691F000DC;
-	Tue, 22 Dec 2026 12:09:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797941355;
-	bh=q+2qfJD79lQaCNSiCcUaVtB53OR+MeoaDJ3RmAFQxeg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=aUVslappmRHPQRsckLONArS70NnLDPmMasAbA5mmnkDe91Y2D0Z0ECHQX5A1gSYa4
-	 LSNfTyRvdYUBEaE6FXdQWheog8D2qZh7NltjRaGY1ny7gzyElPWDTQxqICDnVMj51I
-	 HZgPvd3q1of00goSz54yU81Mp4kqVTWSXiZx9Gw/K6VOwRtrp9UExBTBXRg3932vEg
-	 zPNsaKVWV7EpvIHx33xflJPycgRJNpGBESpmM4X+5UWdYnm5vKe9QTvoiX3f2ztrbq
-	 hsxNFPyhamXlLHJysSO3TyR67hB35D7RjUsvNQwbPB0WJ8TBuA2aKbZrSlxx8kmcCZ
-	 UdsquDT5zN6Cg==
-Subject: Re: [PATCH v3 net] net/sched: cls_flow: pin file with get_file_active
- before reading f_cred
-From: netdev-bot+sashiko@kernel.org
-To: tristmd@gmail.com
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, brauner@kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- tristan@talencesecurity.com
-Date: Tue, 22 Dec 2026 12:09:13 +0000
-Message-ID: <179794135370.3133.15088519853826572418@kernel.org>
-In-Reply-To: <20261219010612.580663-1-tristmd@gmail.com>
-References: <20261219010612.580663-1-tristmd@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=x/J+Vj1q
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ecce8cff9aso456877f8f.1
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 04:15:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=googlemail.com; s=20260707; t=1797941728; x=1798546528; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9Uci0DSm+thB6Cd0rYFrtHFdve868oeUlLCq0UPoW9A=;
+        b=x/J+Vj1q2iMEYZF5U/2P/Lw6mDMmycUvp4pLgNsfDtKyle+ZUkJs/3GkvCui245ji4
+         qgUQtCjfHAQMNvtc8o5K5GiQLQvfcaiHDXE4eZ6uocR6UVWooh/FxkUESrHNrxsVobLy
+         wkYO7qNmpvf/JF4qZFjZRwh79xDHHIMofYq8BrRC1DLtbyaxFvcNHqZm3T2U/6kFslYZ
+         S5q7GZ7tQWP0TXWmlw/UcCc7d7ML3VIpl6BhEelhepxoN+w0uRxgAjKb86tEfTxLLztt
+         CL9bV8l8aWBl+F9jPx8TedpkMf+uEvI/leJnxM89YBRG6gmmbFtcJLJilxmPLpZqUQkE
+         LEJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797941728; x=1798546528;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9Uci0DSm+thB6Cd0rYFrtHFdve868oeUlLCq0UPoW9A=;
+        b=HRrae3tq3U4IOxg1w8FZDNIwk8XAMdI9DY4u5UnPzGrEnmfPTLNLA27FI1fk9fR8Pa
+         +28wEOs2Y+KqoZZQlsfoGPL96J7ZQoOsjtNSFQ4Iqfqc/iHD+16aD4GrvzrZPHkw5tCP
+         azJgQOLCYiTGwZxg9Kjwws5NDW+XUderc/UyyxQU40VFbvVnHQyCHmk+Q0NVHOSq2k3Q
+         9113CJs+wtISkQOzMOonL3YrGSHId5eVXxfOKWI/WOd3oo92ljFztSKgeomvIfiKmxIy
+         8vR7hEwbPkrX4l4MDCu2gTknAuIFx2v425ALrbmuZ02gLf4Njd7hzYJDC9OqEzqitBZP
+         GhJQ==
+X-Forwarded-Encrypted: i=1; AL+hErEVDHDQIKe7Vqgm9PS1AqTCKaqGtkOWTNCxRhkNGq8jXtjdjnN76KODnctgFLChGkD+TYkw/cY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHG1tCvx0p244iykBAWwS1TqglrrWtvxm6XT+GETFgJzvCj7qAZ
+	ijbRcsCL2AbNit5mFUlE+XJWKvWhygMlGvPCajJD+KjJkHTTBkW+Iy0=
+X-Gm-Gg: AZFdTZdSvZIArIzHjZ1nJjzJ2k6n2AXlBP6IcxWrOI5iqZ77H19GqLqFUecNjcN30eK
+	vTYIu3ss5diAbpj0rcSQ1jYCPcEx60F+ybyUk+lvB9ootCOlFT81HrYejf5J68hMtb98YTCSUCE
+	DdF0vSYREv2VkZ0i4ofs+IRERF39FhcdWrbLuwRxaNNCr4qcN35/1stuMgYN9Nf2Fkv1U7t2iAT
+	uxh03DaK+hGHS62oQ7cnjhoOgf7wkGtXdUfzJZ3qws9RQlHB+voHQeO0jPc8zjte0QrWgdIymbe
+	Lk+C8hBvULFvoYHAX7MpWoP+tZJ5Gq5+CFfOAuTmrmVxDyAZh0BuBoGMyJWF8p97ySagRfR+pXI
+	pRJKbJ0U1hZGNq1ffebyNtiNV0Yw9W368UTcH5sY8w0TsNPbcT2OPZHDkHBOIXrMYxo0gXFOpdo
+	WOaAIzuMDRYz/5Q7fcalEPkxYgGdgBNJTCrNv3xcB8E+8tvaA+T1Z0aqBKKYBKZLuqfe+tJL2V3
+	uXRLw4Dv8/3VlVaTkTpUnfvwplHVYA7oqdElnuPnb7MvUngIUEkFaQvevB4iWvuwzx3pJGsVsS9
+	47zenAWZLyUonHyD+4pxxJ4idgpPvqVNB2+iNJU3i02b3o3lCHxvQYcODletZhcgKDgfKrvSuKs
+	cyif2hNxMGY5mNyGu0ho14uGd
+X-Received: by 2002:a05:6000:2c04:b0:4ef:f799:cea2 with SMTP id ffacd0b85a97d-4f00e1e5afcmr3037560f8f.46.1797941728019;
+        Tue, 22 Dec 2026 04:15:28 -0800 (PST)
+Received: from [192.168.1.3] (p5b2b4a5a.dip0.t-ipconnect.de. [91.43.74.90])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efae474099sm17025729f8f.1.2026.12.22.04.15.27
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 04:15:27 -0800 (PST)
+Message-ID: <c6e5ee1b-7a72-432a-a9ca-fe9c05b1b31b@googlemail.com>
+Date: Tue, 22 Dec 2026 13:15:27 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,154 +93,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH 6.18 000/336] 6.18.71-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261221155103.306125005@linuxfoundation.org>
+Content-Language: de-DE
+From: Peter Schneider <pschneider1968@googlemail.com>
+In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Am 21.12.2026 um 16:49 schrieb Greg Kroah-Hartman:
+> This is the start of the stable review cycle for the 6.18.71 release.
+> There are 336 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Builds, boots and works on my 2-socket Ivy Bridge Xeon E5-2697v2 server. No dmesg oddities or regressions found.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Tested-by: Peter Schneider <pschneider1968@googlemail.com>
 
-- [Medium] flow_get_skuid() and flow_get_skgid() in net/sched/cls_flow.c
-  now take a short-lived file reference (get_file_active() then fput())…
-- [Low] flow_get_skuid() and flow_get_skgid() previously did only plain
-  loads.
-- [Low] The patch adds #include <linux/fs.h> to net/sched/cls_flow.c for
-  get_file_active(), declared at include/linux/fs.h:1317.
 
---
-
-net/sched: cls_flow: pin file with get_file_active before reading f_cred
-
-This commit changes flow_get_skuid() and flow_get_skgid() in two ways. They
-now take a READ_ONCE() snapshot of sk->sk_socket, and they pin the socket
-file with get_file_active() before reading f_cred, dropping it with fput()
-afterwards. This addresses a possible stale credential read since the file
-slab became SLAB_TYPESAFE_BY_RCU.
-
-> diff --git a/net/sched/cls_flow.c b/net/sched/cls_flow.c
-> index 2ef449706638b..6ff6f2064b35f 100644
-> --- a/net/sched/cls_flow.c
-> +++ b/net/sched/cls_flow.c
-> @@ -17,6 +17,7 @@
->  #include <linux/ipv6.h>
->  #include <linux/if_vlan.h>
->  #include <linux/slab.h>
-> +#include <linux/fs.h>
-
-[Severity: Low]
-This isn't a bug, but linux/fs.h is added for get_file_active(). The new
-code also calls fput(), which is declared in include/linux/file.h, and that
-header isn't included directly. It builds today only through indirect
-includes.
-
-Should linux/file.h be included here as well?
-
->  #include <linux/module.h>
->  #include <net/inet_sock.h>
->  
-> @@ -208,10 +209,21 @@ static u32 flow_get_rtclassid(const struct sk_buff *skb)
->  static u32 flow_get_skuid(const struct sk_buff *skb)
->  {
->  	struct sock *sk = skb_to_full_sk(skb);
-> +	struct socket *sock;
-> +	struct file *filp;
->  
-> -	if (sk && sk->sk_socket && sk->sk_socket->file) {
-> -		kuid_t skuid = sk->sk_socket->file->f_cred->fsuid;
-> +	if (!sk)
-> +		return 0;
-> +
-> +	sock = READ_ONCE(sk->sk_socket);
-> +	if (!sock)
-> +		return 0;
-> +
-> +	filp = get_file_active(&sock->file);
-
-[Severity: Low]
-This isn't a bug, but the old code here did only plain loads. Every
-classified packet now does two atomic RMWs on file->f_ref:
-
-  get_file_active()->__get_file_rcu()->file_ref_get()
-  fput()->file_ref_put()->atomic_long_dec_return()
-
-A filter keyed on both skuid and skgid pays for two get/put pairs per
-packet.
-
-When several CPUs transmit for the same socket, the f_ref cacheline would
-bounce between them. It would also contend with fdget()/fput() from the
-owning process's own threads.
-
-The commit message doesn't mention this fast-path cost. A lockless check
-would avoid writing shared memory on every packet: read f_cred under RCU,
-then re-check sock->file after a read barrier.
-
-> +	if (filp) {
-> +		kuid_t skuid = filp->f_cred->fsuid;
->  
-> +		fput(filp);
-
-[Severity: Medium]
-Can this fput() end up dropping the final reference on the socket file?
-
-flow_classify() runs with BH disabled. It uses rcu_dereference_bh(tp->root)
-and is reached from __dev_queue_xmit() or softirq. The problem case is when
-the owning task's close() runs between get_file_active() and this fput():
-
-CPU0                              CPU1 (BH disabled)
-                                  flow_get_skuid()
-                                    get_file_active(&sock->file)
-close(fd)
-  fput()
-    file_ref_put() /* not last */
-                                    fput(filp)
-                                      file_ref_put() /* last */
-                                      __fput_deferred()
-
-Because in_interrupt() is true, __fput_deferred() skips task_work and
-instead does:
-
-	if (llist_add(&file->f_llist, &delayed_fput_list))
-		schedule_delayed_work(&delayed_fput_work, 1);
-
-The whole release chain
-__fput()->sock_close()->__sock_release()->ops->release() then runs in the
-shared delayed_fput kworker, not in the closing task. close() returns to
-userspace before the socket is released, and its address and port stay
-bound until the work runs.
-
-Take a TCP socket with SO_LINGER: inet_release() passes sk_lingertime to
-tcp_close(). Wouldn't tcp_close()->sk_stream_wait_close() then sleep inside
-the delayed_fput worker, where no signal can interrupt it, and hold up
-every other deferred fput behind it?
-
-The same thing can happen inside __get_file_rcu(). On a pointer mismatch it
-calls fput() on a recycled, unrelated file from BH context:
-
-	if (file == file_reloaded_cmp)
-		return file_reloaded;
-
-	fput(file);
-	return ERR_PTR(-EAGAIN);
-
-That put could be the final one for someone else's file.
-
-The previous lockless read never took a file reference, so it could never
-become the final fput. Would a lockless approach work here instead? For
-example, read f_cred under RCU, then re-check that sock->file is unchanged
-after an smp_rmb().
-
-The same question applies to the fput() in flow_get_skgid().
-
->  		return from_kuid(&init_user_ns, skuid);
->  	}
->  	return 0;
-
-[ ... ]
+Beste Grüße,
+Peter Schneider
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219010612.580663-1-tristmd%40gmail.com
+Climb the mountain not to plant your flag, but to embrace the challenge,
+enjoy the air and behold the view. Climb it so you can see the world,
+not so the world can see you.                    -- David McCullough Jr.
+
+OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
+Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
+https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
+https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
