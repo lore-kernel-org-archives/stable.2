@@ -1,66 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.229
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797978902;
-	b=miUwe12kBsG/Z3HwWqLrYl7LURLi/Fh6sDJ9Hw2i88MqsyISDs1hm+Id3NRyFTv+aHYG
-	 n8GooVM62A02c5oNNs1lL68y7EW+hjcoZVONiU269jV63OyCn8syoOfEQnpTlYIJZ5rI5
-	 f+uJchFjUwMZJK3WZW6a7excdEJOACzWJz9JM2suTIcPElCwRxh+EIsC5amrTjtMrt6BJ
-	 lhny6m21spV659BKU54LLcGDXQQ5wupuVzeexhRAV5iJbnfz2E2TtYRQSH8DQPmmyXKt/
-	 nBxmiZSRDgjeerN5a1No/azj1aoXlILVgpzTwGfUOijdpoteDqcKH1mKeR7nNrn28/g==
+	t=1797979552;
+	b=YxYCt0LtTIzAFQ1KLCut2SPGYdZH98lwx3DQhMCIfkmNuNiy3dBrpZN+M73rK7BIFtzI
+	 v+N7kePu0xmGa7Q+5GAhUbJP8HT42zDsz8LdHqv3Vd+Ly9Xkw6chcR4LtfgcaRP2wPWpu
+	 0oKzXWGal0WH+fq3NtJ5c7id1s9bySB7l4krNzWI0i4Gs0A//qQmf4loV8NNMYmpJjEJA
+	 KvE7N9VVBoWMxwtKzvz91jlK4PZtnxTveIm+sYnmHRxKt3D7AeqxjNukgM0JNCrsUqZ0U
+	 SiHmAQ790UkwaQSTfEsIgXR0XdaGf234Kv7GI2KaWDzB538YIkNI9OV7GJwTxIoPUhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797978902;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=JICLOX+HQIe5CKbgQQNUIstu1YuiXxLr2Ayiif2Ae6w=;
-	b=lKC/w7Si9G0DbHsjg1ZGoYnzP8vj1lwAJbxiGZ+n7brkpPKv25+Tq76nbc2drrIyHqaL
-	 /vlRnFuJAypZPBx8VyiIq2PAkFtBL/nOolgzMMAsMOnvwjCnk89jLuJ16+r1JqPSdfX4z
-	 AyG2NWXXm3/FafdMXsQBF89OsasO2l7q91+3c7/GMI1WByACT0HT/dSfjHwpg3rqiJ2w5
-	 Ffdf9gmLs7cO8ipKt2BqRzlky9ZCb7OAgoTqog1qgPuX8wOKUvdFs171c/6XjOT8nzTYt
-	 E1TEhPQQCOIAX99nCRm1n6K2hYAbkbV3CMIBEe9Dqrs3sRf8DA0ooUg2PNEvYktT8HQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797979552;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=ALMANNXvrrszYoJkFq/ZL1XzfBKzkcGNcicnTTr+eSw=;
+	b=gaaFTkZ4mlRktg4fNT+U5cbaTpSr/HGRYZKFzOz5DPY8jFtcToqSwy2qVdzEJXbnYzpd
+	 EZ7BXBsDJdYYzo1HiYYRGAxC65aJe7iCMcv2kmZ8IAKvCKxUWj1I3hAZ5KHYq+5LsqAFM
+	 XbzVXanxUVhTwBKL44ldiGhxrO7lAzPlg49MZljJgo/c/qtiWf+lqTwHuug/iSDy4TSU5
+	 t1ZUjffjxXCDZBjDZbfhXPIYfAgWSmvRkDibK1GoL/VDiTBfMhQM2g6Gss91iWzfu+oST
+	 58h3tm/omg2wgW+pDZzSWIPMLnFDs4/SQUE4oboapLT6pX0Nd/Yzd7CTAvmXlrdhHCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=ioUqpsHJ;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LwQuTkMu;
+	arc=none smtp.remote-ip=95.215.58.229
+Received: from mta1.migadu.com (out-229.mta1.migadu.com [95.215.58.229])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8BF606A31A
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 22:35:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C8BF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B4A606A31A
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 22:45:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92B4A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=ioUqpsHJ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:From:Reply-To; bh=JICLOX+HQIe5CKbgQQNUIstu1YuiXxLr2Ayiif2Ae6w=;
-	t=1797978901; x=2113338901; b=ioUqpsHJE53XrTgsaSaOYhFIuO+n+QVbu4df6P3BQ1hM1GU
-	1SCTbBBzt1aEMr/36vAUQ4UHfFLjULmb6V3FerrWYW4c+tbrA8fqJoHYj1QR3pilhoPHy/AAQNARF
-	/AH98JYDPUsc39Ru139yt+CpPi6okJ2fkMjTdHoPJOWdC+Q3r9HXjXaK5bHMezX6NkC2Q55ROv51G
-	rgrHv5EVo+LSOwBCXACilwE52TYK+nrNnneh60RLCcqVApi9s2ueJdhPelhf1cmu/lLDLu6RC0Ntg
-	/Unt2nt4bPqHaI77NglgWwodXMGUcojrRDWQRspao0nya42Ypdn8wnOGjvP44UiQ==;
-Received: from d209-89-236-181.abhsia.telus.net ([209.89.236.181] helo=atmagalia.internal)
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <siqueira@igalia.com>)
-	id 1xg8RY-00000009HO5-2xTq;
-	Tue, 22 Dec 2026 23:34:53 +0100
-From: Rodrigo Siqueira <siqueira@igalia.com>
-To: Harry Wentland <harry.wentland@amd.com>,
-	Leo Li <sunpeng.li@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Alex Hung <alex.hung@amd.com>
-Cc: amd-gfx@lists.freedesktop.org,
-	kernel-dev@igalia.com,
-	Daniel Wheeler <daniel.wheeler@amd.com>,
-	Melissa Wen <mwen@igalia.com>,
-	Rodrigo Siqueira <siqueira@igalia.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/amd/display: Only apply a new CRTC regamma in a stream update
-Date: Tue, 22 Dec 2026 16:32:55 -0600
-Message-ID: <20261222223422.1295414-1-siqueira@igalia.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LwQuTkMu
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=s9PDJbPF+5vxM6nKmDAR3KCYOyaggprtM6YPxapHtNM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797979548; v=1; x=1798584348;
+ b=LwQuTkMu9Ab77mf7Kl99hYwN7Upc0SbJ4ozOZSTzjWXxt6stcZ7V/dExmM7cobsPy0appbeb
+ ZdDSvxUdzoMilsUonHpEtCC0nDStsFtSpqjeGnhYcjtk6WgcGaUbv+UKr7vMGN69jyvrzMWgeCC
+ plrQ15d0hnSzm/DT+VPjbvrI=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 29aa1532de5f653e;
+	Tue, 22 Dec 2026 22:45:39 +0000
+X-Mizu-Trace-ID: 29aa1532de5f653e
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 22 Dec 2026 14:45:34 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Barry Song <baohua@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, Mel Gorman <mgorman@suse.de>, 
+	Jan Kara <jack@suse.cz>, Pedro Falcato <pfalcato@suse.de>, 
+	Meta kernel team <kernel-team@meta.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	syzbot+ec89757901b5d5e98965@syzkaller.appspotmail.com, stable@vger.kernel.org
+Subject: Re: [PATCH] mm/vmscan: skip buffer_heads highmem promotion for
+ DMA/DMA32 requests
+Message-ID: <ayr9LwPl7UTWHBwa@linux.dev>
+References: <20261222204612.2401034-1-shakeel.butt@linux.dev>
+ <CAGsJ_4xppTVmxUo-0CsAO+1CsP_drhsNWCS9CA+AiaFcwBDA8g@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,125 +69,130 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAGsJ_4xppTVmxUo-0CsAO+1CsP_drhsNWCS9CA+AiaFcwBDA8g@mail.gmail.com>
 
-With Gamescope on DCN321/DCN401 driving a 4K DP display at 120Hz or
-240Hz, a white flash appears for a few frames when the cursor is hidden.
-While the cursor is visible, Gamescope composes on the GPU and outputs
-content already encoded in PQ. When the cursor is hidden, it switches to
-direct scanout, so the display must now apply the PQ regamma itself.
-This transition changes the CRTC regamma without a modeset.
+On Wed, Dec 23, 2026 at 06:08:34AM +0800, Barry Song wrote:
+> On Wed, Dec 23, 2026 at 4:49 AM Shakeel Butt <shakeel.butt@linux.dev> wrote:
+> >
+> > syzbot reported a VM_BUG_ON() in gfp_zone(), called from shrink_zones():
+> >
+> >   kernel BUG at ./include/linux/gfp.h:137!
+> >   RIP: 0010:shrink_zones mm/vmscan.c:6665 [inline]
+> >   RIP: 0010:do_try_to_free_pages+0xf31/0x1500 mm/vmscan.c:6770
+> >   Call Trace:
+> >    try_to_free_pages+0x2a0/0x740
+> >    __alloc_frozen_pages_noprof+0x1057/0x31e0
+> >    alloc_pages_exact_nid_noprof+0x32/0xe0
+> >    __dma_direct_alloc_pages.isra.0+0x34e/0x510
+> >    dma_alloc_attrs+0x1b9/0x3e0
+> >    comedi_isadma_alloc+0x331/0x620
+> >    pcl816_attach+0x909/0xb30
+> >
+> > When buffer_heads_over_limit is set, shrink_zones() adds __GFP_HIGHMEM
+> > to sc->gfp_mask and recomputes sc->reclaim_idx with gfp_zone(). This
+> > is for 32-bit HIGHMEM systems, where highmem page cache can pin
+> > buffer_heads in lowmem. But direct reclaim keeps the zone bits of the
+> > allocation, and __GFP_HIGHMEM cannot be combined with __GFP_DMA or
+> > __GFP_DMA32. Both combinations are in GFP_ZONE_BAD. So on
+> > CONFIG_DEBUG_VM kernels, any GFP_DMA or GFP_DMA32 allocation that
+> > enters direct reclaim while the flag is set hits the VM_BUG_ON(). Here
+> > the caller is comedi_isadma_alloc(), which sets a 24-bit DMA mask, so
+> > dma-direct allocates with GFP_DMA. The mask passed to the page
+> > allocator is valid: prepare_alloc_pages() and try_to_free_pages() pass
+> > it to gfp_zone() earlier without a problem.
+> >
+> > Without CONFIG_DEBUG_VM there is no crash, but gfp_zone() returns zone
+> > 0 for a bad combination, which is ZONE_DMA on x86_64 and arm64. So
+> > while buffer_heads_over_limit is set, direct reclaim for GFP_DMA32
+> > requests skips ZONE_DMA32 and only scans ZONE_DMA. The allocator skips
+> > the OOM killer for such requests, so they rely on kswapd and may fail.
+> >
+> > Skip the promotion when the request has __GFP_DMA or __GFP_DMA32. Such
+> > requests cannot use highmem anyway. Other lowmem requests are still
+> > promoted. kswapd is not affected, because balance_pgdat() raises
+> > reclaim_idx directly.
+> >
+> > The bug dates back to v3.4. Commit 6b4f7799c6a5 ("mm: vmscan: invoke
+> > slab shrinkers from shrink_zone()") hid it in v3.19, and
+> > commit 7bf52fb891b6 ("mm: vmscan: reclaim highmem zone if buffer_heads
+> > is over limit") brought it back in v4.6. All maintained stable trees
+> > have it.
+> >
+> > Tested in a VM on next-20261221 (x86_64, ZONE_DMA and ZONE_DMA32). A
+> > test module filled ZONE_DMA (or ZONE_DMA32), set buffer_heads_over_limit
+> > to 1, and called dma_alloc_coherent() for 4 pages on a platform device
+> > with a 24-bit (or 32-bit) mask:
+> >
+> >  - CONFIG_DEBUG_VM=y: without this patch both cases hit the same BUG,
+> >    with zone index 0x3 (DMA) or 0x6 (DMA32). With it, neither does.
+> >
+> >  - CONFIG_DEBUG_VM=n, 32-bit mask, 1.3 GB of inactive file cache in
+> >    ZONE_DMA32: without this patch direct reclaim ran with
+> >    reclaim_idx=0 and scanned no LRU pages. With it, reclaim_idx was 1
+> >    and 82 pages were scanned.
+> >
+> > The module set the flag directly instead of creating buffer_heads, and
+> > comedi was not used.
+> >
+> > Reported-by: syzbot+ec89757901b5d5e98965@syzkaller.appspotmail.com
+> > Closes: https://lore.kernel.org/all/6b2aaf04.730ae3bf.1c51ce.0029.GAE@google.com/
+> > Fixes: cc715d99e529 ("mm: vmscan: forcibly scan highmem if there are too many buffer_heads pinning highmem")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+> > ---
+> >  mm/vmscan.c | 8 ++++++--
+> >  1 file changed, 6 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/mm/vmscan.c b/mm/vmscan.c
+> > index bd966d911f04..9db6f2fb93fd 100644
+> > --- a/mm/vmscan.c
+> > +++ b/mm/vmscan.c
+> > @@ -7112,10 +7112,14 @@ static void shrink_zones(struct zonelist *zonelist, struct scan_control *sc)
+> >         /*
+> >          * If the number of buffer_heads in the machine exceeds the maximum
+> >          * allowed level, force direct reclaim to scan the highmem zone as
+> > -        * highmem pages could be pinning lowmem pages storing buffer_heads
+> > +        * highmem pages could be pinning lowmem pages storing buffer_heads.
+> > +        * Leave requests for ZONE_DMA or ZONE_DMA32 alone: they cannot use
+> > +        * highmem, and __GFP_HIGHMEM combined with __GFP_DMA or __GFP_DMA32
+> > +        * is not a valid zone modifier combination for gfp_zone().
+> >          */
+> >         orig_mask = sc->gfp_mask;
+> > -       if (buffer_heads_over_limit) {
+> > +       if (buffer_heads_over_limit &&
+> > +           !(sc->gfp_mask & (__GFP_DMA | __GFP_DMA32))) {
+> >                 sc->gfp_mask |= __GFP_HIGHMEM;
+> >                 sc->reclaim_idx = gfp_zone(sc->gfp_mask);
+> >         }
+> 
+> 
+> Hi Shakeel,
+> 
+> The intention of the original commit is to reclaim page cache in
+> highmem to free buffer heads in lowmem, right?
+> 
+> I'm wondering whether we should preserve that behavior, rather
+> than skipping the promotion.
+> 
+> How about the following?
+> 
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index 300d822c407f..2edbb304e330 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -6921,6 +6921,7 @@ static void shrink_zones(struct zonelist
+> *zonelist, struct scan_control *sc)
+>          */
+>         orig_mask = sc->gfp_mask;
+>         if (buffer_heads_over_limit) {
+> +               sc->gfp_mask &= ~(__GFP_DMA32 | __GFP_DMA);
+>                 sc->gfp_mask |= __GFP_HIGHMEM;
+>                 sc->reclaim_idx = gfp_zone(sc->gfp_mask);
+>         }
 
-Without a modeset, the old and new CRTC states share the same
-dc_stream_state. However, amdgpu_dm_atomic_setup_commit() writes the new
-output TF directly into that shared stream before commit_tail runs, so
-the stream carries the new regamma while the old planes are still in
-use.
-
-To address the issue where the stream is shared with the old state,
-build the output TF in a buffer owned by the new dm_crtc_state and pass
-it to DC through a new dc_stream_update field, out_tf_update, so DC
-applies it with the new CRTC state. This modification avoids the double
-PQ regamma and addresses the white flash issue.
-
-Cc: stable@vger.kernel.org
-Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/4877
-Signed-off-by: Rodrigo Siqueira <siqueira@igalia.com>
----
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c  | 18 ++++++++++++++++++
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h  |  8 ++++++++
- .../amd/display/amdgpu_dm/amdgpu_dm_color.c    |  2 ++
- .../drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c |  2 ++
- 4 files changed, 30 insertions(+)
-
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 83eb5a7a15c6..9055e6317213 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -4379,6 +4379,7 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_commit *state,
- 			bundle->stream_update.output_csc_transform =
- 				&acrtc_state->stream->csc_color_matrix;
- 			bundle->stream_update.out_transfer_func =
-+				acrtc_state->out_tf_update ? acrtc_state->out_tf_update :
- 				&acrtc_state->stream->out_transfer_func;
- 			bundle->stream_update.lut3d_func =
- 				(struct dc_3dlut *) acrtc_state->stream->lut3d_func;
-@@ -5371,6 +5372,23 @@ STATIC_IFN_KUNIT int amdgpu_dm_atomic_setup_commit(struct drm_atomic_commit *sta
- 		    (dm_new_crtc_state->base.color_mgmt_changed ||
- 		     dm_old_crtc_state->regamma_tf != dm_new_crtc_state->regamma_tf ||
- 		     drm_atomic_crtc_needs_modeset(new_crtc_state))) {
-+			/*
-+			 * The old and new CRTC streams share the same DC
-+			 * stream; therefore, we should preserve the TF in this
-+			 * scenario; otherwise, we risk having the wrong TF for
-+			 * a couple of frames.
-+			 */
-+			if (dm_new_crtc_state->stream == dm_old_crtc_state->stream) {
-+				struct dc_transfer_func *out_tf;
-+
-+				out_tf = kvzalloc_obj(*out_tf);
-+				if (!out_tf)
-+					return -ENOMEM;
-+
-+				*out_tf = dm_new_crtc_state->stream->out_transfer_func;
-+				dm_new_crtc_state->out_tf_update = out_tf;
-+			}
-+
- 			ret = amdgpu_dm_update_crtc_color_mgmt(dm_new_crtc_state);
- 			if (ret) {
- 				drm_dbg_atomic(state->dev, "Failed to update color state\n");
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-index b17bc1bfc45a..fede4eae54b0 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-@@ -1146,6 +1146,14 @@ struct dm_crtc_state {
- 	 */
- 	enum amdgpu_transfer_function regamma_tf;
- 
-+	/**
-+	 * @out_tf_update:
-+	 *
-+	 * Keep track of the TF that is used in the commit setup when the new
-+	 * and old states share the same DC stream.
-+	 */
-+	struct dc_transfer_func *out_tf_update;
-+
- 	enum amdgpu_dm_cursor_mode cursor_mode;
- };
- 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_color.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_color.c
-index e09a8a686ec9..d5f35ddad325 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_color.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_color.c
-@@ -1308,6 +1308,8 @@ int amdgpu_dm_check_crtc_color_mgmt(struct dm_crtc_state *crtc,
- 		out_tf = kvzalloc_obj(*out_tf);
- 		if (!out_tf)
- 			return -ENOMEM;
-+	} else if (crtc->out_tf_update) {
-+		out_tf = crtc->out_tf_update;
- 	} else {
- 		out_tf = &stream->out_transfer_func;
- 	}
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c
-index 8d25b034111f..5835463466f6 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c
-@@ -502,6 +502,7 @@ STATIC_IFN_KUNIT void amdgpu_dm_crtc_destroy_state(struct drm_crtc *crtc,
- 	if (cur->stream)
- 		dc_stream_release(cur->stream);
- 
-+	kvfree(cur->out_tf_update);
- 
- 	__drm_atomic_helper_crtc_destroy_state(state);
- 
-@@ -541,6 +542,7 @@ STATIC_IFN_KUNIT struct drm_crtc_state *amdgpu_dm_crtc_duplicate_state(struct dr
- 	state->crc_skip_count = cur->crc_skip_count;
- 	state->mpo_requested = cur->mpo_requested;
- 	state->cursor_mode = cur->cursor_mode;
-+	state->out_tf_update = NULL;
- 	/* TODO Duplicate dc_stream after objects are stream object is flattened */
- 
- 	return &state->base;
--- 
-2.53.0
-
+This is fine too. I know Jan & Pedro were discussing of removing
+buffer_heads_over_limit altogether, so I will wait for them. Maybe they already
+have something removing it, so then this patch will not be needed at all.
