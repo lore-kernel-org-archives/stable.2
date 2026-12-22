@@ -1,96 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797970994;
-	b=EvR8bI5hfE3oMsrYySASNmX42C3gd2k3p7OBKSZPHaut9ccbGmZXXzCtf+vdmFPfrW4v
-	 Wxnzw/hHd+VhlospthXzHF07fhonTTANjBFAgaDhBdLsGyli90RXbW1bJS5ypFW7y7cjp
-	 vGQrPCX+2qbuzfmZ2r5582nyDWjZ9Jhj6RJni2iKNPiVw2e3thqcbukSOupToNDxMOjdO
-	 N4buY/ffCZWD7Gno8GFMYcrVrjIshoagmvc4XOyqWD6Q6CG++9gJ7NGsHdTgwMwGyt9lP
-	 WhXjH2s6w/fBl7jpLZF0mZnNjT8xn4rWtGEmtNevzHKjCo7NllW3oq3800CuMRgDo1g==
+	t=1797971247;
+	b=To4Uyuxce4HiF6eE5q7Be2f+NOIFtEWSuowW/zE/wjTPYT7hny242JwsGVCzCaJJiJqO
+	 EH8MBwLM9/r5V7SfqO5xCDOD8bds7PeOrsUXE+rMFeiUYaF12UtMKEbkoIge/rgt3cKVG
+	 NC7J1RzIahCj9M1lVZkbW+Tzcxj+Zos/95WwmDX1XnypwtKK7p1y0RgAM0ci36KTzs1kV
+	 mXG5ZkePGJLgV/db29B2xTVO/88h2J8GkqUPDDbLWjIReUYvIDoPsv4obuHOjhol6Nnx4
+	 6jsZY+WeWjFy/bxsyCwMgaaZRHRe/iQYu8bL8+uaPhtcIcDqiv1s/znLHbP2Edxa2+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797970994;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2gQceGpa2kQVNSajICiHMjZt2zEHTYdUxNFfjaP2dBs=;
-	b=onFWfIhodfO5Vfqd8aNUlDwmgRx4pMfVmvgxWwL3PU72ghjRhH6W7Jawj+CUzy35B1yT
-	 6Hqbvk4PM6QOnZTD2p7W/vSqfJcHi/hEqBwMEsjqvWsDawKjm7JIdM+/28jRCZ7Q78Hpt
-	 nGn82vUjhDFTr6xW4BRLD3+LtMAeIoZaKoIlC/z5Hzhbwh2kA9yux+4w1kh/vVjrEokvv
-	 jizdst6OMVhFvNpFGMszJAX7hWv3cHPwOetb+CxviDcZnOHOSrydMaJhJnuMuaa7DtJPN
-	 f4kowLkG7H45I6hhEcloEYmtTw/AXK60nyDUL9XWXGam0lw1LyP/rND3Nt/fEdItjEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797971247;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gE/dq8n/urBXDU0tH/pLgxArZjrpClq/CBauSNeoTM8=;
+	b=nAZ+jgNtDvVaUkPxttKWYwmdRS5V1CAF4WHJYI+JKc+fsdofJG4d9rE9wdG1pzL5e5fk
+	 UFLirW7e3fu1KYE54wdzQPDBXd/icpr6w0UnPyW945MauR+eQMeDM5dP51f4SOITjMAbw
+	 sP9HbU2LLGOIXuYbCo6mkL2unYboY6lRKwfYLaKowXrS0UlIQte62al1+wH45lRWpm4md
+	 Yc/z5xjjF2Rd9DmcfUV270Kg0dnvdBuH6JEy1ha7Hpr3SDv6qL2VMPjN0Rc7F0yxVYCwb
+	 56nv38RY0o2JBztLYVVacq+7gX3MKBaPM6tzsQh4gr0wt6AREMxDRwCwpRb0UpIDfiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SuJH68dI;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnmdAq1O;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B747B606A334
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 20:23:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B747B606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 459E6606A31A;
+	Tue, 22 Dec 2026 20:27:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SuJH68dI
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so9089185e9.2
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 12:23:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797970992; x=1798575792; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2gQceGpa2kQVNSajICiHMjZt2zEHTYdUxNFfjaP2dBs=;
-        b=SuJH68dIuARM/C8Weh9e5bIR96jutuQddhhzmnPnJVLhciT0wNb7VHFi0L4tOeqKz+
-         iPFiBsR5S136GFV94FCG4k90bijHqyz9OXwJ3kMIee2BvvQ7Iy9+kEd8yrdYBySCO0kM
-         NrNFibE2DPLT7Og9oQXjKX1J0/NnwOuBWJNICHMBdYnh9EK77tB9uaOGEuTO5BztN3xC
-         3eVp3mjBEWmxsC1UqdVztumOhBlB1+hmc6/fVxXGyaCGlyvpQfMF/ywHdQ4qRCOUOgy7
-         Wmln8190MRsmDxB/k6ost+/vGhL/vICnRcGf2Zrfj7TOhlgTTBpkM2NyaAl7utL2qUat
-         cQsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797970992; x=1798575792;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2gQceGpa2kQVNSajICiHMjZt2zEHTYdUxNFfjaP2dBs=;
-        b=hiqCzi+RDm3/WExkhgxfu3Hmnl9Ms35Jq/KJLZlGdnz2sVs8fBRvW4/7yzzDfmE3CT
-         03BTQ+antNK+0GdxxwBjITzaj8bgRYLt+L6sD3CUOoLYCC0t62DCJGTcbKqC9Uckz493
-         QP+ewh0kvo3DifUWj7ZN4Mnt0GWOuzOvPtR1IjsKTsJ/GpQUQyRd71hTtyv81hAnAQPd
-         2WfnpjPYpGt+kMSnSEWIEepM2JZ6zU5/yntW6c4Itcg6OCzG0Vnsbei5d+UbfYIoSMUv
-         vlN3nVEe9rC2DHviJMsNR5mX8ngPSFyS0H8oDaNiygOeySfF6e2fyrvksFQiA/En8uCM
-         xkUQ==
-X-Forwarded-Encrypted: i=1; AL+hErEIOYCOxW/z0MNyXUW9Lmb+DJMYmhrn85VraEan+K/KH+spYM0VCH/uEbzI86i2VodlTmnT+uM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE3nU4GAwlkSZOqgqiOaLu1aOyKYqm5rDSXSy3UN4cEnVGcGm6T
-	7Q2f+FbDCeqbkSaiZLDoaGhsfY8wr6L4lefrFKHOD9CESMWEmDFvKBN3RUMKZFn1
-X-Gm-Gg: AZFdTZepNBC3lXEfol0bJE7H6gi/1VSU+t0fthGlEZM2m9DnFLwST57UPRpMKR6liog
-	lXlXAY46fEi3+ZSwNFFtHzlN687Ujy0G2YqHUVLN/mxGDO3R77/bW3i62tU2taK6criy4I9zVjH
-	F7nk8NwBYSy5zinO271vawXeB+v2MNiSWLDAkmctlFLKkkpIVdEsjhwldYHxOonO0YO+tca5iYW
-	VtBbyAYOX5sbadl9EgkFSSArTEYpwDsDpnXmchNzdXiAmMFIVCJQr+L/ODblePDRYxesL+H1Qhz
-	koq1kas8QNiWAGUsyrsKOVqBo6md1PMJ1m3Z4R8+RdJa3DrOwKSfkM0WaAkHklWvqwIrhgQ6gfx
-	87VWKAeshlFjQzjP0M4vYRWe/qkLqpyHOgAou/d6lzdz6KslmjV7IIyj4phpxkV87Gc4pfz05Hr
-	Il9Uun5t7EzI3aX1PIBORkcYRxxe7w6iUH31msR2WUPfBHsxaAMsKxuHqF5XFjSb4MaZuftB3Ee
-	e8bE2tkIUBQ/Km1FIyLM0Dev1rupXBTnWBXiVawEW5ssOPLXnewAOzb5ZcISd9Oh6Mg9XclDXjQ
-	v9rE/qwRvBkUwSlDlJZp7rMG7MY8B8bojswzKY4LBC4iLoU/ztXkGghDpSEfq++stUuhc1HtTVJ
-	etyEJQtQkXREY4U7mpB75Q7/68XqdK35MIKdmouWP0bUSqDgr2RNacH2lM+CSuI/ABSwXwFKQsa
-	Q9kGEGZrGaBGob0qzzKDYrc3fmh7Z2HwlAq/FPlqExzMeaBMlSeem8pcMoJLbGJU+5YbY=
-X-Received: by 2002:a05:600c:c107:b0:4bd:c114:f278 with SMTP id 5b1f17b1804b1-4bdcf8a16f6mr50279035e9.17.1797970992009;
-        Tue, 22 Dec 2026 12:23:12 -0800 (PST)
-Received: from localhost.localdomain (90-154-202-172.ip.btc-net.bg. [90.154.202.172])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0d5ec9fsm299438495e9.0.2026.12.22.12.23.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:23:11 -0800 (PST)
-From: Georgi Valkov <gvalkov@gmail.com>
-To: briannorris@chromium.org
-Cc: francesco@dolcini.it,
-	kees+treewide@kernel.org,
-	flynnnchen@tencent.com,
-	linux-wireless@vger.kernel.org,
-	stable@vger.kernel.org,
-	gvalkov@gmail.com
-Subject: [PATCH] wifi: mwifiex: sdio: add extra delay for firmware ready on SD8887
-Date: Tue, 22 Dec 2026 22:20:33 +0200
-Message-ID: <20261222202033.89553-1-gvalkov@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnmdAq1O
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8FFFC1F000DB;
+	Tue, 22 Dec 2026 20:27:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797971247;
+	bh=gE/dq8n/urBXDU0tH/pLgxArZjrpClq/CBauSNeoTM8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HnmdAq1OfIuQFo7qEUrbH047ytAheBvPgDTQfhAOjyGngl25TUW5OtwsZez/jfKpw
+	 D/ASVTLEu5ocbzLIm0uub2HOoHPo+FrjASDGhNc5dDsmYHB0ARQ/N2v5Hl+zMu7bW+
+	 kG9bjsc3whlpf/zOahfY3Y+npaHHNvdF7ohKdLfL7FIS4lybQP/bf5rYQWvUXmq5lD
+	 QulPWg2HOU5NRZUWjhNDKH2sQkw/Ix7tL7+xZP6LM10SvzV6yX14bZo1AyNmAKsCkW
+	 3Z0YbDZJxFjcGWs3cQdOv9tcIf0FI+OBIwSAtWyF82sTyAarAqR7NGllMwFkcYshdY
+	 AATiYZLyf1OPg==
+Date: Tue, 22 Dec 2026 22:27:23 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: Peter Huewe <peterhuewe@gmx.de>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	linux-integrity@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>,
+	co+f1852cd9e7afa305@bugs.sh, stable@vger.kernel.org
+Subject: Re: [PATCH] tpm: ibmvtpm: Initialize waitqueue before enabling CRQ
+ interrupts
+Message-ID: <ayrdK_V5BGsc-SIc@kernel.org>
+References: <20261217184504.3315792-3-bestswngs@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,99 +66,93 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217184504.3315792-3-bestswngs@gmail.com>
 
-Commit 1c5d463c0770 ("wifi: mwifiex: add extra delay for firmware
-ready") added a 100 ms delay after the firmware reports ready, to work
-around the firmware returning ready before it has completed its
-initialization. It was enabled only for the IW416 (SD8978).
+On Thu, Dec 17, 2026 at 10:45:06AM -0800, Weiming Shi wrote:
+> tpm_ibmvtpm_probe() registers the CRQ, installs ibmvtpm_interrupt(), and
+> calls vio_enable_interrupts() before initializing ibmvtpm->wq. A
+> VTPM_TPM_COMMAND_RES entry arriving in that window (such as a stale
+> completion after ibmvtpm_reset_crq() re-registers the queue across
+> kexec) makes ibmvtpm_crq_process() wake the zeroed waitqueue:
+> 
+>   BUG: Kernel NULL pointer dereference on read at 0x00000000
+>   Oops: Kernel access of bad area, sig: 11 [#1]
+>   NIP: __wake_up (kernel/sched/wait.c:106 kernel/sched/wait.c:132 kernel/sched/wait.c:153)
+>   Call Trace:
+>    ibmvtpm_interrupt (drivers/char/tpm/tpm_ibmvtpm.c:551 drivers/char/tpm/tpm_ibmvtpm.c:579)
 
-The same problem is seen on the 88W8887 (SD8887). On a Linksys
-WRT3200ACM (Armada 385, 88W8887 on SDIO), the Bluetooth driver
-(btmrvl_sdio) downloads the combined firmware image first, so mwifiex
-finds the firmware already running and skips the download. The first
-command sent to the firmware after that, FUNC_INIT, then sometimes
-never gets a response:
+I guess this would be enough, or?
 
-  mwifiex_sdio mmc0:0001:1: WLAN FW already running! Skip FW dnld
-  mwifiex_sdio mmc0:0001:1: WLAN FW is active
-  mwifiex_sdio mmc0:0001:1: mwifiex_cmd_timeout_func: Timeout
-    cmd id = 0xa9, act = 0x0
-  mwifiex_sdio mmc0:0001:1: info: _mwifiex_fw_dpc: unregister device
+>    __handle_irq_event_percpu (kernel/irq/handle.c:209)
+>    handle_irq_event (kernel/irq/handle.c:246 kernel/irq/handle.c:263)
+>    handle_fasteoi_irq (kernel/irq/chip.c:768)
+>    generic_handle_irq (include/linux/irqdesc.h:188 kernel/irq/irqdesc.c:687 kernel/irq/irqdesc.c:702)
+>    __do_irq (arch/powerpc/kernel/irq.c:259)
+>    do_IRQ (arch/powerpc/kernel/irq.c:269 arch/powerpc/kernel/irq.c:308 arch/powerpc/kernel/irq.c:315 arch/powerpc/kernel/irq.c:313)
+>    hardware_interrupt_common_virt (arch/powerpc/kernel/exceptions-64s.S:1652)
+>    ---- interrupt: 500 at plpar_hcall_norets (arch/powerpc/platforms/pseries/hvCall.S:126)
+>    LR: vio_enable_interrupts (arch/powerpc/platforms/pseries/vio.c:1712)
+>    tpm_ibmvtpm_probe (drivers/char/tpm/tpm_ibmvtpm.c:655)
+>    vio_bus_probe (arch/powerpc/platforms/pseries/vio.c:1240)
+>    really_probe (drivers/base/dd.c:707)
+>    __driver_probe_device (drivers/base/dd.c:869)
+>    device_driver_attach (drivers/base/dd.c:1211)
+>    bind_store (drivers/base/bus.c:267)
+>    drv_attr_store (drivers/base/bus.c:125)
+>    sysfs_kf_write (fs/sysfs/file.c:145)
+>    kernfs_fop_write_iter (fs/kernfs/file.c:351)
+>    vfs_write (fs/read_write.c:575 fs/read_write.c:667)
+>    ksys_write (fs/read_write.c:719)
+>    system_call_exception (arch/powerpc/kernel/syscall.c:42)
+>    system_call_common (arch/powerpc/kernel/interrupt_64.S:289)
+>   Kernel panic - not syncing: Aiee, killing interrupt handler!
+> 
+> Initialize ibmvtpm->wq and crq_q->index alongside crq_q->wq before
+> registering the CRQ, which also avoids resetting crq_q->index after an
+> early interrupt advances it.
+> 
+> This change was developed with assistance from an LLM.
+> 
+> Fixes: 132f76294744 ("drivers/char/tpm: Add new device driver to support IBM vTPM")
+> Fixes: b56665027008 ("drivers/char/tpm: remove tasklet and cleanup")
+> Reported-by: <co+f1852cd9e7afa305@bugs.sh>
+> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+> Cc: stable@vger.kernel.org
+> ---
+>  drivers/char/tpm/tpm_ibmvtpm.c | 6 ++----
+>  1 file changed, 2 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmvtpm.c
+> index 51c7e2add3d2..08efc48a5a5c 100644
+> --- a/drivers/char/tpm/tpm_ibmvtpm.c
+> +++ b/drivers/char/tpm/tpm_ibmvtpm.c
+> @@ -625,7 +625,9 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+>  	}
+>  
+>  	crq_q->num_entry = CRQ_RES_BUF_SIZE / sizeof(*crq_q->crq_addr);
+> +	crq_q->index = 0;
+>  	init_waitqueue_head(&crq_q->wq);
+> +	init_waitqueue_head(&ibmvtpm->wq);
+>  	ibmvtpm->crq_dma_handle = dma_map_single(dev, crq_q->crq_addr,
+>  						 CRQ_RES_BUF_SIZE,
+>  						 DMA_BIDIRECTIONAL);
+> @@ -658,10 +660,6 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+>  		goto init_irq_cleanup;
+>  	}
+>  
+> -	init_waitqueue_head(&ibmvtpm->wq);
+> -
+> -	crq_q->index = 0;
+> -
+>  	dev_set_drvdata(&chip->dev, ibmvtpm);
+>  
+>  	spin_lock_init(&ibmvtpm->rtce_lock);
+> 
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> -- 
+> 2.56.1
+> 
 
-The driver is then unloaded and the radio stays unavailable until the
-next reboot. Both warm and cold boots are affected.
-
-Instrumenting mwifiex_check_fw_status() showed that the firmware
-status is already FIRMWARE_READY_SDIO on the first poll, so the extra
-delay is the only thing the flag changes.
-
-Without the delay, 2 out of 3 boots hit the timeout. With the delay
-enabled, none of 7 boots (warm and cold) did.
-
-Enable fw_ready_extra_delay for SD8887.
-
-Cc: stable@vger.kernel.org
-Signed-off-by: Georgi Valkov <gvalkov@gmail.com>
----
- drivers/net/wireless/marvell/mwifiex/sdio.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-Usually the timeout during init is followed by kernel panic, which is
-addressed separately in another PR:
-wifi: mwifiex: sdio: fix NULL dereference and deadlock in mwifiex_sdio_work()
-
-I used a custom build of OpenWrt main for WRT3200ACM,
-during development and testing.
-
-timeout:
-mwifiex_sdio mmc0:0001:1: ++ mwifiex_check_fw_status  delay 0  tries 0/1  ret 0
-mwifiex_sdio mmc0:0001:1: WLAN FW already running! Skip FW dnld
-mwifiex_sdio mmc0:0001:1: WLAN FW is active
-10.4 seconds later:
-mwifiex_sdio mmc0:0001:1: mwifiex_cmd_timeout_func: Timeout cmd id = 0xa9, act = 0x0
-mwifiex_sdio mmc0:0001:1: num_data_h2c_failure = 0
-mwifiex_sdio mmc0:0001:1: num_cmd_h2c_failure = 0
-mwifiex_sdio mmc0:0001:1: is_cmd_timedout = 1
-mwifiex_sdio mmc0:0001:1: num_tx_timeout = 0
-mwifiex_sdio mmc0:0001:1: last_cmd_index = 1
-mwifiex_sdio mmc0:0001:1: last_cmd_id: 00 00 a9 00 00 00 00 00 00 00
-mwifiex_sdio mmc0:0001:1: last_cmd_act: 00 00 00 00 00 00 00 00 00 00
-mwifiex_sdio mmc0:0001:1: last_cmd_resp_index = 0
-mwifiex_sdio mmc0:0001:1: last_cmd_resp_id: 00 00 00 00 00 00 00 00 00 00
-mwifiex_sdio mmc0:0001:1: last_event_index = 0
-mwifiex_sdio mmc0:0001:1: last_event: 00 00 00 00 00 00 00 00 00 00
-mwifiex_sdio mmc0:0001:1: data_sent=1 cmd_sent=1
-mwifiex_sdio mmc0:0001:1: ps_mode=0 ps_state=0
-mwifiex_sdio mmc0:0001:1: ===mwifiex driverinfo dump start===
-mwifiex_sdio mmc0:0001:1: info: MWIFIEX VERSION: mwifiex 1.0 (0.0.0.p0)
-mwifiex_sdio mmc0:0001:1: SDIO register dump start
-mwifiex_sdio mmc0:0001:1: info: _mwifiex_fw_dpc: unregister device
-mwifiex_sdio mmc0:0001:1: SDIO Func0 (0x0-0x9): 43 03 04 04 05 00 00 02 03 00
-mwifiex_sdio mmc0:0001:1: SDIO Func1 (0x10-0x17): 00 00 00 00 ff ff 00 00
-mwifiex_sdio mmc0:0001:1: SDIO Func1: (0x8) 00 (0x58) 00 (0x5c) 08 (0x5d) 00 (0x60) 07 (0x61) 0c (0x62) 00 (0x64) 00 (0x65) 0a (0x66) 00 (0x68) 00 (0x69) 00 (0x6a) 00
-mwifiex_sdio mmc0:0001:1: SDIO Func1 (0x90-0x9a): dc fe 1e 00 1d 00 00 00 00 00 00
-mwifiex_sdio mmc0:0001:1: SDIO Func1 (0x90-0x9a): dc fe 1e 00 1d 00 00 00 00 00 00
-mwifiex_sdio mmc0:0001:1: SDIO register dump end
-mwifiex_sdio mmc0:0001:1: ===mwifiex driverinfo dump end===
-mwifiex_sdio mmc0:0001:1: == mwifiex dump information to /sys/class/devcoredump start
-mwifiex_sdio mmc0:0001:1: == mwifiex dump information to /sys/class/devcoredump end
-usually continues with kernel panic:
-Unable to handle kernel NULL pointer dereference at virtual address 00000068 when read
-
-diff --git a/drivers/net/wireless/marvell/mwifiex/sdio.c b/drivers/net/wireless/marvell/mwifiex/sdio.c
-index 417dc2649b99..ff23bc1ee218 100644
---- a/drivers/net/wireless/marvell/mwifiex/sdio.c
-+++ b/drivers/net/wireless/marvell/mwifiex/sdio.c
-@@ -454,7 +454,7 @@ static const struct mwifiex_sdio_device mwifiex_sdio_sd8887 = {
- 	.can_dump_fw = false,
- 	.can_auto_tdls = true,
- 	.can_ext_scan = true,
--	.fw_ready_extra_delay = false,
-+	.fw_ready_extra_delay = true,
- 	.host_mlme = false,
- };
- 
--- 
-2.56.1
-
+Br, Jarkko
