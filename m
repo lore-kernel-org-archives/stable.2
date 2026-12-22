@@ -1,79 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797950610;
-	b=LRzRUBEjvA3QkFdeV6HBpHuLaMp1veA3/carnJa6Iymr3ynZP/GB9D6CHFgFvxMWAeQk
-	 ziJ1yHK/O7z/yMOnpJ0PgD9iJsC/4djCoV/d4X/VyIhpsXQ139f9LfSnetX62XOzbc961
-	 A0gbOpkZgmefCwwUz2OPSetpA63HR+0hQtF52uDaI/wXIKs5Zm0U6Nun4rsXFjKBlUVv7
-	 4Ey1/maujk7qa9WMemMRE5Wx2/YDcwgvhVr2HzpjSu4pqWrH2IFlqIWBUcUzjpX2o7ldY
-	 TuMVSYgbPQ7Fx8KdCfY5C15Z+HnFY0NlszlYTVBWbceohbtfaGQxRMSRv6DUKRw1JLQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797950610;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pwoO4aDNwWviexH/q+aAdXbXay1s/hEKpkjf6OcyTPg=;
-	b=VtgyicIb8q3vO7aX7HCrNv1U9JqIuv1qt3G3yOhXjNaoUUT+ZkPJNJvxzFM9SaBhNJ4h
-	 vXnFz7TiPq2aXnPXPty/bt0CaCCPCV1ZOTxPBAPOo4u/yqb6goHaytBjmarFORepPSryu
-	 4CwywazAtyYVKHjxJrHHrbQw3gyxp+4JBCHzVFJhhJvu3qFpYv5DTHoIaIY6F3HIvEUgG
-	 SyX1X5LFysgT0YNwnQYeY/nTh8m+75twZtYd9UsYfQhSn2BuBu0gjh7qE+n4oDKFa2JDw
-	 cnC5EPKJjs+4BeLD9TZhJ9tJclsbS2FOtW3wiVkyhQs/qQw+glFb/Mb8H7ZohdgM2Ag==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZzoeOcj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA6F606A68C;
-	Tue, 22 Dec 2026 14:43:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZzoeOcj
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797950610;
-	b=JXkJyNktTyJcZLE4ac9ATR/TWhTH8aeM/YF30WRUNhRaf8PQVghNTwXR38GQZJiDXY0J
-	 PH1sSB0459UzbhK+iE4wcPnTfj4luBx/tRJ+Q3GgLBvUI0yWh0iEQUUo7XlmiOF6A8WRJ
-	 FLudU+TnwJK3EskV00rLuHekUYYM2QN9kwLHzUK2Ra0DNmyUIm1qyA4sRoShL3vz3b2e7
-	 1S+gbDuiYFJsi8wY3tTKIua2y3iyORWg8wr2qw08CnLpjBN7YqoZ/iUHdBalRk+vORnX+
-	 SBW7eKyarJjBPmPz1GfRdJM6jpd5Mif1NG0AaO4RgK0CLmwx438kYF/uRb+/cb9RgsQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797950610;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pwoO4aDNwWviexH/q+aAdXbXay1s/hEKpkjf6OcyTPg=;
-	b=2OJaMkufKVMpcdSTQE7Ej7VLhoAjMydzTwC66gs38v3fQr/eJO9ma3EAb/e/y7RMFVNo
-	 aHDzVT285NpZ+8m3jArtzskffjISi+aDPk9vq7tfpPWm2GzvkYTSs159spOq1FQFSW0MJ
-	 dz6mYOnTZVWb7Ji6ECd11IcFXHSoXuXnFkiAJP7EHsv458++828/qCUhJbsg2wvOYgyKP
-	 wtSPWPC3NOrjp/Zsfh5wMSRiKelb7oEyM2O5QAxGnTU1LPiymdtjBSovcnCGtJzkaJuTL
-	 JBjSBBoZDvA9Dopa+E9CRZNPMGtjj9rJvsZbwPsvmyDb99P81AQdxJOlXyhPDGmZ1EA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797950624;
+	b=alHIkt43o9N2mi7+r8KSKXVdN+qIz8Gfc2l6+WKZql7ZnYMQwQZIn1u9qfrMyWOOt8YF
+	 OLZpS2JDsmAX+BvPikwrED3Z3XZ5lg3bQJ2skBeSdbwsdysJlsOw2jYsp+pInZP5zfWue
+	 SPJH+VN0lxRo5kxfuHzfgOn16NFMF0Pi/X8l4dACny6yipwRt3oCo9jsxUDul83/NOOdd
+	 pIvzZj/c4h6POkC5/X4W7/IGgfIhxNfUCrP4xlfH21YZAYCwESkZeVGaxzOjy+D5BDdj6
+	 yl9OPvW77OjN18z5JRj1hom/jQYcPqx5pWLojrT4UL61Ym5inIrO0Lsq3JBh3Y+swcA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797950624;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ON0dcHC7uUxSTtl0GDk+nR3CUW6hRJfUNV3X5CatWT0=;
+	b=QYwhFkvHKE+6i7tX2tgbQu12XvwmBagyWQgS2V5ffiRwxzJA7+7DmRXrUFS9AUYQGyyg
+	 vN2s7p2Lp1GennhL7ENEO7IVqc5LiNfgAZhEe+UyCpD608YuyAG8x5IM1ZiQ/l1hipHBP
+	 tNV9DHzn3RA9CTcaDChQYRwnt3i6os8z9odYO+wNDtBI7/vxuZbuS1VZGDVUI2Jm+iGhp
+	 FxPNmzhttDJtT2MIRZ07i/tF86PQNRLVXbA3YosqrsyS9vtnYS8l0R5x+126djyW50tff
+	 MJAoVBp8uX2hPpgFq3sCT9bFn+bmF6A/v5tOt8MIBZtoLUJn2pl2JRw1kCXeWHqiKMg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b="WNTtjNV/";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=GQcFJBNu;
+	arc=none smtp.remote-ip=103.168.172.149
+Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B9A251F000E4;
-	Tue, 22 Dec 2026 14:43:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797950610;
-	bh=pwoO4aDNwWviexH/q+aAdXbXay1s/hEKpkjf6OcyTPg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jZzoeOcjo8EvpOgZYYGinE23XI0QndBqNf4A3mBVsyFKaxh6SnLQFztFnonMfiKMq
-	 ydj0aeX0CkUuEHkuUbbgBRi/ZTjaJ/NiBdxp2S+UtKBVrcQoQwpwtKv6NndK23bNQN
-	 DKx/vLOZZVZxXzAs4/t9WKCPtnCgiQ3y6g+n8/htTu44vGlb9/rGybV+XM4TC1fGvs
-	 7/P0Xc7+ZIT1pliv9EUloi3GEI967SWhYeu22oiSwLj5pnPsPXgOQh21tUSbVPJY/+
-	 5GiCe8wcMjKD8rKaGgRmTDq+BKJfLcp5FhYbn1y8sWn9nAh/m3RTilaYt+sX0qi+To
-	 PrFd4f3ISEETQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4204456842;
-	Tue, 22 Dec 2026 14:43:29 +0000 (UTC)
-From: Zaid Al Shareef via B4 Relay <devnull+zillowez.proton.me@kernel.org>
-Date: Tue, 22 Dec 2026 17:43:15 +0300
-Subject: [PATCH 1/2] x86/efi: Allocate the runtime memory map below 4 GiB
- in mixed mode
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D62A660A5BD5
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 14:43:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D62A660A5BD5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=WNTtjNV/;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=GQcFJBNu
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.phl.internal (Postfix) with ESMTP id 05E4EEC024A
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 09:43:42 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-04.internal (MEProxy); Tue, 22 Dec 2026 09:43:42 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797950621;
+	 x=1798037021; bh=ON0dcHC7uUxSTtl0GDk+nR3CUW6hRJfUNV3X5CatWT0=; b=
+	WNTtjNV/VWQ40VnNkC6bs1TG5QUhWjGKMDfIfqHafBFMNGdTZeykPR991oVKJddF
+	lIDlolBr+XFAo6p1C5Z2pY9SgaA0RrBbEHGM0vYXYdXvHxzA1qan0LwWp/t4C87C
+	qDnAnqHWJFMd6YxXaX8EpDiDE0UFJ9sDCqt2g9WbEsppbS0jFHzDwxi9EOiVx2lU
+	VARix37EFxuIc7pOjOmR6EAnosCp07mA+3AzeR5yxoy0zJuI4GEN5m15XeI3vW7r
+	AJVOf+GOJPLSzhqeeaPdd/+QGZ+5g+mujSpq618XfkEBaVzh1fTpboK0QGUDis/b
+	2cJ23ZORZoe3TbgQCwxGAw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797950621; x=
+	1798037021; bh=ON0dcHC7uUxSTtl0GDk+nR3CUW6hRJfUNV3X5CatWT0=; b=G
+	QcFJBNuN3srO0i3KvAkHGLSwzD2Vcn3pQ/BAW9ELmTgOybN0b+IpH5tPFnOe9WrQ
+	9j2ZxgioMv98WDjpAu5uLwAOzHIGklnBksd+HuhWPB32Ux9ryLI6tXR2RArFpAhc
+	L+tsIUxNCON0GLDkeMaxCZ+Srmd6eFNI/aS+fjI/Dtnfcx1hkYeJk90J/LkrHVDr
+	JHZAhx9eo+hiEHhzUl+rkbbkxsBwGVTcgxuXlNOrd7IW3JN1tZ03XFIMxinEF359
+	aqKBEWVfaeRZJ1PxdI0ZYAfMqwOPubURA5PaUHi+PGKOV0gCVelJWBQT+2tDwN3v
+	UBzWyryg8qAEHoHMiHXVg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797950621; d=pobox.com;
+	mf=PGJhcnJ5bkBwb2JveC5jb20+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:lbUSWeAmMXOvttPh8kjDCUC3gInglxWs7xZu4CDb5v5I5i1
+	0GWshi986AzCiLbOSbuXWetckf5UM7VLHtP5fbB8iCCSUXfUd4zcjS5bInUnQnMK
+	1+X08f0o+OBAXg50oaQKv/yPfb1ekuokkiRxqNNSMyzCb63rSUYWx6IxXNs/iD0L
+	ykVAD/BxFrId9GPPjTpZHYiNKQ4jBZIqUEayYKVhyzNHe/BJsHaTLmwbVF+Dm7zx
+	D8j65qzhQZsIuQmF4LGg20GCB2fYRm4OYgr8xMfIbaeIUERRFlWYMXsk4rsdThHv
+	0WjcbKNueNnAT/RgX3t8FiGSzc2hjKyIO5c5F7A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:GNJUjZaKa5fj86vZA1ZYEB0SWG7wR0fO465J/Igy6uE=:zcYZhGxmJnCSocDW7u/+8l88TAWvk8Tog04YA0ELM7o=;
+X-ME-Sender: <xms:nIwqa7BzNc3yoYrz-6ZlnyTFgszZdRjt8wvf58WbsBn9FXZ60N7p4A>
+    <xme:nIwqa_NIBrWMlap-2K1cBO1z98ubmvhISJOE08cOfSq9F6qrU4M_uHeh87RKqq1fF
+    _BLL1UqvtT7xBeAU2hrtw1Vk_ZzrTYBU2M-IUWCVvbe2tRNx9bs3_Bj>
+X-ME-Received: <xmr:nIwqa4VLrgZtSmjWk1OiIz5mQbb_2fZKdrX9fDVUXAg3zthUAu_GDtY7akU2V0Uu-ufXEt6MEsD7w162g7tqVip0wx4m4TTY>
+X-ME-Proxy-Cause: dmFkZTFcB2gJQlnQrOzMR1JDXRghzLmfTAcI0Ec2oRvwmJ/WBBqAbhtwjWiyo+ZA4Tv+/j
+    v9aCRPMlIuOwa/or/3cDkMt6qz7TeNnLi6Mp0vOz0NP9AFnYDuHdfZU2Mt0Tsn4xQQeUr6
+    omiQ6FXxuR8ZwzLmWYFR3dWbkf6mrL02t2iCWjhKOCdjSIYY57I22YgNGvaxeZR35+h9sJ
+    Dd5RTI0rb4JOtBWNA96F1hKd+TvYWn1dpfxqYUuZB9zRCE62g/PAJ7si2fyrh/W/IjjKg9
+    XOJRY9/onFH2uFXSgAtcPCDC+lyXM0AYEj7Dn+BkLLwgwALnw5KYRXYyntPC8u1qtcb4be
+    yT7qsxR9ZOtd2feUYUrCFffjh0LieXYFN3bKqtRHJXvAiw35GdAWEO5mcfU4xTQrajzv4L
+    VwSP5ZNLkV+vlEcSuc+Fe5nkT39vQEvjNDr+1hZTd/P/lPjds4z1n8oDhjTAONyceWQ9js
+    pqdjBiYsqkdBWA6TxD39ERXtUZNABq2O3ArbZMfkPrIOKCKslfMrQXgfXHSSK/8w8v92Hc
+    kgx9o2xlqMiwGBhTecPXH6sevw1xBk3bm2A4I4lpYBOOd17FMmsY+BraXwgCPTqDDYD7eR
+    kgnL41Mp8q3JOxNc102Qqcl1iO90vAxotExACzm1f+x93MgzDAXVKUc4LFFQ
+X-ME-Proxy: <xmx:nIwqa6ReF-BTy_X4KFamgjVWWoNF8BV7YFobVapZOzX6kunaz1zy2A>
+    <xmx:nIwqa206hqBz4JK2mQOJpwrS1nhptpoZK5rbLyfez1Aq---8TMCRyg>
+    <xmx:nIwqa_jv6l07Lcm-mvkVE7c4HrXHQ7WcEjlmMbE89SZMqKSFi0JEfA>
+    <xmx:nIwqa8awTyP2BtEvuP6RlzmfQ7S8I2sWnwrwgP0w-HNDq8Feg11k7w>
+    <xmx:nYwqayd_zIXG3kfR08Wk8ooYLwN_y46yjJ2k__XGs2YgaeoucuwPV3RL>
+Feedback-ID: i6289494f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 22 Dec 2026 09:43:38 -0500 (EST)
+Message-ID: <eff3189c-702a-4cc9-af26-c01676be6ac8@pobox.com>
+Date: Tue, 22 Dec 2026 06:43:37 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,93 +119,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-x86-efi-mixed-fixes-v1-1-80ec5efaa978@proton.me>
-References: <20261222-x86-efi-mixed-fixes-v1-0-80ec5efaa978@proton.me>
-In-Reply-To: <20261222-x86-efi-mixed-fixes-v1-0-80ec5efaa978@proton.me>
-To: Ard Biesheuvel <ardb@kernel.org>, x86@kernel.org
-Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
- "H. Peter Anvin" <hpa@zytor.com>, linux-efi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Zaid Al Shareef <zillowez@proton.me>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2209; i=zillowez@proton.me;
- h=from:subject:message-id;
- bh=icnAiC03c5rZIR8kIq3o4HWB7oX63LjyqpwWB6Iidas=;
- b=owGbwMvMwCW2Q1y7tq7yKhvjabUkhmytnv7UR723s0/8mOzVtC778i1mn3/VWn91sh6d+mur3
- CSa8qqko5SFQYyLQVZMkUX+6nL3W4HSgbpl/Vowc1iZQIYwcHEKwEQuhzD805T8ZrF2vuTugocn
- /aR6Wu8qsAdXJ67f1lEV5pJ8/EqAJMP/wGPWi9sL70T3vPr2fknLU5MJ99RONN4QkN3wiSUhblU
- oOwA=
-X-Developer-Key: i=zillowez@proton.me; a=openpgp;
- fpr=1FD5A747DA511B512D768F2AB8172B7D7E79D506
-X-Endpoint-Received: by B4 Relay for zillowez@proton.me/default with
- auth_id=1965
-X-Original-From: Zaid Al Shareef <zillowez@proton.me>
-Reply-To: zillowez@proton.me
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 7.3 000/359] 7.3.11-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261221155105.993400613@linuxfoundation.org>
+Content-Language: en-US
+From: "Barry K. Nathan" <barryn@pobox.com>
+In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Zaid Al Shareef <zillowez@proton.me>
+On 12/21/26 7:48 AM, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 7.3.11 release.
+> There are 359 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Wed, 23 Dec 2026 15:50:31 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-7.3.11-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-7.3.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
 
-__efi_enter_virtual_mode() passes the physical address of the map built
-by efi_map_regions() to SetVirtualAddressMap(). In mixed mode, the thunk
-passes only the low 32 bits of each argument to the 32-bit firmware, but
-realloc_pages() allocates the map with GFP_KERNEL, so on a machine with
-RAM above 4 GiB it usually ends up where the firmware cannot reach it.
-The firmware then takes whatever is at the truncated address for the
-map.
+Tested on my Lenovo ThinkPad T14 Gen 1, an Apple MacBook Air 2017, my
+DIY amd64 NAS, and an arm64 virtual machine. Aside from the i915 S3
+resume splat on the T14 (as expected for now), it's working well and
+I have not observed any new/other regressions.
 
-As mixed mode maps the runtime regions 1:1, firmware can get away with
-this: the pointers it fails to convert are already right. Debian's IA32
-OVMF, an EDK2 release build, boots. Builds with assertions enabled do
-not: with QEMU's IA32 OVMF (edk2-i386-code.fd, a debug build), a guest
-with 4 GiB of RAM or more hangs in SetVirtualAddressMap():
-
-  ASSERT_EFI_ERROR (Status = Not Found)
-  ASSERT .../ReportStatusCodeRouterRuntimeDxe.c(358)
-
-It boots with 3 GiB, or with mem=3G.
-
-Allocate the map with __GFP_DMA32 in mixed mode, as
-efi_setup_page_tables() already does for the mixed mode stack.
-
-The cause was found, and the patch and this changelog were written, with
-the help of an AI coding assistant (Claude Opus 5.5 in Claude Code),
-while debugging a distribution's 32-bit UEFI boot test.
-
-Fixes: 4f9dbcfc4029 ("x86/efi: Add mixed runtime services support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zaid Al Shareef <zillowez@proton.me>
----
- arch/x86/platform/efi/efi.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/arch/x86/platform/efi/efi.c b/arch/x86/platform/efi/efi.c
-index f569d9a7..f5ec2128 100644
---- a/arch/x86/platform/efi/efi.c
-+++ b/arch/x86/platform/efi/efi.c
-@@ -571,9 +571,17 @@ static void __init efi_merge_regions(void)
- 
- static void *realloc_pages(void *old_memmap, int old_shift)
- {
-+	gfp_t gfp = GFP_KERNEL;
- 	void *ret;
- 
--	ret = (void *)__get_free_pages(GFP_KERNEL, old_shift + 1);
-+	/*
-+	 * The physical address of this map is passed to the firmware, and
-+	 * 32-bit firmware only takes the low 32 bits of it.
-+	 */
-+	if (efi_is_mixed())
-+		gfp |= __GFP_DMA32;
-+
-+	ret = (void *)__get_free_pages(gfp, old_shift + 1);
- 	if (!ret)
- 		goto out;
- 
+Tested-by: Barry K. Nathan <barryn@pobox.com>
 
 -- 
-2.56.1
-
-
+-Barry K. Nathan  <barryn@pobox.com>
