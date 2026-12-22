@@ -1,79 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797970805;
-	b=mbsglKGtiGu12qCEvh39DjEN67Cgh1qbcsPAUUXYgCOFIBMjAmV92hwdjecc/4JZznvM
-	 j7oCH5SF8XGVur9Jp4olSlpms7Y53DyY1cVpQxOiPUSAf7GcsV0N6PzURUudFZ8jlPIoI
-	 eXQZ6O2Jiaos95fHmYRdpC2gzulCAxSNehu9WAjgy868Nbv9Qc+zV8c6pL2V59f/kuP9p
-	 OewodXNQvDdcG12ieCGlk6uM8n3Z0HazLrnu5jRkTUU9sk6moPCBjqeFV5IANefPsSbJT
-	 Rbrk0IxXkouGWT6sxG+W3ffkKlTZH3qRqNr65zyQjDUyHJ8a2vd8dHGLxZFDO1zVxKQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797970805;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=x5jmstASfD2qp9AylVmLOLZoFG1rqmADTF9X62usiW0=;
-	b=x8IWn16PT342WYT8qdYYlkR9mF5aGz1lhrLdqL6VY8k7F7yTonY9YVqY8ZD5t1x6SQkj
-	 YPe8J71tt1NoFrZBhVtyLuIARv8NzNUUg6vM420OpjSO9HbCME/rxD95rgGW9RJX+c4HL
-	 ZkdVgsg8VY9GC7hnmi57tgfgNrCPgjoAsTWA7xmSi8pSvSk8CIv8UaQvxjCP/E/WRQW+j
-	 9ZBCY+BVU0IqHMPgUWfsOC/JEfPdRPAq7RiyXzyTXe2/ddTlKICjcQR5UeuI3lKi5Jeba
-	 yaCz9qUGRQGbCMSFUcZDGno6JPt/9GIEe7nBj2mqyuRPSJpK+Xg2BvmD7+eUQCpY0ig==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLNEjeXk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19DC4606A681;
-	Tue, 22 Dec 2026 20:20:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLNEjeXk
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797970804;
-	b=UiDRxFmJ7HQCAGUH7P+p0aZ/1QEeIXjrEqq2b4ZxrifptwhOSG2TxT8AjqCYdGE51OCa
-	 zJ2zOGHZl05LJkdhdniqETeDsnTe4J9rc6uxA9W2ij2KqUj1WIlJjduXdvmfHjJoNWXU/
-	 ByBXcISvV6yGHztrq8hTrVIffgXfKnRvtbQDGcg/1v5HKoRWtc8xr+uHCJoNNl0tn86mD
-	 PUzEB3N72SyVuheamIcJoY0Yzetp+6b5tn03okugod+BkTSV2DOtWHeQROs/+Y0cm3K2x
-	 cW3tZ+fEwI9R6n0H10VRP0mKimSt1gDCRWSXJ45B9dYtMwAANUB7RLaL/DQj/UxwK9Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797970804;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=x5jmstASfD2qp9AylVmLOLZoFG1rqmADTF9X62usiW0=;
-	b=KwOjimtOmnqgoTI0WziX/Fv/gz/Ht95+TENGcw/RCn0jN/Vo0zPk3xH6KluEfhTZZW1P
-	 lF/+t3vKlh0e1H5ap40fuZ2anf9CSKq9m1yWIxD2NHzIxo+mePOFUi8468dmpY1BUp0x4
-	 iFby2yQHrEkeUqk0JLtA5RbR85xV1k3pQ8culofWdrPEMX/iph1qt6t/W0RrP3X9/AwOm
-	 dKinzs0nSskYxmDaV4yr80ptO36F/Fe7HFZdB5CpaJEogYNm6cTwdj1VyRSq3feGU8Fez
-	 JwRsPZRoQb3jm9PKeKj2b9TxhLd36ANhtT7lPJY2a8BAC25ZJtPLvS5kGOoutP/PVxg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797970815;
+	b=n0vuWrur/ahAbbYfRAR/6T5Ez2bMBPWKnNCo2wr8eDoDZ6XF4b9g1AA0TfG0huefwrZv
+	 mGYO1Il9QFkPMDbAymafSAhqAP9q++74z3gOqWLgYyTfDUoEqbkvmtevu6A67H1Gwj1pY
+	 pAblA0kfv7hrxtVRxt/8mFdLtFk4x9k0fqrAIQTDetWN76Vg3T3Fi6WE2c4I8bqwfJWaA
+	 HKvPy9k8mh/NH0RbKZ0dCTujehvzbEtUCZA8EA/UTV1PDPuY2jDmO/AOX1XbG2frXm/7q
+	 AkeiWVEDAErYA0bHkxhFCJFFLSuZx6Y1xr32YINyVdAI9Cwf613iyx1GinfPhgdCQHw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797970815;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=XSWMmnXYakOtJTjnPvyJ7KggzkJvb6ejsnCevbnL2PQ=;
+	b=zemfbfrO+0MDX9U+Z8aZkx9ah3oIyKGweCd67ykroxVrJ94KlUVVlbpzbNZIIgbhxO/w
+	 NSq+xVBDs2TDWigNIWe4L/rNJnQwWQg8bd5snF1pQhXFWeigu0gWqTFD0Sz1D1ftWrhlP
+	 OfoyygkTM8CrWURApd+vGxhJLAAYonJYA5oVVk8F+jcXIWN/f48mEUrjSXXHjRCgEvQx+
+	 60QPXfEXmQJGw4/2xNoUGpnPfsZyW40vzQW0Rj3RPu4sy0m7zwfy4HSnbNScnJ5BFjbhv
+	 8NQGVW7bRtQpGLnzqVR4iYDYKEhRy1KrBu2E6tNyopf3A6MEwOrneQbIatFeFNv5Bhg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RJY0jevO;
+	arc=none smtp.remote-ip=74.125.224.52
+Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3E1A41F000DC;
-	Tue, 22 Dec 2026 20:20:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797970804;
-	bh=x5jmstASfD2qp9AylVmLOLZoFG1rqmADTF9X62usiW0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=YLNEjeXkTqJKYwRLslT8WK3VZ8nDtct0kAkYQ1Ce56M1ZheJ8IxgA5J9VDVRZSBhb
-	 kQEoRH6htWRaTUVn5gnPFO3xveovVO/tBZXs3cjwR/NhblOSRKweMqiByALvkjxMSw
-	 i824mcZik6XqVveFzjHC4dONTsL//U3hokRn/0XqvfZmjSmg7Cr13M0lJR1w2w6FNu
-	 HiUo2pSrk3LgHh5GG5jz1thV5C2iN8kge0Ri90ABa4ThRkukjm+dwc+rDnwZn6Mn33
-	 OUwsuTLn3HeXc38WqCRTr753vGyPZwpcmMiO2TR3LH+MOo8y3nbt5CfmuZ2pfE/2SA
-	 wJm6OP50RYTcA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BABBB56AA8;
-	Tue, 22 Dec 2026 20:20:03 +0000 (UTC)
-From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?= <devnull+erenozen.protonmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 23:19:44 +0300
-Subject: [PATCH 1/2] drm/dp_mst: Bound the size of remote I2C sideband
- requests
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C9F606A33C
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 20:20:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62C9F606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RJY0jevO
+Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-681ed1a6cf0so1254012d50.0
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 12:20:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797970814; x=1798575614; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=XSWMmnXYakOtJTjnPvyJ7KggzkJvb6ejsnCevbnL2PQ=;
+        b=RJY0jevOHhFC6Vj/jqA4KFV3M9YyJQe83EaWga50CRNhcS0xabL17p/5KP4uuOA7EW
+         em9Ou54/9r9lFYoCW2aQsUG31lqEq5mdMG+wIXUNspN1icSRFh+xNw+MRGfQ+BPFQPKb
+         ZhW1U76e7PlrCoMFayf/pWVRKHHYsXQOl9qNOME5tcIgw0IRzRyaYJkqN1DDKaGKdNts
+         hH3rf4K81AUhuxdBDkVNzQB27LUcsFyAGCxL9e/cxDimtf+Vto8BIN96adJPLpNmtOCN
+         wpjvlRk2KHwsUCPKlHjPWnMboHYX1PaQeJfYAkM8khFr8PZsnp5c9HnO+gwkjfuOyF5I
+         Zm8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797970814; x=1798575614;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=XSWMmnXYakOtJTjnPvyJ7KggzkJvb6ejsnCevbnL2PQ=;
+        b=U8ULoWlEIuvlO1Lvn8DohB6RsXYFuZqehOS6k2ZUV5ozIh/OC0MwlIyoS4tFgVSpc7
+         cDTIJH6AeZtYtIt5KFenAk5ao/B3iYO5A7IiQxBaV+e56YL/fDvUmAult0ZqWP3oISob
+         uTGFtTzAuDBU25Y6drSsTJrgNMu/zSSg7wPSgY514xaP016wgZYiQqbK/D8d9j7Pzw9m
+         N1pRsW58tN2CJRYOIsALsn+7H+ki0qO6JlEEhWoJVJIO4EBA9GUHCfzY1+79Q4GW9Y8H
+         wWJI7mTrQ3IjZuFMwNW+7ZbhmttixGlAKhJvzjfr8uA8YCeHrTnshVITI74a/skVVC7w
+         b9ZQ==
+X-Forwarded-Encrypted: i=1; AL+hErFkeT5QdaxrH7WOloS3BBLRU7z9a9ww7LUzlm6+WSQTAGiRtF+GCXiKI3h8VrWhrncMkteMsp0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEzIFR+Dc1AYQD3cBVdFQaM1jJVADhUrcexUKmPW/uecDq29fT
+	LkudPTAcyhL2YdWe/Z0kth6e8bQLOT+itKIqcPI+ILJhr//NXhFkVT7L
+X-Gm-Gg: AZFdTZcuYA2NiGa0cnslZrwjaQdXste1+U0XJHw8QnsrLdv6vyZ7zeZgTWc8Co+npsK
+	o4bhzSstXCy0uJLIPTfKzuebTacJehDr7vGvleufL3uu2NpNzFwSAkIhkL/E79/PD6MGTxO0sar
+	oMe5QZePbyUwP3lLIjNMUmHKOx+7KUKLCnWP7Iyjp3e9REO0IHuW/7cUGZ3vIOD9B9lkspeBrKf
+	Alm1BQw3WUvd4CDSmDdWzyL2Aq4TFjFUAtGrx2XkDOXj5Qif9K0cTS+uRBLu9/N/Lo8F8yrKiH0
+	NgohAqaVArGHHT/U0GqqEIC4wxH/nu6D15Oye8hIBowkgMWaMq8vreTFj9L7O6a6m6ugH9RGIet
+	BBHDR3zJ5XgrKLmZ6+Kayfo2b+UVHjlAUiXHRrOgB21NIOEUQGkRTO+9yZLSr58mQI+ozVebvij
+	kmdRBDMtHvxOoXure27EuDrQRNt3qyu66KQzRcPG2cjp6NbB/7H5fMNbNBzsqfkmzkSVaXYlloe
+	9Ip2XdhNaKoZ/dVXO0XRfnIxWArLJwOrFB/Ck6b3ma5tJicsUztbPZziwryOV1t4Q8StK8w/j2l
+	/f2/rrWrCZVoHm0RLiRoqMTSBMpeF6uq+1KBuria5ZpmdkPlmxt78udZkeX1bbHGWmAhwHicJZx
+	OkvX9yJOT3YnlVBQQibSzt+dBVQscdH2/UAS0rZo9ACYNRQlwt37gN8+iGrGQI7o=
+X-Received: by 2002:a53:ac93:0:b0:680:cb3d:1a06 with SMTP id 956f58d0204a3-6820ebcc182mr956210d50.110.1797970814393;
+        Tue, 22 Dec 2026 12:20:14 -0800 (PST)
+Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8eca28c3fsm45818197b3.39.2026.12.22.12.20.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 12:20:13 -0800 (PST)
+Received: from [10.0.0.45] (wg-ocga2026 [203.0.113.45])
+	by framework [203.0.113.13] (msmtpd) with ESMTP;
+	Tue, 22 Dec 2026 15:20:13 -0500
+From: Matt Turner <mattst88@gmail.com>
+Subject: [PATCH 0/5] drm/radeon: bug fixes found on an HP C8000
+Date: Tue, 22 Dec 2026 15:20:11 -0500
+Message-Id: <20261222-b4-radeon-fixes-v1-0-874970a1e56d@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,138 +97,73 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-dp-mst-i2c-len-v1-1-1566eb2224e5@protonmail.com>
-References: <20261222-dp-mst-i2c-len-v1-0-1566eb2224e5@protonmail.com>
-In-Reply-To: <20261222-dp-mst-i2c-len-v1-0-1566eb2224e5@protonmail.com>
-To: Lyude Paul <lyude@redhat.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, 
- Sam McNally <sammc@chromium.org>, Imre Deak <imre.deak@intel.com>, 
- Wayne Lin <Wayne.Lin@amd.com>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3LQQqAIBBA0avIrBtQEaOuEi1Mx5qNhkIE4t2Tl
+ o/Pb1CpMFVYRYNCD1fOaUBNAvzl0knIYRi01FZpLfEwWFygnDDySxUXS7OP3kipDIzrLvSHMW1
+ 77x/FRC0pYQAAAA==
+X-Change-ID: 20261220-b4-radeon-fixes-96e7cfc40014
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Dave Airlie <airlied@redhat.com>, Wu Hoi Pok <wuhoipok@gmail.com>, 
+ Thomas Zimmermann <tzimmermann@suse.de>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
+ stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797970802; l=4168;
- i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
- bh=QE/w00Ia3S+emj7UiXgXGSn/4TMdzCwcSMMKicnoQRM=;
- b=0EBRZ1FYnRtpgLXuzcUregedTYs79L32NA2tYtljgJ9aPreioRQEgplg+P4qKe+xzUBmMDlZz
- 5HU9lWAuq71B6fpYvzbdgCzoFrdcLejtSYFgPaGomRDQxRZLsH95f6S
-X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
- pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
-X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
- auth_id=1479
-X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Reply-To: erenozen@protonmail.com
-Content-Transfer-Encoding: 8bit
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1992; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=ZYmQw3dqGLO5LWVJYiWR8LAdQ2R3eXpm4dPfzuYwQtg=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1btcsmbT3Y0Sp6tNrW3Stl9U8mNSUVu84o31intsHk
+ cx+gbycjoksDGJcDJZiiixx6xVZZrXtWOpzWvoXzBxWJpAh0iINDEDAwsCXm5hXaqRjpGeqbahn
+ CGToGDFwcQrAVE/4zMiwK2s+w4v5bUsvSzcG3zskYKN0hf0IX5Mx0/wXt3uebW/4yfBPXWP34Zi
+ 1S3qVVa1UNrRIXLu6fPo3zrTjKf2fLHcbxBxkAwA=
+X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
+ fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-From: Eren Özen <erenozen@protonmail.com>
+I found these bugs while getting Radeons to work in an HP C8000, a
+big-endian PA-RISC workstation. The fixes don't depend on each other.
 
-remote_i2c_read_ok() and remote_i2c_write_ok() only check that each
-message is at most 255 bytes. drm_dp_encode_sideband_req() then writes
-the whole request into the 256 byte txmsg->msg[] without a bound and
-stores its length in the u8 txmsg->cur_len.
+Patch 1 matters where CPU physical and PCI bus addresses differ, and
+patch 2 on big-endian. The other three bugs are not specific to this
+machine.
 
-A REMOTE_I2C_READ request is 4 bytes, plus 3 bytes and the data for
-each write, so two 255 byte writes make it 520 bytes long. That runs
-past msg[] into the rest of struct drm_dp_sideband_msg_tx and over the
-dst pointer. Three such writes (778 bytes) go past the end of the
-struct, which is 768 bytes on 64-bit. A REMOTE_I2C_WRITE is 4 bytes
-plus the data, so with 252 to 255 data bytes cur_len wraps and the
-message is sent truncated, and above 252 the copy also runs past msg[].
+I tested patch 1 on R100 and R200, and patches 2-4 on an RV730. The
+R300, SI and CIK changes and patch 5 are only build-tested. If you have
+an SI or CIK card in a big-endian machine, please try patch 2.
 
-remote_i2c_read_ok() also allows 4 writes, but the encoder keeps only 2
-bits of the count, so such a request is sent without its writes.
+I used Claude to write these patches.
 
-The messages come straight from i2c_transfer() on the MST port's I2C
-adapter, so anyone who can open its /dev/i2c-N can send them. That is
-root by default, but ddcutil's udev rule gives the logged-in user access
-to the I2C buses of display devices, which includes this one.
-
-Reject requests that encode to more than 255 bytes, and lower
-DP_REMOTE_I2C_READ_MAX_TRANSACTIONS to 3. None of these requests could
-be sent correctly before.
-
-Fixes: ad7f8a1f9ced ("drm/helper: add Displayport multi-stream helper (v0.6)")
-Fixes: adb48b269856 ("drm/dp_mst: Support remote i2c writes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Eren Özen <erenozen@protonmail.com>
+Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- drivers/gpu/drm/display/drm_dp_mst_topology.c | 19 +++++++++++++++++--
- include/drm/display/drm_dp_mst_helper.h       |  3 ++-
- 2 files changed, 19 insertions(+), 3 deletions(-)
+Matt Turner (5):
+      drm/radeon: use the PCI bus address of BAR 0 as the VRAM base
+      drm/radeon: byte-swap the CP read pointer writeback on big-endian
+      drm/radeon: release the GTT test objects after a successful move test
+      drm/radeon: create debugfs files in the device's debugfs directory
+      drm/radeon: free saved ring contents with kvfree()
 
-diff --git a/drivers/gpu/drm/display/drm_dp_mst_topology.c b/drivers/gpu/drm/display/drm_dp_mst_topology.c
-index 7ce9e212770a..f3d39f1fbd35 100644
---- a/drivers/gpu/drm/display/drm_dp_mst_topology.c
-+++ b/drivers/gpu/drm/display/drm_dp_mst_topology.c
-@@ -5804,8 +5804,16 @@ void drm_dp_mst_topology_mgr_destroy(struct drm_dp_mst_topology_mgr *mgr)
- }
- EXPORT_SYMBOL(drm_dp_mst_topology_mgr_destroy);
- 
-+/*
-+ * A remote I2C request is encoded into the 256 byte txmsg->msg[] buffer and
-+ * its length is kept in the u8 txmsg->cur_len, so it must not exceed 255 bytes.
-+ */
-+#define DP_REMOTE_I2C_MAX_REQ_SIZE 255
-+
- static bool remote_i2c_read_ok(const struct i2c_msg msgs[], int num)
- {
-+	/* request type, port/count, read address and read length */
-+	int size = 4;
- 	int i;
- 
- 	if (num - 1 > DP_REMOTE_I2C_READ_MAX_TRANSACTIONS)
-@@ -5815,23 +5823,30 @@ static bool remote_i2c_read_ok(const struct i2c_msg msgs[], int num)
- 		if (msgs[i].flags & I2C_M_RD ||
- 		    msgs[i].len > 0xff)
- 			return false;
-+		/* address, length and flags of each write */
-+		size += 3 + msgs[i].len;
- 	}
- 
-+	if (size > DP_REMOTE_I2C_MAX_REQ_SIZE)
-+		return false;
-+
- 	return msgs[num - 1].flags & I2C_M_RD &&
- 		msgs[num - 1].len <= 0xff;
- }
- 
- static bool remote_i2c_write_ok(const struct i2c_msg msgs[], int num)
- {
-+	/* request type, port, address and length, then the data */
-+	int max_len = DP_REMOTE_I2C_MAX_REQ_SIZE - 4;
- 	int i;
- 
- 	for (i = 0; i < num - 1; i++) {
- 		if (msgs[i].flags & I2C_M_RD || !(msgs[i].flags & I2C_M_STOP) ||
--		    msgs[i].len > 0xff)
-+		    msgs[i].len > max_len)
- 			return false;
- 	}
- 
--	return !(msgs[num - 1].flags & I2C_M_RD) && msgs[num - 1].len <= 0xff;
-+	return !(msgs[num - 1].flags & I2C_M_RD) && msgs[num - 1].len <= max_len;
- }
- 
- static int drm_dp_mst_i2c_read(struct drm_dp_mst_branch *mstb,
-diff --git a/include/drm/display/drm_dp_mst_helper.h b/include/drm/display/drm_dp_mst_helper.h
-index 27658bfb5001..f01d384ea61c 100644
---- a/include/drm/display/drm_dp_mst_helper.h
-+++ b/include/drm/display/drm_dp_mst_helper.h
-@@ -377,7 +377,8 @@ struct drm_dp_remote_dpcd_write {
- 	u8 *bytes;
- };
- 
--#define DP_REMOTE_I2C_READ_MAX_TRANSACTIONS 4
-+/* the write transaction count is a 2 bit field */
-+#define DP_REMOTE_I2C_READ_MAX_TRANSACTIONS 3
- struct drm_dp_remote_i2c_read {
- 	u8 num_transactions;
- 	u8 port_number;
+ drivers/gpu/drm/radeon/cik.c           |  2 +-
+ drivers/gpu/drm/radeon/ni.c            |  2 +-
+ drivers/gpu/drm/radeon/r100.c          |  8 ++++----
+ drivers/gpu/drm/radeon/r300.c          |  4 ++--
+ drivers/gpu/drm/radeon/r420.c          |  2 +-
+ drivers/gpu/drm/radeon/r600.c          |  4 ++--
+ drivers/gpu/drm/radeon/radeon_device.c |  2 +-
+ drivers/gpu/drm/radeon/radeon_fence.c  |  2 +-
+ drivers/gpu/drm/radeon/radeon_gem.c    |  2 +-
+ drivers/gpu/drm/radeon/radeon_ib.c     |  2 +-
+ drivers/gpu/drm/radeon/radeon_pm.c     |  2 +-
+ drivers/gpu/drm/radeon/radeon_ring.c   |  2 +-
+ drivers/gpu/drm/radeon/radeon_test.c   | 12 +++++++-----
+ drivers/gpu/drm/radeon/radeon_ttm.c    |  3 +--
+ drivers/gpu/drm/radeon/rs400.c         |  2 +-
+ drivers/gpu/drm/radeon/rv515.c         |  2 +-
+ 16 files changed, 27 insertions(+), 26 deletions(-)
+---
+base-commit: 1fe77ae4352dad3841cca7eba06b14d7e08d4147
+change-id: 20261220-b4-radeon-fixes-96e7cfc40014
 
+Best regards,
 -- 
-2.56.1
-
+Matt Turner <mattst88@gmail.com>
 
