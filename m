@@ -1,79 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797906792;
-	b=hOkd79CesdsnvxaUyxcaabM/Ke+kIR8pPj9s20b2OvDxINpblHJNaau6U52MdaEcbDKB
-	 WWRNbaONtGe+ebeY1NXmDhceGGye0NBgwNpaK0xjQSi3oIa0lGDX9y/UMtGdvAPA9bwWU
-	 rNQ5oiqojxx0iOP7sWx9loo6nFfPTVmtx9Bu7AyCyggrhVh8BI6GfwI55vYzTUNJB2NJW
-	 WrlQDNn/CbMmKepgybCUAeI7+tR6ZY5CqWQcfUCElyXpvb4bes1gkZFTULpdeYUnPFUJo
-	 ISxLG/BgPYLQLWpTY3WpwgTHVsFWa4cplHX96RzmjbQppybO37WWa/udPf6vu2uDdMQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797906792;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qt9z60IPcqjlnG87+adzvyMN2EhrXyElGlwYASj6ViI=;
-	b=QG3bkNLaE65tsL4zAMduG4TGAWe07JsqCwI7dpjKOB5jOibgoZaJ0AEkTlozBMeyhqIe
-	 h0r4rJXsbJOhBdW3wKfVIDM1Xjv43BM8E1OcocdbG18Y3E2DdvKffkAaOFzS0FBUIbrWE
-	 rx+gAnxb5JMNBlO8JdQjh0/3fGdSq+2yZ+EmA4aA1aNs6O3Yd89Sp22PbS8yjTFbmvURW
-	 f7DxYTSOf2TyeJPPmHNG1ejj7OWoQRzkqQ5h8IWjdQGofIQ3CpA/qzABFGaRA96wvuBZG
-	 Tn0Ul35iE/p1rYx460Cwnp6uskm7bcwBHXiUJair0IsGJdt1EywI9jYUkc+6Pd/h2/Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPz3ryUh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9142606A31A;
-	Tue, 22 Dec 2026 02:33:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPz3ryUh
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797906792;
-	b=Km7y6WV5sluMu3uWUrvGK4Mf8bE5nt3lI6m6fFbJEShuagN4CGBzcZ61AKFh4D31kSru
-	 sVRUzu+BwfMT9ig+aspZDs2EPiy0aBhkQD4Hnr33XyLyt7Jk7+trqbk9yLpo8cbCdrzbk
-	 QCM8BBd4y0g1jh8ukjzMs1AcFjxf7gHgN3nTrqj8bad/1Bjr+RChkCw5427KRz/N3YU8h
-	 yuofyPVxDu6qAsqAxe4IpwI6LtXIhCv5YRF0MTaMI6Gw6YwDqrp5TGkiwFjjv5G0BOuy2
-	 dWng4pyOYKfX6pjF2kykFKSDzEFrzG41UEab+YjtqCjOpchdCabJbq9odTEIldS9r0A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797906792;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qt9z60IPcqjlnG87+adzvyMN2EhrXyElGlwYASj6ViI=;
-	b=fIVPL7sSyNZ+szNIPzAFIzixV/trjswsBgpBlfVDV7izAGOUbVBX8iMs2KcFQU6D5xdz
-	 NliyvuY5CjmFnmsb32miDnWPPvLQApBvstN4wJzpLFsgpa2lRN1DpkoHj4kFszAZ66PV0
-	 c0ANpe/A0Wz8mQWyy1vbIQdIT9F8eCSnryoFVQZinQxYimt63cxF33NnXjBL6CJ4jv2qh
-	 70SYLh+af7MRL6i0UXnJH0zY9b+T7BFFaz3FCrb0mTm16XEZHvvVT0WbUv67O50RPYxFt
-	 wUuHaDpRAb7k7owv7lT+JFdEvBahhl3X4pPwuqxgZ9bI4M3P4zxAhioWGFXIxB+0o2A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797906800;
+	b=wS1rZS+3aMsW9KpiP+M4AvG2n7KMciH/Hy13UcCSh3zupVRx2i1ytWLezgIB5M7bzGBT
+	 ne8XbX4UueE/2Vq9SAiBI5nHWUd3f+iIqLOhoqh3yhWy73Ow8GNYBaYUb/4M6MOZu+ZNW
+	 b9dKjtR3tA8ssZX7x77GAwv6oEYSD5EGKRYnW/0AcJ1Wt/3Hxt3l3pah26JvHaCRnAAD+
+	 6t1B+OS+LkN6LaNA8pMKZlB5qc28id1FirfTt3YVe/CltgMURceqkwN1GDOLtr31mBseL
+	 DlECJDchg1LVnS9zBa/cRxh7gJF2gRUEExIiRRWefXZwWdspVuEo4tn7Q5dbAt6rFoQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797906800;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mGC1FntZSrLIWZ/sjUHQZsqciQZPTrK1rUHyyedRG4I=;
+	b=ugINFNrO7OG/FlWsVx333F2ZV1jxPsUNwPhnQONIhkMqgX61jKTOYO64/l92mnVbR6oK
+	 27nIuc/83umhfCnUsPoN123tZ9QY4fKVRJQnzPO94yAkARuq47/FqDmZJk1xFBvDZc7PR
+	 +RE5bXnGcCpUY/KEd+jFx29LvxmqgjFhzqfaRnGqBtnGnIEs1awa6NqlRD22wwif7ZcqT
+	 tMZdAX8Pm9LQCbwyFOmb/lYzujzITn3sGAtGZVQsur0kFNCjmkwKfM9QxVyyGLqctPXwO
+	 JO+Q17EmYpX2R9XcJPzHWN045q9gupTciUjYDAjEtENCY+pAUoQpWWK/NBnWLz3dc9w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IvwAsIkA;
+	arc=none smtp.remote-ip=209.85.219.42
+Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8557A1F000D9;
-	Tue, 22 Dec 2026 02:33:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797906792;
-	bh=qt9z60IPcqjlnG87+adzvyMN2EhrXyElGlwYASj6ViI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=dPz3ryUhF7Dr/Np9JWQIbM2QWyO9MMpMKtdXZYDknWlSRQh00J6bd6Y9VgqYIjT5H
-	 eFKy0oaZa22Hn+T5V7t1kvJWYktjPaErt8aqj0Waa/QgTnrAJd4FClVwdYE0BaR6u7
-	 hAKZI1UeMELDj5Q9wZoT2Pg2HnwP0YgX+S4sEGKcsUSj6A8y+Yt1JFSUXNjBUyLTP7
-	 lJ955XnAUsMUD1+xCBC1HwTBv8aIy2I5diNX/lOuzkpiZAutqtofOmsbh787m38Vco
-	 09DVrhv+HLF9Wl3sfc3saV7Yw/1ZPQY59YknQWNCI5IX50Uz0qJCa0tXX4gExVKKcj
-	 deOYqYoBMp6jA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 11463565D5;
-	Tue, 22 Dec 2026 02:33:11 +0000 (UTC)
-From: Samridh via B4 Relay <devnull+samridh.modal.com@kernel.org>
-Date: Mon, 21 Dec 2026 21:33:07 -0500
-Subject: [PATCH v2] virtiofs: wait for pending release requests on submount
- unmount
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EFF9606A31A
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 02:33:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EFF9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IvwAsIkA
+Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-924848d319bso2298086d6.3
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 18:33:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797906798; x=1798511598; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mGC1FntZSrLIWZ/sjUHQZsqciQZPTrK1rUHyyedRG4I=;
+        b=IvwAsIkALZ+Zw0sZXqqoI3CqrdGku9op+8MMQ/zKLa2uE/2cyZ8q8QQ9/ocSIWyM7x
+         0lA0m9BOHX/qEPXcmXoASt3LxA/ZU0TvSDlQiUo7/AdMFZQtZ7inuXRAnMKvb7QCEwmS
+         SK3sM3N0Imo2Amd+qokfpnLupdSCiTOqMsw03pcEMJC9dGuOI8MGey3Ybin8Eil9ynXB
+         w80p4ZJ49Qldg7UWw5QdWoM8AYXyXNtN61K99ob2bOd8Af3eMnTByqUCHFEieCVo76vm
+         QR/lcZiW3voYEdnJWdn1kYbrhH3baeMrqJle3XE/tedo4ERZ/LB7vgXDCeFfnaig25F1
+         worA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797906798; x=1798511598;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mGC1FntZSrLIWZ/sjUHQZsqciQZPTrK1rUHyyedRG4I=;
+        b=memymm+L0OEP1EUnjw7ivjiCRmcylccp9kQnN1r0BJi/H6fjF04wYnJiZze+C/y3td
+         jTeZtEkbweg8vr3mJ0lXd6yyNRPgS9uOwwdcyNC9Rl1VCro+X0GoeGpgk8rtUF2faRs6
+         e5HYWWKVBJXeaeQEAqoqgNyO3dTM3deWv+EaQ65fBYiP6Bt+RfxlsodDZfAelBrem2cH
+         bJKLfQqDo1bbDzVhBne4topAlf7F0QBcrKyq0PHIxAIPRH0i3JIlAhznqV3L5QfFQEMZ
+         RQHgkQhvt3xXAJR+eyFqT2QYQbqH7mAnXbBpL/iXf6gaFWXrxElPlwIawbtUAfMJM7XF
+         G/iw==
+X-Forwarded-Encrypted: i=1; AL+hErHJiZFO79pT8q9+VP/WKc1Hs8cWx7hyPR+8zcYke/RdNyIAh/kmPzM8rcfT5IlKYhZ1SKuOG9c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5RyJryyqSyVrK9mmcAD+G//1lzLac88Eonkf95Hog2kXhKu9M
+	RRu/3bgEJk7m0BCf+7Z2781RUjxg0SF8EICEjw1F+Z5xJle5BhhspQOv
+X-Gm-Gg: AZFdTZdrVQ1+rmKF4QXNgQo+VJKp9lsKHeP85VYlsgPLZIXCHsz7x47AxrLjo0TOFR0
+	5CsttfBEoRGozSMpKvgnXjThVpWuRCiZR/827A6Jh+unOzlWghvikz5RpSiUeNHjTA9pzjzw84V
+	vUieKfENTJvNLOukiozyH7kdUteN7xYj/Dm8XzVPrgsNWpbNGCzzhhE3s4Q9tjEgQ5EaGW4Gr3x
+	43aFVEZ7XCD7eWuKzK4iiWmYkkrr4W7GkJuDCDqFq17b32a6Si9EIHTyAPFTwBpeAa/6auXUqoG
+	55sjidECzwzInIVWl8zrHQ5KxvJEB3uWOpSBveRHCfKY4wdGvMKdf94+HCBq/iurZriayeFAOIw
+	MhJBujKJ8MhZ3JBuWFi4y6uTujPNVweUNX1stcR4w7zhEy+kRNQjSBmmYvF1hZyiiIx43fqJyA5
+	Bymgf5TqbTzErXb1bK1GY2bNnfy9TMA4LpM+Ofcjd9Ymz1eDuJ58Wv+uuhKsClWBwrhUncQpR9A
+	tXwyZXz3sR0jKEF4nsIz1STvHbjlneGxstBYVWzfXqtH8fXMKemPPdNtzSOGeZkZ1wI0tkAu0oZ
+	kc2Dv+p//yDX3wovkVZ2jhZ+nyPL9aRDs89Agr/0LJJgPePJfbglnl8RKufqlhE8ApCiKwXg5sn
+	WxY/HOKodeGf9CKv9T7GHVLTOeiEzwQWTwRzno3/ajOM1h32fdDskb5utS5OvfSMRjdieCbjzBQ
+	McKKU=
+X-Received: by 2002:ad4:4ea5:0:b0:924:8be6:449c with SMTP id 6a1803df08f44-9249fb79747mr18274106d6.2.1797906798494;
+        Mon, 21 Dec 2026 18:33:18 -0800 (PST)
+Received: from localhost.localdomain ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247821802fsm62944686d6.9.2026.12.21.18.33.16
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 21 Dec 2026 18:33:18 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>
+Cc: Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Mahesh Bandewar <maheshb@google.com>,
+	Krister Johansen <kjlx@templeofstupid.com>,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH net] ipvlan: use the local IPv4 address, not the peer address
+Date: Mon, 21 Dec 2026 18:33:12 -0800
+Message-Id: <20261222023312.49633-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,156 +107,148 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-samridh-virtiofs-submount-release-v2-1-9066c8b75b0f@modal.com>
-X-B4-Tracking: v=1; b=H4sIAGLhKWsC/5WOQQ6CMBBFr0K6dgwtiuDKexgWhQ4yhlLTKY2Gc
- HcLnsDlS/5//y+C0ROyuGaL8BiJyU0J1CET3aCnBwKZxELlqpRKVsDaejIDRPKBXM/Ac2vdPAX
- wOKJmhNbkypizri/yJJLn5bGn975xb36cOk/swibeEgNxcP6zn4hyy/2zFyVI0KhQ1mVbVLq4W
- Wf0eOycFc26rl9JAsCJ5AAAAA==
-X-Change-ID: 20261218-samridh-virtiofs-submount-release-bd02dd5a9714
-To: Miklos Szeredi <miklos@szeredi.hu>, 
- German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>, 
- Stefan Hajnoczi <stefanha@redhat.com>
-Cc: =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
- Greg Kurz <gkurz@redhat.com>, Zhihao Cheng <chengzhihao1@huawei.com>, 
- fuse-devel@lists.linux.dev, virtualization@lists.linux.dev, 
- linux-fsdevel@vger.kernel.org, stable@vger.kernel.org, 
- Samridh <samridh@modal.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797906790; l=4172;
- i=samridh@modal.com; s=20261208; h=from:subject:message-id;
- bh=2w8X8zydgqFJ+sOqf1NDKHSWsxQhvg/39W4PDvOnNzo=;
- b=fC52y3A7LoBVACT6lhMGJvyCwO00FME+ODMS1u49k7Veh5BBJ9vDvOvfXJiRlbwwPrBpYqaxm
- Vonax2BnuK4DF23lNFpuqOEyfJrTTUgHnJ6rh050Vr6KzMvSaXVLvKl
-X-Developer-Key: i=samridh@modal.com; a=ed25519;
- pk=I3ItLRmIPxYynrapgTe5NRG+jJC28D50c6S+4At2r4I=
-X-Endpoint-Received: by B4 Relay for samridh@modal.com/20261208 with
- auth_id=1789
-X-Original-From: Samridh <samridh@modal.com>
-Reply-To: samridh@modal.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Samridh <samridh@modal.com>
+ipvlan keeps the IPv4 addresses of its interfaces in a table and looks
+up there which interface a packet is for. The table is filled from
+ifa_address, which is the peer's address when an address has one.
+After
 
-iput() called from fuse_release_end() can Oops if the super block has
-already been destroyed. Only the last mount of a connection waits for
-its requests before shutdown, so release requests on virtiofs are
-synchronous at close.
+  ip addr add 10.4.0.11 peer 10.3.0.254 dev ipvl0
 
-Readahead holds its own reference to the fuse_file, though. If the file
-is closed while readahead is in flight, fuse_readpages_end() drops the
-last reference and an asynchronous release is sent. Nothing waits for
-it when a submount is unmounted. The READ reply can also arrive after
-the unmount and fault.
+the table has 10.3.0.254 for ipvl0. Packets for 10.4.0.11 are not
+delivered to ipvl0. A second interface with the same peer is refused
+with "Address already assigned to an ipvlan device". In the l3 and l3s
+modes, packets that the other ipvlan interfaces send to 10.3.0.254 are
+delivered to ipvl0.
 
-Count the release requests holding an inode of each fuse_mount and make
-the unmount of any mount but the last wait for them. Only connections
-with auto_submounts can have such a mount, so only they keep the count.
+Use ifa_local in the address notifier, and pass it to the inetaddr
+validators.
 
-I wrote this patch with help from an AI coding assistant (Claude Code),
-then reviewed and tested it.
+An interface can have one local address in several entries, such as
+10.4.0.31/24 and 10.4.0.31 peer 10.3.0.254. Accept an address that the
+interface already has, and keep it in the table until the last entry
+with it is removed. When the whole in_device is destroyed, every
+address is removed and the other entries are not looked at.
 
-Fixes: bf109c64040f ("fuse: implement crossmounts")
+Fixes: 2ad7bf363841 ("ipvlan: Initial check-in of the IPVLAN driver.")
+Fixes: 3ad7d2468f79 ("Ipvlan should return an error when an address is already in use.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Samridh <samridh@modal.com>
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 ---
-Changes in v2:
-- Count only on auto_submounts connections, so other FUSE mounts do
-  not touch the counter (Sashiko).
-- Link to v1: https://patch.msgid.link/20261218-samridh-virtiofs-submount-release-v1-1-ae2e196b38a3@modal.com
----
- fs/fuse/file.c   | 15 +++++++++++++++
- fs/fuse/fuse_i.h |  3 +++
- fs/fuse/inode.c  |  9 +++++++++
- 3 files changed, 27 insertions(+)
+On net (f998ab28f0c6). Tested in QEMU (arm64): two ipvlan interfaces on
+one veth in two network namespaces, a third namespace as the other
+host, in the modes l2, l3 and l3s. 39 steps per mode add, delete and
+change IPv4 addresses (with and without a peer, the same peer on both
+interfaces, one local address in two entries, secondaries with and
+without promotion, the address ioctls, a lifetime that runs out, link
+down, a move to another namespace, the interface removed) and check
+with ping which interface has an address and whether the other one may
+take it. Of the 117 steps the base is right in 57 and this patch in
+117; no step that is right on the base is wrong with it. KASAN,
+lockdep and kmemleak: no report.
+The 117 steps were also run on x86-64 (KVM) with linux-next 20261218:
+the same results; KASAN, lockdep and UBSAN: no report.
+With 20000 addresses on one interface, adding them takes 16.7 s on the
+base and 15.6 s with the patch, and the move to another namespace,
+which removes them all, 0.4 s on both. Deleting a primary address
+that takes 20000 secondaries with it takes 3.2 s on the base and 4.7 s
+with the patch: every removed secondary walks the address list once
+more, as fib_del_ifaddr() and ipvlan_del_addr() already do.
+What changes besides the example above:
+- ivi_addr is the local address for every validator. Besides ipvlan
+  only prestera reads it: it refuses a multicast address as the first
+  address of a device. That test now sees the local address and no
+  longer the peer. I have no such hardware.
+- An ipvlan interface accepts an address that it already has:
+  10.4.0.41/16 beside 10.4.0.41/24 was refused with EADDRINUSE. Without
+  this part, 10.4.0.31 peer 10.3.0.254 beside 10.4.0.31/24, which is
+  accepted today, would be refused (4 of the 117 steps).
+- A local address that another ipvlan interface has is refused also
+  when the peers differ. It was accepted and did not work.
+Found and written with the help of an AI coding assistant.
 
-diff --git a/fs/fuse/file.c b/fs/fuse/file.c
-index f20982e2aa37..2917744a1efe 100644
---- a/fs/fuse/file.c
-+++ b/fs/fuse/file.c
-@@ -94,12 +94,23 @@ static struct fuse_file *fuse_file_get(struct fuse_file *ff)
- 	return ff;
+ drivers/net/ipvlan/ipvlan_main.c | 22 ++++++++++++++++------
+ net/ipv4/devinet.c               |  2 +-
+ 2 files changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/net/ipvlan/ipvlan_main.c b/drivers/net/ipvlan/ipvlan_main.c
+index 5732b167c5b3..1532e23ddb4d 100644
+--- a/drivers/net/ipvlan/ipvlan_main.c
++++ b/drivers/net/ipvlan/ipvlan_main.c
+@@ -1046,12 +1046,14 @@ static int ipvlan_add_addr4(struct ipvl_dev *ipvlan, struct in_addr *ip4_addr)
+ 	int ret = -EINVAL;
+ 
+ 	spin_lock_bh(&ipvlan->port->addrs_lock);
+-	if (ipvlan_addr_busy(ipvlan->port, ip4_addr, false))
++	if (!ipvlan_addr_busy(ipvlan->port, ip4_addr, false))
++		ret = ipvlan_add_addr(ipvlan, ip4_addr, false);
++	else if (ipvlan_find_addr(ipvlan, ip4_addr, false))
++		ret = 0;
++	else
+ 		netif_err(ipvlan, ifup, ipvlan->dev,
+ 			  "Failed to add IPv4=%pI4 on %s intf.\n",
+ 			  ip4_addr, ipvlan->dev->name);
+-	else
+-		ret = ipvlan_add_addr(ipvlan, ip4_addr, false);
+ 	spin_unlock_bh(&ipvlan->port->addrs_lock);
+ 	return ret;
  }
+@@ -1067,6 +1069,7 @@ static int ipvlan_addr4_event(struct notifier_block *unused,
+ 	struct in_ifaddr *if4 = (struct in_ifaddr *)ptr;
+ 	struct net_device *dev = (struct net_device *)if4->ifa_dev->dev;
+ 	struct ipvl_dev *ipvlan = netdev_priv(dev);
++	struct in_ifaddr *other;
+ 	struct in_addr ip4_addr;
  
-+/* Only a submount of an auto_submounts connection waits for these */
-+static struct fuse_mount *fuse_release_mount(struct inode *inode)
-+{
-+	if (!inode || !get_fuse_conn(inode)->auto_submounts)
-+		return NULL;
-+	return get_fuse_mount(inode);
-+}
-+
- static void fuse_release_end(struct fuse_args *args, int error)
- {
- 	struct fuse_release_args *ra = container_of(args, typeof(*ra), args);
-+	struct fuse_mount *fm = fuse_release_mount(ra->inode);
+ 	if (!ipvlan_is_valid_dev(dev))
+@@ -1074,13 +1077,19 @@ static int ipvlan_addr4_event(struct notifier_block *unused,
  
- 	iput(ra->inode);
- 	kfree(ra);
-+	if (fm && atomic_dec_and_test(&fm->num_release))
-+		wake_up_var(&fm->num_release);
- }
+ 	switch (event) {
+ 	case NETDEV_UP:
+-		ip4_addr.s_addr = if4->ifa_address;
++		ip4_addr.s_addr = if4->ifa_local;
+ 		if (ipvlan_add_addr4(ipvlan, &ip4_addr))
+ 			return NOTIFY_BAD;
+ 		break;
  
- static void fuse_file_put(struct fuse_file *ff, bool sync)
-@@ -318,6 +329,7 @@ static void fuse_prepare_release(struct fuse_inode *fi, struct fuse_file *ff,
- {
- 	struct fuse_conn *fc = ff->fm->fc;
- 	struct fuse_release_args *ra = &ff->args->release_args;
-+	struct fuse_mount *fm;
- 
- 	if (fuse_is_passthrough(ff))
- 		fuse_passthrough_release(ff, fi ? fuse_inode_backing(fi) : NULL);
-@@ -356,6 +368,9 @@ static void fuse_prepare_release(struct fuse_inode *fi, struct fuse_file *ff,
- 	 * synchronous, so we are fine with not doing igrab() here.
+ 	case NETDEV_DOWN:
+-		ip4_addr.s_addr = if4->ifa_address;
++		if (!if4->ifa_dev->dead) {
++			in_dev_for_each_ifa_rtnl(other, if4->ifa_dev) {
++				if (other->ifa_local == if4->ifa_local)
++					return NOTIFY_OK;
++			}
++		}
++		ip4_addr.s_addr = if4->ifa_local;
+ 		ipvlan_del_addr4(ipvlan, &ip4_addr);
+ 		break;
+ 	}
+@@ -1102,7 +1111,8 @@ static int ipvlan_addr4_validator_event(struct notifier_block *unused,
+ 	switch (event) {
+ 	case NETDEV_UP:
+ 		spin_lock_bh(&ipvlan->port->addrs_lock);
+-		if (ipvlan_addr_busy(ipvlan->port, &ivi->ivi_addr, false)) {
++		if (ipvlan_addr_busy(ipvlan->port, &ivi->ivi_addr, false) &&
++		    !ipvlan_find_addr(ipvlan, &ivi->ivi_addr, false)) {
+ 			NL_SET_ERR_MSG(ivi->extack,
+ 				       "Address already assigned to an ipvlan device");
+ 			ret = notifier_from_errno(-EADDRINUSE);
+diff --git a/net/ipv4/devinet.c b/net/ipv4/devinet.c
+index 1e9d988849c9..6a95d36f6660 100644
+--- a/net/ipv4/devinet.c
++++ b/net/ipv4/devinet.c
+@@ -527,7 +527,7 @@ static int __inet_insert_ifa(struct in_ifaddr *ifa, struct nlmsghdr *nlh,
+ 	 * the assumption that validators are checking the address itself, and
+ 	 * not the flags.
  	 */
- 	ra->inode = sync ? NULL : igrab(&fi->inode);
-+	fm = fuse_release_mount(ra->inode);
-+	if (fm)
-+		atomic_inc(&fm->num_release);
- }
- 
- void fuse_file_release(struct inode *inode, struct fuse_file *ff,
-diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
-index f741c31ea56e..0227184ddf6d 100644
---- a/fs/fuse/fuse_i.h
-+++ b/fs/fuse/fuse_i.h
-@@ -850,6 +850,9 @@ struct fuse_mount {
- 	/* Entry on fc->mounts */
- 	struct list_head fc_entry;
- 	struct rcu_head rcu;
-+
-+	/* Number of release requests still holding an inode of this mount */
-+	atomic_t num_release;
- };
- 
- /*
-diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-index aad3e3a10703..dadc88d98a1a 100644
---- a/fs/fuse/inode.c
-+++ b/fs/fuse/inode.c
-@@ -2089,6 +2089,15 @@ bool fuse_mount_remove(struct fuse_mount *fm)
- 		last = true;
- 	up_write(&fc->killsb);
- 
-+	/*
-+	 * The last mount aborts the connection and waits for all requests.
-+	 * Any other mount must still wait for the release requests holding one
-+	 * of its inodes, e.g. those that readahead delayed past close.
-+	 */
-+	if (!last)
-+		wait_var_event(&fm->num_release,
-+			       !atomic_read_acquire(&fm->num_release));
-+
- 	return last;
- }
- EXPORT_SYMBOL_GPL(fuse_mount_remove);
+-	ivi.ivi_addr = ifa->ifa_address;
++	ivi.ivi_addr = ifa->ifa_local;
+ 	ivi.ivi_dev = ifa->ifa_dev;
+ 	ivi.extack = extack;
+ 	ret = blocking_notifier_call_chain(&inetaddr_validator_chain,
 
----
-base-commit: ea21efc2291b39657a3482141d80f35f306257e2
-change-id: 20261218-samridh-virtiofs-submount-release-bd02dd5a9714
-
-Best regards,
---  
-Samridh <samridh@modal.com>
-
+base-commit: f998ab28f0c6bbb102422bdec090ed008ddc5103
+-- 
+2.39.3 (Apple Git-146)
 
