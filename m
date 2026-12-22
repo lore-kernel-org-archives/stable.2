@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797928769;
-	b=2q9pbitpw5if0sVkE6n/rGBbfJu4JxgDnzOH10qujSTXZCXaf0uE3odfpx3nuCdIVlsE
-	 zi4MYBVCzJ5t9X3PD/tZFfY3yjRst6HJWGEQhSgnsJqMTdrauTwWf2Cqtd5YW5L17FzPP
-	 OhyPnVKlBB4JsKbOOuti9DGr11Yzoq0tJJ1pous1oTUGp4MtZULKKlQlG9I3cBHlsUA0p
-	 v4EK3SwNU2g+3U5xY7gtXyB6DqJ+dXYTudtBGCYRpHwyf8MunzQbfwa1EH8Sq+MfSAtzw
-	 wvkJdtUPDz/2A7PE9/zxlC9PWtZlEX2eU0q18eQliEV6raAylgH7SJ6JBnhoPk2xFpA==
+	t=1797928771;
+	b=2JRRZOCLOzTr2DSh0Ikdfnj2uglV3musQs7mqe5lkiKluzTRfGeDJzX1HK0VfvKgeEEk
+	 OYVk1EtnwlXb/42yOtoqlMF++T+OOpVB56HXQQiJQ004dxrp+7LiLE8NzG79jg90eacBS
+	 9fZ5B+QtC3OrOZRKz3zHsJHuEAj3Ldj9FSm+6RZtyfWyT0pmRjC8QgfKsL3YWuby5SciJ
+	 VMwjO+NaCJ/n6gfyozITZjDSD/iKy7cmeKJjsA2NR51XTkjGs7D4hwszvLvB4PcdDUsO9
+	 nKY5frmxjpq9/6mzPPpxNg27ptDHjtZXbL7OYuICHJCuXMjW/Rj89xkLRdje4uWFOjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928771;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
 	 Subject:From:To:Cc:Content-Type;
-	bh=mpRL1xz+9RW0YIpo/+IEIGyuvO35oT7xhqtEJutJt4Y=;
-	b=tSlW5Pq6TXqpYh8RfE5Zmsq75Kb9MIGGvaBRwjof4yYp7D1ngVnyXyhpoWd6SO4rdLCo
-	 5vRDK5I+G6pfKlu/7YHFbISm/KnGQgv53hlGqiiV+2zp4zdSOhAL4xHzE93np+uloB6kr
-	 Dkes8ShIKAfcX3cFi1X2eQOM1t586IypB2k1ZZB75TcyB63a2Me8RLOSGkenrpE4v77z9
-	 /7UrcfgRDJuY8WcV444igrmEmQgomYg04nEtcFFncRsSwSSa51/o82fNWDkWB10HcDC5T
-	 yi1oBZ0tN6FFloA/Ps7YVZHkRiG8IzGiP90dEJkSS5Tgnf38gUbhY8gUS9RwPYG+ESw==
+	bh=4oXtbLugPChWgWLzyvzfxcdxOgkkUKeoS67yNvo0bJk=;
+	b=KV2zJrHBp8Gcet/j1iN3qzLERnvziwBsBEM0GMi1f6M3fiic5kF9g7AF/R1AMXNgJrLn
+	 AiOMVSg+kqw4CUDcg3bYAXVWGCOKXQT42gZ9oMj+aRFVymgMm+vyn0uOUrzHYl/TdyCFG
+	 9vEJxRJboowSoGkMH6Yr32ApuryXFceuWHpfv+E5JyQ1pe75GKBht1hPPqxff63GsPjJe
+	 NA1ECTday1NH5W/BVpGpPZVE7GZyJmS55pG4Sw9Q/h/XO5K8WlZQqnBJGILdZV7iRElxx
+	 kgJuaB/Gz/y3SyHFQA/JxgtN7rFPLMc3NZQlRUnFglcWOPalvVLmFbRAIyiEgfKge3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--kaleshsingh.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kowAKZ8r;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NoeirJtm;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E94A9606A31A
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 08:39:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E94A9606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4473606A31A
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 08:39:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4473606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kaleshsingh.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kowAKZ8r
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38aa8523538so548127eec.1
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 00:39:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NoeirJtm
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38aac41160eso1313527eec.1
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 00:39:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797928768; x=1798533568; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797928770; x=1798533570; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mpRL1xz+9RW0YIpo/+IEIGyuvO35oT7xhqtEJutJt4Y=;
-        b=kowAKZ8r12n/FppBqVCfvdIY5S/sK8Nt14w7nPsD+5LG4ljmWIf6IEy2uhOvH1hg/Z
-         iuCohR41XUSyGht3vK7BYviBxFpDSWeE4oH8FxhDQe+eIASKKtIYM/5MKJlJNP1FHWDY
-         1MccMXgPPqbhJffeeUlRK2hoN1PgErK91lZBezFJ+7ocfruU3QHHFVkw4RvU1ENbGzEG
-         lD60z9kHhhWMgT7VPhItTQ0NgxsjG5a3TCg2lEOBnmfui14riBZrkR9nwdxpbXAzgxQB
-         nUukNio+T0vZfKEH0QYaGjVP/fDoetV6TUvfExXsBvqmqYH+QuN+xe6LD15u1/1pZHSB
-         ZpJg==
+        bh=4oXtbLugPChWgWLzyvzfxcdxOgkkUKeoS67yNvo0bJk=;
+        b=NoeirJtmqxi450p4qutzZiuGa4CQ/pQN53z+HYlh/sow3ySGPtTxSGvRLpvH5cRqDK
+         izvdjPac05yzCscxGoQx/omK91Sj4U2yYfakQLTpGY4nO6jkOiRlwJdTzhKxEiKgwLDN
+         Y4UqF6k1MPVZNKtAddHzCIUb5ODSwHRhG5YU0bRjd6znq/Ln9ZZCDPN8UmWQ9RULKLFg
+         cTJl8fxh+pDvHUrxNhrc8e1vbQwyQEj+ITrL5Keyi/VA7Fwod8+hZ33Tud4cVIrWSZ6F
+         xj4QIt4KtJKfgSiD8fosyKmiByVugnK4If48c9Ir/9LmHGZpBm0GfB63iV9d+JIe6DZV
+         0O9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797928768; x=1798533568;
+        d=1e100.net; s=20260707; t=1797928770; x=1798533570;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mpRL1xz+9RW0YIpo/+IEIGyuvO35oT7xhqtEJutJt4Y=;
-        b=MpiN0HyxcFguNmz4+GhZcOUfaHIPJrio2jBANl5fbWr98z9GNQc/Gg4U6N4ZkS2Dcv
-         2OOMV9OPD4lMEpwRTsRb8yJ43H4VeRD8yGGTHZBvw3TFUku31HZvr0xUxl3bBGe66yjm
-         MLARHC3ZIBHRHHHZ1ZBrcCW/k0HhhX7wgdKO2FwP0RKYgj1ycKhFZ4Olhu1/ISB7+DZp
-         O4l+CrXkY9UWVC/K+cxKV4fQvEmp/Xvu9t7NrqtLqvOaq6Tf7oE1/xOu0Esz6bzDJ34f
-         /am8Qhg9FMIerysqYsNIRtgE6uyt2KBU/FJQGySRrQk1Hreuv3TdxzW7L+c0KRoXc3T9
-         hEQg==
-X-Gm-Message-State: AB4q+uHz9TRh5KoQE91jnrqb4chAPFYXlN1g69QBTbHbgH5u7++Lymiu
-	u7dVZD8FKeLwjBSFBc11bwemjL+Dpd2XHnY2gmK1iA3/FYTiVUn8nUkf022HHJyJPANHBCrVSJc
-	C+mvAhbRVf+kycytG4pm2VQXzMMpGlRYiyhIHnQi+UXTHWdzmwn+AAPN2F43+A5QtOK++hUXK4v
-	xNjDNgVVbVtvrj7nxHfHFqOjpa2GddczptudI6bDv34UH9GLClCqbu9lKHTEVWdIA=
-X-Received: from dycpr2.prod.google.com ([2002:a05:7301:fd82:b0:389:e4b7:496e])
+        bh=4oXtbLugPChWgWLzyvzfxcdxOgkkUKeoS67yNvo0bJk=;
+        b=e7BYyz+263SCHuvceldfiTlvJHS+p111AAf22Br8Rmu7R+ZdkvFF2kDq23W9Yd7EDO
+         PaNdK5Bp154s0gLIwizYM5u6WpmONdDjDuOXOUIIrsPC/fNVTXIpkjt7pnVroRJS6uKf
+         dQHORT+uU2sE/491oDx85cOonrqFUJxhwmOs0GHlPs03/FtADQGEuaR++oujKWoo9OgJ
+         Dd7dp+7LD8mRukRlUkeBHkFaxy67RCY+BzEZqv0yvzIDR4kGgXLL9oQwHV8SB3Cxtkq3
+         3PcC/AXPGS7uq6DXGM7CNWQ/8uqFpS62z1jRVYFcnFb46TmFCgbsn+KUZEJaUsskKfbD
+         L9+w==
+X-Gm-Message-State: AB4q+uERnSxNPEw/Gh6gVccRqJdz54qnanpSWgcYeqEmZb6J+1VynekG
+	EObqqGhGay5KUyUvQQqY06i27sMt0VN3sj3v+brsldzOZcjh4SgYTZv4+zY8CueRaZBbXjvk1+5
+	V52vG+RB1C0jl9v8/1yFaTZhn00bgabjAAkwBFXIRtmEswcZHZMUvM2P07gfm/cQwKEuNSeO1j4
+	0W4htTHZdq+rvH4Ff+P6zIbtRZL/QhLyKMvyMRlVPLfS4E/Endd3sWHM/5v/ONgIU=
+X-Received: from dycrm8.prod.google.com ([2002:a05:693c:2a08:b0:383:9b3f:7909])
  (user=kaleshsingh job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:cd94:b0:389:abd8:9f87 with SMTP id 5a478bee46e88-38b27905a8emr1880928eec.29.1797928767755;
- Tue, 22 Dec 2026 00:39:27 -0800 (PST)
-Date: Tue, 22 Dec 2026 08:39:26 +0000
+ 2002:a05:7300:72c8:b0:386:688:7f25 with SMTP id 5a478bee46e88-38b182df476mr1776694eec.18.1797928769427;
+ Tue, 22 Dec 2026 00:39:29 -0800 (PST)
+Date: Tue, 22 Dec 2026 08:39:28 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,8 +77,8 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261222083926.1848361-1-kaleshsingh@google.com>
-Subject: [PATCH 6.6.y] mm/slub: tolerate faults when reading a stale free pointer
+Message-ID: <20261222083928.1848659-1-kaleshsingh@google.com>
+Subject: [PATCH 6.1.y] mm/slub: tolerate faults when reading a stale free pointer
 From: Kalesh Singh <kaleshsingh@google.com>
 To: stable@vger.kernel.org, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>, 
@@ -102,6 +102,7 @@ the object can be allocated, its slab freed and the page removed from
 the linear map, for example by an unprivileged memfd_secret() user. The
 read then faults and the kernel oopses. Only debug_pagealloc kernels
 use copy_from_kernel_nofault() for this read.
+In 6.1, memfd_secret() needs secretmem.enable=1.
 
 Always read the free pointer with __get_kernel_nofault() under
 pagefault_disable() and return NULL on a fault. A fault means the
@@ -112,6 +113,9 @@ A test module triggers the oops within 4000 iterations on arm64 and
 x86_64, and patched kernels survive 200000 iterations. In an arm64
 alloc/free microbenchmark the fix costs up to 4.5%. Always calling
 copy_from_kernel_nofault() costs about 7.5%.
+
+[ 6.1 has no freeptr_t, so this version reads the free pointer as an
+  unsigned long and decodes it with freelist_ptr(). ]
 
 Fixes: 1507f51255c9 ("mm: introduce memfd_secret system call to create "secret" memory areas")
 Reported-by: Willy Huang <willyhuang@google.com>
@@ -137,23 +141,23 @@ draft of this patch, and reviewed and tested the result myself.
  1 file changed, 20 insertions(+), 6 deletions(-)
 
 diff --git a/mm/slub.c b/mm/slub.c
-index 4ada836b8e97..3c73aa322b54 100644
+index bafb09a3c00a..99c88734932e 100644
 --- a/mm/slub.c
 +++ b/mm/slub.c
-@@ -435,15 +435,29 @@ __no_kmsan_checks
+@@ -400,15 +400,29 @@ __no_kmsan_checks
  static inline void *get_freepointer_safe(struct kmem_cache *s, void *object)
  {
  	unsigned long freepointer_addr;
--	freeptr_t p;
+-	void *p;
 -
 -	if (!debug_pagealloc_enabled_static())
 -		return get_freepointer(s, object);
-+	freeptr_t fp;
++	unsigned long fp;
  
  	object = kasan_reset_tag(object);
  	freepointer_addr = (unsigned long)object + s->offset;
--	copy_from_kernel_nofault(&p, (freeptr_t *)freepointer_addr, sizeof(p));
--	return freelist_ptr_decode(s, p, freepointer_addr);
+-	copy_from_kernel_nofault(&p, (void **)freepointer_addr, sizeof(p));
+-	return freelist_ptr(s, p, freepointer_addr);
 +
 +	/*
 +	 * The lockless fastpath calls this before its tid cmpxchg confirms
@@ -166,10 +170,10 @@ index 4ada836b8e97..3c73aa322b54 100644
 +	 * is not used.
 +	 */
 +	pagefault_disable();
-+	__get_kernel_nofault(&fp.v, (unsigned long *)freepointer_addr,
++	__get_kernel_nofault(&fp, (unsigned long *)freepointer_addr,
 +			     unsigned long, fault);
 +	pagefault_enable();
-+	return freelist_ptr_decode(s, fp, freepointer_addr);
++	return freelist_ptr(s, (void *)fp, freepointer_addr);
 +fault:
 +	pagefault_enable();
 +	return NULL;
@@ -177,7 +181,7 @@ index 4ada836b8e97..3c73aa322b54 100644
  
  static inline void set_freepointer(struct kmem_cache *s, void *object, void *fp)
 
-base-commit: 0ad7a9343d6d5b101c34035514f78da107e48a81
+base-commit: 69b5e7ce35d05db6f1ce2d86e6aa3251eef12e96
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
