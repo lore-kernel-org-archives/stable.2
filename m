@@ -1,115 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797950695;
-	b=t3ZKWHSyCmQI6O4eDivTBr02mFIUilNlQi1XAte5bRV2ad32DhWUN8O6kgpDTqQ1YvFH
-	 bYIXIjH56RY2dTYodeblC/Tn2w3hTQPMQxMzpm6AoCZXVMsUR5SKweV9dGtNPLbRXsdZR
-	 jGF79aRJ2vOInaAJ8W5cEU7usfx2XTplC7n9S1X3U8cAoghsx0lQfLbrziPfK40zcpA9D
-	 LoeNz/li1pEFlTCYbCDuXst/XqT6G4jViHMrtenwpAwiprSOKMTMe2r7I0mDuCzmAPMqm
-	 l5gSsB5JhbGqwEe0pUNBRf0fPhnS/t4vaPLWKOKTMeaB5qzdRAyv9sDreHBp8jr+qpg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797950695;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=DlBH8OYpYByX2QOrZx+uYcV8w/gtY6TYVZYwJDVzUpU=;
-	b=GDNuydGxcAtyUzk2e/CYNPTZOWF5HP/jNeIIOTPtHGzg9UfTqdmPl+Wrpk/sBYi2vvca
-	 CaubGq/wy/vF/V3cisIq3l5+UZh/cv5lXrGamfIHoUGvazzqD4fBTOABq8zpsQit4nWMY
-	 9MJcGC4si0gu+6nmSK25HLyC+0FHvkGaRtEquarhCdtIVwrnSpzmXjNlZjqV0vM0VikvV
-	 CgyBG0t/E01mhQ7S6pFJzq8rGyGB8emcq0UXtJ1LnwzBO8+5sCRn3XtrbrBAPmmDfecE5
-	 x2/vr7q+vEhk83oleoLERFQTKGX9P60WrPlN/sLm4+CkkhGIOVGU4XTJNXlvyZnSPrQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=h6FgDNai;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YO3b5FxH;
-	arc=none smtp.remote-ip=103.168.172.149
-Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.132
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797950727;
+	b=qi5gPvPYw1ZeMNOBaQCDFgc/AeKpHiruItLoosU7DYsuhS9yBZbcjBYeh767F83zy0jS
+	 +ckBgozGNbhH5dtafI6nLNBPb0xhcFoCtL+ATMgFcqvp02Fmplq5Ppc9W03b/HDq62z6l
+	 G0dT66yANlUGa85U0zouwLZJjpqT4jb31NaRrOUnPCaNsWTAnhqo/Uu48qWtFXU+zjcWa
+	 +xCbgts1//cKfx77ChwmS8kDtGp2CmIasIJSvlWTK2aOSeMrJxGIrEVUfvvrJHU6P7GE2
+	 yq3fF7XJi4i6K+YehGLQ/wCiI7G1xzntEBWLxxsUvgdZ8x3n5XZtlq5Qe49hZIg6/oA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797950727;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=v9eFGjQf4Rz4m7IT9XJeA3Td7PT8UF76vVVwNuxeFiA=;
+	b=wdefPnxavCmSpxALdAu+g0/jCUcK1VIH+3mAAeoIHOeY28C/W/tc8Lhv5GUic++lNDtp
+	 bbLgV85DbgW3q+8aAdZ9xhzEJ12cvCVGYUiwYLG+JqjigY/pssGg5vJ+ZFnUNiPEi7MA5
+	 nBQigaqDU1TRgYP9Z2lz8k7kFeJwe6m0WEl8EY8qHIKxopBoyyqKvaqfntRifGsEnGkEb
+	 n4Ifek+XKpqhg+Z0453fQ+JHO6fCyDubfW5bbTwoAcv5W7G6DcRbg4JTQWGsGzgIgF28g
+	 +j0hPHjga/IDdjY9hxTVcp0dl5y6HwXuHGzlscRyPbb8w1RnJv8bYCz+cKFEEW/o4Eg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=suPl98Rz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.132
+Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B720C606A680
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 14:44:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B720C606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 286B6606A33A
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 14:45:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 286B6606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=h6FgDNai;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YO3b5FxH
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.phl.internal (Postfix) with ESMTP id DBC6EEC02C2
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 09:44:53 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-06.internal (MEProxy); Tue, 22 Dec 2026 09:44:53 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797950693;
-	 x=1798037093; bh=DlBH8OYpYByX2QOrZx+uYcV8w/gtY6TYVZYwJDVzUpU=; b=
-	h6FgDNaiNyPc6QP/38s5fcD7C9Hbna6WsNX9T57K38OU8ExjNyRjnrErxYhTenAr
-	7T/gEgBnq70LKJKjXXowm+TxpnGT2df5wfGD60mZ2raGTYR1HZ4aRfMZ/EPFC3zH
-	Xb342+FjMOl2HuYqggtNy0QU22YESnWr2EMaRu96iNYK73JcMhU4VIOcKlWswWP0
-	zqAlOq2keUaE3YZiuZLqUHhPiDFBamM9nSKN2qH91pOriZxxv90BC1o2KVE+zn5D
-	ixu2KsSIivdaghiGnOs9excDwQ2t34KSYJvj7CTjvNYm4hnfhnOy8pEf7wzVl3Vb
-	s7bCbr91jlYVWzC4wwcIzg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797950693; x=
-	1798037093; bh=DlBH8OYpYByX2QOrZx+uYcV8w/gtY6TYVZYwJDVzUpU=; b=Y
-	O3b5FxHED+RPUTQE0wFrKrcwdHYteKRByzBPOPMRswRtyXt+hLoNMkx9o/Xn+n0N
-	Gwp8sOYsdSNUXMXEnpAaIM3V2pmIAUesTN8mCdTcRaHNIMnj/uhWv21e3jC8OHpX
-	U4YBJIrR+ll7p79UiaOejPDCCGRj/r7JEhn/0el7XWYw1A1p3BYbt4OgEDfFzQoN
-	XewZCbKhT23QiWF3StAy+7uS25cyklsKgXGauTpl2/6mEhuJLflVVANluTq4fGC5
-	3xXw5F7KPqT4w0ld+I23tMmM/eaRNJ9EhOVIxUQ6ecJBsXiScHaW/PRaz+Kl1U33
-	w9oVWEaHA7waSIWsMrdtw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797950693; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:HGn48Ym7/wOg6Zf5H/hWcXcaERoRGO3s8HTNRflZR8nOkLf
-	SCDrIfqm6uh048dVx+6nMo2srWkc9iSurCoctHo8wKDNYlfmTeG5PcaD7RfwvRKC
-	syOHhDjUoi2Fu8pHW1iFLwI3qVNOtdzP4/BFxsZP1D3z4Zrjx5nGNvk04evfZaIj
-	5oQcczWSLkCfay4vecSROQEWIlAEas/6Mzy1a8tftspZHZArbeNr00nm/gyD8tm+
-	1Yx7y+XoCGcvSRp9fZPGInkJ4/J0NrU6rgRf644g5UDxA9KtWuetIfZ5ba5n2vZR
-	JTJ56RpUdqbrxp3oTfY1Wu5NXuxes0bIP31SECg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:KVXgkr9bmkDjXkee+VX9vyZ1uBEvCzAwqb9Z5Ou0UwQ=:Fi/fV5fpShOl3tfSTMb9IW8+NOQGJImyb/Mzb8jiWmY=;
-X-ME-Sender: <xms:5Ywqa_lYuhBt5JZHS-CdvDTEnkVazn_JuudkvDEQK-A_uQCbbwigXg>
-    <xme:5Ywqa-vm1lplfRHGUVIHaLnr5QWgJzV3QVjfXKFCfFAUIdtmNaJIBrz72uRXRejer
-    XaaxZeBMc6Xa_qNDQeXES83CXfMIWZK-BAYIdJv3F2v_agEXXIFtIoz>
-X-ME-Received: <xmr:5YwqaxJbr3QNuIxU8vTscwoT1MhUbOa9enDFUsRffINvWG9pbRdgl2soiRVKpNY_5qrJpkatXQtxLOm6X3_TWyizkE4dL3_N>
-X-ME-Proxy-Cause: dmFkZTFcB2gJQlnQrOzMR1JDXRghzLmfTAcI0Ec2oRvwmJ/WBBqAbhtwjWiyo+ZA4Tv+/j
-    v9aCRPMlIuOwa/or/3cDkMt6qz7TeNnLi6Mp0vOz0NP9AFnYDuHdfZU2Mt0Tsn4xQQeUr6
-    omiQ6FXxuR8ZwzLmWYFR3dWbkf6mrL02t2iCWjhKOCdjSIYY57I22YgNGvaxeZR35+h9sJ
-    Dd5RTI0rb4JOtBWNA96F1hKd+TvYWn1dpfxqYUuZB9zRCE62g/PAJ7si2fyrh/W/IjjKg9
-    XOJRY9/onFH2uFXSgAtcPCDC+lyXM0AYEj7Dn+BkLLwgwALnw5KYRXYyntPC8u1qtcb4EZ
-    9KK23XyyaL/vTVa0OxPTCj2T/Sufzdihs8LpjCriqFhhEPhrRzKzotVVHPoWvACusrIIeA
-    U/2IIKmtA0HZg4L9+q6pxXbc5yJTRyWMUdv09g7FIQereV6JONrWtoQ6rvww8mTwTmuCe4
-    eax82NgsobIJwrAV43s17Y6AQ2cfb8WIEKn3CwIZ0GK3aD9VXiaCPQ86pqePZxH+lg6YXt
-    xOgBgBT6Y4rv8SF5O+Q35X+WQEO/Nybn14Z/r4Orp/OT2H3zLIGZICxZvMbhywghShr9x7
-    x6BLKcn959G3XfNkSm0nSW/1xBaK2q/88hS/WyEVyxAs8bi3lYvTF/APn+SQ
-X-ME-Proxy: <xmx:5Ywqa7jchh74goSf3uqJWPKKBWn0r-5_d6W6vZDsAr8wdDpWoKjS7Q>
-    <xmx:5Ywqa1sDxa6FKFbG-Fxl7sa5FQ_onHPRVX5ON_r1QAfGkDszwSihUA>
-    <xmx:5Ywqa1jGJS2aG2RGYYtgUZy-G_iMq6EoTRP3nzwekyV-u-Nys9fXRQ>
-    <xmx:5YwqawelMlzwxuYyeSJfKLJ3ik-DsfwZDBJq-wKubRB_xWIc9bGOaA>
-    <xmx:5Ywqa34n-k8YYMjZS_IVIzYICop7Zb0gZMRucG-QA5b_GnU52sXMg7ls>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Dec 2026 09:44:51 -0500 (EST)
-Message-ID: <5dd5d2d7-a627-4ace-b32f-99509a572302@pobox.com>
-Date: Tue, 22 Dec 2026 06:44:50 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=suPl98Rz
+Received: by mail-yx2-f4.google.com with SMTP id 00721157ae682-8b921092397so957247b3.0
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 06:45:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797950725; cv=none;
+        d=google.com; s=arc-20260327;
+        b=L2jh5JhIVvvqnf5N1qt1a+gOU0uuIj4TfLkMjeuYZtO+VDhWoZBoWUNePoYx3AFSZc
+         oRE/nOJzBaPs2jc/THi6LR3Te41u8VGQHvDdtguScX/6qpezequZlp4e8XHn+JNpysEr
+         9hHq9g3kfwvIBAUIRW1FtUExIKVX2k9gUwNlUCOZqHNKPymHd6oGyXSF9sZh4tR2Cn/C
+         1Bw18P22bql5Jn+WRTiLDgDD6t+5Y7V3C6rca7MZOZhdqPSbgkAUc7n2yytbc4XuOJ50
+         C86Ssp+LbqudLQ7EZ0j1RQS8ntOyTOAI1vJvXOGyECzv3VClnJ/EzGK9J7yaGOuxmb/c
+         5d6g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=v9eFGjQf4Rz4m7IT9XJeA3Td7PT8UF76vVVwNuxeFiA=;
+        fh=Jj4jIDwbeeUkNU50mcBq0x6Dmeyau0S0iXuiP4iEfag=;
+        b=dBCGvkKq12nR7GNPPSNzLic/FIRpA5LSx6j/mGRCOyEXU3i9SpcGEtZhD3tFTljNHg
+         NY8g4jVIlGU7EKw5LXXWSHbk/nIrpFOPPSdeNz1FKK+NLUJTk0GroMfT06gZ2m+nx/lK
+         ZHQnE0iFj/ibjgyhFuiE2SV21wiXFmCvvGC5Fz+dvj+6uihwTyEjAt0fQCnnNqdCkLsL
+         R04c3Rgpochds4V5728VRotbFzS83x3ueDEilUpzZ7m/7eWNEjit2lLs2lqD+NJLvV6x
+         oPCJUywzWZ7iveu5okcqR/ZI6tnBqSaYuzOl6EPLKxWT08qjF5cZjnnV7AMAsok6cXcg
+         k6bw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797950725; x=1798555525; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=v9eFGjQf4Rz4m7IT9XJeA3Td7PT8UF76vVVwNuxeFiA=;
+        b=suPl98RzEKVkvWk1kvQYuXWqZdY0R1vdREVVRHdEZrUlVLjMi2Mc2KeGORS6QBbhqg
+         wR1+8qtkMdvyIA2aHFApox0Gzb4tee9icMtIk0Em/ZOr6jJhof+TjEqy3dgbj069+zy1
+         YcxeqkwV30crDqF/gbV4jVjH7XMMAp5Xsgyf7v3KxBkgzQHdsBf8EG5maBNZiitx2drV
+         /pSRbzPTEwgjLIwF2deSeCUDkLfYuEVage3NUtvuHYTmjd4KbqdlAh7RPcNzzyNnOLlE
+         3dCElTkGO2nwdtZNZVgjAbkJBSCm1XJA8XamyUZdIMp61viHnsErsMW9g93FF+RTivrD
+         hbJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797950725; x=1798555525;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v9eFGjQf4Rz4m7IT9XJeA3Td7PT8UF76vVVwNuxeFiA=;
+        b=jGurm2flncOD+R3M7ZQrm3sCfJ+tWAX6PqJYkIXogW1Rt/umjwt4VIo7kXbdonilip
+         JnC3nlkBNFQC2vYLahwRnNbTQuvXnz+mWfyF+uYPVvwEpQ4L/e/IMORTZZ66svZwzeGg
+         4/P1awd8+JGD04UMuVsPQ7ffG2dxk89WymZYdu1BlPbDrIwvxEej5ia9duDJiVCeqrYU
+         Ul4lox6s7Fd/uNlj+c0z9yTiEwoS4yHaIMNgRau1I1Ml1uSbu1gHLhrhAZp+pV7CSjeb
+         azcRgNzApykTO18SxW3yQU+vdzuUSUlZqKIIa9Y0gEYiC+jew6Sx/JbH1Ws4hEEi4Vwo
+         r8tw==
+X-Forwarded-Encrypted: i=1; AL+hErER5Re7EHCWqFPkvWx7xDNAWQsbvIJcBKd/3Udeolx7+e1KsTNcAX3DLU34K/fh9LeDurDLxss=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWyMNXhnjAIdx+OsGqKSiZ6fUqSe1N8zNzA5K+kVsE68LqBCdw
+	iF2FazsV0pSYvYiGaQkhMs+G/qw9rrEnaUlbKqVCh7gdmZqbrBpe1LbmufIPBnlgcZMOycplKel
+	eCEb+A8qSYd6C3XTWcw7QNphy3jnPzCQ=
+X-Gm-Gg: AZFdTZcwm/cWF4tR6RrrzJRh5jrMwAQtbDRhQ4n5eJPgBUhe7FeRhDg+EUoKtcBJfBF
+	romqITIEctfjQ4kIfLd6q+gZ14jPxsNF3qhubcaZROc4AoyhIB8RUbpJjBY1tn9ubud/eQbHzOL
+	UkMQx7wZukKTSgsTQMlQrEnYZ9nZpjrGcjMH/v/SOVAOr6iJi0Km+x07UjGppYT2qzNZYPb/eXn
+	aBv4GunK/S4BBNF7Od0BXrm1GROhwPmpdxNYQ5kfXTtytk+ArYUobXcHAh2IGID5x92e5dLjhq/
+	poac0xo94UCh8gPqIpsLWO7BVvUdH/Nyr9C9QbUYRglNU82K4U7v1qCX41/ywtSAAbye0k4KQVV
+	C7PU3SSpJABTBGMhwslONFRltgZdMcbvmBVACyzbJ3ZYjfXWVH+7p5m+y1W4=
+X-Received: by 2002:a05:690c:3481:b0:8b9:228f:15d9 with SMTP id
+ 00721157ae682-8b9228f1829mr1990277b3.13.1797950724905; Tue, 22 Dec 2026
+ 06:45:24 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -119,46 +104,100 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.18 000/336] 6.18.71-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261221155103.306125005@linuxfoundation.org>
-Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261219044056.3893997-1-l1za0.sec@gmail.com> <179792726131.28453.10068065467947831204.b4-review@b4>
+In-Reply-To: <179792726131.28453.10068065467947831204.b4-review@b4>
+From: Li Zao <l1za0.sec@gmail.com>
+Date: Tue, 22 Dec 2026 22:45:13 +0800
+X-Gm-Features: Aa3M54qJ5yvoALA16kXVSbKlO3keV7amwfMu23qjof6aQXrRtEtccZCnB56SYpw
+Message-ID: <CAAwbnpfhoL-grZtE+zy1CDPj2J7sduSutBhPC5kJwzqK+X3QbA@mail.gmail.com>
+Subject: Re: [PATCH] net: ena: report a generic reason for unencodable resets
+To: Gilad Ben Yakov <giladben@amazon.com>
+Cc: akiyano@amazon.com, darinzon@amazon.com, andrew+netdev@lunn.ch, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	vadim.fedorenko@linux.dev, horms@kernel.org, itzko@amazon.com, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/21/26 7:49 AM, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.18.71 release.
-> There are 336 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Wed, 23 Dec 2026 15:50:31 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.71-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
+On Tue, Dec 22, 2026 at 4:14=E2=80=AFPM Gilad Ben Yakov <giladben@amazon.co=
+m> wrote:
+>
+> > The device control register has only four bits for a reset reason, but
+> > RX_DESCRIPTOR_MALFORMED is 16. Shifting and masking that value reports =
+a
+> > normal reset to the device instead of an error.
+> >
+> > Map reasons that do not fit the device field to the existing generic
+> > reset reason. This retains a distinct driver-side reason while avoiding
+> > an incorrect normal reset report, without inventing a device protocol
+> > value.
+> >
+> > Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+> > Fixes: b37b98a3a0c1 ("net: ena: Add validation for completion descripto=
+rs consistency")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+> >
+> > diff --git a/drivers/net/ethernet/amazon/ena/ena_com.c b/drivers/net/et=
+hernet/amazon/ena/ena_com.c
+> > index 9b14cddf4432..9f644f29fe66 100644
+> > --- a/drivers/net/ethernet/amazon/ena/ena_com.c
+> > +++ b/drivers/net/ethernet/amazon/ena/ena_com.c
+> > @@ -2381,6 +2381,11 @@ int ena_com_dev_reset(struct ena_com_dev *ena_de=
+v,
+> >               return -EINVAL;
+> >       }
+> >
+> > +     /* The device reset reason field is only four bits wide. */
+> > +     if (reset_reason > (ENA_REGS_DEV_CTL_RESET_REASON_MASK >>
+> > +                         ENA_REGS_DEV_CTL_RESET_REASON_SHIFT))
+> > +             reset_reason =3D ENA_REGS_RESET_GENERIC;
+> > +
+> >       /* start reset */
+> >       reset_val =3D ENA_REGS_DEV_CTL_DEV_RESET_MASK;
+> >       reset_val |=3D (reset_reason << ENA_REGS_DEV_CTL_RESET_REASON_SHI=
+FT) &
+>
+> Hi Haocheng, Yihe,
+>
+> Thanks for the report and the patch.
+>
+> Agreed, this is a real issue. Reason 16 is shifted out of the mask, so
+> the device receives 0 (normal reset).
+>
+> The device does have a way to carry reasons above 15: an extended reason
+> field, advertised through a device capability. We already handle this in
+> our out-of-tree driver. The driver splits the reason into two parts and
+> writes the upper part to the extended field when the device advertises
+> the capability. Only when the device does not advertise it does the
+> driver fall back to ENA_REGS_RESET_GENERIC. The change is in our public
+> amzn-drivers repository:
+>
+>   https://github.com/amzn/amzn-drivers/commit/7975b2ed3235b243d6d012c3ee4=
+9ce28f1a18381
+>
+> With this patch, reason 16 is always reported as GENERIC, so the device
+> never learns the real reason, even on devices that could carry it.
+>
+> Thank you for catching this and for sending a patch. We would prefer to
+> fix it with the complete encoding instead of the GENERIC fallback, so
+> that the device receives the real reason when it supports it. We are
+> preparing that change for upstream and will send it soon
+>
+> Gilad
+>
+> --
+> Gilad Ben Yakov <giladben@amazon.com>
 
-Tested on my Lenovo ThinkPad T14 Gen 1, an Apple MacBook Air 2017, and
-an arm64 virtual machine. Working well, no regressions observed.
+That makes sense. Using the extended reason field when supported is
+definitely a better
+solution than falling back to GENERIC, as it preserves the actual reset rea=
+son.
 
-Tested-by: Barry K. Nathan <barryn@pobox.com>
+We'll leave this to your upcoming upstream change.
 
--- 
--Barry K. Nathan  <barryn@pobox.com>
+Thanks for the clarification and for working on the complete fix.
+
+Best,
+Haocheng, Yihe
