@@ -1,99 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797924821;
-	b=Cl8rL3R+kHD1J5TtEDld8LW+t4BrqwJm4kGtxLtMcxZLMeNW/+M3usDA6tcWm+OoCzw2
-	 Nm1JDxd2vt93YgpnQYaf2UZa9lAw3hjQC5858mY5dTAuCIkhqw6V8jkqlD9P/q8d48tt/
-	 h7zSqkEkdxICEgvw2BOfGdiwQmmTSOLTmUFM2YC3BhMTG8Yc6fxaldxw78+5ehuEkKa94
-	 fhfcV95k3FP+i64ajwdV9+4hqbDBXpJTDa1e9A8RMHBWAJVj9vNkBriWE6CvIrg3c+yep
-	 obMnK2WI9pvHo8rkPI1KVmopcT/eMK+iQXFUrEIQhQBdCggXs4LmdD0xhYTZBJSQctg==
+	t=1797924968;
+	b=xYV8MzdefBQTOe1DARCaFGNy5FKfqUIF2jKATyWSSwnnklNajjPDZOVs0eupqpD66BTE
+	 Gt6ZeMOFukoGsIozMuOFczxSLa0rhNHYNBTiMekB1rwt7kJW3okr9VFD4CIYP9D0qMU8/
+	 WBx1qQLhZ5C2MNhJ1oaMAhVFNjpRQ1rrOs3tKJu3LrxP8DNdBSlZxbZ9uBFbOsp6MLVOK
+	 S/6hlZ60EErH70hsbZML81GWyJpNWrDiiNGXSbSFYM/KerjUzpLze3bhoO54uXjmyXK0A
+	 O9yIQVvteP2tKe27dJAfbE89kBJ/phIWaaLpvlph/p4zAtWl7xXYoz7evfK26K/TkGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797924821;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mzf0pkc6XBadaQOxwsFx+jerKsd7asPRKHTwkANP91o=;
-	b=5SZjB6BvTz78N/z36O+mI8CV4YPxrHzgSfJPYkocpYScmv7nGVAdBlFfbqmeDg862Umk
-	 3R2g6ZRliR/h3GGd1+utjw/pxSQ1OJMEx9Erq9dTjYY/jkq2bilk37Wvu3lpDkJ1oiPew
-	 mwOhhJEyKbXujFqPYOaQgn72GLGJiAR6dC362VASWVCHmNHBR7rC71hUIXHPAvAWMbPeP
-	 Er67OA3pQVic5ewMycSpb2UDsvfR4wSbpGcvCl8epWODk8q1Ls981EN7gZmt25tA7tbCD
-	 nkA1KMJByY5vH/wJWQIArqIKXxnQu0GAPS+oLdoib5P4jfmdbYLcP3LRzepOmg9d1Nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797924968;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Message-ID:
+	 Date:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Xoba0IDFVw5Jy3+HUG460N6M+ENsjtn6h8Qz1Zay9NY=;
+	b=aeBRfgd7edLL1nNZywyoS7l2/u9Z8P2H9LRsvZy8PcDPmCWJIEbq8SSYr52vAMGJ83Eg
+	 IDlQqGrnhaKC1OZTL/fyuwCTWwet3WBel4o0aQQ2ox9vOWmdggteL1WsRrrxEYvRdpoFr
+	 aYte0gN8Rn+Uo4pcC8RwGlcMoQKPcSEjEn2ItltQnNj8Pzntt6Z1O5hpfEwJ/9bGAX5wg
+	 eDuWfFAJS+ww0xzP7IpKOxUkDNtWrjtrtMT0/3wq3gtU/klrRvJucwAN+4/5TaWUrz128
+	 z7uYhzmZNqc8tyuatv7bfJkn57jGZEaaSoHPs5WGXUHIDBUBdDlHylINm7sHAn6aQBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZX7bOHoE;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D03FB606A31A
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 07:33:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D03FB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZX7bOHoE
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so191037a12.0
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 23:33:40 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=206.189.79.184
+Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CD974606A31A;
+	Tue, 22 Dec 2026 07:36:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD974606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797924820; x=1798529620; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mzf0pkc6XBadaQOxwsFx+jerKsd7asPRKHTwkANP91o=;
-        b=ZX7bOHoEm03I7vpjrMpozuDpvvmln/VtA8RmEVRINzjpsD5+gR2Qauwxt5wfCDWOqe
-         xFW1AbAzE3+oRwRfKSzbYdbIKJuI0nZ0jio2fx1nqEzbh+gS92WtoyBCSxuhQ00VvIJP
-         gBC7P4+/TLwyTFbnxZpukOkm2w2sOxiTKOerkurwk8R1iZDo89jWF8KaP9/IfhXNCfDt
-         HkZTX+YAzWy4D02FQxirEoOP9Erc503UNiY1BykpD5FyYTOmnWHCXOdfu1zYSG3vAHdc
-         EDLyCpS/4Kge1W2oitvBajweWVMsqUn5ROr/+/uJ1+iFZ33WC7Z2KnH3teDTqBesJTdY
-         rtew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797924820; x=1798529620;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mzf0pkc6XBadaQOxwsFx+jerKsd7asPRKHTwkANP91o=;
-        b=JqFg498yiW2kLezn9qJc9KfUfepFTKxFwIfMPuEID0Ykr3biVgHAwgUdNqld8rk/ZU
-         1/QhA5voLLxFoF6BgFVQdcEKHp80Wafna0+dGC5RHKDfABIU68K7c4kzu5XJH5TegM+E
-         xipwfRIc0c2fPVEksGkGbm9Fcob/hMvjArSj+w6f4HDKJOlJ9hpRPh+OUgGflTm1//Ui
-         L+ewzJTuSc9HS/WcEVWP70v/WQaoQrYgs9guXoE7+aQ7YXQflPyQhbehFkpzOTF2OPu1
-         IyZjBQ5ETt1BT/yGDlkgkam5S/Y6dhOtjt7TrZdFbSDxuu4J1gPu0SE4/1T9ImNueIKK
-         kKug==
-X-Forwarded-Encrypted: i=1; AL+hErHzBBMQbKefBnY0HbwNOP83zravr/YFb316EgUo8hZsu1jGp5zhCqhSkIiPA9F4c2gShBSIyx4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9ke5Ao0F/TDGIs1KOrE4h/hKH1Uh9/JTEWL2wCqPt86wtcpB3
-	DQNu3B0FgyURvh0PD3f7PXthLZjOLNOK7EQ/ADT6viP52PV+cIxFr2t5OUROvW1AquA=
-X-Gm-Gg: AZFdTZdwPu1sFK/WADJE2/3yhV+bLaOfonWYm3pqCgMQpaSBUPWo48+0A75rlQGs2hP
-	pw6tThG0k5PHRm/WE8/JqM938brZJLVoYHl4ypwYABA7IBGUEemn3eOFRfPt4A+t0WNwNIUFcgp
-	mfTMKgrUimgvA8NXXFMH4aK4pGDrMFoEE11W/+7hnJGLtxKdtHWda6QNAwzJtCjzgv1BGOKy37i
-	aNOfBjgoAtjfKnsipuXCN0EOpkCnTyedcux7SzTM8OjN9WnPVaIn8xTDRAzWNtx+vYoQSnOSwHx
-	cCmJCiQhq0v2us+Q8cOGbRneE/d9lr2v4JvSH+9CcAxOHAqD321429RuOcFYyGrNnzV2qysj6+n
-	GUzK5cQmBzWHJ6aKsFcG7Irx05VO5IbL59Rgpx6DoBCSJpoq9XK+zTIsrfZ7kKKR15Lsu37t+6e
-	ytWvovApe+QfOxJrwQR4dbGJHREvKL8Nd+l1HvjgFkDmc7ZLwzV1c+I7yLu/DK7ecbS193lY2I7
-	mQFPBW/LwPzuunoMFpohlsjaTtLqcfaOys61qDTH8RvvNsMT36BKmYpcG94RNIfrUO0vKIPE8xs
-	mUUkOpzbwu/DtxAwpcsfTEwySd+fQ7vQHV0UtUq30gxxoazp15Vlow88R+pchrX8yIx+cBcyVxr
-	SZeJi+Tt13LWTcCZRizYO3Zz/gavQVI5qlGoX3nUKEm0L6o/t3PcS93s=
-X-Received: by 2002:a17:90b:1c08:b0:3b9:70bb:e858 with SMTP id 98e67ed59e1d1-3bbbb7bdd27mr1004971a91.33.1797924820098;
-        Mon, 21 Dec 2026 23:33:40 -0800 (PST)
-Received: from Dangel ([119.67.6.144])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b5c49esm16259260a91.16.2026.12.21.23.33.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 23:33:39 -0800 (PST)
-From: Hyeonwoo So <sid753855@gmail.com>
-To: 3chas3@gmail.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com
-Cc: horms@kernel.org,
-	linux-atm-general@lists.sourceforge.net,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	sid753855@gmail.com
-Subject: [PATCH net] atm: add sock_orphan() in vcc_destroy_socket() to prevent UAF
-Date: Tue, 22 Dec 2026 16:32:41 +0900
-Message-ID: <20261222073241.492-1-sid753855@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Message-ID:Date; bh=Xoba0IDFVw5Jy3+HUG460N6M+ENsjtn6h8Qz1Zay9NY=;
+	b=VDStpCp011fbE6gxgXn8yGTdkSQ17BIWgoyul1GYNyR1Cy5GgAIG0xOikvGBrS
+	Qve18LFmJpxEng3l83BP1wTJZqTzWCC+GnDWCRyusKNYr+B6D148Bxh1jUaLq7UK
+	Gqj6seBEil+3wPhLAawcCtJaFLurUfQtRJoeTEH/Blv+0=
+Received: from [127.0.0.1] (unknown [113.200.174.23])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkB2viFVKCprhvkaAA--.52249S2;
+	Tue, 22 Dec 2026 15:35:49 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Borislav Petkov <bp@alien8.de>,
+    Tony Luck <tony.luck@intel.com>
+Cc: linux-edac@vger.kernel.org,
+    stable@vger.kernel.org,
+    Bin Yu <byu@xidian.edu.cn>,
+    XinCheng Wang <26031212453@stu.xidian.edu.cn>,
+    linux-kernel@vger.kernel.org
+Subject: [PATCH] EDAC/x38: Keep the MMIO mapping in private data
+Message-ID: <179792493703.12556.8004515287966239268@stu.xidian.edu.cn>
+Date: Tue, 22 Dec 2026 15:35:37 +0800
+X-CM-TRANSID:BLQMCkB2viFVKCprhvkaAA--.52249S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxurWxuw4xuF15Kw4UtF4rGrg_yoW5Kr15pa
+	9xG3WYkayFyr17K3Z7Ar4jvF1ay3y2g3yIka9Fy3yIvwnIyryqqF95tFy2yFyrC3yvgF4S
+	y3W5t34UC3ZFkrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9m14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
+	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
+	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr
+	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
+	rcIFxwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_GF4l42xK82IYc2Ij64vIr41l4I
+	8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AK
+	xVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcV
+	AFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8I
+	cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r
+	1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x0JUD9NsUUUUU=
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUPCWspPAI9sgACsz
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,64 +72,110 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-vcc_destroy_socket() never calls sock_orphan(), so sk->sk_wq and
-sk->sk_socket remain pointing into the socket inode after close()
-has freed it.  When an ATM device completes a transmit after the
-socket is closed, atm_pop_raw() calls sk->sk_write_space() which
-reaches vcc_write_space(), triggering rcu_dereference(sk->sk_wq) on
-already-freed memory -- a slab-use-after-free in sock_inode_cache.
+The X38 driver stores the MCHBAR mapping directly in mci->pvt_info.
+The EDAC core releases that field with kfree(), so normal removal
+passes an I/O mapping to the slab allocator after iounmap(). The
+edac_mc_add_mc() failure path has the same invalid free.
 
-The race window is:
+Allocate private data through edac_mc_alloc() and store the mapping
+in a member instead. The driver continues to unmap the register
+window, while the EDAC core frees only the private allocation. This
+also preserves the existing probe failure cleanup.
 
-  1. vcc_sendmsg() charges skb to sk_wmem_alloc via atm_account_tx()
-  2. dev->ops->send() hands skb to the hardware
-  3. vcc_release() -> vcc_destroy_socket() runs WITHOUT sock_orphan()
-  4. The socket inode (containing the wait queue) is freed
-  5. Hardware TX completes -> driver calls vcc->pop() = atm_pop_raw()
-  6. atm_pop_raw() -> sk->sk_write_space(sk) -> vcc_write_space()
-  7. rcu_dereference(sk->sk_wq) dereferences freed memory
-
-This is the same bug class as the X.25/LAPB UAF recently fixed
-in x25_release() where sock_orphan() was missing for some states.
-
-Add sock_orphan(sk) in vcc_destroy_socket() to clear sk->sk_wq
-and sk->sk_socket before the socket inode is freed, so that any
-later skb destructor or write-space callback finds a NULL wait
-queue and skips the wakeup safely.
-
-Reproduced on v7.4.0+ with KASAN using a fake ATM device that
-delays TX completion:
-
-  BUG: KASAN: slab-use-after-free in vcc_write_space+0x97/0x110
-  Read of size 8 at addr ffff888002ca37c8 by task kworker/0:0/9
-  Call Trace:
-   vcc_write_space+0x97/0x110
-   atm_pop_raw+0x73/0xa0
-
-This was found with AI assistance.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 0bbb265f7089 ("EDAC/mc: Get rid of silly one-shot struct allocation in edac_mc_alloc()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
 ---
- net/atm/common.c | 1 +
- 1 file changed, 1 insertion(+)
+Built the patched x38_edac.o and edac_mc.o with W=1 using GCC 11.4
+in x86_64 modular and i386 built-in configurations on Linux v7.4.
+DEBUG_SPINLOCK and PROVE_LOCKING were enabled. Hardware testing and
+runtime validation on an X38 controller are still needed.
 
-diff --git a/net/atm/common.c b/net/atm/common.c
-index 81195727fa1..488d309b481 100644
---- a/net/atm/common.c
-+++ b/net/atm/common.c
-@@ -190,6 +190,7 @@ static void vcc_destroy_socket(struct sock *sk)
- 	}
+The pvt_info ownership issue was also discussed in October 2023.
+https://lists.openwall.net/linux-kernel/2023/10/09/267
+
+ drivers/edac/x38_edac.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/edac/x38_edac.c b/drivers/edac/x38_edac.c
+index 2b55daca33..2400334c7d 100644
+--- a/drivers/edac/x38_edac.c
++++ b/drivers/edac/x38_edac.c
+@@ -95,6 +95,10 @@
  
- 	vcc_remove_socket(sk);
-+	sock_orphan(sk);
+ #define X38_CAPID0 0xe0	/* see P.94 of spec for details */
+ 
++struct x38_priv {
++	void __iomem *window;
++};
++
+ static int x38_channel_num;
+ 
+ static int how_many_channel(struct pci_dev *pdev)
+@@ -165,7 +169,8 @@ static void x38_get_and_clear_error_info(struct mem_ctl_info *mci,
+ 				 struct x38_error_info *info)
+ {
+ 	struct pci_dev *pdev;
+-	void __iomem *window = mci->pvt_info;
++	struct x38_priv *priv = mci->pvt_info;
++	void __iomem *window = priv->window;
+ 
+ 	pdev = to_pci_dev(mci->pdev);
+ 
+@@ -319,6 +324,7 @@ static int x38_probe1(struct pci_dev *pdev, int dev_idx)
+ 	int rc;
+ 	int i, j;
+ 	struct mem_ctl_info *mci = NULL;
++	struct x38_priv *priv;
+ 	struct edac_mc_layer layers[2];
+ 	u16 drbs[X38_CHANNELS][X38_RANKS_PER_CHANNEL];
+ 	bool stacked;
+@@ -334,7 +340,6 @@ static int x38_probe1(struct pci_dev *pdev, int dev_idx)
+ 
+ 	how_many_channel(pdev);
+ 
+-	/* FIXME: unconventional pvt_info usage */
+ 	layers[0].type = EDAC_MC_LAYER_CHIP_SELECT;
+ 	layers[0].size = X38_RANKS;
+ 	layers[0].is_virt_csrow = true;
+@@ -344,7 +349,7 @@ static int x38_probe1(struct pci_dev *pdev, int dev_idx)
+ 
+ 
+ 	rc = -ENOMEM;
+-	mci = edac_mc_alloc(0, ARRAY_SIZE(layers), layers, 0);
++	mci = edac_mc_alloc(0, ARRAY_SIZE(layers), layers, sizeof(*priv));
+ 	if (!mci)
+ 		goto unmap;
+ 
+@@ -361,7 +366,8 @@ static int x38_probe1(struct pci_dev *pdev, int dev_idx)
+ 	mci->dev_name = pci_name(pdev);
+ 	mci->edac_check = x38_check;
+ 	mci->ctl_page_to_phys = NULL;
+-	mci->pvt_info = window;
++	priv = mci->pvt_info;
++	priv->window = window;
+ 
+ 	stacked = x38_is_stacked(pdev, drbs);
+ 
+@@ -432,6 +438,7 @@ static int x38_init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+ static void x38_remove_one(struct pci_dev *pdev)
+ {
+ 	struct mem_ctl_info *mci;
++	struct x38_priv *priv;
+ 
+ 	edac_dbg(0, "\n");
+ 
+@@ -439,7 +446,8 @@ static void x38_remove_one(struct pci_dev *pdev)
+ 	if (!mci)
+ 		return;
+ 
+-	iounmap(mci->pvt_info);
++	priv = mci->pvt_info;
++	iounmap(priv->window);
+ 
+ 	edac_mc_free(mci);
  }
- 
- int vcc_release(struct socket *sock)
--- 
-2.53.0
 
