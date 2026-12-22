@@ -1,99 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797925646;
-	b=Q6ll0+wP12DZLq0nkdlU9kkhQQRPo2CD7v7o6mRL58QMspA1BwufWif0D29LQZGN1fRs
-	 TcCokw7RuoOltRnwpJHdK4mLO4dC41VgMalbFBdn2y40VYWcv1WW7TiqKVWhKrAOAG9E0
-	 LbMbcloPI0GvRgizXZrc5xjoB+zshN6mka2NRNV6h7tlSSWffUAFJgHmdQ6YOXcUVkOQ+
-	 h7wIDOIy3391nwOYLGgAwDPVykZEaDOQSKX1FNb7PJbQzEqNjkQRxxEKvs6PXoqFzqLkP
-	 SpudbLFqDF3rh07WAC8ZL2D0TiKTyoYxgoglg+/uaKm86/pglI+7Dm8vKMw1KI4rhvg==
+	t=1797926237;
+	b=wSh/YyapPH4dAR5qPKQAEMxm7W4A83FG6pFFYOyOyC4qlSOfYsYjnkaOabcrtkjaK2tG
+	 gEvfdM+B7DypYfslGq/zh6fd08mhs71wKNTM+ldXLdTsCiLQGGJa9ar4bGLfEVQQbweIb
+	 KCWIZCPQLMEmmLwmU9yvYmkYCwK3PVeASH4Vh+RhbyfjmjF9Or+x2D+3U4v5FzJRk6gc4
+	 H7OX6vKKs+wSZQ1KbOlU1UBJhF96+2W41tfFioHQiVFnuZz7FWhbzvyVOXFGa+52YntbN
+	 +1GrLymeH0Gfm4MOHI4yE0F0LyI504TGgwm7Tj17pD3kL/lvCfAKFLdjwNyTrNdf6EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797925646;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=uS13qqQOzPzKkVP4F9NOWQ/EjiXX40ukjGmP5Xyct58=;
-	b=KMoCn4pEZek9MlLSH0nIygOZyPDsL9wudsDosnye9FgJq5tvmq86yy2eseRwgMzMfKFx
-	 4i+EJdltChgYRcCt/5qF2xu4tv4FaL1gnfh5K+XVINwDGVjnQvXfXQ5Z1i/x1KA6DOnZd
-	 Dk2tbKawnHXY0u3J+BIClmzPdM0GYxG4av/IC3UkR3iI23AAdEnKi/4xLPaVmjkPF4dg8
-	 B58Spc6xP+hzBpO3EI+aJr6ITlEke4zfdBnMFQE6LVlH6d5Dr4h3FLEPM5MlMUe3wfW07
-	 AmkldzWPPBni9BOe5lWxJXibcFy1J3VvmSjTjtbpDq+s/TqBOO+JijZ8jMrKw0JvNFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797926237;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=55WQiqtCi3feAz0vTLDhjm2zyYCKluZHyv8IOLWRlcY=;
+	b=y64ZWjSgYk7v0d5KKwbU6iXRcpMv5sn6dhUyuwLsjb12IqlKOWnhvU8yuhGZ9Cc8+wf/
+	 SY5iXvXm8eeoRCsM2jqJvdPvUe7M75CKEf1bvt0KmFJLXUpcbkNKZ351/daJj7AbULXH5
+	 cLyHTTEgNXC+ydwuIyZo6iFcMLrCoZ2sUxYbdLJevIPUlo4TlOCX53I0/bx1Shv21UcI5
+	 AenxA0MvZ7siCOTvTX8CdMDgfE/KW4h0Uuo18Kq1p3fDzA860fw51xeWkolt5wKZ7/sk+
+	 9Q3EI/wZCOE0qA5aNFbup+tZQyv1YCg7w8PE6XfQRnt+8Ik4lTntKXIShdWDnqHfHww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p3qEqLAP;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LWZL1CSo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B9BF606A6BD
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 07:47:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B9BF606A6BD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC8DB606A31A;
+	Tue, 22 Dec 2026 07:57:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p3qEqLAP
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4efdb556955so175687f8f.3
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 23:47:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797925645; x=1798530445; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uS13qqQOzPzKkVP4F9NOWQ/EjiXX40ukjGmP5Xyct58=;
-        b=p3qEqLAPULLmMUVt96FtJwpB9ADFtyQ10ujMlhsI3BfnWrWBEemMuRQLR8TwINqSn8
-         lml9z6DQLFmqW+GwM5gLcre2yC5DeHoYfeprZ500gqXRHOYJb9E3AzCsSBnqopehhOWx
-         4Q6ihb3L3wLRl5MvHIK2cGisvK0t6mO5VlH6+rPtKRSPyNonSFxRexsofdhvtasCVcdU
-         mR/3glZTkJBvmlPMWSHgUMUuqHlpSlTw6Kt5xwAw7lSGp+MEZYK2Jhom3fWqEB8uKRqI
-         SAjobQ6eD3GYM9AOJTo8hUum2C+vG9TcaQCuIVSTOvRLj/Ci3hYDSGUOPLad6s5mgmHp
-         It/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797925645; x=1798530445;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uS13qqQOzPzKkVP4F9NOWQ/EjiXX40ukjGmP5Xyct58=;
-        b=0sy3DwYPX7yOwvgOnQhNEDg282yVNWXkKIWpx5KZkIE6+bJgE1Gllw6SUPaXyJU1qG
-         YAZyaVeQY7xUR7U8QfdGcjLYpWR+2EwZtUjpmdb3DjP8T4fRiTBu1C1houMPBw/nsVdf
-         rqoRlq531AaVDSyzfYnkapVdLAproOVSKjj8RS7J/TTSfEkIiGuAP0m5vlqn+ipvEQrv
-         LOqYe5dCZ4JkerjlQV4ul6BeefUIhvuFPI/n/AqVRh91w7B1mmXWACE99RyRtYfS4HJm
-         haK38pK+2DzX2Q/410hsy3GnSW5QWtHIeHkRkSLmFqqqOTwSlWcx3Pc8eYCk/09BRP1E
-         bS5w==
-X-Forwarded-Encrypted: i=1; AL+hErGSxJlZEwGvsSUSRgZSlQmyRAhAF3NhVHiyqK24PTPZ0zMIGv6BqV9iivBPWiQvIiR37Kbkuvw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHVu0gPWjn5PAFhzihHg6ODrwrGGKm6J+dZroTQGK8jqm3eNLbT
-	W1Ac8JNWa3yb0ynJmas9KLIIyz1n790jjaUzHzPYGzDCpFvg4BiEC905
-X-Gm-Gg: AZFdTZco7VL2y/8uVAZj04emixLcVQ6Vxf2SoymDvige74brWpdPUNtV2Sw/CeALMkQ
-	Acv/rUvvDVPorVmq2V1GdAT0pHJV66TPYgSwPfuHIoIuFi4uM6Ry080KVuQXoOvYnDDOIVd/Ntq
-	alCvZS9EutPIoRs8RAev0vGdHbZlVCOOFIad7kmHQc7HmiAAt+qgKWC4qeTHZkQCyeI4NtCaJUk
-	O2z+6u42BcPlN9+AW/WiEFHt+1XqFwDtT4PCzGxZU7RLIGeiifwnJuH1lGJ3ZA6KoXXowfym8xm
-	MasRoHBnlblOBb/YvWpuPGGHJqcKItXDXQ5t2aPPhR8/o3u5t4yeiI6Vs7T7DP9/NTV0cU+yjAm
-	2PbwT80lZl2dU6yvNQ0FXQ3Fl1yXssw1YH00XAmYNCegDc6dsSVeomPM5LRMxIA4zIopAP1vir7
-	U1E10uX6HGp5R/BwZ8Ez3sLVbSIVapkOZi2bzrYtWE3vdPRZX3j/eEJLF76WEC7K8vwgqxITM11
-	xQkO1CLcmkA9yeCpNaXG2IitZ8RyDoT7m4EV/nPMmA9NgzRuXXpwLOXmUsaAOlnrCFQesFWhQmG
-	CkD7xxExdJMSozDVssl8MTi4zga3ibSeEFbkb9krykRWN7jsesqDdlgF+7fsgZcQfCn94RMaprg
-	fAHn6CrJ8+I7dFtZOw9GOWkqy5A==
-X-Received: by 2002:a05:6000:2997:10b0:4b7:760c:70db with SMTP id ffacd0b85a97d-4effb7a700cmr1342665f8f.4.1797925644742;
-        Mon, 21 Dec 2026 23:47:24 -0800 (PST)
-Received: from raspberrypi.tail8df3e9.ts.net ([5.195.128.145])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm18540519f8f.19.2026.12.21.23.47.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 23:47:24 -0800 (PST)
-From: Jizon S Arakka <asjizon@gmail.com>
-To: asjizon@gmail.com,
-	Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] platform/raspberrypi: vchiq: Deliver a completion before releasing it
-Date: Tue, 22 Dec 2026 11:47:04 +0400
-Message-Id: <20261222074705.175565-2-asjizon@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261222074705.175565-1-asjizon@gmail.com>
-References: <n>
- <20261222074705.175565-1-asjizon@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LWZL1CSo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C18341F000DC;
+	Tue, 22 Dec 2026 07:57:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797926237;
+	bh=55WQiqtCi3feAz0vTLDhjm2zyYCKluZHyv8IOLWRlcY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=LWZL1CSooF53yeotbGo0TKg4ts06xFZYvoWhj74gA8GEwXaoBVWsJb4r1yYMaBPtB
+	 QV2fq0fcvsU85aZcIrl4ewZDOPlRLXPhV9B3bzH7PSIO8myakisZgcpTqFPUz6uwuT
+	 enOPVKrgkPFJ5FS0YEm2MbHvp9XxjScXvc2hX3Z3883yyMN0kbm+5uqj7P9P1SLX30
+	 Nh2u1Bgr6XYn5AH15tDXmwNeqXbvgwQBg5cms52sx0FxVsiwwGsc2We72lmOiXkFwv
+	 tWh6TcnsTQzsnp5fhKRNGrHQZfheDWFvoVShxzgDb+GXGibWz/BBL0ktw4pKo9vXrx
+	 j+rV/rpKfzcZw==
+Message-ID: <5466e918-70d5-4247-b95c-3272e3823dc3@kernel.org>
+Date: Tue, 22 Dec 2026 16:57:14 +0900
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,79 +51,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] ata: ahci_st: Resume host if asserting power-down
+ fails during suspend
+To: Lee Jones <lee@kernel.org>, Patrice Chotard
+ <patrice.chotard@foss.st.com>, Niklas Cassel <cassel@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>,
+ Francesco Virlinzi <francesco.virlinzi@st.com>,
+ Alexandre Torgue <alexandre.torgue@st.com>, Tejun Heo <tj@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, linux-ide@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261216155845.2474435-1-lee@kernel.org>
+Content-Language: en-US
+From: Damien Le Moal <dlemoal@kernel.org>
+Organization: Western Digital Research
+In-Reply-To: <20261216155845.2474435-1-lee@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-vchiq_ioc_await_completion() releases the message of a completion and
-drops the service reference taken for a CLOSED notification before it
-copies the completion record to userspace with vchiq_put_completion().
+On 12/17/26 00:58, Lee Jones wrote:
+> In st_ahci_suspend(), if st_ahci_assert_pwrdwn() fails after
+> ahci_platform_suspend_host() succeeds, the error is returned without
+> deasserting the power-down reset control or resuming the host.  Because
+> syscfg_reset_program_hw() writes the power-down bit before polling the
+> acknowledge bit and does not clear it on timeout, resuming the host
+> without deasserting drv_data->pwr would leave the controller powered
+> down and unusable.
+> 
+> Deassert drv_data->pwr before returning when st_ahci_assert_pwrdwn()
+> fails.  If deassertion succeeds, reconfigure the OOB register (as
+> st_ahci_resume() does) and call ahci_platform_resume_host(); if
+> deassertion fails, log the error and return without accessing MMIO on
+> a powered-down controller.
+> 
+> Fixes: 761a8c2765df ("ahci: st: Invoke AHCI Platform Suspend/Resume")
+> Closes: https://sashiko.dev/#/bug/linux-56256f75-315b-4a3b-a3e8-41382524c28d
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-If that copy fails, the loop breaks without advancing
-completion_remove, so the same completion is handled again by the next
-VCHIQ_IOC_AWAIT_COMPLETION call, or by vchiq_release() when the file is
-closed. The message is then released a second time, and the reference
-of a CLOSED notification is dropped a second time, which can free the
-service while it is still in use.
+Applied to for-7.5-fixes. Thanks!
 
-Release the message and drop the reference only once the completion
-has been copied to userspace, so that a completion that is handled
-again still owns both.
-
-This was found by code review with an AI assistant (Claude) while
-auditing the VCHIQ character device. It has been build tested only
-(W=1, arm64 defconfig with VCHIQ_CDEV): there is no runtime test or
-reproducer, as it needs the VideoCore firmware on real hardware.
-
-Fixes: 71bad7f08641 ("staging: add bcm2708 vchiq driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jizon S Arakka <asjizon@gmail.com>
----
- .../raspberrypi/vchiq-interface/vchiq_dev.c   | 22 +++++++++++++------
- 1 file changed, 15 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c b/drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c
-index f1c9c0d4b..ac81014fe 100644
---- a/drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c
-+++ b/drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c
-@@ -539,17 +539,10 @@ static int vchiq_ioc_await_completion(struct vchiq_instance *instance,
- 				break;
- 			}
- 
--			/* Now it has been copied, the message can be released. */
--			vchiq_release_message(instance, service->handle, header);
--
- 			/* The completion must point to the msgbuf. */
- 			user_completion.header = msgbuf;
- 		}
- 
--		if ((completion->reason == VCHIQ_SERVICE_CLOSED) &&
--		    !instance->use_close_delivered)
--			vchiq_service_put(service);
--
- 		user_completion.cb_userdata = completion->cb_userdata;
- 
- 		if (vchiq_put_completion(args->buf, &user_completion, ret)) {
-@@ -558,6 +551,21 @@ static int vchiq_ioc_await_completion(struct vchiq_instance *instance,
- 			break;
- 		}
- 
-+		/*
-+		 * The completion has been delivered, so it will not be seen
-+		 * again: only now release the message and drop the reference
-+		 * that was taken for a CLOSED notification. Doing this before
-+		 * the copy above would do it twice if the copy fails, because
-+		 * the same completion is then handled again by the next call
-+		 * or by vchiq_release().
-+		 */
-+		if (header)
-+			vchiq_release_message(instance, service->handle, header);
-+
-+		if (completion->reason == VCHIQ_SERVICE_CLOSED &&
-+		    !instance->use_close_delivered)
-+			vchiq_service_put(service);
-+
- 		/*
- 		 * Ensure that the above copy has completed
- 		 * before advancing the remove pointer.
 -- 
-2.39.5
-
+Damien Le Moal
+Western Digital Research
