@@ -1,59 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.237
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797907206;
-	b=iYOw4c5kAd9mSkM8aBsshPbkfQYF/2+aR5H36H18rxEOU5lt2YAv1ZdMGDRWwcIsmCvC
-	 XZ9LvpgM3ftbr3EL1eqwz+LFc/a3IJtmZIZ2bGBpGcH4jEVq4a2gWW/A04CMZWjQOdTK8
-	 Y6yJhdyjDtykfdNbFRxOkn3uNADvqczuL/VjRlmkcHPpyJCSREnZIkkWkA0yF8QuVsTUI
-	 CqnBIe2iELDqmo3qC7dvofufeDUQ4Cn4DVJ+xszLSmJ8g7lEpU8d9UjCm3zzm2AtozNUK
-	 vSLwRHtr1ByLB2aE0VtHi4qeuKAmrI4eXLEUiD6FxWfDllS12f9N3udkS/F0Q3qcdZQ==
+	t=1797907908;
+	b=GfR168W0WFF/aRkDr0yE00lOJSzs9oU7Y0wcWVEqfgWcRVvg2EDQ85W9cvJ3GFCDIely
+	 OBMxDOUd3JutwLIzMihgQXuKe26XhfoTdtZp8w38vdPzUWnjZh6gLtWT6akxgTRPWQqwr
+	 zMvwWM9AgPAG1qlfeu5bF4Xmdthbj3Pa7nVwQHKEj0nwG6l+Bqz21jJRIjGxi9JMTfSQY
+	 PRd1S7irXBUxyuuiWEYnzvYh4gqBK40onbNfIQXZectH1AVj+z72L3E/YyA4m595tSSje
+	 ZSWavsbHQ7kmYk0oETBfw3qUVJxOjOF4fmUzAsN/xlMgbVf6/o8J6oTwNqzlbRG9TIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907206;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=G8NPKg/GzP2ZoEUg6mbJAKRznIpu2kx8vPDnw0Uhjzk=;
-	b=t/akkXlu3fjKQV4KVs7vwH3DttA4uwb6FxTCED1ZlyHzfkYqnN4eFJKVERkIU3h0maP1
-	 9DS3zo7JOc4yyLdKca+JfshHOWRDEsYLYUsU2UmabT/Jikr2+EovxkICjrHI4qx1sxVcT
-	 yAtF4EntrLMmBIXg8CTfONU/kgMSO6eeoHwdJOO7DHS7Gzx+clEGuiiBoYNc7rEoqkhpO
-	 e+rfBaZG+mWtVJMHkW6PQIL6SoK8tSc24QjQw5C42DndW+kZwHJCHaKi9BWHOa52yAebX
-	 v2eiQs/L9jQvJy8GncO7yiSNpjZIla5dpSZLpgUg3W+90NMmnNtXN84EmxNnMB+kdbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907908;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=rrWPpjxgWn9SIMSArnEe4Z/5YloEnu87UXXTooZdysM=;
+	b=W95MNz9anS36JHkxCtv3U4SRfZtemFGNFw6ZsJ7cmepssngNZ8fZtxheuxk8P6m8k6zd
+	 OgbrCauqeGDbH79KDME8eAZQuLktCpNVA5GuDUbyoM05NaHdVkl8mXGcB41q3oA4rEa0B
+	 FjPK02MalecjC4qfuRLGGpaV7H3uz+QaFPoz1k+NNUdiEGJHxgxeg8ySDuOtCIwqn1Agy
+	 aRk/VvEN2LLr6xc8EXXA1sUmZsjsFSy+2DOeXeIMNEpaQA3xOVck+HqvlHmqe3suKxoAE
+	 QeLQzOQfYghGbB8EW+QvMCNLFkaexARU1tizoWhJV1P51oQJ68KYq+SXy7UuB5qmWYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX9tsEaz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YPXN9mtP;
+	arc=none smtp.remote-ip=95.215.58.237
+Received: from mta1.migadu.com (out-237.mta1.migadu.com [95.215.58.237])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6717606A33D;
-	Tue, 22 Dec 2026 02:40:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C008606A33E
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 02:51:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C008606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX9tsEaz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 281971F000D9;
-	Tue, 22 Dec 2026 02:40:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797907206;
-	bh=G8NPKg/GzP2ZoEUg6mbJAKRznIpu2kx8vPDnw0Uhjzk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FX9tsEazMhfYof6qihP2l+QM4bZd8vZSrm3XjyqwJ+bpoS9vMWcEbBg/067vfCaYL
-	 wBusiuMud0lkY0H3Mw2FVoSGHgspiZySgDJgLW7Px2/yMj4xhIXfwnoSsjbunoI2v4
-	 GjyIuw3CTMJtNwma5/sZr5MYj4OySiiayhhBU/zAiVHNOlsQAnN8fb7OCoAvdYPCVr
-	 Gs66rxKGufx/RH66Jdfpsvt5lCqLa2E623Cgb1+DpSqfXVtKuPXnjYUZgDViwyo9Ql
-	 Y7Yfhi3PX4G+bo7Dsbuj+ewAR9Tsrc8z9mcTq7oVV75L/CvBa5ruQTYEKG5fX1S/2d
-	 lWC+2obeI4R4g==
-Subject: Re: [PATCH v6 1/2] netfilter: nf_nat: Fix stale outer UDP checksum on
- VXLAN encapsulated packets
-From: netdev-bot+sashiko@kernel.org
-To: lvjunyu@cmss.chinamobile.com
-Cc: pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
- netfilter-devel@vger.kernel.org, netdev@vger.kernel.org,
- coreteam@netfilter.org, stable@vger.kernel.org, kuba@kernel.org
-Date: Tue, 22 Dec 2026 02:40:05 +0000
-Message-ID: <179790720566.3133.16978575382806044617@kernel.org>
-In-Reply-To: <20261217112931.303806-2-lvjunyu@cmss.chinamobile.com>
-References: <20261217112931.303806-2-lvjunyu@cmss.chinamobile.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YPXN9mtP
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=qyv0tihfvC8Mo2rlx/IrUlCTv/yt3lozo2axEpr64Uo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797907905; v=1; x=1798512705;
+ b=YPXN9mtP0llvHPhmVZO8DozQv3ywMeu1W6hniJP8vm6N8olmyqUK6ZXXKQ4ydy129O5COzUS
+ WOpYUfXy/0qRzapZraoFuxzIDPMQ4uI8/4jCLJox/EazhhkK3FloHlkKCMjhdBLhRg7hRL3E7qk
+ kwHeA6XwxhIlEZuW6ZB4vu5o=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2791e0f3520fb46e;
+	Tue, 22 Dec 2026 02:51:45 +0000
+X-Mizu-Trace-ID: 2791e0f3520fb46e
+X-Migadu-Flow: FLOW_OUT
+From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+To: printk@lists.linux.dev,
+	Petr Mladek <pmladek@suse.com>
+Cc: John Ogness <john.ogness@linutronix.de>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Joel Granados <joel.granados@kernel.org>,
+	Chris Down <chris@chrisdown.name>,
+	linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/2] printk: replace saved_console_loglevel with force_minimum_loglevel
+Date: Tue, 22 Dec 2026 11:51:16 +0900
+Message-ID: <20261222025117.1129131-2-xuanqiang.luo@linux.dev>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222025117.1129131-1-xuanqiang.luo@linux.dev>
+References: <20261222025117.1129131-1-xuanqiang.luo@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,150 +76,273 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+When console logging is temporarily disabled via syslog(2)
+SYSLOG_ACTION_CONSOLE_OFF (e.g., "dmesg -D" or Plymouth during boot),
+do_syslog() stores console_loglevel in saved_console_loglevel and later
+restores it on SYSLOG_ACTION_CONSOLE_ON (e.g., "dmesg -E" or
+plymouth-quit).
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Commit 1aaad49e856c ("printk: Restore previous console_loglevel when
+re-enabling logging") clears saved_console_loglevel on
+SYSLOG_ACTION_CONSOLE_LEVEL ("dmesg -n") so an explicit loglevel update
+implicitly re-enables console logging. However, other paths that update
+console_loglevel -- including /proc/sys/kernel/printk, console_verbose(),
+and SysRq -- leave saved_console_loglevel stale. If systemd-sysctl sets
+kernel.printk (e.g., "4 4 1 7") while console logging is disabled during
+boot, a later SYSLOG_ACTION_CONSOLE_ON silently overwrites
+console_loglevel back to the old saved value (e.g., 7), flooding slow
+serial consoles with notice/info messages.
 
-- [Medium] netfilter: nf_nat: toggle ip_summed in __udp_manip_pkt()
-  instead of net/core
-- [Low] The commit as applied has no Signed-off-by trailer.
-- [Low] The new comment in __udp_manip_pkt()
-  (net/netfilter/nf_nat_proto.c) says that 'LCO skbs carry a complete…
+Replace saved_console_loglevel with a boolean force_minimum_loglevel flag
+checked in suppress_message_printing() (after ignore_loglevel, preserving
+its precedence). SYSLOG_ACTION_CONSOLE_OFF sets the flag and
+SYSLOG_ACTION_CONSOLE_ON clears it without modifying console_loglevel,
+avoiding stale saved state and needing no extra locking.
 
---
+Introduce set_console_loglevel_force() to update console_loglevel and
+clear force_minimum_loglevel, and use it in SYSLOG_ACTION_CONSOLE_LEVEL,
+console_verbose(), and SysRq handlers. Wrap /proc/sys/kernel/printk in
+printk_sysctl_set_loglvl() to clear force_minimum_loglevel on successful
+writes and report minimum_console_loglevel on reads while the override is
+active, preserving the existing userspace behavior.
 
-netfilter: nf_nat: Fix stale outer UDP checksum on VXLAN encapsulated packets
+Fixes: 1aaad49e856c ("printk: Restore previous console_loglevel when re-enabling logging")
+Suggested-by: Petr Mladek <pmladek@suse.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+---
+ drivers/tty/sysrq.c      |  8 ++--
+ include/linux/printk.h   |  1 +
+ kernel/printk/internal.h |  2 +
+ kernel/printk/printk.c   | 87 ++++++++++++++++++++++++++++++++++------
+ kernel/printk/sysctl.c   |  2 +-
+ 5 files changed, 83 insertions(+), 17 deletions(-)
 
-This patch changes __udp_manip_pkt() so that it detects when the UDP check
-field is not the CHECKSUM_PARTIAL offload target. This covers LCO
-VXLAN-encapsulated packets and UDP headers embedded in ICMP errors. In that
-case ip_summed is temporarily set to CHECKSUM_NONE, so that the address and
-port deltas are applied to a complete checksum and not to a seed.
-
-> Fixes: 179bc67f69b6 ("net: local checksum offload for encapsulation")
-> Cc: stable@vger.kernel.org
-
-[Severity: Low]
-The applied commit seems to have no Signed-off-by: tag, since the message
-ends at the Cc: stable line above.
-
-In the posted patch the Signed-off-by: line comes after the first "---"
-separator, below the v2 to v6 changelog and the lore links. git am treats
-everything after the first "---" as notes, so it dropped the sign-off along
-with the changelog.
-
-The follow-up commit "netfilter: nf_flow_table: Fix stale outer UDP
-checksum in the fastpath" also has no Signed-off-by: in the tree.
-
-Could the Signed-off-by: be moved above the first "---" and the series
-resent?
-
-> diff --git a/net/netfilter/nf_nat_proto.c b/net/netfilter/nf_nat_proto.c
-> index 64b9bac228eae..eefa4ed8fbdf9 100644
-> --- a/net/netfilter/nf_nat_proto.c
-> +++ b/net/netfilter/nf_nat_proto.c
-> @@ -54,9 +54,26 @@ __udp_manip_pkt(struct sk_buff *skb,
->  		portptr = &hdr->dest;
->  	}
->  	if (do_csum) {
-> +		/* LCO skbs carry a complete checksum despite
-> +		 * CHECKSUM_PARTIAL, as does any check field that is not
-> +		 * the offload target; temporarily flip it to CHECKSUM_NONE
-> +		 * so the helpers update the complete checksum.
-> +		 */
-> +		bool lco = skb->ip_summed == CHECKSUM_PARTIAL &&
-> +			   !skb_is_gso(skb) &&
-> +			   skb_checksum_start(skb) + skb->csum_offset !=
-> +			   (unsigned char *)&hdr->check;
-
-[Severity: Low]
-This isn't a bug, but is the comment accurate for GSO UDP tunnel skbs?
-
-The comment says that any check field that is not the offload target holds
-a complete checksum. For GSO skbs, udp_set_csum() in net/ipv4/udp.c writes
-a pseudo-header seed into the outer header instead:
-
-net/ipv4/udp.c:udp_set_csum() {
-    ...
-	} else if (skb_is_gso(skb)) {
-		uh->check = ~udp_v4_check(len, saddr, daddr, 0);
-    ...
-}
-
-udp6_set_csum() does the same. In both cases csum_start still points at the
-inner transport header. So the outer check field is not the offload target,
-but it holds a seed rather than a complete checksum.
-
-The predicate handles this with !skb_is_gso(skb), but the comment does not
-mention the exclusion. Only the commit message does.
-
-Could the comment be narrowed to non-GSO skbs, or say why GSO skbs are
-excluded? Otherwise a later edit that follows the comment might drop the
-!skb_is_gso() term and corrupt the seed that the UDP tunnel GSO
-segmentation path relies on.
-
-> +
-> +		if (lco)
-> +			skb->ip_summed = CHECKSUM_NONE;
-> +
->  		nf_csum_update(skb, iphdroff, &hdr->check, tuple, maniptype);
-
-[Severity: Medium]
-The commit message already names the root cause. In net/core/utils.c,
-inet_proto_csum_replace4(), inet_proto_csum_replace16() and
-inet_proto_csum_replace_by_diff() look only at skb->ip_summed to decide
-how to treat *sum. Under CHECKSUM_PARTIAL they assume *sum is an
-uncomplemented pseudo-header seed. They do this even when sum is not
-the field at skb_checksum_start(skb) + skb->csum_offset.
-
-Flipping skb->ip_summed to CHECKSUM_NONE around the helper calls in
-__udp_manip_pkt() fixes only this caller. The follow-up flowtable patch
-repeats the same toggle in nf_flow_nat_port_udp(),
-nf_flow_nat_ip_udp() and nf_flow_nat_ipv6_udp().
-
-The other users of these helpers still corrupt the outer checksum of a
-locally generated LCO VXLAN or Geneve packet:
-
-  - tcf_nat_act() in net/sched/act_nat.c
-  - update_ip_l4_checksum() and update_ipv6_checksum() in
-    net/openvswitch/actions.c
-  - bpf_l4_csum_replace() in net/core/filter.c
-  - ila_csum_adjust_transport() in net/ipv6/ila/ila_common.c
-
-nft_payload and the IPVS UDP SNAT/DNAT handlers open-code the same
-ip_summed test.
-
-This file has the same gap. tcp_manip_pkt(), icmp_manip_pkt() and
-icmpv6_manip_pkt() make the same nf_csum_update() and
-inet_proto_csum_replace2() calls without this check. A TCP or ICMP
-header embedded in a CHECKSUM_PARTIAL ICMP error is the case the commit
-message cites for UDP. Isn't its check field also not the offload
-target?
-
-The effect is a bad L4 checksum and drops at the peer, not a crash.
-But the patch is tagged for stable, so the per-caller toggles would
-spread through stable trees and become redundant once the helpers are
-fixed.
-
-Could the helpers in net/core/utils.c be fixed directly instead? They
-could check whether sum is the offload target before taking the
-CHECKSUM_PARTIAL branch.
-
-If the caller-local approach stays, could the target pointer comparison
-come before !skb_is_gso(skb)? As written, every CHECKSUM_PARTIAL skb
-reads skb_shinfo(), which is on a separate cacheline. That read happens
-even in the common case where hdr->check is the offload target and the
-comparison alone would short-circuit.
-
-[ ... ]
-
+diff --git a/drivers/tty/sysrq.c b/drivers/tty/sysrq.c
+index f4571d05b496..1e0bc5047ee2 100644
+--- a/drivers/tty/sysrq.c
++++ b/drivers/tty/sysrq.c
+@@ -102,9 +102,9 @@ static void sysrq_handle_loglevel(u8 key)
+ {
+ 	u8 loglevel = key - '0';
+ 
+-	console_loglevel = CONSOLE_LOGLEVEL_DEFAULT;
++	set_console_loglevel_force(CONSOLE_LOGLEVEL_DEFAULT);
+ 	pr_info("Loglevel set to %u\n", loglevel);
+-	console_loglevel = loglevel;
++	set_console_loglevel_force(loglevel);
+ }
+ static const struct sysrq_key_op sysrq_loglevel_op = {
+ 	.handler	= sysrq_handle_loglevel,
+@@ -373,7 +373,7 @@ static void send_sig_all(int sig)
+ static void sysrq_handle_term(u8 key)
+ {
+ 	send_sig_all(SIGTERM);
+-	console_loglevel = CONSOLE_LOGLEVEL_DEBUG;
++	set_console_loglevel_force(CONSOLE_LOGLEVEL_DEBUG);
+ }
+ static const struct sysrq_key_op sysrq_term_op = {
+ 	.handler	= sysrq_handle_term,
+@@ -430,7 +430,7 @@ static const struct sysrq_key_op sysrq_thaw_op = {
+ static void sysrq_handle_kill(u8 key)
+ {
+ 	send_sig_all(SIGKILL);
+-	console_loglevel = CONSOLE_LOGLEVEL_DEBUG;
++	set_console_loglevel_force(CONSOLE_LOGLEVEL_DEBUG);
+ }
+ static const struct sysrq_key_op sysrq_kill_op = {
+ 	.handler	= sysrq_handle_kill,
+diff --git a/include/linux/printk.h b/include/linux/printk.h
+index f594c1266bfd..6e35c5eaac8e 100644
+--- a/include/linux/printk.h
++++ b/include/linux/printk.h
+@@ -74,6 +74,7 @@ extern int console_printk[];
+ #define default_console_loglevel (console_printk[3])
+ 
+ extern void console_verbose(void);
++void set_console_loglevel_force(int level);
+ 
+ /* strlen("ratelimit") + 1 */
+ #define DEVKMSG_STR_MAX_SIZE 10
+diff --git a/kernel/printk/internal.h b/kernel/printk/internal.h
+index 85fbf1801cbe..8bae853c64b7 100644
+--- a/kernel/printk/internal.h
++++ b/kernel/printk/internal.h
+@@ -10,6 +10,8 @@
+ void __init printk_sysctl_init(void);
+ int devkmsg_sysctl_set_loglvl(const struct ctl_table *table, int write,
+ 			      void *buffer, size_t *lenp, loff_t *ppos);
++int printk_sysctl_set_loglvl(const struct ctl_table *table, int write,
++			     void *buffer, size_t *lenp, loff_t *ppos);
+ #else
+ #define printk_sysctl_init() do { } while (0)
+ #endif
+diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
+index 5dbcf8a9909b..23e3ab1cd98f 100644
+--- a/kernel/printk/printk.c
++++ b/kernel/printk/printk.c
+@@ -1284,9 +1284,27 @@ module_param(ignore_loglevel, bool, S_IRUGO | S_IWUSR);
+ MODULE_PARM_DESC(ignore_loglevel,
+ 		 "ignore loglevel setting (prints all kernel messages to the console)");
+ 
++static bool __read_mostly force_minimum_loglevel;
++
++static void clear_force_minimum_loglevel(void)
++{
++	force_minimum_loglevel = false;
++}
++
+ static bool suppress_message_printing(int level)
+ {
+-	return (level >= console_loglevel && !ignore_loglevel);
++	int check_console_loglevel;
++
++	/* ignore_loglevel has historically the highest priority */
++	if (unlikely(ignore_loglevel))
++		return false;
++
++	if (unlikely(force_minimum_loglevel))
++		check_console_loglevel = minimum_console_loglevel;
++	else
++		check_console_loglevel = console_loglevel;
++
++	return level >= check_console_loglevel;
+ }
+ 
+ #ifdef CONFIG_BOOT_PRINTK_DELAY
+@@ -1741,7 +1759,6 @@ int do_syslog(int type, char __user *buf, int len, int source)
+ {
+ 	struct printk_info info;
+ 	bool clear = false;
+-	static int saved_console_loglevel = LOGLEVEL_DEFAULT;
+ 	int error;
+ 
+ 	error = check_syslog_permissions(type, source);
+@@ -1782,16 +1799,11 @@ int do_syslog(int type, char __user *buf, int len, int source)
+ 		break;
+ 	/* Disable logging to console */
+ 	case SYSLOG_ACTION_CONSOLE_OFF:
+-		if (saved_console_loglevel == LOGLEVEL_DEFAULT)
+-			saved_console_loglevel = console_loglevel;
+-		console_loglevel = minimum_console_loglevel;
++		force_minimum_loglevel = true;
+ 		break;
+ 	/* Enable logging to console */
+ 	case SYSLOG_ACTION_CONSOLE_ON:
+-		if (saved_console_loglevel != LOGLEVEL_DEFAULT) {
+-			console_loglevel = saved_console_loglevel;
+-			saved_console_loglevel = LOGLEVEL_DEFAULT;
+-		}
++		clear_force_minimum_loglevel();
+ 		break;
+ 	/* Set level of messages printed to console */
+ 	case SYSLOG_ACTION_CONSOLE_LEVEL:
+@@ -1799,9 +1811,8 @@ int do_syslog(int type, char __user *buf, int len, int source)
+ 			return -EINVAL;
+ 		if (len < minimum_console_loglevel)
+ 			len = minimum_console_loglevel;
+-		console_loglevel = len;
+ 		/* Implicitly re-enable logging to console */
+-		saved_console_loglevel = LOGLEVEL_DEFAULT;
++		set_console_loglevel_force(len);
+ 		break;
+ 	/* Number of chars in the log buffer */
+ 	case SYSLOG_ACTION_SIZE_UNREAD:
+@@ -1855,6 +1866,43 @@ SYSCALL_DEFINE3(syslog, int, type, char __user *, buf, int, len)
+ 	return do_syslog(type, buf, len, SYSLOG_FROM_READER);
+ }
+ 
++#ifdef CONFIG_SYSCTL
++int printk_sysctl_set_loglvl(const struct ctl_table *table, int write,
++			     void *buffer, size_t *lenp, loff_t *ppos)
++{
++	int err;
++
++	if (!write) {
++		if (force_minimum_loglevel) {
++			int val[ARRAY_SIZE(console_printk)] = {
++				minimum_console_loglevel,
++				default_message_loglevel,
++				minimum_console_loglevel,
++				default_console_loglevel,
++			};
++			const struct ctl_table tmp = {
++				.data = val,
++				.maxlen = sizeof(val),
++			};
++
++			return proc_dointvec(&tmp, write, buffer, lenp, ppos);
++		}
++		return proc_dointvec(table, write, buffer, lenp, ppos);
++	}
++
++	err = proc_dointvec(table, write, buffer, lenp, ppos);
++	/*
++	 * Implicitly re-enable logging to console on a successful write.
++	 * Note that ignored non-zero-offset writes under SYSCTL_WRITES_STRICT
++	 * also return 0 with a non-zero *lenp.
++	 */
++	if (!err && *lenp)
++		clear_force_minimum_loglevel();
++
++	return err;
++}
++#endif /* CONFIG_SYSCTL */
++
+ /*
+  * Special console_lock variants that help to reduce the risk of soft-lockups.
+  * They allow to pass console_lock to another printk() call using a busy wait.
+@@ -2521,6 +2569,7 @@ static bool __pr_flush(struct console *con, int timeout_ms, bool reset_on_progre
+ static u64 syslog_seq;
+ 
+ static bool __pr_flush(struct console *con, int timeout_ms, bool reset_on_progress) { return true; }
++static void clear_force_minimum_loglevel(void) { }
+ 
+ #endif /* CONFIG_PRINTK */
+ 
+@@ -2769,10 +2818,24 @@ MODULE_PARM_DESC(console_suspend, "suspend console during suspend"
+ 
+ static bool printk_console_no_auto_verbose;
+ 
++/**
++ * set_console_loglevel_force - update console_loglevel and clear overrides
++ * @level: new console_loglevel value
++ *
++ * Update console_loglevel and clear any temporary loglevel override
++ * (such as SYSLOG_ACTION_CONSOLE_OFF) so @level takes effect immediately.
++ * Note that ignore_loglevel still takes precedence.
++ */
++void set_console_loglevel_force(int level)
++{
++	console_loglevel = level;
++	clear_force_minimum_loglevel();
++}
++
+ void console_verbose(void)
+ {
+ 	if (console_loglevel && !printk_console_no_auto_verbose)
+-		console_loglevel = CONSOLE_LOGLEVEL_MOTORMOUTH;
++		set_console_loglevel_force(CONSOLE_LOGLEVEL_MOTORMOUTH);
+ }
+ EXPORT_SYMBOL_GPL(console_verbose);
+ 
+diff --git a/kernel/printk/sysctl.c b/kernel/printk/sysctl.c
+index f15732e93c2e..a2c204320898 100644
+--- a/kernel/printk/sysctl.c
++++ b/kernel/printk/sysctl.c
+@@ -25,7 +25,7 @@ static const struct ctl_table printk_sysctls[] = {
+ 		.data		= &console_loglevel,
+ 		.maxlen		= 4*sizeof(int),
+ 		.mode		= 0644,
+-		.proc_handler	= proc_dointvec,
++		.proc_handler	= printk_sysctl_set_loglvl,
+ 	},
+ 	{
+ 		.procname	= "printk_ratelimit",
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217112931.303806-1-lvjunyu%40cmss.chinamobile.com
+2.43.0
+
