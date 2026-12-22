@@ -1,94 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797944662;
-	b=dcRK+EaritttAtKZhKrSSpof3Y2ED6I8VTJyTTg1CE5CU+V0Vt9BtDLE8uBsWb+DQXXU
-	 0cvbtVu+IdV323qRGC6780NMnAqoPjipwfszSfGnMTFqRf4vXYI80bvug0OuwZ7wqW4i+
-	 OsoZih5KSdwXa71tCdO1ThPubzgBqytKtJ9klRv98H6SOr2KNMnpF0GrVzOvnvmXySmTt
-	 dboCWEUwsyYocyidYA6RSYyqVDemxDT+9a8LTi6moKCiZzDqciw8x0AHrf/+mjPuNyxzh
-	 UUVde1H+YP+SF3MgJW3EaX+znfuE29gtzPu2wKi54jUxouVFcBMtyPCJ5vXgJXno+PA==
+	t=1797945086;
+	b=CO8nXVe8h175LsRJEVcsyzS/UTioKerA833W0JROmH3o3Z4upRaaoRpQ8XIwz31U9xvH
+	 i9ez6ArJzK75Eaar/KKlkO8HjoRMRztE7v8Bs/VAtvI3UUlDW0puweRmu/EKUTkVw1as2
+	 5MCStiaQBoOtpCxfk4SWz6M6nMouWf5Y3Nq0U3Pss7rTB11A7TVgOA3oFxcZ5zg9sXK6v
+	 bVcN5X5JUmw3bQXdI2tPv80rhuM6ULpcC2SLNdq3tBmwMxXL5jNOLgWValgWmI8LBfV6h
+	 ptR5rer87GBJFJPBoCkjrMmqbcpBKyMOu4BB+dOCH/2rydr9qt8u4T9ZPsb4PKEuUAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797944662;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
-	 Content-Type;
-	bh=8LWs7Vf42rG02yi8XpSR6GV453ES8jpCJLlNoQj/Nk4=;
-	b=riPhGuhBhse69qf1Ndsg3T163+RfVWBG/ftSzQLAEk5jYZpdVNLt5SRPh2dYG5IpQMOg
-	 s7OiOlsWoQyKSE7ALLwU1JFhWmbWYVJ0R9JENsHf3A/vUKvcAsK7OV2hPWaJbRH3XuMjA
-	 RuVaaM2WZZuwtjAZQaaMEMyKetg/+0PflZwWO0d9mf4vLDB5k5eIsgyMC66BmDeDdLcsO
-	 3ibsIkD4Wwd4VJfpCtstj2Jg15Dcw+QkRWL1dyygeWNgLaBaNrAqYlkr7fwWs2YF2nzzN
-	 9H9dECmhCHGRtvvJYFK48nT1DeTKUVtvfR4OC+Cmgq+tiSQ/TnOjs9rOBVeL3TYVQaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945086;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=48U7AmFQ4l7mw7RT+o4LOBdVp+JhIl/Pf3u16xxiAPE=;
+	b=UgGjHl0BpPFiKrWUx5yCfYW2k/j62SLjR4ZvRxI5mjWa/cfWCfbJMLVkh+8M/Y0sKzma
+	 I5+fbTRDjfLoImXUdgveYnlnM9xcUvwPpyhLl/v6QaTl+EM+Z97arHg5UpdugtarVlSEi
+	 YJi9ZQzF+cNUIKo9yA/uBAxBCi+YuBQCLr/zckaNW77zjTDO+XBKngWNzxz69QSrHL5Mw
+	 s791c8QiyeURbLdNLfKSTQLl0HrM312SrgyZJdfPHYNUnjs/amEn8zdp+6N4l3qKPtFk1
+	 2LfChw+iY95FYbmeN2rpjIdgWSQKoPXSkR56Eqvnu90Yi0+M0NOUXx11BBbBSvFq+zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XXMyAVJr;
-	arc=none smtp.remote-ip=209.85.128.227
-Received: from mail-yw1-f227.google.com (mail-yw1-f227.google.com [209.85.128.227])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p6J91BRH;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82658606A31A
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 13:04:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82658606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4527D606A333
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 13:11:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4527D606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XXMyAVJr
-Received: by mail-yw1-f227.google.com with SMTP id 00721157ae682-8b8e3244f6cso7355387b3.1
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 05:04:21 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797944660; x=1798549460;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8LWs7Vf42rG02yi8XpSR6GV453ES8jpCJLlNoQj/Nk4=;
-        b=XrR8PSgXK//YxX5SGpMLQdRtahr2JpJi9/w7eHIJ+jkF0YSq7qTvX5gaH9esnVk0iQ
-         KeN6falHsmtgR/NhJjmG2fde3dTtgbfQ4ES/0y0TfxN2mVXpIcevuzpIKaGqMfBGL/JP
-         oNsUjh1bueJghbi8gF4dT+14w7vp+zEJcw+2/6Bcqm325T+SNFrVCKr0lMjChef6KL0c
-         pLaMa9asSpEZ5zgLMEiIggnd4vlu73dqDwiCJsRu//p4ToUhnBd5iIWoExSPtRv3JBju
-         9RPmb8yK3EnPWQwwRT1IyNmeuGRyPBqvuMT6XGz0LP5fo4inpYnz07WwumOiWi8KYjf1
-         AoKQ==
-X-Forwarded-Encrypted: i=1; AL+hErHz4JHB6Mg5DMBZS+Ahv5y1HcdgLgU4JKx6ocIZYIdNdyoKo6NV0F5Hgk/vbGNhR+PDgiDtCKo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFTrysx8VyjGG58WI3QSZrZg/ZicJ6E+UykSiA+EC1g6cFldOs6
-	8/+3c/2p5LGawmZlg7r0nzTC/kvLn4xrqPwGe34XxZQ4JLq/S8XI5E8IQmVIZqYKAfDL/d62fE3
-	xVRf645mRfHfNKBqKaoBmHna5tjxsv3HHoBid3Ii62A2vSYrdc2W7snR2cvpsTtiky9Ni6PszUs
-	8u6wKss/0hvMLtJe9iUGYa6PGk8anMR90uOK7/i8cTbAhOrvLb03x7sKCDcT9VUcSLe4uX2Q+53
-	5ftDC7Rr2L+VzFCyqlL
-X-Gm-Gg: AZFdTZfrMyiRshfxAkspmu6dAOCXKY9oh3hSNnhd1ejeH2G7OIk+jA0lFTwG2O6Ze13
-	VrNy34WJYWQwmVPkKjr+ersiEkhmKIlo90UcO1bUO1N7GY0D8EHXPVs5ek9jo9RpUO49QLc4cKF
-	Oh3KnnC4VlM81kc46edtM4i2weO/Md/8bO6l9qvx7g4+qejpIxdH8QRftW3Ft0cJv+SGBbxYR/c
-	I9djr5BDBUb3OD96nQLC6FrIZEJTs+Na2Fj2n9CCUMQd9YrpOLvgZf2+R2fwTCTOQXLSNK/Mc5E
-	zeI+pJHdblR2fs7olNkhKeS0kvN78sr8fcB4GkkaErLxSH2nR9odwHxp5ihOg7SKdfTyrQLaN0h
-	im5BTTVOCcGfvIDKE4etF5bJcwZ556UeSVAR+Mqdgb/cxbihPuaeQd2Ed/MWXhwMXVnTtU7mtOk
-	SuGm6+jREkK9dHf9LVvB8vFlusQG+lEmdJZDrOTPSAXzhIgpsAHFQEOYM=
-X-Received: by 2002:a05:690e:1918:b0:67d:ea5e:e504 with SMTP id 956f58d0204a3-6820eb927f7mr666283d50.103.1797944660424;
-        Tue, 22 Dec 2026 05:04:20 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
-        by smtp-relay.gmail.com with ESMTPS id 956f58d0204a3-681e2714c90sm306194d50.44.2026.12.22.05.04.20
-        for <stable@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 22 Dec 2026 05:04:20 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38abcd4209eso1221183eec.0
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 05:04:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p6J91BRH
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3bb70e0be6fso456148a91.2
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 05:11:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797944659; x=1798549459; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8LWs7Vf42rG02yi8XpSR6GV453ES8jpCJLlNoQj/Nk4=;
-        b=XXMyAVJriXuxf/U/rpBOp43Hxf8aoUv2kShynSAkCg3PRCW1T8wb01MCr7WJu2zlPD
-         G8hQeeGtAciJwWXso/QiJhNeQlWCza+WmXndUt2WYIxNP/xCqgrPxDvf7/6Tvfh+RoI2
-         YTKJuewXGs+njnnU+6Bp0U0hNZ4+QPWOYeGf8=
-X-Forwarded-Encrypted: i=1; AL+hErENiVhw9ByL/RHGZDRe++sqjiBkOQSQlLHFdFkAmycnMI9GKcvwxivLJPevYaNtGD9DGggrlqM=@vger.kernel.org
-X-Received: by 2002:a05:7300:7256:b0:387:4e5c:397d with SMTP id 5a478bee46e88-38b2787b77dmr2423944eec.11.1797944659020;
-        Tue, 22 Dec 2026 05:04:19 -0800 (PST)
-X-Received: by 2002:a05:7300:7256:b0:387:4e5c:397d with SMTP id
- 5a478bee46e88-38b2787b77dmr2423910eec.11.1797944658356; Tue, 22 Dec 2026
- 05:04:18 -0800 (PST)
+        d=gmail.com; s=20260707; t=1797945084; x=1798549884; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=48U7AmFQ4l7mw7RT+o4LOBdVp+JhIl/Pf3u16xxiAPE=;
+        b=p6J91BRHKmT4y4t8mg5Gt4pvJjCMc1hEemnynp8e3UOJ9prGcJw84URK2enhSN0gRe
+         yMAII1bbPXem8n2xYXuZtyL0zGrokDHB+6YfzZk04LNw6DY8WEnY3wIrl9TfKNuJmqQz
+         NbTpwToXNLsKoCLwrMF36rMb5E0lSOF5N7pABuiZlwdzmYRUKb4R35YhtjNdP3w9fRVg
+         0LpbCyRq/V1vTbbYNFh6STPDirB+uFqCLXaIHzLZyBfukWZqy0DmFmKpvu5esUelGsc9
+         kmV84E5q4ectdWB+Qtqs5xeO2kdLt+lecIKBK9ZfK93xd1kiEXBtBiDuaC0YJ2/UlXXl
+         It0Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797945084; x=1798549884;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=48U7AmFQ4l7mw7RT+o4LOBdVp+JhIl/Pf3u16xxiAPE=;
+        b=gAiJ6NU0+zTDTfITqIgVvoLqN/I1aU/Y/9rTiXXFB2Bj/1tIM92dPbgk9s4s2Vpw6E
+         TZ94l7lagEW1m9fFSarneUe5ImHMA6NqjIp+M5ra52pajF6JvjdTjBU/fDSK55KZJtiF
+         7H/sh65ZNTpSgpdePQ9N1gjiuSg2EBB1YgyjoQimIObzAw1iZad2amEp67nt4aeF1UKT
+         D80mvpcaW3Xpg/63HuHqP5M7qIAwI1BHy5kykiCFIL42tIFN+eaEp1kRFw7/H20Ar4W0
+         A8ByCe25cFiGTC8OQ14Tvfa9m69AWofXqYma3iYBJSJxxaM17wRZL/W5bJJH1qexgoCX
+         8huw==
+X-Forwarded-Encrypted: i=1; AL+hErEQSd8iM1QqKS6hVQtUzPv1o1Fbqb2qLoawEtxeFCMd3v1BUdDwyQ5cfCYaEhEHwlpkeM2CTdE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHgaqIkuCWZzIi8rnNjkjNRLJ86LJ6x0o7Ndm26bImTEHPW4UDt
+	+XoUfbhq71ZU+Juz06w3QwUGQznxTXss0I17XPOid+5gkhzi3fgVHp0=
+X-Gm-Gg: AZFdTZfkBfDOkPUHyhxH7pWhdbRXB1WZJQAYhEbeRK9VM+zKt0U0+iVF5JSCnP7+IQV
+	tI4r3rN0ppkkHa1amo6C6BRCXM6iEbWQNecyjfv8mJH8+4kheKOsoVMTSUERJf11HcqqpkuZuFz
+	kEPCOGCbUdrqtDn5ZcgQbSQG+20BFwNGtFoHQ8IMBW4TcPy1ZPHgDN2FuFtJWVx9VkgOkb6aZY9
+	pytxoaUZgkMltUdqAKjkrVbWeq4MA07FwdgY8iSOMALPraDQR4x1uqvftmmbEITfLx7eLotPKFk
+	hpS4+tby7rCAvmNUoZGAoZWbSk+/362ZatM40uydNOTp5jZdBBbqwJvnN120wX0NJEaNNkqNGCo
+	pRb9AccXWMCrpjN2usk35OvN+vu9XruD7315Z+zkf+uNo9dF/6DlUj4bcIpQDL2GNVaFuNnkhWh
+	0sGdb9NnzaNBOjhTqAdlGGk5KohsaR1Oguu624EfoIyvB3rFI+zdAlQpf7o1MzWeIDFp+SSNgVJ
+	+BOxaxiBD5imXKJ+mjLvpDbaEJFDlCPzsEkqq03o93qeVVbLiAtUuVmtR7MtrTFAg3p4IC3tC9f
+	KQT8KbZsHYkOOBkYB+ZnQNI1waEPuCs7vzJhjM2lPmyqiFnqRy4u4IqeBJDkapX93yiAdOccJsl
+	cHONpihd+pm4xjw==
+X-Received: by 2002:a17:90a:cf01:b0:3ab:3384:1a44 with SMTP id 98e67ed59e1d1-3bbbb49107amr1220582a91.12.1797945084446;
+        Tue, 22 Dec 2026 05:11:24 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:2dc7:b03b:1671:e534])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bae938e379sm7839842a91.4.2026.12.22.05.11.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 05:11:24 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Kashyap Desai <kashyap.desai@broadcom.com>,
+	Sumit Saxena <sumit.saxena@broadcom.com>,
+	Shivasharan S <shivasharan.srikanteshwara@broadcom.com>,
+	Chandrakanth patil <chandrakanth.patil@broadcom.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	megaraidlinux.pdl@broadcom.com,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] scsi: megaraid_sas: Do not release host resources when resume fails
+Date: Tue, 22 Dec 2026 21:11:17 +0800
+Message-ID: <rc-900-20261212-vc-371-8a80dea2ddbc@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,160 +103,91 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222084020.896514-1-liuwb@xiaopeng.com>
-In-Reply-To: <20261222084020.896514-1-liuwb@xiaopeng.com>
-From: Bhargava Chenna Marreddy <bhargava.marreddy@broadcom.com>
-Date: Tue, 22 Dec 2026 18:34:04 +0530
-X-Gm-Features: Aa3M54oas7vjzPuCeMchrenX7ULA1IygKvvDWUxjhS6U3XopixaoCq7dv5atNsE
-Message-ID: <CANXQDtaUsgobSxg3Gy_Awo6p_o1CVBM9JBXwiR+nDi3ntpYoUA@mail.gmail.com>
-Subject: Re: [PATCH] net: bnge: reject an out-of-range HWRM response length
-To: Liu Weibin <liuwb@xiaopeng.com>
-Cc: Vikas Gupta <vikas.gupta@broadcom.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Rajashekar Hudumula <rajashekar.hudumula@broadcom.com>, netdev@vger.kernel.org, 
-	stable@vger.kernel.org
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="000000000000c099ef0663389ce3"
+Content-Transfer-Encoding: 8bit
 
---000000000000c099ef0663389ce3
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+megasas_resume() takes no reference on the Scsi_Host, but its
+fail_init_mfi unwind puts the host that megasas_probe_one() registered
+and frees the controller memory and, after an IOC init failure, the
+command pools, most of them without clearing the pointers. The device
+stays bound, so a later megasas_detach_one() (unbind, rmmod or
+hot-unplug) frees the host and the instance embedded in it while still
+using them and, if it gets past the IRQ teardown, frees the same memory
+again and puts the host once too often. This happens when
+re-initialization fails on resume, thaw or restore, for example when
+the firmware rejects IOC/MFI init or the controller-info DCMD.
 
-On Tue, Dec 22, 2026 at 2:10=E2=80=AFPM Liu Weibin <liuwb@xiaopeng.com> wro=
-te:
-> @@ -285,6 +285,19 @@ static void bnge_hwrm_req_dbg(struct bnge_dev *bd, s=
-truct input *req)
->                         dev_err((bd)->dev, fmt, __VA_ARGS__);       \
->         } while (0)
->
-> +static bool bnge_hwrm_resp_len_ok(struct bnge_dev *bd,
-> +                                 struct bnge_hwrm_ctx *ctx,
-> +                                 u16 len, u32 req_type)
-> +{
-> +       if (!len || len > BNGE_HWRM_RESP_RESERVED) {
+Leave this teardown to megasas_detach_one() and declare the adapter
+dead with megaraid_sas_kill_hba() instead, as the driver does on other
+fatal errors. That refuses I/O and ioctls and, except on SR-IOV VFs,
+stops the controller before detach skips the flush and shutdown DCMDs,
+so a stopped controller cannot complete a pended AEN, RAID map or JBOD
+map DCMD into buffers that detach frees. The IRQ teardown that detach,
+shutdown and the next suspend run after a failed resume is a separate,
+pre-existing problem left for another fix: if resume failed before the
+IRQs were requested again, irq_poll_disable() never returns on Fusion
+adapters, and on MFI adapters free_irq() is called for IRQs that are
+not requested.
 
-Hi Liu,
+Fixes: 31ea7088974c ("[SCSI] megaraid_sas: add hibernation support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
+Compile-tested: arm64, GCC 14.2, W=1, CONFIG_MEGARAID_SAS=y CONFIG_PM_SLEEP=y CONFIG_COMPILE_TEST=y (object only, no new warnings).
+Not runtime-tested.
+Trigger: re-initialization fails on resume, thaw or restore (e.g. the firmware rejects IOC/MFI init or the controller-info DCMD); the later detach needs root (unbind, rmmod) or a PCI hot-unplug.
+Found by our LLM-integrated static analysis tool under development.
 
-Thanks, the patch looks good overall. Could you please tighten the check to
-use "len < sizeof(struct output) || len > BNGE_HWRM_RESP_RESERVED"?
-A len of 1..7 would put "valid" inside the response header, where
-"*valid =3D 0" could clobber error_code.
+ drivers/scsi/megaraid/megaraid_sas_base.c | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
-Thanks,
-Bhargava Marreddy
+diff --git a/drivers/scsi/megaraid/megaraid_sas_base.c b/drivers/scsi/megaraid/megaraid_sas_base.c
+index 5e1aeec..0948495 100644
+--- a/drivers/scsi/megaraid/megaraid_sas_base.c
++++ b/drivers/scsi/megaraid/megaraid_sas_base.c
+@@ -7799,7 +7799,6 @@ static int __maybe_unused
+ megasas_resume(struct device *dev)
+ {
+ 	int rval;
+-	struct Scsi_Host *host;
+ 	struct megasas_instance *instance;
+ 	u32 status_reg;
+ 
+@@ -7808,8 +7807,6 @@ megasas_resume(struct device *dev)
+ 	if (!instance)
+ 		return 0;
+ 
+-	host = instance->host;
+-
+ 	dev_info(dev, "%s is called\n", __func__);
+ 
+ 	/*
+@@ -7869,11 +7866,8 @@ megasas_resume(struct device *dev)
+ 
+ 	if (instance->adapter_type != MFI_SERIES) {
+ 		megasas_reset_reply_desc(instance);
+-		if (megasas_ioc_init_fusion(instance)) {
+-			megasas_free_cmds(instance);
+-			megasas_free_cmds_fusion(instance);
++		if (megasas_ioc_init_fusion(instance))
+ 			goto fail_init_mfi;
+-		}
+ 		if (!megasas_get_map_info(instance))
+ 			megasas_sync_map_info(instance);
+ 	} else {
+@@ -7930,9 +7924,11 @@ megasas_resume(struct device *dev)
+ 	if (instance->requestorId && !instance->skip_heartbeat_timer_del)
+ 		timer_delete_sync(&instance->sriov_heartbeat_timer);
+ fail_init_mfi:
+-	megasas_free_ctrl_dma_buffers(instance);
+-	megasas_free_ctrl_mem(instance);
+-	scsi_host_put(host);
++	/*
++	 * A failed resume leaves the device bound. Defer cleanup to detach.
++	 * Stop non-VF controllers here since detach will skip shutdown.
++	 */
++	megaraid_sas_kill_hba(instance);
+ 
+ fail_reenable_msix:
+ fail_set_dma_mask:
 
-> +               bnge_hwrm_err(bd, ctx, "Invalid hwrm resp len %u: 0x%x\n"=
-,
-> +                             len, req_type);
-> +               return false;
-> +       }
-> +
-> +       return true;
-> +}
-
---000000000000c099ef0663389ce3
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
-
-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
-tJVewHuOmXgWQxNWV7Oiszu1d9xAcqyj65s1PrEIIaHnxEM3eTK+teecLEy8QymZjjDTrCHg4x36
-2AczdlQAIiq5TSAucGja5VP8g1zTnfL/RAxEZvLS471GABptArolXY2hMVHdVEYcTduZlu8aHARc
-phXveOB5/l3bPqpMVf2aFalv4ab733Aw6cPuQkbtwpMFifp9Y3s/0HGBfADomK4OeDTDJfuvCp8g
-a907E48SjOJBGkh6c6B3ace2XH+CyB7+WBsoK6hsrV5twAXSe7frgP4lN/4Cm2isQl3D7vXM3PBQ
-ddI2aZzmewTfbgZptt4KCUhZh+t7FGB6ZKppQ++Rx0zsGN1s71MtjJnhXvJyPs9UyL1n7KQPTEX/
-07kwIwdMjxC/hpbZmVq0mVccpMy7FYlTuiwFD+TEnhmxGDTVTJ267fcfrySVBHioA7vugeXaX3yL
-SqGQdCWnsz5LyCxWvcfI7zjiXJLwefechLp0LWEBIH5+0fJPB1lfiy1DUutGDJTh9WZHeXfVVFsf
-rSQ3y0VaTqBESMjYsJnFFYQJ9tZJScBluOYacW6gqPGC6EU+bNYC1wpngwVayaQQMIIGqjCCBJKg
-AwIBAgIMFJTEEB7G+bRSFHogMA0GCSqGSIb3DQEBCwUAMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQK
-ExBHbG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAy
-MDIzMB4XDTI1MDYyMDEzNTI1NVoXDTI3MDYyMTEzNTI1NVowge0xCzAJBgNVBAYTAlVTMRMwEQYD
-VQQIEwpDYWxpZm9ybmlhMREwDwYDVQQHEwhTYW4gSm9zZTEZMBcGA1UEYRMQTlRSVVMrREUtNjYx
-MDExNzERMA8GA1UEBBMITWFycmVkZHkxGDAWBgNVBCoTD0JoYXJnYXZhIENoZW5uYTEWMBQGA1UE
-ChMNQlJPQURDT00gSU5DLjEnMCUGA1UEAwweYmhhcmdhdmEubWFycmVkZHlAYnJvYWRjb20uY29t
-MS0wKwYJKoZIhvcNAQkBFh5iaGFyZ2F2YS5tYXJyZWRkeUBicm9hZGNvbS5jb20wggEiMA0GCSqG
-SIb3DQEBAQUAA4IBDwAwggEKAoIBAQCq1sbXItt9Z31lzjb1WqEEegmLi72l7kDsxOJCWBCSkART
-C/LTHOEoELrltkLJnRJiEujzwxS1/cV0LQse38GKog0UmiG5Jsq4YbNxmC7s3BhuuZYSoyCQ7Jg+
-BzqQDU+k9ESjiD/R/11eODWJOxHipYabn/b+qYM+7CTSlVAy7vlJ+z1E/LnygVYHkWFN+IJSuY26
-OWgSyvM8/+TPOrECYbo+kLcjqZfLS9/8EDThXQgg9oCeQOD8pwExycHc9w6ohJLoK7mVWrDol6cl
-vW0XPONZARkdcZ69nJIHt/aMhihlyTUEqD0R8yRHfBp9nQwoSs8z+8xZ+cczX/XvtCVJAgMBAAGj
-ggHiMIIB3jAOBgNVHQ8BAf8EBAMCBaAwDAYDVR0TAQH/BAIwADCBkwYIKwYBBQUHAQEEgYYwgYMw
-RgYIKwYBBQUHMAKGOmh0dHA6Ly9zZWN1cmUuZ2xvYmFsc2lnbi5jb20vY2FjZXJ0L2dzZ2NjcjZz
-bWltZWNhMjAyMy5jcnQwOQYIKwYBBQUHMAGGLWh0dHA6Ly9vY3NwLmdsb2JhbHNpZ24uY29tL2dz
-Z2NjcjZzbWltZWNhMjAyMzBlBgNVHSAEXjBcMAkGB2eBDAEFAwMwCwYJKwYBBAGgMgEoMEIGCisG
-AQQBoDIKAwIwNDAyBggrBgEFBQcCARYmaHR0cHM6Ly93d3cuZ2xvYmFsc2lnbi5jb20vcmVwb3Np
-dG9yeS8wQQYDVR0fBDowODA2oDSgMoYwaHR0cDovL2NybC5nbG9iYWxzaWduLmNvbS9nc2djY3I2
-c21pbWVjYTIwMjMuY3JsMCkGA1UdEQQiMCCBHmJoYXJnYXZhLm1hcnJlZGR5QGJyb2FkY29tLmNv
-bTATBgNVHSUEDDAKBggrBgEFBQcDBDAfBgNVHSMEGDAWgBQAKTaeXHq6D68tUC3boCOFGLCgkjAd
-BgNVHQ4EFgQUkiPQZ5IKnCUHj3xJyO85n4OdVl4wDQYJKoZIhvcNAQELBQADggIBALtu8uco00Hh
-dGp+c7lMOYHnFquYd6CXMYL1sBTi51PmiOKDO2xgfVvR7XI/kkqK5Iut0PYzv7kvUJUpG7zmL+XW
-ABC2V9jvp5rUPlGSfP9Ugwx7yoGYEO+x42LeSKypUNV0UbBO8p32C1C/OkqikHlrQGuy8oUMNvOl
-rrSoYMXdlZEravXgTAGO1PLgwVHEpXKy+D523j8B7GfDKHG7M7FjuqqyuxiDvFSoo3iEjYVzKZO9
-NkcawmbO73W8o/5QE6GiIIvXyc+YUfVSNmX5/XpZFqbJ/uFhmiMmBhsT7xJA+L0NHTR7m09xCfZd
-+XauyU42jyqUrgRWA36o20SMf1IURZYWgH4V7gWF2f95BiJs0uV1ddjo5ND4pejlKGkCGBfXSAWP
-Ye5wAfgaC3LLKUnpYc3o6q5rUrhp9JlPey7HcnY9yJzQsw++DgKprh9TM/9jwlek8Kw1SIIiaFry
-iriecfkPEiR9HVip63lbWsOrBFyroVEsNmmWQYKaDM4DLIDItDZNDw0FgM1b6R/E2M0ME1Dibn8P
-alTJmpepLqlS2uwywOFZMLeiiVfTYSHwV/Gikq70KjVLNF59BWZMtRvyD5EoPHQavcOQTr7I/5Gc
-GboBOYvJvkYzugiHmztSchEvGtPA10eDOxR1voXJlPH95MB73ZQwqQNpRPq04ElwMYICVzCCAlMC
-AQEwYjBSMQswCQYDVQQGEwJCRTEZMBcGA1UEChMQR2xvYmFsU2lnbiBudi1zYTEoMCYGA1UEAxMf
-R2xvYmFsU2lnbiBHQ0MgUjYgU01JTUUgQ0EgMjAyMwIMFJTEEB7G+bRSFHogMA0GCWCGSAFlAwQC
-AQUAoIHHMC8GCSqGSIb3DQEJBDEiBCAsMj1MShoO4RwmoRerv7+MTUwk0uVEyX5BAxFoaO8FejAY
-BgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0yNjEyMjIxMzA0MTlaMFwG
-CSqGSIb3DQEJDzFPME0wCwYJYIZIAWUDBAEqMAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYI
-KoZIhvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCGSAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQA8F4ys
-Egwvex4HAvBP3mi+otsIN8Hwo4Wi6H+0S5nwBpxqMqRnYNCyVjy/5F+0DFOeL6vbBrVwK6gWELU8
-JowiRKf6bKkTPQUi96WyP0QXtSJpB5f1ngOOQhcvaDYAd6jXhGFlBg36h48RhzwAsmRA1OooBaC2
-ncPJoaynrmqfTOwhTsClyLsE35Z7leZ0aXJ0czfvO2VOnlIzcvlfzcCzaXjCnvOxpfNqJg0PEMK3
-LndMJuhFlXXYouo83h+JATogTvYMWfJ62jvlVVc7PO+LTRFb/ZzyxzykYAYg7gcyK7kIy7jpmU0E
-DQ/RoAtbTlBLYW24aiK2YURMN1Mv8ZYa
---000000000000c099ef0663389ce3--
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
