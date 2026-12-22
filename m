@@ -1,89 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797960524;
-	b=z9ryktIEknUT+6IO/HW1T5T+GP2lckrguSdxgyMFgWR6XO0+17LlSfjmq5ckgQ0Qt1c/
-	 7yj9n3oyIT9Rv/In9zxVKG6RAkPjFzSCd5mHEwpi1AfL6OqeIzxWDJJf+Rhd/Vube40qd
-	 zE9LveqDWSv/SKkvVxIIz77olpAzvJV5hgKV1YAKazyhwU3mImEEmBzRfBgNv0q4oHovh
-	 zWP2mbdq5bKGO0mpUBh7/keIQ7la0UiQ2tlY4VfcVQU0MAVx6ZezRsAUwdt1+R32X7Wi5
-	 RnPBmCgGx6/ayR0q+p6VI11eHqYbgAFcvgG1aS5bfX0YRgTd96PjPf6snvHxBl+XD/g==
+	t=1797961036;
+	b=bXStGNyCKZXQVnE5LCXUHlVlyxt75O49UgjXV+0s9oDDO65jrju/Bu7l1iGCBYe4jn4v
+	 xflG2mi4DbLWrJyGc1/Ywl1z+cz4NMKnv+R7vwhOvSIHFH2YBX/rkxbVwvO5LJVA+cuxV
+	 9c+KjerJmIGdPtNnWIQv+uzU9kbCt7QPntZ+vT5BZfLaXmOhwviy+W77TKXS72DfjaCc9
+	 UoUqTxpb4/h/J0z+Qv5akGwTIJk5aabYhACh4mk5gOaR3eHZJveddikthZ+do52ggvU/Y
+	 yKX8EEx3qXReo4L9UtoSHPYb2DgzGD8Tm/3by2J+hgrsNoxs/epA6SNPxG7wjGazadw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797960524;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797961036;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=/C/oLYcsJSTaLFrymAHc64ti8RyU4rrzpQeoKXL354E=;
-	b=RwgeVwtuOwhka1aQkkON1lbJJ+YEW/wfCvRR+MN8qItcTTu5S/QoUk6men1t+frrSGAe
-	 +Ran6qzQUOPyVD2ufJ4z1Oxuv+2TybIEB2ELxdtvUD4wLV3Bdgq3FnzJ4UDy3Exg1i+iO
-	 xHayAberl9sa5UBdsOB+CvR5Ojk5jd8ral0nC+K/Jhf6Rd7RZWfMRt9QUQtMVbOgGI7/D
-	 QpeJhB/as8JApP09OAfrhm44GLyT76tApLsuvozrlu9FBoGMylnJdsjFfV2B/NAgFddZw
-	 nI0etvDcwP6JeFJl5NVNRv4bkhZZ9Mlmx0oCQGtzpVgXIYIC7xNd+8TSH6B3NpVopsw==
+	bh=gttTlly2Q6IOyW8OL3ioAvp65o5VXJLgwc5Yi6HgLkM=;
+	b=b16H9tUYr82fJkXqBOdKVfxBGj0vJHCEnHp29aVfvIw0yNIaaqQQy+P+gRSaUoPqs2cq
+	 NwQ2OYSLBppwQNlvJVPpKk0OAxq00HTmawIq456Sr6d9HznYM21YZkLAEsLRpt++UNrhc
+	 m5ogDDI1tRpUyK+7NxQjaJIh32ia2QqsPeu/WOS1NBAkmUbCEuOb4RdLICY1as5Eb9yh3
+	 ghkF4UOfa3Qn8WVDvRuN0dVpjW8lsPyZfvKOzOWf7606FeszY8l7AlqjlB8QNmBZJGkvQ
+	 dIxIxS/mYWhLcqp/5UXAmhr1DAKYOXreRklWVfHBpMlyNZK5Jqi49sVWWgSRXVRLRYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=colorfullife.com;
-	spf=pass smtp.mailfrom=colorfullife.com;
-	dkim=pass header.d=colorfullife-com.20260707.gappssmtp.com header.i=@colorfullife-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KzseWE76;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RxakikYC;
+	arc=none smtp.remote-ip=109.224.244.18
+Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 168A4606A337
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 17:28:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 168A4606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=colorfullife.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=colorfullife.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42AB8606A334;
+	Tue, 22 Dec 2026 17:37:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42AB8606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=colorfullife-com.20260707.gappssmtp.com header.i=@colorfullife-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KzseWE76
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso634105f8f.3
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 09:28:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=colorfullife-com.20260707.gappssmtp.com; s=20260707; t=1797960522; x=1798565322; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/C/oLYcsJSTaLFrymAHc64ti8RyU4rrzpQeoKXL354E=;
-        b=KzseWE76fl9CR7eubAs6JkNB5Lxabe52NBdL1rY8emuKvtuu1KYQ+rWoU8Y2clKrZ5
-         Mc9y0fHEwcvemXKUf9N55+2pGpYWu+0+KQtNaPM9my3RVZIrUxlD95Z8i23vevKfb46e
-         iZ0wdnx9tl0hBDs7USG9WNJ3UnGBpXuGV4Fg94IWOL5DAFfFBnFcPjgPiv+NGoE3EqTg
-         QOm1YVM37Da4j+5xKbm4yohvpU0I06Ydvi78ZmgjLEyO+djnrora2w+yXg3ajLQvSR2Z
-         adjM/lycWccyoZIhmAf2uMTsYgBM7anqS42RbzW/e9eRa3//u5/y9dn6n8mWTr0TELh3
-         c/xA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797960522; x=1798565322;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/C/oLYcsJSTaLFrymAHc64ti8RyU4rrzpQeoKXL354E=;
-        b=PtnfTLMQwtYNqFvGI/vy0V2hAW608/MpIP9VbAK9y/W2gJDWQPzCV7dIAocvIHcCBj
-         HDoHr6jligvwzIDuu2GErZvoZbEn8ftFnyY5WyjTJkVorZ3hG0d0jONR9iPDsL+6jz/D
-         hZUP3ZgniBMXzvhndQidPbwNd4Yzf3fLoMvjPAl3fGAs+KsRuQQdwv01g65ueXChlom9
-         pG7wOcsC/gy6bfY1llBh66sVMOCfovihUXjA3vrJWRV6F7J+xrhHgfUOpPBmpzZvp6pa
-         7XH0CaeXjq1ITgxo5US08IdmbQi7+2n0X3YDFHzBycrMWpCzdHb0UUGy819OhG6hEsD4
-         GIUA==
-X-Forwarded-Encrypted: i=1; AL+hErFkRUcGMnIABkbdGA3ru74raC6l7U6shVMM7f5n4BToCfgIDwPB3Jn55U304/q0aWjrMu9LGk4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsW9qGFQmnpNxGxNevKdsYLexV6jf/8tXSMnz39ErSKDFORKpu
-	5e7ATNUJdr2ieEPV7z7JZC9oHDO/2se1o+CVFgmpxftbh13Zf8Vlrqemg1gNkKWtwQ==
-X-Gm-Gg: AZFdTZf7zaZWjFC1NC8/KnZvKi6TPRcLC+zIKFm0BRrrynX0/Fu4taoIVUsLdQctilI
-	Y1MOZIXrmMjQ8sasw/V8CcpsGtS17gE19zFwiNXRh86SlDBXM24g9lWov0AaDSeny2MoTgkJugk
-	2giqyYltaqjTnAHLPn3EVE6cx6Webu/BFkPpAhNNMnqxKFUM2GD4MilP+iNDSqSZbswP5q+tjAM
-	/Pl2CWxDiyHLyokELxaW25r/Mllo2vhSf+R9t3sty3BcGA37BGbwDOnhYbIGV6WriLk65JiDIwa
-	3VjK2o2g2phYku1Ew1V8BHAdBegprC+x/3lyE12heU/7ITkeZdqLr51UawuS1qEtdxu5P/DmXGc
-	OlF+R9/hiJG9PTZpcP5gfmDi284Sp4cF5t3LzFlG5WExuVwrsez/MwbMqR8D3F7gBj4UsGCdQdW
-	Gy/oGK/o0OJWHj4U3Q38fk/Q1ZWqEtEBmyA8svJ7ZcMFYRLPeyaG6XoYUSghTARhauRpD9zqTYd
-	pDC69MJwOlQxEGKpQeVf2F3avLJ+YTO5f7Q2giQ96dEeML4ggxhjt7n+ReZCES6M0nnNcdaxyfP
-	oi29Sao0fJ/nigfCnKO1hNQkegqMAcW5VXPrS8+/0K3rxYT4naqkuukjuPzNsrzHGrzoLUTXZVW
-	J1xdywLdWr5gN3SiFz6rnEr8sOmsVjgG1w6q63mDD8QVRrUYvJ+a1ffpXcHDTJ/QQSQn+0Fd32p
-	ZaABX00jxL
-X-Received: by 2002:a05:6000:2384:b0:4ef:fae8:75bd with SMTP id ffacd0b85a97d-4effbcc95e7mr5205941f8f.34.1797960522339;
-        Tue, 22 Dec 2026 09:28:42 -0800 (PST)
-Received: from ?IPV6:2003:d9:9745:dd00:32e7:efda:cf2f:cb3? (p200300d99745dd0032e7efdacf2f0cb3.dip0.t-ipconnect.de. [2003:d9:9745:dd00:32e7:efda:cf2f:cb3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd030asm24546451f8f.50.2026.12.22.09.28.40
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 09:28:40 -0800 (PST)
-Message-ID: <29a61fbf-9dde-4f2f-a9db-f0cf2352a31c@colorfullife.com>
-Date: Tue, 22 Dec 2026 19:26:12 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RxakikYC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797961022; x=1798220222;
+	bh=gttTlly2Q6IOyW8OL3ioAvp65o5VXJLgwc5Yi6HgLkM=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=RxakikYCxBaQ/GqNc+3sYESDTmBHGBo4MaQX/BSKSyjvzRC9uTL8NxFJ75vB+BPJ/
+	 NSM4YjirS0FXPcQIqTBGERAfoIB8wRCXEGJIgz2sfVGvtaQsI3g+MWoGoebwFUrN1g
+	 WMvx/F2ke9SPcmnx4R+/QhtTkjUYoUxFKnJsIyCD0rG6Yyni7JBmBUPQpeBD4wl38d
+	 3sDIq8gYhp/WJAUaYW293Ni7AMDurzeXpnkf6oIfxdyFuYRKvYdoqf/k3WFq/qFU1W
+	 E2Oh+IdpBQhTKxwjAJ8Td/5KN8wsD4eTGsKmBSuKwXgLIEuHDG8vpcHDr1qFZ1CS+E
+	 lxfs54kSsMe/g==
+Date: Tue, 22 Dec 2026 17:36:57 +0000
+To: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>, Herbert Xu <herbert@gondor.apana.org.au>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: "David S . Miller" <davem@davemloft.net>, keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
+Subject: [PATCH] crypto: asymmetric_keys - fix OOB read of PE section data in pefile_digest_pe_contents
+Message-ID: <20261222173631.2649876-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: c3b56bf05ce5264b11cc9e02c8c317a5af2ba0d4
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,243 +61,67 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: + ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch
- added to mm-nonmm-unstable branch
-To: Andrew Morton <akpm@linux-foundation.org>, mm-commits@vger.kernel.org,
- x-professor@outlook.com, stable@vger.kernel.org, legion@kernel.org,
- inanna@recursion.wtf, ebiederm@xmission.com, dave@stgolabs.net
-References: <20261218204400.5FD1E1F00AE8@smtp.kernel.org>
-Content-Language: en-US
-From: Manfred Spraul <manfred@colorfullife.com>
-In-Reply-To: <20261218204400.5FD1E1F00AE8@smtp.kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/18/26 9:43 PM, Andrew Morton wrote:
-> The patch titled
->       Subject: ipc/sem: scan a raised semaphore's waiters once per semop()
-> has been added to the -mm mm-nonmm-unstable branch.  Its filename is
->       ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch
->
-> This patch will shortly appear at
->       https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch
->
-> This patch will later appear in the mm-nonmm-unstable branch at
->      git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
->
-> Before you just go and hit "reply", please:
->     a) Consider who else should be cc'ed
->     b) Prefer to cc a suitable mailing list as well
->     c) Ideally: find the original patch on the mailing list and do a
->        reply-to-all to that, adding suitable additional cc's
->
-> *** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
->
-> The -mm tree is included into linux-next via various
-> branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-> and is updated there most days
->
-> ------------------------------------------------------
-> From: Andrew Morton <akpm@linux-foundation.org>
-> Subject: ipc/sem: scan a raised semaphore's waiters once per semop()
-> Date: Thu, 17 Dec 2026 14:40:00 -0800
->
-> A user can make one semop() call hold a semaphore set's lock, with
-> preemption disabled, for many seconds.  With 2000 tasks sleeping on one
-> semaphore, a semop() of 100000 operations on that semaphore (a 600kB
-> array) spent 12.2 seconds in update_queue() on a 64-CPU x86_64 KVM guest.
-> A task doing semop() on another semaphore of the same set was held up for
-> the same 12.2 seconds.  With this patch that semop() takes 1.3ms.  In a
-> slower emulated guest, 300000 operations ran for 59 seconds and the
-> kernel reported
->
-> 	watchdog: BUG: soft lockup - CPU#2 stuck for 26s! [semtest:67]
->
-> The user has to be root in a user namespace which owns an IPC namespace.
-> Where unprivileged user namespaces are allowed, any local user gets that
-> with "unshare -Ur -i", and rootless container tools set things up the same
-> way.  Ubuntu's default AppArmor policy lets only selected programs create
-> user namespaces, so there it takes one of those programs.
->
-> After a semop() which changed the set, do_smart_update() calls
-> update_queue() for each operation which raised a semaphore, and
-> update_queue() walks all the tasks which sleep on that semaphore.  If many
-> operations name the same semaphore, only the first walk can wake anything:
-> the tasks on a semaphore's own queue wait to decrement that semaphore and
-> nothing else, so nothing raises it in between.  With N such operations and
-> W sleepers that is N * W calls to perform_atomic_semop() under sem_lock().
->
-> N is limited by SEMOPM in kernel.sem, 500 by default.  But since
-> commit 50ec499b9a43 ("sysctl: allow change system v ipc sysctls inside
-> ipc namespace") the owner of an IPC namespace can raise SEMOPM as far as
-> INT_MAX.
->
-> Mark a semaphore when do_smart_update() has scanned its queue, skip it for
-> the rest of that semop() and clear the marks afterwards.  The mark fits a
-> hole in struct sem, which stays at 64 bytes on x86_64.  Like semval, it is
-> only touched under the semaphore's lock or the array lock.
->
-> The cost is the second loop, which clears the marks: a large semop() on
-> distinct semaphores, which never rescanned anything, is 5 to 12% slower,
-> about 1ns per operation.  Small semop() calls are unaffected.
->
-> perform_atomic_semop() and do_smart_wakeup_zero() still look at each
-> operation with the lock held, so the hold time remains linear in SEMOPM.
->
-> Fixes: 50ec499b9a43 ("sysctl: allow change system v ipc sysctls inside ipc namespace")
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-> Reported-by: Inanna Malick <inanna@recursion.wtf>
-> Reviewed-by: Inanna Malick <inanna@recursion.wtf>
-> Tested-by: Inanna Malick <inanna@recursion.wtf>
-> Cc: Alexey Gladkov <legion@kernel.org>
-> Cc: Davidlohr Bueso <dave@stgolabs.net>
-> Cc: Eric W. Biederman <ebiederm@xmission.com>
-> Cc: Manfred Spraul <manfred@colorfullife.com>
+pefile_digest_pe_contents() hashes the data of each non-empty PE
+section using data_addr and raw_data_size taken from the section table
+of the untrusted image. The parser bounds the table itself but never
+the per-section fields, so a crafted PE can make the digest loop read
+up to ~4 GiB past the image buffer.
 
-Reviewed-by: Manfred Spraul <manfred@colorfullife.com>
+Fixed by rejecting, with -ELIBBAD, a section whose data_addr is not
+inside the image or whose raw_data_size extends past its end.
 
-> Cc: Yingjie Wang <x-professor@outlook.com>
-> Cc: <stable@vger.kernel.org>
-> ---
-> Tested on a 64-CPU x86_64 KVM guest, CPUs pinned, host governor
-> "performance".  Before and after, one .config.  Median (range):
->
->                                       before                after
->    semop() of nsops ops alternately +1 and -1 on one semaphore
->    with W sleepers, ms per semop():
->      W=1000 nsops=10000         198 (183-203)        0.19 (0.19-0.23)
->      W=2000 nsops=100000      12199 (11719-12462)    1.3 (1.1-1.4)
->    semop() of nsops raises then lowers on distinct semaphores of a
->    set of nsems, no sleepers, us per semop():
->      nsems=32000 nsops=64      0.76 (0.74-0.79)     0.80 (0.79-0.84)
->      nsems=32000 nsops=600     5.49 (5.41-5.54)     6.09 (5.90-6.13)
->      nsems=32000 nsops=32000    279 (278-280)        312 (310-313)
->      nsems=64 nsops=64         0.74 (0.74-0.75)     0.78 (0.78-0.80)
->    stress-ng --sem-sysv 64, ops/s:
->                               39371 (39305-39775)  39313 (39103-39702)
->
-> A task doing semop() on another semaphore of the set waited as long as
-> the large semop() took.  Cycle counts follow the times.
+The digest loop runs after the PKCS#7 signature check but before the
+computed digest is compared against the signed one, so the caller only
+sees the ordinary digest mismatch.
 
-The change is good, and obviously improves the efficiency for this case.
+Fixes: af316fc442ef ("pefile: Digest the PE binary and compare to the PKCS#=
+7 data")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+---
+Reproduced on a v7.4-rc6 KASAN build with a test module that calls the
+in-tree pefile_parse_binary() and pefile_digest_pe() directly, bypassing
+verify_pefile_signature() and its PKCS#7 gate, on a crafted PE
+(pelen=3D0x400, one section with data_addr=3D0x3f0 and raw_data_size=3D0x10=
+0,
+so the section extends 240 bytes past the image).  The parser accepts
+the crafted section table and the digest loop hashes past the end of
+the image buffer, which KASAN reports as a slab-out-of-bounds read
+immediately past the allocation, and the call returns -EKEYREJECTED.
+With the patch applied, the same input is rejected with -ELIBBAD
+before the out-of-bounds bytes are hashed, and the KASAN report is
+gone.
 
-The actual issue is that sem uses a spinlock, instead of a 
-semaphore/mutex. I'm a bit afraid that a worst case 
-(decrease/wait-for-zero/increase mixture) operation will remain slow.
+AI Disclosure: An AI assistant was used to assist with the
+analysis and testing. I have verified the issue, the fix, and the
+test results myself and take responsibility for this contribution,
+per Documentation/process/coding-assistants.rst.
 
-Spinlocks were used, because usually the operation is short. And at that 
-time, there was no opportunistic spinning lock.
+ crypto/asymmetric_keys/verify_pefile.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-What would be the effort to switch to a mutex?
+diff --git a/crypto/asymmetric_keys/verify_pefile.c b/crypto/asymmetric_key=
+s/verify_pefile.c
+index b83d1f1e19a3..a05788b91ee2 100644
+--- a/crypto/asymmetric_keys/verify_pefile.c
++++ b/crypto/asymmetric_keys/verify_pefile.c
+@@ -297,6 +297,12 @@ static int pefile_digest_pe_contents(const void *pebuf=
+, unsigned int pelen,
+ =09=09i =3D canon[loop];
+ =09=09if (ctx->secs[i].raw_data_size =3D=3D 0)
+ =09=09=09continue;
++=09=09if (ctx->secs[i].data_addr >=3D pelen ||
++=09=09    ctx->secs[i].raw_data_size >
++=09=09    pelen - ctx->secs[i].data_addr) {
++=09=09=09kfree(canon);
++=09=09=09return -ELIBBAD;
++=09=09}
+ =09=09ret =3D crypto_shash_update(desc,
+ =09=09=09=09=09  pebuf + ctx->secs[i].data_addr,
+ =09=09=09=09=09  ctx->secs[i].raw_data_size);
 
-The current syscall entry is something like:
-
-- rcu_read_lock()
-
-- idr_find()
-
-- spin_lock().
-
-- if (deleted) -> spin_unlock and fail the call.
-
-New might be: (slow path. Obviously, a fast path with mutex_trylock 
-before the getref could be possible)
-
-- rcu_read_lock()
-
-- idr_find()
-
-- getref
-
-- rcu_read_unlock()
-
-- mutex_lock()
-
-- if (deleted) {mutex_unlock(); putref(); fail the call}.
-
-the putref would have to handle the put to zero, i.e. every caller must 
-suddenly think about cleanup.
-
-I'm not sure if this will result in a huge amount of added code.
-
-And at least for the per-semaphore locks, we would need either a fast 
-path with mutex_trylock(), or a mixed implementation, with the global 
-ipc_perm.lock as a semaphore and sems[].lock as a spinlock. Otherwise we 
-would lose the scalability due to trashing the refcount,
-
-And perhaps the size of the mutex (if it isn't free due to cache line 
-alignment).
-
-> Wakeups, on a KASAN, lockdep and slab_debug kernel, checked against a
-> model of the SysV rules (who wakes, who stays asleep, final values,
-> GETNCNT and GETZCNT, EIDRM at IPC_RMID): 13 fixed cases (up to 3000
-> operations on one semaphore with 24 sleepers, raises first or last, 600
-> distinct semaphores with duplicates, wait-for-zero sleepers, a semop()
-> failing at its last operation with EAGAIN, ERANGE and EFBIG, SEM_UNDO
-> exits, SETVAL, SETALL, a large semop() which sleeps) and 1200 random ones,
-> all correct.  60 seconds of 256 tasks mixing large semop() with SETVAL,
-> SETALL, IPC_RMID, undo exits and timed sleepers: no warning.
->
->   ipc/sem.c |   12 +++++++++++-
->   1 file changed, 11 insertions(+), 1 deletion(-)
->
-> --- a/ipc/sem.c~ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop
-> +++ a/ipc/sem.c
-> @@ -103,6 +103,7 @@ struct sem {
->   	 */
->   	struct pid *sempid;
->   	spinlock_t	lock;	/* spinlock for fine-grained semtimedop */
-> +	bool		scanned; /* do_smart_update() did update_queue() */
->   	struct list_head pending_alter; /* pending single-sop operations */
->   					/* that alter the semaphore */
->   	struct list_head pending_const; /* pending single-sop operations */
-> @@ -1073,13 +1074,22 @@ static void do_smart_update(struct sem_a
->   			 *   semaphore ops won't be able to run: If the
->   			 *   previous value was too small, then the new
->   			 *   value will be too small, too.
-> +			 *
-> +			 * Scan each of them once, however many operations
-> +			 * name it: a rescan cannot wake anyone, and it
-> +			 * walks all the sleepers with the array locked.
->   			 */
->   			for (i = 0; i < nsops; i++) {
-> -				if (sops[i].sem_op > 0) {
-> +				struct sem *sem = &sma->sems[sops[i].sem_num];
-> +
-> +				if (sops[i].sem_op > 0 && !sem->scanned) {
-> +					sem->scanned = true;
->   					otime |= update_queue(sma,
->   							      sops[i].sem_num, wake_q);
->   				}
->   			}
-> +			for (i = 0; i < nsops; i++)
-> +				sma->sems[sops[i].sem_num].scanned = false;
->   		}
->   	}
->   	if (otime)
-> _
->
-> Patches currently in -mm which might be from akpm@linux-foundation.org are
->
-> userfaultfd-fix-lost-wakeup-after-uffdio_writeprotect-unprotect.patch
-> userfaultfd-dont-wait-on-a-missing-entry-for-a-write-protect-fault.patch
-> userfaultfd-dont-wait-on-a-missing-entry-for-an-rwp-fault.patch
-> userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker.patch
-> selftests-mm-test-uffdio_zeropage-on-a-uffd-wp-marker.patch
-> lib-test_xarray-fix-lockdep-splat-in-check_xa_root_offset.patch
-> mm-kasan-dont-ignore-allocation-failures-when-adding-the-zero-shadow.patch
-> mm-huge_memory-dont-try-order-1-splits-of-anonymous-folios-from-debugfs.patch
-> mm-huge_memory-dont-try-unsupported-splits-of-swap-cache-folios-from-debugfs.patch
-> mm-ksm-keep-a-full-migrated-ksm-folios-rmap_items-on-its-stable-node.patch
-> mm-ksm-keep-a-migrated-ksm-folios-rmap_items-when-the-chain-allocation-fails.patch
-> lib-test_hmm-dont-call-memremap_pages-under-mmap_lock.patch
-> lib-test_hmm-take-migration_lock-when-evicting-device-pages-on-close.patch
-> lib-test_hmm-fix-null-dereference-when-a-thp-migration-runs-out-of-device-pages.patch
-> selftests-mm-dont-hardcode-mnt-huge-in-hugetlb-cgroup-tests-fix.patch
-> afs-do-not-put-error-pointer-after-address-lookup-failure.patch
-> ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch
-> loongarch-avoid-elf32-relocation-overflow-in-debug-builds.patch
-> drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
-
+--=20
+2.51.2
 
