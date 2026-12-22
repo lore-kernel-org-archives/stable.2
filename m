@@ -1,105 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797928157;
-	b=JUMT0/v9zryLD0gijGdw1vJ9uR5XQXgNw1hwihRpApLJy/6d+1omuaSa8yfz2vZHfa1H
-	 ovb2mx7mxT7q+yAPuCGZt0yk5l5QCaP63qxKa6bjEazs+VDx4GJFwDNchOtdFYqaKP11w
-	 N/QY3OfsKoK0hd5tN7pqhlQ1/x00PDhoHEy5s96Z7/h4OSCpvDashV3DrNXVVpIGbsY60
-	 2KDxvCKRuhADBMxDNW6I3VVggR/EwcHdkaVNyxMOJVziznClP4IkbG/8XUyIBBx2oiWCt
-	 W/1Lw7HPM+mQu4/GOnECJoZLB0lL6ELmJ3x2atMfalJUPmWhVEtDvQdzsIeNm8IRoBg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928157;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=++ANKH33o4mXEu/4r9vRkffc/+bl53C0ZjAzKqBFv7I=;
-	b=0NOZxNmA00W8ANEF7m9ilOrRG7rZe0usu9A60PsXQHXmZIl58sKEZbhtxr1H5+Cw0hpW
-	 xPAqHDfoNB7l+79Aagfg1d4FL1Hjnq3RpzcMXsuZHeM4h7GLZ8qF3whKYlShmq2fPSFrx
-	 M4V4AGOlhlqPhZDDYJ9WrHEpZk9ZReq8ss7eaTaC+mB8RMIqnHGSWwnBvDyILVmZkGvNE
-	 wj5jXQdX+OHq+ZRw55Zi8CVvbLA7a2q0kC+GAEHNBIFn0cSRoMlcFjcSU3eLuRXm3X5e+
-	 FsGAyZgp7guMnv1QNvZmWJXGJv6qWUBmiNOC3i4Pynl/p9/r6oC0+p6/LyMd1B3FkrQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=e2b.dev;
-	spf=pass smtp.mailfrom=e2b.dev;
-	dkim=pass header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b="HKs/cvhE";
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797928230;
+	b=Mn3wEjmfW9u6tUB0q/EAzD1flul4vpLU6vxtOPb0QO7L0EHH2EbLTLwd45xJZWoZWRwX
+	 GMFPuPT1zusmb1k+EWeueje3bTq+EYJ7KwVmjvfrpVcDRRE42W9nIAY3mbYZaZlIoHAwL
+	 skhsIq/ux2cpHhT7qe7/8EGmNjMqCLDd185rYqFAc4BWAI6BJtvt3wOFCr3UuQw49kd+6
+	 QZBtS/t4GtNDXH3ukSJCgCoJiXSexKqcpELlVruHDwvRR4xRdbPgcE0ctuXTowSq1tCvd
+	 KxCMYDSamOHep7OiipQoHWpwZWXe1v0msmpTyPCUeqjCHaGaZ+aKYbZ+HLO77uVdA9g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928230;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=O1gqyzK3kBuTXNencBVVZEeAYVsbXCtjJruCTDY9Nzg=;
+	b=P2ADO4/3Mcf9Ul/VeaKyL80uqUK4AUcmsxMZuiGZUU8fG2TuP9urFLiQIPlbutjdTKgx
+	 jdzS3RYUGNZhsi9sDOfEvxTgU8ff8ouKPKUozpYh5JxasQb2DdV650oJlBGVFpLcBXjfd
+	 jMgv9/rWGTFa3y7nsTVkzQSg34cwJyOiFgDnKLB2iVp4nH3R0r//iGp8JbB/+Z2B0JeFk
+	 YyCZnocsITz16TWGi26ckQ8DOQ+kHAzkh9CvpNBPMgwqaF4uAbY7o3SqJP4MDCZh3D54j
+	 QAjmcH5l+x0F2rNFPv1vJrdDoApnL4W/jO01AktSJ5Q/nKK087f9q23CbWxkbtibqEQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=citrix.com;
+	spf=pass smtp.mailfrom=citrix.com;
+	dkim=pass header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=gpErbRTp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.54
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013054.outbound.protection.outlook.com [40.107.201.54])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB8B606A33D
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 08:29:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FB8B606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=e2b.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=e2b.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D6C9606A31A;
+	Tue, 22 Dec 2026 08:30:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D6C9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=HKs/cvhE
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ecce8cff9aso286811f8f.1
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 00:29:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=e2b.dev; s=google; t=1797928154; x=1798532954; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=++ANKH33o4mXEu/4r9vRkffc/+bl53C0ZjAzKqBFv7I=;
-        b=HKs/cvhEUl5QPdA6V7d89MHP7Zi1ULrYhgCwk82Mv8r00k2IbfUYEuGycfrPnY2o7c
-         XcoXVOr9paPFPWd04+MFzANfnFR2TdWt7QZK38jqZ32SixsqT/uJK3EQCHwBn1Z85aQp
-         OixPdegt4Z3S7KGS3BxzwkMOGytoM4IWypecEKBuMX+8h5Ao1DrXdDHgZe1nZPAxomAa
-         UeXvOcIxMETeolFxL3jilaxK1icFEzTRam/U7baukFRwtwTyg2KOFsWiGq2xDflAQLD9
-         XjckWbn3ZEc85YdjtnA0CKSaAFdj0vV8ZEtpM0v7j8tMNgfkIyaIg65VU2QV74JXb9DR
-         ysVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797928154; x=1798532954;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=++ANKH33o4mXEu/4r9vRkffc/+bl53C0ZjAzKqBFv7I=;
-        b=ao1ueG5eZiUtt9bJkk09f5EP3BsenegrzjF3v3yLrCDoRhmaXYsTxjqa4BJAUZA9/C
-         0e2dlVwJd4LBvwkiq1a7Eu/x177hiq9ybAF+xkxUrNuDKjR34Ap066/E8/2zVIOmwrur
-         enkqmYhOGlprNmg6EoZTg90tn9VjolaxXnEEfoVuS2Al2crQdXorVaLv0gkT/irlmmqA
-         XLu0IeMuOukzrTNq1k6LaQ7D9WsyA15NX/8TTaBlRoQUPg0eN6Lf8PppGoSwliG5FNOJ
-         sD+wrSewWc55MxLJDhLRTTfeLPNuv9kLEPaiAX4srlV4/P9EYi6iBQMsbipwV1fqsGZf
-         MioQ==
-X-Forwarded-Encrypted: i=1; AL+hErFUDJlvBX6Ib7Yog8rSW5cI4AHWima+JXzzB885kogeaF8u0FEYReuybIllnWmVkMjneieaeP4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGlJuWuqgpg6HYOk5VcWfEsmUWe3e7aXqVRUM7zmzyh2LvPVxH8
-	G5OYtfQa7BCWMqEostfDQGiH7Xu/GRKuPQgjQFJqdBwZKrSKT3z3jKzFqBzEQCxuV4s=
-X-Gm-Gg: AZFdTZdnXUD4QqhNS1WM/HbSKvjsT1Mjzs1FvJOSMW7uus62fa7+IqUOMU2wftsb7U9
-	TpJVT8CJeEvJ40YVm0D/9GUZ1rBp+12bv+kIkavl8suYn09MVihZfymTHlZws9VIdyLKXZbaHyO
-	ULeQJVBcc5bakWqm5gk4ZuB0Y0gd9aBgztolVGw+Pe/2s7bUgovFe57zC51XfKTOYedYpi9FCQo
-	ztgrkPgoCu/WxbotiuImMm/B3AKsxW6t4Ye14FWHZpcyanlmsWDpL2RGdhfKIfPDKkJ2TYGQ+YX
-	zCbSoXX4TrjSo4aXIcELqKL2MeP1BrnAq0b0vGMKV5bzPfUGv3r/dUUAaTw/hPrz2VO6xRf39oI
-	KpBXET+m+AfWJObJz4LDyWQN4S5DwbsMchXGdUpXm3nHSpdAwYiszwEWC04wIYdVaiNBp5q5QB6
-	qZ0u4ABZioFny9xxMxE1gzfIQ6J19NyKh+B2is+De3UsRzRnrYJIFFHy+YEJAD3mjjYmk44AbUa
-	65wMt8UjEwst2fBcOkMJCT+esi1S5IOw4r1TCpLS/Q91aT3YBm6Pi0QiUpE/Djdm7yKXF522aad
-	Isof6DRb6+qutoBDOZ53cfbxoEWwQ+13xUwH7zEo0fFP0ERPsW0wkD2F2Eo9nQvn8kfAwQ==
-X-Received: by 2002:a05:6000:4509:b0:4ef:9d48:1166 with SMTP id ffacd0b85a97d-4effb7b649emr1534849f8f.6.1797928154470;
-        Tue, 22 Dec 2026 00:29:14 -0800 (PST)
-Received: from fedora.sphynx-tuna.ts.net ([2a02:8308:397:e200:f9e9:8bad:f8cc:87a3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee238c2f9sm23186865f8f.57.2026.12.22.00.29.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 00:29:14 -0800 (PST)
-From: =?UTF-8?q?Petr=20Van=C4=9Bk?= <petr.vanek@e2b.dev>
-To: Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Jan Kara <jack@suse.cz>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>
-Cc: Deepanshu Kartikey <kartikey406@gmail.com>,
-	Arbab Haider <arbabhaider649@gmail.com>,
-	Qing Zhang <diasyzhangqing@gmail.com>,
-	Lingxing Guo <lingxing.guo@linux.dev>,
-	linux-ext4@vger.kernel.org,
-	=?UTF-8?q?Petr=20Van=C4=9Bk?= <petr.vanek@e2b.dev>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 5/8] ext4: convert regular file inline data through the page cache
-Date: Tue, 22 Dec 2026 09:28:54 +0100
-Message-ID: <20261222082857.734341-6-petr.vanek@e2b.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261222082857.734341-1-petr.vanek@e2b.dev>
-References: <20261222082857.734341-1-petr.vanek@e2b.dev>
+	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=gpErbRTp
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ZOfnMXukR9MXXg+p2O5WgbV+70mb9LaFIwZXx75qJT/fjegP8HBjNsCGS5dqSnFFwlRy2v+oGpJ2RgvOCNyTIkdt8U9nIca0vKpf/sdIt1s0sTjXe02hK+9fXUFK5ESmNl9gcW+nMXlLcqsobDLsUxN5+7IKsaQJgOuhcbAMfnmfmtI0hriPhwEW8Hj1+Uj9if+WJITx4LwzMjXnpkprZNaSDDdyK1Mkx10kQJPIs+skuJ9IMjR6WpXbxMQqDnJ781OR4r6ZS4TMpyztAJ3SJSHa6L7v9zeheWZsVLqXOGh2oAF4wNnsaQahRBv0A/OYyqtZeOOSuv2mgihSNnxUpw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=O1gqyzK3kBuTXNencBVVZEeAYVsbXCtjJruCTDY9Nzg=;
+ b=IyMx3bESqmKG66QM69nffsC/QkqPwgWFhtNtuMgEemLTuiHVSovZ491YN85Gfs24yt90wHtwj2za+mHz7ZogBoK8q3tfl92Ih5ClsYEEEtbdjq/u3mXfQmwiQy4RGmSzPL4pa1jCA9YSZOxLgu1CW5hhwjLhw2EIM1spU10+UxQqBjNzSI8ftnHjev6e8uHlrvO9nEB3+VUT8Cbsg7iMZL47G7G/eJmyasthR+O8gsaZTdompeWpK+ryUCnJFS1ZSJ3Jfcz2Q+khP00+uVlQgBVjP83ZlCUgYDlQAADajOpj1qYDvBsV8hmLEJXna4vbAdZh6m/Th9LJY6V0inkUbw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
+ dkim=pass header.d=citrix.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=O1gqyzK3kBuTXNencBVVZEeAYVsbXCtjJruCTDY9Nzg=;
+ b=gpErbRTpYCbwztLWUzf3eXHDKsJ5Zsuw/x8nYtCDrgDV+nmKUnt4QxH2kH93NuXzvBJx9B67eX7qQkiwzM5haMp/4me6HWFoPQ+7RylfWNybtYBKzwhuXbcZhqkIn2IZQBlJwCvBSvYRuidJBoIL+fPSl+WKCaP3la3K4UBymmM=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=citrix.com;
+Received: from LVXPR03MB989161.namprd03.prod.outlook.com
+ (2603:10b6:408:37e::6) by CO1PR03MB5668.namprd03.prod.outlook.com
+ (2603:10b6:303:6e::15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 08:30:26 +0000
+Received: from LVXPR03MB989161.namprd03.prod.outlook.com
+ ([fe80::f728:f8a9:4e0c:d902]) by LVXPR03MB989161.namprd03.prod.outlook.com
+ ([fe80::f728:f8a9:4e0c:d902%6]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 08:30:26 +0000
+From: chunjie.zhu@citrix.com
+To: lin.liu01@citrix.com
+Cc: boris.ostrovsky@oracle.com,
+	jgross@suse.com,
+	linux-kernel@vger.kernel.org,
+	oleksandr_tyshchenko@epam.com,
+	sstabellini@kernel.org,
+	stable@vger.kernel.org,
+	xen-devel@lists.xenproject.org,
+	Chunjie Zhu <chunjie.zhu@citrix.com>
+Subject: Re: [PATCH RESEND] xenbus: Avoid shutdown deadlock on requests to a stopped xenstored
+Date: Tue, 22 Dec 2026 16:30:15 +0800
+Message-Id: <20261222083015.113261-1-chunjie.zhu@citrix.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <a368cd6b9650eef4012311007ca9ca2b706ed6f0.1797589060.git.lin.liu01@citrix.com>
+References: <a368cd6b9650eef4012311007ca9ca2b706ed6f0.1797589060.git.lin.liu01@citrix.com>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+X-ClientProxiedBy: SI3PR01CA0012.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:296::11) To LVXPR03MB989161.namprd03.prod.outlook.com
+ (2603:10b6:408:37e::6)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,124 +102,75 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LVXPR03MB989161:EE_|CO1PR03MB5668:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2a5c8f32-e5b2-4e4c-1923-08df6005d446
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|10067099003|261026140227099003|261022105027099003|261028144727099003|261026121527099003|56012099006|11063799006|18002099003|22082099003;
+X-Microsoft-Antispam-Message-Info:
+	e1ZD3Vbyjw93SRZOtcppq+rJhEf/ag8PM7MYeNSqMVclTRB3FKB00/Q+XtWLg6+/g6Ark7q8WIFc+duH6ZlO2TsPrgFjLXXtg1UuXqcqG3/4oiYRb3NG+nFLxPFaj5svQxJ4DdztXHoAo8zasNQ19iCyswrlEuXngmkC2piQRieNC3dHR43pxgF2rwNopHRK6hOkrAAjxpsa1/0YFmSzPZQd7MmyqplWKlJ5bkqRh0XVimscoN/GviaqeCGoBTni7jnN2+3DbRz1OFdnBUyfYEzx68i36FEvI+76uL8/hGHN4X4yAsa99xo0D2+rWS2OyuJS2ZkvACZ1c17ObEFI8rNkJs+m5cosY2HJfCHwn9SeQBwk9qQJpc6XzWhUsZIyJXVJAa6BIS3lad6eY4OCQhL9TAmxo8JcD2qGa53OTd/vN4OAGNYK1u1l3d6RoIt9F5cbxroPFYZONRaMbCvMmNFezLTDYP2bK0eV+NvaiLRhRInAY63xoqYIv+jtqxvCdSqfo74hzoTUgi6drK5zC7d951jPATJTh0f1Tyl2HG6JviZKvCBwtRakmxcn6TFofGTvrG08XpVxlNzfbaGBDi4VIqUyKXWW/cSeXDyNs3JMbcKrmSqFHj7Fuzy+PFM9m21H+Y1yBEFRCgnniF8bH96a4WLjJc7pUKU0gyfX3iY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVXPR03MB989161.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(10067099003)(261026140227099003)(261022105027099003)(261028144727099003)(261026121527099003)(56012099006)(11063799006)(18002099003)(22082099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Rar8NyV+JqcnSYDP2aLuN9rak5eupgbJoVCnllyIumXxxHkS35mKwS94M70g?=
+ =?us-ascii?Q?gMr5X4b9bL3tiTbetEkVXmaQTGSwslv2KoBCXNxA6CHBNJSA04PElKGsqEsC?=
+ =?us-ascii?Q?5MwDCm4AuxXFRK50oYC/7YereA5CGkIMw8fTHwf4QwCgEif0TQ7kc/ttHAgG?=
+ =?us-ascii?Q?5KnUwXS9ylH2DzYrv0RqFAOf30xnsMcpv1RZ8ogQuuYWls8hb5aJ5nWp6zDY?=
+ =?us-ascii?Q?BfVupHze7uFF1QU3YCXINuu1F97CQfFCtO3knmcBcF94P+7cbYx77qsbRdAJ?=
+ =?us-ascii?Q?85slDNsCobLER9k6XYPAnnuI9Z2CMSqtZQ/X/G50hFAfxCsnnksZ0LFWms08?=
+ =?us-ascii?Q?uWFgZx7JUxVcXdGNVNpOChnl4oC60LGzIRKDxQDpPVFFNhvZIWhkNS67I1KQ?=
+ =?us-ascii?Q?CXzVhNvF6G7a8qRw3EuSWLDklXL7dvIpAvlLsQaTZXALtHOw4CJCOS3gxlst?=
+ =?us-ascii?Q?EB3FoMSKlFGrqGQDzcQDm4/Bhir3Z1zosLnPG7AQY2tedMrQCyrZ7hJBgpTl?=
+ =?us-ascii?Q?bbcxwL/ir2H4wvmw9mNaQVxuMANY6nx7GCjgxMeD1Qmc805ay/7gwiTdUYq3?=
+ =?us-ascii?Q?56vtNyE+sYMkkPuQ23LOd0Rlgi5/6sDS8yQDAIeY/DMQaE9sAqO4XG/0r7JF?=
+ =?us-ascii?Q?0nq8cQGNFI2RUjneV3cZ41M6zu9UKpXLZZOuSHiZDjaqNUetoTF6n+22CxpD?=
+ =?us-ascii?Q?/A7poy0WfWQnfXmDwNIQQMQDjfmLXzAOJ7sDyu54xFOZtIibacutDwWVgUv5?=
+ =?us-ascii?Q?3uETFpVGF37qLN4iMGJAxSZFDQvlGGIRZLAW2tfW7yAlm4gGaqs7EViSEUOY?=
+ =?us-ascii?Q?bs8Ko3MpI+8IhWW4BmApZoVBR9sTrnnRa5AN8WZcLtxSKIECjH04tiwoaMat?=
+ =?us-ascii?Q?0cA+hyinZFrwg8qPFgixJ/xs50P4iTc5TaJ0uI537jwM4X8ZSFWQjCh0GV9i?=
+ =?us-ascii?Q?ODRgwDECdcvzQdg4RsAhRwJwfF6P8fNACxv2IMuZKJwb4p/LQMPxSNR63W7H?=
+ =?us-ascii?Q?lgmWjeEavu7GB8zKwd/SWeCQxU0538E0TAB4OODdE0+1fYkQrdhd1f95QPz8?=
+ =?us-ascii?Q?TlwqYebE7rHkAs3bOW+KjfbnevYTBEyrx5WFHAHIJWOhtcCpd+YLF1uHtl2O?=
+ =?us-ascii?Q?0qS9BSQ6GvlirvcEW4XcqSBZvPhYRf+fccxcquSU3UwSDayOcfo3+wpeZe3V?=
+ =?us-ascii?Q?v7j/cyBC7Nq7Dg1oF3pKf86GcP2X6urKsml/jWAKY5DRhtt0q5ZAAyQuprf8?=
+ =?us-ascii?Q?lSid5altF5o3vQSEtVsdAYm381ZxVaGiJlYxR3mr2gnvl3CAtYBQsdetk6yv?=
+ =?us-ascii?Q?/wybulEcyHACuzWEXXWHdETwmj7MN2KGMRLrVho3ajhq4q02Gd+7L2SQpVAp?=
+ =?us-ascii?Q?6aRT6bb4iWzqTje4hDE7MPDyhM0nuHElxhXzvXTRngZ4J0Ybww7iZbtZ9HOG?=
+ =?us-ascii?Q?19jgF8D/pnx4bPXM1o/6pIn+rV7mBOmaXlgq9v6euu11vZvQ80+07TsOxpPR?=
+ =?us-ascii?Q?x89dZl4GpmSSqsf2aqM2cMiFmjR5cPu0orQu250FQo3KveHl0Qv56DRgvIvK?=
+ =?us-ascii?Q?bpQhVI4GshU40ez/ffF2q9CjznBvDuauBfxQBIBvhMjpryJWJc64XaQezEdq?=
+ =?us-ascii?Q?sKxLIBcYEKCPvsKxSEoK74N3jN7Tkd7jA/ntZGK3YiE7/fJXjmOsr/9QS+L7?=
+ =?us-ascii?Q?fn3US1HSMKQdZqRjBokl4yKmFfCJm0kyj6eT/Vew78w4l1KhPBDP5kQjgJ9g?=
+ =?us-ascii?Q?XzmaKGYMVw=3D=3D?=
+X-OriginatorOrg: citrix.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2a5c8f32-e5b2-4e4c-1923-08df6005d446
+X-MS-Exchange-CrossTenant-AuthSource: LVXPR03MB989161.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 08:30:26.3323
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 19sGROYC6Mb8BUghgOvthmr2JzSa2+TH3R3UStkOn2C+fSlzFX2Y0HMsQUvXyy8fabvR/BmAnIdIE8YifnUegQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1PR03MB5668
 
-ext4_convert_inline_data() moves a regular file's inline data to a new
-block by journalling a block device buffer for that block as metadata.
-The file's later writes reach the same block through the page cache,
-and when the journal checkpoints the stale buffer, it overwrites them.
+From: Chunjie Zhu <chunjie.zhu@citrix.com>=0D=0D
 
-Since commit ed9356a30e59 ("ext4: convert inline data to extents when
-truncate exceeds inline size"), every truncate that grows an inline
-file takes this path, so an ordinary sequence loses data:
-
-  mkfs.ext4 -O inline_data /dev/vda
-  mount /dev/vda /mnt
-  xfs_io -f -c "pwrite -S 0x61 0 42" /mnt/f
-  sync; echo 3 > /proc/sys/vm/drop_caches
-  xfs_io -c "truncate 0" -c "truncate 77" -c "pwrite -S 0x62 0 77" /mnt/f
-  sync; echo 3 > /proc/sys/vm/drop_caches
-  od -c /mnt/f    # 77 zero bytes instead of 77 'b'
-
-fallocate, page_mkwrite and fs-verity lose data the same way.
-
-Convert regular files with ext4_convert_inline_data_to_extent(), as a
-buffered write does: the data goes to folio 0 and reaches the disk by
-writeback, and only metadata goes through the journal.  Directories
-keep the old path, since their blocks are metadata.  The helper needs
-three changes for its new callers:
-
- - Don't truncate on error.  ext4_truncate_failed_write() takes
-   invalidate_lock, which page_mkwrite already holds, and since the
-   inline data is restored on failure, there is nothing to remove.
-   The orphan handling only protected the truncate.
-
- - In data=journal mode, journal the folio's buffer, since there is no
-   write_end to do it.
-
- - Give an empty file no block.  A file truncated to 0 keeps its inline
-   data, and while i_size stays 0, as after fallocate(KEEP_SIZE),
-   writeback never writes block 0, so it would expose stale data.
-
-With dioread_nolock the helper maps an unwritten extent, so a crash
-after the conversion commits and before writeback leaves the file
-reading zeros instead of its old data.  A buffered write that converts
-inline data already has the same window.
-
-Fixes: ed9356a30e59 ("ext4: convert inline data to extents when truncate exceeds inline size")
-Cc: stable@vger.kernel.org
-Signed-off-by: Petr Vaněk <petr.vanek@e2b.dev>
----
- fs/ext4/inline.c | 30 +++++++++++++++++++-----------
- 1 file changed, 19 insertions(+), 11 deletions(-)
-
-diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
-index e722a8add029..bb6c75ec963e 100644
---- a/fs/ext4/inline.c
-+++ b/fs/ext4/inline.c
-@@ -651,6 +651,10 @@ static int ext4_convert_inline_data_to_extent(struct address_space *mapping,
- 	if (ret)
- 		goto out;
- 
-+	/* An empty file has nothing to copy, so it gets no block. */
-+	if (!i_size_read(inode))
-+		goto out;
-+
- 	if (ext4_should_dioread_nolock(inode)) {
- 		ret = ext4_block_write_begin(handle, folio, from, to,
- 					     ext4_get_block_unwritten);
-@@ -680,28 +684,24 @@ static int ext4_convert_inline_data_to_extent(struct address_space *mapping,
- 		folio_unlock(folio);
- 		folio_put(folio);
- 		folio = NULL;
--		ext4_orphan_add(handle, inode);
- 		ext4_write_unlock_xattr(inode, &no_expand);
- 		sem_held = 0;
- 		ext4_journal_stop(handle);
- 		handle = NULL;
--		ext4_truncate_failed_write(inode);
--		/*
--		 * If truncate failed early the inode might
--		 * still be on the orphan list; we need to
--		 * make sure the inode is removed from the
--		 * orphan list in that case.
--		 */
--		if (inode->i_nlink)
--			ext4_orphan_del(NULL, inode);
- 	}
- 
- 	if (ret == -EAGAIN ||
- 	    (ret == -ENOSPC && ext4_should_retry_alloc(inode->i_sb, &retries)))
- 		goto retry;
- 
--	if (folio)
-+	if (folio && ext4_should_journal_data(inode)) {
-+		/* There is no write_end to journal the buffer, so do it here. */
-+		folio_mark_dirty(folio);
-+		ret = ext4_handle_dirty_metadata(handle, NULL,
-+						 folio_buffers(folio));
-+	} else if (folio) {
- 		block_commit_write(folio, from, to);
-+	}
- out:
- 	if (folio) {
- 		folio_unlock(folio);
-@@ -2039,6 +2039,14 @@ int ext4_convert_inline_data(struct inode *inode)
- 			return 0;
- 	}
- 
-+	/*
-+	 * A regular file's data block is written through the page cache.
-+	 * Converting it as metadata would leave a journalled copy that a
-+	 * checkpoint writes over the file's later writes.
-+	 */
-+	if (S_ISREG(inode->i_mode))
-+		return ext4_convert_inline_data_to_extent(inode->i_mapping, inode);
-+
- 	needed_blocks = ext4_chunk_trans_extent(inode, 1);
- 
- 	iloc.bh = NULL;
--- 
-2.56.1
-
+On Fri, Dec 18, 2026 at 10:22:20AM +0000, Lin Liu wrote:=0D=0D
+> +/* Set by the reboot notifier: a local xenstored may never reply again. =
+*/=0D=0D
+> +static bool xs_shutting_down;=0D=0D
+=0D=0D
+Nit: this could be __read_mostly. It is written only once, when dom0=0D
+starts to reboot, halt or power off: kernel_restart_prepare() and=0D
+kernel_shutdown_prepare() run the reboot notifier chain, and=0D
+xs_reboot_notify() sets it there. Until then it is never written,=0D
+while xenbus_ok() reads it via test_reply() and read_reply() for=0D
+every xenstore request in a dom0 with a local xenstored.=0D
+xenbus_client.c already does the same for ring_ops.=0D
+=0D=0D
+  static bool xs_shutting_down __read_mostly;=0D=0D
+=0D=0D
