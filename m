@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945841;
-	b=xypgEwYUgG61Iptvui1fisD+rtVF9pU6kmnfThofX8kYP17qSeh9R9FCKdSmj0+AyRkh
-	 7tJN6KTmVpfwijDOLB5qsyyKExDWSO/C5fJ58RymtoIj4LKCS5ZyF5tSiX9cdKXbLQWAR
-	 UEHy783cQVqFlfMFUrnSTMiyU5yAhR9j32sBSFxEV1SAisG0YVZzUUqgbtrq/+QXgt4wx
-	 bMN6vKwZyYvHWwOR8R9hSMF+a33RcIF0NcETtwfpO+EShZXleDLag7EOdJMxXaBAoDcS5
-	 iJyw+UPK7pTbFG03WeyqnyPZ12ok3hlXYMSVOth3675AtcT1MjhrIHz//KFALR3ltVw==
+	t=1797945846;
+	b=bUz3rBE6Yt4f756H6UhO6F3K+4OUtdW3wmnA8anwTe2Tp2K3Xl3KnnAkjWbHx6EDqdE+
+	 2Z4KUsClrfIQcqJL4X+azaWKKbe2Flu3/YNgiqMlRrUQWHhg2hzj4hu3Hc3CYy88S+ECj
+	 JaKNj5Y5l2GIn9lT1FwA4nmOgxrCCUWt239hXUYYJuFSbhfhTBk7pwAyofEuzCNEI1IsN
+	 S+rmttjajOkCKV5PCuDedwDRedVGlhfUtbqT67bD5FsxLX1+cgj9wG4f1gjWpSycBw4wS
+	 STHnnOgqTguRIX2dCQCb2WDaA0bkFhI6NDTYqOv9P45gMDyYKa5AbTNBPUme/PibO5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945841;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945846;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=Va71qhHI655AFfVcjl+GnkTI1Ngr7mNzSE15yIT5Nx4=;
-	b=5t/kHjtCp8pc1vKNOCeATlY2OiGwa23tK5VB1YLYkZTX7Ioa+nF4rtQB63dhEtDzMCWI
-	 /QBz/TKReykauX0EF6Qn6WuxXMDOlR6uZsPlnZb2ERCV0N2eHHAUFNYyMX+E8Wd/Hdi18
-	 CFBfVwoZZIthla1gT6g9Tv6nTCGakqCm7lRC0eOjvllQmZQx4Re+HEqsv+ELtIO0HGaDd
-	 +l5/2Cz4SqhPT28eTEA2bxt8EBFPgyHmC1HrLNYBRbNs1romUO8oZzikDWbzZ8LLY4oAn
-	 bNrnWDm8KYReBxXGt664ZmZZ3JHTV08hV/5tyImmwQyX/OXyeTPCJ+6+w61mrxa6TQA==
+	bh=QoJ1j4E6cf8SAChMDqHd+e5BX+1bZ+87XjDBhysaTP4=;
+	b=WtK/msuzs+mKfCLABzgZAkAwU2VUx59n2fkmw3EqZr8sstzEOdz+pWbCcJcksGESdoE6
+	 UTWpueGp/yQElOPAP6jRCr61ndNccB55Y+MjSv0+KpHf91/Gyn5FbQD3aqRPR7HA6zZVX
+	 YVkePfkEBqG/WkvrfHwaCH3DW9YL4bHN5vkYH3An3UzOeVALMdHHvHoKUXlrBayhUPaCP
+	 1F1ELCzJjR3ozmJ8haxPlIFc+XSLR15cCAYiVTOeCXc7B2lUcgSKVRZxYLFf90nmwU5y9
+	 oD4BYrfJ94/rCyyV8OC8vnWQyP4ih8c8Tux38Pt12LOcKcj96+mwT8ps7vGutksyN+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.de;
 	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=axtEImDK;
-	arc=none smtp.remote-ip=52.13.214.179
-Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=KytkL2M5;
+	arc=none smtp.remote-ip=44.246.68.102
+Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC366606A31A
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 13:24:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC366606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA6A7606A336
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 13:24:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA6A7606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=axtEImDK
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=KytkL2M5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1797945840; x=1829481840;
+  t=1797945845; x=1829481845;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=Va71qhHI655AFfVcjl+GnkTI1Ngr7mNzSE15yIT5Nx4=;
-  b=axtEImDKzSNdzN/7K7doWL9504dmPfXAps7NQ3s9qW9q4UDUxw8J4gbC
-   mMI7dcp+qL3WjTsCycA2CR//Xd2TGKKkn5jDWvoFvRz9dDlKE5hwmAehc
-   JiRL03TR631Z6R+k2XvBPF+ZQRt3b3JA6lPPVz3l2OHUspAsQB0qMbuVg
-   BiQ1aLMmRaFOGA/NgCrn6u2PxFT7jfjA1r59wQsD9GUDN1/2AX1tK0tJ/
-   ZqKHu6ku4piLUwZbh/BbeCQVH3pqDfz6MA0Vev7qtxrFH4TOgpwnZ5its
-   tIlApBNh44KR6LzMttKJKRUBssa1cnTxP0+4bAlN94XDax65kTEt2ur9u
-   A==;
-X-CSE-ConnectionGUID: 6QiTCkwJRgamh5f3m/g8rw==
-X-CSE-MsgGUID: q64OIl0VTYW/MrBR2BBjtA==
+  bh=QoJ1j4E6cf8SAChMDqHd+e5BX+1bZ+87XjDBhysaTP4=;
+  b=KytkL2M5EhY3K3IGc69xXLILO3TxqU6TWaG7fXg+wdVFq0goNmb0omjm
+   eHo37t7SFXrAChOzjjqeaZz8ONdlg4hcveF6ZBPl2evjyVeDCYPOEZH/D
+   mx+G5Mow2wIaApVW7OuwxwrZBIpHD2h9duv3RdwZKvoAsqUdrBhPpQRJ/
+   Z7pC4083I4lrBkSkrp6v1CBYwg4vBiBKSisuQjo9cMeIjSvOb/VRYnJHy
+   45WM940rpuvaAEN1J2/CcZIchSjEHjQYWz7RIBIbSU+gx5HpNc8CgVNSm
+   zgLWAT5jNDkZQLGbklkAovYFuxidrxZeKQqEdEwSuFb00CqK/Rj4n8Z4x
+   w==;
+X-CSE-ConnectionGUID: uluvQ95/SwO7alUO+hUcaQ==
+X-CSE-MsgGUID: EtuyAeprSl2p7si+Jv2ePg==
 X-IronPort-AV: E=Sophos;i="6.29,119,1794873600"; 
-   d="scan'208";a="37655093"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 13:24:00 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:18134]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.47.108:2525] with esmtp (Farcaster)
- id b0cff358-c92c-44e5-99aa-5b9cf19fb33b; Tue, 22 Dec 2026 13:24:00 +0000 (UTC)
-X-Farcaster-Flow-ID: b0cff358-c92c-44e5-99aa-5b9cf19fb33b
+   d="scan'208";a="37598689"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 13:24:03 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:3317]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.62.218:2525] with esmtp (Farcaster)
+ id 048f66e4-4bc5-41d3-a5c8-a51b2cd1cdf5; Tue, 22 Dec 2026 13:24:03 +0000 (UTC)
+X-Farcaster-Flow-ID: 048f66e4-4bc5-41d3-a5c8-a51b2cd1cdf5
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 22 Dec 2026 13:23:59 +0000
+ Tue, 22 Dec 2026 13:24:02 +0000
 Received: from dev-dsk-doebel-1a-7b355d76.us-east-1.amazon.com (10.169.119.5)
  by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 22 Dec 2026 13:23:58 +0000
+ Tue, 22 Dec 2026 13:24:01 +0000
 From: Bjoern Doebel <doebel@amazon.de>
 To: <stable@vger.kernel.org>
 CC: David Hildenbrand <david@kernel.org>, Andrew Morton
@@ -72,11 +72,11 @@ CC: David Hildenbrand <david@kernel.org>, Andrew Morton
  Dumazet" <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
 	<pabeni@redhat.com>, Chris Mason <mason@kernel.org>, Willem de Bruijn
 	<willemb@google.com>, Christoph Hellwig <hch@lst.de>, Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>, Pedro Falcato
-	<pfalcato@suse.de>, Bjoern Doebel <doebel@amazon.de>
-Subject: [PATCH 6.1.y 6/7] net: skbuff: limit folio refcount when splicing pages into skbs
-Date: Tue, 22 Dec 2026 13:22:24 +0000
-Message-ID: <20261222132225.1175764-7-doebel@amazon.de>
+	<gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>, Bjoern Doebel
+	<doebel@amazon.de>
+Subject: [PATCH 6.1.y 7/7] tcp: fall back to a copy at the folio refcount limit
+Date: Tue, 22 Dec 2026 13:22:25 +0000
+Message-ID: <20261222132225.1175764-8-doebel@amazon.de>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261222132225.1175764-1-doebel@amazon.de>
 References: <20261222132225.1175764-1-doebel@amazon.de>
@@ -94,116 +94,78 @@ Content-Type: text/plain
 X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+From: Chris Mason <mason@kernel.org>
 
-commit 7cdb6670b716c39b1fdb7e033d2f0f2b5d602ba2 upstream.
+commit 165445225ae26ecacad0f43845006d4ac35f57ab upstream.
 
-Various networking features use MSG_SPLICE_PAGES to add pages to skbs,
-whereby skb_append_pagefrags() takes a page reference for each fragment it
-adds. Pages spliced from pipes were already checked when entering the
-pipe, but in-kernel users like sunrpc pass pagecache pages directly. This
-allows for exceeding folio refcount limits.
+nvme-tcp corrupts data on disk when writing a page that has reached the
+folio refcount limit.
 
-This is not specific to large pagecache folios, but with them it is a
-lot easier to reach the refcount limit, as page table mappings can cheaply
-create many references.
+TCP can't take a reference on such a page, so sendmsg(MSG_SPLICE_PAGES)
+fails with -EFAULT, even though a copy would work. nvme-tcp then gives
+up in the middle of a PDU, and the target takes the next PDUs for the
+rest of the data. Other senders, such as iscsi_tcp and libceph, drop the
+connection.
 
-Let's use try_get_page() in skb_append_pagefrags() and fail with -EFAULT.
-Don't use -EMSGSIZE, as TCP would just retry with a new skb. The only
-caller, skb_splice_from_iter(), handles that.
+skb_splice_from_iter() has no socket to allocate from or wait on, so the
+fix used here is to switch to TCP's existing copy path. Zerocopy TLS
+offload still gets the error, which it needs to limit its own page
+references.
 
-For nfsd, such a failure while sending a reply tears down the
-connection. That can only happen if someone pushed the refcount of an
-exported folio close to the limit, so it's not relevant in practice;
-nfsd could handle that more gracefully in the future.
+nvme-tcp mishandles other send errors the same way, and that needs a
+separate fix.
 
-Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
-Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
-Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
-Cc: stable@vger.kernel.org
-Acked-by: Pedro Falcato <pfalcato@suse.de>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-3-a6f600a5634a@kernel.org
-Reviewed-by: Willem de Bruijn <willemb@google.com>
+Found by LLM code inspection, and confirmed with LLM generated
+reproducers on an unmodified kernel. Fixed by LLM, and tested with
+the reproducers and existing kernel selftests.
+
+Fixes: 7cdb6670b716 ("net: skbuff: limit folio refcount when splicing pages into skbs")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Acked-by: Christoph Hellwig <hch@lst.de>
+Link: https://patch.msgid.link/20261211172730.32051-1-mason@kernel.org
 Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ Backport to 6.1.y: only skb_append_pagefrags() exists here (no
-  skb_splice_from_iter()); its callers are unix_stream_sendpage(),
-  which must not retry the new -EFAULT with a fresh skb (only
-  -EMSGSIZE warrants one), and ip_append_page(), which is dead code
-  on this tree (no callers since udp_sendpage() was converted) and
-  would relay the error as -EMSGSIZE; tcp_build_frag()'s get_page() -
-  this tree's sunrpc/kernel_sendpage funnel - returns
-  ERR_PTR(-EFAULT) on refusal, routed by do_tcp_sendpages() to
-  do_error like upstream instead of waiting for memory. ]
+[ Backport to 6.1.y: 6.1's tcp_sendmsg_locked() does not implement
+  MSG_SPLICE_PAGES (the flag exists and udp, tcp_bpf, espintcp and
+  siw set it, but those callers copy on this tree), so the refusal
+  surfaces as -EFAULT from tcp_build_frag() through
+  do_tcp_sendpages() in tcp_sendpage_locked(); fall back to the copy
+  path there via sock_no_sendpage_locked(), the same fallback this
+  function already uses when the device lacks scatter-gather.
+  do_tcp_sendpages() returns the error only when nothing was sent, so
+  the fallback resends the whole page. TLS never routes through
+  tcp_sendpage_locked() on 6.1 (tls_push_sg() calls
+  do_tcp_sendpages() directly), so the MSG_SENDPAGE_DECRYPTED check
+  is defensive only, kept to match upstream. ]
 Signed-off-by: Bjoern Doebel <doebel@amazon.de>
 ---
- net/core/skbuff.c  | 7 ++++++-
- net/ipv4/tcp.c     | 7 ++++++-
- net/unix/af_unix.c | 7 ++++++-
- 3 files changed, 18 insertions(+), 3 deletions(-)
+ net/ipv4/tcp.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index e26a2b442deb3..85b023e2ac4cd 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -4037,8 +4037,13 @@ int skb_append_pagefrags(struct sk_buff *skb, struct page *page,
- 	if (skb_can_coalesce(skb, i, page, offset)) {
- 		skb_frag_size_add(&skb_shinfo(skb)->frags[i - 1], size);
- 	} else if (i < MAX_SKB_FRAGS) {
-+		/*
-+		 * Don't use -EMSGSIZE, as callers would just retry with a new
-+		 * skb.
-+		 */
-+		if (!try_get_page(page))
-+			return -EFAULT;
- 		skb_zcopy_downgrade_managed(skb);
--		get_page(page);
- 		skb_fill_page_desc_noacc(skb, i, page, offset, size);
- 	} else {
- 		return -EMSGSIZE;
 diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 64fbe7673428a..5f7d8c6f3b1ec 100644
+index 5f7d8c6f3b1ec..0262056d32505 100644
 --- a/net/ipv4/tcp.c
 +++ b/net/ipv4/tcp.c
-@@ -1026,7 +1026,8 @@ static struct sk_buff *tcp_build_frag(struct sock *sk, int size_goal, int flags,
- 	if (can_coalesce) {
- 		skb_frag_size_add(&skb_shinfo(skb)->frags[i - 1], copy);
- 	} else {
--		get_page(page);
-+		if (!try_get_page(page))
-+			return ERR_PTR(-EFAULT);
- 		skb_fill_page_desc_noacc(skb, i, page, offset, copy);
- 	}
+@@ -1149,12 +1149,19 @@ EXPORT_SYMBOL_GPL(do_tcp_sendpages);
+ int tcp_sendpage_locked(struct sock *sk, struct page *page, int offset,
+ 			size_t size, int flags)
+ {
++	int ret;
++
+ 	if (!(sk->sk_route_caps & NETIF_F_SG))
+ 		return sock_no_sendpage_locked(sk, page, offset, size, flags);
  
-@@ -1085,6 +1086,10 @@ ssize_t do_tcp_sendpages(struct sock *sk, struct page *page, int offset,
- 		size_t copy = size;
+ 	tcp_rate_check_app_limited(sk);  /* is sending application-limited? */
  
- 		skb = tcp_build_frag(sk, size_goal, flags, page, offset, &copy);
-+		if (IS_ERR(skb)) {
-+			err = PTR_ERR(skb);
-+			goto do_error;
-+		}
- 		if (!skb)
- 			goto wait_for_space;
+-	return do_tcp_sendpages(sk, page, offset, size, flags);
++	ret = do_tcp_sendpages(sk, page, offset, size, flags);
++	/* TLS offload needs the error to limit its own page references. */
++	if (ret == -EFAULT && !(flags & MSG_SENDPAGE_DECRYPTED))
++		return sock_no_sendpage_locked(sk, page, offset, size, flags);
++
++	return ret;
+ }
+ EXPORT_SYMBOL_GPL(tcp_sendpage_locked);
  
-diff --git a/net/unix/af_unix.c b/net/unix/af_unix.c
-index b8824d374b52f..1b003e2cecd5f 100644
---- a/net/unix/af_unix.c
-+++ b/net/unix/af_unix.c
-@@ -2363,7 +2363,12 @@ static ssize_t unix_stream_sendpage(struct socket *socket, struct page *page,
- 		newskb = NULL;
- 	}
- 
--	if (skb_append_pagefrags(skb, page, offset, size)) {
-+	err = skb_append_pagefrags(skb, page, offset, size);
-+	if (err == -EFAULT) {
-+		/* Folio refcount limit: a new skb cannot help. */
-+		spin_unlock(&other->sk_receive_queue.lock);
-+		goto err_state_unlock;
-+	} else if (err) {
- 		tail = skb;
- 		goto alloc_skb;
- 	}
 -- 
 2.50.1
 
