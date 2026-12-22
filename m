@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945794;
-	b=2AuC3MVAaT2BGqXPiWRbAa7kJosuqBeeH5mZc152F6O8JK6db/hrXM95PJCTXz18PKVs
-	 HywpKhwyGTjzerkV+i3KhDqaqneQCYzHdhUcxNWKmRDT6GEr5EWf0MPTAg8GFAtp33bI3
-	 GbP/+IQfNx1vnIx5MUAqXnof946LIHaWMjfolOFIjvXbK6ZTfjRgzUVAmRr3PlHx+NeWT
-	 zPxqnZyiHGa5Yg5m8+2XG5nMGYitjTfdeMejFil2SzYspnPYAzD4XKxwnDSv+3U0ZmGqS
-	 /JuQM+Q81BNRunsTrBuh+9sdjGxl1sN2+PK3/VTnUZBhzvgh8elLghtiBhB56xlAT/A==
+	t=1797945811;
+	b=eGY9s3cBOSJs4ZMhNtRuf0gPc1NU+JA48ubv9ryusJBNNhGc74/+6ds5XKBzacxVu+tu
+	 WZZjPrtaD9qp/zrnSXZ0KGGUNqf6e9uj+kiWqFkaFdOAc4s1fzqKGVKUqS0Ua50PSfsIF
+	 oV0Fa1f98/OFmAJl+qvujqh4nQAyTo9/LD3Jv5phVM12tA7dU8gY/kDyO52e71oHAOhXN
+	 0RvGZ/DZikYGfHUzQEDU0q7RPFShddeFYTyAbVFcm+mi3+Dw7CUTaSeuOxoRUqxgAVs4X
+	 rWZ/gEbSCnLx8J/sE7VIJs7vQtGisApGOoyZ90Pjt9gX2RiddQ3OCbF0O5gQAeHv86A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945794;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945811;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=cNOkLutwrv5boP0ENWtAKbCM8UAYiqEWP7Ja3/SFxoo=;
-	b=P8eLGhfxfwBKINDKyfVWBlJFHeC0K2l/TjHNhSZMScXhxqIh1lymdfJd6ihaW2zbYHOr
-	 as0bj9nMZvVq150hIA+wTnBvSnxIqsAwsPsoNtHr5ofzvH2ZbZ2MlmnLJKzl9KlAVoyFT
-	 cJkBGB5Jhk0yUzVTJmDjRUOMUZYl+kTB7CbLZymbdziQjeEbv+VYdTcTy/Uir1UUPa+r+
-	 sTh3F2PRsM3nPB4Y6zH3F3fFhPTmCBkSkJzPU4U/CE/7KMo9InknAH0A5BNDZHXFrNs0R
-	 VSFqrw1s1vWfpEjLiltyX4kEfVWc8ydJXH53MiIW1zbqilOKIf7Cuw90669HXbPCjIg==
+	bh=vBi6OFnHemHspmdj5d7J1EzGsprM1wencPrt16MoFiM=;
+	b=phU6DmNCTgEWRi54uIDYjmb8R7BwjI9nOKef+tsR4v2O6JpSeVvxEPWAKlq+GV/xsQ+3
+	 FxJFXYwW4Oi/FFloPwjs3SYZqiO+zET6rMUTmwoDKH5dAJBRYCWV1sgwHBNurRsQSX3HD
+	 mwAQfnrAF7C1AaX2RWauhRHO9zNWTpvaa9DfbbBXOeyRAoPccqt25buS4wJGAooNFmzUY
+	 NKG3os4S4xmWv1rXHtCx89+mbIrHpKg+y6s6WVbScZgkMiP4ZPpNDbDDJQ6WaqimpU5Mc
+	 iRqgdr4ELo3e4eetkz/lo7+8PXmX9xj1DHiP3dNSygGgFql/1/Bst/ecVJK7ODl19eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.de;
 	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=KBogwRQw;
-	arc=none smtp.remote-ip=52.26.1.71
-Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=M9QajPP7;
+	arc=none smtp.remote-ip=52.13.214.179
+Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27FE1606A333
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 13:23:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27FE1606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4E90606A31A
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 13:23:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4E90606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=KBogwRQw
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=M9QajPP7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1797945794; x=1829481794;
+  t=1797945810; x=1829481810;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=cNOkLutwrv5boP0ENWtAKbCM8UAYiqEWP7Ja3/SFxoo=;
-  b=KBogwRQwTssiaZXiCkrzZqzF2TH0+KYXSgeUKmP0gldgfzZz4OL00u1a
-   WO+5KVlfHi1+p996jZg+JOznMccGI/8/lyEPT5khv85SlCi+HsJVRmO8R
-   QS/SrpMaKSa+e0MopXUuQjHRlvi1KUpkUXuul1ANIwvZy56jjIuj+DYAy
-   ysPrtYU/2iz+bojSwsNoZjfZfjYOaSS8hMJCudL1YU1Lw6Tre+fVJ1WNq
-   1l77qzcAUKCc5L5vi9M3Ii9ZyTKGfYmNXPoGiY/0Rqg5ME0pvYk5JW3mv
-   S1kQQvW0ZU/msrhBb2+TZE4lt6FnDFD2V15vRmWje+hHI5qvNOzINdXoj
-   A==;
-X-CSE-ConnectionGUID: 1u3NFt1fR9yFjwqL/s56iw==
-X-CSE-MsgGUID: Yzg/qNOVRX6Ow9b6rEQy5Q==
+  bh=vBi6OFnHemHspmdj5d7J1EzGsprM1wencPrt16MoFiM=;
+  b=M9QajPP75Ez8ZSAhcMFeptArjzvuu5hRKSvBOGSk87YpT4y/sHl0b5FW
+   FWtEGqqDkZW83aBQBvZD+4hM7SyLm1g/oYkmkJ5+Dai7bokq/UwzpKE7z
+   pNOrjf3mmdj8WKl1Ydo4SSdo6v3vKjsdvRx/eaUVMx4D3owc2IXQ45qtD
+   6a1cdaDTQwhNnDQwdjab5jcNMvnooeK4ZgiVmFSmJANkesRuD+EhFOVYx
+   qHr7xsaK6Y+FBPqgwINa/HoOim6XZ0R2IH9cALAjoEAZiOUADhiRoAftL
+   b8QHEZCziPstOzY4dtMnPhjYcng3A+L3b77cethLDuI3XfaptWsAZHTGY
+   Q==;
+X-CSE-ConnectionGUID: fA7trKb3QBSxaOF4RyXqMg==
+X-CSE-MsgGUID: JIz9j9wwQVy5qTiPnQbbIA==
 X-IronPort-AV: E=Sophos;i="6.29,119,1794873600"; 
-   d="scan'208";a="37752576"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 13:23:12 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:26691]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.4.99:2525] with esmtp (Farcaster)
- id c23faee5-6138-48b0-b392-28ddcee0e552; Tue, 22 Dec 2026 13:23:11 +0000 (UTC)
-X-Farcaster-Flow-ID: c23faee5-6138-48b0-b392-28ddcee0e552
+   d="scan'208";a="37655056"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 13:23:30 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:3790]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.249:2525] with esmtp (Farcaster)
+ id 797fe3f1-4107-415a-9008-55953a446722; Tue, 22 Dec 2026 13:23:30 +0000 (UTC)
+X-Farcaster-Flow-ID: 797fe3f1-4107-415a-9008-55953a446722
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 22 Dec 2026 13:23:11 +0000
+ Tue, 22 Dec 2026 13:23:29 +0000
 Received: from dev-dsk-doebel-1a-7b355d76.us-east-1.amazon.com (10.169.119.5)
  by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 22 Dec 2026 13:23:10 +0000
+ Tue, 22 Dec 2026 13:23:28 +0000
 From: Bjoern Doebel <doebel@amazon.de>
 To: <stable@vger.kernel.org>
 CC: David Hildenbrand <david@kernel.org>, Andrew Morton
@@ -72,12 +72,11 @@ CC: David Hildenbrand <david@kernel.org>, Andrew Morton
  Dumazet" <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
 	<pabeni@redhat.com>, Chris Mason <mason@kernel.org>, Willem de Bruijn
 	<willemb@google.com>, Christoph Hellwig <hch@lst.de>, Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>, "Jose A. Perez
- de Azpillaga" <azpijr@gmail.com>, Pedro Falcato <pfalcato@suse.de>, "Bjoern
- Doebel" <doebel@amazon.de>
-Subject: [PATCH 6.1.y 3/7] mm/gup: limit pagecache folio refcount when grabbing references
-Date: Tue, 22 Dec 2026 13:22:21 +0000
-Message-ID: <20261222132225.1175764-4-doebel@amazon.de>
+	<gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>, Pedro Falcato
+	<pfalcato@suse.de>, Bjoern Doebel <doebel@amazon.de>
+Subject: [PATCH 6.1.y 4/7] net: skbuff: limit folio refcount when copying skb frag references
+Date: Tue, 22 Dec 2026 13:22:22 +0000
+Message-ID: <20261222132225.1175764-5-doebel@amazon.de>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261222132225.1175764-1-doebel@amazon.de>
 References: <20261222132225.1175764-1-doebel@amazon.de>
@@ -97,147 +96,211 @@ X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
 
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-commit 2d9bcd380585abc436f055fbb618b34f98882004 upstream.
+commit ee5c8fcd02634e5a694f7fdcd352a0b0eb90de6a upstream.
 
-Let's add __folio_ref_count_over_limit() checks in fast and slow GUP
-before acquiring additional references or pins.
+Various networking features copy frag references of an skb, for example
+when unsharing a cloned skb (AF_PACKET trimming a clone), when copying an
+skb (nft dup) or when building NFQUEUE messages. This is an effective
+way for multiplying folio references held by an skb, allowing for
+exceeding folio refcount limits.
 
-Keep it simple and use the check for all folio types.
+This is not specific to large pagecache folios, but with them it is a
+lot easier to reach the refcount limit, as page table mappings can cheaply
+create many references.
 
-Also propagate try_grab_folio() errors when grabbing additional
-references in __get_user_pages() and in memfd_pin_folios(), so hitting
-the limit returns -ENOMEM instead of -EFAULT and -EINVAL, respectively.
-
-Keep the existing invalid-refcount warnings.
+Let's introduce skb_frag_try_ref() and skb_frags_try_ref(), which use
+try_get_page(), and use them in pskb_expand_head(), __pskb_copy_fclone(),
+skb_zerocopy() and pskb_carve_inside_*(). All of these can already fail,
+and their callers handle that.
 
 Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
 Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
 Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
 Cc: stable@vger.kernel.org
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Reviewed-by: Pedro Falcato <pfalcato@suse.de>
-Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-5-ad3deef0bd23@kernel.org
+Acked-by: Pedro Falcato <pfalcato@suse.de>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ Backport to 6.1.y: based on the linux-6.12.y backport of this
-  commit; the slow-GUP check lands in try_grab_page(), which here grabs
-  refs directly instead of delegating to try_grab_folio(); the
-  __get_user_pages() and memfd_pin_folios() error-propagation sites do
-  not exist in 6.1; the nommu path also routes through try_grab_page()
-  on this tree (via the FOLL_PIN backport 7b1a78d09f139 ("mm/gup:
-  honour FOLL_PIN in NOMMU __get_user_pages_locked()"), already
-  released in 6.1.y) and so comes under the check, matching upstream's
-  coverage. follow_hugetlb_page()/follow_huge_pmd_pte()/follow_huge_pud()
-  wrapped try_grab_*() failure in WARN_ON_ONCE() on the assumption that
-  it only happens on refcount overflow; the new limit makes that
-  reachable from userspace, so the WARNs are dropped and their comments
-  updated, keeping the error paths. ]
+Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-1-a6f600a5634a@kernel.org
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+[ Backport to 6.1.y: helpers live in include/linux/skbuff.h (no
+  skbuff_ref.h here); skb_frag_try_ref() takes plain page refs via
+  try_get_page(skb_frag_page()) like the linux-6.12.y backport of
+  this commit (commit 79d03890b210a, "net: skbuff: limit folio
+  refcount when copying skb frag references"), as this tree's ref
+  side is a bare get_page(), so the rollbacks release them plainly
+  via __skb_frag_unref(..., false) - they do not own page-pool
+  recycling; skb_frags_try_ref() guards with
+  DEBUG_NET_WARN_ON_ONCE() like upstream; the pskb_carve_inside_*()
+  paths free the new head with kfree() here. ]
 Signed-off-by: Bjoern Doebel <doebel@amazon.de>
 ---
- include/linux/mm.h | 11 +++++------
- mm/gup.c           | 11 ++++++++++-
- mm/hugetlb.c       | 12 ++++++------
- 3 files changed, 21 insertions(+), 13 deletions(-)
+ include/linux/skbuff.h | 42 ++++++++++++++++++++++++++++++++++++++++++
+ net/core/skbuff.c      | 35 +++++++++++++++++++++++------------
+ 2 files changed, 65 insertions(+), 12 deletions(-)
 
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index 9f843fda6a664..8cbce3091b464 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -1145,6 +1145,9 @@ bool folio_ref_count_over_limit_slowpath(const struct folio *folio,
-  * to pagecache folios (!hugetlb), either before acquiring references or
-  * afterwards with rollback if the operation is refused.
-  *
-+ * Also required when pinning folios without a dedicated pincount that use
-+ * GUP_PIN_COUNTING_BIAS.
+diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+index a51f1b79fd4ad..75fdff4b5adb5 100644
+--- a/include/linux/skbuff.h
++++ b/include/linux/skbuff.h
+@@ -3468,6 +3468,22 @@ static inline void skb_frag_ref(struct sk_buff *skb, int f)
+ 	__skb_frag_ref(&skb_shinfo(skb)->frags[f]);
+ }
+ 
++/**
++ * skb_frag_try_ref - try to acquire a reference on a paged fragment of an skb
++ * @skb: the buffer
++ * @f: the fragment offset
 + *
-  * Checking other folios does no harm.
-  *
-  * This check is an approximation; we leave some headroom such that concurrent
-@@ -1651,12 +1654,8 @@ static inline bool folio_maybe_dma_pinned(struct folio *folio)
- 		return atomic_read(folio_pincount_ptr(folio)) > 0;
- 
- 	/*
--	 * folio_ref_count() is signed. If that refcount overflows, then
--	 * folio_ref_count() returns a negative value, and callers will avoid
--	 * further incrementing the refcount.
--	 *
--	 * Here, for that overflow case, use the sign bit to count a little
--	 * bit higher via unsigned math, and thus still get an accurate result.
-+	 * Use unsigned math so even an unexpected negative refcount is
-+	 * treated as possibly pinned.
- 	 */
- 	return ((unsigned int)folio_ref_count(folio)) >=
- 		GUP_PIN_COUNTING_BIAS;
-diff --git a/mm/gup.c b/mm/gup.c
-index f209cfcb62add..dcab22dff3414 100644
---- a/mm/gup.c
-+++ b/mm/gup.c
-@@ -70,10 +70,14 @@ static inline void sanity_check_pinned_pages(struct page **pages,
- static inline struct folio *try_get_folio(struct page *page, int refs)
- {
- 	struct folio *folio;
-+	int ref_count;
- 
- retry:
- 	folio = page_folio(page);
--	if (WARN_ON_ONCE(folio_ref_count(folio) < 0))
-+	ref_count = folio_ref_count(folio);
-+	if (WARN_ON_ONCE(ref_count < 0))
-+		return NULL;
-+	if (unlikely(__folio_ref_count_over_limit(folio, ref_count)))
- 		return NULL;
- 	if (unlikely(!folio_ref_try_add_rcu(folio, refs)))
- 		return NULL;
-@@ -224,6 +228,11 @@ bool __must_check try_grab_page(struct page *page, unsigned int flags)
- 	if (WARN_ON_ONCE(folio_ref_count(folio) <= 0))
- 		return false;
- 
-+	/* Refuse additional folio references or pins once we hit the limit. */
-+	if ((flags & (FOLL_GET | FOLL_PIN)) &&
-+	    unlikely(folio_ref_count_over_limit(folio)))
-+		return false;
++ * Like skb_frag_ref(), but acquires page references using try_get_page(),
++ * refusing additional references to a page whose refcount is at its limit.
++ *
++ * Return: True if a reference was acquired, otherwise false.
++ */
++static inline __must_check bool skb_frag_try_ref(struct sk_buff *skb,
++						 int f)
++{
++	return try_get_page(skb_frag_page(&skb_shinfo(skb)->frags[f]));
++}
 +
- 	if (flags & FOLL_GET)
- 		folio_ref_inc(folio);
- 	else if (flags & FOLL_PIN) {
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 82184f16f2931..c54521b556a11 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -6768,10 +6768,10 @@ long follow_hugetlb_page(struct mm_struct *mm, struct vm_area_struct *vma,
- 			 * pages must also be present. The ptl prevents the
- 			 * head page and tail pages from being rearranged in
- 			 * any way. So this page must be available at this
--			 * point, unless the page refcount overflowed:
-+			 * point, unless the folio refcount limit was
-+			 * reached:
- 			 */
--			if (WARN_ON_ONCE(!try_grab_folio(pages[i], refs,
--							 flags))) {
-+			if (!try_grab_folio(pages[i], refs, flags)) {
- 				spin_unlock(ptl);
- 				remainder = 0;
- 				err = -ENOMEM;
-@@ -7522,9 +7522,9 @@ follow_huge_pmd_pte(struct vm_area_struct *vma, unsigned long address, int flags
- 		 * huge pmd (head) page is present in the page tables. The ptl
- 		 * prevents the head page and tail pages from being rearranged
- 		 * in any way. So this page must be available at this point,
--		 * unless the page refcount overflowed:
-+		 * unless the page refcount limit was reached:
- 		 */
--		if (WARN_ON_ONCE(!try_grab_page(page, flags))) {
-+		if (!try_grab_page(page, flags)) {
- 			page = NULL;
- 			goto out;
+ static inline void
+ skb_page_unref(const struct sk_buff *skb, struct page *page, bool napi_safe)
+ {
+@@ -3512,6 +3528,32 @@ static inline void skb_frag_unref(struct sk_buff *skb, int f)
+ 		__skb_frag_unref(&shinfo->frags[f], skb->pp_recycle);
+ }
+ 
++/**
++ * skb_frags_try_ref - try to acquire references on all paged fragments
++ * @skb: the buffer
++ *
++ * Try to acquire a reference on each paged fragment of @skb using
++ * skb_frag_try_ref(). On failure, acquired references are dropped.
++ *
++ * Must not be used on skbs with managed frag references.
++ *
++ * Return: True if all references were acquired, otherwise false.
++ */
++static inline __must_check bool skb_frags_try_ref(struct sk_buff *skb)
++{
++	int i;
++
++	DEBUG_NET_WARN_ON_ONCE(skb_zcopy_managed(skb));
++	for (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {
++		if (unlikely(!skb_frag_try_ref(skb, i))) {
++			while (i--)
++				__skb_frag_unref(&skb_shinfo(skb)->frags[i], false);
++			return false;
++		}
++	}
++	return true;
++}
++
+ /**
+  * skb_frag_address - gets the address of the data contained in a paged fragment
+  * @frag: the paged fragment buffer
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index cae859331d6f3..7fc77f33d5c90 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -1809,7 +1809,13 @@ struct sk_buff *__pskb_copy_fclone(struct sk_buff *skb, int headroom,
  		}
-@@ -7562,7 +7562,7 @@ follow_huge_pud(struct mm_struct *mm, unsigned long address,
- 	pte = huge_ptep_get((pte_t *)pud);
- 	if (pte_present(pte)) {
- 		page = pud_page(*pud) + ((address & ~PUD_MASK) >> PAGE_SHIFT);
--		if (WARN_ON_ONCE(!try_grab_page(page, flags))) {
-+		if (!try_grab_page(page, flags)) {
- 			page = NULL;
- 			goto out;
+ 		for (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {
+ 			skb_shinfo(n)->frags[i] = skb_shinfo(skb)->frags[i];
+-			skb_frag_ref(skb, i);
++			if (!skb_frag_try_ref(skb, i)) {
++				/* Drop the references acquired so far. */
++				skb_shinfo(n)->nr_frags = i;
++				kfree_skb(n);
++				n = NULL;
++				goto out;
++			}
  		}
+ 		skb_shinfo(n)->nr_frags = i;
+ 		skb_shinfo(n)->flags |= skb_shinfo(skb)->flags & SKBFL_SHARED_FRAG;
+@@ -1849,7 +1855,6 @@ int pskb_expand_head(struct sk_buff *skb, int nhead, int ntail,
+ 	unsigned int size = osize + nhead + ntail;
+ 	long off;
+ 	u8 *data;
+-	int i;
+ 
+ 	BUG_ON(nhead < 0);
+ 
+@@ -1880,12 +1885,10 @@ int pskb_expand_head(struct sk_buff *skb, int nhead, int ntail,
+ 	 * be since all we did is relocate the values
+ 	 */
+ 	if (skb_cloned(skb)) {
+-		if (skb_orphan_frags(skb, gfp_mask))
++		if (skb_orphan_frags(skb, gfp_mask) || !skb_frags_try_ref(skb))
+ 			goto nofrags;
+ 		if (skb_zcopy(skb))
+ 			refcount_inc(&skb_uarg(skb)->refcnt);
+-		for (i = 0; i < skb_shinfo(skb)->nr_frags; i++)
+-			skb_frag_ref(skb, i);
+ 
+ 		if (skb_has_frag_list(skb))
+ 			skb_clone_fraglist(skb);
+@@ -3334,7 +3337,8 @@ EXPORT_SYMBOL_GPL(skb_zerocopy_headlen);
+  *
+  *	Return value:
+  *	0: everything is OK
+- *	-ENOMEM: couldn't orphan frags of @from due to lack of memory
++ *	-ENOMEM: couldn't orphan frags of @from due to lack of memory, or
++ *	couldn't take additional references to the frags of @from
+  *	-EFAULT: skb_copy_bits() found some problem with skb geometry
+  */
+ int
+@@ -3386,7 +3390,11 @@ skb_zerocopy(struct sk_buff *to, struct sk_buff *from, int len, int hlen)
+ 					len);
+ 		skb_frag_size_set(&skb_shinfo(to)->frags[j], size);
+ 		len -= size;
+-		skb_frag_ref(to, j);
++		if (!skb_frag_try_ref(to, j)) {
++			/* The caller frees @to, dropping the acquired refs. */
++			skb_shinfo(to)->nr_frags = j;
++			return -ENOMEM;
++		}
+ 		j++;
+ 	}
+ 	skb_shinfo(to)->nr_frags = j;
+@@ -6275,7 +6283,6 @@ EXPORT_SYMBOL(alloc_skb_with_frags);
+ static int pskb_carve_inside_header(struct sk_buff *skb, const u32 off,
+ 				    const int headlen, gfp_t gfp_mask)
+ {
+-	int i;
+ 	unsigned int size = skb_end_offset(skb);
+ 	int new_hlen = headlen - off;
+ 	u8 *data;
+@@ -6303,14 +6310,12 @@ static int pskb_carve_inside_header(struct sk_buff *skb, const u32 off,
+ 			frags[skb_shinfo(skb)->nr_frags]));
+ 	if (skb_cloned(skb)) {
+ 		/* drop the old head gracefully */
+-		if (skb_orphan_frags(skb, gfp_mask)) {
++		if (skb_orphan_frags(skb, gfp_mask) || !skb_frags_try_ref(skb)) {
+ 			kfree(data);
+ 			return -ENOMEM;
+ 		}
+ 		if (skb_zcopy(skb))
+ 			net_zcopy_get(skb_zcopy(skb));
+-		for (i = 0; i < skb_shinfo(skb)->nr_frags; i++)
+-			skb_frag_ref(skb, i);
+ 		if (skb_has_frag_list(skb))
+ 			skb_clone_fraglist(skb);
+ 		skb_release_data(skb);
+@@ -6441,7 +6446,13 @@ static int pskb_carve_inside_nonlinear(struct sk_buff *skb, const u32 off,
+ 				skb_frag_off_add(&shinfo->frags[0], off - pos);
+ 				skb_frag_size_sub(&shinfo->frags[0], off - pos);
+ 			}
+-			skb_frag_ref(skb, i);
++			if (!skb_frag_try_ref(skb, i)) {
++				/* We referenced frags i - k ... i - 1 so far. */
++				while (k--)
++					__skb_frag_unref(&skb_shinfo(skb)->frags[--i], false);
++				kfree(data);
++				return -ENOMEM;
++			}
+ 			k++;
+ 		}
+ 		pos += fsize;
 -- 
 2.50.1
 
