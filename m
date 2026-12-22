@@ -1,100 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946803;
-	b=B4bkjchOfg/dYIXWDjLcPtiAjwCJFAsRdZQqifsI7y+qyHvBejyISYEwpT6QtdFS5SBh
-	 sSrW55/gS/odet39TbjQ05rRXs/Bv4yyZ9ld4dflq/GJMYnJ5CyzDn6MoThxdGkfjXdew
-	 23g/H0wR1/f2L2FrPsR9Ah5ZaOl1ZvrQWatLbgvUtwfCEEvGno5boTLC58x8WGDP/jvPM
-	 oMIpt93JNQMXQ9Yf2Bq2W34/jw7PeQsWC9SckJiJNatm2QYfSYj+cWLQTt3tMTi8X3ncE
-	 2Z3niapxzNrTyMBVGJqexZtQZoXDUwPke+7UBd6dMN+A2nB6cW2d/u8ED59HYbZnjdw==
+	t=1797946914;
+	b=WPu2lOybtCKVZfGVZjlMdc9KqjsldC/N8dgjOO7Msr4bd8ZVGceJvIskuoqNnyIbJaBD
+	 DSUQ7an1Obv4ZMYvPX2Pg5ekSXn75ikb4IpWl0lfFh8fBN4lCyyZN1T7DzgyGBjuheBIF
+	 oUUiFEZ+hoykK2kYJtjH20A0RAQV2U42KaxI2tLM9sWFMg/vROrkpeOqj/0Aim0f9UcOO
+	 rHa1I2nGsNGIhqNVg/TE1bSBZ2TXald1KItZTXhwNh/lC+1s7aRwBrKA224lGqOs+HL1e
+	 u1r6w7kZzeULi6TijFbBu9QpAPWYWNzm7n75VwzLlEXJHWjvEzABB9udi0DX8jrZPng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946803;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=x8q8TrpEg9onXgPjOSL5PBHuXgBh49LeW6ttZEL78Vc=;
-	b=kmyDQulYGZI60/PHhpZPPNCu5T/jXDwOMnOxwIxSHzO/GS/33ZGjaZPCIK+p8+rgagvi
-	 db2eWIEr23XHI7jLd2sJS6pOwOVY4CxvxceLATzzgTAp2IiP3h791oORhbKLHA3DYHxg5
-	 JVnn+naGuDpF8HODwbbyamMrCbOvPgZdFrH9mYntDwW0UCwGx9bkZ6lEci07NBGdtBR/7
-	 Shi50W1shwlbyw+OXfMO8osVoXTB0nN+xfwjbJfvlwZWMe60Cx/kKk0Rj/jVTrp6GYM4S
-	 uJ3s5ptWveAxhtr6C/wh4JSx6eOC8ZXDAlffbv8Eaq/eygiPnscI5OF9Nw5ZPUm4IEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946914;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=V6wSEapX8zujY/MR4E49lRlWDCTkzZ9OsSa8lOIaAJ8=;
+	b=FhLQWjmazKT7f17yMTR7I34VqwhjYmJQh/PCsSymY6P6Y2alwwrc/BDvsgAcfesSVk4Y
+	 Xcw2RpoHZOOJ7r/RhMREBW9lNEC0EczGiTGzqXbyeF331i0NBIJC3+oP8AQKly9r0VseK
+	 yyNiLqBoOvxopswvyqpJCTX6f97a94eRPwdkQqngMbml5Ph9YMN4FVI3YshjtaWsdarb8
+	 EfmSuhdO5f55vXsG7L/61dDUAbRmssmhlEzyFMWCjzn7FWyT0k6HUynjLU69Uk2LZ0Ha7
+	 /6VtnrGhs22LgC5ADBtEd2wyh4Vv5SwkooScEPRRZTMyZHakl8xS2yJIMeuwRQDPKKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bhTh+0AR;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k90I728p;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GnB6dCr1;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05E43606A338
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 13:40:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05E43606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03998606A681
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 13:41:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03998606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bhTh+0AR
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce4444892a7so347066a12.2
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 05:40:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k90I728p;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GnB6dCr1
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMDY5ux3852601
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 13:41:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	V6wSEapX8zujY/MR4E49lRlWDCTkzZ9OsSa8lOIaAJ8=; b=k90I728p61VQCQ7N
+	iMGqRkMk9+RCmJqoAYzslq1gF43G2r36rRyPH7pCGMHob9X2HTtLQBGZq/0WLxds
+	rg6zMvX3781aSqTci6BgMFZ//kb+6P0Fvtu+d5wsRC+2Qwzu9tlU+xvUqBymHzwn
+	Yt7BWjhjOU5uaDn0QtfaVROCc2OlBgV8c196xQla/FvsxT58qe70TXdiZOdh0Nks
+	CemVJ5KZvZlCd55RVxrzEvOYS6bELGV9YYEkKE0RAGJeb3PKJg+GXCL8gTJaOpXj
+	3k1RK50yIbQoqGAn4sWwOQlIDIqAFUR+LnmBJeKtqDmdRcfFvn2Lj0rMZhR2KXEK
+	gDrYMQ==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqbugay60-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 13:41:53 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-95266775625so141846485a.2
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 05:41:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797946802; x=1798551602; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+        d=oss.qualcomm.com; s=google; t=1797946912; x=1798551712; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=x8q8TrpEg9onXgPjOSL5PBHuXgBh49LeW6ttZEL78Vc=;
-        b=bhTh+0AReLEDXsPTohrOoabtptuxNRX3SVn+ojXykuupG0XfSoGbaqQplJ5NnAWQol
-         dd6OpIfVEuqBqkjFN1uEiqzcTgeS6SXtNItw8QSzjVwLn3yE4TltI+JJySPNNA8j1dJD
-         +uRhGVciWo3svDc1d1ZGpXdII8Y4Xy2AZjUZKtBnkmCOPcbdHvg6tm4x+MqJNR39bZbn
-         7JfpewxEmC50Mwci819PasuOvFErIVKabrPM258oLMWFPApt3w09vst1rV7iVc2Uv19t
-         ZEEvgAeoj4hoM8xSNht8MCiwQuvrmEdibx7q+eYHGqKbO1dlEvxaiis16Iray1kEDa0H
-         FUXA==
+        bh=V6wSEapX8zujY/MR4E49lRlWDCTkzZ9OsSa8lOIaAJ8=;
+        b=GnB6dCr1JJ09a+7hmwLFLWTYo2cPdO3VvRrDpBW0f24p7rsIh1JjL9F34Fq0BFwW5U
+         tf/0xeNbzy0BsEnyLRt+Aw3CxoCWK5ttPN/tXSx7NRVcNEbs1s/PRImUNG77dtYzx7Lg
+         j2HRKyuYUrg29a6bIv+cIs80UMdzX9CTnuP20TIJAZNvrM/EQ9zk6/98kQ1MqyhP7GYp
+         dhW62zkK8WoObMzi4aX13ERYCzTowTPBZLN/BfTBdVEq/8SvFqiQDKE6vtlN4mPdrh8I
+         uT/OxhO7069pqa/UmAZQUT8M3w9EVkRp8SqgIz2LAX+3gpGsbRhlwTJxW74e9bqVY011
+         r0xA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797946802; x=1798551602;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=x8q8TrpEg9onXgPjOSL5PBHuXgBh49LeW6ttZEL78Vc=;
-        b=E6RhvKLEmsf9Kbo3r6jE3sxOEJ565HiRok+WO/Uln8BHVgay0tG2MKLRw6eguwQCPI
-         1A1D78Rj2+rIEbLgJsatyBeVC4ZI1ScudbyrDOuDSordZQzU0frBz9qdtWedDpKPFJ2E
-         oOqXX4KDKbwe7gCE2FidzAOgXh69P3PTsWgvFUyKP+ln5Ix1O/PyzZeucG6Eq6Z2eQCp
-         k/NAqH4fhgzbLfF+chg6xcTDIW5mr3EBJU3T5XznrDsJYgSILj8rJVXnEyrni9TMWZc2
-         2UYDjLVDkEcec0dtUC90iDzThBuc/d4Z5lpqGj+3IzbmlC37qN/PETK8FqgW463hicys
-         3HAQ==
-X-Forwarded-Encrypted: i=1; AL+hErGp98ErLRSIiER7Pku+VLPGRFCclLn6ZZHAIMXYhSi2CFhxOJpTTbd2NpGPUlPANL2ud1g0YiU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHTrUthEoeZKQLEAR80FvXTHejG2ZDPuPA/vuiRx/gPt2jDg3bE
-	ZW8f/SCXgS8TlWgLqLLNNXEaYiFIH+mQr3rSIgXY/W/efWJ40ZZv/m9ftAcGr9hD60Q=
-X-Gm-Gg: AZFdTZe5shRhpgkln3fRh7TbLYrsf3E7dI6Dmmbu0McvbTgxIzz1qTk11w0AAR2zJOw
-	PyihddV3/dR7EKLzh5zbzzSLEkC2Y3U7qfPyd8CEAb3pmFUvFsrr7PojrZNcCCMz5jUVRrPPNO6
-	AL4v3eJgZRiTYiJ+Wy4SYqBrNHc04QRcaTcl9wl7+H5lbarl53VTefJiA3B99dV+k4ooAv1yKtL
-	Dlv+khcZuIpqok4TUexRUtI3wujTZzjgl1jyZw2IyrMc6vmuqU+OSLPYN2ooMVTvznqa3OKWsY0
-	xkxW4I8OsTmXPHIgCpzEpqCnw5QhMe3VN+801ZoWzKosTG/aITcBFbq5uileO5ktmjBsDU5yaEs
-	yGy7pqs7soOuUy8IaLnMEN4gSmItKESH1ouyLkMm7ZiKsruTQIf7J27tT0xtwwFrUMbM5zU8+JH
-	hPyovcnh9aoXCLS1W6D8dNLWK6xUHTZWaqVDpcMN0AKaADU0vqt6SYke5rQ/YjODo1N/HDt22/h
-	yOGnAmOakW5JwzDAkjcW0Plrq6fyEKH4uArQWWffuO6RIPu5xdJl/UP2t8lYXFX9EX7o9+K+mK7
-	6JRAoojGrLA3xCCVYY8vEjAZPyS9PglpVD2RlwXUUp2g1bf2ALPE74nJ0xBlmSm7Krxc2/iCg1W
-	BdsCeogeKynJ+q09rovMBZpQTBOmNoUSh6DHfZMhhFCEEb8Zjbp3/9wdbbdZrBCOSBn0fI4kB8j
-	oa
-X-Received: by 2002:a05:6a20:3d07:b0:42d:36ae:27aa with SMTP id adf61e73a8af0-430dce3b7bamr2244112637.28.1797946802073;
-        Tue, 22 Dec 2026 05:40:02 -0800 (PST)
-Received: from Dangel ([119.67.6.144])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce434e9e5ecsm4907118a12.26.2026.12.22.05.39.59
+        d=1e100.net; s=20260707; t=1797946912; x=1798551712;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=V6wSEapX8zujY/MR4E49lRlWDCTkzZ9OsSa8lOIaAJ8=;
+        b=c7fY3rHdGrnYi0Uq0d/u5PaoTeG21oe0jU4cVW8mk2US/XSeGu/MgkZgOhwlRa0wH5
+         YtwyWjnZSaubNqx39y6O0t5gJ1pnHPI5KrlHDW14bJ+Ni1DzVeiOTR7f3+88SKRmmHhR
+         lTQcEYz0hWP5crCIsN4uS8sD/ejbTCH6Ry0/366+nPPMJP14bRIPBPo+yukl32nGLgHB
+         wREAgZN+3sPfsY5wFEbGohq5AVFULXEROiDvP5JtbUHN659IpEiOY86048TBMlL1DD9S
+         i63kj5YGzCEFntFLkZWpycdqdyCrBwXV+/x/XO+onkhKIYdrpaiyygV7rhxhr0CuZqzO
+         yzzQ==
+X-Forwarded-Encrypted: i=1; AL+hErFamQldwiq2MqbpPJNbIN7kd48OPQcgxmrF4yTAt0fgszXK6+0WGOtWcadLfPxcMG2XbiDgGh0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1z6K0PPfIWpUBkfAUGVQ9loHIjsb/llR+lpfOh994cGMcXnXW
+	wzIpP0o/2xgSPNNRgfuU0WyB7uKiXyBdAn4AFO9uZ+49G0Lx0zp2CDQ4OjuU7oQny4yg2peW0Gf
+	fO44hl5esfmOxaOsPgUtywLp5wLyNwvsaBh9fe08O9E4uR3EKaHl8R03i4/I=
+X-Gm-Gg: AZFdTZfa4IB3C1WcPQ6oRaBYcKlHP9/yIkA25mrZD0/puaFv1ql2B0b70bBYxRs+Z5B
+	oksMeeQ+MVXOXeMMoue9i3CB4+z+HhxwCVqwiKvdqSDxA9mCcbFjUpsEgoI6BHmxksMKZyDlPR4
+	c68PSXLF5IV4aLi5e0Vo8eWnLDvzXtreTWfHhvwlF3tCVoMfBhxkM0c7bSmDDktkrqRv0vz7pKi
+	rPcGJEEP4tEkazmDs57rhFxH6V2LDFFmJOuL0YiZm9TyDKcc7rk+Per0dXAoSBflaxeXbrz9DTN
+	CpXU2+7Ii+0Wza+FFNDrQWUIQLwgWzerjfSG8D3/FOeoSnR+Y8Rqv6R3pS6npz+PDmVDxA8oVCk
+	6c3uhCZX32mUDNyMC3NyvrfxHSBpM3qierEFQBFIEvm4PU05VhKo03L9tyOoQZEDVSkjA3YlTPm
+	URaV74duipbRh5LAnvZ3ifkNHCR1rBK/sjIyhP3d2hNKF6MxONK3iPWyoxoJLGMA8g0DGOVGVvA
+	Vp1VnZl1Zs7cA==
+X-Received: by 2002:a05:620a:410c:b0:953:2649:e4ac with SMTP id af79cd13be357-9562b366719mr334163485a.13.1797946912020;
+        Tue, 22 Dec 2026 05:41:52 -0800 (PST)
+X-Received: by 2002:a05:620a:410c:b0:953:2649:e4ac with SMTP id af79cd13be357-9562b366719mr334158385a.13.1797946911479;
+        Tue, 22 Dec 2026 05:41:51 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:e0a:830:450:b245:c39b:c5be:3ca9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effa7a9f11sm4944283f8f.15.2026.12.22.05.41.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 05:40:01 -0800 (PST)
-From: Hyeonwoo So <sid753855@gmail.com>
-To: linkinjeon@kernel.org
-Cc: senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org,
-	sid753855@gmail.com
-Subject: [PATCH v9 1/1] ksmbd: strip NFS mode ACEs from non-POSIX SDs to block SUID injection
-Date: Tue, 22 Dec 2026 22:39:36 +0900
-Message-ID: <20261222133936.487-2-sid753855@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222133936.487-1-sid753855@gmail.com>
-References: <20261221051409.1009-1-sid753855@gmail.com>
- <20261222133936.487-1-sid753855@gmail.com>
+        Tue, 22 Dec 2026 05:41:50 -0800 (PST)
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Date: Tue, 22 Dec 2026 14:41:43 +0100
+Subject: [PATCH v2 1/2] media: qcom: camss: Fix frame height clamping for
+ line-based video nodes
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,208 +117,110 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261222-fix-camss-height-clamping-v2-1-0cf6d4c118f2@oss.qualcomm.com>
+References: <20261222-fix-camss-height-clamping-v2-0-0cf6d4c118f2@oss.qualcomm.com>
+In-Reply-To: <20261222-fix-camss-height-clamping-v2-0-0cf6d4c118f2@oss.qualcomm.com>
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Todor Tomov <todor.too@gmail.com>, Hans Verkuil <hverkuil@kernel.org>
+Cc: vijay.tumati@oss.qualcomm.com, linux-media@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>, stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Proofpoint-GUID: dHJls2aOpHaPDoH4MTLISWK4r45hRS5r
+X-Proofpoint-ORIG-GUID: dHJls2aOpHaPDoH4MTLISWK4r45hRS5r
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzNyBTYWx0ZWRfX6QH5NivPUkz/
+ 5xCtyYTURp+VUNEviZbfypYvGyV1p6sm54R06JHdNFVlMjcLR19bzmXZrXmpXOjIsjb2J+ret6D
+ p9RI93W1iRU0RoV8v8KNYD7/56k058Y=
+X-Authority-Analysis: v=2.4 cv=R4KWitRX c=1 sm=1 tr=0 ts=6b2a7e21 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=c92rfblmAAAA:8
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=6HO4WSjz_GUoIttMVRIA:9 a=QEXdDO2ut3YA:10
+ a=NFOGd7dJGGMPyQGDc5-O:22 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzNyBTYWx0ZWRfXwvF/bDqLiFIE
+ 7Ny3u+qCWCJiQppiU9mNOFXeSeodZeQpaPrkpKLdT+dhLWbKDJ1C/97FTM/37Ehtm32tNnRG+S5
+ 7e0/Tv8E/fuhHcHKyF/XvzPbbeDFfKNRRHdRo1Cc2zF6i3O0Xf1cYIwl82DsxI8uuh0vigCtJSH
+ oaxMnvKOyR+edR7RTrl2e17LDTOFcOUMKgXYRnWWfZvfpMC31W/5SPGo5NPEoY6WOZOlPbBZ3RP
+ IRytyJiqB6gzWS3aFr9aCnoCzZ4VbSCV7Ll2EAUZH1QGtOLW6nv7ORewUv0P6A5MAD2I2UYF4xT
+ QaCz3vm89WCXNuiV0gYuxpSuUJ4F9c5LBifcrKFCQ5ZOT7SRmqZIYT9FLwrppg0u2OSNgjV9KhQ
+ razu5Yi4SNi0AaFT+8NGfAXjXmLULQ4XVwBAA3NNxRpMBINcqgnUsulRiepp55WnpaCMUXIkxUr
+ zGeGXzMg1I5E8hxC+MA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_04,2026-12-22_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 phishscore=0
+ adultscore=0 priorityscore=1501 malwarescore=0 clxscore=1015
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612220037
 
-smb2_create_sd_buffer() unconditionally passes posix_open=true to
-set_info_sec(), which allows any authenticated SMB2 client to inject
-SUID/SGID/sticky bits on newly created files via the SD_BUFFER create
-context, even without negotiating POSIX extensions.
+__video_try_fmt() unconditionally clamps the requested frame height to
+CAMSS_FRAME_MAX_HEIGHT_RDI (8191), while for line-based (PIX) video
+nodes the plane sizeimage is capped to CAMSS_FRAME_MAX_HEIGHT_PIX (4096)
+lines.
 
-When posix_open is true, parse_dacl() honours sid_unix_NFS_mode ACEs
-(ACCESS_ALLOWED, num_subauth == 3), applies the full 07777 mask and
-returns early, leaving the ACE in sd for ksmbd_sd_encode() to persist
-in security.NTACL.  On a non-POSIX create this has four effects:
+A line-based node can therefore accept a height of up to 8191 lines
+with buffers only sized for 4096 lines. As pix_mp->height is later used
+to program the VFE write master, the hardware can DMA past the end of
+the buffer and corrupt memory.
 
-  1. SUID/SGID/sticky bits reach the inode via notify_change().
-  2. parse_dacl() returns early, skipping all subsequent Windows ACEs
-     and leaving cf_acls/cf_dacls empty.
-  3. Inherited POSIX ACLs are removed by ksmbd_vfs_remove_acl_xattrs()
-     without replacements.
-  4. The NFS mode ACE is stored in security.NTACL, letting
-     build_sec_desc() return it verbatim on SMB2_QUERY_INFO so a cifs
-     client mounted with modefromsid reads back the SUID bits, and
-     smb_inherit_dacl() propagates it to children.
+Compute the maximum height once, based on the node type, and use it for
+both the height and the sizeimage clamping.
 
-Thread the actual posix_ctxt from smb2_open() through
-smb2_create_sd_buffer() and set_info_sec() into parse_sec_desc() and
-parse_dacl().  Add a strip_nfs_mode flag, set only when type_check &&
-!posix_open (i.e. non-POSIX CREATE), so the SET_INFO path is not
-affected.
-
-When strip_nfs_mode is set and parse_dacl() sees NFS mode ACEs, it
-skips applying the mode, strips the matching ACEs from sd->aces[],
-and -- when stripping removes every ACE -- returns -ENOENT so that
-smb2_open() takes the usual inheritance path instead of storing a
-DACL-absent SD.
-
-This was found with AI assistance.
-
-Fixes: 818336c6eff7 ("ksmbd: apply POSIX mode ACEs in security updates")
+Fixes: 7b4aff6f8104 ("media: camss: vfe: Support for frame padding")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
+Link: https://sashiko.dev/#/bug/linux-3a25c105-f8a3-4839-9583-7899449acf5a
+Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 ---
- fs/smb/server/smb2pdu.c |  7 ++---
- fs/smb/server/smbacl.c  | 57 +++++++++++++++++++++++++++++++++--------
- fs/smb/server/smbacl.h  |  3 ++-
- 3 files changed, 53 insertions(+), 14 deletions(-)
+ drivers/media/platform/qcom/camss/camss-video.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 7539955cc29..9a3f673200c 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -4128,7 +4128,8 @@ static int smb2_creat(struct ksmbd_work *work,
- 
- static int smb2_create_sd_buffer(struct ksmbd_work *work,
- 				 struct smb2_create_req *req,
--				 const struct path *path)
-+				 const struct path *path,
-+				 bool posix_open)
+diff --git a/drivers/media/platform/qcom/camss/camss-video.c b/drivers/media/platform/qcom/camss/camss-video.c
+index 678d1cae8dae..02f339ace4a3 100644
+--- a/drivers/media/platform/qcom/camss/camss-video.c
++++ b/drivers/media/platform/qcom/camss/camss-video.c
+@@ -476,6 +476,8 @@ static int video_g_fmt(struct file *file, void *fh, struct v4l2_format *f)
+ static int __video_try_fmt(struct camss_video *video, struct v4l2_format *f)
  {
- 	struct create_context *context;
- 	struct smb_ntsd *pntsd;
-@@ -4148,7 +4149,7 @@ static int smb2_create_sd_buffer(struct ksmbd_work *work,
- 	/* parse_sec_desc() refuses a length shorter than the SD header */
- 	pntsd = smb2_context_data(context);
- 	return set_info_sec(work->conn, work->tcon, path, pntsd,
--			    le32_to_cpu(context->DataLength), true, true, true);
-+			    le32_to_cpu(context->DataLength), true, posix_open, true);
- }
- 
- static int ksmbd_acls_fattr(struct smb_fattr *fattr,
-@@ -5480,7 +5481,7 @@ int smb2_open(struct ksmbd_work *work)
- 		if (posix_acl_rc)
- 			ksmbd_debug(SMB, "inherit posix acl failed : %d\n", posix_acl_rc);
- 
--		rc = smb2_create_sd_buffer(work, req, &path);
-+		rc = smb2_create_sd_buffer(work, req, &path, posix_ctxt);
- 		if (rc && rc != -ENOENT)
- 			goto err_out;
- 
-diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
-index 25a7e3c5e66..3f3405fe153 100644
---- a/fs/smb/server/smbacl.c
-+++ b/fs/smb/server/smbacl.c
-@@ -385,7 +385,8 @@ static bool smb_sid_equal(const struct smb_sid *a, const struct smb_sid *b)
- static int parse_dacl(const struct mnt_idmap *idmap,
- 		      struct ksmbd_sd *sd,
- 		      const struct smb_sid *pownersid,
--		      const struct smb_sid *pgrpsid, struct smb_fattr *fattr)
-+		      const struct smb_sid *pgrpsid, struct smb_fattr *fattr,
-+		      bool strip_nfs_mode)
- {
- 	int i, ret;
- 	u16 num_aces = 0;
-@@ -431,10 +432,12 @@ static int parse_dacl(const struct mnt_idmap *idmap,
- 		if (ace->type == ACCESS_ALLOWED &&
- 		    ace->sid->num_subauth == 3 &&
- 		    !(compare_sids(ace->sid, &sid_unix_NFS_mode))) {
--			fattr->cf_mode =
--				le32_to_cpu(ace->sid->sub_auth[2]);
-+			if (!strip_nfs_mode) {
-+				fattr->cf_mode =
-+					le32_to_cpu(ace->sid->sub_auth[2]);
-+				nfs_mode_found = true;
-+			}
- 			fattr->cf_posix_mode = true;
--			nfs_mode_found = true;
- 		} else if (pownersid && smb_sid_equal(ace->sid, pownersid)) {
- 			acl_mode = access_flags_to_mode(fattr,
- 							cpu_to_le32(ace->mask),
-@@ -499,7 +502,35 @@ static int parse_dacl(const struct mnt_idmap *idmap,
- 				((acl_mode & 0700) >> 6) | 0004;
+ 	unsigned int alignment = video->bpl_alignment;
++	u32 max_height = video->line_based ? CAMSS_FRAME_MAX_HEIGHT_PIX :
++					     CAMSS_FRAME_MAX_HEIGHT_RDI;
+ 	struct v4l2_pix_format_mplane *pix_mp;
+ 	const struct camss_format_info *fi;
+ 	struct v4l2_plane_pix_format *p;
+@@ -494,7 +496,7 @@ static int __video_try_fmt(struct camss_video *video, struct v4l2_format *f)
+ 						  1, 65528);
+ 			sizeimage[i] = clamp_t(u32, p->sizeimage,
+ 					       bytesperline[i],
+-					       bytesperline[i] * CAMSS_FRAME_MAX_HEIGHT_PIX);
++					       bytesperline[i] * max_height);
  		}
- 	}
--	if (fattr->cf_posix_mode) {
-+	/*
-+	 * On non-POSIX creates, strip NFS mode ACEs from sd so
-+	 * ksmbd_sd_encode() does not persist them in security.NTACL.
-+	 * Only ACCESS_ALLOWED ACEs with exactly 3 sub-authorities are
-+	 * stripped; ACCESS_DENIED NFS mode ACEs used by modefromsid
-+	 * clients are left intact.  When stripping removes all ACEs,
-+	 * return -ENOENT so smb2_open() takes the inheritance path.
-+	 */
-+	if (strip_nfs_mode && fattr->cf_posix_mode) {
-+		unsigned int j = 0;
-+
-+		for (i = 0; i < sd->num_aces; i++) {
-+			if (sd->aces[i].type == ACCESS_ALLOWED &&
-+			    sd->aces[i].sid->num_subauth == 3 &&
-+			    !compare_sids(sd->aces[i].sid,
-+					  &sid_unix_NFS_mode))
-+				continue;
-+			if (j != i)
-+				sd->aces[j] = sd->aces[i];
-+			j++;
-+		}
-+		sd->num_aces = j;
-+		if (!j) {
-+			fattr->cf_posix_mode = false;
-+			ret = -ENOENT;
-+			goto out;
-+		}
-+	}
-+	if (nfs_mode_found) {
- 		ret = 0;
- 		goto out;
- 	}
-@@ -772,7 +803,8 @@ static void set_mode_dacl(const struct mnt_idmap *idmap,
  
- /* Convert CIFS ACL to POSIX form */
- int parse_sec_desc(const struct mnt_idmap *idmap, struct smb_ntsd *pntsd,
--		   int acl_len, struct smb_fattr *fattr, struct ksmbd_sd **psd)
-+		   int acl_len, struct smb_fattr *fattr, struct ksmbd_sd **psd,
-+		   bool strip_nfs_mode)
- {
- 	int rc = 0;
- 	const struct smb_sid *owner_sid_ptr = NULL, *group_sid_ptr = NULL;
-@@ -830,7 +862,8 @@ int parse_sec_desc(const struct mnt_idmap *idmap, struct smb_ntsd *pntsd,
- 	if (pntsd_type & DACL_PROTECTED)
- 		sd->control |= DACL_PROTECTED;
+ 	for (j = 0; j < video->nformats; j++)
+@@ -515,7 +517,7 @@ static int __video_try_fmt(struct camss_video *video, struct v4l2_format *f)
  
--	rc = parse_dacl(idmap, sd, owner_sid_ptr, group_sid_ptr, fattr);
-+	rc = parse_dacl(idmap, sd, owner_sid_ptr, group_sid_ptr, fattr,
-+			strip_nfs_mode);
- 	if (rc)
- 		return rc;
+ 	pix_mp->pixelformat = fi->pixelformat;
+ 	pix_mp->width = clamp_t(u32, width, 1, CAMSS_FRAME_MAX_WIDTH);
+-	pix_mp->height = clamp_t(u32, height, 1, CAMSS_FRAME_MAX_HEIGHT_RDI);
++	pix_mp->height = clamp_t(u32, height, 1, max_height);
+ 	pix_mp->num_planes = fi->planes;
+ 	for (i = 0; i < pix_mp->num_planes; i++) {
+ 		bpl = pix_mp->width / fi->hsub[i].numerator *
+@@ -541,7 +543,7 @@ static int __video_try_fmt(struct camss_video *video, struct v4l2_format *f)
+ 						  1, 65528);
+ 			p->sizeimage = clamp_t(u32, p->sizeimage,
+ 					       p->bytesperline,
+-					       p->bytesperline * CAMSS_FRAME_MAX_HEIGHT_PIX);
++					       p->bytesperline * max_height);
+ 			lines = p->sizeimage / p->bytesperline;
  
-@@ -1478,7 +1511,8 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
- 	fattr.cf_gid = INVALID_GID;
- 	fattr.cf_mode = inode->i_mode;
- 
--	rc = parse_sec_desc(idmap, pntsd, ntsd_len, &fattr, &sd);
-+	rc = parse_sec_desc(idmap, pntsd, ntsd_len, &fattr, &sd,
-+			    type_check && !posix_open);
- 	if (rc)
- 		goto out;
- 	if (fattr.cf_posix_mode && !dacl_requested) {
-@@ -1486,8 +1520,11 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
- 		fattr.cf_mode = inode->i_mode;
- 	}
- 	if (fattr.cf_posix_mode && !posix_open) {
--		rc = -EOPNOTSUPP;
--		goto out;
-+		if (!type_check) {
-+			rc = -EOPNOTSUPP;
-+			goto out;
-+		}
-+		fattr.cf_posix_mode = false;
- 	}
- 
- 	/*
-diff --git a/fs/smb/server/smbacl.h b/fs/smb/server/smbacl.h
-index b14bbae6ab4..5bf93216110 100644
---- a/fs/smb/server/smbacl.h
-+++ b/fs/smb/server/smbacl.h
-@@ -84,7 +84,8 @@ struct posix_acl_state {
- };
- 
- int parse_sec_desc(const struct mnt_idmap *idmap, struct smb_ntsd *pntsd,
--		   int acl_len, struct smb_fattr *fattr, struct ksmbd_sd **psd);
-+		   int acl_len, struct smb_fattr *fattr, struct ksmbd_sd **psd,
-+		   bool strip_nfs_mode);
- int build_sec_desc(const struct mnt_idmap *idmap, struct smb_ntsd **pntsd,
- 		   const struct ksmbd_sd *ppntsd, int addition_info,
- 		   __u32 *secdesclen, struct smb_fattr *fattr);
+ 			if (p->bytesperline < bytesperline[i])
+
 -- 
 2.53.0
 
