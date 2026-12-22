@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962401;
-	b=ao0/DvryAFyYmtvdgy0FPvw8L9+XLoUGWqhXRs/VQa66dXxt5PLxE1nFAxft2jZaOmxN
-	 TqvymdYlFpjjt9k4353fhh1RnT1ugkkv3OD05I2Ad1EsnBcmHV9Z5IK8YyTLHH1kWs2qM
-	 PEHT1S5/TAVpnDNfXmEB6bDiBl69GKcHDGLlmTix+wJAs/6Vj3c30aiJ4ratgWk14Hbfy
-	 4527SdXe9bsEdf8aEtTYlpMfJiecSU2f/LqHlqCv9eDRMCcMpLawZcLCv8b+yoClkFvqY
-	 e4+b32UWdWvuBpnlKEuXkcqkfwsEwZw0OWRu5HRya6zkh/Mzau0ImRiYdNNKycWabEw==
+	t=1797962402;
+	b=VZdwM564wgNxXAWCHMeRLYq+ZEIykhWzew5bu7uCRNcXv3lRS+O+iBaILY5FjaHWNg+A
+	 SeXcGch3ywXlH7gjcg+vb6xDaBk8IRfm+MPokAITr6HGJuTq300VhIqMlFKXOJoCvH6ob
+	 MjDYYjN43UE8KFuBDqO9PDeHk1XKwKrwMX/gIlbo359iQd/CDZFfsVaerNPRXZrKl95h6
+	 N8XRTpO5i8hyf5+eL05jNQIheCOsxSaRcUTTR2ihyuR5v7wLjnG6IeeDJmNcemrlh+Ik9
+	 ekPz1AZxQbsrokeLs4uog5vWV3+DiOjy9FVoourpe1UzSX0rMr6uduAKiRzOg9zo6tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962401;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797962402;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gEoFq4kGHHz/EPd95MNowJRPfVX1Q0jZdr5UK2FTGw0=;
-	b=0lVGmrKhwTlhpJkzxkCC95SV5CaOsYayI44/WzPdOshiu+KmXz5mb99/RKJ3ilebdWf7
-	 eP3LHmEbO9BDFi+ZNUS+HiL3v9Ptvzd97hlx7/feBix+42XS4RVsWqafH7FiHisdidc0z
-	 b3QYfnJxHuAUGtGb4D/DYdPPHRH4ijpCBkEJL0Fnm5njstMLQF6kFZOCeHTDbrgPDrSg4
-	 piBsh8dSp+9FhUV2NSzHXd7+jA7OvYGFeoWbVwBOGvYVjIa54NBoi07T6buL2VNKL+5HQ
-	 nMtCxUqs+W4tW9DqgoUGEiFPfGEFtVS4Sjr/rVExTAfe7BkQcr41hGHEpS1B+6K59mg==
+	bh=c70mSYTZoKktTpeycXh+2nDxz7MeIF8H/az5G/ZqWXg=;
+	b=ECylCYSyx7n+dDVD7xoAQqCpNlZJkmM99TpNmhG99XiwbLuPZTv/QrcrWZT3ExjhbzFJ
+	 pEAs3w2+H/Rb8f8lqT3cAxrBeqEibAa0oWJtCTqGHxL9ffnbHDQKbn6AG4/3IphxucIOH
+	 nqoJ00y7c9q2nxd92duIyUHRLmjxtYqFelsfZP5ajdg+WWGEu9dQBvbmMbKFDNp3a7RWs
+	 H/I1ocZJkqzP1O5JCz5xLFUOIUJsh1z2ITr08g0cGNlVutIU2JKVU08++vxybONGkombn
+	 K03R4Lauu/e6A9RLwZCVmMt9S6JyGst4kVyMwJw4xm5tI3k05WWymfWA5c9DMYub+rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQuwJ6ho;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DW8Mb+VY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1112A606A334;
-	Tue, 22 Dec 2026 18:00:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F5F606A33D
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 18:00:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQuwJ6ho
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9E851F000DC;
-	Tue, 22 Dec 2026 17:59:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DW8Mb+VY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D5411F000D9;
+	Tue, 22 Dec 2026 18:00:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797962400;
-	bh=gEoFq4kGHHz/EPd95MNowJRPfVX1Q0jZdr5UK2FTGw0=;
+	s=k20260515; t=1797962402;
+	bh=c70mSYTZoKktTpeycXh+2nDxz7MeIF8H/az5G/ZqWXg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EQuwJ6ho6CY6s0llHndqJy2h+NJtZ2zREbV4gA/QY8BCWvWbYYw0gqvZ+/hE/z+zt
-	 BtErdYNOYZCw/GAtiBXaC7iy8Ti+PyUbMeYbgazFz8fR0efIMws7q1t/1wGIosaLed
-	 Yn0DOoTssnED2PSFQaCjgKTrp9RqPZUR3v7OqmXqP0xYw4R9zmpgsFwZ62R/hoeWhK
-	 k4iXK1n5AKmKivA5MqR3ScgYaRXzpM4Sf5veKr4eOZXCsKjTaguwF6XfAgH8EA9++d
-	 lurroP9AhRE3xaYM0FrI2MXUc/XLKJfTk5s2pX8F9jZFKGjMDyJqSBd0KTBjjDqc9f
-	 Q/FzYIznSMxFg==
+	b=DW8Mb+VYt8kVEGR3Bmc43jmrc/4M86tpuMlYOFlbxN/f7x5qqxVwmRQEqAMX3nwbU
+	 gBNDFtjihDS1v5E5kdahjP+d4dIVL6M2Q3Ad4QwEYli9R/jTsVzburkFhYwB+tnj3b
+	 YCNygffErdaFeiX3GG3bW94B7gZR2SyNz/WbhCXRPSJnAxHvWcOsVM7NUIIcZnvhxQ
+	 suahTOTyVpq2jHoBBZRmNCQeqrluoGleLAf5KzDMi4FaV9siu3ZzPu81WFcggwDSGg
+	 gWuaIvXaZx56vxRD9J+QSOdh/q+k4WkFb/ZE9CjrnRMIaUqqFpU7YRWDYgAfyP1MTE
+	 J8kbTkPOgK7ZQ==
 From: Sasha Levin <sashal@kernel.org>
-To: Yang Luohan <ylh440104@gmail.com>,
+To: Marcos Arias <matiux@gmail.com>,
 	stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	linux-raid@vger.kernel.org,
-	Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai3@huawei.com>,
-	Markus Elfring <Markus.Elfring@web.de>
-Subject: Re: [PATCH v4 0/4] md/raid0: backport device count and allocation fixes to 6.18.y and 6.12.y
-Date: Tue, 22 Dec 2026 12:59:45 -0500
-Message-ID: <2026-12-22-1-daily-reply-0008@kernel.org>
+	gregkh@linuxfoundation.org
+Subject: Re: [PATCH 6.12.y] wifi: mt76: mt7921: add MBSSID support
+Date: Tue, 22 Dec 2026 12:59:46 -0500
+Message-ID: <2026-12-22-1-daily-reply-0009@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261220-raid0-cover-v4@ylh440104.gmail.com>
-References: <20261220-raid0-cover-v4@ylh440104.gmail.com>
+In-Reply-To: <20261221193400.10913-1-matiux@gmail.com>
+References: <20261221193400.10913-1-matiux@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,18 +61,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 09:04:31AM +0000, Yang Luohan wrote:
-> Changes in v4:
->  - 2/4 and 4/4: keep the upstream order, i.e. leave "err = -ENOMEM;" before
->    the device count check, as upstream cf5963d6781d has it
->  - 1/4 and 3/4: add my Signed-off-by as these are adapted backports
->    (kvcalloc() vs upstream's kvzalloc_objs())
+On Mon, Dec 21, 2026 at 07:34:00PM +0000, Marcos Arias wrote:
+> Enable MBSSID support for MT7921 by setting the
+> appropriate capability to the firmware.
 
-Queued for 6.18 and 6.12, thanks.
-
-v4 lost the in-body From: lines that v3 had, so I put them back: Gregory
-Price stays the author of 1/4 and 3/4, and Chandradhar Kumar of 2/4 and
-4/4, as upstream.
+This enables a new feature rather than fixing a bug in 6.12: the upstream
+commit has no Fixes: tag and no Cc: stable. That is not stable material,
+so I'm not taking it for 6.12.
 
 -- 
 Thanks,
