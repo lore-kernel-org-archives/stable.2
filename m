@@ -1,101 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797951942;
-	b=S1Wg0VCGprB2oL91RqzEl4BpOWOrTGBiKhCGusipjhFBVDhVg4tN7hRYSARRZzIB2oQ4
-	 +uvTgED0q0cRRHvJ22nR3TaNpoSXnZZPfMVTt2ag7pHg4ub6hybcJe0lVjyLs8kquPK5x
-	 3e66Mr6o5s6yIHer4Q1uwDaH+/IuJPDJrSePcnsnYU2lNRjeznTZ257XW1ev5Fsxjfhn2
-	 2YxtaeWvyvSzvfOc5mNQKiyPBg9aI6gvfP120HWORibITNyoRCX2wKXIHhkMHkz2DDI7V
-	 mdQlwBphgRn0zDnvQ2mzjYDKoDUEYDn3FF3blKb9N2pvfh+NEWAB8jiApu4CIMeU93Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797951942;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=p82YXM5PsQLIyKwT+j3dPHErUNXyv1gXTpifcLCSHxg=;
-	b=kEiZ00r1v102ktkDXGraE2iUEjIbr4JNqh42mHNGEvEhHo5vcMM6keecRnMhk7Rs3mRh
-	 PAYuxwF9KglTgmEYiVuTkyxP8QgghQOSJR5Zay4URl6kbwIfU38cW9US70cXHsj/VmLUc
-	 A54CLYM1Lj0Jb9TdhZ5zwA13jPm47lzVak6dkG9agja5AWFBou/MGNr73C/1s8YjIBez6
-	 Z0j4YjX73X1sZZ8E7D2fURjSA7ZCVVrpBH5QTz+CugmLyNkxkPOULTIurgGYpbtmuh3HS
-	 tm7Kc8Ulk/Jn1Ty/vMK044Cu1DpvLdzp4RoKOH6Ke0qdAYY9zT8affXBJRzVpajzjrQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D7bKYwiF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.131
-Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797952348;
+	b=jgana4Jw8IrHU68V2+zRWpeKqDrJGfXFXs330K5gfskG9yJjApkOrIqtHmZbXO9/y1XZ
+	 BcWHlOKCyqqPnyU6FeosYaeCFz9esWoIgooAi4HOoGImoccLS11V9aMLi3Z80HlQ7bG6w
+	 309dCZZcAM1UcJZRtXpqpRYf+cDR0Hyk+dcMT6JpYLe/7IvH3x0FtBikimI9Kjy6V0JSE
+	 93WIBTIBsqJdLeoS5ga+xvxEmYzoU70KwVsv1oZb2HLs7WHd2EBA7V0BS1scVyLZhfPSW
+	 Hyp0r3/wBO5tebOuRTeCJHG7CyunaKdYl8gb57APjP4cZoQkX6NuiDBw8htKpOKqW1w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797952348;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=nHDsr5Hu5O8Ym1x6NPLKG8Lp/jbKRteuP8Bgd9jUgvI=;
+	b=E2IkarExxT+Kgtz/MNDrCAFQJx3X5I15FY4xivrbTXnvEC59m3xOk+I7XSdWGHzd0T0w
+	 2CxlaBUcgbHTOAY1QWghXQ55KXeqoIRFxT4jeO+T4HKltj/xkgxX/sGJovTXQNRXWjE5J
+	 Q1fvWsKewEEcLuzMd+Dax82F2utkSIev3dN1WYNWkIIMRqayZIZAzuVeazFhsOSPuic1k
+	 bXzB/k/1YR97K/q5PUjOvbPGWY0l8SzHC4DD57z/vqucitoYYxBB4sa7GnRpv+X0FgY7W
+	 Mviv6pOiSBuybt7QqxGClpV3Lv/rfIztE73ZxtzPlsEIonYvl6VLRrW3ufPFxKSCWpQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=2u02vTnU;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00663606A687
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 15:05:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00663606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B02B606A31A;
+	Tue, 22 Dec 2026 15:12:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B02B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D7bKYwiF
-Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8b90929cf7bso2208837b3.1
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 07:05:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797951941; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gp91gXT4lXQKWI6RytqUDj8b0Jz3xupLsShiQQpfsEkGBrsX4vtwhpfLM6pNCS1Q6c
-         hQGXu7qQJEUIDLe2tMgHbVFgGLb+feXYOI+6psp4jVJDCP69N1HOPldyDwmCoqgaN5gt
-         vvQfVwrhUBI8Qde22UpyEv614pPrMG/v5BizbLVpSTY0x72HZRAdjuJdiXOY9oAVl++7
-         +qdtu463Vn1zKOa4y1dKCii4t/PfrWh8Zt6a1Io2oXAelYCRP9QK0UqgVL6bgOF1VFm5
-         SzoHDxafLvAr1fROhkkAbjDlToWp0frtmhH0QiohYrceWNx5zLvvPqzLNuGJzlcVTRcg
-         khJA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=p82YXM5PsQLIyKwT+j3dPHErUNXyv1gXTpifcLCSHxg=;
-        fh=YDRIFtnQYwxnQIRX+WBzy6MIXZORcqGNISd1H0mp3JE=;
-        b=GcwAucvDmK0aiZAeqaZk9UTF4q+iscfYS+kjYgcXOpOd6zIm77tb10xg/eZTha4zLT
-         mJ6rFGB4yCb7k8u/niJabHQrx6eMQYvcXUcxYPeKf//7neUabiScJkqOLINCspZr0e/e
-         3xVOy8/gI+m+Jay9XJA1sexwCizXZ4WFIRbPCUtbiP+JXaPZmgBpeFtFKOWA1DpKbjxj
-         o7XqBZ1QD/LEal086sARFx+6AJNpfW2gxuqykculVkFDGw8iXdoUVqcAPN32+WaBODqK
-         yLAROBwpIVeIXbv1ivUbDg8CXWXnWtR3hEXO0T2z4ISeVHOjNtrCZj1wrWn1YCS2gg9V
-         1btg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797951941; x=1798556741; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=p82YXM5PsQLIyKwT+j3dPHErUNXyv1gXTpifcLCSHxg=;
-        b=D7bKYwiFRgEx0VawvOPfX1z26PPO83Uexa8rIGD8eG3V3AvvsCgNlEaavSToJWaHCo
-         6J0Q1Svt4pyCuVfhc3kxwdggssWfvnfAlXj6qgpfDt08v2FF2NnPY+mL0JVVdKx+B7bE
-         6G93k+uaL1pqF34mW17q7xq/RLZMoyhW2C/Jr50GzaceQtJq1L+C9e+5e4J2WrfyLUTn
-         6MwsSS7jAw3WtfqDqSXL0XDDR9cEdimRL8fp7ankhL/lQwqjo+Zxu8h4da7qCTOZno/E
-         8FR4Gf/DfiLlPozAu/GjEU/nu0h4zOsGwNrVep74NDhIMevlYrvmat4uHNQm/YTkJlze
-         UN0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797951941; x=1798556741;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=p82YXM5PsQLIyKwT+j3dPHErUNXyv1gXTpifcLCSHxg=;
-        b=scEREkHBijyCeZ7Mn5elJ9eHoTyf7XZXhY3w2rDCA6kDQnj+eeyI6IzA7QbwDqFgfR
-         Z5oZS4O1gvIV3yDBSyoU/eYGVyqycbqpsWN65IqI+8Be/azxvPa0b9f9kfVwwCykP3WL
-         LlJiL9kQ+GLs8RkI+5G2YBgcYbfus3Jyfu0TmuCITmF8/JLRaepndxI0KHK8qnxUp96C
-         bT4skxILpjGrhLLBNt+09aiVtDFavQn/WNgvcCS2evWZExZK54aScLNbbmJ1sPTJCy1J
-         OM2jf1bbj8z/a291q4ErZhzrP81gh5n9sFQ4Nh0mHQc/BGbA7abgcBlqoV8Fp/WEG+tt
-         NcPg==
-X-Forwarded-Encrypted: i=1; AL+hErFDU3t4zdcsUNv6If9++4HEMdnTUg2sFTLmEc2p00eIldutv88pohwjyOz4eNT4byhJM4Jtu/A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUlDCtR5r1fO4v0VaKHz/1uPCj7rIVqdrDr/KHkGoC02pN/Vm7
-	M3WBdQBqnr3rNf1QhJubwx0FgmEai2S89zU2H+HtCC9r/+FBeLyJtWgFw+YLqRuRPgrDs0k8ad4
-	gCLYTq49Qa5e1JQpH3+X3d0EUjTQm9FI=
-X-Gm-Gg: AZFdTZdRnHr1WhcYpBrr7MrOcBpg83dstQ87ST1ULqqT//opYfFiPe1nor+ZO5ID8Si
-	911KfUMT04KLqW3pb29T0RqMwPuKnzELw0KOrr5PLzQxzfwmZyi8XztXAHcjrJvm401HeHrS+FT
-	n2wagbrmUGzeEGpw6GX0QB/yZfUMh/uKWKTtcBw4+0WAprNFKEUHXdwmly6AtMAxnYKyZkrcznd
-	cXq7WEhPUlOuFIOqNeZbO6MjKuXrNZAYH/ee4wNH39ZjdF+o4f0mo3gw/H7f/1i9UFJQYL77VCU
-	mIh9G6cvm2Wd/Zmld4lyfRujbZxKhU5GErFlyGUEAMZbqE8kLnP4feQEuVAxHzfC89xvISjqxIi
-	qeZBpM5yqO9VrYpLV3Ml+CEnNcBNwNN5DksbQirs4WTF38rYc7oyk5T79JN4ySXD0NMScpZ3Vow
-	NPVuEgkA==
-X-Received: by 2002:a05:690c:c112:b0:8b2:9c73:95aa with SMTP id
- 00721157ae682-8b919324369mr5317827b3.68.1797951940637; Tue, 22 Dec 2026
- 07:05:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=2u02vTnU
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id EB385C072B7;
+	Tue, 22 Dec 2026 15:12:24 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 70FDA602E5;
+	Tue, 22 Dec 2026 15:12:25 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 177C8103C103D;
+	Tue, 22 Dec 2026 16:12:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797952340; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=nHDsr5Hu5O8Ym1x6NPLKG8Lp/jbKRteuP8Bgd9jUgvI=;
+	b=2u02vTnUbZoDQXfu+CWj+zZ5RA19fsdHTMekq3PA1+21AzkGlKmaK8CGXeTJxCx0xiNjd/
+	njFol/eNmJ2TPjoilRlbSsAk26yr5obUyQRlhGFhXQgRO4Q8fI4YgkYezFj6v9Hs2ntv1Y
+	YxDNmJrG3wCm5mMHg7YOueFHO+ZiCVC5AtNBV476ALGFNwiUvtXFPyTkWVBCJjnX06nlPa
+	tqu3Il373olWilwI2riJ/ecWzP6QFJfRW7tdUUMa52fmwiPjOLj7iZM8Hqll5CGlDv+Eym
+	cCOAOptpyorEr8b3SJhBFErbgMRdXP2mCEWjzAoZBsfz0OVGJLFNR+OWrJUIVg==
+Message-ID: <6f9d7fbf-dd1b-4bf2-8b81-ce82f352ab44@bootlin.com>
+Date: Tue, 22 Dec 2026 16:12:13 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,461 +62,235 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219044738.3926117-1-l1za0.sec@gmail.com> <179765572588.382735.10520326073756202851@kernel.org>
- <CAAwbnpfQzH6Xt2M31xgR9D2fqYTUE4a9yrnUrpwoqj-VorW7+w@mail.gmail.com> <CAAwbnpeMNGC8B67=j4xaMrDmHxn1b0s-ja_XRnFrZzh5shtqEQ@mail.gmail.com>
-In-Reply-To: <CAAwbnpeMNGC8B67=j4xaMrDmHxn1b0s-ja_XRnFrZzh5shtqEQ@mail.gmail.com>
-From: Li Zao <l1za0.sec@gmail.com>
-Date: Tue, 22 Dec 2026 23:05:28 +0800
-X-Gm-Features: Aa3M54ozAJrEbiQIXdm6PgOsM3iapcAfK75a55R40xiQF3d9jUT8vmrD2gRSVco
-Message-ID: <CAAwbnpejydtZgYkKNpxHGv-YTJRKcYwrQCgQKNtU2UL+nsFAdg@mail.gmail.com>
-Subject: Re: [PATCH] sctp: include the last complete chunk header in OOTB scan
-To: netdev-bot+sinfo@kernel.org
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	linux-sctp@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-On Sun, Dec 20, 2026 at 3:25=E2=80=AFPM Li Zao <l1za0.sec@gmail.com> wrote:
->
-> On Sat, Dec 19, 2026 at 5:17=E2=80=AFPM Li Zao <l1za0.sec@gmail.com> wrot=
-e:
-> >
-> > On Sat, Dec 19, 2026 at 12:48=E2=80=AFPM <netdev-bot+sinfo@kernel.org> =
-wrote:
-> > >
-> > > Hi!
-> > >
-> > > This is an automated message. This series looks like a fix, but its
-> > > commit messages seem to be missing some information:
-> > >
-> > >  - How the issue was discovered, e.g. hit in production, hit during
-> > >    development, syzbot report, manual code inspection, LLM or static
-> > >    analysis tool scan.
-> > >
-> > >  - Whether the issue was actually triggered, or is only theoretical
-> > >    (e.g. found by LLM and not proven at runtime). If it was triggered
-> > >    please include the symptoms, like the stack trace or kernel messag=
-es.
-> > >
-> > > Please do not repost the series just to address the above. Instead,
-> > > reply to this email with the missing information, so that reviewers
-> > > can take it into account.
-> > >
-> > > *IMPORTANT*: If you do repost (for other reasons) - please include
-> > > the relevant info in the cover letter or commit messages.
-> > > --
-> > > The evaluation is done by an LLM so it may be wrong, if you think
-> > > that is the case please reply and explain.
-> >
-> > Hi,
-> >
-> > The issue was identified by a tool developed by our research group.
-> > The tool combines static analysis with LLM-based analysis to identify
-> > potential bugs in Linux kernel drivers.
-> >
-> > These issues were identified through analysis only and have not been
-> > triggered or reproduced at runtime. Therefore, we do not have runtime
-> > symptoms or corresponding kernel logs to report.
-> >
-> > Best regards,
-> > Haocheng, Yihe
->
-> Please hold off on applying this patch for now. I need to properly reprod=
-uce
-> and verify the issue before resending it.
->
-> Sorry for the inconvenience.
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v3 1/2] net: stmmac: Explicitly limit normal
+ descriptor buffer sizes
+To: Chen-Yu Tsai <wens@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Arun Iyengar <aiyengar1990@gmail.com>,
+ David Laight <david.laight.linux@gmail.com>,
+ James Hilliard <james.hilliard1@gmail.com>,
+ Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>, stable@vger.kernel.org
+References: <20261221184837.3003136-1-wens@kernel.org>
+ <20261221184837.3003136-2-wens@kernel.org>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261221184837.3003136-2-wens@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
 Hi,
 
-Since there are no code changes, I'm following up in this thread with
-the runtime
-validation results and a complete reproducer.
+On 12/21/26 19:48, Chen-Yu Tsai wrote:
+> Normal descriptors use an 11-bit buffer size field (RDES1/TDES1 bits
+> 10:0, maximum 2047), and the DWMAC documentation [1] requires RX buffer
+> sizes to be a multiple of the DMA bus width (4, 8, or 16 bytes for 32-,
+> 64-, or 128-bit buses); otherwise hardware behavior is undefined.
+> 
+> Currently, stmmac_setup_dma_desc() sizes normal-descriptor RX buffers
+> through stmmac_set_bfsize() using BUF_SIZE_2KiB (2048) and larger steps.
+> As a result:
+> 
+> - ndesc_init_rx_desc() works around the 11-bit overflow with
+>   BUF_SIZE_2KiB - 1 (2047), producing an unaligned RX buffer size. On
+>   Allwinner H616 (dwmac-sun8i, 32-bit DMA, chain mode) at MTU 2030,
+>   RDES1 = 0x10007ff (RBS1 = 2047) only fills 2044 bytes per buffer [2]:
+>   2042..2044 B frames (w/ FCS) pass while 2045..2047 B frames spill into
+>   a second descriptor and are dropped (rx_length++).
+> - ndesc_rx_set_on_ring() splits buffers >= 2048 B by programming a
+>   non-zero RBS2, even though the second buffer address (RDES3) is never
+>   programmed for normal descriptors. On Rockchip RK3328 (DWMAC1000
+>   v3.50a, 64-bit DMA, ring mode) at MTU 2030, hardware truncates
+>   RBS1 = 2047 to 2040 B, writes trailing bytes to 0x0, and passes stale
+>   unwritten buffer data back to userspace with CHECKSUM_UNNECESSARY and
+>   zero errors.
+> 
+> Leave BUF_SIZE_2KiB (2048) unchanged so enhanced-descriptor, GMAC4, and
+> XGMAC cores are unaffected, and explicitly limit normal descriptor
+> buffer sizes from their 11-bit descriptor masks:
+> 
+> - Add a new macro for the 16-byte-aligned 11-bit RX buffer size limit
+>   (2032 bytes) and use it for allocating RX buffers and setting the buffer
+>   size field in normal RX DMA descriptors.
+> - In stmmac_setup_dma_desc(), use either the default buffer size or the
+>   new limit for normal descriptors without calling stmmac_set_bfsize(),
+>   and remove the broken RBS2 programming from ndesc_rx_set_on_ring().
+> - Replace BUF_SIZE_2KiB - 1 with FIELD_MAX(TDES1_BUFFER1_SIZE_MASK)
+>   (2047) in norm_set_tx_desc_len_on_ring() so the normal-descriptor TX
+>   buffer 1 limit is likewise derived directly from the 11-bit mask.
+> 
+> Note that until normal descriptors either cap max_mtu to one aligned RX
+> buffer or support multi-descriptor RX, reducing RBS1 from 2047 (2044
+> effective bytes on 32-bit DMA) to the spec-compliant 2032 means RX
+> frames of 2033..2044 bytes span two descriptors and are dropped by
+> ndesc_get_rx_status().
+> 
+> This patch was inspired by Arun Iyengar's recent patches. The author
+> found the referenced manuals and reviewed the bus width alignment
+> requirement; the patch and commit message were drafted with Antigravity
+> (AI coding assistant) under the author's direction and review.
+> Hardware-tested on Rockchip RK3328/RK3568 and Allwinner
+> H3/H616/T527/A733.
+> 
+> [1] STMicroelectronics STM32F4 Reference Manual (RM0090 Rev 22),
+>     section 33.6.8 "Rx DMA configuration" (RDES1 RBS1/RBS2);
+>     Intel Arria 10 Hard Processor System Technical Reference Manual
+>     (683711, 2023.07.23), section 18.5.3.2.2, Table 192 (RDES1):
+>     https://docs.altera.com/r/docs/683711/22.3/intel-arria-10-hard-processor-system-technical-reference-manual/mac
+> [2] Arun Iyengar, "[PATCH net-next v2 2/2] net: stmmac: dwmac-sun8i":
+>     https://lore.kernel.org/r/20261112-sun8i-emac-jumbo-v2-2-aca0cf23cf17@gmail.com
+> 
+> Fixes: 48febf7e6476 ("stmmac: allow mtu bigger than 1500 in case of normal desc (V4)")
+> Fixes: 583e63614149 ("net: stmmac: use correct DMA buffer size in the RX descriptor")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
 
-Testing:
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 
-Validated on Linux 7.4.0-rc7 at commit 9e74372f2d5d53703018ea93805f0f331539=
-9193
-in a fresh x86-64 QEMU TCG guest (q35, 512 MiB, 2 vCPUs, no NIC, disk or ho=
-st
-share). The kernel was built from x86-64 defconfig with CONFIG_IP_SCTP enab=
-led.
+Maxime
 
-The reproducer uses a static init that creates an AF_INET/SOCK_RAW/IPPROTO_=
-SCTP
-socket and sends hand-crafted SCTP packets over loopback with valid
-CRC32c checksums.
-No SCTP socket is bound to the destination port, so the packets reach
-sctp_sf_ootb()
-through the control-socket endpoint without an association (CLOSED state).
+> ---
+> Changes since v2:
+> - Leave BUF_SIZE_2KiB at 2048 so enhanced-descriptor, GMAC4, and XGMAC
+>   cores are unaffected (no order-0 -> order-1 bump for MTU 2007..2022),
+>   and define NDESC_RX_BUF_MAX =
+>   ALIGN_DOWN(FIELD_MAX(RDES1_BUFFER1_SIZE_MASK), 16) for normal
+>   descriptors in stmmac_setup_dma_desc() and ndesc_init_rx_desc()
+>   (addresses Sashiko Low finding, per discussion with Maxime).
+> - Correct first Fixes tag from 286a83721720 to 48febf7e6476.
+> - Fold runtime reproduction symptoms (H616 RDES1=0x10007ff drop and
+>   RK3328 RDES3=0 silent payload corruption) into the commit message.
+> - Drop Maxime's and Lorenzo's Reviewed-by tags due to code changes in v3.
+> 
+> Changes since v1:
+> - Remove broken RBS2 programming in ndesc_rx_set_on_ring() and cap
+>   dma_buf_sz for normal descriptors in stmmac_setup_dma_desc().
+> - Switch norm_set_tx_desc_len_on_ring() to
+>   FIELD_MAX(TDES1_BUFFER1_SIZE_MASK).
+> 
+> Testing details:
+> - Ring mode (normal descriptors): Rockchip RK3328 (ROC-RK3328-CC,
+>   DWMAC1000 v3.50a) verified on unmodified kernels at MTU 2022/2030
+>   with UDP frames across 2032..2047 B (RDES1 = 0x800007f0, RBS1 = 2032,
+>   RBS2 = 0, RDES3 = 0).
+> - Chain mode (normal descriptors): Allwinner H616 (Orange Pi Zero 2)
+>   verified on unmodified kernels at MTU 2022/2030 across 2032..2047 B,
+>   and Allwinner H3 (Banana Pi M2+, arm32) verified at MTU 2020..9000
+>   (RDES1 = 0x010007f0, RBS1 = 2032).
+> - DWMAC4/5 (BUF_SIZE_2KiB = 2048 unchanged at MTU 2020): Allwinner T527
+>   (Orange Pi 4A, v5.20a), Allwinner A733 (Radxa Cubie A7A, v5.30a), and
+>   Rockchip RK3568 (ROCK 3A, v5.10a) verified across MTU 2020..9000.
+> - Compile-tested with W=1 C=1 (sparse) on arm and arm64.
+> ---
+>  drivers/net/ethernet/stmicro/stmmac/descs.h     |  4 ++++
+>  drivers/net/ethernet/stmicro/stmmac/descs_com.h | 12 ++----------
+>  drivers/net/ethernet/stmicro/stmmac/norm_desc.c |  4 ++--
+>  .../net/ethernet/stmicro/stmmac/stmmac_main.c   | 17 +++++++++++------
+>  4 files changed, 19 insertions(+), 18 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/descs.h b/drivers/net/ethernet/stmicro/stmmac/descs.h
+> index 0af819a98fda..f513dd2e72d1 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/descs.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/descs.h
+> @@ -10,6 +10,8 @@
+>  #ifndef __DESCS_H__
+>  #define __DESCS_H__
+>  
+> +#include <linux/align.h>
+> +#include <linux/bitfield.h>
+>  #include <linux/bitops.h>
+>  
+>  /* Normal receive descriptor defines */
+> @@ -36,6 +38,8 @@
+>  #define	RDES0_OWN		BIT(31)
+>  			/* RDES1 */
+>  #define	RDES1_BUFFER1_SIZE_MASK		GENMASK(10, 0)
+> +#define	NDESC_RX_BUF_MAX		\
+> +	ALIGN_DOWN(FIELD_MAX(RDES1_BUFFER1_SIZE_MASK), 16)
+>  #define	RDES1_BUFFER2_SIZE_MASK		GENMASK(21, 11)
+>  #define	RDES1_SECOND_ADDRESS_CHAINED	BIT(24)
+>  #define	RDES1_END_RING			BIT(25)
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/descs_com.h b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+> index 9d1a94a4fa49..9ac37f53d556 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+> @@ -55,16 +55,8 @@ static inline void enh_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
+>  }
+>  
+>  /* Normal descriptors */
+> -static inline void ndesc_rx_set_on_ring(struct dma_desc *p, int end, int bfsize)
+> +static inline void ndesc_rx_set_on_ring(struct dma_desc *p, int end)
+>  {
+> -	if (bfsize >= BUF_SIZE_2KiB) {
+> -		int bfsize2;
+> -
+> -		bfsize2 = min(bfsize - BUF_SIZE_2KiB + 1, BUF_SIZE_2KiB - 1);
+> -		p->des1 |= cpu_to_le32(FIELD_PREP(RDES1_BUFFER2_SIZE_MASK,
+> -						  bfsize2));
+> -	}
+> -
+>  	if (end)
+>  		p->des1 |= cpu_to_le32(RDES1_END_RING);
+>  }
+> @@ -80,7 +72,7 @@ static inline void ndesc_end_tx_desc_on_ring(struct dma_desc *p, int end)
+>  /* The maximum buffer 1 size is 2KiB - 1, limited by the mask width */
+>  static inline void norm_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
+>  {
+> -	unsigned int buffer1_max_length = BUF_SIZE_2KiB - 1;
+> +	unsigned int buffer1_max_length = FIELD_MAX(TDES1_BUFFER1_SIZE_MASK);
+>  
+>  	if (unlikely(len > buffer1_max_length)) {
+>  		p->des1 |= cpu_to_le32(FIELD_PREP(TDES1_BUFFER2_SIZE_MASK,
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/norm_desc.c b/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
+> index d19bf7ca4db3..8ce97a8fdec3 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
+> @@ -115,13 +115,13 @@ static void ndesc_init_rx_desc(struct dma_desc *p, int disable_rx_ic,
+>  
+>  	p->des0 |= cpu_to_le32(RDES0_OWN);
+>  
+> -	bfsize1 = min(bfsize, BUF_SIZE_2KiB - 1);
+> +	bfsize1 = min_t(int, bfsize, NDESC_RX_BUF_MAX);
+>  	p->des1 |= cpu_to_le32(bfsize1 & RDES1_BUFFER1_SIZE_MASK);
+>  
+>  	if (descriptor_mode == STMMAC_CHAIN_MODE)
+>  		ndesc_rx_set_on_chain(p, end);
+>  	else
+> -		ndesc_rx_set_on_ring(p, end, bfsize);
+> +		ndesc_rx_set_on_ring(p, end);
+>  
+>  	if (disable_rx_ic)
+>  		p->des1 |= cpu_to_le32(RDES1_DISABLE_IC);
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 296ada1990f9..3517f1718552 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -4125,13 +4125,18 @@ stmmac_setup_dma_desc(struct stmmac_priv *priv, unsigned int mtu)
+>  
+>  	len = mtu + ETH_HLEN + 2 * VLAN_HLEN + ETH_FCS_LEN;
+>  
+> -	/* Returns 0 or BUF_SIZE_16KiB if len > 8KiB and dwmac4 or ring mode */
+> -	bfsize = stmmac_set_16kib_bfsize(priv, len);
+> -	if (bfsize < 0)
+> -		bfsize = 0;
+> +	if (!dwmac_is_xmac(priv->plat->core_type) && !priv->plat->enh_desc) {
+> +		bfsize = len > DEFAULT_BUFSIZE ? NDESC_RX_BUF_MAX :
+> +						 DEFAULT_BUFSIZE;
+> +	} else {
+> +		/* Returns 0 or BUF_SIZE_16KiB if len > 8KiB and dwmac4 or ring mode */
+> +		bfsize = stmmac_set_16kib_bfsize(priv, len);
+> +		if (bfsize < 0)
+> +			bfsize = 0;
+>  
+> -	if (bfsize < BUF_SIZE_16KiB)
+> -		bfsize = stmmac_set_bfsize(len);
+> +		if (bfsize < BUF_SIZE_16KiB)
+> +			bfsize = stmmac_set_bfsize(len);
+> +	}
+>  
+>  	dma_conf->dma_buf_sz = bfsize;
+>  	/* Chose the tx/rx size from the already defined one in the
 
-A HEARTBEAT-only control packet received ABORT (chunk type 6) both
-before and after
-the patch. For a HEARTBEAT followed by a final four-byte SHUTDOWN ACK
-header, the
-unpatched kernel returned ABORT on five fresh boots, while the patched
-kernel returned
-SHUTDOWN COMPLETE (type 14), with the T bit set and the request's
-verification tag
-echoed, on ten fresh boots. For a HEARTBEAT followed by a final
-four-byte COOKIE ACK
-header, the unpatched kernel returned ABORT, while the patched kernel
-silently discarded
-the packet without replying within 500 ms.
-
-The reply chunk type, flags, length and verification tag were recorded
-from the raw socket.
-All fifteen boots completed with QEMU_EXIT=3D0, without any WARNING,
-BUG, Oops or panic.
-
-This exercises the actual guest SCTP receive path at packet level over
-loopback. It does not
-involve a remote peer or an established association.
-
-
-Reproduce:
-
-To reproduce, build Linux 7.4.0-rc7 at commit
-9e74372f2d5d53703018ea93805f0f3315399193
-with CONFIG_IP_SCTP enabled, run bash build.sh to generate the
-initramfs, and then boot the
-kernel with bash run-qemu.sh build/arch/x86/boot/bzImage run.log.
-
-The expected result is SC_RESULT=3DABORT_ON_TRAILING_ACK without the patch =
-and
-SC_RESULT=3DSHUTDOWN_COMPLETE_AND_SILENT_COOKIE_ACK with the patch. The
-reproducer also verifies the actual reply chunk fields rather than
-relying on the result string alone.
-
-The full reproducer and the build/run helper scripts are attached below:
-
-=3D=3D=3D sctp_ootb_probe.c =3D=3D=3D
-#define _GNU_SOURCE
-#include <arpa/inet.h>
-#include <errno.h>
-#include <endian.h>
-#include <net/if.h>
-#include <netinet/in.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdarg.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/ioctl.h>
-#include <sys/reboot.h>
-#include <sys/socket.h>
-#include <sys/syscall.h>
-#include <sys/time.h>
-#include <unistd.h>
-
-#ifndef IPPROTO_SCTP
-#define IPPROTO_SCTP 132
-#endif
-
-#define DEST_PORT 40000
-#define SRC_PORT_CTRL 45000
-#define SRC_PORT_SA 45001
-#define SRC_PORT_CA 45002
-#define REQ_VTAG 0xa1b2c3d4U
-
-#define SCTP_CID_HEARTBEAT 4
-#define SCTP_CID_ABORT 6
-#define SCTP_CID_SHUTDOWN_ACK 8
-#define SCTP_CID_COOKIE_ACK 11
-#define SCTP_CID_SHUTDOWN_COMPLETE 14
-#define SCTP_CHUNK_HAS_BIT 0x01
-
-struct sctphdr_local {
-uint16_t source;
-uint16_t dest;
-uint32_t vtag;
-uint32_t checksum;
-} __attribute__((packed));
-
-struct chunkhdr_local {
-uint8_t type;
-uint8_t flags;
-uint16_t length;
-} __attribute__((packed));
-
-struct obs {
-int got;
-unsigned int type;
-unsigned int flags;
-unsigned int length;
-uint32_t vtag;
-};
-
-static int say(const char *fmt, ...)
-{
-char b[512];
-va_list ap;
-int n;
-
-va_start(ap, fmt);
-n =3D vsnprintf(b, sizeof(b), fmt, ap);
-va_end(ap);
-if (n > 0)
-(void)write(STDOUT_FILENO, b, n < (int)sizeof(b) ? n : (int)sizeof(b));
-return n;
-}
-
-static uint32_t crc32c(const void *data, size_t len)
-{
-const unsigned char *p =3D data;
-uint32_t crc =3D 0xffffffffU;
-size_t i;
-int j;
-
-for (i =3D 0; i < len; i++) {
-crc ^=3D p[i];
-for (j =3D 0; j < 8; j++)
-crc =3D (crc >> 1) ^
-     (0x82f63b78U & (0U - (crc & 1U)));
-}
-return ~crc;
-}
-
-static int lo_up(void)
-{
-int s =3D socket(AF_INET, SOCK_DGRAM, 0);
-struct ifreq ifr;
-int rc;
-
-if (s < 0)
-return -1;
-memset(&ifr, 0, sizeof(ifr));
-strncpy(ifr.ifr_name, "lo", IFNAMSIZ - 1);
-if (ioctl(s, SIOCGIFFLAGS, &ifr) < 0) {
-close(s);
-return -1;
-}
-ifr.ifr_flags |=3D IFF_UP | IFF_RUNNING;
-rc =3D ioctl(s, SIOCSIFFLAGS, &ifr);
-close(s);
-return rc;
-}
-
-/* Build an SCTP packet. Each chunk is just a 4-byte header. */
-static size_t build_packet(unsigned char *buf, uint16_t sport, int second_t=
-ype)
-{
-struct sctphdr_local *sh =3D (struct sctphdr_local *)buf;
-struct chunkhdr_local *ch =3D (struct chunkhdr_local *)(buf + 12);
-size_t len =3D 12 + 4;
-
-memset(buf, 0, 64);
-sh->source =3D htons(sport);
-sh->dest =3D htons(DEST_PORT);
-sh->vtag =3D htonl(REQ_VTAG);
-sh->checksum =3D 0;
-
-ch[0].type =3D SCTP_CID_HEARTBEAT;
-ch[0].flags =3D 0;
-ch[0].length =3D htons(4);
-
-if (second_type !=3D 0) {
-ch[1].type =3D (uint8_t)second_type;
-ch[1].flags =3D 0;
-ch[1].length =3D htons(4);
-len +=3D 4;
-}
-sh->checksum =3D htole32(crc32c(buf, len));
-return len;
-}
-
-/* Wait for a reply to a particular request port pair; return 1 and fill o.=
- */
-static int get_reply(int fd, uint16_t sport, int timeout_ms, struct obs *o)
-{
-unsigned char buf[2048];
-struct timeval tv;
-
-memset(o, 0, sizeof(*o));
-tv.tv_sec =3D timeout_ms / 1000;
-tv.tv_usec =3D (timeout_ms % 1000) * 1000;
-(void)setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
-
-for (;;) {
-ssize_t n =3D recv(fd, buf, sizeof(buf), 0);
-struct sctphdr_local *sh;
-struct chunkhdr_local *ch;
-int l4 =3D 0;
-
-if (n < 0) {
-if (errno =3D=3D EINTR)
-continue;
-return 0;
-}
-if (n >=3D 20 && (buf[0] >> 4) =3D=3D 4)
-l4 =3D (buf[0] & 0x0f) * 4;
-if (n < l4 + 16)
-continue;
-sh =3D (struct sctphdr_local *)(buf + l4);
-if (ntohs(sh->source) !=3D DEST_PORT ||
-   ntohs(sh->dest) !=3D sport)
-continue;
-ch =3D (struct chunkhdr_local *)(buf + l4 + 12);
-o->got =3D 1;
-o->type =3D ch->type;
-o->flags =3D ch->flags;
-o->length =3D ntohs(ch->length);
-o->vtag =3D ntohl(sh->vtag);
-return 1;
-}
-}
-
-int main(void)
-{
-int fd;
-int rc;
-struct sockaddr_in dst;
-unsigned char pkt[64];
-size_t plen;
-struct obs ctrl, sa, ca;
-int ctrl_ok, sa_abort, sa_complete, ca_abort, ca_silent;
-const char *result;
-
-say("SC_BEGIN reproducer=3Dsctp-ootb-last-chunk\n");
-rc =3D lo_up();
-say("SC_LOOPBACK rc=3D%d errno=3D%d\n", rc, rc < 0 ? errno : 0);
-if (rc < 0)
-goto out;
-
-fd =3D socket(AF_INET, SOCK_RAW, IPPROTO_SCTP);
-say("SC_RAW fd=3D%d errno=3D%d\n", fd, fd < 0 ? errno : 0);
-if (fd < 0)
-goto out;
-
-memset(&dst, 0, sizeof(dst));
-dst.sin_family =3D AF_INET;
-dst.sin_port =3D htons(DEST_PORT);
-dst.sin_addr.s_addr =3D htonl(INADDR_LOOPBACK);
-
-/* Control: a lone HEARTBEAT is a valid OOTB packet that should get an
-* ABORT regardless of the loop-bound fix. */
-plen =3D build_packet(pkt, SRC_PORT_CTRL, 0);
-rc =3D sendto(fd, pkt, plen, 0, (struct sockaddr *)&dst, sizeof(dst));
-say("SC_SEND kind=3Dheartbeat-only port=3D%u len=3D%zu rc=3D%d errno=3D%d\n=
-",
-   SRC_PORT_CTRL, plen, rc, rc < 0 ? errno : 0);
-(void)get_reply(fd, SRC_PORT_CTRL, 500, &ctrl);
-say("SC_CONTROL got=3D%d type=3D%u flags=3D0x%02x len=3D%u vtag=3D0x%08x\n"=
-,
-   ctrl.got, ctrl.type, ctrl.flags, ctrl.length, ctrl.vtag);
-
-/* Target 1: last complete chunk is the 4-byte SHUTDOWN ACK.
-* Unfixed: it is skipped, so the OOTB fallback sends ABORT (6).
-* Fixed: the scan sees it and sends SHUTDOWN COMPLETE (14). */
-plen =3D build_packet(pkt, SRC_PORT_SA, SCTP_CID_SHUTDOWN_ACK);
-rc =3D sendto(fd, pkt, plen, 0, (struct sockaddr *)&dst, sizeof(dst));
-say("SC_SEND kind=3Dheartbeat-shutdown_ack port=3D%u len=3D%zu rc=3D%d errn=
-o=3D%d\n",
-   SRC_PORT_SA, plen, rc, rc < 0 ? errno : 0);
-(void)get_reply(fd, SRC_PORT_SA, 500, &sa);
-say("SC_TARGET_SHUTDOWN got=3D%d type=3D%u flags=3D0x%02x len=3D%u vtag=3D0=
-x%08x\n",
-   sa.got, sa.type, sa.flags, sa.length, sa.vtag);
-
-/* Target 2: last complete chunk is the 4-byte COOKIE ACK.
-* Unfixed: OOTB fallback sends ABORT (6).
-* Fixed: it is recognized and the packet is silently discarded. */
-plen =3D build_packet(pkt, SRC_PORT_CA, SCTP_CID_COOKIE_ACK);
-rc =3D sendto(fd, pkt, plen, 0, (struct sockaddr *)&dst, sizeof(dst));
-say("SC_SEND kind=3Dheartbeat-cookie_ack port=3D%u len=3D%zu rc=3D%d errno=
-=3D%d\n",
-   SRC_PORT_CA, plen, rc, rc < 0 ? errno : 0);
-(void)get_reply(fd, SRC_PORT_CA, 500, &ca);
-say("SC_TARGET_COOKIE got=3D%d type=3D%u flags=3D0x%02x len=3D%u vtag=3D0x%=
-08x\n",
-   ca.got, ca.type, ca.flags, ca.length, ca.vtag);
-
-ctrl_ok =3D ctrl.got && ctrl.type =3D=3D SCTP_CID_ABORT && ctrl.length =3D=
-=3D 4 &&
-         ctrl.vtag =3D=3D REQ_VTAG;
-sa_abort =3D sa.got && sa.type =3D=3D SCTP_CID_ABORT && sa.length =3D=3D 4 =
-&&
-  sa.vtag =3D=3D REQ_VTAG;
-sa_complete =3D sa.got && sa.type =3D=3D SCTP_CID_SHUTDOWN_COMPLETE &&
-     sa.length =3D=3D 4 && (sa.flags & SCTP_CHUNK_HAS_BIT) &&
-     sa.vtag =3D=3D REQ_VTAG;
-ca_abort =3D ca.got && ca.type =3D=3D SCTP_CID_ABORT && ca.length =3D=3D 4 =
-&&
-  ca.vtag =3D=3D REQ_VTAG;
-ca_silent =3D !ca.got;
-
-if (ctrl_ok && sa_abort && ca_abort)
-result =3D "ABORT_ON_TRAILING_ACK";
-else if (ctrl_ok && sa_complete && ca_silent)
-result =3D "SHUTDOWN_COMPLETE_AND_SILENT_COOKIE_ACK";
-else
-result =3D "UNEXPECTED";
-
-say("SC_RESULT=3D%s ctrl_abort=3D%d shutdown_ack_abort=3D%d "
-   "shutdown_ack_complete=3D%d cookie_ack_abort=3D%d cookie_ack_silent=3D%d=
-\n",
-   result, ctrl_ok, sa_abort, sa_complete, ca_abort, ca_silent);
-close(fd);
-out:
-say("SC_END\n");
-say("SC_EXIT\n");
-sleep(1);
-sync();
-(void)syscall(SYS_reboot, 0xfee1dead, 672274793, 0x4321fedc, NULL);
-for (;;)
-pause();
-return 0;
-}
-
-=3D=3D=3D build.sh =3D=3D=3D
-#!/usr/bin/env bash
-set -euo pipefail
-here=3D$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-out=3D"$here/artifacts"
-mkdir -p "$out"
-gcc -static -O2 -Wall -Wextra -Werror -o "$out/init" "$here/sctp_ootb_probe=
-.c"
-sha256sum "$out/init" "$here/sctp_ootb_probe.c"
-file "$out/init"
-root=3D"$out/initramfs-root"
-rm -rf "$root"
-mkdir -p "$root"
-cp "$out/init" "$root/init"
-chmod 0755 "$root/init"
-find "$root" -exec touch -h -d @0 {} +
-(
-cd "$root"
-find . -print0 | LC_ALL=3DC sort -z | cpio --null -o --format=3Dnewc --owne=
-r=3D0:0
-) | gzip -n -9 > "$out/initramfs.cpio.gz"
-sha256sum "$out/initramfs.cpio.gz"
-gzip -t "$out/initramfs.cpio.gz"
-find "$root" -type f -printf '%P %s\n' | LC_ALL=3DC sort >
-"$out/initramfs-files.txt"
-cat "$out/initramfs-files.txt"
-
-=3D=3D=3D run-qemu.sh =3D=3D=3D
-#!/usr/bin/env bash
-set -uo pipefail
-here=3D$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-kernel=3D${1:?missing bzImage}
-log=3D${2:?missing output log}
-extra=3D${3:-}
-limit=3D${QEMU_TIMEOUT_SECONDS:-60}
-mkdir -p "$(dirname -- "$log")"
-test -r "$kernel"
-test -r "$here/artifacts/initramfs.cpio.gz"
-set +e
-timeout --foreground --signal=3DTERM --kill-after=3D2s "${limit}s" \
-qemu-system-x86_64 \
--machine q35 -accel tcg -cpu max -m 512M -smp 2 \
--kernel "$kernel" -initrd "$here/artifacts/initramfs.cpio.gz" \
--append "console=3DttyS0 rdinit=3D/init panic=3D1 loglevel=3D7 $extra" \
--display none -serial stdio -monitor none -no-reboot -nic none \
-</dev/null >"$log" 2>&1
-rc=3D$?
-set -e
-printf 'QEMU_EXIT=3D%s\n' "$rc" | tee -a "$log"
-exit "$rc"
