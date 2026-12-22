@@ -1,101 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.82.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797905295;
-	b=Jy+lyRJP8Pb6eBbaO9BB/yJVhdnYl3yawHsbiX4DI+9LpEKDQdCg5l0ZxdMTfcwh9PSS
-	 BH5Y40o2zz88q7gBy7EORYzPwJ+OL6LYjJeqdcWOQRiq52pJ3YYPuSHrXxGWChjdqyzZk
-	 JV6hGt5E0ybSFcxwu9oTkX1lPL4e27MnDLKFr4C3WImvcHfA/CkuVTJtJiKvNuyHuxCmZ
-	 BfTkWEtdg+dh+UmKJrXVoWuAjFFHg01JP0zsitzUi+eLJ6ZSBqJBLZJuyYl5Wz4UHw1LO
-	 sCUjznRwLF//C496mXC5D1UH06T3TkLrUshlgOvD32RRbX9iI2EeeXZyDPwNoylrD9A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797905295;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=VWhl3O4E6ng5QiXkQ1ThCmGtZ/TLamKmRdXMRC2JYEM=;
-	b=uVEduyGqRyTzNm2oclfiA2PILdZ+eZU8BSVZJ/EN7YEpnDdeaIr5Sm6DmP7YZpgcIIer
-	 v13Z/KQ2a/EVe30pZLWC443KA8vqEabsf/26aGj2+cqIaDP6Z2+Hlmco9OIzpTN2pWz8f
-	 z39DYkV4O3kBqoP2xnzIwLVqlTtBgG/DItpsK+hs4/cMxSY5Ny5iQcFSq1LIk1rX9xTNv
-	 6MGawynNn8ycfFx0cNtoJeTgVP8LLbxjx2h0JsssmOl4aO0TfPTPAr8yzyOJ4OcpM/mj6
-	 vBn4kfg4/xESGrvKA/3VXI/u7d0nOVlFnCQGY35up9Dqs7AKXLkOXs5M6MMlrVE2pmg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xb1Oj9Kj;
-	arc=fail smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797905325;
+	b=RzkhDIDVtNoHSEFjgmjWCEKLnPwdE16Xv1A04aGgQ87ZniaSfF+JBaXk527pQDAXLoAH
+	 thA962mXP02eKq1awQz2BC68TpRMaxHIsu6YnQcW/qFgbwA7IyEXxyTSyLhARBLCcFM6A
+	 lnr3cC+7IlzF9UoCDYL6lS4Rv+XSV498UzAi6VVj8nkexfj1lYPiYtXrpwvHvTIXh0Wc2
+	 Eg9HBLk8P9tElbcP6ULuImFQeyoBk+fh3ZjSFLRZXhrLdhKOsBwLjOWQNo65RFiw4lOZW
+	 G9Bzugwl5QAFV82a7ZhNsxq6j5ICeBUn0viD7ndOV0x1ZgDkBef15bFjoC8G1K2UYmQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797905325;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3NrE94uwXulSiVX+lfIhI5VVEcf/1+uqHE/Hqeg9teA=;
+	b=gX1IoSJ9v7SrX4mYuZ0SFgIbWvkOpwL1agizn1TRy6GcNiuYCV7OLLxm0HJM48W2yorA
+	 BI0rLADZ46Y+0ZKT+C71QRaSFNj0cR43P/FViWZoSTDLyYjVeVD48qsnhr45sJ7uOTDgk
+	 H8C1WDmdwkDpCh1VB5che0p/M+Rx3r3CR7vGTUphhaxISuigHfX2lwHLm4GSsqcWf++zA
+	 swKGQ8XNDLlRc+GlJ06I+vyMQj8dQ1wW6XrVBNeUL20RDZS1TebyT8KkJ0InTmGafxDYk
+	 WOZVXpKvvGY8/tqgvtw+vAFk/B3uvv/Xiibm2Zs/S4c8qBGIQHlqb/ASArVwZR+62Iw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RWCfvMvT;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05AD6606A333
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 02:08:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05AD6606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A72CC606A31A
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 02:08:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A72CC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xb1Oj9Kj
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d60183f9so288886c88.1
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 18:08:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797905294; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PFXCVRhJHyPcKQrbIlDspu7J0Kb7J8LMBC1m7czM/ePJanA9icoGuVD9my+SzwdUAE
-         +XSfyLnk+DYkFzd9rYpUAQuQ1pw3nkcdIwfcInLHynx7rK4g3qMrK1xSQ7Cm5Ft+Lbvk
-         HRfAdFNq9wJPUkKigdiAFXsyUFT8fCNxtbynOxDdoE0vvK0jc0ycNFEolid3k+tLAd7Q
-         QC8i2f65ACcoQZMTuIerbiaBFFJQPe5ohoLAzHnthB7dibZkKn15cBt3nMC4Z4YOIPmm
-         0qwiAkdrZnnjIAomz/Nrp0Wqx6A2yRGJvBU6EmKZphitgErmcdiZV1NQhuYC6kBs5EK7
-         FQ9A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=VWhl3O4E6ng5QiXkQ1ThCmGtZ/TLamKmRdXMRC2JYEM=;
-        fh=TMKlpJbGmEMoL91kRNcP8wAjWWjHuHxakmtuHkCYepo=;
-        b=nOv/MjN9P7aexa5FCJQXBu9rqT+jSWGimLy9wwImRYbWRpSS+kFejIdusqvmc0yeMd
-         1Y4Jg9DDuoCgRXBCnW/G3ZMHVoHdkhg5gbKAuoaylueqsfrN6U6uOaC2QGOuIbLUSk+t
-         f9dWph7W9vzLhWF8kPyRJyh2iz+o0GJdZ2J7VBFwyqHCbYu070v5t7pFrX2zK7aSEU5A
-         mBaP/DRxz8aRgt1uO+EYdynZ4oCt78bpS4+V6D2q+P+QIC8PcXQbj5IyH4+RBS/N0Q+S
-         kqSk0DGEtRIoDsUHE6ppB3iR7V/8NCzM0ovjPJuR9vVS4GqMlsrqnSep6i/WtbiGZeYp
-         XcMg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RWCfvMvT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797905294; x=1798510094; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VWhl3O4E6ng5QiXkQ1ThCmGtZ/TLamKmRdXMRC2JYEM=;
-        b=xb1Oj9Kjk6KFuO06REnXhoC2wNbV7ksDHtVimf+mkpLei0B51ytMQOKLwVqN2B737G
-         XK9SRH4zAY1Aqaj6Uy2o1M4+7SgZ2G4NXtdNGUypW8w9X5Q4qpA9anFN2W8LTprb8uNR
-         JkOfjvLlPPVE4sDOBtWYkCHjYzWQhTAhgjG4AmorA9Ru8pvw6SxxiNxeTSTemviWfo6o
-         MRbbCvcAYWaqgCW8fhYO0/GebU9nocS04hSTI8t1RqbJB7nvsDTf/tkwSbvgRPrW+lLi
-         nlWfkNav76c8eu4EdHGZmtSBIX0j9TOYW5p3fzeUg6k311ybNkG4EKmQWSbsJ5DGkqOr
-         BkYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797905294; x=1798510094;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=VWhl3O4E6ng5QiXkQ1ThCmGtZ/TLamKmRdXMRC2JYEM=;
-        b=haAKLGVnY+i3mLbP0uEGyH0TVt3mrQYZx0wUdBl6DbvwHoVaCBxfCBPAzK0w0d2Ztb
-         IvZkb35TPwzuW4M4Q4YCvShFZMvbII0B/vH8cr3dQ6j1WHRl4Pds5oWO17D1+6TiwiLf
-         3GbPgalo9CrMsTF5IBiapwxHlV/OhKuIvXFpIr4sSQ6HfUUjxY57XYGXOkIellzaUkFI
-         l502Lkcc1fxb6bQjklSZvLHFXiRfSezhcFg3nnNbPV6TllynDQbbzInvePJT3lK2CP1p
-         b65jCYvei2DIBv90BC84NDlsPVWAJovTmvyLKvAEAu6GgxSbCBpOk3ATAd2nleRcajzI
-         Dp2w==
-X-Forwarded-Encrypted: i=1; AL+hErH3oPIxIXwNi0n22rIcMo7Sy34j/Zbwj23k71ixLBw7TTGTY474VyYsjorU5CSphuA9X90AD9o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEp3j5wFn+GvjjVBL4Vg9KaIEguxI8mMYTwa50NA3S8OUNcrjU6
-	anr4WwlPfrAEXIMRMn/6e0Gl/qz9EHZcVuhC+tJYRbx+z5rq3tAw9R3Ue38jxNvktoTYcafzq5B
-	9+vkH2G/lOGlkUQcI1+LFI/wVWNDW1gU30GvPeZI=
-X-Gm-Gg: AZFdTZcYhbWviMH0dtWgeFtyt/xWLeaPbR6dSaBumRhEcjUUnmXR2g2L9C7JbWgDeNL
-	9JS530rBnaAVMM1/ItPFhXueZjwUharj1BTbHsrJVE6lCihrrEFAsNb/C+MpfPRRc+L5Kx8+jA6
-	dTUknmDK3jJWG3smiihBcy1ZJweS++R8RWZJqrfrkLsg7wu0eyFiojwHhHv4SAOQUwUC0RJocGk
-	UwoBtRtykM7HfGqQ2LW6Xn4biU8ncUl8DSFSNo8lgNZS/vcKw9L6x27GN+x0GRMoqSNsaJtUKsW
-	FfUmTTnYA6eAadQEzbXwjJPv5lkA0rtMLILUgPp+2XYOd5AHhEMsc407WhGInQF6gTBPi5zYzLY
-	HE/OtP/Fln4p6Yy/Cf0mb6nuNisd82tSCtqRp3luj5eWxurw/m9oZOm2IuXzre84FIZZvfOosof
-	32hUh6iryHKf4=
-X-Received: by 2002:a05:7022:b186:10b0:1a4:4194:fc04 with SMTP id
- a92af1059eb24-1c9b96c9116mr499774c88.28.1797905293932; Mon, 21 Dec 2026
- 18:08:13 -0800 (PST)
-Received: from 407408718192 named unknown by gmailapi.google.com with
- HTTPREST; Mon, 21 Dec 2026 18:08:13 -0800
-From: Hanyang Zhou <justiceupholdyqm@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797905325; x=1829441325;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=3NrE94uwXulSiVX+lfIhI5VVEcf/1+uqHE/Hqeg9teA=;
+  b=RWCfvMvThwLB27m9nM9ML4DKUDaBHpju0psLXT5Mj1ebdYmSjf78bIJA
+   u8Grz/Vsgxn0Hpy5CrUBnMeJMeenriZwXC5vBELNayR3xE6czoM+9DXkp
+   LgsA+rBkKJhXqOj9nQmqDcM0vcNpo0q7ykWnf+uMV8i5283OMPi8Ufm94
+   sOjX+hRT1PveJGgEpALM0Y1BxJ2so7Z19LFFaOzUfy9u3v2sxpcf+vG64
+   F3lYZMXOSjmVP069FwiC5QjrCArivvnzQY1TdpGG87HFkWyKGW6ro2lb+
+   OxyXiVRE7din+jup9SJCE5uYebwktAjzsrQcPxXzS3OuZhHQoheNk/J1p
+   A==;
+X-CSE-ConnectionGUID: /E/WMifbSQSC4BdM2Q1wHQ==
+X-CSE-MsgGUID: QxMeYsFDTCatArQFM5RDgg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7016590"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="7016590"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:08:44 -0800
+X-CSE-ConnectionGUID: TUiMeZtNQAO0vdgAi+8DAA==
+X-CSE-MsgGUID: jd14wD/zSUivqFO4pIHTcw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="19000209"
+Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:08:44 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: stable@vger.kernel.org,
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+Subject: [PATCH] drm/xe: Bind prefetched SVM ranges under the range lock
+Date: Mon, 21 Dec 2026 18:08:39 -0800
+Message-Id: <20261222020839.1756597-1-matthew.brost@intel.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,106 +79,225 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 18:08:13 -0800
-X-Gm-Features: Aa3M54pOgisKo6zkZNZA8v62sRLVSARrlQthDtUGByD_KnIY-sY8SR0hGkzgG-w
-Message-ID: <CA+TLk-6xLtn=O2+pTAEgXi4sgYFfnamd0YNdZ4sfHpjO_CgZ6w@mail.gmail.com>
-Subject: [PATCH net v3] cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
-To: netdev@vger.kernel.org
-Cc: Potnuri Bharat Teja <bharat@chelsio.com>, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
+When a prefetch-only VM bind IOCTL downgrades vm->lock to read mode,
+page faults (which also take vm->lock in read mode) can run concurrently
+with the prefetch. The prefetch collects pages for each SVM range under
+range->lock, drops the lock, and then binds the ranges later in the
+IOCTL pipeline from vm_bind_ioctl_ops_execute(). In between, a page
+fault can take range->lock and call xe_svm_range_get_pages() on the
+same range, replacing the range's pages while bind_range_prepare() ->
+xe_pt_prepare_bind() is walking them, resulting in a use-after-free.
+Threading the prefetch widened the window, but the inline prefetch path
+is affected too whenever vm->lock is downgraded.
 
-get_rxnfc() implements ETHTOOL_GRXCLSRLALL by collecting filter
-locations until the caller's array is full.  rule_cnt is the array
-capacity on entry, not the number of filters installed on the port.
+Fix this by binding each range in prefetch_thread_func() via
+xe_vm_range_rebind() while still holding range->lock, waiting for the
+bind to complete before dropping the lock, as the page fault handler
+does. Once all ranges are bound, drop them from the prefetch op so the
+deferred IOCTL bind step skips them. Prefetch workers run on behalf of
+the IOCTL thread, which holds vm->lock in read mode and waits on them
+via flush_work(), so annotate a read acquisition of vm->lock for lockdep
+in the worker.
 
-The old loop incremented index unconditionally and ignored every error
-from cxgb4_ntuple_get_filter().  Past the end of the filter table the
-helper returns -ERANGE, count never grows, and the loop keeps running
-with RTNL held.  The command is available to unprivileged users, so a
-caller that passes a rule_cnt larger than the port's filter count can
-stall the kernel on a cxgb4 port.
+Also add a lockdep assertion to the SVM range bind / unbind prepare
+paths in xe_pt.c requiring either vm->lock in write mode or the range
+lock, to catch this class of bug.
 
-adap->ethtool_filters is also dereferenced without a check.  It stays
-NULL when init_one() takes the fw_attach_fail path, when tid_init()
-fails, or when cxgb4_init_ethtool_filters() fails, while the port
-netdevs remain registered.  A plain "ethtool -n ethX" from an
-unprivileged user then oopses on ETHTOOL_GRXCLSRLCNT or
-ETHTOOL_GRXCLSRLALL.
-
-Walk the filter table once, bounded by nentries.  Skip empty slots
-(-ENOENT) and propagate any other error.  Return -EAGAIN up front while
-CXGB4_FULL_INIT_DONE is clear, as the set and delete paths already do,
-so a device that is going down does not report an empty list as
-complete.  Return -EMSGSIZE when the caller's buffer is too small, so a
-truncated list is not reported as complete either.  Do not dereference
-a filter table that failed to initialize.
-
-Fixes: 27ee29936443 ("cxgb4: add support to fetch ethtool n-tuple filters")
+Fixes: 53e76bde11df ("drm/xe: Allow prefetch-only VM bind IOCTLs to use VM read lock")
+Fixes: 65d3bfa42c14 ("drm/xe: Thread prefetch of SVM ranges")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hanyang Zhou <justiceupholdyqm@gmail.com>
-
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 ---
-v3:
- - return -EAGAIN up front while CXGB4_FULL_INIT_DONE is clear, so a
-   device that is going down cannot report an empty list as complete
- - describe the unprivileged NULL pointer dereference in the message
- - correct the testing note; the subject now covers both fixes
+ drivers/gpu/drm/xe/xe_pt.c | 15 +++++++
+ drivers/gpu/drm/xe/xe_vm.c | 87 +++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 101 insertions(+), 1 deletion(-)
 
-v2:
- - propagate errors other than -ENOENT instead of ignoring them
- - return -EMSGSIZE when the caller's buffer is too small
- - align From and Signed-off-by on the sending identity
-
-Correction to the v1 note: the hunk context only exists after
-8d90593fd539 (ETHTOOL_GRXFH moved to cxgb4_get_rxfh_fields()) and
-ceec168d03db (ETHTOOL_GRXRINGS moved to get_rx_ring_count()), so this
-diff does not apply to v5.15; stable backports will need a rebased
-version.  v3 was checked with patch --dry-run against the
-cxgb4_ethtool.c from net at 3caa9b7e43fc (2026-12-14), and was not
-built here.  No cxgb4 hardware is available, so the hang and the oops
-are verified by code inspection only.
-
- drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-index c72c0bcd45c80..320f791292534 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-@@ -1801,19 +1801,31 @@
-
- 	switch (info->cmd) {
- 	case ETHTOOL_GRXCLSRLCNT:
-+		if (!adap->ethtool_filters)
-+			return -EOPNOTSUPP;
- 		info->rule_cnt =
- 		       adap->ethtool_filters->port[pi->port_id].in_use;
+diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
+index 76066cb22fc8..6df3c8a7d4ca 100644
+--- a/drivers/gpu/drm/xe/xe_pt.c
++++ b/drivers/gpu/drm/xe/xe_pt.c
+@@ -2215,6 +2215,18 @@ static int bind_op_prepare(struct xe_vm *vm, struct xe_tile *tile,
+ 	return err;
+ }
+ 
++/*
++ * SVM range pages can be changed by any thread holding the range lock (e.g. a
++ * page fault calling get_pages), so the range must be stable via either
++ * vm->lock in write mode or the range lock.
++ */
++static void xe_pt_assert_range_stable(struct xe_vm *vm,
++				      struct xe_svm_range *range)
++{
++	lockdep_assert(lockdep_is_held_type(&vm->lock, 0) ||
++		       lockdep_is_held(&range->lock));
++}
++
+ static int bind_range_prepare(struct xe_vm *vm, struct xe_tile *tile,
+ 			      struct xe_vm_pgtable_update_ops *pt_update_ops,
+ 			      struct xe_vma *vma, struct xe_svm_range *range)
+@@ -2223,6 +2235,7 @@ static int bind_range_prepare(struct xe_vm *vm, struct xe_tile *tile,
+ 		to_current_pt_op(pt_update_ops);
+ 	int err;
+ 
++	xe_pt_assert_range_stable(vm, range);
+ 	xe_tile_assert(tile, xe_vma_is_cpu_addr_mirror(vma));
+ 
+ 	vm_dbg(&xe_vma_vm(vma)->xe->drm,
+@@ -2345,6 +2358,8 @@ static int unbind_range_prepare(struct xe_vm *vm,
+ 	struct xe_vm_pgtable_update_op *pt_op =
+ 		to_current_pt_op(pt_update_ops);
+ 
++	xe_pt_assert_range_stable(vm, range);
++
+ 	if (!(range->tile_present & BIT(tile->id)))
  		return 0;
- 	case ETHTOOL_GRXCLSRULE:
- 		return cxgb4_ntuple_get_filter(dev, info, info->fs.location);
- 	case ETHTOOL_GRXCLSRLALL:
-+		if (!(adap->flags & CXGB4_FULL_INIT_DONE))
-+			return -EAGAIN;
-+		if (!adap->ethtool_filters)
-+			return -EOPNOTSUPP;
- 		info->data = adap->ethtool_filters->nentries;
--		while (count < info->rule_cnt) {
-+		if (adap->ethtool_filters->port[pi->port_id].in_use >
-+		    info->rule_cnt)
-+			return -EMSGSIZE;
-+		for (index = 0; index < adap->ethtool_filters->nentries &&
-+		     count < info->rule_cnt; index++) {
- 			ret = cxgb4_ntuple_get_filter(dev, info, index);
- 			if (!ret)
- 				rules[count++] = index;
--			index++;
-+			else if (ret != -ENOENT)
-+				return ret;
- 		}
-+		info->rule_cnt = count;
- 		return 0;
+ 
+diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
+index 489fc951a81a..376ccbf8d086 100644
+--- a/drivers/gpu/drm/xe/xe_vm.c
++++ b/drivers/gpu/drm/xe/xe_vm.c
+@@ -3269,9 +3269,47 @@ struct prefetch_thread {
+ 	struct xe_vma *vma;
+ 	struct xe_svm_range *svm_range;
+ 	struct drm_pagemap *dpagemap;
++	u8 tile_mask;
++	bool bind;
+ 	int err;
+ };
+ 
++static int prefetch_range_bind(struct xe_vm *vm, struct xe_vma *vma,
++			       struct xe_svm_range *svm_range, u8 tile_mask)
++{
++	struct xe_validation_ctx vctx;
++	struct drm_exec exec;
++	struct dma_fence *fence;
++	int err = 0;
++
++	lockdep_assert_held(&svm_range->lock);
++
++	xe_validation_guard(&vctx, &vm->xe->val, &exec, (struct xe_val_flags) {}, err) {
++		err = xe_vm_drm_exec_lock(vm, &exec);
++		drm_exec_retry_on_contention(&exec);
++		if (err)
++			break;
++
++		xe_vm_set_validation_exec(vm, &exec);
++		fence = xe_vm_range_rebind(vm, vma, svm_range, tile_mask);
++		xe_vm_set_validation_exec(vm, NULL);
++		if (IS_ERR(fence)) {
++			drm_exec_retry_on_contention(&exec);
++			err = PTR_ERR(fence);
++			xe_validation_retry_on_oom(&vctx, &err);
++			break;
++		}
++	}
++	if (err)
++		return err;
++
++	/* Wait under the range lock so the pages can't change underneath us */
++	dma_fence_wait(fence, false);
++	dma_fence_put(fence);
++
++	return 0;
++}
++
+ static void prefetch_thread_func(struct prefetch_thread *thread)
+ {
+ 	struct xe_vma *vma = thread->vma;
+@@ -3322,14 +3360,39 @@ static void prefetch_thread_func(struct prefetch_thread *thread)
+ 		return;
  	}
+ 	xe_svm_range_debug(svm_range, "PREFETCH - RANGE GET PAGES DONE");
++
++	if (!thread->bind)
++		return;
++
++	err = prefetch_range_bind(vm, vma, svm_range, thread->tile_mask);
++	if (err) {
++		drm_dbg(&vm->xe->drm, "Bind failed, asid=%u, gpusvm=%p, errno=%pe\n",
++			vm->usm.asid, &vm->svm.gpusvm, ERR_PTR(err));
++		/*
++		 * Don't tell user space to retry, rather let page faults fixup
++		 * the pages.
++		 */
++		if (err == -EAGAIN)
++			err = -ENODATA;
++		thread->err = err;
++		return;
++	}
++	xe_svm_range_debug(svm_range, "PREFETCH - RANGE BIND DONE");
+ }
+ 
+ static void prefetch_work_func(struct work_struct *w)
+ {
+ 	struct prefetch_thread *thread =
+ 		container_of(w, struct prefetch_thread, work);
++	struct xe_vm *vm __maybe_unused = xe_vma_vm(thread->vma);
+ 
++	/*
++	 * The IOCTL thread holds vm->lock in read mode on our behalf and waits
++	 * for this work via flush_work(), annotate this for lockdep.
++	 */
++	rwsem_acquire_read(&vm->lock.dep_map, 0, 1, _THIS_IP_);
+ 	prefetch_thread_func(thread);
++	rwsem_release(&vm->lock.dep_map, _THIS_IP_);
+ }
+ 
+ static int prefetch_ranges(struct xe_vm *vm, struct xe_vma_ops *vops,
+@@ -3343,11 +3406,18 @@ static int prefetch_ranges(struct xe_vm *vm, struct xe_vma_ops *vops,
+ 	struct prefetch_thread stack_thread, *thread, *prefetches;
+ 	unsigned long i;
+ 	int err = 0, idx = 0;
+-	bool skip_threads;
++	bool skip_threads, bind;
+ 
+ 	if (!xe_vma_is_cpu_addr_mirror(vma))
+ 		return 0;
+ 
++	/*
++	 * If vm->lock is held in read mode, page faults can race with us and
++	 * call get_pages on the same ranges, so the bind must be done under
++	 * the range lock rather than later in the pipeline.
++	 */
++	bind = vops->flags & XE_VMA_OPS_FLAG_DOWNGRADE_LOCK;
++
+ 	ctx.read_only = xe_vma_read_only(vma);
+ 	ctx.devmem_possible = devmem_possible;
+ 	ctx.check_pages_threshold = devmem_possible ? SZ_64K : 0;
+@@ -3378,6 +3448,8 @@ static int prefetch_ranges(struct xe_vm *vm, struct xe_vma_ops *vops,
+ 		thread->vma = vma;
+ 		thread->svm_range = svm_range;
+ 		thread->dpagemap = dpagemap;
++		thread->tile_mask = op->tile_mask;
++		thread->bind = bind;
+ 		thread->err = 0;
+ 
+ 		if (skip_threads) {
+@@ -3400,6 +3472,19 @@ static int prefetch_ranges(struct xe_vm *vm, struct xe_vma_ops *vops,
+ 		kvfree(prefetches);
+ 	}
+ 
++	/*
++	 * Ranges are bound, drop them and their PT op accounting so the IOCTL
++	 * bind step skips them. If no PT ops remain, ops_execute() returns
++	 * -ENODATA and the IOCTL signals syncs via vm_bind_ioctl_signal_fences(),
++	 * preserving in-fence and bind queue ordering.
++	 */
++	if (!err && bind) {
++		xe_vma_ops_incr_pt_update_ops(vops, op->tile_mask,
++					      -(int)op->prefetch_range.ranges_count);
++		xe_vma_svm_prefetch_ranges_fini(op);
++		op->prefetch_range.ranges_count = 0;
++	}
++
+ 	return err;
+ }
+ 
+-- 
+2.34.1
+
