@@ -1,93 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797970818;
-	b=a9Gh/xQe7E+49sFTILOeAhXCIETOnIuo7LOedqi0z+iL+fiayRL4TQK4N8YGveCm1qde
-	 Xw9mWULpPmNzfsA+NyrHKjOZQX+KHXOHrazjkLjww7XKllKqDHCAIh3tVP3fNiaft0Bve
-	 V0KwMZMAYoKAzvRyrLmiPiRq+JL/eOQlS4gdU1z//DdBvyMpj+RD/5QiWTGM50iyPhFb/
-	 mCeU+yfMGTolnxr+5p2vK30W/M4Mhv0lJZj2njHCZeiWocKufQDi8gL0PeXNxSm4/HrQG
-	 bjAWpdtz8MZtMj90lsBVohhQslkoAnhPjQXmImNYLi5aL0zhwfqXNIUzFmidtGLryag==
+	t=1797970819;
+	b=jubVnf1cef/16NWXKRO2Poe6zAegOyz1eCpxOINahLNGUjJm6PQ/tJJc/6LUOzY2vKtn
+	 wseWSXXMJcvh6xv5+RH8wfWA2uEvXjkkHcxZNM1SZv585Y0s4jEeifWsGCXq3+a52pzxM
+	 VB50li7XRv31GiFAPpxJvJcWdqR1iX2OnWx5UajhFc+J5bRfXLhzQt+LGotgprJgNqhgk
+	 rpT9M74lVAVIIvJH0jINGvi8tf+VPAlCZ3CV8puTzGbBxKj1DVl/MxmTO15xMEIjFNmrM
+	 TPjWbm8jePOuqBWv8nlMMIZd+sga13YQmrolhGemSIsRE7bLCLPwh6o/b7JXcuDneAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797970818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797970819;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=dsbUoXT4/VZofOycNbryrPndF1/BBwjIQQmsTIJppNk=;
-	b=vAcRRkQjSCJ6IujiIFSdhm8V6cf3w5Sa9kHMC2HbwT85pPsFyVOr708L0K+DYrQNWEuV
-	 FnmORgU4ikHFxqNcWDcjbq6Y64JlPPd8Lq3XyzlFR+NA1yQ+2b2h0ZyJCUZegnK/jvzLG
-	 YCYQ64lw5BJtHFkBH0q3U47cOylyw90qOofQDRMG2Ey1ts3v/H0BwlAizxlRUxhb6prpG
-	 L7E5MYhreuqEVuJAAsHRbYjIfjWvp5NpiCcsUugX6MbyJptKIQcMZ2YJSZskbwZAVs5Jl
-	 BRUjwq7nZc/XOfXkzbjXWSCWlQGhUUWzwEvZiEdq+cI/CMQFInfJJlfuGQipUjpadtg==
+	bh=Ux8Xq4DT4rswgop3pHVErjQ8Bb/hsBTjE5pXwK6FgaI=;
+	b=UxgL91z/SngkF15OlIZnyaU7yuy2xD6q3a45gjdeGc12Fgr+Cr+TRVXVdq0NXyGHIjwl
+	 TnKS1CJwR0pzeF/AaH3cJT+UTHVFyec/626UMQ7blIWkqg3ulPKHeGQNZhCpeG5w1Jy2k
+	 o8uJxmZPN6INmkOt/oTIeEghIj07bM7SYY2IxjYrYK9xcCQGfjP1s+hpFTLDy2Z/GejGA
+	 ywrDcWznaKhhSgL53wEeuNNo1uMUUkoUFjMmtndPkOvnLK+YgC66hRHu08JQnJ86QdZP+
+	 IJZeRZj21DFeHeVKNp1PvIwBUtZUNmXBjxiqhDIxEaNE6i2xONqv1ladKirN/aJ2Ukw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RjErotIB;
-	arc=none smtp.remote-ip=209.85.128.178
-Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WPXwjgZg;
+	arc=none smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1590F606A31A
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 20:20:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1590F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C67B606A31A
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 20:20:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C67B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RjErotIB
-Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b90fc39805so11816657b3.1
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 12:20:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WPXwjgZg
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b90fc39805so11816857b3.1
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 12:20:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797970816; x=1798575616; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797970818; x=1798575618; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dsbUoXT4/VZofOycNbryrPndF1/BBwjIQQmsTIJppNk=;
-        b=RjErotIBk2ApD/A6mjkp4HHpfaT9jLMBUC+FEE9ZzEC+ez9VXIl5KK5ONOTnn1mQUv
-         2dNgh14yKO5MwgQ/O2C4tFyyUPb2f+pg8XbWp+4FX/ms9XcHHt9wKf8tEQ82O1Wzmuf5
-         zTCq+DUk93Ti1DKe8rJw9coTAsiGrZ0uO2PgkwxqmPoBN3Bxh0OF/F0Y1qMeWjx8pzk6
-         Eqvy9cNDZ2iNuf5deo82xvHkv8E/EWRYq0KPH8pi1QJxet63MYd5dVFyWa4YpL2EpDnw
-         JdoW5JkyMbk6n7nz22n+aK206MsbYKJdYqSnE3u845w/rfmoXjLs3KeT9/GmEXPhLIfj
-         qCJw==
+        bh=Ux8Xq4DT4rswgop3pHVErjQ8Bb/hsBTjE5pXwK6FgaI=;
+        b=WPXwjgZgtUJpbOGWkUD9t+x2IIgi8vHe4nEDZ/4lXySlS2P3s5DGWI2aSq+CwToUlM
+         5+6Fds3LVoi0EYF2C8q1ZWtrlgXbP3VTj1C9oaiwLiK/6qr29Psu26eFYANnY07DQYVC
+         UE6PWFodBfTSeYI72RGkY46lv+W9O23zorcR9VsaMLG4kvXh7i+Okd43PSRe5d0ENc3c
+         XpAyEwl6vS0E5PJkevfk//8fMr1kPv8GzqpZWhpc/C45eyNr2Q2EXh2WqyDKqJoU0uC1
+         JKVeuaswUPzPkioYbJcGXhDpJn+mzsXCtEPOpADM7XiM+jPWRG6yO/5ngHTqn8rcANu6
+         +UOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797970816; x=1798575616;
+        d=1e100.net; s=20260707; t=1797970818; x=1798575618;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dsbUoXT4/VZofOycNbryrPndF1/BBwjIQQmsTIJppNk=;
-        b=IM7SbnMb+6WRH1DdPKZc3yNYfhbr8johY2DTwkB2wlP+g8q8SnAh4/pA0dUT5aVzNR
-         PrE2PAaPD0CZAyjPY4anPZMcx5nlv/wST9PCFc0GOVdO2wJvMpDsnYOkjuge5AynDZ5U
-         a4rzPLoECIffTKtNzTV8wcMoqTafO1I3pi4hPmEr5ePWPyC2ZNhQ++0bTzHv/Jttqqv8
-         v2SZcJuFBir6huaQ1iQUyBUYHYYV9Uj2PCC9t8ehrPQGobCKFVWleI9LxjVsycuiDQEE
-         xRiyjNkI0c0jPZU2Z+WyYGnfIVCFqkGXuZQ/ZdDagBLO5wNAUMXcDKoux7FAeUKD+Xdp
-         +94Q==
-X-Forwarded-Encrypted: i=1; AL+hErG/vjGWt1pPvq8wPvd+x880Aqp4uUZJlSDkTS7nBIJkIqFlObF2qfxirBWtl7czFmx59ifTDTE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEM5WeZpeYpjTnW/U4ufOr5A0PoNHgzEzto6gakF5/ZP0gQp3aJ
-	Dudwov6ic+1ymDR5yJzgG6WZeKEHPpSEcNPktYe+29JSISPT6V9XY3S9
-X-Gm-Gg: AZFdTZfImgoB9nH4DqgCqBVTaeincKqzqgV8hiNCIaEgCh6BGC7YBgXvBUrWeS1LrCX
-	UGdemJHAB8XLjL8w74ddCin9D6+8SVTw5KciVghyEf0On8bKuChnLzIyg11u0jlj0Q30l/44SFE
-	G24UzZq+PmXDUvC/OIJr7O0H7DzkxfBj3by3hQ4epAg68EuKLXDNRnXTNoS21t7eJrgW+NolEz0
-	k/sJZodvRicXVmrx1NKdQHk/dBWA7vMaO+JHNVqP7wkMLWXgDMeYsOjxSMcAt4GAjXAQ0nsVuo/
-	ezVXwxaRVJcVC7OoPEV4rjU2oJHSDmQMTLIqEjBsjscAGSxyf8T8S8edDh4QmL+xUhNA7gbnnxK
-	ry6fIOxKBSy1CrThxzKaeYFVA6M8Kc+TA2Q9PFnmCR7h2dbkb7oxE121TSLE+deAD5v2Y9oSnaE
-	RfHdDCqLpPz9/oORkBBKLcn2Xup/h+GUUu8MRjy2Rh5ZPu3bloC//1Qwk0zWXrO4T4RdPL1faUU
-	gC5CO94gnRePCrrgz0ukIttO/ODUtZMh4PSXw1EVAipd552MLSw+9IuK2fR+5f0ULIN0NjBS+Mb
-	y8q2x45fLtsHju/2aDYxqGLolT7/ZEoCJVYc5Gd963E+zevQW5eyW2Ng+U195ojoQt6VcC9K7v/
-	sTzp+uoLbsuw7uS6PEA+8TLLb/mXS58j+uehShREUx49DGMgTu9rYo5SAp3LhSKc=
-X-Received: by 2002:a05:690e:11c3:b0:67d:bbf9:11f9 with SMTP id 956f58d0204a3-6820eb5ecfcmr1223812d50.41.1797970816116;
-        Tue, 22 Dec 2026 12:20:16 -0800 (PST)
+        bh=Ux8Xq4DT4rswgop3pHVErjQ8Bb/hsBTjE5pXwK6FgaI=;
+        b=sHGer6iO4Y0d5QCHyOMw7q9kLP/294BzbEPZQk+9nNVz38X6Nf4PwOS8v8dzGMTP3V
+         +shMPdvYFA1w933c9eSyHi2DAq8tMEf8JfD59M6Kz2Lc75QkhryeDy2g3JiutZQSzrhS
+         Sq1xY3suF46idrrbuILuqhJ40HZKri19IZdK5ulD/cjNYRlrqe3ZWrbXoxfa9oeiH3dT
+         gqgHiv/t9sfKRnEAkHuLlDG9bAf3cm8UXj/+Vd6xyI/6PujPIPl2roPh3doSC22FB1N4
+         aHjzeqHANC3R7gZiEaLp6xHJs1sO3UKd7fXnSJtopr1qnT6rGjjQy6Y0/LA5G0tIU9Zm
+         vWvg==
+X-Forwarded-Encrypted: i=1; AL+hErGy/7owmc9dPp8CGlqzPMS1Vb0T9nMytjl9Mr5+U38dWR7PQ2tGQvnQaAQrex01O4NGfqyY9p0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFq2JWrULIUINuba9JQFCCdnnqqyf7/+IDU1Ab00TnHpOIusn+7
+	ka4ykZbpo27s2c5ytptXcr/2moVH4c6ThJhSYuV9+gncarpGQOVS+31a
+X-Gm-Gg: AZFdTZfrSKRiYL7LLJd5PaHUdUOrngrbBTozM//B9/+Argj4goyBtDb/M2XaDTC/Jaa
+	VXSoDhYFZDfrogjkXEq0E3LgO83lB2WZhNntrij6qsgUDzdNBeN5OiNTeLZoqQn0xKa1jkjSGh7
+	KipZf77j0+IZYipH9SpbMguTJ3pDTq04nmPdXJP8Mski1xpKWvIDwOv0FF7JBFHheLQSBFBf6zY
+	XjbhQ10c7HnRBMfulejbZT6JWsh43RtlKdw6/QocXYthrAZU6zefPvu/Jo1qtC22GUees9BomhV
+	m5RwYuRHBu1nsv80Qoy7eYKL4YKkC8ficeAtwmgqx/n5NAjUvgZXwxuxUSZ0HXfUwCTbhcO6+9R
+	tN7+3Nd4w6h7IQI92ZhM4bMOHIAqs70fhkt6njMKlRl/rWFtgO7F7NTGK4w32Zvfed/VM+4qTLm
+	B8N2i64084nGAKtDiAefcgwyh1Lr8OVN0bQW4ueO6jLQRepIbbPu0gPrZ5AiEhqz9Q7vgz/FkG/
+	Kf1tz7OR3av4YrvMaW9LY2S59H6NQ5JUWu9rRDl355qxBLf2rIypd6n3i6PYKu14YlQulCCPZbM
+	UJq+YzDfBLxro/5kWtUZd/Dkgh84rxJgFWsx6C72FAfDhzNHh97/JleWGbLQpUMd7UXyttIx9pZ
+	VEkcLi2sOvAFOaqJuYLNpP2xaTduQ6thm64O+zqBklunPTEHZvfqKb1xkC6EywFhcvqzSKMsmVk
+	4gZu/QIXIe
+X-Received: by 2002:a05:690c:81:b0:8b4:ecc0:2fd with SMTP id 00721157ae682-8b91936b90dmr12395687b3.31.1797970817648;
+        Tue, 22 Dec 2026 12:20:17 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d941910esm4545881d50.2.2026.12.22.12.20.15
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b90da294d6sm23019467b3.18.2026.12.22.12.20.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:20:15 -0800 (PST)
+        Tue, 22 Dec 2026 12:20:17 -0800 (PST)
 Received: from [10.0.0.45] (wg-ocga2026 [203.0.113.45])
 	by framework [203.0.113.13] (msmtpd) with ESMTP;
-	Tue, 22 Dec 2026 15:20:14 -0500
+	Tue, 22 Dec 2026 15:20:16 -0500
 From: Matt Turner <mattst88@gmail.com>
-Date: Tue, 22 Dec 2026 15:20:12 -0500
-Subject: [PATCH 1/5] drm/radeon: use the PCI bus address of BAR 0 as the
- VRAM base
+Date: Tue, 22 Dec 2026 15:20:13 -0500
+Subject: [PATCH 2/5] drm/radeon: byte-swap the CP read pointer writeback on
+ big-endian
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,7 +100,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-b4-radeon-fixes-v1-1-874970a1e56d@gmail.com>
+Message-Id: <20261222-b4-radeon-fixes-v1-2-874970a1e56d@gmail.com>
 References: <20261222-b4-radeon-fixes-v1-0-874970a1e56d@gmail.com>
 In-Reply-To: <20261222-b4-radeon-fixes-v1-0-874970a1e56d@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>, 
@@ -111,75 +112,88 @@ Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2732; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=ojKf6aVMXKXylIxvyVWWf45DB9HH1FS8DiVUItDs4S8=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1btfs8lzPedaiYlK4+LEp99QUpFd/0tyulbrMIbzj1
- amH1pGzOiayMIhxMViKKbLErVdkmdW2Y6nPaelfMHNYmUCGSIs0MAABCwNfbmJeqZGOkZ6ptqGe
- IZChY8TAxSkAU325g+F/0LGUlGsbNGruRYtOdDt69OYErnK5bSsP/3mhstBoRwBPEiPDjbaPh7Z
- PnPryQx2L69vPgazbTP+ZFsjYTHBhbvr7aw07KwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2978; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=MKmVolSCt1CQkPyes04JusFe86dLlU3ScObV3+l/VAQ=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1btfYT1vSZ6L0SenBpddZGxSayl6dcRPOn+GVZ3XVt
+ JRZ7p1sx0QWBjEuBksxRZa49Yoss9p2LPU5Lf0LZg4rE8gQaZEGBiBgYeDLTcwrNdIx0jPVNtQz
+ BDJ0jBi4OAVgqs8sY/gr++Vj66/PjG+Dyu8pnnKamWQc1+fLcGtnXJVDd5cvN0cTwz9dcfc4JZ3
+ yLYyl16IX+lr87L9vXSTCzju32Lfv+2v7BHYA
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-r100_mc_init() and r300_mc_init() put VRAM in the GPU's address space
-at rdev->mc.aper_base, which is pci_resource_start(), a CPU physical
-address, not a PCI bus address. On parisc the two differ: the host
-bridge maps 32-bit PCI memory at 0xffffffff00000000 ("F-extension"),
-so on a C8000 a Radeon 9100 whose BAR 0 is at bus address 0xa0000000
-gets
+The CP on r600 through CIK writes its read pointer to the writeback
+buffer in little-endian: CP_RB*_RPTR_ADDR is programmed without
+RB_RPTR_SWAP. r600_gfx_get_rptr(), cayman_gfx_get_rptr() and
+cik_gfx_get_rptr() read it without le32_to_cpu(), so on a big-endian
+host a read pointer of 0x60 comes back as 0x60000000, which
+radeon_ring_free_size() treats as 0 once it masks the free count.
+The ring's free space is then computed from the wrong read pointer,
+and radeon_ring_alloc() can wait for space that is already free or
+hand out space the CP has not read yet.
 
-  radeon 0000:40:02.0: VRAM: 128M 0xFFFFFFFFA0000000 - 0xFFFFFFFFA7FFFFFF
-  radeon 0000:40:02.0: GTT: 512M 0xFFFFFFFF80000000 - 0xFFFFFFFF9FFFFFFF
+The generic function these replaced had the le32_to_cpu(); restore it.
+The DMA rings are not affected: they enable
+DMA_RPTR_WRITEBACK_SWAP_ENABLE on big-endian.
 
-MC_FB_LOCATION and the CP only take the low 32 bits, which hides this
-until an address is packed with other fields. r100_copy_blit() builds
-its pitch/offset dwords as (pitch << 22) | (offset >> 10), so bits
-22-31 of every source and destination dword are set: the pitch field
-reads 0xff (16320 bytes) and bits 30-31 select macro- and micro-tiling
-(RADEON_DST_TILE_BOTH). radeon test=1 fails on the first buffer with
-"Incorrect GTT->VRAM copy 0", and the data comes back interleaved in
-16-byte units across 256-byte rows, in both copy directions.
+The same commit also dropped the swaps for the CIK compute rings, with
+a comment asking whether they are needed. I left those alone because I
+have no CIK card to test.
 
-Use pci_bus_address() instead. aper_base remains the CPU address,
-which is what the ioremap and fbdev users of it want.
+Seen on an RV730 in an HP C8000 (parisc), loaded with radeon.agpmode=-1
+so that writeback is enabled, where debugfs radeon_ring_gfx showed
+"rptr: 0x60000000". PCIe cards on big-endian hosts hit this by default.
 
-Fixes: d594e46ace22 ("drm/radeon/kms: simplify memory controller setup V2")
+Fixes: ea31bf697d27 ("drm/radeon: remove generic rptr/wptr functions (v2)")
 Cc: stable@vger.kernel.org
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
-Tested with radeon test=1 gartsize=256 on a Radeon 7500 (R100) and a
-Radeon 9100 (R200) in a C8000. The r300_mc_init() hunk is build-tested
-only.
+Tested on the RV730. The SI and CIK paths (cayman_gfx_get_rptr() on SI,
+cik_gfx_get_rptr()) are build-tested only.
 ---
- drivers/gpu/drm/radeon/r100.c | 2 +-
- drivers/gpu/drm/radeon/r300.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/radeon/cik.c  | 2 +-
+ drivers/gpu/drm/radeon/ni.c   | 2 +-
+ drivers/gpu/drm/radeon/r600.c | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/radeon/r100.c b/drivers/gpu/drm/radeon/r100.c
-index 533215d6e9cb..7febfe689868 100644
---- a/drivers/gpu/drm/radeon/r100.c
-+++ b/drivers/gpu/drm/radeon/r100.c
-@@ -2864,7 +2864,7 @@ static void r100_mc_init(struct radeon_device *rdev)
+diff --git a/drivers/gpu/drm/radeon/cik.c b/drivers/gpu/drm/radeon/cik.c
+index a13635443833..4e0c0741b828 100644
+--- a/drivers/gpu/drm/radeon/cik.c
++++ b/drivers/gpu/drm/radeon/cik.c
+@@ -4116,7 +4116,7 @@ u32 cik_gfx_get_rptr(struct radeon_device *rdev,
+ 	u32 rptr;
  
- 	r100_vram_get_type(rdev);
- 	r100_vram_init_sizes(rdev);
--	base = rdev->mc.aper_base;
-+	base = pci_bus_address(rdev->pdev, 0);
- 	if (rdev->flags & RADEON_IS_IGP)
- 		base = (RREG32(RADEON_NB_TOM) & 0xffff) << 16;
- 	radeon_vram_location(rdev, &rdev->mc, base);
-diff --git a/drivers/gpu/drm/radeon/r300.c b/drivers/gpu/drm/radeon/r300.c
-index 60a784769120..c7144f537451 100644
---- a/drivers/gpu/drm/radeon/r300.c
-+++ b/drivers/gpu/drm/radeon/r300.c
-@@ -488,7 +488,7 @@ void r300_mc_init(struct radeon_device *rdev)
- 	default:  rdev->mc.vram_width = 128; break;
- 	}
- 	r100_vram_init_sizes(rdev);
--	base = rdev->mc.aper_base;
-+	base = pci_bus_address(rdev->pdev, 0);
- 	if (rdev->flags & RADEON_IS_IGP)
- 		base = (RREG32(RADEON_NB_TOM) & 0xffff) << 16;
- 	radeon_vram_location(rdev, &rdev->mc, base);
+ 	if (rdev->wb.enabled)
+-		rptr = rdev->wb.wb[ring->rptr_offs/4];
++		rptr = le32_to_cpu(rdev->wb.wb[ring->rptr_offs/4]);
+ 	else
+ 		rptr = RREG32(CP_RB0_RPTR);
+ 
+diff --git a/drivers/gpu/drm/radeon/ni.c b/drivers/gpu/drm/radeon/ni.c
+index 3890911fe693..126a177210da 100644
+--- a/drivers/gpu/drm/radeon/ni.c
++++ b/drivers/gpu/drm/radeon/ni.c
+@@ -1451,7 +1451,7 @@ u32 cayman_gfx_get_rptr(struct radeon_device *rdev,
+ 	u32 rptr;
+ 
+ 	if (rdev->wb.enabled)
+-		rptr = rdev->wb.wb[ring->rptr_offs/4];
++		rptr = le32_to_cpu(rdev->wb.wb[ring->rptr_offs/4]);
+ 	else {
+ 		if (ring->idx == RADEON_RING_TYPE_GFX_INDEX)
+ 			rptr = RREG32(CP_RB0_RPTR);
+diff --git a/drivers/gpu/drm/radeon/r600.c b/drivers/gpu/drm/radeon/r600.c
+index 8b62f7faa5b9..5ff6dd935edf 100644
+--- a/drivers/gpu/drm/radeon/r600.c
++++ b/drivers/gpu/drm/radeon/r600.c
+@@ -2621,7 +2621,7 @@ u32 r600_gfx_get_rptr(struct radeon_device *rdev,
+ 	u32 rptr;
+ 
+ 	if (rdev->wb.enabled)
+-		rptr = rdev->wb.wb[ring->rptr_offs/4];
++		rptr = le32_to_cpu(rdev->wb.wb[ring->rptr_offs/4]);
+ 	else
+ 		rptr = RREG32(R600_CP_RB_RPTR);
+ 
 
 -- 
 2.56.1
