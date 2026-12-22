@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797928825;
-	b=r5CsnvU0I9bSAzjYD/b0W3F+ADipHeWh3G68TpUIK16mymr2ayP/zDnj6zhnny4o6dZh
-	 r5UZ+ky8RZqw3DKeNlDcWlMLFfhrTQlB8Tv/73WcRbw0GhNSMrUUb320qpQTRfvYOZQb9
-	 xe32vwxYfwl3L3sqch5xGnUjNGVq1Zdwfs9Rw1WoirMvZv7YcqCetfSrojcoWNjF0EYNM
-	 dOmmta/2NcALm0TWhbLeol6zB63dRTS+1V2SGP7eCbNnznw9i4Pp1Ceodl/tuZnOVZxCZ
-	 FZh7n5Cguz2aBDWMheTkIhH3AIZ5wU5VWmy4KLr6lx2hrWeCNczVLlKYC9yqwJqU9Pg==
+	t=1797928824;
+	b=v1XbuTSoNfVc6J0NUrueiXms9AGLwR2k4n9XTbJIjwsFbXoONDuav/QoxJ+m6pSR8TOo
+	 9JZQ4J2M/T9vMu9DAsHQd0AltWyAPutYFv8IPf+Bl4E401z0R92xkSs4Cn5TJxPgnVEQ2
+	 WLg1JSF+GCJOwKBGboYhhoV9AH8XCg2dGxgOBiyEiLO2xbyQ5xTo5jc5nIgUycknkE2jY
+	 JjvTITM3Fw2RRT37EyP66nrUD6L/2anE/dA6MAN8M+ELMa565j506feHXjtta4+M9ERrL
+	 fjCdua3kkwiqxTa+/dPwR6hXDuAh1jVsdGYu9nlIfaIXagRvRBVc+iRHeP9xqj5hkfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928825;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928824;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=WuQ2CRgXNhXMDKYSii+GBouamtiBZ7xz9nPWMiXvC68=;
-	b=woHRTo/Jhhq3k+GICMk77JLCHwzyU42B6QoYAZzNPmYmFnfA59VxUvgHckKukZOTo2LU
-	 xqVJeaSU22eHkTcaH/bh7/hHRk+7WU22oGuT2uhvTK36Cnn00uqVKgrMIHnCfkUxvA79Z
-	 HePu1Mj+6QuvAfLykZcC5et4waRA2L+y1dW0SG2PAddJRh0bxtjIfPP6bN4iy2jH0uFCF
-	 Wi+madm7VGFUhMkA5Z62UiF+ZiipjsRHnq+9W3L1paqKxeeOIl+ArCTD2fOUoOxWM5mLe
-	 9K1QoNqlPl8qFHolHqU99I+JsGLwxLn7JU/bIewRzommSS04rvWH2vFp+JjK0ZBFBaw==
+	bh=FSIk+mht/Gn8h2V/IJLn/CKzJLJvPyHcLtFgiIzvbhc=;
+	b=B3PvGpPY4vDYK9AB+NN/1MiBRf2cbbGHCbTeZbG6LfyGOBOZeuwmqgkJ45zukTzz+jou
+	 XJy4rBi5GgbCEN3rUKiNksr+ULX+jR/bOhZ3WSl6rC0HxddHkk+zrELioMuECq4OTrWv8
+	 rXxVFcJBRDO8kYIy0L9Pgw3XmiFs3uULjsqeWSpoNaZ7e8ftM5Ggv3Vp/179GGdNiA+v1
+	 NQMm4uyiROZIYKA5o594VdTOndBTdfB6pa35JHeXz99SvCUuqFbb2A3eeB24gUNK1vcRu
+	 aZpxPany/NdExxG7ymCDr1keIaLo5c28vU97qS2qZhrkDHL43Jri5YOv4tONi763TFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="WoeRqx/I";
-	arc=none smtp.remote-ip=115.124.28.147
-Received: from out28-147.mail.aliyun.com (out28-147.mail.aliyun.com [115.124.28.147])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lE6hgwMI;
+	arc=none smtp.remote-ip=115.124.28.148
+Received: from out28-148.mail.aliyun.com (out28-148.mail.aliyun.com [115.124.28.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BDF7606A680;
-	Tue, 22 Dec 2026 08:40:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BDF7606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA2F6606A339;
+	Tue, 22 Dec 2026 08:40:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA2F6606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=WoeRqx/I
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lE6hgwMI
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797928817; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=WuQ2CRgXNhXMDKYSii+GBouamtiBZ7xz9nPWMiXvC68=;
-	b=WoeRqx/IA0Bgo/yqzNOyK2st5bI24H0W6dxXhGZJMNdEYhug1tn4TDYS+yIAvrCle6XtO++jJJyeXP73WYu6jFD97NhYfiHzkQH/VQ+W39t8vr6YXqS17plhI6TfnB2ATpY/lsB3BqjmyCE2qFsYvai832dbxXORV+NVE5O/ZGU=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07865042|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0102611-0.001163-0.988576;FP=12668734697793285748|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kTX4f.g_1797928816;
-Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kTX4f.g_1797928816 cluster:ay29)
+	t=1797928814; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=FSIk+mht/Gn8h2V/IJLn/CKzJLJvPyHcLtFgiIzvbhc=;
+	b=lE6hgwMI8Hb+8L9CMNAcjbILDjprKlL+Xiv69zwvSC2DbsabY9d821lZHm8fN5ec6EcJBh9E6bUfSom6pveZTsfNmwvqR4LgMpAPXF+EJ0Vp+9fdOvs33jXBaYmXxwjL/T9nzUrxQAmJPATUHMnT5srDEos0hhiCo4LY4OnEAIE=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.373839|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00260076-9.51555e-05-0.997304;FP=14210207253976116602|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037028158;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kTZzH.f_1797928813;
+Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kTZzH.f_1797928813 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 16:40:16 +0800
+          Tue, 22 Dec 2026 16:40:14 +0800
 From: Liu Weibin <liuwb@xiaopeng.com>
-To: Michael Chan <michael.chan@broadcom.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
+To: Nick Dyer <nick@shmanahar.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] net: b44: validate the RX frame length before using it
-Date: Tue, 22 Dec 2026 16:40:15 +0800
-Message-ID: <20261222084015.895975-1-liuwb@xiaopeng.com>
+Subject: [PATCH] Input: atmel_mxt_ts - reject a T5 object that has no message size
+Date: Tue, 22 Dec 2026 16:40:13 +0800
+Message-ID: <20261222084013.895547-1-liuwb@xiaopeng.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -66,52 +62,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-b44_rx() checks the upper bound of the RX frame length but not the lower
-bound. Lengths 1-3 pass the len == 0 retry loop, then len -= 4 wraps the
-u16 to 0xfffd-0xffff. skb_put() is then asked to append ~64 KiB to an
-skb sized for RX_PKT_BUF_SZ bytes, triggering skb_over_panic() in NAPI
-context.
+T5_msg_size is derived from the device-reported T5 object size. A one-
+byte T5 object yields T5_msg_size = 0, and kcalloc(max_reportid, 0)
+returns ZERO_SIZE_PTR instead of NULL. The interrupt path then writes
+message data into msg_buf[0] and beyond.
 
-The retry loop also tests a re-read length only against zero, so a
-device reporting zero and then an oversized length bypasses the upper
-bound check.
-
-Reject zero or oversized re-read lengths, and lengths without room for
-the FCS.
+Reject the object table when max_reportid or T5_msg_size is zero.
 
 No hardware testing was possible; verified with a userspace replica of
 the affected code path in QEMU.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 9d8dc3e529a1 ("Input: atmel_mxt_ts - implement T44 message handling")
 Cc: stable@vger.kernel.org
 Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
 Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
 ---
- drivers/net/ethernet/broadcom/b44.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/input/touchscreen/atmel_mxt_ts.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/net/ethernet/broadcom/b44.c b/drivers/net/ethernet/broadcom/b44.c
-index f994636fbd5f..b40dc92e6d7d 100644
---- a/drivers/net/ethernet/broadcom/b44.c
-+++ b/drivers/net/ethernet/broadcom/b44.c
-@@ -790,12 +790,15 @@ static int b44_rx(struct b44 *bp, int budget)
- 				barrier();
- 				len = le16_to_cpu(rh->len);
- 			} while (len == 0 && i++ < 5);
--			if (len == 0)
-+			if (len == 0 ||
-+			    len > (RX_PKT_BUF_SZ - RX_PKT_OFFSET))
- 				goto drop_it;
- 		}
+diff --git a/drivers/input/touchscreen/atmel_mxt_ts.c b/drivers/input/touchscreen/atmel_mxt_ts.c
+index 35b7eaf12ae8..1cccd43ca304 100644
+--- a/drivers/input/touchscreen/atmel_mxt_ts.c
++++ b/drivers/input/touchscreen/atmel_mxt_ts.c
+@@ -1833,6 +1833,11 @@ static int mxt_parse_object_table(struct mxt_data *data,
+ 		return -EINVAL;
+ 	}
  
- 		/* Omit CRC. */
--		len -= 4;
-+		if (len <= ETH_FCS_LEN)
-+			goto drop_it;
-+		len -= ETH_FCS_LEN;
- 
- 		if (!bp->force_copybreak && len > RX_COPY_THRESHOLD) {
- 			int skb_size;
++	if (!data->max_reportid || !data->T5_msg_size) {
++		dev_err(&client->dev, "Invalid T5 message object\n");
++		return -EINVAL;
++	}
++
+ 	data->msg_buf = kcalloc(data->max_reportid,
+ 				data->T5_msg_size, GFP_KERNEL);
+ 	if (!data->msg_buf)
 -- 
 2.50.1
 
