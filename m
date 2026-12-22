@@ -1,72 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.237
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797907908;
-	b=GfR168W0WFF/aRkDr0yE00lOJSzs9oU7Y0wcWVEqfgWcRVvg2EDQ85W9cvJ3GFCDIely
-	 OBMxDOUd3JutwLIzMihgQXuKe26XhfoTdtZp8w38vdPzUWnjZh6gLtWT6akxgTRPWQqwr
-	 zMvwWM9AgPAG1qlfeu5bF4Xmdthbj3Pa7nVwQHKEj0nwG6l+Bqz21jJRIjGxi9JMTfSQY
-	 PRd1S7irXBUxyuuiWEYnzvYh4gqBK40onbNfIQXZectH1AVj+z72L3E/YyA4m595tSSje
-	 ZSWavsbHQ7kmYk0oETBfw3qUVJxOjOF4fmUzAsN/xlMgbVf6/o8J6oTwNqzlbRG9TIA==
+	t=1797908149;
+	b=lK8D7dyWBoslKbZgyJ24HMGXv/0X0o/cnmPY2HsMXoqUk9lkQEOVClDLh2bw8RQupII9
+	 EF8rteEqQu2dPYFh/3Iz5VHUd+ieSubjcTdZ1WyPCUcdRNR2cFLpAunoPwpZPaczhdPRU
+	 SesUozrp9Jpl1QcihqvEZp8j0kit6g4lVcHb4kbXZBtEWdT5q/M/rS8DPNCQewxyXeaqo
+	 Lydr/XyduIVM2jFqOjM8TpJ6apOj26J5a9lJKZUV8JMw1StQyxf8C/VGsN0iBY1XWVslA
+	 oXbgPV1rBy06CKtXsEMLIiSQp3xPt5DrY9RIT9VuPC0ljcG+EeFd7N2drp9Td0wPUqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907908;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=rrWPpjxgWn9SIMSArnEe4Z/5YloEnu87UXXTooZdysM=;
-	b=W95MNz9anS36JHkxCtv3U4SRfZtemFGNFw6ZsJ7cmepssngNZ8fZtxheuxk8P6m8k6zd
-	 OgbrCauqeGDbH79KDME8eAZQuLktCpNVA5GuDUbyoM05NaHdVkl8mXGcB41q3oA4rEa0B
-	 FjPK02MalecjC4qfuRLGGpaV7H3uz+QaFPoz1k+NNUdiEGJHxgxeg8ySDuOtCIwqn1Agy
-	 aRk/VvEN2LLr6xc8EXXA1sUmZsjsFSy+2DOeXeIMNEpaQA3xOVck+HqvlHmqe3suKxoAE
-	 QeLQzOQfYghGbB8EW+QvMCNLFkaexARU1tizoWhJV1P51oQJ68KYq+SXy7UuB5qmWYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797908149;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=8hGAgfoXs+Dm+nRVewXOzINuJRpNhtFkFGhb4XnA/2A=;
+	b=C1Bgo8wt9G7TO3za86s7tND67F2Ajkbz2q8SCUgordrYbZ3rk9DSDPxe7ubYKtOx407M
+	 vX+VcCt1spJomwtnmuikpBhkj4BwuH1JmLKCwg0ZAZvAKsRKwJUfYPnDi8eRP6/PyR3wk
+	 dZvvm5QZ5gpSyIBkNYzIaWiOhhivO1N+W3gKr3sdqme1kMb0opHUo0oqqvUEGv5qElxLb
+	 m5T32ZLAK0R+DoINCdCB5YUGHlcz/ATmo+nk0qoVhq3/HboIhqkjB2KVTAkJABjzmvbSj
+	 BQmrlFUzbFaNw7nhlpj6dDVAcC1uLAp6JwDLEh8xRugdOcU45MS7OT4odDfbcfp8IAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YPXN9mtP;
-	arc=none smtp.remote-ip=95.215.58.237
-Received: from mta1.migadu.com (out-237.mta1.migadu.com [95.215.58.237])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDdGqNhH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C008606A33E
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 02:51:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C008606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85887606A31A;
+	Tue, 22 Dec 2026 02:55:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YPXN9mtP
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=qyv0tihfvC8Mo2rlx/IrUlCTv/yt3lozo2axEpr64Uo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797907905; v=1; x=1798512705;
- b=YPXN9mtP0llvHPhmVZO8DozQv3ywMeu1W6hniJP8vm6N8olmyqUK6ZXXKQ4ydy129O5COzUS
- WOpYUfXy/0qRzapZraoFuxzIDPMQ4uI8/4jCLJox/EazhhkK3FloHlkKCMjhdBLhRg7hRL3E7qk
- kwHeA6XwxhIlEZuW6ZB4vu5o=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2791e0f3520fb46e;
-	Tue, 22 Dec 2026 02:51:45 +0000
-X-Mizu-Trace-ID: 2791e0f3520fb46e
-X-Migadu-Flow: FLOW_OUT
-From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-To: printk@lists.linux.dev,
-	Petr Mladek <pmladek@suse.com>
-Cc: John Ogness <john.ogness@linutronix.de>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Joel Granados <joel.granados@kernel.org>,
-	Chris Down <chris@chrisdown.name>,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] printk: replace saved_console_loglevel with force_minimum_loglevel
-Date: Tue, 22 Dec 2026 11:51:16 +0900
-Message-ID: <20261222025117.1129131-2-xuanqiang.luo@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222025117.1129131-1-xuanqiang.luo@linux.dev>
-References: <20261222025117.1129131-1-xuanqiang.luo@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDdGqNhH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 784291F000D9;
+	Tue, 22 Dec 2026 02:55:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797908149;
+	bh=8hGAgfoXs+Dm+nRVewXOzINuJRpNhtFkFGhb4XnA/2A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=kDdGqNhHU30FEtuIE6vQ7jcdCC5LmkiOEGlcfRJMTGEbW+VOcz+ymn9DEj2s6ozZx
+	 tiHViUcJUxmDk3uqLtlBcfcCVozl/856SAdKGkgc2lCIJErog2xDDL3Uai6ofzfApy
+	 S5YYbD56FHlYgLseruCfTXw4LsIMMHACxuin+iGr1TqTKBi4qm790pOPPtyXjOpy2f
+	 nxmLiEQMXLXiKjg4RLmd3DuYHNWGuCZTNPotowk8xLX7lv0JOteffcUA43kXXhxkGI
+	 ltBCoqwhzfAzAlC2xlGZwtyw6F+dYtXgnyG/4Q0ydoWSxHq1+K9znTMOuoVnvOuKI9
+	 5Zp5Oe0kHyaSA==
+Subject:
+ Re: [PATCH net] net: ax88796c: validate the packet length from the RX header
+From: netdev-bot+sashiko@kernel.org
+To: guozh23@xiaopeng.com
+Cc: l.stelmach@samsung.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Tue, 22 Dec 2026 02:55:47 +0000
+Message-ID: <179790814795.3133.5017321889003442342@kernel.org>
+In-Reply-To: <20261218022406.136649-1-guozh23@xiaopeng.com>
+References: <20261218022406.136649-1-guozh23@xiaopeng.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,273 +63,80 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-When console logging is temporarily disabled via syslog(2)
-SYSLOG_ACTION_CONSOLE_OFF (e.g., "dmesg -D" or Plymouth during boot),
-do_syslog() stores console_loglevel in saved_console_loglevel and later
-restores it on SYSLOG_ACTION_CONSOLE_ON (e.g., "dmesg -E" or
-plymouth-quit).
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Commit 1aaad49e856c ("printk: Restore previous console_loglevel when
-re-enabling logging") clears saved_console_loglevel on
-SYSLOG_ACTION_CONSOLE_LEVEL ("dmesg -n") so an explicit loglevel update
-implicitly re-enables console logging. However, other paths that update
-console_loglevel -- including /proc/sys/kernel/printk, console_verbose(),
-and SysRq -- leave saved_console_loglevel stale. If systemd-sysctl sets
-kernel.printk (e.g., "4 4 1 7") while console logging is disabled during
-boot, a later SYSLOG_ACTION_CONSOLE_ON silently overwrites
-console_loglevel back to the old saved value (e.g., 7), flooding slow
-serial consoles with notice/info messages.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Replace saved_console_loglevel with a boolean force_minimum_loglevel flag
-checked in suppress_message_printing() (after ignore_loglevel, preserving
-its precedence). SYSLOG_ACTION_CONSOLE_OFF sets the flag and
-SYSLOG_ACTION_CONSOLE_ON clears it without modifying console_loglevel,
-avoiding stale saved state and needing no extra locking.
+- [Medium] In drivers/net/ethernet/asix/ax88796c_main.c,
+  ax88796c_rx_fixup() gets a new drop path for frames whose header…
 
-Introduce set_console_loglevel_force() to update console_loglevel and
-clear force_minimum_loglevel, and use it in SYSLOG_ACTION_CONSOLE_LEVEL,
-console_verbose(), and SysRq handlers. Wrap /proc/sys/kernel/printk in
-printk_sysctl_set_loglvl() to clear force_minimum_loglevel on successful
-writes and report minimum_console_loglevel on reads while the override is
-active, preserving the existing userspace behavior.
+--
 
-Fixes: 1aaad49e856c ("printk: Restore previous console_loglevel when re-enabling logging")
-Suggested-by: Petr Mladek <pmladek@suse.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
----
- drivers/tty/sysrq.c      |  8 ++--
- include/linux/printk.h   |  1 +
- kernel/printk/internal.h |  2 +
- kernel/printk/printk.c   | 87 ++++++++++++++++++++++++++++++++++------
- kernel/printk/sysctl.c   |  2 +-
- 5 files changed, 83 insertions(+), 17 deletions(-)
+net: ax88796c: validate the packet length from the RX header
 
-diff --git a/drivers/tty/sysrq.c b/drivers/tty/sysrq.c
-index f4571d05b496..1e0bc5047ee2 100644
---- a/drivers/tty/sysrq.c
-+++ b/drivers/tty/sysrq.c
-@@ -102,9 +102,9 @@ static void sysrq_handle_loglevel(u8 key)
- {
- 	u8 loglevel = key - '0';
- 
--	console_loglevel = CONSOLE_LOGLEVEL_DEFAULT;
-+	set_console_loglevel_force(CONSOLE_LOGLEVEL_DEFAULT);
- 	pr_info("Loglevel set to %u\n", loglevel);
--	console_loglevel = loglevel;
-+	set_console_loglevel_force(loglevel);
- }
- static const struct sysrq_key_op sysrq_loglevel_op = {
- 	.handler	= sysrq_handle_loglevel,
-@@ -373,7 +373,7 @@ static void send_sig_all(int sig)
- static void sysrq_handle_term(u8 key)
- {
- 	send_sig_all(SIGTERM);
--	console_loglevel = CONSOLE_LOGLEVEL_DEBUG;
-+	set_console_loglevel_force(CONSOLE_LOGLEVEL_DEBUG);
- }
- static const struct sysrq_key_op sysrq_term_op = {
- 	.handler	= sysrq_handle_term,
-@@ -430,7 +430,7 @@ static const struct sysrq_key_op sysrq_thaw_op = {
- static void sysrq_handle_kill(u8 key)
- {
- 	send_sig_all(SIGKILL);
--	console_loglevel = CONSOLE_LOGLEVEL_DEBUG;
-+	set_console_loglevel_force(CONSOLE_LOGLEVEL_DEBUG);
- }
- static const struct sysrq_key_op sysrq_kill_op = {
- 	.handler	= sysrq_handle_kill,
-diff --git a/include/linux/printk.h b/include/linux/printk.h
-index f594c1266bfd..6e35c5eaac8e 100644
---- a/include/linux/printk.h
-+++ b/include/linux/printk.h
-@@ -74,6 +74,7 @@ extern int console_printk[];
- #define default_console_loglevel (console_printk[3])
- 
- extern void console_verbose(void);
-+void set_console_loglevel_force(int level);
- 
- /* strlen("ratelimit") + 1 */
- #define DEVKMSG_STR_MAX_SIZE 10
-diff --git a/kernel/printk/internal.h b/kernel/printk/internal.h
-index 85fbf1801cbe..8bae853c64b7 100644
---- a/kernel/printk/internal.h
-+++ b/kernel/printk/internal.h
-@@ -10,6 +10,8 @@
- void __init printk_sysctl_init(void);
- int devkmsg_sysctl_set_loglvl(const struct ctl_table *table, int write,
- 			      void *buffer, size_t *lenp, loff_t *ppos);
-+int printk_sysctl_set_loglvl(const struct ctl_table *table, int write,
-+			     void *buffer, size_t *lenp, loff_t *ppos);
- #else
- #define printk_sysctl_init() do { } while (0)
- #endif
-diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
-index 5dbcf8a9909b..23e3ab1cd98f 100644
---- a/kernel/printk/printk.c
-+++ b/kernel/printk/printk.c
-@@ -1284,9 +1284,27 @@ module_param(ignore_loglevel, bool, S_IRUGO | S_IWUSR);
- MODULE_PARM_DESC(ignore_loglevel,
- 		 "ignore loglevel setting (prints all kernel messages to the console)");
- 
-+static bool __read_mostly force_minimum_loglevel;
-+
-+static void clear_force_minimum_loglevel(void)
-+{
-+	force_minimum_loglevel = false;
-+}
-+
- static bool suppress_message_printing(int level)
- {
--	return (level >= console_loglevel && !ignore_loglevel);
-+	int check_console_loglevel;
-+
-+	/* ignore_loglevel has historically the highest priority */
-+	if (unlikely(ignore_loglevel))
-+		return false;
-+
-+	if (unlikely(force_minimum_loglevel))
-+		check_console_loglevel = minimum_console_loglevel;
-+	else
-+		check_console_loglevel = console_loglevel;
-+
-+	return level >= check_console_loglevel;
- }
- 
- #ifdef CONFIG_BOOT_PRINTK_DELAY
-@@ -1741,7 +1759,6 @@ int do_syslog(int type, char __user *buf, int len, int source)
- {
- 	struct printk_info info;
- 	bool clear = false;
--	static int saved_console_loglevel = LOGLEVEL_DEFAULT;
- 	int error;
- 
- 	error = check_syslog_permissions(type, source);
-@@ -1782,16 +1799,11 @@ int do_syslog(int type, char __user *buf, int len, int source)
- 		break;
- 	/* Disable logging to console */
- 	case SYSLOG_ACTION_CONSOLE_OFF:
--		if (saved_console_loglevel == LOGLEVEL_DEFAULT)
--			saved_console_loglevel = console_loglevel;
--		console_loglevel = minimum_console_loglevel;
-+		force_minimum_loglevel = true;
- 		break;
- 	/* Enable logging to console */
- 	case SYSLOG_ACTION_CONSOLE_ON:
--		if (saved_console_loglevel != LOGLEVEL_DEFAULT) {
--			console_loglevel = saved_console_loglevel;
--			saved_console_loglevel = LOGLEVEL_DEFAULT;
--		}
-+		clear_force_minimum_loglevel();
- 		break;
- 	/* Set level of messages printed to console */
- 	case SYSLOG_ACTION_CONSOLE_LEVEL:
-@@ -1799,9 +1811,8 @@ int do_syslog(int type, char __user *buf, int len, int source)
- 			return -EINVAL;
- 		if (len < minimum_console_loglevel)
- 			len = minimum_console_loglevel;
--		console_loglevel = len;
- 		/* Implicitly re-enable logging to console */
--		saved_console_loglevel = LOGLEVEL_DEFAULT;
-+		set_console_loglevel_force(len);
- 		break;
- 	/* Number of chars in the log buffer */
- 	case SYSLOG_ACTION_SIZE_UNREAD:
-@@ -1855,6 +1866,43 @@ SYSCALL_DEFINE3(syslog, int, type, char __user *, buf, int, len)
- 	return do_syslog(type, buf, len, SYSLOG_FROM_READER);
- }
- 
-+#ifdef CONFIG_SYSCTL
-+int printk_sysctl_set_loglvl(const struct ctl_table *table, int write,
-+			     void *buffer, size_t *lenp, loff_t *ppos)
-+{
-+	int err;
-+
-+	if (!write) {
-+		if (force_minimum_loglevel) {
-+			int val[ARRAY_SIZE(console_printk)] = {
-+				minimum_console_loglevel,
-+				default_message_loglevel,
-+				minimum_console_loglevel,
-+				default_console_loglevel,
-+			};
-+			const struct ctl_table tmp = {
-+				.data = val,
-+				.maxlen = sizeof(val),
-+			};
-+
-+			return proc_dointvec(&tmp, write, buffer, lenp, ppos);
-+		}
-+		return proc_dointvec(table, write, buffer, lenp, ppos);
-+	}
-+
-+	err = proc_dointvec(table, write, buffer, lenp, ppos);
-+	/*
-+	 * Implicitly re-enable logging to console on a successful write.
-+	 * Note that ignored non-zero-offset writes under SYSCTL_WRITES_STRICT
-+	 * also return 0 with a non-zero *lenp.
-+	 */
-+	if (!err && *lenp)
-+		clear_force_minimum_loglevel();
-+
-+	return err;
-+}
-+#endif /* CONFIG_SYSCTL */
-+
- /*
-  * Special console_lock variants that help to reduce the risk of soft-lockups.
-  * They allow to pass console_lock to another printk() call using a busy wait.
-@@ -2521,6 +2569,7 @@ static bool __pr_flush(struct console *con, int timeout_ms, bool reset_on_progre
- static u64 syslog_seq;
- 
- static bool __pr_flush(struct console *con, int timeout_ms, bool reset_on_progress) { return true; }
-+static void clear_force_minimum_loglevel(void) { }
- 
- #endif /* CONFIG_PRINTK */
- 
-@@ -2769,10 +2818,24 @@ MODULE_PARM_DESC(console_suspend, "suspend console during suspend"
- 
- static bool printk_console_no_auto_verbose;
- 
-+/**
-+ * set_console_loglevel_force - update console_loglevel and clear overrides
-+ * @level: new console_loglevel value
-+ *
-+ * Update console_loglevel and clear any temporary loglevel override
-+ * (such as SYSLOG_ACTION_CONSOLE_OFF) so @level takes effect immediately.
-+ * Note that ignore_loglevel still takes precedence.
-+ */
-+void set_console_loglevel_force(int level)
-+{
-+	console_loglevel = level;
-+	clear_force_minimum_loglevel();
-+}
-+
- void console_verbose(void)
- {
- 	if (console_loglevel && !printk_console_no_auto_verbose)
--		console_loglevel = CONSOLE_LOGLEVEL_MOTORMOUTH;
-+		set_console_loglevel_force(CONSOLE_LOGLEVEL_MOTORMOUTH);
- }
- EXPORT_SYMBOL_GPL(console_verbose);
- 
-diff --git a/kernel/printk/sysctl.c b/kernel/printk/sysctl.c
-index f15732e93c2e..a2c204320898 100644
---- a/kernel/printk/sysctl.c
-+++ b/kernel/printk/sysctl.c
-@@ -25,7 +25,7 @@ static const struct ctl_table printk_sysctls[] = {
- 		.data		= &console_loglevel,
- 		.maxlen		= 4*sizeof(int),
- 		.mode		= 0644,
--		.proc_handler	= proc_dointvec,
-+		.proc_handler	= printk_sysctl_set_loglvl,
- 	},
- 	{
- 		.procname	= "printk_ratelimit",
+This commit adds a check in ax88796c_rx_fixup() that drops a frame when
+the packet length in the RX header doesn't fit into the received skb.
+This keeps print_hex_dump(), skb_pull() and pskb_trim() inside the
+buffer.
+
+> diff --git a/drivers/net/ethernet/asix/ax88796c_main.c b/drivers/net/ethernet/asix/ax88796c_main.c
+> index 11e8996b33d77..5f7c1902152a9 100644
+> --- a/drivers/net/ethernet/asix/ax88796c_main.c
+> +++ b/drivers/net/ethernet/asix/ax88796c_main.c
+> @@ -469,6 +469,14 @@ ax88796c_rx_fixup(struct ax88796c_device *ax_local, struct sk_buff *rx_skb)
+>  	}
+>  
+>  	len = rxhdr->flags_len & RX_HDR1_PKT_LEN;
+> +	if (unlikely(len + sizeof(*rxhdr) > rx_skb->len)) {
+> +		netif_err(ax_local, rx_err, ndev,
+> +			  "Invalid packet length %d\n", len);
+> +		this_cpu_inc(ax_local->stats->rx_frame_errors);
+                                                 ^^^^
+
+[Severity: Medium]
+Should this drop be counted as rx_length_errors rather than
+rx_frame_errors?
+
+The uAPI kernel-doc for struct rtnl_link_stats64 in
+include/uapi/linux/if_link.h defines the two counters differently:
+
+  @rx_length_errors: Number of packets dropped due to invalid length.
+  ...
+  @rx_frame_errors: Receiver frame alignment errors.
+
+ax88796c_get_stats64() copies the per-CPU counter straight into the
+alignment error field:
+
+	stats->rx_frame_errors = rx_frame_errors;
+	stats->rx_crc_errors = rx_crc_errors;
+
+As a result, ip -s -s link would list these invalid length drops as
+frame errors, and its length column would stay at 0.
+
+struct ax88796c_pcpu_stats in ax88796c_main.h has no rx_length_errors
+field, so the fix would need to add one, increment it here, and set
+stats->rx_length_errors in ax88796c_get_stats64().
+
+A related gap predates this patch: ax88796c_get_stats64() never sets
+stats->rx_errors. The uAPI says rx_errors should include length, CRC
+and frame errors, so this new drop path is also missing from
+rx_errors.
+
+> +		kfree_skb(rx_skb);
+> +		return;
+> +	}
+> +
+>  	if (netif_msg_pktdata(ax_local)) {
+>  		char pfx[IFNAMSIZ + 7];
+>
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218022406.136649-1-guozh23%40xiaopeng.com
