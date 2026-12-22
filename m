@@ -1,72 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797898464;
-	b=tuymQtsWCv+DePXWJYKP54MpXdDUQhDtEM/A/ZmlwT28DJO9WPGC9TaXGbVGOJJLfs/d
-	 cIIviay/KMCFeDS3MN0Huqitz9XrPrUOO7VuOh4W2m6o2TeBEaspUfbZDkYrQvQ0xCKBS
-	 eBkb39PQxItYj1YezvoQOT+oCKPvjEVqYc0olCunANtWIv1Wbi15wJ2WqRS/8I3CiyrF6
-	 7uzZiy8+Mx4xYxKzLa1hMLh5QVdrI7lax0PNj2y196MDjO4Ekjx0HdZz7GdtWPPlorMFF
-	 5qQwE+ahh9cndrnFB/eEueA8Q2gUjgRaieBXKvYIhxqTnw5+zPtV9Tj8XFJW9Z2XUaA==
+	t=1797898532;
+	b=Cdlpszswcq1MySaiSAFXS1vYRvebr1CBb54Hs7Y0J5zBPH5k099PukTudae9zo11hh21
+	 om2vJm85Z2oGDDSQpeAaf6bflApY4ef3rQfQowApfHn43OYQ8uXpX0f+0Qh6h5EcKG3IR
+	 QjMnG+Y2Syq3NFuGlBo26T57Hy9WLY2EBSv1guYcmmhQO/cBn4jrwl9Ctg2Y5NIJX1K7R
+	 p1eq3Rv/oPcjS4ztekL08irWOqB5M3hZo/U3/J9wvb7KA6XeSmvgu5otLetnJ2vGFUem8
+	 dEq4/+wn/bnUFvgrpYAx4Xijsq7wZ7SuVGAowrkTTp9MzbO30asF81M9+iWTWaBUsMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797898464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797898532;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=eh5duoE3jXveRhwNn/3WG2yAkrKsiU4a0dsV36c3qKU=;
-	b=HF5X6AZzIaeoIpePJEQdvs9GKsmsAlupx+m6H+G+VSZrtPknyEaCxbLfjDMSdNs6c4Yf
-	 ntfm5E0EJtEaRwrLaPKONcuHuYnkw1HJkqri9mkwwgn/Gzni9aEty3ejrCx+8MWsLPN82
-	 NmbJgaOXLWssUKiROfTzkfWTt/ixWh5bLLHgwBmvikaylLU5DaNuarIqJPo71+8/X9vX0
-	 AZCWzVsDu1vxcMJVfyQ78kS8uDLebXOCipg+0nZj/Xrl5tnjnwq1tC9kmJgjxSnnUrIzA
-	 xlErxexegYeGubYhM5LuB6X6VUA8+HQirwr39wpGhSxK9Pc4rD88Hr1kDRllu2yekOg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BGsNzXG4mGeRR4LFUbMSyr3JMuFn8Hviz1KQIugumgk=;
+	b=KmPj77Qh0kn651OQL3lDkxyfymKpYAAdpUJvDBnXLUVXllsJjRkBGiMY1v1F7ytsOodz
+	 55cSdWCcZLI+GNT38gPNsEtlfF6zbmH5346uRtnMCr8nAbw0cFvp6FkPsyRx+JH6vJNeM
+	 Zak74/az22NQoSNP72uuqqEsKHdGBbxNlhJdHd7b7j40y7HU2jds743mI7CgQY5pSbun5
+	 dxfVn7cYUFm1kq3uj8BOfaqoCKOlkSxlxXK7wcXtsGYZgghX0qjqC3qoSsKOR8jgWhrXj
+	 wo4ctfUXsT0FP0gBafMuQWEzddUrQheUy3zmT92GbF5y+mBLsQVEFYj8k9wL0I5Jr/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mMz9neRM;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=OeCc8tlH;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 533CF606A334
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 00:14:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 533CF606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF784606A336
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 00:15:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF784606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mMz9neRM
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-389fc8cd3c2so324288eec.1
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:14:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=OeCc8tlH
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d5f9938cso136399c88.1
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:15:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797898462; x=1798503262; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eh5duoE3jXveRhwNn/3WG2yAkrKsiU4a0dsV36c3qKU=;
-        b=mMz9neRMQO3LvzKe3NIAj4k1fHubucK8u9i8sCMKR6i4XziTCBO+xvHKY/UExI0RP9
-         2GfQrnxDfdmJW7N+0BrAeD2SYlVYYS70W9Y+qvnjCY1Kp9+EbURu35TiJ/sKgAKj5qT3
-         e3gF7o77BynZi6ZZmWfCV/7J0uPcn7iblfMnizsl0Rhvv/XLUIbnkT8kb6K0OYQrQZAl
-         ZZpYk2/X+cjmq40Xyke1MVJOPzUdBY91A/CfRDA5aG5BgivC+aViBmJa3WnviDCCWxe+
-         fTbYTBuK1NBy6X20KdKznWNEYgqLwpSA8rzWqzHn+RK4zoerzD/vsmw4EJzIm5Pg/4lX
-         qoGw==
+        d=asu.edu; s=google; t=1797898531; x=1798503331; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BGsNzXG4mGeRR4LFUbMSyr3JMuFn8Hviz1KQIugumgk=;
+        b=OeCc8tlHMmmDA32t6sedvsd0qwJjJM8oOaGquHTyZLIKauF48wDsZqP98/HKNSeGgf
+         j7h+TRmkyJLz2izE6943L/ZUDp+K7BynrtTbI8aGW84MXqNchv2FBGUgo++PGoeyLDzz
+         tcbb+oyo/yYhrl/HUcDUs+jZfF7WuxXk0qePWi+i7Fj5VcovmGWUVw0WYZsUMe/xlu9G
+         3vOWZY1JhrzWRlFl2CFSvoQ9BFLJsYaVguYEifEgCkbGFTHmKtRIjKBmI5JNUi8h2v8l
+         f2g7wTy7Nv15yyuD4/ETV83ATQ6Lp5EMLQfyI5i8Lq7ucpy51u5xzyzdg3+WQBnh3bRu
+         x/+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797898462; x=1798503262;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eh5duoE3jXveRhwNn/3WG2yAkrKsiU4a0dsV36c3qKU=;
-        b=0Y32OREp/RTHIU0qmJAy7sf3LLyu5YtiMkC0+ZEIJCSaAR+EUSoCwd8rTjGCUDymaV
-         a7t5HLr24yTv6s5Zl6VfVev6kADNJnKDAoRUXJlSKc18oHdM8+dKd2TxgFON/N43jORn
-         xbKds/prwNXH95Vr4Z/C95pUfJldIieYe/w6ecarTiyOV+4eCXGAAzlZK4NP3mOuzhW7
-         8Z7i9qb/kTh+WpBbyd+fIvgTN0Y6o74ba8MKHsY6MO5p2sPBsMvRw62oslHfbiqxPP5u
-         aSPiWQAYvRthHINVWBJ/ZcjX3IwlobJrlOmJ9S8vq+UBDanNJNsnJbTd4OT7+bEFBJ4g
-         ssvA==
-X-Forwarded-Encrypted: i=1; AL+hErFLTff65yNuQbCjY/gCiqb8j78w0y+UFdtN7rS+RnElGp9Wfn8PzIg/oVCoNsgSV63dDCwkR5o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFk/0rifyxCHJGG1yI1PQmaVUyHFJveIIiyeAklOIm4+XFcSQA
-	Qu1CHCsHYnrQx96+tJyvSn1tfCI3RDMuIkycDla1U6YebCPJyDIivI76kpB/uLnJK2oPiOLJYIm
-	phuft/Q==
-X-Received: from dybry4.prod.google.com ([2002:a05:7301:4d04:b0:386:9a0b:1f64])
- (user=weihsu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:72cd:b0:378:1191:43ca
- with SMTP id 5a478bee46e88-38b182dd204mr313412eec.18.1797898461456; Mon, 21
- Dec 2026 16:14:21 -0800 (PST)
-Date: Tue, 22 Dec 2026 00:14:19 +0000
+        d=1e100.net; s=20260707; t=1797898531; x=1798503331;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BGsNzXG4mGeRR4LFUbMSyr3JMuFn8Hviz1KQIugumgk=;
+        b=bY9ScUsEWzDMiK5vUZw2VazHnJ7hW0SEyo3dQp2DKH0oK/g69ZzMqPxKETxIKKIwAy
+         mGeyI6c9aVpfFrcfi9KsTXrM6Xp2xXjJ5Qw7aGCcS1U3aUWtM3iSc8T6cpzR9JFeadU0
+         bQYWqZKkDvJX4n6L3nbS3vE4nZfN9zTEBo0lCPtGIid8K3VrIjHhICG0qeL0V4f2LqSe
+         JzmuVdCFOuZlJQ1ihqBgn9rMxcCgRpuVp2OK7MsKYPGkxZSK+MMtzPcu/uOLgK0laosJ
+         8g68Tw6jSVT93Y5fqUoIsLeHgBCemrKetPJKWf4b59662cDE+OVSqZIYjqMk7rQ4Klun
+         MOuw==
+X-Forwarded-Encrypted: i=1; AL+hErGEaLUGDTFl8/n2gIy6EM931O084i0M1o2JeRTDURZcz6iqYNStf67lXN26t+7If4Ih4/iQbDM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFL+huAU4hNz88ADQFvI2Y/43tsMpiqQvJUnatSdSyUmKKnJdLB
+	nhPoVyFG/t4VlKqfSF1EAfVcmeRoITbm2Npr7VI0nG/Tjr5BL3Um6HhllTPdrBM2/g==
+X-Gm-Gg: AZFdTZfObMXIxHeP06Q3AJnVbOzjIB2IR3w9job8HYiSiOSL8PS+45hlbX10FfWtbQY
+	mujEsMXVQaA2X/zqRlz7EdDRyYhbKEwkx8/dSg181yVuKz2fL8YB9VxZFXihykMiLdjP/fkDe9l
+	SfYlhqFB+IymT7CbGruhchgZqAxlscftvJRyGcCBced9W+VzEH9JnRA5E7cXtEIUsgkr+gzXd+B
+	FHqJugEv3l/P08pwYDtVNr5BjdpBYzsbKQuuUEnsMQB6BBwttRNYlzBIrND8LSOmi0khJJ86poe
+	LcC27J2hmyF8lVonekyFO+SzSmOnUQLh+9vl8P0zwKVJsYXnoUS6Er+sF7m36dd4cMF0Qr6hL4f
+	pqwBsJYt5cgptXAz5GvIOYpHIxjFaLme0yuhD31waR+xVSiACd+n+q3sAzzJEDGHPxJTCSAF3kC
+	tdicLkybaO04IJiAcJnGim5l93txSxV5PTcaNJxTLBgLKyMiTU6Kenj89/CHUdD3S3pobvsbXyQ
+	1NLgfCceaYXuKOrIth5dNYIFHkwo0ODRjV9BPZXPCU4iOc+yNwNOnEhUtI2eavFke2O4iWs7ev2
+	WfnR6rnTilyzI/au37IqNrzM36me9BSoTT/MkNmKOSzdwjjtcNAtDNicMLLpUmfrn9sQTYB1NZe
+	TNW1c6wLHtfXd
+X-Received: by 2002:a05:7022:b151:20b0:1b6:2c3a:ad25 with SMTP id a92af1059eb24-1c9b5de405fmr273876c88.8.1797898530951;
+        Mon, 21 Dec 2026 16:15:30 -0800 (PST)
+Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm27741781c88.14.2026.12.21.16.15.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 16:15:30 -0800 (PST)
+From: Xiang Mei <xmei5@asu.edu>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	co+f777b57e052ecd7e@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	stable@vger.kernel.org
+Subject: [PATCH net] vxlan: cap the headroom inherited from the lower device
+Date: Mon, 21 Dec 2026 17:15:22 -0700
+Message-ID: <20261222001522.2075833-1-xmei5@asu.edu>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,90 +101,84 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261222001419.2966196-1-weihsu@google.com>
-Subject: [PATCH] ARM: Enable 64-bit freelist cmpxchg for lockless SLUB
-From: Wei-chung Hsu <weihsu@google.com>
-To: Russell King <linux@armlinux.org.uk>, Vlastimil Babka <vbabka@kernel.org>
-Cc: Harry Yoo <harry@kernel.org>, Christoph Lameter <cl@gentwo.org>, 
-	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Hao Li <hao.li@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, bpf@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Wei-chung Hsu <weihsu@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Commit 5063e7758899 ("bpf: Use kmalloc_nolock() universally in local
-storage") switched all BPF local storage allocations (socket, inode,
-task, and cgroup storage) to kmalloc_nolock(), joining bpf_timer and
-bpf_wq allocations in kernel/bpf/helpers.c.
+vxlan_config_apply() inherits the lower device's headroom without a bound.
+Stacking vxlan on vxlan is limited by MAX_NEST_DEV, but a bridge moves the
+value sideways: it pushes the largest port headroom onto every port, and
+veth mirrors it onto both ends of the pair.  A vxlan created on an enslaved
+veth and then enslaved to the same bridge therefore feeds its own lower
+device, so needed_headroom grows a fixed step per round with no nesting.
 
-On 32-bit ARM, mm/slab.h leaves system_has_freelist_aba undefined unless
-both system_has_cmpxchg64 and CONFIG_HAVE_ALIGNED_STRUCT_PAGE are
-enabled, so SLUB clears __CMPXCHG_DOUBLE and __kmalloc_nolock_noprof()
-unconditionally returns NULL on non-debug caches. That breaks
-kmalloc_nolock() callers (including BPF_MAP_TYPE_SK_STORAGE, bpf_timer,
-and bpf_wq) on 32-bit ARM.
+Once it approaches 65535 the 16-bit skb header offsets can no longer hold
+the reserve it asks for.  skb_reset_mac_header() and
+skb_reset_network_header() then truncate silently: packet_rcv() pushes
+64 KiB of unwritten skb headroom to an AF_PACKET reader, and
+neigh_resolve_output() passes a negative skb_network_offset() to
+__skb_pull(), whose unsigned int length advances skb->data ~4 GiB before
+eth_header() dereferences it.
 
-ARMv6K and ARMv7-A (CONFIG_CPU_32v6K && !CONFIG_CPU_V6 && CONFIG_AEABI)
-already provide lock-free hardware 64-bit ldrexd/strexd compare-exchange
-via arch_cmpxchg64_relaxed() in arch/arm/include/asm/cmpxchg.h and
-already select ARCH_HAVE_NMI_SAFE_CMPXCHG. Guarding with
-CPU_32v6K && !CPU_V6 && AEABI matches the exact inverse of
-CONFIG_GENERIC_ATOMIC64 in arch/arm/Kconfig.
+Cap the inherited value with ip_tunnel_limit_headroom(), which already
+guards the same computation in ip_tunnel_bind_dev(),
+ipip6_tunnel_bind_dev() and ip6_tnl_link_config(), and widen the
+accumulator so the sum cannot wrap before the cap applies.  The hint need
+not be exact: vxlan_build_skb() already calls skb_cow_head() with the
+headroom each packet requires.
 
-Define system_has_cmpxchg64() and select HAVE_ALIGNED_STRUCT_PAGE under
-CPU_32v6K && !CPU_V6 && AEABI so SLUB enables __CMPXCHG_DOUBLE and
-native NMI-safe kmalloc_nolock().
+  BUG: unable to handle page fault for address: ffffed102543c001
+  #PF: supervisor read access in kernel mode
+  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+  CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Not tainted 7.4.0-rc6+ #32
+  RIP: 0010:eth_header (net/ethernet/eth.c:86)
+  Call Trace:
+   <IRQ>
+   neigh_resolve_output (net/core/neighbour.c:1632)
+   ip_finish_output2 (net/ipv4/ip_output.c:236)
+   __ip_finish_output (net/ipv4/ip_output.c:296)
+   ip_finish_output (net/ipv4/ip_output.c:324)
+   ip_output (net/ipv4/ip_output.c:437)
+   ip_local_out (net/ipv4/ip_output.c:131)
+   igmp_ifc_timer_expire (net/ipv4/igmp.c:870)
+   call_timer_fn (kernel/time/timer.c:1749)
+   __run_timers (kernel/time/timer.c:2375)
+   run_timer_softirq (kernel/time/timer.c:2406)
+   handle_softirqs (kernel/softirq.c:669)
+   __irq_exit_rcu (kernel/softirq.c:786)
+   sysvec_apic_timer_interrupt (arch/x86/kernel/apic/apic.c:1062)
+   </IRQ>
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-struct page size impact (measured on ARMv7 multi_v7_defconfig):
-- CONFIG_MEMCG=n, CONFIG_SLAB_OBJ_EXT=n: sizeof(struct page) stays
-  32 bytes (already 8-byte aligned; 0 bytes overhead).
-- CONFIG_MEMCG=y or CONFIG_SLAB_OBJ_EXT=y: sizeof(struct page) grows
-  from 36 to 40 bytes (+4 bytes per 4 KiB page, or +1 MiB per GiB RAM).
-
-Tested on ARMv7 (QEMU virt cortex-a15, 4 CPUs) with
-CONFIG_SLUB_KUNIT_TEST=y: slub_test passes (9 passed, 0 failed, 3
-skipped; test_kmalloc_nolock_and_friends_kprobe: 16029/16029
-kmalloc_nolock() allocations succeeded, 0 failures, 0 slab errors).
-Compile-tested mm/slub.o across ARMv7 (ARM, Thumb-2, UP, with/without
-CONFIG_MEMCG), ARMv5 (multi_v5_defconfig), and OABI (assabet_defconfig).
-
-Fixes: 5063e7758899 ("bpf: Use kmalloc_nolock() universally in local storage")
 Cc: stable@vger.kernel.org
-Signed-off-by: Wei-chung Hsu <weihsu@google.com>
+Fixes: 0a35dc41fea6 ("vxlan: Add needed_headroom for lower device")
+Reported-by: co+f777b57e052ecd7e@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
 ---
- arch/arm/Kconfig               | 1 +
- arch/arm/include/asm/cmpxchg.h | 4 ++++
- 2 files changed, 5 insertions(+)
+ drivers/net/vxlan/vxlan_core.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm/Kconfig b/arch/arm/Kconfig
-index 0cc289a71..fb65649eb 100644
---- a/arch/arm/Kconfig
-+++ b/arch/arm/Kconfig
-@@ -82,6 +82,7 @@ config ARM
- 	select GENERIC_SMP_IDLE_THREAD
- 	select HARDIRQS_SW_RESEND
- 	select HAS_IOPORT
-+	select HAVE_ALIGNED_STRUCT_PAGE if CPU_32v6K && !CPU_V6 && AEABI
- 	select HAVE_ARCH_AUDITSYSCALL if AEABI && !OABI_COMPAT
- 	select HAVE_ARCH_BITREVERSE if (CPU_32v7M || CPU_32v7) && !CPU_32v6 && BITREVERSE
- 	select HAVE_ARCH_JUMP_LABEL if !XIP_KERNEL && !CPU_ENDIAN_BE32 && MMU && (!PREEMPT_RT || !SMP)
-diff --git a/arch/arm/include/asm/cmpxchg.h b/arch/arm/include/asm/cmpxchg.h
-index 9beb64d30..35e86ea2d 100644
---- a/arch/arm/include/asm/cmpxchg.h
-+++ b/arch/arm/include/asm/cmpxchg.h
-@@ -280,6 +280,10 @@ static inline unsigned long long __cmpxchg64(unsigned long long *ptr,
+diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
+index d11028b37472..d3e219d8104e 100644
+--- a/drivers/net/vxlan/vxlan_core.c
++++ b/drivers/net/vxlan/vxlan_core.c
+@@ -4020,7 +4020,7 @@ static void vxlan_config_apply(struct net_device *dev,
+ 			       bool changelink, bool lowerdev_changed)
+ {
+ 	struct vxlan_dev *vxlan = netdev_priv(dev);
+-	unsigned short needed_headroom = ETH_HLEN;
++	unsigned int needed_headroom = ETH_HLEN;
+ 	struct vxlan_config *old_cfg;
+ 	int max_mtu = ETH_MAX_MTU;
+ 	u32 flags = new_cfg->flags;
+@@ -4061,7 +4061,7 @@ static void vxlan_config_apply(struct net_device *dev,
+ 	if (flags & VXLAN_F_COLLECT_METADATA)
+ 		flags |= VXLAN_F_IPV6;
+ 	needed_headroom += vxlan_headroom(flags);
+-	dev->needed_headroom = needed_headroom;
++	dev->needed_headroom = ip_tunnel_limit_headroom(needed_headroom);
  
- #define arch_cmpxchg64_local(ptr, o, n) arch_cmpxchg64_relaxed((ptr), (o), (n))
- 
-+#if defined(CONFIG_CPU_32v6K) && !defined(CONFIG_CPU_V6) && defined(CONFIG_AEABI)
-+#define system_has_cmpxchg64()		1
-+#endif
-+
- #endif	/* __LINUX_ARM_ARCH__ >= 6 */
- 
- #endif /* __ASM_ARM_CMPXCHG_H */
+ 	old_cfg = rtnl_dereference(vxlan->cfg);
+ 	rcu_assign_pointer(vxlan->cfg, new_cfg);
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
+2.43.0
 
