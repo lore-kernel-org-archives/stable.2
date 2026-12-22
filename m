@@ -1,100 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797927381;
-	b=5sjbC1yyx7uEayvvU+HSxhrSokc9GvydiNIyg1WKnhYB56WHrfW62pQ5tEeRG97k20y/
-	 4gYqmWltPuvRDXXXxZ0wes7/TPhcZ5WmXxIh5nH2Acr2NPsaQoinukINB/YrfLnFqkq+q
-	 YZBGqmxNUtu0DygQqij1x7G6onorMMbGs5iDtvXuZZeH+UOXtaqkFUoeXYu3ni1gI+Kzc
-	 G2igLds4fpWGWjtiUZKFOoe2V2XlEcUnjQ/FR+07QiqcyqnWBFpgUCsqjFA4YIHReQKGA
-	 LJvdZeRPPp5HT1a8lLgsU+ifUy/70ZlbCETfdPRfIf79qN8EL5w710e2OYR7A8Yg9fA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797927381;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=brK6+HaxIkBUpiml7Hto6hcONtRT4SU0KSOODAW6YkM=;
-	b=pADVgWgn8TmzlpVIzygQdL3rQgEpt3nRErO2KH5Qju/uRDvOjHd5lAjfiek8qDY40++a
-	 +5JJ64fpn52P5JTTeaaEpOs0vMbKDWYjTb6cbsGNAYSUgs+Ape2MpjLjBjmODrSffKlTC
-	 BtngCoLN9rdtishFbdNkSkmkLM5Lf7Qh1NgfdQRHqulhGiZPiGnWWJ43mP+O6CCsIdV+v
-	 Y6SAkrOVhLwr2kSnzsmTaGAB9YsIcCF/dCUeaRvFC0VOUz7nLQG95Jx7BGANPOZdP3+PR
-	 A4+EATX2i2CmWf6+nDWoZQ9Td6uvVb2UwI+7HsK9KprOE0z3IiG9vA5zb1tlNDaldOw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=mXml0tf1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.17
-Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010017.outbound.protection.outlook.com [52.101.229.17])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.100
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797927516;
+	b=Bwx1e/N/yAiPrnOhntLFv8keSnh0e9jhoijJJnbefY7wiGHuGrHml/V0E1POuShibPES
+	 Im8lpv2CutXzXTI7ton4/EuRJcmaeiVEsNR0/O+EgoP9GfVSS0SGWhWSoHKwnkAeg1Us3
+	 tObpvsebFQKI7YacVaWbn9m6J+Wp7YS07MRlQFu2Be5ZD/L/znszap2gYukiD3o0CWI/Y
+	 j81uzN7SU1MFLCbswDWW3Ipwks66xvuuAtm9APS+yFQ15nT7RatZOJnA8GrNPrHoi36Y9
+	 DS1LKUexRE08JX/KBUu8cQgIbVGIKccCSYpJQyl4/5i1Pi4IctUUt2egWojpVIa2wmg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927516;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=b+oOwjmGiRH8OeXJatSaXyMHParGknxzmxs2T4rT7sA=;
+	b=pkhOu4vEO8ND0UXWZHDsN03dXI/SLMrJB9AOGfz2FIArSE++vf0WNj972xuF+gpAzcCU
+	 eQSQj7qwF2eqB2Bdpljpr0ed3a0YIj/Z3sX9+A4OkAXliAqLylS8gyUmtAVkjkM9onv/p
+	 QvnkE64eqmf+mOweeEut0l7y6Niov7AlzTHDtFD/KqbcS6u1NOUBG+te44HQV+2QKqF5h
+	 +XeSezjygo/C0LehbD1PRdwe5kCWillNxKV60WFkICbIxeyomBfRBy578YztRcJzcgCnw
+	 9285n4naIY0lG3FKx2m8lMmMEppLQvCrG0t6T3h8P3pLaf+P0Cj6fhQ2Bqj6AhWvSyg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kaihong.com;
+	spf=pass smtp.mailfrom=kaihong.com;
+	arc=none smtp.remote-ip=115.124.28.100
+Received: from out28-100.mail.aliyun.com (out28-100.mail.aliyun.com [115.124.28.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EAA0606A688;
-	Tue, 22 Dec 2026 08:16:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EAA0606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=mXml0tf1
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XX1pm2Q+feHQeM5v1ap2eJ6oUzJ7M03RWRrckawrhKux03wPskT3OjCJEvdIaGCnAC3hLnWAqoFSb3tgzaMn2hEQ2qwqpkg2cMUJgHwkgW0etl0lXQXtAxCtm1U5uTal2eNTCGEsiUUBdURf2N2GKrje3af7WQm/HyprFmUp4OyZw4ZcYHJ9jypX7hPFPDae8pllu5yCAWhk3Tu00utVUhl037oYlSGH2bWcBadnKFTMQbN8HtXx/vUsUWEQ2uDzAkRXHIMjti8rQ7+HD/u8AVwJ7JXtJMV8M+xpWXfs6IVahVLvNOPXcvTNJ4Eie+fDMkIOliCsVa1fa6ByjSS/zA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=brK6+HaxIkBUpiml7Hto6hcONtRT4SU0KSOODAW6YkM=;
- b=pzcjTF5f5NeyHHoTMjsLLcTPnxvggWu0aJhSsElNoyvWj15Sjm9AwxdKKbGEJ9NTih+bhiYqc0RipgoBgDJ3f5OaEoKJcrYorhliV6Ah6MIdl0QxcpsQZYKBfWC9dUYP+B+xymnmbvZgZvwLeJfkVqcNIQ8fjA1t1Qpc9JKapNZmj8+XXIJhL9yNUZn7fvLQgrcRyaXFJnfKLCx3720fCRK+RISqENFYg0qwvc7n3Iu458PM8Pdwdh92wdx0VMnPGk4JzfFsBWRvbY0RfVBdwhaOf3noYi+IqSctjXgL07CCZpYt08/CqOM/EyvwyuET1Y3hP4UtHjmMPJX5ToOwGA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=brK6+HaxIkBUpiml7Hto6hcONtRT4SU0KSOODAW6YkM=;
- b=mXml0tf15SPXgOiFWSH7YmezWQVWHAgUOTnVsl2wtU6xLaLo1MBT2p61sCXevIW3VpcPWtWPk4MVKOhKA5GMFi7ljlExPj5VgcNsLXp9piB9Qif92Cf7bAu6FBl8wXsKerT/s8F4tRwCDhGWX/b1gIFaaku3r1bekSaDLsQ0CEQ=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15) by TY5PR01MB898389.jpnprd01.prod.outlook.com
- (2603:1096:403:532::18) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 08:16:13 +0000
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 08:16:08 +0000
-Date: Tue, 22 Dec 2026 09:15:49 +0100
-From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-To: Biju Das <biju.das.au@gmail.com>
-Cc: Biju Das <biju.das.jz@bp.renesas.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org, linux-renesas-soc@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2FB1606A69C;
+	Tue, 22 Dec 2026 08:18:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2FB1606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08764999|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00465724-0.000618272-0.994724;FP=12251442519334348772|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kTVbK6R_1797927505;
+Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kTVbK6R_1797927505 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 22 Dec 2026 16:18:25 +0800
+From: Xiaolei Wang <wangxiaolei01@kaihong.com>
+To: andrea.porta@suse.com,
+	sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	florian.fainelli@broadcom.com,
+	wangxiaolei01@kaihong.com
+Cc: linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Prabhakar Mahadev Lad <prabhakar.mahadev-lad.rj@bp.renesas.com>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] drm: renesas: rz-du: rzg3l_lvds: Fix next_bridge
- refcount imbalance
-Message-ID: <ayoxtXtYrKAbca9B@tom-desktop>
-References: <20261221180042.1026724-1-biju.das.au@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221180042.1026724-1-biju.das.au@gmail.com>
-X-ClientProxiedBy: LO4P265CA0186.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:311::13) To OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15)
+Subject: [PATCH] clk: rp1: fix wrong rate in rp1_pll_divider_determine_rate()
+Date: Tue, 22 Dec 2026 08:18:24 +0000
+Message-Id: <20261222081824.2788589-1-wangxiaolei01@kaihong.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,114 +56,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|TY5PR01MB898389:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5c1ba6c5-b51e-4d7d-d8d2-08df6003d4c2
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|52116014|7416014|376014|56012099006|11063799006|38350700014|18002099003|22082099003|261021121427099003|261009223027099003|261102123227099003|261028144727099003|261022105027099003|261021123027099003|261026140227099003|261022075727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	c6hav7TIEQPgpNMAcsvck+lR4TPs8ysq0sWojvCSuho1z4qwGJckyRSEHi7VDsY+gt7GWbuaoq1NrBLkbZTLROB/ycbyxjXBVna2oiW9/rMMRYWbWwPJk8rCLzIR9f5AQyBsOE66XzFvEPUkEeYnS7LNaXtDCaGPiAvIEUw6+cHJQna4sLQR/GQvC0SXK5LggiWtYCnqG7N6IJhdBc33QKYZKT6Bhnbv5wWb/DB0pFO+meXufi9ZpR7PuhqV+Vp2gUWcV9osuLHXQfxAF8uyBFcBZdEP4mgWHH1Qhef6VuTiAh0muH3UOZtFt9SjFeeqUw6H9/0vlKudjM3Rw5gSxLRtxcjLbKSXSi3qEY+Kwi5zVWzlWoAkgVvnMNVy3uGLp/5YLfPxBZ26OSP4kuoY6E7H+EYx5FogpsmND9nQCveb7FBsOjJnCuVoQtUDiEc+5ihvvbeF/61uHrUdbfEopLQGUS6/4spzLnqJ0saagqaw0j+uWZZJVSgPvd81zd92L4kLKMfsNAVlaoAjjx7ovvhLRCgrW8DqnWaGPUIZCPbMapQGVh+mwlEKsvAFIxQCRDYV5aKJJ/yH6DdNlPcs3n0eqnepBzycmj9UuGeP0uOX+Z19FP1UtuQAx5i1FeSSp9l+LXbkFfNLTbKQng4l4JlSUsfB4mmeOHDrsMJRzLRDisDKBaYKb25N0k8J0/u05k1Ej6orSiEyoMreSWMIs8yqT6wXKE4L6rMr88aYsaI=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB295138.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(52116014)(7416014)(376014)(56012099006)(11063799006)(38350700014)(18002099003)(22082099003)(261021121427099003)(261009223027099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021123027099003)(261026140227099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Dh7SVWE62OnJIidjYqsHBtW1NA3ngtdaGWUB+LUIncyPQ9kqGPezH309jpO2?=
- =?us-ascii?Q?U1dUx81kjPa2NgPj601i1KCTP6Xz0EdRq+jjM4WWQbvSyRN/FlRErNPfp5Yu?=
- =?us-ascii?Q?owSs9ZKzb2WmanHYyYukQJ47LLv/lO6sSrxmcUW2alsTDfYH31BJV4kvClFg?=
- =?us-ascii?Q?NDnuQ+KD3+yxht7PUOlrYJsG4kPCTuNukI9BQ65ngn4WVP/RjN+R6WVN94Zx?=
- =?us-ascii?Q?mdwiLP/Sxhn765VzToWA6zcBfc5hQq6q7hitqp12NQ1iOGqPN8XzpajilH9Q?=
- =?us-ascii?Q?ksQzwZ9gtD5lg1um/JJeePkRo1phUiuwEfN61jYojHTbXdfP7TRFdKg6TvaC?=
- =?us-ascii?Q?KbQ0+Thq4Cr75JvwFRVnlTcJajK6cRWGJYZVcv8qrapnCCMmh9cWAPudVOho?=
- =?us-ascii?Q?SbiEP7JPJ0WbAuye7Tcu137WuauI6bhM5G0PB/cVMic6N7kwwVt4mhluem7G?=
- =?us-ascii?Q?gdOXtslkWM0w/Bfksa8BWc6D8TmQwfOjWP8876k40tfn3MLiQravsazAoA64?=
- =?us-ascii?Q?/WzNXIK1zw7snN++rvXHdfmkIv5DtUKULQ0eNQ24xULf2wyMPT+fCYmMXWzs?=
- =?us-ascii?Q?ZeMndVeDLeJcKyULSzhhUhfSd1XzJuIjfL1iPCi0nxC33k4VkeGBhmDk/SB6?=
- =?us-ascii?Q?NcvAu9LidxK3JUV5/4LgLZBtc6bT2O2wIQEJGCFsVr/gOk03A2lHotKQQKvV?=
- =?us-ascii?Q?rKKW5Q77tV2JwQmnQ10+EMZfJAS+5TJV4JbmLLoaN5h1UKblxy8MF4OzgQO6?=
- =?us-ascii?Q?wklxvazDr9XiEaDK3MimEZ7T4DODyydbI/oaaOtO3gEqY4dhBjLa+khDawT1?=
- =?us-ascii?Q?Y84PBEp28jeg8NuNuyaJSieSEJXcFa+w4mgQjslpC05YrkAIN8VBOjgMq4VS?=
- =?us-ascii?Q?7xe5XHxpldlI7YRJasQB5fBoSpe+fguQCWaN4961cMDf5NBmTq3e8GTxGDQk?=
- =?us-ascii?Q?VC8DtEvERvXyeFnRv9hd2eU3ZVmQarugzbAZMFnhNa6QQn09nRcQqTGCHFuV?=
- =?us-ascii?Q?a7yKcyu/pLUEiT60QIlEBZIvIxt1dPoL6lIVhydHutati4KGhHkjZ6ATXi/I?=
- =?us-ascii?Q?5hsVBKcL4AGKQwbBz/MHR0KKJVS/zSqwiGCWo/UYm9trQmVWUZ/pu8J3gmlm?=
- =?us-ascii?Q?SHv08YmYnGfbEjhz8Pu93KGpaO/7zH37OCjJV8UA4xPSkLG+6RKIkxpQBZtC?=
- =?us-ascii?Q?oNHfP7rH7ZTPpA5bedjtAmeQ+z1Nn0dfcdq0Q734dnFrofrcwg/zn5yBtR2x?=
- =?us-ascii?Q?PDMtDmWEtsCXQWpu7zvDDt1u+Xu1THbaRVjBStmvjfIczrqidRCZalskhV9I?=
- =?us-ascii?Q?YPHAvUcR2kut3c5CEZD2p/vCCHgWq01AyU/iPCgBQI+pL5g9VVtBibfWWHvD?=
- =?us-ascii?Q?L6rGJIqidI8LGmO5h7ymWfht1BmNQu1Mm1CQ3cPe62bJWLoLcotftzq/u8vt?=
- =?us-ascii?Q?1DEViCThR8ZtzHfUXDRKX5f5kNVBQXmv3BKf7DIzWgQ3ISwzMVjFOfmoD71i?=
- =?us-ascii?Q?IagQJBvzax4YFa34qVPnmMSbplsJTs/o7TihDbv8fXUtZw+wqXell8ClHS48?=
- =?us-ascii?Q?e6DDNm7lYzVdUHLLzk6UEGdYArvRgF3Ku0Rvw5fC/Gnuwm/GKw+NVGF2UtIj?=
- =?us-ascii?Q?h2kf6w2AC6krblS/hPuXSb/FFJPU7cFZBCDyQBMv5VET4TqGoWCtGh4jVZXC?=
- =?us-ascii?Q?Q77t3JQtBKZWuF0beH3mFcXakV+4ryIXy9jeYi/n2p12Q2e18diKNlB8KJ1e?=
- =?us-ascii?Q?lG+qscHZUA67aQfr4E8v4VCfAcpmw+aGSvSQeanoI+XCnGTUsY9+?=
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5c1ba6c5-b51e-4d7d-d8d2-08df6003d4c2
-X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 08:16:08.4224
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: nNTH+AKcZbAs/K0S77H4U/+z+z+5DhFKSEcEF9vo1i27G/Tp5BnF+xCLOayawtoWvF1FUBDa69fL1zKnAtI8wGH4viOGIJLyIbg7IoFFTAqMDXPmp6+rd2IMPH3eq/oU
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY5PR01MB898389
+Content-Transfer-Encoding: 8bit
 
-Hi Biju,
-Thanks for your patch.
+rp1_pll_divider_determine_rate() assigns the return value of
+clk_divider_ops.determine_rate() to req->rate.  determine_rate() returns 0
+on success (or a negative errno) and stores the resulting rate in
+req->rate, so req->rate ends up being 0.
 
-On Mon, Dec 21, 2026 at 06:00:40PM +0000, Biju Das wrote:
-> From: Biju Das <biju.das.jz@bp.renesas.com>
-> 
-> The bridge core drops the reference held on bridge->next_bridge when
-> the bridge is freed. devm_drm_of_get_bridge() only provides a reference
-> owned by devres, so storing its result directly in next_bridge leads to
-> a reference imbalance and a possible use-after-free on unbind. Also,
-> devm_drm_of_get_bridge() is deprecated.
-> 
-> Switch to of_drm_get_bridge_by_endpoint(), which returns a bridge with
-> a reference held, to be released by the bridge core on free. Drop the
-> now unused <drm/drm_of.h> include.
-> 
-> Fixes: 7c4bda20eb0f ("drm: renesas: rz-du: Add support for RZ/G3L LVDS encoder")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+As a result, clk_set_rate() calls rp1_pll_divider_set_rate() with rate=0,
+leading to a division by zero in DIV_ROUND_UP_ULL(parent_rate, rate).
+The old code also silently discarded any error returned by
+determine_rate() and always returned 0.
 
-Tested-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-Reviewed-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+Return the result of clk_divider_ops.determine_rate() directly instead.
 
-Kind regards,
-Tommaso
+UBSAN: division-overflow in drivers/clk/clk-rp1.c:742:8
+division by zero
+Hardware name: Raspberry Pi 5 Model B Rev 1.0 (DT)
+Workqueue: events_unbound deferred_probe_work_func
+Call trace:
+ show_stack+0x18/0x24 (C)
+ dump_stack_lvl+0xc0/0xd0
+ dump_stack+0x1c/0x28
+ __ubsan_handle_divrem_overflow+0x8c/0x108
+ rp1_pll_divider_set_rate+0x300/0x340
+ clk_change_rate+0x33c/0xe5c
+ clk_core_set_rate_nolock+0x3cc/0x5dc
+ clk_set_rate+0x78/0x134
+ of_clk_set_defaults+0x548/0x918
 
-> ---
->  drivers/gpu/drm/renesas/rz-du/rzg3l_lvds.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/renesas/rz-du/rzg3l_lvds.c b/drivers/gpu/drm/renesas/rz-du/rzg3l_lvds.c
-> index 99ad6445d359..9cfc753be62a 100644
-> --- a/drivers/gpu/drm/renesas/rz-du/rzg3l_lvds.c
-> +++ b/drivers/gpu/drm/renesas/rz-du/rzg3l_lvds.c
-> @@ -20,7 +20,6 @@
->  #include <drm/drm_atomic.h>
->  #include <drm/drm_atomic_helper.h>
->  #include <drm/drm_bridge.h>
-> -#include <drm/drm_of.h>
->  #include <drm/drm_probe_helper.h>
->  
->  #include "rzg3l_lvds_regs.h"
-> @@ -223,7 +222,7 @@ static int rzg3l_lvds_probe(struct platform_device *pdev)
->  	if (ret)
->  		return dev_err_probe(dev, ret, "Failed to enable Runtime PM\n");
->  
-> -	lvds->bridge.next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 1, 0);
-> +	lvds->bridge.next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, 1, 0);
->  	if (IS_ERR(lvds->bridge.next_bridge))
->  		return dev_err_probe(dev, PTR_ERR(lvds->bridge.next_bridge),
->  				     "Failed to get next bridge\n");
-> -- 
-> 2.43.0
-> 
-> 
+Fixes: 41c9570e4178 ("clk: rp1: convert from round_rate() to determine_rate()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
+---
+ drivers/clk/clk-rp1.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/drivers/clk/clk-rp1.c b/drivers/clk/clk-rp1.c
+index 1dd276dd2bb3e..cfa7cbefad2ec 100644
+--- a/drivers/clk/clk-rp1.c
++++ b/drivers/clk/clk-rp1.c
+@@ -770,9 +770,7 @@ static unsigned long rp1_pll_divider_recalc_rate(struct clk_hw *hw,
+ static int rp1_pll_divider_determine_rate(struct clk_hw *hw,
+ 					  struct clk_rate_request *req)
+ {
+-	req->rate = clk_divider_ops.determine_rate(hw, req);
+-
+-	return 0;
++	return clk_divider_ops.determine_rate(hw, req);
+ }
+ 
+ static int rp1_clock_is_on(struct clk_hw *hw)
+-- 
+2.34.1
+
