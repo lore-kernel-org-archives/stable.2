@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797942524;
-	b=xZwLAS789qQvGuR2eYGGdY1RJiJiustL/1cISex+82id62EVo5CC9lb8DKAJJ7Rqx+YI
-	 RCsK4qEODSlX322cVDTMSV/Yici0hUT8GKERDlihlLmY8kgwTEZcLc+4HqzL0Ou9GcnyN
-	 byc6e2E25dCqw+cLDptIj766K8nMYAXqBj2LrdopijU6qVKLQiH1v3WBPGUK4i8em2ZOR
-	 lILKv0cN2gkFJv+aRQ2IHGdjrp6wRpe1yNqXEsmaJtY6dFFSPtmdn1XkKEKx59De5ZeLX
-	 ZQIqre4bivhSUCyP9lNoH9ICEuPkgH8PURmgWWAQkdcG/QSmSPO/uE40qGjmg9MOuIA==
+	t=1797942603;
+	b=MLahbomclcoFr4+DyNn3Cl7eCkU+U1torrzHQsRVPIWUSWzT+vyvuxU+pK9L8Wlw3d7m
+	 UVolHqrPi6mzM++1/AA+IiHPEqeS32IDcVb1XRl73F6tI90YmM5Vhxk3Y4E7hv83GuSfu
+	 T6m3L10KaTCW7eFajFVsJhpADPxgdJd9TheDQD8Rbs+dJ/aST4QDMpVN2l2g8Aab+aIFB
+	 MdaXK+2b9l5p4ElXNOwpQMcso4LAQJ1nJMtCntg+Mh7Cdjchrw3c0+ZOgKV82XHh/3rzC
+	 D7iD3pLJN8LlHirLb5SrqH0r4eyViCD2lPMPN4vxoi8FXl4GSVAIFElMz365J2+F78g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797942524;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5VziACOXxX8nU+gFcOAV59IFp2+DheMIToZP7blv2CI=;
-	b=Y1WBhNmX/62MSYpJGQ+TBtHkiXUUWCzr8J7Y++7ua1yuUNa8OST8RRfA5j5oDkJWM2qv
-	 ZGLpYlURsDDL/wVO3Rp20Q3aY8c+I5iwXsPtrqrOuZYcwMOMx3AcJxmgl5nDXLONJZvl7
-	 us8IyBNeh0kalkJ7kx0wAowuMnnGexW1+Hnxs20GYBX7KwzowJD0wNfztBMX8TChU+RoJ
-	 fCggwSCOI+HTtRFZTfSi0M93innPWPbQs4uQLP+HLGaL8RYm3NAsgP+NNkvMYgLpkpe/v
-	 D/W8lsAOAK/ArqglMJb/O6zigSUacueXM2tQmaqIFwPgozv+2CbPOZZQOf+nehEgosg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797942603;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=ZpG4wqHxn1/5DJyU7Fw0qpYTR5mfNbeG+XyRep86vBQ=;
+	b=ueTX05A9vSsvNU/umVjF9YE6N16vnY2EMkXvAaa36jH9hdDKZHK676lJQD3dJktMloIx
+	 WftYDAOiMeMIoeavhRgHw6TJsrAbuLi5RcD/yP/oCL8h6xFxV96HtrQAoAN3lIZjZx8Iw
+	 ojyqzK/jnNg0oRAMSSTU+BD8LutBT04mXvBjn4eRjJax6bGL/0cw0TIMKgWFpmtg2RnvR
+	 yXxApY3gIjuFbQnJy5bqpirSc4cKumWR4yVkFcXePWwDtuMzESQemigUJVJNwSBAl46DT
+	 8srhJkB5MJzjbfgzRKzxVMKur4A+8xZDLEDwwa0Iu8PE/A0jUlpBPEJ24MTukXqjh4g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebFXkPY6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=or5lGHqV;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58380606A31A;
-	Tue, 22 Dec 2026 12:28:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D993F606A31A;
+	Tue, 22 Dec 2026 12:30:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebFXkPY6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=or5lGHqV
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797942523;
-	b=SQiYP97L38ta91Fojo6sLX6/Syjxl6TzMlQkfEi0K9EmjHnebVXyX63QmkGGB38BfhLx
-	 tLEGbI4dnNMPsOHbclTLoVc2uUzeRVRBK3uw6nV7KWy0890y1Mc1dyVTkaWw6WviAiIQv
-	 4kwLTsn2La/7qwQGKAah7j9QQd+KqShzXfA9WGlr2AlaKV0R1c8emjKqLv41BUcOUAJa2
-	 P0TZmui01g393cfoPH3Be9lQkQLyl8l01AfBkktk5uf8uQVoIRBHBw76P2GzUb4C2Mmt3
-	 itWpV+vIeEADpb7zTqs8+/gBlqRaeMYvDoSl0gajj1zJ/43+2b8JihJNLSP9nvJhvew==
+	t=1797942603;
+	b=Aa7wX2fEJhKX9Vbx+eaujn5MQdMqJ27ybWnVxpNsDQL71F8xOLjnCGmuO1gjWOcj8GTr
+	 PjhZ9um1aHvU9HRPTCbTcX0qwF1kBmNB1zS6Y+qKYoOksuLF2Q+6tuIHqIFM1IscAHAO5
+	 hugrp3G8nVfaMeC0mafh4FZS1eFPtqO3jK5RHVhHZdirdf7UkgjNg2DORu4C32aF/YHHQ
+	 uP4QIPOS/aIouObHOyNy6Z+R/oXEj0Y9cJeo9AmLbiZg8JiDmJyyr9Je1CRqfJ+pzKeMG
+	 Pinl+/l7ggMuRW5YLLbcparobEXeZS7XAFM2euGIOFARspAIwCLM4sUedzvv/mi/ZOg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797942523;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5VziACOXxX8nU+gFcOAV59IFp2+DheMIToZP7blv2CI=;
-	b=V8okXnxsBiXuqTxvNx+O5wR6cPnCKUeXW39oZH0hY9SXCY6lYOZJASdK/3EhhjnSqCqA
-	 +D1JJFiMFsD9m1fVTEHCflSMot71HjxIBt18RtBGwljeUApJiypBpxlQLFyHBhvbtSloe
-	 6jXntMVIxxDjzDvnZdRzs/Jzm+bWLA9hLNIh/JAguHhpl6eVaJe8tUDQTLt+VwlxaFzug
-	 w3k6WvSGuDnP3eJ9EpGOq/Bez1XIMZCP/rz3KVxbXtUKgBWBqmFeJb/J6Bl1Ly8Wy86Pz
-	 bO4vdACa4tjrEILP/xL3ukBjpXSeLUzNvFUzIFhB2nKPFx+Wiuhqf0Yt5iMw4oQIGng==
+	c=relaxed/relaxed; t=1797942603;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ZpG4wqHxn1/5DJyU7Fw0qpYTR5mfNbeG+XyRep86vBQ=;
+	b=sbkSjupxXhf5Z012XvOreamwd9o/3g6vVROsii0VgTusW0H4U6VkmpgfpYZXJNnxsb1c
+	 PeWmOWZN/+PKtlimyGw+XrD57Rjed4+8YfohVKVGh0j9i6yLYaH2XtwSizHyGm3a7H7hC
+	 sFeEIFLtxQJxVhHwRmBI1gmBJn5w+sVo5OlEg+4i2OuT7s2eBQkNYH0EbmuVkbsTJ3BXy
+	 avdYBD7gn8ySQsQkeRksNki8PycpA6fCl0q5uOyFam8VTdrrUOFGup2zynyDDwUIwXbqK
+	 trGLQuLcN9zdho9fUUyczeTjfhiJ7pEYd7PS0ewGtRuQoUIbOpx5Jy6Z6tQ4lfWteJg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 387011F000D9;
-	Tue, 22 Dec 2026 12:28:43 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 156C81F000D9;
+	Tue, 22 Dec 2026 12:30:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797942523;
-	bh=5VziACOXxX8nU+gFcOAV59IFp2+DheMIToZP7blv2CI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ebFXkPY6kX2Mjb705ujhRXRzNuq8UdgCdcmC1yOc90TfFTtt4hm++6jlJSW/fRwcP
-	 m31WHSKfHMgfCF1oh9i7bFYDpI5YQN4fHqBoGggZYIHFaIqUjT0udsD+Dr0Kh0zvVu
-	 l6E65yw+Z0anVjZkDepx+2whQHNCOOs1T/K4AlHYCdR8QvkrjKTYyhY6cOPdwSavZG
-	 LpCyHH3V+Em0p8BURrnyR/LEA9SWxkr6EF6LJHG2k8d4OAP6t4SkeXB46qzEgLGGiG
-	 3M2uKwn2nqVJno/oP9XKTKFqXLLUdDTEt/WJnHSDfcA7m4FjoO+OgX6BRWl+qlJKlu
-	 aCrBiyWGbg5Tg==
+	s=k20260515; t=1797942603;
+	bh=ZpG4wqHxn1/5DJyU7Fw0qpYTR5mfNbeG+XyRep86vBQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=or5lGHqVlnE2GTGqS6GOm/V28Ju8fiQsXIi1yYsNPaxkCXqk+BK96doY0qFjLOZxQ
+	 2PLINM6sC7VfTA3WKy/o+MHwn7e6nusGNlfpiNUXke0yvrJce0yEHBrst9x9dPQfHi
+	 W+l9QlOtvBR6ZgV15sUxFkEmxygNTBkLNR0HhA2NewcF5HWeYW0aTYBwH5GpEvZWMR
+	 1dmkxb/N7h3Z0v0Q1TQGhO0lDunIjca3T988vtSir47BbCjL70iLqUmdyjWy9GE8b9
+	 fZrb3H8x3rLy7VI5MNOT3v0gloYsEgEFivaGZWU6HmWH61KkUtVSweUdVopBPN7OQH
+	 TrmCIUCL7yfeQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8DA3C56780;
-	Tue, 22 Dec 2026 12:28:42 +0000 (UTC)
-From: Juha Jeon via B4 Relay <devnull+jjuha.vt.edu@kernel.org>
-Date: Tue, 22 Dec 2026 12:28:24 +0000
-Subject: [PATCH v2] rust: opp: hold the required device in ConfigToken to
- fix a use-after-free
+	by lkml.kernel.org (Postfix) with ESMTP id 97DA156785;
+	Tue, 22 Dec 2026 12:30:02 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Subject: [PATCH v3 0/3] fs/ntfs3: accept later attribute segments written
+ by ntfs-3g and ntfs
+Date: Tue, 22 Dec 2026 13:30:01 +0100
+Message-Id: <20261222-b4-ntfs3-extent-checks-v3-0-8e0b50817fc2@proton.me>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,175 +85,100 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-opp-required-dev-v2-1-87a7b33583d4@vt.edu>
-X-B4-Tracking: v=1; b=H4sIAOdsKmsC/32Nyw6CMBBFf4XM2jFtDU1x5X8YFkAHGReAfUVD+
- u9S3Ls8ybnnbuDJMXm4Vhs4Sux5mXdQpwqGqZsfhGx3BiWUlkrWuKwrOnpFdmTRUkLT0SAa25h
- ajLDPVkcjv4/kvf2xj/2ThlA6xZjYh8V9js8ki/cnnyRK7GphjRSm1/pyS+FMNkKbc/4CPFnnS
- L8AAAA=
-X-Change-ID: 20261215-opp-required-dev-8aec09d9850f
-To: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, 
- Stephen Boyd <sboyd@kernel.org>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, linux-pm@vger.kernel.org, 
- rust-for-linux@vger.kernel.org, stable@vger.kernel.org, 
- Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, Juha Jeon <jjuha@vt.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797942522; l=6373;
- i=jjuha@vt.edu; s=mir6; h=from:subject:message-id;
- bh=Zun64/XS4fHlUixuxFjz76w+OlTMePgxDWa1i7N78Do=;
- b=65Q0RlyKVEXBnaYlrQB71d1CspOjiBoEE9LB2YBDWit+ftdoDukm94GVxKp4oXy2ibZRRL7D6
- qmpmGTQqbTCAW/KxxVScQUxzQdbiD5gRFzjlxbj8L8Gtj79MpzDloAG
-X-Developer-Key: i=jjuha@vt.edu; a=ed25519;
- pk=+Su1nHA9TVNSDwJn1gukeF/8lCMOto+hEOEZR8XHrvU=
-X-Endpoint-Received: by B4 Relay for jjuha@vt.edu/mir6 with auth_id=1882
-X-Original-From: Juha Jeon <jjuha@vt.edu>
-Reply-To: jjuha@vt.edu
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XOTW7CMBAF4KsgrxlqTxKXsOIeVRceZ0IMwkEeE
+ 1Gh3L1x2LBh+ebn03sq4RRY1GHzVImnIGGMS6i2G+UHF08MoVuyQo3WGDRANcTcSwX8yBwz+IH
+ 9RcDjHhv6bitnSS3Pt8R9eKzwz+8ry53O7HPRygU5YaDkoh/KaEW/rk4yp7IeguQx/a3FJlOYV
+ wfU9acOkwENtrau6Um3pPvjLY15jLsrq9Jhwnem+cjgwnS+Qm1b25F178w8z/9Xu3PkNAEAAA=
+ =
+X-Change-ID: 20261121-b4-ntfs3-extent-checks-c2825b793a6b
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: Zhan Xusheng <zhanxusheng1024@gmail.com>, 
+ Joas Antonio dos Santos <joasantonio108@gmail.com>, ntfs3@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Ernest Borowski <ernest.borowski.git@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3315;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=bjAQ5di8gaEEH7UZJ9iOBLWodozIWunyx7hQ3S4ePgs=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmytXM93F+su6L7YFnslOGtHxSFP7nmaf9ZPVL3AHGbMv
+ ywyySW+o5SFQYyLQVZMkaXj/40Qn5Bvn5bFafXBzGFlAhnCwMUpABN5rMXIcOdq49kppZUv+kz6
+ 42puirBF37x1OLzuyqftPNcXcbCyVjMy9Mh+0dP7eNz1bMbpLXZp6hY1PtfktLaf/aocMouTU4+
+ VDwA=
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
 
-From: Juha Jeon <jjuha@vt.edu>
+mi_enum_attr() checks every attribute segment on its own, but two
+of its checks assume that a later segment (svcn != 0) carries the same
+flags and compression unit as the first one, or none at all. Files
+written by ntfs-3g and by the ntfs driver do not always match that, and
+ntfs3 marks them bad although ntfs-3g, ntfs and ntfsck read and check
+them fine:
 
-Config::set() passes the raw pointer of the device stored by
-Config::set_required_dev() to dev_pm_opp_set_config() and then drops
-the Config, and with it the ARef it holds to that device. The OPP core
-takes no reference either: _opp_set_required_dev() stores the pointer
-in opp_table->required_devs[], and _set_required_opps() uses it on
-every OPP change until the configuration is cleared. If the required
-device is freed before that, the next OPP change reads freed memory.
-Safe Rust code can get there. So, the abstraction is unsound and the
-SAFETY comment on the dev_pm_opp_set_config() call is wrong for the
-required device.
+ - a sparse file whose later segments were created before it became
+   sparse keeps those segments flagged as normal, and their vcns may lie
+   past the end of the volume (patch 1, a regression in v7.3);
+ - ntfs-3g stores the compression unit in every segment of a compressed
+   file (patch 3).
 
-Keep a clone of the ARef in ConfigToken. Fields are dropped after
-Drop::drop() returns, so the reference is released after
-dev_pm_opp_clear_config(). Update the SAFETY comment to match.
+Patch 2 closes a hole that patch 3 would otherwise open: ntfs3 never
+checks that the segment it takes for the first one starts at vcn 0.
+In a record without an attribute list, a crafted $DATA segment that
+starts at a later vcn is used as the start of the attribute. A nonzero
+compression unit kept such a segment off the compressed paths so far.
 
-No in-tree driver calls set_required_dev() today. In a test, a module
-with no unsafe code calls set_opp() after the required device has been
-removed. On v7.4-rc5 (arm64 QEMU virt, KASAN), every iteration gave
-this report:
+The two cases above are reproduced on a fragmented 64 MiB volume with
+512-byte clusters in QEMU. With the series applied, ntfs3 reads all test
+files with the expected contents, and the remaining checks still bound
+every segment. For patch 2, ntfs-3g writes a plain and a compressed
+file, and their $DATA segment is then moved to start at vcn 16. Without
+the series ntfs3 loads the plain file, with v1 it loads both, and with
+v2 it refuses both.
 
-  BUG: KASAN: slab-use-after-free in dev_pm_domain_set_performance_state+0x3c/0x8c
-  Read of size 8
-  Call trace:
-   dev_pm_domain_set_performance_state
-   _set_opp
-   dev_pm_opp_set_opp
+Zhan Xusheng's "fs/ntfs3: accept $Bad covering the last partial
+cluster" [1] relaxes the same evcn check for the first segment
+of $BadClus:$Bad. The two accept different cases, but they edit the same
+comment and lines, so whichever is applied second needs a small manual
+merge.
 
-With this change, none did.
+Joas Antonio dos Santos's "ntfs3: reject on-disk c_unit values that
+cause shift overflow" [2] adds a bound on c_unit two lines above
+the check that patch 2 changes. The two do not conflict in meaning, but
+the one applied second needs its context adjusted.
 
-Fixes: ce32e2d47ce6 ("rust: opp: Add abstractions for the configuration options")
-Cc: stable@vger.kernel.org
-Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Signed-off-by: Juha Jeon <jjuha@vt.edu>
----
-The fix could instead go in the OPP core with get_device() in
-_opp_set_required_dev() and put_device() in _opp_put_required_dev().
-That would cover every user of required_dev, but the C users today
-(genpd and dev_pm_domain_attach_list()) clear the configuration before
-the required device goes away, so they do not need it. I can send the
-C version instead if you prefer it.
+The series is based on the master branch of the ntfs3 tree,
+https://github.com/Paragon-Software-Group/linux-ntfs3.git (6ad211033e3e).
 
-With either fix the removed device stays allocated until the
-configuration is cleared. genpd has taken it off the domain and set its
-pm_domain to NULL by then, so later OPP changes skip it.
-
-ConfigToken does not hold the device passed to set() either. The OPP
-core keeps bare pointers to it in four places. The clocks named in the
-configuration and the table's own clock keep a pointer to its name,
-which clk_summary in debugfs prints. The table's interconnect paths
-keep the device, and interconnect_summary and the icc_set_bw
-tracepoints read its name. The tracepoints also read it when the paths
-are put as the table is freed, which can happen inside
-dev_pm_opp_clear_config(). The table's device list keeps the device
-until the table is freed, and debugfs reads it there when a table
-shared by several devices is released. So, a ConfigToken kept after its
-device is freed can lead to reads of freed memory, but only through
-debugfs or tracing. None of these is reproduced. C callers have the
-same rule. Holding a reference to the device in ConfigToken the same
-way as the required device would cover the usual case where only one
-device uses the table. I can send that as a separate patch.
-
-Tested on v7.4-rc5 (arm64 QEMU virt, KASAN) with a test module that has
-no unsafe code and test-only scaffolding, a genpd provider without
-hardware and a bus whose unbind removes the required device. The
-control keeps its own reference to the required device. Each case ran
-15 times, 2000 iterations per run. Iterations with a KASAN report, the
-same in every run:
-
-    v7.4-rc5               test      2000
-    v7.4-rc5               control      0
-    v7.4-rc5 + this patch  test         0
-    v7.4-rc5 + this patch  control      0
-
-rust/kernel/opp.rs and drivers/opp/core.c are the same in v7.4-rc7. The
-patch builds on v7.4-rc7 and applies to next-20261211. The test module
-is at https://github.com/jjuha0/rust-opp-required-dev-test/tree/v1.
----
-Changes in v2:
-- Add Cc: stable (Andreas Hindborg)
-- Reword the SAFETY comment as Andreas Hindborg suggested
-- Add Reviewed-by from Zhongqiu Han
-- Link to v1: https://patch.msgid.link/20261215-opp-required-dev-v1-1-a50d8108b663@vt.edu
----
- rust/kernel/opp.rs | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
-
-diff --git a/rust/kernel/opp.rs b/rust/kernel/opp.rs
-index 62e44676125d..c18af86e6be2 100644
---- a/rust/kernel/opp.rs
-+++ b/rust/kernel/opp.rs
-@@ -314,12 +314,17 @@ fn config_regulators(
- ///
- /// Returned by the OPP core when configuration is applied to a [`Device`]. The associated
- /// configuration is automatically cleared when the token is dropped.
--pub struct ConfigToken(i32);
-+pub struct ConfigToken {
-+    token: i32,
-+    // The OPP core keeps the required device's pointer until the configuration is cleared, and
-+    // takes no reference to it. Keep one here; it is dropped after `dev_pm_opp_clear_config`.
-+    _required_dev: Option<ARef<Device>>,
-+}
- 
- impl Drop for ConfigToken {
-     fn drop(&mut self) {
-         // SAFETY: This is the same token value returned by the C code via `dev_pm_opp_set_config`.
--        unsafe { bindings::dev_pm_opp_clear_config(self.0) };
-+        unsafe { bindings::dev_pm_opp_clear_config(self.token) };
-     }
- }
- 
-@@ -492,10 +497,14 @@ pub fn set(self, dev: &Device) -> Result<ConfigToken> {
- 
-             // SAFETY: The requirements are satisfied by the existence of [`Device`] and its safety
-             // requirements. The OPP core guarantees not to access fields of [`Config`] after this
--            // call and so we don't need to save a copy of them for future use.
-+            // call, except the required device, which it uses until the configuration is cleared.
-+            // The returned [`ConfigToken`] keeps a reference to the device until then.
-             let ret = unsafe { bindings::dev_pm_opp_set_config(dev.as_raw(), &mut config) };
- 
--            to_result(ret).map(|()| ConfigToken(ret))
-+            to_result(ret).map(|()| ConfigToken {
-+                token: ret,
-+                _required_dev: self.required_dev.as_ref().map(|(req, _)| req.clone()),
-+            })
-         };
- 
-         // Ensure the closure does not accidentally drop owned data; if violated, the compiler
+[1] https://lore.kernel.org/all/20261119070319.3803611-1-zhanxusheng1024@gmail.com/
+[2] https://lore.kernel.org/all/20261108-ntfs3-cunit-fix-v1-1-fb8d02b3f8a2@gmail.com/
 
 ---
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261215-opp-required-dev-8aec09d9850f
+Changes in v3:
+- Patch 2: also keep the attribute list while it names a later segment,
+  and check the segment in ni_find_attr(). Otherwise, removing the list
+  could make a later segment of a crafted file look like the first one.
+- Link to v2: https://patch.msgid.link/20261205-b4-ntfs3-extent-checks-v2-0-dc320696db6a@proton.me
+
+---
+Ernest Borowski (3):
+      fs/ntfs3: do not bound the vcns of later attribute segments by the volume
+      fs/ntfs3: reject a first attribute segment that does not start at vcn 0
+      fs/ntfs3: do not require compression unit 0 in later attribute segments
+
+ fs/ntfs3/frecord.c | 13 +++++++++----
+ fs/ntfs3/inode.c   | 10 ++++++++++
+ fs/ntfs3/record.c  | 27 +++++++++++++++++++++++----
+ 3 files changed, 42 insertions(+), 8 deletions(-)
+---
+base-commit: 6ad211033e3e31dbbc8c6c1b8a0949adc7ddf2e9
+change-id: 20261121-b4-ntfs3-extent-checks-c2825b793a6b
 
 Best regards,
 --  
-Juha Jeon <jjuha@vt.edu>
+Ernest Borowski <ernest.borowski.git@proton.me>
 
 
