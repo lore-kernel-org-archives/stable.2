@@ -1,49 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797937746;
-	b=3KravV9xU2fAXIqe+5JSECNuAmX4qve+g7Qse6kk1DprA1cKbo/dEdzXTzgrwRVzp1It
-	 2Yis9RmpJlZY4X2eRa9G5bHMICz87AP0EZlvNTJo4ET9YmPiVt1fGDioc2att1BCJvBdf
-	 TTGHL2YNgp7VM8jUyd4UmLRfL9AiLFs27T/cin+ALoa5vTutWS5OZ3vZvlMaQrmA3gSER
-	 MYv9u6Lwy7+MJtQsQA482NDy76coX73GQZWxImJ0HsutPRxfIMYaykEU+A2FTbPz5ijjG
-	 6tKvLq8lSxoB0k+mX+wd7RCVLfaUDSQrgKFECz9n9rjaOF/vgP0Iu9D16Yp1LwEkHzw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797937746;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=x3DzaSckw0oubzVqvCXHlB/wIADd2NLaCm1DZiP2WM0=;
-	b=r4moSRRp0BXwKlfo9QEC3DgEJ2OxZCMX2nU6aKvAjFB610wBYnImMTtdSoa6iiVrx87h
-	 StTikxNC9AM/PH2J83buEfhHTqz4BoTI/MrWJh+8NZBsR4gzLGFdJzEUNuljNT+ZJxDwT
-	 mPsr8xuYzU+YdaBEWXAyepwl0cJhQZwGk6xrgVkJDRTUHB3eoe7HTXRtHJtp5I6KP5FnJ
-	 B4Usmyy2UNqb1rqmLJeMAzzfN0EiYT5YvjgqgTgG/qJdg4B6xhLUgU5upyP23KT9evjYM
-	 s3oeQvmR5g/U59pHeOWUqdp8DGbkEzcFBlx2GJgXaTFTn6t6opw4SRmEPxNw24cD98w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qCiw2HxI;
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797937864;
+	b=c4/W5TvjTtPLYXL8gOlOetSzgWip7MvtsvzRacAe3dSjATKhJVEIsqb1ZYe7Ici4bh74
+	 KEaw3UOrFrSFRkGtvEwzHj4lQ3g7RfIym2Q+hipIOSgWs5OK38qIZOpunC4FkcQEYNyI2
+	 RSOUfeBlKHtPzPOCmx4pt0rs5MJdMwhTXy2f2p7tN3dimbuTxu33tR3wXG8e8sNPNQ5pM
+	 H8L/TCMR8SZZNWMyde5jsaXjgsOHWJ+CeSybldFg+vlpc/FQ/GuXwgbEeUxpkVd1BSVjn
+	 nr4AwC0fJOUAVyxi+MDxzasoWKqTstQ5CQ7ssMZT2+qkAA5mwn2ZIcfV9+eDRy5RU4w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797937864;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=KZ+zoVJVpxA0MGmDbIPwPMUsqEaEEfzxmrjP2A0WrQk=;
+	b=o138eqmHyTittzVKNDBK4HQPBKSD/cD0uxnUnK2XV9eEShjG6Eu+fv7QY4ZGxsdk5L02
+	 vwK4YZEaT5y5BXYaddMSWZDitE4h4L8A8o/gRpc61or6ptTqqAiWcad6sSO/pAQEBByfs
+	 VnMVdG/BZvpiASHywknCb6JwlF7mgKQR+m/tcBaj51nJQXy3e6snBc2xrBI8m1a8FMHeY
+	 KMffvddI4InPzFo6HIBaREOD2WgoVVxtFrTZFo2WJU7zzwtuAE4k8hzqGwf+FfXcF36fG
+	 WNFiaNPwNyKduhS4fbNjcAU/a61rJPuCydFc/sq9Or0Lp+Pnlozya3wKrjpfBadRJaA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWSpoPOC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D96606A334;
+	Tue, 22 Dec 2026 11:11:03 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWSpoPOC
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797937863;
+	b=HOTx8VjUU+7qHrL+TtBKG5j27wkNAuOMbTtHpLX2xdqPv32Tjrtl1L5l8j4VTFIU9sve
+	 4rc1H39XWdW/jNoD0ERWNaRYTkyKf9qRn/HhcyGTV536zbcALkX+/mxkHSdIf0P4OQwC5
+	 kkJ3iM9MEallhILCyE40YhSQAyUPVto6qhUTRvvfxCg4nYkLY2lppMK+n7ASwVOWheZek
+	 T03EoPa0epQMsrTaTKMKgwiQoMkRX8ZcrkT5Mm4odetzrxc4q2Z4oUmbTmUP/qG1PF7aZ
+	 pNYFiUkKsoJggyr3riOJd9PWjzpkdSorWPpAim6D55rry8n+nxDfDLaWavDwHLwrTWw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797937863;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=KZ+zoVJVpxA0MGmDbIPwPMUsqEaEEfzxmrjP2A0WrQk=;
+	b=hGNeAwRDAo5PgrRv2AwhaLYgIga41bjPG+Vk1IluSw/TcSQbHQFkG3YOiylvcPsU2Zde
+	 We+cCZo8gxIOX0ZTOZ7PsIejLWWiFgi2ExiGNTLqDfRJKafzStQL+iNdMkFOvypPPEjtx
+	 fIQbRrOD+F1Jz4zzzR/iZDAwTTGObk1WB8ig2NMIgMOK11xufFvyCMYfZbQlobdtUdk2Y
+	 6AaX9r37ZSW516kz43DhWwLi4F0UvdANeZ8Zur3oXGG+5E0j5gu/VzT1J9LCnkDZCZE67
+	 Rovn9lK3WW/eKbqoHuNhr+IUR5jY4e0BP7o1AXQ/rEzJQwl0R810OPgiFm5uhr544kg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5115606A338;
-	Tue, 22 Dec 2026 11:09:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5115606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qCiw2HxI
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797937736; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=x3DzaSckw0oubzVqvCXHlB/wIADd2NLaCm1DZiP2WM0=;
-	b=qCiw2HxINa5ANxv6NbprPTNudawLbRBH6XayPmcHuhrSNex03bN4kwx7QN/5EZYR/nCYVvjUrcO2Ysc7ZFLhDb2HxvKMDncIvuNw5CeNNTXxRVXZaS3j0XDOuKMaErl59MPcyIQpFR0MHZHybr1MjytVAoTLwPx7xNubKP+OD2A=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065140142;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=11;SR=0;TI=SMTPD_---0XI4rWBV_1797937734;
-Received: from 30.221.151.54(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XI4rWBV_1797937734 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 19:08:55 +0800
-Message-ID: <7474c47e-1eb9-4d02-a7eb-d128e97eb349@linux.alibaba.com>
-Date: Tue, 22 Dec 2026 19:08:54 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 31D5C1F000D9;
+	Tue, 22 Dec 2026 11:11:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797937863;
+	bh=KZ+zoVJVpxA0MGmDbIPwPMUsqEaEEfzxmrjP2A0WrQk=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=KWSpoPOC203pJNRta1hHD3EWQAW7kDerYqHNzlAo8oyYxC9w4v0ru4GnLxs6sCvkR
+	 //3ilAumlf/RSJ9/GsAyp/QjpQlEycTsB/maV4SbOeNbxg8RZP+yGqvhearatw5LAn
+	 KQd3PNH+X6EgTSgDVmZwj+5pvOGxAyqYFlzDsG7UhdPdMOYdSptDifw1XoDauIiXi6
+	 OTC5zbaRc9zphUe5dDZUPUdKiJ0GeCxf/4WjvO3d7qfVuOt3LcC94hAMdmW1h4ZhN2
+	 g7F20wwEOP1OzW7SEdOpGmE7qNM9AVv/GlhkLRC/QuChXAiOzPeVV1Nm8+HKv0eCOa
+	 PTsNufwIUegQA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 736E25674B;
+	Tue, 22 Dec 2026 11:11:02 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno Sa <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] iio: buffer: protect iio_buffer_flush_hwfifo() with
+ info_exist_lock
+Date: Tue, 22 Dec 2026 19:11:01 +0800
+Message-ID: <20261222111101.389-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,84 +90,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] jbd2: fix NULL superblock deref and lost error on
- journal load failure
-To: Jan Kara <jack@suse.cz>
-Cc: Theodore Ts'o <tytso@mit.edu>, Andrew Morton <akpm@linux-foundation.org>,
- Heming Zhao <heming.zhao@suse.com>, Mark Fasheh <mark@fasheh.com>,
- Joel Becker <jlbec@evilplan.org>, linux-ext4@vger.kernel.org,
- ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
- Kun Hu <huk23@m.fudan.edu.cn>, stable@vger.kernel.org
-References: <20261219072958.1277992-1-joseph.qi@linux.alibaba.com>
- <ur7g5iyb7t4xncncyid4j75mikxfg5n5grb6datds5rg2fjqbd@esgioknac2bb>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <ur7g5iyb7t4xncncyid4j75mikxfg5n5grb6datds5rg2fjqbd@esgioknac2bb>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797937861; l=2646;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=MyaYM+wpxTztl9APNnxfNPh0LLsShuC9mRR9erX1lIM=;
+ b=NtePg60jfVgbWqAqfkPPr5u6LaadP7zUSqiyfbVuV/fjeU+4C4iXMdAJ13McyuRBqOuVT30T7
+ wHAeHEihFf8DB2HskMZAT3sl3BwtTBGkkWdBWA++TC9gH5g0zoqjU4+
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
+
+From: Bin Luo <luob87709@gmail.com>
+
+iio_device_unregister() disables all buffers and sets indio_dev->info to
+NULL under iio_dev_opaque->info_exist_lock so that open file descriptors
+cannot invoke driver callbacks after device removal.
+
+However, iio_buffer_read() calls iio_buffer_ready() ->
+iio_buffer_flush_hwfifo() without holding info_exist_lock. Even though
+iio_buffer_ready() performs a lockless check on indio_dev->info and
+iio_buffer_is_active(buf), a concurrent iio_device_unregister() can clear
+indio_dev->info right before iio_buffer_flush_hwfifo() dereferences
+indio_dev->info->hwfifo_flush_to_buffer:
+
+  KASAN: null-ptr-deref in range [0x00000000000000a0-0x00000000000000a7]
+  RIP: 0010:iio_buffer_ready+0x1e2/0x2b0
+  Call Trace:
+   iio_buffer_read+0x2ec/0x6c0
+   vfs_read+0x16e/0xb70
+   ksys_read+0xf4/0x1c0
+
+For drivers that implement .hwfifo_flush_to_buffer, the same race also
+allows the callback to run concurrently with buffer disable or after
+iio_device_unregister() has returned and driver teardown has proceeded.
+
+Serialize iio_buffer_flush_hwfifo() with info_exist_lock, checking that
+indio_dev->info and its hwfifo_flush_to_buffer callback are still present
+and that the buffer is still active under the lock.
+
+iio_buffer_flush_hwfifo() is only reached from iio_buffer_read() in process
+context with no locks held (iio_buffer_poll() passes to_flush = 0 and never
+calls it), and driver hwfifo_flush_to_buffer callbacks only take
+driver-private locks already nested under info_exist_lock.
+
+Fixes: f4f4673b7535 ("iio: add support for hardware fifo")
+Fixes: c6f67a1f55a7 ("iio: allow userspace to flush the hwfifo with non-blocking reads")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+ drivers/iio/industrialio-buffer.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/iio/industrialio-buffer.c b/drivers/iio/industrialio-buffer.c
+index 4294101..1a5277f 100644
+--- a/drivers/iio/industrialio-buffer.c
++++ b/drivers/iio/industrialio-buffer.c
+@@ -82,9 +82,15 @@ static size_t iio_buffer_data_available(struct iio_buffer *buf)
+ static int iio_buffer_flush_hwfifo(struct iio_dev *indio_dev,
+ 				   struct iio_buffer *buf, size_t required)
+ {
+-	if (!indio_dev->info->hwfifo_flush_to_buffer)
++	struct iio_dev_opaque *iio_dev_opaque = to_iio_dev_opaque(indio_dev);
++
++	guard(mutex)(&iio_dev_opaque->info_exist_lock);
++	if (!indio_dev->info || !indio_dev->info->hwfifo_flush_to_buffer)
+ 		return -ENODEV;
+ 
++	if (!iio_buffer_is_active(buf))
++		return 0;
++
+ 	return indio_dev->info->hwfifo_flush_to_buffer(indio_dev, required);
+ }
+ 
+-- 
+2.43.0
 
 
 
-On 12/21/26 10:26 PM, Jan Kara wrote:
-> On Sat 19-12-26 15:29:58, Joseph Qi wrote:
->> journal_fail_superblock() clears journal->j_sb_buffer when the journal
->> superblock cannot be validated or reset, so that jbd2_journal_destroy()
->> will not write back a bogus superblock.  Two problems remain on that
->> path.
->>
->> First, jbd2_journal_destroy() calls jbd2_journal_abort() when
->> jbd2_check_fs_dev_write_error() reports a writeback error, before it
->> checks j_sb_buffer.  jbd2_journal_abort() -> jbd2_journal_update_sb_errno()
->> dereferences j_sb_buffer unconditionally, so a NULL j_sb_buffer crashes:
->>
->>   BUG: KASAN: null-ptr-deref in jbd2_journal_update_sb_errno
->>   Write of size 8 at addr 0000000000000000
->>   jbd2_journal_update_sb_errno (fs/jbd2/journal.c:2056)
->>   jbd2_journal_abort (fs/jbd2/journal.c:2628)
->>   jbd2_journal_destroy (fs/jbd2/journal.c:2179)
->>   ocfs2_journal_shutdown (fs/ocfs2/journal.c:1126)
->>   ocfs2_mount_volume (fs/ocfs2/super.c:1817)
->>
->> This is reachable when mounting a corrupted ocfs2 image:
->> ocfs2_journal_init() marks the journal loaded, then jbd2_journal_load()
->> -> journal_reset() fails with "Journal too short" and NULLs j_sb_buffer;
->> the mount error path destroys the journal and aborts it on a recorded
->> fs-dev writeback error.  Gating that abort on the fs-dev errseq, rather
->> than the checkpoint IO error flag, is what lets it fire on mount failure.
->>
->> Second, that writeback error is passed to jbd2_journal_abort() but not
->> to the return value, and the only other place setting err (-EIO) is
->> inside the if (journal->j_sb_buffer) block.  With j_sb_buffer NULL,
->> jbd2_journal_destroy() returns 0 even though it aborted the journal.
->> ocfs2_journal_shutdown() then treats the destroy as successful and calls
->> ocfs2_journal_toggle_dirty(osb, 0, 0), clearing the dirty flag so the
->> next mount skips recovery that should have run.
->>
->> Return early from jbd2_journal_update_sb_errno() when j_sb_buffer is
->> NULL (there is no superblock buffer to update; this also covers the
->> ext4 caller), and propagate the writeback error to
->> jbd2_journal_destroy()'s return value so the caller does not mark the
->> journal clean after a failed writeback.
->>
->> Reported-by: Kun Hu <huk23@m.fudan.edu.cn>
->> Link: https://lore.kernel.org/ocfs2-devel/0FA09DCE-DC1E-4E56-A460-4E540C82A3AE@m.fudan.edu.cn/
->> Fixes: 62ec1707cb07 ("jbd2: replace journal state flag by checking errseq")
->> Cc: <stable@vger.kernel.org>
->> Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-> 
-> Yeah, even better. Still feel free to add:
-> 
-> Reviewed-by: Jan Kara <jack@suse.cz>
-> 
-> but my comment regarding BH_Verified still holds :)
-> 
-Thanks for your proposal.
-
-Yes, it is better for mainline, and jbd2_journal_update_sb_errno,
-jbd2_journal_update_sb_log_tail and jbd2_mark_journal_empty are all
-protected in a centralized guard.
-
-I'll draft a patch based on your proposal once this is picked.
-
-Thanks,
-Joseph
