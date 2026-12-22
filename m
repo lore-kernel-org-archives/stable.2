@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.229.205.26
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797906719;
-	b=h/GjglnG2xOC8nrYPeKCfLeoAykjUy7hjX0zJZDLOl1k9h47Ud5wdUfUh+xkzVJcGO+r
-	 0Dx2dsWekaBPTnoqwa5QnOKFqdm6JyZOtmD+KsUfQEEgYLBbSEjsMX5dnG6OUj6Hja/fK
-	 2ACSj9kCLFrUZz73mrx5Fj7Cg+yOTCYeH8cVwCzmCPPY39idBr3vB0QNDIkrTD0Nmbzj+
-	 boClgKd21btmQQAaJCgDxyRkbNnWClOaiPyJzGI0FeLLhLwxyOzdb16FQMkmBMWkSUktg
-	 LKegtnJE1n8xp01PPa01VA9VXCrFmePEUztPhOPX2D6DReeIBhgikCys8lNSDKEglGQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797906719;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=U+9q8UefgU0vXve50GQefOmjgPeC7o1CUQNKwuovBMA=;
-	b=LbviAKNvX6RrE4OSkMcgD7zFnW0xGTu/oQPHAZnvxspZgakLmI48JGqF0Le4ASune9To
-	 sq7EqCHLZF7b1+kXR4iBUZUg5dVTQnY0V3S6ReA1nkceBsBT/gKu3wrdpRzMk00Ju4WEG
-	 Ktb3C+RAmM6sj/RLRYpzeOL2eUWsiweGYnwEvLY92D8zjE0SmhDsvsiNIhxM95IRN1Eye
-	 YXP3kbntsDrdOmsosfLGM+v7SN3QijXCMW5mC0KzX6JYptvs7fOYb0Qkzqxagp6To5+4j
-	 5e7xNX0TNsjUVe3y+nV7HgFfcVnAM0rCJbD6DTXqXvvtXR8UHTuAO1PkvqNAzYRq4+Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=52.229.205.26
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.229.205.26])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94166606A333;
-	Tue, 22 Dec 2026 02:31:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94166606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=U+9q8UefgU
-	0vXve50GQefOmjgPeC7o1CUQNKwuovBMA=; b=pQFjPOSxMTA3WbpMAghwzMz+5x
-	3oPA9qN57rjeaiiusAxNCuKA3zBXpofrM2DSdtIKCBTjDQilRDTefgsrhldPx7IX
-	6NHuxuB/ok8UcWKxAh2Lwx9uP3FtRESlWC3WIpYI7E+sIKsSxbMQyCO7KFiNo/UG
-	IFHRVz/EnQDxWMw2I=
-Received: from stu.xidian.edu.cn (unknown [113.200.174.124])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkCGzSAI4SlrwxMYAA--.10847S2;
-	Tue, 22 Dec 2026 10:31:37 +0800 (CST)
-From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>
-Cc: John Garry <john.garry@linux.dev>,
-	Jason Yan <yanaijie@huawei.com>,
-	linux-scsi@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Shuo Qin <23159100078@stu.xidian.edu.cn>
-Subject: [PATCH v3] scsi: libsas: Bound the host name copy in manufacturer information
-Date: Tue, 22 Dec 2026 10:31:36 +0800
-Message-Id: <20261222023136.22692-1-26031212453@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797906792;
+	b=hOkd79CesdsnvxaUyxcaabM/Ke+kIR8pPj9s20b2OvDxINpblHJNaau6U52MdaEcbDKB
+	 WWRNbaONtGe+ebeY1NXmDhceGGye0NBgwNpaK0xjQSi3oIa0lGDX9y/UMtGdvAPA9bwWU
+	 rNQ5oiqojxx0iOP7sWx9loo6nFfPTVmtx9Bu7AyCyggrhVh8BI6GfwI55vYzTUNJB2NJW
+	 WrlQDNn/CbMmKepgybCUAeI7+tR6ZY5CqWQcfUCElyXpvb4bes1gkZFTULpdeYUnPFUJo
+	 ISxLG/BgPYLQLWpTY3WpwgTHVsFWa4cplHX96RzmjbQppybO37WWa/udPf6vu2uDdMQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797906792;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qt9z60IPcqjlnG87+adzvyMN2EhrXyElGlwYASj6ViI=;
+	b=QG3bkNLaE65tsL4zAMduG4TGAWe07JsqCwI7dpjKOB5jOibgoZaJ0AEkTlozBMeyhqIe
+	 h0r4rJXsbJOhBdW3wKfVIDM1Xjv43BM8E1OcocdbG18Y3E2DdvKffkAaOFzS0FBUIbrWE
+	 rx+gAnxb5JMNBlO8JdQjh0/3fGdSq+2yZ+EmA4aA1aNs6O3Yd89Sp22PbS8yjTFbmvURW
+	 f7DxYTSOf2TyeJPPmHNG1ejj7OWoQRzkqQ5h8IWjdQGofIQ3CpA/qzABFGaRA96wvuBZG
+	 Tn0Ul35iE/p1rYx460Cwnp6uskm7bcwBHXiUJair0IsGJdt1EywI9jYUkc+6Pd/h2/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPz3ryUh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9142606A31A;
+	Tue, 22 Dec 2026 02:33:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPz3ryUh
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797906792;
+	b=Km7y6WV5sluMu3uWUrvGK4Mf8bE5nt3lI6m6fFbJEShuagN4CGBzcZ61AKFh4D31kSru
+	 sVRUzu+BwfMT9ig+aspZDs2EPiy0aBhkQD4Hnr33XyLyt7Jk7+trqbk9yLpo8cbCdrzbk
+	 QCM8BBd4y0g1jh8ukjzMs1AcFjxf7gHgN3nTrqj8bad/1Bjr+RChkCw5427KRz/N3YU8h
+	 yuofyPVxDu6qAsqAxe4IpwI6LtXIhCv5YRF0MTaMI6Gw6YwDqrp5TGkiwFjjv5G0BOuy2
+	 dWng4pyOYKfX6pjF2kykFKSDzEFrzG41UEab+YjtqCjOpchdCabJbq9odTEIldS9r0A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797906792;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qt9z60IPcqjlnG87+adzvyMN2EhrXyElGlwYASj6ViI=;
+	b=fIVPL7sSyNZ+szNIPzAFIzixV/trjswsBgpBlfVDV7izAGOUbVBX8iMs2KcFQU6D5xdz
+	 NliyvuY5CjmFnmsb32miDnWPPvLQApBvstN4wJzpLFsgpa2lRN1DpkoHj4kFszAZ66PV0
+	 c0ANpe/A0Wz8mQWyy1vbIQdIT9F8eCSnryoFVQZinQxYimt63cxF33NnXjBL6CJ4jv2qh
+	 70SYLh+af7MRL6i0UXnJH0zY9b+T7BFFaz3FCrb0mTm16XEZHvvVT0WbUv67O50RPYxFt
+	 wUuHaDpRAb7k7owv7lT+JFdEvBahhl3X4pPwuqxgZ9bI4M3P4zxAhioWGFXIxB+0o2A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8557A1F000D9;
+	Tue, 22 Dec 2026 02:33:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797906792;
+	bh=qt9z60IPcqjlnG87+adzvyMN2EhrXyElGlwYASj6ViI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=dPz3ryUhF7Dr/Np9JWQIbM2QWyO9MMpMKtdXZYDknWlSRQh00J6bd6Y9VgqYIjT5H
+	 eFKy0oaZa22Hn+T5V7t1kvJWYktjPaErt8aqj0Waa/QgTnrAJd4FClVwdYE0BaR6u7
+	 hAKZI1UeMELDj5Q9wZoT2Pg2HnwP0YgX+S4sEGKcsUSj6A8y+Yt1JFSUXNjBUyLTP7
+	 lJ955XnAUsMUD1+xCBC1HwTBv8aIy2I5diNX/lOuzkpiZAutqtofOmsbh787m38Vco
+	 09DVrhv+HLF9Wl3sfc3saV7Yw/1ZPQY59YknQWNCI5IX50Uz0qJCa0tXX4gExVKKcj
+	 deOYqYoBMp6jA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 11463565D5;
+	Tue, 22 Dec 2026 02:33:11 +0000 (UTC)
+From: Samridh via B4 Relay <devnull+samridh.modal.com@kernel.org>
+Date: Mon, 21 Dec 2026 21:33:07 -0500
+Subject: [PATCH v2] virtiofs: wait for pending release requests on submount
+ unmount
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,77 +83,156 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkCGzSAI4SlrwxMYAA--.10847S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Cry5Cw4UWw1rZr4DKr1UAwb_yoW8tFyDpF
-	Z5CF42gayUtF4xGanrWw17Cas8Z3W8JFyUKayUCwnY9ryxJryqy3yvkF45AFn8t3Wxuryj
-	yF4ktF1Yk3WrZ37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9l14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4j6r
-	4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
-	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_Jr0_Gr
-	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
-	rcIFxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_Gr1l42xK82IYc2Ij64vIr41l4I
-	8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AK
-	xVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcV
-	AFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8I
-	cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r
-	4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUo5l1DUUUU
-X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAQUPBWspPAJGNgACsA
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-samridh-virtiofs-submount-release-v2-1-9066c8b75b0f@modal.com>
+X-B4-Tracking: v=1; b=H4sIAGLhKWsC/5WOQQ6CMBBFr0K6dgwtiuDKexgWhQ4yhlLTKY2Gc
+ HcLnsDlS/5//y+C0ROyuGaL8BiJyU0J1CET3aCnBwKZxELlqpRKVsDaejIDRPKBXM/Ac2vdPAX
+ wOKJmhNbkypizri/yJJLn5bGn975xb36cOk/swibeEgNxcP6zn4hyy/2zFyVI0KhQ1mVbVLq4W
+ Wf0eOycFc26rl9JAsCJ5AAAAA==
+X-Change-ID: 20261218-samridh-virtiofs-submount-release-bd02dd5a9714
+To: Miklos Szeredi <miklos@szeredi.hu>, 
+ German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>, 
+ Stefan Hajnoczi <stefanha@redhat.com>
+Cc: =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+ Greg Kurz <gkurz@redhat.com>, Zhihao Cheng <chengzhihao1@huawei.com>, 
+ fuse-devel@lists.linux.dev, virtualization@lists.linux.dev, 
+ linux-fsdevel@vger.kernel.org, stable@vger.kernel.org, 
+ Samridh <samridh@modal.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797906790; l=4172;
+ i=samridh@modal.com; s=20261208; h=from:subject:message-id;
+ bh=2w8X8zydgqFJ+sOqf1NDKHSWsxQhvg/39W4PDvOnNzo=;
+ b=fC52y3A7LoBVACT6lhMGJvyCwO00FME+ODMS1u49k7Veh5BBJ9vDvOvfXJiRlbwwPrBpYqaxm
+ Vonax2BnuK4DF23lNFpuqOEyfJrTTUgHnJ6rh050Vr6KzMvSaXVLvKl
+X-Developer-Key: i=samridh@modal.com; a=ed25519;
+ pk=I3ItLRmIPxYynrapgTe5NRG+jJC28D50c6S+4At2r4I=
+X-Endpoint-Received: by B4 Relay for samridh@modal.com/20261208 with
+ auth_id=1789
+X-Original-From: Samridh <samridh@modal.com>
+Reply-To: samridh@modal.com
+Content-Transfer-Encoding: 7bit
 
-The SMP REPORT MANUFACTURER INFORMATION response copies eight bytes
-from the SCSI host template name. If the name is shorter than the
-vendor ID field, memcpy() can read past the end of the string, as
-reported by KASAN.
+From: Samridh <samridh@modal.com>
 
-Use memcpy_and_pad() with ASCII space (' ') padding so only the
-available bytes of shost->hostt->name are read and any remaining bytes
-in the left-aligned ASCII VENDOR IDENTIFICATION field are space-padded
-per the SAS/SPL specification.
+iput() called from fuse_release_end() can Oops if the super block has
+already been destroyed. Only the last mount of a connection waits for
+its requests before shutdown, so release requests on virtiofs are
+synchronous at close.
 
-Found while testing with syzkaller in QEMU. Compile-tested on x86-64
-with W=1 (no physical hardware).
+Readahead holds its own reference to the fuse_file, though. If the file
+is closed while readahead is in flight, fuse_readpages_end() drops the
+last reference and an asynchronous release is sent. Nothing waits for
+it when a submount is unmounted. The READ reply can also arrive after
+the unmount and fault.
 
-Fixes: b98e66fa0b68 ("[SCSI] libsas: add host SMP processing")
+Count the release requests holding an inode of each fuse_mount and make
+the unmount of any mount but the last wait for them. Only connections
+with auto_submounts can have such a mount, so only they keep the count.
+
+I wrote this patch with help from an AI coding assistant (Claude Code),
+then reviewed and tested it.
+
+Fixes: bf109c64040f ("fuse: implement crossmounts")
 Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+Signed-off-by: Samridh <samridh@modal.com>
 ---
-Changes in v3:
-- Space-pad unused bytes in the VENDOR IDENTIFICATION field with ' '
-  using memcpy_and_pad() per the SAS/SPL specification, as pointed out
-  by Martin K. Petersen. Dropped John Garry's Reviewed-by tag due to
-  the change.
-
 Changes in v2:
-- Use memcpy() with min(strlen(...), SAS_EXPANDER_VENDOR_ID_LEN)
-  instead of memcpy_and_pad(..., 0), as suggested by John Garry.
+- Count only on auto_submounts connections, so other FUSE mounts do
+  not touch the counter (Sashiko).
+- Link to v1: https://patch.msgid.link/20261218-samridh-virtiofs-submount-release-v1-1-ae2e196b38a3@modal.com
+---
+ fs/fuse/file.c   | 15 +++++++++++++++
+ fs/fuse/fuse_i.h |  3 +++
+ fs/fuse/inode.c  |  9 +++++++++
+ 3 files changed, 27 insertions(+)
 
-v2: https://lore.kernel.org/linux-scsi/179764674802.5948.15185438668387031531@stu.xidian.edu.cn/
-v1: https://lore.kernel.org/linux-scsi/179758374445.5948.6748716032853142323@stu.xidian.edu.cn/
-
- drivers/scsi/libsas/sas_host_smp.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/scsi/libsas/sas_host_smp.c b/drivers/scsi/libsas/sas_host_smp.c
-index 2ecb85356..e71c5b633 100644
---- a/drivers/scsi/libsas/sas_host_smp.c
-+++ b/drivers/scsi/libsas/sas_host_smp.c
-@@ -267,8 +267,9 @@ void sas_smp_host_handler(struct bsg_job *job, struct Scsi_Host *shost)
+diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+index f20982e2aa37..2917744a1efe 100644
+--- a/fs/fuse/file.c
++++ b/fs/fuse/file.c
+@@ -94,12 +94,23 @@ static struct fuse_file *fuse_file_get(struct fuse_file *ff)
+ 	return ff;
+ }
  
- 	case SMP_REPORT_MANUF_INFO:
- 		resp_data[2] = SMP_RESP_FUNC_ACC;
--		memcpy(resp_data + 12, shost->hostt->name,
--		       SAS_EXPANDER_VENDOR_ID_LEN);
-+		memcpy_and_pad(resp_data + 12, SAS_EXPANDER_VENDOR_ID_LEN,
-+			       shost->hostt->name, strlen(shost->hostt->name),
-+			       ' ');
- 		memcpy(resp_data + 20, "libsas virt phy",
- 		       SAS_EXPANDER_PRODUCT_ID_LEN);
- 		reslen = 64;
--- 
-2.34.1
++/* Only a submount of an auto_submounts connection waits for these */
++static struct fuse_mount *fuse_release_mount(struct inode *inode)
++{
++	if (!inode || !get_fuse_conn(inode)->auto_submounts)
++		return NULL;
++	return get_fuse_mount(inode);
++}
++
+ static void fuse_release_end(struct fuse_args *args, int error)
+ {
+ 	struct fuse_release_args *ra = container_of(args, typeof(*ra), args);
++	struct fuse_mount *fm = fuse_release_mount(ra->inode);
+ 
+ 	iput(ra->inode);
+ 	kfree(ra);
++	if (fm && atomic_dec_and_test(&fm->num_release))
++		wake_up_var(&fm->num_release);
+ }
+ 
+ static void fuse_file_put(struct fuse_file *ff, bool sync)
+@@ -318,6 +329,7 @@ static void fuse_prepare_release(struct fuse_inode *fi, struct fuse_file *ff,
+ {
+ 	struct fuse_conn *fc = ff->fm->fc;
+ 	struct fuse_release_args *ra = &ff->args->release_args;
++	struct fuse_mount *fm;
+ 
+ 	if (fuse_is_passthrough(ff))
+ 		fuse_passthrough_release(ff, fi ? fuse_inode_backing(fi) : NULL);
+@@ -356,6 +368,9 @@ static void fuse_prepare_release(struct fuse_inode *fi, struct fuse_file *ff,
+ 	 * synchronous, so we are fine with not doing igrab() here.
+ 	 */
+ 	ra->inode = sync ? NULL : igrab(&fi->inode);
++	fm = fuse_release_mount(ra->inode);
++	if (fm)
++		atomic_inc(&fm->num_release);
+ }
+ 
+ void fuse_file_release(struct inode *inode, struct fuse_file *ff,
+diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
+index f741c31ea56e..0227184ddf6d 100644
+--- a/fs/fuse/fuse_i.h
++++ b/fs/fuse/fuse_i.h
+@@ -850,6 +850,9 @@ struct fuse_mount {
+ 	/* Entry on fc->mounts */
+ 	struct list_head fc_entry;
+ 	struct rcu_head rcu;
++
++	/* Number of release requests still holding an inode of this mount */
++	atomic_t num_release;
+ };
+ 
+ /*
+diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
+index aad3e3a10703..dadc88d98a1a 100644
+--- a/fs/fuse/inode.c
++++ b/fs/fuse/inode.c
+@@ -2089,6 +2089,15 @@ bool fuse_mount_remove(struct fuse_mount *fm)
+ 		last = true;
+ 	up_write(&fc->killsb);
+ 
++	/*
++	 * The last mount aborts the connection and waits for all requests.
++	 * Any other mount must still wait for the release requests holding one
++	 * of its inodes, e.g. those that readahead delayed past close.
++	 */
++	if (!last)
++		wait_var_event(&fm->num_release,
++			       !atomic_read_acquire(&fm->num_release));
++
+ 	return last;
+ }
+ EXPORT_SYMBOL_GPL(fuse_mount_remove);
+
+---
+base-commit: ea21efc2291b39657a3482141d80f35f306257e2
+change-id: 20261218-samridh-virtiofs-submount-release-bd02dd5a9714
+
+Best regards,
+--  
+Samridh <samridh@modal.com>
+
 
