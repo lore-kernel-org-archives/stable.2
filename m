@@ -1,62 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797928831;
-	b=kFaelwoNs3DcU7dlQ/32naGIpF5ku/Hh2CL3Ta5Furt2PXLLlaD7cJgHu+k2FxJ3U0wb
-	 mNSWi0fF2yQWi6iUzPNGIPgrJXCBAQVXnHmBAoq6P2ouODr4bxdo5O3HDSbiDHchPk6Ae
-	 kluL0qS4Sk05yobbcxkr6NJfCm5FHX9cLpC9tQrP3j/q0OulJAXs3h7/VTwUc34ks9sjt
-	 c4Fu4yARTVxSnpswBzWL1thKSuuysVaJ2baXi+bu7v7SPNCkDZeZcvpl8A3zXptqRSiCr
-	 2y2SBdZXJ2bLq0gcLTKOhBacIzaG1LZCrxXquQpRkMH3Y5DmpFa32sUb63TLK9Sks8A==
+	t=1797928828;
+	b=4/kJBooTmDHtwSKBwGkptOJ/AFZZqeslor7JeauhffA+txx/s5rTfonyr9yhgJaCUPB0
+	 bC3KyEyw3jTICyVsnw7kbVP8hVtKK+IJJw90Fqe/Yn3n+nqIa0bvk0XXdoZUuiTOP/c7h
+	 LXTJ+qLNxfJKglW8DPBpGT0ZQR5fMW6CsN0OQV1nZsApGBmP3oyk0Ak9GMVGYXDYaePL6
+	 gfAgsaKdUxXeMNvFSCNz1YSGo33EjqQ3Uv6tUrj8iCi3FmjhnjMBa+PrQbjyJ1dPZpuo/
+	 vlBOkoeZVkJxTwKsC+8o1Xn5Nn6ehZqjLyi5YIz42piFz6I/hmnIBff16vdl5ireNPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928828;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=RMGi2XbigAMU81+J+b4aWOT1JV1GHyTp5OaLJ9XPX/Q=;
-	b=n73pJWk65+zybQmAByInAl8jeXhvVvlyd1OLOni4v9RQcEykXaSQIb1RMn57Qb/OXeyy
-	 4yVloFYFzyRhi45cnSxZu0yDNK2LoBS1NOmCXMfhxnGQpIW6pLu2KySZSLv4VkGUI04Rp
-	 nFfGlWBKDaEVdUUAc16BUx/uyqwShq79a9xhIcU7moPwyEayS3OGwZPDOu2Txt2V+bKjy
-	 n70bLHTnPcVWNsYbb7ftgPaHdToWydaidkrjCScqeRQ/v7sZIpqyrohj7iAY9yLQQ4V+O
-	 QsEccpjT9g/GRzMC9EQRqF2VAcrygA7yGPbTe2b0d9ypRr1jMrWSJeFgmOFV3VjOIpw==
+	bh=yEwaoiV/5jS81HwAe2BZB0zSA2QL7guMs3NwsPgTSBQ=;
+	b=iFUX0z4ZTK3LOSqe6t1AjzKuUAPVOGjDcCxxcT+JkzJsoPRMyoy13UZS7Gyj7x2Pj/T6
+	 LbaDHpGrbQFk/rZK6g94jqFCHL00bes7iLnApJgkboi+sJpMYGVlD8GPLiz5HDTD7MgOd
+	 kiScExIw6C7E08RG08EP3cPJcnQU8mQygpN/jR3obtRzG016201zNQafg1VxpZVBi53bK
+	 Wk3bFlNsH0nolBruqurFlvHSeBjXuRPTKpKsc4Hj0QLS6NpdYaW5/WZSfZIz9Dtinz3vG
+	 3nA/XVCxfQSko6K14bDS+t7GxG2QCZYUiBp5R/1jFfT27HxGpT+YbfESGXtAwGnkG0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lUMOGeFv;
-	arc=none smtp.remote-ip=115.124.28.173
-Received: from out28-173.mail.aliyun.com (out28-173.mail.aliyun.com [115.124.28.173])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=RiMXDhji;
+	arc=none smtp.remote-ip=115.124.28.51
+Received: from out28-51.mail.aliyun.com (out28-51.mail.aliyun.com [115.124.28.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D718F606A334;
-	Tue, 22 Dec 2026 08:40:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D718F606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78266606A31A;
+	Tue, 22 Dec 2026 08:40:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78266606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lUMOGeFv
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=RiMXDhji
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797928823; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=RMGi2XbigAMU81+J+b4aWOT1JV1GHyTp5OaLJ9XPX/Q=;
-	b=lUMOGeFvJ2iqLB2VwwjU75j32ZMtwmHRD8r9O1VaDhd3lLRzYVLmM0C4E1fi+2WwunzoEgh9tmKhgbjfM4KutIDOMUMhmea4s6+Tl+f8luiUSp1tF3Vrn3ZB9A3dewb8Dcjl5E9qn2u3K/7AEf9C1D0uURH7knUJdqRym2KcvgY=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07731075|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00225422-0.00168377-0.996062;FP=10031617889775882106|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032106048;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=11;RT=11;SR=0;TI=SMTPD_---.kTc3L.8_1797928821;
-Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kTc3L.8_1797928821 cluster:ay29)
+	t=1797928825; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=yEwaoiV/5jS81HwAe2BZB0zSA2QL7guMs3NwsPgTSBQ=;
+	b=RiMXDhjijCIXKO9N09Nsqra7qM8pvsEo0ZIJGdk5c3ZBh6IHWOWzzKBL+Fw4JmS75GNDmRLtZoKnunSUnss4torDEeL49PDhazNSKqHVr+0eBDt8VLcZQ08wKD6tRj3AP1O8kvZaJAATPKRI6Jt+6PjQyKpKzOVOcnEArNEqF2U=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.09381456|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0161069-0.000441041-0.983452;FP=12849564781162194742|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kTW5x.x_1797928823;
+Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kTW5x.x_1797928823 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 16:40:22 +0800
+          Tue, 22 Dec 2026 16:40:24 +0800
 From: Liu Weibin <liuwb@xiaopeng.com>
-To: Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
-	Alain Volmat <alain.volmat@foss.st.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: Wolfram Sang <wsa@kernel.org>,
-	M'boumba Cedric Madianga <cedric.madianga@gmail.com>,
-	linux-i2c@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Val Packett <val@packett.cool>,
+	linux-arm-msm@vger.kernel.org,
+	linux-phy@lists.infradead.org,
 	stable@vger.kernel.org
-Subject: [PATCH] i2c: stm32f7: reject an oversized SMBus block length
-Date: Tue, 22 Dec 2026 16:40:21 +0800
-Message-ID: <20261222084021.896686-1-liuwb@xiaopeng.com>
+Subject: [PATCH] phy: qcom-edp: bound the DP voltage and pre-emphasis levels
+Date: Tue, 22 Dec 2026 16:40:22 +0800
+Message-ID: <20261222084023.896845-1-liuwb@xiaopeng.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -69,42 +70,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For SMBus block transfers the first received byte is written to the
-NBYTES transfer counter without validation. The remote device controls
-this byte; a value larger than I2C_SMBUS_BLOCK_MAX makes the controller
-receive more bytes than the smbus_buf array (I2C_SMBUS_BLOCK_MAX + 3
-bytes) can hold.
+qcom_edp_set_voltages() indexes 4x4 lookup tables with the maximum per-
+lane voltage and pre-emphasis levels from dp_opts, and walks
+dp_opts->lanes entries of the four-element voltage[] and pre[] arrays.
+Out-of-range lanes or levels cause out-of-bounds reads.
 
-Discard the transfer when the reported count exceeds the SMBus limit.
+Bound dp_opts->lanes and both levels before use.
 
 No hardware testing was possible; verified with a userspace replica of
 the affected code path in QEMU.
 
-Fixes: aeb068c57214 ("i2c: i2c-stm32f7: add driver")
+Fixes: 2300d1cb24b3 ("phy: qcom: edp: Introduce support for DisplayPort")
 Cc: stable@vger.kernel.org
 Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
 Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
 ---
- drivers/i2c/busses/i2c-stm32f7.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/phy/qualcomm/phy-qcom-edp.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/i2c/busses/i2c-stm32f7.c b/drivers/i2c/busses/i2c-stm32f7.c
-index 2e1cc6a92b81..c3b76efbc601 100644
---- a/drivers/i2c/busses/i2c-stm32f7.c
-+++ b/drivers/i2c/busses/i2c-stm32f7.c
-@@ -838,6 +838,12 @@ static void stm32f7_i2c_smbus_reload(struct stm32f7_i2c_dev *i2c_dev)
- 	 */
- 	val = f7_msg->buf - sizeof(u8);
- 	f7_msg->count = *val;
-+	if (f7_msg->count > I2C_SMBUS_BLOCK_MAX) {
-+		dev_err(i2c_dev->dev, "Invalid block length %u\n", f7_msg->count);
-+		f7_msg->count = 0;
-+		return;
-+	}
+diff --git a/drivers/phy/qualcomm/phy-qcom-edp.c b/drivers/phy/qualcomm/phy-qcom-edp.c
+index 5e773843d6e6..f8f7ac854416 100644
+--- a/drivers/phy/qualcomm/phy-qcom-edp.c
++++ b/drivers/phy/qualcomm/phy-qcom-edp.c
+@@ -363,11 +363,18 @@ static int qcom_edp_set_voltages(struct qcom_edp *edp, const struct phy_configur
+ 	else
+ 		cfg = edp->cfg->dp_swing_pre_emph_cfg;
+ 
++	if (dp_opts->lanes > ARRAY_SIZE(dp_opts->voltage))
++		return -EINVAL;
 +
- 	cr2 = readl_relaxed(i2c_dev->base + STM32F7_I2C_CR2);
- 	cr2 &= ~(STM32F7_I2C_CR2_NBYTES_MASK | STM32F7_I2C_CR2_RELOAD);
- 	cr2 |= STM32F7_I2C_CR2_NBYTES(f7_msg->count);
+ 	for (i = 0; i < dp_opts->lanes; i++) {
+ 		v_level = max(v_level, dp_opts->voltage[i]);
+ 		p_level = max(p_level, dp_opts->pre[i]);
+ 	}
+ 
++	if (v_level >= ARRAY_SIZE(*cfg->swing_hbr_rbr) ||
++	    p_level >= ARRAY_SIZE(*cfg->pre_emphasis_hbr_rbr))
++		return -EINVAL;
++
+ 	if (dp_opts->link_rate <= 2700) {
+ 		swing = (*cfg->swing_hbr_rbr)[v_level][p_level];
+ 		emph = (*cfg->pre_emphasis_hbr_rbr)[v_level][p_level];
 -- 
 2.50.1
 
