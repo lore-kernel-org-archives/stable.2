@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797978008;
-	b=YRqHFEuG6qhYsSL05QSgGhdqto/pAhPbrEz0ppFlXCD9pCZCBaHTOlN0f8NHDGaFN/RQ
-	 /tFrghNGE4A26Ck2gGEZGT0teyJfkrNuhTaQniOxtvgYMbfMtHX6SrbqVvucJ29E/8ZXk
-	 I4nXpOGCzerc6zymC3UsRnFmfq3SiUJri5+wW1rhM0jVT7FnIRaWB5zcc4fFDdyZ4PQrF
-	 9HttwVYg3oLv9jdYsHgj2ovHiDxf1SxYxo49R7Kylf0l1PDN6sI2p0jYnY/z8S/6TYngl
-	 tEmXesB2kKJKH2KCkNuH1ykf/WycGv6lfOfOZbdwT9IndQXECbBzliIux1kEOqQ/F/w==
+	t=1797978009;
+	b=e2SZTILxnU+Dy3Pm7GxxRdyM4pBoJl8Hbm/lQOE5BgIoSbJb1G2xwQ3M6qIvANy7lU0h
+	 +eWoFs5k0CTiusMUO4pcN/LeFuaVsJMNSghVhd40zzjc6o8RJqIbevYkq7YkH5kr6+plC
+	 ZzUPVyyclwMmnFTAULSkKkvCC5h9GD1f8E1N3G9MUzyu9LzF5kKxM9p3XOgZxxSYEZg4Q
+	 zEnG0nkkA26zP/mVKQ8vm9m5QirDb4D2KiH6Zs7HdUsX3gYiT0x0ADMUFniwKDAScgeJu
+	 +ARxwTcx9IHUYfNeuWfCTlisFHG5o27uNx024muWI852ClT8QZqU6nNDDy/tT7qeLNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797978008;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797978009;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=OicZEvkRkn3rsX9j94WtRNW1TY/iU//gWyZ4ZycWycw=;
-	b=TJvE/IhjBf6DCv1XGZ3CuuSOSqK6Fn8PpvLxK8d65M4ReEUBH1FvNtNZNDJyycZbHOwA
-	 NwC4OA+x5EA+BadmBMlCiPRnBU4+DhenzjsyHhAUMoUeCF6nMDtIGLr1Rc+K12z5lr7iB
-	 ofIRwzKtbi0lPfOwic0X3emsbsEGPOlBSmT1JbGSYea8DLECbZ7kF2Ce4jZiZrwFal53N
-	 lV+lPkOyqtD3ijrNUuHVedVP9yNI7M/cd6XZw4+6cExqIw0ZfiCNIZcieLnmpbWRqjtyD
-	 ljOzqKZggul8OISdjtGMpsXQX4YExxX2nxt95+AvhCdKick+QswNRc0EPN/onjQxqAg==
+	bh=nWulZhc2HHAN77kpQSgt3kxgNFV9soL+xfNOIdu8puE=;
+	b=ibk8VOutYMnENcAiR36F0a6eiQaGoMWy12QJZXc1f4GL9bAKkdeiFQCfva3BZ6Q9FxqI
+	 slZ2AniXR9xXoAuPMknb8uOUIsZKaRSfmRfhnKLX0bYouQMut/bO0F3AB5sMc0VkLIPBn
+	 ObUYLu3AeqbJlFsjUj7JpnzOefzl1sEIv2FjXcE84wR2HkJjqZRxSbbiWg7Q+tOKMrpip
+	 eopo4t2ON0QtQ86CzTfkGJcnUr8z2zcfE0vUo+h6NquC7Qopy5X5zALCV+pqbf8MaPQ60
+	 3rq7cMQIydLQNJxyOWkeXgtpp9BbSz08THJwDSizPhA9YNqD7FcppGytk0R4FEOyOXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Er3mRVRp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kFDOSEOW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45BA6606A31A;
-	Tue, 22 Dec 2026 22:20:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B15606A33E;
+	Tue, 22 Dec 2026 22:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Er3mRVRp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B54791F000D9;
-	Tue, 22 Dec 2026 22:20:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kFDOSEOW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B0CC1F000DA;
+	Tue, 22 Dec 2026 22:20:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797978007;
-	bh=OicZEvkRkn3rsX9j94WtRNW1TY/iU//gWyZ4ZycWycw=;
+	s=k20260515; t=1797978009;
+	bh=nWulZhc2HHAN77kpQSgt3kxgNFV9soL+xfNOIdu8puE=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Er3mRVRpXxsvo+ghAS0ttM80vVSNTCnSUWjLW6p7sBZMUrwLL7kIlLq3drj+YtdU4
-	 L4BZVNbsR8arbU4mnzYO9ryXLVwWt21AiL1GDle/lWGTYFCXPPjN/oB/X0N5gDTRcv
-	 JggIKOqKv+JGyf/qVBAakVJoXw+MlRLPHkFGWWEcBWJjP+I9wXL+yqpiccX9IDmFxA
-	 HbXMlL18iMuU/D6jqkrP5B9J5hBmny4dNUgvHm9oXVqhY7uO9t+d684hE2heSGs1O6
-	 WQir68OoEf+8C5XkugbQdez5VlYA38vNvLItLk5X+NMiT5vP95U9Gj3iBLhUD3VYVW
-	 dC8Ckcgg+U9jg==
+	b=kFDOSEOWqMQRio7coTH9oskhv6Ndnx3n0drE02GKLLYAP7kY3OZK4vlhwAKbNinlW
+	 dpUKX680sbZezyV+/eG9zexKNwmZf5cSp98DaNkfYqk5jh2FLiXA8cgtXkuWuDCkuQ
+	 dq/WyUMMbijwHN2O4KhShIQSO6EYjKxPpZy1TlZxUkIaBvQ8mX8weys1b2z4f+ZI5S
+	 GXK6zxgo32aguKwPotsKTZat0KNdjTqOceE8Gdh4Q+k6MT4yCjpbnH2fDNPVNxLwR1
+	 TnBiZr23VUXKIqXT8dDj1FvudjtOox88v07JL0vv459h01H/jCULdscYtxzPqh0vO2
+	 uADS2vXP5PMOA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACCEA3808236;
-	Tue, 22 Dec 2026 22:20:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32B0E3808236;
+	Tue, 22 Dec 2026 22:20:09 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -54,43 +54,39 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 1/4] ovpn: avoid nesting TCP transport socket locks
+Subject: Re: [PATCH net] hinic: Fix out-of-bounds read in
+ hinic_get_link_ksettings()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179797800650.1315941.7729120086078226025.git-patchwork-notify@kernel.org>
-Date: Tue, 22 Dec 2026 22:20:06 +0000
-References: <20261214135827.1480856-2-antonio@openvpn.net>
-In-Reply-To: <20261214135827.1480856-2-antonio@openvpn.net>
-To: Antonio Quartulli <antonio@openvpn.net>
-Cc: netdev@vger.kernel.org, sd@queasysnail.net, kuba@kernel.org,
- pabeni@redhat.com, davem@davemloft.net, edumazet@google.com,
- andrew+netdev@lunn.ch, ralf@mandelbit.com, stable@vger.kernel.org,
- jiwangcdi@gmail.com, berni@birkenwald.de
+ <179797800774.1315941.6616604953284816669.git-patchwork-notify@kernel.org>
+Date: Tue, 22 Dec 2026 22:20:07 +0000
+References: <20261214181245.527551-1-irogers@google.com>
+In-Reply-To: <20261214181245.527551-1-irogers@google.com>
+To: Ian Rogers <irogers@google.com>
+Cc: cai.huoqing@linux.dev, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
 
 Hello:
 
-This series was applied to netdev/net.git (main)
-by Antonio Quartulli <antonio@openvpn.net>:
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-On Mon, 14 Dec 2026 14:58:24 +0100 you wrote:
-> A TCP transport socket may transmit while its spinlock is held, e.g. in
-> ovpn_tcp_send_skb(), ovpn_tcp_release() or the TCP RX/timer paths. If
-> the outer packet is routed into an ovpn interface, ovpn_tcp_send_skb()
-> takes the spinlock of the selected peer's socket while the first one is
-> still held. This deadlocks when it is the same socket or when two peers
-> are routed through each other.
+On Mon, 14 Dec 2026 10:12:45 -0800 you wrote:
+> hinic_get_link_ksettings() builds link mode bitmasks in the 8-byte `u64`
+> fields `settings.supported` and `settings.advertising` of `struct
+> cmd_link_settings`, and then passes them to linkmode_copy():
+> 
+>     linkmode_copy(link_ksettings->link_modes.supported,
+>                   (unsigned long *)&settings.supported);
+>     linkmode_copy(link_ksettings->link_modes.advertising,
+>                   (unsigned long *)&settings.advertising);
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,1/4] ovpn: avoid nesting TCP transport socket locks
-    https://git.kernel.org/netdev/net/c/2e8948402b0d
-  - [net,2/4] ovpn: validate sockets before attaching peer transports
-    https://git.kernel.org/netdev/net/c/d17ea9ac8719
-  - [net,3/4] ovpn: reject UDP remotes incompatible with socket family
-    https://git.kernel.org/netdev/net/c/10c3d866a28e
-  - [net,4/4] ovpn: recheck UDP socket family before transmit
-    https://git.kernel.org/netdev/net/c/369391d9f5ee
+  - [net] hinic: Fix out-of-bounds read in hinic_get_link_ksettings()
+    https://git.kernel.org/netdev/net/c/dab06e925883
 
 You are awesome, thank you!
 -- 
