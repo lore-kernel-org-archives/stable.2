@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797959435;
-	b=MRje3wkktMTqqczl/NurfpgTeM9W2vty0uH5xaE/WNyFlEWQBjyqhjCLLrz1r+FBgnRK
-	 gIh/iPYCfmKFbLTjEXKXj5doOpds9dsFF1QVkChWwx5O/Xgi1gk7EGyKLQfIVNjFU8Wya
-	 wJsHzxf7lxgvOqktXrcKx+hvZ5oRLZ1yelqLzcgyUGDYQaHpaAdJex6NsNLav/2gQaAFu
-	 XHcrP7rPAO8CamDUy+Jkld/bZPs5fsJOTyBHJRn9BHflxUPhhhsNEUF1C52MxjvhL2axb
-	 jJONXSyAiLJY+gZOytsfhow3NBSDUkqosTXSPvIox8vmC/VCd526DKUGcj44bQG5ArA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797959435;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797960524;
+	b=z9ryktIEknUT+6IO/HW1T5T+GP2lckrguSdxgyMFgWR6XO0+17LlSfjmq5ckgQ0Qt1c/
+	 7yj9n3oyIT9Rv/In9zxVKG6RAkPjFzSCd5mHEwpi1AfL6OqeIzxWDJJf+Rhd/Vube40qd
+	 zE9LveqDWSv/SKkvVxIIz77olpAzvJV5hgKV1YAKazyhwU3mImEEmBzRfBgNv0q4oHovh
+	 zWP2mbdq5bKGO0mpUBh7/keIQ7la0UiQ2tlY4VfcVQU0MAVx6ZezRsAUwdt1+R32X7Wi5
+	 RnPBmCgGx6/ayR0q+p6VI11eHqYbgAFcvgG1aS5bfX0YRgTd96PjPf6snvHxBl+XD/g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797960524;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=LVQS9KmaAka9JepfinFr2UUOCJUXt54wRkOIGsvkPlU=;
-	b=OGaVjU0Lg2rAnwov+XaUitXqx2N0j1ugPQQ1EtoeHzgIyN7ZwE6Im2LEWHxYAKKRb6Ur
-	 fjhnH9lgPXVA5n7/yOolBxx5MU32gr49BX7ABUY2JDmIrnlC1Zf1F82vSRY0OqfgmRQot
-	 G5DOrH5jyvTU++WxokJrJHucAnEjjfiWQngFMX+eljL5rJYFAGsEPIdcLtwjtrl60xp8B
-	 VT+SF3yHXHKQpdj1QrAwq+NvZzm8d5r91KPMDyQC8cjWh+MeVYQEuDeL4RFb0zpzb39N3
-	 sbGhyOzCE8ZyL7nI/DpBYIjjsz+hEgJSWVQRSCWbzJX8923K/YGdVPWYgm9tAiXeKQA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h1mJVJyG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/C/oLYcsJSTaLFrymAHc64ti8RyU4rrzpQeoKXL354E=;
+	b=RwgeVwtuOwhka1aQkkON1lbJJ+YEW/wfCvRR+MN8qItcTTu5S/QoUk6men1t+frrSGAe
+	 +Ran6qzQUOPyVD2ufJ4z1Oxuv+2TybIEB2ELxdtvUD4wLV3Bdgq3FnzJ4UDy3Exg1i+iO
+	 xHayAberl9sa5UBdsOB+CvR5Ojk5jd8ral0nC+K/Jhf6Rd7RZWfMRt9QUQtMVbOgGI7/D
+	 QpeJhB/as8JApP09OAfrhm44GLyT76tApLsuvozrlu9FBoGMylnJdsjFfV2B/NAgFddZw
+	 nI0etvDcwP6JeFJl5NVNRv4bkhZZ9Mlmx0oCQGtzpVgXIYIC7xNd+8TSH6B3NpVopsw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=colorfullife.com;
+	spf=pass smtp.mailfrom=colorfullife.com;
+	dkim=pass header.d=colorfullife-com.20260707.gappssmtp.com header.i=@colorfullife-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KzseWE76;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A820606A33B
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 17:10:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A820606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 168A4606A337
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 17:28:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 168A4606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=colorfullife.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=colorfullife.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h1mJVJyG
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c4d28f75d62so164992266b.0
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 09:10:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797959434; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XiYr7Ss8/g+Jq5ujRFR+hftMEzsSln8sD8VH7I2CQOUazAqytUhswSpWvn6nfAG6Tw
-         HU5kMwLHvCpcLNyV1p5xsx7YZOokSeLZrcJOoOlCDlDNb23mo4ttQwo+fXWXQFsz5eI5
-         J/nGHEoHtIQR60sTwrd4VpGuVT8yMIgiqOirab6nBD1vgHG8r1pec9k1wf5RFf/ouNbN
-         NuY90nXa3I+0bsCe5e/e/o16ywj2OCj4v53oNFgF85ESXz6LUD7mH9dMmi/x/GWbLhSL
-         Z+IFdKPnd1CSrjSo/RuK1lOyRl9U2aQTn7OsR3UcM7iOkFdlPChDgKbFAdFO3vBBf0qP
-         NVAw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=LVQS9KmaAka9JepfinFr2UUOCJUXt54wRkOIGsvkPlU=;
-        fh=GE2lYGKteh4Mb8h2WXfAeAomSgMDcSj3bWqTvT3LX+0=;
-        b=TdH2qFIai7KvK5k5n7tPT7dNOWFxku6ZMleRBDkblZaWh5aFN9ft+AGMpxxX60BF4t
-         NNjDcmM13ObsECD6ICZGL/FLztB0cp7qT8UlzvqbJcyBGZ005S4V1vPqOtCPRrPuRrGs
-         YlTNLj12VaZliu+t+YWSRWU7Gf0b2ZWQIK84vgZOiCBZ3O00PgQ0LbU3rtYRqG0pAu9O
-         I0jhBKE0qmSQbD4ofe/BulDSFxeAvlIpEN4o/JAEgVUmrkup88sHEigGcCX7jLlURt2c
-         pSTCvhWmYaaZBbqBa1cerrq1mq/u32RUvZel5DiusBnJD+rIrHJ5otLqkm9CXNYnCOgn
-         AcuQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=colorfullife-com.20260707.gappssmtp.com header.i=@colorfullife-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KzseWE76
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso634105f8f.3
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 09:28:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797959434; x=1798564234; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LVQS9KmaAka9JepfinFr2UUOCJUXt54wRkOIGsvkPlU=;
-        b=h1mJVJyGN7Jv9+yopc/u1VXiEa+NwVRopXxYyv82wFClRYDUAYIMjC7uiZv0gs4/aj
-         tObps5eys/B5G+HIDP4x4sXzD43SUZdeJEfsCpzdKG1csK4ytu/oN7VMqyX54zhKf0KH
-         edbks2ouqGqS6/bJEMPMjL+ku3J8zaFJaBFeCwVSddYIoIZ3/UxeysLRGe2oPKeqmUm1
-         E7RMOUxWdjWPYVb1oppbHfKENyiA490LaYG3rW7SzemDnQenu788k3APejlQzFjJWmK+
-         GafX7aP0AWZZ89spawI11P34jgSeboK25y1dnrBa1fTUqU4GM7YoZu0m4tWQ42Tzp7Of
-         VQGw==
+        d=colorfullife-com.20260707.gappssmtp.com; s=20260707; t=1797960522; x=1798565322; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/C/oLYcsJSTaLFrymAHc64ti8RyU4rrzpQeoKXL354E=;
+        b=KzseWE76fl9CR7eubAs6JkNB5Lxabe52NBdL1rY8emuKvtuu1KYQ+rWoU8Y2clKrZ5
+         Mc9y0fHEwcvemXKUf9N55+2pGpYWu+0+KQtNaPM9my3RVZIrUxlD95Z8i23vevKfb46e
+         iZ0wdnx9tl0hBDs7USG9WNJ3UnGBpXuGV4Fg94IWOL5DAFfFBnFcPjgPiv+NGoE3EqTg
+         QOm1YVM37Da4j+5xKbm4yohvpU0I06Ydvi78ZmgjLEyO+djnrora2w+yXg3ajLQvSR2Z
+         adjM/lycWccyoZIhmAf2uMTsYgBM7anqS42RbzW/e9eRa3//u5/y9dn6n8mWTr0TELh3
+         c/xA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797959434; x=1798564234;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LVQS9KmaAka9JepfinFr2UUOCJUXt54wRkOIGsvkPlU=;
-        b=nVrrRfNDlsBW1TwOQRhluT61iuQvuoZTiELjq8uZtXknrIAiUr2e1ntIyv/uC5gH/g
-         kHkgndWv99caExC9FHEtGKl5jHXrE5SmsV4VxUW/WPptm6sWYGhUBWqHt2E5lBvRmVV7
-         aKQ1/SFXbe//3jE5V6UHR75AYkL2f50g0GSEoJwbVO9U43SHTCQDCZu4pAx6/uGFmdqX
-         5UKA4p56YZgd1yxJDOVKrZYZr901DNycIWwMVlH32wzphANE/CHe0WFNmhLF8hs1gRw5
-         cbj9+GxkdTAvXOjAQFE/LGpSXw+f17wqNmsMTwAwn0dkgNxTydwRwYbYdJLLELdszF9K
-         CvLg==
-X-Forwarded-Encrypted: i=1; AL+hErFqSVCKaEFqZMG+f18102y/qySa/jl+nDqz9KZQlp9aGv1d7d+/HfBLSsfzx37MBK9JbFIyQfE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEXofOMpZ/FdIQV50SwBojf+/2G2xBsor+ohzBSR35kVIm3IjVH
-	OXI/j8KPIzaQ4e6iaFnaE4CYPHDBw4WXmy/v6YqHNNJSXDrj5DHq+LWcQx7bYR7NU7gp7OSlAOL
-	0m1cezOhoLCcz6DP7EwIiPF3afOesos0=
-X-Gm-Gg: AZFdTZfMXLuz87REJnygUI+GKYZykMY2NZoEZ4HeOp2CBeJnY+hYncdkXarZTp4j5sc
-	D/myEW5dEtdS0+OE+u7/PEYP5HZB/JU3Ph8Uu9L5EwJy6r3382YMm3Bma/A9U21o3I5YB27Fzsn
-	A5noooYJSfvCldNHCXCLVCZTg2lUDAyX4p0hwjBcyHfkq6BlwBCicA+MjSj3kg8rYYCtUzJkEqn
-	y3GJBlGEQvyAI9sVBCC13bvY7RQL1W+hJDnKoLtCFhoUlD7akBTLc0GrjJa2BWx9P20zxoGeLQj
-	KyVeB5jhZiv8YOTwu8SPf1vhAiCxrJlXBcnkzQFChp1/87/TV7l5H2Rgm3WnMSEVA7XzS6Auy/S
-	Ks/ke4b2nu69RkHxVD3ZT7lYSxi25eLF96BudCYMCFKv4g9zQHQrgMvsF/S7qpgWwUW0wzsippW
-	0=
-X-Received: by 2002:a17:907:180a:b0:c33:ca5e:8ddb with SMTP id
- a640c23a62f3a-c59ea81b8admr187762666b.28.1797959433406; Tue, 22 Dec 2026
- 09:10:33 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797960522; x=1798565322;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/C/oLYcsJSTaLFrymAHc64ti8RyU4rrzpQeoKXL354E=;
+        b=PtnfTLMQwtYNqFvGI/vy0V2hAW608/MpIP9VbAK9y/W2gJDWQPzCV7dIAocvIHcCBj
+         HDoHr6jligvwzIDuu2GErZvoZbEn8ftFnyY5WyjTJkVorZ3hG0d0jONR9iPDsL+6jz/D
+         hZUP3ZgniBMXzvhndQidPbwNd4Yzf3fLoMvjPAl3fGAs+KsRuQQdwv01g65ueXChlom9
+         pG7wOcsC/gy6bfY1llBh66sVMOCfovihUXjA3vrJWRV6F7J+xrhHgfUOpPBmpzZvp6pa
+         7XH0CaeXjq1ITgxo5US08IdmbQi7+2n0X3YDFHzBycrMWpCzdHb0UUGy819OhG6hEsD4
+         GIUA==
+X-Forwarded-Encrypted: i=1; AL+hErFkRUcGMnIABkbdGA3ru74raC6l7U6shVMM7f5n4BToCfgIDwPB3Jn55U304/q0aWjrMu9LGk4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHsW9qGFQmnpNxGxNevKdsYLexV6jf/8tXSMnz39ErSKDFORKpu
+	5e7ATNUJdr2ieEPV7z7JZC9oHDO/2se1o+CVFgmpxftbh13Zf8Vlrqemg1gNkKWtwQ==
+X-Gm-Gg: AZFdTZf7zaZWjFC1NC8/KnZvKi6TPRcLC+zIKFm0BRrrynX0/Fu4taoIVUsLdQctilI
+	Y1MOZIXrmMjQ8sasw/V8CcpsGtS17gE19zFwiNXRh86SlDBXM24g9lWov0AaDSeny2MoTgkJugk
+	2giqyYltaqjTnAHLPn3EVE6cx6Webu/BFkPpAhNNMnqxKFUM2GD4MilP+iNDSqSZbswP5q+tjAM
+	/Pl2CWxDiyHLyokELxaW25r/Mllo2vhSf+R9t3sty3BcGA37BGbwDOnhYbIGV6WriLk65JiDIwa
+	3VjK2o2g2phYku1Ew1V8BHAdBegprC+x/3lyE12heU/7ITkeZdqLr51UawuS1qEtdxu5P/DmXGc
+	OlF+R9/hiJG9PTZpcP5gfmDi284Sp4cF5t3LzFlG5WExuVwrsez/MwbMqR8D3F7gBj4UsGCdQdW
+	Gy/oGK/o0OJWHj4U3Q38fk/Q1ZWqEtEBmyA8svJ7ZcMFYRLPeyaG6XoYUSghTARhauRpD9zqTYd
+	pDC69MJwOlQxEGKpQeVf2F3avLJ+YTO5f7Q2giQ96dEeML4ggxhjt7n+ReZCES6M0nnNcdaxyfP
+	oi29Sao0fJ/nigfCnKO1hNQkegqMAcW5VXPrS8+/0K3rxYT4naqkuukjuPzNsrzHGrzoLUTXZVW
+	J1xdywLdWr5gN3SiFz6rnEr8sOmsVjgG1w6q63mDD8QVRrUYvJ+a1ffpXcHDTJ/QQSQn+0Fd32p
+	ZaABX00jxL
+X-Received: by 2002:a05:6000:2384:b0:4ef:fae8:75bd with SMTP id ffacd0b85a97d-4effbcc95e7mr5205941f8f.34.1797960522339;
+        Tue, 22 Dec 2026 09:28:42 -0800 (PST)
+Received: from ?IPV6:2003:d9:9745:dd00:32e7:efda:cf2f:cb3? (p200300d99745dd0032e7efdacf2f0cb3.dip0.t-ipconnect.de. [2003:d9:9745:dd00:32e7:efda:cf2f:cb3])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd030asm24546451f8f.50.2026.12.22.09.28.40
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 09:28:40 -0800 (PST)
+Message-ID: <29a61fbf-9dde-4f2f-a9db-f0cf2352a31c@colorfullife.com>
+Date: Tue, 22 Dec 2026 19:26:12 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,70 +93,243 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222085857.14297-1-d0b34y@gmail.com> <179793035098.3287.14667147183056545177@kernel.org>
- <198ff4d2-48d8-49e6-a25a-19e229668a75@ieee.org>
-In-Reply-To: <198ff4d2-48d8-49e6-a25a-19e229668a75@ieee.org>
-From: DeeBumG <d0b34y@gmail.com>
-Date: Tue, 22 Dec 2026 09:10:22 -0800
-X-Gm-Features: Aa3M54pUSsurJ_aWpK7ij-GRbR3B2ls_Tm9CULp7eQsh4s2O2woEgaoMyjdZNbo
-Message-ID: <CAJ56KKi8sCb+=6Qo5+aC4BfTri6v0FBfjZEbuY_u+GjohKXEjw@mail.gmail.com>
-Subject: Re: [PATCH net] net: ipa: Fix programming of QSB_MAX_READS
-To: Alex Elder <elder@ieee.org>
-Cc: netdev-bot+sinfo@kernel.org, elder@kernel.org, netdev@vger.kernel.org, 
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: + ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch
+ added to mm-nonmm-unstable branch
+To: Andrew Morton <akpm@linux-foundation.org>, mm-commits@vger.kernel.org,
+ x-professor@outlook.com, stable@vger.kernel.org, legion@kernel.org,
+ inanna@recursion.wtf, ebiederm@xmission.com, dave@stgolabs.net
+References: <20261218204400.5FD1E1F00AE8@smtp.kernel.org>
+Content-Language: en-US
+From: Manfred Spraul <manfred@colorfullife.com>
+In-Reply-To: <20261218204400.5FD1E1F00AE8@smtp.kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 12/22/26, Alex Elder wrote:
-> Do you have no other (Western) name?  The e-mail "d0b34y"
-> and the name "deebumg" aren't really similar and neither really
-> identifies who you are.
-
-[Resending in plain text, apologies for the duplicate.]
-
-Hi Alex,
-
-Thank you for the review!
-
-If possible, I would prefer to keep using "deebumg", as it is my
-public identity across my open-source and security work. My GitHub
-profile has been public for a few years, and I just made this e-mail
-address public there so the two can be matched:
-
-https://github.com/deebumg
-
-Best,
-deebumg
-
-
-On Tue, Dec 22, 2026 at 5:36=E2=80=AFAM Alex Elder <elder@ieee.org> wrote:
+On 12/18/26 9:43 PM, Andrew Morton wrote:
+> The patch titled
+>       Subject: ipc/sem: scan a raised semaphore's waiters once per semop()
+> has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+>       ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch
 >
-> On 12/22/26 3:05 AM, netdev-bot+sinfo@kernel.org wrote:
-> > Hi!
-> >
-> > This is an automated message. This series looks like a fix, but its
-> > commit messages seem to be missing some information:
-> >
-> >   - Whether the issue was actually triggered, or is only theoretical
-> >     (e.g. found by LLM and not proven at runtime). If it was triggered
-> >     please include the symptoms, like the stack trace or kernel message=
-s.
+> This patch will shortly appear at
+>       https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch
 >
-> This is not a fully correct report.  The original message says this:
+> This patch will later appear in the mm-nonmm-unstable branch at
+>      git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 >
->  > The bug was found while reviewing output of a static analysis tool.
->  > An AI assistant was used to verify the bug and format the report.
+> Before you just go and hit "reply", please:
+>     a) Consider who else should be cc'ed
+>     b) Prefer to cc a suitable mailing list as well
+>     c) Ideally: find the original patch on the mailing list and do a
+>        reply-to-all to that, adding suitable additional cc's
 >
-> It was not proven at runtime, but reviewing the "Fixes" tag
-> commit shows (by inspection) that the error was introduced there.
+> *** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
 >
->                                         -Alex
+> The -mm tree is included into linux-next via various
+> branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+> and is updated there most days
 >
-> > Please do not repost the series just to address the above. Instead,
-> > reply to this email with the missing information, so that reviewers
-> > can take it into account.
-> >
-> > *IMPORTANT*: If you do repost (for other reasons) - please include
-> > the relevant info in the cover letter or commit messages.
+> ------------------------------------------------------
+> From: Andrew Morton <akpm@linux-foundation.org>
+> Subject: ipc/sem: scan a raised semaphore's waiters once per semop()
+> Date: Thu, 17 Dec 2026 14:40:00 -0800
 >
+> A user can make one semop() call hold a semaphore set's lock, with
+> preemption disabled, for many seconds.  With 2000 tasks sleeping on one
+> semaphore, a semop() of 100000 operations on that semaphore (a 600kB
+> array) spent 12.2 seconds in update_queue() on a 64-CPU x86_64 KVM guest.
+> A task doing semop() on another semaphore of the same set was held up for
+> the same 12.2 seconds.  With this patch that semop() takes 1.3ms.  In a
+> slower emulated guest, 300000 operations ran for 59 seconds and the
+> kernel reported
+>
+> 	watchdog: BUG: soft lockup - CPU#2 stuck for 26s! [semtest:67]
+>
+> The user has to be root in a user namespace which owns an IPC namespace.
+> Where unprivileged user namespaces are allowed, any local user gets that
+> with "unshare -Ur -i", and rootless container tools set things up the same
+> way.  Ubuntu's default AppArmor policy lets only selected programs create
+> user namespaces, so there it takes one of those programs.
+>
+> After a semop() which changed the set, do_smart_update() calls
+> update_queue() for each operation which raised a semaphore, and
+> update_queue() walks all the tasks which sleep on that semaphore.  If many
+> operations name the same semaphore, only the first walk can wake anything:
+> the tasks on a semaphore's own queue wait to decrement that semaphore and
+> nothing else, so nothing raises it in between.  With N such operations and
+> W sleepers that is N * W calls to perform_atomic_semop() under sem_lock().
+>
+> N is limited by SEMOPM in kernel.sem, 500 by default.  But since
+> commit 50ec499b9a43 ("sysctl: allow change system v ipc sysctls inside
+> ipc namespace") the owner of an IPC namespace can raise SEMOPM as far as
+> INT_MAX.
+>
+> Mark a semaphore when do_smart_update() has scanned its queue, skip it for
+> the rest of that semop() and clear the marks afterwards.  The mark fits a
+> hole in struct sem, which stays at 64 bytes on x86_64.  Like semval, it is
+> only touched under the semaphore's lock or the array lock.
+>
+> The cost is the second loop, which clears the marks: a large semop() on
+> distinct semaphores, which never rescanned anything, is 5 to 12% slower,
+> about 1ns per operation.  Small semop() calls are unaffected.
+>
+> perform_atomic_semop() and do_smart_wakeup_zero() still look at each
+> operation with the lock held, so the hold time remains linear in SEMOPM.
+>
+> Fixes: 50ec499b9a43 ("sysctl: allow change system v ipc sysctls inside ipc namespace")
+> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+> Reported-by: Inanna Malick <inanna@recursion.wtf>
+> Reviewed-by: Inanna Malick <inanna@recursion.wtf>
+> Tested-by: Inanna Malick <inanna@recursion.wtf>
+> Cc: Alexey Gladkov <legion@kernel.org>
+> Cc: Davidlohr Bueso <dave@stgolabs.net>
+> Cc: Eric W. Biederman <ebiederm@xmission.com>
+> Cc: Manfred Spraul <manfred@colorfullife.com>
+
+Reviewed-by: Manfred Spraul <manfred@colorfullife.com>
+
+> Cc: Yingjie Wang <x-professor@outlook.com>
+> Cc: <stable@vger.kernel.org>
+> ---
+> Tested on a 64-CPU x86_64 KVM guest, CPUs pinned, host governor
+> "performance".  Before and after, one .config.  Median (range):
+>
+>                                       before                after
+>    semop() of nsops ops alternately +1 and -1 on one semaphore
+>    with W sleepers, ms per semop():
+>      W=1000 nsops=10000         198 (183-203)        0.19 (0.19-0.23)
+>      W=2000 nsops=100000      12199 (11719-12462)    1.3 (1.1-1.4)
+>    semop() of nsops raises then lowers on distinct semaphores of a
+>    set of nsems, no sleepers, us per semop():
+>      nsems=32000 nsops=64      0.76 (0.74-0.79)     0.80 (0.79-0.84)
+>      nsems=32000 nsops=600     5.49 (5.41-5.54)     6.09 (5.90-6.13)
+>      nsems=32000 nsops=32000    279 (278-280)        312 (310-313)
+>      nsems=64 nsops=64         0.74 (0.74-0.75)     0.78 (0.78-0.80)
+>    stress-ng --sem-sysv 64, ops/s:
+>                               39371 (39305-39775)  39313 (39103-39702)
+>
+> A task doing semop() on another semaphore of the set waited as long as
+> the large semop() took.  Cycle counts follow the times.
+
+The change is good, and obviously improves the efficiency for this case.
+
+The actual issue is that sem uses a spinlock, instead of a 
+semaphore/mutex. I'm a bit afraid that a worst case 
+(decrease/wait-for-zero/increase mixture) operation will remain slow.
+
+Spinlocks were used, because usually the operation is short. And at that 
+time, there was no opportunistic spinning lock.
+
+What would be the effort to switch to a mutex?
+
+The current syscall entry is something like:
+
+- rcu_read_lock()
+
+- idr_find()
+
+- spin_lock().
+
+- if (deleted) -> spin_unlock and fail the call.
+
+New might be: (slow path. Obviously, a fast path with mutex_trylock 
+before the getref could be possible)
+
+- rcu_read_lock()
+
+- idr_find()
+
+- getref
+
+- rcu_read_unlock()
+
+- mutex_lock()
+
+- if (deleted) {mutex_unlock(); putref(); fail the call}.
+
+the putref would have to handle the put to zero, i.e. every caller must 
+suddenly think about cleanup.
+
+I'm not sure if this will result in a huge amount of added code.
+
+And at least for the per-semaphore locks, we would need either a fast 
+path with mutex_trylock(), or a mixed implementation, with the global 
+ipc_perm.lock as a semaphore and sems[].lock as a spinlock. Otherwise we 
+would lose the scalability due to trashing the refcount,
+
+And perhaps the size of the mutex (if it isn't free due to cache line 
+alignment).
+
+> Wakeups, on a KASAN, lockdep and slab_debug kernel, checked against a
+> model of the SysV rules (who wakes, who stays asleep, final values,
+> GETNCNT and GETZCNT, EIDRM at IPC_RMID): 13 fixed cases (up to 3000
+> operations on one semaphore with 24 sleepers, raises first or last, 600
+> distinct semaphores with duplicates, wait-for-zero sleepers, a semop()
+> failing at its last operation with EAGAIN, ERANGE and EFBIG, SEM_UNDO
+> exits, SETVAL, SETALL, a large semop() which sleeps) and 1200 random ones,
+> all correct.  60 seconds of 256 tasks mixing large semop() with SETVAL,
+> SETALL, IPC_RMID, undo exits and timed sleepers: no warning.
+>
+>   ipc/sem.c |   12 +++++++++++-
+>   1 file changed, 11 insertions(+), 1 deletion(-)
+>
+> --- a/ipc/sem.c~ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop
+> +++ a/ipc/sem.c
+> @@ -103,6 +103,7 @@ struct sem {
+>   	 */
+>   	struct pid *sempid;
+>   	spinlock_t	lock;	/* spinlock for fine-grained semtimedop */
+> +	bool		scanned; /* do_smart_update() did update_queue() */
+>   	struct list_head pending_alter; /* pending single-sop operations */
+>   					/* that alter the semaphore */
+>   	struct list_head pending_const; /* pending single-sop operations */
+> @@ -1073,13 +1074,22 @@ static void do_smart_update(struct sem_a
+>   			 *   semaphore ops won't be able to run: If the
+>   			 *   previous value was too small, then the new
+>   			 *   value will be too small, too.
+> +			 *
+> +			 * Scan each of them once, however many operations
+> +			 * name it: a rescan cannot wake anyone, and it
+> +			 * walks all the sleepers with the array locked.
+>   			 */
+>   			for (i = 0; i < nsops; i++) {
+> -				if (sops[i].sem_op > 0) {
+> +				struct sem *sem = &sma->sems[sops[i].sem_num];
+> +
+> +				if (sops[i].sem_op > 0 && !sem->scanned) {
+> +					sem->scanned = true;
+>   					otime |= update_queue(sma,
+>   							      sops[i].sem_num, wake_q);
+>   				}
+>   			}
+> +			for (i = 0; i < nsops; i++)
+> +				sma->sems[sops[i].sem_num].scanned = false;
+>   		}
+>   	}
+>   	if (otime)
+> _
+>
+> Patches currently in -mm which might be from akpm@linux-foundation.org are
+>
+> userfaultfd-fix-lost-wakeup-after-uffdio_writeprotect-unprotect.patch
+> userfaultfd-dont-wait-on-a-missing-entry-for-a-write-protect-fault.patch
+> userfaultfd-dont-wait-on-a-missing-entry-for-an-rwp-fault.patch
+> userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker.patch
+> selftests-mm-test-uffdio_zeropage-on-a-uffd-wp-marker.patch
+> lib-test_xarray-fix-lockdep-splat-in-check_xa_root_offset.patch
+> mm-kasan-dont-ignore-allocation-failures-when-adding-the-zero-shadow.patch
+> mm-huge_memory-dont-try-order-1-splits-of-anonymous-folios-from-debugfs.patch
+> mm-huge_memory-dont-try-unsupported-splits-of-swap-cache-folios-from-debugfs.patch
+> mm-ksm-keep-a-full-migrated-ksm-folios-rmap_items-on-its-stable-node.patch
+> mm-ksm-keep-a-migrated-ksm-folios-rmap_items-when-the-chain-allocation-fails.patch
+> lib-test_hmm-dont-call-memremap_pages-under-mmap_lock.patch
+> lib-test_hmm-take-migration_lock-when-evicting-device-pages-on-close.patch
+> lib-test_hmm-fix-null-dereference-when-a-thp-migration-runs-out-of-device-pages.patch
+> selftests-mm-dont-hardcode-mnt-huge-in-hugetlb-cgroup-tests-fix.patch
+> afs-do-not-put-error-pointer-after-address-lookup-failure.patch
+> ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch
+> loongarch-avoid-elf32-relocation-overflow-in-debug-builds.patch
+> drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
+
+
