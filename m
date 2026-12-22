@@ -1,98 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945086;
-	b=CO8nXVe8h175LsRJEVcsyzS/UTioKerA833W0JROmH3o3Z4upRaaoRpQ8XIwz31U9xvH
-	 i9ez6ArJzK75Eaar/KKlkO8HjoRMRztE7v8Bs/VAtvI3UUlDW0puweRmu/EKUTkVw1as2
-	 5MCStiaQBoOtpCxfk4SWz6M6nMouWf5Y3Nq0U3Pss7rTB11A7TVgOA3oFxcZ5zg9sXK6v
-	 bVcN5X5JUmw3bQXdI2tPv80rhuM6ULpcC2SLNdq3tBmwMxXL5jNOLgWValgWmI8LBfV6h
-	 ptR5rer87GBJFJPBoCkjrMmqbcpBKyMOu4BB+dOCH/2rydr9qt8u4T9ZPsb4PKEuUAw==
+	t=1797945402;
+	b=f4JpXhdWcWJyQxtjl12NrOZsO3vLCvMa5k7KOnIY1ygXoRpIGF+iExbg150jkmSuzy/4
+	 3YSXFnAaSkh6ZWmLtWtgNEAxJ6d8Ov19YiH3vhSofSrILzo+HKEYcD7KhGtxJQL9YPkBb
+	 kCJpD5xLOYO/OYOSAB5u4TLRb0zRdetHBQF6v/zYwoUxFgF22C+HJK6jVTlG1nzYcpq0B
+	 cq+Fgmy/aVbbepu9qKlARQdyVkAWBypy4S4rU+8YZNYtBwL3RiWhnNIdFla5/12hvp/sT
+	 x6yfQmnRxrkCidzzneh1XKdvRYcGLPyQ0t4nKEPRnq7FkqU8o5FJJh661tELXhlVJsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945402;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=48U7AmFQ4l7mw7RT+o4LOBdVp+JhIl/Pf3u16xxiAPE=;
-	b=UgGjHl0BpPFiKrWUx5yCfYW2k/j62SLjR4ZvRxI5mjWa/cfWCfbJMLVkh+8M/Y0sKzma
-	 I5+fbTRDjfLoImXUdgveYnlnM9xcUvwPpyhLl/v6QaTl+EM+Z97arHg5UpdugtarVlSEi
-	 YJi9ZQzF+cNUIKo9yA/uBAxBCi+YuBQCLr/zckaNW77zjTDO+XBKngWNzxz69QSrHL5Mw
-	 s791c8QiyeURbLdNLfKSTQLl0HrM312SrgyZJdfPHYNUnjs/amEn8zdp+6N4l3qKPtFk1
-	 2LfChw+iY95FYbmeN2rpjIdgWSQKoPXSkR56Eqvnu90Yi0+M0NOUXx11BBbBSvFq+zQ==
+	bh=/lWOnFg0Ifou0k3tQsjxJSqGZ47svGwjRN36pqLM89A=;
+	b=5TbumZosdTVxf4+H0z4R5YeJzZByd9DjRky1ZFq8YwsboqJrii7uKH6PwOMTH3vuVmWh
+	 RUCQeJIK9H9/3ZdWOf2g2IgDawb4QU6LR5u45aOnh+CEPZNdlhFgvHo2JBnJXkyVyG3oF
+	 qqKHmZjLyMVW/0HZRiWacM/XJ5hfauSO+JCTVAmVy0WRz9nrj1Djj3zbV60/+qvs9YG2M
+	 B3bKdfmNa+Z9vAqDOTV0TVxHBPWNI/4HkaPTbxUTdBTSEFFRPvAk04FkrKk9iTy6NpDHh
+	 41Q1Ss+FCMj9t3p0+KXUv/E1xPROSooo1ftHw/CCyUzERpCEaR8ccYE8cXclThLo5wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p6J91BRH;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h6eNLo1o;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4527D606A333
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 13:11:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4527D606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA4DC606A333
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 13:16:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA4DC606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p6J91BRH
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3bb70e0be6fso456148a91.2
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 05:11:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h6eNLo1o
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f71330bc20so7400235ad.0
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 05:16:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797945084; x=1798549884; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797945401; x=1798550201; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=48U7AmFQ4l7mw7RT+o4LOBdVp+JhIl/Pf3u16xxiAPE=;
-        b=p6J91BRHKmT4y4t8mg5Gt4pvJjCMc1hEemnynp8e3UOJ9prGcJw84URK2enhSN0gRe
-         yMAII1bbPXem8n2xYXuZtyL0zGrokDHB+6YfzZk04LNw6DY8WEnY3wIrl9TfKNuJmqQz
-         NbTpwToXNLsKoCLwrMF36rMb5E0lSOF5N7pABuiZlwdzmYRUKb4R35YhtjNdP3w9fRVg
-         0LpbCyRq/V1vTbbYNFh6STPDirB+uFqCLXaIHzLZyBfukWZqy0DmFmKpvu5esUelGsc9
-         kmV84E5q4ectdWB+Qtqs5xeO2kdLt+lecIKBK9ZfK93xd1kiEXBtBiDuaC0YJ2/UlXXl
-         It0Q==
+        bh=/lWOnFg0Ifou0k3tQsjxJSqGZ47svGwjRN36pqLM89A=;
+        b=h6eNLo1o1hSYzPYHDlAlavfT1ue/tGgz47RJCBn1wBCsrhwJQGjtq86nfnyypMd93L
+         TGotMPmwKtcq4aFrJRmVqzk+DbxzFSXilq8ihb1uWM+xfNKyhdZhP1SpBvnF+aLeD/1b
+         eIkkQwqm3E6iYOPGtshwturL+1jHKZWo8kIpSgL2mJ0H2ngH3A2nN35Io4/Xmg4mNF0w
+         SNOE8+8cJN9G812wWwJBWTVTxSFXfVYY9pqNJPB5SYLMBTJecdJ/11dWvF1Bi5jwv+Q3
+         1CE+Cjb5R9PBHA6+Nhz5KMtJwPGLZq0HjAkwFHDjK77H2k22CnU7hhmPJl3yF6Kr1ob3
+         NyAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797945084; x=1798549884;
+        d=1e100.net; s=20260707; t=1797945401; x=1798550201;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=48U7AmFQ4l7mw7RT+o4LOBdVp+JhIl/Pf3u16xxiAPE=;
-        b=gAiJ6NU0+zTDTfITqIgVvoLqN/I1aU/Y/9rTiXXFB2Bj/1tIM92dPbgk9s4s2Vpw6E
-         TZ94l7lagEW1m9fFSarneUe5ImHMA6NqjIp+M5ra52pajF6JvjdTjBU/fDSK55KZJtiF
-         7H/sh65ZNTpSgpdePQ9N1gjiuSg2EBB1YgyjoQimIObzAw1iZad2amEp67nt4aeF1UKT
-         D80mvpcaW3Xpg/63HuHqP5M7qIAwI1BHy5kykiCFIL42tIFN+eaEp1kRFw7/H20Ar4W0
-         A8ByCe25cFiGTC8OQ14Tvfa9m69AWofXqYma3iYBJSJxxaM17wRZL/W5bJJH1qexgoCX
-         8huw==
-X-Forwarded-Encrypted: i=1; AL+hErEQSd8iM1QqKS6hVQtUzPv1o1Fbqb2qLoawEtxeFCMd3v1BUdDwyQ5cfCYaEhEHwlpkeM2CTdE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHgaqIkuCWZzIi8rnNjkjNRLJ86LJ6x0o7Ndm26bImTEHPW4UDt
-	+XoUfbhq71ZU+Juz06w3QwUGQznxTXss0I17XPOid+5gkhzi3fgVHp0=
-X-Gm-Gg: AZFdTZfkBfDOkPUHyhxH7pWhdbRXB1WZJQAYhEbeRK9VM+zKt0U0+iVF5JSCnP7+IQV
-	tI4r3rN0ppkkHa1amo6C6BRCXM6iEbWQNecyjfv8mJH8+4kheKOsoVMTSUERJf11HcqqpkuZuFz
-	kEPCOGCbUdrqtDn5ZcgQbSQG+20BFwNGtFoHQ8IMBW4TcPy1ZPHgDN2FuFtJWVx9VkgOkb6aZY9
-	pytxoaUZgkMltUdqAKjkrVbWeq4MA07FwdgY8iSOMALPraDQR4x1uqvftmmbEITfLx7eLotPKFk
-	hpS4+tby7rCAvmNUoZGAoZWbSk+/362ZatM40uydNOTp5jZdBBbqwJvnN120wX0NJEaNNkqNGCo
-	pRb9AccXWMCrpjN2usk35OvN+vu9XruD7315Z+zkf+uNo9dF/6DlUj4bcIpQDL2GNVaFuNnkhWh
-	0sGdb9NnzaNBOjhTqAdlGGk5KohsaR1Oguu624EfoIyvB3rFI+zdAlQpf7o1MzWeIDFp+SSNgVJ
-	+BOxaxiBD5imXKJ+mjLvpDbaEJFDlCPzsEkqq03o93qeVVbLiAtUuVmtR7MtrTFAg3p4IC3tC9f
-	KQT8KbZsHYkOOBkYB+ZnQNI1waEPuCs7vzJhjM2lPmyqiFnqRy4u4IqeBJDkapX93yiAdOccJsl
-	cHONpihd+pm4xjw==
-X-Received: by 2002:a17:90a:cf01:b0:3ab:3384:1a44 with SMTP id 98e67ed59e1d1-3bbbb49107amr1220582a91.12.1797945084446;
-        Tue, 22 Dec 2026 05:11:24 -0800 (PST)
+        bh=/lWOnFg0Ifou0k3tQsjxJSqGZ47svGwjRN36pqLM89A=;
+        b=InTqfVeX7bfqdJeBiHkmURECATpOEskadvisB8Y8gynguBxCGl4LtoT37yZONQ1xBQ
+         J7E2ozyuzu7bL/GFk/GgYraJio2opMquQm7cqVqE7SzMy/6Q6xNdUmujclr0aV3YtW7/
+         5l1xHNU64k8GQnUZjr2n7g3wLFDPmzODqnzoVS8iuz9ag3eZuzGfMqGa9amJkOXah5Nv
+         vlwkDbu0HnoQkhNB0E2W4aIiFo2TcCuN5Ww+HTxS0nplO8IIGWQ0kDj/W0vUePKBLw3L
+         cV3Mqftbg6ZVHldloS0OyOgpVQqDszvQpFHbIulJiz27HJymMLQ6PO92V6aJ0WtktuNg
+         hz4Q==
+X-Forwarded-Encrypted: i=1; AL+hErGW5R/BeBYjGGcg77dh0EhhChu4Wlcj+3Evt5kAxKVs/XMXdJ3ErjaKI6K42ugucbHKpD8331c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUVKQa5XMSJQo89rQFb2iyPG3g/EIEHDDmHBv4d/qQNRlUnBAC
+	gjvknKjS3FL19DhEeCOr3wmqtq5BGjYV6q5TJDJQN2ER/YqNf1B1MNQ=
+X-Gm-Gg: AZFdTZcPRlSCo+bVKhrqA1v5BoKEw2M5osM97fVZtW27eJZaKTAiOm3I2hsUuWkw97g
+	s29ItWOoDineEEU9GHcwydwyysrc+TID8uFqkjqzEa3dcjrRfoQF7t7+XW+Cb9Kt/8+UiAbmMIe
+	wslssIJE8G+w1Bb1rXvad2Y92NtiIds1CrBBFAhzsx3jOeXytAFND9r//cz2b97/wuMcaOg6UM1
+	qN43i8iYXLdzOXgm+DbuBq4TorsV0sSOrZPHo1uSp2HhvIjVxG3s9ImicfrAzwmQGJiCH2cr51q
+	/k4yTqBSjDXocHRrrJJlQCVPewyzc3pjFgVMft+mmnnqrTG84TdFDbbFZlonkX6r7x9pA0l6izy
+	AcuF3yEgU73f6k47/PzMmNPTdhI/CEY4y84AobUNo7yMkD/QMMyjws+Dl5qVq1m1Z2VCvEATih6
+	a801shifJw7a5XAuOIShvnc8VCXQ5YLKDjEl65nfbJFLwu21km1wVXSwTbuc5oqddKy8YEUyqNN
+	go1J1TNzC+Dm5X/S4u9f+vgXhOJGpYvpQPuDKaqdtrwVD+meChxDNzzrhPvIbg0wQtNgzD0BVQ6
+	TveDydr0TFhfCBFkb613HqgYA/Xs3OTLTCAaLdPsQI7jHVEv5ifHXpRwUyLGbuF2f3kjTwNWxIX
+	nQRKLxdkz68py0Q==
+X-Received: by 2002:a17:902:cf42:b0:2f7:2723:667d with SMTP id d9443c01a7336-2f77237525cmr17093515ad.38.1797945400913;
+        Tue, 22 Dec 2026 05:16:40 -0800 (PST)
 Received: from localhost.localdomain ([2406:3003:2002:639c:2dc7:b03b:1671:e534])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bae938e379sm7839842a91.4.2026.12.22.05.11.21
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51a6e5sm70197225ad.55.2026.12.22.05.16.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 05:11:24 -0800 (PST)
+        Tue, 22 Dec 2026 05:16:40 -0800 (PST)
 From: Yige Jiang <yigejiang86@gmail.com>
-To: Kashyap Desai <kashyap.desai@broadcom.com>,
-	Sumit Saxena <sumit.saxena@broadcom.com>,
-	Shivasharan S <shivasharan.srikanteshwara@broadcom.com>,
-	Chandrakanth patil <chandrakanth.patil@broadcom.com>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>,
+	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Daniel Baluta <daniel.baluta@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
 Cc: Yige Jiang <yigejiang86@gmail.com>,
-	megaraidlinux.pdl@broadcom.com,
-	linux-scsi@vger.kernel.org,
+	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+	sound-open-firmware@alsa-project.org,
+	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] scsi: megaraid_sas: Do not release host resources when resume fails
-Date: Tue, 22 Dec 2026 21:11:17 +0800
-Message-ID: <rc-900-20261212-vc-371-8a80dea2ddbc@gmail.com>
+Subject: [PATCH] ASoC: SOF: Intel: hda: Remove devices on SoundWire startup failure
+Date: Tue, 22 Dec 2026 21:16:33 +0800
+Message-ID: <rc-300c-20261202-vc-329-30c4eb035f82@gmail.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -105,89 +109,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-megasas_resume() takes no reference on the Scsi_Host, but its
-fail_init_mfi unwind puts the host that megasas_probe_one() registered
-and frees the controller memory and, after an IOC init failure, the
-command pools, most of them without clearing the pointers. The device
-stays bound, so a later megasas_detach_one() (unbind, rmmod or
-hot-unplug) frees the host and the instance embedded in it while still
-using them and, if it gets past the IRQ teardown, frees the same memory
-again and puts the host once too often. This happens when
-re-initialization fails on resume, thaw or restore, for example when
-the firmware rejects IOC/MFI init or the controller-info DCMD.
+On ACE2+ platforms, hda_dsp_probe() calls hda_sdw_startup() after
+hda_init_caps() has created the SoundWire link devices, registered the
+HDA codec devices and allocated the multi-link list. When
+hda_sdw_startup() fails, for instance because the BIOS reports more
+SoundWire masters than the hardware has, the error path removes none
+of them, and the SOF core does not call snd_sof_remove() after a failed
+snd_sof_probe(). The devices and the list are leaked, and
+snd_hdac_bus_exit() and snd_hdac_ext_bus_exit() warn about the
+leftover codecs and multi-link entries. The codec devices also keep
+pointing into the bus that is freed when the PCI device is unbound, so
+if root then unbinds a codec, hda_codec_driver_remove() reads freed
+memory.
 
-Leave this teardown to megasas_detach_one() and declare the adapter
-dead with megaraid_sas_kill_hba() instead, as the driver does on other
-fatal errors. That refuses I/O and ioctls and, except on SR-IOV VFs,
-stops the controller before detach skips the flush and shutdown DCMDs,
-so a stopped controller cannot complete a pended AEN, RAID map or JBOD
-map DCMD into buffers that detach frees. The IRQ teardown that detach,
-shutdown and the next suspend run after a failed resume is a separate,
-pre-existing problem left for another fix: if resume failed before the
-IRQs were requested again, irq_poll_disable() never returns on Fusion
-adapters, and on MFI adapters free_irq() is called for IRQs that are
-not requested.
+Remove the codec and SoundWire devices before the rest of the unwind,
+in the same order as hda_dsp_remove(), and free the multi-link list
+after the IRQ has been released, as hda_dsp_remove() does.
+hda_bus_ml_free() does nothing when the list is empty; it now also
+frees the list when hda_init_caps() fails.
 
-Fixes: 31ea7088974c ("[SCSI] megaraid_sas: add hibernation support")
+Fixes: 67bde2e8c0e4 ("ASoC: SOF: Intel: start SoundWire links earlier for LNL+ devices")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
 ---
-Compile-tested: arm64, GCC 14.2, W=1, CONFIG_MEGARAID_SAS=y CONFIG_PM_SLEEP=y CONFIG_COMPILE_TEST=y (object only, no new warnings).
+Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y, CONFIG_SND_SOC_SOF_LUNARLAKE=m, CONFIG_SND_SOC_SOF_HDA_LINK=y, CONFIG_SND_SOC_SOF_HDA_AUDIO_CODEC=y, CONFIG_SND_SOC_SOF_INTEL_SOUNDWIRE=m (object only, no new warnings).
 Not runtime-tested.
-Trigger: re-initialization fails on resume, thaw or restore (e.g. the firmware rejects IOC/MFI init or the controller-info DCMD); the later detach needs root (unbind, rmmod) or a PCI hot-unplug.
+Trigger: an ACE2+ (Lunar Lake or later) BIOS whose DSDT reports more SoundWire masters than the hardware has, with only links that exist in hardware enabled (if an extra link is enabled, probe already fails in hda_init_caps() and only the multi-link list leaks); the BIOS controls this, and only root can then unbind the PCI device and a codec to reach the freed bus.
 Found by our LLM-integrated static analysis tool under development.
 
- drivers/scsi/megaraid/megaraid_sas_base.c | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+ sound/soc/sof/intel/hda.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/scsi/megaraid/megaraid_sas_base.c b/drivers/scsi/megaraid/megaraid_sas_base.c
-index 5e1aeec..0948495 100644
---- a/drivers/scsi/megaraid/megaraid_sas_base.c
-+++ b/drivers/scsi/megaraid/megaraid_sas_base.c
-@@ -7799,7 +7799,6 @@ static int __maybe_unused
- megasas_resume(struct device *dev)
- {
- 	int rval;
--	struct Scsi_Host *host;
- 	struct megasas_instance *instance;
- 	u32 status_reg;
+diff --git a/sound/soc/sof/intel/hda.c b/sound/soc/sof/intel/hda.c
+index 9fc95806697e..8f00bd0fce43 100644
+--- a/sound/soc/sof/intel/hda.c
++++ b/sound/soc/sof/intel/hda.c
+@@ -923,7 +923,7 @@ int hda_dsp_probe(struct snd_sof_dev *sdev)
+ 		ret = hda_sdw_startup(sdev);
+ 		if (ret < 0) {
+ 			dev_err(sdev->dev, "could not startup SoundWire links\n");
+-			goto disable_pp_cap;
++			goto remove_devices;
+ 		}
+ 	}
  
-@@ -7808,8 +7807,6 @@ megasas_resume(struct device *dev)
- 	if (!instance)
- 		return 0;
+@@ -933,7 +933,9 @@ int hda_dsp_probe(struct snd_sof_dev *sdev)
  
--	host = instance->host;
--
- 	dev_info(dev, "%s is called\n", __func__);
+ 	return 0;
  
- 	/*
-@@ -7869,11 +7866,8 @@ megasas_resume(struct device *dev)
- 
- 	if (instance->adapter_type != MFI_SERIES) {
- 		megasas_reset_reply_desc(instance);
--		if (megasas_ioc_init_fusion(instance)) {
--			megasas_free_cmds(instance);
--			megasas_free_cmds_fusion(instance);
-+		if (megasas_ioc_init_fusion(instance))
- 			goto fail_init_mfi;
--		}
- 		if (!megasas_get_map_info(instance))
- 			megasas_sync_map_info(instance);
- 	} else {
-@@ -7930,9 +7924,11 @@ megasas_resume(struct device *dev)
- 	if (instance->requestorId && !instance->skip_heartbeat_timer_del)
- 		timer_delete_sync(&instance->sriov_heartbeat_timer);
- fail_init_mfi:
--	megasas_free_ctrl_dma_buffers(instance);
--	megasas_free_ctrl_mem(instance);
--	scsi_host_put(host);
-+	/*
-+	 * A failed resume leaves the device bound. Defer cleanup to detach.
-+	 * Stop non-VF controllers here since detach will skip shutdown.
-+	 */
-+	megaraid_sas_kill_hba(instance);
- 
- fail_reenable_msix:
- fail_set_dma_mask:
+-disable_pp_cap:
++remove_devices:
++	hda_codec_device_remove(sdev);
++	hda_sdw_exit(sdev);
+ 	if (!sdev->dspless_mode_selected) {
+ 		hda_dsp_ctrl_ppcap_int_enable(sdev, false);
+ 		hda_dsp_ctrl_ppcap_enable(sdev, false);
+@@ -946,6 +948,7 @@ int hda_dsp_probe(struct snd_sof_dev *sdev)
+ 		pci_free_irq_vectors(pci);
+ free_streams:
+ 	hda_dsp_stream_free(sdev);
++	hda_bus_ml_free(sof_to_bus(sdev));
+ /* dsp_unmap: not currently used */
+ 	if (!sdev->dspless_mode_selected)
+ 		iounmap(sdev->bar[HDA_DSP_BAR]);
 
-base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
