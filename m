@@ -1,95 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797911800;
-	b=qSmbtSSo60ZaLbR7uy6CHbVNMp/hjr8Jd1CY7EVfVxeLw2ZBeXf62Z+fAy2V/LM0vrR5
-	 LzJGO5ydjxn7Dq4XxJjitIkdzJilWfCXhew2wHfcEJZJQCCdb6ArB4MUHzsMarRSnmrHH
-	 TuU+dL7mmZ/FD99qIonmiuoXgMPWPjP/gZQN29ufSMZESY4VSUsy863YPfla3vE+lkpTu
-	 x8WQ72OC6uNUIsJevsIm/2XmiBaa9Gsy+huORstfu4FE4ooOTCulZWfhx4eU7LU5IYGzW
-	 wkt7xrgvaF9LZLFEyfGMw3vRHr4mCS0xRsce053pkenYY+KNM6KeoYbi434AAWnpecQ==
+	t=1797913173;
+	b=mmxymtS+VMFNS2TaKKFyMhU7480RnTiCmVDRYQ6g4YrMHbYTYhMPY8tVjsvczAmEkR1k
+	 8SgdA7rbQX6dAiR8UDkMVX0b30s1rhqBFj950Xt32pS64k7z9WNCShxt/0hkqhdmxLoHu
+	 GeC8zQBbyAcHrHAqeMHoGhx8teb28WxtjOgjnUZI2NBtdus5xKzLYQUlNs7olp3maL1eg
+	 vj2+fwlo8ldtIzaF0botIQLuv9mOD8IyPRdcCLY4yXLC4YzqJh3Jf0sslgS02IvKYZvNJ
+	 eCzQCBkIIFfNKgAPNC9FeD835D/MoLRL/tScSqmObSwznd+/lkfSOfaZ8EqtrP8amqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797911800;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797913173;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=aJvChSmjzSRrpZisEr29+A2U3JNVO96YI7EzBQ6AFzo=;
-	b=w3x7Khjz6kEuFDnOqy3IzVhl9dS8586bbaTtDy/sb62KQNfxnn6ezhyarEzJAspJdtdl
-	 OUv3YMYiZjjHwtUaWL81oeEVjmlCGwJs6ScVv/anssWWfa6+FYxgi8ujOSNurmTY+66mo
-	 NfO8wVQVP91jYZ8WIifawKhwkF3czvOzIXwKF2BOcTnOdmDA3oug9lS63vs/U55SRvVTz
-	 zdIhXklwTBrMc1+oHizINEIYa1HUJ3+EP9mT+jmOUmmYwsRu8P7zaaDrXjVym+Z+ZHdBS
-	 uet0cK+LoMSGho/ElejjKO7AfkV4bKyOCQjilYQByq9nCrBKEmoCKaPoc+GqqIhqfHQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8S7g/N61AgaUd1FcuncOz4NSuMagfeGLUVT4LXd0iCk=;
+	b=MvyiN+P2Ox2FZtbFS3RGlDv9Bemal/izW0NSKam55jL/HoKATtlgA9cZbuQSZ61Efl0S
+	 P4BM7IEqaAT19H/Dp9+r+WmSwE/wRkxUxyWR4NH5pRw+pj63dqb2Wst/aG2KPwQadFYbT
+	 +xNDUeVU8GIFaHig8gJQoOhYMtwXKFkWWiNGU2l4kVJMw6eRPxFDu500rbXJc31OWMF8y
+	 vFLTSRmrW5P02gH08UAb1LwwChAU+tHryJaFGzoRgqI7x63rMGwL6IIBteNBW0ymwY6CT
+	 bbY9HaaepXOk+Smx2Qdsp+l9Lt8IyhoI5RtyWGJBP4GPN3ebRmxZONoLbEeC21yjdZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZiVrmA8s;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wdzW6PD7;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51277606A336
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 03:56:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51277606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE46606A6A0
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 04:19:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EE46606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZiVrmA8s
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94c9138f7edso34374685a.1
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 19:56:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wdzW6PD7
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f715e64388so2598745ad.0
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 20:19:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797911798; x=1798516598; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aJvChSmjzSRrpZisEr29+A2U3JNVO96YI7EzBQ6AFzo=;
-        b=ZiVrmA8sHZjtU6BYGM9vbvfCE68r+0AHKGSdVMWCfpgw7lytWJPZKGjRYeo0rABN+I
-         EPKPJbMHA+p5PKc7IqpQoqUyLi75yMbG+0aNcFuos91xoI/nPyh2XqDlxYE9hbhMIvn4
-         0vUEUuhp8lI0ZwvJftgIJQWVLOTQi02UDpi7IcEuWxVURCNa+cOdckuG3SIPtf2r0o8K
-         l8BmAkko5uiGuKhoDzwwvriJvUmBEup1oy7hGNuk8gnVOs72HDmSiJxVFWCs0+jfq/QP
-         g6xFy2ENXuqFrnaRt1rVJrC19Np+kIlb0NH/ADJk3pJuX5NEemyFhVxk+2wyiFToZDtI
-         GmWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797911798; x=1798516598;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797913172; x=1798517972; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aJvChSmjzSRrpZisEr29+A2U3JNVO96YI7EzBQ6AFzo=;
-        b=PkIMMcqUaHSfwgEiKlRke7iXt2ZABlp7H2PZu0Pm+VOyoOA60jNN1Dp3s8hwC8m4/P
-         XLSdbk/6IvlEFtaCDjw91zz4G9RxS61v6ot/LDjp4GnEtBc7JCVoep+oziVLlt6BHdhs
-         dOWasrg7iywNqbN8FkPB4m8VrbEnsGhpkxyVKOjAt7cIP4t49yHmWUT8OjcDuCO+v4xW
-         VMMqtXejVEjQ4zYVDS++VqY8LuZsrbZykixZC7m6UMEMkF1ji1lXxucwrV3bsXCD32MW
-         gKdbBt1wovmG+Pp+d41BJF8/u4Mvs1zCtGRLpkDmdiXCKR/0LsoW89/a/Goczd0zXFE/
-         Hh7Q==
-X-Forwarded-Encrypted: i=1; AL+hErGOa1hzmbI5h3YKO9M0kJAKsba3ra75Ffo1cUqsWTCzAjgGyRFrIn3wK6LxMIPvyBr+Y8sxXzI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgxMT/ByZJMaf8EpIEEQ2FrHpLQ94M1T7bXJJzAGEeC7VBnGdH
-	+xF0yCYgMkr2s2ZgHX1p9oTZL4ZICQGH53n+bPygw1be8HlmD33L3E8X0930cftR
-X-Gm-Gg: AZFdTZezKAEBI+q9gJHKXTHv46AR4++IRAYVpQJS720i42LlKnsNiZJ3E0eqeGjjE3i
-	4oSDn6L/CM23ReJl6RyUJtcAzB5/ao0Ow397Sk1ZhXXxoD/ymYE869oaLNr6WtxUR00FIpTBDrB
-	XtCiPKKV2g+SBLZ64eY32Y9ah8lphVUNg+rs4SKx2B70fzKQGNsc3kgFo18bavFfP1IpWNVM9a0
-	sLeOeUKO/Tf1oOy5f69pyushRgCHuzkg3a93xBV5nw+3WCD432OLvX0f5D4hhGYWEbVsSABzMX9
-	GNyjtFsu8yMjaFO592xSoW0OL5Nh5W+/cA2/0mTaI/NF9AJCUd2MXu4UQijEsaqHw0uMsxJPV9W
-	dxWLXyDvW4PGHXFi61u+vDbcsJ2A0q5Z6raVcV8SD+0npNQZ7cKJY6yz/dEcs+41xYOC2xwqGNj
-	vj1rKdmJlGUCYIiUMD5CSdkwv+tswQQE6RI0HY7oQPXY8J9fVCZPzEhUNmEm8dBuDFXGyeucGb0
-	+tNi4RYxeFbqgLsa9a0F5N8X/pHxw1n9YvFCoF+Kon+zLFYyMsw5z0rnm4jsgplbKZm7tj1cD6L
-	c51PDi/VPrRUsmkv0CrrrtK6cRDW8b4tTGrOtglontyS7o12z7DPd9yIOLpFSMMAlu+YbcTeX37
-	5u6k8bHAsd+uNBZIFBJyB6Vx8u07Y/SI8B+z85WlOn5abUJH1SPvbOb0/ODXCnjLtIQvfFGrbF+
-	xJuFUgTyPEmT8YyRV6Fw==
-X-Received: by 2002:a05:620a:40cf:b0:952:7539:e425 with SMTP id af79cd13be357-9562b2686ccmr125312885a.28.1797911798182;
-        Mon, 21 Dec 2026 19:56:38 -0800 (PST)
-Received: from localhost.localdomain (c-107-3-155-154.hsd1.ca.comcast.net. [107.3.155.154])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df42d568sm705280985a.23.2026.12.21.19.56.36
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 21 Dec 2026 19:56:37 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: linux-rdma@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yifan Feng <evanfengff@gmail.com>
-Subject: [PATCH rdma-next v3] RDMA/core: Use the local IPv4 address for RoCE GIDs
-Date: Mon, 21 Dec 2026 19:56:33 -0800
-Message-Id: <20261222035633.12707-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+        bh=8S7g/N61AgaUd1FcuncOz4NSuMagfeGLUVT4LXd0iCk=;
+        b=wdzW6PD7rR2zCiX06YSNZ3GdDafEdOUg+KBqJi0jKAF05Lrd82Yw3ruRyO5xEgmxiC
+         dlPZClidzs7NcBtcPSVkhWevYLq3mz3vPGiYTSByR2khvdGabrUJg/eqOvwPn+VmNsu7
+         bcqnKsnkWC8if4F6qA0RZusj2SaqqJVhZutPG9DAWMbnolPjxK5duSXoVcSZVqrexNNM
+         LPqgFMPMLU/LsHOuzPcRE5qHKJEDtjkcGemrL/bsKd+1/tfrF+nm37wIgmbJ4qW6EMXT
+         R6bQxqZIqKR/vKRVUTx9px2pO3dZ0QqnD5seoAWXKIvZDkKyyP8dVBM0u2ZkoL2m3edh
+         r39Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797913172; x=1798517972;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8S7g/N61AgaUd1FcuncOz4NSuMagfeGLUVT4LXd0iCk=;
+        b=EBiNXRAGdON7XYTb4z1oc/0njaGzZyduRV67Lv2Mh9jzvIfiEyFG5wiyDDvm2Tn4xA
+         SZvALecrcyh+VSuvTi3gUrbxQbzl2DAot8HjCrfZ9pJ84nrx41sPmPGWbI7gygdwdf5e
+         zNcAUP1V+7M13DtIM9kX5KYPDtPff635FUxhQOnm3e0Fn317b4QNghtpKpBrIyZWQ6Oo
+         xuhk6FDo7PuDLCF4REvWySiuDZ6YFvPAYzwnvkMsQEK9i71g44/XgXZUGghk3pwEMuHC
+         uXv/H1Y+9Fay5Q6SrK0IHRw6nFhaK/lNnneIQG4we6ytpdMqss3KjA96K+x9Ltizmkjg
+         n18A==
+X-Forwarded-Encrypted: i=1; AL+hErHpWdAHxH8tV2vN2bbQ8vL44GB/paInrvTGWwQxSqqFgk518WsQez38Jk6AZ10C0hYjWjp0afQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUhR/58+CFie1EZmfv2SNZPc+8ZPDtINdUIQwRukwky8C0NgmA
+	39d6HRAP4fFfbg6Nt2qkQ4nYWULwr1578saQ1Z+rFUywbYmzkq3RG9aW
+X-Gm-Gg: AZFdTZe5e9cc4CRbjJpjo31M3365qTRgg7vHNiLXVWG2vOpLGaxmo8vkzMh4S1ONzYa
+	EN8PHwnO8wSgvaP/WXJf/XZ4RNJsoTtC4YVFBaC+CGX/vQKt4FT5yaHrsUA3WzgwZlCbKL20U+6
+	KMZhJtJz2eTRnjihp3OFc79asCD2JKXx8CVVmlbFvkEccA9OrE4gummIBrhv80Pi7/67p+clpmr
+	WmjNGxrlFwXZqCu24EFNv6f5h7JGovLuerCFmhJDiW3rK305zonB5JB9YGhPd6i/jjl2NuzUqiJ
+	V4G8F/2ovcLMEDt/XVfEuqQuzM+nsFfBvU1AJQ0yHZ3FRNsTYDel3O1GfrBW4laNNb4EV4udrEs
+	ir6L88hx0x5l/5nFPrcxdv1HCRoDVDzyGzZH3FtYSfDcD1k32Zwfhcqrz00g//5I0fTwkY/+jo+
+	TtvLEen2dmQNlkI+7oalOmDK6aa2PknjcwgKtayZDhjWqowW9pHVvRptXnx7tbe6949bHi8LMQ4
+	BNn+25BwHzFpThVF3pkVQ7mGMJhEMmreskx4f9zkREvztMQhW6+L8qp/noY6W6Tme6pCDapkBiV
+	JZWB17It2UBiOrPq9J9btiwn2cq62J/KpjIxQ/9SfG9lBDzw6kQFzmLWECNA5XML1hLElMGs0/h
+	03SSfKz47CiGs8zpUrDut/LSZbm5b2uhrzp8RD6mrn7467lOU+6kZCZc=
+X-Received: by 2002:a17:902:d551:b0:2f5:9eff:3ed1 with SMTP id d9443c01a7336-2f77230e609mr6662415ad.57.1797913171622;
+        Mon, 21 Dec 2026 20:19:31 -0800 (PST)
+Received: from Dangel ([119.67.6.144])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f722b71a38sm40130435ad.48.2026.12.21.20.19.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 20:19:31 -0800 (PST)
+From: Hyeonwoo So <sid753855@gmail.com>
+To: linkinjeon@kernel.org
+Cc: senozhatsky@chromium.org,
+	tom@talpey.com,
+	chenxiaosong@chenxiaosong.com,
+	linux-cifs@vger.kernel.org,
+	security@kernel.org,
+	Hyeonwoo So <sid753855@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v8 1/1] ksmbd: strip NFS mode ACEs from non-POSIX SDs to block SUID injection
+Date: Tue, 22 Dec 2026 13:19:15 +0900
+Message-ID: <20261222041916.900-2-sid753855@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261222041916.900-1-sid753855@gmail.com>
+References: <20261221051409.1009-1-sid753855@gmail.com>
+ <20261222041916.900-1-sid753855@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,108 +106,218 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-roce_gid_mgmt takes the IPv4 address of a GID from ifa_address.  For
-an address with a peer address, ifa_address is the peer and ifa_local
-is the address of the interface:
+smb2_create_sd_buffer() unconditionally passes posix_open=true to
+set_info_sec(), which allows any authenticated SMB2 client to inject
+SUID/SGID/sticky bits on newly created files via the SD_BUFFER create
+context, even without negotiating POSIX extensions.
 
-  # ip addr add 10.9.0.1 peer 10.9.0.2 dev veth0
-  # cat /sys/class/infiniband/rxe0/ports/1/gids/1
-  0000:0000:0000:0000:0000:ffff:0a09:0002
+When posix_open is true, parse_dacl() honours sid_unix_NFS_mode ACEs
+(ACCESS_ALLOWED, num_subauth == 3), applies the full 07777 mask
+(including S_ISUID/S_ISGID/S_ISVTX), returns early via the
+cf_posix_mode check, and leaves the ACE in sd for ksmbd_sd_encode()
+to persist in security.NTACL.  On a non-POSIX create this has four
+effects:
 
-The GID table then holds the address of the other host and not the
-local one.  rdma_bind_addr() to the local address fails with -ENODEV
-and rdma_resolve_addr() ends in RDMA_CM_EVENT_ADDR_ERROR.
+  1. SUID/SGID/sticky bits reach the inode via notify_change().
+  2. parse_dacl() returns early, skipping all subsequent Windows ACEs
+     and leaving cf_acls/cf_dacls empty.
+  3. Inherited POSIX ACLs are removed by ksmbd_vfs_remove_acl_xattrs()
+     without replacements.
+  4. The NFS mode ACE is stored in security.NTACL, letting
+     build_sec_desc() return it verbatim on SMB2_QUERY_INFO so a cifs
+     client mounted with modefromsid reads back the SUID bits, and
+     smb_inherit_dacl() propagates it to children.
 
-Use ifa_local, both when the addresses of a net device are listed and
-when an address is added or removed.  Without a peer address the two
-fields are equal.
+Thread the actual posix_ctxt from smb2_open() through
+smb2_create_sd_buffer() and set_info_sec() into parse_sec_desc() and
+parse_dacl().
 
-Several addresses of a net device can have the same local address:
-10.9.0.1/24 and 10.9.0.1/16, and now also 10.9.0.1/24 and 10.9.0.1
-peer 10.9.0.2.  They share one GID, and removing one of them deleted
-it.  Keep the GID until the last of them is removed.  The other
-addresses are looked at only on Ethernet devices, the only ones that
-get these GIDs, and not while the whole in_device is destroyed, when
-every address is removed.
+In parse_dacl(), when !posix_open, skip mode application and
+nfs_mode_found but still set cf_posix_mode as a signal for
+set_info_sec().  The original ACE-matching criteria
+(ACCESS_ALLOWED, num_subauth == 3) are preserved so that
+ACCESS_DENIED NFS mode ACEs used by cifs.ko modefromsid mounts are
+not affected.  After the DACL walk, an O(N) compaction pass strips
+only the matching ACCESS_ALLOWED ACEs from sd->aces[] so they are not
+persisted in security.NTACL.
 
-Fixes: 03db3a2d81e6 ("IB/core: Add RoCE GID table management")
+The early-return check is changed from cf_posix_mode to
+nfs_mode_found so that non-POSIX creates continue processing
+Windows ACEs and building POSIX ACLs.
+
+The existing check in set_info_sec() (cf_posix_mode && !posix_open)
+remains reachable as the signal that an NFS mode ACE was present:
+
+  - On the SMB2_SET_INFO path (type_check=false) it returns
+    -EOPNOTSUPP, preserving the behaviour of cb19d0ef4513.
+  - On the SMB2_CREATE path (type_check=true) it clears cf_posix_mode
+    so the create proceeds with the Windows ACE-derived mode, avoiding
+    an orphaned file.
+
+Tested on kernel.org ksmbd-for-next
+(commit 14be9d75aaad ("ksmbd: do not overwrite a delivered ipc response")).
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+Fixes: cb19d0ef4513 ("ksmbd: apply POSIX mode ACEs in security updates")
+Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
 ---
-v3: walk the address list only for Ethernet devices and not while the
-whole in_device is being destroyed (in_dev->dead). inetdev_destroy()
-removes all addresses under one RTNL hold, and the walk of v2 made
-that quadratic (found by the Sashiko review of v2). Deleting a dummy
-device with 40000 addresses takes 0.6 s on the base and with v3, and
-4.0 s with v2 (x86-64, KVM).
-v2: keep the GID while another address of the net device has the same
-local address. Rebased on for-next (00beefb7c437).
-v2: https://lore.kernel.org/r/20261216205405.60391-1-evanfengff@gmail.com
-v1: https://lore.kernel.org/r/20261216035309.96056-1-evanfengff@gmail.com
+ fs/smb/server/smb2pdu.c |  7 +++---
+ fs/smb/server/smbacl.c  | 52 +++++++++++++++++++++++++++++++++--------
+ fs/smb/server/smbacl.h  |  3 ++-
+ 3 files changed, 48 insertions(+), 14 deletions(-)
 
-Tested as v2 was, with the same results: in QEMU (arm64, and x86-64
-with KVM) with rxe on a veth pair, 57 steps add and delete addresses
-and compare the IPv4 GIDs with the local addresses. The base is right
-in 19 and v3 in 57, and no step that is right on the base is wrong
-with v3. New: 53 steps with devices that go away (deleted, moved to
-another namespace, an MTU below 68), the address ioctls, addresses
-that expire, a bridge and a bond; v3 is right in all. rping over a
-peer address fails on the base and works with v3. KASAN, lockdep,
-UBSAN and kmemleak: no report.
-The wrong GID and the -ENODEV of rdma_bind_addr() also show on a
-ConnectX-6 Dx (mlx5) with a 5.15 kernel and the mlnx-ofed-kernel 25.10
-modules, which have the same two lines. The patch was not run there.
-The walk remains when a primary address is deleted and takes its
-secondaries with it. fib_del_ifaddr() walks the same list for each of
-them: with 40000 secondaries on a dummy device that takes 4.6 s on
-the base and 7.5 s with v3 (x86-64, KVM), on the loopback device 4.1 s
-and 4.0 s. If that is too much, the check can move into the work item,
-which runs without RTNL.
-On a TUN device, which rxe accepts, the table is filled when the RDMA
-device is registered and address events are ignored, before and after
-this patch: not touched.
-irdma, cxgb4 and usnic read ifa_address in their own code: not touched,
-no hardware here.
-Found and written with the help of an AI coding assistant.
-
- drivers/infiniband/core/roce_gid_mgmt.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/infiniband/core/roce_gid_mgmt.c b/drivers/infiniband/core/roce_gid_mgmt.c
-index 59a504b648d5..dae13f48ebec 100644
---- a/drivers/infiniband/core/roce_gid_mgmt.c
-+++ b/drivers/infiniband/core/roce_gid_mgmt.c
-@@ -398,7 +398,7 @@ static void enum_netdev_ipv4_ips(struct ib_device *ib_dev,
- 			continue;
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index 7539955cc29..9a3f673200c 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -4128,7 +4128,8 @@ static int smb2_creat(struct ksmbd_work *work,
  
- 		entry->ip.sin_family = AF_INET;
--		entry->ip.sin_addr.s_addr = ifa->ifa_address;
-+		entry->ip.sin_addr.s_addr = ifa->ifa_local;
- 		list_add_tail(&entry->list, &sin_list);
+ static int smb2_create_sd_buffer(struct ksmbd_work *work,
+ 				 struct smb2_create_req *req,
+-				 const struct path *path)
++				 const struct path *path,
++				 bool posix_open)
+ {
+ 	struct create_context *context;
+ 	struct smb_ntsd *pntsd;
+@@ -4148,7 +4149,7 @@ static int smb2_create_sd_buffer(struct ksmbd_work *work,
+ 	/* parse_sec_desc() refuses a length shorter than the SD header */
+ 	pntsd = smb2_context_data(context);
+ 	return set_info_sec(work->conn, work->tcon, path, pntsd,
+-			    le32_to_cpu(context->DataLength), true, true, true);
++			    le32_to_cpu(context->DataLength), true, posix_open, true);
+ }
+ 
+ static int ksmbd_acls_fattr(struct smb_fattr *fattr,
+@@ -5480,7 +5481,7 @@ int smb2_open(struct ksmbd_work *work)
+ 		if (posix_acl_rc)
+ 			ksmbd_debug(SMB, "inherit posix acl failed : %d\n", posix_acl_rc);
+ 
+-		rc = smb2_create_sd_buffer(work, req, &path);
++		rc = smb2_create_sd_buffer(work, req, &path, posix_ctxt);
+ 		if (rc && rc != -ENOENT)
+ 			goto err_out;
+ 
+diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
+index 25a7e3c5e66..cc91c081821 100644
+--- a/fs/smb/server/smbacl.c
++++ b/fs/smb/server/smbacl.c
+@@ -385,7 +385,8 @@ static bool smb_sid_equal(const struct smb_sid *a, const struct smb_sid *b)
+ static int parse_dacl(const struct mnt_idmap *idmap,
+ 		      struct ksmbd_sd *sd,
+ 		      const struct smb_sid *pownersid,
+-		      const struct smb_sid *pgrpsid, struct smb_fattr *fattr)
++		      const struct smb_sid *pgrpsid, struct smb_fattr *fattr,
++		      bool posix_open)
+ {
+ 	int i, ret;
+ 	u16 num_aces = 0;
+@@ -431,10 +432,12 @@ static int parse_dacl(const struct mnt_idmap *idmap,
+ 		if (ace->type == ACCESS_ALLOWED &&
+ 		    ace->sid->num_subauth == 3 &&
+ 		    !(compare_sids(ace->sid, &sid_unix_NFS_mode))) {
+-			fattr->cf_mode =
+-				le32_to_cpu(ace->sid->sub_auth[2]);
++			if (posix_open) {
++				fattr->cf_mode =
++					le32_to_cpu(ace->sid->sub_auth[2]);
++				nfs_mode_found = true;
++			}
+ 			fattr->cf_posix_mode = true;
+-			nfs_mode_found = true;
+ 		} else if (pownersid && smb_sid_equal(ace->sid, pownersid)) {
+ 			acl_mode = access_flags_to_mode(fattr,
+ 							cpu_to_le32(ace->mask),
+@@ -499,7 +502,31 @@ static int parse_dacl(const struct mnt_idmap *idmap,
+ 				((acl_mode & 0700) >> 6) | 0004;
+ 		}
+ 	}
+-	if (fattr->cf_posix_mode) {
++	/*
++	 * On non-POSIX creates, strip NFS mode ACEs from sd so
++	 * ksmbd_sd_encode() does not persist them in security.NTACL.
++	 * Only ACCESS_ALLOWED ACEs with exactly 3 sub-authorities are
++	 * stripped; ACCESS_DENIED NFS mode ACEs used by modefromsid
++	 * clients are left intact.
++	 */
++	if (!posix_open && fattr->cf_posix_mode) {
++		unsigned int j = 0;
++
++		for (i = 0; i < sd->num_aces; i++) {
++			if (sd->aces[i].type == ACCESS_ALLOWED &&
++			    sd->aces[i].sid->num_subauth == 3 &&
++			    !compare_sids(sd->aces[i].sid,
++					  &sid_unix_NFS_mode))
++				continue;
++			if (j != i)
++				sd->aces[j] = sd->aces[i];
++			j++;
++		}
++		sd->num_aces = j;
++		if (!j)
++			sd->dacl = KSMBD_ACL_ABSENT;
++	}
++	if (nfs_mode_found) {
+ 		ret = 0;
+ 		goto out;
+ 	}
+@@ -772,7 +799,8 @@ static void set_mode_dacl(const struct mnt_idmap *idmap,
+ 
+ /* Convert CIFS ACL to POSIX form */
+ int parse_sec_desc(const struct mnt_idmap *idmap, struct smb_ntsd *pntsd,
+-		   int acl_len, struct smb_fattr *fattr, struct ksmbd_sd **psd)
++		   int acl_len, struct smb_fattr *fattr, struct ksmbd_sd **psd,
++		   bool posix_open)
+ {
+ 	int rc = 0;
+ 	const struct smb_sid *owner_sid_ptr = NULL, *group_sid_ptr = NULL;
+@@ -830,7 +858,8 @@ int parse_sec_desc(const struct mnt_idmap *idmap, struct smb_ntsd *pntsd,
+ 	if (pntsd_type & DACL_PROTECTED)
+ 		sd->control |= DACL_PROTECTED;
+ 
+-	rc = parse_dacl(idmap, sd, owner_sid_ptr, group_sid_ptr, fattr);
++	rc = parse_dacl(idmap, sd, owner_sid_ptr, group_sid_ptr, fattr,
++			posix_open);
+ 	if (rc)
+ 		return rc;
+ 
+@@ -1478,7 +1507,7 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
+ 	fattr.cf_gid = INVALID_GID;
+ 	fattr.cf_mode = inode->i_mode;
+ 
+-	rc = parse_sec_desc(idmap, pntsd, ntsd_len, &fattr, &sd);
++	rc = parse_sec_desc(idmap, pntsd, ntsd_len, &fattr, &sd, posix_open);
+ 	if (rc)
+ 		goto out;
+ 	if (fattr.cf_posix_mode && !dacl_requested) {
+@@ -1486,8 +1515,11 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
+ 		fattr.cf_mode = inode->i_mode;
+ 	}
+ 	if (fattr.cf_posix_mode && !posix_open) {
+-		rc = -EOPNOTSUPP;
+-		goto out;
++		if (!type_check) {
++			rc = -EOPNOTSUPP;
++			goto out;
++		}
++		fattr.cf_posix_mode = false;
  	}
  
-@@ -921,9 +921,18 @@ static int inetaddr_event(struct notifier_block *this, unsigned long event,
- 	struct sockaddr_in	in;
- 	struct net_device	*ndev;
- 	struct in_ifaddr	*ifa = ptr;
-+	struct in_ifaddr	*other;
-+
-+	if (event == NETDEV_DOWN && !ifa->ifa_dev->dead &&
-+	    ifa->ifa_dev->dev->type == ARPHRD_ETHER) {
-+		in_dev_for_each_ifa_rtnl(other, ifa->ifa_dev) {
-+			if (other->ifa_local == ifa->ifa_local)
-+				return NOTIFY_DONE;
-+		}
-+	}
+ 	/*
+diff --git a/fs/smb/server/smbacl.h b/fs/smb/server/smbacl.h
+index b14bbae6ab4..43c0b484e30 100644
+--- a/fs/smb/server/smbacl.h
++++ b/fs/smb/server/smbacl.h
+@@ -84,7 +84,8 @@ struct posix_acl_state {
+ };
  
- 	in.sin_family = AF_INET;
--	in.sin_addr.s_addr = ifa->ifa_address;
-+	in.sin_addr.s_addr = ifa->ifa_local;
- 	ndev = ifa->ifa_dev->dev;
- 
- 	return addr_event(this, event, (struct sockaddr *)&in, ndev);
-
-base-commit: 00beefb7c43778cdada3dd1162fa31d86263ade0
+ int parse_sec_desc(const struct mnt_idmap *idmap, struct smb_ntsd *pntsd,
+-		   int acl_len, struct smb_fattr *fattr, struct ksmbd_sd **psd);
++		   int acl_len, struct smb_fattr *fattr, struct ksmbd_sd **psd,
++		   bool posix_open);
+ int build_sec_desc(const struct mnt_idmap *idmap, struct smb_ntsd **pntsd,
+ 		   const struct ksmbd_sd *ppntsd, int addition_info,
+ 		   __u32 *secdesclen, struct smb_fattr *fattr);
 -- 
-2.39.3 (Apple Git-146)
+2.53.0
 
