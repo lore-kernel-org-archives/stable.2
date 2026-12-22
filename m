@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797940801;
-	b=xhW0bfFdZnzBwXLqgs1bL2MEXcs3/WyBsUta/efdf4MlxEemocAMIApkH1G+Ital18oX
-	 K8eHsjg+DacxcKeniPXzhYedIfMUATplhk6VF/ljhLvVRaBjKCgTe5PbTWLxtFleevTdT
-	 yyAc9VVUg/5X22XAwiM+FvHLcadW2FeY7ufcTocMhXkgBJmpA98bylmAlnToVSxUiWw86
-	 0LqzbDOypo9NFJqfew0BF9tO8BXYCJN7m6eC0p51NMEPMaW5d6t/n2j5bVy5F74v4nxBS
-	 u09zEjzbPMiwpJjH+mLSfRCpLerXcXvsOeCNgmi9kDbw7mRIL9f5KxvioBsF5sXlnZg==
+	t=1797940806;
+	b=wdLmKaepah6dFxOVwA/UBAwE90bKOkNTcdD0e3VgSC4i9j3rm1Prd/+rtAcldS6wGZlz
+	 9GoVvhWUIHoRW5IQhXFKMJMnhfJ+PaenM8YVAzgC9xJf3jCrLh39FOqI+mgsXbbQX5466
+	 QNWcwZ5Jub6zly4/dg2UlUERg6hs+4MTst158VqqRpyg+ek6zojSjgsPsMjObJPa1cnqh
+	 kdb956v0FnWxRY64YFBjZ4wffF560w/Xt+darJnt+fOCgIuBYkQETO2HlVgs9yeyIVbh/
+	 q2ceLbcIlr8e5GjbQBS6UoM6034xPYucAsqHI3ATf317f8PFaOoU3eHQeiSBfhjyCyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797940806;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=u5kt+yG7bR7u2N8JHEXX9X1/S/mNzmNb784axjlKQRU=;
-	b=0tlMgOwzcDkLKUsyLBU7/0xEm7h43cw2nCBR4uQPqjrGUBQX4jaimDUqFRdvFwsXeUid
-	 6+C5saG0d2dUquUdMLlWZFPoooywWeaTR7PG0YQ4o8zpHZQtLmSkXczXaTFRsGKNj7eFn
-	 VZnPbuk2BUwf8Uz1MTZ1Nn9xR2N1xLZQqGZwzhtffUw9SKelf9CV0BEqE8SeRVmIbLE2E
-	 NEVj5sjX9tuN9zEm96oYP68YXy8Lq2pz/Gqyz86eQtehhey0qAihWK9abaDwJps5p6lWa
-	 4KJtKhqDr9f4C2X7nW91lNXgWp/MbHWuDTtvBSLahYhaa/NP9LMkip4GrLzaM9Lcurw==
+	bh=C9Q6qHpQpDdL46Asd6OXI/OexDDOidPSHUk0MZEAR6Q=;
+	b=F0AfUY+UpOk2yZpTu3x46frTAsPPwvoawNocJkQ/I8ZOmDKiRm7L1/SajAcCZUFhbRHl
+	 h86fVanEDCc55eHim7GSiLznVNfpC7IOqTtOeCZDiw7ruT+5DLH8+pMbbx5phddhNX409
+	 Mj/m1coG+odARYPxa/et2DJcaNQTh+2qo2Ok8BQl2vUEer2FG8WyuTfFCsBwUsF3rewZ/
+	 2eEyk7Jl9k2goN6g+qPYe7GMsuhK4CYGzTMsQubXd+eZfYxE5ldOVQnwWSPWNoMuFDQDy
+	 qXaBXnYseVwUtjDIMkj0ogc0KPWPHOQk4uw1JfZD3/boYXccrTVmfraV7EpyijFq64Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vWayzAu7;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=esTbuRG2;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9049A606A33F
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 12:00:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9049A606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B76C606A680
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 12:00:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B76C606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vWayzAu7
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f72cbf9d45so5567295ad.0
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 04:00:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=esTbuRG2
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f554371927so6722895ad.1
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 04:00:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797940801; x=1798545601; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797940805; x=1798545605; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=u5kt+yG7bR7u2N8JHEXX9X1/S/mNzmNb784axjlKQRU=;
-        b=vWayzAu7J8XS7s9dQNsIQVvcUmqu4+2mWwYoEqUr2DQH5U1WBm5/FVc9QiAuhOzq+3
-         A9uwzHRdOuA0eYkGxZ5g4qRS5A8PoZDm8wwZ2kBJsewbE5kCDZ071D1QXRbNWog2nNHC
-         14OMTBQA3ybGamwBF+MpOO5mNYvTEfs6H77EfeorrGr2VB/UJtGZn/PZhwzyO86LGU/g
-         jA1o5LKCiXUPHyXnAtxK4Gb4j1NFFE1ZVRClUjKQ2bP1FO3LYMUUNOApGr2w6tXVDtjk
-         7NVXxKOELCDln1AgFDXtyCQnWyl6Xt3EaUi1jLcUav0QTy1sIIQ6eJASSezeKyvVmN4K
-         M39w==
+        bh=C9Q6qHpQpDdL46Asd6OXI/OexDDOidPSHUk0MZEAR6Q=;
+        b=esTbuRG2mWYbNKUjcVXh3/q+0Hk8A/o/HJ4p2vQQsPLsgK1UyS7TdFMgG/N0z4KnEt
+         iATIvgbYDKzp64wo+VA6ges7sI2uqJP/7RrAB/WMtf6P5oOBVnM20Cxjcpf+EgUgDK0L
+         VSkxS7MhslAia9xAciJos2/z+RiKIV+eqkTXFQlT21cSo6tNVHazLoGZyJDUZAwyeHaq
+         ej9NqHn9B4GCvh4sXbQbN8RKFtNKZah6bSm66PFV1Aj4JdkdNtrOG8aJxk/6Nwey51oW
+         Wb0kKrx587ap+XEXfvLlcMn/g3WcX0hSRv8gp4uvE1kxd9fA6XD8cElUoSP3YK9oA4D+
+         31Ww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797940801; x=1798545601;
+        d=1e100.net; s=20260707; t=1797940805; x=1798545605;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=u5kt+yG7bR7u2N8JHEXX9X1/S/mNzmNb784axjlKQRU=;
-        b=uSXXv+B+7VOXM1GBvVIPfJpxq+cPcuC5E4iMS0SXnfleXIsznMSmNZvluktOisT/Qc
-         HzQGW0jEVUckmjdzbfDO6K7vtzUu8lNtkFWt7oT/KaFFAdqPMIXATJ5nlIEaT4wq7/3T
-         pDp2FYChnTYCsPFgeBe2RlhUG4P4EQfij6MFHcnVR3WNwlcortVIEQyiyFdmONu3MzgJ
-         FtatRe3UMD5+GSyUAM3+mHjb4S8kjbia0kT6yNJsOMRsKYn943el9/SCOUoBJjSHgv/v
-         rchFfPQzFIJVuUXoQyw8kuACEBj2uAdRpiPZprhtQdvYCLgqE31dkQbTJgosVe9/vjNX
-         emNg==
-X-Forwarded-Encrypted: i=1; AL+hErFM5EWUrpsX4BxsVkwccxE0jka7N7rPfvYWWVh6hlF3/5lAqffPRYXtZasQX4QxUHcxdt+WGk0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0PLFMLpT2ju8aUxJBucOADWxh4NgVshTSD1E78QSSZ6atSKlc
-	JhKNxafpcBm24wPkls76pYKLzo2F+ckosFzMerwWj/SVzn/mfJviTdlW
-X-Gm-Gg: AZFdTZea2TZ7CPVdHXlZJrbhn9pEavjNqWrIJPZbsn+r6MSOcni9ihGwX7LIDM9F8l7
-	U9AIDtbPvJnX3cp9iEWn9IeFqaFOmFz9+Sxqw7FBJdnsuvCw46okpD6wrsSIpZGdAelQJ26AP0R
-	WGEE1GhxOEREXjQt0vDUgNjsMf2MKVqdE41qZmID9dfgmFnWrGhpskLaLconQoiJknFuYjiQL5o
-	+rCMABI4F16CgHvwFcBTe/fCTndyKup8p/DxPBzd0irx7XKYhTOoAnbgi26FjkzjejjQ8BpbY3p
-	T/ric5D4gC4KzslsK+aZ3LcePNKDpIGfIWj0oaZA7kVKaQ02DQFTeDkiLn6oufKVJki9cfZu3rn
-	ar7MfXiz8cu87XMbjL3wauTGpXQNWf2/oT1PdJ2UmsuL+1DF55jifi1f4mUolLdMLzFJKSdf8Kc
-	jh7sKOAcC6AEe6V4NiRA44+Bmy79hXZOabSt5GFFLL6riLOetX0st0k6IpHwkmYcyzaozSJ0M8n
-	mwAiMKKubKJnI0g5AZs33dvTcM4l45VYqh4mO9bs9G0UswAc1y1FFPa+GCaJYMRhjmT1hIOiOYD
-	FGhZM97WHRYIJEt+UXM39hzLMm+YN8KE8wsc9C6y/pmTRjNo47EpzUn9BnkfiSHzb6WOkEcBJpg
-	AzzQj2G1yMP89sM5ql2p/MlKAiKoDTTFkA3i799eTmlxjHjnmXNI56p5sfuR8VVFQOGausfzQl1
-	Y=
-X-Received: by 2002:a17:903:3783:b0:2f7:77fc:1794 with SMTP id d9443c01a7336-2f777fc1796mr12047665ad.58.1797940800604;
-        Tue, 22 Dec 2026 04:00:00 -0800 (PST)
+        bh=C9Q6qHpQpDdL46Asd6OXI/OexDDOidPSHUk0MZEAR6Q=;
+        b=YIzvTLiG2zLRpUjpv4N15FHgwMis0qmIg5k7BUSXvXjDMtdTS1kiF0BsGRdGaB3CE8
+         83gm5w14yQh5PQG2D+9u+dISEXU9s1bjMNinKJo4EBelPwbj0ctI9pXqm34bllcDBPA8
+         pLWhSDDy+B7dk1o1qWfIoiGx6D2M3n1Rc2iOOuH/b8HtFDaTbXLGRSnQFpvopv2pCzKb
+         ZSWSiXpDBRd54Zh3UEHLUCXBuvapeDd6xuw8qFqkR3UQyZJl1P/qYOtC+vPnMzM9oG0+
+         MO5uD1VsAU6KkZIjQJYJJhom5yDcWYMdJP6gMHHLSTj182M3bdQOvL4Jt7DOGxTa8WQs
+         XnCw==
+X-Forwarded-Encrypted: i=1; AL+hErHoLAmhZp+pcvxptNnOiKVbLa8duAtqAFCqVYFIEeuoltthTdMcwgDrM7oQ5/9bvfoimZZ8P7s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdYDUGq57qf94WHvYmpxrt3yl1blmjGC+RgA/+YXftOuieNZ9/
+	sejDEzYcVGHveYHXgFFHk++/ap5zwNzoTgB6SffKTmsmwXa/OIs9QdE3
+X-Gm-Gg: AZFdTZcZs7ykyVii6AcY5CATxQQA99yrwOh3LlTzawVDF87ejJUYjcIvSCrK7Se7yqn
+	2MNhENn+8Fdr/wLyB0u/8zLdWddr60Z1l+6VxD9KF87pls8pFPBW4ucl+5D0iRl8pNV72p4b+Hv
+	YpnsS1Sbj+XwMPlGmmeLeRxoKGJAhPd+e+UHFm6kRdZBMx5H0WUvD/MqNiaGqCHGS74Iqff1hIk
+	pgxmHpouLMnAHH8uq10WPM03gwsJtsvcWX870HR0KtjZavHnxRKgBvEwOu4oKnkU0GBBQ7cVdCn
+	Ebl8/Zae6q6fIxawcfa6Evql4f2sSZhCJVH4WLqey+ryZO1yrLUrN6cMraO5IKA5oT5KutHnK77
+	JsLhJvx+aOD83FC9WMfZGZSEceDUi0Xd7DeacqzwQMg8l5vsSQPf5TX+cEP59ylMbX9r8Tvi93M
+	JUITddZekzzn+TCit5bxEnwYqFbv2lH4GpjyClq20Tkthl3AsTKTQhccdgADFitrs9K70Epg0C5
+	xdRNbSW72UivXN5hyJ3Rs6/DNrItRhJgwXh06+zcl7lQsWxw7cnk1xUWU2NoUplgVERLSLGmI6i
+	1PuplbRcTJy4c/lpkOj+Suu436CJX9U+OaZpcLfFDs2IpFNsdiSkmMoMmLuT7QI8dF6MaOO9pYz
+	IobH2klQdBuqWTMojXdmjZv+EaDJE11232yHf+CrBvkfxYMdLKYwkv/qCrOgV82NOT6eJhedN9C
+	tCYwqHHQMif4fl3Zq8zgXnhw==
+X-Received: by 2002:a17:903:41c1:b0:2e6:f3ed:a551 with SMTP id d9443c01a7336-2f77213cc78mr11317055ad.8.1797940805300;
+        Tue, 22 Dec 2026 04:00:05 -0800 (PST)
 Received: from localhost.itotolink.net ([1.53.115.97])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad16esm67334215ad.60.2026.12.22.03.59.56
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad16esm67334215ad.60.2026.12.22.04.00.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 04:00:00 -0800 (PST)
+        Tue, 22 Dec 2026 04:00:04 -0800 (PST)
 From: Lee Seong Hyeon <ihopenre@gmail.com>
 To: netdev@vger.kernel.org,
 	linux-afs@lists.infradead.org
@@ -94,9 +94,9 @@ Cc: dhowells@redhat.com,
 	linux-kernel@vger.kernel.org,
 	Lee Seong Hyeon <ihopenre@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH net v2 2/4] rxrpc: Fix call not being disconnected after being aborted in recvmsg
-Date: Tue, 22 Dec 2026 18:58:05 +0700
-Message-ID: <20261222115807.289718-3-ihopenre@gmail.com>
+Subject: [PATCH net v2 3/4] rxrpc: Fix leak of conn ref if a CHALLENGE is queued for an aborted conn
+Date: Tue, 22 Dec 2026 18:58:06 +0700
+Message-ID: <20261222115807.289718-4-ihopenre@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222115807.289718-1-ihopenre@gmail.com>
 References: <20261222115807.289718-1-ihopenre@gmail.com>
@@ -111,95 +111,118 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If a received DATA packet fails verification, the security class aborts
-the call with rxrpc_abort_eproto() from rxrpc_verify_data(), which runs in
-the context of recvmsg() or rxrpc_kernel_recv_data() rather than in the
-I/O thread. This completes the call and sends an ABORT, but nothing
-tells the I/O thread, which is the only place calls are now disconnected.
+rxrpc_post_challenge() takes a ref on the connection for the CHALLENGE
+packet that it queues and rxrpc_process_event() drops that ref after
+responding.  However, if the connection has been aborted by the time the
+work item runs, rxrpc_process_event() returns early without dropping the
+ref and the connection is never freed.
 
-The completed call therefore stays attached to its connection channel
-until something else makes the I/O thread process it, which may never
-happen: rxrpc_call_timer_expired() and rxrpc_propose_abort(), which is
-used when the socket is closed, both ignore calls that are already
-complete. In the meantime the channel cannot be reused and, if the last
-socket using the local endpoint is closed, the connection is still in use
-when the endpoint is destroyed:
+For a connection without security this always happens:
+none_validate_challenge() aborts the connection and the packet is then
+queued anyway, so a peer can leak a client connection by sending a single
+CHALLENGE packet.  The leaked connection keeps its ID, so if the bundle
+subsequently replaces it with a new connection, destroying the local
+endpoint hits:
 
-  rxrpc: AF_RXRPC: Leaked client conn ffff888003b86800 {5}
+  rxrpc: AF_RXRPC: Leaked client conn ffff888002ce3800 {1}
   kernel BUG at net/rxrpc/conn_client.c:64!
   RIP: rxrpc_purge_client_connections
   Call Trace:
    rxrpc_destroy_local
    rxrpc_io_thread
 
-Any peer that a client using rxkad or RxGK talks to can cause this by
-replying with a DATA packet that does not verify.
+The ref is leaked in the same way if the last socket using the local
+endpoint is closed before the work item runs. __rxrpc_use_local() then
+fails, rxrpc_process_connection() does nothing and the packet stays on
+conn->rx_queue, which is otherwise only purged once the connection has no
+refs left.
 
-Completing the call there is also not serialised against the I/O thread,
-which changes the call state without a lock.
-
-Fix both by having rxrpc_abort_eproto(), which is only used by the
-->verify_packet() implementations, hand the abort to the I/O thread with
-rxrpc_propose_abort(). The I/O thread then completes the call, sends the
-ABORT and disconnects the call. recvmsg() still returns -EPROTO, but the
-call may complete slightly later. The abort trace line no longer carries
-the sequence number of the bad packet.
+Fix this by dropping the ref in the aborted case too and by discarding
+the queued packets if the local endpoint is no longer in use.
 
 The bug was found and this fix was written and tested with the help of an
 AI coding assistant (Claude).
 
-Fixes: 03fc55adf876 ("rxrpc: Only disconnect calls in the I/O thread")
+Fixes: 5800b1cf3fd8 ("rxrpc: Allow CHALLENGEs to the passed to the app for a RESPONSE")
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
 ---
- net/rxrpc/ar-internal.h | 27 +++++++++++++--------------
- 1 file changed, 13 insertions(+), 14 deletions(-)
+ net/rxrpc/conn_event.c | 34 +++++++++++++++++++++++++++++-----
+ 1 file changed, 29 insertions(+), 5 deletions(-)
 
-diff --git a/net/rxrpc/ar-internal.h b/net/rxrpc/ar-internal.h
-index 865f05fe37ab..3447f9ab3bd6 100644
---- a/net/rxrpc/ar-internal.h
-+++ b/net/rxrpc/ar-internal.h
-@@ -1444,20 +1444,6 @@ extern const struct seq_operations rxrpc_local_seq_ops;
- void rxrpc_notify_socket(struct rxrpc_call *);
- int rxrpc_recvmsg(struct socket *, struct msghdr *, size_t, int);
- 
--/*
-- * Abort a call due to a protocol error.
-- */
--static inline int rxrpc_abort_eproto(struct rxrpc_call *call,
--				     struct sk_buff *skb,
--				     s32 abort_code,
--				     enum rxrpc_abort_reason why)
--{
--	struct rxrpc_skb_priv *sp = rxrpc_skb(skb);
--
--	rxrpc_abort_call(call, sp->hdr.seq, abort_code, -EPROTO, why);
--	return -EPROTO;
--}
--
- /*
-  * rtt.c
-  */
-@@ -1500,6 +1486,19 @@ bool rxrpc_propose_abort(struct rxrpc_call *call, s32 abort_code, int error,
- 			 enum rxrpc_abort_reason why);
- int rxrpc_do_sendmsg(struct rxrpc_sock *, struct msghdr *, size_t);
+diff --git a/net/rxrpc/conn_event.c b/net/rxrpc/conn_event.c
+index 474db9952b11..8f20bd487c35 100644
+--- a/net/rxrpc/conn_event.c
++++ b/net/rxrpc/conn_event.c
+@@ -262,6 +262,16 @@ static int rxrpc_verify_response(struct rxrpc_connection *conn,
+ 	return ret;
+ }
  
 +/*
-+ * Abort a call due to a protocol error found outside of the I/O thread.  The
-+ * I/O thread makes the abort and disconnects the call.
++ * Drop the connection ref that rxrpc_post_challenge() gave to a CHALLENGE.
 + */
-+static inline int rxrpc_abort_eproto(struct rxrpc_call *call,
-+				     struct sk_buff *skb,
-+				     s32 abort_code,
-+				     enum rxrpc_abort_reason why)
++static void rxrpc_put_challenge_conn(struct rxrpc_connection *conn,
++				     struct sk_buff *skb)
 +{
-+	rxrpc_propose_abort(call, abort_code, -EPROTO, why);
-+	return -EPROTO;
++	rxrpc_skb(skb)->chall.conn = NULL;
++	rxrpc_put_connection(conn, rxrpc_conn_put_challenge_input);
 +}
 +
  /*
-  * server_key.c
+  * connection-level Rx packet processor
   */
+@@ -272,16 +282,18 @@ static int rxrpc_process_event(struct rxrpc_connection *conn,
+ 	bool secured = false;
+ 	int ret;
+ 
+-	if (conn->state == RXRPC_CONN_ABORTED)
++	if (conn->state == RXRPC_CONN_ABORTED) {
++		if (sp->hdr.type == RXRPC_PACKET_TYPE_CHALLENGE)
++			rxrpc_put_challenge_conn(conn, skb);
+ 		return -ECONNABORTED;
++	}
+ 
+ 	_enter("{%d},{%u,%%%u},", conn->debug_id, sp->hdr.type, sp->hdr.serial);
+ 
+ 	switch (sp->hdr.type) {
+ 	case RXRPC_PACKET_TYPE_CHALLENGE:
+ 		ret = conn->security->respond_to_challenge(conn, skb);
+-		sp->chall.conn = NULL;
+-		rxrpc_put_connection(conn, rxrpc_conn_put_challenge_input);
++		rxrpc_put_challenge_conn(conn, skb);
+ 		return ret;
+ 
+ 	case RXRPC_PACKET_TYPE_RESPONSE:
+@@ -388,8 +400,9 @@ static void rxrpc_do_process_connection(struct rxrpc_connection *conn)
+ 	if (test_and_clear_bit(RXRPC_CONN_EV_CHALLENGE, &conn->events))
+ 		rxrpc_secure_connection(conn);
+ 
+-	/* go through the conn-level event packets, releasing the ref on this
+-	 * connection that each one has when we've finished with it */
++	/* Go through the conn-level event packets.  A CHALLENGE also holds a
++	 * ref on this connection, which rxrpc_process_event() drops.
++	 */
+ 	while ((skb = skb_dequeue(&conn->rx_queue))) {
+ 		rxrpc_see_skb(skb, rxrpc_skb_see_conn_work);
+ 		rxrpc_process_event(conn, skb);
+@@ -407,6 +420,17 @@ void rxrpc_process_connection(struct work_struct *work)
+ 	if (__rxrpc_use_local(conn->local, rxrpc_local_use_conn_work)) {
+ 		rxrpc_do_process_connection(conn);
+ 		rxrpc_unuse_local(conn->local, rxrpc_local_unuse_conn_work);
++	} else {
++		struct sk_buff *skb;
++
++		/* The local endpoint is going away, so nothing will process
++		 * these packets.  Drop them or a CHALLENGE would pin the conn.
++		 */
++		while ((skb = skb_dequeue(&conn->rx_queue))) {
++			if (rxrpc_skb(skb)->hdr.type == RXRPC_PACKET_TYPE_CHALLENGE)
++				rxrpc_put_challenge_conn(conn, skb);
++			rxrpc_free_skb(skb, rxrpc_skb_put_conn_work);
++		}
+ 	}
+ }
+ 
 -- 
 2.53.0
 
