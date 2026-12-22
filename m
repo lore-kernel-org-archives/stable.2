@@ -1,79 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797933051;
-	b=1w2mOYm+JvYie6/MH8Ggs9bqIualBuzvMV8Xmx4/5G/VvZpQ/k9EjxWa+IIwr5MQ3QAz
-	 FgrLfRKVN1oSHOia3qcKLabqUdhqWqFIn01lKjBrq2V8NxG9e5SQi7PD2IF+5toSrCypK
-	 M+wF1D7A6qfpH3jsE3G9dHtiBvnkWxy8wZebZ7XNi+h7qbB5e2sIjozqa56aMpngQY3V3
-	 8mNV2sndbQDT7RQtLZ34nC43ggkdVZ80ujN/DjLXqxD4drkxsZZwVDd3zES/iCJ8TYkmG
-	 9Y3z8QXTzjivKxHyP2eIIGWIdU8RH5M/24NS37HCqshfaG5HUIXln9INi1xgKVNImNA==
+	t=1797933257;
+	b=cG/MrIhqQzIKE88+jxbVRr7Kr3DjOs/4wvMHwRy7sqbCz3ceShcH33Xl8YbPM5UQ58mb
+	 jYopAwlDmSZ2sHG+2MSiPLsdNz+CuEVzVWDqLCjp4vvd6cILMZXUGs8bxJZX3AVmYCkAE
+	 Z12q6l/FefzJzJperJ8KnJ6BdrOYgn/mcm5mkegQKSXFjkpli+4tp2xCRv7DDKVx5fpPC
+	 W9b2u+KrhouSwaOWvoHDwwKVpEoDruf6Q0CvYMhjwQsvoEQNqlUa1YtFNt1VIc96livQv
+	 bupZM8vm+FQQHIb/wOPRp6eAB0nNIULNkybc9PtfXAngyp++299PD2A4bHQ2eW8ggpQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797933051;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ozS2sWgzpik7eT7oG1tVAD/KrsvWCz2XqhgEKDXwPCA=;
-	b=l1YpFsr2ktxJXEZwuT3NoBmWk9muDUzgnR/j1BFwgUEXAEA2Vis6vDoNJ0yVYl8yo4co
-	 VR6u+sgFkf13Ai2GlCjDlDXbWbvpupqdKvX03ul1gu6uddbaFLVMVhrrr0pQqcV6du+lH
-	 tvx2gopo44Pzr4g1jIMro4b6tp76O2B+NuYdfEP+XV4YdGDZT5CtDBX6N2O3TqLWx2ljw
-	 WJU1GS2/2v7yNN7l4HDdN6rxP/P2KBeGJnbsWgvTUEbFTVN9NEBaxNvFvjtHehqosLI6K
-	 H1ezBDKKY6yCAgoSCgyfv3d6u7JmA5khWRL9DFN75qR0RbXn637PB/k41S8nSrCv3Ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797933257;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=WvQIwO4AtiulxaEV27PfBCwnMF3N7PKLPP/gLSeqOEQ=;
+	b=BY+/WfkZtI/czH8MdpBpmv8UZBIZ+egkgUqP5Tmc+E6b27XD50kgJn0ZJfVqauXPz/cn
+	 Fq4Eno9Mh5B0w9ca47Pzh1BVgUb9zeWPEsyFRgC8gbT8tZw2Dj5qLaDF3R/Zm02TZvJgv
+	 TLsPS1b6ENaEHAGUxrEgob2QN6NR0HqMYBkoZU3aj41W4OEm+lxcD74BTxPo+v11e4uZc
+	 pkBHjQybu+oHHrEVmOxodyQEI/0ghw1uINer32/nG2ShLJdJU/3V4HGCZ91JQyqq62iDj
+	 +lrcMqCjJiz3sQkncZfALuMxGr+eV17jrq7RYa/383kVaTn3/ffnk/tlcfTqBpfN3tg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+PsLJTd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6A87606A31A;
-	Tue, 22 Dec 2026 09:50:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+PsLJTd
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797933051;
-	b=1EGY5QCEphm0O+q3Z/aStad6xV/yzVOBz3grHwdLZDaIqvb56jG3y0J2gukHBUvT3G8j
-	 6m+Y211ANTD40MkryR+jgQraW/87tcizwfZPn5bt6pWypeemIsWmMiDe/Xfq/LX9xIBLE
-	 IT4OLBggZ/HAtLm73Lv4+6aa6WvwBbuXWBXeVnpYMPymdiSrosDl1RxVd7zMREcRw/2ya
-	 lxJRYa0v7v8mImdZdRfu42O5+04ShLk8wPMrXH0rIeQ0H/KFGr3Ftqmxms9tWcAmKbgWP
-	 Dk9cjFQBZDxHPOAAIH8k6VHec/m5cFQX384qCKEqd+LMHfNxD72RZkhdYM6aMZIYAKg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797933051;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ozS2sWgzpik7eT7oG1tVAD/KrsvWCz2XqhgEKDXwPCA=;
-	b=b6S7qgUpCK+SjCPNYk8ejTbLO/AhBlEZz7fM4m1Aa31oiUzTKOHFVuFxIAbr+TOMaXTE
-	 ULHF/eGlqwhfjWvDBNZL20exinJOvocy8ZUJpr53F7A9eHd0n2nnOaRa4QOZ7kGGJk41k
-	 r+UX70lhZy5wwWvi70TjIEW97Q2XPaLxCEe1r008OqhlBwT7st33ANNAKNipyGEgiQxb0
-	 NggEu3/60xDv36g8MgBPSH3+AIW05WIYTayefGJPHUdjOPydzd2hvbRdflvHD5nw+lNZ/
-	 6MGkRX1t2AWTCH6fhXjZzsR8XcSwkF+qiEcX1ok/MTwR89/ohPQKJ7NYudiXWSP8Szg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DvkgXpNt;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Yp0dOVZg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2B3E31F000DB;
-	Tue, 22 Dec 2026 09:50:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797933051;
-	bh=ozS2sWgzpik7eT7oG1tVAD/KrsvWCz2XqhgEKDXwPCA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=L+PsLJTd+6x1EHucLkrumNvQ/vNMSZuxP6bsbjvN6K9eKqaHI1ku3GB/EdIXkMiS4
-	 VxtWyWDnrCMoy051UvYAEJTmhEVDOETAjRBTAvAeslFjhCvczocURITfk2w4vZy8Kx
-	 HlKxBo7HpVTWYKFx8Lbf5mw+2rANWjC6rmidY9DW1lPwRloU1yqAMgvbbdOOlrEPp7
-	 Q7EjKGhIhwrehqXkdiaH8L1aVxBJzImYY+8lNSAxXNNMwS2a4f6dqw3NarFwfR/Ffz
-	 uQNix6eDRIqdZg1ww+uEOOKqgkMmekiu4t3RAptUuaPPOctHllKzqeLfhqj987HFWq
-	 xIa6imCZ3rpmA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7D8865671B;
-	Tue, 22 Dec 2026 09:50:50 +0000 (UTC)
-From: Rong Chen via B4 Relay <devnull+rong.chen.amlogic.com@kernel.org>
-Date: Tue, 22 Dec 2026 17:50:32 +0800
-Subject: [PATCH v2] mmc: meson-gx: Add reset for Response Mode Error Mask
- (RMEM)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26994606A31A
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 09:54:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26994606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DvkgXpNt;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Yp0dOVZg
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM9BJSU1651847
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 09:54:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	WvQIwO4AtiulxaEV27PfBCwnMF3N7PKLPP/gLSeqOEQ=; b=DvkgXpNtMfNiDqbm
+	WRQ+IOJ1Wcu4TMiEOWcVu3gidBJWd5GtM5i7CQ5fvrm7kBVc9Ie/PVLnejZ1cknt
+	dWTVLAYvDTlsmPvXGwCe68b835Vl7jb909316vmgIr7N5Da4C8/K4yPvzZQnQzrK
+	HeR1MUf2+EJWZi9ZUWFU5kodNS6jJAZwetKxoCktMnb1tNKKFa9jFK9f7zR71Gko
+	tkM2VY/v6vwiyPCJ64HOeGCiSTYdMeMOVbho3SXVj2DLMJrGewRHjlU8cbfR0R9g
+	ofWR3L8nnESmznsTZC+MzuPgV38YXx9a1DBAF2A2CYe3Qb496ms7Y4LMV7U91lhG
+	W70K3Q==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqbtnj95g-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 09:54:16 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94d50bd21f9so108903585a.1
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 01:54:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797933255; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nQxMyMv3GgjcLb7d7VaxSMvrBwfS53qcCRKaHHWZATpqZ7d+X6uz5WjSGhrQ/c3vPk
+         noVxXVzSXMU+WVMC5JDYLtVo+SE7aPRCHQHg2galW05NmYmwOMAuiAUHmqvDWAgSjAlb
+         VzLNFyssnJdIozTI92AvJ0hE6pgTIt4652M5wRzQyZDneq+oCA2EwIZMBwAbBiSLZJds
+         gPdG62fYws60ZTGHK9t0vjEuz/K0J9lL4zT3e1UW5vG6rqCdnSlnw5KvACgZpL9vBVF3
+         2V6HGHAluJ10hy6onaHZflQQ5oeEhcvAo7NISJlERRWOz+wPJfUSTPmW31EAq5+dd4UF
+         1/5w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=WvQIwO4AtiulxaEV27PfBCwnMF3N7PKLPP/gLSeqOEQ=;
+        fh=UEYCvAJXsDgI1RlpGL90qLbeSJ92ZSA9yD59/RLJSeU=;
+        b=NUD/+kuDl9rTFgrnXCSTP8W0TTir9h2Cm7QOkVLIxqDV/FhDEaWcxVumxx9aBcnKRr
+         201PXfyOuJsrFiCgSOtsZpvEqDac7PRdny9N9DhC+8L09g406MZ22iIroo2TN+h8rm8H
+         psMvK8XO3aVWht5OiXGvW4FVnIYg9PpS5w1zR6Qwa2DLAIUcYrS+i1lpmd00PPgMDvPH
+         MmGF0wnDS/kE9ZbRnGpwfLW12NumhK3V4Bbd9Y1ddBZuEcZEVqhUjjUIqNU4YV7MXJ0K
+         VjSpCxVDNROsjVTRUxuJ4e2hmGPUGLNVWU3CAGx3CxhWbBOzDe/pnNXmby4mVdMn8zxT
+         gaSg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797933255; x=1798538055; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WvQIwO4AtiulxaEV27PfBCwnMF3N7PKLPP/gLSeqOEQ=;
+        b=Yp0dOVZgnbC9/zRKXw3IdMxClVEuEA81iMJ74BIKkeedSK89wvRrqyykTRlF35sLq7
+         F0wUoHT6QucFeQL2a338DvNEnRNK9mSaKVDOOq8cG6kyelTStYARO9BE/7WmlfyvEB/9
+         XWQm2plmWUI/T/OZ7iJ1gHZh4EnqtKgQDN99OLYV8PwSdopn9BzjVIBuQ9c+BDuyjRwN
+         Gf429cGqrXg+ev2ieB60jiL+n9CzJIzKDOHLj4xBcf3a4m52ybwqPna6MMtTMo5BfFQQ
+         8ygGsdXSwlLJOW0LO6HznPpIYS4PJuCUltmjlmeNB5n45jd63vLkn7La8a1VXsmQmq8h
+         qspg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797933255; x=1798538055;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WvQIwO4AtiulxaEV27PfBCwnMF3N7PKLPP/gLSeqOEQ=;
+        b=Grm/vZFn34tVDatOjWanRqpWowqTgQbPWfdkWzMn/Lv9w6qkyYkVwhc2jOJR1++jNz
+         FtTObY35wgNzTpvkKor/ZSAcrAofs3qouSs1uwxsp1TT6cW03enSyL33iDcaiWLCl/jE
+         VN+wgkp+D4BYxKSC16dMaIoB2zogrcSBEDCGvOYRFzfjmTtX3twFjA09uqAIyjZytsGe
+         Fx8UXFPbt3nCfrGk2X9BbFMQ8+A1B74HPfLpy7DIV6ihC4Y2EBgiuS4FjVxm0KrlChKN
+         WtHZMatJFKSaL4Dxi0HaAyKnw+oQxHTyG8/H3Mw3IT152fTegkegZcb7pLe2il3AjJa2
+         u6uQ==
+X-Forwarded-Encrypted: i=1; AL+hErGbtDdFPZu+9GtvB7bGR4w2Ny+L7YfBnX9QHz3RQ8FEkFO85NTXyV2tpgr4e5+Hq/dAr7zUj84=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGe9XwS+RPBuaCrfh1QrJze1yRAoggEery+F31KuZwohYL7UfeZ
+	K/Y0nX8y9kBoLedCvTjNB0r7vF7MGip0veeVuWCQUPXPwM5CUm/OnIN+hBbwwCmzbMZ7Gj00ssc
+	oj+setfpDtF8fTdD9hiJPA4QrGfSki5y7tF1WCU0Gwsn6p+NGRTz2k3iYEYvcmwejXA3Q6DCBkn
+	8y227uPnTzzrEWhukZj2Rz5swq8aWJ81mjWg==
+X-Gm-Gg: AZFdTZd+syezOZgzQ/CjGRVlzDfVsaeTMP/hFAMvz1MTOpglulLJ35zL+F2hm41I9Da
+	bQWfW7DuEeWyj3HkkCPuRTSAXtYr2vO30AbqbIq80etE4MImitGhMerVv6KJXJgbV/ELNKXvdVs
+	aio87N++m0HbNHk+Y3XPRWJs/h7SPjXEdq99AT5qUIzl3Givm+JXs4UylrtGOYU5yDu4ApJ7REI
+	lN7uCc/BLVNU8B/GRQ6UKkMUWVV1C6i2A+NnxdeUlTS7TZxkmjczf8axkMj1oT2kkOiszYTpXip
+	sN4SAzVtLaiBeTbdM+XzdsyxHbYl62LIasgmiR8=
+X-Received: by 2002:a05:620a:17a4:b0:939:6dea:4f1b with SMTP id af79cd13be357-9562c9bdd9cmr217887585a.49.1797933255338;
+        Tue, 22 Dec 2026 01:54:15 -0800 (PST)
+X-Received: by 2002:a05:620a:17a4:b0:939:6dea:4f1b with SMTP id
+ af79cd13be357-9562c9bdd9cmr217885185a.49.1797933254862; Tue, 22 Dec 2026
+ 01:54:14 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,86 +129,160 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-a4_mmc-v2-1-f0fe847ece2a@amlogic.com>
-X-B4-Tracking: v=1; b=H4sIAOdHKmsC/2XMQQ7CIBCF4as0sxYDiI268h6mMTCM7SRSGjBE0
- 3B3sVuX/8vLt0KmxJTh0q2QqHDmOLfQuw5wsvNIgn1r0FL3SmkprLmHgMJ7487u0KOTEtp5SfT
- g9wbdhtYT51dMn80t6rf+EUUJJY72ZNChR4t0teEZR8Y9xgBDrfUL1arg9J4AAAA=
-X-Change-ID: 20261120-a4_mmc-dd4b9b36cb00
-To: Ulf Hansson <ulfh@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: linux-mmc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Rong Chen <rong.chen@amlogic.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797933046; l=1820;
- i=rong.chen@amlogic.com; s=20261116; h=from:subject:message-id;
- bh=7dC81XOKrXGCyv9Nh5foFQM1eruslkR0ghYs4wKXEUI=;
- b=D+R4/LCepHRi2uq0b4zRcqQ1n/XtLWFaajaqRIIIwLM5EIQyR5vFiFEkFca0IBDiQCo/NKHH5
- WIr965V1eIyBRSPwljQsp25sPM8PmOBVKHHTCvzPK3jjPGWk5Rksq4O
-X-Developer-Key: i=rong.chen@amlogic.com; a=ed25519;
- pk=vFtPE1jHKfpAuk10u/dq9u25ZzVsUM3t2Sew8vz0YWc=
-X-Endpoint-Received: by B4 Relay for rong.chen@amlogic.com/20261116 with
- auth_id=1539
-X-Original-From: Rong Chen <rong.chen@amlogic.com>
-Reply-To: rong.chen@amlogic.com
-Content-Transfer-Encoding: 7bit
+References: <20261221-fix-camss-height-clamping-v1-1-08f4bd28eec4@oss.qualcomm.com>
+ <7a3f240a-2cdd-4f65-80dd-1d532ba51f4e@oss.qualcomm.com>
+In-Reply-To: <7a3f240a-2cdd-4f65-80dd-1d532ba51f4e@oss.qualcomm.com>
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Date: Tue, 22 Dec 2026 10:54:04 +0100
+X-Gm-Features: Aa3M54qaSFlgnJtDdd0YuSRwlRxfWP_-AZRQSLE9oO0BdZ8OmjfdUBXH4opo9ew
+Message-ID: <CAFEp6-0LW3rMubDxn3BCr+3OCYEyu8ew0rn7B78qkvegwGTayw@mail.gmail.com>
+Subject: Re: [PATCH] media: qcom: camss: Fix frame height clamping for
+ line-based video nodes
+To: Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>
+Cc: "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Todor Tomov <todor.too@gmail.com>, Hans Verkuil <hverkuil@kernel.org>,
+        linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-ORIG-GUID: mjJZqasEvgEC2tJH6CRh2h7ZszDRz2Nt
+X-Authority-Analysis: v=2.4 cv=UNxIjyfy c=1 sm=1 tr=0 ts=6b2a48c8 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=Um2Pa8k9VHT-vaBCBUpS:22 a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8
+ a=yi-ThM2nqcnrYOoldvEA:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
+ a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAyMyBTYWx0ZWRfX4K0lhpCq2Pft
+ SCWr07jx88Jv7fcGUH+wQH6fyMeiRLSoCIQDI9s058PbRmhoisB1qvalZlJqYocJI/U0aBkbWMO
+ pX87MdvaFZ6c53K5+Bcc6kwv1jI2KgY=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAyMyBTYWx0ZWRfX1lEfQsX4HNhn
+ ihxxrrIxazjKi2ZTt3ek6bqqmF0DhAQS+9PtL5TAaWzRz3DDc62FtmBzVd5r8oluca/hLRyjQEN
+ lro1/Ni80PJCTqfmfwytPzAOpfo4jrr/kRH/luTwGBxa8U1QZCi3ndG3lndWDU0Gj4c1s0vtoxq
+ QyPzOAHimeaJmk3YKN/Beo43R8CE2unzBkWD85mXY5umM4HoIHfAmJ5gwgBYMr9CmKnkVBOXIMy
+ PLk03UgC2RSCI/GLh/T5UCgOeCkgwcPdOS2u95nrUhqyXRdH9RhBzyILZH/Rm9duCDdLBDCU+9n
+ ZS4ZluIbTL1FW6t/ZrgE77tpuqoKUjzYlImJ6Re/6Xk4lxj7NFEvQTLxt6bOQnnprevVcSKkJgt
+ Mhh+yWGb0pu0yiM4dDBHrVpCON1Ukv7mfkQlHpeJD1GbQhaf4RoJhp7ll92Zi/VSTpwEYWESPU7
+ j4HFUEk8TB+fDVSQ6Ow==
+X-Proofpoint-GUID: mjJZqasEvgEC2tJH6CRh2h7ZszDRz2Nt
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 adultscore=0 priorityscore=1501 suspectscore=0
+ impostorscore=0 bulkscore=0 spamscore=0 malwarescore=0 clxscore=1015
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612220023
 
-From: Rong Chen <rong.chen@amlogic.com>
+Hi Vijay,
 
-For T7 and older SoC families, the RMEM has no effect. Starting from
-the SoC family A4, RMEM acts as an interrupt mask for the device status
-field received in R1/R1b responses.
+On Mon, Dec 21, 2026 at 9:55=E2=80=AFPM Vijay Kumar Tumati
+<vijay.tumati@oss.qualcomm.com> wrote:
+>
+> Hi Loic,
+>
+> On 12/21/2026 7:41 AM, Loic Poulain wrote:
+> > __video_try_fmt() unconditionally clamps the requested frame height to
+> > CAMSS_FRAME_MAX_HEIGHT_RDI (8191), while for line-based (PIX) video
+> > nodes the plane sizeimage is capped to CAMSS_FRAME_MAX_HEIGHT_PIX (4096=
+)
+> > lines.
+> >
+> > A line-based node can therefore accept a height of up to 8191 lines
+> > with buffers only sized for 4096 lines. As pix_mp->height is later used
+> > to program the VFE write master, the hardware can DMA past the end of
+> > the buffer and corrupt memory.
+> >
+> > Compute the maximum height once, based on the node type, and use it for
+> > both the height and the sizeimage clamping.
+> >
+> > Fixes: 7b4aff6f8104 ("media: camss: vfe: Support for frame padding")
+> > Cc: stable@vger.kernel.org
+> > Link: https://sashiko.dev/#/bug/linux-3a25c105-f8a3-4839-9583-7899449ac=
+f5a
+> > Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+> > ---
+> >   drivers/media/platform/qcom/camss/camss-video.c | 8 +++++---
+> >   1 file changed, 5 insertions(+), 3 deletions(-)
+> >
+> > diff --git a/drivers/media/platform/qcom/camss/camss-video.c b/drivers/=
+media/platform/qcom/camss/camss-video.c
+> > index 678d1cae8dae..02f339ace4a3 100644
+> > --- a/drivers/media/platform/qcom/camss/camss-video.c
+> > +++ b/drivers/media/platform/qcom/camss/camss-video.c
+> > @@ -476,6 +476,8 @@ static int video_g_fmt(struct file *file, void *fh,=
+ struct v4l2_format *f)
+> >   static int __video_try_fmt(struct camss_video *video, struct v4l2_for=
+mat *f)
+> >   {
+> >       unsigned int alignment =3D video->bpl_alignment;
+> > +     u32 max_height =3D video->line_based ? CAMSS_FRAME_MAX_HEIGHT_PIX=
+ :
+> > +                                          CAMSS_FRAME_MAX_HEIGHT_RDI;
+> >       struct v4l2_pix_format_mplane *pix_mp;
+> >       const struct camss_format_info *fi;
+> >       struct v4l2_plane_pix_format *p;
+> > @@ -494,7 +496,7 @@ static int __video_try_fmt(struct camss_video *vide=
+o, struct v4l2_format *f)
+> >                                                 1, 65528);
+> >                       sizeimage[i] =3D clamp_t(u32, p->sizeimage,
+> >                                              bytesperline[i],
+> > -                                            bytesperline[i] * CAMSS_FR=
+AME_MAX_HEIGHT_PIX);
+> > +                                            bytesperline[i] * max_heig=
+ht);
+> >               }
+> >
+> >       for (j =3D 0; j < video->nformats; j++)
+> > @@ -515,7 +517,7 @@ static int __video_try_fmt(struct camss_video *vide=
+o, struct v4l2_format *f)
+> >
+> >       pix_mp->pixelformat =3D fi->pixelformat;
+> >       pix_mp->width =3D clamp_t(u32, width, 1, CAMSS_FRAME_MAX_WIDTH);
+> > -     pix_mp->height =3D clamp_t(u32, height, 1, CAMSS_FRAME_MAX_HEIGHT=
+_RDI);
+> > +     pix_mp->height =3D clamp_t(u32, height, 1, max_height);
+> >       pix_mp->num_planes =3D fi->planes;
+> >       for (i =3D 0; i < pix_mp->num_planes; i++) {
+> >               bpl =3D pix_mp->width / fi->hsub[i].numerator *
+> > @@ -541,7 +543,7 @@ static int __video_try_fmt(struct camss_video *vide=
+o, struct v4l2_format *f)
+> >                                                 1, 65528);
+> >                       p->sizeimage =3D clamp_t(u32, p->sizeimage,
+> >                                              p->bytesperline,
+> > -                                            p->bytesperline * CAMSS_FR=
+AME_MAX_HEIGHT_PIX);
+> > +                                            p->bytesperline * max_heig=
+ht);
+> Is my understanding correct that pix_mp->height represents the image
+> height (i.e, number of Y rows only, in NV21 for ex)? If yes, this image
+> size clamping based on that looks incorrect, if this is a V4L2 memory
+> plane consisting of all the image planes (Y and VU)? Do we need to do
+> the clamping based on fi->vsub as well, like this function is doing
+> above? Btw, this seems to have existed before as well but we could
+> consider fixing this, if we intend to fix the buffer overrun fully.
 
-By clearing RMEM to zero, we mask these status bits from triggering
-unwanted hardware interrupts, leaving all device status validation
-to be handled by the software stack. This prevents controller hangs
-caused by spurious IRQs under specific device states, where the
-unexpected interrupt would block the MMC controller from completing
-data transmission on the bus.
+Yes, at the moment, clamping is incorrect for semi-planar formats. I
+think if we want to go further, there is some cleanup to do in that
+function, will do for V2.
 
-Cc: stable@vger.kernel.org # v6.10+
-Signed-off-by: Rong Chen <rong.chen@amlogic.com>
----
-Changes in v2:
-- Clarify that this is a real bug fix with reproduced hang issue.
-- Add Cc: stable tag for backporting to stable kernels.
-- Link to v1: https://lore.kernel.org/r/20261120-a4_mmc-v1-1-5a84cbcdcace@amlogic.com
----
- drivers/mmc/host/meson-gx-mmc.c | 4 ++++
- 1 file changed, 4 insertions(+)
+Thanks,
+Loic
 
-diff --git a/drivers/mmc/host/meson-gx-mmc.c b/drivers/mmc/host/meson-gx-mmc.c
-index 49df33bbd8e5..9d9b00b199b6 100644
---- a/drivers/mmc/host/meson-gx-mmc.c
-+++ b/drivers/mmc/host/meson-gx-mmc.c
-@@ -113,6 +113,7 @@
- #define SD_EMMC_CMD_RSP1 0x60
- #define SD_EMMC_CMD_RSP2 0x64
- #define SD_EMMC_CMD_RSP3 0x68
-+#define SD_EMMC_CMD_RMEM 0x150
- 
- #define SD_EMMC_RXD 0x94
- #define SD_EMMC_TXD 0x94
-@@ -1086,6 +1087,9 @@ static void meson_mmc_cfg_init(struct meson_host *host)
- 	cfg |= CFG_ERR_ABORT;
- 
- 	writel(cfg, host->regs + SD_EMMC_CFG);
-+
-+	/* ignore status in response */
-+	writel(0x0, host->regs + SD_EMMC_CMD_RMEM);
- }
- 
- static int meson_mmc_card_busy(struct mmc_host *mmc)
-
----
-base-commit: d2616724e01132376c78872b8324f38659af9f28
-change-id: 20261120-a4_mmc-dd4b9b36cb00
-
-Best regards,
--- 
-Rong Chen <rong.chen@amlogic.com>
-
-
+> >                       lines =3D p->sizeimage / p->bytesperline;
+> >
+> >                       if (p->bytesperline < bytesperline[i])
+> >
+> > ---
+> > base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+> > change-id: 20261221-fix-camss-height-clamping-4f1dadacb4fe
+> >
+> > Best regards,
+> > --
+> > Loic Poulain <loic.poulain@oss.qualcomm.com>
+>
+> Thanks,
+> Vijay.
+>
