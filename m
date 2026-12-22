@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797905325;
-	b=RzkhDIDVtNoHSEFjgmjWCEKLnPwdE16Xv1A04aGgQ87ZniaSfF+JBaXk527pQDAXLoAH
-	 thA962mXP02eKq1awQz2BC68TpRMaxHIsu6YnQcW/qFgbwA7IyEXxyTSyLhARBLCcFM6A
-	 lnr3cC+7IlzF9UoCDYL6lS4Rv+XSV498UzAi6VVj8nkexfj1lYPiYtXrpwvHvTIXh0Wc2
-	 Eg9HBLk8P9tElbcP6ULuImFQeyoBk+fh3ZjSFLRZXhrLdhKOsBwLjOWQNo65RFiw4lOZW
-	 G9Bzugwl5QAFV82a7ZhNsxq6j5ICeBUn0viD7ndOV0x1ZgDkBef15bFjoC8G1K2UYmQ==
+	t=1797905982;
+	b=jGwgtBDWpkkVBS2TNV4BUoDDYG7ui8OteeyR8E+ltSyvIW0ZZDDEgllbGUPdww+REytk
+	 jpm04VqK68THqggA+5ggFADPfpUZnLXKdx5hNPFcGaf9OPusqA54p1gioHfxMN6tlZVcp
+	 sHHAkbTuom8+g80I7WmyxWs5HqN21+wv85/dRaOfcFKhRMSNO5fh4H8b46FmR1MaWGgqx
+	 x/gIfBW9bBGr+Qb3kKUt6pOKLQG98qKcvmnyIhzLEpYw/IAW1ubnBRQTROIgf8Mggi4DW
+	 r/4lAXfNn+KgEGxuKdZIjs7XhOU6ZavrJlUlppkdeqdIjX6R1sUNoc2zVoZOVWiyVBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797905325;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3NrE94uwXulSiVX+lfIhI5VVEcf/1+uqHE/Hqeg9teA=;
-	b=gX1IoSJ9v7SrX4mYuZ0SFgIbWvkOpwL1agizn1TRy6GcNiuYCV7OLLxm0HJM48W2yorA
-	 BI0rLADZ46Y+0ZKT+C71QRaSFNj0cR43P/FViWZoSTDLyYjVeVD48qsnhr45sJ7uOTDgk
-	 H8C1WDmdwkDpCh1VB5che0p/M+Rx3r3CR7vGTUphhaxISuigHfX2lwHLm4GSsqcWf++zA
-	 swKGQ8XNDLlRc+GlJ06I+vyMQj8dQ1wW6XrVBNeUL20RDZS1TebyT8KkJ0InTmGafxDYk
-	 WOZVXpKvvGY8/tqgvtw+vAFk/B3uvv/Xiibm2Zs/S4c8qBGIQHlqb/ASArVwZR+62Iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797905982;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4YTFAy3h25IMVCjEmDcjJHYJpCS/cVxQMwqnIYMra7g=;
+	b=djFw7LpvcDbhHWECZGlXerPn4AczsnZqoCtieLz8qZUVpWXpS9qaIb2HgX5CsK0aV7el
+	 9SQCSwaYxbiPmJjLJId8kEfhv+qL3zLFGJuBqQPmdjlLfIY/96FfD29+0geH1+rVtBa03
+	 EW0Lp+gXH5k94DPx2k5iSFCFmkQyrHl+Qu4l2WgOfJTGGIE3atsNuptu541AcKI2cbm8t
+	 Lxh/hZj+QN+IStrNtE4IxOT0o+NMsmn0Y2sOgNuj89O9BNtGBsj0SMPJHoZQsYR3ZS7s3
+	 2ZBW1y2Ao3Gj5VVIYbShbDs/a6BzXxN03solZcnhN0kNVXlOph0HXkCaZ7/O9qgbDLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RWCfvMvT;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FIray9fL;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A72CC606A31A
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 02:08:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A72CC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1B8A606A333
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 02:19:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1B8A606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RWCfvMvT
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FIray9fL
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce1b8d16c31so141536a12.1
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 18:19:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797905325; x=1829441325;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=3NrE94uwXulSiVX+lfIhI5VVEcf/1+uqHE/Hqeg9teA=;
-  b=RWCfvMvThwLB27m9nM9ML4DKUDaBHpju0psLXT5Mj1ebdYmSjf78bIJA
-   u8Grz/Vsgxn0Hpy5CrUBnMeJMeenriZwXC5vBELNayR3xE6czoM+9DXkp
-   LgsA+rBkKJhXqOj9nQmqDcM0vcNpo0q7ykWnf+uMV8i5283OMPi8Ufm94
-   sOjX+hRT1PveJGgEpALM0Y1BxJ2so7Z19LFFaOzUfy9u3v2sxpcf+vG64
-   F3lYZMXOSjmVP069FwiC5QjrCArivvnzQY1TdpGG87HFkWyKGW6ro2lb+
-   OxyXiVRE7din+jup9SJCE5uYebwktAjzsrQcPxXzS3OuZhHQoheNk/J1p
-   A==;
-X-CSE-ConnectionGUID: /E/WMifbSQSC4BdM2Q1wHQ==
-X-CSE-MsgGUID: QxMeYsFDTCatArQFM5RDgg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7016590"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="7016590"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:08:44 -0800
-X-CSE-ConnectionGUID: TUiMeZtNQAO0vdgAi+8DAA==
-X-CSE-MsgGUID: jd14wD/zSUivqFO4pIHTcw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="19000209"
-Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:08:44 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: intel-xe@lists.freedesktop.org
-Cc: stable@vger.kernel.org,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-Subject: [PATCH] drm/xe: Bind prefetched SVM ranges under the range lock
-Date: Mon, 21 Dec 2026 18:08:39 -0800
-Message-Id: <20261222020839.1756597-1-matthew.brost@intel.com>
-X-Mailer: git-send-email 2.34.1
+        d=gmail.com; s=20260707; t=1797905980; x=1798510780; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4YTFAy3h25IMVCjEmDcjJHYJpCS/cVxQMwqnIYMra7g=;
+        b=FIray9fL1XricIQQy/TTBdI6Um5ho922Cd2r+1WfvmTPbEesoVy1EQiCvdJKligtBK
+         KC6mz4MQERTREZAG4O+duUnQyjlOkSi+TOSC2Y74UWjLw71byWFokgxl5sOdMTAb0Uam
+         Ut8uTkSFnSYy/X1be3GDSh+FJ6/T89/y1UYvOxHN5lEftRitbqPoOgxDQHJ7oAEONrOd
+         TgoT1PR6g9Gg3qs8/u4umid0MrGTU/cwTJgpmbWoFnm/J49W+wywlEuXXOmHnAx2EZGO
+         XvkRZqEeZn5nDv1bWLDhXZW1UW1avrSGTK+2pgVOQo0UB5/A0xPaU2f8rClO528vNFtf
+         cLmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797905980; x=1798510780;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4YTFAy3h25IMVCjEmDcjJHYJpCS/cVxQMwqnIYMra7g=;
+        b=PkdOOjihFD11sUX3E4o0I548FGAczyvYgfNcATpyvH/oSrYEc/XYD9SwiA9G7hFQ09
+         bp1VUPpQnfijw7AZWTMZ9KsV4+d4GUs5N5DPdPK5xOERHOC3JUPTUUE+sTBxrzDzvaip
+         LCrUuVVEE3XjXO6e1JPUikG7kDsIMQcRgNVz7VoEou3RWJ1ca6MrVsO9VLhwTpDk/EQ7
+         15qk+JIB154UewkN97mh058b1HfHNW0IcPlu5I5PhhTU5jsUD113Hyq4kXKCzRccy4OZ
+         2KYFrtgirh5ynnhcVmbaBRtvs166ezkvNloWr88qFdLZy3bFEuHIUXOawJIr4hZcgu6C
+         bR3Q==
+X-Forwarded-Encrypted: i=1; AL+hErH/znPhsuQcna2xuZwkx/rH5RaxuS+2HLNrHEmbC1x4gwMM6pB3QyQ1JPqKaaOolaEDNtF66SI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGoZBM+YtHyJy/y9Sc1iF5ZVfcB7kzx+NZxRM8fs3q5RsfDptg6
+	4iN4CghxkvaTcozsd+CER8pq+c/BSl1a9AdKk4/3kefg+ZoTbFZG8U95
+X-Gm-Gg: AZFdTZftACQdfXYQ9JfrN2+eGL8NojuR4M+ePmfvhK5+sc2VOLKGmPAQ2uyjOJj+VVL
+	LTqPvRzjZyneIgXaY/S1AnPnH+Geu6wF8gVS80DOCeMGtFBAtE7Pk2EuBIcFvTp8Srk0i3FMIey
+	rHKofj0tLQeNppAFxpaBGFLfFhshqiwX7qPD0j34sHVWdnkBX70KFzcjMRAZ1zhMxAWfU9mS2nX
+	JPCEpzdf60RKhXEwHmqkdnntoK2Qz88eWgcvskDThWFhLA7AcrL7ih9Wa41WxCr5N5SFwLTQoPm
+	WwZJ0z1xl3K9UCmTZXkMWf/c7EjUXU5U/SS7rPA20KrUw9AroI6IQ/UFIq+MM3Kbz8xiCBFnGxj
+	fTK6vYQzR+U6K/SdTgvjjFLwiKTYdOkwgw4xmK4Et4WrojRdoXSS0CYLW7ItPEL+d9RlW20JKqA
+	ytrKZ+eGM0pFsHD8NeD+EB0u+abREa5Eps8SVetZk87qhRYo7C9xtI6fJsBNP9sl+oTUldRQZD8
+	nlHHZzQbtI5bYPtsiHm6Ojui2F/lhw9hWXJbRynaWJmHk03mo7tMMBPqJAVszUrk9XmJLrnEqBK
+	5gQCWJJcU/La+QKKGwPkatN0ytrKI/AEe7rrMGBOEyNs+ove4xSR7/XTWZ1z0dpD7fgReTyzgUZ
+	DeVmb2ixuIZEQ52u1ZewB1J8KUAAIwi755KtzvZM1FWP7VCO1wi7buL4=
+X-Received: by 2002:a17:90b:17c2:b0:3bb:818d:35e8 with SMTP id 98e67ed59e1d1-3bbbb7c763bmr632805a91.35.1797905980190;
+        Mon, 21 Dec 2026 18:19:40 -0800 (PST)
+Received: from Dangel ([119.67.6.144])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba839b713sm2173930a91.4.2026.12.21.18.19.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 18:19:39 -0800 (PST)
+From: Hyeonwoo So <sid753855@gmail.com>
+To: linkinjeon@kernel.org
+Cc: senozhatsky@chromium.org,
+	tom@talpey.com,
+	chenxiaosong@chenxiaosong.com,
+	linux-cifs@vger.kernel.org,
+	security@kernel.org,
+	Hyeonwoo So <sid753855@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v3 1/2] ksmbd: restrict POSIX mode ACEs to actual POSIX open contexts
+Date: Tue, 22 Dec 2026 11:19:25 +0900
+Message-ID: <20261222021926.503-2-sid753855@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261222021926.503-1-sid753855@gmail.com>
+References: <20261221051409.1009-1-sid753855@gmail.com>
+ <20261222021926.503-1-sid753855@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,225 +104,59 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When a prefetch-only VM bind IOCTL downgrades vm->lock to read mode,
-page faults (which also take vm->lock in read mode) can run concurrently
-with the prefetch. The prefetch collects pages for each SVM range under
-range->lock, drops the lock, and then binds the ranges later in the
-IOCTL pipeline from vm_bind_ioctl_ops_execute(). In between, a page
-fault can take range->lock and call xe_svm_range_get_pages() on the
-same range, replacing the range's pages while bind_range_prepare() ->
-xe_pt_prepare_bind() is walking them, resulting in a use-after-free.
-Threading the prefetch widened the window, but the inline prefetch path
-is affected too whenever vm->lock is downgraded.
+smb2_create_sd_buffer() unconditionally passes posix_open=true to
+set_info_sec(), which allows any authenticated SMB2 client to set
+SUID/SGID/sticky bits on newly created files via the SD_BUFFER create
+context, even without negotiating POSIX extensions.
 
-Fix this by binding each range in prefetch_thread_func() via
-xe_vm_range_rebind() while still holding range->lock, waiting for the
-bind to complete before dropping the lock, as the page fault handler
-does. Once all ranges are bound, drop them from the prefetch op so the
-deferred IOCTL bind step skips them. Prefetch workers run on behalf of
-the IOCTL thread, which holds vm->lock in read mode and waits on them
-via flush_work(), so annotate a read acquisition of vm->lock for lockdep
-in the worker.
+Thread the actual posix_ctxt from the POSIX extensions negotiation
+through smb2_create_sd_buffer() to set_info_sec(), so the 07777 mask
+is used only when the client has negotiated POSIX extensions.
 
-Also add a lockdep assertion to the SVM range bind / unbind prepare
-paths in xe_pt.c requiring either vm->lock in write mode or the range
-lock, to catch this class of bug.
+Tested on ksmbd-for-next at kernel.org
+(commit 14be9d75aaad ("ksmbd: do not overwrite a delivered ipc response")).
 
-Fixes: 53e76bde11df ("drm/xe: Allow prefetch-only VM bind IOCTLs to use VM read lock")
-Fixes: 65d3bfa42c14 ("drm/xe: Thread prefetch of SVM ranges")
 Cc: stable@vger.kernel.org
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Fixes: cb19d0ef4513 ("ksmbd: apply POSIX mode ACEs in security updates")
+Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
 ---
- drivers/gpu/drm/xe/xe_pt.c | 15 +++++++
- drivers/gpu/drm/xe/xe_vm.c | 87 +++++++++++++++++++++++++++++++++++++-
- 2 files changed, 101 insertions(+), 1 deletion(-)
+ fs/smb/server/smb2pdu.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
-index 76066cb22fc8..6df3c8a7d4ca 100644
---- a/drivers/gpu/drm/xe/xe_pt.c
-+++ b/drivers/gpu/drm/xe/xe_pt.c
-@@ -2215,6 +2215,18 @@ static int bind_op_prepare(struct xe_vm *vm, struct xe_tile *tile,
- 	return err;
- }
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index 7539955cc29..9a3f673200c 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -4128,7 +4128,8 @@ static int smb2_creat(struct ksmbd_work *work,
  
-+/*
-+ * SVM range pages can be changed by any thread holding the range lock (e.g. a
-+ * page fault calling get_pages), so the range must be stable via either
-+ * vm->lock in write mode or the range lock.
-+ */
-+static void xe_pt_assert_range_stable(struct xe_vm *vm,
-+				      struct xe_svm_range *range)
-+{
-+	lockdep_assert(lockdep_is_held_type(&vm->lock, 0) ||
-+		       lockdep_is_held(&range->lock));
-+}
-+
- static int bind_range_prepare(struct xe_vm *vm, struct xe_tile *tile,
- 			      struct xe_vm_pgtable_update_ops *pt_update_ops,
- 			      struct xe_vma *vma, struct xe_svm_range *range)
-@@ -2223,6 +2235,7 @@ static int bind_range_prepare(struct xe_vm *vm, struct xe_tile *tile,
- 		to_current_pt_op(pt_update_ops);
- 	int err;
- 
-+	xe_pt_assert_range_stable(vm, range);
- 	xe_tile_assert(tile, xe_vma_is_cpu_addr_mirror(vma));
- 
- 	vm_dbg(&xe_vma_vm(vma)->xe->drm,
-@@ -2345,6 +2358,8 @@ static int unbind_range_prepare(struct xe_vm *vm,
- 	struct xe_vm_pgtable_update_op *pt_op =
- 		to_current_pt_op(pt_update_ops);
- 
-+	xe_pt_assert_range_stable(vm, range);
-+
- 	if (!(range->tile_present & BIT(tile->id)))
- 		return 0;
- 
-diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
-index 489fc951a81a..376ccbf8d086 100644
---- a/drivers/gpu/drm/xe/xe_vm.c
-+++ b/drivers/gpu/drm/xe/xe_vm.c
-@@ -3269,9 +3269,47 @@ struct prefetch_thread {
- 	struct xe_vma *vma;
- 	struct xe_svm_range *svm_range;
- 	struct drm_pagemap *dpagemap;
-+	u8 tile_mask;
-+	bool bind;
- 	int err;
- };
- 
-+static int prefetch_range_bind(struct xe_vm *vm, struct xe_vma *vma,
-+			       struct xe_svm_range *svm_range, u8 tile_mask)
-+{
-+	struct xe_validation_ctx vctx;
-+	struct drm_exec exec;
-+	struct dma_fence *fence;
-+	int err = 0;
-+
-+	lockdep_assert_held(&svm_range->lock);
-+
-+	xe_validation_guard(&vctx, &vm->xe->val, &exec, (struct xe_val_flags) {}, err) {
-+		err = xe_vm_drm_exec_lock(vm, &exec);
-+		drm_exec_retry_on_contention(&exec);
-+		if (err)
-+			break;
-+
-+		xe_vm_set_validation_exec(vm, &exec);
-+		fence = xe_vm_range_rebind(vm, vma, svm_range, tile_mask);
-+		xe_vm_set_validation_exec(vm, NULL);
-+		if (IS_ERR(fence)) {
-+			drm_exec_retry_on_contention(&exec);
-+			err = PTR_ERR(fence);
-+			xe_validation_retry_on_oom(&vctx, &err);
-+			break;
-+		}
-+	}
-+	if (err)
-+		return err;
-+
-+	/* Wait under the range lock so the pages can't change underneath us */
-+	dma_fence_wait(fence, false);
-+	dma_fence_put(fence);
-+
-+	return 0;
-+}
-+
- static void prefetch_thread_func(struct prefetch_thread *thread)
+ static int smb2_create_sd_buffer(struct ksmbd_work *work,
+ 				 struct smb2_create_req *req,
+-				 const struct path *path)
++				 const struct path *path,
++				 bool posix_open)
  {
- 	struct xe_vma *vma = thread->vma;
-@@ -3322,14 +3360,39 @@ static void prefetch_thread_func(struct prefetch_thread *thread)
- 		return;
- 	}
- 	xe_svm_range_debug(svm_range, "PREFETCH - RANGE GET PAGES DONE");
-+
-+	if (!thread->bind)
-+		return;
-+
-+	err = prefetch_range_bind(vm, vma, svm_range, thread->tile_mask);
-+	if (err) {
-+		drm_dbg(&vm->xe->drm, "Bind failed, asid=%u, gpusvm=%p, errno=%pe\n",
-+			vm->usm.asid, &vm->svm.gpusvm, ERR_PTR(err));
-+		/*
-+		 * Don't tell user space to retry, rather let page faults fixup
-+		 * the pages.
-+		 */
-+		if (err == -EAGAIN)
-+			err = -ENODATA;
-+		thread->err = err;
-+		return;
-+	}
-+	xe_svm_range_debug(svm_range, "PREFETCH - RANGE BIND DONE");
+ 	struct create_context *context;
+ 	struct smb_ntsd *pntsd;
+@@ -4148,7 +4149,7 @@ static int smb2_create_sd_buffer(struct ksmbd_work *work,
+ 	/* parse_sec_desc() refuses a length shorter than the SD header */
+ 	pntsd = smb2_context_data(context);
+ 	return set_info_sec(work->conn, work->tcon, path, pntsd,
+-			    le32_to_cpu(context->DataLength), true, true, true);
++			    le32_to_cpu(context->DataLength), true, posix_open, true);
  }
  
- static void prefetch_work_func(struct work_struct *w)
- {
- 	struct prefetch_thread *thread =
- 		container_of(w, struct prefetch_thread, work);
-+	struct xe_vm *vm __maybe_unused = xe_vma_vm(thread->vma);
+ static int ksmbd_acls_fattr(struct smb_fattr *fattr,
+@@ -5480,7 +5481,7 @@ int smb2_open(struct ksmbd_work *work)
+ 		if (posix_acl_rc)
+ 			ksmbd_debug(SMB, "inherit posix acl failed : %d\n", posix_acl_rc);
  
-+	/*
-+	 * The IOCTL thread holds vm->lock in read mode on our behalf and waits
-+	 * for this work via flush_work(), annotate this for lockdep.
-+	 */
-+	rwsem_acquire_read(&vm->lock.dep_map, 0, 1, _THIS_IP_);
- 	prefetch_thread_func(thread);
-+	rwsem_release(&vm->lock.dep_map, _THIS_IP_);
- }
- 
- static int prefetch_ranges(struct xe_vm *vm, struct xe_vma_ops *vops,
-@@ -3343,11 +3406,18 @@ static int prefetch_ranges(struct xe_vm *vm, struct xe_vma_ops *vops,
- 	struct prefetch_thread stack_thread, *thread, *prefetches;
- 	unsigned long i;
- 	int err = 0, idx = 0;
--	bool skip_threads;
-+	bool skip_threads, bind;
- 
- 	if (!xe_vma_is_cpu_addr_mirror(vma))
- 		return 0;
- 
-+	/*
-+	 * If vm->lock is held in read mode, page faults can race with us and
-+	 * call get_pages on the same ranges, so the bind must be done under
-+	 * the range lock rather than later in the pipeline.
-+	 */
-+	bind = vops->flags & XE_VMA_OPS_FLAG_DOWNGRADE_LOCK;
-+
- 	ctx.read_only = xe_vma_read_only(vma);
- 	ctx.devmem_possible = devmem_possible;
- 	ctx.check_pages_threshold = devmem_possible ? SZ_64K : 0;
-@@ -3378,6 +3448,8 @@ static int prefetch_ranges(struct xe_vm *vm, struct xe_vma_ops *vops,
- 		thread->vma = vma;
- 		thread->svm_range = svm_range;
- 		thread->dpagemap = dpagemap;
-+		thread->tile_mask = op->tile_mask;
-+		thread->bind = bind;
- 		thread->err = 0;
- 
- 		if (skip_threads) {
-@@ -3400,6 +3472,19 @@ static int prefetch_ranges(struct xe_vm *vm, struct xe_vma_ops *vops,
- 		kvfree(prefetches);
- 	}
- 
-+	/*
-+	 * Ranges are bound, drop them and their PT op accounting so the IOCTL
-+	 * bind step skips them. If no PT ops remain, ops_execute() returns
-+	 * -ENODATA and the IOCTL signals syncs via vm_bind_ioctl_signal_fences(),
-+	 * preserving in-fence and bind queue ordering.
-+	 */
-+	if (!err && bind) {
-+		xe_vma_ops_incr_pt_update_ops(vops, op->tile_mask,
-+					      -(int)op->prefetch_range.ranges_count);
-+		xe_vma_svm_prefetch_ranges_fini(op);
-+		op->prefetch_range.ranges_count = 0;
-+	}
-+
- 	return err;
- }
+-		rc = smb2_create_sd_buffer(work, req, &path);
++		rc = smb2_create_sd_buffer(work, req, &path, posix_ctxt);
+ 		if (rc && rc != -ENOENT)
+ 			goto err_out;
  
 -- 
-2.34.1
+2.53.0
 
