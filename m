@@ -1,73 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797968844;
-	b=BLxqFI8WEIysItdgHXPyXFWJ1gdaGp1Eo92mZ8bVq3M3xvkPBiaDZyUDxQLvSs7W83Jj
-	 xlGjnNOVfZ+Mg214Zg0+yHHTrPLZ879sl3Iaagc+rm2+fml9VCd0WPA5yWmm4THd+Ugxk
-	 Hrt+RdABMrxw8PdjpOVc3795avXmJbPjMGSKxyAAmIleIKTqsV7hWIFZ0i4vQcRfpwPKG
-	 3W63tEeHlonnIVic9c8iAjH15dUGVAqLF1bj5lN/i8EisY2oVPNkEy5lMLTs4TF5s1CeJ
-	 ceOPkUOiNKtbdWHjAQoFn+Eh4RgGIKbTiXDSRjadgKlGDs13h4Z2WHJoyW14lfIOxGg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797968844;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=Jna05UEuSL7dooeQSm4CkYUW+cpU9OHL1OU09cPv3cc=;
-	b=nfZXffbIt666YGYU17Do4RGUTow1m75fZyrPt+8JfI/Ecp4XMA4Q+g4cYor1pdaN/n3O
-	 spSLy+CFfvLuWYuuwyzDVubTtft58kH1o6yRjEdGIfz33WN7/EptMACI4VKnjHcQNBkYq
-	 3IlcgN5wjb36EVa88rc9yREgOsQyHYatRa9rBshj+yuX0/mD1xtf2CZbgNuvjEXa+sdCq
-	 Z7jAc8HzeJ4PjOfohKhiKg78pDf0Fdz4TyZEWL28SgNEy2B8BPNjf8xPHgtPkvAzwE2B8
-	 VseOgabNb+wk8WKdwxhLpe9PSib7/70V1V6mqEA8i+oe0+HN2lozeO9kQoz8S29D2qg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZgzgucVd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.13
-Received: from sender5-op-o13.zoho.com (sender5-op-o13.zoho.com [165.173.182.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797969228;
+	b=YcrtZlo/DOSh3O9MP9ypU86nICsZT1nfQqroGGaKSMuaGSZOnC783nCv7gDyAs5UcrNr
+	 JLeTHZ+5Fra843OUzIFgOcAvIpRMcW6+1PLTCTmI0yD7d5abj9FmJB4t3m8+bbx2ISg8J
+	 v81tOsbbtG4g76Yaz9zc1RmKaiYFADaRTrQ505Ph5qByAHC8iV/zwaW1ExblFpVVVncuO
+	 9z2wpwToSha9mjy5vlCu5bHul7N7H9iUiMxVahY53A/pKDs6NAA5sby74fYCj6oyrSbXs
+	 PBOIXQszMKek4pBGBZ1aH6ohjXVPQSCY8QiMS1p0dtbqL6q185Yl1BVmWzBwlJwn/Mg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797969228;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:DKIM-Signature;
+	bh=qUo/SjqcuN7iaCZ8fr+c2ONYJOdxyfhFTT8rQXwZ0g4=;
+	b=CoLQ6ohQunfg7MrLSwtOAltlu3lPqNzde7pghrmSYTJtM3VuxC3r3Z7wUTQddfyAuvLu
+	 mkakX+87e/SaEmuDixbRBXoAzUgngRerrlMUt6RJdJZIuN8EG2iWSQdl4abk5CEIIbikD
+	 j5PZm/VOdDgHrVfOUqgCOqO1CGrfTj14TfKvJ5yd07dSoNaAF8/hkRkwi2U6y1daMuDjQ
+	 W6ii9fa1KxRDXTJT9kyzQuOqwEOlgPhXfJlNo3w8oJlK0U1L++hQjy6Mr9jOvg0wG3jp7
+	 CQ/sBquWB331XKA7I97buuWydTnVvWUOauAgY9Udx1JMfJXHSlz2vAQWOELShrL94Hw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=SkGJ4yOz;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52255606A33B;
-	Tue, 22 Dec 2026 19:47:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52255606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1ECD606A31A;
+	Tue, 22 Dec 2026 19:53:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1ECD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZgzgucVd
-ARC-Seal: i=1; a=rsa-sha256; t=1797968824; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=lsL2BjLsgLZLcpJpWAG4Nv11+xsOuhlLxsf9epUk6WkoDVdTr4oFzzZ9HSgfKsUb9LQw7lg004tiKxJ8jEm6OGmdyyevp9X/LYcoC776TdGDL4TGIT4eXN2xB0oscRgJ1eYif11V3/7Qqb/dlhPKShAJrFBMPcAXtMqAyQ6A/OY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797968824; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Jna05UEuSL7dooeQSm4CkYUW+cpU9OHL1OU09cPv3cc=; 
-	b=Q0bP+AmgxFdbd1CLk718pNqp4Uizewiuu0lOO1+HBqe2qjo0wRCOxKPS0RHgJTW+LXfW7Ag5GJt0N/unpJf72ya1k+ekvcLJc5rXf5x/ajrxf5hxsAe5DfCz9+CuRKf+e5x71o8gW2sUVsQPEGSjQPzA3PeO8gLptzfKHZRy9Y8=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
-	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=ZgzgucVdNv8SuV85tFK72oYtST84VTIjvvIp/r3ZNGjjbeVLhJ9P7jrvVysfj5jIkInD9AA8reZuFwLZtDnIrF/HAY+5+DD4cackXvk8fOIotZok5bI/+u8uu0tcjH1uqqbJS4yC28Pp969Lz1Dk356ueV4lFuEsP4OwoOXr9PY=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=Jna05UEuSL7dooeQSm4CkYUW+cpU9OHL1OU09cPv3cc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797968823468377.147854690995;
-	Tue, 22 Dec 2026 11:47:03 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-To: Matthew Brost <matthew.brost@intel.com>,
- Danilo Krummrich <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>,
- Christian =?UTF-8?B?S8O2bmln?= <ckoenig.leichtzumerken@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Boris Brezillon <boris.brezillon@collabora.com>,
- Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, phasta@kernel.org
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- kernel@collabora.com, intel-xe@lists.freedesktop.org, stable@vger.kernel.org
-Subject:
- Re: [PATCH v2 1/2] drm/sched: Prevent wqueue from restarting during teardown
-Date: Tue, 22 Dec 2026 20:46:57 +0100
-Message-ID: <dWdUCvx1SzyNCnOz2fM-Zw@collabora.com>
-In-Reply-To: <8c5d81f1db2d31428593c8890cf17b9db3dbd446.camel@mailbox.org>
-References:
- <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
- <LbUgZsVORuuoWKAUIr3UGQ@collabora.com>
- <8c5d81f1db2d31428593c8890cf17b9db3dbd446.camel@mailbox.org>
+	dkim=pass (2048-bit key, unprotected) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=SkGJ4yOz
+Received: from [192.168.2.219] (p57bd9e86.dip0.t-ipconnect.de [87.189.158.134])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id EAF0A4C5E4F28D;
+	Tue, 22 Dec 2026 20:52:37 +0100 (CET)
+Message-ID: <a515faa0-c659-408f-8ee9-9b0ba57f2efa@molgen.mpg.de>
+Date: Tue, 22 Dec 2026 20:52:36 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,195 +51,94 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 3/6] e1000e: Add additional systems to disable K1 list
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Dima Ruinskiy <dima.ruinskiy@intel.com>
+Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ edumazet@kernel.org, andrew+netdev@lunn.ch, willemb@google.com,
+ netdev@vger.kernel.org, tactii@gmail.com, andrebrait@gmail.com,
+ ivan.fedyunin@gmail.com, stable@vger.kernel.org,
+ Christoph Groth <christoph@grothesque.org>, ghrafn@proton.me,
+ Mark Pearson <mpearson@squebb.ca>, Mark Pearson <markpearson@lenovo.com>
+References: <20261222190954.3459950-1-anthony.l.nguyen@intel.com>
+ <20261222190954.3459950-4-anthony.l.nguyen@intel.com>
+Content-Language: en-US
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+In-Reply-To: <20261222190954.3459950-4-anthony.l.nguyen@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1797969159; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=qUo/SjqcuN7iaCZ8fr+c2ONYJOdxyfhFTT8rQXwZ0g4=; 
+	b=SkGJ4yOzKQB8qJBgim2S3IBMCFyXSE0t5yk+4JhS41krrnCZTsTOqyOjXNLtP4YRQLJFetrRxKDP
+	Jp9SrqaHwlfNQ8WrERS308qLvR7S/cvpbnP3aKq2HFFfHn+KHyS32B9mdjVgouemOiCI2udYz8hGOF
+	O5nMGAM/a8GlVukndjyvK2Xd/RKcs2IZdsoO+mPJR+nSlagJVvb0YqPD30nuFV91RKC0O6ppMdEqDE
+	uYlqsyPHU4DE2gCfpv+1pI9655cdjg2mtEDz7zrxsyowCo9SjINiod4LAuBQw9eNDkfo+tP5qvaYBR
+	9uNoQkKee4huZWG6e2GmMvgd8LH/eGfg==
 
-On Monday, 21 December 2026 13:21:54 Central European Standard Time Philipp=
- Stanner wrote:
-> On Thu, 2026-12-17 at 17:53 +0100, Nicolas Frattaroli wrote:
-> > On Thursday, 17 December 2026 13:54:11 Central European Standard Time P=
-hilipp Stanner wrote:
-> > > On Wed, 2026-12-16 at 16:51 +0100, Nicolas Frattaroli wrote:
-> > > > a single atomic register does not a mutual exclusion primitive
-> > > > make.
-> > >=20
-> > > Hm, what does that mean?
-> >=20
-> > That making pause_submit alone atomic would not fix the issue with the
-> > approach taken in this patch, and the SRCU is needed to make sure any
-> > concurrent starts that haven't seen the new atomic value are done.
->=20
-> What I was hinting at is that the sentence's grammar is broken /
-> confusing ;)
+[Cc: +Mark]
 
-It's a snowclone based on a (calque of a) statement by Aristotle:
-https://en.wiktionary.org/wiki/Appendix:Snowclones/X_does_not_a_Y_make
-https://en.wiktionary.org/wiki/one_swallow_does_not_a_summer_make#English
+Dear Dima, dear Tony,
 
-So, not broken, just a high-brow cultural reference because I'm a dork.
 
->=20
-> > > The print tries allocate?? O=C3=B4
-> >=20
-> > AFAIK generally yes, kprint may allocate. I've been told off before for
-> > having them as part of -ENOMEM paths for this reason.
->=20
-> Who said that? Code?
->=20
-> A kprint prints into the statically allocated ringbuffer, always
-> overriding the oldest entry. Prints are used all over the place, also
-> in interrupt handlers and so on, so=E2=80=A6
+Am 22.12.26 um 20:09 schrieb Tony Nguyen:
+> From: Dima Ruinskiy <dima.ruinskiy@intel.com>
 
-I don't have the conversation handy because this was ages ago, but on the
-off-chance I'm misremembering/misinterpreted, I'll assume printing on ENOMEM
-makes sense and I'll generalise the print to a %pe error print.
+The commit message summary is too general. Maybe
 
-=46WIW, I'm fairly sure print behaviour depends on the context it's called
-from, which is why print flushing is a thing.
+Disable K1 on 2 Lenovo ThinkPad T14 Gen 6
 
->=20
-> >=20
-> > > Maybe this could be a separate cleanup patch. Tvrtko has sent a few of
-> > > these in the past.
-> >=20
-> > In my opinion, it would not make sense to change the wording of the pri=
-nt
-> > in this patch to not assume ENOMEM, just to then get rid of it altogeth=
-er
-> > in a subsequent patch.
->=20
-> My point is that your removal of the print is unrelated to the bug
-> you're addressing.
->=20
-> > > The semantic meaning of -1 did not get clear to me.
-> > >=20
-> > > What do you need the third state for? Shouldn't true and false be
-> > > sufficient?
-> >=20
-> > No. We need to ensure wqueue_start does not see running=3D=3D0 and deci=
-de
-> > to restart it, we need to have a state other than 1 and 0 for the
-> > cmpxchg to do its job and return early on starts where it's already
-> > started as well as starts where teardown is indicated, but *not*
-> > return early on stops where teardown is indicated (but return early
-> > when it's already stopped).
-> >=20
-> > So, for wqueue_stop:
-> > - Entering with running=3D=3D0  -> exit early without touching queues
-> > - Entering with running=3D=3D1  -> normal, disable the queues
-> > - Entering with running=3D=3D-1 -> normal, disable the queues
-> >=20
-> > and for wqueue_start:
-> > - Entering with running=3D=3D0  -> normal, re-enable and queue
-> > - Entering with running=3D=3D1  -> exit early without touching queues
-> > - Entering with running=3D=3D-1 -> exit early without touching queues
->=20
-> Let's take a step back here. The bug you're addressing, where does it
-> occur?
+> On some Lenovo laptops performance issues were reported with K1 enabled.
 
-drm_sched_fini(). work_tdr can reset the drm_sched, which calls
-drm_sched_wqueue_start. This means work_free/work_run are running
-during drm_sched_fini()'s remainder, and will Oops once drm_sched_fini
-starts NULLing things. The NULL pointer dereference occurs in
-drm_sched_run_job_work, but since the scheduler is undergoing teardown
-at that time, adding more checks to drm_sched_run_job_work is a fruitless
-and racey endeavour since it should not be running at all during that time.
+What kind of performance issues? Commit messages should be 
+self-contained and a summary of the reports should be included.
 
-work_tdr isn't the only theoretical culprit though: on SMP systems,
-pause_submit simply does not work as intended, so any other unlucky kthread
-running on a different CPU core can still drm_sched_wakeup() and requeue the
-work items because it didn't see the new state of pause_submit. Those cases
-could theoretically be classified as driver bugs because they're the ones w=
-ho
-called drm_sched_fini(), but ideally drm_sched_fini() managed to actually
-stop its work items correctly without relying on the driver to synchronise
-this, so that we can avoid bugs like this in the future.
+> Add them to the list of systems where K1 is disabled by default.
 
->=20
-> > the idea is. The core idea though is that we preserve the
-> > >=20
-> > > > +	/* Wait for all concurrent starts that haven't seen the teardown =
-flag */
-> > > > +	synchronize_srcu(&sched->srcu);
-> > >=20
-> > > I think the comment would be unnecessary if 'srcu' had a better name.
-> > > 'is_running_srcu_syncer' or sth, and running -> is_running?
-> > >=20
-> >=20
-> > It allows drm_sched_fini to synchronise_srcu() to ensure that no
-> > drm_sched_wqueue_starts are occurring that still operate based on
-> > running !=3D -1. It is *the* mutual exclusion primitive used to make
-> > this entire thing sound.
->=20
-> I don't like the sound of this. Are you saying that the driver is
-> trying to kick a scheduler which itself has terminated?
->=20
-> // Thread A
-> drm_sched_wqueue_start(sched);
->=20
-> // Thread B
-> drm_sched_fini(sched);
-> kfree(sched);
->=20
->=20
-> Then the srcu would not only address a work item being restarted, but
-> also work around the driver having broken lifetime handling.
+Also the systems should be mentioned in the commit message body.
 
-The drm sched core does this thanks to work_tdr.
-drm_sched_fini() does:
-1. drm_sched_wqueue_stop(); // doesn't actually guarantee it's stopped,
-                            // because work items cancelled, not disabled
-2. wake_up_all(&sched->job_scheduled); // presumably before work_tdr for a =
-reason
-3. cancel_delayed_work_sync(&sched->work_tdr);
+> Cc: stable@vger.kernel.org
+> Fixes: 578294b8b60d ("e1000e: Reconfigure PLL clock gate timeout and re-enable K1 on Meteor Lake")
+> Reported-by: Christoph Groth <christoph@grothesque.org>
+> Link: https://lore.kernel.org/intel-wired-lan/87v77ial45.fsf@grothesque.org/
+> Reported-by: ghrafn <ghrafn@proton.me>
+> Link: https://lore.kernel.org/intel-wired-lan/_kB6DUeC6oOmJnK0FobVVJHADewewO3wzeFw_GrempgMu6s5CUwHpkT16Bwn8tXRq0k_CN4b2NY6API37M6mVciEpH6DKbTqK7f13KMpmgI=@proton.me/
+> Signed-off-by: Dima Ruinskiy <dima.ruinskiy@intel.com>
+> Reviewed-by: Paul Menzel <pmenzel@molgen.mpg.de>
+> Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+> ---
+>   drivers/net/ethernet/intel/e1000e/netdev.c | 14 ++++++++++++++
+>   1 file changed, 14 insertions(+)
+> 
+> diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
+> index 59c813a5bab9..5df8d88ce844 100644
+> --- a/drivers/net/ethernet/intel/e1000e/netdev.c
+> +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+> @@ -74,6 +74,20 @@ static const struct dmi_system_id disable_k1_list[] = {
+>   			DMI_MATCH(DMI_PRODUCT_VERSION, "ThinkPad P14s Gen 5"),
+>   		},
+>   	},
+> +	{
+> +		.ident = "Lenovo ThinkPad P14s Gen 6",
+> +		.matches = {
+> +			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
+> +			DMI_MATCH(DMI_PRODUCT_VERSION, "ThinkPad P14s Gen 6"),
+> +		},
+> +	},
+> +	{
+> +		.ident = "Lenovo ThinkPad T14 Gen 6",
+> +		.matches = {
+> +			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
+> +			DMI_MATCH(DMI_PRODUCT_VERSION, "ThinkPad T14 Gen 6"),
+> +		},
+> +	},
+>   	{}
+>   };
+>   
 
-If work_tdr's work function runs after drm_sched_wqueue_stop() (or, even, d=
-uring)
-then drm_sched_wqueue_stop(); was entirely ineffective, because work_tdr's =
-work
-function just restarted it.
-
-I don't think we can reorder work_tdr's cancellation to before wake_up_all()
-because I suspect the woken up jobs will still need to time out properly if
-they're stuck.
-
->=20
-> > > But in general we're going to the right direction here, thx for worki=
-ng on it
-> >=20
-> > Fwiw Boris disagrees with the direction, he pointed out that since wque=
-ue_start
-> > can never make the queue disables less than 0, a reordering to disable =
-work_tdr
-> > before then disabling the other two work items such that we know we're =
-one
-> > disable above whatever the driver is doing with wqueue_start/stop is en=
-ough.
-> > This would rid us of the need for srcu entirely. That's an alternate ap=
-proach
-> > that may ultimately be simpler.
->=20
->=20
-> Is there a link or was this an off-list discussion?
-
-This was off-list, sorry.
-I can submit an implementation of that in January to more clearly
-demonstrate what the idea is. The core idea though is that we use disables,=
- but
-preserve the drm_sched_wqueue_start/drm_sched_wqueue_stop behaviour of allo=
-wing
-unbalanced starts/stops by having a check to ensure disable depth of 1 isn't
-exceeded, then in drm_sched_fini deliberately exceed disable depth of 1 by
-using the disable_work_sync functions directly without checking the counter.
 
 Kind regards,
-Nicolas Frattaroli
 
->=20
->=20
-> P.
->=20
-
-
-
-
+Paul
