@@ -1,70 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935345;
-	b=5reYNPvYskiSXZ4eKJTytfmZVqLt19KYEVA8nSx/HvNoGFBe/GlVH+pQ8UMGDlFPyUR8
-	 3q69w6ivxkXhG4QMEE2e2iSxFzCvBZgpRCB2zmzQ7eFKIdBUbvY2TakM/VXgc7KHZWX4w
-	 ds/xoPxGAiQNXu0TMRcFIkwym4ltVoa0CrQcv0rXwDX3NsGdQBsW3H9JjJax+FAG9ksU0
-	 RmhgF0fhzGrvaTK4E1iWrYygH3wKZuk/wMxh2sKyWlI9ZEfzPwhiOXnzYRibo/VsWuvQe
-	 mvNc23vkh23Orz847mUTwrvx3pQMG1SsY2Omz/OJ+GUOCzLr9YryD+GJwlC5InkPlCw==
+	t=1797935906;
+	b=eURxRZHMgQCTEvBxXbOhkYirGr1iD6mpe4LJgBjfLJHLDXfNBNmgfOnpwb3WtVOFATCo
+	 VlxmxHH/cZbzq3KsK1ci+2x6yibaTrJtYpTuUJ9y0zwWbw9ZR9ysQ01vcJEgjjkJkgB3b
+	 40YXeemdN3qPxsdIRaItaWpTTTE/kfok9HpSK9r+ULKvTh0BrIOO5Z4VRZoCYq05WGRkw
+	 aPI25If+Ov/s0juoZYpqxLytrvUowP6EtAHt7+NOf6Oleb8695QwVqHf9Wt9BOOJiGeOo
+	 Yk150z999COYpKeCnq833oCEHleD4oZ7mbRlCicqNixM8z+QtRt4CSqQCuaiBDKXfXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935345;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=n8/d7XtALNSoKJuMWkavSAVdt/vvkXhLmC5FzOo3XAw=;
-	b=F4/33HeYC90y73tH5oXofYoUIYNUipoNzzAvqoYy940TWuOHQNdjxHRxeDgusKho8j+H
-	 +2AvWYf8lBLf8GrQpo53ZWZ87hQb1keGtKvssYqkRwyNoAT6F5aPPZ6Pkk/nJ29Q9QNqs
-	 JT2vxqurEOieopxsTdQO0lGWAIRZZ7DHeQFzHdkX+N9F/QDXP+U/Ox1bo7HUTnbhlYMQ5
-	 AHCtin9EmFohjnUgmD9wgub7OiNgYGImS6GE5TEzO7ePzLe0dh4ONMJqwWjtFyqBzDn7p
-	 zpE26sOroZQunPZqlKN0LKpdt26pQeLuU4enYvqYkgYw4Lpq9C9/658LVSuT60I3k1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935906;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2qT6RTSXj7qT2qSlZiESEb9H/AIQoSHOPhZ3YtR+obY=;
+	b=lI67kySMBQU/Y6Yw/yQQXDb+MTF3xdBXeikjUoRl+1Z23UweeRK78qudJG9w16myAVoO
+	 +iNHOlxRTRTsViwENq5yduAenFZgrY+3bWKmPeK8cBEYAg5LFgOpmn5bzjlAAc8IXQZ1t
+	 3P0x+AelI5w7ONN6qjKmFxQg99wL9En1Ewrwgx/XGNWOskLT/+k/bhLvsXRZEo9b/cDEK
+	 nJlfgaSFTF6U8wuV7tJZ9JhS0yb8r6NYddtQA9Yd6itVI5sJGGeIu3LYHwt3jdt7a5I4H
+	 nRWzGzgKSn2OUA3NJK10gTCIL/V3i+t83V0aSEj0SBk3tzOoI+0+rlGZAk19MbnCXpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MkuCBzEd;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=h7p8ci5I;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3191606A333
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 10:29:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3191606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C152C606A680
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 10:38:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C152C606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MkuCBzEd
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 3A24D1A1BA8
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 10:29:03 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 058EC602E5;
-	Tue, 22 Dec 2026 10:29:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7FFA1103C2050;
-	Tue, 22 Dec 2026 11:28:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797935342; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=n8/d7XtALNSoKJuMWkavSAVdt/vvkXhLmC5FzOo3XAw=;
-	b=MkuCBzEdsC/h5s5bUtzdpSLhxlYln9ORYCxRx4oPcnmTY6vKixj7+1TgXs/SRReFptYWun
-	mhH7DcUdwdLct0+GdVdySokdhBYJZPpU3I9O+OFbgbmu8WZD2zM003I2Zf2wlLDO+Bw8L7
-	QklIaE3UAs7c5kjCRx09j+iJ3N8cjUCPaOjXbSxPLfZWqr24SW5dBKflv2bZ50W6pNTb1h
-	J/84sVKEy2JVDDKho7XJeXnzurvPlqy5BRzxMHGxi2KIKBEbAmFZUWepqVCXm8T9A2bo8y
-	ntJhrGMRIhsaJzBRzfRnEktahGlkugTserAimDk9WfvZVjlJr38Pw7Cw2AtM0g==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Fang Xieyan <fangxy@xiaopeng.com>
-Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
- <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
-  linux-kernel@vger.kernel.org,  stable@vger.kernel.org,  Lin Qiaojie
- <linqj@xiaopeng.com>
-Subject: Re: [PATCH] mtd: rawnand: nuvoton: only check BCH status of
- configured ECC steps
-In-Reply-To: <20261222100159.78793-1-fangxy@xiaopeng.com> (Fang Xieyan's
-	message of "Tue, 22 Dec 2026 18:01:59 +0800")
-References: <20261222100159.78793-1-fangxy@xiaopeng.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Tue, 22 Dec 2026 11:28:58 +0100
-Message-ID: <877bh18v85.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=h7p8ci5I
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so6170265e9.2
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 02:38:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1797935904; x=1798540704; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2qT6RTSXj7qT2qSlZiESEb9H/AIQoSHOPhZ3YtR+obY=;
+        b=h7p8ci5IMlTOxGgjOF9btsfNPDzoAhXmLcwQT/qKtDH44JOCn7fTEfkyH1zwwomIFC
+         O/cSf3S7W+TtBx2fwHWv8h90dKo1T9fn+D/279sJb46bq4paprcZgmZbpP8+7qrpUIhS
+         0wq4brBj2ZCkGc8r3QEuO7wi2Bmwu0Zbf+GfyIFQSRUA+oIq46ePoLgWbaXiwQ9klbLM
+         cbL14eAMkwdfTxFN+hLYx1PC3lpxtUc9J2lgzycfakuSQOqNqhIu+UJJ8ZjSlztLCQgi
+         KyQX8+urEYTncadphhXn944ry1+L1oAbRkRT0fSY5DkpsApxgdJxYtWMde7R9OcYzb9M
+         /rlA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797935904; x=1798540704;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2qT6RTSXj7qT2qSlZiESEb9H/AIQoSHOPhZ3YtR+obY=;
+        b=O8jeCZ+uWJMXKJkx69QgNbYpW7HNpw+wkOXmCPkhkDPgLF3nfmX/QcG0DYY2wMelrj
+         RNlwejAUKlJQyfSllTFEREeWb7Y7yCVtX6mQPae7Uje2lVPx6oB6KbmorU26JaYy22Zp
+         3d3NL7xOGi1w8hurPaUisFNZvZ1zGa5/OZzJCd06uPM3Q0SvGuUi+Nd0jQ7TPh5GNaQX
+         pJrEqwzYOj1YlX2q6Qtq/PvNkVHeInS+he8TghR0hGXw7aU1vyiods0182pQ2jb21VvS
+         LBvNYxlYS9+/ZPzVohY2y7DKcvwwqY4wNG9P1laWjoSPLZoA4UnKGQwxZy9uxGzC36eX
+         TRVA==
+X-Gm-Message-State: AB4q+uG7AygVhkegr6On0P2yLL9CbOnAOxuio///w9nJwsysiIMcUki8
+	6ij/lKmts1U7rysaryxwlaG1N4ZOL5f2/Ysu97wwt/aANqiLWFoyq3mA1W7ffLf9O7o=
+X-Gm-Gg: AZFdTZfIasv8ir5EJJdDm6XP/ne0Z9EyaPf+aA9BuLZ0zqVTDSvBzKOGIGCFgGqJ70F
+	8wV8gy2nmLcAXIFOiEiNUMrulA9dSdahg7mb40re+TVnMM7QbQ6pC1We7xn8cUAzvJ96XktMQQU
+	JGFQeLSz9uRzmMehwFEmLE41t8rUO7a8HWrT2whjg8xaNNcyQtJvJHCc7MOTU1waOPgv/gJkm/g
+	sf/YiSLyYEnrPegPgKde4HbBllY6UtBlaKun6Kp10ayHZWmlHdPHAUfRmCeDm6Br/iSMUvj2kZi
+	Z0CELSIITpmLRVhvYxyA95F2gub3aj4/jaqL20a1LfcUZsA7ZPG36GU5n3sZYFlLNOXjoeFPJDl
+	anX7JV/9EYpmS43ZjjXyWpeBsWBIF/ftLXogVBOiXUA1CGLu1+nEdSntyCLuPxKHNnmrxryMurE
+	VdVrav40/fNeIJcVpVY648QawhcoJZLuD1CX/+BeVnJOsv0UzHT8ePe+k243f44A380++hvEnbu
+	G6PkAhEhKzC4zf/6XZUoHiOGaMzTpA7bovs0m9aEWGaCZ5FX/9KVEKJ6cK4I5GOGoMoL6YQoR6F
+	Rt8PFFYJxfHjXqYQoedJOdNmpK5P/4QnWL1pcxQNEq0oU5AJPLpavELfHru98etwIzw6Y7DPWE5
+	6G9eTGHQ9Nd0ADRtITF5S0X4L5GHgD/acaz30Iuv7PLIPlo7qY8hD9nuL0ouLQrUjJ0imxAic2h
+	XekOZoss0=
+X-Received: by 2002:a05:600c:8b71:b0:4bd:c099:7cba with SMTP id 5b1f17b1804b1-4bdcf8dca05mr28552655e9.31.1797935903789;
+        Tue, 22 Dec 2026 02:38:23 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34aec5sm8220576a12.22.2026.12.22.02.38.20
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 02:38:22 -0800 (PST)
+Message-ID: <96c06627-c15f-4b0c-b90f-3b33c27ec059@clyso.com>
+Date: Tue, 22 Dec 2026 11:38:18 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,27 +92,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 30/64] ceph: don't add caps to sessions whose caps were
+ removed
+To: Max Kellermann <max.kellermann@ionos.com>, idryomov@gmail.com,
+ amarkuze@redhat.com, ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+References: <20261221075220.308494-1-max.kellermann@ionos.com>
+ <20261221075220.308494-31-max.kellermann@ionos.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261221075220.308494-31-max.kellermann@ionos.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 22/12/2026 at 18:01:59 +08, Fang Xieyan <fangxy@xiaopeng.com> wrote:
+Hi Max
 
-> The NANDECCESx registers hold four 8-bit status fields each, one per
-> ECC step.  The number of registers examined (nvtnand->eccstatus) comes
-> from chip->ecc.steps, so a 2 KiB page with 1024-byte sectors gives
-> steps =3D 2 and a single register.  The spare status fields of the
-> register do not correspond to configured ECC steps.  However, the loop
-> examines all four fields unconditionally.
+On Mon, Dec 21, 2026 at 08:51:35AM +0100, Max Kellermann wrote:
+ > +	replaced = !ceph_mdsc_session_registered(mdsc, tsession);
+[...]
+ > +	/* unregistered: try its replacement */
+ > +	if (replaced)
+ > +		goto open_target;
 
-Same, this is fiction in your LLM's weights. The controller is
-configured with the number of steps. Unused fields should be 0.
+In handle_cap_export(), retrying with the replacement session leaves
+the inode with a cap that the target MDS doesn't have.  The cap id in
+the EXPORT belongs to the old session; when the MDS evicted that
+session, it dropped the cap with it.  The placeholder is then the auth
+cap, the dirty caps are flushed through it, and
+Locker::handle_client_caps() on the MDS drops a flush for which it finds
+no cap without sending an ack.
 
-Since there is no problem in the logic I won't take it as-is. However,
-there is a small performance improvement, so please change the commit
-log to only mention this very specific case (2kiB page with 1k steps)
-and the small improvement that it brings. BTW this is a very unusual
-setup. It is not impossible but unlikely.
+I reproduced it with test hooks: a file with dirty Fw is exported from
+mds2 to mds0, the IMPORT from mds0 is dropped, and handle_cap_export()
+is held for 15 s after it opened the target session, while mds0 evicts
+the client.  v6 then takes the "replaced" branch and adds the
+placeholder to the new session.  syncfs() never returns:
 
-Thanks,
-Miqu=C3=A8l
+   still waiting for cap flushes through 3:
+     30000000001.fffffffffffffffe Fw tid=3 last_ack=2 wake=1
+
+The bug the patch fixes is real: in the same window the base kernel
+hits a KASAN use-after-free in __cap_is_valid(), followed by a soft
+lockup.
+
+I removed the "replaced" branch, so that this case is handled like the
+rejected one (target = -1).  With that, syncfs() fails with EIO in the
+same test instead of hanging, and umount returns at once.  The tests
+for a refused placeholder, a failed placeholder allocation, a forced
+umount during an EXPORT and an MDS failover give the same results as
+with v6.
+
+Thanks
+- Xiubo
