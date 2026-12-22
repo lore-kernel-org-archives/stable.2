@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962399;
-	b=tIfwylVC2T0HbcX+1UrJFQ8JvrgPvP60W34Kjo5sbPZ6ptYpHVqFhCZr8eJg6KzO2QG0
-	 9P1tlRfPvQuGyfUiATPVFAhLDxT0tNYjOKsAnQUh8ZZjsbmei4whYv1nUYNcHJo2nF7PZ
-	 J6IXHrF8pWHrbfXn481xBONHWWUYyhaWC+6t/JnaZHwKjlAtOrx+BwW/jRkqzTgXstii9
-	 i3IEQcKlM8D/KrrCT4bu6sZGYJDlbDxyFDVQoHTFxrbywQMlgaQ6roxaGKTqhytBYWUCn
-	 yWxPF8S8wJYmLPfP7HXHKD9EbSdIJK+U0Egv/EYUMC+KSqxSMTwO60lboG+EHoW0VJA==
+	t=1797962395;
+	b=OqUtWMMCBHtK7a5VBRvbzxAcUWoVq6y1iYReVRHMCP5PJajVv71gUzjFH2uP1b8+OO4x
+	 KupWiIYZHb0m+SbSrVVYmoXQ+uP/PP5q4Wmpl17jfAhPeZp2FN6CBQpsT8Gbmdm8+dCuy
+	 QXPjnrKYvhMOMFoO1iAPYEXHeFU6TXX7d1Aa7OVAbgvII24y3CRcbYhwIrWOIJLhnkjLK
+	 4RyvEKPaYacLVSTGx+pwns3OqnSzH8+Kc9V03pajT/5CeZtnkzfBkR+FxPfyVIQgxb+xf
+	 RXbg3JP1sey4pRmcX7vKKzfncPlxxTV1aDUE4yrs/BPQe/BA2N704Drn3Elir8KKeTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962399;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797962395;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=419Dgs11Wb1yxCZl2XkYnK2mbR4SpoBlGRNcEPN1mLk=;
-	b=d7MggvxKSUw9dQ5xRk6Ihf9RLbKsaTjEwRZew0Qp52Zj1nk1LduJyvotD+vTahGzyXWw
-	 ninQ+be+kR7kaZO4Z9lnrpxec82mshYoxQM61DvKc8pzp6b1Izif2mIzVQ/JuK2UGZOFN
-	 Lq5kjBYYPOFYhkxTQupKfVb7nViu9fIJo1CzND7QLZ8q8eX8ybEYGjGO859tQAmFtIMiY
-	 dTyS276Fr4Ps7TZ49XyPYeF4lBJu+JnQU8g7SRWWubCtpsNHuQV44iErvxnp69Utjw12D
-	 0xSOzBCGvA/OI8vGj+SHjpxBy03TDOXGsUgGLbyQjKz50R24wW5TEO2G3R9SRxgdsbA==
+	bh=v/5VkNox4rw7JbqyUbj4INi/RlKJpiIBHayLB6yot7o=;
+	b=j7fLhEt6kSjMugQxCWHvOy2NRBTNEY2JYGMJD3AZ1KhsYdSbj8rprc8gHYpw2ysPGZou
+	 kIUDcQMrN7dscB1tY9wcS9rQbsZROlFZmVJKhnaAU2uAbU4DrCGztNzNj7T1R5DhVg3Yz
+	 1HR/munRtmcipjsTuPS+QybH4ICZE4S8pB21HdK7SxQ89JB2I0z9crxN1YamsMHkmMZBY
+	 jMrV89wMdV4UXwAMIdkZ7ZnYS75XDTpGpJ1B2ci3QGPCbJNm44Jw9cePeI+vCJyRm5wdU
+	 TQgR6RX3UX3ufGf082B9169TZKysfwid3z5+GOIDBGSZJGEWZwchM0rRRLnz23kZzCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aCp/P/Z7";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JR8uY1hS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99035606A337
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 17:59:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17368606A31A;
+	Tue, 22 Dec 2026 17:59:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCp/P/Z7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7D8D1F000DA;
-	Tue, 22 Dec 2026 17:59:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JR8uY1hS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BECB1F000DB;
+	Tue, 22 Dec 2026 17:59:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797962399;
-	bh=419Dgs11Wb1yxCZl2XkYnK2mbR4SpoBlGRNcEPN1mLk=;
+	s=k20260515; t=1797962394;
+	bh=v/5VkNox4rw7JbqyUbj4INi/RlKJpiIBHayLB6yot7o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aCp/P/Z7FZ/1fjiH/JHRioFuPqvstOzDjdOdOrgZMKmVCR5aKpYGbRKEP6+Xybxyq
-	 I3eFCGY7m1zQTH0JiXBVca69oi7zcc+1tHt8WoxxZx3+7U8VqqoaAXu67QRqYA9wht
-	 cooWtIj+9Luy82Bv4D6DoDHt2uSdOZhYkGe9AwM2woSQ/+9nqADPd5rmWCz2Rkis4u
-	 XFACgfxfabHnzBmkZDvTOgm8TVzko+7I4Mkn7GRF29lS5DsFcIZLaNIrXHqxMj0oIH
-	 rvJgjmT5XkMjaBazfbpuuwbJRh+6NnaTORPrcay+rXJwpbQKfXeoNoG/1BJ266NzlN
-	 wY794aKI25tXQ==
+	b=JR8uY1hSqlg0c2yGT7A1pfD9VfsEBIEfyQarFQTIEwKLHLhFfMZRquLO6DpA/yPmI
+	 Fg+AKTaIj6iqjpyBK9IHeN2ReiztJ14Ad9+zVmPA6kzIHUpB5px5v6jwvgJp7u10fJ
+	 d1wNadDcf4eabbFnnXs/ujOPjfTGUjdrC5p8JqtwCZLSMYIuRBjBAmI+6YBDSo/6Cy
+	 w6SMUNHR0KeHHzP/gyDBE96cyIq7+cp/dzHu3RCdq9j1un7STPFNGWa1NNH738BWlh
+	 E3DG0YhIN2pfQRWSstl74MIog6rbLDJ3QGWXUzdGJ9O+OAkq6V8oMlyKK82tK4xF/M
+	 RLp2a/P7DcetA==
 From: Sasha Levin <sashal@kernel.org>
-To: KernelCI bot <bot@kernelci.org>,
-	kernelci-results@groups.io
-Cc: Sasha Levin <sashal@kernel.org>,
+To: Nikolai Dokutovich <ndokutovich@gmail.com>,
 	stable@vger.kernel.org
-Subject: Re: [REGRESSION] stable-rc/linux-6.1.y: (build)/tmp/kci/linux/fs/smb/client/cifsglob.h:2149:34: error: incompatibl...
-Date: Tue, 22 Dec 2026 12:59:44 -0500
-Message-ID: <2026-12-22-1-daily-reply-0007@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+	netdev@vger.kernel.org,
+	regressions@lists.linux.dev,
+	Daniel Suchy <danny@danysek.cz>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: Re: [PATCH 6.18.y] net: always set reason in sk_filter_trim_cap()
+Date: Tue, 22 Dec 2026 12:59:38 -0500
+Message-ID: <2026-12-22-1-daily-reply-0001@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179786874427.584960.18145911521546784231@kernelci.org>
-References: <179786874427.584960.18145911521546784231@kernelci.org>
+In-Reply-To: <20261220144814.1154-1-ndokutovich@gmail.com>
+References: <20261220144814.1154-1-ndokutovich@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,20 +65,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 03:59:04PM +0000, KernelCI bot wrote:
-> /tmp/kci/linux/fs/smb/client/cifsglob.h:2149:34: error: incompatible integer to pointer conversion passing 'unsigned long' to parameter of type 'const void *' [-Wint-conversion]
->  2149 |                 sg_set_page(sg++, virt_to_page(addr), buflen, off);
+On Sun, Dec 20, 2026 at 02:48:14PM +0000, Nikolai Dokutovich wrote:
+> [ 6.18.69 backported c78bcbd51976 as aef506d0978d ("net: change
+>   sk_filter_reason() to return the reason by value") without this
+>   prerequisite.  sk_filter_reason() then returns an uninitialized
+>   drop_reason on success; sock_queue_rcv_skb_reason() can drop accepted
+>   packets, breaking RAW ICMP/ICMPv6 receive.
 
-This comes from a9ff6961601d ("ARM: mm: Make virt_to_pfn() a static
-inline"), which was queued for 6.1 only as a dependency of 188f388188bb
-("ARM: 9534/1: mm: update fixmap PMD in LPAE physical address switch
-code"). Upstream converted the callers first, here 605a97e8398a ("cifs:
-Pass a pointer to virt_to_page() in cifsglob"), and 6.1 has none of
-those conversions.
+Queued for 6.18, thanks.
 
-I dropped both from the 6.1 queue, along with 7e8edf55cf72 ("ARM:
-keystone: Replace platform SMP with PSCI"), the other dependency of the
-fixmap patch.
+c78bcbd51976 ("net: change sk_filter_reason() to return the reason by
+value") is queued for 6.18 again, and this patch now goes in ahead of it.
 
 -- 
 Thanks,
