@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.164
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938694;
-	b=xoLHtugSKTz7XDyH9SRH831jEse9JK9uI3MNGOvxB4lvpD9aNP75vheBopgro1Lt+n07
-	 zM2sDaO63wmlJt4jdU1tzFrZx/RdBoUo4v0WBrSSnW8Eeg0/BT3JfQN7Ud0ftBlUz85PG
-	 ADF1y6ICh4qiBuVNoXjYN66KBPQE6TiB6T0P49GA9111KSbgpZDdFNysSYXYVTuL14JS8
-	 7KEQPrtTdJ9NoMcUeLShZdgHkB5H+pjNNeLu3So9J7dLbFxDrKmlx0x5It72VGibx/sEz
-	 g6teEIXTVqL6QoKMedviBb3nYh5p20Nxv6V4EzIKaf+1b5Qmh/1zJw5OQwx8wggbW/w==
+	t=1797938707;
+	b=stbBayJEWty4g0nzIrwOK4OysJDIy2VckEahXsMV1TbtyIaeVYLB6dY5YCPOC3BEV/g6
+	 kHuJUMIjjs6DDRujo3apsHDkflTXvGAtXuE7uKS7OxIHYzXz0m760a33nWt99hHpHWjOn
+	 chCb3NFrls089Q6A+e3Kc2wbnxajZVRES1iiS1DDPGEthCayRcEqkVUgLxK5PhGE3tKef
+	 0uBlVy8ymD83fVZbn5x7yXRS/632/VaPdrqtVI6y8F6YxJZjPTX7OTYnSG0wLlDm1xYqW
+	 NqflRfhXqZz8cNeQuM2bHolXdaKMryQ+bHxQ+537ReFvZUaVu8694N+dkqkj5VukXaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938694;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=yn1bZa4p7Y/Ap73GIW8hXnNKE7aMLZtJAtRb7RSxaZs=;
-	b=O9lL9tQAmej6bYvoVtLkSkvYaYxWHXJ4sMyw97A5MISeErwyW7twMC1Nk2Sf6rH/Csw5
-	 2G1GVYTe62vL4GrxMtSchM1J2+BtK2JtLWNl2WCbv9Uyu/jrmrJ1of9H47ozURo/tNlZP
-	 zFIcBWJEUZep11Sh+6RjR5Sz5bMY4nr7/U2ydizLdFf+kNBgsuWhKtqFlQH/1rqLATgSp
-	 DKKd2ZmA9TRYkHAEiz1G1LAJs92cZyQ9YO2zY94Bbox+KKT5MmuIeT8/8PdQeASfChwfQ
-	 HehtdxuyKEyTFm3ta7Q9Jn/WaWTZDqYdYzdZNjTILMhK0GUADUECoPhYt5kNRMeHnwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797938707;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=iFPKvD0bH8QqMMXwpBNmVLbCio3T2gn9bWDEM+7ZPEE=;
+	b=DXaVrPCR0hJC/w7Mjx2IMmB1pYeaHdUG301iaPiQzc1hZ6iErj7UrID20nR/HIkW60iu
+	 lmvKe2hYBP/Ecf75eJ/p8VdKnOGN7QSA77RP3nCOtHpqfWQ9pisJwbIcx9jFa23wW+2uM
+	 B62gt9aTojZxW9O70FzptO9MikOLQegBkGKSr2ras/AA1Eaylv6NdVKhkPvsllwWeGxJP
+	 1+wDy09sNpjAASxMOQ9HGYj+4BHY1tjC/EvV5hk3seQdCwI6o7DKJstqQ3v7yx0Cc+Qsz
+	 XeFrKaMvAbQ9zpVGdyLwGWmkWsmwJ4VlEcIqiqXVwUOzsDTNpKplqg4ImNpFtLMCWRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Dos2/qV+";
-	arc=none smtp.remote-ip=91.218.175.164
-Received: from mta0.migadu.com (out-164.mta0.migadu.com [91.218.175.164])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DaC+UBU3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB6F606A333
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 11:24:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFB6F606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E585D606A33E;
+	Tue, 22 Dec 2026 11:25:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Dos2/qV+
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=PWN/X2XIdk/jz15wU3mcCst4lH7W11eB9MxdQh33UY8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797938690; v=1; x=1798543490;
- b=Dos2/qV+YL7TIfbEfpibCel1AjFSlV2Dlsu2YEtRnCspx/JTsSG3vvSUhZVMVlO/ZeOPUY/8
- 9iPBnSbFAKIP5ReMCHG4FUpKsy2QpfWnXkOTgiGg9ytZ0jfLaN9cGrGVvTbjniWYSbD1q7hfGHU
- prACCEpsYXyMMY6NO23w/unA=
-X-Envelope-To: stable@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 8b7a4c4198ee87aa;
-	Tue, 22 Dec 2026 11:24:50 +0000
-X-Mizu-Trace-ID: 8b7a4c4198ee87aa
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <ff052e03-ef89-48d1-8f24-3bf62618c5ae@linux.dev>
-Date: Tue, 22 Dec 2026 11:24:48 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DaC+UBU3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B9ED1F000DA;
+	Tue, 22 Dec 2026 11:25:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797938706;
+	bh=iFPKvD0bH8QqMMXwpBNmVLbCio3T2gn9bWDEM+7ZPEE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=DaC+UBU3ebMDmtLxFshzjw9uW0WfHVXiVxYdXcuLQyN+fxntWDU/me9NNb2POtIRy
+	 N4g7WvnEEg9qhUcyt5+6CQ35gQnMmjPDnMjGl+7dz5JCkbQG1kEKKuKPHvnGUZI6gX
+	 oYQj2J+64610wD5I62UB5GU6Si77gSe/3Txo5ngietIfbYmIl3BWBH0V+wUjh89DAQ
+	 bBUkGVqUlVimAOrJHBGXaDVheGI36D1IIW0ArEj/aWmNDMEyKsCIT+6RYsUyk5S8WU
+	 1xtq+ZWTep7owfKe+Zgd2I0OSn1tZBojDe+Hai+8gGLtuVWuPcUtu2uo3VBFBUNsyQ
+	 rXGoywLasNGEg==
+Date: Tue, 22 Dec 2026 11:24:58 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Yuansheng Yang <0xbeac@gmail.com>
+Cc: Paul Cercueil <paul@crapouillou.net>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, linux-mips@vger.kernel.org,
+ linux-iio@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] iio: adc: ingenic: request IRQ with IRQF_NO_AUTOEN
+ after setup
+Message-ID: <20261222112458.0fc8ec5c@jic23-hlaptop>
+In-Reply-To: <20261221161034.557248-1-0xbeac@gmail.com>
+References: <20261221161034.557248-1-0xbeac@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,79 +62,129 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] scsi: libsas: Bound the host name copy in manufacturer
- information
-To: Xincheng Wang <26031212453@stu.xidian.edu.cn>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: Jason Yan <yanaijie@huawei.com>, linux-scsi@vger.kernel.org,
- stable@vger.kernel.org, linux-kernel@vger.kernel.org,
- Bin Yu <byu@xidian.edu.cn>, Shuo Qin <23159100078@stu.xidian.edu.cn>
-References: <20261222023136.22692-1-26031212453@stu.xidian.edu.cn>
-Content-Language: en-US
-From: John Garry <john.garry@linux.dev>
-In-Reply-To: <20261222023136.22692-1-26031212453@stu.xidian.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On 12/22/26 02:31, Xincheng Wang wrote:
-> The SMP REPORT MANUFACTURER INFORMATION response copies eight bytes
-> from the SCSI host template name. If the name is shorter than the
-> vendor ID field, memcpy() can read past the end of the string, as
-> reported by KASAN.
+On Tue, 22 Dec 2026 00:10:34 +0800
+Yuansheng Yang <0xbeac@gmail.com> wrote:
+
+> ingenic_adc_probe() calls devm_request_irq() before mapping MMIO
+> registers, putting the hardware in a passive state, or enabling the
+> IIO buffer. If an interrupt arrives during probe before
+> devm_platform_ioremap_resource(), ingenic_adc_irq() accesses an
+> unmapped adc->base; if it fires before buffer enable, it dereferences
+> a NULL iio_dev->active_scan_mask:
 > 
-> Use memcpy_and_pad() with ASCII space (' ') padding so only the
-> available bytes of shost->hostt->name are read and any remaining bytes
-> in the left-aligned ASCII VENDOR IDENTIFICATION field are space-padded
-> per the SAS/SPL specification.
-
-It would be nice to add a reference for this in the spec.
-
-The change looks ok, apart from that.
-
-Thanks
-
+>   KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+>   ingenic_adc_irq
+>   __handle_irq_event_percpu
 > 
-> Found while testing with syzkaller in QEMU. Compile-tested on x86-64
-> with W=1 (no physical hardware).
+> Save the IRQ number in struct ingenic_adc, request it with
+> IRQF_NO_AUTOEN after hardware initialization and IIO device setup, and
+> enable/disable it in ingenic_adc_buffer_enable() and
+> ingenic_adc_buffer_disable().
 > 
-> Fixes: b98e66fa0b68 ("[SCSI] libsas: add host SMP processing")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+> Fixes: b96952f498db ("IIO: Ingenic JZ47xx: Add touchscreen mode.")
+> Cc: stable@vger.kernel.org # v5.13+
+> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+
+Generally where we can block the irq at the source end we try to do that
+rather than relying on the somewhat variable results of enable_irq / disable_irq
+at the sink end. For example you can see any left over interrupts when you
+reeenble which gives you spurious data.
+For an internal interrupt like this, I don't care about
+spurious interrupts, they aren't something that can happen, so the question
+becomes races with disabling.
+
+Moving the irq registration later has dealt with most of the problems here.
+The exception is the use of the active_scan_mask and potential paths where
+the irq is in flight when we are tearing down buffered capture.
+Nice way to handle that is if we actually have a check in the interrupt
+handler for the irq source having fired, but there isn't one of those here.
+So we'd need a flag to indicate it is enabled.  Given the irq is all we care
+about here is the buffer related stuff, check iio_buffer_enabled() in
+the irq handler.
+
+The device clocks etc are stopped in predisable so I'm not sure if an irq
+hitting just after the clock is turned off, but before the buffer is disabled
+will cause problems.  That might want a call synchronize_irq() after the
+interrupt source is disabled, but before the clocks are.  If you can find
+a datasheet that answers the question of whether registers can be read
+with clocks off that would let us know if that bit is necessary.
+
+Having said that I just checked the ordering of the update that drives
+iio_buffer_enabled() going to false and seems we might have a very
+narrow race though the synchronize irq would make that even harder to hit.
+I'll look at some more general improvements in this area in the near future.
+
+Starting point being to not allocate the scan mask on demand but instead
+copy the new mask in. That should cut off many of the null pointer problems
+in this area though drivers would possibly have to be careful that they might
+see torn values none the less.  The corner where that will cause a problem
+bigger than bad data is very very small..  Anyhow, I'll address that in
+a future patch set.
+
+Jonathan
+
+
 > ---
-> Changes in v3:
-> - Space-pad unused bytes in the VENDOR IDENTIFICATION field with ' '
->    using memcpy_and_pad() per the SAS/SPL specification, as pointed out
->    by Martin K. Petersen. Dropped John Garry's Reviewed-by tag due to
->    the change.
+>  drivers/iio/adc/ingenic-adc.c | 18 +++++++++++-------
+>  1 file changed, 11 insertions(+), 7 deletions(-)
 > 
-> Changes in v2:
-> - Use memcpy() with min(strlen(...), SAS_EXPANDER_VENDOR_ID_LEN)
->    instead of memcpy_and_pad(..., 0), as suggested by John Garry.
-> 
-> v2: https://lore.kernel.org/linux-scsi/179764674802.5948.15185438668387031531@stu.xidian.edu.cn/
-> v1: https://lore.kernel.org/linux-scsi/179758374445.5948.6748716032853142323@stu.xidian.edu.cn/
-> 
->   drivers/scsi/libsas/sas_host_smp.c | 5 +++--
->   1 file changed, 3 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/scsi/libsas/sas_host_smp.c b/drivers/scsi/libsas/sas_host_smp.c
-> index 2ecb85356..e71c5b633 100644
-> --- a/drivers/scsi/libsas/sas_host_smp.c
-> +++ b/drivers/scsi/libsas/sas_host_smp.c
-> @@ -267,8 +267,9 @@ void sas_smp_host_handler(struct bsg_job *job, struct Scsi_Host *shost)
->   
->   	case SMP_REPORT_MANUF_INFO:
->   		resp_data[2] = SMP_RESP_FUNC_ACC;
-> -		memcpy(resp_data + 12, shost->hostt->name,
-> -		       SAS_EXPANDER_VENDOR_ID_LEN);
-> +		memcpy_and_pad(resp_data + 12, SAS_EXPANDER_VENDOR_ID_LEN,
-> +			       shost->hostt->name, strlen(shost->hostt->name),
-> +			       ' ');
->   		memcpy(resp_data + 20, "libsas virt phy",
->   		       SAS_EXPANDER_PRODUCT_ID_LEN);
->   		reslen = 64;
+> diff --git a/drivers/iio/adc/ingenic-adc.c b/drivers/iio/adc/ingenic-adc.c
+> --- a/drivers/iio/adc/ingenic-adc.c
+> +++ b/drivers/iio/adc/ingenic-adc.c
+> @@ -109,6 +109,7 @@ struct ingenic_adc {
+>  	struct mutex lock;
+>  	struct mutex aux_lock;
+>  	const struct ingenic_adc_soc_data *soc_data;
+> +	int irq;
+>  	bool low_vref_mode;
+>  };
+>  
+> @@ -770,6 +771,7 @@ static int ingenic_adc_buffer_enable(str
+>  	ingenic_adc_set_adcmd(iio_dev, iio_dev->active_scan_mask[0]);
+>  
+>  	ingenic_adc_enable(adc, 2, true);
+> +	enable_irq(adc->irq);
+>  
+>  	return 0;
+>  }
+> @@ -778,6 +780,7 @@ static int ingenic_adc_buffer_disable(st
+>  {
+>  	struct ingenic_adc *adc = iio_priv(iio_dev);
+>  
+> +	disable_irq(adc->irq);
+>  	ingenic_adc_enable(adc, 2, false);
+>  
+>  	ingenic_adc_set_config(adc, JZ_ADC_REG_CFG_CMD_SEL, 0);
+> @@ -842,13 +845,7 @@ static int ingenic_adc_probe(struct plat
+>  	irq = platform_get_irq(pdev, 0);
+>  	if (irq < 0)
+>  		return irq;
+> -
+> -	ret = devm_request_irq(dev, irq, ingenic_adc_irq, 0,
+> -			       dev_name(dev), iio_dev);
+> -	if (ret < 0) {
+> -		dev_err(dev, "Failed to request irq: %d\n", ret);
+> -		return ret;
+> -	}
+> +	adc->irq = irq;
+>  
+>  	adc->base = devm_platform_ioremap_resource(pdev, 0);
+>  	if (IS_ERR(adc->base))
+> @@ -896,6 +893,13 @@ static int ingenic_adc_probe(struct plat
+>  	iio_dev->num_channels = soc_data->num_channels;
+>  	iio_dev->info = &ingenic_adc_info;
+>  
+> +	ret = devm_request_irq(dev, adc->irq, ingenic_adc_irq, IRQF_NO_AUTOEN,
+> +			       dev_name(dev), iio_dev);
+> +	if (ret < 0) {
+> +		dev_err(dev, "Failed to request irq: %d\n", ret);
+> +		return ret;
+> +	}
+> +
+>  	ret = devm_iio_device_register(dev, iio_dev);
+>  	if (ret)
+>  		dev_err(dev, "Unable to register IIO device\n");
 
