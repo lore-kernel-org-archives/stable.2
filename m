@@ -1,85 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945846;
-	b=bUz3rBE6Yt4f756H6UhO6F3K+4OUtdW3wmnA8anwTe2Tp2K3Xl3KnnAkjWbHx6EDqdE+
-	 2Z4KUsClrfIQcqJL4X+azaWKKbe2Flu3/YNgiqMlRrUQWHhg2hzj4hu3Hc3CYy88S+ECj
-	 JaKNj5Y5l2GIn9lT1FwA4nmOgxrCCUWt239hXUYYJuFSbhfhTBk7pwAyofEuzCNEI1IsN
-	 S+rmttjajOkCKV5PCuDedwDRedVGlhfUtbqT67bD5FsxLX1+cgj9wG4f1gjWpSycBw4wS
-	 STHnnOgqTguRIX2dCQCb2WDaA0bkFhI6NDTYqOv9P45gMDyYKa5AbTNBPUme/PibO5g==
+	t=1797946058;
+	b=HVSnkWnXHQGFsykXJpJyJyYXjJ0TWv6xvAdnkZoZ5d+Ai8vWkOAlXtAZn852hN7S7DHR
+	 djt5PShiH+If+lajT/rqKaPxsaopeHRFzUAjRzNAZ8yRaoqVjcN8QYX+6BeNaA0pGZPNi
+	 Lp6H7K//pmVScbGSNEn26JT79Y8T63TSXxI/5aAB32bEwQmf9Dy5gI8yEIMDsb8WPRu5W
+	 9OhBU32QSq/kzRL1SKNCMWbhe869qK0fOk77zamVvRSJo+RbqAd0sJ660t7ra5jXLq4If
+	 eOvjKZO4WCR9WlX/1hO9dUy88rYNI3AZiRSZAIXraJtPfZrXueugSxXuUvgzu1BNwlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945846;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=QoJ1j4E6cf8SAChMDqHd+e5BX+1bZ+87XjDBhysaTP4=;
-	b=WtK/msuzs+mKfCLABzgZAkAwU2VUx59n2fkmw3EqZr8sstzEOdz+pWbCcJcksGESdoE6
-	 UTWpueGp/yQElOPAP6jRCr61ndNccB55Y+MjSv0+KpHf91/Gyn5FbQD3aqRPR7HA6zZVX
-	 YVkePfkEBqG/WkvrfHwaCH3DW9YL4bHN5vkYH3An3UzOeVALMdHHvHoKUXlrBayhUPaCP
-	 1F1ELCzJjR3ozmJ8haxPlIFc+XSLR15cCAYiVTOeCXc7B2lUcgSKVRZxYLFf90nmwU5y9
-	 oD4BYrfJ94/rCyyV8OC8vnWQyP4ih8c8Tux38Pt12LOcKcj96+mwT8ps7vGutksyN+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946058;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=n6Hug8W1Vw5uYLntJ5S9c2tXFyhMmSg8cc1cyP2h2ZI=;
+	b=BbNsl96gWrVemHQwDdIZqxAJ3g8oLiQj/Tnf2cg+K4xQlgAYFyAxNU5SBTPPMg3omwkh
+	 pSVm+qSk2kdE4sML6Fd4ksmlDPuFy8mv3IenEfUmtxQsgubHSx2y9UERHJYDKA7EzvwgI
+	 /U3aLxvQWRSACDVXf3mhvZWyZZaFc6DmFomQOQfX3jeqNpN8NH4Q41/K8lmeT0w+k0FDE
+	 SX1onFjBlWgFN3OEgydGuTntBbvKbUNX03O5sPVE6eFQykvp+1PYW0o/2ZtSpeEdSk8Ug
+	 799Uy/8tBoV6fcmlg6cOhZngR7g5yw3G12y1MWg+mmdly9pEU5BOI4Iu494kMUsKvNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.de;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=KytkL2M5;
-	arc=none smtp.remote-ip=44.246.68.102
-Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwHi5MAH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA6A7606A336
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 13:24:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA6A7606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D13606A31A;
+	Tue, 22 Dec 2026 13:27:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=KytkL2M5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1797945845; x=1829481845;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=QoJ1j4E6cf8SAChMDqHd+e5BX+1bZ+87XjDBhysaTP4=;
-  b=KytkL2M5EhY3K3IGc69xXLILO3TxqU6TWaG7fXg+wdVFq0goNmb0omjm
-   eHo37t7SFXrAChOzjjqeaZz8ONdlg4hcveF6ZBPl2evjyVeDCYPOEZH/D
-   mx+G5Mow2wIaApVW7OuwxwrZBIpHD2h9duv3RdwZKvoAsqUdrBhPpQRJ/
-   Z7pC4083I4lrBkSkrp6v1CBYwg4vBiBKSisuQjo9cMeIjSvOb/VRYnJHy
-   45WM940rpuvaAEN1J2/CcZIchSjEHjQYWz7RIBIbSU+gx5HpNc8CgVNSm
-   zgLWAT5jNDkZQLGbklkAovYFuxidrxZeKQqEdEwSuFb00CqK/Rj4n8Z4x
-   w==;
-X-CSE-ConnectionGUID: uluvQ95/SwO7alUO+hUcaQ==
-X-CSE-MsgGUID: EtuyAeprSl2p7si+Jv2ePg==
-X-IronPort-AV: E=Sophos;i="6.29,119,1794873600"; 
-   d="scan'208";a="37598689"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 13:24:03 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:3317]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.62.218:2525] with esmtp (Farcaster)
- id 048f66e4-4bc5-41d3-a5c8-a51b2cd1cdf5; Tue, 22 Dec 2026 13:24:03 +0000 (UTC)
-X-Farcaster-Flow-ID: 048f66e4-4bc5-41d3-a5c8-a51b2cd1cdf5
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 22 Dec 2026 13:24:02 +0000
-Received: from dev-dsk-doebel-1a-7b355d76.us-east-1.amazon.com (10.169.119.5)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 22 Dec 2026 13:24:01 +0000
-From: Bjoern Doebel <doebel@amazon.de>
-To: <stable@vger.kernel.org>
-CC: David Hildenbrand <david@kernel.org>, Andrew Morton
-	<akpm@linux-foundation.org>, "David S . Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Chris Mason <mason@kernel.org>, Willem de Bruijn
-	<willemb@google.com>, Christoph Hellwig <hch@lst.de>, Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>, Bjoern Doebel
-	<doebel@amazon.de>
-Subject: [PATCH 6.1.y 7/7] tcp: fall back to a copy at the folio refcount limit
-Date: Tue, 22 Dec 2026 13:22:25 +0000
-Message-ID: <20261222132225.1175764-8-doebel@amazon.de>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261222132225.1175764-1-doebel@amazon.de>
-References: <20261222132225.1175764-1-doebel@amazon.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwHi5MAH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3CE11F000D9;
+	Tue, 22 Dec 2026 13:27:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797946058;
+	bh=n6Hug8W1Vw5uYLntJ5S9c2tXFyhMmSg8cc1cyP2h2ZI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=IwHi5MAHoY/i4RIgdxZ9igO37Cugf3ZQqanIRzGyPF9wG7sp+Ip3PIJv7zFKiB24U
+	 c3Ln71t+2z6aQie8JDkAH0qEMcaHarr2YK2XI6ipB1q1/QzxN42nhfSzhU935L+WLU
+	 5ZsHlEbcooxTOzEX0MSrNduCyPYaiWdE8cKWa8PnAEGuKUMGyv5ODPymgHGNQS0MFc
+	 SjqhDKq5HbfGs6Hym/iIhwlA7DQiF2ItzoivsMVXiDEBuBf1u7dE0fJGAbB1JVUnH6
+	 IfQiS95u3a2KAfqMRiqIgZGg4XTEM3w3r8RQoYeeo4xQM3I4sGdgMkV+KH4BpcaQbZ
+	 HpU6DYcOvI4TA==
+From: Christian Brauner <brauner@kernel.org>
+To: Christoph Hellwig <hch@infradead.org>
+Cc: Christian Brauner <brauner@kernel.org>,
+	linux-fsdevel@vger.kernel.org,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Jeff Layton <jlayton@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
+	David Hildenbrand <david@kernel.org>,
+	linux-rdma@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jan Kara <jack@suse.cz>,
+	fuse-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	linux-unionfs@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-mm@kvack.org,
+	Jens Axboe <axboe@kernel.dk>,
+	stable@vger.kernel.org,
+	syzbot+1f49e6ed8370198296d4@syzkaller.appspotmail.com,
+	Ahelenia =?utf-8?Q?Ziemia=C5=84ska?= <nabijaczleweli@nabijaczleweli.xyz>,
+	Kir Kolyshkin <kolyshkin@gmail.com>,
+	syzbot+002fb7b2d0bc53bf7e75@syzkaller.appspotmail.com,
+	Amir Goldstein <amir73il@gmail.com>,
+	Miklos Szeredi <miklos@szeredi.hu>
+Subject: Re: [PATCH RFC 00/83] pipe: don't sleep with the pipe locked
+Date: Tue, 22 Dec 2026 14:27:01 +0100
+Message-ID: <20261222-mundtot-schippen-besoffen-56b61d1756c6@brauner>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <ayo6Ae6-AHGdb2pY@infradead.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <ayo6Ae6-AHGdb2pY@infradead.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,83 +85,36 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1188; i=brauner@kernel.org; h=from:subject:message-id; bh=ZK9/XBK8pJVzdIQSCW5xjzDIPWNC1gbZwAbg/DWn3Bk=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrKnqmOn253tdP9xO38HFdFAIE5m9oU2cGreHmR jRXXYWjohuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayp6pgAKCRCOsFbVPuyx La8pD/0T/ya1wWdIuyPHruzWtIOKf9mynUU0KZEhziyHR2aEzhb5GvkPOoYq7tcugGxZeY+u2mX 0e6ckbqRdAVLU2V7VuYVZniPd2cw7MUicKVwSEJhL7b9dIy8ho/4R2R06LG1JKf1XRbmKQLf4Qp PiLkcsj4JhR8km4EfnBtLq1vR6DYpMze6sQ3m8PC15+Y0k4A8g117n5ua2SPS5yEJTJO25SNIMO 9ioVQ5It9nC4OcKJp+FG9ydU7BWu8ECTCXYPXvJ2LCzUxlXHge4CUG9Muj1MOcC24ojyJv+aory ZZFU9p3cky4ul9uOj0Hc6QFkANJHBROkQPNbHyXxJCrpLcriUzVoQQM7KnvR+AVTeILP4vTcOFP BAOGGpec7bwH8Cau4vIMuCjc7xRbzLrjo2yri97WDDp4RDQQKpI0BqSpyL9BsbIZqXv57p7hL0m 9alqnbVvJcT09eAT2hwoqExAFIB9foh1BFppg3VFs26pDhPWQpp9Oo6idS3/6k6y6eDvNnFtwLn WrBATJ0Jaip3+NNikZqnzfxG+LfnwB3RlvrHUZldBco3dusvT00tFuNUs6Tuqz5KujsqgGmLo2N 1HyrXmXtQgqGMhYkJvKRkG3Q2gEOuHgeA1+eu4rCx1UrwOzvmhr7K2UbpxlyKIekWHcfLsZSmML KoW2qGZeu7
+ 82ujg==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-From: Chris Mason <mason@kernel.org>
+On Tue, Dec 22, 2026 at 12:51:13AM -0800, Christoph Hellwig wrote:
+> One thing that springs to mind is that the historic reason we require
+> a ->splice_write because the pipe_lock contraints were considered a
+> blocker due to lock ordering issues with file systems locks, and this
+> series fortunately removes this.
 
-commit 165445225ae26ecacad0f43845006d4ac35f57ab upstream.
+Yes.
 
-nvme-tcp corrupts data on disk when writing a page that has reached the
-folio refcount limit.
+> So with this it might be a good time to finally make
+> iter_file_splice_write the default fallback and drop all the
+> boilerplate.
 
-TCP can't take a reference on such a page, so sendmsg(MSG_SPLICE_PAGES)
-fails with -EFAULT, even though a copy would work. nvme-tcp then gives
-up in the middle of a PDU, and the target takes the next PDUs for the
-rest of the data. Other senders, such as iscsi_tcp and libceph, drop the
-connection.
+Yes, I already started on this work. It needs care. If we just let
+iter_file_splice_write() be the default fallback then every
+->write_iter() suddently becomes splice-able. That would include a bunch
+of random devices, procfs, kernfs etc. So we need an FOP_* flag to
+opt-in to this.
 
-skb_splice_from_iter() has no socket to allocate from or wait on, so the
-fix used here is to switch to TCP's existing copy path. Zerocopy TLS
-offload still gets the error, which it needs to limit its own page
-references.
+The one remaining problem will likely be fuse_dev_splice_write(). A
+reply has to go through fuse_dev_do_write() in one go and
+iter_file_splice_write() writes it out in chunks. I really don't like
+that fuse has splice support.
 
-nvme-tcp mishandles other send errors the same way, and that needs a
-separate fix.
+But fuse_splice_write() and ovl_splice_write() do the same thing as
+their ->write_iter() so we can get rid of them as well.
 
-Found by LLM code inspection, and confirmed with LLM generated
-reproducers on an unmodified kernel. Fixed by LLM, and tested with
-the reproducers and existing kernel selftests.
-
-Fixes: 7cdb6670b716 ("net: skbuff: limit folio refcount when splicing pages into skbs")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Acked-by: Christoph Hellwig <hch@lst.de>
-Link: https://patch.msgid.link/20261211172730.32051-1-mason@kernel.org
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ Backport to 6.1.y: 6.1's tcp_sendmsg_locked() does not implement
-  MSG_SPLICE_PAGES (the flag exists and udp, tcp_bpf, espintcp and
-  siw set it, but those callers copy on this tree), so the refusal
-  surfaces as -EFAULT from tcp_build_frag() through
-  do_tcp_sendpages() in tcp_sendpage_locked(); fall back to the copy
-  path there via sock_no_sendpage_locked(), the same fallback this
-  function already uses when the device lacks scatter-gather.
-  do_tcp_sendpages() returns the error only when nothing was sent, so
-  the fallback resends the whole page. TLS never routes through
-  tcp_sendpage_locked() on 6.1 (tls_push_sg() calls
-  do_tcp_sendpages() directly), so the MSG_SENDPAGE_DECRYPTED check
-  is defensive only, kept to match upstream. ]
-Signed-off-by: Bjoern Doebel <doebel@amazon.de>
----
- net/ipv4/tcp.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 5f7d8c6f3b1ec..0262056d32505 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -1149,12 +1149,19 @@ EXPORT_SYMBOL_GPL(do_tcp_sendpages);
- int tcp_sendpage_locked(struct sock *sk, struct page *page, int offset,
- 			size_t size, int flags)
- {
-+	int ret;
-+
- 	if (!(sk->sk_route_caps & NETIF_F_SG))
- 		return sock_no_sendpage_locked(sk, page, offset, size, flags);
- 
- 	tcp_rate_check_app_limited(sk);  /* is sending application-limited? */
- 
--	return do_tcp_sendpages(sk, page, offset, size, flags);
-+	ret = do_tcp_sendpages(sk, page, offset, size, flags);
-+	/* TLS offload needs the error to limit its own page references. */
-+	if (ret == -EFAULT && !(flags & MSG_SENDPAGE_DECRYPTED))
-+		return sock_no_sendpage_locked(sk, page, offset, size, flags);
-+
-+	return ret;
- }
- EXPORT_SYMBOL_GPL(tcp_sendpage_locked);
- 
--- 
-2.50.1
-
+I deliberately didn't do it on top of this series right away (length and
+all).
