@@ -1,71 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.16.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797907206;
-	b=DdyOQy0gERYDK+P6wxnluJUR46Qj16F6XN527Dje+58Z4zK1sGRW8q6EioQIsE4AYm3w
-	 KUGFMeQR3jEeBTJqfqOOWue41YomdMpSWc38A4dbLa0wF83fiHJ9cH6sdHfcLxhn2APoZ
-	 z5jEt2xUivB3ibPUax2iAwgZwMI69/z+abbmITCcN98kK34GqAqDXzm640KRs6K8ISpKw
-	 FRYq9FBU60QwyBDM7mokD2EBN2u1+T+dMB5FuS0j2jBb+wOKEHhcO9FROGZMIAjtiV0rM
-	 5+23XlBvKADF6QQd7md76FmbT4PfU+YQA0sQ0YwK/hcgwmuZArVVigkMUAWKFnxowZw==
+	t=1797907208;
+	b=MRDrCkO+fgIgVPapx6uVyoQgfA9rqkV9n6BNGVuyNs0Bstqby1CP2I9mOTOqLOZO7Dae
+	 IqUqdCz69zDjzwd+5Irm2Kk2vqi47zaeV6lBBFQqAToA6jm89JwpjqVHIOa9wxocmUwAj
+	 tKg60dTYXlUiczmoPCnSi5Kk8cKxBfid1Hq16ZHPLccVDrdmjhDW+dMFJYJckV8Lo2CsR
+	 8Tq4AVWV+OXwiPTxIK+TpUs7MbDIg1F+qmO+faGFdMstrl2YPS0BBL4lm+RC+BdC+1H+u
+	 BFU19+zmvSsfSWjvvsvqVEkRBUviEhaHVnM9QzZHua4Zk0GjiNASqmXqZ0DBKDkD7og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907206;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=RXGSbrAQwaLpbxk9amYJXzrDL5Kq7Wf67mifp0HpQrE=;
-	b=0odNmOEUsNZw1E7dr0eBr36OxVWg4TrqfwvJNFAnt1j0w4xncCltj/DRZsPMTwn+dDHM
-	 OhCKTCxEq+2RPNNqgyXjiC8cRUlBdtsd0w5cPCOb+GvobLe1KvtokF6VJ+r7nIGSzRTqG
-	 Zd+iK4+Z/qZdoAC27xJPMBBC4Btcpj7bpiGJ5TzNdc6axvFqfS0pxV/nJiIB8lgXwIeum
-	 mYgdpqY+o5ZWUCc2mjfUlYSvIFnq98a7ool2p3sEvmrN42udAmtoJX8Soa45q3Qszw/eI
-	 EIsQfvYjnJ62VN899xkU3CWTzgQOxWHcOcWglCfTh+Z+ureKtH5gjXeBtA7T7KV4svA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907208;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=bgXNTvcBsz7UBXLzel55Ent4Vg8hwC7tLHrHUXFack8=;
+	b=46ABdXNGv4LyJUwPeukjOuZCuLq9ntZXhUC9uENGhdNJJWYY0y0IDhegYo6SS0TF0FU+
+	 orPZ9zpe/nH8OmTQEaVeaolY02/5GxIXdHkIyqnzW8VplJGA8du7/5HvsY3flfbAF7BOv
+	 JpBZgTAD0KprKa2XSeofJpOvB92TTWlKF3h+MF1ibhZZoqN7OMW75gn59I+eF+m+gfQMt
+	 iXRIY+kvXrr4HVRpl3y8lmPPuVYw36kvhY4yx7PJspMvSwWd7z+eAoIJ3PwWczpnivx5G
+	 Y8G1DbC+lXrH+LLh/BY5OtYg6hklRdH/O8Sawg0TY+YH8M9FxrK7ErF8NH5dS7SefzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniontech.com;
-	spf=pass smtp.mailfrom=uniontech.com;
-	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=bmq5muut;
-	arc=none smtp.remote-ip=54.206.16.166
-Received: from smtpbgau1.qq.com (smtpbgau1.qq.com [54.206.16.166])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nd8aHg+T;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0CB0606A31A;
-	Tue, 22 Dec 2026 02:40:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0CB0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16517606A684;
+	Tue, 22 Dec 2026 02:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=bmq5muut
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
-	s=onoh2408; t=1797907162;
-	bh=RXGSbrAQwaLpbxk9amYJXzrDL5Kq7Wf67mifp0HpQrE=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=bmq5muutdOXRPiKkj1OPRTTpJJVyATGpfnTqNbNgTFZzE4uWPABoDBiHxK09gMbWl
-	 cRTx12OyF8DQKPbSg1VDAd/ib/O2JQYTZ6AYYw29KiG0LmWptisPgBGfgUldQQrqso
-	 SCjvayY/WRrF4paERNu2ZPpD/EHtGPfegyS2crig=
-X-QQ-mid: zesmtpsz4t1797907136t0fb10805
-X-QQ-Originating-IP: m9ADYrHWKeVw8DLWmJZ1OM7zJ3JbB53cNmr1/79EP6Q=
-Received: from localhost.localdomain ( [113.57.152.160])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 22 Dec 2026 10:38:46 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 5239757147091568876
-EX-QQ-RecipientCnt: 9
-From: Wentao Guan <guanwentao@uniontech.com>
-To: guanwentao@uniontech.com
-Cc: linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	mhiramat@kernel.org,
-	naveen@kernel.org,
-	peterz@infradead.org,
-	stable@vger.kernel.org,
-	tglx@kernel.org,
-	zhanjun@uniontech.com
-Subject: [PATCH v2] kprobes: Preserve active probe state during task cleanup
-Date: Tue, 22 Dec 2026 10:38:39 +0800
-Message-ID: <81BA6D33A2450B58+20261222023839.105074-1-guanwentao@uniontech.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <19C8AD8157E02B57+20261221181648.12454-2-guanwentao@uniontech.com>
-References: <19C8AD8157E02B57+20261221181648.12454-2-guanwentao@uniontech.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nd8aHg+T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42A511F000D9;
+	Tue, 22 Dec 2026 02:40:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797907207;
+	bh=bgXNTvcBsz7UBXLzel55Ent4Vg8hwC7tLHrHUXFack8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nd8aHg+TwHZt1kYao/zrMGtQGrkOOg6MAPsQBZ9NNjrdSXPgxSlWFIukosdPSYqWo
+	 U0DgwD2aLG+9Zovy0KAhVS/8LFnNgmOC3INRI8GS949cFeQpmrwaEAMbqvmeos8B58
+	 0X/5AjYZCRjjsw4MtGLLOSlfPz3sQeG2+BgZ6clwXoRJkUDCB16ecq/peUckOQQPva
+	 6gGI6qXYJEpuLyIJVz5EXfZPXHfOeo+5itVYS5bQBJSGURLdOMScIa/pW30ExzOtWB
+	 FfKAsFeh6vaRIS8wzAz9Ln8ncvgbTaUM3QmMP5AG0SqQVJhPnv4hgEg13WvP5zPygU
+	 94ALQ8pYwR7uA==
+Subject: Re: [PATCH v6 2/2] netfilter: nf_flow_table: Fix stale outer UDP
+ checksum in the fastpath
+From: netdev-bot+sashiko@kernel.org
+To: lvjunyu@cmss.chinamobile.com
+Cc: pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
+ netfilter-devel@vger.kernel.org, netdev@vger.kernel.org,
+ coreteam@netfilter.org, stable@vger.kernel.org, kuba@kernel.org
+Date: Tue, 22 Dec 2026 02:40:06 +0000
+Message-ID: <179790720681.3133.18163077065428019053@kernel.org>
+In-Reply-To: <20261217112931.303806-3-lvjunyu@cmss.chinamobile.com>
+References: <20261217112931.303806-3-lvjunyu@cmss.chinamobile.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,112 +63,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: M9ATNeoOM1wWDdwJ6/E70ueTSZIJyUV468Tu8yffgLnbdu2ASFw+ssLZ
-	hjMDybLrzwkgeaICjWfvtTDkAaKUfWwFJefAh7qHIuEMfqvThNwR1K7d/D7Stljv4+uAfRi
-	PmtQ/fgRwC1idvI/NN3XCeyiV6nChQfocvX1+03AcPcScvKAvOqUu+CiE7pNIEpyO2XXUxw
-	SHPj1/SKqhaM6g89BRTzODT9bJdN6cfhGRs2Ijp5Kh30QKV/3S1s/MQU5x/efqgoxV8aW1c
-	Bp29noLi4W096OxScjJlxepo0E9kVqEFQr3mZY+JW9YzVoyzGRwNXbob2Dgs956bQqVdLHl
-	5YAzZ7AWdflMEXDjaCaUWqGr4IRZkberN+FW1gskwTC9Rd7Lw5B97mbxyIuQ3/vPqiLPi1I
-	oxOqPk8OKAuuXDQMS2S1HOWR7xqlROpNy48cjcy/+Joo5neYQIGFCJsq3rRcYGgXzFUOpPl
-	U62g8YQoW3Z4XNfZOo8inG4RX11wp+srSrqSJGPSNbXhRg0G88cT6cDBM81X6Bpg7JLbmvh
-	y/dVehhYyPs0f7K8AOztuLB94ZyNhldk+FmdeKPAmp0AAE/5NV+OHmJ7Al8U/PCQChrpNWT
-	9tFIJUzPT3XF5uNHWvSRfVVC3XZg1Phh+EidWd9oxbTn/y27BUKn96oPCkxa9dfGjI3Jv8h
-	GApCHdG3QwL/rQQVDIc/i2duKc1YEJvv0uorM8smv5bS1FpatoKWi8OHD1+0HEwlhqKsHzw
-	D0WtR4voDwFv7Br9rzz2Pyo0DcS3EkxCqFX1VSRGmLGWPgXzKDt3c8lGqIozVSnTxZgwiFA
-	3gg48gLgpNBudODQzAUUnJ7MbeZpZHVSMoIb69r6GiEixj0m9+mJKwHqTPZAHWu73vGJLtg
-	6cfKLLmROd6rlA7QsjleeNsdA5BgaLgIjs+OqdPeIaWORu6cI4dW0Ayiqmw/AJL0SBj1fvm
-	LFO1pivfzFu2yqMlgtG+2GwXkgoErryOtCR7PYqkcYQgX+e/ZKzb+KuiJwr8H6LLhN4XiU+
-	mZcUPwhnv+g97O8Ih4ZRmYrqpe8WgIHoSBQ1ERi0z6Tu+htXu+cM5RRHP+IEpvLH0o03WZC
-	Q7CDeYuhux7X4HbwN/M+P0=
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-X-QQ-RECHKSPAM: 0
 
-With CONFIG_KRETPROBE_ON_RETHOOK disabled, kprobe_flush_task() can run
-from delayed_put_task_struct() in an RCU callback.  A probe handler which
-enables bottom halves can thus let task cleanup interrupt an active probe.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-kprobe_busy_begin() replaces current_kprobe with kprobe_busy and changes
-kprobe_status, and kprobe_busy_end() clears current_kprobe.  Destroying
-the interrupted state can prevent the probe from finishing correctly.
-On arm64, the single-step completion breakpoint loses its context and
-falls into DBG_HOOK_ERROR, resulting in:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-  Unexpected kernel BRK exception at EL1
-  Internal error: BRK handler: 00000000f2000006
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The relevant call chain is:
+- [Medium] The applied commit "netfilter: nf_flow_table: Fix stale outer
+  UDP checksum in the fastpath" has no Signed-off-by line.
 
-  _raw_spin_unlock_bh
-    do_softirq
-      rcu_core_si
-        delayed_put_task_struct
-          kprobe_flush_task
-            kprobe_busy_begin
+--
 
-An active probe already provides recursion protection, so the temporary
-kprobe_busy guard is only needed when kprobe_running() returns NULL.
-Call kprobe_busy_begin()/end() only in that case and preserve the active
-probe state without manually restoring the helpers' internal state.
-Recycle the task's kretprobe instances on both paths.
+netfilter: nf_flow_table: Fix stale outer UDP checksum in the fastpath
 
-Tested on arm64 KVM using minimal out-of-tree kprobe, kretprobe, and
-shared-fprobe reproducers which enable bottom halves in handlers while
-short-lived tasks generate task cleanup RCU callbacks.  The kprobe and
-kretprobe tests each run for 60 seconds with over 1.5 million handler
-hits and no BRK errors.  The shared-fprobe test completes with zero
-illegal nested handler calls while the inner probe continues to reject
-recursive calls, confirming that the kprobe_busy guard stays intact.
+This patch adds the LCO checksum fix, already applied to
+__udp_manip_pkt(), to the flowtable fastpath helpers
+nf_flow_nat_ip_udp(), nf_flow_nat_ipv6_udp() and nf_flow_nat_port_udp().
+A new nf_flow_skb_lco() predicate detects when the UDP check field is not
+the CHECKSUM_PARTIAL offload target, and ip_summed is then set to
+CHECKSUM_NONE while the checksum is updated. The update now runs only
+when uh->check is nonzero.
 
-Fixes: 670721c7bd2a ("sched: Move kprobes cleanup out of finish_task_switch()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wentao Guan <guanwentao@uniontech.com>
----
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+> Fixes: 97add9f0d66d ("netfilter: flow table support for IPv4")
+> Fixes: 0995210753a2 ("netfilter: flow table support for IPv6")
+> Fixes: ac2a66665e23 ("netfilter: add generic flow table infrastructure")
+> Cc: stable@vger.kernel.org
+>
+> ---
+> Changes in v6:
 
-v2: Skip kprobe_busy_begin()/end() when a probe is already active, rather
-than saving and restoring current_kprobe and kprobe_status manually.
+[ ... ]
 
-v1:
-Link: https://lore.kernel.org/all/19C8AD8157E02B57+20261221181648.12454-2-guanwentao@uniontech.com/
+> v5: https://lore.kernel.org/netfilter-devel/20261214110255.103097-1-lvjunyu@cmss.chinamobile.com/
+> v4: https://lore.kernel.org/netfilter-devel/20261203090554.158077-1-lvjunyu@cmss.chinamobile.com/
+> Signed-off-by: lvjunyu <lvjunyu@cmss.chinamobile.com>
+> ---
 
- kernel/kprobes.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+[Severity: Medium]
+The Signed-off-by is placed after the first '---' separator, below the
+version changelog. git am drops everything after that separator.
 
-diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index e5867faeac6f3..960927b1974b6 100644
---- a/kernel/kprobes.c
-+++ b/kernel/kprobes.c
-@@ -2409,13 +2409,16 @@ NOKPROBE_SYMBOL(recycle_rp_inst);
- void kprobe_flush_task(struct task_struct *tk)
- {
- 	struct kretprobe_instance *ri;
-+	bool need_busy;
- 	struct llist_node *node;
- 
- 	/* Early boot, not yet initialized. */
- 	if (unlikely(!kprobes_initialized))
- 		return;
- 
--	kprobe_busy_begin();
-+	need_busy = !kprobe_running();
-+	if (need_busy)
-+		kprobe_busy_begin();
- 
- 	node = __llist_del_all(&tk->kretprobe_instances);
- 	while (node) {
-@@ -2425,7 +2428,8 @@ void kprobe_flush_task(struct task_struct *tk)
- 		recycle_rp_inst(ri);
- 	}
- 
--	kprobe_busy_end();
-+	if (need_busy)
-+		kprobe_busy_end();
- }
- NOKPROBE_SYMBOL(kprobe_flush_task);
- 
+Because of this, the applied commit has no Signed-off-by. Its stored
+message ends with:
+
+    Fixes: ac2a66665e23 ("netfilter: add generic flow table infrastructure")
+    Cc: stable@vger.kernel.org
+
+The first patch in the series, "netfilter: nf_nat: Fix stale outer UDP
+checksum on VXLAN encapsulated packets", has the same layout. Its stored
+message also ends at the Cc: stable line with no sign-off.
+
+Documentation/process/submitting-patches.rst requires the author's
+Signed-off-by. Could both patches be resent with the Signed-off-by moved
+into the trailer block above the first '---', and the changelog left
+below it?
+
 -- 
-2.47.3
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217112931.303806-1-lvjunyu%40cmss.chinamobile.com
