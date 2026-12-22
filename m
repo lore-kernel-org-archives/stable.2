@@ -1,66 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873981;
-	b=4sJSYzotCzNHBG9ue13idzdIcXSqq71EIekUFY4e/e06chZ+9mymetzTOS98r8sIDJC7
-	 Ek+uUbtvS3JZo/1kAR3bZrimpCamb4sCu3H0DZ6h/XoLqcTBCOv2fqqofOq73cdz7Cs5C
-	 opd64S+EJ7+yXWLCyi5VLrhp0lb3imrLIqb4UjP5KRmMLq8BweI2qTyVp7mgln9IBAW/r
-	 TD9EWrJbRHzX+/SHaWyVzuZ56gkPQ5IdNU1CCHq/Dh2jeQfEjjkCpBFdrFtx7o14UDNxK
-	 vfJq/LR7vR2uT49EQJiBeJM2xkg5EJtCsFJc9eGA9iXr4099+h8etpVyHrBXVdj8azg==
+	t=1797873987;
+	b=PPhvG2uoTDliAqgUzGBFU06Fk8llgeEAM2ReEj7reLvOJrzeV3bsLpoGXX2SEUopgHGm
+	 sHZnOiQbMkUkTPDPU3bZt4HYo6o/pMlgRyNQo7mmBr2D9FkHX9IA/BeOYdlIdIKedZXSe
+	 T0ck2SDMhzemmEI6ZUBxBZkaV7B5yMjBi6NMvHBaJatDv9iW12MACx4yL1BJoqMabGJ5i
+	 h9+uTLog09QPgHuQ7NAMCvHuZSwuqBuVUaI52cmgVtCvum8T5OOpqsHrzM7Fervx47I1k
+	 ehbpJ7yZIqCa9D4oZqBo/47o7m7L70NpaXa/g0SM30gXQSpzndm4ClwXdeWu0821wQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873981;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Iy2BtRMlcnoTi7f/MqkXW+DyvIcaZcEzzGYKjHaE/9A=;
-	b=Flh8Y8Q+e1OLnEOBI16k/J3RnUru7h21AAcGurS9wDO58b7vhOVAEyJdQXaVLyLF+a4t
-	 Ce1aysPzdyZQG5o/njjpt5YN/KSmYs8xN6Xrh111fcoWaRlVWq19FXFChUmGruJHdP7Pj
-	 WQjFkQ3I5GohWI/o1oZiyTtMyrFwLLBfIBz9i/EYG9XlbL6sEASoHVK5Zif8gw3pUnxR6
-	 A1aDna6MS2nB9fAadWqpWMCkPI/Uifm5DXsPn60rZ7ySbmEATrqHI2UAzdd5C8JyqdSoM
-	 MfZyeXYIObX+gRG9M1BYwGFp/EzmJ/QdUUfrkzJf8kziQO3jENWqINjKlCqGw+HSuIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873987;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=rwUfEFMWrHhF3EZmrOZ1XeT9Qc3foiWr/niZvL8PMRw=;
+	b=ICiH+4i38ZLY4/bE9FTx3J8bt8cFFX0wPzXQ84L72ecbxpn4/eON7OzxHBJrdJp/xfLu
+	 KSnKfht5cq1zeSKWfTPtO4Z2xDke24gHnbJD2gB7iTAzxAjEf/h3VaTzQGl1+1Pdw9sz4
+	 LJztoIHoXvMCkjU4b4QOmFLD3ylwa9smrPr0/TJlE2jRNIQT7md7okmdO/DG59zSmqj6G
+	 JiU+zmo5gHtngW0euaX0lvwIumqHfnTXYqjpuVg/fXIC52An3KhypJQEy9u1moPRM7aJT
+	 Ae4vIZGqVUF6O9dFD0TWrv2z1B4+fcZMbRTa0fSJ1YGTHQJXypBnPML3+2HxptHeRRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UJdfCYv9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=W7qGcEQO;
+	arc=none smtp.remote-ip=209.85.216.98
+Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3431E60D31DE;
-	Mon, 21 Dec 2026 17:26:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9412E606AF21
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 17:26:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9412E606AF21
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UJdfCYv9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B33E1F000E7;
-	Mon, 21 Dec 2026 17:26:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873981;
-	bh=Iy2BtRMlcnoTi7f/MqkXW+DyvIcaZcEzzGYKjHaE/9A=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UJdfCYv9azvRhqyRs07CHTn1zKw6tuCFzCD9Gx50R74W2JUjPTVb2iBlyVlKZP/s0
-	 ZIGdjuZISWgkIkMTvBSlC9TO/w6VlANDCkjvB5AflgEuNl/8Xs5MbiAwCBasfR4d6b
-	 nTkkAnLGElraAHb6CQt6ZQ7stGnQQ6F5A4VKN3vggr536CGyQkycLko1ZmA37zi5j0
-	 C5nt0ItcmZBChQSPuwuYVamcGYLARvfJT+Fz/1+4aEl+WYC724QdGmqAjLyA4DhcI5
-	 dBMjXU4pBPOoGFGBjXnf2dKKuacSG2aOJHsCh02uJWlXFpvo8MyyTtX8tG4r0YY9nD
-	 ppThzUcL+nA6A==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=W7qGcEQO
+Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3bb7f66702fso611411a91.2
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 09:26:26 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797873986; x=1798478786;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rwUfEFMWrHhF3EZmrOZ1XeT9Qc3foiWr/niZvL8PMRw=;
+        b=K5HwHYhb6nWYuxU69SFc8LLUBLlWeWGmyv+XQ0z4ncxVHTpWzoErbI4WFjoCzLrPt2
+         sESc3Dp0iz1ltSFquLhZCP9FMSsEnFjUNwEA2ojiYhEF/G65/Coml2b16f9i9W20d+4f
+         LpRHLWy7yNNrhCRDQSbryEsdGMw21WtbdLFwV8bxpOFWN0+CBYKMDrw1xZm8FAhS1YUc
+         BUap0uc5M7vcegyf9ZilmCU4z/B+a6kYSSbcPNwLpecWFirOJHAoA/vTnanyVm0p8f2W
+         HSQtU9sNz110w35FYOZT7dYiGIhZU1y1NUI3DJ6LlwBaxvUwp+2/U8poz5aqgOtwNyYg
+         sUtQ==
+X-Forwarded-Encrypted: i=1; AL+hErHWvSghHSXInTLNqW4M0FYWl9W+sdnP3dQ7AeATtq54ZxLOp9J1kS2GUikcAuiMRWepFdSO+lk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uED9DIHC3KNb2XpjPR2CzpM8ss3wkp5JnIrbVEJvPLMwGOfINBH
+	yYkk8F462mfnzzvR1LRCxs7ZIF+or3HUEf0Ppq/QzLPVhTMhx9k3c/fIhb2gBdRzvr3Ptj9bRjr
+	K6e/6K0+GtbCvEzn8dku3PfcYNYqqT22UlvTQr3ANOK/QEmgmPk8jQtHQO2foq9fQbJtXTAPI1O
+	yj6NAPPDeHVGihBQ0VE+TvH/O9LCCdtaQntZc0O9Ek+GdwQzuLy7IWTkvHz2j9vx0cVUFnJntQ4
+	+FNAKIbwMFHVg==
+X-Gm-Gg: AZFdTZdiBH0OVyJS5vzyo82CDMTm39RfJJ4G4EYalxLZ1AE4SjPJm9hHiFyHVeZqun+
+	RxKF2+W3LeMMB6yKh9joqflpaTAUPOTFNU28RYOCf2sS094iTFLMgygxA0kLVu3irssaQ1s696x
+	IxtaCfBexfNi/ALk9rb09UsjMVmvRxDPPHLA3Q2+44REAdAerJL2h8wVVNQBLqjAXj4TkQXCHtv
+	LW24TU5u0rH+wmjAiTd0KR5qwI3qNsFv6GOaS/6dd/niKoxgMa8lJsM13QUdEvZOEJ4aOqMbrhW
+	cEC27xCH2pkUEBBRoP1Yoh9GWCeyfns4qgfS6wSUq60pO1fhlR4woN/uOeTtCFiBnkvaxPrIO5Z
+	00aHq0xWY4M18sHPmx9mD3aT3uunNvuWLbeNDUqVTtI4ihGZD0r0FQKYlYRiPSZFRq450sSG1DO
+	NogF/EWiptefWz1+JGW1Kr8BdJ8RNp7Hz9bJMb9gMNuLlsxIiaqsw=
+X-Received: by 2002:a17:90b:3c45:b0:3b5:7edc:2f7b with SMTP id 98e67ed59e1d1-3b9b3c1c9e0mr5792810a91.45.1797873986017;
+        Mon, 21 Dec 2026 09:26:26 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3bb79f28b78sm1299603a91.2.2026.12.21.09.26.25
+        for <stable@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 21 Dec 2026 09:26:26 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1c04a487203so8456800c88.1
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 09:26:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797873984; x=1798478784; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rwUfEFMWrHhF3EZmrOZ1XeT9Qc3foiWr/niZvL8PMRw=;
+        b=W7qGcEQOUkZmxlHDjqbOI+xkL2s7rw9f9AiU+KlJWyDaJ5coLB4lPoMjKsfhz3mQGT
+         nCDTo/h92L/nZ/zr/gNcG11YbR76KduaXvWn+LO9897jyeIJRJAmxf/fiw8XxfPdHSWv
+         KJJ18PUzdf5wfa+x4Pj+VyBoofWgTTl630oDc=
+X-Forwarded-Encrypted: i=1; AL+hErGyGeM1/qBeb0VymHPznB4GFWPL4K7GQMwP2ISg1tYWUSgScxApFbMN1U7ZX/f7I9Zlb2fFogk=@vger.kernel.org
+X-Received: by 2002:a05:7022:b054:10b0:1b5:d170:5ac2 with SMTP id a92af1059eb24-1c14f183ademr8664729c88.15.1797873983890;
+        Mon, 21 Dec 2026 09:26:23 -0800 (PST)
+X-Received: by 2002:a05:7022:b054:10b0:1b5:d170:5ac2 with SMTP id a92af1059eb24-1c14f183ademr8664687c88.15.1797873983208;
+        Mon, 21 Dec 2026 09:26:23 -0800 (PST)
+Received: from dhcp-10-123-20-109.dhcp.broadcom.net ([192.19.234.250])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm15997222c88.2.2026.12.21.09.26.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 09:26:22 -0800 (PST)
+From: Sweeti Vandure <sweeti.vandure@broadcom.com>
+To: linux-scsi@vger.kernel.org,
+	"Martin K . Petersen" <mkp@kernel.org>
+Cc: Shivasharan S <shivasharan.srikanteshwara@broadcom.com>,
+	Chandrakanth patil <chandrakanth.patil@broadcom.com>,
+	Sathya Prakash Veerichetty <sathya.prakash@broadcom.com>,
 	stable@vger.kernel.org
-Cc: Alex Sierra <alex.sierra@amd.com>,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Sasha Levin <sashal@kernel.org>,
-	Felix.Kuehling@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdkfd: Use dedicated kernel memory for compute MQDs on GFX12.1
-Date: Mon, 21 Dec 2026 11:55:32 -0500
-Message-ID: <20261221171316.1184659-417-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+Subject: [PATCH 03/12] scsi: megaraid_sas: free IOCTL SGE buffers using the saved DMA handle
+Date: Tue, 22 Dec 2026 07:04:51 +0530
+Message-ID: <20261222013500.1464892-4-sweeti.vandure@broadcom.com>
+X-Mailer: git-send-email 2.52.1
+In-Reply-To: <20261222013500.1464892-1-sweeti.vandure@broadcom.com>
+References: <20261222013500.1464892-1-sweeti.vandure@broadcom.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,374 +115,79 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-From: Alex Sierra <alex.sierra@amd.com>
+The IOCTL SGE buffers are freed using the length and DMA address read
+back from the command frame, which firmware can still write to at that
+point, so a mismatched free is possible.
 
-[ Upstream commit b4e7f41c4b9f6b3f59933d58a8bfd1d74384786c ]
+Save the DMA handle when the buffer is allocated and use that to free
+it instead.
 
-To avoid allocation failures in high-density queue scenarios, move user
-mode compute MQD allocations for GFX12.1 from GTT sub-allocator to
-dedicated kernel memory via amdgpu_amdkfd_alloc_kernel_mem.
-This ensures that compute queue creation is not bottlenecked by the
-fixed size of the sub-allocator pool.
-
-Signed-off-by: Alex Sierra <alex.sierra@amd.com>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: c4a3e0a529ab ("[SCSI] MegaRAID SAS RAID: new driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sweeti Vandure <sweeti.vandure@broadcom.com>
 ---
+ drivers/scsi/megaraid/megaraid_sas_base.c | 27 ++++++++++++++---------
+ 1 file changed, 17 insertions(+), 10 deletions(-)
 
-LLM Generated explanations, may be completely bogus:
-
-The GFX12.1 compute MQD path in v7.3.6 fails queue creation once the
-fixed GTT sub-allocator is exhausted. This commit switches those
-allocations to dedicated kernel BOs, and the existing free path already
-handles that.
-
-## Phase 1: Commit message forensics
-
-**Step 1.1:** Record: [drm/amdkfd] [Use] Move GFX12.1 user-mode compute
-MQDs off the GTT sub-allocator onto dedicated kernel memory.
-
-**Step 1.2:** Record: Tags present: `Signed-off-by: Alex Sierra
-<alex.sierra@amd.com>`, `Reviewed-by: Felix Kuehling
-<felix.kuehling@amd.com>` (KFD maintainer), `Signed-off-by: Alex Deucher
-<alexander.deucher@amd.com>` (amdgpu maintainer). No `Fixes:`,
-`Reported-by:`, `Tested-by:`, `Link:`, or `Cc: stable`. Absence of those
-tags is expected for this review and is not a negative signal.
-
-**Step 1.3:** Record: Bug: compute queue creation fails when the fixed-
-size GTT sub-allocator runs out. Symptom: allocation failure in high-
-density queue scenarios, so queue creation is capped by the pool instead
-of the driver’s queue limit. No version range, stack trace, or
-reproducer in the message. Root cause given by the author: user-mode
-compute MQDs for GFX12.1 are taken from that fixed pool.
-
-**Step 1.4:** Record: This is a functional fix written as a capacity
-change. “Use” is not the word “fix”, but the body describes allocation
-failures, which is a real error return, not a speedup.
-
-## Phase 2: Diff analysis
-
-**Step 2.1:** Record: One file,
-`drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c`. About +21/−2 in
-`allocate_mqd()` only. Single-function, single-file change.
-
-**Step 2.2:** Record: Before, every MQD (compute, DIQ, SDMA) came from
-`kfd_gtt_sa_allocate()`. After, when `cwsr_enabled` is set and the queue
-is `KFD_QUEUE_TYPE_COMPUTE`, the driver allocates a zeroed `kfd_mem_obj`
-and a GTT kernel BO via `amdgpu_amdkfd_alloc_kernel_mem(..., false)`.
-Any other queue, and compute queues with CWSR off, still use the sub-
-allocator. Failure of either allocator returns NULL and frees the
-wrapper object if one was allocated. `init_mqd()` is not changed.
-
-**Step 2.3:** Record: Resource-limit / allocation-path bug. GFX12.1
-compute MQDs are far larger than the 768-byte slot the pool was sized
-for, so the pool runs out while the driver still claims it can create
-more queues. The fix uses the same GTT domain and the existing “`mem`
-set means kernel BO” convention. It is not a lock, refcount, UAF, or
-bounds change.
-
-**Step 2.4:** Record: The change matches the GFX9 CWSR pattern already
-in `kfd_mqd_manager_v9.c`, except it passes `false` so
-`AMDGPU_GEM_CREATE_CP_MQD_GFX9` is not set. `kfd_free_mqd_cp()` already
-frees `mqd_mem_obj->mem` with `amdgpu_amdkfd_free_kernel_mem()` and
-otherwise calls `kfd_gtt_sa_free()`. Error paths free the wrapper.
-Regression risk is low: each compute queue becomes its own pinned GTT BO
-instead of a slice of the preallocated pool, so memory use grows with
-queue count, and queue creation still returns NULL on allocation
-failure. No new userspace ABI.
-
-## Phase 3: Git history
-
-**Step 3.1:** Record: `allocate_mqd()` has used the GTT sub-allocator
-since the file was added in `01bbc4a4b9478` (“drm/amdkfd: Add MQD
-manager for GFX 12.1.0”, author date 2025-02-26, committed 2025-12-08).
-That original code already requested `2 * PAGE_SIZE` per compute MQD,
-times `NUM_XCC`. `2bddc36c12191` (2026-01-29) replaced that with
-`AMDGPU_MQD_SIZE_ALIGN()`, which is still two GPU pages for this struct.
-Both commits are ancestors of HEAD.
-
-**Step 3.2:** Record: No `Fixes:` tag. Not applicable.
-
-**Step 3.3:** Record: Recent history of this file is GFX12.1 MQD
-correctness work (restore callbacks, EOP size, CU mask, MQD size
-alignment). None of those commits switch the allocator. The mailed patch
-was numbered 08/15 in an August 2026 GFX12.1 series, but the diff does
-not depend on the neighboring firmware, clockgating, or GC-info patches.
-Standalone.
-
-**Step 3.4:** Record: Author Alex Sierra; review by Felix Kuehling;
-maintained through Alex Deucher. `git log --author` over the whole tree
-was not run (it would walk history without a useful path bound beyond
-what the file log already shows). The maintainer sign-offs are in the
-commit message and were confirmed on the mailing list.
-
-**Step 3.5:** Record: `amdgpu_amdkfd_alloc_kernel_mem()` /
-`amdgpu_amdkfd_free_kernel_mem()` and `kfd_free_mqd_cp()` are already in
-this tree, with the same signature the patch calls (`bool` last
-argument). `kzalloc()` is still valid; this tree also has
-`kzalloc_obj()`, which the patch does not need. No prerequisite commit
-is missing.
-
-## Phase 4: Mailing list
-
-**Step 4.1:** Record: lore.kernel.org and git.kernel.org are behind
-Anubis and could not be fetched. `b4 dig` was not usable because this
-commit is not in the checkout, so there is no local SHA. The original
-posting was found on mail-archive: [PATCH 08/15] on amd-gfx, 21 Aug
-2026, sent by Alex Deucher, From Alex Sierra, https://www.mail-
-archive.com/amd-gfx@lists.freedesktop.org/msg149454.html. The diff
-matches the candidate. No replies on that message. No NAK, no stable
-nomination, no revision trail beyond this posting. The same subject
-appears in the “drm-next-7.4” pull (10–15 Sep 2026), which is after this
-tree (v7.3.6).
-
-**Step 4.2:** Record: `b4 dig -w` could not be run without a local
-commit. The posted headers show the KFD maintainer had already reviewed
-it before it was sent to amd-gfx.
-
-**Step 4.3:** Record: No bugzilla, syzbot, or `Reported-by` link. The
-failure mode is described only in the commit text.
-
-**Step 4.4:** Record: The other patches in 01/15–15/15 are separate
-GFX12.1 bring-up (firmware, clockgating, GC info, KIQ unmap). This hunk
-does not touch those areas.
-
-**Step 4.5:** Record: No stable-list discussion was found. lore/stable
-could not be fetched (Anubis). Mail-archive search did not show a stable
-nomination.
-
-## Phase 5: Code semantics
-
-**Step 5.1:** Record: Only `allocate_mqd()` in `kfd_mqd_manager_v12_1.c`
-is modified. It is installed as `mqd->allocate_mqd` for CP, DIQ, and
-SDMA. The new branch runs only for compute queues with CWSR on, so DIQ
-and SDMA stay on the sub-allocator.
-
-**Step 5.2:** Record: Callers of `allocate_mqd`:
-- `create_queue_nocpsch()` drops `dqm` lock, then calls it
-  (`kfd_device_queue_manager.c`).
-- `create_queue_cpsch()` calls it before taking `dqm` lock. That is the
-  HWS path (`dqm->ops.create_queue = create_queue_cpsch`).
-- `kfd_kernel_queue_init()` calls the manager’s `allocate_mqd`. HIQ uses
-  `allocate_hiq_mqd`, not this function. A kernel queue only hits the
-  new branch if its type is compute and CWSR is on.
-
-Both user-queue callers already expect a sleeping allocator
-(`kfd_gtt_sa_allocate()` takes a mutex).
-`amdgpu_amdkfd_alloc_kernel_mem()` sleeps (BO create, pin, kmap) and is
-called outside the dqm lock.
-
-**Step 5.3:** Record: New callees are `kzalloc()`,
-`amdgpu_amdkfd_alloc_kernel_mem()` (GTT, `mqd_gfx9 == false`), and
-`kfree()` on failure. The old callee `kfd_gtt_sa_allocate()` remains for
-the other branch.
-
-**Step 5.4:** Record: Userspace path is `kfd_ioctl_create_queue()` →
-`pqm_create_queue()` → `dev->dqm->ops.create_queue()` →
-`allocate_mqd()`. A process that can open the KFD device and create
-compute queues can hit this. CWSR is on by default (`cwsr_enable = 1`,
-and `kfd_cwsr_init()` sets `kfd->cwsr_enabled` for this GPU).
-
-**Step 5.5:** Record: GFX9 already allocates CWSR compute MQDs with
-`amdgpu_amdkfd_alloc_kernel_mem()` for a hardware-layout reason.
-GFX10/11/12 still use the sub-allocator. GFX12.1 is the one that
-multiplies a 2-page MQD by `NUM_XCC` while the pool is still sized at
-768 bytes per queue. `get_xcc_mqd()` only builds a temporary per-XCC
-view; the queue keeps the original object, whose `mem` pointer is what
-`kfd_free_mqd_cp()` uses.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
-`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. The file and the buggy
-`allocate_mqd()` are present. The candidate commit is not in this tree
-(`git log --grep` on `drivers/gpu/drm/amd/amdkfd/` found no match). The
-bug has been here since GFX12.1 MQD support was added.
-
-**Step 6.2:** Record: The pre-change function body matches the patch
-context (`AMDGPU_MQD_SIZE_ALIGN`, `NUM_XCC` multiply, then
-`kfd_gtt_sa_allocate()`). Expected to apply with at most a line-offset
-adjustment. `kzalloc()` does not need to be rewritten for correctness.
-
-**Step 6.3:** Record: No other commit in this file replaces the sub-
-allocator for compute MQDs. No earlier version of this fix is present.
-
-Verified size mismatch in this tree:
-- Pool MQD budget is `max_num_of_queues_per_device * mqd_size_aligned`.
-  Default queue cap is 4096
-  (`KFD_MAX_NUM_OF_QUEUES_PER_DEVICE_DEFAULT`). `MQD_SIZE_ALIGNED` is
-  768. That is 3,145,728 bytes for MQDs. Extra bytes are added for
-  runlist packets, HIQ/DIQ, and 512KB, and those consumers share the
-  same bitmap.
-- `struct v12_1_compute_mqd` ends at dword offset 1023, so it is 4096
-  bytes. `AMDGPU_MQD_SIZE_ALIGN(x)` is `AMDGPU_GPU_PAGE_ALIGN((x) + 32)`
-  with a 4096-byte GPU page, so one compute MQD is 8192 bytes when
-  `NUM_XCC` is 1, and larger when discovery reports more XCCs.
-- 8192 bytes times the per-process cap of 1024 queues is 8,388,608
-  bytes, which is already larger than the 3,145,728-byte MQD budget.
-  About 384 one-XCC compute MQDs consume that budget. Past that, further
-  MQDs steal the runlist reserve and then `kfd_gtt_sa_allocate()`
-  returns `-ENOMEM`, which queue creation turns into a failed ioctl.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: AMD KFD (compute queue driver under DRM).
-Important for users of GFX12.1 compute, not core kernel.
-
-**Step 7.2:** Record: The file is actively maintained inside this
-release (MQD size, EOP, restore, CU mask). The allocator bug is original
-to the GFX12.1 manager, not a regression from last week.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific and hardware-specific. Only
-GFX12.1 KFD compute queues with CWSR enabled, which is the default.
-
-**Step 8.2:** Record: Trigger is creating on the order of a few hundred
-compute queues (fewer if `NUM_XCC` > 1). That is a normal ROCm/KFD
-workload, not an error-injection path. Reachable from the create-queue
-ioctl by anyone who can use `/dev/kfd`. Not a timing race.
-
-**Step 8.3:** Record: Failure mode is `-ENOMEM` from queue creation. The
-machine does not oops, deadlock, or corrupt data. Severity HIGH for
-affected compute jobs (they cannot use the queue count the driver
-advertises), not CRITICAL in the crash/corruption sense.
-
-**Step 8.4:** Record: Benefit is high for GFX12.1 compute users on this
-stable tree: queue creation is no longer capped by a pool that was sized
-for 768-byte MQDs. Risk is low: one function, same GTT domain, free path
-already present, same failure return if the BO allocation itself fails.
-Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: real ioctl failure below the documented queue limit;
-code is in v7.3.6; fix is small; free path and allocator API already
-match; reviewed by the KFD maintainer; same pattern already used for
-GFX9. Against: not a crash, leak, or security bug; no external bug
-report; per-queue BOs use more memory than pool slices; it was posted
-inside a 15-patch GFX12.1 series. That series context does not create a
-dependency. Unresolved: exact XCC count of shipping GFX12.1 SKUs (the
-bug exists at 1 XCC; more XCCs make it worse). lore review comments
-beyond the mail-archive copy could not be read.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Straight if/else, maintainer
-   review, free path already distinguishes kernel BOs. No separate
-   `Tested-by`.
-2. Fixes a real bug that affects users? PASS. Compute queue creation
-   returns failure once the undersized pool is full.
-3. Important issue? PASS as a serious functional failure of the compute
-   driver. It is not a panic, corruption, or deadlock.
-4. Small and contained? PASS. One function, about 23 lines.
-5. No new features or APIs? PASS. Allocation strategy only. The ioctl is
-   unchanged.
-6. Can apply to this tree? PASS. The buggy function and the helpers it
-   calls are in v7.3.6.
-
-**Step 9.3:** Record: Not a device ID, quirk, DT, build, or
-documentation exception.
-
-**Step 9.4:** Backport it to this tree. GFX12.1 support and the
-undersized sub-allocator are both in v7.3.6. Dedicated kernel BOs are
-what let compute queue creation reach the limit the driver already
-exposes, and the cleanup path for those BOs is already in the tree.
-
-Verification:
-- [Phase 1] Parsed subject and body from the candidate message. Tags:
-  Alex Sierra SOB, Felix Kuehling Reviewed-by, Alex Deucher SOB. No
-  Fixes, Reported-by, Link, or Cc stable.
-- [Phase 2] Diff is only `allocate_mqd()` in `kfd_mqd_manager_v12_1.c`:
-  CWSR compute queues call `amdgpu_amdkfd_alloc_kernel_mem()`; other
-  queues stay on `kfd_gtt_sa_allocate()`.
-- [Phase 2] `kfd_free_mqd_cp()` (`kfd_mqd_manager.c`) frees
-  `mqd_mem_obj->mem` via `amdgpu_amdkfd_free_kernel_mem()` and otherwise
-  uses `kfd_gtt_sa_free()`.
-- [Phase 2] `amdgpu_amdkfd_alloc_kernel_mem()` signature matches the
-  call, including the trailing `bool`; `false` skips
-  `AMDGPU_GEM_CREATE_CP_MQD_GFX9`.
-- [Phase 3] `git blame` on `allocate_mqd()`: sub-allocator path from
-  `01bbc4a4b9478`; size math from `2bddc36c12191`. Both are ancestors of
-  HEAD.
-- [Phase 3] `git show 2bddc36c12191`: previous size was `MQD_SIZE` (`2 *
-  PAGE_SIZE`) times `NUM_XCC`, so the oversized request predates the
-  align change.
-- [Phase 3] `git log --grep='dedicated kernel memory'` on
-  `drivers/gpu/drm/amd/amdkfd/` returned nothing. The fix is not in this
-  tree.
-- [Phase 4] lore and git.kernel.org returned Anubis challenge pages. `b4
-  dig` not run: no local SHA.
-- [Phase 4] mail-archive msg149454: patch 08/15, 21 Aug 2026, same diff,
-  Reviewed-by Felix Kuehling, no thread replies. Also listed in the drm-
-  next-7.4 pull.
-- [Phase 5] Callers: `create_queue_nocpsch`, `create_queue_cpsch`,
-  `kfd_kernel_queue_init`. Ioctl path: `kfd_ioctl_create_queue` →
-  `pqm_create_queue` → `dqm->ops.create_queue`.
-- [Phase 5] CWSR default: `cwsr_enable = 1` in `amdgpu_drv.c`;
-  `kfd_cwsr_init()` sets `cwsr_enabled` for GC 12.1.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. Current
-  `allocate_mqd()` still calls `kfd_gtt_sa_allocate()` only.
-- [Phase 6] Pool budget: 4096 * 768 = 3,145,728 (`kfd_device.c`,
-  `MQD_SIZE_ALIGNED`, `KFD_MAX_NUM_OF_QUEUES_PER_DEVICE_DEFAULT`). MQD
-  object is 8192 bytes after `AMDGPU_MQD_SIZE_ALIGN` (`v12_structs.h`
-  offset 1023, `amdgpu_mes.h`, `amdgpu_gart.h`).
-- [Phase 8] Failure is `-ENOMEM` from `kfd_gtt_sa_allocate()` when the
-  bitmap is exhausted, propagated as a failed create-queue ioctl. No
-  oops path in this change.
-- UNVERIFIED: Shipping GFX12.1 XCC count. UNVERIFIED: any lore replies
-  that mail-archive did not index. UNVERIFIED: a named user report
-  beyond the commit text.
-
-**YES**
-
- .../drm/amd/amdkfd/kfd_mqd_manager_v12_1.c    | 23 +++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
-index 864d9963d31c1..b1fd988cbcfc9 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
-@@ -143,12 +143,31 @@ static struct kfd_mem_obj *allocate_mqd(struct mqd_manager *mm,
- 	u32 mqd_size = AMDGPU_MQD_SIZE_ALIGN(mm->mqd_size);
- 	struct kfd_node *node = mm->dev;
- 	struct kfd_mem_obj *mqd_mem_obj;
-+	int retval;
+diff --git a/drivers/scsi/megaraid/megaraid_sas_base.c b/drivers/scsi/megaraid/megaraid_sas_base.c
+index ed5c58d33e05..78428929db23 100644
+--- a/drivers/scsi/megaraid/megaraid_sas_base.c
++++ b/drivers/scsi/megaraid/megaraid_sas_base.c
+@@ -8275,6 +8275,7 @@ megasas_mgmt_fw_ioctl(struct megasas_instance *instance,
+ 	struct megasas_sge32 *kern_sge32 = NULL;
+ 	struct megasas_cmd *cmd;
+ 	void *kbuff_arr[MAX_IOCTL_SGE];
++	dma_addr_t buf_handle_arr[MAX_IOCTL_SGE];
+ 	dma_addr_t buf_handle = 0;
+ 	int error = 0, i;
+ 	void *sense = NULL;
+@@ -8285,6 +8286,7 @@ megasas_mgmt_fw_ioctl(struct megasas_instance *instance,
+ 	u32 sge_sz, sge_bytes;
  
- 	if (q->type == KFD_QUEUE_TYPE_COMPUTE)
- 		mqd_size *= NUM_XCC(node->xcc_mask);
+ 	memset(kbuff_arr, 0, sizeof(kbuff_arr));
++	memset(buf_handle_arr, 0, sizeof(buf_handle_arr));
  
--	if (kfd_gtt_sa_allocate(node, mqd_size, &mqd_mem_obj))
--		return NULL;
-+	if (node->kfd->cwsr_enabled && (q->type == KFD_QUEUE_TYPE_COMPUTE)) {
-+		mqd_mem_obj = kzalloc(sizeof(struct kfd_mem_obj), GFP_KERNEL);
-+		if (!mqd_mem_obj)
-+			return NULL;
-+		retval = amdgpu_amdkfd_alloc_kernel_mem(node->adev,
-+			mqd_size,
-+			AMDGPU_GEM_DOMAIN_GTT,
-+			&(mqd_mem_obj->mem),
-+			&(mqd_mem_obj->gpu_addr),
-+			(void *)&(mqd_mem_obj->cpu_ptr), false);
-+
-+		if (retval) {
-+			kfree(mqd_mem_obj);
-+			return NULL;
-+		}
-+	} else {
-+		retval = kfd_gtt_sa_allocate(node, mqd_size, &mqd_mem_obj);
-+		if (retval)
-+			return NULL;
-+	}
+ 	if (ioc->sge_count > MAX_IOCTL_SGE) {
+ 		dev_printk(KERN_DEBUG, &instance->pdev->dev, "SGE count [%d] >  max limit [%d]\n",
+@@ -8398,6 +8400,7 @@ megasas_mgmt_fw_ioctl(struct megasas_instance *instance,
+ 			error = -ENOMEM;
+ 			goto out;
+ 		}
++		buf_handle_arr[i] = buf_handle;
  
- 	return mqd_mem_obj;
- }
--- 
-2.53.0
-
+ 		/*
+ 		 * We don't change the dma_coherent_mask, so
+@@ -8520,16 +8523,20 @@ megasas_mgmt_fw_ioctl(struct megasas_instance *instance,
+ 
+ 	for (i = 0; i < ioc->sge_count; i++) {
+ 		if (kbuff_arr[i]) {
+-			if (instance->consistent_mask_64bit)
+-				dma_free_coherent(&instance->pdev->dev,
+-					le32_to_cpu(kern_sge64[i].length),
+-					kbuff_arr[i],
+-					le64_to_cpu(kern_sge64[i].phys_addr));
+-			else
+-				dma_free_coherent(&instance->pdev->dev,
+-					le32_to_cpu(kern_sge32[i].length),
+-					kbuff_arr[i],
+-					le32_to_cpu(kern_sge32[i].phys_addr));
++			/*
++			 * Free using the size/handle this function itself
++			 * requested from dma_alloc_coherent(), not by
++			 * re-reading kern_sge{32,64}[i] out of cmd->frame.
++			 * cmd->frame is device-writable DMA-coherent memory;
++			 * firmware may have altered the length/phys_addr
++			 * fields by completion time, and dma_free_coherent()
++			 * must be called with the exact (size, dma_handle)
++			 * pair returned by the matching dma_alloc_coherent().
++			 */
++			dma_free_coherent(&instance->pdev->dev,
++					  ioc->sgl[i].iov_len,
++					  kbuff_arr[i],
++					  buf_handle_arr[i]);
+ 			kbuff_arr[i] = NULL;
+ 		}
+ 	}
