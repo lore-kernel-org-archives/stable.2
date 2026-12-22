@@ -1,107 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797955427;
-	b=fmtJYoDPQzCU7tl8mjfZfN0so0CnHqrZ7Eg3mo0HtArqke6VyeecLKfM6+4i1i/eFwK1
-	 djmODsSBlJT353HjABEOS+L3+gweEtdhWNw2vMGqWM+3MpqF6QapeqrKB2bSBn/Lpl/Gq
-	 WLb3dYE2ueNsENTI262qBDWAHJFqmjnKC04pEOwPVdnSPfUazqZnTnV5ybjScXW4JNr4y
-	 /yj3WQoxRGUmAU0h16jXTuKAMoQy+XkYHyiJXMdFL1vQNXUfIl92XC5K5KF0PhsPsiTBH
-	 22eoQN+kOgZJNgo2YhscI+lx+/ZA7nLUue4709GkXKLHy8FGK0N0SUnTafH25ovYZuA==
+	t=1797955442;
+	b=5ox4745Pvkz1vf+T32JggN36afqbNbZiTJhn0JAt8Eea+LbBSqt2QMl6tv3eN1VpZf/W
+	 VEprKwGcL3JYs4gLR8isxdfOrtie32IdGELDwukMugIZk34tkVeCF68/0mvXnOFtvKgwL
+	 SCbF+XWg13XVnUzjf4JEqAo7J5Tyy/jlnqvOkJ2dkBsOa7dHzJa/+7CX+qlV0DAIJEZ1X
+	 HWWmnqYBBzkK2BqzdTzvkCXZ0rrwoxaKKMv0dVxOWrJaTvEOOoQHEQM56xEHq8w6LUzzY
+	 gsyGUaoS+8CHG/IG0cZtA94izlYVIzdooEr0Q12cWmu34ogamYafGbVjA6K/fC44Jew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797955427;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SasAAR81pL1n5A9SgI+UXg4Rwg8WeBncQxnrx+e+Veo=;
-	b=z/vyh3Q5BuCYPPbV62Rs0ALZvGCBDNitAXG1cgRRiKdKu6LqsLKir/sDaqzumEIxOXlM
-	 46+5f6tlT1GxZ9/qZrTW58w9c6dzqVyHFbJbMx5n+cdVu0TdGgbGzQRYj+O/sXu5gNdW5
-	 oABEtbssRH9OZBFCuT2Q0JLdzSW2Yq37+FchXLtFnMKhCmK32vfTC1t++aA6qjrf2+DSh
-	 hu6keK1x92IsOS7fRWSKkoMjbCBqlOC8LKWOlfXsg08QzDUrealiIOWw1hIqYkrX74u9i
-	 k3NBcocJj2sfrplvykxetjCX0yx9iZKi+T+DM5ua8NwwLDmmpQirJ6NjNWnTTmRf4NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797955442;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=8U7kpuAy/QpNPl7KNTSpG5ZbMZ6vCctnX6T7KEKY9lM=;
+	b=h9ZGuGOq/1Eomp1yrxeag3wUHPMT2ujAXf2gM16cEjBf0E0e1UVRzSWvlXbDG+C1VvfB
+	 29TfccsH2Va5tAMpp7OHmf1x21ZBanwrOgRsvCBXTNl8N+fDzv8e8thvv+Pc8QRSXru6v
+	 VNOM0B3etWmi0zOkzplJ2Z0bR9e2wwUW9/6EfffIn2v61plXKeq9iBHvJLckmc112xxvZ
+	 5o2+mnVanHxcKaPV71iePwOTKLvoKVtwVvzYbCO4FmK1U75cTUyeFLk63qIk90hCGA+6w
+	 rpR6e9y2FEXMMGGfiw+xNX6cjdwNnKHKou80OkT7s6QywGuaM1VggCwIAuewnsUqOpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VkeVuZcM;
-	arc=none smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvOeW5eh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E8B0606A333
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 16:03:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E8B0606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9BEE606A31A
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 16:04:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VkeVuZcM
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-5603d476bc8so9834001cf.1
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 08:03:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797955425; x=1798560225; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SasAAR81pL1n5A9SgI+UXg4Rwg8WeBncQxnrx+e+Veo=;
-        b=VkeVuZcMaDQEgBRSqnYcoaUVqArIf8tB8ACmckGpLfjWGbh/WyMYyHrw+fArPQdUIz
-         DtTg9eLeADk6tIoa/zoGvtI8X9PsQRNDrZALCLyCAkeWr1aqXOKeNUP7ucPqmyI5qR7F
-         WFDLsGea5fn6ZhB6rWJu0GVSWiEqPbEp3f3SzzhqjzSt6NL3I/fVMVlPxLkweiGbzmrL
-         tjX1hnhXRfojD/ejC2POGiEwrCWAItHlLpsL2Xjc2PV1SFHZhNDBbjCSMn74KPz0V9Ey
-         Jdo6dz+obLDbzTEdJgkGcKAknOZfqiHI/OXbS8dbNdQpCFek8ncIIxkmZnK3vtCW/NnF
-         2j0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797955425; x=1798560225;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SasAAR81pL1n5A9SgI+UXg4Rwg8WeBncQxnrx+e+Veo=;
-        b=2dIbtEbafBRvN4pLi2LXvdJNfNNtVAMaz8rhl4PVP0vHEDlKwuBGad3UokZDTDmBAU
-         neKlOPOd/VfWnupvONhkfdWCc6hDaPedxR1lDyRfYX0PAcAaHeyCP/jSRpb6KsZJuG41
-         KAvti1noPRzzcFKVL9J+y0xd8Qh0IO//A1Tx8wcULkFbdsexsIpDCWLUDrryWcSXQQ6N
-         gfKShc1zC30PIl5sUPUU+tZRSiCO+ZoQVwlcYt3sC2Nzz/3+kJmh15ijFt6vj4+vvrIV
-         RbZnwnFNKDkb2UG73ziKZ1w5LGQnUu9PqV0KOUinxl3CJ9PaqJF+6n4aLXOyMZocmLb5
-         VPYA==
-X-Forwarded-Encrypted: i=1; AL+hErHiP0PmlMut9NIKfJYdiI+nPxqjaPYtSn4K3bxZFdsPYojgafH4grxivgt9ELstHUVdILd9gME=@vger.kernel.org
-X-Gm-Message-State: AB4q+uECzPs+lcVoN7sQEhz6nELQz16mkbJBARUsL7xVERwJzLAl/Sqm
-	w15LO9wCCeCDCXW3xIxQPxAdTZXnBnA6KrPtNmPPj6QR0elJvdzzO43z
-X-Gm-Gg: AZFdTZd8eu+thN0dxoIzmfcKhcKQysOLs2HzUcQCQMd1f7TEWzWlcs9CH9i9fagfF/q
-	evfAbjuDzPTajHIzO0eynOMdf2Vdt0WOUkTg5kl0by5jeGcb/T/6JoDjR8TnbwpZ2Y+W7XRrmWi
-	JsnSkusHIqLeE2vn8wwkevXXfucv4yXMIS+pz3vdp35cqgzeAoB6HTlw8Rfr4RYizs7h3BiL/O6
-	mGt1UhHs4u/wmYYvPtRZvxI6aenJMw7KA0dDV49hM216D+cclAQO9ciG/LY9H3jmj0ZnSAAdiZx
-	3JYNVDwOfHSADaLG/yUQoCeEKIeOj8d314CPwTgEnkBSWKAugu1NBHdGNL/MHkHdoBLWlZWKp1O
-	b32AwLYGbSZ0Tkiq3ScnHjZ8P5aC/ueOZsI39IYFSPo+ABrYA4klefKm8GOcsnVa3mTyC1aMDI2
-	hn2NApDi1bR+AFDmRhsIuXsB0VXEXU5ZgAsYCI79uSZmaYMsPnDfMFbFYevilnb4Sy5N8brJTqo
-	PULEHTUwB326modVYydYaTpXsUwfZFm1xdsdBGpsZ0efLqC9itblUVPsQQGkrjUOi9gSDIX0CFt
-	5NyPxvGMsaECGSBu7owlHnU2wlBKNR9sNnB1DjIiCmgjrFrc7AH7npVV/c0jKqKOXzH/c/E=
-X-Received: by 2002:a05:622a:560d:b0:560:39fe:bbf9 with SMTP id d75a77b69052e-5608f3c0780mr38375501cf.7.1797955424934;
-        Tue, 22 Dec 2026 08:03:44 -0800 (PST)
-Received: from tofu.taila6b446.ts.net ([128.210.0.165])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5607be11020sm63094291cf.10.2026.12.22.08.03.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:03:44 -0800 (PST)
-From: Georgios Androutsopoulos <georgeandrout13@gmail.com>
-To: dakr@kernel.org
-Cc: rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	stable@vger.kernel.org,
-	abdiel.janulgue@gmail.com,
-	daniel.almeida@collabora.com,
-	robin.murphy@arm.com,
-	a.hindborg@kernel.org,
-	ojeda@kernel.org,
-	boqun@kernel.org,
-	gary@garyguo.net,
-	bjorn3_gh@protonmail.com,
-	lossin@kernel.org,
-	aliceryhl@google.com,
-	tmgross@umich.edu,
-	tamird@kernel.org,
-	acourbot@nvidia.com,
-	work@onurozkan.dev,
-	lyude.paul@maintainer.cc,
-	Georgios Androutsopoulos <georgeandrout13@gmail.com>
-Subject: [PATCH v2] rust: dma: remove DataDirection::None
-Date: Tue, 22 Dec 2026 11:02:54 -0500
-Message-ID: <20261222160254.2340035-1-georgeandrout13@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvOeW5eh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C4841F000DA;
+	Tue, 22 Dec 2026 16:04:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797955442;
+	bh=8U7kpuAy/QpNPl7KNTSpG5ZbMZ6vCctnX6T7KEKY9lM=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=bvOeW5ehlxLAXD/R1M4Aqo90oUudox/s/k4BKpTvMqOjlFtPJAP83CzbTEv6dfCTM
+	 dSvnyYi1sbw7rT2hDaFoHkIO3JNEcFn+zBmnXyRfs3yURZUJvC6PoN4h8FSP6I30t2
+	 ZAAhgQWtxeTEB5iE670JUjpabhrExeyJ+kxJoMB6XnbDXWoJtLc9SEV4oFxW9VZ4HA
+	 DmNla0M1QI3kXSMr25uaA/HG0EXI6eDcdCKkgbdTGdhyafn9sv7xzcu7SwdPffYnhl
+	 4wC2nE9qJbE1z2Zy4RFjqxSviOMxXKkf976mF6Rcfp9PXNyLUS6BCPSr26v2yAcGi7
+	 mceujh7YA6Rrg==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id C2F52198003A;
+	Tue, 22 Dec 2026 11:03:59 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Tue, 22 Dec 2026 11:03:59 -0500
+X-ME-Sender: <xms:bZ8qa53_totOsCQI2tKsFUkgLRi02uJGo5dPvtb5IAoZ6S78GpcrBQ>
+    <xme:bZ8qa6633Iy2H4Uiles-uVRNbcMfh_8OjfCqZTQQgWPq2kWWL_LjXDQzAR88lDmjj
+    n--EsnMgYv-iW1p8svm_yLrbSwh2P6AqvbvsImp6YEKyDM0cirO33od>
+X-ME-Proxy-Cause: dmFkZTE6Gc+27R5HQg0N/VMb4VFHQf3Rg+jaSsqWBA7LmSfU0Z5PvG9U3p/cqU/KK6mnZs
+    CgaB66Y6fWVHzumbJnNJaypznJrQuw2LPyFOMzRdtWByO5M11QVEUSxRDKuqijYWLvgLo8
+    kezFrCspMufPWR+pn87ZQg+NFSR1YUi5yk/qimYz5JorUkt3Z4q4QS3x0crIw0k69ViEkS
+    mUaobeVqfQY2Qh7bLnZLS02lXNdDfM9pgEu78qDF+GKWNkVpT8O/52xW7cN8vhcitg5M8U
+    tK1aBUcTBh4ioBAjJ0YeIL69jfFqlr1y+Iw6jq27OIHB5Fva3CJtj18l3LdmllvIZzOHRY
+    v9oyt7tmqRsEUyDnoTjzO6vorf9A9RnSD/nl1xX5X8mPKg7DVcpUF0TsWlHykZu4uRnqeh
+    aerCDPB0vIz5YjyXrzNnGPJkuzXoTEBscYqDMBIlSXHluTHum/8OJ/w1Y+T4Gjr+AWFDkC
+    VlrHWYKY6vYiq9JBW0/d0mO/U7j5H+D5B2xB7Mj3toId5uMg1PsVD+fyo6k0dBXdLCv0lc
+    30CXver9wQ/vxatWTa6yav4Q2jmuSYXzHZuDjz+gGohoubUXbo2oYUTXNeNsDf0NKEMEtT
+    J/FaBgqrQSEouy1+p/uVGmOJRfcCamU4Lh0cy0Lx1H76RrCR0cPdziC7UFuQ
+X-ME-Proxy: <xmx:b58qaxa_zLbAmjzujeYbmmVm7nx3OI8t50aHs-liFsLF5k8tD9rQSA>
+    <xmx:b58qa59d0TdaUqCMmfJpgYPPskuZxd6_aQxJvCQGqkE_JJFVrm0O9g>
+    <xmx:b58qazNNYFWhD-uPntDd3iPoijytJ-hefR0WCedoJkrBx0Os9fTR3A>
+    <xmx:b58qa2GCX2876amQUp4E8A88mBE21GU5ynYEiFTOw4uDny4Mm5MCfQ>
+    <xmx:b58qaxy30lPcXKACis11ej__blguuURcB_5NRae8HSL7ZsB2rtSMYd0U>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 6EB1FF80093; Tue, 22 Dec 2026 11:03:57 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -111,53 +77,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 22 Dec 2026 17:03:36 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: zillowez@proton.me, x86@kernel.org
+Cc: "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
+ "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>,
+ "H . Peter Anvin" <hpa@zytor.com>, linux-efi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Message-Id: <5e819918-bc00-4dff-add8-893a231257f4@app.fastmail.com>
+In-Reply-To: <20261222-x86-efi-mixed-fixes-v1-0-80ec5efaa978@proton.me>
+References: <20261222-x86-efi-mixed-fixes-v1-0-80ec5efaa978@proton.me>
+Subject: Re: [PATCH 0/2] x86/efi: Fix mixed mode boot with RAM above 4 GiB
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-DMA_NONE is intended for debugging purposes and is not a valid
-direction for DMA mapping or synchronization operations. Passing it
-to these operations triggers a BUG_ON().
 
-Remove DataDirection::None to prevent this at compile time. Users
-requiring a placeholder can use Option<DataDirection> instead.
+On Tue, 22 Dec 2026, at 15:43, Zaid Al Shareef via B4 Relay wrote:
+> A 64-bit kernel booted by 32-bit EFI firmware (mixed mode) can hang or
+> crash early, with a black screen, when the machine has RAM above 4 GiB.
+> There are two independent causes, both of them a physical address that
+> the 32-bit firmware only gets the low half of:
+>
+>  - the memory map passed to SetVirtualAddressMap() can be allocated above
+>    4 GiB (patch 1);
+>  - KASLR in the decompressor can place the kernel, and with it the
+>    trampoline the firmware returns to, above 4 GiB when the boot loader
+>    does not go through the EFI stub (patch 2).
+>
+> Both were found while debugging why a distribution's ISO did not boot in
+> QEMU with IA32 OVMF. I have not reproduced either on real hardware.
+>
+> Testing: with both patches on 7.3.9, the ISO booted 4 out of 4 times in
+> that test. The patches apply unchanged to v7.4, on which this series is
+> based, but I have not booted v7.4 with them.
+>
+> An AI coding assistant (Claude Opus 5.5 in Claude Code) helped to find the
+> causes and to write the patches, as each changelog says.
+>
+> Signed-off-by: Zaid Al Shareef <zillowez@proton.me>
+> ---
+> Zaid Al Shareef (2):
+>       x86/efi: Allocate the runtime memory map below 4 GiB in mixed mode
+>       x86/boot/KASLR: Keep the kernel below 4 GiB on 32-bit EFI firmware
+>
 
-Fixes: 05aa6fb1c21d ("rust: scatterlist: Add abstraction for sg_table")
-Cc: stable@vger.kernel.org
-Suggested-by: Alexandre Courbot <acourbot@nvidia.com>
-Signed-off-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
----
-Changes in v2:
-- Remove DataDirection::None instead of rejecting it at runtime,
-  following feedback from Alexandre Courbot.
-- Link to v1: https://lore.kernel.org/r/20261219194138.1281692-1-georgeandrout13@gmail.com
----
- rust/kernel/dma.rs | 7 -------
- 1 file changed, 7 deletions(-)
+Thanks for the patches.
 
-diff --git a/rust/kernel/dma.rs b/rust/kernel/dma.rs
-index 580e1c3427bc..19d05f667758 100644
---- a/rust/kernel/dma.rs
-+++ b/rust/kernel/dma.rs
-@@ -322,12 +322,6 @@ pub enum DataDirection {
-     /// The device will write data into the buffer for the CPU to read.
-     /// The cache for the corresponding memory region is invalidated before CPU access.
-     FromDevice = Self::const_cast(bindings::dma_data_direction::DMA_FROM_DEVICE),
--
--    /// The DMA mapping is not for data transfer.
--    ///
--    /// This is primarily for debugging purposes. With this direction, the DMA mapping API
--    /// will not perform any cache coherency operations.
--    None = Self::const_cast(bindings::dma_data_direction::DMA_NONE),
- }
- 
- impl DataDirection {
-@@ -361,7 +355,6 @@ fn from(direction: DataDirection) -> Self {
-             DataDirection::Bidirectional => Self::DMA_BIDIRECTIONAL,
-             DataDirection::ToDevice => Self::DMA_TO_DEVICE,
-             DataDirection::FromDevice => Self::DMA_FROM_DEVICE,
--            DataDirection::None => Self::DMA_NONE,
-         }
-     }
- }
--- 
-2.47.3
+However, this issue only exists in artificial scenarios on virtual machines,
+where you would arguably prefer 64 bit firmware anyway. Real, crippled 64-bit
+machines shipping with 32-bit Windows would never have enough memory to hit
+this.
+
+So I don't think we should merge this.
+
+
 
