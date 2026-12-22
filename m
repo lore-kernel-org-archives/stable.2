@@ -1,95 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797951205;
-	b=He54PjxkIReRbRraDTH8aanPG6GzmtV2LTvZklvhAgJFzeovJAvriYvf6BbG3fWcUt7h
-	 9rhhU7PvD0a7t8P5kV3iDCVduEmzMeFZINUdxSAHCq/WjTrTL/7pHeV/ame0jsy4VTNE9
-	 LOjhsewcsDmcD41e08d7rJdrKaDCAck5VdxegPfVKK37lhPzGXO4ahAltxPENZIFBEPLj
-	 K7vMm6eodCU6+2+HRbLgIDgGaExT6nbMUIokpofT+d9YZ1vL63mDLC0GkUBTtH9f3z6ip
-	 2tCilA7Bz5PX4Mv7PtZXzSk86eJWQeY58TISe5MfFZsUBosSahKdg2Fs+20CD/vTGiA==
+	t=1797951838;
+	b=xOw0zJoqfABv5Yak/snZKvRwEeUZz9bLffHd4ufUe5IBuWfPnNewU/28NZGdql4t96rl
+	 z27GDneRs9B5uWZN0v0QVNZWeVfQV69viz49hctqg7HQbsTv34FqoApxEuBcOctybDHA6
+	 1E+hSR+k090WpjvRrVLPnSS7EHlHzRdvgbz1mkR8rsQqqmTKGYTtnz9gB6gEL0xCD57jd
+	 M+OkvV62oXT8KQE2VfDDrJ0Vog/nUneHPcsQzQ76voaeCv3cAvKglk6a8pkZGBSGSTntO
+	 MPCru+LxH8x8TE5x9PaAtkvXyB6pVF8OOZO5GN0K7gCv9sPG+xRn63deDeexzNn7BtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797951205;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NjEoBeloeO7qgk/gtYIgYF/bNzt9ReDHx8QvcoSTuJU=;
-	b=P/H50OuzxuulreX8aAoqCuDzX+6cwVvPnVEC8RYKqnle4m24ECCNOIgFfsiD6Ljs7q8i
-	 qKmAYYVPXlMGXydHI20rptZZSNffILV/NsCf7IMnLitAhqesXEZpt5FaOgs+hVshJSzRV
-	 vUUWd8aytmKHm6NwcnDiWp8LUGqd1BurLsD5+LEiNx7s/hqyL5ofGogpEL3DUgr4l0Mjv
-	 MmzZUKpbyzoVnFSI/INAcwC5HxNwcpyJ0++Km1SmpO/XDWsT1VzHJjNlEVPdvTh7bp8Bw
-	 eUM003ocUjz1prTwe72uhFmnNwpinrSBSmEZhdzMFhoKdH+C5qqmSl8+gaOBgZB0HRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951838;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=J4ZUWNpQpwXBRgvF8nZ/0p3qXOgUkdz7qCgfi41IljU=;
+	b=vnKiXiBcbO/V5VuZT8a2rB2Y9P8EY7faxNiIvq9nFIzW+awn9jLro1l8vhn9f5zTDwsa
+	 1vHnmzRqDqrNjXpcv1yl2FrTBLfXjMLioxu3J8yH/MzNlbf+2sIDCNbgkBGb2zJIk/dSB
+	 61LdbLckwN8Y+/2VRlGBqGb3koWWiy/2NTmDNTLtnb80yGkevfPng+xfeofeqs4grp0uH
+	 wYdo/di26qvfc+v2NQAa2J/kZ9J4MLCvmAPOUYM8fNUoMKwmgkM73uRBou40ucfGT4zA9
+	 XxVB9bNW03XK4hF88NFaY44indDN3cY2VHHU//L+el2MsHKf/isfsHMYTE2g2WSa34w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dGaVCKTQ;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xlu8yzQx;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE6AB606A685
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 14:53:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE6AB606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7009F606A333;
+	Tue, 22 Dec 2026 15:03:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7009F606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dGaVCKTQ
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38aa699ce1cso1605521eec.1
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 06:53:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xlu8yzQx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797951204; x=1798556004; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NjEoBeloeO7qgk/gtYIgYF/bNzt9ReDHx8QvcoSTuJU=;
-        b=dGaVCKTQ5uOZ5/2hdmlF6lcCqZjemEezBnYLWPzMW4sj1w75HxiiHlx+xwXENMADi9
-         Bbd9kjdVj7N+h0HSgMtq8V6dIYEsRe2jZa5nnpsW5pc+D/0ZYK26NHnkzdgVyNz18vjY
-         W2mHAVYoFgYShj7bcCx6j+5CGN1cyrNSpSDL/sSfO1l0Xya74fXsiJ4WLlyLZO1YJMVo
-         MXqBV4GW33BvM9fECA/20vThMeH7msRc/xRv1cxC/a3DozBuv+TUEjM009lQz2d+XGXb
-         67D89LltzimSPmTdFBRaktfcdF+VxFPBqLX1ADEfyTtONcV1EHBkZK8neutCdabKMXHD
-         1ebQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797951204; x=1798556004;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NjEoBeloeO7qgk/gtYIgYF/bNzt9ReDHx8QvcoSTuJU=;
-        b=sCxuAE0XlbA4ISzCZzmgK/AKFh+5ttosbRkf3L4GHVJObOvaW6f7fZHHD/qpf5pV4p
-         zQDj7rfO7AlDgqozhtEnzPHWJOPSR9HhPZdl8f/RPUlv3OJx/w7HjS48usQceyq6F10N
-         TmJR18HYoan9Rco2k7v7On5K3eeE2xTOfObGye7LrFSuz41IdYmAK8KmQx2iq+JXkZR5
-         t+2Do94mrEzGQiJ0/NiNtuPucFF0ep2U5oFkrWAHHkbMZLCBXNay1lPEGQ0P4ggOk+YH
-         7a8TTGDp7/kTBGzXYbtWYGbSNV5qXqfjE1MQvpy+Rv1m+uaw/F5LRGPW7UMJaLjzW23Y
-         vCbw==
-X-Forwarded-Encrypted: i=1; AL+hErE7jzKTAYYeqRIKU78eEdzG1LLJ+EjsYyKSrMflKKHn6dGLaaNGfRpWjbzwuMtWs5ahHGB+43k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF9yh0h/EPz05lIVjsVSCb5qbS9WbHoZeOjvj8s/690lw8JL6+I
-	TJdC9ocOCygABsL4fT2f9T9NnRVU0DY4ZQmtUXvUcaBUKxjMGPRq/o9m
-X-Gm-Gg: AZFdTZeQ3kjXbOQv2DMb6JrL5eq360B1iotc9pV8ErmDuOh6rl4TrfUIpWTWhrUDD0D
-	8d+eq/rG9iyPtAGjtWmN4e3vdzoZ1DbUFRS6A8O1f8lJGaZRHdSN8fIxuJSxTEWCZi2/dbqoAT/
-	c31I/2CfqXsyeU8KKEh4za/06x6oHguK65/OippqxLH83fza+BF6r4ncnp7wJzz+R8oKPi/mLTG
-	24l549Y3i0vykH31jk9dn7xr0mPcTNq1UFY0Ouy0jWTRs8V8SjRTM10mwCQMEtWjrwPH+VwdMw4
-	GBSkC7y79ehgJJnTgoCrPgeUMSOe5aLdtsKS4j5+LCEGItgbJugcZB382hVzG9p6/aJ+Ef+cT+D
-	2JBDGLe4pI6c6zjvPtjpBgRC4gfHJadB0BUfe/6Hswae8akt/ltxN1VlUaWsL4gBJuMeh95w9tX
-	3MN0AcLO7y2vJBbm2qAcZZCcaEpqiiVn3WMQ/xI1k9r2oWo86ieXuVqAlaPQP+naW3QNdGz+K0/
-	AqKO10YtwxpS2tc4Ghi2HDFIkQENOkzTQ8NWv4jCppF/nAMmREyXh7EWtgbD55BumYS+SdnJetp
-	JDqODAkYeJ1DIqZT+06Oylx6PDVrBJhkfJiQhcqzWRri6hZyo1ZuIGnzOCBK7ICKBY6mMov5LRy
-	jSxEj8PIU8wwRGPqk6ohX3A2Muc08x+9BiE0Sx9DiuA6A
-X-Received: by 2002:a05:7301:1691:b0:384:3123:a0cb with SMTP id 5a478bee46e88-38b278ff3camr2885136eec.27.1797951203794;
-        Tue, 22 Dec 2026 06:53:23 -0800 (PST)
-Received: from DESKTOP-TQQQPP3 ([211.226.111.4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394418sm33932584eec.27.2026.12.22.06.53.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 06:53:23 -0800 (PST)
-From: soovwv <soovwv@gmail.com>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	soovwv <soovwv@gmail.com>,
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797951838; x=1829487838;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=J4ZUWNpQpwXBRgvF8nZ/0p3qXOgUkdz7qCgfi41IljU=;
+  b=Xlu8yzQxDorR34EDceQ7+qbANFiTRJfxLAtmxT5bwKCnc2zRAtnMtL5b
+   Q2uhqZN0Yv7XeHP8wGjuYFm+wpBNcRo80y1vWXKCiU0jmTMjq6lncdPbw
+   d2UQhW5+A2tjpxWLi7CqtIV1QZ7xf3fg3Qa9Ds9usznJ1z8t3brnscJ/3
+   HTcRdx2KKoAEhlsQibEua9uCXiryZAzB9kjAtfC2D5iqIhAhAZ1RIvHaO
+   stLADzfG1AySGBMk08uVi/Qeyif+PLmLcrRYehzvZbBTopqTYQDHJxbYW
+   Cd/dzK4Z7nP2qoSxrAwcrAg7uAIcxV5bYntCDk7hGHcyUEeNBch0CXecw
+   A==;
+X-CSE-ConnectionGUID: /kI87g9BSdG+ryUxF797xg==
+X-CSE-MsgGUID: kkrXmwUYRnCXEBZ1971JeQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="6920688"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="6920688"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 07:03:57 -0800
+X-CSE-ConnectionGUID: WU45dDbwRoykSFgsm/bTqA==
+X-CSE-MsgGUID: XEY+kV/LR3KkDHYK1FiEwQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="19148159"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.252])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 07:03:55 -0800
+Date: Tue, 22 Dec 2026 17:03:52 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
+	Lee Jones <lee@kernel.org>, correctmost <cmlists@sent.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] nsproxy: restrict setns() via pidfd to the caller's pid namespace
-Date: Tue, 22 Dec 2026 23:53:12 +0900
-Message-ID: <20261222145312.54636-1-soovwv@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.2
+Subject: Re: [PATCH v1 1/1] mfd: =?iso-8859-1?Q?int?=
+ =?iso-8859-1?Q?el-lpss=3A_Register_dummy_IRQ_handler_for_I=B2?=
+ =?iso-8859-1?Q?C?= host controllers
+Message-ID: <ayqRWE6cOwM7aAoB@ashevche-desk.local>
+References: <20261219083932.1005277-1-andriy.shevchenko@linux.intel.com>
+ <ayqAdy3n4ja5jHew@black.igk.intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,84 +83,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <ayqAdy3n4ja5jHew@black.igk.intel.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-pidfds can cross pid namespace boundaries: a task can obtain one for a
-process outside of its own pid namespace hierarchy through SO_PASSPIDFD
-or SO_PEERPIDFD, via SCM_RIGHTS, or through file descriptor
-inheritance.
+On Tue, Dec 22, 2026 at 02:51:51PM +0100, Heikki Krogerus wrote:
+> On Sat, Dec 19, 2026 at 10:39:32AM +0200, Andy Shevchenko wrote:
+> > Some firmware leaves the GpioInt() pad of an I²C connected device, such
+> > as a touchpad, configured in Direct IRQ mode, i.e. routed directly to
+> > the IO-APIC line used by the LPSS I²C host controller. Until the consumer
+> > driver reconfigures the pad, the idle level on it is seen as an asserted
+> > interrupt that none of the LPSS child device drivers claims. When the
+> > consumer driver probes late enough, the kernel detects an interrupt storm
+> > and disables the line, which leaves the I²C host controller, and hence
+> > the touchpad, non-functional.
+> > 
+> > Before the commit 9140ce47872b ("idma64: Don't try to serve interrupts
+> > when device is powered off") the problem was hidden by the idma64 driver
+> > that blindly claimed all interrupts on the line.
+> > 
+> > Work around this by registering a dummy shared IRQ handler for the LPSS
+> > I²C host controllers before adding the MFD child devices, so the line is
+> > never disabled. All of the faulty cases observed so far are with I²C
+> > connected devices, hence limit it to the I²C host controllers.
+> 
+> Instead of working around the problem like this, why not just disable
+> the Direct IRQ mode with the pads used as GpioInt()?
 
-Commit ee8323fdc827 ("pidfd: restrict task access ioctls to the caller's
-pid namespace") made the pidfs namespace ioctls fail with -EREMOTE
-unless the target is visible in the caller's active pid namespace, and
-commit 0a5864ad213c ("pidfd: restrict pidfd_getfd() to the caller's pid
-namespace") did the same for pidfd_getfd(), following the rule that
-operations which hand out resources of the target require this [1].
+How? I would like to see problem solved this way, but I have no idea how
+to achieve that without ugly hacks all over the kernel.
 
-setns() with a pidfd attaches the caller to the target's namespaces.
-validate_nsset() only performs the ptrace access check, which does not
-take the pid namespace relationship between the caller and the target
-into account. For a pidfd whose target is not visible to the caller,
-PIDFD_GET_USER_NAMESPACE, PIDFD_GET_MNT_NAMESPACE and
-PIDFD_GET_NET_NAMESPACE fail with -EREMOTE, while setns() on the same
-pidfd with CLONE_NEWUSER | CLONE_NEWNS | CLONE_NEWNET succeeds.
+Note, this has to be done _before_ pin control driver is even considered.
 
-The pidfd_getfd() submission noted that setns() accepts such pidfds and
-left it alone because it requires CAP_SYS_ADMIN over the namespaces
-being joined [2]. That requirement is met without any capability in the
-caller's own user namespace when the target is in a user namespace
-that is owned by the caller's uid and is a child of the caller's user
-namespace: CLONE_NEWUSER is installed first and the remaining
-namespaces are checked against the new credentials.
-
-Apply the same rule to setns() and fail with -EREMOTE unless the target
-is visible in the caller's active pid namespace. Callers in ancestor pid
-namespaces are unaffected. As the check is done before the task lookup,
-a reaped target outside of the caller's hierarchy answers -EREMOTE
-instead of -ESRCH.
-
-I led this work and used an AI coding assistant as a tool, including for
-the patch and this changelog.
-
-The problem was reproduced in a QEMU guest on c912c0c963de, and the fix
-was tested there. Of the 39 pidfd, namespaces, pid_namespace and
-filesystems/empty_mntns selftests, 38 pass both with and without this
-change. clone3_empty_mntns_test fails the same subtest on both kernels.
-
-Link: https://lore.kernel.org/all/20260925-gewischt-auftrag-tierzucht-c153cb3f9f74@brauner/ [1]
-Link: https://lore.kernel.org/all/20261117152332.1221-1-arpe1618@gmail.com/ [2]
-Fixes: 303cc571d107 ("nsproxy: attach to namespaces via pidfds")
-Cc: stable@vger.kernel.org
-Signed-off-by: soovwv <soovwv@gmail.com>
----
-
-Notes:
-    -EREMOTE is a new error for setns(). The check is done before the task
-    lookup and before the ptrace access check.
-    
-    On whether this should rather follow procfs: in the test the caller has
-    its own procfs instance for its pid namespace, so /proc/<pid>/ns/ of the
-    target is not reachable for it either.
-    
-    A reproducer goes to the maintainers separately.
-
- kernel/nsproxy.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
-index 2dcf105..0c17b87 100644
---- a/kernel/nsproxy.c
-+++ b/kernel/nsproxy.c
-@@ -410,6 +410,9 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
- 	struct nsproxy *nsp;
- 	struct task_struct *tsk;
- 
-+	if (!pid_in_current_pidns(pid))
-+		return -EREMOTE;
-+
- 	/* Take a "snapshot" of the target task's namespaces. */
- 	rcu_read_lock();
- 	tsk = pid_task(pid, PIDTYPE_PID);
 -- 
-2.55.0.windows.2
+With Best Regards,
+Andy Shevchenko
+
 
