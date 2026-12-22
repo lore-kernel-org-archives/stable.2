@@ -1,68 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938166;
-	b=2nX3dm6m5xZVzpmV6/0LvpMfx1vtf+kADFbRKsQJfwOJPy416tnNi4XTTyBcbfvl+axF
-	 7wrImwku1FeenwZ2r6zp4rb0ujIcQ13yMvwRcCzVYWla/V+qJ4Z5Rh6NknV4wstkfxMZJ
-	 6oqTJkhlrNIeiTL6SOkhlhuXO3J0HnJ8kjBkhl8n6V/NCZPQYMcSowt/M1OPVqsT3Jgtr
-	 UZJgk2h1Woh3CY8gL73TOgev6AQrEPaX0WdGTCm5AO9vhDcI36ayLjNj3YW/C3UoXoJlN
-	 YSz+bUrbAxUrwofLv7FimPdobHD1A9RhWfVNjCVqyTKj+3xxh8AueP3+i9PIhneBazw==
+	t=1797938329;
+	b=ulCM0V/58njshqwQ2oFifMdOLGhMRH49eRDmHQQsrbGakd3c0PWYRnpZ8wLrasctkoJZ
+	 nA4oTF0oo7bri0zwS2S9JvxBPwJMmyrzA7v/Rr0pOK26OoG4v06aPtsmG0v3HdXtqG3SF
+	 pJxsBzD7UgfoWA+Uq3H8sLM3CqW4F12Cj1/2+D0lYycCPj48mJENCKksidZ2I9TVSKNv8
+	 lbNvJum6suoMjKswqgE72mMBuwjkd0v0ocVYfjQGJP20icDC/Mqs67R4bsZfhEOLqst+X
+	 UWJP2HSsOG5xvDsLQNJ4xAinZbCqAy4yUdlWFn+dBZ5QK0m1YrEjmYBcvcZLHB8+gcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938166;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=dpRBLYTqmDoe9trbb6Yyxo3cOThtKAsSe+9d+C7fqSQ=;
-	b=CRzoLnjhRZYu7eM7/zoEemwQnp1W9B6lLlWh7Y2LWwg2XHaIw+2uMmo0hCU84J8nnDyb
-	 8a7lxOtfVSzq40G91N9axyS8oCEcAPSq5vmBRtsaTjHi8jf9yB3+M/mr6ZkHzilPmdwlS
-	 KdTrkv0K15lGAs5e7ZxbgvZ8nCbbtrkPHPP1wR3JFWV+X2rukhcQfsAu9W9wwOBFwvtkA
-	 TLbIWKY9wWV2N0POU0T2TfWgfRtZeJadCZBG+PWkyHnjPrsDfUsIVw6L6srhw7MV+X82x
-	 tG7a1dChoWa7YAf1U9zfwublIIJkoCpZfei3xlKkpk2LO+9wNKomOthR5X6ZKfZ+tuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797938329;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UJfGOmsoN4M09pZUVbPraI9BzmIE0KKXpnx3ntzy/R8=;
+	b=PsBSFV8jl45aEgBlbqtLZyUMJscoHLTfPS2J4div6F+XrJfiw+jLxI0HJFXg+JOMSCUZ
+	 fCf8hXtMTKTO+5oqTHzkDEG0s7JUFFOiDTo/xA+OFUM5VMOWDIeWz31bmSTLzMO+HRpaR
+	 Riv/rjmIDFgKqC35VZQbjSvEUnEOywepr36BfNeQz00/25k161T9CsIYsyDwDlhY1hHkl
+	 myT1esKl+/igHAmPrWvhEOvzvyJkwFWq9hMMvieTRp/XznGCwRLue87ZTHK9DJFO3y01K
+	 tU6M/KohFBIkzKV9mOGVSZ6ve6WNHNRe5JPUtBYqs0ayRMSz5UOL03Qy+WnqXT7ts6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hKm0ZJGB;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qzNPRNXf;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40300606A334;
-	Tue, 22 Dec 2026 11:16:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40300606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D0A0606A31A
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 11:18:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D0A0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hKm0ZJGB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=dp
-	RBLYTqmDoe9trbb6Yyxo3cOThtKAsSe+9d+C7fqSQ=; b=hKm0ZJGBn8cGIAGfgi
-	NOCZEdMhqUsrc3DgLYhKQ8UOFtWjV7e+58exjjFsXsWMH6jVQcLUgklknV+6QVx2
-	MuuOego2jSkHGNwV11LRTveQ0YxZ2ZD0GNjNNbFQxfeBpja3TTfXlOETMt1XJD0d
-	aZKtnTnzY4dS3QTdGuL5nzghU=
-Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wB3VRHGWyprC8oMQg--.63098S2;
-	Tue, 22 Dec 2026 19:15:18 +0800 (CST)
-From: shaos <shawnq1@163.com>
-To: linux-ext4@vger.kernel.org
-Cc: Shawn Shao <shawnq1@163.com>,
-	Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Jan Kara <jack@suse.cz>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	linux-fsdevel@vger.kernel.org,
-	Eric Biggers <ebiggers@kernel.org>,
-	fsverity@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qzNPRNXf
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so5591545e9.2
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 03:18:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797938327; x=1798543127; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UJfGOmsoN4M09pZUVbPraI9BzmIE0KKXpnx3ntzy/R8=;
+        b=qzNPRNXf2BM7YgeP1tSaYhRhCUoVpU7d0RkFFU5EbLEgKM+EiJsZpBvah8aBr+pBlQ
+         5O5+SvkgTGjlB0JLADhAnJ0oVSVamem/mWGzXS+Mho/DPIq8Ktkpryab8zpe6x7dBG49
+         SHjedfawh9VEkmtr+DEAUUqb1WzQl2ikIsJ7emPxHusJSOdtwwXjBMVKObIeCej4MGgI
+         1kEpaQ5Dpx4e8NsJChoWS7vp232lcHeuF1rCncgoA+zXkqDOslTs7lrzgcratD07YTU5
+         ou5fIWOwpdk8nUzls+2lmslNyBLrEmRb9OkKH8BnHDQGMcjUB9bhbU58IFOJTrLsOQHo
+         IF6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797938327; x=1798543127;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UJfGOmsoN4M09pZUVbPraI9BzmIE0KKXpnx3ntzy/R8=;
+        b=UTKtxmViX8fEnryYnqGK+78GyN2GLZUepWAOxUXL5P5CL0MLCFapN+PC9cEJtOAu6W
+         l/wTbzgPY9hG0b+BuDR9ZejOnbZ4bxtcpRnLSo6jSBEc5Oe7mIDQI+UjwSu/Rm/8r4Hc
+         BBUvJexh4HfkaUFzgQ/Pel6y9LiXbyrjiP06SEE/KSL76FRbl3AzPVPiZp4oRpCs5TYO
+         tbUbbueAZBeHDPjNJedlQki2J+Jx9TzfsO1aYZm6mvTHOvR+TZLZJ0Q6sZOJIxLozwhK
+         sJYM5BOJLUVMWBEURy4B+1UHn4r1fsP6ME0HrcAGohmpI7QXkkGGDeDr443nrnZtj80k
+         j1/Q==
+X-Forwarded-Encrypted: i=1; AL+hErGawiIcF9KBmgfS4t9CYbrNxFltX6Uj7ju4K8H5PVl9AWV4mnAnM5/uTvgWNmW5Eq+EnE/Q46c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHcyx0M0tqjlUcWgqlMARSF56ZI/8+/8kh3Rh4OfLiBkRruE0fe
+	AnkvInHKxWOxesRZyFXWvXLLAZuClqU2SW9soh1Wlh618qua2YgNkikv
+X-Gm-Gg: AZFdTZdvNBJjrbqPVNYSCY9ml569vnvPRXVqC7Puz/6pleVFQgBmCb5bLWRLPrXCGbf
+	LtapVQIcoMAre64QIyGBLxU42S+lCFlOD9csImHJgw0222+KWFvOlfAzGWY2hoCFztJXEQCx85g
+	OfXCb9c8Y5fcMyGTDXqnb2nIlYVH8oVpdhNkYJMixlKDL0LZ7/9BeJmcoqgpyghqb6ADbAgZGVk
+	/0c0zQ7W0gT0gDGUGy7VOKZgaHpprk3uxb9ea8bo9SiXpBD/WW+TdyTs7MtMSweEbCGAS6C8du3
+	8pkRAp9tmCqyKZEj7UTuez2F0LECSu4c8UftZXyIJYs4rxwSdmTZrhqdrt8idXL427g2IP5zbvR
+	66papcUG30XH3Nf5Voqic05OyMMMnhzTPhwWGCWb0MAzdTod5FC6BNOVuHMx729V/+RF2uLjgF6
+	ReZDYL9i61yAidt39sQ1l0Nw0s4/yj+xbfv7rEWVDF4Zw9KvenDGqol6XJ/Kfu1QcLT53HKjIb7
+	3QmWF6iwelNQIIv6A0ga6Zzo5rSzEw0b6/Tp5gmkr5GdieSTmCoTWoRfEfFRbOdNFXFQKgh4PO1
+	GGbMWliYJH3ZXirspmovEKGSHSz98i1jQuCMNdGQSnwJcPCWO59573hv/ulOlFLR9a2u1KXs9VU
+	ggMrmlNmSXnLKTEyasjky5xxMJ8/DKpfgTVz3KCYcDFEljpYofX1cGTy1//IPUaWojnrJ06DgUR
+	Fj9ldDmFDzoVS3JMI8CjHp9JfOj/UDMW5TH/s=
+X-Received: by 2002:a05:600c:4049:b0:4bd:d10f:ff0b with SMTP id 5b1f17b1804b1-4bdd1100130mr19473005e9.32.1797938326654;
+        Tue, 22 Dec 2026 03:18:46 -0800 (PST)
+Received: from fedora.tail98ccd.ts.net (p200300e12744f50086a5c995564dea67.dip0.t-ipconnect.de. [2003:e1:2744:f500:86a5:c995:564d:ea67])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm263743545e9.15.2026.12.22.03.18.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 03:18:46 -0800 (PST)
+From: Christoph Loy <loy.christoph@gmail.com>
+To: Bjorn Helgaas <bhelgaas@google.com>
+Cc: linux-pci@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Christoph Loy <loy.christoph@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] ext4: verify hole ranges in mpage reads
-Date: Tue, 22 Dec 2026 11:15:17 +0000
-Message-Id: <20261222111517.216640-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261222111501.216609-1-shawnq1@163.com>
-References: <20261222111501.216609-1-shawnq1@163.com>
+Subject: [PATCH] PCI: hotplug: Assign bridge windows when rescanning non-hotplug bridges
+Date: Tue, 22 Dec 2026 12:18:03 +0100
+Message-ID: <20261222111803.35010-1-loy.christoph@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,66 +100,96 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wB3VRHGWyprC8oMQg--.63098S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AryrGFWrWF1xZr1rGrWrAFb_yoW8Zw1rpa
-	9Ygas3GFZ5W34xCws7XF1vvryrGa4rCr4UGF97Xw13ZFy3Xa18GasFga4Y9F4jqrZ7Xa4S
-	qrs8tFy7XF1UA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piNzVUUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzwdte2sqW8fW-QAA3o
 
-From: Shawn Shao <shawnq1@163.com>
+On a Dell XPS 15 9570 with an Alpine Ridge Thunderbolt 3 controller,
+hot-plugging a Thunderbolt dock after boot left the Thunderbolt host
+controller (NHI, 8086:15d9) unusable: boltctl list did not show the dock
+and the thunderbolt driver failed to probe the NHI.  Booting with the
+dock already attached worked.
 
-ext4_mpage_readpages() zero-fills the suffix of a folio after finding a
-hole. When mapped data precedes the hole, the bio covers only the mapped
-prefix and the zero-filled suffix is not verified against the fs-verity
-Merkle tree. This affects ext4 when the filesystem block size is smaller
-than PAGE_SIZE (supported since v6.3), or when large folios are enabled
-(new in v6.19).
+The root port is managed by pciehp.  The NHI sits behind 03:00.0, a
+non-hotplug bridge that pciehp does not enumerate.  The Thunderbolt
+firmware powers the NHI up a few seconds later and sends an ACPI Notify
+event, which makes acpiphp_native_scan_bridge() rescan that bridge.
+Because the bridge was empty during the initial scan, its memory window
+had been disabled as unused:
 
-Submit a pending bio before synchronous verification, then verify the
-zero-filled suffix before completing the folio. This also keeps the
-all-hole case covered by the same range check.
+  pci 0000:03:00.0: disabling bridge window ... (unused)
 
-Fixes: db85d14dc5c5 ("ext4: allow verity with fs block size < PAGE_SIZE")
+acpiphp_native_scan_bridge() then only sized and assigned resources for
+the subordinate bus:
+
+  pcibios_resource_survey_bus(dev->subordinate);
+  pci_bus_size_bridges(dev->subordinate);
+  pci_bus_assign_resources(dev->subordinate);
+
+pci_bus_size_bridges() turns the bridge window into a request with a
+size and alignment but no parent, and pci_bus_assign_resources()
+allocates the NHI BAR inside that unallocated window.  The allocator
+treats the sizing value as a real address and places the BAR at
+0x00100000, inside system RAM, while the bridge hardware does not
+forward that range at all:
+
+  pci 0000:04:00.0: BAR 0 [mem 0x00100000-0x0013ffff]
+  thunderbolt 0000:04:00.0: BAR 0: can't reserve [mem 0x00100000-...]
+  thunderbolt 0000:04:00.0: error -EBUSY: cannot obtain PCI resources
+
+Assign resources for the bridge itself as well, using the helper that
+pciehp and shpchp already use.  pci_assign_unassigned_bridge_resources()
+sizes the bus below the bridge, allocates the bridge window on its
+parent bus, assigns the devices below the bridge inside that window,
+and programs the bridge's base/limit registers.  The NHI then lands in
+the free hole of the parent window:
+
+  03:00.0 window -> [mem 0xca000000-0xca0fffff]
+  04:00.0 BAR 0  -> [mem 0xca000000-0xca03ffff]
+
+Calling the helper on the enclosing hotplug bridge is not an option:
+commit 77adf9355304 ("ACPI / hotplug / PCI: Allocate resources directly
+under the non-hotplug bridge") moved away from that because resizing
+all hotplug bridges could reserve extra I/O space over ACPI GPE
+registers.  Assign resources only for the non-hotplug bridge that
+gained a new child.
+
+Fixes: 77adf9355304 ("ACPI / hotplug / PCI: Allocate resources directly under the non-hotplug bridge")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shawn Shao <shawnq1@163.com>
+Signed-off-by: Christoph Loy <loy.christoph@gmail.com>
 ---
-Changes in v2:
-- Verify the exact hole range and submit the pending bio before the
-  synchronous verification.
+The fix and this changelog were drafted with an LLM assistant and then
+reviewed, built, and tested on the affected hardware.
 
-Tested: Five-image x86_64 QEMU run with 1 KiB ext4 blocks. A tampered
-tail-hole read returned EIO; clean and valid sparse controls succeeded.
+I do have to admit that my knowledge of PCI is rather limited, so I might struggle with
+answering questions.
 
- fs/ext4/readpage.c |   16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ drivers/pci/hotplug/acpiphp_glue.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/fs/ext4/readpage.c b/fs/ext4/readpage.c
-index c7b6cdb2e1243..06db84ceccd09 100644
---- a/fs/ext4/readpage.c
-+++ b/fs/ext4/readpage.c
-@@ -252,11 +252,19 @@ static int ext4_mpage_readpages(struct inode *inode, struct fsverity_info *vi,
- 			}
- 		}
- 		if (first_hole != blocks_per_folio) {
--			folio_zero_segment(folio, first_hole << blkbits,
--					  folio_size(folio));
-+			size_t hole_offset = (size_t)first_hole << blkbits;
-+			size_t hole_len = folio_size(folio) - hole_offset;
+diff --git a/drivers/pci/hotplug/acpiphp_glue.c b/drivers/pci/hotplug/acpiphp_glue.c
+index 78e3effbb..1f55690fa 100644
+--- a/drivers/pci/hotplug/acpiphp_glue.c
++++ b/drivers/pci/hotplug/acpiphp_glue.c
+@@ -465,8 +465,17 @@ static void acpiphp_native_scan_bridge(struct pci_dev *bridge)
+ 		max = pci_scan_bridge(bus, dev, max, 1);
+ 		if (dev->subordinate) {
+ 			pcibios_resource_survey_bus(dev->subordinate);
+-			pci_bus_size_bridges(dev->subordinate);
+-			pci_bus_assign_resources(dev->subordinate);
 +
-+			/* Any bio below only covers mapped blocks. */
-+			if (vi && bio) {
-+				blk_crypto_submit_bio(bio);
-+				bio = NULL;
-+			}
-+			folio_zero_range(folio, hole_offset, hole_len);
-+			if (vi && !fsverity_verify_blocks(vi, folio, hole_len,
-+							  hole_offset))
-+				goto set_error_page;
- 			if (first_hole == 0) {
--				if (vi && !fsverity_verify_folio(vi, folio))
--					goto set_error_page;
- 				folio_end_read(folio, true);
- 				continue;
- 			}
++			/*
++			 * The non-hotplug bridge may have been empty during an
++			 * earlier scan, in which case its bridge windows are
++			 * not assigned yet (e.g. the Thunderbolt NHI appearing
++			 * after the root port was already hot-added).  Assign
++			 * resources for the bridge itself and everything below
++			 * it so the bridge windows are allocated and programmed
++			 * as well, not just the devices behind them.
++			 */
++			pci_assign_unassigned_bridge_resources(dev);
+ 		}
+ 	}
+ }
+
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+-- 
+2.56.1
 
