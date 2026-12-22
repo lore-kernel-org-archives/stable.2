@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797976656;
-	b=wl2eWm+A0LHeciouKlwLo3v1P9DyT6zpKye+HsSek6xR9u+u8TGrpfqIiFyTjDr/uklj
-	 LBQJvYOOVDfIxLjpDB0+VcVYLTwm18qomcO6RLt1towcjn3lMMxX3FaTH5k9cNXnAhtHe
-	 jHAm76dprB8l8kXFtcRXyPkyWgYb31hm1tpo5q/3kpHmDqRC0/fciIa9NRfjhrRXKtf+T
-	 Omdu6dhP9E7idG4wOHUUEHFD1YIgbZxNhCq725JO6NpNQoWsE3GRKrp82Sace/qGu8/vS
-	 5fCamPOHDLDlDzGHpJf6C3zYzLamHeukutWWSIx1K/3+aMB/pVIK3jfBHW25QBxun/A==
+	t=1797976662;
+	b=DTUgGVYl6B8lV2p6rYWZI6CRUhmJ6urAR7e/WNVw63Aw+AYj8wd/yfHQAHXlfMSXCnAu
+	 pO1j6PXTasfpAasPXL8U4o7K1DmyQaYHReV+m5Bvur2O80haPUI0zEEPDAPJX/zmmGitC
+	 iS27aNMpjAvd68HlY6x6AOAlC9sVz1U2lcC4FAYRwJ2PDNnCioD9lBzHODCm18v9tGCmT
+	 NI8jaMUujytxe7EeF5bUlOvESZxQcrY0lHHqtPZcrGffAnmw5SlBACbi7HC9voR+YeLpi
+	 7tYxpLoxt/2nco3KbgxIA7H6Kke9UkJfSRfvCmK2kiANHAVqz9qxynTqBzPNAN2hGGw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797976656;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976662;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
 	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=WkVGhu5wO9NrisqAZEuQvJw8PMcbF9TwZQQV7WrxbPw=;
-	b=xs9qt6Zru8wjlSJ+0VTmqjmaZSetdDvnLzuYtOIT4JL5uYyLpWc875ZDWaOrCLjbnzY+
-	 dD/4Drv8CazcHc/f8Oisw1g5uVSklYfGFpsTWTRmWuH3a5l4jB10sEJ99DG0okLxmNvAz
-	 HGu5s22VlUApqxgr8wUupmMPn9r0ekOcZjI53OXMSa7qHlIWvctbwQiN8FrQhHP1FGFwJ
-	 8cuQ6ac0QkMItdyg0h1zQ5rMF8xaxCQYN8GhI1efM7hyr1JO6CcloDyx0tT3WooFKKlcL
-	 3EEErlwz3JUKm7Wz2BcHarxnn+PlVY9tUf5KTp/F+gqfRMoCmz1pBmGsfifK0LVbScg==
+	bh=4JQZJAjd3BUoZVNE1e31bQP9SygL+Iam6O24ngu3/yY=;
+	b=It6+W6wu3XOjrpAgLDQ8cD+DCW2IccIzVCipSqcLiGNsNdvV6Vf6SkAuMB6YO2Xd2h2A
+	 pOhWOkafFxil1dPwwRV8Hg6WXg1kV2uYJfTSYEMqXmhnRtw9Q1uryIgTP3QUpJsyDSDWD
+	 KSMKXxORV4IO3HFDpFaM7ulL7ym79SrtBiqPnSAn3Gfw8Fba1e/8BGIT4mDG4pwiKzXvi
+	 OyIHPAiR9jQE4H0wqYGnr6/B36Cm5uBLTVX9MRNa4kUMYqfFOmATLvsq1G6ImOkUSLVh5
+	 7HVObTangZZ2lCdpEUt9sNm2MFavtgUGkwLiBsIC/EnaS6xCnvEKwCyZloG4tlvUkRg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOO7rkX7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oqbrRGYr;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44541606A31A;
-	Tue, 22 Dec 2026 21:57:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B60606A31A;
+	Tue, 22 Dec 2026 21:57:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOO7rkX7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oqbrRGYr
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797976655;
-	b=HKHwDOCu6oTGqz2PDHy0bInfV2QZZNnmlnyvqJU0SZLxqqxG7/PoMs+Qo1kf4qewaMUV
-	 Zr6V/zeYlLNs0t8ohy8fv/h2CejGnWSlTBZjYuC4m9jCcZ6h/BYa3rja7MjbgBq5d+GUc
-	 GB7Yf6URZFNsDta9RTpIUNJRP464hxCnBi1kbiz0QlWuhBeAeRyOLvV5yxKUG+T2DLFaV
-	 3iWffaDHZfaEG2WoJIzDkS0AQ2nZpcLKruwZHdykDtQSal/F4ddyiXiCaIuidCbtXwi7g
-	 ANR/NNsV+7beWuyFArzjKwoDj0quD1wSzklyxo0rrjYxw/C4b22NLyKhPTYtHaMUZHA==
+	t=1797976662;
+	b=qo5WEZZ6cUtNKvx+SBwxRB3EzZcx6cEgE2RsiYSKVpKtAop17c+AJUXs812JnV/nd42R
+	 0qxYGHducV9VAlc/5DOPB2fRPJZXf9osJQwLBV8vpW33taMKlTnSdW9Dp9XKCotsLf494
+	 f/19cAwKJ3Pgz6aqlXzHZfMS8kOQs2K8eqxfq4kmj9AwY1Ah+XChdtTfsWJA5iKrNoFCN
+	 IkMQQmyuFsEOsfT/kojCzcYEy1yA68RdI7md3fAncgbJTPWRWM/1rx5yM2JMVt9oR74wg
+	 hUh312vtZHjDLtM2M0WTuTheTcYju5lWHS6Piy7whG6TioLX2p+1CJDKIORl26g0ZdQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797976655;
+	c=relaxed/relaxed; t=1797976662;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=WkVGhu5wO9NrisqAZEuQvJw8PMcbF9TwZQQV7WrxbPw=;
-	b=aN/mV3brsns0G1aU+Y/nWz/I/iDIVpV/mF1d5xu8IsdcFjB9CVDf3sD+/L7/hn8gkfy3
-	 YUig74gef5uqZyAbcmwlh9Fggk5cc8hf1ic9h7mALj9QmAEXw+xxilH71rdU0u7/UOMsN
-	 n5/VgW89AwKRk0oPr80kNnJRopxarIv88lQWsZcsV40x0kMV+1i9wPz963Y0VLEXfvyj5
-	 MBIL96/ghdCm4+PdfOAuI2xaS4+e7jcq5N8FvaRmgLq7/YJ0VSoRBlR8Wix8F4US3RNT8
-	 ax7QwF81wgIvLXOU7yQIlBlE+bESpbjSkl+Ofr1nc1u4wVIz6ilgEWKJrkybNXv/tOQ==
+	bh=4JQZJAjd3BUoZVNE1e31bQP9SygL+Iam6O24ngu3/yY=;
+	b=ZpvglivBr0ZJod2Q6CIqeIzwc+wN4Aliu50ulhCGvBvwFtrBIVq81rRPZSDSgSPj3112
+	 wVeOQuGg9VMFOlhWwN2zGWAH6JBP1B0DPvLTNn+ZDlaQSzR9edQYeht9p+CXgdIH+RyBZ
+	 KUIXCt/i3ew7GD9nnSkhly63kk7OnvYcz7R5fgqIkha/d9P6SQ7LLiPSUuYNmx7sQFWeg
+	 9lVqK7WML/IafAAh7/XF654/9lMN6DfL1sqdZeYuoPmE7Wd9+Y3Lot5vC6WwYQi3J5Ie+
+	 T0ibP2EjiCs79yEI8l4dR1LtVkmrSgtuxAiO8zIk4qJXezFCe2vqbW/UjOTD1/fZnYg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C2E461F000D9;
-	Tue, 22 Dec 2026 21:57:34 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E39BA1F000DB;
+	Tue, 22 Dec 2026 21:57:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797976655;
-	bh=WkVGhu5wO9NrisqAZEuQvJw8PMcbF9TwZQQV7WrxbPw=;
+	s=k20260515; t=1797976662;
+	bh=4JQZJAjd3BUoZVNE1e31bQP9SygL+Iam6O24ngu3/yY=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=eOO7rkX7sL2X8+0CboLb2zDGcjGmWCPgHYhgrlk6I46sXqc97I8FySA5inkujeEuS
-	 l/hlhHDc+UV20Mtg3jifge0dUE1NzkAUTrHlV3xIRb3mKBXSRIODOmPnp4qxmc3dTL
-	 V7zJXCeKnV6V+EQ3bf5mmb5XKtL5axChqROr5oTjax07LIgs4ljilLfAnKkHXk+E4H
-	 DS1ZWAGKGgaFkTDR1lnio6UGIkRq312AVeA4Wh33DVHQGxUpMM7bE7SGlz8fZilzFd
-	 zpwecvgAZMPMfnVFGnm69dA4Ad3UvgWg3HsYS2bViDFBpgO7cvKlqFkLGAAdTfoiia
-	 B7sMBYw9LdWew==
+	b=oqbrRGYrOwaBrOQJ/OKTWU2PRYJ3i+QJJnEDck1KKvkbqTEcz+Q5hjHKlm8K8gYLj
+	 NULsqpQ29bUvLJ1M3Pvg+Ut2/JON6Syi0vwR0aW1vq9SE/JsHD6PvXYrGOXVB6uWBb
+	 pwJxMwm9f6yafknao0HDynw+2P50MO+dxuayVxf52wKdFHI0FNZz9xwG2Wd+Ee0Ps3
+	 2RqTv/wl5qIaopvS+f61oFanSgDjBctcbTq0oW47qa0rVCpZ/GWAbMKptTlXKdKO9f
+	 YFtmIUKI0bUxTikVxDM4G4eozsg4JlEDv9rJ+KfNwnbQiDuVCx440RZJvFde6kdh3A
+	 8FBg0Qfao1rMg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 542E956B37;
-	Tue, 22 Dec 2026 21:57:34 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 77A9F56B37;
+	Tue, 22 Dec 2026 21:57:40 +0000 (UTC)
 From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Tue, 22 Dec 2026 21:57:32 +0000
-Subject: [PATCH 5.10.y v2] tcp: ipv6: do not read ireq->pktopts from
+Date: Tue, 22 Dec 2026 21:57:37 +0000
+Subject: [PATCH 5.15.y v2] tcp: ipv6: do not read ireq->pktopts from
  tcp_v6_send_synack()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -85,12 +85,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-pktopts-5-10-y-v2-1-93531f46e8a5@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNQQ6CMBREr0L+2jb9BSq48h6GBdSvFCIlbUEbw
- t0FXLucyZs3C3hyhjxckgUczcYbO2xBnhLQbT08iZn7lkEKqVCKko19sGPwLGcoWGQ6E6jPiI0
- qUthGo6OH+RzCG+QcBY9Q/Xo/NR3psNt2sjU+WBeP5xkP/t/JjAyZKlMSRY1KZHjt6hd5X78jO
- a4tn3qo1nX9Ajt3zLDOAAAA
-X-Change-ID: 20261209-pktopts-5-10-y-c401c711b683
+Message-Id: <20261222-pktopts-5-15-y-v2-1-451556964a7e@jamessawyer.co.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNQQ6CMBREr0L+2jZtQzG48h6GRSlfKURL+gvaE
+ O5uwbXLN5mZtwJhcEhwKVYIuDhy/pVBnQqwvXk9kLkuMyihKqlEzaYx+ikS00xqlphQqNsSq84
+ qAXk0Bby7z3F4A82l5gmaX05zO6CN+9ve7B1FH9JhXuTR/ydZJJPMnlWdPdiZsroO5olE5p0wc
+ Ov5PEKzbdsXMO3qoM4AAAA=
+X-Change-ID: 20261209-pktopts-5-15-y-02e5b4e6dc20
 To: stable@vger.kernel.org
 Cc: Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, 
  Anvik Loitongbam <permissiontogallop@gmail.com>, 
@@ -99,11 +99,11 @@ Cc: Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org,
  Kuniyuki Iwashima <kuniyu@google.com>, Paolo Abeni <pabeni@redhat.com>, 
  James Sawyer <james@jamessawyer.co.uk>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797976654; l=6187;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797976660; l=6187;
  i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=kIBvYPVq7yl1hKmH5gEgTLha0xgb2WjlCbZSUvC9hKE=;
- b=3S4olG69YGthQ/JBrC3OUmk0Nu9ueO4orktwx2ghf+yiAVu3GQcuUC5rUJ0yrYcID/h/IN2oj
- VgPPNw5YCT5CkcOxCn8qtyoaKFZWxPHcxPH4CDj6YLuoRCORTmYYTOP
+ bh=RBea6kyRPmtVhA4enPy7Tv3SrTWhjZM3k5SJWBmH4/A=;
+ b=5RiFLFYLNb/9jn4av/CqNydTRvCI4xtkQp2Fc5ZVsWrQ+HmE1QWDTJbARAnKPXXY+g3Cwc/rF
+ 1edw/N3D13UCMZsy4c5Y19WY/IZY/a0Wosj2zKsX9xoR13cUbKYgIuX
 X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
  pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
 X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
@@ -164,7 +164,7 @@ tcp_v6_send_synack() no longer needs ireq->pktopts.
 As a side effect, the flowlabel is also reflected for SYN packets
 reusing a TIME_WAIT socket, as ireq->pktopts is not set in this case.
 
-[ Adapted: 5.10.y tests np->repflow rather than
+[ Adapted: 5.15.y tests np->repflow rather than
   inet6_test_bit(REPFLOW, sk), and struct tcp_request_sock has no TCP-AO
   members, so syn_flowlabel follows syn_tos. ]
 
@@ -184,11 +184,11 @@ Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 ---
 Notes for the stable maintainers (not for the commit):
 - 8e069fd3fd39 has no Cc: stable. It is in 6.12.120, 6.18.66 and 7.3.7,
-  but 5.10.y still reads ireq->pktopts in tcp_v6_send_synack(), and so
+  but 5.15.y still reads ireq->pktopts in tcp_v6_send_synack(), and so
   do the other older stable trees. The change is the same as upstream; the
   only differences are np->repflow and the position of syn_flowlabel, as
   noted in the changelog.
-- Compile-tested only on 5.10.276 (x86_64, W=1, no new warnings in the
+- Compile-tested only on 5.15.227 (x86_64, W=1, no new warnings in the
   touched files). The same change was runtime-tested on 6.6.164, where an
   unpatched kernel hits the KASAN slab-use-after-free in
   tcp_v6_send_synack() and the patched one does not.
@@ -197,14 +197,14 @@ Notes for the stable maintainers (not for the commit):
 ---
 Changes in v2:
 - Add the Signed-off-by of the submitter, which v1 was missing. No code changes.
-- Link to v1: https://patch.msgid.link/20261209-pktopts-5-10-y-v1-1-693e08a16041@jamessawyer.co.uk
+- Link to v1: https://patch.msgid.link/20261209-pktopts-5-15-y-v1-1-c729e6deda46@jamessawyer.co.uk
 ---
  include/linux/tcp.h | 3 +++
  net/ipv6/tcp_ipv6.c | 5 +++--
  2 files changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/include/linux/tcp.h b/include/linux/tcp.h
-index 11a98144bda0..edecfc263ca6 100644
+index 07a84ae6bf81..3ab4c6bfb205 100644
 --- a/include/linux/tcp.h
 +++ b/include/linux/tcp.h
 @@ -135,6 +135,9 @@ struct tcp_request_sock {
@@ -218,10 +218,10 @@ index 11a98144bda0..edecfc263ca6 100644
  
  static inline struct tcp_request_sock *tcp_rsk(const struct request_sock *req)
 diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
-index 23310e6a0277..cef125993347 100644
+index 4303d46fd405..af79afe7f92a 100644
 --- a/net/ipv6/tcp_ipv6.c
 +++ b/net/ipv6/tcp_ipv6.c
-@@ -545,8 +545,8 @@ static int tcp_v6_send_synack(const struct sock *sk, struct dst_entry *dst,
+@@ -542,8 +542,8 @@ static int tcp_v6_send_synack(const struct sock *sk, struct dst_entry *dst,
  				    &ireq->ir_v6_rmt_addr);
  
  		fl6->daddr = ireq->ir_v6_rmt_addr;
@@ -242,8 +242,8 @@ index 23310e6a0277..cef125993347 100644
  	if ((!sk_listener->sk_bound_dev_if || l3_slave) &&
 
 ---
-base-commit: 07cb8213d114e4f92a680fdc0c8466a7f4cb23e7
-change-id: 20261209-pktopts-5-10-y-c401c711b683
+base-commit: 9bdc23a21e3dd189f7352bc41f3c7f225a21ec07
+change-id: 20261209-pktopts-5-15-y-02e5b4e6dc20
 
 Best regards,
 --  
