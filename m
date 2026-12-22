@@ -1,61 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797911234;
-	b=4mwXMI8yh7+vT1f2ZANhHfvNYV9Cpja63n6ZS/90yyNOswDrc8GvPGvTrt6/R5Fi0Pbp
-	 BC1Wu66D6v6m4Kbwtxn1y0MzV9Mi+EvMAVZDrsjbrWB8+P2Lllj4ZqbbLPnsPru3HGrm6
-	 XD3FozBqLY36RZtZ+ZBtzmo2In4rGAmU8jSer5/wKMmtNBzXXXBrNdfTGw4WtO29hLSOh
-	 ZnCZhhorCg1U2ejOxAPSOHSQPvj9PARaMpmiepXpewFM9jvms7ZyrE7vwMV+kEIIujLiO
-	 Jo1X/FxEoSE9XdkZbe5fF7s7J+43/m2Yj0OP86AZgEkDx8xUumeciW2OEs6AlU4HRFw==
+	t=1797911800;
+	b=qSmbtSSo60ZaLbR7uy6CHbVNMp/hjr8Jd1CY7EVfVxeLw2ZBeXf62Z+fAy2V/LM0vrR5
+	 LzJGO5ydjxn7Dq4XxJjitIkdzJilWfCXhew2wHfcEJZJQCCdb6ArB4MUHzsMarRSnmrHH
+	 TuU+dL7mmZ/FD99qIonmiuoXgMPWPjP/gZQN29ufSMZESY4VSUsy863YPfla3vE+lkpTu
+	 x8WQ72OC6uNUIsJevsIm/2XmiBaa9Gsy+huORstfu4FE4ooOTCulZWfhx4eU7LU5IYGzW
+	 wkt7xrgvaF9LZLFEyfGMw3vRHr4mCS0xRsce053pkenYY+KNM6KeoYbi434AAWnpecQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797911234;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797911800;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8dddVFuYrquHjxTY0ehx2/lQT7uY3bIcfNS9j3lD5qs=;
-	b=hVzviN3gBRvpZ66W2wkTQhiVc6xOTrAO9PJSq9D3vnylFSByIhb+ceaQfQK3KzwAv1hI
-	 B3PJPH4evgpGUCxyRiFhHUfSwdddiDNqgErlJn1pY0shGf+Z1ZLd499qKPUHVb/uIDSEz
-	 SqxAhKjMVubGaKnFNYzUoUC70GJI5pNwx/uhKsqbyY+S1ccQ0byosDubcEcYIhIKAdWyH
-	 Hz/SMs/ymah0nA8zZxQ3Ojt1CY+RHs0NwI1tAP7auc6tNgWcWg482alMYZDBkLlscY0aD
-	 HXpPA5QHRqyKC1K8mWsWvXcDoFJOP0G2bwsBjAXLZG3RnZCWkn6NKPwHX6hESjHBSTw==
+	bh=aJvChSmjzSRrpZisEr29+A2U3JNVO96YI7EzBQ6AFzo=;
+	b=w3x7Khjz6kEuFDnOqy3IzVhl9dS8586bbaTtDy/sb62KQNfxnn6ezhyarEzJAspJdtdl
+	 OUv3YMYiZjjHwtUaWL81oeEVjmlCGwJs6ScVv/anssWWfa6+FYxgi8ujOSNurmTY+66mo
+	 NfO8wVQVP91jYZ8WIifawKhwkF3czvOzIXwKF2BOcTnOdmDA3oug9lS63vs/U55SRvVTz
+	 zdIhXklwTBrMc1+oHizINEIYa1HUJ3+EP9mT+jmOUmmYwsRu8P7zaaDrXjVym+Z+ZHdBS
+	 uet0cK+LoMSGho/ElejjKO7AfkV4bKyOCQjilYQByq9nCrBKEmoCKaPoc+GqqIhqfHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=A2zQb066;
-	arc=none smtp.remote-ip=115.124.28.74
-Received: from out28-74.mail.aliyun.com (out28-74.mail.aliyun.com [115.124.28.74])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZiVrmA8s;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82393606A337;
-	Tue, 22 Dec 2026 03:47:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82393606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51277606A336
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 03:56:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51277606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=A2zQb066
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797911230; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=8dddVFuYrquHjxTY0ehx2/lQT7uY3bIcfNS9j3lD5qs=;
-	b=A2zQb066il4mMY2gf+0O8wL8q5vkTl+2/XZMvsSYoWfnt1s/YFG6ze7RdtUDV0w4FYv9dzpGXZ8uw+wMInhYa125rU+JZxeM1sCW/0TTCvM8SfuvGoKj/2HhidIj67+fsq1P6rbuhYuVnUqjap9z97Ro54RSuREg4eyO0VYERIA=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0203124-0.000232882-0.979455;FP=16097662142993993450|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kTK1YXq_1797911229;
-Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kTK1YXq_1797911229 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 11:47:09 +0800
-From: Guo Zihao <guozh23@xiaopeng.com>
-To: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZiVrmA8s
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94c9138f7edso34374685a.1
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 19:56:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797911798; x=1798516598; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aJvChSmjzSRrpZisEr29+A2U3JNVO96YI7EzBQ6AFzo=;
+        b=ZiVrmA8sHZjtU6BYGM9vbvfCE68r+0AHKGSdVMWCfpgw7lytWJPZKGjRYeo0rABN+I
+         EPKPJbMHA+p5PKc7IqpQoqUyLi75yMbG+0aNcFuos91xoI/nPyh2XqDlxYE9hbhMIvn4
+         0vUEUuhp8lI0ZwvJftgIJQWVLOTQi02UDpi7IcEuWxVURCNa+cOdckuG3SIPtf2r0o8K
+         l8BmAkko5uiGuKhoDzwwvriJvUmBEup1oy7hGNuk8gnVOs72HDmSiJxVFWCs0+jfq/QP
+         g6xFy2ENXuqFrnaRt1rVJrC19Np+kIlb0NH/ADJk3pJuX5NEemyFhVxk+2wyiFToZDtI
+         GmWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797911798; x=1798516598;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aJvChSmjzSRrpZisEr29+A2U3JNVO96YI7EzBQ6AFzo=;
+        b=PkIMMcqUaHSfwgEiKlRke7iXt2ZABlp7H2PZu0Pm+VOyoOA60jNN1Dp3s8hwC8m4/P
+         XLSdbk/6IvlEFtaCDjw91zz4G9RxS61v6ot/LDjp4GnEtBc7JCVoep+oziVLlt6BHdhs
+         dOWasrg7iywNqbN8FkPB4m8VrbEnsGhpkxyVKOjAt7cIP4t49yHmWUT8OjcDuCO+v4xW
+         VMMqtXejVEjQ4zYVDS++VqY8LuZsrbZykixZC7m6UMEMkF1ji1lXxucwrV3bsXCD32MW
+         gKdbBt1wovmG+Pp+d41BJF8/u4Mvs1zCtGRLpkDmdiXCKR/0LsoW89/a/Goczd0zXFE/
+         Hh7Q==
+X-Forwarded-Encrypted: i=1; AL+hErGOa1hzmbI5h3YKO9M0kJAKsba3ra75Ffo1cUqsWTCzAjgGyRFrIn3wK6LxMIPvyBr+Y8sxXzI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEgxMT/ByZJMaf8EpIEEQ2FrHpLQ94M1T7bXJJzAGEeC7VBnGdH
+	+xF0yCYgMkr2s2ZgHX1p9oTZL4ZICQGH53n+bPygw1be8HlmD33L3E8X0930cftR
+X-Gm-Gg: AZFdTZezKAEBI+q9gJHKXTHv46AR4++IRAYVpQJS720i42LlKnsNiZJ3E0eqeGjjE3i
+	4oSDn6L/CM23ReJl6RyUJtcAzB5/ao0Ow397Sk1ZhXXxoD/ymYE869oaLNr6WtxUR00FIpTBDrB
+	XtCiPKKV2g+SBLZ64eY32Y9ah8lphVUNg+rs4SKx2B70fzKQGNsc3kgFo18bavFfP1IpWNVM9a0
+	sLeOeUKO/Tf1oOy5f69pyushRgCHuzkg3a93xBV5nw+3WCD432OLvX0f5D4hhGYWEbVsSABzMX9
+	GNyjtFsu8yMjaFO592xSoW0OL5Nh5W+/cA2/0mTaI/NF9AJCUd2MXu4UQijEsaqHw0uMsxJPV9W
+	dxWLXyDvW4PGHXFi61u+vDbcsJ2A0q5Z6raVcV8SD+0npNQZ7cKJY6yz/dEcs+41xYOC2xwqGNj
+	vj1rKdmJlGUCYIiUMD5CSdkwv+tswQQE6RI0HY7oQPXY8J9fVCZPzEhUNmEm8dBuDFXGyeucGb0
+	+tNi4RYxeFbqgLsa9a0F5N8X/pHxw1n9YvFCoF+Kon+zLFYyMsw5z0rnm4jsgplbKZm7tj1cD6L
+	c51PDi/VPrRUsmkv0CrrrtK6cRDW8b4tTGrOtglontyS7o12z7DPd9yIOLpFSMMAlu+YbcTeX37
+	5u6k8bHAsd+uNBZIFBJyB6Vx8u07Y/SI8B+z85WlOn5abUJH1SPvbOb0/ODXCnjLtIQvfFGrbF+
+	xJuFUgTyPEmT8YyRV6Fw==
+X-Received: by 2002:a05:620a:40cf:b0:952:7539:e425 with SMTP id af79cd13be357-9562b2686ccmr125312885a.28.1797911798182;
+        Mon, 21 Dec 2026 19:56:38 -0800 (PST)
+Received: from localhost.localdomain (c-107-3-155-154.hsd1.ca.comcast.net. [107.3.155.154])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df42d568sm705280985a.23.2026.12.21.19.56.36
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 21 Dec 2026 19:56:37 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
+	stable@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] net: slicoss: make the firmware size checks match what the loader reads
-Date: Tue, 22 Dec 2026 11:47:08 +0800
-Message-ID: <20261222034708.2095714-1-guozh23@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH rdma-next v3] RDMA/core: Use the local IPv4 address for RoCE GIDs
+Date: Mon, 21 Dec 2026 19:56:33 -0800
+Message-Id: <20261222035633.12707-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,160 +101,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Both firmware loaders read more bytes than the size check they perform
-allows.
+roce_gid_mgmt takes the IPv4 address of a GID from ifa_address.  For
+an address with a peer address, ifa_address is the peer and ifa_local
+is the address of the interface:
 
-slic_load_rcvseq_firmware() reads one 4-byte instruction word and one
-instruction data byte per sequencer instruction, that is five bytes per
-iteration, after having read the instruction count itself:
+  # ip addr add 10.9.0.1 peer 10.9.0.2 dev veth0
+  # cat /sys/class/infiniband/rxe0/ports/1/gids/1
+  0000:0000:0000:0000:0000:ffff:0a09:0002
 
-        4 + 5 * codelen
+The GID table then holds the address of the other host and not the
+local one.  rdma_bind_addr() to the local address fails with -ENODEV
+and rdma_resolve_addr() ends in RDMA_CM_EVENT_ADDR_ERROR.
 
-but it only rejects firmware whose size is smaller than codelen + 4.
+Use ifa_local, both when the addresses of a net device are listed and
+when an address is added or removed.  Without a peer address the two
+fields are equal.
 
-slic_load_firmware() sums the section headers and the contents into
-datalen, and the loops that download the code then keep one dword
-pre-fetched: one instruction word is read before the first pass, the
-second pass reads one before each section, and the last read of the first
-pass is a dword that is never used.  The main firmware images shipped for
-these adapters are exactly datalen bytes long, so that last read is 4
-bytes past the end of the image.  The sum in datalen is also 32 bit wide,
-so section sizes taken from the image can wrap it and pass the check.
+Several addresses of a net device can have the same local address:
+10.9.0.1/24 and 10.9.0.1/16, and now also 10.9.0.1/24 and 10.9.0.1
+peer 10.9.0.2.  They share one GID, and removing one of them deleted
+it.  Keep the GID until the last of them is removed.  The other
+addresses are looked at only on Ethernet devices, the only ones that
+get these GIDs, and not while the whole in_device is destroyed, when
+every address is removed.
 
-Read the low and high instruction words directly in the inner loops
-instead of pre-fetching them, advance the read index by the section size
-when the second pass skips a section whose start address is below 0x8000,
-and sum the sizes in u64 so that the size check cannot wrap, 32 bit
-kernels included.
-
-A userspace copy of the two loaders, given a 64-byte sequencer image with
-codelen = 60 (the loader reads 304 bytes) and a 68-byte main image with
-one 56-byte section (the loader reads 72 bytes), is reported by
-AddressSanitizer:
-
-  ERROR: AddressSanitizer: heap-buffer-overflow
-  READ of size 4
-  0 bytes to the right of 64-byte region
-
-With the corrected loaders both images are rejected, and the reads stay
-inside the two shipped main firmware images (gbdownload.sys, 98324 bytes,
-and oasisdownload.sys, 81940 bytes, both exactly datalen long) and the two
-sequencer images (2564 bytes each).
-
-Found by an internal static analysis scan and confirmed by manual review
-against torvalds master (db76e4b3b62c).  Not tested on real hardware; the
-loaders were reproduced in userspace and the size checks were run against
-the firmware images from linux-firmware.
-
-Fixes: 60c140df15db ("net: ethernet: slicoss: add slicoss gigabit ethernet driver")
+Fixes: 03db3a2d81e6 ("IB/core: Add RoCE GID table management")
 Cc: stable@vger.kernel.org
-Suggested-by: Lino Sanfilippo <LinoSanfilippo@gmx.de>
-Reviewed-by: Guanglei Zhu <zhugl3@xiaopeng.com>
-Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 ---
-v2: Read the instruction words inside the loops instead of pre-fetching
-    them, so the loaders no longer read past the end of the image; advance
-    the read index by the section size when the second pass skips a section
-    whose start address is below 0x8000; sum the firmware sizes in u64
-    instead of size_t so the size check cannot wrap on 32 bit kernels.
-    Drop the padding requirement from v1: the images shipped in
-    linux-firmware are exactly datalen bytes long (Lino Sanfilippo).
-v1: https://lore.kernel.org/netdev/20261218022405.136461-1-guozh23@xiaopeng.com/
+v3: walk the address list only for Ethernet devices and not while the
+whole in_device is being destroyed (in_dev->dead). inetdev_destroy()
+removes all addresses under one RTNL hold, and the walk of v2 made
+that quadratic (found by the Sashiko review of v2). Deleting a dummy
+device with 40000 addresses takes 0.6 s on the base and with v3, and
+4.0 s with v2 (x86-64, KVM).
+v2: keep the GID while another address of the net device has the same
+local address. Rebased on for-next (00beefb7c437).
+v2: https://lore.kernel.org/r/20261216205405.60391-1-evanfengff@gmail.com
+v1: https://lore.kernel.org/r/20261216035309.96056-1-evanfengff@gmail.com
 
- drivers/net/ethernet/alacritech/slicoss.c | 29 +++++++++++------------
- 1 file changed, 14 insertions(+), 15 deletions(-)
+Tested as v2 was, with the same results: in QEMU (arm64, and x86-64
+with KVM) with rxe on a veth pair, 57 steps add and delete addresses
+and compare the IPv4 GIDs with the local addresses. The base is right
+in 19 and v3 in 57, and no step that is right on the base is wrong
+with v3. New: 53 steps with devices that go away (deleted, moved to
+another namespace, an MTU below 68), the address ioctls, addresses
+that expire, a bridge and a bond; v3 is right in all. rping over a
+peer address fails on the base and works with v3. KASAN, lockdep,
+UBSAN and kmemleak: no report.
+The wrong GID and the -ENODEV of rdma_bind_addr() also show on a
+ConnectX-6 Dx (mlx5) with a 5.15 kernel and the mlnx-ofed-kernel 25.10
+modules, which have the same two lines. The patch was not run there.
+The walk remains when a primary address is deleted and takes its
+secondaries with it. fib_del_ifaddr() walks the same list for each of
+them: with 40000 secondaries on a dummy device that takes 4.6 s on
+the base and 7.5 s with v3 (x86-64, KVM), on the loopback device 4.1 s
+and 4.0 s. If that is too much, the check can move into the work item,
+which runs without RTNL.
+On a TUN device, which rxe accepts, the table is filled when the RDMA
+device is registered and address events are ignored, before and after
+this patch: not touched.
+irdma, cxgb4 and usnic read ifa_address in their own code: not touched,
+no hardware here.
+Found and written with the help of an AI coding assistant.
 
-diff --git a/drivers/net/ethernet/alacritech/slicoss.c b/drivers/net/ethernet/alacritech/slicoss.c
-index c1949ca060ca8..08881043a3c28 100644
---- a/drivers/net/ethernet/alacritech/slicoss.c
-+++ b/drivers/net/ethernet/alacritech/slicoss.c
-@@ -1070,7 +1070,7 @@ static int slic_load_rcvseq_firmware(struct slic_device *sdev)
- 	codelen = slic_read_dword_from_firmware(fw, &idx);
- 
- 	/* do another sanity check against firmware size */
--	if ((codelen + 4) > fw->size) {
-+	if (codelen > (fw->size - 4) / 5) {
- 		dev_err(&sdev->pdev->dev,
- 			"invalid rcv-sequencer firmware size %zu\n", fw->size);
- 		err = -EINVAL;
-@@ -1111,14 +1111,13 @@ static int slic_load_firmware(struct slic_device *sdev)
- 	u32 sectstart[SLIC_FIRMWARE_MAX_SECTIONS];
- 	u32 sectsize[SLIC_FIRMWARE_MAX_SECTIONS];
- 	const struct firmware *fw;
--	unsigned int datalen;
-+	u64 datalen;
- 	const char *file;
- 	int code_start;
- 	unsigned int i;
- 	u32 numsects;
- 	int idx = 0;
- 	u32 sect;
--	u32 instr;
- 	u32 addr;
- 	u32 base;
- 	int err;
-@@ -1158,7 +1157,7 @@ static int slic_load_firmware(struct slic_device *sdev)
- 	/* do another sanity check against firmware size */
- 	if (datalen > fw->size) {
- 		dev_err(&sdev->pdev->dev,
--			"invalid firmware size %zu (expected >= %u)\n",
-+			"invalid firmware size %zu (expected >= %llu)\n",
- 			fw->size, datalen);
- 		err = -EINVAL;
- 		goto release;
-@@ -1168,7 +1167,6 @@ static int slic_load_firmware(struct slic_device *sdev)
- 		sectstart[i] = slic_read_dword_from_firmware(fw, &idx);
- 
- 	code_start = idx;
--	instr = slic_read_dword_from_firmware(fw, &idx);
- 
- 	for (sect = 0; sect < numsects; sect++) {
- 		unsigned int ssize = sectsize[sect] >> 3;
-@@ -1179,11 +1177,11 @@ static int slic_load_firmware(struct slic_device *sdev)
- 			/* write out instruction address */
- 			slic_write(sdev, SLIC_REG_WCS, base + addr);
- 			/* write out instruction to low addr */
--			slic_write(sdev, SLIC_REG_WCS, instr);
--			instr = slic_read_dword_from_firmware(fw, &idx);
-+			slic_write(sdev, SLIC_REG_WCS,
-+				   slic_read_dword_from_firmware(fw, &idx));
- 			/* write out instruction to high addr */
--			slic_write(sdev, SLIC_REG_WCS, instr);
--			instr = slic_read_dword_from_firmware(fw, &idx);
-+			slic_write(sdev, SLIC_REG_WCS,
-+				   slic_read_dword_from_firmware(fw, &idx));
- 		}
- 	}
- 
-@@ -1192,21 +1190,22 @@ static int slic_load_firmware(struct slic_device *sdev)
- 	for (sect = 0; sect < numsects; sect++) {
- 		unsigned int ssize = sectsize[sect] >> 3;
- 
--		instr = slic_read_dword_from_firmware(fw, &idx);
- 		base = sectstart[sect];
--		if (base < 0x8000)
-+		if (base < 0x8000) {
-+			idx += sectsize[sect];
+ drivers/infiniband/core/roce_gid_mgmt.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/infiniband/core/roce_gid_mgmt.c b/drivers/infiniband/core/roce_gid_mgmt.c
+index 59a504b648d5..dae13f48ebec 100644
+--- a/drivers/infiniband/core/roce_gid_mgmt.c
++++ b/drivers/infiniband/core/roce_gid_mgmt.c
+@@ -398,7 +398,7 @@ static void enum_netdev_ipv4_ips(struct ib_device *ib_dev,
  			continue;
-+		}
  
- 		for (addr = 0; addr < ssize; addr++) {
- 			/* write out instruction address */
- 			slic_write(sdev, SLIC_REG_WCS,
- 				   SLIC_WCS_COMPARE | (base + addr));
- 			/* write out instruction to low addr */
--			slic_write(sdev, SLIC_REG_WCS, instr);
--			instr = slic_read_dword_from_firmware(fw, &idx);
-+			slic_write(sdev, SLIC_REG_WCS,
-+				   slic_read_dword_from_firmware(fw, &idx));
- 			/* write out instruction to high addr */
--			slic_write(sdev, SLIC_REG_WCS, instr);
--			instr = slic_read_dword_from_firmware(fw, &idx);
-+			slic_write(sdev, SLIC_REG_WCS,
-+				   slic_read_dword_from_firmware(fw, &idx));
- 		}
+ 		entry->ip.sin_family = AF_INET;
+-		entry->ip.sin_addr.s_addr = ifa->ifa_address;
++		entry->ip.sin_addr.s_addr = ifa->ifa_local;
+ 		list_add_tail(&entry->list, &sin_list);
  	}
- 	slic_flush_write(sdev);
+ 
+@@ -921,9 +921,18 @@ static int inetaddr_event(struct notifier_block *this, unsigned long event,
+ 	struct sockaddr_in	in;
+ 	struct net_device	*ndev;
+ 	struct in_ifaddr	*ifa = ptr;
++	struct in_ifaddr	*other;
++
++	if (event == NETDEV_DOWN && !ifa->ifa_dev->dead &&
++	    ifa->ifa_dev->dev->type == ARPHRD_ETHER) {
++		in_dev_for_each_ifa_rtnl(other, ifa->ifa_dev) {
++			if (other->ifa_local == ifa->ifa_local)
++				return NOTIFY_DONE;
++		}
++	}
+ 
+ 	in.sin_family = AF_INET;
+-	in.sin_addr.s_addr = ifa->ifa_address;
++	in.sin_addr.s_addr = ifa->ifa_local;
+ 	ndev = ifa->ifa_dev->dev;
+ 
+ 	return addr_event(this, event, (struct sockaddr *)&in, ndev);
+
+base-commit: 00beefb7c43778cdada3dd1162fa31d86263ade0
 -- 
-2.50.1
+2.39.3 (Apple Git-146)
 
