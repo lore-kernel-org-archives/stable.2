@@ -1,89 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797943386;
-	b=zWyJRxcS6FL33nMI/HObAW0nNnVwclSiQ2N/IOK9tblCsP/pnC3TeT5TjMeJJgd/fta3
-	 1FMsEiQIZQZtXSYGYc3B/rw7wJrGnVwPnfTQvccxCat2zjPY3ly60t2pKSJsKxluPJEhH
-	 zBe4DPZyFpcY6FlB4y8rKJmJNgaIHnzA7WUcAa11vyWjk/4FyrTLCb6EnTMGmEMFg6cMO
-	 oQUJMLfjANi73xJ3g1qbW3ZJcTKk0RMX4DtjHZW/ZbkwKPAj1OTXzvo2aYCdgRMgK6v4G
-	 Oi25Ig4zlsDMFJXxcnjj2g2DNtr056fLVeFOmYf6ziv8gPzO3HYrajNG0nWvbDsKI0w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797943386;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=QOXqaviyXiCikcq2HTijxzQHoVh4rn62jVkgyc4+LII=;
-	b=WaWvIBny6YZGaPxt/KZp6ny2yLiv+rlKWrXWdIF+vhIjk7H9SQeJhqXmGEBxU5lJYvdR
-	 81tIjUQgt0JFj5EWs3Gi1loEkt3PQalFz9m+tfQIPjwSnfZzzYMk6hWnFGjnoYQOLn9Wy
-	 +ob0KoYARA4imuOtwXFU/69j335LOs+UCFxSOrZByjozOdpRtnfZp9QIdaqSMFLRrp3CV
-	 8aoPoxedZiwraUMpgGAWiOZdij90qWQ/lmBZjzzjXrLXp5m+0hYJ8+xm6tjKMeV86Pprz
-	 qr2i2TUr/1Isqd53P/UP6XQUr4hNgCbCHCpdu0Fc0+fFlNbFxR1qiWiodhhxU85hInw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iw8gosbJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8A04606A680;
-	Tue, 22 Dec 2026 12:43:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iw8gosbJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797943386;
-	b=JmRpqzSQEUdL3zJXz9/xPDJMr8RLOU3yYnstghNRNSFho5TAtL4LDmhBghUoOc2Vh5Mt
-	 8zrVddzpxCEuHOro5A8XhCTZH86y4ZR8rqHGzhn6mWN3G1+0AH8jOIj1RoQ2oVztTxRCz
-	 vVErrwuRaF69uYRT50fxBwMhLXP5TD4VweDRVFen3MgHF3EjSG6dF1y8wmUiBhPe3Lwo3
-	 oLx+ibTAFM2jG+nnvk+j7bg93NIEHXplyrUdPmlZhJGBQeZKhqeUyekHZMtsvzM9smhsg
-	 GqF+2jjyBFXeufaWA7EH1MLTLz+x1ODL9/sXFIxYzq6L4Xo+vgbfh61oVrgfeCF74pg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797943386;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=QOXqaviyXiCikcq2HTijxzQHoVh4rn62jVkgyc4+LII=;
-	b=FryM2tL8HGHGhyLuX2gkXvJz+v66I0eHl1iRG/57UzQvOySdlngP7e6NU72ajWWfuRV7
-	 oOWyODIMllHF+ObwR2JDMSlmWc02ovakAF/aK/mCTv11NVMCfidDV9m+ZH26S5pd1094e
-	 Z0WAvJN+f53sH8NZ9eFDJAH6AbcDDhpB/1MXcnjIrs72ddhx7eunwQO169E88oO7KDoFU
-	 VGPpaIn8/SXhqPc/u92YaiKwHDjCmHxlu5sNe7ik7PNBXuUQJcTaRVHPRc15ZmiiIKzeD
-	 roo5MzpsZ6JGq2VQ0EiX5Dggc5W157MiV0kKLDylDWBncU4nZ7iPBwpgj77AB1UOQRQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.104.111.113
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797943456;
+	b=0OJMJLkmux3/yoaN+G6AMfZzTMbgH/SXZdPQo+1/pExtlZVcxkklRNNiDjh0whjPdaAC
+	 UdkwoIVC0lQM/IXkzteVbY5Ih/+/tJ/54AYaWRCWxEBi3SjMXshjk5Ere+gaIjwfboKUV
+	 KhDzDESFnYemATPaIhMvJsxlEjFNQiPlVEmQeuowsruKKcAsccNpflFPYn1qSbISECu6e
+	 wXHhp3k/D4flb7cflim0qYb+sy3KtF3n5yG1yoS4RCu1t3D3lNPcmhogIfGEcEVpzgcn3
+	 VvRnqU6WbU0Bihaqt87aTOhGELxXJYw9BVuGbTHU8tOpG/OepJ/ppXNJ/PCSqryiwlg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797943456;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
+	bh=Dgpee6UCc3OJMMVwE+3uA8QbP7hs0OBE3PFgAURW+do=;
+	b=Y3XQLWS9BBMDsdXn+9ULSMneZbJ53e6PhwbPyEl4n5++lvLX0lkn6PfRWG0Po7cl3Dfg
+	 LlmV62Pzl/ChBsNgyXPdRPhWbsOMIeDOIweVtRkBh2ZCikumCsdslg9tmkchW9CmfYT+M
+	 aqrKFOB0WQrmsyXPHYZiGpNshyz2zE1IFCrpyUH9oZi9zUNhrD/lFId38rP1MmasGs6GD
+	 GkJOW6Q02Tyx0uJljK0Sdpj0j+tAfkP5VXdpC/xf2W2fu90iwFvYq/uAE5CboB991lpQo
+	 rZHySWlGFgZfJw2awTmKQIewUbqSAijQx7w2qwUPR4G3dQxz1j4jSoU1Jabrh/lsWBA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=toradex.com;
+	spf=pass smtp.mailfrom=toradex.com;
+	dkim=pass header.d=toradex.com header.i=@toradex.com header.a=rsa-sha256 header.s=toradex-com header.b=SjANFgX1;
+	arc=none smtp.remote-ip=194.104.111.113
+Received: from de-smtp-delivery-113.mimecast.com (de-smtp-delivery-113.mimecast.com [194.104.111.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DF5AE1F000E8;
-	Tue, 22 Dec 2026 12:43:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797943386;
-	bh=QOXqaviyXiCikcq2HTijxzQHoVh4rn62jVkgyc4+LII=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=iw8gosbJb63o5u1sIY1T6V9Cv87lO/BYjIZsZtmdiM2LlE4pufo5l6ElXCOQ5O7Fe
-	 EWmHaEtuLFLI9Rg2yQ/VW1tfyOOsOz4Js7bB8d/UgxuFT0J4hCGl4m93wx22ygu3dV
-	 +q5sMzcuwHBFYqyQh6pSnuEjZ07ejXif4U43/Bqhadxv/jDI+0GnAmUr5/4P0pmXD4
-	 lnpW+yMSUVyzkNaJSmNAiXCa4wV8XLFwvBB0QSPlPKiRQ3zOeKd2Or+ii4Cgs18Od0
-	 5+oX5Frh+3ESfHoL437XjtfVAx4iYk4t8/xa4mz10qCdISuWhKu+3qBVXzkLOr49E4
-	 GMOYyVcY+xk0g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 67462567AF;
-	Tue, 22 Dec 2026 12:43:05 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH 3/3] gpio: aggregator: serialize configfs dependency
- locking
-Date: Tue, 22 Dec 2026 20:43:06 +0800
-Message-ID: <20261222124303.496-4-luob87709@gmail.com>
-In-Reply-To: <20261222124303.496-1-luob87709@gmail.com>
-References: <20261222124303.496-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA06606A333
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 12:44:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AA06606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=toradex.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toradex.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=toradex.com header.i=@toradex.com header.a=rsa-sha256 header.s=toradex-com header.b=SjANFgX1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=toradex.com; s=toradex-com;
+	t=1797943446;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Dgpee6UCc3OJMMVwE+3uA8QbP7hs0OBE3PFgAURW+do=;
+	b=SjANFgX1YOgqtx1RomXrmDIzBsk4jONLT5pcjbkeL3ctu6dc91Krf4Vel57KvRbkEnzN3N
+	whKTKtJgx066aWHPlTduKFJeHre4dLuay4MwcZHJB6pjA9CFx7simzeRmq5V17i4NZeJwD
+	jVD2IIq2QjJRSOgeXx0puLNI/QrMlII=
+Received: from ZR1P278CU001.outbound.protection.outlook.com
+ (mail-switzerlandnorthazon11022093.outbound.protection.outlook.com
+ [40.107.168.93]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ de-mta-70--L20OzNQN9OBdDR0Q7u67Q-1; Tue, 22 Dec 2026 12:44:01 +0000
+X-MC-Unique: -L20OzNQN9OBdDR0Q7u67Q-1
+X-Mimecast-MFC-AGG-ID: -L20OzNQN9OBdDR0Q7u67Q_1797943440
+Received: from ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:2e::8) by
+ GVAP278MB753384.CHEP278.PROD.OUTLOOK.COM (2603:10a6:710:106::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 12:43:58 +0000
+Received: from ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
+ ([fe80::88:6821:13f5:a5b2]) by ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
+ ([fe80::88:6821:13f5:a5b2%3]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 12:43:58 +0000
+Date: Tue, 22 Dec 2026 13:43:56 +0100
+From: Francesco Dolcini <francesco.dolcini@toradex.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
+	patches@kernelci.org, lkft-triage@lists.linaro.org,
+	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 6.18 000/336] 6.18.71-rc1 review
+Message-ID: <aypwjKxGZhG9s8kZ@francesco-nb>
+References: <20261221155103.306125005@linuxfoundation.org>
+In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
+X-ClientProxiedBy: ZR0P278CA0153.CHEP278.PROD.OUTLOOK.COM
+ (2603:10a6:910:41::20) To ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
+ (2603:10a6:910:2e::8)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,191 +101,69 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797943383; l=5421;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=4LnRdKyHg/cXXsKY892dsqou359mXkD45lerEw3ls6E=;
- b=12pLawy81ob3ILewpC3LXFZTPmETEJGy/JtXL5HrItufAhWV+9Vwp08Y8Q543WBKpDgEEiJBN
- pDmMDcePCd9CIupKX/UJ0/qZPBSu7DJhum1pKxOqTddKy9NedQq7y/A
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: ZRAP278MB0495:EE_|GVAP278MB753384:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6e22844d-c50a-466d-6f0c-08df60293f31
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|7416014|376014|366016|56012099006|18002099003|22082099003|10067099003|261026121527099003
+X-Microsoft-Antispam-Message-Info: +mW+bR9qt0Ml2Oa6YDYO5F6lQBXA4a1MXsEWqo7+wh4Is1YApwxZq9yjc1xEnYjptAj7jb0ZfzdcVJsrFvi8u6CAJUNewo9b7ixMzoO/NqjuQFs4k6dh0fscq3vhfMAJlhOjOO0FytsN3nVOne0XAw75qLTamK+jxety6zvNNMQO8/OaAmNH8fmdqrRN2zX/fR8+A7tKiFI0Vv8piPUhgffm9YcYy6jGG9bT/daTzBuQibwXta5E+B33IfB//LSke6+hms6YHZtJv2x5LzxOzbckjUoqliiX4zy9/B4xs4WNjpqCj169fqeb2X5jyu9jKIEBxqUjdf+ULCgzt/Kn1t+nCj2Ge7I2BgXQA0wU1Hn0rr8D0pKVVsAgQDn3eyGBZVJDHVjMBB4fU02PowseuAJfTIVq5ZTBb07ilP2ZvbiMiog1n8imEkCqNWZeoavWOSAI2x+Pc8uRTo+rZPJ8I/ZeVOFjjw4WE9fFpPeTV+HU+883w8nmj2NpqRQ4i9bpnzyHs9oXfMO5JN1U1tt2EWVfK3cJJCjmq8gdbV0kU9YQW/tJ4ruQZxH9s3ho5ybF3AGPiAFOIEf3WjPw+eY8V2Ce29CetN1hApp8GjB1ZBApmb1o8CSNZgM+5qXveSxLfRhywFGeqLRiqucfuRktKfHYJoKsZ/LO2B33ZWcxSXc=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(7416014)(376014)(366016)(56012099006)(18002099003)(22082099003)(10067099003)(261026121527099003);DIR:OUT;SFP:1102
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?mOoIjOeHgh+XbUsTaGwfWsAmnr+QCzHCvjG7EnpP2Mn6sVpUa32N2aM6msS4?=
+ =?us-ascii?Q?+pzqqDIEp9BzQZxzHw10LGJ6RN71btHuv6TRRpeiAN959KcGr74uLorD0oVs?=
+ =?us-ascii?Q?KDH3wFOJUiIZyeS8Y9ltMQmGr3AyL20NVYKcmyTh0DByN4vpPW1fB1tBfQCp?=
+ =?us-ascii?Q?GnkcCfrnDeUz1RkT/Od58TqiJW2iZXQTtT7Chrte+HoUKgqodHRC+zCEu5+V?=
+ =?us-ascii?Q?zgw2qZl+r0aJf0jE3Nj8CYaG0E8rmeD8Rouqymr5h0BgCnXx/8BU6YLl7mQ3?=
+ =?us-ascii?Q?wElM0aAynGVRvGC9d18p5nydQgY/L5778zZfJBj3peFdbBvZ7cPfdtNCm8zL?=
+ =?us-ascii?Q?JdPsrs5ugq761AWEdnp30Gu0090DpAztGTL9Hg5Vxx1p6HFjgmFyXw4s1P16?=
+ =?us-ascii?Q?k9cFU1Qj6+DPRM51Kb1iDs9Aj6vMyLjpAWRRBCLe+yKcL7g8Dv4qZNPkQQ3m?=
+ =?us-ascii?Q?TfRIoOFrZ1ESHxyNNHNw3w+f3wXRGnc9KlN7VCQOKtetfEwxMVzYxG2s6bEG?=
+ =?us-ascii?Q?czn1CAc2DflEBozBCfG48WBzVhCEcH9XtLSPZNVU44gBzPT7dXEWr1e6yyw6?=
+ =?us-ascii?Q?xuG0HSlwX/UGTpJ2Mf7c/Dgg5uh37YnI6rpRpVPbX2tQVhV4lFL+dASfaH7N?=
+ =?us-ascii?Q?ZElOeFL2zmSNEILA0soz7ShIvqVOPttEHQAjnThXDj3pXEdwU4pq0wXfeQak?=
+ =?us-ascii?Q?qip35bVEgl6ExY0fAqC+2I4NOeUrKrElKiiHDWFO/GbCwt4eMdcOAtGrioNx?=
+ =?us-ascii?Q?+AHJogv8sPV7viTjPPdDMyKAjTdPmt799UjIj7HbA2+RklbbHshprX+aj6vM?=
+ =?us-ascii?Q?muJ5YYQD+IS2fkEvT4erQVdqA3c7lsy3WDPwzGjYGZH+5SJJ8YoJwsyC/C7P?=
+ =?us-ascii?Q?7l/OMlsPEhuaYSdp1PWIfHzkq9pp7JGtApxszEE8IpbDXQIHnBOwxPkBCzaf?=
+ =?us-ascii?Q?t5WcFCGxyIFH6JQoHQK6yD4theJuZjzoXyrhPBTCvrJwDs9m81u/AM/vV/kZ?=
+ =?us-ascii?Q?tWK+m6nyfDz479jRsFrs4m7KmoK3ngwrUj8/GYwGlMRuVYEiWHRdyaRDqVr0?=
+ =?us-ascii?Q?8qOmJ3QnT9penSqRZ8T1e3YifvtKUw1nXZQ5lV03UAwGpLOUq0xhXjk6WJXx?=
+ =?us-ascii?Q?RwA15Aap3azKHFRPVkBAyLRMlL2nmeinNNnsGBVWw8ceyTD1pcn0QAIpg/mx?=
+ =?us-ascii?Q?gwg2mpdWgQjErergjVrZpVfag99fgFCbNVDE/a2D2QW+pqKH5o6wTEKruVUr?=
+ =?us-ascii?Q?u+ivq1+fNoFX1ilqz7ne7UaTlFr++D597Prqm+JFS9ye/f/A4aGkYhvjNOiW?=
+ =?us-ascii?Q?l6zk1S/ZVQN3Yc2PUkFYEbhEbhq/ZMmzvIK1STeGrVp2Jbwpo9UDmypzwyr9?=
+ =?us-ascii?Q?V9qIyEnKSK9xw5kGzeSEQMe4cc4cxNsaWMLXvr3kLngzLviY6rD/TVagPxh/?=
+ =?us-ascii?Q?cxskHOfh9JnVw15LAjKWyuwNS2B2kbEkBt4tWI3DTGyTeXI3y3rHyvcTEUMh?=
+ =?us-ascii?Q?KgDl6qWxMzItjzxquBeEx/vorR12N/D3U1h9q0HoGSgxCEuWA/K1/h6YL9Vm?=
+ =?us-ascii?Q?uZpZj+/c9Tkk/c4TDNQhnCZqv8C1rPUmXNFqxYtAFOxPqd3Rhkif2hmpeC1u?=
+ =?us-ascii?Q?DLPS5DLSep+iSvcdUg6LKxDbf0rvyCN8LAx4upWm3EFSUgmcrFpj99QNm4aZ?=
+ =?us-ascii?Q?f3Z8KMYZBYDhiTjFeZtdTVrfzoiCoVy5NbkmcW0ClSqsYLhoo/oMbQtE5bq+?=
+ =?us-ascii?Q?5MxHcdKApKnLAgRUwY9xij20nbaGMDQ=3D?=
+X-Exchange-RoutingPolicyChecked: WrBEoahhtKFHbIWjIYKxB0QJDmQDRP6ZG6yRgoymPi9wqiq5slncn/Tn9KSp5tid/NP9y0zKWNSxwxcwn3l6VIiK2d3JYLDsj4zyq41FfXSYaZMG7uy7gbV1I7Dk2J6uUUTPPTn77cbOlyMMP1SjxekN9ZR9VX8uFhY5j9eNqsiZBW5JojAv7/EnAGMSZa9j3kE6SMM8XO81l9Hq9EvZfnjveUpOTU2YBHpj0WQXblqvwrcSfQyOXiJxzYQAQRaZv885Z46/PLlcENqFXGtI1QZzSiFIZU+Xp4Re6REh6qiB/tlm06bsQBnMtjByTIyk3KskNEXfEVourBPj/2rNBg==
+X-OriginatorOrg: toradex.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6e22844d-c50a-466d-6f0c-08df60293f31
+X-MS-Exchange-CrossTenant-AuthSource: ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 12:43:58.5935
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: d9995866-0d9b-4251-8315-093f062abab4
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: rtn5pxssbqYkxVkGVfytJRuATPihASeYNgOZbgRTf4Y/i1qjtvXb3rD+zJqCuVD+cVkFk7ohegbqD0q2v7nnR6fsLDXpkt4G5/Bk1o+i5l8=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVAP278MB753384
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: s6c0iGgC_yomhYSvVp7StmxToCzxjK8QeqaM7g1YIQE_1797943440
+X-Mimecast-Originator: toradex.com
+Content-Type: text/plain; charset=WINDOWS-1252
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-From: Bin Luo <luob87709@gmail.com>
+On Mon, Dec 21, 2026 at 04:49:01PM +0100, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.18.71 release.
+> There are 336 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 
-gpio_aggregator_lockup_configfs() traverses aggr->list_head without
-holding aggr->lock in gpio_aggregator_device_live_store(), and ignores
-the return value of configfs_depend_item_unlocked(), while
-gpio_aggregator_device_make_group() and gpio_aggregator_line_release()
-mutate and free entries in aggr->list_head under aggr->lock.
-
-Concurrent live_store() calls racing with mkdir/rmdir of line
-directories can traverse unlinked or freed line entries or proceed after
-configfs_depend_item_unlocked() returns -ENOENT, causing the subsequent
-unlock pass to call configfs_undepend_item_unlocked() on an item whose
-s_dependent_count is 0 and triggering BUG_ON(sd->s_dependent_count < 1)
-in configfs_undepend_item() while holding configfs_dirent_lock.
-
-Serialize configfs dependency locking under subsys->su_mutex followed by
-aggr->lock (matching configfs mkdir/rmdir lock order), release su_mutex
-before calling gpio_aggregator_activate() while keeping aggr->lock held,
-check configfs_depend_item_unlocked() errors, and track depended lines
-so partial lockup failures and activation failures roll back cleanly.
-
-Fixes: 86f162e73d2d ("gpio: aggregator: introduce basic configfs interface")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/gpio/gpio-aggregator.c | 94 +++++++++++++++++++++++++---------
- 1 file changed, 71 insertions(+), 23 deletions(-)
-
-diff --git a/drivers/gpio/gpio-aggregator.c b/drivers/gpio/gpio-aggregator.c
-index 01ee8ed..306384b 100644
---- a/drivers/gpio/gpio-aggregator.c
-+++ b/drivers/gpio/gpio-aggregator.c
-@@ -69,6 +69,7 @@ struct gpio_aggregator_line {
- 	int offset;
- 
- 	enum gpio_lookup_flags flags;
-+	bool depended;
- };
- 
- struct gpio_aggregator_pdev_meta {
-@@ -1003,11 +1004,28 @@ static void gpio_aggregator_deactivate(struct gpio_aggregator *aggr)
- 	fwnode_remove_software_node(swnode);
- }
- 
--static void gpio_aggregator_lockup_configfs(struct gpio_aggregator *aggr,
--					    bool lock)
-+static void gpio_aggregator_unlock_configfs(struct gpio_aggregator *aggr)
-+{
-+	struct gpio_aggregator_line *line;
-+
-+	lockdep_assert_held(&aggr->lock);
-+
-+	list_for_each_entry(line, &aggr->list_head, entry) {
-+		if (line->depended) {
-+			configfs_undepend_item_unlocked(&line->group.cg_item);
-+			line->depended = false;
-+		}
-+	}
-+}
-+
-+static int gpio_aggregator_lock_configfs(struct gpio_aggregator *aggr)
- {
- 	struct configfs_subsystem *subsys = aggr->group.cg_subsys;
- 	struct gpio_aggregator_line *line;
-+	int ret;
-+
-+	lockdep_assert_held(&subsys->su_mutex);
-+	lockdep_assert_held(&aggr->lock);
- 
- 	/*
- 	 * The device only needs to depend on leaf lines. This is
-@@ -1015,13 +1033,27 @@ static void gpio_aggregator_lockup_configfs(struct gpio_aggregator *aggr,
- 	 * instantiated, alive device depends on.
- 	 */
- 	list_for_each_entry(line, &aggr->list_head, entry) {
--		if (lock)
--			configfs_depend_item_unlocked(
--					subsys, &line->group.cg_item);
--		else
--			configfs_undepend_item_unlocked(
--					&line->group.cg_item);
-+		if (!line->group.cg_item.ci_group) {
-+			ret = -EBUSY;
-+			goto err_unlock;
-+		}
-+
-+		ret = configfs_depend_item_unlocked(subsys,
-+						    &line->group.cg_item);
-+		if (ret) {
-+			if (ret == -ENOENT)
-+				ret = -EBUSY;
-+			goto err_unlock;
-+		}
-+
-+		line->depended = true;
- 	}
-+
-+	return 0;
-+
-+err_unlock:
-+	gpio_aggregator_unlock_configfs(aggr);
-+	return ret;
- }
- 
- static ssize_t
-@@ -1185,6 +1217,7 @@ gpio_aggregator_device_live_store(struct config_item *item, const char *page,
- 				  size_t count)
- {
- 	struct gpio_aggregator *aggr = to_gpio_aggregator(item);
-+	struct configfs_subsystem *subsys = aggr->group.cg_subsys;
- 	int ret = 0;
- 	bool live;
- 
-@@ -1195,26 +1228,41 @@ gpio_aggregator_device_live_store(struct config_item *item, const char *page,
- 	if (!try_module_get(THIS_MODULE))
- 		return -ENOENT;
- 
--	if (live && !aggr->init_via_sysfs)
--		gpio_aggregator_lockup_configfs(aggr, true);
--
--	scoped_guard(mutex, &aggr->lock) {
-+	if (live && !aggr->init_via_sysfs) {
-+		mutex_lock(&subsys->su_mutex);
-+		mutex_lock(&aggr->lock);
- 		if (gpio_aggregator_is_activating(aggr) ||
--		    (live == gpio_aggregator_is_active(aggr)))
-+		    gpio_aggregator_is_active(aggr)) {
- 			ret = -EPERM;
--		else if (live)
-+			mutex_unlock(&aggr->lock);
-+			mutex_unlock(&subsys->su_mutex);
-+			goto out_put;
-+		}
-+
-+		ret = gpio_aggregator_lock_configfs(aggr);
-+		mutex_unlock(&subsys->su_mutex);
-+		if (!ret) {
- 			ret = gpio_aggregator_activate(aggr);
--		else
--			gpio_aggregator_deactivate(aggr);
-+			if (ret)
-+				gpio_aggregator_unlock_configfs(aggr);
-+		}
-+		mutex_unlock(&aggr->lock);
-+	} else {
-+		scoped_guard(mutex, &aggr->lock) {
-+			if (gpio_aggregator_is_activating(aggr) ||
-+			    live == gpio_aggregator_is_active(aggr)) {
-+				ret = -EPERM;
-+			} else if (live) {
-+				ret = gpio_aggregator_activate(aggr);
-+			} else {
-+				gpio_aggregator_deactivate(aggr);
-+				if (!aggr->init_via_sysfs)
-+					gpio_aggregator_unlock_configfs(aggr);
-+			}
-+		}
- 	}
- 
--	/*
--	 * Undepend is required only if device disablement (live == 0)
--	 * succeeds or if device enablement (live == 1) fails.
--	 */
--	if (live == !!ret && !aggr->init_via_sysfs)
--		gpio_aggregator_lockup_configfs(aggr, false);
--
-+out_put:
- 	module_put(THIS_MODULE);
- 
- 	return ret ?: count;
--- 
-2.43.0
-
-
+Tested-by: Francesco Dolcini <francesco.dolcini@toradex.com>
 
