@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797982248;
-	b=bRDM37bf9tGj4CjidhonaGfQFwrEhY/vNOxSpXfL70lQ4s0I89hEgUQN9NxmOBs5OdAO
-	 Pow4tpAEAT55LglYxJG9fOfz9/BnAGOCc61rRT09OOz034dC32abq56rKNFf1j0BqKqRm
-	 gR27qB9uxgQqnlM4wn2sWjX4T32bfNI6Lsp8lLsebU55KIdtlBTrC9Gy+RyFP8JpWwVEF
-	 p/Bi8E9v5OQOuyu6B4c4IPzzPX95r1zbN1n1+ocZka/QrztyWXREMPY+zlz23VSVQAju5
-	 m/IFHajjTsImzjk4RBJKVaFxLw/A7KHZgCEjdB8rKVh3SzDL6tYzKFPp2abOoeYBIXg==
+	t=1797982457;
+	b=yqqMcGTS57R356IIh6qnvpF07O7X+uui5Y8e8NW6cjji4Wdq682+9jwc10ojT+TP1R4T
+	 6zjKoWfcGXDorMW7gR8CkM6C6SVMX/w1AfaS9s6x4S6YH/aOCzZZ1TAv+q9WZcsr6dwCT
+	 ueOInUK5GIoebQOLap6+6tgOR/uQ+6kx63cb3ceBsI0EcSPm3ELuxBzda0ZSz+3PRantK
+	 cwCIXlro+GXUHI69nvd0h7zfPHIwGP8iuGg8i3e6P2yECcsQVBN0qNCb57ktTw0LVwkLr
+	 uNIhCBXz0APyvzzLYwgdiQ+utebrCMaEcFaucH++zit+qHxPx0X616vmGaGJg40S8Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797982248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797982457;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ppN9JQkNoZZkiqWzclXPGQPBPZon/4IFKfqF6i2QEHE=;
-	b=v1dFNwfZ8RIO6QprqAzLJxR/mTVbENAOYIbhrez27aoqtUKziX+L384TDJJ/6hT6kCfr
-	 KwaHBWwzO6TgtCDshU0G4oG86paQUWgPacLfJxKxY4TNoMCC5vCVA/gUlLUmJEmvxVE6m
-	 iwZ6dLz7HcDoaK6siWItjLBE46aE819qv+ke8epMCQ8QeSy8Im4UwpHM7c+mOGy5t2nc2
-	 RLwL4TF/ZOxRiz1MTbDUhBvSlGK9C04nODnzBTPww/SGKchhzeqhGi+k48XyL9z4F/p5I
-	 Uj/fe2QFm/nDwlxMczAELGRbV69A05mFd5BURritxDXoPYIvMLmOMXhkdnUlHzp+ZUw==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QcZvphQX1u0oOg8C0GrcgBWkoccfr6mwWxM4cayVKvU=;
+	b=eB827WD3lIiEyY1c9v8+3Tyhk0bDdfGF6j4w5LC9RUgwUtaCLwbSy56NyKZ7LWdwbvVu
+	 Q4W76LnP5kDkuFw8iIjIYpErO6SeFoh9coi3OgPxZMIfdzHIofr+aKCrG7ykSGXKxyewu
+	 fUZY4T8VjLNT/vNJ0hqf85VMsfXLMgi9DWhujOQdprNEFSx1MMtYkQmkO9rivin5/g4N8
+	 O5McW+YrNtCSuZ/WdnbCzEEHRmVWEanFoF/w5dQOSP4oOZJIrYXA7ZxY/KwAtoPe7zQZK
+	 1XUVplkk7ysgl9aj0OGY/BJ/8THHH+swZkCRUiA+o/FnLsbh03pyV2qzFyfhSLULwzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X4VWxYu0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SCgs4pG9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A83BC606A31A;
-	Tue, 22 Dec 2026 23:30:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07F9C606A31A;
+	Tue, 22 Dec 2026 23:34:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X4VWxYu0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57FF31F000D9;
-	Tue, 22 Dec 2026 23:30:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SCgs4pG9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 250081F000D9;
+	Tue, 22 Dec 2026 23:34:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797982248;
-	bh=ppN9JQkNoZZkiqWzclXPGQPBPZon/4IFKfqF6i2QEHE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=X4VWxYu0lJC9efSS1djC+nicNQRRUtzUTHI20/kBHocQXct5t4B8AeFiC4SBS5cmD
-	 +JakqZF+r5bIBndC23pgr9kZR74d9YLT943zBcgEBfW0C7zWse4aIOECXy2L/sGXOs
-	 LyB53i9G8P80xUx0+o+adnkwz7GOdAbSkzVcVuRUL5XnpfRV5Wb9mkEj3+aLO0uME0
-	 8yVLuVNLF1ROq/Xf3OAsR5cpS5q8Sy+8jSLJyb/oRPxi6KxGMRwOkljfCjQzb+tk0S
-	 u0F853WRtRsv/4OO6Z7nRTk2AzMMCZLZIhEytr8eP3nIVGaldLD/FMXEDsPdeZcNew
-	 uG6Q5s7PdpU5Q==
-Date: Wed, 23 Dec 2026 00:30:44 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Mehmet Fide <mehmet.fide@gmail.com>
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, 
-	Stefan Eichenberger <eichest@gmail.com>, Wolfram Sang <wsa@kernel.org>, linux-i2c@vger.kernel.org, 
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH v5 0/2] i2c: imx: fixes for a DMA write that is not
- acknowledged
-Message-ID: <aysH9KUSoq7pmCxs@zenone.zhora.eu>
-References: <20261215182952.2883404-1-mehmet.fide@gmail.com>
+	s=k20260515; t=1797982456;
+	bh=QcZvphQX1u0oOg8C0GrcgBWkoccfr6mwWxM4cayVKvU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=SCgs4pG9/7tAvCyvp5MZ9dyas7E6H61WbZk5z9DMtM4O2aw5zWh99Coo1vSCgphSn
+	 /nNF35+EgNx2dLV9+Q0/OadfgXua/h7yhgo8iiSY2MmAST0Ic7qHnzSAQh6qit7a4M
+	 l3BCOCd0BkILVn9v0K5ac0nODcItytAwoqAmEaKZhOfbUQSJXRJcxSjNttkNAf4mVN
+	 UbVkEAqEYi/iAIedqRQO9BQjE6ed65UaK7dbcYZR6WSX0iz1YKqZ+jSBPqrjeN6TGf
+	 Miawvnk1YWZdI3m4jMmuhjuj0s2S0XNNF9Ziacu8eGC3BoN+w3FzYEsXDcQAe9r4qV
+	 lJc9rj491Y9CA==
+Date: Tue, 22 Dec 2026 15:34:15 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Yuqi Xu <xuyuqiabc@gmail.com>
+Cc: netdev@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+ linux-wpan@vger.kernel.org, Alexander Aring <alex.aring@gmail.com>, "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon
+ Horman <horms@kernel.org>, Marcel Holtmann <marcel@holtmann.org>, Luiz
+ Augusto von Dentz <luiz.dentz@gmail.com>, Miquel Raynal
+ <miquel.raynal@bootlin.com>, stable@vger.kernel.org, Ren Wei
+ <weir@nebusec.ai>, xuyq21@lenovo.com
+Subject: Re: [PATCH net v2 1/1] 6lowpan: validate the headers used by IPHC
+ compression
+Message-ID: <20261222153415.47d12d43@kernel.org>
+In-Reply-To: <6be19a38bd72edf8a90f1d58b53ae9dc0ace8c1a.1797568681.git.xuyuqiabc@gmail.com>
+References: <cover.1797568681.git.xuyuqiabc@gmail.com>
+	<6be19a38bd72edf8a90f1d58b53ae9dc0ace8c1a.1797568681.git.xuyuqiabc@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,26 +66,16 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215182952.2883404-1-mehmet.fide@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Mehmet,
+On Fri, 18 Dec 2026 12:37:25 +0800 Yuqi Xu wrote:
+> lowpan_header_compress() parses the IPv6 header without checking that it
+> is present in the linear area.  The NHC compression path also reads and
+> pulls the transport header without ensuring those bytes are linear.  A
+> 40-byte IPv6 frame with nexthdr UDP therefore makes udp_compress() read
+> past the end of the frame and encode those bytes into the IPHC header.
 
-On Tue, Dec 15, 2026 at 07:29:50PM +0100, Mehmet Fide wrote:
-> From: Mehmet Fide <mehmet.fide@screeningeagle.com>
-> 
-> Patch 2 makes a NACKed DMA write fail with -ENXIO at once instead of
-> -ETIMEDOUT after DMA_TIMEOUT. Patch 1 makes i2c_imx_stop() wait for a
-> late interrupt handler, which could otherwise end the DMA wait of the
-> next transfer.
-> 
-> Tested on a Colibri VF50 with PREEMPT_RT: 500 NACKed DMA writes failed
-> with -ENXIO within 31 ms. A handler delayed by fault injection after a
-> NACK failed the next write 300 of 300 times with v4 and never with v5.
-
-Sashiko's review's still make some sense to me, can you please
-check them out or at least reply back?
-
-Thanks,
-Andi
+Does not apply cleanly, please rebase and repost
+-- 
+pw-bot: cr
