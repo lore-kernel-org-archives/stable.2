@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797900472;
-	b=TLuqngKoAf7JWgpQchF9QKBGalEidzRPDl1+Mpg2Z98cwhZfxbDOKLmZCvWAmmvddhzr
-	 GkuWcxQZRGglYikY873k0NFRndXE7MIb3NC0KcqUTzQiixkbw+I0xq8mGxn7HDDDeifHf
-	 0PZ1anjTqSVsqI2j/D0ci//L5j5pCqhVkJGwUyqgqiRyDGghuEJrcyoympAEe0xYRLhfG
-	 tCvs39vxO4t7TAgcs3iY78iE2NZpE5cdPxkbmP3cRSz1dAfRt774k1qXY0fc/We9sGEh6
-	 /xzUeJgZAXIlCmTAleSPcuwHPN0DQvoLYshues96jrOrHzzyuo3/Em38eNw+sd5zWXw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797900472;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797901035;
+	b=TI7SXiwtCYBijSvgtIvdDNf5FW9+2x+Rza6pI+geQZmoUSUS9hbDE+L3FGbq74aJTLLO
+	 A3P5nPZ+uqkqA9CzPYkE/crB/m1mOZHiXgNKYR2EnBq04jvQq/SPKrW9t8soTYZm6bVtj
+	 xJUXcD/w5bQsiHoWkyohNB3fUsmzVZGAsIpMPRRbLlTSzoaCzv4KM6x7WN8qgYUbI1bRi
+	 gRkjc3OLYVb1+AbJPIZG+PziXzq8uxssZcuQ9w8b8UnzHDObk608YY7AFUES0aw+t1oAr
+	 sWwxFeoyssB/fu1YP1XlxFy5yuyJejWnlBQZZGpY/P3qUPrA/AulZ+c1nYba09h7qhA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797901035;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=A2IHNGX6aLuy2ZnjChB9fIwnjj3DDCyZWsNBTwkohdY=;
-	b=sfuYamopgSOSUic5t3Pkhc/kN2p6Q2/fzzFewsr1OXwuIwtKmN9vHEKlKfQSXoDyiCzT
-	 2xrmtR5S2+UQk5nw4O0S853C7GNcRRyJ4d8j7Mo0JdRsmPsXk7jyLlP2duyhVoJQq8As+
-	 aDEbAarUjZzXHiM976KWsExZjgZkZnh0dIE3geklUFMUVwCehT1U05V7R9OAq9t1NoCrF
-	 +HAVRRgrV01rGMEpOhJ3xDzkTcp6u23M2DMasE6ZpP4XBXSz5Y4UYebwCrRPNdHmNLawI
-	 +ik2b1e2GxzYFvrqWrS2skOom5wmUy2vrED7wEoE/zCoIjITIV9JRzbswMswAsKa+vA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=vzaAOnKF;
-	arc=none smtp.remote-ip=209.85.219.45
-Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=GJD8CG+sZfP9ZYap8ZvWVWpJjbStqNEqtX/WHs8rnJk=;
+	b=0AB7D3+wUcFwgCIQbU6nFFEkupZky+nV0U7NWEh1JASxF5dhg02qt1FdOqHk0jdYFDNW
+	 ZIK8t5krGh0ZHZmlTx4XG/pBazFMxoemCP8K93XlpXbvjBmQkqUzscGcDo7FMWCkNZ87H
+	 o6CJs1PHLqzhpVJSNiW5NGxWhB/Cres1YWOgAJBSRdvE62ocV+h9kmHN53BYxEfuNgEKu
+	 He4LTlBcvppf0pF1tPSgC0kVa7YlcNqqHVA+fViz/F/fAFG1v+pMpmQ3MVF39R7HKKQnJ
+	 npjqokz2kiKgAyXfDR98Az/+qYdwZmd7ErpsHtMEQdHKX8xJbuzVvoMmCFGETjkspMw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Db1hXLTx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00859606A31A
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 00:47:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00859606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95121606A333
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 00:57:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95121606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=vzaAOnKF
-Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-92485961ff3so1862686d6.2
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:47:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Db1hXLTx
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94caa6bc4d1so22029785a.1
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:57:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797901033; cv=none;
+        d=google.com; s=arc-20260327;
+        b=n3I7ub8x/LhJv8pIXbxGKWVZAp+aq/vocD3Aq7zWMl7tzZnGu3Wvc0m5aPM1ti7fpE
+         qutj/9oP3sXP9ceIxopqT2NnTHEqKW/zuCAWiTrtEOH+LNj4bPUuqGZOmFPmZNliEz5b
+         3LmFl8wdwo4P+58j/2WGARJ8Isk+aYgyHyID66HoIT5k4JrhvYlqLEGBFjDyjNxVNZpQ
+         CquzgvUsqYoyd8gBPckUP5p8Nkp0XjwDrNwbzl53ueb6dsJZ2L+D7FekAxiYHbqUGn2Q
+         SolHKk5fB/ydpY/yZKsxLEw3sAVJJC0EepkBFTRbaIunLWhvEeZsuo/7rxT5YpA01fdO
+         bGUA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=GJD8CG+sZfP9ZYap8ZvWVWpJjbStqNEqtX/WHs8rnJk=;
+        fh=xF++9tfrdJUCSDoc8O3KUOPBTRz9QfoMjsWc5ucDBpo=;
+        b=Il5uC2xjr5XH5BPSqohd6CUr0Nvk9xuRm9Oos/v3wM12DUc3FbHdBAT8PhTmtrfJJy
+         bSY/XA6RvWeQSAKO6S6Xc46mtyd03j9J0RuMk7AqZCgpGARgaqnsY2Aw3LtRYTcYfShb
+         Z2uQCE6wWEaBBmksWOt6zOU3g7zznFEQYwY4Zeo+eXdyn9/HC4oGxxHXcPnQFGKzhQZd
+         2DyogJglk0lhSmjxHULgbto3GnWCmGQgXpajmnnvbRnDJBDCoeyE7EaF/ryYNtFRMgw9
+         f00/0VG0VA9kk7wD2v+VodxyzZ3eUyTp9cPAcHpERYfcbo0Nx1qBjXp3V4wQ9QWzyzoS
+         njvw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797900470; x=1798505270; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=A2IHNGX6aLuy2ZnjChB9fIwnjj3DDCyZWsNBTwkohdY=;
-        b=vzaAOnKFHEuIkmHtu06Sli6AavJCfkrINHh3xkNvOAvfCOXu+AhxWfwmdkQ3GQw773
-         MImm9Z0F0tk0AJJbiPGCSSrfAYjYBovPtVkL6JtJDt17mMftLqpvJtBFMdBgCTIynR8Y
-         +4pOdySRh9cA7O53ZMA6wKx3f5+HZu7C9DBNY=
+        d=gmail.com; s=20260707; t=1797901033; x=1798505833; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GJD8CG+sZfP9ZYap8ZvWVWpJjbStqNEqtX/WHs8rnJk=;
+        b=Db1hXLTxPRq3PJr3IFAfX6AKdM5FbXAZ9x5grE2jdvnCutAzL0c5uilT9zG4LfZub9
+         8FZ7ZYkXr/dEWRURuOyrPGP/cAmB3Py1kYHUD+gEXQ629HApd1TbXhSXZ6jR4ymyiJxY
+         RaHnx4E8KDq97PGPwSMnKf7WVltw8sHLrNj0fFn+g4PdO6963gUryJ9UV6bG9PFYdAh5
+         7K49lBLnM2US0zsairLa1eJn/O9vKvzJzzILQ0QKdKib7bWSQDjDzpRZmcIACbWICDKY
+         4iCa27IAge/fWIJriOpYCCMW/pW1haSYvX0Hx1sC6ebNyIJXvYQWoFTu+yBQ01FkgG0Z
+         FFig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797900470; x=1798505270;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=A2IHNGX6aLuy2ZnjChB9fIwnjj3DDCyZWsNBTwkohdY=;
-        b=MoIyo5jBu5hmXcEc2dMQ4LoiI50upU4ETyblulMVB8bC6BUYat3j5FGVtiG108Isda
-         ojsBa0QgnOvpLviiFkUAWvomKuvIACGTHuCwZpuoCufNYP+/uH3oFgqwqZwmxu5hJF6g
-         pVTIBb6WXW5tk7+GPk947VdN/YPv2f8MUUWiYJqfYaPeHEpVY/RvSRPDRq4/gNjU4pnR
-         YmnZzgSPhQ+vJd8tLOpRDrlKiHYos0pv/5VHWa9uSi3HPRqD+RAH2oynuUvbTwQpo6kN
-         cmF0EKwa4vt378Uvei2a7ygM3JhuLMVUFD/AzYt8MRUjKVHyFF+1bOLxuLQ7G4VRBodM
-         bGAg==
-X-Forwarded-Encrypted: i=1; AL+hErF5EKYt8wVXAXhtqWdbaXl2LnZIVeb0oqLCKzn/nr/mlBLLXTRjXOatW8kxQ8LpsSPI0V89Uq8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3maga0XpOUYcR2ofQhf9TAh/0tU8iZKlz3SHztzFl8GXKEPgX
-	beieU27zqG3+PC6R0BmjuTwprNigvJIwDy4QThA+IZvN96ExAt+vn1X0+ltUaGMUGnGGmECl5QI
-	ZB5TTlQ==
-X-Gm-Gg: AZFdTZe0HqQrOcsMdou1Bu1LDQmYf6dmZ/eFli1L1y6MenQbIeqHs70bYZahN2BuzI8
-	/1SxgoCnlWjF603BMBj0xEyEAFyPfLLacz/xHr6cG/pBecAINYNIxFBEazb4rzxScGrD3kvCzPg
-	g+u7MlfJVpnAlcEp7iHny6dn0L1pTPqXS1WGBp4zojoOOAZmfUPGtr29+/pyUXe+K+JKtKk7Zfw
-	DmJGdKnf2IhDf6IGfmdJG7z3+5bUOmcTXZIRm/RCGxotG/p8z7m1LkytCi1hohi8RBiNHmCqved
-	XDvpQumk9v0cmrxink5F1QfCzaODduGVLqdU504kSI1BKoyeeR4WpHhouVZgcqPWhAJTMDzjyty
-	HzM9QLh64iGKwSnBYxWYEeqFwpGMYmAz+jdc78R3CivyH3D12AbC39wWsTA02N6K2jnk8DWuzD3
-	TyyfMwt8JEkGfzIN4WyNVCYLaDqtvdPfyd/xy4H+HYPl38t0abOcmfUwSvg31BVCvp0hxXf/kf7
-	4quV8+908X2JyAM0bq6te8AN/yoY4Vxz6eK6cZdOM7AZXc9RydK9hOb0fwyTqu+nW0ochBV4+R5
-	IkZgpN+YJsvU/WLCwXWXIk5JrcB0vL5uKqYaRUzz86k4OYHPHqemJWUGtI85BNUiOrg9pKVLdC1
-	b9PSjmZsPBEP7Sg9ysVhQqKBAAk1yNf+qxZgGN5oDcRMg9WH52NLv/DlRW6DQ1kihiNHvd/aZia
-	G3o0h0OKt3kooa7IfsUSQvgw==
-X-Received: by 2002:a05:6214:3215:b0:924:6951:1013 with SMTP id 6a1803df08f44-9249fc8309bmr11593656d6.26.1797900469761;
-        Mon, 21 Dec 2026 16:47:49 -0800 (PST)
-Received: from tg.tail33bf8.ts.net ([174.94.28.232])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef2ff30sm65590556d6.31.2026.12.21.16.47.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 16:47:48 -0800 (PST)
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-To: netdev@vger.kernel.org
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Eran Ben Elisha <eranbe@nvidia.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Adriano Cordova <adrianox@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v4] net: re-notify tx_queue_len when a qdisc resize is rolled back
-Date: Mon, 21 Dec 2026 19:47:16 -0500
-Message-ID: <CORE-ATNO.v4.r0.20261221191004-1@mojatatu.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1797901033; x=1798505833;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=GJD8CG+sZfP9ZYap8ZvWVWpJjbStqNEqtX/WHs8rnJk=;
+        b=ZwGn+lWao28Prmx+Qc6Hi5f/14OQmNEC3+8SL5Jx9Zv7IZUA5lgZUsg2cj4kBdWeZd
+         HGMAs2yIrSJWICl47OZcHN9OsLuSDH8YwV1c1QpwiZ5Y+iYu1eybu+r3eMf2Q8ElVGGq
+         Wrfe3IAs3BYlk127Y0eMcbyddGebSsr5mFAATPL8gRHFj3j31wu4STiSXsppT9DqPzf5
+         sVquS6LPhibVp+c6w6/kY9S+P/8755yhyw5H4EhoxXV8rvwCHrpaONBbcPQ0yaLEGfuv
+         BdLDEU1aWhYavGMK5LCAewIE3bfbHXRpbPV2MUmX5TkLPYCNclf+S9gPn1HuKA/Xc9xY
+         7ruw==
+X-Forwarded-Encrypted: i=1; AL+hErF4MjlGzJF/Gh1iMipGlbDu17fYo1rKxP2dqqtMxQEpdvxqJuH7ToN06nk19a9IIBcbpMPEZgA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHgUZGeQqppzq8CvgQBUP0KQUKRaR0XeRHQNmLv67N3NS04kC9b
+	uZSs/2GpDDb6dErnGJKmLSNPN9T0Zb36xRkW9q7KX+p45hK19eIB/2PjDoBkeiR7TY2MmoSkvsK
+	VYi3SQGUdT9M/KSJwJh8PmEG41Re6tj0=
+X-Gm-Gg: AZFdTZeo8oOT3/uGheKpWuDdP1FtCq2gbTqCoV+fXxeCv+P2sqeiHuPPzM3IfSrF0I3
+	UDqkGJhjca3sVYc+3kI4gZU/d64Q9e7/lLdxmJDIvKCPaqDXIUKJSbxDgyVpfXNp3xy3AIAXslR
+	pe8zemyaiU4RiApe1IjSQQqjb6Kdz2eSMr8t9LCOB586wpJS5vhJKObmxs9l8/bsRGvVnmpAR86
+	J9gqiqPapGDfrPRpGgrr9VmM136UZLznDCZ9VDwVbb9ESzqIehx8sy+hFxbXn1i8IXFOs/4KHXt
+	jfls8pN7r0nsx3+H4bHTwlpTpeu0qHlFFeAIMFvhw8WqhMDSKaYmRb8nsdTNd3JgqMqcB6TibCC
+	d1IEwD/HelM+yHllAo8TKyOSL/+B4CqHrxTsImzSjfuKI1C/583swbTOBy/A=
+X-Received: by 2002:a05:620a:4606:b0:955:7112:729 with SMTP id
+ af79cd13be357-9562c1f1af6mr59637385a.58.1797901033451; Mon, 21 Dec 2026
+ 16:57:13 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,112 +103,30 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261221104316.7654-1-j5musyaf@gmail.com> <e542c5bb-e5fb-4246-9075-62b26cfc15d5@rowland.harvard.edu>
+In-Reply-To: <e542c5bb-e5fb-4246-9075-62b26cfc15d5@rowland.harvard.edu>
+From: Hafidh Musyafa <j5musyaf@gmail.com>
+Date: Tue, 22 Dec 2026 07:57:03 +0700
+X-Gm-Features: Aa3M54pyBh-sXYZpQEsXFsls5aniVDlG9tZFifvu2q2_K1IEJI1ViGp0DcLrdDc
+Message-ID: <CAExbPXh30Vo7BG+DhE4pmufj5QAOA6-eNkuzbXSMVx5B-UUbxA@mail.gmail.com>
+Subject: Re: [usb-storage] [PATCH v2] usb: storage: Ignore UAS for Initio
+ INIC-3639 (13fd:3961)
+To: Alan Stern <stern@rowland.harvard.edu>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org, 
+	usb-storage@lists.one-eyed-alien.net, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The issue:
-netif_change_tx_queue_len() notifies NETDEV_CHANGE_TX_QUEUE_LEN with the
-requested length, then calls dev_qdisc_change_tx_queue_len(). When the
-per-queue resize fails, err_rollback() restores dev->tx_queue_len but
-does not notify again, so listeners keep the rejected length while the
-device reports the original one.
+> It's not clear why this should be solved with an unususal_devs entry,
+> given that the USB-SATA bridge works with some drives and not with
+> others.
 
-tun, macvtap and ipvtap resize their rings to the rejected value, and the
-rtnetlink NEWLINK reports it too.
+Fair point, thanks for explaining. Since the problem only shows up with
+this particular drive, a quirk on the bridge isn't the right fix. I'll
+keep using usb-storage.quirks=13fd:3961:u locally, so please drop the
+patch.
 
-The Fix:
-Re-fire NETDEV_CHANGE_TX_QUEUE_LEN on the qdisc-resize rollback path after
-restoring the original length, as netif_set_mtu_ext() already does for MTU
-rollbacks. Unlike the MTU path, NETDEV_CHANGE_TX_QUEUE_LEN has no
-pre-change veto, so a rejection can arrive after listeners have been told
-the new length. If the rollback notification is rejected, emit a warning:
-the rollback cannot be undone, and listening notifiers may still hold the
-rejected length.
+If it would help to look into why plain READ(10) commands stall with
+this drive under UAS, I can capture a usbmon trace.
 
-A notification rejected by a listener only restores dev->tx_queue_len and
-does not notify again. No tap ring has moved at that point -- the ring
-resizes are all-or-nothing -- and a second notification would repeat the
-allocation under the same memory pressure that caused the rejection, and
-on success wake subqueues marked with IFF_BACKPRESSURE. The rtnetlink
-NEWLINK broadcast of the rejected length on that path is pre-existing and
-is left as it is.
-
-Some context:
-This regression was found while analyzing the per-queue partial-resize
-rollback report (Link below); that per-queue rollback is a separate
-net-next fix.
-
-Conditions to recreate the bug:
-- a multi-queue device whose per-queue qdisc is pfifo_fast (netdevsim
-  with four queues works) brought up, and a process subscribed to
-  RTNLGRP_LINK.
-- a fault-injection kernel with CONFIG_FAILSLAB, CONFIG_FAULT_INJECTION,
-  CONFIG_FAULT_INJECTION_DEBUG_FS and
-  CONFIG_FAULT_INJECTION_STACKTRACE_FILTER; arm failslab over
-  pfifo_fast_change_tx_queue_len() with ignore-gfp-wait=0.
-- change txqueuelen: the resize fails with -ENOMEM, the listener sees
-  one NEWLINK carrying the rejected value, and the device falls back to
-  the original value without a second NEWLINK.
-- CAP_NET_ADMIN in the device's network namespace (unshare -Urn).
-
-Fixes: 7effaf06c3cd ("net: rollback orig value on failure of dev_qdisc_change_tx_queue_len")
-Reported-by: Adriano Cordova <adrianox@gmail.com>
-Link: https://lore.kernel.org/netdev/20260928142233.1131459-1-adrianox@gmail.com/
-Cc: stable@vger.kernel.org
-Suggested-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
----
-Changes in v4:
-- Do not re-notify NETDEV_CHANGE_TX_QUEUE_LEN when the first notification
-  was rejected: gate the rollback notification with a notified flag so only
-  the qdisc-resize failure path re-notifies and warns (the notifier-rejection
-  path restores dev->tx_queue_len without a second notification, matching the
-  behavior before this patch).
-- Drop the errno from the rollback notification warning: the only listeners
-  that can fail return NOTIFY_BAD, so notifier_to_errno() always yields -1
-  and printing it looked like the underlying error (Sashiko nipa Low:
-  https://netdev-ai.bots.linux.dev/sashiko/#/patchset/CORE-ATNO.v3.r0.20261217093255-1%40mojatatu.com).
-- Considered comments from Paolo Abeni:
-  https://lore.kernel.org/netdev/ba35ff52-1fb5-472c-99ca-d91f2e029a49@redhat.com/
-- Considered comments from Sashiko gemini:
-  https://sashiko.dev/#/patchset/CORE-ATNO.v3.r0.20261217093255-1%40mojatatu.com
- net/core/dev.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/net/core/dev.c b/net/core/dev.c
-index fc8b79d604ce..a5270477aba1 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -10215,7 +10215,8 @@ EXPORT_SYMBOL(netif_set_mtu);
- int netif_change_tx_queue_len(struct net_device *dev, unsigned long new_len)
- {
- 	unsigned int orig_len = dev->tx_queue_len;
--	int res;
-+	bool notified = false;
-+	int err, res;
- 
- 	if (new_len > S16_MAX)
- 		return -ERANGE;
-@@ -10226,6 +10227,7 @@ int netif_change_tx_queue_len(struct net_device *dev, unsigned long new_len)
- 		res = notifier_to_errno(res);
- 		if (res)
- 			goto err_rollback;
-+		notified = true;
- 		res = dev_qdisc_change_tx_queue_len(dev);
- 		if (res)
- 			goto err_rollback;
-@@ -10236,6 +10238,12 @@ int netif_change_tx_queue_len(struct net_device *dev, unsigned long new_len)
- err_rollback:
- 	netdev_err(dev, "refused to change device tx_queue_len\n");
- 	WRITE_ONCE(dev->tx_queue_len, orig_len);
-+	if (!notified)
-+		return res;
-+	err = call_netdevice_notifiers(NETDEV_CHANGE_TX_QUEUE_LEN, dev);
-+	err = notifier_to_errno(err);
-+	if (err)
-+		netdev_warn(dev, "tx_queue_len rollback notification failed\n");
- 	return res;
- }
- 
--- 
-2.43.0
-
+Thanks,
+Hafidh
