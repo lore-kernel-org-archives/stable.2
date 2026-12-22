@@ -1,99 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934718;
-	b=SJ3xIvk/V+bPDCm5QJTKCDj18ck7H/074sYdWMLWxJuiBK/HkTB4vvfEUsSjHNunINA3
-	 rObxadxFY+vaeQhK0RTI1qA2wS16K2+5Rf4dnYCoBKAmOauDz8yVJeWWQrqnvuKIblB5L
-	 Ix4K7yDVGmq4abyMfR655hCppp0gn4WbqYPCFc+Vw6pjJlADtnj9WYQAAJyCYvEQUsXI7
-	 DjkVsiuLv6wBduZvT0OpZQQmOVVmpHZPHg0E20qHBIasQfHZFjGIWIJnUsddSrfmPL9ao
-	 MBqYTQEvCpuDYQkfWEEpcIizLiO0xf6xeHkSCaRwywKLVhFp1PzkijBwOO8OjTMKPMQ==
+	t=1797934957;
+	b=FrYbkCZkU1Tfxh9oGVz9Cz8gOZT0sjupFCl2GX1mB/mIdaNfyqTupBvUSwsq2s2tT90p
+	 WIrAW1nR6777j3F3CSfZ00fjV+yMda4MQUeGGjPMbWX2nY7H50uJycKgI335zNG5soLRN
+	 tgRlcQwySqgLTtPvt7Omqs6pxsbs2WzQCtBBEuQqSBXcgi8Fw+kh8EAVrhfRuqP4clth1
+	 109b4xwQqaZ65un5lpThNEiuEP4YFXqHy0aa+h1CSss4U3MI+sxo637YGFetxN8gT7XBk
+	 TXzbffsr9ifMWP3rOC325E0ehvEgceyGeXDFLtCKclaj9MXe9XBgKrmyKiIlbezmXIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934718;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=RYGdhteVNkpy/OPkmJ+negu335EaPaPSjxitKJFNtuE=;
-	b=1lB6J88LfznJviE9pBDCZaYyDZ8+c6ucRrL/ojBk+1PtdgKnKDk4LKR8aQcNjzLXbJTM
-	 S4ua9px0/CxPYZdBuGjwYYog+xBim7F7C5SPlqMsnPmJldIMcmkreRhG5W+vtbTPujAel
-	 ZsV4FxsAWoqB//mUYdvGwbWnGb2fyIgwcTDYb049XXiQJW9R0B20EVv13NLE7X8C8B+1s
-	 7++2uzT3aWPmwjV9ovZ+wuzxYpxQ6wNrpEw85qFPW6ZfHacAZWjxhY1UYy1+oemBeFMAS
-	 lySVJ7dCAH8e68ajVXPyGOIMG6pOzBPK4gaTNKUsRRrHmafAASk65UBfpnjQC+hiBvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797934957;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aMb6HbnXf8gz2+whsacISDz8AxN2rxUtZ/r2ObE7UT0=;
+	b=sMElgUahE3fW7OtcOY99in8yeoUrttaA4yu89hT5VbcW3ixwYIyMoDfxOfGAU303ZAlp
+	 oojHsHSvBPXZE76Jzs5LoWD+jO9sHyEfSHWcJntc3j/w5hmeDCPaRDcsAJCVmcxxRFbBh
+	 +uZt7xgsf80C5wSHrWgjVrSPqzuNK+fk1TFY/IZzsnqsAHwCaKJ88c5gj9ff+kNRmqr4Z
+	 URfZw46Ibz5vaAdaLH8o2wfyVel/wHNmRmVYNy3MRbHBlydgTwDr9K9/0G0qoQ1e8Wnp8
+	 penopm1d7yt8BIXfJRKqK5JthmW98Mcw75tIkd5yZfqnreedx+6ctKt64Kr9wVxTt0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux.com;
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g8E7AATN;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1DE9606A681
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 10:18:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1DE9606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C9C606A333
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 10:22:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2C9C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso5048065e9.1
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 02:18:37 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g8E7AATN
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8f237ff31d0so344169b3a.3
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 02:22:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797934956; x=1798539756; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aMb6HbnXf8gz2+whsacISDz8AxN2rxUtZ/r2ObE7UT0=;
+        b=g8E7AATNu3dqpkB8bqNLelDKUgEhzc8RdINnhWhXh/JFsTrOcaUDHxjT/R575BD0in
+         TSjbeOGH8izH1h2/N2kHbyA2vSmDpfUSn3BNXIfPh/dbixV9xgopWWejfW7uQlHoIw8C
+         tY/uqKTOSteevf/M0ZELfXjve4ye/6GQ6KnJN02f/JeChpE+1phn5ksUlY1kvLQB+NOf
+         sfG9uiKjC5mMpWMv8r//UIYj/l4MC3zXljLQjLMgQUEKtRc4OwDiA0kYwjd0h+I7eY9I
+         8wf3CGs8qfgpf/oAJiVhPALTvgbjOp1VB0f4utrh9Kr+oS5KiJeX8YJHWu7nR9KmEAo6
+         Rc/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797934716; x=1798539516;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RYGdhteVNkpy/OPkmJ+negu335EaPaPSjxitKJFNtuE=;
-        b=d60AOZzngQhXGFkGEfQxpicSevbGVktWe6up7YcXmoreiBOIyRs3mgYVFskkmaWpUq
-         Y64Ty1rLpp7dnKh0XaJBKUCYjD0mWqT7Jz+HKMbQav4z5el8u1gNWyW058KPfhyHUCIB
-         SnB6o7KcRg9moC7CCGiv+vuPJ/wN6Rfuv04lLcXqWxq9cueqArryv4OyjrU4cEE3+5ra
-         MCErmR8rAor3qCgtL5GRPqTkoZp0inu0wGMQMbUsfVAIknBmNkcTmfUtikQpLIf/QdTw
-         JVs/dXeDFwppHx13TwUOvSrQuHo7sYc7xTHnN5Ji1IhUQ+LxomzZiPyUm9aLKqY27gJX
-         jyjQ==
-X-Forwarded-Encrypted: i=1; AL+hErGFSjNN6PA/kduMD7m4TXnncH6748tVbafdpYwcEmymdWDZSEl3SjZDcnjRdhiYJeIszo197RY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFAa5hqc7SxPPV2Eg4BgbeQjWgyGSAky7nc0yWUwv8HHLU15Nvb
-	xyLQbAxBU7DE/XEclJDE3UxbiNbVn6+vjlvWQhAuxes2FjM7vFORPl68S10/Y34X
-X-Gm-Gg: AZFdTZeDKZpirh9nWOFmENyjQ7luvXTDzCvTIs6drpBqgpiT2aUzPJ2HHIc8YlvfEX+
-	4kOPTF3veIr7QFOQ+soVO61qhdYokmnplQsviDaZqcjGF+9emKEFq+M17cTqzXFj3MAgLSxL3Ae
-	9a4iOCltRuSbCGHB25VH5WKvrn03FkVE5OBE5KQvaGAKnRONZrAVr0bcLylGkoBE7tr1KOdfiHW
-	+hRIBsTwZ4ivQQIEVum3ziNNudMxwvc62DsPvmVfp4diLH8LTtckVzN+fPEaUUJ3cgt5Q07SACw
-	hL3GupxMq1QN8XAa3aWV5pJ32hXkP1WHBS5M7b8ebyxwufNXFnHgMkdM1KrNNQiNf1RAErMZOMi
-	ICd046W2543bE3dsNCmWQZF+XIvJopviDJOuV932PLu5fPlG+TYk4BVuBtD41GXKXjJbobtg1ac
-	/NckfJ1BZTf9WuHctnMuqbb2adWV7LeytwICrkMNtk4y+6+UhDJBTjBrN/1Bs9nWwi5xAV8rZfS
-	5Vm7bfILnXFNrNwt2hRjyLQr6ObnavjKs0ByGCFnk5+ptogc3ndTgy0Is+dBtIGliQonBOGfVzU
-	Tn/BDcBbIqU15KszxnbJpWq+ZJLvlybKyLFMPP72aZuqyXoGwg2foPfiq59O8UkTbaQ+5X928cz
-	E0YMX78CyGhIjgyBC/D4dq0PIpDtRICvQs6ldxIXGAdUIfg==
-X-Received: by 2002:a05:600c:c4ac:b0:4bd:97b3:51e6 with SMTP id 5b1f17b1804b1-4bdcf8f8c55mr29308755e9.35.1797934715910;
-        Tue, 22 Dec 2026 02:18:35 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8187493sm5663068f8f.33.2026.12.22.02.18.35
+        d=1e100.net; s=20260707; t=1797934956; x=1798539756;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aMb6HbnXf8gz2+whsacISDz8AxN2rxUtZ/r2ObE7UT0=;
+        b=1NJ6ClCOfwdi0qj1Uu+OV6j0RfjkaNI/xJh2WzLIIPziKf4yxcASj4VRY3kJwllgbp
+         k69xCViCjyRJUlLl9wOf8DUkwl6iQY96hV5Zy2Xdp43hh9ZLvOAnwmKp4kv+HD95+3kN
+         86L/DMBdujrqR/iUFJdJNXCx004O5kJD4GzeujPUsD+66C4n+NKWd5kal1baO3qU/xc1
+         vIKF3a07AWhK+VpC/wc2SLzpYaLsxPeAl9/2+jwk20LdZ+3RiqcHSWU3J5hFylddtxoQ
+         BQQNZiZL10Kp3SE+oX8ml74W9tQEVE2mxzQj/C3v/pWhJoT1xw+RYNZebTOfKn+Bgjoy
+         i1+Q==
+X-Forwarded-Encrypted: i=1; AL+hErFH0JXZrW9EvyOCtlq5ameVbCIM+ZoKiBNLXGpAZHgxEjjkfxp2lgF6a98LAP5eDoyC0QkhBWU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4wosWeNCX02xyqK8XQJk47XZfn0mOlgi16iCrWLxFe4nrmoln
+	keQpy9YNn2ugZxajvwFVXgJPg7Yy52Gl/jA5r39sWk7l0bAdpsEyQktl
+X-Gm-Gg: AZFdTZcGC+JXpMoNu2/A9N3NBfVPFZC9ZkUOy2rtKdX5Bj9/SM6Rz4U0Hfbf9FvNEZX
+	eTluod4QKKWGT+DnoPqnc8YUO4xTWCc0UvI3c1bi4YBfvhdRajO8KibTisbZIrodP5pfg8Jlzgo
+	N9lQgOaYQTGNHyDET6RTk7+SPlecyTpPIgzx3yShJ8emBwjbYn8Ov9sHcnm6fbODfdOvHWd9+QR
+	JxRANnPNGiAyIBJ6NzQ2z/euy+vezVTzXwEH1mT8k45zjYJ44jY6TTZmP+FTlB50kkclRMPKtqg
+	aUVRwGeQVN5xdQaQSmpfPaxSDHWA2YhO5fgcL+5qAqqI0xugZ4CIDRYJh/6xY/hfnemCWIfnDOd
+	AEF9f2rZMdr3b+vsjLKmwYB3Q0szXx0/XilPRliugckv3tC8C5imNxt8ZqpV8QMs6tknpO2pC/O
+	mk7bvjeCfwF/9OJMut7Nk//Hqqo9LVN/q8zoKlcF+E8tZYy605cX7fbLc0eB1Xuqjk5bJkOYuvu
+	8Yju/lGfYnm+tAi7J/VTuFZjLi0kDfVn5TV6tvHrxNyxcOFrIESQHsZabGauSK1HAPIOUyKdFKH
+	//pePGgs/0cF1rx7fpeWa+R0XCl6zv84bU7EBYZtJXkREBLHfOZvbKmlLns=
+X-Received: by 2002:a05:6a00:138e:b0:8e0:6a84:66f0 with SMTP id d2e1a72fcca58-8f274d8977amr1361592b3a.41.1797934955628;
+        Tue, 22 Dec 2026 02:22:35 -0800 (PST)
+Received: from [127.0.1.1] ([216.195.223.48])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b244sm7976620b3a.12.2026.12.22.02.22.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 02:18:35 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Igor Velkov <iav@iav.lv>
-Cc: Yue Wang <yue.wang@Amlogic.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Hanjie Lin <hanjie.lin@amlogic.com>,
-	Jingoo Han <jingoohan1@gmail.com>,
-	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	linux-pci@vger.kernel.org,
-	linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
+        Tue, 22 Dec 2026 02:22:35 -0800 (PST)
+From: Yangxi Xiang <xyangxi5@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Gabriele Monaco <gmonaco@redhat.com>
+Cc: Nam Cao <namcao@linutronix.de>,
+	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
+	Yangxi Xiang <xyangxi5@gmail.com>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] PCI: dwc: meson: Raise N_FTS and advertise the matching L0s exit latency
-Date: Tue, 22 Dec 2026 10:18:33 +0000
-Message-ID: <20261222101833.543058-1-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261222-b4-pci-meson-n-fts-v3-0-5f84858b41d5@iav.lv>
-References: <20261222-b4-pci-meson-n-fts-v3-0-5f84858b41d5@iav.lv>
+Subject: [PATCH] rv: cancel HA timer after RCU grace period in da_destroy_storage()
+Date: Tue, 22 Dec 2026 18:22:27 +0800
+Message-Id: <20261222102227.2480342-1-xyangxi5@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,33 +98,89 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Igor,
+In per-object RV monitors, da_destroy_storage() cancels the hybrid-automata
+(HA) timer via da_monitor_reset_hook() before unlinking the entry with
+hash_del_rcu() and freeing it with kfree_rcu(). Under CONFIG_PREEMPT_RCU,
+the exiting task can be preempted between da_monitor_reset_hook() and
+hash_del_rcu(), and even if reordered, concurrent tracepoint readers that
+already looked up mon_storage under RCU before hash_del_rcu() can still
+re-arm the timer via mod_timer() or hrtimer_start() after
+da_monitor_reset_hook(). As a result, kfree_rcu() can free mon_storage
+while its timer is still armed, leading to timer list corruption and
+use-after-free (reported under CONFIG_DEBUG_OBJECTS_TIMERS as):
 
-On 22/12/26 05:04, Igor Velkov wrote:
-> Tested on one board with one endpoint, at 5 GT/s only.  I have no G12A,
-> G12B or AXG board to try it on.  If you have one and see a device drop
-> off the link with ASPM on, please try this series.
+  [   10.928302] ODEBUG: free active (active state 0) object: 0000000082af4b76 object type: timer_list hint: ha_monitor_timer_callback+0x0/0x4e0
+  [   10.928426] WARNING: lib/debugobjects.c:629 at debug_print_object+0xd6/0x120
+  [   10.961700] Call Trace:
+  [   10.962269]  <IRQ>
+  [   10.963898]  debug_check_no_obj_freed+0x38f/0x3f0
+  [   10.969212]  __rcu_free_sheaf_prepare+0x160/0x250
+  [   10.972055]  rcu_free_sheaf+0x1f/0x100
+  [   10.973675]  rcu_core+0x4e7/0x1390
 
-I tested v3 on a Khadas VIM4 (Amlogic T7), with the T7 PCIe support I
-am preparing and a Samsung PM951 NVMe at 5 GT/s x1. The PM951 supports
-only ASPM L1, so this does not cover the L0s case, but I see no
-regression:
+Unlink mon_storage with hash_del_rcu() first, cancel any pending timer
+with da_monitor_reset_hook() (leaving monitoring set so a subsequent
+da_monitor_reset() will not skip cancelling a re-armed timer), and defer
+final teardown via call_rcu() to da_free_storage_rcu(). Once the RCU
+grace period elapses, no reader can look up mon_storage or re-arm the
+timer; da_free_storage_rcu() then calls da_monitor_reset() and frees
+mon_storage with kfree_rcu() so any in-flight timer callback completes
+before the memory is freed. In da_monitor_destroy(), call rcu_barrier()
+after tracepoint_synchronize_unregister() and before da_monitor_sync_hook()
+so pending da_free_storage_rcu() callbacks complete before waiting for
+in-flight timer callbacks.
 
-- PORT_AFR reads 0x1b2cff00 and GEN2_CTRL 0x000001ff. As on your SM1,
-  the common clock N_FTS field (bits 23:16) stays at 44.
-- The Root Port advertises an L0s exit latency of more than 4 us.
-- Link up at Gen2 x1 with ASPM L1. 427 random reads with pauses, a
-  1 GiB sequential read, 10 NVMe rebinds and 3 suspend cycles
-  (pm_test=platform) give no error, and the AER counters stay at 0.
-  Read speed is the same as before the series.
+Fixes: 4a24127bd6cb ("rv: Add support for per-object monitors in DA/HA")
+Fixes: 74e17bd6fc8e ("rv: Ensure synchronous cleanup for HA monitors")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
+---
+ include/rv/da_monitor.h | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-The T7 support needs its own match data, so I will rebase it on your
-series and give the T7 entry the same N_FTS and latency values.
+diff --git a/include/rv/da_monitor.h b/include/rv/da_monitor.h
+index 6fc5ef8..51241f3 100644
+--- a/include/rv/da_monitor.h
++++ b/include/rv/da_monitor.h
+@@ -543,6 +543,15 @@ static inline monitor_target da_get_target_by_id(da_id_type id)
+ 	return mon_storage->target;
+ }
+ 
++static void da_free_storage_rcu(struct rcu_head *rcu)
++{
++	struct da_monitor_storage *mon_storage;
++
++	mon_storage = container_of(rcu, struct da_monitor_storage, rcu);
++	da_monitor_reset(&mon_storage->rv.da_mon);
++	kfree_rcu(mon_storage, rcu);
++}
++
+ /*
+  * da_destroy_storage - destroy the per-object storage
+  *
+@@ -562,9 +571,9 @@ static inline void da_destroy_storage(da_id_type id)
+ 
+ 	if (!mon_storage)
+ 		return;
+-	da_monitor_reset_hook(&mon_storage->rv.da_mon);
+ 	hash_del_rcu(&mon_storage->node);
+-	kfree_rcu(mon_storage, rcu);
++	da_monitor_reset_hook(&mon_storage->rv.da_mon);
++	call_rcu(&mon_storage->rcu, da_free_storage_rcu);
+ }
+ 
+ static void __da_monitor_reset_all(void (*reset)(struct da_monitor *))
+@@ -600,6 +609,7 @@ static inline void da_monitor_destroy(void)
+ 	int bkt;
+ 
+ 	tracepoint_synchronize_unregister();
++	rcu_barrier();
+ 	da_monitor_reset_all();
+ 	da_monitor_sync_hook();
+ 	/*
+-- 
+2.34.1
 
-Tested-by: Lucas Tanure <tanure@linux.com> # T7 (VIM4), NVMe, ASPM L1 only
 
-Thanks,
-Lucas
