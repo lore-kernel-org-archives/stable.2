@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797966603;
-	b=0B7bno/4fKL/7+roL7XopUYmJGZOtWICYsDzr2+L+nP5IcHXW6wDvGTf6sx/q95F8QwE
-	 BI9tSO+UJkQktRuH7Cyju8vwUNQThR6b8IENoSRwuXj7iTxa1Ppo9oU4LYpVzUwMvpuvQ
-	 NtXqoD5XmsemJ3sd22h6tS8Knl21tocuQAO3Qx8zz7GCAJjXttAlQSg+WIGIXO8+k/mF6
-	 zjWcUDCKyCQ96JzDBhmD6umBT3KnIMLcHt7hfjbAfN4sA5yWKXSJJeG5KvatG0n+2vUcu
-	 rzwuDuW3WqEnSZ1UfglOS5vZYKA+RNNQM2U80PhN2LvegkB0a/Nl9rz42kVpehqNa3g==
+	b=bOtpA8wrJ4ErfF3d90+CKXBcSibW5xIWnO2cvMyjfPsufVRBKOpOMUPDN6gj5DnX+3OU
+	 NjoC1ZrC5eP5DMbf4vPx+VbSRzhfJgyWR0xnqI9TJcN2l685P7yKNJTb094Vph7dn/SvS
+	 bEp/dyFZ4ec0OWxXGA8Axdem5LJdlY8LjVNLyqIveA0ERk8dVFNtE5jUPyL2YZ5YkmjhE
+	 QOEo3rKxtKNlLVaq5S9qJjRb7Ty9BesQ48le+tVjaMuahbrHN3oBAFBu0YOJx9JGlX1J3
+	 qp3JELka/FDiRzGN/oUrFWs/PyVGRPOqMF0jqu2/vnOeKcZ8wmalm448AQ9u/UXvp5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797966603;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,52 +13,52 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Ja/Kwgc8tSQW5aFO2o1vrsI0UAUU0yZlj5EX7STzbaQ=;
-	b=GnD1q93LRnoyTEiCDGaFEF5Qvnb/gLTNr+vyAb52q6sMhbqE2A5M0QkXsYOFx0RufqNN
-	 BwjTykgt/wD5PZ9wEoUx8wfCOWHLdzE014ZT8Uy9KGZAAxkPBmQAzFjmBAP9MUYM7ZcKW
-	 mkI7+7kCqHE4e4nLwuNeT0LHeFKALNq/B+Ru/a5UAbM37/4kulFL4ohgd65FrXMozhdnI
-	 kGPwCv4R8oVTQpZVDxq4tvqc2mv/PvENQzNI3y7sriW4xl+nNO4KJo9cwSMfKgoSxKcqi
-	 OCVhfp4RucSPhdBpzcRBvvJNo3kE97rf0n6HbPvJn93n5IA+q7KA221Cw5SfdooRHOw==
+	bh=hyHY71hUC+4oeUJtw7L3SBHek/YWcNbCG8Gw9PU7FD0=;
+	b=uJqQcbZoSSwBVEZrzYsm4z8j0JSoRz5yA0fnlgPw3Zin57Xd6PUdr2ob5D9UDAXVuBp7
+	 tewuRux1ujStOkYkG8zpkLEPQ3fZKadLP3ubf7RBTMITSPoH6gNU7Rmi6hWetFA2td7Zb
+	 C9BiVIrePne1NSfsNOlZG6KSh/Fi+kMqtUDaaKEIcftZX8C/UPWuqg1dFLxvMzOS75HUb
+	 1Odr7ZEMKPtINMFQaDZ8vOYT2BV1+zK6oYEOeENrN1MKpywxvVfjkAgqRbyCjMqgmjfgy
+	 yaTCwxsNTzAqxZ5kRoIaPuJZZYzd36ewENoiJXk6P6AQ03Eg8qrONwf3c4jXcGgN8EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Eqi6zzm9;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=evQ4ek0n;
 	arc=none smtp.remote-ip=198.175.65.18
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02751606A33D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38338606A683;
 	Tue, 22 Dec 2026 19:10:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02751606A33D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38338606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Eqi6zzm9
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=evQ4ek0n
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1797966604; x=1829502604;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=Ja/Kwgc8tSQW5aFO2o1vrsI0UAUU0yZlj5EX7STzbaQ=;
-  b=Eqi6zzm9wbiuklTPCNrSjA2IMmgWPuX5wLA0QdiNyMEvaFQv1UiI7Qtv
-   SaSU4QeXqgkQCavWv0vHH7D12cajkx0wnDFoZF1yAqvIsuk85Doyg8ss0
-   TPoXt+1HcH6lLrs/nqbYx6Clea/y8Wj6Pfk19fytyPKKOy01i1qs4wAMK
-   /vS15SgTWYGTcD4AzqjdT5whVWxLgceDcXnTIJ7bBr3QFHoe/TcX1pIvE
-   Vgg1YZf6toxRm8AVcylZasJ/lWfWZcOWjRc35RCx68fvJQOSF79DD0nlf
-   sJDKKGYMmH9olv4BvzjwcbouDfSCMKMVBZ/0V/EbyRxnXy3w71B4w3Yyp
-   Q==;
-X-CSE-ConnectionGUID: 1BaWzRCxTouNqFNXZN0gWQ==
-X-CSE-MsgGUID: e/fPp6CyTJWKLpjAUwLYEg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7098737"
+  bh=hyHY71hUC+4oeUJtw7L3SBHek/YWcNbCG8Gw9PU7FD0=;
+  b=evQ4ek0nUgAx+RZcAerMGXlqWZT/ulGVsQpPYAUellYiXWNr0UQCLZ+S
+   BWziHUcG2EJ+Utw7Sk03rY091NBcIDAxLJj5sGdogdO9Uk+bJc73154rN
+   XO+UB0g7bbBOjzJlzU/nd/KTrkb3Eyj0EvuqNp5xX+wHeogwUadNiJ4Fz
+   fMraOhizKN7743+qKf9oaHvjv1UcWqUNrCb+ByK5/HfakCgTGNPUmDE8u
+   dburErcHng9m8vSlnaAUNW/x0pgJ1EMCz4kUFNut3IJ/OKHGSxaGMl24V
+   zkWWwQdiEBkH6fBk9dk155aK1xF2a8Mcmt2XPyoDIE2GrwhsJtGX6px3u
+   g==;
+X-CSE-ConnectionGUID: KOWjnyCZREyjNwQnkUWMRQ==
+X-CSE-MsgGUID: rbHPU9GfQBqmm4GVBN2Cnw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7098747"
 X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7098737"
+   d="scan'208";a="7098747"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
   by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 11:10:02 -0800
-X-CSE-ConnectionGUID: 9nolxuc8QG+eVoqe4Xol4A==
-X-CSE-MsgGUID: N4eg4lP7TzqsgCeeGrQNuQ==
+X-CSE-ConnectionGUID: 90HLco1WSeybYuIRP0GEfA==
+X-CSE-MsgGUID: kH8b+phmSc61AdlYubm3Ig==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="19000272"
+   d="scan'208";a="19000276"
 Received: from anguy11-upstream.jf.intel.com ([10.166.9.133])
   by orviesa003.jf.intel.com with ESMTP; 22 Dec 2026 11:10:01 -0800
 From: Tony Nguyen <anthony.l.nguyen@intel.com>
@@ -69,18 +69,16 @@ To: davem@davemloft.net,
 	andrew+netdev@lunn.ch,
 	willemb@google.com,
 	netdev@vger.kernel.org
-Cc: Dima Ruinskiy <dima.ruinskiy@intel.com>,
+Cc: Ivan Fedyunin <ivan.fedyunin@gmail.com>,
 	anthony.l.nguyen@intel.com,
+	dima.ruinskiy@intel.com,
 	tactii@gmail.com,
 	andrebrait@gmail.com,
-	ivan.fedyunin@gmail.com,
 	stable@vger.kernel.org,
-	Christoph Groth <christoph@grothesque.org>,
-	ghrafn <ghrafn@proton.me>,
-	Paul Menzel <pmenzel@molgen.mpg.de>
-Subject: [PATCH net 3/6] e1000e: Add additional systems to disable K1 list
-Date: Tue, 22 Dec 2026 11:09:50 -0800
-Message-ID: <20261222190954.3459950-4-anthony.l.nguyen@intel.com>
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Subject: [PATCH net 4/6] e1000e: add Dell Latitude 5450 to disable K1 list
+Date: Tue, 22 Dec 2026 11:09:51 -0800
+Message-ID: <20261222190954.3459950-5-anthony.l.nguyen@intel.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <20261222190954.3459950-1-anthony.l.nguyen@intel.com>
 References: <20261222190954.3459950-1-anthony.l.nguyen@intel.com>
@@ -95,49 +93,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Dima Ruinskiy <dima.ruinskiy@intel.com>
+From: Ivan Fedyunin <ivan.fedyunin@gmail.com>
 
-On some Lenovo laptops performance issues were reported with K1 enabled.
-Add them to the list of systems where K1 is disabled by default.
+The I219-LM [8086:550a] in the Dell Latitude 5450 silently drops about
+half of the received packets once the link has been down for ~25 seconds
+and comes back, until the port is reset. Drops of ~2 seconds do not
+trigger it.
 
-Cc: stable@vger.kernel.org
+Packet loss after a 25 second link loss, on 7.2.12:
+
+  K1 enabled:   42-64%
+  K1 disabled:  0% (0 of 2500 packets)
+
+Disable K1 by default on this system.
+
+The problem was diagnosed and tested on the affected laptop with an AI
+assistant (Claude), which also wrote this patch and changelog.
+
 Fixes: 578294b8b60d ("e1000e: Reconfigure PLL clock gate timeout and re-enable K1 on Meteor Lake")
-Reported-by: Christoph Groth <christoph@grothesque.org>
-Link: https://lore.kernel.org/intel-wired-lan/87v77ial45.fsf@grothesque.org/
-Reported-by: ghrafn <ghrafn@proton.me>
-Link: https://lore.kernel.org/intel-wired-lan/_kB6DUeC6oOmJnK0FobVVJHADewewO3wzeFw_GrempgMu6s5CUwHpkT16Bwn8tXRq0k_CN4b2NY6API37M6mVciEpH6DKbTqK7f13KMpmgI=@proton.me/
-Signed-off-by: Dima Ruinskiy <dima.ruinskiy@intel.com>
-Reviewed-by: Paul Menzel <pmenzel@molgen.mpg.de>
+Cc: stable@vger.kernel.org
+Signed-off-by: Ivan Fedyunin <ivan.fedyunin@gmail.com>
+Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
 Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
 ---
- drivers/net/ethernet/intel/e1000e/netdev.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+BIOS 1.16.2. When it happens, the link comes back like this:
+
+  NIC Link is Up 1000 Mbps Half Duplex, Flow Control: Rx/Tx
+  NIC Link is Down
+  NIC Link is Up 1000 Mbps Full Duplex, Flow Control: None
+
+Disabling EEE does not help. Same loss with two link partners
+(AX88179, RTL8153).
+
+Built and loaded on 7.2.12: K1 is off by default with the patch and on
+without it.
+
+ drivers/net/ethernet/intel/e1000e/netdev.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-index 59c813a5bab9..5df8d88ce844 100644
+index 5df8d88ce844..4bab059dff24 100644
 --- a/drivers/net/ethernet/intel/e1000e/netdev.c
 +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-@@ -74,6 +74,20 @@ static const struct dmi_system_id disable_k1_list[] = {
- 			DMI_MATCH(DMI_PRODUCT_VERSION, "ThinkPad P14s Gen 5"),
- 		},
- 	},
-+	{
-+		.ident = "Lenovo ThinkPad P14s Gen 6",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_VERSION, "ThinkPad P14s Gen 6"),
-+		},
-+	},
-+	{
-+		.ident = "Lenovo ThinkPad T14 Gen 6",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_VERSION, "ThinkPad T14 Gen 6"),
-+		},
-+	},
- 	{}
+@@ -60,6 +60,13 @@ static const struct e1000_info *e1000_info_tbl[] = {
  };
  
+ static const struct dmi_system_id disable_k1_list[] = {
++	{
++		.ident = "Dell Latitude 5450",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Latitude 5450"),
++		},
++	},
+ 	{
+ 		.ident = "Dell Pro 16 Plus PB16250",
+ 		.matches = {
 -- 
 2.47.1
 
