@@ -1,87 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797939939;
-	b=G6p416quurdwW7DMawOHIR5psIabOHUMMALHqQd54z6xXczclKZ/9+TrLoR/0ALe6v8f
-	 02D06IDznWLbS7/cuG6b69OcIZB37gv2wDgfq2xohIHMJWbN8bhx2V33Ry3VYftlwCTrf
-	 xFCfKIes9xhOnpkN9icyL4x3IWTnELAAc0u+0I2iA5dQjPiCXm8oGQEqXYkWO3CAasRoe
-	 sc44JvqUUGxMqa1kOYCIB/MiJAF2id4V2Fj9ZCDm5pPAB/MN9IGjFPzr2BdVWRArWvW3p
-	 Xae7xczeR7OqMsitpkQwOdBw2GbSxdxQqUC5VzjXYd89a+UZYU66Tfv86raCbrcBJPA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797939939;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797939960;
+	b=DfT5zHKQILeN1rUKulCGiusnCZoR7luQ0ZFe3yxWM67qahLGoOdi17Td8+0M51TiyYEh
+	 fFhVxhSWXxUyU3NADuZEfmGPqsQb0j0iz01LlsynynaFWZJl3Bz9tdbLGtQEU6dype0u+
+	 Up9/auMM2w1qxc2Rc5D8uyf1tgeqpCu75AsWvafXEMGYrQiCOE9ujKgwvIKMqzIBsBYOZ
+	 hrh1+KOPQgIi2+WmndYBg+qQxP4btff9cp4djQA/qf6TRgRRdhihK304X9YwVW1XA3I4s
+	 OHlXVM6hBvRCbCaWguG5GeiK11hDkIzABpmhEjZ+9lmDuB5vsNGGrogFcYo5dYg5cEQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797939960;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=XvjxOkjX5fARq7MKYWdtQmMxU+la7KGaIQ+FHf8gPS8=;
-	b=0aI6KuYcpo3xZqxaPuIIQvswIjwDaO7UZ+B6bAqC+atx8RpMH8BGpL/ODUbHp/xYGO1c
-	 Pe5c8J3+tQvjV7mu+JfFv9P69aT4Qhb4/f/n5xXRR6/O3KSKowEZOWjmjhHEOP85GNmOH
-	 RmlMuKPn18xpS9i2qY9bu3KD+Uw/fEVghIKt/P6TmJbpQTxUyy1VCvlU+tJ4Zl/jqu1xX
-	 i8MVhNeIWMxC2JdcVpdHw71W6z+yq1QoIuvo5GIsb9y3Qv2DMzzj09oHTVMWsxSurmpQ+
-	 b9qe/MYU/pwKCIoXGCdtmQXwMYW8ZgLY7ekQRmwKQqNQcz8iAcksUjN6Zppr2AJ6FaQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Z8cPcoQ6;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=CAQa/ZbhHJ8i1goWoxzbSFib74jx10EwHTJhmkfyZvg=;
+	b=gqGvXOj2CCTikw3T0zaKJJGctdpo+Ka6p6/ccg2s+Xq1QxJuuhmaUcBELMEuOYzhAu4L
+	 RupXfpn40XFh6tYjYJV+BHBRGdzsN1hsEhnpWs1sbmsVBuRXj/0ieTW3Fjr8BjqbyFRto
+	 yy/8r+kvK+UDIA2yVAWjXXA5AYSGYhWI04JIQIFhtg/ZxZhGPaRFUGt0wOpxTe2fftlvg
+	 wQFTtbUyX+66A2P/Hb0jqwfhEV4gkQIzAd1JcCJM2ar5IGbiigcohQEprKJVGUc46YUS3
+	 E6+Y9az1eu3hv4GqAFe35vWd1Ietd121NcNEAgEnaIbgZp3hauRItpprJubTXOTIpQA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JX64fP8V;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.45
+Received: from mail-ua1-f45.google.com (mail-ua1-f45.google.com [209.85.222.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB947606A687
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 11:45:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB947606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B5A7606A686
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 11:46:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B5A7606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Z8cPcoQ6
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c56ac34384bso126273866b.0
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 03:45:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JX64fP8V
+Received: by mail-ua1-f45.google.com with SMTP id a1e0cc1a2514c-990fbae94f5so278083241.3
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 03:45:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797939959; cv=none;
+        d=google.com; s=arc-20260327;
+        b=F4OhTeCv/aHGrJDDUA8AVUwVqYbW4WLoaGnOGeckZ+9w7tBJxuAJCq+hwZO34HqZnk
+         3dzyC8YFgYfnf62RjqDyd9q3K6f4/ry39je+CYhWPx5sqHzAlh3He+sHFYGC2ZOx/ODZ
+         6VINfnJQnu9CgLIJ2/713qcL1+tCEMwevyxxc8aVreMZAlUAIvApb10tJlTBQprv6xPK
+         0JQDL0Pnau2/prplJwNbyT5Bjozci4cBNhNAadf8GuaDjBo+DC9TJqk1ybKYXAunstLZ
+         jDaGyig64I3HFmutfi52UdKz16Z3Do9/HB8ZK6WIW8mnMiAYJzehLG4fyrEvzspUAPa1
+         LLKw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=CAQa/ZbhHJ8i1goWoxzbSFib74jx10EwHTJhmkfyZvg=;
+        fh=EjKiweP8z5I9q3ymdALda2mcq962FgvI8k4jLl4WsGQ=;
+        b=E02NVZBKoy2frKlq7uIUpFbLghMbcBf9YVVU6IOdO+m96aih5U3MAjUeufDTCydw6f
+         CYzxBq629OYnI1U1hxqqEaDF5w4mzzFxvTBYgCSVqDOJGfO0qTcYLawNusoxoPc+45Qo
+         MUn+QL8uf8+DCKsrS+niamX8naJfyt0RkHQr2BvrW/GYoc4vN0RA5mE7nz0k67FGT1jM
+         bIuCmz74sLnznDgjOKDi1sZYqFJpjHvBBKvErEHw2yYXgqC0jO1n86L/bzrcgB6X3Bmq
+         bq1V9HUs8uEmkpsAhw42X9+Rmr5Pv35oGc1fasYaVSTGQZhawxABvP7gQayga0KfjJpB
+         MgPg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797939936; x=1798544736; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=XvjxOkjX5fARq7MKYWdtQmMxU+la7KGaIQ+FHf8gPS8=;
-        b=Z8cPcoQ6hGN1lc6GDdIhwr8jlhKdd84noCJtFscOMZGy4p/Wbx5cLAmxCzBmMNUy1H
-         XterRLY4foO1qcJn96ITs17P+evtTI0vQ1UkSCdNfxEX63mNP9OYTdJMApHCICGyojtD
-         PtYFVjKIlxVhdcK3Cd46pROA0DaJx0Z7fXO6yTKqTtGrVPDFb/XppVpopGSLML8btE2e
-         aP3UMDI3fYCZdavzwLnrCHeaLfxbTnbiPxr9ZglzOcTecJV8jvFT3Q2aQGxeLqJ1X+Sg
-         NbHfWZSR4tTvuHfsm0XY8dcWhwBWYe8H1hBH4215scpybEEm/rMWgvyMAnZGzjRC6Amo
-         AN3w==
+        d=gmail.com; s=20260707; t=1797939959; x=1798544759; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CAQa/ZbhHJ8i1goWoxzbSFib74jx10EwHTJhmkfyZvg=;
+        b=JX64fP8VNCe/MonZfWJ9v6877v8n5uH4o7tyP1zdoqo3PxF9taQsBjNepvcaPDL3P1
+         Z6YFHgZzERBINmw7hl9SS8+qJaf4Wzn9XU9RQ5X/VETpVy8QEuf0e7JwdSrKUJUEh60J
+         IZWdOhCWz8Rj+Tw1BxsxBA35Qyq8ereRly1F7Cl/jLAMYygaNzbQvldbOwE52JAfknfc
+         QDBmzO02sCKtPSlPifde+5GvWdWlZ+vz2LD46byAX4q/FyyySNkp+UUB5DIB8ODT7f3G
+         gWxZKVP1soViHGnS1u8agyijAtf6lasPu4FnhAyMngwufW7QWeluCzlkCoBSQ8e7G/i/
+         PJtw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797939936; x=1798544736;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=XvjxOkjX5fARq7MKYWdtQmMxU+la7KGaIQ+FHf8gPS8=;
-        b=JHjALJTFcl46g//XMOpE9t5mNWtxR8O7idfUX1R+S8329gTjzxN5qqq56dMC2FO9GH
-         JgprEV2t/G0Ize2ZZsrGpLzBHnVSrdqE2MHR7Plm6jUzt6ZIEqGsHmh7hBxme0n/zJIV
-         1U4Vs8WZ/qaoCVbAYZHtDvYGxcXqqrzUozeIVmFEvtydkBIu4EHVIxU3HySMuqRklwCd
-         LqNXmDtRamcjAz6OZZHRQVwlLSJTkGu5OKhBfrbEgt32wNTHMDV/bXFRj5UpaQ+Icc2W
-         IuPbEl5NYEhN1f+azu19jdUKk32URGEz2fjw8QZOz3nLyICu7qfJLuuQcD6Q5BvBEk92
-         17mQ==
-X-Forwarded-Encrypted: i=1; AL+hErFDa0inX6IebzBNIlXuko+vqgncEHb1DLgOPSESCK3tbE66DeiCCSdO9E1abmvwo2WIxLfOQqg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1iB1k0s3oNkpBjmmz4MrFjl4iljEgpdEsXTAYQjrXfYEY3tgN
-	YMz5oV9dKCHu2scr0BhQx3R5WCFPLjmd0amkYli9JffhRbnHCIvgH6zuqs9aNJnjKSA=
-X-Gm-Gg: AZFdTZfzraEno/SAhKYXlOJpp4zKKvlMhszh1CMRaZa/AzpasLLHRZSeEX7QxYn9PGj
-	PHBAW6Dz1o6YqvMxHKS8s09oU/eoB1cHGP1wnW9hUfp0NQrpUf0yxhjbggotNnInarsIcESMn3Z
-	P1iI50VWeO7g+RzZnzAss/09nJ1sxaOOfJFJ1NJMYjo0/cLq/m7weerZyzhcB80A4tUdT+C8ZQc
-	jd1qhb2Tw5encCBtdJX/g7flHR6tyqu80/IrRw7mPeTvvs3promyWWbNqppIZ+Tawwk9/g9UOcr
-	QWHjB3kKcSJCxdvLu02FJg8ailJ7KtuFkF8mQw/Pb9wK+B8gDDxyOwJrSSxOkRIgimyakHxVl9Y
-	Y7+6O4Eli7f0JhX2bkS4EFMHfR14WTq8f8xdy+Uux1l5HfcbKl3omKC5IABJ8u3jF4UadqdUHJK
-	QJaBk6KcgpWoWAvQ5y93142F03rceih1RWY9UGtLGOp0TqX1zT11XDxD0xDjrdKdv88QgoExicB
-	c8JbcOg4RTN0Q1qWEpyQoEGQWIHwQouQe5XX1Ikibup9O54pyi/ex8ooHEZJop4b6BwDuN9czeH
-	4O2HFOdS5P00cNJ3lyJfV/dN9D0bMiRK2M43HphFaeRp/NL2OaEMaPkqdtpO6aAJYa4OQMCRIUk
-	myHJcW04fZLFHMk+5MkZnf3kHojL/M/OUA4e3kHY=
-X-Received: by 2002:a17:907:60d0:b0:c59:1ffd:98a3 with SMTP id a640c23a62f3a-c59ea9393bamr121506766b.46.1797939936018;
-        Tue, 22 Dec 2026 03:45:36 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a773964sm239603666b.85.2026.12.22.03.45.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 03:45:35 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Tue, 22 Dec 2026 11:45:34 +0000
-Subject: [PATCH] phy: phy-google-usb: skip continuous RX adaptation
+        d=1e100.net; s=20260707; t=1797939959; x=1798544759;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CAQa/ZbhHJ8i1goWoxzbSFib74jx10EwHTJhmkfyZvg=;
+        b=tNu2o7lrcb6n2nZmpsPcTVSBTMQaQmTcwIzcFS2nEMGoWB0iEYbgiCO0zlzlSV3vzy
+         ZBwh/swkr1220TmraJzhgoRTSn0OebQOjsTJFmVRjuuIhvqJ4JQ0qsAOGLeyYqY6rkLf
+         gEOc5yFKjAK7ubR7WTc766JIu05N+Vd8BzZSMMqlslTmUnhyVnFCPRYW5d7Ge4y14XFy
+         24Ha6Z4PbwJY7UJ8nufnSu2JD4aW+KkpSmLWrA9XZ/WVAb3u21bR4oOvhSeE4zGLj6MP
+         YaOPKtItYPf9nXAhcTkFRhieOT4+O0CTOLz9Jz/JfQ72dPrNR1Fvj6+ahY828foF9oth
+         IWRg==
+X-Forwarded-Encrypted: i=1; AL+hErG0FOZfW/lh9+2b0/SyLNKaG0rJa1PWdD+J5y3ycvO37ZpnGAFNm6nn+tn0MVwZZ8djWNqg1sc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCnGqfN/y2iksWeFVjwHSgzbaLjGAgpbUeP/67bh3nFWeZTiUe
+	dUndKEQTJF50HqMskeXmUcTQjeEL8OsTZ8RCcpdk6UaINvF4MLrZXYkeq6QPqiZ868XhggFoyhs
+	GKlqvZXJlUcL7ern4B1hAjhSbzDBH+2g=
+X-Gm-Gg: AZFdTZdc6eeoYGkZ4ZBWfLtj8OsL+R6dVlLjSpVPoUuSskxesCWIppM4YEOYWdorEjV
+	qp5yv37DAtPEkJ/KSwL6quIP0mK3d9FVByM2GNzjTug/f0nKNAEzWwgflIXvPXjm1n68EdPxQzg
+	hJqeJOAqdAbFZgNKjd9rfHfqWIWMf3HgMsQsgij+lGwoeVmlsjT7VHkHxq0Nj7WitT/OsfsCbsk
+	X/mGpmjVDtp0PfU7v8H/yWp87aSmCDZ3zR1jpte+XIyAcIHjcwtwE6FHJ01gt5ZLrX9ptvAwJVf
+	KUpfeKfTKYzUk8J+93ra1upKXnvCACVH91sss+GICKlnbxz5bsCc3uGtEXWlK2u+1CU5A0GCnxE
+	BYHFK7022fkh8Oo11vlzAldxAf3Ag/LDC4Wh+EHld/PQEFLsaHFhCxhGj1/MsXpfSUXCYqWaRyS
+	k4dCxDmbg=
+X-Received: by 2002:a05:6102:3fa1:b0:7db:320c:8f3a with SMTP id
+ ada2fe7eead31-7ddc003d907mr468544137.27.1797939959104; Tue, 22 Dec 2026
+ 03:45:59 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -91,164 +105,86 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261222-lga-usbphy-rx-cca-v1-1-52555e5411ef@linaro.org>
-X-B4-Tracking: v=1; b=H4sIAN5iKmsC/yXMQQqDQAxA0atI1gY6oVjtVcTFTEw1RaxMnGIR7
- 96pXb7F/zuYRBWDe7FDlLeavuYMVxbAo58HQe2zgS5UOXI1ToPHZGEZPxg3ZPZIHG7XqqbehwZ
- yt0R56HY+2+5vS+EpvP5GcBxf2oBkGHUAAAA=
-X-Change-ID: 20261218-lga-usbphy-rx-cca-2cb74682dab9
-To: Peter Griffin <peter.griffin@linaro.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Neill Kapron <nkapron@google.com>, 
- RD Babiera <rdbabiera@google.com>
-Cc: linux-arm-kernel@lists.infradead.org, google-soc@lists.linux.dev, 
- linux-phy@lists.infradead.org, stable@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-X-Mailer: b4 0.15.2
+References: <20261221-overo-fixes-v1-0-7de627965441@gmail.com>
+ <20261221-overo-fixes-v1-1-7de627965441@gmail.com> <20261222094753.57ece96e@kemnade.info>
+In-Reply-To: <20261222094753.57ece96e@kemnade.info>
+From: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
+Date: Tue, 22 Dec 2026 04:45:47 -0700
+X-Gm-Features: Aa3M54quMg0BWcBmNqPYyr_gGiWrAzWVEpvi8D5sJBX5yFyRGP8sYHoqrfzluy8
+Message-ID: <CAKs2nDffpopJnFXzw8-CGsbc7xvNR35rjOV6iTx2gfaaN0Oe3w@mail.gmail.com>
+Subject: Re: [PATCH 1/2] ARM: dts: ti: omap: overo: fix polarity of the WiFi
+ nReset regulator
+To: Andreas Kemnade <andreas@kemnade.info>
+Cc: Andrey Vyetchnost via B4 Relay <devnull+andrey.vyetchnost.gmail.com@kernel.org>, 
+	Aaro Koskinen <aaro.koskinen@iki.fi>, Kevin Hilman <khilman@baylibre.com>, 
+	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-omap@vger.kernel.org, 
+	devicetree@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Google Tensor G5 (Pixel 10, ROM firmware v2.18.0), a SuperSpeed link
-drops into SS.Inactive ("Erratic Error [U0]") after ~75-80 seconds in U0
-because the ComboPHY ROM firmware's mission-mode RX continuous
-calibration and adaptation (CCA) loop ramps VGA_ADPT_CODE from 0x0a0 to
-0x1e0, triggering RX 8b10b decode errors in GDBGLNMCC until LTSSM
-Recovery fails.
+On Tue, Dec 22, 2026 at 1:49=E2=80=AFAM Andreas Kemnade <andreas@kemnade.in=
+fo> wrote:
+>
+> On Mon, 21 Dec 2026 15:41:33 -0700
+> Andrey Vyetchnost via B4 Relay <devnull+andrey.vyetchnost.gmail.com@kerne=
+l.org> wrote:
+>
+> > From: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
+> >
+> > The W3CBW003C WiFi module's nReset line (gpio_16) is dscribed as a
+> > fixed regulator, used as the vqmmc-supply of mmc2, but without the
+> > enable-active-high property. A fixed regulator without it is active
+> > low, so when the MMC core enables vqmmc to power up the card, it drives
+> > nReset low and holds the module in reset during initialisation:
+> >
+> >   mmc1: Failed to initialize a non-removable card
+> >
+> > Enabling the regulator has to release the module from reset, so the
+> > line must be driven high. Add enable-active-high, which also matches
+> > the GPIO_ACTIVE_HIGH flag already in the gpio property. With it, the
+> > SDIO card is detected, libertas_sdio loads its firmware and wlan0
+> > comes up.
+> >
+> > Tested on a Gumstix Overo FE (OMAP3530 ES3.1) on a Tobi with
+> > Linux 6.18.67.
+> >
+> > Fixes: 94647a30124e ("ARM: dts: omap3-overo: Enable WiFi/BT combo")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
+> > ---
+> >  arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi | 1 +
+> >  1 file changed, 1 insertion(+)
+> >
+> > diff --git a/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi b/arch/arm=
+/boot/dts/ti/omap/omap3-overo-base.dtsi
+> > index 2793821b2..dde53b9eb 100644
+> > --- a/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
+> > +++ b/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
+> > @@ -70,6 +70,7 @@ w3cbw003c_wifi_nreset: regulator-w3cbw003c-wifi-nrese=
+t {
+>
+> so why it is a regulator in the first place? If you want to fix anything =
+about the reset line,
+> you should use mmc-pwrseq-simple.
+>
+Good point. It has been a regulator since the WiFi/BT support was added
+in 2014. v2 replaces it with an mmc-pwrseq-simple node (reset-gpios =3D
+<&gpio1 16 GPIO_ACTIVE_LOW>, post-power-on-delay-ms =3D <10>) and drops
+the vqmmc-supply of mmc2.
+>
+> And while you are on it, you might check whether whether you want a
+> wakeup irq (some extended-interrupts with &omap3_pmx_core)
+>
+I tried that: interrupts-extended =3D <&intc 86 &omap3_pmx_core 0x12e>
+(sdmmc2_dat1). The wake IRQ is registered, but with the 4-bit bus it
+never fires: the SD8686 predates SDIO 3.0 and signals its interrupt on
+DAT1 only while the clock runs, so after runtime suspend the controller
+misses it and libertas times out ("command 0x0006 timed out"). With
+bus-width =3D <1> it does wake and works, but iperf3 drops from about 8.5
+to 5.5-6.5 Mbit/s, so I left it out of this series. Locally I keep mmc2
+out of runtime suspend instead. Happy to send the 1-bit variant as a
+separate patch if you think it is the better default.
 
-Map the "usb3_core" register block already required by the
-google,lga-usb-phy binding and, once the PHY exits reset in
-google_usb3_phy_init(), set the mission-mode skip bits for RX phase/DFE
-slicer calibration, VGA/DFE continuous adaptation, and figure-of-merit
-evaluation in RAWLANEAONX_DIG_RX_CONT_ALGO_CTL. The skipped stages match
-the workaround in Synopsys cases 01698072 and 01706410 (slicer
-calibration and VGA/DFE adaptation) together with the figure-of-merit
-skip in ComboPHY firmware v2.27. The broadcast always-on register covers
-both Type-C orientations and persists across P3 power gating, while
-start-up RX adaptation and continuous AFE, duty-cycle-correction, and
-reference-level stages remain enabled.
-
-DWC3 holds GUSB3PIPECTL.SUSPHY clear while the TCA transitions to
-No-Connection, keeping the PHY in P2 so usb3_core APB accesses avoid
-static power-gating timeouts.
-
-Fixes: 8c2b331e6327 ("phy: Add USB3 PHY support to Google Tensor SoC USB PHY driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
----
-Tested on Google Pixel 10 (frankel) and Pixel 10 Pro (blazer) at
-SuperSpeed (5 Gbit/s):
-
-- The skip bits apply at every link rate; testing covered SuperSpeed
-  (5 Gbit/s) only.
-- A 150 s continuous-U0 ADB stream soak holds U0 with constant RX VGA
-  code and zero GDBGLNMCC errors (previously dropped into SS.Inactive
-  after ~75-80 s).
-- Applies cleanly on next-20261217 and independently of
-  "phy: phy-google-usb: reset USB3 PHY before init".
----
- drivers/phy/phy-google-usb.c | 39 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
-
-diff --git a/drivers/phy/phy-google-usb.c b/drivers/phy/phy-google-usb.c
-index 2acdb2b0e534..e8e3efcc2e93 100644
---- a/drivers/phy/phy-google-usb.c
-+++ b/drivers/phy/phy-google-usb.c
-@@ -6,8 +6,10 @@
-  */
- 
- #include <linux/bitfield.h>
-+#include <linux/bits.h>
- #include <linux/cleanup.h>
- #include <linux/clk.h>
-+#include <linux/err.h>
- #include <linux/io.h>
- #include <linux/iopoll.h>
- #include <linux/kernel.h>
-@@ -20,6 +22,7 @@
- #include <linux/pm_runtime.h>
- #include <linux/regmap.h>
- #include <linux/reset.h>
-+#include <linux/types.h>
- #include <linux/usb/typec_mux.h>
- 
- /* USB_CFG_CSR */
-@@ -49,6 +52,15 @@
- #define UPCS_PIPE_CONFIG_PG_MODE_STATIC BIT(6)
- #define UPCS_PIPE_CONFIG_LANE_RESET_NO_PG_EXIT BIT(9)
- 
-+/* USB3_CORE */
-+#define RAWLANEAONX_DIG_RX_CONT_ALGO_CTL_OFFSET 0xe206
-+#define RX_CONT_ALGO_CTL_SKIP_RX_PHS_CAL_CONT BIT(1)
-+#define RX_CONT_ALGO_CTL_SKIP_RX_DFE_CAL_CONT BIT(2)
-+#define RX_CONT_ALGO_CTL_SKIP_RX_VGA_ADAPT_CONT BIT(5)
-+#define RX_CONT_ALGO_CTL_SKIP_RX_DFE_ADAPT_TAP1_CONT BIT(6)
-+#define RX_CONT_ALGO_CTL_SKIP_RX_DFE_ADAPT_TAP25_CONT BIT(7)
-+#define RX_CONT_ALGO_CTL_SKIP_RX_FOM_CONT BIT(8)
-+
- /* USB3_TCA */
- #define TCA_INTR_STS_OFFSET 0x8
- #define TCA_INTR_STS_XA_ACT_EVT BIT(0)
-@@ -157,6 +169,7 @@ struct google_usb_phy {
- 	struct regmap *usb_cfg_regmap;
- 	unsigned int usb2_cfg_offset;
- 	void __iomem *usbdp_top_base;
-+	void __iomem *usb3_core_base;
- 	void __iomem *usb3_tca_base;
- 	struct google_usb_phy_instance *insts;
- 	/*
-@@ -355,6 +368,7 @@ static int google_usb3_phy_init(struct phy *_phy)
- 	struct google_usb_phy_instance *inst = phy_get_drvdata(_phy);
- 	struct google_usb_phy *gphy = inst->parent;
- 	int ret = 0;
-+	u16 reg16;
- 	u32 reg;
- 
- 	dev_dbg(gphy->dev, "initializing usb3 phy\n");
-@@ -410,6 +424,25 @@ static int google_usb3_phy_init(struct phy *_phy)
- 		return ret;
- 	}
- 
-+	/*
-+	 * On Tensor G5 ROM firmware (v2.18.0), mission-mode RX continuous
-+	 * calibration and adaptation (CCA) drives VGA gain up after ~75s in
-+	 * U0, causing 8b10b decode errors and dropping the link into
-+	 * SS.Inactive. Skip the mission-mode RX slicer calibration, VGA/DFE
-+	 * adaptation, and FOM stages while keeping start-up adaptation and
-+	 * continuous AFE, DCC, and reference-level stages enabled.
-+	 */
-+	reg16 = readw(gphy->usb3_core_base +
-+		      RAWLANEAONX_DIG_RX_CONT_ALGO_CTL_OFFSET);
-+	reg16 |= RX_CONT_ALGO_CTL_SKIP_RX_PHS_CAL_CONT |
-+		 RX_CONT_ALGO_CTL_SKIP_RX_DFE_CAL_CONT |
-+		 RX_CONT_ALGO_CTL_SKIP_RX_VGA_ADAPT_CONT |
-+		 RX_CONT_ALGO_CTL_SKIP_RX_DFE_ADAPT_TAP1_CONT |
-+		 RX_CONT_ALGO_CTL_SKIP_RX_DFE_ADAPT_TAP25_CONT |
-+		 RX_CONT_ALGO_CTL_SKIP_RX_FOM_CONT;
-+	writew(reg16, gphy->usb3_core_base +
-+		      RAWLANEAONX_DIG_RX_CONT_ALGO_CTL_OFFSET);
-+
- 	gphy->phy_state = COMBO_PHY_INIT_DONE;
- 
- 	retain_and_null_ptr(rst_dev);
-@@ -570,6 +603,12 @@ static int google_usb_phy_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, PTR_ERR(gphy->usbdp_top_base),
- 				    "invalid usbdp top\n");
- 
-+	gphy->usb3_core_base = devm_platform_ioremap_resource_byname(pdev,
-+								     "usb3_core");
-+	if (IS_ERR(gphy->usb3_core_base))
-+		return dev_err_probe(dev, PTR_ERR(gphy->usb3_core_base),
-+				     "invalid usb3 core\n");
-+
- 	gphy->usb3_tca_base = devm_platform_ioremap_resource_byname(pdev,
- 								    "usb3_tca");
- 	if (IS_ERR(gphy->usb3_tca_base))
-
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261218-lga-usbphy-rx-cca-2cb74682dab9
-
-Best regards,
---  
-André Draszik <andre.draszik@linaro.org>
-
+Thanks for the review,
+Andrey
