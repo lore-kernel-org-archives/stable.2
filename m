@@ -1,58 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962408;
-	b=bMfd8UqLeyxUaJIrpcQ3c1At/oyhfGSPBYhFL98pcvtJNnemuGEt6YxrdQgxtRtaxB5S
-	 AAwuXmUJ1J0mebHH3Fnx9MWE6yghxbCxhE2mfiyKHos7TQowjSYVvlnUZIc7k/Iwd3QcZ
-	 Jpq9TH3wToGSgW/FHU8USGf3/X8GKwhlwdlUl8DhXcgEFbv8yONuTcPHpPfEO8GbsySab
-	 wSfYUm+ZPm3SB7q9bHOwmxGjosTe9VA9XduwtTpZwyAvuYGDbV1y9uvotwAlSJSMItprV
-	 EycoiAYc+qzHFRbSOJwxB5b/ZarrQUHzDa+em8Xn/a8IQ/CJT/PL5FwROT+9xZnpLwQ==
+	t=1797963399;
+	b=rgychG3FRb0PLdWZtMTxrcdBRmgPcdyzNRPELKiV0muGmND+J2dS7KDqm6Ht2p/0jN4d
+	 1XJLpoaRGAUNjSGOAFACzISVbVyv6T7ntOgaYWdLXpJrMYTnZO3P6ZgkeGpwk1pHaFfbB
+	 6IIRpoeh74tT7qmqppV12iOd2ANNTwyBXk8T32ELdc+VXfyw6QDM77SdFpcIIKjlsL/8f
+	 8whsuWWxjZB6990jkEPs+7aSSgJ4aHO4l3WFjC+U8fSRNToVfWES4+iXbHxiHvFyB1kgj
+	 OzC5N0h6FSZV8/qsIrteDIRSLS/GIwqPGXyU/qwXMRd5bEKgaBVy4mwFvqroCHqVdBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962408;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=xoAejQcK+frf1OvGxdDOWOSo0v4kiijCYiBDeXWP8Pw=;
-	b=uUczmihy561wM3Q98YFnhXOAiAIIq4S8p7i/kINK6X2djR2FCmGnrVmwIGRdysi94qZX
-	 aq97kBCwA34t+OVYE5jiV13qpzBOAfb6CDxMWq1fqeIyW3ITwzX9ElkUOFYCDy4mQBzhT
-	 ty/HpvP9Dy8VV6q5rrm9sUJLhtvIfzQGY6m3l/2CvJSB5Kue9QagYJjL/+p5wPIQ70xMH
-	 IzHAeUQj9T0TYY9S09ZEC6ymIJYjOcLso3nMCehPYlUSCtJd0O/KaUd/dlMnve5f9QpJr
-	 mi+bRL3m97YpamefjrYy8uS7wuaH+kQ8o8wwQ3hLLVmmrDWrPU385sKMWg4xgvOenxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797963399;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=plh+ekmHnMyD8YTAcvc0PuXNG7WlI8hVIpSSuyM0sEw=;
+	b=uXRRU9blj7EgTg/qFwEd9Gd8aUmVRLWcDLX/D5EyBNQWThDWl3EiikJRhGCkdEsrNrkB
+	 ePXp/D5283BIK7g36hCmmXKCIOmvVlvSPpxGdd2V47eVyL+1UExqYgVMJ0qR+MUZMR+lO
+	 ZlrIskqIHNRkwLpMPxePtW8Lv3YFL2oiarzMxI/z1pv4QxHID1QmuuORqkv8IpSSNOUAD
+	 BfXHeTIcf/LTJx/89pGaWR3XUfRCuvUKzk2KPXfX1NCDbJGzilVVRguvVPH3W+nbb2ZwP
+	 UitQxaiNayVKgY+3UdH4mH1o32wAqD8bxZNN0mMz9JmA1E5vykGQ7xBSv4WpX6lUVEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYNUcdqU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcRCBzVf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62593606A688;
-	Tue, 22 Dec 2026 18:00:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8291C606A333;
+	Tue, 22 Dec 2026 18:16:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYNUcdqU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6672B1F00AEB;
-	Tue, 22 Dec 2026 18:00:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcRCBzVf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7CC51F000DA;
+	Tue, 22 Dec 2026 18:16:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797962408;
-	bh=xoAejQcK+frf1OvGxdDOWOSo0v4kiijCYiBDeXWP8Pw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GYNUcdqUbIK6tKB9CS12XpzawdqRl5SF7EdGWwH2K2MyWI+gY1GpAJ8phzpXDYkTw
-	 ne3VGSZ9YpOSOboPwXG4tKE3bkIktg+jDSwOW4wqHZRovzLZpQCrgR7ed5zpoB31W6
-	 4inpuqqdOBveTkmbDGWxggZXE3fB6jGUTSBgX3aJ0EFD0X55rJLYIUkeI8USbh9hQt
-	 R+gnjeQsr2A1yAG4REZw/2VRtUENZjDhHb8ldaqEoaACmSeTwR31yLmowG3PZQfd+B
-	 mKrhs6FWohTLLlNf5UnqmuHHCFtYXbDVTa5qwD5HrTxHhpRwq5+sl9LIqcx/NrPnwE
-	 yacMVCoC7vElQ==
-From: Sasha Levin <sashal@kernel.org>
-To: Arbab Haider <arbabhaider649@gmail.com>,
-	stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	gregkh@linuxfoundation.org,
-	brauner@kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 6.1] qnx6: fix divide-by-zero and silent magic check in qnx6_mmi_fill_super()
-Date: Tue, 22 Dec 2026 12:59:50 -0500
-Message-ID: <2026-12-22-1-daily-reply-0013@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222100558.87636-5-arbabhaider649@gmail.com>
-References: <20261222100558.87636-5-arbabhaider649@gmail.com>
+	s=k20260515; t=1797963398;
+	bh=plh+ekmHnMyD8YTAcvc0PuXNG7WlI8hVIpSSuyM0sEw=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=VcRCBzVf4SXmUIGRl30sLAOgYDZzokOitDil94eGtGV2sWgegipi9A+yJ3ZRs/Szc
+	 +K2bEXIbV+ZU5f1ZMoEYKDDZIbYjMYdDvgTPDkAH28dSqJiBgOavMfeWJE2Okz1lyW
+	 8TT067t64XU6W235/2fpK7bjtJRVgEtTIQFSIV4ejovSLwqqF77KQA7QhudzvtCalZ
+	 YBzjEw5lOK3lyka5DiB6iE5LIdJ3pnyBoUuE/SAouWRt5gpKSXXGm6MV7744r7m5U6
+	 G7J8fElHiDnLvKAp3io0Q6x0cdeEUqn4zKJsTkGB5R3Slwlrcr9/XhBUdABAizvvty
+	 FRJgyiQgVIyrQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACB9F3808236;
+	Tue, 22 Dec 2026 18:16:38 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,13 +54,40 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net: ipa: Fix programming of QSB_MAX_READS
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179796339724.1050289.3659687903056901566.git-patchwork-notify@kernel.org>
+Date: Tue, 22 Dec 2026 18:16:37 +0000
+References: <20261222085857.14297-1-d0b34y@gmail.com>
+In-Reply-To: <20261222085857.14297-1-d0b34y@gmail.com>
+To: DeeBumG <d0b34y@gmail.com>
+Cc: elder@kernel.org, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ stable@vger.kernel.org
 
-On Tue, Dec 22, 2026 at 10:06:00AM +0000, Arbab Haider wrote:
-> syzbot reported a divide error in qnx6_mmi_fill_super() when mounting an
-> all-zero block device with MS_SILENT and the "mmi_fs" mount option:
+Hello:
 
-Queued for 6.1, thanks.
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
+On Tue, 22 Dec 2026 03:58:57 -0500 you wrote:
+> ipa_hardware_config_qsb() builds the QSB_MAX_READS value from the QMB 0
+> and QMB 1 limits. When there are two QSB masters, the QMB 1 limit is
+> assigned with = and overwrites the QMB 0 fields, so the QMB 0 limits are
+> always programmed as 0.
+> 
+> Use |= to combine the fields, as was done before the commit below.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net] net: ipa: Fix programming of QSB_MAX_READS
+    https://git.kernel.org/netdev/net/c/28180aece46c
+
+You are awesome, thank you!
 -- 
-Thanks,
-Sasha
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
