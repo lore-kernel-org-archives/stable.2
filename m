@@ -1,79 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797917520;
-	b=E7DVA+0aFJX1ALdK7hhWWS+q6VqK3bbM9BS7AfDbyM5cAo3B+e+A7pVeDhmW6zZTKouP
-	 hoooI84V3c0gM6pood12tOpdK5DaTiPeVxZDH4AySc8HoBsfI8NlIhPMkMa0uw70DQvMX
-	 xYummJT6zS9wuIeB+DqPDO4Uyz/hqks1EzoNnEyM5TszoE5QpGiV2rFaiK+tJIpxxxmgI
-	 9CbrVX+5uQF4L+V9ztfpbKVPkIGae5LA53ubWLsfwsfzwbvkzJPIsdVN7q/N3b87QRnlv
-	 C153SGq6erm3feYb/fSYOuHsENB1ylMpvHsiF/+SmxfC3bFfoLuGFCeM51y3FIC/eKQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797917520;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=v4AzJyEZlRuIgf7vlIvgSdULG/jvdQ+G4ydS2V18K0s=;
-	b=OaMZneniWImdDNJwP2RQsyF95mH0eYCjpOYlXD2G+sU4u0YQ702BiXgEFPn8GBtdSBqV
-	 okXlbvY625F9wDnkz+gKQ7g9rehHN8rvIPdk5mDDtV38QnBg7jDkkAZ9Zd2FPgX5BPeAE
-	 f9ea+3zkS6jwX+J559JWldjfgZhO91jsnlHsXvNGkMY6mgKVCfP0L0yj5wgn1QAMO5bFw
-	 skoX3cjeQTn+LzFFYph8ST+2w2njG0m750PMhaaNT5NPLJuNkVTac/199j6LfuCzcu1q4
-	 1R9Ha5BiHMFYnH3T61Fl08wKFAqzsAdlchSirHQWYNM9VIWoRixYbrY+1IGH3rlKk7g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPIsfSzi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799F8606A31A;
-	Tue, 22 Dec 2026 05:32:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPIsfSzi
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797917520;
-	b=Q+oJHrgoqBB640PN5Wqf9f8YNHrGZnOdwxS8nsPAXMTXcPvLKfc0g1ynq9/pbYPazr67
-	 jmo/vgSGV111jPwm2iDoqrigzM9vuCNbeg4t4VufSnLyqAWLtgw6tWCaO080d3D2aSCmM
-	 sHK4q8eAcsWg2zKZnDX1za43bp8WMNpByGXAqEtJpc8gAwGENiZgJOlh8Sykc2wpMBK6B
-	 d5MS86aTzpmhUftZq9pFrWxSsqqXgUOjXQ4ME88tIQuk+Cg+nidrCf2JDjYxyaT/BUPnw
-	 tV0tB7V1SDrxxQwJzWUyXlfHOoj/W5Ny7Mn2GYIGhO6FSTq2CTMKb8xvtOoiulunwyQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797917520;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=v4AzJyEZlRuIgf7vlIvgSdULG/jvdQ+G4ydS2V18K0s=;
-	b=lL2NweOpBThCoEaAJJGqop8sHwzvPKneUbG28bHMRHZvthoxZ1cXObYva/50XbDv2s8A
-	 Hiinj+cIMjQ01kh8SfRdOV7ckZ4rGx/zF2crbk04wrKwruPFj34buZkd/8+WxxfICBFVY
-	 vJwGGk6TkN6O3pbT7QGSGlQz0/fN0x1+nLV/OnFW/nYDWmLf1JQVsguJIsrV4NOEseF2B
-	 n1ag05HNClcTP9JDB2PkqCxrSslPBhR/JVtv0RbNvay/SyUM32QJR9Yb5mcrpXF7IGgdo
-	 xU3NxYQsOrPrgkZOY0slxNM306SNDiQ6TfQmsvcVb9EpGpn4/yNMV52QXYOqnpdVPjw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797919520;
+	b=yndCqmgYAmWf3pKE85zbcSXkOfGgG8KJqnl9QHG4Rpc8DKTTZy5vP9IG0hIBMtoYDLsH
+	 AXd+S2VcCIEYbMhTxHTL+k4Cdc6AOcH0Y2gojyZ/5oQTej0jLamUbRwmBKxnIZq++Uq7M
+	 cPkyDOkE5nPT2Uz9uDieR5jAZY7eCaujPY5fv9yDrcsSaFHvkHhmFUXUSDFTK7BqdfUX2
+	 krK+6MCCAzI9Wnc450CgRdhGksanv8M/Ra4L3u/UW9c0NjRZ+ikOgiGyaP1EQT6lkXBzc
+	 b9FtYNDNZzlgdNJPXc7ApsVabygQpCJyHkwytW7gW3uDJqGpdqSXBu2xDCLBBbanTHA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797919520;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4ZehWbE3pthRScX/XKWuAgtqZQxIP+sqDsx57G1hEWo=;
+	b=T3hoftsYmNS4/Ik6ptY05PuWoPoUhUC9FIQQhhFUVDGhDcIr3y1q8wc1Jc1a7N0QJ4S1
+	 avNt27gJWOq8Dlt0aQD5wzekr5YN+e3Hsr3xoQjnvBe+AN743FERJEB0cI1siz/E0y4Ud
+	 84CrxrtMKkiCbu9kY8G8tgIJb9Oc1cIBQSZk2TFu/TbtoN61VD0Xg5FaWeAmwlOcX2OTB
+	 mJKPE4Zs5lkgtBuEpfpfn+mRp1EYAx2wmZWQKsDGsdkmJTwvt9KbmsC4/jfvA1wgcjYRN
+	 3yylQXiEs2UEeomU1kB6oNR/dRUqQJaGYmtqTyOTAoL5xZF6dD/6TZNRb7sqpPuE/qw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 892091F000DA;
-	Tue, 22 Dec 2026 05:31:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797917520;
-	bh=v4AzJyEZlRuIgf7vlIvgSdULG/jvdQ+G4ydS2V18K0s=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=KPIsfSziq+UPspzGyNBpsEM96QAXEGedg05EZQK+sA06TtP3IMFhZ5vuucUVZsBpS
-	 41k8HZ08WKDcqpQnDim0njON55OE+X/ZqJfxqQdhjt73S5EqGTou2pRFrJ3HRRgVQt
-	 vn27QFEPp/oTwXZBebwtcfyj7GnQYzTsaZBHuRRS5zSlIg/S0LwHKKFEcnJTefGtyn
-	 DZXdUvyQ9u4rniDgcI10TXkX/LjvANVtl3gsHDPDPsflAF4cFoM7UgYQJDdSyhcHJ9
-	 nWK/9+vkcIiYYByyRsRWA4JDhxmRB64BlipqxXhEqPdFjS2ReYlCXSFG1SWz+pTc9G
-	 Mu9rJzDlmu/AA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EE3F05663F;
-	Tue, 22 Dec 2026 05:31:58 +0000 (UTC)
-From: Jie Zhu via B4 Relay <devnull+jiezhu.uchicago.edu@kernel.org>
-Date: Mon, 21 Dec 2026 23:31:59 -0600
-Subject: [PATCH] media: ipu-bridge: Add upside-down quirk for Dell XPS 14
- DA14260
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15A30606A337;
+	Tue, 22 Dec 2026 06:05:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15A30606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: a62f3b12fdcd11f19a56ed5b684f684d-20261222
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:3b1714f2-8d87-419a-b74b-f38720353c62,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:2d0afb1275d6681dbfcc837ca707e329,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
+	M:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:
+	0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: a62f3b12fdcd11f19a56ed5b684f684d-20261222
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 931714760; Tue, 22 Dec 2026 14:05:12 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	liubaolin@kylinos.cn,
+	zhongling0719@126.com,
+	Hongling Zeng <zenghongling@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v13 5/6] ntfs: read initialized_size under size_lock in the mmap prepare path
+Date: Tue, 22 Dec 2026 14:05:03 +0800
+Message-Id: <20261222060504.1385651-6-zenghongling@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261222060504.1385651-1-zenghongling@kylinos.cn>
+References: <20261222060504.1385651-1-zenghongling@kylinos.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,80 +74,54 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-ipu-bridge-xps14-da14260-v1-1-9f10a89ed7f6@uchicago.edu>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrDvgDGkkvUrpQpNpHRcaMlUE8
- e5N2+XH4/0HmBQVg1tzQJFNTZe5gi4NxLGfX4KaqoFb9sRMqHnFoWiqy56NHKaeHPsWKVzZRxd
- 8kA7qPRd56v5L3x9/2zpMEt/fHpznB94nP5x8AAAA
-X-Change-ID: 20261221-ipu-bridge-xps14-da14260-19526c4969e7
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Dan Scally <dan.scally@ideasonboard.com>, Hans de Goede <hansg@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, stable@vger.kernel.org, 
- Jie Zhu <jiezhu@uchicago.edu>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797917518; l=1712;
- i=jiezhu@uchicago.edu; s=20261222; h=from:subject:message-id;
- bh=zmzQCMIody/E/MumSr/6Npg7xYAVn6Y9GnHQTTjX9hg=;
- b=DaRH7hIMBwq2DhmR5kzlNmRoPDfRzOCkVcBLylKPZunY0PKG0wPQbA72DB8GOpm4QY3Rxchcp
- m3vZcA8OkbCC5pRXecVhhCqhSc6nex8c/uLEKrmq2BWxd35zkfHHn3s
-X-Developer-Key: i=jiezhu@uchicago.edu; a=ed25519;
- pk=V1+rwC/7ELE2PZ1776DQ2PDPW+wyeRcAqS/ys+gHLKY=
-X-Endpoint-Received: by B4 Relay for jiezhu@uchicago.edu/20261222 with
- auth_id=1958
-X-Original-From: Jie Zhu <jiezhu@uchicago.edu>
-Reply-To: jiezhu@uchicago.edu
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Jie Zhu <jiezhu@uchicago.edu>
+ntfs_file_mmap_prepare() reads ni->initialized_size without the
+size lock when deciding whether a shared writable mapping needs
+its initialized size extended before the faults start. The field
+is published under size_lock, so the read is a data race on the
+protocol the other readers follow: a stale low value causes a
+redundant call that __ntfs_extend_initialized_size() re-checks
+under the lock, and a stale high value skips the extension and
+leaves it to the write faults.
 
-The Dell XPS 14 DA14260 (Panther Lake, IPU7 + Intel CVS) has its OV08X40
-front sensor mounted upside down, but reports a rotation of 0 in its
-SSDB, so without a DMI quirk the image is presented upside down. Its
-sibling, the Dell Pro 14 Premium PA14260, got the same quirk in
-commit 010009ac5ad3 ("media: ipu-bridge: Add upside-down quirk for Dell
-Pro 14 Premium PA14260").
+Take the snapshot under size_lock like the other readers.
 
-Add a DMI quirk entry for this model so that a rotation of 180 degrees
-is reported for its OVTI08F4 sensor.
-
-Tested on the affected machine: with the quirk applied,
-camera_sensor_rotation reads 180 and the captured image is the right
-way up.
-
+Fixes: 9c87959601e8 ("ntfs: update file operations")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jie Zhu <jiezhu@uchicago.edu>
+Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
 ---
-media: ipu-bridge: Add upside-down quirk for Dell XPS 14 DA14260
----
- drivers/media/pci/intel/ipu-bridge.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ fs/ntfs/file.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/pci/intel/ipu-bridge.c b/drivers/media/pci/intel/ipu-bridge.c
-index 3739c4a2a8..4f16f138f2 100644
---- a/drivers/media/pci/intel/ipu-bridge.c
-+++ b/drivers/media/pci/intel/ipu-bridge.c
-@@ -191,6 +191,13 @@ static const struct dmi_system_id upside_down_sensor_dmi_ids[] = {
- 		},
- 		.driver_data = "OVTI02C1",
- 	},
-+	{
-+		.matches = {
-+			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "XPS 14 DA14260"),
-+		},
-+		.driver_data = "OVTI08F4",
-+	},
- 	/*
- 	 * The first four characters of DMI_BOARD_NAME identify the Lenovo
- 	 * machine type/model. For example, a DMI_BOARD_NAME starting with
-
----
-base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
-change-id: 20261221-ipu-bridge-xps14-da14260-19526c4969e7
-
-Best regards,
---  
-Jie Zhu <jiezhu@uchicago.edu>
-
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index 8b948b946f61..b5b851b35364 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -1266,14 +1266,20 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
+ 
+ 	if (vma_desc_test_all(desc, VMA_SHARED_BIT, VMA_MAYWRITE_BIT)) {
+ 		struct inode *inode = file_inode(file);
++		struct ntfs_inode *ni = NTFS_I(inode);
+ 		loff_t from, to;
++		loff_t initialized_size;
++		unsigned long flags;
+ 		int err;
+ 
+ 		from = ((loff_t)desc->pgoff << PAGE_SHIFT);
+ 		to = min_t(loff_t, i_size_read(inode),
+ 			   from + desc->end - desc->start);
+ 
+-		if (NTFS_I(inode)->initialized_size < to) {
++		read_lock_irqsave(&ni->size_lock, flags);
++		initialized_size = ni->initialized_size;
++		read_unlock_irqrestore(&ni->size_lock, flags);
++		if (initialized_size < to) {
+ 			err = ntfs_extend_initialized_size(inode, to, to);
+ 			if (err)
+ 				return err;
+-- 
+2.25.1
 
