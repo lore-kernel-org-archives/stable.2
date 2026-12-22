@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797928155;
-	b=dNGQ+xVXRemeJxU8+4QvvkpcVR5I9zoJ+v5ftvUrmNBBv+R4Xp5+XPQrMfcOJVAYV5p7
-	 UMWSa2ySBJg41BXIYhk48GsdOcMjOdjLiqV0oGg+zLiPNuKuR8dhQqk8rcXwsDLCIX4rh
-	 nb0NW9BRN4U1irfla/5LKbhNG3yoHxHsQQi/AsBf2ynVZuVp+qBCFwJ5oPCs6v6iy0x1T
-	 4244OLzzrRDKCFdBcr6c+NUpgRCHUQgEcGZqR7aIIdKhWUsVmDWVFfkOVpWPbYC7GWFOv
-	 QiAEKYxhxlJE6OIsAjS7PDeji3vi4SCmbjUlmzlutDD79rRC7gN00xWh/RuV1jYkXVg==
+	t=1797928157;
+	b=JUMT0/v9zryLD0gijGdw1vJ9uR5XQXgNw1hwihRpApLJy/6d+1omuaSa8yfz2vZHfa1H
+	 ovb2mx7mxT7q+yAPuCGZt0yk5l5QCaP63qxKa6bjEazs+VDx4GJFwDNchOtdFYqaKP11w
+	 N/QY3OfsKoK0hd5tN7pqhlQ1/x00PDhoHEy5s96Z7/h4OSCpvDashV3DrNXVVpIGbsY60
+	 2KDxvCKRuhADBMxDNW6I3VVggR/EwcHdkaVNyxMOJVziznClP4IkbG/8XUyIBBx2oiWCt
+	 W/1Lw7HPM+mQu4/GOnECJoZLB0lL6ELmJ3x2atMfalJUPmWhVEtDvQdzsIeNm8IRoBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928155;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928157;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=yFKwupqD+uhC10FyQOcYT2Zewuw9FNL8a6JMC6KwHtE=;
-	b=5hhQsw6lJBHEP0qcJcCzDK0FXG5bfbIowBiPioKHvU/xDDVt8JirYeGhiWDjnBNHYNnk
-	 Iq13DvZnRxy/fmyQuV2YUoyIq/e7vDU1NLVmyvBtD/bCuPXaALK4M2/cfbG2oKGeGo1bN
-	 gbVVz6YOwSS8D0FRPd6yst4WGmwErYactDO6AGDQFoFviWUNKwKMkeNUUSSsBLcBBJ5KR
-	 pB7o/dFlzhO31T91E/3dKVrh66FKAKCagqbasw/SzW9cAZh8pcdNrTsIFk9P+owIx4Jpq
-	 qjqGTvx1Thv44nP++vypuImTeWx7OCt77AN09kA1QxPnEq3Nxm0MF61HfYKiAL5PLEQ==
+	bh=++ANKH33o4mXEu/4r9vRkffc/+bl53C0ZjAzKqBFv7I=;
+	b=0NOZxNmA00W8ANEF7m9ilOrRG7rZe0usu9A60PsXQHXmZIl58sKEZbhtxr1H5+Cw0hpW
+	 xPAqHDfoNB7l+79Aagfg1d4FL1Hjnq3RpzcMXsuZHeM4h7GLZ8qF3whKYlShmq2fPSFrx
+	 M4V4AGOlhlqPhZDDYJ9WrHEpZk9ZReq8ss7eaTaC+mB8RMIqnHGSWwnBvDyILVmZkGvNE
+	 wj5jXQdX+OHq+ZRw55Zi8CVvbLA7a2q0kC+GAEHNBIFn0cSRoMlcFjcSU3eLuRXm3X5e+
+	 FsGAyZgp7guMnv1QNvZmWJXGJv6qWUBmiNOC3i4Pynl/p9/r6oC0+p6/LyMd1B3FkrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=e2b.dev;
 	spf=pass smtp.mailfrom=e2b.dev;
-	dkim=pass header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=jWBNWck5;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b="HKs/cvhE";
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB67F606A33C
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 08:29:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB67F606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB8B606A33D
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 08:29:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FB8B606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=e2b.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=e2b.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=jWBNWck5
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso4022545e9.1
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 00:29:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=HKs/cvhE
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ecce8cff9aso286811f8f.1
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 00:29:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=e2b.dev; s=google; t=1797928153; x=1798532953; darn=vger.kernel.org;
+        d=e2b.dev; s=google; t=1797928154; x=1798532954; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=yFKwupqD+uhC10FyQOcYT2Zewuw9FNL8a6JMC6KwHtE=;
-        b=jWBNWck5lDxWkazZLAwQPkMMBb4bYOPBZjHRstik/Aqyp2GQadRWL5ayWPC0mTVOV6
-         qRigY8JXPgO6veFXoetnqbvkN5xfiCoG+d5x4niCoKuXnQPnX20nu7kYEG0F4g9mw0g9
-         d6KDmraJou5/apxMK5/gW7yKFTMKjQuGJSU8XWCzdemS3+dQxsQ1m16wIr7Wi/Gn2M33
-         Mp4vmdkkmlJ79c1dvnlKTiW7wfTEz9eFkJHsjMSySTF7REpYCIXCdb0hE3MnxJ4KuXK9
-         3vuvSZVnhgMAsFT/1B0rE+L+j6s1dtDDWhzB7SggWG2CCcgjRZVdNi/Q7EIa3I8CApK/
-         i0FQ==
+        bh=++ANKH33o4mXEu/4r9vRkffc/+bl53C0ZjAzKqBFv7I=;
+        b=HKs/cvhEUl5QPdA6V7d89MHP7Zi1ULrYhgCwk82Mv8r00k2IbfUYEuGycfrPnY2o7c
+         XcoXVOr9paPFPWd04+MFzANfnFR2TdWt7QZK38jqZ32SixsqT/uJK3EQCHwBn1Z85aQp
+         OixPdegt4Z3S7KGS3BxzwkMOGytoM4IWypecEKBuMX+8h5Ao1DrXdDHgZe1nZPAxomAa
+         UeXvOcIxMETeolFxL3jilaxK1icFEzTRam/U7baukFRwtwTyg2KOFsWiGq2xDflAQLD9
+         XjckWbn3ZEc85YdjtnA0CKSaAFdj0vV8ZEtpM0v7j8tMNgfkIyaIg65VU2QV74JXb9DR
+         ysVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797928153; x=1798532953;
+        d=1e100.net; s=20260707; t=1797928154; x=1798532954;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yFKwupqD+uhC10FyQOcYT2Zewuw9FNL8a6JMC6KwHtE=;
-        b=wn2mTNdNPqm9kgXjbSw/iDDEhYgUEOuiRGWPJ1SzngJeQ3R3KpkOFxAOtjhkU4Cuzt
-         bW6xTR7sHbx/66NGSt2QuZyfqgLDH+PNQvgU/z4BNgASn5QLrOICvLY5cSL0mg8xs3nO
-         Lu/ClZ3Zxcg0H3wi0dTs+OYvHkdYdnODu8QZDITs26eVTuQuKQj//tywOKRH2MyzoG2M
-         Ve8NjTbfbPXNthFsyogbt4Yrm5Y/n/9M4ahmLIDEqHbkiuYEfJh7mErlWaE9hpFen8I+
-         cpU0Fr2wda0MnQ/F6VQxS/jOgxqiqeubKNtTsqFSPH0VxUhvwyRKCwuCldt3zweKTyEU
-         aOoA==
-X-Forwarded-Encrypted: i=1; AL+hErF70Jvwjb4oaLWp9vKLS6JusKmKvwZUJHSZ3UKr31uCtPB9uoYLlzB8GxhYQ6P+UyPr/zjGjHo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMRfJpIlYPSlA046us9rDFuASeExHFf+OJCPLpqWJuZDkvS3JK
-	yxbiEwG9y1maAHG3/jMdSWwoVQdLfE1+YUotbLnsYcR1gKCOh5HW7yt6mIe1CQQUMgQ=
-X-Gm-Gg: AZFdTZe16avn9nbYxbAcCou8Gg6KpHyH85L00iuzKck+FfSYOhTdkDVuNORCEEl6+SC
-	qS4u3iL43CvcawqUQ3nEK4XKM5K1LUlJ08obSmBkh9jMy9HDKpa0jNaFM8YDSr/hBDmxo353Wq5
-	t4fqCfchC/w6jAQq+bB3RH1aYne1NOlwB4gN3K89GGTdlP8Q6nLqa8u817emMcO/Rgs0YS+1mZx
-	BwPSvBpARFc4gyZzH+dRkoXGDMClp4G0UwEoAe+cH/vvOKkVI74s2Ghg2wCoxwj5s9U8Ss5dN5W
-	kUaWdUXKQj9+WHe031YNBGOI4iCtykZA4AsPPTjhngYe7Vj7Uq13JFoWShNPx6r+NZ/RfvB9dGq
-	6qK9zOsIJR0t15GU9EmWWFtQBf3/ugno34zMNPc7Jfem/wYEpJ/peLefl/V22xv2fBJsALgUxU8
-	pClFa40QpPxptgfqigGwaWF6gBMLhQa39OpieK9S0rFUpCHy+Q3uVn8p2hgP9LsW9/RTEdmlUsD
-	GLD3bJww9J1RdWmuiI1EmOugevjHz+NZ1HzYa3lluWt1SwUb9Y4I8/c418SN/BoyBeFDN/RAzVU
-	14+DfH9fKuqY9mr2KFd6somRJVG79+jKYMwbQ0C9EqmxNm7gllXtaLuiMNYf1mJYomlTYw==
-X-Received: by 2002:a05:600c:4f12:b0:4bd:ce3f:c53 with SMTP id 5b1f17b1804b1-4bdcf8ebae5mr20317155e9.30.1797928153138;
-        Tue, 22 Dec 2026 00:29:13 -0800 (PST)
+        bh=++ANKH33o4mXEu/4r9vRkffc/+bl53C0ZjAzKqBFv7I=;
+        b=ao1ueG5eZiUtt9bJkk09f5EP3BsenegrzjF3v3yLrCDoRhmaXYsTxjqa4BJAUZA9/C
+         0e2dlVwJd4LBvwkiq1a7Eu/x177hiq9ybAF+xkxUrNuDKjR34Ap066/E8/2zVIOmwrur
+         enkqmYhOGlprNmg6EoZTg90tn9VjolaxXnEEfoVuS2Al2crQdXorVaLv0gkT/irlmmqA
+         XLu0IeMuOukzrTNq1k6LaQ7D9WsyA15NX/8TTaBlRoQUPg0eN6Lf8PppGoSwliG5FNOJ
+         sD+wrSewWc55MxLJDhLRTTfeLPNuv9kLEPaiAX4srlV4/P9EYi6iBQMsbipwV1fqsGZf
+         MioQ==
+X-Forwarded-Encrypted: i=1; AL+hErFUDJlvBX6Ib7Yog8rSW5cI4AHWima+JXzzB885kogeaF8u0FEYReuybIllnWmVkMjneieaeP4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGlJuWuqgpg6HYOk5VcWfEsmUWe3e7aXqVRUM7zmzyh2LvPVxH8
+	G5OYtfQa7BCWMqEostfDQGiH7Xu/GRKuPQgjQFJqdBwZKrSKT3z3jKzFqBzEQCxuV4s=
+X-Gm-Gg: AZFdTZdnXUD4QqhNS1WM/HbSKvjsT1Mjzs1FvJOSMW7uus62fa7+IqUOMU2wftsb7U9
+	TpJVT8CJeEvJ40YVm0D/9GUZ1rBp+12bv+kIkavl8suYn09MVihZfymTHlZws9VIdyLKXZbaHyO
+	ULeQJVBcc5bakWqm5gk4ZuB0Y0gd9aBgztolVGw+Pe/2s7bUgovFe57zC51XfKTOYedYpi9FCQo
+	ztgrkPgoCu/WxbotiuImMm/B3AKsxW6t4Ye14FWHZpcyanlmsWDpL2RGdhfKIfPDKkJ2TYGQ+YX
+	zCbSoXX4TrjSo4aXIcELqKL2MeP1BrnAq0b0vGMKV5bzPfUGv3r/dUUAaTw/hPrz2VO6xRf39oI
+	KpBXET+m+AfWJObJz4LDyWQN4S5DwbsMchXGdUpXm3nHSpdAwYiszwEWC04wIYdVaiNBp5q5QB6
+	qZ0u4ABZioFny9xxMxE1gzfIQ6J19NyKh+B2is+De3UsRzRnrYJIFFHy+YEJAD3mjjYmk44AbUa
+	65wMt8UjEwst2fBcOkMJCT+esi1S5IOw4r1TCpLS/Q91aT3YBm6Pi0QiUpE/Djdm7yKXF522aad
+	Isof6DRb6+qutoBDOZ53cfbxoEWwQ+13xUwH7zEo0fFP0ERPsW0wkD2F2Eo9nQvn8kfAwQ==
+X-Received: by 2002:a05:6000:4509:b0:4ef:9d48:1166 with SMTP id ffacd0b85a97d-4effb7b649emr1534849f8f.6.1797928154470;
+        Tue, 22 Dec 2026 00:29:14 -0800 (PST)
 Received: from fedora.sphynx-tuna.ts.net ([2a02:8308:397:e200:f9e9:8bad:f8cc:87a3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee238c2f9sm23186865f8f.57.2026.12.22.00.29.12
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee238c2f9sm23186865f8f.57.2026.12.22.00.29.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 00:29:12 -0800 (PST)
+        Tue, 22 Dec 2026 00:29:14 -0800 (PST)
 From: =?UTF-8?q?Petr=20Van=C4=9Bk?= <petr.vanek@e2b.dev>
 To: Theodore Ts'o <tytso@mit.edu>,
 	Andreas Dilger <adilger.kernel@dilger.ca>,
@@ -93,11 +93,10 @@ Cc: Deepanshu Kartikey <kartikey406@gmail.com>,
 	Lingxing Guo <lingxing.guo@linux.dev>,
 	linux-ext4@vger.kernel.org,
 	=?UTF-8?q?Petr=20Van=C4=9Bk?= <petr.vanek@e2b.dev>,
-	Sashiko <sashiko-bot@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH v3 4/8] ext4: retry inline data conversion on -EAGAIN
-Date: Tue, 22 Dec 2026 09:28:53 +0100
-Message-ID: <20261222082857.734341-5-petr.vanek@e2b.dev>
+Subject: [PATCH v3 5/8] ext4: convert regular file inline data through the page cache
+Date: Tue, 22 Dec 2026 09:28:54 +0100
+Message-ID: <20261222082857.734341-6-petr.vanek@e2b.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222082857.734341-1-petr.vanek@e2b.dev>
 References: <20261222082857.734341-1-petr.vanek@e2b.dev>
@@ -113,42 +112,121 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit e2c4c49dee64 ("ext4: restart handle if credits are insufficient
-during allocating blocks") made ext4_block_write_begin() return -EAGAIN
-when it cannot extend the handle, and taught its callers in inode.c to
-retry.  ext4_convert_inline_data_to_extent() was missed and passes the
-error to write(2).  It always needs the extension, because its handle is
-sized before the inode has an extent tree, so with nodelalloc a write
-that converts inline data fails with EAGAIN when a commit starts.
+ext4_convert_inline_data() moves a regular file's inline data to a new
+block by journalling a block device buffer for that block as metadata.
+The file's later writes reach the same block through the page cache,
+and when the journal checkpoints the stale buffer, it overwrites them.
 
-Retry on -EAGAIN like the other callers.  The previous patch restores
-the inline data when mapping block 0 fails, so the retry converts it
-again.
+Since commit ed9356a30e59 ("ext4: convert inline data to extents when
+truncate exceeds inline size"), every truncate that grows an inline
+file takes this path, so an ordinary sequence loses data:
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/linux-ext4/sashiko-outbox-236164@kernel.org/
-Fixes: e2c4c49dee64 ("ext4: restart handle if credits are insufficient during allocating blocks")
+  mkfs.ext4 -O inline_data /dev/vda
+  mount /dev/vda /mnt
+  xfs_io -f -c "pwrite -S 0x61 0 42" /mnt/f
+  sync; echo 3 > /proc/sys/vm/drop_caches
+  xfs_io -c "truncate 0" -c "truncate 77" -c "pwrite -S 0x62 0 77" /mnt/f
+  sync; echo 3 > /proc/sys/vm/drop_caches
+  od -c /mnt/f    # 77 zero bytes instead of 77 'b'
+
+fallocate, page_mkwrite and fs-verity lose data the same way.
+
+Convert regular files with ext4_convert_inline_data_to_extent(), as a
+buffered write does: the data goes to folio 0 and reaches the disk by
+writeback, and only metadata goes through the journal.  Directories
+keep the old path, since their blocks are metadata.  The helper needs
+three changes for its new callers:
+
+ - Don't truncate on error.  ext4_truncate_failed_write() takes
+   invalidate_lock, which page_mkwrite already holds, and since the
+   inline data is restored on failure, there is nothing to remove.
+   The orphan handling only protected the truncate.
+
+ - In data=journal mode, journal the folio's buffer, since there is no
+   write_end to do it.
+
+ - Give an empty file no block.  A file truncated to 0 keeps its inline
+   data, and while i_size stays 0, as after fallocate(KEEP_SIZE),
+   writeback never writes block 0, so it would expose stale data.
+
+With dioread_nolock the helper maps an unwritten extent, so a crash
+after the conversion commits and before writeback leaves the file
+reading zeros instead of its old data.  A buffered write that converts
+inline data already has the same window.
+
+Fixes: ed9356a30e59 ("ext4: convert inline data to extents when truncate exceeds inline size")
 Cc: stable@vger.kernel.org
-Reviewed-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Petr Vaněk <petr.vanek@e2b.dev>
 ---
- fs/ext4/inline.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/ext4/inline.c | 30 +++++++++++++++++++-----------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
 
 diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
-index 29ddd1654d07..e722a8add029 100644
+index e722a8add029..bb6c75ec963e 100644
 --- a/fs/ext4/inline.c
 +++ b/fs/ext4/inline.c
-@@ -696,7 +696,8 @@ static int ext4_convert_inline_data_to_extent(struct address_space *mapping,
- 			ext4_orphan_del(NULL, inode);
+@@ -651,6 +651,10 @@ static int ext4_convert_inline_data_to_extent(struct address_space *mapping,
+ 	if (ret)
+ 		goto out;
+ 
++	/* An empty file has nothing to copy, so it gets no block. */
++	if (!i_size_read(inode))
++		goto out;
++
+ 	if (ext4_should_dioread_nolock(inode)) {
+ 		ret = ext4_block_write_begin(handle, folio, from, to,
+ 					     ext4_get_block_unwritten);
+@@ -680,28 +684,24 @@ static int ext4_convert_inline_data_to_extent(struct address_space *mapping,
+ 		folio_unlock(folio);
+ 		folio_put(folio);
+ 		folio = NULL;
+-		ext4_orphan_add(handle, inode);
+ 		ext4_write_unlock_xattr(inode, &no_expand);
+ 		sem_held = 0;
+ 		ext4_journal_stop(handle);
+ 		handle = NULL;
+-		ext4_truncate_failed_write(inode);
+-		/*
+-		 * If truncate failed early the inode might
+-		 * still be on the orphan list; we need to
+-		 * make sure the inode is removed from the
+-		 * orphan list in that case.
+-		 */
+-		if (inode->i_nlink)
+-			ext4_orphan_del(NULL, inode);
  	}
  
--	if (ret == -ENOSPC && ext4_should_retry_alloc(inode->i_sb, &retries))
-+	if (ret == -EAGAIN ||
-+	    (ret == -ENOSPC && ext4_should_retry_alloc(inode->i_sb, &retries)))
+ 	if (ret == -EAGAIN ||
+ 	    (ret == -ENOSPC && ext4_should_retry_alloc(inode->i_sb, &retries)))
  		goto retry;
  
- 	if (folio)
+-	if (folio)
++	if (folio && ext4_should_journal_data(inode)) {
++		/* There is no write_end to journal the buffer, so do it here. */
++		folio_mark_dirty(folio);
++		ret = ext4_handle_dirty_metadata(handle, NULL,
++						 folio_buffers(folio));
++	} else if (folio) {
+ 		block_commit_write(folio, from, to);
++	}
+ out:
+ 	if (folio) {
+ 		folio_unlock(folio);
+@@ -2039,6 +2039,14 @@ int ext4_convert_inline_data(struct inode *inode)
+ 			return 0;
+ 	}
+ 
++	/*
++	 * A regular file's data block is written through the page cache.
++	 * Converting it as metadata would leave a journalled copy that a
++	 * checkpoint writes over the file's later writes.
++	 */
++	if (S_ISREG(inode->i_mode))
++		return ext4_convert_inline_data_to_extent(inode->i_mapping, inode);
++
+ 	needed_blocks = ext4_chunk_trans_extent(inode, 1);
+ 
+ 	iloc.bh = NULL;
 -- 
 2.56.1
 
