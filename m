@@ -1,79 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797976674;
-	b=PAI1gLz5lKFNuV1ZJHnme0eyKPOWZLAVjEk2Vb8dP7yTY66NW2Z5oJL8Asn2UPMHaqWO
-	 E6KeUZHjRwJCAUDbzfgme6m5Y3MLzlYmxuKf81i/2wGHD74mwRxcoGdLOXe6VRBrq5ync
-	 9bpTpBHj+K6PzuO0aplz39w0/hxOPUvT5WaMyVP8yRruNNvcfc5exRhqOMUXD54m/ZxpO
-	 YaCPr/pwM80VCHh0Jz+w721ZC5OdgC9V72DxhSuuTN93unof5vTuc0N59+OOi4r1/COKH
-	 +loVZjQvpT9qojZDYqj4Y4pCOdD8rKBLWssHewse69MnSb2kSl00rnXaQ6eBM0AtgCA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797976674;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=weBvbpGnc4V2pw4jaJRVxRj5jSrHTeArouc9ivVYZ4M=;
-	b=VCNoycrG4Xa4nQezPPVSe/6MoTE3RymR2TqCcJmfw9sjuPgC5L7lUcXNXHYlo1Zob0BV
-	 H7Er3l7BVKhZIreev7q+3gOcpZQALYHlz53r3u9VsycZs1pXBetbVDt5pF2QpC5IkQoYu
-	 GUONyXK4mY37jEmy2dI4biHFh0rMenYv3b9aQDphj+dGPX4gC6hkJl7lohx3XJdUJjnH7
-	 WHrfcbaDJLxMHgh7dAm0dz/cU5Z9ZzErTYNA8EIZyLuVf0RE3FAOQ+DDnoM4tRQzTQWIl
-	 8bMjX/2dBI+iD4Iu2sBJ33n3XpvPvp3RvhAbq5vEE8S3MveBTE5C1QqPKbYODwp39GQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXtZ1wl3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797976716;
+	b=KLa84XDN0r98jS4QRl5um8m+Opi523SMEIaexBI21YqYjuQhiXVeXxy0Lzu2rTFwsFIk
+	 jH3945uUlu2PiA0IHf3dqGFfaM0CtQbOGdnhWx2GoHjWwVfl0VHkG4KV1cfhwvWVlaO72
+	 aGFj9xgoWX0LUCz0d8nRtt2wnAe+6UycL95rwVMaGzmd3FkgccRaONp05wVa/t/GlvkrS
+	 WX4v/LItC234yeNQn7dDlzXz4UOo6+cMZAj41IQq5olxo3pE1FMi8+QD+Uy9tRd+isA0H
+	 9kh1fBLMPZyA4K/ALWFxH1C+6/z8qwQVZ8FDugZ8HRcMHRb5IiHJPEL85F39u6DJW1Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976716;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=h5xbcg7t0k3zW3dqfcpucrzMXxXRFunhN4+gZ8QnjuA=;
+	b=B5Pl8C73F4fGynashDky9EuPi/VnH7XVu7qL4W84VinHSE2vJuzJeF5HieOhE9FrivKk
+	 6Rv5uAwE2cdU8FpDL5JYayZ309T0yEefq3FjYVpbUxbCp+ztXygFWoO7uVbj8Weh6GFB9
+	 zRe/6KpFg480jnbYOJ2jMc1iQCBlrqf9jLEOsIwd8czvI741gEU5yXgNp71Zg9TrbKXRp
+	 nl2Kxz0kUkwIHiGPzRAjFDC/utvV+SZtSfjfV3owWM3Pt3aPuqaTsOtc9wnLo/B/zNlVx
+	 qETHFiwiIfU+dQZXsoidim1Xa4Eb9K/ymmyGZe5NUiWp1wCstmgV1YPGTSb1rp1BFqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=qRHAYJsN;
+	arc=none smtp.remote-ip=35.89.44.35
+Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BE73606A333;
-	Tue, 22 Dec 2026 21:57:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A332A606A336
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 21:58:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A332A606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXtZ1wl3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797976674;
-	b=Hpry446cHfEH/240rGwmlAVaeh+3PGHbPNk2pVABierDHZgX9i1eNi4ozT5yebSBMHtb
-	 zHu4Ovl5cVp6FQhTwv6XurGcTA9pYkKxGegYj5o/kjvJeCPlIOtUgsDaWY7f50MI9jcmv
-	 evmDZZ80GruzShcBjtP3zKX68de9nuUixO8Xdz86BV9UUzcRjd9t4wLZL+jY8V3iRtUcV
-	 OvDlShtt+qMAM8b/6DzYmCbDQvxBiXZwBKcXzJG33Q3+4Z7CgPbM5ENtDU4HhQUZVDCi8
-	 Q0cyLX9LXOuYdkccdRMqt4wJalKzn697wm67QPBwTs92kjX4ztQxjj5MiAVzOXKTrWA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797976674;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=weBvbpGnc4V2pw4jaJRVxRj5jSrHTeArouc9ivVYZ4M=;
-	b=wFyg2zwBKBpe2hw2jBSwgudSsw/km3/jV0vxmyLL3FkHWgjXOOENZkGtUxa9YX/lOFzQ
-	 QLojSkpQ9ah5fRkWvSAjZNPELfAp5JOFgaagUrFS3orO2nTo4Q+Bk1pNn3KkLsfSa5dHw
-	 zS/sJVQI7Tbi2nuXj7vT4tMQmQ3V9rOQwMDhH2BT/hfj7yOYYeXxxSbuImkZQEDRYaeRy
-	 vtlN8XlWfIaRYQ73lG9uTEbRbNgQ7ckVb+xzmzGK2qqg6Z+ggHYWsC6WB7HirndbxQrG4
-	 iTwUPgPwU557d477D462oBOQx/Clk72sJqRabe/nYJ4WzUv7uSdYuyKGg3lqBLDFLCQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 830B01F000D9;
-	Tue, 22 Dec 2026 21:57:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797976674;
-	bh=weBvbpGnc4V2pw4jaJRVxRj5jSrHTeArouc9ivVYZ4M=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=YXtZ1wl3LVClTOdDERxc+kkraOLDuYNwEk+MczkViHzJlp84KBJFc+wjG/cIuPmTI
-	 WmlbvxK+W/wDpnHsIEVTozYnlkWFQwHXbID1HiqvUNAgrPw6aAMzicpBT3RR1wl9CH
-	 BlfydBiSccqCuAKjsSDJyLvQf0bz/xI0uDrkIxlBMjvnuXUVwZE1XHB8VtIpWO9Kgs
-	 pZcmcs0ElcL+VnfDuN1Nv1boPnwEnPa3goheNl1f1AKxqBPkbZvmhzBY972xQ6l7hk
-	 zXG/Nb2p6ojBGixaczaDVSIOhOThYMiQ+JJpsCl37T57w745xBx2VWJrCpt+T6ilKH
-	 VvBGLAcTD0NBA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1148256B37;
-	Tue, 22 Dec 2026 21:57:53 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Tue, 22 Dec 2026 21:57:47 +0000
-Subject: [PATCH 6.6.y v2] tcp: ipv6: do not read ireq->pktopts from
- tcp_v6_send_synack()
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=qRHAYJsN
+Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
+	by cmsmtp with ESMTPS
+	id g0PLxgedCX1kwg7sRxlHiR; Tue, 22 Dec 2026 21:58:35 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id g7sQxUBJzhDA5g7sQxIWBi; Tue, 22 Dec 2026 21:58:35 +0000
+X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b2af28b
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=pGLkceISAAAA:8 a=bC-a23v3AAAA:8 a=_jlGtV7tAAAA:8 a=FlgjHuZR7zT5IdP5zA0A:9
+ a=CjuIK1q_8ugA:10 a=-FEs8UIgK8oA:10 a=FO4_E8m0qiDe52t0p3_H:22
+ a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=h5xbcg7t0k3zW3dqfcpucrzMXxXRFunhN4+gZ8QnjuA=; b=qRHAYJsNEWxMMFBUReQb2SPetn
+	2p/4aypzPdMcGQuQN+wd1fGAQY7hFTaTOJwyLl8deUtj+OrDWEtQyzxKVABjWucffFRA+kv0eSdr5
+	MerJIqqiFqwWsZTfCz2wzAS/NlTUzTrsZriNTWJp3/vdXPuXLRvxPTdBoo6WE5dOCtvpT6uOGfPNX
+	h3tsaFfJkfBZXM7i2w8t834OPcFTmLlUFBCHigUllduPSHDnMyFPd3cEay6xj0LnY8DdA2s2Z39Em
+	XSuFRYHtsDaQ+vRZcCmOlsoHnQgcnY1uyX1y1OMGZDRWyk3T701Y//RXh2gAz04YovN6MrMRx7j9D
+	SAdrlxdQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:39560 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xg7sQ-00000000QQK-1Fi5;
+	Wed, 23 Dec 2026 03:28:34 +0530
+Date: Tue, 22 Dec 2026 13:58:33 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Sasha Levin <sashal@kernel.org>
+Cc: patches@lists.linux.dev, stable@vger.kernel.org,
+	Qian Xiao <heyheyco@gmail.com>, jdelvare@suse.com, corbet@lwn.net,
+	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH AUTOSEL 7.3-6.1] hwmon: (asus_wmi_sensors) Reword BIOS
+ upgrade advice
+Message-ID: <a2571f4f-bdf8-4b08-b3a5-32084837f01a@roeck-us.net>
+References: <20261221171316.1184659-1-sashal@kernel.org>
+ <20261221171316.1184659-680-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,176 +87,54 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-pktopts-6-6-y-v2-1-1624d41bcd10@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNQQ6DIBREr2L+uhDAlmhXvUfjguKnoqkYQFtiv
- HvRrptZzeTNzAoBvcUA12IFj4sN1o3ZiFMBulPjE4ltswfBhOSC1WQaoptiIDIrESXYWQtTM5Q
- GcmfyaOzn2LuDpJImaH5xmB896rhv7WBnQ3Q+Hb8LP/A/FwsnnChZVqZll6qS5a1XLwxBvRN6q
- h2dB2i2bfsCTg4R8csAAAA=
-X-Change-ID: 20261209-pktopts-6-6-y-a204c2f90e6f
-To: stable@vger.kernel.org
-Cc: Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, 
- Anvik Loitongbam <permissiontogallop@gmail.com>, 
- Yingjie Wang <x-professor@outlook.com>, 
- Jiayuan Chen <jiayuan.chen@linux.dev>, Neal Cardwell <ncardwell@google.com>, 
- Kuniyuki Iwashima <kuniyu@google.com>, Paolo Abeni <pabeni@redhat.com>, 
- James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797976672; l=6590;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=OxH2OVsVO7JZb0i3hyxZCTfERMkRu30YddYqZBWtz4U=;
- b=IfTMUXNBabmF83mZGT+1o4PHfl/AUyOTbmi/+aJS9+eg2qhMrA7b38vYZ+yVnFMn19fo57dK1
- q/k9bVGEQmHD5ATjx6Qx7dldQZsF3xB1muCxmlvmxeegu3/eNhJHuhP
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221171316.1184659-680-sashal@kernel.org>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xg7sQ-00000000QQK-1Fi5
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:39560
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 37
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfB8/SIArxhdur1letN8w/cHM/hJW4L4f8i3dO8MBWjdfJ9zmRTMfP3BPGjVazFnTRgeF6tXZKUdzzob1UqGrE5Ns0pkRsGrx8DLITiw1EfRMGnaiVobk
+ QSgf9aLWugCdiQtatzrPvtlymIoE9hiOq3iOLTjeRcTykKHxeJ0ltoSNnY8RwSdcKDRiYePkkq0kCy50opmSS/vCzzmV2t/sDrQAGaqxle4+G1kgKPvkTKpJ
 
-From: Eric Dumazet <edumazet@kernel.org>
+On Mon, Dec 21, 2026 at 11:59:55AM -0500, Sasha Levin wrote:
+> From: Qian Xiao <heyheyco@gmail.com>
+> 
+> [ Upstream commit 58d7d43e48044642d22c4c7afc4c5b99103dd684 ]
+> 
+> The Known Issues section suggests that upgrading to a BIOS with WMI
+> method version two or greater should rectify the problem. However, the
+> driver refuses to bind when the BIOS reports a version below two, so
+> every system using the driver already meets that condition and the
+> advice does not help.
+> 
+> Instead, suggest that upgrading to a more recent BIOS version might
+> help. While at it, fix a typo in the preceding sentence.
+> 
+> Link: https://lore.kernel.org/linux-hwmon/CAFGXJCm6ZWK0NsFhZ1_ycgYtTTT3nhqj9mose60t+Rrry1aPvw@mail.gmail.com/
+> Suggested-by: Guenter Roeck <linux@roeck-us.net>
+> Signed-off-by: Qian Xiao <heyheyco@gmail.com>
+> Link: https://patch.msgid.link/20261016163509.249020-1-heyheyco@gmail.com
+> Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-[ Upstream commit 8e069fd3fd396b89af417e50b359bc9892dd41cd ]
+I had previously asked for hwmon and watchdog subsystem patches to _not_
+be auto-selected for backports. Is there some formal way to request that ?
 
-When IPV6_FL_F_REFLECT is set on a listener, or the
-net.ipv6.flowlabel_reflect sysctl has FLOWLABEL_REFLECT_ESTABLISHED,
-tcp_v6_send_synack() reflects the flowlabel of the SYN packet,
-reading it from the skb stored in ireq->pktopts.
+Besides, I really don't see to point of backporting documentation changes.
 
-Since commit 079096f103fa ("tcp/dccp: install syn_recv requests
-into ehash table"), request sockets are processed without holding
-the listener lock. A cpu can then process a retransmitted SYN for a
-request socket, and send a SYNACK from tcp_check_req(), while another
-cpu receives the ACK completing the 3WHS. tcp_v6_syn_recv_sock()
-consumes ireq->pktopts when it wins the hashdance, and the first cpu
-reads a freed skb:
-
-  BUG: KASAN: slab-use-after-free in tcp_v6_send_synack (include/linux/skbuff.h:3152 include/linux/ipv6.h:110 net/ipv6/tcp_ipv6.c:582)
-  Read of size 8 at addr ffff88802b08b608 by task poc-ipv6-pktopt/5076
-
-  Call Trace:
-   <IRQ>
-   tcp_v6_send_synack (include/linux/skbuff.h:3152 include/linux/ipv6.h:110 net/ipv6/tcp_ipv6.c:582)
-   tcp_rtx_synack (net/ipv4/tcp_output.c:4719)
-   tcp_check_req (net/ipv4/tcp_minisocks.c:762)
-   tcp_v6_rcv (net/ipv6/tcp_ipv6.c:1826)
-   ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:479)
-   ip6_input_finish (net/ipv6/ip6_input.c:534)
-   ip6_input (include/linux/netfilter.h:325 include/linux/netfilter.h:319 net/ipv6/ip6_input.c:545)
-   ipv6_rcv (include/net/dst.h:481 net/ipv6/ip6_input.c:119 include/linux/netfilter.h:325 include/linux/netfilter.h:319 net/ipv6/ip6_input.c:351)
-
-  Freed by task 5074 on cpu 0 at 15.412249s:
-   kmem_cache_free (include/linux/kasan.h:235 mm/slub.c:2780 mm/slub.c:6630 mm/slub.c:6757)
-   tcp_v6_syn_recv_sock (net/ipv6/tcp_ipv6.c:1528)
-   tcp_check_req (net/ipv4/tcp_minisocks.c:934)
-   tcp_v6_rcv (net/ipv6/tcp_ipv6.c:1826)
-   ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:479)
-   ip6_input_finish (net/ipv6/ip6_input.c:534)
-
-Request socket migration has the same issue: reqsk_migrate_reset()
-transfers ireq->pktopts to the clone, which can be freed while
-another cpu holding a reference on the old request socket is still
-sending a SYNACK.
-
-The SYNACK timer itself is not an issue, because
-inet_csk_reqsk_queue_drop() calls timer_delete_sync().
-
-Save the flowlabel of the SYN in the request socket instead, so that
-tcp_v6_send_synack() no longer needs ireq->pktopts.
-
-As a side effect, the flowlabel is also reflected for SYN packets
-reusing a TIME_WAIT socket, as ireq->pktopts is not set in this case.
-
-[ Adapted: 6.6.y tests np->repflow rather than
-  inet6_test_bit(REPFLOW, sk), and struct tcp_request_sock has no TCP-AO
-  members, so syn_flowlabel follows syn_tos. ]
-
-Fixes: e994b2f0fb92 ("tcp: do not lock listener to process SYN packets")
-Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
-Fixes: c905dee62232 ("tcp: Migrate TCP_NEW_SYN_RECV requests at retransmitting SYN+ACKs.")
-Reported-by: Anvik Loitongbam <permissiontogallop@gmail.com>
-Reported-by: Yingjie Wang <x-professor@outlook.com>
-Closes: https://lore.kernel.org/netdev/82c31e4d5043f3dbd11b44177cfba779d335aae3.1793599929.git.x-professor@outlook.com/
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Neal Cardwell <ncardwell@google.com>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261102075441.3771550-1-edumazet@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
-Notes for the stable maintainers (not for the commit):
-- 8e069fd3fd39 has no Cc: stable. It is in 6.12.120, 6.18.66 and 7.3.7,
-  but 6.6.y still reads ireq->pktopts in tcp_v6_send_synack(), and so
-  do the other older stable trees. The change is the same as upstream; the
-  only differences are np->repflow and the position of syn_flowlabel, as
-  noted in the changelog.
-- Tested on 6.6.164 x86_64 (QEMU/KVM, KASAN) with
-  net.ipv6.flowlabel_reflect=1 and a local harness that races a
-  retransmitted SYN against the final ACK over tun. The unpatched kernel
-  reported a KASAN slab-use-after-free in tcp_v6_send_synack() once in
-  200,000 attempts and the patched kernel none in 200,000. With a
-  diagnostic-only delay before the read, the unpatched kernel hits it on
-  the first attempt and the patched one stays clean for 20,000 attempts.
-  Without KASAN the stale read is silent by default; with init_on_free=1
-  it is a NULL pointer dereference ending in "Fatal exception in
-  interrupt". W=1 build of tcp_ipv6.o is clean.
-- Found and backported with AI assistance, per
-  Documentation/process/coding-assistants.rst.
----
-Changes in v2:
-- Add the Signed-off-by of the submitter, which v1 was missing. No code changes.
-- Link to v1: https://patch.msgid.link/20261209-pktopts-6-6-y-v1-1-a638fd058863@jamessawyer.co.uk
----
- include/linux/tcp.h | 3 +++
- net/ipv6/tcp_ipv6.c | 5 +++--
- 2 files changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/include/linux/tcp.h b/include/linux/tcp.h
-index e51ffc5c5de7..f5e40c682f32 100644
---- a/include/linux/tcp.h
-+++ b/include/linux/tcp.h
-@@ -165,6 +165,9 @@ struct tcp_request_sock {
- 						  * after data-in-SYN.
- 						  */
- 	u8				syn_tos;
-+#if IS_ENABLED(CONFIG_IPV6)
-+	__be32				syn_flowlabel;
-+#endif
- };
- 
- static inline struct tcp_request_sock *tcp_rsk(const struct request_sock *req)
-diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
-index 5c7a992f291c..de726ad98d1d 100644
---- a/net/ipv6/tcp_ipv6.c
-+++ b/net/ipv6/tcp_ipv6.c
-@@ -541,8 +541,8 @@ static int tcp_v6_send_synack(const struct sock *sk, struct dst_entry *dst,
- 				    &ireq->ir_v6_rmt_addr);
- 
- 		fl6->daddr = ireq->ir_v6_rmt_addr;
--		if (np->repflow && ireq->pktopts)
--			fl6->flowlabel = ip6_flowlabel(ipv6_hdr(ireq->pktopts));
-+		if (np->repflow)
-+			fl6->flowlabel = tcp_rsk(req)->syn_flowlabel;
- 
- 		tclass = READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_reflect_tos) ?
- 				(tcp_rsk(req)->syn_tos & ~INET_ECN_MASK) |
-@@ -774,6 +774,7 @@ static void tcp_v6_init_req(struct request_sock *req,
- 
- 	ireq->ir_v6_rmt_addr = ipv6_hdr(skb)->saddr;
- 	ireq->ir_v6_loc_addr = ipv6_hdr(skb)->daddr;
-+	tcp_rsk(req)->syn_flowlabel = ip6_flowlabel(ipv6_hdr(skb));
- 
- 	/* So that link locals have meaning */
- 	if ((!sk_listener->sk_bound_dev_if || l3_slave) &&
-
----
-base-commit: 5988c32aec6c8c13172e7cbec889a6f68e1baf6c
-change-id: 20261209-pktopts-6-6-y-a204c2f90e6f
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
-
-
+Guenter
