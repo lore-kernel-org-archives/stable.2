@@ -1,94 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797901815;
-	b=E5mx02qknWB0AMrIH4E0auulatltVhzsV+0B12kNKZ5pouNgXf5E6u4DlFw5ih16mXJ3
-	 2DEQrqnaCHHa+B3VzrvzDN9DudCRq6PIf8e/JolEOmMOHLx3ljYbFM2Pghz71FG31kO7e
-	 5y8EJMxboDSVvu/zNiG0hq9/P5hEA0ka28MLwsUZPsy9PY4SYzUO7aoCPq7xJl+w45hc5
-	 zeeuGIZmulgH1VOivaWSMe7BNTRQHjxEqq708+USGjZFRpGn/QHmHnAv6uCIZYnG7rnTK
-	 RpIn+I/eqZg9yoR6xP9QeafilPJuNJobv7eYsYm+zephTvXXYUsmvohuv7VBMVwlrHQ==
+	t=1797902264;
+	b=2ufAlYEFp7SEY+dGybrQBgJW2/E90qGIH9ajm+beKbNXsPKvaZFB3VbsIKbr8b/LQ+BT
+	 A6dX6tkwgMQFr+tLideIZA+CJ7s5uj041iHjOhGtM+VCzOu2n7CWRTaeKBZzlZqcXGzHQ
+	 pTh+dwufdb9atbraxi8jEHzTftVQasDq8bTuFlqC2d1n+jL6rznO0FQPtP/4W34HOIj5e
+	 98dXplv5QjrChR+pQpuS6H/0TNOMnllEadt5KyJTZv5dGxaqJV+fVS1mmK/WAAwaOb7oP
+	 BNOToyUwHz0FEtuMNcFXpg+d0rUhR5SNwd3AJOiFswbqRbLJNLAfcjzsu8wFRsi618Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797901815;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fufxlBwWahcIOtfvbRHP0TIPaDspSwZsKNUi9l26Wow=;
-	b=iJLBkelMDkquKK37vRR0I5Tw/ZsU585Av1DNpQKIWh954g7w72Xd3ZeCb6NE9R2wztFX
-	 OC9PFdAl66YFs4pp78EKIEtf5X+4WGim4uza4/YgIeyyPCQshmK3PTBhl18wbJ39Lxa94
-	 0qbdR+rBU7c9BdRDKnPwmN5Svmz7HVkQyfj8KSejmyCpGuRx7hGeuE7yG+nAtIWRrU11Q
-	 +FYLtphtF3XpWo5PvJTXTvRLO/SHhtATFiaz6JLR9LA+uN1fyRWRBgLrqkz8VIv/h42+u
-	 zhc/x8PeQcq0vQvajFC1flaTh1DGNlg74gD1NPZwBjt/sYwh/UW+x4AIIblmmnRmZ1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797902264;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=QkI134iol98+mjl8evlFwzhV2tKsj97eqGQ2p0gEDVM=;
+	b=gkZl/J3vGkzfYzNUdkCEQKsG+c5ZD/q6aDtVJludn1iZOMUlz11LE2b49oFoT99kj6nm
+	 FkvEWZ0hKuMbWKXSzbXWv4EaFvl2s4Js3VcrsjNEdVbSqujAiaHABHJQvr7DnzU9crg/8
+	 7rp3i6LG2AIJZ/7vPQpndx16cx0UUYdSc/7Fa8BhFcEmaV07VxOK43VColWRsZTkIVejs
+	 TKclbEuIimbAzfDheGH1IWraO1MW4ZVqkCL7uJAPMX2J+x1ysyldbwWXYUYpEjXT7YY4z
+	 3XoGKBqxqWgdUhD5iwZ/JNoIF6Dv91JZ1LUrRZfVwdbafzz4jJlbXuBxXJ5k9NJcIrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=CacGc0Ut;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	dmarc=none header.from=7xz.dev;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.128.170
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 578B4606A333
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 01:10:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 578B4606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=CacGc0Ut
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b589050416so288269c88.0
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 17:10:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1797901813; x=1798506613; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fufxlBwWahcIOtfvbRHP0TIPaDspSwZsKNUi9l26Wow=;
-        b=CacGc0Ut7wpsGK55niTWtx88EYTdLKcWKlxOKp7UguGYMYKSAPr2ivaK6R8wE8DXt1
-         FMMnmnDBtWJbWxyCda1HWFhKEhHZY/fj/kLceHsenrIXKOpCEskIfNBOZur7xf5GTEi8
-         /DT6Es0HvuMy2z+CH5OtwbV7dOnJA/KYhUUFWgATt8zonlTlRjxQLPIzeh/zPyx0JMSi
-         hsK+U7dhaFbsYIw2iSdQLpW4BReypDCpL9GJjMsoQ23K6ExNrSEs3pL5Eu+QRUPQN/tO
-         kXd0/YtRxm2/AVvGIhOrM46tMmxq5Wf0JN6AnoBpLL7gEuxdtV+k9Bu8LB2XDI7da5hK
-         7xjA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D579606A31A
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 01:17:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D579606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=7xz.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b7e7436bbeso2740217b3.2
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 17:17:43 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797901813; x=1798506613;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fufxlBwWahcIOtfvbRHP0TIPaDspSwZsKNUi9l26Wow=;
-        b=LVgn6I7KIajD1104pyfDDmUBCsGbyXoNR1XIoh0UnJ+O+KMHaRl6KypZOy7d324nQE
-         BmuITnI65N4asMkJgTbsAACejxCNVTvCBkS460/7nT9My1DFBM6qmkg1yU3cNd/6AvBU
-         Ifa40AMu+qP4xzo0xc1W0RK+iGBpL/Ct9ssjN9jCoZ8w7+oLhCzMFrGn6xxYNIjDiTH3
-         mjxIIeOTclutsDr7EfQzxsK2V3Vxg+9MzIOpSsnD24AWB8AGuZWMdw/wpfxnR5MCCM3E
-         vN3ZD6INgB5KgibH8pktU1nZ93REgmIh6vs7+dghcsSCqATj7iZmBcn2zdDJiKkaKInu
-         r/mQ==
-X-Forwarded-Encrypted: i=1; AL+hErEF88dXPXX+EWuBX5Hsx4lGHFzaW6gakT8xMFlK42pUyauqNW8oRDUSsoRHm++U1CSFAz2O7K4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEiS+upjYUOdXznzrY1/gqu0Ppn1ZFhT2iSjme6RX2cxKdo1xIs
-	DwEQi3ZKiNoy9lt2CEULYqY1r73YR/kbtgpGJszzlIGcRtPZyGs/yI0qr2VYOso/pnr3xx5X2R6
-	/KGiKpw==
-X-Gm-Gg: AZFdTZcXj0V5nd1UetjDS6us8Fjq02F2w0vkJSkGztJ4yZ55p9Y6O5F0QdQAhMiB1ej
-	UeLMihRwgGFRUsUxw5IqCURj9iOQHfwV4wdsTV/0g5+ezAPEfIodcI1vL5rhvY5mpAg/N7AEyNB
-	pJhmJUeXFWSqwob/kH7q++ag1+ESvmLlH/XgoqFZDu55CvliTM7vj2F6vszEUCJ8HVcL4dU06I0
-	0yAtlPvdWzSlhAtYpJejZL4zGZCPZC0GKitEDIVtf0INsmVxrK4LPE0Kxjt5O0Bab0FYpqvmViF
-	5O3kgRvoOqFoUeLybhv7Kro0SA+2nTxAKZAqWWgoS+fcURJ/H9N/3hG0DteQJHi5C+jQGQcmsME
-	Z4cAYOG11O/VFByGz8YsZj+aGeD1CoSApbjWDS32SXSLe8Fq1tRqzsE837znW4eUSHV5PvjSh+i
-	SxrIgZnEaQ7j3XfzIOzDAIgL2OgD61B1a75sM2g3Kt7TC11GCdHatf5j9UR9iwsdoezzGSpcy4j
-	hBjntqVi7HDZsTQ2efNis2oSMDkEUjhMk4BvNork0JfoC7kyCvtHlAfaJQiw7MxqP2DnSzQbWBL
-	SG2hnRjONbAz0TGMsTd2sazocWcYM5mQN3y1w1NHzEB76IbtQUaJ9vmXmIs1EkcOp1uBoT45iWl
-	FQhLNwgPpZ+s=
-X-Received: by 2002:a05:701a:cc9a:10b0:1b7:7b8d:ad4e with SMTP id a92af1059eb24-1c9b6d54ae4mr400810c88.15.1797901813186;
-        Mon, 21 Dec 2026 17:10:13 -0800 (PST)
-Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c886csm30424364c88.10.2026.12.21.17.10.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 17:10:12 -0800 (PST)
-From: Xiang Mei <xmei5@asu.edu>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org,
-	co+8d67dfe36ed9d0bf@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	stable@vger.kernel.org
-Subject: [PATCH wireless] wifi: cfg80211: don't reuse the A-MSDU skb past the 16-bit header offsets
-Date: Mon, 21 Dec 2026 18:10:11 -0700
-Message-ID: <20261222011011.2175724-1-xmei5@asu.edu>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1797902263; x=1798507063;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=QkI134iol98+mjl8evlFwzhV2tKsj97eqGQ2p0gEDVM=;
+        b=mP4ZeeS4lPc8ELz50ub09wB5suew5f2x00J0rrG++qOXTppaLc51oaCq3lKUJ09SNG
+         E/OYqzvWhAklQbRXcKEdYqB/Usd7CreGVW0i3sxhdFiDTxO5Q3Gd1cy4AIungD90HORi
+         ryKB7eQWbrga1a19X76inJ6wyMudT7zd4IGeZ3uR0I6iwmC/O9dkWzaccq6LkaE7woGt
+         ajOWH2OsuGCaYn/wSlotUImuJAJcltdk4dVf1cVmKT1wilFk6zgi+ly3FTcRGTaVQEje
+         nUAg4je0bUDnCte5MB40Vv0zXd33jzn+vJC20jP06HM4cAkYwDE0+3ptESrY6BkYta8v
+         Ffwg==
+X-Forwarded-Encrypted: i=1; AL+hErFm2X409tsVkgopW2wtBYHse8CbBHbw9jH/gyBfyMA9NmAreag3GU9w/iK71YkIyOzZT7jHESc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGPBGdDTzhd0HKaZ+99IJbS+IxzhykQe946ptNsG0+HIBsOcrgj
+	Nj9c+4mMNziRLvqTTI1mYEW+5xEgK0yj6kA5JWcT+os0XcUfcNb89U/bVCXVLbgR700=
+X-Gm-Gg: AZFdTZdFKR00EcccQl/KKOe+pgchd+SntO2Lxel7KN2omcURhEwL4T2uLnnSkBKwGbi
+	J2/SGF1zT3XoosAKRmSOqTzcL9Ks18RsEgk/NCbXLgzehgQxyAJk4JmPF4isNDoH5g6oMh8ChB3
+	Jxnv7erIBP/FREH/UssM7UTowuBtgsiYQvawmzqKy8Dsr/Jyb/o0TSPRdz/WNjj2zsR7C4wgkPW
+	U9T6LXF+0GOvXzGBG/eU8YE1/XLzw0epQ/oRgF9IZNrOeIuyLBiIWCDxgLJmBIL8UXpscVRIH8o
+	Pej+P1orwKwYo89z46rzEAz0GbMxtaCnN7qNKXjLopVcwzIPMubcCHUMPiePT1ZmH9Ju1YE4uor
+	bjE8n4eg7TSh/G21fES/wNpZU8Jf90VPeksyO8YH+VqKLjD1v4k0OHOM2SwXn1a08BN6Jk4SKXH
+	zubpmMO/3pSjbgabyl5r8mFs082BU0MHjhm5sylPir2I5Gm6nn76+9QWVbjUgKb+sD/tecdm4ge
+	lVxjxhEYyIZqQMtquLfGPegQVheUhN0L+bgltrfGtm7JzuyvnCkgkUkqOadPvH4LHFdeNmC1ruH
+	PVKRfCkMqrsTeHgNZG/QnZ9dsdcTPlowBIKpxWPhV8QDdEWJFYqrMiyUOzkplJM3YepmbtnpPJ0
+	Rf/t1zgOlru8j9zm3BRPnLLdnhJ9GAzY=
+X-Received: by 2002:a05:690c:998d:b0:8b9:1395:2036 with SMTP id 00721157ae682-8b919304a27mr984037b3.108.1797902262952;
+        Mon, 21 Dec 2026 17:17:42 -0800 (PST)
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com. [74.125.224.48])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b900c2d90bsm20497127b3.13.2026.12.21.17.17.42
+        for <stable@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 17:17:42 -0800 (PST)
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-6820c8356e4so343968d50.0
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 17:17:42 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE1batLvYK9XtFezKR4uFkfiXLvTMi2/grkLkHnNsEcXUmfrfY/P+k0q4qCxbDxC98BjfqzIVc=@vger.kernel.org
+X-Received: by 2002:a05:690e:484f:b0:67d:a3f0:7d94 with SMTP id
+ 956f58d0204a3-6820e9a1297mr83226d50.4.1797902262021; Mon, 21 Dec 2026
+ 17:17:42 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,61 +81,82 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261221-nvmet-psk-identity-fix-v1-1-917fc58ced1d@7xz.dev>
+In-Reply-To: <20261221-nvmet-psk-identity-fix-v1-1-917fc58ced1d@7xz.dev>
+From: Sihyeon Park <me@7xz.dev>
+Date: Tue, 22 Dec 2026 10:17:30 +0900
+X-Gmail-Original-Message-ID: <CAD6jxUeYqwrvfOmUh6QZJphBfDDk__YDAji0Q_ZBaYWnEGE7sA@mail.gmail.com>
+X-Gm-Features: Aa3M54pg0glZ-qV-fGVDI4YIt8eWcfCUJn3MH24MrtiFuccJiaH_vhH0t7_8tDE
+Message-ID: <CAD6jxUeYqwrvfOmUh6QZJphBfDDk__YDAji0Q_ZBaYWnEGE7sA@mail.gmail.com>
+Subject: Re: [PATCH] nvmet: check the TLS PSK identity against the Connect data
+To: Christoph Hellwig <hch@lst.de>, Hannes Reinecke <hare@suse.de>, Sagi Grimberg <sagi@grimberg.me>, 
+	Chaitanya Kulkarni <kch@nvidia.com>, Keith Busch <kbusch@kernel.org>
+Cc: Hannes Reinecke <hare@kernel.org>, linux-nvme@lists.infradead.org, 
+	Mykola Marzhan <mykola@meshstor.io>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-ieee80211_amsdu_to_8023s() hands the last A-MSDU subframe back as the
-receive skb itself, pulling skb->data past every preceding subframe
-instead of copying.  Those subframes stay in the headroom and nothing
-bounds the cumulative offset, so the skb_reset_network_header() that
-follows stores skb->data - skb->head into a __u16 that can no longer
-hold it.  Two leading subframes of 14 + 32706 bytes accumulate 65440
-bytes of headroom, which with the receive skb's own headroom puts
-skb->data 65540 bytes past skb->head and leaves network_header and
-mac_header at 4.
+Hi,
 
-__netif_receive_skb_core() rejects such an skb, but AP bridging in
-ieee80211_deliver_skb() forwards it with dev_queue_xmit() after
-re-running both skb_reset_*_header(), and that leg has no equivalent
-check.  An AF_PACKET SOCK_RAW tap on the AP netdev then pushes
-skb->data - skb_mac_header(skb), 65536 instead of 0, and reads 65536
-bytes of skb headroom the packet path never wrote - stale heap
-contents, including kernel pointers:
+Chaitanya asked me to post the analysis from my private report on
+this list, so that everyone can review it. Here it is. The reproducer
+is not included.
 
-  protocol 0001 is buggy, dev wlan0
-    [big]     len=114   proto=0001
-    [big/RAW] len=65650 proto=0001
-      0000: 80 88 ff ff 0f 00 00 00 c8 00 bc 02 00 00 00 00
-      0020: 00 00 00 00 40 c0 24 22 80 88 ff ff 00 00 00 00
-      KERNEL POINTER at window offset 36: 0xffff88802224c040
+Affected versions
+  Reproduced on mainline 93204efc930b (v7.4-rc7) and v6.12.122.
+  Since 675b453e0241 (v6.7), the first nvmet-tcp TLS support.
+  If the impersonated host also has a DH-HMAC-CHAP key, v6.12.122 is
+  not affected (DH-HMAC-CHAP is still required there); mainline is,
+  since fa2e0f8bbc68 (v6.15) skips DH-HMAC-CHAP on TLS connections.
 
-Only reuse the skb while the pull keeps skb->data within
-SKB_MAX_RX_HEADROOM of skb->head, and fall back to the existing copy
-path otherwise.  Bounding it here also covers the open-coded forward in
-ieee80211_rx_8023(), and restores local delivery of these subframes,
-which __netif_receive_skb_core() drops today.
+Problem
+  nvmet_tcp_tls_handshake_done() stores the key that tlshd used for
+  the handshake in sq->tls_key. The key description is the PSK
+  identity "NVMe<v><R|G><hash> <hostnqn> <subsysnqn>[ <digest>]", but
+  neither nvmet_alloc_ctrl() nor nvmet_execute_io_connect() compares
+  it with the host NQN and subsystem NQN in the Connect data.
 
-Cc: stable@vger.kernel.org
-Fixes: 230fd28a9154 ("cfg80211: add support for non-linear skbs in ieee80211_amsdu_to_8023s")
-Reported-by: co+8d67dfe36ed9d0bf@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
----
- net/wireless/util.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+  Result: on a port that requires TLS, a host that holds the PSK of
+  allowed host B can send a Connect with the host NQN of allowed host
+  A and gets a controller for A, with access to the namespaces of a
+  subsystem that only A may use. The same works for the discovery
+  controller, which then lists A's subsystems.
 
-diff --git a/net/wireless/util.c b/net/wireless/util.c
-index 0a0823d1d517..13a5c110362f 100644
---- a/net/wireless/util.c
-+++ b/net/wireless/util.c
-@@ -1016,7 +1016,8 @@ void ieee80211_amsdu_to_8023s(struct sk_buff *skb, struct sk_buff_head *list,
- 		}
- 
- 		/* reuse skb for the last subframe */
--		if (!skb_is_nonlinear(skb) && !reuse_frag && last) {
-+		if (!skb_is_nonlinear(skb) && !reuse_frag && last &&
-+		    skb_headroom(skb) + offset <= SKB_MAX_RX_HEADROOM) {
- 			skb_pull(skb, offset);
- 			frame = skb;
- 			reuse_skb = true;
--- 
-2.43.0
+Conditions
+  - CONFIG_NVME_TARGET_TCP and CONFIG_NVME_TARGET_TCP_TLS.
+  - A port with addr_tsas tls1.3 and PSKs for more than one host in
+    the keyring the port uses.
+  - The host holds the PSK of one allowed host (for example another
+    tenant of the same target) and knows the host NQN of the other.
+  - The impersonated host does not need to be connected.
 
+Observed on 93204efc930b, host NQN A with host B's PSK:
+  nvmet: Created nvm controller 1 for subsystem
+    nqn.2026-12.test:subsys-a for NQN
+    nqn.2014-08.org.nvmexpress:uuid:aaaaaaaa-0000-0000-0000-000000000001,
+    TLS.
+  and block 0 of subsystem A's namespace could be read.
+
+With this patch (on top of the I/O queue Connect fix v3), hosts using
+their own PSK connect and do I/O as before, also with secure channel
+concatenation, a configured PSK with a DH-HMAC-CHAP key, and the
+discovery controller. Both cases above are rejected:
+  nvmet: connect by host
+    nqn.2014-08.org.nvmexpress:uuid:aaaaaaaa-0000-0000-0000-000000000001
+    for subsystem nqn.2026-12.test:subsys-a: TLS PSK identity does not
+    match
+
+Mitigation until fixed
+  Give each host its own port or target, or restrict which hosts can
+  reach a port at the network level.
+
+Open questions
+  - The I/O queue Connect check was only reviewed, not run: a Linux
+    host cannot open only an I/O queue to another host's controller.
+  - I did not find whether the NVMe/TCP specification requires this
+    check explicitly.
+  - Hosts that use PSKs whose description does not follow the
+    identity format are rejected after this patch. Is that acceptable,
+    or should such keys be allowed through?
+
+Thanks,
+Sihyeon Park
