@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797952348;
-	b=jgana4Jw8IrHU68V2+zRWpeKqDrJGfXFXs330K5gfskG9yJjApkOrIqtHmZbXO9/y1XZ
-	 BcWHlOKCyqqPnyU6FeosYaeCFz9esWoIgooAi4HOoGImoccLS11V9aMLi3Z80HlQ7bG6w
-	 309dCZZcAM1UcJZRtXpqpRYf+cDR0Hyk+dcMT6JpYLe/7IvH3x0FtBikimI9Kjy6V0JSE
-	 93WIBTIBsqJdLeoS5ga+xvxEmYzoU70KwVsv1oZb2HLs7WHd2EBA7V0BS1scVyLZhfPSW
-	 Hyp0r3/wBO5tebOuRTeCJHG7CyunaKdYl8gb57APjP4cZoQkX6NuiDBw8htKpOKqW1w==
+	t=1797952458;
+	b=SRe9NPdNcYT8d4pcwro9FH1AVIEZ9arqKJQ+kqZ/dInatj/XxIxucxJYndKumAvtKvNi
+	 s4No9cWQCdWfPZZU9v5jhOTO1R17f7TRl9ZpdX1usnT5hmzSjpF2J+zPBI7V4wXPniU84
+	 6QVEXc2BEpW6tmqUzxw3OzRV+BXP4c8q3ga3jBod+/LvbSJgFxzvD1l7NK3earDycc7rK
+	 XGzZS+AvVE4bYZwz2dwnyX0VyQGEvAJbzOUw57FuF4IePcnvdr6xKG82KCSC6ayxAeC5E
+	 gcL5C/3MdO3FCU1QrrWdJ28Ejbj2gSn+NVRRleD76k4ov+IuEoaRrXF8S+vHvmc2IUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797952348;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=nHDsr5Hu5O8Ym1x6NPLKG8Lp/jbKRteuP8Bgd9jUgvI=;
-	b=E2IkarExxT+Kgtz/MNDrCAFQJx3X5I15FY4xivrbTXnvEC59m3xOk+I7XSdWGHzd0T0w
-	 2CxlaBUcgbHTOAY1QWghXQ55KXeqoIRFxT4jeO+T4HKltj/xkgxX/sGJovTXQNRXWjE5J
-	 Q1fvWsKewEEcLuzMd+Dax82F2utkSIev3dN1WYNWkIIMRqayZIZAzuVeazFhsOSPuic1k
-	 bXzB/k/1YR97K/q5PUjOvbPGWY0l8SzHC4DD57z/vqucitoYYxBB4sa7GnRpv+X0FgY7W
-	 Mviv6pOiSBuybt7QqxGClpV3Lv/rfIztE73ZxtzPlsEIonYvl6VLRrW3ufPFxKSCWpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797952458;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=ONlhrYa33q11PwOuSWMMlMGHcfq+YQ9W166ygHxn/JY=;
+	b=RHG3EX1/jKmTqU3w6Q1PhG1AIaLogyx1V5ClfsO3RgKi/xNXhKbSSwd1tzeSEtZneA7l
+	 wyjuqSoS8Sekugx3m71yWCb/LN4o+bXwgOX8YTxsNIgQwgLqLfP7Iln3xTZ9jfzk2TZe8
+	 A2rEDZ3Lb2J9AjP5u+FmsIABrb6mcIAln1Ypw4akOM82paHRa86JUnYQ2zuzFPFyuDcbn
+	 Gqs/Y08nUZrnDij9wzYq4xqLvGLtNknrQrwRQ5bY4gfkGFG7z0VahlWnsQwe8MtgOh4Cb
+	 T98f3Ke/P63PVtxOUye2YrGHnmcSuU3VMtfyRuW9+jTKWuWAjhBmxBOiYZ7GcHj2Cvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=2u02vTnU;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rkH588wI;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B02B606A31A;
-	Tue, 22 Dec 2026 15:12:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B02B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42B2606A31A;
+	Tue, 22 Dec 2026 15:14:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E42B2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=2u02vTnU
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id EB385C072B7;
-	Tue, 22 Dec 2026 15:12:24 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 70FDA602E5;
-	Tue, 22 Dec 2026 15:12:25 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 177C8103C103D;
-	Tue, 22 Dec 2026 16:12:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797952340; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=nHDsr5Hu5O8Ym1x6NPLKG8Lp/jbKRteuP8Bgd9jUgvI=;
-	b=2u02vTnUbZoDQXfu+CWj+zZ5RA19fsdHTMekq3PA1+21AzkGlKmaK8CGXeTJxCx0xiNjd/
-	njFol/eNmJ2TPjoilRlbSsAk26yr5obUyQRlhGFhXQgRO4Q8fI4YgkYezFj6v9Hs2ntv1Y
-	YxDNmJrG3wCm5mMHg7YOueFHO+ZiCVC5AtNBV476ALGFNwiUvtXFPyTkWVBCJjnX06nlPa
-	tqu3Il373olWilwI2riJ/ecWzP6QFJfRW7tdUUMa52fmwiPjOLj7iZM8Hqll5CGlDv+Eym
-	cCOAOptpyorEr8b3SJhBFErbgMRdXP2mCEWjzAoZBsfz0OVGJLFNR+OWrJUIVg==
-Message-ID: <6f9d7fbf-dd1b-4bf2-8b81-ce82f352ab44@bootlin.com>
-Date: Tue, 22 Dec 2026 16:12:13 +0100
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rkH588wI
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=ONlhrYa33q11PwOuSWMMlMGHcfq+YQ9W166ygHxn/JY=; b=rkH588wIM34/M7InNiTb2WYseY
+	0mGGOZUoYevB6WtWj7xCHjGiuDYPjbEaL8gOzEE3xEyAe30vOpc5VsM+CtOhQWD2A9WmAp0hgN1HQ
+	iivcRREGVABoEvAj6mcK/Rdh5wWgDvSV7XYMfa12mYw5S+82Ap0HeVGNddHMIixzRacshD0xo7m2u
+	22qbtEuc4OuxQr7u7fBtxxuu5qUDxWXCju9YnpX32CBTVrK4msxlMKILvIn8Mwomce6VoTvYYwI1w
+	ZAPvV8ikUBl23siM3DCWMpXbCCCTX7uVuO/dCQCbguKfYfDM7aSW5AWRoi6Q400Yh25a3Ze3MS4xN
+	AlOUfrSA==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xg1Z9-0000000Av9c-1t2V;
+	Tue, 22 Dec 2026 15:14:15 +0000
+Date: Tue, 22 Dec 2026 07:14:15 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: shao.mingyin@zte.com.cn
+Cc: cem@kernel.org, linux-xfs@vger.kernel.org, hch@infradead.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] xfs: clamp XFS_IOC_FSCOUNTS freedata to zero
+Message-ID: <ayqTxza_-Vk5DPEI@infradead.org>
+References: <202612221903222716fzZislvUzQS61FY1b0Ze@zte.com.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,235 +63,96 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v3 1/2] net: stmmac: Explicitly limit normal
- descriptor buffer sizes
-To: Chen-Yu Tsai <wens@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Arun Iyengar <aiyengar1990@gmail.com>,
- David Laight <david.laight.linux@gmail.com>,
- James Hilliard <james.hilliard1@gmail.com>,
- Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>, stable@vger.kernel.org
-References: <20261221184837.3003136-1-wens@kernel.org>
- <20261221184837.3003136-2-wens@kernel.org>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261221184837.3003136-2-wens@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <202612221903222716fzZislvUzQS61FY1b0Ze@zte.com.cn>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-Hi,
-
-On 12/21/26 19:48, Chen-Yu Tsai wrote:
-> Normal descriptors use an 11-bit buffer size field (RDES1/TDES1 bits
-> 10:0, maximum 2047), and the DWMAC documentation [1] requires RX buffer
-> sizes to be a multiple of the DMA bus width (4, 8, or 16 bytes for 32-,
-> 64-, or 128-bit buses); otherwise hardware behavior is undefined.
+On Tue, Dec 22, 2026 at 07:03:22PM +0800, shao.mingyin@zte.com.cn wrote:
+> From: Shao Mingyin <shao.mingyin@zte.com.cn>
 > 
-> Currently, stmmac_setup_dma_desc() sizes normal-descriptor RX buffers
-> through stmmac_set_bfsize() using BUF_SIZE_2KiB (2048) and larger steps.
-> As a result:
+> xfs_ioc_fs_counts() computes freedata as the estimated free block count
+> minus the number of blocks that are unavailable for allocation.
+> xfs_estimate_freecounter() returns a signed value, but
+> xfs_freecounter_unavailable() returns uint64_t, so the subtraction is
+> performed in unsigned arithmetic and wraps around when the free block
+> counter is below the unavailable count.  The ioctl then reports a
+> freedata close to 2^64 instead of zero.
 > 
-> - ndesc_init_rx_desc() works around the 11-bit overflow with
->   BUF_SIZE_2KiB - 1 (2047), producing an unaligned RX buffer size. On
->   Allwinner H616 (dwmac-sun8i, 32-bit DMA, chain mode) at MTU 2030,
->   RDES1 = 0x10007ff (RBS1 = 2047) only fills 2044 bytes per buffer [2]:
->   2042..2044 B frames (w/ FCS) pass while 2045..2047 B frames spill into
->   a second descriptor and are dropped (rx_length++).
-> - ndesc_rx_set_on_ring() splits buffers >= 2048 B by programming a
->   non-zero RBS2, even though the second buffer address (RDES3) is never
->   programmed for normal descriptors. On Rockchip RK3328 (DWMAC1000
->   v3.50a, 64-bit DMA, ring mode) at MTU 2030, hardware truncates
->   RBS1 = 2047 to 2040 B, writes trailing bytes to 0x0, and passes stale
->   unwritten buffer data back to userspace with CHECKSUM_UNNECESSARY and
->   zero errors.
+> A filesystem can get into that state when the administrator reserves the
+> free space: XFS_IOC_SET_RESBLKS sets a reservation larger than the
+> available free blocks, leaving the free block counter at the unavailable
+> count.  Freed blocks then refill the reserve instead of the free block
+> counter, and subsequent freespace btree growth increases the unavailable
+> count without decreasing the free block counter.
 > 
-> Leave BUF_SIZE_2KiB (2048) unchanged so enhanced-descriptor, GMAC4, and
-> XGMAC cores are unaffected, and explicitly limit normal descriptor
-> buffer sizes from their 11-bit descriptor masks:
+> Commit 85bcfa26f9a3 ("xfs: don't report reserved bnobt space as
+> available") changed the FSCOUNTS ioctl to subtract the unavailable block
+> count as statfs() does, but only statfs() clamps the result.  Commit
+> f0b9e58eee23 ("xfs: fix f_bfree underflow in statfs()") later restored
+> that clamp in statfs() after a refactor.  The FSCOUNTS ioctl, whose
+> freedata value is used by xfs_io statfs, xfs_quota free and xfs_scrub's
+> fscounters, still reports the wrapped value.
 > 
-> - Add a new macro for the 16-byte-aligned 11-bit RX buffer size limit
->   (2032 bytes) and use it for allocating RX buffers and setting the buffer
->   size field in normal RX DMA descriptors.
-> - In stmmac_setup_dma_desc(), use either the default buffer size or the
->   new limit for normal descriptors without calling stmmac_set_bfsize(),
->   and remove the broken RBS2 programming from ndesc_rx_set_on_ring().
-> - Replace BUF_SIZE_2KiB - 1 with FIELD_MAX(TDES1_BUFFER1_SIZE_MASK)
->   (2047) in norm_set_tx_desc_len_on_ring() so the normal-descriptor TX
->   buffer 1 limit is likewise derived directly from the 11-bit mask.
+> Factor the clamp into a shared helper used by both statfs() and the
+> FSCOUNTS ioctl, and clamp freedata to zero the same way statfs() does.
+> The 5.18-6.14 code uses percpu_counter_read_positive(&mp->m_fdblocks) -
+> xfs_fdblocks_unavailable(mp); backports to those series need the
+> equivalent clamp.
 > 
-> Note that until normal descriptors either cap max_mtu to one aligned RX
-> buffer or support multi-descriptor RX, reducing RBS1 from 2047 (2044
-> effective bytes on 32-bit DMA) to the spec-compliant 2032 means RX
-> frames of 2033..2044 bytes span two descriptors and are dropped by
-> ndesc_get_rx_status().
-> 
-> This patch was inspired by Arun Iyengar's recent patches. The author
-> found the referenced manuals and reviewed the bus width alignment
-> requirement; the patch and commit message were drafted with Antigravity
-> (AI coding assistant) under the author's direction and review.
-> Hardware-tested on Rockchip RK3328/RK3568 and Allwinner
-> H3/H616/T527/A733.
-> 
-> [1] STMicroelectronics STM32F4 Reference Manual (RM0090 Rev 22),
->     section 33.6.8 "Rx DMA configuration" (RDES1 RBS1/RBS2);
->     Intel Arria 10 Hard Processor System Technical Reference Manual
->     (683711, 2023.07.23), section 18.5.3.2.2, Table 192 (RDES1):
->     https://docs.altera.com/r/docs/683711/22.3/intel-arria-10-hard-processor-system-technical-reference-manual/mac
-> [2] Arun Iyengar, "[PATCH net-next v2 2/2] net: stmmac: dwmac-sun8i":
->     https://lore.kernel.org/r/20261112-sun8i-emac-jumbo-v2-2-aca0cf23cf17@gmail.com
-> 
-> Fixes: 48febf7e6476 ("stmmac: allow mtu bigger than 1500 in case of normal desc (V4)")
-> Fixes: 583e63614149 ("net: stmmac: use correct DMA buffer size in the RX descriptor")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
-
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-
-Maxime
-
+> Fixes: 85bcfa26f9a3 ("xfs: don't report reserved bnobt space as available")
+> Cc: stable@vger.kernel.org # v5.18+
+> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 > ---
-> Changes since v2:
-> - Leave BUF_SIZE_2KiB at 2048 so enhanced-descriptor, GMAC4, and XGMAC
->   cores are unaffected (no order-0 -> order-1 bump for MTU 2007..2022),
->   and define NDESC_RX_BUF_MAX =
->   ALIGN_DOWN(FIELD_MAX(RDES1_BUFFER1_SIZE_MASK), 16) for normal
->   descriptors in stmmac_setup_dma_desc() and ndesc_init_rx_desc()
->   (addresses Sashiko Low finding, per discussion with Maxime).
-> - Correct first Fixes tag from 286a83721720 to 48febf7e6476.
-> - Fold runtime reproduction symptoms (H616 RDES1=0x10007ff drop and
->   RK3328 RDES3=0 silent payload corruption) into the commit message.
-> - Drop Maxime's and Lorenzo's Reviewed-by tags due to code changes in v3.
+> Changes in v2:
+> - Factor the free block clamp into a shared xfs_freecounter_available()
+>   helper and move the underflow comment from statfs() there.
+> - Wire up the reproducer as an xfstests test (sent separately).
 > 
-> Changes since v1:
-> - Remove broken RBS2 programming in ndesc_rx_set_on_ring() and cap
->   dma_buf_sz for normal descriptors in stmmac_setup_dma_desc().
-> - Switch norm_set_tx_desc_len_on_ring() to
->   FIELD_MAX(TDES1_BUFFER1_SIZE_MASK).
+> v1: https://lore.kernel.org/all/20261215202321957gMPzwzHLKudZhnVRvhNPh@zte.com.cn/
 > 
-> Testing details:
-> - Ring mode (normal descriptors): Rockchip RK3328 (ROC-RK3328-CC,
->   DWMAC1000 v3.50a) verified on unmodified kernels at MTU 2022/2030
->   with UDP frames across 2032..2047 B (RDES1 = 0x800007f0, RBS1 = 2032,
->   RBS2 = 0, RDES3 = 0).
-> - Chain mode (normal descriptors): Allwinner H616 (Orange Pi Zero 2)
->   verified on unmodified kernels at MTU 2022/2030 across 2032..2047 B,
->   and Allwinner H3 (Banana Pi M2+, arm32) verified at MTU 2020..9000
->   (RDES1 = 0x010007f0, RBS1 = 2032).
-> - DWMAC4/5 (BUF_SIZE_2KiB = 2048 unchanged at MTU 2020): Allwinner T527
->   (Orange Pi 4A, v5.20a), Allwinner A733 (Radxa Cubie A7A, v5.30a), and
->   Rockchip RK3568 (ROCK 3A, v5.10a) verified across MTU 2020..9000.
-> - Compile-tested with W=1 C=1 (sparse) on arm and arm64.
-> ---
->  drivers/net/ethernet/stmicro/stmmac/descs.h     |  4 ++++
->  drivers/net/ethernet/stmicro/stmmac/descs_com.h | 12 ++----------
->  drivers/net/ethernet/stmicro/stmmac/norm_desc.c |  4 ++--
->  .../net/ethernet/stmicro/stmmac/stmmac_main.c   | 17 +++++++++++------
->  4 files changed, 19 insertions(+), 18 deletions(-)
+> Tested on 7.4.0-rc5-next-20261204 (29beb21c21ad) with an x86_64 QEMU
+> guest and a 2 GiB XFS image.  The guest creates 3000 64 KiB files, fills
+> the rest of the filesystem with one large file until ENOSPC, reserves
+> 100000000 blocks with XFS_IOC_SET_RESBLKS, deletes every other small
+> file, syncs, and calls XFS_IOC_FSCOUNTS.  The unpatched and patched
+> kernels are separate builds of the same commit and configuration and
+> differ only by this diff.
 > 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/descs.h b/drivers/net/ethernet/stmicro/stmmac/descs.h
-> index 0af819a98fda..f513dd2e72d1 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/descs.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/descs.h
-> @@ -10,6 +10,8 @@
->  #ifndef __DESCS_H__
->  #define __DESCS_H__
->  
-> +#include <linux/align.h>
-> +#include <linux/bitfield.h>
->  #include <linux/bitops.h>
->  
->  /* Normal receive descriptor defines */
-> @@ -36,6 +38,8 @@
->  #define	RDES0_OWN		BIT(31)
->  			/* RDES1 */
->  #define	RDES1_BUFFER1_SIZE_MASK		GENMASK(10, 0)
-> +#define	NDESC_RX_BUF_MAX		\
-> +	ALIGN_DOWN(FIELD_MAX(RDES1_BUFFER1_SIZE_MASK), 16)
->  #define	RDES1_BUFFER2_SIZE_MASK		GENMASK(21, 11)
->  #define	RDES1_SECOND_ADDRESS_CHAINED	BIT(24)
->  #define	RDES1_END_RING			BIT(25)
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/descs_com.h b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
-> index 9d1a94a4fa49..9ac37f53d556 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/descs_com.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
-> @@ -55,16 +55,8 @@ static inline void enh_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
->  }
->  
->  /* Normal descriptors */
-> -static inline void ndesc_rx_set_on_ring(struct dma_desc *p, int end, int bfsize)
-> +static inline void ndesc_rx_set_on_ring(struct dma_desc *p, int end)
->  {
-> -	if (bfsize >= BUF_SIZE_2KiB) {
-> -		int bfsize2;
-> -
-> -		bfsize2 = min(bfsize - BUF_SIZE_2KiB + 1, BUF_SIZE_2KiB - 1);
-> -		p->des1 |= cpu_to_le32(FIELD_PREP(RDES1_BUFFER2_SIZE_MASK,
-> -						  bfsize2));
-> -	}
-> -
->  	if (end)
->  		p->des1 |= cpu_to_le32(RDES1_END_RING);
->  }
-> @@ -80,7 +72,7 @@ static inline void ndesc_end_tx_desc_on_ring(struct dma_desc *p, int end)
->  /* The maximum buffer 1 size is 2KiB - 1, limited by the mask width */
->  static inline void norm_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
->  {
-> -	unsigned int buffer1_max_length = BUF_SIZE_2KiB - 1;
-> +	unsigned int buffer1_max_length = FIELD_MAX(TDES1_BUFFER1_SIZE_MASK);
->  
->  	if (unlikely(len > buffer1_max_length)) {
->  		p->des1 |= cpu_to_le32(FIELD_PREP(TDES1_BUFFER2_SIZE_MASK,
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/norm_desc.c b/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
-> index d19bf7ca4db3..8ce97a8fdec3 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
-> @@ -115,13 +115,13 @@ static void ndesc_init_rx_desc(struct dma_desc *p, int disable_rx_ic,
->  
->  	p->des0 |= cpu_to_le32(RDES0_OWN);
->  
-> -	bfsize1 = min(bfsize, BUF_SIZE_2KiB - 1);
-> +	bfsize1 = min_t(int, bfsize, NDESC_RX_BUF_MAX);
->  	p->des1 |= cpu_to_le32(bfsize1 & RDES1_BUFFER1_SIZE_MASK);
->  
->  	if (descriptor_mode == STMMAC_CHAIN_MODE)
->  		ndesc_rx_set_on_chain(p, end);
->  	else
-> -		ndesc_rx_set_on_ring(p, end, bfsize);
-> +		ndesc_rx_set_on_ring(p, end);
->  
->  	if (disable_rx_ic)
->  		p->des1 |= cpu_to_le32(RDES1_DISABLE_IC);
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 296ada1990f9..3517f1718552 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -4125,13 +4125,18 @@ stmmac_setup_dma_desc(struct stmmac_priv *priv, unsigned int mtu)
->  
->  	len = mtu + ETH_HLEN + 2 * VLAN_HLEN + ETH_FCS_LEN;
->  
-> -	/* Returns 0 or BUF_SIZE_16KiB if len > 8KiB and dwmac4 or ring mode */
-> -	bfsize = stmmac_set_16kib_bfsize(priv, len);
-> -	if (bfsize < 0)
-> -		bfsize = 0;
-> +	if (!dwmac_is_xmac(priv->plat->core_type) && !priv->plat->enh_desc) {
-> +		bfsize = len > DEFAULT_BUFSIZE ? NDESC_RX_BUF_MAX :
-> +						 DEFAULT_BUFSIZE;
-> +	} else {
-> +		/* Returns 0 or BUF_SIZE_16KiB if len > 8KiB and dwmac4 or ring mode */
-> +		bfsize = stmmac_set_16kib_bfsize(priv, len);
-> +		if (bfsize < 0)
-> +			bfsize = 0;
->  
-> -	if (bfsize < BUF_SIZE_16KiB)
-> -		bfsize = stmmac_set_bfsize(len);
-> +		if (bfsize < BUF_SIZE_16KiB)
-> +			bfsize = stmmac_set_bfsize(len);
-> +	}
->  
->  	dma_conf->dma_buf_sz = bfsize;
->  	/* Chose the tx/rx size from the already defined one in the
+> On the unpatched kernel the ioctl reports a wrapped freedata instead of
+> clamping it to zero as statfs() does; the patched kernel returns zero:
+> 
+>                             unpatched              patched
+>   freedata (blocks)         18446744073709551578   0
+>   f_blocks (blocks)         521728                 521728
+>   f_bfree (blocks)          0                      0
+> 
+> The trigger uses the root-only XFS_IOC_SET_RESBLKS ioctl; the underflow
+> magnitude depends on how many freespace btree blocks are allocated while
+> the reserve is pinned (38 here).
+> 
+>  fs/xfs/xfs_ioctl.c |  4 ++--
+>  fs/xfs/xfs_mount.c | 18 ++++++++++++++++++
+>  fs/xfs/xfs_mount.h |  2 ++
+>  fs/xfs/xfs_super.c |  4 +---
+>  4 files changed, 23 insertions(+), 5 deletions(-)
+> 
+> diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
+> index c76e36dadf95..ab73607b2425 100644
+> --- a/fs/xfs/xfs_ioctl.c
+> +++ b/fs/xfs/xfs_ioctl.c
+> @@ -1245,8 +1245,8 @@ xfs_ioc_fs_counts(
+>  	struct xfs_fsop_counts	out = {
+>  		.allocino = percpu_counter_read_positive(&mp->m_icount),
+>  		.freeino  = percpu_counter_read_positive(&mp->m_ifree),
+> -		.freedata = xfs_estimate_freecounter(mp, XC_FREE_BLOCKS) -
+> -				xfs_freecounter_unavailable(mp, XC_FREE_BLOCKS),
+> +		.freedata = xfs_freecounter_available(mp, XC_FREE_BLOCKS,
+> +				xfs_estimate_freecounter(mp, XC_FREE_BLOCKS)),
+
+I think we should move the initial counter read into the helper as well.
+Currently the two path differ in doing a full _sum vs _read_positive,
+but we should probably stick to the more accurate and more expensive
+_sum for both given that statfs is the much more heavily used API
+anyway.
 
