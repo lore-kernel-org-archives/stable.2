@@ -1,61 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934431;
-	b=B2b2zIoQwiXwQTYASQaJmvNInFXfiMQmbluVUIQ7yiH6s4W25P7+IJHM9usvvNzslloQ
-	 JLDIw2QPifp2Pk9PZVJw4FO6x+ah5WgpnASvDntdhz7ggeDsgWxtod9b383MGsF5/yiI2
-	 Nz7BTyZAPpqydVpiDhACcuuS6OjoTbYEFIQZwc+AfmUiTximRJY/ugW2Tfs8NmPe9pw3/
-	 rQE3Qac1l8n4v3rFpW+KCG0BuQzQWZu0vEkCE7apCBk/H4pKmT5EMc4vuZKExjx0xTyLJ
-	 KLV5WFYgrAz6uNppSO9VUPfH6+5WGCgT+MMy1KBXq1ePDDNVieFXi5to5TIJKbNpj6w==
+	t=1797934606;
+	b=QQecRBP7AZKmtXDZX46eheDlx2WiJt6FczNcXJ3O0LdKDg2KYIAH2p2l42YZsjoKSkTm
+	 zAKk9LQdL1SWFwSuJu6/KglUTxceJcCFrlZ/4lArc7Vr4lpyZcVvR8x4gMmpYeGXZMyG1
+	 FFIuhIzOtvmn0aR3cn54PQH3KpKDlWD8c2Ce8pbKWlOUhxUhehNs+px7pWv0Kwc1oltiu
+	 197MP7pmhtJvvHQPrCFszqgOGxv9LPNUzoN0bfgXFkrNh5gBgjClH1NjNz22mObqgxI8n
+	 dYwNWCTF4uanzdHL8CUfdc3mypxR31ww9rJHtSEBbWFigNVtZcsWj+zcoY4lJvIGAqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934431;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YkO7IV5BAnlIKvT+2EX3lsqKIQ7n2Bo9m3mCXm5YT+g=;
-	b=ALc+ulSOa75BoKBlyXuFRFdfsYXJ07KHogfJHGjx86oZxlSBK0kniA0PFvba9bRP5Zaj
-	 hkGp4RaIaoN+a7JQuIHlgsv7qPwlJ2I4BCr3p65njeh3pHVh0dxF2zYooAsMFdzTD17nS
-	 VL921TpOa5PW7q6lSMY1KPmz1y96vdr7LJPOIctih/SM4+yGWOnZEvsP1OQJnhU9gPmGl
-	 kr4NZwIx0UxBvbD4Huyfui9iX7F4nBekQT6bohv+V9iJhgigkIdyImFeDcIdRmHr/Hxu1
-	 iDbK1wmfaK6HgzrIpZ3kqgi73Fza6AieixeUKL/iyk7IAxbKBSSxJbKBnAbchfzaaNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797934606;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=DjBT3jZypcQSC9abWCCbFmye4Xyy7nAyDr+Pjquc0Qw=;
+	b=Jp/+TVnPk15ut18DjSLCv+Qble6hmVHWWsmUY/29FTG/uW3ZskjwiCCCz50pR/cY285v
+	 LvunxzLBBnEuYsjC7YbVVk60JsZ++7XygxUlQnfsOXvg5OaGR95sv5n6EgDAFKVFaHMYT
+	 x4dCKzx/nrf9SnwGcpKLmO1ZRIU+og/B+htTKDXDHz/bQgDqZVI0XvIOP+vleaXdmKKin
+	 Wtr84e+LDobuHmM1440kC7pSy0XmOdj2eiYD1koBMj+vcEUCidA7owU4a/o6I0aAT/Je0
+	 TwjoicV8c3RVqnzCF3/yerKKMWw7LQQnYgcrzyvdTtokaZEExb/M2PWrKnWfSM1fYYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b54ZfdWH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qned5AWT;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05017606A31A
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 10:13:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 167A0606A31A;
+	Tue, 22 Dec 2026 10:16:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 167A0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b54ZfdWH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FE891F000D9;
-	Tue, 22 Dec 2026 10:13:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797934430;
-	bh=YkO7IV5BAnlIKvT+2EX3lsqKIQ7n2Bo9m3mCXm5YT+g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=b54ZfdWHcOzum6IH9Pef2QnH5vxl46nSdWAbjmBAhBaFWslA/1USlbVRePq66jq69
-	 gAJj7vCEVR8jL/QeOkXve7vE+TG3acJqotrem9NYUHJNTKBwFueo3sTWaUV/Dsa29g
-	 D/41Q7SptkGJCQ4ZuuQOQy9aTxp09/bqre7JdLM8=
-Date: Tue, 22 Dec 2026 11:14:26 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Kalesh Singh <kaleshsingh@google.com>
-Cc: stable@vger.kernel.org, Vlastimil Babka <vbabka@kernel.org>,
-	Harry Yoo <harry@kernel.org>, Sasha Levin <sashal@kernel.org>,
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
-	David Rientjes <rientjes@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
-	android-mm@google.com, android-kernel-team@google.com,
-	Willy Huang <willyhuang@google.com>,
-	Martin Liu <liumartin@google.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Mike Rapoport <rppt@kernel.org>, Will Deacon <will@kernel.org>,
-	Quentin Perret <qperret@google.com>,
-	Oreoluwa Babatunde <oreoluwa.babatunde@oss.qualcomm.com>
-Subject: Re: [PATCH 6.18.y] mm/slub: tolerate faults when reading a stale
- free pointer
-Message-ID: <2026122213-energy-unlovable-adf6@gregkh>
-References: <20261222083919.1847464-1-kaleshsingh@google.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qned5AWT
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 877274E41A86;
+	Tue, 22 Dec 2026 10:16:44 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 5B992602E5;
+	Tue, 22 Dec 2026 10:16:44 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1A2D7103C1B77;
+	Tue, 22 Dec 2026 11:16:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797934603; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=DjBT3jZypcQSC9abWCCbFmye4Xyy7nAyDr+Pjquc0Qw=;
+	b=qned5AWTY3/lLmPUYwgnAVdS5vNhDE5q3jhDFrMFLxcEA4bT4VOr/KEXk6PRDABVBVjnRI
+	HBWcjqJssTln7lSyI/79HcTPGK+4Wyx0Ae096Nzi3QYGilBBlmdTs+APlzMbtjPY9JltKl
+	ugu6F+RZ/F/nQWWM8yHgSrD/PJtMMhZiI+dTfo+QRqH1iyV9TmoKjD3i/TVQ50iJZbvy5a
+	QsdlqVYT3HuK95cU0F5iWeDNkhic7UwaXGynWm767NO5OZZIf7qkqK6WpEetBU0WXuJlJW
+	mdzbo5Qg6PDEC3f5df8hQUpre5wN8+huKfm6b9Kzx1kxY4IKk9fmEsBNLZUhQg==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Fang Xieyan <fangxy@xiaopeng.com>
+Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
+ <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
+  linux-kernel@vger.kernel.org,  stable@vger.kernel.org,  Liu Chao
+ <liuc63@xiaopeng.com>
+Subject: Re: [PATCH 1/2] mtd: rawnand: nuvoton: reject invalid BCH error counts
+In-Reply-To: <20261222100116.76262-2-fangxy@xiaopeng.com> (Fang Xieyan's
+	message of "Tue, 22 Dec 2026 18:01:15 +0800")
+References: <20261222100116.76262-1-fangxy@xiaopeng.com>
+	<20261222100116.76262-2-fangxy@xiaopeng.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Tue, 22 Dec 2026 11:16:39 +0100
+Message-ID: <87ld5h8vso.fsf@bootlin.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,22 +74,35 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222083919.1847464-1-kaleshsingh@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, Dec 22, 2026 at 08:39:19AM +0000, Kalesh Singh wrote:
-> [ Stable-only: commit 17c38c88294d ("slab: remove cpu (partial) slabs
->   usage from allocation paths") removed this code in v7.0 and cannot be
->   backported on its own. ]
+On 22/12/2026 at 18:01:15 +08, Fang Xieyan <fangxy@xiaopeng.com> wrote:
 
-Why can't the whole series be backported?  Why this one-off?  It will
-cause problems in the future for other fixes and backports as well, so
-we almost never want to do this.
+> ma35_nfi_ecc_check() takes the error count from the controller status
+> register, masks it with ECC_ERR_CNT_MASK (GENMASK(4, 0), so it reaches
+> 31) and passes it to ma35_nfi_correct() unchecked:
+>
+> 	cnt =3D (status >> 2) & ECC_ERR_CNT_MASK;
+> 	ma35_nfi_correct(chip, j * 4 + i, cnt, addr);
+> 	maxbitflips =3D max_t(u32, maxbitflips, cnt);
+> 	mtd->ecc_stats.corrected +=3D cnt;
+>
+> ma35_nfi_correct() fills temp_data[] and temp_addr[], 24 entries each,
+> from that count and then walks err_cnt of them, so a count above 24
+> reads both arrays past the end and uses uninitialized stack words as
+> correction offsets and values; the count is also recorded as corrected
+> bitflips, although the driver only supports BCH strengths of 8, 12 and
+> 24.
 
-And if you do want to do this, we need buy-in and review from the mm
-maintainers that this is ok.  Please get that.
+That's hardware. Unless we have proof that the hardware is buggy, there
+is no reason to do that. The controller can only be configured to
+correct up to 24 bitflips, so it won't return a bigger number. We need 5
+bits to store this value, that's why we read 5 bits.
 
-thanks,
+This is an LLM hallucinating because it does not understand the physical
+world.
 
-greg k-h
+Thanks,
+Miqu=C3=A8l
