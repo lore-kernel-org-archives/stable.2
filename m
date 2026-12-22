@@ -1,49 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797920996;
-	b=l3aW9Wvy4lrPSPFG7WFGgpbtJHMJ6NFGPJy+WErDjkt3Ow2ImVb+gAwGy0Yn5wpLC3PO
-	 Lsh9LIugxXfW7VmlU6gVoZ6GE8x7xVxXQ59t8jhpJFhUmShP7DJ5HQXnC8pPIbEDYUzma
-	 S3I/G9QkcFsY7X3DkbxfbFpzuNwcYXVtB/jldowXsFqnsmC/L+7ePG82pORXargbjJq/s
-	 nzTBe3AkNkr9fc6leO0ApZkD+Jl0NTlrodUa5oI5UM8wOTFvDntRbgUH9ATLq2K0IWLmV
-	 l0vHsMZzrKG+CRiJucmIHTbm3mimYZsY6jv56ussxpw4bwF0+jS6RGRfmmcnHFVyxoQ==
+	t=1797921277;
+	b=gkcRxDSi65eX7tJUebPp/6yf4JVd9lOKu+jL+q/Ese8XW4V+PHH9RV9Fkne33u5hCbCK
+	 hJfnqerwRDYX58qzd20zUDM4MQ4WMVICKPtoHFzTb47EQeYzphma8tEU3bsxsa1ap2w1F
+	 Z1yS4lUjoBYgB3UOtUYuwQxRbJ+216wmUUy9AKsqzkN99a5O8TU4tJNpXrkGF4BzjizUx
+	 iGK9pVS66AsOOKgDamW1GoiFFIu2/qkNhaX9dQKTrB3zFyv2UCBINjYbU+W895WVf0sO+
+	 CiVZ0YxucG4E488tjyIlNw0IJnjJDb/o6fUY+3uIKyoBiUJ5JoKfk5p4pYfzKjmVOEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797920996;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=iM7TRyEjEoNg7mSluptCJXf+Nyv3LxNwOiQ4/d0rqXs=;
-	b=ckBP8wymxAa5qAK9g1NQ3SA9FwIw1tOqmQDAM7jQTmknNx/qJ6WTnt+FO+GiNg4Sh9pm
-	 p6oNZQ1e28tRLdXsZbd6R5USb3kSuuLu1ZR6506DAuMtPU4o3xWbwq39OOKGGlE8KDrr4
-	 OYrdp8uOEvOVPLDyz4KvKLMIwxM7H8kn73BX2bVLTuKkMLyBu+OTg/AXkd8KcIMXaiwgU
-	 pdumr/4BLUPCkntDanoyB4fQzLWXwyF+jVcwHa1U4v5BUsA7xKOIxzsWc/RChbUDSGb6J
-	 u0StVhOMibLW9YUBJby9cVLPDHE7pAtW4lE7HeqVRELulYTe5NNNzgDUcGq8dxuQSpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797921277;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=m5IKlhkIbeVateqtPY8sNt38jajfQPCmsTE21NDim2Q=;
+	b=FzUz7H25f0ekLizNP116HhdjWbhT0+Zju0BOd1Hp7BHKsCjS0yceZsDgCCDgjpYC2e15
+	 +45nE4LPexWykfPtiPzU4V6uUv3WOymBtvaoWrVaJOuQrZR8q71PSXKZ3gyWjet5jCv2s
+	 Xq5k0gYiTRvkvZxgk+lwjhf/kuVKw7w1Exet6aG7SnHhtqjXV95g20EObe70yzrq6DtFb
+	 2X9pLQigOVfSRtUzFOGu5pAOCexj3uNlxLBiTjE4Hr850gSOki9NX/Ubh6NiGbkvWox4X
+	 g9Hx/07O5luxS+pDQld5iY08S9X3mCNPnWOAs4yo1+wNNxMYjLCssTu2fJNDQnDFuzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=moXZBHu4;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="BSX/04k1";
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE3F606A31A;
-	Tue, 22 Dec 2026 06:29:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EE3F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5521A606A333
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 06:34:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5521A606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=moXZBHu4
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797920991; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=iM7TRyEjEoNg7mSluptCJXf+Nyv3LxNwOiQ4/d0rqXs=;
-	b=moXZBHu4ZDxAW5ruo9XCkR8fklILQ6wFJIH7npJ9ZFC4A+wSv//drYN314acB0Q+hdFdQTw8INuIo7zx9/eqb3x8pS4vjUO3h8L69q1VcQWBE24ANj+ydLxTrfMZAndWUKChU7KLsB09Zt/N9GsORDV87BsnBD6d9HNQefErcY0=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R731e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038125;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=62;SR=0;TI=SMTPD_---0XI2PCSu_1797920982;
-Received: from 30.74.144.130(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XI2PCSu_1797920982 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 14:29:47 +0800
-Message-ID: <5a03f36d-ae2d-4db7-bbe9-33f6be7c1444@linux.alibaba.com>
-Date: Tue, 22 Dec 2026 14:29:41 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BSX/04k1
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cd60c5da24cso248318a12.0
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 22:34:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797921277; x=1798526077; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=m5IKlhkIbeVateqtPY8sNt38jajfQPCmsTE21NDim2Q=;
+        b=BSX/04k1EywJlJXAweKO/tVKa21UoeGI52jsfLxenicge3yxizxv8ltu09vq6M0FiQ
+         6d+Q5USmjbualyGjf0MxnCoMJs1/vHwYOmvc4wWeCKU8NrxehNywxJDTiQfjjI18kfkY
+         zjErjysj6jhVCquG5zMYCgJzbMzwE+YDm0tcD0GzBZ3Ic4EVkjNfA+fMLrxhjTz/w6cJ
+         rM8XmNg4LzUrMrqwIThRySB+fbkR+4S2ekxmvYMH9u4ABeDolvz2LIDiOPAZh+ow7B1L
+         n8W8yLTuGSkOAQy0yqWFX7TpkhSwSAD2Bh7b39+71Ng1xZXU4w55aKgrNUXfggchPJ1w
+         HG+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797921277; x=1798526077;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=m5IKlhkIbeVateqtPY8sNt38jajfQPCmsTE21NDim2Q=;
+        b=tPM5a2NN9XR1MLlOGndT0+xtf9Ki+77Zk56Hn+ahLBzn8tMY+obcKXyzsisyX3GOCL
+         WeGIXcV0mPhTPX/g1l5jahpiVAs3YX18AsPQFsNig1zvUYyWxJjicBjjj2RX7t+oLi3s
+         7MrsCe2zVGJeja7++tfch6xX6bHSeZwpUaS6vxY1nCAaHn54aaolbzrniKqmIiZ+8vO5
+         b2fclEpVh1JPAwaJCC1tqk43EifzmbkulHRx1o41quHZ+LboZ3YOT9df9F60pUt4FcDc
+         ZNOkLnd0gzyNa4PQ1OHRRW/VgWntjZs3FT/ZDaiYZiOZFGqr8IU6IG/MixwQvb1VFzQL
+         Ujfw==
+X-Forwarded-Encrypted: i=1; AL+hErF+J7dx7VWIqmeW1R7Z2uUmiZmYlqZPk37rQYizHpfWvGnlGWf86mY+Ok8JbEuRs+SABP1I0VI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFRkw+A7XhG2ILIvZCT2QNt3m1hzMiZLzl65fAfwxGsycDF9T+R
+	b1qhom9qvV3CgtKiYCmp6JQUGOXvJjjXK1WtLJFFcByNV9kboIKVd1wm
+X-Gm-Gg: AZFdTZdx0og8yl+6up4RbUHTJz7xk3lPCDYJurZ91L7S8kiX7ir5A1G4QIxPaG0e/l7
+	Z2amCo0IqyxIQCXG//X+LElC2OII0dK8ITySmFa2y9mbMjhbnnWpKpUE1eUyupWZBSBcdc6BpFO
+	ch4sjfLIbbqbgFVWPUeSaKFzgnfUqdf1JkPfkQp8Ze5wdWeBWA5+nVsGU7AHcDxhCyUrmhsCYIU
+	rLTRl8oXxcMayfOJtrvxveDg2zIgvenhTD40fJcnGalOke0brNR000VlcMsDaLp9TlkVD409/ik
+	AXEqurwlcF9VO0WY5pIfJDAVYZNKpU6iDRsJzeS4V74kA4xLgj0YaAM7PMhGgKiNPkRNKsOhdHp
+	wMViO3PoKkb+NoooWkV60DXIJSsrnIXEy0bVmJwBi91xyVfMCQhTelMBkrAFtZDHevjTMS88X/M
+	bzpv60H/WvsORA7WU715ZsJmRIUg4jRXOXAuxnmIODYN8zJR4SqwwELTxwU63BYVPAAHssTY4iU
+	xE72yWLJLjiJBsSCx8nuQLjFCxLSpKkYTZIKR4hMpFbk7ew/3m4JSdANMRT5h0i74SObK7m6HgC
+	O/39Fu+SfTCkj+8sL7WXnV9kyYdrJEJu0D6OkdVKInq2gW9mlP4z3VeKoY9YtIdvEtOHaK3xCdA
+	bQLAD0u4fLQ==
+X-Received: by 2002:a17:90b:4403:b0:3b9:c279:8b64 with SMTP id 98e67ed59e1d1-3bbbb7c79cbmr1116079a91.50.1797921276515;
+        Mon, 21 Dec 2026 22:34:36 -0800 (PST)
+Received: from [192.168.0.24] ([118.235.40.120])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246264551sm7325871b3a.30.2026.12.21.22.34.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 22:34:36 -0800 (PST)
+Message-ID: <8ab77af0-0e4e-4c50-a188-d82a89eca0b2@gmail.com>
+Date: Tue, 22 Dec 2026 15:34:30 +0900
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,88 +94,61 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 18/28] mm/shmem: don't pin inodes in the huge shrinker
- without __GFP_FS
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Andrew Morton <akpm@linux-foundation.org>, Balbir Singh
- <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>,
- Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>,
- Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
- Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
- Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>,
- Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Naman Jain <namjain@linux.microsoft.com>,
- Michael Kelley <mhklinux@outlook.com>,
- Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
- Gerd Hoffmann <kraxel@redhat.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Kiryl Shutsemau <kas@kernel.org>,
- Anshuman Khandual <anshuman.khandual@arm.com>,
- Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
- Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
- Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
- Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
- <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-18-294d43c772ab@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261216-fixes_core_4-v1-18-294d43c772ab@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH 7.3 000/359] 7.3.11-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261221155105.993400613@linuxfoundation.org>
+Content-Language: en-US
+From: Joungmin Lee <leejm516@gmail.com>
+In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
+On 12/22/26 00:48, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 7.3.11 release.
+> There are 359 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Wed, 23 Dec 2026 15:50:31 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-7.3.11-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-7.3.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
+> 
+
+Hi, Greg:
+
+7.3.11-rc1 was built and booted successfully on my system 
+without any notable regressions.
+
+Note that the dirty flag is due to the omv-specific kernel patches.
+(in order to build with the LLVM toolchain)
+
+Distribution: OpenMandriva LX (Cooker)
+Architecture: x86_64 (ASUS Zenbook UM3504DA)
+CPU: AMD Ryzen 7 7735U
+iGPU: AMD Radeon 680M
+
+Tested-by: Joungmin Lee <leejm516@gmail.com>
+
+[    0.000000] Linux version 7.3.11-rc1-myllvm-gf81e55b84457-dirty (user1@omv-zenbook) (OpenMandriva 23.1.8-2 clang version 23.1.8 (/builddir/build/BUILD/llvm-23.1.8-build/llvm-project-llvmorg-23.1.8/clang 4998b793c17ac742a8b30428c93d882c50fe7fce), OpenMandriva 23.1.8-2 LLD 23.1.8 (/builddir/build/BUILD/llvm-23.1.8-build/llvm-project-llvmorg-23.1.8/llvm 4998b793c17ac742a8b30428c93d882c50fe7fce)) #1 SMP PREEMPT_DYNAMIC Tue Dec 22 09:19:18 KST 2026
 
 
-On 12/17/26 4:03 AM, David Hildenbrand (Arm) wrote:
-> shmem_alloc_and_add_folio() unconditionally calls
-> shmem_unused_huge_shrink() when running out of space to split large folios
-> beyond i_size.
-> 
-> However, as it doesn't check for __GFP_FS, shmem_unused_huge_shrink() might
-> drop the last reference to an inode. Eviction then waits for swapoff (or,
-> since commit 8f59173b5ca3 ("mm/shmem: hold off eviction in
-> shmem_writeout()"), writeout) of that inode, which might in turn wait for
-> us.
-> 
-> For example, the loop worker of a tmpfs-backed loop device used for swap
-> can trigger this.
-> 
-> Let's fix it by not grabbing temporary inode references without
-> __GFP_FS, like we already do when eviction is disallowed. To have that
-> check next to where we grab the reference, forward the gfp mask to
-> shmem_unused_huge_shrink().
-> 
-> Without __GFP_FS, we therefore no longer split large folios beyond i_size
-> when running out of space. That only affects unusual setups, such as
-> tmpfs-backed loop devices or NFS localio, or writers in NOFS/NOIO
-> contexts.
-> 
-> Maybe in the future we can just avoid the temporary inode reference?
-> That would clean all that up.
-> 
-> This has low urgency, as it requires an unusual setup, and we were not
-> able to reproduce it. Still, CC stable.
-> 
-> Fixes: af53d3e9e040 ("mm: swapoff: shmem_unuse() stop eviction without igrab()")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
+Best,
+Joungmin
 
-Make sense to me.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+
