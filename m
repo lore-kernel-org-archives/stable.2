@@ -1,56 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797909885;
-	b=lnaZ+KxP1BBfmkTr1F1tjzIY8pgMniJkNbLkq4mHe06njBI8uHaZw1WqmboxA50Gwz6f
-	 tCcEhPOkhQIof2mVClRtABmpwHGHuUZQk9ZVD95QthYcaJK5IMey6RLAQRayskC6vMYQO
-	 m20JN42RJNNVRGcMGj8RthCFVvtQ+2Wl1HaSvB+sXSJxvUacXkSuwfin9UiU5THF56X7X
-	 XIjKcQDGwT83OsnghLn0jcx8jhk6vhJwKuJjvvWRJNmAvSUts4mV5LWqzRSd8Sb2DGJfg
-	 4Jiv6xHgfZnMvL0cxb5oidjLXe7v7T4TPJZQJoL+hWSm3D+W0gQsrO3UO4ybO/+0CSg==
+	t=1797909897;
+	b=hZLjwCKHDT/iok8DpKefhB0RGgVuZagd+l2yY0IdY2RGfBTnR8qdFCXpotpgieh4lq3S
+	 yqRYFSaxBhf+K3KbfNDbfTNR4IrY4P7tWpcIUEgaskwIuzlCR1BMhxwI4KWJjo1bvkSkc
+	 q4hOGilS+i0iaL74lp17T31eP+UTeS9hGwXIt6w6tFQ/XeOphzxaCo4le1xGCF7jYVSgc
+	 0AVGWmPWC9vG8mMfcVFpzTDtTp8MA2ta1sxW+Ekba1X58RzmMWKuoTr2jeSO/rBFSNvdh
+	 XaM3E+88qvBsPttlaD8JwewOh3BHKNZYH4OMggN7z45+jQbsP3k1QXToeUXfcrztG+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797909885;
-	h=DMARC-Filter:DKIM-Signature:To:From:Content-Type:Cc:Mime-Version:
-	 In-Reply-To:X-Lms-Return-Path:Subject:Content-Transfer-Encoding:Date:
-	 Message-Id:References:X-Original-From;
-	bh=6xNY+TRAhvNKh5VMdvgRzu7FWoffviAdApzRN5jJtNg=;
-	b=EIhKLgLAvb+SzxZpSyMzmxgwRIauHx4xPUTGlhNS7aSbJZ3oASIyRKxOnqu1So/ThMvS
-	 XBdaF2CitYAZZbZJLZ7jdkhCz6TH+f6i94sGdOtgLB7OCEh7+EvkXzI8TyawEto+MsF4d
-	 RE9FogmlU7rj/h5JTVS3hamWje7ygyBlZWq2k8azC4eShxBsOwRn2EMix/9lCMa+TA+tL
-	 f6+k5gxM+bFa1MpRe2e+HY93AwHbGSxZEQQmMx87QRyAz4bHD9xwc4xFAiaHQVIwm/M5C
-	 8cH8mFAlFUmPJv/dHlK9FyWG0QxQiI44CHL0+s0DY8aMCKjPDrID9JFvMHdYnKoo7Ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909897;
+	h=DMARC-Filter:DKIM-Signature:Content-Type:In-Reply-To:To:Cc:Subject:
+	 Date:X-Original-From:From:X-Lms-Return-Path:Content-Transfer-Encoding:
+	 Message-Id:Mime-Version:References;
+	bh=yWFz5Af29rE6A+9Zw0+nsVXCyPW+fxajWE0sZejt+4I=;
+	b=X6kolZh3G+BrDAVpmIxolUVLNiilcwLOllCgl6sUFhEEBOo9/PYaf2Vgy/4ORhcSPvfC
+	 lyiCy25plCm8imrodxT2KOylCpgUXXon+XCRDH5lAYyrJrGlw4B743BEPSwK3UIziMu8t
+	 j5IrpQ3CFsUzKfWyXbSKOLOI4+/eCiUG4vWCQ9c/opFlLfDYUGld/R5bgzZb0iuKX02si
+	 s9jvy0H3sdv67Ty+oGA52fUZZpXltPs2EXfqO4oUNIwf9MDmK3n5kixdU3sACGR3sMZv3
+	 9709zkj30ipDbA2qW3r/QabyI3eAPv4A63c7fieNeCwyBwb8qPYXjntz5RenkuP2j2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=FZTMulMw;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=FArg09Tj;
 	arc=none smtp.remote-ip=209.127.230.113
 Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 546F4606A333
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 03:24:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 546F4606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5927606A334
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 03:24:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5927606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=FZTMulMw
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=FArg09Tj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797909880; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1797909892; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=6xNY+TRAhvNKh5VMdvgRzu7FWoffviAdApzRN5jJtNg=;
- b=FZTMulMw1fhz3aXwBg/kXWPR9X67thaBUbeLe9QJjzcrECYi8nm5ZJ+528T2xhHXOk135a
- wrw0hd7Ztyy3RsbbGePXHOxZ9HNidbv5qMdfEieskAAbp5tWdmvf58EsTyj1rnZOYPT8Jr
- blg0goOt/VlHmFSHbxMhFpm5QSHd41xxd4HK6bWg2R3slBrq36+C1FyNb/VJROVan6XNZj
- uQ+PUjyS+C363sVxhUV9rXvTOB+SWcnWZuFginSDa+s4p3EEmJX/ZWxK/Zg3Qn/Flwixxd
- ErbzDUaKZN567CpSkDz3R3EIvgBiNu/9RmDr4kNdW0qrqfu0XS/gxCVKRwH8JA==
-To: "Theodore Ts'o" <tytso@mit.edu>, "Jan Kara" <jack@suse.cz>
-From: "Xing Ma" <maxing.lan@bytedance.com>
+ bh=yWFz5Af29rE6A+9Zw0+nsVXCyPW+fxajWE0sZejt+4I=;
+ b=FArg09TjKaEMjB17oYDLu1LDj4CDHLkupb+PEzhX004uAJLx0cTDDeuweadw1OrKJZqqgH
+ NJjpY9W100vKj+1cwFcxwuyOmOhGF+47DlJQQiz+bB+ZOThYL6hZBYE5XfS9Yk3LVHAUub
+ +3bTRiPDac0FqtLoDfN0OwktOanLfyhco1YfoQw39PuVA5iebi0MxEEjTgv6rv5z9/YlNR
+ Zu57e2YU6w6zLaOows+nQ9BLNv0YEm/6UJ+4ACFNLFWIBhvXjmgQkQ2diwhyXMCJ2AV6OP
+ u/YJCXbQpblKXO+4UzU6EO1fdw2eYvdwV3n/SpG7O/eqlvQRzL7DfkeSwQRzfw==
 Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <20261222112403.1344614-1-maxing.lan@bytedance.com>
+To: "Theodore Ts'o" <tytso@mit.edu>, "Jan Kara" <jack@suse.cz>
 Cc: "Zhang Yi" <yi.zhang@huawei.com>, 
 	"Baokun Li" <libaokun@linux.alibaba.com>, 
 	"Ojaswin Mujoo" <ojaswin@linux.ibm.com>, 
 	"Ritesh Harjani" <ritesh.list@gmail.com>, <linux-ext4@vger.kernel.org>, 
 	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: [PATCH 3/3] ext4: commit transaction on block-aligned O_SYNC ext4_zero_range()
+Date: Tue, 22 Dec 2026 11:24:06 +0800
+X-Original-From: Xing Ma <maxing.lan@bytedance.com>
+From: "Xing Ma" <maxing.lan@bytedance.com>
+X-Lms-Return-Path: <lba+26b29ed82+917a5d+vger.kernel.org+maxing.lan@bytedance.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261222112403.1344614-4-maxing.lan@bytedance.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,105 +67,167 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-In-Reply-To: <20261222112403.1344614-1-maxing.lan@bytedance.com>
-X-Lms-Return-Path: <lba+26b29ed76+7ee04f+vger.kernel.org+maxing.lan@bytedance.com>
-Subject: [PATCH 2/3] jbd2: return -EIO from jbd2_complete_transaction() on aborted journal
-Content-Transfer-Encoding: 7bit
-Date: Tue, 22 Dec 2026 11:24:05 +0800
-Message-Id: <20261222112403.1344614-3-maxing.lan@bytedance.com>
 References: <20261222112403.1344614-1-maxing.lan@bytedance.com>
-X-Original-From: Xing Ma <maxing.lan@bytedance.com>
 
-Commit d76a3a77113d ("ext4/jbd2: don't wait (forever) for stale tid
-caused by wraparound") introduced jbd2_complete_transaction() to
-replace direct jbd2_log_start_commit() / jbd2_log_wait_commit() pairs,
-returning 0 directly without calling jbd2_log_wait_commit() when tid is
-neither running nor committing.
+Commit c174e6d6979a ("ext4: fix transaction issues for ext4_fallocate
+and ext_zero_range") added an early return in ext4_zero_range() when
+neither end of the range has a partial block, because
+ext4_alloc_file_blocks() already updates i_size, i_disksize, and
+i_sync_tid.  While that change added jbd2_complete_transaction() for
+O_SYNC in ext4_fallocate() (later converted to ext4_fc_commit()), it
+omitted waiting for transaction commit on the aligned early-return path
+of ext4_zero_range().
 
-When a committing transaction fails with an I/O error,
-jbd2_journal_commit_transaction() calls jbd2_journal_abort() (setting
-JBD2_ABORT under write_lock(&journal->j_state_lock)) during phases 1-5
-before phase 7 acquires write_lock(&journal->j_state_lock) to advance
-j_commit_sequence and clear j_committing_transaction.  If a caller
-enters jbd2_complete_transaction() after phase 7 completes, tid is
-neither running nor committing, so it skips jbd2_log_wait_commit() and
-returns 0 instead of -EIO despite the aborted journal.
+As a result, on journaled ext4 filesystems, block-aligned
+FALLOC_FL_ZERO_RANGE and FALLOC_FL_WRITE_ZEROES calls on synchronous
+files return success while extent conversions and i_size updates remain
+uncommitted in the journal, and direct zeroout writes on external
+journals lack a data-device flush barrier.
 
-When tid matches neither j_running_transaction nor
-j_committing_transaction, check is_journal_aborted(journal) while still
-holding read_lock(&journal->j_state_lock) and return -EIO if the
-journal has aborted.  Because jbd2_journal_abort() sets JBD2_ABORT
-under write_lock(&journal->j_state_lock) before phase 7 clears
-j_committing_transaction under the same lock, callers observe either
-j_committing_transaction->t_tid == tid (and wait for phase 7 cleanup in
-jbd2_log_wait_commit(), which returns -EIO) or JBD2_ABORT here.
-Keeping the running and committing paths unchanged preserves the
-existing completion-wait semantics for in-flight transactions even
-after an abort.
+Record EXT4_I(inode)->i_sync_tid in ext4_zero_range() under
+inode_lock() and filemap_invalidate_lock() when ret == 0 and O_SYNC
+(which includes O_DSYNC) or IS_SYNC(inode) is set on a journaled
+filesystem, then wait for completion in ext4_fallocate() after
+releasing both locks (matching ext4_sync_file()'s unlocked commit
+context).  Check jbd2_trans_will_send_data_barrier(journal, sync_tid)
+when JBD2_BARRIER is set before calling
+jbd2_complete_transaction(journal, sync_tid), and issue
+blkdev_issue_flush(inode->i_sb->s_bdev) if needs_barrier is set and the
+commit succeeded (skipping the device flush when commit already failed
+with an error).  This avoids an extra flush in the common
+internal-journal running-transaction case while ensuring direct
+data-device writes (ext4_iomap_sync_zeroed_eof(),
+ext4_split_extent_zeroout(), and FALLOC_FL_WRITE_ZEROES) are flushed on
+external journals before fallocate() returns.
 
-Note that this returns -EIO reflecting the aborted journal state even
-when an earlier tid had already completed prior to a subsequent journal
-abort, matching jbd2_log_wait_commit() and jbd2_fc_begin_commit().  All
-current callers (ext4_fc_commit(), jbd2_fc_end_commit_fallback(), and
-ocfs2_sync_file()) propagate negative errors to their callers;
-jbd2_transaction_committed() is left unchanged as a boolean predicate
-for ext4_inode_datasync_dirty().
+Use jbd2_complete_transaction() rather than ext4_fc_commit(): in
+addition to matching the full-commit semantics of the unaligned
+ext4_zero_range() path, ext4_fc_commit() can currently return 0
+(EXT4_FC_STATUS_SKIPPED) if a concurrent fast commit advances
+s_fc_subtid while this inode's update is still in FC_Q_STAGING (or
+after a concurrent aborted full commit advances j_commit_sequence),
+which would also invalidate jbd2_trans_will_send_data_barrier().
+Aborted journals return -EIO via the preceding
+jbd2_complete_transaction() fix.
 
-Verified in KVM (CONFIG_PROVE_LOCKING=y) by invoking
-jbd2_complete_transaction() with a finished tid: on a healthy journal
-both unpatched and patched kernels return 0, whereas on an aborted
-journal the unpatched kernel returns 0 and the patched kernel returns
--EIO.
+Note for stable backports: external-journal data-device flushing via
+jbd2_trans_will_send_data_barrier() relies on commit aac45075f6d7
+("jbd2: add a missing data flush during file and fs synchronization"),
+commit b8e62a68c59f ("jbd2: check return value of blkdev_issue_flush()
+when committing"), and (for journal_async_commit) commit 9e3cb03d3933
+("jbd2: check return value of blkdev_issue_flush() for async commits").
+Pre-existing nojournal O_SYNC durability across ext4_fallocate()
+(matching ext4_do_fallocate()), unaligned external-journal
+direct-zeroout flushing, and mid-block old-EOF writeback under
+nobuffered_iomap (shared with ext4_do_fallocate(), including
+data=ordered with data_err=ignore) are outside the scope of this
+change.
 
-Fixes: d76a3a77113d ("ext4/jbd2: don't wait (forever) for stale tid caused by wraparound")
+Verified in KVM (CONFIG_PROVE_LOCKING=y, 0 lockdep warnings):
+- On scsi_debug (lbpws=1, write-back cache) with an external journal
+  and block:block_rq_issue tracing during aligned O_SYNC
+  FALLOC_FL_WRITE_ZEROES on an existing written 8192B file: unpatched
+  issues WZS on the data device with no data-device flush and no
+  journal commit; patched issues WZS on the data device, then FF
+  (FLUSH) on the data device (via jbd2_trans_will_send_data_barrier()
+  setting t_need_data_flush on the running transaction), then journal
+  metadata/commit writes and flushes on the external journal before
+  fallocate() returns.  When sync_tid has already passed
+  T_COMMIT_DFLUSH, the post-commit blkdev_issue_flush() fallback
+  ensures the data device is flushed before fallocate() returns.
+- With dm-flakey drop_writes enabled after fallocate() returns,
+  followed by unmount, reload without drop_writes, and remount (testing
+  post-return metadata commit persistence across simulated crash),
+  across data=ordered (^fast_commit and +fast_commit), data=journal,
+  and external-journal data=ordered mounts:
+  - In-place aligned O_SYNC ZERO_RANGE (0..8192 on an 8192B file):
+    unpatched reverts all 8192 bytes; patched preserves st_size=8192
+    and 8192 zeroed bytes.
+  - EOF-extending aligned O_SYNC ZERO_RANGE (0..16384 on an 8192B file,
+    isolated mount): unpatched reverts st_size to 8192 with 8192 old
+    non-zero bytes; patched preserves st_size=16384 and 16384 zero
+    bytes.
+  - KEEP_SIZE aligned O_SYNC ZERO_RANGE (0..16384 on an 8192B file):
+    patched preserves st_size=8192, 8192 zeroed bytes within EOF, and
+    the 8192..16384 FIEMAP_EXTENT_UNWRITTEN extent beyond EOF (verified
+    via FS_IOC_FIEMAP).
+  - O_DSYNC, IS_SYNC (chattr +S), unaligned, and partial-block cases
+    all pass byte-level readback and e2fsck -fn clean after remount.
+- With dm-flakey error_writes enabled before block-aligned O_SYNC
+  ZERO_RANGE, unpatched returns 0 whereas patched returns -EIO across
+  both ^fast_commit and +fast_commit mounts.
+
+Fixes: c174e6d6979a ("ext4: fix transaction issues for ext4_fallocate and ext_zero_range")
 Cc: stable@vger.kernel.org
 Signed-off-by: Xing Ma <maxing.lan@bytedance.com>
 ---
- fs/jbd2/journal.c | 21 ++++++++++-----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+ fs/ext4/extents.c | 25 ++++++++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
-index eb8e944f1f9e..d323b52fed33 100644
---- a/fs/jbd2/journal.c
-+++ b/fs/jbd2/journal.c
-@@ -793,16 +793,13 @@ int jbd2_transaction_committed(journal_t *journal, tid_t tid)
- EXPORT_SYMBOL(jbd2_transaction_committed);
+diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+index 4a4c95602b6b..de3c647c700a 100644
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -4840,7 +4840,8 @@ static int ext4_collapse_range(struct file *file, loff_t offset, loff_t len);
+ static int ext4_insert_range(struct file *file, loff_t offset, loff_t len);
  
- /*
-- * When this function returns the transaction corresponding to tid
-- * will be completed.  If the transaction has currently running, start
-- * committing that transaction before waiting for it to complete.  If
-- * the transaction id is stale, it is by definition already completed,
-- * so just return SUCCESS.
-+ * Wait for the transaction corresponding to tid to complete.  If the
-+ * transaction is currently running, start committing it before waiting.
-+ * If tid is neither running nor committing, return -EIO if the journal
-+ * has aborted (matching jbd2_log_wait_commit()), otherwise return 0.
-  */
- int jbd2_complete_transaction(journal_t *journal, tid_t tid)
+ static long ext4_zero_range(struct file *file, loff_t offset,
+-			    loff_t len, int mode)
++			    loff_t len, int mode, tid_t *sync_tid,
++			    bool *need_sync)
  {
--	int	need_to_wait = 1;
--
- 	read_lock(&journal->j_state_lock);
- 	if (journal->j_running_transaction &&
- 	    journal->j_running_transaction->t_tid == tid) {
-@@ -813,11 +810,13 @@ int jbd2_complete_transaction(journal_t *journal, tid_t tid)
- 			goto wait_commit;
- 		}
- 	} else if (!(journal->j_committing_transaction &&
--		     journal->j_committing_transaction->t_tid == tid))
--		need_to_wait = 0;
-+		     journal->j_committing_transaction->t_tid == tid)) {
-+		int ret = is_journal_aborted(journal) ? -EIO : 0;
-+
-+		read_unlock(&journal->j_state_lock);
-+		return ret;
+ 	struct inode *inode = file_inode(file);
+ 	handle_t *handle = NULL;
+@@ -4931,8 +4932,14 @@ static long ext4_zero_range(struct file *file, loff_t offset,
+ 	}
+ 
+ 	/* Finish zeroing out if it doesn't contain partial block */
+-	if (IS_ALIGNED(offset | end, blocksize))
++	if (IS_ALIGNED(offset | end, blocksize)) {
++		if (!ret && ((file->f_flags & O_SYNC) || IS_SYNC(inode)) &&
++		    EXT4_JOURNAL(inode)) {
++			*sync_tid = EXT4_I(inode)->i_sync_tid;
++			*need_sync = true;
++		}
+ 		return ret;
 +	}
- 	read_unlock(&journal->j_state_lock);
--	if (!need_to_wait)
--		return 0;
- wait_commit:
- 	return jbd2_log_wait_commit(journal, tid);
+ 
+ 	/*
+ 	 * In FALLOC_FL_WRITE_ZEROES mode, edges that have been partially
+@@ -5035,6 +5042,8 @@ long ext4_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
+ {
+ 	struct inode *inode = file_inode(file);
+ 	struct address_space *mapping = file->f_mapping;
++	bool need_sync = false;
++	tid_t sync_tid = 0;
+ 	int ret;
+ 
+ 	/*
+@@ -5100,7 +5109,8 @@ long ext4_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
+ 		break;
+ 	case FALLOC_FL_ZERO_RANGE:
+ 	case FALLOC_FL_WRITE_ZEROES:
+-		ret = ext4_zero_range(file, offset, len, mode);
++		ret = ext4_zero_range(file, offset, len, mode,
++				      &sync_tid, &need_sync);
+ 		break;
+ 	default:
+ 		ret = -EOPNOTSUPP;
+@@ -5110,6 +5120,15 @@ long ext4_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
+ 	filemap_invalidate_unlock(mapping);
+ out_inode_lock:
+ 	inode_unlock(inode);
++	if (!ret && need_sync) {
++		journal_t *journal = EXT4_JOURNAL(inode);
++		bool needs_barrier = (journal->j_flags & JBD2_BARRIER) &&
++			!jbd2_trans_will_send_data_barrier(journal, sync_tid);
++
++		ret = jbd2_complete_transaction(journal, sync_tid);
++		if (!ret && needs_barrier)
++			ret = blkdev_issue_flush(inode->i_sb->s_bdev);
++	}
+ 	return ret;
  }
+ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_fallocate);
 -- 
 2.39.5
