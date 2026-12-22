@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797909220;
-	b=k2NLFIA8dc6clUtcaiYizWGN+Jr+WDjyafONs0J77l5kBqAFmruu8TCexAELFLOWs5X1
-	 ICnkVUlEiyKzq/EyZQXe+PBZ9sptpX4GikD2unjFVpApZ5U3b3Z38LKHNnOa+0Dc9uknm
-	 RqYsDT//FfJMoBa9lsVVayxwYZDKO+n3vfmqcG+WOOPJSEfVQFZuABCzRfEo+tiWkVfIc
-	 9buu7H+qBM/SJHZv3dpzzVNPxEXQkBUw2cNpTgCPAbcMd3TsaEFik5nl+3jUioq5Dq/EA
-	 vLtvCRD9ltDu0cujMsai5UFCKByxt1mzsc3aX1tOylt+CBTkENjwozQ9fhhzCdm+pRg==
+	t=1797909240;
+	b=Ap1My6w/4sHSjTZv00m1MMy0p+0L2NvyDaDU1ZUtwWC4ktcJCo7gLg6buQlf28yUsv1t
+	 zskcFfyTUNpT4knL/2Na7UIbIUYVmO4gXLzQ/JqQIFKjLIqPBr3bvOr1iT75rOBEZ3mow
+	 R2oHFrpETjbBA9KBoVsAJH5/qYx0JQABdkcaAB81wQDFz3WqDdQDTdImVBqlQyOvZKVY8
+	 dXUH5XEg4XW5OY+CT/1oP1UHwK7VHyeYUQJbkb9PHe3oResBuHFIZBmlN5fydzi0LJJHv
+	 8lcOmLmieoERWNPNvEuNJiZWAPJkwHB0o5lawkyboKzB5bK+R6yr7BCkkBheNZBE3bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797909220;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909240;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oEI3HrQdBMqB0ZnO0ZvBJ+XfRbvDIc9yDDUJ+8SZ+fs=;
-	b=On8cutwxKq2g9SGjjT+0T7Rq1X7ziIRCgiMImOWzUJsFx2htoTBgfDipcVWeIyO1GZO1
-	 57jkq1wQzvYaJJMnyeb5wPlpVAPCZtcD1r+RZSOXuDUkxuJ7PlXmzw8wk7sGXE4wVMyfG
-	 r9Tz7rhPm4pDwSzzWMb3128pXrtPtwiZuIxkwS2GODnjeSOZdMSvfZTOxuy858C9p17Iv
-	 CTw5VMdsuCn6MBbFBoyDrmT9mqmHxy3spnrZxOAsBBoq7Fa2uonRP8hGkK4zOnr2kcwPf
-	 XTBrOZFpweDXiyB9kZcGM8rOQ7ZdcvZ/Gf5+tkL77S2Ip82QhyLd97IDkmsJU5QiPJQ==
+	bh=N+iZmFLnS4aAfkl87uG/A21LnM22f9MlFb5csFC/QmM=;
+	b=h/edPPRZ3Kfqrr8GcrxeixFKtPg9PDD3Ofe3AAGBChlJ/zaoW4JCtM3e2HTId2TmsnqT
+	 eLDDCGx9q1h69BuuQx4wbX4bzBEmNo60j+7QqMy/yVaaqNIgbIFxIlA05DJvTEOP8vQmc
+	 +65FXcSiH0ohv56ZQX4uqXr7rM7lza5/OtxL/6erwjUSxCejLoBbqMJZfCv4wiHKMFzO/
+	 WIz2U+j2bo89NRCNBqa6BUJupFefu8V2IA7gZTlxaMRs/ylQTZIV/xB+Cbvn43YptW4c0
+	 2+TALwHqmHHfO1/gGCruFLh8rmM1+r3hVDLYUQxZtfAu/Tj2YRdWAwyExWaZYc2u/UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hetKJ0sl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LN8Ht5Vq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB222606A336;
-	Tue, 22 Dec 2026 03:13:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C3AF606A31A;
+	Tue, 22 Dec 2026 03:14:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hetKJ0sl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A1781F000DA;
-	Tue, 22 Dec 2026 03:13:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LN8Ht5Vq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4A1C1F000D9;
+	Tue, 22 Dec 2026 03:13:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797909219;
-	bh=oEI3HrQdBMqB0ZnO0ZvBJ+XfRbvDIc9yDDUJ+8SZ+fs=;
+	s=k20260515; t=1797909240;
+	bh=N+iZmFLnS4aAfkl87uG/A21LnM22f9MlFb5csFC/QmM=;
 	h=From:To:Cc:Subject:Date;
-	b=hetKJ0slGGMvtDD79sNjThZ5aubyQRbPE4LWI16EmZF4fJt2GLzfkWw7oax6yQ59u
-	 M/FtKqbWkFjPr/zs8nNBntfYVb5OuNutLWog7T4oHKDiMocbuiOqM34rqr7JxxdYVX
-	 6NPmRk422RsI1GzQfojY80iqRCjNtwxlhybJbJh3gKSdF7CbKByjCb1z0ZEkYFqI6o
-	 xCqotH+V50wRXw+vMpSiJLdfwzmhOEw2C7Qkxzkp7VOa/V5u8DELxHoBVgbMWZQARJ
-	 UI1De2qw2cmVk+6lyMCZmowR8apH6/gH3obzhqDCBzmMkns3WhE22aBODN3QH4FDlM
-	 FXEvXYQAsVENQ==
+	b=LN8Ht5Vq3FNLUQyIP65hVr1XoNx2R/cSVMxG82diVM9Zllfv5MK42sFxg11i8MlzV
+	 2ZPsTlb9iFXVeJB94OAPCJfxewdNlBqZuJ35zQj/blYy0pQ4yheEXctL3tyosm4va7
+	 dr5/w7gwHFQTjhykM7nz7wdo9BDYJqsKFugGYib+Y9uBJbRVfIIe/c20PNAbKoUaGu
+	 RjdoZmL6MAlSD8IfLAtwty/luXIuiiVTIMzDtN6yVIvN+8McaX0XvHr3t8LuSeQpZY
+	 r7I/2C5mWR/o07vcRcV3RDHD9lAljpoQJFZPzwV1JJfz1ODvgN5W9dwlBU4/sPU/0t
+	 nsFDLjWrr8WDA==
 From: Eric Biggers <ebiggers@kernel.org>
 To: stable@vger.kernel.org
 Cc: fsverity@lists.linux.dev,
 	Eric Biggers <ebiggers@kernel.org>,
 	Christoph Hellwig <hch@lst.de>,
 	Andrey Albershteyn <aalbersh@kernel.org>
-Subject: [PATCH 6.18] fsverity: Hold inode lock while building the Merkle tree
-Date: Mon, 21 Dec 2026 19:13:09 -0800
-Message-ID: <20261222031309.154706-1-ebiggers@kernel.org>
+Subject: [PATCH 6.12] fsverity: Hold inode lock while building the Merkle tree
+Date: Mon, 21 Dec 2026 19:13:46 -0800
+Message-ID: <20261222031346.154971-1-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -110,7 +110,7 @@ Cc: stable@vger.kernel.org
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Reviewed-by: Andrey Albershteyn <aalbersh@kernel.org>
 Link: https://patch.msgid.link/20261209231745.53819-1-ebiggers@kernel.org
-[Backport-notes: adapted to 6.18 not having commit f77f281b6118
+[Backport-notes: adapted to 6.12 not having commit f77f281b6118
  ("fsverity: use a hashtable to find the fsverity_info").]
 Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
@@ -120,7 +120,7 @@ Signed-off-by: Eric Biggers <ebiggers@kernel.org>
  3 files changed, 61 insertions(+), 39 deletions(-)
 
 diff --git a/Documentation/filesystems/fsverity.rst b/Documentation/filesystems/fsverity.rst
-index fd17bbf5795c9..94af323884050 100644
+index f879e052d4ecc..705c35719b8e9 100644
 --- a/Documentation/filesystems/fsverity.rst
 +++ b/Documentation/filesystems/fsverity.rst
 @@ -153,7 +153,12 @@ FS_IOC_ENABLE_VERITY causes the filesystem to build a Merkle tree for
@@ -146,7 +146,7 @@ index fd17bbf5795c9..94af323884050 100644
  - ``EFAULT``: the caller provided inaccessible memory
  - ``EFBIG``: the file is too large to enable verity on
 diff --git a/fs/verity/enable.c b/fs/verity/enable.c
-index 05fbcae57e5db..527b18121a8cd 100644
+index 197564ecd3ef6..6c53b3c17ed02 100644
 --- a/fs/verity/enable.c
 +++ b/fs/verity/enable.c
 @@ -11,6 +11,7 @@
@@ -157,7 +157,7 @@ index 05fbcae57e5db..527b18121a8cd 100644
  
  struct block_buffer {
  	u32 filled;
-@@ -26,8 +27,8 @@ static int hash_one_block(const struct merkle_tree_params *params,
+@@ -28,8 +29,8 @@ static int hash_one_block(struct inode *inode,
  
  	/*
  	 * Safety check to prevent a buffer overflow in case of a filesystem bug
@@ -168,7 +168,7 @@ index 05fbcae57e5db..527b18121a8cd 100644
  	 */
  	if (WARN_ON_ONCE(next->is_root_hash && next->filled != 0))
  		return -EINVAL;
-@@ -56,6 +57,30 @@ static int write_merkle_tree_block(struct inode *inode, const u8 *buf,
+@@ -61,6 +62,30 @@ static int write_merkle_tree_block(struct inode *inode, const u8 *buf,
  	return err;
  }
  
@@ -199,7 +199,7 @@ index 05fbcae57e5db..527b18121a8cd 100644
  /*
   * Build the Merkle tree for the given file using the given parameters, and
   * return the root hash in @root_hash.
-@@ -105,12 +130,11 @@ static int build_merkle_tree(struct file *filp,
+@@ -110,12 +135,11 @@ static int build_merkle_tree(struct file *filp,
  	/* Hash each data block, also hashing the tree blocks as they fill up */
  	for (offset = 0; offset < data_size; offset += params->block_size) {
  		ssize_t bytes_read;
@@ -214,7 +214,7 @@ index 05fbcae57e5db..527b18121a8cd 100644
  		if (bytes_read < 0) {
  			err = bytes_read;
  			fsverity_err(inode, "Error %d reading file data", err);
-@@ -223,27 +247,25 @@ static int enable_verity(struct file *filp,
+@@ -228,27 +252,25 @@ static int enable_verity(struct file *filp,
  		goto out;
  
  	/*
@@ -257,7 +257,7 @@ index 05fbcae57e5db..527b18121a8cd 100644
  	BUILD_BUG_ON(sizeof(desc->root_hash) < FS_VERITY_MAX_DIGEST_SIZE);
  	err = build_merkle_tree(filp, &params, desc->root_hash);
  	if (err) {
-@@ -264,13 +286,8 @@ static int enable_verity(struct file *filp,
+@@ -269,13 +291,8 @@ static int enable_verity(struct file *filp,
  		goto rollback;
  	}
  
@@ -272,8 +272,8 @@ index 05fbcae57e5db..527b18121a8cd 100644
  	if (err) {
  		fsverity_err(inode, "%ps() failed with err %d",
  			     vops->end_enable_verity, err);
-@@ -287,7 +304,9 @@ static int enable_verity(struct file *filp,
- 		 * just after the filesystem has successfully enabled verity.
+@@ -292,7 +309,9 @@ static int enable_verity(struct file *filp,
+ 		 * after the filesystem has successfully enabled verity.
  		 */
  		fsverity_set_info(inode, vi);
 -
@@ -283,7 +283,7 @@ index 05fbcae57e5db..527b18121a8cd 100644
  		/*
  		 * Now that verity is enabled, report the signature (if any) to
  		 * LSMs.  We tolerate that a process racing with this ioctl can
-@@ -302,8 +321,8 @@ static int enable_verity(struct file *filp,
+@@ -307,8 +326,8 @@ static int enable_verity(struct file *filp,
  	return err;
  
  rollback:
@@ -293,7 +293,7 @@ index 05fbcae57e5db..527b18121a8cd 100644
  	inode_unlock(inode);
  	goto out;
  }
-@@ -354,8 +373,8 @@ int fsverity_ioctl_enable(struct file *filp, const void __user *uarg)
+@@ -359,8 +378,8 @@ int fsverity_ioctl_enable(struct file *filp, const void __user *uarg)
  	if (err)
  		return err;
  	/*
@@ -305,10 +305,10 @@ index 05fbcae57e5db..527b18121a8cd 100644
  	 */
  	if (!(filp->f_mode & FMODE_READ))
 diff --git a/include/linux/fsverity.h b/include/linux/fsverity.h
-index 86fb1708676ba..fc38da60f2d91 100644
+index 139a6f5c62171..54f16aae44356 100644
 --- a/include/linux/fsverity.h
 +++ b/include/linux/fsverity.h
-@@ -43,8 +43,7 @@ struct fsverity_operations {
+@@ -35,8 +35,7 @@ struct fsverity_operations {
  	 * @filp: a readonly file descriptor for the file
  	 *
  	 * The filesystem must do any needed filesystem-specific preparations
@@ -318,7 +318,7 @@ index 86fb1708676ba..fc38da60f2d91 100644
  	 *
  	 * i_rwsem is held for write.
  	 *
-@@ -67,8 +66,8 @@ struct fsverity_operations {
+@@ -59,8 +58,8 @@ struct fsverity_operations {
  	 * inode, e.g. setting a bit in the on-disk inode.  The filesystem is
  	 * also responsible for setting the S_VERITY flag in the VFS inode.
  	 *
@@ -329,7 +329,7 @@ index 86fb1708676ba..fc38da60f2d91 100644
  	 *
  	 * Return: 0 on success, -errno on failure
  	 */
-@@ -122,7 +121,7 @@ struct fsverity_operations {
+@@ -114,7 +113,7 @@ struct fsverity_operations {
  	 * @size: the Merkle tree block size (in bytes)
  	 *
  	 * This is only called between ->begin_enable_verity() and
@@ -339,7 +339,7 @@ index 86fb1708676ba..fc38da60f2d91 100644
  	 * Return: 0 on success, -errno on failure
  	 */
 
-base-commit: faea3d7bf80f735e5d82e7aff9702cf9001fdb07
+base-commit: 013075f5de70b3c9e3d12bd3fd15e18faad91552
 -- 
 2.56.1
 
