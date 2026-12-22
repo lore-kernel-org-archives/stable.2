@@ -1,69 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874012;
-	b=jGyrbEc9uE97k/k/KyCeri0uHcQ0+duHcEL9HBBVxiBn+dOrqihRN8fUzgq83QvV71Ns
-	 XJyzGkn4k2V7DB80z+69dLAuFen6I3YpK1lQxd938VIT9ONb9VvZDMz7s7wPRcw0B6mlj
-	 /E4tvLHGks3RhKGV3mp3jJufnVUwqhbfesLB0Ho/Lboi+XoXjcmuAgCu83B+x3q1sgBmL
-	 gGXTIP7rhJmH82ltctol/Aaxn6gvc1z9g3ll73FXMhpDZLZxF+zar+ZPJkoif9mbSasWx
-	 rs1VnG8/2f6AxCW0XMAg+c5EUXssNu0H/rLztk5rIw/1ZIEMmETc6BaA6uMOIBW9qpw==
+	t=1797874013;
+	b=un8fe5pIRmPFbk6IK43keol82IelVPykwIQuQZEEW7d3ll8aAqd0l5DSoM7cbGOguumv
+	 mpZ97A7iOA484d9HxYgp8tvbail+fwcGjcYqB5Zz9s/9UKgzbi936lNziDlorxrGEbcdH
+	 7npXEixeY8lknACfK1ICAc58R36wPO8fl5027opBXcEO/Gr2VxDlHYUCztgLVyY6XhLtO
+	 lHL1610sP9+Di7Hk6oCMK8KJfGCJfcg7rQI6SEBsrPNk0g+jcme5e9b7nZPG5IdMbaoMC
+	 i5nRPQYsD+5rPLnlmEbVIDNeRz1EjZBv00NjJ2pQtFO+dgmOd68yQdBPFf9Thg7wdAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874012;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=v4CjM1PcEFKWF/oYgfmHRad895bf3Koa54AwjeEA4vc=;
-	b=2IJfLIyxlgqhNmQClo9V2/2gdalsDPO5ciEKRmP8cKZDxfmvbDExCd+L44RfV+Fe+jKp
-	 B7fBD/sKM5/SWp6pjTniotUC75MWk/C+lprTEhYIxY8gDbidSUY7K16H7Xmt/jJcRFPd7
-	 Ri262qdB7wvOc5zHpCwTNumpoHWuxLTNIhDU9zMcKkrUN9EK/Tph+fDRhf+K6alQvTG7i
-	 jj/0q3x/n1ng99M2BLIc+sYLmoewQrGTNQQmXA3iWy1L22VYh9WDMd0FrKpzfuprvKl5P
-	 icd83ScX0dM9b+nDs4pkeG1alFqoWlXVdF/JEbh1PMYYMZTQ9jdnxlxrIYHR82WVEhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874013;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=8/bxVpJXHpzOlKAcq4LmqAMiwdh1IRfThN77iszeTA8=;
+	b=pwgzOD1ytjZN0ZSQ3p4iGpeQuX4WExUlpzFB/3UaexKmxffl2j2CmWImy58jAmaVNkx0
+	 nhBPnXGH/0ZdGkrbZ6Ubfpgy547jVzTiSFnJZVDqeMZkXpcmBbS983fconzK8Bc/U4Rdr
+	 z+SqgjYtrRFTHqhqq5KlDXiK5QDGnrfzC6H6P9vMCvqGuj6YLedxZ0j9Etmd4So9ycwDt
+	 fCdePG7AprsieA89N5nLR/wGHgBwdykKOfqt1hHsF6aQ+b6m8v/LWe2zrmMhT7PBYfgEe
+	 BiJH3D+Sy1WqP0ugYryIU94J6YuSSBO61kFhd6b0s+B2nmQfrr2aBvtNsgLfF1Q37Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q99LIcPL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=AVBaKNkN;
+	arc=none smtp.remote-ip=74.125.82.226
+Received: from mail-dy1-f226.google.com (mail-dy1-f226.google.com [74.125.82.226])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F65360D70F2;
-	Mon, 21 Dec 2026 17:26:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA40D608DA99
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 17:26:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA40D608DA99
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q99LIcPL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73E3D1F000DB;
-	Mon, 21 Dec 2026 17:26:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874012;
-	bh=v4CjM1PcEFKWF/oYgfmHRad895bf3Koa54AwjeEA4vc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q99LIcPLY7aXIPi3FsBuHUoub69LJJ7vSJlOOPXMrLxV3qmuL1lCiIzd3G0jFgrWW
-	 dZf/d0++8jKODcGqmAslg0OfBV6fP9tbcwpK+LNXUgeMLQWf8Wm1Ncre7Nq+UrG4jK
-	 NACh0Dx/qsoNKf/gF4CfswDescH1oVFoAjgyCv5b8rkJGCJ3p9gbyyDG9a2agHYYJN
-	 8FtOg6Oyq8eRs696dk1gByAoMUn1Izt14sAUsDM/p9gh0I3HHyrtm4JH7NRGfcR/6G
-	 PTuSQ436i/4gbrDwvnNwddMZjYX5jBOn62xXX67yRkDsH5TAraVXPXk3d2AZ9UAVNr
-	 Ob1iQJph+onKw==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=AVBaKNkN
+Received: by mail-dy1-f226.google.com with SMTP id 5a478bee46e88-38ab8092b33so2230540eec.1
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 09:26:51 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797874011; x=1798478811;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8/bxVpJXHpzOlKAcq4LmqAMiwdh1IRfThN77iszeTA8=;
+        b=rR7G1cnnMixcfMNoheF9osLUXjnPQYTt3CqJv6QIYcem+sjllN+eAmvoFTy0KlzsPx
+         pK5vJpdg5zX9AJfcQy5JFTXFGB3UL1TY8yyiyWRLI3SAI4btzxuRohaw6j6Z64OZVNBX
+         rPgaQrn7bVUJviaFZBHq/Il9KUUpaq6gzVml0zOSWoT57qfXedYemDdVdNGZPonsVZep
+         ZM8kVUla3iRwqT8jzy5X5Myty77i32lcGV52Rik9QYKvM4Dpuunig5evZc/H/Lc6WrU2
+         zwZ8qu1BVkbWdxQQfUCvFeNU4pqTfcPCZi11Rgd2xAzCLcxQVn5kgkT0o9H4J/N8gsp4
+         CptA==
+X-Forwarded-Encrypted: i=1; AL+hErFdUXXDn9n9GzzYoANo9eP8P1ltDfpYDkgTz6i+0FEpGX1lR2TXywbpNTXVrZrAB0qU8Y4uYYI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGh1jbOIxl2abBvRbcw5ralMORmADh4xIlI0YuwHih09sCiMNMa
+	uE3xRhGkeMiIVV4NPz5yHu34DQFHsrYM7hZLtzVihZF80MkcXZzyFeFr6aCjhUh0gV8sy6/kWJI
+	LPYDnE8VS/uVIzC+wXf9sWK3zFR3721rY4oEXJpQxCaxrQIbXxGd/W3yVO3hDJlQqMSWALN0o4o
+	S48NICriAYhN4NWf/MOw5R6hc67klpzsdVy3JRgrVYLZ9JhEBcQt2x1aWFRt3gQs0rcXv5gawTm
+	KVjER3RPGK+hQ==
+X-Gm-Gg: AZFdTZfm9YpjJR8jaZmnl6jrlQXbSjo70Qqw30YhLxNcGbv1eU0hi9GfsJI+ybdvdV+
+	ncLPMr6ZzVKDSFSiOWro7jPHD+RkMPXNON4xpx6IoKzRrBBVr7Wsb9XlLVYKMPnnw3zGfCoIIWw
+	uD9sXyLOCYlo/S0ZWpef/DNcBEpWthbb7Inpcu6CZlgXRGGdPO991r7o+XSSvLB4h4sQ3E9X8yA
+	E9afGClzKLtpHFzzO/n7Gbc62rHmHrJaXue3ZA56MxDSrUUfkTvUApVaZBkiNrXQMLl86XKBSA0
+	p/YFFA3WODA1uRieD0eBV7A8QQKwFlqNGlsqRJDQkDlPNZht3QWt9c6/pKsHyy9jKgF6c80kAWO
+	WDPtGYWFdVTzniUO8YZHv8oNmRoXZd+nUXGztz8UylVHaURO/RJ8Hpv3jDi2PfrbnN+rCk2YqiW
+	5nhim0LY802F9dmX5pNNiLHH2ovXiFfkNmmbYhAFMKHFFmdOdlxA0=
+X-Received: by 2002:a05:7300:3249:b0:387:4916:5f2c with SMTP id 5a478bee46e88-38a9cff9f13mr11175495eec.31.1797874010765;
+        Mon, 21 Dec 2026 09:26:50 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38a9a101069sm379447eec.9.2026.12.21.09.26.50
+        for <stable@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 21 Dec 2026 09:26:50 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-383ec96a7deso7580682eec.1
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 09:26:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797874009; x=1798478809; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8/bxVpJXHpzOlKAcq4LmqAMiwdh1IRfThN77iszeTA8=;
+        b=AVBaKNkNNRC3W9g7/+1YaauZW+gA7b4x0gvaODRs1D7tBNX+aFmWcajfFJpC6R7rmQ
+         hOgpXwW1Y3UOr+M2bjnT9sis6E5mnaCaQ1WKoRVGRDDEGQKAbSIdnJYSFrNm/+IVPpu5
+         QjJTfm01vxq5HLfg+JJ8oQPmZw71sda7K+0Rs=
+X-Forwarded-Encrypted: i=1; AL+hErGFC/R8uBP0HwavWO0y6uIL5d4UaAwUdCL5guwfV9nzSkiabxfjAqi4eJGhpfRA0N7YpySHtZ4=@vger.kernel.org
+X-Received: by 2002:a05:7023:e61:20b0:179:a1d0:be39 with SMTP id a92af1059eb24-1c1c3fba0abmr6524866c88.29.1797874008994;
+        Mon, 21 Dec 2026 09:26:48 -0800 (PST)
+X-Received: by 2002:a05:7023:e61:20b0:179:a1d0:be39 with SMTP id a92af1059eb24-1c1c3fba0abmr6524805c88.29.1797874008311;
+        Mon, 21 Dec 2026 09:26:48 -0800 (PST)
+Received: from dhcp-10-123-20-109.dhcp.broadcom.net ([192.19.234.250])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm15997222c88.2.2026.12.21.09.26.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 09:26:47 -0800 (PST)
+From: Sweeti Vandure <sweeti.vandure@broadcom.com>
+To: linux-scsi@vger.kernel.org,
+	"Martin K . Petersen" <mkp@kernel.org>
+Cc: Shivasharan S <shivasharan.srikanteshwara@broadcom.com>,
+	Chandrakanth patil <chandrakanth.patil@broadcom.com>,
+	Sathya Prakash Veerichetty <sathya.prakash@broadcom.com>,
 	stable@vger.kernel.org
-Cc: Brian Norris <briannorris@chromium.org>,
-	Johannes Berg <johannes.berg@intel.com>,
-	Sasha Levin <sashal@kernel.org>,
-	amitkarwar@gmail.com,
-	ganapathi017@gmail.com,
-	sharvari.harisangam@nxp.com,
-	huxinming820@gmail.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mwifiex: Reattach interfaces on suspend failure
-Date: Mon, 21 Dec 2026 11:55:46 -0500
-Message-ID: <20261221171316.1184659-431-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+Subject: [PATCH 08/12] scsi: megaraid_sas: fix debugfs/DMA-teardown ordering use-after-free in detach
+Date: Tue, 22 Dec 2026 07:04:56 +0530
+Message-ID: <20261222013500.1464892-9-sweeti.vandure@broadcom.com>
+X-Mailer: git-send-email 2.52.1
+In-Reply-To: <20261222013500.1464892-1-sweeti.vandure@broadcom.com>
+References: <20261222013500.1464892-1-sweeti.vandure@broadcom.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,195 +115,51 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-From: Brian Norris <briannorris@chromium.org>
+The debugfs raidmap file is removed after the memory it exposes is
+freed, so a concurrent read in that window can access freed memory.
 
-[ Upstream commit 2cee035644d18a58816c0920b9ade98ea0ec69e2 ]
+Remove the debugfs file before freeing that memory.
 
-If our .suspend() fails, we forget to unwind the early steps -- namely,
-re-attaching our network interfaces. This commonly occurs if, for
-example, we fail to program WoWLAN patterns to the device. Without this,
-the interface won't work again.
-
-Tested on a Rockchip RK3399 Gru/Kevin Chromebook, with Marvell 8997
-PCIe WLAN.
-
-Signed-off-by: Brian Norris <briannorris@chromium.org>
-Link: https://patch.msgid.link/20260925172218.1.Ie4146d413a6be79caa11cf34e19b23f514ad3f5e@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: ba53572bf02d ("scsi: megaraid_sas: Export RAID map through debugfs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sweeti Vandure <sweeti.vandure@broadcom.com>
 ---
+ drivers/scsi/megaraid/megaraid_sas_base.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-LLM Generated explanations, may be completely bogus:
-
-I recommend YES for v7.3.6. The bug is real, the fix is 8 lines and it
-applies cleanly.
-
-**What's broken:** if mwifiex's suspend fails after it has detached the
-network interfaces, nothing re-attaches them, and Wi‑Fi stays dead until
-the driver is reloaded or the machine reboots. The trigger is ordinary:
-WoWLAN is configured and programming the WoWLAN patterns or host-sleep
-settings into the firmware fails. Brian Norris says this "commonly
-occurs" and tested the fix on an RK3399 Chromebook with a Marvell 8997.
-
-## Phase 1: Commit message
-- **1.1 Record:** `wifi: mwifiex:` / "Reattach" / undo the interface
-  detach when `.suspend()` fails.
-- **1.2 Record:** Author SoB Brian Norris (former mwifiex maintainer,
-  ChromeOS). Committed by Johannes Berg (wireless maintainer). One
-  `Link:` to the patch. No Fixes:, Reported-by:, Tested-by: or Reviewed-
-  by: tags.
-- **1.3 Record:** On failure, `.suspend()` doesn't undo the
-  `netif_device_detach()` it already did. The symptom is a permanently
-  unusable interface. The commit names failed WoWLAN pattern programming
-  as the common trigger.
-- **1.4 Record:** No hiding: the message describes a missing-unwind bug
-  in an error path.
-
-## Phase 2: Diff
-- **2.1 Record:** One file, +8/−0, only `mwifiex_cfg80211_suspend()`. A
-  surgical fix.
-- **2.2 Record:** Before: the `done:` label returned `ret` with every
-  netdev still detached. After: when `ret != 0`, it calls
-  `netif_device_attach()` on every priv netdev, the same loop
-  `mwifiex_cfg80211_resume()` uses. The success path doesn't change.
-- **2.3 Record:** Error-path unwind fix. The `goto done` paths that set
-  `ret = 0` don't change. The failure paths are
-  `mwifiex_set_mef_filter()` returning an error, or
-  `mwifiex_set_hs_params()` returning -1 or -ENOMEM (checked at
-  sta_ioctl.c:465–537).
-- **2.4 Record:** Obviously correct: it mirrors the resume code exactly.
-  `netif_device_attach()` is safe on a netdev that isn't running.
-  Regression risk is very low.
-
-## Phase 3: Git history
-- **3.1 Record:** The detach loop dates from 54f008497b9f ("mwifiex:
-  Empty Tx queue during suspend", v4.6). It became `netif_device_detach`
-  in bd69cddcdf47 (v4.14). The HS-params failure path is from
-  16d25da94f3d (v4.8). The bug has been present since about v4.14 and
-  exists in this tree.
-- **3.2 Record:** No Fixes: tag. Effectively it fixes bd69cddcdf47,
-  which is in this tree.
-- **3.3 Record:** Mainline changes to this file that this tree lacks
-  (b4572cc94830, 3191dfbf0779) don't touch this function. The fix is
-  standalone.
-- **3.4 Record:** The author has a long mwifiex history (for example
-  1b8bb8919ef8 and 1f9482aa8d41).
-- **3.5 Record:** No prerequisites.
-
-## Phase 4: Mailing list
-- **4.1 Record:** `b4 dig -a` finds a single v1 at the Link: URL above.
-  The saved thread has only the patch itself: no replies, no NAKs, no
-  stable nomination.
-- **4.2 Record:** Sent to linux-wireless, LKML and Francesco Dolcini (an
-  mwifiex maintainer). Johannes applied it.
-- **4.3 Record:** No separate bug report. The author reproduced it on
-  real hardware.
-- **4.4 Record:** It's a standalone single patch.
-- **4.5 Record:** A lore subject search returns stable-release mails
-  (the "Linux 6.12.118" announcement and its reply). I didn't open them,
-  and they play no part in the decision.
-
-## Phase 5: Semantics
-- **5.1–5.3 Record:** `mwifiex_cfg80211_suspend` is
-  `cfg80211_ops.suspend` (cfg80211.c:4615). It is called from
-  `wiphy_suspend()` (net/wireless/sysfs.c) only when `wowlan_config` is
-  set.
-- **5.4 Record:** A negative return from `rdev_suspend` sends
-  `wiphy_suspend` to `out_unlock_rtnl` and the error comes back. In
-  drivers/base/power/main.c, `is_suspended` is only set when there's no
-  error (~line 2042). `device_resume` skips devices that aren't
-  suspended (line 1126), so `wiphy_resume` and mwifiex's `.resume()`
-  never run. The netdevs stay detached for good. Any system suspend with
-  WoWLAN enabled reaches this path.
-- **5.5 Record:** The resume path already has the identical attach loop.
-
-## Phase 6: Local tree
-- **6.1 Record:** The tree is v7.3.6, and its
-  `mwifiex_cfg80211_suspend()` matches the pre-fix code exactly.
-- **6.2 Record:** `git apply --check` succeeds; the hunk lands at offset
-  −4.
-- **6.3 Record:** No existing fix for this in the tree.
-
-## Phase 7: Subsystem
-- **7.1 Record:** drivers/net/wireless/marvell/mwifiex, a common driver
-  on Chromebooks, i.MX boards and Surface devices. Importance level
-  IMPORTANT.
-- **7.2 Record:** Moderate maintenance activity, and the code is mature.
-
-## Phase 8: Impact
-- **8.1 Record:** Users of mwifiex hardware who have WoWLAN enabled.
-- **8.2 Record:** Triggered when a firmware command fails during
-  suspend. The commit says this is common. It isn't a security issue.
-- **8.3 Record:** Wi‑Fi is lost until reload or reboot. Severity HIGH: a
-  functional outage, not a crash.
-- **8.4 Record:** Clear benefit at very low risk.
-
-## Phase 9: Synthesis
-- **9.1 Record:** For: a real, tested, long-standing bug with severe
-  user impact; an 8-line error-path-only fix from an experienced driver
-  author; clean apply. Against: no Reviewed-by and no public review
-  discussion.
-- **9.2 Record:**
-  1. Correct and tested: PASS
-  2. Real bug: PASS
-  3. Important: PASS (Wi‑Fi is dead until reboot)
-  4. Small: PASS (+8)
-  5. No new features: PASS
-  6. Applies: PASS
-- **9.3 Record:** No exception category applies; it's a plain bug fix.
-- **9.4 Record:** YES.
-
-## Verification
-- [Phase 1] `git show 2cee035644d18`: message and tags as quoted. There
-  are no Fixes:, Reported-by: or Tested-by: tags.
-- [Phase 2] Read cfg80211.c:3488–3566: the detach loop at 3506–3510 has
-  no undo on the `done:` path.
-- [Phase 2] sta_ioctl.c: `mwifiex_set_hs_params` returns -1 or -ENOMEM
-  on failure.
-- [Phase 3] `git blame`: the code comes from 54f008497b9f (v4.6),
-  bd69cddcdf47 (v4.14) and 16d25da94f3d (v4.8).
-- [Phase 3] `git log 1a0388846138e..2cee035644d18 -- cfg80211.c`: none
-  of the intervening commits touch the suspend function.
-- [Phase 4] `b4 dig -a`: single v1. `-m`: the thread holds only the
-  patch. `-w`: linux-wireless, LKML and Francesco Dolcini were on it.
-- [Phase 5] net/wireless/sysfs.c `wiphy_suspend`/`wiphy_resume` and
-  drivers/base/power/main.c lines 1126 and ~2042: on a suspend error,
-  `is_suspended` stays false and resume is skipped.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check`: succeeds at
-  offset −4.
-- UNVERIFIED: how often the WoWLAN programming failure happens in the
-  field. That rests on the author's statement.
-
-**YES**
-
- drivers/net/wireless/marvell/mwifiex/cfg80211.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/drivers/net/wireless/marvell/mwifiex/cfg80211.c b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-index 936939ea9c472..894a9b5bec459 100644
---- a/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-+++ b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-@@ -3562,6 +3562,14 @@ static int mwifiex_cfg80211_suspend(struct wiphy *wiphy,
- 		mwifiex_dbg(adapter, ERROR, "Failed to set HS params\n");
+diff --git a/drivers/scsi/megaraid/megaraid_sas_base.c b/drivers/scsi/megaraid/megaraid_sas_base.c
+index ffc7933ba65e..aed9f5446544 100644
+--- a/drivers/scsi/megaraid/megaraid_sas_base.c
++++ b/drivers/scsi/megaraid/megaraid_sas_base.c
+@@ -8071,6 +8071,19 @@ static void megasas_detach_one(struct pci_dev *pdev)
+ 	if (instance->msix_vectors)
+ 		pci_free_irq_vectors(instance->pdev);
  
- done:
-+	if (ret) {
-+		for (i = 0; i < adapter->priv_num; i++) {
-+			priv = adapter->priv[i];
-+			if (priv->netdev)
-+				netif_device_attach(priv->netdev);
-+		}
-+	}
++	/*
++	 * Tear down debugfs before freeing the DMA/driver memory it
++	 * exposes. megasas_debugfs_raidmap_open() stashes a raw pointer to
++	 * fusion->ld_drv_map[] in file->private_data; freeing that memory
++	 * first (further down, via the ld_drv_map/ld_map loop and
++	 * megasas_free_ctrl_mem()) while the debugfs file can still be
++	 * opened or is already open lets a concurrent read() on
++	 * raidmap_dump race a use-after-free. debugfs_remove_recursive()
++	 * blocks until in-progress fops on the file return, so removing it
++	 * first closes that window.
++	 */
++	megasas_destroy_debugfs(instance);
 +
- 	sta_priv->scan_aborting = false;
- 	return ret;
- }
--- 
-2.53.0
-
+ 	if (instance->adapter_type >= VENTURA_SERIES) {
+ 		for (i = 0; i < MAX_LOGICAL_DRIVES_EXT; ++i)
+ 			kfree(fusion->stream_detect_by_ld[i]);
+@@ -8129,8 +8142,6 @@ static void megasas_detach_one(struct pci_dev *pdev)
+ 
+ 	megasas_free_ctrl_mem(instance);
+ 
+-	megasas_destroy_debugfs(instance);
+-
+ 	scsi_host_put(host);
+ 
+ 	pci_disable_device(pdev);
