@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.155.198.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945764;
-	b=EgyEultluHDMAzz0FXaD88q9IbNEYB9bgnLdBifjYVtCdHEMbqIc+3ZCeCQZoK4+Q7SJ
-	 7VdEmvlBdLmpKefYh1XFM44GcmIe6zXTlVebq/8CopXcQJ5z13JT8F1EV95AF5O+Jq+1r
-	 Po2jegpSL6Z6PvAIi3TTtYA6qfgukEN6j9uwI1pp9EPC3W45zjR6jftEF+aevwqZQjaI/
-	 Vxzv5DQpRJwWz0d6vmqiNfFAqjRARCDDtR2Z37RNQy6d9OPf1QQ/I006OA3ti1AHhHdMf
-	 mVR5NDaQC0lqSKG9UhXBFDL5v9d79ARfVHtMoiFfbKSTTOFoROuSDEvF702qjD6681g==
+	t=1797945772;
+	b=DTbmV7tOPZOvJYXpc0vTs7bxtfa6deu+UdISzWfhWfPjl0tWCcj+ah3KzwOEgT4m+F2I
+	 4Vgszwl5DX7FWpJz/T+78SYr3mjucy0ZB3Wz3w5AQW4oJ4m43IgNpK1wfWQKK2wkfgo8b
+	 ovNCxBS8+ADdPHi43I9fZQFCToY5+SIuwruJ6GqkCsbJDUl27t3/5sBH9YyPPqtR2VW/c
+	 vRaChWDBSxu7QUoH+1XG5bRykqkvbOkGlFWYMhjDRdfCoB2kOkcI0BLq4CdQPIZYWlinP
+	 NwkvROE/74XWIRscCxQ1nXiYec2pHQme86yn7Mbc8IpQ+7jIfLXvdri/h5dZcVQMp9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945772;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=Vtbu9rAx6YQfxjTzk39e4P8gEI9LQ53xLJwCiQnKvXQ=;
-	b=ZrOff6+n25cHPuJRqOsj2zGr2mZuo/7nitX80BToV+xcCtT0/nnxwDKZ3w7zBdnCJREb
-	 Z8VuSC6QJut7soANGhlxt8AWzR4H9fUkUJqAVaq7ILjuGpTfUZKAvjajJVUCCfIU0xDWF
-	 Su1QEJ4XXEdFg2mPLsd1gTyS7Vr84A56SYTJXVBNHuJKYpTJ5lUS5rWkPWPn7ydvVm1J0
-	 WcnJBceLA2Dex7D8BsoHaXN99iS8RKeaPxnZaSzblXXu2qR4fiSFLoUQnsmDUEuQDR8I9
-	 /RuHqt1hJaVuIiS7ykISakeBK5v3tqeSl2gxBxM1Nk2iNrY1K8NxR84/7KRTbKOJfGQ==
+	bh=DdoTgdNjRThZnunfeuVN/iSHYufezFx+Ew9UEvYW2Vw=;
+	b=0dn1E1qi7iVVWPxgVFNVMuGn4ssM9CxVLXAWGWYXmIw/3D4W5vIhGLQFk4PcekPmkGOG
+	 S/W2xuuPHwfKJbTtF8Rq9d4EmV/tG5Kgm3FGRChCdmSfE+i4NxsvW+1Kqo4s27ZnaE+t5
+	 4QSeXfLcapVoZ7ds/BcxfAwsT50POrMM77WCF6aammrXZVGf25gjEGl/Lr609DHPNVOSR
+	 +TBLxurzdt3hTzEHDdVL9UQNB0v6q1QAs5PTBv+ZoP5zWjbC+mXGsRnR2N8NJeGexHqJ4
+	 FBAzHUQP0A4/2R6OkUdUkyHbIlWXzccgwiuGFohF4t94EQQo7/jicahJmSG/HWKR6/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.de;
 	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=Xszseso1;
-	arc=none smtp.remote-ip=35.155.198.111
-Received: from pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.155.198.111])
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=fJbG96Gw;
+	arc=none smtp.remote-ip=52.13.214.179
+Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27926606A31A;
-	Tue, 22 Dec 2026 13:22:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27926606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B732B606A682
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 13:22:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B732B606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=Xszseso1
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=fJbG96Gw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1797945764; x=1829481764;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=Vtbu9rAx6YQfxjTzk39e4P8gEI9LQ53xLJwCiQnKvXQ=;
-  b=Xszseso1rsVVlz9mA/Jh4X+/jCtdN3xJReeBGHdRS5CMi+JBU4aQT/R4
-   53F1EwAkIp0nIwxz80w8uRPDYx2KDVBv9hQ9FuuzIbhgwiTs2i6VdIH3X
-   /nzN8FLvb8GcPocSAmbAF8tA0rwyj+iOAXtHLw8FOZBE4roGYTqsQWlio
-   6zmEWP9LHLLk3MITKvp/AdlpWYeFenb+BuwbNNWcYh6TSEV5Z1EnJo5I0
-   rzNRfasrcbvEN5YWI0nje+RRqCePKRabuMYL/lNSKCNoKDyGtEJTzdiQq
-   GEnVu/I/bsyMHtsq5cDSvkxPdi8QmsGxKyrXaXowqlei+Nd3NoD/TnFqc
+  t=1797945771; x=1829481771;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=DdoTgdNjRThZnunfeuVN/iSHYufezFx+Ew9UEvYW2Vw=;
+  b=fJbG96GwLcNiQmvCjIsg9Yj4Y5d0iQZmgwMlGwwqFDUeAsNlUERLXv3Z
+   xlIwXOZjvW/h8zEu7Qg4i5915CDxUtFJRuZLg2/e+CBHrXIASqOSHTf+p
+   AJHfs5C8M3DqemP9RW23Qg7BegP9XgD8kovWD8DmFtSovBFCRD7szDprc
+   S0Y4zt3/2++LUntqC+5i75NDbSnm6ROuNr8tnADZmiARXQb/RdTDfUVu6
+   4Tlt80O6kE1XCiQ6Yhg8a23ltSo8iLBCfPn4NOlq2l928Y++BDIwmW0y6
+   xIv1trwK0Qzl8YloXYTZNbuf3NNSI8CuCAxh228t42T1008VkkrArBO0d
    g==;
-X-CSE-ConnectionGUID: peh6QpSBT4uYwBKOH4R8kA==
-X-CSE-MsgGUID: Igda5VNiSdmi8EFm/vJa8Q==
+X-CSE-ConnectionGUID: f0vTm0taSSC9eaisMk3VAA==
+X-CSE-MsgGUID: nhFvhyhIQqSsjugxDLMoCw==
 X-IronPort-AV: E=Sophos;i="6.29,119,1794873600"; 
-   d="scan'208";a="37614107"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 13:22:41 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:30737]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.249:2525] with esmtp (Farcaster)
- id 0d288053-2700-49df-a817-5ee1dadad14b; Tue, 22 Dec 2026 13:22:40 +0000 (UTC)
-X-Farcaster-Flow-ID: 0d288053-2700-49df-a817-5ee1dadad14b
+   d="scan'208";a="37654983"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 13:22:48 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:11074]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.47.108:2525] with esmtp (Farcaster)
+ id f7d56356-6f03-4d2e-9fb0-34e2b31f66af; Tue, 22 Dec 2026 13:22:48 +0000 (UTC)
+X-Farcaster-Flow-ID: f7d56356-6f03-4d2e-9fb0-34e2b31f66af
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 22 Dec 2026 13:22:40 +0000
+ Tue, 22 Dec 2026 13:22:47 +0000
 Received: from dev-dsk-doebel-1a-7b355d76.us-east-1.amazon.com (10.169.119.5)
  by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 22 Dec 2026 13:22:38 +0000
+ Tue, 22 Dec 2026 13:22:46 +0000
 From: Bjoern Doebel <doebel@amazon.de>
 To: <stable@vger.kernel.org>
 CC: David Hildenbrand <david@kernel.org>, Andrew Morton
@@ -72,13 +72,15 @@ CC: David Hildenbrand <david@kernel.org>, Andrew Morton
  Dumazet" <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
 	<pabeni@redhat.com>, Chris Mason <mason@kernel.org>, Willem de Bruijn
 	<willemb@google.com>, Christoph Hellwig <hch@lst.de>, Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>, Bjoern Doebel
-	<doebel@amazon.de>, <linux-mm@kvack.org>, <netdev@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>
-Subject: [PATCH 6.1.y 0/7] Backport of the pagecache folio refcount limit series to 6.1.y
-Date: Tue, 22 Dec 2026 13:22:18 +0000
-Message-ID: <20261222132225.1175764-1-doebel@amazon.de>
+	<gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>, "Jose A. Perez
+ de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>, Pedro Falcato
+	<pfalcato@suse.de>, Bjoern Doebel <doebel@amazon.de>
+Subject: [PATCH 6.1.y 1/7] mm: limit pagecache folio refcount when mapping pages
+Date: Tue, 22 Dec 2026 13:22:19 +0000
+Message-ID: <20261222132225.1175764-2-doebel@amazon.de>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261222132225.1175764-1-doebel@amazon.de>
+References: <20261222132225.1175764-1-doebel@amazon.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,104 +95,385 @@ Content-Type: text/plain
 X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Hi,
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-this backports the remaining pieces of the pagecache folio/page refcount
-limit series (David Hildenbrand) to linux-6.1.y, completing the series
-for this tree. 6.1.y already carries commit 317bd7d28b24 ("mm/mmu_gather:
-flush pending references early before the folio limit", released in
-6.1.195) and commit c818150bf00b ("mm/huge_memory: flush dirty file PMDs
-before removing rmap", released in 6.1.196), and 6.1.196 also released
-commit 1024f1207161 ("net: splice: Drop unused @pipe") and commit
-ee511454c59ba ("net: skbuff: limit folio refcount when splicing from
-sockets").
+commit 26b8f029ce5224dd5c5f45a4bc964a209c259914 upstream.
 
-The series prevents folio refcount (and mapcount) overflows with large
-pagecache folios. The missing pieces for 6.1.y are the mapping/GUP/splice
-mm legs, the skb copy/rearrange/splice-in legs, and the TCP follow-up:
+With large file folios, overflowing the folio mapcount and refcount
+became possible more easily. For anon folios it is currently not really
+an issue: each large anon folio can only be mapped once into a process; on
+4k kernels it would be more processes than usually allowed on a system,
+and on 16k or 64k kernels the processes alone would consume hundreds of
+GiB. Something to be sorted out at some point, but it's not as urgent.
 
-  mm: limit pagecache folio refcount when mapping pages
-  mm: limit pagecache folio refcount when splicing into pipes
-  mm/gup: limit pagecache folio refcount when grabbing references
-  net: skbuff: limit folio refcount when copying skb frag references
-  net: skbuff: limit folio refcount when rearranging skb frags
-  net: skbuff: limit folio refcount when splicing pages into skbs
-  tcp: fall back to a copy at the folio refcount limit
+Being able to overflow the refcount is not really big news, but it's about
+time that we do something about it because some modern technology might
+find ways to abuse it :)
 
-Patch 7 is the follow-up fix for the TCP sendpage path (upstream commit
-165445225ae26 ("tcp: fall back to a copy at the folio refcount limit"),
-Fixes: the splice-in patch). It is not in a released stable tree yet,
-but the stable maintainers have already queued it for the newer stable
-trees. Without it, kernel_sendpage() users such as nvme-tcp see
--EFAULT in the middle of a PDU when a page reaches the limit. On 6.1
-the refusal surfaces in tcp_sendpage_locked(), which falls back to the
-copy path via sock_no_sendpage_locked() - the same fallback it already
-uses when the device lacks scatter-gather. Zerocopy TLS offload still
-gets the error, as upstream.
+One of the enablers for that was commit ddc58f27f9ee ("mm: drop tail page
+refcounting"), however, file thp support was added later.
 
-The net patches follow the rollback convention of the linux-6.12.y
-backport of the copying patch (commit 79d03890b210a, "net: skbuff:
-limit folio refcount when copying skb frag references", released in
-v6.12.123): plain try_get_page() acquisition with plain-release
-rollbacks (__skb_frag_unref(..., false)) - the extra references do not
-own page-pool recycling, so they must not be released through the
-pp_recycle path.
+File folios can be mapped multiple times into the same process, allowing
+for processes to hold many references to the same folio.
 
-User-visible differences from upstream on this tree:
+As a short-term solution, let's introduce two folio refcount limits:
+one for ordinary consumers and one for admins. Leave some headroom
+before the refcount goes negative, which we really don't want (having
+the mapcount go negative is also not expected).
 
-  - a refused splice() surfaces as -EAGAIN instead of -EFAULT,
-    because generic_file_splice_read() converts the read_iter's
-    -EFAULT into -EAGAIN here (patch 2);
-  - the hugetlb follow_hugetlb_page()/follow_huge_pmd_pte()/
-    follow_huge_pud() WARN_ON_ONCE()s on try_grab_*() failure are
-    dropped: the limit makes that failure reachable from userspace,
-    and the error paths stay (patch 3);
-  - the splice-in refusal is routed through tcp_build_frag() and
-    unix_stream_sendpage() instead of skb_splice_from_iter() (patch 6);
-  - the TCP copy fallback lives in tcp_sendpage_locked() instead of
-    tcp_sendmsg_locked() (patch 7).
+Start reporting SIGBUS and a ratelimited warning if we run into limits.
+When restoring mappings from migration entries, instead zap the pte/pmd
+entry. We allow for slightly exceeding the limit to keep things simpler.
 
-Testing: every commit compiles warning-free on its own with
-CONFIG_WERROR. The same adaptations are carried by the Amazon Linux
-6.1 tree (an older base carrying an earlier revision of these
-patches), where the series was boot-tested under QEMU: driving a
-folio's refcount towards the limit gets capped at
-FOLIO_REF_COUNT_LIMIT (SIGBUS plus the ratelimited "reached refcount
-limit" warning). The skb copy/rearrange paths were exercised under
-load; no reference-count regression was observed there, though those
-runs stayed on the healthy-refcount path and did not hit the new
-rollback paths at the limit.
+During fork(), prefer not copying page table entries over failing fork.
+For fault-around, check in next_uptodate_folio() before trying to lock
+the folio.
 
-Chris Mason (1):
-  tcp: fall back to a copy at the folio refcount limit
+Export folio_ref_count_over_limit_slowpath() using EXPORT_SYMBOL_GPL
+right away so modules can use it through try_get_page(), where we will
+use it next.
 
-David Hildenbrand (Arm) (6):
-  mm: limit pagecache folio refcount when mapping pages
-  mm: limit pagecache folio refcount when splicing into pipes
-  mm/gup: limit pagecache folio refcount when grabbing references
-  net: skbuff: limit folio refcount when copying skb frag references
-  net: skbuff: limit folio refcount when rearranging skb frags
-  net: skbuff: limit folio refcount when splicing pages into skbs
+Use has_capability_noaudit(current, CAP_SYS_RESOURCE),
+so filesystem credential overrides do not affect access to the admin
+reserve, and to not generate auditing messages simply because we access
+optional reserves.
 
- fs/fuse/dev.c          |  4 +-
- include/linux/mm.h     | 88 +++++++++++++++++++++++++++++++++++-------
- include/linux/skbuff.h | 42 ++++++++++++++++++++
- lib/iov_iter.c         |  5 ++-
- mm/filemap.c           |  2 +
- mm/gup.c               | 11 +++++-
- mm/huge_memory.c       | 10 +++++
- mm/hugetlb.c           | 12 +++---
- mm/memory.c            | 32 ++++++++++++++-
- mm/migrate.c           | 13 +++++++
- mm/userfaultfd.c       |  4 ++
- mm/util.c              | 27 +++++++++++++
- net/core/skbuff.c      | 74 +++++++++++++++++++++++------------
- net/ipv4/tcp.c         | 16 +++++++-
- net/unix/af_unix.c     |  7 +++-
- 15 files changed, 295 insertions(+), 52 deletions(-)
+Don't grant access to the admin reserve from kernel threads, from
+interrupt context, where "current" is just the interrupted task, or with
+IRQs disabled, as even unaudited capability checks can take locks.
 
+This is far from ideal, but better than all easy alternatives we can
+backport comfortably. For now it fixes the big problem: letting
+the refcount (+mapcount) go negative and cause trouble.
 
-base-commit: bba45698ca6fbf59c8640ade52f99d6085ef2b71
+This is only a temporary fix. Keep the mapping checks explicit and
+separate from reference acquisition: most are expected to disappear when
+we rework the underlying refcounting.
+
+Check order 0 folios as well for consistency: each
+folio_add_file_rmap*() and folio_dup_file_rmap*() needs a prior check.
+
+Adjust the check in folio_get() to just check for invalid refcounts and
+drop folio_ref_zero_or_close_to_overflow(): we really don't want
+negative refcounts or negative mapcounts. Convert to VM_WARN_ON_FOLIO as
+we touch it.
+
+Also, just document -EHWPOISON for copy_present_ptes() while at it.
+
+Note: When zapping file migration entries, uffd-wp is preserved using PTE
+markers, but uffd-rwp protection is lost because there is no corresponding
+marker. try_to_unmap() already has the same problem when unmapping file
+folios, so we'll happily ignore it.
+
+Reported-by: Chris Mason <mason@kernel.org>
+Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
+Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
+Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
+Cc: stable@vger.kernel.org
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Acked-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-1-ad3deef0bd23@kernel.org
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ Backport to 6.1.y: adapted to 6.1, which predates the fork PTE-copy
+  batching rework and the folio-based fault paths:
+
+  - copy_present_pte(): the check lands in the file branch of the
+    un-batched, page-based function; uffd-wp is preserved with
+    pte_install_uffd_wp_if_needed() (6.1 has no cond_install_uffd_wp_ptes()
+    and no uffd-rwp); the skipped-PTE return value is 0 instead of 1;
+    copy_pte_range() aborts on any negative return and the -EBUSY error
+    chain gained -ENOMEM. 6.1 has no -EHWPOISON in the fork copy path
+    (that came with commit 658be46520ce4 ("mm: support poison
+    recovery from copy_present_page()") upstream), so the EHWPOISON
+    documentation line and chain term are dropped.
+  - insert_page_into_pte_locked() returns -EOVERFLOW on refusal.
+  - do_set_pmd() and finish_fault() are page-based: the checks use
+    page_folio(); finish_fault() is guarded by page == vmf->page (6.1
+    predates the is_cow rework) and gained an unlock: label.
+  - remove_migration_pte()/remove_migration_pmd() and
+    mfill_atomic_install_pte() are page-based; remove_migration_pte()
+    reads the old PTE explicitly for pte_install_uffd_wp_if_needed().
+  - filemap: the fault-around check lands in next_uptodate_page()
+    (folio_try_get_rcu()) instead of next_uptodate_folio().
+  - the slowpath lives in mm/util.c, like the linux-6.12.y backport,
+    and casts for folio_mapping()/folio_mapcount() (6.1 has no const
+    variants).
+  - FOLIO_REF_COUNT_FLUSH_LIMIT is already in 6.1.y via the mmu_gather
+    backport; this patch carries the folio_get() adjustment itself. ]
+Signed-off-by: Bjoern Doebel <doebel@amazon.de>
+---
+ include/linux/mm.h | 36 ++++++++++++++++++++++++++++++++----
+ mm/filemap.c       |  2 ++
+ mm/huge_memory.c   | 10 ++++++++++
+ mm/memory.c        | 32 ++++++++++++++++++++++++++++++--
+ mm/migrate.c       | 13 +++++++++++++
+ mm/userfaultfd.c   |  4 ++++
+ mm/util.c          | 27 +++++++++++++++++++++++++++
+ 7 files changed, 118 insertions(+), 6 deletions(-)
+
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index 5f8df67cf32be..c38fd6ef0eaa9 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -1129,9 +1129,37 @@ static inline bool put_devmap_managed_page(struct page *page)
+ 	return put_devmap_managed_page_refs(page, 1);
+ }
+ 
+-/* 127: arbitrary random number, small enough to assemble well */
+-#define folio_ref_zero_or_close_to_overflow(folio) \
+-	((unsigned int) folio_ref_count(folio) + 127u <= 127u)
++/* Leave separate reserves for administrators and concurrent reference gains. */
++#define FOLIO_REF_COUNT_LIMIT		(INT_MAX - (1U << 26))
++#define FOLIO_REF_COUNT_ADMIN_LIMIT	(INT_MAX - (1U << 25))
++
++bool folio_ref_count_over_limit_slowpath(const struct folio *folio,
++		unsigned int ref_count);
++
++/**
++ * folio_ref_count_over_limit - Check whether to refuse more folio references.
++ * @folio: The folio.
++ *
++ * Check before adding page table mappings or other significant refcount users
++ * to pagecache folios (!hugetlb), either before acquiring references or
++ * afterwards with rollback if the operation is refused.
++ *
++ * Checking other folios does no harm.
++ *
++ * This check is an approximation; we leave some headroom such that concurrent
++ * increments, batches, temporary references, or other bounded refcount
++ * consumers are not a problem.
++ *
++ * Return: True if the caller should refuse the operation, false otherwise.
++ */
++static inline bool folio_ref_count_over_limit(const struct folio *folio)
++{
++	const unsigned int ref_count = folio_ref_count(folio);
++
++	if (likely(ref_count < FOLIO_REF_COUNT_LIMIT))
++		return false;
++	return folio_ref_count_over_limit_slowpath(folio, ref_count);
++}
+ 
+ #define FOLIO_REF_COUNT_FLUSH_LIMIT	(INT_MAX - (1U << 27))
+ 
+@@ -1145,7 +1173,7 @@ static inline bool put_devmap_managed_page(struct page *page)
+  */
+ static inline void folio_get(struct folio *folio)
+ {
+-	VM_BUG_ON_FOLIO(folio_ref_zero_or_close_to_overflow(folio), folio);
++	VM_WARN_ON_FOLIO(folio_ref_count(folio) <= 0, folio);
+ 	folio_ref_inc(folio);
+ }
+ 
+diff --git a/mm/filemap.c b/mm/filemap.c
+index 035754a32f550..7df7a6ae9fb7f 100644
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -3428,6 +3428,8 @@ static struct folio *next_uptodate_page(struct folio *folio,
+ 			continue;
+ 		if (!folio_try_get_rcu(folio))
+ 			continue;
++		if (unlikely(folio_ref_count_over_limit(folio)))
++			goto skip;
+ 		/* Has the page moved or been split? */
+ 		if (unlikely(folio != xas_reload(xas)))
+ 			goto skip;
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index f01c9a4bd5448..9908dacae4b96 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -3352,6 +3352,16 @@ void remove_migration_pmd(struct page_vma_mapped_walk *pvmw, struct page *new)
+ 	if (!(pvmw->pmd && !pvmw->pte))
+ 		return;
+ 
++	if (!PageAnon(new) && unlikely(folio_ref_count_over_limit(page_folio(new)))) {
++		/* Leave the file mapping absent so it can be faulted in. */
++		pmd_clear(pvmw->pmd);
++		if (arch_needs_pgtable_deposit())
++			zap_deposited_table(mm, pvmw->pmd);
++		update_hiwater_rss(mm);
++		add_mm_counter(mm, mm_counter_file(new), -HPAGE_PMD_NR);
++		return;
++	}
++
+ 	entry = pmd_to_swp_entry(*pvmw->pmd);
+ 	get_page(new);
+ 	pmde = mk_huge_pmd(new, READ_ONCE(vma->vm_page_prot));
+diff --git a/mm/memory.c b/mm/memory.c
+index b9ed1afa954fa..afc4f9e551d68 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -943,6 +943,8 @@ copy_present_page(struct vm_area_struct *dst_vma, struct vm_area_struct *src_vma
+ /*
+  * Copy one pte.  Returns 0 if succeeded, or -EAGAIN if one preallocated page
+  * is required to copy this pte.
++ * Returns -ENOMEM if the file folio refcount is too high and the PTE must
++ * be copied.
+  */
+ static inline int
+ copy_present_pte(struct vm_area_struct *dst_vma, struct vm_area_struct *src_vma,
+@@ -971,6 +973,17 @@ copy_present_pte(struct vm_area_struct *dst_vma, struct vm_area_struct *src_vma,
+ 		}
+ 		rss[mm_counter(page)]++;
+ 	} else if (page) {
++		if (unlikely(folio_ref_count_over_limit(page_folio(page)))) {
++			/*
++			 * VM_MIXEDMAP may contain pages inserted by a driver at mmap
++			 * time, with no fault handler to restore a missing PTE.
++			 */
++			if (dst_vma->vm_flags & VM_MIXEDMAP)
++				return -ENOMEM;
++			/* Preserve uffd-wp protection when faulting the page back in. */
++			pte_install_uffd_wp_if_needed(dst_vma, addr, dst_pte, pte);
++			return 0;
++		}
+ 		get_page(page);
+ 		page_dup_file_rmap(page, false);
+ 		rss[mm_counter(page)]++;
+@@ -1093,8 +1106,9 @@ copy_pte_range(struct vm_area_struct *dst_vma, struct vm_area_struct *src_vma,
+ 		/*
+ 		 * If we need a pre-allocated page for this pte, drop the
+ 		 * locks, allocate, and try again.
++		 * Other errors abort the copy after releasing the page table locks.
+ 		 */
+-		if (unlikely(ret == -EAGAIN))
++		if (unlikely(ret < 0))
+ 			break;
+ 		if (unlikely(prealloc)) {
+ 			/*
+@@ -1123,7 +1137,7 @@ copy_pte_range(struct vm_area_struct *dst_vma, struct vm_area_struct *src_vma,
+ 			goto out;
+ 		}
+ 		entry.val = 0;
+-	} else if (ret == -EBUSY) {
++	} else if (ret == -EBUSY || ret == -ENOMEM) {
+ 		goto out;
+ 	} else if (ret ==  -EAGAIN) {
+ 		prealloc = page_copy_prealloc(src_mm, src_vma, addr);
+@@ -1862,6 +1876,8 @@ static int insert_page_into_pte_locked(struct vm_area_struct *vma, pte_t *pte,
+ 	if (!pte_none(*pte))
+ 		return -EBUSY;
+ 	/* Ok, finally just insert the thing.. */
++	if (unlikely(folio_ref_count_over_limit(page_folio(page))))
++		return -EOVERFLOW;
+ 	get_page(page);
+ 	inc_mm_counter_fast(vma->vm_mm, mm_counter_file(page));
+ 	page_add_file_rmap(page, vma, false);
+@@ -4356,6 +4372,9 @@ vm_fault_t do_set_pmd(struct vm_fault *vmf, struct page *page)
+ 	if (unlikely(PageHasHWPoisoned(page)))
+ 		return ret;
+ 
++	if (unlikely(folio_ref_count_over_limit(page_folio(page))))
++		return VM_FAULT_SIGBUS;
++
+ 	/*
+ 	 * Archs like ppc64 need additional space to store information
+ 	 * related to pte entry. Use the preallocated table for that.
+@@ -4404,6 +4423,10 @@ vm_fault_t do_set_pmd(struct vm_fault *vmf, struct page *page)
+ }
+ #endif
+ 
++/*
++ * For file mappings, the caller must check folio_ref_count_over_limit()
++ * before installing PTEs.
++ */
+ void do_set_pte(struct vm_fault *vmf, struct page *page, unsigned long addr)
+ {
+ 	struct vm_area_struct *vma = vmf->vma;
+@@ -4512,6 +4535,10 @@ vm_fault_t finish_fault(struct vm_fault *vmf)
+ 
+ 	/* Re-check under ptl */
+ 	if (likely(!vmf_pte_changed(vmf))) {
++		if (page == vmf->page && unlikely(folio_ref_count_over_limit(page_folio(page)))) {
++			ret = VM_FAULT_SIGBUS;
++			goto unlock;
++		}
+ 		do_set_pte(vmf, page, vmf->address);
+ 
+ 		/* no need to invalidate: a not-present page won't be cached */
+@@ -4523,6 +4550,7 @@ vm_fault_t finish_fault(struct vm_fault *vmf)
+ 		ret = VM_FAULT_NOPAGE;
+ 	}
+ 
++unlock:
+ 	pte_unmap_unlock(vmf->pte, vmf->ptl);
+ 	return ret;
+ }
+diff --git a/mm/migrate.c b/mm/migrate.c
+index c3bb2ac647e99..0346b7c61164b 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -198,6 +198,19 @@ static bool remove_migration_pte(struct folio *folio,
+ 		}
+ #endif
+ 
++		if (!folio_test_anon(folio) && !folio_test_hugetlb(folio) &&
++		    unlikely(folio_ref_count_over_limit(folio))) {
++			/* File contents remain available for a later fault. */
++			pte_t old_migration_pte = *pvmw.pte;
++
++			pte_clear(vma->vm_mm, pvmw.address, pvmw.pte);
++			pte_install_uffd_wp_if_needed(vma, pvmw.address,
++						  pvmw.pte, old_migration_pte);
++			update_hiwater_rss(vma->vm_mm);
++			dec_mm_counter(vma->vm_mm, mm_counter_file(&folio->page));
++			continue;
++		}
++
+ 		folio_get(folio);
+ 		pte = mk_pte(new, READ_ONCE(vma->vm_page_prot));
+ 		if (pte_swp_soft_dirty(*pvmw.pte))
+diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+index 998c7075c62a5..a2f4692b02304 100644
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -114,6 +114,10 @@ int mfill_atomic_install_pte(struct mm_struct *dst_mm, pmd_t *dst_pmd,
+ 		goto out_unlock;
+ 
+ 	if (page_in_cache) {
++		if (unlikely(folio_ref_count_over_limit(page_folio(page)))) {
++			ret = -ENOMEM;
++			goto out_unlock;
++		}
+ 		/* Usually, cache pages are already added to LRU */
+ 		if (newly_allocated)
+ 			lru_cache_add(page);
+diff --git a/mm/util.c b/mm/util.c
+index 2187074f4ca6c..14498ba78f495 100644
+--- a/mm/util.c
++++ b/mm/util.c
+@@ -1237,3 +1237,30 @@ void flush_dcache_folio(struct folio *folio)
+ }
+ EXPORT_SYMBOL(flush_dcache_folio);
+ #endif
++
++bool folio_ref_count_over_limit_slowpath(const struct folio *folio,
++			   unsigned int ref_count)
++{
++	if (ref_count >= FOLIO_REF_COUNT_ADMIN_LIMIT)
++		goto over_limit;
++	/* Background threads must not consume admin reserves. */
++	if (current->flags & PF_KTHREAD)
++		goto over_limit;
++	/* Neither must interrupt contexts on behalf of the interrupted task. */
++	if (!in_task())
++		goto over_limit;
++	/* Capability checks are not safe with IRQs disabled. */
++	if (irqs_disabled())
++		goto over_limit;
++	/* Use the task's credentials, which filesystem overrides cannot change. */
++	if (has_capability_noaudit(current, CAP_SYS_RESOURCE))
++		return false;
++
++over_limit:
++	pr_warn_ratelimited("folio:%p refcount:%d mapcount:%d mapping:%p index:%#lx reached refcount limit\n",
++			    folio, (int)ref_count,
++			    folio_mapcount((struct folio *)folio),
++			    folio_mapping((struct folio *)folio), folio->index);
++	return true;
++}
++EXPORT_SYMBOL_GPL(folio_ref_count_over_limit_slowpath);
 -- 
 2.50.1
 
