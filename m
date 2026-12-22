@@ -1,61 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797975668;
-	b=BkVNVrGV641AOicRPypRw4/BEjBUbJr48uJVxUKEidS05rjaaR7n8WWPTc4zdV8G57ql
-	 MxdMyNw3cSQmoy0tNAwcR+o+dY/AuquIY2pfTZZI3jjmmcbt/TIQs7NsceNycBfFuqVkb
-	 GsqXjWRzqyM7jOMQ0/cp1W3MWzjiiXrpTS/WgjB9dFrPtKW6ylrc+h90I7mVoCcJPpidu
-	 4uTfNBl8FxZFqjQDCw+/DQ1KZUbWVBAXmt81PLtvQYH04mvIgD0xXK83pvswshPeIT4mq
-	 0GyQ9hRrhllV/7TEsc+M9vBDQNvppvqElQtmTGp0dg5Uc/bUq92wTe4dMdYSJ+fhWxQ==
+	t=1797975841;
+	b=daFrs1AFtt4HQWlfQIMLXe6Qb18ONEQKAayMKb2cr7Q4dlqsGpzacUBQJPqpMFQgMPzv
+	 HlGaaX5F09I6VEttoR8LVOqk+sSkClrcoAGYVitIGE3FsWoF6t3ckBzugK7bJzUoDVu/0
+	 URFwTdP6ezRClraCOQXppcoPFD/sXeD8T+cE6kwr5ixr6VwrY+dZ7zmlj0K/oCuC4tgPm
+	 pgDh2vzYQJ/5Qyncd2g1FdZ9p+rGiHiQGbskBHdeRNnHpQna3Une4vOpgdWLg+xEfDMzu
+	 yfGvk94w5RXGSEfR9IGP1GSKgtJNT1tPSULvmVxqoYJZm4efkGz0cs6mvMw5SrxdNKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797975668;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=C/6VVm6HS6xRUIUv/fTdSd29Of9dVvPY77rGNqgVQ14=;
-	b=RtNRtKf9CRaY163vENnh6WZp7SzDuT/sTUsGcPZQlT45HlT5/qpxEJlrEQj+n6Z/BiNb
-	 jEgJSwH5fwPiTZ5Wmavat4DvaKQgnTEq4fTw5KPPtdhKMHC9ZmYVxYehXQwgYclmJP9UB
-	 g31RLllVfBo05e2LSp8Pa8OpzDuTOa5dkXVUXXyZmL7HsdkPI/qm3NyP7sSBl/idAA3PG
-	 hU44MqunI2bYaEsDbxlN9G0+kE0TP0tkBNvWnqzcKo85P3FSych6rPIdQXeqbVPkdrNE3
-	 cQkjaLsDuuQDhi/uEZVQSfb3sJmkYOA6+oE0kM4stlbXwdEgWX5JPHS92rCuEQ8+bxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797975841;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=jBhC95fmhbR+Cu3PQv69dt11oiaeymczeNLHaGvm4VI=;
+	b=g0URep3aTZWcJnUe7F4v5baiZ5Isu124FIfrSiqD/z11DTr7Q8l3McZjgsU+58CXI/Wb
+	 Qk576mF+UZ3T5uJpxzD3DEDvu7SdPoSLOb05zZFVPc3cgEIXnvNm9SdGsm2xPA2jCKCXj
+	 t1kUJixus/g9SVGYrWbeuHGO7mL0X3N0PvNHETYEalHeARoCQUBajFlDUS4ZJ7VQIGpcp
+	 /By062iMoHlNNP3JvRTMkAGD2aNE/VdO3bNmtzfUxJwPJ278R8F+hk8AUkR+OyNrXwwZ9
+	 iHWjfznKbKshJu7Bo+gv3flTCsRBFZGWQauHkIhKFzfWY1SnasEzroV9FRHlXyEKy3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YPEcYW6Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="30Trz/qv";
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE360606A31A;
-	Tue, 22 Dec 2026 21:41:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA1CC606A333
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 21:44:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA1CC606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YPEcYW6Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26FA51F000D9;
-	Tue, 22 Dec 2026 21:41:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797975668;
-	bh=C/6VVm6HS6xRUIUv/fTdSd29Of9dVvPY77rGNqgVQ14=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YPEcYW6Q51tw6rWy67MmgXzSe3Sr/9xyspYRK1bUebZhx7MC5ysAWoAcfitDRkcd0
-	 PVqjg7P19tqSE5DxZZfIsm0yj7ufImSJe8COFQqPqiH7SGaHch/lkA6vDzpIa+CIkH
-	 TqojT0kbwJQDSDjZuBYji+WjbrFpvZ9PzS3r+TfovIIqtaoxw7yP6WUQGJ1XMwnkHJ
-	 Ccg+6Yd5N0V7j6ZIHHpSyvrtebFQgR0tJDfIFefmAv/eVQhjgtCz7YY8B5RKPSSKjL
-	 7A6PibkDfqy5+LKOKM+eusG5lg1NKUX09ARkyXEzT8JnhpgIEISQ1GTD9o053wIoYV
-	 9WhyUnCATDA/Q==
-From: Jakub Kicinski <kuba@kernel.org>
-To: xywang2018@pku.edu.cn
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	yuanfuxie@stu.pku.edu.cn
-Subject: Re: [PATCH] net: ethernet: ti: free the CPTS IRQ before disabling the clock
-Date: Tue, 22 Dec 2026 13:40:56 -0800
-Message-ID: <20261222214055.313303-2-kuba@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <68ab7642.412e3.1a26a71fa45.Coremail.xywang2018@pku.edu.cn>
-References: <68ab7642.412e3.1a26a71fa45.Coremail.xywang2018@pku.edu.cn>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=30Trz/qv
+Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
+	by cmsmtp with ESMTPS
+	id g4fhxUxt2V16Ig7eJxpNTb; Tue, 22 Dec 2026 21:43:59 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id g7eJxTreNhDA5g7eJxIFDd; Tue, 22 Dec 2026 21:43:59 +0000
+X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b2aef1f
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=oVv2jaH22y_blbX1:21 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=VwQbUJbxAAAA:8 a=EgahoUkMAAAA:8 a=YuvlqMpquCi-NhsAbMgA:9 a=CjuIK1q_8ugA:10
+ a=D2SkTF70-_n5gOfERQdM:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=jBhC95fmhbR+Cu3PQv69dt11oiaeymczeNLHaGvm4VI=; b=30Trz/qv8a3U/proxaSj7KtRmo
+	hcmgyf/+JCodEpYXdsv3DY0MUCii2qACKrrlkk4LK/XFak6yKuA6Plu9EZeuSkAoU6igIpxyl9/hn
+	ex0rws22Ywaxm248ewBzM9QVB62UecD9CuHqb34k03qn2dskMEMwCtBX2SZiUxhKKKKQURDqTCow6
+	Dq8Sr/NDB2g4bozROqeqhrDAumc/AUrZgrPhl5NeBLwNcg2CrFlDHP/hrZNWO0RVAB67P7F+g6ful
+	a7VdUf5vHfe8tJd2lvvq8NEhWAeZxpaWvmslJU0+jUE+7nOmSBlPMfwpgHiF1rNbkbOZEyvXW1iQP
+	+FfYayhA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:55820 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xg7eI-00000000JTn-3xyA;
+	Wed, 23 Dec 2026 03:13:59 +0530
+Date: Tue, 22 Dec 2026 13:43:58 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Liu Chao <liuc63@xiaopeng.com>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Lin Qiaojie <linqj@xiaopeng.com>, linux-watchdog@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] watchdog: pcwd_pci: do not report a timeleft the card
+ never sent
+Message-ID: <2b2dc4b4-37bb-4d8e-bcc4-6b3ca5d7e080@roeck-us.net>
+References: <20261220061012.1702953-1-liuc63@xiaopeng.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,106 +84,76 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220061012.1702953-1-liuc63@xiaopeng.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xg7eI-00000000JTn-3xyA
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:55820
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 1
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfDipiRP+XBubrx8gUZbg5fpqdTTaYDmZ7nTTQ3ym5LutSczeMD+5vXnu/gsv1CfZU4FLenoZfTU8CTkmCKD/VSAzLVtIjABJSwC7lJTBeyMYUnDT7xSb
+ FNSt/JVMLgP8Ze/2gLU/XByfsdBLSQIgmZUMMuC9iycaskm28LA8KWcjLd/JzWuk1jK9aHehlpZA0XnAENaIjslcRoMOgdmWxiq4+4vv3M13WRAD2YGfJKlf
 
-This is an AI-generated review of your patch. The human sending this
-email has considered the AI review valid, or at least plausible.
----
-> net: ethernet: ti: free the CPTS IRQ before disabling the clock
->
-> am65_cpts_release() disables the reference clock while the threaded interrupt
-> requested by devm_request_threaded_irq() in am65_cpts_create() is still
-> installed.  The devres action runs only after the client release returns; an
-> interrupt in that window runs am65_cpts_interrupt() with the CPTS register
-> window gated.
->
-> Found by a static analysis of probe() ordering in network drivers.
->
-> On a real SoC the gated block aborts the access.  In the test environment the
-> clock gate is modelled by making the driver's ioremap()ed register window
-> non-present while the clock is disabled; the access then faults in the driver:
->
->   BUG: unable to handle page fault for address: ffffc9000003e020
->   #PF: supervisor read access in kernel mode
->   #PF: error_code(0x0000) - not-present page
->   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
->   RIP: 0010:__am65_cpts_fifo_read.isra.0+0x100/0x990 [am65_cpts]
->   Call Trace:
->    <TASK>
->    ? __pfx___am65_cpts_fifo_read.isra.0+0x10/0x10 [am65_cpts]
->    ? __pfx_do_raw_spin_lock+0x10/0x10
->    ? am65_cpts_interrupt+0x1a/0x40 [am65_cpts]
->    am65_cpts_interrupt+0x25/0x40 [am65_cpts]
->    ? __pfx_am65_cpts_interrupt+0x10/0x10 [am65_cpts]
->    irq_thread_fn+0x86/0x150
->
-> Free the interrupt before the clock is disabled, so the handler cannot run once
-> the register window is gated.
->
-> Fixes: f6bd59526ca5 ("net: ethernet: ti: introduce am654 common platform time sync")
+On Sun, Dec 20, 2026 at 02:10:12PM +0800, Liu Chao wrote:
+> pcipcwd_get_timeleft() builds the remaining time of the watchdog from the
+> two bytes returned by the card:
+> 
+>     send_command(CMD_READ_WATCHDOG_TIMEOUT, &msb, &lsb);
+> 
+>     *time_left = (msb << 8) + lsb;
+> 
+> send_command() only fills in those bytes when the card answers and returns
+> zero when it does not. The return value is ignored here, so the caller is
+> handed a value built from two uninitialised stack variables.
+> 
+> Fail the request when the card did not answer, the way the temperature
+> helper reports a device that cannot be read.
+> 
+> Fixes: 58b519f3e5e4 ("[WATCHDOG] add WDIOC_GETTIMELEFT ioctl")
 > Cc: stable@vger.kernel.org
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Xinyu Wang <xywang2018@pku.edu.cn>
+> Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+> Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
 
-[Severity: Low]
-The Fixes tag cites the wrong commit and drops the trailing word "driver"
-from its subject.
+Have you observed this problem on real hardware ? If so, please provide
+evidence. Otherwise, as I have mentioned several times before, please
+refrain from sending patches for old watchdog drivers not using the
+watchdog subsystem.
 
-Commit f6bd59526ca5 ("net: ethernet: ti: introduce am654 common platform time
-sync driver") registered am65_cpts_release() with devm_add_action_or_reset()
-before devm_request_threaded_irq(), so devres already freed the IRQ before
-disabling refclk.
+Thasnks,
+Guenter
 
-The bug was introduced by commit 4ad8766cd398 ("net: ethernet: ti:
-am65-cpsw/cpts: Fix CPTS release action"), which converted
-am65_cpts_release() into a direct call.
-
-With Cc: stable@vger.kernel.org, citing the earlier commit can misdirect
-backports to branches where devres still frees the IRQ first and
-devm_free_irq() would hit WARN_ON().  Should this instead be:
-
-  Fixes: 4ad8766cd398 ("net: ethernet: ti: am65-cpsw/cpts: Fix CPTS release action")
-
-> diff --git a/drivers/net/ethernet/ti/am65-cpts.c b/drivers/net/ethernet/ti/am65-cpts.c
-> index a00e34954a9f0..c09157aac7a2c 100644
-> --- a/drivers/net/ethernet/ti/am65-cpts.c
-> +++ b/drivers/net/ethernet/ti/am65-cpts.c
-> @@ -1491,6 +1491,7 @@ void am65_cpts_release(struct am65_cpts *cpts)
->  {
->  	ptp_clock_unregister(cpts->ptp_clock);
->  	am65_cpts_disable(cpts);
-> +	devm_free_irq(cpts->dev, cpts->irq, cpts);
->  	clk_disable_unprepare(cpts->refclk);
->  }
->  EXPORT_SYMBOL_GPL(am65_cpts_release);
-
-[Severity: Medium]
-Can this call devm_free_irq() for an IRQ that was never registered?
-
-When devm_request_threaded_irq() fails in am65_cpts_create(), the error path
-jumps to reset_ptpclk and calls am65_cpts_release():
-
-drivers/net/ethernet/ti/am65-cpts.c:am65_cpts_create() {
-    ...
-	ret = devm_request_threaded_irq(dev, cpts->irq, NULL,
-					am65_cpts_interrupt,
-					IRQF_ONESHOT, dev_name(dev), cpts);
-	if (ret < 0) {
-		dev_err(cpts->dev, "error attaching irq %d\n", ret);
-		goto reset_ptpclk;
-	}
-    ...
-reset_ptpclk:
-	am65_cpts_release(cpts);
-refclk_disable:
-	clk_disable_unprepare(cpts->refclk);
-	return ERR_PTR(ret);
-}
-
-Because no irq_devres entry was attached, devm_free_irq() gets -ENOENT from
-devres_release() and triggers WARN_ON() (or a panic with panic_on_warn).
-Unwinding ptp_clock_unregister() and am65_cpts_disable() directly under
-reset_ptpclk before falling through to refclk_disable would avoid calling
-devm_free_irq() on this path.
--- 
-pw-bot: cr
+> ---
+>  drivers/watchdog/pcwd_pci.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/watchdog/pcwd_pci.c b/drivers/watchdog/pcwd_pci.c
+> index a489b426f2ba..451ccac5289c 100644
+> --- a/drivers/watchdog/pcwd_pci.c
+> +++ b/drivers/watchdog/pcwd_pci.c
+> @@ -417,7 +417,8 @@ static int pcipcwd_get_timeleft(int *time_left)
+>  
+>  	/* Read the time that's left before rebooting */
+>  	/* Note: if the board is not yet armed then we will read 0xFFFF */
+> -	send_command(CMD_READ_WATCHDOG_TIMEOUT, &msb, &lsb);
+> +	if (!send_command(CMD_READ_WATCHDOG_TIMEOUT, &msb, &lsb))
+> +		return -EIO;
+>  
+>  	*time_left = (msb << 8) + lsb;
+>  
+> -- 
+> 2.50.1
+> 
