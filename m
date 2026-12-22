@@ -1,64 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797978076;
-	b=5lj+5dGt8MI3Hdb7BDosh2lyJpYqBPAdgEMeKl6xHbnkozNLsTG94XUP6y1R13n9mjYW
-	 UyMhGaAdKP7d8HSZgBoGk+UaWHp82lkyFznO4TH0jFyUSe4L7hTFeXREnySbxgYZDCfqt
-	 vU7WhLBlg1pWjbUsGC4b4kbJzzmBfMpxtZuOca4KUjzs/wQiv2N+Lhy+skg1QziadCZPU
-	 ayNpD9/CTOLyorddgJYXLqTJxQ3wI5FREvuIt6CwskyHsFUQ/0ZHgZiw7jxsyer4s+5Cp
-	 tMr11MLRRlgaqcD/TMCmZl34B15TnHWtq0bpAuG+dwgtGKhVeLExRTMkPew87ab9sWw==
+	t=1797978458;
+	b=J/VqeINBS0CidcBg7t7gEp2VBHZd6Pm9t28P3I9wVeCD5TeHJE0qQ4GN5m4mICen9oW5
+	 OkR3JQRQ/Xxwg5f339yC5IjIy1OXdFnT0wveKwcfgrT8TVsA2LRtYDaFQgfiWjpNzAgA3
+	 7Rqed0gfMEx35yc/hYle6xzxo71MxI7SvXMYHQdtLpZhfnNUvSgq6N4pxhGiHEYnzYvHy
+	 TKh+WlIJ81F/VOmxIy/Bf8CidOWn0UpRG7irHYu2mUWKUkk2ljPJBA1SIeqg3+NUP9Jo0
+	 BoRtk8oMy6hTMWw4DRQ1CV0U9v21nrb6LybnphX+vWIjpof2q60HYHuwdG/9+ZFbDPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797978076;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797978458;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7yo1B/P6XBlgof/78ku213nmVvdC12fl7V+rBgfI3ko=;
-	b=JE4BIFrZBLfS7fvpxu9RXs5hpNrpDU7lFFfoBl8l3BQJGJqzRWW+uEWvY8XDUiymO1+J
-	 uShzZOOXbbP5/FNOT96SIkTnHZ3oGBQAvAJiMEj54hBheD80qFVCJfcb9+jo7KLg39W9+
-	 I/xd8l3mN4VAt2BHTatvm303ZEYSjIsPiR45hFiUCNrelpl0Ow10Y15oIppn76EXG72JN
-	 EuoDbmQxyl1gW6sCg/EPawQcxqoj2GS8/KfgVrPlm+pB5Thq8siZafLxdcRJI4DaRz56O
-	 +Mj9sCkJvhY8AmAIYeDIxh1n3RHDOsxY/vEKb4HTO0yKIiMo2wagnzmlPEXV59miyBg==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=iDqcrh+/5PlL2Ta5lfGB6EcOIr6YeKEmqbudU760j+Q=;
+	b=1HfqMmTYAmjFiy5WVxQcv0BZx1jQMjKEf+eQ6t26aot7XYlntvjWzhOnQ2PE+UHXq6bl
+	 rVpfSSQTWdPrxTSciGwGWPwhnn6JfASobVeEXasLKLUMpA3t4ZIPiOn81R9xWIMgZGPOc
+	 i/Lj9nub5z7VOmUSDaGserKlTelwNI6JzLhv2uzfpH8UJAFr5skbTa/WickFw96qFfiny
+	 8y7oZPJns6reNWZa/4HQmAtE1uzXcOFpXOgzFKKDD6WLzLB+Y+WmU34r+bnDz8LO6Gi58
+	 XhnShx8LGwW5SLrW5M/003wqUKa3Bx1rEXYKG+IiyWKkjXP4KKoveovrwtzaP/LuJnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyWYIwzk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eY5k9BkX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B7C606A31A;
-	Tue, 22 Dec 2026 22:21:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 03C29606A31A;
+	Tue, 22 Dec 2026 22:27:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyWYIwzk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B839F1F000D9;
-	Tue, 22 Dec 2026 22:21:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eY5k9BkX
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 162491F000D9;
+	Tue, 22 Dec 2026 22:27:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797978076;
-	bh=7yo1B/P6XBlgof/78ku213nmVvdC12fl7V+rBgfI3ko=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=fyWYIwzkjumhGuAnpbvm38tFPkf6h8qvAdtiowVxeaiDaTt9OsBTXfQflV1ytqnXL
-	 ewWth/rBNHi+QPFyatzjBlnAtI6cBo08kAJEpeVP3dCKT4HFBy5UIOvCNRWpjoaP6Y
-	 EnupZL6LlTNaY3+I1YRdxPZER44tMu9NEbdwSpeIsjjIKdOfJTqJpk3P9nOHIXYkAj
-	 EOWT/xohCoF2ESGbuPoWGYKbjM3diGBZ/m6GW5bZ/j4GHLSvRw6xq19RN3R0LxzJUf
-	 FyLjGPd9KFysjHn2voIpMJXJdyXNKso32eMfGsYlhsAxuGsf498fhoku8n4BYhSPTa
-	 zb1CRMB6grSOQ==
-Date: Tue, 22 Dec 2026 14:21:15 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Jonathan Bastari Thamrin via B4 Relay
- <devnull+thamrinjonathan.gmail.com@kernel.org>
-Cc: thamrinjonathan@gmail.com, Stefan Hajnoczi <stefanha@redhat.com>,
- Stefano Garzarella <sgarzare@redhat.com>, Bobby Eshleman
- <bobbyeshleman@meta.com>, "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang
- <jasowangio@gmail.com>, Eugenio =?UTF-8?B?UMOpcmV6?= <eperezma@redhat.com>,
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman
- <horms@kernel.org>, Claudio Imbrenda <imbrenda@linux.ibm.com>, Cindy Lu
- <lulu@redhat.com>, virtualization@lists.linux.dev, kvm@vger.kernel.org,
- netdev@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net v3 0/4] vsock: account queued skbs to a memory
- cgroup
-Message-ID: <20261222142115.6913abb5@kernel.org>
-In-Reply-To: <20261215-vsock-l2-v3-0-5baf349c006b@gmail.com>
-References: <20261215-vsock-l2-v3-0-5baf349c006b@gmail.com>
+	s=k20260515; t=1797978457;
+	bh=iDqcrh+/5PlL2Ta5lfGB6EcOIr6YeKEmqbudU760j+Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eY5k9BkXDYUgIkAqwAjCT3PhA45Jtk0mL3B5p9dA7FPdFjOcVLdzMgZa/mEHAkAMc
+	 Uqof8F+zilEZGh94wJucC/iUFEvf3t8+u6sPPYCAuQqZzZTXZnmHd9dfFulEMJkY+Q
+	 I93CiefBvcau98YKaAxQTlGtJeEYFHtzA80silydzSZioRz3vmyvRSQLyg9jeJhWfP
+	 NbuInyimuPCMxHGcoxDQ60LlO89UEOu4QaRyHIXLhAQv8eN/PpJ9J0v87x2tSm7wU0
+	 Ig4paucgopjCHGOgnDPvQ45JJuPPUzyuIVuYKd0Z8Q1XA4S2DJY4+GT2HRqVCSxVQL
+	 4OsmhYT+gdHjw==
+Date: Wed, 23 Dec 2026 00:27:34 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: l1za0.sec@gmail.com
+Cc: peterhuewe@gmx.de, jgg@ziepe.ca, ae878000@gmail.com, mhun512@gmail.com,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
+Subject: Re: [PATCH] tpm: nuvoton: balance IRQ disable after a raced interrupt
+Message-ID: <ayr5VmdfX23zpobN@kernel.org>
+References: <20261219081937.720847-1-l1za0.sec@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,19 +57,59 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219081937.720847-1-l1za0.sec@gmail.com>
 
-On Tue, 15 Dec 2026 00:35:59 +0700 Jonathan Bastari Thamrin via B4
-Relay wrote:
-> vsock skbs built by the virtio transports and by vhost are allocated
-> with GFP_KERNEL, so data queued on a socket whose reader isn't reading
-> is not accounted to any memory cgroup. A socket's buffer can be raised
-> to 4 GiB - 1 without privilege, so a task can hold far more memory than
-> its memory.max allows.
+On Sat, Dec 19, 2026 at 04:19:37PM +0800, l1za0.sec@gmail.com wrote:
+> From: Haocheng Yu <l1za0.sec@gmail.com>
+> 
+> An interrupt can arrive after the wait expires but before disable_irq().
+> The handler also disables the IRQ, leaving its disable depth at two.
+> After synchronizing with the handler, detect this race and balance the
+> extra disable so future commands can enable interrupts.
+> 
+> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+> Fixes: 705c4ed06433 ("tpm: tpm_i2c_nuvoton: disable IRQ on wait timeout")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
 
-AFAIU charging memory to cgroups consistently is more of -next material
-than something that should target stable. Please strip unnecessary tags
-and repost this for net-next after the merge window is over (in 2 weeks)
--- 
-pw-bot: defer
+I checked this through in detail because your resource manager change
+was unconsidered.
+
+I think this holds but this would help:
+
+  Caller                       IRQ                    IRQ depth
+
+  enable_irq()                                        0
+  Wait expires                                        0
+                               priv->intrs++          0
+                               disable_irq_nosync()   1
+  disable_irq()                                       2
+  enable_irq()                                        1
+
+Also, check that I got it right at first. Did not spend enormous
+amount of time so mistakes are possible.
+
+> ---
+> diff --git a/drivers/char/tpm/tpm_i2c_nuvoton.c b/drivers/char/tpm/tpm_i2c_nuvoton.c
+> --- a/drivers/char/tpm/tpm_i2c_nuvoton.c
+> +++ b/drivers/char/tpm/tpm_i2c_nuvoton.c
+> @@ -184,6 +184,10 @@
+>  			return 0;
+>  
+>  		disable_irq(priv->irq);
+> +		if (priv->intrs != cur_intrs) {
+> +			enable_irq(priv->irq);
+> +			return 0;
+> +		}
+>  		if (rc < 0)
+>  			return rc;
+>  	} else {
+> 
+> base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+> -- 
+> 2.43.0
+
+
+Br, Jarkko
