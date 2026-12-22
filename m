@@ -1,95 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935189;
-	b=U0dG5K/AHgrW0PPO3WS6exm6roYrVzl1EP/R4Zd90Hw2vTrr4PVZ7j7zwDzhnhMrcoZR
-	 PBG7srZJ7rHG4Wk5tJOgSkEDQayX3bndUeqfTyPDDzVmhWTnHCTE+BOO6M3bQzbqKe0g6
-	 Qeg72IjTKWC2jzriTmpz87676G2H9U/0NnvfYMvx9MZuI+OMCLpD+mTbWA01tII9XsBj3
-	 Ol0oG/WoRqSP5l7DkrVGuYMjAv0TM+4NJ/Ki5LTVCPnMsCAhqDIyFaKw5Z8kwYeyETvX5
-	 qOvvHnHWUTJcyrSAGMkbIGA8xW2M1qEExgfTGE7gbJ0uvjGSEADgq1Y5hPErNw+UQ5Q==
+	t=1797935191;
+	b=AhPNtpRhsPXR4GLMJ7J5Dgw7D3zQwnNV1p9rDQVxwdPTknuDeCUHstnFxUDLINsc+WTd
+	 AZ30pfoC4f6r4AoAtiesJY2qi6OeGxA2zEGZ8uRwaRAXZ67a4iYl0uSEoOUB3JqiWYkwW
+	 yp+cRuGI8t+LI4PhPeYGM/7ubLcCCUEv8wgutCvrOKoznyTDNvrTXcXMPlVU90LHFbd4Q
+	 kbpki1DBgGIapSelfaDSqRbykfS66XcrwEPtejPjGZj0ewWPTURsHDSXL4t/e+CMc/Qj4
+	 d0KVfUzRXN+P6eseOPbJmzHVJ03TrkUZPGAC7Q4f1Uz+I+R8nKKsk/OR8fTwMuPyIXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935189;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=a1aBA82nSxaaW+CdkY8bs6xcOUJNfypvTtJVk+EOYIw=;
-	b=qxzzH/e+VZej48cGOI/cZj6d2A+/rXzBNBRPP+URUAd1MaypHC73JLMwz1tOx5J3/tJt
-	 hFj0e6aF5Q2+eA3y4fEe0SdsdLXvuvcDOtjTiDH/dzoHkPS9cM6PipdrCDRVzf953I864
-	 CEXQlO011juHjSyUHv2UFSj/G1VZ4/xJZBoKpfuibZyHFlehSS6fzuX8RY7agfW7NAt7A
-	 KRrBHeaZRH+lcqt0k/UR9NTEKR6pN88mr+3jnMadWdvsTfcjUAgz0N/FOd/vx1EkqqP26
-	 rXRst8pRvAr5B6xtYYUwR17goduTdI3nMZ8TPA1/xwdVyCjA+AAZkIZAtTADCrhUvRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935191;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Patchwork-Hint:Organization;
+	bh=6tmtcQTtsIdGYDBEwHa2Wni9YdlQoxD5E/BkvpdfjaE=;
+	b=zgWczNkripdKXRYwwQnZMoS0S3eLbXV9/L1HpI1Y9N1pqEh9sLWbJ0h72aPKhE9v3nnt
+	 Q1LndOvrTIPpqbPypcewZuE0TfUKZPZboxuXLgmC4MnePaRI2RybsPO05DQwdA1bSCkl1
+	 DfRHf5n6YBooi0CYp25JcpNVTu5//pH6EzKHMCSvmShYHPcJya+r103sQJcGdyKyEe6j5
+	 yxxwlfISOkoE/I+9ZoeLnv9SCqGLyPxIOazPtJL53RhUWmdzQMoAlCcc+SlF92cuVcdjX
+	 k4G98Xz0OK5s99Qq7tm5j5yI0hs10lCvYEDwhePZhUJMSoCQgQk4SINA0Rrlv5Eliig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UoO8HqVW;
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kqNyooQZ;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF6D606A333
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 10:26:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAF6D606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE0E606A684;
+	Tue, 22 Dec 2026 10:26:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FE0E606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UoO8HqVW
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce3f051738eso409744a12.2
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 02:26:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797935187; x=1798539987; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=a1aBA82nSxaaW+CdkY8bs6xcOUJNfypvTtJVk+EOYIw=;
-        b=UoO8HqVWXeNFKf5UDLnghVvqMSUKFCuSfyfi020gVRTXIU+AscFrfQJYj3vAbg5wFW
-         gWJIPnKf8HEiq/uNI/II/rLBiNceFFDfcdz19OPnpbERWk3VE5awoI8OAqVwd1cWwQRc
-         Fq6SW2hG7yuV8YkqWJMw/1SwlQmAIVz1NK9/E59629NosyGcDl3Nne8TMpa6so2rjrYv
-         kCGaA2JMo6Eb9SxYoYwDXfgsrq8GSmfyuIL9nINT0bQiBzQc5V6HrRGx9y55ghf/OR69
-         qfQ+MkRo5KbqIun9hUWueHUctL3peDFeoYDL8Isrq6DPvTCo72QcM/5PSHVTbZGGf1ZK
-         4ejg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797935187; x=1798539987;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=a1aBA82nSxaaW+CdkY8bs6xcOUJNfypvTtJVk+EOYIw=;
-        b=sNN6jrvLrbo2e2wwqhGwJ2uKlHQdd9mCnGG7U1+WMCFeOEpk0QVVo9WJIvl6zhp+Mw
-         xPpYstYJvPBqtGDFKFg6+Gt0Zff3BCgGwLz7/1w2MPDlMabivXz93YPAN4Lbhdo3mrKd
-         ZPNlgC2qrqD5t/roxcI77HZ8vG8A0cm1Ojs6LIo2VCCmXmBx05rJD98B2OllgHlO7Ib4
-         Lq9yG4Cvw69eGCHVV/Y8s49N9esJakT3p0Fej1CTaLPNH8z9gZxX/wxIRve7HSWzZpia
-         IBBL83i33J5UYZU+aznzpFtJrwPJ4LK/S5QjvQXadnbZ9aw0TweaqriDeUkbKmaDD8/w
-         EThQ==
-X-Forwarded-Encrypted: i=1; AL+hErF0P+aOcBMa++rDXnB3YEb6HER93yaUhoN7dRXiA3YMoHrTnc48VG8bRWRGkgiUtzdGAVR8DwQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvRCy8iF+KPSi1C3eP544eeulUI+L0hKahVO3Zhrqollo7dWcV
-	TOVU82UF+eRTa5E9GU4sayp0Fs2WLLaH3v8v9TePr4HlQ0S87TPee2I1BWP/
-X-Gm-Gg: AZFdTZf5gzQysLMTmueTj5liQ1kylXVfl7eCexZFmcnSeaVod6O7RutKU/HqBMl1XN7
-	aVY6OOhAoelgjwJ90sV/hKJhDpk3+TwvcH7DH3/WDeeiprroI7pH3TncGhzYRBz57EF5B5Q3Q4R
-	ixOuNEUlqmiu6kJ9IAFTrjrIXTAjvpMUniHWGMON9k7eeaQTtA2gqJxt9OK5nz2e9qK3K7PRNyU
-	U8ZFr7aGBlvvA4oAKZzHm1gQ0QwHHAE5pAdyO3+vGI1bFbbjo/dZikzvgJyRL2iONSITJo38KUb
-	vIWEvnJqczfjTxZ0iaZ1AEETKI/w9udEYDbqPhjTOjyjolBfdu+f9KL5v8D3UDhTWdZZuFOdyHU
-	b1rlT3h+OEq2p8LOxwAoWVurn8dDRL/h+EPs+89q355XeOArxjaA3EORj46mxWuedkrZlAuoXze
-	1G0YCWqp/COMf7ogfbkYleZTlia3DthciShXbpNydCjTpbV1BPPzvZwFSaMQG746RJ4SDP9YbMM
-	kr/G0+QvoAwyMpu0FQuE+4eMPuCz8fqCe/fOJmdyipms9RW03H2ZpAajYGt+aHqKMYSDmDH+tLv
-	ymgZov/grS7zgfX0kGXUbgEDzTlgnhnSGNdClkLlFXtjiy5skLDo5jTU+Ok4mf4ZyeXVNPAduxm
-	tYqffzmgKeXzo2xLzzKPBFXtqidV0AE4A
-X-Received: by 2002:a17:90a:e7d0:b0:3b9:b5d0:5eca with SMTP id 98e67ed59e1d1-3bbbbad05e1mr1358991a91.60.1797935187105;
-        Tue, 22 Dec 2026 02:26:27 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:2dc7:b03b:1671:e534])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c27e43c6sm14927042a91.12.2026.12.22.02.26.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 02:26:26 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Maximilian Luz <luzmaximilian@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] platform/surface: aggregator: Unregister platform hub device on remove
-Date: Tue, 22 Dec 2026 18:26:21 +0800
-Message-ID: <rc-900-20261201-vc-479-3e62a7b3ea7c@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kqNyooQZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797935191; x=1829471191;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=/X2dngvaKt2zWEwzuIh7P95cfc/KE5WWX+tOld3K3Uk=;
+  b=kqNyooQZ5XZqvYC2nWNbJkfxXDMMSvPI10Zi0ULCeGgTAi3bxMXOxORt
+   kMBicAvmRVoh4dITe6n3fMo0S2IMyV8RLC83jec1kBN5UGIOmjNXnf5V+
+   0ug430bnnlnHw2d4PvaMvR2hkBQfJYAIl54FIt2+r+fXUKzQPGIPlqFKA
+   9QF+pSpXHQpVLXyQ+PCkm+DFLYn5tmegGH8gDxi+MzQnClbvAlNsUEMMf
+   WprzjwZTtTf6SPn4iYqwMErH9F+Vf4I1DPkFV6tpOWVgkl3I2hVwe8/iE
+   FgGrvaY3ucczlHiJu/McWeet4D+T2OQT8CUvxcAN25cEiCpY3VwoW4eHC
+   w==;
+X-CSE-ConnectionGUID: L9q+blSuTPquw0Qo4xSX3Q==
+X-CSE-MsgGUID: a5X+lK5kQqOLsITb5CzQgw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="1009562"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="1009562"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 02:26:30 -0800
+X-CSE-ConnectionGUID: xKECjwVKTgGLlu4Rdj6gTg==
+X-CSE-MsgGUID: tZSd3cv5QHi+lxT9KkUDcQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="19335724"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.243])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 02:26:26 -0800
+Date: Tue, 22 Dec 2026 12:26:22 +0200
+From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
+To: qnncecil@gmail.com
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Jani Nikula <jani.nikula@linux.intel.com>,
+	Aaron Erhardt <aer@tuxedocomputers.com>,
+	Werner Sembach <wse@tuxedocomputers.com>,
+	intel-gfx@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, stable@vger.kernel.org
+Subject: Re: [PATCH] drm/vblank: Fix vblank count jumps from early restore
+ timestamps
+Message-ID: <aypQTgo_ITVRRjKS@intel.com>
+References: <20261211-vblank-restore-signed-v1-1-577106b6ecd7@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,64 +87,132 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261211-vblank-restore-signed-v1-1-577106b6ecd7@gmail.com>
+X-Patchwork-Hint: comment
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 
-On DT systems, ssam_serial_hub_probe() registers the
-"surface_aggregator_platform_hub" platform device but does not keep a
-pointer to it, and neither ssam_serial_hub_remove() nor the module exit
-path unregisters it. The device stays registered after the serdev is
-unbound, so when root rebinds the serdev or reloads the module, the next
-probe fails to register the same device name with -EEXIST, and the
-driver cannot bind again until reboot.
+On Fri, Dec 11, 2026 at 12:33:41PM -0600, Quinn Valencia Cecil via B4 Relay wrote:
+> From: Quinn Valencia Cecil <qnncecil@gmail.com>
+> 
+> drm_vblank_restore() estimates how many vblanks were missed while vblank
+> interrupts were off from the difference between the current vblank
+> timestamp and the last recorded one. That difference is kept in a u64,
+> so a negative value wraps around and DIV_ROUND_CLOSEST_ULL() turns it
+> into a huge frame count. The vblank counter then jumps forward by
+> billions of frames (e.g. 2875957030 at 165 Hz).
+> 
+> A negative difference happens on Intel hardware with PSR. When PSR stops
+> the timing generator, the scanline counter stalls and then jumps back to
+> just before the start of active. The last timestamp, sampled just after
+> vblank, gets adjusted forward to the next start of active, while the one
+> sampled when vblank is enabled again gets adjusted backwards to the
+> previous start of active. The difference can be almost a full frame
+> negative.
+> 
+> Userspace waiting for a specific vblank, such as the X server's Present
+> extension under a compositor with vsync, then never gets its event
+> because the counter has jumped far past the target, and the display
+> freezes.
+> 
+> Do the division signed. A result of -1 is expected in the case above and
+> means no vblanks were missed. Anything more negative is unexpected, so
+> warn once and treat it as 0 as well.
+> 
+> Fixes: d0bb96b4be69 ("drm/vblank: Restoring vblank counts after device PM events.")
+> Reported-by: Aaron Erhardt <aer@tuxedocomputers.com>
+> Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15621
+> Suggested-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Quinn Valencia Cecil <qnncecil@gmail.com>
 
-Keep the pointer in a static variable, as only one controller can be set
-up at a time, and unregister the hub device in ssam_serial_hub_remove().
+Thanks. Pushed to drm-misc-fixes.
 
-Fixes: b27622f13172 ("platform/surface: Add OF support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y, CONFIG_ACPI=y, CONFIG_OF=y, CONFIG_SERIAL_DEV_BUS=y, CONFIG_SURFACE_AGGREGATOR=y (object only, no new warnings).
-Not runtime-tested.
-Trigger: on a DT-booted Surface, root unbinds and rebinds the surface_serial_hub serdev or reloads surface_aggregator.
-Found by our LLM-integrated static analysis tool under development.
+> ---
+> Some background on how I got here. picom (with vsync) kept freezing on
+> my Arrow Lake laptop (165 Hz eDP, PSR1), often within minutes of normal
+> use. It was always stuck waiting for a Present completion event, and it
+> turned out the eDP vblank counter had jumped forward by about 2.9
+> billion frames, so the MSC the X server was waiting for never came.
+> 
+> Tracing drm_vblank_restore() showed that the timestamp taken when vblank
+> interrupts were turned back on was sometimes almost a full frame earlier
+> than the last stored one. Every time, the scanline read back at that
+> moment was 1199, one line before active on this 1200-line panel, and it
+> only happened with PSR1 active. Ville explained why in the issue: PSR
+> stops the timing generator and the scanline counter jumps back to just
+> before active, so the new timestamp lands on the previous start of
+> active. With the difference stored in a u64, that small negative number
+> turned into a huge frame count.
+> 
+> Aaron sent an earlier patch that warned on any negative diff:
+> https://lore.kernel.org/lkml/20260108165139.1381835-1-aer@tuxedocomputers.com/
+> Now that we know where the -1 comes from, Ville suggested doing the
+> division signed, treating -1 as 0 and only warning on anything more
+> negative, which is what this patch does.
+> 
+> With it I've had no jumps and no WARN over several hours of use, an
+> overnight suspend and docking. An earlier version of the fix also ran
+> four days without a jump.
+> 
+> I used Claude to help with the analysis and the patch; I reviewed and
+> tested everything myself.
+> ---
+>  drivers/gpu/drm/drm_vblank.c | 21 ++++++++++++++++++---
+>  1 file changed, 18 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/drm_vblank.c b/drivers/gpu/drm/drm_vblank.c
+> index 258b78a29c..cd6501c646 100644
+> --- a/drivers/gpu/drm/drm_vblank.c
+> +++ b/drivers/gpu/drm/drm_vblank.c
+> @@ -1591,7 +1591,7 @@ static void drm_vblank_restore(struct drm_device *dev, unsigned int pipe)
+>  	ktime_t t_vblank;
+>  	struct drm_vblank_crtc *vblank;
+>  	int framedur_ns;
+> -	u64 diff_ns;
+> +	s64 diff_ns;
+>  	u32 cur_vblank, diff = 1;
+>  	u32 max_vblank_count = drm_max_vblank_count(dev, pipe);
+>  
+> @@ -1611,8 +1611,23 @@ static void drm_vblank_restore(struct drm_device *dev, unsigned int pipe)
+>  					 &t_vblank, false);
+>  
+>  	diff_ns = ktime_to_ns(ktime_sub(t_vblank, vblank->time));
+> -	if (framedur_ns)
+> -		diff = DIV_ROUND_CLOSEST_ULL(diff_ns, framedur_ns);
+> +	if (framedur_ns) {
+> +		s64 frames = DIV_S64_ROUND_CLOSEST(diff_ns, framedur_ns);
+> +
+> +		/*
+> +		 * The timestamp computed from the scanline position can be up
+> +		 * to about a frame too early, e.g. when PSR has stopped the
+> +		 * timing generator and the scanline counter has jumped
+> +		 * backwards. A diff of -1 thus means no vblanks were missed.
+> +		 * Anything more negative is unexpected.
+> +		 */
+> +		if (frames == -1)
+> +			frames = 0;
+> +		else if (drm_WARN_ON_ONCE(dev, frames < 0))
+> +			frames = 0;
+> +
+> +		diff = frames;
+> +	}
+>  
+>  
+>  	drm_dbg_vbl(dev,
+> 
+> ---
+> base-commit: 45ae4867a164093be3c14b5840f01bb833481f83
+> change-id: 20261211-vblank-restore-signed-f8e169b508d9
+> 
+> Best regards,
+> --  
+> Quinn Valencia Cecil <qnncecil@gmail.com>
+> 
 
- drivers/platform/surface/aggregator/core.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/drivers/platform/surface/aggregator/core.c b/drivers/platform/surface/aggregator/core.c
-index 43d5988fb964..69b516312e25 100644
---- a/drivers/platform/surface/aggregator/core.c
-+++ b/drivers/platform/surface/aggregator/core.c
-@@ -634,6 +634,9 @@ static const struct acpi_gpio_mapping ssam_acpi_gpios[] = {
- 	{ },
- };
- 
-+/* Platform hub device registered by probe on DT systems. */
-+static struct platform_device *ssam_platform_hub_pdev;
-+
- static int ssam_serial_hub_probe(struct serdev_device *serdev)
- {
- 	struct device *dev = &serdev->dev;
-@@ -749,6 +752,8 @@ static int ssam_serial_hub_probe(struct serdev_device *serdev)
- 		if (IS_ERR(ph_pdev))
- 			return dev_err_probe(dev, PTR_ERR(ph_pdev),
- 					     "Failed to register the platform hub driver\n");
-+
-+		ssam_platform_hub_pdev = ph_pdev;
- 	}
- 
- 	if (ssh)
-@@ -778,6 +783,10 @@ static void ssam_serial_hub_remove(struct serdev_device *serdev)
- 	struct ssam_controller *ctrl = serdev_device_get_drvdata(serdev);
- 	int status;
- 
-+	/* Remove the platform hub device registered by probe on DT systems. */
-+	platform_device_unregister(ssam_platform_hub_pdev);
-+	ssam_platform_hub_pdev = NULL;
-+
- 	/* Clear static reference so that no one else can get a new one. */
- 	ssam_clear_controller();
- 
-
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+-- 
+Ville Syrjälä
+Intel
