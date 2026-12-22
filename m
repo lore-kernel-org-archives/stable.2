@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797932184;
-	b=MTwmxjoixLsbXbOKq6IlnZNmXfkGqpzSFvKQpqzX/3PHOP+BhmNjtnzismqErEO7ryhL
-	 dZDKLlYAXhP0y1SS+ict5dqJfQzwOhSd75VY9VyfXqCKsAPbkMw6acX8ypxTyhKH+1CE2
-	 TAGFIT+ril1EQenxqPrHyQ2FvYMvthjBxzchQcMJIfs6CcmK64lcIz+Q5L5GWmEj7UtuH
-	 lyN9Q/jMi2BfChOi3Nxq24MqxQNtL/+4t6zHra3/SC6WgXpVYbnnz+QJ7MtloO4LBP4tY
-	 9RYUHXfaZ1Cg72fElS8kLNfczK9JUqfLt1lP1RAcZ/oZEoUnt3wKM+OmREY3C6BsFGw==
+	t=1797932181;
+	b=agaRdC4ad2N/JmS2e8GeWFgJOu7rxftPCnJhkHaTZGsPhcelzCIG5G4naP02u4WbxOrp
+	 n7EIaMwcH1Nd4w0Jq1GsxirbpnAf5jdr+UKP/i6bKN26DXFnlmBsOMoLUC1v2mbVPb1Jt
+	 VYgwcdhNVOXuT0wizQReCsUI1dIWFdaeTFaoLQadZjqeRlC8r+Z6kpdBj7EgYWqdfXfJN
+	 95hsIbo/3edIfMBhlP6x3tI0AzAt3nL1b6dPEaNQNiG7061UV31fMvYEhq5o8oQ6e/wpI
+	 enutctMldG3oFBsPXy9SZmD5YnMWCwWv/j/1kp4U04rgZuVMuoyizXf2zLb4AWOODWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797932184;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=50uIV0TN6Hx5jXV6WuIpmSF8al0CxBXu4nY/kLDH79Q=;
-	b=QKZf874EA4V9lE53ddjE376Fl048vP56l4WusKs4EgyWyvcj7GXr+9ykMUDmaghnjoC2
-	 KSGPSrIzu86N14wXtI5JbJDFEF40n8nDc6hwPNJd0Af2coiXA7+bz0HhHHJv+ptuAMJIU
-	 aiho/nm7k098DfScBqQZmFpE+koDorNDiNFwpugwDReqWiegd9RJHDMwuFivWivUKdglR
-	 taOZA8xIMO/V+IXBRYqT6ydL6xhxsxQ4B4K8ZjGuqdnkG6hhaD9Cw9d3sX1vNv4HkjpSE
-	 7ugqsdL49jPja01T8I0n8Nk2sKJlv59e8z0xscXVCBmJOkuT9gpR+PTNj6XCQNwXHdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932181;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=SBymr03IY48n8j5Ll9CSgRyF4xSoe8EGbBl6J9hSR1g=;
+	b=5m99sPU2Wp+IHUZ/EULhmGyJ1WTbm7TfH9ztKyhRs4M0kiCH8mUtIMflZO+rvqF3Yt59
+	 Ug8f8ffp2rmg+bjPvU1xigq+T2Gl+Hku3hEVJWlHb9xoLKdof6Nw2RxaC9sZ+6Fk6U8ae
+	 ITkQ7hCIncIIp5Cs7gO93Ff/O0QZmNdpt0mUDlljExhAxJPx9owwxw7rEQwJTW+eAmv67
+	 Op1LTgUYfG+19xDYEgnbNPN31JQ3kdv4Z6UKMiDnWJMTZfbyDe/FgJyyeC6O9AQeAg4+i
+	 2hJnOU/sdfpUmMAlQIpm/FG2+vXsmprhAvTlNSJ0W2v+wWZI5wYKMyC9sUNHKKYTodA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=makrotopia.org;
 	spf=pass smtp.mailfrom=makrotopia.org;
@@ -24,18 +24,18 @@ Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65FA7606A333;
-	Tue, 22 Dec 2026 09:36:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65FA7606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E21A606A31A;
+	Tue, 22 Dec 2026 09:36:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E21A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
 Received: from local
 	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
 	 (Exim 4.100.1)
 	(envelope-from <daniel@makrotopia.org>)
-	id 1xfuZw-000000004zx-38Hz;
-	Tue, 22 Dec 2026 09:36:15 +0000
-Date: Tue, 22 Dec 2026 09:36:11 +0000
+	id 1xfuZn-000000004zd-15pb;
+	Tue, 22 Dec 2026 09:36:05 +0000
+Date: Tue, 22 Dec 2026 09:36:02 +0000
 From: Daniel Golle <daniel@makrotopia.org>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
@@ -54,10 +54,9 @@ To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
 Cc: stable@vger.kernel.org, Marcus Cooper <codekipper@gmail.com>,
 	Philippe Simons <simons.philippe@gmail.com>,
 	Krzysztof Kozlowski <krzk@kernel.org>
-Subject: [PATCH v2 1/2] clk: sunxi-ng: h616: Fix the audio PLL sigma-delta
+Subject: [PATCH v2 0/2] clk/ASoC: sunxi: fix H616 audio PLL and codec clock
  rates
-Message-ID: <bda63b6bf8e81f9f91c91fac57ee481f863a1ae6.1797902264.git.daniel@makrotopia.org>
-References: <cover.1797902264.git.daniel@makrotopia.org>
+Message-ID: <cover.1797902264.git.daniel@makrotopia.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,59 +68,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1797902264.git.daniel@makrotopia.org>
 
-The sigma-delta table of the H616 audio PLL holds the PLL_AUDIO(4X)
-rates of 90.3168 and 98.304 MHz, which already include the M0 output
-divider of 2, and ccu_nm divides the table rate by fixed_post_div once
-more. The PLL and the 4x, 2x and 1x clocks derived from it are therefore
-reported at half their real frequency: N = 40, P = 5, M0 = 2 and
-pattern 0xc001eb85 (a fractional N of 40.96) give 24 MHz * 40.96 / 5 /
-2 = 98.304 MHz for PLL_AUDIO(4X). Store the rates in front of the post
-divider.
+The H616 CCU reports the audio PLL at half its real frequency since its
+sigma-delta table was added, and the H616 codec support was tuned on
+top of that, so the two errors cancel for the analogue codec. Other
+users of the audio PLL run at the wrong rate: sun4i-spdif plays at
+twice the requested rate once the codec has moved the PLL to its
+sigma-delta setting, and an I2S driver for the Audio Hub that asks for
+24.576 MHz gets 49.152 MHz.
 
-Fixes: d0c322b6e4bf ("clk: sunxi-ng: h616: Add sigma-delta modulation settings for audio PLL")
-Cc: stable@vger.kernel.org
-Cc: Ryan Walklin <ryan@testtoast.com>
-Cc: Andre Przywara <andre.przywara@arm.com>
-Cc: Marcus Cooper <codekipper@gmail.com>
-Cc: Philippe Simons <simons.philippe@gmail.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>
-Signed-off-by: Daniel Golle <daniel@makrotopia.org>
----
-The H616 codec was tuned on top of the halved rates: apply this
-together with patch 2, which doubles the module clock it requests.
+Patch 1 corrects the CCU rates, patch 2 doubles the module clock the
+H616 codec requests. Either patch alone makes the codec play at the
+wrong speed, so the two must be applied and backported together. I
+suggest the series goes through the sunxi clk tree with an ack from
+Mark for patch 2; taking it through ASoC with an ack for patch 1 works
+just as well.
 
-The real rates follow the PLL_AUDIO_CTRL formula of the H616 manual
-(3.3.5.12) from the register contents (0xb9042701 with pattern
-0xc001eb85 for the 48 kHz family, 0xb9021501 with 0xc001288d for 44.1
-kHz). The same halving made sun4i-spdif play a 4 s file in 2.01 s
-whenever the codec had moved the PLL to its sigma-delta setting first;
-with the fix it played in real time when the PLL already ran in the
-rate family of the stream. These S/PDIF runs predate commit
-d0cd486a2b64 ("clk: sunxi-ng: h616: Let the S/PDIF clock set the audio
-PLL rate") in linux-next and were not repeated on top of it.
+Tool use: the root cause analysis, the patches and the text of the
+mails were produced with an AI coding assistant (Claude Code) during a
+longer session, which was asked to bring up HDMI audio on an H618 TV
+box, then to find out why the analogue codec played at half speed after
+the CCU correction, and to prepare this fix. It measured the PLL, the
+module clock and the DAC drain rate on the hardware with devmem and the
+AC_DAC_CNT counter, and checked them against the PLL formula of the
+H616 manual and against the vendor-derived H616 codec driver carried by
+Armbian, which requests twice the table rate. Pitch and channel order
+were checked by ear. The v2 split and texts were prepared the same way;
+the code is unchanged from v1, and the measurements in the notes of the
+patches are those of v1.
 
-v2:
-- split; the codec change is now patch 2 (Jernej Skrabec)
----
+Changes since v1:
+- Split into a clk patch and an ASoC patch, as requested by Jernej
+  Skrabec.
+
+Link to v1:
+https://lore.kernel.org/all/cover.1795815223.git.daniel@makrotopia.org/
+
+Daniel Golle (2):
+  clk: sunxi-ng: h616: Fix the audio PLL sigma-delta rates
+  ASoC: sunxi: sun4i-codec: Double the H616 module clock rate
+
  drivers/clk/sunxi-ng/ccu-sun50i-h616.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ sound/soc/sunxi/sun4i-codec.c          | 8 ++++++++
+ 2 files changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/clk/sunxi-ng/ccu-sun50i-h616.c b/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
-index 8f53605eaafa6..f18a025d20275 100644
---- a/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
-+++ b/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
-@@ -223,8 +223,8 @@ static struct ccu_nkmp pll_de_clk = {
-  * frequencies with less error.
-  */
- static struct ccu_sdm_setting pll_audio_sdm_table[] = {
--	{ .rate = 90316800, .pattern = 0xc001288d, .m = 3, .n = 22 },
--	{ .rate = 98304000, .pattern = 0xc001eb85, .m = 5, .n = 40 },
-+	{ .rate = 180633600, .pattern = 0xc001288d, .m = 3, .n = 22 },
-+	{ .rate = 196608000, .pattern = 0xc001eb85, .m = 5, .n = 40 },
- };
- 
- #define SUN50I_H616_PLL_AUDIO_REG	0x078
+
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
 -- 
 2.56.1
