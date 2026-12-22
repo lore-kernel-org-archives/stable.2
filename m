@@ -1,70 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797927273;
-	b=GEoVhpJeKN/R63qQ2rMYnPAh2yKAlE6qsCi3/X0LptuMANI9BXMfKGS/ICJ9SBPCZkyW
-	 u42EdlSOLb5Zi7UjR9kvJAw3CZonBUmY5i+JHKLM74JC6lQY2CmhDNjthd+WHFibK2+07
-	 +Y/l/oXUuUP8K90eKxRyo290xgMV1yBVLHkoDvGdpRS4ERZpBUZeYDJoMBI8oHmsS6yCg
-	 RJ3lFxjupvUX+2y8fqyusC+Gv+AC3Xo/MEC/7d79iaxGQg1Ie5CoKg6DfvwvdrDiEKBzY
-	 53ml+1pABO4L8wLHWwuXhy+uZVvNKmwX2aGFZyejEs+uCfvuI/qA35aXICw4GustUgA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797927273;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 CC:In-Reply-To:References:Date:Message-ID:X-Mailer:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=dq2EmepDDRSFrgIPNVpUZCdMtrfPPYVxmMF799T+o1U=;
-	b=XUly46FBXnck20AXi0TBUBxV4tDNBdk6Mp7PiM1N3XmfARVem/YxDqLD8RcpEBnmFeNi
-	 DV7epph1Z0ngOdtWDdXEtA1qP3wdCkD7GCEMkyRM9S2gLQXCl2JeVLnoUp0HOF27Y2WPy
-	 +5Q17OIj4iE4SefKXTXkjG2TvnL+UxtalCSrEFCHmVYVY/VWNEl8HZfhsrU6M5IR9Q8FD
-	 JAOaRUgjixyksIUq/VOTW3sqLUK2yVJAcqytYru5+MGI60oB+EGPkITOtWXFTcOp5rDbW
-	 x3qqLJA0lWZ022OmH3ccrdxKopSr65PXH2SOBShIwanAm5DP4axVModPzea97MSBH/A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="IQ6/+BLW";
-	arc=none smtp.remote-ip=52.26.1.71
-Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797927381;
+	b=5sjbC1yyx7uEayvvU+HSxhrSokc9GvydiNIyg1WKnhYB56WHrfW62pQ5tEeRG97k20y/
+	 4gYqmWltPuvRDXXXxZ0wes7/TPhcZ5WmXxIh5nH2Acr2NPsaQoinukINB/YrfLnFqkq+q
+	 YZBGqmxNUtu0DygQqij1x7G6onorMMbGs5iDtvXuZZeH+UOXtaqkFUoeXYu3ni1gI+Kzc
+	 G2igLds4fpWGWjtiUZKFOoe2V2XlEcUnjQ/FR+07QiqcyqnWBFpgUCsqjFA4YIHReQKGA
+	 LJvdZeRPPp5HT1a8lLgsU+ifUy/70ZlbCETfdPRfIf79qN8EL5w710e2OYR7A8Yg9fA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927381;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=brK6+HaxIkBUpiml7Hto6hcONtRT4SU0KSOODAW6YkM=;
+	b=pADVgWgn8TmzlpVIzygQdL3rQgEpt3nRErO2KH5Qju/uRDvOjHd5lAjfiek8qDY40++a
+	 +5JJ64fpn52P5JTTeaaEpOs0vMbKDWYjTb6cbsGNAYSUgs+Ape2MpjLjBjmODrSffKlTC
+	 BtngCoLN9rdtishFbdNkSkmkLM5Lf7Qh1NgfdQRHqulhGiZPiGnWWJ43mP+O6CCsIdV+v
+	 Y6SAkrOVhLwr2kSnzsmTaGAB9YsIcCF/dCUeaRvFC0VOUz7nLQG95Jx7BGANPOZdP3+PR
+	 A4+EATX2i2CmWf6+nDWoZQ9Td6uvVb2UwI+7HsK9KprOE0z3IiG9vA5zb1tlNDaldOw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=mXml0tf1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.17
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010017.outbound.protection.outlook.com [52.101.229.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9981A606A689;
-	Tue, 22 Dec 2026 08:14:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9981A606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EAA0606A688;
+	Tue, 22 Dec 2026 08:16:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EAA0606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=IQ6/+BLW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797927268; x=1829463268;
-  h=mime-version:content-transfer-encoding:subject:from:to:
-   cc:in-reply-to:references:date:message-id;
-  bh=dq2EmepDDRSFrgIPNVpUZCdMtrfPPYVxmMF799T+o1U=;
-  b=IQ6/+BLW3G9OAc0/097Ui8nv2OoZq3GyLWon5GDv1pJ0If2i2NRvqAdd
-   dPR3iahFjIrRQ6H87tUt3Xh2qSEAPr93cnmzZB9uR/0By9sQK072/i62u
-   PWfiLXdblklsm6BezU5ZD2GIl8x+8VV5foI0jVTTigHlarhSbF8R20JFE
-   ja5kHr7HwcnUdUkbLM1RqyMwwC0gjY+AlfAozlXv2nvpxY85//qC0xrp5
-   GOPQmRWU6cUolE7GJ+ysvbb7/1Oq3C2WI7xcuoyIDkkrjDv7gDwpYDm+J
-   KIkHJYqDd6+0qMBxrRXQMXh+35i1EhjD5rfo5dbQ6ViPWGHJlEKAG6CCq
-   A==;
-X-CSE-ConnectionGUID: qTVpkM77R/qgdsuwMAjGDA==
-X-CSE-MsgGUID: dTwC/nuvS92S2RT3MZ16Tw==
-X-IronPort-AV: E=Sophos;i="6.29,119,1794873600"; 
-   d="scan'208";a="37730423"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 08:14:26 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:28247]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.249:2525] with esmtp (Farcaster)
- id 96ece614-bd92-4fcd-ba04-040c78e3d473; Tue, 22 Dec 2026 08:14:26 +0000 (UTC)
-X-Farcaster-Flow-ID: 96ece614-bd92-4fcd-ba04-040c78e3d473
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 22 Dec 2026 08:14:25 +0000
-Received: from dev-dsk-giladben-1b-8ae09a52.eu-west-1.amazon.com (10.13.227.3)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 22 Dec 2026 08:14:23 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=mXml0tf1
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=XX1pm2Q+feHQeM5v1ap2eJ6oUzJ7M03RWRrckawrhKux03wPskT3OjCJEvdIaGCnAC3hLnWAqoFSb3tgzaMn2hEQ2qwqpkg2cMUJgHwkgW0etl0lXQXtAxCtm1U5uTal2eNTCGEsiUUBdURf2N2GKrje3af7WQm/HyprFmUp4OyZw4ZcYHJ9jypX7hPFPDae8pllu5yCAWhk3Tu00utVUhl037oYlSGH2bWcBadnKFTMQbN8HtXx/vUsUWEQ2uDzAkRXHIMjti8rQ7+HD/u8AVwJ7JXtJMV8M+xpWXfs6IVahVLvNOPXcvTNJ4Eie+fDMkIOliCsVa1fa6ByjSS/zA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=brK6+HaxIkBUpiml7Hto6hcONtRT4SU0KSOODAW6YkM=;
+ b=pzcjTF5f5NeyHHoTMjsLLcTPnxvggWu0aJhSsElNoyvWj15Sjm9AwxdKKbGEJ9NTih+bhiYqc0RipgoBgDJ3f5OaEoKJcrYorhliV6Ah6MIdl0QxcpsQZYKBfWC9dUYP+B+xymnmbvZgZvwLeJfkVqcNIQ8fjA1t1Qpc9JKapNZmj8+XXIJhL9yNUZn7fvLQgrcRyaXFJnfKLCx3720fCRK+RISqENFYg0qwvc7n3Iu458PM8Pdwdh92wdx0VMnPGk4JzfFsBWRvbY0RfVBdwhaOf3noYi+IqSctjXgL07CCZpYt08/CqOM/EyvwyuET1Y3hP4UtHjmMPJX5ToOwGA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=brK6+HaxIkBUpiml7Hto6hcONtRT4SU0KSOODAW6YkM=;
+ b=mXml0tf15SPXgOiFWSH7YmezWQVWHAgUOTnVsl2wtU6xLaLo1MBT2p61sCXevIW3VpcPWtWPk4MVKOhKA5GMFi7ljlExPj5VgcNsLXp9piB9Qif92Cf7bAu6FBl8wXsKerT/s8F4tRwCDhGWX/b1gIFaaku3r1bekSaDLsQ0CEQ=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
+ (2603:1096:604:521::15) by TY5PR01MB898389.jpnprd01.prod.outlook.com
+ (2603:1096:403:532::18) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 08:16:13 +0000
+Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
+ ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
+ ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 08:16:08 +0000
+Date: Tue, 22 Dec 2026 09:15:49 +0100
+From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+To: Biju Das <biju.das.au@gmail.com>
+Cc: Biju Das <biju.das.jz@bp.renesas.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org, linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Prabhakar Mahadev Lad <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] drm: renesas: rz-du: rzg3l_lvds: Fix next_bridge
+ refcount imbalance
+Message-ID: <ayoxtXtYrKAbca9B@tom-desktop>
+References: <20261221180042.1026724-1-biju.das.au@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221180042.1026724-1-biju.das.au@gmail.com>
+X-ClientProxiedBy: LO4P265CA0186.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:311::13) To OSOPR01MB295138.jpnprd01.prod.outlook.com
+ (2603:1096:604:521::15)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,82 +104,114 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] net: ena: report a generic reason for unencodable
- resets
-From: Gilad Ben Yakov <giladben@amazon.com>
-To: <l1za0.sec@gmail.com>
-CC: <akiyano@amazon.com>, <darinzon@amazon.com>, <andrew+netdev@lunn.ch>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <vadim.fedorenko@linux.dev>, <horms@kernel.org>,
-	<itzko@amazon.com>, <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	Yihe Zhang <l1zao@zju.edu.cn>, <stable@vger.kernel.org>
-In-Reply-To: <20261219044056.3893997-1-l1za0.sec@gmail.com>
-References: <20261219044056.3893997-1-l1za0.sec@gmail.com>
-Date: Tue, 22 Dec 2026 08:14:21 +0000
-Message-ID: <179792726131.28453.10068065467947831204.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|TY5PR01MB898389:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5c1ba6c5-b51e-4d7d-d8d2-08df6003d4c2
+X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|52116014|7416014|376014|56012099006|11063799006|38350700014|18002099003|22082099003|261021121427099003|261009223027099003|261102123227099003|261028144727099003|261022105027099003|261021123027099003|261026140227099003|261022075727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	c6hav7TIEQPgpNMAcsvck+lR4TPs8ysq0sWojvCSuho1z4qwGJckyRSEHi7VDsY+gt7GWbuaoq1NrBLkbZTLROB/ycbyxjXBVna2oiW9/rMMRYWbWwPJk8rCLzIR9f5AQyBsOE66XzFvEPUkEeYnS7LNaXtDCaGPiAvIEUw6+cHJQna4sLQR/GQvC0SXK5LggiWtYCnqG7N6IJhdBc33QKYZKT6Bhnbv5wWb/DB0pFO+meXufi9ZpR7PuhqV+Vp2gUWcV9osuLHXQfxAF8uyBFcBZdEP4mgWHH1Qhef6VuTiAh0muH3UOZtFt9SjFeeqUw6H9/0vlKudjM3Rw5gSxLRtxcjLbKSXSi3qEY+Kwi5zVWzlWoAkgVvnMNVy3uGLp/5YLfPxBZ26OSP4kuoY6E7H+EYx5FogpsmND9nQCveb7FBsOjJnCuVoQtUDiEc+5ihvvbeF/61uHrUdbfEopLQGUS6/4spzLnqJ0saagqaw0j+uWZZJVSgPvd81zd92L4kLKMfsNAVlaoAjjx7ovvhLRCgrW8DqnWaGPUIZCPbMapQGVh+mwlEKsvAFIxQCRDYV5aKJJ/yH6DdNlPcs3n0eqnepBzycmj9UuGeP0uOX+Z19FP1UtuQAx5i1FeSSp9l+LXbkFfNLTbKQng4l4JlSUsfB4mmeOHDrsMJRzLRDisDKBaYKb25N0k8J0/u05k1Ej6orSiEyoMreSWMIs8yqT6wXKE4L6rMr88aYsaI=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB295138.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(52116014)(7416014)(376014)(56012099006)(11063799006)(38350700014)(18002099003)(22082099003)(261021121427099003)(261009223027099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021123027099003)(261026140227099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Dh7SVWE62OnJIidjYqsHBtW1NA3ngtdaGWUB+LUIncyPQ9kqGPezH309jpO2?=
+ =?us-ascii?Q?U1dUx81kjPa2NgPj601i1KCTP6Xz0EdRq+jjM4WWQbvSyRN/FlRErNPfp5Yu?=
+ =?us-ascii?Q?owSs9ZKzb2WmanHYyYukQJ47LLv/lO6sSrxmcUW2alsTDfYH31BJV4kvClFg?=
+ =?us-ascii?Q?NDnuQ+KD3+yxht7PUOlrYJsG4kPCTuNukI9BQ65ngn4WVP/RjN+R6WVN94Zx?=
+ =?us-ascii?Q?mdwiLP/Sxhn765VzToWA6zcBfc5hQq6q7hitqp12NQ1iOGqPN8XzpajilH9Q?=
+ =?us-ascii?Q?ksQzwZ9gtD5lg1um/JJeePkRo1phUiuwEfN61jYojHTbXdfP7TRFdKg6TvaC?=
+ =?us-ascii?Q?KbQ0+Thq4Cr75JvwFRVnlTcJajK6cRWGJYZVcv8qrapnCCMmh9cWAPudVOho?=
+ =?us-ascii?Q?SbiEP7JPJ0WbAuye7Tcu137WuauI6bhM5G0PB/cVMic6N7kwwVt4mhluem7G?=
+ =?us-ascii?Q?gdOXtslkWM0w/Bfksa8BWc6D8TmQwfOjWP8876k40tfn3MLiQravsazAoA64?=
+ =?us-ascii?Q?/WzNXIK1zw7snN++rvXHdfmkIv5DtUKULQ0eNQ24xULf2wyMPT+fCYmMXWzs?=
+ =?us-ascii?Q?ZeMndVeDLeJcKyULSzhhUhfSd1XzJuIjfL1iPCi0nxC33k4VkeGBhmDk/SB6?=
+ =?us-ascii?Q?NcvAu9LidxK3JUV5/4LgLZBtc6bT2O2wIQEJGCFsVr/gOk03A2lHotKQQKvV?=
+ =?us-ascii?Q?rKKW5Q77tV2JwQmnQ10+EMZfJAS+5TJV4JbmLLoaN5h1UKblxy8MF4OzgQO6?=
+ =?us-ascii?Q?wklxvazDr9XiEaDK3MimEZ7T4DODyydbI/oaaOtO3gEqY4dhBjLa+khDawT1?=
+ =?us-ascii?Q?Y84PBEp28jeg8NuNuyaJSieSEJXcFa+w4mgQjslpC05YrkAIN8VBOjgMq4VS?=
+ =?us-ascii?Q?7xe5XHxpldlI7YRJasQB5fBoSpe+fguQCWaN4961cMDf5NBmTq3e8GTxGDQk?=
+ =?us-ascii?Q?VC8DtEvERvXyeFnRv9hd2eU3ZVmQarugzbAZMFnhNa6QQn09nRcQqTGCHFuV?=
+ =?us-ascii?Q?a7yKcyu/pLUEiT60QIlEBZIvIxt1dPoL6lIVhydHutati4KGhHkjZ6ATXi/I?=
+ =?us-ascii?Q?5hsVBKcL4AGKQwbBz/MHR0KKJVS/zSqwiGCWo/UYm9trQmVWUZ/pu8J3gmlm?=
+ =?us-ascii?Q?SHv08YmYnGfbEjhz8Pu93KGpaO/7zH37OCjJV8UA4xPSkLG+6RKIkxpQBZtC?=
+ =?us-ascii?Q?oNHfP7rH7ZTPpA5bedjtAmeQ+z1Nn0dfcdq0Q734dnFrofrcwg/zn5yBtR2x?=
+ =?us-ascii?Q?PDMtDmWEtsCXQWpu7zvDDt1u+Xu1THbaRVjBStmvjfIczrqidRCZalskhV9I?=
+ =?us-ascii?Q?YPHAvUcR2kut3c5CEZD2p/vCCHgWq01AyU/iPCgBQI+pL5g9VVtBibfWWHvD?=
+ =?us-ascii?Q?L6rGJIqidI8LGmO5h7ymWfht1BmNQu1Mm1CQ3cPe62bJWLoLcotftzq/u8vt?=
+ =?us-ascii?Q?1DEViCThR8ZtzHfUXDRKX5f5kNVBQXmv3BKf7DIzWgQ3ISwzMVjFOfmoD71i?=
+ =?us-ascii?Q?IagQJBvzax4YFa34qVPnmMSbplsJTs/o7TihDbv8fXUtZw+wqXell8ClHS48?=
+ =?us-ascii?Q?e6DDNm7lYzVdUHLLzk6UEGdYArvRgF3Ku0Rvw5fC/Gnuwm/GKw+NVGF2UtIj?=
+ =?us-ascii?Q?h2kf6w2AC6krblS/hPuXSb/FFJPU7cFZBCDyQBMv5VET4TqGoWCtGh4jVZXC?=
+ =?us-ascii?Q?Q77t3JQtBKZWuF0beH3mFcXakV+4ryIXy9jeYi/n2p12Q2e18diKNlB8KJ1e?=
+ =?us-ascii?Q?lG+qscHZUA67aQfr4E8v4VCfAcpmw+aGSvSQeanoI+XCnGTUsY9+?=
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5c1ba6c5-b51e-4d7d-d8d2-08df6003d4c2
+X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 08:16:08.4224
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: nNTH+AKcZbAs/K0S77H4U/+z+z+5DhFKSEcEF9vo1i27G/Tp5BnF+xCLOayawtoWvF1FUBDa69fL1zKnAtI8wGH4viOGIJLyIbg7IoFFTAqMDXPmp6+rd2IMPH3eq/oU
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY5PR01MB898389
 
-> The device control register has only four bits for a reset reason, but
-> RX_DESCRIPTOR_MALFORMED is 16. Shifting and masking that value reports a
-> normal reset to the device instead of an error.
+Hi Biju,
+Thanks for your patch.
+
+On Mon, Dec 21, 2026 at 06:00:40PM +0000, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
 > 
-> Map reasons that do not fit the device field to the existing generic
-> reset reason. This retains a distinct driver-side reason while avoiding
-> an incorrect normal reset report, without inventing a device protocol
-> value.
+> The bridge core drops the reference held on bridge->next_bridge when
+> the bridge is freed. devm_drm_of_get_bridge() only provides a reference
+> owned by devres, so storing its result directly in next_bridge leads to
+> a reference imbalance and a possible use-after-free on unbind. Also,
+> devm_drm_of_get_bridge() is deprecated.
 > 
-> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-> Fixes: b37b98a3a0c1 ("net: ena: Add validation for completion descriptors consistency")
+> Switch to of_drm_get_bridge_by_endpoint(), which returns a bridge with
+> a reference held, to be released by the bridge core on free. Drop the
+> now unused <drm/drm_of.h> include.
+> 
+> Fixes: 7c4bda20eb0f ("drm: renesas: rz-du: Add support for RZ/G3L LVDS encoder")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
->
-> diff --git a/drivers/net/ethernet/amazon/ena/ena_com.c b/drivers/net/ethernet/amazon/ena/ena_com.c
-> index 9b14cddf4432..9f644f29fe66 100644
-> --- a/drivers/net/ethernet/amazon/ena/ena_com.c
-> +++ b/drivers/net/ethernet/amazon/ena/ena_com.c
-> @@ -2381,6 +2381,11 @@ int ena_com_dev_reset(struct ena_com_dev *ena_dev,
->  		return -EINVAL;
->  	}
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+
+Tested-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+Reviewed-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+
+Kind regards,
+Tommaso
+
+> ---
+>  drivers/gpu/drm/renesas/rz-du/rzg3l_lvds.c | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/renesas/rz-du/rzg3l_lvds.c b/drivers/gpu/drm/renesas/rz-du/rzg3l_lvds.c
+> index 99ad6445d359..9cfc753be62a 100644
+> --- a/drivers/gpu/drm/renesas/rz-du/rzg3l_lvds.c
+> +++ b/drivers/gpu/drm/renesas/rz-du/rzg3l_lvds.c
+> @@ -20,7 +20,6 @@
+>  #include <drm/drm_atomic.h>
+>  #include <drm/drm_atomic_helper.h>
+>  #include <drm/drm_bridge.h>
+> -#include <drm/drm_of.h>
+>  #include <drm/drm_probe_helper.h>
 >  
-> +	/* The device reset reason field is only four bits wide. */
-> +	if (reset_reason > (ENA_REGS_DEV_CTL_RESET_REASON_MASK >>
-> +			    ENA_REGS_DEV_CTL_RESET_REASON_SHIFT))
-> +		reset_reason = ENA_REGS_RESET_GENERIC;
-> +
->  	/* start reset */
->  	reset_val = ENA_REGS_DEV_CTL_DEV_RESET_MASK;
->  	reset_val |= (reset_reason << ENA_REGS_DEV_CTL_RESET_REASON_SHIFT) &
-
-Hi Haocheng, Yihe,
-
-Thanks for the report and the patch.
-
-Agreed, this is a real issue. Reason 16 is shifted out of the mask, so
-the device receives 0 (normal reset).
-
-The device does have a way to carry reasons above 15: an extended reason
-field, advertised through a device capability. We already handle this in
-our out-of-tree driver. The driver splits the reason into two parts and
-writes the upper part to the extended field when the device advertises
-the capability. Only when the device does not advertise it does the
-driver fall back to ENA_REGS_RESET_GENERIC. The change is in our public
-amzn-drivers repository:
-
-  https://github.com/amzn/amzn-drivers/commit/7975b2ed3235b243d6d012c3ee49ce28f1a18381
-
-With this patch, reason 16 is always reported as GENERIC, so the device
-never learns the real reason, even on devices that could carry it.
-
-Thank you for catching this and for sending a patch. We would prefer to
-fix it with the complete encoding instead of the GENERIC fallback, so
-that the device receives the real reason when it supports it. We are
-preparing that change for upstream and will send it soon
-
-Gilad
-
--- 
-Gilad Ben Yakov <giladben@amazon.com>
+>  #include "rzg3l_lvds_regs.h"
+> @@ -223,7 +222,7 @@ static int rzg3l_lvds_probe(struct platform_device *pdev)
+>  	if (ret)
+>  		return dev_err_probe(dev, ret, "Failed to enable Runtime PM\n");
+>  
+> -	lvds->bridge.next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 1, 0);
+> +	lvds->bridge.next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, 1, 0);
+>  	if (IS_ERR(lvds->bridge.next_bridge))
+>  		return dev_err_probe(dev, PTR_ERR(lvds->bridge.next_bridge),
+>  				     "Failed to get next bridge\n");
+> -- 
+> 2.43.0
+> 
+> 
