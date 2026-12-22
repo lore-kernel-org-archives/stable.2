@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797940994;
-	b=K3j39jOIj6cRC7MUJnbvVRab0JcCIVqvbiRVSkAXlNzfbcGI6PofUnzxIDocRgFdk32o
-	 5SxIQseFfGxP2DfCSwplhFuOMZDZsYW95x/UGA4FYz3FRilf7WLLiuifyJ2LV5u/3hrgp
-	 pV6QtoAzrptige2m74Mjzi+7f3bBSGfEeywDEGKBXX0iFUURCElePhpywcGs/DFtZe5cy
-	 c8ZqzsRGIKKu3TBbj6Zzwu6pp/3SJeH+kE2CG93KtdPLK0ArakLzFdT7pGfLOEbuJc1I9
-	 +gpQNxY2oTGtmAIuzjJKw8z8bqWsF0Rzrg3/voey1ZUSSeBOWGb6T8CcungEgQCbePg==
+	t=1797941355;
+	b=M6pT+6mtLRzMsPbkQDPqrr8l9Z3taMHjgLCxb5W4OE4AOgYiqs2mhr6z3MsBZFvXNnma
+	 ntYMomlo6loB8eTDFacsNdeVJRZlgVKaK745WOKTK3NEfx250CQKDW9OpRZmy+1G7utuU
+	 YB+alX/MJp49QAzc84Gjkh0+r40EuvUinwZcsjO3wtkYmm2pggOHWRL8hKYI6vEc1eS9x
+	 i7cgCYiZua1z2c069epMO+6kC90QZkZF2CGNLGxFcQ5TnTlvT2BW9l4KHbxhOE4+OBTjo
+	 N/N8EqcEeX6rbUcwJK88HcznVanJ/Vd3LYPOle7gEQkLd6EK+Qb9iJ+nilRandybUSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940994;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=I2Am8arAv4DYQKtiqePbBeWU9ugwJdgxRS2acUJeyw0=;
-	b=nZeJ1TPmq2UGt9L7auWYGNJf6XDq7i0+zf+RQIDG5Rhz0zDAXzB5iho8BsoAH1pS8F1m
-	 AjmFzmxDYIk2rVerF+/5j/vv7ke0+mDSqAJ5FoCnLP/LyEB1GphF8Yw4aQEi05EqfsC5b
-	 RvJgxd2yH3V1hb7nQmpNGcy3yv4i2fSfN7TSmfeu2Q4/80FH3QZ5KultX6lcXSeiK0tx1
-	 XPo4hb5UuU2F65ps5t3N8MqAynZZE8BuTJORmtpbTbOrajzmad48XXZ4qNJpkgrPslDCF
-	 6/YhknKD0dp02vZkEyuQeEC5egkaIKCFQEt/nS5YLd1rhqaTT0SOs2Hj/ZHd4i5eXdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797941355;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=q+2qfJD79lQaCNSiCcUaVtB53OR+MeoaDJ3RmAFQxeg=;
+	b=nUg7J23WmsuW43nm3k0eC0nZBTLa2FqroMvwd65JGkMsrNpvaTbMOL69NR6eoF3CsrIN
+	 //N2a4tnZilX1lthTnWAXxzz8HustoZ4tdHmyZjq7tHzz2hu2DdkmhOYY8PFulZ8LFs77
+	 M/v8TlU5iwO9MWRNVMGHosUDqQ8uSN60xmMl2CnPERMlSg+a5l3DdcPcdzjQzGdWzHqHT
+	 W2hASCBoYfi5gkFYBCfZdVgP72aJ0Jh24PU4gSy1v52RQtYYSkrxsdonDWZgUeREOTg6x
+	 BhNvcMDn0L7IPnxfyVyWVFk+8Lt6lhGN7bjc/7CLqAwF4D0z95Kzv8sdUKNuarNrnrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=B95RJADl;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUVslapp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF290606A33D;
-	Tue, 22 Dec 2026 12:03:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF290606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65555606A689;
+	Tue, 22 Dec 2026 12:09:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=B95RJADl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=I2
-	Am8arAv4DYQKtiqePbBeWU9ugwJdgxRS2acUJeyw0=; b=B95RJADlDKRn3ehuko
-	/mARLbfe3AiTz+5/xrxSy3I4GG5hMoR/yWSWxB9YbOxIqSIWRkNsbWNYOw4VOq/J
-	aK9AFBSR7noC+MAFlLJ5bmTPNDwdoYcI1P7XPYuKL4OX7eDxUdExQ/IuNFktdOA4
-	dlYGrc/ciKQhwHn/ARaMKyQwA=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3fyzgZipr5twXQg--.28144S2;
-	Tue, 22 Dec 2026 20:02:41 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>,
-	Jacek Anaszewski <jacek.anaszewski@gmail.com>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH v4] media: s5p-jpeg: fix zero-sized downscale rectangle
-Date: Tue, 22 Dec 2026 20:02:40 +0800
-Message-ID: <20261222120240.18-1-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUVslapp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34B691F000DC;
+	Tue, 22 Dec 2026 12:09:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797941355;
+	bh=q+2qfJD79lQaCNSiCcUaVtB53OR+MeoaDJ3RmAFQxeg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=aUVslappmRHPQRsckLONArS70NnLDPmMasAbA5mmnkDe91Y2D0Z0ECHQX5A1gSYa4
+	 LSNfTyRvdYUBEaE6FXdQWheog8D2qZh7NltjRaGY1ny7gzyElPWDTQxqICDnVMj51I
+	 HZgPvd3q1of00goSz54yU81Mp4kqVTWSXiZx9Gw/K6VOwRtrp9UExBTBXRg3932vEg
+	 zPNsaKVWV7EpvIHx33xflJPycgRJNpGBESpmM4X+5UWdYnm5vKe9QTvoiX3f2ztrbq
+	 hsxNFPyhamXlLHJysSO3TyR67hB35D7RjUsvNQwbPB0WJ8TBuA2aKbZrSlxx8kmcCZ
+	 UdsquDT5zN6Cg==
+Subject: Re: [PATCH v3 net] net/sched: cls_flow: pin file with get_file_active
+ before reading f_cred
+From: netdev-bot+sashiko@kernel.org
+To: tristmd@gmail.com
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, brauner@kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ tristan@talencesecurity.com
+Date: Tue, 22 Dec 2026 12:09:13 +0000
+Message-ID: <179794135370.3133.15088519853826572418@kernel.org>
+In-Reply-To: <20261219010612.580663-1-tristmd@gmail.com>
+References: <20261219010612.580663-1-tristmd@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,119 +65,154 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3fyzgZipr5twXQg--.28144S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWw43Wr13JF1fJw1rCw18AFb_yoWruF4kpa
-	yfGFnxKF4DX340vrnrXw47XF4F9r95JayUJFWxC34Ika15ur92vrWjga4DuF4DGwn5AF4F
-	vw1jqry5C3WDZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEtkunUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7QE3dWsqZuFuTAAA3K
 
-exynos3250_jpeg_try_downscale() divides the source size by the width and
-height of the rectangle it is given:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-	w_ratio = ctx->out_q.w / r->width;
-	h_ratio = ctx->out_q.h / r->height;
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-It has two callers on Exynos3250/compatible (hw3250_compat, which also
-covers Exynos5420) decoders, and both can hand it a zero dimension.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-VIDIOC_S_SELECTION(V4L2_SEL_TGT_COMPOSE) passes the userspace rectangle
-unchecked, so a zero width or height divides by zero.
+- [Medium] flow_get_skuid() and flow_get_skgid() in net/sched/cls_flow.c
+  now take a short-lived file reference (get_file_active() then fput())…
+- [Low] flow_get_skuid() and flow_get_skgid() previously did only plain
+  loads.
+- [Low] The patch adds #include <linux/fs.h> to net/sched/cls_flow.c for
+  get_file_active(), declared at include/linux/fs.h:1317.
 
-s5p_jpeg_s_fmt() on the CAPTURE queue with V4L2_PIX_FMT_YUV420 and
-ctx->scale_factor > 2 builds a rectangle of out_q.w/2 x out_q.h/2.
-ctx->scale_factor is initialized to EXYNOS3250_DEC_SCALE_FACTOR_8_8
-(0x0), so it is 0 after open() and the branch is not taken then.  The
-branch can still be reached after an earlier parsed header has set a
-valid out_q and VIDIOC_S_SELECTION(COMPOSE) has raised scale_factor to 4
-or 8, when a later JPEG header reports a width or height of 0 or 1.  The
-header parser accepts those values and updates out_q, while scale_factor
-stays above 2; a subsequent S_FMT(YUV420) then builds a zero-sized
-rectangle.  The v2 helper guard returns -ERANGE for such a rectangle, but
-s5p_jpeg_s_fmt() ignored the return and left scale_factor > 2.
+--
 
-Reject a zero-sized rectangle with -ERANGE at the top of
-exynos3250_jpeg_try_downscale(), before any context state is modified.
-This is the error returned for an invalid VIDIOC_S_SELECTION rectangle.
+net/sched: cls_flow: pin file with get_file_active before reading f_cred
 
-In s5p_jpeg_s_fmt(), do not fail the ioctl after it has already updated
-the queue state.  When out_q.w/h is below 2, cap scale_factor at 2,
-which is the limit this block exists to enforce.  Otherwise the helper is
-called with a non-zero rectangle and cannot fail.
+This commit changes flow_get_skuid() and flow_get_skgid() in two ways. They
+now take a READ_ONCE() snapshot of sk->sk_socket, and they pin the socket
+file with get_file_active() before reading f_cred, dropping it with fput()
+afterwards. This addresses a possible stale credential read since the file
+slab became SLAB_TYPESAFE_BY_RCU.
 
-Fixes: 3246fdaa0ac2 ("[media] s5p-jpeg: Add support for Exynos3250 SoC")
-Fixes: 5a71671af372 ("[media] s5p-jpeg: Prevent erroneous downscaling for Exynos3250 SoC")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
----
-v4:
- - Correct the commit message: scale_factor starts at 0
-   (EXYNOS3250_DEC_SCALE_FACTOR_8_8 is 0x0), not 8; describe the reachable
-   path through a previous compose ratio and a later degenerate JPEG header
-   (Hyeonjun Hong).
- - Correct comments in s5p_jpeg_s_fmt() and
-   exynos3250_jpeg_try_downscale() to describe the reachable state and both
-   callers.
-v3:
- - Also cover the internal call from s5p_jpeg_s_fmt(), which can pass a
-   zero-sized rectangle before the JPEG header is parsed (Andrzej).
- - Keep S_FMT successful in that case and cap the scale factor instead
-   of returning -ERANGE after the queue state has already changed.
-v2:
- - Return -ERANGE instead of -EINVAL (Andrzej).
----
----
- .../platform/samsung/s5p-jpeg/jpeg-core.c     | 29 +++++++++++++++++--
- 1 file changed, 26 insertions(+), 3 deletions(-)
+> diff --git a/net/sched/cls_flow.c b/net/sched/cls_flow.c
+> index 2ef449706638b..6ff6f2064b35f 100644
+> --- a/net/sched/cls_flow.c
+> +++ b/net/sched/cls_flow.c
+> @@ -17,6 +17,7 @@
+>  #include <linux/ipv6.h>
+>  #include <linux/if_vlan.h>
+>  #include <linux/slab.h>
+> +#include <linux/fs.h>
 
-diff --git a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-index 7670cc7..0c3e3e4 100644
---- a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-+++ b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-@@ -1657,9 +1657,23 @@ static int s5p_jpeg_s_fmt(struct s5p_jpeg_ctx *ct, struct v4l2_format *f)
- 	    ct->jpeg->variant->hw3250_compat &&
- 	    pix->pixelformat == V4L2_PIX_FMT_YUV420 &&
- 	    ct->scale_factor > 2) {
--		scale_rect.width = ct->out_q.w / 2;
--		scale_rect.height = ct->out_q.h / 2;
--		exynos3250_jpeg_try_downscale(ct, &scale_rect);
-+		if (ct->out_q.w < 2 || ct->out_q.h < 2) {
-+			/*
-+			 * out_q is too small to derive a compose rectangle from.
-+			 * A previously configured compose ratio can leave
-+			 * scale_factor at 4 or 8 when a later JPEG header
-+			 * reports a width or height of 0 or 1.  Cap the ratio
-+			 * instead of handing the downscale helper a zero-sized
-+			 * rectangle.
-+			 */
-+			ct->scale_factor = 2;
-+		} else {
-+			scale_rect.width = ct->out_q.w / 2;
-+			scale_rect.height = ct->out_q.h / 2;
-+			/* Cannot fail: both dimensions are at least 1. */
-+			WARN_ON_ONCE(exynos3250_jpeg_try_downscale(ct,
-+								   &scale_rect));
-+		}
- 	}
- 
- 	return 0;
-@@ -1703,6 +1717,15 @@ static int exynos3250_jpeg_try_downscale(struct s5p_jpeg_ctx *ctx,
- {
- 	int w_ratio, h_ratio, scale_factor, cur_ratio, i;
- 
-+	/*
-+	 * r comes from userspace via VIDIOC_S_SELECTION or is an internally
-+	 * derived rectangle from s5p_jpeg_s_fmt().  Reject a zero-sized
-+	 * rectangle before dividing by it and before touching any context
-+	 * state.
-+	 */
-+	if (!r->width || !r->height)
-+		return -ERANGE;
-+
- 	w_ratio = ctx->out_q.w / r->width;
- 	h_ratio = ctx->out_q.h / r->height;
- 
+[Severity: Low]
+This isn't a bug, but linux/fs.h is added for get_file_active(). The new
+code also calls fput(), which is declared in include/linux/file.h, and that
+header isn't included directly. It builds today only through indirect
+includes.
+
+Should linux/file.h be included here as well?
+
+>  #include <linux/module.h>
+>  #include <net/inet_sock.h>
+>  
+> @@ -208,10 +209,21 @@ static u32 flow_get_rtclassid(const struct sk_buff *skb)
+>  static u32 flow_get_skuid(const struct sk_buff *skb)
+>  {
+>  	struct sock *sk = skb_to_full_sk(skb);
+> +	struct socket *sock;
+> +	struct file *filp;
+>  
+> -	if (sk && sk->sk_socket && sk->sk_socket->file) {
+> -		kuid_t skuid = sk->sk_socket->file->f_cred->fsuid;
+> +	if (!sk)
+> +		return 0;
+> +
+> +	sock = READ_ONCE(sk->sk_socket);
+> +	if (!sock)
+> +		return 0;
+> +
+> +	filp = get_file_active(&sock->file);
+
+[Severity: Low]
+This isn't a bug, but the old code here did only plain loads. Every
+classified packet now does two atomic RMWs on file->f_ref:
+
+  get_file_active()->__get_file_rcu()->file_ref_get()
+  fput()->file_ref_put()->atomic_long_dec_return()
+
+A filter keyed on both skuid and skgid pays for two get/put pairs per
+packet.
+
+When several CPUs transmit for the same socket, the f_ref cacheline would
+bounce between them. It would also contend with fdget()/fput() from the
+owning process's own threads.
+
+The commit message doesn't mention this fast-path cost. A lockless check
+would avoid writing shared memory on every packet: read f_cred under RCU,
+then re-check sock->file after a read barrier.
+
+> +	if (filp) {
+> +		kuid_t skuid = filp->f_cred->fsuid;
+>  
+> +		fput(filp);
+
+[Severity: Medium]
+Can this fput() end up dropping the final reference on the socket file?
+
+flow_classify() runs with BH disabled. It uses rcu_dereference_bh(tp->root)
+and is reached from __dev_queue_xmit() or softirq. The problem case is when
+the owning task's close() runs between get_file_active() and this fput():
+
+CPU0                              CPU1 (BH disabled)
+                                  flow_get_skuid()
+                                    get_file_active(&sock->file)
+close(fd)
+  fput()
+    file_ref_put() /* not last */
+                                    fput(filp)
+                                      file_ref_put() /* last */
+                                      __fput_deferred()
+
+Because in_interrupt() is true, __fput_deferred() skips task_work and
+instead does:
+
+	if (llist_add(&file->f_llist, &delayed_fput_list))
+		schedule_delayed_work(&delayed_fput_work, 1);
+
+The whole release chain
+__fput()->sock_close()->__sock_release()->ops->release() then runs in the
+shared delayed_fput kworker, not in the closing task. close() returns to
+userspace before the socket is released, and its address and port stay
+bound until the work runs.
+
+Take a TCP socket with SO_LINGER: inet_release() passes sk_lingertime to
+tcp_close(). Wouldn't tcp_close()->sk_stream_wait_close() then sleep inside
+the delayed_fput worker, where no signal can interrupt it, and hold up
+every other deferred fput behind it?
+
+The same thing can happen inside __get_file_rcu(). On a pointer mismatch it
+calls fput() on a recycled, unrelated file from BH context:
+
+	if (file == file_reloaded_cmp)
+		return file_reloaded;
+
+	fput(file);
+	return ERR_PTR(-EAGAIN);
+
+That put could be the final one for someone else's file.
+
+The previous lockless read never took a file reference, so it could never
+become the final fput. Would a lockless approach work here instead? For
+example, read f_cred under RCU, then re-check that sock->file is unchanged
+after an smp_rmb().
+
+The same question applies to the fput() in flow_get_skgid().
+
+>  		return from_kuid(&init_user_ns, skuid);
+>  	}
+>  	return 0;
+
+[ ... ]
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219010612.580663-1-tristmd%40gmail.com
