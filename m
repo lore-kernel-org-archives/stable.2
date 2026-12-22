@@ -1,44 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.252
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797900051;
-	b=sdjCqnV7CCN4gFbwH7LGezwx5TqHP33ydkC8Hx4B6ViMx/qp0ufA9uopHna+mILX99p/
-	 0ORxPRjiNFjei1gFdSh8eii43guUvhgI4B5vI5mjquWg1hAtkxUYgRufIELpCu8VIlV7T
-	 2S/3x0+lzXyr40ZvGI1i8BkTzcolLqhu1FKSWtz1sQ4HDVHR61rD/exz394pmffNnqvPh
-	 BkVCgqYFxHMdILNMk/CRqFsaktvvyCXPlD5Mi3DBjI/nH8/oghgyY0e9YJUuEsQxEui5Z
-	 kDvbbEQvQf4FdnMDDtIwHEpjlcyXXMCEIYNwXNeBa/Nv3APBpTzqwkMU7DVsTpz2tVg==
+	t=1797900472;
+	b=TLuqngKoAf7JWgpQchF9QKBGalEidzRPDl1+Mpg2Z98cwhZfxbDOKLmZCvWAmmvddhzr
+	 GkuWcxQZRGglYikY873k0NFRndXE7MIb3NC0KcqUTzQiixkbw+I0xq8mGxn7HDDDeifHf
+	 0PZ1anjTqSVsqI2j/D0ci//L5j5pCqhVkJGwUyqgqiRyDGghuEJrcyoympAEe0xYRLhfG
+	 tCvs39vxO4t7TAgcs3iY78iE2NZpE5cdPxkbmP3cRSz1dAfRt774k1qXY0fc/We9sGEh6
+	 /xzUeJgZAXIlCmTAleSPcuwHPN0DQvoLYshues96jrOrHzzyuo3/Em38eNw+sd5zWXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797900051;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=vbm/4URHi/sv4RMCpLg8ZBjRMD/QpfhuMtyme0Qn8ys=;
-	b=SikQq6r8Xy4EhrcGFnuKE7WZM7hrzDD2YaJYekK5zELazx8WY4K4uDqrF2rzzWdCy9tq
-	 MZ+ZQktUHDKM3qVd1WlmYVLbVc1Nx9il1vIeB86da+VlTc3h6TwEQAH6RtqUz4ZUEnqIQ
-	 tdheRSN5AD26yqZhV8svVhrGCwhFGiHq8y/z0AZHIH3AWd0WNZTYQNLKTyg50sAZXJaP7
-	 f1j5fVfBxAs4x5cmQkI+AeHTZykJfh1aB12CAcIS2jq1Immk5KFH7r/YBzf0INSGXb9Sp
-	 4UGUUq1y8lApBGETfjhPFg0LgTS+26f5wyLxhtN7x3woNp/syWvM69cbFVDnvDapNow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797900472;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=A2IHNGX6aLuy2ZnjChB9fIwnjj3DDCyZWsNBTwkohdY=;
+	b=sfuYamopgSOSUic5t3Pkhc/kN2p6Q2/fzzFewsr1OXwuIwtKmN9vHEKlKfQSXoDyiCzT
+	 2xrmtR5S2+UQk5nw4O0S853C7GNcRRyJ4d8j7Mo0JdRsmPsXk7jyLlP2duyhVoJQq8As+
+	 aDEbAarUjZzXHiM976KWsExZjgZkZnh0dIE3geklUFMUVwCehT1U05V7R9OAq9t1NoCrF
+	 +HAVRRgrV01rGMEpOhJ3xDzkTcp6u23M2DMasE6ZpP4XBXSz5Y4UYebwCrRPNdHmNLawI
+	 +ik2b1e2GxzYFvrqWrS2skOom5wmUy2vrED7wEoE/zCoIjITIV9JRzbswMswAsKa+vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b="F2RQ/7jj";
-	arc=none smtp.remote-ip=103.209.128.252
-Received: from mail-m128252.netease.com (mail-m128252.netease.com [103.209.128.252])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=vzaAOnKF;
+	arc=none smtp.remote-ip=209.85.219.45
+Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D167606A31A;
-	Tue, 22 Dec 2026 00:40:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D167606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00859606A31A
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 00:47:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00859606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=F2RQ/7jj
-Received: from [172.16.12.48] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71bfa2665;
-	Tue, 22 Dec 2026 08:40:38 +0800 (GMT+08:00)
-Message-ID: <c34af693-a5ed-4ebe-8291-da33b00db59a@rock-chips.com>
-Date: Tue, 22 Dec 2026 08:40:35 +0800
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=vzaAOnKF
+Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-92485961ff3so1862686d6.2
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:47:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mojatatu.com; s=google; t=1797900470; x=1798505270; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=A2IHNGX6aLuy2ZnjChB9fIwnjj3DDCyZWsNBTwkohdY=;
+        b=vzaAOnKFHEuIkmHtu06Sli6AavJCfkrINHh3xkNvOAvfCOXu+AhxWfwmdkQ3GQw773
+         MImm9Z0F0tk0AJJbiPGCSSrfAYjYBovPtVkL6JtJDt17mMftLqpvJtBFMdBgCTIynR8Y
+         +4pOdySRh9cA7O53ZMA6wKx3f5+HZu7C9DBNY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797900470; x=1798505270;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=A2IHNGX6aLuy2ZnjChB9fIwnjj3DDCyZWsNBTwkohdY=;
+        b=MoIyo5jBu5hmXcEc2dMQ4LoiI50upU4ETyblulMVB8bC6BUYat3j5FGVtiG108Isda
+         ojsBa0QgnOvpLviiFkUAWvomKuvIACGTHuCwZpuoCufNYP+/uH3oFgqwqZwmxu5hJF6g
+         pVTIBb6WXW5tk7+GPk947VdN/YPv2f8MUUWiYJqfYaPeHEpVY/RvSRPDRq4/gNjU4pnR
+         YmnZzgSPhQ+vJd8tLOpRDrlKiHYos0pv/5VHWa9uSi3HPRqD+RAH2oynuUvbTwQpo6kN
+         cmF0EKwa4vt378Uvei2a7ygM3JhuLMVUFD/AzYt8MRUjKVHyFF+1bOLxuLQ7G4VRBodM
+         bGAg==
+X-Forwarded-Encrypted: i=1; AL+hErF5EKYt8wVXAXhtqWdbaXl2LnZIVeb0oqLCKzn/nr/mlBLLXTRjXOatW8kxQ8LpsSPI0V89Uq8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3maga0XpOUYcR2ofQhf9TAh/0tU8iZKlz3SHztzFl8GXKEPgX
+	beieU27zqG3+PC6R0BmjuTwprNigvJIwDy4QThA+IZvN96ExAt+vn1X0+ltUaGMUGnGGmECl5QI
+	ZB5TTlQ==
+X-Gm-Gg: AZFdTZe0HqQrOcsMdou1Bu1LDQmYf6dmZ/eFli1L1y6MenQbIeqHs70bYZahN2BuzI8
+	/1SxgoCnlWjF603BMBj0xEyEAFyPfLLacz/xHr6cG/pBecAINYNIxFBEazb4rzxScGrD3kvCzPg
+	g+u7MlfJVpnAlcEp7iHny6dn0L1pTPqXS1WGBp4zojoOOAZmfUPGtr29+/pyUXe+K+JKtKk7Zfw
+	DmJGdKnf2IhDf6IGfmdJG7z3+5bUOmcTXZIRm/RCGxotG/p8z7m1LkytCi1hohi8RBiNHmCqved
+	XDvpQumk9v0cmrxink5F1QfCzaODduGVLqdU504kSI1BKoyeeR4WpHhouVZgcqPWhAJTMDzjyty
+	HzM9QLh64iGKwSnBYxWYEeqFwpGMYmAz+jdc78R3CivyH3D12AbC39wWsTA02N6K2jnk8DWuzD3
+	TyyfMwt8JEkGfzIN4WyNVCYLaDqtvdPfyd/xy4H+HYPl38t0abOcmfUwSvg31BVCvp0hxXf/kf7
+	4quV8+908X2JyAM0bq6te8AN/yoY4Vxz6eK6cZdOM7AZXc9RydK9hOb0fwyTqu+nW0ochBV4+R5
+	IkZgpN+YJsvU/WLCwXWXIk5JrcB0vL5uKqYaRUzz86k4OYHPHqemJWUGtI85BNUiOrg9pKVLdC1
+	b9PSjmZsPBEP7Sg9ysVhQqKBAAk1yNf+qxZgGN5oDcRMg9WH52NLv/DlRW6DQ1kihiNHvd/aZia
+	G3o0h0OKt3kooa7IfsUSQvgw==
+X-Received: by 2002:a05:6214:3215:b0:924:6951:1013 with SMTP id 6a1803df08f44-9249fc8309bmr11593656d6.26.1797900469761;
+        Mon, 21 Dec 2026 16:47:49 -0800 (PST)
+Received: from tg.tail33bf8.ts.net ([174.94.28.232])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef2ff30sm65590556d6.31.2026.12.21.16.47.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 16:47:48 -0800 (PST)
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+To: netdev@vger.kernel.org
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Eran Ben Elisha <eranbe@nvidia.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Adriano Cordova <adrianox@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v4] net: re-notify tx_queue_len when a qdisc resize is rolled back
+Date: Mon, 21 Dec 2026 19:47:16 -0500
+Message-ID: <CORE-ATNO.v4.r0.20261221191004-1@mojatatu.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -48,213 +104,112 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, linux-pci@vger.kernel.org,
- linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Lucas Tanure <tanure@linux.com>,
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
- linux-rockchip@lists.infradead.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] PCI: meson: Raise N_FTS and advertise the matching L0s
- exit latency
-To: iav@iav.lv, Yue Wang <yue.wang@Amlogic.com>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Heiko Stuebner <heiko@sntech.de>, Hanjie Lin <hanjie.lin@amlogic.com>
-References: <20261221-b4-pci-meson-n-fts-v2-1-55d95465c3c9@iav.lv>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <20261221-b4-pci-meson-n-fts-v2-1-55d95465c3c9@iav.lv>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa29b31723e03a4kunmd987071a2f72fb
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQkNIVhgdTRgeThpDSk8fHlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=F2RQ/7jj16xtww6MZhAeaZPcLEGy6aqP4VU5vPOUytCX2OhNrtpHcWOmUnKHaDJwI0Ci8/OmmcZHmRAb8CvDzo9PO1opwrVlgqw3r174tdp/cMWBSVgP4B5YWojzJ/4fJ/kIsZMrhE/H6COjwTI00JQLUPXp4Wfz7oB2HC9fV3k=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=vbm/4URHi/sv4RMCpLg8ZBjRMD/QpfhuMtyme0Qn8ys=;
-	h=date:mime-version:subject:message-id:from;
 
-Hi Igor
+The issue:
+netif_change_tx_queue_len() notifies NETDEV_CHANGE_TX_QUEUE_LEN with the
+requested length, then calls dev_qdisc_change_tx_queue_len(). When the
+per-queue resize fails, err_rollback() restores dev->tx_queue_len but
+does not notify again, so listeners keep the rejected length while the
+device reports the original one.
 
-在 2026/12/22 星期二 3:42, Igor Velkov via B4 Relay 写道:
-> From: Igor Velkov <iav@iav.lv>
-> 
-> The driver leaves N_FTS, the number of Fast Training Sequences the Root
-> Port needs to get out of L0s, at the hardware default of 44.  On
-> ODROID-HC4 (SM1, ASM1061 SATA behind the port, 5 GT/s x1) the link then
-> drops when ASPM L0s and L1 are both on: rebinding ahci, which resets the
-> SATA ports, loses the ASM1061 after 2 to 17 rounds, and it stays lost
-> until PERST#.
-> Since v6.18 the ASPM core turns both states on by default on devicetree
-> platforms if both ends of the link support them.
-> 
-> More FTS make the loss rarer: it came in rounds 6 and 11 with 128, in
-> round 101 with 192, and not at all in 1700 rounds with 255.  Set 255, the
-> maximum, as pcie-dw-rockchip does.
-> 
-> 255 FTS take 4.08 us at 2.5 GT/s, but the Root Port advertises an L0s
-> exit latency of 512 ns to 1 us.  Advertise more than 4 us, so that the
-> ASPM core leaves L0s towards the Root Port off for any endpoint that sets
-> a limit.  The ASM1061 accepts at most 1 us; ODROID-HC4 now runs with L1
-> only.
-> 
-> Keep both values in match data, so that a controller that needs other
-> ones can have them.
-> 
-> Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
-> Cc: stable@vger.kernel.org # 6.18.x
-> Signed-off-by: Igor Velkov <iav@iav.lv>
-> ---
-> This is the N_FTS change that the cover letter of the meson PCIe suspend
-> series v3 mentions; it does not depend on that series.
-> 
-> The 1700 rounds with 255 were run with L0s on and the old latency.  With
-> v2, L0s stays off on ODROID-HC4: 200 rebinds, then 3 s2idle, 5
-> suspend-to-RAM and 3 hibernation cycles (on top of the suspend series),
-> no loss and no error in AER.
-> 
-> On SM1 the common clock N_FTS field of PORT_AFAC (bits 23:16) still
-> reads 44 after the write; the other two N_FTS fields read 255.
-> 
-> The 6.18 backport needs dw_pcie_find_capability() instead of
-> dw_pcie_get_pcie_cap(); I will send it.
-> 
-> With L0s on, the Root Port logged a Replay Timer Timeout in every round I
-> checked, with N_FTS 44, 128, 192 and 255, and with 255 mostly a replay
-> number rollover too; with L1 alone there was none.  I do not know which
-> end of the link is at fault.
-> 
-> Tested on one board with one endpoint, at 5 GT/s only.  I have no G12A,
-> G12B or AXG board to try it on.  If you have one and see a device drop
-> off the link with ASPM on, please try this patch.
-> 
-> Yue, which N_FTS does Amlogic recommend for this controller?
-> ---
-> Changes in v2:
-> - Keep N_FTS and the L0s exit latency in match data (Krishna)
-> - Advertise an L0s exit latency of more than 4 us instead of 2 us to
->    4 us: 255 FTS take 4.08 us at 2.5 GT/s (Sashiko)
-> - Link to v1: https://lore.kernel.org/r/20261219-b4-pci-meson-n-fts-v1-1-65985ef811c3@iav.lv
-> ---
->   drivers/pci/controller/dwc/pci-meson.c | 38 ++++++++++++++++++++++++++++++++++
->   1 file changed, 38 insertions(+)
-> 
-> diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
-> index fcfdd032d925..a1c2ffcb7db3 100644
-> --- a/drivers/pci/controller/dwc/pci-meson.c
-> +++ b/drivers/pci/controller/dwc/pci-meson.c
-> @@ -9,6 +9,7 @@
->   #include <linux/clk.h>
->   #include <linux/delay.h>
->   #include <linux/gpio/consumer.h>
-> +#include <linux/of.h>
->   #include <linux/pci.h>
->   #include <linux/platform_device.h>
->   #include <linux/reset.h>
-> @@ -59,6 +60,11 @@ struct meson_pcie_rc_reset {
->   	struct reset_control *apb;
->   };
->   
-> +struct meson_pcie_of_data {
-> +	u8 n_fts;		/* N_FTS for Gen1 and Gen2 */
-> +	u8 l0s_exit_latency;	/* PCI_EXP_LNKCAP_L0SEL value that covers n_fts */
-> +};
-> +
->   struct meson_pcie {
->   	struct dw_pcie pci;
->   	void __iomem *cfg_base;
-> @@ -66,6 +72,7 @@ struct meson_pcie {
->   	struct meson_pcie_rc_reset mrst;
->   	struct gpio_desc *reset_gpio;
->   	struct phy *phy;
-> +	const struct meson_pcie_of_data *data;
->   };
->   
->   static struct reset_control *meson_pcie_get_reset(struct meson_pcie *mp,
-> @@ -287,6 +294,21 @@ static void meson_set_max_rd_req_size(struct meson_pcie *mp, int size)
->   	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
->   }
->   
-> +static void meson_set_l0s_exit_latency(struct meson_pcie *mp)
-> +{
-> +	struct dw_pcie *pci = &mp->pci;
-> +	u8 offset = dw_pcie_get_pcie_cap(pci);
-> +	u32 val;
-> +
-> +	dw_pcie_dbi_ro_wr_en(pci);
-> +
-> +	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_LNKCAP);
-> +	FIELD_MODIFY(PCI_EXP_LNKCAP_L0SEL, &val, mp->data->l0s_exit_latency);
-> +	dw_pcie_writel_dbi(pci, offset + PCI_EXP_LNKCAP, val);
-> +
-> +	dw_pcie_dbi_ro_wr_dis(pci);
-> +}
-> +
+tun, macvtap and ipvtap resize their rings to the rejected value, and the
+rtnetlink NEWLINK reports it too.
 
-Given that N_FTS is configured in the DWC core, which benefits all
-variant drivers, could you move l0s_exit_latency there in
-dw_pcie_setup() as well, for potential reuse in the future?
+The Fix:
+Re-fire NETDEV_CHANGE_TX_QUEUE_LEN on the qdisc-resize rollback path after
+restoring the original length, as netif_set_mtu_ext() already does for MTU
+rollbacks. Unlike the MTU path, NETDEV_CHANGE_TX_QUEUE_LEN has no
+pre-change veto, so a rejection can arrive after listeners have been told
+the new length. If the rollback notification is rejected, emit a warning:
+the rollback cannot be undone, and listening notifiers may still hold the
+rejected length.
 
->   static int meson_pcie_start_link(struct dw_pcie *pci)
->   {
->   	struct meson_pcie *mp = to_meson_pcie(pci);
-> @@ -346,6 +368,7 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
->   	pp->bridge->ops = &meson_pci_ops;
->   
->   	meson_set_max_rd_req_size(mp, MAX_READ_REQ_SIZE);
-> +	meson_set_l0s_exit_latency(mp);
->   
->   	return 0;
->   }
-> @@ -370,9 +393,15 @@ static int meson_pcie_probe(struct platform_device *pdev)
->   	if (!mp)
->   		return -ENOMEM;
->   
-> +	mp->data = of_device_get_match_data(dev);
-> +	if (!mp->data)
-> +		return -EINVAL;
-> +
->   	pci = &mp->pci;
->   	pci->dev = dev;
->   	pci->ops = &dw_pcie_ops;
-> +	pci->n_fts[0] = mp->data->n_fts; /* Gen1 */
-> +	pci->n_fts[1] = mp->data->n_fts; /* Gen2 */
->   	pci->pp.ops = &meson_pcie_host_ops;
->   	pci->num_lanes = 1;
->   
-> @@ -441,12 +470,21 @@ static void meson_pcie_remove(struct platform_device *pdev)
->   	meson_pcie_power_off(mp);
->   }
->   
-> +/* With the default N_FTS of 44 the link can drop with L0s and L1 on */
-> +static const struct meson_pcie_of_data meson_pcie_data = {
-> +	.n_fts = 255,
-> +	/* More than 4 us: 255 FTS take 4.08 us at 2.5 GT/s */
-> +	.l0s_exit_latency = 0x7,
-> +};
-> +
->   static const struct of_device_id meson_pcie_of_match[] = {
->   	{
->   		.compatible = "amlogic,axg-pcie",
-> +		.data = &meson_pcie_data,
->   	},
->   	{
->   		.compatible = "amlogic,g12a-pcie",
-> +		.data = &meson_pcie_data,
->   	},
->   	{},
->   };
-> 
-> ---
-> base-commit: 42afe1f0e3020f9235be74e308c649a25470ac51
-> change-id: 20261219-b4-pci-meson-n-fts-b9ea367e8569
-> 
-> Best regards,
+A notification rejected by a listener only restores dev->tx_queue_len and
+does not notify again. No tap ring has moved at that point -- the ring
+resizes are all-or-nothing -- and a second notification would repeat the
+allocation under the same memory pressure that caused the rejection, and
+on success wake subqueues marked with IFF_BACKPRESSURE. The rtnetlink
+NEWLINK broadcast of the rejected length on that path is pre-existing and
+is left as it is.
+
+Some context:
+This regression was found while analyzing the per-queue partial-resize
+rollback report (Link below); that per-queue rollback is a separate
+net-next fix.
+
+Conditions to recreate the bug:
+- a multi-queue device whose per-queue qdisc is pfifo_fast (netdevsim
+  with four queues works) brought up, and a process subscribed to
+  RTNLGRP_LINK.
+- a fault-injection kernel with CONFIG_FAILSLAB, CONFIG_FAULT_INJECTION,
+  CONFIG_FAULT_INJECTION_DEBUG_FS and
+  CONFIG_FAULT_INJECTION_STACKTRACE_FILTER; arm failslab over
+  pfifo_fast_change_tx_queue_len() with ignore-gfp-wait=0.
+- change txqueuelen: the resize fails with -ENOMEM, the listener sees
+  one NEWLINK carrying the rejected value, and the device falls back to
+  the original value without a second NEWLINK.
+- CAP_NET_ADMIN in the device's network namespace (unshare -Urn).
+
+Fixes: 7effaf06c3cd ("net: rollback orig value on failure of dev_qdisc_change_tx_queue_len")
+Reported-by: Adriano Cordova <adrianox@gmail.com>
+Link: https://lore.kernel.org/netdev/20260928142233.1131459-1-adrianox@gmail.com/
+Cc: stable@vger.kernel.org
+Suggested-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+---
+Changes in v4:
+- Do not re-notify NETDEV_CHANGE_TX_QUEUE_LEN when the first notification
+  was rejected: gate the rollback notification with a notified flag so only
+  the qdisc-resize failure path re-notifies and warns (the notifier-rejection
+  path restores dev->tx_queue_len without a second notification, matching the
+  behavior before this patch).
+- Drop the errno from the rollback notification warning: the only listeners
+  that can fail return NOTIFY_BAD, so notifier_to_errno() always yields -1
+  and printing it looked like the underlying error (Sashiko nipa Low:
+  https://netdev-ai.bots.linux.dev/sashiko/#/patchset/CORE-ATNO.v3.r0.20261217093255-1%40mojatatu.com).
+- Considered comments from Paolo Abeni:
+  https://lore.kernel.org/netdev/ba35ff52-1fb5-472c-99ca-d91f2e029a49@redhat.com/
+- Considered comments from Sashiko gemini:
+  https://sashiko.dev/#/patchset/CORE-ATNO.v3.r0.20261217093255-1%40mojatatu.com
+ net/core/dev.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/net/core/dev.c b/net/core/dev.c
+index fc8b79d604ce..a5270477aba1 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -10215,7 +10215,8 @@ EXPORT_SYMBOL(netif_set_mtu);
+ int netif_change_tx_queue_len(struct net_device *dev, unsigned long new_len)
+ {
+ 	unsigned int orig_len = dev->tx_queue_len;
+-	int res;
++	bool notified = false;
++	int err, res;
+ 
+ 	if (new_len > S16_MAX)
+ 		return -ERANGE;
+@@ -10226,6 +10227,7 @@ int netif_change_tx_queue_len(struct net_device *dev, unsigned long new_len)
+ 		res = notifier_to_errno(res);
+ 		if (res)
+ 			goto err_rollback;
++		notified = true;
+ 		res = dev_qdisc_change_tx_queue_len(dev);
+ 		if (res)
+ 			goto err_rollback;
+@@ -10236,6 +10238,12 @@ int netif_change_tx_queue_len(struct net_device *dev, unsigned long new_len)
+ err_rollback:
+ 	netdev_err(dev, "refused to change device tx_queue_len\n");
+ 	WRITE_ONCE(dev->tx_queue_len, orig_len);
++	if (!notified)
++		return res;
++	err = call_netdevice_notifiers(NETDEV_CHANGE_TX_QUEUE_LEN, dev);
++	err = notifier_to_errno(err);
++	if (err)
++		netdev_warn(dev, "tx_queue_len rollback notification failed\n");
+ 	return res;
+ }
+ 
+-- 
+2.43.0
 
