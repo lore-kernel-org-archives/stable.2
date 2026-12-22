@@ -1,53 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797926502;
-	b=NFH4MOre5XVf9syN9aQf8h+ZQPrDEGg4do266x4Bem4LrQNdBRQagdX8sd2NmHRYvLL3
-	 VExy955+1S7PLnQBbQ8lOSG2koMJi+XvqBi3k/9+AXufv+gof7bmgE9/UjWJEDpREnqKD
-	 0CVinoQfW5xD2E4yjasOZG3mjUGZnr/Xepvzi9mbj7vrBO3ETxLJEd1RZYADDECnX7O3T
-	 co/3UtgLjvRl8Wf0M7D136JIfhx3ZzrKpe24JTdvODXvVTFL43EFVSSCdhhoI9N7bZi09
-	 jHM04/phkknVbYaSz+MvSlp1Bo18IiooNhaxYuqKsrQClzl5WMuIL6PeTIn1tcGlc6Q==
+	t=1797927273;
+	b=GEoVhpJeKN/R63qQ2rMYnPAh2yKAlE6qsCi3/X0LptuMANI9BXMfKGS/ICJ9SBPCZkyW
+	 u42EdlSOLb5Zi7UjR9kvJAw3CZonBUmY5i+JHKLM74JC6lQY2CmhDNjthd+WHFibK2+07
+	 +Y/l/oXUuUP8K90eKxRyo290xgMV1yBVLHkoDvGdpRS4ERZpBUZeYDJoMBI8oHmsS6yCg
+	 RJ3lFxjupvUX+2y8fqyusC+Gv+AC3Xo/MEC/7d79iaxGQg1Ie5CoKg6DfvwvdrDiEKBzY
+	 53ml+1pABO4L8wLHWwuXhy+uZVvNKmwX2aGFZyejEs+uCfvuI/qA35aXICw4GustUgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797926502;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZHe+7N0ZybdeXha7R0on6mGH8ksF6LksneLK7sHKvj0=;
-	b=A52J3Yo7vZTHuvKZ9roLMOQGSVRuUYuVjL2sf4nCWGRtDgy2NOc4/dD2XfZMOgOK6OQe
-	 uxsdQBKul0Knflsm1H6w2bDDQcxenDBV+nbvKS4mthJdar3uf9LHfhTXRVv61kpNVsbM4
-	 D2fh5gZ+j6HDxsed+94OibtshKyA5oOZSjDvXkzYds5dKbNf446A+AemoKTRxl9uJMJ8N
-	 w8XQCAVlY3kDUmOtBZYkw7c69aLmHlG9aMWqbmO82Z8a1xPlk6KvSfjZtlVkACpwivC9A
-	 5pFwULFyI+N8tlkStYp0DYZ/vxEwNZQcrx7lQ7yJY6X3pmhZl+3hu1mtnTFWXeSZu9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927273;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 CC:In-Reply-To:References:Date:Message-ID:X-Mailer:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=dq2EmepDDRSFrgIPNVpUZCdMtrfPPYVxmMF799T+o1U=;
+	b=XUly46FBXnck20AXi0TBUBxV4tDNBdk6Mp7PiM1N3XmfARVem/YxDqLD8RcpEBnmFeNi
+	 DV7epph1Z0ngOdtWDdXEtA1qP3wdCkD7GCEMkyRM9S2gLQXCl2JeVLnoUp0HOF27Y2WPy
+	 +5Q17OIj4iE4SefKXTXkjG2TvnL+UxtalCSrEFCHmVYVY/VWNEl8HZfhsrU6M5IR9Q8FD
+	 JAOaRUgjixyksIUq/VOTW3sqLUK2yVJAcqytYru5+MGI60oB+EGPkITOtWXFTcOp5rDbW
+	 x3qqLJA0lWZ022OmH3ccrdxKopSr65PXH2SOBShIwanAm5DP4axVModPzea97MSBH/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Uc/Lpftl";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="IQ6/+BLW";
+	arc=none smtp.remote-ip=52.26.1.71
+Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75328606A333;
-	Tue, 22 Dec 2026 08:01:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9981A606A689;
+	Tue, 22 Dec 2026 08:14:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9981A606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Uc/Lpftl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D3B11F008B4;
-	Tue, 22 Dec 2026 08:01:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797926502;
-	bh=ZHe+7N0ZybdeXha7R0on6mGH8ksF6LksneLK7sHKvj0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Uc/LpftlhSu2M/9YSipTIsZ7MU2mhJ9pgB/xvDmWJ9uo88hQP5Mo/vsj3xPSOmXcZ
-	 9yPU4UvrGqtx7E9/aR1XH3L20DDReSSf1yDOy2v+/0FupClb5sNV/psQUKzjuls5bN
-	 KBSsM7fr6patMW/ePsa8J3WJKMccV2mdywF4K2aI=
-Date: Tue, 22 Dec 2026 08:49:06 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: JakeStone594 <bsnmyt594@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Chris Lew <christopher.lew@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] soc: qcom: qmi_encdec: bound decoder reads by the
- remaining input
-Message-ID: <2026122249-causal-retorted-0432@gregkh>
-References: <20261221173015.381607-1-bsnmyt594@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=IQ6/+BLW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797927268; x=1829463268;
+  h=mime-version:content-transfer-encoding:subject:from:to:
+   cc:in-reply-to:references:date:message-id;
+  bh=dq2EmepDDRSFrgIPNVpUZCdMtrfPPYVxmMF799T+o1U=;
+  b=IQ6/+BLW3G9OAc0/097Ui8nv2OoZq3GyLWon5GDv1pJ0If2i2NRvqAdd
+   dPR3iahFjIrRQ6H87tUt3Xh2qSEAPr93cnmzZB9uR/0By9sQK072/i62u
+   PWfiLXdblklsm6BezU5ZD2GIl8x+8VV5foI0jVTTigHlarhSbF8R20JFE
+   ja5kHr7HwcnUdUkbLM1RqyMwwC0gjY+AlfAozlXv2nvpxY85//qC0xrp5
+   GOPQmRWU6cUolE7GJ+ysvbb7/1Oq3C2WI7xcuoyIDkkrjDv7gDwpYDm+J
+   KIkHJYqDd6+0qMBxrRXQMXh+35i1EhjD5rfo5dbQ6ViPWGHJlEKAG6CCq
+   A==;
+X-CSE-ConnectionGUID: qTVpkM77R/qgdsuwMAjGDA==
+X-CSE-MsgGUID: dTwC/nuvS92S2RT3MZ16Tw==
+X-IronPort-AV: E=Sophos;i="6.29,119,1794873600"; 
+   d="scan'208";a="37730423"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 08:14:26 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:28247]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.249:2525] with esmtp (Farcaster)
+ id 96ece614-bd92-4fcd-ba04-040c78e3d473; Tue, 22 Dec 2026 08:14:26 +0000 (UTC)
+X-Farcaster-Flow-ID: 96ece614-bd92-4fcd-ba04-040c78e3d473
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 22 Dec 2026 08:14:25 +0000
+Received: from dev-dsk-giladben-1b-8ae09a52.eu-west-1.amazon.com (10.13.227.3)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 22 Dec 2026 08:14:23 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,120 +74,82 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221173015.381607-1-bsnmyt594@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] net: ena: report a generic reason for unencodable
+ resets
+From: Gilad Ben Yakov <giladben@amazon.com>
+To: <l1za0.sec@gmail.com>
+CC: <akiyano@amazon.com>, <darinzon@amazon.com>, <andrew+netdev@lunn.ch>,
+	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+	<pabeni@redhat.com>, <vadim.fedorenko@linux.dev>, <horms@kernel.org>,
+	<itzko@amazon.com>, <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	Yihe Zhang <l1zao@zju.edu.cn>, <stable@vger.kernel.org>
+In-Reply-To: <20261219044056.3893997-1-l1za0.sec@gmail.com>
+References: <20261219044056.3893997-1-l1za0.sec@gmail.com>
+Date: Tue, 22 Dec 2026 08:14:21 +0000
+Message-ID: <179792726131.28453.10068065467947831204.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Mon, Dec 21, 2026 at 07:30:15PM +0200, JakeStone594 wrote:
-> qmi_decode() walks the receiving driver's element table and reads what
-> the table and the lengths found in the message dictate. It does not
-> check each read against how much of the message is left. The loop
-> condition guarantees one byte. A pass of the loop may then read a
-> three-byte TLV header, a one- or two-byte array length, the basic
-> elements themselves (their count times elem_size bytes), or a struct or
-> a string out of tlv_len bytes, where at the top level tlv_len comes
-> from the message and is not compared with the input. A message that
-> ends early can be read past its end, and what is found there is then
-> copied into the decoded structure handed to the client driver.
+> The device control register has only four bits for a reset reason, but
+> RX_DESCRIPTOR_MALFORMED is 16. Shifting and masking that value reports a
+> normal reset to the device instead of an error.
 > 
-> Bound each read where it is made:
+> Map reasons that do not fit the device field to the existing generic
+> reset reason. This retains a distinct driver-side reason while avoiding
+> an incorrect normal reset report, without inventing a device protocol
+> value.
 > 
->  - qmi_decode_basic_elem() takes the number of input bytes left and
->    returns -EFAULT if the read does not fit; all its callers pass it;
->  - a TLV header is only read when three bytes are left;
->  - a struct or a string is refused when its tlv_len exceeds the input
->    left, which also covers "tlv_len -= data_len_sz" wrapping when a TLV
->    is shorter than its own array length field;
->  - the characters of a string are bounded by tlv_len less its length
->    prefix;
->  - qmi_decode_message() refuses a buffer shorter than a QMI header.
->    qmi_handle_message() already drops such packets, so this only
->    protects other users of the exported function, of which the tree
->    has none.
-> 
-> The length of a top-level TLV is deliberately not compared with the
-> input for basic elements. The existing code decodes messages whose TLV
-> length does not match the element it carries, and this change keeps
-> decoding every message that was decoded from within its buffer, with
-> the same result. A message the old code read past is now refused, with
-> one of the new rate-limited messages and the existing "failed to decode
-> incoming message" line: a transaction waiting for it completes with the
-> error, and a message meant for a handler is dropped without the handler
-> being called. Some messages that already failed now fail with -EFAULT
-> instead of another error code.
-> 
-> Qualcomm's downstream msm-4.14 kernel has carried similar bounds since
-> 2023 ("soc: qcom: qmi_encdec: out of bound check for input buffer").
-> 
-> Kernels up to v6.19 need adjustments. Older kernels lack more of this
-> file's history; in v6.17 to v6.19 it lacks exactly these three commits:
-> 
->   commit 5a6d033c4905 ("soc: qcom: check QMI basic element error codes")
->   commit d9c83903be08 ("soc: qcom: fix QMI encoding/decoding for basic
->   elements")
->   commit fe099c387e06 ("soc: qcom: preserve CPU endianness for
->   QMI_DATA_LEN")
-> 
-> The first added the error checks after the basic-element reads, which
-> the new -EFAULT return of qmi_decode_basic_elem() relies on; the other
-> two rewrote lines that this patch changes or carries as context. The
-> third also makes the encoder read a 32-bit length from the client's
-> structure, so a kernel that takes these three also needs
-> commit da994db94e60 ("remoteproc: sysmon: Correct subsys_name_len type
-> in QMI request"), which changed sysmon's 8-bit length field to match.
-> 
-> Testing: on UML x86_64 with generic KASAN, a KUnit test that decodes a
-> short message from an exact-size buffer reports a slab-out-of-bounds
-> read in qmi_decode_basic_elem() without this change and passes with it.
-> In userspace, the file was compiled unchanged, before and after this
-> change, against stub headers and run on 21.9 million generated messages
-> (well-formed, truncated, with a byte or a TLV length altered, with bytes
-> removed or inserted, with an unknown TLV added, with TLVs duplicated or
-> swapped, and random), each message and each destination placed against
-> an inaccessible page. Where the old code succeeded without reading past
-> the message (14.3 million) the new code returns the same value and the
-> same decoded structure; where the old code returned an error (4.7
-> million) or read past the message (2.9 million) the new code returns an
-> error. The new code never faulted, and a build of it under
-> AddressSanitizer, run on 4.9 million of these messages in exact-size
-> buffers, reported nothing. The element tables were written for the test,
-> not taken from in-tree drivers, and the host was little-endian.
-> Compile-tested with W=1 on x86_64 and i386 (COMPILE_TEST), on arm64
-> (defconfig) and on UML x86_64.
-> 
-> The problem was found with the help of an AI assistant (Anthropic's
-> Claude), and Claude Mythos 5.1 and 5.2 wrote this patch, its
-> description and the tests.
-> 
-> Fixes: 9b8a11e82615 ("soc: qcom: Introduce QMI encoder/decoder")
-> Cc: stable@vger.kernel.org # see patch description, needs adjustments for <= 6.19
-> Signed-off-by: JakeStone594 <bsnmyt594@gmail.com>
-> ---
+> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+> Fixes: b37b98a3a0c1 ("net: ena: Add validation for completion descriptors consistency")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+>
+> diff --git a/drivers/net/ethernet/amazon/ena/ena_com.c b/drivers/net/ethernet/amazon/ena/ena_com.c
+> index 9b14cddf4432..9f644f29fe66 100644
+> --- a/drivers/net/ethernet/amazon/ena/ena_com.c
+> +++ b/drivers/net/ethernet/amazon/ena/ena_com.c
+> @@ -2381,6 +2381,11 @@ int ena_com_dev_reset(struct ena_com_dev *ena_dev,
+>  		return -EINVAL;
+>  	}
+>  
+> +	/* The device reset reason field is only four bits wide. */
+> +	if (reset_reason > (ENA_REGS_DEV_CTL_RESET_REASON_MASK >>
+> +			    ENA_REGS_DEV_CTL_RESET_REASON_SHIFT))
+> +		reset_reason = ENA_REGS_RESET_GENERIC;
+> +
+>  	/* start reset */
+>  	reset_val = ENA_REGS_DEV_CTL_DEV_RESET_MASK;
+>  	reset_val |= (reset_reason << ENA_REGS_DEV_CTL_RESET_REASON_SHIFT) &
 
-Hi,
+Hi Haocheng, Yihe,
 
-This is the friendly patch-bot of Greg Kroah-Hartman.  You have sent him
-a patch that has triggered this response.  He used to manually respond
-to these common problems, but in order to save his sanity (he kept
-writing the same thing over and over, yet to different people), I was
-created.  Hopefully you will not take offence and will fix the problem
-in your patch and resubmit it so that it can be accepted into the Linux
-kernel tree.
+Thanks for the report and the patch.
 
-You are receiving this message because of the following common error(s)
-as indicated below:
+Agreed, this is a real issue. Reason 16 is shifted out of the mask, so
+the device receives 0 (normal reset).
 
-- It looks like you did not use your "real" name for the patch on either
-  the Signed-off-by: line, or the From: line (both of which have to
-  match).  Please read the kernel file,
-  Documentation/process/submitting-patches.rst for how to do this
-  correctly.
+The device does have a way to carry reasons above 15: an extended reason
+field, advertised through a device capability. We already handle this in
+our out-of-tree driver. The driver splits the reason into two parts and
+writes the upper part to the extended field when the device advertises
+the capability. Only when the device does not advertise it does the
+driver fall back to ENA_REGS_RESET_GENERIC. The change is in our public
+amzn-drivers repository:
 
-If you wish to discuss this problem further, or you have questions about
-how to resolve this issue, please feel free to respond to this email and
-Greg will reply once he has dug out from the pending patches received
-from other developers.
+  https://github.com/amzn/amzn-drivers/commit/7975b2ed3235b243d6d012c3ee49ce28f1a18381
 
-thanks,
+With this patch, reason 16 is always reported as GENERIC, so the device
+never learns the real reason, even on devices that could carry it.
 
-greg k-h's patch email bot
+Thank you for catching this and for sending a patch. We would prefer to
+fix it with the complete encoding instead of the GENERIC fallback, so
+that the device receives the real reason when it supports it. We are
+preparing that change for upstream and will send it soon
+
+Gilad
+
+-- 
+Gilad Ben Yakov <giladben@amazon.com>
