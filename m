@@ -1,47 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797969228;
-	b=YcrtZlo/DOSh3O9MP9ypU86nICsZT1nfQqroGGaKSMuaGSZOnC783nCv7gDyAs5UcrNr
-	 JLeTHZ+5Fra843OUzIFgOcAvIpRMcW6+1PLTCTmI0yD7d5abj9FmJB4t3m8+bbx2ISg8J
-	 v81tOsbbtG4g76Yaz9zc1RmKaiYFADaRTrQ505Ph5qByAHC8iV/zwaW1ExblFpVVVncuO
-	 9z2wpwToSha9mjy5vlCu5bHul7N7H9iUiMxVahY53A/pKDs6NAA5sby74fYCj6oyrSbXs
-	 PBOIXQszMKek4pBGBZ1aH6ohjXVPQSCY8QiMS1p0dtbqL6q185Yl1BVmWzBwlJwn/Mg==
+	t=1797969285;
+	b=4jPIzcqARTPoQ9ZdMl6+z5rb/Jkub56pnJA8xZ4jtMWN6VAk2dCHcaXt3/lROFDTUjsb
+	 koDRGkv3kjMf49h9lSsv9h5AjG3hF+SbPv0cEB3My7fEq72d+jur9XDWAS/4nT2ZNEBXx
+	 YETk7hS4Qcqi6ATkd9Xi+gU5Pg+z5b06wtE9u5L72i9Hb46GYs8rG1ABBZRg4f61WlFnx
+	 tWMb9sKnFARYK/+3H9fN2rzVg4iWzfghhi5ZO5lg/gap/J/Ha0H0HwctgCscSeL6TUOnQ
+	 B/Q4wYCxuJwAn77A0zd0xppxA3OFK3QNAxFQ2oxpuGDX4mUmubKawnYLrHPy9VQU/iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797969228;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:DKIM-Signature;
-	bh=qUo/SjqcuN7iaCZ8fr+c2ONYJOdxyfhFTT8rQXwZ0g4=;
-	b=CoLQ6ohQunfg7MrLSwtOAltlu3lPqNzde7pghrmSYTJtM3VuxC3r3Z7wUTQddfyAuvLu
-	 mkakX+87e/SaEmuDixbRBXoAzUgngRerrlMUt6RJdJZIuN8EG2iWSQdl4abk5CEIIbikD
-	 j5PZm/VOdDgHrVfOUqgCOqO1CGrfTj14TfKvJ5yd07dSoNaAF8/hkRkwi2U6y1daMuDjQ
-	 W6ii9fa1KxRDXTJT9kyzQuOqwEOlgPhXfJlNo3w8oJlK0U1L++hQjy6Mr9jOvg0wG3jp7
-	 CQ/sBquWB331XKA7I97buuWydTnVvWUOauAgY9Udx1JMfJXHSlz2vAQWOELShrL94Hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797969285;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=8x6UTThseOUv0iaB8FhyzIpSbsOdteGYFNWmROO9EVc=;
+	b=DflXgKMVGbK1cny6aP2bW/4DzAAWCHeP0MQ1T+ARxE1FoiNjZhHptFol+a7rXCmHbVn3
+	 YibH8GtTPtSggr9Fk3kZMFIX2n8TueNnWWLmWrISsNLZuekksYByHSPJG2Mx02q2efCGt
+	 c83fV4dE0xtIf8s7szvRyWRQY592IKiCcjeurtyYnDUEQqvavPF/giWKR9JMBPmK3Qp+V
+	 g3ne7GiXF7/5woxR3z6TqRM0qOQMRvE2VoRwjnE+9D8KUIPJ1DVkdFK86QWFX8GOS5NUe
+	 Ns40Qdb+mKkRHviyFG8ILTcjfkc7x+rkqjvKcRmFDDMTUjXVdxS5ViQiGt4pq4U4vdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=SkGJ4yOz;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=VmJSg6JZ;
+	arc=none smtp.remote-ip=109.224.244.27
+Received: from mail-24427.protonmail.ch (mail-24427.protonmail.ch [109.224.244.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1ECD606A31A;
-	Tue, 22 Dec 2026 19:53:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1ECD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65177606A334
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 19:54:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65177606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=SkGJ4yOz
-Received: from [192.168.2.219] (p57bd9e86.dip0.t-ipconnect.de [87.189.158.134])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id EAF0A4C5E4F28D;
-	Tue, 22 Dec 2026 20:52:37 +0100 (CET)
-Message-ID: <a515faa0-c659-408f-8ee9-9b0ba57f2efa@molgen.mpg.de>
-Date: Tue, 22 Dec 2026 20:52:36 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=VmJSg6JZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797969282; x=1798228482;
+	bh=8x6UTThseOUv0iaB8FhyzIpSbsOdteGYFNWmROO9EVc=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=VmJSg6JZFF0lAMiMYCrfv4ZH+FTlV63tSPCGNaXAb5gZyT0juqt8hnpkQMUpac5KB
+	 YGRZifeOGoQ3cmzIX52UKT3H+sNIT8KgqWrQFwdax6FJMV/lgD/GhFj0oo4D8UDVxn
+	 SJv7UNm4k2njJVX0rl5uRmYX8x3ynyJ2fZFnczI5ZikrXak1SFl3cjrGJz8GCCzt1J
+	 unYsH0Bj1Nct6FPr27LdPb8DUisu1WmFB2DTKkf+y5+4ri2/eJTEfkmcsPL16yFftI
+	 r1+DJ5TpFc+JNN30ZS2kGu7JBb9mW7HxPlcvp9FHwI4zvAQeAvSywvtfO15yHOZXAj
+	 930cYDkh+IY+A==
+Date: Tue, 22 Dec 2026 19:54:36 +0000
+To: "H. Peter Anvin" <hpa@zytor.com>
+From: Zaid Al Shareef <zillowez@proton.me>
+Cc: Ard Biesheuvel <ardb@kernel.org>, x86@kernel.org, Ilias Apalodimas <ilias.apalodimas@linaro.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 0/2] x86/efi: Fix mixed mode boot with RAM above 4 GiB
+Message-ID: <59804LfFMmLZFrmIKwle1NzfnDY3I5Hi7sRZIxXRPUVVnNuWdynm6EpFjXPF-7lZi2Csrz_6Bbt08k2KacFYP4O2XA79F-ZsL4dBy3qdwek=@proton.me>
+In-Reply-To: <95e58246-a940-458b-9363-e1e099e99b0e@zytor.com>
+References: <20261222-x86-efi-mixed-fixes-v1-0-80ec5efaa978@proton.me> <5e819918-bc00-4dff-add8-893a231257f4@app.fastmail.com> <95e58246-a940-458b-9363-e1e099e99b0e@zytor.com>
+Feedback-ID: 82360170:user:proton
+X-Pm-Message-ID: d5fa63854c58c7e057083d5b60b765e82ee7a48f
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,94 +64,18 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 3/6] e1000e: Add additional systems to disable K1 list
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Dima Ruinskiy <dima.ruinskiy@intel.com>
-Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- edumazet@kernel.org, andrew+netdev@lunn.ch, willemb@google.com,
- netdev@vger.kernel.org, tactii@gmail.com, andrebrait@gmail.com,
- ivan.fedyunin@gmail.com, stable@vger.kernel.org,
- Christoph Groth <christoph@grothesque.org>, ghrafn@proton.me,
- Mark Pearson <mpearson@squebb.ca>, Mark Pearson <markpearson@lenovo.com>
-References: <20261222190954.3459950-1-anthony.l.nguyen@intel.com>
- <20261222190954.3459950-4-anthony.l.nguyen@intel.com>
-Content-Language: en-US
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-In-Reply-To: <20261222190954.3459950-4-anthony.l.nguyen@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1797969159; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=qUo/SjqcuN7iaCZ8fr+c2ONYJOdxyfhFTT8rQXwZ0g4=; 
-	b=SkGJ4yOzKQB8qJBgim2S3IBMCFyXSE0t5yk+4JhS41krrnCZTsTOqyOjXNLtP4YRQLJFetrRxKDP
-	Jp9SrqaHwlfNQ8WrERS308qLvR7S/cvpbnP3aKq2HFFfHn+KHyS32B9mdjVgouemOiCI2udYz8hGOF
-	O5nMGAM/a8GlVukndjyvK2Xd/RKcs2IZdsoO+mPJR+nSlagJVvb0YqPD30nuFV91RKC0O6ppMdEqDE
-	uYlqsyPHU4DE2gCfpv+1pI9655cdjg2mtEDz7zrxsyowCo9SjINiod4LAuBQw9eNDkfo+tP5qvaYBR
-	9uNoQkKee4huZWG6e2GmMvgd8LH/eGfg==
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-[Cc: +Mark]
+On 2026-12-22, H. Peter Anvin wrote:
+> It would kind of make sense to simply filter out memory ranges > 4 GiB on
+> UEFI32. That's pretty minimal, and odds are than UEFI32 got it wrong in t=
+he
+> first place is pretty high.
 
-Dear Dima, dear Tony,
+Yeah, that's better than what I did. Patch 1 can go away then, and KASLR
+just needs the same limit since it runs before the e820 map is used.
 
+Ard, would you take a v2 like that? I'd test it in QEMU first.
 
-Am 22.12.26 um 20:09 schrieb Tony Nguyen:
-> From: Dima Ruinskiy <dima.ruinskiy@intel.com>
-
-The commit message summary is too general. Maybe
-
-Disable K1 on 2 Lenovo ThinkPad T14 Gen 6
-
-> On some Lenovo laptops performance issues were reported with K1 enabled.
-
-What kind of performance issues? Commit messages should be 
-self-contained and a summary of the reports should be included.
-
-> Add them to the list of systems where K1 is disabled by default.
-
-Also the systems should be mentioned in the commit message body.
-
-> Cc: stable@vger.kernel.org
-> Fixes: 578294b8b60d ("e1000e: Reconfigure PLL clock gate timeout and re-enable K1 on Meteor Lake")
-> Reported-by: Christoph Groth <christoph@grothesque.org>
-> Link: https://lore.kernel.org/intel-wired-lan/87v77ial45.fsf@grothesque.org/
-> Reported-by: ghrafn <ghrafn@proton.me>
-> Link: https://lore.kernel.org/intel-wired-lan/_kB6DUeC6oOmJnK0FobVVJHADewewO3wzeFw_GrempgMu6s5CUwHpkT16Bwn8tXRq0k_CN4b2NY6API37M6mVciEpH6DKbTqK7f13KMpmgI=@proton.me/
-> Signed-off-by: Dima Ruinskiy <dima.ruinskiy@intel.com>
-> Reviewed-by: Paul Menzel <pmenzel@molgen.mpg.de>
-> Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
-> ---
->   drivers/net/ethernet/intel/e1000e/netdev.c | 14 ++++++++++++++
->   1 file changed, 14 insertions(+)
-> 
-> diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-> index 59c813a5bab9..5df8d88ce844 100644
-> --- a/drivers/net/ethernet/intel/e1000e/netdev.c
-> +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-> @@ -74,6 +74,20 @@ static const struct dmi_system_id disable_k1_list[] = {
->   			DMI_MATCH(DMI_PRODUCT_VERSION, "ThinkPad P14s Gen 5"),
->   		},
->   	},
-> +	{
-> +		.ident = "Lenovo ThinkPad P14s Gen 6",
-> +		.matches = {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-> +			DMI_MATCH(DMI_PRODUCT_VERSION, "ThinkPad P14s Gen 6"),
-> +		},
-> +	},
-> +	{
-> +		.ident = "Lenovo ThinkPad T14 Gen 6",
-> +		.matches = {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-> +			DMI_MATCH(DMI_PRODUCT_VERSION, "ThinkPad T14 Gen 6"),
-> +		},
-> +	},
->   	{}
->   };
->   
-
-
-Kind regards,
-
-Paul
+Zaid
