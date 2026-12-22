@@ -1,63 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797931435;
-	b=bqJO22RzPB99UMgBm9zHArJ6RTf9pq10fCy94xpI//ah/4dT1EOvD9VVSeg55WficZmT
-	 ZXwa9XFTEf0uCyphu4GVnSokI6i/mwwCMNRyNfpb39h+VG+R7iiXkJUuKopj0b+r35nwf
-	 Vr+ExXqr3m5INF27Q+XmXJGGaB6+ok/Tq//VECkCRqS6lX1Pbif2VDKcLHIrQg14yG5jA
-	 bqB5J62K9dLK6eHKILSt7axCHIpsXh+2teKOs02NciizzB9jq8JK3j79S1G2paLT/151C
-	 VC2uCbCf4vI7n12SK7CLqGCayRZcUSoKFyty+/WjGjPNUGdur4JTeKzAN/6RczSGzuA==
+	t=1797932184;
+	b=MTwmxjoixLsbXbOKq6IlnZNmXfkGqpzSFvKQpqzX/3PHOP+BhmNjtnzismqErEO7ryhL
+	 dZDKLlYAXhP0y1SS+ict5dqJfQzwOhSd75VY9VyfXqCKsAPbkMw6acX8ypxTyhKH+1CE2
+	 TAGFIT+ril1EQenxqPrHyQ2FvYMvthjBxzchQcMJIfs6CcmK64lcIz+Q5L5GWmEj7UtuH
+	 lyN9Q/jMi2BfChOi3Nxq24MqxQNtL/+4t6zHra3/SC6WgXpVYbnnz+QJ7MtloO4LBP4tY
+	 9RYUHXfaZ1Cg72fElS8kLNfczK9JUqfLt1lP1RAcZ/oZEoUnt3wKM+OmREY3C6BsFGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797931435;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=rRGrG1UaxfGzva+IF6/d9Nu5ZJHH1otqnIq9tSVfwwfCmn0MJLTNXQdFBgUnBcsPRpcE
-	 yAlWbquiiMSm+DO+D9l1LwyjxRfSRG3R2kRyOq/8ZJhMGH4T5gV0TWu+ZOLE57oKZgUjp
-	 Hf+li6LbCSyoSMZa4MkgKfyGiYqgxgGOyqP36lYi5GmZ7IEoV5G9OroiqM3K/XruzuuoL
-	 sin9nM+qJSzy6etRN+QAR8JilbA2v6kzLKEO6iX8lLS0HmoX/sQzrh827qzWDpQBqo+0i
-	 Q9+sJ7VD1ImRS5ECfVC4mTaSKiTY2rwQXOFffPiHXHMjZ12GA/+6U9fV+YTJqRVIllw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932184;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=50uIV0TN6Hx5jXV6WuIpmSF8al0CxBXu4nY/kLDH79Q=;
+	b=QKZf874EA4V9lE53ddjE376Fl048vP56l4WusKs4EgyWyvcj7GXr+9ykMUDmaghnjoC2
+	 KSGPSrIzu86N14wXtI5JbJDFEF40n8nDc6hwPNJd0Af2coiXA7+bz0HhHHJv+ptuAMJIU
+	 aiho/nm7k098DfScBqQZmFpE+koDorNDiNFwpugwDReqWiegd9RJHDMwuFivWivUKdglR
+	 taOZA8xIMO/V+IXBRYqT6ydL6xhxsxQ4B4K8ZjGuqdnkG6hhaD9Cw9d3sX1vNv4HkjpSE
+	 7ugqsdL49jPja01T8I0n8Nk2sKJlv59e8z0xscXVCBmJOkuT9gpR+PTNj6XCQNwXHdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SUK9PRi5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00496606A31A;
-	Tue, 22 Dec 2026 09:23:54 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SUK9PRi5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F190D1F000D9;
-	Tue, 22 Dec 2026 09:23:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797931434;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SUK9PRi54i8hzIdS1FdQN7NRCj0y02aBlyUdIc/8wp7KWR3Nn/mWn8vKhsjCvk2tl
-	 KPFBIRaD6rrJVjvWVz8KyC/hGtb/rBSaeJOzQpxUVEHZGVkHyrCOV7KhMl7E482EUF
-	 8uWVPBmnth+4Ae9tGMEeqD5JYH+9zunk3jhXLVfErlg32nWVdTr7GbQiUF0NeiPNFV
-	 peh6MIQpRpGksNUX9el7yGM6do8LU83yRwJ4+CZI9udfGiK5oMsTenVKsbSF412E8K
-	 CXVZq7lhROphPaZZjDQwtNBqcCNvVmG4Mi4RK8f2NDQgj5EruGPjA8IkdgLVslfC5W
-	 Xvh7eZnQn2pmg==
-From: netdev-bot+sinfo@kernel.org
-To: Liu Weibin <liuwb@xiaopeng.com>
-Cc: Sudarsana Kalluru <skalluru@marvell.com>,
- Manish Chopra <manishc@marvell.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Yaniv Rosner <yanivr@broadcom.com>, Vladislav Zolotarov <vladz@broadcom.com>,
- Eilon Greenstein <eilong@broadcom.com>, netdev@vger.kernel.org,
- stable@vger.kernel.org
-Subject: 
- Re: [PATCH] net: bnx2x: split SFP eeprom reads at 16-byte block boundaries
-Date: Tue, 22 Dec 2026 09:23:53 +0000
-Message-ID: <179793143348.3287.2619105145348287401@kernel.org>
-In-Reply-To: <20261222091826.1279787-1-liuwb@xiaopeng.com>
-References: <20261222091826.1279787-1-liuwb@xiaopeng.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65FA7606A333;
+	Tue, 22 Dec 2026 09:36:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65FA7606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xfuZw-000000004zx-38Hz;
+	Tue, 22 Dec 2026 09:36:15 +0000
+Date: Tue, 22 Dec 2026 09:36:11 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>, bui duc phuc <phucduc.bui@gmail.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Ryan Walklin <ryan@testtoast.com>,
+	Andre Przywara <andre.przywara@arm.com>, linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+	linux-sound@vger.kernel.org
+Cc: stable@vger.kernel.org, Marcus Cooper <codekipper@gmail.com>,
+	Philippe Simons <simons.philippe@gmail.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>
+Subject: [PATCH v2 1/2] clk: sunxi-ng: h616: Fix the audio PLL sigma-delta
+ rates
+Message-ID: <bda63b6bf8e81f9f91c91fac57ee481f863a1ae6.1797902264.git.daniel@makrotopia.org>
+References: <cover.1797902264.git.daniel@makrotopia.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,22 +67,61 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1797902264.git.daniel@makrotopia.org>
 
-Hi!
+The sigma-delta table of the H616 audio PLL holds the PLL_AUDIO(4X)
+rates of 90.3168 and 98.304 MHz, which already include the M0 output
+divider of 2, and ccu_nm divides the table rate by fixed_post_div once
+more. The PLL and the 4x, 2x and 1x clocks derived from it are therefore
+reported at half their real frequency: N = 40, P = 5, M0 = 2 and
+pattern 0xc001eb85 (a fractional N of 40.96) give 24 MHz * 40.96 / 5 /
+2 = 98.304 MHz for PLL_AUDIO(4X). Store the rates in front of the post
+divider.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Fixes: d0c322b6e4bf ("clk: sunxi-ng: h616: Add sigma-delta modulation settings for audio PLL")
+Cc: stable@vger.kernel.org
+Cc: Ryan Walklin <ryan@testtoast.com>
+Cc: Andre Przywara <andre.przywara@arm.com>
+Cc: Marcus Cooper <codekipper@gmail.com>
+Cc: Philippe Simons <simons.philippe@gmail.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>
+Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+---
+The H616 codec was tuned on top of the halved rates: apply this
+together with patch 2, which doubles the module clock it requests.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+The real rates follow the PLL_AUDIO_CTRL formula of the H616 manual
+(3.3.5.12) from the register contents (0xb9042701 with pattern
+0xc001eb85 for the 48 kHz family, 0xb9021501 with 0xc001288d for 44.1
+kHz). The same halving made sun4i-spdif play a 4 s file in 2.01 s
+whenever the codec had moved the PLL to its sigma-delta setting first;
+with the fix it played in real time when the PLL already ran in the
+rate family of the stream. These S/PDIF runs predate commit
+d0cd486a2b64 ("clk: sunxi-ng: h616: Let the S/PDIF clock set the audio
+PLL rate") in linux-next and were not repeated on top of it.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+v2:
+- split; the codec change is now patch 2 (Jernej Skrabec)
+---
+ drivers/clk/sunxi-ng/ccu-sun50i-h616.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+diff --git a/drivers/clk/sunxi-ng/ccu-sun50i-h616.c b/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
+index 8f53605eaafa6..f18a025d20275 100644
+--- a/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
++++ b/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
+@@ -223,8 +223,8 @@ static struct ccu_nkmp pll_de_clk = {
+  * frequencies with less error.
+  */
+ static struct ccu_sdm_setting pll_audio_sdm_table[] = {
+-	{ .rate = 90316800, .pattern = 0xc001288d, .m = 3, .n = 22 },
+-	{ .rate = 98304000, .pattern = 0xc001eb85, .m = 5, .n = 40 },
++	{ .rate = 180633600, .pattern = 0xc001288d, .m = 3, .n = 22 },
++	{ .rate = 196608000, .pattern = 0xc001eb85, .m = 5, .n = 40 },
+ };
+ 
+ #define SUN50I_H616_PLL_AUDIO_REG	0x078
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.56.1
