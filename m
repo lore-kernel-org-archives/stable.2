@@ -1,55 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797916284;
-	b=FReGg33QKqN1EyIuJLUL7fvMcpWUjO8CKFw4bwgAgFWPNLewSaarddel883bdM/mAYge
-	 I/e+2wAdqeq3CZc9EltZBD//vOHWESTo8VpnZAsaqV3qrGei+2WbgziCnD1wuH9kI4T/o
-	 g9rOO+6FP+aNSK66vBWvnGArB8wNkYYKMYAK4Vc6aGJSAJY2YgRd7pxfyfGscb7Lt+Fo3
-	 dECBBdqxlDvh5TvE2rCgF/rZcIPiikjDl/26xf5voApZaSsRBABKAcOi0ryFBvKPMYE0B
-	 pZnzOQBmaPAgyIuGCQelIb3XalFD+O7qqYlkDJlZK9cUz2Kv1CPrHVf1HxhV3+LEkYg==
+	t=1797916588;
+	b=BASaWcjnRMXSS1ep60piAkqkT9Kh8XMr18Eb6mKwyegSe3sCO5fJ0bwY8OIz5W6uiNXY
+	 Xjnjl/FmhBaEC20Hkh/KW5HITwyY2NxEk9nr+J4G4ju7WFdTt+M5B/MUkDd1B/3JzulI2
+	 FBd1WLxM+OarjOEjrrYHzuSfAwLADmzXRoreqmY3Hs5hb6UE45kyMQMzsQqYH5JjqaDGY
+	 hDhI4ZkfkPkEwe7vHxBnr9FgzQsdFtsdZX2cs8i9l91ztvmYSsMI/HI23diN4rbt5qxEP
+	 htrB7rXQEGQeZmKjh4aduNLVeZaIurOESUxM4xor2phyqnefXUbD+bpXpJGqDm2O+Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797916284;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=m4EdY9U8AOQcXHktDo7AfxDJKHS09s/Kf4AmAgmF81A=;
-	b=Ul9nDK1LKJ26XEQzdmf8GDX56u0IUxfXRwrFEThU/l25P99/9KiimV0YzMJJlmRb4Kr1
-	 Nx4TzWY8stpov4cdTaclApWTrRT8wgS1a2r4+nK3YCHHy+7pA/BbJVbo5zkj16apVa8zY
-	 7P4q6xhiYDFRaZz3T4oQ6YJLB2MxAbZC2za+j0s/Obi3B1sST8H9LNQmIm6g4gitOYewf
-	 wkucI4/EYm60tzMrHzb4fSDMfGB3Yg/7syaYEhZQaIUNkG3uv2xUvWbjFSu4NHgCB42T1
-	 XCDHNdJNuTRP2cYBF2tcXd8u9uu5WC22DH3xe6sHV2DI8wsA/r1X2zHjDefjD0+QhIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797916588;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=no3oQCmrW+v34QP5pLvCswE7EffJK98fYMS07huDInY=;
+	b=LGg2li93SjjiKpA2qUeVeCFfh0yysrADfy07B2fUep/jkcSIwTNrN6DjdnFEqeF5LjYG
+	 jjzggrcoN48U2cPB1+zQZSGJNnPaaF4pHYhPsHULZ+oemFq/zc37GX610j3OKespknUA1
+	 JJ5pMBuoZbX59MKU31QnuKMUrXY8/OgCttZwhB/LUiF6cpiftvC3aISRZpQB2LqgQAvEF
+	 +goi9eMzBce7cnJAEvi0HtYIl2DSmlQlRysrG0lyjRAoZzITICah7G44cIEfzdMhRZziU
+	 5VqMm3eoDV6BwE3t2SCVGtn4Flaj5yQwxaNeyFwmwCp0IAb+CR3/AFRXCB5eUowYiDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsepTwRY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=smail.nju.edu.cn;
+	spf=pass smtp.mailfrom=smail.nju.edu.cn;
+	dkim=pass header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=IvuWjaQv;
+	arc=none smtp.remote-ip=54.254.200.92
+Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1EEF606A337
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 05:11:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5722B606A31A;
+	Tue, 22 Dec 2026 05:16:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5722B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=smail.nju.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=smail.nju.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsepTwRY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EEAB1F000DB
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 05:11:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797916284;
-	bh=m4EdY9U8AOQcXHktDo7AfxDJKHS09s/Kf4AmAgmF81A=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=gsepTwRYE5UjxGU3aUmryzlVaAT8XOAPCnLCiw0g6xyiFsxBsMhU6CB2vVfz7Nmn7
-	 tdmJyNd/OnWf8I7fAc084ssU2OhhpUKOCmTsYwL3e7KwRLhWlXYCkgt+WPqjXAv7da
-	 wqN9HOJgPSdQjC4nvJEcygpURaIXyzWWS6ypEbgikDrTzd8F3pXh8LTvYsgF/HDlne
-	 gWXC9Xq5EBe5klrWSbhWsSstKcvvGtrbpZS3zQEnQxdCF1BY1CwingpmZEq9oEvlp5
-	 QdaHZ9nDU1+mk3e9lFQvB9VjDKIutMcH1Vh2hos4MrJEbszzC0lu7TZcpBXqPVd4+c
-	 1ZopgUimMDrZA==
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-9528b562a48so37127685a.1
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 21:11:24 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG9VwwiuR86pgfrfZ4oejXMq+6hLSp0mnaNxLarMoTWEQfjvnFEOa/13o43FBZftKZKVKpcUWY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtwF3nwcyUHSQp99BPvKrr6e8qj7+2vIvCj/LWpa5hhyte6R91
-	UhScUzIfvZ07ctNEUNbpRAwt1/q1IA7NwIBao852d1b3WnPhvJDPg9Zk1BA/wuHF7gJO6VLvSDH
-	T1bXpr5aPL03vJ5j+Dhs1W8g3TKmVEPw=
-X-Received: by 2002:a05:620a:4091:b0:94c:8fef:6d5b with SMTP id
- af79cd13be357-9562b93e29cmr140910185a.36.1797916283336; Mon, 21 Dec 2026
- 21:11:23 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=IvuWjaQv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
+	s=iohv2404; t=1797916511;
+	bh=no3oQCmrW+v34QP5pLvCswE7EffJK98fYMS07huDInY=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=IvuWjaQvkd4DYI+CfT3Vzr/rgETkKuRqFoCIOlDDZsuOjNUQ6noFi+9RhR753YNW4
+	 3QXHbg5ojVS+D4Cw5pwO0l85Yw1ljDQEq8UsnevD8sSlNSOQXREc7kY8Anl8eq4Q8o
+	 AQe9lh7J0aIK3LI/QHtJEmd+14/2vlhMmRQ5T3I0=
+X-QQ-mid: zesmtpgz7t1797916510t499f65a8
+X-QQ-Originating-IP: mbDjg6/WaTSs6oNsGPC1XZ5Mls2PyeflO282u64zB1A=
+Received: from hepeiyang-vm.wu.lxd ( [36.152.24.145])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Tue, 22 Dec 2026 13:15:05 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 1454236950665965106
+EX-QQ-RecipientCnt: 8
+From: Peiyang He <peiyang_he@smail.nju.edu.cn>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
+	Chiara Meiohas <cmeiohas@nvidia.com>,
+	Yishai Hadas <yishaih@nvidia.com>,
+	linux-kernel@vger.kernel.org,
+	Peiyang He <peiyang_he@smail.nju.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH rdma-rc] RDMA/uverbs: Move UCAP FD parsing out of ib_init_ucontext
+Date: Tue, 22 Dec 2026 13:14:42 +0800
+Message-ID: <A668865D983CA06D+20261222051442.2809352-1-peiyang_he@smail.nju.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,77 +72,170 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org> <20261216-fixes_core_4-v1-15-294d43c772ab@kernel.org>
-In-Reply-To: <20261216-fixes_core_4-v1-15-294d43c772ab@kernel.org>
-From: Barry Song <baohua@kernel.org>
-Date: Tue, 22 Dec 2026 13:11:12 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4ykLggjWf-+a1tjJG15DrTk2tVSS41n5+5YVCDpyo6TVA@mail.gmail.com>
-X-Gm-Features: Aa3M54qEfkJR8pW0xMIr0eAWAOzPTLgJOIqiwsfRfxAHu1g9n85Kx8IvqxUDD-4
-Message-ID: <CAGsJ_4ykLggjWf-+a1tjJG15DrTk2tVSS41n5+5YVCDpyo6TVA@mail.gmail.com>
-Subject: Re: [PATCH 15/28] mm/huge_memory: deposit page table before mapping
- the PMD in UFFDIO_MOVE
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>, 
-	Xiaokai Ran <ran.xiaokai@zte.com.cn>, Oscar Salvador <osalvador@suse.de>, 
-	Dan Williams <djbw@kernel.org>, Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
-	Suren Baghdasaryan <surenb@google.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Hugh Dickins <hughd@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
-	Naman Jain <namjain@linux.microsoft.com>, Michael Kelley <mhklinux@outlook.com>, 
-	Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Kiryl Shutsemau <kas@kernel.org>, Anshuman Khandual <anshuman.khandual@arm.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, Jens Axboe <axboe@kernel.dk>, 
-	David Howells <dhowells@redhat.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
-	Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>, 
-	Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, Mel Gorman <mgorman@suse.de>, 
-	David Rientjes <rientjes@google.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
-	Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Wei Yang <richard.weiyang@gmail.com>, linux-fsdevel@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, Sashiko <sashiko-bot@kernel.org>, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
+X-QQ-XMAILINFO: Ocns8ug84zPhOMQDmDyOJVswdJZWPK/J2uUxSj7fmDySml5tuWdu5wX8
+	QVL+E1Ci4E8ldA11ARSCQv1bAoetQhK1E2CYXIWlZpCBf7aSqq43GZdhHPgIAFIqLl8t3g8
+	38RqmAm9bzA3oQDmuO/2eji8SUUCN9J0LvXhmsApJheqNjW+35295lCLBEETTh9U6rbAP8u
+	jBsXndy/hBxIr7rrHGnnrEwefcEnCoHCuN7x4M5KOUetjedeKnXdh11nykMnMfwIslMOmCy
+	OF2DZeOgoIHVacpqNzlzEsqn9Q9cHgHfXcpydcVrhTIOroPztbCgO1gK2VSsPKUROcRojyL
+	ab0yLIFuWgsx/7mhR4YLfP6U3xSJNpEiw/fBvSc6ErZN9oy0pIl32MmMYUfdItJ+wRRecO9
+	0HADjZnO5L3F9rg2Y5QlBsyK8gP0qJ3vIkGXONeywStxOlgfFRX8UK4x4Wh1vJsUw/wBJgT
+	NYifaxNkJt7Ayg4bhiRmDp3G86luK2bO6pKGUAdg2kcJ6RGdnUkKGWZyQTwvpfPi5QQwXkw
+	17rqLN/bOnuI+mkYgWs43p+guCr8vGViJLI4GTlXFGx03m5zNE7OFXlJUC8JOiB8zVb2JDd
+	vA+OfAwjpcMfXBe9rSuMjhIhFbEGVLpgJBmjPX7JrPSg7QVF9Kpzn76lD5SC6qbTli5IemQ
+	nHRQ4SoKPjXqu8P2EBMGwo1Ss+xxacCFoIzMaXkY5CvQCeR4QyWkay2A8WcXNvd4F77xO2r
+	cKUuXK1vlGfE342QSDS7R4NX5YYyPtJsMfKQ4V3Njuwz9/XxvMZH7f9YXbj5NFmZwuOeRaU
+	pWe7SkbjxXpLvIzp1lwRaTJF1iA0PWBGt+waJoG3Nky49ml5B7LUmO+Pn67mGud0HuN7E0V
+	CFjigOvsU3rj//eQ7QO/vUX/L5zjH85LPsmOD1M4Um31Fbe1RjNgVrX9YYbWAOrh7R1T0Au
+	up6h6ljIGw717qNWwezEmVZdi+pOKx8oX1sb72kSmzuDwAlDB1fPhTQDKxo+PdDPzpwSvws
+	CQAZuv7Qu1ABxjC9ePjmxRgXP+q1T7a8PTWBPYPw==
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-RECHKSPAM: 0
 
-On Thu, Dec 17, 2026 at 4:07=E2=80=AFAM David Hildenbrand (Arm)
-<david@kernel.org> wrote:
->
-> When mapping a THP through a PMD, we must deposit the page table before
-> setting the PMD. On ppc64 with the hash MMU, the lockless hash fault
-> handler relies on that, as it will use the deposited page table once it
-> walks the PMD. Note that ppc64 has proper memory barriers in place to
-> make this work correctly.
->
-> However, move_pages_huge_pmd() sets the destination PMD before
-> depositing the page table. Consequently, a concurrent hash fault can
-> dereference a NULL page table. An unprivileged user can trigger this
-> through UFFDIO_MOVE.
+RDMA uverbs allows userspace to invoke legacy write commands through the
+RDMA_VERBS_IOCTL ioctl using the UVERBS_METHOD_INVOKE_WRITE method. When
+that method is used to call IB_USER_VERBS_CMD_GET_CONTEXT, the kernel is
+supposed to create a legacy ib_ucontext and return async_fd and
+num_comp_vectors via UVERBS_ATTR_CORE_OUT.
 
-It would be nice to include the oops message here, if available.
-Perhaps Gregory has one? Either way, it's not essential.
+Currently, ib_init_ucontext() is *shared* by both
+UVERBS_METHOD_GET_CONTEXT and ib_uverbs_get_context(). When called
+via UVERBS_METHOD_INVOKE_WRITE, the handler forwards the INVOKE_WRITE
+attribute bundle straight into ib_uverbs_get_context() and then into
+ib_init_ucontext(). Inside ib_init_ucontext(), the kernel checks whether
+UVERBS_ATTR_GET_CONTEXT_FD_ARR is present in the bundle.
 
->
-> Let's fix it by depositing the page table before setting the destination
-> PMD, like move_huge_pmd() does.
->
-> This has medium urgency: it can crash the kernel, but only on ppc64 with
-> the hash MMU and 64K pages.
->
-> Fixes: adef440691ba ("userfaultfd: UFFDIO_MOVE uABI")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
+The problem is that UVERBS_ATTR_WRITE_CMD and
+UVERBS_ATTR_GET_CONTEXT_FD_ARR both have attribute ID 2 in their
+respective enums. Since UVERBS_ATTR_WRITE_CMD is mandatory and always
+present in an INVOKE_WRITE bundle, the check succeeds by mistake.
+ib_init_ucontext() then reads the 8-byte UVERBS_ATTR_WRITE_CMD value,
+which is 0 for IB_USER_VERBS_CMD_GET_CONTEXT, as two 32-bit file
+descriptors {0, 0} and passes them to ib_get_ucaps().
 
-Thanks for the fix!
+In a normal process, fd 0 is stdin rather than a UCAP character device,
+so get_devt_from_fd() fails with -EBADF. As a result, calling
+IB_USER_VERBS_CMD_GET_CONTEXT via UVERBS_METHOD_INVOKE_WRITE fails. Even
+worse, if fd 0 happens to be an open UCAP character device, ib_get_ucaps()
+silently grants that capability even though the caller never asked for it.
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+Move the UVERBS_ATTR_GET_CONTEXT_FD_ARR check and ib_get_ucaps() call out
+of ib_init_ucontext() into UVERBS_HANDLER(UVERBS_METHOD_GET_CONTEXT). All
+other UVERBS_METHOD_GET_CONTEXT attributes are already handled there.
+Store the resulting bitmask in attrs->context->enabled_caps right after
+ib_alloc_ucontext().
+
+Fixes: fe9d7822baee ("RDMA/uverbs: Add support for UCAPs in context creation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
+---
+We caught this bug while testing IB_USER_VERBS_CMD_GET_CONTEXT via
+UVERBS_METHOD_INVOKE_WRITE on rxe0. Before this fix, the ioctl
+consistently failed with -EBADF; after this fix, it succeeds as expected.
+
+ drivers/infiniband/core/uverbs_cmd.c          | 19 -------------------
+ .../infiniband/core/uverbs_std_types_device.c | 19 +++++++++++++++++++
+ 2 files changed, 19 insertions(+), 19 deletions(-)
+
+diff --git a/drivers/infiniband/core/uverbs_cmd.c b/drivers/infiniband/core/uverbs_cmd.c
+index d5d6fdeee6cc..4e9fc10d99c4 100644
+--- a/drivers/infiniband/core/uverbs_cmd.c
++++ b/drivers/infiniband/core/uverbs_cmd.c
+@@ -42,7 +42,6 @@
+ 
+ #include <rdma/uverbs_types.h>
+ #include <rdma/uverbs_std_types.h>
+-#include <rdma/ib_ucaps.h>
+ #include "rdma_core.h"
+ 
+ #include "uverbs.h"
+@@ -211,8 +210,6 @@ int ib_init_ucontext(struct uverbs_attr_bundle *attrs)
+ {
+ 	struct ib_ucontext *ucontext = attrs->context;
+ 	struct ib_uverbs_file *file = attrs->ufile;
+-	int *fd_array;
+-	int fd_count;
+ 	int ret;
+ 
+ 	if (!down_read_trylock(&file->hw_destroy_rwsem))
+@@ -228,22 +225,6 @@ int ib_init_ucontext(struct uverbs_attr_bundle *attrs)
+ 	if (ret)
+ 		goto err;
+ 
+-	if (uverbs_attr_is_valid(attrs, UVERBS_ATTR_GET_CONTEXT_FD_ARR)) {
+-		fd_count = uverbs_attr_ptr_get_array_size(attrs,
+-							  UVERBS_ATTR_GET_CONTEXT_FD_ARR,
+-							  sizeof(int));
+-		if (fd_count < 0) {
+-			ret = fd_count;
+-			goto err_uncharge;
+-		}
+-
+-		fd_array = uverbs_attr_get_alloced_ptr(attrs,
+-						       UVERBS_ATTR_GET_CONTEXT_FD_ARR);
+-		ret = ib_get_ucaps(fd_array, fd_count, &ucontext->enabled_caps);
+-		if (ret)
+-			goto err_uncharge;
+-	}
+-
+ 	ret = ucontext->device->ops.alloc_ucontext(ucontext,
+ 						   &attrs->driver_udata);
+ 	if (ret)
+diff --git a/drivers/infiniband/core/uverbs_std_types_device.c b/drivers/infiniband/core/uverbs_std_types_device.c
+index 597213febed8..704e34b6dbab 100644
+--- a/drivers/infiniband/core/uverbs_std_types_device.c
++++ b/drivers/infiniband/core/uverbs_std_types_device.c
+@@ -10,6 +10,7 @@
+ #include <rdma/uverbs_ioctl.h>
+ #include <rdma/opa_addr.h>
+ #include <rdma/ib_cache.h>
++#include <rdma/ib_ucaps.h>
+ 
+ /*
+  * This ioctl method allows calling any defined write or write_ex
+@@ -248,6 +249,7 @@ static int UVERBS_HANDLER(UVERBS_METHOD_GET_CONTEXT)(
+ 	u32 num_comp = attrs->ufile->device->num_comp_vectors;
+ 	u64 core_support = IB_UVERBS_CORE_SUPPORT_OPTIONAL_MR_ACCESS;
+ 	struct ib_device *ib_dev;
++	u64 enabled_caps = 0;
+ 	u32 ctx_flags;
+ 	int ret;
+ 
+@@ -265,6 +267,22 @@ static int UVERBS_HANDLER(UVERBS_METHOD_GET_CONTEXT)(
+ 	    !(ctx_flags & UVERBS_ATTR_GET_CONTEXT_FLAG_ADVERSARIAL_SUPPORTED))
+ 		return -EPERM;
+ 
++	if (uverbs_attr_is_valid(attrs, UVERBS_ATTR_GET_CONTEXT_FD_ARR)) {
++		int *fd_array;
++		int fd_count;
++
++		fd_count = uverbs_attr_ptr_get_array_size(
++			attrs, UVERBS_ATTR_GET_CONTEXT_FD_ARR, sizeof(int));
++		if (fd_count < 0)
++			return fd_count;
++
++		fd_array = uverbs_attr_get_alloced_ptr(
++			attrs, UVERBS_ATTR_GET_CONTEXT_FD_ARR);
++		ret = ib_get_ucaps(fd_array, fd_count, &enabled_caps);
++		if (ret)
++			return ret;
++	}
++
+ 	ret = uverbs_copy_to(attrs, UVERBS_ATTR_GET_CONTEXT_NUM_COMP_VECTORS,
+ 			     &num_comp, sizeof(num_comp));
+ 	if (IS_UVERBS_COPY_ERR(ret))
+@@ -282,6 +300,7 @@ static int UVERBS_HANDLER(UVERBS_METHOD_GET_CONTEXT)(
+ 	ret = ib_alloc_ucontext(attrs);
+ 	if (ret)
+ 		return ret;
++	attrs->context->enabled_caps = enabled_caps;
+ 	ret = ib_init_ucontext(attrs);
+ 	if (ret) {
+ 		rdma_restrack_put(&attrs->context->res);
+
+base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
+-- 
+2.43.0
+
