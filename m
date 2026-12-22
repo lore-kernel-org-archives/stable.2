@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797909971;
-	b=1FB/P0ll8Zt8aMf8UK150S7G/PHAZaRdkr9kSCZ2hU2bo6ZDJb1tDu4UD2BQzilOCedh
-	 YCcU3g35jX2AG+d3P+/hxD+W38pxPRuOkKsOTn136Vrdf54uKlF1WGOSFL737/4sIgVbI
-	 8my44RavkbEfPFtRVjMgvwGjVLQU8rZHGRgNQfe8hePeLv9Xn8yfFTEb+z1lMWRr2cxMZ
-	 OYEsXFzvxT+1w4qVjHW4RqbSVk7IaCltyjb5e0ywsf9e/YDDcQXTI6Ze3g1vsXAlQW+k0
-	 WYNGa1+RAZcTtJHUPPw0t7RdncYwn794/IOAtKRL5cSjkvpGTDz12i8/0Qu+UEQUsyA==
+	t=1797909973;
+	b=lIYKRNkwZNRXyHWLopxPY94p7Tzmja7wGlI0obJ02INPE1/0Okp5urycknWTZnCGGJKB
+	 c3BpjfWgoV0Q3019D4swe5AnDoOJbxdwip0gZ4PL00soeZnMd3FcHoxWBTil0FdXU+9lH
+	 pbVlKJZ4XbqopAxieHqKurW1x3anDnx4SxVVaEVqhO1IFLxdGv8qffMx/iFvhr+rNapAE
+	 HedjUyD31qflOfX3CfqM0Hlsqsr5utGXO7y/vvxEfU9SDAHDgi6GH3T8cT5vNjSo3mxcE
+	 uQfqXJEws5RbEfT3ptoESHHdEa40mY9Af6YZwOhAu7rSTb5figixY8hm3x7vrLUcLHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797909971;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909973;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lbCLD0+rffrtTTjaLAsLRMMQVSh7h7B+z4qc0rOvGcE=;
-	b=GcucsD7rW7Jh86nfPSTi4wV/Vx7ifw/21PzUYDqDRqZQVG/yucwbOYDZNr7X+yxgSz+z
-	 Bf8Gmd4+4xy1xaSi+K/HEtw2eCdxA7PDmEs4rZfvfdPTAD1R1rtTN4fKkSTCEC+W1oqSb
-	 AwIVnVp3xQa6GQGk7xtLH4WtxaCGv43DDKjjijs/6qLfenNiqSHPCJaxQkeRuInpABkwi
-	 4rKS0NzGaEqpoQ8nHsFvTb3zF9WYhB5InoEqp9YjViPin66dJeJc2B/HfPXNi9ncVPX1I
-	 pGU5nBQac5MGuwohegbgQ8+nTiATkSW2cp0OaY0UPAsyUv/0O7651U7MnurWNwdHjvw==
+	bh=YS3loSoN+NrWIJgMHf+VdqGYrSn92jcTAFbHzOJ1C2E=;
+	b=YK2wKsWLYR7i0YXipOpCGrI+oiDUOn2dtc4T2cRnYQnHrqkKvk9ij9kAQlj99MC9GWF+
+	 D5+OIYgXLvYRrsRz5RgmZFkFbbmRjeXKKPiRo2yxl/4fMg6H7CmUbyLPWVZZbx6Ne11aQ
+	 NVhjR227C9kLSO7nOkTtLC47VV8CIc1lcBHYKKpTWnTZLYawfNeKea92jeVPxBYjb4Kdy
+	 pYG7z3Sn/tbhImpxHUY2HTSoIllS2AZ/AMT5JlrYeLItgpaYSb/IYfy7+kpHV5U0CuUmJ
+	 9KKLPM007ak0UYhhz5qhTwQn8C69ZfZdqgiYECOaB6TekyOfSkbyfFAcqJVmljRaeFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8TASiBJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McThHPPk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5A20606A68C;
-	Tue, 22 Dec 2026 03:26:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FBA1606A339;
+	Tue, 22 Dec 2026 03:26:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8TASiBJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09C451F000DB;
-	Tue, 22 Dec 2026 03:26:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McThHPPk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A59F11F000DC;
+	Tue, 22 Dec 2026 03:26:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797909971;
-	bh=lbCLD0+rffrtTTjaLAsLRMMQVSh7h7B+z4qc0rOvGcE=;
+	s=k20260515; t=1797909972;
+	bh=YS3loSoN+NrWIJgMHf+VdqGYrSn92jcTAFbHzOJ1C2E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R8TASiBJBoEaNKwxazgxnwb2lLWnwLBRkI/1Mw5Xj2YGy9wJ/RM3TPjJu+FHTgZLm
-	 WR1iq7c2zbcS4ASnlz0ooxFNttGi7gA9hsRvXj6n+vfshMGyFEKmv961xyXeeekCCK
-	 GIl3GiDPSwUR26reUedybB6sCkqL9QDCxAdx8rIebmiwNpnM5OW/ZGlRzERT4/kn9W
-	 mFplapabALRXxY2Swyn6HVzHT3iDu5Jpt0oIuJPk8Y3uopaUu3vslV16j4fW/z1B/r
-	 XqOkPUwzjbwdAlyRs7aYfZQnK9B4K4YjbgS2bzoaqIo5JoNyk9TbzCSYk1gwSTaJBk
-	 eW2ggg9Y0HD8w==
+	b=McThHPPkVpNlptELz6sS2nJzIGEwmtExtD1lHehOOfeX0aP5INXCnrbkEzD7Ff1zy
+	 mi4hjjyGBd5JlMSN2EPgU5SOIN+lu3BkaQyz53X2auOSCf5eWFPEcnrExZZGOPzn5M
+	 lDwhw8TCc4M80wIO3uxR5v2rB7mDC/PcIUIJ18MZIxPx9mEOrcOKlaI/4ZLiwl3zKF
+	 XSqgGW92v6JRBgGDHCeUK60ieV7YUubGHIBSgZGNOCdJtdD9iNRyQ8MCoPneCsHFSQ
+	 TRrC5eopYw/bTnj1BM3lwRQgGelEW8Nu0ltV3+MA9Dfl52NB4o9c/aHF2VLdy+racY
+	 AgH5FIrweyaCg==
 From: Chao Yu <chao@kernel.org>
 To: jaegeuk@kernel.org
 Cc: linux-f2fs-devel@lists.sourceforge.net,
 	linux-kernel@vger.kernel.org,
 	Chao Yu <chao@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH 2/3] f2fs: reject superblock with segment_count_nat less than 2
-Date: Tue, 22 Dec 2026 11:25:57 +0800
-Message-ID: <20261222032558.481855-2-chao@kernel.org>
+Subject: [PATCH 3/3] f2fs: reject segment_count_nat that overflows total node count
+Date: Tue, 22 Dec 2026 11:25:58 +0800
+Message-ID: <20261222032558.481855-3-chao@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261222032558.481855-1-chao@kernel.org>
 References: <20261222032558.481855-1-chao@kernel.org>
@@ -64,90 +64,65 @@ Content-Transfer-Encoding: 8bit
 
 From: Chao Yu <chao@kernel.org>
 
-The NAT area consists of paired segments, so both init_sb_info() and
-init_node_manager() divide raw_super->segment_count_nat by 2. However,
-sanity_check_raw_super() never checks that segment_count_nat is at least
-2, so a crafted image with segment_count_nat set to 0 or 1 slips through
-and crashes during mount:
+Both init_sb_info() and init_node_manager() compute the total number of
+NAT entries in 32-bit unsigned arithmetic from raw_super->segment_count_nat
+without checking for overflow. For example, with 4 KiB blocks (455 NAT
+entries per block, 512 blocks per segment) and segment_count_nat set to
+36874, 18437 * 512 * 455 = 4295083520 wraps to 116224:
 
     mount
     - f2fs_fill_super
      - init_sb_info
-       : segment_count_nat < 2, so total_node_count = 0
-     - f2fs_get_valid_checkpoint
-      - f2fs_sanity_check_ckpt
-        : avail_node_count = 0 - 3 wraps to 0xfffffffd
-        : nat_bitmap_size == 0 matches checkpoint header
+       : sbi->total_node_count wraps from 4295083520 to 116224
      - f2fs_build_node_manager
       - init_node_manager
-        : nat_blocks = 0, max_nid = 0, bitmap_size = 0
-        : kmemdup(..., 0, GFP_KERNEL) returns ZERO_SIZE_PTR (0x10)
-      - f2fs_build_free_nids
-       - __f2fs_build_free_nids
-        - f2fs_ra_meta_caches
-         - current_nat_addr
-          - f2fs_test_bit
-            : dereferences nm_i->nat_bitmap (0x10), causing GPF oops
+        : nm_i->nat_blocks = 9439744, nm_i->max_nid wraps to 116224
+      - init_free_nid_cache
+        : allocates 9439744 free_nid_bitmap slots for the huge NAT area
+        : while f2fs_check_nid_range() rejects valid nids >= 116224
 
-[   24.475708] Oops: general protection fault, probably for non-canonical address 0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI
-[   24.479253] KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
-[   24.481612] CPU: 0 UID: 0 PID: 346 Comm: mount Not tainted 7.4.0-rc1+ #102 PREEMPT(full)
-[   24.487081] RIP: 0010:f2fs_ra_meta_caches+0x2c8/0xb20
-[   24.513935] Call Trace:
-[   24.514770]  <TASK>
-[   24.519858]  __f2fs_build_free_nids+0x20c/0x1020
-[   24.528477]  f2fs_build_node_manager+0x1fbc/0x3210
-[   24.531284]  f2fs_fill_super+0x28eb/0x9120
-[   24.544385]  get_tree_bdev_flags+0x328/0x610
-[   24.550162]  vfs_get_tree+0x8b/0x2f0
-[   24.552635]  fc_mount+0x18/0x220
-[   24.554761]  path_mount+0x87f/0x21c0
-[   24.565384]  __x64_sys_mount+0x20c/0x270
-[   24.568122]  do_syscall_64+0xeb/0x660
-[   24.606037]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
-[   24.627883]  </TASK>
+Mounting such a crafted 4 KiB image succeeds while allocating ~2.3 GiB
+(under KASAN) for the 9439744 free_nid_bitmap slots. Probing the wrapped
+max_nid boundary via open_by_handle_at() accepts 116223 (0x1c5ff) past
+f2fs_check_nid_range() (returning -ESTALE) and rejects 116224 (0x1c600):
 
-Reject segment_count_nat < 2 in sanity_check_raw_super() so mount fails
-cleanly before init_sb_info() sets total_node_count to 0 and
-f2fs_sanity_check_ckpt() underflows avail_node_count, while still
-allowing read_raw_super_block() to fall back to the backup superblock if
-only the primary copy is corrupted.
+[   95.784876] F2FS-fs (loop0): f2fs_check_nid_range: out-of-range nid=1c600, run fsck to fix.
+
+Compute the NAT entry count in 64-bit arithmetic inside
+sanity_check_raw_super() and reject superblocks whose count exceeds
+U32_MAX (so both sbi->total_node_count and nm_i->max_nid, as well as
+nm_i->nat_blocks, stay within 32 bits, while read_raw_super_block() can
+still fall back to the backup superblock).
 
 Fixes: aff063e266cb ("f2fs: add super block operations")
 Cc: stable@vger.kernel.org
 Signed-off-by: Chao Yu <chao@kernel.org>
 ---
- fs/f2fs/super.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ fs/f2fs/super.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
-index c8ed294ed74c..cf0fbcee080e 100644
+index cf0fbcee080e..d72369f45e61 100644
 --- a/fs/f2fs/super.c
 +++ b/fs/f2fs/super.c
-@@ -4136,7 +4136,7 @@ static int sanity_check_raw_super(struct f2fs_sb_info *sbi,
- 					struct folio *folio, pgoff_t index)
- {
- 	block_t segment_count, segs_per_sec, secs_per_zone, segment_count_main;
--	block_t total_sections, blocks_per_seg;
-+	block_t segment_count_nat, total_sections, blocks_per_seg;
+@@ -4139,6 +4139,7 @@ static int sanity_check_raw_super(struct f2fs_sb_info *sbi,
+ 	block_t segment_count_nat, total_sections, blocks_per_seg;
  	struct f2fs_super_block *raw_super = F2FS_SUPER_BLOCK(sbi, folio, index);
  	size_t crc_offset = 0;
++	u64 total_node_count;
  	__u32 crc = 0;
-@@ -4200,6 +4200,7 @@ static int sanity_check_raw_super(struct f2fs_sb_info *sbi,
  
- 	segment_count = le32_to_cpu(raw_super->segment_count);
- 	segment_count_main = le32_to_cpu(raw_super->segment_count_main);
-+	segment_count_nat = le32_to_cpu(raw_super->segment_count_nat);
- 	segs_per_sec = le32_to_cpu(raw_super->segs_per_sec);
- 	secs_per_zone = le32_to_cpu(raw_super->secs_per_zone);
- 	total_sections = le32_to_cpu(raw_super->section_count);
-@@ -4213,6 +4214,12 @@ static int sanity_check_raw_super(struct f2fs_sb_info *sbi,
+ 	if (le32_to_cpu(raw_super->magic) != F2FS_SUPER_MAGIC) {
+@@ -4220,6 +4221,15 @@ static int sanity_check_raw_super(struct f2fs_sb_info *sbi,
  		return -EFSCORRUPTED;
  	}
  
-+	if (segment_count_nat < 2) {
-+		f2fs_info(sbi, "Invalid NAT segment count (%u)",
-+			  segment_count_nat);
++	total_node_count = (u64)(segment_count_nat >> 1) * blocks_per_seg *
++			   (BIT(le32_to_cpu(raw_super->log_blocksize)) /
++			    sizeof(struct f2fs_nat_entry));
++	if (total_node_count > U32_MAX) {
++		f2fs_info(sbi, "NAT segment count (%u) overflows total_node_count (%llu)",
++			  segment_count_nat, total_node_count);
 +		return -EFSCORRUPTED;
 +	}
 +
