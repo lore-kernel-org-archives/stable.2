@@ -1,49 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797973210;
-	b=SvQN0F2Bh35j7Vflx7Lr9GMJ+BPEzAEiHWrodZEHwT/LRLFkx5rKI2tY1iG8RKTSVy3Q
-	 f/wNcyYZMq07eAbOKqWh2QmtP+krAPozpAQY/n7xtyfX73mutWOMmSJva0yNIrxII6XAj
-	 uB9V/5GIOnqaz8oGBQp5D7lW9YhGiryrdDMsUf2l32Ov7UqAaqxYc7YOUUn6ozR3ecjZp
-	 3EQ2Aob3R3eOSBeQWlSON+6FyEQ8TdnUtb5X4sdrBKwlUzZVZvOzxj82rR4IKerKLPyJz
-	 sk5h3jH7tJXY/2bnuMlG06RV+E9nLpOJsYozIVa3o4BdYuhPoNU+qevKtH4DHlpTvvw==
+	t=1797973834;
+	b=X8vK9KWfouSbMm83y9cWAvPdEbR7puZyFsieNvUq+qZ5cvgDOV1rZWankeIKt6FTkve+
+	 uVfqqHJL+iVIa/r/QcCBR3OybJDRHesOS/H/7jIZKoTOo6SrdgSi0usMz3oGs8mb/EuQ4
+	 PXgNMldzxUOcJIkVGmLV1F+2cWZlDw5APUyQBASy4ceGHOtk1eljhHwpkot/bZEliRn+X
+	 luYNNPOtwSRp+J1nRqmxpsYGCOinilUWHUoBSEi4somykD1lVssXHlSDTLgr+c1853Wvo
+	 96xiwCyiJvT2ypy8xO3NDpJhH3vQC8iCbiZ5OwIo6DaOyj94aw138PRGUnZBEv0TlmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797973210;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=cRd5idYPXAGzkEcdL/p4ZbgZGkYDrBKTpbmk62cvBJM=;
-	b=DoVP2R0ZCXyk83Bm69YQNxREcbVH5/vEu7qXozarwzRQeySAu6ZFk4chukt45Oa0rzko
-	 Ka3KDZ4cEsDtpHXc67R2mkMBIHfqqwaSoysrKoPQ7eXKV8jfD66Aw2P4SUMOVWItu4y2Z
-	 ZlvFZjxOp6HiJ8NgDuZ6nu0AWsYnYs3pGV7aItwqPcamSwrngIk2Ir3ho1d86z8nYkAAN
-	 fj8E6MvYg2sYuZ0PJIom4c3J+KJCPUrD05FrP7uzxmZh/vq2ywsNLDk6oUyyK4dXSK14l
-	 OMa2Tkh6K0pk6HTK0unnmKfJ2xXIAd/Yu993j4fB5WdxiVogo6MeGIlgId9yqwJI6Eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797973834;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mnUB71COwhcWMqDCa2QG+yS9Fu1UPbIQfQci66d8kx0=;
+	b=G2ADslcH3xOMUInJ54ivhmS7zbg02YyP7QP/Mw+76ikRnTMxuVA32+wzk+fToR41+meX
+	 qaXC/X+r5T9ohzNlrobA5+3svBePukzWcshtXSE5SIxR+9GpK9reo+XobxJkUg04IR7Il
+	 9e+x5eIe6sHT5oEAWVHBr/3+XbQlBvYM7y3jwoh3jhTIVtaX5bM0t615XLwA9uVQGjq1g
+	 LmX0PRUR/YPShQkaTYcjg/g7F/7y6YLr2xD9KDzv6Df+okursd8zEmCwyfXoy7QvGgWSk
+	 Gu4mKkt69b3c/4Rb3K9wZWPzpKPokOV1XQolqkeb+eQdOB+XcS+7tDV/KCeRDF+Xm2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oe25WUj6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="gSb7/Fdn";
+	arc=none smtp.remote-ip=185.70.43.167
+Received: from mail-43167.protonmail.ch (mail-43167.protonmail.ch [185.70.43.167])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CAB0606A339;
-	Tue, 22 Dec 2026 21:00:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5923360A2626;
+	Tue, 22 Dec 2026 21:10:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5923360A2626
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oe25WUj6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61DCC1F000D9;
-	Tue, 22 Dec 2026 21:00:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797973210;
-	bh=cRd5idYPXAGzkEcdL/p4ZbgZGkYDrBKTpbmk62cvBJM=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=oe25WUj6wISdNVulYY7fKRoTNsUZtU3KiOoC9VJ/sk4yiw8Stcb89dqKBB1RxeJ+a
-	 CVdJ1MzMJIy/SIBd/FobVSf7DX8Z2XtB0JVpfL1WhYGS80hWpz14d4x84Q7vKFhh64
-	 Ag/cBQr/D45ABtNbNle/Nr7GzBJwL+Tl7wEzguf/eobjy43VcNKwBWXPgMAHWXDWTo
-	 Ut3jL32Y9pSuxBx/3OHzQMRJnJjq5/qK02pKixX+cblOa+K365tjk4xta9G27lg2zc
-	 m+bfRg4O4DeV9VQZCQZezav08K7/LVzY1oY3ZTdX2ezdKfQfAs9Gyde8g6BPM9y1Sd
-	 Rhs5VtnbmDwsw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 553913808236;
-	Tue, 22 Dec 2026 21:00:10 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=gSb7/Fdn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797973830; x=1798233030;
+	bh=mnUB71COwhcWMqDCa2QG+yS9Fu1UPbIQfQci66d8kx0=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=gSb7/Fdn8IzFyq7ZUamIuitGdVYWZeWfm6U8ttooci+Dibj48XZ93OEOGRBKGSnjn
+	 yrPkbrg9oHemFjGXw4iYXIlEYG5ylCAwasMFVom20ZCBjmLnp0jm10OUwWtNV0XVpv
+	 wrYfvn8OqMKRJLYSV2jnhoWbDqlNxD3YlHYiGS6M9svks3Vg3W3pEZ4KKOZy31z/14
+	 LqpZacR/K6REZ4//QMygJhGwu27ox0/pXX7MKxqkcyYR1oIgz/9rMGAWdkdhNuhdf7
+	 KrBLHOeUky2FYrHzIiSA0ozglsJZIhZISB1RuRrnPKWKTq+cQRr5YvZL4h6/E59FN9
+	 MxL6bgBuYIf8A==
+Date: Tue, 22 Dec 2026 21:10:23 +0000
+To: Jens Axboe <axboe@kernel.dk>
+From: Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Baolin Liu <liubaolin12138@163.com>, Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
+Subject: Re: [PATCH v14 00/23] ntfs: delayed allocation accounting and stale data fixes
+Message-ID: <179797381131.281937.1222912242866376422.b4-reply@b4>
+In-Reply-To: <f6de8809-a120-42ca-9859-5fa8557aba3d@kernel.dk>
+References: <20261222-b4-ntfs-delalloc-fixes-v14-0-bd44bfa84fa7@proton.me> <f6de8809-a120-42ca-9859-5fa8557aba3d@kernel.dk>
+Feedback-ID: 236360163:user:proton
+X-Pm-Message-ID: 14a1fc3be27007aac14223a19efe77cce197debb
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,51 +64,11 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] tipc: Defer purging cong_links to
- tipc_sock_destruct()
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179797320896.1264422.476484314185356566.git-patchwork-notify@kernel.org>
-Date: Tue, 22 Dec 2026 21:00:08 +0000
-References: <20261216092222.1355846-1-lee@kernel.org>
-In-Reply-To: <20261216092222.1355846-1-lee@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: jmaloy@redhat.com, tung.quang.nguyen@est.tech, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, ying.xue@windriver.com,
- parthasarathy.bhuvaragan@ericsson.com, netdev@vger.kernel.org,
- tipc-discussion@lists.sourceforge.net, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hello:
-
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Wed, 16 Dec 2026 09:22:13 +0000 you wrote:
-> In tipc_release(), tipc_dest_list_purge() is called on tsk->cong_links
-> and tsk->cong_link_cnt is cleared after release_sock() has already
-> dropped the socket lock.
-> 
-> However, a concurrent tipc_sk_rcv() that resolved the socket via
-> tipc_sk_lookup() before tipc_sk_remove() still holds a socket reference
-> and can acquire the socket spinlock after release_sock() returns.  When
-> such a receiver processes a SOCK_WAKEUP message in tipc_sk_proto_rcv(),
-> it calls tipc_dest_del() on tsk->cong_links and decrements
-> tsk->cong_link_cnt concurrently with the unlocked purge in
-> tipc_release(), leading to list corruption, use-after-free, or a
-> double-free of struct tipc_dest.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net] tipc: Defer purging cong_links to tipc_sock_destruct()
-    https://git.kernel.org/netdev/net/c/20b596b03182
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Sorry about that. I wanted to fix the issues that the Sashiko bot
+reported, and sent a new version after each of its reviews. From now
+on I will collect the comments and leave at least a few days between
+versions.
 
