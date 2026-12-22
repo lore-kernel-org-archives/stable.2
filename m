@@ -1,80 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797940207;
-	b=onekmUasrssgT8ryL3DE4mkR3TPdEzIn8mOrng39eiM0PtP509f7WtzCXOQ7O9WE4cTA
-	 KSt/7Kl7NJXI1ExfbZYi4FKHUXSaOiflX86q1glXaqwhUG8x7isaZ1qUNQYmq7UAnrfV3
-	 dvrwbA8cYuRrOemCxsaxetJ2W1u+eDbWhhx2Ew7yRukbamjATdzbHBG2eUrorsD8AjX7X
-	 gCtobqamhL5a/phxdQNqJwjz66uTNVQJ5MiWqfdQO+LoDvJvWu+o0XqLIr5U0hPusGmGl
-	 1b+6zWX2Pe4m4I0xsDsJ3dCFhfClFFV9VQXoPfYrNzPNUSBQdKnCbbGUAaUxioMtNzA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940207;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=EaK0mNWt5mzergTJ70HESTFIqu1BpRixN/P5d2CkeFg=;
-	b=lmFTap1YiI1Ac/Nmkhx99/hdofUrBweyVbkONdDkeXHWCXf2PQRJA3BwPZIayxuutCuY
-	 AjDM4/H6LdkQNld4VqMC46tbSdNzVVXM5pSSDgg7vdXaW24TBLl7ElkxtOPqnI+3tqv8Q
-	 MaL7DUtHpkYXIYUQIUWWFLmFtNjoxCLfuTQJyQQpSo5DLgJuibp+cvtr3WipCGRr9ent+
-	 b5B1S4Zc3ZzxuX5fuZMzLA6rEuoewHxPr2wmdgb9cZ6GpRZi7u7OF1KygRJTbG6TT6xj9
-	 iDMqlnjHcYaL9b5yMjt1RpJIoCCJ5m7TXp/oQ0gwu4m1/tO8dwezNmwfsMGewjZNINw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A4BdkQ27;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797940737;
+	b=TivI9hQNN+T3/K8/gSXcJaVSLviIg/AD/izgk3DmUtr/BQYJH+qUE1X+lcQ3f09V2or6
+	 FtJX1fnlSbf3EFhT5D5tflH/kKZRpziTBJp+pPb3cHc59S47b0A0s8RNxERafSnF3Qz4R
+	 1CRLff/bZdHjkleE+ws+VZWHMXyCeDn0QDZjkYtmtbPtYZJnhHSy2Zcew/deCbS0eSJxp
+	 c/7ip+QVByrwCQPZw5+3O/upBjl3dqyEKdK1+jKXgoPavssWb3ysITM7SMDkE/m9i5XHc
+	 iaYmFQ55cO9khN7tz5FaLLdGqq+h5MMBG8yeFglSFdWojeNmEd8b9J/PBuVTb4Aqkpw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797940737;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7E7PFS2xsz6lzjVufR3LH0fdJL3TszDKGhm2c2oaxp0=;
+	b=N9RaeMDfRZyGfg6uzrapoQJrtjPikbPDmvuBDS6NcnpLI7sn0LALAdsFCbVivF9gsqWM
+	 MKriE7ObVm2KG9NUHp290s77U4EeL2V5Vh5kSUDN1ytbLWgvzspz1oL2Q9cDFTyI2cufO
+	 /KXQ0uszVdYWH4i8AnRIscHJzt3an/heccNVAIjzxuPW82v6EQvBsgP38nWUShV9mbk4c
+	 rq0BFLyYNf2buN9QL/J2QpkizHoorMnMozl62wE2bYRDxXYrfFCy4z3APTXjfuFz3pz9J
+	 KFNhO3L24VFNNRfywp9PlwRo7QNc4BnK0H0bWgKSSBsVfeIY/xXnRUpyhH8UeIiC38Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oCCnqV0J;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B95F60A2600;
-	Tue, 22 Dec 2026 11:50:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C996C606A31A
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 11:58:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C996C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A4BdkQ27
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797940207;
-	b=kBgMqNwlqxEvDSQXHZH8BxMZiSmyZUpRjODIr2DMQoinA7Y0yIV4OSbd9BwQWvQl5xbh
-	 mJDoMJBHjZ9k9GVpQylSXwJpqyXK4obWBUSSH74G5/S84l3dkRSEMvwjdlWLw/4f9UKoK
-	 xA+4CYIEOzf5CUq0aDv1Max6TQJS5SbiweHBrFUw9ZqNPaSshdJqe1swLfBfX1xYbnNqY
-	 RBSPk9ZY79tJv0/onBZ+JTW6+b1ASrO7oNEfm3sJlU+FHj31HR7p9e9YvhrjeM8XCveJk
-	 j+pwERxzgFxhisHGhJ0BPY7DCM+TcYcDktVeC+7CVD1e+DIUfgNpYtza+4I30CG86cw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797940207;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=EaK0mNWt5mzergTJ70HESTFIqu1BpRixN/P5d2CkeFg=;
-	b=IkIhGmWSMszKZhnL0O4nQ4TC9ZsZCDLTo603jGv+IVow8kc/FQRgwzAnMmPtzct+sxZR
-	 etm+/Dcg1GjTd+aouB02dklXo0ytfugMWwVp2vHjv22DdaGiDzl/1dDNQGri7HK0sS4Qw
-	 mzjxZTdQ48zoFhqOrvoGP90UD48t6mlntT6mrB5+nNC5gJHpkvaktVrdCFyIPF6Os+ltq
-	 wp6gmyillEZoNbaTg0bbXvRzvmUnawllmIGoqGxKdth9v9F7PnI5/oCZYqbo/FN/jGOxv
-	 VlMqBAbcWYM+uD5UeqDe7R+nbbcm6DVVcihhmg9pbimmDT1WGjdmp+bdWRf4A7UA/YQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 77B0D1F000DA;
-	Tue, 22 Dec 2026 11:50:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797940207;
-	bh=EaK0mNWt5mzergTJ70HESTFIqu1BpRixN/P5d2CkeFg=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=A4BdkQ27HBBp+BUGsd2Ug29pWPl1BuKaMHGA8GN7AoD+Yjyc0yiGETxAI8g5RijMG
-	 RROPG8kXsZ0mVFutzBiPoqueqQ0vityc5M1wP/nvVpxgNzMqSu3Xm805PqI9HF+26W
-	 EjgrR1rKxCr44mqqEyDhkyKyE6SbT6FQdTbJygOTMp+ZC07ksQTmrUOTxWiVWLTwL4
-	 fr6YdSPtezlqm1aFKUseQaocM9WC6LGdSK/yehp0q3cMwhbE35Lr9vy0+wpR+IDlNT
-	 fLpcOA/ySAKcGcJHs3QHMrP0Vkr8Ov5IyJW+znz8EEzjc8dW5gNyMXw9y0S+fzVKaa
-	 Hzuh2hQSp0n5A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 083FF5675D;
-	Tue, 22 Dec 2026 11:50:06 +0000 (UTC)
-From: Andrey Vyetchnost via B4 Relay <devnull+andrey.vyetchnost.gmail.com@kernel.org>
-Subject: [PATCH v2 0/2] ARM: dts: ti: omap: overo: WiFi nReset and CPU
- supply
-Date: Tue, 22 Dec 2026 04:50:02 -0700
-Message-Id: <20261222-overo-fixes-v2-0-8543c7e5609c@gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oCCnqV0J
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797940736; x=1829476736;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=7E7PFS2xsz6lzjVufR3LH0fdJL3TszDKGhm2c2oaxp0=;
+  b=oCCnqV0J1Ii+FpUL+gi8pRE7X/z0fm6Y+8AjWV/4sWeS5rAVI/Yen1x5
+   SnKQwGrCOVvQHRL6uPPq4oM/9gPVFfwsvyeHJn80glyM/HaL5RMdx2Xv0
+   QoVZFDz3s0j4PNKaB0ONn856vKZVTwrcgVcHzo+RQ2NoX1I/79Pc3yJLb
+   eVhwohZvYjC3+WhOoInFT1XH2zlLK4mQ3FoV7LmnaXycN1MtwigOUlk1f
+   kg3/wKXLWjNH032XMYIVuQRSGpaLJUwACA5aZtg3WqUIRFjLlV4TZMk60
+   ppeWWsVNGEKKZNN0xlXCgExzSQbGQl/4Wj7ZB6FoU4GgWy+hNo+V5STOT
+   w==;
+X-CSE-ConnectionGUID: yBz6AnEKR5GDuh+jwXhHLg==
+X-CSE-MsgGUID: rrXb6EWZRFqANaGb9Z5DXA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7086272"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="7086272"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 03:58:55 -0800
+X-CSE-ConnectionGUID: HfUnaAwGR5mm5hIntIr+Ig==
+X-CSE-MsgGUID: KmT6Uum1RHW7G8hzaYomyw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="16159758"
+Received: from intel-nuc8i7beh.iind.intel.com ([10.223.163.88])
+  by fmviesa001.fm.intel.com with ESMTP; 22 Dec 2026 03:58:53 -0800
+From: Arun T <arun.t@intel.com>
+To: Sakari Ailus <sakari.ailus@intel.com>
+Cc: Miguel Vadillo <miguel.vadillo@intel.com>,
+	Jimmy Su <jimmy.su@intel.com>,
+	Antti Laakso <antti.laakso@linux.intel.com>,
+	Arun T <arun.t@intel.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v4] usbio: raise bulk-in completion timeout to 1 second
+Date: Tue, 22 Dec 2026 17:18:24 +0530
+Message-ID: <20261222114824.226424-1-arun.t@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,64 +80,72 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/22NwQ6CMBBEf4Xs2Rp2gRI8+R+GA5YF1gglLTYaw
- r9b8OrxZebNrODZCXu4JCs4DuLFThHolIAZmqlnJW1koJQ0EqGygZ1VnbzZqwzbvECddYQVRGN
- 2fARRuNU/9q/7g82yT+yNQfxi3ee4C7j3/i8HVKkqW9ZUVrrIc7z2YyPPs7Ej1Nu2fQGOOREOu
- AAAAA==
-X-Change-ID: 20261221-overo-fixes-31d45163f219
-To: Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-omap@vger.kernel.org, devicetree@vger.kernel.org, 
- stable@vger.kernel.org, Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797940205; l=1270;
- i=andrey.vyetchnost@gmail.com; s=20261221; h=from:subject:message-id;
- bh=T2p7k2imql0jLZT1le2qzTS/v7FImCW/9Rxx8mu2uog=;
- b=HgFBSaSfo6cCXQbi6lBcJnuccD28Z+rIrmEf2HQo+7PO3jumznHL1BOBLCB8tsEshgdllJQj3
- F7GPBCzVftqBi4Re6AG3SX4kDUPPBaiQ+FxjQz+PvXaKTocoRNZiMXp
-X-Developer-Key: i=andrey.vyetchnost@gmail.com; a=ed25519;
- pk=BY/vTaNMJOYvKhLwato2Ci6YRKgX5gQp+diwUL2/zlM=
-X-Endpoint-Received: by B4 Relay for andrey.vyetchnost@gmail.com/20261221
- with auth_id=1954
-X-Original-From: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
-Reply-To: andrey.vyetchnost@gmail.com
+Content-Transfer-Encoding: 8bit
 
-Two device tree fixes for the Gumstix Overo, found while bringing up an
-Overo FE (OMAP3530 ES3.1) on a Tobi with Linux 6.18.
+The USBIO bulk-in completion wait can time out while the bridge responds
+to I2C requests during runtime resume. Increase only that wait to
+1000 ms and keep the bulk-out transfer timeout at 100 ms.
 
-Patch 1 makes the on-board W3CBW003C WiFi work: its nReset line is
-described as a fixed regulator without enable-active-high, used as the
-vqmmc-supply of mmc2, so powering up the card holds the module in reset
-and it never initialises. It now uses mmc-pwrseq-simple instead.
+Convert the bulk-in timeout from milliseconds to jiffies at the
+completion wait call site.
 
-Patch 2 adds cpu0-supply, so cpufreq raises VDD1 for 550 and 600 MHz
-instead of running them at the 1.2 V the TWL4030 starts with.
-
-Both were tested on Linux 6.18.67; they apply unchanged to mainline.
-
-Changes in v2:
-- Patch 1: describe nReset with mmc-pwrseq-simple instead of adding
-  enable-active-high to the regulator (Andreas Kemnade).
-- Patch 2: unchanged.
+Fixes: 121a0f839dbb ("usb: misc: Add Intel USBIO bridge driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Arun T <arun.t@intel.com>
 
 ---
-Andrey Vyetchnost (2):
-      ARM: dts: ti: omap: overo: use mmc-pwrseq-simple for the WiFi nReset
-      ARM: dts: ti: omap: overo: add the CPU supply for voltage scaling
+v4:
+ - Add Fixes and stable tags.
+v3:
+ - Increase only the bulk-in completion wait; keep bulk-out at 100 ms.
+v2:
+ - Use a millisecond timeout value and convert it to jiffies for the
+   bulk-in completion wait.
 
- arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
----
-base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
-change-id: 20261221-overo-fixes-31d45163f219
+ drivers/usb/misc/usbio.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Best regards,
---  
-Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
+diff --git a/drivers/usb/misc/usbio.c b/drivers/usb/misc/usbio.c
+index 7b5f8669aee3..8a3191ce8ff9 100644
+--- a/drivers/usb/misc/usbio.c
++++ b/drivers/usb/misc/usbio.c
+@@ -13,6 +13,7 @@
+ #include <linux/completion.h>
+ #include <linux/dev_printk.h>
+ #include <linux/device.h>
++#include <linux/jiffies.h>
+ #include <linux/lockdep.h>
+ #include <linux/mutex.h>
+ #include <linux/string.h>
+@@ -40,7 +41,8 @@
+ #define USBIO_PKTFLAGS_REQRESP	(USBIO_PKTFLAG_CMP | USBIO_PKTFLAG_ACK)
+ 
+ #define USBIO_CTRLXFER_TIMEOUT 0
+-#define USBIO_BULKXFER_TIMEOUT 100
++#define USBIO_BULKOUT_TIMEOUT_MS 100
++#define USBIO_BULKIN_TIMEOUT_MS 1000
+ 
+ struct usbio_protver {
+ 	u8 ver;
+@@ -292,7 +294,7 @@ int usbio_bulk_msg(struct auxiliary_device *adev, u8 type, u8 cmd, bool last,
+ 
+ 	bpkt_len = sizeof(*bpkt) + obuf_len;
+ 	ret = usb_bulk_msg(usbio->udev, usbio->tx_pipe, bpkt, bpkt_len, &act,
+-			   USBIO_BULKXFER_TIMEOUT);
++			   USBIO_BULKOUT_TIMEOUT_MS);
+ 	dev_dbg(usbio->dev, "bulk out %d hdr %*phN data %*phN\n", act,
+ 		(int)sizeof(*bpkt), bpkt, obuf_len, bpkt->data);
+ 
+@@ -305,7 +307,8 @@ int usbio_bulk_msg(struct auxiliary_device *adev, u8 type, u8 cmd, bool last,
+ 		return obuf_len;
+ 
+ read:
+-	ret = wait_for_completion_timeout(&usbio->done, USBIO_BULKXFER_TIMEOUT);
++	ret = wait_for_completion_timeout(&usbio->done,
++					  msecs_to_jiffies(USBIO_BULKIN_TIMEOUT_MS));
+ 	if (ret <= 0) {
+ 		dev_err(usbio->dev, "Bulk in wait failed: %d\n", ret);
+ 		return ret ?: -ETIMEDOUT;
 
-
+-- 
+2.34.1
