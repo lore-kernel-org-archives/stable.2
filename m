@@ -1,55 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797977327;
-	b=5SHP1PYn0uEHmIrWoAplvtgFYrykflfW4jwsk/1ZlijqKbPguDHzE8GcgKVXYz8t/ywA
-	 JYNbNlssEOShvRhsthsXHElVV89v/mBAVBfKRKBxCWDZPkjR64xahJrEdM4ONtnVQtd01
-	 USAw0iuwaWyfkyi3EDOwg39dM5v9zVuhVCU5OLMhChMV4WgGXySyRhaYHWDkW102KN72E
-	 vtj1RpqgSC/A88GEABvFx1D7GQ+hjYR3WM6x7lKPgpUmwqs74L1Kjd5MdtWDm+ywAOzWa
-	 b68g9rdoewdYHbSVx0qDx91mciAhPg04FKbZfURk+9SJABHo5XVybSr1cMCi2ygYDLw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797977327;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=cZgjjtHKM3iOKfIWqhxfjwh+3ezUdQoxSR6bCdnR6GM=;
-	b=h0qYrtx0m8rkDQUWtuRmOs/8gA/dVUFFHR432aQsWB85q3xiEsZLxZj40tGgY61ji/AU
-	 gNpn5K8oj/muwEcWjO92EanMBi3XZ+F93oWQOBbUjYRnZDGyjjnFq1MMtxeSuUzLSpURT
-	 xC14AzjS5HsQ90TEvROgDnirWoMmutdmL4vvdcqLtXBIYzTuT0HSr+P0xh7feVYHi+Qmg
-	 rj3ATIXht4f+hcBk/E6r69ZfyG+uA81/xTgj9kfuew9F5rkNf4M+aJZ/37qIzJrKkLJ/f
-	 TpRf55fntelNkK+MsS56nZSbtDo9PBGE2hUCzWSbpqkUd01YNTdo/jyijFdw+sK21xQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XBWDWOjL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.108
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797977542;
+	b=b1bHliG+BNtmJkO7/22u24phklWAadKTp0As3ZfWqSuL9EZ3f7PBQsq/8NaaawSlzged
+	 4PSyitgbKVNZCLAryxRyDATXoNu5gzySOWWE2k3JLyurkPaJAcZJe/xxBtPp7UZ8NZc+6
+	 IvkNuRk9aAVl2V8IUeyb5H5fnWHmGsRqRVEgM5aQVtYKg4wcMBQnRlUlYuSMp5Xds+XC9
+	 eZv/twBk+iw6EBgNNKnbJgFRZ2SqtPB9Pd3+1ygz3IPHmmRPuXrpU2F0VkhwFrnEoJLta
+	 0AEbL2NOAL03libgYPwImGjXb59m5ZFXFW25LbH3H8w0jUOqHs64a+uZqHDVwWbyTsA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797977542;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=lGzSI7V2pgUtO1XQTUxLHdGEevyaDCZ/mXuxKHKesqc=;
+	b=ai6uzkK9fEubt5auqRGqW5lsGe9Lj4ldbS8hISED7gW8Ef84/5NKD03AZYID7UBB4kPj
+	 Ma+CdsGjKRcNWvHYGNy+QrbNLy/grpYqEFp0mKpzpno36tWhTVPg+xSanxxVQwb0IjcxC
+	 B/kluoNtzXvd6+u1Psjtndm9qldCzRBpffRcKo646YGmYH3Esav+ZN5Va2p3kxYUzQQ7D
+	 M8SlOptzdENMcdxW3iiX8u8SVaI82eDLfZW0lAbKfddvwiOYTfEJTYpyCKEWDL7E3gidd
+	 MKAbkk06fq6/LOCO59x0e1C8G+CUWOu0sEwtDAA2U+ZI541rtzxMVR+9opLqsg0i3vQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bmak.me;
+	spf=pass smtp.mailfrom=bmak.me;
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=NkkqQi27;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.108
+Received: from sender6-pp-e108.zoho.com (sender6-pp-e108.zoho.com [165.173.180.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47131606A31A
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 22:08:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 127CD606A31A;
+	Tue, 22 Dec 2026 22:12:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 127CD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XBWDWOjL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA1B41F000D9
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 22:08:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797977326;
-	bh=cZgjjtHKM3iOKfIWqhxfjwh+3ezUdQoxSR6bCdnR6GM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=XBWDWOjLGxY2xue3b8EbBUdiLKBXtoQxHaUJsWogw9udG+MTsdoGX2djsQH98I/Vn
-	 MFJ3nmJuDXMEAlKknD62p29EVwte1RpJ7burNbgEKJ2OOwR9i1zYZ6Tr8jQXD2+pV9
-	 bGcWduu5X0ojOGeQtJFS/wK8gUEzf7Cl8C2EEUoPobWa96weSubEI5Xyi/ktV8foe2
-	 9dDKxgYYR2AOQ14QnvwfddUHfnrTkVnKNbPTaOt58fI7NyaxPV+TltG4kKJpq+7E07
-	 cnHHHDiY8lZN8E5s1g7IMHAjlSkIG2gZ0XPGuhn4VOQiiT3JO0VQ/0PpilvMue+F4q
-	 s5bqdbgGVrcjw==
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-94b0803169eso112169185a.3
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 14:08:46 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGGVrx+W/BuAzVQHTJTx8dYyRXnxcGaWKt42lsfmEPgzCNW1QzoegVVnjodddCQPWbdGNCq89U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEo5BkHzb5Op7v+vNP/U2d/iKoSrQnSfLMwOGVijoOmQJhLwxPI
-	ZRDRx5+t+uvRlPSbUYORQOlOxcrz+UfJc9FoRstDwiPPbX7wDszsL+Y5kkWLGEUneBi1+lH9w51
-	A5EYZFpPE+UlNjmAdnBTZem3Uck4j+2k=
-X-Received: by 2002:a05:620a:1721:b0:94a:2be2:3d44 with SMTP id
- af79cd13be357-9562b83dc8fmr675626285a.35.1797977326129; Tue, 22 Dec 2026
- 14:08:46 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=NkkqQi27
+ARC-Seal: i=1; a=rsa-sha256; t=1797977486; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=PvH9Sqlrc7EuVMCm1VnN51Q8jASJF/jBwsawVWOAfHZuG9H6cO3ZanAgjBcoX5WQteHxakuGlhq8vWQyrqYWtaVKIzdTfA8/0MH2kJVACM0N1weelh68ylLigs5Q+2V5QKEukzFQcrgG5csHIryH3kROeVEC8+YvKa1LtuUiqFk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797977486; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=lGzSI7V2pgUtO1XQTUxLHdGEevyaDCZ/mXuxKHKesqc=; 
+	b=M06q5AmBgm6ZOZWS9V+IZjC/gDHX+VGazNhR4tTYR3Grv9RfIRZTvFvCzChk/U336NJQIw+K6zuJOCo+Co0S6NH+hrN6Du/4el8+3UgRYqHU1QpH41qHzUzdItE6BP2lXfq5kuUUn60Z7Xp2YHqXdMcfKWMPHax+l+MerEymsMg=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=bmak.me;
+	spf=pass  smtp.mailfrom=brian@bmak.me;
+	dmarc=pass header.from=<brian@bmak.me>
+DKIM-Signature: a=rsa-sha256; b=NkkqQi27MPN7LOfSpnyk/cFT12P4ZSvd1bQeJFrUiY4FrwE50NGxClEdf0/hYE8Yr6lEzXSgfioo3cwCC3T8rgfDlJcrCjdY+kxSxT4+B2q21oAONmo7wB84iXRmB3D93qcxNwZrVVI+eKEmxOGMb9mSq470z61+Cf7pAlb3NWg=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=lGzSI7V2pgUtO1XQTUxLHdGEevyaDCZ/mXuxKHKesqc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797977485044579.1093844996008;
+	Tue, 22 Dec 2026 14:11:25 -0800 (PST)
+From: Brian Mak <brian@bmak.me>
+To: Kees Cook <kees@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>,
+	Max Filippov <jcmvbkbc@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Brian Mak <brian@bmak.me>,
+	stable@vger.kernel.org
+Subject: [PATCH] binfmt_elf_fdpic: Size the stack from the filled auxv
+Date: Tue, 22 Dec 2026 14:10:42 -0800
+Message-ID: <20261222221042.660336-1-brian@bmak.me>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,151 +74,102 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222204612.2401034-1-shakeel.butt@linux.dev>
-In-Reply-To: <20261222204612.2401034-1-shakeel.butt@linux.dev>
-From: Barry Song <baohua@kernel.org>
-Date: Wed, 23 Dec 2026 06:08:34 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4xppTVmxUo-0CsAO+1CsP_drhsNWCS9CA+AiaFcwBDA8g@mail.gmail.com>
-X-Gm-Features: Aa3M54p3D5px8Oro_tdps2mvlF8BpWdClP5Gk8Nl1OePQPKH7JI3IlQPu3CVp8g
-Message-ID: <CAGsJ_4xppTVmxUo-0CsAO+1CsP_drhsNWCS9CA+AiaFcwBDA8g@mail.gmail.com>
-Subject: Re: [PATCH] mm/vmscan: skip buffer_heads highmem promotion for
- DMA/DMA32 requests
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Mel Gorman <mgorman@suse.de>, Jan Kara <jack@suse.cz>, 
-	Pedro Falcato <pfalcato@suse.de>, Meta kernel team <kernel-team@meta.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, 
-	syzbot+ec89757901b5d5e98965@syzkaller.appspotmail.com, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-On Wed, Dec 23, 2026 at 4:49=E2=80=AFAM Shakeel Butt <shakeel.butt@linux.de=
-v> wrote:
->
-> syzbot reported a VM_BUG_ON() in gfp_zone(), called from shrink_zones():
->
->   kernel BUG at ./include/linux/gfp.h:137!
->   RIP: 0010:shrink_zones mm/vmscan.c:6665 [inline]
->   RIP: 0010:do_try_to_free_pages+0xf31/0x1500 mm/vmscan.c:6770
->   Call Trace:
->    try_to_free_pages+0x2a0/0x740
->    __alloc_frozen_pages_noprof+0x1057/0x31e0
->    alloc_pages_exact_nid_noprof+0x32/0xe0
->    __dma_direct_alloc_pages.isra.0+0x34e/0x510
->    dma_alloc_attrs+0x1b9/0x3e0
->    comedi_isadma_alloc+0x331/0x620
->    pcl816_attach+0x909/0xb30
->
-> When buffer_heads_over_limit is set, shrink_zones() adds __GFP_HIGHMEM
-> to sc->gfp_mask and recomputes sc->reclaim_idx with gfp_zone(). This
-> is for 32-bit HIGHMEM systems, where highmem page cache can pin
-> buffer_heads in lowmem. But direct reclaim keeps the zone bits of the
-> allocation, and __GFP_HIGHMEM cannot be combined with __GFP_DMA or
-> __GFP_DMA32. Both combinations are in GFP_ZONE_BAD. So on
-> CONFIG_DEBUG_VM kernels, any GFP_DMA or GFP_DMA32 allocation that
-> enters direct reclaim while the flag is set hits the VM_BUG_ON(). Here
-> the caller is comedi_isadma_alloc(), which sets a 24-bit DMA mask, so
-> dma-direct allocates with GFP_DMA. The mask passed to the page
-> allocator is valid: prepare_alloc_pages() and try_to_free_pages() pass
-> it to gfp_zone() earlier without a problem.
->
-> Without CONFIG_DEBUG_VM there is no crash, but gfp_zone() returns zone
-> 0 for a bad combination, which is ZONE_DMA on x86_64 and arm64. So
-> while buffer_heads_over_limit is set, direct reclaim for GFP_DMA32
-> requests skips ZONE_DMA32 and only scans ZONE_DMA. The allocator skips
-> the OOM killer for such requests, so they rely on kswapd and may fail.
->
-> Skip the promotion when the request has __GFP_DMA or __GFP_DMA32. Such
-> requests cannot use highmem anyway. Other lowmem requests are still
-> promoted. kswapd is not affected, because balance_pgdat() raises
-> reclaim_idx directly.
->
-> The bug dates back to v3.4. Commit 6b4f7799c6a5 ("mm: vmscan: invoke
-> slab shrinkers from shrink_zone()") hid it in v3.19, and
-> commit 7bf52fb891b6 ("mm: vmscan: reclaim highmem zone if buffer_heads
-> is over limit") brought it back in v4.6. All maintained stable trees
-> have it.
->
-> Tested in a VM on next-20261221 (x86_64, ZONE_DMA and ZONE_DMA32). A
-> test module filled ZONE_DMA (or ZONE_DMA32), set buffer_heads_over_limit
-> to 1, and called dma_alloc_coherent() for 4 pages on a platform device
-> with a 24-bit (or 32-bit) mask:
->
->  - CONFIG_DEBUG_VM=3Dy: without this patch both cases hit the same BUG,
->    with zone index 0x3 (DMA) or 0x6 (DMA32). With it, neither does.
->
->  - CONFIG_DEBUG_VM=3Dn, 32-bit mask, 1.3 GB of inactive file cache in
->    ZONE_DMA32: without this patch direct reclaim ran with
->    reclaim_idx=3D0 and scanned no LRU pages. With it, reclaim_idx was 1
->    and 82 pages were scanned.
->
-> The module set the flag directly instead of creating buffer_heads, and
-> comedi was not used.
->
-> Reported-by: syzbot+ec89757901b5d5e98965@syzkaller.appspotmail.com
-> Closes: https://lore.kernel.org/all/6b2aaf04.730ae3bf.1c51ce.0029.GAE@goo=
-gle.com/
-> Fixes: cc715d99e529 ("mm: vmscan: forcibly scan highmem if there are too =
-many buffer_heads pinning highmem")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
-> ---
->  mm/vmscan.c | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
->
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index bd966d911f04..9db6f2fb93fd 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-> @@ -7112,10 +7112,14 @@ static void shrink_zones(struct zonelist *zonelis=
-t, struct scan_control *sc)
->         /*
->          * If the number of buffer_heads in the machine exceeds the maxim=
-um
->          * allowed level, force direct reclaim to scan the highmem zone a=
-s
-> -        * highmem pages could be pinning lowmem pages storing buffer_hea=
-ds
-> +        * highmem pages could be pinning lowmem pages storing buffer_hea=
-ds.
-> +        * Leave requests for ZONE_DMA or ZONE_DMA32 alone: they cannot u=
-se
-> +        * highmem, and __GFP_HIGHMEM combined with __GFP_DMA or __GFP_DM=
-A32
-> +        * is not a valid zone modifier combination for gfp_zone().
->          */
->         orig_mask =3D sc->gfp_mask;
-> -       if (buffer_heads_over_limit) {
-> +       if (buffer_heads_over_limit &&
-> +           !(sc->gfp_mask & (__GFP_DMA | __GFP_DMA32))) {
->                 sc->gfp_mask |=3D __GFP_HIGHMEM;
->                 sc->reclaim_idx =3D gfp_zone(sc->gfp_mask);
->         }
+On 32-bit ARM with an MMU, CONFIG_VDSO=y, and CONFIG_BINFMT_ELF_FDPIC=y,
+executing any FDPIC program hits BUG_ON(csp != sp) in
+create_elf_fdpic_tables(). Any user who can run a program can trigger it.
 
+The stack is sized from a count of the auxv entries that is made before
+they are written. The count includes AT_VECTOR_SIZE_ARCH for ARCH_DLINFO,
+but ARM doesn't define it, so AT_SYSINFO_EHDR isn't counted.
 
-Hi Shakeel,
+Commit c6a09e342f8e ("binfmt_elf_fdpic: fix AUXV size calculation when
+ELF_HWCAP2 is defined") fixed a similar bug for another uncounted entry.
+Instead of fixing the count again, fill saved_auxv first and take the
+size from it. The layout of the stack doesn't change where the count was
+right.
 
-The intention of the original commit is to reclaim page cache in
-highmem to free buffer heads in lowmem, right?
+The entry has been missing from the count since commit 382e67aec6a7 ("ARM:
+enable elf_fdpic on systems with an MMU"). At first, AT_SYSINFO_EHDR only
+overwrote AT_HWCAP. It became a crash when the loader started to copy
+saved_auxv.
 
-I'm wondering whether we should preserve that behavior, rather
-than skipping the promotion.
+Fixes: 10e29251be0e ("binfmt_elf_fdpic: fix /proc/<pid>/auxv")
+Cc: stable@vger.kernel.org
+Signed-off-by: Brian Mak <brian@bmak.me>
+---
+ fs/binfmt_elf_fdpic.c | 40 ++++++++++++----------------------------
+ 1 file changed, 12 insertions(+), 28 deletions(-)
 
-How about the following?
+diff --git a/fs/binfmt_elf_fdpic.c b/fs/binfmt_elf_fdpic.c
+index d3872169f55e..3254ec4f1977 100644
+--- a/fs/binfmt_elf_fdpic.c
++++ b/fs/binfmt_elf_fdpic.c
+@@ -507,7 +507,7 @@ static int create_elf_fdpic_tables(struct linux_binprm *bprm,
+ 				   struct elf_fdpic_params *interp_params)
+ {
+ 	const struct cred *cred = current_cred();
+-	unsigned long sp, csp, nitems;
++	unsigned long sp, csp;
+ 	elf_caddr_t __user *argv, *envp;
+ 	size_t platform_len = 0, len;
+ 	char *k_platform, *k_base_platform;
+@@ -591,33 +591,6 @@ static int create_elf_fdpic_tables(struct linux_binprm *bprm,
+ 		current->mm->context.interp_fdpic_loadmap = (unsigned long) sp;
+ 	}
+ 
+-	/* force 16 byte _final_ alignment here for generality */
+-#define DLINFO_ITEMS 15
+-
+-	nitems = 1 + DLINFO_ITEMS + (k_platform ? 1 : 0) +
+-		(k_base_platform ? 1 : 0) + AT_VECTOR_SIZE_ARCH;
+-
+-	if (bprm->have_execfd)
+-		nitems++;
+-#ifdef ELF_HWCAP2
+-	nitems++;
+-#endif
+-#ifdef ELF_HWCAP3
+-	nitems++;
+-#endif
+-#ifdef ELF_HWCAP4
+-	nitems++;
+-#endif
+-
+-	csp = sp;
+-	sp -= nitems * 2 * sizeof(unsigned long);
+-	sp -= (bprm->envc + 1) * sizeof(char *);	/* envv[] */
+-	sp -= (bprm->argc + 1) * sizeof(char *);	/* argv[] */
+-	sp -= 1 * sizeof(unsigned long);		/* argc */
+-
+-	csp -= sp & 15UL;
+-	sp -= sp & 15UL;
+-
+ 	/* Create the ELF interpreter info */
+ 	elf_info = (elf_addr_t *)mm->saved_auxv;
+ 	/* update AT_VECTOR_SIZE_BASE if the number of NEW_AUX_ENT() changes */
+@@ -677,6 +650,17 @@ static int create_elf_fdpic_tables(struct linux_binprm *bprm,
+ 	elf_info += 2;
+ 
+ 	ei_index = elf_info - (elf_addr_t *)mm->saved_auxv;
++
++	csp = sp;
++	sp -= ei_index * sizeof(elf_addr_t);
++	sp -= (bprm->envc + 1) * sizeof(char *);	/* envv[] */
++	sp -= (bprm->argc + 1) * sizeof(char *);	/* argv[] */
++	sp -= 1 * sizeof(unsigned long);		/* argc */
++
++	/* force 16 byte _final_ alignment here for generality */
++	csp -= sp & 15UL;
++	sp -= sp & 15UL;
++
+ 	csp -= ei_index * sizeof(elf_addr_t);
+ 
+ 	/* Put the elf_info on the stack in the right place.  */
 
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 300d822c407f..2edbb304e330 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -6921,6 +6921,7 @@ static void shrink_zones(struct zonelist
-*zonelist, struct scan_control *sc)
-         */
-        orig_mask =3D sc->gfp_mask;
-        if (buffer_heads_over_limit) {
-+               sc->gfp_mask &=3D ~(__GFP_DMA32 | __GFP_DMA);
-                sc->gfp_mask |=3D __GFP_HIGHMEM;
-                sc->reclaim_idx =3D gfp_zone(sc->gfp_mask);
-        }
+base-commit: 36a892d0dc65d9e8720dba821643dd267079a54e
+-- 
+2.56.1
 
-Thanks,
-Barry
