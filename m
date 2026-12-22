@@ -1,94 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972381;
-	b=utRQAreHlkopMk9VPOvP45Sfu6E40yGIDUc3UvB2SQjiHXVYLoZI357bMtDTTtu+JZL7
-	 ZGcndtbHwja0Wslaf1s8O1U797CVokgVDr5O323+7Oxd+s5RImXW2F5MHPcgYfth2V75a
-	 swJIUYWRAuEH8p7tbE4kGuB0JUuGwuocI6X5bWPFQpIqIcbYMo5i6QC13yDVkMCEg6mdK
-	 zFBiYcc13UgePA97JTSTZSQ9NGxAp++9gODr1x86Xu6VsqvGdIUTI59tNiExiuX3BXJJl
-	 rA8uCw4W7wEvUdbMBpD66mGaR10XMPSXpRmXzgwfXlrJmRyDHE4m2lP0QdhPS7z1wFg==
+	t=1797972386;
+	b=p6g0E7mE+WkAws/sk1dVlLlwbu9nZ2zO/9EitkFoI9wJVrMrpoyuCyS6bgco1MSp+MPi
+	 7q5Li2dEnQSlygtR8PVyFFIVA9BiqqSH1SIyTTTnNOfqMsNZ3w1D32zWWyaaBKiwGSTU2
+	 P1OVRh0IVSi/uykSfS6lE6HkZ+dboXgvMnDRagp9KfNjk1BNW6FINt2k7JIuimyLnw5s6
+	 USNJVdAm/6Rxi3t1ZyMf9mmHw1RTocO6zVfYIl9mhvDjipFk2I+ZRtvFNSTR+xgbDSwFx
+	 2pGSgeorBcUX2qwi9yJXHenGr2/LaKlpDZU5+NWRziDx0EMRRAD50u9iNkvWBv2P9KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972381;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YlfUVpA57LM9FdPrkLQTKcpYysKd6RhJ1TkyZSMjHsE=;
-	b=YpNcXSiyDpNFxnmJv2G8X54i4AnsaVbV4PELmBUlly/MlIEeRsi+/T7sBSEdcliYb86B
-	 +KmR7Imd/F4tnBb8d2OarvqNRdx4WgAGd2RoCa4nWcu2JtgYINfMWTKP2Bl0NMQW0U5io
-	 0AKfLI+z2cvx8unpNz1e6i+OZxPXbEo2bEQAlGJ+NyYctgxUy4c2QA06JBKndoupUVmhl
-	 t9105T/DlGf31MIw41ZmM0bLMkXqaTZfA1wT+uvgAm5q9XjceHppmNJLjRKm6t7AkmdYd
-	 HbMBh3cCFq5Hg2QRuWQZjxKo2Cmje6rb8R8NaqgbtS84YcPx3pEcmTK2mR9mXUobIqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972386;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=sYBd8tASAdZKUp/+8192fo0MAb8Fze9QasH2A4jWIO8=;
+	b=VM+wFYz2K7/dZrfakqOnUGMZ5mrK7+PVa9nQLKT4xz5DgJM7A0ZlV8KSRTq1KznpC3Q9
+	 fFCVtjOXVtwh4oJwJ3sWC58/xllpdNbtXjiRPPoxl4zklG/qkhKOD6ZSAggLAIhWYPd+m
+	 0VCPQZEXActCphIsdTSlJMl1bAJHAfNMHiMu/1daC4Ay43ylDAjwzkhvUHHUFOIT3xSE9
+	 lTpPAo2qt2B1VTz7AcwqEnfvwDZfD0QaHqaME8A/Lz+1YXssP40GOulmT4c+8LJJilKkH
+	 pVwEiVotaYY9GKJ5ylhHZKiKBKHiTER+242uKLtNfoGwsXiaUvGoqsCHwQCoSGld1ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CS+Pro9L;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FNAuL0dY;
+	arc=none smtp.remote-ip=91.218.175.218
+Received: from mta0.migadu.com (out-218.mta0.migadu.com [91.218.175.218])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8A4C606A68C
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 20:46:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8A4C606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1CC4606A334
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 20:46:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1CC4606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CS+Pro9L
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1c00498b961so1926092c88.0
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 12:46:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797972380; x=1798577180; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:sender:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=YlfUVpA57LM9FdPrkLQTKcpYysKd6RhJ1TkyZSMjHsE=;
-        b=CS+Pro9L4dGX5zAz98g9K4Tq8IBhogs/qdQJW98U5VB7cXEiKy2v9JzAKdWZowXA/A
-         eXvTBgzYPE90D06xEjXTlXmrdozplMlWUFD+vm9Led2m1x/+zUho+Oe+e1c4oRnNjgDF
-         NtDlg452aHW8xcn2oP5/PNSL4zx36PDksg8uvs6EuTOMQzDcwliajLDpuRsj1dvAqLrM
-         jt/G6JDnNj3a526GjDqoij/94twui8FNDQloFYKG0QN7jnJLTMOIvQk8pI8h5geZbilw
-         bmyHY2lzXkruM/4AxXpr0CrZyy91GgWvXK1udfliuAcXhY1GDNrEFw1GI1habuHGbO3v
-         y9jw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797972380; x=1798577180;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YlfUVpA57LM9FdPrkLQTKcpYysKd6RhJ1TkyZSMjHsE=;
-        b=nVP1P9ZfaeznNnP6sQO/DotZq7Et4255Rhr6mdPwsR2KQCtL8LspRxNXgHJfuxt3uq
-         ImbeBWtPaSa91nOzKGlSNilqaqi0SIHbCDwFHih34kcscGl2RblDXG3/B6zCURjOAYR0
-         vZAq/jmMRoqlcWi/Wa9yYZFJEQQUi0z6UoTkTddJrgqqtmkA9tx63KJzszCm6CGYLC1p
-         Gm4xPiwna8exHH4BRyhE0vl9715NAow7WRpSOeAZopuwkaGe05sb3h1iYhKsdOMGpgF1
-         laESpzPc+0veSdvH2952DRWK8UDWKpalpV3OZOVSB3bI3ZHj6Ca8kt0jqhgFJmJJ+9VE
-         UDIw==
-X-Forwarded-Encrypted: i=1; AL+hErEi4sfcB0ECxj0qfB5IzIlCKKIFqjY1kwVeZnvpWQCNs/xvCA8CAwOfsQ7BBGe7gfBwTmYzB3M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENfQM7Sc7X/JuHL9Uj86WymRM3FARcAXwqPvz927s5zPumRNeq
-	y5ZeUPkzP01o0fIfDEm9tflLkKNWXOiNUtmZJv0NCXpLmgc0oAkvd6TP7aaPljA8WBP16A==
-X-Gm-Gg: AZFdTZe3oIjjNBfGwHsWDRrs3YHUy0XCX+ykGRgDNT+GfnY7iAPfNcOTuetCcAfQ8Q+
-	7SPIANsCorS+ScWspaWI9HM0v1vSQsuMwhNfL9c18rlp0OznrVEBRQtD7wRJGkG+AWnpz8CLZqo
-	Sqg4EENoggeEtNNlK0M1kOHeyr5Mn0JNy+quAJspdQSGRRlOG0JRBqo1qnMuZiQrDo1LPf1Op/X
-	mmJ3IlXoT+mSw/ucetT7Nb66gtSi4iwk5ky5yDhtg+6rFSCg9R+bShUYphkEg7vyvfY1EdGS4Nn
-	jWG7ek1ou6zj375N+tNLeQkyx89iyvqj3Q+IfmBOyZJ9cxn7yggBmcfwS+XsjGSc+YaTSk//4BO
-	B912ZzeoIwN2/tBxjS/IKvILBK1D1zi3f/6/vFbCxNiXPxBaVTRFMhT7aEedmvmen1vQ/mco6hY
-	rw74aCtQIU4SVAiFpvbKuxV4UJCymByjXcVVoWwA5P5YvVOPosdT/GoZcaEhSKNTJkJnjDP1MFZ
-	mpCxFQdaLsvaWzb/Jk6E29VwlS6IywiMqAAQFwKn3/IOyykO8sR4wTN+ynSt38iFmwOn1Ai707i
-	+sFZ9xF4ysiexhALb8/2gUWIg0XoFhaHvKRooPv0W1wseHNOKJoVcQhxewiTNQ0+Kr7wtRAZtmb
-	r5TrJ9/KRRTEy0Gwe1w==
-X-Received: by 2002:a05:701a:cc8b:20b0:1b6:2db5:7882 with SMTP id a92af1059eb24-1c9b74152abmr2993358c88.9.1797972379886;
-        Tue, 22 Dec 2026 12:46:19 -0800 (PST)
-Received: from nb-x1-03 ([181.120.128.18])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm34481490c88.15.2026.12.22.12.46.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:46:19 -0800 (PST)
-Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
-From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
-To: Martin K. Petersen <mkp@kernel.org>
-Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH 3/3] scsi: target: core: Do not take a pr_kref on a dying se_dev_entry
-Date: Tue, 22 Dec 2026 17:45:08 -0300
-Message-ID: <3a1da98d-cdc2-42c0-a5b5-e687f28a0a06@gmail.com>
-In-Reply-To: <587aaf39-8803-4dd9-b42d-a132f4a2fae5@gmail.com>
-References: <587aaf39-8803-4dd9-b42d-a132f4a2fae5@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FNAuL0dY
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=P0Jv63BcJJhf/Cy8srknQwX9epcb1YDwgtFPcG2h2N0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797972383; v=1; x=1798577183;
+ b=FNAuL0dYpi8JkNg/RARn9SdfU2WJGxBJCdSndSJ40eImXhSorvzs68ybI4crdgxLL0gidsKc
+ LpF1hSlGJHdbJcOTkO1Y7nOut8sRhcFugzRoEPWj+lAeJ8gL6lqufrEYZ3YwNhCgxpmIwpa5gbd
+ G4yvtA3BFufmMK7IN4qlNvSw=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 0102d67b1f525212;
+	Tue, 22 Dec 2026 20:46:23 +0000
+X-Mizu-Trace-ID: 0102d67b1f525212
+X-Migadu-Flow: FLOW_OUT
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>,
+	Mel Gorman <mgorman@suse.de>,
+	Jan Kara <jack@suse.cz>,
+	Pedro Falcato <pfalcato@suse.de>,
+	Meta kernel team <kernel-team@meta.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+ec89757901b5d5e98965@syzkaller.appspotmail.com,
+	stable@vger.kernel.org
+Subject: [PATCH] mm/vmscan: skip buffer_heads highmem promotion for DMA/DMA32 requests
+Date: Tue, 22 Dec 2026 12:46:12 -0800
+Message-ID: <20261222204612.2401034-1-shakeel.butt@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,105 +71,98 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-core_get_se_deve_from_rtpi() walks nacl->lun_entry_hlist under RCU and
-takes a reference with kref_get(&deve->pr_kref) on the matching entry.
-core_disable_device_list_for_node() unlinks an entry with
-hlist_del_rcu(), drops the initial pr_kref, waits for pr_comp and frees
-the entry with call_rcu(). A reader that found the entry before it was
-unlinked can therefore call kref_get() after the count has reached zero
-and pr_comp has completed. The removal then does not wait for the
-reader, and the entry is freed after the RCU grace period while the
-REGISTER AND MOVE or SPEC_I_PT command that looked it up still uses it.
-The dynamic to explicit mapped LUN conversion in
-core_enable_device_list_for_node() retires the old entry the same way.
+syzbot reported a VM_BUG_ON() in gfp_zone(), called from shrink_zones():
 
-__core_scsi3_do_alloc_registration() and
-__core_scsi3_check_aptpl_registration() take the reference on an entry
-returned by target_nacl_find_deve() under RCU in the same way.
+  kernel BUG at ./include/linux/gfp.h:137!
+  RIP: 0010:shrink_zones mm/vmscan.c:6665 [inline]
+  RIP: 0010:do_try_to_free_pages+0xf31/0x1500 mm/vmscan.c:6770
+  Call Trace:
+   try_to_free_pages+0x2a0/0x740
+   __alloc_frozen_pages_noprof+0x1057/0x31e0
+   alloc_pages_exact_nid_noprof+0x32/0xe0
+   __dma_direct_alloc_pages.isra.0+0x34e/0x510
+   dma_alloc_attrs+0x1b9/0x3e0
+   comedi_isadma_alloc+0x331/0x620
+   pcl816_attach+0x909/0xb30
 
-Use kref_get_unless_zero() in all three places and treat an entry whose
-pr_kref is already zero as not found. The ALL_TG_PT lookup in
-__core_scsi3_alloc_registration() is not affected: it takes the
-reference under lun_deve_lock while the entry is still on
-lun->lun_deve_list, and the removal paths take it off that list before
-dropping the initial reference.
+When buffer_heads_over_limit is set, shrink_zones() adds __GFP_HIGHMEM
+to sc->gfp_mask and recomputes sc->reclaim_idx with gfp_zone(). This
+is for 32-bit HIGHMEM systems, where highmem page cache can pin
+buffer_heads in lowmem. But direct reclaim keeps the zone bits of the
+allocation, and __GFP_HIGHMEM cannot be combined with __GFP_DMA or
+__GFP_DMA32. Both combinations are in GFP_ZONE_BAD. So on
+CONFIG_DEBUG_VM kernels, any GFP_DMA or GFP_DMA32 allocation that
+enters direct reclaim while the flag is set hits the VM_BUG_ON(). Here
+the caller is comedi_isadma_alloc(), which sets a 24-bit DMA mask, so
+dma-direct allocates with GFP_DMA. The mask passed to the page
+allocator is valid: prepare_alloc_pages() and try_to_free_pages() pass
+it to gfp_zone() earlier without a problem.
 
-Found by code inspection. With an mdelay() added between the lookup and
-the reference and the mapped LUN removed during the delay, a SPEC_I_PT
-REGISTER naming that initiator triggers "refcount_t: addition on 0;
-use-after-free." in core_get_se_deve_from_rtpi(), followed by an
-underflow when the command drops the reference. A stress loop without
-the delay did not hit the window.
+Without CONFIG_DEBUG_VM there is no crash, but gfp_zone() returns zone
+0 for a bad combination, which is ZONE_DMA on x86_64 and arm64. So
+while buffer_heads_over_limit is set, direct reclaim for GFP_DMA32
+requests skips ZONE_DMA32 and only scans ZONE_DMA. The allocator skips
+the OOM killer for such requests, so they rely on kswapd and may fail.
 
-Fixes: 29a05deebf6c ("target: Convert se_node_acl->device_list[] to RCU hlist")
-Fixes: 3ccd6e83df8a ("target: Fix PR registration + APTPL RCU conversion regression")
+Skip the promotion when the request has __GFP_DMA or __GFP_DMA32. Such
+requests cannot use highmem anyway. Other lowmem requests are still
+promoted. kswapd is not affected, because balance_pgdat() raises
+reclaim_idx directly.
+
+The bug dates back to v3.4. Commit 6b4f7799c6a5 ("mm: vmscan: invoke
+slab shrinkers from shrink_zone()") hid it in v3.19, and
+commit 7bf52fb891b6 ("mm: vmscan: reclaim highmem zone if buffer_heads
+is over limit") brought it back in v4.6. All maintained stable trees
+have it.
+
+Tested in a VM on next-20261221 (x86_64, ZONE_DMA and ZONE_DMA32). A
+test module filled ZONE_DMA (or ZONE_DMA32), set buffer_heads_over_limit
+to 1, and called dma_alloc_coherent() for 4 pages on a platform device
+with a 24-bit (or 32-bit) mask:
+
+ - CONFIG_DEBUG_VM=y: without this patch both cases hit the same BUG,
+   with zone index 0x3 (DMA) or 0x6 (DMA32). With it, neither does.
+
+ - CONFIG_DEBUG_VM=n, 32-bit mask, 1.3 GB of inactive file cache in
+   ZONE_DMA32: without this patch direct reclaim ran with
+   reclaim_idx=0 and scanned no LRU pages. With it, reclaim_idx was 1
+   and 82 pages were scanned.
+
+The module set the flag directly instead of creating buffer_heads, and
+comedi was not used.
+
+Reported-by: syzbot+ec89757901b5d5e98965@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/all/6b2aaf04.730ae3bf.1c51ce.0029.GAE@google.com/
+Fixes: cc715d99e529 ("mm: vmscan: forcibly scan highmem if there are too many buffer_heads pinning highmem")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- drivers/target/target_core_device.c | 8 ++++++--
- drivers/target/target_core_pr.c     | 9 +++++----
- 2 files changed, 11 insertions(+), 6 deletions(-)
+ mm/vmscan.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/target/target_core_device.c b/drivers/target/target_core_device.c
-index c5d5d6a91f..97e6084bc1 100644
---- a/drivers/target/target_core_device.c
-+++ b/drivers/target/target_core_device.c
-@@ -219,8 +219,12 @@ struct se_dev_entry *core_get_se_deve_from_rtpi(
- 		}
- 		if (lun->lun_tpg->tpg_rtpi != rtpi)
- 			continue;
--
--		kref_get(&deve->pr_kref);
-+		/*
-+		 * A zero pr_kref means core_disable_device_list_for_node()
-+		 * has already unlinked the entry and is about to free it.
-+		 */
-+		if (!kref_get_unless_zero(&deve->pr_kref))
-+			continue;
- 		rcu_read_unlock();
- 
- 		return deve;
-diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
-index 74b201511c..059ba8a452 100644
---- a/drivers/target/target_core_pr.c
-+++ b/drivers/target/target_core_pr.c
-@@ -691,14 +691,14 @@ static struct t10_pr_registration *__core_scsi3_do_alloc_registration(
- 	} else {
- 		rcu_read_lock();
- 		pr_reg->pr_reg_deve = target_nacl_find_deve(nacl, mapped_lun);
--		if (!pr_reg->pr_reg_deve) {
-+		if (!pr_reg->pr_reg_deve ||
-+		    !kref_get_unless_zero(&pr_reg->pr_reg_deve->pr_kref)) {
- 			rcu_read_unlock();
- 			pr_err("Unable to locate PR deve %s mapped_lun: %llu\n",
- 				nacl->initiatorname, mapped_lun);
- 			kmem_cache_free(t10_pr_reg_cache, pr_reg);
- 			return NULL;
- 		}
--		kref_get(&pr_reg->pr_reg_deve->pr_kref);
- 		rcu_read_unlock();
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index bd966d911f04..9db6f2fb93fd 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -7112,10 +7112,14 @@ static void shrink_zones(struct zonelist *zonelist, struct scan_control *sc)
+ 	/*
+ 	 * If the number of buffer_heads in the machine exceeds the maximum
+ 	 * allowed level, force direct reclaim to scan the highmem zone as
+-	 * highmem pages could be pinning lowmem pages storing buffer_heads
++	 * highmem pages could be pinning lowmem pages storing buffer_heads.
++	 * Leave requests for ZONE_DMA or ZONE_DMA32 alone: they cannot use
++	 * highmem, and __GFP_HIGHMEM combined with __GFP_DMA or __GFP_DMA32
++	 * is not a valid zone modifier combination for gfp_zone().
+ 	 */
+ 	orig_mask = sc->gfp_mask;
+-	if (buffer_heads_over_limit) {
++	if (buffer_heads_over_limit &&
++	    !(sc->gfp_mask & (__GFP_DMA | __GFP_DMA32))) {
+ 		sc->gfp_mask |= __GFP_HIGHMEM;
+ 		sc->reclaim_idx = gfp_zone(sc->gfp_mask);
  	}
- 	pr_reg->pr_res_mapped_lun = mapped_lun;
-@@ -997,13 +997,14 @@ static int __core_scsi3_check_aptpl_registration(
- 			 */
- 			rcu_read_lock();
- 			pr_reg->pr_reg_deve = target_nacl_find_deve(nacl, mapped_lun);
--			if (!pr_reg->pr_reg_deve) {
-+			if (!pr_reg->pr_reg_deve ||
-+			    !kref_get_unless_zero(&pr_reg->pr_reg_deve->pr_kref)) {
- 				pr_err("Unable to locate PR APTPL %s mapped_lun:"
- 					" %llu\n", nacl->initiatorname, mapped_lun);
-+				pr_reg->pr_reg_deve = NULL;
- 				rcu_read_unlock();
- 				continue;
- 			}
--			kref_get(&pr_reg->pr_reg_deve->pr_kref);
- 			rcu_read_unlock();
- 
- 			pr_reg->pr_reg_nacl = nacl;
 -- 
-2.55.0
+2.53.1-Meta
 
