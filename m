@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797940068;
-	b=vNrhjBg4r3Mn16g9/SMBclhLvkvAviPixl3lGkjqCs8yNN8VBJ/pdwD0X+9uzKeYcl6n
-	 x8x9BjYrqLtYWyfRpkhTEJ+6as+5bkxlE8T2TDq5KngCuN3JaT6KYj03MpMPe141w1TOx
-	 C+ZjEtUW25ISA11ahJ/8ZLu2Pkc3zHJ/LdP9DSa5wvUkBSm/HcnGFEbmJEBZNFOchmKze
-	 MQQvMXdtzHTlitP89t5aSNQpbrGWU71Yi6CG61c9ujwyi+kP8CaiajSsroPFvGBaW9Sci
-	 kc8ltMpSQLPjrHQRsizI5zfNFtlsl/XPSPYkDxU4H6FBYo8PQmWiyt1q9CXlJJuwsfw==
+	t=1797940072;
+	b=UG0xcaGz2c66QjubCz275RAbas2ysnzWKRGJHZq4sKQo65dRhydVGsqvWn3cUxGWBbMh
+	 ukBvP0DBbOeIte2ubgkQaA2XEi7NnYTz/VMQzhi7giriZVXwGNFrRR+h8Lk+ix8O8dI8b
+	 oey1ksh7HifHQfmedaDKV0RLrxguKu92K9Go621ML357bsVGDUFOvId3XD3+t91o36d+l
+	 q2J0fso1gOkThEEyXggLI3qlpeKQmL4j9J36qVJEdCeZs7bHV94Zb/DtE2FhF5XaRU8az
+	 L2MfzMSEqqavClBZgLC08Pxv6X/mK9ZOyDAMHl96WmOCQgDEVNFuMQWQeGs8iYfgeMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940068;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797940072;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=qkhKZPXT2wsBjV0N6SYr2ldnxVmEY5cDGTe76YuoWa0=;
-	b=1BYLgZXXuW1Pd8XlMLw3PhEgsVgZJPx42P4y5QkawjIRRcVP+3FYP6Bv82wclO0mElld
-	 RQn9BD+pjmziOCVpw5nrvIpkjD49zq2+uTBvcJZM22YQRPmUmN61yOlEKUvxjH4Ul9btm
-	 Uyw36UX+B0htfUKcaU8QBK7+4RmolhyqzBergLfDyeAQLxu4giEptiF9m3Z65IPVst1KQ
-	 FmwX3iNFQUlR+Z1/Lht22BSHYRF/3Gfu8fSuomrwi6o6a+/y07ZXYC1rqLQQMKzAWzH/i
-	 6JZwUQ/IgAWAOpKB8+OUyz9xc4xIS/9LZVZB53PuqBmbmmpDE/5qYvl95pp4/c4yDNQ==
+	bh=QlZiiaRahvweldLFxQjmLRR8z5afBjLwa6CnlDXLkD8=;
+	b=0jRkPfJ4g9chp4x646mb0ZmctBYBwpl/4K6wShnbxI22Qqv6oDC/nzaI1kibcbln6KWm
+	 PuyZlhPKY5ktncGdFRxCFq6dXS2Hm8tbhm1ejrraGO3vv5+m9xZ9IIpKSMCxhZ08JQO0t
+	 yWwX1xmSeJQmxEyswFNAyQ/J6/3NCkkwZln1hGCYcNCqPhRWnYczrKV4gSbwNEu9/X+xV
+	 O6UCdft8dhAU27c0gpgvpdD4hEFNTs2IYZeFjqp8yV1jzmkVWF8TCrLDtxvpzW9JIHIF9
+	 UtR4u0h4VzadATzkAdvWk6bkJNN5/7RRhiH8UWMH3ffk/f4EOTuwtctk7WNz9e7dXNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=UtimMs+O;
-	arc=none smtp.remote-ip=203.205.221.233
-Received: from out203-205-221-233.mail.qq.com (out203-205-221-233.mail.qq.com [203.205.221.233])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="JumMKS/S";
+	arc=none smtp.remote-ip=203.205.221.242
+Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42D1606A687;
-	Tue, 22 Dec 2026 11:47:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E42D1606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E7D6606A69B;
+	Tue, 22 Dec 2026 11:47:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E7D6606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=UtimMs+O
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=JumMKS/S
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797940057; bh=qkhKZPXT2wsBjV0N6SYr2ldnxVmEY5cDGTe76YuoWa0=;
+	t=1797940067; bh=QlZiiaRahvweldLFxQjmLRR8z5afBjLwa6CnlDXLkD8=;
 	h=From:To:Cc:Subject:Date;
-	b=UtimMs+O3LlcrbQYKLMX4U6Tk7HylIUMgfYYznuHUxYpzvx1QT8/CYD+83sHVID6H
-	 Tgu4GtE/T0s5nE+UbX58JHB7kMbsThwBBPpbPPoCR6+TvSGyXLesMFPAEBxGqOExbR
-	 AlzrT+7rO0kHbTlwUKxqXl0iLA/E+EjP7YHwr2p0=
+	b=JumMKS/Suz0d7PYBidhLtSvNbmtkL9m526rVt52KfjuE7l78eZUPv4EoSVYEoGaYw
+	 984/sxyWCuQ/isychsGKq4nA6WTSY7sXvIARrnK63mTDGapTTamGrCIfFsGz22W3RO
+	 X3newEeIXoNyhIwkdHA6/X8vmCIuiGFy++F1O4Gw=
 Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id BDF84648; Tue, 22 Dec 2026 19:47:31 +0800
-X-QQ-mid: xmsmtpt1797940051ts5ajvqy7
-Message-ID: <tencent_75A545EAF4CC5D4957A3E242A8161E068D05@qq.com>
-X-QQ-XMAILINFO: OQTYjgjcrh4vH2YyKsEkxSlRvHT9EsfFwY/bx2Do8R3b/aRLAR1vdfCwpa0jPz
-	 qG2VIKEv+BKgivw2dXCrjdUoVYeUwD20sVMvUSxeqZbEx8Wx7RafJSssrmZ3iUG3s/yJ2QakHmsp
-	 4t+h1DuLBaZIiOMVxypui99SDaaaTjOtFFIH+yNAMcIXPObFJvxLrsCeciG+/DFoHWhlehgTGJmf
-	 KJiEr9AUPlwBmPdls5VPG0iTCd4g34S3U+dzmuMK0ucLXGJhWfqq409OMf9xpBhAFffA5QwrIcUo
-	 TwxiI9nExQLAjG1/d27Q5CpGVS8ewhMRk3cFK5szJMnX5/QILyR1+8jwgVvF0kqpEQLKwfUeXEkq
-	 pTTxUfaCyDD1IgId9TbNerCSdmHh/ok3l093aA2APe3WKlfZB4ZgN8pDwtvfuOpQa08xo8928WKS
-	 8iesPpYFWIyQdkGWYzJ4lQL1M/2OVtTbOnvkLvPDiuHEATio8b6rr7dA85FlXp+Hg+iJIrc7BF4+
-	 ADS/ZK09k3W/fL2PBCFgKAmjTEAYcmkUHAv5xTOMpUgWh5UgAAUokp4EugAZrlyef92ytauofiPS
-	 jrPRK67UTRMTVzusAz/jcAfh2nyhmDxSJw22dQGObqUabYvGXFOCbXCQyRSIHKEK+CXQXwpy3LvV
-	 4ZSxBjy8FgR8ZD3IeLgDzwslP1XrH7yr9huBa39+tQFumUgJGkT6MeT37MQkXhgryDUaGwQoybWJ
-	 kT+b3xvSJ84WyeU54C9E0Tg2/9McNU3EGFNcBg3T/GRzr6OLHZW6xs1xN93+gQaloNapGIqYtU9i
-	 y7BSkFtYUSAaTGpd73MHBZqbYm0EyE15slePXlPQwblEyfqwH9p3gMovz1a5U1IeZfTc1B5wfi08
-	 blrY5F5CMsZHtKibLnl6vmCGX/eipGy/vjdvIX81YkjNpYM+xPzbOKcmK0GUDe26/6GjQqSVaIDI
-	 gXjlZ5UQfkHzaKaopay9bdgzYtbsX7WCIZRdHChH8T78rpY20img+ZaH0l+p53fVlKrCSrsA8q38
-	 qX+bSRv138KCHNnpJcw0GGohRiyWNBo5uttabZJ4RNyLeIqp6NlDypztdPhf6U4qOTWiKOp0+Lga
-	 x048pdBE6W1W40PR774yEp43f7wEQeOBnyqg2gyfj77FtUKuVaSCk7QeBskQ==
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id BE9B6E86; Tue, 22 Dec 2026 19:47:41 +0800
+X-QQ-mid: xmsmtpt1797940061tgjizcwy0
+Message-ID: <tencent_E20A3C3B1A458BD0A9A77B832E4E85AB5006@qq.com>
+X-QQ-XMAILINFO: MRMtjO3A6C9XY1GaS899LaVhmKqyVOH5mV2GweDHEIol9VrCaefrmoE2LDzcUN
+	 2qbdNq8oWSiPhqAeMcH59MC/wFjrNmaPJ7huuVPh5f4BBvgXtJ3E0Y+EKpVdc6nm+/NCIUN4vSAl
+	 7MFPZRypW4YxYDJIOW1BE12a1+jmrgqcitNgxb90UhKZ/zuIT9JTOoK99yk/2bvxJT10PvwtYvh/
+	 4Tbo9cyUKQOW5NHMQyC/h8m3s9d5+gaUn2EkUV0HCcwNLNKuIRf0OWfAMb58kJMwIVRnel9hxj3c
+	 MRAnyt/swqQ8URH8f6yBBprm/HuIKFiPu6HtIVAzWWSZG1haAxF/pHT2KUgO8XTjKZK3BvdnDn/2
+	 97Bu9sSKv+NPLECECzALCw6a34Xw8FnoWwifkpwaCLGJqooO31J4s4CPhzzvkScq4ExykGXgFGC5
+	 hpCiyyOtOpnw5R/VlvKwV3BwYSiaFz0D532XAbXZ3nIfzecdqACl2790J0cyP9WcSKz6B3+MW1ih
+	 PEexrPIYYUF+sBbFgg3onlhvfsuXc8Hifkf8W2HnnUpKy9jK/byTjPMMRTJK0PfrVUDwlg0qMSSU
+	 senAGZ7yqWRUhbMzuplYkgN/2AcXBSszRzWADE+6fm6mLwQqq8IU7ZJv5QqdFRL6MUGayE1DU1ki
+	 /9BO/PNU7fG+zEWqF/2l+OyjC7F1B8EbE1s5lFVtmsW3ZwK4bLX7fl13GQ8GmgCdHPCtsSRlzP7W
+	 zPvETl4QBeeMl8S0KTbYGV/RK1LZLpuMUObD6iHsQ5HC9BE3ogwDnMpc5nBBQPiKlruqJnt3HQR9
+	 i0yrKkpCy2U+dEjje/pqoyKi1U0K5VzWKPysApEWJGm2dTMuwXqohV11uMqDoPCsdTOAWK/gFGiy
+	 SuXe5sXotycSuhROr5gx5LLjNaIRr6VyQ3axfsQIkZLP40UN5zUvAO/UZUUp5jVnp5OGxaDJsyb+
+	 B0E+yRGNAwUO7w2S3ICGI+lE/bTyMXz+GGa+OghkAxXUy67RMpzXPTZmNvAHCs12CTx8wnh+gyG8
+	 Pf7VC58s6r6YvMMW+tB5Qx7maXcnZBvdkKLY9udEWz6Hl6h27R/nf+0T9swPvgG9xOCTxzZ0inub
+	 gRQV4EbhvMWyHvwltO3JLMzwj/fd5bTcJDOSHSANE64e1KNFo=
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
 From: Jingyi Sun <1045704958@qq.com>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Jingyi Sun <1045704958@qq.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] fs/ntfs3: avoid integer overflow in is_sd_valid()
-Date: Tue, 22 Dec 2026 19:47:30 +0800
-X-OQ-MSGID: <20261222114730.47423-1-1045704958@qq.com>
+Subject: [PATCH] fs/ntfs3: avoid 32-bit overflow in index header bounds checks
+Date: Tue, 22 Dec 2026 19:47:40 +0800
+X-OQ-MSGID: <20261222114740.47440-1-1045704958@qq.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -81,102 +81,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In is_sd_valid(), the untrusted 32-bit offsets sd_owner, sd_group,
-sd_sacl, and sd_dacl (loaded from on-disk $Secure entries or from
-user space via setxattr("system.ntfs_security")) are validated by
-adding offsetof(struct SID, SubAuthority), sid_length(), or
-sizeof(struct ACL) and comparing against len.
+In ntfs_read_hdr() and ntfs_dir_count(), the initial entry offset off is
+loaded directly from the on-disk u32 field hdr->de_off (which
+indx_get_root() does not validate) and checked using:
 
-On 32-bit architectures where size_t is 32 bits, an offset such as
-0xfffffff8 wraps the addition modulo 2^32 to 0 <= len, bypassing the
-bounds check.  This causes an out-of-bounds read before sd when
-dereferencing owner/group/sacl/dacl and underflows the remaining length
-len - sd_sacl / len - sd_dacl passed to is_acl_valid().  In addition,
-sd_owner + sid_length(owner) and sd_group + sid_length(group) are
-evaluated in 32-bit u32 arithmetic and can wrap on all architectures.
+    off + sizeof(struct NTFS_DE) > end   /* ntfs_read_hdr() */
+    off + sizeof(struct NTFS_DE) <= end  /* ntfs_dir_count() */
 
-Check that each offset does not exceed len and compare the remaining
-length len - offset against the required size before computing the
-interior pointer.
+Similarly, indx_get_root() validates the on-disk root->ihdr.used field
+using:
 
-Fixes: 82cae269cfa9 ("fs/ntfs3: Add initialization of super block")
+    offsetof(struct INDEX_ROOT, ihdr) + le32_to_cpu(root->ihdr.used) >
+        le32_to_cpu(a->res.data_size)
+
+On 32-bit architectures where size_t is 32 bits, a corrupted disk image
+with hdr->de_off or root->ihdr.used >= 0xfffffff0 wraps the addition
+modulo 2^32 to a small value <= end (or <= data_size), bypassing the
+bounds check and leading to out-of-bounds reads via Add2Ptr(hdr, off).
+In ntfs_read_hdr() and ntfs_dir_count(), off + e_size > end can also
+wrap in 32-bit u32 arithmetic.
+
+Validate off <= end and compare against end - off in ntfs_read_hdr() and
+ntfs_dir_count(), and compare root->ihdr.used against
+le32_to_cpu(a->res.data_size) - offsetof(struct INDEX_ROOT, ihdr) in
+indx_get_root() (resident_data_ex() already guarantees data_size >=
+sizeof(struct INDEX_ROOT)).
+
+Fixes: 4342306f0f0d ("fs/ntfs3: Add file operations and implementation")
+Fixes: 08e8cf5f2d9e ("fs/ntfs3: Add length check in indx_get_root")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jingyi Sun <1045704958@qq.com>
 ---
- fs/ntfs3/fsntfs.c | 26 ++++++++++++++++----------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ fs/ntfs3/dir.c   | 9 +++++----
+ fs/ntfs3/index.c | 5 +++--
+ 2 files changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/fs/ntfs3/fsntfs.c b/fs/ntfs3/fsntfs.c
-index b55311ccd229..e095a92f59a1 100644
---- a/fs/ntfs3/fsntfs.c
-+++ b/fs/ntfs3/fsntfs.c
-@@ -1812,50 +1812,56 @@ bool is_sd_valid(const struct SECURITY_DESCRIPTOR_RELATIVE *sd, u32 len)
+diff --git a/fs/ntfs3/dir.c b/fs/ntfs3/dir.c
+index 7ee1a5d4189e..deaddf91a194 100644
+--- a/fs/ntfs3/dir.c
++++ b/fs/ntfs3/dir.c
+@@ -420,12 +420,12 @@ static int ntfs_read_hdr(struct ntfs_sb_info *sbi, struct ntfs_inode *ni,
+ 	u32 off = le32_to_cpu(hdr->de_off);
  
- 	sd_owner = le32_to_cpu(sd->Owner);
- 	if (sd_owner) {
--		const struct SID *owner = Add2Ptr(sd, sd_owner);
-+		const struct SID *owner;
+ 	for (;; off += e_size) {
+-		if (off + sizeof(struct NTFS_DE) > end)
++		if (off > end || end - off < sizeof(struct NTFS_DE))
+ 			return -EINVAL;
  
--		if (sd_owner + offsetof(struct SID, SubAuthority) > len)
-+		if (sd_owner > len ||
-+		    len - sd_owner < offsetof(struct SID, SubAuthority))
- 			return false;
+ 		e = Add2Ptr(hdr, off);
+ 		e_size = le16_to_cpu(e->size);
+-		if (e_size < sizeof(struct NTFS_DE) || off + e_size > end)
++		if (e_size < sizeof(struct NTFS_DE) || e_size > end - off)
+ 			return -EINVAL;
  
-+		owner = Add2Ptr(sd, sd_owner);
- 		if (owner->Revision != 1)
- 			return false;
+ 		if (de_is_last(e))
+@@ -689,11 +689,12 @@ static int ntfs_dir_count(struct inode *dir, bool *is_empty, size_t *dirs,
+ 		end = le32_to_cpu(hdr->used);
+ 		off = le32_to_cpu(hdr->de_off);
  
--		if (sd_owner + sid_length(owner) > len)
-+		if (len - sd_owner < sid_length(owner))
- 			return false;
+-		for (; off + sizeof(struct NTFS_DE) <= end; off += e_size) {
++		for (; off <= end && end - off >= sizeof(struct NTFS_DE);
++		     off += e_size) {
+ 			e = Add2Ptr(hdr, off);
+ 			e_size = le16_to_cpu(e->size);
+ 			if (e_size < sizeof(struct NTFS_DE) ||
+-			    off + e_size > end) {
++			    e_size > end - off) {
+ 				/* Looks like corruption. */
+ 				break;
+ 			}
+diff --git a/fs/ntfs3/index.c b/fs/ntfs3/index.c
+index c06b36760448..1a3b931e0ede 100644
+--- a/fs/ntfs3/index.c
++++ b/fs/ntfs3/index.c
+@@ -1045,8 +1045,9 @@ struct INDEX_ROOT *indx_get_root(struct ntfs_index *indx, struct ntfs_inode *ni,
+ 
+ 	/* length check */
+ 	if (root &&
+-	    offsetof(struct INDEX_ROOT, ihdr) + le32_to_cpu(root->ihdr.used) >
+-		    le32_to_cpu(a->res.data_size)) {
++	    le32_to_cpu(root->ihdr.used) >
++		    le32_to_cpu(a->res.data_size) -
++			    offsetof(struct INDEX_ROOT, ihdr)) {
+ 		return NULL;
  	}
  
- 	sd_group = le32_to_cpu(sd->Group);
- 	if (sd_group) {
--		const struct SID *group = Add2Ptr(sd, sd_group);
-+		const struct SID *group;
- 
--		if (sd_group + offsetof(struct SID, SubAuthority) > len)
-+		if (sd_group > len ||
-+		    len - sd_group < offsetof(struct SID, SubAuthority))
- 			return false;
- 
-+		group = Add2Ptr(sd, sd_group);
- 		if (group->Revision != 1)
- 			return false;
- 
--		if (sd_group + sid_length(group) > len)
-+		if (len - sd_group < sid_length(group))
- 			return false;
- 	}
- 
- 	sd_sacl = le32_to_cpu(sd->Sacl);
- 	if (sd_sacl) {
--		const struct ACL *sacl = Add2Ptr(sd, sd_sacl);
-+		const struct ACL *sacl;
- 
--		if (sd_sacl + sizeof(struct ACL) > len)
-+		if (sd_sacl > len || len - sd_sacl < sizeof(struct ACL))
- 			return false;
- 
-+		sacl = Add2Ptr(sd, sd_sacl);
- 		if (!is_acl_valid(sacl, len - sd_sacl))
- 			return false;
- 	}
- 
- 	sd_dacl = le32_to_cpu(sd->Dacl);
- 	if (sd_dacl) {
--		const struct ACL *dacl = Add2Ptr(sd, sd_dacl);
-+		const struct ACL *dacl;
- 
--		if (sd_dacl + sizeof(struct ACL) > len)
-+		if (sd_dacl > len || len - sd_dacl < sizeof(struct ACL))
- 			return false;
- 
-+		dacl = Add2Ptr(sd, sd_dacl);
- 		if (!is_acl_valid(dacl, len - sd_dacl))
- 			return false;
- 	}
 -- 
 2.43.0
 
