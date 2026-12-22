@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797974823;
-	b=YJP91IIv64wchbizO5hlaurpc+17VtMST8fKgJvJC09qt8ubEfCsO6ih84RHN8KRM9Ii
-	 LJ/1ZkeIQrifWqtNLmfaNnRFDqe2OaAEenmz+2lnz09h3bybA1tbou++Blhj0alpz+SQ8
-	 BlC36oqORbibkgD4Edj8+AwQuP21XnhiiaWoTz/DXS4rCNxtTY1DUxiE9s7Adl0AJY4py
-	 uP4S2eyZHHk0YOSd+iyvRR2FlE4z0zC/0g4z8T/XjjeSrCHXrSykomaCd6Z10YgYUq8/G
-	 3O9WJL9ugvmyEChMxbONrEeU8b7rMLtY7GA9YAx9S61NAUasonEVZuz6oIMQrUHFXDA==
+	b=UPX5Wwct3L9EdwwIhoowsfwxICZFaxNLeFaFXDbhonxlyyGjQnaiXfSj7goVX9fD2j3d
+	 cWdC61IiNxl9kvFgrgdw1PFUhm4v/cAu4h3KsUPBxJslelqNKr4h7NNTbO5t4tnU2GdfG
+	 ZUVzmfafhM52V1dwKs5Bg97c4BASY3oauoyHeX/Kk4aGyeZbgQXNSV+st2C02DrPcxkWz
+	 I7SWy6+U0vaZV32lozzoZMRQod5VnZOQgmDqlmK0asLz0lrUv+6PcJpz4s2TqZAfs4xON
+	 dbwlv/5xx5riM3Zte/jNfULxO05nv1D2/jzQFvEY3/xhGW+S+7OZ9QCK8DiGVXewF6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797974823;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
 	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=o7Gwd0UkjdXsSis5H6pTV0v+/eC7HEt/IxMVJsKiyMA=;
-	b=e83AefgNNJwDAxmonufRpLx04e4evRXDuw1P5M+8pjhe3MTIrHK4O3aeXq9CvdG7Wpkb
-	 yHx0M4vALWNt1CyS5/javVlElueUEc3b2dBP38jDeBWyZAf1lLxf4lDDyuwk1GbQc/UjY
-	 4PdHnObBrbdF/8W0rzLPWUZ6mBElgCxcld/qCJvoZUKNi5GZpExYlqpJWsiwiVL0TEagx
-	 fzOorTCU/ZgSRhXngAuVLz0RzAj86pddjJr49qvth0jkwd/K8iMofWxoJ77N6Gzp/ZR7G
-	 T+17qEVqFFRhoanIHT6a9O4QWTMEPEMe8fQlCqLHHewuyESDCBaW0KmfPSMwhaqnkgg==
+	bh=jFRV7BlfIqaPTL3S4drkij/5Al2jKqwSMAljtqm7nLk=;
+	b=cH+AngMIeDd3qUTTjBhVx8LeGt8aLhDPYoFnO779otMU7ikOfmz5vGJO8R9BnNfA9D2/
+	 L8TUWlbmnijbYUo4IYq7lwGpvw025tvrTOwLn//zHS8w3LIg9Ti+ajwpbOaXlRRy8yEpY
+	 Sf99TpfZdjpWQKJdbsnZdWLsXp6YTjH0CrRSQpvXDxHvS5P7g2VHXnURlbUpyWclU8SDe
+	 +ZB/dL71iyqhoISTu7wZvdrGEuG8d5toyLdKE+AHHuKnxx21wFZHPJdA4PhIqCOLqE8zQ
+	 A0M/I0j3hLkRsHwQI7vRZ1pkXknrXYtUPZ9OCM8LGf1gJJwt7Nbs8oOCMvNJevrSkEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E8m0KrzP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=druLlQ0N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F8A2606A33C;
-	Tue, 22 Dec 2026 21:27:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B9EA606A681;
+	Tue, 22 Dec 2026 21:27:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E8m0KrzP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C642B1F000DE;
-	Tue, 22 Dec 2026 21:27:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=druLlQ0N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 028441F000E4;
+	Tue, 22 Dec 2026 21:27:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797974822;
-	bh=o7Gwd0UkjdXsSis5H6pTV0v+/eC7HEt/IxMVJsKiyMA=;
+	s=k20260515; t=1797974823;
+	bh=jFRV7BlfIqaPTL3S4drkij/5Al2jKqwSMAljtqm7nLk=;
 	h=Date:From:To:Cc:Subject:References;
-	b=E8m0KrzPGgb2lyTZUDMyvvN5i8zo7JJ6nfyhMFwQ6AbvQ/Bt/F5cYh+hfcdZ7APWa
-	 FTgq23eoCD2gbcXwIs/lx/YAOzjeCzAgN/ljph6D6D/qe9iPW75giakDh65hA2UNUk
-	 ZIXaPJA+rberiQqDEE/4YZt2Up66tIC0jAiXYfTxwwg285PQYirSEeqGe2OXrISKZV
-	 z+l+Y/+JXlLKcGAhHbTixOYMBHYVlPhl2sLA5iJW32zIAG3idwr3I4ynB79ZGAvl+a
-	 o8FoZSWXE1hL9qQMn5qVi8PI96HiBaqQCqRQik2HufhkHg8l/7gwhYdLxrd0iIExwb
-	 iDRUP593p39nQ==
+	b=druLlQ0NoL3BRdQw0VUBTdsrWNZ/HX0jIb3h2AmxmLk2uAwWtOO5fXfB8nXrH32dY
+	 udd3r++NBDgbnxe/5Qlx/zJnkALuAwiEdYJiWlDHg4ngWh5CGXAAlB7u1yF7ozdXiN
+	 hH7UbXX6q2pQiit2PM8z9+67qz25ZUBozXYSj9hRxQ7LszsEgEqYLIC73HCH6fzBcn
+	 abU4PM2BacneGb1xlJfD7NNWt7NBblZzgIpLj2CLC5QJXu6ZoKO8ECyHnn/eHCYXPx
+	 +lBH20aYm1yEGM6X0apwwM55Q5ZvRHIScY3nr0wvkImUVyfESWzX6Zp8w0Xs7x0jZb
+	 87gJDPSBQezKQ==
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xg7Nu-00000008DGL-09uu;
+	id 1xg7Nu-00000008DGu-13w7;
 	Tue, 22 Dec 2026 16:27:02 -0500
-Message-ID: <20261222212701.848040379@kernel.org>
+Message-ID: <20261222212702.060769328@kernel.org>
 User-Agent: quilt/0.69
-Date: Tue, 22 Dec 2026 16:20:38 -0500
+Date: Tue, 22 Dec 2026 16:20:39 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: "John Warthog9 Hawley" <warthog9@kernel.org>,
  stable@vger.kernel.org,
  Steven Rostedt <skippy-the-bot@goodmis.org>
-Subject: [PATCH 1/5] [PATCH 1/5] ktest: Stop spinning when stdin reaches EOF
+Subject: [PATCH 2/5] [PATCH 2/5] ktest: Do not prompt forever for a missing option when
+ stdin is closed
 References: <20261222212037.838167876@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -64,46 +65,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 
-wait_for_input() select()s on STDIN as well as on the file it is
-waiting for, to copy what the user types to the console. When STDIN
-is at end of file (ktest run with </dev/null, from a script or cron,
-or after the terminal goes away), select() reports it readable every
-time, sysread() returns 0 at once, and the loop goes around again: it
-spins a CPU until the file has data or the timeout passes. Every
-run_command() waits in wait_for_input(), so it spins for the length
-of every build and every console wait.
+When a mandatory option is missing from the config, get_mandatory_config()
+asks for it on stdin until it gets a non-blank answer. If stdin is at
+end of file (ktest run with </dev/null, from a script or cron), <STDIN>
+returns undef, which is taken as a blank answer, and an option with no
+default is asked for again, for ever: each pass prints the prompt, "Your
+answer can not be blank" and two "uninitialized value" warnings. A
+config missing POWER_CYCLE wrote 389 MB of that in 10 seconds.
 
-A 5 second PRE_KTEST took 5.08 seconds of CPU with stdin on
-/dev/null, and takes 0.10 with this change.
-
-Stop selecting on STDIN once a read from it returns end of file or an
-error.
+Exit with an error naming the option when there is no input left to
+read it from.
 
 Cc: stable@vger.kernel.org
-Fixes: 9d2f7f051b89 ("ktest: Enable user input to the console")
+Fixes: 8d1491bae72e ("ktest: Ask for the manditory config options instead of just failing")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- tools/testing/ktest/ktest.pl | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ tools/testing/ktest/ktest.pl | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/tools/testing/ktest/ktest.pl b/tools/testing/ktest/ktest.pl
-index 66fd98b..fcca2dc 100755
+index fcca2dc..ae00dba 100755
 --- a/tools/testing/ktest/ktest.pl
 +++ b/tools/testing/ktest/ktest.pl
-@@ -2190,7 +2190,12 @@ sub wait_for_input {
- 	# copy data from stdin to the console
- 	if (vec($rout, fileno(\*STDIN), 1) == 1) {
- 	    $nr = sysread(\*STDIN, $buf, 1000);
--	    syswrite($fp, $buf, $nr) if ($nr > 0);
-+	    if (defined($nr) && $nr > 0) {
-+		syswrite($fp, $buf, $nr);
-+	    } else {
-+		# EOF or error: select() would keep reporting it
-+		vec($rin, fileno(\*STDIN), 1) = 0;
-+	    }
+@@ -673,6 +673,10 @@ sub get_mandatory_config {
+ 	    print "\[$default{$config}\] ";
  	}
- 
- 	# The timeout is based on time waiting for the fp data
+ 	$ans = <STDIN>;
++	if (!defined($ans)) {
++	    # No more input: asking again would loop forever
++	    die "\n$config is not set and there is no input to read it from\n";
++	}
+ 	$ans =~ s/^\s*(.*\S)\s*$/$1/;
+ 	if ($ans =~ /^\s*$/) {
+ 	    if ($default{$config}) {
 -- 
 2.56.0
