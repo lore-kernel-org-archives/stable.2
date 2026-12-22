@@ -1,86 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797940751;
-	b=lQlUZNgi9MlRdXMK/0+dZ5pmFO+1T2MJggaebXoT7HQq/llzzDpZeinTx9opXBRMU5wQ
-	 knzEG0+v11N68XzB/mj2cpME0EudSjh9Sk1dufmsD0gfjF1oePuzQxVtJqmvlTrAxlhzC
-	 Zs0gaV6biBLyor7eiVc+ESOOfinAuoZXnM9Sncg/DoAi8GWqCf3fmBi03tEmldRBD1U+/
-	 A7nqdxu5RBJtqaixUx/9dnByPqEoz1wsNgfYD+36gur0GfEzQAQC7puuCZzq8rQa67btb
-	 X8d+67Xd5c19dBnXlbMGWHEbFgyGxT20AwYcKA4wJQ5NUbcqSIebmgbI7rM6Q00o28w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940751;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=qyH9VqVHmu3nPPhQa+v530Bw+kOx42V2QDmyQu5PDr0=;
-	b=1EqD87biwnBmg0CMWI4+J4McTet9LXiTKf53zJ+nxEDB/9SYlEB4h4WGfte22EbNdTDJ
-	 N/2BW6SCHvC5kArWuLDbp6joVbWUrWDEMEzmMDDeLVfoGXhZkUVMzBE1AeXC3Z7mAUtW/
-	 DqS7pWv+eyH/uruBk6XkAdhKISHdDxHmtDua8wyoQejZlXmirQXlgA67Y8nCcBul28e0Q
-	 YMBtK5WJjuvBaJOoTiBnyRSIedTFzmgrtDAsxblmWQHUnHPOtCw/ZAZbKGez+AWS92s9o
-	 X4nK9Ldyu51TcqvnnKcCo7f3iEur6r8BXAMR7aAPZaXKwDgitm3sJdwm4tt4GkIRt3g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GbjDtTB/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB99606A31A;
-	Tue, 22 Dec 2026 11:59:11 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbjDtTB/
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797940751;
-	b=EUyjhLXLWeBrNUumZMwP5a+d/67KdOvEbLrs0AvTDQyDewNxIgLzvrpHDKmCvsgkf5VJ
-	 41QhHwF5odzijcyngpplhjTraG1boq3Pc3G/U7+PO4adA4Yd4QFZP/ZNBnXisNCfzUbj9
-	 wbpl59OfAKw7Ip6zPhPvSwwXxtaUHYXLuR3VU+7D0KL2O+p7kXGSkdz+KvVGxrk0A1l/c
-	 bm/Bx+68AlOLeigf/n17hGER8cKYSnPg5MofQIkDHEPhggX8cXnzffmvVHnZtAZEc9usC
-	 yZ8WP9rv2aOfWqu49WEsWOMac3hkXBgTjmitvpZwZ5bv8s82sqF1Rl92CNwiNOjrS0Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797940751;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=qyH9VqVHmu3nPPhQa+v530Bw+kOx42V2QDmyQu5PDr0=;
-	b=HpxbWPXzI/InMdfN7r0IZ6uyNlNxDx6zmvESwmYgkpxc64sj9OaZ5iC7kBsr5NRal2R7
-	 DxbSecQ4cVAIK1E8OqabBfzlAluHyNzzsc3GNoWNjrecX7O53ibRZkydaZwz/E2SlbH9G
-	 aBQYO9dO+He7rb6nEBT2q0Muqi0vM3coif5iCCnh8zd5ITTmxNnjQT0+qma7vxHpN68AL
-	 VXeE4/Zpc+tM1HTUlBoYeeaw6bSlcgQTx32318KjuEf2MX5dSL+3Nf7ClQjwfIQCOoQXp
-	 pYTWnrCNNUcJId99xCPRQ0hYE/jHCGymtq1skQ8MFJ1sjxSQ8y+IdR30ygQeyHmiqqg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797940797;
+	b=nhjel/ECrk/4fcCvYTaLdvYCCG/iAYnimEfa5OdUYKphSgFsJLFs7LQVZj1JtB9RHANz
+	 RRAeuMPw9pG8+QbSOJuBWKSVZtlp53CbpgTNtAsivAFexFiKugNg7Rh0tnun3NGWgh/GL
+	 GpuuSPFx1SKZOG/drgb7wCDzrtL5J8FZOzdRlBUtoGshIEd/f6F0Iq5DcgGau9tbsrt/H
+	 Cfs9mmAa+0vKHKhYM0NC8G0YKDj8sG3ju/ty+IS19gBE3lPgCidhzs/+lRIjX7wxHk3OM
+	 s0gSt6fKADnjg4EEC9H9K8mE68ZgNcUiba2kweDrnE07i1xW54c8w1Gcj/QJfh11/Hg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797940797;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=usDkaK6MyFR26yjAF7weXqif2SgAz0lfV55TLL2HOkQ=;
+	b=dVUx2At/nOwT6NOWB9dofL0maA91PqTEkbI+2ddKZxxsFUeOh+3O3uziafSSdQYFobDZ
+	 IRqpQbTJ/ywv8R2fVsb5pvvfvHAEIXAjKz+zSHmBMqS3AAMbAbDTNbft1+LTm9XuYHQHl
+	 GzZPHdWDawqSOINp+SU7KoQoPsjfoWhtbOxHlVoQNK7qo6OyGtkvbMljgA4yDlWgTKYAc
+	 +Fk0Oimu4qwsmGige+jrkMsfPqBiH8/hKod/Cl7dYL3DnHh1qxELmuiQIcvtcZLn8kE/E
+	 TBrpYFWT9JKG/y0ZhzDmZ5rhfUgHf2BOlc2pVcR76APZW728rMcjmreYyqnkYO3TACw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qvcVds6J;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3FEAE1F000D9;
-	Tue, 22 Dec 2026 11:59:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797940751;
-	bh=qyH9VqVHmu3nPPhQa+v530Bw+kOx42V2QDmyQu5PDr0=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=GbjDtTB/MJWbiC3po2Isp0LE4IfBJW5NZGl1N7c4bGpu/1ylFkWWVq7Zvg8ieaI8f
-	 RrLm21kiC2cwUnula6uceFt9P9v6Waj+nEclG354ieJlpqGWrUHan1keZ2Uk0sTZWy
-	 U7GiG4QxXOi1TL9BYQPBII05fCUfZ1Ubhb3gGpzKV3iKYugClUWWMfIH1f0bdRz8KR
-	 iSWRXO7dSihoMr6xM2kP0EFBpaj2QIXEyf7zYY3j1hVql35epVxisO/BQ27qrxfL63
-	 Ebw6bPkUyuCl+4pfOoUwied8dyRjTAmA0q49yBt2PCYi+gTsN6yPdUuSRqPklZpMG4
-	 ikItuA4NRGuZw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 943CA56760;
-	Tue, 22 Dec 2026 11:59:09 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH] tty: n_gsm: serialize ioctl configuration paths with
- gsm->mutex
-Date: Tue, 22 Dec 2026 19:59:08 +0800
-Message-ID: <20261222115908.2620-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E755606A336
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 11:59:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E755606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qvcVds6J
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8f237ff31d0so384193b3a.3
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 03:59:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797940796; x=1798545596; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=usDkaK6MyFR26yjAF7weXqif2SgAz0lfV55TLL2HOkQ=;
+        b=qvcVds6JKB0DjotIZGUWRI3uffgpUyii8Owje9EmAeAUCAhlvValbXocfrxvlfn247
+         yrjgaO/ZoZ+n6VWdjDgulmn8a/aBhfOFIg6nJILZ3/m8o4cVH6bmRlqU3uv+OMSt/w+y
+         E+2NJ5jU9x9AZhC+qyIEX3U3jBRkWESIsgmFpPPzbJ/3Dyl6yt5kZGCgIdfsN8Z3fndM
+         4eFXd9POoW0hYp86zmaR0PtlvsXJTrNpxnr8lDi/pO0u6w9sjN4aytIqkzUnjRlFnI5Q
+         4PTEGy6BglSsKqdKB505mWyVuCLY0PYdMb1g2Iax8IRyiFnkwnlR5qgvCMDc0H4rPg5F
+         Vy5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797940796; x=1798545596;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=usDkaK6MyFR26yjAF7weXqif2SgAz0lfV55TLL2HOkQ=;
+        b=M075nOuPw+Xmk4gIOdDZl2t0D6XIJCaTnzjd1WdQRrZuLwzoVZuTLYrHscwazcJpg5
+         Ud/cWzkshdBjpfyOiaMJ51HxJf4ffYvjX28YgTczLHQBl0L7sELcBt0VVS8fTSqeyYmw
+         9KqQF6F0tvc4Lng7BFaTOwkb8Av3LB0CglenuCsThhCvlZ2alEYmyGVCf5bZL52HSaHb
+         9YQPKzoW2A7VfYzXIy1FRTU2aOtXPJn9/8SjY7skOeb8DJw2mi/NF4yLmWSFNlA/CuzC
+         JP+23uzof/2+MLkU+8m4PaMb/kahmpjX44DMo7AsGeezzFBbCSISzcXaN5epQpl3QS83
+         E2oQ==
+X-Forwarded-Encrypted: i=1; AL+hErG+mLrq3uHT8OaB/DnGJLF2p2s1wzrqLADwArO9S/1U4I8iX39GytanOoGjiLCbUP1vBcq/99A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHlVCinl6HC4mx24l8v21ddo8MPcdIll4Teu4wtFe7sRy0EuOlK
+	K/e1b5n6YA65+TcWSAHYwGZ+x+kwUSoOziPiyNpja3/FYwvKJkUEwk+l
+X-Gm-Gg: AZFdTZfzarhavge7b/nAUD9ZTxqztLPOgQcxqZfMs4yen0QX0P4LLnKmuxalgQocf9a
+	mN6R7C7NwENO/MMz6voS5cViV6Cy3EhahtZbn4ftS6As8BNs86K36kiFbRwA7VuGd2jeYpmMlkL
+	SvOh0IlA3TtemDObakGNheFy/yI8g9ts+wb644WxWNnTw3j9Gyxvy/cy7Vy/I9WiSVKOTDaSXew
+	wTrb+0C9VdmDTqlnzkwUqOErYpGM4GM4BfaNVLZ00qUDfFYnWUdz6PSBP9zCNq5inkm4IaZfhkC
+	UVa1vBDhLBIJM5otXbVAMJt3lo5g25XiOy44KZLZ//8u7QaD+HA7QHYj36CeQTbVn/Sj6h7xHno
+	tF9v81jfgbGWOQX6x7rShvUQBh8q6klhsFZDW7qb+TLNhU3t+7Pq7YrcFay5Og7zIOa+NBpbXvt
+	zj3MahbhwKS3jJRRLwtdWdistJrmmQ4VL6ZD6a/lMJdmD8kz+2RX66ZKoLtm2iPwxxDp1zdnMo2
+	eKLEJA8AxX5PPRDJplolYu0Dy+XHCLYFD4Fypr5e1uO0QY7nAqPfBGLkVfpwLsdpbMSPTOumczY
+	elltZq5mBEKMQX4hpA3egBx9B5oB5lpa+xK/994PVOfK1HQyHroIqDyibCkKrGFVta4R7EWITYe
+	sMlECWl0rHbFc1qjxdCW5owAgee4VeWq/R/SJlC51BellaGTqHwBH7L6j9ie635raJKCZmIF3nf
+	tC
+X-Received: by 2002:a17:902:e74f:b0:2f7:34a0:8e86 with SMTP id d9443c01a7336-2f772267ee7mr15650195ad.66.1797940796247;
+        Tue, 22 Dec 2026 03:59:56 -0800 (PST)
+Received: from localhost.itotolink.net ([1.53.115.97])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad16esm67334215ad.60.2026.12.22.03.59.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 03:59:55 -0800 (PST)
+From: Lee Seong Hyeon <ihopenre@gmail.com>
+To: netdev@vger.kernel.org,
+	linux-afs@lists.infradead.org
+Cc: dhowells@redhat.com,
+	marc.dionne@auristor.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	linux-kernel@vger.kernel.org,
+	Lee Seong Hyeon <ihopenre@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2 1/4] rxrpc: Fix use-after-free of the socket in rxrpc_post_challenge()
+Date: Tue, 22 Dec 2026 18:58:04 +0700
+Message-ID: <20261222115807.289718-2-ihopenre@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261222115807.289718-1-ihopenre@gmail.com>
+References: <20261222115807.289718-1-ihopenre@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -90,253 +109,76 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797940748; l=7994;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=+JqFrBgQE+/34gRXMujTA1qFSXlLptMuoWay0yVGUC0=;
- b=glxKivMnRZe/aoJg11zj9349W+gUkYRMkFBzmFS2p2qawmqGzDCv8ppc/NBEr2BEhfUPIkIUc
- RhvklKti6KVBQB133coN+/hZJJiTBVRl4ZzMdWQwfVq5ODBKVuyABQX
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 8bit
 
-From: Bin Luo <luob87709@gmail.com>
+When a CHALLENGE packet arrives for a client connection whose security
+class provides ->challenge_to_recvmsg() (currently only RxGK),
+rxrpc_post_challenge() walks the connection's channels and dereferences
+call->socket to test RXRPC_SOCK_MANAGE_RESPONSE.
 
-Commit 3c4f8333b582 ("tty: n_gsm: fix the UAF caused by race condition
-in gsm_cleanup_mux") established gsm->mutex to serialize DLCI lifecycle
-operations in gsm_cleanup_mux() and gsmtty_install().  However, the line
-discipline ioctl paths in gsmld_ioctl() were left unsynchronized:
+call->socket is never cleared, though, and a call can remain on its
+channel after rxrpc_release_call() until the I/O thread gets round to
+disconnecting it, by which time the socket may have been closed and
+freed.  The peer can then make the I/O thread read the freed rxrpc_sock
+by sending a CHALLENGE:
 
-- GSMIOC_GETCONF_DLCI and GSMIOC_SETCONF_DLCI look up or allocate
-  gsm->dlci[addr] and access it in gsm_dlci_copy_config_values() and
-  gsm_dlci_config() without holding gsm->mutex.  Concurrent mux cleanup
-  via GSMIOC_SETCONF or GSMIOC_SETCONF_EXT (GSM_FL_RESTART) can release
-  and free the DLCI while gsm_dlci_config() is sleeping in
-  wait_event_interruptible() or updating DLCI fields, leading to a
-  slab-use-after-free.  Concurrent lookups on an unallocated channel can
-  also race in gsm_dlci_alloc() and leak a DLCI object.
+  BUG: KASAN: slab-use-after-free in rxrpc_input_conn_packet+0x3c3/0x910
+  Read of size 8 at addr ffff888003813340 by task krxrpcio/0/95
+  Call Trace:
+   rxrpc_input_conn_packet
+   rxrpc_input_packet_on_conn
+   rxrpc_input_packet
+   rxrpc_io_thread
+  Allocated by task 92:
+   sk_alloc
+   rxrpc_create
+  Freed by task 0:
+   __sk_destruct
+   rcu_core
 
-- gsm_config() and gsm_config_ext() only lock gsm->mutex inside
-  gsm_cleanup_mux(), leaving mux field updates, gsm_activate_mux(), and
-  gsm_dlci_begin_open(gsm->dlci[0]) unprotected against concurrent
-  reconfiguration or cleanup.
+If the flag is seen to be set in the freed memory, the packet is passed
+to rxrpc_notify_socket_oob(), which takes the dead socket's recvmsg_lock.
 
-- When gsm_cleanup_mux() releases a non-zero DLCI that still has an open
-  virtual tty reference, gsm->dlci[i] remained populated until the last
-  reference was dropped later in gsm_dlci_free() without gsm->mutex,
-  allowing subsequent lookups or cleanups to observe a dying DLCI.
+Fix this by skipping calls that have RXRPC_CALL_RELEASED set, as
+rxrpc_notify_socket() does.  The flag is set before the socket can be
+released and the socket is freed by RCU, so a call seen without the flag
+under the RCU read lock still has a valid socket.
 
-Factor gsm_cleanup_mux() into __gsm_cleanup_mux() (requiring gsm->mutex),
-serialize gsm_config(), gsm_config_ext(), and the configuration ioctls in
-gsmld_ioctl() with gsm->mutex (never held across copy_from_user() or
-copy_to_user()), and detach non-zero gsm->dlci[i] slots under gsm->mutex
-before releasing them.
+The CHALLENGE is still answered in that case, by the kernel and without
+application data, as it is for a socket that does not manage responses.
+Dropping it could stall later calls on the connection because a Linux
+server sends its CHALLENGE only once.
 
-Fixes: 4ca589661d96 ("tty: n_gsm: add ioctl for DLC specific parameter configuration")
-Fixes: a031c77dfce4 ("tty: n_gsm: add restart flag to DLC specific ioctl config")
-Fixes: e112ec4202b1 ("tty: n_gsm: add restart flag to extended ioctl config")
+The bug was found and this fix was written and tested with the help of an
+AI coding assistant (Claude).
+
+Fixes: 5800b1cf3fd8 ("rxrpc: Allow CHALLENGEs to the passed to the app for a RESPONSE")
 Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
+Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
 ---
- drivers/tty/n_gsm.c | 77 ++++++++++++++++++++++++++++++---------------
- 1 file changed, 52 insertions(+), 25 deletions(-)
+ net/rxrpc/conn_event.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/tty/n_gsm.c b/drivers/tty/n_gsm.c
-index e55779f..06b0a9d 100644
---- a/drivers/tty/n_gsm.c
-+++ b/drivers/tty/n_gsm.c
-@@ -2693,7 +2693,8 @@ static void gsm_dlci_free(struct tty_port *port)
- 	struct gsm_dlci *dlci = container_of(port, struct gsm_dlci, port);
- 
- 	timer_shutdown_sync(&dlci->t1);
--	dlci->gsm->dlci[dlci->addr] = NULL;
-+	if (dlci->addr == 0)
-+		dlci->gsm->dlci[0] = NULL;
- 	kfifo_free(&dlci->fifo);
- 	while ((dlci->skb = skb_dequeue(&dlci->skb_list)))
- 		dev_kfree_skb(dlci->skb);
-@@ -3115,23 +3116,26 @@ static void gsm_error(struct gsm_mux *gsm)
- }
- 
- /**
-- *	gsm_cleanup_mux		-	generic GSM protocol cleanup
-+ *	__gsm_cleanup_mux	-	generic GSM protocol cleanup
-  *	@gsm: our mux
-  *	@disc: disconnect link?
-  *
-  *	Clean up the bits of the mux which are the same for all framing
-  *	protocols. Remove the mux from the mux table, stop all the timers
-  *	and then shut down each device hanging up the channels as we go.
-+ *
-+ *	Caller must hold @gsm->mutex.
-  */
- 
--static void gsm_cleanup_mux(struct gsm_mux *gsm, bool disc)
-+static void __gsm_cleanup_mux(struct gsm_mux *gsm, bool disc)
- {
- 	int i;
- 	struct gsm_dlci *dlci;
- 	struct gsm_msg *txq, *ntxq;
- 
-+	lockdep_assert_held(&gsm->mutex);
-+
- 	gsm->dead = true;
--	mutex_lock(&gsm->mutex);
- 
- 	dlci = gsm->dlci[0];
- 	if (dlci) {
-@@ -3155,10 +3159,14 @@ static void gsm_cleanup_mux(struct gsm_mux *gsm, bool disc)
- 		gsm_unregister_devices(gsm_tty_driver, gsm->num);
- 		gsm->has_devices = false;
- 	}
--	for (i = NUM_DLCI - 1; i >= 0; i--)
--		if (gsm->dlci[i])
--			gsm_dlci_release(gsm->dlci[i]);
--	mutex_unlock(&gsm->mutex);
-+	for (i = NUM_DLCI - 1; i >= 0; i--) {
-+		if (gsm->dlci[i]) {
-+			dlci = gsm->dlci[i];
-+			if (i > 0)
-+				gsm->dlci[i] = NULL;
-+			gsm_dlci_release(dlci);
-+		}
-+	}
- 	/* Now wipe the queues */
- 	tty_ldisc_flush(gsm->tty);
- 
-@@ -3171,6 +3179,12 @@ static void gsm_cleanup_mux(struct gsm_mux *gsm, bool disc)
- 	INIT_LIST_HEAD(&gsm->tx_data_list);
- }
- 
-+static void gsm_cleanup_mux(struct gsm_mux *gsm, bool disc)
-+{
-+	guard(mutex)(&gsm->mutex);
-+	__gsm_cleanup_mux(gsm, disc);
-+}
-+
- /**
-  *	gsm_activate_mux	-	generic GSM setup
-  *	@gsm: our mux
-@@ -3387,6 +3401,7 @@ static int gsm_config(struct gsm_mux *gsm, struct gsm_config *c)
- 	/*
- 	 * See what is needed for reconfiguration
- 	 */
-+	guard(mutex)(&gsm->mutex);
- 
- 	/* Timing fields */
- 	if (c->t1 != 0 && c->t1 != gsm->t1)
-@@ -3411,7 +3426,7 @@ static int gsm_config(struct gsm_mux *gsm, struct gsm_config *c)
- 	 * and closing or cleaning up is not necessary.
- 	 */
- 	if (need_close || need_restart)
--		gsm_cleanup_mux(gsm, true);
-+		__gsm_cleanup_mux(gsm, true);
- 
- 	gsm->initiator = c->initiator;
- 	gsm->mru = c->mru;
-@@ -3475,13 +3490,15 @@ static int gsm_config_ext(struct gsm_mux *gsm, struct gsm_config_ext *ce)
- 	if (ce->flags & GSM_FL_RESTART)
- 		need_restart = true;
- 
-+	guard(mutex)(&gsm->mutex);
-+
- 	/*
- 	 * Close down what is needed, restart and initiate the new
- 	 * configuration. On the first time there is no DLCI[0]
- 	 * and closing or cleaning up is not necessary.
- 	 */
- 	if (need_restart)
--		gsm_cleanup_mux(gsm, true);
-+		__gsm_cleanup_mux(gsm, true);
- 
- 	/*
- 	 * Setup the new configuration values
-@@ -3832,10 +3849,12 @@ static int gsmld_ioctl(struct tty_struct *tty, unsigned int cmd,
- 	struct gsm_mux *gsm = tty->disc_data;
- 	unsigned int base, addr;
- 	struct gsm_dlci *dlci;
-+	int ret;
- 
- 	switch (cmd) {
- 	case GSMIOC_GETCONF:
--		gsm_copy_config_values(gsm, &c);
-+		scoped_guard(mutex, &gsm->mutex)
-+			gsm_copy_config_values(gsm, &c);
- 		if (copy_to_user((void __user *)arg, &c, sizeof(c)))
- 			return -EFAULT;
- 		return 0;
-@@ -3847,7 +3866,8 @@ static int gsmld_ioctl(struct tty_struct *tty, unsigned int cmd,
- 		base = mux_num_to_base(gsm);
- 		return put_user(base + 1, (__u32 __user *)arg);
- 	case GSMIOC_GETCONF_EXT:
--		gsm_copy_config_ext_values(gsm, &ce);
-+		scoped_guard(mutex, &gsm->mutex)
-+			gsm_copy_config_ext_values(gsm, &ce);
- 		if (copy_to_user((void __user *)arg, &ce, sizeof(ce)))
- 			return -EFAULT;
- 		return 0;
-@@ -3861,13 +3881,15 @@ static int gsmld_ioctl(struct tty_struct *tty, unsigned int cmd,
- 		if (dc.channel == 0 || dc.channel >= NUM_DLCI)
- 			return -EINVAL;
- 		addr = array_index_nospec(dc.channel, NUM_DLCI);
--		dlci = gsm->dlci[addr];
--		if (!dlci) {
--			dlci = gsm_dlci_alloc(gsm, addr);
--			if (!dlci)
--				return -ENOMEM;
-+		scoped_guard(mutex, &gsm->mutex) {
-+			dlci = gsm->dlci[addr];
-+			if (!dlci) {
-+				dlci = gsm_dlci_alloc(gsm, addr);
-+				if (!dlci)
-+					return -ENOMEM;
+diff --git a/net/rxrpc/conn_event.c b/net/rxrpc/conn_event.c
+index 611c790bc6d0..474db9952b11 100644
+--- a/net/rxrpc/conn_event.c
++++ b/net/rxrpc/conn_event.c
+@@ -451,6 +451,15 @@ static bool rxrpc_post_challenge(struct rxrpc_connection *conn,
+ 	for (int i = 0; i < ARRAY_SIZE(conn->channels); i++) {
+ 		if (conn->channels[i].call) {
+ 			call = conn->channels[i].call;
++			/* A released call may still be on its channel, but
++			 * its socket may have been freed.  Let the kernel
++			 * respond so that the connection isn't left unsecured.
++			 */
++			if (test_bit(RXRPC_CALL_RELEASED, &call->flags)) {
++				respond = true;
++				call = NULL;
++				continue;
 +			}
-+			gsm_dlci_copy_config_values(dlci, &dc);
- 		}
--		gsm_dlci_copy_config_values(dlci, &dc);
- 		if (copy_to_user((void __user *)arg, &dc, sizeof(dc)))
- 			return -EFAULT;
- 		return 0;
-@@ -3877,13 +3899,16 @@ static int gsmld_ioctl(struct tty_struct *tty, unsigned int cmd,
- 		if (dc.channel == 0 || dc.channel >= NUM_DLCI)
- 			return -EINVAL;
- 		addr = array_index_nospec(dc.channel, NUM_DLCI);
--		dlci = gsm->dlci[addr];
--		if (!dlci) {
--			dlci = gsm_dlci_alloc(gsm, addr);
--			if (!dlci)
--				return -ENOMEM;
-+		scoped_guard(mutex, &gsm->mutex) {
-+			dlci = gsm->dlci[addr];
-+			if (!dlci) {
-+				dlci = gsm_dlci_alloc(gsm, addr);
-+				if (!dlci)
-+					return -ENOMEM;
-+			}
-+			ret = gsm_dlci_config(dlci, &dc, 0);
- 		}
--		return gsm_dlci_config(dlci, &dc, 0);
-+		return ret;
- 	default:
- 		return n_tty_ioctl_helper(tty, cmd, arg);
- 	}
-@@ -4307,8 +4332,10 @@ static int gsmtty_install(struct tty_driver *driver, struct tty_struct *tty)
- 	}
- 	ret = tty_port_install(&dlci->port, driver, tty);
- 	if (ret) {
--		if (alloc)
-+		if (alloc) {
-+			gsm->dlci[line] = NULL;
- 			dlci_put(dlci);
-+		}
- 		mutex_unlock(&gsm->mutex);
- 		return ret;
- 	}
+ 			rx = rcu_dereference(call->socket);
+ 			if (!rx) {
+ 				call = NULL;
 -- 
-2.43.0
-
-
+2.53.0
 
