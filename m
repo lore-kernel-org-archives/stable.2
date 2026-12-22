@@ -1,66 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797937418;
-	b=sq9tDiXxbUXpmYTCd7IJsa7qj2k4XLb7zh4nvGDf2OHYf7ekPEWUJb6KURG+TaMD8YZM
-	 FzKJ6LzUHX+HRPhp2+6omhlV6P1CAfytGrccpiWSwFYEYdphNmPZ504vjvizWgiAWOgBd
-	 zqmulPA0AbjuwD30N6VZVp0VmjxM6GPQNzDQfLWGolcMW7W2IKtv1nSrX7scra1eLSUxl
-	 PtbxvEcgV7R05jJ0ViTep5+fRUX9jO4plExYzlFHYJL+SZHyxUZJ9zhnJBzXXwk4LvCn7
-	 JwWXRLIVdEcQl/AcG12u4fLmb2maw7hhCvKKZIpQr4NjDOdcyc21iPkOCwPzDBixRIg==
+	t=1797937515;
+	b=5OQz8W/QcuwgxhrAKJcfWxCYxrhlRkELoFBjGYAmiJU43bY7jEwStswTfiUIl3NZxMac
+	 5JI3MR5Qop9/TTzhZA0iRE7PDJVRrhAl2qO/K/JkAWO8J7cmrW6pcrHXItayFwpdffd/i
+	 Cv2qg9QZDRObwOEn6QlmPSH4X6FskaUoqbhN9yMMqVDMdhIydLV4CYc0Gt73ZJRpt9bEF
+	 R5HVOrz05Zi6lMlaI86jokeGLAmzB7GU0o580kFi+ghk+lwX+vuaoUFOaYGZTtjdLzgvG
+	 QdbCPzQ7a3QcndP1NUNm7m0eXgRO3LYWpwx/OroI/o2M7Ib4VCBhBAs2GlbOaW85/+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797937418;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=mgwbzGdfehMzdce5B8e9EuTWXte3dhM/dvShOfQ6zoo=;
-	b=1p2huooG/zUht3OTkJhmNVnQDOv3AhcJ4b+Zetrw9Sk+0LAF6tPpVmE34sNx8q7q9EhN
-	 ncglJ5A3M61U69+gy8+RMKQ1KWUK/RoOCsWEJXbURKGIMGS0OD6usVVg28///pWdmjUO6
-	 20UB8UEt2jgd8Vj/sUUhe9mOcvpviB0pA5eMe22ugyGe8yZ67i1zH0PqcGal678fC84Hl
-	 ejI3D0vcubkD2ghehyR3/JPjfnO9QNOR+EwrM0Ln74vRSqMhDsc9RL1dw/G6ZdIbIO23G
-	 X3ORjH9KfYrU3uvp2zT5A/CPWwsoshBau82cXmnVgaEm8MtApRkH+E1qGUlo7oGpqMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797937515;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:From:
+	 Content-Language:To:Cc:Subject:Autocrypt:Organization:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Fq6fP6CjtGniQr5b9NUeyb009+m2ydnh0pFzLlzSEgs=;
+	b=XfO3vkDUHZBmWDChXDrlnhX1P9XwB5ADmlcp7iITcwKCqjken7af0LmLVJVZN3aBf1C0
+	 OIND9ikTlPp48eeH1hnYoEon786FU+IGQBy53G4vAsG2g5SodgqXSzZREkVUNEadGjAPr
+	 ZwDbF8/a3nU3HNhEsJOJUtUlo0vpNikuyC9xHj4Mli/1u23+KJf8GeEjhZ4h/PWT5kDOH
+	 FvejI60Wj011Y2wXIVpRTde3qfZZ3PwPIVZup2/0ubvSSmszCbBgIT9s4yIDAA8ZD69Vu
+	 5D5ixN5W5Y4dX8nTe7wow2IBHcYnouaVIBjJm2/jl2DLHXpd3bjsFZX9P+qIrJ3UW/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=ZnGQYWEb;
-	arc=none smtp.remote-ip=160.30.148.35
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F6s6pdpg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 139FB606A31A;
-	Tue, 22 Dec 2026 11:03:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 139FB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79FC4606A31A
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 11:05:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=ZnGQYWEb
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jtsgV67Sbz8XrrM;
-	Tue, 22 Dec 2026 19:03:34 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1797937414;
-	bh=Qv+Dxs0St9X5AQtKGtGgg8N7dDVPQtUdSqROe0cIA/U=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F6s6pdpg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 494DA1F000D9;
+	Tue, 22 Dec 2026 11:05:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797937515;
+	bh=Fq6fP6CjtGniQr5b9NUeyb009+m2ydnh0pFzLlzSEgs=;
 	h=Date:From:To:Cc:Subject;
-	b=ZnGQYWEb5k5422xdrxp7/wkWEl9MqGcTzNCsUmDQOdZLznJM+1K6iRozhL9j3rD6F
-	 Wpr/0Mkeakyzm1+CwjQHVLCdzpy24ZxO1F/UCdoQ0mPwKBh4Nw+5fgdzrZJMl5egIx
-	 dNPhsUsGlmlKamMCrf57/3rDp6W95ueGOqC5oaBKIR5Oz0IsizTAOoO5xhggGO10I5
-	 BYLxg4aPVU9iaS4vLRb6HU50Pu1HZ9Xa5NWlwY0FIZeQkVxY043QbX/44jLbz9FyLD
-	 GAL9qtJ3piSKG3+2ingNSwlfDww7+32IOPqFb6q0XrYMKiSZxz7M+YqFP4P33Uk/Di
-	 H/ph8gxgjgGxg==
-Received: from xaxapp04.zte.com.cn ([10.99.98.157])
-	by mse-fl2.zte.com.cn with SMTP id 6BMB3Jvx036291;
-	Tue, 22 Dec 2026 19:03:19 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp04[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Tue, 22 Dec 2026 19:03:22 +0800 (CST)
-X-Zmail-TransId: 2afb6b2a58fa26c-289b5
-X-Mailer: Zmail v1.0
-Message-ID: <202612221903222716fzZislvUzQS61FY1b0Ze@zte.com.cn>
-Date: Tue, 22 Dec 2026 19:03:22 +0800 (CST)
+	b=F6s6pdpg8CelomBHh6kkIV11dRypMwEb8hnTExX048WJMfGRqn8m3dLGrXBqMOt9B
+	 rVWiJBY0wB7mj09zCUVvCgZWF140qw+b1uTiyJYhFi0dDA8IUWqJtd0steBFa1y0WR
+	 5YKRoRt8ZzEkTdcUWO6xXyhv8BPWZxH12dMfUEC7SF34upJpyklJ+AGxJohC/oIRBI
+	 x+jmzjQQ4N2p9wBRUYdd8C0hFqeurjMmn7uj42bfqP5kIJd0wAfI6nkz+Cs2SLJ0bq
+	 HxK4HIhS/giLenKJWn5gYap5KZCHl3H2Fa9ROHJfQCmyCsDTHBl502pL/1sWIbtx25
+	 JO5JPbr7RTuew==
+Message-ID: <d4fc8332-58f2-4c9f-96a7-d7a22ccfd7a8@kernel.org>
+Date: Tue, 22 Dec 2026 12:05:12 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,163 +50,119 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <cem@kernel.org>, <linux-xfs@vger.kernel.org>
-Cc: <hch@infradead.org>, <linux-kernel@vger.kernel.org>,
-        <stable@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIIHYyXSB4ZnM6IGNsYW1wIFhGU19JT0NfRlNDT1VOVFMgZnJlZWRhdGEgdG8gemVybw==?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6BMB3Jvx036291
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Tue, 22 Dec 2026 19:03:34 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B2A5906.000/4jtsgV67Sbz8XrrM
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird Beta
+From: Matthieu Baerts <matttbe@kernel.org>
+Content-Language: fr
+To: Sasha Levin <sashal@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, Kuniyuki Iwashima <kuniyu@google.com>
+Subject: 6.6.167-rc1 / 6.1.197-rc1: UAF in inet_put_port() due to "tcp: Link
+ bhash2 to bhash."
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+Hi Sasha, Greg,
 
-xfs_ioc_fs_counts() computes freedata as the estimated free block count
-minus the number of blocks that are unavailable for allocation.
-xfs_estimate_freecounter() returns a signed value, but
-xfs_freecounter_unavailable() returns uint64_t, so the subtraction is
-performed in unsigned arithmetic and wraps around when the free block
-counter is below the unavailable count.  The ioctl then reports a
-freedata close to 2^64 instead of zero.
+Thank you for the recent backports!
 
-A filesystem can get into that state when the administrator reserves the
-free space: XFS_IOC_SET_RESBLKS sets a reservation larger than the
-available free blocks, leaving the free block counter at the unavailable
-count.  Freed blocks then refill the reserve instead of the free block
-counter, and subsequent freespace btree growth increases the unavailable
-count without decreasing the free block counter.
+The MPTCP CI hit a use-after-free with the current 6.6 and 6.1 queues. I
+can reproduce it with 6.6.167-rc1 and KASAN, simply by running the MPTCP
+diag.sh selftest:
 
-Commit 85bcfa26f9a3 ("xfs: don't report reserved bnobt space as
-available") changed the FSCOUNTS ioctl to subtract the unavailable block
-count as statfs() does, but only statfs() clamps the result.  Commit
-f0b9e58eee23 ("xfs: fix f_bfree underflow in statfs()") later restored
-that clamp in statfs() after a refactor.  The FSCOUNTS ioctl, whose
-freedata value is used by xfs_io statfs, xfs_quota free and xfs_scrub's
-fscounters, still reports the wrapped value.
+  BUG: KASAN: slab-use-after-free in inet_put_port (net/ipv4/inet_hashtables.c:150)
+  Write of size 8 at addr ffff888010a74048 by task kworker/0:1/11
+  Workqueue: events mptcp_worker
+  Call Trace:
+   <IRQ>
+   inet_put_port (net/ipv4/inet_hashtables.c:150)
+   tcp_set_state (net/ipv4/tcp.c:2697)
+   tcp_done (net/ipv4/tcp.c:4540)
+   tcp_rcv_state_process (net/ipv4/tcp_input.c:6916)
+   tcp_v4_do_rcv (net/ipv4/tcp_ipv4.c:1797)
+   tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2214)
 
-Factor the clamp into a shared helper used by both statfs() and the
-FSCOUNTS ioctl, and clamp freedata to zero the same way statfs() does.
-The 5.18-6.14 code uses percpu_counter_read_positive(&mp->m_fdblocks) -
-xfs_fdblocks_unavailable(mp); backports to those series need the
-equivalent clamp.
+https://github.com/multipath-tcp/mptcp_net-next/actions/runs/50849899752/job/156943975637#step:9:7186
 
-Fixes: 85bcfa26f9a3 ("xfs: don't report reserved bnobt space as available")
-Cc: stable@vger.kernel.org # v5.18+
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
----
-Changes in v2:
-- Factor the free block clamp into a shared xfs_freecounter_available()
-  helper and move the underflow comment from statfs() there.
-- Wire up the reproducer as an xfstests test (sent separately).
 
-v1: https://lore.kernel.org/all/20261215202321957gMPzwzHLKudZhnVRvhNPh@zte.com.cn/
+(BTW: I can see the "Linux 6.6.167-rc1" commit, but no emails seem to
+have been sent, and I don't see a trace "tcp: Link bhash2 to bhash."
+being backported on lore. Maybe some issues on the ML/lore side?)
 
-Tested on 7.4.0-rc5-next-20261204 (29beb21c21ad) with an x86_64 QEMU
-guest and a 2 GiB XFS image.  The guest creates 3000 64 KiB files, fills
-the rest of the filesystem with one large file until ENOSPC, reserves
-100000000 blocks with XFS_IOC_SET_RESBLKS, deletes every other small
-file, syncs, and calls XFS_IOC_FSCOUNTS.  The unpatched and patched
-kernels are separate builds of the same commit and configuration and
-differ only by this diff.
 
-On the unpatched kernel the ioctl reports a wrapped freedata instead of
-clamping it to zero as statfs() does; the patched kernel returns zero:
+This issue is not specific to MPTCP: it comes from commit 822fb91fc724
+("tcp: Link bhash2 to bhash."), backported as a dependency of
+c104c8e6afc3 ("tcp: Use icsk_bind_hash->l3mdev in
+__inet_bhash2_update_saddr() and __inet_inherit_port().").
 
-                            unpatched              patched
-  freedata (blocks)         18446744073709551578   0
-  f_blocks (blocks)         521728                 521728
-  f_bfree (blocks)          0                      0
+With it, each bhash2 bucket is linked to its bhash one, but the bhash
+bucket is still freed first, e.g. in __inet_put_port(): unlinking the
+bhash2 bucket then writes to the freed memory. Upstream, the order was
+changed later in the same series, by a patch which is not in the queues:
 
-The trigger uses the root-only XFS_IOC_SET_RESBLKS ioctl; the underflow
-magnitude depends on how many freespace btree blocks are allocated while
-the reserve is pinned (38 here).
+  8002d44fe84d ("tcp: Check hlist_empty(&tb->bhash2) instead of hlist_empty(&tb->owners).")
 
- fs/xfs/xfs_ioctl.c |  4 ++--
- fs/xfs/xfs_mount.c | 18 ++++++++++++++++++
- fs/xfs/xfs_mount.h |  2 ++
- fs/xfs/xfs_super.c |  4 +---
- 4 files changed, 23 insertions(+), 5 deletions(-)
+With this patch on top of 6.6.167-rc1, the issue is gone. But it would
+also need its own fix, to be adapted as it was done for 6.12:
 
-diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
-index c76e36dadf95..ab73607b2425 100644
---- a/fs/xfs/xfs_ioctl.c
-+++ b/fs/xfs/xfs_ioctl.c
-@@ -1245,8 +1245,8 @@ xfs_ioc_fs_counts(
- 	struct xfs_fsop_counts	out = {
- 		.allocino = percpu_counter_read_positive(&mp->m_icount),
- 		.freeino  = percpu_counter_read_positive(&mp->m_ifree),
--		.freedata = xfs_estimate_freecounter(mp, XC_FREE_BLOCKS) -
--				xfs_freecounter_unavailable(mp, XC_FREE_BLOCKS),
-+		.freedata = xfs_freecounter_available(mp, XC_FREE_BLOCKS,
-+				xfs_estimate_freecounter(mp, XC_FREE_BLOCKS)),
- 		.freertx  = xfs_estimate_freecounter(mp, XC_FREE_RTEXTENTS),
- 	};
- 
-diff --git a/fs/xfs/xfs_mount.c b/fs/xfs/xfs_mount.c
-index 60931cb00817..d52a9aa7396e 100644
---- a/fs/xfs/xfs_mount.c
-+++ b/fs/xfs/xfs_mount.c
-@@ -1431,6 +1431,24 @@ xfs_freecounter_unavailable(
- 	return mp->m_alloc_set_aside + atomic64_read(&mp->m_allocbt_blks);
- }
- 
-+/*
-+ * Return the amount of free space in a counter that is available to
-+ * userspace, making sure the result does not underflow.  The caller passes
-+ * either the exact or the estimated free counter value.
-+ */
-+int64_t
-+xfs_freecounter_available(struct xfs_mount *mp, enum xfs_free_counter ctr,
-+			  int64_t free)
-+{
-+	/*
-+	 * xfs_freecounter_unavailable() returns uint64_t, so the subtraction
-+	 * is performed in unsigned arithmetic and wraps around when free is
-+	 * below the unavailable count.  Clamp the result in the signed domain.
-+	 */
-+	return max_t(int64_t, 0,
-+			free - xfs_freecounter_unavailable(mp, ctr));
-+}
-+
- void
- xfs_add_freecounter(
- 	struct xfs_mount	*mp,
-diff --git a/fs/xfs/xfs_mount.h b/fs/xfs/xfs_mount.h
-index cbcfb89c67a4..eca9b17c68c8 100644
---- a/fs/xfs/xfs_mount.h
-+++ b/fs/xfs/xfs_mount.h
-@@ -726,6 +726,8 @@ extern void	xfs_unmountfs(xfs_mount_t *);
- 
- uint64_t xfs_freecounter_unavailable(struct xfs_mount *mp,
- 		enum xfs_free_counter ctr);
-+int64_t xfs_freecounter_available(struct xfs_mount *mp,
-+				  enum xfs_free_counter ctr, int64_t free);
- 
- /*
-  * Sum up the freecount, but never return negative values.
-diff --git a/fs/xfs/xfs_super.c b/fs/xfs/xfs_super.c
-index 1a509bb20778..f87b58ec5fba 100644
---- a/fs/xfs/xfs_super.c
-+++ b/fs/xfs/xfs_super.c
-@@ -915,9 +915,7 @@ xfs_statfs_data(
- 	int64_t			fdblocks =
- 		xfs_sum_freecounter(mp, XC_FREE_BLOCKS);
- 
--	/* make sure st->f_bfree does not underflow */
--	st->f_bfree = max_t(int64_t, 0,
--		fdblocks - xfs_freecounter_unavailable(mp, XC_FREE_BLOCKS));
-+	st->f_bfree = xfs_freecounter_available(mp, XC_FREE_BLOCKS, fdblocks);
- 
- 	/*
- 	 * sb_dblocks can change during growfs, but nothing cares about reporting
+  947ccedf683e ("tcp: Fix fastreuse cache initialization on first bind")
 
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+So could you please either backport the two patches above, or drop these
+patches from **both** 6.6 and 6.1?
+
+  tcp-rearrange-tests-in-inet_bind2_bucket_-addr_match.patch
+  tcp-save-v4-address-as-v4-mapped-v6-in-inet_bind2_bu.patch
+  tcp-save-address-type-in-inet_bind2_bucket.patch
+  tcp-rename-tb-in-inet_bind2_bucket_-init-create.patch
+  tcp-link-bhash2-to-bhash.patch
+  tcp-use-icsk_bind_hash-l3mdev-in-__inet_bhash2_updat.patch
+
+Cheers,
+Matt
 -- 
-2.27.0
+Sponsored by the NGI0 Core fund.
+
