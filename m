@@ -1,96 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797965385;
-	b=BYtt4wwvSzRw9f9nYpxX2zSwVosil4jkFiJ0z8RZ0w/2eRFmdT7Br5GUXALFC8IWG6K4
-	 yTIrfw4KatHr+fswhgqkfwt8SudjoAg/yup/JBMhZKmJuUw5OXXrMXgs98gqpRNRl05iJ
-	 w8Yn7fRsfN1QuT0EkrFcyvrl1dY7/ngwAWmEuBmnUpYTgMJ+gC7NvJMCyc5wISw2+ww+V
-	 /I4plyahdukmo9jLpOBFgjVb0s767f922Vr0ISYybOZRmYpK/0BIEC19J/Fx/37n7Die6
-	 iFrQ/fPzdTZX8Nz5cNIW1SLRurn7oMS9HXVFKl7g3dRopwTSsj04faPpJSA7bsrWyGg==
+	t=1797965528;
+	b=Gdcs7r3pwNn/M8xsQ3onPFntrtrOWscHsPuJpLK9NX6+mnYls91XB+laD+3lv95bHtUn
+	 iDdMSunzgqSTAPCVgS5RZKQ0ZQrcONHqVeWoX6O++KBySvpvw9lrCklxh75Xt3nnQM7Fj
+	 iG9RjrwnHLQsfiSvQOJ4clrXKTDgNQeeGL8c5OJnHLYTBPu7QlElNIk2N5kq6WEIs3Xwb
+	 r6CY7bxfEYpIE5o8FvrB8oQHOW6NxNldq05ETw0I2hECru1ChEJFrUYVsxgkxX1Go7hd0
+	 YEDx7hpdnk3VVTG2k6Xv9KB5H6xwsRQZUzz7CslufJQkAdRL3eFCdHCETbKtZZoZsgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965385;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3/QW9zmjGyjCVaIs1uw6i9WVRmwzRXtDpC6za/qH8bk=;
-	b=0HfQ4a5irzgialgzaRlMU3xUj1KAM700Z36EAwOtYg0SA1fhv4nkY8YIht6LSZWkx5O7
-	 MfuLkfA2oNXlH/xwNwkuWCheLtfk/kyl3ZCRqzJgrR+k/qzG70kXaGwsMATyn0VfsOgkn
-	 LJmxAinukMxM+esS0izqAKtPb/siKsv+jKt3JqpsiTLN8TPQOIkwj8CI4Q0adxiDUTaBW
-	 EZdtwjuvVMIUxxXHdwpp+ndWcp/IKuEA06RILzP3rFLWkrnlFxoG7khMRKiCAcQjzHALT
-	 Bcw0wR6967J1lGtwtpQCiW1Fs1ZDXIznnnLGWu73cQht+KHyD4NzCI38Agqo1ee9KNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797965528;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=YzklOpwg0fhFO4h+WfTaVTzntxR5BLVjsPBWNVIcvuc=;
+	b=E5kCGFyasC+cfHuoIZ7NzmjPy4XXjH+xljb5dXWCuhlFH9yGcniW4IGP6sZSxJj3EBYh
+	 vi6ee4OUook4RELSYazA4GTEXrxHrMslNyy4X0u4PBRWX/RUtikTewmuM8kxMk6cKmqes
+	 NAC4ur8sPK8TZXBCkEjxPtG+SVRejF90e9HAgfnt9ggzvXwx2tsdIX2JCM/5n/CYpiXDk
+	 UrGBz9Hp0vCanakvk5JdgMhWheHcUjaa4TPyGU1T8CA8zivROgGVoeDI6ym77IeTeteNS
+	 RqYT19RH/GQWC2yUpbjje+bHza1j3ucsHh+egM4Jp5SDfNbFTsJNC6DrnVcUJrhkQEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s2oA67SE;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=c3dmRtni;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65975606A334
-	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 18:49:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65975606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18AB0606A31A;
+	Tue, 22 Dec 2026 18:52:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18AB0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s2oA67SE
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso687603f8f.2
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 10:49:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797965383; x=1798570183; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3/QW9zmjGyjCVaIs1uw6i9WVRmwzRXtDpC6za/qH8bk=;
-        b=s2oA67SE9TgE8Y4coGvnzXv206szk+xuf4n6J8oYawlb4dfarUD2T6xcqGD7pbnfO9
-         vLbsMY1EA2FEpvLeRBWFu6h/auuPyHuO12+qEEPQS0kCfpELQfpMYzFgt28YvO8XFIY9
-         eLunoN6XG0vd49wl0+ZV9XUIAG/zT4Z/SxnXxNZxf8tTrHB8U2yXXDOsY3+4JRgZfUpV
-         jiGMacgdfqTsHJvpVEBK8gDySScjLTebCOCiSpoh03gzDhQK0axp6QGR/J1/8D5M6yh9
-         Y3PpOcSxb5ameCcIZ8ePKJSicMRlZN8oJonC2YPHH3xUGV1bZObWE8YlYI0Nxd0DDCzl
-         /4UA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797965383; x=1798570183;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3/QW9zmjGyjCVaIs1uw6i9WVRmwzRXtDpC6za/qH8bk=;
-        b=rJxvLE26lxm7SzeYka4UeF4V2u1bu6qVhJdng/IBcyT6lG2hTjJ5hFxmer70Pgdk09
-         0ry4bz9b24+Hs0w+SjSOadDi+MK7AsjSQvQeooZ6mFiogFNHzNZP54RiY3YtyB/se4rR
-         iAkycMDM08frIvhDm578GQvjrDEHas0wRn6wGSVS/rT92WMYPq7dpPh56VNgv9sRI/OM
-         rAUC8mte20e/IrI3p63a8Nnj5Na+IhHQRKdyz3q3MNHV7rYZISPzXL4gdcbjTyAvDBMd
-         WBWnOsQ+nAmqy3JCOD0ALkiKPl0QRm1bCDYEZ7DtpeF/3pfMqqVlhu6u499Apowg1dIT
-         zMkg==
-X-Forwarded-Encrypted: i=1; AL+hErFcWZrjr8jyebmGIa45P3W1USaPRDInWDkOzBniXSfdaA3fgDpy47zOmEqDHXCvHaXFzu04iVA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqtsVHFJnXJOgd43fEKP5Kci+edD7LmttRHi/Pk/uKtV42c4xg
-	ac3juyUKtsot7rGldG04DE5aPmrG0SJhFKF7gIAAUzPEqsLJtcNNv6UH
-X-Gm-Gg: AZFdTZdms82VIu90G1mhGHIbfVD7obiN4gzyAsykZ/lZorMfIgfNgG3FY1HyWmjnPHR
-	DSRziZ76zQCcByYzUWlpkvmna7i68tvlwkyEITI9Zlwii8pnrDXOdReWVTGOsm3QOr1nH/4sEBn
-	fq9ilnv9dvsLb6huEVMpcq5E3tXuJQq9Z/doTVw4M4WDqlay3d/ivnM23yNrTSnyyISxkqO1AKU
-	C75K0VN6tzEpCqxk5cGsoL9vMNxg/p9PuFO6tCBU56jp2dpMsALkJT9fAa21lM53oS6baZdJSNq
-	oAg8KJvJjcoBgbcGG7WwiVXlf3YQHTMaxushObu2VWuCxuezxCbW8qSSTxetakDhOYuqsu0d5Xe
-	spk7+anAV6KnjwEYggQLhAtskQRqYoAeVYvfiIHBq1vmgEasSxJeAQdKWyyOfugpch1kCopiSt4
-	M6ErFja88XAVYaqmY3cfUw98En6r1UKtDJGiqea4z1F9DRm/THL3rti0d0ICBOOG7v/GJwlIro0
-	mo64axYM0yKwbG0Rv5lSB87U0cocCa0EsYs44893/9MKgHu0Gl89NwGytWzpwBAJS/2J4geMKGn
-	a1PAil5J1FhqbBrxQuKTt5PQEXlfbZ3yY7caN/TZqAdwvEBknoIF/ARx/hg8URTRpMZLhxrU3za
-	AokrPz2WXbfoJm10RBfpbtuZBHw9w2U+2bMAyMOlPZsIFiXEj3m1OFXpca5tyApL0/CsiaB6Ijd
-	pWtY7wWOT2KsSNElEHZyFKQw7cicQaMssCG9rSu9tPvyAaDdv/uKtNi3Tmqwfq7FT2IjoBSs8G1
-	aEd
-X-Received: by 2002:a05:6000:288c:b0:490:411a:1eed with SMTP id ffacd0b85a97d-4f00def1407mr5848716f8f.39.1797965382711;
-        Tue, 22 Dec 2026 10:49:42 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-6db8-f33c-adf2-fedb.ipv6.o2.cz. [2a00:1028:8388:a84e:6db8:f33c:adf2:fedb])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0bcc1ee0bsm4686155f8f.4.2026.12.22.10.49.42
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 10:49:42 -0800 (PST)
-From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH ath-next 1/7] wifi: ath6kl: close an interface before ath6kl_stop_txrx() removes it
-Date: Tue, 22 Dec 2026 19:49:35 +0100
-Message-ID: <20261222184941.63865-2-pepe.schlehofer@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261222184941.63865-1-pepe.schlehofer@gmail.com>
-References: <20261222184941.63865-1-pepe.schlehofer@gmail.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=c3dmRtni
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMIUFI61266146;
+	Tue, 22 Dec 2026 18:52:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=YzklOp
+	wg0fhFO4h+WfTaVTzntxR5BLVjsPBWNVIcvuc=; b=c3dmRtniODeXPOxxs3aiDm
+	aVP86R7WTZMjPLVcXn9SsNu1cbfqjD+MUmv0JmkGBSkYbrLVfExJrUfZE8mlM9E3
+	OgsYWYW1tmJPDrpnovKbeACRGsFGPMLWA9yy1sNTHfOCeAxVqGk4bcp6G8gQfXSx
+	Kj5CozYY/WZfe4HTZGJgKPgQKOr428A5ZIkLUtynZtwA9h3wybW5CJgI34iIOKJu
+	kedubzMJzRtYK3XhHsaO807UQ4w9LvqfkVN08gVTyh6obY4HzvyuXQL8CqxAsL9S
+	C8QWuxZYkeSC8nTM2uHAD/wIomoSAf3k1ai6JBAWgPjOA+qkFLq2KeJxQbEzRxmw
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2ueveyp-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 22 Dec 2026 18:52:06 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMIYJUm2656409;
+	Tue, 22 Dec 2026 18:52:06 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jqs19h7p7-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 22 Dec 2026 18:52:06 +0000 (GMT)
+Received: from smtpav05.wdc07v.mail.ibm.com (smtpav05.wdc07v.mail.ibm.com [10.39.53.232])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BMIq4v319595818
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 22 Dec 2026 18:52:04 GMT
+Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7EF3158061;
+	Tue, 22 Dec 2026 18:52:04 +0000 (GMT)
+Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7F22158053;
+	Tue, 22 Dec 2026 18:52:03 +0000 (GMT)
+Received: from [9.61.249.75] (unknown [9.61.249.75])
+	by smtpav05.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 22 Dec 2026 18:52:03 +0000 (GMT)
+Message-ID: <212e37cd-7156-4915-aa18-ee8a73517035@linux.ibm.com>
+Date: Tue, 22 Dec 2026 10:52:00 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,40 +85,131 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 2/4] s390/pci: Set PCI device state to normal on hot
+ reset
+To: Niklas Schnelle <schnelle@linux.ibm.com>, linux-s390@vger.kernel.org
+Cc: agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
+        mjrosato@linux.ibm.com, gbayer@linux.ibm.com, bblock@linux.ibm.com,
+        stable@vger.kernel.org
+References: <20261221175948.925-1-alifm@linux.ibm.com>
+ <20261221175948.925-3-alifm@linux.ibm.com>
+ <8134c4dd8e393298b80e8b1a198a8b7bb05d8585.camel@linux.ibm.com>
+Content-Language: en-US
+From: Farhan Ali <alifm@linux.ibm.com>
+In-Reply-To: <8134c4dd8e393298b80e8b1a198a8b7bb05d8585.camel@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA1NyBTYWx0ZWRfX58PeggKSZIB5
+ 6HCvhs/kPMY8Cpss6bcCWb2GEPU1T3M+zChxUnzWTrJaLM23maUZRsCVHP4Zmowbd1u9jN1m0FO
+ /HTnwezDVVR9C0GFBp2RtIoWImh0+osfNKYhcnt/bMz3zgo/ZpmkOVUHmGVx4Jt/iwG8Os7RXsQ
+ qFZcsXsfLkH+zFH9vhiq6ZO8MTfb1OSVB+n8tLSN+H420fns/pUewfnMEixpVPecylszUePToFA
+ omMUTZ4wmT+wlqyk/d/01jIHv4Keb3KOpbbpeoS8sBovuu3stj6FOc0B5LtMK3YNcEpCxs9b2To
+ tgrIe/8dmu9luS04pzXhLp3aAUe2YTmDHjW/TMWiJn7IgAoUygeWqOgcvF6x0q2N2zvVTVj8aJi
+ Xn1duAQ8GozSHKrpulOLHV2+A4Cl+4zlSluWzGRlLcx0KU2GbyzYt/8ag/8COeDgclhpmDCxg3t
+ Wo2bdPYJuFh1vNHu1Yg==
+X-Proofpoint-ORIG-GUID: G_pPBZSsRJv5hRr2bj-FJ6xQgMaG9ufH
+X-Authority-Analysis: v=2.4 cv=e6qT2qp/ c=1 sm=1 tr=0 ts=6b2ac6d6 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=0HCL_7IzH8kdHun_USYA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=O8hF6Hzn-FEA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA1NyBTYWx0ZWRfX+8lRZexdeoDv
+ 5ckMfW/eyWo9UnlddjidObPKiMCBMgvT1F5RFi2MA07c+ABHInBgW28wc/OQb+oE7M5Bn4cdPhF
+ j7Az4YinLjr9QYWXZpprPBRlGgCYaw0=
+X-Proofpoint-GUID: G_pPBZSsRJv5hRr2bj-FJ6xQgMaG9ufH
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_06,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 malwarescore=0 clxscore=1015 priorityscore=1501 adultscore=0
+ suspectscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220057
 
-ath6kl_stop_txrx() unregisters each interface with the wiphy mutex held.
-If the interface is still up, the unregistration closes it, and the
-NETDEV_GOING_DOWN notifier of cfg80211 takes the same mutex. Removing the
-driver or the device with an interface up then hangs with RTNL held.
 
-Call dev_close() before wiphy_lock(), as nl80211_del_interface() does.
-RTNL stays held until the interface is unregistered, so nothing can open
-it again in between.
+On 12/22/2026 2:52 AM, Niklas Schnelle wrote:
+> On Mon, 2026-12-21 at 09:59 -0800, Farhan Ali wrote:
+>> After a successful hot reset the zPCI function is back in a normal
+>> state, but the pdev's error_state was only reset by some callers.
+>> Do it in zpci_hot_reset_device() so every caller gets the same result,
+>> and drop the now redundant assignment in zpci_event_do_reset().
+>>
+>> Fixes: 9f240376d034 ("s390/pci: Store PCI error information for passthrough devices")
+>> Cc: stable@vger.kernel.org
+>> Reviewed-by: Niklas Schnelle <schnelle@linux.ibm.com>
+>> Signed-off-by: Farhan Ali <alifm@linux.ibm.com>
+>> ---
+>>   arch/s390/pci/pci.c       | 7 +++++++
+>>   arch/s390/pci/pci_event.c | 1 -
+>>   2 files changed, 7 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/arch/s390/pci/pci.c b/arch/s390/pci/pci.c
+>> index eef10dd1beed..283eac13740b 100644
+>> --- a/arch/s390/pci/pci.c
+>> +++ b/arch/s390/pci/pci.c
+>> @@ -785,6 +785,7 @@ EXPORT_SYMBOL_GPL(zpci_disable_device);
+>>    */
+>>   int zpci_hot_reset_device(struct zpci_dev *zdev)
+>>   {
+>> +	struct pci_dev *pdev;
+>>   	int rc;
+>>   
+>>   	lockdep_assert_held(&zdev->state_lock);
+>> @@ -804,6 +805,12 @@ int zpci_hot_reset_device(struct zpci_dev *zdev)
+>>   	}
+>>   
+>>   	rc = zpci_reenable_device(zdev);
+>> +	if (!rc) {
+>> +		pdev = pci_get_slot(zdev->zbus->bus, zdev->devfn);
+>> +		if (pdev)
+>> +			pdev->error_state = pci_channel_io_normal;
+>> +		pci_dev_put(pdev);
+>> +	}
+> Sashiko says:
+> "Unlike zpci_event_do_reset(), zpci_hot_reset_device() is also called
+> from reset_slot() via pci_reset_function() or vfio_pci_ioctl_reset()
+> without checking pdev->error_state.  In pci_dev_set_io_state(),
+> permanent failure is terminal and only pci_channel_io_frozen may return
+> to normal.
+> On a permanently failed device, pci_dev_save_and_disable() skips
+> pci_save_state() while pci_dev_is_disconnected() is true.  Clearing
+> error_state here causes pci_restore_state() to write unsaved config
+> space to the device and revives it for future error recovery.
+> Using cmpxchg(&pdev->error_state, pci_channel_io_frozen,
+> pci_channel_io_normal) would preserve pci_channel_io_perm_failure."
+>
+> I think it's correct in that we should not allow this to get us out of
+> pci_channel_io_perm_failure, but I think the better solution vs the
+> cmpxchg() would be to not attempt the reset / zpci_reenable_device() if
+> pci_dev_is_disconnected() is true. This probably deserves an info
+> message too.
 
-Fixes: a05829a7222e ("cfg80211: avoid holding the RTNL when calling the driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
----
- drivers/net/wireless/ath/ath6kl/init.c | 5 +++++
- 1 file changed, 5 insertions(+)
+Yeah I think Sashiko does have a valid point here. This makes me think 
+again that this should probably moved to reset_slot() and maybe just 
+call pci_dev_set_io_state() to pci_channel_io_nomal on a successful hot 
+reset. It will keep the zpci_hot_reset_device() to only do a zPCI CLP 
+disable/enable rather than worry about the PCI device error_state.
 
-diff --git a/drivers/net/wireless/ath/ath6kl/init.c b/drivers/net/wireless/ath/ath6kl/init.c
-index 6481da4c1..6fb9cb00e 100644
---- a/drivers/net/wireless/ath/ath6kl/init.c
-+++ b/drivers/net/wireless/ath/ath6kl/init.c
-@@ -1904,6 +1904,11 @@ void ath6kl_stop_txrx(struct ath6kl *ar)
- 		spin_unlock_bh(&ar->list_lock);
- 		ath6kl_cfg80211_vif_stop(vif, test_bit(WMI_READY, &ar->flag));
- 		rtnl_lock();
-+		/*
-+		 * The netdev notifier of cfg80211 takes the wiphy mutex to
-+		 * close an open interface, so close it before taking it here.
-+		 */
-+		dev_close(vif->ndev);
- 		wiphy_lock(ar->wiphy);
- 		ath6kl_cfg80211_vif_cleanup(vif);
- 		wiphy_unlock(ar->wiphy);
--- 
-2.54.0 (Apple Git-157)
+Thanks
 
+Farhan
+
+
+>>   
+>>   	return rc;
+>>   }
+>> diff --git a/arch/s390/pci/pci_event.c b/arch/s390/pci/pci_event.c
+>> index d6af4015223e..44c4daa71fbb 100644
+>> --- a/arch/s390/pci/pci_event.c
+>> +++ b/arch/s390/pci/pci_event.c
+>> @@ -185,7 +185,6 @@ static pci_ers_result_t zpci_event_do_reset(struct pci_dev *pdev,
+>>   		pr_err("%s: The reset request failed\n", pci_name(pdev));
+>>   		return ers_res;
+>>   	}
+>> -	pdev->error_state = pci_channel_io_normal;
+>>   
+>>   	if (driver->err_handler->slot_reset)
+>>   		ers_res = driver->err_handler->slot_reset(pdev);
