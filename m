@@ -1,66 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797944259;
-	b=UjYkR+ovUSbZPcdLwUMMKFUXSv5Y3FLIhwka+7r5QFUAfBCNEkZMJpsgNDevrHKCOI1d
-	 ung8/hwDtL6gswzCVOeKKQhAOILxWxUIFuo5bxit9dVzzQIeRwZs9Azs4bWGbarkxGZhq
-	 LkRhAjjp8Yy8RICneR08Um5oPoP/vrfME0vp7nOVuv8MDUGu6BJoF5tK5GXVhVKb3lI1/
-	 Aenf3NX4IrGXHUgKlRF9gEC234RmVl+160EtmOFHojnLqAWyvHuAvfr27VmX7ZQRhYpi/
-	 mfasL6+kRhw1SwIqOwWipnO++/XBNsrq9rwChr+p90P+bREPb+8TKc3lFsKW3mh3gOQ==
+	t=1797944262;
+	b=xdZiEzZi3lZXt+DIe4AJgneSvwzInRh3w0nKJ7lBBBO8meyKa1SBEVwlQPz1Tn/pdmQt
+	 Lqkhxx0s6EFPWlK6wKqEVmoRUrer9mTHuRrer0EBzzjfgZ3db8k2HzLeObxMB0Y233q23
+	 oOJ1w6atD9I/I9Vh8Aag6Iy3zMrZwv1vR4dMSt2DFfc2CPv8Ky6xbSBVBAF09n12p5xta
+	 OBQ0QaFC1eb+uUHQte4OyQmNMCur+RMw5XLpukUtcgG83EMgT5dkeeDYeBJgvJt0NmiMB
+	 HbyllY+8asEflzMsV0D8M2kEb4F0DUEA2ZWxTuye83FMoSey+4OUXuCjqkyQv/qXQFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797944259;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=DdhqGDLrzNup/CPx+A0+4QcAUXeguLhPAfWlL9WJB+M=;
-	b=fxt9/+/bCaRBuIKnNuePqc1x5w6OfJp1+nf3j5/rbVlqGi5yVOB0oN8cJ/7U9X2hmaHn
-	 rm0+VaAuzQ+pxPGqOhfE/fJ+Nvxh3482zCLRm1N4QMHJ+pThlFwfLWbbCdasp4SfBlz6J
-	 30bziXzLHFe7FE52Zh4WSqkMM/WC+Q8G+VyEZ3OM+yBr639CE6Y8ZCVvrgzxqFQi+Bv6A
-	 iouRkwTbW3wyNn/zIVYusVTSUT/D8T4d6vjf4JcTn49JT7+KIsFDHv6zmvh6hZ9jt9jyn
-	 g8s8va5hf7EFejS5Tdl3WSyDruqDiXf4LrnCTJ4CRu83+iu5MJ40C1v1IPxsMtEMvRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797944262;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:CC:Subject:User-Agent:In-Reply-To:References:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=1OuYC/+v3LQ4JvjR7q9WCH5VRW3IrayeGe9+5OAQxuM=;
+	b=osz9AhkXotUNuHBbOGycBMitd2oFp6dUTcV4G+IosAwyZj7MgmVRiEVGopSWQsUybdFc
+	 oGHg5XgLlFseG8jYuxg7KecnInzhxceEsWjgcz35Lww3qdmakq855glbhaR2uNAmBPX5T
+	 4/loWKOw3iDB31j72A7rtCSNss2lYLmlZ9QGjh+NjAj5NfsDqsvEn0HEB77gBlRNFaw0K
+	 GjBOFvdzMegvTcuDQg69TAqQUV8LXpC8pRrp7oufdmoPs9zJkucV5xKMZNtT51FzMbwHI
+	 80CLyliOvPQ6rJKYg56EL6Yo7jZuvvMxENNazsztUykQqBYWIhd3DQ4wThYm+9DmVgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=IWIfU3Pe;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=j3UiN1B+;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D7A606A336;
-	Tue, 22 Dec 2026 12:57:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95D7A606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05117606A334;
+	Tue, 22 Dec 2026 12:57:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05117606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=IWIfU3Pe
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=DdhqGDLrzNup/CPx+A0+4QcAUXeguLhPAfWlL9WJB+M=; t=1797944258; x=1799153858; 
-	b=IWIfU3Pe7Zf/l9hnCPi8l89gfwJAd+f99yIjXbd7HShPkfZCxJnuJcxwc4L81gCLySU8YiPdO2p
-	Gek/MhFpewjND5LDcv4oQ0IpNaT3qftZeHZQYfxubMFyXp0+MJAkbWqK2BvIWIxeMqJND/5etdwsw
-	jJ4pTLQbSkOkuxYz5aESsHcPJoC/3eMxd15K20l523gJ0XKk4T5TBXT2b8C9//0dlrBLYWFBDHisF
-	K8Pw0hOQlkEubZwuuqBpiwpp3oek6X/Q4mfsaosrHGoqev1/2mDE5U/OFFV1L+xLcDLFzN/myGT8u
-	Xud81eyRa6igIIgXDVRSUFXCcn+nEeq+1GZA==;
-Date: Tue, 22 Dec 2026 13:57:19 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
-Cc: Andrey Vyetchnost via B4 Relay
- <devnull+andrey.vyetchnost.gmail.com@kernel.org>, Aaro Koskinen
- <aaro.koskinen@iki.fi>, Kevin Hilman <khilman@baylibre.com>, Roger Quadros
- <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-omap@vger.kernel.org,
- devicetree@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] ARM: dts: ti: omap: overo: fix polarity of the WiFi
- nReset regulator
-Message-ID: <20261222135719.6a943ceb@kemnade.info>
-In-Reply-To: <CAKs2nDffpopJnFXzw8-CGsbc7xvNR35rjOV6iTx2gfaaN0Oe3w@mail.gmail.com>
-References: <20261221-overo-fixes-v1-0-7de627965441@gmail.com>
-	<20261221-overo-fixes-v1-1-7de627965441@gmail.com>
-	<20261222094753.57ece96e@kemnade.info>
-	<CAKs2nDffpopJnFXzw8-CGsbc7xvNR35rjOV6iTx2gfaaN0Oe3w@mail.gmail.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (4096-bit key, unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=j3UiN1B+
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 4394940E0217;
+	Tue, 22 Dec 2026 12:57:33 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id amZ4tiTZul2a; Tue, 22 Dec 2026 12:57:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797944250; bh=1OuYC/+v3LQ4JvjR7q9WCH5VRW3IrayeGe9+5OAQxuM=;
+	h=Date:From:To:CC:Subject:In-Reply-To:References:From;
+	b=j3UiN1B+1Kyzq58C4O5eeXUhkYV0g1ahydH0ufs+QsF50xW/clPHI7DxYaG5Z2qU9
+	 BYQ+TKXxHZAe2mDRfqjSgkuG2mvwS8V1HhoH2euDTbbcXfHaskqnQTWLuhGYbVXlap
+	 9XSxQglruYS5kJUZAn45BlOXe1O1sK4pEIvWLgcP1B0qtgb0Ss+7UGlZJ2MwFPMxUo
+	 jVUltC3RyrMZ/wX3DSBrnehg8JtgYUnvOIV/x28jcojne/2qCtUonmMOsGqYjk2hdx
+	 N9SVBwAjpk1rAhoOPD0xDniI8/3YNNzcFDpqyHHns5OqhyiUAGT1cfYCs6uzIwZSgN
+	 gTnhPSyaEHITYVppu+pUTrAYs1ARaMRjwhI14a0z2VulxjRpAaSEaIxvGflTeiyS5A
+	 w+2T/a7RxziTeCcJlrxLfyWMauHT7Zh49EBJfgcLkVvLLyOGJ/ZbUsrBepr6TTQliG
+	 ewA08SaSzIfLJLKowbalJnmIv/5kOhCU5c/UN3HCIkbmBYlxp7vAssdEJ3yGhnvwuV
+	 I9JSsHQlbBCdMv0JljF0C9ZWczyfcNjBKkGqjNAeQm8PN74hlVEgxyn5UUWM7NHQMr
+	 5pfBCvWkSkJUoBvsAt4qfj+xv44tbijq9iqOzAMpSb1Hi7BjVxAv80mOROdXIrw3Bd
+	 8WJ0rz8b4OeNkJeIB+/5BBW4=
+Received: from ehlo.thunderbird.net (unknown [50.213.31.62])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 2D12240E00DC;
+	Tue, 22 Dec 2026 12:57:21 +0000 (UTC)
+Date: Tue, 22 Dec 2026 12:57:14 +0000
+From: Borislav Petkov <bp@alien8.de>
+To: linux-edac@vger.kernel.org, Shuo Qin <23159100078@stu.xidian.edu.cn>,
+ Tony Luck <tony.luck@intel.com>
+CC: stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
+ XinCheng Wang <26031212453@stu.xidian.edu.cn>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] EDAC/x38: Keep the MMIO mapping in private data
+User-Agent: Thunderbird for Android
+In-Reply-To: <179792493703.12556.8004515287966239268@stu.xidian.edu.cn>
+References: <179792493703.12556.8004515287966239268@stu.xidian.edu.cn>
+Message-ID: <9A66D660-610E-4F47-AB8F-15BA402DDACE@alien8.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,81 +82,36 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, 22 Dec 2026 04:45:47 -0700
-Andrey Vyetchnost <andrey.vyetchnost@gmail.com> wrote:
+On December 22, 2026 7:35:37 AM UTC, Shuo Qin <23159100078@stu=2Exidian=2Ee=
+du=2Ecn> wrote:
+>The X38 driver stores the MCHBAR mapping directly in mci->pvt_info=2E
+>The EDAC core releases that field with kfree(), so normal removal
+>passes an I/O mapping to the slab allocator after iounmap()=2E The
+>edac_mc_add_mc() failure path has the same invalid free=2E
+>
+>Allocate private data through edac_mc_alloc() and store the mapping
+>in a member instead=2E The driver continues to unmap the register
+>window, while the EDAC core frees only the private allocation=2E This
+>also preserves the existing probe failure cleanup=2E
+>
+>Fixes: 0bbb265f7089 ("EDAC/mc: Get rid of silly one-shot struct allocatio=
+n in edac_mc_alloc()")
+>Cc: stable@vger=2Ekernel=2Eorg
+>Co-developed-by: Bin Yu <byu@xidian=2Eedu=2Ecn>
+>Signed-off-by: Bin Yu <byu@xidian=2Eedu=2Ecn>
+>Signed-off-by: Shuo Qin <23159100078@stu=2Exidian=2Eedu=2Ecn>
+>---
+>Built the patched x38_edac=2Eo and edac_mc=2Eo with W=3D1 using GCC 11=2E=
+4
+>in x86_64 modular and i386 built-in configurations on Linux v7=2E4=2E
+>DEBUG_SPINLOCK and PROVE_LOCKING were enabled=2E Hardware testing and
+>runtime validation on an X38 controller are still needed=2E
 
-> On Tue, Dec 22, 2026 at 1:49=E2=80=AFAM Andreas Kemnade <andreas@kemnade.=
-info> wrote:
-> >
-> > On Mon, 21 Dec 2026 15:41:33 -0700
-> > Andrey Vyetchnost via B4 Relay <devnull+andrey.vyetchnost.gmail.com@ker=
-nel.org> wrote:
-> > =20
-> > > From: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
-> > >
-> > > The W3CBW003C WiFi module's nReset line (gpio_16) is dscribed as a
-> > > fixed regulator, used as the vqmmc-supply of mmc2, but without the
-> > > enable-active-high property. A fixed regulator without it is active
-> > > low, so when the MMC core enables vqmmc to power up the card, it driv=
-es
-> > > nReset low and holds the module in reset during initialisation:
-> > >
-> > >   mmc1: Failed to initialize a non-removable card
-> > >
-> > > Enabling the regulator has to release the module from reset, so the
-> > > line must be driven high. Add enable-active-high, which also matches
-> > > the GPIO_ACTIVE_HIGH flag already in the gpio property. With it, the
-> > > SDIO card is detected, libertas_sdio loads its firmware and wlan0
-> > > comes up.
-> > >
-> > > Tested on a Gumstix Overo FE (OMAP3530 ES3.1) on a Tobi with
-> > > Linux 6.18.67.
-> > >
-> > > Fixes: 94647a30124e ("ARM: dts: omap3-overo: Enable WiFi/BT combo")
-> > > Cc: stable@vger.kernel.org
-> > > Signed-off-by: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
-> > > ---
-> > >  arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi | 1 +
-> > >  1 file changed, 1 insertion(+)
-> > >
-> > > diff --git a/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi b/arch/a=
-rm/boot/dts/ti/omap/omap3-overo-base.dtsi
-> > > index 2793821b2..dde53b9eb 100644
-> > > --- a/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
-> > > +++ b/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
-> > > @@ -70,6 +70,7 @@ w3cbw003c_wifi_nreset: regulator-w3cbw003c-wifi-nre=
-set { =20
-> >
-> > so why it is a regulator in the first place? If you want to fix anythin=
-g about the reset line,
-> > you should use mmc-pwrseq-simple.
-> > =20
-> Good point. It has been a regulator since the WiFi/BT support was added
-> in 2014. v2 replaces it with an mmc-pwrseq-simple node (reset-gpios =3D
-> <&gpio1 16 GPIO_ACTIVE_LOW>, post-power-on-delay-ms =3D <10>) and drops
-> the vqmmc-supply of mmc2.
+Driver is an orphan and you're wasting your time=2E
 
-At that time dt was handled less strict and OMAP was an early adaptor.
-
-> >
-> > And while you are on it, you might check whether whether you want a
-> > wakeup irq (some extended-interrupts with &omap3_pmx_core)
-> > =20
-> I tried that: interrupts-extended =3D <&intc 86 &omap3_pmx_core 0x12e>
-> (sdmmc2_dat1). The wake IRQ is registered, but with the 4-bit bus it
-> never fires: the SD8686 predates SDIO 3.0 and signals its interrupt on
-> DAT1 only while the clock runs, so after runtime suspend the controller
-> misses it and libertas times out ("command 0x0006 timed out"). With
-> bus-width =3D <1> it does wake and works, but iperf3 drops from about 8.5
-> to 5.5-6.5 Mbit/s, so I left it out of this series. Locally I keep mmc2
-> out of runtime suspend instead. Happy to send the 1-bit variant as a
-> separate patch if you think it is the better default.
->=20
-ok, that needs some more careful thoughts. Now I remember I also had some
-fun with that chip, but now the explaination makes things more clear.
-
-Regards,
-Andreas
+--=20
+Small device=2E Typos and formatting crap
