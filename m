@@ -1,52 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.203.77.234
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797927677;
-	b=oKVoTt60xaDbnK1lhI79cLK8rK8UaeqBlApVlJ82/zb3DvJGyMFqk2GMYCXkK+dOMyKS
-	 5O667SH2EnMZA8tCP3Cio+45oLw5c1zixPia6SkiRRIjZpGXjFKqkgJtvj2egY+WzmUd1
-	 n9lh+IH4f0reXut3d/h5EVtFr4r3ISFfqC4zJFjpqBeKKMWVUsEJF3QT9xg3ayLHy7V/j
-	 EGBYdDwIvewX+UN35ZtkMQ3Ald6rLNPTkB3eDFFVu3BXB9HmzPs4IG8Kdn3hWSg01Iu58
-	 iFmeZFAvDC4vPLWAsyeiHybeDxryX2DtzYGyxERfC3zUqb31ghtq5zvXQFap9IOiZIA==
+	t=1797928151;
+	b=FrhDEOtcOWWWbiE4OvfREpkqxN6CpP+LcxMj3lVTlDM60JGuqWzENuRHP/tvq1JoE6pI
+	 74CFQPNeg33ZmD920zTgF0UknzN3grvfu5bphFyldp7NVn569FSmjaNSyQj41is5u5quw
+	 281VXsKXOYhqugVgj63P8bO9Mkq9piKUS8p0NdqJpBw09pbFTD/wxLmkr31vdtfyLmq66
+	 3ctusngA4cMzhnVDJd6aahqM0Osryfqjxhxa7qVVIaMMvepoFo1bJJMPx2CjSp+kG8CLl
+	 L7UJEHENRQdVlM6bI4+D0DAjKYZwBO2RuebsJCynmYNy3RxUsQ2f1BUFuZVoytARwPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797927677;
-	h=DMARC-Filter:From:DKIM-Signature:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=u8r2j5dUnRRV1DHlboUPmSPRioK6fuwl/uotc7xvtNI=;
-	b=KditRg8pqu6kiz/qyPUi0u9TEO3kKwMGrWj048hpA4m/agh7PP4RX0GV68dWCu5/w9Zl
-	 xPVUq2aFdNWISWcOXFBCHuzSPd4L4y4exPnaAWUNamSIZwpPt3ZJeDFJcBdu0WuEzHw/P
-	 QKn5DTliUZppekkhhWxp3bMMIVSG4S2JlguufMgFVbQ0Zdv5iLQDt/wFjxNCfA4kvAjq+
-	 lugJ7a3tM+1SkLnLBHXZVCfQ8bKnqCs0YQWpq/V60xO2grXnYbl81e//WRMWn7vsxxrdV
-	 pl0AgB0MnRx3yBn0GTpMIJr2M8HBbIDEix13mfmJXNcQ1XQiJ90enM5Nc0TifOtdxNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928151;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=gGQr0PbYGX3wmkGvpCJ5+W9TrYYjIHiwYFO6zjz9WwA=;
+	b=QhUwX6cGHP+rd5JEQ9ErVd99QXTr9CgT9NLWHHcjmab32i/KyCopxpiqVWtlW5LmH4Sg
+	 Q3Nyd+0aRJ7d75aibb9u2f6a2Cbm1z0fMZgcAajbQPjAa/+n4T6h7qQMcc9pBAOHnLBuN
+	 M3erQHWm+9Kh2MwboyoUk2VRx+0Ka+V3qy1K0pfBMmKnfRannAe8o5qJPeo2IlfiK1ao9
+	 sj3M1CX+ZMnYPh6F2fxNInekN6lY2mvfaXKemwvU7LDTmoaRU3yYTPiQFliZfvcaFpspC
+	 7t8WU1Jxm4Wj/JnZ7FHgsXjDVg2maPWuldL/p5ZN71Q/OpglzaxPyYAhK4VglkkXBCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fris.de;
-	spf=pass smtp.mailfrom=fris.de;
-	dkim=pass header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=RK+UfFV1;
-	arc=none smtp.remote-ip=116.203.77.234
-Received: from mail.fris.de (mail.fris.de [116.203.77.234])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=e2b.dev;
+	spf=pass smtp.mailfrom=e2b.dev;
+	dkim=pass header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=GpHAo6su;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F0B9606A31A;
-	Tue, 22 Dec 2026 08:21:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F0B9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E8A3606A337
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 08:29:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E8A3606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=e2b.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=e2b.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=RK+UfFV1
-From: Frieder Schrempf <frieder@fris.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fris.de; s=mail;
-	t=1797927667;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=u8r2j5dUnRRV1DHlboUPmSPRioK6fuwl/uotc7xvtNI=;
-	b=RK+UfFV1L8BF74LU6n7J0Y2xkyv173xrmgDwya2q39oSletUUFJEOrPaHFA4v9640fnJBC
-	QSoI8PRTZ4kUA54mpVq4XMzwwFHchhAdjyUXtmXCr4IkAJ6mIZvJrQHEE0XfvjdjyQjDib
-	ewb9/ts1oJJyU6UnVuIJww7iVafJwjlA6AOWCJUgMc8LdxoCibybVN3VjdElb4BpkM0lgT
-	Jz8s+VGE6NJAUxJz6yZ+vG9in9yECHJOkHIIFS95yynuGY262z9fdJgNoLhnNRXRQMbEZy
-	q8rz78ccvOHpMtscBjpPGAcNGu55tK8d06qFwYXvbak9eTr8OA+BHC14P/RulQ==
-Date: Tue, 22 Dec 2026 09:20:41 +0100
-Subject: [PATCH] mmc: sdhci-esdhc-imx: Clear eMMC boot mode on uSDHC init
+	dkim=pass (2048-bit key) header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=GpHAo6su
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so3463875e9.3
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 00:29:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=e2b.dev; s=google; t=1797928150; x=1798532950; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gGQr0PbYGX3wmkGvpCJ5+W9TrYYjIHiwYFO6zjz9WwA=;
+        b=GpHAo6suFwqYU8TjbJnXm5Pirjtya9iA4djxA2pL0IQYmE/0iXdRoWf48lpfAxCQXq
+         ojB+3rlF3kLNmwQzebesR3RkGeuTNpuINpKeY3bPHJs25I0DaLCk474+gkXga9vSvORF
+         IZlM7QajH8RHfekm5iegpV/5ltBfqSpT3itCfOwTWJmvKkPYheTPK7Z4A4CrGNuh1kcN
+         X6bm9fdQ4/sqLbZBsS7T8LZmHEHgGyscv00bPf3ynPNy2yuAAzr5MX3a/haD4TQxm3j9
+         SmrGLo09RVxj3LshIZGA104ZfGDRbKOh5VLFkM9TYqtjR+nzixYrG2ioT+RN5yqBENxz
+         Famg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797928150; x=1798532950;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gGQr0PbYGX3wmkGvpCJ5+W9TrYYjIHiwYFO6zjz9WwA=;
+        b=axXAV/HMXP7F2IFqm4lVG4dq6IwjhVkJ/bEu7NeYa+qnPGbb5lXIKPkpKcMvlpK3vZ
+         Il5kAMtwo5T6m92L9w9LV++N5xuWvaVLiY2m/Af0FSmre5qjRXlj9RfUlFp3hjVSEvQN
+         yqxMs+RBKfISaLdEiNKBaxMg8iMaP7A8WJM0spDspMMfid0geBAwI1fJV+uvDvC8uQTi
+         5+g5buPWdU6ak8kntk9hGYFtTN3Qb0X3THKG68BVAumGmMud2+d5I9GkCmRU3j3skNtu
+         ZXlfvhal5VGdUkNRZ6oDZjT8NxYx9zn3EgtY5IGLbF5PoWJYseWYFvGUbCler+MNvHxn
+         M+mg==
+X-Forwarded-Encrypted: i=1; AL+hErFmLckbfyHxZOamxrXqJa0O5KKx/13TOuoWNcuu23LMRv86zDYLL39/v8c4/EUfrB27FI/+TGs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJfIq1HhHyWcOJZnCi9u94eq6ZCGAoJQeQVDuW9VqdpNJVBHK2
+	1lvRbrER4eSW+WwIZSIcyB+Q026IqGkbOYSpj4TVXP5+QGprjeu/8mn7YqbZZeynv2Y=
+X-Gm-Gg: AZFdTZc1YcFyYP42UUrD3+KcISZY/IovfR0w/W+0z1aDrriJN0IhznoMuE8nRyPlQpo
+	v6qfZ1urRvbgSkXtlUcLuebGIiW8GXSNUkJUXizq41dwOZZYrs8bBoHVjgSULIdt0py1J9H1S0U
+	rJM96Zq4nehNAetU8Qu6L6i2pcAPmC3oluDOs/Zws85KKIUC3sQLArUGEwHXbGoNiDvj1G+7xwm
+	WWZlVkJf++/GVbUJAOGwVs3HeCoUP9JBjlAux+eaDxM5Ea2v0Xs/eD0M4e+Mk+h/ylxAz6mw++l
+	IATiLbIbkQUKLLz089CJBp81edTlxqp/RlA95ZGxtAa6Aagtkey7ByoLK9oXqWBTrwHSYt1kgrP
+	pie682S3w6/Q8v3Mb3j4sYXF5HmR3EjVo14z7z4DrOPzXSfku9xqT5CwoPWKAPjxu3VBxBmtCjJ
+	mYVwwtDNdh0bpcc58vAfX7uMVBD7yY5jlzKMufdDF89X3hadZcXSjfZozPDXlCYZdjpsv5/B8G/
+	lykKdOZ5p7a974uW07Ye0rMI0po5QNo0hztKoJWg8Tn2fGnWBxezXdfJ6zNb+w+HvOKNO3pUU70
+	CqrWvpNNakiy3bs/pHF0kuxwvVFyXXdsEbzIV7XnJoOZb44Wf3bGxwTkpJnYwjiadFhe1w==
+X-Received: by 2002:a05:600d:830c:20b0:4bc:366c:3a34 with SMTP id 5b1f17b1804b1-4bdcf8a1aa7mr13714385e9.14.1797928149244;
+        Tue, 22 Dec 2026 00:29:09 -0800 (PST)
+Received: from fedora.sphynx-tuna.ts.net ([2a02:8308:397:e200:f9e9:8bad:f8cc:87a3])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee238c2f9sm23186865f8f.57.2026.12.22.00.29.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 00:29:08 -0800 (PST)
+From: =?UTF-8?q?Petr=20Van=C4=9Bk?= <petr.vanek@e2b.dev>
+To: Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>
+Cc: Deepanshu Kartikey <kartikey406@gmail.com>,
+	Arbab Haider <arbabhaider649@gmail.com>,
+	Qing Zhang <diasyzhangqing@gmail.com>,
+	Lingxing Guo <lingxing.guo@linux.dev>,
+	linux-ext4@vger.kernel.org,
+	=?UTF-8?q?Petr=20Van=C4=9Bk?= <petr.vanek@e2b.dev>,
+	stable@vger.kernel.org
+Subject: [PATCH v3 1/8] ext4: recompute the inode checksum after restoring inline data
+Date: Tue, 22 Dec 2026 09:28:50 +0100
+Message-ID: <20261222082857.734341-2-petr.vanek@e2b.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261222082857.734341-1-petr.vanek@e2b.dev>
+References: <20261222082857.734341-1-petr.vanek@e2b.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,99 +109,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-feature-esdhc-imx-clear-mmc-boot-v1-1-518f4fde4c45@kontron.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNQQ6CMBBG4auQWTsJtAqJVzEuSvkLQyw1bSEkh
- Ltbdflt3jsoIQoS3auDIjZJEpaC5lKRncwygmUoJlWrtlFKsYPJawQjDZNl8TvbF0xk7y33IWT
- uOq1bZ/QV9Y1K5h3hZP8tHs+/09rPsPnbpfP8AMyhzAaEAAAA
-X-Change-ID: 20261222-feature-esdhc-imx-clear-mmc-boot-77336fa34e05
-To: Adrian Hunter <adrian.hunter@intel.com>, 
- Haibo Chen <haibo.chen@nxp.com>, Ulf Hansson <ulfh@kernel.org>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Chris Ball <cjb@laptop.org>, 
- Shawn Guo <shawn.guo@linaro.org>
-Cc: linux-mmc@vger.kernel.org, imx@lists.linux.dev, s32@nxp.com, 
- linux-arm-kernel@lists.infradead.org, 
- Frieder Schrempf <frieder.schrempf@kontron.com>, stable@vger.kernel.org
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2803;
- i=frieder.schrempf@kontron.com; h=from:subject:message-id;
- bh=f+xQa1OnZDDY5IQs6s+P7bd5Yj9NgvvJF3cHTMjZFkU=;
- b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVvL6OWVtNWOW07/1z9e+9w5buPvt/M5j9R8nXvdVqtNe
- MuLLV91O0pZGMS4GGTFFFmk+C1e25rF+sgfq46CmcPKBDKEgYtTACaycyrDP4UTt24yKZwUV//D
- eXTGC6Eb/+0+cspUsL5XME2cVxZ7ZQXDX5G4rb6eZ9W73n2S5Qxy+nvdS8xxpW1l+PRV5Teer16
- zmB0A
-X-Developer-Key: i=frieder.schrempf@kontron.com; a=openpgp;
- fpr=1A0F38EB3D365D4C1FC67B5A69761B25107C8216
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Frieder Schrempf <frieder.schrempf@kontron.com>
+ext4_restore_inline_data() recreates the system.data xattr with
+ext4_create_inline_data(), which marks the inode dirty and so sets its
+checksum, and only then copies the saved bytes into the raw inode with
+ext4_write_inline_data().  Unless something dirties the inode again
+before it is written out, the inode reaches the disk with a checksum
+that does not match its contents.
 
-When the i.MX boot ROM tries an eMMC fast boot on a uSDHC and then falls
-back to another boot device, it leaves the eMMC boot mode enabled in the
-MMC_BOOT register. In boot mode the controller does not complete any
-command, so every command ends with "Timeout waiting for hardware cmd
-interrupt" and the eMMC is never detected. The software reset does not
-clear MMC_BOOT.
+Failed inline data conversions take this path, for example an mmap write
+to a small inline file on a full filesystem:
 
-This happens for example on i.MX8MM boards with these boot fuses:
+  mkfs.ext4 -O inline_data /dev/vdb 64M
+  mount /dev/vdb /mnt
+  xfs_io -f -c "pwrite -S 0x61 0 42" /mnt/small
+  xfs_io -f -c "falloc 0 64m" /mnt/fill                # ENOSPC, fs is full
+  xfs_io -c "mmap -rw 0 42" -c "mwrite 0 1" /mnt/small # SIGBUS
+  umount /mnt; mount /dev/vdb /mnt
+  cat /mnt/small                                       # EBADMSG
 
-  BT_FUSE_SEL        = 1    boot configuration from fuses
-  BOOT_CFG[14:12]    = 010  boot from MMC/eMMC
-  BOOT_CFG[11:10]    = 00   USDHC1
-  BOOT_CFG[7]        = 1    fast boot
+The read after the remount fails with:
 
-If the eMMC contains no valid boot image, the primary boot fails and the
-ROM falls back to the SD/MMC manufacture mode, which boots from the SD
-card on USDHC2. USDHC1 stays in boot mode, and unless the bootloader
-initializes the eMMC controller, Linux cannot use the eMMC. U-Boot
-clears MMC_BOOT in its uSDHC init since U-Boot commit f53225cce406
-("mmc: fsl: reset to normal boot mode when eMMC fast boot").
+  [    1.203967] EXT4-fs error (device vdb): ext4_lookup:1635: inode #4097: comm cat: iget: checksum invalid
 
-Clear MMC_BOOT in sdhci_esdhc_imx_hwinit() together with the other
-register settings the ROM code leaves behind.
+Mark the inode dirty again after ext4_write_inline_data(), so the
+checksum written to disk covers the restored data.
 
-Fixes: 95a2482a9baa ("mmc: sdhci-esdhc-imx: add basic imx6q usdhc support")
+The Fixes tag is based on code analysis: ext4_restore_inline_data() has
+called ext4_create_inline_data() before ext4_write_inline_data() since
+that commit.  The failure reproduces on v5.19 and later; older kernels
+were not tested.
+
+Fixes: 3c47d54170b6 ("ext4: let add_dir_entry handle inline data properly")
 Cc: stable@vger.kernel.org
-Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Petr Vaněk <petr.vanek@e2b.dev>
 ---
- drivers/mmc/host/sdhci-esdhc-imx.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ fs/ext4/inline.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/mmc/host/sdhci-esdhc-imx.c b/drivers/mmc/host/sdhci-esdhc-imx.c
-index e972de42b4447..83f2e0b702b8a 100644
---- a/drivers/mmc/host/sdhci-esdhc-imx.c
-+++ b/drivers/mmc/host/sdhci-esdhc-imx.c
-@@ -51,6 +51,7 @@
- #define ESDHC_DEBUG_SEL_ADMA_STATE		5
- #define ESDHC_DEBUG_SEL_FIFO_STATE		6
- #define ESDHC_DEBUG_SEL_ASYNC_FIFO_STATE	7
-+#define ESDHC_MMC_BOOT			0xc4
- #define ESDHC_WTMK_LVL			0x44
- #define  ESDHC_WTMK_DEFAULT_VAL		0x10401040
- #define  ESDHC_WTMK_LVL_RD_WML_MASK	0x000000FF
-@@ -1612,6 +1613,15 @@ static void sdhci_esdhc_imx_hwinit(struct sdhci_host *host)
- 		/* disable DLL_CTRL delay line settings */
- 		writel(0x0, host->ioaddr + ESDHC_DLL_CTRL);
+diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
+index acdc65ce4796..360c06441c8f 100644
+--- a/fs/ext4/inline.c
++++ b/fs/ext4/inline.c
+@@ -1111,6 +1111,8 @@ static void ext4_restore_inline_data(handle_t *handle, struct inode *inode,
+ 	}
+ 	ext4_write_inline_data(inode, iloc, buf, 0, inline_size);
+ 	ext4_set_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA);
++	/* Update the inode checksum to cover the restored data. */
++	ext4_mark_inode_dirty(handle, inode);
+ }
  
-+		/*
-+		 * ROM code leaves the eMMC boot mode enabled after an eMMC
-+		 * fast boot attempt, e.g. when it falls back to another boot
-+		 * device. In boot mode the controller does not complete any
-+		 * command. The software reset does not clear this register,
-+		 * so clear it here.
-+		 */
-+		writel(0x0, host->ioaddr + ESDHC_MMC_BOOT);
-+
- 		/*
- 		 * For the case of command with busy, if set the bit
- 		 * ESDHC_VEND_SPEC2_EN_BUSY_IRQ, USDHC will generate a
-
----
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-change-id: 20261222-feature-esdhc-imx-clear-mmc-boot-77336fa34e05
-
-Best regards,
---  
-Frieder Schrempf <frieder.schrempf@kontron.com>
+ struct buffer_head *ext4_inline_getblk(struct super_block *sb,
+-- 
+2.56.1
 
