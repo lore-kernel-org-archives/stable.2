@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797970804;
-	b=eP/J40Rv5S/s1zxQtil4S2gLapw1E/krWXxofa5zqRAsuczzAF/MUQ1n145knJt4A5eG
-	 KWejD7OxTEc3OwN+Sxp4pm9yMj5zFchD42NkR0wkjgsBoHo5i8ID38UeU5GgVofCfNKYB
-	 xVk7aREC0mEpAhfl8ViBjBFKvX0kxSprQprumDoafyLdso9ldH42VBTQyrCR/HhO9lc4B
-	 +2bCg/37pbhyzvIa2pBNP6jcr8DjvgxT3fHLyWNyv9WlrRCY2vDPRYJPWUSENNSac49wt
-	 81AtR5SgNpscknIklpvTIfhs0FBTFVOiDjSy0Qud/lVjHtyWzkBN/IZ3sBOAaDGQTYA==
+	t=1797970805;
+	b=mbsglKGtiGu12qCEvh39DjEN67Cgh1qbcsPAUUXYgCOFIBMjAmV92hwdjecc/4JZznvM
+	 j7oCH5SF8XGVur9Jp4olSlpms7Y53DyY1cVpQxOiPUSAf7GcsV0N6PzURUudFZ8jlPIoI
+	 eXQZ6O2Jiaos95fHmYRdpC2gzulCAxSNehu9WAjgy868Nbv9Qc+zV8c6pL2V59f/kuP9p
+	 OewodXNQvDdcG12ieCGlk6uM8n3Z0HazLrnu5jRkTUU9sk6moPCBjqeFV5IANefPsSbJT
+	 Rbrk0IxXkouGWT6sxG+W3ffkKlTZH3qRqNr65zyQjDUyHJ8a2vd8dHGLxZFDO1zVxKQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797970804;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=BxTMtNdj4zfmV8jSuwn1K4+aBVTn+epPLjXiPzzltOo=;
-	b=Rz/zfQ5lSKjfg4dYF0cT2MQ5QHgNBeIAqrWAdROM3/leh0Og25p8UepcbY1U/QNuROsj
-	 w3Oi7527/4WVgeS0pGv1miInk/SQ7EE6L5m46qrgYaqq9ETaRPgZE9wAG6/X58THLi6EP
-	 geTI6f9OZ3TzJSvUTuUSxiBQS5gg2n5LZII5BFutfyczyU2Bm+Rbw12uIwQfPY70oseyz
-	 ZzDg6K/u8auCitXjfW6Nsy22EJ/974egFukA7n0/QxccKu+wBR8/dA7UWY7idXDos45ww
-	 AUHj2UfbKFyRtwFMFmIhWtfuyWZHlq4juzdCnZSSXjc1PYsK3Dkc9dJc2Ud+S1AnhKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797970805;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=x5jmstASfD2qp9AylVmLOLZoFG1rqmADTF9X62usiW0=;
+	b=x8IWn16PT342WYT8qdYYlkR9mF5aGz1lhrLdqL6VY8k7F7yTonY9YVqY8ZD5t1x6SQkj
+	 YPe8J71tt1NoFrZBhVtyLuIARv8NzNUUg6vM420OpjSO9HbCME/rxD95rgGW9RJX+c4HL
+	 ZkdVgsg8VY9GC7hnmi57tgfgNrCPgjoAsTWA7xmSi8pSvSk8CIv8UaQvxjCP/E/WRQW+j
+	 9ZBCY+BVU0IqHMPgUWfsOC/JEfPdRPAq7RiyXzyTXe2/ddTlKICjcQR5UeuI3lKi5Jeba
+	 yaCz9qUGRQGbCMSFUcZDGno6JPt/9GIEe7nBj2mqyuRPSJpK+Xg2BvmD7+eUQCpY0ig==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNwZKw88;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLNEjeXk;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 663AB606A33F;
-	Tue, 22 Dec 2026 20:20:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19DC4606A681;
+	Tue, 22 Dec 2026 20:20:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNwZKw88
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLNEjeXk
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797970804;
-	b=jo1vmnD7mNnso2ec1bnLarZu+IfGw0lzZhCazSf7Bo/tqgy9L/HNQQ2EYcTKeTW/yW09
-	 Y0Nj0TGkucMqJ7NPr8CjSDKps+jtUnFPKuLu/aLCtZxU4WelcN+kwWaRUXdR8k5X6vk3V
-	 /yIeUGitwk44sw4sbiaPiJBOkrEXxDujudrJYHWVJY2AAai+5DgVgHHeAhcLYbxI8Iz8d
-	 3gqkNCryqFhWNA+8E9afokMFV5dkAPQloDEc2r87ncfxdwq+/5MNe814LLqC5c+nU4qKB
-	 mWuiRlM3mkLiU84XcrISuPDD5yYTbjdWrREac8sOpUyfNcpei0OrMKs/cvLdhKhhlaw==
+	b=UiDRxFmJ7HQCAGUH7P+p0aZ/1QEeIXjrEqq2b4ZxrifptwhOSG2TxT8AjqCYdGE51OCa
+	 zJ2zOGHZl05LJkdhdniqETeDsnTe4J9rc6uxA9W2ij2KqUj1WIlJjduXdvmfHjJoNWXU/
+	 ByBXcISvV6yGHztrq8hTrVIffgXfKnRvtbQDGcg/1v5HKoRWtc8xr+uHCJoNNl0tn86mD
+	 PUzEB3N72SyVuheamIcJoY0Yzetp+6b5tn03okugod+BkTSV2DOtWHeQROs/+Y0cm3K2x
+	 cW3tZ+fEwI9R6n0H10VRP0mKimSt1gDCRWSXJ45B9dYtMwAANUB7RLaL/DQj/UxwK9Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797970804;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=BxTMtNdj4zfmV8jSuwn1K4+aBVTn+epPLjXiPzzltOo=;
-	b=ZT6xUjMje80yGvYXXR2G0+YOHTfcujaMk6xqEp3Flvh0ydd8w3wJYD5/hmMQTw9wE/Sr
-	 BqMPFnsnARCLY5yS/Be1TWj0DA//y34fHh25SsLDvs/gRyn6/lOT1Hhl3We0o6b9uKCzc
-	 f2rz7GEUmpHj1zwB1czJXqXwiJQRTm9TGcKr98kSgUcumFK7G34ulewWeI/R8YeQKZdUf
-	 GY118pjp4UT0PMP/8XN/eectEe8LaFa0ejb6itjgRIGMz4xlRfoZV0zYCOGma1nibphva
-	 Cu35w/FinNTYR1Krr4SUy/YRDtCTnrwYMmPFSXhnEN4fHIwZT2/3iqHlv+BCc1GLyHg==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=x5jmstASfD2qp9AylVmLOLZoFG1rqmADTF9X62usiW0=;
+	b=KwOjimtOmnqgoTI0WziX/Fv/gz/Ht95+TENGcw/RCn0jN/Vo0zPk3xH6KluEfhTZZW1P
+	 lF/+t3vKlh0e1H5ap40fuZ2anf9CSKq9m1yWIxD2NHzIxo+mePOFUi8468dmpY1BUp0x4
+	 iFby2yQHrEkeUqk0JLtA5RbR85xV1k3pQ8culofWdrPEMX/iph1qt6t/W0RrP3X9/AwOm
+	 dKinzs0nSskYxmDaV4yr80ptO36F/Fe7HFZdB5CpaJEogYNm6cTwdj1VyRSq3feGU8Fez
+	 JwRsPZRoQb3jm9PKeKj2b9TxhLd36ANhtT7lPJY2a8BAC25ZJtPLvS5kGOoutP/PVxg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B4E731F000DB;
-	Tue, 22 Dec 2026 20:20:03 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3E1A41F000DC;
+	Tue, 22 Dec 2026 20:20:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797970804;
-	bh=BxTMtNdj4zfmV8jSuwn1K4+aBVTn+epPLjXiPzzltOo=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=dNwZKw88VfsePmPcwrfm3SU5lI4JWqmLAVjjGcl3ESwnO3kAXnBj6YlOLcS8KzjaZ
-	 BaU86E9zJrDjsqM4OYawHvc3yxdAl+xX74V26EDpZ6ZJzXGsern29kWvKHAukSNpMq
-	 W7RjfiZQLPn61nOtvvSUimJEswbfF/jqYU7D2vewDMUobuDpW1S0YizM7z1ZKipVTt
-	 AJ2wLdwXIeFt8U1I1a9soko0uMId4tEf7yNUw5xtfGw9q2Q5wcfpCdOKgh2UYhNvUg
-	 NaASCdSLiZmps1X0NuNxOExtw+yKmKTGPYzmUA8RJ6SJUakCvKYdVNX1scTpk0eesa
-	 Gyi4mkuP5TqfA==
+	bh=x5jmstASfD2qp9AylVmLOLZoFG1rqmADTF9X62usiW0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=YLNEjeXkTqJKYwRLslT8WK3VZ8nDtct0kAkYQ1Ce56M1ZheJ8IxgA5J9VDVRZSBhb
+	 kQEoRH6htWRaTUVn5gnPFO3xveovVO/tBZXs3cjwR/NhblOSRKweMqiByALvkjxMSw
+	 i824mcZik6XqVveFzjHC4dONTsL//U3hokRn/0XqvfZmjSmg7Cr13M0lJR1w2w6FNu
+	 HiUo2pSrk3LgHh5GG5jz1thV5C2iN8kge0Ri90ABa4ThRkukjm+dwc+rDnwZn6Mn33
+	 OUwsuTLn3HeXc38WqCRTr753vGyPZwpcmMiO2TR3LH+MOo8y3nbt5CfmuZ2pfE/2SA
+	 wJm6OP50RYTcA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 122B156AB0;
+	by lkml.kernel.org (Postfix) with ESMTP id BABBB56AA8;
 	Tue, 22 Dec 2026 20:20:03 +0000 (UTC)
 From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?= <devnull+erenozen.protonmail.com@kernel.org>
-Subject: [PATCH 0/2] drm/dp_mst: Bound the size of remote I2C sideband
+Date: Tue, 22 Dec 2026 23:19:44 +0300
+Subject: [PATCH 1/2] drm/dp_mst: Bound the size of remote I2C sideband
  requests
-Date: Tue, 22 Dec 2026 23:19:43 +0300
-Message-Id: <20261222-dp-mst-i2c-len-v1-0-1566eb2224e5@protonmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQpAQBAG4KtM/7MpO+JhryIPrMEUS7uSkrsr3
- wG+B1mTaYanB0kvy7ZHeHIFISx9nJVthCdIKY0TER4P3vLJJoFXjSxDqGqZXBmqBgXhSDrZ/Yd
- t974fC7zHFmAAAAA=
-X-Change-ID: 20261222-dp-mst-i2c-len-2bc352f10c36
+Message-Id: <20261222-dp-mst-i2c-len-v1-1-1566eb2224e5@protonmail.com>
+References: <20261222-dp-mst-i2c-len-v1-0-1566eb2224e5@protonmail.com>
+In-Reply-To: <20261222-dp-mst-i2c-len-v1-0-1566eb2224e5@protonmail.com>
 To: Lyude Paul <lyude@redhat.com>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
@@ -100,53 +97,125 @@ Cc: =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
  =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797970802; l=1467;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797970802; l=4168;
  i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
- bh=vmja/YqXqXUvN45MbG3d47X8j01gIbrJDf+HR8/CMXY=;
- b=RjtQMrk7G0AVfBE5aS51C+TZVhMtLm1oB6vXe61LVAvm1B8BDXIyOWf1V3jUnGKww9q0L8mip
- WZZpLJ0snO2DwzeLIYy4r3w7NG0TG8YGw/vjFGhvQN/OkrH6fh1MNGO
+ bh=QE/w00Ia3S+emj7UiXgXGSn/4TMdzCwcSMMKicnoQRM=;
+ b=0EBRZ1FYnRtpgLXuzcUregedTYs79L32NA2tYtljgJ9aPreioRQEgplg+P4qKe+xzUBmMDlZz
+ 5HU9lWAuq71B6fpYvzbdgCzoFrdcLejtSYFgPaGomRDQxRZLsH95f6S
 X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
  pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
 X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
  auth_id=1479
 X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
 Reply-To: erenozen@protonmail.com
+Content-Transfer-Encoding: 8bit
 
-drm_dp_mst_i2c_xfer() accepts remote I2C requests that don't fit in the
-256 byte sideband message buffer, and drm_dp_encode_sideband_req() then
-writes past the end of it. Patch 1 adds the missing size checks and
-patch 2 adds KUnit tests for them.
+From: Eren Özen <erenozen@protonmail.com>
 
-This doesn't depend on my series "drm/dp: Reject 10-bit addresses and
-SMBus block reads on DP I2C adapters" from earlier today and applies
-with or without it.
+remote_i2c_read_ok() and remote_i2c_write_ok() only check that each
+message is at most 255 bytes. drm_dp_encode_sideband_req() then writes
+the whole request into the 256 byte txmsg->msg[] without a bound and
+stores its length in the u8 txmsg->cur_len.
 
-Not tested on MST hardware, I have none. Tested with the drm KUnit tests
-on UML (639/639), also under KASAN. With the checks from patch 1
-reverted, both new tests fail. A reproducer is available on request.
+A REMOTE_I2C_READ request is 4 bytes, plus 3 bytes and the data for
+each write, so two 255 byte writes make it 520 bytes long. That runs
+past msg[] into the rest of struct drm_dp_sideband_msg_tx and over the
+dst pointer. Three such writes (778 bytes) go past the end of the
+struct, which is 768 bytes on 64-bit. A REMOTE_I2C_WRITE is 4 bytes
+plus the data, so with 252 to 255 data bytes cur_len wraps and the
+message is sent truncated, and above 252 the copy also runs past msg[].
 
-The series is based on amd-staging-drm-next and applies to
-drm-misc-next and mainline.
+remote_i2c_read_ok() also allows 4 writes, but the encoder keeps only 2
+bits of the count, so such a request is sent without its writes.
 
-AI note: prepared with help from Claude (claude-opus-5-5); reviewed
-and tested by me.
+The messages come straight from i2c_transfer() on the MST port's I2C
+adapter, so anyone who can open its /dev/i2c-N can send them. That is
+root by default, but ddcutil's udev rule gives the logged-in user access
+to the I2C buses of display devices, which includes this one.
 
+Reject requests that encode to more than 255 bytes, and lower
+DP_REMOTE_I2C_READ_MAX_TRANSACTIONS to 3. None of these requests could
+be sent correctly before.
+
+Fixes: ad7f8a1f9ced ("drm/helper: add Displayport multi-stream helper (v0.6)")
+Fixes: adb48b269856 ("drm/dp_mst: Support remote i2c writes")
+Cc: stable@vger.kernel.org
+Signed-off-by: Eren Özen <erenozen@protonmail.com>
 ---
-Eren Özen (2):
-      drm/dp_mst: Bound the size of remote I2C sideband requests
-      drm/tests: Add KUnit tests for the MST remote I2C request limits
+ drivers/gpu/drm/display/drm_dp_mst_topology.c | 19 +++++++++++++++++--
+ include/drm/display/drm_dp_mst_helper.h       |  3 ++-
+ 2 files changed, 19 insertions(+), 3 deletions(-)
 
- drivers/gpu/drm/display/drm_dp_mst_topology.c      | 29 +++++++++---
- .../gpu/drm/display/drm_dp_mst_topology_internal.h |  5 ++
- drivers/gpu/drm/tests/drm_dp_mst_helper_test.c     | 55 ++++++++++++++++++++++
- include/drm/display/drm_dp_mst_helper.h            |  3 +-
- 4 files changed, 85 insertions(+), 7 deletions(-)
----
-base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
-change-id: 20261222-dp-mst-i2c-len-2bc352f10c36
+diff --git a/drivers/gpu/drm/display/drm_dp_mst_topology.c b/drivers/gpu/drm/display/drm_dp_mst_topology.c
+index 7ce9e212770a..f3d39f1fbd35 100644
+--- a/drivers/gpu/drm/display/drm_dp_mst_topology.c
++++ b/drivers/gpu/drm/display/drm_dp_mst_topology.c
+@@ -5804,8 +5804,16 @@ void drm_dp_mst_topology_mgr_destroy(struct drm_dp_mst_topology_mgr *mgr)
+ }
+ EXPORT_SYMBOL(drm_dp_mst_topology_mgr_destroy);
+ 
++/*
++ * A remote I2C request is encoded into the 256 byte txmsg->msg[] buffer and
++ * its length is kept in the u8 txmsg->cur_len, so it must not exceed 255 bytes.
++ */
++#define DP_REMOTE_I2C_MAX_REQ_SIZE 255
++
+ static bool remote_i2c_read_ok(const struct i2c_msg msgs[], int num)
+ {
++	/* request type, port/count, read address and read length */
++	int size = 4;
+ 	int i;
+ 
+ 	if (num - 1 > DP_REMOTE_I2C_READ_MAX_TRANSACTIONS)
+@@ -5815,23 +5823,30 @@ static bool remote_i2c_read_ok(const struct i2c_msg msgs[], int num)
+ 		if (msgs[i].flags & I2C_M_RD ||
+ 		    msgs[i].len > 0xff)
+ 			return false;
++		/* address, length and flags of each write */
++		size += 3 + msgs[i].len;
+ 	}
+ 
++	if (size > DP_REMOTE_I2C_MAX_REQ_SIZE)
++		return false;
++
+ 	return msgs[num - 1].flags & I2C_M_RD &&
+ 		msgs[num - 1].len <= 0xff;
+ }
+ 
+ static bool remote_i2c_write_ok(const struct i2c_msg msgs[], int num)
+ {
++	/* request type, port, address and length, then the data */
++	int max_len = DP_REMOTE_I2C_MAX_REQ_SIZE - 4;
+ 	int i;
+ 
+ 	for (i = 0; i < num - 1; i++) {
+ 		if (msgs[i].flags & I2C_M_RD || !(msgs[i].flags & I2C_M_STOP) ||
+-		    msgs[i].len > 0xff)
++		    msgs[i].len > max_len)
+ 			return false;
+ 	}
+ 
+-	return !(msgs[num - 1].flags & I2C_M_RD) && msgs[num - 1].len <= 0xff;
++	return !(msgs[num - 1].flags & I2C_M_RD) && msgs[num - 1].len <= max_len;
+ }
+ 
+ static int drm_dp_mst_i2c_read(struct drm_dp_mst_branch *mstb,
+diff --git a/include/drm/display/drm_dp_mst_helper.h b/include/drm/display/drm_dp_mst_helper.h
+index 27658bfb5001..f01d384ea61c 100644
+--- a/include/drm/display/drm_dp_mst_helper.h
++++ b/include/drm/display/drm_dp_mst_helper.h
+@@ -377,7 +377,8 @@ struct drm_dp_remote_dpcd_write {
+ 	u8 *bytes;
+ };
+ 
+-#define DP_REMOTE_I2C_READ_MAX_TRANSACTIONS 4
++/* the write transaction count is a 2 bit field */
++#define DP_REMOTE_I2C_READ_MAX_TRANSACTIONS 3
+ struct drm_dp_remote_i2c_read {
+ 	u8 num_transactions;
+ 	u8 port_number;
 
-Best regards,
 -- 
-Eren Özen <erenozen@protonmail.com>
+2.56.1
 
 
