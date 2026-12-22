@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797940914;
-	b=3/34TRCGW6P/Nspg3v662Gu84RD9mMYZrDsxoJ1V6GBcjdIk1EKhg19DVEWC3UZIM/5E
-	 IDiC0aJUVZc2JSRCxKAow7+PqxYLGIZXxkcgyFENhH1EMcRNULFfiNRNgWsBVPn8HIuXv
-	 Q8SFAhJ3qooNI1rxT4hw2nEV8vQiIEwiq57PZMLgmFo2ImjOLUNlSELKC7ArTYvGH91EM
-	 6ajnizLscHYVuTtHwr3F2qqn18WXOPelzx07bAN9g7bZXDGCboGzhpU7y5FDp7ms2UIeL
-	 5/rSHEiNrjXCACsMUh/injcCUnnYDIZaOoEuyTwIBFhb6jYObfBWl9fENIC0dLpSZqA==
+	t=1797940994;
+	b=K3j39jOIj6cRC7MUJnbvVRab0JcCIVqvbiRVSkAXlNzfbcGI6PofUnzxIDocRgFdk32o
+	 5SxIQseFfGxP2DfCSwplhFuOMZDZsYW95x/UGA4FYz3FRilf7WLLiuifyJ2LV5u/3hrgp
+	 pV6QtoAzrptige2m74Mjzi+7f3bBSGfEeywDEGKBXX0iFUURCElePhpywcGs/DFtZe5cy
+	 c8ZqzsRGIKKu3TBbj6Zzwu6pp/3SJeH+kE2CG93KtdPLK0ArakLzFdT7pGfLOEbuJc1I9
+	 +gpQNxY2oTGtmAIuzjJKw8z8bqWsF0Rzrg3/voey1ZUSSeBOWGb6T8CcungEgQCbePg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940914;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=tHCPZDzsLVb4Z4iojSB/QbNrYu0PIRD2Xe4mrBbeE/o=;
-	b=cLzq+BaGS7rvXe+jOzOp39DvIxgc079vL1+A5LiurLs81MR8crE+hYPa0cO5pKQmVaFA
-	 SEg2S+wbLK9C+Ozw131dAe3ZNYLWZ83QB/799Q8pJss6XUoS+b3xEsls0e6X7cIRXniz2
-	 znaoHYlm/gmJRUrr96bqGDv51B2dZYgpOSQi55MYmST+0/VTCTz2oWkfTAESCXODcrD8m
-	 CXRq6KMHJhjmOJffazcA+WHhrZNEwLD+matzXeRzLiQ5+CgYAYI9P+s8dAPbL5q89uARI
-	 gpN9xCMfxGD+8WtAZDYug7wSvqWWNbJHvXPfz+qmAg8FoDjwuxMnGI60bLz0feZdW0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797940994;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=I2Am8arAv4DYQKtiqePbBeWU9ugwJdgxRS2acUJeyw0=;
+	b=nZeJ1TPmq2UGt9L7auWYGNJf6XDq7i0+zf+RQIDG5Rhz0zDAXzB5iho8BsoAH1pS8F1m
+	 AjmFzmxDYIk2rVerF+/5j/vv7ke0+mDSqAJ5FoCnLP/LyEB1GphF8Yw4aQEi05EqfsC5b
+	 RvJgxd2yH3V1hb7nQmpNGcy3yv4i2fSfN7TSmfeu2Q4/80FH3QZ5KultX6lcXSeiK0tx1
+	 XPo4hb5UuU2F65ps5t3N8MqAynZZE8BuTJORmtpbTbOrajzmad48XXZ4qNJpkgrPslDCF
+	 6/YhknKD0dp02vZkEyuQeEC5egkaIKCFQEt/nS5YLd1rhqaTT0SOs2Hj/ZHd4i5eXdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=bjGA3XVp;
-	arc=none smtp.remote-ip=115.124.28.124
-Received: from out28-124.mail.aliyun.com (out28-124.mail.aliyun.com [115.124.28.124])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=B95RJADl;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7517606A31A;
-	Tue, 22 Dec 2026 12:01:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7517606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF290606A33D;
+	Tue, 22 Dec 2026 12:03:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF290606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=bjGA3XVp
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797940909; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=tHCPZDzsLVb4Z4iojSB/QbNrYu0PIRD2Xe4mrBbeE/o=;
-	b=bjGA3XVphs2K1rQSOjoZxvRrCoNMC+piJ4OkHqMguagO914V0BXMlv2kMgX5ZYMI0GU3MmYWAxnW2/w0F3dh0UWGwGsq1DwNSM8pWSk8tK8W2Z6YRVIZIPzZGIAWILGtwrLVoORXrQYV23uXXqBBCVdIOiBDpqRfIatTdMk0Fso=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2645312|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00323911-0.00132285-0.995438;FP=16507433287611377466|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034184;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kTajqZA_1797940908;
-Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kTajqZA_1797940908 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 20:01:48 +0800
-From: Liu Weibin <liuwb@xiaopeng.com>
-To: Nick Dyer <nick@shmanahar.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] Input: atmel_mxt_ts - validate T37 debugfs matrix size
-Date: Tue, 22 Dec 2026 20:01:48 +0800
-Message-ID: <20261222120148.2874076-1-liuwb@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=B95RJADl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=I2
+	Am8arAv4DYQKtiqePbBeWU9ugwJdgxRS2acUJeyw0=; b=B95RJADlDKRn3ehuko
+	/mARLbfe3AiTz+5/xrxSy3I4GG5hMoR/yWSWxB9YbOxIqSIWRkNsbWNYOw4VOq/J
+	aK9AFBSR7noC+MAFlLJ5bmTPNDwdoYcI1P7XPYuKL4OX7eDxUdExQ/IuNFktdOA4
+	dlYGrc/ciKQhwHn/ARaMKyQwA=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3fyzgZipr5twXQg--.28144S2;
+	Tue, 22 Dec 2026 20:02:41 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>,
+	Jacek Anaszewski <jacek.anaszewski@gmail.com>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH v4] media: s5p-jpeg: fix zero-sized downscale rectangle
+Date: Tue, 22 Dec 2026 20:02:40 +0800
+Message-ID: <20261222120240.18-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,46 +65,118 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3fyzgZipr5twXQg--.28144S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWw43Wr13JF1fJw1rCw18AFb_yoWruF4kpa
+	yfGFnxKF4DX340vrnrXw47XF4F9r95JayUJFWxC34Ika15ur92vrWjga4DuF4DGwn5AF4F
+	vw1jqry5C3WDZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEtkunUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7QE3dWsqZuFuTAAA3K
 
-mxt_get_debug_value() uses the device-reported matrix geometry. The
-buffer is sized with data->xsize and info->matrix_ysize, while lookups
-use data->xsize and data->ysize.
+exynos3250_jpeg_try_downscale() divides the source size by the width and
+height of the rectangle it is given:
 
-A ysize larger than matrix_ysize, or an mXT1386 matrix_ysize not
-divisible by MXT1386_COLUMNS, causes an out-of-bounds read or division
-by zero.
+	w_ratio = ctx->out_q.w / r->width;
+	h_ratio = ctx->out_q.h / r->height;
 
-Validate the geometry in mxt_debug_init() before allocating the buffer.
+It has two callers on Exynos3250/compatible (hw3250_compat, which also
+covers Exynos5420) decoders, and both can hand it a zero dimension.
 
-No hardware testing was possible; verified with a userspace replica of
-the affected code path in QEMU.
+VIDIOC_S_SELECTION(V4L2_SEL_TGT_COMPOSE) passes the userspace rectangle
+unchecked, so a zero width or height divides by zero.
 
-Fixes: 2786489f324e ("[media] Input: atmel_mxt_ts - read touchscreen size")
+s5p_jpeg_s_fmt() on the CAPTURE queue with V4L2_PIX_FMT_YUV420 and
+ctx->scale_factor > 2 builds a rectangle of out_q.w/2 x out_q.h/2.
+ctx->scale_factor is initialized to EXYNOS3250_DEC_SCALE_FACTOR_8_8
+(0x0), so it is 0 after open() and the branch is not taken then.  The
+branch can still be reached after an earlier parsed header has set a
+valid out_q and VIDIOC_S_SELECTION(COMPOSE) has raised scale_factor to 4
+or 8, when a later JPEG header reports a width or height of 0 or 1.  The
+header parser accepts those values and updates out_q, while scale_factor
+stays above 2; a subsequent S_FMT(YUV420) then builds a zero-sized
+rectangle.  The v2 helper guard returns -ERANGE for such a rectangle, but
+s5p_jpeg_s_fmt() ignored the return and left scale_factor > 2.
+
+Reject a zero-sized rectangle with -ERANGE at the top of
+exynos3250_jpeg_try_downscale(), before any context state is modified.
+This is the error returned for an invalid VIDIOC_S_SELECTION rectangle.
+
+In s5p_jpeg_s_fmt(), do not fail the ioctl after it has already updated
+the queue state.  When out_q.w/h is below 2, cap scale_factor at 2,
+which is the limit this block exists to enforce.  Otherwise the helper is
+called with a non-zero rectangle and cannot fail.
+
+Fixes: 3246fdaa0ac2 ("[media] s5p-jpeg: Add support for Exynos3250 SoC")
+Fixes: 5a71671af372 ("[media] s5p-jpeg: Prevent erroneous downscaling for Exynos3250 SoC")
 Cc: stable@vger.kernel.org
-Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
 ---
- drivers/input/touchscreen/atmel_mxt_ts.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+v4:
+ - Correct the commit message: scale_factor starts at 0
+   (EXYNOS3250_DEC_SCALE_FACTOR_8_8 is 0x0), not 8; describe the reachable
+   path through a previous compose ratio and a later degenerate JPEG header
+   (Hyeonjun Hong).
+ - Correct comments in s5p_jpeg_s_fmt() and
+   exynos3250_jpeg_try_downscale() to describe the reachable state and both
+   callers.
+v3:
+ - Also cover the internal call from s5p_jpeg_s_fmt(), which can pass a
+   zero-sized rectangle before the JPEG header is parsed (Andrzej).
+ - Keep S_FMT successful in that case and cap the scale factor instead
+   of returning -ERANGE after the queue state has already changed.
+v2:
+ - Return -ERANGE instead of -EINVAL (Andrzej).
+---
+---
+ .../platform/samsung/s5p-jpeg/jpeg-core.c     | 29 +++++++++++++++++--
+ 1 file changed, 26 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/input/touchscreen/atmel_mxt_ts.c b/drivers/input/touchscreen/atmel_mxt_ts.c
-index 35b7eaf12ae8..47b9c5c11f25 100644
---- a/drivers/input/touchscreen/atmel_mxt_ts.c
-+++ b/drivers/input/touchscreen/atmel_mxt_ts.c
-@@ -2706,6 +2706,13 @@ static void mxt_debug_init(struct mxt_data *data)
+diff --git a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
+index 7670cc7..0c3e3e4 100644
+--- a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
++++ b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
+@@ -1657,9 +1657,23 @@ static int s5p_jpeg_s_fmt(struct s5p_jpeg_ctx *ct, struct v4l2_format *f)
+ 	    ct->jpeg->variant->hw3250_compat &&
+ 	    pix->pixelformat == V4L2_PIX_FMT_YUV420 &&
+ 	    ct->scale_factor > 2) {
+-		scale_rect.width = ct->out_q.w / 2;
+-		scale_rect.height = ct->out_q.h / 2;
+-		exynos3250_jpeg_try_downscale(ct, &scale_rect);
++		if (ct->out_q.w < 2 || ct->out_q.h < 2) {
++			/*
++			 * out_q is too small to derive a compose rectangle from.
++			 * A previously configured compose ratio can leave
++			 * scale_factor at 4 or 8 when a later JPEG header
++			 * reports a width or height of 0 or 1.  Cap the ratio
++			 * instead of handing the downscale helper a zero-sized
++			 * rectangle.
++			 */
++			ct->scale_factor = 2;
++		} else {
++			scale_rect.width = ct->out_q.w / 2;
++			scale_rect.height = ct->out_q.h / 2;
++			/* Cannot fail: both dimensions are at least 1. */
++			WARN_ON_ONCE(exynos3250_jpeg_try_downscale(ct,
++								   &scale_rect));
++		}
+ 	}
  
- 	dbg->t37_address = object->start_address;
+ 	return 0;
+@@ -1703,6 +1717,15 @@ static int exynos3250_jpeg_try_downscale(struct s5p_jpeg_ctx *ctx,
+ {
+ 	int w_ratio, h_ratio, scale_factor, cur_ratio, i;
  
-+	if (!info->matrix_ysize || data->ysize > info->matrix_ysize ||
-+	    (info->family_id == MXT_FAMILY_1386 &&
-+	     info->matrix_ysize % MXT1386_COLUMNS)) {
-+		dev_err(&data->client->dev, "Invalid matrix size\n");
-+		goto error;
-+	}
++	/*
++	 * r comes from userspace via VIDIOC_S_SELECTION or is an internally
++	 * derived rectangle from s5p_jpeg_s_fmt().  Reject a zero-sized
++	 * rectangle before dividing by it and before touching any context
++	 * state.
++	 */
++	if (!r->width || !r->height)
++		return -ERANGE;
 +
- 	/* Calculate size of data and allocate buffer */
- 	dbg->t37_nodes = data->xsize * data->ysize;
+ 	w_ratio = ctx->out_q.w / r->width;
+ 	h_ratio = ctx->out_q.h / r->height;
  
 -- 
-2.50.1
+2.53.0
 
