@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.10
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.132
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798048932;
-	b=YVXJ1MBIZQzzS6QifYx8i7doWTD4719EtBklM8QVFi2saLUVxmpjQjEY2OEQBESYP1ow
-	 L2UnwIi9yeCRGXy009wPzn/dsg2DvZNtFX4+8xBIGiyqQz5m0UoHPHxO+YpD/ru3c2u27
-	 6f95XNmkx64+PqxCQaTBpZfUkzjDZP1t2LCLepzyoyuGrXv2rS95zmgH9vacNWOgckDUX
-	 ww5UQf1yBU/bWjrbx+pL7WXGgSByYg3x0AYRbXAAgPazSwqM/q4Gl1MCMwEfavWqy0qdy
-	 h5xUEW5DL+xlcRDEUprteu5YFz9iMH722Pm25WswEjC8Jn9pWndBbmVKJIJS4XeN4Ew==
+	t=1798049373;
+	b=5kAvzEHyrkb0rMLyNzkOC35IpFRcoObWS092TXwVjqU9NvrYfn9vS5GQcgTpkwzyn8KE
+	 G9v/OYBb6CmKtVJVhSZc38DXspNCKDH6bkiGpr0ZDSE4WgrM9mGuTlazgKK0FEPPTIFPA
+	 CnrOM6YMDZDsh+6j7+4WSoCqaPsF1Gy6KZjAyrdAAWV8jpy1WlVmQ6PiYCMVnkvix4xzU
+	 1sz0faSGd/3KTcElTbuB8Yl5SRxLY7QYzYSAMtTA/VNlzWnW6zBJ7CBU3rtLsjh6n9COv
+	 wxhigmP/B7qqIcGLZxDD19ARx+K2ZBt4eZQ7okUcAuy/quSc/i9W8Cwg+kWZbu4+NMg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798048932;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=FKSdSAz7MQFo6x/ZYQgl9TH3EmWi9aLwsnkEmR1IvAM=;
-	b=yOds4aFjsJ07lGuGlaBH3VdIurpal0AlziGP2gGfMtz+ZbfpcYgAg7YdWS5t+tXPPHDi
-	 4FNm9+hdNIuU/uT1tnlVIkdbyrgBvoLNplNb66hejSTbM4Q4QK4v0J+mY6zMvNg76PJV0
-	 IidpngY4UBcwlxKeq3//xod87dmM4QXG4B10qjtsTjNjD0DE29wPVufV+TBvfo2sygJhy
-	 7YsHNkv588yGOGN5pclro4j2XDVmKQxbeI1uGZ74FndwZrZP+Q6LfL2ZkJmHrYXFo8JPQ
-	 fT1pPT62iER8/j5065+cEwxsmOfxbiMokde9Mgtb3XEajLCtM8jvzLFdAdUGBzG3gCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798049373;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=OEaQCQn+b9vQbdCi20qjY2vakDlH0TABimStwbhYcXQ=;
+	b=3kK/j5G3Bmq2kKlIECfQMOct2PMXOSFmf5x4DcWmBBjARivUgt2+8bmvtfzzH0C1/iOm
+	 5bCbti8MdHbig5r7joevMG7pIsvpPAzqDkfT+F3xmVNbDmyLdv4sT7f9j4Fu+wBaDLUvI
+	 sGltTW/uLJjC2UoSsuHzTYSpAHmLtczEHq3Qx4AVFOKuS6zMG4Dgy3uKnMXr83du/q8sf
+	 5XvjrxdTCLVEpFw5JIaYn3AsaciSVIY74HKTraV1qzu7X2l5nzpQFcNkIvk+XI+uVi92f
+	 zMVoChnR/ta1xRckhvsEjoKm73nIhGJb0UdtuF2t1huIE9hf/CvXGl71Yey69sRkiUQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=MxCtTdh0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.10
-Received: from sender5-op-o10.zoho.com (sender5-op-o10.zoho.com [165.173.182.10])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aKx0x1Ve;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.132
+Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCB9606A31A;
-	Wed, 23 Dec 2026 18:02:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FCB9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15A73606A336
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 18:09:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15A73606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=MxCtTdh0
-ARC-Seal: i=1; a=rsa-sha256; t=1798048916; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=ATnAld+HRSh9wzBQfdupAPJUTdcp2G+5P6Tbg5Tj5qkPk5ykZr+5ZDlSXk6UEYiOEkjBv7ewe0sByTmOMfAKX6teU2T/wlcX0VSPrLw+9ewF20DmjqDC6JofWg0xT2qh8jYk4MARU0rLfT2EjlYLomo0BR1Pm0Kr/ccooEfJbo0=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798048916; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=FKSdSAz7MQFo6x/ZYQgl9TH3EmWi9aLwsnkEmR1IvAM=; 
-	b=ZaTcuAJ9QojPPAxektdfArjcIz7U+OQ9mHUl3ZQEuYtNpOmN/hRXoWRT8smH3U6d7hjm9XRzQF3ypjgru3pDCcH0j1oK7wSi4cygZCGXUulfN0zxLdtpDOcuY5fViMsSzkUFNuj9VovnBuohU+kWtZllBoiXEx1KpS0EGW7di3Q=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
-	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=MxCtTdh0k6aIIfvmb3RTo1VczKKAvE2XON9USr0LaW2Q8KG0T1Ehw3kDTcJojpfW8xEYcVTggEVPrHui6htA9dt3PxtOSMKIS0i7o36XEmXNEiEDThZRuuxTwW8qolj8Jx4Qwv+39ZkYe4+5FWrkRm+17F6/Z5sjM8JcvYc5rtM=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=FKSdSAz7MQFo6x/ZYQgl9TH3EmWi9aLwsnkEmR1IvAM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798048914802498.4182032649571;
-	Wed, 23 Dec 2026 10:01:54 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-Date: Wed, 23 Dec 2026 19:01:30 +0100
-Subject: [PATCH] nvmem: core: allow reads and writes beyond the device size
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aKx0x1Ve
+Received: by mail-yx2-f4.google.com with SMTP id 00721157ae682-8b921092397so1428797b3.0
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 10:09:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798049372; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BSsihQaIqdE+ZNB/Cv3goZm6cpFMqbrDiETLusaivaN651M1IOSM0BE6HZwLqytJ+5
+         DYUTJQsj2jE1iHd2t6CrhhKL6HyRYLPNSk+gRjvxJjU5X4redQv2JeLLFbYtUfHVowg8
+         GTGpdxkfW6OgWpOWo5vF1ICWbfa0QGXH+C04QwtXDmGjEtd5cIQlCE9xPbno0v5oWJSw
+         EoCXKP4OCUPh0igdyZQ9IINNKCO05EuDy5vQenf6mVhMsn/+fB6k4yKXCi74wJfWerLD
+         TxmryxnIdbV2Ru0NwwdoFVyUgiuV3eo7ub4wb08sX/h5zcwfB7wzXneL3sPxacwAUKd/
+         PX9A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=OEaQCQn+b9vQbdCi20qjY2vakDlH0TABimStwbhYcXQ=;
+        fh=3e3vayxQZ8vTklcA+I7hGtrS+HFslAyqNm0JDit1ix4=;
+        b=V83DM8uMzP1/TkHGNjST99NLmlPmUBt1hTmTZPETi46ntXWSFnR+KHakvB/k0DZcFB
+         SpPTeKuMOfWkkasXFgZwtv/0fsHVa7fhPbRP5JLQEvxubK6PC3AxXRuFM7cutGq0G9vq
+         rPN5Ilx9c/UJtl+KkAGlRDwD7Zxombl4EGWxKfszpBP5VqMwribo9/vsSAZvZ/3S/toX
+         ncZQmA2jD9RWE5bxdliyt3NlzfY0w7DoYBzsKf7prNiIzioDQrNbFuMEhYw65gS3hrDP
+         lSrMaMF1cCHke2RzexYeFpjJ/d3Rq+BHQ8yTLLSe7tcHnt3+QwFxDgKl/FTKZLvfhzF9
+         xbRA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798049372; x=1798654172; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OEaQCQn+b9vQbdCi20qjY2vakDlH0TABimStwbhYcXQ=;
+        b=aKx0x1Vet52ib3Fig1g5CXHMHf0uaCiwf/ljIe4TTIVivtFqAWJejx/sgc5pMT7YZO
+         GYDPOpfdvDk/NfC5IDB3eU758JevLi9xd64biH1viV3dWhK9x1BTzrGiANPIlqwff0vX
+         Ara4TW3gXs+cwysZOm5OuCtZrsdjeksldvpsCgSQpo8hYKoDYuZa5n4kLUfUDU1VrcHP
+         9iK2+AgQZDEf5Lr66t46uksecVK0eLA7fhbMYqLHVWsguZGouNnLrKXQjrtP2w/Yg5nu
+         4BrQ3UfOS3UYd0WbTI78au9WYYJUpP3Nc5BGAuPCB5XcO8tS2gQ/4utghjo+PSq9lLeb
+         VX7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798049372; x=1798654172;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OEaQCQn+b9vQbdCi20qjY2vakDlH0TABimStwbhYcXQ=;
+        b=NutUlGpbaoPPNh6B0XPPCzacVarJO+DNfOtf7nIccuCEk0p5QDNOhWbf7vwuDvScDp
+         7ADDQXiglsepilNAcDbrQZaSiRDxjxI0hNrM9ihjgQ6kYEg73kZuLaHR65d789JpGMkL
+         TywCNjxh+gt0viOMqtJNVfH3kaS0LKOrlGL5a1L8ReAcg+YRgcIqDgkKRRKZcazdUJey
+         czcfdJ6bxGF1ktxD0ZflsbGPgYcgP992qNt9t0n5mVvXJs7ctpZ4T3RW6TyRWrfm58VS
+         g/l9fPax3jv0e+Z/WmcueUcX6AJqmYbjeRnS2w57musVzjHoy28IC1Z5+hPK2O+9R9LY
+         dtPQ==
+X-Forwarded-Encrypted: i=1; AL+hErG4WvspqY8wA9x+OwvlysEOkCm6DaumIn/N/DPOdRmo3EU0E34an27TnVsaNhRIGq4EmRhWxXs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZVnco8pGCI499Rq4Pc72W8n1JkmG2PCj4afpxUxkhR1Csfc71
+	fEZ4uerazGTXZl2/pSKy6kF4n//Az9AkzmXMFuJo5qhPq35lrTNiDFCo5zhAnBadcXhrtmEyxGs
+	LEeXzY8XmPhP84Pr9qJh5l/K4D74LlO8=
+X-Gm-Gg: AZFdTZc8BZD/6x0+NRv68nxmwQBU2UXBPwskmHIa2xml29cTIAxqs9L2Q7LPfMbZntR
+	aWPpdBDPgF8mre/1SZxFEUGOeIJY+pgFvvbiaBL7mpFtXnBtmXOwO0L6l/Mb6nGkxKAl4/OgMvu
+	WjULhSAC/40z/mqf3V+arV1ouOye2n79Oiqhec0Hk2S2VuFs+i82j6X8cuTWK0zYpFuugb7zeQy
+	I1c9MsC6I/gd7qBuFmlwSR0YRPw0MGjw8gSMb7pO4BcJGtVTiLA/2IJ0HCOznO6d9L1xV6YDMbM
+	jlFHaqfBFjQLL+mQDeDpsfqbon21lLaYt8uON/R/5iThNy+n9qWNCF1x0nIaO/kr0nqzz3NEzeV
+	4teqXFdwqHsk+Tux0Lbh4sKbNQdEIZ+bGD57ZkzpWMKBae7rbbvVwX5W2a31VV601qAscFGXyzK
+	1ULzYe/w==
+X-Received: by 2002:a05:690c:4cab:b0:8b8:ff78:a8cb with SMTP id
+ 00721157ae682-8b919388764mr17347587b3.80.1798049371965; Wed, 23 Dec 2026
+ 10:09:31 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,65 +105,62 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-nvmem-size-revert-v1-1-09925cb1cbdd@collabora.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NQQ6CMBBFr0Jm7SS0CkSuYlhAHXRMWrRTCJFwd
- 0fr8iXvv7+BUGQSaIsNIi0sPAUFcyjA3ftwI+SrMtjS1sbaI4bFk0fhN6H6FBNaZ5pTWVdVcx5
- Bd89II6+/5qXLLPPwIJe+ob8R6TXrWcoaDL0Qusl7Tm0RaNVqPjTQ7fsH1tk/LKYAAAA=
-X-Change-ID: 20261223-nvmem-size-revert-2c174065579f
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Sanman Pradhan <psanman@juniper.net>
-Cc: Chia-I Wu <olvaffe@gmail.com>, venkat.yadlapati@yahoo.com, 
- linux-kernel@vger.kernel.org, kernel@collabora.com, stable@vger.kernel.org, 
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-X-Mailer: b4 0.15.2
+References: <20261219081937.720847-1-l1za0.sec@gmail.com> <ayr5VmdfX23zpobN@kernel.org>
+ <CAAwbnpfy7H6x0ZSpE6bGr3-fD6KWk+Z5BxiwYSLu4ZmHqzR73A@mail.gmail.com>
+ <ayvxZYWqiM_gV4GK@kernel.org> <ayvxpTCxC6f7Onhx@kernel.org>
+ <ayvyR6vufmwkMiyb@kernel.org> <CAAwbnpcb5ziEZ1p4ae2wKX_+qxBi=td-sB4xjO-gAWa_1t2SvA@mail.gmail.com>
+ <aywKwRC94oKFdpMU@kernel.org>
+In-Reply-To: <aywKwRC94oKFdpMU@kernel.org>
+From: Li Zao <l1za0.sec@gmail.com>
+Date: Wed, 23 Dec 2026 10:09:20 -0800
+X-Gm-Features: Aa3M54p4nW1fuPy7lkCh-Q55KJD3aGqDnXlDCXaY85NxlYPqMyAok70IEEHuRPk
+Message-ID: <CAAwbnpcaajhtFMADxt3DA6tFHbm0pz=P=01GWVSFYzrUsEC9fQ@mail.gmail.com>
+Subject: Re: [PATCH] tpm: nuvoton: balance IRQ disable after a raced interrupt
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: peterhuewe@gmx.de, jgg@ziepe.ca, ae878000@gmail.com, mhun512@gmail.com, 
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-This reverts Commit ae35ac13e1a5 ("nvmem: core: reject reads
-and writes beyond the device size")
+Thanks a lot. Going through it by hand really made it click for me.
+I'll get our team to be more careful with LLMs.
 
-The device size is not equivalent to the size of the device's
-address space. A 128 byte ROM with the 8th bit of the address
-bus always needing to be high is still a 128 byte ROM, even
-if it has 256 bytes of address space.
+Yihe
 
-By specifying that nvmem devices aren't allowed to have holes at the
-start of their address space, drivers such as mtk-mfg-pmdomain.c are
-broken.
-
-The size member is there for sysfs to specify an EEPROM's actual size,
-not to give the kernel an excuse for misguided attempts at memory safety
-fixes.
-
-Revert the change.
-
-Fixes: ae35ac13e1a5 ("nvmem: core: reject reads and writes beyond the device size")
-Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
----
- drivers/nvmem/core.c | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index 0da4c509ad40..26dc59545e76 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -93,9 +93,6 @@ static int nvmem_access_locked(struct nvmem_device *nvmem,
- 	const struct nvmem_keepout *keepoutend;
- 	int rc;
- 
--	if (offset > nvmem->size || bytes > nvmem->size - offset)
--		return -ERANGE;
--
- 	if (!nvmem->nkeepout)
- 		return nvmem_access_chunk(nvmem, ops, offset, val, bytes, write);
- 
-
----
-base-commit: da58f0caf497f17db1ef075a89cf22f6f66499dd
-change-id: 20261223-nvmem-size-revert-2c174065579f
-
-Best regards,
---  
-Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-
+On Wed, Dec 23, 2026 at 9:54=E2=80=AFAM Jarkko Sakkinen <jarkko@kernel.org>=
+ wrote:
+>
+> On Wed, Dec 23, 2026 at 08:56:16AM -0800, Li Zao wrote:
+> > Hi Jarkko,
+> >
+> > Got it, sorry about that.
+> >
+> > I checked your table against myself the code and it is right.
+> > The last enable_irq() is from the next wait. It only gets the depth dow=
+n
+> > to 1, so the IRQ is still off. That wait times out, disable_irq() puts
+> > it back to 2, and it just stays stuck like that.
+> >
+> > With the patch we undo the extra disable right away, so depth is back
+> > to 1 before the next wait and enable_irq() really turns the IRQ on.
+> > disable_irq() already waits for the handler to finish, so it's safe to
+> > check intrs after it. I think the patch is correct.
+> >
+> > Sorry again and thanks a lot for looking into this, we learned a lot fr=
+om it.
+> >
+> > Yihe
+>
+> Thank you for the contribution :-) I keep a brickwall what I
+> can cope and what I don't. I'd like to also believe that in
+> the end of the day, some deamnds also make you by yourself
+> appreciate your own work.
+>
+> We're all learning how this LLM works  for the industry.
+> And this is how it the "define" part is executed (i.e.
+> necessary friction).
+>
+> Nothing personal.
+>
+> Br, Jarkko
