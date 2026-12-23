@@ -1,71 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798007479;
-	b=zLADxyV0+Azdi/rWa+DkocK1pkmgZMJrS++vUOTXoyf27AmQo2YCCija8Qfq6ZLjswcj
-	 7Iy6GqXRau73zKHwTMiKAgKgDP2ovNCP0SosznrkR0yHLNiam6hq0oHdkBYKHcVjzaiky
-	 PCjOTO0XbfC2wb+pH2hmKJLyV2XL2UHqF4PVEY4o6LSb3xNcW+0PVIKWdf011Z76AZhmf
-	 +cJXPtCqn0CxU1kKIqwmyg2JdrJIaMZxkO+7k0iPOoI1gHQdzS8f9CpeYuWkBbrVNnAa+
-	 r0SbZO7vjqRj2CHOTc2by3a9loGWMFw+zmKi0t5tj4XOhuqj3eNyDrYI8RYfYfhDNrA==
+	t=1798007658;
+	b=qwDSJ2jbSDt5tPBeC7cnKKqA39kpnGkgVMSmTcEruPSII62ZnUdKGJD8lGCPPGc3Zuuo
+	 b2WjUal/NmVbmjCxn3NdcC3B+5pgiIcvo/Q/HkzwawvJdaR04l6F0bBC0tHOOY1nPI7Nh
+	 XTmiQXvvYfbQ0z4MY14CvMFlAoKsmw1JlxjleYE4/lDJXvU486ykJNZ66oyfPU5n4LFf5
+	 iAjBte5c+ZuFUHGbzvE5Xj9uu6oHPaHRtyuNIzrsooCHAf7V1C2JW7wSw7thOgrBVE8Yi
+	 oDjMRK8XeUw1Wdaz400qfZYIan01x/W1ZTLtfGGRu3m/YqX9iAz/FDjXXu2Ejaq1QFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798007479;
-	h=DMARC-Filter:X-UUID:X-CID-CACHE:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=lZGAbHrrImH0J96kEDx41HklUeEej2XGZ51E1ClZ2So=;
-	b=UQpRlMfBWrXCxKAR7zMR4SZsYm3GasmhmUmqlmzC4JChyviN0MkVHnGr8fJ9OEMarEzQ
-	 enyvdTPZwZIM7MXGyS3byiYD6RLxja1rLktUjl0rhYvjMrMjjQocWTGbEIohqHspgvENF
-	 4hJXLvV/5H9HHvaBAelnjYgA5W3vZOavdEvIM7iwZw++GIdQZRy2j3hgdp7WnostiPSFS
-	 YNXdOiqsXh/WQNynaqfOAJarmvx1sb66fssBAjfBItg0egEKZnCXLGXpsHlPMPs++WsXW
-	 WEZaSIN/BQkBrbPPTf6B5J7Jz4ECdWPJdIhS9rDurPmSzD7x2v1vq7kTts3Vc0tj/xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798007658;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Ve3O4FDY02Rs5zBskFecgFPcaYG9WF90fMMLTNLeYr4=;
+	b=qJuU1N0I6ODe1hYnLwajH9YAoFq84lsOtz5VTy57GPmccrQ96wsm2KGJSQUGUWGo5cdc
+	 8m7rp6Gv0IAQop1x90I8SeQAgrOlvCWjcRCM7/2mVQLTWKKyQUDQuQbjsTfuCHEMvRblo
+	 ttG89LADLbmKXpEreyRLhrADA2wMA/GeKPmGe7/fH1DhCg4ZRK2rjz2eMLmW9VaquYelo
+	 COOHrY1fAyvVJ9rKwAd4Fy3XMMTHEf5GQDUKFfZzOSIncIVf3S0CMjMEw6s0Rc1qdKA2/
+	 vFOPW00FcfdwxloGGibHsST7/dtjczV5/fDcRjmsy6HwI4PFGtwDyfP+vbg4Ano5rpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=o5w57fjL;
+	arc=none smtp.remote-ip=115.124.30.118
+Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D199C606A68E;
-	Wed, 23 Dec 2026 06:31:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D199C606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 70d89eccfe9a11f19a56ed5b684f684d-20261223
-X-CID-CACHE: Type:Local,Time:202612231421+08,HitQuantity:1
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:f1a4cf36-62c8-4502-b5f0-d2ef8aa549b3,IP:0,U
-	RL:0,TC:0,Content:0,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-25
-X-CID-META: VersionHash:7db8b62,CLOUDID:47fd75c6dbc380123be87ff233c7b816,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
-	M:2,IP:nil,URL:1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0
-	,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 70d89eccfe9a11f19a56ed5b684f684d-20261223
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1929873094; Wed, 23 Dec 2026 14:31:09 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	liubaolin@kylinos.cn,
-	zhongling0719@126.com,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/5] ntfs: read initialized_size under size_lock in the iomap paths
-Date: Wed, 23 Dec 2026 14:31:00 +0800
-Message-Id: <20261223063104.1954641-2-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261223063104.1954641-1-zenghongling@kylinos.cn>
-References: <20261223063104.1954641-1-zenghongling@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22410606A31A;
+	Wed, 23 Dec 2026 06:34:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22410606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=o5w57fjL
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798007647; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=Ve3O4FDY02Rs5zBskFecgFPcaYG9WF90fMMLTNLeYr4=;
+	b=o5w57fjLrhPiERxXRdtbRHkgUhSsgjFiCR4U3xgtpfcYSXEGVAO3NsRfSInXR4ciWS2xrECdGl6Gij3z3aofzstR3dWqgN9ZD+5WWiuxH4NwIFeklD0TU020Via7fWe/oHhG2I+SJrJGIxpMbjYcIV8OPeKrzrbgXlA9WKlV7lQ=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R251e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033032031034;MF=yaoyuan@linux.alibaba.com;NM=1;PH=DS;RN=5;SR=0;TI=SMTPD_---0XIE7oZA_1798007646;
+Received: from localhost(mailfrom:yaoyuan@linux.alibaba.com fp:SMTPD_---0XIE7oZA_1798007646 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 23 Dec 2026 14:34:07 +0800
+Date: Wed, 23 Dec 2026 14:34:06 +0800
+From: Yao Yuan <yaoyuan@linux.alibaba.com>
+To: me@maltehorst.com
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com, 
+	regressions@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [REGRESSION] 7.3.8: JYT_NDT TrackPoint fails after s2idle resume
+ on ThinkPad T14 Gen 5 AMD
+Message-ID: <zroy6l2w6vhdpxtk3bgnhylr5gk5npd33svifbqecvbac6rug6@o7wdt7il6lg2>
+References: <c5c356b9-456b-40cb-8103-33cef0b31d31@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,267 +60,119 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c5c356b9-456b-40cb-8103-33cef0b31d31@gmail.com>
 
-The iomap read paths read ni->initialized_size without size_lock.
-ntfs_read_iomap_begin_non_resident() reads it twice in the length
-adjustment condition and once more in round_up(), so a concurrent
-update in between lets the condition pass with one value while the
-length is computed from another, which can yield a length matching
-neither boundary.
+On Sat, Dec 19, 2026 at 03:23:34PM +0800, Malte Horst wrote:
+> Hi,
+>
+> Since upgrading from Linux 7.3.7 to 7.3.8, the TrackPoint and its three
+> physical buttons intermittently stop working after resuming from suspend.
+>
+> System information:
+> - Lenovo ThinkPad T14 Gen 5 AMD (BIOS R2LET43W (1.24 ))
+> - openSUSE Tumbleweed
+> - Last known good: 7.3.7-1-default
+> - First known bad: 7.3.8-1-default
+> - Suspend mode: s2idle
+> - serio1 firmware_id: PNP: LEN0329 PNP0f13
+>
+> The TrackPoint identification changed between these kernel versions.
+>
+> On 7.3.7:
+>
+>     psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
+>     input: PS/2 Logitech Mouse
+>
+> On 7.3.8:
+>
+>     psmouse serio1: trackpoint: JYT_NDT TrackPoint firmware: 0xa1, buttons:
+> 3/3
+>     input: TPPS/2 JYT_NDT TrackPoint
+>
+> After an affected resume, the kernel repeatedly reports:
+>
+>     psmouse serio1: TrackPoint at isa0060/serio1/input0 lost
+> synchronization, throwing 2 bytes away.
+>     psmouse serio1: resync failed, issuing reconnect request
+>
+> Unbinding and rebinding the device restores full functionality:
+>
+>     echo serio1 > /sys/bus/serio/drivers/psmouse/unbind
+>     sleep 1
+>     echo serio1 > /sys/bus/serio/drivers/psmouse/bind
+>
+> My journal contains 10+ suspend/resume cycles on 7.3.7 without
+> synchronization errors and multiple failures exclusively on 7.3.8.
+>
+> I suspect commit ce8010f11f3ea ("Input: trackpoint - add new TP JYT_NDT
+> device variant id 7"), as the regression coincides with the change in device
+> identification. However, I have not tested reverting this commit.
+>
+> I currently use a systemd service to rebind the device after resume as a
+> workaround.
 
-Read initialized_size once under size_lock in the resident clamp,
-the non-resident unwritten mapping, the length adjustment,
-ntfs_iomap_put_folio_non_resident() and the bio completion path
-ntfs_iomap_read_end_io(), so each decision is made on one value.
-In ntfs_read_iomap_begin_non_resident() the unwritten mapping
-decision and the length adjustment share that snapshot, so the type
-and the length of a mapped extent cannot be decided against different
-initialized_size boundaries.
+Hi,
 
-The buffered write and direct I/O paths read initialized_size
-unlocked too, when deciding whether the head or the tail of a newly
-allocated cluster has to be zeroed first. The mmap write fault path
-can extend initialized_size while holding neither the inode lock nor
-the MFT record lock, so snapshot the field under size_lock there as
-well.
+So it keep stop working until you rebind it again after s2idle ?
 
-The bio completion reads the field once per bio rather than once per
-folio, and the direct I/O and simple write paths take a fresh snapshot for
-the tail-cluster decision, which follows a blocking zeroing: a write fault
-can initialize further while that I/O is in flight, and reusing the earlier
-snapshot would then skip the zeroing of newly initialized data.
+>
+> I'm happy to provide additional logs or perform targeted tests.
+>
+> #regzbot introduced: v7.3.7..v7.3.8
+>
+> Best regards,
+> Malte
 
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Fixes: 8b4064e6146e ("ntfs: zero out stale data in straddle block beyond initialized_size")
-Reported-by: Hyunchul Lee <hyc.lee@gmail.com>
-Link: https://lore.kernel.org/r/awfxvg7w_i49JxBv@hyunchul-PC02
-Cc: stable@vger.kernel.org
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
----
- fs/ntfs/aops.c  | 13 +++++--
- fs/ntfs/iomap.c | 91 ++++++++++++++++++++++++++++++++++++-------------
- 2 files changed, 77 insertions(+), 27 deletions(-)
+> Dez 10 18:20:53 particle-8713-a3e3 kernel: Linux version 7.3.7-1-default (geeko@buildhost) (gcc (SUSE Linux) 16.2.1 20261106, GNU ld (GNU Binutils; openSUSE Tumbleweed) 2.47.0.20260921-3) #1 SMP PREEMPT_DYNAMIC Mon Nov 30 20:02:53 UTC 2026 (507a45c)
+> Dez 10 18:20:53 particle-8713-a3e3 kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
+> Dez 10 18:20:54 particle-8713-a3e3 kernel: input: PS/2 Logitech Mouse as /devices/platform/i8042/serio1/input/input2
+> Dez 10 18:37:25 thinkpad kernel: PM: suspend entry (s2idle)
+> Dez 10 18:57:21 thinkpad kernel: PM: suspend exit
+> Dez 10 18:57:22 thinkpad kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
+> Dez 10 19:15:55 thinkpad kernel: PM: suspend entry (s2idle)
+> Dez 10 19:44:09 thinkpad kernel: PM: suspend exit
+> Dez 10 19:44:10 thinkpad kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
+> Dez 10 20:03:52 thinkpad kernel: PM: suspend entry (s2idle)
+> Dez 10 20:05:50 thinkpad kernel: PM: suspend exit
+> Dez 10 20:05:51 thinkpad kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
+> Dez 10 20:09:36 thinkpad kernel: PM: suspend entry (s2idle)
+> Dez 11 19:13:37 thinkpad kernel: PM: suspend exit
+> Dez 11 19:13:37 thinkpad kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
+> Dez 11 19:13:37 thinkpad kernel: PM: suspend entry (s2idle)
+> Dez 11 19:13:43 thinkpad kernel: PM: suspend exit
+> Dez 11 19:13:43 thinkpad kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
 
-diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
-index d0d1a8402bc4..1180b5d2a3e4 100644
---- a/fs/ntfs/aops.c
-+++ b/fs/ntfs/aops.c
-@@ -20,14 +20,21 @@ static void ntfs_iomap_read_end_io(struct bio *bio)
- {
- 	int error = blk_status_to_errno(bio->bi_status);
- 	struct folio_iter iter;
-+	struct ntfs_inode *ni = NULL;
-+	unsigned long flags;
-+	s64 init_size = 0;
- 
- 	bio_for_each_folio_all(iter, bio) {
- 		struct folio *folio = iter.folio;
--		struct ntfs_inode *ni = NTFS_I(folio->mapping->host);
--		s64 init_size;
- 		loff_t pos = folio_pos(folio);
- 
--		init_size = ni->initialized_size;
-+		/* One bio carries one inode's folios, and they stay locked. */
-+		if (ni != NTFS_I(folio->mapping->host)) {
-+			ni = NTFS_I(folio->mapping->host);
-+			read_lock_irqsave(&ni->size_lock, flags);
-+			init_size = ni->initialized_size;
-+			read_unlock_irqrestore(&ni->size_lock, flags);
-+		}
- 		if (pos + iter.offset < init_size &&
- 		    pos + iter.offset + iter.length > init_size)
- 			folio_zero_segment(folio, offset_in_folio(folio, init_size),
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index 616a40a7925a..3b89f0ba87f9 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -17,11 +17,14 @@ static void ntfs_iomap_put_folio_non_resident(struct inode *inode, loff_t pos,
- {
- 	struct ntfs_inode *ni = NTFS_I(inode);
- 	unsigned long sector_size = 1UL << inode->i_blkbits;
-+	unsigned long flags;
- 	loff_t start_down, end_up, init;
- 
- 	start_down = round_down(pos, sector_size);
- 	end_up = (pos + len - 1) | (sector_size - 1);
-+	read_lock_irqsave(&ni->size_lock, flags);
- 	init = ni->initialized_size;
-+	read_unlock_irqrestore(&ni->size_lock, flags);
- 
- 	if (init >= start_down && init <= end_up) {
- 		if (init < pos) {
-@@ -88,6 +91,7 @@ static int ntfs_read_iomap_begin_resident(struct inode *inode, loff_t offset, lo
- 	loff_t i_size;
- 	u32 attr_len;
- 	int err = 0;
-+	unsigned long irqflags;
- 	char *kattr;
- 
- 	base_ni = ntfs_base_inode(ni);
-@@ -106,8 +110,10 @@ static int ntfs_read_iomap_begin_resident(struct inode *inode, loff_t offset, lo
- 		goto out;
- 
- 	attr_len = le32_to_cpu(ctx->attr->data.resident.value_length);
-+	read_lock_irqsave(&ni->size_lock, irqflags);
- 	if (unlikely(attr_len > ni->initialized_size))
- 		attr_len = ni->initialized_size;
-+	read_unlock_irqrestore(&ni->size_lock, irqflags);
- 	i_size = i_size_read(inode);
- 
- 	if (unlikely(attr_len > i_size)) {
-@@ -200,6 +206,8 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
- 	struct ntfs_volume *vol = ni->vol;
- 	loff_t vcn_ofs;
- 	loff_t rl_length;
-+	loff_t initialized_size = 0;
-+	unsigned long irqflags;
- 
- 	vcn = ntfs_bytes_to_cluster(vol, offset);
- 	vcn_ofs = ntfs_bytes_to_cluster_off(vol, offset);
-@@ -231,7 +239,10 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
- 			iomap->type = IOMAP_HOLE;
- 		iomap->addr = IOMAP_NULL_ADDR;
- 	} else {
--		if (need_unwritten && offset >= ni->initialized_size)
-+		read_lock_irqsave(&ni->size_lock, irqflags);
-+		initialized_size = ni->initialized_size;
-+		read_unlock_irqrestore(&ni->size_lock, irqflags);
-+		if (need_unwritten && offset >= initialized_size)
- 			iomap->type = IOMAP_UNWRITTEN;
- 		else
- 			iomap->type = IOMAP_MAPPED;
-@@ -261,9 +272,9 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
- 
- 	if (!(flags & IOMAP_ZERO) &&
- 			iomap->type == IOMAP_MAPPED &&
--			iomap->offset < ni->initialized_size &&
--			iomap->offset + iomap->length > ni->initialized_size) {
--		iomap->length = round_up(ni->initialized_size, 1 << inode->i_blkbits) -
-+			iomap->offset < initialized_size &&
-+			iomap->offset + iomap->length > initialized_size) {
-+		iomap->length = round_up(initialized_size, 1 << inode->i_blkbits) -
- 			iomap->offset;
- 	}
- 	iomap->flags |= IOMAP_F_MERGED;
-@@ -388,6 +399,7 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
- 	struct runlist_element *rl, *rlc;
- 	bool is_retry = false;
- 	int err = 0, map_err = 0;
-+	unsigned long flags;
- 	s64 vcn, lcn;
- 	s64 max_clu_count =
- 		ntfs_bytes_to_cluster(vol, round_up(length, vol->cluster_size));
-@@ -516,9 +528,18 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
- 		iomap->flags = IOMAP_F_NEW;
- 		if (lcn <= LCN_HOLE) {
- 			loff_t end = offset + length;
-+			loff_t initialized_size;
-+			bool zero_head = vcn_ofs != 0;
-+
-+			if (!zero_head && vol->cluster_size > iomap->length) {
-+				read_lock_irqsave(&ni->size_lock, flags);
-+				initialized_size = ni->initialized_size;
-+				read_unlock_irqrestore(&ni->size_lock,
-+						       flags);
-+				zero_head = end < initialized_size;
-+			}
- 
--			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
--					end < ni->initialized_size)) {
-+			if (zero_head) {
- 				loff_t z_start, z_end;
- 
- 				z_start = vcn << vol->cluster_size_bits;
-@@ -531,18 +552,24 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
- 			}
- 			if ((!err || err == -EPERM) &&
- 			    max_clu_count > 1 &&
--			    (iomap->length & vol->cluster_size_mask &&
--			     end < ni->initialized_size)) {
-+			    (iomap->length & vol->cluster_size_mask)) {
- 				loff_t z_start, z_end;
- 
--				z_start = (vcn + max_clu_count - 1) <<
--					vol->cluster_size_bits;
--				z_end = min_t(loff_t, z_start + vol->cluster_size,
--					      i_size_read(inode));
--				if (z_end > z_start)
--					err = ntfs_zero_range(inode,
--							      z_start,
--							      z_end - z_start);
-+				/* Re-read: the zeroing above blocks on I/O. */
-+				read_lock_irqsave(&ni->size_lock, flags);
-+				initialized_size = ni->initialized_size;
-+				read_unlock_irqrestore(&ni->size_lock, flags);
-+				if (end < initialized_size) {
-+					z_start = (vcn + max_clu_count - 1) <<
-+						vol->cluster_size_bits;
-+					z_end = min_t(loff_t,
-+						      z_start + vol->cluster_size,
-+						      i_size_read(inode));
-+					if (z_end > z_start)
-+						err = ntfs_zero_range(inode,
-+								      z_start,
-+								      z_end - z_start);
-+				}
- 			}
- 
- 			if (err == -EPERM)
-@@ -586,6 +613,7 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 	s64 vcn, start_lcn, lcn_count;
- 	bool balloc = false, update_mp;
- 	int err;
-+	unsigned long irqflags;
- 	s64 max_clu_count =
- 		ntfs_bytes_to_cluster(vol, round_up(length, vol->cluster_size));
- 
-@@ -627,20 +655,35 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 		if (flags & IOMAP_DIRECT ||
- 		    ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE) {
- 			loff_t end = offset + length;
-+			loff_t initialized_size;
-+			bool zero_head = vcn_ofs != 0;
-+
-+			if (!zero_head && vol->cluster_size > iomap->length) {
-+				read_lock_irqsave(&ni->size_lock, irqflags);
-+				initialized_size = ni->initialized_size;
-+				read_unlock_irqrestore(&ni->size_lock,
-+						       irqflags);
-+				zero_head = end < initialized_size;
-+			}
- 
--			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
--					end < ni->initialized_size))
-+			if (zero_head)
- 				err = ntfs_dio_zero_range(inode,
- 							  start_lcn <<
- 							  vol->cluster_size_bits,
- 							  vol->cluster_size);
- 			if (!err && lcn_count > 1 &&
--			    (iomap->length & vol->cluster_size_mask &&
--			     end < ni->initialized_size))
--				err = ntfs_dio_zero_range(inode,
--							  (start_lcn + lcn_count - 1) <<
--							  vol->cluster_size_bits,
--							  vol->cluster_size);
-+			    (iomap->length & vol->cluster_size_mask)) {
-+				/* Re-read: the zeroing above blocks on I/O. */
-+				read_lock_irqsave(&ni->size_lock, irqflags);
-+				initialized_size = ni->initialized_size;
-+				read_unlock_irqrestore(&ni->size_lock,
-+						       irqflags);
-+				if (end < initialized_size)
-+					err = ntfs_dio_zero_range(inode,
-+								  (start_lcn + lcn_count - 1) <<
-+								  vol->cluster_size_bits,
-+								  vol->cluster_size);
-+			}
- 		} else {
- 			if (lcn_count > ni->i_dealloc_clusters)
- 				ni->i_dealloc_clusters = 0;
--- 
-2.25.1
-
+> Dez 14 18:14:30 particle-b5dd-1cd0 kernel: Linux version 7.3.8-1-default (geeko@buildhost) (gcc (SUSE Linux) 16.2.1 20261106, GNU ld (GNU Binutils; openSUSE Tumbleweed) 2.47.0.20260921-3) #1 SMP PREEMPT_DYNAMIC Mon Dec  7 07:50:55 UTC 2026 (896cf5f)
+> Dez 14 18:14:30 particle-b5dd-1cd0 kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
+> Dez 14 18:14:31 particle-b5dd-1cd0 kernel: psmouse serio1: trackpoint: JYT_NDT TrackPoint firmware: 0xa1, buttons: 3/3
+> Dez 14 18:14:31 particle-b5dd-1cd0 kernel: input: TPPS/2 JYT_NDT TrackPoint as /devices/platform/i8042/serio1/input/input2
+> Dez 14 20:11:46 thinkpad kernel: PM: suspend entry (s2idle)
+> Dez 14 20:29:38 thinkpad kernel: PM: suspend exit
+> Dez 14 20:29:39 thinkpad kernel: psmouse serio1: Failed to enable mouse on isa0060/serio1
+> Dez 14 20:44:54 thinkpad kernel: PM: suspend entry (s2idle)
+> Dez 14 21:01:05 thinkpad kernel: PM: suspend exit
+> Dez 14 21:01:25 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:01:27 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:01:31 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:01:33 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:01:34 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:01:34 thinkpad kernel: psmouse serio1: resync failed, issuing reconnect request
+> Dez 14 21:01:36 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:01:39 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:01:43 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:01:43 thinkpad kernel: psmouse serio1: resync failed, issuing reconnect request
+> Dez 14 21:02:22 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:02:22 thinkpad kernel: psmouse serio1: resync failed, issuing reconnect request
+> Dez 14 21:02:25 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:02:26 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:02:26 thinkpad kernel: psmouse serio1: resync failed, issuing reconnect request
+> Dez 14 21:02:36 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:02:38 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:02:40 thinkpad kernel: PM: suspend entry (s2idle)
+> Dez 14 21:02:46 thinkpad kernel: PM: suspend exit
+> Dez 14 21:41:15 thinkpad kernel: PM: suspend entry (s2idle)
+> Dez 14 22:25:08 thinkpad kernel: PM: suspend exit
+> Dez 14 22:33:02 thinkpad kernel: PM: suspend entry (s2idle)
+> Dez 14 22:48:36 thinkpad kernel: PM: suspend exit
