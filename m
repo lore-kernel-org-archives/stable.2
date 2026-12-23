@@ -1,48 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798053807;
-	b=XwqzQmVbPiZq8kzJReTDYBdOibkIn5/kqddjfQgZ9MYKVDForlGVLgiMENhMRm7rObCs
-	 Ikh0l41Y+jNaVqjfTfhGS/4VvbIJok0wszniWjVynoTIZPQG4ZuNanwy/GSTZO4U8f65E
-	 C2VHJBmBaKZHQWJQXR9Pb2qn/4UMgQQC5yGixVTVDIrZIJ5KrW2yXnIuAsDq8YqCX0wk9
-	 dvkIpDbzRnv6z0WLnVfYhFK35EKIAfXrHfqpUpVEJXosUSzMkd9vfBkn6ZT4Cj1inWiSH
-	 VADMmerLB3/EnWCKHe+t9FqxQ9BcYKDrseQ8zkmtxPvhUgHnxD58pfShhH9FEqrq83g==
+	t=1798053832;
+	b=Iu68V7zQ6rw+66U5OcESN5uL4YncznZ1hT9KQjPe/+9BtUTKxIzmmIb0VSiADE4zvrcm
+	 1emYbYCojZAcLs9msnSVLQtId5LKfqGwiWhPfIOAB1Ov0hs8S9Sb92DJg2NaNg2DhpwkH
+	 83oPbk8q10WpIfdX+ElwgHgdepfZO5HSDYMnJ6CNXhl+T8jR6K0L8w04SNLLdhgosEZ00
+	 Y5fUve2t6VDn7AMxkW07brBOzdgsApmcAX9lcj4TMoDnQ8OTsNgpJDazvq/EVl2plIqJD
+	 Pmje5W3RAikPqle0eRrGSAPGvOKeWUIPHXe+eBo+aR4mfJNpGofZj6OOCeVBEOf5SgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798053807;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=VBLt25bXWSRE0zhXAEG9YZQzJFwuBrSthlz7QguqBTQ=;
-	b=L3FiMtDem4PxWp0lptjYV3tQkRmkUn6FzJ1DRybpEqfvxJ/+ZZ7aMO3pgjGWi0w1dUeN
-	 WdQUrizbFThwdr6TfxdXafv6OwbShR9D+mFt0A3r3NlGuBbkvufQhMFLIwF4cuX2g7WcA
-	 DhtN5A5sp1w50SLzgMQQks8n28XHaI/CUJsuFHydlJ+y2r50BZmJ8jBn00/4B3H4/dQtb
-	 YrBCc+GtehAV6YwmHfpcneNXhKG+dEHHbHbAa6pj8vt7TFravm5XtvS9dIEKEV2ir9omi
-	 paXeTMkT8yuKKcrVTikw4YL41itV2yU940KvfzAQEeuF/0HTPdM1A8cF65VjkCQ6Mig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798053832;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=cWR+SZl7JzRhW3wf8yq+9a9SgdPnO/D/oM8qKNWRulqVJdJ6IKcMYc8FFYhuSBppLjS0
+	 xKWJ4gL1YgvoIr1Dn0kRgpBZLD3YhUhlaJTQLJ03rgxh9zwil0awwqBAkdyqkdb7jCzBU
+	 cpqh1+QGZv8qszMotp3Rt3UbRJ0izcKRrikUf30Z4ir/YZ6vW5B8D+TjzC1Y0JRf4uO0B
+	 JIH9/rRVsIge9Tl3/WVJW/BovYkIs+UF6viEpd4/rinB+PqoIm4Q/PjakSOfFPz29WGb6
+	 Tu8kMyRu428kzM5y3qnshHYPjTfPacO0SeXR2tTnRalFhAt+eSFXdu3EBB0rnk4ucSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VsurgsGE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZquMC2BQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB9D606A33A;
-	Wed, 23 Dec 2026 19:23:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98168606A31A;
+	Wed, 23 Dec 2026 19:23:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VsurgsGE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B84A1F000DA;
-	Wed, 23 Dec 2026 19:23:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZquMC2BQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBEE91F000D9;
+	Wed, 23 Dec 2026 19:23:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798053807;
-	bh=VBLt25bXWSRE0zhXAEG9YZQzJFwuBrSthlz7QguqBTQ=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=VsurgsGEisWBnisfEejoOp3HL7Ilk3jtds1fgGZc/iehFGOfYsewRSOurckhNIEPa
-	 1Fv38rAtZ2NfuYaWqbETk1us2I4Z+Svfh95n7N90RLVBnv+G8xbGJp4fF4l+Kdfw8N
-	 OoPneZPYWu4D/Mol7HNeOezOWYDNFF5jYqnrYsrdmVNCUjl7Tvmq9vV+WQAuxMsT63
-	 hutmijeqNW3Whf7xCNi463elMhq3dUX6szt8BrO8vut3EFsp/+m55T6a+tPA6tEGNK
-	 wkoOLOKEo/y3nk9YDQFznnuEBKz4ibuiK9CgBtjrsqkOgmqnIgtjI3uzdAbeWWlg5n
-	 YNCnroov6Q8hw==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id A3B8F3B67C98;
-	Wed, 23 Dec 2026 19:23:24 +0000 (GMT)
+	s=k20260515; t=1798053832;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ZquMC2BQVi760f0rF2Kq6zpEMLVSSmMtepqDGqFCB+dQ1aeIRsmJ/fjjF7gFTGTBA
+	 ekupgkq4BKOugusiW6ChYBMRdI3xjbripF3DogJ0g3pIiMiG6V3ECrZ9a+oF1MyPC6
+	 3NpQnIzO0lVz0hvpBEp9P+pbSmWyWdwdU5nWFxuuQT9ajcz6NNr6M1mRBsQUGkU0AA
+	 /YVqKeiYznWs5cuFU1pmtcntne5eE8mZPH5rh0TO3uM2Ppcu8uhAK/RZBTtCXXeWSu
+	 CrlENcoBRCw0xipkrTzfJIAmT/olH5uj8prz/IS5YIHYnTafgh7b0neVq44bUIV0pD
+	 1ulHQofo1fHGA==
+From: netdev-bot+sinfo@kernel.org
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ co+b3e1928dd33a1bd6@bugs.sh, Xiang Mei <xmei5@asu.edu>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH net v2] net: mpls: keep transport offsets valid across
+ label changes
+Date: Wed, 23 Dec 2026 19:23:51 +0000
+Message-ID: <179805383129.3287.10813347224467306489@kernel.org>
+In-Reply-To: <20261223191903.2113888-3-bestswngs@gmail.com>
+References: <20261223191903.2113888-3-bestswngs@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,50 +66,26 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/2] ASoC: mediatek: mtk-btcvsd: synchronize IRQ before
- clearing substream on close
-From: Mark Brown <broonie@kernel.org>
-To: Ilia Snezhkov <iasnezhkov@gmail.com>
-Cc: lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz, tiwai@suse.com, 
- matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
- linux-sound@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- phone-devel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261217000841.23794-3-iasnezhkov@gmail.com>
-References: <20261217000841.23794-1-iasnezhkov@gmail.com>
- <20261217000841.23794-3-iasnezhkov@gmail.com>
-Date: Wed, 23 Dec 2026 19:23:23 +0000
-Message-Id: <179805380349.962067.12850616260889876947.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=872; i=broonie@kernel.org;
- h=from:subject:message-id; bh=IsdafGA0EJvEd1XNmOGxdo6/1k0zDy2HVWPP/X3Rwng=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ15NccXrxdRP0hh8ThJbaPs+VMLbL3fzOVWVkhOftc8
- Tbj8FVrO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRe7MZ/kdKPrG/n92qt0dl
- Xu+mbB/3SV8s/J61vdqidV8hYd0qIT5GhoNZx41lHmh9aq9qmvHAjOlCZ2vlLcZDn17YLL3o1CR
- xkBkA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-> In mtk_pcm_btcvsd_close(), mtk_btcvsd_snd_set_state() only calls
-> disable_irq(bt->irq_id) when both TX and RX streams have transitioned
-> to BT_SCO_STATE_IDLE. When one stream closes while the peer stream is
-> still active, the shared BTCVSD interrupt stays enabled and an in-flight
-> ISR can dereference bt_stream->substream after close clears it (or after
-> the substream is detached once close returns):
+Hi!
 
-> @@ -890,6 +890,7 @@ static int mtk_pcm_btcvsd_close(struct snd_soc_component *component,
->  	dev_dbg(bt->dev, "%s(), stream %d\n", __func__, substream->stream);
->  
->  	mtk_btcvsd_snd_set_state(bt, bt_stream, BT_SCO_STATE_IDLE);
-> +	synchronize_irq(bt->irq_id);
->  	bt_stream->substream = NULL;
->  	return 0;
->  }
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-What stops control writes scheduling more work between the sync and the
-stream reset?
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-Mark Brown <broonie@kernel.org>
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
