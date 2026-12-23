@@ -1,59 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030578;
-	b=KQDzMnUvcOjZzAp8eHpllnZ11DrEzf0blAt2JMbQBSuIxA1whqASBs3bAGDC7jsf0qiw
-	 PJIhZYweZrDY5736dkO8ms8IlOBa7R+uqe1gLjhn9mbT+hVw6ZxKpy1413drgur79ZIOM
-	 TfLbYnBvSSuwe4pvWC4xhfQnkD2p8T9z44EJda9V1OaRroh8q17cQN48x42wSZsaZkvre
-	 4udFDxsKYVdEuOMhaWU5iKzam5fhol2jnygKb/GE7C3VwZahbnbzYu40vhCHdOjaGzloA
-	 qxXwMcTR++JBSHxYdeukl8/jQUGUlu2ar7aIe8pEMDyK97I2kzGnemgednPJG4JQVow==
+	t=1798030597;
+	b=c4Ry8xvSB85OXrEGGeyol730D0DVFmIhHrCq/g8DBkV5K32AIzxQcMBNbYy8E9Xl7Jhn
+	 t5BX5TSgcUS9gjI6o4/kDEDnoZMDv3mpxkuKbwupS5GpjNf525Y/sf5PKmSVjZFkCPORP
+	 PU3KXysYOv+fgU8sJmybVgy5gZE5RPkhpnzRzSDRbje08smYCtcslWTPl/zm6Vb3bTfVt
+	 NuxRhZ3rW1u71Epjp8iwqp6KsvThEr0cYesDRJI+nYaIFTlSG+ZBaFM5GDK/mf0MGMz2/
+	 yv7tMkLae+JVPXWA2DxJeSOwM1C+WEKvc48BXUsE/HeLnjdhoDUCOkAWRtoHJXmAcxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030578;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=iu65cZVr48TdmVAsXLn37a7gNDWGtwWddX/hEOkJDoo=;
-	b=iZ8sJPJwudXzBw0kYWWByu+IRRbxeiUe8YflrtdO8e4VT9Kykty/TA8Qek22Ha6iBxqO
-	 NFu6Zq8GwlpD8XR4nD6+d4GC9B0v+BMAt2ewacXkG/m8VUo9jGAjSnW7p+SIrr+2HfZmk
-	 2y6Fg63Hv5I0isclgs8F3qi3wduKO/r1Jq43Nk09o6OwXNx8fzjmNPy5HyhTDLrWJHvHr
-	 kJrq9c2y6/qmud/WJOO3gw7HOKs8gQ5g01FudpxtpmBX/uLhDMnhq4RZOwAG8WzPU7Pc1
-	 KSmKEdjTCql8kHMlSwaFSNMnu/YIXvxCBf0pOfxf6Ix4IyQVHxkLK4ND+IInx7tWVOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030597;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=xzUgEdxsORM+o8o2Ggn/+RaCy7yUox146TRa0KVShR8=;
+	b=TTAsKnCRPigUehGw2NXB2GYcV/kztNFgZxVxJ6KvxilFZyUsjcs/3rcVYRTD0+MqO6kQ
+	 I01uCp60n+BWnGZIObxrFC/UYL9jQOWITnvGCFPAD37WQzt1fzVmwcfyoQdQRTXQBfuAq
+	 4peuoJOHlx8N2wN+M6tEFe4dxrdyxh9tb6fHYsk76dUurEWsYUJ2MdWIxSYEE5MHreMfL
+	 FI4aUBFZqBmr9iZAxZ9Wr+r7y9NB8+sQrw6wxZv/FnMjVr+aJHKdypW9ZvReq+VBhVoo6
+	 VgHmjy86GjQ245Hm/vRXhAEGl8JRKDRxmJTMZ39IqCys9hXD9/F/9QAYqS4PFDhwz5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WU3zFAmK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B8lE0rUP;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4500B606A31A;
-	Wed, 23 Dec 2026 12:56:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F306606A31A
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 12:56:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F306606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WU3zFAmK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433621F000D9;
-	Wed, 23 Dec 2026 12:56:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798030577;
-	bh=iu65cZVr48TdmVAsXLn37a7gNDWGtwWddX/hEOkJDoo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WU3zFAmKqtnOn68qs7dcaoLHGdLEKOhG9mGTrTv3Rk7+1VURaU7UwM1IQ8os0Ey6n
-	 2y/S1nyDdHhOsf9h7jlA1SgZ/tVSWQnKRTR07sHUzQRNy4mLyPAYh/9sHGNScxcYWM
-	 6P+9cdfe4PvzPnbzGOExjNLv5ebjFV7UG6iRpwvyyfMhBVpAxNBhot5e7vCxyUGecw
-	 uHbfPJNEb7D/Rx0iYZ8+12th6wzzP2d8AoJ5yddcpl552XbBp+Rs3LO0H+XEOlIhsL
-	 UxsH8yO7AKvE02CQWtiuVELqj04qCs2ojW+Ixi0MVEjxqrz2MoT55aB2sn6VlZKbTX
-	 iLkhZEUSKjCfg==
-Subject: Re: [PATCH net] net: arcnet: drop RFC1201 frames shorter than the
- protocol header
-From: netdev-bot+sashiko@kernel.org
-To: liuc63@xiaopeng.com
-Cc: mgr@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, linqj@xiaopeng.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Wed, 23 Dec 2026 12:56:16 +0000
-Message-ID: <179803057681.179043.13980107381085224681@kernel.org>
-In-Reply-To: <20261219124235.10691-1-liuc63@xiaopeng.com>
-References: <20261219124235.10691-1-liuc63@xiaopeng.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B8lE0rUP
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b546061d58so3941816c88.1
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 04:56:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798030596; x=1798635396; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xzUgEdxsORM+o8o2Ggn/+RaCy7yUox146TRa0KVShR8=;
+        b=B8lE0rUPTXPYODv2Ob2oTk5Un/9ATfc0hbQYlMXTKb50/eMJZce7ITpy3dI+2GydOZ
+         9Ya4vnXxuR7GkDaKYMVKANQOxAXPBm2rBP1C4YqgX6DJ7mY5nN9kTSf3h5EU/vEITT5S
+         5jEW5YCfdGRPcEzz29nUEt7jZliSjmWEwZ8B1q6poW+eeUSKmQ/wV9UgTZ+7Qg4eqZkL
+         x28PElUQ9FhKx4LC8IsyplzRI1SOc5Lx0CsauZFny/aLZmG966Nq6CM5Qgcn7gyX7GgP
+         hR/c6xoAydKoriCrEJ+Om1p62ygP+IB3y8Ko7SftLJcFWB2xeMKljR8CmYwnluyEwLYB
+         RQ2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798030596; x=1798635396;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xzUgEdxsORM+o8o2Ggn/+RaCy7yUox146TRa0KVShR8=;
+        b=Zgev5Ez5X6+quepxX7N3hhodx4Z/jPMTPu2PmuPVgUE+wo3NAQbuykR8t30BNLi2/G
+         PFYf+3Fileex3I0aHR54dAJKJg6SRQf6/78vLKRd/ROaLpe+awwkujC2TeCgck3ddMMB
+         UV2lq1F4ggotmLftojZqPY2XSlw2m4Wf1MRqJ1uRrdk1z8DfGROKPysoMDarb9mknDvY
+         8WVFYCct2zn/MC/yyDacP1EYondey8f/m/MIv9cff8PiI46xzmPba7j/Qzgp/CBdb4jp
+         ASdEMoPuImUM0l9fnEArMXVV46OzLd0GiGd2/VQR+ApZaf6em1qHAuCV0nuMvpDgkQZo
+         voSg==
+X-Forwarded-Encrypted: i=1; AL+hErHuW0sm0LmGHl9E3lgwb4D0p/K66jd0cOSpfuHMn8gCQkgmIW88LRLf+Cy8GDxM5kAGs3irHes=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEx2iWGLWtIdeIprI0e9rmEtyeUYj78PXSLrgCfCztIh9ly+DU5
+	JfiBdUdnKClNmEfBRfw1OEAbmDysFLb6i/QoTYRJA+DgOlgUkOYdrtHL
+X-Gm-Gg: AZFdTZf+fT6czXljVVk/WxZbfgSY4T3BvhF/ds08jPUDc9yGTbu45Y3DuMRIzG5aRmH
+	3eMNb1pF4Dp3ARTRBmUrS02Mj0XP6s3bvnLOd5d/hjxg4HbbHesZdBQ8ySERQifjfPWO+6iWc6j
+	NyHXuv/eZFMmebT+HxL4WqACLy02J5WtUCxaXVD5oeaCfAOZphpDK8nl9hJCtGquAotAyai7Igq
+	EabbNygxkzwQDujRhOh1opy4VmXvs/Eho/XUqZOtEM4XYSVPMYUax60Lhamxre8YNBgNi84dLpF
+	jV573mFTYY0jCjmIJNGmSvFkYM6Ay20cjhsvlmu4G32udxZmASPX6s9qEs3JNBR0/bkuDQoAwR9
+	Jb4ZQnm1FCV+2aX9LSq8VD+adQPpPVwpUOBV5g5SCMwURGx5SBmqnkAWdyQHFIU9jujH8vf1ffn
+	fTt85vepP/aIm4U4vvYVSlY5XspcnLLxJaR3tawxcMjR/tnGIe0zia5VZ9f/I9KQsxCGs9a4qvm
+	00NH8fU4a4zrL/8LTIFTsMUOcErvlnW6/TmJBvCiibho6ye/PqV0Ttz6DSXAOA/AJjrr8nGKgc2
+	laOn+3GKI/l2z+VyZ/nfO3PzHV4nPkpjy2S72MNMxexYv0aSjBvGIEq2zpwAdrFPLNprfg==
+X-Received: by 2002:a05:7022:b197:20b0:1c4:c660:e07a with SMTP id a92af1059eb24-1c9b7413ecamr5214840c88.10.1798030596413;
+        Wed, 23 Dec 2026 04:56:36 -0800 (PST)
+Received: from localhost ([154.21.93.22])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm41666818c88.7.2026.12.23.04.54.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 04:56:35 -0800 (PST)
+Date: Wed, 23 Dec 2026 20:54:52 +0800
+From: Yao Yuan <yaoyuan0329os@gmail.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: me@maltehorst.com, Malte Horst <maltehorst@gmail.com>, 
+	yaoyuan@linux.alibaba.com, Vishnu Sankar <vishnuocv@gmail.com>, 
+	Vishnu Sankar <vsankar@lenovo.com>, linux-input@vger.kernel.org, regressions@lists.linux.dev, 
+	stable@vger.kernel.org
+Subject: Re: [REGRESSION] 7.3.8: JYT_NDT TrackPoint fails after s2idle resume
+ on ThinkPad T14 Gen 5 AMD
+Message-ID: <ayvCnJqhvauuU9Jm@sapienza>
+References: <c5c356b9-456b-40cb-8103-33cef0b31d31@gmail.com>
+ <324b70e749adbbe5ef17c000013d4c89@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,211 +100,90 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <324b70e749adbbe5ef17c000013d4c89@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Sun, Dec 20, 2026 at 10:05:11PM -0800, Dmitry Torokhov wrote:
+> Hi Malte,
+>
+> On Sat, Dec 19, 2026 at 03:23:34PM +0100, Malte Horst wrote:
+> > On 7.3.7:
+> >
+> >      psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
+> >      input: PS/2 Logitech Mouse
+> >
+> > On 7.3.8:
+> >
+> >      psmouse serio1: trackpoint: JYT_NDT TrackPoint firmware: 0xa1,
+> > buttons: 3/3
+> >      input: TPPS/2 JYT_NDT TrackPoint
+> >
+> > After an affected resume, the kernel repeatedly reports:
+> >
+> >      psmouse serio1: TrackPoint at isa0060/serio1/input0 lost
+> > synchronization, throwing 2 bytes away.
+> >      psmouse serio1: resync failed, issuing reconnect request
+> >
+> > Unbinding and rebinding the device restores full functionality:
+> >
+> >      echo serio1 > /sys/bus/serio/drivers/psmouse/unbind
+> >      sleep 1
+> >      echo serio1 > /sys/bus/serio/drivers/psmouse/bind
+> ...
+> > I'm happy to provide additional logs or perform targeted tests.
+>
+> On 7.3.7 the TrackPoint fell back to a bare PS/2 mouse without a custom
+> reconnect handler, so every resume went through psmouse_reset() and
+> psmouse_probe(). With ce8010f11f3e it now uses trackpoint_reconnect(),
+> which does not reset or disable the device before issuing TrackPoint
+> commands (and skips trackpoint_power_on_reset() on non-IBM variants).
+> That would also explain why resync-triggered reconnects stay stuck while
+> unbinding and rebinding recovers it.
+>
+> Could you please capture a dmesg log with i8042.debug=1 across a failing
+> s2idle resume on 7.3.8 so we can see the PS/2 traffic on the wire? You
+> can also toggle it at runtime via /sys/module/i8042/parameters/debug.
+>
+> If you can build a test kernel, could you also give the patch below a
+> spin and let us know if resetting the device in trackpoint_reconnect()
+> fixes it?
 
-Critical: 0 · High: 2 · Medium: 0 (1) · Low: 0 (1)
+Sorry for late reply.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+In my side (Thinkpad X14 Gen1) the trackpoint works well after s2idle, but after dmesg
+I can find below log
 
-- [High] The new check in rx() (drivers/net/arcnet/rfc1201.c:151-155),
-  `if (length < sizeof(pkt->soft))` (16 bytes), runs before the code…
-- [High] The new minimum-length check is applied to `length` before the
-  exception-packet adjustment, so it does not close the unsplit-path…
 
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but the other
-  ArcProto rx() handlers have the same short-frame pattern.
-- [Low] This problem wasn't introduced by this patch, but in rx()
-  (drivers/net/arcnet/rfc1201.c:169) the exception branch re-reads the…
+[12271.402262] [     C15] psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 1 bytes away.
+[117354.368243] [     C15] psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 1 bytes away.
+[291689.035698] [     C15] psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 1 bytes away.
 
---
+in total 220 s2idle:
 
-net: arcnet: drop RFC1201 frames shorter than the protocol header
+dmesg | grep -i s2idle | wc
+    220    1542   11854
 
-This patch adds a minimum length check to rx() in
-drivers/net/arcnet/rfc1201.c. Any frame shorter than sizeof(pkt->soft) is
-dropped before the split and unsplit paths run. The aim is to stop the
-unsplit path from copying a full struct archdr into a smaller skb, and to
-stop length - RFC1201_HDR_SIZE from underflowing in the split path.
+about ~1% rate in total 220 s2idle.
 
-> diff --git a/drivers/net/arcnet/rfc1201.c b/drivers/net/arcnet/rfc1201.c
-> index f2ec58d06fc35..edfa066e3854d 100644
-> --- a/drivers/net/arcnet/rfc1201.c
-> +++ b/drivers/net/arcnet/rfc1201.c
-> @@ -148,6 +148,12 @@ static void rx(struct net_device *dev, int bufnum,
->  	else
->  		ofs = 256 - length;
->  
-> +	if (length < sizeof(pkt->soft)) {
-> +		dev->stats.rx_errors++;
-> +		dev->stats.rx_length_errors++;
-> +		return;
-> +	}
+Let me also apply your below patch to have a try, but due to the low rate I need
+more time to stabilize the result.
 
-[Severity: High]
-Can this check drop valid last fragments of split RFC1201 packets?
-
-The check runs before rx() picks the split or unsplit path, so it also
-applies to split fragments. The driver's own transmit side produces short
-last fragments. In continue_tx():
-
-	seglen = maxsegsize;
-	if (seglen > out->dataleft)
-		seglen = out->dataleft;
-	out->dataleft -= seglen;
-
-	load_pkt(dev, hard, newsoft, seglen + RFC1201_HDR_SIZE, bufnum);
-
-maxsegsize is 504, so the last segment carries (L mod 504) data bytes plus
-the 4-byte header. Its softlen can be as small as 5, and load_pkt() encodes
-it as:
-
-	hard->offset[0] = ofs = 256 - softlen;
-
-On receive, arcnet_rx() already handles length < sizeof(soft) on purpose:
-
-	} else {
-		memset(&rxdata.pkt.soft, 0, sizeof(rxdata.pkt.soft));
-		lp->hw.copy_from_card(dev, bufnum, ofs, soft, length);
-	}
-
-Before this patch, the split path in rx() handled such a fragment
-correctly. It only needs length >= RFC1201_HDR_SIZE:
-
-	lp->hw.copy_from_card(dev, bufnum, ofs + RFC1201_HDR_SIZE,
-			      skb->data + skb->len,
-			      length - RFC1201_HDR_SIZE);
-	skb_put(skb, length - RFC1201_HDR_SIZE);
-
-With the new check, a final fragment of 5 to 15 bytes is counted as an
-rx_length_error and dropped. Reassembly never completes. in->skb stays
-allocated until a later frame from the same source aborts it.
-
-With the RFC1201 MTU of 1500, wouldn't every datagram of 505-515 or
-1009-1019 bytes now be silently lost between ARCnet hosts? If rfc1051 is
-also loaded, choose_mtu() picks 507, and 505-507 byte datagrams would
-still be affected.
-
-The commit message says:
-
-    That frame carries no payload: drop it before the header is consumed.
-
-Does that hold for split fragments, which carry data after a 4-byte
-header?
-
-The three hazards seem to need different bounds:
-
-  split path:             length >= RFC1201_HDR_SIZE
-  unsplit archdr memcpy:  length >= sizeof(pkt->soft)
-  ARP fixup:              RFC1201_HDR_SIZE + sizeof(struct arphdr) + 1
-
-Would it work to check RFC1201_HDR_SIZE up front, and apply the
-sizeof(pkt->soft) bound only in the unsplit branch?
-
+>
+> Thanks.
+>
+> diff --git a/drivers/input/mouse/trackpoint.c b/drivers/input/mouse/trackpoint.c
+> --- a/drivers/input/mouse/trackpoint.c
+> +++ b/drivers/input/mouse/trackpoint.c
+> @@ -383,6 +383,8 @@ static int trackpoint_reconnect(struct psmouse *psmouse)
+>  	int error;
+>  	bool was_reset;
+>
+> +	psmouse_reset(psmouse);
 > +
->  	if (soft->split_flag == 0xFF) {		/* Exception Packet */
->  		if (length >= 4 + RFC1201_HDR_SIZE) {
->  			arc_printk(D_DURING, dev, "compensating for exception packet\n");
-
-[Severity: High]
-Is the new check applied to length too early, before the exception packet
-adjustment?
-
-A frame with split_flag == 0xFF and a length of 16 to 19 passes the new
-check. After that, the length >= 4 + RFC1201_HDR_SIZE test above is always
-true. The "short RFC1201 exception packet" else branch becomes
-unreachable.
-
-The exception code then does:
-
-	length -= 4;
-	ofs += 4;
-	lp->hw.copy_from_card(dev, bufnum, 512 - length,
-			      soft, sizeof(pkt->soft));
-
-This brings length back down to 12..15 and re-reads the soft header. For
-a short-format frame, the re-read header comes from stale card RAM. For a
-long-format frame with offset[1] of 493..496, it comes from the frame
-itself.
-
-If the re-read split_flag is 0, the unsplit path runs:
-
-	skb = alloc_skb(length + ARC_HDR_SIZE, GFP_ATOMIC);
-	...
-	skb_put(skb, length + ARC_HDR_SIZE);
-	...
-	memcpy(pkt, pkthdr, sizeof(struct archdr));
-
-The skb_put() region is 16..19 bytes, but the memcpy() copies 20 bytes.
-
-If proto is ARC_P_ARP, the MS-DOS fixup also reads ar_hln/ar_pln and may
-do:
-
-	*cptr = saddr;
-
-That write is at skb data offset 16. Isn't that at or past skb->len when
-the adjusted length is 12?
-
-This looks like the same short-frame write past the skb_put() region that
-the commit message describes fixing. Should the bound be checked after the
-exception adjustment, for example by requiring
-length >= 4 + sizeof(pkt->soft) in the exception branch?
-
-[Severity: Low]
-This is a pre-existing issue, and this patch did not introduce it. The
-exception branch re-reads the soft header at 512 - length, whatever the
-frame format and regardless of ofs:
-
-	lp->hw.copy_from_card(dev, bufnum, 512 - length,
-			      soft, sizeof(pkt->soft));
-
-When the adjusted length L is below 16, this reads card offsets
-[512 - L, 528 - L), which runs past the 512-byte receive buffer. Before
-this patch the overrun could be up to 12 bytes (L = 4). After it, the
-overrun is up to 4 bytes (L = 12).
-
-The com20020 backend computes the card address with no bounds check:
-
-	int ioaddr = dev->base_addr, ofs = 512 * bufnum + offset;
-
-So the extra bytes come from the next card buffer, or from beyond card RAM
-when bufnum is 3. Those bytes then decide split_flag and proto, and are
-copied into the delivered skb. Should this re-read use ofs, or check that
-the frame is long-format?
-
-[Severity: Medium]
-This is a pre-existing issue, and this patch did not introduce it. Other
-ArcProto rx() handlers use the same short-frame pattern.
-
-arcnet_rx() passes frames with length < sizeof(soft) to whichever handler
-the proto byte selects:
-
-	arc_proto_map[soft->proto]->rx(dev, bufnum, &rxdata.pkt, length);
-
-rx() in drivers/net/arcnet/rfc1051.c and rx() in
-drivers/net/arcnet/arc-rawmode.c both allocate length + ARC_HDR_SIZE and
-then do this without any minimum length check:
-
-	memcpy(pkt, pkthdr, sizeof(struct archdr));
-
-rx() in drivers/net/arcnet/capmode.c sizes the skb from length and then
-copies a fixed-size header:
-
-	memcpy(pktbuf + ARC_HDR_SIZE + sizeof(pkt->soft.cap.proto) + sizeof(int),
-	       pkthdrbuf + ARC_HDR_SIZE + sizeof(pkt->soft.cap.proto),
-	       sizeof(struct archdr) - ARC_HDR_SIZE - sizeof(pkt->soft.cap.proto));
-
-For short frames, don't all of these write past skb->tail as well?
-
-A single 16-byte bound in arcnet_rx() would break RFC1201 split fragments,
-so a per-protocol check like the one in this patch seems the right
-approach. Could the peer handlers get similar checks in follow-up patches?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219124235.10691-1-liuc63%40xiaopeng.com
+>  	error = trackpoint_start_protocol(psmouse, NULL, NULL);
+>  	if (error)
+>  		return error;
+>
+> --
+> Dmitry
