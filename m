@@ -1,60 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798007153;
-	b=EqXoYPsGgNSftOdBa/Hp2gLG+3PvI/i30LoXTysQ0BETUKguqM5lbUMuQvkbnajvL5zZ
-	 SXj9If2jRf9i5CYwziWOSa65ivQdIfvYuIfa4DOTl0j2ENb4ffIMzzlvnizwnvFO5/pUy
-	 gvwAN/HAmg5gVBZmCUYt99sOm8LVEH9SsNG1kVZTbiQBHoap5Qlwu8H4RfbESmzOLboaq
-	 PyeD67w0yNXki9wa4NceHa3wKnZ+8YgxRhVR14hdH1q//p1ErLUhgGJk90ML9ztAmk5SK
-	 DKYSl0ONd46KJRDODCOhQjgYp4SbnkXAkZCF2FkPyaq8iGH79xAPH4tVBrPOn25F5Uw==
+	t=1798007477;
+	b=ZYFQ8wO3/lIO3AEntXAbeQHT4ADflyHmUTz0jqtRNXCy6AQQk/2SjujkjNjDgNh2GWuU
+	 NRL3IwiGs4JZ3IdyOLNmjuO4P6NL+cCOyq89lF3TimRpqKne2TXh8o89cyA/1dPCRk4Us
+	 8a94a1h2OGm0gg3uC8J75GniWVxNfyw/y0e0He9cuLgLhkJpPgLebJC/zxlniigpXT0KP
+	 eRwRGBtwGr4hsb2UtRt1HaN267ThwIBx+EI/OqNAkdfNcXb7bmPlQBRUObS1quBUY6CsB
+	 VyfrUht6GtKU2FNQ1ctVwXoD+SGLzRJE9xIJGcxRBWZxcWEGCqXFd0M9poasZv4vP+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798007153;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798007477;
+	h=DMARC-Filter:X-UUID:X-CID-CACHE:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:
+	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3G27CxHyVyBE0uaVra4KCcDx0diou33v1r1HmNiNwk0=;
-	b=mRssc7p2u/UleLV7PPX7xcxLpDmB0S4ZAbbL6bmw893MIBvSF2H3i3nZjppMr202gujK
-	 6MboAwFWzQAMQmEWktTTRHddf/6zU0pMTangcYmnovm418tpj6yqiTcwiNvKfxBoVX7mr
-	 bHy7E8Xxre4hmiO1nYSNTmSP5zKRxoZCvSznrzJLUYM/JDzb+dcFprR8poY6G08Gjx2cr
-	 RVFglyj0wmC64xsO+p4miH9YPdJdZkk/k2113sKsvx1PZxITh1lhFJ4hetvlvWWtIpvld
-	 2YRGLAnzEuNiGPxdCccpBOD/WKFM1P/5+0B7uEcQd4SErXhgGmubX9CgYB7ILlLR10Q==
+	bh=4ZehWbE3pthRScX/XKWuAgtqZQxIP+sqDsx57G1hEWo=;
+	b=zpP2LCPTV9eQbBw5Ww4CSIewDuv/B9z1CTyQ82eo667vNEdTyS6uQL3rx3s5PDMooSVX
+	 FfekQCYc/dfzhC5aNJZ9xb2gxSSwNJnzfBtNMCXatyp0/XgH9hB8KcAqrGb6G44AvJle3
+	 mZ0Z8gF/fY4FzHW6pgW0VobNtT2IUdwoGe6uBKzYbIlV85Jyi3O9eH+qnUM3qwb07AP8G
+	 A6Di0VSxDFzeFCjSt6B78f4FjO3WzSEdFQIbQz+pSNq3TKlxtNEVJSDAvQvQl6xZnR5Kn
+	 xPrcn2rDijrEy7GLu/WrvPgTvZ8fH7rG7nFnyqNlhqr8usKOuuz6gDIEpIwFB0fgVIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S90YInGc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 209ED606A31A;
-	Wed, 23 Dec 2026 06:25:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S90YInGc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E07E1F000D9;
-	Wed, 23 Dec 2026 06:25:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798007152;
-	bh=3G27CxHyVyBE0uaVra4KCcDx0diou33v1r1HmNiNwk0=;
-	h=From:To:Cc:Subject:Date;
-	b=S90YInGcjkfw1FbVpjW0ENmi0b5Ph5Oi4lQcv/TTDRKVIIjQAYQtWMkzEqBDjI47P
-	 mFGCZIBNXaSABZMmMHVwdvUOMISmc156oi3wAcJpyCf5/uQvN8sMctceUKaeS+d/0+
-	 w9udU63/mcidWI8CqN455JlhdFeQzDA7df9uHlYymsGDkjWE3btlHfW6hbNGcr5+A6
-	 /3nQ/jfs6MLnWJiUU21taPs5hyQXQNbI4Vr8qaH8OXwhKbFCX5up6C+PgHB2QA6Gvx
-	 8xoTzaDxnjHHrr66EpOu7zDSF9C4GIXrkOGKYskblE12Km12bplJasPMxU/mtmdpUr
-	 qRvyvXTx74Qtg==
-From: Eric Biggers <ebiggers@kernel.org>
-To: linux-crypto@vger.kernel.org,
-	Herbert Xu <herbert@gondor.apana.org.au>
-Cc: Neal Liu <neal_liu@aspeedtech.com>,
-	linux-aspeed@lists.ozlabs.org,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Tan Siewert <tan.siewert@9elements.com>,
-	Eric Biggers <ebiggers@kernel.org>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8668606A684;
+	Wed, 23 Dec 2026 06:31:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8668606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 71fe6520fe9a11f19a56ed5b684f684d-20261223
+X-CID-CACHE: Type:Local,Time:202612231421+08,HitQuantity:1
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:958df27d-8006-4b27-aaf7-a7b91cf8daec,IP:0,U
+	RL:0,TC:0,Content:0,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:-25
+X-CID-META: VersionHash:7db8b62,CLOUDID:298df23c641f78da4d7918446041c9fa,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
+	M:2,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0
+	,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 71fe6520fe9a11f19a56ed5b684f684d-20261223
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 699704213; Wed, 23 Dec 2026 14:31:11 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	liubaolin@kylinos.cn,
+	zhongling0719@126.com,
+	Hongling Zeng <zenghongling@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH] crypto: aspeed/hash - Remove broken software fallback
-Date: Tue, 22 Dec 2026 22:24:46 -0800
-Message-ID: <20261223062446.186411-1-ebiggers@kernel.org>
-X-Mailer: git-send-email 2.56.1
+Subject: [PATCH 4/5] ntfs: read initialized_size under size_lock in the mmap prepare path
+Date: Wed, 23 Dec 2026 14:31:03 +0800
+Message-Id: <20261223063104.1954641-5-zenghongling@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261223063104.1954641-1-zenghongling@kylinos.cn>
+References: <20261223063104.1954641-1-zenghongling@kylinos.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,101 +77,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Ever since it was added in commit 508712228696 ("crypto: aspeed/hash -
-Add fallback"), aspeed_ahash_fallback() has been broken in multiple
-ways:
+ntfs_file_mmap_prepare() reads ni->initialized_size without the
+size lock when deciding whether a shared writable mapping needs
+its initialized size extended before the faults start. The field
+is published under size_lock, so the read is a data race on the
+protocol the other readers follow: a stale low value causes a
+redundant call that __ntfs_extend_initialized_size() re-checks
+under the lock, and a stale high value skips the extension and
+leaves it to the write faults.
 
-- It passes big-endian state words directly to
-  crypto_ahash_import_core(), which expects CPU-endian state words.
-  Except for COMPILE_TEST, the aspeed driver is buildable only for
-  little-endian systems.  Thus all computed hashes are incorrect.
+Take the snapshot under size_lock like the other readers.
 
-- On non-finup requests, it drops any trailing partial block.  That
-  again causes incorrect hashes.
-
-- For SHA-1, it exports 32 bytes of IV instead of 20, misaligning the
-  byte count.  That again causes incorrect hashes.
-
-- It returns 0 without calling crypto_finalize_hash_request(), so as
-  soon as this fallback code is invoked the crypto_engine hangs.  Thus
-  any further hash requests sent to this driver hang too, until the
-  system is rebooted.  It also leaves CRYPTO_FLAGS_BUSY set.
-
-So, if anyone were to actually execute this code, not only would the
-hash values be incorrect but also the driver would hang completely.
-
-Fortunately, this is reached only if a DMA mapping error occurs.  But
-for the same reason it is untested and effectively untestable.
-
-Just remove this code, and make aspeed_ahash_do_request() handle errors
-by clearing CRYPTO_FLAGS_BUSY and finalizing the request with the error
-via crypto_finalize_hash_request().  Returning errors isn't ideal
-either, but it's the only practical option here.
-
-Fixes: 508712228696 ("crypto: aspeed/hash - Add fallback")
+Fixes: 9c87959601e8 ("ntfs: update file operations")
 Cc: stable@vger.kernel.org
-Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
 ---
+ fs/ntfs/file.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-This patch is targeting crypto/master
-
- drivers/crypto/aspeed/aspeed-hace-hash.c | 34 +++++-------------------
- 1 file changed, 6 insertions(+), 28 deletions(-)
-
-diff --git a/drivers/crypto/aspeed/aspeed-hace-hash.c b/drivers/crypto/aspeed/aspeed-hace-hash.c
-index 6f0d03cfbefcd..f57bb85671ef5 100644
---- a/drivers/crypto/aspeed/aspeed-hace-hash.c
-+++ b/drivers/crypto/aspeed/aspeed-hace-hash.c
-@@ -429,32 +429,6 @@ static int aspeed_hace_hash_handle_queue(struct aspeed_hace_dev *hace_dev,
- 			hace_dev->crypt_engine_hash, req);
- }
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index 8b948b946f61..b5b851b35364 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -1266,14 +1266,20 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
  
--static noinline int aspeed_ahash_fallback(struct ahash_request *req)
--{
--	struct aspeed_sham_reqctx *rctx = ahash_request_ctx(req);
--	HASH_FBREQ_ON_STACK(fbreq, req);
--	u8 *state = rctx->buffer;
--	struct scatterlist sg[2];
--	struct scatterlist *ssg;
--	int ret;
--
--	ssg = scatterwalk_ffwd(sg, req->src, rctx->offset);
--	ahash_request_set_crypt(fbreq, ssg, req->result,
--				rctx->total - rctx->offset);
--
--	ret = aspeed_sham_export(req, state) ?:
--	      crypto_ahash_import_core(fbreq, state);
--
--	if (rctx->flags & SHA_FLAGS_FINUP)
--		ret = ret ?: crypto_ahash_finup(fbreq);
--	else
--		ret = ret ?: crypto_ahash_update(fbreq) ?:
--			     crypto_ahash_export_core(fbreq, state) ?:
--			     aspeed_sham_import(req, state);
--	HASH_REQUEST_ZERO(fbreq);
--	return ret;
--}
--
- static int aspeed_ahash_do_request(struct crypto_engine *engine, void *areq)
- {
- 	struct ahash_request *req = ahash_request_cast(areq);
-@@ -468,8 +442,12 @@ static int aspeed_ahash_do_request(struct crypto_engine *engine, void *areq)
- 	hash_engine->flags |= CRYPTO_FLAGS_BUSY;
+ 	if (vma_desc_test_all(desc, VMA_SHARED_BIT, VMA_MAYWRITE_BIT)) {
+ 		struct inode *inode = file_inode(file);
++		struct ntfs_inode *ni = NTFS_I(inode);
+ 		loff_t from, to;
++		loff_t initialized_size;
++		unsigned long flags;
+ 		int err;
  
- 	ret = aspeed_ahash_req_update(hace_dev);
--	if (ret != -EINPROGRESS)
--		return aspeed_ahash_fallback(req);
-+	if (ret != -EINPROGRESS) {
-+		hash_engine->flags &= ~CRYPTO_FLAGS_BUSY;
-+		local_bh_disable();
-+		crypto_finalize_hash_request(engine, req, ret);
-+		local_bh_enable();
-+	}
+ 		from = ((loff_t)desc->pgoff << PAGE_SHIFT);
+ 		to = min_t(loff_t, i_size_read(inode),
+ 			   from + desc->end - desc->start);
  
- 	return 0;
- }
-
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+-		if (NTFS_I(inode)->initialized_size < to) {
++		read_lock_irqsave(&ni->size_lock, flags);
++		initialized_size = ni->initialized_size;
++		read_unlock_irqrestore(&ni->size_lock, flags);
++		if (initialized_size < to) {
+ 			err = ntfs_extend_initialized_size(inode, to, to);
+ 			if (err)
+ 				return err;
 -- 
-2.56.1
+2.25.1
 
