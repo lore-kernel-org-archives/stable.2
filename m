@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798034777;
-	b=vbJgDOWF+KafhPFV43lyfxPgpWM/YPUFBbcAG+hJHrXhvbji0gI8UiNO+S/u3gR60v5n
-	 j1qaejftOa7rXvdpm47pyS/2qkG8mxfePLQ8gq6klgh3+0E2/RGrM2HMr5RS4il/tSCvU
-	 PwzAJe7AzPhGK2Rt2CF+1+5jshSRk94hHSAtXpoDpC+dCY4LE93rHliEpK3d90w2XjGKf
-	 aCGE9Gu/0yiXjc+6Ff4O3Dma1DaNT2EMOOtVSi92TCjh/qJxmI69189/1qVCLzQ5L3Bu8
-	 yE7POaPcQGcXjGW6W0L0Tr3bWNIlMc2jZGKk1NLq9oHffxbzdVmkvOhPajt+kCFGRDg==
+	t=1798034776;
+	b=PxgcU+dVBwN0C3UZw4QBztRmJiKGBNa+tzK/1UFge/K0DA2lJnmUjOlnFkGuJ6DBAShl
+	 h62bKS0YvGpCgSohcWe9rBN8UbMrn/y/DqLPK0pMqUDQ9PqQWG+zvolM2PxVhrawUtoZE
+	 wXTWiSYUstbkMD9q/0S3Af+ZkWNxBhHqNunCShnCvUhlfuecsShKCSX4HT5B6yHAAvZ+w
+	 hxznWrFWA3gTlN7K0yAjmjrZhMpzhKP6HiwaRQNkTbKIDFIeq073eNbE/xtYf/tr0vSpF
+	 DAIfqDdG/LCZ/GyBZfAsEi6/ic0ffYRY4DI/PhSFC+DFV1uYu55HRHwSVa5+4bhJlpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798034777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798034776;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
 	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=TCy7docR48CvNDNgWLjzIP76L81n1EpcqdMrTJkGtxs=;
-	b=MKEDfABq1SOdJelyGl0bEYe5OFqIM5FCsoLS8Lev3ilfSOzmGKSNqmfTm07hKvbytedA
-	 m+JWdOdTm/Njqfa4IAIwzyTXguhE7m7n5CtGhyKK/NRd4nHGbeX9FX/L6AgI7dgmp0Rk3
-	 ynhzutI93o84XNL+iqKMNkBEjYtdmawSVLDJwaTwyIWF4vQN/y3eOkWQT2Sjx7QiYsXPe
-	 RHDpVbyFbqbr0rslInLTFgNcoTn/ybR68BdfuULEW50j01NsdWbczupSaH20gbvWdQunX
-	 LX3EF5vkZbwqM2DGcxPAA0vCT10Q/gHfiTFRLvH7T3KUHphCDAfmCWWwEVxkg8jLEXA==
+	bh=vTIx+kke8BVAgYcdqVjuIrvBfI8ZWSOpotb4M0Iz8bQ=;
+	b=voxaP1l7P7vaEJ5TclTkKyh2M3aHNymdku9uYR1+K0dt09Gzftz0XZplQ2MX3YAUlTG1
+	 vwHnqafuwUW+0uKu5YL25JiS04inxKvj7INiDk8gYkaMTYgAfr3AZ0WPqpN5DUd+O8z0n
+	 x5H00bA8Afqeetbv/zBBeAbeFgGaAJZgjbUu4J6M4XO6jLrGB3eoAinx2b3totf3hHQtS
+	 fN2TPwOgbcUscxo3vZapZKgUf1N/XHqWcVWdd3edOzBY3xRJ2NsLEdnCeRQTJL0XrSk88
+	 DRcSv4fHQazWCj8waHQzRtvCvclaAQutU1QktXaFtNPQfiXIXP5JBPUaQ+/tOkwp0kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVQzMv75;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4javAw3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5114E606A6A7;
-	Wed, 23 Dec 2026 14:06:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE8D606A336;
+	Wed, 23 Dec 2026 14:06:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVQzMv75
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39D0B1F00AE7;
-	Wed, 23 Dec 2026 14:06:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4javAw3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C27FD1F000DB;
+	Wed, 23 Dec 2026 14:06:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798034777;
-	bh=TCy7docR48CvNDNgWLjzIP76L81n1EpcqdMrTJkGtxs=;
+	s=k20260515; t=1798034775;
+	bh=vTIx+kke8BVAgYcdqVjuIrvBfI8ZWSOpotb4M0Iz8bQ=;
 	h=Date:From:To:Cc:Subject:References;
-	b=YVQzMv75f9CI+G5+f2MxR+dCyWThXAvbhnnf4yWN+NRufcgnHUhsiR/WCHBHmzYqP
-	 NNgIuO3zmm876wxeJxHmdaPoXU9AMbgRrx2y2677aGWAjTqqVbHDNdpuaiJi+zMTAe
-	 omUb5RwPPJCexdtOOoFw5XmHLC5I3G6sxXGlE4pU0R9m913fCS65ZSnrA4o0qeCMkK
-	 IarGIJxJE5ZnmqaREr1JshJZMVuKMbUvnObSoOiEUHZXnB7LZo2ZWtDzxzhk2sVah5
-	 gcu/1NlR1JUMndxfi00cbblQnKIzwCAbtAr+i3O4XsFqylG0F/Bf0EzzvPb9vkaOCq
-	 7Dva5ABSYGhYw==
+	b=S4javAw3bOx2z3VLXU2MPf7SIz3U5l31daH6G3FJfJ2KG6U570Dhsg/ykrVHRxV/Q
+	 h1q2YqdzyROk4PM+okQWTiOKeUh+tITTSG3TnMRMnTynp/rb/H9wYN3am2Bdzh9F1o
+	 HqV+zcTvw0N8qbwdvjfB0Dqcd0JZcA1vGEd9sb8R15z5FA3Uc9iTkJxRiATykgsNWD
+	 rokllZb46Qf+uovYwGFN7v9cmcIpSUxBEvy7wRFn3bsSyFiOjgk20VX5MAbjCV7uWG
+	 8woR1ehKjxIMxjI0igiuVhPVAwbLiRjKDqEEx/z5at0vmjUKuTOT4lTnkMdKXbm8gy
+	 JZVjyWKIhtGcg==
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xgMyu-00000008hJv-2D5O;
-	Wed, 23 Dec 2026 09:06:16 -0500
-Message-ID: <20261223140616.345288004@kernel.org>
+	id 1xgMyt-00000008hG1-0GtX;
+	Wed, 23 Dec 2026 09:06:15 -0500
+Message-ID: <20261223140614.871123856@kernel.org>
 User-Agent: quilt/0.69
-Date: Wed, 23 Dec 2026 09:02:07 -0500
+Date: Wed, 23 Dec 2026 09:02:00 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: "John Warthog9 Hawley" <warthog9@kernel.org>,
  stable@vger.kernel.org,
  Steven Rostedt <skippy-the-bot@goodmis.org>
-Subject: [PATCH v2 8/8] [PATCH 8/8] ktest: Do not require the mailer when MAIL_COMMAND does
- not use it
+Subject: [PATCH v2 1/8] [PATCH 1/8] ktest: Stop spinning when stdin reaches EOF
 References: <20261223140159.377654387@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -67,38 +66,46 @@ Content-Type: text/plain; charset=UTF-8
 
 From: Steven Rostedt [BOT] <skippy-the-bot@goodmis.org>
 
-do_send_mail() looks for $MAILER (sendmail by default) in the PATH and
-/usr/sbin before every email, and dies if it is not found, even when a
-MAIL_COMMAND that sends the email some other way is given. As emails
-go out at the start or end of a run, or on a failure, a run with such a
-MAIL_COMMAND on a machine without sendmail dies at its first email,
-after its tests have run.
+wait_for_input() select()s on STDIN as well as on the file it is
+waiting for, to copy what the user types to the console. When STDIN
+is at end of file (ktest run with </dev/null, from a script or cron,
+or after the terminal goes away), select() reports it readable every
+time, sysread() returns 0 at once, and the loop goes around again: it
+spins a CPU until the file has data or the timeout passes. Every
+run_command() waits in wait_for_input(), so it spins for the length
+of every build and every console wait.
 
-Look for the mailer only when the command uses $MAIL_PATH, as the
-default commands do.
+A 5 second PRE_KTEST took 5.08 seconds of CPU with stdin on
+/dev/null, and takes 0.10 with this change.
+
+Stop selecting on STDIN once a read from it returns end of file or an
+error.
 
 Cc: stable@vger.kernel.org
-Fixes: c2d84ddb338c ("ktest.pl: Add MAIL_COMMAND option to define how to send email")
+Fixes: 9d2f7f051b89 ("ktest: Enable user input to the console")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- tools/testing/ktest/ktest.pl | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ tools/testing/ktest/ktest.pl | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/tools/testing/ktest/ktest.pl b/tools/testing/ktest/ktest.pl
-index 9b5eb24..fdb71cc 100755
+index 982bf06..c80fe65 100755
 --- a/tools/testing/ktest/ktest.pl
 +++ b/tools/testing/ktest/ktest.pl
-@@ -4373,7 +4373,9 @@ sub find_mailer {
- sub do_send_mail {
-     my ($subject, $message, $file) = @_;
+@@ -2205,7 +2205,12 @@ sub wait_for_input {
+ 	# copy data from stdin to the console
+ 	if (vec($rout, fileno(\*STDIN), 1) == 1) {
+ 	    $nr = sysread(\*STDIN, $buf, 1000);
+-	    syswrite($fp, $buf, $nr) if ($nr > 0);
++	    if (defined($nr) && $nr > 0) {
++		syswrite($fp, $buf, $nr);
++	    } else {
++		# EOF or error: select() would keep reporting it
++		vec($rin, fileno(\*STDIN), 1) = 0;
++	    }
+ 	}
  
--    if (!defined($mail_path)) {
-+    # A MAIL_COMMAND that does not use $MAIL_PATH needs no mailer found
-+    if (!defined($mail_path) &&
-+	(!defined($mail_command) || $mail_command =~ /\$MAIL_PATH/)) {
- 	# find the mailer
- 	$mail_path = find_mailer $mailer;
- 	if (!defined($mail_path)) {
+ 	# The timeout is based on time waiting for the fp data
 -- 
 2.56.0
