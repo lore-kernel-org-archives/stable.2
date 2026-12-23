@@ -1,75 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798054718;
-	b=eSZFaAUCAC0I3UvPibg8ON37PuCik3ohLskNL7i5nIurPu0yB8EW05RRWZ+DnlWeqF51
-	 zQ8MBzTqOgrRKch+sOmDQ95ZooyHz2Qh/s39exFAGwK6LbBXzjiFs6UNEq853t57FwrGB
-	 1LuvZIOkiXkBmHzU5IniigA0MZKzLtQqvgyMZpAPQOE5XA1wZpinBlSXvv8KNrMYtZ3eg
-	 heiXhNkcOIcBo94MIraTIe/ZO2FROe36wZy7qyaf35m8if8/K/VoOkJiutq2Jqd6RMy9i
-	 KzxADphBjzpxTL7XO6bVAgroHJJUukoBwl4mvs1isR21tzeQfLGkiPOPvZ4qERfamKg==
+	t=1798055023;
+	b=TnIrJEyv4dEanDAvyRqJRBPqoKE+ZAd4owxrTevurqSPZOa0DvWgYMUzZQ36Zon7PF9T
+	 FxwP0H7klfL/6E5ot5vg0nwvE+daSKVlZpctWnrtnlJNieC1AHl2aECNf8CFSUduEp+Wq
+	 dLVBJIOoteqPTRRNfEIoCIxx7WcE34VTHSgqG9tgLF7QFfkOo2lEcKfPz6wRSoEmDwjk3
+	 UXecpKBa1B+cWfozh64CbOy2tmUy00PsRDCn3opqtRwYk5jxz2xfBsd1O7Je3wOuSsfnD
+	 YZ+K0+u8nWuGSsotPHAUezLdaerKNq2xsVxKkwo7SZNMvEsfQJkS89uC1rVsAAqJbsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798054718;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=5Sy4Vpmfri0J0gIzRFLLj5vP33aecE/B+N/PvYbqq1Q=;
-	b=GrwtXBZRjytatVpPpmhAatDYP+Tg/YSNeFqpJnCeEAQ2xbfbiSUXy4qtTvmstfuOe6M8
-	 2zOqghoiZlGNUV3DLTzyIrrxY+PA56F6dz0ks5dDACu86aJhaitgYXm2JsCzWipONu63C
-	 5IpsvLxUVZDa+o36FjAvW1JEYjeyndwmQn1R7XisfAWlWhanknQjtjz1H4p8wD4R3b1Ug
-	 43H3V70PVI5zBhPt1dxvDU5AL5YHxw8pJT9MJuriVUc9GHmyylDTdcvUHSj7ulQStAmK+
-	 334uPhUaaSmyHTO/JxLmNAklcHvuxYPzvRqlyXJ78aQ1aWSvZK38OPcmmiBY7MnlhGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798055023;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=kqZq1YYwQkYC7dkan7WwaLswBP2yR0jOEAji1qKkZaY=;
+	b=P7Kk/1xnOTHXya+LVLKIaUS3ylolN5WJpAVR5VILl6Tb36vvdPKXPwqj6VZ4EyJYiTQ5
+	 Kirh7cDh+6lIy3/kp4Ht8yvY3avNxzdo0tt+iTIEuxhj8Rfm04X9xUtkzFyGp5aIopN1z
+	 K7UAo98VFrWsDwQfhgRelmoOXkaGUGk6sAuOFUgbFEokwepa6F5yVy6qTjRxkt2jR4vne
+	 1bRFzSjl4qICTkbDZa4ltOIEjtHQtQJT60sa9swWE06oZNlwT1OExX2koX9gV4EAZSZgm
+	 t+cmuolNIaPoNunSVdoZXd7hjwlQeAOF1kQaax4iU/cBmXdwUQfSnw145cqpw1Ow8oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m33paidx;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DCeHj5Bt;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C620A606A334;
-	Wed, 23 Dec 2026 19:38:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C620A606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30925606A31A
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 19:43:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30925606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m33paidx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798054718; x=1829590718;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=6atu8uAeNLgE+x2XRUqb/LQOUFw2LXS6vZWP5BwAhwo=;
-  b=m33paidxlQNsek1lPY98eGiqd+7lVbwB8bnEyNLKAR4VrOzYLRwk5pZ8
-   2/GwbRd4wE4f3/HKpF3r73+DNTi4s53vC4IbWZnUX5iFizsplHopo0bll
-   6B4+0HtCmijwKvEhhINo0f0eSW+pc6Qdk/nSVLyj44lXKJYgom5m1QAwR
-   ot8D4y4w+N/8l8tNvDHucwE2T8rkKxaKezaHNgbF4jMfwuwnSwSbmvpQy
-   I4hvjSdjoKcdHg4Hrr7dO5DzlBLADZDhqRyKgdE1rw69Ra+ge024fqYyQ
-   0KG4maEiuge554C9Jh0hi8j/AJB6lqCqjfdaAqtlZSjAFiZj5BnTOokbZ
-   Q==;
-X-CSE-ConnectionGUID: Fkut3HEfRW6k1b58Wy/G/g==
-X-CSE-MsgGUID: Q1DmDAhaRlKfRb0zf0Ufbg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="246007"
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="246007"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 11:38:37 -0800
-X-CSE-ConnectionGUID: ZHb1tQiHRU67RWEFrBKSyg==
-X-CSE-MsgGUID: 48HcbAWYRDG9AsNEKPYm6w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="19127331"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.194])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 11:38:34 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Wed, 23 Dec 2026 21:38:32 +0200 (EET)
-To: Nirmoy Das <nirmoyd@nvidia.com>
-cc: bhelgaas@google.com, make24@iscas.ac.cn, linux-pci@vger.kernel.org, 
-    LKML <linux-kernel@vger.kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH] PCI: Fix host bridge double put in
- pci_register_host_bridge()
-In-Reply-To: <20261019161636.2540334-1-nirmoyd@nvidia.com>
-Message-ID: <ae763f5d-507a-7716-db43-7e887f457e9d@linux.intel.com>
-References: <20261019161636.2540334-1-nirmoyd@nvidia.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DCeHj5Bt
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4efa7b71a17so1800391f8f.2
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 11:43:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798055021; x=1798659821; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kqZq1YYwQkYC7dkan7WwaLswBP2yR0jOEAji1qKkZaY=;
+        b=DCeHj5BtJ/OPr3zZfMSFhnjFl/W409BItv9F/TJWbYf+lvUGMolGU89dKlP2E+hd62
+         HN6cq7h/J2LeLSZRAnFx/uiNLfA9ZjsE5Q1pqv6M+W+oMOEhOIaTga5SKWDl47PULX3F
+         MYP1MrFTCems0Qp8+fNLt23GXCLA/qlvPrmMHup38skhDfhh++GyxfrB9UCs5XXWLOsp
+         r5nYPdyL5pF+ZfwATMWt51wA980g+xR3HYRlI7DZbxgfVdb8MLq9eVw7y8UHPmSwxPXZ
+         AHU+2ej1ZUTWKBjc87pOqNPyGiCZH3Xo2TC5oB7CYOlAArZcnpbVavlyiZs1f088BtiW
+         bc2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798055021; x=1798659821;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kqZq1YYwQkYC7dkan7WwaLswBP2yR0jOEAji1qKkZaY=;
+        b=vNmE4ByT3vGmUy40Syryrh6zxP2aieQkc5dFKJamoq23bN/1yLM65NqOtwidW1zPBt
+         R5GYBkk09FFi5kU6790gEI8zt7Yd6OHCezIu35kH07O2wKNM4/MrGOe3zY1NAlKt07sj
+         5kyQclkbUi0lNlY8qN6x0D0tSLljqp2qMhp7We7bEm+qRxz9u1wpFa3WkSOBMEaDPpHt
+         7g6G4sdLqsfN1otqtSzDJrAp/hWu2DNa8eKYSkKvFxNOvs0/c2X2g2wBE8s3x9OOYyym
+         g/Rr4XQyICEacNfq3hg8T7IXay9IlN2yiLOnU8Z1i16GWVVyrtq2nmTZq/Cabe/2S+Lz
+         bYIg==
+X-Forwarded-Encrypted: i=1; AL+hErF5RZHKugL6RJWHnr1mHlgfwBKBWe5hpuL+W1WbfOjzcotlkdxl5FXZ9pvkfgrXkifDVIUqNok=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/9XIm1KTtx1wn86ukick7J5Txo9MrbOHk1l1HJgr3VhIwDSvm
+	XhTF4HzIOrm3byxHrZ9R69zseojJN0VPba3vhXCBxEjKwO6oJqzAxe00wW5k
+X-Gm-Gg: AZFdTZfJVnXU50UP2tosQPJgP5CbBmgRI4+SU5dLw7cp8jVHS+y/jKIbTHm/KY8THwq
+	RSD0bBJVLq01yIcud4drp7o8VhFztQjady7LTkl/1mXrdLzIj6J3bK+y9gb++x/XkpX5N9U04bj
+	sywggbj3xiAD/iZeFlebnEbyxgNH7mZRhqfLH365wP83xauPeS0mNCXEWF9IvMbueOsCeie5exG
+	pv4R+i/68V+fA3Ze4gec4tZJNczNqJv69ap3lccswBWVNYDt/wCJZWr0aeBKPmxaZ1r91eYYr5B
+	wwusg/Fvwu6Etet8nT2S5qqEEr2xhv8bSUxZe1thF5asNT6eezAsvAnh4HzfUG8MoWKq2ovToGL
+	994s5GIxSoPTRxAYoN5E19i6WX0PC4nqrWPsNUTQQvmadoub9bbcQILJAva7Y1+wUP7jZafdbUZ
+	pOj8fPCr/JNAG4nY01B8NojZ0fTMxN8gGQgYtcxaFMMm9SY5ebWtxxvdUePJXoRZAmPVoQK04IA
+	FQcyH/r8Sx1fjnvaG1p0qC3X2SI/8oDZMOEpWNAP73T57kiR0n0IMfEO9ddiinGuj/lcXC9zB2D
+	j6uCIRCQ+YZOH6lYlv0ldL5Pb2GT2C06Cdiklb2ytlKWVrx4AQ==
+X-Received: by 2002:a05:6000:454e:b0:4ef:f7c7:a408 with SMTP id ffacd0b85a97d-4f005f070edmr8199556f8f.11.1798055021337;
+        Wed, 23 Dec 2026 11:43:41 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee238c2f9sm33030781f8f.57.2026.12.23.11.43.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 11:43:40 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+X-Google-Original-From: Tristan Madani <tristan@talencesecurity.com>
+To: robin@protonic.nl,
+	o.rempel@pengutronix.de,
+	socketcan@hartkopp.net,
+	mkl@pengutronix.de
+Cc: kernel@pengutronix.de,
+	linux-can@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Tristan Madani <tristan@talencesecurity.com>
+Subject: [PATCH] can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
+Date: Wed, 23 Dec 2026 19:43:32 +0000
+Message-ID: <20261223194332.3608401-1-tristan@talencesecurity.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,74 +101,42 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-On Mon, 19 Oct 2026, Nirmoy Das wrote:
+j1939_ecu_unmap_all() removes ECUs from the address table but does
+not cancel their address claim timer. If the 250 ms timer fires after
+unmapping, j1939_ecu_timer_handler() re-maps the ECU into priv->ents[],
+creating a stale reference that keeps priv and ndev pinned.  Repeated
+interface creation and removal leaks network namespaces.
 
-> When device_register() fails for the root bus, the unregister path in
-> pci_register_host_bridge() drops a bridge reference with put_device()
-> and then releases the bus with put_device(&bus->dev). The bus release
-> callback, release_pcibus_dev(), also drops bus->bridge, so the bridge
-> loses two references for the one taken when the bus was set up.
+Cancel each ECU timer before unmapping so the reference held by
+j1939_ecu_timer_start() is released synchronously.
 
-Now this largely tells where the double put occurs and how (=spelling 
-code out). IMO it would be better if this would be written from a 
-different perspective that is, who has the ownership of the reference 
-which makes it obvious who is responsible for put'ting it.
+Fixes: 93a27b5891b8 ("can: j1939: add missing calls in NETDEV_UNREGISTER notification handler")
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+---
+ net/can/j1939/bus.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-> This frees the host bridge before pci_register_host_bridge() returns.
-> The caller then drops its own reference on freed memory, either in
-> pci_create_root_bus() or in the devres action of
-> devm_pci_alloc_host_bridge().
-> 
-> KASAN reports the use after free in pci_host_probe() when the bus device
-> registration fails:
-> 
->   BUG: KASAN: slab-use-after-free in pci_host_probe+0x17c/0x180
->   Read of size 8 at addr ffff00000699d840 by task insmod/61
->   Freed by task 61:
->    kfree+0x274/0x4ec
->    pci_release_host_bridge_dev+0x88/0xa4
->    device_release+0x9c/0x1ec
->    kobject_put+0x138/0x24c
->    put_device+0x10/0x1c
->    release_pcibus_dev+0x30/0x60
->    device_release+0x9c/0x1ec
->    kobject_put+0x138/0x24c
->    put_device+0x10/0x1c
->    pci_register_host_bridge+0x63c/0x1244
->    pci_scan_root_bus_bridge+0x110/0x24c
->    pci_host_probe+0x34/0x180
->   refcount_t: underflow; use-after-free.
-> 
-> Tested on arm64 under QEMU/KVM with KASAN, using a test module that
-> occupies the pci_bus sysfs name so that device_register() of the root bus
-> fails with -EEXIST. With the fix, pci_host_probe() returns the error and
-> the devres teardown completes without KASAN or refcount warnings.
-> 
-> Fixes: 804443c1f278 ("PCI: Fix reference leak in pci_register_host_bridge()")
-> Cc: stable@vger.kernel.org
-> Assisted-by: LLM
-> Signed-off-by: Nirmoy Das <nirmoyd@nvidia.com>
-> ---
->  drivers/pci/probe.c | 1 -
->  1 file changed, 1 deletion(-)
-> 
-> diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-> index 9a178e0e5f7f467..86dbfd4873963e8 100644
-> --- a/drivers/pci/probe.c
-> +++ b/drivers/pci/probe.c
-> @@ -1149,7 +1149,6 @@ static int pci_register_host_bridge(struct pci_host_bridge *bridge)
->  	return 0;
->  
->  unregister:
-> -	put_device(&bridge->dev);
->  	device_del(&bridge->dev);
->  free:
->  #ifdef CONFIG_PCI_DOMAINS_GENERIC
-
-The code change itself looks fine.
-
+diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
+index eb9a3fd847f42..e66f82997b376 100644
+--- a/net/can/j1939/bus.c
++++ b/net/can/j1939/bus.c
+@@ -110,9 +110,12 @@ void j1939_ecu_unmap_all(struct j1939_priv *priv)
+ 	int i;
+ 
+ 	write_lock_bh(&priv->lock);
+-	for (i = 0; i < ARRAY_SIZE(priv->ents); i++)
+-		if (priv->ents[i].ecu)
++	for (i = 0; i < ARRAY_SIZE(priv->ents); i++) {
++		if (priv->ents[i].ecu) {
++			j1939_ecu_timer_cancel(priv->ents[i].ecu);
+ 			j1939_ecu_unmap_locked(priv->ents[i].ecu);
++		}
++	}
+ 	write_unlock_bh(&priv->lock);
+ }
+ 
 -- 
- i.
+2.47.3
 
