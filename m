@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798034776;
-	b=NJ/Nbc8MdYSIfxwcLLzdHQ1M1cWaeXst4LyzRVqmx6oAxUCJkKJhNb5qLLJoC6ku6hnH
-	 UybU++DBhGlcmsE995fdPNYDDnLfwMX3mumLmwvZlkEInV4JqGDDIHvS/NhPFu83y+VsQ
-	 NZCeYaC+9szcIyETomfu7DLb7CqpNgiGooVPw8eMkFJ/eYmog1QDUV2EblypP/GcggtyF
-	 vVI1i7DQUrtpz2XWTVtGDBXMCmYbGcE6Qi5DAeChGpJMeO3qaIwfuvZXNn+j7VHdgmF4V
-	 ZgxMvaBihWKvrw1vT8qML6FUaycaIxXgk6Va209wphOocZ//oNKRyKGpQ7Zy75hqCJg==
+	b=ZAmy0ZPE4oXiaviWb9wz7ESOvwk3zzs56lcrZgsEgOzl+zzdTayqutbdSQsdCgBP/48C
+	 H5mBBzhR8MjrMpmkejiuEPMoXLYUv9cwZZ3nlTYapUygFCAENpjVz0I8zZHqi3HiqSOFd
+	 n9FSL5wcXRGjynaXwucEknz/dVUR7pCNz9rsSAKnGdL6jvzdB1Q5xo6MrEeS1pfp6oXbD
+	 3/9QzgzUFojVCWYWxTMSLm/Qp7+RSKO/C6b99yr0uk/rsp/0/fBU55F87nCoUhDcl83kn
+	 lo3FMVabRn2f5PHOl8pD+9opzR2vR4mjb6x+u77IwzdpN30f/Y7RrmVz578tdjEHASQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798034776;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
 	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=tmMikE20FdjMAHLXMRvHdpYNPK2+WzdHXcMJrH0Xcfc=;
-	b=xbLCBt9spdLz83Dp01JqxcOPvoeRAIxCL9NZ3a/kSEw3RBlaMPen2viRMCJcG/VjxHDC
-	 ECx+0/sS7ZcRhIeUc6/I/jK/MVGwW8ezMj5SaLY6jI11LoEn+2edMKvE9UKkIwYXgg3U5
-	 wBAJb6Aw2m1XzcVEjAaJCGaX+4G2FkgrUgcgSSoS9q/5DClXwEB3zN1oLC8/DxWuM9oOi
-	 HkggdDj1YT+geWbp1kin/BXFqVRkx52GlkYtcfJImDWIz9m6wh70iw2ExqCIvzBt1CZ3s
-	 6sKIbWYxiJcgNnxBmjzBY5uuW0qIlxugzohZrS2xqZ+MbHqJqirYIPc0/0mIYlc8bTg==
+	bh=XcA4umSlqgny9l8usp7XUN1wmn4h2869CuyCjKT9Jp0=;
+	b=Np9n+UliwFxnjh0kMKR9ZddpZIfRl94DvBjA7zalhmodzp+623fgNCdMpOCKdSHv+7nd
+	 Gj3CjIP7pIVljdZHqZIMBGm12oGkan1kPinnTXrHpu5Rm4sN1m3wxpS/EHjODegytsMi8
+	 qUwJvEjSZAasAZBPIi8cBxU60Du/tWawou72nI19RfDXbpnw+GJzMyaGw6p3hPZNEmGk9
+	 YCJ05r2z5chGPgmTebx8+jeWoxZMPrFEFgzlaWOvbILKDHSLbGhTsQ7OG6GP5cCK/i30F
+	 kzRvh2y9l3YEQWO7H2O5bTobVtNlulQ0pKfdWSZ6IWCL/OG1VBEOChUts4zA8rovJKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1SacDNg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7aWDrQi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3666F606A338;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84C44606A683;
 	Wed, 23 Dec 2026 14:06:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1SacDNg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B5861F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7aWDrQi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C31F1F000D9;
 	Wed, 23 Dec 2026 14:06:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798034776;
-	bh=tmMikE20FdjMAHLXMRvHdpYNPK2+WzdHXcMJrH0Xcfc=;
+	bh=XcA4umSlqgny9l8usp7XUN1wmn4h2869CuyCjKT9Jp0=;
 	h=Date:From:To:Cc:Subject:References;
-	b=Z1SacDNgra1wpI4drQbHioyORlNos97BW4M3jNqTjBlnBgBtfn9ILhO7YMfck5r8Y
-	 yzjwPkLUAjpwFeJpIZOCFi92nyLcP4XEC/9c5WQZUvxMmOhYbxoPJzwPCc/IwLSAwn
-	 KamSzjWu8DfXGUdFlQst+lIlBZXzhPzvVBhVuoQ6rBcEKTzv5uGX2UOWc7DtkuTZE9
-	 LS6sycliACynSy01rLnpFyld4KVT8jwhCH2CiCVaO3guLir1pboL3MW2otBpJJIQbu
-	 sNsWr9rqMZ+ZAQ7JMJ2zpthltinvQ9SV2f/Z+OWFHKwcceR/WNHQt87z/rttBB8QYp
-	 qcj+ZOHUCqfNQ==
+	b=E7aWDrQihvI6mePso1KPUmnC+28G4m4pWaVGj+AhMrfjY2JDP1mQO36VZ4O7sYYr+
+	 QG8yUvqNh0U21JTCH4mc4UR+N7TPjuuotYb9sFfZTpXkGrav0jE86hqv2DvO9Y2tMf
+	 P4aKoHk2raoAH/YntY0P+OsOY+is7vZyVsHkRxEOMeJy0u52dHV+dP7Nq9gOlPOzyy
+	 rbym1hOAIdMvwl4bCmkg658SHHF28j/LzM9acUloDnKLRN6LsSbSgoCmhvhEMXVdhL
+	 Ct7UErmU6UOr2GFGZVPnbcv1NWyVDdI0uR7AguFEB1s8pWmop4eOLs42w7Izu2L/0P
+	 ajpJtTa1ZeSCw==
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xgMyt-00000008hGZ-1AqT;
+	id 1xgMyt-00000008hHf-2xAP;
 	Wed, 23 Dec 2026 09:06:15 -0500
-Message-ID: <20261223140615.084988272@kernel.org>
+Message-ID: <20261223140615.511374080@kernel.org>
 User-Agent: quilt/0.69
-Date: Wed, 23 Dec 2026 09:02:01 -0500
+Date: Wed, 23 Dec 2026 09:02:03 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: "John Warthog9 Hawley" <warthog9@kernel.org>,
  stable@vger.kernel.org,
  Steven Rostedt <skippy-the-bot@goodmis.org>
-Subject: [PATCH v2 2/8] [PATCH 2/8] ktest: Do not prompt forever for a missing option when
- stdin is closed
+Subject: [PATCH v2 4/8] [PATCH 4/8] ktest: Close the console when reboot() is given a time of
+ zero
 References: <20261223140159.377654387@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -67,39 +67,35 @@ Content-Type: text/plain; charset=UTF-8
 
 From: Steven Rostedt [BOT] <skippy-the-bot@goodmis.org>
 
-When a mandatory option is missing from the config, get_mandatory_config()
-asks for it on stdin until it gets a non-blank answer. If stdin is at
-end of file (ktest run with </dev/null, from a script or cron), <STDIN>
-returns undef, which is taken as a blank answer, and an option with no
-default is asked for again, for ever: each pass prints the prompt, "Your
-answer can not be blank" and two "uninitialized value" warnings. A
-config missing POWER_CYCLE wrote 389 MB of that in 10 seconds.
+On the ssh path, reboot() starts the monitor when it is given a time
+(defined($time)), but since commit e8bf9b98d40d ("ktest.pl: Fix missing
+"end_monitor" when machine check fails") it ends it only when $time is
+true. A time of zero, as reboot_to_good() passes when SLEEP_TIME = 0,
+starts the monitor and never ends it: the console is left running, and
+its terminal settings are not restored, after ktest exits.
 
-Exit with an error naming the option when there is no input left to
-read it from.
+End the monitor whenever a time was given, as the start does.
 
 Cc: stable@vger.kernel.org
-Fixes: 8d1491bae72e ("ktest: Ask for the manditory config options instead of just failing")
+Fixes: e8bf9b98d40d ("ktest.pl: Fix missing "end_monitor" when machine check fails")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- tools/testing/ktest/ktest.pl | 4 ++++
- 1 file changed, 4 insertions(+)
+ tools/testing/ktest/ktest.pl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/tools/testing/ktest/ktest.pl b/tools/testing/ktest/ktest.pl
-index c80fe65..285ff07 100755
+index 57c1f92..2e60098 100755
 --- a/tools/testing/ktest/ktest.pl
 +++ b/tools/testing/ktest/ktest.pl
-@@ -673,6 +673,10 @@ sub get_mandatory_config {
- 	    print "\[$default{$config}\] ";
- 	}
- 	$ans = <STDIN>;
-+	if (!defined($ans)) {
-+	    # No more input: asking again would loop forever
-+	    die "\n$config is not set and there is no input to read it from\n";
-+	}
- 	$ans =~ s/^\s*(.*\S)\s*$/$1/;
- 	if ($ans =~ /^\s*$/) {
- 	    if ($default{$config}) {
+@@ -1573,7 +1573,7 @@ sub reboot {
+ 	# Still need to wait for the reboot to finish
+ 	wait_for_monitor($time, $reboot_success_line);
+     }
+-    if ($powercycle || $time) {
++    if ($powercycle || defined($time)) {
+ 	end_monitor;
+     }
+ }
 -- 
 2.56.0
