@@ -1,102 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798009858;
-	b=GJr/kpsGuOp4MG77tr07wUmPqAqR9uEFwH7Xx3RwcyuY9S4inR6DO1PyJQJdGK0x0yf4
-	 m5OAEca7bTazvH8NpvB3ty1b+tb4KBLObnkJXLWXBDrYZD96S5c3V5cBxWubLLbZq/mSL
-	 ZVcW+BvkcctmpV51c1P5FjWVysqNkbLI4fAdoNQPaxj63hn69Axdf5ZvIadz3Ii47cNKW
-	 wRmJVl+2QMnvTMPxBi6ayQ2S+Ydg9/ZHCF4wXBh2+hz7ia1PF2vmf4iO0EYiflx3Calid
-	 6Cmf2K6B9oH0GR7pGeV0skjDH81tZHNJtgujzraejQh9tP71UJW2Uenfzgb/gvh2A0g==
+	t=1798010618;
+	b=GqtytmlPGlSV4tEzUZ/3Hqp3LWUvFJNefl/MA41lCgk8LO59GQaMSJM1qpgcevPVKmjW
+	 Qs2hVM5wrHwmWLVXYPgl8J527ga0FrirybfE3kNc0MixgTkAGC1ocblxA30SRu3SWEpWw
+	 40qhqjSnOz49hrcAQu0F8LmbQR2zweoX8BY/H79JLJq7e8hDb2vA/gvHv+PVub2oS6aC+
+	 a9nMGiuIIGeYvMBdcj9825b1HEBX0k78G2UEJp1hkGBJAfpr6hDmpWce9+m01QH0Kz5Yq
+	 q8/oNrrbHmBt5LBmoeZLNfl1gvIH7PnSv5JbaZEg8KUPUOXx7BmoAX7NY60QC4yitiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009858;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rMAMjSexYsaHM4dIY1GjPUe3nJXN42N2+4M5BJ+jbdI=;
-	b=Ic6UcOB+Hd7UNlaBd4z5clrC5gaQdPuFSwFsQzUnByi+rHDyQGHKDug5e7YDpS1HwbBW
-	 lXiP3FOpMyrrGjqHhGFaAaeiAiszTUtWrIQ0Aw01/qkGbWll/eUtJ3vfzEmWgWLs9Xl3U
-	 4TH2IJZtNHmOllC+GUadBrAGLN5ii0xUF3tlhhbiq5Zu8a3zb1S2zpmZGnA+Mr66j1bgP
-	 tvoQ2LTDMBwwTtLP6bPNMUkdaouqTf6zk/Ezh/wkYHRFB7FeXqCIfljiOUjNX9N3vNhTA
-	 NUeq8S38iklog+anmTr8DmJkefztxoAgirDxoMhIn+zKmPJw0yD2eU0UohJ63dNjRhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798010618;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=ohz9oI61Y8ibC82aUXUU/UeLd/Fh2kuEECquJ4pugN8=;
+	b=Sd3uIruf7QO2i3w0G9yhmkANnr1GC/PLhjXigHpr6ffXwzQPRnIhRPDzg73+f1GHjFOq
+	 XvVTtEWheLir0fR2QMWr95QacKrGk3qjBr0VsnRaZ+M9lLg9IJES8/Qk1VK+9EIVxPd2C
+	 ZjaBWyGzNGX7LugVbbe2IjdCqhJsR/hFsGbBevIBQl8sorJy6D+4st0FUeoHKhATDHurg
+	 6PBHuWj/uQK/A2U2DUtmvc6Kyz/Urd0uzA4tMlCPV+w0uRqHVyvb3Yb3g1DxgK1ywqrlZ
+	 KZdHf/9qc9Y7ksxkcV4Szh0459B3N72Qt1A9RqNLi0+lzupzHxNgRKSHzShDkUeqZpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BcdBxh8H;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XstZPBhn;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C185606A334
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 07:10:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C185606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A086B606A333;
+	Wed, 23 Dec 2026 07:23:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A086B606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BcdBxh8H
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b9c7878cc4so202523a91.1
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 23:10:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XstZPBhn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798009856; x=1798614656; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rMAMjSexYsaHM4dIY1GjPUe3nJXN42N2+4M5BJ+jbdI=;
-        b=BcdBxh8H2b37vK83UEh1MYyx24ut3oUrZ/yl7yYK1P5exnJw7h1+SHMj5J87i/6/D6
-         qFGOv0d+d004LpFQ5RZKQIcqngDNGc2JJPHMpmobWjhQgV2hC8l6wRnACB5yXwpBt9pm
-         S6D3V6z8z0ZiVOrfSwF3ZOptCkmICZU/xBtziJSQizfNXxNNo5ddyPMghzqeLrIdUA8g
-         8j5QGP2VdQgalTgwM/yJKB+H2atXtLwKU9H21BpS43cMKF+GpqUvVvtLIckOqOz9nskK
-         2ne2ylTWY8P2dNcrsj++w756ou5AKHLsZQ00u8olrmB1IaBr1ghWUPJ1S8cdrKlXHCzf
-         r+Sw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798009856; x=1798614656;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rMAMjSexYsaHM4dIY1GjPUe3nJXN42N2+4M5BJ+jbdI=;
-        b=sv+8JDbVnMh8cOO5kfVWsm6dD9TyZg5GaYuSG1P5H0CLkuRs66Mdhkd0gI03GpzJ0K
-         iEG9Spx6KS27+GW3sXODv+pp47/5XeDeVnj5PA6ARM4R9NVbKTprVU6M2ftVnqAD5Q1I
-         7MIEUtO/gqsASROq6HPG0YVSx4FvbOD25Y85FyzCpyHK2rMfMbKxZeeARsCZK6/1PRwZ
-         wB+qWP+ipt9/4E3xeNTVOmeOUPgqTu1X82a4vAaheN65z2i1ZRVDVDsln9TWUY1+u43l
-         WAXBSP2+E0gBd0IJlwenJ0/bxUwFEvqmSbWLfbL6m2XEF7jfkPTtgtl2914zhS4iQ3SF
-         Gi2w==
-X-Forwarded-Encrypted: i=1; AL+hErGUHLcELCEEvOQzJCIMqeqd8xSpVokFKGnIUXCFM+vfHeLry/eJCztCxm9H+/3VZUy4IwhvELg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDaFAjgYT8IuHwrCJV3gEwAx7Ml/bG8bwZBXpDG7kBRvJZthBR
-	/2F+5rqofYuE3euwKfcU68BDlbxG5fpZvup/xXwHAzYiXAd1goPoNZE3
-X-Gm-Gg: AZFdTZcNCjar18ungubnid+5U/AzuCn3XUbyEzpHoudXl6hhOUNRDSJH6TeG/uKLRCl
-	lnGU2OUjco/nzytXgFUi/GgJl4ih0jvbQqK5NX5AWAxgat3qN3EUW6/BqrTOtj4z74rRapLuwpd
-	rmI9wmTnvWfNCGJFupYLZ/KcCK8vMcAss8DAfkEtpzsKBqV4+Y+pEWUTDK/nk9PRV3VwX26ZChQ
-	kG7Zn6vhVKVX/QZ6YynuSyVUExsh1hVLt9c6KFc81EVhKRLHJk5QVnMim3pYeIwJwig6rwMVFSg
-	nqbuVCzlZAVFHFiMw3CSmdiNnig809stMyBepxdf+wcFCM++FylZmUC6KU9lemmoj/JP6j+SauG
-	ixNZz3hTkfNfPDNDjWxpcTEeydQHyOOshW6POU7RVhQt7g2mVQ8TzJEknzPKzt7z9eDKFhyoJrE
-	4Yl1VY63/9xs5zhhtJGDBpKccrLv7AQ6pA65xOZSyaVcW7tN8yEVCSapbyDkyvzex9tuXKABIdy
-	FtUn7QiI0bpSmotPqDDP4L/lTfLn4IweGF4QJOcv84wi+9PZnRLPFpXT+plOH+1tUK5qUDw5ya+
-	HOxC+N8EbKw0cytJIgDzEkeTSthMT36V6DxxvKzIYNaG0ojVL04V9jETjTlyA4lbBPhZYUgR6J5
-	taeSnoClbGZOGx3jyLD7UXGiNw3NRJJ4qpG6xLIpLqTjAFnb/M38E05t0ApJ6NLBf5w7KyrmlFF
-	9bO1yOBsZRWakqmLnJFVb92bQBx31DlCNak/C+fqKVIQmrb6IQ3a4uEK+kYm2Qxl50cETnP2TXp
-	EFjqG7hkcr6nF7IVwPI7Eg9iQ==
-X-Received: by 2002:a17:90b:3b8e:b0:3b0:9a3e:bf8b with SMTP id 98e67ed59e1d1-3bbbc0e1267mr6270323a91.6.1798009856492;
-        Tue, 22 Dec 2026 23:10:56 -0800 (PST)
-Received: from cachyos-aura ([2401:4900:6877:cbbe:2edf:91c8:19fc:29d3])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3ba0f1dd4a6sm18588763a91.10.2026.12.22.23.10.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 23:10:56 -0800 (PST)
-From: Navon John Lukose <navonjohnlukose@gmail.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	Mario Limonciello <Mario.Limonciello@amd.com>,
-	linux-pci@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] PCI/PM: Skip the suspend_noirq config save if runtime-suspended
-Date: Wed, 23 Dec 2026 12:40:46 +0530
-Message-ID: <20261223071046.7311-1-navonjohnlukose@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CAJZ5v0jDYcCR=w3yoFtcwsHZAy4umHJ1-8gYW_Fifg+o8aeFWw@mail.gmail.com>
-References: <20260923022511.24932-1-navonjohnlukose@gmail.com> <CAJZ5v0jDYcCR=w3yoFtcwsHZAy4umHJ1-8gYW_Fifg+o8aeFWw@mail.gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798010617; x=1829546617;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding:in-reply-to;
+  bh=ohz9oI61Y8ibC82aUXUU/UeLd/Fh2kuEECquJ4pugN8=;
+  b=XstZPBhnpCa2jTAn5ClSt2te5TLicsaOvA6PPdIDgxV3Bdcu5yCu9iJs
+   WPyD8GB76rpKZj10qcWupKCpC+MHPU2f68/hy4Fv1aejo3tNEvtACxAwW
+   RWjp3/aEDudc/dDeXs4zzMQEU+OwakNao69OYa+IZrQpyzr/NWDPd2AOS
+   akxFEwWaqgCYjOAS+EV7E+wNoCxFKDiZIPHjd2FTusFsNNq6ecpyoM+nc
+   2He9NdJZv2Lz1jdjuCGbzvOt5fz1Ge4t62BCxcGOsT6WuksAjRzivGPEv
+   UTD0VSxVub11Hn26MbIIYHE1VsEP3TYplm/Pwjw4AUhHwdKIkA4qwagyk
+   g==;
+X-CSE-ConnectionGUID: 2tl1uT4kRv+ZmJAL1tFPNw==
+X-CSE-MsgGUID: p3nY7p9CTUOufNEN7YhlIA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7061557"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7061557"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 23:23:37 -0800
+X-CSE-ConnectionGUID: 8YAzaXpvSwq7QPJANnpgdw==
+X-CSE-MsgGUID: Ba9jzO2HQZ+3bSsOQ5+0+g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19484332"
+Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 23:23:33 -0800
+Date: Wed, 23 Dec 2026 15:23:30 +0800
+From: kernel test robot <yi1.lai@intel.com>
+To: Gary Kim <gakim@janestreet.com>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-nfs@vger.kernel.org,
+	gakim@janestreet.com, Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>, Jeff Layton <jlayton@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Eric Hagberg <ehagberg@janestreet.com>, stable@vger.kernel.org,
+	yi1.lai@intel.com
+Subject: Re: [PATCH] nfs: account for folio support in nfs writeback
+ congestion
+Message-ID: <20261223150624.c305e9ad-lkp@intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,21 +82,82 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261217163125.1923680-1-gakim@janestreet.com>
 
-On Wed, Dec 2, 2026 at 4:32 PM Rafael J. Wysocki wrote:
-> But if they are now allowed to runtime-suspend at least sometimes, it
-> is better to simply runtime-resume them upfront during system suspend
 
-Tested on 7.4.0 without my patch, and it works. Over three s2idle cycles
-and one full hibernate, the config space of the driverless SD reader was
-the same before and after, and the reader and its root port
-runtime-suspended again.
+Hello,
 
-The port still reaches D3hot in s2idle, and S0ix residency is the same as
-with my patch (28.0-28.5 s of a 30 s sleep, three cycles each).
+kernel test robot noticed a 22.2% regression of filebench.sum_operations/s on:
 
-Tested-by: Navon John Lukose <navonjohnlukose@gmail.com>
 
-Thanks,
-Navon
+commit: 4e9834f171f4443bbff26f89d78ec07a99eeca38 ("[PATCH] nfs: account for folio support in nfs writeback congestion")
+url: https://github.com/intel-lab-lkp/linux/commits/Gary-Kim/nfs-account-for-folio-support-in-nfs-writeback-congestion/20261217-113104
+base: https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git 14f0bcf3021bd53d58a5a0edaa37c64521f9c6f0
+patch link: https://lore.kernel.org/all/20261217163125.1923680-1-gakim@janestreet.com/
+patch subject: [PATCH] nfs: account for folio support in nfs writeback congestion
+
+testcase: filebench
+config: x86_64-rhel-9.4
+compiler: gcc-14
+test machine: 224 threads 2 sockets Intel(R) Xeon(R) Platinum 8480CTDX (Sapphire Rapids) with 512G memory
+parameters:
+
+	disk: 1SSD
+	fs: xfs
+	fs2: nfsv4
+	test: fivestreamwrite.f
+	cpufreq_governor: performance
+
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <yi1.lai@intel.com>
+| Closes: https://lore.kernel.org/oe-lkp/20261223150624.c305e9ad-lkp@intel.com
+
+
+Details are as below:
+-------------------------------------------------------------------------------------------------->
+
+
+The kernel config and materials to reproduce are available at:
+https://download.01.org/0day-ci/archive/20261223/20261223150624.c305e9ad-lkp@intel.com
+
+=========================================================================================
+compiler/cpufreq_governor/disk/fs2/fs/kconfig/rootfs/tbox_group/test/testcase:
+  gcc-14/performance/1SSD/nfsv4/xfs/x86_64-rhel-9.4/debian-13-x86_64-20250902.cgz/lkp-spr-2sp5/fivestreamwrite.f/filebench
+
+commit: 
+  14f0bcf302 ("Merge tag 'hardening-v7.4-rc8' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux")
+  4e9834f171 ("[PATCH] nfs: account for folio support in nfs writeback congestion")
+
+14f0bcf3021bd53d 4e9834f171f4443bbff26f89d78 
+---------------- --------------------------- 
+         %stddev     %change         %stddev
+             \          |                \  
+      2982 ±  2%     -22.2%       2321 ±  2%  filebench.sum_bytes_mb/s
+    178996 ±  2%     -22.2%     139297 ±  2%  filebench.sum_operations
+      2983 ±  2%     -22.2%       2321 ±  2%  filebench.sum_operations/s
+      1.68 ±  2%     +28.6%       2.15 ±  2%  filebench.sum_time_ms/op
+      2983 ±  2%     -22.2%       2321 ±  2%  filebench.sum_writes/s
+    203.11           -11.2%     180.40        filebench.time.elapsed_time
+    203.11           -11.2%     180.40        filebench.time.elapsed_time.max
+ 3.771e+08 ±  2%     -21.6%  2.958e+08 ±  2%  filebench.time.file_system_outputs
+     20196            -5.1%      19174        filebench.time.minor_page_faults
+     13.00 ±  4%     -17.9%      10.67 ±  4%  filebench.time.percent_of_cpu_this_job_got
+     27.11 ±  3%     -23.8%      20.65 ±  4%  filebench.time.system_time
+     14644 ± 13%     -26.5%      10757 ±  4%  filebench.time.voluntary_context_switches
+
+
+Disclaimer:
+Results have been estimated based on internal Intel analysis and are provided
+for informational purposes only. Any difference in system hardware or software
+design or configuration may affect actual performance.
+
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
+
