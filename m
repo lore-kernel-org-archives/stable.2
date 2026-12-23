@@ -1,100 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798025089;
-	b=HzdmlxkhuBwzY2HshJos0NgBtkaswdS1pWoEOIs/O8iJL6+BdQeMTBXgf9dmqCqkCcY1
-	 ZSZ4QU8HzisRkqnJuwFHBgrtB/Gs82WGv5VjdHNaemrkxdxPLoC6E48KAD6O0wk9woRlw
-	 /CsOgqshwm8CEZIotmqkzDBC+dUi7odB5ZEyo6eZszd0SryDX789VXRuVftz4gsUwGj4b
-	 4gwOabhih1DuD9t4n+LSSX0Yrq6pJfY+CblFVS3vpGyBkLTlSFGzG74PF9QGi9XK2Ds+d
-	 S9r5HDmqzogQ4C2LGk0We4wlI920fLAYpOvfGtNiZm2d6ACaa2et/X7TiKddxR30GDA==
+	t=1798025408;
+	b=vyZMttwREgF5C4NJyhpxshn1NaBemKvmFRes/MW2HS5iHdJS3AbGkBufqTmmpTAOPRvs
+	 WePiVTlSKUH8IXH0Y6b8qO96axm1m5BafHJP55TzXY5QntxrR0mYFhse2RCGFaYGdy3TA
+	 QM/qUukd8ml19YFg388ydCw3XMm8frot6baRFSC+7azMgWwaoDJy0x5hVYoOUjUhB7m1R
+	 D25Whu2dsJg7P+35CkeC3yszI+R8XFKlrBtXoihe6El1iozTEK9UkLFDtajBw5j0vpjA5
+	 x2tmKnocHbjuA38tZuCZ3rpd+a97WCdgBAP4H4IVLEoi+OpR6W2dJ9nd+MY3ihXbWxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798025089;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=P79PH7cXvalyeMwbPG3ISoaBee0ik3OPCCsJACziF1c=;
-	b=5Wkba2Z7YqeJcFkUA0MivylWUeWLY5mMoeTM0mVxXskyF34DABQzWfbp8kP8UYbZpiQ8
-	 NyStJ9YHTokSaEj6Iidl0r8wCShxlmwPGIk0euX28eEF9ff2r+YJGIuYf//NxH5SKkREe
-	 thKhymmpv9SodXbya2rLw1kqCdtrwXZ0fAnRs7qheOPyejpL7IIEgf6fA4UjbHcRPGoIc
-	 bTv5QdXVLt08LfR8kfaNZcnwyxFpl/fopRoioaEsSptHV0YoqygcgU2Zgtl6Ebfq2w/pl
-	 RllRvISlfJtgD/gqR7Bt7ZE4QqaCDX8BOWfWb3x/OhS81tw0T3ea/NZtS1jVfTsysnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798025408;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
+	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=6i9VG2chCKOHnir2R76tcAt7SW3y0cs3dyCAKtx0CoE=;
+	b=RQL+PoNCIbOdE1dM+OaKoHoYY89kXuwfjoX7csZik5OWYz0upz08M4KqDMbZGELJZS6b
+	 o1s/z2Gd5evGGBKD9XIlUZ9MvT8isencUF2lyrObntsVqZnlv+ZjIrQTSrWgYmPF2mJdr
+	 xUR3SniOBx3duygUp5EHiFQIHBMFbMei3byRKsjTAX69Z2KwtICz5r18eYQ5PetseDE1o
+	 F5WuzsAQYlCty6L//4JRHBtmdDVYHk7x0PBNQjy/GNVok+ueQQrof1fUPbBmRj3d9MMw+
+	 2NzOtByp0x3BFLQzTYA0Ub7kbYQPOCCrfxq/CBsSaltSyLNvlhPDe0sNtbbqGIeyyGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CNOnHd97;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmqydHOh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E555606A31A
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 11:24:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E555606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B953606A31A;
+	Wed, 23 Dec 2026 11:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CNOnHd97
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c56bf0629c1so342013166b.1
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 03:24:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798025087; x=1798629887; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=P79PH7cXvalyeMwbPG3ISoaBee0ik3OPCCsJACziF1c=;
-        b=CNOnHd973gjhc4kjSdzBKyu8fMgivqRYJtNJvCqgfYkpBwsYyaseNg/HMDYe1ttw5u
-         P3QCn2+VvZPXn1cYOxGdGBp6WiyoCkBXoRvwJ7nBNnj6t8/raCljB5zxXHD+VFVsP4lJ
-         BAT6q8Bk0cmL4uLMciLFJc8oWXAdNI0Stw4sOQbQeuJHUYpgc+IcDgwklkKml4fpiKOQ
-         zNJbAtK2xyYc64u2sqPJwHUlvALh0sd6G0OKN2sGlsq0o+ZSCXOS++QOpBtBiv/O62HA
-         wfQs9Qh9qdJ7Dgnd8L/xOXL+5XW1EFkoL3VIbBPlujpPDK59jjNxhRmPITonfxfJhEzz
-         oK7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798025087; x=1798629887;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=P79PH7cXvalyeMwbPG3ISoaBee0ik3OPCCsJACziF1c=;
-        b=FTGVxcntDU3Zqtc2ldlrUAcKX8g60BLjMF4nmxI3TehF9v+hsh8NdYIMl0nyN7hZ/W
-         Y3X8OjsSz3Wr1LN+chAzZAHnJYQvAuO1ItvcKDsACGxqO+tw4KMHYh0j4LJQbEJfMufR
-         jvmcTG5q7g6AE4qH2HT/C3FMpciYlNxECq+POggvOwH3rBqa0YG4ffkdUSlM14lc5D/+
-         qMbKYCRtRfHz/yWlsZpuAgMA06KPq6Eut4hEZ9YysEy0EwOGqvU7fTG2scI9OcNfsl7U
-         1U5ouMxLAcC5zXNucvjvNxyhdvN17j80u7LlnT97Y0FIe2GLyuY1Qb7myJH1i+DpKb0m
-         t6rg==
-X-Forwarded-Encrypted: i=1; AL+hErH9b7u8+wTtrCaFDQ3m5QSkld52EG81Jwa2ORWEHimdiaPORrASEgPKsSaiHriq5vIp9ii5X6w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMyT6YiXA2O+GQNrLbiDOGl6Shd63gEkET/BUMYFVHLGv94SB+
-	PIFbq+w1/Wa/cPGznyetbrlweUjy5HIZ9Qq9LgT/C6UnMWsAgK1rBrCu
-X-Gm-Gg: AZFdTZcwiuWQ7oTbxx9F9dyKMC3mF+aL2flMlMd4wWzHckSQ6lLMwzf4QIHXnBqEEeP
-	smltd6yptFWGc8Pz9Lgx1wecOPqJHvfAJFhA/qpj+SgwvJYM0aBKUiUwrcJ1b/GoAhKGgV+IYkz
-	mkjnLqRrSbVLVW3KrsOjFRnw0mIowZBfpcZKHcJI+X6DycrbsRCOXNdtlyiluhiYAItXUBYp6Rc
-	uLjdDKFBCKzwOCpOX1M1HqUlci+OoanX4ZGmng1ReqA97wgRlSgpa6slnDBFbu7kQsG4Z1fI35V
-	E5Wlx5UXsdiuAfRtmZp3pbYm2rmiScnoP6sk2/b1xd1bbiQpdj+BIzJQRMv6HtGjNME17NxM9Xk
-	VhFnSR6vtQiVyhDSWoLUhBu3KCBmps6Bza3CAYGNoK6N6g7QtdhxaWkxd28lT28BC/61Ylr9YHO
-	YVbZICQWVKzFt7bIkn4tilnZxYebMVv64OLdNIfh0LU/hd2+9oUaZxVTgxwBlPKj4qxGyYLt7QN
-	0/UrTLwUnRJRg69LqcUAsR8VWxm2KC5e0/320qaYSn7tRX9SDZt4NoY3/SFnjFGGClCPvc7d8Ax
-	QoJPSZreIUCWAeN587uRdc0N9SmpiWemF0Oy0nZHckhzsfkU+jXRAw9HAAIHbkJuaMnacIRpsWE
-	hos6mzdQZUpmCFBpLuWul4reVIFbfnj/DMPgYgWxtX6U=
-X-Received: by 2002:a17:907:86ab:b0:c54:e227:3f69 with SMTP id a640c23a62f3a-c59e1367d37mr420377266b.23.1798025086657;
-        Wed, 23 Dec 2026 03:24:46 -0800 (PST)
-Received: from MacBookPro ([193.69.138.50])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a7739e0sm323733666b.86.2026.12.23.03.24.45
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 03:24:46 -0800 (PST)
-From: Vegard Hagen <veghag@gmail.com>
-To: linux@roeck-us.net,
-	jdelvare@suse.com
-Cc: linux-hwmon@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmqydHOh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 051CD1F000D9;
+	Wed, 23 Dec 2026 11:30:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798025408;
+	bh=6i9VG2chCKOHnir2R76tcAt7SW3y0cs3dyCAKtx0CoE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=JmqydHOh/6TSc7eD7QwkG4Tc8Sash+65DDXgFk4YHRfu0Da3LRIyWJ+L6IlXYbVjT
+	 gcUUG1biuDvYxsvOBY/4sn9UCUFhXl706PylXN3RdS1Eoh2QEDmV/ruRv+0Jfg1x4l
+	 DwCdmG9c2cpIXbUyrG+Wcch4NLA2nh6JR0Y2/tQIvqPLcygkRKPDKQuQUSVvRtusVa
+	 fG3Sx6j1Ww+UPrmCFcv+N78U7ThG4jucpYvpaaO/TwRDvRHmBDvMxXcHZeMgetnZmu
+	 so8RX8bUT61yBWfOa+UOepITXvrXUloNcawoI/2fuUntCgsg7pYNa0qdQhvJ59UoYR
+	 /HrAH0GXEZoAg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xgKXl-0000000Et46-3Rd8;
+	Wed, 23 Dec 2026 11:30:05 +0000
+Date: Wed, 23 Dec 2026 11:30:05 +0000
+Message-ID: <861p7844le.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Jia He <justin.he@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	nd@arm.com,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	yahoo@perenite.com,
-	jerome.tollet@gmail.com,
-	brian@bmak.me,
-	Vegard Hagen <vegard@stonegarden.dev>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] hwmon: (it87) Select register bank 0 on IT8613E
-Date: Wed, 23 Dec 2026 12:24:10 +0100
-Message-ID: <20261223112410.48011-2-veghag@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261223112410.48011-1-veghag@gmail.com>
-References: <20261223112410.48011-1-veghag@gmail.com>
+Subject: Re: [PATCH] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
+In-Reply-To: <20261223102653.63935-1-justin.he@arm.com>
+References: <20261223102653.63935-1-justin.he@arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,226 +79,171 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, weilin.chang@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-From: Vegard Hagen <vegard@stonegarden.dev>
+On Wed, 23 Dec 2026 10:26:53 +0000,
+Jia He <justin.he@arm.com> wrote:
+>=20
+> An L1 hypervisor can use ICH_ELRSR_EL2 to find a free list register.
+> KVM reports every invalid LR as empty, including software LRs with
+> EOI set. If L1 reuses such an LR before reading ICH_EISR_EL2, it
+> loses the EOI indication for the previous interrupt.
 
-The IT8613E has three register banks, selected by bits 6:5 of register
-0x06 [1]. The driver only uses registers in bank 0, but never selects it.
-It therefore only works if the BIOS leaves bank 0 selected. The BIOS of the
-Hardkernel ODROID-H5 leaves bank 2 selected. The chip ID register then
-reads 0x7f instead of 0x90, and the probe fails with -ENODEV without a
-message. No hwmon device is created:
+What is a "software LR"? An LR without the HW bit set doesn't make it
+a "software" register. Consider writing:
 
-  it87: Found IT8613E chip at 0xa30, revision 12
-  it87: Beeping is supported
+	KVM reports all invalid LRs as empty, including LRs that have
+	the EOI bit set.
 
-Select bank 0 before accessing the chip, and restore the previous bank
-afterwards in case the firmware depends on it. Do this in the same places
-where SMBus accesses are disabled and enabled again.
+>=20
+> Arm IHI 0069G, sections 12.4.3 and 12.4.4, excludes these LRs from
 
-With this change, fan2_input on the ODROID-H5 reads about 1230 RPM. This
-matches the value read directly from the tachometer registers, and the
-BIOS setup shows 1243 RPM.
+0069G was released in 2021, is missing all the NMI fun, and is full of
+bugs. 0069H.c was released this month, and hopefully has fewer bugs.
+Please try to use current documentation.
 
-The problem was found, and the fix written and tested, with the help of
-Claude Code, an AI coding assistant.
+> the empty list. Report each invalid LR in either EISR or ELRSR.
+> Count both sets of invalid LRs when checking for underflow, which
+> depends only on the number of valid LRs.
+>=20
+> Fixes: 96c2f03311de ("KVM: arm64: nv: Plumb handling of GICv3 EL2 accesse=
+s")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jia He <justin.he@arm.com>
+> ---
+>=20
+>  arch/arm64/kvm/vgic/vgic-v3-nested.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c b/arch/arm64/kvm/vgic/v=
+gic-v3-nested.c
+> index 82bfc4d4f122..2e1fdbbad83a 100644
+> --- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
+> +++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+> @@ -150,7 +150,7 @@ static void vgic_compute_mi_state(struct kvm_vcpu *vc=
+pu, struct mi_state *mi_sta
+> =20
+>  		if (lr_triggers_eoi(lr))
+>  			eisr |=3D BIT(i);
+> -		if (!(lr & ICH_LR_STATE))
+> +		else if (!(lr & ICH_LR_STATE))
 
-[1] https://github.com/coreboot/coreboot/commit/dd5676e6e5a5
+This doesn't seem enough. IHI0069H.c 12.5.6 clearly says:
 
-Fixes: 600a85f556b7 ("hwmon: (it87) add IT8613E support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vegard Hagen <vegard@stonegarden.dev>
----
+<quote>
+	For any List register <n>, the corresponding status bit is set
+	to 1 if ICH_LR<n>_EL2.State is =E2=80=9800=E2=80=99 and either
+	ICH_LR<n>_EL2.HW is 1 or ICH_LR<n>_EL2.EOI (bit [41]) is 0.
 
-v2: Changed the bank mask from 0xe0 to 0x60, as pointed out by Brian Mak.
-    Added the source for the bank bits and the fan speed shown by the BIOS
-    to the commit message. it87_temp_is_visible() is fixed in patch 1.
+	Otherwise the status bit takes the value 0.
+</quote>
 
-Tested on one ODROID-H5 (Intel N300, BIOS 1.02), with it87.c from mainline
-built as an external module on Debian's 7.3.4 kernel, because I have not
-booted a mainline kernel on it. devm_kzalloc_obj() was replaced with
-devm_kzalloc() for that build.
+Here, you'd flag as "empty" an LR that has both HW and EOI set to 0,
+which contradicts the spec. Yes, this is a bit odd, but that's what it
+says. Effectively, an invalid LR is not empty, but an empty LR has an
+invalid state.
 
-- Without this series: no hwmon device, 3 of 3 module loads.
-- With this series: hwmon device and fan2_input between 1207 and 1214 RPM in
-  20 of 20 module loads, with another process trying to read the sensors in
-  a loop. The bank register is back at its original value (0x42) after each
-  unload.
+>  			elrsr |=3D BIT(i);
+>  		pend |=3D (lr & ICH_LR_STATE) =3D=3D ICH_LR_PENDING_BIT;
+>  	}
+> @@ -192,7 +192,7 @@ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu)
+>  	if (__vcpu_sys_reg(vcpu, ICH_HCR_EL2) & ICH_HCR_EL2_UIE) {
+>  		int used_lrs =3D kvm_vgic_global_state.nr_lr;
+> =20
+> -		used_lrs -=3D hweight16(mi_state.elrsr);
+> +		used_lrs -=3D hweight16(mi_state.elrsr | mi_state.eisr);
 
-I don't have a datasheet, and I only know that the IT8613E needs this, so
-FEAT_BANK_SEL is not set for other chips.
+=46rom 12.5.13:
 
-This conflicts with "[PATCH v2 0/9] hwmon: (it87) Add IT8696E support, MMIO,
-and fan control fixes", which adds functions with the same names around the
-same calls. I can rebase if that series goes in first.
+<quote>
+	This maintenance interrupt is asserted when ICH_HCR_EL2.UIE=3D=3D1
+	and zero or one of the List register entries are marked as a
+	valid interrupt, that is, if the corresponding
+	ICH_LR<n>_EL2.State bits do not equal 0x0.
+</quote>
 
- drivers/hwmon/it87.c | 68 ++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 60 insertions(+), 8 deletions(-)
+So what you have here is not correct either, as it is missing the case
+described above (LR.{State,HW,EOI}=3D=3D{00,0,0} is neither part of EISR
+nor ELRSR).
 
-diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
-index 822d59a..08a2c00 100644
---- a/drivers/hwmon/it87.c
-+++ b/drivers/hwmon/it87.c
-@@ -221,6 +221,10 @@ static bool fix_pwm_polarity;
- 
- #define IT87_REG_CONFIG        0x00
- 
-+/* Register bank selection, on chips with FEAT_BANK_SEL */
-+#define IT87_REG_BANK          0x06
-+#define IT87_REG_BANK_MASK     0x60
-+
- #define IT87_REG_ALARM1        0x01
- #define IT87_REG_ALARM2        0x02
- #define IT87_REG_ALARM3        0x03
-@@ -340,6 +344,7 @@ struct it87_devices {
- #define FEAT_FANCTL_ONOFF	BIT(23)	/* chip has FAN_CTL ON/OFF */
- #define FEAT_NEW_TEMPMAP	BIT(24)	/* PWM uses extended temp map */
- #define FEAT_11MV_ADC		BIT(25)
-+#define FEAT_BANK_SEL		BIT(26)	/* Chip has multiple register banks */
- 
- static const struct it87_devices it87_devices[] = {
- 	[it87] = {
-@@ -529,7 +534,7 @@ static const struct it87_devices it87_devices[] = {
- 		.features = FEAT_NEWER_AUTOPWM | FEAT_11MV_ADC | FEAT_16BIT_FANS
- 		  | FEAT_TEMP_OFFSET | FEAT_TEMP_PECI | FEAT_FIVE_FANS
- 		  | FEAT_FIVE_PWM | FEAT_IN7_INTERNAL | FEAT_PWM_FREQ2
--		  | FEAT_AVCC3 | FEAT_NEW_TEMPMAP,
-+		  | FEAT_AVCC3 | FEAT_NEW_TEMPMAP | FEAT_BANK_SEL,
- 		.reg_pwm = IT87_REG_PWM_8665,
- 		.num_temp_map = 6,
- 		.peci_mask = 0x07,
-@@ -652,6 +657,7 @@ static const struct it87_devices it87_devices[] = {
- 						     FEAT_11MV_ADC))
- #define has_fanctl_onoff(data)	((data)->features & FEAT_FANCTL_ONOFF)
- #define has_new_tempmap(data)	((data)->features & FEAT_NEW_TEMPMAP)
-+#define has_bank_sel(data)	((data)->features & FEAT_BANK_SEL)
- 
- struct it87_sio_data {
- 	int sioaddr;
-@@ -688,6 +694,7 @@ struct it87_data {
- 
- 	u8 smbus_bitmap;	/* !=0 if SMBus needs to be disabled */
- 	u8 ec_special_config;	/* EC special config register restore value */
-+	u8 saved_bank;		/* Bank register restore value */
- 
- 	unsigned short addr;
- 	const char *name;
-@@ -986,6 +993,51 @@ static void it87_write_value(struct it87_data *data, u8 reg, u8 value)
- 	outb_p(value, data->addr + IT87_DATA_REG_OFFSET);
+What this means is that we need separate tracking for LRs carrying an
+invalid state. It also means that contrary to what the spec says,
+ELRSR cannot be used to track "empty LRs". Yes, GICv3 is *that* good.
+
+I've hacked the following (untested) patch, which I expect does the
+trick. Can you please test it, and resubmit with a selftest that
+checks for all the possible combinations of State/HW/EOI and the
+validity of the ELRSR/EISR/MISR registers, for any given configuration
+of HCR?
+
+Thanks,
+
+	M.
+
+diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c b/arch/arm64/kvm/vgic/vgi=
+c-v3-nested.c
+index 82bfc4d4f122f..d0605b6cc4904 100644
+--- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
++++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+@@ -22,6 +22,7 @@
+ struct mi_state {
+ 	u16	eisr;
+ 	u16	elrsr;
++	u16	invlr;
+ 	bool	pend;
+ };
+=20
+@@ -140,9 +141,14 @@ static bool lr_triggers_eoi(u64 lr)
+ 	return !(lr & (ICH_LR_STATE | ICH_LR_HW)) && (lr & ICH_LR_EOI);
  }
- 
-+/*
-+ * All registers used by this driver are in bank 0, but some BIOSes leave
-+ * another bank selected. Select bank 0 and remember what was selected.
-+ *
-+ * Must be called with data->update_lock held, except during initialization.
-+ * Must be called with SMBus accesses disabled.
-+ */
-+static void it87_select_bank0(struct it87_data *data)
+=20
++static bool lr_is_empty(u64 lr)
 +{
-+	if (!has_bank_sel(data))
-+		return;
-+
-+	data->saved_bank = it87_read_value(data, IT87_REG_BANK);
-+	if (data->saved_bank & IT87_REG_BANK_MASK)
-+		it87_write_value(data, IT87_REG_BANK,
-+				 data->saved_bank & ~IT87_REG_BANK_MASK);
++	return !(lr & ICH_LR_STATE) && ((lr | ICH_LR_HW) || !(lr & ICH_LR_EOI));
 +}
 +
-+/* Undo it87_select_bank0(). The same locking rules apply. */
-+static void it87_restore_bank(struct it87_data *data)
-+{
-+	if (has_bank_sel(data) && (data->saved_bank & IT87_REG_BANK_MASK))
-+		it87_write_value(data, IT87_REG_BANK, data->saved_bank);
-+}
-+
-+/* Must be called with data->update_lock held, except during initialization. */
-+static int it87_start_access(struct it87_data *data)
-+{
-+	int err;
-+
-+	err = smbus_disable(data);
-+	if (err)
-+		return err;
-+
-+	it87_select_bank0(data);
-+	return 0;
-+}
-+
-+/* Undo it87_start_access(). The same locking rules apply. */
-+static void it87_end_access(struct it87_data *data)
-+{
-+	it87_restore_bank(data);
-+	smbus_enable(data);
-+}
-+
- static void it87_update_pwm_ctrl(struct it87_data *data, int nr)
+ static void vgic_compute_mi_state(struct kvm_vcpu *vcpu, struct mi_state *=
+mi_state)
  {
- 	data->pwm_ctrl[nr] = it87_read_value(data, it87_reg_pwm(data, nr));
-@@ -1048,7 +1100,7 @@ static int it87_lock(struct it87_data *data)
- 	int err;
- 
- 	mutex_lock(&data->update_lock);
--	err = smbus_disable(data);
-+	err = it87_start_access(data);
- 	if (err)
- 		mutex_unlock(&data->update_lock);
- 	return err;
-@@ -1056,7 +1108,7 @@ static int it87_lock(struct it87_data *data)
- 
- static void it87_unlock(struct it87_data *data)
- {
--	smbus_enable(data);
-+	it87_end_access(data);
- 	mutex_unlock(&data->update_lock);
+-	u16 eisr =3D 0, elrsr =3D 0;
++	u16 eisr =3D 0, elrsr =3D 0, invlr =3D 0;
+ 	bool pend =3D false;
+=20
+ 	for (int i =3D 0; i < kvm_vgic_global_state.nr_lr; i++) {
+@@ -150,13 +156,16 @@ static void vgic_compute_mi_state(struct kvm_vcpu *vc=
+pu, struct mi_state *mi_sta
+=20
+ 		if (lr_triggers_eoi(lr))
+ 			eisr |=3D BIT(i);
+-		if (!(lr & ICH_LR_STATE))
++		else if (lr_is_empty(lr))
+ 			elrsr |=3D BIT(i);
++		if (!(lr & ICH_LR_STATE))
++			invlr |=3D BIT(i);
+ 		pend |=3D (lr & ICH_LR_STATE) =3D=3D ICH_LR_PENDING_BIT;
+ 	}
+=20
+ 	mi_state->eisr	=3D eisr;
+ 	mi_state->elrsr	=3D elrsr;
++	mi_state->invlr =3D invlr;
+ 	mi_state->pend	=3D pend;
  }
- 
-@@ -1071,7 +1123,7 @@ static struct it87_data *it87_update_device(struct device *dev)
- 
- 	if (time_after64(get_jiffies_64(), data->last_updated + HZ + HZ / 2) ||
- 	    !data->valid) {
--		err = smbus_disable(data);
-+		err = it87_start_access(data);
- 		if (err) {
- 			ret = ERR_PTR(err);
- 			goto unlock;
-@@ -1178,7 +1230,7 @@ static struct it87_data *it87_update_device(struct device *dev)
- 		}
- 		data->last_updated = get_jiffies_64();
- 		data->valid = true;
--		smbus_enable(data);
-+		it87_end_access(data);
+=20
+@@ -192,7 +201,7 @@ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu)
+ 	if (__vcpu_sys_reg(vcpu, ICH_HCR_EL2) & ICH_HCR_EL2_UIE) {
+ 		int used_lrs =3D kvm_vgic_global_state.nr_lr;
+=20
+-		used_lrs -=3D hweight16(mi_state.elrsr);
++		used_lrs -=3D hweight16(mi_state.invlr);
+ 		reg |=3D (used_lrs <=3D 1) ? ICH_MISR_EL2_U : 0;
  	}
- unlock:
- 	mutex_unlock(&data->update_lock);
-@@ -3773,14 +3825,14 @@ static int it87_probe(struct platform_device *pdev)
- 
- 	mutex_init(&data->update_lock);
- 
--	err = smbus_disable(data);
-+	err = it87_start_access(data);
- 	if (err)
- 		return err;
- 
- 	/* Now, we do the remaining detection. */
- 	if ((it87_read_value(data, IT87_REG_CONFIG) & 0x80) ||
- 	    it87_read_value(data, IT87_REG_CHIPID) != 0x90) {
--		smbus_enable(data);
-+		it87_end_access(data);
- 		return -ENODEV;
- 	}
- 
-@@ -3846,7 +3898,7 @@ static int it87_probe(struct platform_device *pdev)
- 	/* Initialize the IT87 chip */
- 	it87_init_device(pdev);
- 
--	smbus_enable(data);
-+	it87_end_access(data);
- 
- 	if (!sio_data->skip_vid) {
- 		data->has_vid = true;
--- 
-2.54.0 (Apple Git-157)
+=20
 
+--=20
+Without deviation from the norm, progress is not possible.
