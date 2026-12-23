@@ -1,76 +1,164 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798025408;
-	b=vyZMttwREgF5C4NJyhpxshn1NaBemKvmFRes/MW2HS5iHdJS3AbGkBufqTmmpTAOPRvs
-	 WePiVTlSKUH8IXH0Y6b8qO96axm1m5BafHJP55TzXY5QntxrR0mYFhse2RCGFaYGdy3TA
-	 QM/qUukd8ml19YFg388ydCw3XMm8frot6baRFSC+7azMgWwaoDJy0x5hVYoOUjUhB7m1R
-	 D25Whu2dsJg7P+35CkeC3yszI+R8XFKlrBtXoihe6El1iozTEK9UkLFDtajBw5j0vpjA5
-	 x2tmKnocHbjuA38tZuCZ3rpd+a97WCdgBAP4H4IVLEoi+OpR6W2dJ9nd+MY3ihXbWxQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798025408;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
-	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=6i9VG2chCKOHnir2R76tcAt7SW3y0cs3dyCAKtx0CoE=;
-	b=RQL+PoNCIbOdE1dM+OaKoHoYY89kXuwfjoX7csZik5OWYz0upz08M4KqDMbZGELJZS6b
-	 o1s/z2Gd5evGGBKD9XIlUZ9MvT8isencUF2lyrObntsVqZnlv+ZjIrQTSrWgYmPF2mJdr
-	 xUR3SniOBx3duygUp5EHiFQIHBMFbMei3byRKsjTAX69Z2KwtICz5r18eYQ5PetseDE1o
-	 F5WuzsAQYlCty6L//4JRHBtmdDVYHk7x0PBNQjy/GNVok+ueQQrof1fUPbBmRj3d9MMw+
-	 2NzOtByp0x3BFLQzTYA0Ub7kbYQPOCCrfxq/CBsSaltSyLNvlhPDe0sNtbbqGIeyyGg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmqydHOh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.29
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798025480;
+	b=NkOAO4Yun95TVHgvlpoESa+B564GT31N2HgbjXQwofGALlOuhSNremMlIRREFWlihAF+
+	 IB+ngE+pUQranLOs1bFq2pwYM0+I5TzCdrnt8n3XViMnSJ/wcaA6u5YqS34N7DJGcsdTW
+	 v9gRCr58ikkTgiICiOJAXtY+lQejb4XyojJTRrLh4UCdVvJqCQtZRy1PKtftD/7woplIr
+	 lXz0L6A6ZgxjAoXSsmfu977raAlKUVwZy2NYHZmBR9zegw5UZr62ne1yl9cR3X+ruudh8
+	 5if586A4R1gg//gmrpah1h823e5tSWODr4dt/cD6jXgCCtl9yzIr6ckiIlIoSMmKVhg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798025480;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-mailer:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=HXJd6S1gSZGoBzk6sUxf8e18S9ygpC8XZzvr5TfozdQ=;
+	b=1EVL0GC+j0kMWeeuqq2WNwL4pHYXnBDgzYgTrpmWMaii+HvY7Y27o/Q6Ai8bp3j+8Fja
+	 gmJIdMzfP+9m6b2b1sGIFj2I90z5AF/zo7iMc7Cb8hcoHYiPzBFPnxxoqXAatUuX7zwb+
+	 FV070iHHlEEqfSvXecxbEycoy/Mr9l+85KHK4FJ5cIOPy7VgW1EVuzr+bQ5cQLxTirDyk
+	 eEXq2bBRfRXbYzqLNozYvXzjkJ5YBJJaf4VZUZWnElu6qOsgmJFqvoK9DYy6CJq5iyblQ
+	 vT1Cl3x54E4xRDOlvQK9cWCL8WXNfhkHZtQ3yZ2YUMERRCd1IykYq6if7cvLoHN6FJw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=criteo.com;
+	spf=pass smtp.mailfrom=criteo.com;
+	dkim=pass header.d=criteo.com header.i=@criteo.com header.a=rsa-sha256 header.s=selector2 header.b=H7Af7yAP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.29
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010029.outbound.protection.outlook.com [52.101.84.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B953606A31A;
-	Wed, 23 Dec 2026 11:30:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0486C606A31A;
+	Wed, 23 Dec 2026 11:31:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0486C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=criteo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=criteo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmqydHOh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 051CD1F000D9;
-	Wed, 23 Dec 2026 11:30:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798025408;
-	bh=6i9VG2chCKOHnir2R76tcAt7SW3y0cs3dyCAKtx0CoE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=JmqydHOh/6TSc7eD7QwkG4Tc8Sash+65DDXgFk4YHRfu0Da3LRIyWJ+L6IlXYbVjT
-	 gcUUG1biuDvYxsvOBY/4sn9UCUFhXl706PylXN3RdS1Eoh2QEDmV/ruRv+0Jfg1x4l
-	 DwCdmG9c2cpIXbUyrG+Wcch4NLA2nh6JR0Y2/tQIvqPLcygkRKPDKQuQUSVvRtusVa
-	 fG3Sx6j1Ww+UPrmCFcv+N78U7ThG4jucpYvpaaO/TwRDvRHmBDvMxXcHZeMgetnZmu
-	 so8RX8bUT61yBWfOa+UOepITXvrXUloNcawoI/2fuUntCgsg7pYNa0qdQhvJ59UoYR
-	 /HrAH0GXEZoAg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xgKXl-0000000Et46-3Rd8;
-	Wed, 23 Dec 2026 11:30:05 +0000
-Date: Wed, 23 Dec 2026 11:30:05 +0000
-Message-ID: <861p7844le.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Jia He <justin.he@arm.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	nd@arm.com,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
-In-Reply-To: <20261223102653.63935-1-justin.he@arm.com>
-References: <20261223102653.63935-1-justin.he@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key, unprotected) header.d=criteo.com header.i=@criteo.com header.a=rsa-sha256 header.s=selector2 header.b=H7Af7yAP
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=gAsUQenc/IfMZ39yDHzvvZzORlv3MKa+Tngr+IM2XHetK03jFl58LB0PEgnFj8OIRwroGGCeRsaUb+q5v+yE62W2Wb3wwUrbWtb7WB+6tXX53N1Tbw3FwB76b085DT0XSlivzcBgZ2B1C29UiqVX1axOKhrJyEVj1D7w1kacTwDyejG90iyymQqsA9y3bjEQI3nH3yOGAUPN6vFBYVQRhnWNsxaaSq5uA0IvjBpRKuCYicdyokJBfD8yh0YmJ5yWxXiIeBHk2ErdV4A/fBKvKWv6xVNdHco0yqW2p0gISLctjpjG8piXNXkd2BacEW6r1PUcrwWUeoRhpqvzO59fKQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HXJd6S1gSZGoBzk6sUxf8e18S9ygpC8XZzvr5TfozdQ=;
+ b=jeJ/WJMjR84J3j2tO2FKcotRU9lEHAtS70piC2MopOzGzWJJ/GqhfvkMGuGitHSUvl3lEz5wMnIuw39xmlWHXHY7RDuEU8g9Ejn1MKqiIHTESzWeYk2FcSCKAE2UWtuswdtZ/MSdqfoB2UoygXwt2YLm2hjT2DE5SoHQp1lQNZKdv3F6OG3oQACwtMFiUsRkcl0jo2gSce4TtPOQi+o4dImIZtscxG+kTx27iqKgJHl+VgF6cvMLp4bslJC6VkFjW5IL76/2A2MdjUMBpOJapLsQczJDW+V6x9EeLBAicSEw3XLE+Mt7oAMjfuB37bx7TadTa67aNSzwCJXye/GsIg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=criteo.com; dmarc=pass action=none header.from=criteo.com;
+ dkim=pass header.d=criteo.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=criteo.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=HXJd6S1gSZGoBzk6sUxf8e18S9ygpC8XZzvr5TfozdQ=;
+ b=H7Af7yAPoW806afP0KECENfDbd+G9f3iLfqjpIQM6UrNeOUX1Pd2ri8N0V915HQRM+8lxP+8/tPY8nXFt2BaU9+kw44HxVvtpo+ldGDCGtHIDAJ/7iOuBXch8MWAqca4Mj8L/AlDoI468jWgjdMmiREfS9j/7vIhjeoMXbSC7WGEeYtdRfbzIPvHhK/K7lDhvStqWFtLhnq+00Gby8BUPZ0h3XqL1kEsedMF0b4S6gI7vFJKcTd3WWtsIwbpZnYVFz1pfrbWHMzWi/47+bbFNCOFezOTPjHPaXUNt0mDboilaHZUAV2s4v081MK+b4Zep7WHcGPorEXR/aegi/KJ4w==
+Received: from PAXPR04MB8974.eurprd04.prod.outlook.com (2603:10a6:102:20d::21)
+ by AM0PR04MB7106.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 23 Dec
+ 2026 11:31:15 +0000
+Received: from PAXPR04MB8974.eurprd04.prod.outlook.com
+ ([fe80::6c1:334d:deb8:5aff]) by PAXPR04MB8974.eurprd04.prod.outlook.com
+ ([fe80::6c1:334d:deb8:5aff%5]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
+ 11:31:15 +0000
+From: Damien Claisse <d.claisse@criteo.com>
+To: "konstantin.ilichev@intel.com" <konstantin.ilichev@intel.com>,
+	"michal.swiatkowski@linux.intel.com" <michal.swiatkowski@linux.intel.com>,
+	"intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
+	"anthony.l.nguyen@intel.com" <anthony.l.nguyen@intel.com>,
+	"przemyslaw.kitszel@intel.com" <przemyslaw.kitszel@intel.com>
+CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"aleksandr.loktionov@intel.com" <aleksandr.loktionov@intel.com>,
+	"jacob.e.keller@intel.com" <jacob.e.keller@intel.com>,
+	"aleksander.lobakin@intel.com" <aleksander.lobakin@intel.com>,
+	"maciej.fijalkowski@intel.com" <maciej.fijalkowski@intel.com>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
+	<davem@davemloft.net>, "edumazet@kernel.org" <edumazet@kernel.org>,
+	"kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>, Damien Claisse
+	<d.claisse@criteo.com>
+Subject: Re: [PATCH iwl-net] ice: fix MSI-X max capped by the default queue
+ count
+Thread-Topic: [PATCH iwl-net] ice: fix MSI-X max capped by the default queue
+ count
+Thread-Index: AQHdkWzXrhu+UTzId0WKozGrINt/NLdo67wAgABWBoCAAECgEIAAvWQAgAA/k4A=
+Date: Wed, 23 Dec 2026 11:31:15 +0000
+Message-ID: <20261223113107.1523970-1-d.claisse@criteo.com>
+References: <ayt7nMN6IZgKHyor@mev-dev.igk.intel.com>
+In-Reply-To: <ayt7nMN6IZgKHyor@mev-dev.igk.intel.com>
+Accept-Language: fr-FR, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-mailer: git-send-email 2.53.0
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=criteo.com;
+x-ms-traffictypediagnostic: PAXPR04MB8974:EE_|AM0PR04MB7106:EE_
+x-ms-publictraffictype: Email
+client-request-id: d99d2e83-fe04-4009-b54a-d493fc452180
+request-id: 1170b9a1-baef-42b3-de72-08df60e8414d
+x-ms-office365-filtering-correlation-id: 1170b9a1-baef-42b3-de72-08df60e8414d
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|376014|7416014|366016|1800799024|261028144727099003|22082099003|3023799007|10067099003|56012099006|261026121527099003|261102123227099003|261021121427099003|261022105027099003|261021135927099003|261026140227099003|11063799006|5023799004|38070700021|18002099003|6133799003;
+x-microsoft-antispam-message-info:
+ PgMUAciTXFAfZ81rTfgelLVNYx6PX5oAp2LsbB+IIHEoU9fuHtfZeTS3lurQpmueOPqqhGWluJnqceNCBF/ekFa+H1Yv/DG1sjbQ0EA/YkSMMoUlaAmBQtN/Tklo5vYT8VSqjcE9EyCZzn1n06JRnhBQBgrqgLc9gcd/Ix9aR6Dc+JlSwCGIBAAuI1pm7CC0oCYGV3+E4Fwvi57FxX6eCLo4bnwQ08oyBiU/WrxszrZ3hkPTLjEWd9pgbkOonKxSMCv4IejrMJ0/cXLWbKU5BF5DFJci0DDQUAZivVyns/lqUVMcNBSIidEF4ThqZBc7uFsv7xAJopONoH6m/MXH7RcQHcFPTd4SE9odasU6PBwuT9xW2oKh5NmjcyQU29EBj8PSxDjUdmvEFpWr1I9CBzHjZruajAzniULap2sc1EvFvyaJZWyQQGP4DpVIvOHjK25I2bG/6uOpHJUbtkZFNwuTYAMN3ITCSJhbYpgFrcrKvUXEhbo+i6lLw5wsRoSBeB9yMBBS32pJdRkrJwV/oYNiQ8UMhjMMyN72cGl/MfCraecxwkA6VR7OnrbOC+v60jWrXTsxFYCifDaPHrDS4LKguNJnXEjtGSSXYUCPQ2izkoN75EVD55A5VKYwcMibAWpj+s5legCpPgVp+/AFR5dcNNoz3VN+O+CEUk+pWEpbuADU17WwidPcXh/zoEQL+d3QRA9St3M0d/eytGlqTWj6+h/VjlzXCwOMs2P/c6c=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(7416014)(366016)(1800799024)(261028144727099003)(22082099003)(3023799007)(10067099003)(56012099006)(261026121527099003)(261102123227099003)(261021121427099003)(261022105027099003)(261021135927099003)(261026140227099003)(11063799006)(5023799004)(38070700021)(18002099003)(6133799003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?MmNsUDlVZ01JUXZPVTlSYmdJVEE0ZVVSMENMV3YyaHVNN2dCajl2ekV0dzhP?=
+ =?utf-8?B?S2hlSTBBNTlpZnIwUENBRjRxMmdob3oyY0dIK29GYVFaaWY5Qko5RzV0SnpC?=
+ =?utf-8?B?d215WHhSalpBR1JMSHcyNHE2cWdKUCszSEVWYWkzNTQ5ZVR5ZlRxdjVrNVhQ?=
+ =?utf-8?B?Q05kOVkwaGhUQ1c4M2tvUkpPdTI3cDlhSVA1NjEwaFp2NnhzVFcvcU8rZE9Q?=
+ =?utf-8?B?SUdTZDNqMnN1NU1Ja1dZWDZzenN2Qy9ZY3FCMXVLUFYvVVphUUtFN0xnaHVl?=
+ =?utf-8?B?OUFvZUxFZFlzaC9LSUFOVWZ2a3JHZk8rd3RGb0p4dHM3bDNMalFaRXd5aC9r?=
+ =?utf-8?B?SXA4SnBCMmFsVnI3SDJuam1EWDdYZDQyKzkyNWFOTHlabDNCaUF2ZEJYUllR?=
+ =?utf-8?B?T21rSXdlWUkxUXc3d05RV3NyM2dTS2ZBMlp0dytpR0kxUjg4MWJrMWZaTFdt?=
+ =?utf-8?B?YUtEM2xyWmxEb2Z2U3hGaFVZWTdLbFkxRm5vRm0zaUxxaW16b0gvQzdBRGpv?=
+ =?utf-8?B?cStQYVowOTllNExvT241V2V6Y2pyVVBHOXpQWWR3aGJKMTVFb09LM1VJTEVS?=
+ =?utf-8?B?Ymo0NDczWTNDRC9rK3JsQmEvUGFiSnQ4YjJLL2tzRW5helkrYjYvd3hweXpK?=
+ =?utf-8?B?bFcrNlVUMHdGNnhBSWl4MnEzbDgrQVRyWlRjQk1LbDNleEdGeVVWTk1xb2lQ?=
+ =?utf-8?B?TExkOVBLQ05Tb1NGM1VDdG1SYy9RMGgwQVZTTEk2akptRUNSTlp4RGJ0N3FD?=
+ =?utf-8?B?Nm13a0pMZ1l0TmVQbUo0Vml3R3NTM0hmUFJWTTR0d1VVWC9STnhpRnJGdjRZ?=
+ =?utf-8?B?cUhpKy9GUmxmWmtCZEF6cjdIOU9KTW9rU2RlelhlQ251cG5GQzNQMFRWVXJx?=
+ =?utf-8?B?bEVNL3RWMVJPNEpDMDcxNXdqTjVuUi9Mbmc0b21OUGVFeHo4WkZxTDRxdmI0?=
+ =?utf-8?B?ak5VRnhUbGNhQTlNZ2JUN212RW5mbkYrWk42ak1tNGVHeTVGRXZ6dUFodHZ3?=
+ =?utf-8?B?UmQ4UC84Z010cGkzNHFvalZVQ282SDVxOWpZdkJzYjdKeEJIYnNUQ3NJeUJk?=
+ =?utf-8?B?a2Q0cmd2Y1Q5ckV4UjQxclNnQWhHWS9QSFlwdXAzbU80eFNkdWJHNzdhWTUx?=
+ =?utf-8?B?eXJqU1J0Q2hVWVl3LzhudmVLQm1aVkV3bVNRT0lLd0p6ZVFmRUtBN2cyczJZ?=
+ =?utf-8?B?L2ZHSWVhWVplNnN6SFBCQ0pGQXk1TEdGOUNMclRJZjdoNDZSSE1VRTREaWdE?=
+ =?utf-8?B?cnVYUU1Ec1RGZjMxQXBJTWw3dG9xNWo1MnFRV2c2anVmUmRsRDJDTTg3Vzlv?=
+ =?utf-8?B?TzhTL1hMcElLZjJrV1NXbnhiQ1V6eFFKc3FyRXFDU25sWjdwN3VMVUN3c1g3?=
+ =?utf-8?B?WFRLMDBqQXBobHF4NzFITW5XUTJ0SlkrbXFrWldUNzBMdjN2a2s5MFBBMXJD?=
+ =?utf-8?B?aTV3S21NL09CTE1jOVE1LzdWU2NNRjdOK3NQejlkVk5seFZOMGw0SlkrVElU?=
+ =?utf-8?B?Z245Rys1SEc2WW1uUHExZStSS0VVNm5IeThlMDhVangwSW5SL203Q3lsVGVJ?=
+ =?utf-8?B?dkJSK09MeTl0Nmkyc2tQWlMvL0lCN2dWR2tyWmY4QlZSbjlxWWJ5TXNaWnh1?=
+ =?utf-8?B?VlNYTDRXMWhLYmFoVGE2Q1o1R2lzWUZWTENYOHpOek1MVEduOGhNbk11UlRR?=
+ =?utf-8?B?WmFtMmNXMUdPWXl5U3l6Z0dwU0pZWWw0MzNTd2Nvb2ZLOVlqeTIvNW8wNDBC?=
+ =?utf-8?B?d0w3bUprYjNqK3haL3NXV3AyYUdyMkNIUk9RQ3NGNUg1M0V6blBlTFhFSFVO?=
+ =?utf-8?B?SW9KbjVkbHQyaHdVVTU0WllqbFYyZFo5cmhtWnhFVm1ORlVwSzYrUkdzWTBF?=
+ =?utf-8?B?ckFPVHZZUCtOTlE1QWVPeVZHdy9VQjcxUit0RFA0TktmWlV6N1BkVGUxdFJm?=
+ =?utf-8?B?V0tyTUhwMGJpRjdyZG0xTG10cGtSWEVsSGE0anplbDkrQ0Y2WThqUUdDdmxX?=
+ =?utf-8?B?dHA4VkdpWTJFVkVRUmpBVlphbFBObEphazU0U1NBQS9UazJQblB4QW1sZk9q?=
+ =?utf-8?B?UzhKNWVTK2lKNmZnM24xMFBydGJtaVJMSmVrTmxjMmtvU0c2NmFEMmc5RVRo?=
+ =?utf-8?B?L0Y2dFplemxxVHh5L2x2WTlac25wdjRYWmp0R1VnR3RkdmNwYXFTdkJjYjF0?=
+ =?utf-8?B?QVBSTUpaN3Y3dEVVbVlBMjBZeFhrY09XbHpSK0ZJdEtvNFVOZlJRa1d4OHNB?=
+ =?utf-8?B?Yzl6dnpCRGFtZjVGay9nckZlWHFPYXRub0Z4eFlGb2gvNjI2QTNxVm41bGJ6?=
+ =?utf-8?Q?ygWDnmLXZbK+Ei+wnz?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <3611AB571CBEB3419A82AE576E3A79CB@eurprd04.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,171 +167,43 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, weilin.chang@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+X-OriginatorOrg: criteo.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB8974.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1170b9a1-baef-42b3-de72-08df60e8414d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 23 Dec 2026 11:31:15.3913
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 2a35d8fd-574d-48e3-927c-8c398e225a01
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: XmDB2niyBxFIel5GWmqgQDPLQOlRiRkh6yoJh41QyPMgGnAj9ZmKNYVGFWzo1CkPS226cnJ8ivq9+2m3z8Z52w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR04MB7106
 
-On Wed, 23 Dec 2026 10:26:53 +0000,
-Jia He <justin.he@arm.com> wrote:
->=20
-> An L1 hypervisor can use ICH_ELRSR_EL2 to find a free list register.
-> KVM reports every invalid LR as empty, including software LRs with
-> EOI set. If L1 reuses such an LR before reading ICH_EISR_EL2, it
-> loses the EOI indication for the previous interrupt.
-
-What is a "software LR"? An LR without the HW bit set doesn't make it
-a "software" register. Consider writing:
-
-	KVM reports all invalid LRs as empty, including LRs that have
-	the EOI bit set.
-
->=20
-> Arm IHI 0069G, sections 12.4.3 and 12.4.4, excludes these LRs from
-
-0069G was released in 2021, is missing all the NMI fun, and is full of
-bugs. 0069H.c was released this month, and hopefully has fewer bugs.
-Please try to use current documentation.
-
-> the empty list. Report each invalid LR in either EISR or ELRSR.
-> Count both sets of invalid LRs when checking for underflow, which
-> depends only on the number of valid LRs.
->=20
-> Fixes: 96c2f03311de ("KVM: arm64: nv: Plumb handling of GICv3 EL2 accesse=
-s")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jia He <justin.he@arm.com>
-> ---
->=20
->  arch/arm64/kvm/vgic/vgic-v3-nested.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->=20
-> diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c b/arch/arm64/kvm/vgic/v=
-gic-v3-nested.c
-> index 82bfc4d4f122..2e1fdbbad83a 100644
-> --- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
-> +++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
-> @@ -150,7 +150,7 @@ static void vgic_compute_mi_state(struct kvm_vcpu *vc=
-pu, struct mi_state *mi_sta
-> =20
->  		if (lr_triggers_eoi(lr))
->  			eisr |=3D BIT(i);
-> -		if (!(lr & ICH_LR_STATE))
-> +		else if (!(lr & ICH_LR_STATE))
-
-This doesn't seem enough. IHI0069H.c 12.5.6 clearly says:
-
-<quote>
-	For any List register <n>, the corresponding status bit is set
-	to 1 if ICH_LR<n>_EL2.State is =E2=80=9800=E2=80=99 and either
-	ICH_LR<n>_EL2.HW is 1 or ICH_LR<n>_EL2.EOI (bit [41]) is 0.
-
-	Otherwise the status bit takes the value 0.
-</quote>
-
-Here, you'd flag as "empty" an LR that has both HW and EOI set to 0,
-which contradicts the spec. Yes, this is a bit odd, but that's what it
-says. Effectively, an invalid LR is not empty, but an empty LR has an
-invalid state.
-
->  			elrsr |=3D BIT(i);
->  		pend |=3D (lr & ICH_LR_STATE) =3D=3D ICH_LR_PENDING_BIT;
->  	}
-> @@ -192,7 +192,7 @@ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu)
->  	if (__vcpu_sys_reg(vcpu, ICH_HCR_EL2) & ICH_HCR_EL2_UIE) {
->  		int used_lrs =3D kvm_vgic_global_state.nr_lr;
-> =20
-> -		used_lrs -=3D hweight16(mi_state.elrsr);
-> +		used_lrs -=3D hweight16(mi_state.elrsr | mi_state.eisr);
-
-=46rom 12.5.13:
-
-<quote>
-	This maintenance interrupt is asserted when ICH_HCR_EL2.UIE=3D=3D1
-	and zero or one of the List register entries are marked as a
-	valid interrupt, that is, if the corresponding
-	ICH_LR<n>_EL2.State bits do not equal 0x0.
-</quote>
-
-So what you have here is not correct either, as it is missing the case
-described above (LR.{State,HW,EOI}=3D=3D{00,0,0} is neither part of EISR
-nor ELRSR).
-
-What this means is that we need separate tracking for LRs carrying an
-invalid state. It also means that contrary to what the spec says,
-ELRSR cannot be used to track "empty LRs". Yes, GICv3 is *that* good.
-
-I've hacked the following (untested) patch, which I expect does the
-trick. Can you please test it, and resubmit with a selftest that
-checks for all the possible combinations of State/HW/EOI and the
-validity of the ELRSR/EISR/MISR registers, for any given configuration
-of HCR?
-
-Thanks,
-
-	M.
-
-diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c b/arch/arm64/kvm/vgic/vgi=
-c-v3-nested.c
-index 82bfc4d4f122f..d0605b6cc4904 100644
---- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
-+++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
-@@ -22,6 +22,7 @@
- struct mi_state {
- 	u16	eisr;
- 	u16	elrsr;
-+	u16	invlr;
- 	bool	pend;
- };
-=20
-@@ -140,9 +141,14 @@ static bool lr_triggers_eoi(u64 lr)
- 	return !(lr & (ICH_LR_STATE | ICH_LR_HW)) && (lr & ICH_LR_EOI);
- }
-=20
-+static bool lr_is_empty(u64 lr)
-+{
-+	return !(lr & ICH_LR_STATE) && ((lr | ICH_LR_HW) || !(lr & ICH_LR_EOI));
-+}
-+
- static void vgic_compute_mi_state(struct kvm_vcpu *vcpu, struct mi_state *=
-mi_state)
- {
--	u16 eisr =3D 0, elrsr =3D 0;
-+	u16 eisr =3D 0, elrsr =3D 0, invlr =3D 0;
- 	bool pend =3D false;
-=20
- 	for (int i =3D 0; i < kvm_vgic_global_state.nr_lr; i++) {
-@@ -150,13 +156,16 @@ static void vgic_compute_mi_state(struct kvm_vcpu *vc=
-pu, struct mi_state *mi_sta
-=20
- 		if (lr_triggers_eoi(lr))
- 			eisr |=3D BIT(i);
--		if (!(lr & ICH_LR_STATE))
-+		else if (lr_is_empty(lr))
- 			elrsr |=3D BIT(i);
-+		if (!(lr & ICH_LR_STATE))
-+			invlr |=3D BIT(i);
- 		pend |=3D (lr & ICH_LR_STATE) =3D=3D ICH_LR_PENDING_BIT;
- 	}
-=20
- 	mi_state->eisr	=3D eisr;
- 	mi_state->elrsr	=3D elrsr;
-+	mi_state->invlr =3D invlr;
- 	mi_state->pend	=3D pend;
- }
-=20
-@@ -192,7 +201,7 @@ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu)
- 	if (__vcpu_sys_reg(vcpu, ICH_HCR_EL2) & ICH_HCR_EL2_UIE) {
- 		int used_lrs =3D kvm_vgic_global_state.nr_lr;
-=20
--		used_lrs -=3D hweight16(mi_state.elrsr);
-+		used_lrs -=3D hweight16(mi_state.invlr);
- 		reg |=3D (used_lrs <=3D 1) ? ICH_MISR_EL2_U : 0;
- 	}
-=20
-
---=20
-Without deviation from the norm, progress is not possible.
+T24gV2VkLCBEZWMgMjMsIDIwMjYgYXQgMDg6NDM6MzRBTSArMDEwMCwgTWljaGFsIFN3aWF0a293
+c2tpIHdyb3RlOgo+IFdoeSBub3QgdG8gdXNlOgo+IGRldmxpbmsgZGV2IHBhcmFtIHNldCBwY2kv
+MDAwMDoxNjowMC4wIG5hbWUgbXNpeF92ZWNfcGVyX3BmX21heCB2YWx1ZSA2NCBjbW9kZSBkcml2
+ZXJpbml0Cj4gYW5kIHJlbG9hZCBhZnRlciB0aGF0Ogo+IGRldmxpbmsgZGV2IHJlbG9hZCBwY2kv
+MDAwMDoxNjowMC4wCj4KPiB0byBpbmNyZWFzZSBwZi0+bXNpeC5tYXg/Cj4KPiBUaGUgaWRlYSB3
+YXMgdGhhdCB1c2VyIGNhbiB0d2VhayB0aGlzIHBhcmFtZXRlcnMuCgpIaSBNaWNoYWwsCgpZb3Un
+cmUgcmlnaHQsIGRldmxpbmsgY2FuIHJhaXNlIGl0LiBJdCdzIGEgZ29vZCB0aGluZyB0aGF0IHVz
+ZXJzIHdpdGgKY3VzdG9tIG5lZWRzIGNhbiB0dW5lIHRoaXMgdGhyb3VnaCBkZXZsaW5rLiBCdXQg
+SSB0aGluayBpdCB3b3VsZCBiZQpuaWNlIHRvIGFsc28gaGF2ZSBzYW5lIGRlZmF1bHRzIHRoYXQg
+d29yayBvdXQgb2YgdGhlIGJveCBmb3IgbW9zdCB1c2UKY2FzZXMsIGFuZCB1c2luZyAyOCBjb3Jl
+cyBvbiBhIG5ldHdvcmtpbmcgaG9zdCB3aXRoIGEgMzItY29yZSBDUFUgbGlrZQpvdXJzIHNlZW1z
+IGNvbW1vbi4KCkFsc28sIGV0aHRvb2wgYWxvbmUgd2FzIGVub3VnaCBiZWZvcmUgZWUxM2FhMWEy
+YzVhLCBhbmQgaXRzIGNvbW1pdAptZXNzYWdlIHNheXMgaXQgc2hvdWxkIHN0aWxsIGJlOgoKICBT
+dGlsbCwgdXNpbmcgZXRodG9vbCB0aGUgbnVtYmVyIG9mIHF1ZXVlcyBjYW4gYmUgY2hhbmdlZCB1
+cCB0bwogIG51bV9vbmxpbmVfY3B1cygpLiBJdCBjYW4gYmUgZG9uZSBieSBjYWxsaW5nOgogICRl
+dGh0b29sIC1MIGV0aFggY29tYmluZWQgJChucHJvYykKCiAgVGhpcyBjaGFuZ2UgYWZmZWN0cyBv
+bmx5IHRoZSBkZWZhdWx0IHF1ZXVlIGFtb3VudC4KClRoZSBxdWV1ZXMgY2FuIGluZGVlZCBiZSBj
+aGFuZ2VkLCBidXQgbm90IHRoZWlyIHZlY3RvcnMsIHVubGVzcyB1c2luZwpkZXZsaW5rLCB3aGlj
+aCBoYXMgYSBoaWdoZXIgY29zdCB0aGFuIGV0aHRvb2wgaGVyZTogdGhlIHJlbG9hZAp1bnJlZ2lz
+dGVycyBhbmQgcmVjcmVhdGVzIHRoZSBuZXRkZXYsIHJlcXVpcmVzIHJlbW92aW5nIGFsbCBWRnMg
+Zmlyc3QsCmFuZCBhZGRzIG9wZXJhdGlvbmFsIGJ1cmRlbiBjb21wYXJlZCB0byBhIHNpbXBsZSBl
+dGh0b29sIC1MIGNvbW1hbmQuCgp2MiB3b3VsZCBwcm92aWRlIHN1Y2ggZGVmYXVsdHM6IGV0aHRv
+b2wgd291bGQgd29yayBhZ2FpbiB3aXRob3V0CmRldmxpbmsgd2hlbiB0aGVyZSBhcmUgZW5vdWdo
+IHZlY3RvcnMsIGFuZCBub3RoaW5nIHdvdWxkIGNoYW5nZSBvbgpoaWdoLWNvcmUgc3lzdGVtcy4g
+ZGV2bGluayB3b3VsZCBzdGlsbCBvdmVycmlkZSBpdCBmb3IgY3VzdG9tIG5lZWRzLgoKSSdtIHNl
+bmRpbmcgdjIgYXMgYSBzZXBhcmF0ZSB0aHJlYWQuIEZlZWwgZnJlZSB0byBjb21tZW50IHRoZXJl
+LgoKVGhhbmtzLApEYW1pZW4K
