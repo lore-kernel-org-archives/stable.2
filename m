@@ -1,59 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798025078;
-	b=SCpesGsKBYssBqvU8HwJiXwJ5ep0CKSWf799XwC+FMHlc1kbtipCpMW9DqO8F3nAIGxb
-	 r4xGTHvCaXBj2V/0HD1MkZsI2hjQkZflxqxr7p6TKKvJYx90oJDnARjsUvFrNIrXmkrKS
-	 o+N0qdurMuNXWrcYKQwbcWu3G7oBCcA9cbRmeHzmy3lh26qmcZ7w53q/RqUDI2XKXrUhh
-	 thnbVUeSX5emICZ34joPXlNwn+uxEuFMRgSiO8jThC0oW/lh1zu9g1IcG+GzvZPTJSnf4
-	 pG7SRnPZPgtPxymJ45bz6Dq6A+2bT4GFioxk8+W3G20WR8iBonEgnST/Mtgp1OTpqpg==
+	t=1798025088;
+	b=HE9vP8BSpEs4ZdIWO84n8cAGyC+V2PHf9/JPScUwGdN1otgB74wWQf+hksWgfuKpURhr
+	 dum3MevGKTn/ovOSDOupqDP94v3Qp15DNDsiJ4m624Hb+ThTStH0T1iMO8/eqZTRbIAmu
+	 B0nGOTnIZ9687+6Y1TElAD0qN/01LdO6Yvgt0duroeyK9UEf0a8zUj4395CCugN8TrOfh
+	 BifrwCCmDFVjzrfhpYYpgSot1tLOenGRpMh9QGI7OLOKEYvx/GW8rMKlQRduMrNES/ADf
+	 yJIlHj+vNtBck3CYn4JUvyx3Xp/XNAtlU46OFtZ2jPUTTICQzs7Fk1evMNkGLN9dd0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798025078;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=YCJda5ZaOJ9k4aWJQKgc64/JjtDXG9nzPV+PNvh34Qc=;
-	b=2QPLboExU+nXC7vpoPhdiDmu7mWwawAbNSjNhT5e7sTjMx3w1Jti7JUeLvgLjK4MURd4
-	 70d49lTI99VX1/HARHukGZV1gvpmHiROdZMGlw/spM08OnbJC8R3ZsEiEpBtLaf7VabSS
-	 7ywcJWIBiyWE0mNtUqefPfTKLTQwlKPsh/XOFkvHnv44tf6bnEXfehOjxDXbcmfu6R3Kv
-	 ROxx/yP74msmYZA/YOGgY+TP5N3z8/1Grye+6zG9L0MwnpWDF1fx9vy4rpUPccVGoOS2/
-	 EXDQY6pddBOHmGmsmdZWoj3bNUJKzR0B4yRaTWTqUcocQAaIqfnV6De3e2ToGhIJQmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798025088;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XkkxzbuC1GHJlIov2M/o6f7wA0yZFVBpjFW6OAYgkPE=;
+	b=wDMR9ldMXGeD4FzWaJlQjbvCAXsjO+0/51eNYlmiuEVarHOqXXzymIwhbumG1xPkHNwK
+	 CstyVdgwv+J3WKZgcJ8V4S5P4NsGgD/S7cviLsCbux+iXFeBYlAnftBMfTUzSDWRv3tcH
+	 N5dLUSlOboAjUpX2muwhp8BLdMS8+hdFMWScHg3S0s3cIxppDlzpn0I31QQ+eIDhx3xhE
+	 NyaTtYfSTZjf5Ft+RieVHeh+Bgj36s8yXxJtIYhrMyrvThtt2Hnq5yeKyKaX8157CrkL4
+	 QKwd3szrDDAqEiYDEw65K+D520qih94NkLPBPzCnqxXQHb8mWaoJTP75m/ItMempzcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Nucd8na7;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1D0A1606A31A;
-	Wed, 23 Dec 2026 11:24:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D0A1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uzzzv4yn;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3022F606A31A
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 11:24:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3022F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Nucd8na7
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C1908152B;
-	Wed, 23 Dec 2026 03:24:34 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0A30B3F85F;
-	Wed, 23 Dec 2026 03:24:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798025077; bh=LsYX94aKuqSex2c62KHuWrICHt4o3sGeOeG1N8mHRZo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Nucd8na7KEsf7BggyIcnt+WCsBTHNQkmU9e0/vFvwpGwaCT72TaScZq1kby8cKUMC
-	 KcrzsCsnb5xbF2aD9EAGo5/+9mlR4Hky2Ddz0ADddiyeBB/RfC6rLCr+mFaB4Gi5uN
-	 TuqsSqmDRJGpKiiANUdF2XltvbcbuzUBz7LITDlA=
-Date: Wed, 23 Dec 2026 11:24:34 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: Liu Chao <liuc63@xiaopeng.com>
-Cc: Robin Murphy <robin.murphy@arm.com>, Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Lin Qiaojie <linqj@xiaopeng.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uzzzv4yn
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c521de65d01so262507766b.1
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 03:24:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798025086; x=1798629886; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XkkxzbuC1GHJlIov2M/o6f7wA0yZFVBpjFW6OAYgkPE=;
+        b=uzzzv4ynAHRmmy1IYrcggdnvBozccHFQ9QXiHDbL8qOLiPAHnOVc1Xau70M2yRGyO6
+         /Nn8WKEQDFNqoZiRKIr/J4oZeSIxEQECCOW0T4oOvdD+wQmo3/B3r3lxFAqMMRN2Je6o
+         MhOqkIn4srWHDrKTv42jgaRvQmkXCvo1gjAFGHL1BaaZIbd0WQ/qTlL1YrdwmcDfDKMN
+         ufF7ufx/3z512jI2f5p+7dRNCvr6m4Asj5+pxAs6PlLx1f997y3gGuSiI9OOeg9q74qn
+         kEuw3Y1AiePgIbkilbNjL+thf6EdE1BeIyFLRjyaSoqhEPkI0fmBHr7L3G77dRNrIRAG
+         z39A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798025086; x=1798629886;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XkkxzbuC1GHJlIov2M/o6f7wA0yZFVBpjFW6OAYgkPE=;
+        b=VmJj9pbgQIi1FjrTwxyBaCQ44VAw4touxJqQXeehl3GvbA9PXj+QGZkV0LiQ/WYSQ5
+         X+K8RHliZfh7oN79+nlp0gjuAPnKD6Xe9R2F4slEjtp6kTnLaEsFX+gXaE7UCwetc3n7
+         YH2Sv5yDoNSDrc0PtU29VQxvd1sART6AA0MyfvUia8c+BUArsi0WpPaK2mXXGZwXcDhw
+         fcV0aGcqQRXuRg9dQdVozSq5Uv411IrpcCnLvfnU5nzElz0j+wXtQEoHINUGekLhDChq
+         P637GtHnugnXrawZtwfd5i0G6qe2Yp+MQJQT87gwWjtYSI+jPpxvhuQHdLnAA4O8/DDc
+         1VGQ==
+X-Forwarded-Encrypted: i=1; AL+hErF9kOtXYEf/cTfBxSLJk8B61TurhjtqGffVXAdvlmzaaFY1jEePsYd3crOdBW0tZ6DfD5G3e1Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEyOPj/OBoQd8YMC4ONxVSura8os3Y85DaAsNumo7gWfbKinbDZ
+	YJgknaZkGflO9A9dZQgFG6qVVss/OYVWuiHtBn6teeWSFDBWBU3Lc8De
+X-Gm-Gg: AZFdTZeMKNZ4flotJCUD5Z5TaD/FoHjYIlonABDctyzZtnFlLMhTOUpW3fzC0bUIgO6
+	xdF+TI9eNpJen1KA2ZoN86RKzoPK+kyWiZ0zX8v8dZ+HhUeEOOFtbykIhJ2lYtcUgfqQWDo5JSF
+	Hp/OjeVF3RJ6v80pxQ40cfkkOu5UQTEuvDoN1vIx3uoWeWlOW2rUfMG7H9hqfCQd8f8gdp4NIYI
+	cg+3GfWoqB1sQaGLVjZ/nM6oPijQN+FcjWP1Y98pw7ks/tiEd2Xtu/tLqJrCPymB5URoI6eIx3X
+	B30gbpCZlOWifIEPvoA1A9rb2kuUiPaxv/+GaU6G7pH3mS6MgXWEnqw5lNSfhndS+bDABaKhf3T
+	0cLo45cfq6QYPhq1vZq5In3yJe9jGUPkVBepTLzLFsNH0f6hX07QdtKcbddmLVdYMN4O+gxUMQ0
+	ZyEFyCjuPd3i88u8pErDwyxF3w2wNBa5BzJwZ1TKoMMxtxj61R/+Rdk3vvKXgFM9jZ3cKr9IZ8o
+	aXrqQOKKYcJIahOQv7zspLNPiLZbmqmgPSEdsBth82eVqnTnbYquSwEJxX2gBmWOOHWltCcLaUu
+	CmlxSJmatHa0IodtZgkou3epcIlY7eqEDe9KqbedRSb0pX9OJfh8FuxxIibJkc4Yxsik1VsrDMn
+	9ky4+XkOaIS134Ym4UJZcjhqM5eFddOB956v/7yiziDA=
+X-Received: by 2002:a17:907:3e23:b0:c59:91cc:a651 with SMTP id a640c23a62f3a-c59ea948a99mr349524466b.40.1798025085386;
+        Wed, 23 Dec 2026 03:24:45 -0800 (PST)
+Received: from MacBookPro ([193.69.138.50])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a7739e0sm323733666b.86.2026.12.23.03.24.44
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 03:24:44 -0800 (PST)
+From: Vegard Hagen <veghag@gmail.com>
+To: linux@roeck-us.net,
+	jdelvare@suse.com
+Cc: linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	yahoo@perenite.com,
+	jerome.tollet@gmail.com,
+	brian@bmak.me,
+	Vegard Hagen <vegard@stonegarden.dev>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] perf: arm-cmn: bound the DTM offset of a watchpoint
-Message-ID: <20261223112434.GV7232@e132581.arm.com>
-References: <20261219084644.1667953-1-liuc63@xiaopeng.com>
+Subject: [PATCH v2 1/2] hwmon: (it87) Lock the device while checking the sensor type
+Date: Wed, 23 Dec 2026 12:24:09 +0100
+Message-ID: <20261223112410.48011-1-veghag@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,53 +101,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261219084644.1667953-1-liuc63@xiaopeng.com>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 04:46:44PM +0800, Liu Chao wrote:
+From: Vegard Hagen <vegard@stonegarden.dev>
 
-> @@ -2006,8 +2007,12 @@ static int arm_cmn_event_init(struct perf_event *event)
->  		if (eventid != CMN_WP_UP && eventid != CMN_WP_DOWN)
->  			return -EINVAL;
->  		/* ...but the DTM may depend on which port we're watching */
-> -		if (cmn->multi_dtm)
-> +		if (cmn->multi_dtm) {
->  			hw->dtm_offset = CMN_EVENT_WP_DEV_SEL(event) / 2;
-> +			/* An XP carries at most three DTMs */
-> +			if (hw->dtm_offset > 2)
-> +				return -EINVAL;
+it87_temp_is_visible() calls get_temp_type(), which reads registers from
+the chip since commit 6593eac89920 ("hwmon: (it87) Add support to detect
+sensor type AMDTSI"). It does so without holding the lock and without
+disabling SMBus accesses. Other attributes can already be read from user
+space at that time, and the driver accesses registers through an index and
+a data port. Concurrent accesses can therefore end up at the wrong
+register.
 
-Is this check necessary?
+Take the lock while reading the sensor type.
 
-I think the check against dn->dtm_count below should be sufficient.
-It would also avoid hardcoding the maximum number of DTMs per XP.
+The fix was written and tested with the help of Claude Code, an AI coding
+assistant.
 
-> +		}
+Fixes: 6593eac89920 ("hwmon: (it87) Add support to detect sensor type AMDTSI")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vegard Hagen <vegard@stonegarden.dev>
+---
 
->  		hw->wp_idx = arm_cmn_alloc_wp_idx();
->  		if (!hw->wp_idx)
->  			return -ENOMEM;
-> @@ -2035,6 +2040,10 @@ static int arm_cmn_event_init(struct perf_event *event)
->  			hw->dn++;
->  			continue;
->  		}
-> +		if (CMN_EVENT_TYPE(event) == CMN_TYPE_WP &&
-> +		    hw->dtm_offset >= dn->dtm_count)
-> +			return -EINVAL;
-> +
->  		hw->num_dns++;
->  		if (dn->dtc < 0)
->  			memset(hw->dtc_idx, 0, cmn->num_dtcs);
-> @@ -2668,6 +2677,8 @@ static int arm_cmn_discover(struct arm_cmn *cmn, unsigned int rgn_offset)
->  		if (cmn->multi_dtm && (xp_ports > 0xf))
->  			arm_cmn_init_dtm(dtm++, xp, 2);
->  
-> +		xp->dtm_count = dtm - cmn->dtms - xp->dtm;
+v2: New patch. Sashiko pointed out that it87_temp_is_visible() reads from
+    the wrong bank without it.
 
-I find the following expression slightly clearer:
+"[PATCH v2 2/9] hwmon: (it87) Read temperature sensor types in probe" by
+Brian Mak fixes the same problem in a different way. If that goes in first,
+this patch can be dropped. This one is included so that the series works on
+its own and can be backported.
 
-    xp->dtm_count = dtm - &cmn->dtms[xp->dtm];
+My ODROID-H5 does not show any tempX_type attributes, with or without this
+patch, because all sensor types are disabled there (register 0x51 is 0x00).
+I could therefore only test that nothing else breaks.
 
-Thanks,
-Leo
+ drivers/hwmon/it87.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
+index d0bfc8e..822d59a 100644
+--- a/drivers/hwmon/it87.c
++++ b/drivers/hwmon/it87.c
+@@ -2544,6 +2544,7 @@ static umode_t it87_temp_is_visible(struct kobject *kobj,
+ 	struct it87_data *data = dev_get_drvdata(dev);
+ 	int i = index / 7;	/* temperature index */
+ 	int a = index % 7;	/* attribute index */
++	int type;
+ 
+ 	if (index >= 21) {
+ 		i = index - 21 + 3;
+@@ -2554,9 +2555,12 @@ static umode_t it87_temp_is_visible(struct kobject *kobj,
+ 		return 0;
+ 
+ 	if (a == 3) {
+-		if (get_temp_type(data, i) == 0)
++		if (it87_lock(data))
+ 			return 0;
+-		return attr->mode;
++		type = get_temp_type(data, i);
++		it87_unlock(data);
++
++		return type ? attr->mode : 0;
+ 	}
+ 
+ 	if (a == 5 && !has_temp_offset(data))
+base-commit: 19a5241d15ae20c422520e241d77c6bf4ce1f675
+-- 
+2.54.0 (Apple Git-157)
+
