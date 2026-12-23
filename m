@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798001842;
-	b=nennjDFt1jJYbLMPWVU+iTxe7izhgHfD27ojdT5B9NNrRzWvF2+7ZLJ19H4XTsGaasXM
-	 2lzFMzejkljPuLKGd25qPuJ105FpOfC+rXCTbLcN4cJXa0Z9h0WVhowcKd9TsjFxX/pbP
-	 DqR8Bxk6SyCdUEgRwg6CIaB0Tz5G3a8u5Zg5kWD/bfjfecvni6z/JPnhAGCZjHiH/ViOw
-	 3q8RdMDltDyeeePxHk5w+8MGwpq9QAW4hUn6wavi1R+QJlQAy64rnyIa9JqolhAFkhCVT
-	 q358Flp7efrhBp/VxPXXbYPgIS45ihMF6j8Dz7zEx1na0AjhSO1ZxmX47ipojTxFfTQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798001842;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=+22e8rMOOR0K5b9gsWsF0gADHm81mua8Ga5/UlQ8YN8=;
-	b=VOolf1kPTsJAJcqzwJw5HejDf4Uehj3wwQ5XqSMfGw9JkxSuu2g3VMAPeY+bXIBQKuFH
-	 jTzHhaciib52RGPPZZ7/vx0Mkh4ituOyxP56ONiYvu1dFTeEFxcchfZgBf2/vdkfij5qI
-	 kI2HeDdQyDdVUSbnl+Mz6BiVzYygX6z8l9KUC/zaq0FTKQcYXLAcvMusHrct6rCEF/GKs
-	 12yFMwrp7J4bLApHDO+Amc4uOpYSCkDBjc3WmAC/clA+U+BQ4Dr74TdXcoIAxlUf/tQ3z
-	 mQstpUBCi18J6fb+A8d7NK5bNE4nYZqB0Gcela2lX0DK0iUrzKSeUBtYJwKCKIfGbKA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SudVSqAY;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798002733;
+	b=cP3f+qB27UpdcKknFpjHU7CS8hNwHYVhmA/epT0eDwTaTc894kTNNhynKo9O5k8HXvEo
+	 Gjf3Jgl60aw7LGZBCo5QjJBGaiyxPPTilGzU0cNiOcr6BYZv2Ml+89zhem8oh1gXU1jq2
+	 5U2crPodemsYBA01ab2aIa5bWCPLHQSv8wIAz935R/x6e7eJYrsnKoUi+wPt11abPpxU3
+	 UCKqRIyUMZ6DTu7ZmGjXsr0UHTJpREs/KA8Jc0hCCgYX9yCvQJNowvxstBp8adEWgHoP/
+	 ALLv4nIMg73lnKhAVRkTWKTYiCqCntV3pEIWzhDeLqwrY7mrT9FeMlr9Ed1etGJuGrA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798002733;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=bQ69qH/4NHX6c1rofdFRt53xX/Kvx4fNqwEr7LB8nVg=;
+	b=VHA3qx3jRVdthYwuqgX93B7qMripJijQLr8xLEjbDtwauHkua990anZeiq5T0WA+zHh6
+	 YrQPUKoaTZgps6BpGtSrhbEKQwsbjQ027ho6GXmqCB817czN3D+Fmg8d+l2tzcgqqc1Xw
+	 NtM5JySnEXO+gwAq9/oFWuKKlzScxG7ufSzNiOCAnuQUjcWfqSObKKsV9N2otgsDqh7t4
+	 hnavut1aXObArtyLZ+4+/5jKD/hilZqcbFGPNr+CL5w4YhOR22PmWyZo2ZBIizVlZKdQ0
+	 pKB5S+NHXA1kxUZQj0tfI3+zd4HyjLW7po4rguMBrG7LpPE00TXRIAuNxB1LjXZ2Pig==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMXGOhi1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4496E606A680;
-	Wed, 23 Dec 2026 04:57:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4496E606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF31606A333;
+	Wed, 23 Dec 2026 05:12:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SudVSqAY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798001843; x=1829537843;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=+6u2AoAtCiryqBgyUZGOevzWpx4uGaep0dueKUX+nsg=;
-  b=SudVSqAYRhHfNFeQqRWSEsVGIdBHhYnumdX/mO4qVbnsdS3N97v50Mui
-   KmlwOKjhrFiD45OeG2pGjAqQhPWqFB6yXmAs/xuM5rv7orbsKv6qahIBY
-   jQNBZ6kvZ3odszurtebGyIhb5Zxm35clMJNQqOIkktbbE3wnS9toUfjb8
-   qJgWZY3emubM4hkQZdwiMI71+k8SAvjk6YW0iSuYTQjvVDnn3vZghAg3G
-   OU61/qHOSt8/zVnXRgt0NWtBduIXV8EhyPBqOFWuWddxMy2uDzM4yTgE0
-   /AV6ZJSW6LpwaHwwl79x7Cs27BF/Gss1KCJXS1t6iwhIOyEMdH+9ocoGP
-   w==;
-X-CSE-ConnectionGUID: HltfeoCpSNeWDClMFp3Tnw==
-X-CSE-MsgGUID: alZvAJKlQ/6DM7I3kPpMIw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="1871708"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="1871708"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 20:57:22 -0800
-X-CSE-ConnectionGUID: rDl36RitReWJilFKl6z64g==
-X-CSE-MsgGUID: RPzMOJRUTkarVdi5QpN5Yw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="15860552"
-Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
-  by fmviesa002.fm.intel.com with ESMTP; 22 Dec 2026 20:57:17 -0800
-Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgEPZ-000000005Vp-3QZT;
-	Wed, 23 Dec 2026 04:57:13 +0000
-Date: Wed, 23 Dec 2026 12:56:52 +0800
-From: kernel test robot <lkp@intel.com>
-To: Georgios Androutsopoulos <georgeandrout13@gmail.com>, dakr@kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev,
-	stable@vger.kernel.org, abdiel.janulgue@gmail.com,
-	daniel.almeida@collabora.com, robin.murphy@arm.com,
-	a.hindborg@kernel.org, ojeda@kernel.org, boqun@kernel.org,
-	gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
-	aliceryhl@google.com, tmgross@umich.edu, tamird@kernel.org,
-	acourbot@nvidia.com, work@onurozkan.dev, lyude.paul@maintainer.cc,
-	Georgios Androutsopoulos <georgeandrout13@gmail.com>
-Subject: Re: [PATCH v2] rust: dma: remove DataDirection::None
-Message-ID: <20261223124723.rMASdPER-lkp@intel.com>
-References: <20261222160254.2340035-1-georgeandrout13@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMXGOhi1
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798002732;
+	b=p8ldxaflrcyKziM/Z/vOc5pPAqT0/BGv+nxwkxoIQkGRTtA3iQ3ZERl3n6uK/IR+kahx
+	 7tF9E5tkdB+gskxYxvXnLjmeCBFzQaUv/boE8sp9sbgcUnX1qK/wqPfNdl7g+G1gqw5TR
+	 grsY+F6Pef3+NAP7BBMrgno/LRL2uGK5KR01Jr4ug3g2iFhZk1ViM7kM6Rqz3zCPz/9TE
+	 WaOI0Aid+rIPB4fkq9d2FJOTS4EvLnKDlXaLye3hUpXHd4ZeQ4DCLuLFDB9DnicLbH0ot
+	 w4Ey5d5UCpBY2hkWZjrNEbp2YIFcMV6xNcJQBOdVBJqOBcIRardT91Wwwi9eP4qntDg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798002732;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=bQ69qH/4NHX6c1rofdFRt53xX/Kvx4fNqwEr7LB8nVg=;
+	b=wG3FAnsIJTGuD343emMSCNUGRWqkEeLMoQudmhKRBEHrrSehSoP6rMRmi8SFEntAi7GM
+	 egID90KnSvw8F54P8k+c85t8dtriaQyolwCQ+jsnq3Cr772xU9OL9O29FUGuSjuHkNWs/
+	 W92ZPzQSaNA/0R32OjhWMmh1TGremPK2zwkczVM1jHXdd8YUASn7ZQfrjV0WJZ4pbkE2T
+	 eDtlm/yZp7+k6jGD0fhW6DbVZt4fh2p1veLWm+ZzXzHCO3Fyk73d72FowhPoLfQpAX8Bc
+	 ZLG6OCIK6W3nJh9vpWNAJ3Xo28hTSvoUB9vOPQfJNfvlneW1zO5Y+07RGDUYj0fwVGw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 11B5D1F000D9;
+	Wed, 23 Dec 2026 05:12:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798002732;
+	bh=bQ69qH/4NHX6c1rofdFRt53xX/Kvx4fNqwEr7LB8nVg=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=JMXGOhi1uE+mWaOFPcK4kpQLaarudKeIWHRjCFwVGTlMnd9PtjMG+l0fTbqymDMrc
+	 TXV3gxkyUBNmhNBj/es7rRTDQ5oqpon6MBcJq9Q+eAsCZkKwQu1s42SJU0wCumJzk7
+	 V67Qh1iSZZqnFqfwNcztBJBrvoaKfqLCW+e/AQpsYShN6ZQy/BnYxJR8hCXReZLfPl
+	 0Q9ZCNw8tIFFDIXl0zFjl0Y8R1HYU+x7Tvi55FoVc2P/+rgZwRnpyad8BuCpE7wV2g
+	 adOzBEgMXZRmoLNJ6hlS+znbtAgh+sfHi+h7DwStGqH8CMzlo1vgEzJvs7jhHLdwx9
+	 X+5RZY0TlpIPQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 655CE56DD4;
+	Wed, 23 Dec 2026 05:12:11 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Bodo Stroesser <bostroesser@gmail.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] scsi: target: tcmu: defer ring free on configure failure
+Date: Wed, 23 Dec 2026 13:12:10 +0800
+Message-ID: <20261223051210.505-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,49 +89,113 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222160254.2340035-1-georgeandrout13@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798002730; l=3637;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=acBuzcnQLfHYnjp1M1yfBnWB10eo2Ch1aAD44IHYDPs=;
+ b=k600PfEc9Sd++3TzIyOIXmH6/j4ama2rPW8R2rkYP15LAsy9dP74+4dkmqc6NrWZXcMxrzl+z
+ 11HwiDBUD67D9VEQuBQR4M7SMTQfjpL+J2aTGKgZloOoghT3AvTC5TS
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-Hi Georgios,
+From: Bin Luo <luob87709@gmail.com>
 
-kernel test robot noticed the following build errors:
+In tcmu_configure_device(), uio_register_device() exposes the UIO device
+before tcmu_send_dev_add_event() waits for userspace to handle
+TCMU_CMD_ADDED_DEVICE. Userspace can open and mmap the UIO device during
+this window, taking a reference on udev->kref via tcmu_vma_mapped().
 
-[auto build test ERROR on linux-review/Georgios-Androutsopoulos/rust-scatterlist-reject-DataDirection-None/20261219-144137]
+If tcmu_send_dev_add_event() then fails, the err_netlink path unregisters
+the UIO device and falls through to err_register, immediately calling
+vfree(udev->mb_addr) and freeing udev->data_bitmap and info->name even
+though an active VMA still holds udev->kref. Unregistering UIO does not
+revoke existing VMAs, so a subsequent page fault in tcmu_vma_fault()
+calls vmalloc_to_page() on the freed mb_addr, gets NULL, and crashes in
+get_page(NULL). In addition, skipping tcmu_release() after UIO
+unregistration leaves udev->inode stale and TCMU_DEV_BIT_OPEN set.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Georgios-Androutsopoulos/rust-dma-remove-DataDirection-None/20261222-110254
-base:   https://github.com/intel-lab-lkp/linux Georgios-Androutsopoulos/rust-scatterlist-reject-DataDirection-None/20261219-144137
-patch link:    https://lore.kernel.org/r/20261222160254.2340035-1-georgeandrout13%40gmail.com
-patch subject: [PATCH v2] rust: dma: remove DataDirection::None
-config: x86_64-rhel-9.9-rust (https://download.01.org/0day-ci/archive/20261223/20261223124723.rMASdPER-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223124723.rMASdPER-lkp@intel.com/reproduce)
+Unregister the UIO device before dropping the configure reference, clear
+udev->inode and TCMU_DEV_BIT_OPEN, and defer freeing mb_addr,
+data_bitmap, and info->name when kref_read(&udev->kref) > 1 so active
+VMAs remain valid until unmapped (cleaned up by tcmu_dev_kref_release()
+or on a subsequent enable). On re-entry to tcmu_configure_device(),
+return -EBUSY while a VMA still holds a reference and release any
+leftover buffers once the mapping is gone. Also serialize
+bitmap_free(udev->data_bitmap) under udev->cmdr_lock in err_vzalloc.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261223124723.rMASdPER-lkp@intel.com/
+Fixes: c22adc0b0cbe ("tcmu: fix crash when removing the tcmu device")
+Cc: stable@vger.kernel.org
+Signed-off-by: bin luo <luob87709@gmail.com>
+---
+ drivers/target/target_core_user.c | 35 ++++++++++++++++++++++++++++++-
+ 1 file changed, 34 insertions(+), 1 deletion(-)
 
-All errors (new ones prefixed by >>):
-
->> error[E0599]: no variant, associated function, or constant named `None` found for enum `DataDirection` in the current scope
-   --> rust/kernel/scatterlist.rs:208:39
-   |
-   208 |         if dir == dma::DataDirection::None {
-   |                                       ^^^^ variant, associated function, or constant not found in `DataDirection`
-   |
-   ::: rust/kernel/dma.rs:307:1
-   |
-   307 | pub enum DataDirection {
-   | ---------------------- variant, associated function, or constant `None` not found for this enum
-   |
-   help: there is a method `ne` with a similar name
-   --> /opt/cross/rustc-1.96.0-bindgen-0.72.1/rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:263:5
-   |
-   263 |     fn ne(&self, other: &Rhs) -> bool {
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
+diff --git a/drivers/target/target_core_user.c b/drivers/target/target_core_user.c
+index 481b16f..cd51cdf 100644
+--- a/drivers/target/target_core_user.c
++++ b/drivers/target/target_core_user.c
+@@ -2214,6 +2214,25 @@ static int tcmu_configure_device(struct se_device *dev)
+ 	size_t data_size;
+ 	int ret = 0;
+ 
++	/*
++	 * If a previous configure attempt failed while userspace still held a
++	 * mapping, defer re-enabling until all VMAs have been released.
++	 */
++	if (kref_read(&udev->kref) > 1)
++		return -EBUSY;
++
++	/*
++	 * Pair with the release semantics of kref_put() in tcmu_vma_close()
++	 * before freeing buffers kept alive from a prior failed configure.
++	 */
++	smp_acquire__after_ctrl_dep();
++	vfree(udev->mb_addr);
++	udev->mb_addr = NULL;
++	mutex_lock(&udev->cmdr_lock);
++	bitmap_free(udev->data_bitmap);
++	udev->data_bitmap = NULL;
++	mutex_unlock(&udev->cmdr_lock);
++
+ 	ret = tcmu_update_uio_info(udev);
+ 	if (ret)
+ 		return ret;
+@@ -2306,14 +2325,28 @@ static int tcmu_configure_device(struct se_device *dev)
+ 	return 0;
+ 
+ err_netlink:
+-	kref_put(&udev->kref, tcmu_dev_kref_release);
+ 	uio_unregister_device(&udev->uio_info);
++	mutex_lock(&udev->cmdr_lock);
++	udev->inode = NULL;
++	mutex_unlock(&udev->cmdr_lock);
++	clear_bit(TCMU_DEV_BIT_OPEN, &udev->flags);
++	kref_put(&udev->kref, tcmu_dev_kref_release);
++	/*
++	 * Userspace may still hold an mmap VMA referencing udev->mb_addr.
++	 * Keep the ring buffer and metadata alive until the last VMA closes
++	 * (freed via tcmu_dev_kref_release() or on a subsequent configure).
++	 */
++	if (kref_read(&udev->kref) > 1)
++		return ret;
++	smp_acquire__after_ctrl_dep();
+ err_register:
+ 	vfree(udev->mb_addr);
+ 	udev->mb_addr = NULL;
+ err_vzalloc:
++	mutex_lock(&udev->cmdr_lock);
+ 	bitmap_free(udev->data_bitmap);
+ 	udev->data_bitmap = NULL;
++	mutex_unlock(&udev->cmdr_lock);
+ err_bitmap_alloc:
+ 	kfree(info->name);
+ 	info->name = NULL;
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.43.0
+
+
+
