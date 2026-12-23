@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798039012;
-	b=e8iEz81Y0laA5GvfMUsyFUP+I2PBZh+t4R8tHKKhy2F58ClQK9CiG/ez4lPBg3dxk6m/
-	 1v2JBgbMEITCBKDnZBQPJ+R0pkvqwa0jdAUbJvg9Jl0kUNdtR9wVOl5qTshr/cJm8tq8I
-	 Kdc+mszRf8vs1r+X3KSVXmgUp9zO0H1cQH1Vne+DTiC/+BP32HG7/ny8TAqvP1ej4y1ay
-	 a0Fe45jZjznplNwOSyWbjgzcuOp5r3aAhOM6Raup3QHE+o1iYm2Ooh4Bret9FU+o3W2My
-	 ISFiNf+z/P7L1GEOmPOiCB6bmIt49NNf64YkqxRJGpAoeSs9QnH2dWn6n4Br+f32txA==
+	t=1798039013;
+	b=2Ecn2u+ueEFLmZqx87E7suOSWDL/xZ7X3kWwVEI6quHt5zXoXFN7OTeM1pGwl1QqjYVh
+	 36OHDaX4CS0JS5wV1C7A5cY+cpu1rBny99FAbQnFdiSCFhdHNBobpimO1WJjma1FvafVM
+	 yVfEm+1euqjHZJSPOKh1g3aNb0n2fD2mb5HuR3krmAMudT91v/s7UwC/Bj3Waj2uAsPnO
+	 HJPHcDcZKzwMJS8enSFmXpPcWRhjV9XAUVHaRhhd8ktdGFvucWxRDw1CT20Ad24fUUZ/m
+	 jsjgcEB4b+dDo8lJ4v2X5u9OtxJsc+zjXAYdopOUyn1hosmfi1+QOCL2ogSMNaAB/zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798039012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798039013;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=SDFdJYMOIXOD/09EfeapX1lQ7l9Tq7CfAeAsfBNbfmU=;
-	b=RQR30N1zvYek5v+gNY9cnShCOdhmc4CPdvxSXT90tkWNqDGqU4RiqKkTwhEy58PEnEXy
-	 E3CN5QdjvZogDcq4CF61EoblMlkNJDdF1EB8f9LGkiTJ/3NSIWlTVM1ZcQ3+ZWB0sFDBU
-	 uyOyZpWBY96WG1Lb2T4coztVfzyrP8xDIj9bNzYPWqUzn53MYG//4MxSoyjcOyyf35kgx
-	 6g7RqDC2/FZKvB3UGrk54pP1Qft8fsJwYL5QejCVmhc2CTkxMgQqrx5oKC45ecAxhxKrE
-	 zPgOAfbmMIB/bF48v2Hr7bfBmI+CzS6sk1lpVHkdDUXFj+3JDMwosMck1FNruBJb1QA==
+	bh=aGp14p7aWW3eUUgXsFPwuiuFbuvH/u9UuWynvCqUV2Y=;
+	b=TwNZVMGwWunOxH975dZopT6yF7BhsJLNEEFdaq/1sy0VISkzWmqJLXzGN+S7PTgUWFIo
+	 B3ESxPvGO7Iv+D7XgVo1raK2iafiHw9SThGgUvjVn6KwcLeQnY2404NC97UxVjejafBju
+	 f/42W6cCZyDnAYEpOcrndTtWrMYJWAjQZQg17QHjN6fDWr/pwmzwcFLnQ6+4R7j3InxdP
+	 GKgrEJkrIg4ItsxM/mqfVpv0fI3ekWbiVA414YMmpOZTS+nGSQoznrFcepfZWBwyBa0yT
+	 ropE40v7503yuwHJ0L2+LVEI4mfatWVnflTqERm8bj3rcm31f+so749IRZ9AeFNBk2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbzIvvd1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkBgdjyr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D446606A31A;
-	Wed, 23 Dec 2026 15:16:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84EEC606A33D;
+	Wed, 23 Dec 2026 15:16:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbzIvvd1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89C1B1F000D9;
-	Wed, 23 Dec 2026 15:16:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkBgdjyr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA8541F000DC;
+	Wed, 23 Dec 2026 15:16:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798039012;
-	bh=SDFdJYMOIXOD/09EfeapX1lQ7l9Tq7CfAeAsfBNbfmU=;
+	s=k20260515; t=1798039013;
+	bh=aGp14p7aWW3eUUgXsFPwuiuFbuvH/u9UuWynvCqUV2Y=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=gbzIvvd1G4y3RI8+Dt/vqRnTqY0e8V/ThPRQZSpyw2JcbM2TUcM3uf8MHCesVopYL
-	 12ln44lkjzhgn/Yo31TBGHgjCWyTPXP577lqoFUiC/JeqT/tAh0q4OD6DnoQbjbUz2
-	 jDjQOHzc3cV9TT3QP1OjdpxzDfeg62sDNqWDKLLGgtH9+YmUpurfZ/yBl5Ipn6So1U
-	 6h97m2nt+Cc4YmS2xM69dFLoNeKTvf+G0oearIjnkEyZLGLKBjVgD/O+0UqW09BJki
-	 hJBteb+CdBaagmosogKkGhJuN5akwN2sg4fhQKEaHFEfu/dxH3AAQctQN9in2WaA/u
-	 aDiLhDDSZzwzA==
-Subject: Re: [PATCH net v2 1/2] net: phy: dp83867: set INT_OE when enabling
- Wake-on-LAN
+	b=KkBgdjyryWE2xIszdS5Oo3Cv+x4SPDHf17S2A43Qjawn4nhohEUrH/j1M7yZlYxxj
+	 r1djvOXIrXp33E19LCbr1zGHaz/NcCWoObTAD4K+BcNfPAMNMkxn1pXlixCLFkLw3n
+	 mpPzIuVh9BI8VvsCgST9cjLKPnSiuoF/4WQ6iaUOvuHkvbO7Uht+cUtMSByYXNsJ9u
+	 rV0FXazPwLtp4SA2IeOhc3GlUUqc2odQyvHf+iAlgcso/CFD/nP7j7ZRSnGOf8mFdU
+	 UUwQb2p5FSEkNfJ91FvlTzQw8GFPN7zgJuPBHnvDdrlzYcELbeh6P12B335TiWIp+j
+	 oMVrVVk8u9hZg==
+Subject: Re: [PATCH net v2 2/2] net: phy: dp83867: clear latched WoL interrupt
+ before suspend
 From: netdev-bot+sashiko@kernel.org
 To: willie.wiholm@tritechsolutions.se
 Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  thomas.haemmerle@wolfvision.net, netdev@vger.kernel.org,
  stable@vger.kernel.org
-Date: Wed, 23 Dec 2026 15:16:51 +0000
-Message-ID: <179803901112.179043.11431635019440659918@kernel.org>
-In-Reply-To: <20261220-wol-net-v2-1-d8cf66d9a264@tritechsolutions.se>
-References: <20261220-wol-net-v2-1-d8cf66d9a264@tritechsolutions.se>
+Date: Wed, 23 Dec 2026 15:16:52 +0000
+Message-ID: <179803901226.179043.8318323099990150470@kernel.org>
+In-Reply-To: <20261220-wol-net-v2-2-d8cf66d9a264@tritechsolutions.se>
+References: <20261220-wol-net-v2-2-d8cf66d9a264@tritechsolutions.se>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +65,10 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 (1) · Low: 1
+Critical: 0 · High: 0 · Medium: 3 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,168 +76,203 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] dp83867: WoL output state (CFG3.INT_OE), and all other WoL
-  state, is lost on every phy_init_hw(), and nothing re-applies it.
-- [Medium] Discarded (resolved later in the series).
-- [Low] dp83867_set_wol() now writes the hardware before a validation
-  that can fail.
-
-Pre-existing issues:
-- [Medium] Discarded (pre-existing, separate driver, not High/Critical).
+- [Medium] The fix only clears the latched WOL_INT on one path: when
+  something calls phy_suspend() while WoL is enabled.
+- [Medium] net: phy: dp83867: dp83867_set_wol() sets INT_OE before MAC
+  validation
+- [Medium] net: phy: dp83867: dp83867_suspend() sets phydev->suspended on
+  WoL phy_stop()
+- [Low] net: phy: dp83867: dp83867_suspend() duplicates
+  dp83867_ack_interrupt()
 
 --
 
-net: phy: dp83867: set INT_OE when enabling Wake-on-LAN
+net: phy: dp83867: clear latched WoL interrupt before suspend
 
-This patch sets CFG3.INT_OE in dp83867_set_wol() when any WoL mode is
-enabled. The WoL interrupt is then driven out on the INT/PWDN_N pin even
-when the PHY is polled. When WoL is disabled on a PHY without a valid
-IRQ, INT_OE is cleared again.
+This commit sets PHY_ALWAYS_CALL_SUSPEND for the DP83867 so that
+dp83867_suspend() is called when WoL is enabled. In that case, and only
+when the PHY has no IRQ, it reads MII_DP83867_ISR to clear a latched
+WOL_INT before suspend. That way INT/PWDN_N is not already asserted when
+the system goes to sleep.
 
 > diff --git a/drivers/net/phy/dp83867.c b/drivers/net/phy/dp83867.c
-> index b4b4931c6f8ce..e3617f01b5d98 100644
+> index e3617f01b5d98..d997e10cd5efc 100644
 > --- a/drivers/net/phy/dp83867.c
 > +++ b/drivers/net/phy/dp83867.c
-> @@ -233,6 +233,8 @@ static int dp83867_set_wol(struct phy_device *phydev,
->  			    WAKE_BCAST)) {
->  		val_rxcfg |= DP83867_WOL_ENH_MAC;
->  		val_micr |= MII_DP83867_MICR_WOL_INT_EN;
-> +		/* WoL is signalled on INT/PWDN_N which must be an output */
-> +		phy_set_bits(phydev, DP83867_CFG3, DP83867_CFG3_INT_OE);
-
-[Severity: Medium]
-Does INT_OE survive the next phy_init_hw()? The commit message says:
-
-  As a result the first suspend after boot or after a link down/up never
-  wakes up.
-
-On stmmac, every ndo_open re-attaches the PHY:
-
-stmmac_open()
-  stmmac_init_phy()
-    phylink_connect_phy()
-      phy_attach_direct()
-        phy_init_hw()
-          dp83867_phy_reset()
-            phy_write(phydev, DP83867_CTRL, DP83867_SW_RESET);
-          dp83867_config_init()
-            if (phy_interrupt_is_valid(phydev))
-                val |= DP83867_CFG3_INT_OE;
-
-The soft reset clears CFG3.INT_OE, and it also clears RXFCFG and the MICR
-WoL enable. dp83867_config_init() restores INT_OE only when there is a
-PHY IRQ. On polled PHYs, dp83867_config_intr() writes 0 to MICR.
-
-Nothing on this path calls dp83867_set_wol() again. phylink only keeps
-wolopts_mac and wol_sopass, and stmmac_init_phy() only re-applies EEE.
-netdev->ethtool->wol_enabled stays set, so phy_suspend() still treats
-WoL as armed.
-
-After an ifdown/ifup, wouldn't the "first suspend never wakes" symptom
-come back unless userspace runs set_wol again?
-
-Even if userspace does run it again, both ethtool paths can skip the
-driver call when the request matches what dp83867_get_wol() reports from
-RXFCFG:
-
-net/ethtool/wol.c:ethnl_set_wol() {
-    ...
-	if (!mod)
-		return 0;
-	ret = dev->ethtool_ops->set_wol(dev, &wol);
-    ...
-}
-
-net/ethtool/ioctl.c:ethtool_set_wol() {
-    ...
-	if (wol.wolopts == cur_wol.wolopts &&
-	    !memcmp(wol.sopass, cur_wol.sopass, sizeof(wol.sopass)))
-		return 0;
-    ...
-}
-
-If the RXFCFG reset default already reported the requested modes, the
-request would never reach dp83867_set_wol(), and INT_OE would stay
-clear. I could not confirm the RXFCFG reset value from the tree.
-
-Should the commit message be narrowed? Alternatively, should the WoL
-state, including INT_OE, be re-applied after the soft reset?
-
-[Severity: Medium]
-With only this patch applied, what acknowledges a WoL event latched in
-the clear-on-read ISR on a polled PHY?
-
-INT_OE and MICR WOL_INT_EN are now both set, but in polled mode nothing
-reads MII_DP83867_ISR:
-
-  - dp83867_handle_interrupt() needs a real IRQ.
-  - dp83867_config_intr() otherwise only runs from phy_init_hw().
-  - dp83867_suspend() and dp83867_resume() only call it when there is a
-    valid IRQ:
-
-dp83867_suspend() {
-	...
-	if (phy_interrupt_is_valid(phydev)) {
-		phydev->interrupts = PHY_INTERRUPT_DISABLED;
-		dp83867_config_intr(phydev);
-	}
-	...
-}
-
-A WoL match while the system is running would leave INT_N asserted into
-suspend. With WAKE_BCAST that is any broadcast, and with WAKE_UCAST any
-unicast. Could the wake then fail because the PME logic sees no new
-edge? With a level-sensitive input, could it fire immediately instead?
-
-The next patch in the series, "net: phy: dp83867: clear latched WoL
-interrupt before suspend", seems to fix this. It adds
-PHY_ALWAYS_CALL_SUSPEND and reads MII_DP83867_ISR in dp83867_suspend()
-when phydev->wol_enabled && !phy_interrupt_is_valid(phydev). So this
-only matters if this patch is applied or backported without that one.
-
+> @@ -712,6 +712,22 @@ static int dp83867_of_init(struct phy_device *phydev)
 >  
->  		if (wol->wolopts & WAKE_MAGIC) {
->  			mac = (const u8 *)ndev->dev_addr;
+>  static int dp83867_suspend(struct phy_device *phydev)
+>  {
+> +	int ret;
+> +
+> +	/* The PHY must stay powered up for WoL. Without a PHY IRQ nothing
+> +	 * reads ISR, so a WoL event latched while the system was running
+> +	 * keeps INT/PWDN_N asserted and the next magic packet does not
+> +	 * wake the system. Clear it before suspend.
+> +	 */
+> +	if (phydev->wol_enabled) {
+> +		if (!phy_interrupt_is_valid(phydev)) {
+> +			ret = phy_read(phydev, MII_DP83867_ISR);
+> +			if (ret < 0)
+> +				return ret;
+> +		}
+> +		return 0;
+> +	}
+> +
+
+[Severity: Medium]
+With PHY_ALWAYS_CALL_SUSPEND set, dp83867_suspend() is now also
+called when WoL is enabled and the interface is brought down, not only
+on system suspend:
+
+phy_stop()->_phy_state_machine_post_work()->phy_suspend()
+
+Before this patch phy_suspend() returned -EBUSY there and left
+phydev->suspended clear. Now the WoL branch of dp83867_suspend()
+returns 0 without disabling interrupts or calling genphy_suspend().
+phy_suspend() then sets phydev->suspended = true, even though the PHY
+is still powered up and, with a PHY IRQ, still has interrupts enabled.
+
+phy_suspend() returns early when phydev->suspended is set, and
+mdio_bus_phy_may_suspend() returns !phydev->suspended. This seems to
+cause two problems:
+
+- WoL is disabled with ethtool while the interface is down. Nothing
+  clears phydev->suspended, so later phy_suspend() calls from
+  mdio_bus_phy_suspend() or the detach path return immediately.
+  dp83867_suspend() never gets to disable the PHY interrupts or set
+  BMCR_PDOWN until the next phy_start()/phy_stop() cycle.
+
+- On a polled PHY, ISR is read once when the interface goes down. A
+  magic packet that arrives after that but before system suspend
+  latches a new WOL_INT. That WOL_INT is never cleared, because
+  phy_suspend() short-circuits on phydev->suspended. MAC drivers such
+  as stmmac also skip phylink_suspend() when the netdev is not
+  running. INT/PWDN_N then stays asserted during sleep, which is the
+  failure this patch is meant to fix.
+
+Is it intended that the WoL branch marks the PHY as suspended while it
+is still powered up? If not, how should phydev->suspended be handled
+here? Alternatively, could ISR be cleared somewhere that also runs on
+system suspend when the interface is already down?
 
 [Severity: Low]
-Can a failed request leave CFG3.INT_OE set? The new phy_set_bits() now
-runs before this check:
+dp83867_ack_interrupt() already does exactly this. It reads
+MII_DP83867_ISR, returns the error if the read fails, and returns 0
+otherwise.
 
-			if (!is_valid_ether_addr(mac))
-				return -EINVAL;
+Could this branch just return dp83867_ack_interrupt(phydev) instead?
+That would also remove the need for the new local ret variable.
 
-Before this patch, that -EINVAL return had no side effects, because only
-reads into local variables came before it.
+[Severity: Medium]
+This is not part of this patch, but dp83867_set_wol() from patch 1/2
+of this series now calls phy_set_bits(phydev, DP83867_CFG3,
+DP83867_CFG3_INT_OE) in the WoL enable branch. That call happens
+before the MAC address is checked with is_valid_ether_addr() for
+WAKE_MAGIC.
 
-Now take a polled PHY, a request with WAKE_MAGIC, and an invalid
-ndev->dev_addr. The call fails, but the INT/PWDN_N pad has already been
-switched from power-down input to interrupt output. RXFCFG and MICR are
-never written.
+If the netdev has an invalid MAC address, dp83867_set_wol() returns
+-EINVAL at that check. By then DP83867_CFG3_INT_OE has already been
+written to the hardware, but RXFCFG and MICR are never written.
 
-Could the INT_OE write move down next to the final RXFCFG/MICR writes,
-so the function either applies everything or nothing? Also, the return
-values of the new phy_set_bits() and phy_clear_bits() calls are ignored.
+On a polled PHY, INT/PWDN_N is normally the active-low power-down
+input. After this error path the pin is left switched to an interrupt
+output, even though ethtool reported that enabling WoL failed. It stays
+that way until a reset or a later set_wol call that disables WoL.
+
+Could the DP83867_CFG3 write be moved after the MAC address check, next
+to where RXFCFG and MICR are written? Then the -EINVAL path would leave
+the hardware unchanged.
 
 [ ... ]
 
+> @@ -1274,6 +1290,7 @@ static struct phy_driver dp83867_driver[] = {
+>  		.phy_id_mask	= 0xfffffff0,
+>  		.name		= "TI DP83867",
+>  		/* PHY_GBIT_FEATURES */
+> +		.flags		= PHY_ALWAYS_CALL_SUSPEND,
+
 [Severity: Medium]
-This isn't a bug introduced by this patch, but dp83869.c seems to have
-the same pattern. dp83869_set_wol() sets MII_DP83869_MICR_WOL_INT_EN
-without touching CFG4.INT_OE. dp83869_config_init() only sets INT_OE
-when there is a valid IRQ:
+Does this flag cause dp83867_suspend() to be called on the generic MDIO
+bus PM path?
 
-	/* Enable Interrupt output INT_OE in CFG4 register */
-	if (phy_interrupt_is_valid(phydev)) {
-		val = phy_read(phydev, DP83869_CFG4);
-		val |= DP83869_INT_OE;
-		phy_write(phydev, DP83869_CFG4, val);
-	}
+PHY_ALWAYS_CALL_SUSPEND is only checked in phy_suspend():
 
-dp83869_phy_reset() also does a global DP83869_SW_RESET, which would
-clear any INT_OE set by firmware.
+drivers/net/phy/phy_device.c:phy_suspend() {
+    ...
+	if (phydev->wol_enabled && !(phydrv->flags & PHY_ALWAYS_CALL_SUSPEND))
+		return -EBUSY;
+    ...
+}
 
-If the DP83869 INT/PWDN_N pad behaves like the DP83867 one, would polled
-DP83869 boards fail to wake on WoL in the same way?
+On system suspend, mdio_bus_phy_suspend() returns before it reaches
+phy_suspend() in two cases. One is when mac_managed_pm is set. The other
+is when mdio_bus_phy_may_suspend() returns false:
+
+drivers/net/phy/phy_device.c:mdio_bus_phy_suspend() {
+    ...
+	if (!mdio_bus_phy_may_suspend(phydev))
+		return 0;
+
+	phydev->suspended_by_mdio_bus = 1;
+
+	return phy_suspend(phydev);
+}
+
+mdio_bus_phy_may_suspend() returns false for the same WoL-enabled cases
+this patch targets:
+
+drivers/net/phy/phy_device.c:mdio_bus_phy_may_suspend() {
+    ...
+	if (!netdev && phy_may_wakeup(phydev))
+		return false;
+    ...
+	if (netdev->ethtool->wol_enabled)
+		return false;
+    ...
+	if (netdev->dev.parent && device_may_wakeup(netdev->dev.parent))
+		return false;
+    ...
+	if (device_may_wakeup(&netdev->dev))
+		return false;
+    ...
+}
+
+For a detached PHY, phy_may_wakeup() falls back to dp83867_get_wol(). So
+it returns true whenever WoL is armed in RXFCFG.
+
+In all of these cases dp83867_suspend() is never called and
+MII_DP83867_ISR is never read. A WOL_INT latched at runtime would still
+keep INT/PWDN_N asserted during sleep. Does that leave the same wake
+failure in place?
+
+The fix appears to depend on something calling phy_suspend() while WoL
+is enabled, for example a MAC suspend path that calls phy_stop() or
+phylink_stop().
+
+stmmac does this, at least when the interface is running and WoL is
+PHY-only:
+
+stmmac_suspend()->phylink_suspend()->phylink_stop()->phy_stop()->phy_suspend()
+
+Two cases would not get the ISR read:
+
+- a MAC that leaves PHY PM to the MDIO bus ops
+- an attached PHY whose interface is down or was never started
+
+I have not found a specific in-tree MAC paired with the DP83867 that
+skips phy_stop() at suspend.
+
+The commit message says:
+
+    With WoL enabled, phy_suspend() does not call the driver's suspend
+    callback, so the driver has no chance to clear the interrupt. Set
+    PHY_ALWAYS_CALL_SUSPEND ...
+
+Could the commit message say that this only covers paths where
+phy_suspend() is actually reached? Alternatively, could the ISR be
+cleared somewhere that also covers the early returns in
+mdio_bus_phy_suspend()?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220-wol-net-v2-0-d8cf66d9a264%40tritechsolutions.se
