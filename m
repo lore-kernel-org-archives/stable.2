@@ -1,101 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798071798;
-	b=tXIIMT9YolqFSJEmN7Vw7R1UhbPWTO+Kh0Mi6ztamwI0zX3o/LnH89sFThVEG4P0QjLU
-	 qVwyr/IH7ulbemMakPHKeQ2L+8N3sTV+pudNbY6x7KkfGyTpjO4IXp9gY0DfH0BrlC/RM
-	 Rv3aiiCCKp6Huh8ya2IKsD1GDqatVnvcG1jXtSMb8VnsnRYVgYC38RLVv9oosAffwMVj3
-	 xeGffbRzxwvBWUE2NSpm2XDezw5CKGrgK/rzs7LnlDvClkDtZmpGQZ1OIcz64KWTJq6tq
-	 LwwzCZEmULOwpVShkJSjQg5RpyYJMtw5PVLw7hpZvQsExF8jmHd3gHeWyBYV2QdupzQ==
+	t=1798072059;
+	b=Dkjt6jqVBlwwcGd7iSzO7rAa1ZtfOdKyevIpOcP+llqOc1jRz0N6p00tmSJ75Uul8hlt
+	 kIc8mdYC4GnmzoRrDNQyUDgEopRFVm1RcT4vQroCRSRTx3X0nrthznn3CJB7OEnom9Pm7
+	 mdnYvrMd8Ec6ictnRpAk8lMSYezF7it7EkOeC52ZLXzo+pYCOsgTSXoN0v18vImB88Jjh
+	 SYTAl0Bf40/SO/XLAUtp7f2FjYU/KFwF3+FAXhr0ZUiAR+SS4AjQPO5XJmp0T/bmlhq/D
+	 f289wO+od6yWN1oLhf3tTG8aPExyu7Vw0oz2XLds/OVFBm7ppVfqTmTvz/TWAP7zFSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798071798;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=9AtZE7njoqw3EEcbdO/i/HlosGUlgOUOKrSw4mwznAg=;
-	b=wJZRbfR/1nOGkIld8wWoK/e+xzX6Bh/OpOp9VY7Mr2jcD17K3np7ZKO7A5gwM+m06Su1
-	 rLES6Zd4K8NMfoPeEjZQ2TEuWpGORJYUHI6W+FsoZVbEBaInZSnY+wV7bt8Z3W+mtHAwC
-	 ssHfs2ptHcO64VoytcxaDlw10sYOBMRwbeAK3fzaQK9MvjCdHObXGBH8vAAg/61l2orl9
-	 mrIcBEFzFEHwlSKIstBc4anXsImcX4znWJ5yTUwWgqDjt1+eQQZy8fAWuKne4cBYpHW75
-	 TVjP8GUjKH9KEYkVhb8TnSwS1/4kETZP1y06t1juuReyzudJGkbqsk/Rz4P8/f0gv8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798072059;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=bYIRP25Q9E9UIIiUCSk3dknv2wixcGYyFhW+dNoFClE=;
+	b=HeH3O8edjXNA/oHjHapgUvHnkTTDVy9sUiTlM3exe4qjFi2Yf3H/MSCzpJ76gKivxEq5
+	 k1wmMNsORMILYwCd49xysv+4fgSTQFszLgiWWHsKGO1Gujd+5rlXeOT7EGuM90tDl7I3O
+	 kb61miG6C9BVtc6BSBet0q3F03blcMz+F22s4q13/+na/ICdTKRlBZwmuRUGIFljvq9eY
+	 KZqBqoq1267qDjwgjHPBnF7O02qhYW7qZ5hQX7SYueuOuPmuNLe0cWadxtSrOc6sQ+829
+	 1i9YNtqW8Ws9V4VBSpswnB6Rrb4Q6ZuL0RpHlYKZir0d7D6A8Z6dta+xAMVJmaBcDdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b="b61AmD/Q";
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l/A5nPkU";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D2A606A333
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 00:23:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62D2A606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D643B606A68A;
+	Thu, 24 Dec 2026 00:27:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=b61AmD/Q
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3282db206d3so1240854eec.0
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 16:23:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1798071796; x=1798676596; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9AtZE7njoqw3EEcbdO/i/HlosGUlgOUOKrSw4mwznAg=;
-        b=b61AmD/QnKVK5TX1st5VPt6nzFxu6ZGAqCKGtLMrc+N6hzj79zYgcYDSjXoOW5LZA3
-         tMzgVAcZvgJnNsWoIi5SGmqLrwF5kr/sS9x3Fjppn0TD95Be4NixyOe0d0ai11j3+w2V
-         QjhQ45JVTCTsq1zt5wxhly5ycII7mPYUxjBYw/11CSSRbNpmZxhXLj1ros4HHVqWrx87
-         Q3/Lix3w5WrAimgFCz/U9Tc/+zUD1t1jt6KmS2J8tmg8+V6wfecxWqJU3gATAyv1TB7x
-         kMe/aDdlnKuKY0Z9MaoJ7ZAewaHwWh4ee3WNj3KNXZ2iLiKgTJJX40HGHngGH4UNdl4E
-         neGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798071796; x=1798676596;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9AtZE7njoqw3EEcbdO/i/HlosGUlgOUOKrSw4mwznAg=;
-        b=SYcPvRfdcfFEJyHa5wpPByc9izdrKQysRDVWIPHLASfQH1tLqWEdTn0MKl7DjEBEHa
-         Usgx6F+5HFsYLYkpJUegZfAPwphfcQXV4N1CxS9hKc9wKhAP1E4uI28KTB+yeGR3Ol4K
-         QLAf5NAbAb+9rF6maVm8YFY9ZQRQxa8pozzP/yicIIKnjrSoNdZyYt1mr9iXaeEsNzRq
-         spELNBBvJluEFmFSMZGz4P96qx16el6IwFCKjNq8QnzPCrdp1Qw2hV5lBrFP4zZJ+2mS
-         4LmxN2xKc/LwBdwv+w5+kvP9VAhQzFUWimiCUnwFekeEJJGS9TdRURGTb3SNhpqEIZ2N
-         9LMw==
-X-Forwarded-Encrypted: i=1; AL+hErGVkWkwYh8euEBuisUNA/5fGG25NdX9qo33NON7BjDsj+tzwQkN3m//dzugz0hlB93Y1sYjL3I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE2VtvrisxUmIfs9C8p2yLfbYJDODj2XpTrXtbeS0KlMgUDlA4n
-	YT7j7QzXbliDKcE8AIm4LDqIFlAXbB+nHczc1+rfbXuUrOawtWPCrlKsETo5h9gv1SskSIULbCh
-	oJYnncA==
-X-Gm-Gg: AZFdTZdzEFehuIRN6auuM3vI0fy3JjWX1BehFgMUSIvsJ5ab7ZNs8za12oRvXoLQDgv
-	7F8/o7TUrQc5EwYtR1AfrI9kNOLbNsEv/0NaDiQzlgeU3U8kXjH8MUosY7IhgMHzhNP74GVgtB+
-	84rtmZYjASnsXmQJKa8FtW+yZQqvZh3u0OuYYkGSNt7U/Qk1ZFQGHJFeihkE6/1OVxPTFoqkwpC
-	tQk/Jk3FVIG5vpdDz/g84bcF2hZDi+265/F2P6UOaAYD5awMaWuuazkMh+w0dfb1+QWTpbi0vi5
-	B/QqWvn8lb9gWI7g1LHn8JACfXSfLMlqfm1nbRI3+rskWHLXSXmIatIFbqaFMoJ9gO39Njki+ZG
-	e7/U9oRiw0kpowOqPf/4+J6FaN2BN+iEjErGYTvRIyhI3vZvsDorNa3NYd2EBGeK+u1nPVaNDa8
-	CI5pMgB667+COzjB9wZoYzqSNEjSBtSF0qy2SYiLWBJbAB/MrTXEWqCFccbnTG0TCNeNpY/0W7n
-	KBGWRaJqya8IZnTTRQlJ1a8Eb2uLFGi59JWGCXFnBu3gxZHQHR9Sfvmp0cbu/VH68dqYNFhaxRg
-	HUO4nmXcGJXzmCXpH8j2jU0W9IyfCuDpdkiX9PHDX4MSChgZGIRpy00BRGhjCZMCOOfZ2O5SlsP
-	JGSiS5PN9X34=
-X-Received: by 2002:a05:7300:50a:b0:385:ce95:2e14 with SMTP id 5a478bee46e88-38b27b0042amr9981639eec.30.1798071796321;
-        Wed, 23 Dec 2026 16:23:16 -0800 (PST)
-Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18c351sm44100988c88.3.2026.12.23.16.23.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 16:23:16 -0800 (PST)
-From: Xiang Mei <xmei5@asu.edu>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Cc: Felix Fietkau <nbd@nbd.name>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	co+827bbd373380a2af@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: gso: fall back to skb_segment for a misplaced csum_start
-Date: Wed, 23 Dec 2026 17:23:14 -0700
-Message-ID: <20261224002314.3266624-1-xmei5@asu.edu>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l/A5nPkU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59FBC1F000D9;
+	Thu, 24 Dec 2026 00:27:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798072059;
+	bh=bYIRP25Q9E9UIIiUCSk3dknv2wixcGYyFhW+dNoFClE=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=l/A5nPkUGPBKQbJ9A9in6JwAtO+HcO5ctPtYnHvCmaACA8I635v/wKUMDgFonQ1ZR
+	 8J+BHEgGrTVdOGRATsA6YgYuPvf0SbW51giFLBypdxK1AW2vOZ7ynN5U9urBoKfbRg
+	 JNqcSXj2uFn9T4N3Y+KtaJicp31FxUZHARBJ1W9uIFmCLhPuSHLCn9nkL2NkYfG2R1
+	 uqSMcpPp9OneLxLzK7TBFcC9av4/nV1SJ98qEDSDOJQ6MvBJ83MKR9QzaCCX3vnbQy
+	 bzbWgziT0tbqgfXssd53Ra5RWmV2vyRP8NwUlHYDAG5jWZ53Vk3ZzmjKfGaaXd9kvn
+	 zYNsFQCtxvF1Q==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 9330F3C1C986;
+	Thu, 24 Dec 2026 00:27:37 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: linux-sound@vger.kernel.org, lgirdwood@gmail.com, perex@perex.cz, 
+ Quan Sun <m202672221@hust.edu.cn>
+Cc: tiwai@suse.com, geert+renesas@glider.be, 
+ kuninori.morimoto.gx@renesas.com, khanh.le.xr@renesas.com, 
+ peter.ujfalusi@ti.com, briannorris@chromium.org, stable@vger.kernel.org
+In-Reply-To: <20261221092433.3016793-1-m202672221@hust.edu.cn>
+References: <20261221092433.3016793-1-m202672221@hust.edu.cn>
+Subject: Re: [PATCH] ASoC: ak4613/ak4619/ak4642: use the saved regmap in
+ system suspend/resume
+Message-Id: <179806054413.962067.4060891144804379589.b4-ty@b4>
+Date: Wed, 23 Dec 2026 21:15:44 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,91 +65,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1160; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=tQirm0Xf//RmScixHMMECH5yLZ71DjY/IfmQf/CYeOA=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ10n6u67x/UF62/LK2hv/KhZl33DZ2ztI0FN1XIHlCY
+ WWyCv/3jlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEzk3XRGhts7ws21G44Kl315
+ k1h55Ebj7w+b9og//BKs+1nTy3zNwiCG/x6rMs98rejIYHTcfEztdmPvBC+llc/nKkp9inU62Dt
+ XlxkA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-For a CHECKSUM_PARTIAL skb, csum_start is whatever the source put
-there: skb_partial_csum_set() accepts any value that fits the linear
-area, so it need not point at the transport header, which is the
-contract the rest of the stack assumes.  skb_segment_list() copies it
-from the head skb onto every frag_list member and rebases it only by
-the headroom delta, so a member shorter than the head is left with a
-csum_start past the end of its own skb head.  lco_csum() then
-dereferences csum_start + csum_offset and walks from the transport
-header to csum_start, out of bounds.
+On Mon, 21 Dec 2026 17:24:33 +0800, Quan Sun wrote:
+> ASoC: ak4613/ak4619/ak4642: use the saved regmap in system suspend/resume
 
-Both GSO entry points test for this, and both skip the test on the
-fraglist path: __udp_gso_segment() exempts SKB_GSO_FRAGLIST from its
-skb_checksum_start() == skb_transport_header() test, while
-tcp4_gso_segment() and tcp6_gso_segment() return
-__tcp*_gso_segment_list() before reaching the equivalent test in
-tcp_gso_segment().  The UDP exemption assumed csum_start is unset on
-the fraglist GRO path, but it is unset only when the skb is not
-CHECKSUM_PARTIAL, where those bytes hold skb->csum.
+Applied to
 
-Test it in skb_gso_fraglist_ok() rather than in each segmentation
-function: it is the single gate in front of skb_segment_list(), so one
-test covers the UDP arm and both TCP arms, and it is where
-commit ab5b219a7340 ("net: gso: fall back to skb_segment when fraglist
-cannot satisfy checksum") put the sibling CHECKSUM_PARTIAL test.
-Returning false rather than -EINVAL keeps the packet: every fallback
-path re-derives csum_start before anything reads it - udp_offload.c
-after __skb_linearize(), tcp_offload.c and tcpv6_offload.c through
-__tcp_v{4,6}_send_check().  Gating on CHECKSUM_PARTIAL leaves the case
-commit b128ed5ab273 ("udp: fix receiving fraglist GSO packets") fixed
-working, since a csum_start that already points at the transport header
-compares equal.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-  BUG: KASAN: slab-out-of-bounds in __gre_xmit (skbuff.h:5415 gre.h:135)
-  Read of size 2 at addr ffff888021c44600 by task napi/tun0-0/207
-  Call Trace:
-   __gre_xmit (skbuff.h:5415 gre.h:135 ...)
-   ipgre_xmit (net/ipv4/ip_gre.c:694)
-   dev_hard_start_xmit (net/core/dev.c:4072 net/core/dev.c:4088)
-   __dev_queue_xmit (net/core/dev.c:5104)
-   ip_finish_output2 (net/ipv4/ip_output.c:236)
-   __ip_finish_output (net/ipv4/ip_output.c:314 net/ipv4/ip_output.c:296)
-   ip_finish_output (net/ipv4/ip_output.c:324)
-   ip_output (net/ipv4/ip_output.c:437)
-   ip_forward_finish (net/ipv4/ip_forward.c:80)
-   ip_forward (net/ipv4/ip_forward.c:162)
-   ip_sublist_rcv_finish (net/ipv4/ip_input.c:629)
-   ip_sublist_rcv (net/ipv4/ip_input.c:681 net/ipv4/ip_input.c:689)
-   tun_napi_poll (drivers/net/tun.c:263 drivers/net/tun.c:274)
-   __napi_poll (net/core/dev.c:8022)
-   napi_threaded_poll_loop (net/core/dev.c:8142)
-   napi_threaded_poll (net/core/dev.c:8197)
-   kthread (kernel/kthread.c:436)
-   ret_from_fork (arch/x86/kernel/process.c:158)
-   ret_from_fork_asm (arch/x86/entry/entry_64.S:245)
-  The buggy address is located 0 bytes to the right of
-   allocated 704-byte region [ffff888021c44340, ffff888021c44600)
+Thanks!
 
-Cc: stable@vger.kernel.org
-Fixes: 89add40066f9 ("net: drop bad gso csum_start and offset in virtio_net_hdr")
-Fixes: b128ed5ab273 ("udp: fix receiving fraglist GSO packets")
-Reported-by: co+827bbd373380a2af@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
----
-A PoC triggers the crash on a stock latest upstream kernel.
+[1/1] ASoC: ak4613/ak4619/ak4642: use the saved regmap in system suspend/resume
+      https://git.kernel.org/broonie/sound/c/3e092e3b6370
 
- include/net/gso.h | 4 ++++
- 1 file changed, 4 insertions(+)
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-diff --git a/include/net/gso.h b/include/net/gso.h
-index 6cf6a6dee234..df7f20e0af92 100644
---- a/include/net/gso.h
-+++ b/include/net/gso.h
-@@ -69,6 +69,10 @@ static inline bool skb_gso_fraglist_ok(const struct sk_buff *skb,
- 	    !can_checksum_protocol(features, proto))
- 		return false;
- 
-+	if (skb->ip_summed == CHECKSUM_PARTIAL &&
-+	    skb_checksum_start(skb) != skb_transport_header(skb))
-+		return false;
-+
- 	return true;
- }
- 
--- 
-2.43.0
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
