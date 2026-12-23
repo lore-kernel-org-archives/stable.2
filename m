@@ -1,55 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.247.143.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029720;
-	b=m/RjvF+8ptE66DkEzuaLjA/IebOxB0GPzaV60+PtLZwnblSSPdKve8h5GAJQJncdPXu7
-	 45+p+a8Bts7G7LBh4/+9EHIxObMm09wWwIZtBXKppndCS2MSufO48IvdOna5XGZUTU860
-	 tcZfCKHamt4cHOonsK6v2d2ea2CRQgOa48t23V4MIBmGCobuvy+3qeRMZBiOBdMojGzFN
-	 i7ycG6xwIhmhF9zefgiYD/HDSvO8Lq8JpOhhv0zamjZ4lORanLzjP5c35oB6SUAbBEfqS
-	 SdjuFxIkbuCtT0xKEp3cGMvcOuP78rqpMYZYEyHeG0GW9P1luTtEUn2o+HCCHx6PCjw==
+	t=1798030150;
+	b=hyPM3thkMw5ijtsSiD4S6gx2JkeXT1OdR7cqQGyy5hziGRglYqpryepCNDFhCIQgtEAZ
+	 DRjWYo8fu6Pm9sghUJmsNCqiKnfs5klvcrJD7Qc0izALhvxRS6dXwoFjJxrmN8e7vQCsK
+	 1ArFdXv7PvVIc31Axq/9Uz/7IB3jgKvpp20HsCb3p7HoQVdt2beP/cPNHX7gYeLV+lHcu
+	 rcjlk3W/wDUgF0EhQVJm+gvexXtVjEsnBamSEZYR/bMZeE+7988wF/DsI5m9QQRxJG3+x
+	 ddQRQcWBfjKkGiioHCsDX1CjsK0+eSww7MdmsqhEJD86EfPUDe1p0JjdihWSHCiclZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029720;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GjVm1IeRBafZ9r1bdJ0jd1YwckU9OyXHz7fp2FsRmNE=;
-	b=Rk1/+aE8ho3MATmfD6Cc8u5t33lRmiqmdAreGdgQSAtiHg/Fc5/tjIz9NcTEHngCbWGQ
-	 kwYYbxf9FDgfixYwODIid+l4m6tTweu/dm4UTwv7Tx1EaZXfSdRZTP8MgVCRrl+N3Tg7A
-	 1fxMddUFxseQb69mN9mpsHzPn5jOg7C/EGFx4/96TdX/tnVV4diymBE5E7vw0kIVJ8Cik
-	 tGIlhQf4gSC/BwaCWN/PjeznIpA+R0zLfx111d8DNV77Iy07XtldVyrLdQM26smNlJhVu
-	 nsGcpgkcJ06tVCzmCvJfnAst60IqWR5hUjIBxB7VmoADeyohuRWGRcR5K5+zWKhj+gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030150;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Content-Language:To:CC:From:Subject:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy:X-KSMG-AntiPhishing:X-KSMG-AntiSpam-Auth:
+	 X-KSMG-AntiSpam-Envelope-From:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Interceptor-Info:X-KSMG-AntiSpam-Lua-Profiles:
+	 X-KSMG-AntiSpam-Method:X-KSMG-AntiSpam-Rate:X-KSMG-AntiSpam-Status:
+	 X-KSMG-AntiSpam-Version:X-KSMG-AntiVirus:X-KSMG-AntiVirus-Status:
+	 X-KSMG-LinksScanning:X-KSMG-Message-Action:X-KSMG-Rule-ID:
+	 X-MS-Exchange-Organization-SCL;
+	bh=w6ouKxujuGr+5+r4SOYlN4b7PjgxGUStrCCUEq2WEXY=;
+	b=UpVq4U4t+RgqLRicSvndu6tPPy19xge3q7SonUCRBZfw/Qibv2yFCnV3+wmdQNmvN4wU
+	 Bc+1MyC4/3k7wBbE0UsnpE1Q3BrfNFDOI1orbuWAq6ryImRxpNsRdZNxMjxlCbd6qGckF
+	 kAm2HmjBQb9uYFozkC/+5NjL92B2dgLDGFBzvU0fDRvO5x+vp+rB7zmdp40aVZH5i3UD7
+	 fDoKfE33/PqZD6zcuApK6wOmiT0Kne+rvO/9+6PdzzHbT4jdKLQrpg3fJKgbPzpGDoBFP
+	 1iVqVKuJXuCmOt+kP2bQBmkuPMz5MxuBrqOj8p1f9uug/xFGjBsSDe+L6sLEiEG2M7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gve28hT9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mcst.ru;
+	spf=pass smtp.mailfrom=mcst.ru;
+	dkim=pass header.d=mcst.ru header.i=@mcst.ru header.a=rsa-sha256 header.s=mail header.b=K2Xj0C86;
+	arc=none smtp.remote-ip=213.247.143.25
+Received: from relay.mcst.ru (relay.mcst.ru [213.247.143.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B6A606A31F;
-	Wed, 23 Dec 2026 12:42:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE64606A31A;
+	Wed, 23 Dec 2026 12:49:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EE64606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mcst.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mcst.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gve28hT9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 679161F000DB;
-	Wed, 23 Dec 2026 12:41:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798029720;
-	bh=GjVm1IeRBafZ9r1bdJ0jd1YwckU9OyXHz7fp2FsRmNE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Gve28hT97Xqyl7Z+CYECIpxb/dX0VJCsjw4SjsON6HoRkGMZ5m/lp0a5uGf995JZN
-	 A0R3R4phSu2bB8MFQI5SWmG74ryDX7qzxBjeioGdGpNC9n0Mya9Dv0TKwI0IhlutEc
-	 hk1J4soOvOiRFViBj0AXoeyke8GpW8UlCOQinEKyrTO28ELa+xaGga3DF6urHgd6hZ
-	 u50LOyAfGC1HBOBOB0eSkcW0qDd9yUQEaDppvs1fYxYFT0bKuVyE/yy1S3ugm0LLuY
-	 ed27E5EOe0XNtUlKDriTlqxrn89bd6ApBCUqrOwYwp+JJSomp8m/wmgIIkrVRzHI3K
-	 mXoIpjdYfR+VQ==
-From: Imre Kaloz <kaloz@kernel.org>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	linux-mips@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] MIPS: signal: Keep emulated FP condition codes across signals on R6
-Date: Wed, 23 Dec 2026 13:41:53 +0100
-Message-ID: <20261223124153.31917-3-kaloz@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261223124153.31917-1-kaloz@kernel.org>
-References: <20261223124153.31917-1-kaloz@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=mcst.ru header.i=@mcst.ru header.a=rsa-sha256 header.s=mail header.b=K2Xj0C86
+Received: from ksmg01.lab.mcst.ru (localhost [127.0.0.1])
+	by relay.mcst.ru (Postfix) with ESMTP id 664B6100002;
+	Wed, 23 Dec 2026 15:48:55 +0300 (MSK)
+DKIM-Filter: OpenDKIM Filter v2.11.0 relay.mcst.ru 664B6100002
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mcst.ru; s=mail;
+	t=1798030135; bh=w6ouKxujuGr+5+r4SOYlN4b7PjgxGUStrCCUEq2WEXY=;
+	h=Message-ID:Date:MIME-Version:To:From:Subject:Content-Type:From;
+	b=K2Xj0C86IiBSrI7vKN6kh2ocX9J92bC5DEbL4LhopOWYUBQFu54jJBeNgF2/cc7hT
+	 bre+bFV7qetlS4QrkEsWpDDqJZqr6APjgviNkZZxGXb3AjmEA02LAjJ4fQA6izAZJ4
+	 qQgeO1cxRxRyW91MQ0vlrU8UI7N3D26P5C6IcVTvVNxvVwqcXNYCSbDcgnTraD509l
+	 DK1MAYN3wAiS660QzONjz1YrVzwKPxert9Q14QHy/p97h8YeICRngJsRT5UjQHIkCy
+	 ptUgiaej8k9iRGtYMl0d7oSvYmu0x2Zkw2js2Fy4SDWUqTjp0cNBBr9MnrKS8TQ1qp
+	 V06BOUFaBNdng==
+Message-ID: <95d282e2-3711-4e46-acbf-f6ca68d79b9d@mcst.ru>
+Date: Wed, 23 Dec 2026 15:48:54 +0300
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,71 +67,99 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Content-Language: ru-RU
+To: <joel@joelfernandes.org>
+CC: <paulmck@kernel.org>, <rcu@vger.kernel.org>,<linux-rt-devel@lists.linux.dev>, <stable@vger.kernel.org>,<linux-kernel@vger.kernel.org>
+From: "Pavel V. Panteleev" <panteleev_p@mcst.ru>
+Subject: [REGRESSION] RCU deferred-QS soft-lockup on PREEMPT_RT !SMP without
+ self-IPI after b41642c87716
+Content-Type: text/plain;
+ charset="UTF-8";
+ format=flowed
 Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: mx01.lab.mcst.ru (10.100.1.2) To mx01.lab.mcst.ru
+ (10.100.1.2)
+X-KSMG-AntiPhishing: NotDetected
+X-KSMG-AntiSpam-Auth: dkim=none
+X-KSMG-AntiSpam-Envelope-From: panteleev_p@mcst.ru
+X-KSMG-AntiSpam-Info: LuaCore: 139 0.3.139 774ac3deb691ec43dc651ed21a61d7679e3f8555
+X-KSMG-AntiSpam-Info: {reputation received: black}
+X-KSMG-AntiSpam-Info: {black received address: 176.16.6.7}
+X-KSMG-AntiSpam-Info: {BR_appl_silent}
+X-KSMG-AntiSpam-Info: {reputation_ip_first_received_silent}
+X-KSMG-AntiSpam-Info: {Tracking_from_domain_doesnt_match_to}
+X-KSMG-AntiSpam-Info: 176.16.6.7:7.1.2,7.7.5,7.1.3,7.1.4;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1;127.0.0.199:7.1.2;mcst.ru:7.1.1;mail.mcst.ru:7.1.1
+X-KSMG-AntiSpam-Info: {Tracking_test_seen_urls_domains_negative}
+X-KSMG-AntiSpam-Info: FromAlignment: s
+X-KSMG-AntiSpam-Info: ApMailHostAddress: 176.16.6.7
+X-KSMG-AntiSpam-Interceptor-Info: scan successful
+X-KSMG-AntiSpam-Lua-Profiles: 208723 [Dec 23 2026]
+X-KSMG-AntiSpam-Method: none
+X-KSMG-AntiSpam-Rate: 0
+X-KSMG-AntiSpam-Status: not_detected
+X-KSMG-AntiSpam-Version: 6.1.1.29
+X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 3.1.0.9599, bases: 2026/12/23 12:12:00 #29038739
+X-KSMG-AntiVirus-Status: NotDetected, skipped
+X-KSMG-LinksScanning: NotDetected
+X-KSMG-Message-Action: skipped
+X-KSMG-Rule-ID: 6
+X-MS-Exchange-Organization-SCL: -1
 
-On R6 the condition codes of emulated pre-R6 FP compares exist only in
-thread.fpu.fcr31. A signal frame saved from the FPU has them cleared,
-and sigreturn into the FPU leaves the signal handler's condition codes
-in thread.fpu.fcr31, so an emulated bc1t or bc1f after the handler
-reads the wrong condition.
+Dear Joel, Paul, and RCU maintainers,
 
-Save and restore the FP context through the kernel copy when the
-R2-to-R6 emulator is enabled, as is already done for EVA, so that
-sc_fpc_csr carries the condition codes as it does on pre-R6 CPUs.
+We are seeing a soft-lockup on PREEMPT_RT 6.1-rt after b41642c87716
+("rcu: Fix rcu_read_unlock() deadloop due to IRQ work"), which came into
+v6.1.193-rt73 via sync commit f32fde594b.
 
-Fixes: b0a668fb2038 ("MIPS: kernel: mips-r2-to-r6-emul: Add R2 emulator for MIPS R6")
-Cc: stable@vger.kernel.org
-Signed-off-by: Imre Kaloz <kaloz@kernel.org>
----
- arch/mips/kernel/signal.c | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+Affected configuration:
+- CONFIG_PREEMPT_RT=y
+- CONFIG_SMP=n
+- arch_irq_work_has_interrupt() == false (no self-IPI)
+- CONFIG_RCU_STRICT_GRACE_PERIOD=n
+- an expedited grace period is active
+- the interrupted task is in an RCU read-side section
 
-diff --git a/arch/mips/kernel/signal.c b/arch/mips/kernel/signal.c
-index 4a10f18a8806..5e606b71e584 100644
---- a/arch/mips/kernel/signal.c
-+++ b/arch/mips/kernel/signal.c
-@@ -37,6 +37,7 @@
- #include <asm/cpu-features.h>
- #include <asm/dsp.h>
- #include <asm/inst.h>
-+#include <asm/mips-r2-to-r6-emul.h>
- #include <asm/msa.h>
- #include <asm/syscalls.h>
- 
-@@ -341,10 +342,12 @@ int protected_save_fp_context(void __user *sc)
- 		used |= USED_HYBRID_FPRS;
- 
- 	/*
--	 * EVA does not have userland equivalents of ldc1 or sdc1, so
--	 * save to the kernel FP context & copy that to userland below.
-+	 * EVA does not have userland equivalents of ldc1 or sdc1, and the
-+	 * R6 FCSR lacks the condition codes emulated for pre-R6 code, so save
-+	 * to the kernel FP context & copy that to userland below.
- 	 */
--	if (IS_ENABLED(CONFIG_EVA))
-+	if (IS_ENABLED(CONFIG_EVA) ||
-+	    (IS_ENABLED(CONFIG_MIPSR2_TO_R6_EMULATOR) && mipsr2_emulation))
- 		lose_fpu(1);
- 
- 	while (1) {
-@@ -403,11 +406,13 @@ int protected_restore_fp_context(void __user *sc)
- 		return err;
- 
- 	/*
--	 * EVA does not have userland equivalents of ldc1 or sdc1, so we
--	 * disable the FPU here such that the code below simply copies to
--	 * the kernel FP context.
-+	 * EVA does not have userland equivalents of ldc1 or sdc1, and the
-+	 * R6 FCSR cannot hold the condition codes emulated for pre-R6 code,
-+	 * so we disable the FPU here such that the code below simply copies
-+	 * to the kernel FP context.
- 	 */
--	if (IS_ENABLED(CONFIG_EVA))
-+	if (IS_ENABLED(CONFIG_EVA) ||
-+	    (IS_ENABLED(CONFIG_MIPSR2_TO_R6_EMULATOR) && mipsr2_emulation))
- 		lose_fpu(0);
- 
- 	while (1) {
--- 
-2.47.3
+Mechanism:
+b41642c87716 makes defer_qs_iw always IRQ_WORK_INIT_HARD and changes
+rcu_preempt_deferred_qs_handler() to clear defer_qs_pending only when
+rcu_preempt_depth() > 0.
+
+Without self-IPI, HARD work on raised_list is run from the timer tick in
+hardirq via irq_work_tick() -> irq_work_run_list(raised_list). Then
+irq_work_single() calls rcuwait_wake_up() because
+!arch_irq_work_has_interrupt(). rcuwait_wake_up() takes
+rcu_read_lock()/rcu_read_unlock(). The unlock reaches
+rcu_read_unlock_special() in hardirq, sees irqs_were_disabled,
+exp_deferred_qs, and IDLE (just set by the handler), and re-queues
+defer_qs_iw. Since the work is HARD, it goes back to raised_list; the
+next tick repeats the same path. The expedited GP cannot complete, so
+exp_deferred_qs stays set and the loop never stops.
+
+Abbreviated stack:
+timer_interrupt
+   -> update_process_times()
+   -> irq_work_tick()
+   -> irq_work_run_list(raised_list)
+   -> irq_work_single(defer_qs_iw)
+      -> rcu_preempt_deferred_qs_handler()   // sets IDLE if depth > 0
+      -> rcuwait_wake_up()
+         -> rcu_read_lock()/rcu_read_unlock()
+         -> rcu_read_unlock_special()
+            -> irq_work_queue_on(defer_qs_iw) // requeue
+
+Before b41642c87716, defer_qs_iw was non-HARD and ran via lazy_list /
+irq_workd in preemptible context with IRQs enabled, so
+irqs_were_disabled was false and the requeue branch was unreachable.
+The handler also cleared pending unconditionally. No loop occurred.
+
+A partial revert of only the HARD change is not sufficient: in irq_workd
+rcu_preempt_depth() == 0, so the conditional handler leaves
+defer_qs_pending stuck in PENDING and causes an RCU stall. A full revert
+of b41642c87716, or an equivalent fix, is needed.
+
+Could you please advise and queue a full revert for stable/RT?
+
+Thanks,
+Pavel V. Panteleev
 
