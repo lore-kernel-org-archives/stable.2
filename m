@@ -1,47 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798019204;
-	b=YcrlqavMEK94AfNY8Bql/1ImiFcSuiJxlqxzPjAdda7DPF6ktlKUz45itg23lipgRQh3
-	 KgU2kw5rtflF/CJgKGgaNn/Aby4Br9kvwmSr9FKWdacX4OH12P8s1zJiChloNosJtTuwQ
-	 qW9+Z3NgXhWgapHjQFI/ymG1rJ1o40asfiymOz+RmpE2pIAtW6y9plC3ppOQ7FbZ59+v4
-	 PvmhqC/wcmmiCEuhW7maLOgKn5xvFI6j0ByDAsq9hUmkV03uZWneM6xqyW2fZfNvjh/uy
-	 KhccB/+VAfKRlZjDPcHuzyOGlf1hDGw7eNMeKdfGde9LpcarUJSrum3VKGsPurqHcKA==
+	t=1798019507;
+	b=CEYWrVhas/Vdz9w1k0q8yg2ODwTTOJo+AVeUtb7rYGbOWxy7MzeQP58JB5xKfv4ZlsDi
+	 vTJH7+XcKNxbBfvxfqEK+3cyU34YI2JoVcn/U/QewB38R+jCX5i8dKEP4Sobx6YI4PVfD
+	 m17rJ3EeholFziEO3r4CrDTHvdPHRrh5IiC9P077KP+6geDvqx8YhHQYq46SnyRKAcReO
+	 D/ygQVDEjck4IE2mkmYSMMYDvlzhbIcEDzKz7djUdfQ9Kx5shv3Jl98I/1OgTAx4E+yyI
+	 cfbXWpgRAcbritaXgZjIAM1f3sx5LD1pAn1Y2TXipIfapzuhugVOQ7WoaXw42w0elYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798019204;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=5X6uMuXjIxifPueisrcpQGsF8KU+bfHWbkncc1qgrn4=;
-	b=m8ZqZ7pdc+kLhGXPPK+swsPi9hET+nNbzU47eH3g2c4mDqH2NXnLlIQN0O9ObDFQtbTs
-	 yFtDD+KwxCyUtj/KCsAaxZdz8yc6fvMmpcvQ+gttDze1PZFjHYTOa5Pjr590wxeRGclvR
-	 +mRcuxdiHS1tEf/XZ8wwdarWSOD6CL9cfiQiv4tHDlVLbSBSWqp3PJqkPWs5ImQKoR8Dg
-	 Ww6n1CgTnWR2sNVil2noCDQeLnqHFISSVQnZKjjfFfReoij/bP9GeRGodVXydPjPWUImK
-	 PgqAiHel8yCqea4/YrcSrdwCBLKkqrwCunq4Do9TZP4QdkQnAO+e0W0S2ct1r/idI8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798019507;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:MIME-Version:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:X-Sender:
+	 Content-Type:Content-Transfer-Encoding:X-Spam-Report:X-Spam-Score:
+	 X-Spam-Bar:X-Rspamd-Score:X-Rspamd-Action:X-Rspamd-Bar;
+	bh=FR28JheqoBW+cSdAvq+VpGOM9j9f+MnTOWXZIHU+9no=;
+	b=yR12YJcAXQ65UryfWkFcvgEeVKmw6/Jv8qvGq6tbFDnqz5EBit8WRapKT1VkQFkZf+UW
+	 JqcDuTrsCHceJPWxOQr1gXZjCv9qMR+F3TCeAPKq3tyF3SGbhxMEOXaF+8T+txpETr1TP
+	 bpgbpuups8F8Vz9cE6VVmQCrE1KJMbpxzeqTAKpL20QvfGSZ/QfAZeV3/1rYWV1s72YAs
+	 aqu3rBkM+ZQzh7Avc2Ch0w9eUd0LpxHkVKVxiABtJr9LgHtEU/nviNLKUeZHOlHOysqAf
+	 immr4xLoM2iDxgw4cUO2+V/Oi2Aekha0m/p8t7T7YUMWdChKZpBVlAi1jSRhE7J4jZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWgOeEXM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=l4sErU6Q;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D2E606A31A;
-	Wed, 23 Dec 2026 09:46:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91181606A31A
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 09:51:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91181606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWgOeEXM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32C261F000D9;
-	Wed, 23 Dec 2026 09:46:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798019204;
-	bh=5X6uMuXjIxifPueisrcpQGsF8KU+bfHWbkncc1qgrn4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=gWgOeEXMeYnUjBUDZehHi8KVggiHukZON63Ra5ERwb6VksV8ynhVlEkXO3KnCMFOP
-	 k0e70s1kpzM816JcoJCtkna5s0fZIov2Foa8MJXwd1XdHrPURdF5dH8317XqFIMz1A
-	 YGyZ0xq3MYTUp6L1sjDh5nqZBQlK+HUzLRCyOn4apELRMrrau5zyg3g8pCzUIB+Mqr
-	 +XWFzeo5MD6udJDpIM5e5jFzmwq4vmrY0B0hqeTqlAb/O4HdHaSJLxaaUwVfpl94ok
-	 rL2BcRzrSppExnyi4wGip3P7Nv+u8gZLr24Jog96t5ezD+lP8RKDT5FZfCG0QWFCjr
-	 AwUmOutfMc/5Q==
-Message-ID: <7e196197-252e-41ac-a793-bc716d18e3a5@kernel.org>
-Date: Wed, 23 Dec 2026 09:46:40 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=l4sErU6Q
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:Message-ID:Subject:Cc:To
+	:From:Date:MIME-Version:From:Reply-To;
+	bh=FR28JheqoBW+cSdAvq+VpGOM9j9f+MnTOWXZIHU+9no=; t=1798019506; x=2113379506; 
+	b=l4sErU6Q6D+sKc6gizMhATU8DHg0qWLF2UHyJk95mI25DHloOep4f/5LEiUGTRkXyXp7KaIFDyr
+	CeXOcNaITILmjsfYHedZfKxjA3a5Xd8e2kRDGb0Vfz7VxjZlmhaxLBdhRPWIjSL0ppPIhgBmPD3xI
+	Wj/gUXy4oP0lO5y2pZKput7EJvWegI5ODwHsjNFc6P+f4D7TEgoDhmwyhwknqir9feb2d8dqdZ0Bu
+	yKj7yND52FEFLmokp1eA7lowzuad4ODFCUc/VPnfAqWXBMo7WK9Cc4FYHR2wSeflvlm3W+W8KdALn
+	JxtucXirKICZNHCMgV+JCaserPfj0IwLwU4w==;
+Received: from maestria.local.igalia.com ([192.168.10.14] helo=mail.igalia.com)
+	by fanzine2.igalia.com with esmtps 
+	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <mwen@igalia.com>)
+	id 1xgJ0Z-00000009Qpr-3cYC;
+	Wed, 23 Dec 2026 10:51:43 +0100
+Received: from webmail.service.igalia.com ([192.168.21.45])
+	by mail.igalia.com with esmtp (Exim)
+	id 1xgJ0Y-00000004hwe-3qgc;
+	Wed, 23 Dec 2026 10:51:43 +0100
+Received: from [127.0.0.1] (helo=webmail.igalia.com)
+	by webmail.service.igalia.com with esmtp (Exim 4.98.2)
+	(envelope-from <mwen@igalia.com>)
+	id 1xgJ0Y-000000065Vt-3H0O;
+	Wed, 23 Dec 2026 10:51:42 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,88 +67,150 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: iris: don't restart Gen1 decoding when the
- sequence is unchanged
-To: alexandre@rapaille.org, Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Hans Verkuil <hverkuil@kernel.org>,
- Stefan Schmidt <stefan.schmidt@linaro.org>
-Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, linux-media@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, stable@vger.kernel.org
-References: <yY8yHndl9ce3farLR__foRnCwK3cSxf7von4H1PYgjP5YpHMS5AZAnILIRhLiJINlh1Ajctz0Bfsz6UmVCNEFw==@protonmail.internalid>
- <20261223-iris-gen1-seq-unchanged-v1-1-3daa31ff751e@rapaille.org>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <20261223-iris-gen1-seq-unchanged-v1-1-3daa31ff751e@rapaille.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Date: Wed, 23 Dec 2026 08:51:42 -0100
+From: Melissa Wen <mwen@igalia.com>
+To: Rodrigo Siqueira <siqueira@igalia.com>
+Cc: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, Alex Hung <alex.hung@amd.com>,
+ amd-gfx@lists.freedesktop.org, kernel-dev@igalia.com, Daniel Wheeler
+ <daniel.wheeler@amd.com>, stable@vger.kernel.org
+Subject: Re: [PATCH] drm/amd/display: Only apply a new CRTC regamma in a
+ stream update
+In-Reply-To: <20261222223422.1295414-1-siqueira@igalia.com>
+References: <20261222223422.1295414-1-siqueira@igalia.com>
+Message-ID: <80a1161fd9671f845a61968c13fc94d7@igalia.com>
+X-Sender: mwen@igalia.com
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
+X-Spam-Report: NO, Score=-4.9, Tests=ALL_TRUSTED=-3,BAYES_00=-1.9,KAM_DMARC_STATUS=0.007
+X-Spam-Score: -48
+X-Spam-Bar: ----
+X-Rspamd-Score: -3.0
+X-Rspamd-Action: no action
+X-Rspamd-Bar: ---
 
-On 23/12/2026 09:17, Alexandre Rapaille via B4 Relay wrote:
-> +	return ip->width == old_ip->width && ip->height == old_ip->height &&
-> +		op->width == old_op->width && op->height == old_op->height &&
-> +		op->plane_fmt[0].bytesperline == old_op->plane_fmt[0].bytesperline &&
-> +		op->plane_fmt[0].sizeimage == old_op->plane_fmt[0].sizeimage &&
-> +		op->colorspace == old_op->colorspace &&
-> +		op->xfer_func == old_op->xfer_func &&
-> +		op->ycbcr_enc == old_op->ycbcr_enc &&
-> +		op->quantization == old_op->quantization &&
-> +		inst->crop.left == old_crop->left && inst->crop.top == old_crop->top &&
-> +		inst->crop.width == old_crop->width && inst->crop.height == old_crop->height &&
-> +		inst->fw_min_count == old_fw_min_count &&
-> +		vb2_get_num_buffers(dst_q) >= inst->buffers[BUF_OUTPUT].min_count;
-> +}
+On 22-12-2026 21:32, Rodrigo Siqueira wrote:
+> With Gamescope on DCN321/DCN401 driving a 4K DP display at 120Hz or
+> 240Hz, a white flash appears for a few frames when the cursor is hidden.
+> While the cursor is visible, Gamescope composes on the GPU and outputs
+> content already encoded in PQ. When the cursor is hidden, it switches to
+> direct scanout, so the display must now apply the PQ regamma itself.
+> This transition changes the CRTC regamma without a modeset.
+> 
+> Without a modeset, the old and new CRTC states share the same
+> dc_stream_state. However, amdgpu_dm_atomic_setup_commit() writes the new
+> output TF directly into that shared stream before commit_tail runs, so
+> the stream carries the new regamma while the old planes are still in
+> use.
+> 
+> To address the issue where the stream is shared with the old state,
+> build the output TF in a buffer owned by the new dm_crtc_state and pass
+> it to DC through a new dc_stream_update field, out_tf_update, so DC
+> applies it with the new CRTC state. This modification avoids the double
+> PQ regamma and addresses the white flash issue.
+> 
 
-This hallucinatory compound clause isn't upstreamble.
+Good catch, with this fix we can restore the use of SubVP.
 
-Functional decomposition, control flow, if/else whatever but that is a 
-complete unreadable splat.
+Thanks!
 
----
-bod
+Reviewed-by: Melissa Wen <mwen@igalia.com>
+
+> Cc: stable@vger.kernel.org
+> Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/4877
+> Signed-off-by: Rodrigo Siqueira <siqueira@igalia.com>
+> ---
+>  .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c  | 18 ++++++++++++++++++
+>  .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h  |  8 ++++++++
+>  .../amd/display/amdgpu_dm/amdgpu_dm_color.c    |  2 ++
+>  .../drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c |  2 ++
+>  4 files changed, 30 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> index 83eb5a7a15c6..9055e6317213 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> @@ -4379,6 +4379,7 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_commit *state,
+>  			bundle->stream_update.output_csc_transform =
+>  				&acrtc_state->stream->csc_color_matrix;
+>  			bundle->stream_update.out_transfer_func =
+> +				acrtc_state->out_tf_update ? acrtc_state->out_tf_update :
+>  				&acrtc_state->stream->out_transfer_func;
+>  			bundle->stream_update.lut3d_func =
+>  				(struct dc_3dlut *) acrtc_state->stream->lut3d_func;
+> @@ -5371,6 +5372,23 @@ STATIC_IFN_KUNIT int amdgpu_dm_atomic_setup_commit(struct drm_atomic_commit *sta
+>  		    (dm_new_crtc_state->base.color_mgmt_changed ||
+>  		     dm_old_crtc_state->regamma_tf != dm_new_crtc_state->regamma_tf ||
+>  		     drm_atomic_crtc_needs_modeset(new_crtc_state))) {
+> +			/*
+> +			 * The old and new CRTC streams share the same DC
+> +			 * stream; therefore, we should preserve the TF in this
+> +			 * scenario; otherwise, we risk having the wrong TF for
+> +			 * a couple of frames.
+> +			 */
+> +			if (dm_new_crtc_state->stream == dm_old_crtc_state->stream) {
+> +				struct dc_transfer_func *out_tf;
+> +
+> +				out_tf = kvzalloc_obj(*out_tf);
+> +				if (!out_tf)
+> +					return -ENOMEM;
+> +
+> +				*out_tf = dm_new_crtc_state->stream->out_transfer_func;
+> +				dm_new_crtc_state->out_tf_update = out_tf;
+> +			}
+> +
+>  			ret = amdgpu_dm_update_crtc_color_mgmt(dm_new_crtc_state);
+>  			if (ret) {
+>  				drm_dbg_atomic(state->dev, "Failed to update color state\n");
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
+> index b17bc1bfc45a..fede4eae54b0 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
+> @@ -1146,6 +1146,14 @@ struct dm_crtc_state {
+>  	 */
+>  	enum amdgpu_transfer_function regamma_tf;
+>  
+> +	/**
+> +	 * @out_tf_update:
+> +	 *
+> +	 * Keep track of the TF that is used in the commit setup when the new
+> +	 * and old states share the same DC stream.
+> +	 */
+> +	struct dc_transfer_func *out_tf_update;
+> +
+>  	enum amdgpu_dm_cursor_mode cursor_mode;
+>  };
+>  
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_color.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_color.c
+> index e09a8a686ec9..d5f35ddad325 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_color.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_color.c
+> @@ -1308,6 +1308,8 @@ int amdgpu_dm_check_crtc_color_mgmt(struct dm_crtc_state *crtc,
+>  		out_tf = kvzalloc_obj(*out_tf);
+>  		if (!out_tf)
+>  			return -ENOMEM;
+> +	} else if (crtc->out_tf_update) {
+> +		out_tf = crtc->out_tf_update;
+>  	} else {
+>  		out_tf = &stream->out_transfer_func;
+>  	}
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c
+> index 8d25b034111f..5835463466f6 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c
+> @@ -502,6 +502,7 @@ STATIC_IFN_KUNIT void amdgpu_dm_crtc_destroy_state(struct drm_crtc *crtc,
+>  	if (cur->stream)
+>  		dc_stream_release(cur->stream);
+>  
+> +	kvfree(cur->out_tf_update);
+>  
+>  	__drm_atomic_helper_crtc_destroy_state(state);
+>  
+> @@ -541,6 +542,7 @@ STATIC_IFN_KUNIT struct drm_crtc_state *amdgpu_dm_crtc_duplicate_state(struct dr
+>  	state->crc_skip_count = cur->crc_skip_count;
+>  	state->mpo_requested = cur->mpo_requested;
+>  	state->cursor_mode = cur->cursor_mode;
+> +	state->out_tf_update = NULL;
+>  	/* TODO Duplicate dc_stream after objects are stream object is flattened */
+>  
+>  	return &state->base;
