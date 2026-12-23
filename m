@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798034602;
-	b=eVzJcBcf/xPcC9b06Ooskoplvia3fjRDyjth0QsjLqOwstJLZMniqEs6uL1sISc49+AZ
-	 c2iqU07fvp9u5XOMzxDjFJnvYT8SKpScVopI7+/YI/HkvkFypCNeia46lpBHNGgv3vYYI
-	 ta6uPpzEHcUjflPPQlt3OK0WJdlNc7/rzrwBrh2babXKbLu4RwbQpZJs7oteW0XP+PbbN
-	 KwHOx60XWcISjCAi5SZxjCJvOZJsGGYgkffnQg637KsMSCoP4eAGD51+xB4dyYon8pANm
-	 B+mDrgZj4nb1KzdfvgJtAnpl88Ky5oDIMIDdcrU0L5kQdoU3arYfItZOD3vFw6Aq+xw==
+	t=1798034776;
+	b=NJ/Nbc8MdYSIfxwcLLzdHQ1M1cWaeXst4LyzRVqmx6oAxUCJkKJhNb5qLLJoC6ku6hnH
+	 UybU++DBhGlcmsE995fdPNYDDnLfwMX3mumLmwvZlkEInV4JqGDDIHvS/NhPFu83y+VsQ
+	 NZCeYaC+9szcIyETomfu7DLb7CqpNgiGooVPw8eMkFJ/eYmog1QDUV2EblypP/GcggtyF
+	 vVI1i7DQUrtpz2XWTVtGDBXMCmYbGcE6Qi5DAeChGpJMeO3qaIwfuvZXNn+j7VHdgmF4V
+	 ZgxMvaBihWKvrw1vT8qML6FUaycaIxXgk6Va209wphOocZ//oNKRyKGpQ7Zy75hqCJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798034602;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=NOxM3WPeV70qQSYeEhOAEWGr88qJfLtbUmfWmz4U5pQ=;
-	b=jHEQmq/JhFqS+JJ4ggd3nql4sOXcWO7kUf/RL4G62EOrkZiA2MB0DQYpnNJCILARdmxg
-	 DjNoIbYvdy/yGjKwBUPcDrZsPJi+oNWa7FwlDt84Ud658nbaJmNWpTJWOZdhgEa3B8n7N
-	 ozHxxfVzGXlr/AsjVt1GPeti9G4lSxfe68GBt+CyG6855Etb5vpq3fso/uO5PTghNxeG5
-	 vy5vtpw7RJOQVgZtcPmStosDUqx4iu2l+FgzDRvv27RY9eur7sint1ByB5kaCo7EMhdnF
-	 nAEPi7oJnWofTmgnqtwhDp/u4bg6Ea9yt0lftl1KbD8UAyr/xlohU04bmNzdeDilbog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798034776;
+	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
+	 Cc:Subject:References:MIME-Version:Content-Type;
+	bh=tmMikE20FdjMAHLXMRvHdpYNPK2+WzdHXcMJrH0Xcfc=;
+	b=xbLCBt9spdLz83Dp01JqxcOPvoeRAIxCL9NZ3a/kSEw3RBlaMPen2viRMCJcG/VjxHDC
+	 ECx+0/sS7ZcRhIeUc6/I/jK/MVGwW8ezMj5SaLY6jI11LoEn+2edMKvE9UKkIwYXgg3U5
+	 wBAJb6Aw2m1XzcVEjAaJCGaX+4G2FkgrUgcgSSoS9q/5DClXwEB3zN1oLC8/DxWuM9oOi
+	 HkggdDj1YT+geWbp1kin/BXFqVRkx52GlkYtcfJImDWIz9m6wh70iw2ExqCIvzBt1CZ3s
+	 6sKIbWYxiJcgNnxBmjzBY5uuW0qIlxugzohZrS2xqZ+MbHqJqirYIPc0/0mIYlc8bTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Jg5lyEo4;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1SacDNg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91BCA606A31F;
-	Wed, 23 Dec 2026 14:03:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91BCA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3666F606A338;
+	Wed, 23 Dec 2026 14:06:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Jg5lyEo4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=NO
-	xM3WPeV70qQSYeEhOAEWGr88qJfLtbUmfWmz4U5pQ=; b=Jg5lyEo4N03wyu4pGg
-	Y1HGK2KrwtkG4J2D5x7VJs7itBn5iNBLRUFakdPogffwa2+MJKM2pEUSYWhCMOA3
-	4xfkBCQzieQyXQi0Hm0czz+6s3DHJN7BjLKqNZDaHBW4dcrOqoG27liaAORnfi4X
-	FZNR46KodAdzRc1GPthXj2bTQ=
-Received: from liumingshu.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wBHJySK1Ctr9xkdQw--.65367S2;
-	Wed, 23 Dec 2026 22:03:00 +0800 (CST)
-From: Mingshu Liu <17868388227@163.com>
-To: marcel@holtmann.org,
-	luiz.dentz@gmail.com,
-	linux-bluetooth@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	byu@xidian.edu.cn,
-	Mingshu Liu <26031212613@stu.xidian.edu.cn>
-Subject: [PATCH] Bluetooth: virtio_bt: check Realtek ROM version length
-Date: Wed, 23 Dec 2026 22:02:46 +0800
-Message-Id: <20261223140246.69574-1-17868388227@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1SacDNg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B5861F000D9;
+	Wed, 23 Dec 2026 14:06:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798034776;
+	bh=tmMikE20FdjMAHLXMRvHdpYNPK2+WzdHXcMJrH0Xcfc=;
+	h=Date:From:To:Cc:Subject:References;
+	b=Z1SacDNgra1wpI4drQbHioyORlNos97BW4M3jNqTjBlnBgBtfn9ILhO7YMfck5r8Y
+	 yzjwPkLUAjpwFeJpIZOCFi92nyLcP4XEC/9c5WQZUvxMmOhYbxoPJzwPCc/IwLSAwn
+	 KamSzjWu8DfXGUdFlQst+lIlBZXzhPzvVBhVuoQ6rBcEKTzv5uGX2UOWc7DtkuTZE9
+	 LS6sycliACynSy01rLnpFyld4KVT8jwhCH2CiCVaO3guLir1pboL3MW2otBpJJIQbu
+	 sNsWr9rqMZ+ZAQ7JMJ2zpthltinvQ9SV2f/Z+OWFHKwcceR/WNHQt87z/rttBB8QYp
+	 qcj+ZOHUCqfNQ==
+Received: from rostedt by gandalf with local (Exim 4.100.3)
+	(envelope-from <rostedt@kernel.org>)
+	id 1xgMyt-00000008hGZ-1AqT;
+	Wed, 23 Dec 2026 09:06:15 -0500
+Message-ID: <20261223140615.084988272@kernel.org>
+User-Agent: quilt/0.69
+Date: Wed, 23 Dec 2026 09:02:01 -0500
+From: Steven Rostedt <rostedt@kernel.org>
+To: linux-kernel@vger.kernel.org
+Cc: "John Warthog9 Hawley" <warthog9@kernel.org>,
+ stable@vger.kernel.org,
+ Steven Rostedt <skippy-the-bot@goodmis.org>
+Subject: [PATCH v2 2/8] [PATCH 2/8] ktest: Do not prompt forever for a missing option when
+ stdin is closed
+References: <20261223140159.377654387@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,56 +63,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wBHJySK1Ctr9xkdQw--.65367S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AF1kKFW8Jr13Ar15tw1xGrg_yoW8Ww4Dpa
-	n3CF909ryDJr4xGw1rAF4F9F98A3WxZrW7Kryqva98uw45Jr48Jry0vFyYq3WUurZ3Zr4F
-	ya1vqrW8ua1DZaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jQyCLUUUUU=
-X-CM-SenderInfo: bprxmlaytymjisx6il2tof0z/xtbC6RUA52sr1JUPZAAA3x
+Content-Type: text/plain; charset=UTF-8
 
-From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+From: Steven Rostedt [BOT] <skippy-the-bot@goodmis.org>
 
-virtbt_setup_realtek() sends the Realtek vendor command 0xfc6d
-(Read ROM Version) and prints skb->data[1] without checking
-skb->len. A Command Complete that carries only the status byte
-leaves that index past the received payload, so the driver reads
-one byte beyond the response and prints it as the ROM version.
+When a mandatory option is missing from the config, get_mandatory_config()
+asks for it on stdin until it gets a non-blank answer. If stdin is at
+end of file (ktest run with </dev/null, from a script or cron), <STDIN>
+returns undef, which is taken as a blank answer, and an option with no
+default is asked for again, for ever: each pass prints the prompt, "Your
+answer can not be blank" and two "uninitialized value" warnings. A
+config missing POWER_CYCLE wrote 389 MB of that in 10 seconds.
 
-With vendor set to Realtek, a short Command Complete for opcode
-0xfc6d that carries only the status byte still prints a ROM
-version. The version byte is not present in the response. The
-same path is present on mainline.
+Exit with an error naming the option when there is no input left to
+read it from.
 
-This mirrors the length check already used by
-virtbt_setup_zephyr() in the same file: the virtio backend
-controls skb->len, so the version is printed only when the
-response actually contains that byte. A short reply skips the
-print and setup continues.
-
-Fixes: afd2daa26c7a ("Bluetooth: Add support for virtio transport driver")
-Cc: Bin Yu <byu@xidian.edu.cn>
 Cc: stable@vger.kernel.org
-Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+Fixes: 8d1491bae72e ("ktest: Ask for the manditory config options instead of just failing")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- drivers/bluetooth/virtio_bt.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ tools/testing/ktest/ktest.pl | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/bluetooth/virtio_bt.c b/drivers/bluetooth/virtio_bt.c
-index e29d14a1aafc..84ff3b7c15e2 100644
---- a/drivers/bluetooth/virtio_bt.c
-+++ b/drivers/bluetooth/virtio_bt.c
-@@ -181,7 +181,9 @@ static int virtbt_setup_realtek(struct hci_dev *hdev)
- 	if (IS_ERR(skb))
- 		return PTR_ERR(skb);
- 
--	bt_dev_info(hdev, "ROM version %u", *((__u8 *) (skb->data + 1)));
-+	if (skb->len > 1)
-+		bt_dev_info(hdev, "ROM version %u",
-+			    *((__u8 *)(skb->data + 1)));
- 
- 	kfree_skb(skb);
- 	return 0;
+diff --git a/tools/testing/ktest/ktest.pl b/tools/testing/ktest/ktest.pl
+index c80fe65..285ff07 100755
+--- a/tools/testing/ktest/ktest.pl
++++ b/tools/testing/ktest/ktest.pl
+@@ -673,6 +673,10 @@ sub get_mandatory_config {
+ 	    print "\[$default{$config}\] ";
+ 	}
+ 	$ans = <STDIN>;
++	if (!defined($ans)) {
++	    # No more input: asking again would loop forever
++	    die "\n$config is not set and there is no input to read it from\n";
++	}
+ 	$ans =~ s/^\s*(.*\S)\s*$/$1/;
+ 	if ($ans =~ /^\s*$/) {
+ 	    if ($default{$config}) {
 -- 
-2.34.1
-
+2.56.0
