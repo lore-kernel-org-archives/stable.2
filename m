@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798019845;
-	b=oegv+f91j6Cb6Ki/F2zszgB4fBESFaFEYNl6UputxbKRwbF6OIpI9BeeQXVDapvcRe7d
-	 tzzOc2A6Aivm+2lc4PWcOmRhT7hUj+nPtWQcHZyz5GZVRCclEPhnhiBe5wlLEZOKChkeA
-	 pEuJJeuYY/GVBQTxspeyYommHLkQfcsx/qrqTwojNTt7flP9YREsWS/qasYL7girdkZkT
-	 DhKKTkvlAFbZCZZipbfLEOX7UWB7BmZj9c60MdNJg0eN+rXuPc79sOlbKLfUMJ2eB9Cs/
-	 0SBm7XxVlmZzFJIk7HnDJ6tEdSPTN+Bf4if9B6u6l7sTCJv3/GZWDXagVOpTPlRt8lw==
+	t=1798019846;
+	b=jrap86zFYzhtioxSKDn9o66tQSxbqa4LET86XW/Hti95zhuzzwU51l6gv+djjl2z4C/U
+	 7BiOId029ruBBMxS1GeMqgsjboNM609GbfjNVcMjxcWLfIK2nAeo070hcT3tCaxMg173H
+	 9J6TIrTLeDlSGjNUTGZQ8+45gnPSNJ4G+h5UFFn9wurh5AAEOOeTeH4s7uMdEN4WU+995
+	 EE1svGcd7fCeIFmpVRLHUu7xVVB36UPjg6MCT3jQbIbwEz+QWkbAAH054tbkaHNoFxfUq
+	 rKHLhb/1whSkff4R8jFav44DzFlslp/mQ7ZMAY70QX5g2QDwq+SIncEhNB2zpT/IvmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798019845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798019846;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=SuLKV1r90kCIv7LSeKk4VQGxiH/97nQjiFCem4biuwg=;
-	b=ZCntP4PlekVX2i+6jLTuFQi60I6bndwD7XAoK+ewAx60fEqauqcREMQLzVlDL/iuqqqJ
-	 OQvs64XiLqksTuLw2gBvydLLYKi6KrFjXwuGtxnoHhImdqDLAmWJHGAviQrwjW4PIc8fi
-	 PP0h9d8SiDolzSJ+ak8fHYdi+yHtoWboRKbT2n3oLyiAwlLttTrnbQedfosYGSdEuJj/R
-	 03TLZGVF8utBdmdr770XMxAfU5Jm+TeH4+0H/R5vIKIuohHeXr8DuE34bxG1G0pEn4N3Z
-	 tpW7waK100ysC1Y26WcOE79e2+AQldNjXEahGhZiAOk2S0Of4bIXAoBc+cwdnh+S2Zg==
+	bh=Ay/5a1bixqG/Bf4TODuy9CfaNYuaLX0wGEdz7QL1hbI=;
+	b=ytOAQPUYoH3mYCTaEQZG0KQUunHPmfxUQpNKxgsFO0EA6/bZpM9YXqmln5dzicNYaEWq
+	 JUN6x/LluHazuxi9BvOlq2/CWP1dArUh3AN8ngKe3oWvyZdEPz+61CEgRjNsd2B7ScCn8
+	 gAWN+H20c65Ic9sVEIrN16oKLfgX/9Xbb+I+T2v9x0wzS972pMRs2RK5d4NtD/Cgn73rM
+	 iGgeKTfbQS5VuDEDqwPsRvwJGP7iAqv2POZnOGCMtNFWs7YhbjLhgAsCEveFIAQcuk1tp
+	 U8grfwU7KcQVJV/N06h2//Lr4Ke6U3k3sISygZ3Zp/IfFXZuYm5oZM24PRPxy7tNctQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HIVQeii1;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DrQIZQhk;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A4B9606A682;
-	Wed, 23 Dec 2026 09:57:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A4B9606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79ECA606A68E;
+	Wed, 23 Dec 2026 09:57:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79ECA606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HIVQeii1
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DrQIZQhk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Su
-	LKV1r90kCIv7LSeKk4VQGxiH/97nQjiFCem4biuwg=; b=HIVQeii1szpEYbQeH0
-	SZ8Nk1fFh2ZHQ7RG2XVTnba1o7KJdx5gYhY1nLhsBeL5r8HWR+XLYGa3a5LF1F3d
-	onQmCwRaC6BwlF3DVYFkJUBWaSYG1z5hAY6Zww/XQZnt2YtfrMD1eK+vTEoKAdg1
-	IZjnPWVfaZiUKhZ/nbgIEl0+o=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Ay
+	/5a1bixqG/Bf4TODuy9CfaNYuaLX0wGEdz7QL1hbI=; b=DrQIZQhka44R+fhG4u
+	//6kfHzGoKVcc9seNxGbyT4mhoDlLSm7+DR9cOlsmynajT8Z+3ROpERlkhPm59Km
+	Kvxcd+1iY2c28sHM487TJrZxsRToChscVQhPqkMMFKSvafOxzhGT+ia/+ne21Wql
+	cdreL39Ul6kJECP5+lHdloVcg=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wCXXMzpmitrfaD0QQ--.15788S6;
-	Wed, 23 Dec 2026 17:57:05 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wCXXMzpmitrfaD0QQ--.15788S11;
+	Wed, 23 Dec 2026 17:57:10 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: song@kernel.org,
 	yukuai@fygo.io
@@ -51,9 +51,9 @@ Cc: magiclinan@didiglobal.com,
 	linux-raid@vger.kernel.org,
 	Li Youhong <liyouhong@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 4/9] md/raid10: reject discard when reshape is frozen
-Date: Wed, 23 Dec 2026 17:56:49 +0800
-Message-Id: <20261223095654.847848-5-dayou5941@163.com>
+Subject: [PATCH v2 9/9] md/raid10: fix lost write for write IO that waits for blocked rdev
+Date: Wed, 23 Dec 2026 17:56:54 +0800
+Message-Id: <20261223095654.847848-10-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261223095654.847848-1-dayou5941@163.com>
 References: <20261223095654.847848-1-dayou5941@163.com>
@@ -67,83 +67,125 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCXXMzpmitrfaD0QQ--.15788S6
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCF1Dtw15Xr45XF17Ar4rAFb_yoW5Gw4kpa
-	95tFs0gr48CrnIq3y5t3yjqFWYk34DJ343AF9rKayDA3WftFWftF1jyr47KFWDZ3s5X3yj
-	qan5AFZrCFZ0gaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcnYrUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3hGIN2srmvE80wAA30
+X-CM-TRANSID:_____wCXXMzpmitrfaD0QQ--.15788S11
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGFW8CryxXw48GF48Kw1kuFg_yoWrZr1Up3
+	9IgF4rJFWDKa1SqanrJF1UWw1Y9w1rJrW3ArW3K343t3yfJrn7KFn5XrWYkryjvrZ3Wrs8
+	Xrs0vrWUCFyqvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j2RRiUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+RaJOGsrmvYB0QAA3i
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-raid10_handle_discard() maps a discard with the new geometry, and the
-r10_bio does not go through raid10_find_phys(), so R10BIO_Previous is
-not set. Discard is therefore rejected while a reshape is running, and
-the bio is handled by raid10_write_request() instead:
+raid10_write_request() calculates the layout of the bio with
+raid10_find_phys() first, then calls wait_blocked_dev() to wait for the
+blocked rdev to be unblocked. The barrier is released while waiting, so
+a concurrent reshape can make progress and pass this bio.
 
-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
-		return -EAGAIN;
+Once the rdev is unblocked, wait_blocked_dev() only retries the blocked
+check. The write still uses the layout calculated before the wait:
+R10BIO_Previous is set, so that the write is submitted to data_offset,
+which is the old location that is already moved away by the reshape.
+The new location will never get this write, and the old data will be
+read back after the reshape is done. Note that the caller is not aware
+of this as the write is successful.
 
-	wait_barrier(conf);
+This can be reproduced with a reshape that changes data offset:
 
-	/* Check reshape again to avoid reshape happens after checking
-	 * MD_RECOVERY_RESHAPE and before wait_barrier
-	 */
-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
-		goto out;
+1) Pause the reshape before a specific sector.
+2) Set one member disk to blocked state, then write to the sector, the
+   write will wait for the blocked disk.
+3) Resume the reshape until it passes the sector, and pause again.
+4) Clear the blocked state of the member disk, the write goes to the
+   old location of the sector and is lost.
 
-MD_RECOVERY_RESHAPE means a reshape is running by the sync thread, and
-it's cleared once the sync thread is stopped, for example by writing
-'frozen' to sync_action. The reshape is not finished in this case,
-conf->reshape_progress is still valid and normal IO can continue. A
-discard can then be mapped with the new geometry and submitted to the
-wrong data offset, and the data of the old or the new location can be
-discarded by mistake.
+Fix this problem by letting wait_blocked_dev() return to the caller
+right after the bio waited for a blocked rdev, instead of retrying the
+blocked check with the layout calculated before the wait.
+raid10_write_request() then releases the barrier and retries from the
+beginning, so that the layout is calculated again, and the bio is
+checked against the range that other nodes of the cluster are
+resyncing again, since a remote node might start resyncing the range
+of the bio while waiting. wait_blocked_dev() is also called for
+discards, which don't have a layout in r10_bio, and are still retried
+there.
 
-Fix this problem by checking conf->reshape_progress instead of
-MD_RECOVERY_RESHAPE, so that discard is still rejected while the
-reshape is incomplete.
-
-Fixes: d30588b2731f ("md/raid10: improve raid10 discard request")
+Fixes: 3ea7daa5d7fd ("md/raid10: add reshape support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/md/raid10.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ drivers/md/raid10.c | 33 +++++++++++++++++++++++++++++++--
+ 1 file changed, 31 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 96e74b7b96c0..629e553a93a2 100644
+index 5637d3910510..4e7df6ecfa77 100644
 --- a/drivers/md/raid10.c
 +++ b/drivers/md/raid10.c
-@@ -1588,16 +1588,24 @@ static int raid10_handle_discard(struct mddev *mddev, struct bio *bio)
- 	unsigned int end_disk_index;
- 	unsigned int remainder;
+@@ -1273,10 +1273,16 @@ static void raid10_write_one_disk(struct mddev *mddev, struct r10bio *r10_bio,
+ 	}
+ }
  
--	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
-+	/*
-+	 * Discard is mapped with the new geometry and does not set
-+	 * R10BIO_Previous, so it is unsafe while a reshape is incomplete.
-+	 * Check conf->reshape_progress instead of MD_RECOVERY_RESHAPE,
-+	 * since the latter is cleared once the sync thread is stopped,
-+	 * for example by writing 'frozen' to sync_action, while the
-+	 * reshape is not finished yet.
-+	 */
-+	if (conf->reshape_progress != MaxSector)
- 		return -EAGAIN;
+-static void wait_blocked_dev(struct mddev *mddev, struct r10bio *r10_bio)
++/*
++ * Returns true if the bio waited for a blocked rdev. The barrier is
++ * released while waiting, so reshape can pass this bio and the caller
++ * must calculate the layout again.
++ */
++static bool wait_blocked_dev(struct mddev *mddev, struct r10bio *r10_bio)
+ {
+ 	struct r10conf *conf = mddev->private;
+ 	struct md_rdev *blocked_rdev;
++	bool waited = false;
+ 	int i;
  
- 	wait_barrier(conf);
+ retry_wait:
+@@ -1325,8 +1331,19 @@ static void wait_blocked_dev(struct mddev *mddev, struct r10bio *r10_bio)
+ 			__func__, blocked_rdev->raid_disk);
+ 		md_wait_for_blocked_rdev(blocked_rdev, mddev);
+ 		wait_barrier(conf);
++		waited = true;
++		/*
++		 * The layout of the bio can be changed by a reshape while
++		 * waiting, go back to the caller to recalculate the layout,
++		 * instead of retrying with a stale layout. Discards don't
++		 * have a layout, and the caller doesn't recalculate it.
++		 */
++		if (r10_bio->sectors)
++			return true;
+ 		goto retry_wait;
+ 	}
++
++	return waited;
+ }
  
- 	/*
--	 * Check reshape again to avoid reshape happens after checking
--	 * MD_RECOVERY_RESHAPE and before wait_barrier
-+	 * Check reshape again to avoid reshape starting after the first
-+	 * check and before wait_barrier.
- 	 */
--	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
-+	if (conf->reshape_progress != MaxSector)
- 		goto out;
+ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
+@@ -1338,6 +1355,7 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
+ 	int max_sectors;
+ 	bool atomic = bio->bi_opf & REQ_ATOMIC;
  
- 	if (geo->near_copies)
++retry:
+ 	if ((mddev_is_clustered(mddev) &&
+ 	     mddev->cluster_ops->area_resyncing(mddev, WRITE,
+ 						bio->bi_iter.bi_sector,
+@@ -1391,7 +1409,18 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
+ 	r10_bio->read_slot = -1; /* make sure repl_bio gets freed */
+ 	raid10_find_phys(conf, r10_bio);
+ 
+-	wait_blocked_dev(mddev, r10_bio);
++	if (wait_blocked_dev(mddev, r10_bio)) {
++		/*
++		 * The barrier was released while waiting for the blocked
++		 * rdev, reshape can pass this bio, and another node of the
++		 * cluster might start resyncing the range of this bio.
++		 * Retry from the beginning, so that the layout is
++		 * calculated again, and the resyncing range is checked
++		 * again.
++		 */
++		allow_barrier(conf);
++		goto retry;
++	}
+ 
+ 	max_sectors = r10_bio->sectors;
+ 
 -- 
 2.25.1
 
