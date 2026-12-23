@@ -1,93 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798001809;
-	b=x4LIQyTKPmfHlbLpKErrnmak42PL3/FMN9tPi7Qol29vCgECdFlBIgQn1R0uMEmZajp8
-	 4YjJBQkotYwj0xpWbkwuLGN08Yvz7lIW8xQHgIbT9fer+HjnMpjxIgi6vDjkk+waH+sCt
-	 HO2hnehAocN0LngF82DYQj6NY3Evc15btb+f0bJaZ0EFk1xamMREyCgOm2dLMbNrpnIB4
-	 DlQKhf70KpHabJqYJMPTI8pPC/v/wMa0AOf82ei+GN5yvULKUn6GM9ImtDYL+dh31aeES
-	 6120CExRh9nSLNItJIJkBwZGqGM9oKmFlqxvYFR+x4TCZaSrlXQB+eEbjaq2tQlt9LQ==
+	t=1798001841;
+	b=iCxaC+ANrGX3yh2Cp1NcoubGfcfoVEOWn5zhg72Cn09dJaDY/pICBmnBhugScbQrbdXS
+	 EA5mhB+ADJb0nxe2xfpZ/Ndug96ESLGmefTsPVq4FNXBRTVEro7jKlZsAaReFCw/WgvrS
+	 nOF3TZtP8lr5m95wUkxMK3wmDBu2JAEgJ9FBXv+UiR8uzS94rvq9upQ2+6Yg7qH622MOO
+	 8yBYA/kADCMm3eLpnmPM70uO1FBk8eIxgIWBza58EsWydzkMHEdkQsnjswHNTNc6/8Gxs
+	 opcgsWGWUCEyTdSdPdYwZsHyTZkY85K56nX8JRXdgJvq3p145/+9CvviONo2l29/oqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798001809;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=4gyLy+bKW0VZf/YUnOZV9wdRLlJzjRh5NAMzeVIRni0=;
-	b=RzlzTV11Z4C7SZSalyw9Sb099iibbpPA031oXvJJtidgISDdSD9uYSB88UvVmI7OqC4h
-	 VVFG/y1tP7Ccu7BNvBHUDKs2u3mu8g1QRyM/0cf82UaoFWClvriuaFiTqsXo7CeQoC241
-	 3owdY18l63mbkCquyQz635GUHSMfK4QJFmgBTRCr8ehmCS5PeBEqhmxhyPAkMtYA3sgjf
-	 Hgq9uDwIOYqLRMgpWK+EVmpLj4CB0531vP6DziQtH3WWpKevBAzLZbwfAmoXY6EfnfsWS
-	 3ernetSsbq9mv84cd/WED3xr+ayQRrtv3tep4MBzXe4SDHd5jYL9xwcSi+Knz42yKNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798001841;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=6dOKCd1y61bifh5vFNrmo5xYpeq3r8UlM4AN3TVFDNI=;
+	b=5b5TVanpBTu7n8fTmLmVO6ac9AHzMJKyJkodJhJv3SqzH7nVT3BE6ZjcqvezJ5jtzVUD
+	 ZLWZ+NvShlqu9C38TtWZaXXU1kJy8aFZxjFq3IwCFxT5H8LjDCGYq+f7SS9627j3QTuRK
+	 /D26rVsmU07gfu46J0dMJDL+3iuW9Tm0cTA70st+S6Zmw4NgNEdf/ljxLQo0tUa8xsXn0
+	 4n2MSP2hgPrVHct5OVull7vq9y/J5eUoC3831QcmcxPg8+YmEsijNTToD+vJmylgeI8Pe
+	 hK/7luVe2Biwif9pjcaZ+/Cq59rCUUK2eqT6Aiq8nmJ4Q8VqCcAdBfzh12TrtSxJ1EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Um81yq/G";
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Hbtklr25;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0FF9606A333
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 04:56:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0FF9606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3405606A333;
+	Wed, 23 Dec 2026 04:57:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3405606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Um81yq/G
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f77259413aso7782265ad.0
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 20:56:48 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Hbtklr25
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798001808; x=1798606608; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4gyLy+bKW0VZf/YUnOZV9wdRLlJzjRh5NAMzeVIRni0=;
-        b=Um81yq/GGny/JC0fBPjM/oReuiMFLsZvhgAttERZxkLaX9jx5FLyZjBvtpf24leAY0
-         K0obVLa28BGkF5AnWh6xb7pwKQ3Wc1XDjEeu1B1pZrVprEQOcobvFN+UYVV8OoOcxpcF
-         pSX1+yCo+QSgV/2yDAUMDNfOxw/Lyon/VcdddDaKqulWUW8tDt9gKOqtkJagQZwqcPxW
-         ui+OfEAT7aK0MGEbrldO3vPRGaIwK9Cqc0vW/NfsHkF9qju4uzME2iktyPQnkVpX4fXE
-         +NQUPXyg2pPQT/b2MN3JEKU5/0afmp69phkTvaEidyyGYRm4I++QJXalgUQ33E2nhiSx
-         GO+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798001808; x=1798606608;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4gyLy+bKW0VZf/YUnOZV9wdRLlJzjRh5NAMzeVIRni0=;
-        b=x91cPL+26ULNQbHZ3ZYTJLaky+qSbs/0gNbaQ/bjjDV2NguWybDlVM3M/amq89cGZZ
-         KHTHrXxnp+eJZtmO9TgrnSngVBCovsoIG3kQkmqnAGESi634HsdMYLozVuKfg6FW8vH8
-         IuhCL2FYpBj7HlqsUvaL7GhIRjOvwlV3WhJRogczsrnd3ufVaKOnDZbJIybJqqAZe9UC
-         AtvoZ0vVehn5Ah0j7+TvBVf2nGNYRRWluRKJVA/9I+824jT07rn03HeJLFvYICf52AMx
-         fG51jPbCof/UwX30U0cewMTS3OflsQoALOzlpg5esqul+7+N9buyjFJnsqOJrKIQMhZb
-         xQnw==
-X-Forwarded-Encrypted: i=1; AL+hErH6Q7YQL7Q2Y/px6cplKrA29ja0gdUoj2OkisCQENjkoJtoHZZcStF+2Ba3TiOcqHKSRsdfH0k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEosVwbHDkcWwZnp4hzGqvLEtVbMlby5isFLvqX+dmd+OIg4fUY
-	QHaRtaxvzOcrciM3OPF0+FxrLeDAbpdbRy5c593jj4JOJCtXfwWsA5ia
-X-Gm-Gg: AZFdTZfZPWBx+jMMcdvrmQ17KAzAbY7EK37I3yVdTDl3rDdND5Dfr3vVVcay8gE6EnY
-	ETy462SJ9Q0Y0bCrKApRd2BpfgHoZOQbE54/MOBx8IYEwR2ObMEeYX4HQ2XhxVqvjNE/cw/uvlU
-	ri/oCYVhCtIUlw5Irup6sZMIxnJ3hu4kbOsK/50BW16lrimAB5dhzBsLpPnMrhipAJdNbUkgVNp
-	vhMDdVRi7ynGvQBUR5lTFFjiPX2B25fZ+s1pmXtgU50J3Ug1eQcfBs1UuXQ202T13tYFQKNZ1OV
-	B45ScbgerMCrJZcUJHTBipdMcCfON4YgNZ7DpzHNNNDBHImLWVOUTexD4Kx2+TdOpBiTQHvsIEq
-	epoZZ1DCGujN3dcFSE9s/dzu+hxUKywQCIhPgl7eWfY/EHbjhkg4bQBmdKli2v6UBnYxa0hdq+0
-	BgCP+O4mi69QPS5QLWVV18iud8W+JFm8Hvfewl2Qy2NnUpGvizgsEy8IB0SXXZwkoIxYP2BUTPJ
-	d+jQQZntmAYqshIzpdk9jVEfIAXvacN4aMOOBlmsaxjJPdOeroSzXiwMO0fXaBFc3S9wDhhqZ6I
-	zAufJ919gXvm19jtH3tjwjGelYmMpS/bKaa6ko/Rf/23hS1wbG7RfIfvpQD4uSuiDt477ADcqcv
-	HxOX3uVW+g3/z48Mo
-X-Received: by 2002:a17:90b:1a88:b0:3bb:b6dd:5299 with SMTP id 98e67ed59e1d1-3bbbb31d877mr3974846a91.17.1798001807898;
-        Tue, 22 Dec 2026 20:56:47 -0800 (PST)
-Received: from FLYINGPENG-MC2.tencent.com ([43.132.141.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm10960391a91.4.2026.12.22.20.56.46
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 20:56:47 -0800 (PST)
-From: Peng Hao <flyingpenghao@gmail.com>
-X-Google-Original-From: Peng Hao <flyingpeng@tencent.com>
-To: ast@kernel.org,
-	daniel@iogearbox.net
-Cc: bpf@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] bpf: Fix abuse of kprobe_write_ctx via tail calls
-Date: Wed, 23 Dec 2026 12:56:42 +0800
-Message-ID: <20261223045643.55814-1-flyingpeng@tencent.com>
-X-Mailer: git-send-email 2.47.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798001840; x=1829537840;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=6dOKCd1y61bifh5vFNrmo5xYpeq3r8UlM4AN3TVFDNI=;
+  b=Hbtklr25VMoqUdDmjL6kKCHJ+Bzudc3DFvthRBa2dpc8ge7nqXvLr6D2
+   Qa2lctugNkAaQuQOtvZPE+X+RCGBTIagrnLQDuHTuA31OqaEREfQAHzCq
+   ZvxnQr5AJi+YVK6GE9UmHo6F7KLmrEUZMLFXTiqZ57yFhJ+0EOJXV0sLZ
+   ccXL/sjGUvy3ZXRgh+Pom1FrdDJ9EkpzQs+o2YhejDU1gHtDkSIhE7aoH
+   efPMFZQIEKdXueEuYZfJtF0V+nUU67LNNQEKm0WXVNeUy2jH4yby8bLtv
+   bK4ElxVhpIox2qk1jcc1OMQOBzvohjNQ3CJRnXw/hoJAPCS8THX45uoL0
+   A==;
+X-CSE-ConnectionGUID: sVo//jG2R7uIwnk43L8M3g==
+X-CSE-MsgGUID: X6M4T+xDRJ6ryUDBKpBnAg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7252032"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="7252032"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 20:57:20 -0800
+X-CSE-ConnectionGUID: HA10uSikRv+62mF8k1xunQ==
+X-CSE-MsgGUID: Cx0RiVQLQnyJcZ/QAxe65A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="19091792"
+Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
+  by orviesa003.jf.intel.com with ESMTP; 22 Dec 2026 20:57:17 -0800
+Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgEPZ-000000005Vn-3LYM;
+	Wed, 23 Dec 2026 04:57:13 +0000
+Date: Wed, 23 Dec 2026 12:56:53 +0800
+From: kernel test robot <lkp@intel.com>
+To: soovwv <soovwv@gmail.com>, Christian Brauner <brauner@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	soovwv <soovwv@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH] nsproxy: restrict setns() via pidfd to the caller's pid
+ namespace
+Message-ID: <20261223124935.E3zaZLYR-lkp@intel.com>
+References: <20261222145312.54636-1-soovwv@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,76 +86,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222145312.54636-1-soovwv@gmail.com>
 
-A KPROBE program that writes its ctx gets kprobe_write_ctx set, and
-__perf_event_set_bpf_prog() and kprobe_multi refuse to attach such a
-program to anything but a uprobe. Commit 611fe4b79af7 ("bpf: Fix abuse
-of kprobe_write_ctx via freplace") closed the freplace way around that
-check, but tail calls are another one: bpf_prog_map_compatible() doesn't
-look at kprobe_write_ctx, so a writing program can be put into the
-PROG_ARRAY of a non-writing KPROBE program, and the latter can be
-attached to a kprobe and tail call it:
+Hi soovwv,
 
-  ctx-writing prog attached directly to kprobe:          Invalid argument
-  ctx-writing prog put into caller's prog array:         ACCEPTED
-  non-writing caller (tail-calls it) attached to kprobe: ACCEPTED
+kernel test robot noticed the following build errors:
 
-The writing program then modifies the pt_regs of the probed kernel
-function, which is exactly what the attach check is meant to prevent.
+[auto build test ERROR on linux-review/Jiwoo-Kim/pidfd-restrict-pidfd_getfd-to-the-caller-s-pid-namespace/20261118-002332]
 
-Record kprobe_write_ctx in the map owner and require it to match, the
-same rule the freplace fix uses. A uprobe program that writes ctx can
-still tail call other writing programs, and the owner is set by whichever
-of the caller or the callee is seen first, so both orders are covered:
-bpf_check_tail_call() at caller load time and prog_fd_array_get_ptr() at
-map update time.
+url:    https://github.com/intel-lab-lkp/linux/commits/soovwv/nsproxy-restrict-setns-via-pidfd-to-the-caller-s-pid-namespace/20261222-235312
+base:   https://github.com/intel-lab-lkp/linux Jiwoo-Kim/pidfd-restrict-pidfd_getfd-to-the-caller-s-pid-namespace/20261118-002332
+patch link:    https://lore.kernel.org/r/20261222145312.54636-1-soovwv%40gmail.com
+patch subject: [PATCH] nsproxy: restrict setns() via pidfd to the caller's pid namespace
+config: sparc64-allmodconfig (https://download.01.org/0day-ci/archive/20261223/20261223124935.E3zaZLYR-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 9e962886429df8364d0ce00c206c616bfae2b24c)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223124935.E3zaZLYR-lkp@intel.com/reproduce)
 
-Note that this also disallows mixing ctx-writing and non-writing uprobe
-programs in the same PROG_ARRAY, matching the freplace check above.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261223124935.E3zaZLYR-lkp@intel.com/
 
-Fixes: 7384893d970e ("bpf: Allow uprobe program to change context registers")
-Cc: stable@vger.kernel.org
-Signed-off-by: Peng Hao <flyingpeng@tencent.com>
----
- include/linux/bpf.h | 1 +
- kernel/bpf/core.c   | 4 +++-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+All errors (new ones prefixed by >>):
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index fdbf638300fc..8fe0077de7ed 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -297,6 +297,7 @@ struct bpf_map_owner {
- 	bool jited;
- 	bool xdp_has_frags;
- 	bool sleepable;
-+	bool kprobe_write_ctx;
- 	u64 storage_cookie[MAX_BPF_CGROUP_STORAGE_TYPE];
- 	const struct btf_type *attach_func_proto;
- 	enum bpf_attach_type expected_attach_type;
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 0b8456f2dce9..8fdf054b55eb 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -2536,6 +2536,7 @@ static bool __bpf_prog_map_compatible(struct bpf_map *map,
- 		map->owner->jited = fp->jited;
- 		map->owner->xdp_has_frags = aux->xdp_has_frags;
- 		map->owner->sleepable = fp->sleepable;
-+		map->owner->kprobe_write_ctx = aux->kprobe_write_ctx;
- 		map->owner->expected_attach_type = fp->expected_attach_type;
- 		map->owner->attach_func_proto = aux->attach_func_proto;
- 		for_each_cgroup_storage_type(i) {
-@@ -2548,7 +2549,8 @@ static bool __bpf_prog_map_compatible(struct bpf_map *map,
- 		ret = map->owner->type  == prog_type &&
- 		      map->owner->jited == fp->jited &&
- 		      map->owner->xdp_has_frags == aux->xdp_has_frags &&
--		      map->owner->sleepable == fp->sleepable;
-+		      map->owner->sleepable == fp->sleepable &&
-+		      map->owner->kprobe_write_ctx == aux->kprobe_write_ctx;
- 		if (ret &&
- 		    map->map_type == BPF_MAP_TYPE_PROG_ARRAY &&
- 		    map->owner->expected_attach_type != fp->expected_attach_type)
+>> kernel/nsproxy.c:413:7: error: call to undeclared function 'pid_in_current_pidns'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+     413 |         if (!pid_in_current_pidns(pid))
+         |              ^
+   1 error generated.
+
+
+vim +/pid_in_current_pidns +413 kernel/nsproxy.c
+
+   396	
+   397	/*
+   398	 * This is the inverse operation to unshare().
+   399	 * Ordering is equivalent to the standard ordering used everywhere else
+   400	 * during unshare and process creation. The switch to the new set of
+   401	 * namespaces occurs at the point of no return after installation of
+   402	 * all requested namespaces was successful in commit_nsset().
+   403	 */
+   404	static int validate_nsset(struct nsset *nsset, struct pid *pid)
+   405	{
+   406		int ret = 0;
+   407		unsigned flags = nsset->flags;
+   408		struct user_namespace *user_ns = NULL;
+   409		struct pid_namespace *pid_ns = NULL;
+   410		struct nsproxy *nsp;
+   411		struct task_struct *tsk;
+   412	
+ > 413		if (!pid_in_current_pidns(pid))
+   414			return -EREMOTE;
+   415	
+   416		/* Take a "snapshot" of the target task's namespaces. */
+   417		rcu_read_lock();
+   418		tsk = pid_task(pid, PIDTYPE_PID);
+   419		if (!tsk) {
+   420			rcu_read_unlock();
+   421			return -ESRCH;
+   422		}
+   423	
+   424		if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
+   425			rcu_read_unlock();
+   426			return -EPERM;
+   427		}
+   428	
+   429		task_lock(tsk);
+   430		nsp = tsk->nsproxy;
+   431		if (nsp)
+   432			get_nsproxy(nsp);
+   433		task_unlock(tsk);
+   434		if (!nsp) {
+   435			rcu_read_unlock();
+   436			return -ESRCH;
+   437		}
+   438	
+
 -- 
-2.47.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
