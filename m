@@ -1,52 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798016453;
-	b=RI58mj5ZezjPygx6MbPeKuFlsX9YFIHiV6K2hyugc3Mwn+N7y/6ErccWeftvY9+C4ybC
-	 67LPi2128arQ5nj3Q1FfaOcZVtQYF8Y/dsJRwu0jyIbekH0dy27Y/KYEdsFKCi/nc9EQ0
-	 2l6Aoz8FP9C+lvspSm5PerMkwu89s+6dMReYnqkR7xWr2pd2l0Mb6LO94/RqaLv+LZuhm
-	 bWyl3ehjXVByGQts1x1K+F4wYZO3GrhFNt9BTA9Qm/uV187QMjGrP3+ujrTXCFDldJM0j
-	 pFDl+acRWO83sgQMZxh6BcNkPsa0Mn3Fr6MEjbE7tpMwAurGVmmXI3BvXhnVSaKoyew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798016453;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=ShDaq4xMkniRiASRx6AIjrSq3fJeQdUr/UeNf/rszsk=;
-	b=AkdbjIUuNAcN+WMsZRQUOtE0Xt8v7w82PwzlAmDuqNDnifjrneiKo2BWI7ksn94NxHR6
-	 vmwzENaRO9QFYoAJXDBmzgNktFOFEY5vW96IfBD8eVWmYb733M0MZoy7n6YGNF6GaU92E
-	 /fGBkBrtSueLP7P7tHwEVtLBBMKCq6sLUv09RJVuT6UFhPjLZzB68srgNIHRq+EkwQ+SC
-	 tGLfP2v+e2s5A0PJ/ySVBTUOStlGoTyMSeDTAtK68axGRqSU1l+y6ZJHsidkNNsmuULsV
-	 vCTpbLvsKPFtn2/EqZuHS6rckjmIr3hg8HjZlwrlEnT5jmo/c4XPjttespZ7e3UUEBw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4008D606A333;
-	Wed, 23 Dec 2026 09:00:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4008D606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.20.42.62])
-	by gateway (Coremail) with SMTP id _____8AxYdHAjStr2IUrAA--.12465S3;
-	Wed, 23 Dec 2026 17:00:48 +0800 (CST)
-Received: from [127.0.0.1] (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJCxtMy8jStra7JAAA--.35378S2;
-	Wed, 23 Dec 2026 17:00:47 +0800 (CST)
-Subject: Re: [PATCH v2] LoongArch: KVM: Reject ONE_REG access to GSTAT and
- GINTC
-To: Tao Cui <cui.tao@linux.dev>, zhaotianrui@loongson.cn,
- chenhuacai@kernel.org
-Cc: kvm@vger.kernel.org, loongarch@lists.linux.dev, kernel@xen0n.name,
- Tao Cui <cuitao@kylinos.cn>, stable@vger.kernel.org
-References: <20261222131947.1014513-1-cui.tao@linux.dev>
- <20261223082126.1083046-1-cui.tao@linux.dev>
-From: Bibo Mao <maobibo@loongson.cn>
-Message-ID: <d65e108c-342a-7f58-de49-48990e1697b3@loongson.cn>
-Date: Wed, 23 Dec 2026 17:01:54 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798016530;
+	b=QFm3e9zYoE4zM20wYUljt+HoloTEpwkhe0TkbOXPoF26QiahqIXklcU3vS6g8yoUHQdw
+	 ws2dSulqQpMERgJF4SY1U/BhuH6hYugWMKPYDMkx4ebutQ+Qd9n8y4pq2mMhHvxeRfZ6H
+	 tIwBlBpoOU6ri99Ec1O7IL0NtZKd+w0XPBPdDeLnHeib0z26mnTFn1KsEYoaxIVyrtj/R
+	 ISjmcMmK9KZsVtkBnuhQjPXYESom6SdzrQzNgfkqoCGk+Ny4vDg5unnvPklHwsW+8k+yb
+	 evPQ5CDCgY/+xnIxdUt7zTRWeZZfTuC9YZ8S3R+Ziixltb/xERBdDHENAndwCrvtyqQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798016530;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UXQANbRAd/klC4ijBOWyE2UVrJzyxgOI+wEXEOwdALY=;
+	b=b0hA22qkYnRamrGQphvityB6I9aAF91Oy4HVb42b57XTJNPt+kzfHLEeUVtSQdBYgstZ
+	 VgwLP+qf0K1UPviFOy8Au433DVXh1vMr4XNbCYBy+31Cc4mrEDS6OwyogARmuzpnOdrzM
+	 ZfcYKJiIcMiMl/dueONPersLgumk+R0bdwFmuknhYwufb7kKUprAoVs+8jMCsVwvoZiVR
+	 2bhnJeEbxzkPKZJ2P+zN33hfjlYxRrqqOOqDOzG2qkhL7+MpIjcHrekQdHzXv13Lj/Mid
+	 TD5PGJeLIjvlf0O9lm5HqvreLXOQ5smXmjCxtahxkS9BPbfJxqHDeHH06u2MYPkQwSg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WJm/J9tN";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36669606A31A;
+	Wed, 23 Dec 2026 09:02:09 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJm/J9tN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798016529;
+	b=E8iSexCQrRrfxfgqLkxnpYvYpy5gLnczyqs3fJ7joTTCQMeSSJ3lBve8xZW2v7vnoG/D
+	 cfBaSRD1AOE+u4fudfTYKGsIs8Rb5EERnE0dwjqe7xN9zc1DxWurCaBrKv+F83Z+XXDyP
+	 Hm511XigTGVe+nOgt9deatewT/7+yzhpuT4MGrh3TneOIjRgVrQABiZOeVsKUHg10XAPD
+	 7VGn4NDXQBGn+WL9/Fh8aCPPIE7azBbQUoKySFVqftEs7QYEIWnAzZuDM5lKqR+JJRPHq
+	 ufyesi3iXV+SFg41M+vYcZOirAhpIM1rwdkMEsWjhdtMUmFFoHgnZWyTrCa5i3iBC6Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798016529;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UXQANbRAd/klC4ijBOWyE2UVrJzyxgOI+wEXEOwdALY=;
+	b=C8C5jbfYvNeWyFmZVJFWbeVe498zsRtndyAJBa1IUm8XtU9tCFOrnCAUea2+0Jm8yZJ3
+	 O5y0UChPhk52+aseyIC2Ms7yu/NEO92rKQCZt8U1+V20WDry9o1v0Mwi5r0JBpqS5dV9T
+	 Q+Sd4YcI1ywfUVBcnwNtuZkhc0AGkEulQ28K2BV4k8IPowqUuQW/KU5e2c+5NBrYoEvuH
+	 63TStTRrfwtHP5MAKy2qjIJ0zyIHwMGFxLaU/4OizSSZW1pwsWjFwlWH0R+Xa/8oHnTyP
+	 zT8tYl1Af5v2zzps9XG3Lu9ZftYs+l92sHW7g5n8IkdedTCZT270+Znh37FLeQvvqKA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 32DA61F000DA;
+	Wed, 23 Dec 2026 09:02:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798016529;
+	bh=UXQANbRAd/klC4ijBOWyE2UVrJzyxgOI+wEXEOwdALY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=WJm/J9tNhdYNw6C6MToYlHyXkWdI2JvktcI5UaeDcRFezvd0cWWdCfaKKEjzgw46f
+	 ecSd/WISl2NzzwjJwATkROtHh/vjki8LEUao/0U5tpaQ6iruznjtpcemP9W84ztVCS
+	 Yq8zWjJRckX7zJVxRYXqfAM/idOX4JPjsLF5uE7T//N0ChLcIEP7hFJ53zy2yf8YKj
+	 AFfaxfFD8K/8VvV8j+rE6CcjDh7ak4oT0sfWcal/jHiPfknWAfiE5Fl3KJpeOm2w1Q
+	 /3mNAmLZ+XfWdQNwud31XWiobcZ1uz0bfAhy+7BNpBOTndnI5w4WMG5k+Z76jNKOs5
+	 2YDLDQ4XEaipg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B8D5956EC3;
+	Wed, 23 Dec 2026 09:02:08 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Wed, 23 Dec 2026 10:01:04 +0100
+Subject: [PATCH v3 1/2] ceph: take a forwarded request off its wait list
+ before resending it
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,108 +83,80 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261223082126.1083046-1-cui.tao@linux.dev>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJCxtMy8jStra7JAAA--.35378S2
-X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj93XoWxWry8GF45Ar1fWr43Cr17Jwc_yoW5Cr1xpr
-	ZrArW3Ar4UKr18J3ZYg3WSgF4rWrW8GFs5ArsxtFWUC3W5Jrs8CFWxKwnrWFy5J3yfJF4I
-	9FsY93s7uF4DAacCm3ZEXasCq-sJn29KB7ZKAUJUUUUr529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUB2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW8Jr0_Cr1UM2kKe7AKxVWUXVWUAwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07
-	AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWU
-	XVWUAwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI4
-	8JMxk0xIA0c2IEe2xFo4CEbIxvr21l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_
-	Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8Gjc
-	xK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0
-	cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8V
-	AvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E
-	14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxU4s2-UUUUU
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-b4-ceph-fix-abort-request-uaf-new-v3-1-72a73b04e011@clyso.com>
+References: <20261223-b4-ceph-fix-abort-request-uaf-new-v3-0-72a73b04e011@clyso.com>
+In-Reply-To: <20261223-b4-ceph-fix-abort-request-uaf-new-v3-0-72a73b04e011@clyso.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>, Sage Weil <sage@newdream.net>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798016526; l=2020;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=zdcux0jAt3OR1Q5JbBZFL00Fx0TJVPgI8OX59ep4CRI=;
+ b=4FmHYVuxczujP6NzPtPok+AivnZlhqC6D0zSEFcJSOIgr0vUjZYNsZnUKc1kFSuoLnH0l18T2
+ lre3ksdXis3Cn7iQhH7cvyS9cx+A/XW8/nPaDjkEKY+TVKHIrpoHAvR
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
+From: Xiubo Li <xiubo.li@clyso.com>
 
+handle_forward() resends a forwarded request with __do_request(), but
+unlike __wake_requests() and kick_requests() it does not take the
+request off r_wait first.  The request can still be parked there when
+the forward is handled:
 
-On 2026/12/23 下午4:21, Tao Cui wrote:
-> From: Tao Cui <cuitao@kylinos.cn>
-> 
-> KVM reuses the guest CSR slots for GSTAT and GINTC to save and
-> restore Root.GSTAT and Root.GINTC during vCPU context switches.
-> 
-> Neither CSR is registered in kvm_init_gcsr_flag(), so their flags
-> default to zero.  Since _kvm_getcsr() and _kvm_setcsr() only reject
-> CSRs marked with INVALID_GCSR, userspace can read and overwrite
-> both slots through KVM_GET_ONE_REG and KVM_SET_ONE_REG.
-> 
-> On the next vCPU load, KVM writes the userspace-supplied values to
-> the corresponding Root CSRs.
-> 
-> For GSTAT, this can leave the hardware GID inconsistent with the
-> VPID assigned by KVM, since __kvm_check_vpid() only updates the
-> GID when assigning a new VPID.  For GINTC, direct writes bypass
-> the masking applied when setting ESTAT, which only updates the
-> virtual interrupt pending bits in GINTC.
-> 
-> Mark both slots with INVALID_GCSR to reject direct userspace
-> access.  KVM's internal accesses to these slots do not consult the
-> flag table, and guest CSR emulation only checks SW_GCSR.
-> 
-> Fixes: 1f4c39b9892e ("LoongArch: KVM: Implement vcpu load and vcpu put operations")
-> Fixes: aac656857e9f ("LoongArch: KVM: Move host CSR_GSTAT save and restore in context switch")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
-> ---
-> 
-> Changes in v2:
-> - Leave the existing comment above kvm_init_gcsr_flag() unchanged
->    to ease stable backports (Bibo Mao).
-> 
-> Tested on a Loongson 3A6000 running next-20261221.
-> 
-> Verified that KVM_GET_ONE_REG and KVM_SET_ONE_REG succeed for
-> GSTAT and GINTC before the fix and fail with EINVAL afterwards.
-> Access to GCFG and CRMD is unchanged.  A KVM guest also booted
-> with identical serial output before and after the fix.
-> 
->   arch/loongarch/kvm/main.c | 14 ++++++++++++++
->   1 file changed, 14 insertions(+)
-> 
-> diff --git a/arch/loongarch/kvm/main.c b/arch/loongarch/kvm/main.c
-> index fb3dc8237499..ab3710a63939 100644
-> --- a/arch/loongarch/kvm/main.c
-> +++ b/arch/loongarch/kvm/main.c
-> @@ -39,6 +39,12 @@ static inline void set_gcsr_hw_flag(int csr)
->   		gcsr_flag[csr] |= HW_GCSR;
->   }
->   
-> +static inline void set_gcsr_invalid_flag(int csr)
-> +{
-> +	if (csr < CSR_MAX_NUMS)
-> +		gcsr_flag[csr] |= INVALID_GCSR;
-> +}
-> +
->   /*
->    * The default value of gcsr_flag[CSR] is 0, and we use this
->    * function to set the flag to 1 (SW_GCSR) or 2 (HW_GCSR) if the
-> @@ -48,6 +54,14 @@ static inline void set_gcsr_hw_flag(int csr)
->    */
->   static void kvm_init_gcsr_flag(void)
->   {
-> +	/*
-> +	 * KVM uses these slots to save and restore Root.GSTAT and
-> +	 * Root.GINTC during vCPU context switches.  Keep them
-> +	 * inaccessible through ONE_REG.
-> +	 */
-> +	set_gcsr_invalid_flag(LOONGARCH_CSR_GSTAT);
-> +	set_gcsr_invalid_flag(LOONGARCH_CSR_GINTC);
-> +
->   	set_gcsr_hw_flag(LOONGARCH_CSR_CRMD);
->   	set_gcsr_hw_flag(LOONGARCH_CSR_PRMD);
->   	set_gcsr_hw_flag(LOONGARCH_CSR_EUEN);
-> 
-Reviewed-by: Bibo Mao <maobibo@loongson.cn>
+- the forward was queued while the session was being torn down, and
+  the request was kicked and parked waiting for a new MDS map before
+  the forward was handled;
+- the forward is a further one, with a higher sequence, for a request
+  that is already parked.
+
+__do_request() then either parks the request again, adding an r_wait
+that is still linked to a list once more, or sends it with r_wait
+still linked, and the next wake-up of that list sends it again.
+
+Take the request off r_wait first, as the other two callers do.
+
+Tested with fault injection (a test-only module parameter that feeds a
+forward with sequence 1 to a mkdir parked waiting for an MDS map while
+the file system is failed) on a KASAN and DEBUG_LIST kernel with
+CONFIG_BUG_ON_DATA_CORRUPTION, against a vstart cluster with one active
+and two standby MDS daemons:
+
+  base     "list_add double add" and "kernel BUG at lib/list_debug.c:35"
+           in __do_request() called from handle_forward(); the mkdir
+           hangs in D state
+  patched  clean; the mkdir completes once the file system is back
+
+Fixes: 2f2dc053404f ("ceph: MDS client")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+ fs/ceph/mds_client.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
+index 3a208accd422..74f694425a69 100644
+--- a/fs/ceph/mds_client.c
++++ b/fs/ceph/mds_client.c
+@@ -4476,6 +4476,8 @@ static void handle_forward(struct ceph_mds_client *mdsc,
+ 		req->r_num_fwd = fwd_seq;
+ 		req->r_resend_mds = next_mds;
+ 		put_request_session(req);
++		/* it may be parked, waiting for a map or a session */
++		list_del_init(&req->r_wait);
+ 		__do_request(mdsc, req);
+ 	}
+ 	mutex_unlock(&mdsc->mutex);
+
+-- 
+2.53.0
+
 
