@@ -1,76 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798037099;
-	b=DZRHTUOWsZXKR41DJ9AUwBXZO+qcaDUhzFVOqPDpvgo6fu8MDRSJBYIAqa0ZXey2HRes
-	 BFvWfp3Dg+12Fw467sSQ6HXfgwQ56vM3KJuaEWccbzwl1zH12LG2gBTOwko7gJPD2zAmA
-	 IzExy6RXh36VXY7nVJSsxl7Q/nqVx2eiNLtFE0+1KLZ98k3sX9LiuyrcjUCZ6j3fhu7jy
-	 nZD+wIR8iKkHaA5Lcw4njLOhKumGKdQz4vqv+6TqvEvO7uO5qFFlnhtbxVSxxNSza+USn
-	 vzl2WyWAp94QOq8Vcvro71Ji9O2PKPALLDmtEpO+kbpwG9I9Tc9A4ehWFTxjTjwPBug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798037099;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=dqWjDuBjMYL07uQDREZRoCspop389TRSqQst/NYm8no=;
-	b=x1oZLP3LsEVFk+ycQ424oRKiYW+EGwze6MyirmAPqM9GwdoGXCTaULdGZn8JBXT1R4y3
-	 3y/GOugEZELNHGFxS+RPP7XCi4LqV0n4UdKvKlDBEWYYt6JeNyDUXU2LXSGY6jGq0tDpa
-	 2UXEGGC5ge2RNTcCOhlkpu/zYRe6L7o8LH0Z10I3gImv5dpdA1Rtmui4+EKuTpTk0Nl4u
-	 mEmR7urm0YuINRLwjKM1bBb6IQKbCQBbAl3XPUYUrK/UU+S7z/ihaStb5+YCsMHmmYPrM
-	 IBc4XxDTW6TyL3Nlo1RcGGcbYhBAdEo7TEhIVwKEOXk2HWGF+jzoAtUU964Zw/nVv7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ti8sSK4g;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.137
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798037176;
+	b=V9CY3CDgKDKMfactdK6BXCuOOig4OxldJ5nj59EYfzw7NxOeOGZ4vVJT01FCnLbmd53C
+	 llPixScEbhlh+F8T9AZtVVOgLCkoFjnwLiKlRaQT8fA46cdl379zSDJfUAAo/70mZC8kc
+	 S5bNyIIlhUB1KGBb/Cb2YDRt/xhwH5MnY3Ci2Qb6ZjsdaF7gy+2Gf6zdH0lz+7nCVOrh8
+	 01TeelizNDsdMVZlmQ1uaioaFvzuYHitW6FswR8Qv5g70dW49OFHacn2T02slAshBYHcw
+	 MHxj/QLTy1eDGlfQjwxI24ZicaqRqe6ybSP07w4uKWixt61kcYPNk+xGed0j8/wUWpA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798037176;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=r7eWqVV7mF+Q5zmWG7ff8w6yUQhJKKt/x7r7qEDShRU=;
+	b=m4egmTTJmtrd6xQY93ymuPggpLs5Zo8PBrGDvbA6qeEDBFWQ4FMWfcmmrbV/KyshHomt
+	 UNOeOhezt7+OFVmOiv29z6rjMqRr0ethJyxC+sEgOZi7S91Lx5qBSHHQ4nOmxaStMGyeR
+	 kqZ9i/yoxaodoP669UXsN0DHN8+B61RhexnYEKq30ODSr8UXDAUn0lhAUl+rJz3PDC3Sb
+	 1PFKoKCUeTUC1DE/3qBRrat4sUVO3hob5zeMkEuWzh2VvRT5fUZrz/elrI0qoxsKbijW1
+	 tSpxh8a8dfUzOwVPJXUEvfGBT0en3jNF5XrLYrAWwIAu4zp4IBsiCJ95c9dktbkm0gQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N7jOF85B;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.137
+Received: from mail-yx2-f9.google.com (mail-yx2-f9.google.com [74.125.224.137])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A44606A31A;
-	Wed, 23 Dec 2026 14:44:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63A44606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A31E1606A334
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 14:46:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A31E1606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ti8sSK4g
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N7jOF85B
+Received: by mail-yx2-f9.google.com with SMTP id 00721157ae682-8b90dbff7e5so5237237b3.0
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 06:46:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798037175; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NzZy3TnoWTLhW9XUbd9PXsR3dVhW2lF57XOiEOizLbObutEzHH2Lcv2OoIkG44CrPX
+         1ynmO54suMAww4EWHCyN0sukd7tjDX5VfJKlXRs6P6ogtcnJiSdq+daoNR1R5/b+OKge
+         S1NcLptWeEvOf3PLyOClFbyB09UIZTsmDyovPrtd/z2ARyecWHhkXjWLsoqblnt5l6tX
+         6w38sp8g2tTzbmsHOkzHnAd67WQSOyqVu8nNLd7AiNi9Dp/eRyLiksJF8ukW5MbmEc1b
+         L9dpS4CGDiaTjBD2KLHZs0hurFLvrFrPrYhaAaYCoqujBeqdbc8DWReVm9oFAJxsqAKw
+         gnWQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=r7eWqVV7mF+Q5zmWG7ff8w6yUQhJKKt/x7r7qEDShRU=;
+        fh=fQz3A3aEOX7HjHqanMN6hqUQg9LJWLX0Je3TFWirn/4=;
+        b=GXWvtc7unE5DVyjRWtlSW3wu6TwBCHGbKhKPSaXEiSfxoEcHVkrzGrhaFuvXK6BFck
+         uJL8bu2skXlOJkU3Lo663MiPl24P9F42IX+mseJjLLk3yeNbwHYlANWZLEhR9kbOl1VP
+         7BigJHNQK/f6zxynJ9uKf+tsgkuBKxrD8OthHlWqFme+DJpZRw/ET7aWIHmMzwuMcm4z
+         VC5Gj37JnBJGiv7PwlRBFHn7+MdKiPswCBrBtRzhZQymA7aBWKn9ZZXilux9clQIm8iH
+         uRvtHnKRT4SLsobzH89AgKp3asjVDmZaBjX9JZvw/cJ4GrzICWfnhYddKO9rXgkZLXKF
+         zOag==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798037098; x=1829573098;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=dqWjDuBjMYL07uQDREZRoCspop389TRSqQst/NYm8no=;
-  b=Ti8sSK4gcXlr5rNDSO5rRG5T4RcDlwIHcD9uhLCVPUVSkKtYWLb8unrG
-   a75yDbmWRa9p5K3QxRuazLg4vRE5m1aRICmz/OpvjagPihEjvvRBHtLED
-   V4TzJe246sJuuCoG9tJqdYSER2+w2zcgFOV3fRcg+c2jTTBON+d+Mt55U
-   TzbI1T3fhM/kPOuH1jiBOuQJ/6PwEG2Pi/x1pRZAxKEZOe0H2YdwgKls8
-   qe4PEb4GZD8LsizTSbZFrNuv2h79ju185naCkaBR6WaNLhQPcU7sgKLZZ
-   +oMtMsSvkmt7oEcAzrei9acBX80LQW7NEj4EUHgYfCCcnmm9lXtEoMLlT
-   A==;
-X-CSE-ConnectionGUID: MrlXFqZBRyO/ce2cxUEwXA==
-X-CSE-MsgGUID: sCbKyhSESQmIHp4sWNSGfQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7115548"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7115548"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:44:57 -0800
-X-CSE-ConnectionGUID: +uA5BKOnTU6iBYizsFPtXw==
-X-CSE-MsgGUID: 2/2LnutiR1+ypS4SnTzSTg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19322858"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.194])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:44:53 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Wed, 23 Dec 2026 16:44:49 +0200 (EET)
-To: Gaobin Huang <huanggaobin23@semi.ac.cn>
-cc: bhelgaas@google.com, linux-pci@vger.kernel.org, tj@kernel.org, 
-    Lukas Wunner <lukas@wunner.de>, LKML <linux-kernel@vger.kernel.org>, 
-    stable@vger.kernel.org
-Subject: Re: [PATCH] PCI/sysfs: Hold device reference across device_remove_file_self()
- in remove_store()
-In-Reply-To: <20261221102306.85428-1-huanggaobin23@semi.ac.cn>
-Message-ID: <fc4134d6-df6a-ec26-b2a2-4c6f5f49e3b9@linux.intel.com>
-References: <20261221102306.85428-1-huanggaobin23@semi.ac.cn>
+        d=gmail.com; s=20260707; t=1798037175; x=1798641975; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=r7eWqVV7mF+Q5zmWG7ff8w6yUQhJKKt/x7r7qEDShRU=;
+        b=N7jOF85BdM6kgzoGcYYy+TRSqU23WEp26Yv12ico8yVyevDQACb4ogL7g9b5X/b+U4
+         qH7g192JfVNtmYgqFx4DzriKMAeBJoiniL/PmJ8MqZuXhYO+VdY/JUOZhrEQwckpsl9e
+         Y9+j/hWwEWyZ76+avtD+JmVWjPoCASOkWPpUOc11YZopHL2pl8OYButWa8xGG68DHEtK
+         GeP36QHGBEITJ/zOEDBLUn6+RBXL/DKRIzO47WLHjc6hP/S6n067l1ILg32YhGdDEDoR
+         9a4QNtKLEsGy4zWFEAQdtboWqEj5Xx5pR/qq1bQ9OAzgwSBV6g/dkCbu2NemhbEmf1od
+         yKNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798037175; x=1798641975;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r7eWqVV7mF+Q5zmWG7ff8w6yUQhJKKt/x7r7qEDShRU=;
+        b=PbR6iiZBMmgzqQ/lQ9xqxl52uz/RdDl3H+L0lsh1NkDaIfHJk4PGB3mujEi7gspFhB
+         DHMvOO5Puh5BZVbysrh2jHJXRZrSmGX1Rwxh/NX36LFwvFH4MOxi4KI2zmnuohInJKKV
+         NDkkV9twNu/6HKKXWtOoDZgvnioNwa+oB3CTHcJ7QW32MTShG2uPEwLBijgjvNSVFRXv
+         12bL/G0A0I2bDv63o4Wd1Gz2SqcKFx1waCaTuiYOdQ1y3ctaP8XY8vW0yTCWfhhQums0
+         MR4JbLceWIwLI3T16LqsHhzEr/aHRXia+jOz0Wa+XgUt9l0ay5CUTFaTIah8ZOxGsXsk
+         noiw==
+X-Forwarded-Encrypted: i=1; AL+hErGAaW+Sbx9XTCDXRLJ+aJqvThEoGWL49zIBfX/O20sDo8A3HGXRtcQIsusm3rGPQ9NrVutfmHY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtbCHocdGgACfsoKyGV/ep4LweUjv9QqshdC8tVWQZXHLOGRG4
+	wYyPiHVwoyW72kXv6NlNX5iWmdBmiSS1yYeg+S5kYWsOZUUPOXMpLvTeyfU0eZX1GOa9rJtGhR0
+	O4SphO1BfwsSPv7A/bbjGZIuyaDfcKro=
+X-Gm-Gg: AZFdTZeDCN0NslvxqXb9wiHap0VA2jZ9WZiztsqEokYWCYQclPppyaOxHuI3b8jODdC
+	beeZ5aQIWx7YD2jCeyfGx5Po8R+hGhLozlXVeJHIE+xWWF+sUind+XCwTj9cFwo6RiV6RTulTiw
+	2Bwyhe9rniZJDDaqiGqpDBhPryMfvYq/NMM/TGKk3JraCy1hb+nivMo6w+zuLx3xzTO6fBPYHOk
+	K2K/WlibIzDImisERU4DhycHTcEn2BxZMR4Ey1WG9464KJOPkanlO0Svg0dAyw5RYCRcoTxYf68
+	3Hjv7kqJp6rf0jjPqVZfPGdQ3Uuws1fXtxKtgazJT/92XbsWt9zBPocHoSwKtOOxRPK+bnyMyPI
+	HjK3WMGKAUbrQ9eLdFLev/TNwyE4EG/nVi51bGuS6foicqfFc5mHxgnH6yKI=
+X-Received: by 2002:a05:690c:dc9:b0:8b7:ec8e:7c49 with SMTP id
+ 00721157ae682-8b9192cbee9mr19162837b3.51.1798037174555; Wed, 23 Dec 2026
+ 06:46:14 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -80,116 +104,587 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+References: <20261219081937.720847-1-l1za0.sec@gmail.com> <ayr5VmdfX23zpobN@kernel.org>
+In-Reply-To: <ayr5VmdfX23zpobN@kernel.org>
+From: Li Zao <l1za0.sec@gmail.com>
+Date: Wed, 23 Dec 2026 22:46:01 +0800
+X-Gm-Features: Aa3M54oEWJT-lauTISb0EEmlnxEvteJvWMPIWI3cQc4Jt4bSEEMtmQkKAKZrr90
+Message-ID: <CAAwbnpfy7H6x0ZSpE6bGr3-fD6KWk+Z5BxiwYSLu4ZmHqzR73A@mail.gmail.com>
+Subject: Re: [PATCH] tpm: nuvoton: balance IRQ disable after a raced interrupt
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: peterhuewe@gmx.de, jgg@ziepe.ca, ae878000@gmail.com, mhun512@gmail.com, 
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 21 Dec 2026, Gaobin Huang wrote:
+On Wed, Dec 23, 2026 at 6:27=E2=80=AFAM Jarkko Sakkinen <jarkko@kernel.org>=
+ wrote:
+>
+> On Sat, Dec 19, 2026 at 04:19:37PM +0800, l1za0.sec@gmail.com wrote:
+> > From: Haocheng Yu <l1za0.sec@gmail.com>
+> >
+> > An interrupt can arrive after the wait expires but before disable_irq()=
+.
+> > The handler also disables the IRQ, leaving its disable depth at two.
+> > After synchronizing with the handler, detect this race and balance the
+> > extra disable so future commands can enable interrupts.
+> >
+> > Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+> > Fixes: 705c4ed06433 ("tpm: tpm_i2c_nuvoton: disable IRQ on wait timeout=
+")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+>
+> I checked this through in detail because your resource manager change
+> was unconsidered.
+>
+> I think this holds but this would help:
+>
+>   Caller                       IRQ                    IRQ depth
+>
+>   enable_irq()                                        0
+>   Wait expires                                        0
+>                                priv->intrs++          0
+>                                disable_irq_nosync()   1
+>   disable_irq()                                       2
+>   enable_irq()                                        1
+>
+> Also, check that I got it right at first. Did not spend enormous
+> amount of time so mistakes are possible.
+>
+> > ---
+> > diff --git a/drivers/char/tpm/tpm_i2c_nuvoton.c b/drivers/char/tpm/tpm_=
+i2c_nuvoton.c
+> > --- a/drivers/char/tpm/tpm_i2c_nuvoton.c
+> > +++ b/drivers/char/tpm/tpm_i2c_nuvoton.c
+> > @@ -184,6 +184,10 @@
+> >                       return 0;
+> >
+> >               disable_irq(priv->irq);
+> > +             if (priv->intrs !=3D cur_intrs) {
+> > +                     enable_irq(priv->irq);
+> > +                     return 0;
+> > +             }
+> >               if (rc < 0)
+> >                       return rc;
+> >       } else {
+> >
+> > base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+> > --
+> > 2.43.0
+>
+>
+> Br, Jarkko
 
-> Commit bc6caf02ccce ("pci: use device_remove_file_self() instead of
-> device_schedule_callback()") replaced device_schedule_callback() with
-> device_remove_file_self() in remove_store():
-> 
-> 	if (val && device_remove_file_self(dev, attr))
-> 		pci_stop_and_remove_bus_device_locked(to_pci_dev(dev));
+Thanks for checking this. I agree with your analysis.
 
-Hi,
+I added a deterministic runtime reproducer and testing notes to verify the =
+fix.
 
-It isn't necessary to quote what can be seen from the diff.
+The test uses a QEMU 10.0.3 TCG x86_64 guest running Linux 7.4.0-rc7,
+based on commit 9e74372f2d5d53703018ea93805f0f3315399193, with two
+vCPUs and 512 MiB of RAM. It calls the actual compiled driver wait function
+and registers the actual driver interrupt handler on a fresh kernel
+IRQ descriptor,
+using a tpm_chip allocated by tpm_chip_alloc(). A small test irq_chip recor=
+ds
+line enable/disable callbacks.
 
-> Unlike device_schedule_callback(), which took an explicit kobject
-> reference before running asynchronously, device_remove_file_self()
-> breaks the kernfs active protection on the remove attribute without
-> holding a reference on @dev.
-> 
-> When remove_store() on a child PCI device races with concurrent
-> removal of an ancestor PCI bridge (e.g., concurrent writes to a parent
-> bridge's and child endpoint's sysfs remove attributes, or hot-unplug):
-> 
->   1. The child remove_store() calls device_remove_file_self(),
->      allowing device_del() on the child to proceed without waiting,
->      and then blocks on pci_lock_rescan_remove().
->   2. The ancestor removal holds pci_rescan_remove_lock, recursively
->      runs pci_remove_bus_device() -> pci_destroy_dev() on the child,
->      and drops the last reference via put_device(), freeing the child
->      struct pci_dev synchronously.
->   3. The child remove_store() acquires pci_rescan_remove_lock and
->      passes the freed struct pci_dev to pci_stop_and_remove_bus_device():
-> 
-> 	BUG: KASAN: slab-use-after-free in pci_stop_bus_device+0x1c/0xd0
-> 	Read of size 8 at addr ffff88810530e018
-> 	Call Trace:
-> 	 pci_stop_bus_device+0x1c/0xd0
-> 	 pci_stop_and_remove_bus_device+0x35/0x70
-> 	 pci_stop_and_remove_bus_device_locked+0x1f/0x30
-> 	 remove_store+0xf9/0x110
-> 	Freed by task 117:
-> 	 kfree+0x179/0x530
-> 	 device_release+0x81/0x140
-> 	 put_device+0x24/0x30
-> 	 pci_remove_bus_device+0x1c1/0x1e0
-> 	 pci_remove_bus_device+0x64/0x1e0
-> 	 pci_stop_and_remove_bus_device_locked+0x1f/0x30
-> 	 remove_store+0xf9/0x110
-> 
-> Take a pci_dev reference with pci_dev_get() before calling
-> device_remove_file_self() and release it with pci_dev_put() after
+A kprobe at disable_irq() entry injects one simulated IRQ assertion
+after the wait
+has expired but before the caller changes the disable depth. It
+dispatches through
+generic_handle_irq() only while the test line is enabled. The real
+handler increments
+intrs and calls disable_irq_nosync(); the harness does not directly
+modify intrs or
+IRQ depth. IRQF_NO_AUTOEN preserves the initial depth of one.
 
-Drop both "with pci_dev_xx()". 
+Without the patch, all five fresh boots returned -ETIMEDOUT on the
+first wait despite
+handling the injected IRQ (intrs =3D=3D 1). Each of the three subsequent
+waits also timed
+out. No further enable callback occurred, and intrs remained one,
+consistent with
+depth remaining at two after the race and the next enable_irq() being unabl=
+e to
+unmask the line.
 
-> pci_stop_and_remove_bus_device_locked() returns, keeping the struct
-> pci_dev (and its pci_bus reference) alive until removal finishes.
-> 
-> Also return early in pci_stop_and_remove_bus_device() if
-> PCI_DEV_REMOVED is already set so a racing caller that loses the
-> pci_rescan_remove_lock does not issue spurious config-space accesses
-> in pci_stop_dev() -> pci_pme_active() against an already-removed
-> device.
-> 
-> Fixes: bc6caf02ccce ("pci: use device_remove_file_self() instead of device_schedule_callback()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Gaobin Huang <huanggaobin23@semi.ac.cn>
-> ---
-> Tooling note:
-> Surfaced during automated QEMU/KVM lifecycle testing.  An AI coding
-> assistant helped draft the initial analysis, patch, and changelog;
-> I reviewed all code changes and verified the fix under KASAN+LOCKDEP
-> in KVM.
-> 
->  drivers/pci/pci-sysfs.c | 9 +++++++--
->  drivers/pci/pci.h       | 5 +++++
->  drivers/pci/remove.c    | 2 ++
->  3 files changed, 14 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/pci/pci-sysfs.c b/drivers/pci/pci-sysfs.c
-> index 1f21856aa..a8323be85 100644
-> --- a/drivers/pci/pci-sysfs.c
-> +++ b/drivers/pci/pci-sysfs.c
-> @@ -515,13 +515,18 @@ static struct device_attribute dev_attr_dev_rescan = __ATTR(rescan, 0200, NULL,
->  static ssize_t remove_store(struct device *dev, struct device_attribute *attr,
->  			    const char *buf, size_t count)
->  {
-> +	struct pci_dev *pdev = to_pci_dev(dev);
->  	unsigned long val;
->  
->  	if (kstrtoul(buf, 0, &val) < 0)
->  		return -EINVAL;
->  
-> -	if (val && device_remove_file_self(dev, attr))
-> -		pci_stop_and_remove_bus_device_locked(to_pci_dev(dev));
-> +	if (val) {
-> +		pci_dev_get(pdev);
+With the patch, all ten fresh boots returned success on the first wait
+and on all three
+subsequent waits. The subsequent interrupts were dispatched only when
+the test line
+was enabled. intrs advanced from one to four, and enable/disable callback c=
+ounts
+advanced together from one to four. No WARNING, Oops or panic was observed.
 
-I suggest declaring the variable only here and use __free() so its 
-the variable's lifetime doesn't exceed the validity of the reference.
+The test results are also consistent with your analysis.
 
-> +		if (device_remove_file_self(dev, attr))
-> +			pci_stop_and_remove_bus_device_locked(pdev);
-> +		pci_dev_put(pdev);
-> +	}
->  	return count;
->  }
->  static DEVICE_ATTR_IGNORE_LOCKDEP(remove, 0220, NULL,
+The reproducer consists of init.c, tpm_irq_probe.c, Kbuild, build.sh
+and run-qemu.sh.
+
+Build the kernel with:
+
+CONFIG_TCG_TPM=3Dy
+CONFIG_TCG_TIS_I2C_NUVOTON=3Dy
+CONFIG_I2C=3Dy
+CONFIG_KPROBES=3Dy
+CONFIG_KALLSYMS_ALL=3Dy
+CONFIG_MODULES=3Dy
+CONFIG_DEBUG_FS=3Dy
+
+Then run:
+
+make O=3D<build> bzImage modules
+KERNEL_BUILD=3D<build> ./build.sh
+./run-qemu.sh /path/to/bzImage /tmp/guest.log
+
+The full reproducer:
+
+=3D=3D=3D=3D=3D init.c =3D=3D=3D=3D=3D
+
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <string.h>
+#include <sys/mount.h>
+#include <sys/reboot.h>
+#include <sys/stat.h>
+#include <sys/syscall.h>
+#include <unistd.h>
+
+#ifndef SYS_finit_module
+#define SYS_finit_module 313
+#endif
+
+static void say(const char *format, ...)
+{
+char buffer[1024];
+va_list args;
+int length;
+
+va_start(args, format);
+length =3D vsnprintf(buffer, sizeof(buffer), format, args);
+va_end(args);
+if (length <=3D 0)
+return;
+if ((size_t)length >=3D sizeof(buffer))
+length =3D (int)sizeof(buffer) - 1;
+(void)write(STDOUT_FILENO, buffer, (size_t)length);
+}
+
+static void power_off(void)
+{
+fflush(stdout);
+sync();
+(void)reboot(RB_POWER_OFF);
+for (;;)
+pause();
+}
+
+int main(void)
+{
+int fd;
+int rc;
+int error;
+
+say("TPM_IRQ_RUNNER_BEGIN\n");
+(void)mkdir("/proc", 0755);
+(void)mkdir("/sys", 0755);
+(void)mkdir("/dev", 0755);
+(void)mount("proc", "/proc", "proc", 0, NULL);
+(void)mount("sysfs", "/sys", "sysfs", 0, NULL);
+(void)mount("devtmpfs", "/dev", "devtmpfs", 0, NULL);
+fd =3D open("/tpm_irq_probe.ko", O_RDONLY | O_CLOEXEC);
+if (fd < 0) {
+say("TPM_IRQ_RUNNER_MODULE_OPEN_FAILED errno=3D%d\n", errno);
+power_off();
+}
+errno =3D 0;
+rc =3D (int)syscall(SYS_finit_module, fd, "", 0);
+error =3D errno;
+say("TPM_IRQ_RUNNER_MODULE_LOAD rc=3D%d errno=3D%d\n",
+   rc, rc < 0 ? error : 0);
+close(fd);
+sleep(1);
+say("TPM_IRQ_RUNNER_RESULT=3D%s\n", rc =3D=3D 0 ? "COMPLETED" : "MODULE_FAI=
+LED");
+say("TPM_IRQ_RUNNER_END\n");
+power_off();
+return 0;
+}
+
+=3D=3D=3D=3D=3D tpm_irq_probe.c =3D=3D=3D=3D=3D
+
+#include <linux/module.h>
+#include <linux/kernel.h>
+#include <linux/interrupt.h>
+#include <linux/irq.h>
+#include <linux/irqdesc.h>
+#include <linux/kprobes.h>
+#include <linux/kthread.h>
+#include <linux/platform_device.h>
+#include <linux/tpm.h>
+#include <linux/wait.h>
+#include <linux/delay.h>
+#include <linux/atomic.h>
+
+/*
+ * Restricted runtime harness for the Nuvoton TPM I2C wait/interrupt race.
+ *
+ * The real tpm_chip and a real kernel IRQ descriptor are used.  The IRQ is
+ * backed by a tiny test irq_chip that only records enable/disable, like a
+ * controller input line with no other users.  The actual compiled driver
+ * wait function and interrupt handler are resolved by symbol lookup.
+ *
+ * A kprobe at disable_irq() injects one simulated assertion of the input
+ * line at the timing boundary: the wait has already timed out, but the
+ * failure path has not yet disabled the line.  The injection is dispatched
+ * through generic_handle_irq() to the actual registered handler, only whil=
+e
+ * the test line is enabled.  Recovery attempts likewise assert the line
+ * only when it is enabled; no state variable of the target is modified.
+ */
+
+struct nuvoton_priv {
+int irq;
+unsigned int intrs;
+wait_queue_head_t read_queue;
+};
+
+typedef int (*wait_for_stat_fn)(struct tpm_chip *chip, u8 mask, u8 value,
+u32 timeout, wait_queue_head_t *queue);
+
+/* Exported by drivers/char/tpm/tpm-chip.c; its prototype is in the driver'=
+s
+ * private tpm.h rather than include/linux/tpm.h.
+ */
+extern struct tpm_chip *tpm_chip_alloc(struct device *pdev,
+      const struct tpm_class_ops *ops);
+
+static struct platform_device *probe_pdev;
+static struct tpm_chip *probe_chip;
+static struct nuvoton_priv *probe_priv;
+static wait_for_stat_fn target_wait;
+static irq_handler_t target_handler;
+static int test_irq;
+static atomic_t line_enabled =3D ATOMIC_INIT(0);
+static atomic_t enable_callbacks =3D ATOMIC_INIT(0);
+static atomic_t disable_callbacks =3D ATOMIC_INIT(0);
+static atomic_t injected =3D ATOMIC_INIT(0);
+static atomic_t recovery_dispatches =3D ATOMIC_INIT(0);
+static atomic_t armed =3D ATOMIC_INIT(0);
+static bool inject_kprobe_registered;
+static struct task_struct *recovery_task;
+
+static void test_irq_enable(struct irq_data *data)
+{
+(void)data;
+atomic_inc(&enable_callbacks);
+atomic_set(&line_enabled, 1);
+}
+
+static void test_irq_disable(struct irq_data *data)
+{
+(void)data;
+atomic_inc(&disable_callbacks);
+atomic_set(&line_enabled, 0);
+}
+
+static struct irq_chip test_irq_chip =3D {
+.name =3D "tpm-irq-probe",
+.irq_enable =3D test_irq_enable,
+.irq_disable =3D test_irq_disable,
+};
+
+static const struct tpm_class_ops dummy_ops;
+
+static unsigned long find_symbol(const char *name)
+{
+struct kprobe kp =3D { .symbol_name =3D name };
+unsigned long address;
+int ret;
+
+ret =3D register_kprobe(&kp);
+if (ret < 0) {
+pr_err("TPM_IRQ_HARNESS find=3D%s ret=3D%d\n", name, ret);
+return 0;
+}
+address =3D (unsigned long)kp.addr;
+unregister_kprobe(&kp);
+return address;
+}
+
+/*
+ * Called immediately before the driver's disable_irq() body.  At this
+ * point wait_event_interruptible_timeout() has returned zero, the hardware
+ * line is still enabled and the driver's disable has not incremented the
+ * depth.  Dispatch the real registered handler exactly as an asserted IRQ
+ * would, only if the virtual input line is enabled.
+ */
+static int inject_before_disable(struct kprobe *probe, struct pt_regs *regs=
+)
+{
+(void)probe;
+if (regs->di !=3D (unsigned long)test_irq)
+return 0;
+if (atomic_cmpxchg(&armed, 1, 0) !=3D 1)
+return 0;
+if (atomic_read(&line_enabled)) {
+unsigned long flags;
+
+atomic_inc(&injected);
+local_irq_save(flags);
+generic_handle_irq(test_irq);
+local_irq_restore(flags);
+}
+return 0;
+}
+
+static struct kprobe disable_probe =3D {
+.symbol_name =3D "disable_irq",
+.pre_handler =3D inject_before_disable,
+};
+
+static int recovery_irq_thread(void *arg)
+{
+(void)arg;
+while (!kthread_should_stop()) {
+if (atomic_read(&line_enabled)) {
+unsigned long flags;
+
+atomic_inc(&recovery_dispatches);
+local_irq_save(flags);
+generic_handle_irq(test_irq);
+local_irq_restore(flags);
+break;
+}
+usleep_range(50, 100);
+}
+return 0;
+}
+
+static void log_result(const char *tag, int attempt, int rc)
+{
+pr_info("TPM_IRQ_%s attempt=3D%d rc=3D%d intrs=3D%u line_enabled=3D%d "
+"enable_callbacks=3D%d disable_callbacks=3D%d injected=3D%d "
+"recovery_dispatches=3D%d\n",
+tag, attempt, rc, probe_priv->intrs, atomic_read(&line_enabled),
+atomic_read(&enable_callbacks), atomic_read(&disable_callbacks),
+atomic_read(&injected), atomic_read(&recovery_dispatches));
+}
+
+static int run_probe(void)
+{
+const u32 first_timeout =3D msecs_to_jiffies(10);
+const u32 recovery_timeout =3D msecs_to_jiffies(300);
+int rc;
+int attempt;
+int successes =3D 0;
+int timeouts =3D 0;
+
+probe_pdev =3D platform_device_register_simple("tpm-irq-probe",
+    PLATFORM_DEVID_NONE,
+    NULL, 0);
+if (IS_ERR(probe_pdev))
+return PTR_ERR(probe_pdev);
+probe_chip =3D tpm_chip_alloc(&probe_pdev->dev, &dummy_ops);
+if (IS_ERR(probe_chip)) {
+pr_err("TPM_IRQ_HARNESS tpm_chip_alloc=3D%ld\n",
+      PTR_ERR(probe_chip));
+return PTR_ERR(probe_chip);
+}
+probe_priv =3D kzalloc(sizeof(*probe_priv), GFP_KERNEL);
+if (!probe_priv)
+return -ENOMEM;
+init_waitqueue_head(&probe_priv->read_queue);
+dev_set_drvdata(&probe_chip->dev, probe_priv);
+probe_chip->flags |=3D TPM_CHIP_FLAG_IRQ;
+
+test_irq =3D irq_alloc_descs(-1, 0, 1, NUMA_NO_NODE);
+if (test_irq < 0) {
+pr_err("TPM_IRQ_HARNESS irq_alloc_descs=3D%d\n", test_irq);
+return test_irq;
+}
+probe_priv->irq =3D test_irq;
+irq_set_chip_and_handler_name(test_irq, &test_irq_chip,
+     handle_simple_irq, "tpm-irq-probe");
+rc =3D request_irq(test_irq, target_handler, IRQF_NO_AUTOEN,
+"tpm-irq-probe", probe_chip);
+if (rc) {
+pr_err("TPM_IRQ_HARNESS request_irq=3D%d irq=3D%d\n", rc,
+      test_irq);
+return rc;
+}
+
+pr_info("TPM_IRQ_PROBE_BEGIN irq=3D%d wait=3D%px handler=3D%px "
+"intrs=3D%u line_enabled=3D%d enable_callbacks=3D%d "
+"disable_callbacks=3D%d\n",
+test_irq, target_wait, target_handler, probe_priv->intrs,
+atomic_read(&line_enabled), atomic_read(&enable_callbacks),
+atomic_read(&disable_callbacks));
+/* Fresh descriptors start with disable depth one. IRQF_NO_AUTOEN
+* keeps the driver's normal "disabled by handler" starting state.
+*/
+atomic_set(&armed, 1);
+pr_info("TPM_IRQ_INJECTION_ARMED at_disable_irq irq=3D%d "
+"timeout_jiffies=3D%u\n", test_irq, first_timeout);
+rc =3D target_wait(probe_chip, 0x90, 0x90, first_timeout,
+&probe_priv->read_queue);
+log_result("FIRST_DONE", 0, rc);
+if (rc =3D=3D -ETIMEDOUT)
+timeouts++;
+else if (rc =3D=3D 0)
+successes++;
+
+for (attempt =3D 1; attempt <=3D 3; attempt++) {
+pr_info("TPM_IRQ_RECOVERY_BEGIN attempt=3D%d timeout_ms=3D300 "
+"intrs=3D%u line_enabled=3D%d\n",
+attempt, probe_priv->intrs, atomic_read(&line_enabled));
+recovery_task =3D kthread_run(recovery_irq_thread, NULL,
+   "tpm-irq-recover");
+if (IS_ERR(recovery_task)) {
+pr_err("TPM_IRQ_HARNESS helper=3D%ld\n",
+      PTR_ERR(recovery_task));
+return PTR_ERR(recovery_task);
+}
+rc =3D target_wait(probe_chip, 0x90, 0x90, recovery_timeout,
+&probe_priv->read_queue);
+kthread_stop(recovery_task);
+recovery_task =3D NULL;
+log_result("RECOVERY_DONE", attempt, rc);
+if (rc =3D=3D -ETIMEDOUT)
+timeouts++;
+else if (rc =3D=3D 0)
+successes++;
+}
+
+pr_info("TPM_IRQ_PROBE_END successes=3D%d timeouts=3D%d intrs=3D%u "
+"line_enabled=3D%d enable_callbacks=3D%d disable_callbacks=3D%d "
+"injected=3D%d recovery_dispatches=3D%d\n",
+successes, timeouts, probe_priv->intrs,
+atomic_read(&line_enabled), atomic_read(&enable_callbacks),
+atomic_read(&disable_callbacks), atomic_read(&injected),
+atomic_read(&recovery_dispatches));
+if (timeouts =3D=3D 0 && successes =3D=3D 4 && probe_priv->intrs =3D=3D 4)
+pr_info("TPM_IRQ_PROBE_PATTERN=3DRECOVERED_ALL_COMMANDS\n");
+else if (timeouts =3D=3D 4 && successes =3D=3D 0 && probe_priv->intrs =3D=
+=3D 1)
+pr_info("TPM_IRQ_PROBE_PATTERN=3DSTUCK_AFTER_RACE\n");
+else
+pr_info("TPM_IRQ_PROBE_PATTERN=3DUNEXPECTED\n");
+return 0;
+}
+
+static int __init tpm_irq_probe_init(void)
+{
+unsigned long wait_address;
+unsigned long handler_address;
+int rc;
+
+wait_address =3D find_symbol("i2c_nuvoton_wait_for_stat");
+handler_address =3D find_symbol("i2c_nuvoton_int_handler");
+if (!wait_address || !handler_address) {
+pr_err("TPM_IRQ_HARNESS missing wait=3D%lx handler=3D%lx\n",
+      wait_address, handler_address);
+return -ENOENT;
+}
+target_wait =3D (wait_for_stat_fn)wait_address;
+target_handler =3D (irq_handler_t)handler_address;
+rc =3D register_kprobe(&disable_probe);
+if (rc < 0) {
+pr_err("TPM_IRQ_HARNESS register_kprobe=3D%d\n", rc);
+return rc;
+}
+inject_kprobe_registered =3D true;
+rc =3D run_probe();
+if (rc)
+pr_err("TPM_IRQ_HARNESS run_probe=3D%d\n", rc);
+return rc;
+}
+
+static void __exit tpm_irq_probe_exit(void)
+{
+if (inject_kprobe_registered)
+unregister_kprobe(&disable_probe);
+}
+
+module_init(tpm_irq_probe_init);
+module_exit(tpm_irq_probe_exit);
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("Restricted Nuvoton TPM I2C IRQ wait race runtime harnes=
+s");
+
+=3D=3D=3D=3D=3D Kbuild =3D=3D=3D=3D=3D
+
+obj-m +=3D tpm_irq_probe.o
+
+=3D=3D=3D=3D=3D build.sh =3D=3D=3D=3D=3D
+
+#!/usr/bin/env bash
+set -euo pipefail
+here=3D$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+out=3D"$here/artifacts"
+stage=3D"$out/module-src"
+kernel=3D${KERNEL_BUILD:?set KERNEL_BUILD to the prepared kernel build dire=
+ctory}
+cc=3D${CC:-gcc}
+mkdir -p "$out"
+rm -rf "$stage"
+mkdir -p "$stage"
+"$cc" -static -O2 -Wall -Wextra -Werror -o "$out/init" "$here/init.c"
+file "$out/init"
+sha256sum "$out/init"
+cp "$here/tpm_irq_probe.c" "$here/Kbuild" "$stage/"
+make -C "$kernel" M=3D"$stage" modules
+cp "$stage/tpm_irq_probe.ko" "$out/tpm_irq_probe.ko"
+sha256sum "$out/tpm_irq_probe.ko"
+root=3D"$out/initramfs-root"
+rm -rf "$root"
+mkdir -p "$root"
+cp "$out/init" "$root/init"
+cp "$out/tpm_irq_probe.ko" "$root/tpm_irq_probe.ko"
+chmod 0755 "$root/init"
+chmod 0644 "$root/tpm_irq_probe.ko"
+touch -d @0 "$root" "$root/init" "$root/tpm_irq_probe.ko"
+(
+cd "$root"
+find . -print0 | LC_ALL=3DC sort -z | cpio --null -o --format=3Dnewc --owne=
+r=3D0:0
+) | gzip -n -9 > "$out/initramfs.cpio.gz"
+sha256sum "$out/initramfs.cpio.gz"
+gzip -t "$out/initramfs.cpio.gz"
+rm -rf "$root"
+
+=3D=3D=3D=3D=3D run-qemu.sh =3D=3D=3D=3D=3D
+
+#!/usr/bin/env bash
+# Boot one fresh networkless software guest with the fixed initramfs.
+set -uo pipefail
+here=3D$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+kernel=3D${1:?missing bzImage}
+log=3D${2:?missing output log}
+limit=3D${QEMU_TIMEOUT_SECONDS:-45}
+mkdir -p "$(dirname -- "$log")"
+test -r "$kernel"
+test -r "$here/artifacts/initramfs.cpio.gz"
+set +e
+timeout --foreground --signal=3DTERM --kill-after=3D2s "${limit}s" \
+qemu-system-x86_64 \
+-machine q35 -accel tcg -cpu max -m 512M -smp 2 \
+-kernel "$kernel" -initrd "$here/artifacts/initramfs.cpio.gz" \
+-append "console=3DttyS0 rdinit=3D/init panic=3D1 loglevel=3D7 printk.time=
+=3D1" \
+-display none -serial stdio -monitor none -no-reboot -nic none \
+</dev/null >"$log" 2>&1
+rc=3D$?
+set -e
+printf 'QEMU_EXIT=3D%s\n' "$rc" | tee -a "$log"
+exit "$rc"
 
 
--- 
- i.
-
+Best regards,
+Haocheng, Yihe
