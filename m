@@ -1,103 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798066306;
-	b=x7cae6BumCICiHhGrDLMcddgtI7qp/srPzvL3OBBdaP2LXjZIdtjvyijSHO9SumupQqX
-	 WuC0WWvSSKw477LNfnQpcki5QFIjxKftOzutt6VW35XT6kzk85FMPeGFJKQ7ViD7w7G8h
-	 9CiD6WdLUloziOO3CWk9S4RubJwlYHC5B2r5EJgdwx/SIYYJkwm39SalftXL8SJc67BK8
-	 TRqLfIBnRHrnAthRIa/Cmy1fTCGTPLBrvLRZkbO4rnGnX2PPESpOzwjIBewsk9r1v9Lpw
-	 iNERX2q1AJkijV6t+gPvBXYHqw1OZRj00dGjcdUNhsvtLV8/us7V0hh1Jy612SFHAog==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798066306;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7hRgkJfd6t1Sl+K82X8QTTSqiYDyoqL6gnfQg7Bb6D4=;
-	b=kNLAFDMGbF794JpMxNf2bE2hYziskKyDCzuyWJNkrrhbjJ/b9AmxXkGf8mMgsndJA05B
-	 Sw4tibIxu2EL4CSW8aBZ7x4otlMRjNl8B0HPwzb8SrywLUJus2bYMqcL2DrCEGjawhgG5
-	 M308PLgxr/AvXCD25IA/MJiwTefOf2bTNo/WlBptysyk314POV/q5JL3ynGZn1K44ivjH
-	 PZJ9LpVqYB/sG2pJpacF9uBmAQpINW1uP5s62DMRaqlAXbLBQbCrZ559+zns900WQdB35
-	 6AY4x416b9suP0OLCYr144+rS8ja7vpcRyWDfmoTy3xXzzNINFVdmI0JPpIrH4J9FMA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x+3cIR5t;
-	arc=none smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798066617;
+	b=31NYffU7PJYOmk/LBu9f8E1c/Zo4IqcHXikql1SLxST0tpphPX6cfKnyS36gREoxRWeo
+	 ghDmKr/PCK7QeiJQ/KDEf1Vap13oSTDlfEpXFTwgGry47HROERVw3M2ztYOkVfCsPMQo1
+	 Hx7TryDHT3srGDcNCqNOEZlKYoaG7EjKfV/CMsnqQ2bCxmfVksjs43gbl/zu47oZetHy0
+	 7o0WfPV2N8yAk4WWeTM3WRB9iBO8TpyIHAy7bjQ2UDaocLmpKXe+KD5aHBjxBSLTF+9bn
+	 qjRomifGs/qhr34lW3NfXQwUtEPTwYudAmEK0nzf6cN82+y2c4iwbJG6gv72NEVfj4w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798066617;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=rL6IIsBIq48ogI9cUx9uQ51c3e1flv/tIA/aMwqVhA0=;
+	b=1gnEJ775yTdhEjXt3/GgQ5Ofh33XBgdy6rwXBWfRpVpV4lFXDUaIqGtDPFsM9zuve4V0
+	 AClhtcJ3HrZsDxnudnxa0+zJQz2DjOjSiFIu/9TDZRgI/H9syp2VJHwgyC6y+PpxMbqop
+	 mPGMGFw10M+281i3b3XQo2nwgNbrTU88tKU67G0ZggCWZFY5IFI/UMhbDVQOwhBzmKp6R
+	 9nU2UuTEzZkZ8UfBPHul0FMOTgGG9p+pxSGvE/U2YwdiP38Y1B2KoLLwBZVhfzMnFH8YX
+	 D0wmokKKAmGj6Ug771vu1Kf/71tqfN/jsyu2VVKVi9U1+cSIxwBVGhUYnT98R9Ravog==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ikuyo.dev;
+	spf=pass smtp.mailfrom=ikuyo.dev;
+	dkim=pass header.d=ikuyo.dev header.i=@ikuyo.dev header.a=rsa-sha256 header.s=s1 header.b=ga9BhjYJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D729606A685
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 22:51:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D729606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD344606A31A;
+	Wed, 23 Dec 2026 22:56:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD344606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ikuyo.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikuyo.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x+3cIR5t
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-56070770cafso18253031cf.2
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 14:51:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798066305; x=1798671105; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7hRgkJfd6t1Sl+K82X8QTTSqiYDyoqL6gnfQg7Bb6D4=;
-        b=x+3cIR5tfvG4lWbDJje1NYIEz8RKQ6zBgrfRXdQNUmCSLrTtEWzASGfkarEEurWtV2
-         6v+VrtI2yWUrtaH10xsXwOxSrG1h5V1stqADAreU2s5WJAZS3f1K0OP6HZCmCg9L88VQ
-         YjrpmN5ewgcaZSz9yrOry55DaVdFmmRunzk/ASHsC/d/rJ41y4TEdUFMI1MoWp3YQdDW
-         G1K8ckoFpUfDBQdOkQghdJ5RpAJppNrwJ1zQoVvOSICBMAFR6/50DcVnO260YBDpjjaW
-         UpixAuxcz7XfZXNukR+Zi1s495gtM5k1TeHrI5+xG2Hvpzf49awuk5qZ94Rzu+uhy/WY
-         1iBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798066305; x=1798671105;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7hRgkJfd6t1Sl+K82X8QTTSqiYDyoqL6gnfQg7Bb6D4=;
-        b=2xLptm+16lI1Re3XpnMBwkgbYiQIdulpEH+OWv2TcjPLHkI4PvQPzhe4MSeE3F6Qu1
-         O/6clSOmitemrXy90sqv9Ag1sagSxB46Bou3mAQ0TtPjnMLqCSLVS73hyj9g9EmqdZ/s
-         FNDyVPDmQMN3AFqG6UnEo/DffyW6boznRh1pr2LQZQBaA7hz4qmqm0DKD5lmrNtCuOwX
-         kDi+7o8ouMUal9ai+p2SHte4CoNEuJzDX7t+Rv/PaEkSSPk9EwzhIRaOPSoVJjtivbAh
-         4dBue4bgc6fP5fMT1OxB+5bKzImgQxyzAFH+iev3XHHviRyRq8KE2PlToOwNf1cbqrTd
-         IveA==
-X-Forwarded-Encrypted: i=1; AL+hErG2YTwLgkm5If4tkrpxTj+Lrs3aabQeyfCoYspHWtAXM/SyKINFLTJIo23tR3VRi9+H+buSOwQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEtomO9g513MLUD8oA7kBNX4sjMjXt9Kn+kny/in3/tD8l9LLjv
-	MJjaUTv8gpflN8M6GC7djkhecMq97kNs4dVBOPZq+FqRCGZK8/fYeIZe
-X-Gm-Gg: AZFdTZfC3CzifQMQFnnbntTDSop/erHkKt+0kW7o+qLApjthu7rCtXKxHK4OjFxfiwH
-	1JAxdLY1uo9A0RYgLmawu+v359tgNuntjfC+v6SSgX0Dj4mY2d2MTxQvyl/ewprMQSWIEeeLFFV
-	70Di7Hzx0aNvLGW/HB4dQcIwRCtLbqVbSNsDam/Qc7apthJOTHIhGLPl3fSylsdCc9zeSgCm5Fb
-	nQ5PpIX/oPZWfEcjJEsFDbdTKvu5e6Yv5x4I3GWog4f3P7ZY3UCUm14eAdkB9InwvItn8RY5BeM
-	LEHJkvFlBb5uw2fQdRinHqVu349iFIHVXnKiplSvJqjmvbboMDyBsP+VT5n62vAqr/64XifxRsk
-	lK1nU1BWo16aS9AQd+MUJlcMfL0udwlkmdJq5x+qPGbHY2mAT0OHjHl/rkxWVZjUBtpri6+UVY5
-	+L15Galbn6CUKy2cIcHxYVEAvwiAls/lWFkSVYCIUTCTdTOjrWL4dgt49lUJMwSRLZzdkWnOGrU
-	rVLpDo0oBmZKzWUtjL7gk8VldcveILJx8VETkBJbKgwnclkIwNNhn0PBVfKPz2GqtvfaE706Irx
-	w10nzvj5D6Ajs/KBW5egMKPLfino0lSW2LiriBOLu9euTwIU9m2MKstLi+Cu4fDVaCRv7iWMJT8
-	KnSyDrkoFmvvtjmr80cOYryyWups=
-X-Received: by 2002:a05:622a:1649:b0:560:29f8:d8aa with SMTP id d75a77b69052e-5608f3d439dmr119967481cf.7.1798066305171;
-        Wed, 23 Dec 2026 14:51:45 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606e99ffffsm121565341cf.13.2026.12.23.14.51.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 14:51:44 -0800 (PST)
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: jack@suse.cz,
-	konishi.ryusuke@gmail.com,
-	brauner@kernel.org,
-	viro@zeniv.linux.org.uk,
-	willy@infradead.org
-Cc: linux-nilfs@vger.kernel.org,
-	linux-ext4@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Nikolai Dokutovich <ndokutovich@gmail.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=ikuyo.dev header.i=@ikuyo.dev header.a=rsa-sha256 header.s=s1 header.b=ga9BhjYJ
+ARC-Seal: i=1; a=rsa-sha256; t=1798066600; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=ECmbWYJWwxpl+wtljZl1L3mIb+1rISdbiHoWdgfCmuyDclGMXDkeDX6XLSXXhuGR9RcHr40aUFRTWJdfeKQQNYwNGU6JNAtkBpdzJmyHNB17YDxwscU91dXCLLV0NENT6UQMUc7Ldt1goF2M0rSkJHQ67kvQHrJCiX6x5soyPrg=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798066600; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=rL6IIsBIq48ogI9cUx9uQ51c3e1flv/tIA/aMwqVhA0=; 
+	b=coslFh5DfKHYKWPQ35W43wnuX01Qzp45i5Y+VV7ZgsefpmY0RZDTLrXIRLZWm2cxVuQ8K4ddMpyvtg3Is///GKnwAVQqQaJreOArwUxdNEMUGA5f0UFssmYZ3Nw+2pIMEthGTUAtTLwQer9XqYZa9PQEHVKKqDMNE4jQRGmoMzE=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=ikuyo.dev;
+	spf=pass  smtp.mailfrom=eritque-arcus@ikuyo.dev;
+	dmarc=pass header.from=<eritque-arcus@ikuyo.dev>
+DKIM-Signature: a=rsa-sha256; b=ga9BhjYJkE8BJTyJl4V+x0QHQafgzHkwlExA3GfoQXNoaxBocL0qYcsvzzjhP3bbbuTBwPy5k7YJAYanPIK9pW1mGuF9+z/OfxO20hI2BNe3mr0slNmCFgmrsJ9yB2vZ6a+sR6VrK83fI3FiZA0QFy1Avnr4SyzKQ7fQfuGGVhmaPhlrzvuqXdr3F0btktRJDaphtWt5kbvoiU+03OCgXs6QMGfJKgHFIo1P/NesrC3pSZLWN7VLKoOK28N0A9T7alSB28dm3iGUXhMOEIT2oSh82NLa0nwY471JwNZz7SBNuLg1JTszViO8r4KAcuzxZycnnDpDtcJydUYbj1Qqpw==; c=relaxed/relaxed; s=s1; d=ikuyo.dev; v=1; bh=rL6IIsBIq48ogI9cUx9uQ51c3e1flv/tIA/aMwqVhA0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798066598522650.6782502589618;
+	Wed, 23 Dec 2026 14:56:38 -0800 (PST)
+From: Cygnus Qiu <eritque-arcus@ikuyo.dev>
+To: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	andrea.mayer@uniroma2.it
+Cc: willemb@google.com,
+	horms@kernel.org,
+	david.lebrun@uclouvain.be,
+	carges@cloudflare.com,
+	netdev@vger.kernel.org,
+	Cygnus Qiu <eritque-arcus@ikuyo.dev>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 08/10] minix: fix 32-bit directory page offset arithmetic
-Date: Thu, 24 Dec 2026 01:51:19 +0300
-Message-ID: <20261223225121.304-9-ndokutovich@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223225121.304-1-ndokutovich@gmail.com>
-References: <20261223225121.304-1-ndokutovich@gmail.com>
+Subject: [PATCH net] net: lwtunnel: bound the headroom on input
+Date: Wed, 23 Dec 2026 17:56:13 -0500
+Message-ID: <20261223225613.1998114-1-eritque-arcus@ikuyo.dev>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,147 +76,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-minix_readdir() stores ctx->pos in unsigned long, so on 32-bit kernels
-positions above 4 GiB are truncated; aligning a position near ULONG_MAX
-up to the directory chunk size can also wrap to zero and restart the
-directory.  Use loff_t for pos and derive the page index and offset from
-the full 64-bit position.  Reject directory inodes whose i_size is not a
-multiple of s_dirsize in the V1 and V2/V3 iget paths, and skip pages
-with fewer than s_dirsize bytes remaining in minix_readdir(),
-minix_find_entry() and minix_empty_dir(), and release the kmap with the
-original mapped kaddr on the dir_emit stop path.
+lwtunnel_input() can run many times on one packet: SRv6 behaviors strip
+headers and pass the packet to dst_input(), and its route can lead to
+the next behavior. Nothing bounds how much they strip in total, but the
+skb header offsets are 16 bits wide. The recursion limit does not bound
+it either: one pass can strip 24 KiB.
 
-Check the 32-bit on-disk size with IS_ALIGNED() so 32-bit builds do
-not emit a 64-bit division helper for the variable record size.
+When an offset wraps, later code computes a negative header offset or
+length, uses it as u32 and moves skb->data out of the buffer, where the
+kernel reads or writes. An unprivileged user can trigger this in a user
+and network namespace, and a remote host can on some SRv6 routers.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+Commit b10c986f1769 ("net: prevent receive header offset overflow during
+decapsulation") added a limit to the receive path, which these packets
+do not pass again. Apply the same limit and drop reason on entry to
+lwtunnel_input(). Since commit 3744b0964d52 ("ipv6: Implement limits on
+extension header parsing") one pass of a built-in behavior strips less
+than 25 KiB, so its offsets stay below 64 KiB; trees without that commit
+need it too. The check belongs here and not in one behavior: several of
+them strip headers, and the packet decides how many passes it takes.
+
+Found with afb-afl, an LLM-driven kernel audit/repro pipeline; the fix
+and this changelog were drafted with LLM assistance. Tested in QEMU on
+7.4.0-gc4a6ad67fcaf, 6.18.71-rc1, 6.12.124-rc1, 6.6.166, and 6.1.196
+plus the extension header limit: the packets that panic unmodified KASAN
+builds are dropped in 3 of 3 runs each. Mainline without KASAN drops
+them too. Normal nested packets are delivered. On mainline the srv6
+selftests give the same result with and without the patch: all pass (8
+flavors checks and csum_complete skipped), except 24 of 66 checks of
+srv6_encap_lookup_l3vpn. lwt_dst_cache_ref_loop passes without a
+kmemleak report. A reproducer is available on request.
+
+Fixes: 140f04c33bbc ("ipv6: sr: implement several seg6local actions")
+Cc: stable@vger.kernel.org # see patch description for 6.1.y
+Signed-off-by: Cygnus Qiu <eritque-arcus@ikuyo.dev>
 ---
- fs/minix/dir.c   | 32 +++++++++++++++++++++++++-------
- fs/minix/inode.c | 12 ++++++++++++
- 2 files changed, 37 insertions(+), 7 deletions(-)
+ net/core/lwtunnel.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/fs/minix/dir.c b/fs/minix/dir.c
-index 2ca16f849d5a..ba0dd17ea8e7 100644
---- a/fs/minix/dir.c
-+++ b/fs/minix/dir.c
-@@ -87,7 +87,7 @@ static int minix_readdir(struct file *file, struct dir_context *ctx)
- 	struct minix_sb_info *sbi = minix_sb(sb);
- 	unsigned chunk_size = sbi->s_dirsize;
- 	unsigned long npages = dir_pages(inode);
--	unsigned long pos = ctx->pos;
-+	loff_t pos = ctx->pos;
- 	unsigned offset;
- 	unsigned long n;
+diff --git a/net/core/lwtunnel.c b/net/core/lwtunnel.c
+index f2f4d1ace0e9..7936167282dc 100644
+--- a/net/core/lwtunnel.c
++++ b/net/core/lwtunnel.c
+@@ -445,6 +445,11 @@ int lwtunnel_input(struct sk_buff *skb)
+ 		goto drop;
+ 	}
  
-@@ -95,18 +95,24 @@ static int minix_readdir(struct file *file, struct dir_context *ctx)
- 	if (pos >= inode->i_size)
- 		return 0;
- 
--	offset = pos & ~PAGE_MASK;
--	n = pos >> PAGE_SHIFT;
-+	offset = (unsigned int)(pos & ~PAGE_MASK);
-+	n = (unsigned long)(pos >> PAGE_SHIFT);
- 
- 	for ( ; n < npages; n++, offset = 0) {
- 		char *p, *kaddr, *limit;
- 		struct folio *folio;
-+		unsigned int last_byte;
- 
- 		kaddr = dir_get_folio(inode, n, &folio);
- 		if (IS_ERR(kaddr))
- 			continue;
-+		last_byte = minix_last_byte(inode, n);
-+		if (last_byte < chunk_size) {
-+			folio_release_kmap(folio, kaddr);
-+			continue;
-+		}
- 		p = kaddr+offset;
--		limit = kaddr + minix_last_byte(inode, n) - chunk_size;
-+		limit = kaddr + last_byte - chunk_size;
- 		for ( ; p <= limit; p = minix_next_entry(p, sbi)) {
- 			const char *name;
- 			__u32 inumber;
-@@ -123,7 +129,7 @@ static int minix_readdir(struct file *file, struct dir_context *ctx)
- 				unsigned l = strnlen(name, sbi->s_namelen);
- 				if (!dir_emit(ctx, name, l,
- 					      inumber, DT_UNKNOWN)) {
--					folio_release_kmap(folio, p);
-+					folio_release_kmap(folio, kaddr);
- 					return 0;
- 				}
- 			}
-@@ -167,12 +173,18 @@ minix_dirent *minix_find_entry(struct dentry *dentry, struct folio **foliop)
- 
- 	for (n = 0; n < npages; n++) {
- 		char *kaddr, *limit;
-+		unsigned int last_byte;
- 
- 		kaddr = dir_get_folio(dir, n, foliop);
- 		if (IS_ERR(kaddr))
- 			continue;
- 
--		limit = kaddr + minix_last_byte(dir, n) - sbi->s_dirsize;
-+		last_byte = minix_last_byte(dir, n);
-+		if (last_byte < sbi->s_dirsize) {
-+			folio_release_kmap(*foliop, kaddr);
-+			continue;
-+		}
-+		limit = kaddr + last_byte - sbi->s_dirsize;
- 		for (p = kaddr; p <= limit; p = minix_next_entry(p, sbi)) {
- 			if (sbi->s_version == MINIX_V3) {
- 				minix3_dirent *de3 = (minix3_dirent *)p;
-@@ -364,12 +376,18 @@ int minix_empty_dir(struct inode * inode)
- 
- 	for (i = 0; i < npages; i++) {
- 		char *p, *limit;
-+		unsigned int last_byte;
- 
- 		kaddr = dir_get_folio(inode, i, &folio);
- 		if (IS_ERR(kaddr))
- 			continue;
- 
--		limit = kaddr + minix_last_byte(inode, i) - sbi->s_dirsize;
-+		last_byte = minix_last_byte(inode, i);
-+		if (last_byte < sbi->s_dirsize) {
-+			folio_release_kmap(folio, kaddr);
-+			continue;
-+		}
-+		limit = kaddr + last_byte - sbi->s_dirsize;
- 		for (p = kaddr; p <= limit; p = minix_next_entry(p, sbi)) {
- 			if (sbi->s_version == MINIX_V3) {
- 				minix3_dirent *de3 = (minix3_dirent *)p;
-diff --git a/fs/minix/inode.c b/fs/minix/inode.c
-index 9fb938ec5868..c939102abb22 100644
---- a/fs/minix/inode.c
-+++ b/fs/minix/inode.c
-@@ -559,6 +559,12 @@ static struct inode *V1_minix_iget(struct inode *inode)
- 	i_gid_write(inode, raw_inode->i_gid);
- 	set_nlink(inode, raw_inode->i_nlinks);
- 	inode->i_size = raw_inode->i_size;
-+	if (S_ISDIR(inode->i_mode) &&
-+	    !IS_ALIGNED((u32)inode->i_size, minix_sb(inode->i_sb)->s_dirsize)) {
-+		brelse(bh);
-+		iget_failed(inode);
-+		return ERR_PTR(-EIO);
++	if (unlikely(skb_headroom(skb) > SKB_MAX_RX_HEADROOM)) {
++		kfree_skb_reason(skb, SKB_DROP_REASON_SKB_RX_HEADROOM);
++		return -EINVAL;
 +	}
- 	inode_set_mtime_to_ts(inode,
- 			      inode_set_atime_to_ts(inode, inode_set_ctime(inode, raw_inode->i_time, 0)));
- 	inode->i_blocks = 0;
-@@ -597,6 +603,12 @@ static struct inode *V2_minix_iget(struct inode *inode)
- 	i_gid_write(inode, raw_inode->i_gid);
- 	set_nlink(inode, raw_inode->i_nlinks);
- 	inode->i_size = raw_inode->i_size;
-+	if (S_ISDIR(inode->i_mode) &&
-+	    !IS_ALIGNED((u32)inode->i_size, minix_sb(inode->i_sb)->s_dirsize)) {
-+		brelse(bh);
-+		iget_failed(inode);
-+		return ERR_PTR(-EIO);
-+	}
- 	inode_set_mtime(inode, raw_inode->i_mtime, 0);
- 	inode_set_atime(inode, raw_inode->i_atime, 0);
- 	inode_set_ctime(inode, raw_inode->i_ctime, 0);
++
+ 	dst = skb_dst(skb);
+ 	if (!dst) {
+ 		ret = -EINVAL;
 -- 
-2.43.0
+2.56.1
 
