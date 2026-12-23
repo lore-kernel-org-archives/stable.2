@@ -1,71 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=89.107.70.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798056767;
-	b=dBqHXLgsrwlY6xs20KhM0ucpCMyup3KlmVvO5z7cdn7wNdEhHQQi4aLHbvm2iXriiIjP
-	 bhfnFJRRWP4SyZP6gA+rc76Dt4eu1J/xBvMInnU9rD/c1rLYcOr8KeugD+yoonk9r2lza
-	 /GoRJMek+BsZA8NAn+ejL3DDQDJma7ZtfNbeP2atJaOUelEGOgpxL+z9Jq2B3BGsL+Uda
-	 Wrgql8p2s0AnKjzp2nLEIuvgm/2WKkhqwBfFITnIF7NUVpLd4FLLJO6GM3IWAm+e0X9uz
-	 2dAFpN6OijMsBIhHRQ4aBe6Dg6He2QatyOZcXL5SmTeW987EAfMXeu+vN51jCl8SstQ==
+	t=1798056889;
+	b=Uw4NeQuzUNvCafOMH64tAQPK80SHgmYtXbc6bm5wazIl75Fr5Qa//fVUvk3hRUJNpqSk
+	 SFYl0tCo33FoMq3faLcG8RFp206cdnt3lZMyMv+jOX+tkQ/mxBpb+VRJkIwNioW1erBBX
+	 0jZKbkO8s8qrjXoduUU4506M2IlWgRzEmtDw1B3B3+o/2z2KPQFpMSphRS/6W5hGu5Y31
+	 TO1T8j0v8SRYto5hepoSLY3OjQsgwpISs5w1O1wsE2JOpYR2aKqrTj9s64LZpJLkCv4GJ
+	 4aNwrPDa7OrjSo9sAcSZKRM9MHAPEDH8aADR0u58wPyWCne4hh8cQ/49sRVR7lXzAdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798056767;
-	h=DMARC-Filter:Received:X-Spam-Status:X-Spam-Tests:Received:
-	 Received-SPF:Message-ID:Date:Content-Language:To:Cc:From:Subject:
-	 Content-Type:Content-Transfer-Encoding:X-PPP-Message-ID:X-PPP-Vhost:
-	 X-Virus-Scanned:X-Virus-Status;
-	bh=Ei2tcTyCQRasD/tWdM92ALpz79YLqh9rSyz8BN5YaKA=;
-	b=CUy9EnuTkvO66ozEVS1eKM/9MSuFF/jb+N/QdwC1+mCJ7O9DTbFlw82kytFkLtBvT0vD
-	 x139g6Y3WB5VQChM35FzyxvxPwK9Un368UWFTmasiIFnTNhNs4nt42QTpSHLsqJMKZICh
-	 JBPWU/o7CClWCv+52lRk8zC+DfS1igC/w2j5H+6ia2Cbl0NHeOs/yqdg3PSv1CInAiBZW
-	 t3MO0am6OfOjuYIAkJ7jhDLWDKTxXAGOC4TONDQIt4HgYoia3GUeCyYqYtR3m9aA91OrI
-	 pq4FBeYKwm3WD/1X7K3pIbB5y+tjXbATCAwLdDPcPgQ83J0gbzascLMk03E6hKW5i9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798056889;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=mUR7V2PQtgVpUFe4m/EnLoWJ0MXD1Ln54TzKjNOYvxo=;
+	b=PXHif/TzR99WK4tTJ7wSQtWCfmvuWxAcfdn1v5ytZf5j7ggW8lb9wxnixoCOx06T7S9Q
+	 UA23MdVxaHufUA+q4SrMr6pA4TOF/QbJDBn3bOZgZfRfIjtfkuNlWI985clYqoEyFKw0e
+	 CoK/SHSGHUNGefosCkKKecjSpJIsXfoBxS96EFZoV0CAZZXfGnwWPwVxAhQSKyTNwRrEi
+	 b6hqzkeS9ZQWDZ7pnB1FZfKDhWlMin/SGFoLB9mqbsKNL+Rtq2nyeLsbBYpFkzt/VZJ8r
+	 A/3jB0dZKHUbiCo7bwo/FjaObbdHXREpDtAYb3HHspktdAsoFN+ZHbtfbskRVPSo8Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=11110b.de;
-	spf=pass smtp.mailfrom=11110b.de;
-	arc=none smtp.remote-ip=89.107.70.14
-Received: from sm-r-005-dus.org-dns.com (sm-r-005-dus.org-dns.com [89.107.70.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=rowland.harvard.edu;
+	spf=fail smtp.mailfrom=g.harvard.edu;
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=I40PiiaX;
+	arc=none smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49856606A334
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 20:12:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49856606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=11110b.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=11110b.de
-Received: from smarthost-dus.org-dns.com (localhost [127.0.0.1])
-	by smarthost-dus.org-dns.com (Postfix) with ESMTP id E3E8BA4A94
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 21:12:39 +0100 (CET)
-X-Spam-Tests: AWL=-0.257,BAYES_50=0.8,DMARC_NONE=0.1,HEXHASH_WORD=1,
-	RCVD_IN_HOSTKARMA_BL=1.5,SPF_HELO_PASS=-0.001
-Received: from ha01s029.org-dns.com (ha01s029.org-dns.com [62.108.32.109])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits))
-	(No client certificate requested)
-	by smarthost-dus.org-dns.com (Postfix) with ESMTPS id 20E5CA4A32;
-	Wed, 23 Dec 2026 21:12:38 +0100 (CET)
-Authentication-Results: ha01s029.org-dns.com;
-        spf=pass (sender IP is 92.206.49.73) smtp.mailfrom=s@11110b.de smtp.helo=[10.0.0.30]
-Received-SPF: pass (ha01s029.org-dns.com: connection is authenticated)
-Message-ID: <b2df3351-244a-4878-bfdc-ae1a1c1add8f@11110b.de>
-Date: Wed, 23 Dec 2026 21:12:13 +0100
-Content-Language: de-DE
-To: stable@vger.kernel.org, rcu@vger.kernel.org,
- linux-rt-users@vger.kernel.org
-Cc: regressions@lists.linux.dev, Joel Fernandes <joelagnelf@nvidia.com>,
- Frederic Weisbecker <frederic@kernel.org>,
- Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
- "Paul E. McKenney" <paulmck@kernel.org>, Boqun Feng <boqun.feng@gmail.com>,
- Sasha Levin <sashal@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-From: =?UTF-8?Q?Sebastian_Drey=C3=9Fig?= <s@11110b.de>
-Subject: [REGRESSION] 6.1.191-rt71: boot hang on uniprocessor PREEMPT_RT after
- "rcu: Fix rcu_read_unlock() deadloop due to IRQ work"
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: 
- <179805675595.660667.12278791423296207217@ha01s029.org-dns.com>
-X-PPP-Vhost: 11110b.de
-X-Virus-Scanned: clamav-milter 1.4.6 at smarthost-dus
-X-Virus-Status: Clean
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A6A8606A334
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 20:14:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A6A8606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=I40PiiaX
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-5608cc01925so24382621cf.0
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 12:14:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rowland.harvard.edu; s=google; t=1798056887; x=1798661687; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mUR7V2PQtgVpUFe4m/EnLoWJ0MXD1Ln54TzKjNOYvxo=;
+        b=I40PiiaXOeSO0JK7nNJgkBUKWquJAEB9xNzONUI+pEJGxlque4BA+d8r2WdlbFaIWx
+         uvdwPHlDCzNemCu17zvyzp3w/Z1tZFv4f3OVaXsghRTDNJPBo7Va5cidhEHpqqVlrN7i
+         KuA9eUUx/VkXXrIGJDSBRM5u//Un4RPEItR/JjK+zr+D4GNWeqpae+j3Q44J7izGfO/P
+         4+a5lWaGf81D8ET0xZ5VIVhjQvabSLkDn68hPQIz44MohFva9PDrhWABSaOb7cj6ZuQY
+         lgwE5LdC1hVajqBQJ/POx0taXjpWpm7p3D6edpda/It/vVgec6NlXoR630jRi35o1Lrh
+         hpzg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798056887; x=1798661687;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mUR7V2PQtgVpUFe4m/EnLoWJ0MXD1Ln54TzKjNOYvxo=;
+        b=OBhTypW9MnpR8u4FmAZPQsIRRqRqSdAq/LFI7bwllGzhCKNYiQ3C14sZqHWJVef2yv
+         TDu6oQcPcnj3+nTssZo4asZBj+DEfQ6pdYbqgBYCvN0jVukAhq1pk0QHodVoEhSqhTud
+         Zw30wMBKJvbf+aXxAcoOPEwhL8j2wVFpDRFi7S1SPRP0tBmZtI0oTT4hY3PfWgszjjlt
+         3BIuIZDB9OQYC9WHgS14EzfWOcA+q+bOEdGIyCCqP4fNCt4W4Z2lc9Mz/YokEPuiBks4
+         7f8g2ipUkQjuVYewTETQzUefjCyspYZpoXJ9jpGMM2wg0WDEA1leexv0ghhSXIggzDJp
+         73cQ==
+X-Forwarded-Encrypted: i=1; AL+hErFyJekm5OSC2LbkwxcxlgUo1w4CzUowQXaEBIiyKruFoem9iHHqc3c+dBfbcLbMXskNUUB2U2Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFsls7pJkrQ4/ocB2UiVgilfEQvBpwACausTRuXIXfycorIYwqS
+	EBNnsFMm3yHJ/kKN8yXo0zyUmxL47T+F0SfzrNOnN9crGS/A0JXdsBHyFtwSHahs1Q==
+X-Gm-Gg: AZFdTZdV/tc4LE1f5JPRfKK7OeEsfUYVfm+As3h2lDCjMer33Cft6QKWppyZu0MHTAJ
+	V72a+ty21i/IpeHTpmkIWeHWWCiGHA7JMfZwU8zfMwIQYexpH9jD2naEKtdIEoFg6sycHqWk168
+	pXVdwUn/CUSSTkqFyfbDdfp32iKvtdVTAshiutFiKNPCukXmKt1BZICtpe1aadpTiA9TdPfYsVM
+	tRXhs44HVGIQaVMshea1t5xZX5VRqVLiN/ifLfGDoPrlhrpzXjlFjym7TIkEDZjDkcjDNBT+4eR
+	dIhExoY/NJ5I9l9820WX8JqkCSP5e7vxGOOCTe+49+MiGSPco7ONfieuIB/rY4b3BKVY/9IPORS
+	cQTVsOTeW0itwLofpkdWc5GmfqGIdDa/+Ms5Uf4YyR+m4y2sFAJW97StiH9nOhMTqcbiZ8EntPy
+	f+A/OXT2zLNndjfVSCH9qkhVBUemXkuvVChnOA17rMfPc2Q0tcW8Wj1/YbxuIYLifp2itDBXNCl
+	xMC/vWELoBfYUy5XSxxG9shZIZMcNSDeMNU2h4gvEtvdWXUz1iDEBaFWQEpAn/0a1fWEI40gDkR
+	Il5AC/xumL4Zf+N+1fiDo4Uku/K+7KjWicmKwt3Zipy1I4PHwHpGvRalYHFZ4fw7Heo4KIC4a/y
+	Nli+lkhX3C0/uI5gh3A==
+X-Received: by 2002:a05:622a:5a07:b0:560:8978:21b1 with SMTP id d75a77b69052e-5608f46fcf9mr121241091cf.58.1798056886845;
+        Wed, 23 Dec 2026 12:14:46 -0800 (PST)
+Received: from rowland.harvard.edu ([2607:fb60:1011:2006:2008:aeb7:73d7:d8ff])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56073e16097sm109421391cf.22.2026.12.23.12.14.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 12:14:46 -0800 (PST)
+Date: Wed, 23 Dec 2026 15:14:43 -0500
+From: Alan Stern <stern@rowland.harvard.edu>
+To: kayano050408@gmail.com
+Cc: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v11 4/6] usb: gadget: gadgetfs: NAK new setups until
+ control-OUT data is read
+Message-ID: <ed46c0c8-8a2d-4943-9b6b-378428a50751@rowland.harvard.edu>
+References: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
+ <20261212-gadgetfs-ep0-v11-4-a3b194680dd5@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,95 +101,78 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212-gadgetfs-ep0-v11-4-a3b194680dd5@gmail.com>
 
-Hi,
+On Sat, Dec 12, 2026 at 11:41:18PM +0900, Jing Lin via B4 Relay wrote:
+> From: Jing Lin <kayano050408@gmail.com>
+> 
+> For a delegated 3-stage control-OUT transfer, gadgetfs_setup() submits
+> the data-stage request immediately and the controller acknowledges the
+> transfer to the host as soon as it completes, before userspace calls
+> ep0_read() to collect the payload.  If another control transfer arrives
+> in the meantime, aborting the earlier state erases the completed
+> transfer before userspace ever receives it, and reuses dev->req and
+> dev->rbuf while ep0_read() may be copying to userspace.
+> 
+> When a new setup packet arrives while a properly completed control-OUT
+> payload has not yet been read by userspace, or while an earlier ep0
+> request is still queued, save the setup packet in dev->pending_setup and
+> return without submitting an ep0 request so the controller NAKs the new
+> transfer.  Once dev->req is idle and any completed control-OUT payload
+> has been copied to userspace, replay dev->pending_setup and stall ep0
+> with usb_ep_set_halt() if it fails while still on that request.
+> 
+> Clear dev->setup_out_pending when a control-OUT transfer is superseded
+> or disconnected so ep0_complete() ignores stale completions, recheck
+> dev->state and dev->setup_generation after queue_ep0_req() re-acquires
+> dev->lock so stale GADGETFS_SETUP events are not queued, and check
+> dev->setup_wLength == 0 for zero-length status acknowledgments in
+> ep0_read().
+> 
+> Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
+> Suggested-by: Alan Stern <stern@rowland.harvard.edu>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jing Lin <kayano050408@gmail.com>
+> ---
 
-Starting with 6.1.191-rt71, our uniprocessor PREEMPT_RT board (Microchip
-SAMA5D4, Cortex-A5, single core) hangs early in every boot. 6.1.190-rt70
-boots fine. The hang is still present in 6.1.195-rt75. 6.1.196 does not
-change kernel/rcu.
+I really can't understand the patch you posted.  It seems to do far too 
+much.
 
-Symptom
--------
-The kernel stops at a random point between about 1.2 s and 2.8 s after
-start (somewhere in the initcalls / early user space). There is no oops, no
-panic and no RCU stall warning; the board is dead until power-cycled.
-With "earlycon keep_bootcon initcall_debug ignore_loglevel" the boot
-console and the ttyS0 console stop at exactly the same moment, so the
-whole CPU seems to stop (we assume in interrupt context), not just the
-printk threads.
+Perhaps you have missed a crucial point: If a request on ep0 has been 
+submitted and is still pending when the host starts a new control 
+transfer by sending a SETUP packet, that request will complete with an 
+error and be sent to the completion handler before the gadget driver's 
+->setup() callback is invoked.  All UDC drivers _should_ behave this way 
+(although I don't know if all of them actually do).
 
-Bisection
----------
-All kernels below are 6.1.y with the matching -rt patch and the same
-config. Within 6.1.190..6.1.191 we bisected by reverting parts of the
-stable range from 6.1.191-rt71:
+Therefore the only time when gadgetfs_setup() has to worry about a 
+pending request is when the unavoidable race occurs.  That is, the 
+response to an earlier control-IN transfer is received from the user and 
+submitted _after_ gadgetfs_setup() is called but _before_ it can acquire 
+the spinlock.  I don't know the best way to handle this race -- maybe 
+try to cancel the pending request, but it may already be too late.  In 
+any case, it doesn't justify the elaborate machinery added by your 
+patch.
 
-   6.1.190-rt70                         boots
-   6.1.191-rt71, 6.1.193-rt73, 6.1.195-rt75     hang
-   6.1.191-rt71, stable range cut back to just before
-     6b552ffd21f9 ("rcu: Fix rcu_read_unlock() deadloop
-     due to IRQ work", upstream b41642c87716) boots
-   ... cut back to just after 6b552ffd21f9        hang
-   6.1.191-rt71 with 6b552ffd21f9 and its follow-up
-     d36d8a7cf0e1 ("rcu: Fix rcu_read_unlock() deadloop
-     due to softirq", upstream d41e37f26b31) reverted        boots
-   6.1.195-rt75 with both reverted          boots; 10 plain
-                                     reboots and 5 full
-                                     system reboots OK,
-                                     the board's
-                                     application runs
+So contrary to what you wrote in the patch description and the comments, 
+you don't have to do anything much for the case where a new SETUP packet 
+arrives while an old ep0 request is still queued.  In general that won't 
+happen, and if it does then you can't do much about it (in fact, that 
+old request may be accepted by the host as the response for the new 
+transfer!).
 
-We reverted the follow-up only because it depends on 6b552ffd21f9. We did
-not test reverting 6b552ffd21f9 on its own (on top of d36d8a7cf0e1).
+This means that about all the patch has to do is:
 
-We also ruled out the backlog NAPI threads that are new in rt71 (hang
-with them disabled).
+	Save the new setup data in dev->pending_setup when it arrives.
 
-The same 6.1.195-rt75 kernel source (different config, CONFIG_SMP=y, four
-cores, i.MX6) runs without problems on another board of ours.
+	When a control-IN transfer completes (or if its submission 
+	fails) and when a control-OUT buffer has been read by the
+	user (or the ep0 request for the OUT data fails), replay the 
+	saved setup data by calling gadgetfs_setup() directly.
 
-What we think happens (unconfirmed)
------------------------------------
-Before the backport, rcu_read_unlock_special() on PREEMPT_RT (without
-CONFIG_RCU_STRICT_GRACE_PERIOD) set up defer_qs_iw with init_irq_work(),
-so the handler ran from the irq_work kthread. The 6.1 backport always uses
-IRQ_WORK_INIT_HARD(), so on RT the handler now runs in hard interrupt
-context. And when it interrupts an RCU read-side critical section
-(rcu_preempt_depth() > 0) it sets defer_qs_iw_pending back to
-DEFER_QS_IDLE, so the work gets queued again. On a single CPU we suspect
-this turns into an endless queue/run cycle in interrupt context. We have
-not confirmed this with a trace: the board has no JTAG, and the hang
-stops all console output.
+That should be a lot simpler than what you have done.
 
-The commit message says "[neeraj: Apply Frederic's suggested fix for
-PREEMPT_RT]". Is the 6.1 backport missing a prerequisite, or does it need
-an RT-specific adjustment for 6.1? We are happy to test patches.
-
-Not tested: a 6.1.191 kernel without PREEMPT_RT on this board, and
-mainline or newer -rt series.
-
-Config (relevant parts)
------------------------
-   ARM, sama5_defconfig based, Cortex-A5 single core
-   # CONFIG_SMP is not set
-   CONFIG_PREEMPT_RT=y
-   CONFIG_PREEMPT_LAZY=y
-   CONFIG_TREE_RCU=y
-   CONFIG_PREEMPT_RCU=y
-   CONFIG_RCU_BOOST=y
-   # CONFIG_RCU_EXPERT is not set
-   # CONFIG_RCU_STRICT_GRACE_PERIOD is not set
-   CONFIG_IRQ_WORK=y
-   CONFIG_HZ_PERIODIC=y
-   CONFIG_HZ=1000
-   CONFIG_CPU_IDLE=y (no SoC cpuidle driver)
-
-Full config available on request.
-
-#regzbot introduced: 6b552ffd21f9
-
-Thanks,
-Sebastian Dreyssig
-
-
+Alan Stern
