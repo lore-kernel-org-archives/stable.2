@@ -1,62 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798019852;
-	b=uVfwYeJA/xJr3ozUGbeYs2zbxTtCSW67YbW9K7VOgBUEnmGp6FzJVu3l+tC2pzsXYIJJ
-	 AEyUXKsTUWGne5f7VYD+hZIRyr66vN1vW73jSJs1kPg+Rh544AHFvreFLvsI1GQO/GXoM
-	 wQyVtK6Uf6Omm6JFsFKfHMK1DWrSAZGwJaDtGJiejqRazUCTCUfe0awNT/Cu3gLpV2GMI
-	 myGBN2U8hYp6INeawSQrnygdRBwnZcG+Lx5DUDn6ShHBA4WWnB2V69d/mkj5LldUhObis
-	 n/amj7wICFuAc5aqeIJat3y0mm4ccxFfk+XPEDJkwt0U4p1hjftzkqQtHLoAFcxoC4Q==
+	t=1798020047;
+	b=n9dTQktuW1ndewgrMYGkcINf4QkBwLjz/rs4XdUo+Y9iZM4JEZzSqz2adrEAj7xsyKcB
+	 oePQWA5SZprRE45Yenv5ZrOWV7y5sIcuu5WrdkzGAM4UoW89kPlPEbLvDbZtSDVlLjIse
+	 qXMAGgTTtj1uuojjxMxypf2XGXelAUyyJjUOyjLTDZva7to7eC/Ne8R/D5Qb+VIVuDDI5
+	 jyzZ5K6VEh3xyjC0le+tx4wnLwOpDUElXv6nT7pvYjLUzTEdRZCOXhmxqZETwOp+g002T
+	 +t1DKXZ60peQCPLoPowvsDaqVqBbfMXl1+AYaUEZNgnCYYQw7Sk3/loCzxHDt0IpTtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798019852;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=Uo0i4pCXovC4mEC/N6CQ8hjryYYQEON5EtI96LIjzcA=;
-	b=lvXCrDicQvXyKw8g3YdTpZnmXv+Z0cjqlPluR4jSvY4q5GJ9tnoXs2fnQzMy4IJ2l4C2
-	 8Ph4sFDSboxeUcChqLrRn62BwMwxCtYLtNIFSHIdM9Ga8l4dZW0SP7rbw0DGWlFkaRH9/
-	 2BsG/4sGOS7BoW8OhZ3DT7szUO1TOYNYdHTWaXUGL8xUYcDRBv56tZDCPrO9686+UWmSc
-	 0PwIxNA0r/7yxYkILod82aEcnBb2LbUbiOGqKU/BKutJyh/1KESh5dorlmrNdqLJu/cWn
-	 WUynW3vEC8WlRcyQPikCLIZE5gX9CX+JpgEexwvel9aa2CgZXfo1CePOO71z3ZeMJVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798020047;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lZGAbHrrImH0J96kEDx41HklUeEej2XGZ51E1ClZ2So=;
+	b=kFN7gUBUx4SeWjzIXolCbNw99KxeTprYk3CAzRAVrJEnrPq13Pr2NQH/vUOKQaL0Simz
+	 PCknZ8ZJPMTY/YcEzdlpWEeSWLjR45C3IEPZ8KA96qy8ae+ZmtXwSo15vBy2Ky9HTyhPs
+	 unC5lSZ75VNmI4fk+3/RcA74/o8oeU/sl7Mzqe1PLvEk/UetMOyWkjpp0kLJfbtKs8iiH
+	 DwS3fISTTQGnVs4wRwMpQtTg/yTOFXOU/ZYIs5kEoJo/nkt0dikAiewZYDnXBkYZB+YZ6
+	 hH5+XEAHw1sbxiLrhQtuFXPiMPUIMCEfgvkW7D7T8JGspTmlo09xggQ1Y/X4pbthlwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mcdmiDtu;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75CE3606A337;
-	Wed, 23 Dec 2026 09:57:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75CE3606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mcdmiDtu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Uo
-	0i4pCXovC4mEC/N6CQ8hjryYYQEON5EtI96LIjzcA=; b=mcdmiDtuzCM4rXxcML
-	TpHoNldM+ACZ4EvrDCZq4r4iIBqpgdoOY2q8RMuRjO2TP6BaBQQCCKfSfCLi9qnz
-	1EMF6bMUU9MuXrTC5ZBAGZz7FoBISh0Zlt0jNP2qhrQPdxNqOMwswTt8Ga/aDyke
-	xgxtsoNMWPYVmpK/pvV3HAA/0=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wCXXMzpmitrfaD0QQ--.15788S9;
-	Wed, 23 Dec 2026 17:57:08 +0800 (CST)
-From: "Li Youhong" <dayou5941@163.com>
-To: song@kernel.org,
-	yukuai@fygo.io
-Cc: magiclinan@didiglobal.com,
-	xiao@kernel.org,
-	linux-raid@vger.kernel.org,
-	Li Youhong <liyouhong@kylinos.cn>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E738F606A33B;
+	Wed, 23 Dec 2026 10:00:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E738F606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: b4c10454feb711f19a56ed5b684f684d-20261223
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:14b8535f-e8cb-40f9-b21d-3573abc0fd05,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:3ee0b5058aaf99c4bf96e1992eefb963,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
+	M:-3,IP:nil,URL:1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:
+	0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: b4c10454feb711f19a56ed5b684f684d-20261223
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1628247231; Wed, 23 Dec 2026 18:00:39 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	liubaolin@kylinos.cn,
+	zhongling0719@126.com,
+	Hongling Zeng <zenghongling@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 7/9] md/raid10: fix wrong page address for reshape read error
-Date: Wed, 23 Dec 2026 17:56:52 +0800
-Message-Id: <20261223095654.847848-8-dayou5941@163.com>
+Subject: [PATCH v2 1/5] ntfs: read initialized_size under size_lock in the iomap paths
+Date: Wed, 23 Dec 2026 18:00:30 +0800
+Message-Id: <20261223100034.2087236-2-zenghongling@kylinos.cn>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261223095654.847848-1-dayou5941@163.com>
-References: <20261223095654.847848-1-dayou5941@163.com>
+In-Reply-To: <20261223100034.2087236-1-zenghongling@kylinos.cn>
+References: <20261223100034.2087236-1-zenghongling@kylinos.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,43 +75,266 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCXXMzpmitrfaD0QQ--.15788S9
-X-Coremail-Antispam: 1Uf129KBjvdXoWrtFWDGry5KrW3Jw17JFW5KFg_yoWkWrgEg3
-	WDZrZ3Kr1Ikr13Gr15uw12yrW2v3WkuryxGF4vqFZIvrWrZrn7ur4UurZ7tw1UCrWUXFn8
-	Crn8Ww12yF1DAjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU0eRRtUUUUU==
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3hSJOGsrmvQ9AgAA3q
 
-From: Li Youhong <liyouhong@kylinos.cn>
+The iomap read paths read ni->initialized_size without size_lock.
+ntfs_read_iomap_begin_non_resident() reads it twice in the length
+adjustment condition and once more in round_up(), so a concurrent
+update in between lets the condition pass with one value while the
+length is computed from another, which can yield a length matching
+neither boundary.
 
-handle_reshape_read_error() calculates the address of each page with
-'idx * PAGE_SIZE', however idx is the index of the page and the
-address is in sector, as a result, data of other blocks will be read
-and written to all copies by reshape for pages other than the first
-one. Fix this problem by calculating the address of each page with
-'idx * (PAGE_SIZE >> 9)'.
+Read initialized_size once under size_lock in the resident clamp,
+the non-resident unwritten mapping, the length adjustment,
+ntfs_iomap_put_folio_non_resident() and the bio completion path
+ntfs_iomap_read_end_io(), so each decision is made on one value.
+In ntfs_read_iomap_begin_non_resident() the unwritten mapping
+decision and the length adjustment share that snapshot, so the type
+and the length of a mapped extent cannot be decided against different
+initialized_size boundaries.
 
-Fixes: 3ea7daa5d7fd ("md/raid10: add reshape support")
+The buffered write and direct I/O paths read initialized_size
+unlocked too, when deciding whether the head or the tail of a newly
+allocated cluster has to be zeroed first. The mmap write fault path
+can extend initialized_size while holding neither the inode lock nor
+the MFT record lock, so snapshot the field under size_lock there as
+well.
+
+The bio completion reads the field once per bio rather than once per
+folio, and the direct I/O and simple write paths take a fresh snapshot for
+the tail-cluster decision, which follows a blocking zeroing: a write fault
+can initialize further while that I/O is in flight, and reusing the earlier
+snapshot would then skip the zeroing of newly initialized data.
+
+Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+Fixes: 8b4064e6146e ("ntfs: zero out stale data in straddle block beyond initialized_size")
+Reported-by: Hyunchul Lee <hyc.lee@gmail.com>
+Link: https://lore.kernel.org/r/awfxvg7w_i49JxBv@hyunchul-PC02
 Cc: stable@vger.kernel.org
-Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
+Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
 ---
- drivers/md/raid10.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/ntfs/aops.c  | 13 +++++--
+ fs/ntfs/iomap.c | 91 ++++++++++++++++++++++++++++++++++++-------------
+ 2 files changed, 77 insertions(+), 27 deletions(-)
 
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index bb54a538c743..9dcbc2839160 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -4959,7 +4959,8 @@ static int handle_reshape_read_error(struct mddev *mddev,
- 			    !test_bit(In_sync, &rdev->flags))
- 				goto failed;
+diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
+index d0d1a8402bc4..1180b5d2a3e4 100644
+--- a/fs/ntfs/aops.c
++++ b/fs/ntfs/aops.c
+@@ -20,14 +20,21 @@ static void ntfs_iomap_read_end_io(struct bio *bio)
+ {
+ 	int error = blk_status_to_errno(bio->bi_status);
+ 	struct folio_iter iter;
++	struct ntfs_inode *ni = NULL;
++	unsigned long flags;
++	s64 init_size = 0;
  
--			addr = r10b->devs[slot].addr + idx * PAGE_SIZE;
-+			addr = r10b->devs[slot].addr +
-+				idx * (PAGE_SIZE >> 9);
- 			atomic_inc(&rdev->nr_pending);
- 			success = sync_page_io_at(rdev,
- 						  addr,
+ 	bio_for_each_folio_all(iter, bio) {
+ 		struct folio *folio = iter.folio;
+-		struct ntfs_inode *ni = NTFS_I(folio->mapping->host);
+-		s64 init_size;
+ 		loff_t pos = folio_pos(folio);
+ 
+-		init_size = ni->initialized_size;
++		/* One bio carries one inode's folios, and they stay locked. */
++		if (ni != NTFS_I(folio->mapping->host)) {
++			ni = NTFS_I(folio->mapping->host);
++			read_lock_irqsave(&ni->size_lock, flags);
++			init_size = ni->initialized_size;
++			read_unlock_irqrestore(&ni->size_lock, flags);
++		}
+ 		if (pos + iter.offset < init_size &&
+ 		    pos + iter.offset + iter.length > init_size)
+ 			folio_zero_segment(folio, offset_in_folio(folio, init_size),
+diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+index 616a40a7925a..3b89f0ba87f9 100644
+--- a/fs/ntfs/iomap.c
++++ b/fs/ntfs/iomap.c
+@@ -17,11 +17,14 @@ static void ntfs_iomap_put_folio_non_resident(struct inode *inode, loff_t pos,
+ {
+ 	struct ntfs_inode *ni = NTFS_I(inode);
+ 	unsigned long sector_size = 1UL << inode->i_blkbits;
++	unsigned long flags;
+ 	loff_t start_down, end_up, init;
+ 
+ 	start_down = round_down(pos, sector_size);
+ 	end_up = (pos + len - 1) | (sector_size - 1);
++	read_lock_irqsave(&ni->size_lock, flags);
+ 	init = ni->initialized_size;
++	read_unlock_irqrestore(&ni->size_lock, flags);
+ 
+ 	if (init >= start_down && init <= end_up) {
+ 		if (init < pos) {
+@@ -88,6 +91,7 @@ static int ntfs_read_iomap_begin_resident(struct inode *inode, loff_t offset, lo
+ 	loff_t i_size;
+ 	u32 attr_len;
+ 	int err = 0;
++	unsigned long irqflags;
+ 	char *kattr;
+ 
+ 	base_ni = ntfs_base_inode(ni);
+@@ -106,8 +110,10 @@ static int ntfs_read_iomap_begin_resident(struct inode *inode, loff_t offset, lo
+ 		goto out;
+ 
+ 	attr_len = le32_to_cpu(ctx->attr->data.resident.value_length);
++	read_lock_irqsave(&ni->size_lock, irqflags);
+ 	if (unlikely(attr_len > ni->initialized_size))
+ 		attr_len = ni->initialized_size;
++	read_unlock_irqrestore(&ni->size_lock, irqflags);
+ 	i_size = i_size_read(inode);
+ 
+ 	if (unlikely(attr_len > i_size)) {
+@@ -200,6 +206,8 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
+ 	struct ntfs_volume *vol = ni->vol;
+ 	loff_t vcn_ofs;
+ 	loff_t rl_length;
++	loff_t initialized_size = 0;
++	unsigned long irqflags;
+ 
+ 	vcn = ntfs_bytes_to_cluster(vol, offset);
+ 	vcn_ofs = ntfs_bytes_to_cluster_off(vol, offset);
+@@ -231,7 +239,10 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
+ 			iomap->type = IOMAP_HOLE;
+ 		iomap->addr = IOMAP_NULL_ADDR;
+ 	} else {
+-		if (need_unwritten && offset >= ni->initialized_size)
++		read_lock_irqsave(&ni->size_lock, irqflags);
++		initialized_size = ni->initialized_size;
++		read_unlock_irqrestore(&ni->size_lock, irqflags);
++		if (need_unwritten && offset >= initialized_size)
+ 			iomap->type = IOMAP_UNWRITTEN;
+ 		else
+ 			iomap->type = IOMAP_MAPPED;
+@@ -261,9 +272,9 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
+ 
+ 	if (!(flags & IOMAP_ZERO) &&
+ 			iomap->type == IOMAP_MAPPED &&
+-			iomap->offset < ni->initialized_size &&
+-			iomap->offset + iomap->length > ni->initialized_size) {
+-		iomap->length = round_up(ni->initialized_size, 1 << inode->i_blkbits) -
++			iomap->offset < initialized_size &&
++			iomap->offset + iomap->length > initialized_size) {
++		iomap->length = round_up(initialized_size, 1 << inode->i_blkbits) -
+ 			iomap->offset;
+ 	}
+ 	iomap->flags |= IOMAP_F_MERGED;
+@@ -388,6 +399,7 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 	struct runlist_element *rl, *rlc;
+ 	bool is_retry = false;
+ 	int err = 0, map_err = 0;
++	unsigned long flags;
+ 	s64 vcn, lcn;
+ 	s64 max_clu_count =
+ 		ntfs_bytes_to_cluster(vol, round_up(length, vol->cluster_size));
+@@ -516,9 +528,18 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 		iomap->flags = IOMAP_F_NEW;
+ 		if (lcn <= LCN_HOLE) {
+ 			loff_t end = offset + length;
++			loff_t initialized_size;
++			bool zero_head = vcn_ofs != 0;
++
++			if (!zero_head && vol->cluster_size > iomap->length) {
++				read_lock_irqsave(&ni->size_lock, flags);
++				initialized_size = ni->initialized_size;
++				read_unlock_irqrestore(&ni->size_lock,
++						       flags);
++				zero_head = end < initialized_size;
++			}
+ 
+-			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
+-					end < ni->initialized_size)) {
++			if (zero_head) {
+ 				loff_t z_start, z_end;
+ 
+ 				z_start = vcn << vol->cluster_size_bits;
+@@ -531,18 +552,24 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 			}
+ 			if ((!err || err == -EPERM) &&
+ 			    max_clu_count > 1 &&
+-			    (iomap->length & vol->cluster_size_mask &&
+-			     end < ni->initialized_size)) {
++			    (iomap->length & vol->cluster_size_mask)) {
+ 				loff_t z_start, z_end;
+ 
+-				z_start = (vcn + max_clu_count - 1) <<
+-					vol->cluster_size_bits;
+-				z_end = min_t(loff_t, z_start + vol->cluster_size,
+-					      i_size_read(inode));
+-				if (z_end > z_start)
+-					err = ntfs_zero_range(inode,
+-							      z_start,
+-							      z_end - z_start);
++				/* Re-read: the zeroing above blocks on I/O. */
++				read_lock_irqsave(&ni->size_lock, flags);
++				initialized_size = ni->initialized_size;
++				read_unlock_irqrestore(&ni->size_lock, flags);
++				if (end < initialized_size) {
++					z_start = (vcn + max_clu_count - 1) <<
++						vol->cluster_size_bits;
++					z_end = min_t(loff_t,
++						      z_start + vol->cluster_size,
++						      i_size_read(inode));
++					if (z_end > z_start)
++						err = ntfs_zero_range(inode,
++								      z_start,
++								      z_end - z_start);
++				}
+ 			}
+ 
+ 			if (err == -EPERM)
+@@ -586,6 +613,7 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
+ 	s64 vcn, start_lcn, lcn_count;
+ 	bool balloc = false, update_mp;
+ 	int err;
++	unsigned long irqflags;
+ 	s64 max_clu_count =
+ 		ntfs_bytes_to_cluster(vol, round_up(length, vol->cluster_size));
+ 
+@@ -627,20 +655,35 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
+ 		if (flags & IOMAP_DIRECT ||
+ 		    ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE) {
+ 			loff_t end = offset + length;
++			loff_t initialized_size;
++			bool zero_head = vcn_ofs != 0;
++
++			if (!zero_head && vol->cluster_size > iomap->length) {
++				read_lock_irqsave(&ni->size_lock, irqflags);
++				initialized_size = ni->initialized_size;
++				read_unlock_irqrestore(&ni->size_lock,
++						       irqflags);
++				zero_head = end < initialized_size;
++			}
+ 
+-			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
+-					end < ni->initialized_size))
++			if (zero_head)
+ 				err = ntfs_dio_zero_range(inode,
+ 							  start_lcn <<
+ 							  vol->cluster_size_bits,
+ 							  vol->cluster_size);
+ 			if (!err && lcn_count > 1 &&
+-			    (iomap->length & vol->cluster_size_mask &&
+-			     end < ni->initialized_size))
+-				err = ntfs_dio_zero_range(inode,
+-							  (start_lcn + lcn_count - 1) <<
+-							  vol->cluster_size_bits,
+-							  vol->cluster_size);
++			    (iomap->length & vol->cluster_size_mask)) {
++				/* Re-read: the zeroing above blocks on I/O. */
++				read_lock_irqsave(&ni->size_lock, irqflags);
++				initialized_size = ni->initialized_size;
++				read_unlock_irqrestore(&ni->size_lock,
++						       irqflags);
++				if (end < initialized_size)
++					err = ntfs_dio_zero_range(inode,
++								  (start_lcn + lcn_count - 1) <<
++								  vol->cluster_size_bits,
++								  vol->cluster_size);
++			}
+ 		} else {
+ 			if (lcn_count > ni->i_dealloc_clusters)
+ 				ni->i_dealloc_clusters = 0;
 -- 
 2.25.1
 
