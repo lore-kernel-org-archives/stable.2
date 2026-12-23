@@ -1,83 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031348;
-	b=Hr3/T4Jy319GjowE+CXg6shhqcuU0coAEQ2mbCB6yHWuA+4ciXPlQ4d4f8cf3/v04Tg2
-	 N/xkZ6KHHjXhhsYNFXZkYYg+bhQfCiH/7X8yBGo+c3yzMjig5zX/8VXkBaUQkiupZcvyS
-	 evYuLfwtrGty6lNbEGi0hSlYBF14VfCbAxxgai7y7scRRnkHINQ4IWjIEGpMYhNOddHlz
-	 9IRbJmEV7x+XJfQdwFnNMfnfTKszJOKRtCvVUu8aOKnTk7A9E+nAoVoikP0VWkoYizWAs
-	 h9qkmNJhKjYB8wYvyjap041avKPfWibGCS48oOVnMmPGS+/Pm8lTkhfDC69183dv0IA==
+	t=1798031505;
+	b=L9RfmqbykAx5AfFhG7ratyXeYGdDEEoEL9maRhVVZRYYVKpMGd6dgG2HPMTQtuAjtQV2
+	 S/Zp/ZjPGPSbKGViVsB3vuHcBp5B2WM0wngM4Mw+r6DpLNZWO8IGgnjo/M9VSfuW6NRwB
+	 wIGh6qiD0t/LvlnSJ87ZoHSlE6RxYPiksmt8H/L4LZDdcxLnDFwgDajPTqmCnic7scSH8
+	 SbRlyZ+yqQYY0yS+WvOw8xgmAN3VP00L2m7+OSnYy53aydYiez/6o07CyFOfnfElYg+tM
+	 p9i+tjfs8z5uC3PpvuR9+SEQjd0WW05tF/XhHCvCPZVPxhcZef69Sg07EeWDRxFSxBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031348;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=mYv6OuPVgWg1J9gO2UuNELC2SXzflJ7D+5mCEELA3LM=;
-	b=cZvPPzHx85ZQLR9r4OvzC6M/DSo9ZOW9IlXeRg7J9dFZtRR9HF0wRZWRyeXzCTSz1iGN
-	 f0bkQ6qpXTW3FPet2oOMNiIQp/2V2DUH3lWhyLM9lOifV5z/M3H3mO8i8tgVDWAVVJjYO
-	 Iij6nICIJKrtMu1O3KrBuXJRGf9WwrtvKmJWEAdtIByUKVYr2vIPkpRXd5+rVsyLkJFtW
-	 /f4QVieAFQ2tCuazxeiDeJJHfSoUT+umRsMd4oIDkJ82XwQkWxO6on7TGzJ5HN71ajEh9
-	 ZqwqSE+NogdOWZ0DEJhKO74ZITxwt/5kZsz8W5Ds4KQ/MpifHMfvDhVknkSdWwlQyFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031505;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=E3WYNGZppL7VPrypPNNXUZ5lf612t/PIzomCRU6UCLw=;
+	b=1Ca4AggQC/cJgfmcJBeOejHXYmnTv9qT2yh8mcFr+ZlMBBuLLlDdmeGQX2KfhjLtUUBP
+	 WvkeDv2IIj5emJ7nMpkBQoPDiytg3x3bijmvvX1c87cBUlG6Oa7YP73z1JWD49G0g2yVa
+	 9wUvQvYroVLdJInrBzor87YeLFE9JhbXy7KD6TZLUZWCpi7COZshVOFveGZbCsbFpyjiF
+	 TeDxvbTNtW3f1sFkdoOUSR8rtxTEK38VyPKPO7d0NXfnwcL+pvih6Fa9R7GQPB1qtubI+
+	 9MeyhkZpKSMadiNdXVSWwq6ZEGXC9xf6XXoXohVA9ZHAzaU9QutOUQh3AUolmGuIsxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="F3V/558h";
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LW/2oEGI";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F330606A31F;
-	Wed, 23 Dec 2026 13:09:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F330606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1885B606A31F
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 13:11:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F3V/558h
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798031348; x=1829567348;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=mYv6OuPVgWg1J9gO2UuNELC2SXzflJ7D+5mCEELA3LM=;
-  b=F3V/558ha1Zc5vqkJJVVzJXNDa6UblTpuXlfJ6HXoNDvaYgB53dTlzXU
-   zGDRdfNbr9RZKcaG0HuvjhvCTTcIyj1+yaZIH9TlKzVdFQ2WnmhZx1nSY
-   dZS2MWk/9IM2Bno/Buf6Lmq4EN8pr2jA0JlsNo94MNukfQYY1xAwduXIo
-   HMolM+urnjyk1yc8S/hv4qEQKl62y0XbSWmDM0FtA6mt/aUDiDkRZkGxG
-   urBI2n+wSKWCXhTJbA59iOwi//wiL/UAQH9mScqgpdO7RGajP/liuY1vU
-   71nB1FXQUUMnP4WcP6I9Zph590oWi3Q61Jq6II23hG574FYJWfyaRgoWi
-   Q==;
-X-CSE-ConnectionGUID: 0NwUTVrQQqOG/2tyYhVRvA==
-X-CSE-MsgGUID: fMCnLfeFT+6REv/QGA+b0g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7172673"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7172673"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 05:09:07 -0800
-X-CSE-ConnectionGUID: Jm638lagSSuIepV4nZP9pg==
-X-CSE-MsgGUID: n0SN4TSiS4ejTczI9oiIuQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19553051"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa001.jf.intel.com with ESMTP; 23 Dec 2026 05:09:05 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 3DE3E99; Wed, 23 Dec 2026 14:09:04 +0100 (CET)
-Date: Wed, 23 Dec 2026 14:09:04 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
-	Lee Jones <lee@kernel.org>, correctmost <cmlists@sent.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v1 1/1] mfd: =?iso-8859-1?Q?int?=
- =?iso-8859-1?Q?el-lpss=3A_Register_dummy_IRQ_handler_for_I=B2?=
- =?iso-8859-1?Q?C?= host controllers
-Message-ID: <ayvH8NZGTsJJNAR8@black.igk.intel.com>
-References: <20261219083932.1005277-1-andriy.shevchenko@linux.intel.com>
- <ayqAdy3n4ja5jHew@black.igk.intel.com>
- <ayqRWE6cOwM7aAoB@ashevche-desk.local>
- <ayqt1RxC7gRdh4qc@black.igk.intel.com>
- <ayrSGhUsPeXS50BG@ashevche-desk.local>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LW/2oEGI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9FDF1F000DE
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 13:11:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798031504;
+	bh=E3WYNGZppL7VPrypPNNXUZ5lf612t/PIzomCRU6UCLw=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=LW/2oEGIqkczHb7UpKUqhRdNDnsCO/SaUwNF0rpMEOtTDKnk8p4lLgQ4VWwURQcpp
+	 RA2mtXMg5Xz4HTiKr+d68Xyl+CeKZTonyuBFDOwQ5w50b0cGPYAeyJaqZTjMS7G2/U
+	 W3DzaHhIhIF5bsW+8IESvH13fAI18qwpXiFqh3Giri5sNwaDy5CUJ048wPlxpJHkoK
+	 KmwQ+qDNPBqqTeTJQnmbrqQ78cF3bgsTIiDy/zZsdM1kQDcI+2d6vws/fhCrtfERYl
+	 LbM/ABEGShaBr8G3Ci2pYbo7IxU6XT69L9BsU6u0G92WjQQSm4o/6O2bTZkWjM4wQo
+	 5PseZ8E90dQLw==
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c59da68672dso287252166b.3
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 05:11:44 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEKSaah7P1n7JUxZ3gwkR5qE/u1oaXNuNZcfCNY6lsM4YgTbmOzhA38zAMuuWqRc66hLmmbYiQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEq0CKPFW+hAlI3gHi7iqgNOfUAMJQlR9b/cDC9BV49s3ystVxI
+	2LJcWuaqJp68w3N3oZ8wEXCvhbWd5XGf3q6LfKllClp7OHBGx7PzA+GjGQXSbfPDcMlZcfo1xbq
+	c5pdwYGsLMG7a8wBRf+vVcu2lDoH2na8=
+X-Received: by 2002:a17:907:9281:b0:c52:504c:bd7 with SMTP id
+ a640c23a62f3a-c59ea80f01dmr371906166b.26.1798031503556; Wed, 23 Dec 2026
+ 05:11:43 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,67 +59,100 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayrSGhUsPeXS50BG@ashevche-desk.local>
+References: <20261127185822.158216-1-mathieu.desnoyers@efficios.com>
+ <20261127185822.158216-9-mathieu.desnoyers@efficios.com> <CAAhV-H7b5trXwZX6tUMz3DbMAS+vz9xKr0M5Hz0PQc1VsN9vLw@mail.gmail.com>
+ <ee333f31-f0c4-40a1-9a85-f58db3263818@efficios.com> <CAAhV-H4ybY_k2Erf1AQgOLXn0-MGSW5kosF+K3K2S7vuixtB0Q@mail.gmail.com>
+ <054ad46a-46bd-4e04-8479-4bc3b19637fb@efficios.com>
+In-Reply-To: <054ad46a-46bd-4e04-8479-4bc3b19637fb@efficios.com>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Wed, 23 Dec 2026 21:11:32 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H4fKNpx2UXiPXM=rLrgVkcx0zNWLPqArWoKQcRFa06hZg@mail.gmail.com>
+X-Gm-Features: Aa3M54oFAsDac_l7JNGO6tCU8kIe57kf5tEmtqfoU6SZCAPcEKYR_YIMug-eUi0
+Message-ID: <CAAhV-H4fKNpx2UXiPXM=rLrgVkcx0zNWLPqArWoKQcRFa06hZg@mail.gmail.com>
+Subject: Re: [PATCH v2 08/16] LoongArch: membarrier: Add full memory barrier
+ in switch_mm()
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	WANG Xuerui <kernel@xen0n.name>, "Paul E. McKenney" <paulmck@kernel.org>, loongarch@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 22, 2026 at 09:40:10PM +0200, Andy Shevchenko wrote:
-> On Tue, Dec 22, 2026 at 06:05:25PM +0100, Heikki Krogerus wrote:
-> > On Tue, Dec 22, 2026 at 05:03:52PM +0200, Andy Shevchenko wrote:
-> > > On Tue, Dec 22, 2026 at 02:51:51PM +0100, Heikki Krogerus wrote:
-> > > > On Sat, Dec 19, 2026 at 10:39:32AM +0200, Andy Shevchenko wrote:
-> > > > > Some firmware leaves the GpioInt() pad of an I²C connected device, such
-> > > > > as a touchpad, configured in Direct IRQ mode, i.e. routed directly to
-> > > > > the IO-APIC line used by the LPSS I²C host controller. Until the consumer
-> > > > > driver reconfigures the pad, the idle level on it is seen as an asserted
-> > > > > interrupt that none of the LPSS child device drivers claims. When the
-> > > > > consumer driver probes late enough, the kernel detects an interrupt storm
-> > > > > and disables the line, which leaves the I²C host controller, and hence
-> > > > > the touchpad, non-functional.
-> > > > > 
-> > > > > Before the commit 9140ce47872b ("idma64: Don't try to serve interrupts
-> > > > > when device is powered off") the problem was hidden by the idma64 driver
-> > > > > that blindly claimed all interrupts on the line.
-> > > > > 
-> > > > > Work around this by registering a dummy shared IRQ handler for the LPSS
-> > > > > I²C host controllers before adding the MFD child devices, so the line is
-> > > > > never disabled. All of the faulty cases observed so far are with I²C
-> > > > > connected devices, hence limit it to the I²C host controllers.
-> > > > 
-> > > > Instead of working around the problem like this, why not just disable
-> > > > the Direct IRQ mode with the pads used as GpioInt()?
-> > > 
-> > > How? I would like to see problem solved this way, but I have no idea how
-> > > to achieve that without ugly hacks all over the kernel.
-> > 
-> > Why would we need to touch anything else except the pin controller
-> > driver?
-> 
-> Because the interrupt storm happens as soon as intel-lpss enables IRQ for a
-> device in question (that has the same RTE, but uses Interrupt() resource for
-> it). Here is the i2c host controller that has the very same RTE. If you want
-> to have the quirk in the pin control, you must load it before any of
-> intel-lpss. Which simply makes no sense to have as modules.
+On Fri, Dec 4, 2026 at 10:35=E2=80=AFPM Mathieu Desnoyers
+<mathieu.desnoyers@efficios.com> wrote:
+>
+> Hi Huacai,
+>
+> On 2026-12-04, Huacai Chen wrote:
+> > I should say sorry because my previous reply has some mistakes.
+> > Writing to PGDL/PGDH/ASID doesn't imply a "dbar 0", instead, it
+> > implies a "ibar 0".
+> > But "ibar 0" is also enough for the current purpose. It doesn't block
+> > previous read, but blocks previous write, and for hazard protection it
+> > flush (not just stall) the pipeline, so blocks succeeding read and
+> > write.
+> > So the effect is similar to "dbar 0b11000", and it will still be true
+> > in future (yes, I think our manuals should be updated).
+>
+> Thank you for the correction.
+>
+> I agree that "dbar 0b11000" is enough here. membarrier needs the
+> store to rq->curr to be ordered before the user-space accesses which
+> follow. That store is a write, so the reads which stay unordered do
+> not matter. I checked it with the Linux kernel memory model. I added
+> a fence which orders previous writes before all later accesses, and
+> nothing else. The membarrier scenario of patch 8 cannot fail with it.
+> It fails with "dbar 0b10010", the barrier of smp_store_release().
+> I can send these litmus tests if you want them.
+>
+> The model assumes one more property. Before a later access runs, the
+> previous stores must be visible to the other CPUs. Ordering them on
+> the local CPU only is not enough. Is that what "blocks previous write"
+> means?
+Sorry for the long delay.
 
-Oh, for some reason I thought this [1] was applied at some point,
-because it would have covered that problem, but the code is not there?
+From deeper discussion with chip designers, I was told that a real
+"ibar 0" makes previous stores visible to other CPUs, but the "ibar
+effect" of CSR write is a little weaker (order locally but not visible
+to other CPUs). But I still think it is enough, because we have a
+finish_task() after switch_mm_irqs_off().
 
-[1] https://lore.kernel.org/linux-i2c/20260718054330.8975-2-hardikprakash.official@gmail.com/
+>
+> Two more questions:
+>
+> 1. Can this guarantee be written down, in the manual or in a document
+>    from Loongson which the kernel can cite? Without it, a later
+>    change to switch_mm_irqs_off() can drop these CSR writes, and
+>    nobody will know that membarrier needs them.
+Manual modifications need a long time, but it can be written down in
+the kernel code.
 
-Well, that patch did look quite hacky. I think it would have just
-broken i2c when there was no driver for the child device with the
-GpioInt() resource.
+>
+> 2. Does it also hold in a KVM guest, when the guest writes PGDL and
+>    ASID?
+KVM guest writes its own PGDL/ASID, the behavior is the same in the guest.
 
-Fair enough. Let's go with this patch. But it still leaves the storm
-when there is no driver for the client device, the interrupt is just
-always marked as handled like I guess idma64 did before, so we need to
-patch the pin controller driver in any case. I'll send my proposal for
-that now, but FWIW:
+>
+> If the answers are yes, the planned next version drops this patch. It
+> adds a comment in atomic_update_pgd_asid() instead. The comment says
+> that membarrier relies on these CSR writes as a barrier, and cites
+> the document. Patch 10 ("Documentation/membarrier: Update the
+> per-architecture barrier list") then names these CSR writes as the
+> LoongArch barrier. Would you ack such a comment?
+Yes, I can.
 
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Huacai
 
-Thanks,
-
--- 
-heikki
+>
+> Until the guarantee is written down, I would rather keep the smp_mb().
+> It runs only when the next mm is registered for an expedited
+> membarrier command, so other processes do not pay for it.
+>
+> Thanks,
+>
+> Mathieu
+>
+> --
+> Mathieu Desnoyers
+> EfficiOS Inc.
+> https://www.efficios.com
