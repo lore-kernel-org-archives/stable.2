@@ -1,62 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798053832;
-	b=Iu68V7zQ6rw+66U5OcESN5uL4YncznZ1hT9KQjPe/+9BtUTKxIzmmIb0VSiADE4zvrcm
-	 1emYbYCojZAcLs9msnSVLQtId5LKfqGwiWhPfIOAB1Ov0hs8S9Sb92DJg2NaNg2DhpwkH
-	 83oPbk8q10WpIfdX+ElwgHgdepfZO5HSDYMnJ6CNXhl+T8jR6K0L8w04SNLLdhgosEZ00
-	 Y5fUve2t6VDn7AMxkW07brBOzdgsApmcAX9lcj4TMoDnQ8OTsNgpJDazvq/EVl2plIqJD
-	 Pmje5W3RAikPqle0eRrGSAPGvOKeWUIPHXe+eBo+aR4mfJNpGofZj6OOCeVBEOf5SgA==
+	t=1798054139;
+	b=w+Sj7yWECDQoQ/FOnAMWiedF257XzSvS8iqPliat0KCHJYERDwDHhSz1Efig4oIs2rvN
+	 IW+ZEqaJ7P/xryHk895tOCw8ZGTo9YImbp58K/m7YXfdEveZ/iElC/7/vCkd4REhIcxf/
+	 7eLWUdNpS1zko+i6guK6OBqHtmnLgbUT1sNXYGGBOyDEI6/5Xpvt87+WU8LYb4rYc8omj
+	 +epbv2HP3mc17U2EkZs0OWnR/hcnpDPy+BgyaPejCiSPPnnZUavkWYFSHXD0jNXcnEEXF
+	 31L3oFOe2VABmPuTWwBCuPkMU+EVqgsQthl/OETOeVA9AFcX8SDsMd010AuwOwRo4ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798053832;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=cWR+SZl7JzRhW3wf8yq+9a9SgdPnO/D/oM8qKNWRulqVJdJ6IKcMYc8FFYhuSBppLjS0
-	 xKWJ4gL1YgvoIr1Dn0kRgpBZLD3YhUhlaJTQLJ03rgxh9zwil0awwqBAkdyqkdb7jCzBU
-	 cpqh1+QGZv8qszMotp3Rt3UbRJ0izcKRrikUf30Z4ir/YZ6vW5B8D+TjzC1Y0JRf4uO0B
-	 JIH9/rRVsIge9Tl3/WVJW/BovYkIs+UF6viEpd4/rinB+PqoIm4Q/PjakSOfFPz29WGb6
-	 Tu8kMyRu428kzM5y3qnshHYPjTfPacO0SeXR2tTnRalFhAt+eSFXdu3EBB0rnk4ucSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798054139;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=BhZ/T4FVSc2dTjTR8PgOsOvEjDJOcTwicbX4s1IhNFk=;
+	b=wDOKM32CxjGTyLToQ+cTmYzZt70eW7ODQaZijFvmiZftrLobkfhYebGs8Xx6ePQ0db2n
+	 FEqbJMOrArf9pyK9tT4rjoSerwa454QQ/6DHov2wq03HMtmzyNEbsXCl7blAmQfRnIUOb
+	 X6ahSARzfbyrpdKAlPY6hgIH/8dDvopbMe+QZPFB/xx2EvDZbjXI+dLUJpmnZL+SCaRby
+	 AqAvgs/UsQic9R6OhpnLKmrQd4KD+Qr2mjtGvpaL9nxJ1KDxtYGwoLy2qU8fOFejIDUkz
+	 6ou0ZVfX1k9mnVyeu0nPxS7Wt4Sq/l8BwOlr/tzNjSgQdykZF0X8usrjlWs2b7jqsMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZquMC2BQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SMdYeR9x;
+	arc=none smtp.remote-ip=91.218.175.1
+Received: from out-1.mta0.migadu.com (out-1.mta0.migadu.com [91.218.175.1])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98168606A31A;
-	Wed, 23 Dec 2026 19:23:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B63606A31F
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 19:28:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37B63606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZquMC2BQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBEE91F000D9;
-	Wed, 23 Dec 2026 19:23:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798053832;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZquMC2BQVi760f0rF2Kq6zpEMLVSSmMtepqDGqFCB+dQ1aeIRsmJ/fjjF7gFTGTBA
-	 ekupgkq4BKOugusiW6ChYBMRdI3xjbripF3DogJ0g3pIiMiG6V3ECrZ9a+oF1MyPC6
-	 3NpQnIzO0lVz0hvpBEp9P+pbSmWyWdwdU5nWFxuuQT9ajcz6NNr6M1mRBsQUGkU0AA
-	 /YVqKeiYznWs5cuFU1pmtcntne5eE8mZPH5rh0TO3uM2Ppcu8uhAK/RZBTtCXXeWSu
-	 CrlENcoBRCw0xipkrTzfJIAmT/olH5uj8prz/IS5YIHYnTafgh7b0neVq44bUIV0pD
-	 1ulHQofo1fHGA==
-From: netdev-bot+sinfo@kernel.org
-To: Weiming Shi <bestswngs@gmail.com>
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- co+b3e1928dd33a1bd6@bugs.sh, Xiang Mei <xmei5@asu.edu>,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SMdYeR9x
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=r2s5voARZ1sMLsyuNJARCA7dP+ARZD0Y9pw4n9XEpXQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798054137; v=1; x=1798658937;
+ b=SMdYeR9xsBGN9od0Wq9weK3XqPWcqmaN62Ssey+CQxQJEpX1FyQKYK7k2VL5dHvqpnZ6LQj1
+ A1zY10hslqXBa9iAo1Slza214HnlS/Nf0XlxsnIprXHh8GDdjpoldltJUG8mMgtgvW5Ncr4+rDA
+ G9lPL388BL+nWvemisK71op8=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 17afbedab8484dcf;
+	Wed, 23 Dec 2026 19:28:56 +0000
+X-Mizu-Trace-ID: 17afbedab8484dcf
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 23 Dec 2026 19:28:52 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: bradley.morgan@linux.dev
+CC: chleroy@kernel.org, linux-kernel@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
+ npiggin@gmail.com, ritesh.list@gmail.com, sshegde@linux.ibm.com,
  stable@vger.kernel.org
-Subject: Re: [PATCH net v2] net: mpls: keep transport offsets valid across
- label changes
-Date: Wed, 23 Dec 2026 19:23:51 +0000
-Message-ID: <179805383129.3287.10813347224467306489@kernel.org>
-In-Reply-To: <20261223191903.2113888-3-bestswngs@gmail.com>
-References: <20261223191903.2113888-3-bestswngs@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 0/2] powerpc/64: Fix some snafus in head_64.S
+In-Reply-To: <20261120172949.3494131-1-bradley.morgan@linux.dev>
+Message-ID: <E542A928-7B75-4DAF-800F-92DDCF25D82B@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,26 +65,36 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Hi!
+On 20 November 2026 17:29:47 GMT, Bradley Morgan <bradley.morgan@linux.dev>
+wrote:
+>While reading through head_64.S, I noticed two bugs in early
+>secondary processor startup.
+>
+>The first patch fixes a register mismatch on Book3E where the
+>secondary thread entry point was loaded into r5 instead of r4
+>when thread switching is required, which jumps to data and
+>traps immediately.
+>
+>The second patch fixes non SMP kernels where secondary processors
+>jump to kexec_wait without copying their physical CPU ID into r3,
+>leaving the next kernel with garbage during kexec.
+>
+>Tested on ppc64.
+>
+>Bradley Morgan (2):
+>  powerpc/64e: Pass entry point in r4 to book3e_start_thread()
+>  powerpc/64: Set r3 to physical CPU ID before kexec_wait on !SMP
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+ping on this.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+>
+> arch/powerpc/kernel/head_64.S | 3 ++-
+> 1 file changed, 2 insertions(+), 1 deletion(-)
+>
+>
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+--- Thanks!
