@@ -1,73 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797991106;
-	b=4SOMP9mnrzxa0VIi9aCreVPLXgAaTZ/WQvImOYLyJ+grXyZY0CqVyy8m71jRYv9JxTlH
-	 ipHzxvlkt9NvifKuiWSzndX2JC3RrrJ5SDVwCtKSk8xMaTFf6m3iHwfjDVcZ8KkoviJX9
-	 AQ5u+HLKqj4k7ZZXdBS/8Ng7R//ptOyH+ASVZfdDtDhjoI5Hr8ZUStwn/b6mo8oCkmTHT
-	 crdYIUtsHciy77MZLblrTl/ZOXRT1O+z9G6Cx5kPLWfrEV1xPv/PEzCqACeLyJSB9bKAE
-	 RNnro9p1rEqnE+f7AqV+UrPyYpXJbcfpJzZoAPGw5Vz39VYimpRqHwyheve+ljCvYCQ==
+	t=1797991125;
+	b=M1bouTzmgdWNf0nY7jgkmWNxZQerQC7IYWeBb7wvG/SiJw1sTC8Pl45nejRh0qw1ooXZ
+	 lciSjdrjn6qFo8vEAkUpVpAWyejTOAqgZih154HHBiG5CB7vg4uc9Fjhaxr8IZDFIy3mP
+	 H+F7O+1e14D7OyWGttmiPxMZa0cl0QNeQYkEqQy9lU2OYGK3g9QFymJSCeErEWsTXUc9H
+	 YcXT68f4i6JpHDyUIAGT5ZVgiUGBq9UTgid7ve/t3XN9F/HPo/3G2kAHJeUQ/0gf4vJ6d
+	 Bc18DxAttvhZ6BNr+8WaohvmtV+1gL8BAQqTecI8+rcNnOFbGiWYJ79JTvxE2R23/bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991106;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=LzLAxGSzSQOQhtcg2T3ADfxr1b95mKOeLKhhZJMzl6M=;
-	b=Ezs1FN12rMHoy6Llr3PmSmkU/q+E11w2shlzJvunt6KQYoa7LjmFLy07+JjXC98WTSTD
-	 8GoZmVUNRICiFyQZs4RpXl18IBXIHBecJ6JU0J5m8wSXvP+02qdtYZ1mBHC1jzsuBPOxd
-	 bftY+Kx1TLRkN3Fh+7kl01m7hE0CWLB/g6wKXz9D7P7aTmHIY3qkbRj6scIHmFgGFI8PX
-	 +lc95EqiGbt8cT2rgaQafM987NH5ZtIdOcBiBi8EERn4wQN5MpRC8aa6rqGo9VqN/Hpq/
-	 wFFczHIUojs8ZcOY7D9zhJypJNVZKRBn0GY9xTGGqVWxY2ommqaFVBjuEXbyD+8PmEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991125;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WxVA+IQq2YdK8hzQna3+FwpAxmmSqRPBQBXY02pZsGs=;
+	b=d7FfjBXRJxmdAPGCETyLjZlkxhKVhdA15IjhHwrZgBE08MaHkSaOHQr3YbiJDqFN/n9w
+	 F6UZd2//+8J69mJoeQureqiomQzx2gJu9I3VYcmDNsKJxt5N+Knd2G2HHeA/YsnvxyRH/
+	 bkBxFkDxYvONPi5Sg3GCFoLscf4U8RlXTcnZ/3pAJ+1CxMNMCS/nGplo8fKtEmV+c5Ofp
+	 dLOcGg+K5yaQvrfrbQB2LBjuOu0vDfRTjdxf0NhBj/lHR++CONJy1lRRARncj59ctsCl/
+	 Z0rDF1h6zAK9MDRPjUGnFsGDg/ARy/qAy4GPYKxNa0igu2YV7K8E7dnGa4ivGA1zFdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=PriWe0AJ;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=78researchlab.com;
+	spf=none smtp.mailfrom=78researchlab.com;
+	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KxU5xyuG;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E09C606A33E;
-	Wed, 23 Dec 2026 01:58:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E09C606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E856606A333
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 01:58:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E856606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=78researchlab.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=78researchlab.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=PriWe0AJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797991097;
-	bh=OhVbZibo4h+8X7K+uvsMxzkkLNTF2JB1QvJYk4Dv3sY=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date:From;
-	b=PriWe0AJ/XxmH2wHPNeRC4K5JF3HtNn+j8L3MpPymnHYHqC9ItQEk4YgpcE2oq4KT
-	 /hiNPc12XGm09W9a2gcFyJnEVjV7F6FxXN6VVReQvVBupgxNcMvomYpRIp8PH8ejGA
-	 dPLoa8MvEo7v/oH+P54difuRhtywjieSzuxnTfUvcfOBT6z3B1JRqV4gAcSutEVSz5
-	 lKxb5kNcAxiw8PJZTTWfHNccDP/NnmoYVpEJUA2H/DmQCC4LM3vWZkDw0i2VfIOfBC
-	 yk+ToG+6OGD53KsvNaeg+sbunjhWkvKmW+L9LPFhvWpqEpsNAm5KNs1MdoG+mOaaIV
-	 DTLq8qrS7sg1w==
-Received: from localhost (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 65A7217E0634;
-	Wed, 23 Dec 2026 02:58:17 +0100 (CET)
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Diederik de Haas <diederik@cknow-tech.com>, 
- =?utf-8?q?Robin_R=C3=A4ber?= <robin.raebi@gmail.com>, 
- Igor Paunovic <royalnet026@gmail.com>
-In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com>
-References: <20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com>
-Subject: Re: (subset) [PATCH v4 00/24] drm: HDMI connector API cleanup and
- HDMI 2.0 test coverage
-Message-Id: <179799107310.3907110.2650762805884659987.b4-ty@b4>
-Date: Wed, 23 Dec 2026 03:57:53 +0200
+	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KxU5xyuG
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1aefd1bf74aso1298345c88.1
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 17:58:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1797991124; x=1798595924; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WxVA+IQq2YdK8hzQna3+FwpAxmmSqRPBQBXY02pZsGs=;
+        b=KxU5xyuGiG6w7QQg4NsCxmaWs8wLHRCuS1hBevyujynoj3m49QA2yDHFR1vmHJmkGE
+         o535Z4oRAofQzrsWJ4NX/5rb3sUKv66YAi5hBqL3OMS402JKugEC6nJDj7vwAvpbsk+Z
+         IUmW/tsksPSDYDeejwaoB9a5/6kj3HECStvp+ULJDpWXoFxSHy1/p69xqkonOHuKx8NY
+         nbxYWGV6MxyIqxTX7IXKkHEFPGlFHlh31u9CpQuULqajMOAxCHJwA7aALyCCVfo25Egb
+         6uDviX2K2LLM/d+jOFPXJKcDcAOGiRPVR9LvNOPj3tK77uakSh+jGXyRnffDAi0iONqy
+         RI0w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797991124; x=1798595924;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WxVA+IQq2YdK8hzQna3+FwpAxmmSqRPBQBXY02pZsGs=;
+        b=0+no9iq0fAYjt3SgiGXfhpcwGFFbZhXOFoSoEfdOgz3XeyK13iG5QuUagBR+pqRe1a
+         hY/VQpz3tlsH6GlPXS1wwBO/5/bAoSk2dRkjfyVRSZC+IT/HJ/W/PEI66vyN70fB3VmA
+         sXFbdE2vBNlJ9UmCTeu5bgBpf0mOsp3NoRcVIE/eGzjTCXFW2QVVHhr4ZOisRaAn9E6k
+         m9YbiFoQEzmQOfX1eWdddnOhllTFukzHE801wBkQJdfS32cL80dYAAbDALFDs29D6i9n
+         EDrRDBk/56VJSYCcZyyl9KvpGdSjJOsyIWHn3R3WFJpVaBNxrf9/iFsLGNTcpHAQHhNh
+         cnbw==
+X-Forwarded-Encrypted: i=1; AL+hErGfOXHMCfyKEhoLk2+WpMbsqoGj6pRD14vF50EhlE+IMEdxcvPWzQtYUEH84veDjvp8T/dmfoA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE59ZyHn5n0rjI72G5nulQMG7QZ9IIz9Wrl2bFzaiyM4w67rZyh
+	shsypw9UTM97nng53Oy5GdnKX6HnpBN3xnNjOQykgaKbmKPm585OfcYmmvaO4dA0BIs=
+X-Gm-Gg: AZFdTZel764IrTfZny4uWJ/fm3fWbw0yMSWoV1XfIAk0KO4qWjle5rtnf+st5X/h2rL
+	Zqinbx/6D2LwE4dsO658oxoeBfFoEzLtEK/KlKtSLv5gsHRZz0hTotQaAIZDG/J9Ghwu/cTufw2
+	rtQAO53pP7vHfhWBsJ/47g50+4tDJJs/lFtljgerkY9sDPKaTfIadPvjlpYDe8x3r9/u1pCMQUQ
+	MqGXPLtol0gfx2b6kkydktZaryuLenER5kk/B1N6cWUf6w2uKrz1iAmC2aqUaHuEebvrpqd9g+8
+	03UQQMQuCmBKV4/8mHUh4A7veLVVTh4vQx1D4M59zdVkt6qGgA89xEtXlXk/h12oyIuZ/biAyCc
+	kAuNN+OLSYwxvqXUchwZhAPQTRl0VwP1kNnSkir3T59NG9ckrReAP3hvPCV8It+VCQB6gXZnenj
+	cDdXOZwFUCRmtxWFRlAlzu7cnX8Cy/ZIgLcBvTlkUx4T7zP0+G6PbtozBWHZV9Dyt0eP81s6xdV
+	gcnyDMdFPDHP8cCy+2x7VbNGR7cD3GOX6M/QvkLH3Sz6Cah19ZNmTeV7MHbYfm1doJv0lWwCsTL
+	8svvS4RxZHQkqCIwnfZbQr17M4nXjWH4C2A5KfWGa04jVPv7v0oMbtMqqCksczCGbcGwmSv4Gek
+	vUgfZvOrdv3vNB5ZYbkX1kA==
+X-Received: by 2002:a05:7023:c9e2:20b0:1c5:f60c:f87d with SMTP id a92af1059eb24-1c8b6996d15mr5062159c88.11.1797991124000;
+        Tue, 22 Dec 2026 17:58:44 -0800 (PST)
+Received: from Dellsktop.tail980dc7.ts.net (mail.purplehound.io. [59.15.227.117])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm37260478c88.7.2026.12.22.17.58.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 17:58:43 -0800 (PST)
+From: Yonghun Shin <choam2426@78researchlab.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	linux-cifs@vger.kernel.org,
+	stable@vger.kernel.org,
+	Yonghun Shin <choam2426@78researchlab.com>
+Subject: [PATCH] ksmbd: bound request buffers queued behind busy workers
+Date: Wed, 23 Dec 2026 10:58:29 +0900
+Message-ID: <20261223015829.18319-1-choam2426@78researchlab.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,64 +99,218 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
+ksmbd_conn_handler_loop() allocates a buffer of the full PDU size for
+every request it reads and hands it to a work item on the ksmbd-io
+workqueue.  The only limit is max_inflight_req (8192 by default)
+requests per connection; the bytes are not limited, and nothing limits
+the total over all connections.  A request may be up to
+SMB3_MAX_MSGSIZE plus max_write_size (about 4 MiB with the default max
+write size).
 
-On Thu, 17 Dec 2026 23:26:33 +0200, Cristian Ciocaltea wrote:
-> This is the remaining part of "[PATCH v11 00/74] Add HDMI 2.0 support to
-> DW HDMI QP TX" [1], to clean up the DRM HDMI connector infrastructure
-> and extend the KUnit coverage of the HDMI connector, bridge and
-> probe-helper code.
-> 
-> Patch series structure
-> ======================
-> 
-> [...]
+While all workers are busy, the queued work items cannot start and
+their request buffers stay allocated, so the memory held for queued
+requests can grow until the system runs out of memory.
 
-Applied, thanks!
+Account the buffers that have been read but whose work has not started
+yet in a global counter.  The connection thread charges the buffer
+before allocating it, the work releases the charge when it starts, and
+the charge is released on every path that drops the buffer.  A request
+that was decompressed is charged with its decompressed size.  When the
+total would exceed 1/16 of RAM, the connection thread waits before
+allocating, so further PDUs stay in the socket and TCP flow control
+slows the sender.  A request is always admitted when nothing is queued,
+so progress does not depend on the limit.
 
-[01/24] video/hdmi: Copy SPD vendor/product with strtomem_pad()
-        commit: 130fe1b64a7b885ca2aca71a43fac03710ef5e43
-[02/24] video/hdmi: Define SPD InfoFrame vendor/product field lengths
-        commit: 85e8fded26d20ef502a82f38901ed9c6431072fc
-[03/24] drm/display: hdmi-state-helper: Drop drm_atomic_helper_connector_hdmi_force()
-        commit: 7d9a5e5398dad8325ed0184ac680b8e9fea04056
-[04/24] drm/tests: connector: Convert to drmm_connector_hdmi_init()
-        commit: 9b78e28ca0498c22fc583194704a09cc1b19b099
-[05/24] drm/tests: hdmi: Convert to drmm_connector_hdmi_init()
-        commit: 60bee292b28befda72c67206a140f1d90cb4b63c
-[06/24] drm/connector: Remove drmm_connector_hdmi_ini2()
-        commit: 9e721b88874fa1422af249e15e1c5ada0bb6c8dd
-[07/24] drm/connector: Drop redundant hdmi vendor/product fields
-        commit: cff66adb8becbb34187db5b13f53b5e260a8760b
-[08/24] drm/connector: Drop redundant hdmi supported_formats field
-        commit: 05a0ff873e5125e62ee5a1cc88fca40f50241ffb
-[09/24] drm/connector: Drop redundant max_bpc field
-        commit: a6779a3ab2e20a96d2b2d0dc09d94f1cf9bb9311
-[10/24] drm/connector: Use the SPD InfoFrame field length defines
-        commit: 4d1434465bc5e46a2078fb487942a1fa052f4e6d
-[11/24] drm/connector: Fix comment in drmm_connector_hdmi_init()
-        commit: f7f80cff3cd4ab21b6164b0591cee739d5e06196
-[12/24] drm/tests: edid: Fix conformity for 1080p+4K YUV420 200MHz EDID
-        commit: c821912d71a2fcd6170bd412d9d9691e4275aa7e
-[13/24] drm/tests: edid: Fix conformity for 4K RGB/YUV 340MHz EDID
-        commit: 8632bf479e646cd02ffc8aa6a12099e917496c66
-[14/24] drm/tests: edid: Add 4K@60Hz EDID with 600MHz TMDS
-        commit: 7a3ece7f6021b8c499f21b31990ebb3b1f0c7669
-[15/24] drm/tests: connector: Add HDMI max_tmds_char_rate init coverage
-        commit: 890caf9fbd78c0af50aa6cff046f4b00cac56243
-[16/24] drm/tests: connector: Add HDMI source-side scrambler coverage
-        commit: 780d7513590ea6c9e2b3a684348e22e445c93b7c
-[17/24] drm/tests: hdmi: Cover mode validation against connector max_tmds_char_rate
-        commit: 2c08dab176c8f6a47c379743e54f1925db8cfd52
-[18/24] drm/tests: hdmi: Verify scrambler_needed computation
-        commit: 44ab49a9b1e097f53652fafda38b7e0e5e556f5c
-[19/24] drm/tests: hdmi: Add SPD InfoFrame vendor/product coverage
-        commit: a1759ac578acbc52d6ad1513bb5caee47387b114
+Work items that already started are not counted; their number is
+bounded by the workqueue max_active.  This change does not make busy
+workers available sooner; it only keeps the backlog from exhausting
+memory.
 
-Best regards,
+Tested in KVM guests with the default ksmbd-tools configuration.  With
+the workers kept busy, the queued buffers grew until the guest ran out
+of memory without this change.  With it, memory stayed bounded, and
+the server answered other clients again once the workers were free.
+CIFS mount, read, write and directory listing work as before.
+
+The problem was found, and this patch written and tested, with the
+help of an AI assistant.
+
+Fixes: 0626e6641f6b ("cifsd: add server handler for central processing and tranport layers")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Yonghun Shin <choam2426@78researchlab.com>
+---
+The patch is against ksmbd-for-next (14be9d75aaad). It was tested on
+mainline (db76e4b3b62c). On for-next only the place of the new field in
+struct ksmbd_work and of the new prototype in connection.h differ,
+because of req_mid and ksmbd_conn_set_request_id().
+
+I did not test the unbound request workqueue that is now in for-next:
+https://lore.kernel.org/linux-cifs/20261201032749.2224354-1-huiwen.he@linux.dev/
+It is allocated with the default max_active as well, so I expect the
+same backlog there.
+
+The reproducer and the test details go to Namjae separately, not to
+the list.
+
+ fs/smb/server/connection.c | 53 ++++++++++++++++++++++++++++++++++++++
+ fs/smb/server/connection.h |  3 +++
+ fs/smb/server/ksmbd_work.h |  2 ++
+ fs/smb/server/server.c     |  4 +++
+ 4 files changed, 62 insertions(+)
+
+diff --git a/fs/smb/server/connection.c b/fs/smb/server/connection.c
+index 0535019d9..a6dc34670 100644
+--- a/fs/smb/server/connection.c
++++ b/fs/smb/server/connection.c
+@@ -750,6 +750,49 @@ static void ksmbd_session_expiration_worker(struct work_struct *work)
+ #define SMB2_TRANSFORM_MIN_SUPPORTED_PDU_SIZE	\
+ 	(sizeof(struct smb2_transform_hdr) + sizeof(struct smb2_hdr))
+ 
++/*
++ * Bytes of request buffers that have been read but whose work has not
++ * started yet, summed over all connections.  When the workers are busy
++ * these buffers pile up in the queue, so readers stop reading new PDUs
++ * once the total reaches a share of RAM.
++ */
++static atomic_long_t req_backlog = ATOMIC_LONG_INIT(0);
++static DECLARE_WAIT_QUEUE_HEAD(req_backlog_wq);
++
++static long req_backlog_max(void)
++{
++	return min_t(unsigned long, totalram_pages() / 16,
++		     LONG_MAX >> PAGE_SHIFT) << PAGE_SHIFT;
++}
++
++void ksmbd_conn_backlog_release(long size)
++{
++	if (!size)
++		return;
++	atomic_long_sub(size, &req_backlog);
++	if (wq_has_sleeper(&req_backlog_wq))
++		wake_up_all(&req_backlog_wq);
++}
++
++/* Always admit a request when nothing is queued, so a large PDU can pass. */
++static bool ksmbd_conn_backlog_reserve(struct ksmbd_conn *conn, long size)
++{
++	while (ksmbd_conn_alive(conn)) {
++		long cur = atomic_long_add_return(size, &req_backlog);
++
++		if (cur == size || cur <= req_backlog_max()) {
++			conn->req_backlog = size;
++			return true;
++		}
++		ksmbd_conn_backlog_release(size);
++		wait_event_freezable_timeout(req_backlog_wq,
++					     atomic_long_read(&req_backlog) + size <=
++					     req_backlog_max() ||
++					     !atomic_long_read(&req_backlog), HZ);
++	}
++	return false;
++}
++
+ /**
+  * ksmbd_conn_handler_loop() - session thread to listen on new smb requests
+  * @p:		connection instance
+@@ -778,6 +821,8 @@ int ksmbd_conn_handler_loop(void *p)
+ 
+ 		kvfree(conn->request_buf);
+ 		conn->request_buf = NULL;
++		ksmbd_conn_backlog_release(conn->req_backlog);
++		conn->req_backlog = 0;
+ 
+ recheck:
+ 		if (atomic_read(&conn->req_running) + 1 > max_req) {
+@@ -814,6 +859,8 @@ int ksmbd_conn_handler_loop(void *p)
+ 		/* 4 for rfc1002 length field */
+ 		/* 1 for implied bcc[0] */
+ 		size = pdu_size + 4 + 1;
++		if (!ksmbd_conn_backlog_reserve(conn, size))
++			break;
+ 		conn->request_buf = kvmalloc(size, KSMBD_DEFAULT_GFP);
+ 		if (!conn->request_buf)
+ 			break;
+@@ -846,6 +893,10 @@ int ksmbd_conn_handler_loop(void *p)
+ 			if (ksmbd_decompress_request(conn))
+ 				break;
+ 			pdu_size = get_rfc1002_len(conn->request_buf);
++			/* Account for the decompressed buffer. */
++			atomic_long_add(pdu_size + 5 - conn->req_backlog,
++					&req_backlog);
++			conn->req_backlog = pdu_size + 5;
+ 		}
+ 
+ 		if (!ksmbd_smb_request(conn))
+@@ -870,6 +921,8 @@ int ksmbd_conn_handler_loop(void *p)
+ 			break;
+ 		}
+ 	}
++	ksmbd_conn_backlog_release(conn->req_backlog);
++	conn->req_backlog = 0;
+ 
+ 	/* Exclude new break senders before draining their work references. */
+ 	spin_lock(&conn->request_lock);
+diff --git a/fs/smb/server/connection.h b/fs/smb/server/connection.h
+index 891612382..2a6b23701 100644
+--- a/fs/smb/server/connection.h
++++ b/fs/smb/server/connection.h
+@@ -73,6 +73,8 @@ struct ksmbd_conn {
+ #endif
+ 	unsigned int			inet_hash;
+ 	char				*request_buf;
++	/* Backlog bytes charged for request_buf, see ksmbd_conn_handler_loop() */
++	long				req_backlog;
+ 	struct ksmbd_transport		*transport;
+ 	struct nls_table		*local_nls;
+ 	struct unicode_map		*um;
+@@ -246,6 +248,7 @@ int ksmbd_conn_rdma_write(struct ksmbd_conn *conn,
+ void ksmbd_conn_set_request_id(struct ksmbd_work *work);
+ void ksmbd_conn_enqueue_request(struct ksmbd_work *work);
+ void ksmbd_conn_try_dequeue_request(struct ksmbd_work *work);
++void ksmbd_conn_backlog_release(long size);
+ void ksmbd_conn_init_server_callbacks(struct ksmbd_conn_ops *ops);
+ int ksmbd_conn_handler_loop(void *p);
+ int ksmbd_conn_transport_init(void);
+diff --git a/fs/smb/server/ksmbd_work.h b/fs/smb/server/ksmbd_work.h
+index ef9fd66f3..1c2400316 100644
+--- a/fs/smb/server/ksmbd_work.h
++++ b/fs/smb/server/ksmbd_work.h
+@@ -38,6 +38,8 @@ struct ksmbd_work {
+ 
+ 	/* Pointer to received SMB header */
+ 	void                            *request_buf;
++	/* Backlog bytes released when the work starts */
++	long				req_backlog;
+ 	/*
+ 	 * MessageId and Command of the request, set under conn->request_lock
+ 	 * once request_buf holds a plain SMB2 header, for smb2_cancel()
+diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
+index f1e15ce80..d8298d766 100644
+--- a/fs/smb/server/server.c
++++ b/fs/smb/server/server.c
+@@ -509,6 +509,8 @@ static void handle_ksmbd_work(struct work_struct *wk)
+ 	struct ksmbd_conn *conn = work->conn;
+ 
+ 	atomic64_inc(&conn->stats.request_served);
++	ksmbd_conn_backlog_release(work->req_backlog);
++	work->req_backlog = 0;
+ 
+ 	__handle_ksmbd_work(work, conn);
+ 
+@@ -543,6 +545,8 @@ static int queue_ksmbd_work(struct ksmbd_conn *conn)
+ 	work->conn = conn;
+ 	work->request_buf = conn->request_buf;
+ 	conn->request_buf = NULL;
++	work->req_backlog = conn->req_backlog;
++	conn->req_backlog = 0;
+ 
+ 	ksmbd_conn_enqueue_request(work);
+ 	ksmbd_conn_r_count_inc(conn);
+
+base-commit: 14be9d75aaada119c6bf73595816040417a742dc
 -- 
-Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+2.47.3
 
