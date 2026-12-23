@@ -1,63 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798052171;
-	b=4b11WhT4/gAR78PZBPerhkUjPkKQmIIHaHiv98SOviyekwXq7TnZ4JNxUKPSSpRLp3dv
-	 NibenYSQav1HTGekceN3sU25y4h6HAz+Ip4zSl3BVX9N6VPldwRG1/hHfEAUJmKBV9wai
-	 Fa5/rk2N1PwLyKDJcGprsYRsHd2lnZUp+U/zrpEA/EMIrhFGCT8dzAn5iIdx1NfWHly7d
-	 Ykvu4yHn6KNNSWRbwvDlh0BU6XnHn8/Luh9s0s4Anok9EM5x3brz7NxAiEgXoXHSx7+4B
-	 pMKqm+knNicFaOebMCGh8eSjI0ohe3nW7ZT/xa8B5MVOHWkhYkmNUb4mdSTWLTaEBGA==
+	t=1798052485;
+	b=IgICVul5gSPipMl601TjURn4qw4GNH7X0qrKofcEVNQnqXn97OosXJhcU8B+SIAyWQn0
+	 IDs6RIIdFXEBEUv/KeexIfNL3RQHm6sgKAesB5u/X8QlvEIForWPUxi/Egb0yQ2gzW1rE
+	 3ci24iFIj7WxKOmgFFX4ldqJ0ZUButz/r02TwgD4UkAZGIUH3wHMZxWgce8nojtRGRDYW
+	 +Q0DawEABXC0FwGtAXtX+FPt7w6IFQnYvGN6PyoRL5y/0ZesPrY/nP7gaax/CfkYXbVs9
+	 IXUAmEViNWFnMreQiIx+vGQdFJQb3Yb4kZaMRIyhQzQ6AIyU5+DGcdgoRYJIGmmRvKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798052171;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798052485;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=yvJzMxD029Oy7313RwZVQ9FzVndNXX01cWiYNtU9SG4=;
-	b=cYz30uzIqLNoQwAsKFi1IsaUAbiN+DOZNfRhmlm2QKTZcob49/D7uqJdEgmQSJ5JQNFO
-	 TwdRfI8nCXUw6t9QuJMf1KDGhj5zjA8viVKIQAqtrp8KjCoC3w0F2n4LnBMCp4VjazBWa
-	 Yka5z3n8oMg9dX+Ei+bEkHlYc3/7ftbaq/f0ZnhfNF7epdtc6dQv7rsSrt8veMXAFvyC3
-	 HcVjGWRK7fVHvsQJK5T+Bvnwm5Ys09zd7sYkh3c0OC2gWnHakQF4cI708lFP4Izxf35bC
-	 TZnwE8p1nOY5BfFZ3f4ykyRQlhIcvEf7VVmWrE0EalLETJ4aSmHc1/DRMDK7l2jr/zg==
+	bh=YN2+PM11DjXdCIo2OYtGtafibZFcPtUHBp2c8waKBh4=;
+	b=SfXKmpgSkBCiYWqsoYEsjt5i+NaUKcEyXanYKXOO9dRyzVvWWpfZGEIG8pmKP7eTAYXT
+	 /9GVAeMq5fvu7s9s/XX4CHLCuBt+3/enhYKqoP5bZ5F5/os9cQEdu9lTmVhfeCeOtB11r
+	 6X8yRL23Q5n692fF0Uqnk6qwGVfJEFPlkpgheGdmUIC2GwTuR0OCN0Q2eD1P0hfR6hu0w
+	 JlsMmDQmG1zepA1s9MzcN1dBWuntO0fX2XeoLgWrNZQPpjxK33V0o86HAXZZgUMHm6nXe
+	 Msg+DRef11eUcqGmSYSoPv6DHyBtQEOjPdSWgIzqhmpNVtkRH8xghCGjW6k86RwEK/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=ORzOhUap;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=niHGVKJQ;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D557606A31F;
-	Wed, 23 Dec 2026 18:56:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D557606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA1A6606A336
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 19:01:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA1A6606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=ORzOhUap
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=yvJzMxD029Oy7313RwZVQ9FzVndNXX01cWiYNtU9SG4=; t=1798052170; x=1799261770; 
-	b=ORzOhUapocfiaN2aEijqtI2djZ3Ru0EeQn2HLC2HpOALqc3MUyvMuHxkhaOh0ugyD4M3Q2ViAmX
-	yMnT71+azPomwHsajt+T5LZa/xy7dFNalJUNiel3+cJsmbn3YBMknQrRBm3M/Df7FYStc6l8CldNL
-	lbrTG0uUyfkiTAwt94svaaLrTPDq44vYqIJ7ODbYzmot1przdz0ro4vIavCGCTkzhcH9A0Nq8+9Md
-	HRNbQtdh9JR5O6StxoecOwLNQ79Xr/jw3t5etLKQaJcz+7QdGf//SPqFZ1rEJrhwLGyFPTVrp+MW5
-	WduhhAmg9qBX180bdJCCvxNAmopnU0/VazGA==;
-Date: Wed, 23 Dec 2026 19:55:39 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Andrey Vyetchnost via B4 Relay
- <devnull+andrey.vyetchnost.gmail.com@kernel.org>
-Cc: andrey.vyetchnost@gmail.com, Aaro Koskinen <aaro.koskinen@iki.fi>, Kevin
- Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Tony
- Lindgren <tony@atomide.com>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- linux-omap@vger.kernel.org, devicetree@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] ARM: dts: ti: omap: overo: WiFi nReset and CPU
- supply
-Message-ID: <20261223195539.34aa0052@kemnade.info>
-In-Reply-To: <20261222-overo-fixes-v2-0-8543c7e5609c@gmail.com>
-References: <20261222-overo-fixes-v2-0-8543c7e5609c@gmail.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=niHGVKJQ
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-387486ad5abso3849660eec.0
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 11:01:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798052484; x=1798657284; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YN2+PM11DjXdCIo2OYtGtafibZFcPtUHBp2c8waKBh4=;
+        b=niHGVKJQ7J14h65ni4UKVFq/w+HBVL/tFxKxXG4skGz1JDvJmSqFW0lsS/Z4SopnFV
+         muTiJROxk00dOEYypX3t60QOf4hcMN5nHUAiuHKtVpsRxPa+sxMT5j8glBV617HeNgzQ
+         Szx/ljLfL94hTOAvOlkr56dHst24CFuVB++ujezylVLwq0phElu3W8INnunsrZwMsHo9
+         BkAtPTrYCS+jtaOCz/nvKXpwFzKEUp12PCyCf/O/yQh9vTr2/ogVihE+JllJ08MGIN1i
+         h1EQfguEVEysWcsA75RRUYrcQIJbLvLw3UTDHN42Bh/pUgwpl7Tyd+mtdWEVGyo+e1y5
+         CjRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798052484; x=1798657284;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YN2+PM11DjXdCIo2OYtGtafibZFcPtUHBp2c8waKBh4=;
+        b=y2+oGDyYI1h9My2ukesT7AStyZkgPJLebUnr8iXOa2UtssWzVZxQp+u7b29e0/y4fB
+         a70iTfTuDCixmgvwfjDxBHvjlcP9oSDUk5RBBwvxDAlhLE+BE6uyXOaaqJZSOXDNvpz8
+         FbIIaDIcbslC0GBRmu1CzkJmlnx4QrNtElZUQ4Uig9zWgQcvPSxW8rhTadMY0yaH3DbQ
+         d8Q/k8+OCBYuuFuZm6n8/3z+02xE/3uuGRePwc6Uhdl0LvUk8v1KMQPTG5QTXKwZR9Nw
+         BFubaFrpoumWkkudcQeEecfJwQxyTtTkfNR1h6JJskvwYvwZ00i34ppoDb0O7fxjr3zi
+         Ja+A==
+X-Forwarded-Encrypted: i=1; AL+hErFoOmuyWmEXJUNpkDHSYGSdKVPvM1pL82oCWW413Lcnnlab6jGEGys7ccL+OFzoIxIrCjfTasU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGiYyJGUv8B2q4x6ZopdvbCnUIRr6HMdPJrVKKCAE4RYbvwqknW
+	I6t4PEotQVnIh6JyomMBWllUnuJhtgN2Im1eYMbsOz6yu22ofqAtM2m0
+X-Gm-Gg: AZFdTZfQEkYDgD/3f6xj4MU9bPadZkgd9vBwWZ8eKF9MdOlXPci7xz902LRLZeJVzKZ
+	5SE90qsVWcIeZAaxghWdSTk9QBk2FlEEJyNo4MloUPj3pkrL0Nb802p6usko9kmBOzW7SNcGuG2
+	S0Fgt6cEKov0EelXpnld2jQ400F1/sO0pTaZQxnq1AnbwuNBu4N8izw683MxjlGi2oesQHJ0562
+	AAhPVG7RAGeSsSY+8Q7q8G9SuuT7abHZym8RDlepXbnlJ70oOwf9Dq1PmeZMlhUNNlDxfGyQZjC
+	fkntheX6ZCl6U6KfAGmHk6SZL5FyUraVNPTm0o2s3F4DydxCim8niZv9ALDakTQ4jA0gabC625T
+	EV1bcjrb7QdIQupDnw+YtKP1jbIgTIeVgNVJIcjLX4Xt7b1+3RwkaR9QzvTUB3RS67vWsVDdmd/
+	5gSoW+lEiZCoobB+jhtv1DliZrji6ZtK75TyA3b3eFaCyImSKtRMiPwXMXkVI9OuzLMrzyA6uvR
+	4Q0AKQ42aFpZfzN/Bhqsh81MwqXFg+86VTesQFDf0/rZLhtwZpNkN27lM/1TZVQsmbUsV9Mg2WG
+	D3yjfwdpGKQCjFkJNzk+OZG88xtBQ/ctd5JdDMjjxq4QyQfpBlrnolmg/rilxEMdMumZOSVy4aD
+	gsKN/ClFtryhRn3y1VTmXbeM=
+X-Received: by 2002:a05:7300:8b2c:b0:38a:b5cc:97f7 with SMTP id 5a478bee46e88-38b2787bab6mr7978023eec.28.1798052483544;
+        Wed, 23 Dec 2026 11:01:23 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3652besm46015385eec.19.2026.12.23.11.01.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 11:01:23 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: "D. Wythe" <alibuda@linux.alibaba.com>,
+	Dust Li <dust.li@linux.alibaba.com>,
+	Sidraya Jayagond <sidraya@linux.ibm.com>,
+	Mahanta Jambigi <mjambigi@linux.ibm.com>,
+	Tony Lu <tonylu@linux.alibaba.com>,
+	Wen Gu <guwen@linux.alibaba.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] net/smc: reject CDC messages after connection teardown
+Date: Wed, 23 Dec 2026 11:00:51 -0800
+Message-ID: <20261223190050.2063989-2-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,36 +111,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Tue, 22 Dec 2026 04:50:02 -0700
-Andrey Vyetchnost via B4 Relay <devnull+andrey.vyetchnost.gmail.com@kernel.org> wrote:
+smc_cdc_rx_handler() drops lgr->conns_lock after looking up a
+connection, while smc_conn_free() calls smc_buf_unuse() before removing
+the connection from lgr->conns_all. Because smc_conn_free() only holds
+lock_sock() (sk_lock.owned) and smc_cdc_msg_recv() only takes
+sk_lock.slock via bh_lock_sock(), smc_cdc_msg_recv_action() can
+dereference conn->rmb_desc after smc_buf_unuse() returned or freed it.
 
-> Two device tree fixes for the Gumstix Overo, found while bringing up an
-> Overo FE (OMAP3530 ES3.1) on a Tobi with Linux 6.18.
-> 
-> Patch 1 makes the on-board W3CBW003C WiFi work: its nReset line is
-> described as a fixed regulator without enable-active-high, used as the
-> vqmmc-supply of mmc2, so powering up the card holds the module in reset
-> and it never initialises. It now uses mmc-pwrseq-simple instead.
-> 
-> Patch 2 adds cpu0-supply, so cpufreq raises VDD1 for 550 and 600 MHz
-> instead of running them at the 1.2 V the TWL4030 starts with.
-> 
-> Both were tested on Linux 6.18.67; they apply unchanged to mainline.
-> 
-> Changes in v2:
-> - Patch 1: describe nReset with mmc-pwrseq-simple instead of adding
->   enable-active-high to the regulator (Andreas Kemnade).
-> - Patch 2: unchanged.
-> 
-Reviewed-by: Andreas Kemnade <andreas@kemnade.info>
+Update conn->freed under sk_lock.slock in smc_conn_free() and
+smc_conn_create(), and skip smc_cdc_msg_recv_action() in
+smc_cdc_msg_recv() when conn->freed is set. Found with LLM-assisted
+review, reproduced over Soft-RoCE (rxe) with a test delay before
+smc_lgr_unregister_conn(), and tested in QEMU with KASAN and lockdep.
 
-BTW: regarding bluetooth see
-https://lore.kernel.org/linux-bluetooth/20181110232034.17277-1-andreas@kemnade.info/
+Fixes: a6920d1d130c ("net/smc: handle unregistered buffers")
+Fixes: 69cb7dc0218b ("net/smc: add common buffer size in send and receive buffer descriptors")
+Cc: stable@vger.kernel.org
+Reported-by: Xiang Mei <xmei5@asu.edu>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+---
+v2:
+  - serialize conn->freed updates under sk_lock.slock and clarify the
+    socket locking and guard scope (Sashiko)
+  - add Fixes: 69cb7dc0218b and rebase onto net
+v1: https://lore.kernel.org/linux-rdma/20261021171256.166870-2-bestswngs@gmail.com/
 
-That is missing reset handling, but can be an interesting base anyways.
+ net/smc/smc_cdc.c  | 3 ++-
+ net/smc/smc_core.c | 4 ++++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-Regards,
-Andreas
+diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+index 32d6d03df321..499a2473b79b 100644
+--- a/net/smc/smc_cdc.c
++++ b/net/smc/smc_cdc.c
+@@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, struct smc_cdc_msg *cdc)
+ {
+ 	sock_hold(&smc->sk);
+ 	bh_lock_sock(&smc->sk);
+-	smc_cdc_msg_recv_action(smc, cdc);
++	if (!smc->conn.freed)
++		smc_cdc_msg_recv_action(smc, cdc);
+ 	bh_unlock_sock(&smc->sk);
+ 	sock_put(&smc->sk); /* no free sk in softirq-context */
+ }
+diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+index 747d13adcb7b..b204c5e1ff70 100644
+--- a/net/smc/smc_core.c
++++ b/net/smc/smc_core.c
+@@ -1285,7 +1285,9 @@ void smc_conn_free(struct smc_connection *conn)
+ 		 */
+ 		return;
+ 
++	spin_lock_bh(&smc->sk.sk_lock.slock);
+ 	conn->freed = 1;
++	spin_unlock_bh(&smc->sk.sk_lock.slock);
+ 	if (!smc_conn_lgr_valid(conn))
+ 		/* Connection has already unregistered from
+ 		 * link group.
+@@ -2092,7 +2094,9 @@ int smc_conn_create(struct smc_sock *smc, struct smc_init_info *ini)
+ 	smc_lgr_hold(conn->lgr); /* lgr_put in smc_conn_free() */
+ 	if (!conn->lgr->is_smcd)
+ 		smcr_link_hold(conn->lnk); /* link_put in smc_conn_free() */
++	spin_lock_bh(&smc->sk.sk_lock.slock);
+ 	conn->freed = 0;
++	spin_unlock_bh(&smc->sk.sk_lock.slock);
+ 	conn->local_tx_ctrl.common.type = SMC_CDC_MSG_TYPE;
+ 	conn->local_tx_ctrl.len = SMC_WR_TX_SIZE;
+ 	conn->urg_state = SMC_URG_READ;
+
+base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
+-- 
+2.56.1
+
