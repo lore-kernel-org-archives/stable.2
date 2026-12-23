@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798035076;
-	b=N/KAD5GIkzHzlFKWlH8usFkyGN/ZK4DVy5pWs9HDfiC8db82mNx7MV6zX6XR4lTdO2WN
-	 5oTxaSyOasxXayX/jjeT1NHGXpV6Hb2d59rMIL0vmG06vJEYHYBfPcUczy7m+7f8yD/P6
-	 QQx6xvSznoIcqsHR4zE7kEChPl3NqRzs0KxGqTz/MQO99ptgPAxYF5ojObV5MRZmqHSF7
-	 fTC+q5VyA2Dd9TezXlw0PfBOhDknnaGJfae7wN3PihPfRR9hDMDgd2n+8+lMP8BovCXzt
-	 oa53wJA6/HFZYnH5kqOkF1h8WwSgDDQ3z5itqY7hr2FVo3d+TrIMJmPp8rfbTShRf9A==
+	t=1798035246;
+	b=ii1kUPeR+ysN/DhhQaA0o01OrNPhD9N53Ii8yMeMCBT7InfIFHzpXr8tqozngbxlwYEm
+	 3UrJVnS56pXFoch0Dd0Z+FnkVxQemYM44J+ENcg+5UxFO7+v+3381bcV/Y25VHYuIojb3
+	 8bPUIZ2pGzwFfxlADkHUVRtnlC3y3T0AbmFh2n3mAuWokaBTeltb+BO5zBFKwK/ss51w0
+	 +tvf29J2YAq6FrnU9CEcqk/MeomYi13y4hAnzZdKlKRUtNqAy4gvTGpiRCqQg1j5Xb0QC
+	 DbyvR6Ki3afEsg8JBxGU6Li3H9ozkz4MvrHFx8B4Bqx+/Nh/3YaBe1V8YYuuP0jTsOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035076;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=AlpGi9OU5nMjIF7AsSF8Fv6qubPxVu/1MYtljJ6coOY=;
-	b=Q79qikOhw/YKVRkdWKxoU3Iyn1Mzx7xwmRnDkw2jKNsZeXGo4q3k6WdhaD1v7cxWtosk
-	 H3o2cYN8DQlY6KbtiHXpZ+fy1PNNG8wkneNmqJ+7np7Ld8nFZnwYRMK/kSTVwO7WHGq7h
-	 ekAOL2hn7C9YaNXsYi9WPy8DE3KAOwaUpytZsZIPLrNw8HQKG3ubFFTx039eGbkrRfAhJ
-	 WqTq4qIFlzdLg/e6OPjfQ7fU/lki0myJOLzAV50rVNpqeB06VoRdFohh3E/1gtsDYYEQM
-	 Z3ipvn13PZcGfbGABXhYRvySioDN2e1TYeDQXDax5iB2gIrtClOOyRdV2s8eXPbNAqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035246;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=wNSzvz6ZKrV21OvgbdaBegOJ7nBw9cNaChL8v1cp7Rs=;
+	b=b23AyxqiyP/R6kdCJj1AXQBROFiQRDdvl1snDztNpE6wcJmgRuq7ufk6QPVC/LCmljgt
+	 qteNYd4cPWu+zoyr/9NUS8SVm49DZyyRejM/4ZvigntVPywXwZoT8HuR1qbyg2p/H/mFs
+	 5XlueOaqcQsd8FgvrjpKkMxNvT2Dj3WiUA7C/W+YLSVd1dhaC8F55CVr0YcGekccGYaS1
+	 ApZbWyw0lA7/gjd8lFZhZqMqDyzMTQLWqGollT9CfO+5j9Ezd2ZgII4qw46Sif7TtOXfQ
+	 82PTQqZ1AWVxG2XjfnwIRyXvHJJs0L5BkCHZ8q6exMevzjLo786DEgU2SsoM2FB7Iwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+Ad3Yno;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WNUTrOP0;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A11E8606A31A;
-	Wed, 23 Dec 2026 14:11:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C59F606A31A;
+	Wed, 23 Dec 2026 14:14:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C59F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+Ad3Yno
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 120AF1F000D9;
-	Wed, 23 Dec 2026 14:11:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798035076;
-	bh=AlpGi9OU5nMjIF7AsSF8Fv6qubPxVu/1MYtljJ6coOY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=k+Ad3YnoOwpv9hhzk9a0AGYLjfDkULWioht2DopbrTQXgOdJk61aUGNEJq7Oo/O6i
-	 H9MNn2Hdat+tymvMUNDnS14mCwx5GC1Bceh0HVSHU3vAaTDLMVmaxDWzmhAOv7U1CR
-	 JQB/3/j18Kj3aaEWjVzTblwifMjeoCR5YKvCLhsM7X/sS621OC6C+jEJSFm9BkI2Ol
-	 rlnsYjTNUCVW+OOGaKxBe4J1P9Wp4jGg5nAOFi7ce4zkEsz0f7uGQT0lDn8X62cPWl
-	 QZBO11d7ZUO6K50RW6jjWjMWAX+jxm7UPouXrWPkWSM/9llZa+cSOsKLKaME3oQCNP
-	 +CkajeLmGZF7g==
-Date: Wed, 23 Dec 2026 19:41:08 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: vkoul@kernel.org, neil.armstrong@linaro.org, heiko@sntech.de, 
-	linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Michael Riesch <michael.riesch@collabora.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v2] phy: rockchip: samsung-dcphy: select REGMAP_MMIO
-Message-ID: <ayvWWuMMGWCVUG5W@debian>
-References: <20261203032911.55819-1-hppiscas@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WNUTrOP0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798035245; x=1829571245;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=wNSzvz6ZKrV21OvgbdaBegOJ7nBw9cNaChL8v1cp7Rs=;
+  b=WNUTrOP0SM0QwenHqOiZiGpfdHXrQZOgjdXxaidWGXUzgPzV3KHgzw1O
+   zDonV51Z9BLS1YCiSaQnDzdb7DFoS7V9kfCrFpBLweILz5+Qry+UeYy/S
+   RTpibJfEc4lIX4II0LNGvJgf1btbwthV9JJKSS9+00PvqVcaZQmKwzQaN
+   iSJHGtYTSWVQS50GRXmw1onL0K8nKKK1qR/hqmWsnfbViWAgTAb7sUf5V
+   Z1IcxyZZp6vbMMzJLvkk2AWlp0cmeaC8kt0GauTW0d69VaGRMuqncrr/P
+   rdGEqfzCCEMjCoN+dg5DKD8F7FhJmT6ggldIkPkyD/7sMJt5641YjjQH5
+   A==;
+X-CSE-ConnectionGUID: UQZNQF7dSVWGpcASxhbWfA==
+X-CSE-MsgGUID: v17q9cOvQBKwPYZFAvDBbA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7153691"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7153691"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:14:04 -0800
+X-CSE-ConnectionGUID: I9Nu2ThRSvO9pywFoc9n/g==
+X-CSE-MsgGUID: X3zhMmPbT2O8DFWxtHpByw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19318603"
+Received: from zzombora-mobl1 (HELO localhost) ([10.245.244.189])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:14:02 -0800
+Date: Wed, 23 Dec 2026 16:14:00 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: bin luo <luob87709@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>, Nuno Sa <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] iio: buffer: protect iio_buffer_flush_hwfifo() with
+ info_exist_lock
+Message-ID: <ayvXKMtg9yr2BeZp@ashevche-desk.local>
+References: <20261222111101.389-1-luob87709@gmail.com>
+ <ayqae2076puN6E8q@ashevche-desk.local>
+ <CALa7h7EH85YCS8jvWZGapHv2Dap0OouE7OY82sMvMnvsj2W-xg@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,26 +83,34 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261203032911.55819-1-hppiscas@163.com>
+In-Reply-To: <CALa7h7EH85YCS8jvWZGapHv2Dap0OouE7OY82sMvMnvsj2W-xg@mail.gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Thu, Dec 03, 2026 at 11:29:11AM +0800, Pengpeng Hou wrote:
-> The DCPHY driver calls devm_regmap_init_mmio() but its Kconfig entry
-> does not select the MMIO regmap backend. Select REGMAP_MMIO so that the
-> backend is available whenever the driver is enabled.
+On Tue, Dec 22, 2026 at 09:23:16PM -0600, bin luo wrote:
+> On Tue, Dec 22, 2026 at 05:42:51PM +0200, Andy Shevchenko wrote:
+> > Write message yourself, use AI only for the translations and may be fixing
+> > style mistakes.
 > 
-> The issue was found by our static-analysis tool and manually reviewed.
+> Fair point, sorry about the wording. I'll rewrite the commit message
+> myself and keep it short if a v2 is needed.
 > 
-> Fixes: b2a1a2ae7818 ("phy: rockchip: Add Samsung MIPI D-/C-PHY driver")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Michael Riesch <michael.riesch@collabora.com>
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+> > Also have you checked if any similar fixes have been already sent to
+> > the mailing list earlier?
+> 
+> Yes, I searched lore.kernel.org/linux-iio before sending. The recent
+> info_exist_lock fixes I found were for iio_disable_all_buffers() and
+> inkern.c (fwnode_xlate and iio_read_channel_label), and none touched
+> iio_buffer_flush_hwfifo(). The bug is still present on fixes-togreg
+> and testing as well.
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-
-- Mani
+Thank for checking, make sure you put a comment (not into the commit message,
+just after '---' line) summarising this.
 
 -- 
-மணிவண்ணன் சதாசிவம்
+With Best Regards,
+Andy Shevchenko
+
+
