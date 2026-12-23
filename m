@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.99.251.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797993905;
-	b=HXvX4XO4qVnJHTgEax3X5A0Yg6HfDhuv8ETbyaMy/YyjcGaOkcXcZTWCvQZdAjrhR+Qm
-	 bl3zt1ZjMArgIIH3+qLoGi4rAPnSb3VgEHeEM6eeNlPZRahZ2a6H8pY7JSlBdSLfUoaMF
-	 y83U/5cwOEQpK/t60nXVERVQ1sag18FEIByFDVhyS0YFGQBbKO2XCNOV5bIcdAdPpM0b0
-	 Lf/vYpUgv7xGh8P34Ui2Xe29ojqc58i02x//G3JRA1Fv3G0VuzLIRALbLwNLUlLYS9uhi
-	 UZ5buxC4jzby8WpQWWtNSDB1blyxy17rGp8rSts35HorrPBYDawMm6D+iE8EGOpL+nw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797993905;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
-	bh=yyOfhtsDmMiLdq2i+IwRis3lA1jItJ33izO0goYOxXQ=;
-	b=yoNglwNTn/3g17Zxgrvu9yFwEqSbSyvMR/46YpQ2E1SfSbhhh7/qCJIHP/DMPIiGigxh
-	 tC3ZF43+mMh13Fo9M5qZ9eZMPKJ+gkB7TkaeWhO9rOA6T6tCY09LAwRgWTFqsKFuFhUvo
-	 e+M8Rvjhe3d4wI4qxg8EH+DWRRKdFg+ARGXQSKzY+dBdLWu1qECRcTYKm6e5A5hgyBuA3
-	 ojrj8QBlyLQc+ukzZIO7t4v3V2EM14MC7JSSd2ajRp7Ez+7eiJGsWZ8lAbDCJHWV73paR
-	 vQJzPbDFO9Lvr6PcA0zXlb32KHbAeu0W53yQisOtfH5uj6YGsnHLc1hTWN9gugXWtog==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fyffe.ca;
-	spf=pass smtp.mailfrom=fyffe.ca;
-	dkim=pass header.d=fyffe.ca header.i=@fyffe.ca header.a=rsa-sha256 header.s=20180930 header.b=Oq9XgXyO;
-	arc=none smtp.remote-ip=192.99.251.43
-Received: from mail.itperspective.ca (mail.itperspective.ca [192.99.251.43])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9EDEA606A31A;
-	Wed, 23 Dec 2026 02:45:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EDEA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fyffe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fyffe.ca
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797994784;
+	b=gd3wKj+hUS0EAaDEML1Pi+Gz5CB2TogDs4edXYS/6fF8HX7753W5Pv/20kITNwSvegPH
+	 vH3bsd5JlC33UNtRWmS8hNFy2UD7GGc5R1yuJIiZBVEik6P8UUq61ptQSJRPM+tmd6ro9
+	 fqph2awcXARwlA9sU2eG90JPZTOQSnQidUexP0PDON0QSHq+YoNABXQLimGixnOAgh8k6
+	 4xDbfaSY4dcYmy2JY2FY06yNryxISep4ip1iTSqcpWC0yc1mrAT/wQ6TTVVT5KyyKDUi9
+	 M4lOWsi1NCDJhtdcifQOkkYkIWu5dmbfHzHVshPYsWJMR6X7FADgVxgTNR3UUIBQVqA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797994784;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=HJGAAtmGbmP6fGiDPKn0ZUoTWSNU4cUgF2DnyOxoOwM=;
+	b=ZkfEpdO70VuzU49nq6YI+nYG7y5wCmeAq8ytxE9LL3xFBLaGHYmXd0Dp2TraP/6r95e2
+	 Qz6TZkW9v+4YhMiRTEDaQy4+Frs+O2SnLAquXjhcMEu9NM/TFysOxIBYUtXP/2PAv55os
+	 E3ci3Gumwtf+xqjqYOJx76fHYUW6xH1v5e6MCOPW0i4kgEIS8B8wFjk4VglqURu88qa8R
+	 G0UmuTo4zOCthG3vmmJ3VNHyxd+PyFnbWwQQT4yXG/Thj8i8wtLxm8GRN8ZRizqY+Ggu3
+	 KLV6JPA6XHXEYM/h+Ghr3NLSPdIrGIG5224Z1iLVNPKkF871WqnjShzRvZXRMCAKvbQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9sA0b3u;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBABD606A31A;
+	Wed, 23 Dec 2026 02:59:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=fyffe.ca header.i=@fyffe.ca header.a=rsa-sha256 header.s=20180930 header.b=Oq9XgXyO
-Received: from gentoosaurus.woody.pithed.org (bras-base-toroon0569w-grc-50-184-147-187-18.dsl.bell.ca [184.147.187.18])
-	by mail.itperspective.ca (Postfix) with ESMTPSA id 300AD80060;
-	Tue, 22 Dec 2026 21:45:03 -0500 (EST)
-From: Ian Fyffe <kernel@fyffe.ca>
-To: netdev@vger.kernel.org,
-	regressions@lists.linux.dev
-Cc: Heiner Kallweit <hkallweit1@gmail.com>,
-	nic_swsd@realtek.com,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Javen Xu <javen_xu@realsil.com.cn>,
-	Brian Norris <briannorris@chromium.org>,
-	Thorsten Leemhuis <linux@leemhuis.info>,
-	Ian Fyffe <kernel@fyffe.ca>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] r8169: suspend and resume phylink during system sleep
-Date: Tue, 22 Dec 2026 21:44:27 -0500
-Message-ID: <20261223024427.8663-1-kernel@fyffe.ca>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9sA0b3u
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797994783;
+	b=kf3DiaQmCEWX++/S39Y5b0EMKRLUMqQba4rH404nWsTRP1mTgOdNNjGzVgINN28f7a1n
+	 gXLST6D2Wvxw9iVDDc8q3sk46V9ZHYfkHorGLUyEvz0oSR/lPvjuOhgTcScW76CL709VG
+	 85OOTJFSCvX3C1dv61xKzC5DzfmKBtMjsSSh+4UgwWXcljBKSGBow/vs3KhrnQrpBqyYv
+	 N4cu3ycrsnWh41uO+sqQTj0AjLBD9Fc368fr8+zqS1hBdn7gyBngHKPM+0kt1Oo3s6htK
+	 tf2XqYwM+weH+QZJ4gDWs3pvV1HPpxfJdck9W4MRuaMquUIJyYS/PiwOoUcZfoo0pQg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797994783;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=HJGAAtmGbmP6fGiDPKn0ZUoTWSNU4cUgF2DnyOxoOwM=;
+	b=Cdld5lzTVB8FiJfU+PXA4GVwKYDTopzQJYv/VUDWAnVCMp5XX0Y39KYejqnerPEAVsJ+
+	 ycg9H0NDOhA27hRggJFNCErVcs4fowjF6FG2jBYaDL1YJuasfeqbhzOe2gC71CJ4kvEua
+	 9KU7QMirKr3ww03ej6FUxWuh4/zVFYZZFQvJKPOqd7qodzjSJPyfmNJLWgNfduV9Mgtxo
+	 tQyVTIZRVvX++J3NayerL3YuO3qlv//7NdQGyiPWOh9erwO0EH2g0LAxcpUfrHLS5HmEk
+	 TLozT/ZEquv4zYVzIuAo+TIwMyB/CwHipcWKIzheS0wIkb+fubt5QhTbT7yvEkEstfw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id EDECE1F000D9;
+	Wed, 23 Dec 2026 02:59:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797994783;
+	bh=HJGAAtmGbmP6fGiDPKn0ZUoTWSNU4cUgF2DnyOxoOwM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=b9sA0b3u/iLNQcd2Aw9twrtvoRn8SsQzzc7cxuLIpQfHj3TaUT6Afgqt5UuwlPTwg
+	 F8rC3cCKSsN8RvneGheqAEYv013ol3lgKkUxRzIhCi+e2LPyqt9IpGuQZMGs+vu7oi
+	 9PU/GpT4nKW9/+YlhJ+dqyzYgw46mySxvpGgoFFM1/Lcab2N113aYE0TceYqW//0zn
+	 O/QnqQ+ZnmKFJf/6QvZvRbyw0blCu3XmvDyMCAGt6cfWXGM0EnCjcCX9lINuQ7otpJ
+	 rmCTyFQdR3AY/3G/xYcMEYpOELeuXdaoqHRHFkAJXEuj6uHtHO1Gwl1qUcKB48ce4L
+	 RMiGwRgIwqGBw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 53D3056D63;
+	Wed, 23 Dec 2026 02:59:42 +0000 (UTC)
+From: zzallirog via B4 Relay <devnull+zzallirog.gmail.com@kernel.org>
+Date: Wed, 23 Dec 2026 04:59:42 +0200
+Subject: [PATCH] block, bfq: fix null pointer dereference in
+ bfq_end_wr_async()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,171 +83,159 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fyffe.ca; s=20180930; t=1797993903; bh=yyOfhtsDmMiLdq2i+IwRis3lA1jItJ33izO0goYOxXQ=; h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding; b=Oq9XgXyOJjvr//cO1aKpBQ1Cy2m7Zp4yEm1OGDwuCl147Dq3YApG7oE1QiBO9Y+BoSuyC9zPsLhv+6/FZ+N9OlYNHHdZeR1EwmMl/ssEGzRrwQX3rnLi1RR2aeQ27HKZySPiOYQoIRH3yTgUHrc+ULUCAxiRyQ15z20bBhAmcZ0=
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-bfq-end-wr-null-v1-1-76c67c491baf@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAB05K2sC/yXMQQ7CIBBA0as0s3YSO0QjXqVxAWXQMYRWKNWk4
+ e5SXb7F/xtkTsIZrt0GiVfJMsWG/tDB+DDxziiuGehI555IofUv5OjwnTCWEPCkyRln9EVZD62
+ aE3v5/I7D7e9c7JPHZd9ArV8gL7jRcwAAAA==
+X-Change-ID: 20261223-bfq-end-wr-null-592dada983bf
+To: Yu Kuai <yukuai@fygo.io>, Jens Axboe <axboe@kernel.dk>
+Cc: Tejun Heo <tj@kernel.org>, Josef Bacik <josef@bacik.io>, 
+ Zheng Qixing <zhengqixing@huawei.com>, linux-block@vger.kernel.org, 
+ cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, zzallirog <zzallirog@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797994781; l=5666;
+ i=zzallirog@gmail.com; s=20261223; h=from:subject:message-id;
+ bh=0ko972+ZxpZtGnO5ohrp0KZbX+Kgf933fmKXwBnf8Iw=;
+ b=QsaG2GV86KgHkudZ706F11uuKWl1k+jTUrzMnYz6L1aLwLFEQ2LxRT4MHdFTfcRrpn25gIh9k
+ MdiDATVMeeZBYWRneUOuG66WCrsuN5akzeTTivjfe/P+LeGafQcEFDg
+X-Developer-Key: i=zzallirog@gmail.com; a=ed25519;
+ pk=lZz+81R9r898iMEbjgrAixZS1qFnOWjDZHnIMbutqi4=
+X-Endpoint-Received: by B4 Relay for zzallirog@gmail.com/20261223 with
+ auth_id=1972
+X-Original-From: zzallirog <zzallirog@gmail.com>
+Reply-To: zzallirog@gmail.com
+Content-Transfer-Encoding: 7bit
 
-I noticed SMB transfers topping out at about 12 MB/s after resume on an
-RTL8125B. With Wake-on-LAN disabled, a link that was up at 2.5Gbps
-before suspend to RAM comes back at 100Mbps, and no link change is
-logged across the resume. A 1Gbps link drops to 100Mbps the same way. I
-reproduced this on v7.4, net and net-next, and on a second machine
-running Ubuntu's 7.0 kernel, which has the phylink conversion
-backported.
+From: zzallirog <zzallirog@gmail.com>
 
-After resume, mii-tool shows that the PHY only advertises 10Mbps and
-100Mbps modes, although the link partner still offers 1000baseT-FD.
-mii-tool can't show 2.5Gbps, but that mode appears to be lost too, as
-the link doesn't come up at that speed. ethtool still lists the faster
-modes because it reports phylib's copy. Setting the advertisement again
-with ethtool restores 2.5Gbps without taking the interface down.
+Writing 0 to the low_latency attribute of bfq oopses if the queue was
+switched to bfq while a removed cgroup had bios in flight, and these
+bios are still not done:
 
-Before commit 8a3c76523e44 ("r8169: add support for phylink"),
-rtl8169_down() called phy_stop() and rtl8169_up() called phy_start(),
-which makes phylib write the advertisement back to the PHY. These
-functions run during system suspend and resume also. The phylink
-conversion moved the stop and start calls to the close and open paths,
-so with WoL disabled, nothing restores the advertisement on resume. And
-since r8169 sets mac_managed_pm, phylib doesn't do it either.
+  BUG: kernel NULL pointer dereference, address: 0000000000000160
+  #PF: supervisor read access in kernel mode
+  Oops: Oops: 0000 [#1] SMP
+  CPU: 1 UID: 0 PID: 206 Comm: sh Not tainted 7.3.9 #1 PREEMPT(full)
+  RIP: 0010:bfq_end_wr_async_queues+0x18/0x70
+  Call Trace:
+   <TASK>
+   bfq_end_wr_async+0x6c/0xb0
+   bfq_low_latency_store+0xfa/0x120
+   elv_attr_store+0x5a/0x80
+   kernfs_fop_write_iter+0x108/0x160
+   vfs_write+0x126/0x190
+   ksys_write+0x65/0xa0
+   do_syscall_64+0xbc/0x300
+   entry_SYSCALL_64_after_hwframe+0x4b/0x53
+   </TASK>
 
-Call phylink_suspend() and phylink_resume() during system sleep if the
-interface is running. As in v7.3, this stops the PHY before shutting
-down the MAC.
+Since commit 5e9220389920 ("blk-cgroup: skip dying blkg in
+blkcg_activate_policy()"), blkcg_activate_policy() skips a blkg that
+blkg_destroy() has already unhashed, so such a blkg gets no bfq policy
+data. It stays on q->blkg_list until blkg_free_workfn() runs, that is,
+until the last bio that refers to it is done. When blk-throttle holds
+these bios back for a limit of the parent cgroup, that takes seconds.
+bfq_end_wr_async() walks q->blkg_list and passes blkg_to_bfqg(blkg),
+which is NULL for this blkg, to bfq_end_wr_async_queues().
 
-Stopping the PHY clears the link partner's advertisement, which
-phylink_speed_down() needs to reduce the link speed for WoL. Move that
-call out of rtl_prepare_power_down() so that it runs before phylink is
-stopped. Runtime suspend and shutdown still reduce the speed. Closing
-the interface no longer tries to, because phylink was already stopped
-there and the call had no effect.
+A queue that was just switched to bfq has low_latency set, so the first
+0 written to the attribute takes this path.
 
-Pass false for mac_wol even with WoL armed. The PHY is reset on resume,
-so it needs the full restart. With mac_wol set, phylink restored the old
-link state instead, and the carrier stayed up after the cable was pulled
-during sleep. The PHY stays powered for WoL because phy_suspend() leaves
-it alone while wol_enabled is set.
+The task dies with q->blkcg_mutex, q->queue_lock and bfqd->lock held and
+interrupts disabled. Every CPU that submits IO to the disk after that
+spins on bfqd->lock in bfq_bio_merge() with interrupts disabled. If it
+is the system disk, the machine hangs.
 
-With this patch, the RTL8125B comes back at 2.5Gbps with WoL disabled
-and enabled, and a 1Gbps link comes back at 1Gbps. With WoL enabled, the
-link drops to 10Mbps during sleep and a magic packet still wakes the
-machine, both from sleep and from poweroff. If the cable is pulled
-before or during sleep, the link returns at 2.5Gbps once it is plugged
-back in. I also checked suspending with the interface down and bringing
-it up afterwards. A kernel with CONFIG_PROVE_LOCKING and
-CONFIG_DEBUG_ATOMIC_SLEEP enabled showed no warnings from this code. I
-did not run the networking selftests, as they don't appear to cover
-suspend.
+Skip the blkgs that have no bfq policy data. They have no async queues
+whose weight raising could be ended.
 
-Claude Code analyzed the source, wrote the patch and ran the build
-checks. Codex and Claude also reviewed it and drafted parts of this
-description. I reproduced the bug, ran the hardware tests, reviewed the
-change and edited the description.
+Found with the help of an AI coding assistant (Claude).
 
-Fixes: 8a3c76523e44 ("r8169: add support for phylink")
+Fixes: 5e9220389920 ("blk-cgroup: skip dying blkg in blkcg_activate_policy()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ian Fyffe <kernel@fyffe.ca>
+Signed-off-by: zzallirog <zzallirog@gmail.com>
 ---
-v2:
- - Do the WoL speed-down before stopping phylink. In v1 it ran after,
-   so the link stayed at full speed during sleep (Sashiko).
- - Explain why the link drops to 100Mbps. v1 said both ends still
-   advertise 2.5Gbps, but that came from ethtool, which doesn't read
-   the PHY.
- - Explain why mac_wol is false.
+How this was made: a machine of mine hung, with nothing in the log, at
+the end of a script that removes a throttled cgroup, selects bfq and
+writes 0 to low_latency. An AI coding assistant (Claude) found the path
+above by reading the code, wrote the reproducer, this patch and its
+changelog, and ran the tests below. The hang is tied to this bug only by
+the reproducer. If you prefer another fix, please take this as a report.
 
-I couldn't reproduce the slow link after a runtime resume, so v2 doesn't
-restart the PHY there.
+Reproducer (cgroup v2, as root):
 
-v1: https://lore.kernel.org/netdev/20261218010636.260827-1-kernel@fyffe.ca/
+ 1. Create a cgroup P with "+io" in cgroup.subtree_control, and a
+    cgroup C in it.
+ 2. Write "none" to queue/scheduler of the disk.
+ 3. Write "MAJ:MIN rbps=4096" to P/io.max.
+ 4. Drop the page cache and let a task in C read a large file from the
+    disk with buffered reads. Its readahead waits in blk-throttle.
+ 5. After 0.7 s kill the task with SIGKILL and remove C. cgroup.stat of
+    the root cgroup shows nr_dying_subsys_io 1.
+ 6. Write "bfq" to queue/scheduler.
+ 7. Write "0" to queue/iosched/low_latency. This write oopses.
 
- drivers/net/ethernet/realtek/r8169_main.c | 30 ++++++++++++++++++++---
- 1 file changed, 26 insertions(+), 4 deletions(-)
+Results in a QEMU guest with 2 CPUs and an emulated NVMe disk. The two
+v7.3.9 kernels have PROVE_LOCKING, PROVE_RCU and DEBUG_OBJECTS:
 
-diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
-index 0d51ac9123..4aa5075765 100644
---- a/drivers/net/ethernet/realtek/r8169_main.c
-+++ b/drivers/net/ethernet/realtek/r8169_main.c
-@@ -3001,10 +3001,8 @@ static void rtl_prepare_power_down(struct rtl8169_private *tp)
- 	    tp->mac_version == RTL_GIGA_MAC_VER_33)
- 		rtl_ephy_write(tp, 0x19, 0xff64);
+ - v7.3.9: oops at the first attempt in 3 boots out of 3.
+ - v7.3.9 with this patch: 3 attempts out of 3 passed. A loop of none,
+   io.cost.qos on, a write limit of 30 MiB/s on P, a cp in a new C, cp
+   killed, C removed, limit lifted, io.cost.qos off, bfq, low_latency 0,
+   with other cgroups doing IO and being created and removed at the
+   same time, ran 144 cycles in 6.5 minutes without a warning.
+ - v7.3.9 as built by CachyOS (7.3.9-1; its bfq-cgroup.c and
+   blk-cgroup.c are those of v7.3.9): oops at the first attempt in 4
+   boots out of 4. The loop oopsed in cycles 2 and 4, and in cycle 69
+   when nothing else did IO. With any one of the following changes to
+   the steps, 3 attempts out of 3 passed: step 7 left out; C not
+   removed in step 5; the limit lifted after step 6 and step 7 done
+   once nr_dying_subsys_io was 0; bfq selected while C was alive;
+   low_latency already 0 before step 5.
+
+Built and run: v7.3.9 only. By reading, master, 7.4.y, 7.3.y, 7.2.y,
+6.18.y, 6.12.y and 6.6.y have 5e9220389920 and the same walk without a
+check. The patch applies as is down to 7.2.y. In 6.18.y, 6.12.y and
+6.6.y one context line differs: git am rejects the patch, patch(1)
+applies it with fuzz 1. 6.1.y has 5e9220389920 too, but blkg_destroy()
+takes the blkg off q->blkg_list there, so it is not affected.
+
+Not covered: blk_should_throtl() uses the throtl_grp of the bio's blkg
+without a check as well. To get there, a bio must take its blkg, the
+cgroup must be removed and blk-throttle activated on the disk, and only
+then the bio submitted. I found no practical way to do that and did not
+try it.
+
+The same commit is on a branch, on top of master of 2026-12-22:
+https://github.com/zzallirog/linux/tree/bfq-end-wr-async-null
+---
+ block/bfq-cgroup.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/block/bfq-cgroup.c b/block/bfq-cgroup.c
+index 6039c63..a9c8eef 100644
+--- a/block/bfq-cgroup.c
++++ b/block/bfq-cgroup.c
+@@ -953,6 +953,10 @@ void bfq_end_wr_async(struct bfq_data *bfqd)
+ 	list_for_each_entry(blkg, &q->blkg_list, q_node) {
+ 		struct bfq_group *bfqg = blkg_to_bfqg(blkg);
  
--	if (device_may_wakeup(tp_to_dev(tp))) {
--		phylink_speed_down(tp->phylink, false);
-+	if (device_may_wakeup(tp_to_dev(tp)))
- 		rtl_wol_enable_rx(tp);
--	}
- }
- 
- static void rtl_set_tx_config_registers(struct rtl8169_private *tp)
-@@ -5923,6 +5921,16 @@ rtl8169_get_stats64(struct net_device *dev, struct rtnl_link_stats64 *stats)
- 	pm_runtime_put_noidle(&pdev->dev);
- }
- 
-+/*
-+ * Reduce the link speed for WoL. Must run before phy_stop(), which clears
-+ * the link partner's advertisement that phy_speed_down() needs.
-+ */
-+static void rtl_wol_speed_down(struct rtl8169_private *tp)
-+{
-+	if (netif_running(tp->dev) && device_may_wakeup(tp_to_dev(tp)))
-+		phylink_speed_down(tp->phylink, false);
-+}
++		/* a blkg that was dying when bfq was activated has no bfq data */
++		if (!bfqg)
++			continue;
 +
- static void rtl8169_net_suspend(struct rtl8169_private *tp)
- {
- 	netif_device_detach(tp->dev);
-@@ -5951,6 +5959,10 @@ static int rtl8169_suspend(struct device *device)
- 	struct rtl8169_private *tp = dev_get_drvdata(device);
- 
- 	rtnl_lock();
-+	rtl_wol_speed_down(tp);
-+	/* mac_managed_pm is set, so phylib won't stop the PHY for us */
-+	if (netif_running(tp->dev))
-+		phylink_suspend(tp->phylink, false);
- 	rtl8169_net_suspend(tp);
- 	if (!device_may_wakeup(tp_to_dev(tp)))
- 		clk_disable_unprepare(tp->clk);
-@@ -5962,6 +5974,7 @@ static int rtl8169_suspend(struct device *device)
- static int rtl8169_resume(struct device *device)
- {
- 	struct rtl8169_private *tp = dev_get_drvdata(device);
-+	int ret;
- 
- 	if (!device_may_wakeup(tp_to_dev(tp)))
- 		clk_prepare_enable(tp->clk);
-@@ -5972,7 +5985,14 @@ static int rtl8169_resume(struct device *device)
- 	if (rtl_is_8116af(tp))
- 		rtl_lowpower_hidden_functions(tp->pci_dev);
- 
--	return rtl8169_runtime_resume(device);
-+	ret = rtl8169_runtime_resume(device);
-+
-+	rtnl_lock();
-+	if (netif_running(tp->dev))
-+		phylink_resume(tp->phylink);
-+	rtnl_unlock();
-+
-+	return ret;
- }
- 
- static int rtl8169_runtime_suspend(struct device *device)
-@@ -5986,6 +6006,7 @@ static int rtl8169_runtime_suspend(struct device *device)
- 
- 	rtnl_lock();
- 	__rtl8169_set_wol(tp, WAKE_PHY);
-+	rtl_wol_speed_down(tp);
- 	rtl8169_net_suspend(tp);
- 	rtnl_unlock();
- 
-@@ -6002,6 +6023,7 @@ static void rtl_shutdown(struct pci_dev *pdev)
- 	struct rtl8169_private *tp = pci_get_drvdata(pdev);
- 
- 	rtnl_lock();
-+	rtl_wol_speed_down(tp);
- 	rtl8169_net_suspend(tp);
- 	rtnl_unlock();
- 
+ 		bfq_end_wr_async_queues(bfqd, bfqg);
+ 	}
+ 	bfq_end_wr_async_queues(bfqd, bfqd->root_group);
 
-base-commit: 3c6ab409dff7480e596f2d1e1e5e29bd583e2d26
--- 
-2.56.1
+---
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+change-id: 20261223-bfq-end-wr-null-592dada983bf
+
+Best regards,
+--  
+zzallirog <zzallirog@gmail.com>
+
 
