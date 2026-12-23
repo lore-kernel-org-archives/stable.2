@@ -1,63 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798019507;
-	b=CEYWrVhas/Vdz9w1k0q8yg2ODwTTOJo+AVeUtb7rYGbOWxy7MzeQP58JB5xKfv4ZlsDi
-	 vTJH7+XcKNxbBfvxfqEK+3cyU34YI2JoVcn/U/QewB38R+jCX5i8dKEP4Sobx6YI4PVfD
-	 m17rJ3EeholFziEO3r4CrDTHvdPHRrh5IiC9P077KP+6geDvqx8YhHQYq46SnyRKAcReO
-	 D/ygQVDEjck4IE2mkmYSMMYDvlzhbIcEDzKz7djUdfQ9Kx5shv3Jl98I/1OgTAx4E+yyI
-	 cfbXWpgRAcbritaXgZjIAM1f3sx5LD1pAn1Y2TXipIfapzuhugVOQ7WoaXw42w0elYw==
+	t=1798019843;
+	b=L5Db9TGKp0EWwKGbHBg5lMq9E+ZZYObp0oRatKSseqH1DL8Zbzv2ktskYTAVKXQfWXLP
+	 59INBruTEJKK/M4NMQosGyOqIVY20M4KahJzD8V5S/t7Bc0s9T+BigQe6dU7xrFYysDFG
+	 u/ikYqN0mK2HoSuOlosHDBYFElFcNHXDCEW9BLM1ZzDIHZuL4+ZcOAlv9l/4/pWiwehHX
+	 paLPVpnDNliA9O/8SScarQfTQRgU+d9v2WyYv6cbxQSCUlBRk5me4vhbQfM0bAfpzRA3v
+	 /KxGSrinCy3LzVdEn6r/BcX1KzIdKqKpXv4I7kvNs163B79zIjCUCsui3+Ohm7dunGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798019507;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:MIME-Version:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:X-Sender:
-	 Content-Type:Content-Transfer-Encoding:X-Spam-Report:X-Spam-Score:
-	 X-Spam-Bar:X-Rspamd-Score:X-Rspamd-Action:X-Rspamd-Bar;
-	bh=FR28JheqoBW+cSdAvq+VpGOM9j9f+MnTOWXZIHU+9no=;
-	b=yR12YJcAXQ65UryfWkFcvgEeVKmw6/Jv8qvGq6tbFDnqz5EBit8WRapKT1VkQFkZf+UW
-	 JqcDuTrsCHceJPWxOQr1gXZjCv9qMR+F3TCeAPKq3tyF3SGbhxMEOXaF+8T+txpETr1TP
-	 bpgbpuups8F8Vz9cE6VVmQCrE1KJMbpxzeqTAKpL20QvfGSZ/QfAZeV3/1rYWV1s72YAs
-	 aqu3rBkM+ZQzh7Avc2Ch0w9eUd0LpxHkVKVxiABtJr9LgHtEU/nviNLKUeZHOlHOysqAf
-	 immr4xLoM2iDxgw4cUO2+V/Oi2Aekha0m/p8t7T7YUMWdChKZpBVlAi1jSRhE7J4jZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798019843;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=qK0QF/uxtyp+jjS1LcWoATZC3R2Sy9Bka/QEshwDU9M=;
+	b=GEJUv9GtzzK8T0eP0wl+ZdJhsTukvjUOawyNuUHgiBcv1nO3cylIq7gohd9lfJCdRtYA
+	 i8LrswSUvB+1ZTUtL58cIzI73+1QcAg1/paLzopZquvJfOyfiMWd6nNX0yZ37nbHQJSxr
+	 F1ZEKsbNm+KHCtzWWDwVXhCr8vS4Zjm1RrRsG22QXJTeREg1oUOiPYy0BJBQh1xUb0aoo
+	 2knndI2OD6hEXQtW6u1Vg7A4XWhJwY6MReQOv/LM+Owmht/w9y2XHmUtpefpHWPKY+pBd
+	 ZaT1z92X5//TSLwJ3D/fDotXWERhPsNu/EU415YK3ZbFQa15FK0uOjaJ9OIZi8skSYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=l4sErU6Q;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="Qn/Q5a0B";
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91181606A31A
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 09:51:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91181606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 528C7606A31A;
+	Wed, 23 Dec 2026 09:57:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 528C7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=l4sErU6Q
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:Content-Type:Message-ID:Subject:Cc:To
-	:From:Date:MIME-Version:From:Reply-To;
-	bh=FR28JheqoBW+cSdAvq+VpGOM9j9f+MnTOWXZIHU+9no=; t=1798019506; x=2113379506; 
-	b=l4sErU6Q6D+sKc6gizMhATU8DHg0qWLF2UHyJk95mI25DHloOep4f/5LEiUGTRkXyXp7KaIFDyr
-	CeXOcNaITILmjsfYHedZfKxjA3a5Xd8e2kRDGb0Vfz7VxjZlmhaxLBdhRPWIjSL0ppPIhgBmPD3xI
-	Wj/gUXy4oP0lO5y2pZKput7EJvWegI5ODwHsjNFc6P+f4D7TEgoDhmwyhwknqir9feb2d8dqdZ0Bu
-	yKj7yND52FEFLmokp1eA7lowzuad4ODFCUc/VPnfAqWXBMo7WK9Cc4FYHR2wSeflvlm3W+W8KdALn
-	JxtucXirKICZNHCMgV+JCaserPfj0IwLwU4w==;
-Received: from maestria.local.igalia.com ([192.168.10.14] helo=mail.igalia.com)
-	by fanzine2.igalia.com with esmtps 
-	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <mwen@igalia.com>)
-	id 1xgJ0Z-00000009Qpr-3cYC;
-	Wed, 23 Dec 2026 10:51:43 +0100
-Received: from webmail.service.igalia.com ([192.168.21.45])
-	by mail.igalia.com with esmtp (Exim)
-	id 1xgJ0Y-00000004hwe-3qgc;
-	Wed, 23 Dec 2026 10:51:43 +0100
-Received: from [127.0.0.1] (helo=webmail.igalia.com)
-	by webmail.service.igalia.com with esmtp (Exim 4.98.2)
-	(envelope-from <mwen@igalia.com>)
-	id 1xgJ0Y-000000065Vt-3H0O;
-	Wed, 23 Dec 2026 10:51:42 +0100
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Qn/Q5a0B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=qK
+	0QF/uxtyp+jjS1LcWoATZC3R2Sy9Bka/QEshwDU9M=; b=Qn/Q5a0BCvFUrHVSkm
+	LykW0d/UNiLZk0nkrh7L0vVQZkPF61cpYKcRfbI4WyBlK7GffwK0HWLJKWZsNoeO
+	eER2oo15Y3Jdel5/GJ0k3xkcrgycamShLrq/ljz99nSuS+AvqpCpuFa+q3ROSz5b
+	KZVW4GboXf82NeEWLVnEVmjac=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wCXXMzpmitrfaD0QQ--.15788S4;
+	Wed, 23 Dec 2026 17:57:03 +0800 (CST)
+From: "Li Youhong" <dayou5941@163.com>
+To: song@kernel.org,
+	yukuai@fygo.io
+Cc: magiclinan@didiglobal.com,
+	xiao@kernel.org,
+	linux-raid@vger.kernel.org,
+	Li Youhong <liyouhong@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/9] md/llbitmap: wake up IOs waiting for the page if suspend timed out
+Date: Wed, 23 Dec 2026 17:56:47 +0800
+Message-Id: <20261223095654.847848-3-dayou5941@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261223095654.847848-1-dayou5941@163.com>
+References: <20261223095654.847848-1-dayou5941@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,150 +66,59 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 08:51:42 -0100
-From: Melissa Wen <mwen@igalia.com>
-To: Rodrigo Siqueira <siqueira@igalia.com>
-Cc: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, Alex Hung <alex.hung@amd.com>,
- amd-gfx@lists.freedesktop.org, kernel-dev@igalia.com, Daniel Wheeler
- <daniel.wheeler@amd.com>, stable@vger.kernel.org
-Subject: Re: [PATCH] drm/amd/display: Only apply a new CRTC regamma in a
- stream update
-In-Reply-To: <20261222223422.1295414-1-siqueira@igalia.com>
-References: <20261222223422.1295414-1-siqueira@igalia.com>
-Message-ID: <80a1161fd9671f845a61968c13fc94d7@igalia.com>
-X-Sender: mwen@igalia.com
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Spam-Report: NO, Score=-4.9, Tests=ALL_TRUSTED=-3,BAYES_00=-1.9,KAM_DMARC_STATUS=0.007
-X-Spam-Score: -48
-X-Spam-Bar: ----
-X-Rspamd-Score: -3.0
-X-Rspamd-Action: no action
-X-Rspamd-Bar: ---
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wCXXMzpmitrfaD0QQ--.15788S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KFy5Gr4kuw4xGFyfKw1kuFg_yoW8AFWfpr
+	WfKr4FkFs5JF42ga1UAwsrZF1Yvan7trZ3Cry8Aas5Za15KFZ5tw48GFW0q3Z7Crn5JFy5
+	Jw45Wa93Ga4UCrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jqeHDUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+g+HNmsrmu8RbwAA3P
 
-On 22-12-2026 21:32, Rodrigo Siqueira wrote:
-> With Gamescope on DCN321/DCN401 driving a 4K DP display at 120Hz or
-> 240Hz, a white flash appears for a few frames when the cursor is hidden.
-> While the cursor is visible, Gamescope composes on the GPU and outputs
-> content already encoded in PQ. When the cursor is hidden, it switches to
-> direct scanout, so the display must now apply the PQ regamma itself.
-> This transition changes the CRTC regamma without a modeset.
-> 
-> Without a modeset, the old and new CRTC states share the same
-> dc_stream_state. However, amdgpu_dm_atomic_setup_commit() writes the new
-> output TF directly into that shared stream before commit_tail runs, so
-> the stream carries the new regamma while the old planes are still in
-> use.
-> 
-> To address the issue where the stream is shared with the old state,
-> build the output TF in a buffer owned by the new dm_crtc_state and pass
-> it to DC through a new dc_stream_update field, out_tf_update, so DC
-> applies it with the new CRTC state. This modification avoids the double
-> PQ regamma and addresses the white flash issue.
-> 
+From: Li Youhong <liyouhong@kylinos.cn>
 
-Good catch, with this fix we can restore the use of SubVP.
+llbitmap_suspend_timeout() kills the percpu reference of a page and
+waits for in-flight writes to be done, so that daemon can clear dirty
+bits for the page. If it times out, the percpu reference is resurrected
+and the page is skipped.
 
-Thanks!
+However, IOs that hit the page while the reference was dying are waiting
+in llbitmap_raise_barrier():
 
-Reviewed-by: Melissa Wen <mwen@igalia.com>
+	wait_event(pctl->wait, !percpu_ref_is_dying(&pctl->active));
 
-> Cc: stable@vger.kernel.org
-> Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/4877
-> Signed-off-by: Rodrigo Siqueira <siqueira@igalia.com>
-> ---
->  .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c  | 18 ++++++++++++++++++
->  .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h  |  8 ++++++++
->  .../amd/display/amdgpu_dm/amdgpu_dm_color.c    |  2 ++
->  .../drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c |  2 ++
->  4 files changed, 30 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> index 83eb5a7a15c6..9055e6317213 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> @@ -4379,6 +4379,7 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_commit *state,
->  			bundle->stream_update.output_csc_transform =
->  				&acrtc_state->stream->csc_color_matrix;
->  			bundle->stream_update.out_transfer_func =
-> +				acrtc_state->out_tf_update ? acrtc_state->out_tf_update :
->  				&acrtc_state->stream->out_transfer_func;
->  			bundle->stream_update.lut3d_func =
->  				(struct dc_3dlut *) acrtc_state->stream->lut3d_func;
-> @@ -5371,6 +5372,23 @@ STATIC_IFN_KUNIT int amdgpu_dm_atomic_setup_commit(struct drm_atomic_commit *sta
->  		    (dm_new_crtc_state->base.color_mgmt_changed ||
->  		     dm_old_crtc_state->regamma_tf != dm_new_crtc_state->regamma_tf ||
->  		     drm_atomic_crtc_needs_modeset(new_crtc_state))) {
-> +			/*
-> +			 * The old and new CRTC streams share the same DC
-> +			 * stream; therefore, we should preserve the TF in this
-> +			 * scenario; otherwise, we risk having the wrong TF for
-> +			 * a couple of frames.
-> +			 */
-> +			if (dm_new_crtc_state->stream == dm_old_crtc_state->stream) {
-> +				struct dc_transfer_func *out_tf;
-> +
-> +				out_tf = kvzalloc_obj(*out_tf);
-> +				if (!out_tf)
-> +					return -ENOMEM;
-> +
-> +				*out_tf = dm_new_crtc_state->stream->out_transfer_func;
-> +				dm_new_crtc_state->out_tf_update = out_tf;
-> +			}
-> +
->  			ret = amdgpu_dm_update_crtc_color_mgmt(dm_new_crtc_state);
->  			if (ret) {
->  				drm_dbg_atomic(state->dev, "Failed to update color state\n");
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-> index b17bc1bfc45a..fede4eae54b0 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-> @@ -1146,6 +1146,14 @@ struct dm_crtc_state {
->  	 */
->  	enum amdgpu_transfer_function regamma_tf;
->  
-> +	/**
-> +	 * @out_tf_update:
-> +	 *
-> +	 * Keep track of the TF that is used in the commit setup when the new
-> +	 * and old states share the same DC stream.
-> +	 */
-> +	struct dc_transfer_func *out_tf_update;
-> +
->  	enum amdgpu_dm_cursor_mode cursor_mode;
->  };
->  
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_color.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_color.c
-> index e09a8a686ec9..d5f35ddad325 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_color.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_color.c
-> @@ -1308,6 +1308,8 @@ int amdgpu_dm_check_crtc_color_mgmt(struct dm_crtc_state *crtc,
->  		out_tf = kvzalloc_obj(*out_tf);
->  		if (!out_tf)
->  			return -ENOMEM;
-> +	} else if (crtc->out_tf_update) {
-> +		out_tf = crtc->out_tf_update;
->  	} else {
->  		out_tf = &stream->out_transfer_func;
->  	}
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c
-> index 8d25b034111f..5835463466f6 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c
-> @@ -502,6 +502,7 @@ STATIC_IFN_KUNIT void amdgpu_dm_crtc_destroy_state(struct drm_crtc *crtc,
->  	if (cur->stream)
->  		dc_stream_release(cur->stream);
->  
-> +	kvfree(cur->out_tf_update);
->  
->  	__drm_atomic_helper_crtc_destroy_state(state);
->  
-> @@ -541,6 +542,7 @@ STATIC_IFN_KUNIT struct drm_crtc_state *amdgpu_dm_crtc_duplicate_state(struct dr
->  	state->crc_skip_count = cur->crc_skip_count;
->  	state->mpo_requested = cur->mpo_requested;
->  	state->cursor_mode = cur->cursor_mode;
-> +	state->out_tf_update = NULL;
->  	/* TODO Duplicate dc_stream after objects are stream object is flattened */
->  
->  	return &state->base;
+percpu_ref_resurrect() doesn't wake them up, and if no other page is
+dirty but not expired, the daemon timer will not be armed again, in
+this case, the IOs will hang forever. And since those IOs hold the
+reference of mddev->active_io, mddev_suspend() will hang as well.
+
+Fix this problem by waking up the waiting IOs after the reference is
+resurrected.
+
+Fixes: d119bd2e1643 ("md/md-llbitmap: fix percpu_ref not resurrected on suspend timeout")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
+---
+ drivers/md/md-llbitmap.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/md/md-llbitmap.c b/drivers/md/md-llbitmap.c
+index 1c9fcc746ec6..8af29a06e5c9 100644
+--- a/drivers/md/md-llbitmap.c
++++ b/drivers/md/md-llbitmap.c
+@@ -1112,7 +1112,13 @@ static int llbitmap_suspend_timeout(struct llbitmap *llbitmap, int page_idx)
+ 
+ 	if (!wait_event_timeout(pctl->wait, percpu_ref_is_zero(&pctl->active),
+ 			llbitmap->mddev->bitmap_info.daemon_sleep * HZ)) {
++		/*
++		 * IOs that hit this page while the reference was dying are
++		 * waiting on pctl->wait, wake them up after the reference is
++		 * resurrected, otherwise they will never be woken up.
++		 */
+ 		percpu_ref_resurrect(&pctl->active);
++		wake_up(&pctl->wait);
+ 		return -ETIMEDOUT;
+ 	}
+ 
+-- 
+2.25.1
+
