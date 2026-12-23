@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798041468;
-	b=YC88JypjyspiICS6iJ6qZTXePwxA2+JRTVx5YwhS+HiqGUppdMk1FT0VjQfEOq8nDoa5
-	 z3YPS+3G3OjRNA4Kl2mHi8xK//6HzkQSDNfY/8XCtfIPi1NdhnJr5w2P3xSKdQaTyWRgG
-	 MWWzT7Zq3aLERZK1eq83PSpDsna1sR7XWcQyY/Bs4Lz20/nYsYJFSqQ1nmntu5QYBfA1e
-	 hqiP3ADgXhjzJuZ6SiaqyCvZ3ygrxfjWMpW2pnOBA5Tp1s7F4DUEDFlOTHq8eA9ZodDTq
-	 4bXDss8jxEv3BOpQuJ1oaN0yjSKFaMYkoXsIy+dcpXw8xBeTHuVIbB9K8CNtRk4J16g==
+	t=1798041961;
+	b=gI22E0COrN6oGhWChniqkKbrG0id5KjrPe9eo9nEiLibpsMr+qb7RJtyuyaHtDOhGHXr
+	 OC46vc9fd9tTA3l+2wE5rw7VrJ8wpolfSQfv7CJh5nOJXip2QmK2fC4CRbKSq4DgfUAnP
+	 30rymjLonM7dRvbQSs0pIqepDia21YNA7dKkrZFIQ6dUeWOP1c3KHLZRHRTMVgi5kuD+3
+	 zjf89uEhIMF9yluSHF31pEBdtSrQ8vX2Di0E0xxr9/5iah2Fj3mM0D9DsxUtQ/D8mEjVB
+	 xqz08rjiLm0jU3GHKZNCXHCa/oBhzl4uNdgijJVGi8XbwjCRL4WJiR5mXBhVxTIWZaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798041468;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Z1hxtUfDYTfIMajtdvuT5sobMiz6qSIuet+vgdj/nZw=;
-	b=u9k4i0/vduH7m+2LAu2A/bPiI8thHANqk/eZUkhPlYaFOptYYh+ChQS4lBW59UkG2hG3
-	 T/+lVhqaKiTVTBqxD83iQxNiSU8Z0Ce7Y/4PkqgZ/EPbE/sS5+UARYThGt0GAB3ccGOic
-	 YX6GLODSWPW7M5wX4qHvaJPvWw42LWeqQpMdTRZ7vTYZEbU/MGmJ+VR15BvQt6a2hY+rj
-	 JBFJywDqCBlyyUPHWMLaRC9IClF8xjz57cg5zvRrEb5JBMnbGN2nVh9eqke8gW90LutWT
-	 OcN+lpDzFkK6os8xb3U0/yy77QQCk7LoYxzY50YwtHp00M50C4mzZLI8/GSyfzKGupw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798041961;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=WqdPu1HhlSd874tR64Qf+bxsT2SARQ0IgDzPypu51h0=;
+	b=1U6hhva8lXeGL45LB1xD55Fpy9U1AazKQhowMulJxbWpxBnIrf9UOZ0CXri+WhmljTu2
+	 Ob0o8aj4uv+/q1QJEY/Aa6wldrLzopW7HTO1Zkbqj+SDeOY2Ikb1WmZJ/2P1mLki1T55s
+	 5GnUR59wfO99fZc/Wag3PhPZNscyBB4mSNBWmL0+R8RIKGP5Vhe/gVjVgiJhZzLFHNj8n
+	 drE9w85ya3YdMWwthzl1n/J989QRh2VAH1AwT41gZA6lNUH4jBe1rjofnKTuqG6Yi9R/d
+	 R2RILnoOy1vyjuAOf0/BQNUTTAftwH3sXRSRyJqazShMqtTQRmh1FeOoO+lDXM679eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j11ZsxCi;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mHXZVfh7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0BA9606A31A
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 15:57:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0BA9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DCD58606A31A;
+	Wed, 23 Dec 2026 16:06:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j11ZsxCi
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3bba3c1e0ccso785128a91.3
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 07:57:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798041467; x=1798646267; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Z1hxtUfDYTfIMajtdvuT5sobMiz6qSIuet+vgdj/nZw=;
-        b=j11ZsxCiSlNAMAuSv4C6+qJYT6uPNUMCUYGVGDH7AN7A4xSj1h8YqH/O7gXuVCs86V
-         +zo4YpSF0OXRysBdwXDeYmKApTcuMWPnMcXhpyekiqLXz3zHplvzLbzItSQ/8aAz8L1R
-         wQ8YPRPovQcrz8UkS7OOzmMK2o8p0BuU7OBdcdwzAfJ9Q5JbUUFtFLkMf3AuGpI1NFBD
-         czMjQhni9pjztxeu/oirtn0XfK3fU5RnzXn3J9zGtY/+qNuNVhj0qY+Jus2Hk65xL96L
-         zbi53RT6TkF9Tw2B0EvadK8d1Ltmht20uEtJo32p4/WQL8PTl56ix6c/G55TIWvtwwJ5
-         78Hg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798041467; x=1798646267;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Z1hxtUfDYTfIMajtdvuT5sobMiz6qSIuet+vgdj/nZw=;
-        b=MJw/qxongYyeySRtnh4Bs/SApBxIlEsN3Di5KDJSz4+LPXjMooWCYVpF8eko4JfWrh
-         W1xKq0QSb8ac3SrMvKnmJ6ziIf8Yjn57oSr9D3wQaiqu8uMKgsgiz1o2sCE/XcoCoI5K
-         kd58UvA9ZC1z/YEBTzxmV2m8sZqz6ngQZ2QLr6gRZg/6Srw3r9AdWvRUK/scsmlwkTS8
-         BocuK34HqKGT9lhu/O71UkW3AQJ9DO370wMQFvyFKfCHbYNQh1SVHqc1NebT73kECltZ
-         fzRYbPV1aKtyreO5wUxVqo6ZJHix5A6ILDoKEMZmjJpZ6z09EmdHmi6hl91UMunquk2u
-         iwRQ==
-X-Forwarded-Encrypted: i=1; AL+hErEIeHLPvL52X/Q6GTfMcC7iXCnDGs76ER6K5AxOa2mb6famPtqldp7IAv+1kB4Nm6gyNAsrXFg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgLiXWujMlKEAovNXH4fK9w1C0NIPf21lRnxHrQL1aATvLw7Kz
-	uXyPiVaQdO7mmlgyfhkuFx6ZFmYe8P31v1Q/bu6lE2TrjYExCdGgDVhD
-X-Gm-Gg: AZFdTZcqPKbKwjjGdbH+xXlwQyRCsB4aWygf+exUXwqXYAWa/Tbznu+5tT5rtMoR95/
-	t2Sasx6+OeDodRPkK5Q0JCnalrAHaRA0uPiJaEdAd0tW7jnLuc/zlW/vTACY491l84RT1toPgxF
-	D0nqxDdf16Z48Y3ppoJ/hNg4b9lE1jQ/lL9gu30DNW39up0uEDy4fgIbK7veeTJrH/Gr5GW35ce
-	ibcEkFI6nzqCiLFMl21ziFpqZFGf0ahaMhAvbu0nEPzMHu0QBgt0y2IdvoSzApb8CcVgs563sB9
-	a70YK8KDIpASUgZEEZLYggg8hWJ4d8ELEQ81O8PxR/YzE8CN7pM8ztFooRsBqkZBsW2yYxlYmoY
-	yrPUKXh6wzQd5c4c1tmIvOJaCjDyEmQqpxwAL9PG9U8CoZmG1IJ5l3gSklkgnTm1+V4Z+/fsXay
-	ERNEfHf0qIk9bTbnJCeuisPuzx7gFC4dZu1aueD8yKo3LsgNsP6plwGlHq4mT5Gu3qfPk0xPU8W
-	tpuwTe4qBtLcjoLwR9tPTqB/bZgSRxQINQu+nf5C8770qQeClnjNJpNHsMrnrqxQETcekavtA+T
-	HJHqZXmFMrf0Z02okw96yLDJyZ/UfX8cPZ9OOuRaq2P+0sM2QNe16Wnv/aXAKCrmIHZIr5qyctn
-	vKSi5oKaYU2b1MX2TojJmPGXv/Otz9x3XJevibBK8quGEpTcbLoYagS0H
-X-Received: by 2002:a17:90b:4ccb:b0:3bb:7763:d245 with SMTP id 98e67ed59e1d1-3bbbaed31b6mr5133881a91.5.1798041466969;
-        Wed, 23 Dec 2026 07:57:46 -0800 (PST)
-Received: from Dangel ([119.67.6.144])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c5242847sm20756723a91.9.2026.12.23.07.57.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 07:57:46 -0800 (PST)
-From: Hyeonwoo So <sid753855@gmail.com>
-To: linkinjeon@kernel.org
-Cc: senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org,
-	sid753855@gmail.com
-Subject: Re: [PATCH v11 1/1] ksmbd: strip NFS mode ACEs from non-POSIX SDs to block SUID injection
-Date: Thu, 24 Dec 2026 00:56:59 +0900
-Message-ID: <20261223155659.519-1-sid753855@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222145309.519-2-sid753855@gmail.com>
-References: <20261221051409.1009-1-sid753855@gmail.com> <20261222145309.519-2-sid753855@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mHXZVfh7
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E27BB1F000DE;
+	Wed, 23 Dec 2026 16:06:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798041961;
+	bh=WqdPu1HhlSd874tR64Qf+bxsT2SARQ0IgDzPypu51h0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mHXZVfh7PS/FUoHg2wYsbnxTVU5DeqLn/cf9VDMgNHZ8OwGReBV3XY9l1wYYjEvqB
+	 s6V76X3hdCv9myXaJYw2wqFxWjApR2/CJdw+WaCrzhPmBRAQbq7oB4/MaTtyw0iAup
+	 IrG7m8cwUBoqwnzoXO6rcclvrVUTIt+ZvMbZdrc2uld9kwNSw9zWXxMj/OhxYZoqW/
+	 VXuWt4dz5Mj8oAPLZWckKZycYYqLm3uuSEA3pv6R3AFJdpFAI2Gk7sO6ZKqj1UOqk1
+	 KmN2KKA9Co92opoXXnTgoK9fEfgJgB4Tb6C4sK7mq4Im8Far5HlOOQKD7FQqjZ+rvN
+	 PPIvskTtNGZPw==
+Date: Wed, 23 Dec 2026 18:05:57 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Li Zao <l1za0.sec@gmail.com>
+Cc: peterhuewe@gmx.de, jgg@ziepe.ca, ae878000@gmail.com, mhun512@gmail.com,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
+Subject: Re: [PATCH] tpm: nuvoton: balance IRQ disable after a raced interrupt
+Message-ID: <ayvxZYWqiM_gV4GK@kernel.org>
+References: <20261219081937.720847-1-l1za0.sec@gmail.com>
+ <ayr5VmdfX23zpobN@kernel.org>
+ <CAAwbnpfy7H6x0ZSpE6bGr3-fD6KWk+Z5BxiwYSLu4ZmHqzR73A@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,37 +60,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAAwbnpfy7H6x0ZSpE6bGr3-fD6KWk+Z5BxiwYSLu4ZmHqzR73A@mail.gmail.com>
 
-Regarding the remaining Sashiko [Medium] on v11:
+On Wed, Dec 23, 2026 at 10:46:01PM +0800, Li Zao wrote:
+> On Wed, Dec 23, 2026 at 6:27 AM Jarkko Sakkinen <jarkko@kernel.org> wrote:
+> >
+> > On Sat, Dec 19, 2026 at 04:19:37PM +0800, l1za0.sec@gmail.com wrote:
+> > > From: Haocheng Yu <l1za0.sec@gmail.com>
+> > >
+> > > An interrupt can arrive after the wait expires but before disable_irq().
+> > > The handler also disables the IRQ, leaving its disable depth at two.
+> > > After synchronizing with the handler, detect this race and balance the
+> > > extra disable so future commands can enable interrupts.
+> > >
+> > > Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+> > > Fixes: 705c4ed06433 ("tpm: tpm_i2c_nuvoton: disable IRQ on wait timeout")
+> > > Cc: stable@vger.kernel.org
+> > > Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+> >
+> > I checked this through in detail because your resource manager change
+> > was unconsidered.
+> >
+> > I think this holds but this would help:
+> >
+> >   Caller                       IRQ                    IRQ depth
+> >
+> >   enable_irq()                                        0
+> >   Wait expires                                        0
+> >                                priv->intrs++          0
+> >                                disable_irq_nosync()   1
+> >   disable_irq()                                       2
+> >   enable_irq()                                        1
+> >
+> > Also, check that I got it right at first. Did not spend enormous
+> > amount of time so mistakes are possible.
+> >
+> > > ---
+> > > diff --git a/drivers/char/tpm/tpm_i2c_nuvoton.c b/drivers/char/tpm/tpm_i2c_nuvoton.c
+> > > --- a/drivers/char/tpm/tpm_i2c_nuvoton.c
+> > > +++ b/drivers/char/tpm/tpm_i2c_nuvoton.c
+> > > @@ -184,6 +184,10 @@
+> > >                       return 0;
+> > >
+> > >               disable_irq(priv->irq);
+> > > +             if (priv->intrs != cur_intrs) {
+> > > +                     enable_irq(priv->irq);
+> > > +                     return 0;
+> > > +             }
+> > >               if (rc < 0)
+> > >                       return rc;
+> > >       } else {
+> > >
+> > > base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+> > > --
+> > > 2.43.0
+> >
+> >
+> > Br, Jarkko
+> 
+> Thanks for checking this. I agree with your analysis.
+> 
+> I added a deterministic runtime reproducer and testing notes to verify the fix.
 
-> When stripping removes every ACE, does set_info_sec() still wipe
-> the inherited POSIX ACLs and skip DACL inheritance?
+Please keep these to your own.
 
-This is correct: when all ACEs are NFS mode ACEs, parse_dacl()
-marks the DACL absent, and set_info_sec() calls
-ksmbd_vfs_remove_acl_xattrs() before checking store_sd.  The
-inherited POSIX ACLs are removed and smb2_open() does not call
-smb_inherit_dacl() because smb2_create_sd_buffer() returns 0.
-
-I chose not to fix this in v11 for two reasons:
-
-1. This scenario requires a client that crafts an SD_BUFFER
-   containing only NFS mode ACEs with no Windows ACEs -- this is
-   not a legitimate client operation; only an attacker would do
-   this.  The unpatched behaviour in this case applies SUID bits,
-   which is strictly worse than losing inherited ACLs.
-
-2. Fixing it properly (returning -ENOENT before removing ACLs)
-   conflicts with preserving the owner/group that Namjae requested
-   in the v8 review.  Returning -ENOENT from parse_dacl() causes
-   parse_sec_desc() to abort, discarding the owner and group SIDs.
-
-If you would like this addressed, one approach is to skip
-ksmbd_vfs_remove_acl_xattrs() when type_check && dacl ==
-KSMBD_ACL_ABSENT, but that changes the pre-existing behaviour
-for the SET_INFO path as well.  I would prefer to handle this as
-a separate follow-up patch if needed.
-
-Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
+Br, Jarkko
