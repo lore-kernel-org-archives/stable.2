@@ -1,92 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797997916;
-	b=DaGRRNQz2Egwp/7bnqCGas4cJ0cVkTnM9uMCx9jisj7Fbde+h+gdpTzEZ8WymOLNZ3rS
-	 zkQ0L70We0DC/VySCqw5PCHXswsxqY5UvAtORMIgBqG1z5kds2kJ90cFIzKKbcfwrFIRO
-	 pheoQzrh83dgkxIJNVJ8+vkHk0B2pQnHjNm0GkmKFJwhlQLWli+rD6hFecNvlsgHS774I
-	 mWi1t+7JBlR+nPdKWItVdOrBpzF8+6UhaltRPP37K0u2TryTsTIOrza6B7jY+9e2Ls0+d
-	 kqfeukw1g0Uu7jgMUNg9aSb53p1G0FPRoESF4YNMgoZ3z8hi6hSsjnoyNBbm2WGdunA==
+	t=1797998345;
+	b=qWHoYkKkz0LHJi9b7DvSoZKxvYdAYPLAUKLAaEzjsUViQEqHT1Sj6etOtgGy3piUzlD5
+	 Ijn0sBCYgOA+ZCQzmoW7cxuda9C2gRMP9LUMJmFY6Dfm/QS1eKqyqX4HGz3+aBFyy/6PG
+	 EDnDLGhFvU/4Lnecvyrf5A/ZR3QcnlLzc6h2rqqi8LZHHxXNVwuofZ0Im74Rmmx3Je047
+	 tA9sJjUJly8246Zemuo6rMj9ECLm5uP4/rADj0l1vqmYXgq9BmAol2uwDfZtW8i/9Cj0T
+	 Fxt9QmxFz0ZJm8wvMT479zp2Lt96rFDItSXnlxo3wO7jrEsp9iaswT+xNkt8kviH25g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797997916;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6lr7Jyky2QnXmqOHVeGoxuOJajSV5mRgywuM2qLEMxc=;
-	b=zyvzrvclxdcsox98tZlYDguEIeaM7ZiMv0x8gxlmOlJLZgeLTTZsSZB1h2zO1BchCk6J
-	 yqJNEwwSFMRkO5gtbzOG41kEqmKTqBMb5KaSoeUAmgk2Ikkvgnvy3ngRPgJdvvK3FN+56
-	 neYS7wrUKP0hUVMMao5mAwAJG1fs6EqE0h1fa9yWdN3e7mnqJXD0I1Ud8XfrAKkHoPzIK
-	 R6ZWxfqWSbK2cwkNw+k4kLNhGYWj0RhDZ63DEe7FP6/s0v5vir6d+zNYN/gpLH5VSKfmR
-	 mhW2e8ZLqL29+oMZ+17yLTuUUaprMtw6ZEVisKHvm1eDA0JWRmku8xXCgSzRa+AwKtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797998345;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=QDN1ET/up33iXDE/Ouz6yWjaiP6AOJVKv6V1jx9LthI=;
+	b=KHVXDa7pRFB8mMGNxFnL7DZkTrwICSH+kCkMVVB7ankKphhe1xR/k67jwh5HUJugGUw6
+	 baT6waXn9SHtF9F6PC+PINVulNAIZCOwWsZc8dKJndCp21oLmcOFQdHlHxCK/6BHGLNa4
+	 E5yY+NFplV8qRSYCNwvGufIDrazF+ZGbOX+eWBm8/sZOwkqVisyoekkTHBZg+Hy8zkcHP
+	 S+cEPk/MIzKNNO2mAFSKda904VykWUSjfIXiEr3AG84rTC7/CEkXstxGsleBq9K+dPBEQ
+	 TY8q2pCKHZaR5XQNOT3PWGK7DkoB+bY5BDN1PQTCyL68rcNW2xru3fC67XREAKMCMOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fBCDUKhg;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=XqzhC54w;
+	arc=none smtp.remote-ip=160.236.53.35
+Received: from mail-m1602365335.xmail.ntesmail.com (mail-m1602365335.xmail.ntesmail.com [160.236.53.35])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93B7E606A31A
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 03:51:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93B7E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DFB4606A689;
+	Wed, 23 Dec 2026 03:59:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DFB4606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fBCDUKhg
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-33fb4680717so3508552eec.1
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 19:51:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797997916; x=1798602716; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6lr7Jyky2QnXmqOHVeGoxuOJajSV5mRgywuM2qLEMxc=;
-        b=fBCDUKhgIKDWafOJEiO/fKe3ZATrBIVMihu0aE8HkIcUcmx8Nv7SjPxaYbex0upYFi
-         qILhG6+X5CV416xNdFF1yg3xO13gbGIpIxn2EZlzhXVnaTb8UGwM6sJCi/Jsv1YPa11Q
-         L0wlRKnYOcCBKwtTAPiHb3BmC958BxW0Zq89fWBOopd7gfOONBmPhMEUkGZt3uzOZTWB
-         6lTjHU5VWQtJZDPsq/XBxcNIcQIDyLt+Vt2pE8GL2gLc5Bl7huDou7paZhItDzEG0jN4
-         Xmho2AujATgFXogQJMY+NZJfDvkOKNn8y2gQnTwXjsP3TM8Rr4qmc69TiNxfE/2RPR48
-         RbiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797997916; x=1798602716;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6lr7Jyky2QnXmqOHVeGoxuOJajSV5mRgywuM2qLEMxc=;
-        b=vR3wA0A0R2Y6bOyZFsmcX8RJj6eS1+UFrBxPaDlhtzeSa2mZP7tXD92FV8IhE9AbuD
-         Axx/sS3Nl525tPSBLr+dx+pQ1bWeQp2yGHe/JDAMyOTyMraW8VKGjcoMPzr6sSc1mxaA
-         owrFjWZECgsOd3sSlW25inSkX6ZL+8k4xr7I5JQHQ1gg7dt5cMX876YeOpWKpdf2h0qX
-         WLp/dplYfunYiVCQxI+5TFOK2pikoyBswxuYbZmHNdVdwlS8yHWPzy47FCbzjgXYP+1D
-         nHLTtps9/y5bm+E/J3TUu6nF4JHSB+P/HyJEugREKV3SDSwALDqEDFPcrTfXmIN30+R8
-         ZkHA==
-X-Forwarded-Encrypted: i=1; AL+hErEQwPYaJPdadyeTv+35kW5POJe/8i65080n+802gnmggJkupEdyKGTRU/1rd1gpmNkr4DQeD9I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG96Ut/ffoeajtEVAET9hVL5FGlKwE8KsL8JxaJqz0PGWu12HQW
-	6i9CfrwAvCLyeyObXBWCf82tL31czNUdcHFd+ZOM+0Kinhxg/SJeNcKg+Cq0og==
-X-Gm-Gg: AZFdTZdBGreVBn9HRbMGnU9glXDWVnh/2R7P6D/9R2bChaG12N6jKucdRK0MwJT4f+C
-	oXCQvH0fKUYvMQzPzJD5GD9tFDZsuM2A/YPHJYWs327YnxUG5ZaxctBpYi3tb4nC7o0BcRtj1PK
-	ZCabnel7Tfa1embqoKcglH+TxlpeexAkVpy27q9kuPA/C/f0RnD2DxagOX5k1Eka+wJ+kkZoHSd
-	B49stIE5U7FWo5wLAqng5XdFa9kW96BpN15b1qufz2BlcJ90Ubs66cHAlhMEkGxKErKLnZJCHwf
-	KVdf9wXONZBhb+qpSL8hFVYWr0ZTzxJpCGYmEGrNpjS8obN53Dk1OE2kjGZmEX/2CSQJIC4PekH
-	NeKYXkPN1KGr//phPM0efnPA4F5MdtgRLPq4IkUXKGD80ns2viy50qqoHGdUlhku+yVf036pDu4
-	HDLH837mJ5nF27Kt4SUsUOOcAbcGuC5D0SbgkUqrGADozI1JW51ozIiZfdWm/nJI816d/ZldbmM
-	iC0aZZ2eTmXTOpvgf4EODhTd6bSntJrAz5DSZJpCFID5ADyojZxCEgmZiGqdjB2hCODrPBzCmUp
-	Q2QGALB6spJeChaehmTSG2x+8sDPOEBMX8gfq4gaFEtPCQ5b9vf2dqE=
-X-Received: by 2002:a05:7300:214b:b0:38a:4c47:feca with SMTP id 5a478bee46e88-38b2790fdcemr6095424eec.16.1797997915669;
-        Tue, 22 Dec 2026 19:51:55 -0800 (PST)
-Received: from yyh-VMware20-1.. ([45.32.131.238])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a337c55sm38436031eec.10.2026.12.22.19.51.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:51:55 -0800 (PST)
-From: Yanghan Ye <yyh94306@gmail.com>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: Felix Fietkau <nbd@nbd.name>,
-	linux-wireless@vger.kernel.org,
-	Yanghan Ye <yyh94306@gmail.com>,
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=XqzhC54w
+Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71ecdf21d;
+	Wed, 23 Dec 2026 11:58:45 +0800 (GMT+08:00)
+From: Damon Ding <damon.ding@rock-chips.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	William Breathitt Gray <wbg@kernel.org>,
+	Lee Jones <lee@kernel.org>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Amin Gattout <amin.gattout@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Alexey Charkov <alchark@flipper.net>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	linux-rockchip@lists.infradead.org,
+	linux-pwm@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev,
+	Damon Ding <damon.ding@rock-chips.com>,
 	stable@vger.kernel.org
-Subject: [PATCH wireless RESEND] wifi: mac80211: restrict AP_VLAN forward-path lookup to owned stations
-Date: Tue, 22 Dec 2026 19:51:50 -0800
-Message-ID: <20261223035150.375808-1-yyh94306@gmail.com>
-X-Mailer: git-send-email 2.43.0
+Subject: [PATCH v11 4/6] counter: chrdev: Fix device reference leak in counter_chrdev_release()
+Date: Wed, 23 Dec 2026 11:58:30 +0800
+Message-Id: <20261223035832.3903082-5-damon.ding@rock-chips.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261223035832.3903082-1-damon.ding@rock-chips.com>
+References: <20261223035832.3903082-1-damon.ding@rock-chips.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,41 +78,52 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2a10d2e4203a8kunmfc93c332313429
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHk9DVhlOTE5KS0xMHR9MSVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=XqzhC54wWD5Z4H42AgumMqZICgpl3XngdI/lWbk4MQJLgWuAZjvbnHjDImBE6+LpMSfYwlPBVxi3+fHZsZpt01zD9v8Fnhl6kuOh53YMUD7UQG1zq0io3vHACbcQL76ur1MgkavGjNDY+uUmyXcWL0SiBiGz49ANsYeJp3TDY0Y=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=QDN1ET/up33iXDE/Ouz6yWjaiP6AOJVKv6V1jx9LthI=;
+	h=date:mime-version:subject:message-id:from;
 
-In ieee80211_netdev_fill_forward_path(), the NL80211_IFTYPE_AP case
-already uses sta_info_get() to require exact sdata ownership, whereas
-the non-4addr NL80211_IFTYPE_AP_VLAN fallback calls sta_info_get_bss().
-That allows an AP_VLAN netdev to resolve a station that belongs to the
-parent AP or to another AP_VLAN in the same BSS and install an offloaded
-forward path through the wrong virtual interface.
+counter_chrdev_release() returns early when counter_disable_events()
+fails, skipping the put_device() that balances the get_device() taken
+in counter_chrdev_open(). VFS ignores the return value of release(),
+so the device reference is leaked.
 
-Use sta_info_get() in the NL80211_IFTYPE_AP_VLAN fallback while
-preserving the explicit four-address sdata->u.vlan.sta path, matching
-the data-TX isolation fix in commit 7f93ca31f7fd ("wifi: mac80211:
-prevent AP VLAN tx from other interfaces").
+Always drop the device reference, including on the error path.
 
-Fixes: d787a3e38f01 ("mac80211: add support for .ndo_fill_forward_path")
+Fixes: b6c50affda59 ("counter: Add character device interface")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+
 ---
-RESEND: Add Felix Fietkau (author of commit d787a3e38f01) to Cc.
 
- net/mac80211/iface.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes in v11:
+- New patch: Fix the device reference leak in counter_chrdev_release()
+  when counter_disable_events() fails.
+---
+ drivers/counter/counter-chrdev.c | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/net/mac80211/iface.c b/net/mac80211/iface.c
-index 63a371c79..1e0ba8f63 100644
---- a/net/mac80211/iface.c
-+++ b/net/mac80211/iface.c
-@@ -1045,7 +1045,7 @@ static int ieee80211_netdev_fill_forward_path(struct net_device_path_ctx *ctx,
- 			goto out;
- 		if (is_multicast_ether_addr(ctx->daddr))
- 			goto out;
--		sta = sta_info_get_bss(sdata, ctx->daddr);
-+		sta = sta_info_get(sdata, ctx->daddr);
- 		break;
- 	case NL80211_IFTYPE_AP:
- 		if (is_multicast_ether_addr(ctx->daddr))
+diff --git a/drivers/counter/counter-chrdev.c b/drivers/counter/counter-chrdev.c
+index 61451ba74ca1..cd1889cba864 100644
+--- a/drivers/counter/counter-chrdev.c
++++ b/drivers/counter/counter-chrdev.c
+@@ -439,10 +439,6 @@ static int counter_chrdev_release(struct inode *inode, struct file *filp)
+ 	}
+ 
+ 	ret = counter_disable_events(counter);
+-	if (ret < 0) {
+-		mutex_unlock(&counter->ops_exist_lock);
+-		return ret;
+-	}
+ 
+ out_unlock:
+ 	mutex_unlock(&counter->ops_exist_lock);
 -- 
-2.43.0
+2.34.1
 
