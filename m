@@ -1,70 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.177.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798055591;
-	b=qpViKgShTJOt4HCQTokTxS0bhduv6G6m4PqCtETN5EWx9uBkrwf2nfs4Tb66IpbU5TPi
-	 6hhRg9t5lE2uASG4dbUBsRseyqDVXz99Zohn+HEV49uAxBVYR3YBtqb1bkiXaZ794R12R
-	 VVGPeRhLEfNS2rCRyxuE4kFOky1C+GQ+LSZvAY/1QkvlnVGAWSbRA754p3JAAu9YSlPF6
-	 U5BEQaVOBMHplN03+kZ5lDjjrxaMGPbd9M/Eytc06Ex7xj5WBJO/OwwgoUhzeSb7ey2rC
-	 MYC8C9fv7Ww24N0gCMS3J5TukBlgyRg7DQen0vXQtbWrwtZX/f4lMj/5TkDxFvO5w2A==
+	t=1798055592;
+	b=hHw/FFvEt+1xnpsX0AxBUBrm66hm0aZTDHzVXC5xKXgFCtPZ3N9JzU2FWz/Bn0Bvn4ZT
+	 CbJI5NyZulc5Z1OZ+oFaCe4Q0zsZECO/4TFCQku2oiCid3VnynoV8UJCil8r6difS1uO5
+	 kRwTGN0UTvEk/BGVDrtnWxy00ZfG+/wS/EUEzAPKxT1lm/mwB0RYHF1lqmGRDRaefF7AC
+	 qssxzYYQ/666tY+tOq6eRnC/1XIBZB5+vlz4IKccFoc0riPaT5N5yBa/+axra4lq1+GoG
+	 mUEeQ48qHgJJuxYd4lZCp4zL6T+dSm/lfCqkPpU62DIjnQrur4VttghNqDPOtTIdz9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798055591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798055592;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
 	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:X-Proofpoint-Reinject:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis;
-	bh=Prg9sFpsAaaWdWuY6O4Xoe4y8PMBByPp0Yvsz4Mxyd4=;
-	b=eY9fGX/298sfD/5cu2xF6HdfStbnZH5DLbgIsAEvoPFVWTP4Y0J2eGmzXbSI0BC0ZNcv
-	 1ILPe/RIGPE7uYT14YWxYqdAfvZ01xHbif+JUDe9V0LGqGTSNT0MilkVVSSmJknJqMWoJ
-	 pbkdCZJuOUuTFvs3AA81+UViDtMUpIlNG+EthHqSXnSrPLh8/AOm0nrPmCJjbnp30KxDS
-	 nloQHQvS+zQBvT/Ds4FWlRgUHIYTiDNkLE6WrpUixzEBlighGMqaUNQYN4bwaeupjz4vE
-	 mu4qZrg1U//vZM36qzucSqbm7FJek8u2C6meOdsvuMjPHFypDMPuBC3MQRao99FmotA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Reinject:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info;
+	bh=KMgkHKV/wl/CtAyO4GnJEC6Qxumg2DtTraIdTSCGzcw=;
+	b=ddGBP0KDoHkQgi9t5WC0m3Y+bxft8F9bhEU9xF4rGMQB5bP8vZfZ0AcRkPA/j49ndLSK
+	 H4OvnKteIU2W8Wp52wsDFTuVrqhHDmInLFABOr2U00wxDTEl5i8VYX6PINAe2qLOV1lUS
+	 Xm91U0aIqYk6s2Xjj6agS29lcW+J3kZEfZZlfDsK3gqHCykjzvktHOpUXH2mpoDw1azSw
+	 bFNSknppwRNdk5L9l7TVGP/1XOGKKPvEb5e0656o2U9+VHGPa+m4bJwCbmNuZFJp0fSXN
+	 eC8D3YJ1DjU8LPt29zNst0O6oN9y6P+ZespedNcDqAr5KuG85OMC2bwEoxs69KpL36Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oracle.com;
 	spf=pass smtp.mailfrom=oracle.com;
-	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=X0WkDZGF;
+	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b="Uxsmc/+W";
 	arc=none smtp.remote-ip=205.220.177.32
 Received: from mx0b-00069f02.pphosted.com (mx0b-00069f02.pphosted.com [205.220.177.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99851606A337
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 19:53:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99851606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D071606A336
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 19:53:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D071606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=X0WkDZGF
-Received: from pps.filterd (m0333520.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNBxvGk3474017;
-	Wed, 23 Dec 2026 19:53:01 GMT
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=Uxsmc/+W
+Received: from pps.filterd (m0246630.ppops.net [127.0.0.1])
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNBxxll2970461;
+	Wed, 23 Dec 2026 19:53:07 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=corp-2026-11-19; bh=Prg9s
-	FpsAaaWdWuY6O4Xoe4y8PMBByPp0Yvsz4Mxyd4=; b=X0WkDZGF0RaX08t/OSQJh
-	9wd08As1xbL1Opm6kfrS4oYh0+qjxS+6w2zA2YjBgz1Gl0JPUfGFTaIwnF+2KI7A
-	ZCrWNkIsNnwb3Y7y/CxM0MgkEHtqfB58cTRs3r4zdbu34Vxo9YkaHUiZ4HFbcbiM
-	LGhA/QfloO0xU7aoezili1X4h74MjdTZuh/Ub3Z6LNc50+LhEMVsLaq/3J38Otq4
-	htMrFkRF+2FxF/bDfxTKG4+oVmbBe6yDYDrEme+jMvkRXOPR4nvArWsnEj5cN88B
-	BSxRLzMBjtHOhK2OtbcAcFz8A1Rb+klLJLbN1IRuxS+JIy0UqcAUDwDHILwz79cB
-	Q==
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	corp-2026-11-19; bh=KMgkHKV/wl/CtAyO4GnJEC6Qxumg2DtTraIdTSCGzcw=; b=
+	Uxsmc/+WKiU9OhTNFGgOY6x+65/lO+xasGxoq1IQw3geXSetxe3ENb7iVJFONux/
+	mtT/gUVImLMp0XjEj5dQLHFbWe+r9LUiTlEurSYZoB/RUlGwc3M8X06D+7Lwh90t
+	R+NbMY40GNQlrAXmEnvRQlTBsu+HKn5xUQAZYL7xYtd17E5B2JzTH0BOWf5h6Ll9
+	kDtwR7PnJ+ASy5h+cmSo5wg/iqW78kD5dg1j2id1J6lXDbCPsECa/2CLqEkyRUge
+	7nb23ZZaKTLUkU6LpaJbD9G9hmW2OSWs9dTN+2CAvYYOpqwyZLVKHH4SR8VC/Fxb
+	zcGBLf4xeRneK6HzfAK2XQ==
 Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jnkdh5gyb-1
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jnkb1new5-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Wed, 23 Dec 2026 19:53:01 +0000 (GMT)
+	Wed, 23 Dec 2026 19:53:06 +0000 (GMT)
 Received: from pps.filterd (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
-	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJO6Oc150158;
-	Wed, 23 Dec 2026 19:53:00 GMT
+	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJO613150110;
+	Wed, 23 Dec 2026 19:53:06 GMT
 Received: from ca-dev112.us.oracle.com (ca-dev112.us.oracle.com [10.129.136.47])
-	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id 4jrk7f32gv-7;
-	Wed, 23 Dec 2026 19:53:00 +0000 (GMT)
+	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id 4jrk7f32gv-11;
+	Wed, 23 Dec 2026 19:53:05 +0000 (GMT)
 From: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
 To: stable@vger.kernel.org, gregkh@linuxfoundation.org, sashal@kernel.org
 Cc: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Subject: [RFC stable-queue 06/16] scripts: ai-review: add OpenAI, Anthropic and Gemini API clients
-Date: Wed, 23 Dec 2026 11:52:33 -0800
-Message-ID: <20261223195246.860138-7-harshit.m.mogalapalli@oracle.com>
+Subject: [RFC stable-queue 10/16] scripts: ai-review: add run, status and report commands
+Date: Wed, 23 Dec 2026 11:52:37 -0800
+Message-ID: <20261223195246.860138-11-harshit.m.mogalapalli@oracle.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261223195246.860138-1-harshit.m.mogalapalli@oracle.com>
 References: <20261223195246.860138-1-harshit.m.mogalapalli@oracle.com>
@@ -77,6 +78,7 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Proofpoint-Reinject: loops=2 maxloops=12
 X-Proofpoint-Virus-Version: vendor=baseguard
@@ -86,660 +88,626 @@ X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=999
  spamscore=0 phishscore=0 suspectscore=0 lowpriorityscore=0 mlxscore=0
  malwarescore=0 bulkscore=0 adultscore=0 classifier=spam adjust=0 reason=mlx
  scancount=1 engine=8.22.0-2612040000 definitions=main-2612230077
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA3NyBTYWx0ZWRfX/z88qrKxLyJn
- pBsNpszswfF3ckG7DyXJA4VFrnxxko+L2mAijHv6JE2oYJ3suAXVL5dTTE6xw7McoYj2YuhpTOx
- 6YsMruv3I8zyG41Apl5Ycq7kIptKzSH0g25/Rde127WPEUw/aBBhEOrqVBA/WxZB+/zDDiiidnJ
- nszFp54ORewdJK8Lmyz798T1ABAjICaGNa62Ow7iAJ9CAWj9UQPFosZ4vjIc4fc3CfGQwrDZcGD
- eVRx5HmQtCM7eNnE4pxp4FNgIqfD5MrhuErFpmSAlokAr+YiOUgI1OCklsV8r+gmY3sP3LmTWbB
- Md+Q8sotiXoCBXSCkMgbQ4dIrbXxWUAqWZx8HkiWZjBL/p0lv4bwC/Iv/lur0urpqmNOKab+438
- LNPA1aS7dqmTIIAXYGsuUL1Rz3tJ1Jko4RF8Ekj2NcqiEvOooYdL1koy09MqxDsmQNB/CnbC209
- KURVoAks4ZuzOcKYoMQ==
-X-Proofpoint-ORIG-GUID: 6wGLJ_ZblyvjkoA_2OUUcc45H0Lmfpok
-X-Proofpoint-GUID: 6wGLJ_ZblyvjkoA_2OUUcc45H0Lmfpok
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA3NyBTYWx0ZWRfX32qi9Gq8bDrZ
- 93rtd18kGIhif/r+MP4fid4WPn2b8mLQJBOqKbanIKPDN5plSX2d/HWLxNCkmkuOXOWJmZQSylc
- GK4K+4CatXYJ70AJvtlnvZuuhJP5342HjCBPA+A6UvF49a3KUYMQ
-X-Authority-Analysis: v=2.4 cv=Ao97T+9P c=1 sm=1 tr=0 ts=6b2c269d cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA3NyBTYWx0ZWRfX6RRdYsYOeRze
+ hDP40OwkyqrN6OmsAsrYng3+efoet2sA3P05OKCmo6fQ1H63+VbWZPnaU2omeQNQruGV2V7PdaF
+ z8kHp2ofLeOjCLSe9Z8umk1BMs4B11V8AsiK//0mEQ6j7AoXB/JXO3wBQLYYxThc/Tp6hoE7Wh1
+ FPChHA3pzyWvDLiFNZzViTNtx0aQtCsBLgs33NLl5QRErJ1nx7dMevdkfEoM1Bz+E/096r5PpEQ
+ 6kHMptcn1wRDaMseRQkIPqqNyA7XsOyBoNCGmqbyiJo4KYPYim60eiTIRtGU+aPKkdK/435p5qw
+ 3KLyew85uir9sHdC8GEPbu63w4ex4ENc7LLzkW+6GNUjL0XhfmpKdiuo3SsYDHGXfurzqpPfCMs
+ EsAR02KS89a/OqhUKRMs5bXO30DAHlvUJJnCEVT5Cq3zfNLOn9rS+aV3H8ZzxfPCwtCVGtuV8bI
+ a9tHtbo5c2tjnFstRYA==
+X-Authority-Analysis: v=2.4 cv=dP4zC+Zb c=1 sm=1 tr=0 ts=6b2c26a2 cx=c_pps
  a=XiAAW1AwiKB2Y8Wsi+sD2Q==:117 a=XiAAW1AwiKB2Y8Wsi+sD2Q==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
- a=BqU2WV_vvsyTyxaotp0D:22 a=yPCof4ZbAAAA:8 a=jVJboMNlogy0Wf5d040A:9
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=jiCTI4zE5U7BLdzWsZGv:22 a=x4eqshVgHu-cdnggieHk:22 a=yPCof4ZbAAAA:8
+ a=a-nx3HGg6xzbPieu7WIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: Nirn0XI92Glnypw1Fhc6B_ISh7snRBuH
+X-Proofpoint-GUID: Nirn0XI92Glnypw1Fhc6B_ISh7snRBuH
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA3NyBTYWx0ZWRfX70FjTcfe78Ov
+ c1wPeB8fUhSW/k5SdybOscClCSY/fWeczeoZIy9IAEsyjw9uz+wv/9ZxJJA8Ur9qrK53cTBwfmU
+ IiHnTSkPQk+2gS4RSqfm5FjIUeyOVbbnDH1hSBxbfgEneDXpUjHH
 
-Give the review loop a common interface for sending requests and
-returning Git results to the model. Preserve the tool call IDs and
-reasoning data each provider needs on subsequent requests.
+Add run_review.py to prepare queues, run reviews and inspect saved
+results. Let users list patches with --dry-run or prepare the kernel
+trees with --prepare-only before making any API calls.
 
-Retry transient failures with backoff. Treat HTTP 400 as a failure
-of the individual request so other patches can still be reviewed.
+Include draft replies in local reports so maintainers can read them
+without rerunning a review. The tool never sends mail.
 
 Assisted-by: Codex:gpt-6.1-sol
 Signed-off-by: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
 ---
- scripts/ai-review/queue_review/providers.py | 340 ++++++++++++++++++++
- scripts/ai-review/tests/test_providers.py   | 268 +++++++++++++++
- 2 files changed, 608 insertions(+)
- create mode 100644 scripts/ai-review/queue_review/providers.py
- create mode 100644 scripts/ai-review/tests/test_providers.py
+ scripts/ai-review/queue_review/cli.py      | 167 ++++++++++++++++
+ scripts/ai-review/queue_review/state.py    |  13 ++
+ scripts/ai-review/queue_review/workflow.py |  53 ++++-
+ scripts/ai-review/run_review.py            |  12 ++
+ scripts/ai-review/tests/test_cli.py        | 220 +++++++++++++++++++++
+ scripts/ai-review/tests/test_workflow.py   |  36 +++-
+ 6 files changed, 497 insertions(+), 4 deletions(-)
+ create mode 100644 scripts/ai-review/queue_review/cli.py
+ create mode 100755 scripts/ai-review/run_review.py
+ create mode 100644 scripts/ai-review/tests/test_cli.py
 
-diff --git a/scripts/ai-review/queue_review/providers.py b/scripts/ai-review/queue_review/providers.py
+diff --git a/scripts/ai-review/queue_review/cli.py b/scripts/ai-review/queue_review/cli.py
 new file mode 100644
-index 000000000000..a25b072d23f9
+index 000000000000..be8ca410d96c
 --- /dev/null
-+++ b/scripts/ai-review/queue_review/providers.py
-@@ -0,0 +1,340 @@
++++ b/scripts/ai-review/queue_review/cli.py
+@@ -0,0 +1,167 @@
 +# SPDX-License-Identifier: GPL-2.0-only
 +# Copyright (c) 2026 Oracle and/or its affiliates.
-+"""Small REST adapters; provider conversation blocks are replayed losslessly."""
-+
 +from __future__ import annotations
 +
++import argparse
 +import json
-+import os
-+import random
-+import re
-+import threading
-+from urllib.error import HTTPError, URLError
-+from urllib.parse import quote
-+from urllib.request import HTTPRedirectHandler, Request, build_opener
++import sqlite3
++import sys
++import time
++from pathlib import Path
 +
-+from .common import ReviewCancelled, ReviewError
-+
-+
-+class ProviderConfigurationError(ReviewError):
-+    """The stage needs configuration changes before any further requests."""
++from .common import ReviewError, atomic_json, atomic_text, digest, git
++from .config import STAGES, load
++from .queue import fetch_evidence, inventory, kernel_repo, prepare, snapshot
++from .state import State, workspace_lock
++from .workflow import Redactor, Workflow, markdown, needs_attention, summary_rows
 +
 +
-+class AuthenticationError(ProviderConfigurationError):
-+    pass
++def parser():
++    cli = argparse.ArgumentParser(
++        description="Review every stable queue patch using API-key LLM providers."
++    )
++    cli.add_argument("command", choices=("run", "status", "report"))
++    cli.add_argument("--config", required=True, type=Path)
++    cli.add_argument("--queue", type=Path, default=Path(__file__).resolve().parents[3])
++    cli.add_argument("--series", nargs="+", help="Override configured X.Y series")
++    cli.add_argument(
++        "--refresh", action="store_true", help="Fetch and fast-forward the clean queue checkout"
++    )
++    cli.add_argument(
++        "--dry-run",
++        action="store_true",
++        help="Inventory pinned queue without writes, fetches, or API calls",
++    )
++    cli.add_argument(
++        "--prepare-only", action="store_true", help="Prepare all selected queues without API calls"
++    )
++    cli.add_argument("--through", choices=STAGES, default="reviewer", help="Last stage to execute")
++    cli.add_argument("--force", action="store_true", help="Ignore completed stage caches")
++    cli.add_argument("--force-stage", choices=STAGES)
++    cli.add_argument("--retry-bail", action="store_true")
++    cli.add_argument(
++        "--history",
++        action="store_true",
++        help="Include the latest 50 archived snapshots and attempts in status",
++    )
++    return cli
 +
 +
-+class NoRedirect(HTTPRedirectHandler):
-+    def redirect_request(self, req, fp, code, msg, headers, newurl):
-+        return None  # Never forward an API key to a redirect destination.
++def main(argv=None):
++    args = parser().parse_args(argv)
++    redact = None
++    try:
++        cfg = load(args.config, args.queue)
++        if args.series:
++            import re
 +
-+
-+class HTTPTransport:
-+    def __init__(self, settings, stop_event=None):
-+        self.stop_event = stop_event or threading.Event()
-+        self.settings = settings
-+        self.opener = build_opener(NoRedirect())
-+
-+    def rejection(self, exc, payload, request_bytes):
-+        """Keep bounded diagnostic metadata, never the arbitrary error message/body."""
-+        details = [f"request_bytes={request_bytes}"]
-+        for name in ("max_output_tokens", "max_tokens"):
-+            if type(payload.get(name)) is int:
-+                details.append(f"{name}={payload[name]}")
-+
-+        def safe_label(value):
-+            # Error fields can also echo credentials. Check configured keys even
-+            # when the transport is used outside Workflow's final redaction.
-+            names = (
-+                self.settings.get("api_key_env"),
-+                "OPENAI_API_KEY",
-+                "ANTHROPIC_API_KEY",
-+                "GEMINI_API_KEY",
-+            )
-+            secrets = [os.environ[n] for n in names if n and os.environ.get(n)]
-+            return (
-+                isinstance(value, str)
-+                and re.fullmatch(r"[A-Za-z][A-Za-z0-9_.\[\]-]{0,127}", value)
-+                and not any(secret in value for secret in secrets)
-+            )
-+
-+        headers = exc.headers or {}
-+        request_id = headers.get("x-request-id") or headers.get("request-id")
-+        if safe_label(request_id):
-+            details.append(f"request_id={request_id}")
-+        try:
-+            raw = exc.read(65537)
-+            error = json.loads(raw).get("error", {}) if len(raw) <= 65536 else {}
-+            if not isinstance(error, dict):
-+                error = {}
-+        except (OSError, ValueError, TypeError, AttributeError):
-+            error = {}
-+        for field in ("type", "code", "param"):
-+            if safe_label(error.get(field)):
-+                details.append(f"{field}={error[field]}")
-+
-+        # Emit only fixed descriptions for recognizable messages. The server's
-+        # free-form text can contain source excerpts or credentials.
-+        message = error.get("message", "")
-+        message = message.lower() if isinstance(message, str) else ""
-+        if error.get("code") == "context_length_exceeded" or any(
-+            phrase in message
-+            for phrase in ("maximum context length", "context window", "too many tokens")
-+        ):
-+            details.append(
-+                "reason=context limit exceeded; increasing max_total_tokens or max_request_bytes does not enlarge the model context"
-+            )
-+        elif "max_output_tokens" in message or "max_tokens" in message:
-+            details.append("reason=output-token setting rejected; check the model's output limit")
-+        elif "encrypted" in message:
-+            details.append(
-+                "reason=encrypted reasoning rejected; check provider replay compatibility"
-+            )
-+        elif any(
-+            phrase in message for phrase in ("tool output", "tool call", "function_call", "call_id")
-+        ):
-+            details.append("reason=tool conversation rejected; check call and result pairing")
-+        elif "unsupported" in message or "not supported" in message:
-+            details.append("reason=unsupported request setting; check the rejected parameter")
-+        return "; ".join(details)
-+
-+    def post(self, url, headers, payload):
-+        body = json.dumps(payload).encode()
-+        if len(body) > self.settings["max_request_bytes"]:
-+            raise ReviewError(
-+                "request context exceeds max_request_bytes; increase the limit and retry"
-+            )
-+        for attempt in range(self.settings["retries"] + 1):
-+            if self.stop_event.is_set():
-+                raise ReviewCancelled("review cancelled")
-+            delay = min(30, 2**attempt + random.random())
-+            try:
-+                request = Request(
-+                    url, body, {"Content-Type": "application/json", **headers}, method="POST"
-+                )
-+                with self.opener.open(request, timeout=self.settings["timeout"]) as response:
-+                    raw = response.read(16 * 1024 * 1024 + 1)
-+                    if len(raw) > 16 * 1024 * 1024:
-+                        raise ReviewError("API response exceeds 16 MiB")
-+                    return json.loads(raw)
-+            except HTTPError as exc:
-+                # Bodies can echo prompts/credentials; do not put them in logs.
-+                if exc.code in (401, 403):
-+                    raise AuthenticationError(
-+                        f"API authentication failed (HTTP {exc.code})"
-+                    ) from None
-+                if exc.code == 400:
-+                    details = self.rejection(exc, payload, len(body))
-+                    raise ReviewError(f"API rejected this request (HTTP 400); {details}") from None
-+                if exc.code in (404, 422):
-+                    details = self.rejection(exc, payload, len(body))
-+                    raise ProviderConfigurationError(
-+                        f"API configuration rejected (HTTP {exc.code}); {details}; check model and settings"
-+                    ) from None
-+                if exc.code not in (408, 429, 500, 502, 503, 504, 529):
-+                    raise ReviewError(
-+                        f"API rejected request (HTTP {exc.code}); check model and provider settings"
-+                    ) from None
-+                retry_after = (exc.headers or {}).get("Retry-After", "")
-+                if retry_after.isdigit():
-+                    delay = min(60, max(delay, int(retry_after)))
-+                if attempt == self.settings["retries"]:
-+                    raise ReviewError(f"API retries exhausted (HTTP {exc.code})") from None
-+            except (URLError, TimeoutError, OSError):
-+                if attempt == self.settings["retries"]:
-+                    raise ReviewError("API connection retries exhausted") from None
-+            except (ValueError, UnicodeError):
-+                raise ReviewError("API returned malformed JSON") from None
-+            if self.stop_event.wait(delay):
-+                raise ReviewCancelled("review cancelled during API backoff")
-+        raise ReviewError("API request failed")
-+
-+
-+class Provider:
-+    def __init__(self, settings, system, prompt, tool, transport=None, stop_event=None):
-+        self.cfg, self.system, self.tool = settings, system, tool
-+        self.kind = settings["provider"]
-+        self.key = os.environ.get(settings["api_key_env"], "")
-+        if not self.key and transport is None:
-+            raise AuthenticationError(
-+                f"missing API key environment variable {settings['api_key_env']}"
-+            )
-+        self.http = transport or HTTPTransport(settings, stop_event)
-+        if self.kind == "gemini":
-+            self.messages = [{"role": "user", "parts": [{"text": prompt}]}]
-+        else:
-+            self.messages = [{"role": "user", "content": prompt}]
-+
-+    def step(self):
-+        try:
-+            return self._step()
-+        except (KeyError, TypeError, ValueError, AttributeError, IndexError) as exc:
-+            raise ReviewError(f"{self.kind} returned an invalid response structure") from exc
-+
-+    def _step(self):
-+        cfg, tool = self.cfg, self.tool
-+        base = cfg["base_url"].rstrip("/")
-+        if self.kind == "openai":
-+            payload = dict(
-+                model=cfg["model"],
-+                instructions=self.system,
-+                input=self.messages,
-+                tools=[{"type": "function", **tool, "strict": False}],
-+                max_output_tokens=cfg["max_output_tokens"],
-+                store=False,
-+                include=["reasoning.encrypted_content"],
-+            )
-+            if cfg.get("reasoning_effort"):
-+                payload["reasoning"] = {"effort": cfg["reasoning_effort"]}
-+            response = self.http.post(
-+                base + "/responses", {"Authorization": "Bearer " + self.key}, payload
-+            )
-+            if response.get("status") != "completed":
-+                raise ReviewError("OpenAI response is incomplete or failed")
-+            blocks = response.get("output", [])
-+            self.messages.extend(blocks)
-+            calls = [
-+                {"id": b["call_id"], "name": b["name"], "arguments": b["arguments"]}
-+                for b in blocks
-+                if b.get("type") == "function_call"
-+            ]
-+            text = "".join(
-+                p.get("text", "")
-+                for b in blocks
-+                if b.get("type") == "message"
-+                for p in b.get("content", [])
-+                if p.get("type") == "output_text"
-+            )
-+            usage = response.get("usage", {})
-+            tokens = usage.get(
-+                "total_tokens", usage.get("input_tokens", 0) + usage.get("output_tokens", 0)
-+            )
-+        elif self.kind == "anthropic":
-+            payload = dict(
-+                model=cfg["model"],
-+                system=self.system,
-+                messages=self.messages,
-+                tools=[
++            if any(not re.fullmatch(r"\d+\.\d+", s) for s in args.series):
++                raise ReviewError("--series requires X.Y versions")
++            cfg["series"] = list(dict.fromkeys(args.series))
++        redact = Redactor(cfg)
++        root = cfg["workspace"]
++        if args.command != "run":
++            if not (root / "reviews.sqlite3").is_file():
++                raise ReviewError("no review database exists in the configured workspace")
++            if args.command == "status":
++                state = State(root, readonly=True)
++                result = state.counts()
++                if args.history:
++                    result["history"] = state.history()
++                print(json.dumps(result, indent=2))
++            else:
++                summary = json.loads((root / "latest-summary.json").read_text())
++                print(redact.text(markdown(summary, State(root, readonly=True))))
++            return 0
++        if args.dry_run:
++            revision = snapshot(args.queue, require_clean=False)
++            counts = {s: len(inventory(args.queue, revision, s)) for s in cfg["series"]}
++            print(
++                json.dumps(
 +                    {
-+                        "name": tool["name"],
-+                        "description": tool["description"],
-+                        "input_schema": tool["parameters"],
-+                    }
-+                ],
-+                max_tokens=cfg["max_output_tokens"],
-+            )
-+            if cfg.get("thinking_budget"):
-+                payload["thinking"] = {"type": "enabled", "budget_tokens": cfg["thinking_budget"]}
-+            response = self.http.post(
-+                base + "/messages",
-+                {"x-api-key": self.key, "anthropic-version": "2023-06-01"},
-+                payload,
-+            )
-+            if response.get("stop_reason") not in ("end_turn", "tool_use"):
-+                raise ReviewError("Anthropic response did not complete normally")
-+            blocks = response.get("content", [])
-+            self.messages.append({"role": "assistant", "content": blocks})
-+            calls = [
-+                {"id": b["id"], "name": b["name"], "arguments": b["input"]}
-+                for b in blocks
-+                if b.get("type") == "tool_use"
-+            ]
-+            text = "".join(b["text"] for b in blocks if b.get("type") == "text")
-+            usage = response.get("usage", {})
-+            tokens = sum(
-+                usage.get(k, 0)
-+                for k in (
-+                    "input_tokens",
-+                    "output_tokens",
-+                    "cache_creation_input_tokens",
-+                    "cache_read_input_tokens",
++                        "queue_revision": revision,
++                        "series": counts,
++                        "total_patches": sum(counts.values()),
++                        "note": "HEAD only; uncommitted edits ignored; no fetch, apply or API calls",
++                    },
++                    indent=2,
 +                )
 +            )
-+        elif self.kind == "gemini":
-+            payload = {
-+                "systemInstruction": {"parts": [{"text": self.system}]},
-+                "contents": self.messages,
-+                "tools": [
-+                    {
-+                        "functionDeclarations": [
-+                            {
-+                                "name": tool["name"],
-+                                "description": tool["description"],
-+                                "parametersJsonSchema": tool["parameters"],
-+                            }
-+                        ]
-+                    }
-+                ],
-+                "generationConfig": {"maxOutputTokens": cfg["max_output_tokens"]},
++            return 0
++        with workspace_lock(root):
++            revision = snapshot(args.queue, refresh=args.refresh)
++            inventories = {s: inventory(args.queue, revision, s) for s in cfg["series"]}
++            state = State(root)
++            state.recover()
++            repo = None
++            if any(inventories.values()):
++                repo = kernel_repo(cfg)
++                if cfg["upstream_url"]:
++                    git(
++                        repo,
++                        "fetch",
++                        "--no-tags",
++                        cfg["upstream_url"],
++                        "+refs/heads/master:refs/ai-review/upstream",
++                        timeout=1800,
++                    )
++                    fetch_evidence(repo, inventories, cfg["kernel_url"])
++            prepared, errors = [], []
++            for series, patches in inventories.items():
++                print(f"prepare: {series}: {len(patches)} patches", flush=True)
++                try:
++                    if patches:
++                        item = prepare(args.queue, revision, series, patches, cfg, repo)
++                    else:
++                        item = {
++                            "id": digest([revision, series, "empty"]),
++                            "series": series,
++                            "queue_revision": revision,
++                            "cases": [],
++                        }
++                    state.activate(item)
++                    prepared.extend(item["cases"])
++                except ReviewError as exc:
++                    message = redact.text(str(exc))
++                    errors.append(message)
++                    print(f"preparation error: {message}", file=sys.stderr, flush=True)
++            rows = [{"case": c, "stages": {}} for c in prepared]
++            if not args.prepare_only and prepared:
++                rows = Workflow(cfg, state, repo, args).run(
++                    prepared, emit=lambda message: print(redact.text(message), flush=True)
++                )
++            summaries = summary_rows(rows)
++            stage_results = [v for row in summaries for v in row["stages"].values()]
++            unique_attempts = {
++                value.get("attempt", value.get("artifact")): value
++                for value in stage_results
++                if not value.get("reused")
 +            }
-+            if cfg.get("reasoning_effort"):
-+                payload["generationConfig"]["thinkingConfig"] = {
-+                    "thinkingLevel": cfg["reasoning_effort"].upper()
-+                }
-+            response = self.http.post(
-+                base + "/models/" + quote(cfg["model"], safe="") + ":generateContent",
-+                {"x-goog-api-key": self.key},
-+                payload,
-+            )
-+            candidates = response.get("candidates", [])
-+            if not candidates or candidates[0].get("finishReason") != "STOP":
-+                raise ReviewError("Gemini response is blocked, incomplete, or empty")
-+            content = candidates[0]["content"]
-+            self.messages.append(content)  # Includes thoughtSignature fields.
-+            parts = content.get("parts", [])
-+            calls = [
-+                {
-+                    "id": str(i),
-+                    "name": p["functionCall"]["name"],
-+                    "arguments": p["functionCall"].get("args", {}),
-+                    "response_id": p["functionCall"].get("id"),
-+                }
-+                for i, p in enumerate(parts)
-+                if "functionCall" in p
-+            ]
-+            text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
-+            usage = response.get("usageMetadata", {})
-+            tokens = usage.get("totalTokenCount", 0)
-+        else:
-+            raise ReviewError("unsupported provider")
-+        if type(tokens) is not int or tokens < 0:
-+            raise ReviewError("provider returned invalid token usage")
-+        return dict(text=text, calls=calls, usage=usage, tokens=tokens)
++            summary = {
++                "queue_revision": revision,
++                "series": cfg["series"],
++                "created": time.time(),
++                "prepared_only": args.prepare_only,
++                "cases": summaries,
++                "errors": errors,
++                "inventory": state.counts(),
++                "new_tokens": sum(v.get("total_tokens", 0) for v in unique_attempts.values()),
++                "cached_results": sum(bool(v.get("reused")) for v in stage_results),
++            }
++            summary = redact.value(summary)
++            report = redact.text(markdown(summary, state))
++            output = root / "runs" / str(time.time_ns())
++            atomic_json(output / "summary.json", summary)
++            atomic_text(output / "summary.md", report)
++            atomic_json(root / "latest-summary.json", summary)
++            atomic_text(root / "latest-summary.md", report)
++            print(f"Report: {output / 'summary.md'}")
++            print(json.dumps(state.counts(), sort_keys=True))
++            return 1 if errors or (not args.prepare_only and needs_attention(rows)) else 0
++    except KeyboardInterrupt:
++        print("Interrupted; completed stages are retained for resume.", file=sys.stderr)
++        return 130
++    except (ReviewError, OSError, ValueError, sqlite3.Error) as exc:
++        text = str(exc)
++        print("error: " + (redact.text(text) if redact else text), file=sys.stderr)
++        return 2
+diff --git a/scripts/ai-review/queue_review/state.py b/scripts/ai-review/queue_review/state.py
+index aa597b36e67a..f6ac467c205a 100644
+--- a/scripts/ai-review/queue_review/state.py
++++ b/scripts/ai-review/queue_review/state.py
+@@ -124,12 +124,25 @@ class State:
+             ).fetchone()
+         if not row or (retry_bail and row["verdict"].upper() == "BAIL"):
+             return None
++        return self._read_result(row)
 +
-+    def results(self, results):
-+        if self.kind == "openai":
-+            self.messages.extend(
-+                {"type": "function_call_output", "call_id": call["id"], "output": json.dumps(value)}
-+                for call, value in results
-+            )
-+        elif self.kind == "anthropic":
-+            self.messages.append(
-+                {
-+                    "role": "user",
-+                    "content": [
-+                        {
-+                            "type": "tool_result",
-+                            "tool_use_id": call["id"],
-+                            "content": json.dumps(value),
-+                            "is_error": "error" in value,
-+                        }
-+                        for call, value in results
-+                    ],
-+                }
-+            )
-+        else:
-+            self.messages.append(
-+                {
-+                    "role": "user",
-+                    "parts": [
-+                        {
-+                            "functionResponse": {
-+                                "name": call["name"],
-+                                "response": value,
-+                                **({"id": call["response_id"]} if call.get("response_id") else {}),
-+                            }
-+                        }
-+                        for call, value in results
-+                    ],
-+                }
-+            )
-diff --git a/scripts/ai-review/tests/test_providers.py b/scripts/ai-review/tests/test_providers.py
-new file mode 100644
-index 000000000000..151c45d4a43f
++    def completed(self, attempt):
++        """Read and validate an exact historical result, without changing its key."""
++        with self.connect() as db:
++            row = db.execute(
++                "SELECT * FROM attempts WHERE id=? AND status='complete'", (attempt,)
++            ).fetchone()
++        return self._read_result(row) if row else None
++
++    def _read_result(self, row):
++        key = row["cache_key"]
+         root = Path(row["artifact"])
+         try:
+             result = json.loads((root / "result.json").read_text())
+             payload = {name: result[name] for name in ("verdict", "report", "draft_reply")}
+             if (
+                 result["cache_key"] != key
++                or result["attempt"] != row["id"]
+                 or result["verdict"] != row["verdict"]
+                 or result["result_digest"] != digest(payload)
+                 or (root / "report.md").read_text() != result["report"] + "\n"
+diff --git a/scripts/ai-review/queue_review/workflow.py b/scripts/ai-review/queue_review/workflow.py
+index 4088cbf5bb00..fc7049f47f01 100644
+--- a/scripts/ai-review/queue_review/workflow.py
++++ b/scripts/ai-review/queue_review/workflow.py
+@@ -240,7 +240,10 @@ def needs_attention(rows):
+     return False
+ 
+ 
+-def markdown(summary):
++def markdown(summary, state):
++    reviewers = {}
++    drafts = {}
++    unavailable = False
+     lines = [
+         "# Stable queue review",
+         "",
+@@ -248,8 +251,8 @@ def markdown(summary):
+         "",
+         "All series entries are included. Cached reviews retain their original evidence.",
+         "",
+-        "| Series | Position | Patch | Correctness | Re-audit | Reviewer |",
+-        "| --- | ---: | --- | --- | --- | --- |",
++        "| Series | Position | Patch | Correctness | Re-audit | Reviewer | Reply draft |",
++        "| --- | ---: | --- | --- | --- | --- | --- |",
+     ]
+     for case in summary["cases"]:
+         cells = []
+@@ -272,10 +275,54 @@ def markdown(summary):
+                     else text
+                 )
+             cells.append(text)
++        reply = "—"
++        reviewer = case["stages"].get("reviewer", {})
++        if reviewer.get("status") == "complete":
++            attempt = reviewer.get("attempt")
++            if attempt not in reviewers:
++                reviewers[attempt] = state.completed(attempt) if attempt else None
++            result = reviewers[attempt]
++            if (
++                not result
++                or result.get("stage") != "reviewer"
++                or result["verdict"] != reviewer.get("verdict")
++            ):
++                reply = "unavailable"
++                unavailable = True
++            elif result["draft_reply"]:
++                reply = f"[View draft](<{result['artifact']}/draft-reply.txt>)"
++                drafts.setdefault(attempt, (case, result))
++        cells.append(reply)
+         name = case["name"].replace("|", "\\|")
+         lines.append(
+             f"| {case['series']} | {case['position']} | {name} | " + " | ".join(cells) + " |"
+         )
++    lines += ["", "## Reply drafts", ""]
++    if not drafts:
++        lines += ["No reply drafts available for this run.", ""]
++    if unavailable:
++        lines += [
++            "Some saved reviewer results are missing or damaged; their drafts are unavailable.",
++            "",
++        ]
++    for case, result in drafts.values():
++        body = result["draft_reply"]
++        fence = "```"
++        while fence in body:
++            fence += "`"
++        lines += [
++            f"### {case['series']} [{case['position']:04d}] {case['name']}",
++            "",
++            f"Classification: {result['verdict']}",
++            "",
++            f"[Draft file](<{result['artifact']}/draft-reply.txt>) · "
++            f"[Review evidence](<{result['artifact']}/report.md>)",
++            "",
++            f"{fence}text",
++            body,
++            fence,
++            "",
++        ]
+     if summary["errors"]:
+         lines += ["", "## Preparation errors", ""] + ["- " + error for error in summary["errors"]]
+     lines += [
+diff --git a/scripts/ai-review/run_review.py b/scripts/ai-review/run_review.py
+new file mode 100755
+index 000000000000..0cbd44487272
 --- /dev/null
-+++ b/scripts/ai-review/tests/test_providers.py
-@@ -0,0 +1,268 @@
++++ b/scripts/ai-review/run_review.py
+@@ -0,0 +1,12 @@
++#!/usr/bin/env python3
 +# SPDX-License-Identifier: GPL-2.0-only
 +# Copyright (c) 2026 Oracle and/or its affiliates.
-+import copy
++import sys
++
++if sys.version_info < (3, 11):
++    sys.exit("stable-queue AI review requires Python 3.11 or later")
++
++from queue_review.cli import main
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/scripts/ai-review/tests/test_cli.py b/scripts/ai-review/tests/test_cli.py
+new file mode 100644
+index 000000000000..d00e4244ca4f
+--- /dev/null
++++ b/scripts/ai-review/tests/test_cli.py
+@@ -0,0 +1,220 @@
++# SPDX-License-Identifier: GPL-2.0-only
++# Copyright (c) 2026 Oracle and/or its affiliates.
++"""Exercise the complete CLI with real Git and mocked HTTPS responses."""
++
++import contextlib
++import io
 +import json
 +import os
 +import unittest
-+from io import BytesIO
 +from unittest.mock import patch
-+from urllib.error import HTTPError
 +
-+from queue_review.common import ReviewError
-+from queue_review.git_tools import TOOL
-+from queue_review.providers import AuthenticationError, HTTPTransport, NoRedirect, Provider
++import test_queue
 +
-+
-+def settings(provider="openai"):
-+    return dict(
-+        provider=provider,
-+        model="test-model",
-+        api_key_env="TEST_API_KEY",
-+        base_url="https://example.invalid/v1",
-+        max_output_tokens=1000,
-+        max_request_bytes=100000,
-+        retries=1,
-+        timeout=1,
-+    )
++from queue_review.cli import main
++from queue_review.common import git
++from queue_review.providers import AuthenticationError
++from queue_review.state import State
 +
 +
-+class FakeHTTP:
-+    def __init__(self, responses):
-+        self.responses = iter(responses)
-+        self.requests = []
++class CLITests(unittest.TestCase):
++    def setUp(self):
++        self.fixture = test_queue.QueueTests()
++        self.fixture.setUp()
++        self.addCleanup(self.fixture.doCleanups)
++        f = self.fixture
++        self.config = f.root / "settings.toml"
++        config = f'workspace = "{f.workspace}"\nseries = ["6.12"]\nupstream_url = ""\n'
++        config += f'[base]\n"6.12" = "{f.base}"\n'
++        for stage in ("correctness", "reaudit", "reviewer"):
++            config += f'[{stage}]\nprovider = "openai"\nmodel = "test-model"\nworkers = 1\napi_key_env = "TEST_QUEUE_KEY"\n'
++        self.config.write_text(config)
++        self.output = io.StringIO()
 +
-+    def post(self, url, headers, payload):
-+        self.requests.append((url, headers, copy.deepcopy(payload)))
-+        return next(self.responses)
++    def cli(self, command="run", *args):
++        with contextlib.redirect_stdout(self.output), contextlib.redirect_stderr(self.output):
++            return main(
++                [command, "--queue", str(self.fixture.queue), "--config", str(self.config), *args]
++            )
 +
-+
-+class ProviderTests(unittest.TestCase):
-+    def test_openai_replays_reasoning_and_tool_ids(self):
-+        blocks = [
-+            {"type": "reasoning", "id": "r1", "encrypted_content": "opaque"},
-+            {"type": "function_call", "call_id": "call1", "name": "inspect_git", "arguments": "{}"},
-+        ]
-+        http = FakeHTTP(
-+            [
-+                {"status": "completed", "output": blocks, "usage": {"total_tokens": 17}},
-+                {
-+                    "status": "completed",
-+                    "output": [
-+                        {"type": "message", "content": [{"type": "output_text", "text": "done"}]}
-+                    ],
-+                },
-+            ]
-+        )
-+        provider = Provider(settings(), "system", "prompt", TOOL, http)
-+        first = provider.step()
-+        provider.results([(first["calls"][0], {"output": "evidence"})])
-+        self.assertEqual(provider.step()["text"], "done")
-+        sent = http.requests[1][2]["input"]
-+        self.assertEqual(sent[1:3], blocks)
-+        self.assertEqual(sent[3]["call_id"], "call1")
-+        self.assertFalse(http.requests[0][2]["store"])
-+
-+    def test_anthropic_preserves_thinking_and_groups_results(self):
-+        blocks = [
-+            {"type": "thinking", "thinking": "reasoning", "signature": "signed"},
-+            {"type": "tool_use", "id": "tool1", "name": "inspect_git", "input": {}},
-+        ]
-+        http = FakeHTTP(
-+            [
-+                {"stop_reason": "tool_use", "content": blocks},
-+                {"stop_reason": "end_turn", "content": [{"type": "text", "text": "done"}]},
-+            ]
-+        )
-+        provider = Provider(settings("anthropic"), "system", "prompt", TOOL, http)
-+        first = provider.step()
-+        provider.results([(first["calls"][0], {"output": "evidence"})])
-+        provider.step()
-+        sent = http.requests[1][2]["messages"]
-+        self.assertEqual(sent[1]["content"], blocks)
-+        self.assertEqual(sent[2]["content"][0]["tool_use_id"], "tool1")
-+
-+    def test_gemini_preserves_thought_signature(self):
-+        content = {
-+            "role": "model",
-+            "parts": [
-+                {
-+                    "functionCall": {"name": "inspect_git", "args": {}},
-+                    "thoughtSignature": "opaque-signature",
-+                }
-+            ],
-+        }
-+        http = FakeHTTP(
-+            [
-+                {"candidates": [{"finishReason": "STOP", "content": content}]},
-+                {
-+                    "candidates": [
-+                        {
-+                            "finishReason": "STOP",
-+                            "content": {"role": "model", "parts": [{"text": "done"}]},
-+                        }
-+                    ]
-+                },
-+            ]
-+        )
-+        provider = Provider(settings("gemini"), "system", "prompt", TOOL, http)
-+        first = provider.step()
-+        provider.results([(first["calls"][0], {"output": "evidence"})])
-+        provider.step()
-+        self.assertEqual(http.requests[1][2]["contents"][1], content)
-+        self.assertEqual(
-+            http.requests[1][2]["contents"][2]["parts"][0]["functionResponse"]["name"],
-+            "inspect_git",
-+        )
-+        self.assertNotIn("key=", http.requests[0][0])
-+        declaration = http.requests[0][2]["tools"][0]["functionDeclarations"][0]
-+        self.assertEqual(declaration["parametersJsonSchema"], TOOL["parameters"])
-+        self.assertNotIn("parameters", declaration)
-+
-+    def test_incomplete_responses_never_become_verdicts(self):
-+        for name, response in [
-+            ("openai", {"status": "incomplete"}),
-+            ("anthropic", {"stop_reason": "max_tokens"}),
-+            ("gemini", {"candidates": [{"finishReason": "MAX_TOKENS"}]}),
-+        ]:
-+            with self.subTest(provider=name), self.assertRaises(ReviewError):
-+                Provider(settings(name), "s", "p", TOOL, FakeHTTP([response])).step()
-+
-+    def test_auth_errors_not_retried_or_echoed(self):
-+        transport = HTTPTransport(settings())
-+        error = HTTPError("https://example.invalid", 401, "no", {}, BytesIO(b"secret echoed"))
-+        with patch.object(transport.opener, "open", side_effect=error) as request:
-+            with self.assertRaisesRegex(AuthenticationError, "401") as caught:
-+                transport.post("https://example.invalid", {}, {})
-+            self.assertEqual(request.call_count, 1)
-+            self.assertNotIn("secret", str(caught.exception))
-+
-+    def test_rate_limits_retry_bounded(self):
-+        for status in (429, 529):
-+            transport = HTTPTransport(settings("anthropic"))
-+            error = HTTPError("https://example.invalid", status, "", {}, BytesIO())
-+            with (
-+                self.subTest(status=status),
-+                patch.object(transport.opener, "open", side_effect=error) as request,
-+                patch.object(transport.stop_event, "wait", return_value=False),
-+            ):
-+                with self.assertRaisesRegex(ReviewError, f"retries exhausted .*{status}"):
-+                    transport.post("https://example.invalid", {}, {})
-+                self.assertEqual(request.call_count, 2)
-+
-+    def test_rejection_preserves_metadata_without_echoing_body_or_retrying(self):
-+        cfg = settings()
-+        transport = HTTPTransport(cfg)
-+        payload = {"max_output_tokens": 16384, "input": "private source"}
-+        body = json.dumps(
-+            {
-+                "error": {
-+                    "type": "invalid_request_error",
-+                    "code": "unsupported_value",
-+                    "param": "max_output_tokens",
-+                    "message": "max_output_tokens is unsupported: private source dummy-key",
-+                }
++    def responses(self, reviewer_verdict="no-confirmed-defect", draft_reply=""):
++        for stage, verdict in enumerate(("FAIL", "FAIL", reviewer_verdict)):
++            yield {
++                "status": "completed",
++                "output": [
++                    {
++                        "type": "function_call",
++                        "call_id": "evidence",
++                        "name": "inspect_git",
++                        "arguments": json.dumps(
++                            {"operation": "file", "revision": self.fixture.base, "path": "sample.c"}
++                        ),
++                    }
++                ],
++                "usage": {"total_tokens": 10},
 +            }
-+        ).encode()
-+        error = HTTPError(
-+            "https://example.invalid",
-+            400,
-+            "bad request",
-+            {"x-request-id": "req_123"},
-+            BytesIO(body),
++            result = {
++                "verdict": verdict,
++                "report": "Source checked independently.",
++                "draft_reply": draft_reply if stage == 2 else "",
++            }
++            yield {
++                "status": "completed",
++                "output": [
++                    {
++                        "type": "message",
++                        "content": [{"type": "output_text", "text": json.dumps(result)}],
++                    }
++                ],
++                "usage": {"total_tokens": 15},
++            }
++
++    def test_full_pipeline_resume_retirement_and_reappearance(self):
++        with (
++            patch.dict(os.environ, {"TEST_QUEUE_KEY": "dummy-test-secret"}),
++            patch("queue_review.providers.HTTPTransport.post", side_effect=self.responses()) as api,
++        ):
++            self.assertEqual(self.cli(), 0, self.output.getvalue())
++            self.assertEqual(api.call_count, 6)
++            self.assertEqual(self.cli(), 0, self.output.getvalue())
++            self.assertEqual(api.call_count, 6)
++            state = State(self.fixture.workspace, readonly=True)
++            self.assertEqual(state.counts()["attempts"], {"complete": 3})
++            series = self.fixture.queue / "queue-6.12/series"
++            series.write_text("")
++            git(self.fixture.queue, "commit", "-am", "retire queue")
++            self.assertEqual(self.cli(), 0)
++            self.assertEqual(state.counts()["active"], 0)
++            self.assertEqual(state.counts()["archived_occurrences"], 1)
++            series.write_text("fix.patch\n")
++            git(self.fixture.queue, "commit", "-am", "restore queue")
++            self.assertEqual(self.cli(), 0)
++            self.assertEqual(api.call_count, 6)
++            summary = json.loads((self.fixture.workspace / "latest-summary.json").read_text())
++            self.assertEqual(summary["new_tokens"], 0)
++            self.assertEqual(summary["cached_results"], 3)
++            self.assertEqual(self.cli("status", "--history"), 0)
++            self.assertEqual(self.cli("report"), 0)
++            for transcript in (self.fixture.workspace / "artifacts").glob("*/transcript.jsonl"):
++                self.assertNotIn("dummy-test-secret", transcript.read_text())
++
++    def test_provider_setup_failure_reports_cancelled_patches(self):
++        f = self.fixture
++        (f.source / "sample.c").write_text("\nint value = 2;\n")
++        git(f.source, "commit", "-am", "change value again")
++        queue = f.queue / "queue-6.12"
++        (queue / "second.patch").write_bytes(git(f.source, "format-patch", "-1", "--stdout").stdout)
++        (queue / "series").write_text("fix.patch\nsecond.patch\n")
++        git(f.queue, "add", ".")
++        git(f.queue, "commit", "-m", "queue second patch")
++
++        error = "API authentication failed (HTTP 401)"
++        with (
++            patch.dict(os.environ, {"TEST_QUEUE_KEY": "dummy-test-secret"}),
++            patch(
++                "queue_review.providers.HTTPTransport.post", side_effect=AuthenticationError(error)
++            ) as api,
++        ):
++            self.assertEqual(self.cli(), 1, self.output.getvalue())
++            api.assert_called_once()
++
++        summary = json.loads((f.workspace / "latest-summary.json").read_text())
++        failed, cancelled = (item["stages"]["correctness"] for item in summary["cases"])
++        self.assertEqual(failed["status"], "error")
++        self.assertEqual(failed["error"], error)
++        self.assertEqual(cancelled["status"], "cancelled")
++        self.assertNotIn("artifact", cancelled)
++        output = self.output.getvalue()
++        self.assertIn(f"error: {error} artifact={failed['artifact']}", output)
++        self.assertIn(
++            "correctness: [0002] error: stage stopped after provider setup failure",
++            output.splitlines(),
++        )
++        self.assertTrue((f.workspace / "latest-summary.md").is_file())
++
++    def test_report_shows_existing_and_cached_drafts_and_excludes_superseded_drafts(self):
++        draft = (
++            "This backport misses the required reference release.\n\nPlease check the error path."
 +        )
 +        with (
-+            patch.dict(os.environ, {"TEST_API_KEY": "dummy-key"}),
-+            patch.object(transport.opener, "open", side_effect=error) as request,
++            patch.dict(os.environ, {"TEST_QUEUE_KEY": "dummy-test-secret"}),
++            patch(
++                "queue_review.providers.HTTPTransport.post",
++                side_effect=self.responses("confirmed-incomplete", draft),
++            ) as api,
 +        ):
-+            with self.assertRaisesRegex(ReviewError, "HTTP 400") as caught:
-+                transport.post("https://example.invalid", {}, payload)
-+        text = str(caught.exception)
-+        for value in (
-+            "type=invalid_request_error",
-+            "code=unsupported_value",
-+            "param=max_output_tokens",
-+            "request_id=req_123",
-+            "max_output_tokens=16384",
-+            "request_bytes=",
-+            "reason=output-token setting rejected",
-+        ):
-+            self.assertIn(value, text)
-+        self.assertNotIn("private source", text)
-+        self.assertNotIn("dummy-key", text)
-+        self.assertEqual(request.call_count, 1)
++            self.assertEqual(self.cli(), 1, self.output.getvalue())
++            report = self.fixture.workspace / "latest-summary.md"
++            self.assertIn(draft, report.read_text())
++            self.assertIn("draft-reply.txt", report.read_text())
++            self.assertEqual(self.cli(), 1, self.output.getvalue())
++            self.assertEqual(api.call_count, 6)
++            self.assertIn(draft, report.read_text())
 +
-+    def test_rejection_omits_credentials_and_malformed_metadata(self):
-+        transport = HTTPTransport(settings())
-+        for body in (
-+            b"private source dummy-key",
-+            b"[]",
-+            b'{"error": "private source"}',
-+            b'{"error": {"type": "dummy-key", "code": "a\\nb", "param": ["secret"]}}',
-+            b"x" * 65537,
-+        ):
-+            with self.subTest(body_size=len(body)):
-+                stream = BytesIO(body)
-+                error = HTTPError(
-+                    "https://example.invalid",
-+                    400,
-+                    "bad request",
-+                    {"x-request-id": "dummy-key"},
-+                    stream,
-+                )
-+                with (
-+                    patch.dict(os.environ, {"TEST_API_KEY": "dummy-key"}),
-+                    patch.object(transport.opener, "open", side_effect=error),
-+                ):
-+                    with self.assertRaises(ReviewError) as caught:
-+                        transport.post("https://example.invalid", {}, {})
-+                self.assertEqual(
-+                    str(caught.exception), "API rejected this request (HTTP 400); request_bytes=2"
-+                )
-+                self.assertLessEqual(stream.tell(), 65537)
++        # Old summaries already have the attempt references needed to find drafts.
++        report.write_text("Old report without drafts.\n")
++        self.output.seek(0)
++        self.output.truncate()
++        with patch("queue_review.providers.HTTPTransport.post") as api:
++            self.assertEqual(self.cli("report"), 0, self.output.getvalue())
++            self.assertIn(draft, self.output.getvalue())
++            api.assert_not_called()
++        self.assertEqual(report.read_text(), "Old report without drafts.\n")
 +
-+    def test_rejection_reasons_use_fixed_descriptions(self):
-+        for message, reason in (
-+            ("maximum context length exceeded", "context limit exceeded"),
-+            ("encrypted content invalid", "encrypted reasoning rejected"),
-+            ("No tool output found for function_call", "tool conversation rejected"),
-+            ("reasoning effort is not supported", "unsupported request setting"),
++        with (
++            patch.dict(os.environ, {"TEST_QUEUE_KEY": "dummy-test-secret"}),
++            patch(
++                "queue_review.providers.HTTPTransport.post", side_effect=list(self.responses())[4:]
++            ),
 +        ):
-+            with self.subTest(message=message):
-+                transport = HTTPTransport(settings())
-+                error = HTTPError(
-+                    "https://example.invalid",
-+                    400,
-+                    "bad request",
-+                    {},
-+                    BytesIO(
-+                        json.dumps({"error": {"message": message + " private source"}}).encode()
-+                    ),
-+                )
-+                with patch.object(transport.opener, "open", side_effect=error):
-+                    with self.assertRaisesRegex(ReviewError, reason) as caught:
-+                        transport.post("https://example.invalid", {}, {})
-+                self.assertNotIn("private source", str(caught.exception))
++            self.assertEqual(
++                self.cli("run", "--force-stage", "reviewer"), 0, self.output.getvalue()
++            )
++        self.output.seek(0)
++        self.output.truncate()
++        self.assertEqual(self.cli("report"), 0)
++        self.assertNotIn(draft, self.output.getvalue())
++        self.assertIn("No reply drafts available for this run.", self.output.getvalue())
++        self.assertTrue(list((self.fixture.workspace / "artifacts").glob("*/draft-reply.txt")))
 +
-+    def test_request_budget_and_redirect(self):
-+        cfg = settings()
-+        cfg["max_request_bytes"] = 2
-+        with self.assertRaisesRegex(ReviewError, "context exceeds"):
-+            HTTPTransport(cfg).post("https://example.invalid", {}, {"large": "value"})
-+        self.assertIsNone(
-+            NoRedirect().redirect_request(None, None, 302, "", {}, "https://other.invalid")
++    def test_report_marks_missing_or_damaged_drafts_unavailable(self):
++        draft = "The downstream error path still leaks a reference."
++        with (
++            patch.dict(os.environ, {"TEST_QUEUE_KEY": "dummy-test-secret"}),
++            patch(
++                "queue_review.providers.HTTPTransport.post",
++                side_effect=self.responses("confirmed-wrong-adaptation", draft),
++            ),
++        ):
++            self.assertEqual(self.cli(), 1, self.output.getvalue())
++        path = next((self.fixture.workspace / "artifacts").glob("*/draft-reply.txt"))
++        for damaged in (False, True):
++            with self.subTest(damaged=damaged):
++                if damaged:
++                    path.write_text("damaged draft")
++                else:
++                    path.unlink()
++                self.output.seek(0)
++                self.output.truncate()
++                with patch("queue_review.providers.HTTPTransport.post") as api:
++                    self.assertEqual(self.cli("report"), 0, self.output.getvalue())
++                    api.assert_not_called()
++                self.assertIn("missing or damaged", self.output.getvalue())
++                self.assertNotIn(draft, self.output.getvalue())
++                self.assertNotIn("[View draft]", self.output.getvalue())
++
++    def test_dry_run_never_prepares_or_calls_api(self):
++        with (
++            patch("queue_review.cli.kernel_repo") as prepare,
++            patch("queue_review.providers.HTTPTransport.post") as api,
++        ):
++            self.assertEqual(self.cli("run", "--dry-run"), 0)
++            prepare.assert_not_called()
++            api.assert_not_called()
++        self.assertFalse((self.fixture.workspace / "reviews.sqlite3").exists())
++
++    def test_prepare_only_does_not_require_credentials(self):
++        with patch("queue_review.providers.HTTPTransport.post") as api:
++            self.assertEqual(self.cli("run", "--prepare-only"), 0, self.output.getvalue())
++            api.assert_not_called()
++        self.assertEqual(State(self.fixture.workspace).counts()["active"], 1)
+diff --git a/scripts/ai-review/tests/test_workflow.py b/scripts/ai-review/tests/test_workflow.py
+index 7076670511a7..50a437b96278 100644
+--- a/scripts/ai-review/tests/test_workflow.py
++++ b/scripts/ai-review/tests/test_workflow.py
+@@ -14,7 +14,7 @@ from queue_review.common import ReviewError
+ from queue_review.config import STAGES
+ from queue_review.providers import HTTPTransport
+ from queue_review.state import State
+-from queue_review.workflow import Redactor, Workflow, needs_attention, summary_rows
++from queue_review.workflow import Redactor, Workflow, markdown, needs_attention, summary_rows
+ 
+ 
+ class WorkflowTests(unittest.TestCase):
+@@ -188,3 +188,37 @@ class WorkflowTests(unittest.TestCase):
+         )
+         self.assertEqual(len(events), 6)
+         self.assertEqual(len(rows), 3)
++
++    def test_report_includes_each_series_draft_once_and_preserves_email_formatting(self):
++        def agent(item, stage, *args, **kwargs):
++            result = self.fake_agent(item, stage, *args, **kwargs)
++            if stage == "reviewer":
++                result.update(
++                    verdict="needs-maintainer-confirmation",
++                    draft_reply=f"Please check {item['series']}.\n\n> Earlier reply\n```c\ncode();\n```",
++                )
++            return result
++
++        cases = [case(), {**case(), "series": "6.6"}, {**case(), "position": 2}]
++        rows = Workflow(self.cfg, self.state, None, self.options, agent).run(
++            cases, emit=lambda message: None
 +        )
-+
-+    def test_malformed_response_and_cancelled_transport(self):
-+        import threading
-+
-+        from queue_review.common import ReviewCancelled
-+
-+        with self.assertRaisesRegex(ReviewError, "invalid response structure"):
-+            Provider(settings(), "s", "p", TOOL, FakeHTTP([[]])).step()
-+        stop = threading.Event()
-+        stop.set()
-+        transport = HTTPTransport(settings(), stop)
-+        with patch.object(transport.opener, "open") as request:
-+            with self.assertRaises(ReviewCancelled):
-+                transport.post("https://example.invalid", {}, {})
-+            request.assert_not_called()
++        report = markdown(
++            dict(
++                queue_revision="q",
++                cases=summary_rows(rows),
++                errors=[],
++                new_tokens=0,
++                cached_results=0,
++            ),
++            self.state,
++        )
++        self.assertEqual(report.count("[View draft]"), 3)
++        self.assertEqual(report.count("Please check 6.12."), 1)
++        self.assertEqual(report.count("Please check 6.6."), 1)
++        self.assertIn("### 6.12 [0001] fix.patch", report)
++        self.assertIn("### 6.6 [0001] fix.patch", report)
++        self.assertIn("Classification: needs-maintainer-confirmation", report)
++        self.assertIn(
++            "````text\nPlease check 6.12.\n\n> Earlier reply\n```c\ncode();\n```\n````", report
++        )
 -- 
 2.55.0
 
