@@ -1,105 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797996199;
-	b=f+txG466drUBcEW2gXKpW/CYKg9u+Jl+u3gDSXwVW61Ek/DFDvyPmUh9zsa6omIyQRGJ
-	 DRswAfcomqWwUrIULablD8RuNOV8A7gy8YmKqOcyAOyl02NkyqXjcnbOg772KcxLRBw7e
-	 OEDrnOXL73QztmaUSkBtdkUfuUTjMtnPlZGpuGepC1mNUvJ3BAI8A8qxESgbTWvmamgIK
-	 L6HY2iQ4rV5VXxVqTPS/f2nIC5hJic9yDN6PkPUZatuAviypA2oclLUvj2ErhnLqoH9xh
-	 3SYKkZQbsWxGZAVkaL3kVeeN8/4yaf5hKRq3uBd4o9I/MhO8C4JG+Qu3n3hxH9DBQ0A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996199;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Content-Type;
-	bh=HcuPF3Znt+dOsdnPts7qFOOPAgIJK5aAVP5CVIgoGMg=;
-	b=A1hPmteVzCRMXmX1ZUJ3gsO2unwTPeneSdSeqAlBvpRDkvBH0y3PSrbzHlXr5ssZy675
-	 crL+d5oQT5LX2qgRvolHIK+IrCXP+BLtcZ9ZyuOXXeRLEP8VXSuJfP7Ls+3iJzKgf7tme
-	 N8iMyGmAbn0nR0I11fx/nEwgBUUi1v+LgSFyaZD6O8mtDjxmuJl/5I/TetERJKFjm7C9p
-	 /5vunecMMPipgqmckxX1we/jsumFITPDvBr05W2EUEEwm1Xw9c+TcIHeTifb6kS1tl6tz
-	 noC8gNvIefFvUuhSEjv7UBpv0Y/65Le82xRv/4nEP/Kft3cqkYZHfhiXOqz5hzZVfLA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XIWldwYa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797996222;
+	b=PIVqCe/nNKn7Q80wurO2+ql4JvO5chofIa6MX7dJy//0bCPDdwCuI1xmrUeAaFSbCzg3
+	 jNzFBhnriMqN/iAT6TrDMB0KvgdDAqZpMAdsFJfScw3u2xQGCoUkBnQT155+pnQjoWZsV
+	 sR3DvUG6KY8oBU9UXFOKlycF4ezZwG2zk8wOPhNfYIGpLQfDmB4n8x8mEwZDCcS4LiCvJ
+	 taUVHleFcvfzkhPkH9toeKH26L2Uw9TLkoOlBvRCFU4IbkNMDumexgz5sEQRGLJR2n7iy
+	 8JQ3ucXlXHjgXD7dA0ZRYW/Frp8CpsUAJX16tOVbqw77Ljo2Hx0tWKWtGDtUnzHeQHA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996222;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=m0GPUQk8Ha/6A8vOATQ5ObvG3dDPlNMb6j+MOdsAyu0=;
+	b=V3ORBAB1OgyYF/JuzASwrSwerXvvsXa7EOwaaHElCUjLam5MAorEn3VBGNVBJN3er04T
+	 XZ6jCKg50wjCnXuYt0OZAAUtKPQe60vh0WXBqBLxd8kfweX1Qw0qlIwma4JaShB/jsdpD
+	 eVsiopyOTjhJ2gR2cN0UxxBKjhoQuZUgr35R9ftzCusJ/Lcou9BFI216x6o0PtVugnskJ
+	 L+gX5UesuZLzR1qokxC832G9lLFwKLPLO89D8bDKoeE3AR+BeqZGl6Gmo6QvK8JeIWAEM
+	 IeGbmBGYpkLBUxJZpxgqZMSl9jtl9DaES/aYnv7Vec5vUGbE/P/O34ZilYY6zFOmQyA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="jFxvM/t6";
+	arc=none smtp.remote-ip=115.124.30.119
+Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6957606A333
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 03:23:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6957606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 229EA606A334;
+	Wed, 23 Dec 2026 03:23:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 229EA606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XIWldwYa
-Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-681f81f3580so1269968d50.1
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 19:23:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797996198; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BHC4pXNldRbKUwv+EerdpPRbpE+llfg1Fer+Ionzub9y7Q7oawx+elEF1j01kIlPwO
-         qIvKEp+3hLT40GnuIzi0eQOk7Tq3hRefmsYo/31BxgoPt0Hjyvs7ao12NAP+JKD9PXKz
-         J/057+5d/rbIzNSlTVGOAXaDLJz+TQctatwDwBxJZDEFCtis4aa6oPxD5zoUscvm/erq
-         YR5ysWju5PE/pVU3tF2ZWIh36imQWMr+dxdyWhMQKG9tdblExj1yZo5CEmPfcCSYb5dG
-         d7VBoeQrLKlZahp7Cyj0b4XvvbYklNwc6k6FH054232J3eqqLw/j2+13s/+ezEFAY0ns
-         cNyw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
-         :dkim-signature;
-        bh=HcuPF3Znt+dOsdnPts7qFOOPAgIJK5aAVP5CVIgoGMg=;
-        fh=kZRDXPgmddXLAOzv+rQVuApUOw/k8AwrkU0RAnyOiLs=;
-        b=TAFr2dWQeqMpOSpfx4jZhGfJotDeJvB4QeG0q03sz5pBT4vc5UyqrD418teWSWBUtw
-         njXyJS4X+GV4U5liWml7n0k1efNP963iOZ5X3tKNsFGtmVAH7N9lko/5Ad9rxZA5h4Ni
-         bL6mCLwH5uxiZFxnRefYNOP7xHqpfPsCPY0hZ4PN/vbP8YL7oTD97yLLkkEvBsQ4MHhe
-         GuvAO8Fx1T6kgYCw1fJSgX8XaxWn2BfxMor/7Jp4EN5KXIgBXab6M8vDpAvSSacuRj7q
-         w6FGNH9W1Nu/oPeFlVMRWq/SEV9EWM95V8psmVBfDWDdJEmJQJ8BMaphjJuJI1yao6ZP
-         Ol/g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797996198; x=1798600998; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HcuPF3Znt+dOsdnPts7qFOOPAgIJK5aAVP5CVIgoGMg=;
-        b=XIWldwYaJBxO5V1zBMTOPx97t18UgvAK8iC3PRx0OP9W5rBsy07idgonl808M+ha9p
-         Km+gm4KR+5gMhjbl+hE9SRx3Leqjgv2KZFVSbrFDOukq76cJodUUvNNMP9CxafXFrShT
-         gUcSfNV219fw+WXmFbsO9LIqhnZXVbd2bRNoYDsXePyNevqkiXk77fEtajQ6bkZ1dUwg
-         X2/gtWQfHHXa6N+ZODRwCl4EpNrO6hx6ZnVFqwYsthvBUFRLOw7zfTVEiWmuXwnED2Qv
-         ZU2Y8yYwWJi5PwwiiyYKrsEi3tbAZD1nrEEwCbfOBIRRkG5MbjaYJwbGFPH0sE7XNNtN
-         55eA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797996198; x=1798600998;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=HcuPF3Znt+dOsdnPts7qFOOPAgIJK5aAVP5CVIgoGMg=;
-        b=vk6WPNFtV2zb7NUfsh+aR/4aRi7AGH8pRvIw+WnyosTj/PlWNzQGkVlfZRsHN9T+Kg
-         dvnlBXYMfWlMIKDeJODRFtcQVjkSH253Xsf/5l2Bp9zHoPD6Ccc1bwZ4UsbZO+Drb128
-         BF3MCf0NoE6NgoKdA6KmgZX46qY1IMKSK8jmZhHsb9kMa8jb0y0rMITzdi2s9F3rCw5T
-         tdvrXhOFp5+M5S1tuzdFPrPfgs+4KUxIfiMfUwSJXunSTkAMgmSHcdOHxeeHDFigVlEw
-         9bsGyUfw9YkbXAhJaf8N621Q0hUNru09LHHYFRtbf5Hy2EtlzS0NM/enGCxHkHhQ1zVe
-         0Amg==
-X-Forwarded-Encrypted: i=1; AL+hErEjAUkK0iz0kfA/WAtSZs+dg0eH7rpswRcaexaBrtg/m8dieIRB04PmV0xfJHMQ9DXZqEE8SdY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDRzWTHpncvYiu9iPYBRI0AB2SwxtVdYwRqqYC/9ftDi12fQ32
-	OFEzuyGbwkR7nY4qmbWPUFFuzfDNXulVGTpMM0NcgxAyTf3FkHiEqUrmNmYJMkrSLThHspymQ2f
-	b1Sz7TuEKiEiIglMr5KuR1q0U57MLrjACmWkaz/24shXZ
-X-Gm-Gg: AZFdTZfsXJ+k0G+AsbhCQar5SqLq/NARSF9oCkTurchz2X4O/7lAMbS/oRt2PsA1Ff4
-	nGFkM3efepEfb93IaEbMVWv3ZKnkAY2pFXIQ1KyV8ehzkU37QxtBpTn4tY3HFdooLxFIQkCLVUc
-	Tt3pCQu5XjbTUqO/wRlkobGJdZGjlQt+Rk5LeqCUCtdrhzPKIVcUIzRBhvk5gzDU2wUf3FjZmx8
-	Kil8oAnN9p2T5CPACrBWutK/T+sm84keMJPTcOhMMgngLEqz8xRclk/xpZXNi8K9veUnl3ZF99R
-	dgTTGanBbzyHXvX/bkvuMbOn4SCWqFnu0RevzF24KNLsiNOogOuSU7MJ7bOWXokjUR6h2femt56
-	Vz6uMAh1/Le/ZvJl3lSwBAW9AzzZuZyyfLyPcoH69l0dPCacLDqTIUqMz3vcJXTTnHRQSS6ovxO
-	DjmqjM9H6kuE88JNXkqpY4nSq7A0M7n9IfWLo8o2CxNVM6PzshJ+6n6svC5pp6m1j7KkVFJcl/A
-	vKfJNRJ20v1+EWMkf4/1uhQ8WsYgH2jm8+ud3tMQQ4=
-X-Received: by 2002:a05:690e:47ce:20b0:680:c374:8ea3 with SMTP id
- 956f58d0204a3-6820e997cd6mr1107453d50.4.1797996197761; Tue, 22 Dec 2026
- 19:23:17 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 22 Dec 2026 21:23:16 -0600
-In-Reply-To: <ayqae2076puN6E8q@ashevche-desk.local>
-References: <20261222111101.389-1-luob87709@gmail.com> <ayqae2076puN6E8q@ashevche-desk.local>
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jFxvM/t6
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797996219; h=From:To:Subject:Date:Message-Id:MIME-Version:Content-Type;
+	bh=m0GPUQk8Ha/6A8vOATQ5ObvG3dDPlNMb6j+MOdsAyu0=;
+	b=jFxvM/t6BEFX+3K4xj+TX0CRtCsVUyOh4Aa3hw6aRA2s34a/LPbSLk7zEJ6DruKx8ve+LartZbZgIVpJ9N1R9nb2a+N7FU9N7xQaF0h2D4bCBHiWNw9TCCb9MD/+v+bWCIAp62xSZsjNUSR9+PRq+F50iPiPcryOUn3NdpMGcHg=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R691e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033032031034;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XICNm5Q_1797996217;
+Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XICNm5Q_1797996217 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 23 Dec 2026 11:23:38 +0800
+From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
+To: Yu Kuai <yukuai@fygo.io>,
+	Ni Xiao <nixiao@fygo.io>
+Cc: Yunye Zhao <yunye.zhao@linux.alibaba.com>,
+	Song Liu <song@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	stable@vger.kernel.org,
+	linux-raid@vger.kernel.org,
+	Li Nan <magiclinan@didiglobal.com>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Alasdair Kergon <agk@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	joseph.qi@linux.alibaba.com,
+	Greg KH <gregkh@linuxfoundation.org>,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 6.6.y v2 00/19] md/dm-raid: fix reshape/suspend regressions
+Date: Wed, 23 Dec 2026 11:23:37 +0800
+Message-Id: <20261223032337.51506-1-yunye.zhao@linux.alibaba.com>
+X-Mailer: git-send-email 2.19.1.6.gb485710b
+In-Reply-To: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
+References: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,32 +74,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bin luo <luob87709@gmail.com>
-Date: Tue, 22 Dec 2026 21:23:16 -0600
-X-Gm-Features: Aa3M54rR_ZUbJI5aM2-O53xQLtaJAEHMPgCWw1NT7lJzpd19-Mzm44Slw-POj1Q
-Message-ID: <CALa7h7EH85YCS8jvWZGapHv2Dap0OouE7OY82sMvMnvsj2W-xg@mail.gmail.com>
-Subject: Re: [PATCH] iio: buffer: protect iio_buffer_flush_hwfifo() with info_exist_lock
-To: Andy Shevchenko <andriy.shevchenko@intel.com>, luob87709@gmail.com, 
-	Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno Sa <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 05:42:51PM +0200, Andy Shevchenko wrote:
-> Write message yourself, use AI only for the translations and may be fixing
-> style mistakes.
+Hi Kuai, Ni Xiao,
 
-Fair point, sorry about the wording. I'll rewrite the commit message
-myself and keep it short if a v2 is needed.
+Gentle ping on this series. v2 was tested on 6.6.165:
+shell/lvconvert-raid-reshape.sh hangs on the baseline and passes with the
+series.
 
-> Also have you checked if any similar fixes have been already sent to
-> the mailing list earlier?
+01/19 ("md: cleanup pers->prepare_suspend()") is the only point from
+Sasha's review still open; the other three have commits picked already.
+The patch drops the 868bba54a3bc suspend/reshape protection. Upstream
+could drop it only because 4717c0287522 had already moved every suspender
+off reconfig_mutex. 6.6 still has the legacy mddev_suspend() callers, so a
+suspender holding reconfig_mutex can deadlock in the window where
+MD_RECOVERY_RUNNING is set but sync_thread is not registered yet.
 
-Yes, I searched lore.kernel.org/linux-iio before sending. The recent
-info_exist_lock fixes I found were for iio_disable_all_buffers() and
-inkern.c (fwnode_xlate and iio_read_channel_label), and none touched
-iio_buffer_flush_hwfifo(). The bug is still present on fixes-togreg
-and testing as well.
+Before I send v3, which direction do you prefer? Sasha needs an md ack on
+the 6.6 adaptations, and the 19/19 bi_status fix has to land in 6.18.y and
+6.12.y first.
+
+ A) also backport the suspend conversion through 4717c0287522: 54 patches
+    (52 faithful backports, 2 stable-only partial backports). Locking then
+    matches upstream; the cost is the ~18 extra commits v2 did not need.
+
+ B) keep the 6.6 locking and add a 6.6-only reshape_interrupted() check:
+    26 patches, much smaller, but one of them has no upstream equivalent
+    and the void md_write_start() then relies on MD_ALLOW_SB_UPDATE
+    clearing MD_SB_CHANGE_PENDING without reconfig_mutex.
+
+Happy to post the full A and B patch lists, or to run any test you would
+like to see first.
+
+01/19: https://lore.kernel.org/all/e2d3dbac7359878caf187380f47220c5e2cae947.1797408897.git.yunye.zhao@linux.alibaba.com/
+v2: https://lore.kernel.org/all/cover.1797408897.git.yunye.zhao@linux.alibaba.com/
+Sasha's review: https://lore.kernel.org/all/2026-12-17-1-daily-reply-0001@kernel.org/
+6.18.y: https://lore.kernel.org/all/20261216130454.61083-1-yunye.zhao@linux.alibaba.com/
 
 Thanks,
-Bin
+Yunye
