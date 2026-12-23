@@ -1,95 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798038401;
-	b=VmZXTP4tQ5Ufsth2N7TPk9SbbTwIJhUFkceIjsgg42N6SwA2PW0q/lT1BkLAT5x/8usx
-	 3sjcOSCDPJjFX8FQZ7jB5vvXYDGL4x/JMUJnwYVXssn2Q9TXarJ/QGqX5KjoXd9+JXNEn
-	 wCRlNMxK9ECM8oVoU9XoX6AsqMNEz1WPMSPsrhPZy2gcYF5ejXF11Bdu2afVclwAE87OF
-	 aaM5v+bVMUrtaSWxpX2ckHYwq+VyZhC1klsTwcwGlqLfhm6/NY84nsykeONdj4LHdxV9g
-	 7UR+jEiEOjG2G6muv1ERzOR1qw3j2+QLblUNs1y+TxCjrGWDHhbDrXthRQGsvlGnHng==
+	t=1798039012;
+	b=e8iEz81Y0laA5GvfMUsyFUP+I2PBZh+t4R8tHKKhy2F58ClQK9CiG/ez4lPBg3dxk6m/
+	 1v2JBgbMEITCBKDnZBQPJ+R0pkvqwa0jdAUbJvg9Jl0kUNdtR9wVOl5qTshr/cJm8tq8I
+	 Kdc+mszRf8vs1r+X3KSVXmgUp9zO0H1cQH1Vne+DTiC/+BP32HG7/ny8TAqvP1ej4y1ay
+	 a0Fe45jZjznplNwOSyWbjgzcuOp5r3aAhOM6Raup3QHE+o1iYm2Ooh4Bret9FU+o3W2My
+	 ISFiNf+z/P7L1GEOmPOiCB6bmIt49NNf64YkqxRJGpAoeSs9QnH2dWn6n4Br+f32txA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798038401;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=egk8M0NeD+r3GVwB/mQkFbo4Q2XKtjW761b77kxgGPM=;
-	b=sbda1p3WorG7QpHSZwrP2QaFHmgBIzFAW0kBjqd24OORjNX1oldUCwXjAKIDpV+M8rAd
-	 vkRO9Il62430rD4f0xUCu1zxkZvV0mERhtGV9uyM6M12hyzPm3kkgAeh2gMnowiZJeEMc
-	 Hd1O0MX7A9mtSi0sez4Zr5lCx4MCPjHRW5UTVxUKiyZBca0qa2haSq3Z+NIeUMIe/sO6l
-	 rWN1j3QqJrA4Iq/XgDZAfrD6i/5lwiMeqYpx6bhEoyrvQuICzwLR2CP/Yq7HaEaiN1rgo
-	 /rxwCBQhC984v5W7HkfcPKt5LM+INU/76Qq2XWy6XDDlLQrAB0SoYS9QZ4nDP1EDhjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798039012;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=SDFdJYMOIXOD/09EfeapX1lQ7l9Tq7CfAeAsfBNbfmU=;
+	b=RQR30N1zvYek5v+gNY9cnShCOdhmc4CPdvxSXT90tkWNqDGqU4RiqKkTwhEy58PEnEXy
+	 E3CN5QdjvZogDcq4CF61EoblMlkNJDdF1EB8f9LGkiTJ/3NSIWlTVM1ZcQ3+ZWB0sFDBU
+	 uyOyZpWBY96WG1Lb2T4coztVfzyrP8xDIj9bNzYPWqUzn53MYG//4MxSoyjcOyyf35kgx
+	 6g7RqDC2/FZKvB3UGrk54pP1Qft8fsJwYL5QejCVmhc2CTkxMgQqrx5oKC45ecAxhxKrE
+	 zPgOAfbmMIB/bF48v2Hr7bfBmI+CzS6sk1lpVHkdDUXFj+3JDMwosMck1FNruBJb1QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r7oxzBu+;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbzIvvd1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5954606A31A
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 15:06:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5954606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D446606A31A;
+	Wed, 23 Dec 2026 15:16:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r7oxzBu+
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4f14c448f17so160496f8f.1
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 07:06:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798038399; x=1798643199; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=egk8M0NeD+r3GVwB/mQkFbo4Q2XKtjW761b77kxgGPM=;
-        b=r7oxzBu+AcMJm62F+AGf/UiHZJDNxSUirmORUE/SQ1vnUlhYEoyQsTMQlBfX6Ap1mC
-         nE/E7R4MRcQ2nevvBFPPZrB0XnX31aBFIvPBJ3+WnLL+hoz/L6jsCzATKY+LcX5x1x3I
-         7iU7+gxlSxb0avCzY1w8Pc6gx+lciOyZLicmSccVMgLK29JVL6a+oQYfRzayW3yu/zsE
-         eJftMj/RXNebIgmdyIR8I2ml8xkHxuc8rNeI++PghldWBD+cyJ52WkYwvzBl1h/e3yuE
-         BG9q9/dT7HrV5C/SIvPQz8DLkdJuQ5atEaxThfoSJ4/9iT/2fXS1NdaSYCs3q5l+OTnw
-         /TCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798038399; x=1798643199;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=egk8M0NeD+r3GVwB/mQkFbo4Q2XKtjW761b77kxgGPM=;
-        b=FXzqikhl//tKV/vazjSEzH2ElwlRaq9npgxkjR/vLckBCERD0uiHYQkGqP3laJye/v
-         zWpAQcRotsoUIPDvHDl4yX/mOO1EUOY1mgcS1RYHT29uyifsrAwOd5F8zMpWcLJKDwnS
-         7JkfBaW70i8iG6llcLuJlhYF/u0qO5ngJ16SZSWyg2xOB9m48E0h5pkTPfLpnwJWpmi6
-         QmpGdqMLSgPRVB9pIEqtv15wBsCwS0GvsQ+k3CwjD4btaj2zsWZm6nfq+DiaZiTDBtnu
-         OsqaMrLzqw2MbCmtpi7vVx3vewYB1MEl1Q6fEb8KToHpwXZgTXBepoOdHe2m2DAc57nj
-         9qqA==
-X-Forwarded-Encrypted: i=1; AL+hErHsACWYbTErB9+PDMfvEwq5aVl1rMQSnZ/ElhI7n81p5R7sdjOIsI1NIPHrEoSrZSPiUNyqns8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEXVtB6AdARb8mA+CNS1Q3EEZ5hIknoWi0ZjwAxdKIkad5wJxmq
-	juT/pDRTjG9geYrsIcWkSgO0viR2tWG//wFw3N/IIPPeNSrBVwW70RTrZHj74TIn
-X-Gm-Gg: AZFdTZcylF9YcKBx1wFdE5NuD8ALwz3sbV/4503EUX0SZ9VujfQd6jbkfmxJicIMPbx
-	mW8QU+53RmeyDFvMpx/y6gqJvBCdaiwYUY6UMv4a/hpGxC8A3VU/ejiy4aII1ctt73W3nlnobPO
-	+6alb7QP5yPSmgLXa6N2CVNGYj7A2+zW1abZtIPjZ8ERL/59v5zFqNojQP8+rHSb/pKVQg7+NXp
-	wuNpdjk9sWkxJaUBiE6U7MTcuoqjW/3YRYg9TXMuvzEJyGa5UbDhyoiC6XE+Evhx70ywXq/u5JF
-	nEuNHP4SqUWQV5tU/GsR04nx5R4rj3whHrShizHMQxT3qLoSq2QJ7UBR6mME3RqLdlxIKbs/O3R
-	3w69Dv8P2MuhzAklEp6GhQhNuvHvNEWReTNUK1tHRNagonU8eXFHdDuOPixLyhaSFnX3Vjw0er0
-	XSFsTYUOAguSgPhG6XMPAQQoI3fWwAukETSRxA7Hx+ij1m4pCjBhh8El90z3y+2bfWS2MKYOjbC
-	LJPp8t4wCw9A14gpYKCHzFzv2lwRNhkFtqjfCj4QfUM5Un1Y2SkxF4VPwTqBVP/LgaiaeAteqL0
-	IunDqaByCFSW/pugjadKebmkhidQvqAtSUxsXODk/8Q+8TnSz2QC
-X-Received: by 2002:a05:6000:2c0c:b0:4f1:4d3e:7df2 with SMTP id ffacd0b85a97d-4f14d3e8714mr1073182f8f.4.1798038398904;
-        Wed, 23 Dec 2026 07:06:38 -0800 (PST)
-Received: from alex-laptop ([2a00:6020:4693:df00:2947:613d:525e:d7cb])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm9857677f8f.55.2026.12.23.07.06.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 07:06:38 -0800 (PST)
-From: Alexander Mergel <alexion4@gmail.com>
-To: tiwai@suse.com,
-	perex@perex.cz
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	broonie@kernel.org,
-	arc@empyreal.works,
-	Alexander Mergel <alexion4@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] ALSA: hda/realtek: Fix headphone detection on HP Laptop 15s-eq3xxx
-Date: Wed, 23 Dec 2026 16:05:07 +0100
-Message-ID: <20261223150507.19443-1-alexion4@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbzIvvd1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89C1B1F000D9;
+	Wed, 23 Dec 2026 15:16:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798039012;
+	bh=SDFdJYMOIXOD/09EfeapX1lQ7l9Tq7CfAeAsfBNbfmU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gbzIvvd1G4y3RI8+Dt/vqRnTqY0e8V/ThPRQZSpyw2JcbM2TUcM3uf8MHCesVopYL
+	 12ln44lkjzhgn/Yo31TBGHgjCWyTPXP577lqoFUiC/JeqT/tAh0q4OD6DnoQbjbUz2
+	 jDjQOHzc3cV9TT3QP1OjdpxzDfeg62sDNqWDKLLGgtH9+YmUpurfZ/yBl5Ipn6So1U
+	 6h97m2nt+Cc4YmS2xM69dFLoNeKTvf+G0oearIjnkEyZLGLKBjVgD/O+0UqW09BJki
+	 hJBteb+CdBaagmosogKkGhJuN5akwN2sg4fhQKEaHFEfu/dxH3AAQctQN9in2WaA/u
+	 aDiLhDDSZzwzA==
+Subject: Re: [PATCH net v2 1/2] net: phy: dp83867: set INT_OE when enabling
+ Wake-on-LAN
+From: netdev-bot+sashiko@kernel.org
+To: willie.wiholm@tritechsolutions.se
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ thomas.haemmerle@wolfvision.net, netdev@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Wed, 23 Dec 2026 15:16:51 +0000
+Message-ID: <179803901112.179043.11431635019440659918@kernel.org>
+In-Reply-To: <20261220-wol-net-v2-1-d8cf66d9a264@tritechsolutions.se>
+References: <20261220-wol-net-v2-1-d8cf66d9a264@tritechsolutions.se>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,169 +64,180 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On the HP Laptop 15s-eq3xxx (board 89FC, ALC236, PCI SSID 103c:89fc),
-writing 0x5757 to COEF 0x36 in alc256_init() makes later parameter,
-amp and pin sense reads return 0xfe05. As a result, plugging in
-headphones is not detected during playback.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Any write to this COEF reproduces the problem after an AFG function
-reset, independent of the value. This was checked with 0x7151 (the
-value found after boot), 0x5757, 0x3717 and every single-bit flip of
-0x7151. Another function reset recovers the codec. The root cause is
-unknown.
+Critical: 0 · High: 0 · Medium: 2 (1) · Low: 1
 
-The machine already has a quirk using
-ALC236_FIXUP_HP_MUTE_LED_COEFBIT2, which does not avoid the problem.
-Add a fixup that skips the write and chain it to the existing one.
-Also move the entry so that the table stays sorted.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-alc_fill_eapd_coef() also writes COEF 0x36, via alc_pre_init(). Skip
-that write too, and call alc_pre_init() after the PRE_PROBE fixups so
-that the flag is already set during probe.
+- [Medium] dp83867: WoL output state (CFG3.INT_OE), and all other WoL
+  state, is lost on every phy_init_hw(), and nothing re-applies it.
+- [Medium] Discarded (resolved later in the series).
+- [Low] dp83867_set_wol() now writes the hardware before a validation
+  that can fail.
 
-With the writes skipped, COEF 0x36 reads 0x7151, both before and after
-suspend. This keeps the 1Ah loopback to the speaker enabled, unlike
-0x5757. I noticed no audible side effects.
+Pre-existing issues:
+- [Medium] Discarded (pre-existing, separate driver, not High/Critical).
 
-With both writes skipped, the mute LED driven by the existing fixup
-works as well. It stayed dark when only the write in alc256_init() was
-skipped.
+--
 
-Tested on BIOS F.24 with the same change in patched 7.0.0-48 Ubuntu
-kernel modules: cold boot, headphone detection during playback and
-after suspend, and the mute LED. A trace of a driver reload shows no
-access to COEF 0x36. On for-next it has only been compile tested.
+net: phy: dp83867: set INT_OE when enabling Wake-on-LAN
 
-An AI assistant (Claude) was used to analyse an HDA verb trace and to
-suggest the bisection steps that identified the COEF write. It also
-wrote the code of this patch and drafted this changelog. I ran all
-tests on the affected machine.
+This patch sets CFG3.INT_OE in dp83867_set_wol() when any WoL mode is
+enabled. The WoL interrupt is then driven out on the INT/PWDN_N pin even
+when the PHY is polled. When WoL is disabled on a PHY without a valid
+IRQ, INT_OE is cleared again.
 
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-sonnet-5-6
-Signed-off-by: Alexander Mergel <alexion4@gmail.com>
----
-v2: also skip the write in alc_fill_eapd_coef() (reported by Sashiko)
+> diff --git a/drivers/net/phy/dp83867.c b/drivers/net/phy/dp83867.c
+> index b4b4931c6f8ce..e3617f01b5d98 100644
+> --- a/drivers/net/phy/dp83867.c
+> +++ b/drivers/net/phy/dp83867.c
+> @@ -233,6 +233,8 @@ static int dp83867_set_wol(struct phy_device *phydev,
+>  			    WAKE_BCAST)) {
+>  		val_rxcfg |= DP83867_WOL_ENH_MAC;
+>  		val_micr |= MII_DP83867_MICR_WOL_INT_EN;
+> +		/* WoL is signalled on INT/PWDN_N which must be an output */
+> +		phy_set_bits(phydev, DP83867_CFG3, DP83867_CFG3_INT_OE);
 
- sound/hda/codecs/realtek/alc269.c  | 25 +++++++++++++++++++++----
- sound/hda/codecs/realtek/realtek.c |  4 +++-
- sound/hda/codecs/realtek/realtek.h |  1 +
- 3 files changed, 25 insertions(+), 5 deletions(-)
+[Severity: Medium]
+Does INT_OE survive the next phy_init_hw()? The commit message says:
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 4914343ea..3cd7ebe3c 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -499,7 +499,17 @@ static void alc256_init(struct hda_codec *codec)
- 	 * Documentation/sound/hd-audio/realtek-pc-beep.rst for details of
- 	 * this register.
- 	 */
--	alc_write_coef_idx(codec, 0x36, 0x5757);
-+	if (!spec->skip_coef36)
-+		alc_write_coef_idx(codec, 0x36, 0x5757);
-+}
-+
-+static void alc236_fixup_hp_skip_coef36(struct hda_codec *codec,
-+					const struct hda_fixup *fix, int action)
-+{
-+	struct alc_spec *spec = codec->spec;
-+
-+	if (action == HDA_FIXUP_ACT_PRE_PROBE)
-+		spec->skip_coef36 = true;
- }
- 
- static void alc256_shutup(struct hda_codec *codec)
-@@ -4791,6 +4801,7 @@ enum {
- 	ALC287_FIXUP_TAS2781_I2C_DAC,
- 	ALC245_FIXUP_ONEXPLAYER_AMP,
- 	ALC294_FIXUP_ASUS_GZ302_MIC,
-+	ALC236_FIXUP_HP_SKIP_COEF36,
- };
- 
- /* A special fixup for Lenovo C940 and Yoga Duet 7;
-@@ -4888,6 +4899,12 @@ static void alc287_fixup_legion_s7_amp(struct hda_codec *codec,
- }
- 
- static const struct hda_fixup alc269_fixups[] = {
-+	[ALC236_FIXUP_HP_SKIP_COEF36] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc236_fixup_hp_skip_coef36,
-+		.chained = true,
-+		.chain_id = ALC236_FIXUP_HP_MUTE_LED_COEFBIT2,
-+	},
- 	[ALC298_FIXUP_RAZER_BLADE16_2025_PINS] = {
- 		.type = HDA_FIXUP_PINS,
- 		.v.pins = (const struct hda_pintbl[]) {
-@@ -8116,7 +8133,6 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8870, "HP ZBook Fury 15.6 Inch G8 Mobile Workstation PC", ALC285_FIXUP_HP_GPIO_AMP_INIT),
- 	SND_PCI_QUIRK(0x103c, 0x8873, "HP ZBook Studio 15.6 Inch G8 Mobile Workstation PC", ALC285_FIXUP_HP_GPIO_AMP_INIT),
- 	SND_PCI_QUIRK(0x103c, 0x887a, "HP Laptop 15s-eq2xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
--	SND_PCI_QUIRK(0x103c, 0x89fc, "HP Laptop 15s-eq3xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
- 	SND_PCI_QUIRK(0x103c, 0x887c, "HP Laptop 14s-fq1xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
- 	SND_PCI_QUIRK(0x103c, 0x888a, "HP ENVY x360 Convertible 15-eu0xxx", ALC245_FIXUP_HP_X360_MUTE_LEDS),
- 	SND_PCI_QUIRK(0x103c, 0x888d, "HP ZBook Power 15.6 inch G8 Mobile Workstation PC", ALC236_FIXUP_HP_GPIO_LED),
-@@ -8170,6 +8186,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x89e7, "HP Elite x2 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x89f6, "HP Pavilion 15-eg2xxx", ALC287_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x89fa, "HP Pavilion Aero Laptop 13-be1xxx", ALC287_FIXUP_HP_GPIO_LED),
-+	SND_PCI_QUIRK(0x103c, 0x89fc, "HP Laptop 15s-eq3xxx", ALC236_FIXUP_HP_SKIP_COEF36),
- 	SND_PCI_QUIRK(0x103c, 0x8a05, "HP Dragonfly Folio G3 2-in-1", ALC245_FIXUP_CS35L41_SPI_4_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8a06, "HP Dragonfly Folio G3 2-in-1", ALC245_FIXUP_CS35L41_SPI_4_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8a0e, "HP Pavilion Laptop 15-eh2xxx", ALC287_FIXUP_HP_GPIO_LED),
-@@ -10011,8 +10028,6 @@ static int alc269_probe(struct hda_codec *codec, const struct hda_device_id *id)
- 		spec->init_hook = alc5505_dsp_init;
- 	}
- 
--	alc_pre_init(codec);
--
- 	snd_hda_pick_fixup(codec, alc269_fixup_models,
- 		       alc269_fixup_tbl, alc269_fixups);
- 	/* FIXME: both TX300 and ROG Strix G17 have the same SSID, and
-@@ -10038,6 +10053,8 @@ static int alc269_probe(struct hda_codec *codec, const struct hda_device_id *id)
- 
- 	snd_hda_apply_fixup(codec, HDA_FIXUP_ACT_PRE_PROBE);
- 
-+	alc_pre_init(codec);
-+
- 	alc_auto_parse_customize_define(codec);
- 
- 	if (has_cdefine_beep(codec))
-diff --git a/sound/hda/codecs/realtek/realtek.c b/sound/hda/codecs/realtek/realtek.c
-index bc5226fad..fff177ea7 100644
---- a/sound/hda/codecs/realtek/realtek.c
-+++ b/sound/hda/codecs/realtek/realtek.c
-@@ -223,6 +223,7 @@ EXPORT_SYMBOL_NS_GPL(alc_update_knob_master, "SND_HDA_CODEC_REALTEK");
- /* Change EAPD to verb control */
- void alc_fill_eapd_coef(struct hda_codec *codec)
- {
-+	struct alc_spec *spec = codec->spec;
- 	int coef;
- 
- 	coef = alc_get_coef0(codec);
-@@ -261,7 +262,8 @@ void alc_fill_eapd_coef(struct hda_codec *codec)
- 	case 0x10ec0257:
- 	case 0x10ec0285:
- 	case 0x10ec0289:
--		alc_update_coef_idx(codec, 0x36, 1<<13, 0);
-+		if (!spec->skip_coef36)
-+			alc_update_coef_idx(codec, 0x36, 1<<13, 0);
- 		fallthrough;
- 	case 0x10ec0230:
- 	case 0x10ec0233:
-diff --git a/sound/hda/codecs/realtek/realtek.h b/sound/hda/codecs/realtek/realtek.h
-index de95642bb..37edb1cfd 100644
---- a/sound/hda/codecs/realtek/realtek.h
-+++ b/sound/hda/codecs/realtek/realtek.h
-@@ -86,6 +86,7 @@ struct alc_spec {
- 	unsigned int gpio_dir;
- 	unsigned int gpio_data;
- 	bool gpio_write_delay;	/* add a delay before writing gpio_data */
-+	bool skip_coef36;	/* writing COEF 0x36 breaks verb reads */
- 
- 	/* mute LED for HP laptops, see vref_mute_led_set() */
- 	int mute_led_polarity;
+  As a result the first suspend after boot or after a link down/up never
+  wakes up.
+
+On stmmac, every ndo_open re-attaches the PHY:
+
+stmmac_open()
+  stmmac_init_phy()
+    phylink_connect_phy()
+      phy_attach_direct()
+        phy_init_hw()
+          dp83867_phy_reset()
+            phy_write(phydev, DP83867_CTRL, DP83867_SW_RESET);
+          dp83867_config_init()
+            if (phy_interrupt_is_valid(phydev))
+                val |= DP83867_CFG3_INT_OE;
+
+The soft reset clears CFG3.INT_OE, and it also clears RXFCFG and the MICR
+WoL enable. dp83867_config_init() restores INT_OE only when there is a
+PHY IRQ. On polled PHYs, dp83867_config_intr() writes 0 to MICR.
+
+Nothing on this path calls dp83867_set_wol() again. phylink only keeps
+wolopts_mac and wol_sopass, and stmmac_init_phy() only re-applies EEE.
+netdev->ethtool->wol_enabled stays set, so phy_suspend() still treats
+WoL as armed.
+
+After an ifdown/ifup, wouldn't the "first suspend never wakes" symptom
+come back unless userspace runs set_wol again?
+
+Even if userspace does run it again, both ethtool paths can skip the
+driver call when the request matches what dp83867_get_wol() reports from
+RXFCFG:
+
+net/ethtool/wol.c:ethnl_set_wol() {
+    ...
+	if (!mod)
+		return 0;
+	ret = dev->ethtool_ops->set_wol(dev, &wol);
+    ...
+}
+
+net/ethtool/ioctl.c:ethtool_set_wol() {
+    ...
+	if (wol.wolopts == cur_wol.wolopts &&
+	    !memcmp(wol.sopass, cur_wol.sopass, sizeof(wol.sopass)))
+		return 0;
+    ...
+}
+
+If the RXFCFG reset default already reported the requested modes, the
+request would never reach dp83867_set_wol(), and INT_OE would stay
+clear. I could not confirm the RXFCFG reset value from the tree.
+
+Should the commit message be narrowed? Alternatively, should the WoL
+state, including INT_OE, be re-applied after the soft reset?
+
+[Severity: Medium]
+With only this patch applied, what acknowledges a WoL event latched in
+the clear-on-read ISR on a polled PHY?
+
+INT_OE and MICR WOL_INT_EN are now both set, but in polled mode nothing
+reads MII_DP83867_ISR:
+
+  - dp83867_handle_interrupt() needs a real IRQ.
+  - dp83867_config_intr() otherwise only runs from phy_init_hw().
+  - dp83867_suspend() and dp83867_resume() only call it when there is a
+    valid IRQ:
+
+dp83867_suspend() {
+	...
+	if (phy_interrupt_is_valid(phydev)) {
+		phydev->interrupts = PHY_INTERRUPT_DISABLED;
+		dp83867_config_intr(phydev);
+	}
+	...
+}
+
+A WoL match while the system is running would leave INT_N asserted into
+suspend. With WAKE_BCAST that is any broadcast, and with WAKE_UCAST any
+unicast. Could the wake then fail because the PME logic sees no new
+edge? With a level-sensitive input, could it fire immediately instead?
+
+The next patch in the series, "net: phy: dp83867: clear latched WoL
+interrupt before suspend", seems to fix this. It adds
+PHY_ALWAYS_CALL_SUSPEND and reads MII_DP83867_ISR in dp83867_suspend()
+when phydev->wol_enabled && !phy_interrupt_is_valid(phydev). So this
+only matters if this patch is applied or backported without that one.
+
+>  
+>  		if (wol->wolopts & WAKE_MAGIC) {
+>  			mac = (const u8 *)ndev->dev_addr;
+
+[Severity: Low]
+Can a failed request leave CFG3.INT_OE set? The new phy_set_bits() now
+runs before this check:
+
+			if (!is_valid_ether_addr(mac))
+				return -EINVAL;
+
+Before this patch, that -EINVAL return had no side effects, because only
+reads into local variables came before it.
+
+Now take a polled PHY, a request with WAKE_MAGIC, and an invalid
+ndev->dev_addr. The call fails, but the INT/PWDN_N pad has already been
+switched from power-down input to interrupt output. RXFCFG and MICR are
+never written.
+
+Could the INT_OE write move down next to the final RXFCFG/MICR writes,
+so the function either applies everything or nothing? Also, the return
+values of the new phy_set_bits() and phy_clear_bits() calls are ignored.
+
+[ ... ]
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but dp83869.c seems to have
+the same pattern. dp83869_set_wol() sets MII_DP83869_MICR_WOL_INT_EN
+without touching CFG4.INT_OE. dp83869_config_init() only sets INT_OE
+when there is a valid IRQ:
+
+	/* Enable Interrupt output INT_OE in CFG4 register */
+	if (phy_interrupt_is_valid(phydev)) {
+		val = phy_read(phydev, DP83869_CFG4);
+		val |= DP83869_INT_OE;
+		phy_write(phydev, DP83869_CFG4, val);
+	}
+
+dp83869_phy_reset() also does a global DP83869_SW_RESET, which would
+clear any INT_OE set by firmware.
+
+If the DP83869 INT/PWDN_N pad behaves like the DP83867 one, would polled
+DP83869 boards fail to wake on WoL in the same way?
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220-wol-net-v2-0-d8cf66d9a264%40tritechsolutions.se
