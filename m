@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797991142;
-	b=foG/TWcvkLNefSrcVjREiHSwrfKSwgT1r/rfZXrO5y8vzaJTMxcupu5/jWvI+5J+k/Dc
-	 6EE98ja16/NEmpF4wu2/bGrB1iSnNYxyDJmI1cxzKibEXr41cH2fwfi4lwCRY7EWmNRd/
-	 Yo1YXK7sO0me9y1Ib0f2BHzOTHsEUu191DgA5H1r6x8Z4j1sRg8DUJmyhymDPhm6/10uQ
-	 9psJ3L3nkNBZey5OGhn6bnaEZxaER7kQwumAfRBunYpyJYyY3WA905Mgu1HiCV3ZOA1/w
-	 a7uT1ZLZ0LcB4BkXKPqBoWXZBsq/auYIIHfwSLPbtx1zS8EOWWbx6ZokG6H87wrKtXw==
+	t=1797991157;
+	b=ELlX1oOXCt4Sa0hHN6UNZnmjFH9cjuuBy7hagp3ikcyqs+D5mQX3NK702VMeJ0XD9J6T
+	 5v+lP7Mktm6E8NCusAQ2rqPtgXoxc9h41fbeMqVIpZ6X7Akznt8GEFB7yvbxyvZjHOJ+h
+	 vOPMAZ3pV9DFRky7MBieYc/CSDTRIl/P587C4mOgW8V733/fbAYsSSx9vrhNoDD2a2D3W
+	 zYqtsQ2S+Q+vRyfseLGXYJYNhrXJT3qaCg+Z0vDTnfKONKpc2H3P8GVgn/bAfzR/SWwuW
+	 Mj2ZLZmK3bi2BYmSh1x39jkAw9AZFZ/2WnhTn/AOyc3Y+6UgAkvdmtulOG3GUPRxGWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991157;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jsxtO5G0ssSfGfC/q+XRzXZpuV1JQlfW+dArV26yxKo=;
-	b=F98CdfoD8Yk3tQ1tPXX4CWQS0pxBuumMTIfJStisQqfVDB8fk/6KuR1wSWA7qOzYz/LQ
-	 sKmkoUH/RKsZCx7rRKN0YbC3LFuIA78RGLL0L//UgFOipF27a1BUEpxa7KP5UmpvPpQQn
-	 XUL/MPcOCVXCvVNPUw9Vin0JhuuTcuQdaHfiIOnZWKlqxyHbZBuDbxcri9D7NS92+VMaN
-	 tfy0V+9Yxj/SGis740vrrJuOfPQ6QHQ0cOlZ+2OTOdViD8WNVRY2lq2krWWAcrOeZ8l/l
-	 WR6/lNw4QFND0NHB3lm3Rkb6INgustDe/nZrmqJxSvfP86W04r4pBNbeAgoSlkYkiDg==
+	bh=D4QA2GWmbgFH4xE0jk8JBdWcxmDRWL6bzWAaW7xnGZI=;
+	b=ung5bxDCkpJGDewn1tGnVY1z1pRGhu7Bdn15dqTz87REP4wAjKyes0kvMMk6rea1A4FD
+	 0RNhUJ59wSjW8kMYEg0Mm/P/nc/EmdtgIWbdKUD7hc1n9ZBT5wOE0G4f9R5M+h509Ouru
+	 odEeFOB/Cr//nbgnFnOX7KTXgM6LWV0eWYFIN+a8TQbgeX2vpjUeLp4/PNVqm41Mgzx8b
+	 jvRcQNXsdYlqBrW5LzrqwPsPiGPowshJ1Cvlg5W6Bu8T5o94a1r0w3x/YV6gOY/u+2WKR
+	 SiTU0ZhFTt5MS/cDOr9xYdpr6jZQeL8W/oPKIFcUzE7Ic3ktXtRzi0ObCix4qefZEvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=78researchlab.com;
 	spf=none smtp.mailfrom=78researchlab.com;
-	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DBCmtBmu;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=X0JlOYW3;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A495606A31A
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 01:59:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A495606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650C7606A333
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 01:59:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 650C7606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=78researchlab.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=78researchlab.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DBCmtBmu
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38af265f23cso2572379eec.1
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 17:59:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=X0JlOYW3
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38d03109f4cso1040619eec.0
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 17:59:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1797991141; x=1798595941; darn=vger.kernel.org;
+        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1797991156; x=1798595956; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jsxtO5G0ssSfGfC/q+XRzXZpuV1JQlfW+dArV26yxKo=;
-        b=DBCmtBmuRfrCSIlNsNJuCJgIxPekITrfDbp4hSbihTLsxdjjYVCbRsdsl85hy9a/xM
-         I+ktmL15J/To3OLqn0nxMGphlOPHHt1ZhWcfdCVFSAGtdEe6t4QHcgRmMjQF7fzPu8gV
-         1rNzHszG3SJ1Cr/qSd1u2Tsk+dAF+8xwSlD7v2joJd3rmycc1vS96W/nBoM5kHM7jj6b
-         0fFbJiehe4V0b1FAsgeh43edakyQzq8Kg5bbQaMjnL1WgBd1UCecI4NYRXB3eym+QHaf
-         /DLyuugVK18+5aSpQ5E/bg5BoA7StVKesTKR3Wi0OYuxL0M6MwL5V9DYQaZv5IlMdTYh
-         eP2g==
+        bh=D4QA2GWmbgFH4xE0jk8JBdWcxmDRWL6bzWAaW7xnGZI=;
+        b=X0JlOYW3EJdq6INBUGvK69rLPHWhRRodfnoaIyt8A4bdRqCdYrBsJCeIumYjQuwJ57
+         hS4hA1CEt40Q+6hR3XwtfnxMmdIbDnkNSkeDgTuS6gvYqcswtGvx2KwL+xBlVmVpabwR
+         rVseQW8qDoiUAfqQey71A5YNonv+1itHvYS0guDH9MKd3SwB4COXuoROSjGQdw1MPIY7
+         ua4GnVFz71NYXZAqrgug/DbLDIdQg3s1ojfnq2CwthshjZOVXEy9Djdt9b2Q3Tk/pRQc
+         NaGj18u07/yJE0238rB7TvSTLr9IrFXUIzig97ITYL6T+3UjTU0pGtJRh6NalYjA0tsw
+         Xckg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797991141; x=1798595941;
+        d=1e100.net; s=20260707; t=1797991156; x=1798595956;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jsxtO5G0ssSfGfC/q+XRzXZpuV1JQlfW+dArV26yxKo=;
-        b=r3BTQau5V/guHc2WPjLWUEDQJDko/JyG5sIIo0WxsKvJ23y3K1CHKe4GS0Ewes6Zfw
-         jOWelWvxqXfiCEgCuoPY4izp3vQe1Uq8qNNDUKWKgCcgATpY/E60owcosgAmW0PgFoZJ
-         m+hjo/wQQ8SBhhlIJVkWo4JSjOA4nYq78lfET2y/38+YT9DzwCr0+GrXlF4sY5xzjJ0b
-         /6h53V0wP5jHrmK0/3DJPkqskC70g3Kw4+7QO+4o4bslxFkzuC/+FXOlNnfbb2aovbj0
-         TFrlW5PIu4/IIoM3j3n0CLQKH10xMMqU8sF0m94csRVqll1kdtiiq8mPHM8YBbYuawOn
-         ghyQ==
-X-Forwarded-Encrypted: i=1; AL+hErHDxCFvEo9NRLimDeIfhM2jjEeELJQ1H5C0N9y9BDD5UCsTZ/N2nNo1/GpAFm7u8ZtXhJBlXx0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGd6VdppbfJQBEXwpxyIu4Xyr2sN2KQqAZT4fYiEg6imb4Q5gW9
-	ayIX0TSkERtbnzkLMYyXvIUafpVOG3ZjB0xsLBvFYEeHtDAWINn+xAZ66lKi+1j+bNk=
-X-Gm-Gg: AZFdTZdEj57dYUYClzm7LDT5PZFlk/G0qrSk8XlNgDhMj1q1+9wyyapf1e6Qx6ZGbmI
-	5KyVx3w9Dcj2LYppdA+miDIfdT4PZbIrJI4FS/8Uo31J05RpHsJ/C6ZOPrnn+OjtJbycWeeLuUs
-	ejBk/rO6xPlC2aM8dHKRzr/J4yxSh8bYFqfIwXP01AYMcgl1oFEXHDMO1WmUx19lKdDQs35yF3G
-	zKxb38JPm1usQnpspQN8LAVIK17h3wy00nQXpYbIBaNsAthBHvcolLDLflj5roYKCtE+dWz3KJi
-	Z0f6GnW+HRnW7RkQ95CJG82LrhXqV47djrefRu1tv2eBz5dA6X1V/AaEOlj0p7lVUkc0FhVKCoO
-	nQA0SHe4beNsm3JgQiQqW/L2AmE0XvgSm4rHQl1cq8oNPVV8MfSm82fUYTAapgV6bK5J069c0E6
-	83wJ9QnljuAxrDkohXnAI4m16xSyPM3eYlpB1I/gbjE7yf5TTQWyau+wKWm68lr6QrT/hgPKaGE
-	Ld488K5UyjyVTbcqfeFwEqaMfyyhUBFsG8UAUn0sB555vZ1pQ0v5bAt2VFgoMwAhWyvSyUTXDqf
-	xYTdz+cUWfcqHeJwAiYSEAYdM5V+4GU6VYDT1kdpmC0vv5t1ucTg/NtLPfcXh6GQloFHjL4km1Y
-	EKODlD/Is7aKtWmqHUTkvsg==
-X-Received: by 2002:a05:7300:8c2c:b0:387:52b8:e54f with SMTP id 5a478bee46e88-38b182d1f26mr5289913eec.10.1797991141407;
-        Tue, 22 Dec 2026 17:59:01 -0800 (PST)
+        bh=D4QA2GWmbgFH4xE0jk8JBdWcxmDRWL6bzWAaW7xnGZI=;
+        b=eBrZTxKeVmH8rfuBh4MwK01+C3A4b6ebGm84yXJb9/b/wkzENS0w4eGjJDy3l8o547
+         dbnLgE2JVyTi2z+FVpNrwKEPeKElQ0vgql2YP8jNe2T2jlOAaKQ0R8baDTJK7nZzfihH
+         af3l/lqAqH+X99vEttJLa3DA1U/9SNMe03UE44ZyXjRfL8/tqyY//Tn36DPckXD1nK6B
+         8VqMz6m4/JsmHHH+xnkKQzaUWPsM7OAQPHqVX4llm8gPfQG1yMwdpWM0zJyZGJZPHVOq
+         kHRt6agLYKoJvt3AdKM9g8YvBb8Np0AGfwN46UDn1I+WALqsCNhbgDzEm4e6/2KXhC2V
+         sfyg==
+X-Forwarded-Encrypted: i=1; AL+hErHEWGyru3J/j9BEmc0V+yhBz2K8WGQjvZi/5lso2kEm5C7geAlslZJB6ehS4Zw+os+UnFI36qU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHPj7hqNYXMnGTK5GKpwxVjxslchtPyHftb0iw98SA0QGZ3TuD0
+	Jle+4Hka9imE80jSMFHiONwpUVf8K/oYcPl6GbQUKqKOgfacJrEvCjMGr4oJtgB2eoY=
+X-Gm-Gg: AZFdTZdZbWk0cTedvlF9WDr3VEkXh7S+YFSLQLTykxG5nDrQeBVtZKdqR9yNC8NvMJa
+	0b+vDCsD1Vc4u1LQ4Co8gvvuU0XA2Q2oaR1yj3BkRcg7I/G6OVZpSG0k89LRiiw98h/ntvK10C5
+	Vq+rD2AcySgRGkK0LwIsz9PiBidLto+EhU/jLgI+GStSgSZV4rRC2Av/OkE53+3jfltQOoaVWE3
+	Ji730GRagh1Q8coKnClMqegJyenV9iw7aqONuITSgcNfZr7ElZMW6pGrJskLLqzzMLAMfyhU/6G
+	ltQ+uKrrKkLCBFCj/GeT15iw8mX1R/VXIlaNhJTQn08P7w+P85FGCrhuaQPC/hnwD1IxprRwA3S
+	FOoUCmqDsBt5qPA0pTFlq6uIvQXjgY36BahwgLwlkRoeXUJA13zRqqVMFQgt2ptgddOpMTZ+Tkw
+	DkfK+ayKwIu7UZKccK7sJ8PM/BlwIzc2Yp5ir4wvmUGrLVSIaqGcGePdZykG2WtXbOwlbxOdlah
+	HG7ftzg/bi2zTFu7xJ3K7f1LKTmGolZjmUGB9n5mlsVpYZmQevy8bkgOixp1vwlKYeZyvQ/dKoH
+	ivPyPB5eSRnRb9N7jczxjd5DwJ8USplvmZ4CGRzJlBOqDBB0CgV5er4Qcg4oeGesTb8HLerVvdL
+	SKcU7J59tucRxeOfMQBOgYQ==
+X-Received: by 2002:a05:7300:d0c:b0:38a:59bd:592d with SMTP id 5a478bee46e88-38b1429a18emr5789585eec.0.1797991156349;
+        Tue, 22 Dec 2026 17:59:16 -0800 (PST)
 Received: from Dellsktop.tail980dc7.ts.net (mail.purplehound.io. [59.15.227.117])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm12147601eec.15.2026.12.22.17.58.59
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm10615288eec.3.2026.12.22.17.59.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 17:59:01 -0800 (PST)
+        Tue, 22 Dec 2026 17:59:16 -0800 (PST)
 From: Yonghun Shin <choam2426@78researchlab.com>
 To: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
@@ -86,9 +86,9 @@ Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
 	linux-cifs@vger.kernel.org,
 	stable@vger.kernel.org,
 	Yonghun Shin <choam2426@78researchlab.com>
-Subject: [PATCH] ksmbd: charge RDMA writes for the data they transfer
-Date: Wed, 23 Dec 2026 10:58:50 +0900
-Message-ID: <20261223015851.18336-1-choam2426@78researchlab.com>
+Subject: [PATCH] ksmbd: apply the remaining byte-range lock checks per open
+Date: Wed, 23 Dec 2026 10:59:03 +0900
+Message-ID: <20261223015903.18353-1-choam2426@78researchlab.com>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -101,81 +101,131 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An SMB2 WRITE sent over an SMB Direct RDMA channel can make the server
-allocate up to the SMB Direct read/write size (8 MiB by default) while
-being charged a single credit. A client can keep many such writes in
-flight and run the server out of memory.
+Commit bfefe7354319 ("ksmbd: apply byte-range lock checks per open")
+made SMB2 READ and WRITE check byte-range locks unless the file itself
+was opened with an SMB3.1.1 POSIX create context. The other callers of
+check_lock_range() were left as they were: truncate (end-of-file and
+allocation information), FSCTL_SET_ZERO_DATA, FSCTL_FILE_LEVEL_TRIM and
+FSCTL_SRV_COPYCHUNK(_WRITE) still skip the check whenever the tree
+connection has POSIX extensions enabled.
 
-For an RDMA write the client sets Length to 0 and puts the size of the
-data that the server reads from its buffer in RemainingBytes.
-smb2_validate_credit_charge() computes the required credits from
-smb2_write_req_len(), which only returns Length, so the required count
-is 0 and any CreditCharge is accepted. smb2_write_rdma() then
-allocates a buffer of RemainingBytes bytes before it waits for the
-RDMA read, so the memory pinned by a connection is not bounded by the
-credits it was granted.
+The tree flag only says that the client negotiated the POSIX extensions.
+On such a tree an ordinary open from one client can still truncate,
+zero, trim or copychunk-overwrite a range that another client holds an
+exclusive byte-range lock on, and a copychunk can read from a locked
+source range. A WRITE of the same range through the same handle is
+correctly refused with STATUS_FILE_LOCK_CONFLICT.
 
-Make smb2_write_req_len() return RemainingBytes for the RDMA channels,
-so that an RDMA write is charged like a write of the same size over
-TCP. The Linux SMB client already sets CreditCharge from the size of
-the RDMA write, so it is not affected.
+Make these checks depend on the open, as READ and WRITE already do:
+skip them only when the open itself carries the POSIX create context.
+For copychunk, check the source and destination opens separately, and
+always validate the chunk ranges before the lock checks.
 
-Tested on mainline db76e4b3b62c (v7.4-rc7+) with KASAN, in QEMU guests
-connected with soft-RoCE (rdma_rxe). Without this patch, 250 RDMA
-writes of 8 MiB with CreditCharge 1 on a single connection drove a
-2 GiB server out of memory in 3 of 3 runs. With it, those writes fail
-with STATUS_INVALID_PARAMETER, writes with a matching CreditCharge
-still succeed, and CIFS mounts over TCP and RDMA work as before.
+Tested on a KASAN build with a test client that takes an exclusive lock
+on one connection and modifies the range from a second connection that
+negotiated the POSIX extensions. Before this patch truncate, zero data,
+trim, and copychunk with a locked destination or source succeeded in
+10/10 runs each. After it they return STATUS_FILE_LOCK_CONFLICT in 10/10
+runs each and the file is unchanged. Opens with the POSIX create context
+still skip the lock checks, and trees without POSIX extensions behave
+as before.
 
-The issue was found with an AI-assisted code review, and the analysis,
-fix and testing were done with an AI coding assistant.
+The problem was found, and this patch written and tested, with the
+help of an AI assistant.
 
-Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
-Cc: stable@vger.kernel.org
+Fixes: c36fca8630dd ("cifsd: add the check to work file lock and rename behaviors like Windows unless POSIX extensions are negotiated")
+Fixes: 8b57448a147d ("ksmbd: honor byte-range locks for zero data")
+Fixes: a72692c5bcab ("ksmbd: support file level trim")
+Cc: stable@vger.kernel.org # 6.18.x: bfefe7354319: ksmbd: apply byte-range lock checks per open
+Cc: stable@vger.kernel.org # 6.18.x
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Yonghun Shin <choam2426@78researchlab.com>
 ---
+This covers the callers that [PATCH 15/22] "ksmbd: apply byte-range
+lock checks per open" left on the tree flag:
+https://lore.kernel.org/linux-cifs/20261017010344.11478-15-linkinjeon@kernel.org/
+
 The patch is against ksmbd-for-next (14be9d75aaad). It was tested on
-mainline (db76e4b3b62c). smb2_write_req_len() is the same in 7.3.y,
-6.18.y and 6.12.y.
+mainline (db76e4b3b62c), where it applies with offsets only. 7.3.y
+needs bfefe7354319 first. 6.18.y needs it as well and a manual
+backport: it has no ksmbd_vfs_trim_data() and no
+ksmbd_vfs_copy_range_valid(). 6.12.y has no is_posix_ctxt.
 
-MS-SMB2 3.3.5.2.5 computes the expected CreditCharge from the payload
-size of the request (the data within the variable-length field), which
-for an RDMA write is only the channel descriptor, so this check is
-stricter than the server rule in the spec.
+A reproducer is available on request.
 
-Not tested with Windows clients: one that computes CreditCharge from
-Length as in MS-SMB2 3.2.4.7 would send 1 for an RDMA write and now get
-STATUS_INVALID_PARAMETER. If that matters, the alternative is to keep
-the check and allocate the buffer only after the RDMA read credits are
-granted, a larger change in the smbdirect code.
+ fs/smb/server/vfs.c | 36 ++++++++++++++++++------------------
+ 1 file changed, 18 insertions(+), 18 deletions(-)
 
-The reproducer and the test details go to Namjae separately, not to
-the list.
-
- fs/smb/server/smb2misc.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/fs/smb/server/smb2misc.c b/fs/smb/server/smb2misc.c
-index 4103a33e6..c96ae32e4 100644
---- a/fs/smb/server/smb2misc.c
-+++ b/fs/smb/server/smb2misc.c
-@@ -281,6 +281,15 @@ static inline int smb2_read_req_len(struct smb2_read_req *h)
+diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
+index 47681d3f3..6926c284f 100644
+--- a/fs/smb/server/vfs.c
++++ b/fs/smb/server/vfs.c
+@@ -889,7 +889,7 @@ int ksmbd_vfs_truncate(struct ksmbd_work *work,
+ 	/* Do we need to break any of a levelII oplock? */
+ 	smb_break_all_levII_oplock(work, fp, 1);
  
- static inline int smb2_write_req_len(struct smb2_write_req *h)
- {
-+	/*
-+	 * An RDMA WRITE has Length == 0 and the size of the data that the
-+	 * server will read from the client in RemainingBytes.
-+	 */
-+	if (h->Channel == SMB2_CHANNEL_RDMA_V1 ||
-+	    h->Channel == SMB2_CHANNEL_RDMA_V1_INVALIDATE ||
-+	    h->Channel == SMB2_CHANNEL_RDMA_TRANSFORM)
-+		return le32_to_cpu(h->RemainingBytes);
-+
- 	return le32_to_cpu(h->Length);
- }
+-	if (!work->tcon->posix_extensions) {
++	if (!fp->is_posix_ctxt) {
+ 		struct inode *inode = file_inode(filp);
  
+ 		if (size < inode->i_size) {
+@@ -1067,7 +1067,7 @@ int ksmbd_vfs_zero_data(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 		return -EINVAL;
+ 
+ 	smb_break_all_levII_oplock(work, fp, 1);
+-	if (!work->tcon->posix_extensions) {
++	if (!fp->is_posix_ctxt) {
+ 		loff_t size = i_size_read(file_inode(fp->filp));
+ 
+ 		if (off < size) {
+@@ -1201,7 +1201,7 @@ int ksmbd_vfs_trim_data(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 	int err;
+ 
+ 	smb_break_all_levII_oplock(work, fp, 1);
+-	if (!work->tcon->posix_extensions) {
++	if (!fp->is_posix_ctxt) {
+ 		loff_t size = i_size_read(file_inode(fp->filp));
+ 
+ 		if (off < size) {
+@@ -2207,23 +2207,23 @@ int ksmbd_vfs_copy_file_ranges(struct ksmbd_work *work,
+ 
+ 	smb_break_all_levII_oplock(work, dst_fp, 1);
+ 
+-	if (!work->tcon->posix_extensions) {
+-		for (i = 0; i < chunk_count; i++) {
+-			src_off = le64_to_cpu(chunks[i].SourceOffset);
+-			dst_off = le64_to_cpu(chunks[i].TargetOffset);
+-			len = le32_to_cpu(chunks[i].Length);
++	for (i = 0; i < chunk_count; i++) {
++		src_off = le64_to_cpu(chunks[i].SourceOffset);
++		dst_off = le64_to_cpu(chunks[i].TargetOffset);
++		len = le32_to_cpu(chunks[i].Length);
+ 
+-			if (!ksmbd_vfs_copy_range_valid(src_off, len) ||
+-			    !ksmbd_vfs_copy_range_valid(dst_off, len))
+-				return -E2BIG;
++		if (!ksmbd_vfs_copy_range_valid(src_off, len) ||
++		    !ksmbd_vfs_copy_range_valid(dst_off, len))
++			return -E2BIG;
+ 
+-			if (check_lock_range(src_fp->filp, src_off,
+-					     src_off + len - 1, READ))
+-				return -EAGAIN;
+-			if (check_lock_range(dst_fp->filp, dst_off,
+-					     dst_off + len - 1, WRITE))
+-				return -EAGAIN;
+-		}
++		if (!src_fp->is_posix_ctxt &&
++		    check_lock_range(src_fp->filp, src_off,
++				     src_off + len - 1, READ))
++			return -EAGAIN;
++		if (!dst_fp->is_posix_ctxt &&
++		    check_lock_range(dst_fp->filp, dst_off,
++				     dst_off + len - 1, WRITE))
++			return -EAGAIN;
+ 	}
+ 
+ 	if (ksmbd_stream_fd(src_fp)) {
 
 base-commit: 14be9d75aaada119c6bf73595816040417a742dc
 -- 
