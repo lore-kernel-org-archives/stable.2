@@ -1,82 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798018710;
-	b=h4SOXE0U0lvrmpOvTWU2LyZ2LTm4MDfXP5LKZphYfebg8JNNQ6+3PzslTuElEMgZr6RX
-	 P4BltHwHSWYehi+lVM8tWCxJZ01lne45ahg/mvN4/zNL1ti841k2L2oBzov8hCNT5P89a
-	 JTN3T+oj9R1AdZIKH1lTUh75JIBTmgMzFv0PzRF7ltMgb5fCsFf0HqGFGOf9RTZZ3rw7/
-	 vLDRgUgkkEYUddQm4ygRG8D4iHFcY+VeZZUruuSEp+tPpbRDgE0Eh/tX6NF+4mz7ZS8F5
-	 Q/EKi/yYnmhtHpLE0zP3EHZIACDqUDoeSEHVdRhrD72i/01xzr/3U6qcSIEgkLlv7DQ==
+	t=1798019204;
+	b=YcrlqavMEK94AfNY8Bql/1ImiFcSuiJxlqxzPjAdda7DPF6ktlKUz45itg23lipgRQh3
+	 KgU2kw5rtflF/CJgKGgaNn/Aby4Br9kvwmSr9FKWdacX4OH12P8s1zJiChloNosJtTuwQ
+	 qW9+Z3NgXhWgapHjQFI/ymG1rJ1o40asfiymOz+RmpE2pIAtW6y9plC3ppOQ7FbZ59+v4
+	 PvmhqC/wcmmiCEuhW7maLOgKn5xvFI6j0ByDAsq9hUmkV03uZWneM6xqyW2fZfNvjh/uy
+	 KhccB/+VAfKRlZjDPcHuzyOGlf1hDGw7eNMeKdfGde9LpcarUJSrum3VKGsPurqHcKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798018710;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=8wCL2RbBydDuntwvNFzss+q41AE0kStgtLklyFqcev8=;
-	b=vEXURwR6Ld667WQoR3JkIiiBH+NWbJp4lERZZ5+gNz+0PcT9K3P5APXi88ttK9yEGUgA
-	 8CILqezQQjjFQNPP4zzzPGu44lRjpqtcP3rGYj9WHpcbuEY6Fuc0bGkmSE6/uV1lpIOpc
-	 crFdkk5FN+05JiB/py9Nqpmzy492ULqAMt3D3SGSak5IoRBRlZtdtKA44rJ3pisSqKhE2
-	 ccq/EEDOcU9SGdxbobeQPk4OcYd1PkTtUPxNNOWOZBuDy1LxTmo5fthiUaXgndUnYuTCz
-	 wdjzgJYA3bjAnY6gR+7hQebM5K7s4kuo1OIPP/06zdVhKUsjXzPh0ju1WUFxrP1wiwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798019204;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=5X6uMuXjIxifPueisrcpQGsF8KU+bfHWbkncc1qgrn4=;
+	b=m8ZqZ7pdc+kLhGXPPK+swsPi9hET+nNbzU47eH3g2c4mDqH2NXnLlIQN0O9ObDFQtbTs
+	 yFtDD+KwxCyUtj/KCsAaxZdz8yc6fvMmpcvQ+gttDze1PZFjHYTOa5Pjr590wxeRGclvR
+	 +mRcuxdiHS1tEf/XZ8wwdarWSOD6CL9cfiQiv4tHDlVLbSBSWqp3PJqkPWs5ImQKoR8Dg
+	 Ww6n1CgTnWR2sNVil2noCDQeLnqHFISSVQnZKjjfFfReoij/bP9GeRGodVXydPjPWUImK
+	 PgqAiHel8yCqea4/YrcSrdwCBLKkqrwCunq4Do9TZP4QdkQnAO+e0W0S2ct1r/idI8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=ECEisIY9;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DFD7C606A6A3;
-	Wed, 23 Dec 2026 09:38:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFD7C606A6A3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWgOeEXM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D2E606A31A;
+	Wed, 23 Dec 2026 09:46:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=ECEisIY9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=ECEisIY9S6BRMxNbETmXgAY8MwzswRKQBeVHMT/D6WObEtpMbnufzjcwMKIILO5IPekxR/CTd8sft
-	 YDDsTrw1SHs9zQxDb1G4eKR6DoncU/yhNEKvFJE9CwvZm0FOR/hkQABBVw7HXcpJAYWTL0NU7spVRj
-	 ADP2WHvCRdDtj6k8=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b2b96702b4-2d32c;
-	Wed, 23 Dec 2026 17:37:52 +0800 (CST)
-X-RM-TRANSID:2ee16b2b96702b4-2d32c
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b2b9665cbf-802e8;
-	Wed, 23 Dec 2026 17:37:51 +0800 (CST)
-X-RM-TRANSID:2eea6b2b9665cbf-802e8
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: "Michael S . Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Kees Cook <kees@kernel.org>,
-	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v5 2/3] virtio_net: restore the VLAN filter table on resume
-Date: Wed, 23 Dec 2026 01:37:43 -0800
-Message-ID: <20261223093744.5708-3-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223093744.5708-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261223093744.5708-1-yanhaishuang@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWgOeEXM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32C261F000D9;
+	Wed, 23 Dec 2026 09:46:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798019204;
+	bh=5X6uMuXjIxifPueisrcpQGsF8KU+bfHWbkncc1qgrn4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=gWgOeEXMeYnUjBUDZehHi8KVggiHukZON63Ra5ERwb6VksV8ynhVlEkXO3KnCMFOP
+	 k0e70s1kpzM816JcoJCtkna5s0fZIov2Foa8MJXwd1XdHrPURdF5dH8317XqFIMz1A
+	 YGyZ0xq3MYTUp6L1sjDh5nqZBQlK+HUzLRCyOn4apELRMrrau5zyg3g8pCzUIB+Mqr
+	 +XWFzeo5MD6udJDpIM5e5jFzmwq4vmrY0B0hqeTqlAb/O4HdHaSJLxaaUwVfpl94ok
+	 rL2BcRzrSppExnyi4wGip3P7Nv+u8gZLr24Jog96t5ezD+lP8RKDT5FZfCG0QWFCjr
+	 AwUmOutfMc/5Q==
+Message-ID: <7e196197-252e-41ac-a793-bc716d18e3a5@kernel.org>
+Date: Wed, 23 Dec 2026 09:46:40 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,119 +51,88 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: iris: don't restart Gen1 decoding when the
+ sequence is unchanged
+To: alexandre@rapaille.org, Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hans Verkuil <hverkuil@kernel.org>,
+ Stefan Schmidt <stefan.schmidt@linaro.org>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, linux-media@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, stable@vger.kernel.org
+References: <yY8yHndl9ce3farLR__foRnCwK3cSxf7von4H1PYgjP5YpHMS5AZAnILIRhLiJINlh1Ajctz0Bfsz6UmVCNEFw==@protonmail.internalid>
+ <20261223-iris-gen1-seq-unchanged-v1-1-3daa31ff751e@rapaille.org>
+From: Bryan O'Donoghue <bod@kernel.org>
+Content-Language: en-GB
+Autocrypt: addr=bod@kernel.org; keydata=
+ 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
+In-Reply-To: <20261223-iris-gen1-seq-unchanged-v1-1-3daa31ff751e@rapaille.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Suspend resets the device, emptying its VLAN filter table, and
-virtnet_restore() doesn't re-add the VLAN IDs, so the device drops tagged
-packets once promiscuous mode is off.
+On 23/12/2026 09:17, Alexandre Rapaille via B4 Relay wrote:
+> +	return ip->width == old_ip->width && ip->height == old_ip->height &&
+> +		op->width == old_op->width && op->height == old_op->height &&
+> +		op->plane_fmt[0].bytesperline == old_op->plane_fmt[0].bytesperline &&
+> +		op->plane_fmt[0].sizeimage == old_op->plane_fmt[0].sizeimage &&
+> +		op->colorspace == old_op->colorspace &&
+> +		op->xfer_func == old_op->xfer_func &&
+> +		op->ycbcr_enc == old_op->ycbcr_enc &&
+> +		op->quantization == old_op->quantization &&
+> +		inst->crop.left == old_crop->left && inst->crop.top == old_crop->top &&
+> +		inst->crop.width == old_crop->width && inst->crop.height == old_crop->height &&
+> +		inst->fw_min_count == old_fw_min_count &&
+> +		vb2_get_num_buffers(dst_q) >= inst->buffers[BUF_OUTPUT].min_count;
+> +}
 
-Track the IDs added through ndo_vlan_rx_add_vid() in a bitmap allocated at
-probe and re-add them before the queues are enabled, stopping early if the
-control queue breaks. The core VLAN list can't be used: it is only pushed
-through 8021q.ko, which a VLAN-filtering bridge doesn't load, and it also
-holds 802.1ad IDs that virtio_net never sees.
+This hallucinatory compound clause isn't upstreamble.
 
-Found by code review, reproduced in QEMU: after an s2idle cycle ARP on
-VLAN 100 got no reply; with the fix all are answered.
+Functional decomposition, control flow, if/else whatever but that is a 
+complete unreadable splat.
 
-Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support S4")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 ---
- drivers/net/virtio_net.c | 43 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
-
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index cb336f9cc5b3..3885eb95dc66 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -473,6 +473,9 @@ struct virtnet_info {
- 
- 	struct virtio_net_rss_config_hdr *rss_hdr;
- 
-+	/* VLAN IDs in the device filter table, added again after a reset */
-+	unsigned long *active_vlans;
-+
- 	/* Must be last as it ends in a flexible-array member. */
- 	TRAILING_OVERLAP(struct virtio_net_rss_config_trailer, rss_trailer, hash_key_data,
- 		u8 rss_hash_key_data[NETDEV_RSS_KEY_LEN];
-@@ -3996,6 +3999,7 @@ static int virtnet_vlan_rx_add_vid(struct net_device *dev,
- 	if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
- 				  VIRTIO_NET_CTRL_VLAN_ADD, &sg))
- 		dev_warn(&dev->dev, "Failed to add VLAN ID %d.\n", vid);
-+	set_bit(vid, vi->active_vlans);
- 	return 0;
- }
- 
-@@ -4006,6 +4010,8 @@ static int virtnet_vlan_rx_kill_vid(struct net_device *dev,
- 	__virtio16 *_vid __free(kfree) = NULL;
- 	struct scatterlist sg;
- 
-+	clear_bit(vid, vi->active_vlans);
-+
- 	_vid = kzalloc_obj(*_vid);
- 	if (!_vid)
- 		return -ENOMEM;
-@@ -5807,6 +5813,33 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
- 
- static int init_vqs(struct virtnet_info *vi);
- 
-+static void virtnet_restore_vlans(struct virtnet_info *vi)
-+{
-+	__virtio16 *_vid __free(kfree) = NULL;
-+	struct scatterlist sg;
-+	unsigned int vid;
-+
-+	if (!vi->active_vlans || bitmap_empty(vi->active_vlans, VLAN_N_VID))
-+		return;
-+
-+	_vid = kzalloc_obj(*_vid);
-+	if (!_vid) {
-+		netdev_warn(vi->dev, "Failed to restore the VLAN filter table\n");
-+		return;
-+	}
-+	sg_init_one(&sg, _vid, sizeof(*_vid));
-+
-+	for_each_set_bit(vid, vi->active_vlans, VLAN_N_VID) {
-+		*_vid = cpu_to_virtio16(vi->vdev, vid);
-+		if (virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
-+					 VIRTIO_NET_CTRL_VLAN_ADD, &sg))
-+			continue;
-+		netdev_warn(vi->dev, "Failed to restore VLAN ID %u\n", vid);
-+		if (virtqueue_is_broken(vi->cvq))
-+			break;
-+	}
-+}
-+
- static int virtnet_restore_up(struct virtio_device *vdev)
- {
- 	struct virtnet_info *vi = vdev->priv;
-@@ -5825,6 +5858,7 @@ static int virtnet_restore_up(struct virtio_device *vdev)
- 	rtnl_lock();
- 
- 	virtnet_send_mac_address(vi, vi->dev->dev_addr);
-+	virtnet_restore_vlans(vi);
- 
- 	if (netif_running(vi->dev))
- 		err = virtnet_open(vi->dev);
-@@ -7035,6 +7069,15 @@ static int virtnet_probe(struct virtio_device *vdev)
- 		vi->curr_queue_pairs = num_online_cpus();
- 	vi->max_queue_pairs = max_queue_pairs;
- 
-+	if (virtio_has_feature(vdev, VIRTIO_NET_F_CTRL_VLAN)) {
-+		vi->active_vlans = devm_bitmap_zalloc(&vdev->dev, VLAN_N_VID,
-+						      GFP_KERNEL);
-+		if (!vi->active_vlans) {
-+			err = -ENOMEM;
-+			goto free;
-+		}
-+	}
-+
- 	/* Allocate/initialize the rx/tx queues, and invoke find_vqs */
- 	err = init_vqs(vi);
- 	if (err)
--- 
-2.43.0
-
-
-
+bod
