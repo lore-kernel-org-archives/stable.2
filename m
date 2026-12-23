@@ -1,92 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797997911;
-	b=iqElQCzKZJ64gtOZUt2mkMgWh6THh/NlCFSEi1qvJlkuH5wejrM+ZTp2IVe8ot3ahv+t
-	 vYnaotTH0+SZKsXgK+4zQSiFRxKzuJxExt7NhdMlaAAofg/W5AnIDAmJa2OQjuE6PAOWX
-	 DkkDMBfwPEPi4qRLhn7wwMIJChbj0FgBo7qvRyyF/hY4Yz1NSXF5OIc0NfBhz4qjcxWkq
-	 WkmiLV6asfrpfJAViLDZJM7zvvTaNOfwa/Dri3w2xG4h93aLgGW3BHPA/PPtik82aeeKJ
-	 JcSlT/2F7JfklHkvfL/pQd5s7ZCvsFGg/hvslgUTMpHn9e285vIwSqEG/Rzz8ssJ1kA==
+	t=1797997916;
+	b=DaGRRNQz2Egwp/7bnqCGas4cJ0cVkTnM9uMCx9jisj7Fbde+h+gdpTzEZ8WymOLNZ3rS
+	 zkQ0L70We0DC/VySCqw5PCHXswsxqY5UvAtORMIgBqG1z5kds2kJ90cFIzKKbcfwrFIRO
+	 pheoQzrh83dgkxIJNVJ8+vkHk0B2pQnHjNm0GkmKFJwhlQLWli+rD6hFecNvlsgHS774I
+	 mWi1t+7JBlR+nPdKWItVdOrBpzF8+6UhaltRPP37K0u2TryTsTIOrza6B7jY+9e2Ls0+d
+	 kqfeukw1g0Uu7jgMUNg9aSb53p1G0FPRoESF4YNMgoZ3z8hi6hSsjnoyNBbm2WGdunA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797997911;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797997916;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZQl0CmaE0/nqo3Fd8b6tW2iH8srnDbahGwaHv8RcJ/A=;
-	b=fplbsGGJpvMoaMd0MY8vRm8rB9hCBoFkq+8UFHiSSVQpBWFE+IY13zT+P/oAGSlQpP0L
-	 mVoCYslFYX3ouvv653xyqCmyhbphVRwP1QBGBWDiN3t6/AAduprA6zpm8yo0ifzOIavqO
-	 9IS8fE0UVpysENlXTBERIFOLIq6f5J3sY8d0JEv10odZ1SpeW/+7Qny5P/kV4xeyN+XMz
-	 28nCyk17Q8EHQbzzqKilEQkmbOuK7A5lQ5wYXfBgUjRPhQ4KMt90Zk1vGYlr428ICqmcW
-	 KLHhnAFDPCK9qWhDnxA+mMSMX9JZZNB4/DLPmnTrwHO9PrKcJtYvAvCuTSoytJ9Uumw==
+	bh=6lr7Jyky2QnXmqOHVeGoxuOJajSV5mRgywuM2qLEMxc=;
+	b=zyvzrvclxdcsox98tZlYDguEIeaM7ZiMv0x8gxlmOlJLZgeLTTZsSZB1h2zO1BchCk6J
+	 yqJNEwwSFMRkO5gtbzOG41kEqmKTqBMb5KaSoeUAmgk2Ikkvgnvy3ngRPgJdvvK3FN+56
+	 neYS7wrUKP0hUVMMao5mAwAJG1fs6EqE0h1fa9yWdN3e7mnqJXD0I1Ud8XfrAKkHoPzIK
+	 R6ZWxfqWSbK2cwkNw+k4kLNhGYWj0RhDZ63DEe7FP6/s0v5vir6d+zNYN/gpLH5VSKfmR
+	 mhW2e8ZLqL29+oMZ+17yLTuUUaprMtw6ZEVisKHvm1eDA0JWRmku8xXCgSzRa+AwKtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zcHDx8Et;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fBCDUKhg;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC32606A31A
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 03:51:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DC32606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93B7E606A31A
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 03:51:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93B7E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zcHDx8Et
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso2655025c88.0
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 19:51:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fBCDUKhg
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-33fb4680717so3508552eec.1
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 19:51:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797997910; x=1798602710; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797997916; x=1798602716; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZQl0CmaE0/nqo3Fd8b6tW2iH8srnDbahGwaHv8RcJ/A=;
-        b=zcHDx8Et37yZ4ICfyG/BnPNu+R6uTdKRjf/mIjddRhwKTp9RhPhc0nirpLYS0u1Uq9
-         7qDVmCdOPXlJTzPQiVNgf2I3+RGVwqg6Nbfoc3leT79hYcV+SBrI1/fkHI1D84yjIDah
-         WpGGqIeajd4tVM051QfwtPu/Clh2EpkIHmHEHieLNoFQ1QoUg4MYeA5RYwOgsNkQ33ur
-         bxCNF7JVhCOUAuE2BQxGTBs0HK6x1+5lD2A5ysHcWKSw8PRq1PKQC3aSjY9l+yM9TxmX
-         mkHuqo+CAdurRLPlQN4u+21Qvl/UtrHlVTQ/SPyMJfnFOOBHuYePlGAS6PIRbeo31un8
-         eFAQ==
+        bh=6lr7Jyky2QnXmqOHVeGoxuOJajSV5mRgywuM2qLEMxc=;
+        b=fBCDUKhgIKDWafOJEiO/fKe3ZATrBIVMihu0aE8HkIcUcmx8Nv7SjPxaYbex0upYFi
+         qILhG6+X5CV416xNdFF1yg3xO13gbGIpIxn2EZlzhXVnaTb8UGwM6sJCi/Jsv1YPa11Q
+         L0wlRKnYOcCBKwtTAPiHb3BmC958BxW0Zq89fWBOopd7gfOONBmPhMEUkGZt3uzOZTWB
+         6lTjHU5VWQtJZDPsq/XBxcNIcQIDyLt+Vt2pE8GL2gLc5Bl7huDou7paZhItDzEG0jN4
+         Xmho2AujATgFXogQJMY+NZJfDvkOKNn8y2gQnTwXjsP3TM8Rr4qmc69TiNxfE/2RPR48
+         RbiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797997910; x=1798602710;
+        d=1e100.net; s=20260707; t=1797997916; x=1798602716;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZQl0CmaE0/nqo3Fd8b6tW2iH8srnDbahGwaHv8RcJ/A=;
-        b=eOb8bhoKwybq9Xp7sAmawIfGLowcvdnfI/fSuruwAi3Jj7/PRZroGRVcwF8rR/Xl+A
-         LHvT+REbgRuxkK4Mlygd8trXprc7jr4hM01ViaWBI3SKXg+P7Li/pdxhnKWUsiEg2q1y
-         ovz95ppci/YMP8i7Vl4VeTkVvlQgoTikl8sgfzeBdztfJWVqYcwsmePaFZlELItbOchW
-         1WS28hpuIEvL+JMBV2LCzclBPdagolme1UXiLFfys8OwY0lRxGpfZmRaGD/bhI29cZT4
-         Y7ltiNkzmTKIBhcRHOJEzjrvjOmwvFv5987hHyFDmXuDAW0LRslEjiGzXcY0QfP8BqmF
-         CdDg==
-X-Forwarded-Encrypted: i=1; AL+hErEkg9kuVDBklzRqG67DhaeIf3CdtTHDbDdjRw1ajpleg/p3OpdzuqyexOM/3YK+ZR6YksO43ak=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIy5BwbQStIz60Nut5lBuR5WfifY8o0y0EMSQRlYlfP4mZ6bAZ
-	9oy/FZocO5XP7HXUmfWnU8j0G6py8dfdggl0scSljZtFAGKbMBAo1w8L
-X-Gm-Gg: AZFdTZfqlLFn3Nw7w8gEA5Wtpi4mS057edD2koaJwh4OPBs7c4J+BDYEhiXYFTco3VT
-	kNwXs65nONx2yInApbsQkQ5Dd0dSosgdL1X/Yxq6HUxpSmeKBjYrff7ky7xypMVqsKTWLLVGwNI
-	g87DH+k9d/gd/LhZcCAcwwLtB8/OZH/KHXp9WNC9KjPPoitgyIBfIAPMbJKStL7Z5je4L0XE+jV
-	sAgYwoJ8rHjA0Egthqvk2aoIkgZoeiC7q6EyyIJ6icTVo8zeX+yTyPtc0qudvIx6K/ZBNpy9G2Q
-	gssEGH25+Z8lO35oAABUtlUutzLDwzrN9tyz+saTtpqv8YjOaODtDOucTdhZCa96Fho4/WRZqJ7
-	feSPSKmyrGUlMdEoU6SpJqEHLgIta9ZxdQXGN4fkHBeG+FHmLPhz29LPp+BZfwBtP/GnS+bz5j7
-	bI5mg2+Gc6RRL9msSJvkCg7ILyDEq2oHCLGy6ad1MB0fB2b15Y4gEp6Cpx1ZE9+e96EoWundR3t
-	v//l5aVwHPU3YAsIvbBYZYYPuvfU0EvGbYyyz1OEHZ8jPB9xVv4aFDO3OMA11MNZ7liipmEGjX0
-	Axtb1EJMm4wyHynHIMrhDVwi7Hj1PZ0WNzLN845RlZUzcr5uOHPsN+E=
-X-Received: by 2002:a05:701a:6987:10b0:1b6:2b65:a590 with SMTP id a92af1059eb24-1c9b81886f8mr4404647c88.17.1797997910426;
-        Tue, 22 Dec 2026 19:51:50 -0800 (PST)
+        bh=6lr7Jyky2QnXmqOHVeGoxuOJajSV5mRgywuM2qLEMxc=;
+        b=vR3wA0A0R2Y6bOyZFsmcX8RJj6eS1+UFrBxPaDlhtzeSa2mZP7tXD92FV8IhE9AbuD
+         Axx/sS3Nl525tPSBLr+dx+pQ1bWeQp2yGHe/JDAMyOTyMraW8VKGjcoMPzr6sSc1mxaA
+         owrFjWZECgsOd3sSlW25inSkX6ZL+8k4xr7I5JQHQ1gg7dt5cMX876YeOpWKpdf2h0qX
+         WLp/dplYfunYiVCQxI+5TFOK2pikoyBswxuYbZmHNdVdwlS8yHWPzy47FCbzjgXYP+1D
+         nHLTtps9/y5bm+E/J3TUu6nF4JHSB+P/HyJEugREKV3SDSwALDqEDFPcrTfXmIN30+R8
+         ZkHA==
+X-Forwarded-Encrypted: i=1; AL+hErEQwPYaJPdadyeTv+35kW5POJe/8i65080n+802gnmggJkupEdyKGTRU/1rd1gpmNkr4DQeD9I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG96Ut/ffoeajtEVAET9hVL5FGlKwE8KsL8JxaJqz0PGWu12HQW
+	6i9CfrwAvCLyeyObXBWCf82tL31czNUdcHFd+ZOM+0Kinhxg/SJeNcKg+Cq0og==
+X-Gm-Gg: AZFdTZdBGreVBn9HRbMGnU9glXDWVnh/2R7P6D/9R2bChaG12N6jKucdRK0MwJT4f+C
+	oXCQvH0fKUYvMQzPzJD5GD9tFDZsuM2A/YPHJYWs327YnxUG5ZaxctBpYi3tb4nC7o0BcRtj1PK
+	ZCabnel7Tfa1embqoKcglH+TxlpeexAkVpy27q9kuPA/C/f0RnD2DxagOX5k1Eka+wJ+kkZoHSd
+	B49stIE5U7FWo5wLAqng5XdFa9kW96BpN15b1qufz2BlcJ90Ubs66cHAlhMEkGxKErKLnZJCHwf
+	KVdf9wXONZBhb+qpSL8hFVYWr0ZTzxJpCGYmEGrNpjS8obN53Dk1OE2kjGZmEX/2CSQJIC4PekH
+	NeKYXkPN1KGr//phPM0efnPA4F5MdtgRLPq4IkUXKGD80ns2viy50qqoHGdUlhku+yVf036pDu4
+	HDLH837mJ5nF27Kt4SUsUOOcAbcGuC5D0SbgkUqrGADozI1JW51ozIiZfdWm/nJI816d/ZldbmM
+	iC0aZZ2eTmXTOpvgf4EODhTd6bSntJrAz5DSZJpCFID5ADyojZxCEgmZiGqdjB2hCODrPBzCmUp
+	Q2QGALB6spJeChaehmTSG2x+8sDPOEBMX8gfq4gaFEtPCQ5b9vf2dqE=
+X-Received: by 2002:a05:7300:214b:b0:38a:4c47:feca with SMTP id 5a478bee46e88-38b2790fdcemr6095424eec.16.1797997915669;
+        Tue, 22 Dec 2026 19:51:55 -0800 (PST)
 Received: from yyh-VMware20-1.. ([45.32.131.238])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm36455962c88.12.2026.12.22.19.51.48
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a337c55sm38436031eec.10.2026.12.22.19.51.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:51:50 -0800 (PST)
+        Tue, 22 Dec 2026 19:51:55 -0800 (PST)
 From: Yanghan Ye <yyh94306@gmail.com>
 To: Johannes Berg <johannes@sipsolutions.net>
-Cc: Miriam Rachel Korenblit <miriam.rachel.korenblit@intel.com>,
-	Peter Chiu <chui-hao.chiu@mediatek.com>,
+Cc: Felix Fietkau <nbd@nbd.name>,
 	linux-wireless@vger.kernel.org,
-	stable@vger.kernel.org,
-	Yanghan Ye <yyh94306@gmail.com>
-Subject: [PATCH wireless RESEND] wifi: mac80211: use sta.mlo when selecting ADDBA buffer size
-Date: Tue, 22 Dec 2026 19:51:44 -0800
-Message-ID: <20261223035144.375786-1-yyh94306@gmail.com>
+	Yanghan Ye <yyh94306@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH wireless RESEND] wifi: mac80211: restrict AP_VLAN forward-path lookup to owned stations
+Date: Tue, 22 Dec 2026 19:51:50 -0800
+Message-ID: <20261223035150.375808-1-yyh94306@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -99,39 +98,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Peter Chiu <chui-hao.chiu@mediatek.com>
+In ieee80211_netdev_fill_forward_path(), the NL80211_IFTYPE_AP case
+already uses sta_info_get() to require exact sdata ownership, whereas
+the non-4addr NL80211_IFTYPE_AP_VLAN fallback calls sta_info_get_bss().
+That allows an AP_VLAN netdev to resolve a station that belongs to the
+parent AP or to another AP_VLAN in the same BSS and install an offloaded
+forward path through the wrong virtual interface.
 
-When a non-MLO HE station associates with an EHT MLD AP,
-sta->sta.valid_links can be non-zero for the active link, causing
-ieee80211_send_addba_with_timeout() to advertise an EHT-sized ADDBA
-window that the HE station does not support.
+Use sta_info_get() in the NL80211_IFTYPE_AP_VLAN fallback while
+preserving the explicit four-address sdata->u.vlan.sta path, matching
+the data-TX isolation fix in commit 7f93ca31f7fd ("wifi: mac80211:
+prevent AP VLAN tx from other interfaces").
 
-Check sta->sta.mlo instead of sta->sta.valid_links when deciding whether
-to use the full EHT/MLO aggregation window.
-
-Fixes: 3979c8e6205b ("wifi: mac80211: aggregation: remove deflink accesses for MLO")
+Fixes: d787a3e38f01 ("mac80211: add support for .ndo_fill_forward_path")
 Cc: stable@vger.kernel.org
-Signed-off-by: Peter Chiu <chui-hao.chiu@mediatek.com>
 Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
 ---
-RESEND: Add Miriam Rachel Korenblit (author of commit 3979c8e6205b) to Cc.
+RESEND: Add Felix Fietkau (author of commit d787a3e38f01) to Cc.
 
- net/mac80211/agg-tx.c | 2 +-
+ net/mac80211/iface.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/mac80211/agg-tx.c b/net/mac80211/agg-tx.c
-index f3ecdd860..e94ca3640 100644
---- a/net/mac80211/agg-tx.c
-+++ b/net/mac80211/agg-tx.c
-@@ -463,7 +463,7 @@ static void ieee80211_send_addba_with_timeout(struct sta_info *sta,
- 	sta->ampdu_mlme.addba_req_num[tid]++;
- 	spin_unlock_bh(&sta->lock);
- 
--	if (sta->sta.valid_links ||
-+	if (sta->sta.mlo ||
- 	    sta->sta.deflink.eht_cap.has_eht ||
- 	    ieee80211_hw_check(&local->hw, STRICT)) {
- 		buf_size = local->hw.max_tx_aggregation_subframes;
+diff --git a/net/mac80211/iface.c b/net/mac80211/iface.c
+index 63a371c79..1e0ba8f63 100644
+--- a/net/mac80211/iface.c
++++ b/net/mac80211/iface.c
+@@ -1045,7 +1045,7 @@ static int ieee80211_netdev_fill_forward_path(struct net_device_path_ctx *ctx,
+ 			goto out;
+ 		if (is_multicast_ether_addr(ctx->daddr))
+ 			goto out;
+-		sta = sta_info_get_bss(sdata, ctx->daddr);
++		sta = sta_info_get(sdata, ctx->daddr);
+ 		break;
+ 	case NL80211_IFTYPE_AP:
+ 		if (is_multicast_ether_addr(ctx->daddr))
 -- 
 2.43.0
 
