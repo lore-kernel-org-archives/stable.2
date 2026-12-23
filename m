@@ -1,79 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798016530;
-	b=g2rPcQO7F73Y1bWml8vwt02nYzqO5z0X+yxbAWOruE593WWLv6fuu2D8TbLTj9XoIJwC
-	 znAGI/aF7xfz89VTzIvf6F9/8VA+NAxbrHFFICUjTByKnvnJRjPXwTO3RVmCzaaaEw9h7
-	 gz1KOw7Dq7XvczVFmjN6bJQhsbORRIWY4eMgSlyFmZYTaqk6IIi7eF9uz293lP3AmL/9S
-	 VQD36dV7J3WuD2Ie5j9ZzhxMFDQoexvlq1Js4FibhQGxvJWupY+Yr7pvwfucu+RJJhQr/
-	 34egOPV5np4p/7eh/Oqe9HiemKx+OD2qbnfUfazg75ycwqePsrSUxCwwrLCb5COUpqA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798016530;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fMrkrzyXbE97dyJDFtAl8jS3VxTvPE/CsGBbFonZ25k=;
-	b=r9Z16U1r/USidKLAjRURUB+3GYG1gO4IZFjUGbJOc25/0ZgLuvJ8emIB4kvfaHjUEa8q
-	 RADpYhzGNQOvjfNhUBIEG1Y+2aBuxTFV/40mLUgxG8mK3HpWCSdYqI+Z7uXed4+vqK2zE
-	 /GRi5yRoVbBlIUNZYDG3q+7AcWIuKNoi+IGweP1NcEBohdowATbSUGHjupqXUb3Ne9qZj
-	 Eh4WlLV1z8e6xkNBNchfPfQBrvBDhl+wSSDef7NiZeNH6AFhT1litojA/21/KdK2+iUfY
-	 AYHefYAuCvqfXR4+I0smH82ZN6SduSmKlFfF+qHulAdGSqlweA/DBObwJrGnrdMwdMg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4g65Nz6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3348606A682;
-	Wed, 23 Dec 2026 09:02:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4g65Nz6
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798016530;
-	b=Ke7dAnWbDhexQBwdLJTdZGB/yZuCDgClmyXBxUCFGmZbWVfOn3VqT8z20Q6BF2lOXORc
-	 HiuP8Z6P/8/dHb1lwRRoJR9OJR3oZCfazF9byzpGy5bFobDF/FYIyAXNv8HcJqSKfhSTe
-	 qU/o+8euHUsvwQi5GRH6Ns4ZFths+ctNmXtP0vyh4ptcpsyiIPIhHcv0szZxB9+0q2zBZ
-	 kQ5Nliy4D61up/BJwzXWKhQTiWV0JJNa6UlLpgkzj6Vko9ds1vR2f/hlNLbTDLlO8I1a6
-	 pp+rj6b5GfapQJlHihLbdj/t2kgSzAySLrwFp4xq9QA7SdQeUwTtCiN+PrIJOQ6XEgg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798016530;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fMrkrzyXbE97dyJDFtAl8jS3VxTvPE/CsGBbFonZ25k=;
-	b=y4S90Xxq2egarrwFEkBFPkFoM7Y09T3tmDAiVgsfzZ1mBLzjQrhegeTHpVW3oTp/eGyb
-	 PQo6lIbqtkQ5HD9vO5aQ7XvS0O09SSxgEnO0PJOiE5wxdeY8SvUUrRujYZzyTLz5XoqmG
-	 PXwOAl3C/x0Va5joRqjlRvBmbuqWYSypFFRHniuQRoV/MBfurmTzei5HBhbkQFBWcWY5P
-	 nJ2w/b3Rka8uyRcDl9PeMkH4ySxbFyirlHdyQotDOveUg9YmCzSlJsphsVhPSMuAQegHQ
-	 TQ+NdFt5niyVvJnIPtdt+ROX0Tqoodtzc1HX3CUKa+N0ZGqX3znIYGi6op2zms7U84Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798016650;
+	b=by8MZyVWP+EgwX3Jy3YFLvTjGT/5oN6qfJV5C42v1ndKfkLwr9F1LA4FGmC7GbTXHcaD
+	 Zz/WW/bdPJ2elsHl8f8KArCeqvRvTwwpWohjA6OiZf4ALnkkCbzzM0n1IWD4GzNAgY4E0
+	 ixWkp+fABzjfOnDOlA+4EjTkNAECVQjuuTNRLYrTd8yu6oc8/Awfi376BFoYprTO05kO7
+	 7NbbGh255iJ7MZUk9lZrRFJuB+ALyG1Pu3IpyNbxMPFfLUWihkZ7z7wLe0VlOrl12Lv8g
+	 ipL+pHUsTYM+vftNQ3HKdsL1W5BU3iCwhEtzK2IGnYebjlrark/zA6iR9EXlWMVnFNg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798016650;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
+	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=NAOcMEVoG5Ef1Pbl0OgbI9vjVmzTEm4d4wpZ1mxwY2E=;
+	b=zThO11N9AsSXLasa/DZiKsKKZwWIbgNIM57vjzmWb3F4pSDeWrAx6FcoLxfIA6QT3fFC
+	 uaPXq0uK4/aVexKsssgp3QLR7WljRyqtSKyqz7V04UhCAgSNc8vgiiVaPbCaBJv1sOodG
+	 qBwnTx8TFh6Jd5Ca17Ul0inyk/LPfFqxC0rj5OmErQU714LhTakW/OlsM2XiwoKxOffCg
+	 lgqy8+AiG9+oxTZvwlvdmiBcADet2fTtaV3ovGkjUPaeKTWjOzfMe+tV0PKcQsGOCyWKI
+	 cM+EO884sUIwqT3RwVKT2u6zYMwKpYzjkMnm4ywKNYLFVzDBnI/MQYqdUwBrIH9LFHA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b="xRjmv1W/";
+	arc=none smtp.remote-ip=160.30.148.34
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 70B741F000DB;
-	Wed, 23 Dec 2026 09:02:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798016530;
-	bh=fMrkrzyXbE97dyJDFtAl8jS3VxTvPE/CsGBbFonZ25k=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=W4g65Nz69QKqv758E2IVjaeHkH0Lp6TU9FEK5+Wqs6NEnh14jRWqrnu7qPtDylZw7
-	 xi1VLKYD7Vtrgw4xjzPLsRzQOMG2NQiwRwBVVntuFg/8ABfIszDhfZXJ22P18t10lW
-	 +Jh77FUi5yRrJK9gOUigBd9pkQgpyaRbcwnuYIv1QYr8kSwfnha+KmAXa3mVu8DQi+
-	 kI+nh28wLWnzgAYbggGfYlIfA/7K6dQq9h5jMxERKnn7qcBNo4qDOMe387u9BXeMEn
-	 p+1j9ss5K0KhKQCMFroWrDq6JJUdfz/o2xupN7AVtCM4pwhWalwS7o+IQp7wzQ41i/
-	 L7KJVtV7GcXtg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0167456ED3;
-	Wed, 23 Dec 2026 09:02:09 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Wed, 23 Dec 2026 10:01:05 +0100
-Subject: [PATCH v3 2/2] ceph: unregister aborted requests in
- ceph_mdsc_wait_request()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F39606A31A;
+	Wed, 23 Dec 2026 09:04:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04F39606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=xRjmv1W/
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jvQzD0Q1nz4yjjC;
+	Wed, 23 Dec 2026 17:04:08 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1798016648;
+	bh=WLFf2fGz+IOq7Gal2CPvsfzW+BCNog1zFkROjvlz5qc=;
+	h=Date:From:To:Cc:Subject;
+	b=xRjmv1W/SZvCQtdw1vCWw40VAUZBb1Lp+XXASfVYE0e8paK8Uh1Y1cQofMWb65biI
+	 OFEObTKURApDlbDqhHyyipvJDaQ8QrRyFAwaD9qccSdB0qzY1lIybKHZkyNznCg6t/
+	 5LfiZHQyrOnYBzRRqpYZpI7449V/Bcb//zfmL38Qi3PoD0n+JCyx/7Cfc796Fa+GJF
+	 h9D/e8QlL6EEXdhuvbbSG8eWfivBKn6t/PNsdT25u9WgEXRXmlcmuYQHF1OWoB087Q
+	 esrs1y6Nq/W/Fqb5K2mwwIEew/Uh1qd2LluHwHvJy4eHKC2Ot1n8UvBZGpJY2ZBX5U
+	 VIr8iFo9uxy3g==
+Received: from xaxapp01.zte.com.cn ([10.88.99.176])
+	by mse-fl1.zte.com.cn with SMTP id 6BN943w1029150;
+	Wed, 23 Dec 2026 17:04:03 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp04[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Wed, 23 Dec 2026 17:04:05 +0800 (CST)
+X-Zmail-TransId: 2afb6b2b8e851d8-781d8
+X-Mailer: Zmail v1.0
+Message-ID: <20261223170405526JBAtQF92mnuubDyYQneIN@zte.com.cn>
+Date: Wed, 23 Dec 2026 17:04:05 +0800 (CST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,154 +69,84 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-b4-ceph-fix-abort-request-uaf-new-v3-2-72a73b04e011@clyso.com>
-References: <20261223-b4-ceph-fix-abort-request-uaf-new-v3-0-72a73b04e011@clyso.com>
-In-Reply-To: <20261223-b4-ceph-fix-abort-request-uaf-new-v3-0-72a73b04e011@clyso.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>, Sage Weil <sage@newdream.net>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798016526; l=5499;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=rWi1R3OfEBQtFwEc+xv5PnNIQsJibbk7EL65rbrrnTM=;
- b=zCGWFabGDFuyBXm8XwRNOzsqQWySlc2pQezUH1uUCfPN7S37Y7pFMpHvJPLUZe2uwTa/liYhy
- oPoiJvvqIuCDHehfRwpnf+TpgcvmZe9hJzGuC6/22HmjrFpe8Kpxtno
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <kbusch@kernel.org>, <axboe@kernel.dk>, <hch@lst.de>, <sagi@grimberg.me>,
+        <linux-nvme@lists.infradead.org>
+Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: =?UTF-8?B?W1BBVENIXSBudm1ldDogcHJlc2VydmUgdGhlIHBhc3N0aHJ1IGRldmljZSBwYXRoIG9uIGFsbG9jYXRpb24gZmFpbHVyZQ==?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl1.zte.com.cn 6BN943w1029150
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.132 unknown Wed, 23 Dec 2026 17:04:08 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B2B8E88.000/4jvQzD0Q1nz4yjjC
 
-From: Xiubo Li <xiubo.li@clyso.com>
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-When the waiter of an MDS request is killed or its wait times out, the
-abort path marks the request CEPH_MDS_R_ABORTED but leaves it parked on
-its wait list (r_wait: mdsc->waiting_for_map or a session's s_waiting)
-and registered in the request tree.  Once the waiter drops its
-reference, the tree holds the last one, and handle_forward() drops it
-when a further forward for the aborted request arrives: it unregisters
-the request, but __unregister_request() does not take it off r_wait,
-so the request is freed while still linked:
+nvmet_passthru_device_path_store() frees the current device path before
+allocating the replacement.  When the allocation fails, the store returns
+-ENOMEM but the previous path is gone: the attribute reads back empty and
+a later write to passthru/enable fails with -EINVAL because ctrl_path is
+NULL, so the administrator has to set the path again.
 
-  WARNING: fs/ceph/mds_client.c:1233 ceph_mdsc_release_request+0x247/0x250
-  WARN_ON_ONCE(!list_empty(&req->r_wait))
+Allocate the new string before freeing the old one, as in commit
+2f271b812170 ("nvmet: preserve device path on allocation failure") for
+nvmet_ns_device_path_store().
 
-and the next __wake_requests() walk of that list uses it after free.
-This was first seen in a stress test that SIGKILLs waiters during MDS
-failovers.
-
-Two other paths abort a parked request and complete its waiter with 0,
-without going through the abort path:
-
-- handle_forward(), on a forward sequence overflow; a further forward
-  then frees the request as above;
-- ceph_lock_wait_for_completion(), for an unsent file lock request
-  whose wait is interrupted; the request stays parked and registered
-  until the file system comes back.
-
-Fix it in two places:
-
-- __unregister_request() takes the request off r_wait, as it already
-  does with r_unsafe_item, whichever path unregisters it.
-
-- Once the waiter is done with an aborted request that is still parked
-  on a wait list, ceph_mdsc_wait_request() unregisters it, whichever
-  path aborted it.  Such a request is not in flight to any MDS, and
-  nothing would send it any more.  This relies on the previous patch:
-  handle_forward() no longer sends a request that is still on a wait
-  list.
-
-A request in flight stays registered as before: its unsafe reply must
-still put it on the session's unsafe list (for replay after an MDS
-restart) and on the inodes' unsafe lists (which fsync waits on), and
-the caps the MDS issued in its reply must still be added.  Its safe
-reply, the session's teardown or umount unregisters it.
-
-Tested with fault injection (test-only module parameters) on a KASAN,
-DEBUG_LIST and lockdep kernel against a vstart cluster with one active
-and two standby MDS daemons:
-
-  case                                          base        patched
-  1 parked mkdir killed, then a dup forward     WARN + UAF  clean
-  2 parked mkdir aborted by a forward seq       WARN + UAF  clean
-    overflow, then another dup forward
-  3 as 2, without the second dup forward:       yes         no
-    request left parked when mkdir returns
-  4 parked blocking flock interrupted by        yes         no
-    SIGTERM: request left parked when flock
-    returns
-  5 mkdir killed after its unsafe reply, MDS    replayed    replayed
-    journal paused, then MDS failover
-  6 mkdir killed in flight before its unsafe    replayed    replayed
-    reply, then as in 5
-  7 readdir of 300 entries killed in flight:    2 / 2       2 / 2
-    caps held by client / issued by the MDS
-  8 stress, 15 min: SIGKILL of random workers   clean       clean
-    (mkdir/create/rename/setxattr/rm), MDS
-    failover every 20 s
-
-"parked" is waiting for an MDS map while the file system is failed.
-WARN is the warning above, UAF a KASAN slab-use-after-free in
-__wake_requests().  "left parked" means still on the wait list and in
-the request tree after the waiter returned.  Cases 5 to 7 check that
-requests that reached the MDS are handled as before.  Case 8 (514 kills
-and 38 failovers on base, 450 and 37 patched) did not hit the race on
-base either and only checks for regressions.
-
-Fixes: e1518c7c0a67 ("ceph: clean up mds reply, error handling")
+Fixes: cae5b01a2afc ("nvmet: introduce the passthru configfs interface")
 Cc: stable@vger.kernel.org
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 ---
- fs/ceph/mds_client.c | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+Tested on 7.4.0-rc5-next-20261130 (QEMU/TCG guest) with nvmet passthru
+configfs and failslab fail-nth injection.
 
-diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 74f694425a69..d7f92cb413df 100644
---- a/fs/ceph/mds_client.c
-+++ b/fs/ceph/mds_client.c
-@@ -1349,8 +1349,9 @@ static void __unregister_request(struct ceph_mds_client *mdsc,
- {
- 	doutc(mdsc->fsc->client, "%p tid %lld\n", req, req->r_tid);
+The kstrndup() of the write is made to fail with fail-nth while
+device_path holds /dev/nvme9.  On the attempt that reaches kstrndup():
+
+  unpatched                            patched
+  device_path reads back empty         device_path still /dev/nvme9
+
+failslab must have ignore-gfp-wait cleared for GFP_KERNEL allocations to
+be injected; the injection point depends on the allocation order in the
+configfs write path.
+
+ drivers/nvme/target/configfs.c |    9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+index a276d0b849c7..5246657293e9 100644
+--- a/drivers/nvme/target/configfs.c
++++ b/drivers/nvme/target/configfs.c
+@@ -976,6 +976,7 @@ static ssize_t nvmet_passthru_device_path_store(struct config_item *item,
+ 	struct nvmet_subsys *subsys = to_subsys(item->ci_parent);
+ 	struct nvmet_passthru *passthru;
+ 	size_t len;
++	char *new_path;
+ 	int ret;
  
--	/* Never leave an unregistered request on an unsafe list! */
-+	/* Never leave an unregistered request on an unsafe or wait list! */
- 	list_del_init(&req->r_unsafe_item);
-+	list_del_init(&req->r_wait);
+ 	mutex_lock(&subsys->lock);
+@@ -995,12 +996,14 @@ static ssize_t nvmet_passthru_device_path_store(struct config_item *item,
+ 	if (!len)
+ 		goto out_unlock;
  
- 	if (req->r_tid == mdsc->oldest_tid) {
- 		struct rb_node *p = rb_next(&req->r_node);
-@@ -4094,6 +4095,24 @@ int ceph_mdsc_wait_request(struct ceph_mds_client *mdsc,
- 		err = req->r_err;
- 	}
+-	kfree(passthru->ctrl_path);
+ 	ret = -ENOMEM;
+-	passthru->ctrl_path = kstrndup(page, len, GFP_KERNEL);
+-	if (!passthru->ctrl_path)
++	new_path = kstrndup(page, len, GFP_KERNEL);
++	if (!new_path)
+ 		goto out_unlock;
  
-+	/*
-+	 * The waiter is about to drop its reference.  An aborted request
-+	 * still parked on a wait list (killed here, or aborted by a
-+	 * forward-seq overflow or by an interrupted file lock wait) is not
-+	 * in flight to any MDS, and nothing would send it now: unregister
-+	 * it, which also takes it off the wait list.
-+	 *
-+	 * A request in flight stays registered: its unsafe reply must
-+	 * still put it on the session's unsafe list (for replay after an
-+	 * MDS restart) and on the inodes' unsafe lists (which fsync waits
-+	 * on), and the caps the MDS issued in its reply must still be
-+	 * added.  Its safe reply, the session's teardown or umount
-+	 * unregisters it.
-+	 */
-+	if (test_bit(CEPH_MDS_R_ABORTED, &req->r_req_flags) &&
-+	    !list_empty(&req->r_wait))
-+		__unregister_request(mdsc, req);
++	kfree(passthru->ctrl_path);
++	passthru->ctrl_path = new_path;
 +
- 	mutex_unlock(&mdsc->mutex);
- 	return err;
- }
+ 	mutex_unlock(&subsys->lock);
+ 
+ 	return count;
 
 -- 
-2.53.0
-
-
+2.27.0
