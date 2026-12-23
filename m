@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798034776;
-	b=kXxYGye9IYiiDaNNNCGYb/c6jvrORmiID9akwF98tl+oRwLdxIDWM55BXqpxe9FmtcWe
-	 rB1/67x8WfRHXmhkpVc3PQe+1ozdraQmfKM0LcnVDiDSlMou3jBSWci2UEgK24cRjTfVY
-	 8WuniweIxakOgpj5POqk3XEMeqGd72yN+RnxyKt6dG4YBXxHJEEFosrzxotrzpc5PrrNE
-	 mY3TYhLMBlk0bL7G1axItMPptFe/fAZaUY8jgWa60nJQVG5x2sWkJbSWHNSu6Lo8Q95z0
-	 vUFPRzBqxxjrBoey+RVGHy6sn8iPCLhmgLL0CcXc9WVA/xITqXsNtbYIhUoNVllBYQw==
+	t=1798034777;
+	b=QQo5/RhivtUd+gx37ZNULYPdnWt6uEkCRbfe21JbmfEqCBR0SlsmVJSu3fzNAWwkNIjs
+	 6yCQcTPH2FDA7Mh2LyGIHCM/6SuaLY2F+ktTIC8wS7M2+dT698db/RQYp2Y9jCLMxAobL
+	 R/QzI6+j+EVxsqKg0J6iC4x0jfZCisT8DYiuZ8YAFXPeUNDlFFsnXtJe8AAO1wUZJ6L5t
+	 zdzPAa/4X24/W0u44ez/vUqiVKipeo+DAw1tXyGys2269uKJKQyQFfXIlyUqvimSkDFKp
+	 k2l13tC5kG9v5rQjCJb9Htghb+ixYfMuzcbr/B/zVUEkmL8E92BuG0s6apXK+MdKbww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798034776;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798034777;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
 	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=v2TPAlu14mtIU2hFGxojzx4GpoHItDGKEFrHSgTIcAw=;
-	b=46wtTO1EGPyVgSU13pniAuXfVLSjBYJlzaRpwt4BtLgvHSyeZhnNr/wE9CKwluTz2WUh
-	 7gMeF9EIW1H3zhU5pXiFUNHap+Jfm2eCBSPqkH39q8lVzNvK8+knPaXU3vhG3oCwYZFD8
-	 Wrduw0XG8K3QkIKapclt+FIFiRjTsTJHw/oqF6eVcCgykC+XAnYr8oiC5svMp4E7/qeno
-	 G2a9zYpN1SEEmNsghcTHq8cK2IUyqDJj4OxB7JjgMVviA1UNzpmcTcPg3p3RMskH6mvPV
-	 ektEaRN0jT2OB+NKsT7VEnF1xeUyN18J4VXhklpPCzPoczt44PRrZHKQmHVX56m/eNg==
+	bh=xdYyyfOW7vHYyQFHErmlNShbhlkuhYwQNQ/SK9xsq48=;
+	b=YYXDMApPZ3gb/Mh0CWFQ/q40usNNqUCHSB8CRVskjlPrJQJJ5BmVpTjfwpowkawKIHvs
+	 D/imNQq7t/aVu4Sbv9onw9l2RZI92kZRDHUHdMjIVxhtqbfxHy1Ch1L7mlvBiJHDGU0gD
+	 DQ54ObuJFcnfO/86X1s5rbs3R5Ug1zMMZPgZPD29zFAZmV1jKBTRg9bOkwgdltBR7MhT0
+	 GPS9d9f89WC7v56DkuKLBT3zWvcgAo0gvJ5UtfE26BVj7mwyCaieaRHcoa2evzUOQBQtM
+	 J/Qnzp22fqV7yYBDxrkXSipNR2oTJJEmbclOzP/puUR68YUv4ZnOJXy4Q9MD0BQy7xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inCOIlXf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6pnLLrI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBC15606A693;
-	Wed, 23 Dec 2026 14:06:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F250606A69E;
+	Wed, 23 Dec 2026 14:06:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inCOIlXf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FB081F000DD;
-	Wed, 23 Dec 2026 14:06:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6pnLLrI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0836F1F000DB;
+	Wed, 23 Dec 2026 14:06:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798034776;
-	bh=v2TPAlu14mtIU2hFGxojzx4GpoHItDGKEFrHSgTIcAw=;
+	s=k20260515; t=1798034777;
+	bh=xdYyyfOW7vHYyQFHErmlNShbhlkuhYwQNQ/SK9xsq48=;
 	h=Date:From:To:Cc:Subject:References;
-	b=inCOIlXf7KIGOa5FDWYKrZT3Fa8LaTAJEtUuCxEh3wt+foKr9omHVa9MInSvwtgf7
-	 uR1tuXxgvQo883JLtjbgvJXyJcthHV0ZJ1b+SfW/WgpJxnahz83rOlraHgCxp3Vmiy
-	 1uTxTROcuw2l/iATh45ZNNjiwlk4L7UHSwoh5LIvziguodVGn/PV3EmUW117WJCW+0
-	 JuBhRAa4TXEgTFLIgjw3iVC7WO1wLSq/dTj0Z6x6GDWASX70Eznfto5OsJ/9HKNe+2
-	 B43ZNMlmuP7D2sfl1RyZ6EQniDppcUiYWPAw7h2L6nGzY6oeOyqjJQpbkVKiZF7Xef
-	 h7YDTJ4tYdTKQ==
+	b=L6pnLLrI8KMtOlRFhdjpv/gCJdsZby7Qvzj0/fNGHqhER5I9Gc1SJCV+Z4/Tq4OGU
+	 bXk7hfUQfwh2deu1O1Sq3BCD8KqabXTBTMW1qddLerA8nO22D62qWC3ZA8Kre5vICW
+	 q4y16IYJVvoqYgq7eD3qxLSUIz4zc5TobCCj1Bt2ZEpYOGocOiwJhkW7G3EWSw/ecR
+	 tL9D8v8qCgazz+UfKhS5rQAoJuAtL7guFxMVoxRx5ClNP7HpQsvutCh9h0E/oH22F0
+	 1P/g6DXtCF6A1g/rEbg0mJ1OkPaxEQwIlLTG8bY/GmBYkuz3jSq0ourMDXmDJ1cbc3
+	 ztUH3mu52t58A==
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xgMyt-00000008hIE-3rcK;
-	Wed, 23 Dec 2026 09:06:15 -0500
-Message-ID: <20261223140615.724995034@kernel.org>
+	id 1xgMyu-00000008hJM-1Mh3;
+	Wed, 23 Dec 2026 09:06:16 -0500
+Message-ID: <20261223140616.150550795@kernel.org>
 User-Agent: quilt/0.69
-Date: Wed, 23 Dec 2026 09:02:04 -0500
+Date: Wed, 23 Dec 2026 09:02:06 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: "John Warthog9 Hawley" <warthog9@kernel.org>,
  stable@vger.kernel.org,
- "=?UTF-8?q?Ricardo=20B.=20Marli=C3=A8re=20(SUSE)?=" <ricardo@marliere.net>,
  Steven Rostedt <skippy-the-bot@goodmis.org>
-Subject: [PATCH v2 5/8] [PATCH 5/8] ktest: Do not replace the .config of an unconfigured
- build directory
+Subject: [PATCH v2 7/8] [PATCH 7/8] ktest: Fix the name of the function that resends an email
+ without the log
 References: <20261223140159.377654387@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -68,52 +67,34 @@ Content-Type: text/plain; charset=UTF-8
 
 From: Steven Rostedt [BOT] <skippy-the-bot@goodmis.org>
 
-get_version() runs "make allnoconfig" when "make kernelrelease" prints
-nothing, which it does whenever the build directory has not been
-configured yet (no include/config/auto.conf), not only when it is empty.
-Options are evaluated at the start of each test, before the build, so a
-${KERNEL_VERSION} in any option gets there with a .config that has not
-been through olddefconfig yet, and allnoconfig replaces it. With
-BUILD_TYPE = oldconfig, that .config was the one to build: the test
-builds an allnoconfig kernel instead, and reports success.
+When sending an email with the test's log fails, do_send_mail() tries
+again without the log by calling do_send_email(), which does not exist.
+Perl dies with "Undefined subroutine &main::do_send_email", so no email
+is sent at all, and as this is on the way out of dodie(), POST_TEST and
+POST_KTEST do not run either.
 
-A defconfig .config left in OUTPUT_DIR for BUILD_TYPE = oldconfig, with
-TEST_NAME = gv-${KERNEL_VERSION}, came out of the build without
-CONFIG_NET.
-
-Run olddefconfig on the .config that is there, as the build does first
-anyway, and only make an allnoconfig one when there is none. Check for
-it with $outputdir: $output_config is set only after the options are
-evaluated.
+Call do_send_mail().
 
 Cc: stable@vger.kernel.org
-Fixes: a4e17a8f239a ("ktest.pl: Check kernelrelease return in get_version")
+Fixes: 8cd6bc0359de ("ktest.pl: If size of log is too big to email, email error message")
 Assisted-by: Claude:claude-opus-5-5
-Reviewed-by: Ricardo B. Marlière (SUSE) <ricardo@marliere.net>
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- tools/testing/ktest/ktest.pl | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ tools/testing/ktest/ktest.pl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/tools/testing/ktest/ktest.pl b/tools/testing/ktest/ktest.pl
-index 2e60098..619aea2 100755
+index 048891b..9b5eb24 100755
 --- a/tools/testing/ktest/ktest.pl
 +++ b/tools/testing/ktest/ktest.pl
-@@ -2532,7 +2532,14 @@ sub get_version {
-     doprint "$make kernelrelease ... ";
-     $version = `$make -s kernelrelease | tail -1`;
-     if (!length($version)) {
--	run_command "$make allnoconfig" or return 0;
-+	# The build directory is not configured yet. Configure the .config
-+	# that is there (replacing it would build a different kernel than
-+	# the one asked for), and only make one if there is none.
-+	if (-f "$outputdir/.config") {
-+	    run_command "$make olddefconfig" or return 0;
-+	} else {
-+	    run_command "$make allnoconfig" or return 0;
-+	}
- 	doprint "$make kernelrelease ... ";
- 	$version = `$make -s kernelrelease | tail -1`;
+@@ -4423,7 +4423,7 @@ sub do_send_mail {
+     if (!$ret && defined($file)) {
+ 	# try again without the file
+ 	$message .= "\n\n*** FAILED TO SEND LOG ***\n\n";
+-	do_send_email($subject, $message);
++	do_send_mail($subject, $message);
      }
+ }
+ 
 -- 
 2.56.0
