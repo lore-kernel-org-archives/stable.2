@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798028086;
-	b=mZPVr1KZyVKXSZJiHyExEuUhUQ9UQJytUkT4TicW7uNFfMX4oksegfhJht+/CFOOiK3a
-	 djeE1xp5gomgYa6nrFbwgjmvEkIDV8DaQoQZcEzHZ2Bu8K/Orv89Jw4C+Gf7PYwWv0T2S
-	 od12fzB+bBFn45chgiOQ4lqKMQb+NdlIY4zn52iDbW15iBMMsT0HSZjQTBNodOXsLBFJV
-	 /8DmTewqRArRmkHwMSeeuB+IypTT99phuVRjSJ5dPKTt3/siLBJxBAVHMEzbf5k4aHMRf
-	 n73Xv5PsLku7dD7BFXc60hpSmS5CWFJNjhdGFpjhhLN32jdX2bZtnHqL4Cwt94zhiJw==
+	t=1798028089;
+	b=mmv/n/20x2BZgj+y3Hy7rW3M50uCTXy+0wPJRNnkYyWiWxvJrszlsLxYSAcaeAfi8X9p
+	 bfQFuXK/OpkMrMzTgBFQQtalXN4PheAkX9uvI/1AiBuZFnazZb/BXOzKqfOkjKlRyHQYY
+	 rCc33WQ0C+yRSTmVpw0folq4UIOUddcoF8gK4p7s7sBFPeSxNHF5OPzpLGuN3NXEBWcTS
+	 2RGN5ej17x/s30yqGAignDKUQ/Vi2jHSkc2Q3XKnUR/QXX0X/vRUG+wmy6RWDLE5Kpykw
+	 W8Gm4K0rWxx0CGYj18qvO9mcIJE+apVM88ynJE8x68ZLQWlfkUTlRXXynQ4MGK/kW+A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028089;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0bmt2W7k8XivE4TL9uFl3sho+Q05z54hj7alF+IT7+Q=;
-	b=tejd0B//nKYJ4f7HPCeNKglHUAy5EUlIVqa7RU02EeDVATSE+kYek4z8AQZ1RrMVIfqs
-	 vgg/MeUNB0zExaD+dyztSX3uegHHzoyuFB51VdJUb46rXwG/P23I6oLd/MSxL4YCjZ9jZ
-	 Jp1dNhTUN9H6dyfuVS0sPmukcXnLq5gHOcaHm4ta59z2t2Tgnh3eN3DcrsfGK38/HY6O8
-	 Up77X6dmNSr1oEx8b1XLMmzP/G857Paq2aZ27ZyE8GJ6En4ACRoNe12my1orQtZZYjZvM
-	 Qccu98Jg5uVsitQIQ45xgPBTh/pj8idvmqjA6hv7A63DN7y8eNxHA8YpCBKaY7nCzBg==
+	bh=DtfsnfImAx/YMt5iso+4S1JAlfSsRd/N7tdNZQPHbU8=;
+	b=FQDNru055t5il9RWg/QGNlDeGYspvLahjPkTz/SYvac4vhLXj4rsP9LCipWmmJwMfhyN
+	 SMcJ5KZy6S7UT8DKlXhf3hyBc441EMpusaLLQ5F77kbABjb+cBOcVljEdc6BVZqGYoDAu
+	 EyPFGWZIkZYWrif3xm8p/QtF8sYROi7LbIh61q2q3XTMuDXhfn6+rbRHrjbw/R5D3RllD
+	 dR0TuKkQ7pS/LBMztu8yqpzHV09BgAp597mMUJQiUZPyfy3SKdGNG4fXixonS1M+XZFEj
+	 rw/yDv1UR4MxZHZ1RAlLJrbPhvZ05Ukf/l2ho+5J63JgZwpPC2APkYH8EYGu1ENDkxQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OxgyQB2m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxSB1mkS;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5304A606A31A;
-	Wed, 23 Dec 2026 12:14:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46D95606A333;
+	Wed, 23 Dec 2026 12:14:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OxgyQB2m
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxSB1mkS
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798028086;
-	b=mp3C4fC8fA7zqFAt8gOyQADIJ23ObhftyJXr1bNIPtgCwQU6OxPQ7ycFORg11Bwe5jW/
-	 y/nILc7FbisNNvCweRZ2sshQaW5g6YS0C9OnTzszpf5v0U+3N06TE9BB5pgjbUU3GfB9p
-	 5M3B7+GFPEz5lzaZ57Q6exajAr804Zr+DeffiemxFxXMibq1Eap3yKMyr2GF8SUbJ2Czn
-	 rCmwPJNr4Mw9aTsCitRQBbWWpnHE07yj0ucJbeLgRIOddUxum3QuJyunDdjobSC1KVyiP
-	 zVZFNcPUR/nlepYoGzHYgg1/Ac7esl6cfvFrjynigVViLubVYbc8bagZcZxKIdYuArA==
+	t=1798028088;
+	b=hzQEVUHiEYfW+RXgsyumIotx6dpCRIZ3uQm6EYlPDiHdbcSWUbOw79v++wBOVdXRp1u7
+	 rqI5aWeEfJdUb7E5Y9ZTcd9i4m6gBN1/4a2DqJzCXswmpVb+itP6enkIYWtRszfPmsqfp
+	 Se9apU+F90+RpFUOHdO5UegibvC95UhbIuvW9zzwUXnrimLmB4gN/jLb+a1ixHrRdt4Ql
+	 0o0SpwgK/iNs8svTw33F2r5bi0LdkvM1zZxQPf6nUCgUfKLZjuRDxKhaMGzyIn4MTIJ2V
+	 UK/mA01g5Yb1+BGFt8es5Ej1RgAq9m8gtqBejcF2SPih0af8Fsfm4OAadyjqsJ/9Y3A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798028086;
+	c=relaxed/relaxed; t=1798028088;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0bmt2W7k8XivE4TL9uFl3sho+Q05z54hj7alF+IT7+Q=;
-	b=UQZNU7MLRECPu0h8oRa4Qd2ppaA8jIASuX0TRfdELn60dsMhXGRWDp3M1hucrudEXt/c
-	 aiKxbzx4RlXbhos1ItVD4k3dhsgjBp1zhbnVJSg5D/EHm8FQpI6reMFLmNsKmU2N9i896
-	 x0atiG73rO0DJyUaBiM8VYWy5trpcVGyUfwL4TB9ahTu+2puBKJ6CpAomySUDLWaWxfjc
-	 0uiCJ9f61LRgsvtWbl4y+nRKtC/J+xfrMJEt6RxEtJYDfqP3g/wq8t//XF2PNLUrNbh/R
-	 /xRBMtsYobiXmUz+06L7hmD+RGk2rgORwSvH68kZdkhkvrJLtymvBglqo9d75ACuPIA==
+	bh=DtfsnfImAx/YMt5iso+4S1JAlfSsRd/N7tdNZQPHbU8=;
+	b=KHaECXBQ3G1eD6QQxoxVqvuwNFzRpgYFn4NXT/yT7ZOwNRWvdER1kSL1uoZmsKfcrGuL
+	 i7bQapu0vkU1NmFd6dRw0VkuVI8zA+3GJ+i5bD6V6yGV1YgJu9YgA0l3cVYe43uDP2SN9
+	 oS3iMTXVwD3NPKxn/uKGBqXqg/T59Of8LkktK1w1x6PGp1A597gS1+dB7YHeESckPzTQE
+	 2dcxpfeZdrt3c+64KpfTn6daits/FQYwRNJHRz+YHg/vQWUeVSFtFDi4h8xXn6NDDACo1
+	 aqF3VwfnmKf7yCPYo9oshJDYE+qiCbYYImFeNR3DXCZDXmWNSYyKyGZb2AHWkkv20Hw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 714AC1F000D9;
-	Wed, 23 Dec 2026 12:14:45 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 645BA1F000D9;
+	Wed, 23 Dec 2026 12:14:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798028085;
-	bh=0bmt2W7k8XivE4TL9uFl3sho+Q05z54hj7alF+IT7+Q=;
+	s=k20260515; t=1798028088;
+	bh=DtfsnfImAx/YMt5iso+4S1JAlfSsRd/N7tdNZQPHbU8=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=OxgyQB2m46Z5PMKG/KqROLYNdyHkB7+QulWHQlc33cSSnlgf/TZtR8ApQKjvIKOUj
-	 cbLDO3acDpHaYuPYYosulBcBSgWDoVopDdqUulJL8KSCHN5imfNXJkKUdEz0UkTUVe
-	 7Z2/BIvzKRF4Xq3Ozm4kXG1AQnAZ0tRu4SJrZ4CBdwbXPBUhF5z9AbKCdEE8BH1nf6
-	 1eZ2wl1Ip6a1LvCM9YLaNgo4BIvYhLyELBDMNMtlBzEI4iX7eqwOWXluxFJ9ge1omP
-	 AY2avgOUhLzU4iU7TUwaRj5HwSBURCKofyA4kBmBEl54DS8UtDhdUSy5K346IHdTGA
-	 LMlHrCzQrAyrQ==
+	b=RxSB1mkStrGVC8/Mx16klyBq0HFMxA5xGvR5N/+O9wZAkpGLFq2Lma3r1NAD+pCsE
+	 GebLV5PpEfZ8FawaIjkjWGpGOc4hUeMW7IUBtJaRVYiEvkH69B6B+zev58I+/am9dY
+	 qtCHGhtAJgRf/HMPnCnMF3MzNKKvetz76FElU70+1zsgzsiDEB3Bgi3etCGp0IHN6H
+	 tpPEkhBTYm3HDAunoS2tOp3tVzknKsgURHHEw/8teAkUa3y4XVM9wEJozDoE0kdLEb
+	 hiXqMsc9x869OFxLjtNdunZ8vhcbiVSDmv5TPghx+zI2tWfxTZ7NgOlzHLJy1bhw/A
+	 WMFfZa1YrhoOA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C250656F93;
-	Wed, 23 Dec 2026 12:14:44 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E5FCD56F93;
+	Wed, 23 Dec 2026 12:14:47 +0000 (UTC)
 From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Wed, 23 Dec 2026 12:14:44 +0000
-Subject: [PATCH] csky: abiv1: do not make the alignment sysctls
- world-writable
+Date: Wed, 23 Dec 2026 12:14:47 +0000
+Subject: [PATCH] fbdev: udlfb: make the edid attribute writable only by
+ root
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,20 +84,21 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-csky-alignment-sysctl-perm-v1-1-c17b39526fdc@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQ6CMAwA0F8hPduEbckS+RXjYdQOizDJOo2E8
- O9OPL7L20A5Cyt0zQaZ36LyTBXm1ADdQxoY5VYNtrXeWOuQ9LFimGRIM6eCuiqVCRfOMzofoyf
- TOhPOUIMlc5TPkV+uf+urH5nKb4R9/wJv5xBdfgAAAA==
-X-Change-ID: 20261223-csky-alignment-sysctl-perm-36ff6c1031a9
-To: Guo Ren <guoren@kernel.org>, Arnd Bergmann <arnd@arndb.de>
-Cc: linux-csky@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
+Message-Id: <20261223-udlfb-edid-perm-v1-1-5b0d277e11c1@jamessawyer.co.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqEMAxA4atI1gY0ZbR4FXFhbaoR/2hVBsS7T
+ 0eX3+K9CwJ74QBVcoHnU4KsS0SeJtAN7dIzio0GyqjIiRQednIG2YrFjf2MpXZKlR/SpA3EavP
+ s5Psc6+Z1OMzI3f7fwH3/AFR/BP5zAAAA
+X-Change-ID: 20261223-udlfb-edid-perm-78f33752828b
+To: Bernie Thompson <bernie@plugable.com>, Helge Deller <deller@gmx.de>
+Cc: linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ James Sawyer <james@jamessawyer.co.uk>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798028084; l=2195;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798028087; l=1779;
  i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=PqG0RGQspsdyba0Ci8bAiLeH4g2kkxPPu9aK6b1SaQ8=;
- b=1jRhzIKdMd01uWHy10E+TzC8lHmi35qeApRKTYd2TlvpqQKm9drDlA90n424IN0lXpapDYWkZ
- njDFzY5whW5CNPrZC3FAOtCnGEXLAJDP58JCMkXOHIJPWjgl2obm54o
+ bh=Q1KCkNWLqnFzXdbPtUXLooHRB4v/QrnYxl7Mj8QfxJU=;
+ b=0jBf25GPVR1CRLkJgPMPVTERcciNp1YPYEJqgLxtdxB958rhXWTta9G2HWri4ty9FVmwkV99/
+ sCZ8bmWiD2JC65hQBJsPxnbPPTSRDkUnSyEG3YZ9WuciAoe0rvsnLwb
 X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
  pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
 X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
@@ -108,71 +109,47 @@ Content-Transfer-Encoding: 7bit
 
 From: James Sawyer <james@jamessawyer.co.uk>
 
-The four sysctls under /proc/sys/csky/csky_alignment are mode 0666, so
-any local user can change system-wide policy:
+The edid sysfs attribute of a DisplayLink framebuffer is mode 0666.
+Writing 128 bytes to it makes edid_store() call dlfb_setup_modes(),
+which throws away the mode list, re-reads the EDID from the display
+over USB and rebuilds the list. If the display does not return a usable
+EDID, the written one is parsed instead and, once accepted, the display
+is reprogrammed with dlfb_ops_set_par(). The write is refused only
+while the framebuffer is open.
 
- - kernel_enable=0 stops the kernel fixing up its own unaligned
-   accesses; csky_alignment() then prints an alert and kills the
-   current task with make_task_dead(SIGKILL) unless an exception table
-   entry covers the access.
- - user_enable=0 makes every process on the system get SIGBUS on an
-   unaligned access instead of having it emulated.
- - kernel_count and user_count can be reset or set to any value.
+So any local user can make the driver rebuild its mode list at will
+and, when the display has no readable EDID, pick the video mode and
+feed the EDID parser data of their choosing. Supplying a backup EDID
+is an administrator's job: make the attribute 0644, like metrics_reset
+beside it, which is already S_IWUSR.
 
-Make them 0644 so only root can change them.
-
-Fixes: 081860b970ad ("csky: Exception handling and mm-fault")
-Fixes: c7e6f0e99227 ("csky: Support kernel non-aligned access")
+Fixes: 8ef8cc4fca4a ("staging: udlfb: support for writing backup EDID to sysfs file")
 Cc: stable@vger.kernel.org
 Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 ---
 Found while auditing other-writable kernel interfaces with LLM
 assistance; verified by reading the source.
 ---
- arch/csky/abiv1/alignment.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/video/fbdev/udlfb.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/csky/abiv1/alignment.c b/arch/csky/abiv1/alignment.c
-index aee904833dec..d84e10f7b9d1 100644
---- a/arch/csky/abiv1/alignment.c
-+++ b/arch/csky/abiv1/alignment.c
-@@ -305,28 +305,28 @@ static const struct ctl_table alignment_tbl[] = {
- 		.procname = "kernel_enable",
- 		.data = &align_kern_enable,
- 		.maxlen = sizeof(align_kern_enable),
--		.mode = 0666,
-+		.mode = 0644,
- 		.proc_handler = &proc_dointvec
- 	},
- 	{
- 		.procname = "user_enable",
- 		.data = &align_usr_enable,
- 		.maxlen = sizeof(align_usr_enable),
--		.mode = 0666,
-+		.mode = 0644,
- 		.proc_handler = &proc_dointvec
- 	},
- 	{
- 		.procname = "kernel_count",
- 		.data = &align_kern_count,
- 		.maxlen = sizeof(align_kern_count),
--		.mode = 0666,
-+		.mode = 0644,
- 		.proc_handler = &proc_dointvec
- 	},
- 	{
- 		.procname = "user_count",
- 		.data = &align_usr_count,
- 		.maxlen = sizeof(align_usr_count),
--		.mode = 0666,
-+		.mode = 0644,
- 		.proc_handler = &proc_dointvec
- 	},
- };
+diff --git a/drivers/video/fbdev/udlfb.c b/drivers/video/fbdev/udlfb.c
+index 8b7b4bdac4fb..685c82de4895 100644
+--- a/drivers/video/fbdev/udlfb.c
++++ b/drivers/video/fbdev/udlfb.c
+@@ -1520,7 +1520,7 @@ static ssize_t metrics_reset_store(struct device *fbdev,
+ 
+ static const struct bin_attribute edid_attr = {
+ 	.attr.name = "edid",
+-	.attr.mode = 0666,
++	.attr.mode = 0644,
+ 	.size = EDID_LENGTH,
+ 	.read = edid_show,
+ 	.write = edid_store
 
 ---
 base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261223-csky-alignment-sysctl-perm-36ff6c1031a9
+change-id: 20261223-udlfb-edid-perm-78f33752828b
 
 Best regards,
 --  
