@@ -1,57 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.180.142.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029380;
-	b=aGAMfLydGM4niLfeSHy8weVaYw/9dTA/YmUpRjtFr5/ar8ECRQgQ5JTGu2sk3E7tVCvF
-	 sPdCI+GtWb88SWlyHH5d5Y7UhiSW16QtOSFP08fJ8xr8HVCCR8W2qRQWXf2lVpaluo8nI
-	 Bu20OlwJSReSkTDcmRKCFGcSoa500rmwS8Et2NKg/waZ7t1V23CwerjXB+9OVpyCw78J1
-	 XN/OSCdgPlPd8E6mLfqRaepHLQicErP1KZel6S+Gm3K+lWJvDl9Tdwd7MJ2iX1e/etlB+
-	 2HOaDrvmfHltkz6aNPbe4wh4614ohWAEBYegFsX+a1MbfYG6vPqVtTEkPIc6ckLsnJQ==
+	t=1798029406;
+	b=k3W+oPRjHcajrFS3+kuEJ7J+sE9ZVQRXLMVxxjIRQHGfZFV9IhjcELyaaHg0y+/URQHC
+	 3WF0xsc6BSVtrrPJzXBIQP9WmTucmZGGmVFD0GXWi8jLtcChy9hE49JmJ6QfR3w73HuLJ
+	 sAzzqq9vcRaDpbda57epGJsY9zrNNcNPv4iV8w7eNEDq3RE99+eF+7UpZNdiz/VXZW1DS
+	 NjOoJ3bs32PwRX73q50iNXP8LJ/EW/yzYQiF9eVb3uXjULG6CiMYobSb+fr4tNux0fHgH
+	 n+QDFMJh9h18Icb5fCyb4nmwgqRLtGL+VNk9ZxIt9RjlnMa59nIOAC3J398/1YcXCGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029380;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=4cT4IFzjlwa5wsGgjz1WiqPHMSwMoc/MwldF8TeeN4c=;
-	b=hvVYyV4pn5Pj9jIvJm8AW7JKVcu6uxJtgnAf+mUssfPb/2mbolkKtMrUsTBsilAN13Sh
-	 o7POEyxyhPYp/onpisrMoCG1GAeAu3sg63YssROo4qFz2vJCWRXFkxra9KRyQZT0vuML3
-	 QGvQKNE6ISiethD4yoVu50LMpfW2tDIc7wLLnrVXpDCASK0yCBgEDdVzSJbkoIYgNVBaE
-	 xWALehs0cMYpFJ2Gpgjw/ZrwSpwyHK6o5ZHlljJ1GQurOndOOiPDMM8d50N+abQoHEdrG
-	 UQfzgR8lBqdnSY5d9UsUKlvDgf7ECLYtLnrmYqp2H/kjERB1/+VNzXyJ+rukG7BwosQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029406;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:Thread-Index:Content-Language;
+	bh=bkz7hwHfYcERDldNWMkVFIk2Imtwc8zIQ/2H0MxDf1E=;
+	b=RygFSSG8RFnLPMSkDx06fiTy/BTcWTjqW99U/IXw5mOseMmXqsqgnE55e7FNN4ycvCaO
+	 d0OTu/DR9oWil3A//YO3WEpYFqfGeUVqGaI5FIgGM6vGe8dPqN9vY+Kw9MbUWicTIAYMb
+	 hugw/CaoBzjnfPnYDC+JhdDPgYZTdf/LikPdw04HNvF9pk5ZNVjVKDAM2Ye7yU/M5T8gX
+	 h07XRRv+0W1ily6THC5HDoR04FNKc/zzf1o+H0h/5YFYiWYKFjJtreDhhw80c2nDT3qfJ
+	 pi1xsaEoQsS2UHoGYEQ+Jb5EMdSIAeVOD16Y8P3gs+3I4yrosK77iTnhwjot4eW2BRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQAYhLkz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=onet.pl;
+	spf=pass smtp.mailfrom=onet.pl;
+	dkim=pass header.d=onet.pl header.i=@onet.pl header.a=rsa-sha256 header.s=2011 header.b=pepxNjg5;
+	arc=none smtp.remote-ip=213.180.142.42
+Received: from smtpa42.poczta.onet.pl (smtpa42.poczta.onet.pl [213.180.142.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C6C606A31A;
-	Wed, 23 Dec 2026 12:36:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E45E606A31A;
+	Wed, 23 Dec 2026 12:36:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E45E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=onet.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=onet.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQAYhLkz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F77E1F000D9;
-	Wed, 23 Dec 2026 12:36:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798029380;
-	bh=4cT4IFzjlwa5wsGgjz1WiqPHMSwMoc/MwldF8TeeN4c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WQAYhLkzIteENVQDWOVPjXJUJaVK5d5QTlPqiRkc7jen5IcJI8cA8aNyg5oWG8ODv
-	 Jo+fxOdUHupRyWjgMg9f4qJZfhITnE/ofzeZ0OSs28APLEp9dcjIaVk+dINnrqG7HF
-	 0pCXuHtlicNK1mQetBNsTJI4swq4LmP1Eztp61rFBGl6/uyeu2e5/Vn2YLCIv7xC1W
-	 fc7xtllifHXKuMc2+RaRssL5guPE/bl9wO8DQeZTfIjrF2C67loz7QrfsLpNPG3j9D
-	 zT6rXB2jrFYueW8qYGSNdWfKDDoSoqHNrDYvMp6poz7ffd8n3oipFO0OuEAB3VVJ29
-	 qPn+pmHg2O6hw==
-Date: Wed, 23 Dec 2026 18:06:10 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Yufeng Gao <yufeng.gao@canonical.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Horatiu Vultur <horatiu.vultur@microchip.com>, 
-	Steen Hegelund <Steen.Hegelund@microchip.com>, Daniel Machon <daniel.machon@microchip.com>, 
-	UNGLinuxDriver@microchip.com, linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] phy: microchip: build both SerDes drivers when they
- share a config value
-Message-ID: <ayu_uZaYCzemlR5z@debian>
-References: <20261126140521.237240-1-yufeng.gao@canonical.com>
+	dkim=pass (1024-bit key, unprotected) header.d=onet.pl header.i=@onet.pl header.a=rsa-sha256 header.s=2011 header.b=pepxNjg5
+Received: from DESKTOP (83.29.53.156.ipv4.supernova.orange.pl [83.29.53.156])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	(Authenticated sender: lukasz.michalski@onet.pl)
+	by smtp.poczta.onet.pl (Onet) with ESMTPSA id 4jvWhB05WPzkQw;
+	Wed, 23 Dec 2026 13:36:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=onet.pl; s=2011;
+	t=1798029393; x=1798374993;
+	bh=bkz7hwHfYcERDldNWMkVFIk2Imtwc8zIQ/2H0MxDf1E=;
+	h=From:To:Cc:Subject:Date:From:To:Cc:Subject:Reply-To:Date;
+	b=pepxNjg5dlVwFO1YvtOzx/ElXfHb56T2US6uvb4Z6UFpuBuTMQXd0Ysy+HtawWz37
+	 lk6aNdiFbe7zHI//HBuFR9k7dLTs6KThMoATuFFD5xhkxBO1F8pKmHroPSnoi1i4PD
+	 S3mMh5kk6UWv8sV/szJaXWzJVksLMz+PylZ43hWY=
+From: =?iso-8859-2?Q?=A3ukasz_Michalski?= <lukasz.michalski@onet.pl>
+To: "'Qiang Yu'" <yuq825@gmail.com>
+Cc: "'Maarten Lankhorst'" <maarten.lankhorst@linux.intel.com>,
+	"'Maxime Ripard'" <mripard@kernel.org>,
+	"'Thomas Zimmermann'" <tzimmermann@suse.de>,
+	"'David Airlie'" <airlied@gmail.com>,
+	"'Simona Vetter'" <simona@ffwll.ch>,
+	<dri-devel@lists.freedesktop.org>,
+	<lima@lists.freedesktop.org>,
+	<linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+Subject: [PATCH] drm/lima: tear down the PP entity before the GP entity
+Date: Wed, 23 Dec 2026 13:36:24 +0100
+Message-ID: <000401dd92da$3dae1e90$b90a5bb0$@onet.pl>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,33 +69,79 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261126140521.237240-1-yufeng.gao@canonical.com>
+Content-Type: text/plain;
+	charset="iso-8859-2"
+Content-Transfer-Encoding: 7bit
+X-Mailer: Microsoft Outlook 16.0
+Thread-Index: Ad2S2fXJIi4DnrXkR8qc7uIukuAGUw==
+Content-Language: pl
 
-On Fri, Nov 27, 2026 at 12:05:21AM +1000, Yufeng Gao wrote:
-> The Makefile adds the two drivers with ":=" instead of "+=":
-> 
->   obj-$(CONFIG_PHY_SPARX5_SERDES) := sparx5_serdes.o
->   obj-$(CONFIG_PHY_LAN966X_SERDES) := lan966x_serdes.o
-> 
-> When PHY_SPARX5_SERDES and PHY_LAN966X_SERDES are both 'y' or 'm',
-> both lines assign the same variable and the second replaces the first:
-> 
->   obj-y := sparx5_serdes.o
->   obj-y := lan966x_serdes.o
-> 
-> In this case, sparx5_serdes is silently not built despite enabled. To
-> fix this, use "+=" (for both drivers).
-> 
-> Fixes: 305524902a00 ("phy: Add lan966x ethernet serdes PHY driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yufeng Gao <yufeng.gao@canonical.com>
+From: Lukasz Michalski <lukasz.michalski@onet.pl>
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+When a client goes away with work still queued, its contexts are
+released with the GP entity first and the PP entity second.
 
-- Mani
+When the process is exiting, drm_sched_entity_destroy() gives the GP
+entity up to one second to drain and then kills it. That signals the
+finished fences of all GP jobs that are still queued, with an error but
+without running them. The PP entity is still alive at this point, so
+the PP jobs that depend on those fences become ready and get scheduled.
+They read tile lists that were never written, and each of them ends in
+an MMU page fault:
 
+  lima f9200000.gpu: ppmmu0 page fault at 0x302b800 from bus id 0 of type read
+  lima f9200000.gpu: ppmmu1 page fault at 0x302b800 from bus id 0 of type read
+  lima f9200000.gpu: pp0 task error 0 int_state=0 status=1
+
+It takes a second client that keeps the GPU busy, otherwise the queue
+usually drains in time. It first showed up on Android, when a client was
+killed while the launcher was drawing.
+
+Release the entities in the opposite order. The PP jobs are then
+cancelled while their GP jobs are still pending, and nothing is left
+that depends on a GP job when the GP entity is killed.
+
+With five clients killed while another one was rendering, the
+gpu_scheduler trace events show 50 PP jobs that ran although their GP
+job never did, matching the 50 page faults in the log. With this change
+both numbers are zero.
+
+The bug was found, analysed and fixed with the help of an AI assistant,
+which also wrote the reproducer and this changelog.
+
+Fixes: a1d2a6339961 ("drm/lima: driver for ARM Mali4xx GPUs")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Lukasz Michalski <lukasz.michalski@onet.pl>
+---
+Tested on real hardware (Mali-450 MP2) on v6.18.39. Not tested
+on mainline, where the code involved is the same. The reproducer needs
+nothing but EGL and GLES2, I can send it if it is useful.
+
+ drivers/gpu/drm/lima/lima_ctx.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/lima/lima_ctx.c b/drivers/gpu/drm/lima/lima_ctx.c
+index 68ede7a..ac4bc86 100644
+--- a/drivers/gpu/drm/lima/lima_ctx.c
++++ b/drivers/gpu/drm/lima/lima_ctx.c
+@@ -45,7 +45,12 @@ static void lima_ctx_do_release(struct kref *ref)
+ 	struct lima_ctx *ctx = container_of(ref, struct lima_ctx, refcnt);
+ 	int i;
+ 
+-	for (i = 0; i < lima_pipe_num; i++)
++	/*
++	 * Tear down PP before GP: killing the GP entity signals the fences
++	 * of jobs that never ran, and a PP job waiting for one of them would
++	 * then run without its tile lists.
++	 */
++	for (i = lima_pipe_num - 1; i >= 0; i--)
+ 		lima_sched_context_fini(ctx->dev->pipe + i, ctx->context + i);
+ 	kfree(ctx);
+ }
+
+base-commit: e51ed5144bffe60cda785c4f4cf1538450211eda
 -- 
-மணிவண்ணன் சதாசிவம்
+2.53.0
+
+
