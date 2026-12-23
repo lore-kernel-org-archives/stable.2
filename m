@@ -1,60 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798044152;
-	b=KhJTOpqGxNAjFdnrotFOspm+WRCbdm5cdP+jtSAtVE8JY24+mt5ueDgfgdnGM3I6uKEB
-	 Aiv/WRSn2Bw0BopPAAR2w84q3jVjEbl9uIwxtB6NxYHwtb/YBIa/ajvrG/lZfQklyZMUI
-	 xuZVJVtV8d7GrxkuXe/zGE1t09szFTlel9Se2YLOYvqspGrl3oG+wvXq+2Gqjvk81Q19C
-	 +0Z5CeuMsnu8CJQku547eMU9mDXAqjlB1xrub/mAbQQEPJK9ns8ZO+sR6hDQmepT4vuaO
-	 CS4RrWPBImvM+dimtwE9ZUi7qEdZPUja3++i+8PIgL1DSEsRugqMz9Uxs5rsIodbqAg==
+	t=1798044499;
+	b=41pXvhJnYaVaDkVqYKLgnnXjr9s+n3OtzlvhLLxdykGHFxXQ1j8WEsz0xGAmb9rJw4xN
+	 BSNEsrB/qh8VC0aur0l9/c4wBLCXp/JwvkSFo/kJpmsK88xaEZcjTGu+aGK9osf8eQFsi
+	 XpOZGtjUoZqVSwXN52PLsE9anubZabf0tviCshUyYnEDxXOjow98pGpBp+Gs0GOXzEd3V
+	 PF8wdewQFWja9hLCj3rTMNsIP2qMsFz510Iey9V+ZBCqM4TShB8jMHKDBV1ljcoHRnofP
+	 mq0LZoZV0Y0Miqe7p7/+BrSpbyMk6hJsUvVyCXfuxUMzogHxSja7TCo0Nxj1uH9ielw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798044152;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=M/5LUS63JZCBqBICN+LOh/xYTLz/6LdFYrwhRqhMkv4=;
-	b=ZvlJtsvss8NDG46bdXp2vT8ENzXkgB13S4n3hbnXTl+uiVOMNZTpRnwhG1SBG8eHO/ww
-	 Cu6OWy2NZXKzuorJcPVYPXx5iAg1npsZ2X3A7Ao7n1Opx5deDXTZd3Eoh5qRoqkSTYnFn
-	 VzNohpeUzpq4gYN6C2ljfcySfdwDttTazBkI5oFsCoAQEG8beGu3lyz6FaZ2Ws0x2cw0E
-	 z+4qJOX7I4RJruY9ctYcdVTgMVjPjwGjayx74mGlZVpL6iooKkEnh4dJmwHWq/FIi4aqN
-	 d0cmOe0PRs0sI3d4aRxurM8w4lnx7Uln2EQ40jcNc8TBMZQKKByiBTGDtfwfPaG0cFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798044499;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+S/sIUYxxde4OmXxynBaHvZzAUNDMsxUR/7w5Z0w7gk=;
+	b=eV7RxmIONXSTvp2IGBIg0PBCwxS3aXqG07NYzJGMtejlrqqFLfuJpuN+4NMmUFYv8JKy
+	 DWIci9Pt6ZZ6wpEXWSvWuHMnsYTmT4WMPft/HnzdXa378qtYVXXrFurBX+MK/2YsXZ2fi
+	 i++OqoqVZgFyRt4z2aIDOWEJb0TETquRev6KSynJD1C+Yb82PCZrdGIf9UzUcglpJX+5a
+	 J3PcIQ3ekG8SsfDz7Zrk5cU8uY7GJSZ/TGD2hb3b6842yzBsdJMOzGAImm06igMMJIUi4
+	 eqkr0SMDGteNK00h9ulBIxAMO1yOjcmyo1tZKXFsE9nB9sjo/puxHFZ8k7aXOyxtFpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTDmm1Zr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=v9BuLgsT;
+	arc=none smtp.remote-ip=203.205.221.202
+Received: from out203-205-221-202.mail.qq.com (out203-205-221-202.mail.qq.com [203.205.221.202])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED0E606A31A;
-	Wed, 23 Dec 2026 16:42:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DBD8606A333;
+	Wed, 23 Dec 2026 16:48:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DBD8606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTDmm1Zr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F2EB1F000D9;
-	Wed, 23 Dec 2026 16:42:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798044152;
-	bh=M/5LUS63JZCBqBICN+LOh/xYTLz/6LdFYrwhRqhMkv4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XTDmm1ZrIscPnbO3p12Ft81q+XafmZbGrgKvsIkERyrsRON6eHUBoLjn8AM+iNlZc
-	 leZjkU9gyqSM1tNC32xR3ltzuLalUuJ72vEFrjf2/BX934hCnXTu/EI/nbAN0SAo5D
-	 75cfThvmZ6kDuOUCpm3bui+n66PDJtNnWBnFRSdLozL3OQcVEZlvH7rsTRa/jdgd9F
-	 rPe/qBb415vUjr84VjSCZ4/f1Oa9EHrN00noRmsmym04wjcrXMuWhxhgX3yMlQ2V+6
-	 XPYxAxURNiuHdasFYuJZzA/AlEDXmQr2QTTA4DjbSbnzfLlJHA0J5hfCmWFpbHx2Sa
-	 6/37hOANsrpRg==
-Subject: Re: [PATCH net v3] net: atlantic: drop redundant PCI state restore in
- atl_resume_common
-From: netdev-bot+sashiko@kernel.org
-To: joshua.s.warren@gmail.com
-Cc: sukhdeeps@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Date: Wed, 23 Dec 2026 16:42:30 +0000
-Message-ID: <179804415099.179043.7963477263996002883@kernel.org>
-In-Reply-To: <20261219-b4-atlantic-net-v3-v3-1-554ff351e8e4@gmail.com>
-References: <20261219-b4-atlantic-net-v3-v3-1-554ff351e8e4@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=v9BuLgsT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798044495; bh=+S/sIUYxxde4OmXxynBaHvZzAUNDMsxUR/7w5Z0w7gk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=v9BuLgsTxWpXOFK03uT25joMOXtaio7kMeh7XKSOIwbkqMueDsx2p5FOdt8rojwa3
+	 aHuKjfTq2gjXmPLSgxygoQgv/EtFiWUW1MDzrJTf7da47hhd3QHrFGA1FT8M409XjA
+	 CyucRUvZfVnUk7XnizJVOdRIND5DWhtVcI2aXTzk=
+Received: from localhost.localdomain ([111.55.9.132])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id C0B8F824; Thu, 24 Dec 2026 00:48:11 +0800
+X-QQ-mid: xmsmtpt1798044493trppkkmcz
+Message-ID: <tencent_B18CF480B2D00B79FB536280A75524DB2F07@qq.com>
+X-QQ-XMAILINFO: MuagZN7e4fMyJzfvzMO/QinpBfYIYPvuR1a6Y+dmu5a3ifkJd00PvPYNTFvFZu
+	 BHUhXG9St48aQOSisLGTQj0i2yFOJwWOYaoBwS07wGdRaQ7tjBw18PD60VpeKEtp7CEOGnwPlqT3
+	 54w2iCqqhl6pKk1bEw7F9NAUiCBT8soynvVQVD/3D8Q3NNTesbklpo5dEv5kEekKZkTuCFDA+xbY
+	 sdZBeU6NDV1SH+ljFq4Q+XXbAM82C9W/vPXFUT0w9TDknPq8hWPdqDySMta2RtOxfOQZbzaLKPjn
+	 qV1CmiQO80e9/bHS/AroO7LR1x2PNN6Ej0mh9jOFXStZiR6hxx742MHIm6OSL683gFaGdiwf7iEC
+	 HmFhGPn5OSGfUa5ewRftH98qMOnz5isA4NjN3MbOpz82zBYPlBKqB0fdnB+kkPSem5/r9ddq8bI2
+	 6HON3URPTfU4y/uoN0/WRZ1T4ck71K+Z1TJPpiG5b4jzVguO5urHSNBTarwbIzPl9axodc6gHh3N
+	 Sr0GTML9iwpzQjArqPqD75FsWJ5T2PRWQjxEjMD58JVhjkCbqsLXk/giB2yevrGbxb3Hhb/Aahxg
+	 j0WXhW8nKc3mmZsmG1M2yDNRHbvTrbRuK6/egpWDyXwsLOqOiKhUNsbfYKsUmfJqzWo9ElYsWPBH
+	 k4wFjfvUl8vCSdlX/qn9HKZJ8q7I/eEZIVSnEnlzV0oHWRh4QYLp32VRWLippP8UbflV/Qzwx3Fh
+	 H1aja46zlVKIiioebZKT5tR68jpWyCEPhcls9Y692R2CWxUdXanhTDX14L9W2Id4CD+nFMLrKmo/
+	 WV1HYjNcu/AY8rq5jKcDERdBwi8Gq/hMeTQMijKv048CO1NVh1AVwIB2GTiEKf35WNAjPJ2mWYr8
+	 GaiwSzWPANx+BUzDYL8ZmDkp+IAfSPrAthImc7zM1QI6e5bUad4X7USuiOJFFRvJoas6RFBHIRRX
+	 6Ik7i5crGi+0L4r8GCmsoBNKzNNAa+esUrRRTLnUR2R2ARf5Qos2Aa/BQc2NsU9H8kC84bUYR9dO
+	 1J/W9KxGrCgiSOVZq+do6gdr1uZKsYMHfN16SJYcpp0VzFMJFLVpgXkI42PGLAaJmv9OS5lw==
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Hang Nan <2122295973@qq.com>
+To: Matthieu Baerts <matttbe@kernel.org>,
+	mptcp@lists.linux.dev
+Cc: netdev@vger.kernel.org,
+	Mat Martineau <martineau@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH net v6 1/4] mptcp: take token lookup references with acquire ordering
+Date: Thu, 24 Dec 2026 00:48:08 +0800
+X-OQ-MSGID: <20261223164811.81548-2-2122295973@qq.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261223164811.81548-1-2122295973@qq.com>
+References: <20261223164811.81548-1-2122295973@qq.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,121 +81,75 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+mptcp_token_get_sock() and mptcp_token_iter_next() take a reference on a
+socket found on an RCU-protected hash chain and then re-read state to
+decide whether that socket is the one they were looking for.  The
+re-validation is only meaningful if it is ordered after the reference
+acquisition.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+The sockets come from mptcp_prot.slab, which is SLAB_TYPESAFE_BY_RCU, so
+the memory a reader still points at can be freed and reallocated as a new
+mptcp socket while the reader is between the chain walk and the
+increment.  The new owner publishes itself in sk_clone() and
+sock_init_data_uid() with
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+	smp_wmb();
+	refcount_set(&sk->sk_refcnt, ...);
 
-- [Medium] The Fixes tag names the wrong commit, and the message leaves
-  out the PCI core change that made this bug reachable.
-- [Low] The commit message describes the failure mechanism wrongly for
-  the current tree.
+and sets the rest of the socket up only afterwards.  A reader whose
+increment does not carry acquire ordering can have the re-read of
+msk->token and sock_net(sk) satisfied before the increment, that is
+against the old object's contents, while the increment itself succeeds on
+the new one.
 
---
+refcount_inc_not_zero() has not provided that ordering since
+commit fb041bb7c0a9 ("locking/refcount: Consolidate implementations of
+refcount_t"), which removed the ordering the previous atomic_add_unless()
+based implementation gave; refcount.h names this exact case as the reason
+the acquire variants exist.
 
-net: atlantic: drop redundant PCI state restore in atl_resume_common
+commit 5b5d8f351dd9 ("net: restore refcount ordering for lockless socket
+access") restored the ordering for the IPv4/IPv6 established lookups,
+inet_twsk_purge() and bpf_sk_assign().  These two mptcp sites have the
+same shape and are converted as well.  There is no behaviour change on
+strongly ordered CPUs.
 
-This patch removes the pci_set_power_state(pdev, PCI_D0) and
-pci_restore_state(pdev) calls from atl_resume_common(). The PCI PM core
-then handles restoring power state and config space. It fixes a resume
-failure seen when system suspend aborts before the noirq phase, where the
-driver's restore left PCI_COMMAND with memory decoding disabled.
+Fixes: 2c5ebd001d4f ("mptcp: refactor token container")
+Fixes: 96d890daad05 ("mptcp: add msk interations helper")
+refcount_inc_not_zero_acquire() was added by commit 7f8ceea0c580
+("refcount: provide ops for cases when object's memory can be reused"),
+so stable branches that do not have it cannot take this change.
 
-> If system suspend aborts after dpm_suspend_start() and before
-> dpm_suspend_noirq() (for example on an early wakeup event, another device
-> failing suspend, or pm_test=devices), pci_pm_suspend_noirq() never runs
-> and pci_save_state() has never populated pdev->saved_config_space. Because
-> pci_restore_state() does not check dev->state_saved, atl_resume_common()
-> overwrites PCI_COMMAND (clearing PCI_COMMAND_MEMORY and
-> PCI_COMMAND_MASTER) and the BARs with zeroes before pci_restore_msi_state()
-> sets DisINTx+, leaving PCI_COMMAND at 0x0400.
+Cc: stable@vger.kernel.org
+Signed-off-by: Hang Nan <2122295973@qq.com>
+---
+ net/mptcp/token.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-[Severity: Low]
-Does this describe the mechanism correctly for the current tree?
-
-pci_bus_add_device() saves config space before the driver probes:
-
-drivers/pci/bus.c:pci_bus_add_device() {
-    ...
-	/* Save config space for error recoverability */
-	pci_save_state(dev);
-    ...
-}
-
-That means saved_config_space is filled at enumeration time, before
-aq_pci_probe() enables the device. On the aborted-suspend path,
-pci_restore_state() writes that probe-time snapshot back. PCI_COMMAND
-then reverts to its value from before pci_enable_device() and
-pci_set_master(), which fits the reported 0x0400.
-
-The BARs don't look like they get zeroed. pci_restore_config_space()
-restores them with force set to false:
-
-	pci_restore_config_space_range(pdev, 4, 9, false);
-	pci_restore_config_space_range(pdev, 0, 3, false);
-
-That only writes a dword when it differs from the live value, and the
-BARs saved at enumeration normally match the live ones.
-
-Also, if an earlier suspend cycle did reach pci_pm_suspend_noirq(), the
-snapshot comes from that cycle instead. So the outcome depends on suspend
-history.
-
-Could the message describe a stale probe-time snapshot being restored,
-instead of state that was "never populated" and BARs written "with
-zeroes"?
-
-> Fixes: 8aaa112a57c1 ("net: atlantic: refactoring pm logic")
-
-[Severity: Medium]
-Is 8aaa112a57c1 the right commit for this tag?
-
-The pci_set_power_state() and pci_restore_state() calls were added by
-8aaa112a57c1. They appear to have been harmless until commit a2f1e22390ac
-("PCI/ERR: Ensure error recoverability at all times"). That commit
-reverted c82f63e411f1 and removed this early exit from
-pci_restore_state():
-
-	if (!dev->state_saved)
-		return;
-
-The same commit also added the pci_save_state() call in
-pci_bus_add_device().
-
-Before a2f1e22390ac, the aborted-suspend path looked like this:
-
-pci_pm_suspend()
-    pci_dev->state_saved = false;
-    aq_suspend_common()          /* no pci_save_state() */
-<suspend aborts before suspend_noirq>
-pci_pm_resume()
-    if (pci_dev->state_saved)    /* false, core restore skipped */
-    atl_resume_common()
-        pci_restore_state()      /* returned early, state_saved false */
-
-On a normal resume, pci_pm_resume_noirq() had already restored the state
-and cleared state_saved, so the driver's call did nothing there either.
-
-The commit message says "pci_restore_state() does not check
-dev->state_saved" as if that had always been true. It has only been true
-since a2f1e22390ac, and the message doesn't mention that commit.
-
-With Fixes: 8aaa112a57c1, this would go to every stable branch since
-v5.5, including ones where the removed calls had no effect on this path.
-Should the tag point at a2f1e22390ac, or should the message at least
-mention it?
-
-Other drivers that call pci_restore_state() from a dev_pm_ops resume
-callback without their own pci_save_state() in suspend look exposed in
-the same way. Would it make sense to copy linux-pci so they can judge
-whether the PCI core side needs a change too?
-
+diff --git a/net/mptcp/token.c b/net/mptcp/token.c
+index e0f2823f92ef..3429b43a9f7c 100644
+--- a/net/mptcp/token.c
++++ b/net/mptcp/token.c
+@@ -309,7 +309,7 @@ struct mptcp_sock *mptcp_token_get_sock(struct net *net, u32 token)
+ 		    !net_eq(sock_net(sk), net))
+ 			continue;
+ 
+-		if (!refcount_inc_not_zero(&sk->sk_refcnt))
++		if (!refcount_inc_not_zero_acquire(&sk->sk_refcnt))
+ 			goto not_found;
+ 
+ 		if (READ_ONCE(msk->token) != token ||
+@@ -370,7 +370,7 @@ struct mptcp_sock *mptcp_token_iter_next(const struct net *net, long *s_slot,
+ 			if (num <= *s_num)
+ 				continue;
+ 
+-			if (!refcount_inc_not_zero(&sk->sk_refcnt))
++			if (!refcount_inc_not_zero_acquire(&sk->sk_refcnt))
+ 				continue;
+ 
+ 			if (!net_eq(sock_net(sk), net)) {
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219-b4-atlantic-net-v3-v3-1-554ff351e8e4%40gmail.com
+2.47.3
+
