@@ -1,73 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798037348;
-	b=Xnl/PGq1cBj3yqsXdyDH5lcGpLmf3XwfihG7Yw+F1tH1vUV3rRrnE/4Vz3w3TQyL4sng
-	 z8oPG3tpYNTwyYtZKNnCX5V9L3Smq819mAtvuzgs0X33mC6Clu0viXW4Hmfe1Pzjir40B
-	 U3+iQo1VUb8xF683clNGWpwpnpulAHKyjSQ7b6Ubue+q9QjA3aAxop+wlM30XhWIf/B1H
-	 VGHbT+3Xv3R1PeHEOCXYQa5SD86g2jEkrD8IARqUrT3eQcfbmL/KroNv0wj6kmSKSx5ys
-	 TkpHgIt39f7iDZHfVMfT0puNTFGq8rAUo/H1WIz1/1Z9yomAV62swg7NkPjF/tmtmiA==
+	t=1798038208;
+	b=HztyaxzAFRgCTcncRbKn7Wm1+JJXIQ1BcIwNa91BfnXVXSoyRhxrTXsvvspmnAdVkNO1
+	 KY5ViPAk8YY2OLfQmpbq2TixGJh9CI6kngbDaW6ZphML9EH7anJjyIb953o4A3H8YcnTl
+	 Ls5l3YilC34EsEBwYucKCvEKsPTDqGwUtv59LTKNy4tMsG7BWGynOIMlSnB/wDk0QwpGv
+	 eIRHzP1qgiX8oiCXNhhv+t3cH0ZA5K4SECU8mNCIcw7HxmoN7N/7u73GDbnCNXk+asLCL
+	 8qN2iUJ5F9Pmx2BwhkyxwvD98+v4EHEThZTrVgK42wbI0ng2HkvXQ4hQyxabi1Dob2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798037348;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Q7ymAezgrCecCIOWnFsyt56uZlu3fpD/o8J3xxDrfME=;
-	b=d16yADJWk5gLLkYLllNJrl7ccWbw01/yvAgfCM/ur42WHEO5kFGgWmteYdVSq22BCJ+p
-	 jRiqYGEQ74oP2YLZcWT/747q9yz+1mI4vG9pAxhMWs5WfGp3jnlb4pviLJTCdgob1EsvZ
-	 JFFV0KejK1irGqAioq1UO5proCpu2UYvjHpKm9yLAWnRgmOMqhKg3jpOpAk2/xswhMKRq
-	 n3/82cZveWOQYh2ZQlP4pIojTtpE8yihmJWa8BEsNmGgkt4c7DbHFFYn6yhBO+S3uFKKa
-	 OLUXWcerKfWDjDyBtXZTqYbWvRfLb/z6xIr1KBMzNbsM9SEf/Mx1SKTXCWmC0feUnwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798038208;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=JdfQa0hn9G5sgftnhxIusY81fnSplslEpYZvwjP6iJc=;
+	b=LtTrVQ93Ur9uw/JPX23P2GZyxbuDc1/kYhim5qC5jZJNJCHyOXI6DI58rekMTJ65d8ls
+	 l7uP+v63n8nWMNGvl6/fFogbKdeneLr9YKI3UnuBsJc/cPRMtuZNFz0zlW4yVqQclCyUa
+	 wk8yrVDFk/VESzlklQmmaZfwrFS6UzuS0T3eirLdgbVHHWCWruBFmb226pnOHYFJhZ7qQ
+	 bJBc8H5N24BCM34QSYwM+Jn6BOqlOciIQ8PsXen/guDKO/3MwvarMsbeVxSGVDiuZsAMB
+	 jl+99p2xz/u+Fx/PNzLp4Kcdq32JjCPwIp8m3ZqWcmSJOwZLdo2ciGm3vWKS5bhTAvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkNRjBao;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=AMMJcyTK;
+	arc=none smtp.remote-ip=109.224.244.18
+Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCAD606A31A
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 14:49:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A9C9606A333
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 15:03:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A9C9606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkNRjBao
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 939731F000DA;
-	Wed, 23 Dec 2026 14:49:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798037347;
-	bh=Q7ymAezgrCecCIOWnFsyt56uZlu3fpD/o8J3xxDrfME=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=kkNRjBaosJXMoGexK/cyHTc37C+gL78kPRokec46e+vDsyv6rPDppcjjnOx59x+bR
-	 OGCV0URUEdHOK4KqPP4nALTiqGBmiN6Tj23NiOwbSgUbUCELmnsWqWKozFGSn3QYGH
-	 76WXD6nE6libNJO5dGx7B+qBewPenK8a8z+9Z48ubyhv1hBsBN52nG+M1rnLKnPZNQ
-	 ocRkiMmAYiJxLOQVAKBks/JnWs3t3dCf/hvV9QdTuWZmHnAZBYTUCOjaxpmJISVwb9
-	 BeMePSwBSMLVHI4R2nD8spGOOvDX2jjSe5M4kkujkfI+qecs39J82H0vkprO4BWjst
-	 NYFgEwDG1JGKw==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id E3289F40066;
-	Wed, 23 Dec 2026 09:49:06 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Wed, 23 Dec 2026 09:49:06 -0500
-X-ME-Sender: <xms:Yt8rawezcE-ubvZ4wjQFFGv4Tk430MjJoHbzGZNkbps80p6g83AMHg>
-    <xme:Yt8ra9BX1wsvGgFy3mTWYuMZBaT0cVW0ecLMaY3i62CL2XWktn-F21kbx_-ZlkmEt
-    hQbbQZfRXgCUQVek_iNcBfZuGHIjWEXdREmQKOcnnvMQ5NnXzANCFQ>
-X-ME-Proxy-Cause: dmFkZTFW91yNTPVrx3eab0Lgzg01u3oxY+bhIeWR5Wy+BvGKdXm93gfMCA6YEwtUSrD8sn
-    980KPA/qlF/NBrXTfPXxPKxlwK0D3W263nKixv+0Ja2aImdnlPadBDWexzrjS56ProDwyG
-    cvtKpXAtZvcQCrQjUTVxfP2HJDj6S0O1m5x8qcWa5hb13jbPekBcTxBIJ7lvytloOcyBSy
-    i/sSLYZLyp0vdgEoE7qHCe8t51zWib7tTWMRuDYAUUkcmyXBn94dW1uOIRlwN5ohdbrK1w
-    ioZ1XUGov0jbnGBsvgG0YN7vsuS94+CJpSpztecXpcNVzOzm3Sp8xlHXCttk7YKpVP4sYK
-    i/Y6UnnJzCZQT2N4PES79e3QqWLnRWn6noJpW4dz0gUfJhtdTaNqNw2Om9EAUUGbPU8+Zs
-    xxAF0eeXqm7zwaeHxmM6QSlUQotxCYzWcVZsySk7NJ8FpwbNOnJ5bl5JoEZC0NEXr/p/+u
-    qdHQ7Q6wNwxxQ/SHLodTbIVqFL/kVBOaL/WwliiTPOt5tcdck5BffdPq5WAfe/6BWKMVyc
-    w9LIVNEOuOIKUd3UTk2tmFHb8R8n8PFDLz4KI+H670esVnMePioWMdJeoceOmxdeYrzIVF
-    ISBI2MSAGEgjEdV9QcErsejtacQuF2ajFoLhQE6SDuu/qxpfm/RAmREjV3Vw
-X-ME-Proxy: <xmx:Yt8ra6v2Sc0jjcnv0NnaOPuWWjnd8wGr1s2UlQF8y_YWPIDZ8ld3ZQ>
-    <xmx:Yt8ra_5eYZ3YcV2vu3dA-byzQrI9pIG_vM2tlSwr57odUggf6qZPgQ>
-    <xmx:Yt8ra2ei_ByJMi9SVO9VA8qih4r9ROxAxyfgLTHVqCmVMinygEYBJg>
-    <xmx:Yt8ra8yWOdJRjmj0lzxgATxl_kd8CSdMipMO81uL16_rrnJQ9mPYDA>
-    <xmx:Yt8ra7-1tp_K3MvIyB8Dp7lDKu7qhXiGST_8DG_8-rV-LNhCeT_9yIAf>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id BFC8C780070; Wed, 23 Dec 2026 09:49:06 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=AMMJcyTK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798038195; x=1798297395;
+	bh=JdfQa0hn9G5sgftnhxIusY81fnSplslEpYZvwjP6iJc=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=AMMJcyTK/8IjPdg/BAgM6WsEOj9FVcJ6Tp8pigiAQARXZOe4EmBm5bkmYPTqbZJLv
+	 NkxC/+TdWqBznxG4HFoR15+QP5CdHz4XS6yXlgRCruBIB4mmjuMUhZnNt4pxOarlik
+	 Ieqo4XoCEoSSiO9ZHms3LwZB+2u7BGRKoGscBpCrNmhBcRIP69glN0uP12/cok47RE
+	 pVy6LwMGFxEs3qGQTuBlsbhFGwML+jFULLNKu1vX59NO3HX4tzq4T58o2s/5Qs7XqY
+	 2hdxayeOTCE0onMxUcjIm83BSkjJ5UIw2C8AV1KBoSYxJW0xqqBsYQb9LnEIBEtdWr
+	 at/DPm4IiuXzw==
+Date: Wed, 23 Dec 2026 15:03:08 +0000
+To: Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Ryan Prinz <rc4d5a@protonmail.com>, Eric Snowberg <eric.snowberg@oracle.com>, linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] ima: fix OOB read of restored digest fields in ima_show_template_data_ascii
+Message-ID: <20261223150247.2803424-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: 0bbb3483618104fe5a6669c22084de8e89b2a02c
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,84 +61,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A76Lf7sXhiFN
-Date: Wed, 23 Dec 2026 09:48:46 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Greg KH" <greg@kroah.com>, "Mike Snitzer" <snitzer@kernel.org>
-Cc: stable@vger.kernel.org, linux-nfs@vger.kernel.org,
- "Jeff Layton" <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
- "Olga Kornievskaia" <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>,
- "Tom Talpey" <tom@talpey.com>
-Message-Id: <5d95ddc2-2a4e-486a-ac36-42d532b426b4@app.fastmail.com>
-In-Reply-To: <93c8176f-7d08-4c26-9c87-f814d89e3eb3@app.fastmail.com>
-References: <20261217204309.93718-1-snitzer@kernel.org>
- <2026121807-body-wildcat-dfd2@gregkh>
- <8032ac28-50bd-4fef-831b-b3f63c14c45e@app.fastmail.com>
- <93c8176f-7d08-4c26-9c87-f814d89e3eb3@app.fastmail.com>
-Subject: Re: [PATCH 6.6.y 6.12.y 6.18.y] NFSD: Fix a dentry reference leak in
- nfsd_unlink()
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
+Restored measurement entries (the CONFIG_IMA_KEXEC handover from the
+previous kernel) copy template field data verbatim from the handover
+buffer without content validation.  Rendering an entry through
+ima_show_template_data_ascii() assumes algorithm-prefixed digest
+fields contain an "<algo>:" prefix.  With no colon, strrchr()
+returns NULL and the pointer is advanced to 0x2, faulting the
+task; with a trailing colon, the pointer lands one byte past the
+allocation and buflen wraps, reading heap memory beyond the field.
 
+Normal runtime entries always carry the prefix and a NUL, so only
+restored data can hit this.
 
-On Fri, Dec 18, 2026, at 10:17 AM, Chuck Lever wrote:
-> On Fri, Dec 18, 2026, at 10:12 AM, Chuck Lever wrote:
->> On Fri, Dec 18, 2026, at 2:50 AM, Greg KH wrote:
->>> On Thu, Dec 17, 2026 at 03:43:07PM -0500, Mike Snitzer wrote:
->>>> nfsd_unlink() looks up the entry to be removed, then collects the
->>>> parent directory's pre-operation attributes. When fh_fill_pre_attrs()
->>>> fails, the error path unlocks the directory but never drops the
->>>> reference that the lookup took on the entry.
->>>> 
->>>> fh_fill_pre_attrs() fails when getattr on the directory fails, for
->>>> instance with -EIO once the underlying filesystem has shut down. Each
->>>> REMOVE of an existing name then leaks a reference to that name's
->>>> dentry. The leaked reference pins no mount, so the exported
->>>> filesystem can still be unmounted, and generic_shutdown_super() then
->>>> finds the dentry in use (the last line only with
->>>> CONFIG_BUG_ON_DATA_CORRUPTION):
->>>> 
->>>>   BUG: Dentry ... still in use (1) [unmount of xfs dm-1]
->>>>   VFS: Busy inodes after unmount of dm-1 (xfs)
->>>>   kernel BUG at fs/super.c:647!
->>>> 
->>>> Drop the reference before taking the error path.
->>>> 
->>>> Upstream, commit bd6ede8a06e8 ("VFS/nfsd/cachefiles/ovl: introduce
->>>> start_removing() and end_removing()") removed this leak as part of a
->>>> larger rework that is not suitable for stable kernels.
->>>
->>> Why is that rework not ok?
->>>
->>>> Fixes: a332018a91c4 ("nfsd: handle failure to collect pre/post-op attrs more sanely")
->>>> Cc: stable@vger.kernel.org # v6.6+
->>>> Signed-off-by: Mike Snitzer <snitzer@kernel.org>
->>>> ---
->>>> This is a stable-only fix: there is no upstream commit to backport.
->>>> Mainline does not have the leak since v6.19, where commit bd6ede8a06e8
->>>> ("VFS/nfsd/cachefiles/ovl: introduce start_removing() and
->>>> end_removing()") reworked nfsd_unlink() so that its error path ends in
->>>> end_removing(), which drops the dentry.  That rework belongs to a VFS
->>>> directory-locking series and is not suitable for stable.
->>>
->>> Again, why not?  How many patches is needed to do that?
->>
->> This is the start_creating / end_creating series.
->>
->> For 6.18.y, I'm estimating 8b45b9a88233, 4037d966f034, 7ab96df840e6,
->> bd6ede8a06e8, eeec741ee0df, 8c256fba2b46, and 24c975bbdd56.
->>
->> For 6.12.y and 6.6.y, those plus several groundwork patches, and
->> would require significant testing.
->
-> Plus I expect these older two kernels would not be clean backports.
+Return without rendering when the colon is missing or the prefix
+does not fit in the field data.  Well-formed fields render exactly
+as before.
 
-Hi Greg, where do we stand with this?
+Fixes: 4d7aeee73f53 ("ima: define new template ima-ng and template fields d=
+-ng and n-ng")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+---
+The fault occurs while the reader holds ima_measure_mutex, taken at
+open in _ima_measurements_open().  The faulting task dies without
+releasing held mutexes: with panic_on_oops=3D1 the kernel panics; with
+panic_on_oops=3D0 the system keeps running, but subsequent opens of
+the measurement files block on the mutex until reboot.  Measurement
+stores are unaffected; they take ima_extend_list_mutex.
 
-Applying those seven patches to v6.18 might work, but the older two
-LTS kernels should get Mike's surgical fix, IMO.
+Reproduced on a KASAN kernel by rendering both malformed shapes
+through ima_show_template_digest_ng(): unpatched, the trailing-colon
+field produces a KASAN global-out-of-bounds read of size 1 in
+ima_print_digest() and the no-colon field a null-pointer dereference
+fault that kills the reading task; patched, both fields render
+without incident.
 
+AI Disclosure: An AI assistant was used to assist with the
+analysis and testing. I have verified the issue, the fix, and the
+test results myself and take responsibility for this contribution,
+per Documentation/process/coding-assistants.rst.
 
--- 
-Chuck Lever
+ security/integrity/ima/ima_template_lib.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/security/integrity/ima/ima_template_lib.c b/security/integrity=
+/ima/ima_template_lib.c
+index 9bd80ca1159a..75d177a89de5 100644
+--- a/security/integrity/ima/ima_template_lib.c
++++ b/security/integrity/ima/ima_template_lib.c
+@@ -88,6 +88,10 @@ static void ima_show_template_data_ascii(struct seq_file=
+ *m,
+ =09case DATA_FMT_DIGEST_WITH_TYPE_AND_ALGO:
+ =09case DATA_FMT_DIGEST_WITH_ALGO:
+ =09=09buf_ptr =3D strrchr(field_data->data, ':');
++=09=09if (!buf_ptr || buf_ptr + 2 > field_data->data +
++=09=09    field_data->len)
++=09=09=09return;
++
+ =09=09if (buf_ptr !=3D field_data->data)
+ =09=09=09seq_printf(m, "%s", field_data->data);
+=20
+--
+2.51.2
+
