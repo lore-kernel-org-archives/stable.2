@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.132
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798049373;
-	b=5kAvzEHyrkb0rMLyNzkOC35IpFRcoObWS092TXwVjqU9NvrYfn9vS5GQcgTpkwzyn8KE
-	 G9v/OYBb6CmKtVJVhSZc38DXspNCKDH6bkiGpr0ZDSE4WgrM9mGuTlazgKK0FEPPTIFPA
-	 CnrOM6YMDZDsh+6j7+4WSoCqaPsF1Gy6KZjAyrdAAWV8jpy1WlVmQ6PiYCMVnkvix4xzU
-	 1sz0faSGd/3KTcElTbuB8Yl5SRxLY7QYzYSAMtTA/VNlzWnW6zBJ7CBU3rtLsjh6n9COv
-	 wxhigmP/B7qqIcGLZxDD19ARx+K2ZBt4eZQ7okUcAuy/quSc/i9W8Cwg+kWZbu4+NMg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798049373;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=OEaQCQn+b9vQbdCi20qjY2vakDlH0TABimStwbhYcXQ=;
-	b=3kK/j5G3Bmq2kKlIECfQMOct2PMXOSFmf5x4DcWmBBjARivUgt2+8bmvtfzzH0C1/iOm
-	 5bCbti8MdHbig5r7joevMG7pIsvpPAzqDkfT+F3xmVNbDmyLdv4sT7f9j4Fu+wBaDLUvI
-	 sGltTW/uLJjC2UoSsuHzTYSpAHmLtczEHq3Qx4AVFOKuS6zMG4Dgy3uKnMXr83du/q8sf
-	 5XvjrxdTCLVEpFw5JIaYn3AsaciSVIY74HKTraV1qzu7X2l5nzpQFcNkIvk+XI+uVi92f
-	 zMVoChnR/ta1xRckhvsEjoKm73nIhGJb0UdtuF2t1huIE9hf/CvXGl71Yey69sRkiUQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aKx0x1Ve;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.132
-Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798049726;
+	b=c5Vv5ZH59sZuYNrkUrUGEWlQ/qTAlFn6wxxP/Aqi0GfvurtvO1Yip96emNP4A4lMLRwl
+	 xEHE/fU8l63YHXiAt/adSpl3hszM+To//NZtfHbrICxBNajBENuUGELDXasfXHGMk/j/m
+	 3d5FDI+gzeVHVCkGAplSNirPueGOPst9oCcGu5kMz69OJamsdc7TFbxgFXkmH/GPRn+Df
+	 yN9sZZmEMkFeoN0xKgtqAhuvqvr8fsYjy1nnha9o6RDPiaYaTlvJePWA07g46nQGbiIXr
+	 qIbQj4TcPnOIJZBxRwc0aC+gWJouZW00RLRt73ifO/4Yd0m24ybdf/aq/CBGpAqRXng==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798049726;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=kai5UI/TrNQviVGJIceTbS6dRgb8IPIBEsNV35oqmkc=;
+	b=VzKfLuP/IOW7wMjNDEVz6SigVJo/msR4jk5BVYRVG5dji3Yp1fUcXueyKMrQYc8saF8v
+	 jBYYJ3cWaFiuLG9jHBjBlfKrE78UKul/6sFnP+66y6VoUh652DWU/l8cPAjikmxacpOB7
+	 9S/9J+BiQu10iwO/8ZYGF1gIa/4Wd3NKO6iJtHEy3eLW0fj0vlMK/BfAVzm6r4NTArh6y
+	 PHllzngPnqJw2S07Ton8y0D1egmaBwc2wgpvCGtn6dH1kMIPbNsNvi3/GDBkMs3okZFc4
+	 IH4AvXs6NN+6KjsOGGZs3wX1Dmm2XaGeo3vx1gUD3xGbskwDoKzuhqaTry2H5RaTpoA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QPXeirLW;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15A73606A336
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 18:09:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15A73606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83CA5606A31F;
+	Wed, 23 Dec 2026 18:15:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83CA5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aKx0x1Ve
-Received: by mail-yx2-f4.google.com with SMTP id 00721157ae682-8b921092397so1428797b3.0
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 10:09:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798049372; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BSsihQaIqdE+ZNB/Cv3goZm6cpFMqbrDiETLusaivaN651M1IOSM0BE6HZwLqytJ+5
-         DYUTJQsj2jE1iHd2t6CrhhKL6HyRYLPNSk+gRjvxJjU5X4redQv2JeLLFbYtUfHVowg8
-         GTGpdxkfW6OgWpOWo5vF1ICWbfa0QGXH+C04QwtXDmGjEtd5cIQlCE9xPbno0v5oWJSw
-         EoCXKP4OCUPh0igdyZQ9IINNKCO05EuDy5vQenf6mVhMsn/+fB6k4yKXCi74wJfWerLD
-         TxmryxnIdbV2Ru0NwwdoFVyUgiuV3eo7ub4wb08sX/h5zcwfB7wzXneL3sPxacwAUKd/
-         PX9A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=OEaQCQn+b9vQbdCi20qjY2vakDlH0TABimStwbhYcXQ=;
-        fh=3e3vayxQZ8vTklcA+I7hGtrS+HFslAyqNm0JDit1ix4=;
-        b=V83DM8uMzP1/TkHGNjST99NLmlPmUBt1hTmTZPETi46ntXWSFnR+KHakvB/k0DZcFB
-         SpPTeKuMOfWkkasXFgZwtv/0fsHVa7fhPbRP5JLQEvxubK6PC3AxXRuFM7cutGq0G9vq
-         rPN5Ilx9c/UJtl+KkAGlRDwD7Zxombl4EGWxKfszpBP5VqMwribo9/vsSAZvZ/3S/toX
-         ncZQmA2jD9RWE5bxdliyt3NlzfY0w7DoYBzsKf7prNiIzioDQrNbFuMEhYw65gS3hrDP
-         lSrMaMF1cCHke2RzexYeFpjJ/d3Rq+BHQ8yTLLSe7tcHnt3+QwFxDgKl/FTKZLvfhzF9
-         xbRA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798049372; x=1798654172; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OEaQCQn+b9vQbdCi20qjY2vakDlH0TABimStwbhYcXQ=;
-        b=aKx0x1Vet52ib3Fig1g5CXHMHf0uaCiwf/ljIe4TTIVivtFqAWJejx/sgc5pMT7YZO
-         GYDPOpfdvDk/NfC5IDB3eU758JevLi9xd64biH1viV3dWhK9x1BTzrGiANPIlqwff0vX
-         Ara4TW3gXs+cwysZOm5OuCtZrsdjeksldvpsCgSQpo8hYKoDYuZa5n4kLUfUDU1VrcHP
-         9iK2+AgQZDEf5Lr66t46uksecVK0eLA7fhbMYqLHVWsguZGouNnLrKXQjrtP2w/Yg5nu
-         4BrQ3UfOS3UYd0WbTI78au9WYYJUpP3Nc5BGAuPCB5XcO8tS2gQ/4utghjo+PSq9lLeb
-         VX7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798049372; x=1798654172;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OEaQCQn+b9vQbdCi20qjY2vakDlH0TABimStwbhYcXQ=;
-        b=NutUlGpbaoPPNh6B0XPPCzacVarJO+DNfOtf7nIccuCEk0p5QDNOhWbf7vwuDvScDp
-         7ADDQXiglsepilNAcDbrQZaSiRDxjxI0hNrM9ihjgQ6kYEg73kZuLaHR65d789JpGMkL
-         TywCNjxh+gt0viOMqtJNVfH3kaS0LKOrlGL5a1L8ReAcg+YRgcIqDgkKRRKZcazdUJey
-         czcfdJ6bxGF1ktxD0ZflsbGPgYcgP992qNt9t0n5mVvXJs7ctpZ4T3RW6TyRWrfm58VS
-         g/l9fPax3jv0e+Z/WmcueUcX6AJqmYbjeRnS2w57musVzjHoy28IC1Z5+hPK2O+9R9LY
-         dtPQ==
-X-Forwarded-Encrypted: i=1; AL+hErG4WvspqY8wA9x+OwvlysEOkCm6DaumIn/N/DPOdRmo3EU0E34an27TnVsaNhRIGq4EmRhWxXs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZVnco8pGCI499Rq4Pc72W8n1JkmG2PCj4afpxUxkhR1Csfc71
-	fEZ4uerazGTXZl2/pSKy6kF4n//Az9AkzmXMFuJo5qhPq35lrTNiDFCo5zhAnBadcXhrtmEyxGs
-	LEeXzY8XmPhP84Pr9qJh5l/K4D74LlO8=
-X-Gm-Gg: AZFdTZc8BZD/6x0+NRv68nxmwQBU2UXBPwskmHIa2xml29cTIAxqs9L2Q7LPfMbZntR
-	aWPpdBDPgF8mre/1SZxFEUGOeIJY+pgFvvbiaBL7mpFtXnBtmXOwO0L6l/Mb6nGkxKAl4/OgMvu
-	WjULhSAC/40z/mqf3V+arV1ouOye2n79Oiqhec0Hk2S2VuFs+i82j6X8cuTWK0zYpFuugb7zeQy
-	I1c9MsC6I/gd7qBuFmlwSR0YRPw0MGjw8gSMb7pO4BcJGtVTiLA/2IJ0HCOznO6d9L1xV6YDMbM
-	jlFHaqfBFjQLL+mQDeDpsfqbon21lLaYt8uON/R/5iThNy+n9qWNCF1x0nIaO/kr0nqzz3NEzeV
-	4teqXFdwqHsk+Tux0Lbh4sKbNQdEIZ+bGD57ZkzpWMKBae7rbbvVwX5W2a31VV601qAscFGXyzK
-	1ULzYe/w==
-X-Received: by 2002:a05:690c:4cab:b0:8b8:ff78:a8cb with SMTP id
- 00721157ae682-8b919388764mr17347587b3.80.1798049371965; Wed, 23 Dec 2026
- 10:09:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QPXeirLW
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNG0H7p3959148;
+	Wed, 23 Dec 2026 18:15:25 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=kai5UI/TrNQviVGJI
+	ceTbS6dRgb8IPIBEsNV35oqmkc=; b=QPXeirLWUM29q3Ac4Gdv7EU2bChaQdLfn
+	84rFtGUGuFW12IG2AW+PGB+hORZx4ESnbkrKrxdiAYad/HpL90Z9MO80e4QzUebv
+	63iGiWIOUqDqsN8eQfIgycbN6fCo7gDWs/jVeJ9R6Og/d+d0UAOHm6cqB8l4RVPH
+	vGJ248aevbNQeXSqg7gIX1uYuy4tGBdovhi0o6YnDEu+arhRZO+KEWsixztu9IsJ
+	PYsYbvNdZo6EC/U/CDrmXb8t4UdriyxNKHQoN0EW8J5dj8MDm0KaPR03vg9hMigg
+	iV5PQ7noHZDvLcjRGazqf8zy1vWlXcNmVrotmb6qLmwJQilClqsEg==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jqeefqrta-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 18:15:25 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNFp6a54007183;
+	Wed, 23 Dec 2026 18:15:24 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jqs19msm6-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 18:15:24 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BNIFNKF11469550
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 23 Dec 2026 18:15:23 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7230C58063;
+	Wed, 23 Dec 2026 18:15:23 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A3F035805E;
+	Wed, 23 Dec 2026 18:15:22 +0000 (GMT)
+Received: from IBM-D32RQW3.ibm.com (unknown [9.61.250.97])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 23 Dec 2026 18:15:22 +0000 (GMT)
+From: Farhan Ali <alifm@linux.ibm.com>
+To: linux-s390@vger.kernel.org
+Cc: agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
+        alifm@linux.ibm.com, mjrosato@linux.ibm.com, gbayer@linux.ibm.com,
+        schnelle@linux.ibm.com, bblock@linux.ibm.com, stable@vger.kernel.org
+Subject: [PATCH v2 2/4] s390/pci: Restore device I/O state to normal after slot reset
+Date: Wed, 23 Dec 2026 10:15:18 -0800
+Message-ID: <20261223181520.839-3-alifm@linux.ibm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261223181520.839-1-alifm@linux.ibm.com>
+References: <20261223181520.839-1-alifm@linux.ibm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,62 +93,80 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219081937.720847-1-l1za0.sec@gmail.com> <ayr5VmdfX23zpobN@kernel.org>
- <CAAwbnpfy7H6x0ZSpE6bGr3-fD6KWk+Z5BxiwYSLu4ZmHqzR73A@mail.gmail.com>
- <ayvxZYWqiM_gV4GK@kernel.org> <ayvxpTCxC6f7Onhx@kernel.org>
- <ayvyR6vufmwkMiyb@kernel.org> <CAAwbnpcb5ziEZ1p4ae2wKX_+qxBi=td-sB4xjO-gAWa_1t2SvA@mail.gmail.com>
- <aywKwRC94oKFdpMU@kernel.org>
-In-Reply-To: <aywKwRC94oKFdpMU@kernel.org>
-From: Li Zao <l1za0.sec@gmail.com>
-Date: Wed, 23 Dec 2026 10:09:20 -0800
-X-Gm-Features: Aa3M54p4nW1fuPy7lkCh-Q55KJD3aGqDnXlDCXaY85NxlYPqMyAok70IEEHuRPk
-Message-ID: <CAAwbnpcaajhtFMADxt3DA6tFHbm0pz=P=01GWVSFYzrUsEC9fQ@mail.gmail.com>
-Subject: Re: [PATCH] tpm: nuvoton: balance IRQ disable after a raced interrupt
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: peterhuewe@gmx.de, jgg@ziepe.ca, ae878000@gmail.com, mhun512@gmail.com, 
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=d9NgWhjE c=1 sm=1 tr=0 ts=6b2c0fbd cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=ZW5hAHV_FlgaGZeSHy0A:9
+X-Proofpoint-ORIG-GUID: lY4SYAgu8-Be50UJiz6nV7jimhbpKg5T
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA2OSBTYWx0ZWRfX5OCSZEo3Anlh
+ GCt9kWbT78X9C/xFVI0Lw4fkJO8ifl+n4yjL00VCPCc9SJeDKODEPGsLpdeQ9ktXzqYod1f8hOT
+ rdOviMsj737OTEqbQFefxXk39Adg0G/JyyAtRdaXU63Ln4fBR54/q6+TEhqkk4FG0C0TEM8YlxC
+ XlhGF1X8ieK1Cm6VmJwrv4UVzwn7bv/R1nlYp3UjOW3ajkmxmCClp8NyZGQK9p5ajlefeyBe1aF
+ RYwy/cfAwUylIDQh/UDf8zP8fPWU4OKwjkHcVVYqBaYEOH9E5BdsSQfn4Ftw8GOQEDxuzrzx2Mq
+ rfgcA2QU/Rry2NG6i/bOYcs2HCdJcIxBAICfYX/zVUBGdE+/TW2I7UODSD9ZB0YlOBd34BLXP6T
+ Jc0kWE6YUqWX6N4uVV+o+OWAGzjMCxxw0E3iLN0io+87Slaq+9Pc4QWIM0dVp7Cc9gmRmNulxrl
+ hjegiKTNXUyJcO7jTTw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA2OSBTYWx0ZWRfX0BuvHC743dFe
+ YL8nZW5nwtDZIj73UGsDoin62GAGpLCZfM06Xbvub8C1j3/0/8NwJOCgsm6qsWOoEDoBDETZpNK
+ YW4vbj6fJjsWMkcsYmw12OhErgTc+gU=
+X-Proofpoint-GUID: lY4SYAgu8-Be50UJiz6nV7jimhbpKg5T
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_05,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 spamscore=0 adultscore=0 lowpriorityscore=0 phishscore=0
+ suspectscore=0 priorityscore=1501 bulkscore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230069
 
-Thanks a lot. Going through it by hand really made it click for me.
-I'll get our team to be more careful with LLMs.
+When resetting a PCI slot via reset_slot(), zpci_hot_reset_device()
+performs the device reset. However, if the device previously encountered
+an error and entered an error state (such as pci_channel_io_frozen), its
+I/O state is not restored upon a successful reset.
 
-Yihe
+Fixes: 9f240376d034 ("s390/pci: Store PCI error information for passthrough devices")
+Cc: stable@vger.kernel.org
+Signed-off-by: Farhan Ali <alifm@linux.ibm.com>
+---
+ drivers/pci/hotplug/s390_pci_hpc.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-On Wed, Dec 23, 2026 at 9:54=E2=80=AFAM Jarkko Sakkinen <jarkko@kernel.org>=
- wrote:
->
-> On Wed, Dec 23, 2026 at 08:56:16AM -0800, Li Zao wrote:
-> > Hi Jarkko,
-> >
-> > Got it, sorry about that.
-> >
-> > I checked your table against myself the code and it is right.
-> > The last enable_irq() is from the next wait. It only gets the depth dow=
-n
-> > to 1, so the IRQ is still off. That wait times out, disable_irq() puts
-> > it back to 2, and it just stays stuck like that.
-> >
-> > With the patch we undo the extra disable right away, so depth is back
-> > to 1 before the next wait and enable_irq() really turns the IRQ on.
-> > disable_irq() already waits for the handler to finish, so it's safe to
-> > check intrs after it. I think the patch is correct.
-> >
-> > Sorry again and thanks a lot for looking into this, we learned a lot fr=
-om it.
-> >
-> > Yihe
->
-> Thank you for the contribution :-) I keep a brickwall what I
-> can cope and what I don't. I'd like to also believe that in
-> the end of the day, some deamnds also make you by yourself
-> appreciate your own work.
->
-> We're all learning how this LLM works  for the industry.
-> And this is how it the "define" part is executed (i.e.
-> necessary friction).
->
-> Nothing personal.
->
-> Br, Jarkko
+diff --git a/drivers/pci/hotplug/s390_pci_hpc.c b/drivers/pci/hotplug/s390_pci_hpc.c
+index a55967082ef6..b0627623cea7 100644
+--- a/drivers/pci/hotplug/s390_pci_hpc.c
++++ b/drivers/pci/hotplug/s390_pci_hpc.c
+@@ -16,6 +16,7 @@
+ #include <linux/pci_hotplug.h>
+ #include <asm/pci_debug.h>
+ #include <asm/sclp.h>
++#include "../pci.h"
+ 
+ #define SLOT_NAME_SIZE	10
+ 
+@@ -74,6 +75,7 @@ static int reset_slot(struct hotplug_slot *hotplug_slot, bool probe)
+ {
+ 	struct zpci_dev *zdev = container_of(hotplug_slot, struct zpci_dev,
+ 					     hotplug_slot);
++	struct pci_dev *pdev = NULL;
+ 	int rc = -EIO;
+ 
+ 	/*
+@@ -94,6 +96,12 @@ static int reset_slot(struct hotplug_slot *hotplug_slot, bool probe)
+ 	}
+ 
+ 	rc = zpci_hot_reset_device(zdev);
++	if (!rc) {
++		pdev = pci_get_slot(zdev->zbus->bus, zdev->devfn);
++		if (pdev)
++			pci_dev_set_io_state(pdev, pci_channel_io_normal);
++		pci_dev_put(pdev);
++	}
+ out:
+ 	mutex_unlock(&zdev->state_lock);
+ 	return rc;
+-- 
+2.43.0
+
