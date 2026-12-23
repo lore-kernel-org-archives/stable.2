@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798038258;
-	b=SxyD43ES4kEVdOqPNFjri73OOkwIGeAWL1OcjqU+Tun3yEkk+1beG4H/WIFAbv+C2IVS
-	 vpqlEZHC2ILjbSugIhw6IFh07HE5HXLUl6tFD27KeXTdVbhtX3rOOr2kLdU79AypKR1h7
-	 BlXhI1jVK2SeDxwdF2VP8jRBi6PeX9itYBEkxy1Maw0wf0BzqQBIAn37JPeXC6/563cOS
-	 Su7Gxivr12dsfriTnv7DxH23gla+6+uJhseC4WsVNyhPedc4bVW5IZfiLlzU/M5z7x7Gi
-	 7CbN5wc38AZz471kixOvmUS5d4tQd+L2oDrcRjj4YcatoBZ8BZC4TtD21ZILisG/Mrg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798038258;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798038401;
+	b=VmZXTP4tQ5Ufsth2N7TPk9SbbTwIJhUFkceIjsgg42N6SwA2PW0q/lT1BkLAT5x/8usx
+	 3sjcOSCDPJjFX8FQZ7jB5vvXYDGL4x/JMUJnwYVXssn2Q9TXarJ/QGqX5KjoXd9+JXNEn
+	 wCRlNMxK9ECM8oVoU9XoX6AsqMNEz1WPMSPsrhPZy2gcYF5ejXF11Bdu2afVclwAE87OF
+	 aaM5v+bVMUrtaSWxpX2ckHYwq+VyZhC1klsTwcwGlqLfhm6/NY84nsykeONdj4LHdxV9g
+	 7UR+jEiEOjG2G6muv1ERzOR1qw3j2+QLblUNs1y+TxCjrGWDHhbDrXthRQGsvlGnHng==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798038401;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vaXwx7GvFVV0KddWd00fJQo8Lf6mFWx66WmXASCcizo=;
-	b=ba82Q+C5KkYqa5U7A5szYPBD5LG3eJFU8D91EFO+9uN77MVg6mDZEiPGGObRMbLsceY3
-	 WO2Qqzm63CI1nY/xrTSfDRjMIH+vZBiw8C7ZgpCVoD697Q1SuMo+YsydeQeRXmFupkS7d
-	 hDQ8r3Zsrb5zYWoPxCl04WSEyciKCBUan8CXPdiInDS8ywbj71PTHCJkUHMJkoXsKDgCt
-	 Uv7wR9FnNf6QCjti2jSSx8j5Sa0nSNCfIIedA9J9ORsdHi/GKU0pj7SwQr494W5TUq5Wh
-	 nROYXxAe6eDbHKXLP4L8cohyCrd4RmBNkBL5zWodx8erZ65ox8wM+ZoDzkT8sVw8Fvg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=egk8M0NeD+r3GVwB/mQkFbo4Q2XKtjW761b77kxgGPM=;
+	b=sbda1p3WorG7QpHSZwrP2QaFHmgBIzFAW0kBjqd24OORjNX1oldUCwXjAKIDpV+M8rAd
+	 vkRO9Il62430rD4f0xUCu1zxkZvV0mERhtGV9uyM6M12hyzPm3kkgAeh2gMnowiZJeEMc
+	 Hd1O0MX7A9mtSi0sez4Zr5lCx4MCPjHRW5UTVxUKiyZBca0qa2haSq3Z+NIeUMIe/sO6l
+	 rWN1j3QqJrA4Iq/XgDZAfrD6i/5lwiMeqYpx6bhEoyrvQuICzwLR2CP/Yq7HaEaiN1rgo
+	 /rxwCBQhC984v5W7HkfcPKt5LM+INU/76Qq2XWy6XDDlLQrAB0SoYS9QZ4nDP1EDhjg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hKNZpiSc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.131
-Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r7oxzBu+;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ABDA606A334
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 15:04:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ABDA606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5954606A31A
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 15:06:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5954606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hKNZpiSc
-Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8b90929cf7bso4868157b3.1
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 07:04:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798038256; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eazY+nGVUqchjNVvlkKhtcZFdtWXK26oxWFpDiveafYO4cvy5E48zUudboWSsPbEPA
-         2iixBw1Z4xwsZ1yAaYmJpKaYI0K/rtVRnHW86cJ0EOoljPojar5LuM/9Gy3QwYG8R8La
-         94G4gjDCKBW/p1WY0GbPwLIicUfKM+Na4325W+DrMSDbNn6NNd0VJ/Lqp8d0syfAt5gz
-         5I5WTa7o95KJRr3HmYHfoVmo2EOngFtHfeqC5hmyXugkwHbQrokItu7Ac7ajsLUAc4p9
-         2ynH/AyDjDLBq9nyzjm77/umb51rMYjMebIpTbT+py1hNbmIr8fhZ1T7O77QMfzKlY3h
-         KB5g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=vaXwx7GvFVV0KddWd00fJQo8Lf6mFWx66WmXASCcizo=;
-        fh=evsA7utpeTA7j5LrkdeMu7Saeta9KMUb/b+jucwfPCk=;
-        b=YrgIzm2oshfmzb1IaUxiVfbflzVD8PMyjGeiQ3Wyg1sOrt9JqGbEna5PLdRUdUpGta
-         dhqEiMix97U8QWeGLwJ9qWybMcjjPoX15Qt36qZMUfsVsScpkSESNkP+QQAu9Ns1fnRq
-         PKtmHI6fpKNl1NHfpRTsdNJkQzZpMTtAB0znolJT+SCTOw+9sVmFTWibr3T+Kqg6vSKj
-         5FupAHO/Iusrua7/1FRiilqujZ3gFYEKUPRMFEw90aAZSVHUn1JXuC8Tiu7N8YMi2OGJ
-         PhWEOCZnGrqmWsXZ4zmZ++3xnJ0bh8XXTP1sUMHKvt5uIHdlwaTLXdplIdU7gG8ZmDen
-         dr1A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r7oxzBu+
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4f14c448f17so160496f8f.1
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 07:06:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798038256; x=1798643056; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vaXwx7GvFVV0KddWd00fJQo8Lf6mFWx66WmXASCcizo=;
-        b=hKNZpiScXLJ605UyPHIqSZoqL8ARB79VbLkE0whL3JSKRkSL9+73AVWg1VXJ9edc4v
-         E8ZmKFL0Ej7KHE10OsmNHf7QWulszsrf34yQ6t3+GqXMKvjDD11F8fRC/PBIeOIFeMNT
-         twv7IPsX71E67TWT3Lzb9X89mlQtblyeJFB6YKGu2DM2mTwqkj/cYuHw0H/+D4HeHzRA
-         b0H9JNXEb8dM/d7ZtJMITB1UYJjb890Bm8OIUNTHGVpvwp5sJBCwenV4IYZ88Fs+rHeJ
-         QFh0tGMNWHuwQE/wQunLdyimF6vOTFsWR2EtTIkqyyZAAL2IHjL9kUbW0FLs8Cy6XXKL
-         6HIA==
+        d=gmail.com; s=20260707; t=1798038399; x=1798643199; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=egk8M0NeD+r3GVwB/mQkFbo4Q2XKtjW761b77kxgGPM=;
+        b=r7oxzBu+AcMJm62F+AGf/UiHZJDNxSUirmORUE/SQ1vnUlhYEoyQsTMQlBfX6Ap1mC
+         nE/E7R4MRcQ2nevvBFPPZrB0XnX31aBFIvPBJ3+WnLL+hoz/L6jsCzATKY+LcX5x1x3I
+         7iU7+gxlSxb0avCzY1w8Pc6gx+lciOyZLicmSccVMgLK29JVL6a+oQYfRzayW3yu/zsE
+         eJftMj/RXNebIgmdyIR8I2ml8xkHxuc8rNeI++PghldWBD+cyJ52WkYwvzBl1h/e3yuE
+         BG9q9/dT7HrV5C/SIvPQz8DLkdJuQ5atEaxThfoSJ4/9iT/2fXS1NdaSYCs3q5l+OTnw
+         /TCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798038256; x=1798643056;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vaXwx7GvFVV0KddWd00fJQo8Lf6mFWx66WmXASCcizo=;
-        b=uXqIFr5Vw1fyqFGvONDWvACnmLGNw1xaVFOZRAqWD2IoVltk0i+8GkVD6By6JnFUtV
-         Y3s3ONpYDxWxcx7/zNqlUWFt+zc7ktwLjyg6SYuVSte2WHVVw4HR8aFDZuXL8xgo1d+b
-         W5/0vOWs/Ml2hTrD88jIBWc4lyh9fKDRIKL+BMLZvEdPEiDPKa6DfEuZTSOCGuIoogvK
-         YVKDLBUldHURI/9fmMHuFU4pppP0JAo06hpX42ZDJIA+LjxorE+0u3bvJJsNj6dJ+sBr
-         tMFuZRuJRISLe78UQxTLcrVwPutiBOcMzYfjzEz19l4NXjGRvpoG+55UnU/L9rlhbjZO
-         EHVw==
-X-Forwarded-Encrypted: i=1; AL+hErHIQKMJtVlkEn3ecf23HR8U0V5Xeuk7ZsIq3CfwGkF75VavYG6j63HWjesNRJGXXSod+d1ituk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENpnZSghRIlmnLRzSmxpr2I4gFkH/qi5m7O7pXiy8hjke9wEKU
-	Nz0bz9hVe2mpAh5Gg9b5bV0ldspBzsnL48mRbHDuzJluuZk7j/vypguy8Qi3DNSYE4AQwxZ4dt4
-	+xwzafkIQGg0OVjHSHpMe8of8H+fynXI=
-X-Gm-Gg: AZFdTZfG+9G7Wlhi1APkl/KrGqrdC5F7j3KxPl+d2kWRArlcDfhMZU2aoNlRoEtGM6+
-	p2/XX/DdRUv5SjC487zp6Gn7GzDZTfvdQmov6XMOCBp9KYD44jLJNaAxeDOLz+XmPMYmewFzdr4
-	izxWSSrnE8drvcSLc0FHl8iKh5oUsHHqhY7f37WiRQfg2QhZSye95XSlNpXpKJexEIdmP76z+bZ
-	pdQv/u47z+k9At5fETZxG/zyuq8eULOkubaerK1YpYwRIjaO3gIx3jxebRt9L57GA0L6Xx4GNsP
-	W2rZ3OStf++qcdz5j09uWyhFey5FdPvrYb1E6tOmPGi8G/gpm22EbQTxQ7c7KP/0eOT95x774t4
-	/FFHPl6HEDCtRpQo7cF8l0ombi0lBe4/Q5vi4u/6NLCh4LwhdwXme54ObAuc=
-X-Received: by 2002:a05:690c:a20c:10b0:8b9:fe5:4419 with SMTP id
- 00721157ae682-8b9192dba31mr12283157b3.51.1798038256201; Wed, 23 Dec 2026
- 07:04:16 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798038399; x=1798643199;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=egk8M0NeD+r3GVwB/mQkFbo4Q2XKtjW761b77kxgGPM=;
+        b=FXzqikhl//tKV/vazjSEzH2ElwlRaq9npgxkjR/vLckBCERD0uiHYQkGqP3laJye/v
+         zWpAQcRotsoUIPDvHDl4yX/mOO1EUOY1mgcS1RYHT29uyifsrAwOd5F8zMpWcLJKDwnS
+         7JkfBaW70i8iG6llcLuJlhYF/u0qO5ngJ16SZSWyg2xOB9m48E0h5pkTPfLpnwJWpmi6
+         QmpGdqMLSgPRVB9pIEqtv15wBsCwS0GvsQ+k3CwjD4btaj2zsWZm6nfq+DiaZiTDBtnu
+         OsqaMrLzqw2MbCmtpi7vVx3vewYB1MEl1Q6fEb8KToHpwXZgTXBepoOdHe2m2DAc57nj
+         9qqA==
+X-Forwarded-Encrypted: i=1; AL+hErHsACWYbTErB9+PDMfvEwq5aVl1rMQSnZ/ElhI7n81p5R7sdjOIsI1NIPHrEoSrZSPiUNyqns8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXVtB6AdARb8mA+CNS1Q3EEZ5hIknoWi0ZjwAxdKIkad5wJxmq
+	juT/pDRTjG9geYrsIcWkSgO0viR2tWG//wFw3N/IIPPeNSrBVwW70RTrZHj74TIn
+X-Gm-Gg: AZFdTZcylF9YcKBx1wFdE5NuD8ALwz3sbV/4503EUX0SZ9VujfQd6jbkfmxJicIMPbx
+	mW8QU+53RmeyDFvMpx/y6gqJvBCdaiwYUY6UMv4a/hpGxC8A3VU/ejiy4aII1ctt73W3nlnobPO
+	+6alb7QP5yPSmgLXa6N2CVNGYj7A2+zW1abZtIPjZ8ERL/59v5zFqNojQP8+rHSb/pKVQg7+NXp
+	wuNpdjk9sWkxJaUBiE6U7MTcuoqjW/3YRYg9TXMuvzEJyGa5UbDhyoiC6XE+Evhx70ywXq/u5JF
+	nEuNHP4SqUWQV5tU/GsR04nx5R4rj3whHrShizHMQxT3qLoSq2QJ7UBR6mME3RqLdlxIKbs/O3R
+	3w69Dv8P2MuhzAklEp6GhQhNuvHvNEWReTNUK1tHRNagonU8eXFHdDuOPixLyhaSFnX3Vjw0er0
+	XSFsTYUOAguSgPhG6XMPAQQoI3fWwAukETSRxA7Hx+ij1m4pCjBhh8El90z3y+2bfWS2MKYOjbC
+	LJPp8t4wCw9A14gpYKCHzFzv2lwRNhkFtqjfCj4QfUM5Un1Y2SkxF4VPwTqBVP/LgaiaeAteqL0
+	IunDqaByCFSW/pugjadKebmkhidQvqAtSUxsXODk/8Q+8TnSz2QC
+X-Received: by 2002:a05:6000:2c0c:b0:4f1:4d3e:7df2 with SMTP id ffacd0b85a97d-4f14d3e8714mr1073182f8f.4.1798038398904;
+        Wed, 23 Dec 2026 07:06:38 -0800 (PST)
+Received: from alex-laptop ([2a00:6020:4693:df00:2947:613d:525e:d7cb])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm9857677f8f.55.2026.12.23.07.06.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 07:06:38 -0800 (PST)
+From: Alexander Mergel <alexion4@gmail.com>
+To: tiwai@suse.com,
+	perex@perex.cz
+Cc: linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	broonie@kernel.org,
+	arc@empyreal.works,
+	Alexander Mergel <alexion4@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ALSA: hda/realtek: Fix headphone detection on HP Laptop 15s-eq3xxx
+Date: Wed, 23 Dec 2026 16:05:07 +0100
+Message-ID: <20261223150507.19443-1-alexion4@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,644 +99,169 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218164128.4065204-1-l1za0.sec@gmail.com> <CAAwbnpeGFU19q+ZeyXYVRTv7bspq9c7=kYFSZO0QX7op4rbgnQ@mail.gmail.com>
-In-Reply-To: <CAAwbnpeGFU19q+ZeyXYVRTv7bspq9c7=kYFSZO0QX7op4rbgnQ@mail.gmail.com>
-From: Li Zao <l1za0.sec@gmail.com>
-Date: Wed, 23 Dec 2026 23:03:59 +0800
-X-Gm-Features: Aa3M54o_T63rQDlkAt76Ta7henJ4HGih8Y5DvQS5PZNoP028KVnNdcME0nmIo6c
-Message-ID: <CAAwbnpcZURbp=AdN+tikj7V=2yXjW47yRBjCFES6kMURCjTemw@mail.gmail.com>
-Subject: Re: [PATCH] interconnect: exynos: register QoS request before adding node
-To: s.nawrocki@samsung.com, a.swigon@samsung.com, djakov@kernel.org, 
-	krzk@kernel.org, peter.griffin@linaro.org
-Cc: alim.akhtar@samsung.com, johan+linaro@kernel.org, 
-	linux-samsung-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+
+On the HP Laptop 15s-eq3xxx (board 89FC, ALC236, PCI SSID 103c:89fc),
+writing 0x5757 to COEF 0x36 in alc256_init() makes later parameter,
+amp and pin sense reads return 0xfe05. As a result, plugging in
+headphones is not detected during playback.
+
+Any write to this COEF reproduces the problem after an AFG function
+reset, independent of the value. This was checked with 0x7151 (the
+value found after boot), 0x5757, 0x3717 and every single-bit flip of
+0x7151. Another function reset recovers the codec. The root cause is
+unknown.
+
+The machine already has a quirk using
+ALC236_FIXUP_HP_MUTE_LED_COEFBIT2, which does not avoid the problem.
+Add a fixup that skips the write and chain it to the existing one.
+Also move the entry so that the table stays sorted.
+
+alc_fill_eapd_coef() also writes COEF 0x36, via alc_pre_init(). Skip
+that write too, and call alc_pre_init() after the PRE_PROBE fixups so
+that the flag is already set during probe.
+
+With the writes skipped, COEF 0x36 reads 0x7151, both before and after
+suspend. This keeps the 1Ah loopback to the speaker enabled, unlike
+0x5757. I noticed no audible side effects.
+
+With both writes skipped, the mute LED driven by the existing fixup
+works as well. It stayed dark when only the write in alc256_init() was
+skipped.
+
+Tested on BIOS F.24 with the same change in patched 7.0.0-48 Ubuntu
+kernel modules: cold boot, headphone detection during playback and
+after suspend, and the mute LED. A trace of a driver reload shows no
+access to COEF 0x36. On for-next it has only been compile tested.
+
+An AI assistant (Claude) was used to analyse an HDA verb trace and to
+suggest the bisection steps that identified the COEF write. It also
+wrote the code of this patch and drafted this changelog. I ran all
+tests on the affected machine.
+
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-sonnet-5-6
+Signed-off-by: Alexander Mergel <alexion4@gmail.com>
+---
+v2: also skip the write in alc_fill_eapd_coef() (reported by Sashiko)
+
+ sound/hda/codecs/realtek/alc269.c  | 25 +++++++++++++++++++++----
+ sound/hda/codecs/realtek/realtek.c |  4 +++-
+ sound/hda/codecs/realtek/realtek.h |  1 +
+ 3 files changed, 25 insertions(+), 5 deletions(-)
+
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 4914343ea..3cd7ebe3c 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -499,7 +499,17 @@ static void alc256_init(struct hda_codec *codec)
+ 	 * Documentation/sound/hd-audio/realtek-pc-beep.rst for details of
+ 	 * this register.
+ 	 */
+-	alc_write_coef_idx(codec, 0x36, 0x5757);
++	if (!spec->skip_coef36)
++		alc_write_coef_idx(codec, 0x36, 0x5757);
++}
++
++static void alc236_fixup_hp_skip_coef36(struct hda_codec *codec,
++					const struct hda_fixup *fix, int action)
++{
++	struct alc_spec *spec = codec->spec;
++
++	if (action == HDA_FIXUP_ACT_PRE_PROBE)
++		spec->skip_coef36 = true;
+ }
+ 
+ static void alc256_shutup(struct hda_codec *codec)
+@@ -4791,6 +4801,7 @@ enum {
+ 	ALC287_FIXUP_TAS2781_I2C_DAC,
+ 	ALC245_FIXUP_ONEXPLAYER_AMP,
+ 	ALC294_FIXUP_ASUS_GZ302_MIC,
++	ALC236_FIXUP_HP_SKIP_COEF36,
+ };
+ 
+ /* A special fixup for Lenovo C940 and Yoga Duet 7;
+@@ -4888,6 +4899,12 @@ static void alc287_fixup_legion_s7_amp(struct hda_codec *codec,
+ }
+ 
+ static const struct hda_fixup alc269_fixups[] = {
++	[ALC236_FIXUP_HP_SKIP_COEF36] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = alc236_fixup_hp_skip_coef36,
++		.chained = true,
++		.chain_id = ALC236_FIXUP_HP_MUTE_LED_COEFBIT2,
++	},
+ 	[ALC298_FIXUP_RAZER_BLADE16_2025_PINS] = {
+ 		.type = HDA_FIXUP_PINS,
+ 		.v.pins = (const struct hda_pintbl[]) {
+@@ -8116,7 +8133,6 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8870, "HP ZBook Fury 15.6 Inch G8 Mobile Workstation PC", ALC285_FIXUP_HP_GPIO_AMP_INIT),
+ 	SND_PCI_QUIRK(0x103c, 0x8873, "HP ZBook Studio 15.6 Inch G8 Mobile Workstation PC", ALC285_FIXUP_HP_GPIO_AMP_INIT),
+ 	SND_PCI_QUIRK(0x103c, 0x887a, "HP Laptop 15s-eq2xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+-	SND_PCI_QUIRK(0x103c, 0x89fc, "HP Laptop 15s-eq3xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+ 	SND_PCI_QUIRK(0x103c, 0x887c, "HP Laptop 14s-fq1xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+ 	SND_PCI_QUIRK(0x103c, 0x888a, "HP ENVY x360 Convertible 15-eu0xxx", ALC245_FIXUP_HP_X360_MUTE_LEDS),
+ 	SND_PCI_QUIRK(0x103c, 0x888d, "HP ZBook Power 15.6 inch G8 Mobile Workstation PC", ALC236_FIXUP_HP_GPIO_LED),
+@@ -8170,6 +8186,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x89e7, "HP Elite x2 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x89f6, "HP Pavilion 15-eg2xxx", ALC287_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x89fa, "HP Pavilion Aero Laptop 13-be1xxx", ALC287_FIXUP_HP_GPIO_LED),
++	SND_PCI_QUIRK(0x103c, 0x89fc, "HP Laptop 15s-eq3xxx", ALC236_FIXUP_HP_SKIP_COEF36),
+ 	SND_PCI_QUIRK(0x103c, 0x8a05, "HP Dragonfly Folio G3 2-in-1", ALC245_FIXUP_CS35L41_SPI_4_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8a06, "HP Dragonfly Folio G3 2-in-1", ALC245_FIXUP_CS35L41_SPI_4_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8a0e, "HP Pavilion Laptop 15-eh2xxx", ALC287_FIXUP_HP_GPIO_LED),
+@@ -10011,8 +10028,6 @@ static int alc269_probe(struct hda_codec *codec, const struct hda_device_id *id)
+ 		spec->init_hook = alc5505_dsp_init;
+ 	}
+ 
+-	alc_pre_init(codec);
+-
+ 	snd_hda_pick_fixup(codec, alc269_fixup_models,
+ 		       alc269_fixup_tbl, alc269_fixups);
+ 	/* FIXME: both TX300 and ROG Strix G17 have the same SSID, and
+@@ -10038,6 +10053,8 @@ static int alc269_probe(struct hda_codec *codec, const struct hda_device_id *id)
+ 
+ 	snd_hda_apply_fixup(codec, HDA_FIXUP_ACT_PRE_PROBE);
+ 
++	alc_pre_init(codec);
++
+ 	alc_auto_parse_customize_define(codec);
+ 
+ 	if (has_cdefine_beep(codec))
+diff --git a/sound/hda/codecs/realtek/realtek.c b/sound/hda/codecs/realtek/realtek.c
+index bc5226fad..fff177ea7 100644
+--- a/sound/hda/codecs/realtek/realtek.c
++++ b/sound/hda/codecs/realtek/realtek.c
+@@ -223,6 +223,7 @@ EXPORT_SYMBOL_NS_GPL(alc_update_knob_master, "SND_HDA_CODEC_REALTEK");
+ /* Change EAPD to verb control */
+ void alc_fill_eapd_coef(struct hda_codec *codec)
+ {
++	struct alc_spec *spec = codec->spec;
+ 	int coef;
+ 
+ 	coef = alc_get_coef0(codec);
+@@ -261,7 +262,8 @@ void alc_fill_eapd_coef(struct hda_codec *codec)
+ 	case 0x10ec0257:
+ 	case 0x10ec0285:
+ 	case 0x10ec0289:
+-		alc_update_coef_idx(codec, 0x36, 1<<13, 0);
++		if (!spec->skip_coef36)
++			alc_update_coef_idx(codec, 0x36, 1<<13, 0);
+ 		fallthrough;
+ 	case 0x10ec0230:
+ 	case 0x10ec0233:
+diff --git a/sound/hda/codecs/realtek/realtek.h b/sound/hda/codecs/realtek/realtek.h
+index de95642bb..37edb1cfd 100644
+--- a/sound/hda/codecs/realtek/realtek.h
++++ b/sound/hda/codecs/realtek/realtek.h
+@@ -86,6 +86,7 @@ struct alc_spec {
+ 	unsigned int gpio_dir;
+ 	unsigned int gpio_data;
+ 	bool gpio_write_delay;	/* add a delay before writing gpio_data */
++	bool skip_coef36;	/* writing COEF 0x36 breaks verb reads */
+ 
+ 	/* mute LED for HP laptops, see vref_mute_led_set() */
+ 	int mute_led_polarity;
+-- 
+2.53.0
 
-On Sun, Dec 20, 2026 at 3:23=E2=80=AFPM Li Zao <l1za0.sec@gmail.com> wrote:
->
-> On Sat, Dec 19, 2026 at 12:41=E2=80=AFAM <l1za0.sec@gmail.com> wrote:
-> >
-> > From: Haocheng Yu <l1za0.sec@gmail.com>
-> >
-> > icc_node_add() can invoke the provider's set callback to synchronize th=
-e
-> > initial bandwidth. The Exynos callback updates priv->qos_req, but the
-> > request is currently registered only after the node is added. This make=
-s
-> > the update fail and triggers a warning about an inactive PM QoS request
-> > when the provider is probed.
-> >
-> > Register the request before adding the node. If registration fails,
-> > destroy the newly created node directly, since it has not yet been adde=
-d
-> > to the provider. Keep the existing cleanup for failures after node
-> > registration.
-> >
-> > Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-> > Fixes: 3aab264875bf ("interconnect: exynos: fix node leak in probe PM Q=
-oS error path")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
-> > ---
-> >  drivers/interconnect/samsung/exynos.c | 9 ++++++---
-> >  1 file changed, 6 insertions(+), 3 deletions(-)
-> >
-> > diff --git a/drivers/interconnect/samsung/exynos.c b/drivers/interconne=
-ct/samsung/exynos.c
-> > index 00c81b7..107f5a9 100644
-> > --- a/drivers/interconnect/samsung/exynos.c
-> > +++ b/drivers/interconnect/samsung/exynos.c
-> > @@ -145,7 +145,6 @@ static int exynos_generic_icc_probe(struct platform=
-_device *pdev)
-> >                 priv->bus_clk_ratio =3D EXYNOS_ICC_DEFAULT_BUS_CLK_RATI=
-O;
-> >
-> >         icc_node->data =3D priv;
-> > -       icc_node_add(icc_node, provider);
-> >
-> >         /*
-> >          * Register a PM QoS request for the parent (devfreq) device.
-> > @@ -153,7 +152,9 @@ static int exynos_generic_icc_probe(struct platform=
-_device *pdev)
-> >         ret =3D dev_pm_qos_add_request(bus_dev, &priv->qos_req,
-> >                                      DEV_PM_QOS_MIN_FREQUENCY, 0);
-> >         if (ret < 0)
-> > -               goto err_node_del;
-> > +               goto err_node_destroy;
-> > +
-> > +       icc_node_add(icc_node, provider);
-> >
-> >         icc_parent_node =3D exynos_icc_get_parent(bus_dev->of_node);
-> >         if (IS_ERR(icc_parent_node)) {
-> > @@ -174,9 +175,11 @@ static int exynos_generic_icc_probe(struct platfor=
-m_device *pdev)
-> >
-> >  err_pmqos_del:
-> >         dev_pm_qos_remove_request(&priv->qos_req);
-> > -err_node_del:
-> >         icc_nodes_remove(provider);
-> > +       return ret;
-> >
-> > +err_node_destroy:
-> > +       icc_node_destroy(pdev->id);
-> >         return ret;
-> >  }
-> >
-> > base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
-> > --
-> > 2.43.0
->
-> Please hold off on applying this patch for now. I need to properly reprod=
-uce
-> and verify the issue before resending it.
->
-> Sorry for the inconvenience.
-
-We have validated this patch with a runtime reproducer and
-confirmed that it fixes the initial PM QoS update failure when the
-Exynos interconnect node is registered. The test results are provided below=
-.
-
-Testing:
-
-Validated on Linux 7.4.0-rc7 at commit
-9e74372f2d5d53703018ea93805f0f3315399193 in a QEMU TCG x86_64
-guest (q35, 512 MiB RAM, one vCPU) with the required Exynos
-interconnect, device-tree, PM QoS, module and function tracing
-options enabled. No sanitizer build was used.
-
-Since the guest has no Exynos hardware, a small fixture module
-reproduces the relevant platform-device relationship by registering
-an exynos-generic-icc child under a parent carrying a minimal
-device-tree node (bus-dmc). The Exynos driver and interconnect
-core remain unmodified.
-
-The test enables function tracing for exynos_generic_icc_set and
-loads the fixture module. Before the patch, all five fresh QEMU
-boots triggered the warning __dev_pm_qos_update_request() called
-for unknown object, with the stack showing dev_pm_qos_update_request()
-being called from exynos_generic_icc_set() during icc_node_add().
-The driver also reported failed to update PM QoS of bus-dmc (src).
-
-With the patch applied, ten fresh QEMU boots using the same frozen
-initramfs produced no warnings or PM QoS update errors. Function
-tracing confirmed that exynos_generic_icc_set() was still called
-from icc_node_add(), and the bus-dmc node appeared in
-interconnect_summary.
-
-The full reproducer (including the build/run helper scripts):
-=3D=3D=3D=3D=3D init.c =3D=3D=3D=3D=3D
-
-/*
- * Static init process for a disposable QEMU guest.
- *
- * It arms function tracing for the Exynos interconnect callbacks, loads th=
-e
- * platform-device fixture module, and reports what the kernel did.  The
- * definitive symptom is the kernel warning emitted by the device PM QoS co=
-re;
- * the function trace and interconnect debugfs summary show whether the pro=
-be
- * path was reached when no warning appears.
- */
-#define _GNU_SOURCE
-#include <errno.h>
-#include <fcntl.h>
-#include <stdarg.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/klog.h>
-#include <sys/mount.h>
-#include <sys/reboot.h>
-#include <sys/stat.h>
-#include <sys/syscall.h>
-#include <sys/types.h>
-#include <unistd.h>
-
-#ifndef SYS_finit_module
-#define SYS_finit_module 313
-#endif
-
-static void say(const char *format, ...)
-{
-char buffer[4096];
-va_list args;
-int length;
-
-va_start(args, format);
-length =3D vsnprintf(buffer, sizeof(buffer), format, args);
-va_end(args);
-if (length <=3D 0)
-return;
-if ((size_t)length >=3D sizeof(buffer))
-length =3D (int)sizeof(buffer) - 1;
-(void)write(STDOUT_FILENO, buffer, (size_t)length);
-}
-
-static void mount_filesystem(const char *source, const char *target,
-    const char *type)
-{
-int result;
-
-(void)mkdir(target, 0755);
-errno =3D 0;
-result =3D mount(source, target, type, 0, NULL);
-say("MOUNT type=3D%s target=3D%s rc=3D%d errno=3D%d\n", type, target,
-   result, result < 0 ? errno : 0);
-}
-
-static int write_text(const char *path, const char *text)
-{
-int fd;
-ssize_t length =3D (ssize_t)strlen(text);
-
-fd =3D open(path, O_WRONLY | O_CLOEXEC);
-if (fd < 0) {
-say("WRITE_OPEN_FAILED path=3D%s errno=3D%d\n", path, errno);
-return -1;
-}
-errno =3D 0;
-if (write(fd, text, (size_t)length) !=3D length) {
-say("WRITE_FAILED path=3D%s errno=3D%d\n", path, errno);
-close(fd);
-return -1;
-}
-close(fd);
-say("WRITE_OK path=3D%s\n", path);
-return 0;
-}
-
-static char *read_file(const char *path, size_t limit, size_t *length_out)
-{
-size_t capacity =3D 4096, used =3D 0;
-char *buffer =3D malloc(capacity + 1);
-int fd;
-
-if (!buffer)
-return NULL;
-fd =3D open(path, O_RDONLY | O_CLOEXEC);
-if (fd < 0) {
-say("READ_OPEN_FAILED path=3D%s errno=3D%d\n", path, errno);
-free(buffer);
-return NULL;
-}
-for (;;) {
-ssize_t got;
-
-if (used =3D=3D capacity) {
-char *grown;
-
-if (capacity >=3D limit)
-break;
-if (capacity * 2 > limit)
-capacity =3D limit;
-else
-capacity *=3D 2;
-grown =3D realloc(buffer, capacity + 1);
-if (!grown) {
-free(buffer);
-close(fd);
-return NULL;
-}
-buffer =3D grown;
-}
-got =3D read(fd, buffer + used, capacity - used);
-if (got < 0) {
-if (errno =3D=3D EINTR)
-continue;
-say("READ_FAILED path=3D%s errno=3D%d\n", path, errno);
-break;
-}
-if (got =3D=3D 0)
-break;
-used +=3D (size_t)got;
-}
-close(fd);
-buffer[used] =3D '\0';
-if (length_out)
-*length_out =3D used;
-return buffer;
-}
-
-static int count_substring(const char *haystack, const char *needle)
-{
-int count =3D 0;
-size_t needle_length =3D strlen(needle);
-
-if (!needle_length)
-return 0;
-while ((haystack =3D strstr(haystack, needle)) !=3D NULL) {
-count++;
-haystack +=3D needle_length;
-}
-return count;
-}
-
-int main(void)
-{
-char *trace_buffer =3D NULL, *summary =3D NULL, *klog =3D NULL;
-size_t trace_length =3D 0, summary_length =3D 0;
-int module_fd, module_rc;
-int trace_dir_ok;
-const char *trace_dir =3D "/trace";
-int trace_used =3D 0;
-
-say("ICC_TEST_BEGIN\n");
-mount_filesystem("proc", "/proc", "proc");
-mount_filesystem("sysfs", "/sys", "sysfs");
-mount_filesystem("debugfs", "/debug", "debugfs");
-mount_filesystem("tracefs", "/trace", "tracefs");
-
-if (access("/trace/current_tracer", F_OK) !=3D 0)
-trace_dir =3D "/debug/tracing";
-trace_dir_ok =3D access("/trace/current_tracer", F_OK) =3D=3D 0 ||
-      access("/debug/tracing/current_tracer", F_OK) =3D=3D 0;
-say("TRACE_DIR=3D%s usable=3D%d\n", trace_dir, trace_dir_ok);
-
-if (trace_dir_ok) {
-char path[256];
-
-snprintf(path, sizeof(path), "%s/tracing_on", trace_dir);
-write_text(path, "0\n");
-snprintf(path, sizeof(path), "%s/current_tracer", trace_dir);
-write_text(path, "nop\n");
-
-/* Show whether the compiler kept the callback name. */
-snprintf(path, sizeof(path), "%s/available_filter_functions",
-trace_dir);
-trace_buffer =3D read_file(path, 8U * 1024U * 1024U, &trace_length);
-if (trace_buffer) {
-say("AVAILABLE_FILTER_FUNCTIONS_BYTES=3D%zu\n",
-   trace_length);
-say("AVAILABLE_HAS_SET=3D%d\n",
-   strstr(trace_buffer,
-  "exynos_generic_icc_set") !=3D NULL);
-free(trace_buffer);
-trace_buffer =3D NULL;
-}
-
-snprintf(path, sizeof(path), "%s/set_ftrace_filter", trace_dir);
-write_text(path, "exynos_generic_icc_set\n");
-snprintf(path, sizeof(path), "%s/current_tracer", trace_dir);
-write_text(path, "function\n");
-snprintf(path, sizeof(path), "%s/tracing_on", trace_dir);
-write_text(path, "1\n");
-trace_used =3D 1;
-}
-
-errno =3D 0;
-module_fd =3D open("/harness.ko", O_RDONLY | O_CLOEXEC);
-if (module_fd < 0) {
-say("MODULE_OPEN_FAILED errno=3D%d\n", errno);
-} else {
-errno =3D 0;
-module_rc =3D (int)syscall(SYS_finit_module, module_fd, "", 0);
-say("MODULE_LOAD rc=3D%d errno=3D%d\n", module_rc,
-   module_rc < 0 ? errno : 0);
-close(module_fd);
-}
-
-if (trace_used) {
-char path[256];
-
-snprintf(path, sizeof(path), "%s/tracing_on", trace_dir);
-write_text(path, "0\n");
-snprintf(path, sizeof(path), "%s/trace", trace_dir);
-trace_buffer =3D read_file(path, 4U * 1024U * 1024U,
-&trace_length);
-if (trace_buffer) {
-say("TRACE_BYTES=3D%zu\n", trace_length);
-say("TRACE_SET_CALLS=3D%d\n",
-   count_substring(trace_buffer,
-   "exynos_generic_icc_set"));
-say("TRACE_SET_FROM_ICC_NODE_ADD=3D%d\n",
-   count_substring(trace_buffer,
-   "exynos_generic_icc_set <-icc_node_add"));
-say("TRACE_SET_FROM_ICC_SYNC_STATE=3D%d\n",
-   count_substring(trace_buffer,
-   "exynos_generic_icc_set <-icc_sync_state"));
-say("TRACE_DUMP_BEGIN\n%s\nTRACE_DUMP_END\n",
-   trace_buffer);
-free(trace_buffer);
-trace_buffer =3D NULL;
-}
-}
-
-summary =3D read_file("/debug/interconnect/interconnect_summary",
-   1024U * 1024U, &summary_length);
-if (summary) {
-say("ICC_SUMMARY_BYTES=3D%zu\n", summary_length);
-say("ICC_SUMMARY_HAS_BUS=3D%d\n",
-   strstr(summary, "bus-dmc") !=3D NULL ||
-   strstr(summary, "bus_dmc") !=3D NULL);
-say("ICC_SUMMARY_BEGIN\n%s\nICC_SUMMARY_END\n", summary);
-free(summary);
-summary =3D NULL;
-}
-
-klog =3D malloc(2U * 1024U * 1024U + 1U);
-if (klog) {
-int klog_bytes =3D klogctl(3 /* SYSLOG_ACTION_READ_ALL */, klog,
-2 * 1024 * 1024);
-
-if (klog_bytes < 0) {
-say("KLOG_READ_FAILED errno=3D%d\n", errno);
-} else {
-char *warning;
-
-klog[klog_bytes] =3D '\0';
-warning =3D strstr(klog, "WARNING:");
-say("KLOG_BYTES=3D%d\n", klog_bytes);
-say("KLOG_WARNING_COUNT=3D%d\n",
-   count_substring(klog, "WARNING:"));
-say("KLOG_UNKNOWN_OBJECT=3D%d\n",
-   count_substring(klog,
-   "called for unknown object"));
-say("KLOG_HAS_PM_QOS_FRAME=3D%d\n",
-   count_substring(klog,
-   "__dev_pm_qos_update_request"));
-say("KLOG_HAS_SET_FRAME=3D%d\n",
-   count_substring(klog, "exynos_generic_icc_set"));
-if (warning) {
-size_t left =3D (size_t)(klog + klog_bytes -
-      warning);
-
-if (left > 6000)
-left =3D 6000;
-say("KLOG_WARN_BEGIN\n%.*s\nKLOG_WARN_END\n",
-   (int)left, warning);
-}
-}
-free(klog);
-}
-
-say("ICC_TEST_END\n");
-fflush(stdout);
-sync();
-(void)reboot(RB_POWER_OFF);
-for (;;)
-pause();
-return 0;
-}
-
-=3D=3D=3D=3D=3D icc_probe_harness.c =3D=3D=3D=3D=3D
-
-/*
- * Test fixture for the Exynos generic interconnect probe.
- *
- * The driver is normally instantiated by the Exynos bus devfreq driver on
- * Samsung SoC device trees.  This module provides the same platform-device
- * relation on a generic QEMU guest: a parent device carrying the bus
- * device-tree node and a child platform device named "exynos-generic-icc".
- * The target driver and the interconnect core run unmodified.
- */
-#include <linux/err.h>
-#include <linux/init.h>
-#include <linux/kernel.h>
-#include <linux/module.h>
-#include <linux/of.h>
-#include <linux/of_fdt.h>
-#include <linux/platform_device.h>
-
-#include "harness_dtb.h"
-
-static struct platform_device *fixture_parent;
-static struct platform_device *fixture_child;
-
-static int __init fixture_init(void)
-{
-struct device_node *root =3D NULL;
-struct device_node *node;
-struct platform_device *parent;
-int ret;
-
-if (!of_fdt_unflatten_tree((const unsigned long *)harness_dtb, NULL,
-  &root) || !root) {
-pr_err("ICC_HARNESS: failed to unflatten device tree\n");
-return -ENODEV;
-}
-
-node =3D of_get_child_by_name(root, "bus-dmc");
-if (!node) {
-pr_err("ICC_HARNESS: bus-dmc node not found\n");
-return -ENODEV;
-}
-
-parent =3D platform_device_alloc("exynos-bus-fixture",
-      PLATFORM_DEVID_NONE);
-if (!parent) {
-of_node_put(node);
-return -ENOMEM;
-}
-
-ret =3D platform_device_add(parent);
-if (ret) {
-platform_device_put(parent);
-of_node_put(node);
-return ret;
-}
-fixture_parent =3D parent;
-
-/*
-* The node comes from an unflattened test blob and has no sysfs kobject.
-* Attach it after device_add() so the device core does not try to create
-* an of_node symlink for it; the target driver reads it during probe.
-*/
-parent->dev.of_node =3D node;
-
-fixture_child =3D platform_device_register_data(&parent->dev,
-     "exynos-generic-icc",
-     PLATFORM_DEVID_AUTO,
-     NULL, 0);
-if (IS_ERR(fixture_child)) {
-ret =3D PTR_ERR(fixture_child);
-fixture_child =3D NULL;
-platform_device_unregister(fixture_parent);
-fixture_parent =3D NULL;
-return ret;
-}
-
-pr_info("ICC_HARNESS: exynos interconnect platform device registered\n");
-return 0;
-}
-
-static void __exit fixture_exit(void)
-{
-if (fixture_child)
-platform_device_unregister(fixture_child);
-if (fixture_parent)
-platform_device_unregister(fixture_parent);
-}
-
-module_init(fixture_init);
-module_exit(fixture_exit);
-MODULE_LICENSE("GPL");
-MODULE_DESCRIPTION("Platform-device fixture for Exynos interconnect
-probe testing");
-
-=3D=3D=3D=3D=3D icc_probe_harness.dts =3D=3D=3D=3D=3D
-
-/dts-v1/;
-
-/ {
-#address-cells =3D <1>;
-#size-cells =3D <1>;
-
-bus-dmc {
-#interconnect-cells =3D <0>;
-samsung,data-clock-ratio =3D <4>;
-};
-};
-
-=3D=3D=3D=3D=3D Kbuild =3D=3D=3D=3D=3D
-
-obj-m +=3D icc_probe_harness.o
-ccflags-y +=3D -I$(src)
-
-=3D=3D=3D=3D=3D build.sh =3D=3D=3D=3D=3D
-
-#!/usr/bin/env bash
-# Build the static init, the Exynos interconnect probe fixture module and t=
-he
-# initramfs.  KERNEL_BUILD must point at a prepared build directory whose
-# .config provides COMPILE_TEST, OF, PM, INTERCONNECT_EXYNOS, MODULES, BUG =
-and
-# the function tracer.
-set -euo pipefail
-
-here=3D$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-kernel=3D${KERNEL_BUILD:?set KERNEL_BUILD to the kernel build directory}
-cc=3D${CC:-gcc}
-out=3D"$here/artifacts"
-stage=3D"$out/module-src"
-
-mkdir -p "$out"
-rm -rf "$stage"
-mkdir -p "$stage"
-
-"$cc" -static -O2 -Wall -Wextra -Werror -o "$out/init" "$here/init.c"
-file "$out/init"
-sha256sum "$out/init"
-
-dtc=3D$(command -v dtc || true)
-if [ -z "$dtc" ]; then
-dtc=3D"$kernel/scripts/dtc/dtc"
-fi
-test -x "$dtc" || { echo "dtc not found; install device-tree-compiler"
->&2; exit 1; }
-"$dtc" -I dts -O dtb -o "$out/icc_probe_harness.dtb" \
-"$here/icc_probe_harness.dts"
-sha256sum "$out/icc_probe_harness.dtb"
-
-cp "$here/icc_probe_harness.c" "$here/Kbuild" "$stage/"
-python3 - "$out/icc_probe_harness.dtb" > "$stage/harness_dtb.h" <<'PY'
-import sys
-
-data =3D open(sys.argv[1], "rb").read()
-print("static const unsigned char harness_dtb[] __aligned(8) =3D {")
-for offset in range(0, len(data), 12):
-    print("\t" + ", ".join("0x%02x" % byte for byte in
-data[offset:offset + 12]) + ",")
-print("};")
-print("static const unsigned int harness_dtb_len __maybe_unused =3D %d;"
-% len(data))
-PY
-make -C "$kernel" M=3D"$stage" modules
-cp "$stage/icc_probe_harness.ko" "$out/harness.ko"
-sha256sum "$out/harness.ko"
-
-root=3D"$out/initramfs-root"
-rm -rf "$root"
-mkdir -p "$root"
-cp "$out/init" "$root/init"
-cp "$out/harness.ko" "$root/harness.ko"
-chmod 0755 "$root/init"
-chmod 0644 "$root/harness.ko"
-touch -d @0 "$root" "$root/init" "$root/harness.ko"
-
-(
-cd "$root"
-find . -print0 | LC_ALL=3DC sort -z | cpio --null -o --format=3Dnewc --owne=
-r=3D0:0
-) | gzip -n -9 > "$out/initramfs.cpio.gz"
-sha256sum "$out/initramfs.cpio.gz"
-gzip -t "$out/initramfs.cpio.gz"
-rm -rf "$root"
-
-=3D=3D=3D=3D=3D run-qemu.sh =3D=3D=3D=3D=3D
-
-#!/usr/bin/env bash
-# Run one already-built kernel in a fresh networkless QEMU software guest.
-set -uo pipefail
-
-here=3D$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-kernel=3D${1:?missing bzImage}
-log=3D${2:?missing output log}
-extra=3D${3:-}
-limit=3D${QEMU_TIMEOUT_SECONDS:-50}
-
-mkdir -p "$(dirname -- "$log")"
-test -r "$kernel"
-test -r "$here/artifacts/initramfs.cpio.gz"
-
-set +e
-timeout --foreground --signal=3DTERM --kill-after=3D2s "${limit}s" \
-qemu-system-x86_64 \
--machine q35 -accel tcg -cpu max -m 512M -smp 1 \
--kernel "$kernel" -initrd "$here/artifacts/initramfs.cpio.gz" \
--append "console=3DttyS0 rdinit=3D/init panic=3D1 loglevel=3D6 $extra" \
--display none -serial stdio -monitor none -no-reboot \
--nic none \
-</dev/null >"$log" 2>&1
-rc=3D$?
-set -e
-
-printf 'QEMU_EXIT=3D%s\n' "$rc" | tee -a "$log"
-exit "$rc"
-
-Best regards,
-Haocheng, Yihe
