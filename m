@@ -1,95 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798014795;
-	b=juTh4Q9ayP0LaXcRVXDUiId6dJE6haA3qOWob3lfqL73dpnCam/e0cUOMabBMhDddcgg
-	 nqt15HqniTkG2jbC6E211OJxnIoGMzmugRBeetMvFBN+xP9IJ6+hzXPlcMmteWTuihzTg
-	 MB1x6lhKWNuO7NDdDHMCi+svLVaJ0EturbWj4mxOMxNDrgbcJAYb12H+yUOHUfrkIjlIU
-	 QB8sLojF1uGef9lkoSklxqxBEGsrlcbTm5JkvIoZc/IkTzASfXutBKhwuyQJqRkj5fRqY
-	 C9M3E+OGZeReFc8jI4H5X6zH7cbGGtxcUe8gO0y7YC/XMyRobLxo3sWf6UCz/QbtWbw==
+	t=1798014843;
+	b=oDaQeNGXI7k6XHQfXuO5UXtJB3RC8x8cZyXvqu1yiODTz2l8XUdr+VKsbZslGYIY6/nY
+	 O1uihWev3/dM2igXp9A8jzobwlkXqnvmb9qhkb/9Bg0Ibbh6e7kYpLdI7KCmHxnMffsXJ
+	 v7ngU5mBuNya2wLyHiKw7lpxEuduR2w6KRCSavPhAraAiKqxJSjvF0iJ2Ah5CSsmzCIjF
+	 YyGiD9UVLirlQW+IEITzKiePUh9HBUe+XfyNRgCvabwJr8Sl/FswXmRNg9t15CzJBmK7s
+	 SLDSK6ZgLdF0P4fX7L33qrTsEYWaQ2LJYEFlqGMVb8EtzYhlSTgVFkBe2KcFfwxRkAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014795;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=YZTNJvED7ccr81ueHenP67f9nB89Ub3Uq6p/ayyR+Uo=;
-	b=Ja8XN7mo27iAnC6ukQUwdK+rUU6UNBeNc+KxMr4JY5AA7JXCkWiaEuOed4Gg1hXYqmZj
-	 UxN07GaU/ktO7O1MxprWhx1C22T/kzVOEaKV56SLCer0p6JCu11iNlndC/7WuyrtuajK2
-	 /uoLpI6PS4goQsYcbd+JghhGIPHe+l9EhR7YC+ZmJezgmI8dx2zX6qGSffIKs3pHdxbAY
-	 pEWja/EqMNP8HlSN7Ciq2yeuAjXCN3l8tmdwber4PajPuKvs2MX0LCwPhUBnUUMSvZjOK
-	 6Ms8d8ydOacaU0kf08RT1PrAiWrG1zOgpP4FKrN20ckAORMfGopES7myzcWrQ0+DOjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014843;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=/P7Fscfv7NfU+7EH+DRQuoqqqPF1hliEC5hGofW7HLI=;
+	b=J+uXVp388PA9LcotlEUpLLKn4dZ8n56g0FDb2oLU2XrJykpncMRHEMU9S4kcPfl1SP3R
+	 ZcZVKysU3IQ3Op7MpIob7tFyoiYyaed1ocy3Ze49i04s0581vkk7NnVEgVOo9Bc/JFqFl
+	 CeUIVQmWyFgpWB05YtfkuX9w//IgW2korf8MKbpq+0E/1QchkZQUkivIAQnZzLk0coOc7
+	 4oPlZNAvqHYzb843UBpuyMrS/sCaT6V1TAhMbji4jP912B0uNqYObekJk/KdayJiMGtlk
+	 g0BxoRRWiPdMSO+k0SBTAXL59XKD+Ila8pUPIz33TjkPRYTw640rSi1bCTKQvBD+EaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VNnT1jSv;
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epTgXJ1n;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E27D606A31A
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 08:33:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E27D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B43606A31A;
+	Wed, 23 Dec 2026 08:34:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VNnT1jSv
-Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f45440bab6so6475465ad.0
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 00:33:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798014793; x=1798619593; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YZTNJvED7ccr81ueHenP67f9nB89Ub3Uq6p/ayyR+Uo=;
-        b=VNnT1jSvutHJoILbgFM/VbIST+6lSOq0gH3w5MKNzpZzT05A5JMxTkIBtvODvSGF4c
-         4zOecsvU4rlYXMyBJxrHDN06p0mvbhW5gH1y5wu8Ff6OaJS3SDqbT+iXIfur6RVj+sYM
-         N7gFwU3OeNuU1/F3suSZWBnles49xGuDlj/OJv3AAvFXwvtgtT073/h3ec+ywpF/dFNe
-         6GhyiTBodYqYB8uDreiZre9V/YY0R81jEmCIiUQPUQtYeqBM+7BdmgkptzP7kVmi5ScL
-         lcphNkcthgAkVC13gO4iWa/Uuo2q5LflEenT4/OGoDI/GPET9HY6DzuUKYjAXneiXFN/
-         zz+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798014793; x=1798619593;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YZTNJvED7ccr81ueHenP67f9nB89Ub3Uq6p/ayyR+Uo=;
-        b=misiYwzblZzQo0MS3t+ymngITpVjoHgm3OPltRjbUlxh+Z3pLZbffXSa5U9UhTTrJh
-         aBrDPNR4qxG2itECJ29frt97pHzpgDSa4+cXr1mNvszZbdxOZB4aA2tYDTbvaAnTbzxX
-         egVSp2Bml5J5NWMeC/l0kdGNaTZn0tqWan9YZ+nLTCf+zqbCNXhEuaOreTfVdn8Dn/w4
-         /bf8kaAUKIbbTPsdTGdvvUQ0s56ozYR7QIxqhZMXxc6DYUyazPPDtFLHGbkEnu82FSeI
-         iVvk8gxcIvZK70TfjeIOH8YVhTj/QLWSZQxkd++KdsHm1H0J052UZGU9FYrTmJ6ncY14
-         ZxYA==
-X-Forwarded-Encrypted: i=1; AL+hErFk87umXnKm+Jr3YiBN80zzfLHegGoPZ2VEtvaj2mxwaTm7CVCLR9wUvaz4vFaqzx0VyrTQhIw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGtkKF5k/LqGar+i55flKvnf/CXL6u0y9y73OtTC6WAHAIHyQFp
-	6rUZmSAlc7bF9wgIkyqNPirVpU+wJ2xIuhrdi6ftx0QFVKMjZenEuElV
-X-Gm-Gg: AZFdTZdsHEX69CQixh1Unu3PpDxvqzYYKh+rJvu0MFvEpcK8vKT0NOI5q1rAdnDN3li
-	R26x9j05qd6DqR2V8fJrudv9KOxZisP4P7F2OzbSPYygJinCpz1jndcemjgze28gHiaoWjzQSzm
-	EZsBI/+qC54stxNgzeFZVPtwqlTEmncHIKgqg/MsWutheRSuZRW1IFzv4oQAANlIw4+q/neBN2W
-	GuFTh/g4j34hvrjIweejceLR7vnYsYyzG6YA7DJzrPf4zSSIGVb7t1cpMyjTzsPZ+skUFkqcCof
-	vOfFDZrsZ8sK0XxkrAglf3Qe8wJhQE+LZnVOHCghclpoZYKSg7btpIuihJgpvlQDb88rMRDlVTS
-	LOAohLIV1oeJfnzG4e8TozexyuS+cDZoCRKqSZnjI1jMHPVX+ytbbkK1yK0UXxa6+02ef7/bj10
-	KR+k/61KKwUAEGjoKacWVJSyyM/txkg25PIvP/ClW1WnjT0PKo12J5QwIJGm7TNaIEVVtHrrcDD
-	FMh3X+4MXjr3cN7FDLYWsyXzmVBt45OkZvQjfs78n97ljzzLcWow622OlQOOmgKQQ/WvFyBk1Fz
-	2+eZMyuCOMLX0ei4PpVAEAHmIvwCti4lZUpdoCzDh++cOqboCFiV3/BXBGjnHV43FTF7/7EORpD
-	2dk29p7E8zCH5QET8aIThvxXP7JdTAMLQhA==
-X-Received: by 2002:a17:903:2b0f:b0:2f5:643a:a870 with SMTP id d9443c01a7336-2f7723d6109mr40314275ad.54.1798014793396;
-        Wed, 23 Dec 2026 00:33:13 -0800 (PST)
-Received: from BIH-L-56496.youdao.internal ([103.135.240.82])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51bf4dsm88282325ad.66.2026.12.23.00.33.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 00:33:13 -0800 (PST)
-From: Wendi Mao <maowendi230@gmail.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: linux-spi@vger.kernel.org,
-	Wendi Mao <maowendi230@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] spi: oc-tiny: Set SPI mode in prepare_message before asserting CS
-Date: Wed, 23 Dec 2026 16:32:54 +0800
-Message-ID: <20261223083256.1807-2-maowendi230@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.1
-In-Reply-To: <20261223083256.1807-1-maowendi230@gmail.com>
-References: <20261223083256.1807-1-maowendi230@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epTgXJ1n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE4C51F000DE;
+	Wed, 23 Dec 2026 08:34:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798014843;
+	bh=/P7Fscfv7NfU+7EH+DRQuoqqqPF1hliEC5hGofW7HLI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=epTgXJ1naPMrcHiQm1X52mA4Q0xE1b13itMCQ0mlYvjF2WNAZLGIWFIIv5k1B22XB
+	 5y7VK+sIDjTTLm96yFBUqk2TqzzVo5smyaDrJUQO/lGQ4UA5ND5bX1p+XqUhmDGO7i
+	 46oeEF7+8yTYhRo5FrapMIqNnamKV0K8vpmKE1+DIri/dHZFvudChskPJ2De8ei4mf
+	 4yVgLEWgnl89S3h9dx5CIDyYs75hpgnwV9pLKRXp8p/3JVpd1DRM/rU6vF9NF1poi+
+	 BR3St0UYDajNA1/6Thw1ynXdZkVY1hiF/dF+c3eC8nk15e8toPgjS013qapZJlMeSV
+	 Mm/N5tyPVx2GA==
+Subject: Re: [PATCH] gve: free XSK buffer when DQO redirect fails
+From: netdev-bot+sashiko@kernel.org
+To: l1za0.sec@gmail.com
+Cc: joshwash@google.com, hramamurthy@google.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, jordanrhee@google.com,
+ nktgrg@google.com, kees@kernel.org, eddiephillips@google.com,
+ maolson@google.com, jeroendb@google.com, willemb@google.com,
+ pkaligineedi@google.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ bpf@vger.kernel.org, l1zao@zju.edu.cn, stable@vger.kernel.org
+Date: Wed, 23 Dec 2026 08:34:01 +0000
+Message-ID: <179801484151.179043.13385521005262785384@kernel.org>
+In-Reply-To: <20261219082030.725312-1-l1za0.sec@gmail.com>
+References: <20261219082030.725312-1-l1za0.sec@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,88 +67,161 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The driver has two issues with how it programs the SPI mode into
-TINY_SPI_CONTROL:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-1. tiny_spi_setup() stores spi->mode & SPI_MODE_X_MASK in the
-   controller-wide struct tiny_spi (hw->mode). When multiple devices
-   with different modes share the bus, setting up one device overwrites
-   hw->mode for all others.
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
 
-2. tiny_spi_setup_transfer() writes TINY_SPI_CONTROL from
-   spi_bitbang_transfer_one(), which runs after the SPI core has already
-   asserted the GPIO chip select in spi_transfer_one_message(). In the
-   OpenCores tiny_spi core, SCLK idles at the CPOL level driven from
-   TINY_SPI_CONTROL, so updating CPOL while chip select is active
-   toggles SCLK on a selected device and produces a spurious clock edge
-   for CPOL=1 transfers (on the first transfer after reset or when
-   switching from a CPOL=0 device to a CPOL=1 device).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Write msg->spi->mode & SPI_MODE_X_MASK to TINY_SPI_CONTROL in a new
-->prepare_message() callback, which the SPI core calls before asserting
-chip select, and drop the shared hw->mode field.
+- [High] The fix is incomplete, and its commit message gives a wrong
+  reason for leaving XDP_TX unchanged.
 
-Fixes: ce792580ea2c ("spi: add OpenCores tiny SPI driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wendi Mao <maowendi230@gmail.com>
----
- drivers/spi/spi-oc-tiny.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the patch's
+  premise, "A failed redirect leaves ownership of the XSK buffer with…
 
-diff --git a/drivers/spi/spi-oc-tiny.c b/drivers/spi/spi-oc-tiny.c
-index 1cd2a934c..cc369bdea 100644
---- a/drivers/spi/spi-oc-tiny.c
-+++ b/drivers/spi/spi-oc-tiny.c
-@@ -44,7 +44,6 @@ struct tiny_spi {
- 	unsigned int baudwidth;
- 	unsigned int baud;
- 	unsigned int speed_hz;
--	unsigned int mode;
- 	unsigned int len;
- 	unsigned int txc, rxc;
- 	const u8 *txp;
-@@ -63,6 +62,15 @@ static unsigned int tiny_spi_baud(struct spi_device *spi, unsigned int hz)
- 	return min(DIV_ROUND_UP(hw->freq, hz * 2), (1U << hw->baudwidth)) - 1;
- }
- 
-+static int tiny_spi_prepare_message(struct spi_controller *host,
-+				    struct spi_message *msg)
-+{
-+	struct tiny_spi *hw = spi_controller_get_devdata(host);
-+
-+	writel(msg->spi->mode & SPI_MODE_X_MASK, hw->base + TINY_SPI_CONTROL);
-+	return 0;
-+}
-+
- static int tiny_spi_setup_transfer(struct spi_device *spi,
- 				   struct spi_transfer *t)
- {
-@@ -74,7 +82,6 @@ static int tiny_spi_setup_transfer(struct spi_device *spi,
- 			baud = tiny_spi_baud(spi, t->speed_hz);
- 	}
- 	writel(baud, hw->base + TINY_SPI_BAUD);
--	writel(hw->mode, hw->base + TINY_SPI_CONTROL);
- 	return 0;
- }
- 
-@@ -86,7 +93,6 @@ static int tiny_spi_setup(struct spi_device *spi)
- 		hw->speed_hz = spi->max_speed_hz;
- 		hw->baud = tiny_spi_baud(spi, hw->speed_hz);
- 	}
--	hw->mode = spi->mode & SPI_MODE_X_MASK;
- 	return 0;
- }
- 
-@@ -220,6 +226,7 @@ static int tiny_spi_probe(struct platform_device *pdev)
- 	host->bus_num = pdev->id;
- 	host->mode_bits = SPI_CPOL | SPI_CPHA | SPI_CS_HIGH;
- 	host->setup = tiny_spi_setup;
-+	host->prepare_message = tiny_spi_prepare_message;
- 	host->use_gpio_descriptors = true;
- 
- 	hw = spi_controller_get_devdata(host);
+--
+
+gve: free XSK buffer when DQO redirect fails
+
+This patch frees the XSK buffer in gve_xsk_done_dqo() when
+xdp_do_redirect() fails on a DQO AF_XDP zero-copy queue. The goal is to
+stop leaking the UMEM frame. The XDP_TX error path is left as it is.
+
+> Keep XDP_TX error handling unchanged because it has separate ownership
+> and conversion failure cleanup.
+
+[Severity: High]
+Is the XDP_TX path really fine here? The conversion failure cleanup in
+gve_xdp_tx_dqo() only runs when xdp_convert_buff_to_frame() returns NULL:
+
+drivers/net/ethernet/google/gve/gve_rx_dqo.c:gve_xdp_tx_dqo() {
+	xdpf = xdp_convert_buff_to_frame(xdp);
+	if (unlikely(!xdpf)) {
+		if (rx->xsk_pool)
+			xsk_buff_free(xdp);
+		return -ENOSPC;
+	}
+	...
+	err = gve_xdp_xmit_one_dqo(priv, tx, xdpf);
+	spin_unlock(&tx->dqo_tx.xdp_lock);
+
+	return err;
+}
+
+In zero-copy mode the rxq memory model is MEM_TYPE_XSK_BUFF_POOL, so the
+conversion goes through xdp_convert_zc_to_xdp_frame(). That function:
+
+  - allocates a new page with dev_alloc_page()
+  - copies the packet into it
+  - sets mem_type to MEM_TYPE_PAGE_ORDER0
+  - calls xsk_buff_free(xdp) and returns the new xdpf
+
+After that, the caller owns the page.
+
+gve_xdp_xmit_one_dqo() can then fail without taking ownership of xdpf:
+
+drivers/net/ethernet/google/gve/gve_tx_dqo.c:gve_xdp_xmit_one_dqo() {
+	if (unlikely(!gve_has_tx_slots_available(tx, num_descs)))
+		return -EBUSY;
+
+	pkt = gve_alloc_pending_packet(tx);
+	if (unlikely(!pkt))
+		return -EBUSY;
+	...
+err:
+	pkt->xdpf = NULL;
+	pkt->num_bufs = 0;
+	gve_free_pending_packet(tx, pkt);
+	return err;
+}
+
+On that error, gve_xsk_done_dqo() only increments xdp_tx_errors, and
+gve_rx_xsk_dqo() only calls gve_free_buf_state(). Nothing else keeps the
+xdpf pointer.
+
+Does this leak the page allocated by xdp_convert_zc_to_xdp_frame() on every
+failed XDP_TX in zero-copy mode? One example is the XDP TX ring being full
+under load.
+
+The non-XSK path doesn't have this problem. There the xdpf lives inside
+the RX buffer, and gve_xdp_done_dqo() calls gve_free_buffer() on error.
+
+Could gve_xdp_tx_dqo() call xdp_return_frame(xdpf) when
+gve_xdp_xmit_one_dqo() fails and rx->xsk_pool is set? The commit message's
+statement about XDP_TX would then need updating too.
+
+> diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+> index b4dbfb1ba39b0..349b42d60fc2d 100644
+> --- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+> +++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+> @@ -687,8 +687,10 @@ static void gve_xsk_done_dqo(struct gve_priv *priv, struct gve_rx_ring *rx,
+>  			goto err;
+>  		break;
+>  	case XDP_REDIRECT:
+> -		if (unlikely(xdp_do_redirect(priv->dev, xdp, xprog)))
+> +		if (unlikely(xdp_do_redirect(priv->dev, xdp, xprog))) {
+> +			xsk_buff_free(xdp);
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. The
+commit message says "A failed redirect leaves ownership of the XSK buffer
+with the driver". Is that true for every redirect target?
+
+It is true for XSKMAP redirects and for conversion failure (-EOVERFLOW).
+For DEVMAP, DEVMAP_HASH and ifindex redirects, xdp_do_redirect() converts
+the buffer first:
+
+net/core/filter.c:xdp_do_redirect() {
+	...
+	return __xdp_do_redirect_frame(ri, dev, xdp_convert_buff_to_frame(xdp),
+				       xdp_prog);
+}
+
+For a ZC buffer, this conversion allocates a new page and already calls
+xsk_buff_free(xdp).
+
+__xdp_do_redirect_frame() can still fail after that, with -ENOENT, -EINVAL
+for a missing ifindex, or -EBADRQC. __xdp_enqueue() can also fail:
+
+  - -EOPNOTSUPP when the target lacks NETDEV_XDP_ACT_NDO_XMIT
+  - -ENETDOWN or -EMSGSIZE from xdp_ok_fwd_dev()
+
+The error label only traces and returns:
+
+net/core/filter.c:__xdp_do_redirect_frame() {
+	...
+err:
+	_trace_xdp_redirect_map_err(dev, xdp_prog, fwd, map_type, map_id, ri->tgt_index, err);
+	return err;
+}
+
+Can this leak the copied page on each failed non-XSKMAP redirect from a
+zero-copy queue? The driver never sees xdpf, so it has no way to free it.
+
+In that case, the new xsk_buff_free(xdp) here frees an xskb that was
+already freed. It does no harm only because xp_free() returns early:
+
+net/xdp/xsk_buff_pool.c:xp_free() {
+	if (!list_empty(&xskb->list_node))
+		return;
+	...
+}
+
+The core redirect error path seems to have been written for drivers whose
+xdpf lives inside their own RX buffer. It doesn't handle frames that the
+core allocated during ZC conversion.
+
+>  			goto err;
+> +		}
+>  		break;
+>  	}
+
 -- 
-2.17.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219082030.725312-1-l1za0.sec%40gmail.com
