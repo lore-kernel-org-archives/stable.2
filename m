@@ -1,85 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031867;
-	b=AmxujXF83ryxWsNz0DrjtXeUaJNglSM8+wNb0KacrXXE+Mx1qquyyF87qPXLTcSTHfA4
-	 dS2d9mUwmjKQvzh0DyCqjIISl38eHzL+EgFxRixj1G4OCdPIH35vJoC5mEmWjbWLNeGO9
-	 J4hLl0teWGEtwxYfbeNY+Y4kHkpihgihibt+vMlClxqFLoYrdcQCCucUpp92+yRljc8WK
-	 untblV6gIQTInOWB7UbbamfI91nQHEc5CtJb0ek/8nl2VsxD49JEHdsQgpiv+eeBH3K8T
-	 eAIAMPlP8P67kPqIQjzuDWMhKqfyG+3mDSQqMlHuMl16MAQVGNEcAdNwdDi6JC11UIQ==
+	t=1798031920;
+	b=inuk8sQ2yZwJdVjM+2yX92Y9xiPDyeVvi6dy3TC7tZKSRgpF88YgRJh/U4lQAqojDLsu
+	 c9SOjRInLIMIVrmuHVRBp5ubcMuYZs2RwJZaxtpnFlswA3BqXEMzrpOr8jx2246aGo9R7
+	 0tiVKQig9PV5kQSvWaaXpGQdpkS9sxPPd/UycVla0CUI6ClMnQroaFi6P0wEjiIEGGMGh
+	 5SSi1hylD8g5ctsOwtCkRCkOqvEJ13b/MqM9eFz7PClG1Kp61vQOEB/uD9F8yOCiy9jba
+	 saabrSwKJ3/dRjVRlA4Br6qu00iC4uApbm+yctbOjys+jIHpjbZrQuQHEi25bW/4zhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031867;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
-	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=CMm5QrWUmpnIcOfAMF5+Je8NUW9G/qTWkBasf7IXBy0=;
-	b=0l2jkxXwbPBByb9HnDSrkJs1qjTSsPikuA9or7r/DGuCBwuAwGTTnK0Pb0aDS75uz+jG
-	 gFDeZNiYtzJOHSADd2psglosaB4uzg3zyeqjTp1BuRLxy6McAPl6Pxt2Ivg74l0ACd6ZS
-	 6f/9dkLy1Cpwu8Svw8hzmSGMi5F/7rJC1dBUX3lHEfpxq9OrXBMI4Eni+97t9mGezKd9k
-	 EbyxS8QykT/6Bh6zWluIfbcw2db7JDZKcl8M30h+nrimHksrKNBryH4wbYhLCJm/cju5D
-	 P6TYUGIjg42L2ze8Cne2Er24j79hbM9M17gfAcjk7IWjJTr8BCWs8hymdsBYGTR72DQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031920;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=JA6abHd1pvtY0qDWnqwZvrEgkg95SUrH4QumilbRp10=;
+	b=i1fukqbFqN4dZ5hpwUmNAXNNB9uZWN3nYnNBee7it1dAdqyEOVgv9yJtwFT3cizv06mA
+	 atN0yXDHysGoRqVUQiedN+UNp0uE5ifgXqdHccMy3f2ORqrOhpgvfCdPOUVKtK0ZIqhXn
+	 GXxESrEg4xtqN9hhTwTQXgD0cVJctN2E/no8LQxF3dJzWvmySCUHexfmMV/Rq34tRFytE
+	 LDUQ1yuVAENwqhxWuNX8PGkVW36AJHwQLxJoLi9fFwBCmQdQc0ICT+pM+QxmIevEJ5nFx
+	 /mCvuttq8fZiEPgxfJPwrwAZSfUz7nrwHaxJEHCv4khZ4oXsmUO1wLfYCFLcUZeSGHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aF/eYQr/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j+gzpTSq;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85FA8606A31A;
-	Wed, 23 Dec 2026 13:17:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED03E606A31A;
+	Wed, 23 Dec 2026 13:18:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED03E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aF/eYQr/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19EF31F000D9;
-	Wed, 23 Dec 2026 13:17:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798031867;
-	bh=CMm5QrWUmpnIcOfAMF5+Je8NUW9G/qTWkBasf7IXBy0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=aF/eYQr/kw4T55tuezamUMGQ67fwt/ym7qs4XNodj9BaAwexMXarwAJEtahGaKAZ7
-	 4tNLmbUAtSfOkiAoR3nqZ24xFufDQHKA5mXAwuVKAn50bDCDTPPmn2rJVPvtur17Q0
-	 qwknYVYUs2zH1KgM/5nwRlloLs9DL79cp9Sl5f6KeOa4GuCw8Yq9X3GEZFhwXGizHZ
-	 8X8MQxXIGBZ2nLmOpH6fVG+z/8/0dTP35j1xiNyoSbX95lSjy5EHy7/djtJYN7dP9p
-	 u8OyMJ6Qqay7HCYvSgwei6QxqFHnlRsJfXy098qyrpS4J9Dtu7OgNTaDX2Cu5BkjL/
-	 Wbp6YRFPYuKOg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xgMDx-0000000EvUr-0qIS;
-	Wed, 23 Dec 2026 13:17:45 +0000
-Date: Wed, 23 Dec 2026 13:19:40 +0000
-Message-ID: <87v74km8wj.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Justin He <Justin.He@arm.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	nd <nd@arm.com>,
-	Wei Lin Chang
-	<WeiLin.Chang@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly
-	<Joey.Gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki Poulose
-	<Suzuki.Poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas
-	<Catalin.Marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>,
-	"linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>,
-	"stable@vger.kernel.org"
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
-In-Reply-To: <AS2PR08MB9786D7A973D63EA42A800153F727A@AS2PR08MB9786.eurprd08.prod.outlook.com>
-References: <20261223102653.63935-1-justin.he@arm.com>
-	<861p7844le.wl-maz@kernel.org>
-	<AS2PR08MB9786D7A973D63EA42A800153F727A@AS2PR08MB9786.eurprd08.prod.outlook.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j+gzpTSq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798031920; x=1829567920;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=JA6abHd1pvtY0qDWnqwZvrEgkg95SUrH4QumilbRp10=;
+  b=j+gzpTSqa/2lWevqfpfyJbGaGfCDI4+lhNpLl2uCQbkURSVrOIlwiKGO
+   0O9TCCGCxcdQC1uRA2YabQsMHJ3hS9OQqZpexLMssNAxKn5h+HfdKfru+
+   DtWXG8l1cxTr/vqfyJ4Rj01iTHdDoQ17OjeQ32P/I/jreQk270uu/NTZH
+   T6qbF7DOGkCO7yk61wQJX3w3/iuJx61MX00WLcmQyxH/yj0s73LK2OXms
+   l61EdK5fpNWfpQx8JSSNtb4eD5Unod6eyvhXG39SddnP2yTFcV6A40A4a
+   +YBC1R+VgKR2yBS328v16x1HTaLih/WyN9p87K+UieJt62WVwp7D7L481
+   w==;
+X-CSE-ConnectionGUID: 7XStWNFpSoiJ7zkamnQ6pg==
+X-CSE-MsgGUID: +2IlQ8l4RW6b8T8QprimdA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7008525"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7008525"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 05:18:39 -0800
+X-CSE-ConnectionGUID: +PPAA+CqRHiFaS1ea1LFgA==
+X-CSE-MsgGUID: l/M3EpeHR5Sq4478qvoA0w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19023814"
+Received: from mev-dev.igk.intel.com ([10.237.112.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 05:18:36 -0800
+Date: Wed, 23 Dec 2026 14:12:05 +0100
+From: Michal Swiatkowski <michal.swiatkowski@linux.intel.com>
+To: Damien Claisse <d.claisse@criteo.com>
+Cc: "konstantin.ilichev@intel.com" <konstantin.ilichev@intel.com>,
+	"michal.swiatkowski@linux.intel.com" <michal.swiatkowski@linux.intel.com>,
+	"intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
+	"anthony.l.nguyen@intel.com" <anthony.l.nguyen@intel.com>,
+	"przemyslaw.kitszel@intel.com" <przemyslaw.kitszel@intel.com>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"aleksandr.loktionov@intel.com" <aleksandr.loktionov@intel.com>,
+	"jacob.e.keller@intel.com" <jacob.e.keller@intel.com>,
+	"aleksander.lobakin@intel.com" <aleksander.lobakin@intel.com>,
+	"maciej.fijalkowski@intel.com" <maciej.fijalkowski@intel.com>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
+	"davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@kernel.org" <edumazet@kernel.org>,
+	"kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: Re: [PATCH iwl-net v2] ice: fix MSI-X max capped by the default
+ queue count
+Message-ID: <ayvIpcAUnOzc/VrF@mev-dev.igk.intel.com>
+References: <20261223114740.1528885-1-d.claisse@criteo.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -88,80 +92,128 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: Justin.He@arm.com, oupton@kernel.org, nd@arm.com, WeiLin.Chang@arm.com, fuad.tabba@linux.dev, Joey.Gouly@arm.com, seiden@linux.ibm.com, Suzuki.Poulose@arm.com, yuzenghui@huawei.com, Catalin.Marinas@arm.com, will@kernel.org, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223114740.1528885-1-d.claisse@criteo.com>
 
-On Wed, 23 Dec 2026 12:58:58 +0000,
-Justin He <Justin.He@arm.com> wrote:
->=20
-> > > diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c
-> > b/arch/arm64/kvm/vgic/vgic-v3-nested.c
-> > > index 82bfc4d4f122..2e1fdbbad83a 100644
-> > > --- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
-> > > +++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
-> > > @@ -150,7 +150,7 @@ static void vgic_compute_mi_state(struct kvm_vcpu
-> > *vcpu, struct mi_state *mi_sta
-> > >
-> > >  		if (lr_triggers_eoi(lr))
-> > >  			eisr |=3D BIT(i);
-> > > -		if (!(lr & ICH_LR_STATE))
-> > > +		else if (!(lr & ICH_LR_STATE))
-> >=20
-> > This doesn't seem enough. IHI0069H.c 12.5.6 clearly says:
-> >=20
-> > <quote>
-> > 	For any List register <n>, the corresponding status bit is set
-> > 	to 1 if ICH_LR<n>_EL2.State is =E2=80=9800=E2=80=99 and either
-> > 	ICH_LR<n>_EL2.HW is 1 or ICH_LR<n>_EL2.EOI (bit [41]) is 0.
-> >=20
-> > 	Otherwise the status bit takes the value 0.
-> > </quote>
-> >=20
-> > Here, you'd flag as "empty" an LR that has both HW and EOI set to 0,
-> > which contradicts the spec. Yes, this is a bit odd, but that's what it
-> > says. Effectively, an invalid LR is not empty, but an empty LR has an
-> > invalid state.
-> >=20
->=20
-> I think {State=3D00, HW=3D0, EOI=3D0} does satisfy "HW is 1 or EOI is 0",=
- so
-> its ELRSR bit is 1. The only invalid case excluded from ELRSR is
-> {State=3D00, HW=3D0, EOI=3D1}, which is the EISR case. Am I understanding
-> well?
+On Wed, Dec 23, 2026 at 11:47:54AM +0000, Damien Claisse wrote:
+> Commit ee13aa1a2c5a ("ice: use netif_get_num_default_rss_queues()")
+> lowered the default number of queues, and stated that ethtool can still
+> raise it up to num_online_cpus(). But it also lowered pf->msix.max, the
+> maximum number of vectors of the PF, to what this default needs. On a
+> 32-core/64-thread host, "ethtool -L <dev> combined 28" is accepted, but
+> only 16 queue vectors are allocated and queue pairs share interrupts:
+> 
+>   ice 0000:45:00.0: Failed to allocate 28 q_vectors for VSI 6, new value 16
+> 
+> Although it is possible to work around this issue with the devlink
+> parameter msix_vec_per_pf_max and a reload, it looks preferable to have
+> sane defaults for most use cases.
+> 
+> The vectors above pf->msix.max are reserved for VFs. Size it from
+> num_online_cpus() as long as this leaves at least half of the vectors to
+> VFs, and from the default number of queues otherwise. This way, systems
+> with fewer cores can have one vector per queue, up to one queue per CPU,
+> and SR-IOV still works on high-core systems, where nothing changes.
+> 
+> All VFs that could be enabled before still can. But depending on the
+> number of CPUs and VFs, each VF can get fewer vectors, and so fewer
+> queues, especially when the number of CPUs is just below the limit, as
+> in the second line:
+> 
+>                            PF max       vectors per VF
+>                        before  after    before  after
+>    64 CPUs, 2 ports        36    132         5      5
+>   200 CPUs, 2 ports       104    404         5      3
+>   512 CPUs, 2 ports       260    260         5      5
+>   512 CPUs, 4 ports       260    260         3      3
+> 
+> (computed, with RDMA and Flow Director enabled, and 2048 vectors and 256
+> VFs per device split between ports, all of them enabled)
+> 
+> The issue was found on a machine in real use. The fix has been tested on
+> this host, with a 2-port E810 NIC and RDMA disabled: with 64 channels,
+> 64 queue vectors are allocated, and all 128 supported VFs can still be
+> enabled, with 5 vectors each as without this patch.
+> 
+> Fixes: ee13aa1a2c5a ("ice: use netif_get_num_default_rss_queues()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Damien Claisse <d.claisse@criteo.com>
+> ---
+> v2:
+>  - keep the default number of queues if the PF would otherwise use more
+>    than half of the vectors, to preserve SR-IOV on high-core systems
+>  - mention the impact on vectors per VF and the devlink workaround in the
+>    commit message
+> v1: https://lore.kernel.org/netdev/20261221170052.1434785-1-d.claisse@criteo.com/
+> 
+>  drivers/net/ethernet/intel/ice/ice_irq.c | 20 +++++++++++++-------
+>  1 file changed, 13 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/intel/ice/ice_irq.c b/drivers/net/ethernet/intel/ice/ice_irq.c
+> index cd59579568b7..15e7cdef969d 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_irq.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_irq.c
+> @@ -104,12 +104,19 @@ static struct ice_irq_entry *ice_get_irq_res(struct ice_pf *pf,
+>  }
+>  
+>  #define ICE_RDMA_AEQ_MSIX 1
+> -static int ice_get_default_msix_amount(struct ice_pf *pf)
+> +static int ice_get_default_msix_amount(struct ice_pf *pf, int total_vectors)
+>  {
+> -	return ICE_MIN_LAN_OICR_MSIX + netif_get_num_default_rss_queues() +
+> -	       (test_bit(ICE_FLAG_FD_ENA, pf->flags) ? ICE_FDIR_MSIX : 0) +
+> -	       (ice_is_rdma_ena(pf) ? netif_get_num_default_rss_queues() +
+> -				      ICE_RDMA_AEQ_MSIX : 0);
+> +	int target_vectors, others, rdma;
+> +
+> +	rdma = ice_is_rdma_ena(pf);
+> +	others = ICE_MIN_LAN_OICR_MSIX + rdma * ICE_RDMA_AEQ_MSIX +
+> +		 (test_bit(ICE_FLAG_FD_ENA, pf->flags) ? ICE_FDIR_MSIX : 0);
+> +	target_vectors = others + num_online_cpus() * (1 + rdma);
+> +
+> +	if (target_vectors > total_vectors / 2)
+> +		target_vectors = others + netif_get_num_default_rss_queues() * (1 + rdma);
+> +
+> +	return min(total_vectors, target_vectors);
+>  }
+>  
+>  /**
+> @@ -137,8 +144,7 @@ int ice_init_interrupt_scheme(struct ice_pf *pf)
+>  		pf->msix.min = ICE_MIN_MSIX;
+>  
+>  	if (!pf->msix.max)
+> -		pf->msix.max = min(total_vectors,
+> -				   ice_get_default_msix_amount(pf));
+> +		pf->msix.max = ice_get_default_msix_amount(pf, total_vectors);
+>  
+>  	pf->msix.total = total_vectors;
+>  	pf->msix.rest = total_vectors - pf->msix.max;
+> -- 
+> 2.53.0
+> 
 
-Here's the pseudocode:
+Don't you think after the changes someone can come up with the same
+issue from the other side (previously I have X MSI-X on VFs, now I have
+less) and publish a fix?
 
-<quote>
-	var rval : bits(32) =3D Zeros{32};
+Anyway code looks fine, I am not strongly opposite, just don't want
+everyone to tweak this in code when devlink + ethtool allow any changes
+to MSI-X.
 
-	for i =3D 0 to NumListRegs() - 1 do
-	    if (ICH_LR_EL2(i).State =3D=3D IntState_Invalid &&
-		(ICH_LR_EL2(i).HW =3D=3D '1' || ICH_LR_EL2(i).EOI =3D=3D '0')) then
-		    rval[i] =3D '1';
-</quote>
+Reviewed-by: Michal Swiatkowski <michal.swiatkowski@linux.intel.com>
 
-So yes, I now think you are correct (I should have started with the
-pseudocode...). But please write it as such so that we don't have to
-worry about it anymore.
+Just curious, do you really have better performance with this number of
+queues? I remember mailing thread when the
+netif_get_num_default_rss_queues() was introduced and most comments
+around that was that it is wasting of resources to set queues to number
+of CPUs. For example [1] or [2].
 
-> > +static bool lr_is_empty(u64 lr)
-> > +{
-> > +	return !(lr & ICH_LR_STATE) && ((lr | ICH_LR_HW) || !(lr &
-> > ICH_LR_EOI));
-> > +}
->=20
-> should `lr | ICH_LR_HW` be `lr & ICH_LR_HW`?
+I understand that devlink reload is less handy to use than ethtool (as
+you said, you have to remove VFs etc), but can't you just set default
+you want after probing?
 
-Duh. Yes.
+[1] https://lore.kernel.org/all/20220128142728.0df3707e@kicinski-fedora-pc1c0hjn.dhcp.thefacebook.com/
+[2] https://lore.kernel.org/all/1339595955.22704.352.camel@edumazet-glaptop/
 
-Thanks,
-
-	M.
-
---=20
-Jazz isn't dead. It just smells funny.
