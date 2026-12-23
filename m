@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798022872;
-	b=IrSONwQCJD+iTcLaMRGxUItj65xJs0JZsOzyqu7DAgU+WAi3OAtm2mXAfC1DJ2/QkPCk
-	 frMYYD1qVCnLRsRAQeTvgr3fOUtF2sLe4pmZqrFWJ9jac9BQKUD5C14SPyzISivPtSvoN
-	 jS+hJANQPmcYUMh9oYrfzSi/g6kQ+W4H7NJDtMfRnrC9fx9+ZSq7gvbeYV6LuABfYjhld
-	 ayu5dCR0iRP5sPSDKupZYGCYyU8DFZcxmWyG78QNZU1COf+wjqD7u3k5d5o575m1jZkmG
-	 +iS0ANmW/beVNSL8ZfypSWj6lfs36EGBfhcHc7CCNJ0yJazn1LSDAHUESgoouOIpykw==
+	t=1798022999;
+	b=CYDi+RooKqA07UDL5sGDzxwHo+nWz03981+s55t0JmUH86dIBoYSJA/IeH6559O1FeNn
+	 FdS3tbO9bOThcr8gN1Cot36bmTaXsUjijcKfKFjiDpc/DkyVft7cFJMZWbE7BuyVs7LO5
+	 YalADWqAzJzXOFzUUiyXf9HSvFR/kkto4NAAJE4cY2q2FwXQ81bsk8NU9sdR7D/UVJCFx
+	 /R6kspEYLJDzS55IN731y2UocvxaX14mGY4EIG7xUvLPHBbfdGYuAjQBx0EgtOHGU1JA0
+	 rehT5vXAAPelbnCsR0O8fOBlQn11w/MB5AwE2rQm8sLusDM1zikxu59qMdZzaWMpGRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798022872;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=M/Eb+R7S1xliNMNU0SrgYCC6gQSkQEZm4SffkoCQje8=;
-	b=18xWCFmfqNe/+8om+8/1dAxLBYbSmlDuEcfAyHa8JuZ7188nmbE/l1RVqWEL/72EQWXS
-	 I/IkKkOrpgFgLa3oJLmBW0oHe3SY0gA5y4tUNXLZBoS0/iSV74WiOUFkkKUh1BCfiMnaq
-	 MOCqbys0ku6WluxUTv4G3EEdjuhinxDmD+nlVbjQp8K0tMhyFJcg5ZFM6/PGnfqFC52e8
-	 xhDYQ+E67q2fqw9odAhbGscDIGJ5tDQshhNWI7jlRxqOslFCD2/wUGtoGwG/NGMuG/l+c
-	 LPaSo06d7TCgymHCPyMqvTXCgOlQQRBu9HzLyjNFn52V/iD5equFGBsq3cIAtYpQa7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798022999;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xy2NQ2F6EgOzc2bYToGY8MAcAxJcDBlcWgUGBUNxiBI=;
+	b=cb1PQGJG7E3HmclyI11C87hcvEis+A6g4VSndZDfXbDnKYzFwJq27bysjdPT8q/U99G3
+	 splZKS+4Bvzt7iTQmBbUwB6P6mIZoKd0FY2y5hD9j2xzTCq9+BPgF65I/xBW08RzNruEQ
+	 36AVjMlUjEZApyrULT6P0XGzXg6JBDgNDVmqTxO0ICayAOjdX2ljiTtv9v4tQuFAI+xE1
+	 EmbhTYTxnzrXF29SpyJd25G46WqODZnNkSBUVDYXOTjd9B8dzqFutujrQn8/LHVw5ipF2
+	 e/9XPG4rG0Ybvz9reTBvEyYld9hQirslGf3vOqb+C2W3MWTdoEPzFobofp1NFLpFfaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OwtYEa96;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyBGaAlL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01803606A31A;
-	Wed, 23 Dec 2026 10:47:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01803606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EEA1606A31A;
+	Wed, 23 Dec 2026 10:49:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OwtYEa96
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=M/
-	Eb+R7S1xliNMNU0SrgYCC6gQSkQEZm4SffkoCQje8=; b=OwtYEa9625N5hDjc2p
-	BxE8W7jq2OCCzAkgSgf4x98Mo08d1FJ5BdMTM+Wo5aDiw/RwumeTM7aOKQQo2gxQ
-	QNTxAcSDCEXJobGMmBGIoYL1XSR8bpVeF31JBtGWh5gXi+GOoi7EgPxTqnUcCkuG
-	ibZWFnd8RT5QZCT0uln0S6GIw=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3tz+9pitre8L8QQ--.36722S2;
-	Wed, 23 Dec 2026 18:47:26 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH] perf/arm_pmuv3: fix branch stack leaks on probe failure
-Date: Wed, 23 Dec 2026 18:47:25 +0800
-Message-ID: <20261223104725.18-1-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyBGaAlL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 413941F000D9;
+	Wed, 23 Dec 2026 10:49:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798022999;
+	bh=xy2NQ2F6EgOzc2bYToGY8MAcAxJcDBlcWgUGBUNxiBI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nyBGaAlLhdcrUEVSvsQjhyY/0aNDeQ+d2H61bxr1AqxPHYkdrfi4cRBWHLzA0exZa
+	 q/iXGEyPYpziIv/GJ1luxZUqjsiPcakq9HwWfY9tmJVKPdJ5t3ZT01rSaBPDiqESwY
+	 H3TpIuAOsMIvJjFYXQ1fz2rZ2cUg0jJpAcECNLHkyG1+g1D1QvrT9nZuADUPat6bVQ
+	 wkXRYeHJ2759+rELl2pE6MccbDcSNbeteWXoDbYxqw2pffDkfrzHT7vOkSxqiO1UMW
+	 xa9GBaiXTe3hDbLywyGz71RpYnVRgbskDvb7R8s8rOgO2E+RfLAIB/gKrzM1kQOwBn
+	 wltZvHVExW5KQ==
+Date: Wed, 23 Dec 2026 11:49:56 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Atif Ashhar <atifashhar@google.com>
+Cc: Mika Westerberg <mika.westerberg@linux.intel.com>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Jarkko Nikula <jarkko.nikula@linux.intel.com>, Wolfram Sang <wsa@kernel.org>, 
+	Luis Oliveira <Luis.Oliveira@synopsys.com>, linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] i2c: designware: Release slave SCL hold in
+ __i2c_dw_disable()
+Message-ID: <ayum2cWO7VT17Lu8@zenone.zhora.eu>
+References: <20261104133745.1432212-1-atifashhar@google.com>
+ <20261112145238.3736264-1-atifashhar@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,104 +61,29 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3tz+9pitre8L8QQ--.36722S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWr15KrWkCw45GF17GFW7Jwb_yoW5CFyrpF
-	Z3C34akr4rG3Zaq3sxJr4jqa45JaykXF9rWrW0v393ZFn8Jr1jqF40ka95uryDCF4vkFya
-	qr98t347WrWjya7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zEfOzJUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7h5+vGsrpr6bzwAA3+
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261112145238.3736264-1-atifashhar@google.com>
 
-branch_records_alloc() allocates a perf_branch_stack for each CPU in
-armpmu->supported_cpus.  If an allocation fails partway through, the
-function returns -ENOMEM without freeing the branch stacks already
-allocated for earlier CPUs.
+Hi Atif,
 
-If allocation succeeds but a later probe step fails (IRQ request or PMU
-registration), armpmu_free() releases hw_events with free_percpu() but
-does not free the separately allocated per-CPU branch_stack buffers,
-leaking them as well.
+sorry for the late answer.
 
-Add branch_records_free() for the partial-allocation failure, and free
-the per-CPU branch_stack pointers in armpmu_free() before releasing
-hw_events.  Clear the pointers so both cleanup paths remain idempotent.
+> +static void i2c_dw_release_slave_hold(struct dw_i2c_dev *dev)
+> +{
+> +	unsigned int status, dummy;
+> +	bool tx_hold, rx_pending;
+> +
+> +	if (!IS_ENABLED(CONFIG_I2C_DESIGNWARE_SLAVE) || dev->mode != DW_IC_SLAVE)
+> +		return;
 
-Fixes: 58074a0fce66 ("perf: arm_pmuv3: Add support for the Branch Record Buffer Extension (BRBE)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
----
- drivers/perf/arm_pmu.c   | 16 ++++++++++++++++
- drivers/perf/arm_pmuv3.c | 22 +++++++++++++++++++++-
- 2 files changed, 37 insertions(+), 1 deletion(-)
+CONFIG_I2C_DESIGNWARE_SLAVE has been removed here[*], I replaced
+it with CONFIG_I2C_SLAVE and pushed in i2c/i2c.
 
-diff --git a/drivers/perf/arm_pmu.c b/drivers/perf/arm_pmu.c
-index 1150695..a8d563f 100644
---- a/drivers/perf/arm_pmu.c
-+++ b/drivers/perf/arm_pmu.c
-@@ -916,6 +916,22 @@ out:
- 
- void armpmu_free(struct arm_pmu *pmu)
- {
-+	int cpu;
-+
-+	/*
-+	 * PMUv3 branch stack buffers are allocated per CPU separately from
-+	 * hw_events; release them before freeing the per-CPU area.  This also
-+	 * covers a successful branch_records_alloc() followed by a later probe
-+	 * failure.
-+	 */
-+	for_each_cpu(cpu, &pmu->supported_cpus) {
-+		struct pmu_hw_events *events_cpu;
-+
-+		events_cpu = per_cpu_ptr(pmu->hw_events, cpu);
-+		kfree(events_cpu->branch_stack);
-+		events_cpu->branch_stack = NULL;
-+	}
-+
- 	free_percpu(pmu->hw_events);
- 	kfree(pmu);
- }
-diff --git a/drivers/perf/arm_pmuv3.c b/drivers/perf/arm_pmuv3.c
-index 03359e0..2d18795 100644
---- a/drivers/perf/arm_pmuv3.c
-+++ b/drivers/perf/arm_pmuv3.c
-@@ -1397,6 +1397,24 @@ static void __armv8pmu_probe_pmu(void *info)
- 	brbe_probe(cpu_pmu);
- }
- 
-+/*
-+ * Free branch stacks allocated so far after a partial allocation failure.
-+ * The loop follows the same supported_cpus mask as the allocator; NULL
-+ * pointers from CPUs not reached yet are safe to pass to kfree().
-+ */
-+static void branch_records_free(struct arm_pmu *armpmu)
-+{
-+	int cpu;
-+
-+	for_each_cpu(cpu, &armpmu->supported_cpus) {
-+		struct pmu_hw_events *events_cpu;
-+
-+		events_cpu = per_cpu_ptr(armpmu->hw_events, cpu);
-+		kfree(events_cpu->branch_stack);
-+		events_cpu->branch_stack = NULL;
-+	}
-+}
-+
- static int branch_records_alloc(struct arm_pmu *armpmu)
- {
- 	size_t size = struct_size_t(struct perf_branch_stack, entries,
-@@ -1408,8 +1426,10 @@ static int branch_records_alloc(struct arm_pmu *armpmu)
- 
- 		events_cpu = per_cpu_ptr(armpmu->hw_events, cpu);
- 		events_cpu->branch_stack = kzalloc(size, GFP_KERNEL);
--		if (!events_cpu->branch_stack)
-+		if (!events_cpu->branch_stack) {
-+			branch_records_free(armpmu);
- 			return -ENOMEM;
-+		}
- 	}
- 	return 0;
- }
--- 
-2.53.0
+It will be part of the pull request I'm going to send this week,
+but you can soon check and test in -next.
 
+Thanks,
+Andi
+
+9f65f8fa18bb ("i2c: designware: Remove useless driver specific option for I2C target")
