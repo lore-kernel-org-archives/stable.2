@@ -1,54 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798033640;
-	b=RB5luclfrcqMfeXnjPI86J5fu/FjudcOjC/O5v/O9Rv/vovRqd8cnD+VIAPPGvrP0WI2
-	 E16x/p7qf4qdhCzawd6dnwjMzhFlTdV3ekCbs9i5Sk3ZWfasNK8wvKhVYaveV75A9/5Pl
-	 BEzLe1B0wslyFwSSdqT5wVJzHP6xT0t/iRT1hF0zoKqLQfppwfQ5yuYbcSM1xhOU2ExBu
-	 vwaq4gigkssSFJu/ohyp8xTTm2vTyMLAoa63bFn94/lwj8AekykCts1qjH6yn7viiTz/+
-	 hEA/mD2rdjVezn1D9WfqD34QZyV9fmF6y77IpT4lAUzjH4YzF57x9HHJkIJUYWcHIpQ==
+	t=1798033652;
+	b=XfS592wJBHE5AOSdnS3WfwSQndMjOTZC/JboXnQM8O6liFdShHovLwjmCiDuRUcxw+jM
+	 xrsFDGv75cDgkPvUhe7bkVRKxpWDI/5rrDr9YPsBDRtULxOZaEr/7dmuF9gdBi0uEiTNH
+	 +eacC8mIuAbFz/daHI/HK9W1G/zN/PJWMwra9A6327RGN64rbFj7VzlyTLDtvTZO3iDpw
+	 ZXHEWa8APgPNpN7LlPtDSB+W/DgQh0oh4WSmCOpF3OsgZ4kwmHUJ5tJ+6yVxhH3XK44j/
+	 U07/Fz9fMZYpNFhgFwhAlcCA1/jkcaZqLeeag3f/LBJnaMFewDOM1pjOrf/rsmKALnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798033640;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798033652;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VpBWv7Yk3HHidvrdO5VxhPJ67sLAho1f/qVG9PsCFO0=;
-	b=i+iicq8FS3Sq74yPPO+q1cCQrhI1FUFObQrd6CffFs+zZ+HvQ15LWlPKp5eN2fwN7fXk
-	 OWCOkpPKoQuzKuE/0EXGVFLWuq9iIs0BIwfssupQmjQEM2Vqo2T1hGM8M7axg3CRhYm0B
-	 4molWKh+WqWgGNtmmsa1TSvO61fGbA1qWaqEDDOJgq8RSCfSD1+rHZEhlDGq61gcdrYAa
-	 mOvRgMjrns5oqIY4n8zD6R+vJDPk4FUdJIkEA5pMQDDk82zoUP9Fd0ZRGf+KgBgIGhwpR
-	 05oXmJuE659kEh6aenSLHs+QmRbPENf9oJ70cUmN+hfWt5QYT6Jc2HbIpbVCp8d1R3Q==
+	bh=tApQcpUZSs8ewh5e08Pe0ujWqpW04hO2/FdF3c8njFE=;
+	b=1etSKYu/sMWmvCZxwAYeeOIe6qu1NH/76a5Y6rroPKYv0ZpeqBCQuIZK5dKr1Guym5hQ
+	 ipsxy23EWqLsBnEOIlOXi9E+FuFB58+gCxXoOM7kFeFGAdrTiPWiCvUxF1DBVshps1OUt
+	 zQdLCR76L/j+xd10cgOrQq3XGQbRgtJb+eyLU9iKuaUqCkbgx7qhfK823JNXyMYQ307oI
+	 LXZ2sLa5S/tDAHmm8OOJb6GbRcqPefHdlIBePqB9XYR0BS7d7iPJc9PJ1+8UqbjXXf4E0
+	 E8KlIQ2WxXab2vLvgG3iV4WefzvNY1d2g/b4D2lPLjPvjVzn17WyWIahc+mIdy3vFPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZmo03rM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MgtlDmkR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4404606A31A;
-	Wed, 23 Dec 2026 13:47:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E1FF606A31F;
+	Wed, 23 Dec 2026 13:47:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZmo03rM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CADE1F000D9;
-	Wed, 23 Dec 2026 13:47:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MgtlDmkR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E3A71F000D9;
+	Wed, 23 Dec 2026 13:47:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798033640;
-	bh=VpBWv7Yk3HHidvrdO5VxhPJ67sLAho1f/qVG9PsCFO0=;
+	s=k20260515; t=1798033652;
+	bh=tApQcpUZSs8ewh5e08Pe0ujWqpW04hO2/FdF3c8njFE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cZmo03rMKe/eenbbo+YIfStGL3PkVZt8phznYykHQ3GTgy4NPIpZYG2Gp5mioZxlM
-	 1cVonAYb8nhBK5B465u8SEpL1H7bNWEIWlMkIxKOfyjRnS1hpz6lIo1GbdV5oGcIEV
-	 tEMeumn7RFnn/DV0793g0pWiqDPpF7FCFJE7WhiUA8th/+n6EB6/NsSD7L98IAhv8g
-	 y68gaeNhWJrgCvALBKd91t3Vlo9OVbFK9wIgRcmkh6vNoN8tIjUZAjrSf/CFRMXIr1
-	 +ZzzUo1fr+l7uzcBAVJZ/kYV1adUWuYyq0q1BS8GK+AQAb3vYY+6PLX3V8fi5ExVr6
-	 xkIFSmCfJiBwQ==
+	b=MgtlDmkR+yd3tIq3LsT7iwvlV9WN+l+9YwcFMQDUfjw9GZXvOG7cys3YNBef8lRYz
+	 SjAuBTXeYA+wZhon8XMeGP344M+bmj43LcPMjAWwR0A/SEPmfyJm3iUBY0/Zue4nCm
+	 KhqYVhOrXE8YxNOLaPV77VUvZSvLrgZQ7eC06nPPJ0gSkMdzSHlXN7FsSWgkBOQWwo
+	 lkCTwWqVqOk4+IgABTM/eKyPAwwZs0EesGV8VhylktHbAf6dZHD+LMJukm7ski1qoX
+	 Juq6UKdyGSy4ax8lGkCjNTDEFxUArAYb6Mory/YueseaXDpTO0nnf7op+RCBhv1r4X
+	 ykYk5dWyzGM0A==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Anton Yakovlev <anton.yakovlev@opensynergy.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
 	Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>,
+	Ting-Han Hou <ue081723@gmail.com>,
+	Eric Curtin <ericcurtin17@gmail.com>,
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
+	virtualization@lists.linux.dev,
 	linux-sound@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 2/3] ALSA: pcm: Protect sync_ptr ioctls with buffer access gate
-Date: Wed, 23 Dec 2026 13:46:32 +0000
-Message-ID: <20261223134658.1910378-3-lee@kernel.org>
+Subject: [PATCH v3 3/3] ALSA: virtio: Synchronise message allocation and freeing with ack callbacks
+Date: Wed, 23 Dec 2026 13:46:33 +0000
+Message-ID: <20261223134658.1910378-4-lee@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261223134658.1910378-1-lee@kernel.org>
 References: <20261223134658.1910378-1-lee@kernel.org>
@@ -63,99 +69,186 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-snd_pcm_sync_ptr() and the compat sync_ptr ioctl handlers
-(snd_pcm_ioctl_sync_ptr_compat(), snd_pcm_ioctl_sync_ptr_x32(), and
-snd_pcm_ioctl_sync_ptr_buggy()) invoke pcm_lib_apply_appl_ptr() (which
-calls the driver's ack callback) and snd_pcm_dma_buffer_sync() without
-acquiring the PCM buffer access gate via SND_PCM_BUFFER_ACQUIRE().
+virtsnd_pcm_msg_alloc() assigns vss->msgs and vss->nmsgs before
+populating the array and without holding vss->lock, while
+virtsnd_pcm_msg_free() frees the messages without taking vss->lock.
+Meanwhile, virtsnd_pcm_pb_ack() and virtsnd_pcm_cp_ack() can run
+concurrently via SNDRV_PCM_IOCTL_SYNC_PTR in SNDRV_PCM_STATE_PREPARED
+and dereference vss->msgs or race with virtsnd_pcm_prepare() resetting
+vss->pcm_indirect.
 
-For non-atomic PCM streams, a concurrent SNDRV_PCM_IOCTL_SYNC_PTR
-ioctl can therefore enter the driver's ack callback or sync DMA
-buffers while hw_params, hw_free, or prepare holds the exclusive
-buffer access lock and is freeing or reallocating buffer resources.
+Build the message array locally in virtsnd_pcm_msg_alloc() and publish
+it under vss->lock, detach vss->msgs under vss->lock in
+virtsnd_pcm_msg_free() before freeing outside the lock, guard
+vss->pcm_indirect resets under vss->lock in virtsnd_pcm_prepare(), and
+verify vss->msgs is populated under vss->lock in the ack callbacks.
 
-Acquire the PCM buffer access gate with SND_PCM_BUFFER_ACQUIRE()
-before the optional SNDRV_PCM_SYNC_PTR_HWSYNC call and hold it across
-the stream lock and DMA sync sections of snd_pcm_sync_ptr() and all
-three compat sync_ptr ioctl handlers, returning -EBUSY if an exclusive
-buffer operation is in progress.
-
-Fixes: a25684a95646 ("ALSA: memalloc: Support for non-contiguous page allocation")
-Closes: https://sashiko.dev/#/bug/linux-4d94b7ef-669d-4c8d-b8c0-6906a149d5a0
+Fixes: fe981e67568c ("ALSA: virtio: use ack callback")
+Closes: https://sashiko.dev/#/bug/linux-4d475d4d-e42c-4b26-a48f-49331b77dc43
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v2 => v3:
- - Move SND_PCM_BUFFER_ACQUIRE() ahead of the optional
-   SNDRV_PCM_SYNC_PTR_HWSYNC call in snd_pcm_sync_ptr(),
-   snd_pcm_ioctl_sync_ptr_compat(), snd_pcm_ioctl_sync_ptr_x32(), and
-   snd_pcm_ioctl_sync_ptr_buggy()
- - Update Fixes tag to commit a25684a95646 ("ALSA: memalloc: Support for
-   non-contiguous page allocation")
- - Rebase onto latest linux-next
+ - Rebase onto latest linux-next (no functional change)
 
 v1 => v2:
- - New patch protecting snd_pcm_sync_ptr(),
-   snd_pcm_ioctl_sync_ptr_compat(), snd_pcm_ioctl_sync_ptr_x32(), and
-   snd_pcm_ioctl_sync_ptr_buggy() with SND_PCM_BUFFER_ACQUIRE()
+ - Move vss->msg_count = 0 and virtsnd_pcm_msg_reset(vss) inside
+   vss->lock and assert vss->lock in virtsnd_pcm_msg_reset()
+ - Rebase onto latest linux-next
 
- sound/core/pcm_compat.c | 8 ++++++++
- sound/core/pcm_native.c | 8 ++++++++
- 2 files changed, 16 insertions(+)
+ sound/virtio/virtio_pcm_msg.c | 47 +++++++++++++++++++++++------------
+ sound/virtio/virtio_pcm_ops.c | 27 +++++++++++++++-----
+ 2 files changed, 52 insertions(+), 22 deletions(-)
 
-diff --git a/sound/core/pcm_compat.c b/sound/core/pcm_compat.c
-index 924fd269dace..77e3561b7bbe 100644
---- a/sound/core/pcm_compat.c
-+++ b/sound/core/pcm_compat.c
-@@ -425,6 +425,10 @@ static int snd_pcm_ioctl_sync_ptr_x32(struct snd_pcm_substream *substream,
+diff --git a/sound/virtio/virtio_pcm_msg.c b/sound/virtio/virtio_pcm_msg.c
+index 72103f606716..c99b05362e39 100644
+--- a/sound/virtio/virtio_pcm_msg.c
++++ b/sound/virtio/virtio_pcm_msg.c
+@@ -133,22 +133,24 @@ int virtsnd_pcm_msg_alloc(struct virtio_pcm_substream *vss,
+ 			  unsigned int periods, unsigned int period_bytes)
+ {
+ 	struct snd_pcm_runtime *runtime = vss->substream->runtime;
+-	unsigned int i;
++	struct virtio_pcm_msg **msgs;
  
- 	if (snd_pcm_sync_ptr_get_user(sflags, scontrol, src))
- 		return -EFAULT;
-+	/* Keep the DMA buffer alive through hwsync, ack, and sync below. */
-+	SND_PCM_BUFFER_ACQUIRE(runtime, lock);
-+	if (SND_PCM_BUFFER_ACQUIRE_ERR(lock))
-+		return -EBUSY;
- 	if (sflags & SNDRV_PCM_SYNC_PTR_HWSYNC) {
- 		err = snd_pcm_hwsync(substream);
- 		if (err < 0)
-@@ -502,6 +506,10 @@ static int snd_pcm_ioctl_sync_ptr_buggy(struct snd_pcm_substream *substream,
- 		return -EFAULT;
- 	status = runtime->status;
- 	control = runtime->control;
-+	/* Keep the DMA buffer alive through hwsync, ack, and sync below. */
-+	SND_PCM_BUFFER_ACQUIRE(runtime, lock);
-+	if (SND_PCM_BUFFER_ACQUIRE_ERR(lock))
-+		return -EBUSY;
- 	if (sync_ptr.flags & SNDRV_PCM_SYNC_PTR_HWSYNC) {
- 		err = snd_pcm_hwsync(substream);
- 		if (err < 0)
-diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
-index 270088628a99..55597ea3efc9 100644
---- a/sound/core/pcm_native.c
-+++ b/sound/core/pcm_native.c
-@@ -3277,6 +3277,10 @@ static int snd_pcm_sync_ptr(struct snd_pcm_substream *substream,
- 		return -EFAULT;
- 	status = runtime->status;
- 	control = runtime->control;
-+	/* Keep the DMA buffer alive through hwsync, ack, and sync below. */
-+	SND_PCM_BUFFER_ACQUIRE(runtime, lock);
-+	if (SND_PCM_BUFFER_ACQUIRE_ERR(lock))
-+		return -EBUSY;
- 	if (sflags & SNDRV_PCM_SYNC_PTR_HWSYNC) {
- 		err = snd_pcm_hwsync(substream);
- 		if (err < 0)
-@@ -3373,6 +3377,10 @@ static int snd_pcm_ioctl_sync_ptr_compat(struct snd_pcm_substream *substream,
+-	vss->msgs = kzalloc_objs(*vss->msgs, periods);
+-	if (!vss->msgs)
++	msgs = kzalloc_objs(*msgs, periods);
++	if (!msgs)
+ 		return -ENOMEM;
  
- 	if (snd_pcm_sync_ptr_get_user(sflags, scontrol, src))
- 		return -EFAULT;
-+	/* Keep the DMA buffer alive through hwsync, ack, and sync below. */
-+	SND_PCM_BUFFER_ACQUIRE(runtime, lock);
-+	if (SND_PCM_BUFFER_ACQUIRE_ERR(lock))
-+		return -EBUSY;
- 	if (sflags & SNDRV_PCM_SYNC_PTR_HWSYNC) {
- 		err = snd_pcm_hwsync(substream);
- 		if (err < 0)
+-	vss->nmsgs = periods;
+-
+-	for (i = 0; i < periods; ++i) {
++	for (unsigned int i = 0; i < periods; ++i) {
+ 		u8 *data = runtime->dma_area + period_bytes * i;
+ 		int sg_num = virtsnd_pcm_sg_num(data, period_bytes);
+ 		struct virtio_pcm_msg *msg;
+ 
+ 		msg = kzalloc_flex(*msg, sgs, sg_num + 2);
+-		if (!msg)
++		if (!msg) {
++			for (unsigned int j = 0; j < i; ++j)
++				kfree(msgs[j]);
++			kfree(msgs);
+ 			return -ENOMEM;
++		}
+ 
+ 		msg->substream = vss;
+ 		sg_init_one(&msg->sgs[PCM_MSG_SG_XFER], &msg->xfer,
+@@ -158,7 +160,12 @@ int virtsnd_pcm_msg_alloc(struct virtio_pcm_substream *vss,
+ 		virtsnd_pcm_sg_from(&msg->sgs[PCM_MSG_SG_DATA], sg_num, data,
+ 				    period_bytes);
+ 
+-		vss->msgs[i] = msg;
++		msgs[i] = msg;
++	}
++
++	scoped_guard(spinlock_irqsave, &vss->lock) {
++		vss->msgs = msgs;
++		vss->nmsgs = periods;
+ 	}
+ 
+ 	return 0;
+@@ -172,14 +179,22 @@ int virtsnd_pcm_msg_alloc(struct virtio_pcm_substream *vss,
+  */
+ void virtsnd_pcm_msg_free(struct virtio_pcm_substream *vss)
+ {
+-	unsigned int i;
++	struct virtio_pcm_msg **msgs;
++	unsigned int nmsgs;
+ 
+-	for (i = 0; vss->msgs && i < vss->nmsgs; ++i)
+-		kfree(vss->msgs[i]);
+-	kfree(vss->msgs);
++	scoped_guard(spinlock_irqsave, &vss->lock) {
++		msgs = vss->msgs;
++		nmsgs = vss->nmsgs;
++		vss->msgs = NULL;
++		vss->nmsgs = 0;
++		memset(&vss->pcm_indirect, 0, sizeof(vss->pcm_indirect));
++	}
+ 
+-	vss->msgs = NULL;
+-	vss->nmsgs = 0;
++	if (msgs) {
++		for (unsigned int i = 0; i < nmsgs; ++i)
++			kfree(msgs[i]);
++		kfree(msgs);
++	}
+ }
+ 
+ /**
+@@ -190,13 +205,13 @@ void virtsnd_pcm_msg_free(struct virtio_pcm_substream *vss)
+  * substream was stopped are never sent to the device, so their length must be
+  * cleared before the substream is started again.
+  *
+- * Context: Any context. Takes and releases the VirtIO substream spinlock.
++ * Context: Any context. Caller must hold the VirtIO substream spinlock.
+  */
+ void virtsnd_pcm_msg_reset(struct virtio_pcm_substream *vss)
+ {
+ 	unsigned int i;
+ 
+-	guard(spinlock_irqsave)(&vss->lock);
++	lockdep_assert_held(&vss->lock);
+ 	for (i = 0; vss->msgs && i < vss->nmsgs; ++i)
+ 		vss->msgs[i]->length = 0;
+ }
+diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
+index 976cd5b0408c..00cc463167bf 100644
+--- a/sound/virtio/virtio_pcm_ops.c
++++ b/sound/virtio/virtio_pcm_ops.c
+@@ -298,13 +298,15 @@ static int virtsnd_pcm_prepare(struct snd_pcm_substream *substream)
+ 
+ 	vss->xfer_xrun = false;
+ 	vss->suspended = false;
+-	vss->msg_count = 0;
+-	virtsnd_pcm_msg_reset(vss);
++	scoped_guard(spinlock_irqsave, &vss->lock) {
++		vss->msg_count = 0;
++		virtsnd_pcm_msg_reset(vss);
+ 
+-	memset(&vss->pcm_indirect, 0, sizeof(vss->pcm_indirect));
+-	vss->pcm_indirect.sw_buffer_size =
+-		vss->pcm_indirect.hw_buffer_size =
+-		snd_pcm_lib_buffer_bytes(substream);
++		memset(&vss->pcm_indirect, 0, sizeof(vss->pcm_indirect));
++		vss->pcm_indirect.sw_buffer_size =
++			vss->pcm_indirect.hw_buffer_size =
++			snd_pcm_lib_buffer_bytes(substream);
++	}
+ 
+ 	msg = virtsnd_pcm_ctl_msg_alloc(vss, VIRTIO_SND_R_PCM_PREPARE,
+ 					GFP_KERNEL);
+@@ -500,6 +502,13 @@ static int virtsnd_pcm_pb_ack(struct snd_pcm_substream *substream)
+ 	guard(spinlock_irqsave)(&queue->lock);
+ 	guard(spinlock)(&vss->lock);
+ 
++	if (!vss->msgs ||
++	    (substream->runtime->state != SNDRV_PCM_STATE_PREPARED &&
++	     substream->runtime->state != SNDRV_PCM_STATE_RUNNING &&
++	     substream->runtime->state != SNDRV_PCM_STATE_PAUSED &&
++	     substream->runtime->state != SNDRV_PCM_STATE_DRAINING))
++		return 0;
++
+ 	return snd_pcm_indirect_playback_transfer(substream, &vss->pcm_indirect,
+ 						  virtsnd_pcm_trans_copy);
+ }
+@@ -512,6 +521,12 @@ static int virtsnd_pcm_cp_ack(struct snd_pcm_substream *substream)
+ 	guard(spinlock_irqsave)(&queue->lock);
+ 	guard(spinlock)(&vss->lock);
+ 
++	if (!vss->msgs ||
++	    (substream->runtime->state != SNDRV_PCM_STATE_PREPARED &&
++	     substream->runtime->state != SNDRV_PCM_STATE_RUNNING &&
++	     substream->runtime->state != SNDRV_PCM_STATE_PAUSED))
++		return 0;
++
+ 	return snd_pcm_indirect_capture_transfer(substream, &vss->pcm_indirect,
+ 						 virtsnd_pcm_trans_copy);
+ }
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
