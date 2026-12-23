@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798024938;
-	b=GVp9ZI738NKAOf5l1MOBTca9zmzjmk+2eZ2Y77uUiBh0q/LWoHyKUfxXbNFBZR+ovmfC
-	 KfmWtgf1J3og/UtjrAb9a+P18GcWjGQ2VbhrXQiVVKjN1LnL1KR13eliv0ghYrZObWj+D
-	 G8ghzaCzB/870EgC3iM+LmnjNEEL4vnxG5zwUfpYs3l7NBV88Yzkjrc6wultZHMYNC6jk
-	 7fk7hde27WXmOWJXbnZ4emcU8RXWtDZwIaWWs/JLcVE5cm/H8kAZ5gMQt+pWRSY/PMxRO
-	 AFVCCibvwL3vBUb1sIyAde8i8sIxZoY6KFc/OI2Fbtl+D4IJdlXCy/J+mff9svI/r3g==
+	t=1798024946;
+	b=3bMqVp0hZaCJoZV2yXkQ/zr6DhCDEfA/z6bKFXMJFM6wKZQ9nwvbxb2F25M1PGbJg5I4
+	 WGz1M9WnVGztSh6lJp/l6s5QhIuv+c6+8uX8ErE7OUBsAKppMWcIB0Yrbdv9jeG0l4TYf
+	 kn+FX6O6oZmc4f+LSz1j3ux7okJPxTw3NUzuTAuVcGIXaH2OiIrzmVzd+TQ80vvEhMm6k
+	 b0fuk90uxE4ZhqzCMUfRnZ6eTP9QpFWmB5Z4W7HWUJP6zHa5qL2Pb8BAvAwEe9DpidpsS
+	 YFOYuxEpoJILXaVM2w7JC9IM9SZPsxkLgQxAHviVDpPEFbrfQIZC4Ra65V6rJPppXpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798024938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798024946;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8yZ4ntj8vk2A2+4Cq0DLR3o6Iii2hbwBb9mEv2eGlds=;
-	b=Nve+Jp/NxIlUP8NVCBymrU0Ls6WmtQs+wR+EbCLq5dHAFKx2tVU0FoRQbYCzBJebAH6y
-	 fNDakrzmXgBIBZ/EFKMNV0uDZbSVzf6GYJwafKxiLqX/e5N3gOck/jrcEnfx1CwrDL+Y/
-	 d7tAtzDze7xgzlClHVtw18gMny+M06JhecgIGpoDhbg6/XgIrO5JlXFQOyajh7X9XRHMU
-	 V0Q9cENtqMtO7gzdLrhwjIh8mEud2L96PjvyQbqxBDvOO2cy98KsYYpKGQ1EuskE2pUP6
-	 KwZ8eMuRT/0JESNaPEdT4Ma7aDCWbSDZbqBMbGBVV7mNFx7tpopJtT+G4ThaL5MrG2g==
+	bh=kVNTyxgpv7qZ68Loiy6f+oLCifJsj52YPMUDnFod53U=;
+	b=xikZ2umT4RoZ9BRvZWJVrMy2UIL1/QlLC2sq8ZikYJdcNDUmMOno7CkSxolLbrInJutE
+	 6TgWtePq2z+C+918aXq5oKMBcsNI5daVs9y+4SOjYk7Cuign1eguov4Kw0r0VA1uldbW3
+	 3CYZof9F2LZmwKtYwVF+zxiWHi9D9bnj9SE5wtWtrcQM/sU9DsbJK7a7RTQEs20mog1Ft
+	 LIKrNVmLZhRCIGoP4LzvymUJ5JO6F7SXiNXoQfaeeZez2iekedt3X7YSSleuBMzLITKf4
+	 cvc1GhicrPNmFgb3KcKYUFht5x/yrOHunQ6YfRSpZY1aOXxgzzza72kvYbu9OWj0B2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nnetSaYO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrIz7TKs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6788606A681;
-	Wed, 23 Dec 2026 11:22:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 257AD606A31A;
+	Wed, 23 Dec 2026 11:22:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nnetSaYO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3A3E1F000D9;
-	Wed, 23 Dec 2026 11:22:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrIz7TKs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 563D81F000DE;
+	Wed, 23 Dec 2026 11:22:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798024938;
-	bh=8yZ4ntj8vk2A2+4Cq0DLR3o6Iii2hbwBb9mEv2eGlds=;
+	s=k20260515; t=1798024945;
+	bh=kVNTyxgpv7qZ68Loiy6f+oLCifJsj52YPMUDnFod53U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nnetSaYO5KMCpOBQIVkoa5ppunk2meQ71hbON2YQG+awM78uNZEklbjU2ibvBUjce
-	 F7aoS4S20UL8sjROPQvAIASGiZ3o4ZNq7+d4pLzHYv3fD84Q+fomCqCi+Mn/XxdKsK
-	 lyGAWaPfMXEm3KSlz8aQn7MY3Y8XVxY1slai7B6buzX0Ut+wQ096l18/g1+vhlKSck
-	 CZqCTr397O0yrIAVcL5DEy454CBhBdV/KCNt4LCP7ujlrUqQ/uNZxanEJH2A7GZ7Qx
-	 W8k5Jf18wn4d/ePtSJhReK+5niARLerx0TX3g10kaJVKPf6XSnRBtunWOq7AsbbrS9
-	 PYU4raViGbdMw==
+	b=GrIz7TKs7nm6jVzyQwlZlmEQaYVMx4/T01HxXiWahWB6XgRPK90Tu2yRcDFz8Lja+
+	 GiHg3dKrU77lNHjYX8GXadx2oIPTzV/BmItwlX0DhBAWkw59AuDIqP++0I+ipeuPZr
+	 cit1Q6jrf5ZK8YPvr6UTzcXjV85pLQOzRouFFD4VHhvk0RPDQR1Ugla2nSqyb4YS+A
+	 FAg8EMiwHXECXjBOsQnhBCJMNa+PDb9yRGgwkifNQwRB+FaCdSKI73m5CSkOUovIyy
+	 24sEbEHHhAEtHk+KWkFl3A4Phk9+cleH/YEUdGNNs0/DLvE8wI8AwjMFCFfCIPPJbn
+	 eFCSVIvmKzEWw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
@@ -49,9 +49,9 @@ To: lee@kernel.org,
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	Sumit Garg <sumit.garg@oss.qualcomm.com>
-Subject: [PATCH v2 01/10] tee: qcomtee: Validate all parameters for TEE_OBJREF_NULL credentials
-Date: Wed, 23 Dec 2026 11:20:28 +0000
-Message-ID: <20261223112206.439748-2-lee@kernel.org>
+Subject: [PATCH v2 02/10] tee: qcomtee: Release input objects rather than input buffers on error
+Date: Wed, 23 Dec 2026 11:20:29 +0000
+Message-ID: <20261223112206.439748-3-lee@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261223112206.439748-1-lee@kernel.org>
 References: <20261223112206.439748-1-lee@kernel.org>
@@ -66,51 +66,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-qcomtee_root_object_check() only rejects TEE_OBJREF_NULL on
-QCOMTEE_ROOT_OP_REG_WITH_CREDENTIALS when num_params == 2 and the input
-and output object references appear in params[0] and params[1]
-respectively.  Because qcomtee_prepare_msg() groups parameters by type
-regardless of slot order, user space can bypass the check by reordering
-the parameters or appending an extra parameter and register as a
-privileged QTEE client.
+When qcomtee_prepare_args() fails inside qcomtee_cb_object_invoke(),
+the error path intends to drop references on input objects but uses
+qcomtee_arg_for_each_input_buffer() instead of
+qcomtee_arg_for_each_input_object().  Because struct qcomtee_arg stores
+buffers and objects in a union, this passes buffer pointers to
+qcomtee_object_put() and leaks any input objects.
 
-Scan all num_params entries and reject any input object reference with
-id == TEE_OBJREF_NULL.
+Use qcomtee_arg_for_each_input_object() instead.
 
 Fixes: d6e290837e50 ("tee: add Qualcomm TEE driver")
-Closes: https://sashiko.dev/#/bug/linux-c6fcee36-b47f-4110-a829-00e9a88dbc17
+Closes: https://sashiko.dev/#/bug/linux-72f448a2-7ab4-432a-94c1-5a2820c737f5
 Cc: stable@vger.kernel.org
-Acked-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Collect Acked-by tag from Sumit Garg
+ - Collect Reviewed-by tag from Sumit Garg
  - Rebase onto latest linux-next
 
- drivers/tee/qcomtee/call.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ drivers/tee/qcomtee/core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/tee/qcomtee/call.c b/drivers/tee/qcomtee/call.c
-index 4a597eeaf174..c891226fb626 100644
---- a/drivers/tee/qcomtee/call.c
-+++ b/drivers/tee/qcomtee/call.c
-@@ -372,10 +372,11 @@ static int qcomtee_root_object_check(u32 op, struct tee_param *params,
- 	 * credential object represents a privileged client for QTEE and
- 	 * is used by the kernel only.
- 	 */
--	if (op == QCOMTEE_ROOT_OP_REG_WITH_CREDENTIALS && num_params == 2) {
--		if (params[0].attr == TEE_IOCTL_PARAM_ATTR_TYPE_OBJREF_INPUT &&
--		    params[1].attr == TEE_IOCTL_PARAM_ATTR_TYPE_OBJREF_OUTPUT) {
--			if (params[0].u.objref.id == TEE_OBJREF_NULL)
-+	if (op == QCOMTEE_ROOT_OP_REG_WITH_CREDENTIALS) {
-+		for (int i = 0; i < num_params; i++) {
-+			if (params[i].attr ==
-+			    TEE_IOCTL_PARAM_ATTR_TYPE_OBJREF_INPUT &&
-+			    params[i].u.objref.id == TEE_OBJREF_NULL)
- 				return -EINVAL;
- 		}
- 	}
+diff --git a/drivers/tee/qcomtee/core.c b/drivers/tee/qcomtee/core.c
+index 60fe3b5776e3..2f85fbaad4f6 100644
+--- a/drivers/tee/qcomtee/core.c
++++ b/drivers/tee/qcomtee/core.c
+@@ -661,7 +661,7 @@ static void qcomtee_cb_object_invoke(struct qcomtee_object_invoke_ctx *oic,
+ 		errno = qcomtee_prepare_args(oic);
+ 		if (errno) {
+ 			/* Release any object that arrived as input. */
+-			qcomtee_arg_for_each_input_buffer(i, oic->u)
++			qcomtee_arg_for_each_input_object(i, oic->u)
+ 				qcomtee_object_put(oic->u[i].o);
+ 
+ 			break;
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
