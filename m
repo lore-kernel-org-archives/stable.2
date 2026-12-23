@@ -1,70 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798006885;
-	b=ijxaFZ6kcdvw5gjBNxpOwC3jDM5FPcOQA+yO1lmQGHpLyqdO8vVJYx+TJP0HyvzSI1tg
-	 iU720w+UKIbzDQx07mIXidnNk6HT5Lxtq1NlKJ57sh7UQ5vsZpWQErWLMDgx+qoR7t/xE
-	 Yzzc5b3u70i3cxOHuKwrL5vDmQmD6NtC7mheKIttc85m72w3AA8o6GrvAchgkjyNeUjPo
-	 DScvnRFoQXCAH2AtyK6EHhK/FfZ99mMwEOX7PGtzw5SySnbaK7/M/t/u2Z2vN/HNU9Tcg
-	 HZ/0FfZgesSsKbckqeIkp24SAhOlQbYcpIgLb6C8NyaA8dwC752LOHH6GFngma82zkA==
+	t=1798007077;
+	b=bBwaR3rRYTaum6zMhOnxH/5j4QKKY0bIpF6TwPxGCVNtOQzTdYtZksmLn/zR8EXFZuvF
+	 wPOlHsD1g05RkwUqbg9Ie3YQQEhWOI8OcPreK+qHq8u3gA9yG2tlN/1vp27B340OstKE4
+	 Zjhp6dWtxIQh/9jY4xE5fStDtGqmLPMiwbDhxEasUhYXgCpkAUh5jmyAPsv9WLuKGepHW
+	 jIDyFLZ0qNZuGWsYGC0luKQ5Aq4RAISsMai4mhRtdhr4bQhXptgktGLrT1kdyMpAarHK/
+	 3h7u1kAmrnDqwl/KqtSYaDeTpT+nOCN8exHpFvYr+D26J6lHj0wG/gUCQRtZL0EObsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798006885;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lZGAbHrrImH0J96kEDx41HklUeEej2XGZ51E1ClZ2So=;
-	b=Umis4RQ7ow/M3hmTYLgZ8F/DvembnBSXhxwsbe4xcSblM5qWOEISPMRkj3xOCO5MtfN8
-	 VftiPTUG3X7CAqrc3Q1lXV+ADnCDEymwlGUvP4tU3zQAgWWl7FMrGDNVn01LRUJIZe0sd
-	 CdkTZ61LMbhyH7roDnKA2aCKYDmJ4Nk7kpIlMSyiVTZuvg3VLFZepqspiTcJmlVLnAm4Z
-	 7/tytXlyRmfV0tlunrmqCAAMtHrKA0pVPzBhHPoGmEgo/io18ThUe7k5DjEfCAntz+Ck0
-	 KTvq40YSYqiak0Favx/fB3pVvYF8Q261JO65GS7Ffq7FTWltRdRtBLtwZHzH5YLGF2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798007077;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=qAwkkRU1G8MvWQPEtisjNRZxdxdQrrtHhsI0zLV4X5g=;
+	b=TD3YzEu8PYdkYhicb/Lx6IZoUuNOB+vV0vpt5j96Iba2FO90oTZ0chMXDj0Cd5lmP1BT
+	 y5sINlFQPyeASorDg+KuMQZbucFlIob7KzN1Q3lcovBWC0Ov6PL95aJ1PFkC9dwaQLMuw
+	 WEp9X0Fnau1AY6jGIb66EAk4ET3p2bCLX7867n64fTq/2buSLdFdBAIGlHOKAI5qNjn1W
+	 IQH4g4TmPaj38cx1R/olcz4wEXpt3IoDghJHCdnp+ZNTiiiFqWJEej7BCoXZ+s6Eejpp6
+	 wUDZs5ZH4AmiuidWsrcO4JzWmqiEaAW7rYgPMoTrq69PrqpqEIo8zZWc/VJGE8UeGdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYAZZLK4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ECFB606A31A;
-	Wed, 23 Dec 2026 06:21:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ECFB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 0e7a2c92fe9911f19a56ed5b684f684d-20261223
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:ffd58c9a-1467-4359-bce3-17566ee6a19b,IP:0,U
-	RL:0,TC:0,Content:0,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-25
-X-CID-META: VersionHash:7db8b62,CLOUDID:47fd75c6dbc380123be87ff233c7b816,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
-	M:2,IP:nil,URL:1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0
-	,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_ULS,TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 0e7a2c92fe9911f19a56ed5b684f684d-20261223
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1882770464; Wed, 23 Dec 2026 14:21:15 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	liubaolin@kylinos.cn,
-	zhongling0719@126.com,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/5] ntfs: read initialized_size under size_lock in the iomap paths
-Date: Wed, 23 Dec 2026 14:21:07 +0800
-Message-Id: <20261223062110.1942113-2-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261223062110.1942113-1-zenghongling@kylinos.cn>
-References: <20261223062110.1942113-1-zenghongling@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E485606A31A;
+	Wed, 23 Dec 2026 06:24:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYAZZLK4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF5A91F000DA;
+	Wed, 23 Dec 2026 06:24:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798007076;
+	bh=qAwkkRU1G8MvWQPEtisjNRZxdxdQrrtHhsI0zLV4X5g=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=FYAZZLK4YgRLFY+lAwijTNeTOUSgCUFKzsuAOJY0dixvro1BCZpKztZuQ4Z2TlBag
+	 Ca98x6Eyp5pWU44JO7P4tqNuSXo/MWEZGyG/L0u+H2RTV5oElKU2q7J3ABkJWhzWys
+	 tJaBbgYMLBpUjdYyYikdPXQQ9qB6rIPWXGQ4NW5f/iO1crTAsj1gyI3rPO2yuXX++I
+	 2h39aUXeOuo1I3DjocGHBUuvVPJhxEZ079Akzq1BkZr+z4p6oRliGbNo9t/hccAfT6
+	 y9iSjmXMhYyrhATM7zyMr8xqUxpUzIGUbqpf8y+DEy8oPApP0H0Y7LLkRkR8tjTDwZ
+	 kJwgBIr5WP96Q==
+Message-ID: <315e191e-b45f-4827-b879-de67f12d13a8@kernel.org>
+Date: Wed, 23 Dec 2026 07:24:29 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,267 +51,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.1.y 0/7] Backport of the pagecache folio refcount limit
+ series to 6.1.y
+To: Bjoern Doebel <doebel@amazon.de>, stable@vger.kernel.org
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Chris Mason <mason@kernel.org>,
+ Willem de Bruijn <willemb@google.com>, Christoph Hellwig <hch@lst.de>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Sasha Levin <sashal@kernel.org>, linux-mm@kvack.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261222132225.1175764-1-doebel@amazon.de>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261222132225.1175764-1-doebel@amazon.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The iomap read paths read ni->initialized_size without size_lock.
-ntfs_read_iomap_begin_non_resident() reads it twice in the length
-adjustment condition and once more in round_up(), so a concurrent
-update in between lets the condition pass with one value while the
-length is computed from another, which can yield a length matching
-neither boundary.
+On 12/22/26 14:22, Bjoern Doebel wrote:
+> Hi,
+> 
+> this backports the remaining pieces of the pagecache folio/page refcount
+> limit series (David Hildenbrand) to linux-6.1.y, completing the series
+> for this tree. 6.1.y already carries commit 317bd7d28b24 ("mm/mmu_gather:
+> flush pending references early before the folio limit", released in
+> 6.1.195) and commit c818150bf00b ("mm/huge_memory: flush dirty file PMDs
+> before removing rmap", released in 6.1.196), and 6.1.196 also released
+> commit 1024f1207161 ("net: splice: Drop unused @pipe") and commit
+> ee511454c59ba ("net: skbuff: limit folio refcount when splicing from
+> sockets").
 
-Read initialized_size once under size_lock in the resident clamp,
-the non-resident unwritten mapping, the length adjustment,
-ntfs_iomap_put_folio_non_resident() and the bio completion path
-ntfs_iomap_read_end_io(), so each decision is made on one value.
-In ntfs_read_iomap_begin_non_resident() the unwritten mapping
-decision and the length adjustment share that snapshot, so the type
-and the length of a mapped extent cannot be decided against different
-initialized_size boundaries.
+Thanks for taking care of this!
 
-The buffered write and direct I/O paths read initialized_size
-unlocked too, when deciding whether the head or the tail of a newly
-allocated cluster has to be zeroed first. The mmap write fault path
-can extend initialized_size while holding neither the inode lock nor
-the MFT record lock, so snapshot the field under size_lock there as
-well.
+I'm too swamped to take all of these stable backports, so it is highly appreciated!
 
-The bio completion reads the field once per bio rather than once per
-folio, and the direct I/O and simple write paths take a fresh snapshot for
-the tail-cluster decision, which follows a blocking zeroing: a write fault
-can initialize further while that I/O is in flight, and reusing the earlier
-snapshot would then skip the zeroing of newly initialized data.
-
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Fixes: 8b4064e6146e ("ntfs: zero out stale data in straddle block beyond initialized_size")
-Reported-by: Hyunchul Lee <hyc.lee@gmail.com>
-Link: https://lore.kernel.org/r/awfxvg7w_i49JxBv@hyunchul-PC02
-Cc: stable@vger.kernel.org
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
----
- fs/ntfs/aops.c  | 13 +++++--
- fs/ntfs/iomap.c | 91 ++++++++++++++++++++++++++++++++++++-------------
- 2 files changed, 77 insertions(+), 27 deletions(-)
-
-diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
-index d0d1a8402bc4..1180b5d2a3e4 100644
---- a/fs/ntfs/aops.c
-+++ b/fs/ntfs/aops.c
-@@ -20,14 +20,21 @@ static void ntfs_iomap_read_end_io(struct bio *bio)
- {
- 	int error = blk_status_to_errno(bio->bi_status);
- 	struct folio_iter iter;
-+	struct ntfs_inode *ni = NULL;
-+	unsigned long flags;
-+	s64 init_size = 0;
- 
- 	bio_for_each_folio_all(iter, bio) {
- 		struct folio *folio = iter.folio;
--		struct ntfs_inode *ni = NTFS_I(folio->mapping->host);
--		s64 init_size;
- 		loff_t pos = folio_pos(folio);
- 
--		init_size = ni->initialized_size;
-+		/* One bio carries one inode's folios, and they stay locked. */
-+		if (ni != NTFS_I(folio->mapping->host)) {
-+			ni = NTFS_I(folio->mapping->host);
-+			read_lock_irqsave(&ni->size_lock, flags);
-+			init_size = ni->initialized_size;
-+			read_unlock_irqrestore(&ni->size_lock, flags);
-+		}
- 		if (pos + iter.offset < init_size &&
- 		    pos + iter.offset + iter.length > init_size)
- 			folio_zero_segment(folio, offset_in_folio(folio, init_size),
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index 616a40a7925a..3b89f0ba87f9 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -17,11 +17,14 @@ static void ntfs_iomap_put_folio_non_resident(struct inode *inode, loff_t pos,
- {
- 	struct ntfs_inode *ni = NTFS_I(inode);
- 	unsigned long sector_size = 1UL << inode->i_blkbits;
-+	unsigned long flags;
- 	loff_t start_down, end_up, init;
- 
- 	start_down = round_down(pos, sector_size);
- 	end_up = (pos + len - 1) | (sector_size - 1);
-+	read_lock_irqsave(&ni->size_lock, flags);
- 	init = ni->initialized_size;
-+	read_unlock_irqrestore(&ni->size_lock, flags);
- 
- 	if (init >= start_down && init <= end_up) {
- 		if (init < pos) {
-@@ -88,6 +91,7 @@ static int ntfs_read_iomap_begin_resident(struct inode *inode, loff_t offset, lo
- 	loff_t i_size;
- 	u32 attr_len;
- 	int err = 0;
-+	unsigned long irqflags;
- 	char *kattr;
- 
- 	base_ni = ntfs_base_inode(ni);
-@@ -106,8 +110,10 @@ static int ntfs_read_iomap_begin_resident(struct inode *inode, loff_t offset, lo
- 		goto out;
- 
- 	attr_len = le32_to_cpu(ctx->attr->data.resident.value_length);
-+	read_lock_irqsave(&ni->size_lock, irqflags);
- 	if (unlikely(attr_len > ni->initialized_size))
- 		attr_len = ni->initialized_size;
-+	read_unlock_irqrestore(&ni->size_lock, irqflags);
- 	i_size = i_size_read(inode);
- 
- 	if (unlikely(attr_len > i_size)) {
-@@ -200,6 +206,8 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
- 	struct ntfs_volume *vol = ni->vol;
- 	loff_t vcn_ofs;
- 	loff_t rl_length;
-+	loff_t initialized_size = 0;
-+	unsigned long irqflags;
- 
- 	vcn = ntfs_bytes_to_cluster(vol, offset);
- 	vcn_ofs = ntfs_bytes_to_cluster_off(vol, offset);
-@@ -231,7 +239,10 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
- 			iomap->type = IOMAP_HOLE;
- 		iomap->addr = IOMAP_NULL_ADDR;
- 	} else {
--		if (need_unwritten && offset >= ni->initialized_size)
-+		read_lock_irqsave(&ni->size_lock, irqflags);
-+		initialized_size = ni->initialized_size;
-+		read_unlock_irqrestore(&ni->size_lock, irqflags);
-+		if (need_unwritten && offset >= initialized_size)
- 			iomap->type = IOMAP_UNWRITTEN;
- 		else
- 			iomap->type = IOMAP_MAPPED;
-@@ -261,9 +272,9 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
- 
- 	if (!(flags & IOMAP_ZERO) &&
- 			iomap->type == IOMAP_MAPPED &&
--			iomap->offset < ni->initialized_size &&
--			iomap->offset + iomap->length > ni->initialized_size) {
--		iomap->length = round_up(ni->initialized_size, 1 << inode->i_blkbits) -
-+			iomap->offset < initialized_size &&
-+			iomap->offset + iomap->length > initialized_size) {
-+		iomap->length = round_up(initialized_size, 1 << inode->i_blkbits) -
- 			iomap->offset;
- 	}
- 	iomap->flags |= IOMAP_F_MERGED;
-@@ -388,6 +399,7 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
- 	struct runlist_element *rl, *rlc;
- 	bool is_retry = false;
- 	int err = 0, map_err = 0;
-+	unsigned long flags;
- 	s64 vcn, lcn;
- 	s64 max_clu_count =
- 		ntfs_bytes_to_cluster(vol, round_up(length, vol->cluster_size));
-@@ -516,9 +528,18 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
- 		iomap->flags = IOMAP_F_NEW;
- 		if (lcn <= LCN_HOLE) {
- 			loff_t end = offset + length;
-+			loff_t initialized_size;
-+			bool zero_head = vcn_ofs != 0;
-+
-+			if (!zero_head && vol->cluster_size > iomap->length) {
-+				read_lock_irqsave(&ni->size_lock, flags);
-+				initialized_size = ni->initialized_size;
-+				read_unlock_irqrestore(&ni->size_lock,
-+						       flags);
-+				zero_head = end < initialized_size;
-+			}
- 
--			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
--					end < ni->initialized_size)) {
-+			if (zero_head) {
- 				loff_t z_start, z_end;
- 
- 				z_start = vcn << vol->cluster_size_bits;
-@@ -531,18 +552,24 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
- 			}
- 			if ((!err || err == -EPERM) &&
- 			    max_clu_count > 1 &&
--			    (iomap->length & vol->cluster_size_mask &&
--			     end < ni->initialized_size)) {
-+			    (iomap->length & vol->cluster_size_mask)) {
- 				loff_t z_start, z_end;
- 
--				z_start = (vcn + max_clu_count - 1) <<
--					vol->cluster_size_bits;
--				z_end = min_t(loff_t, z_start + vol->cluster_size,
--					      i_size_read(inode));
--				if (z_end > z_start)
--					err = ntfs_zero_range(inode,
--							      z_start,
--							      z_end - z_start);
-+				/* Re-read: the zeroing above blocks on I/O. */
-+				read_lock_irqsave(&ni->size_lock, flags);
-+				initialized_size = ni->initialized_size;
-+				read_unlock_irqrestore(&ni->size_lock, flags);
-+				if (end < initialized_size) {
-+					z_start = (vcn + max_clu_count - 1) <<
-+						vol->cluster_size_bits;
-+					z_end = min_t(loff_t,
-+						      z_start + vol->cluster_size,
-+						      i_size_read(inode));
-+					if (z_end > z_start)
-+						err = ntfs_zero_range(inode,
-+								      z_start,
-+								      z_end - z_start);
-+				}
- 			}
- 
- 			if (err == -EPERM)
-@@ -586,6 +613,7 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 	s64 vcn, start_lcn, lcn_count;
- 	bool balloc = false, update_mp;
- 	int err;
-+	unsigned long irqflags;
- 	s64 max_clu_count =
- 		ntfs_bytes_to_cluster(vol, round_up(length, vol->cluster_size));
- 
-@@ -627,20 +655,35 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 		if (flags & IOMAP_DIRECT ||
- 		    ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE) {
- 			loff_t end = offset + length;
-+			loff_t initialized_size;
-+			bool zero_head = vcn_ofs != 0;
-+
-+			if (!zero_head && vol->cluster_size > iomap->length) {
-+				read_lock_irqsave(&ni->size_lock, irqflags);
-+				initialized_size = ni->initialized_size;
-+				read_unlock_irqrestore(&ni->size_lock,
-+						       irqflags);
-+				zero_head = end < initialized_size;
-+			}
- 
--			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
--					end < ni->initialized_size))
-+			if (zero_head)
- 				err = ntfs_dio_zero_range(inode,
- 							  start_lcn <<
- 							  vol->cluster_size_bits,
- 							  vol->cluster_size);
- 			if (!err && lcn_count > 1 &&
--			    (iomap->length & vol->cluster_size_mask &&
--			     end < ni->initialized_size))
--				err = ntfs_dio_zero_range(inode,
--							  (start_lcn + lcn_count - 1) <<
--							  vol->cluster_size_bits,
--							  vol->cluster_size);
-+			    (iomap->length & vol->cluster_size_mask)) {
-+				/* Re-read: the zeroing above blocks on I/O. */
-+				read_lock_irqsave(&ni->size_lock, irqflags);
-+				initialized_size = ni->initialized_size;
-+				read_unlock_irqrestore(&ni->size_lock,
-+						       irqflags);
-+				if (end < initialized_size)
-+					err = ntfs_dio_zero_range(inode,
-+								  (start_lcn + lcn_count - 1) <<
-+								  vol->cluster_size_bits,
-+								  vol->cluster_size);
-+			}
- 		} else {
- 			if (lcn_count > ni->i_dealloc_clusters)
- 				ni->i_dealloc_clusters = 0;
 -- 
-2.25.1
+Cheers,
 
+David
