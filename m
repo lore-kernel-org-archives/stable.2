@@ -1,100 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798036834;
-	b=eCyCFujHpV9sdaW2qiPRANhMLP0vVGtJZPOwP2LbxfPfmDQP7bzr+Lwiy/C52lcJZmeK
-	 t7c1sDYFvh81gf62ZAoX6Wq/HrS0EDJstELMaWiKeqarPrhP+NAC85JiI+TLAHOE9kqg9
-	 Sa3HNZqnZfSc0AlA3LDMmU6wbinFxaXGwXvr3jeD8jzYv+0Prn219Q5LejUFP5oDLd3i5
-	 0fyaMlkC+hcqsoCKzW87lFt7PrkjriWfcITwJnksYGqz9j3wWbTe8Se0r+ZIIXzMBzAIl
-	 c22xEsXSPfYRKydUgJD0ndyZ32EKzLy9zKIiWIC4gY+yuLGNzubGfChPiSoNeVX/fug==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798036834;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Ngk4ggXIS1WTb2+6YoG+y8QGsmEvFJ6W9RcyizIIJi8=;
-	b=vxAGRzyUx4S9ID2TO4cEQgGQpQT4zlxHu5kx6B0vORP+uKNseBsKbZJet9KBEJmLV2VW
-	 XYDAedHvN8rqWr46DxqRcU35RyHTMgadGFk4GNS+n6FdIlytf3KEvwP8I+54am4yskAJj
-	 CUg13GOgB0VAsgrOCKS8bAg4OeHcmmVYhyXmfBhElexccNthr4OxlN8fHw/KfipFvUZxL
-	 3BmoJntCjlv1xpDeBv+2qZgeCHk+bzzwdDJaE5cPCdgaEhIHaCGxcMav7JQ2s7Ok7QkES
-	 9eb3uucETPDdfXyJdhj9pygrj/sLF9T4p8SNxNh+4au0tY2GbrAJkEpJDq/1z9f9GdA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="A/LOxk3k";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798037099;
+	b=DZRHTUOWsZXKR41DJ9AUwBXZO+qcaDUhzFVOqPDpvgo6fu8MDRSJBYIAqa0ZXey2HRes
+	 BFvWfp3Dg+12Fw467sSQ6HXfgwQ56vM3KJuaEWccbzwl1zH12LG2gBTOwko7gJPD2zAmA
+	 IzExy6RXh36VXY7nVJSsxl7Q/nqVx2eiNLtFE0+1KLZ98k3sX9LiuyrcjUCZ6j3fhu7jy
+	 nZD+wIR8iKkHaA5Lcw4njLOhKumGKdQz4vqv+6TqvEvO7uO5qFFlnhtbxVSxxNSza+USn
+	 vzl2WyWAp94QOq8Vcvro71Ji9O2PKPALLDmtEpO+kbpwG9I9Tc9A4ehWFTxjTjwPBug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798037099;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=dqWjDuBjMYL07uQDREZRoCspop389TRSqQst/NYm8no=;
+	b=x1oZLP3LsEVFk+ycQ424oRKiYW+EGwze6MyirmAPqM9GwdoGXCTaULdGZn8JBXT1R4y3
+	 3y/GOugEZELNHGFxS+RPP7XCi4LqV0n4UdKvKlDBEWYYt6JeNyDUXU2LXSGY6jGq0tDpa
+	 2UXEGGC5ge2RNTcCOhlkpu/zYRe6L7o8LH0Z10I3gImv5dpdA1Rtmui4+EKuTpTk0Nl4u
+	 mEmR7urm0YuINRLwjKM1bBb6IQKbCQBbAl3XPUYUrK/UU+S7z/ihaStb5+YCsMHmmYPrM
+	 IBc4XxDTW6TyL3Nlo1RcGGcbYhBAdEo7TEhIVwKEOXk2HWGF+jzoAtUU964Zw/nVv7A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ti8sSK4g;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD80606A333
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 14:40:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DD80606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A44606A31A;
+	Wed, 23 Dec 2026 14:44:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63A44606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A/LOxk3k
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so1641197b3a.0
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 06:40:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798036834; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CClKmF4rxpigI4PYlSALC+cXn5pdIImd87acKwbEDg9ZhS4V1AcjigiMaJNg055WSN
-         LpJyyD6tEKqMufrsZcfAj80u0pMvOTwtsVuc36NyVNU8z0SDvkMX3qMRYb2G2gVyQbI4
-         lfMoooZxuj+/BkzbcFwyYhUv5LeGjHOJwU4a3TwxW1p1EGV/0RPkIeWfJEy+fOSpYcnB
-         mgToEycLJKSKjfA7jzNg93MY4LorTEFcA1gY7RYDsfIY/hYn2lbkzZIdXAbrPGLZq14N
-         q/sggx2Mu/GjcfiZUag3UVO5amDd1lZ1V07nlul5g/r3acqKJMsQsF3G6ErsvLrlPTr4
-         xzRQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Ngk4ggXIS1WTb2+6YoG+y8QGsmEvFJ6W9RcyizIIJi8=;
-        fh=DyOUiGx35d0OW1ZtaCjRCkglfRGSZNflbau9ECDH3iA=;
-        b=Ooho2haXU0Vbk313g26bKHGmFYTMNdusgY0h8jU+Y1yx4So5cyQT+XdwZresM2Ex5X
-         WXDTyE4xxaRpyIQHvkBLdVuPYZQVjMIsMOc5QNxN77bprTBBsWhkhSbTGSUL0ApyF6mj
-         V2fy4KPINKAtuREprYYWo5reAJ1rCVtsLcePH8g1ug5Bk+TuOv/UduHrSuV8d5yNZeJk
-         dcz7NZkujoOBAR0JQF1WBeUIDok+Izfjsi5fSmgVhU99tKd9cx+SPaPwmyDDKQtOuPGC
-         tvNSMCIS6laozd/U639IUCHjFztskq5giWavcpNg6C2N4FbOF4MISOyPbb/HhznQxv4z
-         E30A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ti8sSK4g
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798036834; x=1798641634; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ngk4ggXIS1WTb2+6YoG+y8QGsmEvFJ6W9RcyizIIJi8=;
-        b=A/LOxk3kqRudEcw9jqQHPTSVvpgYjSoWC7UBUWXYaT6zq+APbq5+nRIZ2ZYgyMT71S
-         YjYHZ1o/XyAaKoinpmOBAZv8KXWnS2/dGhrtqYbpzeRBngUeJvAnsiUQBRiS00tYwaJE
-         Adu2I1NxN2hR/qtGj6PDP3xMZguBGq62lBPvAknHWO1uFNnYbw+fkcqgDwp+RYuo33pA
-         aRLRwhDgCG4cn7ta+jMJBfCwk8AYbGMOZFtFnajQMQAyOjZ8o7kObTy+qZI3pWbiNO0g
-         vDJsQfrf73GeG/UcGzk/Ghl4neWCqwjHSJ9hXkUoagiIE1uNVZfLUlPuPjg3HV0AWUYC
-         JG+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798036834; x=1798641634;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Ngk4ggXIS1WTb2+6YoG+y8QGsmEvFJ6W9RcyizIIJi8=;
-        b=droeBGE4oCAIzL4dV0AnIk7yYOwd0P2FwuAX/sWkt27+47Ap+cUco7SuIxIcdeOsk/
-         zfGNbzrj3Pmwf9mgsXAtrPH9m9ZTMeuWVTe3EtHbfMg953NCwZQJCcde5RCbY+zutb0G
-         RrigRSos2QJlfgcuUAPCwe1fvW6xrbs3uSe+llIxtkH0q678HVu6MthxzR/jEowPeCAt
-         gYeFoSQYSEXIsnTTUJRi3dCdGZog2B1JBbfeIDKR3KSBjLj/QKe5ygO230PDRe5edB9i
-         OqC+I2dc/9mPA5jXYRV9pdVBFQ1GPRs3hlASL+0cFJ8kpkJsyym3zxmvfe2TNtEewVix
-         5OAQ==
-X-Forwarded-Encrypted: i=1; AL+hErFYbXCcH7JbK46N8Kw0k2x/t9pIfqwnI2+wKxCdR0qtdFFr9i8c/qrUOJacdEY9cIJdqQUETsM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH139uDuDYWizifXMDMpM0lN1LNA9/muIdO++xyyOxys1GATAhk
-	D89ecRK4NXGvOsvR/OMIem5XAFFOZLNex+1PK0Vx75dT2STFMB5ThvxzpvpDuvpkvTrAGBLcGXQ
-	DtKWkQfkpC3yJIM0JMV/8hIbfVwa3pGZ1enS9
-X-Gm-Gg: AZFdTZdeUVt1YNrEXUv59ppTLpvWfwfxwJ2FJK5cT9eUG/LFVtUGvixJ2IeFYjfp9Zw
-	ZqbkxVvgdHNtI4taR0SUjWHLGdlDg16q6M8/okofkO4lw2hQyyqJooPJjejt1uDAFfVriW7o+JQ
-	wnEzRG49zyTe1Ne34LOn0rmlYv73ZC0JdKqf4eGyw9QYkSel8PXbkDxZjdTtWStVi1Knzk0GCJr
-	GReJbTA5D0dxvk/pZGVbNpKZj++xWbY+GIWkGKXBUYD1WFzYIClCF0mDxIvUHJTsq+S+zUvz5Ld
-	XFd8ba5yoxpXUI3PUhXyxw0ysnOX29mdudnUF6h7uweMxMrLUneNs1jEM4xIbkPF11rjmcQ7b3c
-	112bdG91SIiNydzMsiAdPjtg9IEkwmSBaEpCWuxfyh5jyW6vN4ZOx/yD8izhqfYexxT9WUqsWhn
-	gn1f4MqLGk+y+CZLaYcn0pYLy/dsLX1wyL0VpJTgI=
-X-Received: by 2002:a17:902:db04:b0:2f7:2ec8:a778 with SMTP id
- d9443c01a7336-2f7722e78cemr52383285ad.17.1798036833590; Wed, 23 Dec 2026
- 06:40:33 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798037098; x=1829573098;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=dqWjDuBjMYL07uQDREZRoCspop389TRSqQst/NYm8no=;
+  b=Ti8sSK4gcXlr5rNDSO5rRG5T4RcDlwIHcD9uhLCVPUVSkKtYWLb8unrG
+   a75yDbmWRa9p5K3QxRuazLg4vRE5m1aRICmz/OpvjagPihEjvvRBHtLED
+   V4TzJe246sJuuCoG9tJqdYSER2+w2zcgFOV3fRcg+c2jTTBON+d+Mt55U
+   TzbI1T3fhM/kPOuH1jiBOuQJ/6PwEG2Pi/x1pRZAxKEZOe0H2YdwgKls8
+   qe4PEb4GZD8LsizTSbZFrNuv2h79ju185naCkaBR6WaNLhQPcU7sgKLZZ
+   +oMtMsSvkmt7oEcAzrei9acBX80LQW7NEj4EUHgYfCCcnmm9lXtEoMLlT
+   A==;
+X-CSE-ConnectionGUID: MrlXFqZBRyO/ce2cxUEwXA==
+X-CSE-MsgGUID: sCbKyhSESQmIHp4sWNSGfQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7115548"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7115548"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:44:57 -0800
+X-CSE-ConnectionGUID: +uA5BKOnTU6iBYizsFPtXw==
+X-CSE-MsgGUID: 2/2LnutiR1+ypS4SnTzSTg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19322858"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.194])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:44:53 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Wed, 23 Dec 2026 16:44:49 +0200 (EET)
+To: Gaobin Huang <huanggaobin23@semi.ac.cn>
+cc: bhelgaas@google.com, linux-pci@vger.kernel.org, tj@kernel.org, 
+    Lukas Wunner <lukas@wunner.de>, LKML <linux-kernel@vger.kernel.org>, 
+    stable@vger.kernel.org
+Subject: Re: [PATCH] PCI/sysfs: Hold device reference across device_remove_file_self()
+ in remove_store()
+In-Reply-To: <20261221102306.85428-1-huanggaobin23@semi.ac.cn>
+Message-ID: <fc4134d6-df6a-ec26-b2a2-4c6f5f49e3b9@linux.intel.com>
+References: <20261221102306.85428-1-huanggaobin23@semi.ac.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,42 +80,116 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222145312.54636-1-soovwv@gmail.com> <f86abe388df8b1c260e6c9b21f120416bd1735e0.camel@amutable.com>
-In-Reply-To: <f86abe388df8b1c260e6c9b21f120416bd1735e0.camel@amutable.com>
-From: soovwv <soovwv@gmail.com>
-Date: Wed, 23 Dec 2026 23:40:20 +0900
-X-Gm-Features: Aa3M54pO8RBbdXj_1q76hrl398bTVmbCYeQ0Fxx1kdoJHdqCdVLZzmR7nznY-f8
-Message-ID: <CAHt6fQNAdLg1vewGw5oZ3n1EpS6ZYKN_L5=bFnZ_-J=hdDKxZQ@mail.gmail.com>
-Subject: Re: [PATCH] nsproxy: restrict setns() via pidfd to the caller's pid namespace
-To: Alexander Mikhalitsyn <alex@amutable.com>
-Cc: Christian Brauner <brauner@kernel.org>, Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
 
-Hi Alex,
+On Mon, 21 Dec 2026, Gaobin Huang wrote:
 
-Thank you for looking at the patch and for explaining the problem with
-it. You are right about the capabilities: the owner of a user namespace
-has them there, and that is how it is meant to work.
+> Commit bc6caf02ccce ("pci: use device_remove_file_self() instead of
+> device_schedule_callback()") replaced device_schedule_callback() with
+> device_remove_file_self() in remove_store():
+> 
+> 	if (val && device_remove_file_self(dev, attr))
+> 		pci_stop_and_remove_bus_device_locked(to_pci_dev(dev));
 
-> Imagine somebody privileged but sitting in non-initial pid namespace and
-> holding nsfd fd. With your change it is now blocked.
+Hi,
 
-I see your concern, and I should have mentioned it in the changelog. As
-far as I can tell, an nsfs fd would still work, because it does not go
-through validate_nsset(). But a privileged caller holding a pidfd for a
-target that is not visible in its pid namespace would be blocked, as you
-say. I do not know of a program that relies on that, but I have not
-surveyed userspace.
+It isn't necessary to quote what can be seen from the diff.
 
-May I ask one thing, to understand the design better? ee8323fdc827 and
-0a5864ad213c return -EREMOTE to such a caller for the namespace ioctls
-and pidfd_getfd(). The pidfd_getfd() submission left setns() alone
-because it requires CAP_SYS_ADMIN over the namespaces being joined. Are
-the existing checks considered enough for setns(), or should the same
-rule apply there in some form? I would be glad to hear any views on
-this.
+> Unlike device_schedule_callback(), which took an explicit kobject
+> reference before running asynchronously, device_remove_file_self()
+> breaks the kernfs active protection on the remove attribute without
+> holding a reference on @dev.
+> 
+> When remove_store() on a child PCI device races with concurrent
+> removal of an ancestor PCI bridge (e.g., concurrent writes to a parent
+> bridge's and child endpoint's sysfs remove attributes, or hot-unplug):
+> 
+>   1. The child remove_store() calls device_remove_file_self(),
+>      allowing device_del() on the child to proceed without waiting,
+>      and then blocks on pci_lock_rescan_remove().
+>   2. The ancestor removal holds pci_rescan_remove_lock, recursively
+>      runs pci_remove_bus_device() -> pci_destroy_dev() on the child,
+>      and drops the last reference via put_device(), freeing the child
+>      struct pci_dev synchronously.
+>   3. The child remove_store() acquires pci_rescan_remove_lock and
+>      passes the freed struct pci_dev to pci_stop_and_remove_bus_device():
+> 
+> 	BUG: KASAN: slab-use-after-free in pci_stop_bus_device+0x1c/0xd0
+> 	Read of size 8 at addr ffff88810530e018
+> 	Call Trace:
+> 	 pci_stop_bus_device+0x1c/0xd0
+> 	 pci_stop_and_remove_bus_device+0x35/0x70
+> 	 pci_stop_and_remove_bus_device_locked+0x1f/0x30
+> 	 remove_store+0xf9/0x110
+> 	Freed by task 117:
+> 	 kfree+0x179/0x530
+> 	 device_release+0x81/0x140
+> 	 put_device+0x24/0x30
+> 	 pci_remove_bus_device+0x1c1/0x1e0
+> 	 pci_remove_bus_device+0x64/0x1e0
+> 	 pci_stop_and_remove_bus_device_locked+0x1f/0x30
+> 	 remove_store+0xf9/0x110
+> 
+> Take a pci_dev reference with pci_dev_get() before calling
+> device_remove_file_self() and release it with pci_dev_put() after
 
-Best regards,
-GeunSoo Son
+Drop both "with pci_dev_xx()". 
+
+> pci_stop_and_remove_bus_device_locked() returns, keeping the struct
+> pci_dev (and its pci_bus reference) alive until removal finishes.
+> 
+> Also return early in pci_stop_and_remove_bus_device() if
+> PCI_DEV_REMOVED is already set so a racing caller that loses the
+> pci_rescan_remove_lock does not issue spurious config-space accesses
+> in pci_stop_dev() -> pci_pme_active() against an already-removed
+> device.
+> 
+> Fixes: bc6caf02ccce ("pci: use device_remove_file_self() instead of device_schedule_callback()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Gaobin Huang <huanggaobin23@semi.ac.cn>
+> ---
+> Tooling note:
+> Surfaced during automated QEMU/KVM lifecycle testing.  An AI coding
+> assistant helped draft the initial analysis, patch, and changelog;
+> I reviewed all code changes and verified the fix under KASAN+LOCKDEP
+> in KVM.
+> 
+>  drivers/pci/pci-sysfs.c | 9 +++++++--
+>  drivers/pci/pci.h       | 5 +++++
+>  drivers/pci/remove.c    | 2 ++
+>  3 files changed, 14 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/pci/pci-sysfs.c b/drivers/pci/pci-sysfs.c
+> index 1f21856aa..a8323be85 100644
+> --- a/drivers/pci/pci-sysfs.c
+> +++ b/drivers/pci/pci-sysfs.c
+> @@ -515,13 +515,18 @@ static struct device_attribute dev_attr_dev_rescan = __ATTR(rescan, 0200, NULL,
+>  static ssize_t remove_store(struct device *dev, struct device_attribute *attr,
+>  			    const char *buf, size_t count)
+>  {
+> +	struct pci_dev *pdev = to_pci_dev(dev);
+>  	unsigned long val;
+>  
+>  	if (kstrtoul(buf, 0, &val) < 0)
+>  		return -EINVAL;
+>  
+> -	if (val && device_remove_file_self(dev, attr))
+> -		pci_stop_and_remove_bus_device_locked(to_pci_dev(dev));
+> +	if (val) {
+> +		pci_dev_get(pdev);
+
+I suggest declaring the variable only here and use __free() so its 
+the variable's lifetime doesn't exceed the validity of the reference.
+
+> +		if (device_remove_file_self(dev, attr))
+> +			pci_stop_and_remove_bus_device_locked(pdev);
+> +		pci_dev_put(pdev);
+> +	}
+>  	return count;
+>  }
+>  static DEVICE_ATTR_IGNORE_LOCKDEP(remove, 0220, NULL,
+
+
+-- 
+ i.
+
