@@ -1,78 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798010618;
-	b=GqtytmlPGlSV4tEzUZ/3Hqp3LWUvFJNefl/MA41lCgk8LO59GQaMSJM1qpgcevPVKmjW
-	 Qs2hVM5wrHwmWLVXYPgl8J527ga0FrirybfE3kNc0MixgTkAGC1ocblxA30SRu3SWEpWw
-	 40qhqjSnOz49hrcAQu0F8LmbQR2zweoX8BY/H79JLJq7e8hDb2vA/gvHv+PVub2oS6aC+
-	 a9nMGiuIIGeYvMBdcj9825b1HEBX0k78G2UEJp1hkGBJAfpr6hDmpWce9+m01QH0Kz5Yq
-	 q8/oNrrbHmBt5LBmoeZLNfl1gvIH7PnSv5JbaZEg8KUPUOXx7BmoAX7NY60QC4yitiw==
+	t=1798011304;
+	b=d+50FHkCaNFc6NAMifFkcUYuqXJFGsExfA51wjb43qnZoe3JJ4nFOcG6RiAPYjnoF6Jb
+	 2proVWJ1fUnM10YPC3A6j0QLVDTob5O6oFjUPhwvsLzMxoQl8rFTf4fpFslFhzUZL5gO5
+	 +W+tXCz4FvujoJztpagUPRjxl3nEUlzbjt/r1VJa1etEkjhMyRIXRJ1CiQAi68FVD/Dxw
+	 IAh5XCilSHl2vrr2SYv+ZUOusg4G1CnUT28rcHbKY5YYIwwNaFpqCY9/p203xxyDCpVAQ
+	 0w38bcdPSHLIGt2p/1C39upOKVQVjmW+SbOcBDCRvd+i0IN7OVgnOXXz1AYOq9Yhetw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798010618;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=ohz9oI61Y8ibC82aUXUU/UeLd/Fh2kuEECquJ4pugN8=;
-	b=Sd3uIruf7QO2i3w0G9yhmkANnr1GC/PLhjXigHpr6ffXwzQPRnIhRPDzg73+f1GHjFOq
-	 XvVTtEWheLir0fR2QMWr95QacKrGk3qjBr0VsnRaZ+M9lLg9IJES8/Qk1VK+9EIVxPd2C
-	 ZjaBWyGzNGX7LugVbbe2IjdCqhJsR/hFsGbBevIBQl8sorJy6D+4st0FUeoHKhATDHurg
-	 6PBHuWj/uQK/A2U2DUtmvc6Kyz/Urd0uzA4tMlCPV+w0uRqHVyvb3Yb3g1DxgK1ywqrlZ
-	 KZdHf/9qc9Y7ksxkcV4Szh0459B3N72Qt1A9RqNLi0+lzupzHxNgRKSHzShDkUeqZpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798011304;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:Message-Id:
+	 X-Coremail-Antispam:X-Originating-IP:Date:X-CM-SenderInfo;
+	bh=XVrPs58RKfuoaJy2l0yiZ05oL3ZPdy+qOh5pehm3ZOM=;
+	b=ezSBbMSKvtxzGaKohVWkX0Wo7XJNSpLFhmpHUQbk/5yJj+5Mz+Hr7aeilEXic/BfTGJJ
+	 mcxcnL0zqZM4nY/Aj94Q4yu5XhRBT6dol6/mQkosWhEIIso9tWjGohrm0oQeqDqlk56ty
+	 TCS0Exq5i2+BFrWxkvUPi9pUN4z+ZwF0BQ7EzP9KP4/C+ZNoaLTzJQdh9acelVYafH8US
+	 OR2/aCGJU+FFZlMu0M1m7kLy7ZEpTF0sYsTeSmCSd2qktYSAhPFyDBqYiU+rSVwxaDGl1
+	 bomIbS3aeS87cJ9HXwlvFXRpAQdk3B0zbkHXpqK8LZpkEaZj66yG01N00Y26rAH4Uwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XstZPBhn;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=G+UAu+4C;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A086B606A333;
-	Wed, 23 Dec 2026 07:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A086B606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18855606A31A
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 07:35:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18855606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XstZPBhn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798010617; x=1829546617;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding:in-reply-to;
-  bh=ohz9oI61Y8ibC82aUXUU/UeLd/Fh2kuEECquJ4pugN8=;
-  b=XstZPBhnpCa2jTAn5ClSt2te5TLicsaOvA6PPdIDgxV3Bdcu5yCu9iJs
-   WPyD8GB76rpKZj10qcWupKCpC+MHPU2f68/hy4Fv1aejo3tNEvtACxAwW
-   RWjp3/aEDudc/dDeXs4zzMQEU+OwakNao69OYa+IZrQpyzr/NWDPd2AOS
-   akxFEwWaqgCYjOAS+EV7E+wNoCxFKDiZIPHjd2FTusFsNNq6ecpyoM+nc
-   2He9NdJZv2Lz1jdjuCGbzvOt5fz1Ge4t62BCxcGOsT6WuksAjRzivGPEv
-   UTD0VSxVub11Hn26MbIIYHE1VsEP3TYplm/Pwjw4AUhHwdKIkA4qwagyk
-   g==;
-X-CSE-ConnectionGUID: 2tl1uT4kRv+ZmJAL1tFPNw==
-X-CSE-MsgGUID: p3nY7p9CTUOufNEN7YhlIA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7061557"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7061557"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 23:23:37 -0800
-X-CSE-ConnectionGUID: 8YAzaXpvSwq7QPJANnpgdw==
-X-CSE-MsgGUID: Ba9jzO2HQZ+3bSsOQ5+0+g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19484332"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 23:23:33 -0800
-Date: Wed, 23 Dec 2026 15:23:30 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Gary Kim <gakim@janestreet.com>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-nfs@vger.kernel.org,
-	gakim@janestreet.com, Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>, Jeff Layton <jlayton@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	Eric Hagberg <ehagberg@janestreet.com>, stable@vger.kernel.org,
-	yi1.lai@intel.com
-Subject: Re: [PATCH] nfs: account for folio support in nfs writeback
- congestion
-Message-ID: <20261223150624.c305e9ad-lkp@intel.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=G+UAu+4C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Content-Type:MIME-Version:
+	Message-Id:Date; bh=XVrPs58RKfuoaJy2l0yiZ05oL3ZPdy+qOh5pehm3ZOM=;
+	b=G+UAu+4C5sYDsZvvlE+iymS6RuLBqqqtmO8eCdmuV1Diy1U2fSJ8abjia5+/9V
+	Ej5wVp701H6k1/Bj6CB6C6WDzs1sEzpVlpaAfA9zIR2AbSu/Fu0eMrhTaon8yJ/8
+	uvcA9ZJnW+Y3cbVd10NAF37qu0L1G4tMkSvloap9ujA+M=
+From: Yao Zhang <zhangyaohao@163.com>
+To: dri-devel@lists.freedesktop.org
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ stable@vger.kernel.org
+Subject:
+ [PATCH] drm/auth: Remove the magic of a file from the master it is leaving
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,82 +58,100 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261217163125.1923680-1-gakim@janestreet.com>
+X-CM-TRANSID:PygvCgA3mIWBeStroMr9NQ--.10406S2
+Message-Id:<6B2B7981.416238.07620@m16.mail.163.com>
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXF4xWw4kKrW8Xr18tFWrKrg_yoW5CrWxpa
+	1fGrZ8K3y8ta1IqFWxJ3W7XF1rA390qrWfWFsaq3y3u3WDZr1jya40k3y3Xry7tF1xAFyv
+	qrn0y3yDWa1YyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jOMa8UUUUU=
+Date: Wed, 23 Dec 2026 15:34:26 +0800 (CST)
+X-CM-SenderInfo: x2kd0wx1drxtrr6rljoofrz/xtbC7QIkD2sreYLm4QAA34
 
+drm_getmagic() stores the drm_file in the magic map of the master that is
+current at that time, without taking a reference.
 
-Hello,
+When a file that is not master is promoted with the SET_MASTER ioctl
+(drm_setmaster_ioctl() -> drm_new_set_master(), which requires
+CAP_SYS_ADMIN), the file is attached to a NEW master object, but its entry
+stays in the old master's magic map.
 
-kernel test robot noticed a 22.2% regression of filebench.sum_operations/s on:
+On close, drm_master_release() removes the magic from the file's *current*
+master only. The old master therefore keeps a pointer to a freed drm_file.
 
+The original holder of the old master never lost is_master, so its own
+SET_MASTER goes through drm_set_master() and makes the old master current
+again. drm_authmagic() on the stale magic then finds the pointer and writes
+file->authenticated on the freed object.
 
-commit: 4e9834f171f4443bbff26f89d78ec07a99eeca38 ("[PATCH] nfs: account for folio support in nfs writeback congestion")
-url: https://github.com/intel-lab-lkp/linux/commits/Gary-Kim/nfs-account-for-folio-support-in-nfs-writeback-congestion/20261217-113104
-base: https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git 14f0bcf3021bd53d58a5a0edaa37c64521f9c6f0
-patch link: https://lore.kernel.org/all/20261217163125.1923680-1-gakim@janestreet.com/
-patch subject: [PATCH] nfs: account for folio support in nfs writeback congestion
+Reproducer (as root, on any DRM device; vkms is enough):
 
-testcase: filebench
-config: x86_64-rhel-9.4
-compiler: gcc-14
-test machine: 224 threads 2 sockets Intel(R) Xeon(R) Platinum 8480CTDX (Sapphire Rapids) with 512G memory
-parameters:
+    fdO =3D open("/dev/dri/card0");            /* becomes master, M_old      =
+  */
+    fdX =3D open("/dev/dri/card0");
+    ioctl(fdX, DRM_IOCTL_GET_MAGIC, &x);     /* fdX -> M_old.magic_map[x]    =
+*/
+    ioctl(fdO, DRM_IOCTL_DROP_MASTER);
+    ioctl(fdX, DRM_IOCTL_SET_MASTER);        /* fdX moved to a new master    =
+*/
+    close(fdX);                              /* M_old.magic_map[x] dangles   =
+*/
+    ioctl(fdO, DRM_IOCTL_SET_MASTER);        /* M_old is current again       =
+*/
+    ioctl(fdO, DRM_IOCTL_AUTH_MAGIC, &x);    /* write to freed drm_file      =
+*/
 
-	disk: 1SSD
-	fs: xfs
-	fs2: nfsv4
-	test: fivestreamwrite.f
-	cpufreq_governor: performance
+KASAN, 7.4.0-rc3 (also reproduced on v6.12.0), x86_64 defconfig + KASAN + DRM=
+_VKMS:
 
+    BUG: KASAN: slab-use-after-free in drm_authmagic+0x96/0xf0
+    Write of size 1 at addr ffff888004d81c00 by task drm_magic_poc/108
+     drm_authmagic+0x96/0xf0
+     drm_ioctl_kernel+0x128/0x170
+     drm_ioctl+0x377/0x560
+    Allocated by task 108:
+     drm_file_alloc+0x41/0x460
+     drm_open_helper+0xed/0x1e0
+    Freed by task 108:
+     kfree+0x10a/0x3a0
+     drm_release+0x15d/0x1d0
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/20261223150624.c305e9ad-lkp@intel.com
+With this patch the same program gets EINVAL from AUTH_MAGIC and no report.
 
+The promotion needs CAP_SYS_ADMIN, so this is a correctness fix rather than
+an escalation path; the write is a single byte into freed memory.
 
-Details are as below:
--------------------------------------------------------------------------------------------------->
+Full PoC and KASAN report available on request.
 
+Fixes: a0af2e538c80 ("drm: Fix an unwanted master inheritance v2")
+Signed-off-by: Yao Zhang <zhangyaohao@163.com>
+---
 
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261223/20261223150624.c305e9ad-lkp@intel.com
+ drivers/gpu/drm/drm_auth.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-=========================================================================================
-compiler/cpufreq_governor/disk/fs2/fs/kconfig/rootfs/tbox_group/test/testcase:
-  gcc-14/performance/1SSD/nfsv4/xfs/x86_64-rhel-9.4/debian-13-x86_64-20250902.cgz/lkp-spr-2sp5/fivestreamwrite.f/filebench
-
-commit: 
-  14f0bcf302 ("Merge tag 'hardening-v7.4-rc8' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux")
-  4e9834f171 ("[PATCH] nfs: account for folio support in nfs writeback congestion")
-
-14f0bcf3021bd53d 4e9834f171f4443bbff26f89d78 
----------------- --------------------------- 
-         %stddev     %change         %stddev
-             \          |                \  
-      2982 ±  2%     -22.2%       2321 ±  2%  filebench.sum_bytes_mb/s
-    178996 ±  2%     -22.2%     139297 ±  2%  filebench.sum_operations
-      2983 ±  2%     -22.2%       2321 ±  2%  filebench.sum_operations/s
-      1.68 ±  2%     +28.6%       2.15 ±  2%  filebench.sum_time_ms/op
-      2983 ±  2%     -22.2%       2321 ±  2%  filebench.sum_writes/s
-    203.11           -11.2%     180.40        filebench.time.elapsed_time
-    203.11           -11.2%     180.40        filebench.time.elapsed_time.max
- 3.771e+08 ±  2%     -21.6%  2.958e+08 ±  2%  filebench.time.file_system_outputs
-     20196            -5.1%      19174        filebench.time.minor_page_faults
-     13.00 ±  4%     -17.9%      10.67 ±  4%  filebench.time.percent_of_cpu_this_job_got
-     27.11 ±  3%     -23.8%      20.65 ±  4%  filebench.time.system_time
-     14644 ± 13%     -26.5%      10757 ±  4%  filebench.time.voluntary_context_switches
-
-
-Disclaimer:
-Results have been estimated based on internal Intel analysis and are provided
-for informational purposes only. Any difference in system hardware or software
-design or configuration may affect actual performance.
-
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+diff --git a/drivers/gpu/drm/drm_auth.c b/drivers/gpu/drm/drm_auth.c
+index e5013b870ba0..780ab0e44dc1 100644
+--- a/drivers/gpu/drm/drm_auth.c
++++ b/drivers/gpu/drm/drm_auth.c
+@@ -175,6 +175,17 @@ static int drm_new_set_master(struct drm_device *dev, st=
+ruct drm_file *fpriv)
+ 	fpriv->master =3D new_master;
+ 	spin_unlock(&fpriv->master_lookup_lock);
+=20
++	/*
++	 * drm_getmagic() stored fpriv in the magic map of the master that was
++	 * current back then, without taking a reference. The entry is removed
++	 * on close from the map of the *current* master, so it would stay
++	 * behind in old_master and dangle once this file is gone.
++	 */
++	if (fpriv->magic) {
++		idr_remove(&old_master->magic_map, fpriv->magic);
++		fpriv->magic =3D 0;
++	}
++
+ 	fpriv->is_master =3D 1;
+ 	fpriv->authenticated =3D 1;
+=20
+--=20
+2.47.3
 
