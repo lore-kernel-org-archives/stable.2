@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798027302;
-	b=nbNUVOIDtvqNvw2vYYQko61PKoNw7/eDzNra4ezcJE8gwwt/98pWnwUG6kZsFYwdUDzx
-	 mYx19y94bKKZpFQeqGYwPFKGZUiH2vavUHOaahyfIPBhOBpuOD7XKQpzEnCX8DO56Irzg
-	 wXtyf65w9EFViaDLKCKEQclcai9th+8U3v1I7fSwrH6Pqa6Ovupgx+ec/vR7LqAYvQm6+
-	 ksaqZNAH320ERTA1/TEj1P7Q2UkJoEf33dOQDlktt5XDTWljKAkDqfSEVNJBAG5/n5ygB
-	 cZLatF7Dsqk9mdJzSaMHvGDW3212uvwcOxWqw0PEZECbK4DIJsUbQJ/M/sRQT5vq9Vg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798027302;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sSGHhoEy8MNlrw+kmyoINzN/ijLrLCt3ue+yhIkEzGo=;
-	b=tGwKDeJmOsNOfLhEW4EkF0U7F3Bvh0Nda8z6PpKB1KieLN8yW7yTBzwi9f2hYomBSfGE
-	 5tH6GpNQmnRYjqlkQg65vMyLWFF6cu4rTF2yBLfm5jTE88LTgm0SvdQpjdP2+2YejzNZz
-	 +yKv6UIOUgCwD0Fiij4SHMNlz7DTFteXfQOdbRWFvcsp3+oNJBr4oH8dF8uVuPzMLuJ7y
-	 lYrkA4C2dLvI5numxmK041F2wWPxf/V9dqNd1xq2CR/ElusFKn38NWkbQPZIO+aLZA2kl
-	 6P+7P4F6HINxBw4wezmxpvFTyydYbmNPdyxO2FOYHWehb4DboyRDVJhTDAonOq84VSw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oanVz6xx;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798027402;
+	b=Eay73SStbfPdLEPb2tmZPNd5ocqYBFvJ4Zz1EZxYU0jMaHb+3DRbMnl/vnxZYtzDV8xH
+	 2YH9t0Yb685bnEcU29hFA4HBljW7CNhmYWwEeYqcFHZqTuqd/e72Pj36mMCGb8F7z8RSX
+	 hwYWf54TGel4CwlnZksm4bp4Ej9QZMyzFEVyT0RYGNgGzEMqp1zMYaWCk0TcD+tiPewzq
+	 N0a6dvX6Fjft5ubG3da1To7AI7EdOE3UQJdQwom1HZMtq3LyY1/FtG9tdV5tezyFqCUFT
+	 96fsfsf6KlQbDPwvpqvPOc6ieEidxg5XMCsv6wFIrcq2ZgYZM8wq///Y/iNl2sdh+uA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027402;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nEmUB1Eth2a8uopL9OLJImwKK9Mg6lGMywaWq+3Rhso=;
+	b=sDcBqpdMY01aC135lNymHobIqkmyit9Bgr+2vI+AvD8Wkz0U6lW6JfG0iCkWyU5hQUBe
+	 4U7IA6i4VQ/oOHLljbxYF7N/1VxXHOuwLBHz6owMrnKRmd/JZU/UOkBQ2k/c10oIQVtr2
+	 U2iUNS32JDkPketbt3Wl/ym5Y+sxHl9KgexQ5Djthz2VOOoVpqV0X0l8y7b66ftx6vosB
+	 2vfg01F3pPweu1ga0BldCnHKVH8P4/M526InCb5/Gzn6LMHQE7C7xX4U6NLZ9yhpJI+Et
+	 GpJ9O4F2jR0HzADZ1sQ0PeKLnUW5bD9eF2TRpf07eiixrxMutGY2dZ7rd0VYiFvPztg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oG+G6RSV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BE2C606A31A;
+	Wed, 23 Dec 2026 12:03:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oG+G6RSV
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798027402;
+	b=Ag5Y3JY46HqrotNM0p8bjHddwBjdxIcRy9MOQNeScV97SMrIhKs6bKc5wXQE+Z4RwYzL
+	 SlxcK71/6eKXCkrR2omFYVlw3/Kv1mRwQUMOtxW42OYJCNfqGWUtcvIodm7pOua8tDfi3
+	 TXpnbfZi6GTjaax3TybdR195IPVYnOhpK88OXp4CWUdvVlj6xxuV+Xj644o/kZBiBv8RR
+	 SIAXc5EspNcWTX5kXD0kA0/w6tdvIwsKg3NEsM/S9yfkfCmP0kk50CjQp/mxn4p7RRyOS
+	 UMgHYR8abP6gkEN1MVa2u4ArR+pCvDpuQUozS9k44Q/FYsE/MtMHJrBnJ2/TFlR5Gfg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798027402;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nEmUB1Eth2a8uopL9OLJImwKK9Mg6lGMywaWq+3Rhso=;
+	b=TnGRMTQrr6+J7um85L6H5YQTxtx/op5k2X0+FK6oA7McU4711yB4X/+JkoKuVjMFpx7a
+	 gCI6bR6tjIHa7bIBoAkb4ZfaeHNMjaHB9DXDVhZoCIwgY9CRPlWC5ms1REXnkxAx7up5d
+	 BWWqe6vzEtVQI8Q+nM/OICnepFTKC8WBGSKvVLLeUyOqsSBXXvyU2VTjIHCsKUy5xGP26
+	 7TG4NIl2XjSsDzPR4U7laICISzFxTIRIg3uTumEukDffPM6PnsoyNlJeRV6y1X7t2mvu0
+	 wIqJSJ1SeriMonWJFJKG1dUBcgwn5E48sVvins4RS0QuEamnki/clab31q9eHtexaAA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A42606A31F
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 12:01:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01A42606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oanVz6xx
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f717c96531so11705415ad.3
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 04:01:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798027301; x=1798632101; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sSGHhoEy8MNlrw+kmyoINzN/ijLrLCt3ue+yhIkEzGo=;
-        b=oanVz6xxzgn3lHuGvSn21261mlOnBMbLhjYYlxdf8P/xNRjz7SIJxbZA286q87LwJT
-         3VSy+YQVrK5m6ebPrqjaND6Vqb82VlrB8NxpJuKFto8ghTGHXjqP3h5ywW2NzrW1ZHzv
-         qjolaKef995Dx0o+lHdMH+zHvpXVAoVm1zSaAGho4qDT0FCC3zyNj/v9D/HTAs3cjri4
-         I/qyFOCX33TYGptHU7OdmynNFkEpS2ZLu4NKNuOirzqgHhmq01rJcldyqdilZjjWbW3Q
-         EkpkOlUakHgZgn8JamYREwz9YLbDP3K42NfwyaHNiOVLSJE5tmD91HDODJpbZLwpPjED
-         3paw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798027301; x=1798632101;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sSGHhoEy8MNlrw+kmyoINzN/ijLrLCt3ue+yhIkEzGo=;
-        b=iAPxhXjrEzzlAnDH9ePNaWgk/16t04NMKxiQqYKBhxrKtX3Ff5NlkUejDnsPTFBXaO
-         4rHnJeDTW9BOuLvRLfZFTxiPIIdT2PQvEOuyOTmjL0LcYE0RdxSb8+S0PbfCgKdeVHJB
-         ty4UIOIkZVXhHzkz8vEErlqxRSSzD0/bEEKSD2MFB2HbLAialxljktH8yMSX4K6Gp5iG
-         HNgFnsUWM71rFZvFx8YmaWjBYL8bkRL5xaRn7psqo3ae21Frd+TiDICLwfFb85Ldot6+
-         23XTePvI0ZTOSBq3Ma9yiKRvKPqOS1pbDqFS3BburYiVjei4vrzlaJLJsz1wne/2CbBJ
-         /ZSQ==
-X-Forwarded-Encrypted: i=1; AL+hErGkiVF9oY2v1HV14e7Hz3Yzsx+td0ZEpWtshfP9QP2oG3f8QUoWGZhuF6Bolxk5WqYuGBa3Kqs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHaoOEH1MI2+TUl8gMRQsdRp1PNHhIugmfNICk/urlG/PenGuVu
-	M9QFHsPGpIdtI5O4H4ij1SdSs7NCfMLGwcN86UWl1z8klAwlhxG5fSdhMFW8NkjA
-X-Gm-Gg: AZFdTZcC/zLms/Ojq6gZLWm0kxOAVA/LDTT0OGW7ZfmgZzqc3feOWVc6NL/unEdR2Nf
-	jzJOPF8wnELgZUXpmznO08zhh5ThfNZw6Pbisp8olGoC6P6HsHURkEg5NsVbmoy8atnYeGl8hE1
-	51FhasfgtxSMofLE02bbETQUbPqYnQ/e4UkR3074wTdAozhC7Yueq1ImlbV9EucL/Xi+B3T6E4t
-	6Bv5DQ8mjBFI7fHDZYpyJ1BOYQBIdeSdsDlUb//RBWgEEmKwO9i9YVEfns1bSGboLL9hjoK8byW
-	qOLVjLVAyX+efO+HRDFrT24ejb1ELjXEZC+r0wG4lxGg4VTKyWdSLkn8vm2dr970uUEM+w5srHm
-	A5drQW+VwNhgP/PxjWE5pviWX16x3MrOIDukOkpvvYZwa3IT+IvHegv78ylY8GZhl7niObqJVYe
-	aegumxvTrtGXYVAwJ4Bv7WI/YJx3KZSdtIWyhQ+pyr+bm1hK+pEsaPW2nC1o4Us9aT+BGOHmPfV
-	HMccAYliE8WZ3LaUOtH1ddBydyorjjW4REK79qN925GV8eNQeDeygG5Yu7/DY7lT+BnSxCF7l1y
-	1OkfzRHBV2MNDfbu63m4xBZiE6D1pOrZRNpd5EekQWYmoLeajhCTNUtC56V+IDD2AX+UxY9zBob
-	9wB/raVZJ5xxY
-X-Received: by 2002:a17:903:94b:b0:2f0:a904:dd15 with SMTP id d9443c01a7336-2f77210e90dmr42983215ad.24.1798027301268;
-        Wed, 23 Dec 2026 04:01:41 -0800 (PST)
-Received: from BIH-L-56496.youdao.internal ([103.135.240.82])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212744sm92737215ad.22.2026.12.23.04.01.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 04:01:40 -0800 (PST)
-From: Wendi Mao <maowendi230@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>
-Cc: linux-spi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	Wendi Mao <maowendi230@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] spi: rockchip: Preset mode polarity in prepare_message before CS
-Date: Wed, 23 Dec 2026 20:01:15 +0800
-Message-ID: <20261223120116.607-2-maowendi230@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.1
-In-Reply-To: <20261223120116.607-1-maowendi230@gmail.com>
-References: <20261223120116.607-1-maowendi230@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id A1E8C1F000D9;
+	Wed, 23 Dec 2026 12:03:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798027402;
+	bh=nEmUB1Eth2a8uopL9OLJImwKK9Mg6lGMywaWq+3Rhso=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=oG+G6RSVveTJzkFCLvf5umMG9pAVinD/fREyZX+gzNnnZxRwVd6ZoJ8MCbl6qL/3o
+	 hzMKvPQP+9CX0OsRjU5mq2ufTDov3drzMlCI0MP9vlh4dBiufLGc/5Mut1zroVh+Uv
+	 1iMowePaE8q+o5gSAlF4QaSAK4zs9VTj88TYj5v1MxtXx0FZfxM8fjuEMP50ba+QM7
+	 q+AD7g215fCKlRnF56FgQURIFR5yleTo4kIcVVPl3sY6WkU0yvnx81B/nCryNkK5+m
+	 uCB1ZxwaMOFkUsAKeXZHdA1wYNNLTpAqRh1BRYDxYTRLqy7rBKrYiAbvEQWUYPYCYo
+	 0IT/E9Rivt2Tw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 222ED56F74;
+	Wed, 23 Dec 2026 12:03:21 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Wed, 23 Dec 2026 12:03:21 +0000
+Subject: [PATCH] usb: gadget: uvc: do not make configfs attributes
+ world-writable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,105 +83,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-usb-uvc-configfs-perm-v1-1-19644ca4a51f@jamessawyer.co.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQqDMAyA4VeRnBeoEZzuVcYOa5dohFVprAzEd
+ 1/njt/h/3cwTsoGt2qHxJuazrGgvlQQxmccGPVVDOSorYkazOYxbwHDHEUHMVw4vdE3LM5JLx1
+ dobRLYtHP+b0//rbsJw7rbwbH8QUOA/t5eQAAAA==
+X-Change-ID: 20261223-usb-uvc-configfs-perm-b3ef00f9f827
+To: Neill Kapron <nkapron@google.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798027400; l=2116;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=kCUGXd3hhsKe2uWG0mamaCetD8UToWTZmwI6IYpVqdk=;
+ b=tpxmD24Gna+QoTxaeWGTbBBOZ/HhKo2lwgCtyypheFha3ZByZoMC3WxKPDAELbFhhCAkEnCdQ
+ D994MKENOdqCwjb8/HXqz04UC7udVQPhPBxmFNQgaDhyyveOoxp7N0n
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 7bit
 
-Commit 3a4bf922d42e ("spi: rockchip: Preset cs-high and clk polarity in
-setup progress") presets CPOL/CPHA and native SPI_CS_HIGH (CR0_SOI) in
-rockchip_spi_setup() so SCLK and CS reach their idle levels before the
-first transfer, because rockchip_spi_config() runs from
-rockchip_spi_transfer_one() after the SPI core has already asserted CS.
+From: James Sawyer <james@jamessawyer.co.uk>
 
-However, rockchip_spi_setup() only runs on device registration or
-reconfiguration. When a shared bus switches between devices with
-different clock polarity (e.g. CPOL=0 and CPOL=1 in either direction),
-or on the first transfer after system suspend/resume if controller
-register state is lost, ROCKCHIP_SPI_CTRLR0 still holds the stale
-polarity when chip select is asserted. Updating CTRLR0 in
-rockchip_spi_config() can then introduce an unintended SCLK edge or
-change the polarity of a native CS while the device is selected.
+Commit 27681abc4295 ("usb: gadget: uvc: fix permissions of configfs
+attributes") restored write access to the UVC_ATTR() attributes with
+S_IWUGO instead of S_IWUSR, so every one of them has been mode 0666
+since. configfs directories are 0755, so any local user can rewrite the
+descriptors of a UVC function that root has set up but not yet bound:
+the control header, the processing unit, camera and output terminal
+fields, the streaming header and the format, frame and color matching
+attributes. The host sees the result the next time the gadget is bound.
 
-Implement ->prepare_message() in host mode only (called by the SPI core
-after auto_runtime_pm resumes the controller and before asserting chip
-select) to program CPOL/CPHA and native SPI_CS_HIGH in
-ROCKCHIP_SPI_CTRLR0 before CS is asserted. Skip the write when CTRLR0
-is unchanged, and read it back after writel_relaxed() so the update
-lands before asserting a GPIO CS.
+For example, on a stock 7.0 kernel with a uvc.0 function created by
+root:
 
-On RK3562 with a 5.10.160 vendor kernel, bypassing ->prepare_message()
-for a dummy mode 0 device left CTRLR0 set to mode 3 from the previous
-touchscreen transfer even after SER selected the dummy device. With
-the equivalent fix backported, CTRLR0 matched the requested mode
-before SER selected either device on all ten mode changes.
+  $ cd .../uvc.0/control/terminal/camera/default
+  $ sudo -u nobody sh -c 'echo 0 > bmControls'; cat bmControls
+  0 0 0
 
-Preserving other native CS channels' SOI bits inside
-rockchip_spi_config() is left as a separate pre-existing issue.
+Use 0644, which matches CONFIGFS_ATTR() and every other configfs
+attribute in the tree. sysfs rejects other-writable attributes at
+build time with VERIFY_OCTAL_PERMISSIONS().
 
-Fixes: 3a4bf922d42e ("spi: rockchip: Preset cs-high and clk polarity in setup progress")
+Fixes: 27681abc4295 ("usb: gadget: uvc: fix permissions of configfs attributes")
 Cc: stable@vger.kernel.org
-Signed-off-by: Wendi Mao <maowendi230@gmail.com>
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 ---
- drivers/spi/spi-rockchip.c | 40 +++++++++++++++++++++++++++++++++++++-
- 1 file changed, 39 insertions(+), 1 deletion(-)
+Found while auditing other-writable kernel interfaces with LLM
+assistance; reproduced as uid nobody on a stock 7.0 kernel.
+---
+ drivers/usb/gadget/function/uvc_configfs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/spi/spi-rockchip.c b/drivers/spi/spi-rockchip.c
-index 2cd2af3eb..4719b8122 100644
---- a/drivers/spi/spi-rockchip.c
-+++ b/drivers/spi/spi-rockchip.c
-@@ -681,6 +681,43 @@ static int rockchip_spi_target_abort(struct spi_controller *ctlr)
- 	return 0;
- }
- 
-+static void rockchip_spi_preset_mode(struct rockchip_spi *rs,
-+				     struct spi_device *spi)
-+{
-+	u32 cr0, new_cr0;
-+
-+	cr0 = readl_relaxed(rs->regs + ROCKCHIP_SPI_CTRLR0);
-+	new_cr0 = cr0 & ~(SPI_MODE_X_MASK << CR0_SCPH_OFFSET);
-+	new_cr0 |= (spi->mode & SPI_MODE_X_MASK) << CR0_SCPH_OFFSET;
-+
-+	if (rs->cs_high_supported && !spi_get_csgpiod(spi, 0)) {
-+		u8 cs = spi_get_chipselect(spi, 0);
-+
-+		if (cs < ROCKCHIP_SPI_MAX_NATIVE_CS_NUM) {
-+			if (spi->mode & SPI_CS_HIGH)
-+				new_cr0 |= BIT(cs) << CR0_SOI_OFFSET;
-+			else
-+				new_cr0 &= ~(BIT(cs) << CR0_SOI_OFFSET);
-+		}
-+	}
-+
-+	if (new_cr0 != cr0) {
-+		writel_relaxed(new_cr0, rs->regs + ROCKCHIP_SPI_CTRLR0);
-+		/* Ensure the CTRLR0 update lands before asserting a GPIO CS */
-+		readl(rs->regs + ROCKCHIP_SPI_CTRLR0);
-+	}
-+}
-+
-+static int rockchip_spi_prepare_message(struct spi_controller *ctlr,
-+					struct spi_message *msg)
-+{
-+	struct rockchip_spi *rs = spi_controller_get_devdata(ctlr);
-+
-+	rockchip_spi_preset_mode(rs, msg->spi);
-+
-+	return 0;
-+}
-+
- static int rockchip_spi_transfer_one(
- 		struct spi_controller *ctlr,
- 		struct spi_device *spi,
-@@ -954,8 +991,9 @@ static int rockchip_spi_probe(struct platform_device *pdev)
- 	ctlr->max_transfer_size = rockchip_spi_max_transfer_size;
- 	ctlr->handle_err = rockchip_spi_handle_err;
- 
--	/* Only register atomic transfer in host-mode */
-+	/* Only register atomic transfer and prepare_message in host-mode */
- 	if (!target_mode) {
-+		ctlr->prepare_message = rockchip_spi_prepare_message;
- 		ctlr->transfer_atomic = rockchip_spi_transfer_atomic;
- 
- 		ret = devm_register_sys_off_handler(&pdev->dev,
--- 
-2.17.1
+diff --git a/drivers/usb/gadget/function/uvc_configfs.c b/drivers/usb/gadget/function/uvc_configfs.c
+index 70a1415ea401..1f58291eb23d 100644
+--- a/drivers/usb/gadget/function/uvc_configfs.c
++++ b/drivers/usb/gadget/function/uvc_configfs.c
+@@ -24,7 +24,7 @@
+ #define UVC_ATTR(prefix, cname, aname) \
+ static struct configfs_attribute prefix##attr_##cname = { \
+ 	.ca_name	= __stringify(aname),				\
+-	.ca_mode	= S_IRUGO | S_IWUGO,				\
++	.ca_mode	= 0644,					\
+ 	.ca_owner	= THIS_MODULE,					\
+ 	.show		= prefix##cname##_show,				\
+ 	.store		= prefix##cname##_store,			\
+
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261223-usb-uvc-configfs-perm-b3ef00f9f827
+
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
+
 
