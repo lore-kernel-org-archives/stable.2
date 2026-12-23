@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798019846;
-	b=jrap86zFYzhtioxSKDn9o66tQSxbqa4LET86XW/Hti95zhuzzwU51l6gv+djjl2z4C/U
-	 7BiOId029ruBBMxS1GeMqgsjboNM609GbfjNVcMjxcWLfIK2nAeo070hcT3tCaxMg173H
-	 9J6TIrTLeDlSGjNUTGZQ8+45gnPSNJ4G+h5UFFn9wurh5AAEOOeTeH4s7uMdEN4WU+995
-	 EE1svGcd7fCeIFmpVRLHUu7xVVB36UPjg6MCT3jQbIbwEz+QWkbAAH054tbkaHNoFxfUq
-	 rKHLhb/1whSkff4R8jFav44DzFlslp/mQ7ZMAY70QX5g2QDwq+SIncEhNB2zpT/IvmA==
+	t=1798019854;
+	b=XxZz6YF+STeaoCBv1OO39qesderehWA2BZ3Iz/ME/B1tsXeeLl5mH2cePuRMPFbjjjit
+	 ash5gZFGPrh/X0aCThETFg6YGBcgEPRavtZ7uA9XkapebFcZtSbxQgJ8nXVz4COJbTTkv
+	 R4Gj+mpWexdnSXyQbBPg3reNuvziNHFUy8VUEfPOsddNU0fFTofZMWzfLSXEaQsjRdXi/
+	 uwYxI84mNIcg8rCprAPpy7/K8TkoouYkN7+FcRwXFW3JILiAuxa8q3CnZzU5hP5szc/nm
+	 wDXbQ8Q+0T7rI9VNgIXqSz9jzodD/8A3WnwoQG8G88yPtJfOPfOCtZsH2pREckN0SJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798019846;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798019854;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=Ay/5a1bixqG/Bf4TODuy9CfaNYuaLX0wGEdz7QL1hbI=;
-	b=ytOAQPUYoH3mYCTaEQZG0KQUunHPmfxUQpNKxgsFO0EA6/bZpM9YXqmln5dzicNYaEWq
-	 JUN6x/LluHazuxi9BvOlq2/CWP1dArUh3AN8ngKe3oWvyZdEPz+61CEgRjNsd2B7ScCn8
-	 gAWN+H20c65Ic9sVEIrN16oKLfgX/9Xbb+I+T2v9x0wzS972pMRs2RK5d4NtD/Cgn73rM
-	 iGgeKTfbQS5VuDEDqwPsRvwJGP7iAqv2POZnOGCMtNFWs7YhbjLhgAsCEveFIAQcuk1tp
-	 U8grfwU7KcQVJV/N06h2//Lr4Ke6U3k3sISygZ3Zp/IfFXZuYm5oZM24PRPxy7tNctQ==
+	bh=221GMcYKlPCtEgKVktXg9JUaZ29Qng5unSq+s76EnPo=;
+	b=0fkQ2lGW/pXlEJWS5MQuu7/YIbpXWYojDff6CzCaVvyAd09Y7djLh7ts28vKMqyut2IO
+	 7SJtxNEfy0BhY6SE1vU1a/nGdUCaEKIopZA22rRjOQkIENXWxUsaYPwNDMDxL/hjbZfoU
+	 X7QBm/j6jQl0wCiCownFhmv7xFohYRUtkXdlcc1ForeWXMBz5NI9edSo1KUYW1GivsG4r
+	 M2WiKiOTwxXpLgiaHRnMyEhZr8AWJ5U2NE5l5+KioC6ze/uOt1oLWg5hSmb/6onGz0AiP
+	 Wl1DC371bMMJOlkbQqF07sY66YKQGF2Hhu1h8lnxDfo0xQ/3BHWF1s83BiO+uASB7tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DrQIZQhk;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Kg1+VsZa;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79ECA606A68E;
-	Wed, 23 Dec 2026 09:57:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79ECA606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A7E9606A33A;
+	Wed, 23 Dec 2026 09:57:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A7E9606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DrQIZQhk
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Kg1+VsZa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Ay
-	/5a1bixqG/Bf4TODuy9CfaNYuaLX0wGEdz7QL1hbI=; b=DrQIZQhka44R+fhG4u
-	//6kfHzGoKVcc9seNxGbyT4mhoDlLSm7+DR9cOlsmynajT8Z+3ROpERlkhPm59Km
-	Kvxcd+1iY2c28sHM487TJrZxsRToChscVQhPqkMMFKSvafOxzhGT+ia/+ne21Wql
-	cdreL39Ul6kJECP5+lHdloVcg=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=22
+	1GMcYKlPCtEgKVktXg9JUaZ29Qng5unSq+s76EnPo=; b=Kg1+VsZag66FxOygbM
+	TMwxOZQJ5/w6xc8LvH7xl8SEiWcnayrs76Y+q6YQjCWCtew7bvoGdu8TUMbh4hvl
+	2ZPvG6k7kGXa+gs2scGKXnFdm5oX9VJhMTvrPOc/YFoSyugTHeIUOidA3FdSNENw
+	vjZwxDmAThnrlh95QQSrLOMfY=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wCXXMzpmitrfaD0QQ--.15788S11;
-	Wed, 23 Dec 2026 17:57:10 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wCXXMzpmitrfaD0QQ--.15788S10;
+	Wed, 23 Dec 2026 17:57:09 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: song@kernel.org,
 	yukuai@fygo.io
@@ -51,9 +51,9 @@ Cc: magiclinan@didiglobal.com,
 	linux-raid@vger.kernel.org,
 	Li Youhong <liyouhong@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 9/9] md/raid10: fix lost write for write IO that waits for blocked rdev
-Date: Wed, 23 Dec 2026 17:56:54 +0800
-Message-Id: <20261223095654.847848-10-dayou5941@163.com>
+Subject: [PATCH v2 8/9] md/raid1: fix deadlock between write IO and raid1d
+Date: Wed, 23 Dec 2026 17:56:53 +0800
+Message-Id: <20261223095654.847848-9-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261223095654.847848-1-dayou5941@163.com>
 References: <20261223095654.847848-1-dayou5941@163.com>
@@ -67,125 +67,134 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCXXMzpmitrfaD0QQ--.15788S11
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGFW8CryxXw48GF48Kw1kuFg_yoWrZr1Up3
-	9IgF4rJFWDKa1SqanrJF1UWw1Y9w1rJrW3ArW3K343t3yfJrn7KFn5XrWYkryjvrZ3Wrs8
-	Xrs0vrWUCFyqvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j2RRiUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+RaJOGsrmvYB0QAA3i
+X-CM-TRANSID:_____wCXXMzpmitrfaD0QQ--.15788S10
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZw45Ww1rGw1xGr1kKF47CFg_yoWrCFy5pw
+	40gF15JFWDGrWYqa1DAFWDCr1Fyw4xtrW2yrW7WwnFvan3KF97Ka1rXryYgrnYkayfJFs8
+	Z3WDArW3C3WjkF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jIrWOUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3hWJOGsrmvU9DwAA3n
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-raid10_write_request() calculates the layout of the bio with
-raid10_find_phys() first, then calls wait_blocked_dev() to wait for the
-blocked rdev to be unblocked. The barrier is released while waiting, so
-a concurrent reshape can make progress and pass this bio.
+Commit 88ed59c4cc6c ("md/raid1: factor out helper to handle blocked rdev
+from raid1_write_request()") factors out wait_blocked_rdev() from
+raid1_write_request(), however, allow_barrier() and wait_barrier() are
+dropped while waiting for the blocked rdev.
 
-Once the rdev is unblocked, wait_blocked_dev() only retries the blocked
-check. The write still uses the layout calculated before the wait:
-R10BIO_Previous is set, so that the write is submitted to data_offset,
-which is the old location that is already moved away by the reshape.
-The new location will never get this write, and the old data will be
-read back after the reshape is done. Note that the caller is not aware
-of this as the write is successful.
+Hence, write IO will hold the reference of conf->nr_pending while
+waiting for the blocked rdev to be unblocked:
 
-This can be reproduced with a reshape that changes data offset:
+	wait_barrier(conf, sector);
+	wait_blocked_rdev(mddev, bio);
 
-1) Pause the reshape before a specific sector.
-2) Set one member disk to blocked state, then write to the sector, the
-   write will wait for the blocked disk.
-3) Resume the reshape until it passes the sector, and pause again.
-4) Clear the blocked state of the member disk, the write goes to the
-   old location of the sector and is lost.
+On the other hand, the blocked rdev is unblocked after kernel metadata
+records the fault or bad blocks. If raid1d is handling a read error at
+the same time, freeze_array() will wait for the count of
+conf->nr_pending to drop, and deadlock will be triggered:
 
-Fix this problem by letting wait_blocked_dev() return to the caller
-right after the bio waited for a blocked rdev, instead of retrying the
-blocked check with the layout calculated before the wait.
-raid10_write_request() then releases the barrier and retries from the
-beginning, so that the layout is calculated again, and the bio is
-checked against the range that other nodes of the cluster are
-resyncing again, since a remote node might start resyncing the range
-of the bio while waiting. wait_blocked_dev() is also called for
-discards, which don't have a layout in r10_bio, and are still retried
-there.
+1) Write IO is waiting for the rdev to be unblocked, holding the
+   reference of conf->nr_pending;
+2) raid1d is waiting in freeze_array(), and can't update the
+   metadata.
 
-Fixes: 3ea7daa5d7fd ("md/raid10: add reshape support")
+Fix this problem by adding back allow_barrier() and wait_barrier()
+while waiting for the blocked rdev, so that raid1d can freeze the
+array and update the metadata to unblock the rdev.
+
+As the barrier is released while waiting for the blocked rdev, also
+handle the following two cases:
+
+- Read conf->raid_disks again on each retry, since conf->mirrors[] can
+  be reallocated by a concurrent reshape of a clustered array while
+  waiting.
+
+- For a clustered array, the bio goes back to the area_resyncing()
+  check once the rdev is unblocked, since another node might start
+  resyncing the range of the bio while waiting.
+
+Fixes: 88ed59c4cc6c ("md/raid1: factor out helper to handle blocked rdev from raid1_write_request()")
 Cc: stable@vger.kernel.org
 Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/md/raid10.c | 33 +++++++++++++++++++++++++++++++--
- 1 file changed, 31 insertions(+), 2 deletions(-)
+ drivers/md/raid1.c | 36 ++++++++++++++++++++++++++++++++----
+ 1 file changed, 32 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 5637d3910510..4e7df6ecfa77 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -1273,10 +1273,16 @@ static void raid10_write_one_disk(struct mddev *mddev, struct r10bio *r10_bio,
- 	}
+diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
+index 894efb50c6d5..b48fe4919cdc 100644
+--- a/drivers/md/raid1.c
++++ b/drivers/md/raid1.c
+@@ -1405,13 +1405,20 @@ static void raid1_read_request(struct mddev *mddev, struct bio *bio,
+ 	raid_end_bio_io(r1_bio);
  }
  
--static void wait_blocked_dev(struct mddev *mddev, struct r10bio *r10_bio)
-+/*
-+ * Returns true if the bio waited for a blocked rdev. The barrier is
-+ * released while waiting, so reshape can pass this bio and the caller
-+ * must calculate the layout again.
-+ */
-+static bool wait_blocked_dev(struct mddev *mddev, struct r10bio *r10_bio)
+-static void wait_blocked_rdev(struct mddev *mddev, struct bio *bio)
++static bool wait_blocked_rdev(struct mddev *mddev, struct bio *bio,
++			      sector_t sector)
  {
- 	struct r10conf *conf = mddev->private;
- 	struct md_rdev *blocked_rdev;
+ 	struct r1conf *conf = mddev->private;
+-	int disks = conf->raid_disks * 2;
+-	int i;
 +	bool waited = false;
- 	int i;
++	int disks, i;
  
- retry_wait:
-@@ -1325,8 +1331,19 @@ static void wait_blocked_dev(struct mddev *mddev, struct r10bio *r10_bio)
- 			__func__, blocked_rdev->raid_disk);
- 		md_wait_for_blocked_rdev(blocked_rdev, mddev);
- 		wait_barrier(conf);
-+		waited = true;
-+		/*
-+		 * The layout of the bio can be changed by a reshape while
-+		 * waiting, go back to the caller to recalculate the layout,
-+		 * instead of retrying with a stale layout. Discards don't
-+		 * have a layout, and the caller doesn't recalculate it.
-+		 */
-+		if (r10_bio->sectors)
-+			return true;
- 		goto retry_wait;
+ retry:
++	/*
++	 * The barrier is released while waiting for a blocked rdev, and
++	 * conf->mirrors[] can be reallocated by a concurrent reshape of a
++	 * clustered array, read conf->raid_disks again for each retry.
++	 */
++	disks = conf->raid_disks * 2;
+ 	for (i = 0; i < disks; i++) {
+ 		struct md_rdev *rdev = conf->mirrors[i].rdev;
+ 
+@@ -1428,10 +1435,20 @@ static void wait_blocked_rdev(struct mddev *mddev, struct bio *bio)
+ 			mddev_add_trace_msg(rdev->mddev, "raid1 wait rdev %d blocked",
+ 					    rdev->raid_disk);
+ 			atomic_inc(&rdev->nr_pending);
++			/*
++			 * Release the barrier while waiting for the rdev to
++			 * be unblocked, so that raid1d can freeze the array,
++			 * then update the superblock to unblock the rdev.
++			 */
++			allow_barrier(conf, sector);
+ 			md_wait_for_blocked_rdev(rdev, rdev->mddev);
++			wait_barrier(conf, sector);
++			waited = true;
+ 			goto retry;
+ 		}
  	}
 +
 +	return waited;
  }
  
- static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
-@@ -1338,6 +1355,7 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
- 	int max_sectors;
- 	bool atomic = bio->bi_opf & REQ_ATOMIC;
+ static void raid1_start_write_behind(struct mddev *mddev, struct r1bio *r1_bio,
+@@ -1471,6 +1488,7 @@ static bool raid1_write_request(struct mddev *mddev, struct bio *bio,
+ 	bool is_discard = op_is_discard(bio->bi_opf);
+ 	sector_t sector = bio->bi_iter.bi_sector;
  
 +retry:
- 	if ((mddev_is_clustered(mddev) &&
- 	     mddev->cluster_ops->area_resyncing(mddev, WRITE,
- 						bio->bi_iter.bi_sector,
-@@ -1391,7 +1409,18 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
- 	r10_bio->read_slot = -1; /* make sure repl_bio gets freed */
- 	raid10_find_phys(conf, r10_bio);
+ 	if (mddev_is_clustered(mddev) &&
+ 	    mddev->cluster_ops->area_resyncing(mddev, WRITE, sector,
+ 					       bio_end_sector(bio))) {
+@@ -1487,7 +1505,17 @@ static bool raid1_write_request(struct mddev *mddev, struct bio *bio,
+ 	 */
+ 	wait_barrier(conf, sector);
  
--	wait_blocked_dev(mddev, r10_bio);
-+	if (wait_blocked_dev(mddev, r10_bio)) {
+-	wait_blocked_rdev(mddev, bio);
++	if (wait_blocked_rdev(mddev, bio, sector)) {
 +		/*
 +		 * The barrier was released while waiting for the blocked
-+		 * rdev, reshape can pass this bio, and another node of the
-+		 * cluster might start resyncing the range of this bio.
-+		 * Retry from the beginning, so that the layout is
-+		 * calculated again, and the resyncing range is checked
++		 * rdev, a remote node might start resyncing the range of
++		 * this bio in the meantime. Retry from the beginning, so
++		 * that the bio is checked against the resyncing area
 +		 * again.
 +		 */
-+		allow_barrier(conf);
++		allow_barrier(conf, sector);
 +		goto retry;
 +	}
  
- 	max_sectors = r10_bio->sectors;
- 
+ 	r1_bio = alloc_r1bio(mddev, bio);
+ 	r1_bio->sectors = max_sectors;
 -- 
 2.25.1
 
