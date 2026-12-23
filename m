@@ -1,93 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798006156;
-	b=RhaAtxAzcX7Gjho3qChI/Lkx4/6NXElzE1NqgStihx5o1tJoJlVjLJ9yWU7JiPhCta7b
-	 neR4x5DF143C5lLcQPVhGDdG9v5D9h5lZ8vbNNz1KLs9Iul/fC7qtl2G145C/OPHo0Gjj
-	 sPrFFJuioY4TNzfwBWd2yUPlHtbbPC/RR1ZWO9xfppdRUZlzQGCgDsl0nd59Z5nvDVJSj
-	 P7pFFoz7khg2/kzr8r9rMA6Nz6sx5/pcVk4ftilAlGYC+xlxsuCxZR262zqQnf9DV+AHL
-	 oNzNDEixtM4YUhuKxQRKBLVvPw4BGDXcqPls52w/DzJLuourpA+X98+Zy8rQ0xepqYA==
+	t=1798006173;
+	b=zqCJbWyff8nwLXjOOpkO5PqQ/FZ5AZSNvkaqj0T4nrxfYUuaoOrGAEu3ivMg5JBz6T90
+	 /DZE3MZFQ4Jz1KY20j6Ts2c19eAzfKFN3LzoXrD0L4yfkqC2vekf7VPXA6Or+C47SOLt9
+	 NsYWXBulLsGeut7v85SehcMQSPS7Ii84zS7XP3SttXvb13Yw4sKtvM5424CjHKXdDShEK
+	 WXjWzvnvMNbzvBFn+iyt/X5RAPqserIsOW+W7MV4zjgVX7i7lc8Rt8WyZV4N3gtCGrTcH
+	 T8k9mpKk5tTLI9kxkxfJJCuFxV42u7YjuDPheh3r1eimFoyaqf9npeQda6UzDNN0qTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798006156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798006173;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=42xARV27fFsP1/4C8mkMCrigh3bxEum18uoJzozFoMM=;
-	b=pMymM4pCfi/H2brw83owkCamiDFEyb+JcVOwoO7tN8+w11PIB9d04Zzhb2zuaSINQmJ2
-	 Yv1v8gVh5pjigXXYYoH5Y4lpHu5qiF104CAyPiJlkjRMv6Y9n0JGiDn3tDRsijG6faJBS
-	 O8WLriMJpCKh1QYrWxXKKTDtW3uj3iQZCC2/4BcfOJWzGJpoHJxq48COQDKlyoV+ONigb
-	 rVjCC0po5NV5jXFo3ucXa0vJx6Ygh+SHXiM4PeZ4Xpiq9AKDQuoU+bTG/TV0C7mLXmNhv
-	 FRCurPtVzB1UIAFZ3Aw9Ct+EhLnWoQ5DGvZI51D5PTz6cHkHATIw4sWVFtmRYwSws/Q==
+	bh=OKwhpEx0QOvvsBULIaLaiUEJt6AHlr01EXWMNNNbqOs=;
+	b=g7mJ04ofpz076++psMf7i49xIkPo80yeWlPmumqAoJ/rtgRvQT0Z7oy7gB79zzq/FyP/
+	 8+Y0SjtN7Ebg0+Ujerx8YaAEupHeW2v3uXXzi8X3X+zLzmYtLh/NYn/z2R6epqTKdkW0+
+	 7+3B5lV0ciZ4TcjL/bF+8VD2VhDa/pjrxlCdYuC5VXWmCEs1NEXj+ECK+MH/qXp2X9d4k
+	 5Rv861VLIT/vDAKieEaS2ZbeULPiEO0n2lxhe48ReTdKCVn/PxCYHdxog5ssIojGy+Kcm
+	 lK4+/PZoxUdCVvepp6/299KDAshQtiXWWb7qmbqTjKyCGZXdbEPgSnickQG8MvOHSFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mkMWGn6V;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UWqrBvyA;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DC95606A334
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 06:09:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DC95606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E21D606A31A
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 06:09:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E21D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mkMWGn6V
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so789378a91.0
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 22:09:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UWqrBvyA
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f743644693so9893305ad.3
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 22:09:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798006155; x=1798610955; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798006173; x=1798610973; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=42xARV27fFsP1/4C8mkMCrigh3bxEum18uoJzozFoMM=;
-        b=mkMWGn6V3c4giY3liSHpPpS47nt290eYSpJl9oFwtmBcb+fWbWKR3r8y62ArQu/CDt
-         qq6bqnFFM4rdQ+Urzer1ebHKM8toaNu4mPiWfATRRNqQAanfdtKVoSo4hP0g8vJ8pH/p
-         Pka4DDfGAAzMezUwI8zlhg53AQm6Qfqcs0tP6HIAqBf/28pcZTwE8aSk8uPcZMbsDqMF
-         jQI7vtH4P0j/xazqsVFgD9IiO9vArocepYVbyqMIVO9IyEx+hJqx1btcT22SE3j8EsPN
-         HvK1sONMwxpVGsMy8bM4zkHfJI06k/8NEfc1PQta2XxMtgtBD8kQFDf4TNs/pr8Epjcr
-         fuYg==
+        bh=OKwhpEx0QOvvsBULIaLaiUEJt6AHlr01EXWMNNNbqOs=;
+        b=UWqrBvyATmoYj1ksmRixUBS8p88wr54YZZKi9ad0uIqn5zqLrKSyi16HFXNRY8vgzY
+         7vXxIf+TwUkAu0aT3NMZgvwsXxmprfVv9sQV09ZuOytoWMWV5E8oWRkFqsalsX5tKKTk
+         0HyWKqr5Piu2Kydq8T4PQf4fP3Aavy2MRqVM2/DrjPRi/j3TadV1ujP/CGQq3AcyJ9Jt
+         tT6w/Y88BTjIQcN1SVWPaqnPZxA81rfwnXmf3FBsi73kWUDSgkMSWQLNRCGAoJN9nd8f
+         CbpIDnyMVciSj50pF2hZVeXK866quCzYHV++il03phVjRn8jCxKjQ6E8OMzAHRxoovw0
+         KC2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798006155; x=1798610955;
+        d=1e100.net; s=20260707; t=1798006173; x=1798610973;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=42xARV27fFsP1/4C8mkMCrigh3bxEum18uoJzozFoMM=;
-        b=CaUJGidgkEhPXEc4vSR3l2HN+cUaX4URv1tUW6IwE5LU72LwtfvnL42lGPwO60JlS5
-         fB4QTnJEGThS0Z4eCMgAGyGQFMRcotBC0h4tPpexxcGNsxpyhoTReNMdIBypEi81Pn+B
-         AZSKHX9juspk+tIWUFPdfeXuIIxlhnIQ9wCSH2gFRjeR7YOZAUCjvBh107K89Af9DEk2
-         0vYZ41uB2YdfOh0CTxpsU0YRkxUoiZxy+7GWkf3jKccOfRUgo33SvJeoM0Mp+29bkM0A
-         lh6T0l9jBGOQW5yJ1cROzEgHDUBrfP5huOr2cyVMzcnxZZTtKWoEQtde99ezFBKHP/Ii
-         7vkg==
-X-Forwarded-Encrypted: i=1; AL+hErHaqsaNxMAPhIm3CKM0qP/ehNe88z1e7HDeqgbHH1WEkSWu4lFuwEyvNedINckdJ9ZrCp6EGqs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEThxh6Ba9Bph9w+JOXnGAD3mBvVKT6c54OI+DxW59DUKKIFGHy
-	LhKVB9DIzl2bXazrjWr2I/76lRjAowm2G76pDBfg4auMR2C54lz75MOZ
-X-Gm-Gg: AZFdTZciC2milHj+Ju9ewdqD2v36raQge2ml9Pb9i016rjQA5vmPhdFaY3OJ57i1g+h
-	6Ag9vvc+Sohh8TR7IDggA7CBYqPrCFfJL5jgLfzj3ya5xZlWip8k/hza1lSXzKwr9TPhJmsASbo
-	KFZvlhyAvDlmyIwJC36NFCDIaKw0GiRbXQEHRReW2kf1zxUGNY72H0vjqBAR+vTx0X83v+yWXlk
-	vXzIjLSzrcrN/mKgLpfxbCTZzIEZwwX3jexRhWMD9JmApCey6m4+ZMNRSYOIWIGpYktk7Jb+ufZ
-	IQwY5yNCLrt2S+PjEk46GH4NutZVZsJSJ1cVvFS0xrz63fnYPPm5amQMTn0EDnQgHEII3EaF3Ql
-	RAHbpCplnHD+zbBdgrJN2NbDH9+ndsuv9Zu259On2514IibwFMUN55g4r0Fwayg9XZqeYmTQatR
-	/A+DnB+sUfXX6mfyiNIF7hsr+/vuRu+bauVNbIGulv6iX1Rk8DaU8juBTSSOPWTEJLnq2N/hy03
-	FArwBm6+JtX1qMj/kIr6BwmDyu3tMikmgpWU1mRr4EBsjBcOnSNa4rednL/sHeh82RwQ7nvO2eR
-	UsemjIp8GHrzmOqUgNYh6oCtyhCq/pYeP7DHma1LI9fbv3/6oTkhdUL37pMJ0g==
-X-Received: by 2002:a17:90b:44:b0:3b8:af5a:a9e5 with SMTP id 98e67ed59e1d1-3bbbb22701amr3781304a91.10.1798006154866;
-        Tue, 22 Dec 2026 22:09:14 -0800 (PST)
+        bh=OKwhpEx0QOvvsBULIaLaiUEJt6AHlr01EXWMNNNbqOs=;
+        b=JGR4rUsY+QLZP9Sw4mFzLy6qynoQCV57vPo1RmoDhwWri9qV9ncKzd/AJEGUMBKKkn
+         EuLhCVsp4q9WROMhHxDTjHRvERT+Pii9tlx55I3wm5Euiye/anCJprXZFFGp+faK3Kz7
+         uSB4RUEzyac6Ce6ah6/jozDniaCZiRBnm+vkRallLBilwT8TvkPLY12bg2ylEGffD+t9
+         qmETRCzTZJsxM8ZAXOnww537z6YFsa6ifj3vwatrBpXPI5+Wvxo3H4aSw1WWB7pDMKVc
+         0Cry1jL9GKhoxgdg8opPFVG8DVsayJMBSzDXBq1Kgtbm3fb1zhSmDD0bUARg9m4J2eAz
+         J88Q==
+X-Forwarded-Encrypted: i=1; AL+hErEeuQFlS95/IZzv15vZ8NlFhXgfFtv2Go7gaNa5iPLbccVY7yC1gb/riPBFz+IriP696w9o0uw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEgA6iC74l9QoXNgncGwxgb/ZuVHx91nXaYnioTUPon56s+s5yE
+	9DE1QjmXo7bS4rPQV2vyMKr6utG3qwLupIYq48uT0+vQzPUp7UMviBl1
+X-Gm-Gg: AZFdTZfsbxfVUJ4Pi26Be2Wt8BTfnxVjPJ3290hOhApMLAKP1X6mydwmCLwMzx2Z9cf
+	08StBXp7wutc8cTG2/QIUmI+GXFchQeLcHGFn5H9x4Ndznx5nljFCKZhIbQlB0rITV5UDjou5JM
+	0pDgMKpBRTZKncIPuJ48I1Ay5Dul6Zf8P8LFWiogyQRR/mySFjTn28LPhQSSZHHpF0DxfGezIJe
+	qg6VquqMs6qDELrm/W7dLpBpSk+a/QPnPfZHfUBc0JhohSxaeUL4jZHIRJcseXCsx5aMF8sxK3j
+	3BWEPMO2YvGpKubm2r+xSxPWkBtlpcnnsshWeoWku9m90nyYgsFhqHFnc3B/zBRfxWyVg+scIjr
+	TCSUuEpB/PQrVmAuJDtgbV2/h+xfhg0IU2fIyyM/anev6Z/wfM/EtO8rvaxC02Tts35G+dn1q2d
+	XiGONpNrk58larTW+rZWo0+82Kv2t1yWeWI2vTwzAiFoLIUgVqJdm3nOo993xLvJVcuG1gBqZ1R
+	ZYz6H055bn1kIbC4yeMV1K2zgKMGFsHx8BM5XsqymchxWmK6+rkUFkU0o1nIyuGiJNySXDhRHRO
+	Pfr3O6C6XAbSVPY+5Ys0d7XgzBBHtqwxtZnprh5X1iDbcxokON3m4no/zlhiLKc=
+X-Received: by 2002:a17:903:2301:b0:2f7:41d6:799c with SMTP id d9443c01a7336-2f77233b155mr38069535ad.46.1798006172789;
+        Tue, 22 Dec 2026 22:09:32 -0800 (PST)
 Received: from dell.vpn.host.chaitin.net ([188.241.6.34])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b0932a87sm20349261a91.16.2026.12.22.22.09.09
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75afd35cfsm45612435ad.51.2026.12.22.22.09.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 22:09:14 -0800 (PST)
+        Tue, 22 Dec 2026 22:09:32 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
+To: Krzysztof Halasa <khc@pm.waw.pl>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>
 Cc: netdev@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net] net: ethoc: unregister netdev before tearing down NAPI and PHY
-Date: Wed, 23 Dec 2026 14:09:06 +0800
-Message-ID: <20261223060906.2131075-1-0xbeac@gmail.com>
+Subject: [PATCH net] wan: wanxl: free IRQ before freeing netdevs
+Date: Wed, 23 Dec 2026 14:09:23 +0800
+Message-ID: <20261223060923.2131214-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -100,49 +101,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ethoc_remove() deletes the NAPI instance, disconnects the PHY,
-unregisters and frees the MDIO bus, and disables the clock before
-calling unregister_netdev().
+wanxl_pci_remove_one() unregisters and frees every port's net_device
+before calling free_irq() and wanxl_reset(). Because the interrupt is
+registered with IRQF_SHARED, wanxl_intr() can still fire before
+free_irq() completes and dereference freed card->ports[i].dev pointers
+in the port interrupt helpers.
 
-When removing an active interface, unregister_netdev() closes the
-device only after those resources have already been torn down. In
-particular, deleting an enabled NAPI triggers WARN_ON() on
-!test_bit(NAPI_STATE_SCHED, &napi->state) in
-__netif_napi_del_locked(), and concurrent SIOCGMIIREG ioctl calls in
-ethoc_ioctl() can still access the freed MDIO bus until
-unregister_netdev() completes.
-
-Move unregister_netdev() ahead of tearing down NAPI, the PHY, the MDIO
-bus, and the clock, matching the probe order.
+Unregister all HDLC devices first, then release the IRQ and reset the
+card, and free the net_device structures afterward. Probe error unwind
+paths remain safe because card->n_ports only counts successfully
+registered ports.
 
 Found by static analysis and manual code inspection. Reproduced in an
-x86_64 KASAN QEMU guest using an out-of-tree test module that registers
-an ethoc platform device with mocked MMIO and MDIO reads, opens the
-netdev, and unregisters the device (hitting the
-__netif_napi_del_locked() warning before this patch and passing 10/10
-iterations cleanly with it applied). Not tested on physical OpenCores
-Ethernet hardware.
+x86_64 KASAN QEMU guest using an out-of-tree test module that binds
+wanxl to a PCI device with mocked PLX and SRAM BARs and raises a
+shared interrupt right before free_irq() during removal (hitting a
+KASAN slab-use-after-free in wanxl_cable_intr() before this patch and
+passing 10/10 iterations with 0 KASAN errors with it applied). Not
+tested on physical wanXL hardware.
 
-Fixes: a1702857724f ("net: Add support for the OpenCores 10/100 Mbps Ethernet MAC.")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
-diff --git a/drivers/net/ethernet/ethoc.c b/drivers/net/ethernet/ethoc.c
---- a/drivers/net/ethernet/ethoc.c
-+++ b/drivers/net/ethernet/ethoc.c
-@@ -1261,6 +1261,7 @@ static void ethoc_remove(struct platform
- 	struct ethoc *priv = netdev_priv(netdev);
+diff --git a/drivers/net/wan/wanxl.c b/drivers/net/wan/wanxl.c
+--- a/drivers/net/wan/wanxl.c
++++ b/drivers/net/wan/wanxl.c
+@@ -488,10 +488,8 @@ static void wanxl_pci_remove_one(struct
+ 	struct card *card = pci_get_drvdata(pdev);
+ 	int i;
  
- 	if (netdev) {
-+		unregister_netdev(netdev);
- 		netif_napi_del(&priv->napi);
- 		phy_disconnect(netdev->phydev);
+-	for (i = 0; i < card->n_ports; i++) {
++	for (i = 0; i < card->n_ports; i++)
+ 		unregister_hdlc_device(card->ports[i].dev);
+-		free_netdev(card->ports[i].dev);
+-	}
  
-@@ -1269,7 +1270,6 @@ static void ethoc_remove(struct platform
- 			mdiobus_free(priv->mdio);
- 		}
- 		clk_disable_unprepare(priv->clk);
--		unregister_netdev(netdev);
- 		free_netdev(netdev);
- 	}
- }
+ 	/* unregister and free all host resources */
+ 	if (card->irq)
+@@ -500,6 +498,9 @@ static void wanxl_pci_remove_one(struct
+ 	if (card->plx)
+ 		wanxl_reset(card);
+ 
++	for (i = 0; i < card->n_ports; i++)
++		free_netdev(card->ports[i].dev);
++
+ 	for (i = 0; i < RX_QUEUE_LENGTH; i++)
+ 		if (card->rx_skbs[i]) {
+ 			dma_unmap_single(&card->pdev->dev,
