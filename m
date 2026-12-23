@@ -1,163 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.55
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798039522;
-	b=BYDSO/ZRbefBKlxWaOCdL4A5+mJWNTyyyShL7jwLrRc94H43QHiqslmu69A5buNrP47e
-	 qJwkpXpS5QBOGOTIQTnMxxOGWbU+dZ4lJFU/Iv7R8MmyUyVq1lBaGSud0S4RGQdlZdCwk
-	 ecseHa5HPjxydDPYFn1bSKpoeVqWFVyKFCn5NJdj7dINB3ENosQLzLTPhAKCiRLU0kh+E
-	 eNajBlb2KgmFwmRgsQ+Fd1NW2de5uOtFR5LWT0a3h7xKqmBi5agtG61LF0s573HgiTVG4
-	 nqDNY5b2gK/glgTEzSJlqjC1deMU9DlXbSeYZexZiGwSgosCQhXOl7CMEcVaXLSOgBQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798039522;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-mailer:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=r9IJXfMiBVVvD1dOnic5aEacwX5gsGH9n+uRIhohLh0=;
-	b=JPWTJG4XAaecdElVo6KDZXPlU011c/VVzLPGdp9ciVjdyfL9+zf6zyBu9aVDsdED8A8R
-	 ajti+vNfACpH/xM3BdrQG9F1/HrDtwbIRw78zeKhrF4KFEump/PbhAa9eZI2jLkGk+R50
-	 NbfbAJwHGqecob9KM54brLZWIJQOstycsQXTj74tEfPCZDasqCIXpwBxjBL/45YVAdZac
-	 sQ6tGE9k4hmNROthxz0sriOzFoGKS9ZER9yzQPs9NuJwpJeBseMkhWjJjU6uf0YYk/GWg
-	 NnR818fgjtXBe0eTl+ClVEKkMV67PPGiNYyXPHyvUeiOhLXTLQ0yjTjh6nH52y/DSIg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=criteo.com;
-	spf=pass smtp.mailfrom=criteo.com;
-	dkim=pass header.d=criteo.com header.i=@criteo.com header.a=rsa-sha256 header.s=selector2 header.b=udFOhALJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.55
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013055.outbound.protection.outlook.com [52.101.83.55])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798039762;
+	b=xutWKVYHpFEN5PT06t4UB00iGI7fv7zaw6Pt7iS7pyL4rBBADWgoA4dqTq6FRSR4nkHX
+	 Vq2iK1lHW2+ObeV5NroIbVmjFYA6AgwKwxi+v5xS3w8qzqHluDa2azrjhQyGaQ6016TTz
+	 ssh9E19t+RPyL7NVpmJ5THDqVSAo3YgumlTWK9TMLm0s2OuYZ5ewP2CcVho5mDf75hWwS
+	 G0lq6wZ0kN1TXpepN8N7KI35Fe8igbGz3njHm+Hr+OwrydOmKNOE3iaX/1vkN8aHRfOdl
+	 yTP3mOI33vreVcnFX2Xhva6vzWGHBipr/sgDTPWfVtb6kpFklXf9gRPR6m6rPNwV60Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798039762;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=rhkdln22oK5i5nZR5ydUeo8ehXdDPTim76VtRwGJK1A=;
+	b=QaZMEv0o6K3qcwHrBp5g3Fc7RCoKGnV9RRP3i46wj0Cw22SFZ0YTk3kOERnEfUIhGz01
+	 9R2sXQ2ihq4yIDIli8THsrx1hYLCyn6j2+AM7hxw9c7T6AOkPDFkuBuXC8YIc6mA052Ka
+	 93luGmvoKKlA37zLtfr7YSgqfmJNWqlO+EYG+rkEx/OVjk7UjRcJUkNRHFox3PnkIgG1p
+	 MXhm2IUnWUIgbSrvtikDb/63tMmQEcwg41sSJntCnBtVaVDVXUTPbED2m9o3kRpjaHnMC
+	 UckkHmZ6fiPpvz+cmVorgtTp1xFuXW3zdUOdo+mAvLqTmR7NL8fQ+nBJJ+1cXE6VgAA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CeNUmq6O;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C2E606A337;
-	Wed, 23 Dec 2026 15:25:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53C2E606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=criteo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=criteo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2E4F606A684;
+	Wed, 23 Dec 2026 15:29:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=criteo.com header.i=@criteo.com header.a=rsa-sha256 header.s=selector2 header.b=udFOhALJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XQOg2hUzft4AqdjQcTCPa1eyDhpJUmFq7dM8rP23MEfiTLIHjrKrK5VO5Lm9Dih2s4DuBP5v0+2ubtLG2y4fOB2s7a2ILxWj0lfJEFPqNXwrPR2A0slffi08QXSxFBcAmOAG6ieTHGWp7+3mVLBDbjZWf1LN1oS/uOOdBbo0jX88o8BSLy6h1ibQn76R1HRFcHx85+6UoW/60/qLrUh5tboXEVbxwoUt4mqWBuVT+oBmUxpY+T4LjtXR8+JOtBAZxQpoM9hfsfjk8FUM/HdCeRBwghUfly6XZFwT5mYe3Xazj7Y9G+F9Iv7q/ySkV1RfU0gTtBjJIrgvgcF8HkFWnQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=r9IJXfMiBVVvD1dOnic5aEacwX5gsGH9n+uRIhohLh0=;
- b=dXhVox3hiEqyS6Wr0C2uKZcXNpwnbt5WlSehZndICAGgQIRiCex2QUcu9prRnsil3P5EwijfdFhoTekn6Kj3TVBanM9OUMPTiRpGEMna0+KY5Kt6BGHPqARif/zD1jyLRghtRVgTrMKibMQCyQZ9U6vwL2BWOl3qwfOe6lehYEQtA0pl8RgRKPyDnSTXVqVX1g34gTQFsY2azkfJ67Oz+8ch1WEOPCn8/rHQZ75cthlI5CGtqNp9ycrP/5N+wR7wCutfGQZttKkvaPNoirhaKbHnPUkY82VESvdfYuNnbQZclWdbv2HhRd7IVwMxI6J/59a/x9LImEXDMiQ2iUOauw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=criteo.com; dmarc=pass action=none header.from=criteo.com;
- dkim=pass header.d=criteo.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=criteo.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=r9IJXfMiBVVvD1dOnic5aEacwX5gsGH9n+uRIhohLh0=;
- b=udFOhALJkB7fdi9DjTQm/IqvVVHQwW6j0+dbqNnmzj6c52hZb1DNr9WOYrJrRkAeDCMWSLSD81bcyq99SkwKMV/ZKbPcpYADTWAQSb7WJ6JIchhXIJ0zNnEvWc70FQoBoaBWoSoTu4wLFl8tRzFEMCSxpHkUeeDy+QH3kACCRlJVbE8JWpaWfRJ7+r6MqB8fT0fuh2U5fSGNiPJSmHkjcw4u+2hI70CJbq1XeKXLIqTbEpjtI8+mjJJ858nBUspBOoP7MfBfFp8CYowJMeyTN9QGl4QXOKyYcM1myAJhb8MHqN/T8ANpyjvDEAx0GKRclFQTkp+vFq/jmzhQluhsMw==
-Received: from PAXPR04MB8974.eurprd04.prod.outlook.com (2603:10a6:102:20d::21)
- by DU0PR04MB9347.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 23 Dec
- 2026 15:25:17 +0000
-Received: from PAXPR04MB8974.eurprd04.prod.outlook.com
- ([fe80::6c1:334d:deb8:5aff]) by PAXPR04MB8974.eurprd04.prod.outlook.com
- ([fe80::6c1:334d:deb8:5aff%5]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
- 15:25:17 +0000
-From: Damien Claisse <d.claisse@criteo.com>
-To: "michal.swiatkowski@linux.intel.com" <michal.swiatkowski@linux.intel.com>
-CC: "konstantin.ilichev@intel.com" <konstantin.ilichev@intel.com>,
-	"intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
-	"anthony.l.nguyen@intel.com" <anthony.l.nguyen@intel.com>,
-	"przemyslaw.kitszel@intel.com" <przemyslaw.kitszel@intel.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"aleksandr.loktionov@intel.com" <aleksandr.loktionov@intel.com>,
-	"jacob.e.keller@intel.com" <jacob.e.keller@intel.com>,
-	"aleksander.lobakin@intel.com" <aleksander.lobakin@intel.com>,
-	"maciej.fijalkowski@intel.com" <maciej.fijalkowski@intel.com>,
-	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
-	<davem@davemloft.net>, "edumazet@kernel.org" <edumazet@kernel.org>,
-	"kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: Re: [PATCH iwl-net v2] ice: fix MSI-X max capped by the default queue
- count
-Thread-Topic: [PATCH iwl-net v2] ice: fix MSI-X max capped by the default
- queue count
-Thread-Index: AQHdktNyWDtKo1zqNUClZN4NPQ2gbbdqmMKAgAAlNYA=
-Date: Wed, 23 Dec 2026 15:25:17 +0000
-Message-ID: <20261223152515.1540541-1-d.claisse@criteo.com>
-References: <ayvIpcAUnOzc/VrF@mev-dev.igk.intel.com>
-In-Reply-To: <ayvIpcAUnOzc/VrF@mev-dev.igk.intel.com>
-Accept-Language: fr-FR, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-mailer: git-send-email 2.53.0
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=criteo.com;
-x-ms-traffictypediagnostic: PAXPR04MB8974:EE_|DU0PR04MB9347:EE_
-x-ms-publictraffictype: Email
-client-request-id: 902698b6-e41a-4fba-a86f-744ebb4a25b9
-request-id: bfbf81e1-f195-4d45-124a-08df6108f312
-x-ms-office365-filtering-correlation-id: bfbf81e1-f195-4d45-124a-08df6108f312
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|7416014|23010399003|1800799024|376014|11063799006|56012099006|38070700021|22082099003|18002099003|261021121427099003|261028144727099003|261026140227099003|261026121527099003|261102123227099003|261022075727099003|261022105027099003|261009223027099003|10067099003;
-x-microsoft-antispam-message-info:
- KZaR7mhdhLGOwBGV1YwP/u8lxr7Wi/ucDC6HfjIK5ImHHpSww6T8ewAh1hpZNucTBdJcN+D0HAtvlzyRinbEM3ncfZxOgA3LwsG1FjsHoEZVXxsz2UpGFxheACEeVNdREyVrs8OoJCTV9tg2gasdRHXwFPqPWjFUNxdKE/isquFz57va8LIis3nurxdQmt0Z4XXXCp98X9zPqef8uHeiIDAV3DQCqRHILyS3oVamhTo+w2ihJprkTzpXEcDdl4nPxR1r4xywdctq4PyYUiuvfDNxV+rIsxvcAPnf4Cq83BtnMB0SO7CUbN9P9l0ipx1LyMOctrqdneBiyCqr6cJZgg2eikOwMudTxHbjEVuiz+GyvOmrjmQxOR1HDT40ta1eBvP12H78gmqy4A+MXD2/5oHqB1aB17BIGtiFL0rF3Wy238xOOJkIVt3CQY9pTR1bunSZ62H846RFEb1azcfv1yQbqp2mNSeVIdMAIl5acDxQRqBaKCI5wai8YodneM6AFMIqrqb6RRwcvuwOEFvqOMp6Zo8tXWy5ZdBXFluWvfo20/SAIgh/UMNbap4nkAStGIvvz2ZlrJWsPahcgqmthcYyyTcWwlOBxHRL4LhKw6Xz6gk+PCF6bpYMjhmabGkVjqtuylZiR9raYRjkV2co0K/I0FsraTD9E/SNQCPqmOe2CssEgJeO5Evs8z3BsQlIp3dd3CfiaLxF+B3CXrgLdRxOCoSEA9aJigNJPvbvoc0=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(23010399003)(1800799024)(376014)(11063799006)(56012099006)(38070700021)(22082099003)(18002099003)(261021121427099003)(261028144727099003)(261026140227099003)(261026121527099003)(261102123227099003)(261022075727099003)(261022105027099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?YzZQOFdzeWFEdUMyWDJ6aWMwR0ZPc09UT0RWMFZieUhtRnA2MEtRditFSlNG?=
- =?utf-8?B?QXBSZEJGYURvSWptODlzUnJ4RjVEZE00OG5FMGtzYm1ZTUdmNUxyQUZvMm9w?=
- =?utf-8?B?bTZKS0ROL2M5RHQ1elJnSzdIQ0RiVzk0TDZhVnhiM1RxR2xXNXA4TlFYZFE4?=
- =?utf-8?B?TFBVOWNYNEdteE9uWXMyUnpZdHJxV2NOTmdzSWZiVkg3SEY5czNyTzNHZFJI?=
- =?utf-8?B?QjI1OXFMS1dUb2JMWko5WGQ2T0dvWkFiUW80N1FWVmJNUVYzMzg4MGVaNWZz?=
- =?utf-8?B?c21rdW5Bdko3LzZ3TWNXb0lQejdDWGc2M3FVMUx1MDdpRHQ2K1hRTkhTQmJm?=
- =?utf-8?B?dEY3dkZaM09UNDJ1cFI2UXVEa3IxYWVlUm9kUlpvc25rdFVwTjRBeHQ2WEZ5?=
- =?utf-8?B?VktIeno3cXNiUWtpK0tZNk9saDBadlpuMVR5YklxY3EyRUJ4YkVNdTZhdXFY?=
- =?utf-8?B?S25GdHYzdU4welBJQ29nTHo5ZjFTS2xqcXVLa05JNnNROVNZZEY0dGpUcEZW?=
- =?utf-8?B?ZVlTR3p1a1RSVWI5QTRMcGlKZ1psaHhRd3VqeFE1UnBrL1RkekhtTXVEZFph?=
- =?utf-8?B?dTk5VENEZjVNTDVGbzlXWU1xOWFkZVg0ZUdyZ1N5NjlCaEE4b25lRTdFVzBt?=
- =?utf-8?B?VTJFbGlPWmFZcVQxK1dscVpTbXBTbFU5YUZFU2M5VGFtZkRhYy9Kc3U2a3ov?=
- =?utf-8?B?SFgvZjRaN1VhT1g3b1lpTFJtd254RjgwV29ONExzWVhacDdBbUQ2UktMMUtx?=
- =?utf-8?B?VzdqaUpSdWp2TzJZbjB0U1V4bDc2Q2xHR0MwUnZ4OXNRajh6MTByV0E1SXRF?=
- =?utf-8?B?YVlGWGdWampQeE40cmxsK0dyYjNNZ3pnOThlMzcxOWc2YkVscHpsaWlicXlY?=
- =?utf-8?B?YXZrV0RYRUlWemk4SHZoanl6M24rbUZxMUxtMXZqRkdpT29hdUpDZTRzb2FJ?=
- =?utf-8?B?REhaZ1hFcC9PdXNJNndUVUNwYm1lNElZeHkrNGp2V2pjbzRESTBmMlBud3pE?=
- =?utf-8?B?eCtmSXEwZUVwZ3VxMUdwRHIrL3hiV3dxQ2pGQlBqMzNva1ZwTmorL2RrTDh3?=
- =?utf-8?B?ejVITldkT3NsL0ZFdlNIK29kWkRsNXNRZVNrVERlSStxY0xqZlNOWjZpYUVO?=
- =?utf-8?B?NitjVUpEbCtpQll2WHNxRGxjUEVXOEVlVXI4dHQ3a1FsQktQdDBYaEFuUW0w?=
- =?utf-8?B?WnpNR0N1ODVxcmlFNktDaCtaZDVTMndWSWFnUnY2TlBETUtGRHUyY2xmQlB6?=
- =?utf-8?B?ZGFpL3N1dlprVm4zQVpMRXUrQXBOQnhmN2JlZHFGUXYwVXBwdElHTDZNOU56?=
- =?utf-8?B?akYycVFMWldDYkFlc0xpRGdxMVArWDNRL0dxbXZlUU02K1RyRkVZTmkyOUZ4?=
- =?utf-8?B?N2xIVFVvaHE1RGZiaEV6MkNwNGZicWVLYUcrblk2L0ZTOGFHWWJNNFVxZHBj?=
- =?utf-8?B?MTcwL0JMT0dYQUR5UXp6L1hPZWU0Z3dwMTZzN1BYNW1rc1BjblJKK0F0SGJD?=
- =?utf-8?B?VGhYTXlBTXVwWlM3cUlJZ1NHUHZ4cVJiMnZ2bTB2MTVacGgybVlqWVRzc2tY?=
- =?utf-8?B?SGpsZHN1NXp2SG9Rd2wrdXJqcDNYTlNHWktMNm5OVlJxTTVYclNmMnVSQXRj?=
- =?utf-8?B?dDcvWWJCQ2lXa0tCMkhPL1VnekIxSDcvMXR1c2Jyd0xUcDhFK0NsR0F3TnRM?=
- =?utf-8?B?akt3Y3RnL0ZKTXJOSkdtWC9tSEhHTUxiMmlENzdlNmNIUVBVc3F4cVpDaTQr?=
- =?utf-8?B?Qyt5TFU2Vmg0d1kyWWc0VldoL0xCYWlyRVJsVG1iZkljMi9icDV0YjRURTY4?=
- =?utf-8?B?Ymx4elJQUmlvdSt3RDZrYkFjWFFoTTFuNUZWeWFUMW0zZWdUS0ZaZDFnUUFz?=
- =?utf-8?B?eDUrNzRHazc3c0lGWGJvNit0QjFYemRuaVNhTDNBSVIydXVzVk1hZXUzRlcv?=
- =?utf-8?B?MWU1TlR3YUY0SjhZUGZoUjBQZXZWOTA4a2hGbThvd0hhd3ZjVHhzMnM4ZXpo?=
- =?utf-8?B?M2RFbzQwSjI4KytmZ1VOZGYwYUs4NXc0QVp4bk15ZWVNclQzY1Z2S010b0Zl?=
- =?utf-8?B?NmlxT0pFU1JrV2FPMi9UWmJ2NCtzV0VyQlZlVDBsZzdyUnBFTHlWNzNNOFhZ?=
- =?utf-8?B?MlM0VWUzWGF5MTllMkc2Z212Z1gxNTIrczhWM0F2UStGUC9yMHQ2Vmhyb0xa?=
- =?utf-8?B?L1JUV25Oa3JWRGN4cjV4a3paVVA3SnR0eTNpMG1WVm1NVjlrd2FPcklHOEhh?=
- =?utf-8?B?dUIrbnpLdzRWQ05ndVpPOEV2cnU5N2V4UVFZdlcweXpjRlAvNjlFYU1YSjNP?=
- =?utf-8?Q?7ymtpgMhxYxHTxdWaz?=
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CeNUmq6O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47E771F000DA;
+	Wed, 23 Dec 2026 15:29:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798039761;
+	bh=rhkdln22oK5i5nZR5ydUeo8ehXdDPTim76VtRwGJK1A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=CeNUmq6O0dDiUxLGHhkLFHy92ypFn1dNgz6gxvjFlluGQ7S4fR44nwWdT5IujAI2Y
+	 Tp+NSf4389b6VXgaaos/kDEUaDjLQm8N2XlaCL5naplh1ypi9ywAMlgaVKdDRbT63/
+	 Q32U3lS3ggHlcz7ladOz7aFs+IVy40RFNDr3cXQ7eDCqiytecC9PoQVkBkjpawuxtv
+	 JUoqkpxeALs2uRuIGb5U0ARwde9N73hTSQMGjTkUsz9i4PGh3j9BpJL1iGWAIjGkuf
+	 d8KU38jGcWkz+2rHMaApD8miGFoJntxyotiMkP2VjVi0pxxmnPhHv0MkV+IbTXkld5
+	 NVsE/35QsPzqA==
+Subject:
+ Re: [PATCH net v2] net: hns3: fix copper link down on skipped MAC config
+From: netdev-bot+sashiko@kernel.org
+To: jinxiaobo25@foxmail.com
+Cc: shenjian15@huawei.com, shaojijie@huawei.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, yanghuaisong@h-partners.com, kuba@kernel.org,
+ pabeni@redhat.com, stable@vger.kernel.org
+Date: Wed, 23 Dec 2026 15:29:20 +0000
+Message-ID: <179803976084.179043.16678829978282948406@kernel.org>
+In-Reply-To: <tencent_99CEBCD3FBC66DF8E1376853CB84A59E8309@qq.com>
+References: <tencent_99CEBCD3FBC66DF8E1376853CB84A59E8309@qq.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
-Content-ID: <A89D2A89F4FA0648837A8CD7DBE9A8A3@eurprd04.prod.outlook.com>
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -167,56 +63,320 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: criteo.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB8974.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bfbf81e1-f195-4d45-124a-08df6108f312
-X-MS-Exchange-CrossTenant-originalarrivaltime: 23 Dec 2026 15:25:17.5450
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 2a35d8fd-574d-48e3-927c-8c398e225a01
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: aN16BPXHwEvmZectiiSLo5OyInEFf40qB0WHmVFtcGstj67RVWYyHOtwIUkFL7zYLT3mfcwgbTxE231Zmyp80w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR04MB9347
 
-T24gV2VkLCBEZWMgMjMsIDIwMjYgYXQgMDI6MTI6MDVQTSArMDEwMCwgTWljaGFsIFN3aWF0a293
-c2tpIHdyb3RlOgo+IERvbid0IHlvdSB0aGluayBhZnRlciB0aGUgY2hhbmdlcyBzb21lb25lIGNh
-biBjb21lIHVwIHdpdGggdGhlIHNhbWUKPiBpc3N1ZSBmcm9tIHRoZSBvdGhlciBzaWRlIChwcmV2
-aW91c2x5IEkgaGF2ZSBYIE1TSS1YIG9uIFZGcywgbm93IEkgaGF2ZQo+IGxlc3MpIGFuZCBwdWJs
-aXNoIGEgZml4PwoKSXQncyBwb3NzaWJsZSBjb21wYXJlZCB0byB2Ny4wLCBkZXBlbmRpbmcgb24g
-dGhlIG51bWJlciBvZiBDUFVzIGFuZCBWRnMsCnRoYXQncyB3aHkgSSBtZW50aW9uZWQgaXQgaW4g
-dGhlIGNvbW1pdCBtZXNzYWdlLiBCdXQgY29tcGFyZWQgdG8gdGhlCmNvZGUganVzdCBiZWZvcmUg
-ZWUxM2FhMWEyYzVhLCBWRnMgbmV2ZXIgZ2V0IGZld2VyIHZlY3RvcnMsIGFzIHRoZSBQRgptYXgg
-d2FzIGFsd2F5cyBjb21wdXRlZCBmcm9tIG51bV9vbmxpbmVfY3B1cygpIHRoZXJlLgoKVXNlcnMg
-cnVubmluZyBhIGxvdCBvZiBWRnMgb24gaGlnaC1jb3JlIHN5c3RlbXMgYWxyZWFkeSBoYWQgdG8g
-bG93ZXIgdGhlClBGIG1heCB3aXRoIGRldmxpbmsgYXQgdGhhdCB0aW1lLCBub3Qgb25seSB0byBi
-ZSBhYmxlIHRvIGVuYWJsZSBhbGwgVkZzLApidXQgYWxzbyB0byBnaXZlIHRoZW0gbW9yZSBxdWV1
-ZXMuIEV2ZW4gd2l0aCBlZTEzYWExYTJjNWEsIHNpemluZyBpdApmcm9tIGhhbGYgb2YgdGhlIGNv
-cmVzIGNhbiBzdGlsbCBiZSB0b28gbXVjaCBmb3IgdGhlbSwgc28gdGhleSBtYXkKYWxyZWFkeSBu
-ZWVkIGRldmxpbmsgdG9kYXkuIFRoaXMgc2V0dGluZyBzdGlsbCB0YWtlcyBwcmVjZWRlbmNlLCBz
-byB0aGV5CnNob3VsZG4ndCBiZSBpbXBhY3RlZC4KCj4gQW55d2F5IGNvZGUgbG9va3MgZmluZSwg
-SSBhbSBub3Qgc3Ryb25nbHkgb3Bwb3NpdGUsIGp1c3QgZG9uJ3Qgd2FudAo+IGV2ZXJ5b25lIHRv
-IHR3ZWFrIHRoaXMgaW4gY29kZSB3aGVuIGRldmxpbmsgKyBldGh0b29sIGFsbG93IGFueSBjaGFu
-Z2VzCj4gdG8gTVNJLVguCj4KPiBSZXZpZXdlZC1ieTogTWljaGFsIFN3aWF0a293c2tpIDxtaWNo
-YWwuc3dpYXRrb3dza2lAbGludXguaW50ZWwuY29tPgoKVGhhbmtzIGZvciB0aGUgcmV2aWV3ISBJ
-IGFncmVlLCBjdXN0b20gbmVlZHMgc2hvdWxkIGdvIHRocm91Z2ggZGV2bGluay4KCj4gSnVzdCBj
-dXJpb3VzLCBkbyB5b3UgcmVhbGx5IGhhdmUgYmV0dGVyIHBlcmZvcm1hbmNlIHdpdGggdGhpcyBu
-dW1iZXIgb2YKPiBxdWV1ZXM/IEkgcmVtZW1iZXIgbWFpbGluZyB0aHJlYWQgd2hlbiB0aGUKPiBu
-ZXRpZl9nZXRfbnVtX2RlZmF1bHRfcnNzX3F1ZXVlcygpIHdhcyBpbnRyb2R1Y2VkIGFuZCBtb3N0
-IGNvbW1lbnRzCj4gYXJvdW5kIHRoYXQgd2FzIHRoYXQgaXQgaXMgd2FzdGluZyBvZiByZXNvdXJj
-ZXMgdG8gc2V0IHF1ZXVlcyB0byBudW1iZXIKPiBvZiBDUFVzLiBGb3IgZXhhbXBsZSBbMV0gb3Ig
-WzJdLgoKSSBkb24ndCBoYXZlIGJlbmNobWFyayByZXN1bHRzIHRvIHNoYXJlLCBidXQgdGhlc2Ug
-aG9zdHMgYXJlIGRlZGljYXRlZAp0byBuZXR3b3JrIHRyYWZmaWMuIFNvIHdlIHVzZSAyOCBvZiB0
-aGUgMzIgY29yZXMgZm9yIHRoaXMgd29yaywgd2l0aCBvbmUKcXVldWUgZWFjaCwgYW5kIGtlZXAg
-NCBjb3JlcyBmb3Igc3lzdGVtIGFuZCBob3VzZWtlZXBpbmcgdGFza3MuCgpJIGFncmVlIHRoYXQg
-aXQgY291bGQgYmUgYSB3YXN0ZSBhcyBhIGRlZmF1bHQsIGFuZCB0aGlzIHBhdGNoIGRvZXNuJ3QK
-Y2hhbmdlIHRoZSBkZWZhdWx0IG51bWJlciBvZiBxdWV1ZXM6IGl0IG9ubHkgbWFrZXMgdmVjdG9y
-cyBhdmFpbGFibGUKd2hlbiBtb3JlIHF1ZXVlcyBhcmUgcmVxdWVzdGVkIHdpdGggZXRodG9vbCwg
-YXMgd2FzIHRoZSBjYXNlIGJlZm9yZQplZTEzYWExYTJjNWEuCgo+IEkgdW5kZXJzdGFuZCB0aGF0
-IGRldmxpbmsgcmVsb2FkIGlzIGxlc3MgaGFuZHkgdG8gdXNlIHRoYW4gZXRodG9vbCAoYXMKPiB5
-b3Ugc2FpZCwgeW91IGhhdmUgdG8gcmVtb3ZlIFZGcyBldGMpLCBidXQgY2FuJ3QgeW91IGp1c3Qg
-c2V0IGRlZmF1bHQKPiB5b3Ugd2FudCBhZnRlciBwcm9iaW5nPwoKWWVzLCB3ZSBjb3VsZCBkbyBp
-dCBhdCBib290LCBiZWZvcmUgY29uZmlndXJpbmcgdGhlIG5ldHdvcmsuIEl0J3MganVzdApvbmUg
-bW9yZSBzdGVwLCB3aGljaCB3YXNuJ3QgbmVlZGVkIGJlZm9yZSBlZTEzYWExYTJjNWEsIGFuZCBp
-dCdzIGVhc3kgdG8KbWlzcyBhcyBldGh0b29sIHJlcG9ydHMgc3VjY2Vzcy4KClRoYW5rcywKRGFt
-aWVuCg==
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 4 (1) · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The new skip path in hclge_set_autoneg_speed_dup()
+  (drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c:9495-9500)…
+- [Medium] The new trigger in hclge_set_autoneg_speed_dup()
+  (hclge_main.c:9493-9494), `!mac->support_autoneg &&…
+- [Medium] net: hns3: mac->speed update skips TM port shaper config on
+  reload
+- [Medium] net: hns3: unvalidated autoneg speed/duplex breaks reset or
+  caches bad duplex
+- [Low] The commit message understates what the v2 changes affect.
+
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but in the V2
+  QUERY_SFP_SPEED path (old firmware with resp->speed_ability == 0),…
+
+--
+
+net: hns3: fix copper link down on skipped MAC config
+
+This patch changes hclge_set_autoneg_speed_dup() to program the MAC
+speed/duplex explicitly in one more case: the port reports no MAC autoneg
+support and the PHY is not IMP-managed. That fixes copper ports that stayed
+link down after c711f6d1cee9. It also normalizes the duplex, syncs
+mac->speed/mac->duplex after programming, and skips the configuration with
+a warning when req_speed is invalid.
+
+Link: https://lore.kernel.org/netdev/tencent_BF18E02D69DDCAFEA56A8228BC99FA366D09@qq.com/
+
+> diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
+> index 67327ae6cd3cd..84b0e4323ebb3 100644
+> --- a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
+> +++ b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
+> @@ -9472,20 +9472,46 @@ static int hclge_set_wol(struct hnae3_handle *handle,
+
+[ ... ]
+
+> -	if (!hdev->hw.mac.req_autoneg) {
+> -		ret = hclge_cfg_mac_speed_dup_hw(hdev, hdev->hw.mac.req_speed,
+> -						 hdev->hw.mac.req_duplex,
+> -						 hdev->hw.mac.req_lane_num);
+> +	/* A kernel-managed PHY does the autoneg on copper, so
+> +	 * support_autoneg stays 0 while req_autoneg remains
+> +	 * AUTONEG_ENABLE. The MAC speed/duplex must then be programmed
+> +	 * explicitly, otherwise the firmware reports the port link down
+> +	 * and tx_timeout storms follow. Ports with an IMP-managed PHY are
+> +	 * left to the firmware.
+> +	 */
+> +	if (!mac->req_autoneg ||
+> +	    (!mac->support_autoneg && !hnae3_dev_phy_imp_supported(hdev))) {
+
+[Severity: Medium]
+Should this condition also check the media type?
+
+The comment above and the commit message both describe this as the
+copper / kernel PHY case. The commit message also says:
+
+  "Fiber behavior is unchanged, as support_autoneg is set for those ports."
+
+However, mac->support_autoneg is only written in hclge_get_sfp_info():
+
+	mac->support_autoneg = resp->autoneg_ability;
+
+So it reflects the module that is currently plugged in, and the service
+task refreshes it through hclge_update_port_info().
+
+Take a fiber port on a device without the PHY_IMP capability.
+hclge_init_ae_dev() syncs req_autoneg from mac.autoneg only at probe, so
+an autoneg-capable module leaves req_autoneg = 1.
+
+If that module is swapped for one with autoneg_ability = 0,
+support_autoneg drops to 0 but nothing clears req_autoneg.
+hclge_set_autoneg() returns early without touching it:
+
+	if (!hdev->hw.mac.support_autoneg) {
+		if (enable) {
+			...
+			return -EOPNOTSUPP;
+		} else {
+			return 0;
+		}
+	}
+
+hclge_reset_ae_dev() also calls hclge_set_autoneg_speed_dup() without
+re-syncing it.
+
+On the next reset this fiber port takes the new forced branch. It sends
+HCLGE_OPC_CONFIG_SPEED_DUP with req_speed and overwrites mac->speed. On
+fiber, req_speed is never refreshed from the SFP query, so it still holds
+cfg.default_speed or an old user value.
+
+For QUERY_ACTIVE_SPEED ports, hclge_update_port_info() returns before it
+reprograms the MAC, so the wrong speed is not corrected later. Before this
+patch, this state did not force the MAC speed.
+
+Would limiting the new case to mac->media_type == HNAE3_MEDIA_TYPE_COPPER
+(or to ports with a phydev) better match the intended topology?
+
+> +		if (hclge_convert_to_fw_speed(mac->req_speed, &speed_fw)) {
+> +			dev_warn(&hdev->pdev->dev,
+> +				 "invalid MAC speed %u, skipping config\n",
+> +				 mac->req_speed);
+> +			return 0;
+> +		}
+
+[Severity: Medium]
+Is req_speed/req_duplex validated enough for the new autoneg-on case?
+
+Before this patch, req_speed and req_duplex were only used here when
+req_autoneg was 0. With the new condition, they are also used on
+copper ports with a kernel PHY while autoneg is on. In that mode,
+nothing validates them.
+
+ethtool_set_link_ksettings() and ethnl_set_linkmodes() pass speed and
+duplex through, and phy_ethtool_ksettings_set() only checks them
+when autoneg is AUTONEG_DISABLE. hclge_set_phy_link_ksettings() then
+stores them unconditionally:
+
+	if (cmd->base.speed != SPEED_UNKNOWN)
+		hdev->hw.mac.req_speed = cmd->base.speed;
+	if (cmd->base.duplex != DUPLEX_UNKNOWN)
+		hdev->hw.mac.req_duplex = cmd->base.duplex;
+
+The guard here, hclge_convert_to_fw_speed(), only checks the global
+hclge_mac_speed_map_to_fw[] table, which covers 10M to 200G. So
+"ethtool -s ethX autoneg on speed 10000" on a 1G copper port passes
+the guard, and HCLGE_OPC_CONFIG_SPEED_DUP is sent with 10G during
+hclge_reset_ae_dev(). If the firmware rejects it, hclge_reset_stack()
+returns after HNAE3_UNINIT_CLIENT without reinitializing the client.
+Each retry fails the same way, and the PF is left in
+HCLGE_STATE_RST_FAIL until the driver is reloaded.
+
+The duplex has a similar gap. For 10M and 100M,
+hclge_check_speed_dup() returns req_duplex unchanged. A value such
+as 2 is then programmed as full duplex by
+hclge_cfg_mac_speed_dup_hw(), which sets HCLGE_CFG_DUPLEX_B for any
+non-zero value. The raw value is still cached in mac->duplex. From
+there it is reported by hclge_get_ksettings_an_result() and pushed
+to VFs by hclge_push_vf_link_status().
+
+Would it be better to check req_speed against mac->speed_ability here
+and map req_duplex to HCLGE_MAC_HALF or HCLGE_MAC_FULL? Or should
+hclge_set_phy_link_ksettings() stop storing speed and duplex when
+autoneg is enabled?
+
+[Severity: Medium]
+Can this skip path bring back the copper link down that this patch is
+fixing?
+
+When req_speed is not in the firmware speed map, no
+HCLGE_OPC_CONFIG_SPEED_DUP is sent. mac->speed/mac->duplex keep their
+pre-reset values. hdev is not reallocated on reset, and hclge_mac_init()
+does not reset mac->speed. The cache therefore still looks valid for a
+MAC that has not been programmed since the reset.
+
+Later the kernel PHY links up at the cached rate.
+hclge_mac_adjust_link()->hclge_cfg_mac_speed_dup() hits the cache check
+and returns:
+
+	if (!mac->support_autoneg && mac->speed == (u32)speed &&
+	    mac->duplex == duplex && (mac->lane_num == lane_num || lane_num == 0))
+		return 0;
+
+So the MAC is never programmed after the reset.
+
+An invalid req_speed looks reachable. On copper with a kernel PHY,
+hclge_set_phy_link_ksettings() only rejects 1000/half before calling
+phy_ethtool_ksettings_set(). That function does not check the speed when
+autoneg is enabled. The driver then stores:
+
+	if (cmd->base.speed != SPEED_UNKNOWN)
+		hdev->hw.mac.req_speed = cmd->base.speed;
+
+For example, "ethtool -s ethX autoneg on speed 2500 advertise 0x3f" would
+store req_speed = 2500.
+
+hclge_mac_adjust_link() also writes req_speed = phydev->speed even when
+hclge_cfg_mac_speed_dup() failed:
+
+	ret = hclge_cfg_mac_speed_dup(hdev, speed, duplex, 0);
+	if (ret)
+		netdev_err(netdev, "failed to adjust link.\n");
+
+	hdev->hw.mac.req_speed = (u32)speed;
+
+If a reset runs while the link is down, before adjust_link has replaced
+req_speed, the sequence above happens.
+
+Would invalidating the cache in this path (for example setting mac->speed
+to SPEED_UNKNOWN) let the next adjust_link program the MAC?
+
+> +
+> +		duplex = hclge_check_speed_dup(mac->req_duplex,
+> +					       mac->req_speed);
+> +		ret = hclge_cfg_mac_speed_dup_hw(hdev, mac->req_speed,
+> +						 duplex, mac->req_lane_num);
+>  		if (ret)
+>  			return ret;
+> +
+> +		/* Keep the cache in sync, otherwise a later
+> +		 * hclge_cfg_mac_speed_dup() may skip the command and leave
+> +		 * the MAC at the wrong rate.
+> +		 */
+> +		mac->speed = mac->req_speed;
+> +		mac->duplex = duplex;
+
+[Severity: Medium]
+Does this cache update hide a speed change from the TM port shaper?
+
+hclge_tm_port_shaper_cfg() programs the port shaper from
+hdev->hw.mac.speed. After init, its only caller is
+hclge_update_port_info(), which only calls it when the cached speed
+changed:
+
+	if (mac->speed != speed)
+		(void)hclge_tm_port_shaper_cfg(hdev);
+
+Take a V2+ fiber port that was forced to a lower speed (say 40G
+with autoneg off), then the driver is unloaded and reloaded. In
+hclge_init_ae_dev(), hclge_configure() sets mac->speed and
+mac->req_speed to cfg.default_speed (say 100G), and
+hclge_tm_schd_init() programs the shaper for 100G.
+
+hclge_update_port_info() then reads the stale 40G from the firmware,
+sees the change and lowers the shaper to 40G. Next, req_autoneg is
+synced to 0, and hclge_set_autoneg_speed_dup() programs the MAC
+back to req_speed, 100G.
+
+Before this patch, mac->speed was left at 40G. The next
+hclge_update_port_info() from the service task read 100G, saw the
+mismatch and raised the shaper back to 100G.
+
+With this patch, mac->speed is set to 100G here, but the shaper is
+not reprogrammed. Every later hclge_update_port_info() sees 100G on
+both sides and never calls hclge_tm_port_shaper_cfg() again. The
+port TX rate stays capped at 40G until the next reset, DCB change or
+speed change.
+
+Should this path also call hclge_tm_port_shaper_cfg() when it
+changes mac->speed? Or should the cache update be left to
+hclge_update_port_info() for ports that report their speed through
+the SFP query?
+
+[Severity: Low]
+This isn't a bug, but is the commit message accurate about what the v2
+changes affect? It says:
+
+  "The v2 changes only add guards on the error paths and leave this path
+  unchanged"
+
+and:
+
+  "Fiber behavior is unchanged"
+
+The duplex normalization, this cache update and the invalid speed
+return 0 are all inside the combined if block. That block also runs the
+existing !req_autoneg forced-mode branch for fiber/backplane ports and for
+IMP-PHY ports with autoneg off. The cache update is also on the success
+path, not an error path.
+
+On V1 fiber, mac.autoneg is never set, so req_autoneg = 0 and this branch
+is always taken. Before the patch, mac->speed held the SFP speed, since
+hclge_update_port_info() runs first. The service task's
+hclge_cfg_mac_speed_dup(sfp_speed) then hit the cache and skipped.
+
+With this patch mac->speed = req_speed, so the service task now
+reprograms the MAC to the SFP speed.
+
+The invalid speed check also turns what used to be an -EINVAL from
+hclge_init_ae_dev()/hclge_reset_ae_dev() into a warning and success for
+every forced-mode port.
+
+Since this is tagged for stable and the v2 changes were not tested on
+hardware, could the commit message describe these effects on fiber and
+IMP-PHY ports?
+
+>  	}
+>  
+>  	return 0;
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but the
+new cache sync does not seem to help the V2 QUERY_SFP_SPEED case (old
+firmware with resp->speed_ability == 0).
+
+In hclge_update_port_info(), hclge_get_sfp_info() overwrites the cache
+first:
+
+	mac->speed = le32_to_cpu(resp->speed);
+
+and then the caller does:
+
+		return hclge_cfg_mac_speed_dup(hdev, mac->speed,
+					       HCLGE_MAC_FULL, mac->lane_num);
+
+So the cache check in hclge_cfg_mac_speed_dup() compares mac->speed and
+mac->lane_num with themselves. mac->duplex is already full, and
+support_autoneg is never set for this firmware, so the command is never
+sent.
+
+On these ports mac.autoneg is never set, so req_autoneg is 0 and
+hclge_set_autoneg_speed_dup() forces req_speed (cfg.default_speed).
+
+If the SFP reports a different speed, does the MAC stay at default_speed?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/tencent_99CEBCD3FBC66DF8E1376853CB84A59E8309%40qq.com
