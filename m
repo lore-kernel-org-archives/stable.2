@@ -1,97 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797987536;
-	b=2ML2CgeOfQ2qAdchnMOpzpY2Bh5oMofRHSSdQKvWPExrR5e+JWcQsp3NwIxrqXzJKNa3
-	 9Ik7TUcQoU2vV3//eZYGatqpgPIl8OJWvez9Xw61H0700nzBuXO7q0U9LYaBSjj0391KP
-	 RQpVhqYjVeJ+ESm+F2BmtngtXEo/1WZWV5yjEP+feEObIjBKadSdlb21viv8ZnaZ7PIPy
-	 kaXve4pkVhlk8HI13lOIDY7vzrlsoSv52dtBxeitIxjXo3S7lAaIY8sYezRdyPdVq1xH3
-	 bSNeSgUILj3OGrcgQCeVn9hbbNcEjPMpt6A0ci1mN/ymTyOyJOEv9bdXJul51jJkvPw==
+	t=1797987965;
+	b=ubZU5uJCw9ZsMg6JZHc2gOZtaOqKUq5/aI61s5FP30wFn69Im/W4oueiJzyajrPVEM1S
+	 /zbflirOC0jZvagKUkBIMHTtZSrfZix/z9gKWjL/6hF/zGEi7UfDJx51wMvPyPDgIBw/2
+	 F1nffTOxYs+MUOX35VG8JD4pg+RbDT4YNRTildGfUSGb8drJSxukyPTMEkhWn0sGTLunC
+	 lrnh2JsiBlFrWaIDibV4BKhVbwLL2gcpxeIt2Tp1CWHrTHdd9zl35tmjawkGh9W974v2a
+	 Hv924dRJd1lH1koWRxUEXDaKt2QI7NfzRssGNhVy4gZAL1sYdcTztf5UHI4+lOXVzAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797987536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797987965;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xOGZCClDy49xfunZQ3NFK4J60kKNCm+8jNnlR7N/ONQ=;
-	b=00I2Y8JvsuQ1DPSQ1jq23lt64oAw3ZVBmNI4MGMNaDCgpjBD6HfUJPYT3P/96c84bDO/
-	 /FCVtVJDP7heeeE4l+JAomeMmzTkMg2aUmhHMiv2IUtC5kDjGpUVyIFdFbnTZOaUwWorY
-	 dM455cc3WugNziRIy4c29IZqKJijw0W8KRgzhYu13FqXyLUJr4nbziHF3d+xQ2shiifm4
-	 VSuX3xvrbcEly5nQKDwJZg+P+jjnwK69k4Q4uq9d3wl42HLkEu0SZ1w9VxTg9MGmxAPru
-	 DwgLj6y+m9DxX9sHEb5tZCS58giWQF+Rlda7f3SsVkbpp1L2565txQVGcBB6U58oGHg==
+	bh=iQkUudK1FuCiK3Ek3dglOaNMI8YzSLgJHQTOOr8xdOc=;
+	b=QahqaffJBoNnEm6+uhqvlCK0lykMw9Oc88QdqmnTzT7uIUY7USGejIJWFPhwnoyMkt5A
+	 ZQaWRptQmQSh162+KmwINlJpjnppRCjVi1txJzr1iI0xWjIPpwMD83ZlpQAUR8iTIca2H
+	 7Ii1OrOX8nAEIDDi0GNJuHnLtHKK0HG03WKGPR/BWtA+31YXTd7k06NrB2DJPKP6ZF1AS
+	 h9GvYnyRcVWbdWwV5i+FzOto7E/cKFiD5F6qsIlv78RAwQ/EW4ZV8hbzVng8tMv6SjjBF
+	 7alNcErhKs8rSHsjeidX7mmN2eGDS0XK0oX35LwMDdg4cai3DLaZ/e/ONkxDUuSLY/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=lBCKivAM;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	dmarc=fail header.from=78researchlab.com;
+	spf=none smtp.mailfrom=78researchlab.com;
+	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YJxtTTpJ;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B195606A334
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 00:58:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B195606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A6B1606A333
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 01:06:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A6B1606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=78researchlab.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=78researchlab.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=lBCKivAM
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5ffcf1681so1883570c88.1
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 16:58:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YJxtTTpJ
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-387486ad5abso2433029eec.0
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 17:06:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1797987534; x=1798592334; darn=vger.kernel.org;
+        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1797987963; x=1798592763; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xOGZCClDy49xfunZQ3NFK4J60kKNCm+8jNnlR7N/ONQ=;
-        b=lBCKivAMsSJI2wE+g0aOMAnD2YK66tWSZ9u8ZIfehzFQKktWnbSQm/LFgj6/8UX1tv
-         zMXmT6grQxuIEo+KbPddUUSUOptcxBm4izupe/QgFXmr1RpMxbBK0mrPO/wn+ov31hie
-         2DUhTHlDfMflLWY0jX0NQ9UhsaSBxqqG7eUtFjp37O0Whv+gd0vxGzJfacK7GQ1ivQLG
-         hkGtRQ9PHbgq4KRU8yVRaB1ZU3SQVEClkHgShoymKYst14xthdYlU3KsFLb81CGc1Q7u
-         yMw4ClGQKUfhIECqAP/2TZndEpLfWcWKAWZjNENoQLZarzt/KXm90d7DboovFf4GFU8C
-         7S5A==
+        bh=iQkUudK1FuCiK3Ek3dglOaNMI8YzSLgJHQTOOr8xdOc=;
+        b=YJxtTTpJDIh3VDf0lodrbl2Kzway1drGdyE7lIn9vWYcJkCb9WpsYSoPXwhD7aruen
+         Osph7ENVJMYVxZNsBJL76r1M2n6DNB/DUO9kVYckKiEVmU5nBLFwizfagc3CLKBp8GLa
+         7uceEt4i2kQ2Z7JH4GlH62/6h4BU9gnKMxEcla88WYlh2HuKjegghg/ZWtMAf7yplcy7
+         xU2eaumEjrWku15N/eBCMJNI+eISZoMmx0n/petXJRIlRd/2YLknk7End5tvST55ZR4Y
+         L3qnqUZvCJva2j9vWql0+kpPrxobSMRw/NVu/+ab55aXVUQomF1Ql+ev2VTwehqsQK8o
+         v8bA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797987534; x=1798592334;
+        d=1e100.net; s=20260707; t=1797987963; x=1798592763;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xOGZCClDy49xfunZQ3NFK4J60kKNCm+8jNnlR7N/ONQ=;
-        b=nyE3+gz0XyOMFigZMEKoAjlKuHzqpxjg2qErV5i952G8GDOqsH3XIDqWZ7Ic1XjrBT
-         M+lvE3IQRz02lD7E+opnRJ8pBkCDfk19CGrnhuCLUgIhBHz6twIUTKHhtHL1ZolSW/1D
-         CdGNv5ZjkMH7C6atKl6ooPha+Cy/bIdPR0mXjUIYbGM3yolJ7KDbRnOxa8jVR8xgnGaL
-         YwoaY+xnbE5gD6HwVctX+WmFXN5ogsK4GRIaYCQDuVMtSaqta33SXM2XSyvKEE9kNUnZ
-         TnFvC91Ins6N6RSsJOGfCH0T4WGVJEcgAtLEPEboAImWUpudW6k/PxtWx9aKR3wZYGko
-         I6Tw==
-X-Forwarded-Encrypted: i=1; AL+hErEQuk9PVcKZ4cXndj1VdLkEqKUlXFcn98XAG3P8j/VV/Xsto+a354V+sXgxlQ2lwyNFoU8dyog=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHtAhaEfoaSbHpTWpPhDg6hxIBH5o5zBZClt82hAx9XJ1rG06w0
-	cjXAlcxWdiATsmZ0FBPRnw641EawwaI7IeS5ZhYXFf6rjCRYsTN2Cc7Di+F9IqX2vQ==
-X-Gm-Gg: AZFdTZeZNlY2Xav2HDfqJuITU5YL4R/KQjfuP0E08+wIFQDm3eR/1Djr6iFUnF1xLn8
-	fj8+yjMbxsBdXFKiDoiG1UHMOTcRv1uqEZFiV0cumY0nTmcGdImJOHVTK9845g8MCiddNeqMWoO
-	iNWJIGGQimnjkB6KUpcCtHdU4UgUAKYM78u6VPOGyp1xWvQ4FJT6b4clBj5mKNyZ/4EIzj7ypA9
-	PHwlpBOh0vbI+k6HVNKeUlYpi6GX/KBynA5NXueNVVUYGCb52zOROZdrumW3G3W3E6NWKj6YD+E
-	Fm1bWtFAp8+kathfyqKXixRD7UDicevrsrd9GpRFICuijxa1ULegP9LKxxRvZc2c8BvOCwvbZ4z
-	yVHrIOKMUnkqEzQPZfg6iRw73ClPaHLGPNNgFY8twiJ6jUAPE4s2/PoRPHttTN2d7CUPwZo/FGU
-	NqjkDdEAmAfjB/XlafQ18uliJI+QpgBbKb7G9tAn7HpSAPvyO5uz501bciXOcyfDEpMdfC7c+Kp
-	0r91PxleU1UHww5iMw3Wa3Hh3QRgW+g4POW+N8mav92Rl8FagY2EPpPtd4+om1QyQkPxzFjkGoK
-	Mkn7uxf6s2Zu1gmmgCJASteExh9cHTqsC3KctF71x0X4LuZukWHl7LirArE2oBm5Wc4G/sEgy79
-	ZqaTH+fWpVZA=
-X-Received: by 2002:a05:7300:f692:b0:38a:ac63:84a with SMTP id 5a478bee46e88-38b27881c71mr5300228eec.30.1797987534407;
-        Tue, 22 Dec 2026 16:58:54 -0800 (PST)
-Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm5279590eec.0.2026.12.22.16.58.53
+        bh=iQkUudK1FuCiK3Ek3dglOaNMI8YzSLgJHQTOOr8xdOc=;
+        b=Lzx2F6/xtChFHM7Bl8WcSoOmRbERNhd3AOr5tY7dxvdqzzD50jl67FP0GXZ5twljKs
+         RgJcWovvt3XPLYz3ZPL73cuGsO4exSO8qd10ScDM4aJQCP6+gCUGApiNt8/cb573vKzG
+         0oMdD99Ol4pVl77OGhHN1HTSvHVntinU0kquZv+cEA+cKdjUJ/nJ8uTxq4+3oiEmUVEf
+         cGi5bphdkdUrNqLkYhzWVF1b9TM0HzFSCY1piDkMES0LaxkaAo+vKDMkcl74YZN7SlxW
+         77hF+v7uNtyuWd9icdu/l1yqTxnW7WETFdRHRnI5zB8uW4BeuCErSwDzPM8ECZOPg3Yk
+         XO+Q==
+X-Forwarded-Encrypted: i=1; AL+hErEDnAOPHkmd3ZIMaAOLFDPSdQ5FmFbO4tK64T1G3GZRDZLrjuGJkaAXPyDZ0PCo2sQKUi4Imtc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHnYYVLaPlADa/7HWAbgQxxgYGt1CasV1WY1pjEIosNHn4vDDhH
+	0SPEbxNQGZRnQl4PBlkhFvo8ZlQOSRkA1yIXYKpSi5ay6eL2QykovQdwO6p8elMGDdw=
+X-Gm-Gg: AZFdTZfshU3iP9ilSqifbdgZAX8z2sMOKmucCi2NqyQ9sFj8sKP5KDTS61qFVDKJp3B
+	m5htKjjR/Sq5eI6Hlw4I79cDbJcX0ByEiDPqrtrOoRigmYvvJhX63iExXwnXAlYEsBcQQoCu1ah
+	lXGMoQI1U1EnXJe/bvu+G+tR7KwIOBqRFEEHDPuo7ihTaMAfqcw9UikmM9AdEx5s5IM0R1DFOeC
+	uS8cgSiqVHqmJYkgXfLgrlbZaBnLyTPeFsE15wrvQ5sSH5uYa58HLwWlc63/06hO0KMD72SP3Vq
+	HRLDJQrwnO2TcYqqYETNKCqRv1hx4CJJQ+TmhB3RX3/Or0TsYiQTrv88v3GGUJLcXcff+4TgMij
+	gjCR0MnofzOxAmwK9P1JzSCe2GOWHgyiJrVQ0/3IWakWHgiD/mi40Z7vZkflU4SN+81fEm2PzeD
+	SRRCfLLUkgREeiMVn4iBJeK8JarJDY1TKo3szuGYgqZGFgYzIDQRoau1hF0OAFzqMLkhS3K6WgN
+	gnpW/oE9OolZIxrWa2pz+Qi0E7+Y7WFgnCHrpKD2nygGR1NMswXUi06LVxpUy1aJ0Yk/eaL2GCS
+	C39Tcwl0P+q11JiENhSVCLHy5jyMgmZ0IWpUS48adfYw9eeZzGP1ZV+BohuC0BKWH3gRJZlvwmt
+	zGaUCdbc8XHNsRnC07kHEVA==
+X-Received: by 2002:a05:7300:2d06:b0:389:cc60:a569 with SMTP id 5a478bee46e88-38b180cdf07mr5664422eec.3.1797987963076;
+        Tue, 22 Dec 2026 17:06:03 -0800 (PST)
+Received: from Dellsktop.tail980dc7.ts.net (mail.purplehound.io. [59.15.227.117])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38acc1ebbedsm15818250eec.2.2026.12.22.17.06.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 16:58:54 -0800 (PST)
-From: Xiang Mei <xmei5@asu.edu>
-To: Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Heming Zhao <heming.zhao@suse.com>
-Cc: ocfs2-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	co+a87f9952fe94a8d8@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	stable@vger.kernel.org
-Subject: [PATCH] ocfs2: bound namelen in dlm_master_requery_handler
-Date: Tue, 22 Dec 2026 17:58:51 -0700
-Message-ID: <20261223005851.2879646-1-xmei5@asu.edu>
-X-Mailer: git-send-email 2.43.0
+        Tue, 22 Dec 2026 17:06:02 -0800 (PST)
+From: Yonghun Shin <choam2426@78researchlab.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	linux-cifs@vger.kernel.org,
+	stable@vger.kernel.org,
+	Hungyu Lin <dennylin0707@gmail.com>,
+	Yonghun Shin <choam2426@78researchlab.com>
+Subject: [PATCH] ksmbd: require FILE_WRITE_DATA to fill holes when clearing sparse
+Date: Wed, 23 Dec 2026 10:04:36 +0900
+Message-ID: <20261223010436.484-1-choam2426@78researchlab.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,54 +102,128 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-dlm_master_requery_handler() reads req->namelen, a u8 that comes straight
-off the wire, and uses it as a length over req->name[], which is
-O2NM_MAX_NAME_LEN (64) bytes:
+FSCTL_SET_SPARSE accepts a handle with FILE_WRITE_DATA,
+FILE_APPEND_DATA or FILE_WRITE_ATTRIBUTES access. Since commit
+25e414db7033 ("ksmbd: report holes in allocated range queries"),
+clearing the sparse attribute fills each hole of the file by writing
+zeroes with kernel_write(). A handle without FILE_WRITE_DATA access
+can therefore write file data, or write it in the wrong place:
 
-	hash = dlm_lockid_hash(req->name, req->namelen);
-	res = __dlm_lookup_lockres(dlm, req->name, req->namelen, hash);
+ - On a share with "vfs objects = acl_xattr", a user whose DACL grants
+   FILE_WRITE_ATTRIBUTES but not FILE_WRITE_DATA gets the holes
+   written, although the DACL denies the user's opens for
+   FILE_WRITE_DATA.
+ - An open for attributes only is not checked against the share
+   access of other opens, so the holes are written while another open
+   denies FILE_SHARE_WRITE.
+ - The holes are looked up before they are written. Data that another
+   open writes into a hole in the meantime is overwritten with zeroes,
+   although its WRITE succeeded.
+ - A POSIX open that asks for FILE_APPEND_DATA but not FILE_WRITE_DATA
+   uses O_APPEND, so the zeroes are appended at the end of the file
+   instead of filling the hole.
 
-Nothing bounds it first, so a node in the domain can set namelen to 255 and
-make the receiver read 191 bytes past the end of the array.  req->name sits
-at offset 32 of the o2net receive page, a whole alloc_page(), so the read
-stays inside the allocation and trips neither a fault nor KASAN.
+MS-FSA lets FILE_WRITE_ATTRIBUTES clear the attribute; there the
+object store allocates the holes without changing data. ksmbd fills
+the holes with data writes, which FSCTL_SET_ZERO_DATA and
+FSCTL_FILE_LEVEL_TRIM already reserve for FILE_WRITE_DATA. Check for
+FILE_WRITE_DATA in ksmbd_vfs_zero_holes() before the first hole is
+written and fail with STATUS_ACCESS_DENIED otherwise. Setting the
+sparse attribute, and clearing it on a file without holes, still work
+with any of the three access rights. Clearing it on a file with holes
+through an attribute-only open now fails, while MS-FSA lets it
+succeed.
 
-The protocol maximum is DLM_LOCKID_NAME_MAX, and dlm_do_master_requery()
-only ever sends res->lockname.len, which cannot exceed it, so conforming
-requery traffic is unaffected.  Reject an oversized name, as the other
-o2dlm receive handlers already do; this one is the exception.
+The check looks at the access granted to the handle, so two cases
+remain. A POSIX open for MAXIMUM_ALLOWED | FILE_APPEND_DATA is granted
+FILE_WRITE_DATA when the user may write the file, but still uses
+O_APPEND, so clearing the attribute through it still appends the
+zeroes. This patch does not change that. And an open with
+FILE_WRITE_DATA can still overwrite data that another open writes
+into a hole while the holes are filled. Both are left for a separate
+change.
 
-Return DLM_LOCK_RES_OWNER_UNKNOWN rather than an error: it is the reply
-the handler already gives for a name it does not know, and
-dlm_do_master_requery() does BUG_ON(status < 0) on anything other than
--ENOMEM, so returning an error would panic the sender.
+Hungyu Lin's append-only patch already notes in its changelog that a
+FILE_WRITE_ATTRIBUTES handle reaches kernel_write() through
+FSCTL_SET_SPARSE, and that FSCTL_SET_SPARSE appends zeroes through a
+POSIX open that asks for FILE_APPEND_DATA together with other write
+rights.
 
-Cc: stable@vger.kernel.org
-Fixes: 6714d8e86bf4 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
-Reported-by: co+a87f9952fe94a8d8@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
+Tested in QEMU with KASAN, ksmbd on ext4 and a raw SMB2 client from
+the host. Without the patch, clearing the sparse attribute through an
+open with only FILE_WRITE_ATTRIBUTES (or a POSIX open for
+FILE_APPEND_DATA only) wrote the file in 5 of 5 runs for each case.
+With the patch it fails with STATUS_ACCESS_DENIED and the file is not
+changed, while an open with FILE_WRITE_DATA still fills the holes and
+an attribute-only open can still clear the attribute of a file without
+holes. A POSIX open for MAXIMUM_ALLOWED | FILE_APPEND_DATA appended
+the zeroes with and without the patch (one run each). Mounting the
+share with cifs and reading, writing, punching holes and listing work
+as before.
+
+The problem was analysed, and this patch written and tested, with the
+help of an AI assistant.
+
+Fixes: 25e414db7033 ("ksmbd: report holes in allocated range queries")
+Link: https://lore.kernel.org/linux-cifs/20261207224833.16631-1-dennylin0707@gmail.com/
+Cc: stable@vger.kernel.org # 7.3+
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Yonghun Shin <choam2426@78researchlab.com>
 ---
- fs/ocfs2/dlm/dlmrecovery.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+Hungyu's notes are in v2 (the FILE_WRITE_ATTRIBUTES path) and since
+v3 (the append path); that patch refuses the former for append-only
+files only and leaves the latter. It does not mention the DACL,
+share-mode and race effects above. v2:
+https://lore.kernel.org/linux-cifs/20261121182313.43201-1-dennylin0707@gmail.com/
 
-diff --git a/fs/ocfs2/dlm/dlmrecovery.c b/fs/ocfs2/dlm/dlmrecovery.c
-index 7d519e31fcf1..62537172206c 100644
---- a/fs/ocfs2/dlm/dlmrecovery.c
-+++ b/fs/ocfs2/dlm/dlmrecovery.c
-@@ -1718,6 +1718,13 @@ int dlm_master_requery_handler(struct o2net_msg *msg, u32 len, void *data,
- 		return master;
- 	}
+From the code, GENERIC_WRITE or GENERIC_ALL together with
+FILE_APPEND_DATA is in the same position as
+MAXIMUM_ALLOWED | FILE_APPEND_DATA (not tested). If you prefer, the
+check could also refuse a POSIX O_APPEND handle (fp->posix_append in
+ksmbd-for-next); I have not tested that.
+
+Related: cc57232cae23 added the access check to FSCTL_SET_SPARSE,
+3c707d4b3f92 added FILE_APPEND_DATA to it, and 3320ba068198 made
+FSCTL_SET_ZERO_DATA require FILE_WRITE_DATA.
+
+Allocating the holes with vfs_fallocate() instead of writing zeroes
+would match MS-FSA and also close the race that remains for
+FILE_WRITE_DATA opens. 25e414db7033 writes zeroes because SEEK_DATA
+reports unwritten extents as holes (see the comment in
+ksmbd_vfs_zero_holes()), so this patch does not change that.
+
+The patch is against ksmbd-for-next (14be9d75aaad). It was tested on
+mainline (db76e4b3b62c).
+
+The reproducer and the test details go to Namjae separately, not to
+the list.
+
+ fs/smb/server/vfs.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
+index 47681d3f3..e69bb48e7 100644
+--- a/fs/smb/server/vfs.c
++++ b/fs/smb/server/vfs.c
+@@ -1171,6 +1171,16 @@ int ksmbd_vfs_zero_holes(struct ksmbd_file *fp)
+ 			goto out;
+ 		}
  
-+	if (req->namelen > DLM_LOCKID_NAME_MAX) {
-+		mlog(ML_ERROR, "%s: invalid name length %u in master requery\n",
-+		     dlm->name, req->namelen);
-+		dlm_put(dlm);
-+		return master;
-+	}
++		/*
++		 * Filling a hole writes file data. FSCTL_SET_SPARSE also takes
++		 * a handle that may only write attributes or append, so check
++		 * for FILE_WRITE_DATA here as for the other data writes.
++		 */
++		if (!(fp->daccess & FILE_WRITE_DATA_LE)) {
++			err = -EACCES;
++			goto out;
++		}
 +
- 	hash = dlm_lockid_hash(req->name, req->namelen);
- 
- 	spin_lock(&dlm->spinlock);
+ 		pos = hole;
+ 		while (pos < data) {
+ 			ssize_t written;
+
+base-commit: 14be9d75aaada119c6bf73595816040417a742dc
 -- 
-2.43.0
+2.47.3
 
