@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798019843;
-	b=L5Db9TGKp0EWwKGbHBg5lMq9E+ZZYObp0oRatKSseqH1DL8Zbzv2ktskYTAVKXQfWXLP
-	 59INBruTEJKK/M4NMQosGyOqIVY20M4KahJzD8V5S/t7Bc0s9T+BigQe6dU7xrFYysDFG
-	 u/ikYqN0mK2HoSuOlosHDBYFElFcNHXDCEW9BLM1ZzDIHZuL4+ZcOAlv9l/4/pWiwehHX
-	 paLPVpnDNliA9O/8SScarQfTQRgU+d9v2WyYv6cbxQSCUlBRk5me4vhbQfM0bAfpzRA3v
-	 /KxGSrinCy3LzVdEn6r/BcX1KzIdKqKpXv4I7kvNs163B79zIjCUCsui3+Ohm7dunGg==
+	t=1798019844;
+	b=Xr3211JtxW3W0dOY9itjITyrYbQcc/osjO/xkdaWAtewpcZNi3xFBLpBfz29XMw9eYU7
+	 qH+WP3ef6n740X6jr4XpyF/WcRjzEujnmbgZvQJCU70RVjXX2gF6gWY6/pmHGM5XiAUlB
+	 tFRdE+km7syjbH1Si2UTa1piGZKHXpYeTqzMdx8s0auReVrhfFzewKN/9hv4/QAtlAFR/
+	 vcNU61Qy8FVdvO2c5snSS/z/ry5LDwcWin1v02XAGqIvf5P9414xwxJX0+6i2PxfwwrV9
+	 4M9ZNi4UqGuXo036PPOKc+o0gwPRv6+ILXERyBMumogfdxatgA2hGy0IFncn7MTOR6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798019843;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798019844;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=qK0QF/uxtyp+jjS1LcWoATZC3R2Sy9Bka/QEshwDU9M=;
-	b=GEJUv9GtzzK8T0eP0wl+ZdJhsTukvjUOawyNuUHgiBcv1nO3cylIq7gohd9lfJCdRtYA
-	 i8LrswSUvB+1ZTUtL58cIzI73+1QcAg1/paLzopZquvJfOyfiMWd6nNX0yZ37nbHQJSxr
-	 F1ZEKsbNm+KHCtzWWDwVXhCr8vS4Zjm1RrRsG22QXJTeREg1oUOiPYy0BJBQh1xUb0aoo
-	 2knndI2OD6hEXQtW6u1Vg7A4XWhJwY6MReQOv/LM+Owmht/w9y2XHmUtpefpHWPKY+pBd
-	 ZaT1z92X5//TSLwJ3D/fDotXWERhPsNu/EU415YK3ZbFQa15FK0uOjaJ9OIZi8skSYg==
+	bh=/CG828IRwDglPhQ55EoEN0xoPO8F4I/u9C6p6OXgC3U=;
+	b=JtNntvYs2IeMgEkjQM6gpe7L3S8MDWRWgpJnv6mzzP/8yrxDBCMzffE23DnM2Fs3I080
+	 TwGf9mf8SDuXOYmIJmmMPlPzZqvhEnZRkfi8Kqg3KKMcX7hZkpRQlmLmivOP8uuKtDdiK
+	 k1iM8WXyCCNwYK8N5ofTJxeuqdnV5zPPAxmE8kkENEAbbcTPdw/XgYrDoT5xkXsFE4ZPQ
+	 qBiyZB+MKruzBbnr8u3o5Y5fSq59e4oPFctELRFnDQ6rE/PPqF8gqElz9Jq3Cyzx/yizx
+	 Qk7rrGE8+uVv4xZdbzA1Ii8xdZiZr2TGY3a7nA5U7+sHoEnYXP2pmF5BmnEC+boNzoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="Qn/Q5a0B";
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=I4EMQFdA;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 528C7606A31A;
-	Wed, 23 Dec 2026 09:57:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 528C7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B00D606A333;
+	Wed, 23 Dec 2026 09:57:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B00D606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Qn/Q5a0B
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=I4EMQFdA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=qK
-	0QF/uxtyp+jjS1LcWoATZC3R2Sy9Bka/QEshwDU9M=; b=Qn/Q5a0BCvFUrHVSkm
-	LykW0d/UNiLZk0nkrh7L0vVQZkPF61cpYKcRfbI4WyBlK7GffwK0HWLJKWZsNoeO
-	eER2oo15Y3Jdel5/GJ0k3xkcrgycamShLrq/ljz99nSuS+AvqpCpuFa+q3ROSz5b
-	KZVW4GboXf82NeEWLVnEVmjac=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=/C
+	G828IRwDglPhQ55EoEN0xoPO8F4I/u9C6p6OXgC3U=; b=I4EMQFdAeF9R82pgIG
+	Vw9kKO/sZ3bahSuifXJXyGkqM1fRAPouSIHFbdG/WnCUBm0GVzoox75LUK02/KlM
+	r9NxRWDfGwkKsnxMO6YzruUp56nb55Qo1W6yQxjuwc2Ic02jK9WpRp9VLE3PAnAf
+	/UIy6nCyUFMsUuBgEhHBBV2CM=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wCXXMzpmitrfaD0QQ--.15788S4;
-	Wed, 23 Dec 2026 17:57:03 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wCXXMzpmitrfaD0QQ--.15788S5;
+	Wed, 23 Dec 2026 17:57:04 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: song@kernel.org,
 	yukuai@fygo.io
@@ -51,9 +51,9 @@ Cc: magiclinan@didiglobal.com,
 	linux-raid@vger.kernel.org,
 	Li Youhong <liyouhong@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 2/9] md/llbitmap: wake up IOs waiting for the page if suspend timed out
-Date: Wed, 23 Dec 2026 17:56:47 +0800
-Message-Id: <20261223095654.847848-3-dayou5941@163.com>
+Subject: [PATCH v2 3/9] md/raid10: checkpoint reshape before write when reshape is frozen
+Date: Wed, 23 Dec 2026 17:56:48 +0800
+Message-Id: <20261223095654.847848-4-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261223095654.847848-1-dayou5941@163.com>
 References: <20261223095654.847848-1-dayou5941@163.com>
@@ -67,58 +67,66 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCXXMzpmitrfaD0QQ--.15788S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KFy5Gr4kuw4xGFyfKw1kuFg_yoW8AFWfpr
-	WfKr4FkFs5JF42ga1UAwsrZF1Yvan7trZ3Cry8Aas5Za15KFZ5tw48GFW0q3Z7Crn5JFy5
-	Jw45Wa93Ga4UCrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jqeHDUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+g+HNmsrmu8RbwAA3P
+X-CM-TRANSID:_____wCXXMzpmitrfaD0QQ--.15788S5
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WFy5Wr1kXFW8KrWxWFWfKrg_yoW8KF4xpa
+	9IyF1rZr4kAwsIqa1Dtay7K34rC3yDX34ay3srW34UAr95ta4IyF1UtFWqkFWDZrn3Xr4Y
+	qa1DAFWUCF4q9a7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jlNtsUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3RCIN2srmvAwjAAA3k
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-llbitmap_suspend_timeout() kills the percpu reference of a page and
-waits for in-flight writes to be done, so that daemon can clear dirty
-bits for the page. If it times out, the percpu reference is resurrected
-and the page is skipped.
+During a reshape, a write between reshape_safe and reshape_progress
+lands on the new layout. raid10_write_request() first updates
+mddev->reshape_position and waits for the superblock write, so that a
+crash cannot restart reshape from the old position and overwrite the
+write with the old data.
 
-However, IOs that hit the page while the reference was dying are waiting
-in llbitmap_raise_barrier():
+This checkpoint is skipped unless MD_RECOVERY_RESHAPE is set:
 
-	wait_event(pctl->wait, !percpu_ref_is_dying(&pctl->active));
+	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
+	    ...)
 
-percpu_ref_resurrect() doesn't wake them up, and if no other page is
-dirty but not expired, the daemon timer will not be armed again, in
-this case, the IOs will hang forever. And since those IOs hold the
-reference of mddev->active_io, mddev_suspend() will hang as well.
+MD_RECOVERY_RESHAPE means a reshape is running by the sync thread, and
+it's cleared once the sync thread is stopped, for example by writing
+'frozen' to sync_action. The reshape is not finished in this case,
+conf->reshape_progress and conf->reshape_safe are still valid, and
+normal writes can continue. A write to the already moved region can
+then go to new_data_offset without updating reshape_position. After a
+crash, reshape restarts from the old reshape_position and copies the
+old data over that write.
 
-Fix this problem by waking up the waiting IOs after the reference is
-resurrected.
+Fix this problem by checking conf->reshape_progress instead of
+MD_RECOVERY_RESHAPE, same as raid10_find_phys().
 
-Fixes: d119bd2e1643 ("md/md-llbitmap: fix percpu_ref not resurrected on suspend timeout")
+Fixes: 3ea7daa5d7fd ("md/raid10: add reshape support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/md/md-llbitmap.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/md/raid10.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/md/md-llbitmap.c b/drivers/md/md-llbitmap.c
-index 1c9fcc746ec6..8af29a06e5c9 100644
---- a/drivers/md/md-llbitmap.c
-+++ b/drivers/md/md-llbitmap.c
-@@ -1112,7 +1112,13 @@ static int llbitmap_suspend_timeout(struct llbitmap *llbitmap, int page_idx)
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index 066c43154497..96e74b7b96c0 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -1342,7 +1342,15 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
+ 	sectors = r10_bio->sectors;
+ 	regular_request_wait(mddev, conf, bio, sectors);
  
- 	if (!wait_event_timeout(pctl->wait, percpu_ref_is_zero(&pctl->active),
- 			llbitmap->mddev->bitmap_info.daemon_sleep * HZ)) {
-+		/*
-+		 * IOs that hit this page while the reference was dying are
-+		 * waiting on pctl->wait, wake them up after the reference is
-+		 * resurrected, otherwise they will never be woken up.
-+		 */
- 		percpu_ref_resurrect(&pctl->active);
-+		wake_up(&pctl->wait);
- 		return -ETIMEDOUT;
- 	}
- 
+-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
++	/*
++	 * A write between reshape_safe and reshape_progress lands on the
++	 * new layout. Checkpoint reshape_position first, otherwise a crash
++	 * can restart reshape from the old position and overwrite this
++	 * write. Check conf->reshape_progress instead of
++	 * MD_RECOVERY_RESHAPE, since the latter is cleared once the sync
++	 * thread is stopped, while the reshape is not finished yet.
++	 */
++	if (conf->reshape_progress != MaxSector &&
+ 	    (mddev->reshape_backwards
+ 	     ? (bio->bi_iter.bi_sector < conf->reshape_safe &&
+ 		bio->bi_iter.bi_sector + sectors > conf->reshape_progress)
 -- 
 2.25.1
 
