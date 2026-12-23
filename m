@@ -1,60 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797985026;
-	b=C1bSC5Yil2s0NIOPuYvlYJ5CGJbwSbO6giI56i2ZoAPEKc7YuLXUM70gBqYfFGXIZ8b0
-	 sgjl5XxjF2o67xa6SM4RSbWK6E9Pofe3duoX+jVU/tIgiOi0zB+YuZ0Kel5VzSIigIY4z
-	 56SO9x7RHMpqYaB+cU3m5+aURQtpSKEcYtkgjk0m5vQj4TZsmIDkc55r8HH4Hqsm9qxop
-	 VUfFavj3hYv2qTAiZ70EWIMpgZ91DvLeGouGu2pNpA9ukEnJHOKXJybD3gIWnsG79xl+e
-	 QS+RaqZM0wxlJd1KjtSp0i6MBc5A/l+vNULkaMfiipVx58fr3imJgWuGrKyW+R1sryw==
+	t=1797985824;
+	b=lfCzHEF0PGdm2tUm621coYjMOsjZx2b54A4ve3RwFIxmflTHeWePNxFZJI7xNDH00yt5
+	 aHzBY8uVCNHw7gy7MdiIxvT1Zm68xAnz1vQaYPcI2bn7S2y7igFpBhaBBdU/rxDwvQY4w
+	 BCFGYDhQ4gWQMBuP3RyM1yYIzwIGcoKQBnSPQmS9uW4yu8vFfzKI/WUS7GJVTxk3vPixc
+	 Pa3LGLpvE9e4AaArxaA4TAXK1v+Y4bJ0OY1HB7XdNI1XBGPss1H22Iqpk7qq4vSiKUStf
+	 ws94ZR9J8lc1nICki7bj/9juXwgFeQxF5DN8rV1WYs6fRa9V8D/A8pGudsnLydshx+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797985026;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=YIJPuAdnOV085GtiIApNnvUU4MpWkOoPJ6NycMHN9W0=;
-	b=h1Lz4qEGfjqNAGDVE/USszP/1fKYuyyk7qy6oK86HNn2I3F6j3j/BcS0+A/vF5EfGu/E
-	 ffcw3gXqZoS4IAh3sROcQKHGnaJ6K32iMNJU93QXhkWy0o76TTrFyOkvhrmM7bGByiuaq
-	 s0eTXsYdT/8IpvV+1hF0LldHLrFvhElgQd5OX42tM87J/5eT8vFcx+gzrbAm6OSzRHeMH
-	 M8X729H1hgGZqCHL+W0fDviVLz+Q6fC0nGeYP+YjFLlE9CQVwb0drkIyXu/uxlMgLe7jq
-	 daK6Co96J8flSwFhPRcF6H3J8/9JPdwCc+BoqpSQvpwSITmo92yQ64Ae6J/AlsokD1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797985824;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=NbxP2hgXKFQbrmzbvKYQKVF6AV557Owsoi98Y+JcPx0=;
+	b=ZZkfimIe9MmA3GfNnrX4ydF+hvIUoaw7POwHZtWKv15zji35qLQeqK4ReF5J+2jJgQMr
+	 c9crDuvvduw8Imwz34xpJ/baoLwtUsaPTT1J1UUZCytIZxqrcFDHAq9/Ung4BH1AzFAK6
+	 srUj6ovFVWC6wWurR2RfWPg/2oYuOWJeTp+tV0Yc1xDxPw+eNuB402cv0n59vQ5zD5h9p
+	 my1QVDjtxuZ0oEr/Wr3JJjlbavZ17gF7t+kvyBFYMQmaJpBpu4v8zY0AOxmFgnjtPqwxn
+	 AhZDKtjLmbF8fyqFU+SqnBnm20I7xzEVakih2FkjqesbnQ5YdU/gtPJsVStSNQYCs1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcpNd7Xv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DAhjGWf+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 34509606A31A;
-	Wed, 23 Dec 2026 00:17:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B5E606A33B;
+	Wed, 23 Dec 2026 00:30:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcpNd7Xv
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3576C1F000D9;
-	Wed, 23 Dec 2026 00:17:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DAhjGWf+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1F5E1F000D9;
+	Wed, 23 Dec 2026 00:30:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797985025;
-	bh=YIJPuAdnOV085GtiIApNnvUU4MpWkOoPJ6NycMHN9W0=;
-	h=From:To:Cc:Subject:Date;
-	b=XcpNd7XvSHstyXfubSufeAsNcbOiyZ6dXqbr5XclyadkyeXDpeWyMZQhIL5Zh7Bqj
-	 QKOCew0z5TU4nqLhnpU6LFNo99tkHGpd506OwCF+N6ien7MV1lp4Xtkail43L5rLKt
-	 +pD8lQ+4j9Y/W9xAYV8x41qmpBkuUEQ9ec9+Z0P0orXoYL434Lvy4R4CbdQjzWOH/0
-	 XG7sL5LbLSOhOhhJhLnuQYb0hFCeNNhXI5kWyGAS5GJLjfnHnPk4ueX+iocPbYLEm3
-	 fJ9tqvYZO84MDERuRJ6LnAwFUMFNP1smi/y+Al38VlcLmT4Uxyd8QjutxvNpTY0XHW
-	 3eSwT2gDTWDYA==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: luto@kernel.org
-Cc: tglx@kernel.org,
-	anna-maria@linutronix.de,
-	frederic@kernel.org,
-	vincenzo.frascino@arm.com,
-	avagin@gmail.com,
-	0x7f454c46@gmail.com,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Subject: [PATCH v2] vdso/timens: Publish frozen offsets after vvar initialization
-Date: Wed, 23 Dec 2026 02:16:52 +0200
-Message-ID: <20261223001652.3530561-1-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	s=k20260515; t=1797985824;
+	bh=NbxP2hgXKFQbrmzbvKYQKVF6AV557Owsoi98Y+JcPx0=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=DAhjGWf+wFbK7r6LkKx5ba9SvGDse8JcHMMKLqKUwGn/vSdyTrkBaWkeFX/BbRWm6
+	 b55MVMdKmQL1eja5Bh+w6+QPQUf0u1klOdRdHORQUiSuerWgpVV/YYSONErLU4U9MU
+	 eaBThloPQZ3ZSNivDvFR+3+4kZmFCGeoKWjFwbZMoA4dcd2reLCQyEVAiWu6XAasej
+	 TFkxVWxMkIXUJnwlY1MH34rzklLwKQ3uApqft8Yffnyqxg4JPbNxaolzQNpvgSrONc
+	 sSoYKMmxqkAm55exE4fta0g+aPwTNxtsRRkTeCx/On/+sOU4uOVbNyRkc1xJs7SpPM
+	 ICJkl8H964Odg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9DD83808236;
+	Wed, 23 Dec 2026 00:30:23 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,72 +54,44 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net/mlx5e: save NIC TC table error before unlock
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179798582249.1371170.1617531346734834264.git-patchwork-notify@kernel.org>
+Date: Wed, 23 Dec 2026 00:30:22 +0000
+References: <20261220093510.183504-1-junlin_0118@163.com>
+In-Reply-To: <20261220093510.183504-1-junlin_0118@163.com>
+To: Junlin Li <junlin_0118@163.com>
+Cc: saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org, stable@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
-Two single-threaded processes can pass current_is_single_threaded() in
-timens_install() and race in timens_set_vvar_page() when they call
-setns() on the same new time namespace:
+Hello:
 
-  Process A                                 Process B
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-  mutex_lock(&timens_offset_lock)
-  ns->frozen_offsets = true
-                                            if (likely(ns->frozen_offsets))
-                                                    return;
-                                            Return from setns()
-                                            clock_gettime(
-                                                CLOCK_MONOTONIC_COARSE,
-                                                &ts) = 0
-                                            ts = { 0, 0 }
-  timens_setup_vdso_clock_data(&vc[i], ns)
-  mutex_unlock(&timens_offset_lock)
+On Sun, 20 Dec 2026 17:35:10 +0800 you wrote:
+> mlx5e_add_offloaded_nic_rule() creates the NIC TC root table while
+> holding tc->t_lock. If creation fails, it drops the lock and then
+> reads tc->t again to form the error return. mlx5e_setup_tc() sets
+> unlocked_driver_cb, and tc_setup_cb_add() skips rtnl_lock() when
+> lockeddevcnt is zero, so flower replace can run concurrently. A
+> second add can replace the saved error pointer with a valid table,
+> and the failed caller then returns that table pointer as a rule
+> handle.
+> 
+> [...]
 
-Call smp_store_release() after initializing the VVAR page. Use
-smp_load_acquire() to read frozen_offsets on the fast path.
+Here is the summary with links:
+  - [net] net/mlx5e: save NIC TC table error before unlock
+    https://git.kernel.org/netdev/net/c/05077ba4d842
 
-Fixes: afaa7b5ac7c8 ("time: Allocate per-timens vvar page")
-Link: https://lore.kernel.org/r/877bh6dytw.ffs@fw13
-Reviewed-by: Dmitry Safonov <0x7f454c46@gmail.com>
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
----
-I went this through a few times to make sure that I think that my
-thinking is right.  At least, if there is a mishap, it should be easily
-to noticed as a false positive.
- kernel/time/namespace_vdso.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-diff --git a/kernel/time/namespace_vdso.c b/kernel/time/namespace_vdso.c
-index 5ac7b6a6d3a8..a61e5cb63e41 100644
---- a/kernel/time/namespace_vdso.c
-+++ b/kernel/time/namespace_vdso.c
-@@ -93,8 +93,8 @@ static void timens_set_vvar_page(struct task_struct *task,
- 	if (ns == &init_time_ns)
- 		return;
-
--	/* Fast-path, taken by every task in namespace except the first. */
--	if (likely(ns->frozen_offsets))
-+	/* Pairs with the release store below. */
-+	if (likely(smp_load_acquire(&ns->frozen_offsets)))
- 		return;
-
- 	guard(mutex)(&timens_offset_lock);
-@@ -102,7 +102,6 @@ static void timens_set_vvar_page(struct task_struct *task,
- 	if (ns->frozen_offsets)
- 		return;
-
--	ns->frozen_offsets = true;
- 	vdata = page_address(ns->vvar_page);
- 	vc = vdata->clock_data;
-
-@@ -113,6 +112,9 @@ static void timens_set_vvar_page(struct task_struct *task,
- 		for (i = 0; i < ARRAY_SIZE(vdata->aux_clock_data); i++)
- 			timens_setup_vdso_clock_data(&vdata->aux_clock_data[i], ns);
- 	}
-+
-+	/* Publish the initialized vvar page to fast-path readers. */
-+	smp_store_release(&ns->frozen_offsets, true);
- }
-
- /*
---
-2.47.3
 
