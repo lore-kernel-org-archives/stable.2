@@ -1,72 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798015540;
-	b=ZOv+D/BlT9fXV3Fn0GXweGA/6YMZ3ZFDhx7TKo0ioCEXUjiz71l7809LW7S5XHbwiC6P
-	 TU/hDlN+5StDFnZRonF2A8zrR7ciWCnKaWSeas0zCZeK1TS6GM90JRBv7xIFhBG/DKdaM
-	 +A0m+9gor+suIfQR78RYbsGAOyE09CPn8I4S6bo3UbRhcQrv3QKs8LW4lotyvqQprr6Ni
-	 Y7BLTkEg30cmfaucJgkHg+M+Aiflt3GcWOn/iAxRTzXgrJYnHAff7YTJngyaIB37mjXDz
-	 HXLiOM4BEIdgjvvRYMI5f/BPHJs9Q9hsimOhO9RU136MbG4G6slt70+HODvpk0UYfxw==
+	t=1798016088;
+	b=5WRBMZCUoVYFD9c+dw+mo4y90K/wJmhcUHa/f6k0gU6o73oIvd7WzYAYYhIO6qku3nWU
+	 Fi5QuvfUgIEMqxUeYlePE78p9HKtW5FmNsAv6VaQuh3UlSE9+QEGThDkqlpRbY97Oax/P
+	 dJYjcekD36221td3IV5X2/eJjGTlAxn6i38vRPLoQBWC9FQ08VUDV8zfHcx/0Y4+vf8Tg
+	 1rM16MLuH1lu3x6UZ6BuIQ1YyuFOH/jR3sh2/aPWEJRrp801bYXUvrm/OYg0d9yzUsu3+
+	 UyGJaoV8BRRcDW+yDt1v3v0fxnOAf2D1yxo1IygxUEQH969/C+vWusPHT2ar9Lb82pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798015540;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Z9+bCbNcJQHjB0neV4xHf1E4BU+VaVO8BYau4wzjS7Q=;
-	b=clu3iojhH1dVlkPN8K+/pBr3DlE8hOi/mMPkbAaZ0IxlSAA4sqNtcdd6RFbRdRUHE0YA
-	 i3Jajnq1hKz3iRWCLIbnolYHRHXSgIm1jwyzlOHrXy/jSIbaG1YCnEOIeXLZh4z6luh8e
-	 EhLpgU/SJcIyuZJVMGNkWHVwrux6FOEblOOTtXwnTyoFPl0peuVgy+IxlWN2eZbs88k1J
-	 8n0bHfq0iHOo3eTKTRBm82BULC2hJj9kJjr5/v+zuqgpDfKhZx/BtVh5Aq/rnPCQxGQIL
-	 X7loRewOKWka3x6exS8FXx336l8lvGLjQdRAY2C3nnwqQdLknVENI6VVYtHmj5b1iZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798016088;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=8zZs9ulYTKXjR20P6MXWpxYTtBUZGSYGEWl2EKAgJQ4=;
+	b=hbMzWZxbUNCUhYa32OlUp0EgPXJDxx2kswl63lj8MRRKJ3Pyamv/yrUTheGveE69YafS
+	 zHp+8ohFvi15oxtKnwd+FyGB0HEH7xqqc4clf5jlpkCnbmt8oIHO75/GbpV55seO8ru2g
+	 7KCuzcacgqk7xmoJLnGtEygubG+2rcdvoT1nLHVeP9fvyHRcelZxOL8MXFGH3rHshDSts
+	 mgwRiUqXHaOZSfVswOdIPawMIIR/Cirdeff6Jsz+4TdFZ3JFw/xgcK4abC4zKgswATHIR
+	 64XHq8JXFTGQD/79/EzBnGYgFX443czEVGf3ZP7xzJh94dYRnX+yp1SAMktb5Y7MnPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=free.fr;
-	spf=pass smtp.mailfrom=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=Yp1XZanu;
-	arc=none smtp.remote-ip=212.27.42.5
-Received: from smtp5-g21.free.fr (smtp5-g21.free.fr [212.27.42.5])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=b22G2sUZ;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA77606A31A;
-	Wed, 23 Dec 2026 08:45:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADA77606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DCD5606A336;
+	Wed, 23 Dec 2026 08:54:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DCD5606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=Yp1XZanu
-Received: from stf-laptop (unknown [IPv6:2a02:8424:8fef:6e01:f043:7ab6:32e9:2cc3])
-	(Authenticated sender: stephane.grosjean@free.fr)
-	by smtp5-g21.free.fr (Postfix) with ESMTPSA id 9A9166013B;
-	Wed, 23 Dec 2026 09:45:24 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
-	s=smtp-20201208; t=1798015538;
-	bh=q1zEIxJpdLGiHvRACVcTzWWb3Vq4y/fui/kF7pgIBI8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Yp1XZanuKLJQKTyD9/WReK2yZKsSaIPIH8IlORxDr6CrfpphD+w8RmrWZXJwAURVn
-	 Dds/VB5soGuNPHIQEGlh5DfTUHcO0e3dBx8mQF4OBRAX9FVpoyCmkSh4d1oegqJ7YN
-	 vaSORPwuXBMKLW8EBh8T7FQrQclfZVGX3+uyXSiBwDgIre+5jPbZvQsnBIG9cwVdyT
-	 mU9ej/kWKIY6XJ7P2FPCD50MrsJy0VXotNOKTVqysguqhGOYfkxCVZj5CcpVH3Wrgq
-	 VHPLG/vNK5aYp4Ro2Mz+wScybTASVx9zCZ7+4yAgWNdbEJVVUFwBg352ad0CvV3MNt
-	 OpIuwJDN4ZPkA==
-From: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <stephane.grosjean@free.fr>
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: Vincent Mailhol <mailhol@kernel.org>,
-	Wolfgang Grandegger <wg@grandegger.com>,
-	=?UTF-8?q?St=C3=A9phane=20Grosjean?= <s.grosjean@peak-system.fr>,
-	Dan Carpenter <error27@gmail.com>,
-	Lukas Magel <lukas.magel@posteo.net>,
-	linux-can@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Tristan Madani <tristmd@gmail.com>,
-	Tristan Madani <tristan@talencesecurity.com>,
-	=?UTF-8?q?Stefan=20G=C3=BCnther?= <stefangun@pm.me>,
-	Joas Antonio dos Santos <joasantonio108@gmail.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v12 00/15] can: peak_usb: fixes and input validation hardening
-Date: Wed, 23 Dec 2026 09:44:14 +0100
-Message-ID: <20261223084415.23738-5-stephane.grosjean@free.fr>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=b22G2sUZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=8z
+	Zs9ulYTKXjR20P6MXWpxYTtBUZGSYGEWl2EKAgJQ4=; b=b22G2sUZtb1BRi8YVP
+	SkIfhDdBsU91pigM02XEIIVD14gsCdlr92cpPDt8YWSVl98/NhoGFO9fU/c9Cao1
+	VnmAmPJc210kWDi0N68bQZV3sgQ0EM3RljHKb9sRrU85Bw/Rjjx6BYns2GpuzmbY
+	VL/eFoFhfTPAfN5cjDs1EXyqI=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3H+U9jCtrvRGQRw--.51610S2;
+	Wed, 23 Dec 2026 16:54:21 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>
+Cc: Michal Simek <michal.simek@amd.com>,
+	linux-pci@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH] PCI: xilinx-dma-pl: free MSI bitmap on IRQ domain teardown
+Date: Wed, 23 Dec 2026 16:54:21 +0800
+Message-ID: <20261223085421.18-1-shxzhaosr@163.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217-canfd_check_channel_idx-v12-0-adc1da3ca7b8@peak-system.fr>
-References: <20261217-canfd_check_channel_idx-v12-0-adc1da3ca7b8@peak-system.fr>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,63 +65,44 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3H+U9jCtrvRGQRw--.51610S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWrZryfJF17Gw17GF15Kr13twb_yoW8JF13pF
+	4DJw1xWrZ5JFW5ur47Ga109a45Wa9Iyr9Fy39I9wnxA3ZxA34DWa4UWFyF9r4UuF48JF1f
+	CFnxtF1rGFy7JFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRFks3UUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7h7XFmsrjD7P4gAA3u
 
-Hi Marc,
+xilinx_pl_dma_pcie_init_msi_irq_domain() allocates msi->bitmap, but
+xilinx_pl_dma_pcie_free_irq_domains() never frees it.  The teardown
+helper is called on the probe error path after IRQ domain initialization
+has succeeded (for example when pci_host_probe() fails), leaking the
+bitmap.
 
-Sashiko and the netdev AI bot have both reviewed v12, and I've answered
-all their reports in the patch threads. No code change is needed: the
-remaining points are either repeats already answered on v11, or issues
-that predate the series and will be addressed in separate patches.
+Free msi->bitmap in the shared IRQ-domain teardown helper and clear the
+pointer so repeated teardown remains safe.
 
-Only two commit messages need fixing:
+Fixes: 8d786149d78c ("PCI: xilinx-xdma: Add Xilinx XDMA Root Port driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+ drivers/pci/controller/pcie-xilinx-dma-pl.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-1) 07/15 "can: peak_usb: reject records for unset channels in PCAN-USB
-   Pro": the prerequisite patch is earlier in the series, not later, and
-   it is 05/15, not 08/15, that stops RX before dev_free() on disconnect
-   [1].
+diff --git a/drivers/pci/controller/pcie-xilinx-dma-pl.c b/drivers/pci/controller/pcie-xilinx-dma-pl.c
+index e18eeec..d33ddb6 100644
+--- a/drivers/pci/controller/pcie-xilinx-dma-pl.c
++++ b/drivers/pci/controller/pcie-xilinx-dma-pl.c
+@@ -458,6 +458,9 @@ static void xilinx_pl_dma_pcie_free_irq_domains(struct pl_dma_pcie *port)
+ 		irq_domain_remove(msi->dev_domain);
+ 		msi->dev_domain = NULL;
+ 	}
++
++	kfree(msi->bitmap);
++	msi->bitmap = NULL;
+ }
+ 
+ static int xilinx_pl_dma_pcie_init_msi_irq_domain(struct pl_dma_pcie *port)
+-- 
+2.53.0
 
-   In the paragraph on a standalone backport, replace:
-
-     "harden channel handling in PCAN-USB FD", later in this series,
-     closes it by stopping the RX URBs of all the channels before
-     dev_free().
-
-   with:
-
-     "harden channel handling in PCAN-USB FD", earlier in this series,
-     closes it by stopping the RX URBs of all the channels before
-     dev_free(), on probe failure as on disconnect.
-
-   In the next paragraph, replace:
-
-     (and so can be opened) only after every channel has been set up, and
-     peak_usb_disconnect() poisons the RX URBs of all the channels before
-     dev_free() clears any slot.
-
-   with:
-
-     (and so can be opened) only after every channel has been set up.
-
-   and add to the tags:
-
-     Link: https://lore.kernel.org/r/sashiko-outbox-275456@kernel.org
-
-2) 05/15 "can: peak_usb: harden channel handling in PCAN-USB FD": it
-   carries a Fixes: tag but relies on 04/15, which should be said [2].
-   Add before the tags:
-
-     This patch depends on the previous one, "replace open-coded bitmask
-     operations with bitops", which turns the PCAN_USB_STATE_* flags into
-     bit numbers for set_bit(), clear_bit() and test_bit(): a backport
-     needs both patches.
-
-Would you prefer a v13 with only these two changes, or to fix them
-yourself when applying the series? Either is fine with me.
-
-[1] https://lore.kernel.org/r/sashiko-outbox-275456@kernel.org
-[2] https://lore.kernel.org/r/179765422900.3144.7385708276606322830@kernel.org
-
-Thanks,
-Stéphane
