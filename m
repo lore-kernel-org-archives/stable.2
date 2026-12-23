@@ -1,70 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.177.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798055590;
-	b=U6TrjP2F0LSEN0+V6cOQaMbDtjKXTsrz1mL8gAr7BydaajPpW1WwgZsvGetLZU6qGSf8
-	 gk8ar5oAphki0N5lyZEKDq9485kVKGGf+0iIyn0Gn0etElMqxaIaRYWI4LpTCgre9X0qN
-	 tb2fcS8cacBtEmqltkqBErWw4wzpabeojsw5QHPB1R9CImrLEDX9md02l83zNorBJqqqt
-	 CN1KByw79VllIPUn9I3iKidpS6w1Oxh0hp4Dc2ihs6otSExAHQR31SOQsfIKbvm/NXPJZ
-	 dBp8kUwS/V4Gq1UD/aT1mYncqeSxDGIXGi7zd6y3SRE3ZRV8/X1AaOcSySjW++mRrQg==
+	t=1798055591;
+	b=qpViKgShTJOt4HCQTokTxS0bhduv6G6m4PqCtETN5EWx9uBkrwf2nfs4Tb66IpbU5TPi
+	 6hhRg9t5lE2uASG4dbUBsRseyqDVXz99Zohn+HEV49uAxBVYR3YBtqb1bkiXaZ794R12R
+	 VVGPeRhLEfNS2rCRyxuE4kFOky1C+GQ+LSZvAY/1QkvlnVGAWSbRA754p3JAAu9YSlPF6
+	 U5BEQaVOBMHplN03+kZ5lDjjrxaMGPbd9M/Eytc06Ex7xj5WBJO/OwwgoUhzeSb7ey2rC
+	 MYC8C9fv7Ww24N0gCMS3J5TukBlgyRg7DQen0vXQtbWrwtZX/f4lMj/5TkDxFvO5w2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798055590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798055591;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
 	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:X-Proofpoint-Reinject:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc;
-	bh=IlwrHOG9VzoCydP6asaatW8qiI5Kqs/8rrxOR33lkzQ=;
-	b=vmYfX791ZeB+ilOutEVpwSbS+nCNb0yDcUOauLYQqItGiCBj+KD8mXn7Q+X5SN2Dl/i7
-	 W5gV9dwSruxv0KbKFmyx1AsHiQqC6Unrbbt89Q3Oj5UBG6TNbLkjN1Tcd+YC5GRgxCPck
-	 fCLlHYj1E1sim5zOE8gksGI7D68McIofauYfnVzzSM7lLbxQHF11AQS7NyuhOYfEAI1hq
-	 QPAJN9QplcsfyfEyaCKT4jwjlQIXz2asT+cComJY9q9fRZ4dowTnGRUZP7xxYGc5+7J0o
-	 6HhoPAfxMHTga7N1c9OZXiQxg33PqeWh7fy9pNwz35Bc1/jmk/hyJuYWkd7VOTHNgcA==
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis;
+	bh=Prg9sFpsAaaWdWuY6O4Xoe4y8PMBByPp0Yvsz4Mxyd4=;
+	b=eY9fGX/298sfD/5cu2xF6HdfStbnZH5DLbgIsAEvoPFVWTP4Y0J2eGmzXbSI0BC0ZNcv
+	 1ILPe/RIGPE7uYT14YWxYqdAfvZ01xHbif+JUDe9V0LGqGTSNT0MilkVVSSmJknJqMWoJ
+	 pbkdCZJuOUuTFvs3AA81+UViDtMUpIlNG+EthHqSXnSrPLh8/AOm0nrPmCJjbnp30KxDS
+	 nloQHQvS+zQBvT/Ds4FWlRgUHIYTiDNkLE6WrpUixzEBlighGMqaUNQYN4bwaeupjz4vE
+	 mu4qZrg1U//vZM36qzucSqbm7FJek8u2C6meOdsvuMjPHFypDMPuBC3MQRao99FmotA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oracle.com;
 	spf=pass smtp.mailfrom=oracle.com;
-	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=gUEWKMWP;
+	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=X0WkDZGF;
 	arc=none smtp.remote-ip=205.220.177.32
 Received: from mx0b-00069f02.pphosted.com (mx0b-00069f02.pphosted.com [205.220.177.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B5FE606A338
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 19:53:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B5FE606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99851606A337
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 19:53:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99851606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=gUEWKMWP
-Received: from pps.filterd (m0246631.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNC01RK4111098;
-	Wed, 23 Dec 2026 19:53:00 GMT
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=X0WkDZGF
+Received: from pps.filterd (m0333520.ppops.net [127.0.0.1])
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNBxvGk3474017;
+	Wed, 23 Dec 2026 19:53:01 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=corp-2026-11-19; bh=IlwrH
-	OG9VzoCydP6asaatW8qiI5Kqs/8rrxOR33lkzQ=; b=gUEWKMWP9SrFJph3IubMf
-	pYznuMZqk/A3u6T2oNzp5ZfwK8vxe5bO2IXApFBU8kzqv7tGRqWO8QpIIYtwNHzk
-	mUm5+FJsa7sEkSHaL+d2RIND3MMoQg7OklxvDf14BWSy0z7C43IRU91AO0hIk7kh
-	kTASeeISBW1wMysxcxR2V94Kb+Rn38EauVeX09opnH90BVJiGsgoWXNPBgpxKQDc
-	ilXz1p/xIMDw4ygx/t0mjvViJMog6ytMhfJ0qRyjBzOTy1zWfPDMRiXK8CuSbe8D
-	FiEvR/14EB34M5md0uXFxVTNSXQTcewlOeM04gfdkzOJ+J1Ntctyd1f9c0a8J2Ig
-	w==
+	:mime-version:references:subject:to; s=corp-2026-11-19; bh=Prg9s
+	FpsAaaWdWuY6O4Xoe4y8PMBByPp0Yvsz4Mxyd4=; b=X0WkDZGF0RaX08t/OSQJh
+	9wd08As1xbL1Opm6kfrS4oYh0+qjxS+6w2zA2YjBgz1Gl0JPUfGFTaIwnF+2KI7A
+	ZCrWNkIsNnwb3Y7y/CxM0MgkEHtqfB58cTRs3r4zdbu34Vxo9YkaHUiZ4HFbcbiM
+	LGhA/QfloO0xU7aoezili1X4h74MjdTZuh/Ub3Z6LNc50+LhEMVsLaq/3J38Otq4
+	htMrFkRF+2FxF/bDfxTKG4+oVmbBe6yDYDrEme+jMvkRXOPR4nvArWsnEj5cN88B
+	BSxRLzMBjtHOhK2OtbcAcFz8A1Rb+klLJLbN1IRuxS+JIy0UqcAUDwDHILwz79cB
+	Q==
 Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jnkk9neqk-1
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jnkdh5gyb-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Wed, 23 Dec 2026 19:52:59 +0000 (GMT)
+	Wed, 23 Dec 2026 19:53:01 +0000 (GMT)
 Received: from pps.filterd (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
-	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJO7ak150284;
-	Wed, 23 Dec 2026 19:52:59 GMT
+	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJO6Oc150158;
+	Wed, 23 Dec 2026 19:53:00 GMT
 Received: from ca-dev112.us.oracle.com (ca-dev112.us.oracle.com [10.129.136.47])
-	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id 4jrk7f32gv-6;
-	Wed, 23 Dec 2026 19:52:58 +0000 (GMT)
+	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id 4jrk7f32gv-7;
+	Wed, 23 Dec 2026 19:53:00 +0000 (GMT)
 From: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
 To: stable@vger.kernel.org, gregkh@linuxfoundation.org, sashal@kernel.org
 Cc: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Subject: [RFC stable-queue 05/16] scripts: ai-review: prepare stable queues at pinned revisions
-Date: Wed, 23 Dec 2026 11:52:32 -0800
-Message-ID: <20261223195246.860138-6-harshit.m.mogalapalli@oracle.com>
+Subject: [RFC stable-queue 06/16] scripts: ai-review: add OpenAI, Anthropic and Gemini API clients
+Date: Wed, 23 Dec 2026 11:52:33 -0800
+Message-ID: <20261223195246.860138-7-harshit.m.mogalapalli@oracle.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261223195246.860138-1-harshit.m.mogalapalli@oracle.com>
 References: <20261223195246.860138-1-harshit.m.mogalapalli@oracle.com>
@@ -86,591 +86,660 @@ X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=999
  spamscore=0 phishscore=0 suspectscore=0 lowpriorityscore=0 mlxscore=0
  malwarescore=0 bulkscore=0 adultscore=0 classifier=spam adjust=0 reason=mlx
  scancount=1 engine=8.22.0-2612040000 definitions=main-2612230077
-X-Authority-Analysis: v=2.4 cv=Vs+2kO2n c=1 sm=1 tr=0 ts=6b2c269c cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA3NyBTYWx0ZWRfX/z88qrKxLyJn
+ pBsNpszswfF3ckG7DyXJA4VFrnxxko+L2mAijHv6JE2oYJ3suAXVL5dTTE6xw7McoYj2YuhpTOx
+ 6YsMruv3I8zyG41Apl5Ycq7kIptKzSH0g25/Rde127WPEUw/aBBhEOrqVBA/WxZB+/zDDiiidnJ
+ nszFp54ORewdJK8Lmyz798T1ABAjICaGNa62Ow7iAJ9CAWj9UQPFosZ4vjIc4fc3CfGQwrDZcGD
+ eVRx5HmQtCM7eNnE4pxp4FNgIqfD5MrhuErFpmSAlokAr+YiOUgI1OCklsV8r+gmY3sP3LmTWbB
+ Md+Q8sotiXoCBXSCkMgbQ4dIrbXxWUAqWZx8HkiWZjBL/p0lv4bwC/Iv/lur0urpqmNOKab+438
+ LNPA1aS7dqmTIIAXYGsuUL1Rz3tJ1Jko4RF8Ekj2NcqiEvOooYdL1koy09MqxDsmQNB/CnbC209
+ KURVoAks4ZuzOcKYoMQ==
+X-Proofpoint-ORIG-GUID: 6wGLJ_ZblyvjkoA_2OUUcc45H0Lmfpok
+X-Proofpoint-GUID: 6wGLJ_ZblyvjkoA_2OUUcc45H0Lmfpok
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA3NyBTYWx0ZWRfX32qi9Gq8bDrZ
+ 93rtd18kGIhif/r+MP4fid4WPn2b8mLQJBOqKbanIKPDN5plSX2d/HWLxNCkmkuOXOWJmZQSylc
+ GK4K+4CatXYJ70AJvtlnvZuuhJP5342HjCBPA+A6UvF49a3KUYMQ
+X-Authority-Analysis: v=2.4 cv=Ao97T+9P c=1 sm=1 tr=0 ts=6b2c269d cx=c_pps
  a=XiAAW1AwiKB2Y8Wsi+sD2Q==:117 a=XiAAW1AwiKB2Y8Wsi+sD2Q==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
- a=o5oIOnhZENCTenyL_yNV:22 a=yPCof4ZbAAAA:8 a=c_AWCKhX_q1nZ4JeYyQA:9
- a=43nv3vSCUFUF1mNi:21
-X-Proofpoint-ORIG-GUID: Icmanol_c4wPZ7UlZQjuSjc9tIghblJP
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA3NyBTYWx0ZWRfX472L5wsfqGu/
- twbaPTGlFFDMKelYai9T57II6fPcKN3tlb/9CtGtErK2LPkPrzw9DP1jvKE+Yby3mOIhiXUukb/
- plRAERVWsx2lVmp8XOuXn+8BjxcnK3KOKStrTT9oA0C9aSY8CX3I
-X-Proofpoint-GUID: Icmanol_c4wPZ7UlZQjuSjc9tIghblJP
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA3NyBTYWx0ZWRfX86oySZcN+4K/
- iaUbh+y/FSXpxYTL53pwst/C45BTwxhSeVoLsL6DFP+dpwjZvf4Gs8Gn+HLpMmIyXkcfxYHqps4
- zj5HZanbcOPzyru05YqbjCCIgGnKLIMNzl+nfZtjqGWTuQhTGDBespGLjc8ssogWwV8tQfJVbTH
- DvpSPjtuwgZ/Pp2LMuhKOEaD8noATZITMsXwUwqGQ0IblljP0uNBREtxjvKoxTR8ecZ4Ih1e8yI
- HxabHSTq3B+2z+Iq9mOQEFX43TkURu3wzLGV8wO/Kr/88ax6PQ2aBlwNLXRoFP60nWvvGtP/QyW
- ZH1KAxh5mVLsdc+bkSKYbCuOdd2nBtIVwrVbPAwDgx6S4oNFMwNgl/BsUjYUuxtNbhrCxBenx4g
- fe00Zb2CYvu1yz0B8qosyEdqhliT6zT6B63dDQPuJ25Uk1WWu5dd6XAD8o/xVnKtDtkpNI8Sp5/
- z7TU0X0g4b9nv7hTfAQ==
+ a=BqU2WV_vvsyTyxaotp0D:22 a=yPCof4ZbAAAA:8 a=jVJboMNlogy0Wf5d040A:9
 
-Apply each queue in series order in a separate kernel worktree so
-reviewers can inspect both individual patches and the final tree.
-Record the exact revisions and stop if a patch fails to apply.
+Give the review loop a common interface for sending requests and
+returning Git results to the model. Preserve the tool call IDs and
+reasoning data each provider needs on subsequent requests.
 
-Use the stable series and patch ID to identify patches across queue
-rebuilds, which can change the generated commit IDs.
-
-Fetch missing upstream commits in one batch across all selected
-queues. If the fetch fails, warn and continue with local history.
+Retry transient failures with backoff. Treat HTTP 400 as a failure
+of the individual request so other patches can still be reviewed.
 
 Assisted-by: Codex:gpt-6.1-sol
 Signed-off-by: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
 ---
- scripts/ai-review/queue_review/queue.py | 256 ++++++++++++++++++++++
- scripts/ai-review/tests/test_queue.py   | 279 ++++++++++++++++++++++++
- 2 files changed, 535 insertions(+)
- create mode 100644 scripts/ai-review/queue_review/queue.py
- create mode 100644 scripts/ai-review/tests/test_queue.py
+ scripts/ai-review/queue_review/providers.py | 340 ++++++++++++++++++++
+ scripts/ai-review/tests/test_providers.py   | 268 +++++++++++++++
+ 2 files changed, 608 insertions(+)
+ create mode 100644 scripts/ai-review/queue_review/providers.py
+ create mode 100644 scripts/ai-review/tests/test_providers.py
 
-diff --git a/scripts/ai-review/queue_review/queue.py b/scripts/ai-review/queue_review/queue.py
+diff --git a/scripts/ai-review/queue_review/providers.py b/scripts/ai-review/queue_review/providers.py
 new file mode 100644
-index 000000000000..a48d515e7e49
+index 000000000000..a25b072d23f9
 --- /dev/null
-+++ b/scripts/ai-review/queue_review/queue.py
-@@ -0,0 +1,256 @@
++++ b/scripts/ai-review/queue_review/providers.py
+@@ -0,0 +1,340 @@
 +# SPDX-License-Identifier: GPL-2.0-only
 +# Copyright (c) 2026 Oracle and/or its affiliates.
++"""Small REST adapters; provider conversation blocks are replayed losslessly."""
++
 +from __future__ import annotations
 +
 +import json
++import os
++import random
 +import re
-+import sys
-+import tempfile
-+from email import policy
-+from email.parser import BytesParser
-+from pathlib import Path, PurePosixPath
++import threading
++from urllib.error import HTTPError, URLError
++from urllib.parse import quote
++from urllib.request import HTTPRedirectHandler, Request, build_opener
 +
-+from .common import ReviewError, atomic_json, digest, git, git_text
++from .common import ReviewCancelled, ReviewError
 +
 +
-+def snapshot(queue, refresh=False, require_clean=True):
-+    if require_clean and git_text(queue, "status", "--porcelain", "--untracked-files=normal"):
-+        raise ReviewError("queue checkout is dirty; commit or move local changes before running")
-+    if refresh:
-+        git(queue, "fetch", "origin", timeout=1800)
-+        target = git_text(queue, "rev-parse", "--verify", "@{upstream}")
-+        current = git_text(queue, "rev-parse", "HEAD")
-+        if git(queue, "merge-base", "--is-ancestor", current, target, check=False).returncode:
++class ProviderConfigurationError(ReviewError):
++    """The stage needs configuration changes before any further requests."""
++
++
++class AuthenticationError(ProviderConfigurationError):
++    pass
++
++
++class NoRedirect(HTTPRedirectHandler):
++    def redirect_request(self, req, fp, code, msg, headers, newurl):
++        return None  # Never forward an API key to a redirect destination.
++
++
++class HTTPTransport:
++    def __init__(self, settings, stop_event=None):
++        self.stop_event = stop_event or threading.Event()
++        self.settings = settings
++        self.opener = build_opener(NoRedirect())
++
++    def rejection(self, exc, payload, request_bytes):
++        """Keep bounded diagnostic metadata, never the arbitrary error message/body."""
++        details = [f"request_bytes={request_bytes}"]
++        for name in ("max_output_tokens", "max_tokens"):
++            if type(payload.get(name)) is int:
++                details.append(f"{name}={payload[name]}")
++
++        def safe_label(value):
++            # Error fields can also echo credentials. Check configured keys even
++            # when the transport is used outside Workflow's final redaction.
++            names = (
++                self.settings.get("api_key_env"),
++                "OPENAI_API_KEY",
++                "ANTHROPIC_API_KEY",
++                "GEMINI_API_KEY",
++            )
++            secrets = [os.environ[n] for n in names if n and os.environ.get(n)]
++            return (
++                isinstance(value, str)
++                and re.fullmatch(r"[A-Za-z][A-Za-z0-9_.\[\]-]{0,127}", value)
++                and not any(secret in value for secret in secrets)
++            )
++
++        headers = exc.headers or {}
++        request_id = headers.get("x-request-id") or headers.get("request-id")
++        if safe_label(request_id):
++            details.append(f"request_id={request_id}")
++        try:
++            raw = exc.read(65537)
++            error = json.loads(raw).get("error", {}) if len(raw) <= 65536 else {}
++            if not isinstance(error, dict):
++                error = {}
++        except (OSError, ValueError, TypeError, AttributeError):
++            error = {}
++        for field in ("type", "code", "param"):
++            if safe_label(error.get(field)):
++                details.append(f"{field}={error[field]}")
++
++        # Emit only fixed descriptions for recognizable messages. The server's
++        # free-form text can contain source excerpts or credentials.
++        message = error.get("message", "")
++        message = message.lower() if isinstance(message, str) else ""
++        if error.get("code") == "context_length_exceeded" or any(
++            phrase in message
++            for phrase in ("maximum context length", "context window", "too many tokens")
++        ):
++            details.append(
++                "reason=context limit exceeded; increasing max_total_tokens or max_request_bytes does not enlarge the model context"
++            )
++        elif "max_output_tokens" in message or "max_tokens" in message:
++            details.append("reason=output-token setting rejected; check the model's output limit")
++        elif "encrypted" in message:
++            details.append(
++                "reason=encrypted reasoning rejected; check provider replay compatibility"
++            )
++        elif any(
++            phrase in message for phrase in ("tool output", "tool call", "function_call", "call_id")
++        ):
++            details.append("reason=tool conversation rejected; check call and result pairing")
++        elif "unsupported" in message or "not supported" in message:
++            details.append("reason=unsupported request setting; check the rejected parameter")
++        return "; ".join(details)
++
++    def post(self, url, headers, payload):
++        body = json.dumps(payload).encode()
++        if len(body) > self.settings["max_request_bytes"]:
 +            raise ReviewError(
-+                "queue does not fast-forward to upstream; fetch preserved local commits"
++                "request context exceeds max_request_bytes; increase the limit and retry"
 +            )
-+        git(queue, "merge", "--ff-only", target)
-+    return git_text(queue, "rev-parse", "HEAD")
-+
-+
-+def inventory(queue, revision, series):
-+    prefix = f"queue-{series}"
-+    listing = git(queue, "show", f"{revision}:{prefix}/series", check=False)
-+    if listing.returncode:
-+        # A missing queue is retired only if the entire directory is absent.
-+        directory = git(queue, "cat-file", "-e", f"{revision}:{prefix}", check=False)
-+        if directory.returncode:
-+            return []
-+        raise ReviewError(f"{prefix} exists without a series file")
-+    names = []
-+    for line in listing.stdout.decode().splitlines():
-+        name = line.split("#", 1)[0].strip()
-+        if not name:
-+            continue
-+        parts = PurePosixPath(name)
-+        if len(parts.parts) != 1 or name in (".", "..") or any(c.isspace() for c in name):
-+            raise ReviewError(f"unsupported series entry: {name!r}")
-+        names.append(name)
-+    entries = {}
-+    tree = git(queue, "ls-tree", "-z", revision, "--", prefix + "/").stdout
-+    for entry in tree.split(b"\x00"):
-+        if entry:
-+            metadata, path = entry.split(b"\t", 1)
-+            entries[path.decode()] = metadata.decode().split()
-+    objects = []
-+    for name in names:
-+        entry = entries.get(f"{prefix}/{name}", [])
-+        if len(entry) != 3 or entry[0] not in ("100644", "100755") or entry[1] != "blob":
-+            raise ReviewError(f"{prefix}/{name}: missing or non-regular patch")
-+        objects.append(entry[2])
-+    # One object reader avoids thousands of Git process starts on large queues.
-+    content = (
-+        git(queue, "cat-file", "--batch", data=("\n".join(objects) + "\n").encode()).stdout
-+        if objects
-+        else b""
-+    )
-+    offset = 0
-+    records = []
-+    for name, oid in zip(names, objects, strict=True):
-+        end = content.index(b"\n", offset)
-+        header = content[offset:end].split()
-+        if len(header) != 3 or header[0].decode() != oid or header[1] != b"blob":
-+            raise ReviewError("invalid Git batch object response")
-+        size = int(header[2])
-+        patch = content[end + 1 : end + 1 + size]
-+        offset = end + size + 2
-+        if len(patch) != size:
-+            raise ReviewError("truncated Git batch object response")
-+        output = git_text(queue, "patch-id", "--stable", data=patch).split()
-+        patch_id = output[0] if output else "raw-" + digest(patch)
-+        message = BytesParser(policy=policy.default).parsebytes(patch)
-+        upstream = re.findall(
-+            rb"(?:[Uu]pstream commit\s+|\bcommit\s+)([0-9a-f]{40})(?:\s+upstream|\s|\])", patch
-+        )
-+        records.append(
-+            dict(
-+                series=series,
-+                position=len(records) + 1,
-+                name=name,
-+                patch_id=patch_id,
-+                raw_hash=digest(patch),
-+                subject=str(message.get("Subject", name)),
-+                upstream=list(dict.fromkeys(s.decode() for s in upstream)),
-+                patch=patch,
-+            )
-+        )
-+    return records
-+
-+
-+def kernel_repo(cfg):
-+    root = cfg["workspace"]
-+    repo = root / "kernel.git"
-+    root.mkdir(parents=True, exist_ok=True)
-+    if not repo.exists():
-+        git(
-+            root,
-+            "clone",
-+            "--bare",
-+            "--",
-+            cfg["kernel_url"],
-+            str(repo),
-+            timeout=7200,
-+        )
-+    if git_text(repo, "rev-parse", "--is-bare-repository") != "true":
-+        raise ReviewError("managed kernel repository must be bare")
-+    return repo
-+
-+
-+def fetch_evidence(repo, inventories, kernel_url):
-+    # A cherry-pick trailer may name a subsystem commit outside mainline.
-+    # Keep those IDs separate from the canonical upstream IDs in the manifest.
-+    candidates = set()
-+    for records in inventories.values():
-+        for row in records:
-+            candidates.update(row["upstream"])
-+            message = row["patch"].split(b"\n---\n", 1)[0]
-+            for oid in re.findall(rb"(?m)^\(cherry picked from commit ([0-9a-f]{40})\)", message):
-+                candidates.add(oid.decode())
-+    if not candidates:
-+        return
-+    objects = "".join(f"{oid}\n" for oid in sorted(candidates))
-+    lines = git_text(repo, "cat-file", "--batch-check", data=objects.encode()).splitlines()
-+    missing = [line.split()[0] for line in lines if line.endswith(" missing")]
-+    if missing:
-+        # Negotiate once against local history and retain the objects for retries.
-+        refs = "".join(f"{oid}:refs/ai-review/evidence/{oid}\n" for oid in missing)
-+        result = git(
-+            repo,
-+            "fetch",
-+            "--no-tags",
-+            "--no-write-fetch-head",
-+            "--stdin",
-+            kernel_url,
-+            data=refs.encode(),
-+            timeout=1800,
-+            check=False,
-+        )
-+        if result.returncode:
-+            print(
-+                f"warning: could not fetch all {len(missing)} missing evidence commits; "
-+                "reviews will use locally available evidence",
-+                file=sys.stderr,
-+            )
-+
-+
-+def prepare(queue, revision, series, records, cfg, repo):
-+    base_ref = cfg["base"].get(series)
-+    if base_ref:
-+        base = git_text(repo, "rev-parse", "--verify", "--end-of-options", f"{base_ref}^{{commit}}")
-+    else:
-+        ref = f"refs/ai-review/bases/linux-{series}.y"
-+        git(
-+            repo,
-+            "fetch",
-+            "--no-tags",
-+            cfg["kernel_url"],
-+            f"+refs/heads/linux-{series}.y:{ref}",
-+            timeout=1800,
-+        )
-+        base = git_text(repo, "rev-parse", ref)
-+    # Fetch canonical upstream once in the caller; this provides upstream parents/history.
-+    identity = digest([revision, series, base])
-+    pin = f"refs/ai-review/snapshots/{identity}"
-+    manifest = cfg["workspace"] / "snapshots" / (identity + ".json")
-+    if manifest.is_file():
-+        try:
-+            saved = json.loads(manifest.read_text())
-+            actual_tip = git_text(repo, "rev-parse", "--verify", pin)
-+            expected = [(row["name"], row["raw_hash"]) for row in records]
-+            recorded = [(row["name"], row["raw_hash"]) for row in saved["cases"]]
-+            if (
-+                saved["id"] == identity
-+                and saved["base"] == base
-+                and saved["tip"] == actual_tip
-+                and recorded == expected
-+            ):
-+                return saved
-+        except (OSError, ValueError, KeyError, ReviewError):
-+            pass  # Reconstruct incomplete or stale preparation artifacts.
-+    git(queue, "update-ref", f"refs/ai-review/queues/{revision}", revision)
-+    work_root = cfg["workspace"] / "worktrees"
-+    work_root.mkdir(exist_ok=True)
-+    with tempfile.TemporaryDirectory(dir=work_root) as tmp:
-+        tree = Path(tmp) / "kernel"
-+        # Legacy blobless clones need the files for this already-resolved base.
-+        git(
-+            repo,
-+            "worktree",
-+            "add",
-+            "--detach",
-+            str(tree),
-+            base,
-+            timeout=1800,
-+            allow_lazy_fetch=True,
-+        )
-+        cases = []
-+        try:
-+            for row in records:
-+                before = git_text(tree, "rev-parse", "HEAD")
-+                try:
-+                    git(
-+                        tree,
-+                        "am",
-+                        "--no-3way",
-+                        "--committer-date-is-author-date",
-+                        data=row["patch"],
-+                        timeout=300,
-+                    )
-+                except ReviewError as exc:
-+                    git(tree, "am", "--abort", check=False)
++        for attempt in range(self.settings["retries"] + 1):
++            if self.stop_event.is_set():
++                raise ReviewCancelled("review cancelled")
++            delay = min(30, 2**attempt + random.random())
++            try:
++                request = Request(
++                    url, body, {"Content-Type": "application/json", **headers}, method="POST"
++                )
++                with self.opener.open(request, timeout=self.settings["timeout"]) as response:
++                    raw = response.read(16 * 1024 * 1024 + 1)
++                    if len(raw) > 16 * 1024 * 1024:
++                        raise ReviewError("API response exceeds 16 MiB")
++                    return json.loads(raw)
++            except HTTPError as exc:
++                # Bodies can echo prompts/credentials; do not put them in logs.
++                if exc.code in (401, 403):
++                    raise AuthenticationError(
++                        f"API authentication failed (HTTP {exc.code})"
++                    ) from None
++                if exc.code == 400:
++                    details = self.rejection(exc, payload, len(body))
++                    raise ReviewError(f"API rejected this request (HTTP 400); {details}") from None
++                if exc.code in (404, 422):
++                    details = self.rejection(exc, payload, len(body))
++                    raise ProviderConfigurationError(
++                        f"API configuration rejected (HTTP {exc.code}); {details}; check model and settings"
++                    ) from None
++                if exc.code not in (408, 429, 500, 502, 503, 504, 529):
 +                    raise ReviewError(
-+                        f"{series} patch {row['position']} {row['name']}: {exc}"
-+                    ) from exc
-+                after = git_text(tree, "rev-parse", "HEAD")
-+                case = {k: v for k, v in row.items() if k != "patch"}
-+                case.update(
-+                    parent=before,
-+                    commit=after,
-+                    parent_tree=git_text(tree, "rev-parse", before + "^{tree}"),
-+                    result_tree=git_text(tree, "rev-parse", after + "^{tree}"),
-+                )
-+                cases.append(case)
-+            tip = git_text(tree, "rev-parse", "HEAD")
-+            final_tree = git_text(tree, "rev-parse", "HEAD^{tree}")
-+            git(repo, "update-ref", pin, tip)
-+            for case in cases:
-+                case.update(
-+                    snapshot=identity,
-+                    queue_revision=revision,
-+                    base=base,
-+                    tip=tip,
-+                    final_tree=final_tree,
-+                )
-+            result = dict(
-+                id=identity,
-+                series=series,
-+                queue_revision=revision,
-+                base=base,
-+                tip=tip,
-+                final_tree=final_tree,
-+                cases=cases,
++                        f"API rejected request (HTTP {exc.code}); check model and provider settings"
++                    ) from None
++                retry_after = (exc.headers or {}).get("Retry-After", "")
++                if retry_after.isdigit():
++                    delay = min(60, max(delay, int(retry_after)))
++                if attempt == self.settings["retries"]:
++                    raise ReviewError(f"API retries exhausted (HTTP {exc.code})") from None
++            except (URLError, TimeoutError, OSError):
++                if attempt == self.settings["retries"]:
++                    raise ReviewError("API connection retries exhausted") from None
++            except (ValueError, UnicodeError):
++                raise ReviewError("API returned malformed JSON") from None
++            if self.stop_event.wait(delay):
++                raise ReviewCancelled("review cancelled during API backoff")
++        raise ReviewError("API request failed")
++
++
++class Provider:
++    def __init__(self, settings, system, prompt, tool, transport=None, stop_event=None):
++        self.cfg, self.system, self.tool = settings, system, tool
++        self.kind = settings["provider"]
++        self.key = os.environ.get(settings["api_key_env"], "")
++        if not self.key and transport is None:
++            raise AuthenticationError(
++                f"missing API key environment variable {settings['api_key_env']}"
 +            )
-+            atomic_json(manifest, result)
-+            return result
-+        finally:
-+            git(repo, "worktree", "remove", "--force", str(tree), check=False, timeout=300)
-diff --git a/scripts/ai-review/tests/test_queue.py b/scripts/ai-review/tests/test_queue.py
++        self.http = transport or HTTPTransport(settings, stop_event)
++        if self.kind == "gemini":
++            self.messages = [{"role": "user", "parts": [{"text": prompt}]}]
++        else:
++            self.messages = [{"role": "user", "content": prompt}]
++
++    def step(self):
++        try:
++            return self._step()
++        except (KeyError, TypeError, ValueError, AttributeError, IndexError) as exc:
++            raise ReviewError(f"{self.kind} returned an invalid response structure") from exc
++
++    def _step(self):
++        cfg, tool = self.cfg, self.tool
++        base = cfg["base_url"].rstrip("/")
++        if self.kind == "openai":
++            payload = dict(
++                model=cfg["model"],
++                instructions=self.system,
++                input=self.messages,
++                tools=[{"type": "function", **tool, "strict": False}],
++                max_output_tokens=cfg["max_output_tokens"],
++                store=False,
++                include=["reasoning.encrypted_content"],
++            )
++            if cfg.get("reasoning_effort"):
++                payload["reasoning"] = {"effort": cfg["reasoning_effort"]}
++            response = self.http.post(
++                base + "/responses", {"Authorization": "Bearer " + self.key}, payload
++            )
++            if response.get("status") != "completed":
++                raise ReviewError("OpenAI response is incomplete or failed")
++            blocks = response.get("output", [])
++            self.messages.extend(blocks)
++            calls = [
++                {"id": b["call_id"], "name": b["name"], "arguments": b["arguments"]}
++                for b in blocks
++                if b.get("type") == "function_call"
++            ]
++            text = "".join(
++                p.get("text", "")
++                for b in blocks
++                if b.get("type") == "message"
++                for p in b.get("content", [])
++                if p.get("type") == "output_text"
++            )
++            usage = response.get("usage", {})
++            tokens = usage.get(
++                "total_tokens", usage.get("input_tokens", 0) + usage.get("output_tokens", 0)
++            )
++        elif self.kind == "anthropic":
++            payload = dict(
++                model=cfg["model"],
++                system=self.system,
++                messages=self.messages,
++                tools=[
++                    {
++                        "name": tool["name"],
++                        "description": tool["description"],
++                        "input_schema": tool["parameters"],
++                    }
++                ],
++                max_tokens=cfg["max_output_tokens"],
++            )
++            if cfg.get("thinking_budget"):
++                payload["thinking"] = {"type": "enabled", "budget_tokens": cfg["thinking_budget"]}
++            response = self.http.post(
++                base + "/messages",
++                {"x-api-key": self.key, "anthropic-version": "2023-06-01"},
++                payload,
++            )
++            if response.get("stop_reason") not in ("end_turn", "tool_use"):
++                raise ReviewError("Anthropic response did not complete normally")
++            blocks = response.get("content", [])
++            self.messages.append({"role": "assistant", "content": blocks})
++            calls = [
++                {"id": b["id"], "name": b["name"], "arguments": b["input"]}
++                for b in blocks
++                if b.get("type") == "tool_use"
++            ]
++            text = "".join(b["text"] for b in blocks if b.get("type") == "text")
++            usage = response.get("usage", {})
++            tokens = sum(
++                usage.get(k, 0)
++                for k in (
++                    "input_tokens",
++                    "output_tokens",
++                    "cache_creation_input_tokens",
++                    "cache_read_input_tokens",
++                )
++            )
++        elif self.kind == "gemini":
++            payload = {
++                "systemInstruction": {"parts": [{"text": self.system}]},
++                "contents": self.messages,
++                "tools": [
++                    {
++                        "functionDeclarations": [
++                            {
++                                "name": tool["name"],
++                                "description": tool["description"],
++                                "parametersJsonSchema": tool["parameters"],
++                            }
++                        ]
++                    }
++                ],
++                "generationConfig": {"maxOutputTokens": cfg["max_output_tokens"]},
++            }
++            if cfg.get("reasoning_effort"):
++                payload["generationConfig"]["thinkingConfig"] = {
++                    "thinkingLevel": cfg["reasoning_effort"].upper()
++                }
++            response = self.http.post(
++                base + "/models/" + quote(cfg["model"], safe="") + ":generateContent",
++                {"x-goog-api-key": self.key},
++                payload,
++            )
++            candidates = response.get("candidates", [])
++            if not candidates or candidates[0].get("finishReason") != "STOP":
++                raise ReviewError("Gemini response is blocked, incomplete, or empty")
++            content = candidates[0]["content"]
++            self.messages.append(content)  # Includes thoughtSignature fields.
++            parts = content.get("parts", [])
++            calls = [
++                {
++                    "id": str(i),
++                    "name": p["functionCall"]["name"],
++                    "arguments": p["functionCall"].get("args", {}),
++                    "response_id": p["functionCall"].get("id"),
++                }
++                for i, p in enumerate(parts)
++                if "functionCall" in p
++            ]
++            text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
++            usage = response.get("usageMetadata", {})
++            tokens = usage.get("totalTokenCount", 0)
++        else:
++            raise ReviewError("unsupported provider")
++        if type(tokens) is not int or tokens < 0:
++            raise ReviewError("provider returned invalid token usage")
++        return dict(text=text, calls=calls, usage=usage, tokens=tokens)
++
++    def results(self, results):
++        if self.kind == "openai":
++            self.messages.extend(
++                {"type": "function_call_output", "call_id": call["id"], "output": json.dumps(value)}
++                for call, value in results
++            )
++        elif self.kind == "anthropic":
++            self.messages.append(
++                {
++                    "role": "user",
++                    "content": [
++                        {
++                            "type": "tool_result",
++                            "tool_use_id": call["id"],
++                            "content": json.dumps(value),
++                            "is_error": "error" in value,
++                        }
++                        for call, value in results
++                    ],
++                }
++            )
++        else:
++            self.messages.append(
++                {
++                    "role": "user",
++                    "parts": [
++                        {
++                            "functionResponse": {
++                                "name": call["name"],
++                                "response": value,
++                                **({"id": call["response_id"]} if call.get("response_id") else {}),
++                            }
++                        }
++                        for call, value in results
++                    ],
++                }
++            )
+diff --git a/scripts/ai-review/tests/test_providers.py b/scripts/ai-review/tests/test_providers.py
 new file mode 100644
-index 000000000000..62221c2d6a5c
+index 000000000000..151c45d4a43f
 --- /dev/null
-+++ b/scripts/ai-review/tests/test_queue.py
-@@ -0,0 +1,279 @@
++++ b/scripts/ai-review/tests/test_providers.py
+@@ -0,0 +1,268 @@
 +# SPDX-License-Identifier: GPL-2.0-only
 +# Copyright (c) 2026 Oracle and/or its affiliates.
++import copy
++import json
 +import os
-+import tempfile
 +import unittest
-+from pathlib import Path
++from io import BytesIO
 +from unittest.mock import patch
++from urllib.error import HTTPError
 +
-+from queue_review.common import ReviewError, git, git_text
-+from queue_review.git_tools import GitTools
-+from queue_review.queue import fetch_evidence, inventory, kernel_repo, prepare, snapshot
-+from queue_review.state import State
++from queue_review.common import ReviewError
++from queue_review.git_tools import TOOL
++from queue_review.providers import AuthenticationError, HTTPTransport, NoRedirect, Provider
 +
 +
-+class QueueTests(unittest.TestCase):
-+    def setUp(self):
-+        self.tmp = tempfile.TemporaryDirectory()
-+        self.addCleanup(self.tmp.cleanup)
-+        self.root = Path(self.tmp.name)
-+        self.source = self.root / "source"
-+        self.queue = self.root / "queue"
-+        for repo in (self.source, self.queue):
-+            repo.mkdir()
-+            git(repo, "init", "-b", "master")
-+        (self.source / "sample.c").write_text("\nint value = 0;\n")
-+        git(self.source, "add", ".")
-+        git(self.source, "commit", "-m", "base")
-+        self.base = git_text(self.source, "rev-parse", "HEAD")
-+        (self.source / "sample.c").write_text("\nint value = 1;\n")
-+        git(self.source, "commit", "-am", "fix value")
-+        self.patch = git(self.source, "format-patch", "-1", "--stdout").stdout
-+        directory = self.queue / "queue-6.12"
-+        directory.mkdir()
-+        (directory / "series").write_text("fix.patch\n")
-+        (directory / "fix.patch").write_bytes(self.patch)
-+        git(self.queue, "add", ".")
-+        git(self.queue, "commit", "-m", "queue")
-+        self.rev = snapshot(self.queue)
-+        self.workspace = self.root / "state"
-+        self.workspace.mkdir()
-+        self.repo = self.workspace / "kernel.git"
-+        git(self.root, "clone", "--bare", str(self.source), str(self.repo))
-+        self.cfg = {"workspace": self.workspace, "base": {"6.12": self.base}}
++def settings(provider="openai"):
++    return dict(
++        provider=provider,
++        model="test-model",
++        api_key_env="TEST_API_KEY",
++        base_url="https://example.invalid/v1",
++        max_output_tokens=1000,
++        max_request_bytes=100000,
++        retries=1,
++        timeout=1,
++    )
 +
-+    def prepared(self):
-+        return prepare(
-+            self.queue,
-+            self.rev,
-+            "6.12",
-+            inventory(self.queue, self.rev, "6.12"),
-+            self.cfg,
-+            self.repo,
++
++class FakeHTTP:
++    def __init__(self, responses):
++        self.responses = iter(responses)
++        self.requests = []
++
++    def post(self, url, headers, payload):
++        self.requests.append((url, headers, copy.deepcopy(payload)))
++        return next(self.responses)
++
++
++class ProviderTests(unittest.TestCase):
++    def test_openai_replays_reasoning_and_tool_ids(self):
++        blocks = [
++            {"type": "reasoning", "id": "r1", "encrypted_content": "opaque"},
++            {"type": "function_call", "call_id": "call1", "name": "inspect_git", "arguments": "{}"},
++        ]
++        http = FakeHTTP(
++            [
++                {"status": "completed", "output": blocks, "usage": {"total_tokens": 17}},
++                {
++                    "status": "completed",
++                    "output": [
++                        {"type": "message", "content": [{"type": "output_text", "text": "done"}]}
++                    ],
++                },
++            ]
 +        )
++        provider = Provider(settings(), "system", "prompt", TOOL, http)
++        first = provider.step()
++        provider.results([(first["calls"][0], {"output": "evidence"})])
++        self.assertEqual(provider.step()["text"], "done")
++        sent = http.requests[1][2]["input"]
++        self.assertEqual(sent[1:3], blocks)
++        self.assertEqual(sent[3]["call_id"], "call1")
++        self.assertFalse(http.requests[0][2]["store"])
 +
-+    def test_legacy_partial_clone_keeps_worker_reads_local(self):
-+        git(self.source, "config", "uploadpack.allowFilter", "true")
-+        git(self.source, "config", "uploadpack.allowAnySHA1InWant", "true")
-+        repo = self.root / "partial.git"
-+        git(self.root, "clone", "--bare", "--filter=blob:none", self.source.as_uri(), str(repo))
-+        git(self.source, "commit", "--allow-empty", "-m", "subsystem change")
-+        missing = git_text(self.source, "rev-parse", "HEAD")
-+        packs = repo / "objects/pack"
-+        before = set(packs.iterdir())
-+        tools = GitTools(repo)
-+        with self.assertRaises(ReviewError):
-+            tools.revision(missing)
-+        with self.assertRaises(ReviewError):
-+            tools.call("inspect_git", dict(operation="file", revision=self.base, path="sample.c"))
-+        self.assertEqual(set(packs.iterdir()), before)
-+        # Preparation can still check out the base in a legacy partial clone.
-+        records = inventory(self.queue, self.rev, "6.12")
-+        item = prepare(self.queue, self.rev, "6.12", records, self.cfg, repo)
-+        self.assertEqual(tools.revision(item["tip"]), item["tip"])
-+
-+    def test_prepare_fetches_extra_history_once_for_all_series(self):
-+        cfg = {"workspace": self.root / "fresh", "kernel_url": self.source.as_uri()}
-+        git(self.source, "config", "uploadpack.allowFilter", "true")
-+        repo = kernel_repo(cfg)
-+        self.assertEqual(git_text(repo, "show", self.base + ":sample.c"), "int value = 0;")
-+        git(self.source, "checkout", "-b", "subsystem")
-+        (self.source / "sample.c").write_text("int value = 2;\n")
-+        git(self.source, "commit", "-am", "subsystem fix")
-+        extra = git_text(self.source, "rev-parse", "HEAD")
-+        git(self.source, "checkout", "master")
-+        git(self.source, "commit", "--allow-empty", "-m", "upstream")
-+        upstream = git_text(self.source, "rev-parse", "HEAD")
-+        row = {"upstream": [upstream], "patch": f"(cherry picked from commit {extra})\n".encode()}
-+        inventories = {"6.1": [row], "6.12": [row]}
-+        fetch_evidence(repo, inventories, cfg["kernel_url"])
-+        for oid in (extra, upstream):
-+            self.assertEqual(git_text(repo, "rev-parse", "refs/ai-review/evidence/" + oid), oid)
-+        self.assertEqual(git_text(repo, "show", extra + ":sample.c"), "int value = 2;")
-+        with patch("queue_review.queue.git") as fetch:
-+            fetch_evidence(repo, inventories, cfg["kernel_url"])
-+            fetch.assert_not_called()
-+
-+    def test_timeout_stops_git_helpers(self):
-+        helper = self.root / "git"
-+        helper.write_text(
-+            '#!/bin/sh\ncd "$(dirname "$0")" || exit 1\n'
-+            "(trap 'touch stopped; exit 0' TERM; touch ready; sleep 10) &\n"
-+            "wait\n"
++    def test_anthropic_preserves_thinking_and_groups_results(self):
++        blocks = [
++            {"type": "thinking", "thinking": "reasoning", "signature": "signed"},
++            {"type": "tool_use", "id": "tool1", "name": "inspect_git", "input": {}},
++        ]
++        http = FakeHTTP(
++            [
++                {"stop_reason": "tool_use", "content": blocks},
++                {"stop_reason": "end_turn", "content": [{"type": "text", "text": "done"}]},
++            ]
 +        )
-+        helper.chmod(0o755)
-+        with (
-+            patch.dict(os.environ, {"PATH": str(self.root) + os.pathsep + os.environ["PATH"]}),
-+            self.assertRaisesRegex(ReviewError, "timed out"),
-+        ):
-+            git(self.repo, "fetch", timeout=0.5)
-+        self.assertTrue((self.root / "ready").exists())
-+        self.assertTrue((self.root / "stopped").exists())
++        provider = Provider(settings("anthropic"), "system", "prompt", TOOL, http)
++        first = provider.step()
++        provider.results([(first["calls"][0], {"output": "evidence"})])
++        provider.step()
++        sent = http.requests[1][2]["messages"]
++        self.assertEqual(sent[1]["content"], blocks)
++        self.assertEqual(sent[2]["content"][0]["tool_use_id"], "tool1")
 +
-+    def test_apply_and_pin(self):
-+        result = self.prepared()
-+        self.assertEqual(len(result["cases"]), 1)
-+        self.assertEqual(git_text(self.repo, "show", result["tip"] + ":sample.c"), "int value = 1;")
++    def test_gemini_preserves_thought_signature(self):
++        content = {
++            "role": "model",
++            "parts": [
++                {
++                    "functionCall": {"name": "inspect_git", "args": {}},
++                    "thoughtSignature": "opaque-signature",
++                }
++            ],
++        }
++        http = FakeHTTP(
++            [
++                {"candidates": [{"finishReason": "STOP", "content": content}]},
++                {
++                    "candidates": [
++                        {
++                            "finishReason": "STOP",
++                            "content": {"role": "model", "parts": [{"text": "done"}]},
++                        }
++                    ]
++                },
++            ]
++        )
++        provider = Provider(settings("gemini"), "system", "prompt", TOOL, http)
++        first = provider.step()
++        provider.results([(first["calls"][0], {"output": "evidence"})])
++        provider.step()
++        self.assertEqual(http.requests[1][2]["contents"][1], content)
 +        self.assertEqual(
-+            result["tip"],
-+            git_text(self.repo, "rev-parse", "refs/ai-review/snapshots/" + result["id"]),
-+        )
-+        self.assertEqual(snapshot(self.queue), self.rev)
-+        self.assertFalse(any((self.workspace / "worktrees").iterdir()))
-+
-+    def test_rebase_changes_commit_not_patch_id(self):
-+        before = inventory(self.queue, self.rev, "6.12")[0]
-+        data = self.patch.replace(b"Subject: [PATCH] fix value", b"Subject: [PATCH v2] fix value")
-+        (self.queue / "queue-6.12/fix.patch").write_bytes(data)
-+        git(self.queue, "commit", "-am", "refresh mail headers")
-+        after = inventory(self.queue, snapshot(self.queue), "6.12")[0]
-+        self.assertEqual(before["patch_id"], after["patch_id"])
-+        self.assertNotEqual(before["raw_hash"], after["raw_hash"])
-+
-+    def test_changed_patch_gets_new_identity(self):
-+        before = inventory(self.queue, self.rev, "6.12")[0]
-+        (self.queue / "queue-6.12/fix.patch").write_bytes(
-+            self.patch.replace(b"+int value = 1;", b"+int value = 2;")
-+        )
-+        git(self.queue, "commit", "-am", "change fix")
-+        after = inventory(self.queue, snapshot(self.queue), "6.12")[0]
-+        self.assertNotEqual(before["patch_id"], after["patch_id"])
-+
-+    def test_conflict_does_not_replace_inventory(self):
-+        state = State(self.workspace)
-+        state.activate(self.prepared())
-+        (self.queue / "queue-6.12/fix.patch").write_bytes(
-+            self.patch.replace(b"-int value = 0;", b"-int value = 999;")
-+        )
-+        git(self.queue, "commit", "-am", "bad patch")
-+        rev = snapshot(self.queue)
-+        with self.assertRaises(ReviewError):
-+            prepare(
-+                self.queue, rev, "6.12", inventory(self.queue, rev, "6.12"), self.cfg, self.repo
-+            )
-+        self.assertEqual(state.counts()["active"], 1)
-+        self.assertFalse(any((self.workspace / "worktrees").iterdir()))
-+
-+    def test_retire_and_reappear_keeps_history(self):
-+        state = State(self.workspace)
-+        prepared = self.prepared()
-+        state.activate(prepared)
-+        state.activate({"id": "empty", "series": "6.12", "queue_revision": "new", "cases": []})
-+        self.assertEqual(state.counts()["active"], 0)
-+        self.assertEqual(state.counts()["archived_occurrences"], 1)
-+        state.activate(prepared)
-+        self.assertEqual(state.counts()["active"], 1)
-+
-+    def test_missing_patch_and_missing_series(self):
-+        (self.queue / "queue-6.12/series").write_text("absent.patch\n")
-+        git(self.queue, "commit", "-am", "missing patch")
-+        with self.assertRaises(ReviewError):
-+            inventory(self.queue, snapshot(self.queue), "6.12")
-+        self.assertEqual(inventory(self.queue, self.rev, "9.99"), [])
-+        (self.queue / "queue-6.12/series").unlink()
-+        git(self.queue, "commit", "-am", "missing series")
-+        with self.assertRaises(ReviewError):
-+            inventory(self.queue, snapshot(self.queue), "6.12")
-+
-+    def test_dirty_checkout_rejected(self):
-+        (self.queue / "untracked").touch()
-+        with self.assertRaises(ReviewError):
-+            snapshot(self.queue)
-+
-+    def test_file_lines_and_parent_are_available(self):
-+        tool = GitTools(self.repo)
-+        file = tool.call(
-+            "inspect_git", {"operation": "file", "revision": self.base, "path": "sample.c"}
-+        )
-+        self.assertEqual(file["output"], "1: \n2: int value = 0;")
-+        commit = tool.call(
++            http.requests[1][2]["contents"][2]["parts"][0]["functionResponse"]["name"],
 +            "inspect_git",
-+            {"operation": "commit", "revision": git_text(self.source, "rev-parse", "HEAD")},
 +        )
-+        self.assertIn("parents " + self.base, commit["output"])
-+        with self.assertRaises(ReviewError):
-+            tool.call(
-+                "inspect_git", {"operation": "file", "revision": "--help", "path": "/etc/passwd"}
-+            )
-+        with self.assertRaises(ReviewError):
-+            tool.call(
-+                "inspect_git", {"operation": "file", "revision": self.base, "path": "../secret"}
-+            )
++        self.assertNotIn("key=", http.requests[0][0])
++        declaration = http.requests[0][2]["tools"][0]["functionDeclarations"][0]
++        self.assertEqual(declaration["parametersJsonSchema"], TOOL["parameters"])
++        self.assertNotIn("parameters", declaration)
 +
-+    def test_order_is_respected(self):
-+        (self.source / "sample.c").write_text("\nint value = 2;\n")
-+        git(self.source, "commit", "-am", "second fix")
-+        second = git(self.source, "format-patch", "-1", "--stdout").stdout
-+        git(self.repo, "fetch", str(self.source), "master")
-+        (self.queue / "queue-6.12/second.patch").write_bytes(second)
-+        (self.queue / "queue-6.12/series").write_text("fix.patch\nsecond.patch\n")
-+        git(self.queue, "add", ".")
-+        git(self.queue, "commit", "-m", "two patches")
-+        self.rev = snapshot(self.queue)
-+        result = self.prepared()
-+        self.assertEqual(result["cases"][1]["parent"], result["cases"][0]["commit"])
-+        self.assertIn("value = 2", git_text(self.repo, "show", result["tip"] + ":sample.c"))
++    def test_incomplete_responses_never_become_verdicts(self):
++        for name, response in [
++            ("openai", {"status": "incomplete"}),
++            ("anthropic", {"stop_reason": "max_tokens"}),
++            ("gemini", {"candidates": [{"finishReason": "MAX_TOKENS"}]}),
++        ]:
++            with self.subTest(provider=name), self.assertRaises(ReviewError):
++                Provider(settings(name), "s", "p", TOOL, FakeHTTP([response])).step()
 +
-+    def test_search_pages_preserve_all_matches_and_support_regex(self):
-+        (self.source / "large.c").write_text(
-+            "".join(f"int marker_{i} = {i};\n" for i in range(2000))
++    def test_auth_errors_not_retried_or_echoed(self):
++        transport = HTTPTransport(settings())
++        error = HTTPError("https://example.invalid", 401, "no", {}, BytesIO(b"secret echoed"))
++        with patch.object(transport.opener, "open", side_effect=error) as request:
++            with self.assertRaisesRegex(AuthenticationError, "401") as caught:
++                transport.post("https://example.invalid", {}, {})
++            self.assertEqual(request.call_count, 1)
++            self.assertNotIn("secret", str(caught.exception))
++
++    def test_rate_limits_retry_bounded(self):
++        for status in (429, 529):
++            transport = HTTPTransport(settings("anthropic"))
++            error = HTTPError("https://example.invalid", status, "", {}, BytesIO())
++            with (
++                self.subTest(status=status),
++                patch.object(transport.opener, "open", side_effect=error) as request,
++                patch.object(transport.stop_event, "wait", return_value=False),
++            ):
++                with self.assertRaisesRegex(ReviewError, f"retries exhausted .*{status}"):
++                    transport.post("https://example.invalid", {}, {})
++                self.assertEqual(request.call_count, 2)
++
++    def test_rejection_preserves_metadata_without_echoing_body_or_retrying(self):
++        cfg = settings()
++        transport = HTTPTransport(cfg)
++        payload = {"max_output_tokens": 16384, "input": "private source"}
++        body = json.dumps(
++            {
++                "error": {
++                    "type": "invalid_request_error",
++                    "code": "unsupported_value",
++                    "param": "max_output_tokens",
++                    "message": "max_output_tokens is unsupported: private source dummy-key",
++                }
++            }
++        ).encode()
++        error = HTTPError(
++            "https://example.invalid",
++            400,
++            "bad request",
++            {"x-request-id": "req_123"},
++            BytesIO(body),
 +        )
-+        git(self.source, "add", "large.c")
-+        git(self.source, "commit", "-m", "large searchable source")
-+        rev = git_text(self.source, "rev-parse", "HEAD")
-+        tool = GitTools(self.source)
-+        args = dict(operation="search", revision=rev, query="marker_[0-9]+", regex=True)
-+        output, offset = "", 0
-+        while True:
-+            page = tool.call("inspect_git", {**args, "offset": offset})
-+            output += page["output"]
-+            if page["next_offset"] is None:
-+                break
-+            self.assertGreater(page["next_offset"], offset)
-+            offset = page["next_offset"]
-+        self.assertEqual(len(output.splitlines()), 2000)
-+        self.assertIn("marker_1999", output)
-+        literal = tool.call("inspect_git", {**args, "regex": False})
-+        self.assertEqual(literal["output"], "")
-+        history = tool.call(
-+            "inspect_git", dict(operation="history", revision=rev, query="marker_1999")
++        with (
++            patch.dict(os.environ, {"TEST_API_KEY": "dummy-key"}),
++            patch.object(transport.opener, "open", side_effect=error) as request,
++        ):
++            with self.assertRaisesRegex(ReviewError, "HTTP 400") as caught:
++                transport.post("https://example.invalid", {}, payload)
++        text = str(caught.exception)
++        for value in (
++            "type=invalid_request_error",
++            "code=unsupported_value",
++            "param=max_output_tokens",
++            "request_id=req_123",
++            "max_output_tokens=16384",
++            "request_bytes=",
++            "reason=output-token setting rejected",
++        ):
++            self.assertIn(value, text)
++        self.assertNotIn("private source", text)
++        self.assertNotIn("dummy-key", text)
++        self.assertEqual(request.call_count, 1)
++
++    def test_rejection_omits_credentials_and_malformed_metadata(self):
++        transport = HTTPTransport(settings())
++        for body in (
++            b"private source dummy-key",
++            b"[]",
++            b'{"error": "private source"}',
++            b'{"error": {"type": "dummy-key", "code": "a\\nb", "param": ["secret"]}}',
++            b"x" * 65537,
++        ):
++            with self.subTest(body_size=len(body)):
++                stream = BytesIO(body)
++                error = HTTPError(
++                    "https://example.invalid",
++                    400,
++                    "bad request",
++                    {"x-request-id": "dummy-key"},
++                    stream,
++                )
++                with (
++                    patch.dict(os.environ, {"TEST_API_KEY": "dummy-key"}),
++                    patch.object(transport.opener, "open", side_effect=error),
++                ):
++                    with self.assertRaises(ReviewError) as caught:
++                        transport.post("https://example.invalid", {}, {})
++                self.assertEqual(
++                    str(caught.exception), "API rejected this request (HTTP 400); request_bytes=2"
++                )
++                self.assertLessEqual(stream.tell(), 65537)
++
++    def test_rejection_reasons_use_fixed_descriptions(self):
++        for message, reason in (
++            ("maximum context length exceeded", "context limit exceeded"),
++            ("encrypted content invalid", "encrypted reasoning rejected"),
++            ("No tool output found for function_call", "tool conversation rejected"),
++            ("reasoning effort is not supported", "unsupported request setting"),
++        ):
++            with self.subTest(message=message):
++                transport = HTTPTransport(settings())
++                error = HTTPError(
++                    "https://example.invalid",
++                    400,
++                    "bad request",
++                    {},
++                    BytesIO(
++                        json.dumps({"error": {"message": message + " private source"}}).encode()
++                    ),
++                )
++                with patch.object(transport.opener, "open", side_effect=error):
++                    with self.assertRaisesRegex(ReviewError, reason) as caught:
++                        transport.post("https://example.invalid", {}, {})
++                self.assertNotIn("private source", str(caught.exception))
++
++    def test_request_budget_and_redirect(self):
++        cfg = settings()
++        cfg["max_request_bytes"] = 2
++        with self.assertRaisesRegex(ReviewError, "context exceeds"):
++            HTTPTransport(cfg).post("https://example.invalid", {}, {"large": "value"})
++        self.assertIsNone(
++            NoRedirect().redirect_request(None, None, 302, "", {}, "https://other.invalid")
 +        )
-+        self.assertIn(rev, history["output"])
-+        with self.assertRaises(ReviewError):
-+            tool.call("inspect_git", {**args, "offset": -1})
 +
-+    def test_unchanged_preparation_reuses_snapshot(self):
-+        first = self.prepared()
-+        # A second preparation must not create another worktree.
-+        with patch("queue_review.queue.tempfile.TemporaryDirectory") as directory:
-+            second = self.prepared()
-+            directory.assert_not_called()
-+        self.assertEqual(first, second)
++    def test_malformed_response_and_cancelled_transport(self):
++        import threading
 +
-+    def test_empty_patch_uses_exact_content_identity(self):
-+        path = self.queue / "queue-6.12/fix.patch"
-+        path.write_text("Subject: empty message\n\nNo diff\n")
-+        git(self.queue, "commit", "-am", "empty patch")
-+        first = inventory(self.queue, snapshot(self.queue), "6.12")[0]
-+        self.assertTrue(first["patch_id"].startswith("raw-"))
-+        path.write_text("Subject: different empty message\n\nNo diff\n")
-+        git(self.queue, "commit", "-am", "different empty patch")
-+        second = inventory(self.queue, snapshot(self.queue), "6.12")[0]
-+        self.assertNotEqual(first["patch_id"], second["patch_id"])
++        from queue_review.common import ReviewCancelled
 +
-+    def test_refresh_never_discards_divergent_local_commits(self):
-+        remote = self.root / "remote"
-+        git(self.root, "clone", str(self.queue), str(remote))
-+        git(self.queue, "remote", "add", "origin", str(remote))
-+        git(self.queue, "fetch", "origin")
-+        git(self.queue, "branch", "--set-upstream-to=origin/master")
-+        (self.queue / "local").write_text("local work")
-+        git(self.queue, "add", ".")
-+        git(self.queue, "commit", "-m", "local feature")
-+        local = snapshot(self.queue)
-+        (remote / "remote").write_text("queue updated")
-+        git(remote, "add", ".")
-+        git(remote, "commit", "-m", "upstream update")
-+        with self.assertRaisesRegex(ReviewError, "does not fast-forward"):
-+            snapshot(self.queue, refresh=True)
-+        self.assertEqual(snapshot(self.queue), local)
++        with self.assertRaisesRegex(ReviewError, "invalid response structure"):
++            Provider(settings(), "s", "p", TOOL, FakeHTTP([[]])).step()
++        stop = threading.Event()
++        stop.set()
++        transport = HTTPTransport(settings(), stop)
++        with patch.object(transport.opener, "open") as request:
++            with self.assertRaises(ReviewCancelled):
++                transport.post("https://example.invalid", {}, {})
++            request.assert_not_called()
 -- 
 2.55.0
 
