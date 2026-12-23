@@ -1,79 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798017476;
-	b=Kk6RP9vSnKqS7Yia1wMaJwT4wLwpWb326BMt3A1TzTF8yzemhzUid846DlEOyfTLE7JF
-	 0wSxy/NKDF3SvmJBJd8YSMmP0Qmx2eC2V8l9iAxjkOGQGfOeYMnAlxlEeYucjz47CWJsZ
-	 esLJeLleqfi1HoQONcOT3pnEqbsa+wK0jywnDW4/70O3QuqxF2QSLr5oy7YdwSI69XCTL
-	 O+03jCaZMwtiBgI2Q0fdV2IWWggZtQ3HTVBp7rIrLMophXB1rs5DgFVrxGlCU3BVYIZyj
-	 m4d2xvbF9V/hDKR+EGD/3gCCOBTiBWh6JAvlqRbG8oF/FzXkFe9CGXrfn6izd6Gr4+g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798017476;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kC4JC6P5J07l88p9z1i7hF1nRbJz5AQVOwd/BwU5u/4=;
-	b=NU2S4qSS+2jy5DxYRTBB3WQJFdWbttFk6cWVuMgbU5GNHVkkq/CEJOG94XTz2aimmyab
-	 yH8RYBGL/16x43cwHrlmazF1CUEV64It6F2JlNL9gN5NjfunoCNOM/VwBIk/A8k9IcHxS
-	 VKg5Ihju4oE1zUIe26ICzY6/sfodX22+3OPqqQ5Pjk1xy1BL3goNyZixRmqrn2DKe45JC
-	 RYMozifMvCgn1EmHBJGwfswAQ9O8UCiFmPIDIQwfwluwefVfchKWKBT4j8IDpCl7yMP0T
-	 MdqfcG9xvWBZOc3o+abbBw1t9WF7LAITg9O1FRmgzWCtecFDB3mOcaRFrwn9jujAHew==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UEsM1/a8";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8452606A31A;
-	Wed, 23 Dec 2026 09:17:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798018698;
+	b=vqWOl+coTYEqef4oHCQHDCgybNDypVqdPfq+fRmLWpdYlmvJfsy/mZdyS6En2uNf7hgi
+	 4urKWSS4sOzfIOtPN6Iknk93HMjL91EMHTLnOFYJc5fkHK928qBXnqgtm5LNT/S18PEMD
+	 bsHdscbwCLPgrcT5WtE2/G/lEpWmHfySq87u/ywCdM4qeWAFeWYTkP9qWzPQju9COeH5U
+	 nnE8tXgDSUvmV35/iTmfkCGZ7SB/uHT0znxzYtQ/9A4s7JiaKH7bz8WarGk8iLtPZItes
+	 S50FfTCcHJYP4etnSX4FlCF/ayPdkA6TAqca1NfLd/S5m9gmcmktAnPk8QWmMsP7r0w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798018698;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8wPrTEAciGz9qaQkfRGLnMG9sOFf4QVfQAk40DPlLbI=;
+	b=enphUriO9U/Wa5Km4Rgw8lSuDeWIV+HwwCz+XwAc5bglBW9gKl+lJsr/kVvh2YoGBxy/
+	 Tm9K0Mo2BhaQN29xcAVBzbKmIGreYsjmwqgEUZzAt4r4opHVUF6DJ8Ov/JZafloBy7p6R
+	 vQ4QMPa1QkXbOCtT7UY7zoBX8Xmq8LREDYOgOtOz6R62AWqqJSdlfnFSFSFpqVc/7Vd4j
+	 siPHQFFkd7Tv0mGDD7nU0GVpFb901T0jUTXAOl6Uii7qbu7NoSXrQTCwS7O8YgRDnKeoa
+	 ceyIQOCq+Fx43G9SDzovg/gH+Lpcz9WN/MQEYuMpWf1z2X3nfD+fVQpUo2Ou+yakIAA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="qGxmBTL/";
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 191AA606A33D;
+	Wed, 23 Dec 2026 09:38:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 191AA606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEsM1/a8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798017476;
-	b=XwL9w1obCTubEaLfxKGGZyK6+PZtntVLDR+oJlaKPatRBjO9NiszSWKG9jw92XLVYikT
-	 KScjFTkmXKJ7PD6vm/HiV7aSv8qOdXXsAEL1F/QDVo7qm2XoQyfBx0jRuNkm0jWgZoVfv
-	 R9Lql86flDKm+dPIDGwTVmrVne00+8qubKTaJZwLyBKtwzpj9vVzZ37SSIpZZQtWdQRjO
-	 9qO2s/gqLKAWJ0Zt2+fpFhrJhdiYOuCj4Zk1zdeouBEW22vfKVr5JdvNalNseSWRxyh/g
-	 KranKWjosD8A303uIP/bB4D1sY9TFSJ38++irRAj2pp6PIrfNHsjaQP1HMBAe+oiA2Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798017476;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kC4JC6P5J07l88p9z1i7hF1nRbJz5AQVOwd/BwU5u/4=;
-	b=xG2HawtsK6NC1F6tY9xvem6Zv1xaC5MVAIRTWugXnFQTxnwtkP+SIDMgb12AFA5uBPxw
-	 QJ8deF3v/zQvoUrpX57oz+u/tJI3CjPLuNYFxR0wBJ+A+zY/LOIey+UINpg1OEawFD7Hl
-	 r2EMHFfBzJ4umlrA6xRiv+hgHvarN7a7eMylviKAu3YVsbp8444AUe5PHATp9+PL6vl3f
-	 XHPFG3DFlhmot1oAQSW8fuM41w4KGryMNoJ5DV511iY1OBCKDzbULt0DHYCV7Hi44iiFW
-	 XpklZoPWbw9Y1RgnGaH9G6qkXB+xJPFadbGhZqo47mvLk0FEPHmBbrfZNsEgQ/I+iWA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F3B211F000D9;
-	Wed, 23 Dec 2026 09:17:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798017476;
-	bh=kC4JC6P5J07l88p9z1i7hF1nRbJz5AQVOwd/BwU5u/4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=UEsM1/a809InAWp7zyIEhAE9sJxmzfK5uwO1qEg3txWYeRn897LLMmGsyIuqtlsEg
-	 0vOfUZ1j/deJzMwXovSzqXv/7seNTDUzrGdcjkkwkKiB+hjEO2EobyhNbC2Ld9Emfh
-	 gj2WTadt+bU21fb42gvQUn2+61XQ7+s5IMQLfiiy912ZavksDWf1rWYOEEP4eSGmyH
-	 F6gheUXFWTeTHr5Mb8xPRc2+jfvrxiQu9DiYaIICwTFzf6D3z5S4FftmP0v7yHbIl8
-	 ++wJLf29cnAuF+cGcCPNVrBrLFfzH3xgHfmyt5B1SweCWHlUugRVyPKytlf70V4X61
-	 0U6u++YfVxK9A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8376F56EEA;
-	Wed, 23 Dec 2026 09:17:55 +0000 (UTC)
-From: Alexandre Rapaille via B4 Relay <devnull+alexandre.rapaille.org@kernel.org>
-Date: Wed, 23 Dec 2026 10:17:56 +0100
-Subject: [PATCH] media: iris: don't restart Gen1 decoding when the sequence
- is unchanged
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=qGxmBTL/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=qGxmBTL/1S19QG3Doag1Abl1UUO/2PNNMxqQ0yJa1lVIdK4wO5/oasxR+utDcbeTntDOS30iOlzmW
+	 XnT7/vJC/KTfo7kWVFkoZYQYH8LiGt/a9gSwCzrxNfcvJIkgdd2EBtE+/FEe5KgqC10CGHvlskfxQf
+	 PNjsTr6KcNjS3Jk0=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b2b9670902-f12d7;
+	Wed, 23 Dec 2026 17:37:54 +0800 (CST)
+X-RM-TRANSID:2ee46b2b9670902-f12d7
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from  (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b2b9665cbf-802ef;
+	Wed, 23 Dec 2026 17:37:54 +0800 (CST)
+X-RM-TRANSID:2eea6b2b9665cbf-802ef
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Kees Cook <kees@kernel.org>,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v5 3/3] virtio_net: keep the XDP program across suspend
+Date: Wed, 23 Dec 2026 01:37:44 -0800
+Message-ID: <20261223093744.5708-4-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261223093744.5708-1-yanhaishuang@cmss.chinamobile.com>
+References: <20261223093744.5708-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,141 +86,213 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-iris-gen1-seq-unchanged-v1-1-3daa31ff751e@rapaille.org>
-X-B4-Tracking: v=1; b=H4sIAMORK2sC/yWNwQ6CMBBEf4Xs2U3sIpj4K8ZDW1ZcD4t0qTEh/
- LstHN9k5s0KxknY4NaskPgrJpMWcKcG4svryChDYaAz9Y6oRUliOLI6NJ4x69Ea0HO8dhQvXds
- TlPUn8VN+u/n+ONhyeHNcqq42gjfGkHxR1CjrNOOelR8H2/YH2KFg6ZwAAAA=
-X-Change-ID: 20261223-iris-gen1-seq-unchanged-aec752c45362
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Hans Verkuil <hverkuil@kernel.org>, 
- Stefan Schmidt <stefan.schmidt@linaro.org>
-Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, linux-media@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, stable@vger.kernel.org, 
- Alexandre Rapaille <alexandre@rapaille.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798017476; l=4754;
- i=alexandre@rapaille.org; s=20261217; h=from:subject:message-id;
- bh=VwfSXW8xqB6j3VZnRYq36EjK/MCr2tjh6An/72oFZOM=;
- b=sG0ofT1plm9/ty5kbtaqgo8C28YrKCHVlJmxNePahzs725pypuXulvGMwmD3kVdSgs5GXHVki
- YuAlB0zYY/lB0ZNy0djD5OeuyfKQWMXW0EzqeKlcZoXhJWqsHSLrVme
-X-Developer-Key: i=alexandre@rapaille.org; a=ed25519;
- pk=SaLC/j5p+yNXMkrUy/JE8hQ/gRhbC7dbu+v3DWxafn8=
-X-Endpoint-Received: by B4 Relay for alexandre@rapaille.org/20261217 with
- auth_id=1906
-X-Original-From: Alexandre Rapaille <alexandre@rapaille.org>
-Reply-To: alexandre@rapaille.org
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Alexandre Rapaille <alexandre@rapaille.org>
+virtnet_freeze() drops the XDP program with the receive queues and
+virtnet_restore() never reinstalls it, so after resume packets bypass the
+program (e.g. an XDP_DROP filter stops dropping). Detaching it then leaves
+vi->xdp_enabled set, and "ethtool -K eth0 rx-gro-hw off" fails -EBUSY.
 
-When the firmware reports a new sequence, the driver always restarts
-capture, even when nothing has changed. On Agatti with Gen1 firmware,
-for VP9 at some sizes, this makes the firmware report it again on the
-next frame. A 1280x720 video decodes 3 frames, then the firmware
-crashes.
+Keep a reference at freeze and install it on all queues before the device
+is opened at restore, clearing the guest offloads the reset turned back
+on. While the device is detached (suspended, or after a failed restore)
+the queues are gone: ndo_xdp_xmit() returns -ENXIO, a detach only drops
+the kept program, and an attach is refused. If restore fails, release the
+program before the queues are freed.
 
-Compare the new size, colors, etc. with the current setup. If nothing
-changed and the buffers are sufficient, just tell the firmware to
-continue, as Qualcomm's downstream driver does.
+Found by code review, reproduced in QEMU: with the fix XDP_DROP still
+drops and XDP_PASS sees every packet after resume, and rx-gro-hw can be
+turned off after detaching.
 
-Fixes: 84e17adae3e3 ("media: iris: add support for dynamic resolution change")
-Fixes: e53f8feb2e40 ("media: iris: implement support for the Agatti platform")
-Cc: stable@vger.kernel.org # 7.4
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Alexandre Rapaille <alexandre@rapaille.org>
+Fixes: f600b6905015 ("virtio_net: Add XDP support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 ---
-Tested on the Arduino UNO Q with VP9, H.264 and HEVC, comparing every
-frame with a software decode. I have no other Gen1 platform to test on.
+ drivers/net/virtio_net.c | 100 ++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 94 insertions(+), 6 deletions(-)
 
-Based on next-20261221. Also tested on top of Dmitry's decoder fixes v2,
-which needs a small context fixup. That series stops the crash, but
-1280x720 VP9 still restarts on every frame without this patch:
-https://lore.kernel.org/r/20261218-iris-gen1-fixes-v2-0-5eaaf1d8b652@oss.qualcomm.com
-
-Neil's patch does something similar for Gen2, after a seek only:
-https://lore.kernel.org/r/20261125-topic-iris-decoder-drc-fixes-v1-9-58b9f6b3fe86@linaro.org
----
- .../platform/qcom/iris/iris_hfi_gen1_response.c    | 45 ++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
-
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-index ffa98139f0eb..91c676df01ce 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-@@ -172,9 +172,38 @@ static void iris_hfi_gen1_read_changed_params(struct iris_inst *inst,
- 	}
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 3885eb95dc66..5a0a4ce3eb6b 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -401,6 +401,9 @@ struct virtnet_info {
+ 	/* xdp_queue_pairs may be 0, when xdp is already loaded. So add this. */
+ 	bool xdp_enabled;
+ 
++	/* XDP program kept across freeze/restore */
++	struct bpf_prog *frozen_xdp_prog;
++
+ 	/* I like... big packets and I cannot lie! */
+ 	bool big_packets;
+ 
+@@ -1688,6 +1691,16 @@ static int virtnet_xdp_xmit(struct net_device *dev,
+ 	return ret;
  }
  
-+static bool iris_hfi_gen1_seq_unchanged(struct iris_inst *inst,
-+					const struct v4l2_pix_format_mplane *old_ip,
-+					const struct v4l2_pix_format_mplane *old_op,
-+					const struct iris_hfi_rect_desc *old_crop,
-+					u32 old_fw_min_count)
++static int virtnet_ndo_xdp_xmit(struct net_device *dev, int n,
++				struct xdp_frame **frames, u32 flags)
 +{
-+	const struct v4l2_pix_format_mplane *ip = &inst->fmt_src->fmt.pix_mp;
-+	const struct v4l2_pix_format_mplane *op = &inst->fmt_dst->fmt.pix_mp;
-+	struct vb2_queue *dst_q = v4l2_m2m_get_dst_vq(inst->m2m_ctx);
++	/* The queues are freed while the device is suspended */
++	if (unlikely(!netif_device_present(dev)))
++		return -ENXIO;
 +
-+	return ip->width == old_ip->width && ip->height == old_ip->height &&
-+		op->width == old_op->width && op->height == old_op->height &&
-+		op->plane_fmt[0].bytesperline == old_op->plane_fmt[0].bytesperline &&
-+		op->plane_fmt[0].sizeimage == old_op->plane_fmt[0].sizeimage &&
-+		op->colorspace == old_op->colorspace &&
-+		op->xfer_func == old_op->xfer_func &&
-+		op->ycbcr_enc == old_op->ycbcr_enc &&
-+		op->quantization == old_op->quantization &&
-+		inst->crop.left == old_crop->left && inst->crop.top == old_crop->top &&
-+		inst->crop.width == old_crop->width && inst->crop.height == old_crop->height &&
-+		inst->fw_min_count == old_fw_min_count &&
-+		vb2_get_num_buffers(dst_q) >= inst->buffers[BUF_OUTPUT].min_count;
++	return virtnet_xdp_xmit(dev, n, frames, flags);
 +}
 +
- static void iris_hfi_gen1_event_seq_changed(struct iris_inst *inst,
- 					    struct hfi_msg_event_notify_pkt *pkt)
+ static void put_xdp_frags(struct receive_queue *rq, struct xdp_buff *xdp)
  {
-+	struct v4l2_pix_format_mplane old_ip = inst->fmt_src->fmt.pix_mp;
-+	struct v4l2_pix_format_mplane old_op = inst->fmt_dst->fmt.pix_mp;
-+	struct iris_hfi_rect_desc old_crop = inst->crop;
-+	u32 old_fw_min_count = inst->fw_min_count;
-+	enum iris_inst_sub_state old_sub_state = inst->sub_state;
- 	struct hfi_session_flush_pkt flush_pkt;
- 	u32 num_properties_changed;
- 	int ret;
-@@ -200,6 +229,22 @@ static void iris_hfi_gen1_event_seq_changed(struct iris_inst *inst,
+ 	struct skb_shared_info *shinfo;
+@@ -5812,6 +5825,36 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
+ }
  
- 	iris_hfi_gen1_read_changed_params(inst, pkt);
- 
-+	/* On Agatti, restarting capture here makes the next VP9 frame raise this event again */
-+	if (pkt->event_data1 == HFI_EVENT_DATA_SEQUENCE_CHANGED_SUFFICIENT_BUF_RESOURCES &&
-+	    inst->state == IRIS_INST_STREAMING &&
-+	    iris_hfi_gen1_seq_unchanged(inst, &old_ip, &old_op, &old_crop,
-+					old_fw_min_count)) {
-+		ret = inst->hfi_session_ops->session_resume_drc(inst,
-+								V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
-+		if (ret) {
-+			iris_vb2_queue_error(inst);
-+			iris_inst_change_state(inst, IRIS_INST_ERROR);
-+			return;
-+		}
-+		iris_inst_change_sub_state(inst, inst->sub_state & ~old_sub_state, 0);
+ static int init_vqs(struct virtnet_info *vi);
++static int virtnet_set_guest_offloads(struct virtnet_info *vi, u64 offloads);
++static void _free_receive_bufs(struct virtnet_info *vi);
++
++static void virtnet_put_frozen_xdp(struct virtnet_info *vi)
++{
++	if (vi->frozen_xdp_prog) {
++		bpf_prog_put(vi->frozen_xdp_prog);
++		vi->frozen_xdp_prog = NULL;
++	}
++}
++
++static void virtnet_restore_xdp(struct virtnet_info *vi)
++{
++	struct bpf_prog *prog = vi->frozen_xdp_prog;
++	int i;
++
++	if (!prog)
 +		return;
++
++	vi->frozen_xdp_prog = NULL;
++	bpf_prog_add(prog, vi->max_queue_pairs - 1);
++	for (i = 0; i < vi->max_queue_pairs; i++)
++		rcu_assign_pointer(vi->rq[i].xdp_prog, prog);
++
++	/* The reset turned all guest offloads back on, whatever
++	 * vi->guest_offloads says, so clear them unconditionally.
++	 */
++	if (vi->guest_offloads_capable && virtnet_set_guest_offloads(vi, 0))
++		netdev_warn(vi->dev, "Failed to disable guest offloads for XDP\n");
++}
+ 
+ static void virtnet_restore_vlans(struct virtnet_info *vi)
+ {
+@@ -5847,7 +5890,7 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 
+ 	err = init_vqs(vi);
+ 	if (err)
+-		return err;
++		goto err_put_xdp;
+ 
+ 	err = virtnet_create_page_pools(vi);
+ 	if (err)
+@@ -5859,16 +5902,25 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 
+ 	virtnet_send_mac_address(vi, vi->dev->dev_addr);
+ 	virtnet_restore_vlans(vi);
++	virtnet_restore_xdp(vi);
+ 
+-	if (netif_running(vi->dev))
++	if (netif_running(vi->dev)) {
+ 		err = virtnet_open(vi->dev);
+-	rtnl_unlock();
+-	if (err)
+-		goto err_destroy_pools;
++		if (err) {
++			/* Drop the XDP program before the queues are freed */
++			_free_receive_bufs(vi);
++			rtnl_unlock();
++			goto err_destroy_pools;
++		}
++	}
+ 
++	/* Attach under RTNL, so virtnet_xdp_set() never sees the device
++	 * absent while the queues are back in use.
++	 */
+ 	netif_tx_lock_bh(vi->dev);
+ 	netif_device_attach(vi->dev);
+ 	netif_tx_unlock_bh(vi->dev);
++	rtnl_unlock();
+ 
+ 	enable_rx_mode_work(vi);
+ 	return 0;
+@@ -5883,6 +5935,10 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ err_del_vqs:
+ 	virtio_reset_device(vdev);
+ 	virtnet_del_vqs(vi);
++err_put_xdp:
++	rtnl_lock();
++	virtnet_put_frozen_xdp(vi);
++	rtnl_unlock();
+ 	return err;
+ }
+ 
+@@ -6126,6 +6182,25 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+ 	u16 xdp_qp = 0, curr_qp;
+ 	int i, err;
+ 
++	/* Suspended, or the restore failed: the queues are gone, only
++	 * forget the program.
++	 */
++	if (!netif_device_present(dev)) {
++		if (prog) {
++			NL_SET_ERR_MSG_MOD(extack, "Device is suspended");
++			return -EBUSY;
++		}
++		/* Let a running ndo_xdp_xmit() finish with the old counts */
++		synchronize_net();
++		virtnet_put_frozen_xdp(vi);
++		vi->curr_queue_pairs -= vi->xdp_queue_pairs;
++		vi->xdp_queue_pairs = 0;
++		netif_set_real_num_rx_queues(dev, vi->curr_queue_pairs);
++		xdp_features_clear_redirect_target(dev);
++		vi->xdp_enabled = false;
++		return 0;
 +	}
 +
- 	if (inst->state != IRIS_INST_ERROR && !(inst->sub_state & IRIS_INST_SUB_FIRST_IPSC)) {
+ 	if (!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS)
+ 	    && (virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_TSO4) ||
+ 	        virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_TSO6) ||
+@@ -6364,7 +6439,7 @@ static const struct net_device_ops virtnet_netdev = {
+ 	.ndo_vlan_rx_add_vid = virtnet_vlan_rx_add_vid,
+ 	.ndo_vlan_rx_kill_vid = virtnet_vlan_rx_kill_vid,
+ 	.ndo_bpf		= virtnet_xdp,
+-	.ndo_xdp_xmit		= virtnet_xdp_xmit,
++	.ndo_xdp_xmit		= virtnet_ndo_xdp_xmit,
+ 	.ndo_xsk_wakeup         = virtnet_xsk_wakeup,
+ 	.ndo_features_check	= virtnet_features_check,
+ 	.ndo_get_phys_port_name	= virtnet_get_phys_port_name,
+@@ -7301,6 +7376,7 @@ static void virtnet_remove(struct virtio_device *vdev)
+ 	net_failover_destroy(vi->failover);
  
- 		flush_pkt.shdr.hdr.size = sizeof(struct hfi_session_flush_pkt);
+ 	remove_vq_common(vi);
++	virtnet_put_frozen_xdp(vi);
+ 
+ 	free_netdev(vi->dev);
+ }
+@@ -7311,6 +7387,18 @@ static __maybe_unused int virtnet_freeze(struct virtio_device *vdev)
+ 
+ 	virtnet_cpu_notif_remove(vi);
+ 	virtnet_freeze_down(vdev);
++
++	/* remove_vq_common() drops the XDP program, keep it for restore,
++	 * unless it was detached after the device was detached above.
++	 */
++	rtnl_lock();
++	if (vi->xdp_enabled) {
++		vi->frozen_xdp_prog = rtnl_dereference(vi->rq[0].xdp_prog);
++		if (vi->frozen_xdp_prog)
++			bpf_prog_inc(vi->frozen_xdp_prog);
++	}
++	rtnl_unlock();
++
+ 	remove_vq_common(vi);
+ 
+ 	return 0;
+-- 
+2.43.0
 
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261223-iris-gen1-seq-unchanged-aec752c45362
-
-Best regards,
---  
-Alexandre Rapaille <alexandre@rapaille.org>
 
 
