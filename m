@@ -1,68 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.189
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798014097;
-	b=UHY2ZRxBTeg7lNyXc7sIgJn7WmlTX8zw8lt/13NSOdbHDhoZdIxPuPX8l4h/+17iiOM1
-	 BjdruDTkjYi2i65NHDknXuWUR+SDOuO2rx2Se2IPz18abHCMXo4l7NrjOvOekFGbGKXAV
-	 b5brqGISybe0PSJpzAElOSUG6m1x6w8GTuT0RVCv7yayxA0PBqK9KsPUNZEVWxueyCkbs
-	 hZUROTMznJomUhnEEPveYertLs89t2zE63Yk9jvQeh3irbvajcziQ5+b82gaRPcAzaSqB
-	 /zK5CSM5mpgRPrl1hCQ2YPfY6/udqHHHM+kfSYlUbrAHuHSAYNtP3cDY3E93dxF2Igg==
+	t=1798014254;
+	b=2/o2cJoRIZens4Qf7LKuamkS9bsPm3Rb5gVL4pU3FA2Obj93OxWsLIwEXUFKKfX4RZMJ
+	 7lN3jLC4lhVbBJVYVTH3xBYDra+aNYeWYUUjFdsm6gq1FedmbPtKAPswlBO4/bdDjJ+qZ
+	 sp2ai/OQrnxk5zn2Mi1P7YAHY4OFcekljp2TBUU5br4fG6KHqBKFo0Tvg1UrnNh8oFr0A
+	 xpjjTSlVGRofT8zQkZT+GR4RR0j9d1U+RB5nNl8lo28lhZfnKe5AMj1GBPoHMYF5f/dFL
+	 Zn7NGxLwEvH04/utM0HH90J+3UlAaxAsaQgx/imbRT7Mr9hx3OXy3eT0wiEI9Znw18Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014097;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wFT3O5SZtKauO+WPMz0idpbMD6Zb6wm2bkGMy7MdAKc=;
-	b=hEmosEDnbbIanrJE0W/aTi3WTu3tYpCoXj7TJ4KuTg/WFaL7vtlYCh7krdWvQQFBh8R6
-	 WzxFWMojioI0v5egRVO+LTMpCLjjPdWBwJIbkPmsbJDyOu8kW4hJfshXx89+vzwOxlwQQ
-	 rvVX0H3rHxSKXxx0EI0PD0OhK45AydJvRGnivRuQcvfjdx+bJ99+jMoNwAthbNrMc6HHO
-	 1L0YpJduxI9S/QpEU0L6gCeKqM9CXZNAcy+d07+rAyPWXwmA7upMYKSQ5pwy19+Fz1LH2
-	 SlH5AmJiiFWKJ9VKfrwRJuAaWeOS6hlfSJEupdnReVRJtvZobDGJzisxG3OkSro2GfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014254;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=OGvLgH0nyejKfO39fXnUe/AIo0jRysdYJX6WwXFUaZ8=;
+	b=HpVGLtX++kkoVbbSzWPOzcA0CkVvACfqtkYtvvjeAyVymU4SG9T78TcFKgjCHMSoVnpY
+	 ApfTaDTF4e+mt8qXVAHKQYqTrBOAolwL7n6Nif9hod3c09UUCVGLXCxO+gFEsKLVqDEgY
+	 ECp+Ln0r4f5eu5sxeNbW0jqFUaAMjhcW0hOVZtJU1wUnM0cEBW86H108k+giaZsYjJLsG
+	 nXte65AchvInSl0L7XyKboM5JU3Hs6w7yltlgkUiScG7JB4aCVB+DLZ0JPG5JcN/wVN/5
+	 fP3KBiOU8GFGymKpDcDD8h5Xlgp/1v+umK8fCD/0XZbEKRuQkYlXIdg3TzhBTGGTCpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rv52Q4sX;
-	arc=none smtp.remote-ip=91.218.175.189
-Received: from mta0.migadu.com (out-189.mta0.migadu.com [91.218.175.189])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GbohAG+q;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B58606A336
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 08:21:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0B58606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C63B606A31A;
+	Wed, 23 Dec 2026 08:24:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C63B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rv52Q4sX
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=R45nAKN2kl9GZGCkcmSk5oO5zmVkm1XRnPsb5STtEH4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798014094; v=1; x=1798618894;
- b=rv52Q4sXmagJZamuknhevMI2qkvdlkCH5fp52OziNIcCentmTV3+rmWgvg2fBlIo9gWBNQb9
- 2i4yAjAFj2W+C0an1OGvGACzy3EDiTEy2qtWoYDwF1fgeDtoAo9UKKO6aWnQuKKi4KRw1fjPxNm
- E2ajR40jsDW2G4AKo/e5FdQg=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4a57ed75d2a715e6;
-	Wed, 23 Dec 2026 08:21:34 +0000
-X-Mizu-Trace-ID: 4a57ed75d2a715e6
-X-Migadu-Flow: FLOW_OUT
-From: Tao Cui <cui.tao@linux.dev>
-To: zhaotianrui@loongson.cn,
-	maobibo@loongson.cn,
-	chenhuacai@kernel.org
-Cc: kvm@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	kernel@xen0n.name,
-	cui.tao@linux.dev,
-	Tao Cui <cuitao@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] LoongArch: KVM: Reject ONE_REG access to GSTAT and GINTC
-Date: Wed, 23 Dec 2026 16:21:26 +0800
-Message-ID: <20261223082126.1083046-1-cui.tao@linux.dev>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GbohAG+q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=OG
+	vLgH0nyejKfO39fXnUe/AIo0jRysdYJX6WwXFUaZ8=; b=GbohAG+qaduroGp//O
+	GmIoB2l9SQCVF8+u5U//dDYV50RuOTkSLpNNqM3fBZkQozeBRohwF1JSUwjzDidb
+	03fJ722LKLoazJmIZO5nvgaeNDskUqiyHueLHG3+8xjHAsvApNBdFkmZFTs3+XfL
+	49mMNMJDzeKLG75I8UDvNrpDU=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgD3f40AhStr+GJDMA--.27297S2;
+	Wed, 23 Dec 2026 16:23:29 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Casey Schaufler <casey@schaufler-ca.com>
+Cc: Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E . Hallyn" <serge@hallyn.com>,
+	linux-security-module@vger.kernel.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH] smack: avoid leaking fs_context submount label strings
+Date: Wed, 23 Dec 2026 16:23:28 +0800
+Message-ID: <20261223082328.18-1-shxzhaosr@163.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222131947.1014513-1-cui.tao@linux.dev>
-References: <20261222131947.1014513-1-cui.tao@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,82 +64,82 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgD3f40AhStr+GJDMA--.27297S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGr4fAFWftw45tw18JF17Awb_yoW5GrWDpF
+	sxKFn3KFWFqF1qvFZ7CF1ayFW3Cana9Fy5GryDurWfJF13t3s7Ww4YqF10qFyxWr92vr4Y
+	vr4UWrn5ZF1qkrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zi0eHkUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7QEHRWsrhQFh0AAA3b
 
-From: Tao Cui <cuitao@kylinos.cn>
+smack_fs_context_submount() uses kstrdup() to copy the default, floor,
+hat and transmute Smack labels into a struct smack_mnt_opts.  The
+generic cleanup calls smack_free_mnt_opts(), which only frees the
+container, so each submount leaks those strings; error paths during
+submount setup also leak earlier copies.  smack_fs_context_dup() copies
+the pointers without taking ownership.
 
-KVM reuses the guest CSR slots for GSTAT and GINTC to save and
-restore Root.GSTAT and Root.GINTC during vCPU context switches.
+Labels stored in struct smack_known are global and never freed, and
+normal mount-option parsing already borrows the smk_known pointers.
+Store those pointers directly in the submount options instead of copying
+them.  This removes the allocations, avoids the error-path partial
+cleanup, and keeps smack_free_mnt_opts() and smack_fs_context_dup() as
+simple pointer handling.
 
-Neither CSR is registered in kvm_init_gcsr_flag(), so their flags
-default to zero.  Since _kvm_getcsr() and _kvm_setcsr() only reject
-CSRs marked with INVALID_GCSR, userspace can read and overwrite
-both slots through KVM_GET_ONE_REG and KVM_SET_ONE_REG.
-
-On the next vCPU load, KVM writes the userspace-supplied values to
-the corresponding Root CSRs.
-
-For GSTAT, this can leave the hardware GID inconsistent with the
-VPID assigned by KVM, since __kvm_check_vpid() only updates the
-GID when assigning a new VPID.  For GINTC, direct writes bypass
-the masking applied when setting ESTAT, which only updates the
-virtual interrupt pending bits in GINTC.
-
-Mark both slots with INVALID_GCSR to reject direct userspace
-access.  KVM's internal accesses to these slots do not consult the
-flag table, and guest CSR emulation only checks SW_GCSR.
-
-Fixes: 1f4c39b9892e ("LoongArch: KVM: Implement vcpu load and vcpu put operations")
-Fixes: aac656857e9f ("LoongArch: KVM: Move host CSR_GSTAT save and restore in context switch")
+Fixes: 2febd254adc4 ("smack: Implement filesystem context security hooks")
 Cc: stable@vger.kernel.org
-Signed-off-by: Tao Cui <cuitao@kylinos.cn>
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
 ---
+ security/smack/smack_lsm.c | 34 ++++++++++++----------------------
+ 1 file changed, 12 insertions(+), 22 deletions(-)
 
-Changes in v2:
-- Leave the existing comment above kvm_init_gcsr_flag() unchanged
-  to ease stable backports (Bibo Mao).
-
-Tested on a Loongson 3A6000 running next-20261221.
-
-Verified that KVM_GET_ONE_REG and KVM_SET_ONE_REG succeed for
-GSTAT and GINTC before the fix and fail with EINVAL afterwards.
-Access to GCFG and CRMD is unchanged.  A KVM guest also booted
-with identical serial output before and after the fix.
-
- arch/loongarch/kvm/main.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/arch/loongarch/kvm/main.c b/arch/loongarch/kvm/main.c
-index fb3dc8237499..ab3710a63939 100644
---- a/arch/loongarch/kvm/main.c
-+++ b/arch/loongarch/kvm/main.c
-@@ -39,6 +39,12 @@ static inline void set_gcsr_hw_flag(int csr)
- 		gcsr_flag[csr] |= HW_GCSR;
+diff --git a/security/smack/smack_lsm.c b/security/smack/smack_lsm.c
+index 3a4a335..5085c8e 100644
+--- a/security/smack/smack_lsm.c
++++ b/security/smack/smack_lsm.c
+@@ -639,31 +639,21 @@ static int smack_fs_context_submount(struct fs_context *fc,
+ 	sbsp = smack_superblock(reference);
+ 	isp = smack_inode(reference->s_root->d_inode);
+ 
+-	if (sbsp->smk_default) {
+-		ctx->fsdefault = kstrdup(sbsp->smk_default->smk_known, GFP_KERNEL);
+-		if (!ctx->fsdefault)
+-			return -ENOMEM;
+-	}
++	/*
++	 * Labels in struct smack_known live for the lifetime of the kernel;
++	 * store borrowed pointers, as normal mount-option parsing does.
++	 */
++	if (sbsp->smk_default)
++		ctx->fsdefault = sbsp->smk_default->smk_known;
+ 
+-	if (sbsp->smk_floor) {
+-		ctx->fsfloor = kstrdup(sbsp->smk_floor->smk_known, GFP_KERNEL);
+-		if (!ctx->fsfloor)
+-			return -ENOMEM;
+-	}
++	if (sbsp->smk_floor)
++		ctx->fsfloor = sbsp->smk_floor->smk_known;
+ 
+-	if (sbsp->smk_hat) {
+-		ctx->fshat = kstrdup(sbsp->smk_hat->smk_known, GFP_KERNEL);
+-		if (!ctx->fshat)
+-			return -ENOMEM;
+-	}
++	if (sbsp->smk_hat)
++		ctx->fshat = sbsp->smk_hat->smk_known;
+ 
+-	if (isp->smk_flags & SMK_INODE_TRANSMUTE) {
+-		if (sbsp->smk_root) {
+-			ctx->fstransmute = kstrdup(sbsp->smk_root->smk_known, GFP_KERNEL);
+-			if (!ctx->fstransmute)
+-				return -ENOMEM;
+-		}
+-	}
++	if ((isp->smk_flags & SMK_INODE_TRANSMUTE) && sbsp->smk_root)
++		ctx->fstransmute = sbsp->smk_root->smk_known;
+ 	return 0;
  }
  
-+static inline void set_gcsr_invalid_flag(int csr)
-+{
-+	if (csr < CSR_MAX_NUMS)
-+		gcsr_flag[csr] |= INVALID_GCSR;
-+}
-+
- /*
-  * The default value of gcsr_flag[CSR] is 0, and we use this
-  * function to set the flag to 1 (SW_GCSR) or 2 (HW_GCSR) if the
-@@ -48,6 +54,14 @@ static inline void set_gcsr_hw_flag(int csr)
-  */
- static void kvm_init_gcsr_flag(void)
- {
-+	/*
-+	 * KVM uses these slots to save and restore Root.GSTAT and
-+	 * Root.GINTC during vCPU context switches.  Keep them
-+	 * inaccessible through ONE_REG.
-+	 */
-+	set_gcsr_invalid_flag(LOONGARCH_CSR_GSTAT);
-+	set_gcsr_invalid_flag(LOONGARCH_CSR_GINTC);
-+
- 	set_gcsr_hw_flag(LOONGARCH_CSR_CRMD);
- 	set_gcsr_hw_flag(LOONGARCH_CSR_PRMD);
- 	set_gcsr_hw_flag(LOONGARCH_CSR_EUEN);
 -- 
 2.53.0
 
