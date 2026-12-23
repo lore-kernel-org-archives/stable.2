@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798036526;
-	b=lr01Anx5Xrda3sqwb2oI0quxIpTRPvrTcI5iME4I4A196G2aXhMMMFV4QsLhoxGmXQaT
-	 vrPyTYHqE3rdJEpmgIg9ZRZO4vlBp/Dv/i69ECpKsjljdlf6oyCAFpUx1hypwGB1v+pbJ
-	 RHT7CjAGjaDVPP6xTwpvtlJzf0oy+lswQe5RT3vrLLtt7NWnVzypHau0rDRPHK+O/8q/p
-	 Yr32tXURa6enKGJ/Djr7t8vq+HAxay8CL9D0RSM0bNa0MfFcYknLNtxmf5soo6+dXcKYJ
-	 ysJ3Ige5y1fB6Virgn53N6k6H36cf2AzPc3R9FlTerHfknDguOTdAJmo67uZj5eFeLw==
+	t=1798036541;
+	b=uSSEtcumzXMyGF3RPVPEdfAh25PUyQU7JFNsOm8da7k3kpUmFv9vrJQiRObUuerkKMG3
+	 48w1KWRmqtVbMdkkUE+Hpj+WCJOS7ZCoMcYNXca4BO90dT5q6mvRAEs/GQNrK6V1muw3M
+	 /HIrE0OXnyrZo/KoL5Oan1wUL5hlHQyu+OKlKCquQKZx5ECpi51EWaAw0mZcW6e2zYHO3
+	 Q3azl5EyCTiZWeVksJqCMTGdWOaArmRYG1/B0c5nO5woO6LJ+ti6KX7DZPNZRAH3bZMXM
+	 gsBXq9tpCi2gZTm5oVRMAJU0ZA2Gbb+wj8kFloyOHvWutFF45AH5QvkAc+mx2W0mAGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798036526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798036541;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=r/xfcVkSSJj62DJBvp2DPK39ySLiOUlOnaoHm4WDtkE=;
-	b=fyHtVcOgJMqeol+7BKBHeHawyk1yXbbr7BQyd+ixf71JoshSMmwDerJ2q1u+thpZwlp5
-	 fqKmyS32DUuK7MDqtRtpqfsTQ71fcuxtncZbJ19EtdaV1FABzs7+vMC8dM9mw7O7xPvpU
-	 n4xQuOPw7xFs9r2rF2U5oDabOwAz4AM4BUiRkl9Ff34T4olIvE5ql16TsLbpepBPMMhE/
-	 C+wD5cSJs7w+vq+/C+JUAyTooC8r64lw8sG3Bx1Qt/fgg9Z5CNtaXTjqIS2R8tVZWNQCD
-	 zs3o8qkIpPcX3/yC6t2eF6Rs0EJaZiootgphsjF30z8nSZ7BlB4mvXEyG0wOuWoT9hw==
+	bh=J4qwNNmGHGUdk5KPzs7BJPn6eNkkCcklrf7pdrqO2w0=;
+	b=kjvcQwklxZI8Fm1JevzxKqQn86oFSO5zKY7zKhSAStYOT9eGAetqdDlYAh9aJ8tVPb3w
+	 D6UfTvcjG+xNp0AyxpdXbx+eYS8LAbEHnqHYg7kuMoI7L0yz/lDDAh9nZgoLPpqg3rgLE
+	 AF1czG53hYOZdeuaK73S4Q1NO05rSquAhNlI+0j7jkSSfOfuAhPcsXQ1Ni4lWNljrZ8AB
+	 t18uQ4irNnD33D7u0vEylSkN79s/h6E/g6FpG5RJyJDYNk6ghRbRLIxwiivhejAmcvD7z
+	 jGrmqB7ja/yugCkdUrYu38O4FmWAa+ecMzTaQjzRI+fgNMthtCIveiYBkcHaCua1eEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bictCcvs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZO+2pm0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E8D606A31A;
-	Wed, 23 Dec 2026 14:35:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 315C1606A334;
+	Wed, 23 Dec 2026 14:35:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bictCcvs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2EBB1F000D9;
-	Wed, 23 Dec 2026 14:35:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZO+2pm0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E7221F000D9;
+	Wed, 23 Dec 2026 14:35:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798036525;
-	bh=r/xfcVkSSJj62DJBvp2DPK39ySLiOUlOnaoHm4WDtkE=;
+	s=k20260515; t=1798036540;
+	bh=J4qwNNmGHGUdk5KPzs7BJPn6eNkkCcklrf7pdrqO2w0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bictCcvs6PynEoGdUsqbjKMxqgHZUGLS87OFqzqPFkV7CGlHs6yCYzCNcP9w0k5Ct
-	 mDrH7LnFZqulAWyp5z6CoPQaooOmfPtub//uV73P17ahRKMe1S6TJb7T1BaykJ7qLp
-	 +dPiulfx7bUp4OTWla0ItPFbeZsV0Ov1kcnp06+gdWuYcRG148Pr70abc/CpzLZRK5
-	 T3LI0v6DIp80tqsb7WpkXvnBv9WYxzn9mU+n6X9opZe6PbaYGlCE2TJvWDVdENvFeb
-	 895ZhUkW5frcJYNXDs3jc4IDez4q9cCD37hH7H9XZGV/Fm64HfMUnmoxvXIcvZ2AZO
-	 SL9yieCz8r7aw==
+	b=jZO+2pm00oBIDLhqG61TaNkpGbqJXuw+aJwv/yA221NQpoUSpszA+SDtA6lRDBq1Y
+	 JzpfbPpPzg33Xo+lNrnTYvQXRcHNxVaEIf49iHYTxFatV8HErU/5W3YLrjbKCnYkz2
+	 zk7h+6KwngMDdLMDKeXFm6vC+v2l0n4HQVmyOz0et9aHJvKg5qELFVSo33MZ8GiUaQ
+	 mLd4iKhonFmm6zoN2kQI/GvZmi/n0jvyd4j/+ou+6OB9afZ5mIzz5BvkseMCo2z4Au
+	 joPq6hqKiO8Ubl43OWzFbVfrpiMecJ0WIfZgiDdwtUX9v9I6l62oqQ/y7PWhYW02TN
+	 6qaEo0xGetWdw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Marc Kleine-Budde <mkl@pengutronix.de>,
-	kernel@pengutronix.de,
 	Vincent Mailhol <mailhol@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Cunhao Lu <1579567540@qq.com>,
-	linux-can@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
+	Akshay Bhat <akshay.bhat@timesys.com>,
+	Casey Fitzpatrick <casey.fitzpatrick@timesys.com>,
+	Wolfgang Grandegger <wg@grandegger.com>,
+	linux-can@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v4 01/10] can: rockchip_canfd: Initialise timestamp delayed work once in probe
-Date: Wed, 23 Dec 2026 14:33:46 +0000
-Message-ID: <20261223143500.2034586-2-lee@kernel.org>
+Subject: [PATCH v4 03/10] can: hi311x: Hold hi3110_lock across CAN_MODE_START in hi3110_do_set_mode()
+Date: Wed, 23 Dec 2026 14:33:48 +0000
+Message-ID: <20261223143500.2034586-4-lee@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261223143500.2034586-1-lee@kernel.org>
 References: <20261223143500.2034586-1-lee@kernel.org>
@@ -68,99 +66,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On bus-off in hardirq context, rkcanfd_chip_stop() calls the
-asynchronous cancel_delayed_work() on priv->timestamp.  If
-rkcanfd_timestamp_work() is concurrently executing and re-arms itself,
-subsequent bus-off recovery can read the timestamp register while the
-core and APB bus reset are asserted and then run INIT_DELAYED_WORK() in
-rkcanfd_timestamp_init() on the active delayed work, corrupting the
-timer wheel.
+hi3110_do_set_mode() calls hi3110_clean() and updates driver state
+without holding priv->hi3110_lock.  This races with
+hi3110_tx_work_handler(), which holds priv->hi3110_lock and can
+concurrently touch or free priv->tx_skb, leading to a double-free.
 
-Initialise priv->timestamp once during probe via a new
-rkcanfd_timestamp_setup() helper, and stop any pending timestamp work
-synchronously at the start of rkcanfd_chip_start() before
-rkcanfd_chip_set_reset_mode() asserts reset.
+Hold priv->hi3110_lock around hi3110_clean() and the restart state
+updates in hi3110_do_set_mode().
 
-Fixes: 4e1a18bab124 ("can: rockchip_canfd: add hardware timestamping support")
-Closes: https://sashiko.dev/#/bug/linux-57c7805f-a469-4fa0-8995-b51e7fafde50
+Because close_candev() synchronously cancels restart_work (which can
+invoke hi3110_do_set_mode() and acquire priv->hi3110_lock), move
+close_candev() after mutex_unlock(&priv->hi3110_lock) in hi3110_open()'s
+error path to avoid an AB-BA lock inversion, and move close_candev()
+after free_irq() in hi3110_stop() so the threaded IRQ handler cannot
+re-arm restart_work or race with echo skb flushing.
+
+Fixes: 57e83fb9b746 ("can: hi311x: Add Holt HI-311x CAN driver")
+Closes: https://sashiko.dev/#/bug/linux-5c2b4914-3107-4f02-ac3f-e3a852de8e89
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v3 => v4:
- - Move rkcanfd_timestamp_stop_sync() from rkcanfd_timestamp_init() to
-   the start of rkcanfd_chip_start() before rkcanfd_chip_set_reset_mode()
-   so re-armed timestamp work is drained before asserting core/APB reset
- - Rebase onto latest linux-next
+ - Rebase onto latest linux-next (no functional change)
 
 v2 => v3:
  - Rebase onto latest linux-next (no functional change)
 
 v1 => v2:
- - Rebase onto latest linux-next (no functional change)
+ - Document both close_candev() reorderings in hi3110_open() and
+   hi3110_stop() in the commit message
 
- drivers/net/can/rockchip/rockchip_canfd-core.c      | 3 +++
- drivers/net/can/rockchip/rockchip_canfd-timestamp.c | 6 +++++-
- drivers/net/can/rockchip/rockchip_canfd.h           | 1 +
- 3 files changed, 9 insertions(+), 1 deletion(-)
+ drivers/net/can/spi/hi311x.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/can/rockchip/rockchip_canfd-core.c b/drivers/net/can/rockchip/rockchip_canfd-core.c
-index 37c1c22c40c9..cfe635d36e22 100644
---- a/drivers/net/can/rockchip/rockchip_canfd-core.c
-+++ b/drivers/net/can/rockchip/rockchip_canfd-core.c
-@@ -264,6 +264,7 @@ static void rkcanfd_chip_start(struct rkcanfd_priv *priv)
- {
- 	u32 reg;
+diff --git a/drivers/net/can/spi/hi311x.c b/drivers/net/can/spi/hi311x.c
+index 076a3efa1bff..9a0e5caabaad 100644
+--- a/drivers/net/can/spi/hi311x.c
++++ b/drivers/net/can/spi/hi311x.c
+@@ -388,12 +388,14 @@ static int hi3110_do_set_mode(struct net_device *net, enum can_mode mode)
  
-+	rkcanfd_timestamp_stop_sync(priv);
- 	rkcanfd_chip_set_reset_mode(priv);
+ 	switch (mode) {
+ 	case CAN_MODE_START:
++		mutex_lock(&priv->hi3110_lock);
+ 		hi3110_clean(net);
+ 		/* We have to delay work since SPI I/O may sleep */
+ 		priv->can.state = CAN_STATE_ERROR_ACTIVE;
+ 		priv->restart_tx = 1;
+ 		if (priv->can.restart_ms == 0)
+ 			priv->after_suspend = HI3110_AFTER_SUSPEND_RESTART;
++		mutex_unlock(&priv->hi3110_lock);
+ 		queue_work(priv->wq, &priv->restart_work);
+ 		break;
+ 	default:
+@@ -540,10 +542,9 @@ static int hi3110_stop(struct net_device *net)
+ 	struct hi3110_priv *priv = netdev_priv(net);
+ 	struct spi_device *spi = priv->spi;
  
- 	/* Receiving Filter: accept all */
-@@ -929,6 +930,8 @@ static int rkcanfd_probe(struct platform_device *pdev)
- 			priv->can.ctrlmode_supported |= CAN_CTRLMODE_FD;
- 	}
+-	close_candev(net);
+-
+ 	priv->force_quit = 1;
+ 	free_irq(spi->irq, priv);
++	close_candev(net);
  
-+	rkcanfd_timestamp_setup(priv);
-+
- 	err = can_rx_offload_add_manual(ndev, &priv->offload,
- 					RKCANFD_NAPI_WEIGHT);
- 	if (err)
-diff --git a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
-index 72774cd2f94b..2be030f857ff 100644
---- a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
-+++ b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
-@@ -37,6 +37,11 @@ static void rkcanfd_timestamp_work(struct work_struct *work)
- 	schedule_delayed_work(&priv->timestamp, priv->work_delay_jiffies);
+ 	mutex_lock(&priv->hi3110_lock);
+ 
+@@ -792,8 +793,8 @@ static int hi3110_open(struct net_device *net)
+  out_close:
+ 	hi3110_power_enable(priv->transceiver, 0);
+  out_close_candev:
+-	close_candev(net);
+ 	mutex_unlock(&priv->hi3110_lock);
++	close_candev(net);
+ 	return ret;
  }
  
-+void rkcanfd_timestamp_setup(struct rkcanfd_priv *priv)
-+{
-+	INIT_DELAYED_WORK(&priv->timestamp, rkcanfd_timestamp_work);
-+}
-+
- void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
- {
- 	const struct can_bittiming *dbt = &priv->can.fd.data_bittiming;
-@@ -73,7 +78,6 @@ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
- 	max_cycles = min(max_cycles, cc->mask);
- 	work_delay_ns = clocksource_cyc2ns(max_cycles, cc->mult, cc->shift);
- 	priv->work_delay_jiffies = div_u64(work_delay_ns, 3u * NSEC_PER_SEC / HZ);
--	INIT_DELAYED_WORK(&priv->timestamp, rkcanfd_timestamp_work);
- 
- 	netdev_dbg(priv->ndev, "clock=%lu.%02luMHz bitrate=%lu.%02luMBit/s div=%u rate=%lu.%02luMHz mult=%u shift=%u delay=%lus\n",
- 		   priv->can.clock.freq / MEGA,
-diff --git a/drivers/net/can/rockchip/rockchip_canfd.h b/drivers/net/can/rockchip/rockchip_canfd.h
-index 95bea9bfd8a2..dabd0ca9e692 100644
---- a/drivers/net/can/rockchip/rockchip_canfd.h
-+++ b/drivers/net/can/rockchip/rockchip_canfd.h
-@@ -551,6 +551,7 @@ int rkcanfd_handle_rx_int(struct rkcanfd_priv *priv);
- 
- void rkcanfd_skb_set_timestamp(const struct rkcanfd_priv *priv,
- 			       struct sk_buff *skb, const u32 timestamp);
-+void rkcanfd_timestamp_setup(struct rkcanfd_priv *priv);
- void rkcanfd_timestamp_init(struct rkcanfd_priv *priv);
- void rkcanfd_timestamp_start(struct rkcanfd_priv *priv);
- void rkcanfd_timestamp_stop(struct rkcanfd_priv *priv);
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
