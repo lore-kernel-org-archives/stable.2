@@ -1,89 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031920;
-	b=inuk8sQ2yZwJdVjM+2yX92Y9xiPDyeVvi6dy3TC7tZKSRgpF88YgRJh/U4lQAqojDLsu
-	 c9SOjRInLIMIVrmuHVRBp5ubcMuYZs2RwJZaxtpnFlswA3BqXEMzrpOr8jx2246aGo9R7
-	 0tiVKQig9PV5kQSvWaaXpGQdpkS9sxPPd/UycVla0CUI6ClMnQroaFi6P0wEjiIEGGMGh
-	 5SSi1hylD8g5ctsOwtCkRCkOqvEJ13b/MqM9eFz7PClG1Kp61vQOEB/uD9F8yOCiy9jba
-	 saabrSwKJ3/dRjVRlA4Br6qu00iC4uApbm+yctbOjys+jIHpjbZrQuQHEi25bW/4zhg==
+	t=1798031942;
+	b=w9jPIDmGeMEMqZoFBBXEx1BwxIVh8JcAOVRUyHWKkmfyruGodjW9a9YepTLbZWls7Hyg
+	 Mge/ndZGEGeN6qXvlTsSNw5tRSY/iOQuJlleRJC+/TI6RLUVZ14LAamsQGUDya95ePr3G
+	 lrFE9VqnUgOMdY7a6DTVBsQwg/0buW8u2CySBxn34w/HsxaRQki0wTcsRHc2OApQ9Bf9W
+	 YNWr63ysq0aejRYIi4cVEsxUKT2uSOVVx5crWQqU1GYQvrOmCPAO0NSsNBWI6ZkVg2EsJ
+	 d2+5D/1vsfagsSbHo0P4raXkJDdpI0Sdu2PI7XScMHRGnWcWZoAMrjmsMgFue/sqJEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031920;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=JA6abHd1pvtY0qDWnqwZvrEgkg95SUrH4QumilbRp10=;
-	b=i1fukqbFqN4dZ5hpwUmNAXNNB9uZWN3nYnNBee7it1dAdqyEOVgv9yJtwFT3cizv06mA
-	 atN0yXDHysGoRqVUQiedN+UNp0uE5ifgXqdHccMy3f2ORqrOhpgvfCdPOUVKtK0ZIqhXn
-	 GXxESrEg4xtqN9hhTwTQXgD0cVJctN2E/no8LQxF3dJzWvmySCUHexfmMV/Rq34tRFytE
-	 LDUQ1yuVAENwqhxWuNX8PGkVW36AJHwQLxJoLi9fFwBCmQdQc0ICT+pM+QxmIevEJ5nFx
-	 /mCvuttq8fZiEPgxfJPwrwAZSfUz7nrwHaxJEHCv4khZ4oXsmUO1wLfYCFLcUZeSGHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031942;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=W5GE2cQamTc6rKPrY7R2LJONpDx9bTI6hrhnpShiqfI=;
+	b=OCIYlFuZgYt9GZLYkL1D2/7Bsy1eohqXxCNsQLdk7B+SimfxBSKjZV7RtIlyljF84Em4
+	 Fz4je2wLTU6NLUI8Q2Zycw6r+mA0T412iFNtUy+V4awspqKAYUD/MxDSmyxpSxx12ZUxR
+	 kV/UwlHCXbQh5kDU2Y6cjm3WId8oVGTGsSNauPPDpnItCxKP7cZPhXJUbxzDHYjwBqGUk
+	 2Hq9eKcTtb55ANmgARYZxNSa2LXsUVLfVAaii8PAXy41C+iwxYnfm3d9rzfvWJe4Xe1CC
+	 tkJ+rfOJ6AbQM+GTt+zVukWDXgWHC8zlaWUyHGPjRNeKrkpEbxKYO0xmCQok7ZSBOdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j+gzpTSq;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=AqjfQXxR;
+	arc=none smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED03E606A31A;
-	Wed, 23 Dec 2026 13:18:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED03E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63B1B606A31A
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 13:19:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63B1B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j+gzpTSq
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=AqjfQXxR
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-560910df2e6so16891391cf.2
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 05:19:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798031920; x=1829567920;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=JA6abHd1pvtY0qDWnqwZvrEgkg95SUrH4QumilbRp10=;
-  b=j+gzpTSqa/2lWevqfpfyJbGaGfCDI4+lhNpLl2uCQbkURSVrOIlwiKGO
-   0O9TCCGCxcdQC1uRA2YabQsMHJ3hS9OQqZpexLMssNAxKn5h+HfdKfru+
-   DtWXG8l1cxTr/vqfyJ4Rj01iTHdDoQ17OjeQ32P/I/jreQk270uu/NTZH
-   T6qbF7DOGkCO7yk61wQJX3w3/iuJx61MX00WLcmQyxH/yj0s73LK2OXms
-   l61EdK5fpNWfpQx8JSSNtb4eD5Unod6eyvhXG39SddnP2yTFcV6A40A4a
-   +YBC1R+VgKR2yBS328v16x1HTaLih/WyN9p87K+UieJt62WVwp7D7L481
-   w==;
-X-CSE-ConnectionGUID: 7XStWNFpSoiJ7zkamnQ6pg==
-X-CSE-MsgGUID: +2IlQ8l4RW6b8T8QprimdA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7008525"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7008525"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 05:18:39 -0800
-X-CSE-ConnectionGUID: +PPAA+CqRHiFaS1ea1LFgA==
-X-CSE-MsgGUID: l/M3EpeHR5Sq4478qvoA0w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19023814"
-Received: from mev-dev.igk.intel.com ([10.237.112.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 05:18:36 -0800
-Date: Wed, 23 Dec 2026 14:12:05 +0100
-From: Michal Swiatkowski <michal.swiatkowski@linux.intel.com>
-To: Damien Claisse <d.claisse@criteo.com>
-Cc: "konstantin.ilichev@intel.com" <konstantin.ilichev@intel.com>,
-	"michal.swiatkowski@linux.intel.com" <michal.swiatkowski@linux.intel.com>,
-	"intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
-	"anthony.l.nguyen@intel.com" <anthony.l.nguyen@intel.com>,
-	"przemyslaw.kitszel@intel.com" <przemyslaw.kitszel@intel.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"aleksandr.loktionov@intel.com" <aleksandr.loktionov@intel.com>,
-	"jacob.e.keller@intel.com" <jacob.e.keller@intel.com>,
-	"aleksander.lobakin@intel.com" <aleksander.lobakin@intel.com>,
-	"maciej.fijalkowski@intel.com" <maciej.fijalkowski@intel.com>,
-	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
-	"davem@davemloft.net" <davem@davemloft.net>,
-	"edumazet@kernel.org" <edumazet@kernel.org>,
-	"kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: Re: [PATCH iwl-net v2] ice: fix MSI-X max capped by the default
- queue count
-Message-ID: <ayvIpcAUnOzc/VrF@mev-dev.igk.intel.com>
-References: <20261223114740.1528885-1-d.claisse@criteo.com>
+        d=mojatatu.com; s=google; t=1798031940; x=1798636740; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W5GE2cQamTc6rKPrY7R2LJONpDx9bTI6hrhnpShiqfI=;
+        b=AqjfQXxRm+o2Jx8ltaH+wweCj9jNxhfsynZ2mZA10s0GqEoebgZcbbbLaG1MibD1H4
+         +8ZdSyDIQX0KAUV1Ho8w3HoAEmGojNo8w0R0Mdro4KAC/4YmIdFDfHKLxXscwyJ6sO3D
+         L70eSCGeY4WUCEhCqjWLR3RRa4ZWCWYh4mSL8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798031940; x=1798636740;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=W5GE2cQamTc6rKPrY7R2LJONpDx9bTI6hrhnpShiqfI=;
+        b=pvMltq6GHblqdZlhgaXe89u1RarOgH/B7A8j+A/s8YPwU0IcyXsf8kzogpnz/On6kC
+         dVluGLlPfdR/6iaAMrYRcfTBvKyqPyPGTkoDNIWkH4wE+DaU4hMty/2Av4YSvhlBgWoa
+         Qe4baXgihw0FOoY8YQ8x+dfdTt7H3d/6RaPMwIgH1BGZfsvYHCr+yMZiI+5DHXUCvtZ1
+         ZttATN8WOVg/okQyDUH04XMQvUmppsCAfkHL6iRGcu6pcl5KReA/lE65lJfAhiRfmY6u
+         iuCWea37qzHMEd5g8azNHJ/CcUB71KyHxcR5yD5tu93A9K4ciwFf79mHtLQYuQhanv62
+         xdXw==
+X-Forwarded-Encrypted: i=1; AL+hErHHACMDxzY43ZVY3uyFlTGRwCSsKPAqifW82BXpQ+uGDlrLIHRxwXr1e59fvv70p+VlIt/fsYI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIBIemX+40NqTRj6L08AiA6Ia2EwMY1aaa86EFOYsM978Kfb4v
+	NeRf+s3R9YNWaDUPpdDYPlGnVkSOx3mnU3rZnBbfEp3h8rz/482W4K5itZc0n3f7gg==
+X-Gm-Gg: AZFdTZcMNKbvxOfU7ZilCxoJwdCuqwOL1vQ08kmBws49dteru3In/5QWhBFLuFhwvK7
+	AF02V0XFExj3TA83RUpywqJ25nkRcLtjH2KKJMWUsr5EGp3UDrY7hiS/G9tmMexBbxutTxG/7MA
+	PS1eZu5wNHeS23uQxzSzdHPAUO8ObDIEKJTsVoRQtV2yNtrow/B+uzZcCnUcaSu6GY49LNFc1wQ
+	iGe5QgBu2f2mdHWE7NXbaWx9zxTu6v+8NHUPOi0B8hQhW739DsPjZpnUUZl8vmCeBNZa7jFEufI
+	yv7+6FnLa+yaCVewlP/sVphkYj+vECYD07uO7AEVQSvTmlR7WWoqIPrcIr+biNNYoUObqHL2o57
+	gvkNSHRdq0szk7s4wRtIcmOxdyXjwJgF8sU7FoX2Qyv2EFSXhoJj3kr89y6N1lmPJ73zeIDj/1n
+	qu+ErmpjArxwKw7asGN7V1e3CE851p6yX/olFiSWTQVLjWJqFXCuZlclX2AOGdJo1UKkdRpb4eP
+	j6zA3xh7zMlymCx0lx9gsS6KV1meQRFq+U76UBnuLWWnhZEeWBqhMzg9kHbt/y8QooOZOVrgcv2
+	347qbuAMdT5RDEi/KwrRWEqCYN/bqAqxbMlPao5RQYbzGPpOeYEfyk91lOnF/88HFXQVkmuAQq6
+	tdBRWTiHsvAcMHkjzwMHDBnuD6JWbXvPGdNQnH27zA7bxVRWuLc/YLFAKxuDwy5jyL0VJWF9E5x
+	xvTGn5IMtb7Pa4Vu6fw+Zy4CcBxakjJYegYHGzlYaEbX19UXOiJMF7+aLS1ETEHo5ZzYFNeIyRI
+	r/oZBaUZ8p/
+X-Received: by 2002:a05:622a:38d:b0:560:33c8:db01 with SMTP id d75a77b69052e-5608f45e178mr92260381cf.15.1798031940284;
+        Wed, 23 Dec 2026 05:19:00 -0800 (PST)
+Received: from tg.tail33bf8.ts.net (bras-base-kntaon1621w-grc-19-174-94-28-232.dsl.bell.ca. [174.94.28.232])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a68591fsm119278621cf.27.2026.12.23.05.18.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 05:18:59 -0800 (PST)
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+To: netdev@vger.kernel.org
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Willem de Bruijn <willemb@google.com>,
+	Victor Nogueira <victor@mojatatu.com>,
+	=?UTF-8?q?=EC=8B=A0=EC=8A=B9=EB=AF=BC?= <guncraft2000@naver.com>,
+	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	Davide Caratti <dcaratti@redhat.com>,
+	ipsec@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH net] net/sched: act_mirred: clear secpath on egress to ingress reinjection
+Date: Wed, 23 Dec 2026 08:18:44 -0500
+Message-ID: <QDISC-FEVZ.v1.r0.20261223070124-1@mojatatu.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,127 +109,152 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223114740.1528885-1-d.claisse@criteo.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 23, 2026 at 11:47:54AM +0000, Damien Claisse wrote:
-> Commit ee13aa1a2c5a ("ice: use netif_get_num_default_rss_queues()")
-> lowered the default number of queues, and stated that ethtool can still
-> raise it up to num_online_cpus(). But it also lowered pf->msix.max, the
-> maximum number of vectors of the PF, to what this default needs. On a
-> 32-core/64-thread host, "ethtool -L <dev> combined 28" is accepted, but
-> only 16 queue vectors are allocated and queue pairs share interrupts:
-> 
->   ice 0000:45:00.0: Failed to allocate 28 q_vectors for VSI 6, new value 16
-> 
-> Although it is possible to work around this issue with the devlink
-> parameter msix_vec_per_pf_max and a reload, it looks preferable to have
-> sane defaults for most use cases.
-> 
-> The vectors above pf->msix.max are reserved for VFs. Size it from
-> num_online_cpus() as long as this leaves at least half of the vectors to
-> VFs, and from the default number of queues otherwise. This way, systems
-> with fewer cores can have one vector per queue, up to one queue per CPU,
-> and SR-IOV still works on high-core systems, where nothing changes.
-> 
-> All VFs that could be enabled before still can. But depending on the
-> number of CPUs and VFs, each VF can get fewer vectors, and so fewer
-> queues, especially when the number of CPUs is just below the limit, as
-> in the second line:
-> 
->                            PF max       vectors per VF
->                        before  after    before  after
->    64 CPUs, 2 ports        36    132         5      5
->   200 CPUs, 2 ports       104    404         5      3
->   512 CPUs, 2 ports       260    260         5      5
->   512 CPUs, 4 ports       260    260         3      3
-> 
-> (computed, with RDMA and Flow Director enabled, and 2048 vectors and 256
-> VFs per device split between ports, all of them enabled)
-> 
-> The issue was found on a machine in real use. The fix has been tested on
-> this host, with a 2-port E810 NIC and RDMA disabled: with 64 channels,
-> 64 queue vectors are allocated, and all 128 supported VFs can still be
-> enabled, with 5 vectors each as without this patch.
-> 
-> Fixes: ee13aa1a2c5a ("ice: use netif_get_num_default_rss_queues()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Damien Claisse <d.claisse@criteo.com>
-> ---
-> v2:
->  - keep the default number of queues if the PF would otherwise use more
->    than half of the vectors, to preserve SR-IOV on high-core systems
->  - mention the impact on vectors per VF and the devlink workaround in the
->    commit message
-> v1: https://lore.kernel.org/netdev/20261221170052.1434785-1-d.claisse@criteo.com/
-> 
->  drivers/net/ethernet/intel/ice/ice_irq.c | 20 +++++++++++++-------
->  1 file changed, 13 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_irq.c b/drivers/net/ethernet/intel/ice/ice_irq.c
-> index cd59579568b7..15e7cdef969d 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_irq.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_irq.c
-> @@ -104,12 +104,19 @@ static struct ice_irq_entry *ice_get_irq_res(struct ice_pf *pf,
->  }
->  
->  #define ICE_RDMA_AEQ_MSIX 1
-> -static int ice_get_default_msix_amount(struct ice_pf *pf)
-> +static int ice_get_default_msix_amount(struct ice_pf *pf, int total_vectors)
->  {
-> -	return ICE_MIN_LAN_OICR_MSIX + netif_get_num_default_rss_queues() +
-> -	       (test_bit(ICE_FLAG_FD_ENA, pf->flags) ? ICE_FDIR_MSIX : 0) +
-> -	       (ice_is_rdma_ena(pf) ? netif_get_num_default_rss_queues() +
-> -				      ICE_RDMA_AEQ_MSIX : 0);
-> +	int target_vectors, others, rdma;
-> +
-> +	rdma = ice_is_rdma_ena(pf);
-> +	others = ICE_MIN_LAN_OICR_MSIX + rdma * ICE_RDMA_AEQ_MSIX +
-> +		 (test_bit(ICE_FLAG_FD_ENA, pf->flags) ? ICE_FDIR_MSIX : 0);
-> +	target_vectors = others + num_online_cpus() * (1 + rdma);
-> +
-> +	if (target_vectors > total_vectors / 2)
-> +		target_vectors = others + netif_get_num_default_rss_queues() * (1 + rdma);
-> +
-> +	return min(total_vectors, target_vectors);
->  }
->  
->  /**
-> @@ -137,8 +144,7 @@ int ice_init_interrupt_scheme(struct ice_pf *pf)
->  		pf->msix.min = ICE_MIN_MSIX;
->  
->  	if (!pf->msix.max)
-> -		pf->msix.max = min(total_vectors,
-> -				   ice_get_default_msix_amount(pf));
-> +		pf->msix.max = ice_get_default_msix_amount(pf, total_vectors);
->  
->  	pf->msix.total = total_vectors;
->  	pf->msix.rest = total_vectors - pf->msix.max;
-> -- 
-> 2.53.0
-> 
+Reported by 신승민 <guncraft2000@naver.com> with a reproducer, which was
+verified in our test environment.
 
-Don't you think after the changes someone can come up with the same
-issue from the other side (previously I have X MSI-X on VFs, now I have
-less) and publish a fix?
+tcf_mirred_to_dev() reinjects a clone of an already-decapsulated skb with
+netif_rx() for an egress to ingress action.  That transition drops the dst
+and resets conntrack, but keeps the source namespace's XFRM secpath.  The
+secpath holds a reference on the xfrm_state used to decapsulate the
+packet, and that state belongs to the source netns.
 
-Anyway code looks fine, I am not strongly opposite, just don't want
-everyone to tweak this in code when devlink + ethtool allow any changes
-to MSI-X.
+If the target device moves to another netns while the clone is queued in
+the backlog, receive dispatch can enqueue the clone on a wildcard
+AF_PACKET socket in the new netns.  The socket queue then owns the skb
+while its secpath still pins an xfrm_state whose xs_net points at the old
+netns.  The old netns can complete XFRM per-net teardown before the socket
+releases the state, so closing the socket later reaches
+xfrm6_tunnel_destroy() from xfrm_state_gc_task and walks the freed per-net
+tunnel-SPI tables.
 
-Reviewed-by: Michal Swiatkowski <michal.swiatkowski@linux.intel.com>
+Drop the secpath together with the dst at the egress to ingress boundary,
+so the reinjection no longer carries an active secpath into the receive
+path.  When the clone shares its extension chunk with another active
+extension, split the chunk before deleting the secpath so the delete
+releases this skb's xfrm_state references; if that split fails, drop the
+clone.  xfrmi_scrub_packet() calls the same helper for its cross-netns
+scrub, which runs on transmit when xi->net differs from dev_net(dev) and
+on receive when xnet is set.  This is narrower than skb_scrub_packet(),
+which drops the whole extension allocation bar its SKB_EXT_PSP carve-out.
 
-Just curious, do you really have better performance with this number of
-queues? I remember mailing thread when the
-netif_get_num_default_rss_queues() was introduced and most comments
-around that was that it is wasting of resources to set queues to number
-of CPUs. For example [1] or [2].
+The clear is unconditional because the target device can move after the
+clone is queued, so a cross-namespace predicate evaluated in
+tcf_mirred_to_dev() cannot see the crossing.  A same-netns mirrored copy
+of an IPsec-decapsulated packet is therefore delivered without its
+secpath and is subject to input IPsec policy checks as a fresh receive
+packet.  An ingress to ingress reinjection is left unchanged: it keeps
+valid same-netns input metadata, hands the skb to netif_receive_skb()
+which can defer it to the RPS backlog when the target device has rps_cpus
+configured (an init-userns capability setup), and for a redirect can pass
+the original skb with dont_clone and return TC_ACT_CONSUMED.  That
+deferred path is tracked as a follow-up.
 
-I understand that devlink reload is less handy to use than ethtool (as
-you said, you have to remove VFs etc), but can't you just set default
-you want after probing?
+Conditions to recreate:
+- CONFIG_XFRM=y, CONFIG_INET6_IPCOMP=y (IPv6 IPComp fallback tunnels),
+  KASAN=y.
+- unshare(CLONE_NEWUSER|CLONE_NEWNET) as an unprivileged user, then create
+  user-owned netns A and B: a veth pair, a dummy device m0 in A, and a
+  wildcard AF_PACKET socket in B.
+- In A, install an IPv6 IPComp state plus an XFRM forward policy, and a
+  clsact egress matchall on out0 with egress-mirror actions to pressure
+  veths and a last TCA_INGRESS_MIRROR action to m0.
+- Send IPv6 IPComp traffic through out0 so the decapsulated skb carries an
+  XFRM secpath, then move m0 from A to B while a mirrored clone is still in
+  the backlog.  Release the retained clone after A is torn down.
+- Unfixed: "BUG: KASAN: slab-use-after-free in net_generic" from
+  xfrm6_tunnel_destroy, with the per-net storage freed by net_passive_dec /
+  cleanup_net.  Fixed: no report.
 
-[1] https://lore.kernel.org/all/20220128142728.0df3707e@kicinski-fedora-pc1c0hjn.dhcp.thefacebook.com/
-[2] https://lore.kernel.org/all/1339595955.22704.352.camel@edumazet-glaptop/
+Fixes: 52f671db1882 ("net/sched: act_mirred: use the backlog for mirred ingress")
+Reported-by: 신승민 <guncraft2000@naver.com>
+Cc: stable@vger.kernel.org
+Reviewed-by: Victor Nogueira <victor@mojatatu.com>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+---
+
+Notes:
+    Report is private; no public Closes:/Link: exists.
+
+ include/net/xfrm.h             | 20 ++++++++++++++++++++
+ net/sched/act_mirred.c         |  9 ++++++++-
+ net/xfrm/xfrm_interface_core.c |  2 +-
+ 3 files changed, 29 insertions(+), 2 deletions(-)
+
+diff --git a/include/net/xfrm.h b/include/net/xfrm.h
+index 47aae21ea1cb..b5b30b30d571 100644
+--- a/include/net/xfrm.h
++++ b/include/net/xfrm.h
+@@ -1206,6 +1206,26 @@ secpath_reset(struct sk_buff *skb)
+ #endif
+ }
+ 
++static inline bool secpath_reset_release(struct sk_buff *skb)
++{
++	bool released = true;
++
++#ifdef CONFIG_XFRM
++	/*
++	 * Split a shared chunk first so deleting the secpath drops this
++	 * skb's xfrm_state references instead of leaving them in the chunk.
++	 * The guard keeps secpath_set() in its "reuse existing" branch, so
++	 * it cannot start a fresh secpath.  On split allocation failure the
++	 * active bit is still cleared and the references stay in the chunk.
++	 */
++	if (secpath_exists(skb) &&
++	    (skb->active_extensions & ~(1 << SKB_EXT_SEC_PATH)))
++		released = !!secpath_set(skb);
++#endif
++	secpath_reset(skb);
++	return released;
++}
++
+ static inline bool
+ secpath_equal(const struct sk_buff *skb1, const struct sk_buff *skb2)
+ {
+diff --git a/net/sched/act_mirred.c b/net/sched/act_mirred.c
+index 657dbc86c31e..d7e2de02032d 100644
+--- a/net/sched/act_mirred.c
++++ b/net/sched/act_mirred.c
+@@ -20,6 +20,7 @@
+ #include <net/net_namespace.h>
+ #include <net/netlink.h>
+ #include <net/dst.h>
++#include <net/xfrm.h>
+ #include <net/pkt_sched.h>
+ #include <net/pkt_cls.h>
+ #include <linux/tc_act/tc_mirred.h>
+@@ -299,8 +300,14 @@ static int tcf_mirred_to_dev(struct sk_buff *skb, struct tcf_mirred *m,
+ 
+ 	/* All mirred/redirected skbs should clear previous ct info */
+ 	nf_reset_ct(skb_to_send);
+-	if (want_ingress && !at_ingress) /* drop dst for egress -> ingress */
++	if (want_ingress && !at_ingress) {
++		/* drop dst and secpath for egress -> ingress */
+ 		skb_dst_drop(skb_to_send);
++		if (!secpath_reset_release(skb_to_send)) {
++			kfree_skb_reason(skb_to_send, SKB_DROP_REASON_NOMEM);
++			goto err_cant_do;
++		}
++	}
+ 
+ 	expects_nh = want_ingress || !m_mac_header_xmit;
+ 	at_nh = skb->data == skb_network_header(skb);
+diff --git a/net/xfrm/xfrm_interface_core.c b/net/xfrm/xfrm_interface_core.c
+index 52c0dc28ea74..f99613dd2210 100644
+--- a/net/xfrm/xfrm_interface_core.c
++++ b/net/xfrm/xfrm_interface_core.c
+@@ -304,7 +304,7 @@ static void xfrmi_scrub_packet(struct sk_buff *skb, bool xnet)
+ 		return;
+ 
+ 	ipvs_reset(skb);
+-	secpath_reset(skb);
++	secpath_reset_release(skb);
+ 	skb_orphan(skb);
+ 	skb->mark = 0;
+ }
+-- 
+2.34.1
 
