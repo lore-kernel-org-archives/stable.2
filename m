@@ -1,96 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797997194;
-	b=fg3He4sWQs5c1Ah3TSP2OKektpcCaZ6lXrZGO1zKdFf/hezl+UMi1fgrrfVuYij1iMD3
-	 Mm/ZfjdFravkJaOW2quTpCOGh+gWrrG4eyHcE4fkqUYle2SNrYRCfAuotjPIafA7sPTgs
-	 ROAFPzEN5TVMk7rvltGSuw9NARa6A4CRHeELg6fLQ02uDRPpIWr1Pv5IECZrIa7AFhfly
-	 8mhuA+/H3F5zuVk2gV+5yogOHbAyMaj4YTkbOU9XAGz28Hpy3rxGCv66W7ETxcNrmJiey
-	 QPdaPsYOJvNcKIJo0cT53pwOaIG5tRj0XIdTv2VNJuG3xBQgtutgjYzcc+xjDZGc3xA==
+	t=1797997313;
+	b=xuCN+hdQU9SPozrNaeuwAxU/iSLFAHoGoFs33RwZgmmzCLeZBAMMMlGsfVoiB5UAte6N
+	 5inJI/8m4Xh+zJUN13RYAyloi3bPXXi/6eWpRu8I07E4S8/a3mslOJxyVkNfAPRq7SFio
+	 4kg7u2az2KPQRPwRtpk7kJUCs+GsVpYX1ixYSi1PQDDEn5pqFeAKjOmQbmINelqG3+kVT
+	 u4vbkraBrpCspsjBvPnJEu7Z4bhL6nI8SPyQCR6FXWAwiRX4ASkdoK/v9bGK2u+johLYM
+	 pVRldXqOTexShyOWMybpR73qNqoPeSpyG1LaIb0ATdNNx61xTEs81/pzGaS8Xp/nq+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797997194;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=tjmRPRpEe6FOezvguj8qeFULT4Ac7L3aC9tGc/tu+m4=;
-	b=OHxAW4uqrXKIK8+/CIHuCDcISJWjmkUb3NOMV51Y5cmhzVdSuU6e/mx2J3V0JD0WrDFT
-	 c+17UVG9Oua00eGgdCWd9tRvN9FyD4IsFUu+2Ui9EhyvTHdNce2ZXOdwo48/sSf79JUkF
-	 Hykj9fSWbxhRD0BS4zQwrJ/0kRJyAoGvDf36PCA6N26Cn43iQ+6sxAQjNtw973DYyKeOc
-	 BX9G45w/UfJ1TwDiQX4GlyXX9e/LeH1m94hxjNTFSQM2F573q0vwAm88Q6G+uUYYThIfi
-	 agaFounieLhV2AoHy+/X3QYA5KE8Jb7MHR84PE8IDJhKr2y7Z0r5u6tW+ZIRZvNfbFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797997313;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=vn1mqGjgCyXftT4OyenQiF8mpNXizKT8r0Z6taJ4sEA=;
+	b=Zs6yOvhkVB8Y9u3IMlM+dczHOFD0uXr69K2Zbhbm2dXbZrpap0yxbhvJccBiU+4bEyIZ
+	 ZYraeufUWsf6vSbA4Y/RADNPj9u+JTqWqU6l5QeNPE3+cAMQJW5OP1oioT7eXnXJ0Kgoi
+	 kWDgeJIh1qzOrS7PeM6kXsREyxK3GBh+dhGmUMiHLFYNu47UaatWyHAatHHPYdiZo3xoj
+	 YtaTXOf3k01ODg6fWN4wl8FbquTXBwk5y/wFZ0U2jl8JyLf0litoWG7oht18t79OFNgCm
+	 xNo7BGCKJ9UhTENgLfiSmKlPKNRvgzL5rJU8JI+cL31RuaDH7pGc/JaN/WKT2kw3M2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=c6MY8akP;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=seanlyon.dev;
+	spf=pass smtp.mailfrom=seanlyon.dev;
+	dkim=pass header.d=seanlyon.dev header.i=@seanlyon.dev header.a=rsa-sha256 header.s=fm2 header.b=Z7HvnySz;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=j3hn2yKE;
+	arc=none smtp.remote-ip=103.168.172.149
+Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38BAB606A33A
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 03:39:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38BAB606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E14D606A680
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 03:41:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E14D606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=seanlyon.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seanlyon.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=c6MY8akP
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38af265f23cso2691264eec.1
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 19:39:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797997193; x=1798601993; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tjmRPRpEe6FOezvguj8qeFULT4Ac7L3aC9tGc/tu+m4=;
-        b=c6MY8akPkaHsi6wLaCWoF/LOskI6evQZ1H2jPmjQtDPqvB0S6vvv4REDCzI3tK3z9N
-         1QQ6CD/RkvRimOYoQZoi/ZTPsb3zNEfYr0MChrhZ8QFlh1MnLPkj2gst3YRM/JSjCkLV
-         IDv5r4EG9J56JP++uu9n9ar3iZwdXVsSY9ng/mspr1M8Ja2NvJdUw0xPq7eKj7AEyVXj
-         Au3LddbGvfzGKl2YYQGLVKlYODTibXuuWuuGyfYzH54C/WuMEoEFyDrJBgoSntifpgNU
-         JlbIxSAdVmpCzIOAdzJfW0be77ruE/NkUihg8t8FFo0+oWWyUAsJZtoPgXmfx5m/NFEa
-         pCqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797997193; x=1798601993;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tjmRPRpEe6FOezvguj8qeFULT4Ac7L3aC9tGc/tu+m4=;
-        b=PwOjWpS8ZeJc4LTLoYve24co7yeL+x3/1Q4YDeawTNM/HUsz3HpY6Ur7oyTSzXcnou
-         F12IqeytW4Z3XE7MgLUHYbnDQ38EydjIpUOF168BksSpQEuJCul3m6uMjxM46DsorV08
-         ICdQEvvZQUugYzOcorJ13gfnlNmiSYBBYBhqM5Ia9kXorpliI3RZblfQgbMlof1AOt+g
-         +dx6pLMElW+OjZHm+FXZQrhrcVTts03OTAikh9CoWVPOv4tQgPyngbfnCyA9ISP1zxAm
-         bY72Xt0W9ElXExKnBHoZXTyIxDxM+kSc05idd08QO88777WCoF14W7gulgu9mz8nt5NZ
-         zOnQ==
-X-Forwarded-Encrypted: i=1; AL+hErG2M+Jd7HICA7klO41/8m8nHUe+T5GaeRDnzcJu6pzfMDY4wNa9rpx7pSYf5S8wPvAGLpD9Fv0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGkhStYSDUScydFAVoGYKFXGyLXL4dTgd5MVLKVolIybSfe5EAR
-	yqjEglMzTXoSgQ/hdmE1s9UCFFKX3taCO3APgIIlzstMjK3c9cu0M8pEaqvzbA/izEek7PT3M4Q
-	EPll1wj0=
-X-Gm-Gg: AZFdTZfTLYm1z75KAYrdKE7YZza8Po89mNf6R4xlPLOlC2d67kKBXKwgGALmpNelCdQ
-	QMILweF8UZ7J4ieFS9ka+w8I6R26qmA1Uldjxbckcd/m/kjXKBB1KgQSqhaIg4OdrReqtATm/Vr
-	eqQjibUdAQLgXHyXbUbj3XDWhad0GBoLQWWwur6rkaJm2r4A2b08BIG7rKT+kxC363j8E1ymr4L
-	yVoKh9+QPxn0LqWoE94TACZIP1GA4VKbrbsO+k8wo6VU1+p7u8JbAVCOipS6BI5vINqNr7Ariof
-	xnhp2l+zAaSKIpfpbF+Qc0I+B+j2I4enbsHIBpfsFH08+etyV1T5PeVYjgoFrxoASWSRMMfTULX
-	CRZfLIXFHtC9Z4yrOX56CBBrGK5Eid8DSpTvb/S/Em9B9pX8X03mbmISXMczhQR++827MPFZYNa
-	buRKN0f5JmnRMRlOI0GSsMEBzV2rGNdHrs8GntfawdJbY6hwG0p3FTKfiL3yqqQ1X2o9wDBHdqZ
-	NvqkGQw6LGYABwWKVpliER3ntbC1PQAi7+WLns1/rWDvQ1b5+v7nrKgLXiPyAP0f8uBhx+n/33x
-	bTJt8p17uXr3YidTQ/5ArSAJc2v7feGB+hfGWOns3oZbJw66GSFKGzLLO7Lb/1knQCeX43lwqV9
-	/oWZJQEptl8tvDDpb2Jn2dDJUVnaIMsDm5xVkzUFiVOwOTEBC2BRVcYu56LRVDOdvcXWwjMuk
-X-Received: by 2002:a05:7300:504:b0:38a:b962:e61b with SMTP id 5a478bee46e88-38b1487af2bmr5941925eec.3.1797997193338;
-        Tue, 22 Dec 2026 19:39:53 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea477sm38377940eec.1.2026.12.22.19.39.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:39:52 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Kavish Sathia <kavishwer2301@gmail.com>
-Cc: io-uring@vger.kernel.org, asml.silence@gmail.com, 
- stable@vger.kernel.org
-In-Reply-To: <20261219122836.62140-1-kavishwer2301@gmail.com>
-References: <20261219122836.62140-1-kavishwer2301@gmail.com>
-Subject: Re: [PATCH] io_uring/poll: don't claim a wakeup without getting
- ownership
-Message-Id: <179799719269.13269.9719641066697871674.b4-ty@b4>
-Date: Tue, 22 Dec 2026 20:39:52 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=seanlyon.dev header.i=@seanlyon.dev header.a=rsa-sha256 header.s=fm2 header.b=Z7HvnySz;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=j3hn2yKE
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.phl.internal (Postfix) with ESMTP id 9E38FEC0398
+	for <stable@vger.kernel.org>; Tue, 22 Dec 2026 22:41:51 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Tue, 22 Dec 2026 22:41:51 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=seanlyon.dev; h=
+	cc:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm2; t=1797997311; x=1798083711; bh=vn1mqGjgCy
+	XftT4OyenQiF8mpNXizKT8r0Z6taJ4sEA=; b=Z7HvnySzo4+/lo3Gm/qpnmO5+b
+	ZXXNTwXIotVBlwtPlrVnAs/Nbo992Z2f/Wyj5fip8PYDZnDWXLLvMCcz2JAeOgpD
+	3flH2f9zFF2Nt4iC7B7nTnUCUxTJOp0e+iG0UtI1VmwEDiEiOolTGMGlGJ2XEgUT
+	uhuVYuT4MdRTA3cp6FDmiZP7EUQTyXKMFRk2gk1kXsb/NzcN15drhBqb6Dt5aZdy
+	kPMY6+gieSspUVTwOh7eQLFijeVSO+wNfEC4gMoEUe9+AQoGer2ZNt084dDE2c6T
+	IU3Jg6lVTQIdDtPFrVfh/egAGpSRe8v6Xi86kz9e4+YVToD9zWuEa8NItNxQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797997311; x=1798083711; bh=vn1mqGjgCyXftT4OyenQiF8mpNXizKT8r0Z
+	6taJ4sEA=; b=j3hn2yKEnfj5NIUYWq5/+OoX5ms+bALvPV5RH5Boj6Qv7V/0IzA
+	qL34pdq9r09rzLrhUPoTW0rMU5NXK1HRFtaNMtVsTp7EBPFei5I31CFEm0ekDGxh
+	7d45UmMOF+n9yatqhXQr853jiQ0iF8Pec0fQ35KpYa0S3Fm189PzeJigcF9yVNDU
+	UZzt3jJBjyPdxm7gVb2qGEzwmqSh4kLfdHrh6eaXQQniD4jUnsGrvSHXJXXqiGLv
+	5zMoPkBlYKaIJFjmq5h3yyhsD74sjoBiH41E/iAJYRTWJPFxH1Tzt5W2re94B2v0
+	9KVwupgqPlERN/QoasvBDwzvdeOJerJ/sbg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=seanlyon.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797997311; d=seanlyon.dev;
+	mf=PHNlYW5Ac2Vhbmx5b24uZGV2Pg==;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:bhte74zU38UTlDwbyT5K+lz4mFufCvLjeAgcQg1f1u8fO1h
+	qGwcom+d342aqjtOQEo9PpPkKDrGl+++MWE53WtCskCl5tCNY0M0ybFnUx60PD1A
+	n5j/8ZY6AogpVO+F/LYUBJDu67nj+dvh/qxFPDqWDS/L6Xpk9X5iFFJpoxmPnEHg
+	BbgnmItO1FWTiqZEbnCzDx4Zyu7zatc0jN018qdKal3Fco0sIW0s041RChej1g3W
+	SvcrbAeL+HIZyRt9OhNoiQhrwD3DE8IFy+vKRUgU37yNQPv5Y0Og9na9ZRcxNYy5
+	mc2xSMV/RglEtWFqN8cAshUS7nFLTmzvxWd5vkA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:PbRET+G7JL+x5xLIOEvWsZcFodrnR39FEyXlb0Tq6CA=:cW1/wFgq2mYml6JuoAQ4XCSFG7cOJQtWOtBZbWwQ0RQ=;
+X-ME-Sender: <xms:_0Ira7E4PjHSKQWJOD93oa9MeP1NYl1dWKI0unuLuuJ5CAIHCsIPEQ>
+    <xme:_0Ira0N4nHuBUo2Bgddj-updE_u-stwLG_pkUhiy2ugDIJA_PxA6asqoW9o9tu_1F
+    SoXej64ydbnPw7yz81qNiKt5EJQsvTw5wxL6IH15ajGuhI3jfMnrV0>
+X-ME-Received: <xmr:_0Ira4pNgzaOJ2H_oUTajeGwHZxuK7hS-7rHA1RcX4ejjwKqs9-s6rqloOuMJ9J9XQVVHRGZ3gtZXRQBub3o-rahGO1xmeWXf9RNznOv8kedo3NY>
+X-ME-Proxy-Cause: dmFkZTFqTLdMujE5uE5mki62TnfqhobgD3nDd/LFZSajZolC8OT8uePydBFCXuv62mhUfX
+    Vi51ciWThwabpQipJKn5mjnjYeZ4ZfVgrlJKJKvOWk8dJbE8JrIGxfXHOz/lGOUOdK5agF
+    E3hMUG+BT77HirhhD3VcPseHRjHzeQZESb0blH/l8j6TXYmiChdrfauofDNvGqhRRzyisz
+    gRVRXxg55zvK1apCWbAWdOQzHT7LEQErvlHE53HZluBa5sm5tBTm0XXyyEplcc5pEm+Nyv
+    QmB4hkGxqGkq+v5AMjCOVS4U9Wi/Z/ul3Aeu7VouXT+CExmQJxWmnXPBzBXd3orKoOwbB4
+    m2ThzIPbU7z01pLj6vo5RWyFO47zApV9ojDBA9cgNLCYQrk6uZcXPRKENT2kub5Uz72F2i
+    YGlO8wda1II2oEqZ3wVpATqg0XWZsd34lEoItI9a7rB0iSBE5r/4iNopRr/W39a28OhSmx
+    KsBG2prDwieNju4lGO4smSlk/CPKD0cmiu7EW3DHqx6wThMC55QwPMxHfG5Agg1qxEkVST
+    u32UE/SW/Cv7yCv0GeVZc+HsPJy3pxX6qQMsr0yOB/6b9WuaxZ9Szm+yw3G7HLVT8vW5os
+    PHAFNKE95mRcIsfB5POcIYdLYEmtOI8/tt5W2LNSUWzVtTI1exj3bSSggJ5g
+X-ME-Proxy: <xmx:_0Ira9DpPKh9PotdhkpHgucukPUdNzPCPfTU9byDHR0UWGBjUnzDrg>
+    <xmx:_0Ira5MmLMMC8YQBAymGt-Aueg7Fgm2h9vJAEsHTShn5NpkHcpBwXQ>
+    <xmx:_0IrazAVVI4fwTHcvj5-XyvNBN03LkLsevoUz5Z_-Z_CfUEwpukFgg>
+    <xmx:_0Ira_9G4FaOAnw__pchj1VCKJjkqSfACME2dFkSxVvcOXvA3D6J-Q>
+    <xmx:_0Ira2poZ4lL5Jtw-9b3L3Vmut0EFkPvNY-1idd1m5n5pWlI5TFUmfMk>
+Feedback-ID: i07c64b5b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 22 Dec 2026 22:41:50 -0500 (EST)
+Date: Tue, 22 Dec 2026 22:41:50 -0500
+From: Sean Lyon <sean@seanlyon.dev>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
+	patches@kernelci.org, lkft-triage@lists.linaro.org,
+	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 7.3 000/359] 7.3.11-rc1 review
+Message-ID: <aytC_uyhKjJ-9UF_@ncase>
+References: <20261221155105.993400613@linuxfoundation.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,32 +127,24 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 
-On Sat, 19 Dec 2026 20:28:36 +0800, Kavish Sathia wrote:
-> io_poll_wake() returns 1 even if it didn't get ownership of the request.
-> That tells the wait queue that an exclusive waiter was woken, so it
-> doesn't wake another one. But the owner may be about to end the request
-> without handling the event, and then the wakeup is lost.
-> 
-> With two accepts on one socket, this happens if a client connects after
-> one is cancelled, but before the task work for the cancel has run. It
-> also happens if a multishot accept ends with -EMFILE while a second
-> client connects. The other accept is never woken, even though a
-> connection is waiting.
-> 
-> [...]
+On Mon, Dec 21, 2026 at 04:48:20PM +0100, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 7.3.11 release.
+> There are 359 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 
-Applied to io_uring-7.5, thanks!
+Built, booted, and tested on hardware for x86_64:
 
-[1/1] io_uring/poll: don't claim a wakeup without getting ownership
-      commit: e7b9098db8b18fb4371855c8917f11a6a042a2d6
+- AMD Ryzen 9 5900X, Nvidia RTX 3080 (nouveau)
+- Intel N100
 
-Best regards,
--- 
-Jens Axboe
+No regressions found.
 
+Tested-by: Sean Lyon <sean@seanlyon.dev>
 
-
+Thanks!
+Sean
