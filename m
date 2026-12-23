@@ -1,71 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.177.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798055592;
-	b=hHw/FFvEt+1xnpsX0AxBUBrm66hm0aZTDHzVXC5xKXgFCtPZ3N9JzU2FWz/Bn0Bvn4ZT
-	 CbJI5NyZulc5Z1OZ+oFaCe4Q0zsZECO/4TFCQku2oiCid3VnynoV8UJCil8r6difS1uO5
-	 kRwTGN0UTvEk/BGVDrtnWxy00ZfG+/wS/EUEzAPKxT1lm/mwB0RYHF1lqmGRDRaefF7AC
-	 qssxzYYQ/666tY+tOq6eRnC/1XIBZB5+vlz4IKccFoc0riPaT5N5yBa/+axra4lq1+GoG
-	 mUEeQ48qHgJJuxYd4lZCp4zL6T+dSm/lfCqkPpU62DIjnQrur4VttghNqDPOtTIdz9w==
+	t=1798055593;
+	b=CJg/yB6zWpRf9cid/M4GYMSZxYUpCyvTKuOHU7dAgCKs6D6AaxsnJUc1536QNXW9V6Vr
+	 WRkl4O1J6vcEzac9cDXpwZwGwxs/lkbBsDkwmZ+rbwf/+5ckEEPD93m9FpdJVC4avVMeH
+	 +0VOuVRxfCK43Z3ttfhqI6Jo2/QfSM95ArjQz1UgVfAZebkkYCM1xT/x+3Tzkm/RKnXOi
+	 eoQpb61RAmr7LOvouIqEajX+D/0b6qW1QgFD1ZcDCp7YfgX7T4hQf3yUxKdJf+41QYhid
+	 RhOlzuEEg+aV9VIMMZxpRdVxuNEF5LpMhZY9LrG9m5oG9XtttWooT11zrlqxzSnF6/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798055592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798055593;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
 	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Reinject:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info;
-	bh=KMgkHKV/wl/CtAyO4GnJEC6Qxumg2DtTraIdTSCGzcw=;
-	b=ddGBP0KDoHkQgi9t5WC0m3Y+bxft8F9bhEU9xF4rGMQB5bP8vZfZ0AcRkPA/j49ndLSK
-	 H4OvnKteIU2W8Wp52wsDFTuVrqhHDmInLFABOr2U00wxDTEl5i8VYX6PINAe2qLOV1lUS
-	 Xm91U0aIqYk6s2Xjj6agS29lcW+J3kZEfZZlfDsK3gqHCykjzvktHOpUXH2mpoDw1azSw
-	 bFNSknppwRNdk5L9l7TVGP/1XOGKKPvEb5e0656o2U9+VHGPa+m4bJwCbmNuZFJp0fSXN
-	 eC8D3YJ1DjU8LPt29zNst0O6oN9y6P+ZespedNcDqAr5KuG85OMC2bwEoxs69KpL36Q==
+	 MIME-Version:Content-Transfer-Encoding:X-Proofpoint-Reinject:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID;
+	bh=GKbKbClZ4VEVkZB11N8DGaHaRcBnMPehUgbw4NRTdoI=;
+	b=Rs7HHl5ETztXIJ9Pkrzs7Flo0p0D1+Aelllt3SgC3Ei2YYENDaNrGWuzHlMNZC81HUOD
+	 WZtLfk5e4wND58aY9DFer9OdYymt/qob9AVtHHPH36ByK5eGbSPa0S84x0gkGgRwhgFgW
+	 lmIr2/fc9vcmiF80g5GGt1uQY7rHFEB98KqOL6hpEyEgtQ8IfgGE9FCUHZKxi3Ua9Vf+z
+	 unZ+eZ/JX4giZGsM24/xJr3Z5yyBw/q7AD7OKgVsuR3q1vqBGKhSdzQ05Z+PbGHJeCQ3P
+	 ezVQRwlXWfCue2mzagJLdXDZRXfDAQQrD5rSkiIPtqHALJg2CHVRLm0vbU9LL5CGzTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oracle.com;
 	spf=pass smtp.mailfrom=oracle.com;
-	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b="Uxsmc/+W";
+	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=sXUTvoOp;
 	arc=none smtp.remote-ip=205.220.177.32
 Received: from mx0b-00069f02.pphosted.com (mx0b-00069f02.pphosted.com [205.220.177.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D071606A336
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 19:53:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D071606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3973606A334
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 19:53:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3973606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=Uxsmc/+W
-Received: from pps.filterd (m0246630.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNBxxll2970461;
-	Wed, 23 Dec 2026 19:53:07 GMT
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=sXUTvoOp
+Received: from pps.filterd (m0246632.ppops.net [127.0.0.1])
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNC0Awr3961012;
+	Wed, 23 Dec 2026 19:53:08 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	corp-2026-11-19; bh=KMgkHKV/wl/CtAyO4GnJEC6Qxumg2DtTraIdTSCGzcw=; b=
-	Uxsmc/+WKiU9OhTNFGgOY6x+65/lO+xasGxoq1IQw3geXSetxe3ENb7iVJFONux/
-	mtT/gUVImLMp0XjEj5dQLHFbWe+r9LUiTlEurSYZoB/RUlGwc3M8X06D+7Lwh90t
-	R+NbMY40GNQlrAXmEnvRQlTBsu+HKn5xUQAZYL7xYtd17E5B2JzTH0BOWf5h6Ll9
-	kDtwR7PnJ+ASy5h+cmSo5wg/iqW78kD5dg1j2id1J6lXDbCPsECa/2CLqEkyRUge
-	7nb23ZZaKTLUkU6LpaJbD9G9hmW2OSWs9dTN+2CAvYYOpqwyZLVKHH4SR8VC/Fxb
-	zcGBLf4xeRneK6HzfAK2XQ==
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=corp-2026-11-19; bh=GKbKb
+	ClZ4VEVkZB11N8DGaHaRcBnMPehUgbw4NRTdoI=; b=sXUTvoOpmjaqoPrRK3xQU
+	weCsG+Qroabi0h4zeO7EQgRhWGOhoiZ6qnyPfZajP3dAeN/SM6yVsxB9lgro+Fei
+	KOBy+odYDyjvKcv5Q1pO4M+DjHECioCZdsW94wR1G1e5ERU43xq0Z+iuPyGYj8Gc
+	jF7ytreczM6ug/n8cZ4dCmAKnR35PalmGHGlPWuS9cYd/NetVd8XQV/ZjaSd62p2
+	h7WkWxdow/40LkB43Zwr47r+34fc7iGhVFb7MARIWpyCMNQwcYwCMCe6i5NgcCSc
+	I0t/PGFFDan1UHNb9HxalMubtwayWA/suTNTMfSry/jybjM1A9kLUh7KsnMnTy+Q
+	Q==
 Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jnkb1new5-1
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jnkddnfut-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Wed, 23 Dec 2026 19:53:06 +0000 (GMT)
+	Wed, 23 Dec 2026 19:53:08 +0000 (GMT)
 Received: from pps.filterd (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
-	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJO613150110;
-	Wed, 23 Dec 2026 19:53:06 GMT
+	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJO5XY150090;
+	Wed, 23 Dec 2026 19:53:07 GMT
 Received: from ca-dev112.us.oracle.com (ca-dev112.us.oracle.com [10.129.136.47])
-	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id 4jrk7f32gv-11;
-	Wed, 23 Dec 2026 19:53:05 +0000 (GMT)
+	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id 4jrk7f32gv-12;
+	Wed, 23 Dec 2026 19:53:07 +0000 (GMT)
 From: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
 To: stable@vger.kernel.org, gregkh@linuxfoundation.org, sashal@kernel.org
 Cc: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Subject: [RFC stable-queue 10/16] scripts: ai-review: add run, status and report commands
-Date: Wed, 23 Dec 2026 11:52:37 -0800
-Message-ID: <20261223195246.860138-11-harshit.m.mogalapalli@oracle.com>
+Subject: [RFC stable-queue 11/16] scripts: ai-review: document how to run and resume reviews
+Date: Wed, 23 Dec 2026 11:52:38 -0800
+Message-ID: <20261223195246.860138-12-harshit.m.mogalapalli@oracle.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261223195246.860138-1-harshit.m.mogalapalli@oracle.com>
 References: <20261223195246.860138-1-harshit.m.mogalapalli@oracle.com>
@@ -78,7 +77,6 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Proofpoint-Reinject: loops=2 maxloops=12
 X-Proofpoint-Virus-Version: vendor=baseguard
@@ -88,626 +86,327 @@ X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=999
  spamscore=0 phishscore=0 suspectscore=0 lowpriorityscore=0 mlxscore=0
  malwarescore=0 bulkscore=0 adultscore=0 classifier=spam adjust=0 reason=mlx
  scancount=1 engine=8.22.0-2612040000 definitions=main-2612230077
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA3NyBTYWx0ZWRfX6RRdYsYOeRze
- hDP40OwkyqrN6OmsAsrYng3+efoet2sA3P05OKCmo6fQ1H63+VbWZPnaU2omeQNQruGV2V7PdaF
- z8kHp2ofLeOjCLSe9Z8umk1BMs4B11V8AsiK//0mEQ6j7AoXB/JXO3wBQLYYxThc/Tp6hoE7Wh1
- FPChHA3pzyWvDLiFNZzViTNtx0aQtCsBLgs33NLl5QRErJ1nx7dMevdkfEoM1Bz+E/096r5PpEQ
- 6kHMptcn1wRDaMseRQkIPqqNyA7XsOyBoNCGmqbyiJo4KYPYim60eiTIRtGU+aPKkdK/435p5qw
- 3KLyew85uir9sHdC8GEPbu63w4ex4ENc7LLzkW+6GNUjL0XhfmpKdiuo3SsYDHGXfurzqpPfCMs
- EsAR02KS89a/OqhUKRMs5bXO30DAHlvUJJnCEVT5Cq3zfNLOn9rS+aV3H8ZzxfPCwtCVGtuV8bI
- a9tHtbo5c2tjnFstRYA==
-X-Authority-Analysis: v=2.4 cv=dP4zC+Zb c=1 sm=1 tr=0 ts=6b2c26a2 cx=c_pps
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA3NyBTYWx0ZWRfX1dutkwG5e1wn
+ vg7OSJtlKWI6ek1FZtTuVG1deryk7+qQZ4+Tx4iblyqq3ZI2/WRzAp3PRPuqw3BqzgVQ/GT69rG
+ voGrTfXqmoeyPij2F9hTA4UMETLtXA/sSzrn+BV41WG33LcC+7wX
+X-Proofpoint-GUID: 29XOTRJNY4tyCkBlYTajN7aJLhaOq3n1
+X-Authority-Analysis: v=2.4 cv=XqVvqlF9 c=1 sm=1 tr=0 ts=6b2c26a4 cx=c_pps
  a=XiAAW1AwiKB2Y8Wsi+sD2Q==:117 a=XiAAW1AwiKB2Y8Wsi+sD2Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=jiCTI4zE5U7BLdzWsZGv:22 a=x4eqshVgHu-cdnggieHk:22 a=yPCof4ZbAAAA:8
- a=a-nx3HGg6xzbPieu7WIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: Nirn0XI92Glnypw1Fhc6B_ISh7snRBuH
-X-Proofpoint-GUID: Nirn0XI92Glnypw1Fhc6B_ISh7snRBuH
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA3NyBTYWx0ZWRfX70FjTcfe78Ov
- c1wPeB8fUhSW/k5SdybOscClCSY/fWeczeoZIy9IAEsyjw9uz+wv/9ZxJJA8Ur9qrK53cTBwfmU
- IiHnTSkPQk+2gS4RSqfm5FjIUeyOVbbnDH1hSBxbfgEneDXpUjHH
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
+ a=3I1J8UUJPc9JN9BFgKH3:22 a=LG5T7v2SAAAA:8 a=JI1JYfJhAAAA:8 a=lttwdoMQAAAA:8
+ a=yPCof4ZbAAAA:8 a=6EuW3sXyL1YHlYVjeTgA:9 a=dooCaz2pC6urxjHRPqlL:22
+ a=jOpe5vr1e9WYMlR5yvPs:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA3NyBTYWx0ZWRfX/VzFICwC2fGy
+ lM3uR+bSbavvqE22FOoWxXUCPo9PkaAuiOm/FBw3pQEJPgqE0WwivqxW9YBqNKO0y5ENwLUm5nX
+ j7GI/OdcdFx2cRPdKpVLhjQVfi7GiyqGxnBYLHsRMxFv55hQGjVEBpH9a2xcTCjid/khAVyNySV
+ 9LR8pVuH64iBjFf7bSyJuNZa15geSE96av6n4wgoVBVg31nms0fBE45ezs4ccyogLktL6y6QTDl
+ OOj1VquBz0JMNpTbyhYJmTt4aPuNZ4Ltlxl4I/yTxqetuSlJY/3yhBMIU5LzTLWv6aSq/2Byl6l
+ zu7l+ZjbRfhqGw5BZ2l85egn7HlFTUV4rYNu9pCbAzMC8gA+J1YiVQsZprjzmyxzL4Fn4iS9ggn
+ d5Uwx9qpcCUcBib94cdqaIT+aSro5WLQDnRUOZ9AvpixaXvk8T8OKwd1NnZGyBZx9XJwWykxKVZ
+ 9h5hTVrokzXyOhN/9OA==
+X-Proofpoint-ORIG-GUID: 29XOTRJNY4tyCkBlYTajN7aJLhaOq3n1
 
-Add run_review.py to prepare queues, run reviews and inspect saved
-results. Let users list patches with --dry-run or prepare the kernel
-trees with --prepare-only before making any API calls.
+Walk through configuring providers, preparing kernel trees and
+running reviews. Explain which findings need a second look, when
+saved results can be reused and where to find the reports.
 
-Include draft replies in local reports so maintainers can read them
-without rerunning a review. The tool never sends mail.
+Include examples for scheduling reviews and checking the setup.
 
 Assisted-by: Codex:gpt-6.1-sol
 Signed-off-by: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
 ---
- scripts/ai-review/queue_review/cli.py      | 167 ++++++++++++++++
- scripts/ai-review/queue_review/state.py    |  13 ++
- scripts/ai-review/queue_review/workflow.py |  53 ++++-
- scripts/ai-review/run_review.py            |  12 ++
- scripts/ai-review/tests/test_cli.py        | 220 +++++++++++++++++++++
- scripts/ai-review/tests/test_workflow.py   |  36 +++-
- 6 files changed, 497 insertions(+), 4 deletions(-)
- create mode 100644 scripts/ai-review/queue_review/cli.py
- create mode 100755 scripts/ai-review/run_review.py
- create mode 100644 scripts/ai-review/tests/test_cli.py
+ scripts/ai-review/README.md | 282 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 282 insertions(+)
+ create mode 100644 scripts/ai-review/README.md
 
-diff --git a/scripts/ai-review/queue_review/cli.py b/scripts/ai-review/queue_review/cli.py
+diff --git a/scripts/ai-review/README.md b/scripts/ai-review/README.md
 new file mode 100644
-index 000000000000..be8ca410d96c
+index 000000000000..c9c135ae369f
 --- /dev/null
-+++ b/scripts/ai-review/queue_review/cli.py
-@@ -0,0 +1,167 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+# Copyright (c) 2026 Oracle and/or its affiliates.
-+from __future__ import annotations
++++ b/scripts/ai-review/README.md
+@@ -0,0 +1,282 @@
++# Stable queue AI review
 +
-+import argparse
-+import json
-+import sqlite3
-+import sys
-+import time
-+from pathlib import Path
++Review **every patch** listed in selected `queue-X.Y/series` files using direct
++OpenAI, Anthropic, or Gemini APIs. There is no subsystem, language, or
++compiled-path filter. The implementation is Python and uses the standard
++library only: no Codex executable, provider SDK, account subscription, or
++external database service is required.
 +
-+from .common import ReviewError, atomic_json, atomic_text, digest, git
-+from .config import STAGES, load
-+from .queue import fetch_evidence, inventory, kernel_repo, prepare, snapshot
-+from .state import State, workspace_lock
-+from .workflow import Redactor, Workflow, markdown, needs_attention, summary_rows
++The runner prepares complete queues, checks backport correctness, re-audits
++suspected problems, and independently verifies failed re-audits before writing
++maintainer reply drafts. It never sends mail or changes posted patches.
++AI results are evidence for human review, not a substitute for testing.
 +
++## Requirements and first run
 +
-+def parser():
-+    cli = argparse.ArgumentParser(
-+        description="Review every stable queue patch using API-key LLM providers."
-+    )
-+    cli.add_argument("command", choices=("run", "status", "report"))
-+    cli.add_argument("--config", required=True, type=Path)
-+    cli.add_argument("--queue", type=Path, default=Path(__file__).resolve().parents[3])
-+    cli.add_argument("--series", nargs="+", help="Override configured X.Y series")
-+    cli.add_argument(
-+        "--refresh", action="store_true", help="Fetch and fast-forward the clean queue checkout"
-+    )
-+    cli.add_argument(
-+        "--dry-run",
-+        action="store_true",
-+        help="Inventory pinned queue without writes, fetches, or API calls",
-+    )
-+    cli.add_argument(
-+        "--prepare-only", action="store_true", help="Prepare all selected queues without API calls"
-+    )
-+    cli.add_argument("--through", choices=STAGES, default="reviewer", help="Last stage to execute")
-+    cli.add_argument("--force", action="store_true", help="Ignore completed stage caches")
-+    cli.add_argument("--force-stage", choices=STAGES)
-+    cli.add_argument("--retry-bail", action="store_true")
-+    cli.add_argument(
-+        "--history",
-+        action="store_true",
-+        help="Include the latest 50 archived snapshots and attempts in status",
-+    )
-+    return cli
++Use Python **3.11 or newer**, Git **2.45 or newer** (for `--no-lazy-fetch`),
++and a Linux filesystem supporting `flock`.
++Kernel history, prepared worktrees, and retained reports can require substantial
++disk space. Keep the workspace on a local filesystem; network filesystems may
++not provide SQLite WAL and locking semantics.
 +
++From the stable-queue checkout:
 +
-+def main(argv=None):
-+    args = parser().parse_args(argv)
-+    redact = None
-+    try:
-+        cfg = load(args.config, args.queue)
-+        if args.series:
-+            import re
++```sh
++mkdir -p "$HOME/.config/stable-queue-review"
++cp scripts/ai-review/config.example.toml "$HOME/.config/stable-queue-review/config.toml"
++python3 scripts/ai-review/run_review.py run \
++  --config "$HOME/.config/stable-queue-review/config.toml" --dry-run
++```
 +
-+            if any(not re.fullmatch(r"\d+\.\d+", s) for s in args.series):
-+                raise ReviewError("--series requires X.Y versions")
-+            cfg["series"] = list(dict.fromkeys(args.series))
-+        redact = Redactor(cfg)
-+        root = cfg["workspace"]
-+        if args.command != "run":
-+            if not (root / "reviews.sqlite3").is_file():
-+                raise ReviewError("no review database exists in the configured workspace")
-+            if args.command == "status":
-+                state = State(root, readonly=True)
-+                result = state.counts()
-+                if args.history:
-+                    result["history"] = state.history()
-+                print(json.dumps(result, indent=2))
-+            else:
-+                summary = json.loads((root / "latest-summary.json").read_text())
-+                print(redact.text(markdown(summary, State(root, readonly=True))))
-+            return 0
-+        if args.dry_run:
-+            revision = snapshot(args.queue, require_clean=False)
-+            counts = {s: len(inventory(args.queue, revision, s)) for s in cfg["series"]}
-+            print(
-+                json.dumps(
-+                    {
-+                        "queue_revision": revision,
-+                        "series": counts,
-+                        "total_patches": sum(counts.values()),
-+                        "note": "HEAD only; uncommitted edits ignored; no fetch, apply or API calls",
-+                    },
-+                    indent=2,
-+                )
-+            )
-+            return 0
-+        with workspace_lock(root):
-+            revision = snapshot(args.queue, refresh=args.refresh)
-+            inventories = {s: inventory(args.queue, revision, s) for s in cfg["series"]}
-+            state = State(root)
-+            state.recover()
-+            repo = None
-+            if any(inventories.values()):
-+                repo = kernel_repo(cfg)
-+                if cfg["upstream_url"]:
-+                    git(
-+                        repo,
-+                        "fetch",
-+                        "--no-tags",
-+                        cfg["upstream_url"],
-+                        "+refs/heads/master:refs/ai-review/upstream",
-+                        timeout=1800,
-+                    )
-+                    fetch_evidence(repo, inventories, cfg["kernel_url"])
-+            prepared, errors = [], []
-+            for series, patches in inventories.items():
-+                print(f"prepare: {series}: {len(patches)} patches", flush=True)
-+                try:
-+                    if patches:
-+                        item = prepare(args.queue, revision, series, patches, cfg, repo)
-+                    else:
-+                        item = {
-+                            "id": digest([revision, series, "empty"]),
-+                            "series": series,
-+                            "queue_revision": revision,
-+                            "cases": [],
-+                        }
-+                    state.activate(item)
-+                    prepared.extend(item["cases"])
-+                except ReviewError as exc:
-+                    message = redact.text(str(exc))
-+                    errors.append(message)
-+                    print(f"preparation error: {message}", file=sys.stderr, flush=True)
-+            rows = [{"case": c, "stages": {}} for c in prepared]
-+            if not args.prepare_only and prepared:
-+                rows = Workflow(cfg, state, repo, args).run(
-+                    prepared, emit=lambda message: print(redact.text(message), flush=True)
-+                )
-+            summaries = summary_rows(rows)
-+            stage_results = [v for row in summaries for v in row["stages"].values()]
-+            unique_attempts = {
-+                value.get("attempt", value.get("artifact")): value
-+                for value in stage_results
-+                if not value.get("reused")
-+            }
-+            summary = {
-+                "queue_revision": revision,
-+                "series": cfg["series"],
-+                "created": time.time(),
-+                "prepared_only": args.prepare_only,
-+                "cases": summaries,
-+                "errors": errors,
-+                "inventory": state.counts(),
-+                "new_tokens": sum(v.get("total_tokens", 0) for v in unique_attempts.values()),
-+                "cached_results": sum(bool(v.get("reused")) for v in stage_results),
-+            }
-+            summary = redact.value(summary)
-+            report = redact.text(markdown(summary, state))
-+            output = root / "runs" / str(time.time_ns())
-+            atomic_json(output / "summary.json", summary)
-+            atomic_text(output / "summary.md", report)
-+            atomic_json(root / "latest-summary.json", summary)
-+            atomic_text(root / "latest-summary.md", report)
-+            print(f"Report: {output / 'summary.md'}")
-+            print(json.dumps(state.counts(), sort_keys=True))
-+            return 1 if errors or (not args.prepare_only and needs_attention(rows)) else 0
-+    except KeyboardInterrupt:
-+        print("Interrupted; completed stages are retained for resume.", file=sys.stderr)
-+        return 130
-+    except (ReviewError, OSError, ValueError, sqlite3.Error) as exc:
-+        text = str(exc)
-+        print("error: " + (redact.text(text) if redact else text), file=sys.stderr)
-+        return 2
-diff --git a/scripts/ai-review/queue_review/state.py b/scripts/ai-review/queue_review/state.py
-index aa597b36e67a..f6ac467c205a 100644
---- a/scripts/ai-review/queue_review/state.py
-+++ b/scripts/ai-review/queue_review/state.py
-@@ -124,12 +124,25 @@ class State:
-             ).fetchone()
-         if not row or (retry_bail and row["verdict"].upper() == "BAIL"):
-             return None
-+        return self._read_result(row)
++Edit the copied configuration to select actual model IDs available to your API
++account. The example selects the stable series active at the time of submission.
++Any stage can use any of the three providers, including the same provider and
++model for all stages. Models and reasoning capabilities are provider-specific;
++unsupported settings fail visibly rather than silently falling back.
 +
-+    def completed(self, attempt):
-+        """Read and validate an exact historical result, without changing its key."""
-+        with self.connect() as db:
-+            row = db.execute(
-+                "SELECT * FROM attempts WHERE id=? AND status='complete'", (attempt,)
-+            ).fetchone()
-+        return self._read_result(row) if row else None
++Set the configured API-key environment variables through your normal secret
++management. The defaults are `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, and
++`GEMINI_API_KEY`. Never put key values in TOML, Git, or command-line arguments.
++Keys are not required for inventory, preparation, status, reports, or cached
++reviews. Real model calls send patch information and inspected source evidence
++to the selected provider.
 +
-+    def _read_result(self, row):
-+        key = row["cache_key"]
-         root = Path(row["artifact"])
-         try:
-             result = json.loads((root / "result.json").read_text())
-             payload = {name: result[name] for name in ("verdict", "report", "draft_reply")}
-             if (
-                 result["cache_key"] != key
-+                or result["attempt"] != row["id"]
-                 or result["verdict"] != row["verdict"]
-                 or result["result_digest"] != digest(payload)
-                 or (root / "report.md").read_text() != result["report"] + "\n"
-diff --git a/scripts/ai-review/queue_review/workflow.py b/scripts/ai-review/queue_review/workflow.py
-index 4088cbf5bb00..fc7049f47f01 100644
---- a/scripts/ai-review/queue_review/workflow.py
-+++ b/scripts/ai-review/queue_review/workflow.py
-@@ -240,7 +240,10 @@ def needs_attention(rows):
-     return False
- 
- 
--def markdown(summary):
-+def markdown(summary, state):
-+    reviewers = {}
-+    drafts = {}
-+    unavailable = False
-     lines = [
-         "# Stable queue review",
-         "",
-@@ -248,8 +251,8 @@ def markdown(summary):
-         "",
-         "All series entries are included. Cached reviews retain their original evidence.",
-         "",
--        "| Series | Position | Patch | Correctness | Re-audit | Reviewer |",
--        "| --- | ---: | --- | --- | --- | --- |",
-+        "| Series | Position | Patch | Correctness | Re-audit | Reviewer | Reply draft |",
-+        "| --- | ---: | --- | --- | --- | --- | --- |",
-     ]
-     for case in summary["cases"]:
-         cells = []
-@@ -272,10 +275,54 @@ def markdown(summary):
-                     else text
-                 )
-             cells.append(text)
-+        reply = "—"
-+        reviewer = case["stages"].get("reviewer", {})
-+        if reviewer.get("status") == "complete":
-+            attempt = reviewer.get("attempt")
-+            if attempt not in reviewers:
-+                reviewers[attempt] = state.completed(attempt) if attempt else None
-+            result = reviewers[attempt]
-+            if (
-+                not result
-+                or result.get("stage") != "reviewer"
-+                or result["verdict"] != reviewer.get("verdict")
-+            ):
-+                reply = "unavailable"
-+                unavailable = True
-+            elif result["draft_reply"]:
-+                reply = f"[View draft](<{result['artifact']}/draft-reply.txt>)"
-+                drafts.setdefault(attempt, (case, result))
-+        cells.append(reply)
-         name = case["name"].replace("|", "\\|")
-         lines.append(
-             f"| {case['series']} | {case['position']} | {name} | " + " | ".join(cells) + " |"
-         )
-+    lines += ["", "## Reply drafts", ""]
-+    if not drafts:
-+        lines += ["No reply drafts available for this run.", ""]
-+    if unavailable:
-+        lines += [
-+            "Some saved reviewer results are missing or damaged; their drafts are unavailable.",
-+            "",
-+        ]
-+    for case, result in drafts.values():
-+        body = result["draft_reply"]
-+        fence = "```"
-+        while fence in body:
-+            fence += "`"
-+        lines += [
-+            f"### {case['series']} [{case['position']:04d}] {case['name']}",
-+            "",
-+            f"Classification: {result['verdict']}",
-+            "",
-+            f"[Draft file](<{result['artifact']}/draft-reply.txt>) · "
-+            f"[Review evidence](<{result['artifact']}/report.md>)",
-+            "",
-+            f"{fence}text",
-+            body,
-+            fence,
-+            "",
-+        ]
-     if summary["errors"]:
-         lines += ["", "## Preparation errors", ""] + ["- " + error for error in summary["errors"]]
-     lines += [
-diff --git a/scripts/ai-review/run_review.py b/scripts/ai-review/run_review.py
-new file mode 100755
-index 000000000000..0cbd44487272
---- /dev/null
-+++ b/scripts/ai-review/run_review.py
-@@ -0,0 +1,12 @@
-+#!/usr/bin/env python3
-+# SPDX-License-Identifier: GPL-2.0-only
-+# Copyright (c) 2026 Oracle and/or its affiliates.
-+import sys
++```sh
++# First validate queue application without calling any model.
++python3 scripts/ai-review/run_review.py run \
++  --config "$HOME/.config/stable-queue-review/config.toml" --prepare-only
 +
-+if sys.version_info < (3, 11):
-+    sys.exit("stable-queue AI review requires Python 3.11 or later")
++# Review all patches in all configured series; repeat to resume.
++python3 scripts/ai-review/run_review.py run \
++  --config "$HOME/.config/stable-queue-review/config.toml"
 +
-+from queue_review.cli import main
++# Restrict an invocation explicitly, or stop after one review phase.
++python3 scripts/ai-review/run_review.py run \
++  --config "$HOME/.config/stable-queue-review/config.toml" \
++  --series 6.12 --through correctness
++```
 +
-+if __name__ == "__main__":
-+    sys.exit(main())
-diff --git a/scripts/ai-review/tests/test_cli.py b/scripts/ai-review/tests/test_cli.py
-new file mode 100644
-index 000000000000..d00e4244ca4f
---- /dev/null
-+++ b/scripts/ai-review/tests/test_cli.py
-@@ -0,0 +1,220 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+# Copyright (c) 2026 Oracle and/or its affiliates.
-+"""Exercise the complete CLI with real Git and mocked HTTPS responses."""
++The default workspace is `$XDG_STATE_HOME/stable-queue-review`, falling back to
++`~/.local/state/stable-queue-review`. Set `workspace` to an absolute directory
++outside the stable-queue checkout to change it. Configured relative paths are
++resolved against the invoking working directory; absolute paths are preferable
++for scheduled execution. No runtime artifacts are written inside the checkout.
 +
-+import contextlib
-+import io
-+import json
-+import os
-+import unittest
-+from unittest.mock import patch
++## Queue preparation
 +
-+import test_queue
++The default queue source is the checkout containing this script. `--queue`
++selects another checkout. Normal runs require it to be clean, including
++untracked files, and pin its current commit. Dry-run reads committed HEAD,
++ignores uncommitted edits, and does not fetch, write, apply patches, or call APIs.
 +
-+from queue_review.cli import main
-+from queue_review.common import git
-+from queue_review.providers import AuthenticationError
-+from queue_review.state import State
++`--refresh` explicitly fetches `origin` and fast-forwards to the branch's
++configured upstream. Divergence stops the run without discarding local commits.
++While maintaining these scripts on a local feature branch, update or rebase
++that branch yourself and run without `--refresh`. Do not update the checkout
++concurrently with a review invocation.
 +
++The runner creates a full bare `kernel.git` in the workspace. It fetches each
++selected `linux-X.Y.y` branch and canonical upstream history, then applies every
++series entry in order in a detached worktree. `[base]` allows explicit existing
++kernel revisions for reproducing a historical queue. `kernel_url` can point to
++a local mirror; `upstream_url = ""` disables the upstream fetch when the
++required objects are already present. Missing upstream evidence produces BAIL.
 +
-+class CLITests(unittest.TestCase):
-+    def setUp(self):
-+        self.fixture = test_queue.QueueTests()
-+        self.fixture.setUp()
-+        self.addCleanup(self.fixture.doCleanups)
-+        f = self.fixture
-+        self.config = f.root / "settings.toml"
-+        config = f'workspace = "{f.workspace}"\nseries = ["6.12"]\nupstream_url = ""\n'
-+        config += f'[base]\n"6.12" = "{f.base}"\n'
-+        for stage in ("correctness", "reaudit", "reviewer"):
-+            config += f'[{stage}]\nprovider = "openai"\nmodel = "test-model"\nworkers = 1\napi_key_env = "TEST_QUEUE_KEY"\n'
-+        self.config.write_text(config)
-+        self.output = io.StringIO()
++With upstream fetching enabled, preparation checks the upstream IDs and
++`(cherry picked from commit ...)` trailers across all selected queues. It
++requests missing commits from `kernel_url` in one negotiated fetch and pins
++them under `refs/ai-review/evidence/` for retries. If the server declines the
++request, the runner warns and continues with local evidence.
 +
-+    def cli(self, command="run", *args):
-+        with contextlib.redirect_stdout(self.output), contextlib.redirect_stderr(self.output):
-+            return main(
-+                [command, "--queue", str(self.fixture.queue), "--config", str(self.config), *args]
-+            )
++Review tools never fetch on demand. A missing object in a partial clone could
++otherwise cause each worker to download overlapping kernel history. Existing
++partial clones can still download files during the base checkout. For complete
++file history, use a full clone for new workspaces. Preserve the original
++repository and its snapshot refs when migrating existing reviews.
 +
-+    def responses(self, reviewer_verdict="no-confirmed-defect", draft_reply=""):
-+        for stage, verdict in enumerate(("FAIL", "FAIL", reviewer_verdict)):
-+            yield {
-+                "status": "completed",
-+                "output": [
-+                    {
-+                        "type": "function_call",
-+                        "call_id": "evidence",
-+                        "name": "inspect_git",
-+                        "arguments": json.dumps(
-+                            {"operation": "file", "revision": self.fixture.base, "path": "sample.c"}
-+                        ),
-+                    }
-+                ],
-+                "usage": {"total_tokens": 10},
-+            }
-+            result = {
-+                "verdict": verdict,
-+                "report": "Source checked independently.",
-+                "draft_reply": draft_reply if stage == 2 else "",
-+            }
-+            yield {
-+                "status": "completed",
-+                "output": [
-+                    {
-+                        "type": "message",
-+                        "content": [{"type": "output_text", "text": json.dumps(result)}],
-+                    }
-+                ],
-+                "usage": {"total_tokens": 15},
-+            }
++The entire queue must apply. Conflicts are reported without fuzzy repair,
++three-way merges, or skipping entries; that series receives no AI reviews.
++Other successfully prepared series can continue. Previous active records are
++retained for a series whose preparation failed. A missing queue directory or
++an empty series is a successful empty inventory; an existing directory without
++its series file is an error.
 +
-+    def test_full_pipeline_resume_retirement_and_reappearance(self):
-+        with (
-+            patch.dict(os.environ, {"TEST_QUEUE_KEY": "dummy-test-secret"}),
-+            patch("queue_review.providers.HTTPTransport.post", side_effect=self.responses()) as api,
-+        ):
-+            self.assertEqual(self.cli(), 0, self.output.getvalue())
-+            self.assertEqual(api.call_count, 6)
-+            self.assertEqual(self.cli(), 0, self.output.getvalue())
-+            self.assertEqual(api.call_count, 6)
-+            state = State(self.fixture.workspace, readonly=True)
-+            self.assertEqual(state.counts()["attempts"], {"complete": 3})
-+            series = self.fixture.queue / "queue-6.12/series"
-+            series.write_text("")
-+            git(self.fixture.queue, "commit", "-am", "retire queue")
-+            self.assertEqual(self.cli(), 0)
-+            self.assertEqual(state.counts()["active"], 0)
-+            self.assertEqual(state.counts()["archived_occurrences"], 1)
-+            series.write_text("fix.patch\n")
-+            git(self.fixture.queue, "commit", "-am", "restore queue")
-+            self.assertEqual(self.cli(), 0)
-+            self.assertEqual(api.call_count, 6)
-+            summary = json.loads((self.fixture.workspace / "latest-summary.json").read_text())
-+            self.assertEqual(summary["new_tokens"], 0)
-+            self.assertEqual(summary["cached_results"], 3)
-+            self.assertEqual(self.cli("status", "--history"), 0)
-+            self.assertEqual(self.cli("report"), 0)
-+            for transcript in (self.fixture.workspace / "artifacts").glob("*/transcript.jsonl"):
-+                self.assertNotIn("dummy-test-secret", transcript.read_text())
++Prepared snapshots have retained Git refs and JSON manifests. Identical queue
++and base snapshots reuse preparation. Worktrees are removed after preparation;
++pinned commits remain available for historical evidence. A machine crash may
++leave an unused worktree under `worktrees/`; inspect it and use Git's worktree
++commands to remove it when no run is active.
 +
-+    def test_provider_setup_failure_reports_cancelled_patches(self):
-+        f = self.fixture
-+        (f.source / "sample.c").write_text("\nint value = 2;\n")
-+        git(f.source, "commit", "-am", "change value again")
-+        queue = f.queue / "queue-6.12"
-+        (queue / "second.patch").write_bytes(git(f.source, "format-patch", "-1", "--stdout").stdout)
-+        (queue / "series").write_text("fix.patch\nsecond.patch\n")
-+        git(f.queue, "add", ".")
-+        git(f.queue, "commit", "-m", "queue second patch")
++## Review stages
 +
-+        error = "API authentication failed (HTTP 401)"
-+        with (
-+            patch.dict(os.environ, {"TEST_QUEUE_KEY": "dummy-test-secret"}),
-+            patch(
-+                "queue_review.providers.HTTPTransport.post", side_effect=AuthenticationError(error)
-+            ) as api,
-+        ):
-+            self.assertEqual(self.cli(), 1, self.output.getvalue())
-+            api.assert_called_once()
++1. **Correctness:** compare each applied backport with its upstream change and
++   inspect the completed queue. All queue entries are included, including docs
++   and patches without resolved upstream provenance; insufficient evidence is
++   BAIL, not an implicit skip.
++2. **Re-audit:** independently verify correctness FAIL and BAIL results with deep
++   root-cause and impact analysis, excluding exploitability scoring and
++   reproducer design. A correctness PASS stops. A re-audit BAIL remains
++   unresolved and can be retried explicitly.
++3. **Report reviewer:** after re-audits finish, run the bundled
++   `reaudit-report-reviewer` instructions for final re-audit FAIL cases only.
 +
-+        summary = json.loads((f.workspace / "latest-summary.json").read_text())
-+        failed, cancelled = (item["stages"]["correctness"] for item in summary["cases"])
-+        self.assertEqual(failed["status"], "error")
-+        self.assertEqual(failed["error"], error)
-+        self.assertEqual(cancelled["status"], "cancelled")
-+        self.assertNotIn("artifact", cancelled)
-+        output = self.output.getvalue()
-+        self.assertIn(f"error: {error} artifact={failed['artifact']}", output)
-+        self.assertIn(
-+            "correctness: [0002] error: stage stopped after provider setup failure",
-+            output.splitlines(),
-+        )
-+        self.assertTrue((f.workspace / "latest-summary.md").is_file())
++Correctness and re-audit return PASS, FAIL, or BAIL. FAIL describes a verified
++backport defect remaining in the completed queue. Reports separately identify
++intermediate defects repaired by later queued patches. Reviewer classifications
++are `confirmed-incomplete`, `confirmed-wrong-adaptation`,
++`confirmed-pre-existing-downstream`, `confirmed-inherited-upstream`,
++`needs-maintainer-confirmation`, `bail`, and `no-confirmed-defect`.
 +
-+    def test_report_shows_existing_and_cached_drafts_and_excludes_superseded_drafts(self):
-+        draft = (
-+            "This backport misses the required reference release.\n\nPlease check the error path."
-+        )
-+        with (
-+            patch.dict(os.environ, {"TEST_QUEUE_KEY": "dummy-test-secret"}),
-+            patch(
-+                "queue_review.providers.HTTPTransport.post",
-+                side_effect=self.responses("confirmed-incomplete", draft),
-+            ) as api,
-+        ):
-+            self.assertEqual(self.cli(), 1, self.output.getvalue())
-+            report = self.fixture.workspace / "latest-summary.md"
-+            self.assertIn(draft, report.read_text())
-+            self.assertIn("draft-reply.txt", report.read_text())
-+            self.assertEqual(self.cli(), 1, self.output.getvalue())
-+            self.assertEqual(api.call_count, 6)
-+            self.assertIn(draft, report.read_text())
++Only confirmed or explicitly qualified maintainer-confirmation findings can
++have reply drafts. Reports and drafts distinguish backport defects from
++pre-existing downstream and inherited upstream issues. Drafts use compact,
++verified source comparisons and explain prerequisite behavior and later fixes
++beside the relevant finding. The earlier FAIL remains visible even when the
++final reviewer disproves it. Without a posted stable-review message, the draft
++is unthreaded; no recipients or sender identity are invented.
 +
-+        # Old summaries already have the attempt references needed to find drafts.
-+        report.write_text("Old report without drafts.\n")
-+        self.output.seek(0)
-+        self.output.truncate()
-+        with patch("queue_review.providers.HTTPTransport.post") as api:
-+            self.assertEqual(self.cli("report"), 0, self.output.getvalue())
-+            self.assertIn(draft, self.output.getvalue())
-+            api.assert_not_called()
-+        self.assertEqual(report.read_text(), "Old report without drafts.\n")
++The bundled skills are full copies of the installed review skills, including
++all Markdown references. `skills/source-manifest.json` records their source
++and SHA-256 hashes. `skills/runner-adapter.md` translates their execution
++examples to this runner and takes precedence for tool use, JSON output, and
++completed-queue verdict scope. Reports retain isolated-commit defects and
++later repairs separately, complete semantic mapping and causality tables,
++and evidence-backed security assessments and unexecuted validation plans.
 +
-+        with (
-+            patch.dict(os.environ, {"TEST_QUEUE_KEY": "dummy-test-secret"}),
-+            patch(
-+                "queue_review.providers.HTTPTransport.post", side_effect=list(self.responses())[4:]
-+            ),
-+        ):
-+            self.assertEqual(
-+                self.cli("run", "--force-stage", "reviewer"), 0, self.output.getvalue()
-+            )
-+        self.output.seek(0)
-+        self.output.truncate()
-+        self.assertEqual(self.cli("report"), 0)
-+        self.assertNotIn(draft, self.output.getvalue())
-+        self.assertIn("No reply drafts available for this run.", self.output.getvalue())
-+        self.assertTrue(list((self.fixture.workspace / "artifacts").glob("*/draft-reply.txt")))
++Models receive a read-only `inspect_git` tool for commit metadata, source,
++diffs, literal/regex searches, history pickaxe queries, blame, and ancestry.
++Non-file output is paginated using `next_offset`; file reads use line ranges.
++Caller and renamed-symbol inspection uses pinned searches and source reads.
++There is no semantic vector index, automatic call graph, arbitrary shell,
++filesystem-writing, build, or exploit tool. Unresolved equivalence requires
++BAIL. Full skill text does not establish identical model behavior or accuracy;
++structural tests verify prompt inclusion, not real review quality.
 +
-+    def test_report_marks_missing_or_damaged_drafts_unavailable(self):
-+        draft = "The downstream error path still leaks a reference."
-+        with (
-+            patch.dict(os.environ, {"TEST_QUEUE_KEY": "dummy-test-secret"}),
-+            patch(
-+                "queue_review.providers.HTTPTransport.post",
-+                side_effect=self.responses("confirmed-wrong-adaptation", draft),
-+            ),
-+        ):
-+            self.assertEqual(self.cli(), 1, self.output.getvalue())
-+        path = next((self.fixture.workspace / "artifacts").glob("*/draft-reply.txt"))
-+        for damaged in (False, True):
-+            with self.subTest(damaged=damaged):
-+                if damaged:
-+                    path.write_text("damaged draft")
-+                else:
-+                    path.unlink()
-+                self.output.seek(0)
-+                self.output.truncate()
-+                with patch("queue_review.providers.HTTPTransport.post") as api:
-+                    self.assertEqual(self.cli("report"), 0, self.output.getvalue())
-+                    api.assert_not_called()
-+                self.assertIn("missing or damaged", self.output.getvalue())
-+                self.assertNotIn(draft, self.output.getvalue())
-+                self.assertNotIn("[View draft]", self.output.getvalue())
++## Reuse, retirement, and history
 +
-+    def test_dry_run_never_prepares_or_calls_api(self):
-+        with (
-+            patch("queue_review.cli.kernel_repo") as prepare,
-+            patch("queue_review.providers.HTTPTransport.post") as api,
-+        ):
-+            self.assertEqual(self.cli("run", "--dry-run"), 0)
-+            prepare.assert_not_called()
-+            api.assert_not_called()
-+        self.assertFalse((self.fixture.workspace / "reviews.sqlite3").exists())
++A patch identity is **stable series + `git patch-id --stable`**. Filenames,
++positions, generated commit IDs, and queue revisions are not its identity.
++Empty/unsupported patch-ID output falls back to an exact raw-content hash.
 +
-+    def test_prepare_only_does_not_require_credentials(self):
-+        with patch("queue_review.providers.HTTPTransport.post") as api:
-+            self.assertEqual(self.cli("run", "--prepare-only"), 0, self.output.getvalue())
-+            api.assert_not_called()
-+        self.assertEqual(State(self.fixture.workspace).counts()["active"], 1)
-diff --git a/scripts/ai-review/tests/test_workflow.py b/scripts/ai-review/tests/test_workflow.py
-index 7076670511a7..50a437b96278 100644
---- a/scripts/ai-review/tests/test_workflow.py
-+++ b/scripts/ai-review/tests/test_workflow.py
-@@ -14,7 +14,7 @@ from queue_review.common import ReviewError
- from queue_review.config import STAGES
- from queue_review.providers import HTTPTransport
- from queue_review.state import State
--from queue_review.workflow import Redactor, Workflow, needs_attention, summary_rows
-+from queue_review.workflow import Redactor, Workflow, markdown, needs_attention, summary_rows
- 
- 
- class WorkflowTests(unittest.TestCase):
-@@ -188,3 +188,37 @@ class WorkflowTests(unittest.TestCase):
-         )
-         self.assertEqual(len(events), 6)
-         self.assertEqual(len(rows), 3)
++An unchanged identity reuses completed stage results only when its parent,
++result and final-queue trees and exact patch bytes also match. Changes in
++surrounding code or metadata trigger fresh reviews, including when Git's
++whitespace-normalizing patch ID is unchanged. An identical source snapshot
++can reuse an earlier report; the report retains its original commit pins
++and snapshot rather than rewriting historical evidence.
 +
-+    def test_report_includes_each_series_draft_once_and_preserves_email_formatting(self):
-+        def agent(item, stage, *args, **kwargs):
-+            result = self.fake_agent(item, stage, *args, **kwargs)
-+            if stage == "reviewer":
-+                result.update(
-+                    verdict="needs-maintainer-confirmation",
-+                    draft_reply=f"Please check {item['series']}.\n\n> Earlier reply\n```c\ncode();\n```",
-+                )
-+            return result
++Results are never shared across stable series. Changed provider/model,
++endpoint, reasoning/budget settings, runner code, tool contract, skill contents,
++or preceding-stage evidence invalidate the affected stage's cache. Credential
++rotation and worker-count changes do not. Missing or damaged report artifacts
++are not reusable. Results from the old Codex workflow are not imported.
 +
-+        cases = [case(), {**case(), "series": "6.6"}, {**case(), "position": 2}]
-+        rows = Workflow(self.cfg, self.state, None, self.options, agent).run(
-+            cases, emit=lambda message: None
-+        )
-+        report = markdown(
-+            dict(
-+                queue_revision="q",
-+                cases=summary_rows(rows),
-+                errors=[],
-+                new_tokens=0,
-+                cached_results=0,
-+            ),
-+            self.state,
-+        )
-+        self.assertEqual(report.count("[View draft]"), 3)
-+        self.assertEqual(report.count("Please check 6.12."), 1)
-+        self.assertEqual(report.count("Please check 6.6."), 1)
-+        self.assertIn("### 6.12 [0001] fix.patch", report)
-+        self.assertIn("### 6.6 [0001] fix.patch", report)
-+        self.assertIn("Classification: needs-maintainer-confirmation", report)
-+        self.assertIn(
-+            "````text\nPlease check 6.12.\n\n> Earlier reply\n```c\ncode();\n```\n````", report
-+        )
++```sh
++# Deliberately reassess all patches, including unchanged identities.
++python3 scripts/ai-review/run_review.py run --config /path/to/config.toml --force
++
++# Reassess only the final reviewer; normal prerequisite stages still run/resume.
++python3 scripts/ai-review/run_review.py run --config /path/to/config.toml \
++  --force-stage reviewer
++
++# Reassess completed BAIL results explicitly; correctness BAIL already advances to re-audit.
++python3 scripts/ai-review/run_review.py run --config /path/to/config.toml --retry-bail
++
++python3 scripts/ai-review/run_review.py status --config /path/to/config.toml --history
++python3 scripts/ai-review/run_review.py report --config /path/to/config.toml
++```
++
++`report` renders the latest saved run, with links to reply draft files and the
++draft bodies under **Reply drafts**. It reads saved reviewer results, so existing
++runs also show their drafts without new API calls. Missing or damaged reviewer
++artifacts are marked unavailable. A run covering several series includes their
++drafts together; separate runs keep separate summaries in `runs/<run>/`.
++
++SQLite is included with Python. It stores compact occurrence metadata, stage
++attempts, and report references with atomic transactions; transcripts live in
++files. Concurrent workers use separate short-lived connections. One workspace
++lock prevents overlapping invocations from starting duplicate work.
++
++When a patch leaves a successfully prepared queue, its occurrence leaves the
++active inventory. Its review records, snapshots, and evidence remain archived.
++If the patch returns unchanged to the same series, those results remain
++reusable. Unselected series retain their previous inventory. There is no
++automatic history deletion or destructive database trimming. `status --history`
++shows the latest 50 snapshots and attempts, including artifact locations.
++
++## Artifacts, limits, and scheduling
++
++The workspace contains:
++
++- `reviews.sqlite3`: indexed metadata and completion state.
++- `snapshots/`: immutable queue/base manifests.
++- `artifacts/<attempt>/`: tool transcript, validated result JSON, Markdown report,
++  and an optional reply draft. Failed attempts have an error record instead.
++- `runs/<run>/summary.{json,md}` and `latest-summary.{json,md}`: batch summaries.
++- `kernel.git` and temporary `worktrees/`: prepared source and retained Git refs.
++
++Completed artifacts are written atomically before the database marks success.
++Interrupted and failed attempts are never cache hits. Resume retains completed
++work. Ctrl+C cancels pending jobs and stops active agents between operations;
++an in-flight network request may take up to its configured timeout to return.
++A crash between an API response and durable completion can repeat that API
++request on resume; exactly-once remote billing cannot be guaranteed.
++
++Each stage has worker, request-size, output-token, tool-round, and accumulated
++reported-token limits. `timeout` is per HTTP request, including retries.
++The accumulated-token limit stops the next request once reached; the final
++request can exceed it. Large evidence is explicitly truncated, never silently
++summarized. Budget exhaustion is an execution error, not PASS or BAIL.
++Transient rate limits and server/network failures retry with bounded backoff.
++Authentication or provider-configuration failure stops further pending jobs
++in that stage. Keys are redacted from saved text. API error bodies and free-form
++error messages are not logged; bounded error code/type/parameter, request ID,
++request size, output-token setting, and fixed diagnostic descriptions are
++included when available. Errors and artifact paths are printed at completion.
++
++The runner prints each completion and a heartbeat while waiting on AI work.
++Exit codes: **0** for completed selected work without unresolved findings,
++**1** for preparation/review errors or unresolved findings, **2** for setup
++errors, **130** for interruption. Prepare-only success does not imply AI review.
++Use `--force` to repeat analysis even when the source and review settings match.
++
++Example cron entry (replace paths and supply keys securely in its environment):
++
++```cron
++17 */6 * * * /path/to/python3.11 /path/to/stable-queue/scripts/ai-review/run_review.py run --config /path/to/config.toml >> /path/to/review.log 2>&1
++```
++
++Do not put credentials in crontab. Add `--refresh` only on a branch that can
++fast-forward to its configured upstream.
++
++## Maintenance and tests
++
++Files have narrow responsibilities: `queue.py` prepares Git snapshots,
++`state.py` owns SQLite, `providers.py` implements the three HTTP protocols,
++`git_tools.py` exposes source inspection, `agent.py` drives one review,
++`workflow.py` schedules stages and renders summaries, and `cli.py` coordinates
++a run. `config.py` validates settings; `common.py` holds small shared helpers.
++There is no plugin discovery, agent framework, or migration service.
++
++Run the dependency-free tests from this directory:
++
++```sh
++python3 -m unittest discover -s tests -v
++```
++
++Tests use temporary Git repositories and mocked HTTP calls. They cover ordered
++application, conflicts, cache reuse and invalidation, retirement and reappearance,
++resume, provider conversation preservation, budgets, errors, redaction, and the
++complete CLI pipeline. They do not call live APIs. Optional developer checks:
++
++```sh
++ruff check .
++ruff format --check .
++```
++
++Provider protocol references:
++[OpenAI Responses function calling](https://developers.openai.com/api/docs/guides/function-calling),
++[Anthropic client tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use),
++and [Gemini function calling](https://ai.google.dev/gemini-api/docs/function-calling).
++The bundled review instructions cover semantic equivalence, independent
++re-audit, and evidence-backed maintainer reply drafting.
 -- 
 2.55.0
 
