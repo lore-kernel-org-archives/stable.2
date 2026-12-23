@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798017020;
-	b=tkMwuU8SjkBKIxuT1rbRbZHMHbK9U2CxsBJ9P373iqIzXVLJ+ZM1DT8y9DAdfpAGgUNm
-	 abDsoJFL74FtqeDlNyBj2UaOMYS0uDzvnv71EkZyqse3rxdZOqdjCdwHGTNC42zEikxqM
-	 RQH0cMZTLxB3wWQ9zCRYxV3pg+u+BlM2QSBy6t6s/WO+fGSLSzcFmH12rSLTghd/S39Kv
-	 t+038+IxoyLiUtrH1KRkRwumeydZywiI0zKiLH71QMGCT73gLdUGtB1IEIXuRdGDPrVYZ
-	 UcNaSQh+eym1545s4ZwI96tZ/CQEacvItwdovVJbl1nFiY9D+FOLsThjzoh9o4f0Oaw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798017020;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=xTrIMjgUKmASyyRyIbFGn8cEGFpFVy02DIBJGM4FFBw=;
-	b=oNSTYywE6eiqTyTNdJwXV4S5U/A1F8osnuQ+kHRgG/GSFBSVBQJh7s4LluNXPMJG8utS
-	 q88CD0ILpl4w1fvPkzX8ExfQntxS1A/EWSLO/oBZu3brDDdoloxRmi/oojIw9zW81tD78
-	 /37lC2UuT4l2k541Yxylxehfq1qt0eXiJllz1N1te/rpA8OgcfMJFzkCH8hcObYMjHUBx
-	 2iy59dZ+t9L5FlmDoHlZAZt9pXPRWjTy3VXYZezbwG5Nv8SrcDoJYuH8mAgYdkOcbwbrS
-	 7bGEAXh2ovmFjsYu/2iQHRmLqR9y3AS1rLgPZdWrBYPT5p8lYhqRhQ986HVoBfXghXg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oZQr1mN0;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798017476;
+	b=Kk6RP9vSnKqS7Yia1wMaJwT4wLwpWb326BMt3A1TzTF8yzemhzUid846DlEOyfTLE7JF
+	 0wSxy/NKDF3SvmJBJd8YSMmP0Qmx2eC2V8l9iAxjkOGQGfOeYMnAlxlEeYucjz47CWJsZ
+	 esLJeLleqfi1HoQONcOT3pnEqbsa+wK0jywnDW4/70O3QuqxF2QSLr5oy7YdwSI69XCTL
+	 O+03jCaZMwtiBgI2Q0fdV2IWWggZtQ3HTVBp7rIrLMophXB1rs5DgFVrxGlCU3BVYIZyj
+	 m4d2xvbF9V/hDKR+EGD/3gCCOBTiBWh6JAvlqRbG8oF/FzXkFe9CGXrfn6izd6Gr4+g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798017476;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=kC4JC6P5J07l88p9z1i7hF1nRbJz5AQVOwd/BwU5u/4=;
+	b=NU2S4qSS+2jy5DxYRTBB3WQJFdWbttFk6cWVuMgbU5GNHVkkq/CEJOG94XTz2aimmyab
+	 yH8RYBGL/16x43cwHrlmazF1CUEV64It6F2JlNL9gN5NjfunoCNOM/VwBIk/A8k9IcHxS
+	 VKg5Ihju4oE1zUIe26ICzY6/sfodX22+3OPqqQ5Pjk1xy1BL3goNyZixRmqrn2DKe45JC
+	 RYMozifMvCgn1EmHBJGwfswAQ9O8UCiFmPIDIQwfwluwefVfchKWKBT4j8IDpCl7yMP0T
+	 MdqfcG9xvWBZOc3o+abbBw1t9WF7LAITg9O1FRmgzWCtecFDB3mOcaRFrwn9jujAHew==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UEsM1/a8";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8452606A31A;
+	Wed, 23 Dec 2026 09:17:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEsM1/a8
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798017476;
+	b=XwL9w1obCTubEaLfxKGGZyK6+PZtntVLDR+oJlaKPatRBjO9NiszSWKG9jw92XLVYikT
+	 KScjFTkmXKJ7PD6vm/HiV7aSv8qOdXXsAEL1F/QDVo7qm2XoQyfBx0jRuNkm0jWgZoVfv
+	 R9Lql86flDKm+dPIDGwTVmrVne00+8qubKTaJZwLyBKtwzpj9vVzZ37SSIpZZQtWdQRjO
+	 9qO2s/gqLKAWJ0Zt2+fpFhrJhdiYOuCj4Zk1zdeouBEW22vfKVr5JdvNalNseSWRxyh/g
+	 KranKWjosD8A303uIP/bB4D1sY9TFSJ38++irRAj2pp6PIrfNHsjaQP1HMBAe+oiA2Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798017476;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=kC4JC6P5J07l88p9z1i7hF1nRbJz5AQVOwd/BwU5u/4=;
+	b=xG2HawtsK6NC1F6tY9xvem6Zv1xaC5MVAIRTWugXnFQTxnwtkP+SIDMgb12AFA5uBPxw
+	 QJ8deF3v/zQvoUrpX57oz+u/tJI3CjPLuNYFxR0wBJ+A+zY/LOIey+UINpg1OEawFD7Hl
+	 r2EMHFfBzJ4umlrA6xRiv+hgHvarN7a7eMylviKAu3YVsbp8444AUe5PHATp9+PL6vl3f
+	 XHPFG3DFlhmot1oAQSW8fuM41w4KGryMNoJ5DV511iY1OBCKDzbULt0DHYCV7Hi44iiFW
+	 XpklZoPWbw9Y1RgnGaH9G6qkXB+xJPFadbGhZqo47mvLk0FEPHmBbrfZNsEgQ/I+iWA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2961D606A33D
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 09:10:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2961D606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oZQr1mN0
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so3903565e9.1
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 01:10:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798017018; x=1798621818; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xTrIMjgUKmASyyRyIbFGn8cEGFpFVy02DIBJGM4FFBw=;
-        b=oZQr1mN0Z2ZaWxd1SqoBXyvObd/sLqArQlqDnSzrxswDPJ219S4fXNdYyxWvCgi4nk
-         XIl6b9KAtFsHU6sqR/K3IyQZJcSzkvhbPvX3L3ORUMYgWNYYo3kw13KRyNuk8kxuTAuz
-         uesOYYo4BGtLknRbiHiXj0euiCxnDhOOlTIH51eQCAzOQrZSTNUTMkrOaYVK7+p+T4D0
-         m+npPhV/RBrrFPngEgm0IC2knqeBhKn0YqbZJLg3yeubsBGam6RVSCDKyEoEvVbQ0Kb9
-         ue22K6fT/8wBL1bGGqr5UeLPS4PEo0aeaPj6Ra5IsKtKphEeBWJOyAYLGIJR5nLmwkzo
-         Us/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798017018; x=1798621818;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xTrIMjgUKmASyyRyIbFGn8cEGFpFVy02DIBJGM4FFBw=;
-        b=LDX/vltqy2Dp6aQz6eVZfvAOOEKVUocpoB9m/Qf/yg0UF6og34gqL6KgQjbudi1GuU
-         DNENwVR/ESHbyNqhK/nGQAk5S9/YJ3MH/nzWJ/ZQVmVuYmZzJr2zdEfc42LRPl23Tv1M
-         2OTU+QGREU9ZajLXBNLBQdg+o4sg3p1eYAzCBu2ZxjjLP0wd4jel65jx+DTyVb96A1il
-         6s1bYBbD2f6+Z36Ht6KF4BEjaFr8pt4ynppyZgOqwL1Tj/AkUNEFSVH+IfPam1K6w/XO
-         HyfjAC86HKPZ90VjquLCC6IdUxEZRuHQAdd6PS381zPEJ4/YPQ5b+aKsaIeKdN86OW0L
-         UPQg==
-X-Forwarded-Encrypted: i=1; AL+hErH1nM8VpL5IE2EoN8QmmR/KGFwRmXPHgYL2gqmmdn7PDms5WJN2MFDovY9IizUnRE2bejjGpOI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlwzSzfoQBs0ZPV/l4QzBXu1q698UPBs5ctAUSLYRa9nbMWBpo
-	4giYwOLlvZIQl9GUOc1mkKKVQdcpZxF2Sm1fG4HoMjLW3pCOZjzWrEJp
-X-Gm-Gg: AZFdTZfjpwm3W9SJnWLxvLRcewWrnhrDYBtxb+jdKOy0Xomq9CdyPvhc9wV9iL1NJo1
-	NBPQ1qQbb6epxSNJ+cqDKpMGLSe3PdjOiBSIVZeDXKnBV/XgxFFi5abmH3GpFalYcecXoJis6Im
-	9SKX67Va9eB6VSkKEQ3b0KEQz/alb+4L9BEi0gHcf/MaFb0cHfBYSI15FnE8sEBn4L3q2Za+JMo
-	iTW7YexlNDJvW9pt04QLtWY8XvUM7PkJGLE8MJzcJxmck3AFL2TKYziDutm4ljkOiM1yxZaEbAA
-	YYPyic19gScsyuFtdz6liGnke6E8jytzV475T7lPsXZCAIFwtcSyDGNBhAcb9WGfvWdk85yuS9R
-	KUPDAtTtsIo4FuGuLCK2hUhgpFbZENzWvz4ru6M9/eFdQstQjtAOaWR86f/68gLPjg/FjOkPfRf
-	IDaE7f1CVK19ON/NDOiUdgRknPNoIrJZwYbPjJ4efX3L9nh1wa531qcqvIcDVlFxHMMX3JNs//f
-	xq4PdpPqUDD3BXDyXYjVQMZw85Htq2rnKBoURTXVCp98O8lqRlR44x1e/8U536Zl4lPBO8AxPyb
-	hC0Q/WBuV63rNsvUIPudgMzNzZ1NMoHayyDYvAXeUYkddSo=
-X-Received: by 2002:a05:600c:348c:b0:4bc:1be9:99bc with SMTP id 5b1f17b1804b1-4bdcf8aaeb5mr89478285e9.12.1798017017999;
-        Wed, 23 Dec 2026 01:10:17 -0800 (PST)
-Received: from legfed1 ([2a00:79c0:ad3:c00:22ea:3d6a:5919:85f8])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda363559csm249853695e9.0.2026.12.23.01.10.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 01:10:17 -0800 (PST)
-Date: Wed, 23 Dec 2026 10:10:16 +0100
-From: Dimitri Fedrau <dima.fedrau@gmail.com>
-To: david@ixit.cz
-Cc: Sebastian Reichel <sre@kernel.org>,
-	Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
-	Thomas Antoine <t.antoine@uclouvain.be>,
-	Matti Vaittinen <mazziesaccount@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	linux-pm@vger.kernel.org, stable@vger.kernel.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 0/5] MAX17201 fixes for stable
-Message-ID: <20261223091016.GF101903@legfed1>
-References: <20261208-max1720x-fixes-v1-0-8fd6760bc8dd@ixit.cz>
+	by smtp.kernel.org (Postfix) with ESMTPS id F3B211F000D9;
+	Wed, 23 Dec 2026 09:17:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798017476;
+	bh=kC4JC6P5J07l88p9z1i7hF1nRbJz5AQVOwd/BwU5u/4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=UEsM1/a809InAWp7zyIEhAE9sJxmzfK5uwO1qEg3txWYeRn897LLMmGsyIuqtlsEg
+	 0vOfUZ1j/deJzMwXovSzqXv/7seNTDUzrGdcjkkwkKiB+hjEO2EobyhNbC2Ld9Emfh
+	 gj2WTadt+bU21fb42gvQUn2+61XQ7+s5IMQLfiiy912ZavksDWf1rWYOEEP4eSGmyH
+	 F6gheUXFWTeTHr5Mb8xPRc2+jfvrxiQu9DiYaIICwTFzf6D3z5S4FftmP0v7yHbIl8
+	 ++wJLf29cnAuF+cGcCPNVrBrLFfzH3xgHfmyt5B1SweCWHlUugRVyPKytlf70V4X61
+	 0U6u++YfVxK9A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8376F56EEA;
+	Wed, 23 Dec 2026 09:17:55 +0000 (UTC)
+From: Alexandre Rapaille via B4 Relay <devnull+alexandre.rapaille.org@kernel.org>
+Date: Wed, 23 Dec 2026 10:17:56 +0100
+Subject: [PATCH] media: iris: don't restart Gen1 decoding when the sequence
+ is unchanged
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,37 +83,141 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-max1720x-fixes-v1-0-8fd6760bc8dd@ixit.cz>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-iris-gen1-seq-unchanged-v1-1-3daa31ff751e@rapaille.org>
+X-B4-Tracking: v=1; b=H4sIAMORK2sC/yWNwQ6CMBBEf4Xs2U3sIpj4K8ZDW1ZcD4t0qTEh/
+ LstHN9k5s0KxknY4NaskPgrJpMWcKcG4svryChDYaAz9Y6oRUliOLI6NJ4x69Ea0HO8dhQvXds
+ TlPUn8VN+u/n+ONhyeHNcqq42gjfGkHxR1CjrNOOelR8H2/YH2KFg6ZwAAAA=
+X-Change-ID: 20261223-iris-gen1-seq-unchanged-aec752c45362
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Stefan Schmidt <stefan.schmidt@linaro.org>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, linux-media@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, stable@vger.kernel.org, 
+ Alexandre Rapaille <alexandre@rapaille.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798017476; l=4754;
+ i=alexandre@rapaille.org; s=20261217; h=from:subject:message-id;
+ bh=VwfSXW8xqB6j3VZnRYq36EjK/MCr2tjh6An/72oFZOM=;
+ b=sG0ofT1plm9/ty5kbtaqgo8C28YrKCHVlJmxNePahzs725pypuXulvGMwmD3kVdSgs5GXHVki
+ YuAlB0zYY/lB0ZNy0djD5OeuyfKQWMXW0EzqeKlcZoXhJWqsHSLrVme
+X-Developer-Key: i=alexandre@rapaille.org; a=ed25519;
+ pk=SaLC/j5p+yNXMkrUy/JE8hQ/gRhbC7dbu+v3DWxafn8=
+X-Endpoint-Received: by B4 Relay for alexandre@rapaille.org/20261217 with
+ auth_id=1906
+X-Original-From: Alexandre Rapaille <alexandre@rapaille.org>
+Reply-To: alexandre@rapaille.org
+Content-Transfer-Encoding: 7bit
 
-Am Tue, Dec 08, 2026 at 05:35:45PM +0100 schrieb David Heidelberg via B4 Relay:
-> Various issues uncovered while testing Pixel 3.
-> 
-> Signed-off-by: David Heidelberg <david@ixit.cz>
-> ---
-> David Heidelberg (5):
->       power: supply: core: report simple-battery temperatures in 0.1 deg C
->       power: supply: max1720x: fix clearing health alert flags
->       power: supply: max1720x: return -ENODATA when TTE or TTF is unavailable
->       power: supply: max1720x: fix current overflow and capacity truncation
->       power: supply: max1720x: use FullCapRep register for CHARGE_FULL
-> 
->  drivers/power/supply/max1720x_battery.c  | 55 ++++++++++++++++++++------------
->  drivers/power/supply/power_supply_core.c | 12 +++----
->  2 files changed, 40 insertions(+), 27 deletions(-)
-> ---
-> base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
-> change-id: 20261208-max1720x-fixes-c2dd3204e66f
-> 
-> Best regards,
-> --  
-> David Heidelberg <david@ixit.cz>
-> 
->
+From: Alexandre Rapaille <alexandre@rapaille.org>
 
-Hi David,
-thanks for fixing this issues.
+When the firmware reports a new sequence, the driver always restarts
+capture, even when nothing has changed. On Agatti with Gen1 firmware,
+for VP9 at some sizes, this makes the firmware report it again on the
+next frame. A 1280x720 video decodes 3 frames, then the firmware
+crashes.
+
+Compare the new size, colors, etc. with the current setup. If nothing
+changed and the buffers are sufficient, just tell the firmware to
+continue, as Qualcomm's downstream driver does.
+
+Fixes: 84e17adae3e3 ("media: iris: add support for dynamic resolution change")
+Fixes: e53f8feb2e40 ("media: iris: implement support for the Agatti platform")
+Cc: stable@vger.kernel.org # 7.4
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Alexandre Rapaille <alexandre@rapaille.org>
+---
+Tested on the Arduino UNO Q with VP9, H.264 and HEVC, comparing every
+frame with a software decode. I have no other Gen1 platform to test on.
+
+Based on next-20261221. Also tested on top of Dmitry's decoder fixes v2,
+which needs a small context fixup. That series stops the crash, but
+1280x720 VP9 still restarts on every frame without this patch:
+https://lore.kernel.org/r/20261218-iris-gen1-fixes-v2-0-5eaaf1d8b652@oss.qualcomm.com
+
+Neil's patch does something similar for Gen2, after a seek only:
+https://lore.kernel.org/r/20261125-topic-iris-decoder-drc-fixes-v1-9-58b9f6b3fe86@linaro.org
+---
+ .../platform/qcom/iris/iris_hfi_gen1_response.c    | 45 ++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+index ffa98139f0eb..91c676df01ce 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+@@ -172,9 +172,38 @@ static void iris_hfi_gen1_read_changed_params(struct iris_inst *inst,
+ 	}
+ }
+ 
++static bool iris_hfi_gen1_seq_unchanged(struct iris_inst *inst,
++					const struct v4l2_pix_format_mplane *old_ip,
++					const struct v4l2_pix_format_mplane *old_op,
++					const struct iris_hfi_rect_desc *old_crop,
++					u32 old_fw_min_count)
++{
++	const struct v4l2_pix_format_mplane *ip = &inst->fmt_src->fmt.pix_mp;
++	const struct v4l2_pix_format_mplane *op = &inst->fmt_dst->fmt.pix_mp;
++	struct vb2_queue *dst_q = v4l2_m2m_get_dst_vq(inst->m2m_ctx);
++
++	return ip->width == old_ip->width && ip->height == old_ip->height &&
++		op->width == old_op->width && op->height == old_op->height &&
++		op->plane_fmt[0].bytesperline == old_op->plane_fmt[0].bytesperline &&
++		op->plane_fmt[0].sizeimage == old_op->plane_fmt[0].sizeimage &&
++		op->colorspace == old_op->colorspace &&
++		op->xfer_func == old_op->xfer_func &&
++		op->ycbcr_enc == old_op->ycbcr_enc &&
++		op->quantization == old_op->quantization &&
++		inst->crop.left == old_crop->left && inst->crop.top == old_crop->top &&
++		inst->crop.width == old_crop->width && inst->crop.height == old_crop->height &&
++		inst->fw_min_count == old_fw_min_count &&
++		vb2_get_num_buffers(dst_q) >= inst->buffers[BUF_OUTPUT].min_count;
++}
++
+ static void iris_hfi_gen1_event_seq_changed(struct iris_inst *inst,
+ 					    struct hfi_msg_event_notify_pkt *pkt)
+ {
++	struct v4l2_pix_format_mplane old_ip = inst->fmt_src->fmt.pix_mp;
++	struct v4l2_pix_format_mplane old_op = inst->fmt_dst->fmt.pix_mp;
++	struct iris_hfi_rect_desc old_crop = inst->crop;
++	u32 old_fw_min_count = inst->fw_min_count;
++	enum iris_inst_sub_state old_sub_state = inst->sub_state;
+ 	struct hfi_session_flush_pkt flush_pkt;
+ 	u32 num_properties_changed;
+ 	int ret;
+@@ -200,6 +229,22 @@ static void iris_hfi_gen1_event_seq_changed(struct iris_inst *inst,
+ 
+ 	iris_hfi_gen1_read_changed_params(inst, pkt);
+ 
++	/* On Agatti, restarting capture here makes the next VP9 frame raise this event again */
++	if (pkt->event_data1 == HFI_EVENT_DATA_SEQUENCE_CHANGED_SUFFICIENT_BUF_RESOURCES &&
++	    inst->state == IRIS_INST_STREAMING &&
++	    iris_hfi_gen1_seq_unchanged(inst, &old_ip, &old_op, &old_crop,
++					old_fw_min_count)) {
++		ret = inst->hfi_session_ops->session_resume_drc(inst,
++								V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
++		if (ret) {
++			iris_vb2_queue_error(inst);
++			iris_inst_change_state(inst, IRIS_INST_ERROR);
++			return;
++		}
++		iris_inst_change_sub_state(inst, inst->sub_state & ~old_sub_state, 0);
++		return;
++	}
++
+ 	if (inst->state != IRIS_INST_ERROR && !(inst->sub_state & IRIS_INST_SUB_FIRST_IPSC)) {
+ 
+ 		flush_pkt.shdr.hdr.size = sizeof(struct hfi_session_flush_pkt);
+
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261223-iris-gen1-seq-unchanged-aec752c45362
 
 Best regards,
-Dimitri Fedrau
+--  
+Alexandre Rapaille <alexandre@rapaille.org>
+
+
