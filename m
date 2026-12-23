@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798034777;
-	b=QQo5/RhivtUd+gx37ZNULYPdnWt6uEkCRbfe21JbmfEqCBR0SlsmVJSu3fzNAWwkNIjs
-	 6yCQcTPH2FDA7Mh2LyGIHCM/6SuaLY2F+ktTIC8wS7M2+dT698db/RQYp2Y9jCLMxAobL
-	 R/QzI6+j+EVxsqKg0J6iC4x0jfZCisT8DYiuZ8YAFXPeUNDlFFsnXtJe8AAO1wUZJ6L5t
-	 zdzPAa/4X24/W0u44ez/vUqiVKipeo+DAw1tXyGys2269uKJKQyQFfXIlyUqvimSkDFKp
-	 k2l13tC5kG9v5rQjCJb9Htghb+ixYfMuzcbr/B/zVUEkmL8E92BuG0s6apXK+MdKbww==
+	b=lWb3R0/tD2lFER/algaLPHFVDYgIbMq3AodJ6IR9MhTKgxhSDFhwdnL33r/TBsELUWX3
+	 FoiEnBF/Dq4ym2w5K7y27LjjcySIcvW43wqqJjk15DJ8t3iWuhGrpWa8bpQx/WQPlTfJ3
+	 tupqaCr4u5qdJ0WfUzD/h9JfdHqeSB4Fi+zpmE82ryOqxlcCSTJnf74Wyp3H4FHbW3S1V
+	 VPlfBV00ZemR1YDbYn6QmIHVpAKY3G145TtFoDB79vU/6NkSeM1SPqFhZ0N2C3EuN7/s6
+	 WtphGYkz0htoZnONtc+XstZYpVrisuUANAo4xXiDgjXRG4KIh42MaChYAUEE1o41sgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798034777;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
 	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=xdYyyfOW7vHYyQFHErmlNShbhlkuhYwQNQ/SK9xsq48=;
-	b=YYXDMApPZ3gb/Mh0CWFQ/q40usNNqUCHSB8CRVskjlPrJQJJ5BmVpTjfwpowkawKIHvs
-	 D/imNQq7t/aVu4Sbv9onw9l2RZI92kZRDHUHdMjIVxhtqbfxHy1Ch1L7mlvBiJHDGU0gD
-	 DQ54ObuJFcnfO/86X1s5rbs3R5Ug1zMMZPgZPD29zFAZmV1jKBTRg9bOkwgdltBR7MhT0
-	 GPS9d9f89WC7v56DkuKLBT3zWvcgAo0gvJ5UtfE26BVj7mwyCaieaRHcoa2evzUOQBQtM
-	 J/Qnzp22fqV7yYBDxrkXSipNR2oTJJEmbclOzP/puUR68YUv4ZnOJXy4Q9MD0BQy7xQ==
+	bh=PM1ULBoYWc9bhE1HvDP3/GkLYwEudR/y0oqBbqWOBjU=;
+	b=vzdOumckyIODhWHar01gOTAUQ5bl45EY5wQCc7NVQYkZeyQ6+8MESdm9bOKOMmcEethN
+	 EgQhlrYXYGyMFhE4UOnHSfZabfdtSPLIdho0hn9Hcr3qet23N0ctfPTnG/w4VCTbSkOWy
+	 t4k0i88IVB7mCT7dvXSYbZrPkny9WvR9qoEfksrCXGpqj7DrXyiHHHMAB+O6YTLa0PHhG
+	 9awj/Zn/Zo1gVrSgOrQjaGqNDa2KYmFULfQs7hY+SF7bF1Fyphrho464sUKkumdETr9Im
+	 b4i2Lr1ELI6n0vUJWA1To0kPs/MD8XCX64Vz67CHbitRgIq4bAK3TsvQOTFi73HPKqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6pnLLrI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZW10jKXk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F250606A69E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 323FA606A6A2;
 	Wed, 23 Dec 2026 14:06:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6pnLLrI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0836F1F000DB;
-	Wed, 23 Dec 2026 14:06:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZW10jKXk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D44771F000E4;
+	Wed, 23 Dec 2026 14:06:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798034777;
-	bh=xdYyyfOW7vHYyQFHErmlNShbhlkuhYwQNQ/SK9xsq48=;
+	s=k20260515; t=1798034776;
+	bh=PM1ULBoYWc9bhE1HvDP3/GkLYwEudR/y0oqBbqWOBjU=;
 	h=Date:From:To:Cc:Subject:References;
-	b=L6pnLLrI8KMtOlRFhdjpv/gCJdsZby7Qvzj0/fNGHqhER5I9Gc1SJCV+Z4/Tq4OGU
-	 bXk7hfUQfwh2deu1O1Sq3BCD8KqabXTBTMW1qddLerA8nO22D62qWC3ZA8Kre5vICW
-	 q4y16IYJVvoqYgq7eD3qxLSUIz4zc5TobCCj1Bt2ZEpYOGocOiwJhkW7G3EWSw/ecR
-	 tL9D8v8qCgazz+UfKhS5rQAoJuAtL7guFxMVoxRx5ClNP7HpQsvutCh9h0E/oH22F0
-	 1P/g6DXtCF6A1g/rEbg0mJ1OkPaxEQwIlLTG8bY/GmBYkuz3jSq0ourMDXmDJ1cbc3
-	 ztUH3mu52t58A==
+	b=ZW10jKXkb+9W33qwpldx04V3ygnuCWppTk/7EEpuVvUDA+tp1VACgrJTPK8hiP2/k
+	 hdE6Fdbs+PMIN21I2SbuMGgT2L4QZyvKdHFjNV1gCX3PPFUE8FMdA8uTKHf/V6zw79
+	 yuSKJpQb6v+fkOYvTw67rllHBu3He6j/FaUohuvvngm0mQwB/RqAjppGSUHmRamr2Z
+	 Hhu4o/2IKUSn77wrykDCotsy5lBZ7mh717wk6Qo7BfRSpJzj2Ffbz5/reaPMt73xf9
+	 z2pM2Of7FoTddg2oJ0Vb3HiMzgqh1sbxPjjHEy/jGLOOjCcEuLxETDg3QZJZKnxp2O
+	 57maHRA9U3Z/Q==
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xgMyu-00000008hJM-1Mh3;
+	id 1xgMyu-00000008hIn-0Y4h;
 	Wed, 23 Dec 2026 09:06:16 -0500
-Message-ID: <20261223140616.150550795@kernel.org>
+Message-ID: <20261223140615.941719758@kernel.org>
 User-Agent: quilt/0.69
-Date: Wed, 23 Dec 2026 09:02:06 -0500
+Date: Wed, 23 Dec 2026 09:02:05 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: "John Warthog9 Hawley" <warthog9@kernel.org>,
  stable@vger.kernel.org,
  Steven Rostedt <skippy-the-bot@goodmis.org>
-Subject: [PATCH v2 7/8] [PATCH 7/8] ktest: Fix the name of the function that resends an email
- without the log
+Subject: [PATCH v2 6/8] [PATCH 6/8] ktest: Do not reuse the first emails command for every
+ email
 References: <20261223140159.377654387@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -67,34 +67,60 @@ Content-Type: text/plain; charset=UTF-8
 
 From: Steven Rostedt [BOT] <skippy-the-bot@goodmis.org>
 
-When sending an email with the test's log fails, do_send_mail() tries
-again without the log by calling do_send_email(), which does not exist.
-Perl dies with "Undefined subroutine &main::do_send_email", so no email
-is sent at all, and as this is on the way out of dodie(), POST_TEST and
-POST_KTEST do not run either.
+do_send_mail() fills the variables of $mail_command ($SUBJECT,
+$BODY_FILE, ...) in place. The global then holds the first email's
+command, with nothing left to fill in, so every later email of the run
+is sent with the first one's subject and body file: with
+EMAIL_WHEN_STARTED and EMAIL_WHEN_FINISHED, both emails say the test
+was started, and a failure's email after either carries the wrong
+subject and no log.
 
-Call do_send_mail().
+Fill in a copy, and keep $mail_command as the template.
 
 Cc: stable@vger.kernel.org
-Fixes: 8cd6bc0359de ("ktest.pl: If size of log is too big to email, email error message")
+Fixes: c2d84ddb338c ("ktest.pl: Add MAIL_COMMAND option to define how to send email")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- tools/testing/ktest/ktest.pl | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/testing/ktest/ktest.pl | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
 diff --git a/tools/testing/ktest/ktest.pl b/tools/testing/ktest/ktest.pl
-index 048891b..9b5eb24 100755
+index 619aea2..048891b 100755
 --- a/tools/testing/ktest/ktest.pl
 +++ b/tools/testing/ktest/ktest.pl
-@@ -4423,7 +4423,7 @@ sub do_send_mail {
+@@ -4403,20 +4403,23 @@ sub do_send_mail {
+ 	}
+     }
+ 
++    # Fill in a copy: $mail_command is the template for every email
++    my $cmd = $mail_command;
++
+     if (defined($file)) {
+-	$mail_command =~ s/\$BODY_FILE/$file/g;
++	$cmd =~ s/\$BODY_FILE/$file/g;
+     } else {
+-	$mail_command =~ s/\$BODY_FILE//g;
++	$cmd =~ s/\$BODY_FILE//g;
+     }
+ 
+-    $mail_command =~ s/\$HEADER_FILE/$header_file/g;
+-    $mail_command =~ s/\$MAILER/$mailer/g;
+-    $mail_command =~ s/\$MAIL_PATH/$mail_path/g;
+-    $mail_command =~ s/\$MAILTO/$mailto/g;
+-    $mail_command =~ s/\$SUBJECT/$subject/g;
+-    $mail_command =~ s/\$MESSAGE/$message/g;
++    $cmd =~ s/\$HEADER_FILE/$header_file/g;
++    $cmd =~ s/\$MAILER/$mailer/g;
++    $cmd =~ s/\$MAIL_PATH/$mail_path/g;
++    $cmd =~ s/\$MAILTO/$mailto/g;
++    $cmd =~ s/\$SUBJECT/$subject/g;
++    $cmd =~ s/\$MESSAGE/$message/g;
+ 
+-    my $ret = run_command $mail_command;
++    my $ret = run_command $cmd;
      if (!$ret && defined($file)) {
  	# try again without the file
  	$message .= "\n\n*** FAILED TO SEND LOG ***\n\n";
--	do_send_email($subject, $message);
-+	do_send_mail($subject, $message);
-     }
- }
- 
 -- 
 2.56.0
