@@ -1,62 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797988307;
-	b=ur0OS8WwmNvw2AoCz6rGCIYj56/+0GGehVwy9asLhoy6y2mFJ4YPt2Fg0KyT8QKn0JSS
-	 VPu3MF44050lmVf/LsDEz1ZwNJNnZ+j4SpevycK/kY1ta1VOrohdgrlwfzTfSTy8U2A8Z
-	 dimnu8zDGbMG2UbFZ0MabpQGb6ti2MZzMx3EtO/c8Z7uoAd/zh6fuGiP/TXbgZ1vajmir
-	 XlyyxFUxIFs+bq4Clp91H6lWWGRDjNOPoUyuJWYSq9bE1tA6/PR865ZWmGeqSW0cDNfuQ
-	 kh+xC41416CYi4suKtTQEpwZmzXFBxhD1IcDESHsz0I+ghM+tIgtwg/P8F21CL8saiA==
+	t=1797990498;
+	b=dF7nJHrKfXb9ZmIyXGbNQoik8BmQ48y/A6xlEOOO1Ncoo+UucJByMqYmbj58t+Z0phRo
+	 1MDjppGea1+PAL18Vac491/1A1LUypFV+E5TSyb5vjcxpC2a5aMqLaOI77dMAfFzqhIfo
+	 rIsv2IkFB/sfd649vnGRchNHeHG2EMS9lXXext/PxaTi3/7yLNZ7pw0sQrlNZeVQfeDjt
+	 Vg6ukxhzFBS6Ffo0JDy0P4ez5YkROWPastrynoQ2u+EFb/9ee0v5zDsctIotSdlhIOXkA
+	 I5tgZIxoEGLx2L/ZCG69GBbzK0hjf+cUSxmrFmeOqgHBoeVD/oT1vdXrEvRC+XpvnKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797988307;
-	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
-	 Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=yPl0VchVLD8O1H6kElFRZpFv0ztmLpHfZPXvJTTkLVU=;
-	b=r1WanZDX6Y+ss6sB8I3FWWYJo0e5WNu8JFwG0RQPJTAAVnS5CMqkMFPdo8P9xHTx+tp3
-	 kBVYFQ5yf04e0FB/tUk87nCOXHoD0tRV5NeV/z9tMPhynsRruQZnUUhwFDpPxKAJH+2Ni
-	 pdhKJw/anenf0E+5xehMijUCQgYK0iW9J++HlRwvxCADaBhaNSntBe2K6SzuIcUWGgFsk
-	 aJ+WCsvi/ipsD/3J311g1VpZIkHnMGW5Xv0SmV3OeWVxiKU25jPJ20Iezyggt7ZKYf49K
-	 FuJZHmx29sYFwqrGqPpGst/qyKhsZK81xDVENQOZhco7fEtCWnC6iSGplh6JftOpq1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797990498;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bXVrAVP72L0q1iazd3xrKbUyC8xIOl/+WjFlWnpZVXY=;
+	b=Srf1ipw4rLZGp5A6dVDi4jGFT7VQ7eTJgTeycaBSjorx9fsxAv+YDoRstD66RN5w6Trf
+	 BttuXmh02YoWtlXDSRFlpDaQ4u8ftuMxE+2GUkX+i0b7s771oTRzSJ39wT0DOv3J+iJcg
+	 UHBa/7emenvBuibUDAk6j6LjiE9nQS0K2rDPJdbmDgOsLuwr6WC78QRkh/oU1nAQ9KVhM
+	 yueElOAX/3ApG117NzszUOt3azTiyJYuCofwk/6gvn8QYDNEB0d48YoTqJ8qk5ycCoAxU
+	 QAvW4ftv1WJvzrA4iAJsV8zgMW33tywCkb9Oulen+fnOTXhneb+NmrGUsBDDTccNC6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yrcv3A8V;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="QMq0/LDP";
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DC1606A338;
-	Wed, 23 Dec 2026 01:11:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97EC6606A333;
+	Wed, 23 Dec 2026 01:48:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97EC6606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yrcv3A8V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0CAF1F000D9;
-	Wed, 23 Dec 2026 01:11:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797988307;
-	bh=yPl0VchVLD8O1H6kElFRZpFv0ztmLpHfZPXvJTTkLVU=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Yrcv3A8VCLZ6GJDNO6RSRTj3oaSiO7negyGgHtASk6bsAPQUnHz42x64knqmf5YL+
-	 v9ezRFNTxxQnEgP2aOM9vIEyWwLkNdpuD8cqieLzldVIRAH0ZrEw8DPUQxxRYlewgA
-	 6ulcmVgbSFM7jvzjYeJn3MBsJeap+JP6vuU7YW9G7EuB+4rzTZJGv1fMaDS9gXM3MY
-	 Na0d+P+iRbe4Ipmm54NDmp8WTXrTkv3u6SWfZNFn7ZjZq5NS8NFBZWiYMjcmP5ZfTi
-	 J+Sjouze7Z0CH/LA8Iew761F56/ZuK+rxvdAJ7IHBm+7Itqz4j15mHlCOg/kTzqb0x
-	 GaJ0Kl1Cq3gkw==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 0C6163AC6343;
-	Wed, 23 Dec 2026 01:11:45 +0000 (GMT)
-From: Mark Brown <broonie@kernel.org>
-To: Mark Hasemeyer <markhas@chromium.org>, 
- Frieder Schrempf <frieder.schrempf@exceet.de>, 
- Boris Brezillon <bbrezillon@kernel.org>, 
- "Kevin Hilman (TI)" <khilman@baylibre.com>
-Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261217-spi-mem-suspended-v1-1-5b765d3b8517@baylibre.com>
-References: <20261217-spi-mem-suspended-v1-1-5b765d3b8517@baylibre.com>
-Subject: Re: [PATCH] spi: spi-mem: reject operations once the controller is
- suspended
-Message-Id: <179795022041.962067.5724153652723785511.b4-ty@b4>
-Date: Tue, 22 Dec 2026 14:37:00 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QMq0/LDP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797990498; x=1829526498;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=XcNgcUQhluufrow0fKioRIpa/Hq3wR5pnbSzsjURb/Y=;
+  b=QMq0/LDP2nPV6UE8L9K7BP4Ops2mtQUMRGUApGqJpGBUFuRomMuDq7bH
+   Fmu3DXF1Lxig67piCqbRhTUjDmN9jyxHmQmpv4nbKNSJ4NoXS/5z17JSw
+   7uFuXniAC++dh4FHuHLRkYeac6ogQiYLgkei304a2gJK0l3Tx4afNB5wM
+   frIVqodzz+qGfOfAWZxFqxDdWIu0wAoRWl4vdSn0fIafBa51ROsdYXSxc
+   PMtTs6ihn76PGc/GQfwbkHG73hAjS/TL6kCwWBO1EajE4lkisxbtxkYTB
+   mk4AoD291QUKYmGAzF6sVLFiWBfTz2L9LPqaNhj/EIAY5aRlTRNwYhez6
+   Q==;
+X-CSE-ConnectionGUID: GkJcLvagT+iCQ1w0F4cvCA==
+X-CSE-MsgGUID: W5TqBNwRQPmCRwPcdQuAEQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="236792"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="236792"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 17:48:17 -0800
+X-CSE-ConnectionGUID: N4cjxFWBSROflcUWvRLZ/w==
+X-CSE-MsgGUID: gi0Ofk1NRFCunScNHxeiig==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="19066174"
+Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
+  by orviesa003.jf.intel.com with ESMTP; 22 Dec 2026 17:48:17 -0800
+From: Daniel Byrne <daniel1.byrne@intel.com>
+To: Dave Jiang <dave.jiang@intel.com>
+Cc: Daniel Byrne <daniel1.byrne@intel.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	dmaengine@vger.kernel.org,
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Fenghua Yu <fenghuay@nvidia.com>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Frank Li <Frank.Li@nxp.com>
+Subject: Re: [PATCH v3 02/10] dmaengine: idxd: detach the user fault workqueue under the event log lock
+Date: Tue, 22 Dec 2026 17:43:00 -0800
+Message-ID: <20261223014300.3414167-1-daniel1.byrne@intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <49ec1605-d564-413c-8402-121084ccb2ca@intel.com>
+References: <20261211152113.597556-1-daniel1.byrne@intel.com> <20261211152113.597556-3-daniel1.byrne@intel.com> <49ec1605-d564-413c-8402-121084ccb2ca@intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,46 +87,29 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1147; i=broonie@kernel.org;
- h=from:subject:message-id; bh=BZ+xU+Pk+xdjvfA7UZDcC5IO7Xd9HZyN8yxJQ34/YpI=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLK15S+Iil14fsd0ds/puJXO+QdevtrmEbBn7XuDqbPuH
- 3gRVx5T1VHKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJbDBj+GdUr2ZSWiuY9UCC
- x6d977WmEvUtBg+kchc6S4QrFkcn/GH4X7GqWyRBVfCOv8D/pYpN73XTPnJ3z9pZ59O2TfpzjNR
- HLgA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
 
-On Thu, 17 Dec 2026 10:54:17 -0800, Kevin Hilman (TI) wrote:
-> spi: spi-mem: reject operations once the controller is suspended
+On Fri, 11 Dec 2026 23:28:43 +0000, Dave Jiang wrote:
+> why not just do
+> 	if (!evl)
+> 		return;
+>
+> 	guard(mutex)(&evl->lock);
 
-Applied to
+Hi Dave,
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+The workqueue still has to be destroyed when the device has no event
+log, so it can't return early there. In v4, I'll introduce a small
+helper so that there is no conditional locking.
 
-Thanks!
+> This is kinda awkward. Maybe just use a helper function. the wq->type
+> doesn't need to be under evl lock right? Suggest to avoid conditional
+> locking pattern if you can help it.
 
-[1/1] spi: spi-mem: reject operations once the controller is suspended
-      https://git.kernel.org/broonie/spi/c/8f4a659d329c
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+Yeah, it is. Since the walk checks the pointer under evl->lock then that
+is good. I will drop this for v4, so the probe sets wq->wq and the type
+as it does currently. The patch then only changes how the workqueue is
+destroyed, in the remove and on the probe's error path.
 
 Thanks,
-Mark
-
+Daniel
