@@ -1,82 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797990497;
-	b=OA4skfspQjaV3PCg3xxmBQxIndmjvX/DDVuARAEq7N1MAMWS26GdYY0Z37EMsRKB9Zpz
-	 QNm/EKiDdoMu0kF+y4tmob2GLOFyyAsw0P4zgYYdb3q3HIZRCFTQbMljTz1K81ERRjb3V
-	 qH8NiJk1PNas/BimkNxqacwGPYqFRg8dH7Z8eBGBvIfPlZxEu+lTj3E6LcOX2r3xPG7rk
-	 ik7pVUPDhYrol8skEtxUtlNuoNojbdLpWptOEoLZJRPWh34yQGTurgZN2eZzChLSCrTPU
-	 IZUbGIvNC9w4u39RwCtl0gPY5aPbs3zXowDXx44L0OVL6QFX6GBTGVMkdR1EyG4J+6Q==
+	t=1797990532;
+	b=e35RmcE3U0n2dPevTX3nAnYLRHgfMMk0dBm1tvq26PwCnTZk7qQ73EGUJ/waYb+IUJfv
+	 1nF/Ps8JsMt1lqyE6C4ZwwfmfmwmJi3S7TPGmZTRfcOb+CmCmSASuW168TXC12elnv5CP
+	 vg7S9V+OFQY4/FIFJI07obiYyRzpEwg8N8m3NRDMTlsdhTKCh7/9jhhgQq6PSkYPUVBfF
+	 ynMFAxRwKzsvMMwD3ImjVrRdRrkVeDF3OwbT61UksTPOAI4VkvlMnqh5HYGkCEmsbPlmG
+	 m61fFWprZTEHjXGleuTZW/b2z0b8BgC8qBWOHaFYyrgvPasdRcYzj0rdn6aDnFla7Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797990497;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GUNRE5S4mKq53p4wcbuS+EVH1xLRZVI1E2M4dY3n7Cs=;
-	b=iJjuHfjph8NMH0KILlVadRVGE53A/g+5I4YAZH/JV96HEW6g84Wa/DF5YlPZl9sWw4Cs
-	 4Boauzj4Oe5+11KfYqdUaPYknKz6TbEhnsqd4eR98NUe69asIvOHn4SUU0bKzz7nG6GXN
-	 FsSAorRH+bQo7lH+bABLtrcT/4LfmptYVITkSk6FGk6lWx19oWAwIJ0iNetVoSvM/+Olh
-	 y/Abx9kGbhHXo9XX/49rzcyCa57zVVxXsBUKHnO8UnmdKPczSWkMn13Dtz5JlB0QJjdfQ
-	 oVFmjGYQlt6FY076HoQ6xrEYF0/42rBtQLt6kwBMXTmTuYiV5hoskIqTbWAlQtTfi6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797990532;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=iMBBR9Mu0rHP3e9afIXR2Y3gN53GA8alH58oGme/owU=;
+	b=brJuwdB0Kn/1mn5GGiL53cN504T1yxy0TQAM/Xlglt8X2RuF6swSmVrCqblSEqpIpUrV
+	 J2x7yHB1GNIl9EZurX5HIGcQKGcNdoaKVOfgDzR50lhhFWHcId7WH4mCfPdHf6y5IhZpX
+	 Gu+dephuUf+Doxt/Oy6R5Z0K+b0nijSz4wD/c5sGE+QB1hjOppFZYuH5N4RJOMt8CTH67
+	 5tiTLkwzMws6uKyFBin7yMJ3lqJwSffhNakFaRBsC4i1uWjlFJG5+ZOHkKBVM1yfGLmV2
+	 2/14KdLN32le0VIG8IUvKdYOU+vHp/7UA+Kds2U5s3hsb1UR+o5sOTNgzXUgQvHWdUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GM2M9i33;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=E6+5ufTu;
+	arc=none smtp.remote-ip=115.124.30.111
+Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4501E606A31A;
-	Wed, 23 Dec 2026 01:48:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4501E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 428AC606A333;
+	Wed, 23 Dec 2026 01:48:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 428AC606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GM2M9i33
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797990497; x=1829526497;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=gpZlon5rwiMUejl0XIlbs2DblkkEBVhsdZfJG5sBLZA=;
-  b=GM2M9i33O62pgIBdTwdr1cKbuhRL5+aCw0HW80FSs6qbpRcedd+3ZzG9
-   HWr1xXbBtQ1qj0YtqI6lue6gEpyg+iCX/bszCmAsUlMPFeryIzPtLBYPY
-   JCFpXQGTlnhuHbEw4bEe1C2LaTLf3jDxoDoWn6Tek6P4SPNAvtGdSEKS0
-   hRmhsS5R92zUf/vhVMVAdcleFCSzhyYgABJpnk93Q7WCa1gXeap5cXJrf
-   Xesbla4gLBSXu0MzBzQlKOInA4iltPxLHSEJidHKGxgCZYtl+nqhS1Kt+
-   eyaplcoVsMcalKB+du4UWJ5l/1rh65kxrnfGxmI/BqLl/tRl98jXCaTV2
-   A==;
-X-CSE-ConnectionGUID: 8QELcwXOQiyZSOrR3sjcuw==
-X-CSE-MsgGUID: ypAWFhVvSzGV7d/sF6ibug==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="236789"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="236789"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 17:48:16 -0800
-X-CSE-ConnectionGUID: BhS+vrGDTxaaD2Aa12KejA==
-X-CSE-MsgGUID: /eQQfgmRTeerqfWiTitv2A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="19431697"
-Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
-  by orviesa001.jf.intel.com with ESMTP; 22 Dec 2026 17:48:16 -0800
-From: Daniel Byrne <daniel1.byrne@intel.com>
-To: Dave Jiang <dave.jiang@intel.com>
-Cc: Daniel Byrne <daniel1.byrne@intel.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	dmaengine@vger.kernel.org,
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Fenghua Yu <fenghuay@nvidia.com>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 10/10] dmaengine: idxd: test a queue under its lock before quiescing it
-Date: Tue, 22 Dec 2026 17:42:58 -0800
-Message-ID: <20261223014258.3414152-1-daniel1.byrne@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <95d66ffc-6502-46c8-8dfe-73bae3d1d06f@intel.com>
-References: <20261211152113.597556-1-daniel1.byrne@intel.com> <20261211152113.597556-11-daniel1.byrne@intel.com> <95d66ffc-6502-46c8-8dfe-73bae3d1d06f@intel.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=E6+5ufTu
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797990523; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=iMBBR9Mu0rHP3e9afIXR2Y3gN53GA8alH58oGme/owU=;
+	b=E6+5ufTuiLhAXKdHbce8upu0F+w89P5N1rOTJxXqYIa1WckL+grFkfcA0wfbxXv/vtPSpWHS/nTPYldURAPY0VLTGBlZ5lnPSqCu63HVvtHf6PPCo6GqruwWManrwsrQZeKUPs9qQB5VMtvU4+3/qnmhkKUoPHEaGIyPMPZjTYc=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R561e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068066194;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XIBoDdf_1797990521;
+Received: from 30.221.145.119(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XIBoDdf_1797990521 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 23 Dec 2026 09:48:42 +0800
+Message-ID: <b941d0ca-5351-4273-a0e8-9e1093a4d0ef@linux.alibaba.com>
+Date: Wed, 23 Dec 2026 09:48:41 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,33 +53,70 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ocfs2: bound namelen in dlm_master_requery_handler
+To: Xiang Mei <xmei5@asu.edu>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+ Heming Zhao <heming.zhao@suse.com>, ocfs2-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org, co+a87f9952fe94a8d8@bugs.sh,
+ stable@vger.kernel.org
+References: <20261223005851.2879646-1-xmei5@asu.edu>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <20261223005851.2879646-1-xmei5@asu.edu>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, 11 Dec 2026 23:53:34 +0000, Dave Jiang wrote:
-> please consider:
->
->     dmaengine: idxd: recheck queue state under wq_lock before quiesce
 
-Hi Dave,
 
-Thanks for the review, and for the rewrite :)
+On 12/23/26 8:58 AM, Xiang Mei wrote:
+> dlm_master_requery_handler() reads req->namelen, a u8 that comes straight
+> off the wire, and uses it as a length over req->name[], which is
+> O2NM_MAX_NAME_LEN (64) bytes:
+> 
+> 	hash = dlm_lockid_hash(req->name, req->namelen);
+> 	res = __dlm_lookup_lockres(dlm, req->name, req->namelen, hash);
+> 
+> Nothing bounds it first, so a node in the domain can set namelen to 255 and
+> make the receiver read 191 bytes past the end of the array.  req->name sits
+> at offset 32 of the o2net receive page, a whole alloc_page(), so the read
+> stays inside the allocation and trips neither a fault nor KASAN.
+> 
+> The protocol maximum is DLM_LOCKID_NAME_MAX, and dlm_do_master_requery()
+> only ever sends res->lockname.len, which cannot exceed it, so conforming
+> requery traffic is unaffected.  Reject an oversized name, as the other
+> o2dlm receive handlers already do; this one is the exception.
+> 
+> Return DLM_LOCK_RES_OWNER_UNKNOWN rather than an error: it is the reply
+> the handler already gives for a name it does not know, and
+> dlm_do_master_requery() does BUG_ON(status < 0) on anything other than
+> -ENOMEM, so returning an error would panic the sender.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 6714d8e86bf4 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
+> Reported-by: co+a87f9952fe94a8d8@bugs.sh
+> Signed-off-by: Xiang Mei <xmei5@asu.edu>
 
-I used your subject and changelog for v4 with a small change.
-The sashiko review found that a queue that reads enabled under the
-lock does not always have a live wq_active, so that part now says that
-the recheck cannot land in the middle of an enable or a disable.
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+> ---
+>  fs/ocfs2/dlm/dlmrecovery.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
+> diff --git a/fs/ocfs2/dlm/dlmrecovery.c b/fs/ocfs2/dlm/dlmrecovery.c
+> index 7d519e31fcf1..62537172206c 100644
+> --- a/fs/ocfs2/dlm/dlmrecovery.c
+> +++ b/fs/ocfs2/dlm/dlmrecovery.c
+> @@ -1718,6 +1718,13 @@ int dlm_master_requery_handler(struct o2net_msg *msg, u32 len, void *data,
+>  		return master;
+>  	}
+>  
+> +	if (req->namelen > DLM_LOCKID_NAME_MAX) {
+> +		mlog(ML_ERROR, "%s: invalid name length %u in master requery\n",
+> +		     dlm->name, req->namelen);
+> +		dlm_put(dlm);
+> +		return master;
+> +	}
+> +
+>  	hash = dlm_lockid_hash(req->name, req->namelen);
+>  
+>  	spin_lock(&dlm->spinlock);
 
-> That is a huge comment. A general comment on comments and also commit
-> logs for this series. I'm guessing their are AI generated as they are
-> excessively wordy and typical of an agent. Can we simplify and
-> condense them?
-
-Yeah, after the local sashiko reviews I used an LLM to help write
-them. For v4, I revised the changelogs and comments of both series.
-
-> scoped_guard()?
-
-Will do.
-
-Thanks,
-Daniel
