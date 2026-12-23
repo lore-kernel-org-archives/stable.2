@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798020770;
-	b=OTcRmkMtDKQOEnW4CP/KZ0JNaDGDcauphn0EXngJT3pHFFv8JqI4VDNpu1+snHmgtt8/
-	 Lrm9gtmilC9bm2MRrsPPRCn52tYcFibTVJK9NawKpIWmYoO5cJaWBBWBIKM4OkJNJup1C
-	 rQQCBakcTDx4b5BjzaFnEl7epC30ajHDH0jIijkdwmZNzGbogrtkTrVDI7HCRVtcUfkjS
-	 /D22jGH8LRuNi93CIsw9d9XQNrWwfK/OSJwGAAn41pGB66zzc6YrdW5vrgNiBjsNb18P1
-	 rp9/vUmlJxA2O7+ebElE0RQU09b4hxZjVVOcyX4g2muLZ0T+UZH1i5RWnu44h83twlw==
+	t=1798020774;
+	b=k2NYWlIeN0T7tfZ+QzWn+lnaDLEx8HYN0KX4OwUMdZ9feEodJaMoK3jmK93VDkTiTV4f
+	 a59Ep6pd70QpZQ6PfzUjT4CfnlVYVImOsJh9+ACLwapmfZm+oag8qrZF4dHnJP0bNqgLu
+	 2OR3HDRLB+5ue2f87nks93ljxyNJXKYwNd+btesWDGFaLHN2L3H9yTlC7/w3egoCQLME0
+	 lyFg12eyRSR3HrsT4vQS9SHrxjV9yq1Y5QdmOanMzw+XRSVcXHnfg9PZ7+f5LlBKaxmxM
+	 cB17n4YhRLBqubgFmr4BefFNbyJF/OwarAxQUSIYlh9+Ih6YnPuM2nczWTNkr3NzvlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798020770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798020774;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=7N+wDhH4OlZ/SbTVd8H906Xk1gNiRBa2/sko/eKWGQ4=;
-	b=dKex3bTu1oBcwnfhp41FfqT/D6rAeNLBTzLQUf3ozwbQIYKHye8OaebLeYPvGfCOIiXR
-	 b1tk2TKBksGo5Iz37wDxT9alA0m1GC2FsHCicBv394PcSDxUz4vSrABAXT9td8puiAVTK
-	 I/NRDOgvrnUmg2tBuiB7n4/j/4Pk/GrIaqstoMRzrgHN82B+4HJy553Y4VWyPGkqeQGGb
-	 C4B8NRVE/fmwEs0Ac92fM0xuYq6Gzpx9eyqGF5/XSRYwWXIjJTtkmicQ7kaJHVKDXeOcQ
-	 8zKYGdzPA4IZ/MwGhz75Fnw5LaMOdWtZ/o2sDZTKza9hV99+IBJdks3CEriXN+VLymQ==
+	bh=Eq/L5Il42EGUfrX7X+1Ku9q8NgXGYW1WG6W0aId/XXo=;
+	b=jY6/SAZ+a9QnXhFGkOsi/1WdxcsejdBhNTg/HmSfouTPnbZDHRTqf4Sh34MeKadSkJht
+	 j5jmlPV+TzNuUSleXGbD3TuWsJorLqxroD8EBfiv8X429eLzUIKP6VLH4WzRglXINfo+7
+	 Z3h+fzPAdPrE75/SCv/58WrnWpvCeqnqxN/lZi7gSxXl5MvvNcoSAVesfTNzHSa0tYSRx
+	 Pr46ECHo9A4Px9cylbL8DFqteZoqKME3jouCMplMfAJ8d8dkiHchZ31Xmau2pH5X30ErR
+	 KG7bPPefokMMLE5TRYJAmKn6KlKGychTu5jhXE6DPGXp4/Hqb59gzbJ1JMUb3XBBeFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=L7L0RSFR;
-	arc=none smtp.remote-ip=209.85.128.226
-Received: from mail-yw1-f226.google.com (mail-yw1-f226.google.com [209.85.128.226])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=F7k4QkYE;
+	arc=none smtp.remote-ip=209.85.221.228
+Received: from mail-vk1-f228.google.com (mail-vk1-f228.google.com [209.85.221.228])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC489606A333
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 10:12:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC489606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3089A606A333
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 10:12:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3089A606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=L7L0RSFR
-Received: by mail-yw1-f226.google.com with SMTP id 00721157ae682-8b92245c36dso9849297b3.3
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 02:12:49 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=F7k4QkYE
+Received: by mail-vk1-f228.google.com with SMTP id 71dfb90a1353d-5f03f54a003so1024540e0c.1
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 02:12:54 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798020769; x=1798625569;
+        d=1e100.net; s=20260707; t=1798020773; x=1798625573;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7N+wDhH4OlZ/SbTVd8H906Xk1gNiRBa2/sko/eKWGQ4=;
-        b=1uhvLImmJV8hA/M+4yFc+27SnziFZ2ntPqaYu0l5jquxry3oiep3sQWTqEm6rezZYO
-         Ob8VBFSTg5mF/272RYVMRq7RCz2MSm4i5n+lEtIpNN3VJhDPF2scIs2eBYiR8noTpHKe
-         Pho54u5jpcEvmh2Hs1iTQ2Ul1NBHwzC/9/00rDaRx2UHQaL1z0VZMXTR3+hfealULr2r
-         3ZQm3jRPFnhXLDYERJafedZdPKZ2s+rvSwIEsdwlpfcz6Cc91HMK2XyHUkUKefkS6ajt
-         uyOOv6TxNw+H0BMWx22wr1pCYy5+Pxw7XnAM7OUipKPne0FLWbtg22nB1+33h3AwInIn
-         bAcQ==
-X-Forwarded-Encrypted: i=1; AL+hErFNyzzzUuKoCaLaBla2JR0ItXGWIWu+dN2nRZNfNJN0/OgsHi3MXhb8V01fk4g7Dg3pt5lEuQI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEtxXENRA/6roaCwp3bqaISJOQUAX3CHi+jqpydidOJ/Yd6Mbb
-	g+VFEJVGpq6NmmUo2CWIJNU21AGqTZKghFBFCBnqCsONcutLEvo0xfpqW8uZBDEh5EBgrrKPCl9
-	QsC+RtanWXxacA2lUag0KxhHoSsAZpxwp0SMct3IO9zj5xMoa/lPjo01dZxNvcK4ZxtVyzcrqaj
-	AFMTmEB4Ue7zpKHlBATeZ4JINpX+fjE+U8Lnu+4yqrGtFRmfNpsY1zYnrmi8Y++CNi2jXqPzhqY
-	yvs7YfdBO3vtQ==
-X-Gm-Gg: AZFdTZeokGuF2/BMu+ItpJ62Abeswn972WuZO4naHnUXLGiY2h3ZiCoDUez4rWq+fTv
-	6tzU7P+ikR8Qenf4umA/K2QksIDrIo9z0cCNSe5tSTZTWsNZQ0EQHUXEmYmxt11CFlf850sAOHR
-	gQFV5VdeYwFQOZSzq1oGEFpP6Xii2Ei1tdijK/Euu9sQ4aCW2ckayahvXyRzczIOK7FZkES6DQg
-	tCkG/hbe+fNAKLWUwnYXfETolkHapsAbgn+ACMwwSM1kUU+aABRPZkHi+uvGRF41sofd/ZABXXe
-	+fTJQtc0m1LjfUnWNbcXWzVOInkxR6BxMZSC+0XWZ6ol97CxvGklHv+xQ6T8ZBBGb/CIIRoy4WS
-	dL5rHalZkVn1zXfXVaBczD+FWGCykcREMvGTZKFiHr4t425nMdXfqVZZTSTzL46CuLUGbFnmFzz
-	s+rbATeMc7/Besm4Ld5LQjDrcWeGexCqZ3NzwHqG4mWiNfe/l+r/w=
-X-Received: by 2002:a05:690c:785:b0:8b8:f749:7685 with SMTP id 00721157ae682-8b9194bc8b6mr17386777b3.65.1798020768517;
-        Wed, 23 Dec 2026 02:12:48 -0800 (PST)
+        bh=Eq/L5Il42EGUfrX7X+1Ku9q8NgXGYW1WG6W0aId/XXo=;
+        b=De1ha0q3jTXkW2JWyGDQuBP0a+buj8yUwn7aMZyRw8XEBWSOhLqGkjCEp2d04ldEDo
+         OT8BNzJgrQkh7nQBMW93Z0PpX87Owx3WBVwHzGLnYIq108XOzruaPjeCfdQ2yNpOUyTK
+         +biaeXoYOzHUujvYeOIGjMniupCFR2emcTuaCk83awXDiOKbEmJg/MyH2a9rxR+kAVf/
+         cNqNzRcnVYvYGoatrdrboU+9ZLykavNGUAFeSaGKahGtbSOXC2WA945A8aBykDJrYCYp
+         anKec22bmFGcDfqSnGb77mAiCgCfk5Izxp4d9b3bfOuPtNXhJ3SsnkpavdDhMSIgnoy9
+         XY5A==
+X-Forwarded-Encrypted: i=1; AL+hErFBIi85j+MuPBi4bwuI3iNjBbW7ntFmDYcZNBPevdr7KC9OoH6ZUxdGuK7W8ub0S6GJy3iR98U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfUpxvu1SRUc77I1EwgbhiaHt+9RZxQuKdamw2w3EKu3zhx20t
+	Xc8waOoHZXFOckkmiU/xQgF4GXgMurIQaT8yUs0lMQkivppwFFF+2zu1PzodS/YpF83RyOR++nd
+	8XAkb38iEQN48OBr2sHry0/iQqqlXJmKWx4LaN6aFMGCpmiHAILWjyfJXyM6CB8DEWojTQ6ksDH
+	LwfFQ1mZf25+GkcYLdQtYv8AfycdziFOoXrRn0FS/HUx7GJTCSsxTb4GwUD4gv5mJpSoCvPNH69
+	Uz2VYVN4wXg3w==
+X-Gm-Gg: AZFdTZd0nyW0qILCGpqWUke9Y/DR13LMn425R0RPRC/BtCMtmf3badkloI3vIXNpsi4
+	4qPvlmsS2GZ4+xwqJl5MD4Dj6hA+NX04Zhn+Oi4AuKrjZsxmlhxffsMzUnABNRLGbZ90bu6yZf/
+	ZKdJ1NGvD68So6uxwnnVTaMUOH6uhy56JK6FLiJZSangJpd02h7Q79CH5DFQL0Wehj04SV1Xvxs
+	XI9AUb5oY2CfpPflmh3yPftzwYT2tBvbisox/bmQCsnx43PHJggd9MduqjZHl6uVwaagKr1cP+t
+	38XsHBZjmB0YnlnFJstdZjzybjY9ZirwCDh7kIZg89FP5PSyg1IBjvxzU5VgoLlLf9qp+DNB7yU
+	S+4/VICLqMVAc4uVpzIhS3XNjuWYPtj/MbJH93tw3ul7DPYurMI310ASPwCdUhnnN+srMjWGxiT
+	ZpVIae3pMooVfK2p90mzYmpPaihqOjUrL0Efmq+MfkmcoYzcExLqw=
+X-Received: by 2002:a05:6122:2220:b0:5f0:12f8:d4c3 with SMTP id 71dfb90a1353d-5f1f4b93f56mr1751172e0c.5.1798020773155;
+        Wed, 23 Dec 2026 02:12:53 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
-        by smtp-relay.gmail.com with ESMTPS id 00721157ae682-8b92ec212b2sm134747b3.49.2026.12.23.02.12.48
+        by smtp-relay.gmail.com with ESMTPS id a1e0cc1a2514c-9a3771fb433sm446494241.1.2026.12.23.02.12.52
         for <stable@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 23 Dec 2026 02:12:48 -0800 (PST)
+        Wed, 23 Dec 2026 02:12:53 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f59742e5d1so16654895ad.0
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 02:12:48 -0800 (PST)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f7a4f1caddso177685ad.1
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 02:12:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798020767; x=1798625567; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1798020772; x=1798625572; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7N+wDhH4OlZ/SbTVd8H906Xk1gNiRBa2/sko/eKWGQ4=;
-        b=L7L0RSFR4sg19mWaM1ohyvlZ1/bPW46OmQPmPBJxRnTER75rmLYFCOCHi25Af7Rbdt
-         7uDFZIpzSei3jG1VvWQ8DjoZwo4G+rMAM4WNpsXQheMXf7Jhh4T8Tzb4Sd00kCVm/v+h
-         j0uj8XszqTECzkpi+yU/m2I9bFPNc5E6E6oSc=
-X-Forwarded-Encrypted: i=1; AL+hErHhCaOiyLKoAoV1kzcAWIDGdBIJelpmh08DktWiaUZMiD9Te4lmzyrWOjXs2ADU8/K1Kpmxqr8=@vger.kernel.org
-X-Received: by 2002:a17:903:8c7:b0:2f7:6f39:8ed0 with SMTP id d9443c01a7336-2f77228c2ccmr46372645ad.12.1798020767395;
-        Wed, 23 Dec 2026 02:12:47 -0800 (PST)
-X-Received: by 2002:a17:903:8c7:b0:2f7:6f39:8ed0 with SMTP id d9443c01a7336-2f77228c2ccmr46372435ad.12.1798020766985;
-        Wed, 23 Dec 2026 02:12:46 -0800 (PST)
+        bh=Eq/L5Il42EGUfrX7X+1Ku9q8NgXGYW1WG6W0aId/XXo=;
+        b=F7k4QkYEXNCq6KFduS1muoS8IALlR75+EpSvU6anRDBendoAuD/JHx/c5bZl/yM9tH
+         E/O/caYCjTVKJDRwD1t9YKyX9ESvRYTFX4hBKNbn5WRz4uMTbD0yUd7VMAnkwqx2Ijg1
+         ht+avsXhw7VolppyAY8mPNFFMNNGcc+0PCF1o=
+X-Forwarded-Encrypted: i=1; AL+hErFjynS6AYflMp5Du0DIX6OjSZqo6UcItjp7xg/CzNVjIxzn/sQj4WUrxNXkVzlcLAIoiwTm+R8=@vger.kernel.org
+X-Received: by 2002:a17:902:f789:b0:2ed:b7e4:f5b with SMTP id d9443c01a7336-2f7723344b1mr43042765ad.40.1798020771944;
+        Wed, 23 Dec 2026 02:12:51 -0800 (PST)
+X-Received: by 2002:a17:902:f789:b0:2ed:b7e4:f5b with SMTP id d9443c01a7336-2f7723344b1mr43042615ad.40.1798020771447;
+        Wed, 23 Dec 2026 02:12:51 -0800 (PST)
 Received: from dhcp-10-123-20-109.dhcp.broadcom.net ([192.19.234.250])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f789e4669dsm18166995ad.32.2026.12.23.02.12.44
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f789e4669dsm18166995ad.32.2026.12.23.02.12.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 02:12:46 -0800 (PST)
+        Wed, 23 Dec 2026 02:12:51 -0800 (PST)
 From: Sweeti Vandure <sweeti.vandure@broadcom.com>
 To: linux-scsi@vger.kernel.org,
 	"Martin K . Petersen" <mkp@kernel.org>
@@ -100,9 +100,9 @@ Cc: Shivasharan S <shivasharan.srikanteshwara@broadcom.com>,
 	Chandrakanth patil <chandrakanth.patil@broadcom.com>,
 	Sathya Prakash Veerichetty <sathya.prakash@broadcom.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 09/12] scsi: megaraid_sas: avoid can_queue underflow when firmware reports zero commands
-Date: Wed, 23 Dec 2026 23:52:13 +0530
-Message-ID: <20261223182216.16251-10-sweeti.vandure@broadcom.com>
+Subject: [PATCH v2 10/12] scsi: megaraid_sas: fix DMA/memory resource leak on probe failure path
+Date: Wed, 23 Dec 2026 23:52:14 +0530
+Message-ID: <20261223182216.16251-11-sweeti.vandure@broadcom.com>
 X-Mailer: git-send-email 2.52.1
 In-Reply-To: <20261223182216.16251-1-sweeti.vandure@broadcom.com>
 References: <20261223182216.16251-1-sweeti.vandure@broadcom.com>
@@ -118,89 +118,243 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-A firmware-reported command count is decremented without checking for
-zero first, so a zero report underflows the count and drives an
-oversized allocation.
+Memory allocated during probe is not freed if a later probe step
+fails, and the PCI driver data is left pointing at the freed instance
+on that path.
 
-Fail when firmware reports zero commands: probe fails cleanly and a
-reset retries without changing the queue depth.
+Free the memory on the failure path and clear the driver data. As
+megasas_detach_one() does, stop the watchdog and shut the controller
+down first, so firmware no longer uses the buffers when they are freed.
 
-Fixes: 308ec459bc19 ("megaraid_sas: Dual queue depth support")
+Fixes: 9c915a8c99bc ("[SCSI] megaraid_sas: Add 9565/9285 specific code")
+Fixes: 229fe47cd046 ("[SCSI] megaraid_sas: Add Dell PowerEdge VRTX SR-IOV VF support")
+Fixes: fdd84e2514b0 ("scsi: megaraid_sas: SAS3.5 Generic Megaraid Controllers Stream Detection and IO Coalescing")
 Cc: stable@vger.kernel.org
 Signed-off-by: Sweeti Vandure <sweeti.vandure@broadcom.com>
 ---
 Changes in v2:
- - Return -EINVAL from megasas_fusion_update_can_queue() when firmware
-   reports zero commands, and fail probe or retry the reset, instead of
-   substituting a queue depth.
+ - Stop the watchdog and shut the controller down, as detach does,
+   before freeing the DMA buffers on the probe failure path.
 
- drivers/scsi/megaraid/megaraid_sas_fusion.c | 24 ++++++++++++++++++---
- 1 file changed, 21 insertions(+), 3 deletions(-)
+ drivers/scsi/megaraid/megaraid_sas_base.c | 162 +++++++++++++---------
+ 1 file changed, 100 insertions(+), 62 deletions(-)
 
-diff --git a/drivers/scsi/megaraid/megaraid_sas_fusion.c b/drivers/scsi/megaraid/megaraid_sas_fusion.c
-index 056cbe50e19e..190866fa1da1 100644
---- a/drivers/scsi/megaraid/megaraid_sas_fusion.c
-+++ b/drivers/scsi/megaraid/megaraid_sas_fusion.c
-@@ -337,8 +337,9 @@ megasas_fire_cmd_fusion(struct megasas_instance *instance,
-  * Firmware upgrade case will be skipped because underlying firmware has
-  * more resource than exposed to the OS.
-  *
-+ * Return: 0 on success, -EINVAL if firmware reports zero max commands.
-  */
--static void
-+static int
- megasas_fusion_update_can_queue(struct megasas_instance *instance, int fw_boot_context)
- {
- 	u16 cur_max_fw_cmds = 0;
-@@ -356,6 +357,19 @@ megasas_fusion_update_can_queue(struct megasas_instance *instance, int fw_boot_c
- 		ldio_threshold =
- 			(instance->instancet->read_fw_status_reg(instance) & 0x00FFFF) - MEGASAS_FUSION_IOCTL_CMDS;
- 
-+	/*
-+	 * cur_max_fw_cmds is derived from firmware-writable MMIO registers.
-+	 * If firmware reports 0, the "cur_max_fw_cmds - 1" below would
-+	 * underflow this u16 to 0xFFFF and size cmd_list and
-+	 * host->can_queue from it. Fail instead, so probe fails cleanly and
-+	 * OCR retries without changing the queue depth.
-+	 */
-+	if (!cur_max_fw_cmds) {
-+		dev_err(&instance->pdev->dev,
-+			"Firmware reports zero max commands\n");
-+		return -EINVAL;
-+	}
-+
- 	dev_info(&instance->pdev->dev,
- 		 "Current firmware supports maximum commands: %d\t LDIO threshold: %d\n",
- 		 cur_max_fw_cmds, ldio_threshold);
-@@ -383,6 +397,8 @@ megasas_fusion_update_can_queue(struct megasas_instance *instance, int fw_boot_c
- 		*/
- 		instance->max_fw_cmds = instance->max_fw_cmds-1;
- 	}
-+
-+	return 0;
+diff --git a/drivers/scsi/megaraid/megaraid_sas_base.c b/drivers/scsi/megaraid/megaraid_sas_base.c
+index 89062d4084be..50bf6e8b0ff2 100644
+--- a/drivers/scsi/megaraid/megaraid_sas_base.c
++++ b/drivers/scsi/megaraid/megaraid_sas_base.c
+@@ -136,6 +136,10 @@ static int megasas_get_pd_list(struct megasas_instance *instance);
+ static int megasas_ld_list_query(struct megasas_instance *instance,
+ 				 u8 query_type);
+ static int megasas_issue_init_mfi(struct megasas_instance *instance);
++static int megasas_wait_for_adapter_operational(struct megasas_instance *instance);
++static void megasas_flush_cache(struct megasas_instance *instance);
++static void megasas_shutdown_controller(struct megasas_instance *instance,
++					u32 opcode);
+ static int megasas_register_aen(struct megasas_instance *instance,
+ 				u32 seq_num, u32 class_locale_word);
+ static void megasas_get_pd_info(struct megasas_instance *instance,
+@@ -7495,6 +7499,85 @@ static inline void megasas_init_ctrl_params(struct megasas_instance *instance)
+ 	INIT_DELAYED_WORK(&instance->hotplug_work, megasas_aen_polling);
  }
  
- static inline void
-@@ -1800,7 +1816,8 @@ megasas_init_adapter_fusion(struct megasas_instance *instance)
++/**
++ * megasas_free_adapter_dma_resources - Free DMA/driver memory allocated
++ *	after a successful megasas_init_fw(). Shared by the
++ *	megasas_probe_one() failure path and megasas_detach_one() so both
++ *	free the same set of resources.
++ * @instance:		Adapter soft state
++ * @pdev:		PCI device structure
++ * @release_bar_cmds:	true: also call megasas_release_{fusion,mfi}()
++ *			false: caller already released the BAR-mapped
++ *			queues/commands itself
++ */
++static void megasas_free_adapter_dma_resources(struct megasas_instance *instance,
++					       struct pci_dev *pdev,
++						 bool release_bar_cmds)
++{
++	struct fusion_context *fusion = instance->ctrl_context;
++	size_t pd_seq_map_sz;
++	int i;
++
++	if (instance->adapter_type >= VENTURA_SERIES) {
++		for (i = 0; i < MAX_LOGICAL_DRIVES_EXT; ++i)
++			kfree(fusion->stream_detect_by_ld[i]);
++		kfree(fusion->stream_detect_by_ld);
++		fusion->stream_detect_by_ld = NULL;
++	}
++
++	if (instance->adapter_type != MFI_SERIES) {
++		if (release_bar_cmds)
++			megasas_release_fusion(instance);
++		pd_seq_map_sz =
++			struct_size_t(struct MR_PD_CFG_SEQ_NUM_SYNC,
++				      seq, MAX_PHYSICAL_DEVICES);
++		for (i = 0; i < 2 ; i++) {
++			if (fusion->ld_map[i])
++				dma_free_coherent(&instance->pdev->dev,
++						  fusion->max_map_sz,
++						  fusion->ld_map[i],
++						  fusion->ld_map_phys[i]);
++			if (fusion->ld_drv_map[i]) {
++				if (is_vmalloc_addr(fusion->ld_drv_map[i]))
++					vfree(fusion->ld_drv_map[i]);
++				else
++					free_pages((ulong)fusion->ld_drv_map[i],
++						   fusion->drv_map_pages);
++			}
++
++			if (fusion->pd_seq_sync[i])
++				dma_free_coherent(&instance->pdev->dev,
++						  pd_seq_map_sz,
++					fusion->pd_seq_sync[i],
++					fusion->pd_seq_phys[i]);
++		}
++	} else {
++		if (release_bar_cmds)
++			megasas_release_mfi(instance);
++	}
++
++	if (instance->vf_affiliation)
++		dma_free_coherent(&pdev->dev, (MAX_LOGICAL_DRIVES + 1) *
++				    sizeof(struct MR_LD_VF_AFFILIATION),
++				    instance->vf_affiliation,
++				    instance->vf_affiliation_h);
++
++	if (instance->vf_affiliation_111)
++		dma_free_coherent(&pdev->dev,
++				  sizeof(struct MR_LD_VF_AFFILIATION_111),
++				    instance->vf_affiliation_111,
++				    instance->vf_affiliation_111_h);
++
++	if (instance->hb_host_mem)
++		dma_free_coherent(&pdev->dev, sizeof(struct MR_CTRL_HB_HOST_MEM),
++				  instance->hb_host_mem,
++				    instance->hb_host_mem_h);
++
++	megasas_free_ctrl_dma_buffers(instance);
++
++	megasas_free_ctrl_mem(instance);
++}
++
+ /**
+  * megasas_probe_one -	PCI hotplug entry point
+  * @pdev:		PCI device structure
+@@ -7653,6 +7736,19 @@ static int megasas_probe_one(struct pci_dev *pdev,
+ 	if (instance->requestorId && !instance->skip_heartbeat_timer_del)
+ 		timer_delete_sync(&instance->sriov_heartbeat_timer);
  
- 	fusion = instance->ctrl_context;
++	if (instance->adapter_type != MFI_SERIES)
++		megasas_fusion_stop_watchdog(instance);
++
++	/*
++	 * Firmware may still own the DMA buffers and pended DCMDs set up
++	 * by megasas_init_fw(). Quiesce it, as megasas_detach_one() does,
++	 * before the buffers are freed below.
++	 */
++	if (!megasas_wait_for_adapter_operational(instance)) {
++		megasas_flush_cache(instance);
++		megasas_shutdown_controller(instance, MR_DCMD_CTRL_SHUTDOWN);
++	}
++
+ 	instance->instancet->disable_intr(instance);
+ 	megasas_destroy_irqs(instance);
  
--	megasas_fusion_update_can_queue(instance, PROBE_CONTEXT);
-+	if (megasas_fusion_update_can_queue(instance, PROBE_CONTEXT))
-+		return 1;
+@@ -7668,9 +7764,10 @@ static int megasas_probe_one(struct pci_dev *pdev,
+ 	if (instance->fw_crash_state != UNAVAILABLE)
+ 		megasas_free_host_crash_buffer(instance);
  
- 	/*
- 	 * Only Driver's internal DCMDs and IOCTL DCMDs needs to have MFI frames
-@@ -5073,7 +5090,8 @@ int megasas_reset_fusion(struct Scsi_Host *shost, int reason)
- 				continue;
- 			}
- 			megasas_reset_reply_desc(instance);
--			megasas_fusion_update_can_queue(instance, OCR_CONTEXT);
-+			if (megasas_fusion_update_can_queue(instance, OCR_CONTEXT))
-+				continue;
+-	if (instance->adapter_type != MFI_SERIES)
+-		megasas_fusion_stop_watchdog(instance);
++	megasas_free_adapter_dma_resources(instance, pdev, false);
++
+ fail_init_mfi:
++	pci_set_drvdata(pdev, NULL);
+ 	scsi_host_put(host);
+ fail_alloc_instance:
+ 	pci_disable_device(pdev);
+@@ -8007,8 +8104,6 @@ static void megasas_detach_one(struct pci_dev *pdev)
+ 	int i;
+ 	struct Scsi_Host *host;
+ 	struct megasas_instance *instance;
+-	struct fusion_context *fusion;
+-	size_t pd_seq_map_sz;
  
- 			if (megasas_ioc_init_fusion(instance)) {
- 				continue;
+ 	instance = pci_get_drvdata(pdev);
+ 
+@@ -8016,7 +8111,6 @@ static void megasas_detach_one(struct pci_dev *pdev)
+ 		return;
+ 
+ 	host = instance->host;
+-	fusion = instance->ctrl_context;
+ 
+ 	/* Shutdown SR-IOV heartbeat timer */
+ 	if (instance->requestorId && !instance->skip_heartbeat_timer_del)
+@@ -8082,63 +8176,7 @@ static void megasas_detach_one(struct pci_dev *pdev)
+ 	 */
+ 	megasas_destroy_debugfs(instance);
+ 
+-	if (instance->adapter_type >= VENTURA_SERIES) {
+-		for (i = 0; i < MAX_LOGICAL_DRIVES_EXT; ++i)
+-			kfree(fusion->stream_detect_by_ld[i]);
+-		kfree(fusion->stream_detect_by_ld);
+-		fusion->stream_detect_by_ld = NULL;
+-	}
+-
+-
+-	if (instance->adapter_type != MFI_SERIES) {
+-		megasas_release_fusion(instance);
+-		pd_seq_map_sz =
+-			struct_size_t(struct MR_PD_CFG_SEQ_NUM_SYNC,
+-				      seq, MAX_PHYSICAL_DEVICES);
+-		for (i = 0; i < 2 ; i++) {
+-			if (fusion->ld_map[i])
+-				dma_free_coherent(&instance->pdev->dev,
+-						  fusion->max_map_sz,
+-						  fusion->ld_map[i],
+-						  fusion->ld_map_phys[i]);
+-			if (fusion->ld_drv_map[i]) {
+-				if (is_vmalloc_addr(fusion->ld_drv_map[i]))
+-					vfree(fusion->ld_drv_map[i]);
+-				else
+-					free_pages((ulong)fusion->ld_drv_map[i],
+-						   fusion->drv_map_pages);
+-			}
+-
+-			if (fusion->pd_seq_sync[i])
+-				dma_free_coherent(&instance->pdev->dev,
+-					pd_seq_map_sz,
+-					fusion->pd_seq_sync[i],
+-					fusion->pd_seq_phys[i]);
+-		}
+-	} else {
+-		megasas_release_mfi(instance);
+-	}
+-
+-	if (instance->vf_affiliation)
+-		dma_free_coherent(&pdev->dev, (MAX_LOGICAL_DRIVES + 1) *
+-				    sizeof(struct MR_LD_VF_AFFILIATION),
+-				    instance->vf_affiliation,
+-				    instance->vf_affiliation_h);
+-
+-	if (instance->vf_affiliation_111)
+-		dma_free_coherent(&pdev->dev,
+-				    sizeof(struct MR_LD_VF_AFFILIATION_111),
+-				    instance->vf_affiliation_111,
+-				    instance->vf_affiliation_111_h);
+-
+-	if (instance->hb_host_mem)
+-		dma_free_coherent(&pdev->dev, sizeof(struct MR_CTRL_HB_HOST_MEM),
+-				    instance->hb_host_mem,
+-				    instance->hb_host_mem_h);
+-
+-	megasas_free_ctrl_dma_buffers(instance);
+-
+-	megasas_free_ctrl_mem(instance);
++	megasas_free_adapter_dma_resources(instance, pdev, true);
+ 
+ 	scsi_host_put(host);
+ 
 -- 
 2.52.1
 
