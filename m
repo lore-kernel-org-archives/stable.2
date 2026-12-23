@@ -1,85 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.5
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798005418;
-	b=L/yCRJjt+kYrnAlazB+zrmo4jU1JIpbQonnF1x3DsRP09Zi0AcmTK3MHwvlmIVDrWTnV
-	 00dBGR3XKCYbgQQNDJNmLBse7/KkZrW0UjI0gBLpDk406qHa0zQCATUp5QncoBbKJIeIf
-	 3QvKAJR+P28NxeyybOi4QmLWyT8UrHiz6IiW36BsEt5joEU+AKiPU0bQRiUfxQiVfMtMh
-	 Awle1vXDe1z0L9xJ8wqvyf3AH3cwubkqVAqCSkyBp6KSheK3htp5IoTPzi3Dxrq3qAOsa
-	 9r2BHEn7NYbz13TOupG7jws+aHLXeWMr6F4D5r7EpxPlJr3oRBlWesytsahJsYzKL2A==
+	t=1798006136;
+	b=KdSIKlhG8iuLifl7b1TFzDPPP0YQji3WLfxldDTYhpUs1gO5jx7DZjtEiHJBmnFAKq+n
+	 EjgzafJyC2vnXmMju87aBsq5Ii++vi0jo4iDHCMlY+UG3wP24BPg/Jv7+rCiXQcHUG72h
+	 uf5aVLrpN0FEuigxtgEuAdkAg/8OIxeJsoQBgv3vC1h2D6YxeLWFtC6b0oBz50LBF6CYZ
+	 Xd8DWUtqan2khA+8fxfRrms7F/nekJV2LPXF1u6vq1DiJ+vMCKMWKS3O24ewnfiTPizF9
+	 HLu+CV6OH4sOU9MWqWUEiu2CTNA2kzQThWvsmQTPF3wDSdrs5lb5qdgEHCDA9t8wmjQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798005418;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=7viiQoxrKP1z94osSsxqo68OlPjrSmCt+rIiWJEpgTg=;
-	b=hRl7OnjN914Qvnt8hWeIMYPkYmo+b30pby7BsqWGxgmd8qa435jQInw5PqKQ1gzA0Jsu
-	 hZw+s/DIztYeES3qJpy3R8HQqFxSAjj8wLJ59gpfcSso1nq4eBlOFJqnWhlHOsu/2tOvk
-	 rq1HJ6nyDGBYwDcZs/I6t6MCKuKg3ry+5CFdS9NEAesvHqbrtEpr7ltLjqbIa7tWwqKoC
-	 N5dsrnJLaSyJfDHWMmn6Z862UUgI+WRsgv6p+nx8gpBlEk2htiHJ2lH/Y/idwp/PjS2bz
-	 vD/zuvfHb8kEhZc6T8h1G7maH3uLC7uFxBNSWiFTT9rkQ1Ftw/8zkmgw6onOUy0BOiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798006136;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=14yc3mJcPLQG2lQUrQvaWcwTqdHzRnxfppWL+07XszM=;
+	b=WztiV6D/j3r6lHtQDHfEUGD8PiTo8kcc9AU+zpJfJEOeWb/q68kjSoodUuy8MwJkm/z7
+	 wZuBBS+kZbr8Mv22ywE7ZIRRbxFNGJs0dF9+qb9sUYQYSrA7OIPRhNMCHkdjPJ9f3nJoB
+	 gLLB9fNYmZ2x4mL4InXjA3DBFU5Wqre4jLVICKVMHj92XrKf0uBxFUXX2ijEHf/jgW04j
+	 v2ZTUxpETd0YDMv8yKz5PXAgauj91b5+Akv+V4bWcEIEOgJmmuvx+Kwq0Kv/qPSMM6zHy
+	 KUNZrvJFgdDWnrPPur0HxSWK1YaCz9ovUTInlckXo1xpEocIUhYupU1eaVdwjd7lO0Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IqQPMTTL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eGUFrPnc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.5
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013005.outbound.protection.outlook.com [40.107.201.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FA1B606A333;
-	Wed, 23 Dec 2026 05:56:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE13606A31A;
+	Wed, 23 Dec 2026 06:08:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBE13606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IqQPMTTL
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798005418;
-	b=CmAyRp2fH3y+mXe5TVg9dKHfg+nwegajqZshDMtAGVXo6AgLq1/kvs78ai6zBEkun/M4
-	 WEgyWX9YSpXsIIp6Tx9d5qI8NMVc86YVvSNqHxsriq4TIucvNYj28hwMSRkOJJWls16ua
-	 t1PLXMwagaq65Gn/YGRAaoW+h0k93f1EZw8pW9wUQedO7hhNppFM8hJGCX71vZpsEcBEG
-	 RP6B15dHoxmkC7qr4JM29kDevMgvGosmJAZ3aLu/BAli5xCyC2BKWVouXjr0x1jvPCg7W
-	 hDxMiLGfKE5m6ucT5VUTMKTh/JK3LPazpNV1/iXJPDUzJSEsb3OP5728U9KEbwcghKw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798005418;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=7viiQoxrKP1z94osSsxqo68OlPjrSmCt+rIiWJEpgTg=;
-	b=DIDvflsuiFm63B3zwoDYd7UtoOB2D0V3s066TdNzt9KpcATT6S5Ehd+ffEARRDJ0JWMz
-	 W4ipzGLxqlAoGG2WiMWltHjDdisDshL4UCi56xW0zb4goX7AEL/hi2cFJVedlHtT602LW
-	 yD7gQBwyiKdCEOs8lyfV3hUN92b2BLKoD5IwQy+NHm1XVdZrZRGjx8OG+tdiNVewh5MPW
-	 piKoMFlqKEI/PUjMqHhej8Up9DawH5w0Uetq5LyU39qPl10aIBYS7TobLBlXmcI1GtWB6
-	 u6BDGqDM/FLmLxw00geZDtCh9MoBVrUSU2qP2Z1XSsN/ul8ddLNSAlTSNaB/oCkxK9A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 31C0A1F000DA;
-	Wed, 23 Dec 2026 05:56:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798005418;
-	bh=7viiQoxrKP1z94osSsxqo68OlPjrSmCt+rIiWJEpgTg=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=IqQPMTTLzFIgvtDWAf3brR/UHU/u2Nn2X5Mc9pKg3PXZPDi1VIKCnR9dq3Syt4EgF
-	 fLENwUUZt2VCVW3/hzH3CeNRxx59ZQcG08uppTVPHLhApXxkyk2dmrd+MSQ7ZbcTpn
-	 /4+mrRsk+f5YwKorUGQjts6ey9lb0sVErXLoG+zOd6xKnDSY/OCKlK1L9IAxplOx6p
-	 UBq9E9tbznEOZ4nGpLhDNmD95ms6QNXqiZ9/5iGhj0vpKzqe+prxWyQ3RtWPj8Bxxa
-	 dKkWHMMScrip00bOAFrwSmWW9pXnTpI5UmNyC/ChdEz4V/pHN1pSkBoDMpgIT3m4LW
-	 wzNN06y9FSUKA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8561B56E05;
-	Wed, 23 Dec 2026 05:56:56 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] stm class: Serialize stm_file output and protect stm->pdrv
- with RCU
-Date: Wed, 23 Dec 2026 13:56:55 +0800
-Message-ID: <20261223055655.493-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eGUFrPnc
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YKA7iAKilgpihnftkGY9dEMSroKeCx3N8xEis4ER8OWRxuGFiPF3qPxOt/4BuM3SV6LUH+vGR8V2eRnnkSv+UDBujeOl/xkEP6ShgRSkeoSeKLNyfajKIpad9d5XHHszzVFB3SbrgBIiUd7jbQc6w8BxEnU143C29fv/7VfhJj8Ubjm4ZSdpdaBwpTHNx0888PeOtsFi+H6RK3YgNEr/zLIViqRNCawSAd5VHUH8mK/rE9AjmaMxvTOOFJp3jwH6UZD4aIGsTg3fdJkgMolf0k024vPuhxgdUOi9oGhIdt65qLF1Stky6M2uxcI/2Q2pVzOSTgcqOoLhBYuxsI+S/g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=14yc3mJcPLQG2lQUrQvaWcwTqdHzRnxfppWL+07XszM=;
+ b=LATVB05LdpAnB3KznpquDcGEFH2yURY8e13c3vyAHfAfAFkvX/P3qkE7Bd0ykgHWbLTlPCut1XLWbciBVgRSWlYO8RUwvIu6yLK+pesGSkN4jF2xJjQa3pLnc1rmf5G+ThFYK3Nah6br+tJwMaS60eHqh+tpnC5dH6ChvMlPHVj8RT1XuYjzK+dorYEaV7FQjwsi11Ceqp0IDFzzEojPc45aSHI67X416m2igKpG8OBJi2+pq+2fXocTQZNm/0vXTBkrVTQqu19GqQ0IX13GNwd1C/okA21eqYpgxq/sm8WfhlvK/pAsL3sXYLE99zFameTj3mZpDAnYqM6VRvI60w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=ziepe.ca smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=14yc3mJcPLQG2lQUrQvaWcwTqdHzRnxfppWL+07XszM=;
+ b=eGUFrPncvV0ktBJYqGv6ryqTbzifVDJESUFo7RoOrW/xKx7OJQ9Xw7jWdRBOa27ZJD5vgNXXBb/TJ/wsLAvK0ukc/zSX4WTrRYzzVj0K0Ij22zVTeH5dY598K92a9orluSr3nF6+ehGA0Rg4CLapgmD2AXT6jqqca/DWgQhmplE=
+Received: from BN9PR03CA0161.namprd03.prod.outlook.com (2603:10b6:408:f4::16)
+ by MN2PR12MB4390.namprd12.prod.outlook.com (2603:10b6:208:26e::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Wed, 23 Dec
+ 2026 06:08:51 +0000
+Received: from BN1PEPF0001854A.namprd05.prod.outlook.com
+ (2603:10b6:408:f4:cafe::46) by BN9PR03CA0161.outlook.office365.com
+ (2603:10b6:408:f4::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Wed,
+ 23 Dec 2026 06:08:51 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ BN1PEPF0001854A.mail.protection.outlook.com (10.167.248.9) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.13 via Frontend Transport; Wed, 23 Dec 2026 06:08:51 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 23 Dec
+ 2026 00:08:50 -0600
+Received: from xhdipdslab46.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Wed, 23 Dec 2026 00:08:48 -0600
+From: Abhijit Gangurde <abhijit.gangurde@amd.com>
+To: <jgg@ziepe.ca>, <leon@kernel.org>
+CC: <nikhil.agarwal@amd.com>, <linux-rdma@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Abhijit Gangurde <abhijit.gangurde@amd.com>,
+	<stable@vger.kernel.org>
+Subject: [for-next v2 1/1] RDMA/umem: Fix pinned_vm leak when a driver rejects an unaligned buffer
+Date: Wed, 23 Dec 2026 11:38:15 +0530
+Message-ID: <20261223060815.3468858-1-abhijit.gangurde@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,578 +107,116 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798005415; l=16785;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=XjnjtbJoXrpkYgN8dytmCNLK4SoyAhjbnOzvWJPcfPs=;
- b=yeRj1Q3o5vL7Ah8kPt53sj+zd2ApvuikyrXnhPqMqqpBdpZoSA0c85xMzTLHmqyEuo6JZcp3S
- x9TrsGR/fWMC16XCmqT3rpeuI5S0s/zu8d6NNywiXDkRAT7P7RkfKFZ
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN1PEPF0001854A:EE_|MN2PR12MB4390:EE_
+X-MS-Office365-Filtering-Correlation-Id: b5423e7d-2202-4461-2000-08df60bb373d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|261021121427099003|261009223027099003|261021123027099003|261021135927099003|10067099003|13003099007|261028144727099003|261102123227099003|261026121527099003|261022105027099003|11063799006|261026140227099003|5023799004|56012099006|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	BqTH+lV+IL2TR63fwfGQTJ4SDLz6ZM1Nzp+rrBND9L+eZnxyr2CoBe3GR6Hj6NYmvpSwmqMJrx2UXyf6LBLPQbILq0XZEEEVwf9geF+p4cX9X2X3+5gXbbZwfj1stmXBH0/0lG7Po7MBxaT0t3TiY+y4yyKpgi/hJ8BX7HoEAAhBFUWhCFDqyqO4psn/UWUUhwX5xKuAMmV2H34aXg6bmfem5grrbg91cJ10123714u7+7H276JiEm4MnLrBtDYxMDvJto7vMazN0LP3iJ/dvOW9elYYDv88IFb3olPbE1ZUF2R0O9jq9sFFBPuGb/expIiRTzbq48/aavigIVYZ3WyD+xxcyd9MN/JrDpgEKwi/kTgfjdp+UZ2eudfSH0D4S0vvGXMW+a6TSosGCnATPO+4w4HL6CqNh6+gx/63Ir811FZj5gL1Qu0OySEFKJMf/mFkHoVtmltrZccOQYUJ23i2558t0D95NxAM6uQVvCCplzMlKF7eCsW+WGjHRn7e5n5ydofyUBW2naGfS+Oor1CnvkKvRBjHKIJ0nxM52Ky9kPX6BWRE4G2L3b3wJnGRsE+Z+6J7/K49x4ikgcnLz23P2v+ZCB/3Oil+4enXyougahbRzdPX5ZVRs1tBsIwvgk1igtnh1XPWXEGM2BXIxg==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(261021121427099003)(261009223027099003)(261021123027099003)(261021135927099003)(10067099003)(13003099007)(261028144727099003)(261102123227099003)(261026121527099003)(261022105027099003)(11063799006)(261026140227099003)(5023799004)(56012099006)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	+iQrXF7qxWWZ4C8hKavH7iqfaZcrM5dDm/kYbcFZOoYDTOMSCopxHs7JHAgtFbq+q3/dNGFJ68k9/RtjozkpqWzZ3rEpGhxq6yeQfdxNW/vXUFhYTEZ0idh33iS2jtwdvLdyrCRpqw6xtti0BFFQdsmsS95+7mqOqkTCDTzdqy55rdsd3HbpJerJcY+JS2p2dZUBxx4maGw69wlA79B0J4wSa4iKtkYi9ySVI9PQ4B684OU5xZeOaNsfLthTSAGuf7lMi6LjmJTWsy+2ymtdiZzqf0C5PLoM7u+7VQIpAV7ooth0qouV70T/RlHJj+AxrUhnMvPd1y01CLXl28wW+ZnVEOILnTs5ZUyXIYFF+5js+gWtGIk9vfiv85nw5SsMUaXfXVkboR4lENluJiAi0W33GD601BTtCXLHeAv/YISQOf/OMDuAhO1oH6aj+ViI
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 06:08:51.1391
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: b5423e7d-2202-4461-2000-08df60bb373d
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN1PEPF0001854A.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4390
 
-From: Bin Luo <luob87709@gmail.com>
+A process can lose a page of its RLIMIT_MEMLOCK budget each time a
+driver rejects an unaligned user buffer.
 
-Accesses to stmf->output in the STM character device paths are not
-serialized. A concurrent STP_POLICY_ID_SET ioctl that fails in
-stm->data->link() calls stm_output_free() and frees output->pdrv_private
-while stm_char_write() is already executing pdrv->write(), triggering a
-use-after-free in sys_t_write(). Concurrent writes on a freshly opened
-fd can also race on stm_output_assign() and hit WARN_ON_ONCE().
+__ib_umem_get_va() adds ib_umem_num_pages() to mm->pinned_vm and
+ib_umem_release() subtracts it again. Since the commit below, that
+number is computed from umem->iova, which ib_umem_find_best_pgsz()
+sets to the IOVA the driver asks for.
 
-In addition, stp_policy_unbind() drops the protocol driver reference
-and clears stm->pdrv without waiting for lockless readers in
-stm_write(), stm_output_assign(), stp_policy_node_make(), or
-stp_policy_protocol_show(). stm_output_free() also looks up the current
-stm->pdrv instead of the protocol that opened the output, leaking
-output->pdrv_private if the policy is unbound or replaced before close.
+Drivers that need a page aligned queue buffer (mana, bnxt_re, mlx5
+CQ) ask for an IOVA of 0 and release the umem when no page size
+fits. For a 4096 byte buffer at an address ending in 0x800, 2 pages
+are added and 1 is subtracted. Each such call leaves a page in
+pinned_vm, until an unprivileged process reaches RLIMIT_MEMLOCK with
+nothing pinned.
 
-Add a per-file mutex to struct stm_file to serialize character device
-operations on stmf->output (outside user copies to avoid locking
-inversions with mmap_lock). Protect stm->pdrv with RCU using
-synchronize_rcu() in stp_policy_unbind() before dropping the protocol
-reference, validate the policy node under stm->policy_mutex in
-stm_output_assign(), and record a referenced output->pdrv on each
-assigned output so stm_write() and stm_output_free() always match the
-protocol that opened it.
+Sashiko flagged this for an ionic series that starts doing the
+same [1].
 
-Fixes: 7bd1d4093c2f ("stm class: Introduce an abstraction for System Trace Module devices")
-Fixes: 24c7bcb6a749 ("stm class: Switch over to the protocol driver")
-Fixes: 0a8f72fafb3f ("stm class: Lose the protocol driver when dropping its reference")
+Compute ib_umem_num_pages() from umem->address and umem->length
+again, as before that commit.
+
+ib_umem_dmabuf_get_with_dma_device() calls it before umem->iova is
+set, so its test only rejects a size of 0. Test the size directly,
+so that a zero size at an unaligned offset is still rejected.
+
+Link: https://lore.kernel.org/linux-rdma/sashiko-outbox-281637@kernel.org/ [1]
+Fixes: a665aca89a41 ("RDMA/umem: Split ib_umem_num_pages() into ib_umem_num_dma_blocks()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
+Signed-off-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
 ---
- drivers/hwtracing/stm/core.c   | 149 +++++++++++++++++++++++----------
- drivers/hwtracing/stm/policy.c |  75 +++++++++++++----
- drivers/hwtracing/stm/stm.h    |   7 +-
- 3 files changed, 169 insertions(+), 62 deletions(-)
+v2:
+  - No code changes.
+  - Reword commit message.
 
-diff --git a/drivers/hwtracing/stm/core.c b/drivers/hwtracing/stm/core.c
-index f48c6a8..e5ad609 100644
---- a/drivers/hwtracing/stm/core.c
-+++ b/drivers/hwtracing/stm/core.c
-@@ -14,6 +14,7 @@
- #include <linux/device.h>
- #include <linux/compat.h>
- #include <linux/kdev_t.h>
-+#include <linux/rcupdate.h>
- #include <linux/srcu.h>
- #include <linux/slab.h>
- #include <linux/stm.h>
-@@ -278,10 +279,13 @@ stm_find_master_chan(struct stm_device *stm, unsigned int width,
- 	return -ENOSPC;
- }
+v1: https://lore.kernel.org/linux-rdma/20261216082453.1212095-1-abhijit.gangurde@amd.com/
+
+ drivers/infiniband/core/umem_dmabuf.c | 5 +----
+ include/rdma/ib_umem.h                | 5 ++++-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/infiniband/core/umem_dmabuf.c b/drivers/infiniband/core/umem_dmabuf.c
+index 39b5564a4c35..8dd4ecf2dac0 100644
+--- a/drivers/infiniband/core/umem_dmabuf.c
++++ b/drivers/infiniband/core/umem_dmabuf.c
+@@ -126,7 +126,7 @@ ib_umem_dmabuf_get_with_dma_device(struct ib_device *device,
+ 	unsigned long end;
+ 	struct ib_umem_dmabuf *ret = ERR_PTR(-EINVAL);
  
-+static bool stm_get_protocol(const struct stm_protocol_driver *pdrv);
-+
- static int stm_output_assign(struct stm_device *stm, unsigned int width,
- 			     struct stp_policy_node *policy_node,
- 			     struct stm_output *output)
- {
-+	const struct stm_protocol_driver *pdrv;
- 	unsigned int midx, cidx, mend, cend;
- 	int ret = -EINVAL;
+-	if (check_add_overflow(offset, (unsigned long)size, &end))
++	if (!size || check_add_overflow(offset, (unsigned long)size, &end))
+ 		return ret;
  
-@@ -298,6 +302,19 @@ static int stm_output_assign(struct stm_device *stm, unsigned int width,
- 	 */
- 	stp_policy_node_get_ranges(policy_node, &midx, &mend, &cidx, &cend);
+ 	dmabuf = dma_buf_get(fd);
+@@ -149,9 +149,6 @@ ib_umem_dmabuf_get_with_dma_device(struct ib_device *device,
+ 	umem->writable = ib_access_writable(access);
+ 	umem->is_dmabuf = 1;
  
-+	mutex_lock(&stm->policy_mutex);
-+	if (!stp_policy_node_belongs_to(policy_node, stm)) {
-+		ret = -ENODEV;
-+		goto unlock_policy;
-+	}
-+
-+	pdrv = rcu_dereference_protected(stm->pdrv,
-+					 lockdep_is_held(&stm->policy_mutex));
-+	if (!pdrv || !stm_get_protocol(pdrv)) {
-+		ret = -ENODEV;
-+		goto unlock_policy;
-+	}
-+
- 	spin_lock(&stm->mc_lock);
- 	spin_lock(&output->lock);
- 	/* output is already assigned -- shouldn't happen */
-@@ -311,42 +328,61 @@ static int stm_output_assign(struct stm_device *stm, unsigned int width,
- 	output->master = midx;
- 	output->channel = cidx;
- 	output->nr_chans = width;
--	if (stm->pdrv->output_open) {
-+	if (pdrv->output_open) {
- 		void *priv = stp_policy_node_priv(policy_node);
- 
--		if (WARN_ON_ONCE(!priv))
-+		if (WARN_ON_ONCE(!priv)) {
-+			ret = -EINVAL;
- 			goto unlock;
-+		}
- 
- 		/* configfs subsys mutex is held by the caller */
--		ret = stm->pdrv->output_open(priv, output);
-+		ret = pdrv->output_open(priv, output);
- 		if (ret)
- 			goto unlock;
- 	}
- 
-+	WRITE_ONCE(output->pdrv, pdrv);
- 	stm_output_claim(stm, output);
- 	dev_dbg(&stm->dev, "assigned %u:%u (+%u)\n", midx, cidx, width);
- 
- 	ret = 0;
- unlock:
--	if (ret)
-+	if (ret) {
- 		output->nr_chans = 0;
-+		WRITE_ONCE(output->pdrv, NULL);
-+		output->pdrv_private = NULL;
-+	}
- 
- 	spin_unlock(&output->lock);
- 	spin_unlock(&stm->mc_lock);
- 
-+	if (ret)
-+		stm_put_protocol(pdrv);
-+unlock_policy:
-+	mutex_unlock(&stm->policy_mutex);
-+
- 	return ret;
- }
- 
- static void stm_output_free(struct stm_device *stm, struct stm_output *output)
- {
-+	const struct stm_protocol_driver *pdrv;
-+
- 	spin_lock(&stm->mc_lock);
- 	spin_lock(&output->lock);
- 	if (output->nr_chans)
- 		stm_output_disclaim(stm, output);
--	if (stm->pdrv && stm->pdrv->output_close)
--		stm->pdrv->output_close(output);
-+	pdrv = output->pdrv;
-+	WRITE_ONCE(output->pdrv, NULL);
-+	if (pdrv && pdrv->output_close)
-+		pdrv->output_close(output);
-+	output->pdrv_private = NULL;
- 	spin_unlock(&output->lock);
- 	spin_unlock(&stm->mc_lock);
-+
-+	if (pdrv)
-+		stm_put_protocol(pdrv);
- }
- 
- static void stm_output_init(struct stm_output *output)
-@@ -498,6 +534,7 @@ static int stm_char_open(struct inode *inode, struct file *file)
- 		goto err_put_device;
- 
- 	err = -ENODEV;
-+	mutex_init(&stmf->mutex);
- 	stm_output_init(&stmf->output);
- 	stmf->stm = to_stm_device(dev);
- 
-@@ -602,15 +639,16 @@ static ssize_t notrace
- stm_write(struct stm_device *stm, struct stm_output *output,
- 	  unsigned int chan, const char *buf, size_t count, struct stm_source_data *source)
- {
--	int err;
+-	if (!ib_umem_num_pages(umem))
+-		goto out_free_umem;
 -
--	/* stm->pdrv is serialized against policy_mutex */
--	if (!stm->pdrv)
--		return -ENODEV;
-+	const struct stm_protocol_driver *pdrv;
-+	ssize_t err;
- 
--	err = stm->pdrv->write(stm->data, output, chan, buf, count, source);
--	if (err < 0)
--		return err;
-+	rcu_read_lock();
-+	pdrv = rcu_dereference(stm->pdrv);
-+	if (!pdrv || pdrv != READ_ONCE(output->pdrv))
-+		err = -ENODEV;
-+	else
-+		err = pdrv->write(stm->data, output, chan, buf, count, source);
-+	rcu_read_unlock();
- 
- 	return err;
- }
-@@ -621,11 +659,23 @@ static ssize_t stm_char_write(struct file *file, const char __user *buf,
- 	struct stm_file *stmf = file->private_data;
- 	struct stm_device *stm = stmf->stm;
- 	char *kbuf;
-+	ssize_t ret;
- 	int err;
- 
- 	if (count + 1 > PAGE_SIZE)
- 		count = PAGE_SIZE - 1;
- 
-+	kbuf = kmalloc(count + 1, GFP_KERNEL);
-+	if (!kbuf)
-+		return -ENOMEM;
-+
-+	if (copy_from_user(kbuf, buf, count)) {
-+		kfree(kbuf);
-+		return -EFAULT;
-+	}
-+
-+	mutex_lock(&stmf->mutex);
-+
- 	/*
- 	 * If no m/c have been assigned to this writer up to this
- 	 * point, try to use the task name and "default" policy entries.
-@@ -637,33 +687,24 @@ static ssize_t stm_char_write(struct file *file, const char __user *buf,
- 		get_task_comm(comm, current);
- 
- 		err = stm_assign_first_policy(stmf->stm, &stmf->output, ids, 1);
--		/*
--		 * EBUSY means that somebody else just assigned this
--		 * output, which is just fine for write()
--		 */
--		if (err)
--			return err;
--	}
--
--	kbuf = kmalloc(count + 1, GFP_KERNEL);
--	if (!kbuf)
--		return -ENOMEM;
--
--	err = copy_from_user(kbuf, buf, count);
--	if (err) {
--		kfree(kbuf);
--		return -EFAULT;
-+		if (err) {
-+			ret = err;
-+			goto unlock;
-+		}
- 	}
- 
- 	pm_runtime_get_sync(&stm->dev);
- 
--	count = stm_write(stm, &stmf->output, 0, kbuf, count, NULL);
-+	ret = stm_write(stm, &stmf->output, 0, kbuf, count, NULL);
- 
- 	pm_runtime_mark_last_busy(&stm->dev);
- 	pm_runtime_put_autosuspend(&stm->dev);
-+
-+unlock:
-+	mutex_unlock(&stmf->mutex);
- 	kfree(kbuf);
- 
--	return count;
-+	return ret;
+ 	umem_dmabuf->attach = dma_buf_dynamic_attach(
+ 					dmabuf,
+ 					dma_device,
+diff --git a/include/rdma/ib_umem.h b/include/rdma/ib_umem.h
+index dcb645419692..0166e74a0f3b 100644
+--- a/include/rdma/ib_umem.h
++++ b/include/rdma/ib_umem.h
+@@ -71,9 +71,12 @@ static inline size_t ib_umem_num_dma_blocks(struct ib_umem *umem,
+ 	       pgsz;
  }
  
- static int stm_mmap_mapped(unsigned long start, unsigned long end, pgoff_t pgoff,
-@@ -705,6 +746,7 @@ static int stm_char_mmap_prepare(struct vm_area_desc *desc)
- 	struct stm_file *stmf = file->private_data;
- 	struct stm_device *stm = stmf->stm;
- 	unsigned long size, phys;
-+	int ret = 0;
- 
- 	if (!stm->data->mmio_addr)
- 		return -EOPNOTSUPP;
-@@ -714,15 +756,25 @@ static int stm_char_mmap_prepare(struct vm_area_desc *desc)
- 
- 	size = vma_desc_size(desc);
- 
--	if (stmf->output.nr_chans * stm->data->sw_mmiosz != size)
--		return -EINVAL;
-+	mutex_lock(&stmf->mutex);
-+	if (!stmf->output.nr_chans ||
-+	    stmf->output.nr_chans * stm->data->sw_mmiosz != size) {
-+		ret = -EINVAL;
-+		goto unlock;
-+	}
- 
- 	phys = stm->data->mmio_addr(stm->data, stmf->output.master,
- 				    stmf->output.channel,
- 				    stmf->output.nr_chans);
-+	if (!phys) {
-+		ret = -EINVAL;
-+		goto unlock;
-+	}
- 
--	if (!phys)
--		return -EINVAL;
-+unlock:
-+	mutex_unlock(&stmf->mutex);
-+	if (ret)
-+		return ret;
- 
- 	desc->page_prot = pgprot_noncached(desc->page_prot);
- 	vma_desc_set_flags(desc, VMA_IO_BIT, VMA_DONTEXPAND_BIT,
-@@ -741,9 +793,6 @@ static int stm_char_policy_set_ioctl(struct stm_file *stmf, void __user *arg)
- 	int ret = -EINVAL, wlimit = 1;
- 	u32 size;
- 
--	if (stmf->output.nr_chans)
--		return -EBUSY;
--
- 	if (copy_from_user(&size, arg, sizeof(size)))
- 		return -EFAULT;
- 
-@@ -773,10 +822,17 @@ static int stm_char_policy_set_ioctl(struct stm_file *stmf, void __user *arg)
- 		goto err_free;
- 
- 	ids[0] = id->id;
-+
-+	mutex_lock(&stmf->mutex);
-+	if (stmf->output.nr_chans) {
-+		ret = -EBUSY;
-+		goto unlock;
-+	}
-+
- 	ret = stm_assign_first_policy(stmf->stm, &stmf->output, ids,
- 				      id->width);
- 	if (ret)
--		goto err_free;
-+		goto unlock;
- 
- 	if (stm->data->link)
- 		ret = stm->data->link(stm->data, stmf->output.master,
-@@ -785,6 +841,8 @@ static int stm_char_policy_set_ioctl(struct stm_file *stmf, void __user *arg)
- 	if (ret)
- 		stm_output_free(stmf->stm, &stmf->output);
- 
-+unlock:
-+	mutex_unlock(&stmf->mutex);
- err_free:
- 	kfree(id);
- 
-@@ -795,13 +853,16 @@ static int stm_char_policy_get_ioctl(struct stm_file *stmf, void __user *arg)
++/* Number of CPU pages the umem spans. */
+ static inline size_t ib_umem_num_pages(struct ib_umem *umem)
  {
- 	struct stp_policy_id id = {
- 		.size		= sizeof(id),
--		.master		= stmf->output.master,
--		.channel	= stmf->output.channel,
--		.width		= stmf->output.nr_chans,
- 		.__reserved_0	= 0,
- 		.__reserved_1	= 0,
- 	};
- 
-+	mutex_lock(&stmf->mutex);
-+	id.master = stmf->output.master;
-+	id.channel = stmf->output.channel;
-+	id.width = stmf->output.nr_chans;
-+	mutex_unlock(&stmf->mutex);
-+
- 	return copy_to_user(arg, &id, id.size) ? -EFAULT : 0;
+-	return ib_umem_num_dma_blocks(umem, PAGE_SIZE);
++	return (ALIGN(umem->address + umem->length, PAGE_SIZE) -
++		ALIGN_DOWN(umem->address, PAGE_SIZE)) >>
++	       PAGE_SHIFT;
  }
  
-@@ -828,12 +889,14 @@ stm_char_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 		if (copy_from_user(&options, (u64 __user *)arg, sizeof(u64)))
- 			return -EFAULT;
- 
-+		mutex_lock(&stmf->mutex);
- 		if (stm_data->set_options)
- 			err = stm_data->set_options(stm_data,
- 						    stmf->output.master,
- 						    stmf->output.channel,
- 						    stmf->output.nr_chans,
- 						    options);
-+		mutex_unlock(&stmf->mutex);
- 
- 		break;
- 	default:
-diff --git a/drivers/hwtracing/stm/policy.c b/drivers/hwtracing/stm/policy.c
-index fabaf4b..f9810b9 100644
---- a/drivers/hwtracing/stm/policy.c
-+++ b/drivers/hwtracing/stm/policy.c
-@@ -13,6 +13,7 @@
- #include <linux/module.h>
- #include <linux/device.h>
- #include <linux/configfs.h>
-+#include <linux/rcupdate.h>
- #include <linux/slab.h>
- #include <linux/stm.h>
- #include "stm.h"
-@@ -226,6 +227,7 @@ stp_policy_node_make(struct config_group *group, const char *name)
- 	struct stp_policy_node *policy_node, *parent_node;
- 	const struct stm_protocol_driver *pdrv;
- 	struct stp_policy *policy;
-+	struct stm_device *stm;
- 
- 	if (group->cg_item.ci_type == &stp_policy_type) {
- 		policy = container_of(group, struct stp_policy, group);
-@@ -235,31 +237,48 @@ stp_policy_node_make(struct config_group *group, const char *name)
- 		policy = parent_node->policy;
- 	}
- 
--	if (!policy->stm)
-+	stm = READ_ONCE(policy->stm);
-+	if (!stm)
-+		return ERR_PTR(-ENODEV);
-+
-+	mutex_lock(&stm->policy_mutex);
-+	if (policy->stm != stm) {
-+		mutex_unlock(&stm->policy_mutex);
-+		return ERR_PTR(-ENODEV);
-+	}
-+
-+	pdrv = rcu_dereference_protected(stm->pdrv,
-+					 lockdep_is_held(&stm->policy_mutex));
-+	if (!pdrv) {
-+		mutex_unlock(&stm->policy_mutex);
- 		return ERR_PTR(-ENODEV);
-+	}
- 
--	pdrv = policy->stm->pdrv;
- 	policy_node =
- 		kzalloc(offsetof(struct stp_policy_node, priv[pdrv->priv_sz]),
- 			GFP_KERNEL);
--	if (!policy_node)
-+	if (!policy_node) {
-+		mutex_unlock(&stm->policy_mutex);
- 		return ERR_PTR(-ENOMEM);
-+	}
- 
- 	if (pdrv->policy_node_init)
- 		pdrv->policy_node_init((void *)policy_node->priv);
- 
--	if (policy->stm->pdrv_node_type)
--		type = policy->stm->pdrv_node_type;
-+	if (stm->pdrv_node_type)
-+		type = stm->pdrv_node_type;
- 
- 	config_group_init_type_name(&policy_node->group, name, type);
- 
- 	policy_node->policy = policy;
- 
- 	/* default values for the attributes */
--	policy_node->first_master = policy->stm->data->sw_start;
--	policy_node->last_master = policy->stm->data->sw_end;
-+	policy_node->first_master = stm->data->sw_start;
-+	policy_node->last_master = stm->data->sw_end;
- 	policy_node->first_channel = 0;
--	policy_node->last_channel = policy->stm->data->sw_nchannels - 1;
-+	policy_node->last_channel = stm->data->sw_nchannels - 1;
-+
-+	mutex_unlock(&stm->policy_mutex);
- 
- 	return &policy_node->group;
- }
-@@ -305,12 +324,16 @@ static ssize_t stp_policy_protocol_show(struct config_item *item,
- 					char *page)
- {
- 	struct stp_policy *policy = to_stp_policy(item);
-+	const struct stm_protocol_driver *pdrv = NULL;
-+	struct stm_device *stm;
- 	ssize_t count;
- 
--	count = sprintf(page, "%s\n",
--			(policy && policy->stm) ?
--			policy->stm->pdrv->name :
--			"<none>");
-+	rcu_read_lock();
-+	stm = policy ? READ_ONCE(policy->stm) : NULL;
-+	if (stm)
-+		pdrv = rcu_dereference(stm->pdrv);
-+	count = sprintf(page, "%s\n", pdrv ? pdrv->name : "<none>");
-+	rcu_read_unlock();
- 
- 	return count;
- }
-@@ -326,6 +349,7 @@ static struct configfs_attribute *stp_policy_attrs[] = {
- void stp_policy_unbind(struct stp_policy *policy)
- {
- 	struct stm_device *stm = policy->stm;
-+	const struct stm_protocol_driver *pdrv;
- 
- 	/*
- 	 * stp_policy_release() will not call here if the policy is already
-@@ -337,14 +361,21 @@ void stp_policy_unbind(struct stp_policy *policy)
- 
- 	lockdep_assert_held(&stm->policy_mutex);
- 
-+	pdrv = rcu_dereference_protected(stm->pdrv,
-+					 lockdep_is_held(&stm->policy_mutex));
- 	stm->policy = NULL;
--	policy->stm = NULL;
-+	WRITE_ONCE(policy->stm, NULL);
- 
- 	/*
--	 * Drop the reference on the protocol driver and lose the link.
-+	 * Clear stm->pdrv before dropping the protocol driver reference and
-+	 * wait for in-flight RCU readers to finish.
- 	 */
--	stm_put_protocol(stm->pdrv);
--	stm->pdrv = NULL;
-+	RCU_INIT_POINTER(stm->pdrv, NULL);
-+	stm->pdrv_node_type = NULL;
-+	synchronize_rcu();
-+
-+	if (pdrv)
-+		stm_put_protocol(pdrv);
- 	stm_put_device(stm);
- }
- 
-@@ -446,9 +477,9 @@ stp_policy_make(struct config_group *group, const char *name)
- 	config_group_init_type_name(&stm->policy->group, name,
- 				    &stp_policy_type);
- 
--	stm->pdrv = pdrv;
-+	rcu_assign_pointer(stm->pdrv, pdrv);
- 	stm->pdrv_node_type = pdrv_node_type;
--	stm->policy->stm = stm;
-+	WRITE_ONCE(stm->policy->stm, stm);
- 	ret = &stm->policy->group;
- 
- unlock_policy:
-@@ -549,6 +580,14 @@ stp_policy_node_lookup(struct stm_device *stm, char *s)
- 	return policy_node;
- }
- 
-+bool stp_policy_node_belongs_to(struct stp_policy_node *policy_node,
-+				struct stm_device *stm)
-+{
-+	lockdep_assert_held(&stm->policy_mutex);
-+
-+	return stm->policy && policy_node->policy == stm->policy;
-+}
-+
- void stp_policy_node_put(struct stp_policy_node *policy_node)
- {
- 	lockdep_assert_held(&stp_policy_subsys.su_mutex);
-diff --git a/drivers/hwtracing/stm/stm.h b/drivers/hwtracing/stm/stm.h
-index 85dda6e..f9ba9c4 100644
---- a/drivers/hwtracing/stm/stm.h
-+++ b/drivers/hwtracing/stm/stm.h
-@@ -38,7 +38,7 @@ struct stm_device {
- 	spinlock_t		link_lock;
- 	struct list_head	link_list;
- 	/* framing protocol in use */
--	const struct stm_protocol_driver	*pdrv;
-+	const struct stm_protocol_driver __rcu	*pdrv;
- 	const struct config_item_type		*pdrv_node_type;
- 	/* master allocation */
- 	spinlock_t		mc_lock;
-@@ -50,6 +50,8 @@ struct stm_device {
- 
- struct stp_policy_node *
- stp_policy_node_lookup(struct stm_device *stm, char *s);
-+bool stp_policy_node_belongs_to(struct stp_policy_node *policy_node,
-+				struct stm_device *stm);
- void stp_policy_node_put(struct stp_policy_node *policy_node);
- void stp_policy_unbind(struct stp_policy *policy);
- 
-@@ -65,11 +67,14 @@ struct stm_output {
- 	unsigned int		master;
- 	unsigned int		channel;
- 	unsigned int		nr_chans;
-+	const struct stm_protocol_driver	*pdrv;
- 	void			*pdrv_private;
- };
- 
- struct stm_file {
- 	struct stm_device	*stm;
-+	/* serializes access to output */
-+	struct mutex		mutex;
- 	struct stm_output	output;
- };
- 
+ struct ib_udata;
 -- 
 2.43.0
-
-
 
