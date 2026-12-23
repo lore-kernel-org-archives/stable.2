@@ -1,71 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.165.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798055582;
-	b=MZnlC+K0WWuNzkCIfYwt1b5NEIgj0ExQzkDBXkUCmh8LKOA47b8vD5580VnShASfe+92
-	 JYcBpW+ZLOb7H6zzzxlo+UpDcj3soJnRX7rk2Y2FHsbjV4I09XxMwQMWubffkT7nLEtvA
-	 CBUWupF2dSg2kSgfbL5WPSEOK263/sADPdrUa1eSvVMh5gRDa6z5FrUuCoBF/d56dRzEH
-	 xER1mpfCWU6mD9SSPQ0dp1QdxQKKshObL7pZrOf6jCsEWwolc6RRSW3SkBjEzX8D9l93v
-	 9tKflhcCtozQnNda6fdVkjqMmhiROBhn+3/0NW1Rb4ccuot8Sj6jfn/kGG5dSyNvY8Q==
+	b=cAyNPbNayIazTTebP62PQS8SoXKLE3J65CwKnz+AuSfIcAgqIjPbfAOmIvuUhp6Jzhzq
+	 Tzi+f6soJRtvNVqZFR2nWHA29HB765urXSRL3em/SDIGAo0VRIdqVogtDaf0h6mAnECnS
+	 I/fZvoMNYNwR0HPK/HIheqIcC8XibHTTTGaAcjZ0v+ChXTEa3DxU4b3cpSgJixbblHYDN
+	 zbvQmtXhGQ/P73AuIbLrksxLZKRNYmiD8U7WH9J4ARjut2zV7qzsHMg2IP5FVfRe4oZWY
+	 OwuYpjd79Utc3+el4Rhd7+su6uJMWk6n227Ik0n36BVS6b2iwGYDPqVKZU8J+DE8fYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798055582;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:X-Proofpoint-Reinject:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info;
-	bh=UfSpA26Z3JVyNp9z/N+tRx3iRKYmTNX2p2MfyFVfNmY=;
-	b=n+SHD0UW9GTUMT5d3VPPlS54PGWw1Ak29Y6ZAirG4BbPtvi++GD5iN+J0FHibsmOdj3Z
-	 /GbYuORaL+kwzFYqI9F/gyRwS+BcOmqC9VvyUw3ohb9KuE6fuCQbg3SKzFRdMIqNYEIQi
-	 9BFfKSpZsRwlKoOPY+wZkPAkeTj9OEKAFHFaXNiqw84JAa1sxfrLBNdJGYhQ54j+omejS
-	 WRAgyaDfTNJm9+IN3ztv2iKB7sCnmx/ykGCzbUdDLBgrrhubKpD1VHMXy3Yhnc29Ah7Lm
-	 FVlyORw0KM/nHlQj6yv0Mkq5hz/j+vYlctjNrsjHmHqvIGVhzhyVHxoBye4YZMu8ang==
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc;
+	bh=U8kJKG1lnJunCb0DMTwl1hbNQKhGu30rtGjV/SCiBso=;
+	b=o7G1bAGqsO8tJiri7WLqdFz+/kb8Zev4AGKtIEr2FLwDaXM1RK5oKegtEbAxC5segL89
+	 y8soZU6jDudPPGi9NLCCvDKO5Q5igmSRNOwCrJLzvr75uqY8woPBIIaK4CTs1k/kJJnrh
+	 phhPre23rL0JQAR/ZntOkC37Rw3ZGTl9AU0+i3W/b4Whp4mpRWE6EEhTeCvqglHSwu3rA
+	 NLx8ra9ASZX4OovzC8wxbWUDZdXSQDIUzk8SgOg1PZ6sfXp7ICrI506Z5S3FDfDK5db62
+	 qATD27RNy65ZYnlnm8cQ1t6PJ2+BLen7ve4q3jgcASNVTL1g92QdjgOPBi3QXKUj0zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oracle.com;
 	spf=pass smtp.mailfrom=oracle.com;
-	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=rHBmH9mI;
+	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=lY9qQiLX;
 	arc=none smtp.remote-ip=205.220.165.32
 Received: from mx0a-00069f02.pphosted.com (mx0a-00069f02.pphosted.com [205.220.165.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75325606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 752AF606A31A
 	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 19:53:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75325606A31F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 752AF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=rHBmH9mI
-Received: from pps.filterd (m0246617.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNC10cV2200575;
-	Wed, 23 Dec 2026 19:52:53 GMT
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=lY9qQiLX
+Received: from pps.filterd (m0246629.ppops.net [127.0.0.1])
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNC0Apu675095;
+	Wed, 23 Dec 2026 19:52:58 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=corp-2026-11-19; bh=UfSpA26Z3JVyNp9z/N+tRx3iRKYmT
-	NX2p2MfyFVfNmY=; b=rHBmH9mI+dMZk5NTPQVW9VUkXo1MNzIGbXYLXUPHX3bR1
-	ONoqybxv8384fwuP8PGuMSTdSLGOay7/py6vxUScXs4q/0vt9SbLTQwzTMj6PKJq
-	LA5BfSg3KSEUKRkMhNXx1Yu2a33cKoHi1A8g2KP1cwNxQ3ir++UDm2iyKFrOx3Xx
-	81iXtpb7bye5oIQ7BrTDlIEIaqHcEGYGe6aUcDHaDmJm1WH5FKMSIF5iwkxOPzwj
-	9+ALMOF1jPvdB+a1CxJjS/crp5Cigmb1Jgl7q72Ly0Ou1dZGjjHIvfGQ0BX42qPA
-	elhOxzWrvFdALM6a7LNhTBcuvknAW4U+bZNiMJR6Q==
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=corp-2026-11-19; bh=U8kJK
+	G1lnJunCb0DMTwl1hbNQKhGu30rtGjV/SCiBso=; b=lY9qQiLXGl6vz4hP/sVja
+	x05YQ/GivqWp1Zpxy74m1OAlCwsbaOCF5fGO5Z4/Yu7tOURXX36wGVGS853lRqwk
+	hAtBwGWHA+53ubsY9xe6n7jL6fgrmbw8J6WIOZVc0ZleaXG09rjIICsBYlE19MMy
+	3L7pkWAvFx4CcjMkJxBOFCi2yYn7+5W02H5649a+wHIk7XDxXW3OUNBjdUUrtn6x
+	o+CvrKZK139PGgWD0icbMwffhgZFPkQz4kL4o/+Oi9P8UnU+OMQS2ZNYby/Q0urY
+	xhui6HtktqnLIjkWoxEUTnzpa86O6U387Qkviel8MFtn/d4IIDVC4HMFeoP7bzHi
+	A==
 Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jnkd2dkcv-1
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jnkd15hbs-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Wed, 23 Dec 2026 19:52:52 +0000 (GMT)
+	Wed, 23 Dec 2026 19:52:58 +0000 (GMT)
 Received: from pps.filterd (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
-	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJO5xE150081;
-	Wed, 23 Dec 2026 19:52:52 GMT
+	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJO6ws150204;
+	Wed, 23 Dec 2026 19:52:57 GMT
 Received: from ca-dev112.us.oracle.com (ca-dev112.us.oracle.com [10.129.136.47])
-	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id 4jrk7f32gv-1;
-	Wed, 23 Dec 2026 19:52:52 +0000 (GMT)
+	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id 4jrk7f32gv-5;
+	Wed, 23 Dec 2026 19:52:57 +0000 (GMT)
 From: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
 To: stable@vger.kernel.org, gregkh@linuxfoundation.org, sashal@kernel.org
 Cc: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Subject: [RFC stable-queue 00/16] stable-queue: add AI-assisted backport review
-Date: Wed, 23 Dec 2026 11:52:27 -0800
-Message-ID: <20261223195246.860138-1-harshit.m.mogalapalli@oracle.com>
+Subject: [RFC stable-queue 04/16] scripts: ai-review: retain review history across queue updates
+Date: Wed, 23 Dec 2026 11:52:31 -0800
+Message-ID: <20261223195246.860138-5-harshit.m.mogalapalli@oracle.com>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261223195246.860138-1-harshit.m.mogalapalli@oracle.com>
+References: <20261223195246.860138-1-harshit.m.mogalapalli@oracle.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,272 +86,269 @@ X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=999
  spamscore=0 phishscore=0 suspectscore=0 lowpriorityscore=0 mlxscore=0
  malwarescore=0 bulkscore=0 adultscore=0 classifier=spam adjust=0 reason=mlx
  scancount=1 engine=8.22.0-2612040000 definitions=main-2612230077
-X-Proofpoint-GUID: Vg36tKYjT5mdQm7vNmWy2LGCHt8gQPbW
-X-Proofpoint-ORIG-GUID: Vg36tKYjT5mdQm7vNmWy2LGCHt8gQPbW
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA3NyBTYWx0ZWRfX38kucdDiJSSW
- UxD8Xm4dDKUlHhUrp9K4ATwHLXWEvwlJf9NbZHPc9MGKV3A40jc9zz0rhJm5+96FOquTMJCM556
- 9/y+KL9oVw9l0BY5okp0ea4UjCBTyGIPIz8FNx0FhVM7JeqnAtXAOUCxgokH8/l0jIIMQINA4e+
- SJTs5bXHUN7Rjalr4sNmrCFRuxmTMzAG+MFembgRQedmYJO8MysurxEO0eYVviGAhCLVB42jOZR
- jBoAPTRsFitg2ngcQhAwhWQwxejjKQQE/j56pqRa/49O4tO3ALO6xQrhvhb0JXMuxhSg5sU2DZ7
- qIcb1I6mDGZpLBa+KzZGiyExwLe4WWjikRZL0e0towRVLsdd1WxGlv4lBkvaHhn/QDBZj684Hl8
- EiHhGLl7/wuo/t05GchrxneORI9qxCtBDozhPTxBI3vzYvHeHmMvMFOl13v4sRs8qOu8qzUeojX
- eg1ZOuqbHsp1vSLbOvg==
-X-Authority-Analysis: v=2.4 cv=CtAq4X4D c=1 sm=1 tr=0 ts=6b2c2694 cx=c_pps
+X-Proofpoint-GUID: RTSnMzLh6bAVTkKnhcxNoDqK98huHYb6
+X-Proofpoint-ORIG-GUID: RTSnMzLh6bAVTkKnhcxNoDqK98huHYb6
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA3NyBTYWx0ZWRfX1N8lER8h2LOe
+ 3pmhjl9/6OXjsDH0SPD+x05ARejUyW3bL2HRcb+d/QDMjIcfWdLdlaBfCNOe0aRcMZwyx5FxLAj
+ XM3rDNxJr9U7eEfD/KybK2JcXY8gCdFQRJ8m8XE3Kb/mGNdnFV/F
+X-Authority-Analysis: v=2.4 cv=ILiXmQvG c=1 sm=1 tr=0 ts=6b2c269a cx=c_pps
  a=XiAAW1AwiKB2Y8Wsi+sD2Q==:117 a=XiAAW1AwiKB2Y8Wsi+sD2Q==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
- a=7Gl3-_t3PgB9XO-mQDs3:22 a=VwQbUJbxAAAA:8 a=yPCof4ZbAAAA:8
- a=o726dSgr18YaY4Okfy0A:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA3NyBTYWx0ZWRfXyGAFe7GyxU2F
- rfFxXHFcTT7KAKQmsJEGB5mj3unY2O091WBRxJkSpbaOpiE+6QmXYLx1QIgsbQF0RlckbPoIh/X
- PWJjbvQ7+y5nxWBQnTGw/7H+tS/5IK9LKgdRZPLU7cuUhbXdceCU
+ a=EIcjfB9IiI4px24ztqRk:22 a=yPCof4ZbAAAA:8 a=RLfBMg86HgtdCCLP_GQA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA3NyBTYWx0ZWRfXxO1EtVUG2D9/
+ MJoyEiaMgL0bGdZxdWbUVQDJgGtIWOZYteppPOWZ04c2zcfP2yDri7RZw2niKRN3R9e+URH0Vuj
+ AcZlLZ/nMJKL8GyvAEKYAnbBqoq9mVBk1fC+8R4R2lB04/PWZKHkfWS2xEfLCX/MLksnS1308zK
+ eoGl1IKRc6UuKABy+p6azzpA0hrTUTKAw1DyRIQEGwnpzkijfQcqYk7qBbSmUmapMOrLoyC5w7w
+ SMBetW4jJHLVA/MXd0vUE82zwc2JEK236xciZ8L9BdgS9kxs6g/8ElKNlwjOPZOcD0wq3OODhd/
+ PHni/7lsikAvmamVkVqKnbC4dvNsqWuy5P25fEJu1nLhZAULv1me6wP7w5dxIy5HuXdCFybYe3z
+ f9HOrq7lzGH+VfYtXDXjIcq3xw416f9batuJ8MRTYbC8/QhWRjT2B9J4APMBNeXZBi/BIim2W50
+ p7pDPWoLXTc1QPIlpMg==
 
-I'm submitting the AI-assisted backport review workflow under
-scripts/ai-review/. Running it as patches land in stable-queue gives
-us more time to check findings with the authors and get fixes into
-the same release.
+Patches can leave the queue and reappear later. Track queue snapshots
+and review attempts in SQLite so refreshing the active patch list
+preserves earlier reviews.
 
-Since April, I've been running these AI assisted reviews on the stable
-backports, some of the reports can be found here [1]. One example is
-the mlx5 backport I reported on 6.12.y [2]. The new locking helpers
-checked for NULL, which was enough upstream. On 6.12.y, registration
-could still return an error pointer. By the time the stable kernel
-6.12.123 had already shipped [3], so Sasha queued up a followup.
+Check saved results before reusing them and lock the workspace to
+prevent concurrent runs from updating it at the same time.
 
-Even a clean cherry-pick can depend on code outside the diff. In
-nvmem, for example, an early return relied on the upstream iterator
-to release a child node. The older tree needed of_node_put() [4].
-
-This is the first version. I wanted to keep the setup simple, so the
-runner uses Git directly. Once it's working reliably in the stable
-workflow, we could add support for the GitMCP and Semcode MCP servers
-to help trace changes through history and follow callers across the
-tree. I expect the review instructions will need regular updates as
-we see what the runner catches, what it misses and which reports we find
-useful.
-
-How it works
-------------
-
-The runner applies each selected series in order on its stable base
-in a temporary Git worktree. It pins the revisions for later review
-and runs three passes.
-
-  1. Compare each backport with upstream using read-only Git tools.
-     Check the queue tip too, since a later patch may fix the issue.
-  2. Recheck suspected problems and inconclusive results in a
-     separate pass against the source.
-  3. If a problem still appears to be present, verify the report
-     and draft a reply for the reviewer to consider.
-
-I check the code myself before raising a finding. The runner never
-sends mail or modifies the queued patches. All three skills are part of
-skills/ folder in ai-review directory. The key of the AI review are
-skills but this series also focuses on building workflow which can just
-rely on API key.
-
-Trying it on 6.12.y
--------------------
-
-You'll need Python 3.11+ and Git 2.45+ on Linux. From a clean
-stable-queue checkout with this series applied, run
-
-    cd scripts/ai-review
-    cfg="$HOME/.config/stable-queue-review/config.toml"
-    mkdir -p "$(dirname "$cfg")"
-    cp -n config.example.toml "$cfg"
-    python3 run_review.py run --config "$cfg" --series 6.12 --dry-run
-
-This counts the patches. Use --prepare-only to apply them without
-an API key. Preparation creates a full kernel clone unless one is
-already in the workspace. Set kernel_url to use a local mirror.
-
-I've tested the workflow end to end only with OpenAI. The tests for
-Gemini and Anthropic are not performed. I haven't run reviews
-against either live API.
-
-To use OpenAI for all three stages, set provider = "openai" and
-api_key_env = "OPENAI_API_KEY" in each stage of "$cfg" and choose
-a model for each. Set OPENAI_API_KEY in your environment. A full run
-sends patch and source excerpts to the API and can incur charges.
-
-    python3 run_review.py run --config "$cfg" --series 6.12
-    python3 run_review.py report --config "$cfg" | less -S
-
-
-Sample output
--------------
-$ python3 run_review.py run --config ~/.config/config.toml --series 6.12
-
-prepare: 6.12: 474 patches
-correctness: 474 pending unique patches; workers=60
-status: correctness still running; remaining=474
-status: correctness still running; remaining=474
-status: correctness still running; remaining=474
-status: correctness still running; remaining=474
-status: correctness still running; remaining=474
-status: correctness still running; remaining=474
-status: correctness still running; remaining=474
-correctness: [0042] 6.12 a2ae4306a7b3 verdict=PASS model=gpt-6.1-sol
-correctness: [0032] 6.12 0068192e5f5b verdict=PASS model=gpt-6.1-sol
-correctness: [0006] 6.12 raw-70e580d4 verdict=PASS model=gpt-6.1-sol
-correctness: [0010] 6.12 raw-3eb9a935 verdict=PASS model=gpt-6.1-sol
-
-
-Reading the report
-------------------
-
-The runner saves a Markdown report for each completed review stage.
-It collects the results in summary.md and summary.json and prints
-the path to summary.md. There's one row per patch in queue order.
-Each verdict links to the report with the revisions and code excerpts
-behind it. The report command above reads the saved results and shows
-the draft replies under "Reply drafts" without making another API call.
-
-Here's one sample entry from that summary:
-
-    Series       6.12
-    Position     226
-    Patch        watchdog-orion-apply-a-new-pretimeout-immediately.patch
-    Correctness  FAIL
-    Re-audit     FAIL
-    Reviewer     confirmed-incomplete
-    Reply draft  View draft
-
-The report flagged a difference in how orion_wdt_ping() handles a
-zero pretimeout. I'd check that against the upstream and 6.12.y code
-before sending a reply.
-
-I have used AI assistance for building this workflow majorly. I have
-tested this workflow on a couple of stable releases now. (eg: Reports
-for 6.12.123 stable reviews are reviewed reports from this workflow)
-
-Patch overview
---------------
-
-  01/16: Add shared helpers for Git operations and review artifacts.
-  02/16: Validate API configuration for each review stage.
-  03/16: Expose paginated, read-only Git tools for gathering evidence.
-  04/16: Preserve review state across stable-queue updates.
-  05/16: Prepare complete patch queues at pinned revisions.
-  06/16: Add direct adapters for the supported LLM APIs.
-  07/16: Bundle the review skills and evidence templates.
-  08/16: Run bounded reviews using the bundled instructions.
-  09/16: Schedule review stages with support for resuming runs.
-  10/16: Add the command-line interface for the review workflow.
-  11/16: Document setup.
-  12/16: Add configuration for archive comparison runs.
-  13/16: Retry and reassess review stages from saved runs.
-  14/16: Retain token usage from incomplete API responses.
-  15/16: Add opt-in compact evidence for review stages.
-  16/16: Add provider caching and reasoning controls.
-
-I have isolated this to a new directory scripts/ai-review/.
-
-Thanks,
-Harshit
-
-[1]
-https://lore.kernel.org/stable/?q=f:harshit.m.mogalapalli@oracle.com+AND+b:%22AI+assisted%22+NOT+s:review
-[2]
-https://lore.kernel.org/all/84e0b8d1-fd1e-4eef-89fb-2a839dcad95d@oracle.com/
-[3]
-https://lore.kernel.org/all/2026-12-19-1-daily-reply-0002@kernel.org/
-[4]
-https://lore.kernel.org/all/f7b85d8f-ee5c-4cd5-84c2-f0e784a14866@oracle.com/
-
-
-Harshit Mogalapalli (16):
-  scripts: ai-review: add common helpers for stable queue review
-  scripts: ai-review: add per-stage review configuration
-  scripts: ai-review: add a read-only Git inspection tool
-  scripts: ai-review: retain review history across queue updates
-  scripts: ai-review: prepare stable queues at pinned revisions
-  scripts: ai-review: add OpenAI, Anthropic and Gemini API clients
-  scripts: ai-review: bundle review instructions and report templates
-  scripts: ai-review: run reviews with the bundled instructions
-  scripts: ai-review: schedule and resume reviews by stage
-  scripts: ai-review: add run, status and report commands
-  scripts: ai-review: document how to run and resume reviews
-  scripts: ai-review: add a profile for comparison with archived reviews
-  scripts: ai-review: retry failed stages from a saved run
-  scripts: ai-review: account for tokens used by incomplete responses
-  scripts: ai-review: make compact evidence optional per stage
-  scripts: ai-review: add prompt caching and reasoning controls
-
- scripts/ai-review/.gitignore                  |   2 +
- scripts/ai-review/README.md                   | 368 +++++++++++++++
- scripts/ai-review/config.archive-parity.toml  |  38 ++
- scripts/ai-review/config.example.toml         |  46 ++
- scripts/ai-review/pyproject.toml              |   9 +
- scripts/ai-review/queue_review/__init__.py    |   3 +
- scripts/ai-review/queue_review/agent.py       | 169 +++++++
- scripts/ai-review/queue_review/cli.py         | 261 +++++++++++
- scripts/ai-review/queue_review/common.py      | 107 +++++
- scripts/ai-review/queue_review/config.py      | 161 +++++++
- scripts/ai-review/queue_review/git_tools.py   | 158 +++++++
- scripts/ai-review/queue_review/providers.py   | 417 +++++++++++++++++
- scripts/ai-review/queue_review/queue.py       | 256 +++++++++++
- scripts/ai-review/queue_review/retry.py       | 282 ++++++++++++
- scripts/ai-review/queue_review/state.py       | 200 ++++++++
- scripts/ai-review/queue_review/workflow.py    | 386 ++++++++++++++++
- scripts/ai-review/run_review.py               |  12 +
- .../backport-correctness-review/SKILL.md      | 315 +++++++++++++
- .../references/review-checklist.md            |  98 ++++
- .../references/verdict-template.md            |  68 +++
- .../skills/broken-backport-re-audit/SKILL.md  | 125 +++++
- .../references/code-evidence-format.md        |  38 ++
- .../references/report-template.md             |  71 +++
- .../skills/reaudit-report-reviewer/SKILL.md   | 420 +++++++++++++++++
- scripts/ai-review/skills/runner-adapter.md    | 118 +++++
- scripts/ai-review/skills/source-manifest.json |  13 +
- scripts/ai-review/tests/review_fixtures.py    |  34 ++
- scripts/ai-review/tests/test_agent.py         | 168 +++++++
- scripts/ai-review/tests/test_cli.py           | 431 ++++++++++++++++++
- scripts/ai-review/tests/test_config.py        |  43 ++
- scripts/ai-review/tests/test_providers.py     | 330 ++++++++++++++
- scripts/ai-review/tests/test_queue.py         | 294 ++++++++++++
- .../ai-review/tests/test_reviewer_contract.py | 111 +++++
- scripts/ai-review/tests/test_skills.py        |  29 ++
- scripts/ai-review/tests/test_state.py         |  30 ++
- scripts/ai-review/tests/test_workflow.py      | 236 ++++++++++
- 36 files changed, 5847 insertions(+)
- create mode 100644 scripts/ai-review/.gitignore
- create mode 100644 scripts/ai-review/README.md
- create mode 100644 scripts/ai-review/config.archive-parity.toml
- create mode 100644 scripts/ai-review/config.example.toml
- create mode 100644 scripts/ai-review/pyproject.toml
- create mode 100644 scripts/ai-review/queue_review/__init__.py
- create mode 100644 scripts/ai-review/queue_review/agent.py
- create mode 100644 scripts/ai-review/queue_review/cli.py
- create mode 100644 scripts/ai-review/queue_review/common.py
- create mode 100644 scripts/ai-review/queue_review/config.py
- create mode 100644 scripts/ai-review/queue_review/git_tools.py
- create mode 100644 scripts/ai-review/queue_review/providers.py
- create mode 100644 scripts/ai-review/queue_review/queue.py
- create mode 100644 scripts/ai-review/queue_review/retry.py
+Assisted-by: Codex:gpt-6.1-sol
+Signed-off-by: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
+---
+ scripts/ai-review/queue_review/state.py | 187 ++++++++++++++++++++++++
+ scripts/ai-review/tests/test_state.py   |  30 ++++
+ 2 files changed, 217 insertions(+)
  create mode 100644 scripts/ai-review/queue_review/state.py
- create mode 100644 scripts/ai-review/queue_review/workflow.py
- create mode 100755 scripts/ai-review/run_review.py
- create mode 100644 scripts/ai-review/skills/backport-correctness-review/SKILL.md
- create mode 100644 scripts/ai-review/skills/backport-correctness-review/references/review-checklist.md
- create mode 100644 scripts/ai-review/skills/backport-correctness-review/references/verdict-template.md
- create mode 100644 scripts/ai-review/skills/broken-backport-re-audit/SKILL.md
- create mode 100644 scripts/ai-review/skills/broken-backport-re-audit/references/code-evidence-format.md
- create mode 100644 scripts/ai-review/skills/broken-backport-re-audit/references/report-template.md
- create mode 100644 scripts/ai-review/skills/reaudit-report-reviewer/SKILL.md
- create mode 100644 scripts/ai-review/skills/runner-adapter.md
- create mode 100644 scripts/ai-review/skills/source-manifest.json
- create mode 100644 scripts/ai-review/tests/review_fixtures.py
- create mode 100644 scripts/ai-review/tests/test_agent.py
- create mode 100644 scripts/ai-review/tests/test_cli.py
- create mode 100644 scripts/ai-review/tests/test_config.py
- create mode 100644 scripts/ai-review/tests/test_providers.py
- create mode 100644 scripts/ai-review/tests/test_queue.py
- create mode 100644 scripts/ai-review/tests/test_reviewer_contract.py
- create mode 100644 scripts/ai-review/tests/test_skills.py
  create mode 100644 scripts/ai-review/tests/test_state.py
- create mode 100644 scripts/ai-review/tests/test_workflow.py
 
+diff --git a/scripts/ai-review/queue_review/state.py b/scripts/ai-review/queue_review/state.py
+new file mode 100644
+index 000000000000..aa597b36e67a
+--- /dev/null
++++ b/scripts/ai-review/queue_review/state.py
+@@ -0,0 +1,187 @@
++# SPDX-License-Identifier: GPL-2.0-only
++# Copyright (c) 2026 Oracle and/or its affiliates.
++from __future__ import annotations
++
++import fcntl
++import json
++import sqlite3
++import time
++from contextlib import contextmanager
++from pathlib import Path
++
++from .common import ReviewError, digest
++
++
++@contextmanager
++def workspace_lock(root):
++    root.mkdir(parents=True, exist_ok=True)
++    with (root / "run.lock").open("a") as handle:
++        try:
++            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
++        except BlockingIOError as exc:
++            raise ReviewError("another review invocation owns this workspace") from exc
++        yield
++
++
++class State:
++    def __init__(self, root, readonly=False):
++        self.path = Path(root) / "reviews.sqlite3"
++        self.readonly = readonly
++        with self.connect() as db:
++            version = db.execute("PRAGMA user_version").fetchone()[0]
++            if version not in (0, 1):
++                raise ReviewError(f"unsupported state schema version {version}")
++            if readonly:
++                if version != 1:
++                    raise ReviewError("review state is not initialized")
++                return
++            db.executescript("""
++                PRAGMA journal_mode=WAL;
++                CREATE TABLE IF NOT EXISTS snapshots (
++                    id TEXT PRIMARY KEY, series TEXT NOT NULL, revision TEXT NOT NULL,
++                    active INTEGER NOT NULL, created REAL NOT NULL);
++                CREATE INDEX IF NOT EXISTS active_series ON snapshots(series, active);
++                CREATE UNIQUE INDEX IF NOT EXISTS one_active_snapshot ON snapshots(series) WHERE active=1;
++                CREATE TABLE IF NOT EXISTS occurrences (
++                    snapshot TEXT NOT NULL, position INTEGER NOT NULL,
++                    series TEXT NOT NULL, patch_id TEXT NOT NULL, data TEXT NOT NULL,
++                    PRIMARY KEY(snapshot, position));
++                CREATE TABLE IF NOT EXISTS attempts (
++                    id TEXT PRIMARY KEY, cache_key TEXT NOT NULL, series TEXT NOT NULL,
++                    patch_id TEXT NOT NULL, stage TEXT NOT NULL, status TEXT NOT NULL,
++                    verdict TEXT, artifact TEXT NOT NULL, created REAL NOT NULL);
++                CREATE INDEX IF NOT EXISTS result_cache ON attempts(cache_key, status, created);
++                PRAGMA user_version=1;
++            """)
++
++    @contextmanager
++    def connect(self):
++        uri = self.path.as_uri() + "?mode=ro" if self.readonly else str(self.path)
++        db = sqlite3.connect(uri, timeout=30, uri=self.readonly)
++        db.row_factory = sqlite3.Row
++        try:
++            with db:
++                yield db
++        finally:
++            db.close()
++
++    def recover(self):
++        # Called only while holding the exclusive workspace lock.
++        with self.connect() as db:
++            db.execute("UPDATE attempts SET status='interrupted' WHERE status='running'")
++
++    def activate(self, snapshot):
++        """Atomically replace active inventory; old occurrences and reviews remain."""
++        with self.connect() as db:
++            db.execute("UPDATE snapshots SET active=0 WHERE series=?", (snapshot["series"],))
++            db.execute(
++                "INSERT INTO snapshots VALUES (?, ?, ?, 1, ?) "
++                "ON CONFLICT(id) DO UPDATE SET active=1",
++                (snapshot["id"], snapshot["series"], snapshot["queue_revision"], time.time()),
++            )
++            for case in snapshot["cases"]:
++                db.execute(
++                    "INSERT OR REPLACE INTO occurrences VALUES (?, ?, ?, ?, ?)",
++                    (
++                        snapshot["id"],
++                        case["position"],
++                        case["series"],
++                        case["patch_id"],
++                        json.dumps(
++                            {key: case[key] for key in ("name", "raw_hash")}, sort_keys=True
++                        ),
++                    ),
++                )
++
++    def start(self, attempt, key, case, stage, artifact):
++        with self.connect() as db:
++            db.execute(
++                "INSERT INTO attempts VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?)",
++                (
++                    attempt,
++                    key,
++                    case["series"],
++                    case["patch_id"],
++                    stage,
++                    "running",
++                    str(artifact),
++                    time.time(),
++                ),
++            )
++
++    def finish(self, attempt, status, verdict=None):
++        with self.connect() as db:
++            db.execute(
++                "UPDATE attempts SET status=?, verdict=? WHERE id=?", (status, verdict, attempt)
++            )
++
++    def cached(self, key, retry_bail=False):
++        with self.connect() as db:
++            row = db.execute(
++                "SELECT * FROM attempts WHERE cache_key=? AND status='complete' "
++                "ORDER BY created DESC LIMIT 1",
++                (key,),
++            ).fetchone()
++        if not row or (retry_bail and row["verdict"].upper() == "BAIL"):
++            return None
++        root = Path(row["artifact"])
++        try:
++            result = json.loads((root / "result.json").read_text())
++            payload = {name: result[name] for name in ("verdict", "report", "draft_reply")}
++            if (
++                result["cache_key"] != key
++                or result["verdict"] != row["verdict"]
++                or result["result_digest"] != digest(payload)
++                or (root / "report.md").read_text() != result["report"] + "\n"
++            ):
++                return None
++            if (
++                result["draft_reply"]
++                and (root / "draft-reply.txt").read_text() != result["draft_reply"] + "\n"
++            ):
++                return None
++            if not all(
++                name in result["case"]
++                for name in ("parent_tree", "result_tree", "final_tree", "raw_hash", "snapshot")
++            ):
++                return None
++            return result
++        except (OSError, ValueError, KeyError, TypeError):
++            return None
++
++    def history(self, limit=50):
++        """Compact archive index; evidence stays in immutable artifact files."""
++        with self.connect() as db:
++            return {
++                "snapshots": [
++                    dict(row)
++                    for row in db.execute(
++                        "SELECT s.*, COUNT(o.position) patches FROM snapshots s LEFT JOIN occurrences o "
++                        "ON o.snapshot=s.id GROUP BY s.id ORDER BY s.created DESC LIMIT ?",
++                        (limit,),
++                    )
++                ],
++                "attempts": [
++                    dict(row)
++                    for row in db.execute(
++                        "SELECT * FROM attempts ORDER BY created DESC LIMIT ?", (limit,)
++                    )
++                ],
++            }
++
++    def counts(self):
++        with self.connect() as db:
++            return {
++                "active": db.execute(
++                    "SELECT COUNT(*) FROM occurrences o JOIN snapshots s "
++                    "ON o.snapshot=s.id WHERE s.active=1"
++                ).fetchone()[0],
++                "archived_occurrences": db.execute(
++                    "SELECT COUNT(*) FROM occurrences o JOIN snapshots s "
++                    "ON o.snapshot=s.id WHERE s.active=0"
++                ).fetchone()[0],
++                "attempts": {
++                    row["status"]: row["n"]
++                    for row in db.execute("SELECT status, COUNT(*) n FROM attempts GROUP BY status")
++                },
++            }
+diff --git a/scripts/ai-review/tests/test_state.py b/scripts/ai-review/tests/test_state.py
+new file mode 100644
+index 000000000000..b238adc90d67
+--- /dev/null
++++ b/scripts/ai-review/tests/test_state.py
+@@ -0,0 +1,30 @@
++# SPDX-License-Identifier: GPL-2.0-only
++# Copyright (c) 2026 Oracle and/or its affiliates.
++import tempfile
++import unittest
++from pathlib import Path
++
++from queue_review.common import ReviewError
++from queue_review.state import State, workspace_lock
++
++
++class StateTests(unittest.TestCase):
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(self.tmp.cleanup)
++        self.root = Path(self.tmp.name)
++        self.state = State(self.root)
++
++    def test_database_connections_close(self):
++        import sqlite3
++
++        with self.state.connect() as database:
++            database.execute("SELECT 1")
++        with self.assertRaises(sqlite3.ProgrammingError):
++            database.execute("SELECT 1")
++
++    def test_workspace_lock_excludes_another_owner(self):
++        with workspace_lock(self.root):
++            with self.assertRaises(ReviewError):
++                with workspace_lock(self.root):
++                    pass
 -- 
 2.55.0
 
