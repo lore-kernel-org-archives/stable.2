@@ -1,92 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797993335;
-	b=ICw935ClQ6JXJX5xYHPRTNjB6egf/8Bu9vlMpLOa8Bm/W5oC4nPBMhHsd431ILfnEzAg
-	 Dgf36wCu0qTNKSMI8UG9UWaXNbKTw/r1P8zpNkuyqRzIibKGYLLYsur8VlGA5bPaHogt8
-	 pGP47U3Hol1Y013OpoPBWFXqc2+n+zrDeKcCqlLUsA8rXOi/ZJEEDOnEBHd1A7w0ZWq7C
-	 ToYwdG4LA7EEYa+m36Ba/w+bObpIzlLdoAGvegtZrB5RzBGSNINXbbqIxRB5hZdXTUQug
-	 yBdzBZtx3ipk7G1OJ0u/ghWkZ1JtXSkOt1jTeXEuey5EBUXMGiVLEzdhYoQmmrLcLuQ==
+	t=1797993463;
+	b=IXQ3Y7aYyYNDSvrB5beM2Y/ePOfU2nPhkBIPB1B46raQghKaXORVocpgNQf7ENKZISZp
+	 ProQscPBPQqlLsvLpPyozfCt4NUbPp3k2SoKP2M6DofSsZeu6QRvLh768A61ESgzzey3E
+	 MgWBhvSz/sm75Wn9Oc0fBYP9+hVDy1HPxAute7Y/9vS7v8kEG0XLYbmKzTfgOue9mGGNK
+	 4oLQmHwk7MIjP9PBpBwd0Quu4h6u50GJjN+j+scmIiBQnYRd+hyh5sQXKrKouh9P0TaHG
+	 DkBFqcQuJMOVxtq4/nHxE2ZZVisxEd2z/qwZyiL0xtjOPC3AVE6c/DQ367CW+9CzuUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797993335;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993463;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=AbU6BPIT2Hy55ZrCLD4vZ2IXOejBA0oUtGt6zfJX8Ig=;
-	b=sbjsEzy29XP90t5gQzzYFfx3XuZxTJ7rZeRNuwAeqdGoAkHtOi3wYyD9uxNWHYfHlAm4
-	 Gj+By/TDwwvBDd0dRiLRHNvfhshXnl4nyrKPHcmpU0X96Fnw5+s3MMgvy8y1EIgb4qpy4
-	 Q1x4i0KPV6zRTrA0nDokmaOEvi311zd9IKEo4tW9z5S8sh1eC5Lsoh/2QJeXPCi40xR+W
-	 giEv2eIGktMKt0jdJCBcrxotrvg/UqXp2XSfE4mLrfUpS81QVb2PdZcqudeHyVUGu/H0p
-	 xBVv0JyPOhhZDzTeq/jcZrJJXKMyb1/leugkVjs34atFdhwzvfui4QN7xCvDqbOuVMQ==
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=SWdqTkZ2wA4m0GxlvHz3bY/luQ7/cxQpCOO2yib+aZ4=;
+	b=D/MkwUWuAhfTJRn+An9SSIP57GdKLwEBiQeDZd8/UDgJiIJkAxEvFXjhNSOjwZgtVsl2
+	 MUSOgBP11mPXjlNFTLqr6rBjvlGTsTtpAFT7yKXrCYGL033f5xB30Auy0Tn0eq4bV2Yrw
+	 QXrfVui6S7oJCzTP4QoNcdaX/Z7VJiIA4HcaTkkwboPYyj5QFRcGw0IQ8Ml5Yc9bo7rIg
+	 I+QKzYIGJOOjPv2oClONXDVdBMT8ApWv/gB1CeQaV3Ju4MNFxaogfLnH+YBAxCbXAr8q7
+	 S3DolHpSAucTwTW6bZLTYR9PBOUicUun0gmSrPClMm4GVUofXbKXR92zhfw3J3+5quA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YnMGlvZs;
-	arc=none smtp.remote-ip=74.125.224.54
-Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JjCXNpyf;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3ECF606A333
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 02:35:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3ECF606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962C5606A31A
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 02:37:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 962C5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YnMGlvZs
-Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-6820cdfc8dcso1421386d50.1
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 18:35:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JjCXNpyf
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38d03109f4cso1119519eec.0
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 18:37:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797993334; x=1798598134; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=AbU6BPIT2Hy55ZrCLD4vZ2IXOejBA0oUtGt6zfJX8Ig=;
-        b=YnMGlvZsayesdtps0JHeY4yP9JZsFrcQJ3F41sMbzk713l32k9ZJprqrb13jhzhrlY
-         OgC6tCkWfNbzU6hSIGlNGnfzJAzBraXiQoFeGhg4wcqMNG7vY+NKPhRiJanMmpktM2GG
-         YxlEtcaw/Awckark/qLv3NFIhPJDPDI7KlHXbDPufW4WDJf5bqn5Ewu5ez69pJdMy1TJ
-         oMXvV4JXxdwhz8FdB5KxXK7/IfoaTxsXo4WaGXpi6Kkm0UYG1RC3qPu1CQFBfnXLR9TR
-         GDRqI9t/rw+YFII+UnUtuQcgPpF7NrO/DWUH/VDLrN0WP+40wXXArhseP6JGASmH+/bX
-         r8Cw==
+        d=gmail.com; s=20260707; t=1797993462; x=1798598262; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SWdqTkZ2wA4m0GxlvHz3bY/luQ7/cxQpCOO2yib+aZ4=;
+        b=JjCXNpyfMjWqlT7+/rZ+K9FQX2Uwb5hdWeA1A5k6velIP1Pu5+M0BFWFCTylPVmu8r
+         ZxhZXXZwAdugzgMeb0i4VNvhyX6ijVo25iFZiPBT/QP9GVw0zXBIJi5ua9tTXixRFLyM
+         C2kMOtW+9TjWzLvI0j0HwYFSAf8WLZH5Uiun0VCntziw4AvHrRKEROJAsxK2mToGwtpQ
+         O48f8TlnhiyPMVy0ebewzPvXlTWamDcqBpnV7IfDUitPkGmW1chutTMCQMsXcIfWYRe9
+         K0QOzz5NYOMFCFVUJ6csRg1cTr2Rl6vU5Z/xBgVgFalbDcO2Qmgc0h5rwL2pIr+2DYFF
+         0faw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797993334; x=1798598134;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=AbU6BPIT2Hy55ZrCLD4vZ2IXOejBA0oUtGt6zfJX8Ig=;
-        b=ZDpjDE2TEKL0ah8USCCCH7lIW1AwuixRFkgyPkENus/DJAfT+3HcGfV4AAO7yHJ7Wo
-         Ok1rxJadDwYg4Et9e6RQgo8TQsy5b75u6/Dak5rOkOS3gAbHAP+hLmfSa3rjFQGfTYAn
-         LPXwu86JYcGO4aNVhuBzDHzad8iLz+m84Ua84sqU3AMm/VUI2SxOL2FhM+MH1i+9vsxP
-         ZKcCAnR0c84S7SXukNsyB52JRPeGMnNtdWSror5mZzNoxFFwk7IAJZp74a1HF8UcgpU/
-         3wDD3VLS5HMu6DAY8VFFKklJhoY/43/hUHJvkwE/XWJ3Hol4gfuCeehDIdVy0YcviEEx
-         myug==
-X-Forwarded-Encrypted: i=1; AL+hErE8cofoaSHyiuh+tjBeCpBJOxJpgmN/MD3PTDiiVw6P0et7a/+u4CsNfGutLagkdjNH5eeGADE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGbgqK5zGcUguWG6vbhfHHhs3/Xh7ybZwpj2HR2iXLm3gxP/q98
-	t4aaWQAJNgLLbQ4t/DVaahxi6nudfD7SLnMsrsENgcBNQ1J07uR1k7Cu
-X-Gm-Gg: AZFdTZc7BBA8s7BqxBA+FkNwxCSjHQmn3LXplJGyE42uk6dfw7n4SKnBddqqqNnMa5k
-	bDjeuY83nL21Ed66Cm44fy7kApoGbo+ExtCLuGmBwh8ENyZa+wLxiY898NHY/aShyDESSecw+tw
-	Q2lcOKphMZHDiU2rJy7izoWKhgWwwNUExftri/1CXlahpnFA2WoaDckRP+uQn6Ew1zbp1YtSqOK
-	e6wQ22HXHAhwgF7D2kcpemZgrpiUu5UiNx1V8SY+RKLRNtk8XkD5RoDmWRtWz6QQUc5uPiPM6lw
-	xvaKSmC6lcMCIicNfh3mg82Fiv9T6tj7tEptWkC5Qji7P3iaso+0f6FQTtS3X30pWeDjX7+FMa0
-	14RUK2bq/l5o+T3WYY23LefyBxEhQfkIPB1q5fXBCxoGJfVndpb2/UNhjurSqEK0DPtyRZYBb1i
-	LP/u27vBoWPFRhGueCnrj6OwDWM7uQfiqkx9Dtjm5RhnVX56GNY9eogIOZ4s/wCPzTsFIUXJcIo
-	onRe9XvEIFjlwvGgtdz3nyFY3YDdJ1bR4IvdZTq8vkqHe+/3a3xBg1BKeHFkiGx3jTfGDPpIJPE
-	WNw+Cz5XMynuTzLfcEIM46lWndDnUMTZ2hdazBGJ1w2+NMrPQzJ4p0R+tHghU3gN4Alq6JXd/jn
-	CBuffzAEt0+YLj6b1IGgyThesGra3CCN1qN998APHifWxvUO2ymlCzhG64VvJ
-X-Received: by 2002:a05:690e:11c3:b0:680:47ab:164d with SMTP id 956f58d0204a3-6820eb1e7dfmr1614871d50.28.1797993333599;
-        Tue, 22 Dec 2026 18:35:33 -0800 (PST)
-Received: from localhost ([208.104.138.160])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94a5551sm4914164d50.6.2026.12.22.18.35.31
+        d=1e100.net; s=20260707; t=1797993462; x=1798598262;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=SWdqTkZ2wA4m0GxlvHz3bY/luQ7/cxQpCOO2yib+aZ4=;
+        b=KcAd1e6blTZRvniVrQCoATVFdEF28awXZCdf3Vm5BFUxRHwzDjIdw8+Lt4ecRo+DPT
+         vSHrPa18CXFnLN2LxmC7c2jf2hTYZ8ZvRwc2wE8+HP1YcH4wGLvIqkZaj1lUyYo5hv/c
+         MsM118rUPyeL9i+q+Y0aGOk4thpCVbrVoixhhOMRy95KwoSseDdM59B6f0gPJc5v+kfs
+         /4UwImMc1AHKASNa1AuBTH9BRUVBOHQ98A9ir8tx6Nm48bkomNOdO2GGJ0yjFMShlX+S
+         300EvRncjEVWE8GMb8EqO4gRrJl5D2g8WGa3RjmJizD2iuyCr4hMz67pBvOx1h90L7fI
+         4KMQ==
+X-Forwarded-Encrypted: i=1; AL+hErHYt3+KcFCx5f8oTdqODP7KUeie/jd7dlKvjDfRwyAeOOxVp4YYh6uiMkB3WvMjBaDcE26JD7o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF/qEtpgFoCx+bIDIQK7qrEY8D+g1e5bCjI7T87sZ3uy2hLz1hB
+	JjtsqoNVa3A7GAqXgvYavq9Uh50Bs/lMzS+SIxM7OiOjxIQucO78sKos
+X-Gm-Gg: AZFdTZcVGvwkIN/I9eDAqJvlO0kzaVMpUIoON0a1hkLGJhv87ztoSRc2iMWhtgGUShv
+	h7habN8az8kOOBxrz6DrN48NFn38fDT8IgNe/mR+8U11frMmIRBFryHwZQqQ3dMd8pfyYoEhE6E
+	CueXtMJ6vIuBm2lpGBuAxIxhzyWhIaxQRc5hgOx11+SjDzVB08ukq6P+4528CfBZcp6G3jhxpRS
+	NuWctp9ZfNXhwrGlrrskbaTkXcAXpnjGPqJiszy9kutMoVVPoCV+/OOQcbdoZWAdi5kkxB9SJ2G
+	u0Et0fYR4ZBL31gYoVQKP6xF8AYgpVbHQKLL6SvpgwGY27Qt9GjnZahocxvoBYVUxNzJLqGcNe/
+	yiU7RHIf4NlERJYjKBtyGrObRGGmrsBsLIwDCGk9D7Ey/HWjYo8g0A4dQkjZxoKDW5VimZlCaG4
+	LFEEbZBKOY0SU250IqZzH6FHG0ZOC5Yhe8MB+dxT7YNg9XXUm669DonhKrJxgcuzNC4CUmOpto9
+	yuB/93qrWUqK43T/xAG9lhgzUnyvNWiXb1mDgDVVLJ6pSN/wiN76+df7trckVxmeDknje19fLET
+	/rsQ+Kzp0jDZW/MpZkc3M8P4I+HESMyNplmcWi7FXIzUy1Iqk5t5vTreaX3YnxN//XmJK8u9qO+
+	gPI/ywKiDxO7bx9w=
+X-Received: by 2002:a05:7301:6589:b0:38a:cc6b:bba4 with SMTP id 5a478bee46e88-38b277e5eeemr6065247eec.26.1797993461711;
+        Tue, 22 Dec 2026 18:37:41 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:805a:cc78:fd7f:8838])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a363e7csm37592920eec.17.2026.12.22.18.37.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 18:35:32 -0800 (PST)
-Received: from [10.0.0.45] (wg-ocga2026 [203.0.113.45])
-	by framework [203.0.113.13] (msmtpd) with ESMTP;
-	Tue, 22 Dec 2026 21:35:30 -0500
-From: Matt Turner <mattst88@gmail.com>
-Date: Tue, 22 Dec 2026 21:35:10 -0500
-Subject: [PATCH v2] parisc: Drop 64-bit csum_ipv6_magic() inline assembly
- variant
+        Tue, 22 Dec 2026 18:37:41 -0800 (PST)
+Date: Tue, 22 Dec 2026 18:37:40 -0800
+Message-ID: <f7d6dcfa3f01144da8b357c9990fe5d6@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Liu Weibin <liuwb@xiaopeng.com>
+Cc: Nick Dyer <nick@shmanahar.org>,
+	linux-input@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] Input: atmel_mxt_ts - reject a T5 object that has no message size
+In-Reply-To: <20261222084013.895547-1-liuwb@xiaopeng.com>
+References: <20261222084013.895547-1-liuwb@xiaopeng.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,115 +100,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-b4-parisc-csum-v2-1-7b68478af363@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/13MywrCMBCF4Vcps3YkSWsUV30P6SKdJO2AvZBoU
- Ere3Vhw4/I/cL4NogvsIlyrDYJLHHmZS6hDBTSaeXDItjQoobRUSmDf4GoCR0KKzwkN1ba+WG1
- OpKCc1uA8v3bw1pUeOT6W8N79JL/rj5L/VJIoUdO5Eb0XwlvRDpPh+5GWCbqc8wfi6wEQrAAAA
- A==
-X-Change-ID: 20261220-b4-parisc-csum-ac3d38d6a5c2
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- Helge Deller <deller@gmx.de>
-Cc: linux-parisc@vger.kernel.org, stable@vger.kernel.org, 
- Matt Turner <mattst88@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3655; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=fGgbT4jkb3/1tty9WUKaJs+wdgB3q/WsOf1LSIMkw58=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1jQsnXBGdkK1d2cjxezrflkt5rScarj5X8bV4kr50p
- 8+6+nv/OyayMIhxMViKKbLErVdkmdW2Y6nPaelfMHNYmUCGSIs0MAABCwNfbmJeqZGOkZ6ptqGe
- IZChY8TAxSkAU930npHhkDVnwtx7M9zWa4uLLsyepRpjxG3syKLt5uuvpZ3ExX6ckeH1vWB+BrU
- fefVRJ50OJ2p7+YSw6S1aHsY538lA82XpLzYA
-X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
- fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
+Content-Disposition: inline
 
-On 64-bit kernels, csum_ipv6_magic() loads the source and destination
-addresses with ldd, but struct in6_addr is only 4-byte aligned. When a
-packet such as a TCP RST triggers a Neighbor Solicitation, saddr points
-into that packet's IPv6 header, which may not be 8-byte aligned, and the
-loads trap on an HP C8000:
+Hi Weibin,
 
- Kernel: unaligned access to 0x690baaec in ndisc_send_skb+0xb4/0x5d4 (iir 0x0e7010f5)
- Kernel: unaligned access to 0x690baaf4 in ndisc_send_skb+0xc0/0x5d4 (iir 0x0e7010f7)
+On Tue, Dec 22, 2026 at 04:40:13PM +0800, Liu Weibin wrote:
+> T5_msg_size is derived from the device-reported T5 object size. A one-
+> byte T5 object yields T5_msg_size = 0, and kcalloc(max_reportid, 0)
+> returns ZERO_SIZE_PTR instead of NULL. The interrupt path then writes
+> message data into msg_buf[0] and beyond.
+>
+> Reject the object table when max_reportid or T5_msg_size is zero.
+>
+> No hardware testing was possible; verified with a userspace replica of
+> the affected code path in QEMU.
 
-Use the 32-bit assembly on 64-bit kernels too. It only does 4-byte
-loads, and add,c takes the carry out of the low word, so it does not
-depend on the upper halves of the registers.
+The info block and object table are already protected by a 24-bit CRC in
+mxt_read_info_block(), and this is an internal I2C controller where real
+firmware always has a multi-byte T5 object.
 
-It is also faster than the generic C implementation, for which GCC does
-not use the carry bit. On a PA8900 running a 64-bit kernel, perf counts
-33 cycles per call for the inlined assembly and 53 for the generic
-implementation, both including 13 cycles of benchmark loop overhead.
+Checking only for 0 also leaves other overflows open: T5_msg_size = 1
+still lets T9, T15, and T100 handlers read past the buffer, and
+max_reportid = 1 allocates T5_msg_size bytes when
+mxt_process_messages_t44() reads T5_msg_size + 1.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Link: https://lore.kernel.org/all/Zc9XW-TxQKp84vMt@p100/
-Suggested-by: Helge Deller <deller@gmx.de>
-Cc: stable@vger.kernel.org # v6.18+
-Signed-off-by: Matt Turner <mattst88@gmail.com>
----
-Changes in v2:
-- Keep the 32-bit assembly and use it on 64-bit too, instead of switching
-  to the generic implementation (Helge). It is faster than the generic C.
-- Retitle and reword the commit message, with measurements.
-- Link to v1: https://lore.kernel.org/r/20261221-b4-parisc-csum-v1-1-6c740bf00fd0@gmail.com
----
- arch/parisc/include/asm/checksum.h | 29 +++--------------------------
- 1 file changed, 3 insertions(+), 26 deletions(-)
+>
+> Fixes: 9d8dc3e529a1 ("Input: atmel_mxt_ts - implement T44 message handling")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
+> Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+> ---
+>  drivers/input/touchscreen/atmel_mxt_ts.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+>
+> diff --git a/drivers/input/touchscreen/atmel_mxt_ts.c b/drivers/input/touchscreen/atmel_mxt_ts.c
+> index 35b7eaf12ae8..1cccd43ca304 100644
+> --- a/drivers/input/touchscreen/atmel_mxt_ts.c
+> +++ b/drivers/input/touchscreen/atmel_mxt_ts.c
+> @@ -1833,6 +1833,11 @@ static int mxt_parse_object_table(struct mxt_data *data,
+>  		return -EINVAL;
+>  	}
+>  
+> +	if (!data->max_reportid || !data->T5_msg_size) {
+> +		dev_err(&client->dev, "Invalid T5 message object\n");
+> +		return -EINVAL;
+> +	}
 
-diff --git a/arch/parisc/include/asm/checksum.h b/arch/parisc/include/asm/checksum.h
-index 382758808726..68344f3f325f 100644
---- a/arch/parisc/include/asm/checksum.h
-+++ b/arch/parisc/include/asm/checksum.h
-@@ -33,32 +33,10 @@ static __inline__ __sum16 csum_ipv6_magic(const struct in6_addr *saddr,
- 
- 	__asm__ __volatile__ (
- 
--#if BITS_PER_LONG > 32
--
--	/*
--	** We can execute two loads and two adds per cycle on PA 8000.
--	** But add insn's get serialized waiting for the carry bit.
--	** Try to keep 4 registers with "live" values ahead of the ALU.
--	*/
--
--"	depdi		0, 31, 32, %0\n"/* clear upper half of incoming checksum */
--"	ldd,ma		8(%1), %4\n"	/* get 1st saddr word */
--"	ldd,ma		8(%2), %5\n"	/* get 1st daddr word */
--"	add		%4, %0, %0\n"
--"	ldd,ma		8(%1), %6\n"	/* 2nd saddr */
--"	ldd,ma		8(%2), %7\n"	/* 2nd daddr */
--"	add,dc		%5, %0, %0\n"
--"	add,dc		%6, %0, %0\n"
--"	add,dc		%7, %0, %0\n"
--"	add,dc		%3, %0, %0\n"  /* fold in proto+len | carry bit */
--"	extrd,u		%0, 31, 32, %4\n"/* copy upper half down */
--"	depdi		0, 31, 32, %0\n"/* clear upper half */
--"	add,dc		%4, %0, %0\n"	/* fold into 32-bits, plus carry */
--"	addc		0, %0, %0\n"	/* add final carry */
--
--#else
--
- 	/*
-+	** struct in6_addr is only 4-byte aligned, so do not use ldd, even on
-+	** 64-bit.
-+	**
- 	** For PA 1.x, the insn order doesn't matter as much.
- 	** Insn stream is serialized on the carry bit here too.
- 	** result from the previous operation (eg r0 + x)
-@@ -82,7 +60,6 @@ static __inline__ __sum16 csum_ipv6_magic(const struct in6_addr *saddr,
- "	addc		%3, %0, %0\n"	/* fold in proto+len */
- "	addc		0, %0, %0\n"	/* add carry */
- 
--#endif
- 	: "=r" (sum), "=r" (saddr), "=r" (daddr), "=r" (len),
- 	  "=r" (t0), "=r" (t1), "=r" (t2), "=r" (t3)
- 	: "0" (sum), "1" (saddr), "2" (daddr), "3" (len)
+reportid is a u8 starting at 1, so max_reportid can only be 0 if it
+wraps past 255 to 0. Checking !data->max_reportid misses every other
+wraparound value and logs a misleading message about T5.
 
----
-base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
-change-id: 20261220-b4-parisc-csum-ac3d38d6a5c2
+So I would probably not bother with this. If you still want to harden
+object table parsing, please bound T5 size and reportid overflow
+properly and drop Cc: stable.
 
-Best regards,
+Thanks.
+
 -- 
-Matt Turner <mattst88@gmail.com>
-
+Dmitry
