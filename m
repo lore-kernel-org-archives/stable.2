@@ -1,57 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798020924;
-	b=WO0L5gUv63gO2QDvxlITKG/7b6E8Ezci85ahPPeijOfWLRPCfR/YEuEhG5ysORMQBCE9
-	 wLDNP38IRY5RnscGjXFGjmGot1/NO1g+Flhz7R1v6ypIMOhulz+57qqYLgzB8ltVuwaoz
-	 VGt9U5fVOjZ2I/s+4tVP2cMohSnB9JfdYdf/A35XdQ4v3fkWIlIpL1XSF3qeBlcD3+C5I
-	 DDBNwCpSwb4lZml1J+TgIONR6ii6T51Wgi1N/Ws/OfBKo6ldqMQrBDqaBLAgNsKTIVFeV
-	 JLCTMbKpqOy6FfiX9ZWo+vu9Ef+WD+iFZNf+WextT3vDiKFRsw+Dt3aFtVl/7wMg8Nw==
+	t=1798021642;
+	b=Mu5SEbzoqtybYkxkt1TUCBULxJIjQiJ9Bp4NoAo0Q8e9ccXiK8qIIdGUqwsLDLHpHZg6
+	 eh98DmuCfRKHED24tswqvYDFoVFEmwG6GWkTWGEa6mmp7xQdtSR8vAsfca+nzaPp6g4La
+	 u4dS7i2mfqazJvhlfcsiaUSjwZF2QrQ69CexIEe+40gUVE+5FcG1ozN/SMSs5+usV/ubh
+	 /f3pfLOJPKANjjDOD89iYmr+OH6t1rz6ELyW6Bec9o4+TE4m03MreZRerjYL+3faZd+rt
+	 ONmaMXwrPoRBMYO81iJwVPn5T0YrCnOn1MlJOidxpkfUX2bJfo7jgPMtgSlbIAJQWkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798020924;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qs1es/VuxmKX+KS/FWyW3EitTBLS4wwSr8PWuYUw+vg=;
-	b=C/oP/jaCfrutSeiOsbseVPgeP3O9WEgog21dbwpoHS8MfuYHuHrjetd4mveXuoBQhyor
-	 ZPH8eazbV/W1Ji2Wtp/UkeyxIOohNktEuvYQpzYBKEcoUMuUG/S3jBtiOl19PYYXloF1f
-	 9HAKocdZz+LRy3/cg7ORnPg///HS6KOha02YyTcBGY/1s2xzXE1hsG9jifkU7/13JcCNF
-	 zPds9nzyVeTBde1sdsnsZp2pSbDbPAfKn3SqzED8IiiBK9uBCdhxyVCPBeQosvhIyW6hP
-	 q3O+0w/X6BtzpswFb8VLEe2VWzm4SW2T6VGgwpX5+HfB60quYPTBhzPp/7iRjKy3Inw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798021642;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ycDhDeLj+asz5oGz3ji0R46WoZi69D3DXZu9yf2JZko=;
+	b=FuAVq3Nw0pB1/AnXB+5R8LnD+mo7CTxQPF5/RMlr96HiHzQ53IuJqpQaZX9StFq+OCYS
+	 lg2felfPpccOkl0KNm3Eo5fbnapy5RRR4seyiykZLK4P+Qthk2mRdepVXvSw50vLOCeK/
+	 3MO4RXAFeosT2+gR4JsTY6R/8pbYi0Ebmu2nVqQkqzfNXMHyiEhdwshEKRXqOBLyvwqji
+	 0ZuFc3+PvguCz0JmgNGxwVLkyNh/nioso427Y5enwhqRu7rEdGCvtgA7ADfpNcoKrHje7
+	 ZVHmjbYn07aIpeL6Q74wN1mSLo3lVGZPdMWDAG8IdjtlbMW/+l/lFLpDqzi/4kQfKRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmEoibVF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA9B606A31A;
-	Wed, 23 Dec 2026 10:15:24 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YTD1MH3r;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 46E95606A333;
+	Wed, 23 Dec 2026 10:27:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46E95606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmEoibVF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0879A1F000DA;
-	Wed, 23 Dec 2026 10:15:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798020923;
-	bh=qs1es/VuxmKX+KS/FWyW3EitTBLS4wwSr8PWuYUw+vg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZmEoibVFUiE/PBG2VXqZLYTTCtOfS6Z54xO/m8n6sN7SVnHbtzzAGSY6B6gVIuTXH
-	 h4nueb6uWKq0Udq2NtKeORjd/j3/3HMZHN7pJGJF6q08WuPtp2/Pl50bpwrkQFtbe3
-	 oNtcmmz6jtKAHxgtMh2btY2xofxmhO1cdbqWIahBLdDusS31zmm7YnM8qSYC/m9HKw
-	 swi6oFRVDnESKOqEEjbqcwrt+vaT1asNC3RQZyU8NGiDHMqRN8TUALeuVpdHk5suBk
-	 GDrZMG/OBCrapSuBNERaVitzSKc3Do2G8Z0aW11hyHZqyfxDCTVkw0x9ow2W82MoH4
-	 4nmoqaUADdrMg==
-Date: Wed, 23 Dec 2026 11:15:20 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Mehmet Fide <mehmet.fide@gmail.com>
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, 
-	Stefan Eichenberger <stefan.eichenberger@toradex.com>, Stefan Eichenberger <eichest@gmail.com>, 
-	linux-i2c@vger.kernel.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH] i2c: imx: acknowledge the count byte of an atomic block
- read
-Message-ID: <ayuektpNqIPK-pIA@zenone.zhora.eu>
-References: <20261116122707.1349139-1-mehmet.fide@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YTD1MH3r
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B0190152B;
+	Wed, 23 Dec 2026 02:27:11 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 8B0663FA21;
+	Wed, 23 Dec 2026 02:27:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798021634; bh=FD5W1994zsmxDthgFLKfG3T6XGEFa9kaNUmdVLk8PE4=;
+	h=From:To:Cc:Subject:Date:From;
+	b=YTD1MH3rOi3fDFJh6/RovHWa1a6ccsop7GyFvjd2Wast0bXI9udg5oYqHvsxedbMO
+	 JDIc+m5r0oZ0DV0hVXjmuJZpd6cF1kUXlM1ZJLqErgZytXAqQjO2ROX2OVGNuOfjSN
+	 1UVVe2TWusO3SSviALs/0HgZM5Fdl1zSqZuRZirw=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
+Date: Wed, 23 Dec 2026 10:26:53 +0000
+Message-Id: <20261223102653.63935-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,34 +71,47 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261116122707.1349139-1-mehmet.fide@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Mehmet,
+An L1 hypervisor can use ICH_ELRSR_EL2 to find a free list register.
+KVM reports every invalid LR as empty, including software LRs with
+EOI set. If L1 reuses such an LR before reading ICH_EISR_EL2, it
+loses the EOI indication for the previous interrupt.
 
-On Mon, Nov 16, 2026 at 01:27:06PM +0100, Mehmet Fide wrote:
-> From: Mehmet Fide <mehmet.fide@screeningeagle.com>
-> 
-> i2c_smbus_xfer_emulated() sends the read message of an SMBus block read
-> with a length of 1 and I2C_M_RECV_LEN. i2c_imx_prepare_read() clears
-> I2CR_TXAK only for a message longer than one byte, so the atomic read
-> does not acknowledge the count byte. The target stops sending, the rest
-> of the block is read as 0xff and the transfer reports success.
-> 
-> The test for I2C_M_RECV_LEN was dropped when the read was split into
-> i2c_imx_prepare_read() and its callers. Commit a5d0b9e32745 ("i2c: imx:
-> fix emulated smbus block read") added it back to the interrupt driven
-> read only. The DMA read never gets an I2C_M_RECV_LEN message.
+Arm IHI 0069G, sections 12.4.3 and 12.4.4, excludes these LRs from
+the empty list. Report each invalid LR in either EISR or ELRSR.
+Count both sets of invalid LRs when checking for underflow, which
+depends only on the number of valid LRs.
 
-I rephrased the commit log a bit. It was mainly missing an
-imperative sentence describing what you actually did.
+Fixes: 96c2f03311de ("KVM: arm64: nv: Plumb handling of GICv3 EL2 accesses")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jia He <justin.he@arm.com>
+---
 
-> Fixes: b460b15b3cc2 ("i2c: imx: separate atomic, dma and non-dma use case")
-> Cc: stable@vger.kernel.org # v6.13+
-> Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+ arch/arm64/kvm/vgic/vgic-v3-nested.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-pushed to i2c/i2c.
+diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+index 82bfc4d4f122..2e1fdbbad83a 100644
+--- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
++++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+@@ -150,7 +150,7 @@ static void vgic_compute_mi_state(struct kvm_vcpu *vcpu, struct mi_state *mi_sta
+ 
+ 		if (lr_triggers_eoi(lr))
+ 			eisr |= BIT(i);
+-		if (!(lr & ICH_LR_STATE))
++		else if (!(lr & ICH_LR_STATE))
+ 			elrsr |= BIT(i);
+ 		pend |= (lr & ICH_LR_STATE) == ICH_LR_PENDING_BIT;
+ 	}
+@@ -192,7 +192,7 @@ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu)
+ 	if (__vcpu_sys_reg(vcpu, ICH_HCR_EL2) & ICH_HCR_EL2_UIE) {
+ 		int used_lrs = kvm_vgic_global_state.nr_lr;
+ 
+-		used_lrs -= hweight16(mi_state.elrsr);
++		used_lrs -= hweight16(mi_state.elrsr | mi_state.eisr);
+ 		reg |= (used_lrs <= 1) ? ICH_MISR_EL2_U : 0;
+ 	}
+ 
 
-Thanks,
-Andi
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
