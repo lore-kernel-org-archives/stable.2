@@ -1,102 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.109
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798057667;
-	b=GFiWdvljTMIrfjZ1bPRkijZAJzC9zNB4NQResMLuxIptZOUkhdVrkbzxc/g66kyapFiW
-	 5tgoir3ol3H0dBJSqWCkxHp67d2YjAwWzR7B4YDkF72J30vFvDELndBXZlfVgVeIufdzm
-	 M0IbAxmIBlKz5fIQ8hdyzuSRk80KvW1QI9yYh7NOKWG77CPvduaJRG9756csDuvtwpekP
-	 S4L9CdmzEiYI7HtmwZuuW9EwbOkkkP1DjoxibKSXogllB8BOqt31Wf0qiCJfJkFhCBrVk
-	 IHLb22u7cIWfNXSnfhV8Ycap1u048Id+YN1To+CPhnnHE03ySvUGshMmwRbyXKF8O0w==
+	t=1798057857;
+	b=oZvsL/tM2jPaePQubWTHRAnveRsjQOaN2sXJm6ih49RmvoinSMun9osEtaC03I/LW55f
+	 BOCnMiwgHti99blIn9+yjZeANXoPlGvN/qGIfnRnq0USbfqisUDy5ctV0BntQExjpNJDb
+	 Lx7aCgzTIzf0PCjwrNIjO6V85atSndbg584xvZoBbTL53xO3iEhutKXAwy1od8nAUYZYV
+	 I9SZRwKoCDZZl/jKRL0DZiwi+BTb2eeFvlPgSTy/HIgB6Smf91S4+ojyWy1tEnyOipktn
+	 gQ8uTvvcw8tMJAy95QDP45+6JkokRAe4ejDb+qMPuU8iAGZFWZwLK7RwpZwTbj7D6FQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798057667;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nHywSR8K2VGHvPzEGFGRfGSEdhCW9MF78VHO8xR+Zw4=;
-	b=HA2sb13WUQ/scfsS6jnA1kQFasPtfzv0HtfdSjfRiahHfAC7oA/k+7kpmX7wpBT8z2xP
-	 H7odno/04SB1wi3aA0m4q9v/SWmU5UlIP6+Es74vhkGPyD+6Mmi7o6TBVtlSU3upNvY+H
-	 SKoM5pn2mZWG9IYfMUdTF+lsPhn3//BrVnahFafVFjRMfTpF0U9HrWSgr0FaXds13lVzL
-	 1WjXb28N6Q/PxUfl6Gk/hC/OYjVlSFsXRCgcJEJfCen1gUeZPX1v+JLJMxGxde6KOlFzh
-	 sCeopiaviwMtLtDkw/7XjXiUYGr5MeTRu9rl0EiF10cynUF5I7+8iPCublJyo8zIRcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798057857;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=/m4e5ueT1cCK47fwqrBYsBwm6B6ihXY2jkzQES/8HVw=;
+	b=Gb3FzHi5dgFzbY0Slj1Xelc+jhnsDu9Xxj4+766P6R89Ww6OkFujs5eR4g9tjsSQ0kLg
+	 j5rpt3Xa8/WjYbazvzrExOBkhG2zShNiPG4OlJlSMOo8tL4EoDWbUGozPcosxy2tj7ST8
+	 xEum0zA2s6K81pDEAT1i7SI92oP/n4QOs30ijNgZ9WcFGNS76T38pZo/WNR/Gzu/5dE0U
+	 X9WB/XA6WypegKiAx8EjQ+uVvFz3mMXlelc/Qnj3RLOFcdsnJ2eh7Gqpo2kZ0LQD0S0Zy
+	 jQocFBU/zptj/Vzu2Hdt5StIT9Hv/WxQdMYdW32vaQPcLpirxJSt6sqaDLymyHprhgw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p2mYBgRj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=bmak.me;
+	spf=pass smtp.mailfrom=bmak.me;
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=OJ1ubWTR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.109
+Received: from sender5-pp-e109.zoho.com (sender5-pp-e109.zoho.com [165.173.182.109])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 148E7606A31F
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 20:27:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 148E7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57745606A31A;
+	Wed, 23 Dec 2026 20:30:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57745606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p2mYBgRj
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8f27d31fc4cso1223733b3a.0
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 12:27:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798057666; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fjX9Vs2PM/aLGa8pPDwsDfy1CEgA5k+1a2Z6gXvxJTv3wlmpSzCZqIi2DRWoNAK8om
-         EH4sqNLQebBO2rkeMVEiBVmMw/HaEnHTIVlUKKmM7ZGpu2P+w9i3ujY0VAfQ17z05Ykj
-         0pK23tHBblFN8FvAPEAUsJn0Wog2b6xHn7ZoxULIC0WqCFZosXD7DmIfnQCnDcuVXm7y
-         MPhde1+JuRbRgo/jH59z9USwR87GBu/eRLElaRI41GbiJBX61/X9UfAhav+u1fUOymnD
-         D4j+CaCGI4Kl4fNIUSt0+9hR4pCVD3rhrq2UzquucqY4VAgbeAaXJzLAvet0T1wTrwxa
-         xPJg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=nHywSR8K2VGHvPzEGFGRfGSEdhCW9MF78VHO8xR+Zw4=;
-        fh=oLpCbNcDzzoBfDtwM7qrDiF/44Tx59co69UNDxyG6Zs=;
-        b=qE75z3lBd4lX/7poyqfft/aEUo3B6Wm65VMe+nJAkbo0syTO2saDuTVzc3KCox1qRW
-         dkBydHd35/YO6k2LlhE66VYCYCX7Xe/HQVpAkwEVQIg1LL/y4ieoyIQFOiuPDe/hwp/y
-         6ssK1uPnBk2ApKXFKLgQ/dLQZ/qsM9jIN1debe6kOKZURf3zxU/IHQCzlAP1/tsb7VET
-         N+UBXfVbS+a65lrbAmjAfEDHm1eZw+G4/xqKQVnXbfyKz/Awz30yeNKyBOhR+BlubeiW
-         Fvy0RGG11PveTN77O99PxqECQZnHw9DxmQHNsUZVt6yYs2I9vnHSVikcbJafGFn3/sTt
-         hC2A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798057666; x=1798662466; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nHywSR8K2VGHvPzEGFGRfGSEdhCW9MF78VHO8xR+Zw4=;
-        b=p2mYBgRjuEwgBx4A8+WgmsX6HHTx5PlTPrJss8oh+wsYn27TztzRcB8o47QDioGO/j
-         3Ahhxm6258EnwTHpyYtUs2HyOn9eTOHZsAPyeapYHudhmGxVgJZpA9d/R7aN8td7pZ5m
-         RXF/LAyAh24JuNq/tYZFOuz/ZT5iAh5skPK78ETBixbqzzBryegA2i63iYjzLhTcbvFC
-         lusb/F25FNo6+qlBugAG8OL2DWbBe87/FiJ+gQu3/CGSmUsu55Q64tUsjYN1Wh6tOlfK
-         6z6pqoTmc/R1TagYdUD5p5ZHb9XHob9Ife5c/hxP12I5s3d09cVT3+PYkalfTtW8DLzh
-         toxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798057666; x=1798662466;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nHywSR8K2VGHvPzEGFGRfGSEdhCW9MF78VHO8xR+Zw4=;
-        b=10u8bqQWvkg9gebNPRtk1gY+rXtUCy2Z+mHkT8U7kdN9Sa3Qxg7yBNvpSRev+pthFu
-         5PJFJVTIsJddfwEYjU5i2ThGq2Dcz28GfaNK9cGO2sBQGLM49o6ct+81bJxvvSt5PPfx
-         xs59M1o7iu6qnLmt2qRRBc9PxTPkX5Yavx1h535tsh5SdUCNkEXtF5Nx55PntTb/srgt
-         4Is7QlsBdMiXlcFjcjyNJ17gC6RSAI/U752vkarbyy/rLqgBBbZVnDX/BCHO40lQXRn9
-         RNhadrXHXLZhNdk8bhwFYfu3FSqp7GvejqJLVwnqb72YFcWeaYdWnfmvH7kyKh5+9t6a
-         sDEw==
-X-Forwarded-Encrypted: i=1; AL+hErF3TUge3vdnIS/4bb54jqdHClQNF3MbMCQCus1qFLub7hOxuBqEDxNmNUJvpnCxS6oEoD7CsGk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEb2gX+grDVineG5OdPVkfCTbqMoZDuZM80Ccu9TOxTjv7v8JZr
-	CfKUl5IbxzhL9f0YJFj+emXlkAaUeA9ic1v7GTrANPyTP1IXaful9EFpp/1A3BjYicCf1gO9aUi
-	K7TP8Bdi7aBMvOYpKLNZnbopWE8E0Oec=
-X-Gm-Gg: AZFdTZcsEOWTeULws4OrifYcAl1LEvtilrBSaJpWahM01Q/YPGsl9M53dc1oN4vMgYC
-	r5tIedFJzW6BMUMuwaQYpnh7bVRmFHRhW3JNrkqZoCYZavf/eEkAM5oyblHngQB1UEaPRHNEN/S
-	RgU92WyeJprcqRvL+bxewy3M+lQZ4k/KSG2AKsNmIm3JOlF3xE/fFrAMIDp0qmC3X3dJdzLnnPY
-	uaa3ndgSXEdfMal8iui0YigpVncbhZafBjav9HIhUHfsae66uZpvtIOXsmqwUECE4tV55I7DETI
-	/optJKER/lNLi1rgU+PhkMrUyMFgBuaj3rHbmNuxPmY7ThUeUFKXbWaJmmEyXBcPHNFpw4mwkj1
-	nIH7dX3FeFkM53qkfw6222j557KPzXjDx+tbgeXOTW7CGWnQeUBFCaYeWid8VPE2kxzUbQSo1KT
-	s4nL1nYe5LnEC8lDVgkNVDGEIbWtjmdKLT2f74exx9p9mJBQ4cKjz5L94SV1pVEiK8DfXnqJMwl
-	0442+0=
-X-Received: by 2002:a05:6a00:2e98:b0:8f2:280c:6b6e with SMTP id
- d2e1a72fcca58-8f274e38675mr6130824b3a.57.1798057666377; Wed, 23 Dec 2026
- 12:27:46 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=OJ1ubWTR
+ARC-Seal: i=1; a=rsa-sha256; t=1798057818; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=ahWdjXhVu1MdnA4W4MugQRSNuJ8xqQlojQB5+V51oDJEX54WyDbx+f4V3Y43ehZxR/HuLQqmxRmhBVvrwEqVvCjwFE4i984gDfzmESo+uEAib2DoU5qP1iktLYhtDyZ/W+aE5cMlUmAzyCMAJzOckJO58MyGmQZaizr90zjM9tg=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798057818; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=/m4e5ueT1cCK47fwqrBYsBwm6B6ihXY2jkzQES/8HVw=; 
+	b=cUoF7JB8/PimZTlU90RTlUGwXgs+KAVGQ8fxEivRyFgIml7ZYNpDfb93UwB7BrzjpfdApvRSp0CCrhqzKO+KiX/OW6vSWVdvg3AjdSbf0L9FOqi1E1iOifRTk3u9UkFIr7XvZAi/MLbRytcG3zSuTVBxosMCYKnwCrGnqInUfn0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=bmak.me;
+	spf=pass  smtp.mailfrom=brian@bmak.me;
+	dmarc=pass header.from=<brian@bmak.me>
+DKIM-Signature: a=rsa-sha256; b=OJ1ubWTRP6Vt4eZemHKtMqyYbnuFcluwAYW1EqTuq9bLUFmGs22ozg+WM0HmUvVKrdhwkt7/fyJ+LG76OoTlUG+G/Zl5s9GkMhmDVQJJj3Ld87H2ZJfE+V7DyC3O8+6CM1q3cqbTpMrFjcJqgtg2tnWdtLF2Af9IV0jXx5ahGyQ=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=/m4e5ueT1cCK47fwqrBYsBwm6B6ihXY2jkzQES/8HVw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798057817615786.6617001121447;
+	Wed, 23 Dec 2026 12:30:17 -0800 (PST)
+From: Brian Mak <brian@bmak.me>
+To: Guenter Roeck <linux@roeck-us.net>,
+	Jean Delvare <jdelvare@suse.com>
+Cc: linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Frank Crawford <frank@crawford.emu.id.au>,
+	Brian Mak <brian@bmak.me>,
+	stable@vger.kernel.org
+Subject: [PATCH v3 1/9] hwmon: (it87) Restore start pwm value when leaving manual mode
+Date: Wed, 23 Dec 2026 12:29:14 -0800
+Message-ID: <20261223202922.1968227-2-brian@bmak.me>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261223202922.1968227-1-brian@bmak.me>
+References: <20261223202922.1968227-1-brian@bmak.me>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,57 +74,124 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219044738.3926117-1-l1za0.sec@gmail.com>
-In-Reply-To: <20261219044738.3926117-1-l1za0.sec@gmail.com>
-From: Xin Long <lucien.xin@gmail.com>
-Date: Wed, 23 Dec 2026 15:27:34 -0500
-X-Gm-Features: Aa3M54p2Y0bI0Wkz3nn-bR7Byh9yf3LNQlskXsIf03mouN2Uot6UTNNslI97JQ8
-Message-ID: <CADvbK_eg5StGe5ryu=42Wx62orfsjvdzySxK-30hpGHjCvFgtg@mail.gmail.com>
-Subject: Re: [PATCH] sctp: include the last complete chunk header in OOTB scan
-To: l1za0.sec@gmail.com
-Cc: marcelo.leitner@gmail.com, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	linux-sctp@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-On Fri, Dec 18, 2026 at 11:47=E2=80=AFPM <l1za0.sec@gmail.com> wrote:
->
-> From: Haocheng Yu <l1za0.sec@gmail.com>
->
-> The out-of-the-blue chunk scan stops when exactly one chunk header
-> remains. A final four-byte COOKIE ACK or SHUTDOWN ACK is consequently
-> missed and the packet may receive the wrong response.
->
-> Continue when a complete header remains, while still excluding a
-> truncated header.
->
-> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-> Fixes: 0ead60804b64 ("sctp: properly validate chunk size in sctp_sf_ootb(=
-)")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
-> ---
->  net/sctp/sm_statefuns.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
-> index 6a4205d..c319a6e 100644
-> --- a/net/sctp/sm_statefuns.c
-> +++ b/net/sctp/sm_statefuns.c
-> @@ -3799,7 +3799,7 @@ enum sctp_disposition sctp_sf_ootb(struct net *net,
->                 }
->
->                 ch =3D (struct sctp_chunkhdr *)ch_end;
-> -       } while (ch_end + sizeof(*ch) < skb_tail_pointer(skb));
-> +       } while (ch_end + sizeof(*ch) <=3D skb_tail_pointer(skb));
->
->         if (ootb_shut_ack)
->                 return sctp_sf_shut_8_4_5(net, ep, asoc, type, arg, comma=
-nds);
-> base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
-> --
-> 2.43.0
+On chips with the newer automatic fan control, the start pwm value of the
+fan curve and the manual duty cycle share a register. Setting a manual duty
+cycle overwrites the start value. When switching back to automatic mode,
+the last manual duty cycle is then used as the start value of the curve.
 
-Acked-by: Xin Long <lucien.xin@gmail.com>
+This was found while adding support for the IT8696E. A fan which was set to
+full speed in manual mode kept running at full speed after switching back
+to automatic mode.
+
+Remember the start value while the channel is in manual mode, and write it
+back when automatic mode is selected.
+
+For the same reason, writing pwmN_auto_start in manual mode changes the
+current fan speed, and reading it returns the manual duty cycle. Report the
+remembered value instead, and apply a new value when automatic mode is
+selected.
+
+If a channel has been in manual mode since the driver was loaded, the start
+value is not known, and the behavior does not change unless the user sets
+pwmN_auto_start.
+
+Fixes: 6229cdb23648 ("hwmon: (it87) Fix manual fan speed control on IT8721F")
+Fixes: 2cbb9c370fe3 ("hwmon: (it87) Support automatic pwm control on newer chips")
+Cc: stable@vger.kernel.org
+Signed-off-by: Brian Mak <brian@bmak.me>
+---
+ drivers/hwmon/it87.c | 41 ++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 36 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
+index d0bfc8e3fa08..f05fbc8e2f3d 100644
+--- a/drivers/hwmon/it87.c
++++ b/drivers/hwmon/it87.c
+@@ -735,6 +735,7 @@ struct it87_data {
+ 
+ 	/* Automatic fan speed control registers */
+ 	u8 auto_pwm[NUM_AUTO_PWM][4];	/* [nr][3] is hard-coded */
++	u8 has_auto_start;	/* Bitfield, auto_pwm[nr][0] is known */
+ 	s8 auto_temp[NUM_AUTO_PWM][5];	/* [nr][0] is point1_temp_hyst */
+ };
+ 
+@@ -1035,9 +1036,17 @@ static void it87_update_pwm_ctrl(struct it87_data *data, int nr)
+ 		/*
+ 		 * 0: start pwm value (base + 3)
+ 		 * 1: pwm slope (base + 4, 1/8th pwm)
++		 *
++		 * The start pwm value and the manual duty cycle share a
++		 * register. In manual mode, keep the last known start value.
+ 		 */
+-		data->auto_pwm[nr][0] =
+-			it87_read_value(data, IT87_REG_AUTO_TEMP(nr, 3));
++		if (data->pwm_ctrl[nr] & 0x80) {
++			data->auto_pwm[nr][0] = data->pwm_duty[nr];
++			data->has_auto_start |= BIT(nr);
++		} else if (!(data->has_auto_start & BIT(nr))) {
++			/* Not known yet, use the manual duty cycle */
++			data->auto_pwm[nr][0] = data->pwm_duty[nr];
++		}
+ 		data->auto_pwm[nr][1] =
+ 			it87_read_value(data, IT87_REG_AUTO_TEMP(nr, 4));
+ 	}
+@@ -1739,6 +1748,10 @@ static ssize_t set_pwm_enable(struct device *dev, struct device_attribute *attr,
+ 	if (err)
+ 		return err;
+ 
++	/* Get the start pwm value before it is overwritten in manual mode */
++	if (has_newer_autopwm(data))
++		it87_update_pwm_ctrl(data, nr);
++
+ 	if (val == 0) {
+ 		if (nr < 3 && has_fanctl_onoff(data)) {
+ 			int tmp;
+@@ -1775,8 +1788,12 @@ static ssize_t set_pwm_enable(struct device *dev, struct device_attribute *attr,
+ 			ctrl = pwm_temp_map_set(data,
+ 						data->pwm_ctrl[nr] & ~0x80,
+ 						data->pwm_temp_map[nr]);
+-			if (val != 1)
++			if (val != 1) {
+ 				ctrl |= 0x80;
++				/* Replace manual duty cycle with start value */
++				it87_write_value(data, IT87_REG_PWM_DUTY[nr],
++						 data->auto_pwm[nr][0]);
++			}
+ 		} else {
+ 			ctrl = val == 1 ? data->pwm_duty[nr] :
+ 				pwm_temp_map_set(data, 0x80,
+@@ -1975,12 +1992,26 @@ static ssize_t set_auto_pwm(struct device *dev, struct device_attribute *attr,
+ 	if (err)
+ 		return err;
+ 
+-	data->auto_pwm[nr][point] = pwm_to_reg(data, val);
++	/* Get the current mode, this can overwrite the start pwm value */
+ 	if (has_newer_autopwm(data))
++		it87_update_pwm_ctrl(data, nr);
++
++	data->auto_pwm[nr][point] = pwm_to_reg(data, val);
++	if (has_newer_autopwm(data)) {
++		data->has_auto_start |= BIT(nr);
++		/*
++		 * In manual mode, the register holds the duty cycle. Write
++		 * the start value when switching to automatic mode.
++		 */
++		if (!(data->pwm_ctrl[nr] & 0x80))
++			goto unlock;
++		data->pwm_duty[nr] = data->auto_pwm[nr][point];
+ 		regaddr = IT87_REG_AUTO_TEMP(nr, 3);
+-	else
++	} else {
+ 		regaddr = IT87_REG_AUTO_PWM(nr, point);
++	}
+ 	it87_write_value(data, regaddr, data->auto_pwm[nr][point]);
++unlock:
+ 	it87_unlock(data);
+ 	return count;
+ }
+-- 
+2.56.1
+
