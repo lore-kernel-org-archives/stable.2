@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.247.143.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798036090;
-	b=N3Hq4jp8foqwNamVpyZr3qIUwIXRC1H4wvyMuLzyG7o6AKMcoCcw+bPmQvB3nTgPcQCF
-	 C4RG7yoVY99O+AaYDYQcHKKuAvYqnohvM0YBP8Uiq67Zp9ezoLcHMGTa+wDGNJvHaz1J5
-	 WfES95yt4AG2+QgC+l7BmfkODryJd/IIUgidmooIYZ2Re0FIqNEt3fJJANn8pY2OHE7xy
-	 Jx0eErkAXHyHuDUoQDeifUB9vdz24LFUgBtV5P6bv8AYxqE8D2CFICdWWvFLKFVJJcBxq
-	 aCcNdP/scNY7IiVUEndWDfnP/QoKltZvYCuaSYz4EHnIxSmUBpw7WL81OXHDhfZBSZg==
+	t=1798036101;
+	b=Ks3/CaFxmMpfr2BWKX5Owzct40/fafR4bwlwCMBQf56yTrWAUCz0ARITog5QaqQ3qWKa
+	 rr2AcgEhczDy1sw+wWuhqfWtE2TboOEPUOr9FjcvhFQUKzH6QTMCYTzIkOS+z4VKvTFG/
+	 PSscRBTOUf/rZ7bOQhyesNypBkwzd/SO/oMNzvcs5Xp3Oe6Lu5fSpWr3nKFjP0vtraNym
+	 es3tR/K+M2WKnJvAf7yNE2YAOlVJaWeCP11+3hzopIVCk2OYhXFNyWxRrMtLL5d14gLcz
+	 ThQQKEk0elHz/genNgauGYMEWGjmRyfjDYzx5VoP0svDg68I+cHgxlTlhcv2NJqFcsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798036090;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=eM0CaXDCnHQxoW90JoXGQ2RfCANKDSxTPnxYoNnqzJ8=;
-	b=0QydTfFNVpWCPALQ45YNJRyXwfIjSRR/4ldqkPe3L1JCHs+v7ixpaKCIOHo3YtLuNpaY
-	 SAdSQsYQS/zI7BeDc6XTyfOZGtBxu/QWbU66xGkuZRBitb5qDbPMh3v3hP1t06SkzrR8B
-	 V5nJprc9VFn7upF1U+m94LMxvP0lC9YXL/zC1d/LYKhJa5uqK/hBRCme4S5FBG4D1m90F
-	 KkDvWmz7x8yyS5IeVxmj9pCEM7pewMi3J40d99xtcE50jLoVaj6eqLasO7X3KjUOO0lHF
-	 16FOFzMXtXcU/BYNEohB4reWJDPMiE4lVD0YpUkan5oLCo7otsBaisaZ6xhVl3ZUp2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798036101;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=KYgF7qfcm6vgbrdSiTH5D+R6bJo4lVA5+VYSu11WNOs=;
+	b=2RFcNdjt12JB8Dth7PZL8+Rmmnnkgzb31bItqdsSzHkkI93EonYJxFKiNonJ1bGMrdGs
+	 PcJAwR5sRwA6BIxdjRxpTz92B49s3QpA8dV/zZ77u/AH1FVISTLHIfh5NIvQrbBAk5rGP
+	 MFVaZbLkCjcgJEtsCXZ9FyA6l1PIHobNvQK2PW1iuAxjDp52Yi/82gnwyVafv19AUmxwE
+	 btmzDIkqWh/wWpP2mugnBAtjArYlopKOnP+X/d4uN8h3R5gpTbzUohW4IPFDUAxf60w3z
+	 jdJxAKEXsuSlABVfg8GNz7HzZnBksOhoXYaHfVQ99Dx3UkgrsVFJRxfto5QAMfBsusw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIPXKb+q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mcst.ru;
+	spf=pass smtp.mailfrom=mcst.ru;
+	dkim=pass header.d=mcst.ru header.i=@mcst.ru header.a=rsa-sha256 header.s=dkim header.b=QX1njwYL;
+	arc=none smtp.remote-ip=213.247.143.17
+Received: from tretyak2q.mcst.ru (tretyak2q.mcst.ru [213.247.143.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F05606A31A;
-	Wed, 23 Dec 2026 14:28:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CABBA606A333
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 14:28:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CABBA606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mcst.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mcst.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIPXKb+q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B1A71F000D9;
-	Wed, 23 Dec 2026 14:28:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798036090;
-	bh=eM0CaXDCnHQxoW90JoXGQ2RfCANKDSxTPnxYoNnqzJ8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GIPXKb+qesi9noFnv2mJ6k6E3I/6BoI8dH+qI07Szp0YMxzeL6ef4lodOvh3nh8jc
-	 Ks2+sdKH+3eZDWC286/X2yHKIRvKt802yJGnOicMhoAL97eIuUTrAp01Oxc6gpKahm
-	 txxhHUNoedgWJwNq0yyYGoCORX8sO6pKPJl1+58Zjv6KaecY278uKMaFGkVnb8f/vl
-	 i9s2gWz4DbPgzHR/inuARX5faACsJ+/s0RD/hOr94zTg+aQOEX2QU7f98A4odRGP1z
-	 bhZX0Xjm8QoRdANsJjYJ7EDIK7P+DhD0pjQcGPxJhJqlZRFpGGa0OJz5gbwXik1C6p
-	 WLICoEWFaA99w==
-Date: Wed, 23 Dec 2026 19:58:02 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Elson Serrao <elson.serrao@oss.qualcomm.com>
-Cc: vkoul@kernel.org, neil.armstrong@linaro.org, abelvesa@kernel.org, 
-	konrad.dybcio@oss.qualcomm.com, dmitry.baryshkov@oss.qualcomm.com, linux-arm-msm@vger.kernel.org, 
-	linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] phy: qcom: qmp-combo: Fix AON toggle register presence
- check
-Message-ID: <ayvaC8JulouWWFUS@debian>
-References: <20261202044831.3528405-1-elson.serrao@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=mcst.ru header.i=@mcst.ru header.a=rsa-sha256 header.s=dkim header.b=QX1njwYL
+Received: from tretyak2q.mcst.ru (localhost.localdomain [127.0.0.1])
+	by tretyak2q.mcst.ru (Proxmox) with ESMTP id 40B80100D95
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 17:28:10 +0300 (MSK)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mcst.ru; h=cc:cc
+	:content-transfer-encoding:content-type:content-type:date:from
+	:from:in-reply-to:message-id:mime-version:references:reply-to
+	:subject:subject:to:to; s=dkim; bh=KYgF7qfcm6vgbrdSiTH5D+R6bJo4l
+	VA5+VYSu11WNOs=; b=QX1njwYLq+SjTW8bx6U2k6jHkjSQxtygHEjBGyTf+77lR
+	HCaQ9RKo2MSmjHsRR5acj6/yuqKAb5ICXoPD+fcyg0JUNU0FPH10wJ6U9DorTYjW
+	UPEo2Laui9WOTp+IPpfKWAovyra20t5YR71Tu9MPevYQpEweTa95VsZQV55LZpvb
+	0ZZcgrYZ6ahJiqizvQ6GXA0/+brauaIy+l6IiMcDyIdRfyM4TSkagHQwkKb6u1GP
+	ajRBSbeEgziywAlDADbWeTiJx960PCpdUY4TZ1aVOnkYiWKL1uqdsgRAAM4CoPZC
+	d9QqIKzOWJobBxrb+WE81mFKuXs5s5LPRWOQjd6nQ==
+X-Virus-Scanned: Debian amavis at mcst.ru
+Message-ID: <40451148-fee7-4c12-bb2c-98fb3396da16@mcst.ru>
+Date: Wed, 23 Dec 2026 17:28:09 +0300
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,30 +58,96 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] RCU deferred-QS soft-lockup on PREEMPT_RT !SMP
+ without self-IPI after b41642c87716
+From: "Pavel V. Panteleev" <panteleev_p@mcst.ru>
+To: joel@joelfernandes.org
+Cc: paulmck@kernel.org, rcu@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ stable@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <95d282e2-3711-4e46-acbf-f6ca68d79b9d@mcst.ru>
+Content-Language: ru-RU
+In-Reply-To: <95d282e2-3711-4e46-acbf-f6ca68d79b9d@mcst.ru>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261202044831.3528405-1-elson.serrao@oss.qualcomm.com>
 
-On Tue, Dec 01, 2026 at 08:48:31PM -0800, Elson Serrao wrote:
-> The driver decides whether to clear the AON toggle enable bits by using
-> the USB AON toggle enable register offset as a presence indicator. On V10
-> PHYs, that register resides at offset 0x00 in the COM AON register space,
-> causing the check to evaluate false. As a result, the AON toggle bits are
-> never cleared.
-> 
-> Add a dedicated flag to indicate the presence of AON toggle registers and
-> use it to guard the corresponding register accesses. Also rename the
-> aon_toggle mapping and offsets to com_aon, as they represent the COM AON
-> register space rather than a single toggle register.
-> 
-> Fixes: eca0e717aab1 ("phy: qualcomm: qmp-combo: Add support for Hawi SoC")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Elson Serrao <elson.serrao@oss.qualcomm.com>
+Hi Joel, Paul, and RCU maintainers, A correction to my earlier report: I 
+initially missed that the regression is already addressed by 61399e0c54 
+("rcu: Fix racy re-initialization of irq_work causing hangs"). The 
+soft-lockup on PREEMPT_RT !SMP without self-IPI after b41642c87716 is 
+caused by racy re-initialization of defer_qs_iw: the work is 
+re-initialized while already queued, and in hardirq context this leads 
+to the work being queued on itself and the requeue loop never 
+terminating. 61399e0c54 initializes defer_qs_iw once at CPU setup 
+instead of on every queue attempt, which breaks that loop while keeping 
+the HARD work and conditional defer_qs_pending handling from 
+b41642c87716. So no revert of b41642c87716 is needed; 61399e0c54 is the 
+appropriate fix for this issue. Sorry for the noise and for not spotting 
+this earlier. One request: since b41642c87716 has already been synced 
+into the RT tree (v6.1.190-rt70 -> v6.1.193-rt73 via f32fde594b), it 
+would be good to have 61399e0c54 backported to stable-rt as well, so 
+that the RT 6.1 users hit by this soft-lockup get the fix through the 
+regular stable-rt updates. Would that be acceptable, or is there a 
+preferred way to route the backport (e.g. via the RT maintainers directly)?
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-- Mani
+On 2026-12-23 15:48, Pavel V. Panteleev wrote:
+> Dear Joel, Paul, and RCU maintainers,
+>
+> We are seeing a soft-lockup on PREEMPT_RT 6.1-rt after b41642c87716
+> ("rcu: Fix rcu_read_unlock() deadloop due to IRQ work"), which came into
+> v6.1.193-rt73 via sync commit f32fde594b.
+>
+> Affected configuration:
+> - CONFIG_PREEMPT_RT=y
+> - CONFIG_SMP=n
+> - arch_irq_work_has_interrupt() == false (no self-IPI)
+> - CONFIG_RCU_STRICT_GRACE_PERIOD=n
+> - an expedited grace period is active
+> - the interrupted task is in an RCU read-side section
+>
+> Mechanism:
+> b41642c87716 makes defer_qs_iw always IRQ_WORK_INIT_HARD and changes
+> rcu_preempt_deferred_qs_handler() to clear defer_qs_pending only when
+> rcu_preempt_depth() > 0.
+>
+> Without self-IPI, HARD work on raised_list is run from the timer tick in
+> hardirq via irq_work_tick() -> irq_work_run_list(raised_list). Then
+> irq_work_single() calls rcuwait_wake_up() because
+> !arch_irq_work_has_interrupt(). rcuwait_wake_up() takes
+> rcu_read_lock()/rcu_read_unlock(). The unlock reaches
+> rcu_read_unlock_special() in hardirq, sees irqs_were_disabled,
+> exp_deferred_qs, and IDLE (just set by the handler), and re-queues
+> defer_qs_iw. Since the work is HARD, it goes back to raised_list; the
+> next tick repeats the same path. The expedited GP cannot complete, so
+> exp_deferred_qs stays set and the loop never stops.
+>
+> Abbreviated stack:
+> timer_interrupt
+>   -> update_process_times()
+>   -> irq_work_tick()
+>   -> irq_work_run_list(raised_list)
+>   -> irq_work_single(defer_qs_iw)
+>      -> rcu_preempt_deferred_qs_handler()   // sets IDLE if depth > 0
+>      -> rcuwait_wake_up()
+>         -> rcu_read_lock()/rcu_read_unlock()
+>         -> rcu_read_unlock_special()
+>            -> irq_work_queue_on(defer_qs_iw) // requeue
+>
+> Before b41642c87716, defer_qs_iw was non-HARD and ran via lazy_list /
+> irq_workd in preemptible context with IRQs enabled, so
+> irqs_were_disabled was false and the requeue branch was unreachable.
+> The handler also cleared pending unconditionally. No loop occurred.
+>
+> A partial revert of only the HARD change is not sufficient: in irq_workd
+> rcu_preempt_depth() == 0, so the conditional handler leaves
+> defer_qs_pending stuck in PENDING and causes an RCU stall. A full revert
+> of b41642c87716, or an equivalent fix, is needed.
+>
+> Could you please advise and queue a full revert for stable/RT?
+>
+> Thanks,
+> Pavel V. Panteleev
+>
 
--- 
-மணிவண்ணன் சதாசிவம்
+
