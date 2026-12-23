@@ -1,50 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797992740;
-	b=DSnVDUzJkmwYfGNYEdP08b1qrG25BX1C/IfREBNvhOvXdp9gtWQGF23JzrQfdnuz2tEx
-	 Hlu3V3/3ay7eGhqLsnOLe6It9JgIlUMI/eoOU4bQFY2JpzOAwGj5n+v1qs6hkpyPfLfBa
-	 r7Eg4H1gw1hR/wbRoWyje/g1QVPeMSBitmbpKd8lJm1WbIyfCR/HDirWA6YnJ+BjIS3Q+
-	 rvHH5XnRTd5/Ws8BHRA6i+Gad1M5rVqqLKfkvs3MZ9sa94Q0veYlcJyoqa4wejO0cFw1H
-	 i1O0hkbUX+ndX2PWI+2W7vxM5J3gTD8L+JC3/fabEF+NbpRRVqn02MT+DGmgNryhYmg==
+	t=1797993072;
+	b=1vMRl7B7dzshW/Wiin1R3NA3XRQ4HerLnpzNeqCieMYmDf+4HShl8j0H9zjVWYnfS/3A
+	 5EiQD9y2gmoHwF+6os7EFT5wdY2zDHeGCFvsoG1I3xNNzjYwrr9OntNgLaKuuMBM3BBVA
+	 iGtK8y+f0Ha+FiXBGEvIKqEbrg9blRVha6pR3F3IeMn6SEyPgDKorwyc9yVKC4JvNyDcL
+	 Zh5EYIN3fmOpFHE6iT3xQIPm6ulRuu8Uv7e7ZS6jJZpTG1WgBkaCaEN2lfJa7uVy9aor2
+	 pLOYM4Jkpa2l0Ylp5bUrf6yPJPsZkQZm7CQ4mgidlj5Pwlls32xANv22XUXQEfupLEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797992740;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=+zpmHJb0NpkgrFB4yaDQal/XNZzKfhoKUBN4qCVkVfI=;
-	b=qiGbD9tQNQe4ev8L5TCO7DEWkm71zzyw+P+9Ix3nMQsa2v9W7b5kS2jEGzDlZxlzjBLN
-	 W2m7hbMpFPTW/j2YFAlRR8ihmBHisq+8eQ8emkQT9js1gIgqP9ZswKnk4B0rEFn5BIX/b
-	 nxm5W5zSR5DS3n4zJDRwHSUZUeyriq+eqrgC9nMRFvEOC00Orff0+V4K6a9LdUK8s7P5h
-	 mX4wVsn2fMogkkbfqzVJ4kEszQgPe3L9qm77YpNkVIRqT3nktTneEZ1Y35s8KYZJOvTVU
-	 LiauX9dpSfNtUCNePNyLYTV55/jn5C/3agf36tXtWzk8wCbwE0xHkyb2VvYDvh25nUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993072;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=V1s3JEc5TbfvuGwVoU4Hdf+Q8oPN18FDPGjx5bp4OD4=;
+	b=zgqxmlzR5xkFadW1Vf9Ka9fOORaGXmi/D7OWAxAncipEf6wpujc4o+XagJJZ2t82lGJ4
+	 VGeGSDyqZDuLeoEIHcNmi2TGMA30ggn7z47N7TqtZGe+Nsl5LrbKvmCXek0BbobiCvF8U
+	 I7qiVTm9WgfV0Of2nfgddLNgnFZ8A90XRuaRDfLb7M1r5EMj8Mb+tlrDm7YGfB+tavXE4
+	 ydj/iZlr6y5YkRLx/0wi+boJNIHle/nnrEdMc9dnhRx7nlYhWzVJpnrhIqpO4gQz/bm5j
+	 guWdyEIlIEm0priyxJTlpt5apvSs1nUnfu/GLgVG/FDkBcVkeSAtqtJi/Uie0XbWkSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9227F606A31A;
-	Wed, 23 Dec 2026 02:25:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9227F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.20.42.62])
-	by gateway (Coremail) with SMTP id _____8Axj9EgMStrpW4rAA--.12199S3;
-	Wed, 23 Dec 2026 10:25:36 +0800 (CST)
-Received: from [127.0.0.1] (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJDxBc0fMStrc5FAAA--.33909S2;
-	Wed, 23 Dec 2026 10:25:36 +0800 (CST)
-Subject: Re: [PATCH] LoongArch: KVM: Reject ONE_REG access to GSTAT and GINTC
-To: Tao Cui <cui.tao@linux.dev>, zhaotianrui@loongson.cn,
- chenhuacai@kernel.org
-Cc: kvm@vger.kernel.org, loongarch@lists.linux.dev, kernel@xen0n.name,
- Tao Cui <cuitao@kylinos.cn>, stable@vger.kernel.org
-References: <20261222131947.1014513-1-cui.tao@linux.dev>
-From: Bibo Mao <maobibo@loongson.cn>
-Message-ID: <6e6ea163-1e19-a5ff-18ef-5e6b9fcaab4d@loongson.cn>
-Date: Wed, 23 Dec 2026 10:26:45 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Olz25HiC;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E66C1606A333;
+	Wed, 23 Dec 2026 02:31:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E66C1606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Olz25HiC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797993073; x=1829529073;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=V1s3JEc5TbfvuGwVoU4Hdf+Q8oPN18FDPGjx5bp4OD4=;
+  b=Olz25HiC2ZdDeZQocR8SyL6wGxqcODhTnW114YAIosCetm8ikNNcGOB3
+   mEppZvXfmRxu/6CQZ2j+5fB9hVZ2IAKzjp22NrHnSuCA0kmZneqDdreB2
+   7TzE8jQ5tEIIe0UyCRa8Qdx4eM+vdz9Awxg3owERSl88JlJATcVWMMCwg
+   FFWy0zUDZwfsaNG3e+ysgeY3w0TjQy/Xr9Wxgign8mwKtcaYcDZDzc6y2
+   tKU1KP31UMC/glK77uKEBXW4c7aECXclXf6QvL8Ht/i+QkE7kjnM1kBqP
+   yzmrJXB0jJukO8jzadd+D/ut+VwwUT2fJlwYgeGWNK6sesyM2Qhqk5Y0+
+   Q==;
+X-CSE-ConnectionGUID: KtE+VWr4TpqDfIisjDXNHw==
+X-CSE-MsgGUID: 5/dSPn2cQzaPMxLvNZYjNg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="6968787"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="6968787"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:31:12 -0800
+X-CSE-ConnectionGUID: d53OcLpsSMuYxTt45k/5Nw==
+X-CSE-MsgGUID: L6FQEiOrRGmIcu+TdSIU8g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="20843308"
+Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
+  by fmviesa012.fm.intel.com with ESMTP; 22 Dec 2026 18:31:09 -0800
+Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgC8A-000000005J0-2gvx;
+	Wed, 23 Dec 2026 02:31:06 +0000
+Date: Wed, 23 Dec 2026 10:30:36 +0800
+From: kernel test robot <lkp@intel.com>
+To: soovwv <soovwv@gmail.com>, Christian Brauner <brauner@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	soovwv <soovwv@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH] nsproxy: restrict setns() via pidfd to the caller's pid
+ namespace
+Message-ID: <20261223102019.SUy93zSk-lkp@intel.com>
+References: <20261222145312.54636-1-soovwv@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,117 +86,84 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261222131947.1014513-1-cui.tao@linux.dev>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJDxBc0fMStrc5FAAA--.33909S2
-X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj93XoWxWry8GF45Ar1fWr43Cr17Jwc_yoW5tr4kpr
-	W7AryfCr4UKr1xW3Zag3WSgF4rXrW8trs5Ar43t3y8Ca15Jrn5AFWxKwnxWFy5JrWfJF4x
-	Crsa93s3uF4qyFgCm3ZEXasCq-sJn29KB7ZKAUJUUUU7529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUB0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4j6r4UJwAaw2AFwI0_Jrv_JF1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0c
-	Ia020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_
-	Jw1lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrw
-	CYjI0SjxkI62AI1cAE67vIY487MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j
-	6r4UMxCIbckI1I0E14v26r1Y6r17MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwV
-	AFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv2
-	0xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4
-	v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AK
-	xVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxUc0eHDUUUU
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222145312.54636-1-soovwv@gmail.com>
+
+Hi soovwv,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on linux-review/Jiwoo-Kim/pidfd-restrict-pidfd_getfd-to-the-caller-s-pid-namespace/20261118-002332]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/soovwv/nsproxy-restrict-setns-via-pidfd-to-the-caller-s-pid-namespace/20261222-235312
+base:   https://github.com/intel-lab-lkp/linux Jiwoo-Kim/pidfd-restrict-pidfd_getfd-to-the-caller-s-pid-namespace/20261118-002332
+patch link:    https://lore.kernel.org/r/20261222145312.54636-1-soovwv%40gmail.com
+patch subject: [PATCH] nsproxy: restrict setns() via pidfd to the caller's pid namespace
+config: nios2-allmodconfig (https://download.01.org/0day-ci/archive/20261223/20261223102019.SUy93zSk-lkp@intel.com/config)
+compiler: nios2-linux-gcc (GCC) 11.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223102019.SUy93zSk-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261223102019.SUy93zSk-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   kernel/nsproxy.c: In function 'validate_nsset':
+>> kernel/nsproxy.c:413:14: error: implicit declaration of function 'pid_in_current_pidns' [-Werror=implicit-function-declaration]
+     413 |         if (!pid_in_current_pidns(pid))
+         |              ^~~~~~~~~~~~~~~~~~~~
+   cc1: some warnings being treated as errors
 
 
+vim +/pid_in_current_pidns +413 kernel/nsproxy.c
 
-On 2026/12/22 下午9:19, Tao Cui wrote:
-> From: Tao Cui <cuitao@kylinos.cn>
-> 
-> KVM reuses the guest CSR slots for GSTAT and GINTC to save and
-> restore Root.GSTAT and Root.GINTC during vCPU context switches.
-> 
-> Neither CSR is registered in kvm_init_gcsr_flag(), so their flags
-> default to zero.  Since _kvm_getcsr() and _kvm_setcsr() only reject
-> CSRs marked with INVALID_GCSR, userspace can read and overwrite
-> both slots through KVM_GET_ONE_REG and KVM_SET_ONE_REG.
-> 
-> On the next vCPU load, KVM writes the userspace-supplied values to
-> the corresponding Root CSRs.
-> 
-> For GSTAT, this can leave the hardware GID inconsistent with the
-> VPID assigned by KVM, since __kvm_check_vpid() only updates the
-> GID when assigning a new VPID.  For GINTC, direct writes bypass
-> the masking applied when setting ESTAT, which only updates the
-> virtual interrupt pending bits in GINTC.
-> 
-> Mark both slots with INVALID_GCSR to reject direct userspace
-> access.  KVM's internal accesses to these slots do not consult the
-> flag table, and guest CSR emulation only checks SW_GCSR.
-> 
-> Fixes: 1f4c39b9892e ("LoongArch: KVM: Implement vcpu load and vcpu put operations")
-> Fixes: aac656857e9f ("LoongArch: KVM: Move host CSR_GSTAT save and restore in context switch")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
-> ---
-> 
-> Tested on a Loongson 3A6000 running next-20261221.
-> 
-> Verified that KVM_GET_ONE_REG and KVM_SET_ONE_REG succeed for
-> GSTAT and GINTC before the fix and fail with EINVAL afterwards.
-> Access to GCFG and CRMD is unchanged.  A KVM guest also booted
-> with identical serial output before and after the fix.
-> 
->   arch/loongarch/kvm/main.c | 23 ++++++++++++++++++-----
->   1 file changed, 18 insertions(+), 5 deletions(-)
-> 
-> diff --git a/arch/loongarch/kvm/main.c b/arch/loongarch/kvm/main.c
-> index fb3dc8237499..7b7f0fca5bf4 100644
-> --- a/arch/loongarch/kvm/main.c
-> +++ b/arch/loongarch/kvm/main.c
-> @@ -39,15 +39,28 @@ static inline void set_gcsr_hw_flag(int csr)
->   		gcsr_flag[csr] |= HW_GCSR;
->   }
->   
-> +static inline void set_gcsr_invalid_flag(int csr)
-> +{
-> +	if (csr < CSR_MAX_NUMS)
-> +		gcsr_flag[csr] |= INVALID_GCSR;
-> +}
-> +
->   /*
-> - * The default value of gcsr_flag[CSR] is 0, and we use this
-> - * function to set the flag to 1 (SW_GCSR) or 2 (HW_GCSR) if the
-> - * gcsr is software or hardware. It will be used by get/set_gcsr,
-> - * if gcsr_flag is HW we should use gcsrrd/gcsrwr to access it,
-> - * else use software csr to emulate it.
-> + * SW_GCSR and HW_GCSR identify guest CSRs emulated in software
-> + * and implemented in hardware, respectively.  Unregistered CSR
-> + * slots remain accessible through ONE_REG unless explicitly
-> + * marked with INVALID_GCSR.
->    */
-Hi Tao,
+   396	
+   397	/*
+   398	 * This is the inverse operation to unshare().
+   399	 * Ordering is equivalent to the standard ordering used everywhere else
+   400	 * during unshare and process creation. The switch to the new set of
+   401	 * namespaces occurs at the point of no return after installation of
+   402	 * all requested namespaces was successful in commit_nsset().
+   403	 */
+   404	static int validate_nsset(struct nsset *nsset, struct pid *pid)
+   405	{
+   406		int ret = 0;
+   407		unsigned flags = nsset->flags;
+   408		struct user_namespace *user_ns = NULL;
+   409		struct pid_namespace *pid_ns = NULL;
+   410		struct nsproxy *nsp;
+   411		struct task_struct *tsk;
+   412	
+ > 413		if (!pid_in_current_pidns(pid))
+   414			return -EREMOTE;
+   415	
+   416		/* Take a "snapshot" of the target task's namespaces. */
+   417		rcu_read_lock();
+   418		tsk = pid_task(pid, PIDTYPE_PID);
+   419		if (!tsk) {
+   420			rcu_read_unlock();
+   421			return -ESRCH;
+   422		}
+   423	
+   424		if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
+   425			rcu_read_unlock();
+   426			return -EPERM;
+   427		}
+   428	
+   429		task_lock(tsk);
+   430		nsp = tsk->nsproxy;
+   431		if (nsp)
+   432			get_nsproxy(nsp);
+   433		task_unlock(tsk);
+   434		if (!nsp) {
+   435			rcu_read_unlock();
+   436			return -ESRCH;
+   437		}
+   438	
 
-yes, this is a problem.
-can we remove modification with comments to backport to stable kernel 
-smoothly? The modification with comments can be added in later patch.
-
-Regards
-Bibo Mao
->   static void kvm_init_gcsr_flag(void)
->   {
-> +	/*
-> +	 * KVM uses these slots to save and restore Root.GSTAT and
-> +	 * Root.GINTC during vCPU context switches.  Keep them
-> +	 * inaccessible through ONE_REG.
-> +	 */
-> +	set_gcsr_invalid_flag(LOONGARCH_CSR_GSTAT);
-> +	set_gcsr_invalid_flag(LOONGARCH_CSR_GINTC);
-> +
->   	set_gcsr_hw_flag(LOONGARCH_CSR_CRMD);
->   	set_gcsr_hw_flag(LOONGARCH_CSR_PRMD);
->   	set_gcsr_hw_flag(LOONGARCH_CSR_EUEN);
-> 
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
