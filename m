@@ -1,98 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798035955;
-	b=a2gHWP4ygyhGMtbVXW7kDQFtfjIQ+A44j7k9oMbgGa4am7RRAnupXSn4IxQT0tN1DBAn
-	 qJv8mCTPqRYYQFgTXKyLNIx69Pvj7KhGNhEqlNyOinowgoC9yboP+soxbDDhaiQBySLgC
-	 oXF+O3qVWzZBMiV66r7QNxKsRmQNgKBckf8Shc3AFYLsFUQ8R9fgH/JlIhkqYaMGiSPf9
-	 y3a/KDLKGRKAsW3LLuLAp6xlXmOONA6p0Dh0dlxWg822uQAaTa+jzVw2wmQMZdJJi+rDk
-	 FhQnWdbzwQ7yaobVNfJ5ugCSB9+MhsfutCUIxw0C8qECEHvC5l0IiqvqcV7/uyuaWXg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035955;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=2TlfJMd0eTfCZj6xc+xyv4z/NwKzdYKbeYRPXhhF5Do=;
-	b=Nt2Cba8bswK2VNbofuJLHLn+ofSw2gEPX2HLnNYC9OR6PmV4zjCllODSej7vWS8z1zkq
-	 n+Tu2PSHOKwZVha6Hs/SAEdf5Jn7/nYLChU3kbmwmQOyl/6pKN9PXj74GMj2DHc7ehvx8
-	 G2jjBrgZELKPKXW6v3/iJIQT3oqaEbkGLcrG94GQWabCxLyoFUSotZZNbBGht5Nm0V5wf
-	 FzGtuBYQPoK0nesGFkpkwIHK/pfqzrXeirhB5Z29y7vIV5s0/YTwXt7GZyI+zXZaJWJnJ
-	 Ncwabkd/Hob7AtD06m2upG7qyXHKeTGh7O1kThPVnt8ImaYKEz3Y7wLSJRdOV5XfHEw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=RBjNSxDv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798036090;
+	b=N3Hq4jp8foqwNamVpyZr3qIUwIXRC1H4wvyMuLzyG7o6AKMcoCcw+bPmQvB3nTgPcQCF
+	 C4RG7yoVY99O+AaYDYQcHKKuAvYqnohvM0YBP8Uiq67Zp9ezoLcHMGTa+wDGNJvHaz1J5
+	 WfES95yt4AG2+QgC+l7BmfkODryJd/IIUgidmooIYZ2Re0FIqNEt3fJJANn8pY2OHE7xy
+	 Jx0eErkAXHyHuDUoQDeifUB9vdz24LFUgBtV5P6bv8AYxqE8D2CFICdWWvFLKFVJJcBxq
+	 aCcNdP/scNY7IiVUEndWDfnP/QoKltZvYCuaSYz4EHnIxSmUBpw7WL81OXHDhfZBSZg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798036090;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=eM0CaXDCnHQxoW90JoXGQ2RfCANKDSxTPnxYoNnqzJ8=;
+	b=0QydTfFNVpWCPALQ45YNJRyXwfIjSRR/4ldqkPe3L1JCHs+v7ixpaKCIOHo3YtLuNpaY
+	 SAdSQsYQS/zI7BeDc6XTyfOZGtBxu/QWbU66xGkuZRBitb5qDbPMh3v3hP1t06SkzrR8B
+	 V5nJprc9VFn7upF1U+m94LMxvP0lC9YXL/zC1d/LYKhJa5uqK/hBRCme4S5FBG4D1m90F
+	 KkDvWmz7x8yyS5IeVxmj9pCEM7pewMi3J40d99xtcE50jLoVaj6eqLasO7X3KjUOO0lHF
+	 16FOFzMXtXcU/BYNEohB4reWJDPMiE4lVD0YpUkan5oLCo7otsBaisaZ6xhVl3ZUp2A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIPXKb+q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7473A606A31F
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 14:25:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7473A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F05606A31A;
+	Wed, 23 Dec 2026 14:28:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=RBjNSxDv
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f79ad9e321so4723375ad.1
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 06:25:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798035955; cv=none;
-        d=google.com; s=arc-20260327;
-        b=osCZ4Q7oFe5b7EUOA1tUyD6wOj9W1Ur3KS3mxGZ7pirHt5ofl8mooSsPWRzbe8jo8n
-         RlfihkcZ5Cj5HFdTvkvmPkVkdZ6ogXa7QLxqVhzGOkpmK9txdqbu1Q1p7DL/7Qf3aw/6
-         TDsdNaAyYEyuUJQF/a6F3czyKfgbE3vcweJT1js3uH6mHEkN8DkNHaq831F2tmjl9Ldq
-         hgLvwpsaG0nwhn1R9jKzaFH790OuV/YHdO+YAAJzcx5wTH84DcwEYt5qUAFq8J8yHhjT
-         58eEadp8tdTKuIyHC1h32P8gk5OHYPMig5kmWypMrwyr3brlIiMxUvTb8h3HxFnzRu9j
-         gW7w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=2TlfJMd0eTfCZj6xc+xyv4z/NwKzdYKbeYRPXhhF5Do=;
-        fh=GPLTB+mcLm37Cnv6C+jfUj8yB0m44Cscneu0Sl1VUR8=;
-        b=AoygW4eswQefXaNG/c0FzY2MAIKIw1iF/w8TdDGFCjj5kd2wg5Xdxd+xYg7ft1bJ+P
-         3DJ7buVIlLvk6tPNaUTighEM3KiSYXFSM7CbSJR2QSEdAYJUI1s3GQgjA2///Ny8+G0I
-         g6TuXp4jBYiOPn5hH1jQt2BqlrgtFZBiR/FHDDwodTe1yxTbDZB+zVjUMUVH7Qcm8HHI
-         sE50anF20+NoFMmI7T5KX/LDAgVcyB2DehONnFWDbVaIEyq1DiQXco4ihIN24c7tJ3o/
-         I6MzM8yhz/g3ro0nD8BeqStxTqczYPK1WQFcrosi6DIyms8gQpF5Olr1N6LeheNlEN7M
-         C6Og==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1798035955; x=1798640755; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2TlfJMd0eTfCZj6xc+xyv4z/NwKzdYKbeYRPXhhF5Do=;
-        b=RBjNSxDvgygaSExuMab8SyHlVTqNy+gmjO6z/ite5OKT1+4+GKTDFOOgPH12wkFRIl
-         UtVEPbkVSBGVKoohl/53dip+XD0R8ePE16WYMVRp7w6FQACagw4XhcM2jNnm0OKh7xxS
-         EjcTaWHf8uluVa72ezDZ1MD0pDF4I7bnCR4ds=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798035955; x=1798640755;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2TlfJMd0eTfCZj6xc+xyv4z/NwKzdYKbeYRPXhhF5Do=;
-        b=LKfGJJCj6W2A9B6ZNtsfCTr5jCAPG256hMCDsmIGlhuf1joyfdTfheeVA+8ieX0GA1
-         6BSOa/UuWV+KYUaYdo7NPQhAFBqtHY5Sm00iLa0/JfExJ2dBFvwbPnZFIo+OK3m4ssq8
-         HZkB/d1d9kXP2xvKsc64tSpY5DWWgUHfggaK3HP2Jm5qJ5CvnwaDlR8/sVx5TWryZnzX
-         6Ro+ORLzdqKLhUCLCIf0n4tThXJXCUyT+8D/0jczm4/LlT586bHi2jzY9ePh/yppheoP
-         4KSCp9SQeg/SFkbmT15MkBYO8x/uZyvMPMpLNzIdbXAyviCDr0LARWhP0BREqPKig/hf
-         S/rg==
-X-Forwarded-Encrypted: i=1; AL+hErEpVgDvOUzgn4FDHsk5PPjQ1WzUxggETQ+hnNAkQfswY3WAeDC+RE+gpz0OjVCTAHNQeMo/yzg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdRaXBNapBpq1pAFaMb1AJeX5rg3gyFIHeu8DVLRuK0w4Dfz5A
-	shNtkyGtWSZ1nlr5t0vVxHSvEEXNDnCllPzJ2/tjUcxEegzzq7HU4dKTX8oUx7N2TcFG4c+NNSN
-	u6euaQZBVFqf3+Z6HgQg2x+QZVy0OZ+5loUrj56Di
-X-Gm-Gg: AZFdTZeF/DBDUiN1bQaBf8S3ActKitETJ4kAScHEX/JfIQ/NtQNV7i2e/M+z4sb4HYP
-	f2YH+JRWF4fIBprvfjfVY/0G4iA1zKW9aW3qvkv8Llto3qtA11+IucatpceqptoHa8Qp5BDexsA
-	BV3+vwQCxodu4252hk7fCKcS1Dhq0ZrBpExJ92JAYglYo97c+xcNqjRO8hyoLU2OswrQFg+St7w
-	6fQAjT4A9kP13QDk7Prt6vj5Y5AnxcFRFVd3Mv4rqBc1yCUgekrNGgGR2AcCkLic7mnFgyWib1N
-	Lq+tm9p+qOajUgAb6CS1emWON2utXuR3mYz/LHuU5f9eNIxn+6ZGWtOd07jKnX6LMv4vJ4IINGH
-	1YzHSFDGek10uK7pEYTzsGCBM/bVrVc4p5Sh3JRXHj3KVj/OiTtmhrJamzsDpJgKwVfNd41+6VA
-	l848WVwTpCOgI2
-X-Received: by 2002:a17:903:2a85:b0:2f7:130b:3e2f with SMTP id
- d9443c01a7336-2f77210e1afmr48322955ad.20.1798035954693; Wed, 23 Dec 2026
- 06:25:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIPXKb+q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B1A71F000D9;
+	Wed, 23 Dec 2026 14:28:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798036090;
+	bh=eM0CaXDCnHQxoW90JoXGQ2RfCANKDSxTPnxYoNnqzJ8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GIPXKb+qesi9noFnv2mJ6k6E3I/6BoI8dH+qI07Szp0YMxzeL6ef4lodOvh3nh8jc
+	 Ks2+sdKH+3eZDWC286/X2yHKIRvKt802yJGnOicMhoAL97eIuUTrAp01Oxc6gpKahm
+	 txxhHUNoedgWJwNq0yyYGoCORX8sO6pKPJl1+58Zjv6KaecY278uKMaFGkVnb8f/vl
+	 i9s2gWz4DbPgzHR/inuARX5faACsJ+/s0RD/hOr94zTg+aQOEX2QU7f98A4odRGP1z
+	 bhZX0Xjm8QoRdANsJjYJ7EDIK7P+DhD0pjQcGPxJhJqlZRFpGGa0OJz5gbwXik1C6p
+	 WLICoEWFaA99w==
+Date: Wed, 23 Dec 2026 19:58:02 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Elson Serrao <elson.serrao@oss.qualcomm.com>
+Cc: vkoul@kernel.org, neil.armstrong@linaro.org, abelvesa@kernel.org, 
+	konrad.dybcio@oss.qualcomm.com, dmitry.baryshkov@oss.qualcomm.com, linux-arm-msm@vger.kernel.org, 
+	linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] phy: qcom: qmp-combo: Fix AON toggle register presence
+ check
+Message-ID: <ayvaC8JulouWWFUS@debian>
+References: <20261202044831.3528405-1-elson.serrao@oss.qualcomm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,92 +59,30 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261018023438.3902617-1-mhun512@gmail.com> <CAMMMRMcBT1TgmOYyYO8dJsLsdzqBiyUU4=S7XzE2zhYh_hpP_A@mail.gmail.com>
- <CAMMMRMeA76TfQnCJN66K6+VtNGE5YG1cNi-TcVhrEJpdT9EdnA@mail.gmail.com>
-In-Reply-To: <CAMMMRMeA76TfQnCJN66K6+VtNGE5YG1cNi-TcVhrEJpdT9EdnA@mail.gmail.com>
-From: Andrei Kuchynski <akuchynski@chromium.org>
-Date: Wed, 23 Dec 2026 15:25:43 +0100
-X-Gm-Features: Aa3M54po3MjoyxYJyRiCtApyLA13AFiSQaNEiqAgukDV8Sn0VYybZPouS2D2sr0
-Message-ID: <CAMMMRMfHBcXfgaZUsJTtjgqwiLch7C=W8RqV0QgA6MpvtoKUAg@mail.gmail.com>
-Subject: Re: [PATCH v3] platform/chrome: cros_ec_typec: Stop altmode work
- during partner removal
-To: Myeonghun Pak <mhun512@gmail.com>
-Cc: Benson Leung <bleung@chromium.org>, 
-	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>, Jameson Thies <jthies@google.com>, 
-	Tzung-Bi Shih <tzungbi@kernel.org>, Guenter Roeck <groeck@chromium.org>, 
-	chrome-platform@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, Ijae Kim <ae878000@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261202044831.3528405-1-elson.serrao@oss.qualcomm.com>
 
-On Mon, Nov 23, 2026 at 10:33=E2=80=AFAM Andrei Kuchynski
-<akuchynski@chromium.org> wrote:
->
-> On Tue, Oct 20, 2026 at 10:21=E2=80=AFAM Andrei Kuchynski
-> <akuchynski@chromium.org> wrote:
-> >
-> > On Sun, Oct 18, 2026 at 4:34=E2=80=AFAM Myeonghun Pak <mhun512@gmail.co=
-m> wrote:
-> > >
-> > > DisplayPort and Thunderbolt port altmodes queue work to deliver VDM
-> > > responses to partner drivers. Partner altmode unregistration does not
-> > > drain this work, so it can run while the partner driver is being remo=
-ved
-> > > and access released driver data.
-> > >
-> > > Look up the corresponding port altmode with typec_altmode_get_partner=
-()
-> > > and disable its work before unregistering the partner altmode. Keep t=
-he
-> > > work disabled while the partner driver is removed, then clear pending
-> > > response and DP status state before re-enabling it for a new connecti=
-on.
-> > > Use the same cleanup when list-node allocation fails after registerin=
-g
-> > > an altmode.
-> > >
-> > > This issue was identified as part of our ongoing research while
-> > > reviewing kernel code.
-> > >
-> > > Fixes: dbb3fc0ffa95 ("platform/chrome: cros_ec_typec: Displayport sup=
-port")
-> > > Cc: stable@vger.kernel.org
-> > > Assisted-by: LLM
-> > > Co-developed-by: Ijae Kim <ae878000@gmail.com>
-> > > Signed-off-by: Ijae Kim <ae878000@gmail.com>
-> > > Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-> >
-> > Tested-by: Andrei Kuchynski <akuchynski@chromium.org>
-> > ---
-> > > +void cros_typec_enable_altmode(const struct typec_altmode *alt, bool=
- enable)
-> > > +{
-> > > +       struct cros_typec_altmode_data *adata =3D dev_get_drvdata(&al=
-t->dev);
-> > > +       struct cros_typec_dp_data *dp_data;
-> > > +
-> > > +       /* An altmode without its optional implementation has no work=
-. */
-> > > +       if (!adata)
-> > > +               return;
-> > > +
-> > > +       if (!enable) {
-> > > +               disable_work_sync(&adata->work);
-> > > +               return;
-> > > +       }
-> > > +
-> > > +       mutex_lock(&adata->lock);
-> >
-> > That won't be necessary, as there is no activity at the moment.
->
-> Hi Myeonghun,
->
-> Could you please send V4 without `mutex_lock`?
+On Tue, Dec 01, 2026 at 08:48:31PM -0800, Elson Serrao wrote:
+> The driver decides whether to clear the AON toggle enable bits by using
+> the USB AON toggle enable register offset as a presence indicator. On V10
+> PHYs, that register resides at offset 0x00 in the COM AON register space,
+> causing the check to evaluate false. As a result, the AON toggle bits are
+> never cleared.
+> 
+> Add a dedicated flag to indicate the presence of AON toggle registers and
+> use it to guard the corresponding register accesses. Also rename the
+> aon_toggle mapping and offsets to com_aon, as they represent the COM AON
+> register space rather than a single toggle register.
+> 
+> Fixes: eca0e717aab1 ("phy: qualcomm: qmp-combo: Add support for Hawi SoC")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Elson Serrao <elson.serrao@oss.qualcomm.com>
 
-Hi Tzung-Bi,
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-What if we apply this patch and remove `mutex_lock` as part of
-a subsequent fix?
+- Mani
 
-Thanks,
-Andrei
+-- 
+மணிவண்ணன் சதாசிவம்
