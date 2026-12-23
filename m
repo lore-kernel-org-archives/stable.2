@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798034776;
-	b=ZAmy0ZPE4oXiaviWb9wz7ESOvwk3zzs56lcrZgsEgOzl+zzdTayqutbdSQsdCgBP/48C
-	 H5mBBzhR8MjrMpmkejiuEPMoXLYUv9cwZZ3nlTYapUygFCAENpjVz0I8zZHqi3HiqSOFd
-	 n9FSL5wcXRGjynaXwucEknz/dVUR7pCNz9rsSAKnGdL6jvzdB1Q5xo6MrEeS1pfp6oXbD
-	 3/9QzgzUFojVCWYWxTMSLm/Qp7+RSKO/C6b99yr0uk/rsp/0/fBU55F87nCoUhDcl83kn
-	 lo3FMVabRn2f5PHOl8pD+9opzR2vR4mjb6x+u77IwzdpN30f/Y7RrmVz578tdjEHASQ==
+	b=kXxYGye9IYiiDaNNNCGYb/c6jvrORmiID9akwF98tl+oRwLdxIDWM55BXqpxe9FmtcWe
+	 rB1/67x8WfRHXmhkpVc3PQe+1ozdraQmfKM0LcnVDiDSlMou3jBSWci2UEgK24cRjTfVY
+	 8WuniweIxakOgpj5POqk3XEMeqGd72yN+RnxyKt6dG4YBXxHJEEFosrzxotrzpc5PrrNE
+	 mY3TYhLMBlk0bL7G1axItMPptFe/fAZaUY8jgWa60nJQVG5x2sWkJbSWHNSu6Lo8Q95z0
+	 vUFPRzBqxxjrBoey+RVGHy6sn8iPCLhmgLL0CcXc9WVA/xITqXsNtbYIhUoNVllBYQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798034776;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
 	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=XcA4umSlqgny9l8usp7XUN1wmn4h2869CuyCjKT9Jp0=;
-	b=Np9n+UliwFxnjh0kMKR9ZddpZIfRl94DvBjA7zalhmodzp+623fgNCdMpOCKdSHv+7nd
-	 Gj3CjIP7pIVljdZHqZIMBGm12oGkan1kPinnTXrHpu5Rm4sN1m3wxpS/EHjODegytsMi8
-	 qUwJvEjSZAasAZBPIi8cBxU60Du/tWawou72nI19RfDXbpnw+GJzMyaGw6p3hPZNEmGk9
-	 YCJ05r2z5chGPgmTebx8+jeWoxZMPrFEFgzlaWOvbILKDHSLbGhTsQ7OG6GP5cCK/i30F
-	 kzRvh2y9l3YEQWO7H2O5bTobVtNlulQ0pKfdWSZ6IWCL/OG1VBEOChUts4zA8rovJKg==
+	bh=v2TPAlu14mtIU2hFGxojzx4GpoHItDGKEFrHSgTIcAw=;
+	b=46wtTO1EGPyVgSU13pniAuXfVLSjBYJlzaRpwt4BtLgvHSyeZhnNr/wE9CKwluTz2WUh
+	 7gMeF9EIW1H3zhU5pXiFUNHap+Jfm2eCBSPqkH39q8lVzNvK8+knPaXU3vhG3oCwYZFD8
+	 Wrduw0XG8K3QkIKapclt+FIFiRjTsTJHw/oqF6eVcCgykC+XAnYr8oiC5svMp4E7/qeno
+	 G2a9zYpN1SEEmNsghcTHq8cK2IUyqDJj4OxB7JjgMVviA1UNzpmcTcPg3p3RMskH6mvPV
+	 ektEaRN0jT2OB+NKsT7VEnF1xeUyN18J4VXhklpPCzPoczt44PRrZHKQmHVX56m/eNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7aWDrQi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inCOIlXf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84C44606A683;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBC15606A693;
 	Wed, 23 Dec 2026 14:06:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7aWDrQi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C31F1F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inCOIlXf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FB081F000DD;
 	Wed, 23 Dec 2026 14:06:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798034776;
-	bh=XcA4umSlqgny9l8usp7XUN1wmn4h2869CuyCjKT9Jp0=;
+	bh=v2TPAlu14mtIU2hFGxojzx4GpoHItDGKEFrHSgTIcAw=;
 	h=Date:From:To:Cc:Subject:References;
-	b=E7aWDrQihvI6mePso1KPUmnC+28G4m4pWaVGj+AhMrfjY2JDP1mQO36VZ4O7sYYr+
-	 QG8yUvqNh0U21JTCH4mc4UR+N7TPjuuotYb9sFfZTpXkGrav0jE86hqv2DvO9Y2tMf
-	 P4aKoHk2raoAH/YntY0P+OsOY+is7vZyVsHkRxEOMeJy0u52dHV+dP7Nq9gOlPOzyy
-	 rbym1hOAIdMvwl4bCmkg658SHHF28j/LzM9acUloDnKLRN6LsSbSgoCmhvhEMXVdhL
-	 Ct7UErmU6UOr2GFGZVPnbcv1NWyVDdI0uR7AguFEB1s8pWmop4eOLs42w7Izu2L/0P
-	 ajpJtTa1ZeSCw==
+	b=inCOIlXf7KIGOa5FDWYKrZT3Fa8LaTAJEtUuCxEh3wt+foKr9omHVa9MInSvwtgf7
+	 uR1tuXxgvQo883JLtjbgvJXyJcthHV0ZJ1b+SfW/WgpJxnahz83rOlraHgCxp3Vmiy
+	 1uTxTROcuw2l/iATh45ZNNjiwlk4L7UHSwoh5LIvziguodVGn/PV3EmUW117WJCW+0
+	 JuBhRAa4TXEgTFLIgjw3iVC7WO1wLSq/dTj0Z6x6GDWASX70Eznfto5OsJ/9HKNe+2
+	 B43ZNMlmuP7D2sfl1RyZ6EQniDppcUiYWPAw7h2L6nGzY6oeOyqjJQpbkVKiZF7Xef
+	 h7YDTJ4tYdTKQ==
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xgMyt-00000008hHf-2xAP;
+	id 1xgMyt-00000008hIE-3rcK;
 	Wed, 23 Dec 2026 09:06:15 -0500
-Message-ID: <20261223140615.511374080@kernel.org>
+Message-ID: <20261223140615.724995034@kernel.org>
 User-Agent: quilt/0.69
-Date: Wed, 23 Dec 2026 09:02:03 -0500
+Date: Wed, 23 Dec 2026 09:02:04 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: "John Warthog9 Hawley" <warthog9@kernel.org>,
  stable@vger.kernel.org,
+ "=?UTF-8?q?Ricardo=20B.=20Marli=C3=A8re=20(SUSE)?=" <ricardo@marliere.net>,
  Steven Rostedt <skippy-the-bot@goodmis.org>
-Subject: [PATCH v2 4/8] [PATCH 4/8] ktest: Close the console when reboot() is given a time of
- zero
+Subject: [PATCH v2 5/8] [PATCH 5/8] ktest: Do not replace the .config of an unconfigured
+ build directory
 References: <20261223140159.377654387@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -67,35 +68,52 @@ Content-Type: text/plain; charset=UTF-8
 
 From: Steven Rostedt [BOT] <skippy-the-bot@goodmis.org>
 
-On the ssh path, reboot() starts the monitor when it is given a time
-(defined($time)), but since commit e8bf9b98d40d ("ktest.pl: Fix missing
-"end_monitor" when machine check fails") it ends it only when $time is
-true. A time of zero, as reboot_to_good() passes when SLEEP_TIME = 0,
-starts the monitor and never ends it: the console is left running, and
-its terminal settings are not restored, after ktest exits.
+get_version() runs "make allnoconfig" when "make kernelrelease" prints
+nothing, which it does whenever the build directory has not been
+configured yet (no include/config/auto.conf), not only when it is empty.
+Options are evaluated at the start of each test, before the build, so a
+${KERNEL_VERSION} in any option gets there with a .config that has not
+been through olddefconfig yet, and allnoconfig replaces it. With
+BUILD_TYPE = oldconfig, that .config was the one to build: the test
+builds an allnoconfig kernel instead, and reports success.
 
-End the monitor whenever a time was given, as the start does.
+A defconfig .config left in OUTPUT_DIR for BUILD_TYPE = oldconfig, with
+TEST_NAME = gv-${KERNEL_VERSION}, came out of the build without
+CONFIG_NET.
+
+Run olddefconfig on the .config that is there, as the build does first
+anyway, and only make an allnoconfig one when there is none. Check for
+it with $outputdir: $output_config is set only after the options are
+evaluated.
 
 Cc: stable@vger.kernel.org
-Fixes: e8bf9b98d40d ("ktest.pl: Fix missing "end_monitor" when machine check fails")
+Fixes: a4e17a8f239a ("ktest.pl: Check kernelrelease return in get_version")
 Assisted-by: Claude:claude-opus-5-5
+Reviewed-by: Ricardo B. Marlière (SUSE) <ricardo@marliere.net>
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- tools/testing/ktest/ktest.pl | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/testing/ktest/ktest.pl | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/tools/testing/ktest/ktest.pl b/tools/testing/ktest/ktest.pl
-index 57c1f92..2e60098 100755
+index 2e60098..619aea2 100755
 --- a/tools/testing/ktest/ktest.pl
 +++ b/tools/testing/ktest/ktest.pl
-@@ -1573,7 +1573,7 @@ sub reboot {
- 	# Still need to wait for the reboot to finish
- 	wait_for_monitor($time, $reboot_success_line);
+@@ -2532,7 +2532,14 @@ sub get_version {
+     doprint "$make kernelrelease ... ";
+     $version = `$make -s kernelrelease | tail -1`;
+     if (!length($version)) {
+-	run_command "$make allnoconfig" or return 0;
++	# The build directory is not configured yet. Configure the .config
++	# that is there (replacing it would build a different kernel than
++	# the one asked for), and only make one if there is none.
++	if (-f "$outputdir/.config") {
++	    run_command "$make olddefconfig" or return 0;
++	} else {
++	    run_command "$make allnoconfig" or return 0;
++	}
+ 	doprint "$make kernelrelease ... ";
+ 	$version = `$make -s kernelrelease | tail -1`;
      }
--    if ($powercycle || $time) {
-+    if ($powercycle || defined($time)) {
- 	end_monitor;
-     }
- }
 -- 
 2.56.0
