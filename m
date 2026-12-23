@@ -1,59 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798064471;
-	b=TSi7pw6jc/mcfvO0iLUtDUQzv221rozonzTQChnOGaQ0yh/qcSh3X34kn7Ra7oAGzidM
-	 nGlitlEjHmIqD/aitPZ094lEh3oyaj7p4m68woQhBWSLTeAvxH9KbwMJ0UkjmuWBPtzKe
-	 +dFCdoS+Bj3qv8WuPAFUhFhiLdJHNMAhF3QIaSO9+C8V3jNUK2r2kseNn35RBQExv3QTk
-	 qnz7i6Ap1ouwj9/DwjtNLfscdbhIHkh+6qSPo9qJJXqOdzkTlFUHJRTKFmizqUi2u3os/
-	 uJU8JvcbLmJ8mE7jSI39NDMKMY5qE77oNzg1KGf0nKt0QRxJA6X/J8NfftokANMAHYg==
+	t=1798066288;
+	b=tFlFsbQINodNGQg+vUd8AGJaLKt9ygYqoBIoClR+Vu370FLv51B83lArJyweOOn3kIeo
+	 BMPO0QUkZxiOPRoPxu0RrORahp4dkJNFTjdK8/dq4irg+RFS9jP/Cfqon2kWjbYCBNjCZ
+	 fGc7Dy1uClwu0uopmRJjJP4f3kFQxCrW02ppn2MBsJHEYCh28YNWyWrnqgPmOiUJkHLdo
+	 FaJlaK3mXrOc0uH7k+nioU0152mqSgNBRxsi6SPJRkWXF/cwuClJeC1hwgCc9ROgVA0Br
+	 eiI5brkqxbnc63FOst9HHrHSuqn++8Au/nTidtaZL2Ov+Szl21KAmDkBPwlECWukxFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798064471;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ee4nQ17IKqVD4gMoStCLPYDUQJjXs2k1VknFxNWZrzQ=;
-	b=MTwLLIYTYO/wGZqC7tMKicyYmUy/PhzywL0K8ixe8NAw4xBWGareQabI/kEMCkq+uTn2
-	 zOYxjYxAbOZLvVS/mpxYiyTlwqUF4j44q6c2VlNwdrelxp6x1LJEPIR/XWa7KzajKtI6z
-	 GUqlWLbvVyMjneU/ULTD/u4hyKbVMQ61tSdMi5WgiqAYYq8GKRr1u7ZsTUt84EudfRNGY
-	 ynf5WCnE4q3UDStlc8R+gi1p20QHTcLKI1HwPJjtP51vcxcR2NnZHfnDQt5oJhRtYl2fH
-	 szp8FmGclSG4MM7yxyI0yCJzBpVJ8AITYLZ/9uBre3FmLkM4+03+CzD+QeHO9OWw7Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798066288;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4TIyBdf08ZhHtO8LsEXtf8Z2mbDb2lPUaO67gXsoln8=;
+	b=fCQk2k2U1Yqhc/HF3rZ4jradpNfyXf0cFcfVV2Vu/rErDHA+DOtCUd5EOIiqR51RS88t
+	 KutHjFCromf4H3/Awx3uLGUt/aeqApdCAkMoN4oceqkRjJHnOZBQGe8gJrzmOXQwfw56T
+	 3rz5KLaGHtzu3WxKLfEIdfHpBQ+MJJdYgykPGE+dasRduCI6np1ocBWasUCy1ABxyZ7G8
+	 oeJCEupi9Epu0Jw471VqDe3MGluaEdlFSdyDChS6SuRkYmxh2MoWsR9KEH3dnZo6YhkV5
+	 5rnGBcnRelSeAh5Y3s19XbxVMEK7iydzgqaPDj5WyHBLfqkMh8hlSUffKVrh3dSVACQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bo0WLgla;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mMmUcoJC;
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCE7606A31A;
-	Wed, 23 Dec 2026 22:21:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3291B606A336
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 22:51:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3291B606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bo0WLgla
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8466E1F000D9;
-	Wed, 23 Dec 2026 22:21:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798064471;
-	bh=Ee4nQ17IKqVD4gMoStCLPYDUQJjXs2k1VknFxNWZrzQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Bo0WLgla3pkodyyUb/GHThIWdhxtejF5aQJpncfPLYxFNzH7ENqLnJO41asKw8kgg
-	 yp4io3nRX6itxUomwjW/1buMUuiDYPlTkHSBqlEgFBGVNygA9mv0AwA/aeXNe8vhWh
-	 bbQCXoWGtcAWG9yZ5BowklnhgTQnYuG1ffl/oqaDH/56gxd+pdhspoJhkqxxUZqyWs
-	 3LCQYsmnlxz2I7sLHCMiMCbnKYt/5FHMGDIh1pyHpkvZTLIWmDPoBXZ+VVjh/WKd/j
-	 5+oLCWJ3x8WFF7FmyezvH8pSlosmUUskw/4LoGJR0l+kT8z/xSR/QS6yy+wdyZ0o54
-	 uUEgnW2CM2oGw==
-Subject: Re: [PATCH net v2] net: slicoss: reject transmit completions that
- name an invalid buffer
-From: netdev-bot+sashiko@kernel.org
-To: guozh23@xiaopeng.com
-Cc: LinoSanfilippo@gmx.de, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Wed, 23 Dec 2026 22:21:10 +0000
-Message-ID: <179806447005.179043.16682569631432878713@kernel.org>
-In-Reply-To: <20261221102054.757760-1-guozh23@xiaopeng.com>
-References: <20261221102054.757760-1-guozh23@xiaopeng.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mMmUcoJC
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-5604f82e240so26678071cf.0
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 14:51:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798066287; x=1798671087; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4TIyBdf08ZhHtO8LsEXtf8Z2mbDb2lPUaO67gXsoln8=;
+        b=mMmUcoJCc74g8uG54e5jVCxrZwHXOD8piYfboN/npcdgn0EXzEeTpra7PdKs5DCY4g
+         5nNnMi5RBlBZ3V0P56rrSQIKSILFNvmbcCI64L9V03800pLqN9gxpGI8F2FxOjRkIsdf
+         AWSbtJ3S82b2VSP4S94Q0aPVV4OIRbTo4ehKX2xQbg9tbWjGyOusUeh+h7U5/wkJi4AH
+         lDBNW5ZEw5PMsG078r1CrtrAopyTZIa3y3jsPbYJeGeiC9/bYriVR9q1ujq+0LBjWTvD
+         /vGQKjV9fXZWw/VIorLWVBkZSYPsI8NwTlLqzvjPaUf2Xn9ifJTngm6MD9VeOvOQCaBC
+         EHWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798066287; x=1798671087;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4TIyBdf08ZhHtO8LsEXtf8Z2mbDb2lPUaO67gXsoln8=;
+        b=SpJOIu5/lC1cqFQPR8SRrVuQ2z5o77FOmkfdgmSvgiurvCijHHJR/U+mX2TOAw8fYG
+         SUXQdbWshQTQJ5k9Wl7BOPqb7Mg4ocVD77/tScaD6oy7IpDFhWwd3Ec3Rsb5xm62bNMF
+         RvxIBIqlrOKUggyuTDgp5fdNHYE4g4iUSkdosM2Y4PIyevkFqDmW/Tnp+veYwEOK1aWL
+         s/mM1+GSNkI2ufAwQu5WqM4+XkjfROPrkd7a7HWuW4VGtlAR3eXV6ILPJQUJEOMYjuZK
+         0TzKABipkxLrmzFuBILOJD4HiQ9CU+pT7LtopSbcA3A8Isws1cF1zBF70nqr2ikpaEA1
+         XzSg==
+X-Forwarded-Encrypted: i=1; AL+hErFhMGgRKzXNtRYMdOT20W5itd6z0V8nsh1mVhng22Qrc0v9biZO/f9hJgjZQwJynmivNEmjEA4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGokMI/J5LVngOpImlylbznPkqJatJu1Fg1L26oNbHFvDPKGxu1
+	T4dlHCnVuae7JBv4a/pTDDxJpSHoOM998uQcQZLyU7M4WgLHyiWzjtzD
+X-Gm-Gg: AZFdTZeWFuL0Dtr/q0v3r0u4vXuiMqnuNs1YlY1kF3uI6xK9196S1V4wBE+A2T6qsL2
+	HvWAy/rT66ojcCnLO5/0v/mEEn+l05dno/8c2X4W/bHdSmdGmw4mySE3pPCLP5S8ZIMIkrMgjH9
+	2JRLu1nH2S7EpEiUR8OFDEsU4uGSbd9pUZ1jxSKXwIA04ugrk+wE9jzsUGGpvUkB2yN16Z6br3n
+	Q4L568lfhlikZXxGaBGJWis9b8SYLsYfvO9MfNeF7DAsGYPjWDxRQmCWkdnwpi81LlPrUP3HUWB
+	rtqIRfiBiN3y07p0wuCDSm1/q1COReDcJzMo7FzPd6xDsNdPOrftqPzRV4eby+lAWdmaxYVW1S5
+	H865c4FYLyie29xrJtFncX2u2Ub5vJG7c+Rf7ghTIG1PjHqJz0IS+b1Ukyw3AEtwIS735wNF1+R
+	GmkOXF/67x8OMp9p9bRQbfMi9qu4ceysUTjrjbvz9mvo+eKDNOG83ImKuZrlL81QnCQkLtrcNH3
+	To1hNTTy8Y/d/2ezJWNYqSODdNb/FCzPVBUIgsqnFcLoe+7+sIVp+QHK3b8IQ5wKBAAhmJ8E69n
+	rVoBekTOdNZ2hwjb6u4AU72aNMjpl3GD7LKKOg7rO4rK9eQRTQeHL78keymQwBVuVyhJYbdgYmy
+	rP6UqF8HI4zfV/IAyxEKLyvZYjg==
+X-Received: by 2002:a05:6214:c4c:b0:921:f099:cc93 with SMTP id 6a1803df08f44-9249fcc182fmr137002476d6.35.1798066287082;
+        Wed, 23 Dec 2026 14:51:27 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246edc5bc8sm119433146d6.6.2026.12.23.14.51.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 14:51:26 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: jack@suse.cz,
+	konishi.ryusuke@gmail.com,
+	brauner@kernel.org,
+	viro@zeniv.linux.org.uk,
+	willy@infradead.org
+Cc: linux-nilfs@vger.kernel.org,
+	linux-ext4@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Nikolai Dokutovich <ndokutovich@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 01/10] ufs: fix 32-bit truncation of directory page offsets
+Date: Thu, 24 Dec 2026 01:51:12 +0300
+Message-ID: <20261223225121.304-2-ndokutovich@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261223225121.304-1-ndokutovich@gmail.com>
+References: <20261223225121.304-1-ndokutovich@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,128 +107,251 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+ufs_last_byte() computes the valid byte count in a directory page as:
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
+    u64 last_byte = inode->i_size;
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+    last_byte -= page_nr << PAGE_SHIFT;
 
-- [Medium] In slic_xmit_complete()
-  (drivers/net/ethernet/alacritech/slicoss.c:362-366), the new…
+On 32-bit kernels the shift is evaluated in 32-bit unsigned long and
+truncates modulo 4 GiB before subtracting from 64-bit last_byte.  Also
+ufs_readdir() computes the directory position as
+ctx->pos = (n << PAGE_SHIFT) + offset, which truncates when the page index
+reaches 2^(32 - PAGE_SHIFT).  These become reachable for directories of
+4 GiB or larger when dir_pages() is fixed; fix them first so bisection
+never exposes the shift overflow.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the RX path in
-  the same driver has a worse version of the device-trust gap.
+Compute the last-byte offset in u64 from one i_size_read() snapshot,
+returning zero for a page at or past EOF; the ext2 fix later in this
+series adds the same check.  Use i_size_read() in ufs_check_folio() as
+well, since exportfs lookup can run without inode_lock while a directory
+is truncated.  Make ufs_readdir() and ufs_empty_dir() skip pages whose
+last_byte is smaller than the minimum entry size, give ufs_find_entry()
+the same last_byte check, and release the kmap with the original mapped
+kaddr.  Use i_size_write() when ufs_rmdir() clears the directory size so
+the lockless exportfs lookup path sees a consistent value.  Reject
+directory sizes that are negative or exceed sb->s_maxbytes in
+ufs_iget().  Use ((loff_t)n << PAGE_SHIFT) + offset for ctx->pos.
 
---
+Bound the UFSD debug name prints (filldir and delete_entry) by the
+validated name length so a record name without a NUL terminator cannot
+read past the folio, and drop the unused record pointer store in the
+ufs_check_folio() Eend diagnostic.
 
-net: slicoss: reject transmit completions that name an invalid buffer
+Fixes: b71034e5e67d ("[PATCH] ufs: directory and page cache: from blocks to pages")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+---
+ fs/ufs/dir.c   | 73 +++++++++++++++++++++++++++++++++++---------------
+ fs/ufs/inode.c |  6 +++++
+ fs/ufs/namei.c |  2 +-
+ 3 files changed, 58 insertions(+), 23 deletions(-)
 
-With this patch, slic_next_compl_idx() returns a new
-SLIC_SKIP_STAT_DESC_IDX value when the handle written by the device
-points outside txq->txbuffs[].
-
-slic_xmit_complete() then warns about these entries and keeps draining
-the status ring. It no longer indexes past the end of the tx buffer ring.
-
-> diff --git a/drivers/net/ethernet/alacritech/slicoss.c b/drivers/net/ethernet/alacritech/slicoss.c
-> index 9456ffd5067e8..425ffe398c504 100644
-> --- a/drivers/net/ethernet/alacritech/slicoss.c
-> +++ b/drivers/net/ethernet/alacritech/slicoss.c
-> @@ -91,6 +91,8 @@ static unsigned int slic_next_compl_idx(struct slic_device *sdev)
->  		return SLIC_INVALID_STAT_DESC_IDX;
->  
->  	idx = (le32_to_cpu(stat->hnd) & 0xffff) - 1;
-> +	if (idx >= SLIC_NUM_TX_DESCS)
-> +		idx = SLIC_SKIP_STAT_DESC_IDX;
->  	/* reset desc */
->  	stat->hnd = 0;
->  	stat->status = 0;
-> @@ -357,6 +359,12 @@ static void slic_xmit_complete(struct slic_device *sdev)
->  		if (idx == SLIC_INVALID_STAT_DESC_IDX)
->  			break;
->  
-> +		if (unlikely(idx == SLIC_SKIP_STAT_DESC_IDX)) {
-> +			if (net_ratelimit())
-> +				netdev_warn(dev, "invalid tx completion idx\n");
-> +			continue;
-> +		}
-
-[Severity: Medium]
-Can this continue leave the loop without a bound? The skip branch does
-not increment frames, and frames is the only thing that limits the loop:
-
-	} while (frames < SLIC_MAX_TX_COMPLETIONS);
-
-The comment at the top of the loop says the limit is there so that new
-completions arriving during processing cannot keep the loop running
-forever:
-
-	/* Limit processing to SLIC_MAX_TX_COMPLETIONS frames to avoid that new
-	 * completions during processing keeps the loop running endlessly.
-	 */
-
-The slic_next_compl_idx() hunk also changes how a zero handle is
-handled. Before, a descriptor with status != 0 and (hnd & 0xffff) == 0
-gave 0xffffffff. That equals SLIC_INVALID_STAT_DESC_IDX, so the loop
-ended. Now it becomes SLIC_SKIP_STAT_DESC_IDX and the loop keeps going.
-
-On wraparound, slic_next_compl_idx() also gives each status array back
-to the device while the loop is still running:
-
-		slic_write(sdev, SLIC_REG_RBAR, lower_32_bits(paddr) |
-						stq->len);
-
-A faulty or malicious device could keep posting descriptors with a
-non-zero status and an invalid handle. Couldn't that keep
-slic_poll()->slic_handle_irq()->slic_xmit_complete() spinning in
-softirq context, with nothing logged except rate-limited warnings?
-
-The existing !buff->skb continue path escapes the limit in the same way,
-and the commit message says this patch copies that pattern.
-
-Would it make sense to count skipped entries toward
-SLIC_MAX_TX_COMPLETIONS, or to add a separate cap on loop iterations?
-
-[ ... ]
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but
-the RX path has a similar problem with trusting the device. In
-slic_handle_receive(), a length written by the device goes straight to
-skb_put():
-
-drivers/net/ethernet/alacritech/slicoss.c:slic_handle_receive() {
-    ...
-		/* skip rx descriptor that is placed before the frame data */
-		skb_reserve(skb, SLIC_RX_BUFF_HDR_SIZE);
-    ...
-			len = le32_to_cpu(desc->length) & SLIC_IRHDDR_FLEN_MSK;
-			skb_put(skb, len);
-    ...
-}
-
-SLIC_IRHDDR_FLEN_MSK is 0x0000ffff, so len can be up to 65535. The skb
-is allocated in slic_refill_rx_queue():
-
-		skb = alloc_skb(maplen + ALIGN_MASK, gfp);
-
-Here maplen is SLIC_RX_BUFF_SIZE (2048) and ALIGN_MASK is 255. Up to 255
-bytes go to the alignment reserve and another SLIC_RX_BUFF_HDR_SIZE (34)
-bytes are reserved after that, which leaves only a few KiB of tailroom.
-
-If the device reports a length larger than the remaining tailroom, won't
-skb_put() hit skb_over_panic() and BUG() in NAPI context?
-
-Should len be checked against skb_tailroom() (or against
-SLIC_RX_BUFF_SIZE - SLIC_RX_BUFF_HDR_SIZE), and the frame dropped if it
-is too long?
-
+diff --git a/fs/ufs/dir.c b/fs/ufs/dir.c
+index e96174b738b4..f23e607a3b2c 100644
+--- a/fs/ufs/dir.c
++++ b/fs/ufs/dir.c
+@@ -116,9 +116,13 @@ static bool ufs_check_folio(struct folio *folio, char *kaddr)
+ 	const unsigned chunk_mask = UFS_SB(sb)->s_uspi->s_dirblksize - 1;
+ 	struct ufs_dir_entry *p;
+ 	char *error;
++	loff_t i_size = i_size_read(dir);
+ 
+-	if (dir->i_size < folio_pos(folio) + limit) {
+-		limit = offset_in_folio(folio, dir->i_size);
++	if (i_size < folio_pos(folio) + limit) {
++		if (i_size <= folio_pos(folio))
++			limit = 0;
++		else
++			limit = offset_in_folio(folio, i_size);
+ 		if (limit & chunk_mask)
+ 			goto Ebadsize;
+ 		if (!limit)
+@@ -175,7 +179,6 @@ static bool ufs_check_folio(struct folio *folio, char *kaddr)
+ 		   rec_len, ufs_get_de_namlen(sb, p));
+ 	goto fail;
+ Eend:
+-	p = (struct ufs_dir_entry *)(kaddr + offs);
+ 	ufs_error(sb, __func__,
+ 		   "entry in directory #%llu spans the page boundary"
+ 		   "offset=%llu",
+@@ -213,9 +216,13 @@ static void *ufs_get_folio(struct inode *dir, unsigned long n,
+ static unsigned
+ ufs_last_byte(struct inode *inode, unsigned long page_nr)
+ {
+-	u64 last_byte = inode->i_size;
++	loff_t size = i_size_read(inode);
++	u64 last_byte;
+ 
+-	last_byte -= page_nr << PAGE_SHIFT;
++	if (size <= 0 ||
++	    page_nr >= ((u64)size + PAGE_SIZE - 1) >> PAGE_SHIFT)
++		return 0;
++	last_byte = (u64)size - ((u64)page_nr << PAGE_SHIFT);
+ 	if (last_byte > PAGE_SIZE)
+ 		last_byte = PAGE_SIZE;
+ 	return last_byte;
+@@ -272,12 +279,18 @@ struct ufs_dir_entry *ufs_find_entry(struct inode *dir, const struct qstr *qstr,
+ 		char *kaddr = ufs_get_folio(dir, n, foliop);
+ 
+ 		if (!IS_ERR(kaddr)) {
++			char *limit;
++			unsigned int last_byte;
++
+ 			de = (struct ufs_dir_entry *)kaddr;
+-			kaddr += ufs_last_byte(dir, n) - reclen;
+-			while ((char *) de <= kaddr) {
+-				if (ufs_match(sb, namelen, name, de))
+-					goto found;
+-				de = ufs_next_entry(sb, de);
++			last_byte = ufs_last_byte(dir, n);
++			if (last_byte >= reclen) {
++				limit = kaddr + last_byte - reclen;
++				while ((char *)de <= limit) {
++					if (ufs_match(sb, namelen, name, de))
++						goto found;
++					de = ufs_next_entry(sb, de);
++				}
+ 			}
+ 			folio_release_kmap(*foliop, kaddr);
+ 		}
+@@ -414,6 +427,7 @@ ufs_readdir(struct file *file, struct dir_context *ctx)
+ 	loff_t pos = ctx->pos;
+ 	struct inode *inode = file_inode(file);
+ 	struct super_block *sb = inode->i_sb;
++	loff_t i_size = i_size_read(inode);
+ 	unsigned int offset = pos & ~PAGE_MASK;
+ 	unsigned long n = pos >> PAGE_SHIFT;
+ 	unsigned long npages = dir_pages(inode);
+@@ -423,7 +437,7 @@ ufs_readdir(struct file *file, struct dir_context *ctx)
+ 
+ 	UFSD("BEGIN\n");
+ 
+-	if (pos > inode->i_size - UFS_DIR_REC_LEN(1))
++	if (pos > i_size - UFS_DIR_REC_LEN(1))
+ 		return 0;
+ 
+ 	for ( ; n < npages; n++, offset = 0) {
+@@ -431,6 +445,7 @@ ufs_readdir(struct file *file, struct dir_context *ctx)
+ 		struct folio *folio;
+ 		char *kaddr = ufs_get_folio(inode, n, &folio);
+ 		char *limit;
++		unsigned int last_byte;
+ 
+ 		if (IS_ERR(kaddr)) {
+ 			ufs_error(sb, __func__,
+@@ -442,19 +457,25 @@ ufs_readdir(struct file *file, struct dir_context *ctx)
+ 		if (unlikely(need_revalidate)) {
+ 			if (offset) {
+ 				offset = ufs_validate_entry(sb, kaddr, offset, chunk_mask);
+-				ctx->pos = (n<<PAGE_SHIFT) + offset;
++				ctx->pos = ((loff_t)n << PAGE_SHIFT) + offset;
+ 			}
+ 			*(u64 *)file->private_data = inode_query_iversion(inode);
+ 			need_revalidate = false;
+ 		}
+ 		de = (struct ufs_dir_entry *)(kaddr+offset);
+-		limit = kaddr + ufs_last_byte(inode, n) - UFS_DIR_REC_LEN(1);
++		last_byte = ufs_last_byte(inode, n);
++		if (last_byte < UFS_DIR_REC_LEN(1)) {
++			folio_release_kmap(folio, kaddr);
++			continue;
++		}
++		limit = kaddr + last_byte - UFS_DIR_REC_LEN(1);
+ 		for ( ;(char*)de <= limit; de = ufs_next_entry(sb, de)) {
+ 			if (de->d_ino) {
+ 				unsigned char d_type = DT_UNKNOWN;
+ 
+-				UFSD("filldir(%s,%u)\n", de->d_name,
+-				      fs32_to_cpu(sb, de->d_ino));
++				UFSD("filldir(%.*s,%u)\n",
++				     (int)ufs_get_de_namlen(sb, de), de->d_name,
++				     fs32_to_cpu(sb, de->d_ino));
+ 				UFSD("namlen %u\n", ufs_get_de_namlen(sb, de));
+ 
+ 				if ((flags & UFS_DE_MASK) == UFS_DE_44BSD)
+@@ -464,7 +485,7 @@ ufs_readdir(struct file *file, struct dir_context *ctx)
+ 					       ufs_get_de_namlen(sb, de),
+ 					       fs32_to_cpu(sb, de->d_ino),
+ 					       d_type)) {
+-					folio_release_kmap(folio, de);
++					folio_release_kmap(folio, kaddr);
+ 					return 0;
+ 				}
+ 			}
+@@ -498,10 +519,11 @@ int ufs_delete_entry(struct inode *inode, struct ufs_dir_entry *dir,
+ 	from &= ~(UFS_SB(sb)->s_uspi->s_dirblksize - 1);
+ 	de = (struct ufs_dir_entry *) (kaddr + from);
+ 
+-	UFSD("ino %u, reclen %u, namlen %u, name %s\n",
+-	      fs32_to_cpu(sb, de->d_ino),
+-	      fs16_to_cpu(sb, de->d_reclen),
+-	      ufs_get_de_namlen(sb, de), de->d_name);
++	UFSD("ino %u, reclen %u, namlen %u, name %.*s\n",
++	     fs32_to_cpu(sb, de->d_ino),
++	     fs16_to_cpu(sb, de->d_reclen),
++	     ufs_get_de_namlen(sb, de), (int)ufs_get_de_namlen(sb, de),
++	     de->d_name);
+ 
+ 	while ((char*)de < (char*)dir) {
+ 		if (de->d_reclen == 0) {
+@@ -587,15 +609,22 @@ int ufs_empty_dir(struct inode * inode)
+ 
+ 	for (i = 0; i < npages; i++) {
+ 		struct ufs_dir_entry *de;
++		char *limit;
++		unsigned int last_byte;
+ 
+ 		kaddr = ufs_get_folio(inode, i, &folio);
+ 		if (IS_ERR(kaddr))
+ 			return 0;
+ 
+ 		de = (struct ufs_dir_entry *)kaddr;
+-		kaddr += ufs_last_byte(inode, i) - UFS_DIR_REC_LEN(1);
++		last_byte = ufs_last_byte(inode, i);
++		if (last_byte < UFS_DIR_REC_LEN(1)) {
++			folio_release_kmap(folio, kaddr);
++			continue;
++		}
++		limit = kaddr + last_byte - UFS_DIR_REC_LEN(1);
+ 
+-		while ((char *)de <= kaddr) {
++		while ((char *)de <= limit) {
+ 			if (de->d_reclen == 0) {
+ 				ufs_error(inode->i_sb, __func__,
+ 					"zero-length directory entry: "
+diff --git a/fs/ufs/inode.c b/fs/ufs/inode.c
+index fec701330d67..e653f0485135 100644
+--- a/fs/ufs/inode.c
++++ b/fs/ufs/inode.c
+@@ -681,6 +681,12 @@ struct inode *ufs_iget(struct super_block *sb, unsigned long ino)
+ 	if (err)
+ 		goto bad_inode;
+ 
++	if (S_ISDIR(inode->i_mode) &&
++	    (inode->i_size < 0 || inode->i_size > sb->s_maxbytes)) {
++		err = -EIO;
++		goto bad_inode;
++	}
++
+ 	inode_inc_iversion(inode);
+ 	ufsi->i_lastfrag =
+ 		(inode->i_size + uspi->s_fsize - 1) >> uspi->s_fshift;
+diff --git a/fs/ufs/namei.c b/fs/ufs/namei.c
+index d45347a25741..3d71e4273f93 100644
+--- a/fs/ufs/namei.c
++++ b/fs/ufs/namei.c
+@@ -232,7 +232,7 @@ static int ufs_rmdir (struct inode * dir, struct dentry *dentry)
+ 	if (ufs_empty_dir (inode)) {
+ 		err = ufs_unlink(dir, dentry);
+ 		if (!err) {
+-			inode->i_size = 0;
++			i_size_write(inode, 0);
+ 			inode_dec_link_count(inode);
+ 			inode_dec_link_count(dir);
+ 		}
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221102054.757760-1-guozh23%40xiaopeng.com
+2.43.0
+
