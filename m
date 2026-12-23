@@ -1,103 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798039051;
-	b=ZWAfUquH0qCJILp4hncgTmJmfZPtheY3wl5jxJ1BXSKRinn1AtEMkfEde/7ot95lzskg
-	 +z18Rp7m6l4md51dckvaaAqRPLX6J/DQZXbJPDefcXcUl/LoaTGpcovxC5GDfPLdmeisR
-	 Wd8d4N1VdDFBfKjJwe+PyHOn1yAskaI37hhzGmzluyFResp/R+CUeljJ5r7TUrVGI+Fq8
-	 IytsMr56avdaPFn9UxJK9qOUqZrQv8KN3nXCgupHqvKvadxdy/CKP32ZKuvWd02DsSD3I
-	 6hW8XRQm9Tu3/I9eJ6Hx/F8qzYC//NNZ9ngSc5//bYzgAk0CzCetSwnfMyw4si9PbsA==
+	t=1798039087;
+	b=wNRuaP/8qgYkCV4byzjwNS7tD3qCb5jNgPeVJ+Grta5RaKit+krwEklh4eeWeLssCVGb
+	 gzd2AXQOexB7PIdyVRQQy+k0qmnCbVGybbFuJ7PszVTry9GAHjv6DQwUf9OWCr1vT0p4+
+	 zSLvFuhz5bWz9SJYrnbSJQq33xZZ/0q68bZeEp/7Plv+UfFKwOZQhmP1vraxWxVvbfiOw
+	 KcTCJY3SD82N/SankmYyqiG1YBROrTNX/F2TSmbeH22HZioLKls/e5smvHlVl7MNFj1Nh
+	 YShirFnHDMCAvLaZPEHY4Z+hQGfYHVK0gNNffUoNYJRbfPYdZz4xlJy6abruuEfpdEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798039051;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=YfdgQXGIOEL3Gly+FoJxcZKPTgMTLW6f/l8X4e+oEOE=;
-	b=Sbm1jguGUO7y0vXEMIoGwXwy9zxN96lEWdOkSAL/5gUFyAoapjhKa4KRAdrZhaIm51Ac
-	 ULFO9iN5RBe3V2nt5t+IR4BbvwjjLZ5d4dJ9ZXNCi1xRROSzLg99a09LxDcbqDwFz6tPn
-	 63EjIUEfJWFABpSdwLNJwdeRR1KssOtW3vDmlKXewHDc9yqy1hYg2iTk6xemU4M3or0F1
-	 Q2DZ5Xyz1vN2G7zhDLzr4mPAR+Ivtusgft9Lluf0j3DSQj8HhYmBGOvREOSU0OXEJ8A4L
-	 7UI9TDkTa+hPwdUHxJ8483N7h+gVGIerRKSGI/OwO/0L847LVkSV9RYSJ/8fLHcgtdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798039087;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=eolwls5oWYs8aqDM+61xuqfPhIW+Y79iqI/59AGp7HI=;
+	b=iR7GQk/691MwnGSODY5gSIy15Iw6YCriopJbRAFIhx92lk8cNVqvZqygM5y3TA5e2fRn
+	 9Y5SPUBdPc+2dPsGZX9Zak9hxIiSkONfuk4ultSlVxUphyk4RClDC8H3jDt9jzkVuzo7k
+	 H7bSxmdtN/Tno2epwDyPS7FizbX5f1y3PIIJgw67XQfDMHSFj2cXMkldsBJ0YGeJxsrDd
+	 XPUsTxiTamzNASPAlmlsu+mCRPao7/y/13N4eKp4YpJwODoVbTNpi9LdG9tKjYzexZm12
+	 gW5Nbr2gkD9/aBOFK9YcmbBjqyLXwThcCQ8h2uUYHfznAAHbFuGGc/+qubps2D0CJ2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=n2RXlMpl;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CyIWq7ec;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C10606A333
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 15:17:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15C10606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D28606A33A;
+	Wed, 23 Dec 2026 15:18:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3D28606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=n2RXlMpl
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so18600095e9.1
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 07:17:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1798039049; x=1798643849; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=YfdgQXGIOEL3Gly+FoJxcZKPTgMTLW6f/l8X4e+oEOE=;
-        b=n2RXlMplIbeg/D+BJnBVAA92eAfthcq0M5b6jc1ap/wR/ia6do21lhW2VzTFeSBwCb
-         9MeblKzHO5iIAIVHKesI2GYTLXKyT/8dB/Rzot1X9Pa/MM2cEzcdFgL4Vao6Z6+5JRJd
-         7lwd8bBCvfVzY1etDPh4tOFPmiH8TPvNIVrgl0jN9b494G9OeKlYyZ/0lVSBrSuMdWfS
-         eq575OtOmPWmW5fSBnsHp6WHP4eBHd2qZL20sS+ke/Y1UlevLYZtRpeIDM4tgPa1tP6b
-         /cmKxv0lcQuBDWXR4aAgXhMy9xmN2ZrVRQtnwFpGDf4SAabdD03zfF6Uguw7s4nWDFSE
-         FVdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798039049; x=1798643849;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YfdgQXGIOEL3Gly+FoJxcZKPTgMTLW6f/l8X4e+oEOE=;
-        b=XFScpdyIm3Df0viJFNjhjfKfz3JLA4e6ZeJqtzbqywm+hAa3sdVtVrMhAap13P4oYS
-         OwQzZ2sIgVQZahudQQXnd9naS2q+ObBgFOTl+hxnBESJSLg0w0bCTiRZ/9VurHKq2/4k
-         leLh3kzO07jYv+9dSHTCMdkRj6Ec8owANNWL9A/CgV/oBTv7fBJwmu30wc+OCaafsWAx
-         v4eE/dRWnJ8WVrcB9zyrqU7jTI6L4Y8Hi0VJyiXiPBsyKl5VWh7H8tIF+yINvrXnHKmB
-         hPTGZ0VZrfu63/meatxilp09OSX/Wxb9H5dyB2bmHCL3GALDj72pKRFahQxh4sE9RLi/
-         ZrTQ==
-X-Forwarded-Encrypted: i=1; AL+hErFxiXl5AFkgasooyAIHEdkaNa9JP7guCIzoeVCq3NwwWEOj366y9LsPnUvWCUgZN48BwbhnWFA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4xJFF6/Q+W9O+6aTfV8Jp7iN+6jH8frAuky5kqpUl0x3XF7lh
-	0YCsZniufR4ubiLgBXc216fK6tSMpac+8C0caMOcxuInLH/xyD1kLhOgnlzp65UfqZyA
-X-Gm-Gg: AZFdTZda+mNYTwF/tQfSVJjqMZmv/9xMM0touOSIskykEikTF7hdCe3hN2iD++nFg9L
-	sb7tlB0dWqf5izVJVZnla+qcnbKZ2v4aoAQAIDjRe9MS+EgAUlEKIe2L0jaHPdMNuVN3vdD26+s
-	DwTTvkGag5fGeAdmTH/RJjNKepTfXGJGLm4LubquQXzZ+5TfL6iN01+GAKJwzNt5APNrMt/5kdU
-	rj1HEbmbxD2SrVscoe25gfDJdhxYNSgoY4/2ksGdyMpdW802qhRjoKKdgAiEjqukpM5GGbTzFLU
-	djx+cnnefjz2nCUaKP+N6t3CVCJguavEJlerXpz+9s5dFcQ4m2b4yFP0EywnOO1+WucYtBmmtD9
-	luvaHN7k6b33qx1iJWDubsvtNd/rXkjm+XJX7Y8ceYad7KPAMrcc+MksfnUD60ERumAIS8JBWzq
-	wzyjuV2rTKe0JkDkoVpsNmVXhtsOiKAMRlnGdg8750V3+5Z3vrQ+PiTqddDsDveQFxpmHIEkI/z
-	UjhJJe2jXl3JYMSOgc/9HPu1IiMyAcfKbnw60pT1cGMYisQ5Sz3pomwIxmfNK/J9HHYNXvmFtWA
-	/vY4x0wEqMCiDkbRXo9ivsezWdlxHL1iBKSjD1K/RUHF4UErxjBSNDRatL7NLqCEyYe2xZN7Lka
-	fvlpD5iHVTjDsUGZZ5RGZeJsrATknCiujsxRWzn2gIAx38sUkd+YWQw5oqb62bp3XUM1D+x5Qkh
-	+MtS/wCf6p4RpSPnNmBbA3NRk=
-X-Received: by 2002:a05:600c:a0a:b0:4bd:a2c5:1baa with SMTP id 5b1f17b1804b1-4bdcf8abc58mr111107715e9.14.1798039049274;
-        Wed, 23 Dec 2026 07:17:29 -0800 (PST)
-Received: from ?IPv6:2003:cf:5713:9e00:93eb:9a9e:51c8:7407? (p200300cf57139e0093eb9a9e51c87407.dip0.t-ipconnect.de. [2003:cf:5713:9e00:93eb:9a9e:51c8:7407])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad3e6esm293814865e9.2.2026.12.23.07.17.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 07:17:28 -0800 (PST)
-Message-ID: <cec8279c7ee66173494dbac3829a4ec7c0fe9d1f.camel@amutable.com>
-Subject: Re: [PATCH] nsproxy: restrict setns() via pidfd to the caller's pid
- namespace
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: soovwv <soovwv@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>, Pavel Tikhomirov	
- <ptikhomirov@virtuozzo.com>, Alexander Mikhalitsyn
- <alexander@mihalicyn.com>, 	linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, 	stable@vger.kernel.org
-Date: Wed, 23 Dec 2026 16:17:27 +0100
-In-Reply-To: <CAHt6fQNAdLg1vewGw5oZ3n1EpS6ZYKN_L5=bFnZ_-J=hdDKxZQ@mail.gmail.com>
-References: <20261222145312.54636-1-soovwv@gmail.com>
-	 <f86abe388df8b1c260e6c9b21f120416bd1735e0.camel@amutable.com>
-	 <CAHt6fQNAdLg1vewGw5oZ3n1EpS6ZYKN_L5=bFnZ_-J=hdDKxZQ@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CyIWq7ec
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 485EC1A1BBC;
+	Wed, 23 Dec 2026 15:18:05 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 141A36088F;
+	Wed, 23 Dec 2026 15:18:05 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EEF73103C1210;
+	Wed, 23 Dec 2026 16:18:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798039084; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=eolwls5oWYs8aqDM+61xuqfPhIW+Y79iqI/59AGp7HI=;
+	b=CyIWq7ec8PRhbajm0Qq+Qvft7cthfr4BaIwd1thO5bULJuEzGaF/y38EWAPvqKZB8OVaqB
+	53PYHwR6NzyzDN4NEWCaIPjEiLkWbbCnLQfo8zpj2hhvhbgscxOxwn0DqLxK69zjdqRaYF
+	3cFan8Cf0/Hk/CZJtWp0ldPWvAymS/Pc7lFCe4wngEFQ4hDpr+DH/xfuzjJjry8ajA/RJh
+	+d8xjjEtIoNKu+jYiv2CLpHEStoob0+437XgqDw7LPuneEZ0fQ4pF2iA11icoNG/NELw8S
+	Fe44Jcci1WBVpZFnD5fWBxPmSlos0i8b6LWW2O3Az6DvgbwP32X0KAnMiB4ySg==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Ziheng Wei <zihengw03@163.com>
+Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
+ <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
+  stable@vger.kernel.org,  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] mtd: rawnand: toshiba: handle NV-DDR in BENAND ECC
+ status read
+In-Reply-To: <20261223070729.105593-1-zihengw03@163.com> (Ziheng Wei's message
+	of "Wed, 23 Dec 2026 15:07:29 +0800")
+References: <20261223070729.105593-1-zihengw03@163.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 23 Dec 2026 16:17:59 +0100
+Message-ID: <87ld5g58m0.fsf@bootlin.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,59 +73,42 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Wed, 2026-12-23 at 23:40 +0900, soovwv wrote:
-> Hi Alex,
->=20
-> Thank you for looking at the patch and for explaining the problem
-> with
-> it. You are right about the capabilities: the owner of a user
-> namespace
-> has them there, and that is how it is meant to work.
->=20
-> > Imagine somebody privileged but sitting in non-initial pid
-> > namespace and
-> > holding nsfd fd. With your change it is now blocked.
->=20
-> I see your concern, and I should have mentioned it in the changelog.
-> As
-> far as I can tell, an nsfs fd would still work, because it does not
-> go
-> through validate_nsset(). But a privileged caller holding a pidfd for
-> a
-> target that is not visible in its pid namespace would be blocked, as
-> you
-> say. I do not know of a program that relies on that, but I have not
-> surveyed userspace.
->=20
-> May I ask one thing, to understand the design better? ee8323fdc827
-> and
-> 0a5864ad213c return -EREMOTE to such a caller for the namespace
-> ioctls
-> and pidfd_getfd(). The pidfd_getfd() submission left setns() alone
-> because it requires CAP_SYS_ADMIN over the namespaces being joined.
-> Are
-> the existing checks considered enough for setns(), or should the same
-> rule apply there in some form? I would be glad to hear any views on
-> this.
+Hi,
 
-yeah, and I've even replied on the pidfd_getfd() one here:
-https://lore.kernel.org/all/3e4103cbcf7b76535e2f957762174515ef00f08d.camel@=
-amutable.com/
+> -		const struct nand_sdr_timings *sdr =3D
+> -			nand_get_sdr_timings(nand_get_interface_config(chip));
+> +		const struct nand_interface_config *conf =3D
+> +			nand_get_interface_config(chip);
+> +		bool nvddr =3D nand_interface_is_nvddr(conf);
+>  		struct nand_op_instr instrs[] =3D {
+>  			NAND_OP_CMD(TOSHIBA_NAND_CMD_ECC_STATUS_READ,
+> -				    PSEC_TO_NSEC(sdr->tADL_min)),
+> -			NAND_OP_8BIT_DATA_IN(chip->ecc.steps, ecc_status, 0),
+> +				    NAND_COMMON_TIMING_NS(conf, tADL_min)),
+> +			NAND_OP_8BIT_DATA_IN(0, status_buf, 0),
+>  		};
+>  		struct nand_operation op =3D NAND_OPERATION(chip->cur_cs, instrs);
+> +		int i, ret;
+> +
+> +		if (!status_buf || chip->ecc.steps <=3D 0 ||
+> +		    chip->ecc.steps > TOSHIBA_NAND_MAX_ECC_STEPS)
+> +			return -EOPNOTSUPP;
 
-And my philosophy remains the same - pid namespace is not a security
-boundary and adding checks like this just limits ways how people can
-make use of pidfds. For us it's cheaper just to forbid everything, but
-we need to remember about userspace consumers of all this APIs. ;-)
+None of these conditions can happen at this stage. They are
+redundant. If it's not too early you can check them in the init, once,
+but even there I don't believe it is relevant.
 
-If you have a *real* security argument why we should forbid this -
-please give it. But I feel like you just trying to follow an existing
-precedent and I'm not even sure if that pidfd_getfd() check won't be
-lifted back at some point (if a good use case appears).
+> +		/* ECC status bytes are received twice in NV-DDR mode */
+> +		instrs[1].ctx.data.len =3D nvddr ? chip->ecc.steps * 2 :
+> +						 chip->ecc.steps;
+> +
+> +		ret =3D nand_exec_op(chip, &op);
+> +		if (ret)
+> +			return ret;
 
-Kind regards,
-Alex
-
->=20
-> Best regards,
-> GeunSoo Son
+Thanks,
+Miqu=C3=A8l
