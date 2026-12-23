@@ -1,60 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.218.115.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798040915;
-	b=b2upj7X2xYkp9KObAFnJObVgkKFf7b/y2AmjSDSuY57brGm+0QKk5sn7Z+yUzh477Teo
-	 1mvnjQ2sH5Okxfo6QqSiL1Bq5dLOmMldwtYCfCuGoG0yWVu8zYXAeqG51lEawgXBvcI4j
-	 Qe3YhvnkMsokOpRVokO1ggpn/6B9wBkbrT1qzogK5SJreMbSoMRPN5Ut0298aGCeJNMpo
-	 c7Rd6zUxRmv1Q1Z2m0i/xoT9JRRJWJV2nvHU6i4N0kxp1rILiiq03HoygJhHL59NFymFV
-	 q2/so3BMOfak+fCh85M6lGAUpm6uDkl3fRSOOzlbjR01mFrRT4LcWmDGf3GQ8Kmeazg==
+	t=1798041062;
+	b=Cvi+Z8gYKhEKaXqMvx+sQ1O871vPY516QGtYOrBVb+G4YmTgHKemcFcFX2MQxNDBr4z7
+	 Vt7wLAelQXh7pzgxMNNXfaivCZdjx8Yw1fieqAJAhGBiIhT+EP9lHK9sSXHblhEPVp9dL
+	 LVvoVDrVc+1iPc0osI3o6Fp+eEerLJhobU7VxzJvQ5akeD6v3hJpQDhapXEiR0XFLj+4q
+	 uPeSMaa4MgB8WCp4JvOiiyeDzpUqo6yG3CEa/tcc6qmk6Cvp3sAWKXIYerhyM72rTif31
+	 nkkQTWoMFp3+uaE36fivnRbbL948xHkaqbGP+xK7+HxMnsyiEdCFOIqp2QTvmg4WUrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798040915;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=5hslJ9Ydu4N/ohoyk0TkafneoNe2RaRvFkcVX9qMjG0=;
-	b=UtQH2GuHXAAg2oebgzZ6QLJwD4tNBlgf9UM0qLA5IUkkPHc0tBaWWpPAzVjdAELNE8um
-	 VGYPkBPak6qya0WF+xIURux/x82iDpZHYfV0+foBh2dZcRiCD7YirowPOycIY+X9+ivkf
-	 6i8BT4QlqofJgKTxM5Lc4BGZ34/9ZivLiKDm2FGWLgqI43QGpHR55IVEzvC+WG5v4o7b3
-	 oETsv4OC8bKbnAjN45tef+dSvfAgrBmwciGEiv07JcIkbxC95wnmuqJGj7rstrkjkoLcE
-	 xK3p42v16tZeZgfUIa+Ozxd9Gm/W2n2km+cokzpZl2QOES++PbfidD17YkuGFbOqFPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798041062;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=FgQC5lS7zwy8RiN0E5IsM1kDxB7WYCRbnMOyRsJFl7s=;
+	b=oSySarULnK20b3qOhk/oxXqG6RuYh2Ctz1D3F8CpX73y6s+k0/xXxhDAH0V/iuVQg3hv
+	 cx1Xbi/2M0wPw6yvG/GFElbRBgAQ32U78a9IaaL8n8nRMIMBh+C+MRfm8j8WJ8u01LZf6
+	 qZZ47o5O7SLP4ALRMADK8AZoOjMWlXFeFOy8kDzzc1NtSlw32apjP/AoMu8uCxFPGawE6
+	 SHMcJdwwdJcXZqYIM1S/iBpeswVgw1XRVEIVKSi3m7dMAsmMITOdAJek4klCtByO488f1
+	 GtKSJ12hm1gRPd7iu5F6LY7BiXo9ZQ/Q4f4wd5ZCes24wY945Ai/s2mJyMpS7FEaR0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjMZVinn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=JuO8e5xs;
+	arc=none smtp.remote-ip=34.218.115.239
+Received: from pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com [34.218.115.239])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 402A8606A31A;
-	Wed, 23 Dec 2026 15:48:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EBA4606A31A
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 15:51:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EBA4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjMZVinn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECE381F000D9;
-	Wed, 23 Dec 2026 15:48:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798040914;
-	bh=5hslJ9Ydu4N/ohoyk0TkafneoNe2RaRvFkcVX9qMjG0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DjMZVinnAfPF62Vvn+DHGKtz/faLbr0ga1Dulm9PTE/evbFLhQQahis2CkcrPzZSU
-	 dq4ft9NYfYuXsbwJG/OZDeTg7r/xIuf+olIdnkJPY1C0CbA4jV0Kn0HBpq94jEd2ZB
-	 KrEKh82/S6iNPnS0SHrLE5A55YZkRCK0y8IoGJPFCcywv4xYEjdNeNKKMAtdpdPUHd
-	 xQt5xh1j/Ij2H94Z0ug4zAhrhISuH9rnhIJ3mhlsMancpnHbLO1fZyCECLvm+dNGmd
-	 yvHb2sbHnQ/j/QBmIe/xYkmFWbogtlv1OCxUiZzskyWI1i0xUy+UujsEsEIe4Qz9EJ
-	 YJpSy0tjG+Kow==
-Subject: Re: [PATCH net v2] e1000e: close interface if reopen fails after
- offline self-test
-From: netdev-bot+sashiko@kernel.org
-To: zihengw03@163.com
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, intel-wired-lan@lists.osuosl.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Wed, 23 Dec 2026 15:48:33 +0000
-Message-ID: <179804091342.179043.97271594620538072@kernel.org>
-In-Reply-To: <20261220084649.83189-1-zihengw03@163.com>
-References: <20261220084649.83189-1-zihengw03@163.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=JuO8e5xs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1798041061; x=1829577061;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=FgQC5lS7zwy8RiN0E5IsM1kDxB7WYCRbnMOyRsJFl7s=;
+  b=JuO8e5xsSAgcLoJDJDEJnTbY6fx/exZqIOsWLN+f4RXWlWJy8uPHUI1H
+   e/CzG+h2rNuE5xaBVNWwfVxwfx3k5BIlGuWwVx4Ve0s50f5R6pJgJciPH
+   vvOr9mYosOKBlvYy29cXYnfYCnFSEy1DDGzHyK9e6mRrgGmVyYUoNkoAk
+   qbgFch/RXWyqQ7Bt9IPgSzJhwJgsaoulLV1OtwxDo1AQU6mrAL3Jy/fx1
+   nDMtVrW33MdPeC7YhyQw0vZRirfU3lAFqacVcLw7TjyBvBZaHgpy9l9VC
+   szakcbHJ9qhMH68ej03pH8s2X3BkP4HxlB9sql4VazN4khXgOJTBcU4jn
+   Q==;
+X-CSE-ConnectionGUID: Sq6+Xiy8TF2jsIzRSuFYXw==
+X-CSE-MsgGUID: rIhINqQ/QZCxrPALWf70CQ==
+X-IronPort-AV: E=Sophos;i="6.29,122,1794873600"; 
+   d="scan'208";a="37615062"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 15:51:01 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:30120]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.20:2525] with esmtp (Farcaster)
+ id 7713b01d-f280-4b38-b6b7-c3aa63183037; Wed, 23 Dec 2026 15:51:00 +0000 (UTC)
+X-Farcaster-Flow-ID: 7713b01d-f280-4b38-b6b7-c3aa63183037
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 23 Dec 2026 15:51:00 +0000
+Received: from dev-dsk-mkbund-2b-9ea2efba.us-west-2.amazon.com (10.2.100.138)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Wed, 23 Dec 2026 15:51:00 +0000
+From: Mark Bundschuh <mkbund@amazon.com>
+To: <stable@vger.kernel.org>
+CC: Usama Arif <usama.arif@linux.dev>, Steffen Klassert
+	<steffen.klassert@secunet.com>, Mark Bundschuh <mkbund@amazon.com>
+Subject: [PATCH 6.6.y] xfrm: move policy_bydst RCU sync from per-netns .exit to .pre_exit
+Date: Wed, 23 Dec 2026 15:50:55 +0000
+Message-ID: <20261223155040.55227-1-mkbund@amazon.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,231 +82,102 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+From: Usama Arif <usama.arif@linux.dev>
 
-Critical: 0 · High: 0 (2) · Medium: 1 · Low: 1
+[ Upstream commit 3e52417318473782012b236d0325bf7d2266a597 ]
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The struct pernet_operations docstring in include/net/net_namespace.h
+explicitly warns against blocking RCU primitives in .exit handlers:
 
-- [Medium] When e1000e_open() fails after an offline self-test, the new
-  recovery path leaves the PHY powered and the link possibly up, even…
-- [Low] The patch has `Cc: stable@vger.kernel.org` and `Fixes:
-  d5ea45da1f04`, a 2016 commit, so every maintained stable tree is a…
+    Exit methods using blocking RCU primitives, such as
+    synchronize_rcu(), should be implemented via exit_batch.
+    [...]
+    Please, avoid synchronize_rcu() at all, where it's possible.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but three sibling
-  Intel drivers share the hang this patch fixes in e1000e: e1000…
-- [High] This problem wasn't introduced by this patch, but the
-  e1000e_open() err_req_irq unwind frees RX DMA memory while the receive…
+    Note that a combination of pre_exit() and exit() can
+    be used, since a synchronize_rcu() is guaranteed between
+    the calls.
 
---
+xfrm_policy_fini() violates this: it calls synchronize_rcu() before
+freeing the policy_bydst hash tables (so no RCU reader is mid-
+traversal at free time), but runs from xfrm_net_ops.exit -- once per
+namespace -- so a cleanup_net() of N namespaces pays N full RCU
+grace periods serially.
 
-e1000e: close interface if reopen fails after offline self-test
+Use the documented pre_exit/exit split. Move the policy flush (and
+the workqueue drains it depends on) into a new .pre_exit handler;
+xfrm_policy_fini() then runs in .exit and frees the hash tables
+after the synchronize_rcu_expedited() that cleanup_net() guarantees
+between the two phases. Providing O(1) RCU grace periods per batch
+instead of O(N).
 
-This patch checks the return value of e1000e_open() in the offline
-self-test path of e1000_diag_test(). On failure it calls netif_close().
-It also adds an __E1000_OPEN state bit so that e1000e_close() does nothing
-when the adapter was never reopened, and it clears ring buffer_info
-pointers when ring setup fails.
+Observed on Linux 6.18 with a workload doing unshare(CLONE_NEWNET)
+at ~13/sec sustained: cleanup_net() and the netns_wq rescuer kthread
+both stuck in xfrm_policy_fini()'s synchronize_rcu(), >300k struct
+net accumulated in the cleanup queue, Percpu in /proc/meminfo climbed
+to 130+ GB on 256-CPU hosts, and memcg OOMs followed. setup_net and
+__put_net counts were balanced, ruling out a refcount leak.
 
-> diff --git a/drivers/net/ethernet/intel/e1000e/ethtool.c b/drivers/net/ethernet/intel/e1000e/ethtool.c
-> index 6f45a37b17d4c..28634b036ec90 100644
-> --- a/drivers/net/ethernet/intel/e1000e/ethtool.c
-> +++ b/drivers/net/ethernet/intel/e1000e/ethtool.c
-> @@ -1854,8 +1854,18 @@ static void e1000_diag_test(struct net_device *netdev,
->  		e1000e_reset(adapter);
->  
->  		clear_bit(__E1000_TESTING, &adapter->state);
-> -		if (if_running)
-> -			e1000e_open(netdev);
+Fixes: 069daad4f2ae ("xfrm: Wait for RCU readers during policy netns exit")
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+[ 6.6 08f3e29665c3 ("xfrm: prevent policy_hthresh.work from racing with
+  netns teardown") on this branch uses a work_disabled flag and
+  cancel_work_sync() for disable_work_sync(), and that block moves into
+  xfrm_net_pre_exit() unchanged. ]
+Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
+---
+ net/xfrm/xfrm_policy.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-[Severity: High]
-This isn't a bug introduced by this patch, but do e1000, igb and igc have
-the same hang that this patch fixes for e1000e?
+diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
+index 0b28fd9a2059..0c01f7dd898d 100644
+--- a/net/xfrm/xfrm_policy.c
++++ b/net/xfrm/xfrm_policy.c
+@@ -4159,12 +4159,8 @@ static int __net_init xfrm_policy_init(struct net *net)
+ 	return -ENOMEM;
+ }
+ 
+-static void xfrm_policy_fini(struct net *net)
++static void __net_exit xfrm_net_pre_exit(struct net *net)
+ {
+-	struct xfrm_pol_inexact_bin *b, *t;
+-	unsigned int sz;
+-	int dir;
+-
+ 	/* Prevent new policy hash rebuilds before draining the work item.
+ 	 *
+ 	 * The upstream fix uses disable_work_sync(), which is unavailable
+@@ -4183,8 +4179,13 @@ static void xfrm_policy_fini(struct net *net)
+ 	xfrm_policy_flush(net, XFRM_POLICY_TYPE_SUB, false);
+ #endif
+ 	xfrm_policy_flush(net, XFRM_POLICY_TYPE_MAIN, false);
++}
+ 
+-	synchronize_rcu();
++static void xfrm_policy_fini(struct net *net)
++{
++	struct xfrm_pol_inexact_bin *b, *t;
++	unsigned int sz;
++	int dir;
+ 
+ 	WARN_ON(!list_empty(&net->xfrm.policy_all));
+ 
+@@ -4257,6 +4258,7 @@ static void __net_exit xfrm_net_exit(struct net *net)
+ 
+ static struct pernet_operations __net_initdata xfrm_net_ops = {
+ 	.init = xfrm_net_init,
++	.pre_exit = xfrm_net_pre_exit,
+ 	.exit = xfrm_net_exit,
+ };
+ 
 
-Three functions do this: e1000_diag_test() in e1000_ethtool.c,
-igb_diag_test() and igc_ethtool_diag_test(). Each one calls its ndo_stop
-helper directly, so IFF_UP stays set. Each one then ignores the return
-value of the reopen:
-
-drivers/net/ethernet/intel/igb/igb_ethtool.c:igb_diag_test() {
-    ...
-		if (if_running)
-			igb_open(netdev);
-    ...
-}
-
-In __igb_open(), __igc_open() and e1000_open(), napi_enable() only runs
-after request_irq succeeds. None of the err_req_irq, err_setup_rx or
-err_setup_tx unwinds re-enable NAPI.
-
-If the reopen fails, a later ifdown or unregister_netdev() would run this
-on an already disabled NAPI:
-
-__igb_close()
-  igb_down()
-    napi_disable()
-      napi_disable_locked()
-        while (val & (NAPIF_STATE_SCHED | NAPIF_STATE_NPSVC))
-                usleep_range(20, 200);
-
-That loop spins forever with RTNL held, and igb_free_irq() frees the IRQ
-a second time. igc_down() and e1000_down() also call napi_disable() with
-no guard.
-
-ixgbe_diag_test() and i40e_diag_test() also ignore the reopen return
-value. They are less exposed:
-
-- ixgbe_down() returns early on test_and_set_bit(__IXGBE_DOWN).
-- i40e_vsi_close() only calls i40e_down() when __I40E_VSI_DOWN is clear.
-
-A failed reopen there leaves a dead interface that still has IFF_UP set,
-but no NAPI hang.
-
-Should the sibling drivers get the same fix, or at least be mentioned in
-the commit message?
-
-> +		if (if_running) {
-> +			int err = e1000e_open(netdev);
-> +
-> +			if (err) {
-> +				e_err("Failed to reopen interface after offline test: %d\n",
-> +				      err);
-> +				eth_test->flags |= ETH_TEST_FL_FAILED;
-> +				if (adapter->flags & FLAG_HAS_AMT)
-> +					e1000e_release_hw_control(adapter);
-> +				netif_close(netdev);
-
-[Severity: Medium]
-Does this failure path leave the PHY powered and the link up after the
-interface has been closed?
-
-e1000e_reset() only powers down the PHY here:
-
-drivers/net/ethernet/intel/e1000e/netdev.c:e1000e_reset() {
-    ...
-	if (!netif_running(adapter->netdev) &&
-	    !test_bit(__E1000_TESTING, &adapter->state))
-		e1000_power_down_phy(adapter);
-    ...
-}
-
-On a normal ifdown, __dev_close_many() clears __LINK_STATE_START before
-it calls ndo_stop. So e1000e_close()->e1000e_down()->e1000e_reset() runs
-with netif_running() false and powers down the PHY.
-
-On this path, every e1000e_reset() runs with netif_running() still true.
-That covers the calls during the self-test and the one in the
-err_setup_tx unwind of e1000e_open(). The err_setup_tx and err_setup_rx
-unwinds also never call e1000_power_down_phy().
-
-netif_close() then clears __LINK_STATE_START. But ndo_stop now returns
-right away because of the new check in e1000e_close():
-
-	if (!test_and_clear_bit(__E1000_OPEN, &adapter->state))
-		return 0;
-
-The local if_running is still true, so the tail of e1000_diag_test() is
-skipped as well:
-
-	if (!if_running) {
-		e1000e_reset(adapter);
-
-		if (adapter->flags & FLAG_HAS_AMT)
-			e1000e_release_hw_control(adapter);
-	}
-
-After the link test, the link partner would keep seeing carrier from a
-host whose interface is down.
-
-Would setting if_running = false after netif_close() let that tail block
-power down the PHY and hand AMT control back to firmware?
-
-[Severity: Low]
-This patch has Cc: stable and Fixes: d5ea45da1f04, which is a 2016
-commit. Will it build on the older stable trees?
-
-netif_close() came in with the 2025 netdev instance locking rework.
-Trees such as 6.12 and older don't have it, so the patch won't build
-there.
-
-The commit message explains the use of netif_close() by pointing to
-netdev_lock_ops() in dev_ethtool(), which those trees also lack.
-
-Could a backport note say that dev_close() under RTNL is the equivalent
-call on older kernels?
-
-> +			}
-> +		}
->  	} else {
->  		/* Online tests */
->  
-> diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-> index 6f85dab5c55c5..c4955da298303 100644
-> --- a/drivers/net/ethernet/intel/e1000e/netdev.c
-> +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-
-[ ... ]
-
-> @@ -4734,6 +4736,8 @@ int e1000e_open(struct net_device *netdev)
->  
->  	e1000e_trigger_lsc(adapter);
->  
-> +	set_bit(__E1000_OPEN, &adapter->state);
-> +
->  	return 0;
->  
->  err_req_irq:
-
-[Severity: High]
-This is a pre-existing issue, but can the NIC DMA into freed RX memory
-during the err_req_irq unwind?
-
-e1000_configure() runs before e1000_request_irq(). It leaves the receive
-unit enabled with buffers posted:
-
-e1000e_open()
-  e1000_configure()
-    e1000_setup_rctl()
-      rctl |= E1000_RCTL_EN | E1000_RCTL_BAM | ...
-    e1000_configure_rx()
-      ew32(RCTL, rctl);    /* Enable Receives */
-    adapter->alloc_rx_buf(rx_ring, e1000_desc_unused(rx_ring), GFP_KERNEL);
-  e1000_request_irq()      /* or e1000_test_msi() fails */
-
-The unwind then does:
-
-err_req_irq:
-	cpu_latency_qos_remove_request(&adapter->pm_qos_req);
-	e1000e_release_hw_control(adapter);
-	e1000_power_down_phy(adapter);
-	e1000e_free_rx_resources(adapter->rx_ring);
-err_setup_rx:
-	e1000e_free_tx_resources(adapter->tx_ring);
-err_setup_tx:
-	e1000e_reset(adapter);
-
-e1000e_free_rx_resources() unmaps and frees the RX buffers and calls
-dma_free_coherent() on the descriptor ring. RCTL.EN is still set at that
-point. The MAC is only stopped later, by e1000e_reset().
-
-e1000_power_down_phy() doesn't close this window when management mode is
-active or the PHY reset is blocked. In that case
-e1000_power_down_phy_copper_ich8lan() skips the power down. Even with the
-PHY down, frames already in the RX FIFO can still be written out.
-
-The changelog says this ordering is left for a separate patch. With this
-change, though, the failure becomes a recovery path after ethtool -t
-offline, where the link test has usually just brought the link up.
-
-Should the receive and transmit units be stopped before the rings are
-freed here?
-
+base-commit: 92d8838b168bf8ed26c1ac4cc2704287f121cb75
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220084649.83189-1-zihengw03%40163.com
+2.39.5
+
