@@ -1,70 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.177.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798055596;
-	b=S0Nv4I3F7nBEoPJTYFpHR4pojDwb+2cZ7eWxlHM9U+ALR8oXnEwFgUsnOO+YIttAFqxW
-	 Q3MhOsJd8JErmeCCmekYgUTiV3ieYDUeTnWPoPfjS5ap++wdk+UrtUI/d9fuI9xSlG+ce
-	 D6W1D0bb4GcpGXAYoETGHFMYWFxoigU3aBAaxclZZNciXPxNwXtyTq92Y+6pSFVErzI2x
-	 ZXHQ6KVJqyWTrkuwM/sTAlzzGModoFBAEvhyLKgtriHIKz1D5eTcUycw8i7/D00NDyQkW
-	 o0GmCjnmwV6LDgUhjvxHg+v5CCwuxZgPe8s7Z8l8axCV5XDlwGAyAsIawsDQGm13WVQ==
+	t=1798055597;
+	b=fnRRwD8mjNe8jZ3pS5IMyhn1Y1qKlbUxlZ7QMVvSrKBJjJelAb3mtX5J5uBxoU+tK4Iy
+	 I8FFSKSdwUgb2k2Zww6aCcVqRURbNL7vqxk7/pzt84KI60I5tdSzXCNL+GZ0PrV+3kiWt
+	 KaWHQpgNbE0OobV/a7nDC5yOFMPlJBKi6J24B3kcp8tCLB3+nQMkev+bOCT66DbFoUxgR
+	 p9xWTs/HqfA3l0ncmZyh+TjSTzXdvKmwsn4+hpGHv8UKXNsjiyfEQV9d8lqC1xRhjvIll
+	 6IaXarQDHfuhlI+opVKJMJAQlm4nEtWghxRUnblaBeWfya6PWgM2awojqYjwazFq8GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798055596;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798055597;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
 	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:X-Proofpoint-Reinject:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis;
-	bh=ACQ0G2tRt6vf7NnAnpuvvqhk+C421lmdVQvIVmwnyCQ=;
-	b=MDdGKAyv9HYa92wut8e6MqxBHM07KoTQOAWzJRMNMgNxtSLcxeTUyTWuIDmwoiLlt+hw
-	 CoZgu8CKhDSE+XNOnezUJ/nHQhjGkvgsCOirvGz2LAIkwDdHk9jiVzWSpQkDeqUqahgJ2
-	 dLzQSlMvcFtsIuTEnqVeFGL0du93mu5Nu/Oe9U+3UsFyzl5feb9zuB1MZ+D3ZdBViHIGl
-	 7eDDLgS08pLkJY4EdOnru1PdLJCw8MudjXKygj7Op1xlILOA3aPQ6CBsDLpqls02wCBXN
-	 KcAw0POr1LAW98rkgUnY3mBV45+EZOwP8ZGGkPVLqok4ZI7eLhxosuzvBz0XUbeo/Fg==
+	bh=JeHsqLVWgzNofL46sUnPWOylpg9zXlBKAQzY0Fghdlo=;
+	b=cncSd6KqKE+dk9UUUEhvggGxu/h5o8hwBVksZvaiozTS8bb6xKm9sin2F3th5Tg0D9/3
+	 AHjdkCDhK7vhndly3qSGPjfZB3DGW3dhuT1XnrtoQxrdqT6tUel9crxwP/c2E0jd3Bu0R
+	 faymDtAysx8/4eO1kMXq6R6nmkH/fiaTmHEbbLTlGr8kg/koXxck89WPVuKgAuXDOSQ/K
+	 x/Yshh37T7+6VyPaFNg+wggZdqngbvW/fXF7RX1JOqRTqN8loQCZmObo4GbF7zlOIs8tF
+	 Di75KNPGU8ZShgdG9LGvEWMmPCZlk5LXieXnfzsqksUhWHTNrReB9pWMq9O+caSGALw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oracle.com;
 	spf=pass smtp.mailfrom=oracle.com;
-	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=ag4R7MO3;
+	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=pWegWTVf;
 	arc=none smtp.remote-ip=205.220.177.32
 Received: from mx0b-00069f02.pphosted.com (mx0b-00069f02.pphosted.com [205.220.177.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C04606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B240606A334
 	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 19:53:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53C04606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B240606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=ag4R7MO3
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=pWegWTVf
 Received: from pps.filterd (m0333520.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNC0AuR3474849;
-	Wed, 23 Dec 2026 19:53:13 GMT
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNBxsOI3473978;
+	Wed, 23 Dec 2026 19:53:14 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=corp-2026-11-19; bh=ACQ0G
-	2tRt6vf7NnAnpuvvqhk+C421lmdVQvIVmwnyCQ=; b=ag4R7MO3jSLA2vEVtrJT+
-	3FpxAIym11yOPRBGV6ORK/fyI/RWVXP2Ie6YE8T3p8L0fvmr+LMAZXgIDbQj7leE
-	ZnzpjD/vjJGHaCIDaSNfu9YY60YlsDgMbR+HwhAG49vEtPnZ7NZ0pQmOkIT2Ft62
-	/6I9H9CD0L813f6qvNviu+2ZE4gysA5vwc341XmeAoxGU83W23iBqo8KvXgRfk3i
-	otnJeGMbRw1FejzpxZnp2QB2aYBZdvWPcyprEX6YaQWcbWvQnSmmIz3xwMfNd70z
-	71807a7s4x5Fje26n7SLhLT8zWByJwR6xTVvOT2rA6R4gGE5is87LtA+retvxG5j
+	:mime-version:references:subject:to; s=corp-2026-11-19; bh=JeHsq
+	LVWgzNofL46sUnPWOylpg9zXlBKAQzY0Fghdlo=; b=pWegWTVfGKba9tVGfYGa3
+	dQV8G1ac5bIbl47ONHVHywM8opB+IRozqoDanXaVBxMRp4Gj/I83OdRgPDiw8ywn
+	PPUAQzN+w2Q+BxzirHZIPHxC0DS5/Dtc+CxDL5pCKMvqNqHKdOW1dYHIW0WHJObg
+	QM246/YfBkSubeNjI4Y1jDr6TevIfTIoj5X5p+4xBf4mIVOLn4TLD2/fnADWtC5K
+	JwQ7HzxhxLC7ZaBEjjyf1Wl4dgf3hfx3Au2jRdp3/qhNe5BFCksYI8gNWwaGN7Em
+	O+K/rQhxNVzqKfFTgw7BKECElOol3o2eNGNazH1Spn8uohoC+sy/2KX8j9H7Qdab
 	w==
 Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jnkdh5gyk-1
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jnkdh5gym-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Wed, 23 Dec 2026 19:53:12 +0000 (GMT)
+	Wed, 23 Dec 2026 19:53:13 +0000 (GMT)
 Received: from pps.filterd (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
-	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJO7ar150284;
-	Wed, 23 Dec 2026 19:53:12 GMT
+	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJO5xP150081;
+	Wed, 23 Dec 2026 19:53:13 GMT
 Received: from ca-dev112.us.oracle.com (ca-dev112.us.oracle.com [10.129.136.47])
-	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id 4jrk7f32gv-16;
-	Wed, 23 Dec 2026 19:53:11 +0000 (GMT)
+	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id 4jrk7f32gv-17;
+	Wed, 23 Dec 2026 19:53:12 +0000 (GMT)
 From: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
 To: stable@vger.kernel.org, gregkh@linuxfoundation.org, sashal@kernel.org
 Cc: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Subject: [RFC stable-queue 15/16] scripts: ai-review: make compact evidence optional per stage
-Date: Wed, 23 Dec 2026 11:52:42 -0800
-Message-ID: <20261223195246.860138-16-harshit.m.mogalapalli@oracle.com>
+Subject: [RFC stable-queue 16/16] scripts: ai-review: add prompt caching and reasoning controls
+Date: Wed, 23 Dec 2026 11:52:43 -0800
+Message-ID: <20261223195246.860138-17-harshit.m.mogalapalli@oracle.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261223195246.860138-1-harshit.m.mogalapalli@oracle.com>
 References: <20261223195246.860138-1-harshit.m.mogalapalli@oracle.com>
@@ -86,235 +86,255 @@ X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=999
  spamscore=0 phishscore=0 suspectscore=0 lowpriorityscore=0 mlxscore=0
  malwarescore=0 bulkscore=0 adultscore=0 classifier=spam adjust=0 reason=mlx
  scancount=1 engine=8.22.0-2612040000 definitions=main-2612230077
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA3NyBTYWx0ZWRfX8hgTzqpBrLbZ
- 04N9DCIo27XWbxe1ejkorgU7nsJV240ya6yXoV4oHrdUrhY6PxaZUMM7EsrqPU/4JI3D78z7oON
- 3zQ0Qm1Ubs05MkvzYTFMBt5DuDPyIDSM9Nml16BisnpL+DU1UlT4K59wOa2bxj8QV3njm6b3N1n
- 7zzbg2R8LAq0hN2AztcugpnT0Rvi2B8znBvcLkdmrd8riGZ8Vr5kO4qs+01YHps7aB2LQmnFz+i
- Jh+I8Tn8I2ofh5J4HQ9dWUbA9RMwDtZ5yMhPcuaHr7jjPUA0obuFoJ5FyEqb/3FtqbWIjEXqGIb
- zwKnj5+WFjTFVgyXaSISprXrDxOKMTTdeXJO6XmYNd3KhDMLLLCV3U1o3++N773cP+U0rts+aa+
- eK4MMJJXD7D5gg7k8fA1UyJkF/AZwpilz/pvACfT8O3tINS6z5FtdW+IA423197q7PnkoI2WC0K
- MxnRs/nMRZ3vT8axHxw==
-X-Proofpoint-ORIG-GUID: JeqWtHC8p9Si_cmlz-C8oMGDPldpZA-W
-X-Proofpoint-GUID: JeqWtHC8p9Si_cmlz-C8oMGDPldpZA-W
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA3NyBTYWx0ZWRfX9ZqFlXuTSOmm
- Y87G0wKZmzsPpoeCF1KnKcjALdWDNf85h5tpstsfZI5p4DwSCWgdtY+SjlhWDhg+gj8wuE2v0MV
- Nth2+ztL2nftHwxOTD/PN2yIYfmy9/uJVvaIPObP8C5aCXZpEVab
-X-Authority-Analysis: v=2.4 cv=Ao97T+9P c=1 sm=1 tr=0 ts=6b2c26a9 cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA3NyBTYWx0ZWRfX1lHOsaj7EvZS
+ 4YU0bnuEKMxt5vy+0Wg6U6cmfjjaz0IidhKNqJt6nes7pN+UwE651MXNIO5gc8ORTUjh5zRbs7+
+ n92qngwk/vtkheaXfFtZn+8P9qQAuJrNK/8z/RgwTYdfn6/s1N13Xu5nrINvjuPWj4grEKyCRO7
+ pPZblmPlmDGaSwHISPkUF1NG3/DCbJgwBkK11XFkmJqbCIj/Yr093EsbaoHd/97/a9H8jFwYiUm
+ mbzzNehiBhc03IC3onKC2XLJbzk6EgfFb03M3PcAoir5IGojMKrIHj6z2V3ebXFw+oI/tXKyCu7
+ ggFizx9vQhbQ3uDSYQ0s+L+5eOWCIjrFEeSjefD/cdpfw69B8GPxveeFCL1ZdXG2U0YQT0OEfO6
+ aBy9hf0nbBt9ClFzbZHxWUkT25vMeFkEwXLmlPNTHnRty5o6Gxsr8qZ1B9ikxbS4I92Tz0w6SiW
+ FktV7UTGQEM/meUDW/Q==
+X-Proofpoint-ORIG-GUID: uCjRZkE8bSS7W2amF8bfBjH5E7NKJdLd
+X-Proofpoint-GUID: uCjRZkE8bSS7W2amF8bfBjH5E7NKJdLd
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA3NyBTYWx0ZWRfX0gppi8cwAquB
+ Bu9dZxP2AcyrJiPmfJAnlPLMDbYkvlei+3qLlkTkkfnpx3WLaH7ACP/Jral0IpTElVNY2YrxIi0
+ obBTPz5WCZnn7KC7DSFfVTdSHuAQpXUDCfvbRktROfxVvNuDD9xN
+X-Authority-Analysis: v=2.4 cv=Ao97T+9P c=1 sm=1 tr=0 ts=6b2c26aa cx=c_pps
  a=XiAAW1AwiKB2Y8Wsi+sD2Q==:117 a=XiAAW1AwiKB2Y8Wsi+sD2Q==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
- a=BqU2WV_vvsyTyxaotp0D:22 a=yPCof4ZbAAAA:8 a=5lpKJGxzyAj4UVfuKMkA:9
+ a=BqU2WV_vvsyTyxaotp0D:22 a=yPCof4ZbAAAA:8 a=Kq_Hg9FotsHAo6FNcbEA:9
 
-Add compact_evidence to reduce the amount of text sent to the model.
-Limit initial file reads to 80 lines and let the model request
-more context when needed.
+Put shared GPT-6.2 instructions in the developer message so requests
+can reuse the same prompt prefix. Let users enable prompt caching
+for Claude.
 
-Pass along the previous verdict and full report without the extra
-metadata. Leave existing stages unchanged unless they opt in.
+Map Anthropic reasoning effort to adaptive thinking and allow an
+explicit Gemini thinking budget, including zero. Reject settings
+that specify both a budget and a reasoning effort for one stage.
 
 Assisted-by: Codex:gpt-6.1-sol
 Signed-off-by: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
 ---
- scripts/ai-review/README.md                 |  4 ++++
- scripts/ai-review/config.example.toml       |  1 +
- scripts/ai-review/queue_review/agent.py     | 15 ++++++++++++---
- scripts/ai-review/queue_review/config.py    |  3 +++
- scripts/ai-review/queue_review/git_tools.py |  8 ++++++--
- scripts/ai-review/queue_review/workflow.py  |  2 +-
- scripts/ai-review/tests/test_agent.py       | 15 +++++++++++----
- scripts/ai-review/tests/test_queue.py       | 15 +++++++++++++++
- 8 files changed, 53 insertions(+), 10 deletions(-)
+ scripts/ai-review/README.md                 |  6 +++-
+ scripts/ai-review/config.example.toml       |  3 ++
+ scripts/ai-review/queue_review/config.py    | 33 +++++++++++++--------
+ scripts/ai-review/queue_review/providers.py | 19 +++++++++++-
+ scripts/ai-review/tests/test_providers.py   | 24 +++++++++++++--
+ 5 files changed, 68 insertions(+), 17 deletions(-)
 
 diff --git a/scripts/ai-review/README.md b/scripts/ai-review/README.md
-index 013f342893b1..23c5cdb8edfd 100644
+index 23c5cdb8edfd..b70d5bef5a02 100644
 --- a/scripts/ai-review/README.md
 +++ b/scripts/ai-review/README.md
-@@ -295,6 +295,10 @@ error messages are not logged; bounded error code/type/parameter, request ID,
- request size, output-token setting, and fixed diagnostic descriptions are
- included when available. Errors and artifact paths are printed at completion.
+@@ -297,7 +297,11 @@ included when available. Errors and artifact paths are printed at completion.
  
-+Enable `compact_evidence = true` per stage to start Git file inspection with
-+80-line reads and pass only the preceding verdict and full report to the next
-+stage. Wider reads remain available for verification.
-+
+ Enable `compact_evidence = true` per stage to start Git file inspection with
+ 80-line reads and pass only the preceding verdict and full report to the next
+-stage. Wider reads remain available for verification.
++stage. Wider reads remain available for verification. On GPT-6.2, the runner
++places stable instructions in the cacheable developer message. The direct
++Anthropic API supports opt-in `prompt_cache = true` and adaptive thinking via
++`reasoning_effort`. Anthropic and Gemini accept `thinking_budget` for models
++that support manual budgets. Choose one reasoning option per stage.
+ 
  For HTTP 400 errors, retry the failed stages with diagnostics while retaining
  completed reviews (including BAIL):
- 
 diff --git a/scripts/ai-review/config.example.toml b/scripts/ai-review/config.example.toml
-index 413242774599..d8df543cfc8b 100644
+index d8df543cfc8b..2039f2a2d990 100644
 --- a/scripts/ai-review/config.example.toml
 +++ b/scripts/ai-review/config.example.toml
-@@ -19,6 +19,7 @@ max_rounds = 40
- max_total_tokens = 500000
- max_request_bytes = 600000
- # reasoning_effort = "medium"
-+# compact_evidence = true
+@@ -29,6 +29,8 @@ workers = 4
+ max_output_tokens = 16384
+ max_rounds = 60
+ # thinking_budget = 8192
++# reasoning_effort = "high"  # Adaptive thinking, instead of thinking_budget.
++# prompt_cache = true       # Direct Claude API.
  
- [reaudit]
- provider = "anthropic"
-diff --git a/scripts/ai-review/queue_review/agent.py b/scripts/ai-review/queue_review/agent.py
-index 08b6413bddb1..6c471ce4617c 100644
---- a/scripts/ai-review/queue_review/agent.py
-+++ b/scripts/ai-review/queue_review/agent.py
-@@ -6,7 +6,7 @@ import json
- from pathlib import Path
+ [reviewer]
+ provider = "gemini"
+@@ -38,6 +40,7 @@ workers = 1
+ max_output_tokens = 8192
+ max_rounds = 40
+ # reasoning_effort = "high"
++# thinking_budget = 1024  # For models that support budgets instead of levels.
  
- from .common import ReviewCancelled, ReviewError, digest
--from .git_tools import TOOL
-+from .git_tools import COMPACT_FILE_LINES, TOOL
- from .providers import Provider, ProviderResponseError
- 
- SKILLS = {
-@@ -113,10 +113,19 @@ def run_agent(
-     record=lambda x: None,
-     stop_event=None,
- ):
-+    system = CONTRACT + "\n\n" + skill
-+    if cfg.get("compact_evidence"):
-+        system += (
-+            f"\n\nFor each new file location, explicitly request at most {COMPACT_FILE_LINES} "
-+            "lines around the relevant hunk or symbol first. Expand the range when needed "
-+            "to verify a claim. Continue to inspect all evidence required by the review."
-+        )
-+        if previous is not None:
-+            previous = {key: previous[key] for key in ("verdict", "report")}
-     prompt_data = {"case": case, "stage": stage, "previous_result": previous}
-     prompt = json.dumps(prompt_data, sort_keys=True)
--    provider = provider_factory(cfg, CONTRACT + "\n\n" + skill, prompt, TOOL, stop_event=stop_event)
--    record({"event": "input", "system": CONTRACT + "\n\n" + skill, "prompt": prompt_data})
-+    provider = provider_factory(cfg, system, prompt, TOOL, stop_event=stop_event)
-+    record({"event": "input", "system": system, "prompt": prompt_data})
-     tokens, calls_made = 0, 0
-     usage = []
-     for round_number in range(cfg["max_rounds"]):
+ # Each stage also accepts base_url (HTTPS), timeout (seconds per HTTP request),
+ # retries (0-10). Any stage can use any supported provider; keys need not differ.
 diff --git a/scripts/ai-review/queue_review/config.py b/scripts/ai-review/queue_review/config.py
-index 942961d80c73..dae4268f104a 100644
+index dae4268f104a..9e5f777069d6 100644
 --- a/scripts/ai-review/queue_review/config.py
 +++ b/scripts/ai-review/queue_review/config.py
-@@ -76,6 +76,7 @@ def load(path, queue):
-             "max_total_tokens",
+@@ -77,6 +77,7 @@ def load(path, queue):
              "reasoning_effort",
              "thinking_budget",
-+            "compact_evidence",
+             "compact_evidence",
++            "prompt_cache",
          }
          if set(raw) - allowed_stage:
              raise ReviewError(f"unknown {stage} settings: {sorted(set(raw) - allowed_stage)}")
-@@ -132,6 +133,8 @@ def load(path, queue):
+@@ -133,19 +134,25 @@ def load(path, queue):
                  raise ReviewError(f"{stage}.{name} must be a positive integer")
          if type(settings["retries"]) is not int or not 0 <= settings["retries"] <= 10:
              raise ReviewError(f"{stage}.retries must be between 0 and 10")
-+        if "compact_evidence" in settings and type(settings["compact_evidence"]) is not bool:
-+            raise ReviewError(f"{stage}.compact_evidence must be a boolean")
-         if provider == "anthropic" and "reasoning_effort" in settings:
-             raise ReviewError(
-                 "Anthropic uses thinking_budget; reasoning_effort is not supported here"
-diff --git a/scripts/ai-review/queue_review/git_tools.py b/scripts/ai-review/queue_review/git_tools.py
-index cb35b523db91..207e5912f3f3 100644
---- a/scripts/ai-review/queue_review/git_tools.py
-+++ b/scripts/ai-review/queue_review/git_tools.py
-@@ -46,10 +46,13 @@ TOOL = {
-     },
- }
+-        if "compact_evidence" in settings and type(settings["compact_evidence"]) is not bool:
+-            raise ReviewError(f"{stage}.compact_evidence must be a boolean")
+-        if provider == "anthropic" and "reasoning_effort" in settings:
+-            raise ReviewError(
+-                "Anthropic uses thinking_budget; reasoning_effort is not supported here"
+-            )
+-        if provider != "anthropic" and "thinking_budget" in settings:
+-            raise ReviewError("thinking_budget is only supported for Anthropic")
+-        if "thinking_budget" in settings and (
+-            type(settings["thinking_budget"]) is not int
+-            or not 1024 <= settings["thinking_budget"] < settings["max_output_tokens"]
+-        ):
+-            raise ReviewError("thinking_budget must be >=1024 and below max_output_tokens")
++        for name in ("compact_evidence", "prompt_cache"):
++            if name in settings and type(settings[name]) is not bool:
++                raise ReviewError(f"{stage}.{name} must be a boolean")
++        if "prompt_cache" in settings and provider != "anthropic":
++            raise ReviewError("prompt_cache is only supported for Anthropic")
++        if "thinking_budget" in settings:
++            budget = settings["thinking_budget"]
++            if "reasoning_effort" in settings:
++                raise ReviewError("choose either thinking_budget or reasoning_effort")
++            if provider == "anthropic":
++                if type(budget) is not int or not 1024 <= budget < settings["max_output_tokens"]:
++                    raise ReviewError(
++                        "Anthropic thinking_budget must be >=1024 and below max_output_tokens"
++                    )
++            elif provider == "gemini":
++                if type(budget) is not int or budget < -1:
++                    raise ReviewError("Gemini thinking_budget must be an integer >= -1")
++            else:
++                raise ReviewError("thinking_budget is only supported for Anthropic or Gemini")
+         if "reasoning_effort" in settings and (
+             not isinstance(settings["reasoning_effort"], str) or not settings["reasoning_effort"]
+         ):
+diff --git a/scripts/ai-review/queue_review/providers.py b/scripts/ai-review/queue_review/providers.py
+index e40d7d6fe804..bd7ea77fc8ad 100644
+--- a/scripts/ai-review/queue_review/providers.py
++++ b/scripts/ai-review/queue_review/providers.py
+@@ -217,6 +217,9 @@ class Provider:
+     def __init__(self, settings, system, prompt, tool, transport=None, stop_event=None):
+         self.cfg, self.system, self.tool = settings, system, tool
+         self.kind = settings["provider"]
++        self.cache_instructions = self.kind == "openai" and bool(
++            re.match(r"^gpt-6\.2(?:$|[-.])", settings["model"])
++        )
+         self.key = os.environ.get(settings["api_key_env"], "")
+         if not self.key and transport is None:
+             raise AuthenticationError(
+@@ -227,6 +230,8 @@ class Provider:
+             self.messages = [{"role": "user", "parts": [{"text": prompt}]}]
+         else:
+             self.messages = [{"role": "user", "content": prompt}]
++        if self.cache_instructions:
++            self.messages.insert(0, {"role": "developer", "content": system})
  
-+COMPACT_FILE_LINES = 80
-+
- 
- class GitTools:
--    def __init__(self, repo):
-+    def __init__(self, repo, *, compact_evidence=False):
-         self.repo = repo
-+        self.file_lines = COMPACT_FILE_LINES if compact_evidence else 200
- 
-     def revision(self, value):
-         if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{7,40}", value):
-@@ -73,7 +76,8 @@ class GitTools:
-             raise ReviewError("invalid repository path")
-         if op in ("file", "blame") and not path:
-             raise ReviewError("path is required")
--        start, lines = args.get("start_line", 1), args.get("lines", 200)
-+        default_lines = self.file_lines if op == "file" else 200
-+        start, lines = args.get("start_line", 1), args.get("lines", default_lines)
-         if (
-             type(start) is not int
-             or type(lines) is not int
-diff --git a/scripts/ai-review/queue_review/workflow.py b/scripts/ai-review/queue_review/workflow.py
-index 8c3f38e77030..dd44b8c6ff87 100644
---- a/scripts/ai-review/queue_review/workflow.py
-+++ b/scripts/ai-review/queue_review/workflow.py
-@@ -83,7 +83,7 @@ class Workflow:
-                     stage,
-                     settings,
-                     skill,
--                    GitTools(self.repo),
-+                    GitTools(self.repo, compact_evidence=settings.get("compact_evidence", False)),
-                     previous=previous,
-                     record=record,
-                     stop_event=self.stop,
-diff --git a/scripts/ai-review/tests/test_agent.py b/scripts/ai-review/tests/test_agent.py
-index e5ea8f9c5a81..1ae72f3e7a23 100644
---- a/scripts/ai-review/tests/test_agent.py
-+++ b/scripts/ai-review/tests/test_agent.py
-@@ -135,24 +135,31 @@ class AgentTests(unittest.TestCase):
-                 stop_event=stop,
+     def step(self):
+         try:
+@@ -240,13 +245,14 @@ class Provider:
+         if self.kind == "openai":
+             payload = dict(
+                 model=cfg["model"],
+-                instructions=self.system,
+                 input=self.messages,
+                 tools=[{"type": "function", **tool, "strict": False}],
+                 max_output_tokens=cfg["max_output_tokens"],
+                 store=False,
+                 include=["reasoning.encrypted_content"],
              )
- 
--    def test_failed_turn_accounting(self):
-+    def test_compact_prompt_and_failed_turn_accounting(self):
-         events = []
-+        previous = {"verdict": "BAIL", "report": "full evidence", "total_tokens": 55}
-         accounting = {"usage": {"total_tokens": 5}, "tokens": 5, "token_usage": {}}
- 
-         class IncompleteProvider:
--            def __init__(self, *args, **kwargs):
--                pass
-+            def __init__(self, cfg, system, prompt, *args, **kwargs):
-+                self_test.assertIn("explicitly request at most 80 lines", system)
-+                self_test.assertEqual(
-+                    json.loads(prompt)["previous_result"],
-+                    {"verdict": "BAIL", "report": "full evidence"},
-+                )
- 
-             def step(self):
-                 raise ProviderResponseError("incomplete response", accounting)
- 
-+        self_test = self
-         with self.assertRaisesRegex(ReviewError, "incomplete response"):
-             run_agent(
-                 case(),
-                 "reaudit",
--                self.cfg["reaudit"],
-+                {**self.cfg["reaudit"], "compact_evidence": True},
-                 "skill",
-                 None,
-+                previous=previous,
-                 provider_factory=IncompleteProvider,
-                 record=events.append,
++            if not self.cache_instructions:
++                payload["instructions"] = self.system
+             if cfg.get("reasoning_effort"):
+                 payload["reasoning"] = {"effort": cfg["reasoning_effort"]}
+             response = self.http.post(
+@@ -289,6 +295,13 @@ class Provider:
              )
-diff --git a/scripts/ai-review/tests/test_queue.py b/scripts/ai-review/tests/test_queue.py
-index 62221c2d6a5c..e05fc8fda58b 100644
---- a/scripts/ai-review/tests/test_queue.py
-+++ b/scripts/ai-review/tests/test_queue.py
-@@ -110,6 +110,21 @@ class QueueTests(unittest.TestCase):
-         self.assertTrue((self.root / "ready").exists())
-         self.assertTrue((self.root / "stopped").exists())
- 
-+    def test_compact_file_default_keeps_explicit_wider_reads(self):
-+        (self.source / "large.c").write_text("int value;\n" * 250)
-+        git(self.source, "add", "large.c")
-+        git(self.source, "commit", "-m", "add large file")
-+        revision = git_text(self.source, "rev-parse", "HEAD")
-+        args = {"operation": "file", "path": "large.c", "revision": revision}
-+        normal = GitTools(self.source).call("inspect_git", args)
-+        tools = GitTools(self.source, compact_evidence=True)
-+        narrow = tools.call("inspect_git", args)
-+        wide = tools.call("inspect_git", {**args, "lines": 225})
-+        self.assertEqual(len(normal["output"].splitlines()), 200)
-+        self.assertEqual(len(narrow["output"].splitlines()), 80)
-+        self.assertTrue(narrow["more"])
-+        self.assertEqual(len(wide["output"].splitlines()), 225)
+             if cfg.get("thinking_budget"):
+                 payload["thinking"] = {"type": "enabled", "budget_tokens": cfg["thinking_budget"]}
++            if cfg.get("reasoning_effort"):
++                payload["thinking"] = {"type": "adaptive"}
++                payload["output_config"] = {"effort": cfg["reasoning_effort"]}
++            if cfg.get("prompt_cache"):
++                cache = {"type": "ephemeral"}
++                payload["system"] = [{"type": "text", "text": self.system, "cache_control": cache}]
++                payload["cache_control"] = cache
+             response = self.http.post(
+                 base + "/messages",
+                 {"x-api-key": self.key, "anthropic-version": "2023-06-01"},
+@@ -330,6 +343,10 @@ class Provider:
+                 payload["generationConfig"]["thinkingConfig"] = {
+                     "thinkingLevel": cfg["reasoning_effort"].upper()
+                 }
++            elif "thinking_budget" in cfg:
++                payload["generationConfig"]["thinkingConfig"] = {
++                    "thinkingBudget": cfg["thinking_budget"]
++                }
+             response = self.http.post(
+                 base + "/models/" + quote(cfg["model"], safe="") + ":generateContent",
+                 {"x-goog-api-key": self.key},
+diff --git a/scripts/ai-review/tests/test_providers.py b/scripts/ai-review/tests/test_providers.py
+index f1937e841ffa..3dbbd04694c4 100644
+--- a/scripts/ai-review/tests/test_providers.py
++++ b/scripts/ai-review/tests/test_providers.py
+@@ -68,6 +68,15 @@ class ProviderTests(unittest.TestCase):
+         self.assertEqual(sent[1:3], blocks)
+         self.assertEqual(sent[3]["call_id"], "call1")
+         self.assertFalse(http.requests[0][2]["store"])
++        self.assertEqual(http.requests[0][2]["instructions"], "system")
 +
-     def test_apply_and_pin(self):
-         result = self.prepared()
-         self.assertEqual(len(result["cases"]), 1)
++        modern = FakeHTTP([{"status": "completed", "usage": {"total_tokens": 17}}])
++        Provider({**settings(), "model": "gpt-6.2-sol"}, "system", "prompt", TOOL, modern).step()
++        payload = modern.requests[0][2]
++        self.assertNotIn("instructions", payload)
++        self.assertEqual(payload["input"][0], {"role": "developer", "content": "system"})
++        self.assertEqual(payload["include"], ["reasoning.encrypted_content"])
++        self.assertFalse(payload["store"])
+ 
+     def test_anthropic_preserves_thinking_and_groups_results(self):
+         blocks = [
+@@ -90,11 +99,17 @@ class ProviderTests(unittest.TestCase):
+                 },
+             ]
+         )
+-        provider = Provider(settings("anthropic"), "system", "prompt", TOOL, http)
++        cfg = {**settings("anthropic"), "reasoning_effort": "high", "prompt_cache": True}
++        provider = Provider(cfg, "system", "prompt", TOOL, http)
+         first = provider.step()
+         self.assertEqual(first["tokens"], 100)
+         self.assertEqual(first["token_usage"]["input_tokens"], 80)
+         self.assertEqual(first["token_usage"]["cache_read_tokens"], 30)
++        payload = http.requests[0][2]
++        self.assertEqual(payload["thinking"], {"type": "adaptive"})
++        self.assertEqual(payload["output_config"], {"effort": "high"})
++        self.assertEqual(payload["cache_control"], {"type": "ephemeral"})
++        self.assertEqual(payload["system"][0]["cache_control"], payload["cache_control"])
+         provider.results([(first["calls"][0], {"output": "evidence"})])
+         provider.step()
+         sent = http.requests[1][2]["messages"]
+@@ -128,7 +143,9 @@ class ProviderTests(unittest.TestCase):
+                 },
+             ]
+         )
+-        provider = Provider(settings("gemini"), "system", "prompt", TOOL, http)
++        provider = Provider(
++            {**settings("gemini"), "thinking_budget": 0}, "system", "prompt", TOOL, http
++        )
+         first = provider.step()
+         provider.results([(first["calls"][0], {"output": "evidence"})])
+         provider.step()
+@@ -141,6 +158,9 @@ class ProviderTests(unittest.TestCase):
+         declaration = http.requests[0][2]["tools"][0]["functionDeclarations"][0]
+         self.assertEqual(declaration["parametersJsonSchema"], TOOL["parameters"])
+         self.assertNotIn("parameters", declaration)
++        self.assertEqual(
++            http.requests[1][2]["generationConfig"]["thinkingConfig"], {"thinkingBudget": 0}
++        )
+ 
+     def test_incomplete_responses_never_become_verdicts(self):
+         for name, response in [
 -- 
 2.55.0
 
