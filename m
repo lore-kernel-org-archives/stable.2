@@ -1,98 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798043672;
-	b=WQlZxP4m8gSjVFTQMKF6poSA8GHW0Kfd6cB6HS+Dlxmfo7Q3JnnNnTb2XGF6x14JfvOq
-	 sYIAbXEDZpbxn1qMkqSU9pakXOu1R2YuOddO2bKDqj38MW1juHwMwampHfAe7kvlI1Ohx
-	 nK+QplbBGKg9r3EWuy76rkLKBSGHiQXpwzkhQbEtNOfIrcdt8fwy96gXp7K0p3JO4/ct8
-	 /qneZGGRhLQcQwU3mbSDmthaswyBSG1EJkb9hBC9tQSsWUIiQDLTW0XVIk6HXr4fodu4/
-	 i7MbldZqfM59WUxmwbBphAzinrV2TXqUcIPn+0yxgKVtlTAFkuoNmzDkLYFpPM7oiYg==
+	t=1798044152;
+	b=KhJTOpqGxNAjFdnrotFOspm+WRCbdm5cdP+jtSAtVE8JY24+mt5ueDgfgdnGM3I6uKEB
+	 Aiv/WRSn2Bw0BopPAAR2w84q3jVjEbl9uIwxtB6NxYHwtb/YBIa/ajvrG/lZfQklyZMUI
+	 xuZVJVtV8d7GrxkuXe/zGE1t09szFTlel9Se2YLOYvqspGrl3oG+wvXq+2Gqjvk81Q19C
+	 +0Z5CeuMsnu8CJQku547eMU9mDXAqjlB1xrub/mAbQQEPJK9ns8ZO+sR6hDQmepT4vuaO
+	 CS4RrWPBImvM+dimtwE9ZUi7qEdZPUja3++i+8PIgL1DSEsRugqMz9Uxs5rsIodbqAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798043672;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=jHwIY/uHnqr9Ln0m5D2V+0XemHC5axZs022TO7OohUc=;
-	b=FYHZ1t9mdMAJae8Qva0aUULTtffmIcIGlrc4KgL/oQo7d8KDeBfpNiUmp9t81z1+8V8G
-	 oBkJW6rfCYgXvdtFYHrTOBk+Tjcy2QNFxD8D4VpOQMWj4GPyZIlS3LlMpr6QEgGdiQ3Pb
-	 mso0Jm//UT29YCSflXbInbtjod78I2By8DjhbFXhbL84AQ5qrPGHo7BfKFW9i87ARah7i
-	 G5bJI9vrJvlDpFzBL7DRo3SjXtv4n6IC1JnekHlvyQD7SMV+LWbRlaLT1pmgJixlmFlZ1
-	 fPV+2PEGLbt0ckjLA/3PXjEIi2AFb0EdywCOgNT0l/DLE94aE5TQg+ygVeJsOcM8i/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798044152;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=M/5LUS63JZCBqBICN+LOh/xYTLz/6LdFYrwhRqhMkv4=;
+	b=ZvlJtsvss8NDG46bdXp2vT8ENzXkgB13S4n3hbnXTl+uiVOMNZTpRnwhG1SBG8eHO/ww
+	 Cu6OWy2NZXKzuorJcPVYPXx5iAg1npsZ2X3A7Ao7n1Opx5deDXTZd3Eoh5qRoqkSTYnFn
+	 VzNohpeUzpq4gYN6C2ljfcySfdwDttTazBkI5oFsCoAQEG8beGu3lyz6FaZ2Ws0x2cw0E
+	 z+4qJOX7I4RJruY9ctYcdVTgMVjPjwGjayx74mGlZVpL6iooKkEnh4dJmwHWq/FIi4aqN
+	 d0cmOe0PRs0sI3d4aRxurM8w4lnx7Uln2EQ40jcNc8TBMZQKKByiBTGDtfwfPaG0cFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eRK17m+F;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTDmm1Zr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F523606A338
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 16:34:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F523606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED0E606A31A;
+	Wed, 23 Dec 2026 16:42:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eRK17m+F
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce1d6df6071so1081810a12.3
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 08:34:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798043672; x=1798648472; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jHwIY/uHnqr9Ln0m5D2V+0XemHC5axZs022TO7OohUc=;
-        b=eRK17m+FjatPklM+tFEpwJ/2i4jarGo9/8j455GmG5h6HZxPqKFH7lGVHe98/GQj1R
-         EsQ15RNqhLoDYx0xjAXoGfHoOZd0xdPauYeiAKJ+pi9KK0zdOuE3U8De9PYG9lC5PKWB
-         DI28cDZlSJH7qyJ7oS114d07NH64V1FmD6rUodmveaBZctSrfxDE6qHVKrJsRqxKY1g0
-         rmUwWCUQPWOzOIgDz63KZ7UI/aIQgFja4kjORpvG4cN6JE4WjJxEmKuw1mMa/0sWaRT4
-         mq7bg/+67EFGDGE4i3zbxCuOHt/WMoynD/9wR5tAuChR3eGqWHP7mj1K82Fr8iYjgicr
-         TYPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798043672; x=1798648472;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jHwIY/uHnqr9Ln0m5D2V+0XemHC5axZs022TO7OohUc=;
-        b=wxFA5IFQrbqh+Uopkt3s2kikneaaTJoiDo7kljg4svsot10wvdjz4kaGbTDrI6JR9j
-         h+8SGcHapfdz1A0gDlt6z7SWkhP9NO6om+XvcvWIGo8qmD0IoG4Cy/AXxV63AwrRmDt6
-         VSJWFSUpUocQCeUbh3OL+Qp66lkbokRpWwz/fPAXmnXqNo2HZpBc+/P0gKJIgDDAD8HX
-         ZOO/WMiFrQ/lVaNLex5hBLZun4EOvlpbH3sK9xQ2WDOr7gcVaWjP+56pq/PalPReFcnx
-         164vGNaYtOhXXJbyaWW//dnd80FTjXi3AhM3VsSrDq5WzD5FksxLURfzVirPEWhq4t1t
-         pBOA==
-X-Forwarded-Encrypted: i=1; AL+hErEcvgkQp/Gs+Ilmf6yb8mdJ0H4ItwA+PyQ4Rv4VCLlBOgbB2T7Ss0obSoT+Pw5ipGIJRfC/cW4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGUY9KQD6nXX431Mqb2+f+fl8vUCyIn6497ms8JYxMuFsI21Du8
-	tNP47uoGx/nDEQL6gfqxaHe/lmwf38Jybu878NIHZChmyw8u+e2OV8Dy
-X-Gm-Gg: AZFdTZd474az2hlyfxPaYetTFSHpXrSaRc+VU2WdJlaMoh/QyW8HQ+kbDAIjD8SzgVc
-	95FntsKsONn8uwSD3AwvnLhuX3/xsqG/Oe7o8iTdOtEQAbIVELrjSYuqrAJarI15qIDZotiHpcB
-	qp5TXScMu87128lDGX2ENg2wKhriyHVCakhpl4EhFh3r7YaQiXhpmViLKL19ceY3ltfqnR/U0G8
-	mYbIVLcTUPGoVt0ofC/Tnt0HQpqSZVlMlW9EF9CUAxcFLB7SAsNbvprO8KPHs99Tfuy+rwxO7g8
-	1LRMJbKZv3VaVYcHwfu29FUyY49JQ5eSNxtGEiP0abpS5wmZ/4jgz+GyEPlv2WwyMwOA80cm1fc
-	UWrhWbxM4jXXiy9HkCKTcjM9kO57dxyUAd+I8+n1SxELnzFwlSArwpjIgK2+FDzX9a6e/lmtd2V
-	pttk12L/bGgWxM7G5OqODSzuU8/S976Kr89Ke071Nncq7GkNWnCYJy7Bnt9isPRujegDDYS8Vu5
-	m0oYe16JjhWNaAZ6ZJst7toER6IVDOsjH2hiDNAOiNlhSAYLJkpibSbSd8CEyf9inHZTGs7yBZq
-	R1GXT72A7AA4eFmtD0asijk48RS/9LHRregdFJ6GAwrLyH9PqGZ4V3Y3DI/zD7egV81LIIQkRSE
-	XsQ7r
-X-Received: by 2002:a17:90a:f01:b0:3bb:fd77:b9ff with SMTP id 98e67ed59e1d1-3bbfd77be96mr412477a91.56.1798043671669;
-        Wed, 23 Dec 2026 08:34:31 -0800 (PST)
-Received: from [127.0.1.1] ([186.153.252.80])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6a30cf5sm24832572a91.2.2026.12.23.08.34.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 08:34:30 -0800 (PST)
-From: Javier MV <javiermv@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
- Lee Jones <lee@kernel.org>, correctmost <cmlists@sent.com>,
- stable@vger.kernel.org, Mika Westerberg <mika.westerberg@linux.intel.com>,
- linux-i2c@vger.kernel.org, linux-gpio@vger.kernel.org,
- regressions@lists.linux.dev
-Subject: Re: [PATCH v1 1/1] mfd: intel-lpss: Register dummy IRQ handler for
- =?utf-8?q?I=C2=B2C?= host controllers
-Date: Wed, 23 Dec 2026 13:33:59 -0300
-Message-ID: <179804363943.12974.15589846603640101168@gmail.com>
-In-Reply-To: <20261219083932.1005277-1-andriy.shevchenko@linux.intel.com>
-References: <20261219083932.1005277-1-andriy.shevchenko@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTDmm1Zr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F2EB1F000D9;
+	Wed, 23 Dec 2026 16:42:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798044152;
+	bh=M/5LUS63JZCBqBICN+LOh/xYTLz/6LdFYrwhRqhMkv4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=XTDmm1ZrIscPnbO3p12Ft81q+XafmZbGrgKvsIkERyrsRON6eHUBoLjn8AM+iNlZc
+	 leZjkU9gyqSM1tNC32xR3ltzuLalUuJ72vEFrjf2/BX934hCnXTu/EI/nbAN0SAo5D
+	 75cfThvmZ6kDuOUCpm3bui+n66PDJtNnWBnFRSdLozL3OQcVEZlvH7rsTRa/jdgd9F
+	 rPe/qBb415vUjr84VjSCZ4/f1Oa9EHrN00noRmsmym04wjcrXMuWhxhgX3yMlQ2V+6
+	 XPYxAxURNiuHdasFYuJZzA/AlEDXmQr2QTTA4DjbSbnzfLlJHA0J5hfCmWFpbHx2Sa
+	 6/37hOANsrpRg==
+Subject: Re: [PATCH net v3] net: atlantic: drop redundant PCI state restore in
+ atl_resume_common
+From: netdev-bot+sashiko@kernel.org
+To: joshua.s.warren@gmail.com
+Cc: sukhdeeps@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Wed, 23 Dec 2026 16:42:30 +0000
+Message-ID: <179804415099.179043.7963477263996002883@kernel.org>
+In-Reply-To: <20261219-b4-atlantic-net-v3-v3-1-554ff351e8e4@gmail.com>
+References: <20261219-b4-atlantic-net-v3-v3-1-554ff351e8e4@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -105,43 +65,120 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Sat, Dec 19, 2026 at 10:39:32AM +0200, Andy Shevchenko wrote:
-> Work around this by registering a dummy shared IRQ handler for the LPSS
-> I²C host controllers before adding the MFD child devices, so the line is
-> never disabled.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-This fixes the touchpad on a Lenovo ThinkBook 14 G4 IAP (21DH, BIOS
-JFCN51WW, Alder Lake-P, FocalTech FTCS0038). I tested it on vanilla
-7.3.8 plus this patch, without my local initramfs workaround.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Boot 1, stock Arch initramfs (intel_lpss and idma64 in it,
-pinctrl_tigerlake and i2c_hid_acpi loaded from disk): the dummy handler
-was registered at 1.010 s and i2c_hid_acpi bound at about 2.89 s. IRQ 27
-took about 118,000 interrupts in between and was not disabled. The
-touchpad works normally.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Boot 2, pinctrl_tigerlake in the initramfs and i2c_hid_acpi
-blacklisted, so nothing clears the routing of the touchpad's pad: IRQ 27
-kept firing at about 18,600/s and was never disabled. Loading
-i2c_hid_acpi at 187 s cleared GPIROUTIOXAPIC on pad 82, the storm
-stopped and the touchpad worked.
-
-Tested-by: Javier MV <javiermv@gmail.com>
-
-Two side effects I noticed, in case they matter:
-
-- When no driver ever claims the pad (blacklisted or not installed), the
-  storm never ends. In boot 2 it took about 65% of one core. Before, the
-  kernel disabled the line instead.
-- The handler stays registered after the consumer driver has bound, and
-  claims every interrupt on its line. Here it was registered on IRQs 27,
-  29 and 43 (00:15.0, 00:15.2 and 00:15.3), so a stuck interrupt on any
-  of them would no longer be caught. Lines 29 and 43 saw no interrupts,
-  even though pad 84 is also in Direct IRQ mode, to line 29.
-
-Would it make sense to release the handler once the line has gone quiet,
-or to limit it to the controllers that actually have a GpioInt() pad in
-Direct IRQ mode on their line?
+- [Medium] The Fixes tag names the wrong commit, and the message leaves
+  out the PCI core change that made this bug reachable.
+- [Low] The commit message describes the failure mechanism wrongly for
+  the current tree.
 
 --
-Javier MV
+
+net: atlantic: drop redundant PCI state restore in atl_resume_common
+
+This patch removes the pci_set_power_state(pdev, PCI_D0) and
+pci_restore_state(pdev) calls from atl_resume_common(). The PCI PM core
+then handles restoring power state and config space. It fixes a resume
+failure seen when system suspend aborts before the noirq phase, where the
+driver's restore left PCI_COMMAND with memory decoding disabled.
+
+> If system suspend aborts after dpm_suspend_start() and before
+> dpm_suspend_noirq() (for example on an early wakeup event, another device
+> failing suspend, or pm_test=devices), pci_pm_suspend_noirq() never runs
+> and pci_save_state() has never populated pdev->saved_config_space. Because
+> pci_restore_state() does not check dev->state_saved, atl_resume_common()
+> overwrites PCI_COMMAND (clearing PCI_COMMAND_MEMORY and
+> PCI_COMMAND_MASTER) and the BARs with zeroes before pci_restore_msi_state()
+> sets DisINTx+, leaving PCI_COMMAND at 0x0400.
+
+[Severity: Low]
+Does this describe the mechanism correctly for the current tree?
+
+pci_bus_add_device() saves config space before the driver probes:
+
+drivers/pci/bus.c:pci_bus_add_device() {
+    ...
+	/* Save config space for error recoverability */
+	pci_save_state(dev);
+    ...
+}
+
+That means saved_config_space is filled at enumeration time, before
+aq_pci_probe() enables the device. On the aborted-suspend path,
+pci_restore_state() writes that probe-time snapshot back. PCI_COMMAND
+then reverts to its value from before pci_enable_device() and
+pci_set_master(), which fits the reported 0x0400.
+
+The BARs don't look like they get zeroed. pci_restore_config_space()
+restores them with force set to false:
+
+	pci_restore_config_space_range(pdev, 4, 9, false);
+	pci_restore_config_space_range(pdev, 0, 3, false);
+
+That only writes a dword when it differs from the live value, and the
+BARs saved at enumeration normally match the live ones.
+
+Also, if an earlier suspend cycle did reach pci_pm_suspend_noirq(), the
+snapshot comes from that cycle instead. So the outcome depends on suspend
+history.
+
+Could the message describe a stale probe-time snapshot being restored,
+instead of state that was "never populated" and BARs written "with
+zeroes"?
+
+> Fixes: 8aaa112a57c1 ("net: atlantic: refactoring pm logic")
+
+[Severity: Medium]
+Is 8aaa112a57c1 the right commit for this tag?
+
+The pci_set_power_state() and pci_restore_state() calls were added by
+8aaa112a57c1. They appear to have been harmless until commit a2f1e22390ac
+("PCI/ERR: Ensure error recoverability at all times"). That commit
+reverted c82f63e411f1 and removed this early exit from
+pci_restore_state():
+
+	if (!dev->state_saved)
+		return;
+
+The same commit also added the pci_save_state() call in
+pci_bus_add_device().
+
+Before a2f1e22390ac, the aborted-suspend path looked like this:
+
+pci_pm_suspend()
+    pci_dev->state_saved = false;
+    aq_suspend_common()          /* no pci_save_state() */
+<suspend aborts before suspend_noirq>
+pci_pm_resume()
+    if (pci_dev->state_saved)    /* false, core restore skipped */
+    atl_resume_common()
+        pci_restore_state()      /* returned early, state_saved false */
+
+On a normal resume, pci_pm_resume_noirq() had already restored the state
+and cleared state_saved, so the driver's call did nothing there either.
+
+The commit message says "pci_restore_state() does not check
+dev->state_saved" as if that had always been true. It has only been true
+since a2f1e22390ac, and the message doesn't mention that commit.
+
+With Fixes: 8aaa112a57c1, this would go to every stable branch since
+v5.5, including ones where the removed calls had no effect on this path.
+Should the tag point at a2f1e22390ac, or should the message at least
+mention it?
+
+Other drivers that call pci_restore_state() from a dev_pm_ops resume
+callback without their own pci_save_state() in suspend look exposed in
+the same way. Would it make sense to copy linux-pci so they can judge
+whether the PCI core side needs a change too?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219-b4-atlantic-net-v3-v3-1-554ff351e8e4%40gmail.com
