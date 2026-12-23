@@ -1,96 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798005247;
-	b=lN7ceMHSgJxij8xDA/S5vMTTS7++uNLZAmU829PeDQVd8BM5Pf1mPEsi2Mqe7qwQIOvi
-	 GBheRFmXgq8kw6zHhmg4mIdqBFh6YoT5SldTTz0TTigkVHwiUOsthZW4DdF/Deri2I7ez
-	 /Z2TZyzW3JgzjrRlNR0mgOCpniOT0DCRBTXV088WlJpBM56dXhyvyXEsXWyJeVeOaVNEn
-	 /ogxSSmuMXNkMQBfxpdbguFa0op/o7+RSjNPzKV5OR691qCnkXVrm7+5oUII0rKLT/3wY
-	 x3VgBV8pWWnLmH2efVyE9NdnSAGgaYVjSV/4M5TIQgAMcRBZnYK0D6jpWfFizJfaT4w==
+	t=1798005405;
+	b=xEIyPMGKloEm96nQTyutNtSvacl89FzV3mxoe3pkFCwdMjCY9o7GHVGFCpFaaPA5wuS8
+	 4ThjC5TgTR02gGqqnbYWzl4GfyAysxT0S6WDraTtgiNkPs1/jUW1aA6TuHNBN4Stjf7rm
+	 p5X3ysk3QSPVcHe+/eWODlTYlz4D8kegYw/W9g/c1431j9baQzdmhJE3mjaBPqpP2r6dR
+	 1cmDbVfQYEsM1evs7zBq1sr2qgyPrANyzmiqbARRBt4mpQ1obU8PYv/6MLZaeKDjNnc7G
+	 hB2w0Nx2Ss2O2X1CZpOlAaivEWDKG0/MRYqwwKuN2di7DXccm2VQjsBHcn54bnoPsCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798005247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798005405;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vrGI2jAV2Z0cFsrWrkXYwxeWDxsB7IwI/XR3AjUQ+d8=;
-	b=cIFdMBxnRGwQgJrwaj/ov9OZYEGm9yj4wkRI3LJ8mUdOFp/COo4FF9KoBtapGrH8BjA4
-	 insTazSawY5EuU4d2v9AhT5RifezHXJAsCqTWCu0BAGzSnBrHN4+N86pOv58QJBKL4MDC
-	 9TQo/j1vUIr+IEJfbhEU7MkVFyZpykhu+lTYhfEQFXATCuT/Wsb0/A8XAhUhS/O6X44he
-	 //OkTo0cZeLtvZO2QqREtWSkpdVmqGjmbjf3RrQ3W2i92BYkRw4f287OI5w4+7Mj2Rqkg
-	 u/gOKMRcQAybAcL9h/BdZ6os8yZ3sqw6Uv6mUP77JRcKzcF/88MIvHf45WQA5IROLiQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=bh2QthhyyN0xfU0neEosovCGjKY5tQKqQktKl+x6ahQ=;
+	b=MkR5UIDABfLGlbsK9JogE8m80QXk7KPjFCTLvd111pNXcNJAWAuKnVqVHyxxIq8VcdrO
+	 ioROzb2zOPwmmyaN2WXHs3Lt6apBkQWzTysZMk8/rnxhMIKlJCYvQKAADdG4lw/ojsU86
+	 T0zZ7d+RK0UcBrP1HHSZHheFx/TMGvAw84mZp2uVMB+kwA1sRvf0lsUHgVLVXp0JXh+sc
+	 k63loPZMajDr1aDUYBa+dF3ecAygR90WXOR3d/S33najFz7TU5AI2jUS7kBC5Sxl9jWeG
+	 Aeg+W0M+o/64p7BHj6fXYZks3kFLahkyUb8u/G9OlPN9Al0jcu2iSe3rdIfgMqEqjVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q7w7eUvK;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RqL9mGt6;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BE05606A31A
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 05:54:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BE05606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE98E606A31A
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 05:56:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE98E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q7w7eUvK
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f717c96531so10129455ad.3
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 21:54:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RqL9mGt6
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdc862b885so14729915e9.2
+        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 21:56:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798005246; x=1798610046; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vrGI2jAV2Z0cFsrWrkXYwxeWDxsB7IwI/XR3AjUQ+d8=;
-        b=Q7w7eUvKjg9FTh2ZUqSKfrpsc90pNOU5xzpwDSkpGy07ZvZyDEqYt0MBIhYegeSM/C
-         3kpAIJi8OlKpab7myH88iMVJPiZCk9ZhGufHe7v/MK8NSvR3YDLfPsJ3qpen/XsFsqrp
-         652OHBMXeyzhFBCrFChyA9YTO3GeYnHImWlR/UqDLwUZkVjjltO+rMhNaXyf0UaZwAwl
-         0A9uUiwRnsQa82zVzLWn9PNXYsSA2cHDToxL4ivaSadzN0Ouhire1a6eKZNK0Fmfkdly
-         60L6J7hIhNXZkuMwfWXH+5l05pRWbVIHeZcoiqnx8ZW5lho4NSBXej9hksKMjwWDf+H5
-         r5Rw==
+        d=gmail.com; s=20260707; t=1798005403; x=1798610203; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bh2QthhyyN0xfU0neEosovCGjKY5tQKqQktKl+x6ahQ=;
+        b=RqL9mGt6tlErAvAGviVvQU1G7dmQyY/88/4P3BgUn9IaOtbHKMohi4jmntKzuiVmqp
+         yb6fMsrvgV2L7eLGe8tCgTnPSSOgkT6Xrct9aDyrBt6RtDhsX8oxF1hf9ccdRRGx4Rny
+         0UgtOqHzo/x7ydeG1wVWrH/Cy+iQ8TndUyymcyp9lHYCuhj3RhOpZBEW2BNPbiS0zHkQ
+         BjHH+Dv99HPS6rkZemwGziBROJ+iEgGNRUcnRv/s+K9p+8E9rvBmXNEHh+bTbeJB3EaM
+         EwaWedrQudX675gJoErBKxk0bhmE4GDbqddzAJeZeERDsikNLKGiC5LkjqG7Ln3AMst4
+         pxqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798005246; x=1798610046;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vrGI2jAV2Z0cFsrWrkXYwxeWDxsB7IwI/XR3AjUQ+d8=;
-        b=zClZiiGNi4o8gY+JD/shm8nNDgpuv/TUD94dHECyHjdi2F/kGVAkdUYKULiUNOyT8p
-         LY2TA0NXElhdyJVhppX/Oje4xvHUC/Wib/X1rDyg7rdnSoJHmnGbrIybZfszV4ivTG8P
-         uaOnKp/W5t3zG+0EGqOJUA1l9p3wgQSLtthB8EXP3sLWaS2wA/Z/wqBZccJ6eKumKKAf
-         zpoZvRUqQ3VnUUTyrLR1fiwuZg8ckJd3PDdsWQYWqRA1P5yfrDDvf8hBMbDMxuOisEcf
-         xzm+0lyb9tir+AS+2wx1HfJ4raH+R+gM2JhHHAHNNrR36TQj6Y84n0zti9ay+JzEhtAX
-         IOrw==
-X-Forwarded-Encrypted: i=1; AL+hErGBwjBUDjXQ/xdtX/jqc+AlrG004wxCr6DCB8K5DxHliEyCEoyg9iB4/fY2zHe3SgMr//uAatU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG4KF4evaIN8VsJB7byAqkdj25bBu98iv42XvOfa4yZjP4ZPubZ
-	4gwX9GiVAQqpWHdxGayv64DuqvneWQU36tjliQ+FVfXJfc0J81aIyCBR
-X-Gm-Gg: AZFdTZfbvOzCb4GhnilnG8yA1T6Z7rxT4KuuWGsQTAeDCjHsy4M9zkIO1wFUV+arWp2
-	zHgxhnpjxEuSlUMsP497CnhWKfBf9861Ukee0Z1iCqDK1nccI7+EjMnGCWJJ/+1/DqlKGj33NdB
-	oeMWDJZU5Tmus7y/ZtY59qHScvgAH1leebZdkNJ5FbZgtDAsotYFVEpwVmZcyoKe5JOvNHlYTDy
-	MtT5VG70KO/oNI5QMRxhJIPMvRdV/IpgYY8DwRL6GLmrY8CHj7bfiPto6GsiIXm26Y2HgL9Xkzk
-	kyhyhkFSWJEcJZQlvnlPElk0pJbk2Yfzza9iSUNqn0FliAegwXy5yLU9NwhSpku273EBYexs2k3
-	70LRPL7XpnrcLg6TyD1iVEDnZjSTX9KSCa94D11weU6JEKcY2POumjKrtU/NhaVIVR0rgrJ8rF9
-	dYI1bcdTxsOpuXLQyF2sgAKZzNlty9crEQBQxPYhZ2/rVgFrkaIK+aFC8WrBF7XOWSp+Qar7pHw
-	Q6A+bXoGmzlUCV+nijZnj5dojRQCMgK+Aw+hymwBThCDQPPEfoZYB/Oj+7m+/aoEoHrKMzjeHjt
-	S3nJVPOloVARH0EPF5cvp4Zgb2sTaWdxgRy91jTeDxIjII8l8Nbd/gBVgRoCEQ==
-X-Received: by 2002:a17:903:2284:b0:2f7:12b2:59fa with SMTP id d9443c01a7336-2f77210dda1mr35683275ad.18.1798005246084;
-        Tue, 22 Dec 2026 21:54:06 -0800 (PST)
-Received: from dell.vpn.host.chaitin.net ([188.241.6.34])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm84947735ad.19.2026.12.22.21.54.00
+        d=1e100.net; s=20260707; t=1798005403; x=1798610203;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bh2QthhyyN0xfU0neEosovCGjKY5tQKqQktKl+x6ahQ=;
+        b=rvTY6Q/GP7caHwhI6zr+YGM7eXiUZBGy6xye5wYDLB8vOVqnV3DlW4Uzv2bICBXFRE
+         yD/e4zn7dpe6ZxQIpS9prNgCM02FZmTjcKxBPX9KeaTblfQsAYS7LQHyFDUL+Yf9Zt8x
+         JW7GvRqEJkbkt8ejO0gA2pfQUVfTtObadDQQrNTqO6S6AfSmQP5ZzY32ALqvOp0ciZV3
+         dXm4JuCSduko41WNYkO4M8tUfnA3kF9OXEuf/VoCWtaNnM8uRmfJB8jQ/T9tPlB8JDCT
+         QplQ4enLmDR3LE8o1WejXY22xLKcvdiC1Xmnkrc9sxrEHh0fx5cjfhDxhkPErlxIIY9k
+         WRbg==
+X-Forwarded-Encrypted: i=1; AL+hErEbLGevnD7YBjw/0/dcrU8iyiXMRB8rdluHl1gRIGWGYHmC3CJa3B7cn6MM7ETGpjpqs5qPfAA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJAs7V0ZE7hBthXWR5lGoXHPy4wAHrU3zlHGkwqxD97PrYIwOs
+	sK3wK4IJKa3EcdyB6mUi2HDIgP5QVNjOsvHVWsP2yqF1Fb4WCfsLlG0E
+X-Gm-Gg: AZFdTZeRCzFLA9lew1quiVU2EXbv97CGVbzTQKkjEjLVyJm5QQpkIPqFnz1pzL3DsQw
+	PwARcW3+o0glB+EJ4D+P7w86GD+eqo52nsSY29lylYltnnmyUmmTa+YLSPogxWODcEytAcOhf7e
+	wRRCHqpHvfhLY/kJPQnhCirtzMsddpl9LpF2SuwYkOKeqc+VMtG+ksy/Dn4KjrVfmD3szz1oRU6
+	iwVB4YaI48CPwrpvP03k5nu3A2dJEAXsrlbcQzX/3FMuiAza5HLJVrr/eAd2fdx9wf3gZsUE7Vt
+	W8qXstB1J32vCoP1IlPOpSN169ViqRnE1osBmNmel26zLPre01AAH16IWodeHiKsMe+I687IIbU
+	by+BWbSEYeNvC7ehHNx0lqkamgTgQ25h9SJBnIGo8BFH7ym6V4KTKbUVEiLEvyQzjmSVjAooHXr
+	yLJfsewRxQ+X9yDgi1e2HJFK94zVPqjbkagBMKeoNpYlAtrXPt7WYGQRv7e0rHNlut7FWfVt8Uc
+	CUAO6aPf1qV4m78iH52dMN3jVXpauR1FtqVZAA8GuB37lTCS7mts/p7N2ggQvuE2J+8ApEay2HG
+	7rdJl1oJEeSe+B08nby+k3WFSIkwfOYQ2Hk6XPZH+4ZPsC/9I1M2PUq+5pNrHra4iIt3Z6OMWZ3
+	wLRHtkpNazbEt4g83cu7QSIblU7mNaHdPb1lOvw==
+X-Received: by 2002:a05:600c:6287:b0:4bc:c059:a349 with SMTP id 5b1f17b1804b1-4bdcf895608mr73710825e9.7.1798005403110;
+        Tue, 22 Dec 2026 21:56:43 -0800 (PST)
+Received: from torre-GIGABYTE-B550-AORUS-ELITE-V2 (212.pool95-21-2.static.orange.es. [95.21.2.212])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46fbcbdsm161535605e9.4.2026.12.22.21.56.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 21:54:05 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Paul Cercueil <paul@crapouillou.net>,
-	Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Joshua Crofts <crofts@kernel.org>,
-	linux-mips@vger.kernel.org,
-	linux-iio@vger.kernel.org,
+        Tue, 22 Dec 2026 21:56:42 -0800 (PST)
+From: =?UTF-8?q?=C3=93scar=20Meg=C3=ADa=20L=C3=B3pez?= <megia.oscar@gmail.com>
+To: Dave Airlie <airlied@redhat.com>,
+	Gerd Hoffmann <kraxel@redhat.com>
+Cc: =?UTF-8?q?=C3=93scar=20Meg=C3=ADa=20L=C3=B3pez?= <megia.oscar@gmail.com>,
+	virtualization@lists.linux.dev,
+	spice-devel@lists.freedesktop.org,
+	linux-kernel-mentees@lists.linux.dev,
 	stable@vger.kernel.org
-Subject: [PATCH v2] iio: adc: ingenic: request IRQ after setup and guard buffer state
-Date: Wed, 23 Dec 2026 13:53:57 +0800
-Message-ID: <20261223055357.2121652-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+Subject: [PATCH v3] drm/qxl: fix lost release ring notification in garbage collection
+Date: Wed, 23 Dec 2026 06:55:54 +0100
+Message-ID: <20261223055621.431448-2-megia.oscar@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261223055621.431448-1-megia.oscar@gmail.com>
+References: <20261223055621.431448-1-megia.oscar@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,116 +103,70 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ingenic_adc_probe() calls devm_request_irq() before mapping MMIO
-registers or putting the hardware into a known passive state. An
-interrupt arriving early during probe can access an unmapped adc->base,
-and a spurious or late interrupt outside active buffered capture can
-dereference a NULL iio_dev->active_scan_mask or read registers while
-adc->clk is gated.
+After further investigation, I have discovered the root cause of the
+stall, which manifests as the following error:
 
-Request the IRQ only after hardware initialization and IIO device setup
-complete, return IRQ_NONE in ingenic_adc_irq() when
-!iio_buffer_enabled(), and call synchronize_irq() in
-ingenic_adc_buffer_disable() after masking the interrupt source and
-before disabling adc->clk.
+    [TTM] Buffer eviction failed
 
-Fixes: b96952f498db ("IIO: Ingenic JZ47xx: Add touchscreen mode.")
+I observed that upon exiting qxl_garbage_collect()
+—just before the error occurs— the state is as follows:
+
+[   45.461983] qxl_garbage_collect gc end prod=3685 cons=3685
+               notify_on_prod=3686
+[   45.483887] qxl_garbage_collect gc end prod=3688 cons=3688
+               notify_on_prod=3689
+[   45.519273] qxl_garbage_collect gc end prod=3692 cons=3691
+               notify_on_prod=3692
+[   61.996800] [TTM] Buffer eviction failed
+
+This indicates that the host has pushed new data after notify_on_prod
+was assigned. However, this new data will not trigger
+a notification, thereby breaking the notification chain.
+
+After assigning notify_on_prod, a memory barrier must be inserted
+(the order is critical), followed by a re-check to ensure that
+prod has not changed; this guarantees that notify_on_prod holds
+the correct value.
+
+Fixes: f64122c1f6ad ("drm: add new QXL driver. (v1.4)")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+Signed-off-by: Óscar Megía López <megia.oscar@gmail.com>
 ---
-Changes in v2:
-- Drop IRQF_NO_AUTOEN and enable_irq()/disable_irq() in favor of
-  checking iio_buffer_enabled() in ingenic_adc_irq(), as the hardware
-  interrupt source is already masked in JZ_ADC_REG_CTRL (Jonathan
-  Cameron).
-- Add synchronize_irq() in ingenic_adc_buffer_disable() after masking
-  and clearing the interrupt registers and before clk_disable(adc->clk),
-  since adc->clk gates the SADC peripheral clock in CPM CLKGR on JZ47xx
-  SoCs (Jonathan Cameron).
-- Simplify devm_request_irq() error handling to `if (ret) return ret;`
-  and keep a blank line after the platform_get_irq() check (Andy
-  Shevchenko, Joshua Crofts).
-- Drop Joshua Crofts's v1 Reviewed-by tag due to the reworked IRQ
-  handling.
-- Drop the trimmed synthetic KASAN snippet from the commit message and
-  describe the NULL pointer / unmapped MMIO failure modes directly in
-  prose.
-- v1: https://lore.kernel.org/r/20261221161034.557248-1-0xbeac@gmail.com
+v1: Check if prod updated on qxl_garbage_collect().
 
-Testing:
-Found by code inspection; not tested on physical Ingenic JZ47xx
-hardware. Compile-tested with W=1 and verified in an x86_64 KASAN QEMU
-guest using a synthetic OF overlay and IRQ injection module (reproducing
-the NULL active_scan_mask dereference in ingenic_adc_irq() before this
-patch, and passing 10/10 probe and post-probe IRQ iterations cleanly
-with v2 applied).
+v2: Updated Fixes and Cc.
 
- drivers/iio/adc/ingenic-adc.c | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/qxl/qxl_cmd.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/iio/adc/ingenic-adc.c b/drivers/iio/adc/ingenic-adc.c
---- a/drivers/iio/adc/ingenic-adc.c
-+++ b/drivers/iio/adc/ingenic-adc.c
-@@ -109,6 +109,7 @@ struct ingenic_adc {
- 	struct mutex lock;
- 	struct mutex aux_lock;
- 	const struct ingenic_adc_soc_data *soc_data;
-+	int irq;
- 	bool low_vref_mode;
- };
- 
-@@ -784,6 +785,7 @@ static int ingenic_adc_buffer_disable(st
- 
- 	writeb(0xff, adc->base + JZ_ADC_REG_CTRL);
- 	writeb(0xff, adc->base + JZ_ADC_REG_STATUS);
-+	synchronize_irq(adc->irq);
- 	ingenic_adc_set_config(adc, JZ_ADC_REG_CFG_TOUCH_OPS_MASK, 0);
- 	writew(0, adc->base + JZ_ADC_REG_ADSAME);
- 	writew(0, adc->base + JZ_ADC_REG_ADWAIT);
-@@ -801,10 +803,15 @@ static irqreturn_t ingenic_adc_irq(int i
- {
- 	struct iio_dev *iio_dev = data;
- 	struct ingenic_adc *adc = iio_priv(iio_dev);
--	unsigned long mask = iio_dev->active_scan_mask[0];
-+	unsigned long mask;
- 	unsigned int i;
- 	u32 tdat[3];
- 
-+	if (!iio_buffer_enabled(iio_dev))
-+		return IRQ_NONE;
+diff --git a/drivers/gpu/drm/qxl/qxl_cmd.c b/drivers/gpu/drm/qxl/qxl_cmd.c
+index 0be2c4334b74..514dbfc06505 100644
+--- a/drivers/gpu/drm/qxl/qxl_cmd.c
++++ b/drivers/gpu/drm/qxl/qxl_cmd.c
+@@ -160,10 +160,20 @@ static bool qxl_ring_pop(struct qxl_ring *ring,
+ 	spin_lock_irqsave(&ring->lock, flags);
+ 	if (header->cons == header->prod) {
+ 		header->notify_on_prod = header->cons + 1;
 +
-+	mask = iio_dev->active_scan_mask[0];
++		/*
++		 * Order the store of notify_on_prod before the re-read of prod
++		 * below, or a release pushed in between is lost for good.
++		 */
++		mb();
++		if (header->cons != header->prod)
++			goto clear;
 +
- 	for (i = 0; i < ARRAY_SIZE(tdat); mask >>= 2, i++) {
- 		if (mask & 0x3)
- 			tdat[i] = readl(adc->base + JZ_ADC_REG_ADTCH);
-@@ -843,12 +850,7 @@ static int ingenic_adc_probe(struct plat
- 	if (irq < 0)
- 		return irq;
+ 		spin_unlock_irqrestore(&ring->lock, flags);
+ 		return false;
+ 	}
  
--	ret = devm_request_irq(dev, irq, ingenic_adc_irq, 0,
--			       dev_name(dev), iio_dev);
--	if (ret < 0) {
--		dev_err(dev, "Failed to request irq: %d\n", ret);
--		return ret;
--	}
-+	adc->irq = irq;
++clear:
+ 	idx = header->cons & (ring->n_elements - 1);
+ 	ring_elt = ring->ring->elements + idx * ring->element_size;
  
- 	adc->base = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(adc->base))
-@@ -896,6 +898,11 @@ static int ingenic_adc_probe(struct plat
- 	iio_dev->num_channels = soc_data->num_channels;
- 	iio_dev->info = &ingenic_adc_info;
- 
-+	ret = devm_request_irq(dev, adc->irq, ingenic_adc_irq, 0,
-+			       dev_name(dev), iio_dev);
-+	if (ret)
-+		return ret;
-+
- 	ret = devm_iio_device_register(dev, iio_dev);
- 	if (ret)
- 		dev_err(dev, "Unable to register IIO device\n");
 -- 
-2.47.3
+2.56.1
+
