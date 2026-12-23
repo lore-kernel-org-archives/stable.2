@@ -1,95 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797991157;
-	b=ELlX1oOXCt4Sa0hHN6UNZnmjFH9cjuuBy7hagp3ikcyqs+D5mQX3NK702VMeJ0XD9J6T
-	 5v+lP7Mktm6E8NCusAQ2rqPtgXoxc9h41fbeMqVIpZ6X7Akznt8GEFB7yvbxyvZjHOJ+h
-	 vOPMAZ3pV9DFRky7MBieYc/CSDTRIl/P587C4mOgW8V733/fbAYsSSx9vrhNoDD2a2D3W
-	 zYqtsQ2S+Q+vRyfseLGXYJYNhrXJT3qaCg+Z0vDTnfKONKpc2H3P8GVgn/bAfzR/SWwuW
-	 Mj2ZLZmK3bi2BYmSh1x39jkAw9AZFZ/2WnhTn/AOyc3Y+6UgAkvdmtulOG3GUPRxGWg==
+	t=1797991660;
+	b=lW+FbNF8Nn52BDmeUVzh7B5EzRk80ozejXGfSdCG4FmK98DyxJbbxDpMEqqls0qDtvPI
+	 2MX0AZUdJQBf8hhhH84iyCKeflxky46ZKuB6J1aOa7tzLiTj8ReXiTBRD3u6wWaxFuzRR
+	 bbD2zWEsPd4RV7FCPO2cUfB4C1/N+LmW/NlnlG2I4+6RuO2F7AJLhaGA/Ftdsix9jjMjz
+	 8nK6Qlc8yCsN8VR7rgRDxkE001cbRPg8ETyi8G6XJK3sY5hyDzCCEnv1wvp6GAc51ib2V
+	 apPWtF12d13INFi9w2bPuNBaih4XmqjBEMMGPo6wJm6M/xj1rxVY3S7H23kSwtAYUmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991157;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991660;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=D4QA2GWmbgFH4xE0jk8JBdWcxmDRWL6bzWAaW7xnGZI=;
-	b=ung5bxDCkpJGDewn1tGnVY1z1pRGhu7Bdn15dqTz87REP4wAjKyes0kvMMk6rea1A4FD
-	 0RNhUJ59wSjW8kMYEg0Mm/P/nc/EmdtgIWbdKUD7hc1n9ZBT5wOE0G4f9R5M+h509Ouru
-	 odEeFOB/Cr//nbgnFnOX7KTXgM6LWV0eWYFIN+a8TQbgeX2vpjUeLp4/PNVqm41Mgzx8b
-	 jvRcQNXsdYlqBrW5LzrqwPsPiGPowshJ1Cvlg5W6Bu8T5o94a1r0w3x/YV6gOY/u+2WKR
-	 SiTU0ZhFTt5MS/cDOr9xYdpr6jZQeL8W/oPKIFcUzE7Ic3ktXtRzi0ObCix4qefZEvg==
+	bh=uCx8hw0k9pMlPDR5qEpV+i8XZNmqX43eM/ArdTwGDLA=;
+	b=wr5Me4UEjZt05DopHh7ja7jfkikNZQe0+Qgt3seqSUJ60/vyOz24agWD+G1jV8n69nZ+
+	 wJ+H/hzGINKUdF5JGEByXrDx4UTZS/pgUOj3VXoKmOQyAiXcpb3KVMYFvhI3HYGTzoDAC
+	 f45lwUXmzeL8slEWdjvBRPPYzvA7vkQaxEmTcEfKRGuNfT3ko4sLXDeIcpDYAgxKiWTT9
+	 yCcJBUdzEphLyLqNNo9INYTs/HGFUYGOGPJTevqsRSXFd99BSlKyb0nD3PjQ7YlmbuLsn
+	 SRxzFnKPhRQgZAoEIWvNtTfT0fMcwdsKBJEmwoPn5/O7BBNQkI8Q8Qgcvs1aI39eGSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=78researchlab.com;
-	spf=none smtp.mailfrom=78researchlab.com;
-	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=X0JlOYW3;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PQDAI5zW;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650C7606A333
-	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 01:59:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 650C7606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=78researchlab.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=78researchlab.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AECAB606A333;
+	Wed, 23 Dec 2026 02:07:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AECAB606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=X0JlOYW3
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38d03109f4cso1040619eec.0
-        for <stable@vger.kernel.org>; Tue, 22 Dec 2026 17:59:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PQDAI5zW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1797991156; x=1798595956; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D4QA2GWmbgFH4xE0jk8JBdWcxmDRWL6bzWAaW7xnGZI=;
-        b=X0JlOYW3EJdq6INBUGvK69rLPHWhRRodfnoaIyt8A4bdRqCdYrBsJCeIumYjQuwJ57
-         hS4hA1CEt40Q+6hR3XwtfnxMmdIbDnkNSkeDgTuS6gvYqcswtGvx2KwL+xBlVmVpabwR
-         rVseQW8qDoiUAfqQey71A5YNonv+1itHvYS0guDH9MKd3SwB4COXuoROSjGQdw1MPIY7
-         ua4GnVFz71NYXZAqrgug/DbLDIdQg3s1ojfnq2CwthshjZOVXEy9Djdt9b2Q3Tk/pRQc
-         NaGj18u07/yJE0238rB7TvSTLr9IrFXUIzig97ITYL6T+3UjTU0pGtJRh6NalYjA0tsw
-         Xckg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797991156; x=1798595956;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=D4QA2GWmbgFH4xE0jk8JBdWcxmDRWL6bzWAaW7xnGZI=;
-        b=eBrZTxKeVmH8rfuBh4MwK01+C3A4b6ebGm84yXJb9/b/wkzENS0w4eGjJDy3l8o547
-         dbnLgE2JVyTi2z+FVpNrwKEPeKElQ0vgql2YP8jNe2T2jlOAaKQ0R8baDTJK7nZzfihH
-         af3l/lqAqH+X99vEttJLa3DA1U/9SNMe03UE44ZyXjRfL8/tqyY//Tn36DPckXD1nK6B
-         8VqMz6m4/JsmHHH+xnkKQzaUWPsM7OAQPHqVX4llm8gPfQG1yMwdpWM0zJyZGJZPHVOq
-         kHRt6agLYKoJvt3AdKM9g8YvBb8Np0AGfwN46UDn1I+WALqsCNhbgDzEm4e6/2KXhC2V
-         sfyg==
-X-Forwarded-Encrypted: i=1; AL+hErHEWGyru3J/j9BEmc0V+yhBz2K8WGQjvZi/5lso2kEm5C7geAlslZJB6ehS4Zw+os+UnFI36qU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHPj7hqNYXMnGTK5GKpwxVjxslchtPyHftb0iw98SA0QGZ3TuD0
-	Jle+4Hka9imE80jSMFHiONwpUVf8K/oYcPl6GbQUKqKOgfacJrEvCjMGr4oJtgB2eoY=
-X-Gm-Gg: AZFdTZdZbWk0cTedvlF9WDr3VEkXh7S+YFSLQLTykxG5nDrQeBVtZKdqR9yNC8NvMJa
-	0b+vDCsD1Vc4u1LQ4Co8gvvuU0XA2Q2oaR1yj3BkRcg7I/G6OVZpSG0k89LRiiw98h/ntvK10C5
-	Vq+rD2AcySgRGkK0LwIsz9PiBidLto+EhU/jLgI+GStSgSZV4rRC2Av/OkE53+3jfltQOoaVWE3
-	Ji730GRagh1Q8coKnClMqegJyenV9iw7aqONuITSgcNfZr7ElZMW6pGrJskLLqzzMLAMfyhU/6G
-	ltQ+uKrrKkLCBFCj/GeT15iw8mX1R/VXIlaNhJTQn08P7w+P85FGCrhuaQPC/hnwD1IxprRwA3S
-	FOoUCmqDsBt5qPA0pTFlq6uIvQXjgY36BahwgLwlkRoeXUJA13zRqqVMFQgt2ptgddOpMTZ+Tkw
-	DkfK+ayKwIu7UZKccK7sJ8PM/BlwIzc2Yp5ir4wvmUGrLVSIaqGcGePdZykG2WtXbOwlbxOdlah
-	HG7ftzg/bi2zTFu7xJ3K7f1LKTmGolZjmUGB9n5mlsVpYZmQevy8bkgOixp1vwlKYeZyvQ/dKoH
-	ivPyPB5eSRnRb9N7jczxjd5DwJ8USplvmZ4CGRzJlBOqDBB0CgV5er4Qcg4oeGesTb8HLerVvdL
-	SKcU7J59tucRxeOfMQBOgYQ==
-X-Received: by 2002:a05:7300:d0c:b0:38a:59bd:592d with SMTP id 5a478bee46e88-38b1429a18emr5789585eec.0.1797991156349;
-        Tue, 22 Dec 2026 17:59:16 -0800 (PST)
-Received: from Dellsktop.tail980dc7.ts.net (mail.purplehound.io. [59.15.227.117])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm10615288eec.3.2026.12.22.17.59.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 17:59:16 -0800 (PST)
-From: Yonghun Shin <choam2426@78researchlab.com>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org,
-	Yonghun Shin <choam2426@78researchlab.com>
-Subject: [PATCH] ksmbd: apply the remaining byte-range lock checks per open
-Date: Wed, 23 Dec 2026 10:59:03 +0900
-Message-ID: <20261223015903.18353-1-choam2426@78researchlab.com>
-X-Mailer: git-send-email 2.47.3
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797991660; x=1829527660;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=uCx8hw0k9pMlPDR5qEpV+i8XZNmqX43eM/ArdTwGDLA=;
+  b=PQDAI5zWIH001KuZw+ZUVpuq4IO/Fh8ig2XGKJECvKpYLgFdJPm/X6+6
+   QZcEdDq4OtHI+IcznNt2+RG3WqXH5hQxeeE9UDsO33z2NMINrR70/QV4n
+   lLvYimlG7CyAVNTP6obU2kpGO1QVRbnU3IrogASlfYOr8llOLViZy0MGi
+   DZIxPOrAEPBNrEYdu/XbMVe7gP6LQVLgHpr/5chtYl0Ia+j/7YrE3OStL
+   PSnmBwNPiUoxnyq7HQIGZEKkVObfuhNP40lxN7TW4yrsGUS9IluHBJb+U
+   kE8AWrhauMJMymSOnxTOiyLffYzfEGQtc7mlPF75VTYCnYHVVrvjCcFsU
+   Q==;
+X-CSE-ConnectionGUID: OcTSNIF3TxGOQjZDpK8zLA==
+X-CSE-MsgGUID: GCkNu3lUS228nH5LIazYOg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7022522"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="7022522"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:07:40 -0800
+X-CSE-ConnectionGUID: K/DVxfSKQ5m5rwCgjR+tBg==
+X-CSE-MsgGUID: azjERRa3S2ur9jlRbJJjRQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="19890591"
+Received: from emr-371.sh.intel.com ([10.112.106.129])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:07:37 -0800
+From: Baoli Zhang <baoli.zhang@linux.intel.com>
+To: intel-xe@lists.freedesktop.org,
+	intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	matthew.brost@intel.com,
+	thomas.hellstrom@linux.intel.com,
+	rodrigo.vivi@intel.com,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	arvind.yadav@intel.com,
+	himal.prasad.ghimiray@intel.com,
+	Baoli Zhang <baoli.zhang@linux.intel.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/2] drm/xe: Fix NULL sg table dereference when binding a DONTNEED VMA
+Date: Wed, 23 Dec 2026 10:07:23 +0800
+Message-ID: <20261223020724.3967107-2-baoli.zhang@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261223020724.3967107-1-baoli.zhang@linux.intel.com>
+References: <20261223020724.3967107-1-baoli.zhang@linux.intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,133 +92,162 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit bfefe7354319 ("ksmbd: apply byte-range lock checks per open")
-made SMB2 READ and WRITE check byte-range locks unless the file itself
-was opened with an SMB3.1.1 POSIX create context. The other callers of
-check_lock_range() were left as they were: truncate (end-of-file and
-allocation information), FSCTL_SET_ZERO_DATA, FSCTL_FILE_LEVEL_TRIM and
-FSCTL_SRV_COPYCHUNK(_WRITE) still skip the check whenever the tree
-connection has POSIX extensions enabled.
+Syzkaller hit a WARNING and then a NULL pointer dereference in
+xe_pt_stage_bind() on Nova Lake. To reproduce it, bind a system memory
+BO, run the shrinker with "echo 2 > /proc/sys/vm/drop_caches", madvise
+the range DONTNEED, and then unbind part of it:
 
-The tree flag only says that the client negotiated the POSIX extensions.
-On such a tree an ordinary open from one client can still truncate,
-zero, trim or copychunk-overwrite a range that another client holds an
-exclusive byte-range lock on, and a copychunk can read from a locked
-source range. A WRITE of the same range through the same handle is
-correctly refused with STATUS_FILE_LOCK_CONFLICT.
+  WARNING: drivers/gpu/drm/xe/xe_res_cursor.h:219 at xe_pt_stage_bind+0x1d31/0x20e0 [xe]
+  ...
+  Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP KASAN NOPTI
+  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+  RIP: 0010:xe_pt_stage_bind+0x1b0d/0x20e0 [xe]
+  Call Trace:
+   bind_op_prepare+0x345/0xae0 [xe]
+   op_prepare+0x941/0xab0 [xe]
+   xe_pt_update_ops_prepare+0x3ab/0x650 [xe]
+   ops_execute.part.0+0x2cf/0x1cc0 [xe]
+   ops_execute+0x2f0/0x470 [xe]
+   vm_bind_ioctl_ops_execute+0x39a/0x770 [xe]
+   xe_vm_bind_ioctl+0x1ebc/0x2460 [xe]
 
-Make these checks depend on the open, as READ and WRITE already do:
-skip them only when the open itself carries the POSIX create context.
-For copychunk, check the source and destination opens separately, and
-always validate the chunk ranges before the lock checks.
+The shrinker moves the BO from XE_PL_TT to XE_PL_SYSTEM and unmaps its
+sg table. The partial unbind is a remap, and the new prev and next VMAs
+keep the DONTNEED attribute. Since commit 23fb2ea56cb4f
+("drm/xe/madvise: Track purgeability with BO-local counters"),
+vma_lock_and_validate() skips validation for a VMA that isn't WILLNEED,
+so the BO is still in XE_PL_SYSTEM when the remnants are bound.
+xe_pt_stage_bind() only special-cases purged BOs, so it passes the NULL
+sg table to xe_res_first_sg().
 
-Tested on a KASAN build with a test client that takes an exclusive lock
-on one connection and modifies the range from a second connection that
-negotiated the POSIX extensions. Before this patch truncate, zero data,
-trim, and copychunk with a locked destination or source succeeded in
-10/10 runs each. After it they return STATUS_FILE_LOCK_CONFLICT in 10/10
-runs each and the file is unchanged. Opens with the POSIX create context
-still skip the lock checks, and trees without POSIX extensions behave
-as before.
+The check is on the VMA attribute, not on the BO, so this also happens
+when another VMA keeps the BO WILLNEED.
 
-The problem was found, and this patch written and tested, with the
-help of an AI assistant.
+Fix it by binding a BO in XE_PL_SYSTEM the same way as a purged one:
+clear the PTEs, or use scratch PTEs on a scratch VM. Add
+xe_bo_is_no_dma() for this and use it in place of the purged checks in
+xe_pt.c and xelp_pte_encode_vma(). A bind only sees a BO in
+XE_PL_SYSTEM if it skipped validation, and the move there marked the BO
+evicted, so these VMAs get rebound to real pages once the BO is
+validated again. A DONTNEED BO that is still in XE_PL_TT keeps its
+mapping.
 
-Fixes: c36fca8630dd ("cifsd: add the check to work file lock and rename behaviors like Windows unless POSIX extensions are negotiated")
-Fixes: 8b57448a147d ("ksmbd: honor byte-range locks for zero data")
-Fixes: a72692c5bcab ("ksmbd: support file level trim")
-Cc: stable@vger.kernel.org # 6.18.x: bfefe7354319: ksmbd: apply byte-range lock checks per open
-Cc: stable@vger.kernel.org # 6.18.x
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Yonghun Shin <choam2426@78researchlab.com>
+Fixes: 23fb2ea56cb4f ("drm/xe/madvise: Track purgeability with BO-local counters")
+Cc: stable@vger.kernel.org # v7.2+
+Suggested-by: Matthew Brost <matthew.brost@intel.com>
+Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
 ---
-This covers the callers that [PATCH 15/22] "ksmbd: apply byte-range
-lock checks per open" left on the tree flag:
-https://lore.kernel.org/linux-cifs/20261017010344.11478-15-linkinjeon@kernel.org/
+ drivers/gpu/drm/xe/xe_bo.h | 17 +++++++++++++++++
+ drivers/gpu/drm/xe/xe_pt.c | 16 ++++++++--------
+ drivers/gpu/drm/xe/xe_vm.c |  5 +++--
+ 3 files changed, 28 insertions(+), 10 deletions(-)
 
-The patch is against ksmbd-for-next (14be9d75aaad). It was tested on
-mainline (db76e4b3b62c), where it applies with offsets only. 7.3.y
-needs bfefe7354319 first. 6.18.y needs it as well and a manual
-backport: it has no ksmbd_vfs_trim_data() and no
-ksmbd_vfs_copy_range_valid(). 6.12.y has no is_posix_ctxt.
-
-A reproducer is available on request.
-
- fs/smb/server/vfs.c | 36 ++++++++++++++++++------------------
- 1 file changed, 18 insertions(+), 18 deletions(-)
-
-diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
-index 47681d3f3..6926c284f 100644
---- a/fs/smb/server/vfs.c
-+++ b/fs/smb/server/vfs.c
-@@ -889,7 +889,7 @@ int ksmbd_vfs_truncate(struct ksmbd_work *work,
- 	/* Do we need to break any of a levelII oplock? */
- 	smb_break_all_levII_oplock(work, fp, 1);
+diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
+index 05144fa9d8b35..0cbb23c1cfaf4 100644
+--- a/drivers/gpu/drm/xe/xe_bo.h
++++ b/drivers/gpu/drm/xe/xe_bo.h
+@@ -660,4 +660,21 @@ static inline bool xe_bo_is_mem_type(struct xe_bo *bo, u32 mem_type)
+ 	xe_bo_assert_held(bo);
+ 	return bo->ttm.resource->mem_type == mem_type;
+ }
++
++/**
++ * xe_bo_is_no_dma() - Whether the bo has no pages to map into a VM
++ * @bo: The bo to check, may be NULL.
++ *
++ * A purged bo has no backing store. A bo in XE_PL_SYSTEM has no sg table:
++ * binding a VMA that isn't WILLNEED, such as a remap remnant of a DONTNEED
++ * VMA, or faulting it in on a scratch VM doesn't validate the bo, so it may
++ * still be where the shrinker or an eviction left it.
++ *
++ * Context: Caller must hold the bo's dma-resv lock
++ * Return: true if @bo is non-NULL and has no pages to map, false otherwise.
++ */
++static inline bool xe_bo_is_no_dma(struct xe_bo *bo)
++{
++	return bo && (xe_bo_is_purged(bo) || xe_bo_is_mem_type(bo, XE_PL_SYSTEM));
++}
+ #endif
+diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
+index 76066cb22fc8b..8dd3d306ba764 100644
+--- a/drivers/gpu/drm/xe/xe_pt.c
++++ b/drivers/gpu/drm/xe/xe_pt.c
+@@ -458,8 +458,8 @@ static bool xe_pt_hugepte_possible(u64 addr, u64 next, unsigned int level,
+ 	if (!xe_pt_covers(addr, next, level, &xe_walk->base))
+ 		return false;
  
--	if (!work->tcon->posix_extensions) {
-+	if (!fp->is_posix_ctxt) {
- 		struct inode *inode = file_inode(filp);
+-	/* null VMA's and purged BO's do not have dma addresses */
+-	if (xe_vma_is_null(xe_walk->vma) || (bo && xe_bo_is_purged(bo)))
++	/* null VMA's and BO's without pages do not have dma addresses */
++	if (xe_vma_is_null(xe_walk->vma) || xe_bo_is_no_dma(bo))
+ 		return true;
  
- 		if (size < inode->i_size) {
-@@ -1067,7 +1067,7 @@ int ksmbd_vfs_zero_data(struct ksmbd_work *work, struct ksmbd_file *fp,
- 		return -EINVAL;
+ 	/* if we are clearing page table, no dma addresses*/
+@@ -493,8 +493,8 @@ xe_pt_scan_64K(u64 addr, u64 next, struct xe_pt_stage_bind_walk *xe_walk)
+ 	if (next > xe_walk->l0_end_addr)
+ 		return false;
  
- 	smb_break_all_levII_oplock(work, fp, 1);
--	if (!work->tcon->posix_extensions) {
-+	if (!fp->is_posix_ctxt) {
- 		loff_t size = i_size_read(file_inode(fp->filp));
+-	/* null VMA's and purged BO's do not have dma addresses */
+-	if (xe_vma_is_null(xe_walk->vma) || (bo && xe_bo_is_purged(bo)))
++	/* null VMA's and BO's without pages do not have dma addresses */
++	if (xe_vma_is_null(xe_walk->vma) || xe_bo_is_no_dma(bo))
+ 		return true;
  
- 		if (off < size) {
-@@ -1201,7 +1201,7 @@ int ksmbd_vfs_trim_data(struct ksmbd_work *work, struct ksmbd_file *fp,
- 	int err;
+ 	xe_res_next(&curs, addr - xe_walk->va_curs_start);
+@@ -594,7 +594,7 @@ xe_pt_stage_bind_entry(struct xe_ptw *parent, pgoff_t offset,
+ 		struct xe_res_cursor *curs = xe_walk->curs;
+ 		struct xe_bo *bo = xe_vma_bo(xe_walk->vma);
+ 		bool is_null_or_purged = xe_vma_is_null(xe_walk->vma) ||
+-					 (bo && xe_bo_is_purged(bo));
++					 xe_bo_is_no_dma(bo);
+ 		bool is_vram = is_null_or_purged ? false : xe_res_is_vram(curs);
  
- 	smb_break_all_levII_oplock(work, fp, 1);
--	if (!work->tcon->posix_extensions) {
-+	if (!fp->is_posix_ctxt) {
- 		loff_t size = i_size_read(file_inode(fp->filp));
+ 		XE_WARN_ON(xe_walk->va_curs_start != addr);
+@@ -603,7 +603,7 @@ xe_pt_stage_bind_entry(struct xe_ptw *parent, pgoff_t offset,
+ 			pte = 0;
+ 		} else {
+ 			/*
+-			 * For purged BOs, treat like null VMAs - pass address 0.
++			 * For BOs without pages, treat like null VMAs - pass address 0.
+ 			 * The pte_encode_vma will set XE_PTE_NULL flag for scratch mapping.
+ 			 */
+ 			pte = vm->pt_ops->pte_encode_vma(is_null_or_purged ? 0 :
+@@ -811,14 +811,14 @@ xe_pt_stage_bind(struct xe_tile *tile, struct xe_vma *vma,
+ 	bool is_purged = false;
  
- 		if (off < size) {
-@@ -2207,23 +2207,23 @@ int ksmbd_vfs_copy_file_ranges(struct ksmbd_work *work,
+ 	/*
+-	 * Check if BO is purged:
++	 * Check if BO is purged or has no pages (xe_bo_is_no_dma()):
+ 	 * - Scratch VMs: Use scratch PTEs (XE_PTE_NULL) for safe zero reads
+ 	 * - Non-scratch VMs: Clear PTEs to zero (non-present) to avoid mapping to phys addr 0
+ 	 *
+ 	 * For non-scratch VMs, we force clear_pt=true so leaf PTEs become completely
+ 	 * zero instead of creating a PRESENT mapping to physical address 0.
+ 	 */
+-	if (bo && xe_bo_is_purged(bo)) {
++	if (xe_bo_is_no_dma(bo)) {
+ 		is_purged = true;
  
- 	smb_break_all_levII_oplock(work, dst_fp, 1);
+ 		/*
+diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
+index f76bc457f1389..164952452dd0a 100644
+--- a/drivers/gpu/drm/xe/xe_vm.c
++++ b/drivers/gpu/drm/xe/xe_vm.c
+@@ -1607,11 +1607,12 @@ static u64 xelp_pte_encode_vma(u64 pte, struct xe_vma *vma,
  
--	if (!work->tcon->posix_extensions) {
--		for (i = 0; i < chunk_count; i++) {
--			src_off = le64_to_cpu(chunks[i].SourceOffset);
--			dst_off = le64_to_cpu(chunks[i].TargetOffset);
--			len = le32_to_cpu(chunks[i].Length);
-+	for (i = 0; i < chunk_count; i++) {
-+		src_off = le64_to_cpu(chunks[i].SourceOffset);
-+		dst_off = le64_to_cpu(chunks[i].TargetOffset);
-+		len = le32_to_cpu(chunks[i].Length);
+ 	/*
+ 	 * NULL PTEs redirect to scratch page (return zeros on read).
+-	 * Set for: 1) explicit null VMAs, 2) purged BOs on scratch VMs.
++	 * Set for: 1) explicit null VMAs, 2) BOs without pages (purged, or
++	 * in system memory, see xe_bo_is_no_dma()) on scratch VMs.
+ 	 * Never set NULL flag without scratch page - causes undefined behavior.
+ 	 */
+ 	if (unlikely(xe_vma_is_null(vma) ||
+-		     (bo && xe_bo_is_purged(bo) && xe_vm_has_scratch(vm))))
++		     (xe_bo_is_no_dma(bo) && xe_vm_has_scratch(vm))))
+ 		pte |= XE_PTE_NULL;
  
--			if (!ksmbd_vfs_copy_range_valid(src_off, len) ||
--			    !ksmbd_vfs_copy_range_valid(dst_off, len))
--				return -E2BIG;
-+		if (!ksmbd_vfs_copy_range_valid(src_off, len) ||
-+		    !ksmbd_vfs_copy_range_valid(dst_off, len))
-+			return -E2BIG;
- 
--			if (check_lock_range(src_fp->filp, src_off,
--					     src_off + len - 1, READ))
--				return -EAGAIN;
--			if (check_lock_range(dst_fp->filp, dst_off,
--					     dst_off + len - 1, WRITE))
--				return -EAGAIN;
--		}
-+		if (!src_fp->is_posix_ctxt &&
-+		    check_lock_range(src_fp->filp, src_off,
-+				     src_off + len - 1, READ))
-+			return -EAGAIN;
-+		if (!dst_fp->is_posix_ctxt &&
-+		    check_lock_range(dst_fp->filp, dst_off,
-+				     dst_off + len - 1, WRITE))
-+			return -EAGAIN;
- 	}
- 
- 	if (ksmbd_stream_fd(src_fp)) {
-
-base-commit: 14be9d75aaada119c6bf73595816040417a742dc
+ 	return pte;
 -- 
-2.47.3
+2.43.0
 
