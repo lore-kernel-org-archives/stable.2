@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798057168;
-	b=rju3ZENRkKCWIRxISzSZ6shvFgelwjnn/AqH/tFGFGuKUVYH4fGQd2gEXY64Cap3EIGn
-	 5KHSbDKWgbNF8w4KK0IsD7PFj1SVEfODLgjrIgTWDuLql1r034GIBxs1UlGgeJ7hiZo5k
-	 pukfBmW59jcxumEEPJWYjwqx6BHViOpRIE4IMig339ZfDAT9PbRbnzrUb9UiQYzVb+YMR
-	 h7nK0rqcfhycooUf7BoR6EANSPRbAX4AzWytccpFJDWHp1WgAxLFKq0eLiy9XPkyh4Tfh
-	 f3RpmBlMfI1w81B4pxGxdEMN2GT1My+odVMZZ3/mIM/zVXE1dy2DCoWazfas9mqXjWw==
+	t=1798057489;
+	b=v5rzHf7+kfolmjOnPqpwQGYRlrDcu+PUutqV6oABn2rsqlRq2rQQlgxXNcYlXiyNotY6
+	 GkQ4MAcv5A3sCp6UahjK8ouqoL6kAMXY5S+TSDZC1Syg3t7kGyBCGa3vSZWLfncM5p6R1
+	 WNXpnTxfg//u3fHaBHQaw58xEFdEKrrJvgEWEdqNVLxIU+Z0V2Op2/NOWfee740Td9Whm
+	 pxTXaIabmJmqpIeNJ5alfvIaKtziBpcLkWwyzyJZJe0xPALd87G6wTj12Vzlm3z8+RzuK
+	 v3ISqXvTdAQ1CzZNrGwP11exRaVXQ2XJbkVSz3WSVeLndmzbmPpN8t0yJF315T9rYdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798057168;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XNluEKSvStShdbrqQRPXISYkC3so87FTG1fnoT1+Tlw=;
-	b=YghnNIxygXeEsr5ooVb/ZAPOD6DENMx0MNpnxXtm/yog/0pL4995svaDYwENliJgl9aq
-	 8NVEskkGEennhtJMXCeCIybg9ROJ0hbZyueYz7reHtt9hF9JUX0n2XTpP7kdlJvX64sBr
-	 jI76xKBHBE9o9rZMaVdmrJ0/PRNHUvct9shNQ2ZCpmamZbMJzhMRSULdcmrnHXFkKC/oj
-	 +vigB6R12Jy14jkYsP4vozJw2ykIE55glykea0Q14PkVGGgk8ihmIrLLB8WoCgvWGJB66
-	 m7Tv9srleWuqdWCNLwzD6nodEWnTWAk+nzj/wP/JBp9GfV63uzsH2sI2ih078vf0P+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798057489;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=zGVy0mURIyj1HGYbtecLITlIuJ4KxhMiWmb1tMBE268=;
+	b=Y+X/M2PiV0wndfCFqOII7jWJwFjS3SXAxVo3Lic1KaxuD1jd1lG+C4SaGn2xW0nKa+Cd
+	 fr4k3NeJj1dUxqFyAffTrdUipW3nsSlREXkZhfi9Cl+FBGXhA6EJxIm7jhMQQ5XnXteMO
+	 rz728JVnja+vjJOtPORQdGlkEoS8gCf1j6emvY1JdsklcR65godCQ/+Bd0U0SpfHNLIDo
+	 55wzezNZBZCYqMSSX7wacHQEJhoUNs1bKA4PvLULVIwJPFtzBXgvoLhoF6+zNFoPrX3Ti
+	 vcgu3u81C8xlH9JFgGI9g0QfjPx+d9BGO2Fce2GvjrfH5BF8kmOCC/Lzpb3HUmpFJBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nk3GikFR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=rowland.harvard.edu;
+	spf=fail smtp.mailfrom=g.harvard.edu;
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=obVUQGPG;
+	arc=none smtp.remote-ip=209.85.219.46
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 082F4606A31A;
-	Wed, 23 Dec 2026 20:19:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF77606A333
+	for <stable@vger.kernel.org>; Wed, 23 Dec 2026 20:24:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FF77606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nk3GikFR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 243251F000D9;
-	Wed, 23 Dec 2026 20:19:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798057167;
-	bh=XNluEKSvStShdbrqQRPXISYkC3so87FTG1fnoT1+Tlw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Nk3GikFRDWBP6YINgBT+b+oMoa6T9tq+thvz1w9RgOBDAuoBu0WI2Gfi1zc00BEXh
-	 6CFnnAxf7LxhCZiPn+kbrCDh+EmecNoNXFAInMx4aXiqEFwunFItu/+R9r3x6Vbx4K
-	 Mf/ucYipBgYE6S3Hh7GdbGPD5CO/oz9gRjX4TQHPDlbjeXVenbqlm2YOhLP7IKqcfa
-	 QVxGfZX/5geyOmKeeT+EhCqcnzJxktSdDJO8EUT6WZG2bPp3BkHwyfwaRCPZCxwI3/
-	 AHUi7nx0zIyrA9wIlL9bbjoEVs9klGOYHYBUF/wJGod6QW8s163Yh51lF7sc7+YrUq
-	 MAyULo85Bc8tg==
-Date: Wed, 23 Dec 2026 12:19:25 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Shawn Shao <shawnq1@163.com>
-Cc: linux-fsdevel@vger.kernel.org, linux-ext4@vger.kernel.org,
-	fsverity@lists.linux.dev, jack@suse.cz, tytso@mit.edu,
-	adilger.kernel@dilger.ca, libaokun@linux.alibaba.com,
-	ojaswin@linux.ibm.com, ritesh.list@gmail.com, yi.zhang@huawei.com,
-	viro@zeniv.linux.org.uk, brauner@kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ext4: verify hole ranges in mpage reads
-Message-ID: <20261223201925.GE6642@quark>
-References: <20261223070317.727984-1-shawnq1@163.com>
- <20261223070336.728053-1-shawnq1@163.com>
+	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=obVUQGPG
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-92483006dbdso20226326d6.3
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 12:24:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rowland.harvard.edu; s=google; t=1798057488; x=1798662288; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zGVy0mURIyj1HGYbtecLITlIuJ4KxhMiWmb1tMBE268=;
+        b=obVUQGPGg3o62chlPB2a+jpu3wlffC1soEvP11foxAU2Ranhp1kooS1J17eSpezz4L
+         Yq2rBSvIeBT+SDnEL1MDDqc1WML4UBksvKDt4VGJ/1sT8DuV27QI9GigsU5VR844uY51
+         RAuPUQqkwXjIIQF0qeql/VXrnnTAHBlz1IrDK4nRMVJUM1o6hGmfmfWWqbqytc+tOOut
+         CgaPl+G5jGG4AVZj+PSWmVvdliiaFIwhS0p7cYKREm0pe5eJQi62kkP0ldswG/F87A1W
+         k+QArPzdxXOSlsxuq49nC8QASENP3hWDa5QxURMtcv3DkYc8uLeWMTdemzmtOzmT+iKE
+         S9Vw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798057488; x=1798662288;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zGVy0mURIyj1HGYbtecLITlIuJ4KxhMiWmb1tMBE268=;
+        b=KegKdDT0pwdxyn09IyL3tFP35ZMFUmmSV9JewXed7qij/JgR7p737lSl09/BoE8L4K
+         UqjViyRtLffr2pbp6IcCDd/ElyuKPSMp49YGQ9h1eIO0CaFCxCS3RmR217+V3hrySF1s
+         yJ+E/EmNgnPO4QkS1e8BJktoPhXByXCb8SPwsAghP6H74ejqJbHbMKWSEL0dODat7KAI
+         nZxWK5tNJ6WPS9wuQDon0otHKR38Y9Nu5y6+Hx0HymcfEH8SsZT5aa22vaeqUq/+r1b6
+         vn3OlihVLsUa/GoIgHS5kgDwNoFuung6LSqie9wQQ5f7Tr1HWPIdoqgHOS/kpo2jtwTw
+         fhig==
+X-Forwarded-Encrypted: i=1; AL+hErHieUmwBrImRC6O2K6hlPVcgUBjy8lxhOkwN2cboMpx06bkxxRyxRfy2XY44s8K100X+pPx6aM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQRjHY3jZw5F5zLt1XrSKtwcNPrVVyBV2yr8skJ/c5m8ZHN14O
+	WUJolQYRoVTdrfFagCF/WbnElRtbYlay3uhaT7h7CVOpz15Hjjh3mNDP6cYKXlExjQ==
+X-Gm-Gg: AZFdTZcZsEHsDRw1halbNlsZvsvWNLQ+QPZMXgI2NwuI6ZHFTDnL8hdloTBwLdRp7Eb
+	qgNht1TU4WTePrmMCrBY8UREI8k0i3VOHA6DbD6u4xaljniFJ6N5THHSJfydVfKzVG7ZIRmechv
+	ZlD4knIcjHI7gQRZi9N/97+z93SGnTQuLDwjEAPGp7jITlSJ/AEfrnrukZfjEfDagoZUxU/WGOC
+	7IBtEe1tNbvjxXjYrOGKvyLZ3wVMGAdlPxccquNFLd2Ql4tZ8lDkSGB3CVkeEvu7PXO+/WDmbMG
+	VdYxzLVY0bYb2x/1vp5cV2kPa/rGetMSsRvHsscR+OyTdliVlMaDJtYtbd5wW16MG6H5PQT9Wc5
+	8D2CXCTmPcp68IiPMPyNrYmWyeA41mVyqq3DSqsjzC/ZQ3L27OB9k1B0JHubjGKsAMUqlWKI7ll
+	0czsQHD0y9j5tnqysueDuYX5P1dXU4F2vfmCNRDWevSmgqj6Wo3I43RFtchzaNMQEEO5BHIJhBO
+	6Sm0JCIdv1vCo8wQ1EZFnwaqn7s/hJlB/DRyq/Nr9Db0xSLCc+1iLtuFVGjyGoNPtvBgnff9Fau
+	TafoC0xLkjENofMDxHaOIN5/cJP9UuitlagU7p3/bvz0cjpWLS25wzdAgz7hWYEoDdS6SCpgvoC
+	d7hLP/tOI4V+5/pXlrQ==
+X-Received: by 2002:a05:6214:c4c:b0:924:487e:d783 with SMTP id 6a1803df08f44-9249fc5ac32mr127314706d6.3.1798057488363;
+        Wed, 23 Dec 2026 12:24:48 -0800 (PST)
+Received: from rowland.harvard.edu ([2607:fb60:1011:2006:2008:aeb7:73d7:d8ff])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef37f30sm113912316d6.33.2026.12.23.12.24.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 12:24:47 -0800 (PST)
+Date: Wed, 23 Dec 2026 15:24:45 -0500
+From: Alan Stern <stern@rowland.harvard.edu>
+To: kayano050408@gmail.com
+Cc: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v11 5/6] usb: gadget: gadgetfs: prevent ep0 event counter
+ underflow
+Message-ID: <a080914e-b26c-4c54-838c-6398d0f4ebc7@rowland.harvard.edu>
+References: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
+ <20261212-gadgetfs-ep0-v11-5-a3b194680dd5@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,60 +104,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261223070336.728053-1-shawnq1@163.com>
+In-Reply-To: <20261212-gadgetfs-ep0-v11-5-a3b194680dd5@gmail.com>
 
-On Wed, Dec 23, 2026 at 07:03:36AM +0000, Shawn Shao wrote:
-> ext4_mpage_readpages() zeroes the suffix after finding a hole, but its
-> bio covers only the mapped prefix. The hole can therefore be returned without
-> verification. A tail hole beyond EOF must not be passed to fs-verity.
+On Sat, Dec 12, 2026 at 11:41:19PM +0900, Jing Lin via B4 Relay wrote:
+> From: Jing Lin <kayano050408@gmail.com>
 > 
-> Zero the suffix, then verify it only when its first byte is before EOF. Submit
-> any pending bio before the synchronous Merkle-tree read so unrelated I/O is
-> not held while verification blocks.
+> ep0_read() snapshots dev->ev_next, drops dev->lock while copy_to_user()
+> runs directly from dev->event[], and subtracts the snapshot afterwards.
+> A concurrent disconnect, connect, setup, or another reader can reset,
+> deduplicate, or consume the queue in that window.  This races on
+> dev->event[], can drop newly arrived GADGETFS_SETUP events, and wraps
+> dev->ev_next if the queue shrinks below the snapshot.
+> 
+> Dequeue the events into a local buffer and update dev->ev_next before
+> dropping dev->lock for copy_to_user().
+> 
+> Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jing Lin <kayano050408@gmail.com>
+> ---
 
-This commit message:
+This patch seems to be fine.  Probably because it addresses such a 
+limited and well defined problem.
 
-- exceeds the 72 column limit
-- incorrectly says that holes beyond EOF "must not be passed to
-  fs-verity".
-- never addressed the following feedback I gave on v1:
+>  drivers/usb/gadget/legacy/inode.c | 27 +++++++++++----------------
+>  1 file changed, 11 insertions(+), 16 deletions(-)
+> 
+> diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
+> index 11a15040e..e0657b395 100644
+> --- a/drivers/usb/gadget/legacy/inode.c
+> +++ b/drivers/usb/gadget/legacy/inode.c
+> @@ -1278,6 +1278,7 @@ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
+>  scan:
+>  	/* return queued events right away */
+>  	if (dev->ev_next != 0) {
+> +		struct usb_gadgetfs_event	events[N_EVENT];
+>  		unsigned		i, n;
+>  
+>  		n = len / sizeof (struct usb_gadgetfs_event);
+> @@ -1292,25 +1293,19 @@ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
+>  				break;
+>  			}
+>  		}
+> -		spin_unlock_irq (&dev->lock);
+> -		len = n * sizeof (struct usb_gadgetfs_event);
+> -		if (copy_to_user (buf, &dev->event, len))
+> +		len = n * sizeof(struct usb_gadgetfs_event);
+> +		memcpy(events, &dev->event, len);
+> +		if (dev->ev_next > n) {
+> +			memmove(&dev->event[0], &dev->event[n],
+> +				sizeof(struct usb_gadgetfs_event)
+> +					* (dev->ev_next - n));
+> +		}
+> +		dev->ev_next -= n;
+> +		spin_unlock_irq(&dev->lock);
+> +		if (copy_to_user(buf, events, len))
+>  			retval = -EFAULT;
+>  		else
+>  			retval = len;
 
-    The commit message should mention the situations in which a folio of
-    a verity file can contain multiple filesystem blocks on ext4: either
-    fs_blocksize < PAGE_SIZE (since v6.3), or (new in v6.19) when large
-    folios are enabled.
+I guess it really doesn't matter that the events get consumed even when 
+copy_to_user() fails.  Not much we can do about that, and it shouldn't 
+happen in the first place.
 
-Here's a suggestion:
+Alan Stern
 
-ext4_mpage_readpages() only verified whole-folio holes.  For partially
-mapped folios, it zeroed the trailing hole while the bio covered only
-the mapped prefix, leaving the hole unverified.  This could happen
-either when fs_blocksize < PAGE_SIZE (since v6.3) or when large folios
-are enabled (since v6.19).  xfstest generic/574 didn't catch this bug
-because it only tests whole-file holes.
-
-Verify the zeroed suffix when it starts before EOF; skip tail holes at
-or beyond EOF to avoid unnecessary work.  Submit any pending bio first
-so unrelated I/O is not held while reading the Merkle tree.
-
-
->  		if (first_hole != blocks_per_folio) {
-> -			folio_zero_segment(folio, first_hole << blkbits,
-> -					  folio_size(folio));
-> -			if (first_hole == 0) {
-> -				if (vi && !fsverity_verify_folio(vi, folio))
-> +			size_t hole_offset = (size_t)first_hole << blkbits;
-> +			size_t hole_len = folio_size(folio) - hole_offset;
-> +
-> +			folio_zero_range(folio, hole_offset, hole_len);
-> +			/*
-> +			 * Verify the zeroed suffix because the bio below only covers
-> +			 * mapped blocks.  Submit pending I/O before blocking on the
-> +			 * Merkle tree.
-> +			 */
-> +			if (vi && pos + (loff_t)hole_offset < i_size_read(inode)) {
-
-This unnecessarily goes past 80 columns, differing from the surrounding
-code.
-
-- Eric
+> -		if (len > 0) {
+> -			/* NOTE this doesn't guard against broken drivers;
+> -			 * concurrent ep0 readers may lose events.
+> -			 */
+> -			spin_lock_irq (&dev->lock);
+> -			if (dev->ev_next > n) {
+> -				memmove(&dev->event[0], &dev->event[n],
+> -					sizeof (struct usb_gadgetfs_event)
+> -						* (dev->ev_next - n));
+> -			}
+> -			dev->ev_next -= n;
+> -			spin_unlock_irq (&dev->lock);
+> -		}
+>  		return retval;
+>  	}
+>  	if (fd->f_flags & O_NONBLOCK) {
+> 
+> -- 
+> Git-155)
