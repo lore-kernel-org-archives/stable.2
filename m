@@ -1,88 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798118891;
-	b=dJyFb/Ds23cWo8JYSrQsW1gyoo6Wr+w240C/ebUhKZUONNubqCwEe0cC0bDjghBCaIp9
-	 vr3GiaZwwPSnAC6td6XAnToOsZDL+4jfqIpjULqUY0VLSfQDeTbbHMu9wxy1A0EpWd3ZW
-	 tNaOhjOWYVXNt2NBOfWVI9iOoJ8kGhook71EWq0FwaGhQesH6Lq4xQjbZK1JdhZbQjG05
-	 nO3DX4GeMctK/ytUvKxUbbNuCqDp049tuvDRYJHnLilBUjqylU42KCi1bztIgujvU9OBx
-	 MTYOQQnG/Bi8YS0bSN8hHuaZuwbdg2EFKH1gLkKDg9ct9aHY81YK4KHQbJXOxDs+WGQ==
+	t=1798118908;
+	b=t69J3VBE6MPZ+edVxGpCG29fVk7v0f7x8hYGQtxbsJMex4wS0w8fVLNaPzEe/a8rjEI6
+	 60m2URTj/d0z5d7QnpBoNtmtqSBbuoQqlDUS3qs1d9pSXIZSIqzJsZpxVPg1FvNbOuQWk
+	 QzXaPE/KaqBZg2KB16h6V8+Wg8jWKupaCgS6y78iVPIxur9jh3g1IOO+i4d0CK6snwcrg
+	 CP4HNLpQhBWlO6F9yAqAPvXB0cxJjbsSktBuf+LR8dpXoQgr8OWuf4P7hOfDmSPRNBM5k
+	 hsPUMLOFkMqV0JXQzWxeLVx6piG3pitXWRuB6k0+D5L9keTsNfD0iXSMaxT29ylLi1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798118891;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Zmail-LocalSMTP:X-ZMAIL-USEORIGINALEMLTOOUTBOUND:
-	 X-Zmail-RealSender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=0VGZxgiZsgm+ZPLHcRCumbcW2Rc8hBuZn+zr9hZ5pcU=;
-	b=ju3CuXSt/L2PVbSYA6hkqu1+FiTMLAJ9To6djyIuwrIdS7ad97gAqPmXjZENgBpKluDu
-	 772F5zfJnM9dGf2kuhK03K8W7eF5ZRuMqbD+pjbZTiPD/Xk/plXLr9U/JlMbgLf3IHwoP
-	 BmPH+Dht2afXNQl4fRNADeyyOuE1RPR8GnP7UDhpXkhXzwKyTws4cOaGAWz5kXyz0RYie
-	 6ySKLY0exgJgnnfLbTdkR20osdfofYAUYz2pQ9QNCTDTzT+eIjLb+Noye37gZodauQy0o
-	 IyR4/lacF5WsoEbyeqcmcHH2w/bPNuepf27+6wD1ASa7s122PjVHkW6QiW8MQsI4Wbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798118908;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=x17Pvy3o2dnJL550QG/cGmo5FQN6CxibC72dK0IW8Xg=;
+	b=JlbPC0UpgYOZwO599CP5x6aZ1fByw9qXvPKdgCBcseQbiZ9BLb88cr5DwNoCgr6AFoSk
+	 o58We5I59gM62laX7N0QdzkxdUQ4dT6TBAXjGw+VS8jpcZ1Vy3kTo990M98GtEAloYQLJ
+	 MSUVkg+jddHSSVkVnZuvy78sClmmr/wkQidCiJkwWwZ4/pp2Hit8nz2ojcw76fIhc3oZE
+	 LTZKYdhwloVeykQxBZdjCoCSzejncYe+l3eiszufJw/2Xg/KBHkiMcxgumANOUD0SHIyw
+	 x8UvRrnM76bOfU7LfRcOyEw0EhvAx4wLST5hMxq/h5O4pcx7MOF4Fk5Za3uqrX73Dhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=YfOmPeoe;
-	arc=none smtp.remote-ip=160.30.148.34
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ce6KOH90;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 536FC606A31A;
-	Thu, 24 Dec 2026 13:28:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 536FC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B2EF606A31F
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 13:28:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B2EF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=YfOmPeoe
-Received: from mxct.zte.com.cn (unknown [192.168.251.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jw8nN1vFNz57DCf;
-	Thu, 24 Dec 2026 21:28:08 +0800 (CST)
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jw8n36h5Vz4x6DP;
-	Thu, 24 Dec 2026 21:27:51 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1798118871;
-	bh=86AKkcGAqNaQ4cNeifWiHawyTrP4H2J4lqwI/++SPiA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YfOmPeoeAjG9aOmedLi2dZGzpyn4ITYzy3l+2zHatL/213Uvs+htCcnCuFIHut9Yv
-	 Z3uFSOFpG9wOsS7yzPNfTKA+8epXs4EytKcqI1wKq2AyNwUSK73hbzMLaUIW4quTnY
-	 CW67PMw1++mJ/ZZZ9bneL1gzchi8ghFxgsNXUpVsr/sIvv86/D2cU6w6fOrzFt5Qeq
-	 tXsnzTBcGdQp5IzyKvEjypjkmREblpcxQax8rePD3scvLjcljzwCCdEGl/VPaSEx5D
-	 q1UkPxuNPOjmBebg13myQQApnbvWHofa2lx6equPpoU66n7bC+QEuGUL2P6dsrrbEz
-	 2C5GjymGfN/3A==
-Received: from szxl2zmapp06.zte.com.cn ([10.1.32.108])
-	by mse-fl2.zte.com.cn with SMTP id 6BODRoxg093924;
-	Thu, 24 Dec 2026 21:27:50 +0800 (+08)
-	(envelope-from wang.yechao255@zte.com.cn)
-Received: from localhost.localdomain (unknown [10.234.74.162])
-	by smtp (Zmail) with SMTP;
-	Thu, 24 Dec 2026 21:27:53 +0800
-X-Zmail-TransId: 3e816b2d1dd803b-dbb31
-X-Zmail-LocalSMTP: 1
-X-ZMAIL-USEORIGINALEMLTOOUTBOUND: 1
-X-Zmail-RealSender: wang.yechao255@zte.com.cn
-From: Wang Yechao <wang.yechao255@zte.com.cn>
-To: liwen.wu@linux.spacemit.com
-Cc: alex@ghiti.fr, aou@eecs.berkeley.edu, lenb@kernel.org,
-        linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-riscv@lists.infradead.org, palmer@dabbelt.com, pjw@kernel.org,
-        rafael@kernel.org, stable@vger.kernel.org, sunilvl@oss.qualcomm.com,
-        sunilvl@ventanamicro.com, wang.yechao255@zte.com.cn,
-        zhanjie9@hisilicon.com
-Subject: Re: [PATCH] ACPI: RISC-V: Remove obsolete IRQ check in cpc_read_ffh()
-Date: Thu, 24 Dec 2026 21:20:35 +0800
-Message-ID: <20261224132041.4133798-1-wang.yechao255@zte.com.cn>
-X-Mailer: git-send-email 2.41.0
-In-Reply-To: <015480A9144297EB+20261224104748.2349861-1-liwen.wu@linux.spacemit.com>
-References: <015480A9144297EB+20261224104748.2349861-1-liwen.wu@linux.spacemit.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ce6KOH90
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38ab8092b33so4540619eec.1
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 05:28:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798118907; x=1798723707; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=x17Pvy3o2dnJL550QG/cGmo5FQN6CxibC72dK0IW8Xg=;
+        b=ce6KOH90AkDexrWiWhJuFcGbaMjKpQUA31FchZzNvNNoKuzihmCCZ4XzlppTxQBW6h
+         59WgDMfNbncGbaoMMLUcHuQ0BDK+Pydvqai9yGNsrQfbGmWKj/m6bu6UwI5LTEd7I4mF
+         ZcCffEFdAX1GwmdY5oMTYzE6ShtmAejIxyTMtHiX6vMLfln8R57YjtR9UHkUkyOnHsPS
+         fS6dWV7S0xrdTY0ddXEvJWkj9zvoXL925aAGDu4fAQRzl+tHrfim82oqpB+G0gaVXPXc
+         XKzMv0vRQkzpBl4WHDlrz/1OcTuZLwea7HMTMUeZ0azGhogFkOinSSYgazZjsTmAriNu
+         j0OQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798118907; x=1798723707;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=x17Pvy3o2dnJL550QG/cGmo5FQN6CxibC72dK0IW8Xg=;
+        b=eQEXgqMAZNmRF+eBCj0BCYd9MHczdhO6k4fJ1f2xncwJyZSL1ma4Rt0UzpHztpCqpi
+         1nf+fi2kddhLcWRYnJeCrmzZrFevSY/52yZKM8bb/dvqiorqzjnQaOKvM3lftvftU04a
+         lv1EKbt7pYv4GqVtniToIjTUKfPsJ2+gZUP4Czonk0Shs+V25KSekDP5eOIvlnflFr2o
+         uvi/q/LlLHD8CreNVbsu+TWP/mFPUaSdDZTvUtEIOxFXni1gl5V/IIDznWcy1DczNX8m
+         gAFZ9TKlSyQbaNWgBIt06vru2HM00KUKQEpMN1F9dZAwjs0NFGSSXA7VklkW3Jf+j43V
+         5REA==
+X-Gm-Message-State: AB4q+uF+e1yTshrvElRU7k4sNpbQ6XN5iiOI8YmwdgnVTaD+a7ZqaCVk
+	f0GxNoGP4QeuB5hY4fQxjJ2Wilu3O05IiBZpQdQFcu9dIFcwr9IEOlkp/gCtmj6RJ9k=
+X-Gm-Gg: AZFdTZertxua7ifXsUsp5pjupvxleROsEqpyI8qhQ81ZaTg35gx39Ak5z971ntbnKur
+	K52PrFtf5DmrLWazgtze3gR2U/U4PNBGi9s/PgVx79hbS1WOHIDr/4MgrPE6YWck//TPe6xsRgH
+	OopxP3G/25ZPQOR8NgyOC0krN/jbLzg0pHSOlh2MYzqozF9GnVIuCIfHZk9frseZRml7syicHrw
+	Icyz7Bp+63lB2Y03R/g8/ArAzNuJYZIReTHmfNxfBY4z5R+IuEINelzP4gwf++BgmlcSWEMvVjP
+	/3O5BUldLh2S/CZhjgo/Ro/o+POiB85tWscVH33hlpdesYOeV4ohOaWVYCzyFGUyTzmN0mTWMI1
+	rJAW8+hPTkgVoqLiDmG2OR1nwyYp0x0XKcUtaJKeI1g2cOqfANdQTPA8FuiqKYm6BTpDgErynRd
+	Y+DNbZPcm7ul1OSJXpvIrsSp7nYfarquxBM4PAs226TXKLFuCsrtuXx+D5WRn+Thljp32zK+bOI
+	OPMClrSmxvlYkQmr7Jp5RKt4ugeRO9R3GDz//yCQV4XSvueJgP4V/TfVH8e/0kkHd3PdUz4p1U3
+	ZMhpy4+thQNMPrjP/AzEhtmSiSPVuxTuZ412Nqp4cqD7ZiwwQuE4aSo7FW92WEEY0zsNNblQOWB
+	eEFSY8gnF7iDcR+3IoNMwmpmG9yPF2MPdw5IA83Kb0RjIH2eXaYQ3ZsZIoVsY49Mn0G5RpifQqP
+	hKhUbluDhc4HkaC4bUAVnZcz4=
+X-Received: by 2002:a05:7301:688a:b0:38d:2379:77c8 with SMTP id 5a478bee46e88-38d2379a3bbmr1341309eec.30.1798118907013;
+        Thu, 24 Dec 2026 05:28:27 -0800 (PST)
+Received: from localhost.localdomain ([2406:7400:12b:de86:906b:b622:a527:448d])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm63650258eec.24.2026.12.24.05.28.24
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 24 Dec 2026 05:28:26 -0800 (PST)
+From: Anirudh Pupneja <apupneja2002@gmail.com>
+To: stable@vger.kernel.org,
+	gregkh@linuxfoundation.org,
+	sashal@kernel.org
+Cc: seanjc@google.com,
+	pbonzini@redhat.com,
+	x86@kernel.org,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 6.1.y] KVM: x86/mmu: Move misplaced TLB flush to kvm_unmap_gfn_range()
+Date: Thu, 24 Dec 2026 18:42:15 +0530
+Message-Id: <20261224131215.76364-1-apupneja2002@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,60 +99,98 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
-X-MAIL:mse-fl2.zte.com.cn 6BODRoxg093924
-X-TLS: YES
-X-ENVELOPE-SENDER: wang.yechao255@zte.com.cn
-X-SOURCE-IP: 192.168.251.13 unknown Thu, 24 Dec 2026 21:28:08 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B2D1DE8.000/4jw8nN1vFNz57DCf
 
+Move the TLB flush added by commit 304310043df3 ("KVM: x86/mmu: Flush TLBs
+in kvm_unmap_gfn_range() if the unmap may block/yield") from
+kvm_set_spte_gfn() to kvm_unmap_gfn_range(), where upstream has it.
 
-> Commit fcd035659dae ("ACPI: RISC-V: Fix false warning in
-> cppc_read_ffh() for same-CPU reads") added support for local FFH
-> reads with IRQs disabled. However, the original IRQ check remains
-> in place, causing cpc_read_ffh() to return -EPERM before reaching
-> the new local read paths.
-> 
-> This prevents CPPC FIE from reading FFH feedback counters from the
-> scheduler tick. On a SpacemiT V100 server, the resulting warning
-> flood during poweroff prevents the system from shutting down.
-> 
-> Remove the obsolete check as both the SBI and CSR read paths
-> already reject cross-CPU accesses with IRQs disabled.
-> 
-> Fixes: fcd035659dae ("ACPI: RISC-V: Fix false warning in cppc_read_ffh() for same-CPU reads")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Liwen Wu <liwen.wu@linux.spacemit.com>
-> ---
-> Tested on a SpacemiT V100 RISC-V server with 80 CPUs. With this
-> patch applied, CPPC FIE works correctly and the system powers off
-> normally.
-> 
->  drivers/acpi/riscv/cppc.c | 3 ---
->  1 file changed, 3 deletions(-)
-> 
-> diff --git a/drivers/acpi/riscv/cppc.c b/drivers/acpi/riscv/cppc.c
-> index 6eff147..774816a 100644
-> --- a/drivers/acpi/riscv/cppc.c
-> +++ b/drivers/acpi/riscv/cppc.c
-> @@ -99,9 +99,6 @@ int cpc_read_ffh(int cpu, struct cpc_reg *reg, u64 *val)
->      struct sbi_cppc_data data;
->      int ret;
->  
-> -    if (WARN_ON_ONCE(irqs_disabled()))
-> -        return -EPERM;
-> -
->      if (FFH_CPPC_TYPE(reg->address) == FFH_CPPC_SBI) {
->          if (!cppc_ext_present)
->              return -EINVAL;
+In kvm_set_spte_gfn(), the flush is dead code: the function is only called
+for .change_pte() notifications, for which may_block is always false.
+Meanwhile, kvm_unmap_gfn_range() still returns with a flush pending, and so
+the bug described in that commit is still present in 6.1.y.  If an unmap
+straddles multiple memslots, KVM can drop mmu_lock before flushing TLBs, in
+which case a concurrent MMU notifier event can complete, and its page can
+be freed, while vCPUs can still access the page.
 
-The original patch[1] I submitted removed the IRQ check, but it was modified
-during apply, so this needs to be fixed.
+The backport was posted on top of a backport of commit 0a8a5f2c8c26 ("KVM:
+x86: Use standard mmu_notifier invalidate hooks for APIC access page"),
+which is not in 6.1.y.  Without that commit, the context of the hunk
+doesn't match the end of kvm_unmap_gfn_range(), and patch(1) instead
+applies the hunk, with fuzz, at the end of kvm_set_spte_gfn().
 
-[1] https://lore.kernel.org/all/20260609192856874Y8AaPpKL5TnmbgiWI8DI3@zte.com.cn/
+This fix is specific to 6.1.y.  Mainline and the other maintained stable
+branches have the flush in the correct function.
 
-Otherwise:
-Reviewed-by: Wang Yechao <wang.yechao255@zte.com.cn>
+Fixes: 304310043df3 ("KVM: x86/mmu: Flush TLBs in kvm_unmap_gfn_range() if the unmap may block/yield")
+Cc: stable@vger.kernel.org # 6.1.y
+Link: https://lore.kernel.org/r/20261204180423.2168641-14-pbonzini@redhat.com
+Signed-off-by: Anirudh Pupneja <apupneja2002@gmail.com>
+---
+Tested on 6.1.196, on Intel with nested virtualization:
+
+ - A reproducer fails in 20 of 20 boots without this patch, and passes in
+   20 of 20 with it.  I am sending it to the maintainers privately.
+ - KVM selftests and KVM-unit-tests give the same results with and without
+   this patch.  Some tests fail or time out on both kernels in this nested
+   setup.
+ - No lockdep or KASAN reports from the reproducer or the selftests.
+
+Builds cleanly with KVM_WERROR=y, with KVM_INTEL=m and KVM_AMD=m.  Not
+tested on AMD or on bare metal.
+
+ arch/x86/kvm/mmu/mmu.c | 30 +++++++++++++++---------------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
+
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index e3edbbf9cfb1..90a4dd6925df 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -1541,6 +1541,21 @@ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
+ 	if (is_tdp_mmu_enabled(kvm))
+ 		flush = kvm_tdp_mmu_unmap_gfn_range(kvm, range, flush);
+ 
++	/*
++	 * Immediately flush TLBs if a *future* invocation of the current unmap
++	 * operation may block, in which case the pending flush will be dropped
++	 * due to starting with "flush = false" above.
++	 *
++	 * TODO: Plumb @flush around common KVM so that pending flushes can be
++	 *       processed if and only if KVM actually yields, and so that this
++	 *       code doesn't rely on may_block being constant for the entirety
++	 *       of an unmap operation.
++	 */
++	if (flush && range->may_block) {
++		kvm_flush_remote_tlbs(kvm);
++		return false;
++	}
++
+ 	return flush;
+ }
+ 
+@@ -1554,21 +1569,6 @@ bool kvm_set_spte_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
+ 	if (is_tdp_mmu_enabled(kvm))
+ 		flush |= kvm_tdp_mmu_set_spte_gfn(kvm, range);
+ 
+-	/*
+-	 * Immediately flush TLBs if a *future* invocation of the current unmap
+-	 * operation may block, in which case the pending flush will be dropped
+-	 * due to starting with "flush = false" above.
+-	 *
+-	 * TODO: Plumb @flush around common KVM so that pending flushes can be
+-	 *       processed if and only if KVM actually yields, and so that this
+-	 *       code doesn't rely on may_block being constant for the entirety
+-	 *       of an unmap operation.
+-	 */
+-	if (flush && range->may_block) {
+-		kvm_flush_remote_tlbs(kvm);
+-		return false;
+-	}
+-
+ 	return flush;
+ }
+ 
+
+base-commit: bba45698ca6fbf59c8640ade52f99d6085ef2b71
+-- 
+2.43.0
