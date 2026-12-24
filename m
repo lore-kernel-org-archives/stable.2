@@ -1,78 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798155042;
-	b=xc40nk/1bmZ45Nuh6MlQKu4ojwMR6qAwuCz338cEcVmpkwBZkPvfX+SXFk2qZKjvF+9K
-	 mzztBTTYuphmVtAgUcdk/mp5gXqYYo9QnvR72D3N0JpawOXWBCGtmSbjubRHcOuH7YvbR
-	 eEo5t2vuIXfmjL80tkUEnL1CrFVlJHvsiKWXDgv3S9lbUTRzSmGPRsqeqOZVSZmJw0Kxn
-	 //vbZ9OzuzkXXxuo8XR+D7Tw37os/ubpfEZ8ZEjhk+Jm3a9gIQzULbAZAKLP5k0tVkZvj
-	 hjtdcTiwivd41fJ4/tnodI0wKvb6OYmXUN9TMcskKW3avSGBUC1pRLuH9t3NJdGXZAA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798155042;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=y+3kvLUPRh5QrSln7lI0bc5QZs/wjU2YDOKgJI+D0zI=;
-	b=auKUYhcpcQszpELXHuFRkpJAjEsowIriHR/OojcC+vfmTgkfJABkQzZu1BVUWFs/gbV3
-	 Ckp/VQuEa2sUvX1xBLjwznm2dhzrs/dQ2oKXQ7H4i0Peoyrh1q7r48ohiIlVmvL8rXbkQ
-	 TFMVdZZ2xjpvAV3MbcEVUG5xDpzOb7QdPK4LsS1N/FVry6KeMQO/Vo2v/zdrYwzRFBn0H
-	 lyBK9/wMCw3db1mtm9m+beahul6vYcLrFzvLWq6nzgaK+oJpQBfD5WT8848p+Nolro4c8
-	 LpCOI7bWEyDs9AZpaX8YL3r0zPaUe5cyfOq9W9EYlPmwpFbjtllrIWbw6/hSdVmHDsg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iaD1+MbU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88E70606A31A;
-	Thu, 24 Dec 2026 23:30:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iaD1+MbU
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798155042;
-	b=i/jalKXFHJZLDU6C8QZBoua8hnehIztT7H47rF18McI528ESdTPwT1Mw4kqt/IpjEDZB
-	 hTag4f5umlme52pw0Xal5/UHYHu8w+Kt755sQZrDB7KBIBOrCUgSJAMnupUoOZOikKdNu
-	 yqY1SwGc9U3FkhazmzAb0rPSTxwQidISHoseEISCIWDoM1ytz2F7HHiV+/63z01Nf44gw
-	 s75YpIuzgOLVzv1c+itIFJwKdTG0MzOto79NVuirTcZpg677ufL2yj8fXcU+o7z2DnoUH
-	 b2lQXV0zdVGm3L+aoQbv+nzUDaBsODRC/HtQJ7+Y96eotKr6gQrCtuw1LBehoaVeM0A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798155042;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=y+3kvLUPRh5QrSln7lI0bc5QZs/wjU2YDOKgJI+D0zI=;
-	b=Gz44XRMs108x4wMq/LOFcrNg2vt7swARnUa8M5oYLDJWngZbpztUvPZc/dZ8Fih49otb
-	 HfOURtrtFyZu7LYuRWcoRzerfON8WjkxEbdOhM7BJm5nwJPLCsc8x7XQiejEk2xHOjc2n
-	 zv6RjgWClR0/eyRfk7t0zOBulKqh84JHbAEEi4xuAJcSEMFBM/s0genGfN6NSJTQXAuwr
-	 BlRLKw6A7z1wO9sLWaApN+/weICqBeQIvg0QvXquQNAyOWEj/VEmHATmOTIw/GrWNBm4p
-	 +Fww6Y8qkxoOjbtGgEktDvzlU1fHvlV9VP1FfjL20BomSYqgdiJf0zTUoSMHXX56wYQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798155377;
+	b=lT9clgpZm0GCK+QSXKus9evL/Ms1i5ChaE0plc8DxjoGMjFO2FhuFzcyv1MSynyqrHb2
+	 GJStGs1inL03jYBLB57Z24AgpRNLelF6T8vsPYDawkkof08wQJ3ICb9O+2o+HmZRx4+FF
+	 VeXAtQP2n4xbufaV5ZEwm+D+2hxUQ9NnV5NhO07X8nHIv+ljiXPCRvhVXxBfjE+nqLb8X
+	 VAf5kaIr3T6/Iz5FyvadQeLV6maGdrfLkNfz0soQwX9MJq+msAS8qx0rTd3xwE0lkmjjX
+	 dTHTNE3Kv8qfgFiYPmiMfFzdQ3wpjkjSTTlO5btJqXtA9a2xPJfrTB/C+Y/HrBfm6xQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798155377;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=jB8JlIv36NIFfWpzPzt0haeN6Ts4GNEQiX8b9hdNh28=;
+	b=x/xEk99X8VRPPWjTSYx8xXX+ViO/ZA0M20Kb+550BHfWf55TSSkZg45eEuVhQHD02OK/
+	 COHtZA9rwtIE6QKCVrJbuIDxEA+vV6t1uQkHXlYdofGcIaIOWRfZRBWyjqGb5Mk5Cdaiw
+	 8K2IL5g5vNuciPq6ModWwF76J8kNms2QRJp/abanteg5IIfZ5n8F1sfnPA9MnqlHGligM
+	 QuGesePbYeTPjIXKjbqKs2t4HqS9S0bR6qsI4MGvcCnW3adQhLYV9rfrf1utJoIt/u25k
+	 8OZd7e2RFyJvttmoSUxTtCVA8z8OY2QpLtcR+kBsMY3AvRLs8sZ5555/0IJfmfvIOCQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FknxOq0N;
+	arc=none smtp.remote-ip=209.85.215.176
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 94B951F000D9;
-	Thu, 24 Dec 2026 23:30:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798155042;
-	bh=y+3kvLUPRh5QrSln7lI0bc5QZs/wjU2YDOKgJI+D0zI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=iaD1+MbURc4Y5C01ZZewdRvsY4Mpy4WSCzcQnmWf1YjW6AeHOdSj2p7g0w8U0TEII
-	 pLUY507nZJu7xa0YQ6rt6KwepzHKdR0Xx2iC5YsqsGj3oaVNFH4dSRzFuk5tbGV8rx
-	 92BfpMM4Lhs5FPKUhnuc2c0b2UpB+9gxMv6vmluqXIQcpLTJrgk9F/ha9ODleXr9UF
-	 lMm6ZJb8k5EDR15q2SAapDM06Tic7npfGabERyDytlXX8FENeBv/OawiXU6K8vmFbI
-	 Vd0OkGhGpMHZPjwjHXrMrOUm5CmeQrxvgSwS8SfRbtzlCn+A9FoKaq8wor9SP99eaM
-	 VXgZRrntdbg0A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DE1BD57716;
-	Thu, 24 Dec 2026 23:30:40 +0000 (UTC)
-From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Fri, 25 Dec 2026 08:30:41 +0900
-Subject: [PATCH] ext4: fix setting the corrupted flags of a block group
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B62B606A31A
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 23:36:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B62B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FknxOq0N
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce3f051738eso1979590a12.2
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 15:36:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798155376; x=1798760176; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jB8JlIv36NIFfWpzPzt0haeN6Ts4GNEQiX8b9hdNh28=;
+        b=FknxOq0NRiOooorse3W1NRLA0JstZaXEGvFoWB4kWtBAmh0EVaeaPf0FeW3ZO6qxaA
+         ObxQrAB86RNJtMVK0SWy982E49uCPv42jqevn/8CJcW3Dedg3SbYt49BTvGcCMxlzPyn
+         iZDTOJ4iHYVtyA/oWjgZG7FeVwXw1IGBgQ6H7KSVMqO4nwd6qj7+71mVYEOPND3EfCan
+         Ksho9TdbuUoGbkwOkXnHsybaoX3YfgheBboY76XIUDbiKvFRc0VWoJQ6xcCuy952ciNG
+         IgXRAxduzF4vOakEapU5lgV6SPg7CDgZzMFcAlq8pTd77dswFpGToLmjuCDTbL/VW1OL
+         aPOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798155376; x=1798760176;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jB8JlIv36NIFfWpzPzt0haeN6Ts4GNEQiX8b9hdNh28=;
+        b=gIOrJLCup84CQUWPPjV2NuSzEFIdPeFopmN2KHJqXVYQ2pEOjy4UGgC9v3O5fsAny5
+         4ssx0vlklYiJCsoMnYmz4oz0ZzQLrmpE2rcA4i79l3tEmlX29b3TcCEjA5yy/8LAIqVE
+         X0y1K2Qi5YUpK7S1rsiiiBnUTwJ50BOZHJmclsJkeC4AMZnT4Ag7jzYBbuYYdzI9+taS
+         Q6T5WZp6J7OAYsELgy956Ludnb673sGLEc02RI6vypNEQauOYq/Zc5/TOQUspgqr+G3s
+         R1dE9AkFhTptbQQbtbFCTM/ZrZb5/LihlXWF5z46xXqefwbgAQi5uHmlOM6vmAEdQ8Ks
+         7Nzg==
+X-Forwarded-Encrypted: i=1; AL+hErE2qvum5zEOXjOrVY5bdCwgPP7taLAp4QTHuexNtiP+xqEW+8ck7NNA+FaPavDs6KUQCeP76cw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG5uOomOfWNlU4UUmEr+ld4nnM/sviV2ZXbGL2CULXfNpK1cDQO
+	WpxFGDo5M+QHaimevB5Yfmi0SHXAe7uLnFqWCL04j/22v3z3cUPUcSl7
+X-Gm-Gg: AZFdTZeUEJ9F14JanZcTaZzT/Qte9q0HGIslRwlcBkgJ7MHPI01JcB+o13QlbqhCR+p
+	IMjg3h+a/1rO8kPKJbpBmQF9mLP2A58hLy3RsOmsLxOH51IG91DUMbvXifAKuQZR7P7Ib2ipfVL
+	GivPUBOW3yzNMahRw7jujc86eGUoEBrOtKzRmEXtgg+5B1ZFW4kTp13mwb2NxSRhngZkQsYHjTp
+	qKgEWdoqkjsgpCeOYuF+JE6/3igoYg2IEKmL+MPMZwR3/LEQc4loqUL74Re1bVHsGm4Fx3+rU2r
+	1Om6MFHUS1NygTJy3F2WoMKIgrZsUApZ7h3YO9NCvb1KBU4gLD4Ynw+KPfujvhJXdtLYnqKANli
+	T+/kpdcpsavXKniNAbqZuFO/PxGs9DSaFqd0jne2BQSaKi81j4xkR+2jvyVnpKridRl3SwfNGgO
+	RqGgjGs79rxdvqB/6dPC23Gn5gJC7CqDCl0o/kfbz+wSJ43FeMqQGQz6iT0KHalUOC0ln1qs5nY
+	+NQ4QeHIkGJz7fEZLmS3qSbwgT5u99PgvJ8w889XLM8W74zUJ+zzUsAl84oaLKjId4CNI0GeqnZ
+	w9JOw6idrfMrR9UMmKbKPud0zmgf1RRutT/Q0l89VYWQwKDMhLRSiOrnT+Kd6140+9E+QAe8TXf
+	NpykV
+X-Received: by 2002:a05:6a21:3291:b0:3f9:9114:8048 with SMTP id adf61e73a8af0-430dd420c11mr9555829637.43.1798155376320;
+        Thu, 24 Dec 2026 15:36:16 -0800 (PST)
+Received: from localhost.localdomain ([112.150.6.140])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d12a10bsm14483588a12.9.2026.12.24.15.36.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 15:36:15 -0800 (PST)
+From: Daejun Park <pdaejun@gmail.com>
+To: Jingbo Fan <fanjingbo1@gmail.com>
+Cc: daejun7.park@samsung.com,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	Chao Yu <chao@kernel.org>,
+	Daeho Jeong <daeho43@gmail.com>,
+	linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 2/3] f2fs: flush all devices before a strict fsync of new blocks
+Date: Fri, 25 Dec 2026 08:36:10 +0900
+Message-ID: <20261224233610.390001-1-pdaejun@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <CAEfkMD8BuJJqoECOXLVuZ4TSWhnoeb2qobMG4Zmc28GabgAcCA@mail.gmail.com>
+References: <20261224-f2fs-flush-devices-v1-0-f3429df74774@samsung.com> <20261224-f2fs-flush-devices-v1-2-f3429df74774@samsung.com> <CAEfkMD8BuJJqoECOXLVuZ4TSWhnoeb2qobMG4Zmc28GabgAcCA@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,97 +103,31 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-mb-corrupt-bit-v1-1-f725725e9fa1@samsung.com>
-X-B4-Tracking: v=1; b=H4sIACCrLWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyMT3dwk3eT8oqLSghLdpMwSXWMzYwPTFBNTM0NzCyWgpoKi1LTMCrC
- B0bG1tQC8tJA6YAAAAA==
-To: Theodore Ts'o <tytso@mit.edu>, 
- Andreas Dilger <adilger.kernel@dilger.ca>
-Cc: Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
- Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Zhang Yi <yi.zhang@huawei.com>, Wang Shilong <wangshilong1991@gmail.com>, 
- linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, pdaejun@gmail.com, 
- stable@vger.kernel.org, Daejun Park <daejun7.park@samsung.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798155040; l=2417;
- i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=GuiuvlffY6sUnFfsYC0OHCOIYqvnVSpyfk5uJqalJhI=;
- b=EAM37Jek75xLs3m2XW6/BCUcARHSHxEcnwFo1D16jiZZ1mB07VZZSckh3PKdG9uVb6qrV7oUe
- 2oiqE9OqLGOBOKndxV3N7bms8Rsw/wvt9jD2xo+RvS+sq83ipPoroaa
-X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
- pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
-X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
- auth_id=1122
-X-Original-From: Daejun Park <daejun7.park@samsung.com>
-Reply-To: daejun7.park@samsung.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Daejun Park <daejun7.park@samsung.com>
+On Thu, Dec 24, 2026 at 05:34:48AM -0800, Jingbo Fan wrote:
+> On a single device, a strict fsync() with has_append set gets here
+> with atomic true and flush_all false. We still skip the wait and the
+> flush at flush_out. Even with 3/3, fsync() can return before the last
+> node bio completes.
 
-ext4_mark_group_bitmap_corrupted() sets its flags in bb_state with
-ext4_test_and_set_bit(), which is meant for on-disk bitmaps. All other
-users of bb_state use the native helpers, such as test_bit().
+Thanks, agreed. This series does not change that case, and your v2 is
+the right place for it.
 
-On big-endian it sets a bit that no check reads. For example, ext4 keeps
-allocating from a group in which it has found a double free.
+[...]
+> I'd keep the caller's atomic flag unchanged and pass a separate
+> atomic_node flag to f2fs_fsync_node_caches(). That restores the
+> node writeback wait and the call to f2fs_issue_flush() here while
+> keeping your flush_all handling.
 
-On most architectures ext4_test_and_set_bit() is not atomic either. Two
-tasks can both subtract the free count of the same group. Commit
-9af0b3d12577 ("ext4: fix race when setting the bitmap corrupted flag")
-was meant to prevent this. The helper can also undo a concurrent change
-of another flag, such as EXT4_GROUP_INFO_NEED_INIT_BIT.
+The separate atomic_node flag looks fine to me too.
 
-Use test_and_set_bit().
+> I plan to send v2 of my patch on top of your series once it settles.
+> Let me know if you or the maintainers prefer a different order.
 
-Fixes: 9af0b3d12577 ("ext4: fix race when setting the bitmap corrupted flag")
-Cc: stable@vger.kernel.org
-Suggested-by: Zhang Yi <yi.zhang@huawei.com>
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
----
-On s390x under QEMU, 12 ext4 KUnit tests fail without this patch and all
-pass with it. On x86_64 they pass either way. Stress tests on x86_64 with
-4 CPUs hit both races without the patch, and neither with it.
-
-Zhang Yi sent the same fix for the free count race in 2018:
-https://lore.kernel.org/1545297741-49408-1-git-send-email-yi.zhang@huawei.com
----
- fs/ext4/super.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index 880f664d6c..434ed50d95 100644
---- a/fs/ext4/super.c
-+++ b/fs/ext4/super.c
-@@ -1167,16 +1167,16 @@ void ext4_mark_group_bitmap_corrupted(struct super_block *sb,
- 	if (!grp || !gdp)
- 		return;
- 	if (flags & EXT4_GROUP_INFO_BBITMAP_CORRUPT) {
--		ret = ext4_test_and_set_bit(EXT4_GROUP_INFO_BBITMAP_CORRUPT_BIT,
--					    &grp->bb_state);
-+		ret = test_and_set_bit(EXT4_GROUP_INFO_BBITMAP_CORRUPT_BIT,
-+				       &grp->bb_state);
- 		if (!ret)
- 			percpu_counter_sub(&sbi->s_freeclusters_counter,
- 					   grp->bb_free);
- 	}
- 
- 	if (flags & EXT4_GROUP_INFO_IBITMAP_CORRUPT) {
--		ret = ext4_test_and_set_bit(EXT4_GROUP_INFO_IBITMAP_CORRUPT_BIT,
--					    &grp->bb_state);
-+		ret = test_and_set_bit(EXT4_GROUP_INFO_IBITMAP_CORRUPT_BIT,
-+				       &grp->bb_state);
- 		if (!ret && gdp) {
- 			int count;
- 
-
----
-base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
-change-id: 20261224-mb-corrupt-bit-36305d456178
+That order works for me. I also have fixes for several processes that
+fsync() one file. They touch the same code, so I will send them on top
+of your v2.
 
 Best regards,
--- 
-Daejun Park <daejun7.park@samsung.com>
-
-
+Daejun
