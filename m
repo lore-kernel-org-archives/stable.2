@@ -1,60 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798122285;
-	b=ACcVXjAhQLALj+PY8HNHti1w9OBgcWxwuJJRjHnKA6ONz9lGCuSX539yucTHtkuyOwdr
-	 1JsI5BRzuHS9RU15b99ubF2AI2xW18PgYgwr7w/dl/I8IBSjHtyhMs+aeqJL5WoNQw6Sz
-	 DJsL2lwMPkZDzamBJGtlxcAXiH0N8ysXX9S20gJXTOJnteKlLqm/x3KjgHNMVfm62M0GG
-	 eYUS1kf1QWsqU5mVywlLwugl5v2kkHQ9/aEplZm2HySwybfi/7c0rkBuoMbg3J8kvhIDH
-	 87SeAozlKtivkafuJXvNUneuTh+Wa7L5BxsR7ecyI/YPfwth+tNFYcO8gehGSbJqCDg==
+	t=1798122473;
+	b=vflZoOHDZe/f8ndFYRgzZpUEwwLFdLgKncPrZ83OjhVpiPbB4OOO0+yT4WAPiSCXWm6+
+	 skZgfDT7RWROnjMj26smo9n/Urt9o8zGbtlVWK46E9jmHpIzosxLFZWiS+JZiKInMWlZ2
+	 dV/fzWuo8Bc99HuWW21QLCMKZqWuGqeLlpzuPFtSbXg86+FLyCRtVdsWHVx25gBPxGU2e
+	 QTKXBOBeW6rP6CGq6xV/XGdnJG9vENcDm6XQ53Hk0540HuvpVLlvSo5ZeYfeh0Sc0JOSQ
+	 K4Zx/yLlsGrXdDi/uHGYI6UPx2qg/kYI3zz2ZS69UzwMi2a99ViuEsiavnXkODlzeQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798122285;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=KIKHD1dR9MF8dqIIY5v4DRBNY3P2vL8n91RujFOTP58=;
-	b=RnYZlsxkXrq+ZpZgA4pBY0DhUnIBd1xJTwidDGfo9iprA/HmTtlqmgiInWHDw+P7bqmt
-	 33J0oa+AZC0oFTlc0qJSIJQFODXRSsOVWWMjlsYV6mLOHKoABcmugt0Oem/MLBxaOW/bq
-	 Des6/rq13zvupcmA2uRYWlzE33OplkV7Ohd+R2puTZRv2Dg4d+Nm9VruRGYJ+sIFECxDy
-	 xqpyhv0cANRdaLl9Vx2rLGSoqPqBcQNUqEVufqaLAKi/1p7pMKU20ktSUJCtaUGLtO+KP
-	 1dJMj9MqJWlbHUUzWKn+sH8CfgJ/G4T2gzudP9jfuGO+TBmCxXKD4bcOZwSwuWHrF1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798122473;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=AWxxJudk2yL/k0lz1wxuDkxcna8RrpLVoMnaAakTbWQ=;
+	b=UFQ4TMPT7I7V9OIyn+BO9eSGxYS8/NQsuXwmAl3S8PToFxMat8Y+RnNH76KDlyVpQXtr
+	 SQlZKMr56Swvs+SI3wsv/h124T0XgfMVZdlFQQaUPftDWhMDIVyfmowb4eXNqXgoViW7r
+	 r1uMz/C81I6AYsxArUon7ghlRw+WF043d9GKtLBtLtTriX4wWZAO0WRRUL2v3eJmmgnaE
+	 RANRK8wXwZkN7V1L1lkh6Mp72Zfdv7CKx4UyNY7HgT3JqCo7xSk3bK7r08sAFDSMvM4WP
+	 1mFIedU0BOkOZx3CQUNcMICY6WUNk4t7F3mFOrvzKwvJjgxuhJ91JqqjNifCbEVu9bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=a9atmVyX;
-	arc=none smtp.remote-ip=109.224.244.18
-Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=TMEXn4hN;
+	arc=none smtp.remote-ip=203.205.221.153
+Received: from out203-205-221-153.mail.qq.com (out203-205-221-153.mail.qq.com [203.205.221.153])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEFF4606A31A;
-	Thu, 24 Dec 2026 14:24:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEFF4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3A74606A31A;
+	Thu, 24 Dec 2026 14:27:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3A74606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=a9atmVyX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798122282; x=1798381482;
-	bh=KIKHD1dR9MF8dqIIY5v4DRBNY3P2vL8n91RujFOTP58=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=a9atmVyX31uf6GWPJgPkTpJiApPJacRUkaUeVbhgOiKURGzLpWayGfOGlIdcQ4qgz
-	 MPCjzsu+eobCKXD8asNGfn7+JX4zZClMAfnamwnRI5bx5oLreTy6AhchVeL0KvZL7L
-	 cgJkCswZntZZwHUCB1+9MpdMO5E1MWCYQcHx7R8exZS41l/js5Js7RCddQXrPJQrM5
-	 iFLrXiUfwt8vVrcc5t0gpYB2GWPVJfghdLg8M2hUHpIw+vCsFRAsK/oxOJPsUQhpTn
-	 +mmbATUPQR18uipUQfToDHv3lyoLl5NlfEZLkp2kVZcHId4yraWp6Tfj4jW8Jdsjaz
-	 O+WIaPxNuNLJw==
-Date: Thu, 24 Dec 2026 14:24:34 +0000
-To: Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
-From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: Ryan Prinz <rc4d5a@protonmail.com>, David Howells <dhowells@redhat.com>, Eric Snowberg <eric.snowberg@oracle.com>, keyrings@vger.kernel.org, linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH 2/2] ima: Fix blacklist fail-open for ML-DSA modsigns
-Message-ID: <20261224142355.3088919-3-rc4d5a@protonmail.com>
-In-Reply-To: <20261224142355.3088919-1-rc4d5a@protonmail.com>
-References: <20261224142355.3088919-1-rc4d5a@protonmail.com>
-Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: b7bb4a4dce112629f81b046bf409eb6f9a39afef
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=TMEXn4hN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1798122462;
+	bh=AWxxJudk2yL/k0lz1wxuDkxcna8RrpLVoMnaAakTbWQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=TMEXn4hNmD9yDHQq33G+CZUibWaVv7EgkcA3GJ1nSCe1uxFKi1Z/ci6MFKq6HYefx
+	 cc3ABY1eyINY1VHrOogUCEcxCLgLfXCTf7dvgzfOVMOWIf3NzDQI8vWeeP50CGZfOS
+	 kEscdM69yFA6zAa4cLNnHg+E4wnSur2XFESzqDog=
+Received: from localhost.localdomain ([240e:3bb:302a:3b81:cd29:7c1d:dcd2:e213])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id 6E78BA76; Thu, 24 Dec 2026 22:27:39 +0800
+X-QQ-mid: xmsmtpt1798122459t3fjeez8w
+Message-ID: <tencent_77B3291DAE3F6DA12F73315C53EC01514E0A@qq.com>
+X-QQ-XMAILINFO: N84LmEYa7WqoPdQFSbaL/oVW8FZwPieWdClRlHH0HJA7zgZIwkB5v2bC+0oIpu
+	 cdMx2XKN3/9JZH4WudHsIHGY4HC8KzDh5rHMvwG4o5Uo9F2gIdScC5Q/+4ZxQmxnZnASAae9yDUR
+	 bTcBGjuCvHrSPbJDG8q9dxLh95u9Pp+H7TmBbznACAyzziUAorZt24Nz5YIStGQTgddzdGal36DV
+	 msTX593WhTfiBmXOeVoRW8L8qNb5gTFN+8MQ4FWEopoMKEN7VU7Ycc+9q51TV4CFD0KH4D7Ge3v3
+	 wVy6O2A87ntLMgZRaQl9oIpjh7qssSKQhwc1N4fGtiBsunfktes7XxjDfjcnTrd5FU9SYNalmWU7
+	 td8KDtOqiabHkdZ/tjpWtO5GudKHsxDZTDroZCpGNKGPxDK9e6DaN+0puyhD9+2uSFvh/JvEYHOi
+	 z8JIDIRs5tJ4ZH3atiK2xcTBFrTQFzWiHtP75ms6c+56qv4mVwfE081CVrWMZhNUh+IqzO8CGcYh
+	 4N3DgMDzcfkCu1UfdNusnyZCKtNXBrK8uX8kbvP9T+ldbYKTUOq5RyJHgFDH13UIrZB2t/jypSRq
+	 vWekRHuFBam3toOs+MndlJdxYrJKdnifIYktF3ilywCQ+n8S05oM4csgsZUchbm70TZxILs+BCWc
+	 WNpwXzUMTeKVxEIAZ2zlk3ZNRv3/ziTKIkjbwlU8SFlLKO1xlT5hZ/PIJN3G3UEq9pnP2mjBWmC/
+	 OnBsTmfMoq1RHRUFevkKiy6xAbZtsCCFPk2DHh7fmUdxE3cjcfOQ0ZC43HnlSr0ZyqiaGCijAayY
+	 3fwASZD0d6si5SVeAbG1QX6MbWHRI5sV+RMwNL7TNKOjT3U0OexGxU72QfA/fcRLHCUj5l1j5DIG
+	 LAYIqyZQlHfP5twReBC+k8sXiBnFcLheigFCaVQIROIIuYga91XpICj0OUDVB/9V3zAHlcpBDi4M
+	 e86rWAwsa1hxgnpanSVsn7kRH4phxLhCUKpmawVmqmXsPouNLnb0ed9OXy89fOhICwM5hUlKQmb0
+	 yhHiY1P28crOkO/3X3160cgYc13GOAekXL/YpecjV9+pXcPDv4x9EIgKWrUnRs6gQw8wyz872Nv0
+	 tLqYxI
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: Zhang Hewei <memoriaru@foxmail.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: linux-usb@vger.kernel.org,
+	rdbabiera@google.com,
+	badhri@google.com,
+	gregkh@linuxfoundation.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] usb: typec: tcpm: fix the SVID used to resume Discover Modes
+Date: Thu, 24 Dec 2026 22:27:39 +0800
+X-OQ-MSGID: <20261224142739.36927-1-memoriaru@foxmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+In-Reply-To: <CALzBnUGvtb=xTSPQAvQzaNgct0YnTxuU60w2ETpgVq_TbrSY1w@mail.gmail.com>
+References: <CALzBnUGvtb=xTSPQAvQzaNgct0YnTxuU60w2ETpgVq_TbrSY1w@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,67 +84,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-ima_collect_modsig() asks pkcs7_get_digest() for the digest of the
-signed content but ignores its return code, which is -EINVAL for an
-ML-DSA modsig without authenticatedAttrs: the content is signed
-directly and no intermediate digest exists.  modsig->digest stays NULL.
+tcpm_vdm_discovery_work() repeats the step of the Alt Mode discovery
+which was interrupted when the port enters a ready state again. Two of
+its steps build the Discover Modes Message with the SVID list of one
+entity and the index into the list of the other:
 
-ima_check_blacklist() then calls is_binary_blacklisted(NULL, 0), which
-builds the key description "bin:"; no blacklist entry can match it.
-Hash-based revocation therefore fails open for ML-DSA modsigns: a
-module whose file hash is on the system blacklist still passes
-appraisal, and no blacklisted-hash measurement entry can be produced.
-Appraisal and signature verification themselves are unaffected.
+- In VDM_DISCOVERY_PARTNER_MODES the Message goes to the port partner
+  over SOP, but the SVID is taken from modep_prime->svids[] (the list
+  reported by the cable plug) with the partner's svid_index.
+- In VDM_DISCOVERY_CABLE_MODES the Message goes to the cable plug over
+  SOP', but the index into the plug's list is the partner's svid_index.
 
-Fall back to the file digest IMA collected itself when the modsig does
-not provide a digest.  Modsigns that do provide one are checked exactly
-as before.
+The SVIDs of the cable plug are only discovered once all modes of the
+partner have been enumerated, so the plug's list is still empty when
+the first case runs: the partner is asked for the modes of SVID 0x0000,
+which it did not report. The partner answers with NAK, and the NAK
+handler moves on to the next SVID, so the modes of the partner SVID
+whose discovery was interrupted are lost. In the second case, unless
+the two indexes happen to be equal, the plug is asked for a SVID other
+than the one whose discovery was interrupted. If that SVID is in the
+plug's list, the modes it returns are stored under the interrupted
+SVID, as svdm_consume_modes() takes the SVID from the local list;
+otherwise the SVID sent is one the plug did not report, and the modes
+of the interrupted SVID are lost. If the partner reported the maximum
+number of SVIDs, the index also points past the end of the svids[]
+array.
 
-Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever digestio=
-n it wants itself")
-Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+Both cases are reached when the port returns to a ready state with
+mode discovery in progress at that step, for example after a Soft
+Reset from the partner or from the plug, or after tcpm_ams_start()
+refused to start the DISCOVER_MODES AMS because a non-interruptible
+AMS was in progress and the Message was dropped, which is the
+situation the discovery work was added for. The first attempt of each
+step is built by tcpm_pd_svdm() and tcpm_handle_discover_mode(), which
+use the list and the index of the same entity. Do the same here.
+
+Found by code inspection.
+
+Fixes: 205dc9cb39f5 ("usb: typec: tcpm: implement retry mechanism for Discover Identity VDMs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhang Hewei <memoriaru@foxmail.com>
 ---
-Verified by inspection of ima_collect_modsig()'s ignored return value
-and dynamically in QEMU against the current tree with a detached
-ML-DSA-65 modsig without authenticatedAttrs: pkcs7_get_digest() returns
--EINVAL and is_binary_blacklisted(NULL, 0) returns 0, so no blacklist
-entry can match.
+Changes in v2:
+- Keep the assignment to msg[0] on one line in both cases, as
+  suggested by RD Babiera.
+ drivers/usb/typec/tcpm/tcpm.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-AI Disclosure: An AI assistant was used to assist with the analysis
-and testing. I have verified the issue, the fix, and the test results
-myself and take responsibility for this contribution, per
-Documentation/process/coding-assistants.rst.
-
- security/integrity/ima/ima_appraise.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git i/security/integrity/ima/ima_appraise.c w/security/integrity/ima=
-/ima_appraise.c
-index 134174d2e3f0..f0952ae65314 100644
---- i/security/integrity/ima/ima_appraise.c
-+++ w/security/integrity/ima/ima_appraise.c
-@@ -439,6 +439,17 @@ int ima_check_blacklist(struct ima_iint_cache *iint,
- =09if (iint->flags & IMA_MODSIG_ALLOWED && modsig) {
- =09=09ima_get_modsig_digest(modsig, &hash_algo, &digest, &digestsize);
-=20
-+=09=09/*
-+=09=09 * ML-DSA modsigns carry no intermediate digest for IMA to
-+=09=09 * use when signedAttrs are absent, so fall back to the file
-+=09=09 * digest IMA collected itself in that case.
-+=09=09 */
-+=09=09if (!digest && iint->ima_hash) {
-+=09=09=09hash_algo =3D iint->ima_hash->hdr.algo;
-+=09=09=09digest =3D iint->ima_hash->digest;
-+=09=09=09digestsize =3D iint->ima_hash->hdr.length;
-+=09=09}
+diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
+index bf7fd63..a7703e4 100644
+--- a/drivers/usb/typec/tcpm/tcpm.c
++++ b/drivers/usb/typec/tcpm/tcpm.c
+@@ -7401,8 +7401,9 @@ static void tcpm_vdm_discovery_work(struct kthread_work *work)
+ 	case VDM_DISCOVERY_PARTNER_MODES:
+ 		/* Not all modes have been discovered yet */
+ 		if (modep->svid_index < modep->nsvids) {
+-			msg[0] = VDO(modep_prime->svids[modep->svid_index], 1, svdm_version,
+-				     CMD_DISCOVER_MODES);
++			u16 svid = modep->svids[modep->svid_index];
 +
- =09=09rc =3D is_binary_blacklisted(digest, digestsize);
- =09} else if (iint->flags & IMA_DIGSIG_REQUIRED && iint->ima_hash)
- =09=09rc =3D is_binary_blacklisted(iint->ima_hash->digest, iint->ima_hash-=
->length);
---=20
-2.51.2
++			msg[0] = VDO(svid, 1, svdm_version, CMD_DISCOVER_MODES);
+ 		} else if (tcpm_can_communicate_sop_prime(port) && tcpm_cable_vdm_supported(port)) {
+ 			tx_sop_type = TCPC_TX_SOP_PRIME;
+ 			svdm_version = typec_get_cable_svdm_version(typec);
+@@ -7434,10 +7435,11 @@ static void tcpm_vdm_discovery_work(struct kthread_work *work)
+ 	 */
+ 	case VDM_DISCOVERY_CABLE_MODES:
+ 		if (modep_prime->svid_index < modep_prime->nsvids) {
++			u16 svid = modep_prime->svids[modep_prime->svid_index];
++
+ 			tx_sop_type = TCPC_TX_SOP_PRIME;
+ 			svdm_version = typec_get_cable_svdm_version(typec);
+-			msg[0] = VDO(modep_prime->svids[modep->svid_index], 1, svdm_version,
+-				     CMD_DISCOVER_MODES);
++			msg[0] = VDO(svid, 1, svdm_version, CMD_DISCOVER_MODES);
+ 		} else {
+ 			goto unlock;
+ 		}
+-- 
+2.39.5 (Apple Git-154)
 
