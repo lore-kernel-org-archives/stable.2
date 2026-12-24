@@ -1,82 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798099584;
-	b=xBvQfpE9H1qUuV39XuE8cxJ8jWGjVn+o8Ga1urAfrVBS8o2oYizyJVFYR5UWeqsDPEM8
-	 cdtMMYzlzYVQ4ZsnohQN6q3eRkC2k0IcYhuKQfDJ5OfT6QHZHyjOKL4qXFYSxZCuBrNoj
-	 gPkhoLedc7bKK1BhQUz8HDlWqw7DUBXNW+o/iUfJgan1Z/wejhIiDPLvKGzleADYQWhCN
-	 TtQ5OmA1cPHVDMrDEzAE0nWos62ugAtSQDZI0ETBzjxKv+wHlu4IfpLMuuSTdstL/tfcY
-	 VWmjgEAtHdzqnlo5B3jc7FhWjS8TjxJvQ4h8oOxVuwszFYtIdH8SZFiFOvWUldwo8NA==
+	t=1798099735;
+	b=wnLtN6DkQSpIeI/x08WMTZO2VbtT198KFCnVpO6A0ncIX1+86vbXx9AVyktQpfBKNj7L
+	 +/d10f5izImzf9zo4TsnVrkFOxSnRaW8tRwQdyMXp6WhtM8wvOcB+WxXsM7RAoSvYLFGb
+	 eDc+mPvtNiSKGm7n/ohRqMNAdkk75VusrY/QFu1SmcytpFNMVTgvWKDRSJC6n5jGabQ6J
+	 jbi7wK5U506rlyKT2GcEjbePQjb4S3AqUDHTYRBxeJw4lLUhOfbNKVKLnYWwvS3FDkXL4
+	 Fjjzc7rXB5hBmNPKrX16PDilW1F5XtUPsRUtiKiQGY38WAkt0cMnB+uj9ug2D+7zNYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798099584;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=OHYEN911bMj/FIvHdvU6U7bUYVF1PdbCneZxYjBy+mE=;
-	b=cOgWC4gCZzUZku2qq4wI4/RYDcOPyhbUCwOGrIhvNTnQQMFl6bFbCefFAD4ndlwHYXJg
-	 cQcP46zBVwjwPlOeXcXgpH7FJbHjxP/gtfRTdBsiJ7rMnF3S1IFMuvZQzE+LseEaoJV6U
-	 lMVlJAu4yOpvcv023Y1JFBraUZmpzmJu/0scK2dmDOaTzTc3AWIXuJ5UEoWfkO/ZTMmxK
-	 OmBuhEYoF0iSdpXrrJxGpDJ8tf8nKg+yEkV8DuBiNbJU4uSelhnMSK33uzUFi5mbDMj64
-	 Vxr89r9r4iH7TazLbeMbC3Z/Wr2Qo7AQNoTzdvFYFJwF0K2Et5m4YqmX27FX7w7U85A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798099735;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VJJP+j3B/CyzbLCuxwjF0SZJItTP27+/4D5k+FtsjZY=;
+	b=P9qnAHoUrj9+9ibgoS6iUsIdFx+Oc77+L4nLIAW4J2lvM30WJQ1kBWfKRIoAGsQn8Tbv
+	 fFbwbXZpxQ6MkEz4uq15ulTjPYLFpzzps8+M7JheqGmwvw2FT4ouJiU+u1S6lJgworz8p
+	 2fbNsIpmrVwU2IFYrHV4Y5RWpjHi2VhF7mIdwsjCWfPUfuNF/JFbfUyEBen0lU1tokWUl
+	 GP6mpogrgrEIWUZW9R8jUazgbFAZaUBtL8vvCQDuFU3bifs9yATZBxwybHOrG8oYYrLmq
+	 PZ2ikOxxBWCB4RWoY3a+Od7YOJoZNpRzm3WtVMnKOSogEdeHOUkoK4tp1NwTu2rESYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=fhdG9Q7D;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4E8B606A31A;
-	Thu, 24 Dec 2026 08:06:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4E8B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WKIgzEL0;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 699D6606A321;
+	Thu, 24 Dec 2026 08:08:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 699D6606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=fhdG9Q7D
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BO85p5O23250225, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1798099551; bh=OHYEN911bMj/FIvHdvU6U7bUYVF1PdbCneZxYjBy+mE=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=fhdG9Q7DdUgsDDMpkZynt+b5xGphA4EQP99TkLn1WH0eDiejks0X/EXUihzgFrdKa
-	 hkG5aX3gwZytAw0drZm336wCAAgDiYcDkxwF/hCxpERKHDmGQXV1tL34wTWg7ws4GH
-	 trRkLBKXEmP4O57yQ6Pq6U94N5y8Ah+Rxk3Uer59QUOOE3pVMnuEhDWa6jqWUa7XTx
-	 orDINbWikW6QzDIVKD8DJ+GsEkFtp/687mieAN8LFptUeqq4DAkDQ5vxq2Z52mYZXL
-	 94lj+HZqMCue0oIqmH+42QxAFXurigNPz1UxERgQIQxGoIeJDE7VPS3ZkOXrmnEoEZ
-	 gZdBG+CWCO+rQ==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BO85p5O23250225
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 24 Dec 2026 16:05:51 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 24 Dec 2026 16:05:51 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Thu, 24 Dec 2026 16:05:51 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Tristan Madani <tristmd@gmail.com>
-CC: Chaoming_Li <chaoming_li@realsil.com.cn>, "John W . Linville"
-	<linville@tuxdriver.com>, Larry Finger <Larry.Finger@lwfinger.net>,
-	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>, Tristan Madani
-	<tristan@talencesecurity.com>
-Subject: RE: [PATCH v2 wireless] wifi: rtlwifi: tighten IE parsing loop bounds
- in rtl_find_ie and rtl_find_221_ie
-Thread-Topic: [PATCH v2 wireless] wifi: rtlwifi: tighten IE parsing loop
- bounds in rtl_find_ie and rtl_find_221_ie
-Thread-Index: AQHdk0eFLCQUftT14E2/Q+QsC840eLdr1H8A
-Date: Thu, 24 Dec 2026 08:05:50 +0000
-Message-ID: <a2813e94d1fe496cb90aa9d3932b47d0@realtek.com>
-References: <20260904084940.3885379-1-tristmd@gmail.com>
- <20261224013834.2535682-1-tristmd@gmail.com>
-In-Reply-To: <20261224013834.2535682-1-tristmd@gmail.com>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WKIgzEL0
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 256361476;
+	Thu, 24 Dec 2026 00:08:52 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id D88283F85F;
+	Thu, 24 Dec 2026 00:08:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798099734; bh=9N+/i+BHNt5Qpi8moArzuQ4PLrsFyu9DGToX4HFLu6A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=WKIgzEL0KP0mR1Cozz05FDroD1TqMB2oQR1rgtc7z9G4eZYRjsbajx+ITYuX+3lf9
+	 IyrDY9MKfBikcrp58tvwW4gFn8uyKSprdWL8iCv8ZnszGC9vUQR1IIE2L//rrhS7Uj
+	 gYQQxTWJhZYds1jGxVsi2ngz/+UNaWQ3dDwV5yw0=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/2] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
+Date: Thu, 24 Dec 2026 08:08:31 +0000
+Message-Id: <20261224080832.2582690-2-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261224080832.2582690-1-justin.he@arm.com>
+References: <20261224080832.2582690-1-justin.he@arm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,29 +79,84 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Tristan Madani <tristmd@gmail.com> wrote:
-> From: Tristan Madani <tristan@talencesecurity.com>
->=20
-> rtl_find_ie() and rtl_find_221_ie() iterate over information elements
-> in beacon frames using a loop condition of while (pos < end).  When
-> only one byte remains (pos =3D=3D end - 1), the loop body accesses pos[1]
-> which reads one byte beyond the validated buffer boundary.
->=20
-> In rtl_find_221_ie(), when the last byte happens to be 0xDD (221), the
-> code passes out-of-bounds data to rtl_chk_vendor_ouisub() before the
-> bounds check can prevent the access.
->=20
-> Tighten the loop condition to while (pos + 2 <=3D end) to ensure that at
-> least the IE id and length bytes are within bounds before any access.
-> Additionally, in rtl_find_221_ie(), move the full IE bounds check before
-> the vendor-specific processing and require length >=3D 3 for the OUI used
-> by rtl_chk_vendor_ouisub().
->=20
-> Fixes: acd48572c396 ("rtlwifi: Change base routines for addition of rtl81=
-92se and rtl8192de")
-> Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+An L1 hypervisor can use ICH_ELRSR_EL2 to find a free list register.
+KVM reports all invalid LRs as empty, including LRs that have the EOI
+bit set. If L1 reuses such an LR before reading ICH_EISR_EL2, it loses
+the EOI indication for the previous interrupt.
 
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+Arm IHI 0069H.c, section 12.5.6, sets the ICH_ELRSR_EL2 bit when
+State == 00 and either HW == 1 or EOI == 0. Section 12.5.13 asserts
+ICH_MISR_EL2.U when ICH_HCR_EL2.UIE is set and at most one LR has a
+valid state (State != 00).
 
+Check the empty condition explicitly for ICH_ELRSR_EL2, and track
+invalid LRs separately in struct mi_state so underflow detection does
+not depend on ICH_ELRSR_EL2.
+
+Fixes: 96c2f03311de ("KVM: arm64: nv: Plumb handling of GICv3 EL2 accesses")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jia He <justin.he@arm.com>
+---
+ arch/arm64/kvm/vgic/vgic-v3-nested.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+index 82bfc4d4f122..b6f3d0f19b94 100644
+--- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
++++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+@@ -22,6 +22,7 @@
+ struct mi_state {
+ 	u16	eisr;
+ 	u16	elrsr;
++	u16	invlr;
+ 	bool	pend;
+ };
+ 
+@@ -140,9 +141,14 @@ static bool lr_triggers_eoi(u64 lr)
+ 	return !(lr & (ICH_LR_STATE | ICH_LR_HW)) && (lr & ICH_LR_EOI);
+ }
+ 
++static bool lr_is_empty(u64 lr)
++{
++	return !(lr & ICH_LR_STATE) && ((lr & ICH_LR_HW) || !(lr & ICH_LR_EOI));
++}
++
+ static void vgic_compute_mi_state(struct kvm_vcpu *vcpu, struct mi_state *mi_state)
+ {
+-	u16 eisr = 0, elrsr = 0;
++	u16 eisr = 0, elrsr = 0, invlr = 0;
+ 	bool pend = false;
+ 
+ 	for (int i = 0; i < kvm_vgic_global_state.nr_lr; i++) {
+@@ -150,13 +156,16 @@ static void vgic_compute_mi_state(struct kvm_vcpu *vcpu, struct mi_state *mi_sta
+ 
+ 		if (lr_triggers_eoi(lr))
+ 			eisr |= BIT(i);
+-		if (!(lr & ICH_LR_STATE))
++		else if (lr_is_empty(lr))
+ 			elrsr |= BIT(i);
++		if (!(lr & ICH_LR_STATE))
++			invlr |= BIT(i);
+ 		pend |= (lr & ICH_LR_STATE) == ICH_LR_PENDING_BIT;
+ 	}
+ 
+ 	mi_state->eisr	= eisr;
+ 	mi_state->elrsr	= elrsr;
++	mi_state->invlr	= invlr;
+ 	mi_state->pend	= pend;
+ }
+ 
+@@ -192,7 +201,7 @@ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu)
+ 	if (__vcpu_sys_reg(vcpu, ICH_HCR_EL2) & ICH_HCR_EL2_UIE) {
+ 		int used_lrs = kvm_vgic_global_state.nr_lr;
+ 
+-		used_lrs -= hweight16(mi_state.elrsr);
++		used_lrs -= hweight16(mi_state.invlr);
+ 		reg |= (used_lrs <= 1) ? ICH_MISR_EL2_U : 0;
+ 	}
+ 
+-- 
+2.34.1
 
