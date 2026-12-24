@@ -1,50 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798103191;
-	b=HFj7qqyXgZq5HEBxBlKNpzYrliUlH89+0Z3+AvFKDudmdZko/RDbqvbu+31xOdXc2Esl
-	 wOsj8rUFQWN2iCy7J7w3ScyFF2cN/92IDst6FFqKBH88I88pRhU4vu6lWOu1y1JNw3nQO
-	 GuqwqnrOi0e0NJmY2GTnscK2hZGyLDBOp0hfs3p62FQPD6+2mduKq4xdKMbowBm1Y5DMI
-	 gbTwEEXVxHEA1aw6dQqpxSuG1h/Yd1fo2uRxuZ3CSCoaXU8aSXA7HNHM7uzF87REycj47
-	 qjwEVjHYtLXFMDyHlaxWyv2RtYV0l60CzCLi7hDTfh+1p6yMtELwJgaTgOmV79fZ0yg==
+	t=1798103220;
+	b=hh0hmpJKiWz29+2acdnqTir3tRXbSH/RrS2hztYFbiPuwzsAMzqHWYQ9W3n074qyIQPn
+	 M6PW4a0WPeGE04X86bgNtEiSo509iy+j2IzZkpfhY7g0X8A8YfsGE6BVuWeAVX4DO36zT
+	 xMtCDtRV5UzF55E40AYQi4anT8SVy6EadWoME4WPNLwiNH0w+Xufm54O4j/1iaLI4fMLg
+	 ZESSL7gTbguQmHcBB95a8cdhu/Ik5OiqlNWLO92+ILTBUbpwEn/W+klB308CeNEHGbXfT
+	 Dh/iumm88Zwm3Pd2nGCNj0zYynShVhUWD9a1madyEWVIov392RziMtfpodJ85hn2nLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798103191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798103220;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=HQHJxECXAL4TBvF04QhtUbj6AIGRoJbiz/zScu9Pxsg=;
-	b=l/73wBjJ5fMZJdwodXZgLcbEvUEWWrQ6t3qOU9x5CclXSspUjCEoKwoTRjSwaCmeBaCB
-	 r4Nr91VIuh3NLS8v3fTS/jhoOntQ3Pxc5rG+nzmdBAIvVXUHtpbYVOEGX8ko6WyexmBMb
-	 Y/Ajfpl3lCIqD/MPl90BHEcGfMQ21GYiIzoU7NdnKENjgMynq8P+d2rQNr6jnqRHK6B1J
-	 6m32PKC2pgzQhpq2STP2X64wIHaiWE0nDHtFKP8Z12Z048hR2g6fX7SnkRLi0cksY8Fw7
-	 kGzUgAa6+iE+zm02yeKHCzo3WsIrfY6BGqP0YkZLyDoBmwg/a6s/czElbFpEwRyFAhQ==
+	bh=uSS1Oslec5t7PYfGlF6O/BD1cDg+vxlVLFROvXMvMHc=;
+	b=31T0n2DhI/fvchi2xOpmtKvCglxZUH+xTzuzJKEP9KNpLrmg1ZwLZAvuf74mjvSnTU2G
+	 WpUrL1cG1WxcKltdgQ7/rHkd7VbgaAsSjSkKore+ilbjTB787LmMQ8clniOO9Uqc4ec9M
+	 MHsPBVn6Xlgt/2DixnsK4qaYfzJgXQfBQhgshd0luddVXBh2+HOcvhlcNegswKkE3HIhS
+	 wY0O+CkOvz4+pH4ISWS7lWo6UwYeGkiVjhpQinDEIpzImjqR5TKC5rMx/lDvd6g7CYvnA
+	 1nZX2lTVbhQqEkIz+bJietg4NBp+dxTz8EpS8sL5VOuPBynopJ6mkHEnGxHJ52pawaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="mEv2uf/z";
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=irWxUZ3X;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A24DA606A31A;
-	Thu, 24 Dec 2026 09:06:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A24DA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE029606A31A;
+	Thu, 24 Dec 2026 09:06:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE029606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mEv2uf/z
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=irWxUZ3X
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=HQ
-	HJxECXAL4TBvF04QhtUbj6AIGRoJbiz/zScu9Pxsg=; b=mEv2uf/zT61vpb/032
-	xgqxlxU1iDioZHBizvqzEgMHvX4vlgY5/AOSqBWzQVkCBvuAI0wcnDMhzHcmPc9D
-	Gm6FfAj5AE1ctVy+UQAX9I9rotKX+j4kMobdowTdcZDdbunp24zPEbybro3YIs3y
-	xg8CSPjNkkLWl6MnqNq9t5TfQ=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=uS
+	S1Oslec5t7PYfGlF6O/BD1cDg+vxlVLFROvXMvMHc=; b=irWxUZ3Xt1gNJPuogA
+	9LSb/Fl5dgqkeJS8J6KKPQ9GgC8z7gD6bd+u7pdrVPZLLPTX9qcdQIaGC570pInv
+	0bfPY1DOHQRCsUY2nr/EhctcfmWlohw3MBU/+exGMCOUJQWslGYLdoqSyukF90Pn
+	pGPoBFwUQYrrlqUI7MdzIpNjI=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD338Np4CxrE8FBQA--.2511S2;
-	Thu, 24 Dec 2026 17:05:46 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: Aleksander Lobakin <aleksander.lobakin@intel.com>,
-	"Anthony L. Nguyen" <anthony.l.nguyen@intel.com>,
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3H9aV4CxrY++JSA--.12663S2;
+	Thu, 24 Dec 2026 17:06:29 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: "Anthony L. Nguyen" <anthony.l.nguyen@intel.com>,
 	Przemyslaw Kitszel <przemyslaw.kitszel@intel.com>
 Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -55,9 +54,9 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	netdev@vger.kernel.org,
 	stable@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2] libie: clear FW log state on init failure and deinit
-Date: Thu, 24 Dec 2026 17:05:43 +0800
-Message-ID: <20261224090543.230473-1-junlin_0118@163.com>
+Subject: [PATCH net v3] e1000e: close interface if reopen fails after offline self-test
+Date: Thu, 24 Dec 2026 17:06:28 +0800
+Message-ID: <20261224090628.230682-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -69,131 +68,176 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD338Np4CxrE8FBQA--.2511S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxKF4kXw13GFyftw4UKF18AFb_yoW7Cr45pa
-	yrKrWUGr98Zr4xKF1DJF45AFyYyas8Wr4jgF4fA3y5Cr12kayUZa15t3W3CFykZFsxKFya
-	vF1kuryUurn5Ar7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jX9N3UUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9ws4y2ss4GvhTgAA3s
+X-CM-TRANSID:_____wD3H9aV4CxrY++JSA--.12663S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3AF1UKFyDXr1rtw4xKr4DJwb_yoW3GF4kpF
+	4UK3yDtrn5trnrXwn7Z3W8GF95Aa1fta95GF4a93sIkFy5J3WFgrW7KFWj9F4Uuws7Xr9r
+	Kr1DZ3WxCr1DJ3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jjNtsUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RVDk2ss4JW+SAAA3s
 
-In libie_fwlog_init(), if libie_aq_fwlog_get() fails, fwlog->supported
-remains true while fwlog->cfg has been zeroed. If
-libie_fwlog_alloc_ring_buffs() fails, the error path frees
-fwlog->ring.rings without clearing the pointer or fwlog->ring.size.
+In e1000_diag_test(), the offline self-test calls e1000e_close()
+directly (keeping IFF_UP and netif_running() set so routes and
+addresses survive a normal self-test) and later calls e1000e_open()
+without checking its return value.
 
-Both ice_init_hw() and ixgbe_probe() continue after a
-libie_fwlog_init() failure and later call libie_fwlog_deinit(). On a
-buffer-allocation failure, deinit sees the dangling rings pointer and
-frees it again; on a libie_aq_fwlog_get() failure, leaving
-fwlog->supported true allows deinit to send FW teardown commands for
-an uninitialized cfg. In addition, libie_fwlog_deinit() frees
-fwlog->ring.rings without clearing rings, size, head, tail, or
-supported, so a deinit -> failed re-init -> deinit sequence (via
-ice_cfg_tx_topo() or devlink reload) can still double-free rings and
-issue FW commands on destroyed control queues. libie_get_fwlog_data()
-also indexes fwlog->ring.rings and computes (item + 1) & (size - 1)
-without checking that the ring is initialized.
+If e1000e_open() fails, rings are left freed (and on err_req_irq the
+PM QoS request is also removed), IRQs remain released (from the initial
+self-test close or IRQ setup failure), and NAPI remains disabled, while
+IFF_UP and netif_running() remain set. A subsequent e1000e_close() (from
+ifdown, unregister_netdev(), or another offline self-test) or other
+netif_running()-gated paths (e1000_set_ringparam(), e1000_change_mtu(),
+e1000e_reinit_locked(), suspend) then call e1000e_down() on an
+already-closed adapter: hanging in napi_synchronize() under RTNL on SMP,
+faulting in e1000_clean_tx_ring()/e1000_clean_rx_ring() on !SMP
+(use-after-free on dangling buffer_info or NULL dereference), and
+double-tearing down IRQs, NAPI, and PM QoS.
 
-Clear fwlog->supported when libie_aq_fwlog_get() fails, leaving it set
-when ring allocation fails after libie_aq_fwlog_get() succeeded so
-deinit still disables ARQ_ENA and unregisters FW logging. Clear
-fwlog->ring.rings and fwlog->ring.size on the buffer-allocation
-failure path. In libie_fwlog_deinit(), clear rings, size, head, and
-tail after freeing the rings and clear fwlog->supported unconditionally
-at the end. Finally, return early in libie_get_fwlog_data() when rings
-is NULL or size is zero.
+Check the return value of e1000e_open() in e1000_diag_test(). On
+failure, log the error, mark ETH_TEST_FL_FAILED, call netif_close()
+under the RTNL lock already held by dev_ethtool() (rather than
+dev_close(), since dev_ethtool() already calls netdev_lock_ops()) so
+IFF_UP and netif_running() are cleared, and set if_running = false.
+Setting if_running = false lets execution fall through to the existing
+if (!if_running) block at the end of e1000_diag_test(), which runs
+e1000e_reset() with !netif_running() to power down the PHY and handles
+AMT hardware control release (if FLAG_HAS_AMT is set) after
+netif_close() instead of calling e1000e_release_hw_control() directly
+before netif_close(). (Note: on err_req_irq, the pre-existing
+e1000e_open() unwind still calls e1000e_release_hw_control() before
+returning.)
+
+Track open state with __E1000_OPEN (set at the end of e1000e_open(),
+tested and cleared at the start of e1000e_close()) so the ndo_stop()
+callback invoked by netif_close() becomes a safe no-op when
+e1000e_open() already unwound, without interfering with suspend/resume
+or reset paths where __E1000_DOWN is set while rings, NAPI, and PM QoS
+remain active. Also clear ring->buffer_info to NULL after vfree() in
+e1000e_setup_tx_resources() and e1000e_setup_rx_resources() error paths.
 
 Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1);
-runtime-tested in QEMU (x86_64, KASAN + lockdep) with a mock send_cmd()
-selftest; not tested on real Intel hardware.
+runtime-tested in QEMU (x86_64 SMP, -device e1000e, KASAN + lockdep)
+with clean and fault-injected modules; not tested on real Intel
+hardware.
 
-Fixes: 96a9a9341cda ("ice: configure FW logging")
-Fixes: 9d3535e71985 ("ice: add ability to read and configure FW log data")
+Fixes: d5ea45da1f04 ("e1000e: call ndo_stop() instead of dev_close() when running offline selftest")
 Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
+Changes in v3:
+- Remove the premature e1000e_release_hw_control() call before
+  netif_close() and set if_running = false after netif_close() so the
+  existing if (!if_running) block powers down the PHY via
+  e1000e_reset() with !netif_running() and releases AMT control after
+  netif_close() completes (reported by Sashiko AI review [Medium]).
+- Add a stable backport note: on stable trees without netif_close()
+  (e.g., 6.12 and older), the equivalent call under RTNL is
+  dev_close() (noted by netdev-bot+sashiko [Low]).
+- v2: https://lore.kernel.org/r/20261220084649.83189-1-zihengw03@163.com
+
 Changes in v2:
-- Clear fwlog->ring.rings, size, head, tail, and fwlog->supported in
-  libie_fwlog_deinit() so deinit -> failed re-init -> deinit sequences
-  cannot double-free rings or send FW commands to destroyed queues
-  (reported by netdev-bot+sashiko [High]).
-- Keep fwlog->supported true on the two post-libie_aq_fwlog_get()
-  allocation-failure paths in libie_fwlog_init() so deinit still
-  disables ARQ_ENA and unregisters FW logging, and tighten the commit
-  message accordingly (reported by netdev-bot+sashiko [Low]).
-- Drop Reviewed-by: Sergey Temerkhanov from v1 because
-  libie_fwlog_deinit() changed substantially.
-- Add Fixes: 96a9a9341cda ("ice: configure FW logging") alongside
-  9d3535e71985 to cover the second libie_aq_fwlog_get() failure path.
-- v1: https://lore.kernel.org/r/20261220093448.183432-1-junlin_0118@163.com
+- Fix the root cause by checking e1000e_open() failure in
+  e1000_diag_test(), calling netif_close(), and gating e1000e_close()
+  on __E1000_OPEN instead of only adding NULL guards in ring free
+  helpers (reported by Sashiko AI review).
+- Keep buffer_info = NULL cleanup on ring setup error paths, update the
+  crash-site description accurately, and point Fixes: to d5ea45da1f04.
+- Leave the pre-existing e1000e_open() err_req_irq RX-disable-before-
+  free ordering issue for a separate patch.
+- v1: https://lore.kernel.org/r/20261214132621.227871-1-zihengw03@163.com
 
-QEMU (x86_64, KASAN + lockdep) runtime selftest details (temporary
-in-module selftest calling libie_fwlog_init(), libie_get_fwlog_data(),
-and libie_fwlog_deinit() against a mock send_cmd()). All 5 cases
-passed with zero KASAN or lockdep reports:
-- libie_aq_fwlog_get() failure (ret=-5, sup=0, rings_null=1,
-  deinit_cmds=0)
-- libie_fwlog_alloc_ring_buffs() -ENOMEM (ret=-12, sup=1,
-  rings_null=1, size=0; deinit disabled ARQ_ENA, unregistered, sup=0,
-  cmds=2)
-- Normal init -> 2 events -> deinit (ret=0, sup=0, rings_null=1,
-  size=0, head=0, tail=0)
-- Second deinit + event after deinit (sup=0, cmds=0, no double-free)
-- Non-zero head/tail -> deinit -> re-init (ret=0, head=0, tail=0,
-  size=256)
+QEMU (x86_64 SMP, -device e1000e, KASAN + lockdep) runtime test
+details (zero KASAN, lockdep, or oops reports):
+- Unmodified v3 module: up -> offline self-test (IFF_UP=1) -> down ->
+  up -> down -> rmmod (PASS).
+- Fault-injected v3 module (failing e1000e_open() at err_setup_tx,
+  err_setup_rx, and err_req_irq): offline self-test marked
+  ETH_TEST_FL_FAILED and cleared IFF_UP=0 in all 3 cases; follow-up
+  ifdown, sringparam, MTU 1400/1500, second offline self-test, re-up,
+  and rmmod all succeeded; e1000_power_down_phy() ran under
+  !netif_running() (PHY_POWERDOWN_CALLS=8 across the test sequence).
 
- drivers/net/ethernet/intel/libie/fwlog.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/intel/e1000e/e1000.h   |  3 ++-
+ drivers/net/ethernet/intel/e1000e/ethtool.c | 13 +++++++++++--
+ drivers/net/ethernet/intel/e1000e/netdev.c  |  7 +++++++
+ 3 files changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/libie/fwlog.c b/drivers/net/ethernet/intel/libie/fwlog.c
-index 96bba57c8a5b..66c3a74a1ea2 100644
---- a/drivers/net/ethernet/intel/libie/fwlog.c
-+++ b/drivers/net/ethernet/intel/libie/fwlog.c
-@@ -1032,8 +1032,10 @@ int libie_fwlog_init(struct libie_fwlog *fwlog, struct libie_fwlog_api *api)
+diff --git a/drivers/net/ethernet/intel/e1000e/e1000.h b/drivers/net/ethernet/intel/e1000e/e1000.h
+index 63ebe00376f5..aa45c615352e 100644
+--- a/drivers/net/ethernet/intel/e1000e/e1000.h
++++ b/drivers/net/ethernet/intel/e1000e/e1000.h
+@@ -476,7 +476,8 @@ enum e1000_state_t {
+ 	__E1000_TESTING,
+ 	__E1000_RESETTING,
+ 	__E1000_ACCESS_SHARED_RESOURCE,
+-	__E1000_DOWN
++	__E1000_DOWN,
++	__E1000_OPEN
+ };
  
- 		/* read the current config from the FW and store it */
- 		status = libie_aq_fwlog_get(fwlog, &fwlog->cfg);
--		if (status)
-+		if (status) {
-+			fwlog->supported = false;
- 			return status;
+ enum latency_range {
+diff --git a/drivers/net/ethernet/intel/e1000e/ethtool.c b/drivers/net/ethernet/intel/e1000e/ethtool.c
+index 6f45a37b17d4..41b86564b8ca 100644
+--- a/drivers/net/ethernet/intel/e1000e/ethtool.c
++++ b/drivers/net/ethernet/intel/e1000e/ethtool.c
+@@ -1854,8 +1854,17 @@ static void e1000_diag_test(struct net_device *netdev,
+ 		e1000e_reset(adapter);
+ 
+ 		clear_bit(__E1000_TESTING, &adapter->state);
+-		if (if_running)
+-			e1000e_open(netdev);
++		if (if_running) {
++			int err = e1000e_open(netdev);
++
++			if (err) {
++				e_err("Failed to reopen interface after offline test: %d\n",
++				      err);
++				eth_test->flags |= ETH_TEST_FL_FAILED;
++				netif_close(netdev);
++				if_running = false;
++			}
 +		}
+ 	} else {
+ 		/* Online tests */
  
- 		fwlog->ring.rings = kzalloc_objs(*fwlog->ring.rings,
- 						 LIBIE_FWLOG_RING_SIZE_DFLT);
-@@ -1050,6 +1052,8 @@ int libie_fwlog_init(struct libie_fwlog *fwlog, struct libie_fwlog_api *api)
- 			dev_warn(&fwlog->pdev->dev, "Unable to allocate memory for FW log ring data buffers\n");
- 			libie_fwlog_free_ring_buffs(&fwlog->ring);
- 			kfree(fwlog->ring.rings);
-+			fwlog->ring.rings = NULL;
-+			fwlog->ring.size = 0;
- 			return status;
- 		}
- 
-@@ -1097,7 +1101,13 @@ void libie_fwlog_deinit(struct libie_fwlog *fwlog)
- 	if (fwlog->ring.rings) {
- 		libie_fwlog_free_ring_buffs(&fwlog->ring);
- 		kfree(fwlog->ring.rings);
-+		fwlog->ring.rings = NULL;
-+		fwlog->ring.size = 0;
-+		fwlog->ring.head = 0;
-+		fwlog->ring.tail = 0;
- 	}
-+
-+	fwlog->supported = false;
+diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
+index 6f85dab5c55c..c4955da29830 100644
+--- a/drivers/net/ethernet/intel/e1000e/netdev.c
++++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+@@ -2370,6 +2370,7 @@ int e1000e_setup_tx_resources(struct e1000_ring *tx_ring)
+ 	return 0;
+ err:
+ 	vfree(tx_ring->buffer_info);
++	tx_ring->buffer_info = NULL;
+ 	e_err("Unable to allocate memory for the transmit descriptor ring\n");
+ 	return err;
  }
- EXPORT_SYMBOL_GPL(libie_fwlog_deinit);
+@@ -2422,6 +2423,7 @@ int e1000e_setup_rx_resources(struct e1000_ring *rx_ring)
+ 	}
+ err:
+ 	vfree(rx_ring->buffer_info);
++	rx_ring->buffer_info = NULL;
+ 	e_err("Unable to allocate memory for the receive descriptor ring\n");
+ 	return err;
+ }
+@@ -4734,6 +4736,8 @@ int e1000e_open(struct net_device *netdev)
  
-@@ -1111,6 +1121,9 @@ void libie_get_fwlog_data(struct libie_fwlog *fwlog, u8 *buf, u16 len)
- {
- 	struct libie_fwlog_data *log;
+ 	e1000e_trigger_lsc(adapter);
  
-+	if (!fwlog->ring.rings || !fwlog->ring.size)
-+		return;
++	set_bit(__E1000_OPEN, &adapter->state);
 +
- 	log = &fwlog->ring.rings[fwlog->ring.tail];
+ 	return 0;
  
- 	memset(log->data, 0, PAGE_SIZE);
+ err_req_irq:
+@@ -4767,6 +4771,9 @@ int e1000e_close(struct net_device *netdev)
+ 	struct pci_dev *pdev = adapter->pdev;
+ 	int count = E1000_CHECK_RESET_COUNT;
+ 
++	if (!test_and_clear_bit(__E1000_OPEN, &adapter->state))
++		return 0;
++
+ 	while (test_bit(__E1000_RESETTING, &adapter->state) && count--)
+ 		usleep_range(10000, 11000);
+ 
 -- 
 2.43.0
 
