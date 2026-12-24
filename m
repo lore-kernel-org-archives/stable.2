@@ -1,75 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109289;
-	b=K7TvLK/dfcCLbQxWbxozRmKgtC73GyQV+ZYKy42XV08nyYqsDTZe4NPYxhM/xqrM7nps
-	 JZP//ufJbDOhsMP6s6wL7Fse3BWhFhYZEFmegVKb+3m1CEr0UPPOS2QA7PIIxnc2YfwsN
-	 3DR5PoDyByjVu6IzcyzcSlKZD+fdo0pAtOarl0thlZm/+sRHSu8jdHL9sm33xQkEnaulZ
-	 gKklGa/ssPvflg4oBFdtq3Oo+nNJeEzMET2o2D0W2oc/MSbqZK6PnpSs+DXBAGNt+Dxbe
-	 nTI8SmkIQRTZowSEW9eHjJTJPWFgYuHFMu/p/z1/xDSKRwWlqI+Df8w1VCuaXcYE8kA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109289;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=ns5vpVBTz02IywUSjNAzSba9MPYugVkrLiW2ZCRxLI0=;
-	b=1eLO19nS8zP5G8XfahbrVy82t2kRcGdvd8c8zwR1nM2e1pEJD3VUe/c69fp8C7y51qhN
-	 vUvSPQp/LnVEoWpr86QjI4pJ3gNFNo76C9BXg86Yc11rIZiCwG6a7wEYMR/rDu+WgHp8N
-	 +GZZWxU0AG9lyAU0HT8V7d6jR+cuPhDvUDPSmzy49SeRc6Sc9i1cUKS0v+2wt7NHHkocd
-	 5gAZgArpQNTSJP7OPRFRPFQTzcrIV5zsDf2NjsPFwMTrDowuS9dGX6qWUSD6TNVKucBfE
-	 wSH4gR7O0zK7Rz+gCsBaFmlek+3Oa3giC4o+NY001eqMxGjdsBmUN02XaEEQYTEA8/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=Sb3AHmYH;
-	arc=none smtp.remote-ip=54.92.39.34
-Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798109317;
+	b=ItSTIz/mw/sv9yWkO0MKr0xJ2iFHzyfnzyqCLLeLwR1qOq2aRi+J181xBviIM7X39uvZ
+	 P30GaiHhRSH1bufNNvDoqQJn5v+TOF4qx2sZIcSr035WcLiJcT4DO/lfPScSDI/S69wjF
+	 s7DfrSWIpHR66pPL5eOgTOQI0kpKdCBFFsxsP441F9tYs3m3IaXU02Rt4agEAsfSOD8Mj
+	 VtAOI9DG6ipwH/syAjt03GquRgda0uGbe6S5Cv0e3IL7pXZWzVMXsajbSC4/jj700RM/6
+	 c50OwK5dpQzTCkJCS4MtNmQ7Q/ExvVytwgcBle+nlcGdy4mC3MdmmKJuleyhq+JRnfg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109317;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DbLei7nJRRZ/oVO4z032UMeJrx+9UcOpM431ZxMit8I=;
+	b=fwiYT36EBFNhwcj2AZIr8sU2h3mAvpVPfrP024dl2yIfx+1HhOv7bBtbIeXu5jLVEQRm
+	 DDshtqjjWpx8AZiO44a1aaD2NiDI72K7X2UcUcVagdVglMu7Gxn6fkwCfn6M48gnJZuKF
+	 ZwttpQ5FU5fqKkvvDz8FcEViKa+3awGdpJFD8AupsPr9FxQ4/8FC0jkeH30xo3DelSkNG
+	 sGmzdg2NEylG1J0/Ra2xkZ1DXkZbD77AjXB57RhzZXx3leCpj2edtBI+dm0785DmoY6gt
+	 KSTAfOaEZj20tiKwnfQwjxNRMNPyM9PJNdjaLzTi09KoE5wuPCzLwWer0BSpazZeSiA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KqfZ6ZIT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BD2E606A31A;
-	Thu, 24 Dec 2026 10:48:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BD2E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D67E606A321;
+	Thu, 24 Dec 2026 10:48:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=Sb3AHmYH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1798109276;
-	bh=ns5vpVBTz02IywUSjNAzSba9MPYugVkrLiW2ZCRxLI0=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=Sb3AHmYHIfnZAWUEyxgSNfySMslM8CPWvnGEAz2O09YUk9Y5ronSSWplSy/Zm0alH
-	 6uUTOF9E8NvuXyk0yN0ERAdcKFvBgaIbN+6AzkDbc2+bedhrILoQGHwAU+fVb0RDKZ
-	 4sVY29UTBbLa50TiwKWPxHw9raTgz2PKrH9NovYM=
-X-QQ-mid: zesmtpsz8t1798109272ta4a5fbb9
-X-QQ-Originating-IP: FEaySuHO6uS01h/TDGWs/dtgRrZ3HVP5WgZPK7xRYFI=
-Received: from snode2 ( [120.237.158.181])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 24 Dec 2026 18:47:49 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 14907187023779536828
-EX-QQ-RecipientCnt: 15
-From: Liwen Wu <liwen.wu@linux.spacemit.com>
-To: sunilvl@oss.qualcomm.com,
-	rafael@kernel.org
-Cc: sunilvl@ventanamicro.com,
-	lenb@kernel.org,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	wang.yechao255@zte.com.cn,
-	zhanjie9@hisilicon.com,
-	linux-acpi@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Liwen Wu <liwen.wu@linux.spacemit.com>
-Subject: [PATCH] ACPI: RISC-V: Remove obsolete IRQ check in cpc_read_ffh()
-Date: Thu, 24 Dec 2026 18:47:48 +0800
-Message-ID: <015480A9144297EB+20261224104748.2349861-1-liwen.wu@linux.spacemit.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KqfZ6ZIT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798109317;
+	b=S2VRUZ/Izkn2w+MDsRbsJ6m7DgISmx7RUbT0bkfHUumbb+J44A0ToC6XsGg4lPnD0OAD
+	 CBsoTKRVQgfamRO87VtevSmm+PWiYiGrIGkUmdZsotqvWiqcO4ETsAx1wb33Vbb/loSJ8
+	 AT0RDzDRIPUGcCQvbz0UkfYCu3WtIyO461i+Cw3sCq+6rb5cgahygFsKnIOLJzwx1IPXG
+	 vBVQe6CElZ3QH8rWQ2C6R9BGMw6OH+T6sP+O2W2zIHUoZQ+683Mefrc5Pouu1d2VLOfHY
+	 rXw1Tb7qitHIi2NSDfuiXOW1bUOayUNvSvi4ZmLDOrhcLqcGM2qHBazBN8XpPeYnl5w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798109317;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DbLei7nJRRZ/oVO4z032UMeJrx+9UcOpM431ZxMit8I=;
+	b=tmRBmPmjzp6KtGjweT3czD/lBIzE5xATGxhgme4fRumf921jwMVmkhAgQdFsmDsQnX58
+	 cPsZuv55erZ7uRAi1pMfpk/rUeAxuYkbHi02ivMn4r3YD06qb1iZU94psLkxJBZ2kTgfz
+	 Sp4bbXFCSlLJv35ob7C0Cx7iJn6Kv5MtZUmlKXSqOEO+MfwTbynfY3gOcB4mwWpum7pLE
+	 i/Dshj7EDT+cp0nzrddsoTT8XZuWSzqkLHNhrTue2sw2K9XKkMAjfTOwmpPaDTvmlNG3r
+	 W2r48veX3XRSJ5l14w70uR9zNYpiWTCZyaCsh6j+FbNnyUH6Q+kL/qfCuNE8ruyEaiQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A0D461F000DA;
+	Thu, 24 Dec 2026 10:48:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798109317;
+	bh=DbLei7nJRRZ/oVO4z032UMeJrx+9UcOpM431ZxMit8I=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=KqfZ6ZIT6nf9ym7kjTsEUXX70dsFmLxFFRd3ZKzDt1t3fSpnuQLYO8yHIBmzw6+F7
+	 zY6MzD4aRUxPcbePkMSIJVJPIHchBCdUD/Mid2DZIpVhsAUiSu2JbANI7XtjMQNoR0
+	 hpvUl7TMx/w0PL/G6gpHqB+p9tA5hoJGrAAvXuRI5LygPb9l/KKPxRa50ISl+1Bv1e
+	 CUpBNcGHiqPWeqRrPes1uoxFdwsej3bZ17V7ASlW93X8wYBL0zDHFLqLxzaNUbBDg/
+	 lVeyBpXLfA4pweA4kDi4y4iUOjai/LI0IOgckUtnPpiQS5OsxUmSHgBlMDJERxdQmt
+	 KjACX/7PsEwWw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2C5FB574B9;
+	Thu, 24 Dec 2026 10:48:36 +0000 (UTC)
+From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Date: Thu, 24 Dec 2026 19:48:35 +0900
+Subject: [PATCH 1/3] f2fs: flush all devices before an atomic commit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,63 +82,174 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpsz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: OEEyPyoJxn7862tsfEfJFfxA3rFxSnMrYQAxBZ46VMe16z1td7oM042z
-	eWYQERlCKPxISeDcocTkrEYMeJzW8k0ZGKscLxPcQRBUn9gyD0kxFtzGOggdRbWo6Y0qfKi
-	xLO63xAvQzrVQ1kU2gGZEZO8V0gAYco314nrnUfW7N7f9Kq0v5QBMpfZmf9iUV0IWeVwRYF
-	Wd1m6zl88oiGu6HhG1kVZmxk+W+0NhHj6R+TsEi4SQxSh1egZeVGn72RgeGOsZ9ehjQFuW/
-	pE0Hx4dvJIXXf/SRyP1VfoGbi1ebXtGULpsz3HU5S3MZX35hIFFbvZCf/5iXtf+Eki/z02R
-	QfWmmhvIxxK15j6vr5mdDpsIwGbhxGatPTJGuPxOssQjwjp/ZTWaTSKGri5aNDt+XKtjI6n
-	efW7t4oYauHuGEwVW37lJ4jI2aJ+H+edZbaxrLvtM2FIrTNkseeATk1Fc5Bfps+dKZE3LIt
-	UUGlxcP5JjI4AJN+pvPFtMJGHGCeImMGdPA3dtyj5fC5b5id3ZKPe5XXrJxW+E4YiSw+j3+
-	aff1repGX/zHbu2AbD7BTLq410aXcqtqYAwbpksaRZCpF6zXap9CRsD6taYqDL0f4YzaQx2
-	aFvzIuM/+8AtO0PsDESCUhzP/H97uV7elH/ZntLcGTsM4BpN6b9cO7SfvsV6/TcLaUmpFzQ
-	cY01CHlRIMp2daQtOdiKgDp5QZ8s2zH76qoQ50h5R6r6e1lQQm04Wmmu+sRvOIuxh5jJZ7K
-	IDvQ+emiV2yEnNd6L7B7ODdXAG/8Joz/aOWPcboA6V+S9cSwJ+7Qdy+LKhKhxLHw7N86RPk
-	6PcWrNiR+PUxlwKEIxDv91UdbbEhtqrRYSACNUEJ93WH4sDogMCpDTNZfnxxC2USNcgWwuJ
-	EWkfXikXna17eDqDEIGEy5VeGq1SlFnUU3aYHOUF1l5i6OXGLtsCjfX9fy6ZFdlxYoghkHr
-	WrTl5iXwIwO4Bs8y6QB8B4jGT+x8+YElqsJxQAwd5C5Bg+yl1zXG9ubSDh0EPuVXi9ga+XL
-	Nu9+UDKs+v4JUkjX594cDa/jCZllFiSC5KPry/cuB3LWL1EZGq
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-f2fs-flush-devices-v1-1-f3429df74774@samsung.com>
+References: <20261224-f2fs-flush-devices-v1-0-f3429df74774@samsung.com>
+In-Reply-To: <20261224-f2fs-flush-devices-v1-0-f3429df74774@samsung.com>
+To: Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>
+Cc: Jingbo Fan <fanjingbo1@gmail.com>, Daeho Jeong <daeho43@gmail.com>, 
+ linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
+ pdaejun@gmail.com, stable@vger.kernel.org, 
+ Daejun Park <daejun7.park@samsung.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798109314; l=5655;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=VXxdWLV5klwmj1EjcC0tGM9z/4uB84qvvSMbBdDslQM=;
+ b=kAU39co8naI4zesfEHhFjCKz0Gvwr9fDj85hKuBAspzzB0Xoc/fyP0c0qKvUxTorfYnY7k5M+
+ /HDnUbo9nZ4CiJIpS4rMQKXxhKKP2lhDVAzANBQJoKP6gBgFPaW5uUn
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+Reply-To: daejun7.park@samsung.com
+Content-Transfer-Encoding: 7bit
 
-Commit fcd035659dae ("ACPI: RISC-V: Fix false warning in
-cppc_read_ffh() for same-CPU reads") added support for local FFH
-reads with IRQs disabled. However, the original IRQ check remains
-in place, causing cpc_read_ffh() to return -EPERM before reaching
-the new local read paths.
+From: Daejun Park <daejun7.park@samsung.com>
 
-This prevents CPPC FIE from reading FFH feedback counters from the
-scheduler tick. On a SpacemiT V100 server, the resulting warning
-flood during poweroff prevents the system from shutting down.
+On a volume with several devices, REQ_PREFLUSH on the last node block of
+an atomic commit only reaches the device of that block. A power cut can
+then keep the new node blocks and lose the data on another device. The
+file has neither the old nor the new content.
 
-Remove the obsolete check as both the SBI and CSR read paths
-already reject cross-CPU accesses with IRQs disabled.
+Flush all devices before the COW blocks replace the old ones, so that a
+failed flush aborts the commit. Hold i_gc_rwsem until the node blocks are
+written, so that GC cannot move the flushed blocks. Write the data back
+before taking it, as that can need GC to move blocks of this file.
 
-Fixes: fcd035659dae ("ACPI: RISC-V: Fix false warning in cppc_read_ffh() for same-CPU reads")
+Fixes: e7c75ab099c8 ("f2fs: avoid out-of-order execution of atomic writes")
 Cc: stable@vger.kernel.org
-Signed-off-by: Liwen Wu <liwen.wu@linux.spacemit.com>
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 ---
-Tested on a SpacemiT V100 RISC-V server with 80 CPUs. With this
-patch applied, CPPC FIE works correctly and the system powers off
-normally.
+Two null_blk devices with volatile caches, data on the second one, power
+cut 1 s after the last commit: 15 of 20 files lost their data before, 0 of
+20 after. The commits wrote one node block each. 50 of them sent 50 and 1
+flushes to the two devices before, 100 and 51 after.
 
- drivers/acpi/riscv/cppc.c | 3 ---
- 1 file changed, 3 deletions(-)
+Each commit now waits for one flush of all devices. In a QEMU guest, with
+both devices on one NVMe SSD, the median commit took 0.08 ms before and
+1.0 ms after with 20 ms between commits. For commits back to back it stays
+at 1.4 ms, as they already waited for the flush of the commit before.
 
-diff --git a/drivers/acpi/riscv/cppc.c b/drivers/acpi/riscv/cppc.c
-index 6eff147..774816a 100644
---- a/drivers/acpi/riscv/cppc.c
-+++ b/drivers/acpi/riscv/cppc.c
-@@ -99,9 +99,6 @@ int cpc_read_ffh(int cpu, struct cpc_reg *reg, u64 *val)
- 	struct sbi_cppc_data data;
- 	int ret;
+If the flush fails, the commit returns EIO and the file keeps its old
+content. The dirty device marks cannot pick the devices here, as fsync()
+with fsync_mode=nobarrier clears them without a flush.
+
+A commit whose node blocks are on two devices can still be lost as a whole
+after it returned, because nothing flushes the device of the earlier ones
+after they are written. Recovery stops there, so later fsync() calls of
+other files can be lost too, unless they flush that device. From reading
+the code, the commit can also be lost on one device, if the earlier node
+blocks went out in their own bio that is still in flight when the last one
+is submitted. All of this is the same before this patch and needs its own
+fix.
+
+A GC write that is still in flight when the commit flushes is not covered,
+also for blocks that the transaction did not write. With GC running on the
+file at the same time, 7 of 30 commits lost such blocks. The code before
+this patch does not wait for these writes either, and neither does fsync()
+of an encrypted file.
+
+Daeho Jeong's pending "f2fs: flush devices when a sync checkpoint is
+skipped" adds a helper that flushes all devices. This can use it if that
+goes in first.
+
+This is for v6.1 and later. Kernels before v5.19 have no COW inode.
+---
+ fs/f2fs/file.c    | 15 ++++++++++++---
+ fs/f2fs/segment.c | 28 +++++++++++++++++++++-------
+ 2 files changed, 33 insertions(+), 10 deletions(-)
+
+diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+index 6993c30162..e2b71917f1 100644
+--- a/fs/f2fs/file.c
++++ b/fs/f2fs/file.c
+@@ -2765,9 +2765,18 @@ static int f2fs_ioc_commit_atomic_write(struct file *filp)
+ 	inode_lock(inode);
  
--	if (WARN_ON_ONCE(irqs_disabled()))
--		return -EPERM;
--
- 	if (FFH_CPPC_TYPE(reg->address) == FFH_CPPC_SBI) {
- 		if (!cppc_ext_present)
- 			return -EINVAL;
+ 	if (f2fs_is_atomic_file(inode)) {
+-		ret = f2fs_commit_atomic_write(inode);
+-		if (!ret)
+-			ret = f2fs_do_sync_file(filp, 0, LLONG_MAX, 0, true);
++		/* this can need GC to free space, so do it without the lock */
++		ret = filemap_write_and_wait_range(inode->i_mapping, 0,
++						   LLONG_MAX);
++		if (!ret) {
++			/* GC must not move blocks until nodes are written */
++			f2fs_down_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++			ret = f2fs_commit_atomic_write(inode);
++			if (!ret)
++				ret = f2fs_do_sync_file(filp, 0, LLONG_MAX, 0,
++							true);
++			f2fs_up_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++		}
+ 
+ 		f2fs_abort_atomic_write_locked(inode, ret);
+ 	} else {
+diff --git a/fs/f2fs/segment.c b/fs/f2fs/segment.c
+index 6f4bdaec24..455ef1f5f6 100644
+--- a/fs/f2fs/segment.c
++++ b/fs/f2fs/segment.c
+@@ -408,21 +408,34 @@ static int __f2fs_commit_atomic_write(struct inode *inode)
+ int f2fs_commit_atomic_write(struct inode *inode)
+ {
+ 	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
+-	struct f2fs_inode_info *fi = F2FS_I(inode);
++	struct f2fs_inode_info *cow_fi = F2FS_I(F2FS_I(inode)->cow_inode);
+ 	struct f2fs_lock_context lc;
+ 	int err;
+ 
+-	err = filemap_write_and_wait_range(inode->i_mapping, 0, LLONG_MAX);
+-	if (err)
+-		return err;
++	/*
++	 * GC must not move the COW blocks after the flush. The caller holds
++	 * i_gc_rwsem of the atomic inode.
++	 */
++	f2fs_down_write_nested(&cow_fi->i_gc_rwsem[WRITE],
++			       SINGLE_DEPTH_NESTING);
++
++	/*
++	 * PREFLUSH on the last node block only reaches its device. Flush all
++	 * devices before the blocks are replaced, so a failure can abort.
++	 */
++	if (f2fs_is_multi_device(sbi)) {
++		err = f2fs_issue_flush(sbi, 0);
++		if (err)
++			goto out;
++	}
+ 
+-	f2fs_down_write(&fi->i_gc_rwsem[WRITE]);
+ 	f2fs_lock_op(sbi, &lc);
+ 
+ 	err = __f2fs_commit_atomic_write(inode);
+ 
+ 	f2fs_unlock_op(sbi, &lc);
+-	f2fs_up_write(&fi->i_gc_rwsem[WRITE]);
++out:
++	f2fs_up_write(&cow_fi->i_gc_rwsem[WRITE]);
+ 
+ 	return err;
+ }
+@@ -605,7 +618,7 @@ static int submit_flush_wait(struct f2fs_sb_info *sbi, nid_t ino)
+ 				GFP_NOFS | __GFP_NOFAIL);
+ 
+ 	for (i = 0; i < sbi->s_ndevs; i++) {
+-		if (!f2fs_is_dirty_device(sbi, ino, i, FLUSH_INO))
++		if (ino && !f2fs_is_dirty_device(sbi, ino, i, FLUSH_INO))
+ 			continue;
+ 
+ 		bio_init(&flush_bio[i].bio, FDEV(i).bdev, NULL, 0,
+@@ -671,6 +684,7 @@ static int issue_flush_thread(void *data)
+ 	goto repeat;
+ }
+ 
++/* flush the devices that have dirty data of @ino, or all if @ino is 0 */
+ int f2fs_issue_flush(struct f2fs_sb_info *sbi, nid_t ino)
+ {
+ 	struct flush_cmd_control *fcc = SM_I(sbi)->fcc_info;
+
+-- 
+2.43.0
+
+
