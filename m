@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798074234;
-	b=wIInHmt78w8EGvbDV7bDVczIYvgUX/BnNbfem6TM/Qcu3N8gOo7fXWfbYwuaympX/9T+
-	 2dEevywxJossr8Ypb5Ednhu5dEWeMIiwiO3lWfISHHgyu7uIKCATQInlI83Hl83MLYoe9
-	 Fcbsmyw54lxfudbW9CbC+C6KRABPYq/fDxgJIlM1lyNJFzQBeU1EmGwtsMoJlIyq/bFKX
-	 /WrvLsTD964fzS61ZjXOdww8IAll0PCzJ3ckehp9ooMkoNUk64z8YQDufseNU2PbN52k8
-	 Qs1W5updaZqF6CGzdHaep/4rlklS+HA/x1mip3iZZqKHtSHaV58Iu2EvbnnnPRNy08w==
+	b=QzOFEIAFPKM3WKbLKZ5RrV4/N4YfSS5Ih6Spej+3l7dVdPOtxDOtCQ2US/Lxwc0qbCoI
+	 FmtbS27VAy0YwyqlgnDcESiXJU9KI++oHD9V6kitnQGnSPf6ddJKsY7a+0UCPNKOj7ksf
+	 2GtsD4lPb4JwyEyhHFfXipiNIXV1bCLMsaH/TUJgiIbOtIjV773A58WCQa4tdv+UkwfC8
+	 qaj/o1eTWC7srBU65ISaeDoogSqP6kfV5WF8hFkOGCa1Vh9ZWAWLd+ayWgunucaD1eEqg
+	 9OURxZGxaObjp5vI12qKTOABsH+YnqzZBAAEHyB706/e/ifc/WFHlPE7Ohm/la2hGVg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798074234;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=SzuVbRyeKW6lQi8BqbDciKhxYmkFLZcSLjLk9kkbJ0U=;
-	b=hihXYfRzOv5TQG5hDsSgLl7KZ0PrJ6JGIP/w9BQCbl+WPGuBF72VHhlV03/1icPwydPy
-	 itKcGM7aBbOcDhTA71yd1JR1dv9LOdXTk6m3lElq/Sv1HRqpsS4X3K8+n2GqIyhWEh9Lt
-	 3bsuLfR1Qz2gEpfm2jMit4PZZWQDeALJRB614sE8ChOs3offyEBjawGMKsMCmQWaOCrNY
-	 VCfdnxKleNBof5+gjQfk3R5AeQ+H1+zjbt6dX5cxxOtSMairbGHwkXLpVcBbPPK1RFyMi
-	 LcFh58yzkMc/+I5jVvqptChn6LQMvq1FvGmDEl5E2YrGYU8gdCX3zLNW/J3QSJnxVHw==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=byrChVSNS9fEZcMjHiky13DAaY9Q9Wh7ppE+bk7I02s=;
+	b=W/31XRZw12UKhmn2viqLgppFFACgZ/noi1gEUQtAI5x7eE+xZ2uw5o0BGXaDffkWzyDv
+	 CA9keQfxo+AT1SYJ4QwI/ZiLXMsAT9E+ex63fOk5HL9l3Pm3VKkgrsxsnFMK7FPlAiMLP
+	 nfBANXf73BJgaAcew1oEnBFcWP297XPZ62EkyZgrwneDyBnLjIF7iB49C6ImDEe7LdkYn
+	 u8qzvVtSSxTc9mDdA8vBoZNpE8v0fVT8XcRa1HIJI30Adf911x6+Y2N2OxBNtjZvTmvX8
+	 YwoTWJGhVZL1NU4d/p03UMUWVLXNL98aRJPPYFKhYRQ59U2LzOfUgJyJGbGb6EashKg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k09Vrm/+";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mUkKbEpG;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AC37606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF7B8606A336;
 	Thu, 24 Dec 2026 01:03:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k09Vrm/+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mUkKbEpG
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798074234;
-	b=VUlyvPgMyleY0a07aQj0oL4hxvHF4Ph97zwVKqW4uTNteTSo2PEcuw6WKH2vxXofa4gc
-	 /lL/HRTBJNeURj2ulzaB7ssMG47m42ujnEkQLaxeefgceHeM60qFKPckfimSwaYK9+BjB
-	 G9PwUTmJLAoRXbE7mcrjNA/EV0ER2DtfbU9ySEb1bOvFvfx2BJDkPJr931KkrWMfVLrv/
-	 NtmV8VLA4qkYid/tXt0dseu83E6ZazEDMCmLZAjeeS+CzYO5usaNGRN/7NkDjvfWAPo2Z
-	 h8B3XB8Q7v/lAZNooX6mcn8S5ZUygZl+KJ0QU/NZEVEyDslj5LhN5Kk5hfbLbBl3HHQ==
+	b=H7waq2TEopaUqdgUimFvNazVz8BPtYnt498pu0KweEAbWBY8MnuPzmwL0KKyfIJi1r8Q
+	 VScxULJcpSLgbwE1TvetHhkB1owQEZLk6FSLuWckZjB/4NmjG/NR8XW3BNQ86jvzoEdq+
+	 TmpzEEUnv8zc6RDDDKrsXXI4rwn0Wkv9m782s06nFileLni5UpVkvdLZIB8PPvOWvle0z
+	 o3XwszO4AK1+Ye4WG0+y9unqaFk6vlfB170ebi1e4USw2ZMPTNCZCjQThcUZ3abqPl3tI
+	 RU/s0u+geIhTyjCBsHgP0ukw07OcqhNKepb0Y/6iC5a9qpyZgSBHRyUZ3/OPVCyeL/Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798074234;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=SzuVbRyeKW6lQi8BqbDciKhxYmkFLZcSLjLk9kkbJ0U=;
-	b=2N3psOgYgVNbuIe1h4R8nbPX2DOWxOpt5XzLm0p1dMWBpBgDov3iEN2SL/Oxk3JKzCYJ
-	 xR9ACOA0o49PT7UELI7CjYJC2jWNyKQ4IXCGSZyG/wuPHKYKdSIQtLSP2HwyIl5WzTfMq
-	 1e7qBkzhdT5oFo+phjPzli3ValE614nlHOrGFLuY3UNfQjGVIX/R5VP8C9EaHdu3Ekkbz
-	 /adXTpIf3LbF5PUux+j3Gm9SY5Zqm+k3t5RHB+OYMohDYasDb/SB3zSk/U+Fe5Wkjbybe
-	 +hRIu/S21mu883waEbG1fJQamBiVxh13YVBHLqUnra5I7/UL3pTYX+3AhlkRsTz8MrQ==
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=byrChVSNS9fEZcMjHiky13DAaY9Q9Wh7ppE+bk7I02s=;
+	b=fODYl8hm2Azid6TKWXLZILHlNVW0THhLg7H7uDxAwY4WLl8e5sK3LAQlTrRdS6QgabpC
+	 PsyalVXWIzDvCq15cJe9y8TWJIMZlmo2F2vxGIXFIbMNry5dr54yL2xWWqU6fr9Kk4f+W
+	 iJ44q6IuJ/umRGtnO/ImYqxLp5BjgPSWfSdkv8QotNyiFu2e4n9z66EztxgrvQ62gmOFD
+	 BRsXH62Ivtj3XKq8qKVaLtcULnbtN2WC3tv0I0yexFKJAECKJnusiyGhCBP34C5olKlXw
+	 0AkGPP44UPv2wxMziTUIoAJgF8J2hzdCeObw2b4hht9J10IdvIRN51EIu0wD9MwDr2A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8B7D41F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id F200F1F000DA;
 	Thu, 24 Dec 2026 01:03:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798074234;
-	bh=SzuVbRyeKW6lQi8BqbDciKhxYmkFLZcSLjLk9kkbJ0U=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=k09Vrm/+tCYzCZCqPntjDUmGD0dbVBs6sKKa3STAs6IPieFNVoWHvac5UzdT8Gu13
-	 ZYNCGFNmC1CClH9Z5ddXtcpcf+KW7G46d9R66ZmPVva8EZfp7mN2NThsy4yxS+SniH
-	 gEUl4gZ49CIg/PCYAnAThsxqii720psNdDlugtuQWHyVMHKELeek5dwJT7pyLnRCEf
-	 wAQFj8SQovj++hBjoiADs/IlH/9WH5puaQVKjLQeYySe95a5I5jcqVpEEUPHS1gzfL
-	 HZL4+/kx7QHmM5tZk13CL0B4ZasbtOjQFbHOVNbNMtm+WjDXM/y78ZD64S7Tqt7vF4
-	 iBfyA+dyV00Kg==
+	bh=byrChVSNS9fEZcMjHiky13DAaY9Q9Wh7ppE+bk7I02s=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=mUkKbEpGmbwjcX2Uaivwl6P0/OgXIyc5ZUEU6DnHbIiAIA/iesMD9s1oK5uCZEfrj
+	 m20rdilP1XRYBEPOcsKEaAll9NgYQt452PJwA0JF3s0sHvXQFIukdOs6NsgZEt/upC
+	 bJjhY/yzmIwtXql/VkKBjNFquoiICMWPrQWZugb+BUgOoU0SbjcfsqXXlrJPfnBtMh
+	 bU90hBBTHr7T0m08jvqDzGJ1bkpr/e4+S5wU45PJHjdEWAwGb2hsWEI0SDxF3CLd9I
+	 inZXLBsxxzADTZo/UGsqnBp3lbV91VcX7/Yf3s92uPaH4kKIYAb6vEZr2lob4YaFR0
+	 KXKGHJ7J9PrtQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E2AF653DF0;
-	Thu, 24 Dec 2026 01:03:52 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 830765723B;
+	Thu, 24 Dec 2026 01:03:53 +0000 (UTC)
 From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Subject: [PATCH 0/7] ext4: fix block handling in fast commit replay
-Date: Thu, 24 Dec 2026 10:03:51 +0900
-Message-Id: <20261224-ext4-fc-replay-blocks-v1-0-d7d9c0b6c54f@samsung.com>
+Date: Thu, 24 Dec 2026 10:03:52 +0900
+Subject: [PATCH 1/7] ext4: respect cluster and group boundaries when
+ freeing in replay
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,10 +84,9 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAHdvLGsC/x3MQQqAIBBA0avErBtIsaSuEi3MxhqSCo0opLsnL
- d/i/wSRAlOErkgQ6OLI+5YhygLsYraZkKdskJVshJQK6T4VOouBDm8eHP1u14hWaBLOGO3aGnJ
- 7BHJ8/99+eN8P/lJPf2cAAAA=
+Message-Id: <20261224-ext4-fc-replay-blocks-v1-1-d7d9c0b6c54f@samsung.com>
+References: <20261224-ext4-fc-replay-blocks-v1-0-d7d9c0b6c54f@samsung.com>
+In-Reply-To: <20261224-ext4-fc-replay-blocks-v1-0-d7d9c0b6c54f@samsung.com>
 To: Theodore Ts'o <tytso@mit.edu>, linux-ext4@vger.kernel.org
 Cc: Andreas Dilger <adilger.kernel@dilger.ca>, 
  Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
@@ -98,70 +97,180 @@ Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
  Daejun Park <pdaejun@gmail.com>, stable@vger.kernel.org, 
  Daejun Park <daejun7.park@samsung.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798074231; l=2481;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798074231; l=6126;
  i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=nwgCB+s3GUfoNKU5Qhf5cxjJfFY2THx8SswqWMcn8c8=;
- b=WyRjwX6YW2UGXsiKCek4uP4Hzb9RAGYMU2DlrbFiFmH6ezAQ8TdobYU/xVNlRLCWd03wRtJQF
- aH+0C3SeninAfJZki/8QB+6jXdGMk8eYH1kI/me67SVe9hEWglDKyT8
+ bh=KvQA1Kf/y394JptP4Y817ua7EH/JvtzyAoiGj3hUUlc=;
+ b=mUgkOSIcsYtyKhInM8hgteX4pS7iaI1UQD6iLwvji4bnunMo76nbOtVUbpGIV+IeZ9NZ8skD/
+ hqTircYYmLNAHPYl4+quzS8lFS4rvKyjVJ5y9AWX+a6WXNSQTiDggcE
 X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
  pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
 X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
  auth_id=1122
 X-Original-From: Daejun Park <daejun7.park@samsung.com>
 Reply-To: daejun7.park@samsung.com
+Content-Transfer-Encoding: 7bit
 
-With bigalloc, fast commit replay mixes up blocks and clusters. After a
-crash, a used cluster can be free in the block bitmap, or an extent tree
-block can share a cluster with file data. Patches 1, 4 and 6 also fix
-bugs without bigalloc. Patch 6 lets more replays succeed, so it comes
-after the patches that keep such a replay from overwriting data.
+From: Daejun Park <daejun7.park@samsung.com>
 
-With bigalloc on an almost full file system, the replay can now fail
-with ENOSPC where it worked before, and then the mount fails. In my test
-of this case, e2fsck -fy replayed the fast commit and repaired the file
-system.
+During fast commit replay, ext4_free_blocks() returns early through
+ext4_free_blocks_simple(). That function ignores the flags that keep a
+partial cluster, so with bigalloc it can free a cluster that the file
+still uses. It also handles the range as one block group. If an extent
+continues in the next group, it clears bits past the end of the bitmap
+buffer.
 
-I ran 660 rounds of random file operations with clusters of 2 KiB to
-1 MiB. Each round ended in fsync, a shutdown and a mount, and then other
-files were written. Rounds with an error:
+Return after the cluster handling instead, and use ext4_mb_mark_bb(),
+which splits the range at group boundaries. This also drops the buffer
+head reference that the early return leaked.
 
-                                      before   after
-  e2fsck: block bitmap differences       331       0
-  e2fsck: multiply-claimed blocks         73       0
-  fsynced data overwritten               203       0
-  e2fsck: wrong i_blocks                 492     483
+The test of ext4_free_blocks_simple() now calls ext4_free_blocks().
 
-fstests generic/468 with -O bigalloc,fast_commit also shows the bitmap
-errors. e2fsck found them in 5 of 5 runs before, and in none after. The
-test still fails, because the wrong i_blocks changes the stat output.
-
-The i_blocks errors need a separate fix. ext4_ext_replay_set_iblocks()
-counts blocks, not clusters.
-
+Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
+Cc: stable@vger.kernel.org
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 ---
-Daejun Park (7):
-      ext4: respect cluster and group boundaries when freeing in replay
-      ext4: exclude whole clusters from allocation in fast commit replay
-      ext4: free only whole clusters early in fast commit replay
-      ext4: don't allocate a block twice in fast commit replay
-      ext4: fix lost cluster in fast commit replay with bigalloc
-      ext4: search before the goal when allocating in fast commit replay
-      ext4: test the fixes for block handling in fast commit replay
+ fs/ext4/mballoc-test.c | 18 ++++++++++--------
+ fs/ext4/mballoc.c      | 31 +++++--------------------------
+ fs/ext4/mballoc.h      |  2 --
+ 3 files changed, 15 insertions(+), 36 deletions(-)
 
- fs/ext4/ext4.h             |   2 +
- fs/ext4/fast_commit-test.c |  74 +++++++++++++++++++++++++++
- fs/ext4/fast_commit.c      |  60 ++++++++++++++++++----
- fs/ext4/fast_commit.h      |  10 ++--
- fs/ext4/mballoc-test.c     | 122 +++++++++++++++++++++++++++++++++++++++++----
- fs/ext4/mballoc.c          |  48 ++++++++----------
- fs/ext4/mballoc.h          |   2 -
- 7 files changed, 263 insertions(+), 55 deletions(-)
----
-base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
-change-id: 20261224-ext4-fc-replay-blocks-c17e1faa7f95
+diff --git a/fs/ext4/mballoc-test.c b/fs/ext4/mballoc-test.c
+index bd5dabf74b..ecdbc692d8 100644
+--- a/fs/ext4/mballoc-test.c
++++ b/fs/ext4/mballoc-test.c
+@@ -575,7 +575,7 @@ mbt_generate_test_ranges(struct super_block *sb, struct test_range *ranges,
+ }
+ 
+ static void
+-validate_free_blocks_simple(struct kunit *test, struct super_block *sb,
++validate_free_blocks_replay(struct kunit *test, struct super_block *sb,
+ 			    ext4_group_t goal_group, ext4_grpblk_t start,
+ 			    ext4_grpblk_t len)
+ {
+@@ -602,7 +602,7 @@ validate_free_blocks_simple(struct kunit *test, struct super_block *sb,
+ }
+ 
+ static void
+-test_free_blocks_simple_range(struct kunit *test, ext4_group_t goal_group,
++test_free_blocks_replay_range(struct kunit *test, ext4_group_t goal_group,
+ 			      ext4_grpblk_t start, ext4_grpblk_t len)
+ {
+ 	struct super_block *sb = (struct super_block *)test->priv;
+@@ -617,12 +617,14 @@ test_free_blocks_simple_range(struct kunit *test, ext4_group_t goal_group,
+ 
+ 	block = ext4_group_first_block_no(sb, goal_group) +
+ 		EXT4_C2B(sbi, start);
+-	ext4_free_blocks_simple_test(inode, block, len);
+-	validate_free_blocks_simple(test, sb, goal_group, start, len);
++	sbi->s_mount_state |= EXT4_FC_REPLAY;
++	ext4_free_blocks(NULL, inode, NULL, block, EXT4_C2B(sbi, len), 0);
++	sbi->s_mount_state &= ~EXT4_FC_REPLAY;
++	validate_free_blocks_replay(test, sb, goal_group, start, len);
+ 	mbt_ctx_mark_used(sb, goal_group, 0, EXT4_CLUSTERS_PER_GROUP(sb));
+ }
+ 
+-static void test_free_blocks_simple(struct kunit *test)
++static void test_free_blocks_replay(struct kunit *test)
+ {
+ 	struct super_block *sb = (struct super_block *)test->priv;
+ 	ext4_grpblk_t max = EXT4_CLUSTERS_PER_GROUP(sb);
+@@ -634,8 +636,8 @@ static void test_free_blocks_simple(struct kunit *test)
+ 
+ 	mbt_generate_test_ranges(sb, ranges, TEST_RANGE_COUNT);
+ 	for (i = 0; i < TEST_RANGE_COUNT; i++)
+-		test_free_blocks_simple_range(test, TEST_GOAL_GROUP,
+-			ranges[i].start, ranges[i].len);
++		test_free_blocks_replay_range(test, TEST_GOAL_GROUP,
++					      ranges[i].start, ranges[i].len);
+ }
+ 
+ static void
+@@ -2871,7 +2873,7 @@ KUNIT_ARRAY_PARAM(mbt_layouts, mbt_test_layouts, mbt_show_layout);
+ 
+ static struct kunit_case mbt_test_cases[] = {
+ 	KUNIT_CASE_PARAM(test_new_blocks_simple, mbt_layouts_gen_params),
+-	KUNIT_CASE_PARAM(test_free_blocks_simple, mbt_layouts_gen_params),
++	KUNIT_CASE_PARAM(test_free_blocks_replay, mbt_layouts_gen_params),
+ 	KUNIT_CASE_PARAM(test_mb_generate_buddy, mbt_layouts_gen_params),
+ 	KUNIT_CASE_PARAM(test_mb_mark_used, mbt_layouts_gen_params),
+ 	KUNIT_CASE_PARAM(test_mb_free_blocks, mbt_layouts_gen_params),
+diff --git a/fs/ext4/mballoc.c b/fs/ext4/mballoc.c
+index 81a4f45906..322b4d42f1 100644
+--- a/fs/ext4/mballoc.c
++++ b/fs/ext4/mballoc.c
+@@ -6512,20 +6512,6 @@ ext4_mb_free_metadata(handle_t *handle, struct ext4_buddy *e4b,
+ 	spin_unlock(&sbi->s_md_lock);
+ }
+ 
+-static void ext4_free_blocks_simple(struct inode *inode, ext4_fsblk_t block,
+-					unsigned long count)
+-{
+-	struct super_block *sb = inode->i_sb;
+-	ext4_group_t group;
+-	ext4_grpblk_t blkoff;
+-
+-	ext4_get_group_no_and_offset(sb, block, &group, &blkoff);
+-	ext4_mb_mark_context(NULL, sb, false, group, blkoff, count,
+-			     EXT4_MB_BITMAP_MARKED_CHECK |
+-			     EXT4_MB_SYNC_UPDATE,
+-			     NULL);
+-}
+-
+ /**
+  * ext4_mb_clear_bb() -- helper function for freeing blocks.
+  *			Used by ext4_free_blocks()
+@@ -6716,11 +6702,6 @@ void ext4_free_blocks(handle_t *handle, struct inode *inode,
+ 			block = bh->b_blocknr;
+ 	}
+ 
+-	if (sbi->s_mount_state & EXT4_FC_REPLAY) {
+-		ext4_free_blocks_simple(inode, block, EXT4_NUM_B2C(sbi, count));
+-		return;
+-	}
+-
+ 	might_sleep();
+ 
+ 	if (!(flags & EXT4_FREE_BLOCKS_VALIDATED) &&
+@@ -6777,6 +6758,11 @@ void ext4_free_blocks(handle_t *handle, struct inode *inode,
+ 		flags &= ~EXT4_FREE_BLOCKS_VALIDATED;
+ 	}
+ 
++	if (sbi->s_mount_state & EXT4_FC_REPLAY) {
++		ext4_mb_mark_bb(sb, block, count, false);
++		return;
++	}
++
+ 	if (!bh && (flags & EXT4_FREE_BLOCKS_FORGET)) {
+ 		int i;
+ 		int is_metadata = flags & EXT4_FREE_BLOCKS_METADATA;
+@@ -7276,13 +7262,6 @@ void mb_free_blocks_test(struct inode *inode, struct ext4_buddy *e4b,
+ }
+ EXPORT_SYMBOL_FOR_EXT4_TEST(mb_free_blocks_test);
+ 
+-void ext4_free_blocks_simple_test(struct inode *inode, ext4_fsblk_t block,
+-				  unsigned long count)
+-{
+-	return ext4_free_blocks_simple(inode, block, count);
+-}
+-EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_free_blocks_simple_test);
+-
+ void mb_set_bit_test(int bit, void *addr)
+ {
+ 	mb_set_bit(bit, addr);
+diff --git a/fs/ext4/mballoc.h b/fs/ext4/mballoc.h
+index f332a23d66..345fbd045c 100644
+--- a/fs/ext4/mballoc.h
++++ b/fs/ext4/mballoc.h
+@@ -337,7 +337,5 @@ extern int ext4_mb_load_buddy_test(struct super_block *sb,
+ extern void ext4_mb_unload_buddy_test(struct ext4_buddy *e4b);
+ extern void mb_free_blocks_test(struct inode *inode,
+ 		struct ext4_buddy *e4b, int first, int count);
+-extern void ext4_free_blocks_simple_test(struct inode *inode,
+-		ext4_fsblk_t block, unsigned long count);
+ #endif
+ #endif
 
-Best regards,
 -- 
-Daejun Park <daejun7.park@samsung.com>
+2.43.0
 
 
