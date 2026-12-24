@@ -1,61 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798128043;
-	b=JNu4A1Vz/UPhM/SOINv+VzZZSQ9nRWfid7I6VOjk0IVygezT33uP/RBE627MPel1FOcq
-	 +Mz3GW+51ARC8T8xU9MGhsl55VAXXSpHV85lrX+LE+cclVQXQljxUbZ02xYTsUIm1QYRC
-	 x/pu5PpUEuUinBle04uffqRE6nC8c75V1Nz48F2M5zOLbDnR95kf6sV6jJaTdmYjz4uhf
-	 8KcKDX9YPWMVRI/4BEeNKEjY/CYa+cDHVcmzbvIh7TtyzarTBu/6HpbC+vYxQXf33UhYg
-	 lCf7l4Eo4HGNssOTB0BvLDx+BmwZctnp7y0QcGZJi17f0SFlCt9KmaYXWpv/S+TWhjg==
+	t=1798128050;
+	b=gk4HTsM37pT5aDQE+VBYWmGLiQZcKwfQFkrEf2IDs6wfrFOFxaDpZUsE/Az4LhwRYsWz
+	 Jow/5gauPjjOtn9K8N3aGoqyGc1iJIp6UN+/GFNIe3/9kafnfVDa2OtSTLxEwNBJ8kJW9
+	 oGD8xd/DJt0tDvfm63RFlFQPi+fOmO96k197x23mUR9ZB7+YH3O0ab447vsokQPrKFcZ6
+	 DkJql9fJf48wVKl69+UpGFvs3wvRDhGcoQwztd5C5OqjPPWQoi7BYTIom6txh9GIYRxBs
+	 ztg70f7+Wpbq/5vcO0qKXSotdn3Mg7t+41bcATXMQpfi+oLUiBc/zEopneITbgAkpeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798128043;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798128050;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DHX1eEIXYcjJ8LxgoYRtyJi375pSs9U3H1GDXfKR6FE=;
-	b=TOvkeoNEd+cm9X+Icli+6rX82ZdeKjkvC4oaXS/TQZ1TPn02pbctMIBtFlRKnPyUrNP/
-	 K+w1fNStCu5GAB6z+ezK0Z9tTf4+En6Itb4OU9VWIYmyK3Pj8zDl7M8FcXqpVqVMF46h4
-	 PMG+SS39VouqfkijbG0MbV1qYYAC9QMf7vuMX3mop64+NhCSvzhpU02iy6MIOiYw8jmsc
-	 9Im2U1/31r/wI9orB0UCM4PzeM06/m1dfANhx9pNu4Z04z7E65uvyD7NzIq8hSmZw/63t
-	 G7MNbdRSolDEmpFUy0TWz5zZqSxpUiHM3hxzca1wl0mxkPgREwL/3XEeROKFgX57bjg==
+	bh=5qHHdBMkpnfnJRBYCIIOoswAzU3FqljPO11xqIpgaFY=;
+	b=E5E9GLW6nN2CD3cNw0eT8SOKP/HQKv98/F7iH2Tek+QzKoTkeYO6RG8rChwYE9IYhsxH
+	 Nz1X+TWPR8ab2xh/l0YJ6DKuJu1yI0IJC7PiCAmAy+Bam5olmPcr+5uESgII77+qAqL+v
+	 YWAivdVnrg6jtMQO2Wq5/r8n1veNcKXuQ7B43rwbG3Xl4Q86lL1o4cxzy256lIzRpBzqD
+	 O8HpZD7MRPWsxxGVkCbW/xhL6EQ+T0QUzjD0Q/Ct+HZA4t9a3HKlJb97II4UdBWoktUAI
+	 ld/hx99kXK0cBIiSYS4oJ7r9GQHN3RoJdVil2VkxmV7GmkBCYpoXatPzqRvozb7+yBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=QXkP1erD;
-	arc=none smtp.remote-ip=115.124.28.5
-Received: from out28-5.mail.aliyun.com (out28-5.mail.aliyun.com [115.124.28.5])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=dmOjzqtO;
+	arc=none smtp.remote-ip=115.124.28.148
+Received: from out28-148.mail.aliyun.com (out28-148.mail.aliyun.com [115.124.28.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EB4D606A31F;
-	Thu, 24 Dec 2026 16:00:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EB4D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82698606A31A;
+	Thu, 24 Dec 2026 16:00:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82698606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=QXkP1erD
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=dmOjzqtO
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1798128037; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=DHX1eEIXYcjJ8LxgoYRtyJi375pSs9U3H1GDXfKR6FE=;
-	b=QXkP1erDlDyjiBfvFAOWDCinuJhm6aJthQJBvrKsXDlKCur+Zm+Qhp0XkJzDEGcw5TLPGwi16bJmFvXoJTP4mdZ0pmAmrdUAY8+sA5oYVRLcKqy4fC6K2fI/+IomHOo7rRdTct2VyADZG1Kq753OmVEFvXK9vzhl9dwEx49yJWk=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436273|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00716351-0.000548962-0.992288;FP=10183837611290412732|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam011083006203;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.kVMeV7C_1798128036;
-Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kVMeV7C_1798128036 cluster:ay29)
+	t=1798128039; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=5qHHdBMkpnfnJRBYCIIOoswAzU3FqljPO11xqIpgaFY=;
+	b=dmOjzqtOmgwUZOUGxg/GddpjOuFSTJfziQ3B2xU/dmRXIguc/uBEwhw9/G22B8in0PweT03E08asfwoL5mHePjeP9J/OrxavghmdCWD2YNr79ruX9EX/aBeAi1YK++045Yyu3rVs3j6G1R3G62MPCB0aBl7+5E4siIp6zFgWEuo=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07454472|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.342189-0.000706034-0.657105;FP=9458336669431817078|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kVNlj.K_1798128038;
+Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kVNlj.K_1798128038 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Fri, 25 Dec 2026 00:00:37 +0800
+          Fri, 25 Dec 2026 00:00:38 +0800
 From: Liu Weibin <liuwb@xiaopeng.com>
-To: Vikas Gupta <vikas.gupta@broadcom.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Bhargava Chenna Marreddy <bhargava.marreddy@broadcom.com>,
-	Rajashekar Hudumula <rajashekar.hudumula@broadcom.com>,
-	netdev@vger.kernel.org,
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Val Packett <val@packett.cool>,
+	linux-arm-msm@vger.kernel.org,
+	linux-phy@lists.infradead.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2] net: bnge: reject an out-of-range HWRM response length
-Date: Fri, 25 Dec 2026 00:00:36 +0800
-Message-ID: <20261224160036.3257551-1-liuwb@xiaopeng.com>
+Subject: [PATCH v2] phy: qcom-edp: bound the DP voltage and pre-emphasis levels
+Date: Fri, 25 Dec 2026 00:00:37 +0800
+Message-ID: <20261224160037.3257691-1-liuwb@xiaopeng.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -68,84 +70,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__hwrm_send_ctx() accesses the valid bit at resp + resp_len - 1, where
-resp_len comes from firmware and is never checked against the one-page
-BNGE_HWRM_RESP_RESERVED buffer.
+qcom_edp_set_voltages() indexes 4x4 lookup tables with the maximum per-
+lane voltage and pre-emphasis levels from dp_opts, and walks
+dp_opts->lanes entries of the four-element voltage[] and pre[] arrays.
+Out-of-range lanes or levels cause out-of-bounds reads.
 
-A zero length points before the buffer, lengths below sizeof(struct
-output) point into the response header, and a length larger than the
-page points past it.
-
-The completion ring path writes the valid bit without checking it first,
-and the polling path reads it before failing. Short lengths make the
-valid bit overlap the response header, and long lengths access outside
-the buffer.
-
-Reject lengths below sizeof(struct output) or above the response buffer
-before forming the pointer.
+Bound dp_opts->lanes and both levels before use, selecting the table set
+for the requested link rate and checking both dimensions.
 
 No hardware testing was possible; verified with a userspace replica of
 the affected code path in QEMU.
 
-Fixes: 7037d1d89796 ("bng_en: Add firmware communication mechanism")
+Fixes: 2300d1cb24b3 ("phy: qcom: edp: Introduce support for DisplayPort")
 Cc: stable@vger.kernel.org
 Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
 Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
 ---
 
 v2:
- - reject response lengths below sizeof(struct output)
- - cast the upper-bound comparison to u32 for 64K-page builds
+ - select the RBR/HBR or HBR2/HBR3 table set before validation
+ - check both axes of the selected lookup tables
 
- .../net/ethernet/broadcom/bnge/bnge_hwrm.c    | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ drivers/phy/qualcomm/phy-qcom-edp.c | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c b/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c
-index 80231286d29a..36a10ebe2141 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c
-@@ -285,6 +285,19 @@ static void bnge_hwrm_req_dbg(struct bnge_dev *bd, struct input *req)
- 			dev_err((bd)->dev, fmt, __VA_ARGS__);       \
- 	} while (0)
- 
-+static bool bnge_hwrm_resp_len_ok(struct bnge_dev *bd,
-+				  struct bnge_hwrm_ctx *ctx,
-+				  u16 len, u32 req_type)
-+{
-+	if (len < sizeof(struct output) || (u32)len > BNGE_HWRM_RESP_RESERVED) {
-+		bnge_hwrm_err(bd, ctx, "Invalid hwrm resp len %u: 0x%x\n",
-+			      len, req_type);
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
- static int __hwrm_send_ctx(struct bnge_dev *bd, struct bnge_hwrm_ctx *ctx)
+diff --git a/drivers/phy/qualcomm/phy-qcom-edp.c b/drivers/phy/qualcomm/phy-qcom-edp.c
+index 5e773843d6e6..d3fa5f18ff7e 100644
+--- a/drivers/phy/qualcomm/phy-qcom-edp.c
++++ b/drivers/phy/qualcomm/phy-qcom-edp.c
+@@ -351,6 +351,8 @@ out_disable_supplies:
+ static int qcom_edp_set_voltages(struct qcom_edp *edp, const struct phy_configure_opts_dp *dp_opts)
  {
- 	u32 doorbell_offset = BNGE_GRCPF_REG_CHIMP_COMM_TRIGGER;
-@@ -370,6 +383,10 @@ static int __hwrm_send_ctx(struct bnge_dev *bd, struct bnge_hwrm_ctx *ctx)
- 			goto exit;
- 		}
- 		len = le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
-+		if (!bnge_hwrm_resp_len_ok(bd, ctx, len, req_type)) {
-+			rc = -EIO;
-+			goto exit;
-+		}
- 		valid = ((u8 *)ctx->resp) + len - 1;
- 	} else {
- 		__le16 seen_out_of_seq = ctx->req->seq_id; /* will never see */
-@@ -414,6 +431,11 @@ static int __hwrm_send_ctx(struct bnge_dev *bd, struct bnge_hwrm_ctx *ctx)
- 			goto exit;
- 		}
+ 	const struct qcom_edp_swing_pre_emph_cfg *cfg;
++	const u8 (*swing_table)[4][4];
++	const u8 (*pre_emph_table)[4][4];
+ 	unsigned int v_level = 0;
+ 	unsigned int p_level = 0;
+ 	int ret;
+@@ -363,19 +365,31 @@ static int qcom_edp_set_voltages(struct qcom_edp *edp, const struct phy_configur
+ 	else
+ 		cfg = edp->cfg->dp_swing_pre_emph_cfg;
  
-+		if (!bnge_hwrm_resp_len_ok(bd, ctx, len, req_type)) {
-+			rc = -EIO;
-+			goto exit;
-+		}
++	if (dp_opts->lanes > ARRAY_SIZE(dp_opts->voltage))
++		return -EINVAL;
 +
- 		/* Last byte of resp contains valid bit */
- 		valid = ((u8 *)ctx->resp) + len - 1;
- 		for (j = 0; j < BNGE_HWRM_FIN_WAIT_USEC; ) {
+ 	for (i = 0; i < dp_opts->lanes; i++) {
+ 		v_level = max(v_level, dp_opts->voltage[i]);
+ 		p_level = max(p_level, dp_opts->pre[i]);
+ 	}
+ 
+ 	if (dp_opts->link_rate <= 2700) {
+-		swing = (*cfg->swing_hbr_rbr)[v_level][p_level];
+-		emph = (*cfg->pre_emphasis_hbr_rbr)[v_level][p_level];
++		swing_table = cfg->swing_hbr_rbr;
++		pre_emph_table = cfg->pre_emphasis_hbr_rbr;
+ 	} else {
+-		swing = (*cfg->swing_hbr3_hbr2)[v_level][p_level];
+-		emph = (*cfg->pre_emphasis_hbr3_hbr2)[v_level][p_level];
++		swing_table = cfg->swing_hbr3_hbr2;
++		pre_emph_table = cfg->pre_emphasis_hbr3_hbr2;
+ 	}
+ 
++	if (v_level >= ARRAY_SIZE(*swing_table) ||
++	    p_level >= ARRAY_SIZE((*swing_table)[0]) ||
++	    v_level >= ARRAY_SIZE(*pre_emph_table) ||
++	    p_level >= ARRAY_SIZE((*pre_emph_table)[0]))
++		return -EINVAL;
++
++	swing = (*swing_table)[v_level][p_level];
++	emph = (*pre_emph_table)[v_level][p_level];
++
+ 	if (swing == 0xff || emph == 0xff)
+ 		return -EINVAL;
+ 
 -- 
 2.50.1
