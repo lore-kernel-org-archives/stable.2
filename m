@@ -1,57 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798130724;
-	b=1PKN06ao9lHD7EPrqSERDwu/pJie0Yp3mflpuv9S5/6ampUbJChrVr/JgWd62vueAfxS
-	 6vlWFDkTvQK1HS95p5InX93qwcAcNy82gJ9weN6kAmshb0jW5INPqrehCMbBNJUM9cXo5
-	 RjAYxPgwmvUEtNGDk7rbPPULW4IxRCBdNOjZJ42x2JIZ67OMT/p8iQ15H+u81nTJXDCaQ
-	 7mBkxhNq4lFKnKMBbA+IyhdEK/cGDT+DFG2DFLTEUmK83FlowZwVv8uojvLl1lhKEDfNB
-	 4MEoMTrFH3oSS2VsBQZBedsjSILT78ls+h+KEU8lp9HRDV43cCr6ZX4a/IOI6NoeKoQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798130724;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=KbgON00epjsdl3cw6eOKt3v2Rs6c6C1EmB1/dEJrPFU=;
-	b=LhuwfBLaeIciC5p9UtelCbDYilrcX1Du5oZY55pmG62Dfn543Uz1TNOcmX86gSJlMvqQ
-	 FlEfRP7ix9bTc2iHvemZpbof8cSzYNtdyhg2OUnNrxtx1P0ddDbx3SVVvBHQbhhInJX9n
-	 Wb/Sw6FivspQ2atl6Y5jI/mHxvB1K+jMnxz/K0VEISViZ9wCMYoq7abnOgLz3C+nFj9NR
-	 qCcKu2cDIt5GkYpISrO8WlQa2ZorOq3w+clJwTR3GLQoThLiN7neO28mSKVW+yH9E3ZUk
-	 tpQoa+cdSNZYxX2d2/2qmSu0aMpggzoVgDpYNxilYNp+mZGsIWejJQoQXdBu0/2YFsw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=buaa.edu.cn;
-	spf=pass smtp.mailfrom=buaa.edu.cn;
-	arc=none smtp.remote-ip=13.76.78.106
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3E120606A31A;
-	Thu, 24 Dec 2026 16:45:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E120606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=buaa.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=buaa.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=buaa.edu.cn; s=buaa; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=KbgON00epj
-	sdl3cw6eOKt3v2Rs6c6C1EmB1/dEJrPFU=; b=fUwwz0kYn0pop4tCdXwo4MFRIx
-	/glPvn/HHANLxzF56yrjSxsJf7ljC/fAHBW5BL8p5hj45qQkitojVqh2O5AYqpyL
-	N1vv+kxU+TowKbwUDkqoYxKdOJPjyMf4vrusOl6MZPEC0nZms5wUWQgiHKoLwRgG
-	aBLoDh/gfR44pVx3w=
-Received: from avagnes-System-Product-Name.tail61c097.ts.net (unknown [10.134.99.1])
-	by coremail-app2 (Coremail) with SMTP id Nyz+CgDXAOAKTC1raA8cAA--.35661S2;
-	Fri, 25 Dec 2026 00:44:58 +0800 (CST)
-From: Weibin Lin <linwb@buaa.edu.cn>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Qingfang Deng <qingfang.deng@linux.dev>,
-	linux-ppp@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Weibin Lin <linwb@buaa.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] ppp: validate MRU value in PPPIOCSMRU
-Date: Fri, 25 Dec 2026 00:44:55 +0800
-Message-ID: <20261224164455.186624-1-linwb@buaa.edu.cn>
-X-Mailer: git-send-email 2.43.0
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.192.73
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798131227;
+	b=w5K7ufhhY6utaXApxkeQtr2+HzmN89EReHzJbzFuXxveBrkALH7AqW2V5tdU4wS47wtS
+	 OLYd14lg9+FoBlXRhB5SjzGjA7BwZkYNO+zBrBkiGYFOJQQB9dadfIaM5yazLtAxNVlxy
+	 uIYe76VMGLSAUmSuArmBb9ZssZchgYnveM6Hvt8dHofb2jj2Ob4I+fLM1aJWI2jyuUT3a
+	 rxPVbe4K2bIECjS8Za1pQ/tl5ykZlV6mjZnzpgnoFpuOQ/GXhXA8A3K0j0CkmP9Ri+Jue
+	 Tx7Zz0K1d7PhFmdFczhjDhSGtgkE075MbQta+Gyfewu2orwSPqRuGwldIl5GpSNbYcg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798131227;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=tZRd/zWqidwqtlx1EqalrdfKcsocIl1Gbj6CCZRk5ss=;
+	b=RHGZ9KLDrbnWkI3ZYdaczb0bEBMVwRGRD16pNE8oNzZh10rk+kskaviTM+s2A9bR2mXj
+	 hBST/IR4P5zdYWLcaRM8xBKgQRK3fzbq9WKuaX6cKo36A+4/o0P8mDvFxQbZWQJD3mEVX
+	 ku/5+3vzthGdsYnHk6Q5wLAZ02Lv8NskH4/k+v0h1RZc0hpDUFokzR1hkQJ33ox2KGe+J
+	 zCiL22sRk8bYQqMlLg3mLBnh4sjAYzBppTx7sPWuI/abwRNOFtkmfZpemqO/NemfirAiG
+	 zPJSA8LWCxlsUJqFmNj9jymVWW3vbTp7qrVqZGNZW/b8ejfA8dPivccRt61JiMiRccw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=Eahqn5Wf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.192.73
+Received: from YT5PR01CU002.outbound.protection.outlook.com (mail-canadacentralazon11021073.outbound.protection.outlook.com [40.107.192.73])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E78A4606A31A;
+	Thu, 24 Dec 2026 16:53:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E78A4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=Eahqn5Wf
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qBwN80kuhAXopjUSXlLYTsHdUgD0TG4KQWXt/VwNfCUbNC+Orf1UqmkMhumMo8EiNAuM6Fi1cw+bfUjJ1D7nNhHlf9pvt1ZEtt0k8KG/0E36OzeWoGPx4jEG9etjIMN0YmQWuH5cZJn2sY7V/tQSeW6/v99rjNBu0Mb+gMmBNC6wY6sFl0NAQlH8lty+/9QjyN+s3w0ho+0+Ns5LV2KT/i1qWrIJT6j7J7xFejKl/9aBxpCIGryrLblDfUwwwgDkS9udhDnubFQsldehwYOtdohxQn5s6QxtGeHAK8mMD2uIdiex4apwu3nHDT3l7Iq37bbI7ycP+9HdZ2+o9wv7QQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=tZRd/zWqidwqtlx1EqalrdfKcsocIl1Gbj6CCZRk5ss=;
+ b=RlDaiTesOEgNo5C4V+WoHjlcJD5HLZLXqpBH5feIB4MfCj8P6lX1GgNIhoD3SS8PGK+K2VAJDZpbULxKcSGGiVWmI8idSWuwhgUne6mqYDc53P3mCvDQTfeaaYEfBcIbxd4hF5yR2keMgve14fAv9uVLM+JsqDZyjRMA0gJe7TIGcGiiJXeff3DJhqHZx+PFcym0wr1hIQ19nP1Ww3meAlwL8VMYREfCeCcgqK2LA8XNdOQn+86omBWrT31CcgEiFq/NpeJTshCkoM3LdAWf5jUklMD/BvwrnO8JzfL7s+qtaKooaZcHOJP2rbDTxyPQpp+7EglPCK0k6UvrOS76Ag==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=tZRd/zWqidwqtlx1EqalrdfKcsocIl1Gbj6CCZRk5ss=;
+ b=Eahqn5Wfo7BpuPfIE9nHp1a8XhNTawVTnZ83zvRouNtpiPfRy+wZ52OfogOwppq9kWQEdi3rzv9cgBu9DUd6d7XuJtjNr+93yquV4PmXb3WbTnz+HV25Cxi2wfrj09HxVcjkJ/xDH9tAeaejWTadF6wAYpOo0wD4STcchQ6bcr38ceVvF3XFSg00uJrknVTrldGZtn2HtGA9kM/WoxzCCejbz5vjWajdjwfIOXOsg4AnuX7k1878++7aA+S26+D/JZ3/ErOY6PR8I6NFNJr+m0hepNtTPaONI31A+ZXqdflRMsrlYIXwObPhVnNA5eewYfO3DskzE4tnrqPNgudMxg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=efficios.com;
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10) by YQ1PR01MB538901.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c00:104::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
+ 2026 16:53:43 +0000
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
+ 16:53:42 +0000
+Message-ID: <14808950-1d8a-4d47-835f-fbdee1280d15@efficios.com>
+Date: Thu, 24 Dec 2026 11:53:41 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 08/16] LoongArch: membarrier: Add full memory barrier
+ in switch_mm()
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ WANG Xuerui <kernel@xen0n.name>, "Paul E. McKenney" <paulmck@kernel.org>,
+ loongarch@lists.linux.dev, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261127185822.158216-1-mathieu.desnoyers@efficios.com>
+ <20261127185822.158216-9-mathieu.desnoyers@efficios.com>
+ <CAAhV-H7b5trXwZX6tUMz3DbMAS+vz9xKr0M5Hz0PQc1VsN9vLw@mail.gmail.com>
+ <ee333f31-f0c4-40a1-9a85-f58db3263818@efficios.com>
+ <CAAhV-H4ybY_k2Erf1AQgOLXn0-MGSW5kosF+K3K2S7vuixtB0Q@mail.gmail.com>
+ <054ad46a-46bd-4e04-8479-4bc3b19637fb@efficios.com>
+ <CAAhV-H4fKNpx2UXiPXM=rLrgVkcx0zNWLPqArWoKQcRFa06hZg@mail.gmail.com>
+ <f8422cad-3d83-4416-b391-292f996da156@efficios.com>
+ <CAAhV-H4+R8gp2StKjwo5oyP5unpDBPJT04A4w3V6w+izOQOW_g@mail.gmail.com>
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Content-Language: en-US
+In-Reply-To: <CAAhV-H4+R8gp2StKjwo5oyP5unpDBPJT04A4w3V6w+izOQOW_g@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YQBPR0101CA0329.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c01:6c::21) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,121 +108,129 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:Nyz+CgDXAOAKTC1raA8cAA--.35661S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxJFyDKr1DKFyfCr4xZr1fJFb_yoWrCrW7pF
-	W0ka4Svr1kJr4Uta9rJa1kWFyFqws7JrW7KFWSy348Z3WY9ryrW34F9FWYvF4qgFWxWw1a
-	vrZxu3sxZFZ0vaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkq1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28CjxkF64kE
-	wVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI8IcVCY1x
-	0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF
-	7I0E14v26r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I
-	8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCF
-	s4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFI
-	xGxcIEc7CjxVA2Y2ka0xkIwI1lc2xSY4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCj
-	z48v1sIEY20_Aw1UJr1UMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr
-	0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0E
-	wIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JV
-	WxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAI
-	cVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7VU1a9aPUUUUU==
-X-CM-SenderInfo: l2esjiatqriqpexdthxhgxhubq/
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YQ1PR01MB538901:EE_
+X-MS-Office365-Filtering-Correlation-Id: 27ed2f23-f229-48cb-7208-08df61de7798
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|366016|1800799024|376014|23010399003|18002099003|22082099003|10067099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	yxDV3ZntW/+8dpUIWPwi3LYwPeM/p1UFRfX9rXXC9wskFflZPDqR0zLBVGY/0rhSCQiycpp6FQCdeAKXcdSY9A6yshbgvzqxht3nRLk1C5ur2h07h+xgnxsmrEjvMUeFBnx7i8jZFKlJoXHbRjE5CVERL3sw8ILgbhlcWRoSf9D1kY+tmMeyesMWyQITY0XGSzGkKUKjoZbtc9h8j3hsNc4FSgu3+fhKkB7NRNEiHqPPCTzS+sBmDKqnIm21EOqLYJO+zk1T0azeOMWsakJuUFyuKGVMrgl6V/9nR9GMVCX6t5BGvM7AXXjBJfB0Oc8fl5iTuMsKKcbyoge47tq/IVkQ/18HMJnF+uCVh+4sUFNq90sUATTmCY9w8PIvMeVjxZvgtBOPXm7VPzhNG9eyqGhUfeJkODmz5kl6m32IXLCMq2NOHcEyQQN0Y0H7szPFAtpLnZ2z/vPW3hoKKtCWKiUTL1CqDxTx7ytvDbixkZQe7w8VDFZ6AkDoEJVnHO6m5gcXom1g7DSPco30mkAUGKfcyXFHt5gOdMsxqfAWpgdVjmesUYxdiSELCKP3Kco7PsN0olv4R8CkI+xrQoswIJ6ag402AG2oz+WWZNEDuPo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(366016)(1800799024)(376014)(23010399003)(18002099003)(22082099003)(10067099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003)(4143699003)(56012099006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?YVVWSXZFYnozUzJ1L2lBTXZSbDRoR0pSdEhtV0h0cHh1cFpvR0xiVDFZcUEw?=
+ =?utf-8?B?NDNLV3I2TkJ3UmRwbHZ1WnRYNURxSWZJUGYrQS9teGo0RFVNeC92cTlIaFhn?=
+ =?utf-8?B?TllybTlqU0F2MGd0Z3VZUXVJVm5JcFVoUnNTbmFKWXowM1hHV2UzaGlGbjM5?=
+ =?utf-8?B?ejJ0UlBRdTFWSWhtR2lScXRiNk5FazBEUExiYWZwL011VmhNa0dkdUcrT1Iw?=
+ =?utf-8?B?MDVwNVRNZ2NoaElGQ0d2RXBzeVpObnIvUjNiNHJmZi92Y2dvRld5UWxJL2Jq?=
+ =?utf-8?B?dGtrWEh6TzE1THp4YmFhVGo3SXNBQlRzTVFTZGZvNUNaa3huSXk0U2JjWmZy?=
+ =?utf-8?B?R0VMeEoxbzVLY2hqOGsrSHVRZFhPRGE0YjNmc2dLRlB3TjdRNXQxci9ndXJM?=
+ =?utf-8?B?SkNzQThROXd6Q3N3cVFCRldFa3dJUUJFZWt1OHpmZXRYc3JPTnJtSkYrYXd0?=
+ =?utf-8?B?d2pWTjk1VVN2b0RTREZubnd0UUVTK3RjUkxnYnBkMklaV3E3VElLdlhuTVBE?=
+ =?utf-8?B?L016TlMxZW9ybFVrU2U1SFIyUVM0UFZPQy9ld2RmQ29yWVlFKzNoSkJ6OVJV?=
+ =?utf-8?B?bFFZN01FbzJnOGd5Ni9VRk1mOER2d1BuSURObnNYWUFrSDJnaFQzMENxSGw5?=
+ =?utf-8?B?bTl4VERvQ2ZIZGNXM0VZSHBVbHZxUEtnSE5NL0Iya3dWdVUzczFndVJkdUpo?=
+ =?utf-8?B?cGxwdzZFWWVBdnN0RjBGNVpnc3NNbC92VkJwWHhPQlhURlNKRWg2bEJ1SnRK?=
+ =?utf-8?B?MEFjZGdJRlR1OTc1Z0dPd05xL1lKc0F1Q3M2d0t1RmJKMkcxSUIzYjVObHpV?=
+ =?utf-8?B?cEhFQVFKOC8xYnMwV2FFd2FsYmhrMWE5ZVF5bW5HTU5JSFlkNEJnQW5XWUpw?=
+ =?utf-8?B?bDZXeTNLQUFXNGlnMEtQKy90YllUN2RrQzFVZlQvRDFDbzV6WWpON0QzS1Zl?=
+ =?utf-8?B?UmQ2bzl3MzlmZFE5SStRNksrSmpHQ0VybUlZSzNJT1VOMDcyMTRyT09TL2sx?=
+ =?utf-8?B?TGdleW91a3NaSkNvWW5KNE5XbUpTSk95YzU5d0x1a0dwTk9BYVJZcEtxWDc4?=
+ =?utf-8?B?cWNEdzNldDlUOGxrSFk2N3Z4SEVCWGNUMkR2Zll4R3A3VHR6dWlmN0wwcWM2?=
+ =?utf-8?B?WStWTS9POVBPZUdUM1FralBFUnFlVDZvWFlOU09Mb1h6ZFE5a2dwSUV5ZlNP?=
+ =?utf-8?B?TUFScWNHQjFhTnVUdlVFTDNPcXFudVZRQkFuLzIzRVJ0WjNvUFc2cVg4dHRl?=
+ =?utf-8?B?eDRLN1NFZlNpS0Yyb2FuODBTVURPVDNvbS90RENYcWNJVGRkL2lFRjNyaXN6?=
+ =?utf-8?B?Z0RzT2hJZ1VRRWNSVC9QT1A1MTJ4cEE2Vk8ycFpaelc2NUN1SEtkb1lUbGZJ?=
+ =?utf-8?B?NGh3cHpDZ2ZsSVlEUlEvVHlXRUZ1bXlnYlFVK3p3TVBRVGVwVlBveGFySm8v?=
+ =?utf-8?B?SHBZM3JLSzBRaHMxdGJrM3VrcmY0eVNSTnRwVjhjVTlvU205UFFFK1VTN1hh?=
+ =?utf-8?B?R0Y5YktoRFROMlhKNVNxdkZYODA2c2xYa2QvN3UvUVp1SEVsZ3VwUHc2RnNs?=
+ =?utf-8?B?Ulh6N0ZGckJjZEM1Z1RmWXMyMFBNc243cEtieWo1aHYzdzFnS3c2N04yelVv?=
+ =?utf-8?B?ckk3V09ZQW5XYkp6MFpMdFhjYnNzTzduM3czd1l2d0xlc0JUSENHOTJsMnlG?=
+ =?utf-8?B?ZWh2UUp0M1FaUDRNdUNtNUZGWjBWMHE2QnZIbmV3N3poYzIzTXN3eGxkdG9x?=
+ =?utf-8?B?SUFCYjF0RktrTVlUa3BrTUJ5ZXlZSnp3T3Z4a1dHZUpSVWFPR0JZNlhMTjlu?=
+ =?utf-8?B?SnhYZitVd3VBcHN3RlZYbjFMRjd1a1JHdVcxbUFwWk9WSzNRVjZNdWRxVnI1?=
+ =?utf-8?B?TzAwK2lXTlk1N3NxODRVTVBuNjcvUWRpS0lTN2R2bk1raGZZV3JUdFBIUU8r?=
+ =?utf-8?B?N3k0ZHJOTEtPMDVhSHUzWWYyajlxTFl4MGJvSS9IcTBkZDU0TWxkWUFYSnVy?=
+ =?utf-8?B?TEd3bjRlVmhWSjB3VlB3VE05c0djQjUvalJSd3JVT2dXUlB1Sm9tcUZGbmdn?=
+ =?utf-8?B?YlJmeE9hZnJERmZQMXluS044cUkwcGY5UDZrRmhzL1phQklHK1Q4am9zQ3pI?=
+ =?utf-8?B?elVCcW90d1ZHYjNHOVpDY2ZyZkthb29OT0x2M3JLaThQaGdBaWx0d0hLSEJF?=
+ =?utf-8?B?emtSUlFVb3VHajA4VXFUcmRtU0U1QWlmMGFpamNPVFltZk5BUHhsWlRQTjdQ?=
+ =?utf-8?B?a0EyRkoxRXF2MmhoTDFGenl4bTRWa1dMOU5xd28xREtRaUtSMjF6bzVYNVB1?=
+ =?utf-8?B?Wk1pQStGRHZ2V0xseWNZWitpeXViYUYzTlQ4UzE5WHduRlkrczJYTDNod3Ba?=
+ =?utf-8?Q?ChGh8NuCc5XMHLU4=3D?=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 27ed2f23-f229-48cb-7208-08df61de7798
+X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 16:53:42.8032
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: AoMiRl684M13GbfA+opmklUfFzTFH0qs40lF73n15C903q66VEtm4dkWwZ+qsT/+iBYL/o8jzjacyXa0RkDh6RWAMa6wU1f5dg6ZyNwV4FE=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YQ1PR01MB538901
 
-PPPIOCSMRU in ppp_ioctl() stores the user-supplied signed integer val
-into ppp->mru without any bounds checking.
+Hi Huacai,
 
-When ppp->mru is negative (for example, -1), ppp_decompress_frame()
-computes obuff_size = ppp->mru + PPP_HDRLEN (3 bytes), allocates a tiny
-skb via dev_alloc_skb(3), and passes obuff_size as osize to
-ppp->rcomp->decompress(). In z_decompress()
-(drivers/net/ppp/ppp_deflate.c), osize is not checked against
-PPP_HDRLEN: after writing the 4-byte PPP header, state->strm.avail_out
-= osize - PPP_HDRLEN underflows the unsigned int to UINT_MAX
-(0xffffffff), allowing zlib_inflate() to write attacker-controlled
-decompressed data past the end of the skb's skbuff_small_head slab
-object:
+On 2026-12-24, Huacai Chen wrote:
+> I said that writing to PGDL/ASID has a weaker ibar, but I didn't say
+> it doesn't have any barrieres. As I now understand, it implies "dbar
+> 0b11100", while finish_task() implies "dbar 0b10010". So I think the
+> "Writing PGDL/ASID + finish_task()" combination means "dbar 0b11100 +
+> dbar 0b10010 = dbar 0b10000". And "dbar 0b10000" means smp_mb().
 
-  BUG: KASAN: slab-out-of-bounds in zlib_inflate+0x468d/0x5e60
-  Write of size 1 at addr ffff88800b379480 by task ksoftirqd/0/15
-  Call Trace:
-   zlib_inflate+0x468d/0x5e60
-   z_decompress+0x2f5/0x900
-   ppp_input+0x1bbb/0x2a80
-   ppp_async_process+0x2a/0xe0
-   tasklet_action_common+0x235/0x3b0
+Thank you for explaining this. I agree that we are not in a hurry.
 
-Similarly, an excessively large val (> U16_MAX) can trigger oversized
-dev_alloc_skb() allocations or signed integer overflow in
-ppp->mru + PPP_HDRLEN + 1, mirroring the issues previously fixed in
-ppp_sync_ioctl() (commit c0a2a1b0d631 ("ppp: limit MRU to 64K")) and
-ppp_async_ioctl() (commit cb88cb53badb ("ppp_async: limit MRU to 64K")).
+I don't think that two dbar hints can be combined like this. Here is
+an example with two barriers from asm/barrier.h:
 
-Reject non-positive or > U16_MAX values in ppp_ioctl(PPPIOCSMRU) with
--EINVAL, and guard against osize < PPP_HDRLEN in z_decompress() as
-defense-in-depth.
+  smp_rmb()   dbar 0b10101   earlier loads before later loads
+  smp_wmb()   dbar 0b11010   earlier stores before later stores
 
-This issue was discovered during research on LLM-based vulnerability
-detection, manually reviewed, and dynamically reproduced with a
-standalone C reproducer in QEMU/KVM with KASAN and lockdep enabled.
-Triggering requires CONFIG_PPP=y, CONFIG_PPP_DEFLATE=y, and access to
-/dev/ppp with CAP_NET_ADMIN in the target network namespace. The tested
-C reproducer is available privately upon maintainer request.
+Combining the bits in the same way also gives 0b10000. But smp_rmb()
+followed by smp_wmb() is not an smp_mb(). Neither of them orders an
+earlier store before a later load.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Weibin Lin <linwb@buaa.edu.cn>
----
-Changes in v2:
-- Drop patch 2/2 (SIOCGPPPCSTATS) as suggested by Qingfang Deng since it
-  is already addressed by Jiayi Zhang's pending patch:
-  https://lore.kernel.org/netdev/20261217090528.3993062-2-zhangjiayi1014@gmail.com/
-- Resend patch 1/2 (PPPIOCSMRU) standalone rebased on latest net/main.
-- Include the discovery method in the commit message as requested by NIPA.
-- Link to v1: https://lore.kernel.org/netdev/20261223143831.1180197-1-linwb@buaa.edu.cn/
+membarrier needs exactly this order: the store to rq->curr before the
+user-space loads. As I read the comment in asm/barrier.h, neither hint
+gives it:
 
-Notes for reviewers:
-- Tested in QEMU/KVM (x86_64) with CONFIG_PPP=y, CONFIG_PPP_ASYNC=y,
-  CONFIG_PPP_DEFLATE=y, CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y:
-  * Before patch: deterministic KASAN slab-out-of-bounds write in
-    zlib_inflate (and without panic_on_warn, overwrites skb_shared_info
-    and crashes in net_zcopy_complete with RSI/RBP=0x4141414141414141).
-  * After patch: builds with 0 warnings; PPPIOCSMRU(-1) returns -EINVAL
-    cleanly with no KASAN or lockdep warnings.
+- "dbar 0b11100" (CSR writes) does not order earlier stores.
+- "dbar 0b10010" (finish_task()) does not order later loads.
 
- drivers/net/ppp/ppp_deflate.c | 3 +++
- drivers/net/ppp/ppp_generic.c | 4 ++++
- 2 files changed, 7 insertions(+)
+The CSR writes may do more than this hint says. Could you ask the chip
+designers about the test below? It has the same CPUs as the example in
+my previous mail. curr stands for rq->curr. curr and x are initially 0,
+and on_cpu is initially 1:
 
-diff --git a/drivers/net/ppp/ppp_deflate.c b/drivers/net/ppp/ppp_deflate.c
-index d6d5e656b3f4..887613bfc74d 100644
---- a/drivers/net/ppp/ppp_deflate.c
-+++ b/drivers/net/ppp/ppp_deflate.c
-@@ -421,6 +421,9 @@ static int z_decompress(void *arg, unsigned char *ibuf, int isize,
- 		return DECOMP_ERROR;
- 	}
- 
-+	if (osize < PPP_HDRLEN)
-+		return DECOMP_ERROR;
-+
- 	/* Check the sequence number. */
- 	seq = get_unaligned_be16(ibuf + PPP_HDRLEN);
- 	if (seq != (state->seqno & 0xffff)) {
-diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
-index bf8885314465..75e8bcef5e5b 100644
---- a/drivers/net/ppp/ppp_generic.c
-+++ b/drivers/net/ppp/ppp_generic.c
-@@ -808,6 +808,10 @@ static long ppp_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 	case PPPIOCSMRU:
- 		if (get_user(val, p))
- 			break;
-+		if (val <= 0 || val > U16_MAX) {
-+			err = -EINVAL;
-+			break;
-+		}
- 		ppp_recv_lock(ppp);
- 		ppp->mru = val;
- 		ppp_recv_unlock(ppp);
+  CPU 0 (membarrier)         CPU 1 (context switch)
+  ------------------         ----------------------
+  x = 1                      curr = 1
+  dbar 0b10000               write PGDL
+  r0 = curr                  write ASID
+                             dbar 0b10010
+                             on_cpu = 0
+                             r1 = x
 
-base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+Does the architecture guarantee that r0 and r1 are never both 0, on
+current and future processors?
+
+- If yes, the context switch already has the order which membarrier
+  needs. I will then drop this patch, and add the comment in
+  atomic_update_pgd_asid() which we discussed.
+- If no, membarrier needs the smp_mb(), and I will keep this patch.
+
+I will wait for the answer before I send the next version of this
+patch.
+
+Thanks,
+
+Mathieu
+
 -- 
-2.43.0
-
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
