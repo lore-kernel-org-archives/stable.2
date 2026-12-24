@@ -1,64 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798083696;
-	b=jhgaZbBHiRpPWDIcdlJcCqpt+5jGwiD6cGkCM9sB+RoF1UmTem5Cjg4fGhRTLWiiv0El
-	 Qq9LxJ5cUwrFwoabt6BZlYF5ZTf44QlmPN0OgkeC416QioxGgBWMktZu8cchy+m1WXmvn
-	 Lolcn9RNEc3aNGjUtel9rUe7CARNUzaICLjw/RGxI13Q9f9DCvrBeCiKAFwM7EK5/J+67
-	 cu1DJoVvXlwO2EheIiLsmIM3GuP98II+xQU/P11J6uqA+HikfXFxw0FP7T+ofn2UPwJjX
-	 1uGuwN6fkkLcI8PxVta6FEoco0L1XuKIbE3U5CUfJXQtWRCYcFLlaCUvdvdQrEJwO+Q==
+	t=1798083697;
+	b=oqm0HjjjmjZGOivlmDEWr8wR5cWuWWB3orLgKfh2nq2BP3yxxYnRL+ZCg1V9+JMMevNt
+	 8Qko/DQ2BLzXqLJ9IsLUpB4m2Fur4LnXnYjnSVh2o8LH5IxT5ld5NJhApvEJrC78kBBR6
+	 Te4ne2huCVp5B/+orZHINvw2wwuTZd3XPMU/IAxREMVEUNaRVAWyIKg1G8yl2PLUAoSNB
+	 b1R7g3AJxver0HZUWJJJIofL/VFScWRYwOHqBHU+jM/AQ4wHTFgl0IOdzZZIZnwU5asMu
+	 ucNsWmfovp8fVlt+3r9PvpJacyh07GyNuL/zlo2B5QDOhz+JMmhuDadxGf73LqsPPJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798083696;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798083697;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=xRpu5MCqmyqPXVGcbIR3AMzei3qowz+deoouJmLDUVc=;
-	b=3rdS407jRkYGJrZlLFRl46ZCLkdq/DdbzXG0Fthd6twz4Q3MgfQtGiM7/KpH7d73SIms
-	 cy/ag7qOCXSr8r8IwrPab6LxZ49MuikSuSxazLq2KDaqHrogl8lhzRs4G9nyK4+6Oflh8
-	 fC+kylJZU2+7HTUhJg/8S15bcv1KMLmej93aYyqzWzXy9DHfGJc8PlZwZ0C2cSM2q2BDH
-	 jJqt8Dj4WqCW6/3YhqaHy6qFJMHwliBN7+u1H4+xZ0yt3Ns6jeAbq3EO8nyaub650+tWd
-	 s+bHqU6cL2apq+sO/GviMLICNCAFJR3I1jsVI8DrqN4GXt32XNh6ZDlBUoeAFHG/BJg==
+	bh=gjzKvLa+iCKkcj3xc5dqIY8rJ2nsraD2BPwSKRVGnpA=;
+	b=n3bEectvkTIt7XDBFJR6ZgVzpzn6NaNbNasRN78QmffnZd0thlXgZ93d9DPm5jU0NWLn
+	 zgrEtKEMXZo1XHjRYpwKR9xx2YLhTu99xjBSrFtc1Q0YaoaGxyKI/wGTgu8++iXbvXmus
+	 macdbteVqnb9H4ZBt/YLq5EP6OwVAlHEiaNRtmotJV2WY5+mAkuqyRsCJJyti2o8D2Mqp
+	 YrQAR7ok09qLhpawEy/GYoc7ebbucpkh7ZIfUXmskFVXk9dspHcoAH+5tkTCa82ZLiRZC
+	 FaIwQRQSXi6PKo3A2f4QBThjuiaPE5UZxx6dbGCbno4+R9fBTxhP6l4HSOhGII2wVQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dsoYFhLR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXhc1Ive;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B7F4606A33C;
-	Thu, 24 Dec 2026 03:41:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 568AF606A33D;
+	Thu, 24 Dec 2026 03:41:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dsoYFhLR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B81281F000DC;
-	Thu, 24 Dec 2026 03:41:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXhc1Ive
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E02E1F000D9;
+	Thu, 24 Dec 2026 03:41:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798083696;
-	bh=xRpu5MCqmyqPXVGcbIR3AMzei3qowz+deoouJmLDUVc=;
+	s=k20260515; t=1798083697;
+	bh=gjzKvLa+iCKkcj3xc5dqIY8rJ2nsraD2BPwSKRVGnpA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dsoYFhLRWSuRSc7684d4kdB+JBhzUM5CSR4dC3kwbcWayoetYnhTp5/J862V17qlM
-	 sIdoI7+Ss+1J0yILoebMKmqe6yOuHtGovUXdMEAjNX2FN2/kcs0cgGf5XGqO0s+Li8
-	 T7dYtPXef3+lAY3mZqtgREguOwdN/vMe2oa7Aeax4+Gu5iITgg0/YkKDTChkiAjC7t
-	 aXD1R7DMEd2jtqqWfhLe0wIOHaipLffsfm4wgUon4Z7TR9ddxKkZb4ML5sQ37FxEcF
-	 ZhHgdVbzD2+PBDmY16bsrza5PCFUQ6NdM6wrjO7pc7FVQceXm/skEqsFlkSMhCIlSp
-	 9fjClH/sP+e/A==
+	b=dXhc1IveEfeKJOI8kSrkkSPt/jcY7XnVOnVltddQfLG5WaG9toBWL/0WzBMiBy5Wm
+	 4/H4F8Ttbql9ULRlWq5dR/UE7Mbk9dQIX1JMMmfwDguV3of14i+9rFOI6KXix8cng6
+	 Y8LnBmRfBhejmJ8A/oYlLbAh3uBROxBPg9FE2KCxHKtxolCF1o62ZfOvW64jCPeVb/
+	 CKJQOfdpRvfrdosbNGCD79v3Thvt8NakRM732cKqdguuSejpbjcJo8ZI8IvQe1IaTM
+	 Nhq8tHnMoG32UrsSvEB0V12yK0DBx9/hhPGX3F3I1vGgdiM1dFBL+PN/khBVLnhNxQ
+	 eb89hv/CxtoJA==
 From: Sasha Levin <sashal@kernel.org>
-To: Yun Wang <arsenova@a7snv.com>
+To: Bjoern Doebel <doebel@amazon.de>,
+	stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	ZhaoJinming <zhaojinming@uniontech.com>,
-	Michael McAllister <me@michaelmcallister.org>,
-	linux-bluetooth@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [REGRESSION] stable 5.10+: hci_qca oops in qca_close() on unbind; please backport 21139b3ac62a
-Date: Wed, 23 Dec 2026 22:41:24 -0500
-Message-ID: <2026-12-23-1-daily-reply-0005@kernel.org>
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	netdev@vger.kernel.org,
+	Willem de Bruijn <willemb@google.com>,
+	gregkh@linuxfoundation.org,
+	Pedro Falcato <pfalcato@suse.de>
+Subject: Re: [PATCH 6.12 2/3] net: skbuff: limit folio refcount when rearranging skb frags
+Date: Wed, 23 Dec 2026 22:41:25 -0500
+Message-ID: <2026-12-23-1-daily-reply-0006@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215115054.4052254-1-arsenova@a7snv.com>
-References: <20261215115054.4052254-1-arsenova@a7snv.com>
+In-Reply-To: <20261216153755.893605-1-doebel@amazon.de>
+References: <20261216153755.893605-1-doebel@amazon.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,34 +65,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 11:51:14AM +0000, Yun Wang wrote:
-> The follow-up is 0b70f26a31f3 ("Bluetooth: hci_serdev: Unregister HCI
-> before freeing the TX buffer"), tagged Fixes: 21139b3ac62a and
-> Cc: stable. It is in the bluetooth pull request of December 7, but I do
-> not see it in Linus's tree yet. It does not apply to the stable trees as
-> is.
+On Wed, Dec 16, 2026 at 03:37:54PM +0000, Bjoern Doebel wrote:
+> commit c4c0e59c6b75b upstream.
 
-It is in mainline now, and I queued it for 7.4, 7.3 and 6.18. Those three
-already have 45e28b01e4d0 ("Bluetooth: hci_qca: Don't use the serdev port
-after a failed reopen"), ee43bade37c4 ("Bluetooth: hci_serdev: serialize
-flush with transmit work") and 62fd917f6d2d ("Bluetooth: hci_serdev: stop
-write_work before closing the port"), so it goes in there as it is.
-
-> - 7.3, 6.18, 6.12: these three, in this order:
->     ee43bade37c4 ("Bluetooth: hci_serdev: serialize flush with transmit
->     work")
->     62fd917f6d2d ("Bluetooth: hci_serdev: stop write_work before closing
->     the port")
->     0b70f26a31f3 (the follow-up)
-> - 6.6, 6.1: only 0b70f26a31f3, adapted. The other two need
->   disable_work(), which these trees do not have.
-> - 6.12, 6.6, 6.1: also 4e93c65f8782 ("Bluetooth: hci_qca: Do not write to
->   the serial port after it is closed"), which 7.3 and 6.18 already have.
-
-On 6.12, 6.6 and 6.1 it still conflicts, since they lack those
-prerequisites. Could you send the backports you tested for them: all four
-for 6.12, and the adapted follow-up plus the hci_qca patch for 6.6 and
-6.1?
+Queued for 6.12, thanks. I spelled out the full upstream commit id in
+this line.
 
 -- 
 Thanks,
