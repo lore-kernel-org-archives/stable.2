@@ -1,80 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798122473;
-	b=vflZoOHDZe/f8ndFYRgzZpUEwwLFdLgKncPrZ83OjhVpiPbB4OOO0+yT4WAPiSCXWm6+
-	 skZgfDT7RWROnjMj26smo9n/Urt9o8zGbtlVWK46E9jmHpIzosxLFZWiS+JZiKInMWlZ2
-	 dV/fzWuo8Bc99HuWW21QLCMKZqWuGqeLlpzuPFtSbXg86+FLyCRtVdsWHVx25gBPxGU2e
-	 QTKXBOBeW6rP6CGq6xV/XGdnJG9vENcDm6XQ53Hk0540HuvpVLlvSo5ZeYfeh0Sc0JOSQ
-	 K4Zx/yLlsGrXdDi/uHGYI6UPx2qg/kYI3zz2ZS69UzwMi2a99ViuEsiavnXkODlzeQQ==
+	t=1798122518;
+	b=2ROt4fkSC/1sVXzlOYpPRVGs/ZO7ZHPt1HSzkkzuid5mju7JORCOyOcxQ6uHFSEEFCvV
+	 y5h3mFGbuSpaOEz0qGRm/PMC0i/n7JwteGgVYa7HDSwYSSA0PoFQ+CIXvOV7jDWgmXqDP
+	 HlaQSQb18lcoXCX/UldL4xTVAZaB9tX56vog3aouM8NbgHkPJvX9sFzVxfDRgFB/R+7Xk
+	 s2PNnJXxYScTXkyjsZHFffqkKZw0rnzndZBPlwIRaj9kY+41s0tBBuPqnDA+Be3x20pqH
+	 ZRUthSpZ9iDPMegh7bg0FBsDVOoy/bJcRD2SXoR+Hb7hY3QObIJSdOA9GG9X10feZ6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798122473;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798122518;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=AWxxJudk2yL/k0lz1wxuDkxcna8RrpLVoMnaAakTbWQ=;
-	b=UFQ4TMPT7I7V9OIyn+BO9eSGxYS8/NQsuXwmAl3S8PToFxMat8Y+RnNH76KDlyVpQXtr
-	 SQlZKMr56Swvs+SI3wsv/h124T0XgfMVZdlFQQaUPftDWhMDIVyfmowb4eXNqXgoViW7r
-	 r1uMz/C81I6AYsxArUon7ghlRw+WF043d9GKtLBtLtTriX4wWZAO0WRRUL2v3eJmmgnaE
-	 RANRK8wXwZkN7V1L1lkh6Mp72Zfdv7CKx4UyNY7HgT3JqCo7xSk3bK7r08sAFDSMvM4WP
-	 1mFIedU0BOkOZx3CQUNcMICY6WUNk4t7F3mFOrvzKwvJjgxuhJ91JqqjNifCbEVu9bw==
+	bh=ogarR01+KGTKal4+P1e85zYqkrbZ5rm2aOxIUVMHtoI=;
+	b=arqnoBXhgTaL1CfICsVNo2xeLPyRweF5bTuebqaCucqlxRbag0qBp1T/giEV1TmTOxdq
+	 +O/pkgBsmL01hr/owuJc2zNyU6i/IUWCrGDOtMM77I21Y/sPvqn1c18xSmVyvEXw68x1H
+	 9qvruA/hqe+RKK9iyGiWw4IVZz+chCi+AR2xmbf2TNdvaHzsGubv3TRVebbXBj2P67NBF
+	 Fb0PylEBVI2l/25sAyGY9/5xjD6BNn7JMT7I1aC5iyv+qj8K35hH566YkxLJtETTGlnDa
+	 snS3+8FZC5Brd9uMGWlrfHz6aPIUydZq10MVbl7TpL+HD6lkCmXrfscAFG7KwiZzbrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=TMEXn4hN;
-	arc=none smtp.remote-ip=203.205.221.153
-Received: from out203-205-221-153.mail.qq.com (out203-205-221-153.mail.qq.com [203.205.221.153])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v1BYS3Cp;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3A74606A31A;
-	Thu, 24 Dec 2026 14:27:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3A74606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6ED1606A31F
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 14:28:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6ED1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=TMEXn4hN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1798122462;
-	bh=AWxxJudk2yL/k0lz1wxuDkxcna8RrpLVoMnaAakTbWQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TMEXn4hNmD9yDHQq33G+CZUibWaVv7EgkcA3GJ1nSCe1uxFKi1Z/ci6MFKq6HYefx
-	 cc3ABY1eyINY1VHrOogUCEcxCLgLfXCTf7dvgzfOVMOWIf3NzDQI8vWeeP50CGZfOS
-	 kEscdM69yFA6zAa4cLNnHg+E4wnSur2XFESzqDog=
-Received: from localhost.localdomain ([240e:3bb:302a:3b81:cd29:7c1d:dcd2:e213])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 6E78BA76; Thu, 24 Dec 2026 22:27:39 +0800
-X-QQ-mid: xmsmtpt1798122459t3fjeez8w
-Message-ID: <tencent_77B3291DAE3F6DA12F73315C53EC01514E0A@qq.com>
-X-QQ-XMAILINFO: N84LmEYa7WqoPdQFSbaL/oVW8FZwPieWdClRlHH0HJA7zgZIwkB5v2bC+0oIpu
-	 cdMx2XKN3/9JZH4WudHsIHGY4HC8KzDh5rHMvwG4o5Uo9F2gIdScC5Q/+4ZxQmxnZnASAae9yDUR
-	 bTcBGjuCvHrSPbJDG8q9dxLh95u9Pp+H7TmBbznACAyzziUAorZt24Nz5YIStGQTgddzdGal36DV
-	 msTX593WhTfiBmXOeVoRW8L8qNb5gTFN+8MQ4FWEopoMKEN7VU7Ycc+9q51TV4CFD0KH4D7Ge3v3
-	 wVy6O2A87ntLMgZRaQl9oIpjh7qssSKQhwc1N4fGtiBsunfktes7XxjDfjcnTrd5FU9SYNalmWU7
-	 td8KDtOqiabHkdZ/tjpWtO5GudKHsxDZTDroZCpGNKGPxDK9e6DaN+0puyhD9+2uSFvh/JvEYHOi
-	 z8JIDIRs5tJ4ZH3atiK2xcTBFrTQFzWiHtP75ms6c+56qv4mVwfE081CVrWMZhNUh+IqzO8CGcYh
-	 4N3DgMDzcfkCu1UfdNusnyZCKtNXBrK8uX8kbvP9T+ldbYKTUOq5RyJHgFDH13UIrZB2t/jypSRq
-	 vWekRHuFBam3toOs+MndlJdxYrJKdnifIYktF3ilywCQ+n8S05oM4csgsZUchbm70TZxILs+BCWc
-	 WNpwXzUMTeKVxEIAZ2zlk3ZNRv3/ziTKIkjbwlU8SFlLKO1xlT5hZ/PIJN3G3UEq9pnP2mjBWmC/
-	 OnBsTmfMoq1RHRUFevkKiy6xAbZtsCCFPk2DHh7fmUdxE3cjcfOQ0ZC43HnlSr0ZyqiaGCijAayY
-	 3fwASZD0d6si5SVeAbG1QX6MbWHRI5sV+RMwNL7TNKOjT3U0OexGxU72QfA/fcRLHCUj5l1j5DIG
-	 LAYIqyZQlHfP5twReBC+k8sXiBnFcLheigFCaVQIROIIuYga91XpICj0OUDVB/9V3zAHlcpBDi4M
-	 e86rWAwsa1hxgnpanSVsn7kRH4phxLhCUKpmawVmqmXsPouNLnb0ed9OXy89fOhICwM5hUlKQmb0
-	 yhHiY1P28crOkO/3X3160cgYc13GOAekXL/YpecjV9+pXcPDv4x9EIgKWrUnRs6gQw8wyz872Nv0
-	 tLqYxI
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: Zhang Hewei <memoriaru@foxmail.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: linux-usb@vger.kernel.org,
-	rdbabiera@google.com,
-	badhri@google.com,
-	gregkh@linuxfoundation.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] usb: typec: tcpm: fix the SVID used to resume Discover Modes
-Date: Thu, 24 Dec 2026 22:27:39 +0800
-X-OQ-MSGID: <20261224142739.36927-1-memoriaru@foxmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <CALzBnUGvtb=xTSPQAvQzaNgct0YnTxuU60w2ETpgVq_TbrSY1w@mail.gmail.com>
-References: <CALzBnUGvtb=xTSPQAvQzaNgct0YnTxuU60w2ETpgVq_TbrSY1w@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v1BYS3Cp
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so22419605e9.2
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 06:28:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798122516; x=1798727316; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ogarR01+KGTKal4+P1e85zYqkrbZ5rm2aOxIUVMHtoI=;
+        b=v1BYS3CpY7s1XM+a0wZ+OYVfK00DdYWXxALJoT4vvSCPjwQStJs0dMAETPRqdbnE64
+         wwCx9ynObjy9Q22sgcCzanRkms5+vq2wzuos8JDBSDc60F5lp+l2akPrEC9P/9kIh80m
+         e6SBoH2Dhzl8SQ4ziSAXlFNCtoGljOWApPNpwUFjf3MlResRQfftyHmuzmTXW9HUJpot
+         6/jQpq6B1vUOddrtjNpOl8UXwhAWcH9WjvAfLzsCqSyuq8dEkFoNNnw2PskokGIEBylj
+         CxJDusBGpea17PVKW7fh7ZDIbyGzzB+TznHuq8wwPr38xClXmxKAWDsdIYeKT7uKx24m
+         zfmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798122516; x=1798727316;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ogarR01+KGTKal4+P1e85zYqkrbZ5rm2aOxIUVMHtoI=;
+        b=UT/LmpBkM6uFr1nzFBuambKBujaTbSBAY0xWiadMe8Z6yJSzHmI69c1et7LF2pz/Ak
+         TY5c3dx9OiAHvyBG1iFZw57TWHd5r8+kYI95G1nHwrSJsEx08ckGxjPJmayltlp9nz9D
+         YL+nfh7t9N0irFwhpDtxKxwuEh0kHuzCZVoS031K7yBkPkGqtOsPS/ytg22FMWiPQEg0
+         0dzB/QVXWlOezKd+gKyhBdgzIfnvXzO98Kbxwt/FIY1XksSELIDD9eQCjPMR4BM7aKFn
+         E2C7zcTjX4pg7CT4JZ4ucVU24l6s//YoUTDBdiDL6ADN/LFNKsqdIFdxl6dysmS9W+L+
+         QRzQ==
+X-Forwarded-Encrypted: i=1; AL+hErG5XifnzXSWCg3nLlYlGI0H2tdr7W3PSu6D8wONPnF93Yy6p/NLhAzxiRLuZ1p2g/6sIPWXS7U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5xeuRiTUVR5M6NfkGaGkJxaCy4mM153lpAKOpCHMMvDJ0Rumw
+	If9tjYrriErI0hl002rbwS4wPM0pBSR0px8Esg9XAymPz81wrP+nUQgqMo3x
+X-Gm-Gg: AZFdTZfUoowrlzcVMAf3Q+N/1J3PEJ9nDszDrqJhJjSTyrXB6NLyrYhxEZ16LrfsmgZ
+	ZvvH0mVJdjp+u8ov7usdj4GlhjI3OeIM4WpkRcIu/zgrrwJVEAo9oCKGyop42n8ClkPkcDC3GQv
+	hkdKRQCzvfVOq4gLvJRmV5lQILQ/fw2OeGUVVK1co+wWkn/tWEXc7+jqzRDLeak/h7ka1/2GAvp
+	rfGy5VY6C7Ya/9E1dIuHSpXf1oqwecf9p57XCM9Q2kXhQVTp7sAhIRAFi+ne7+0EG8mR7ZR+lBN
+	Bn5vvziK211s1fesk3LVVtbc0oiYnDFYLIF+bm7v/MapMJSL63WaApe0s8G3pz8vg1/tq4nntwx
+	W+d7h0F9U4i7Zuns019Zv3EGMxGl9YrVnJfg3N7wezJEQSlIZABnxHDxPwPFiaHfsdkOierrSIj
+	jT6S44MGLTDjQkP6Ixf3YhVskfYoeNxxnMS6gYFcF9Vwh8IDjNdS7ebPElA/oXAa+2ZBiFXcX8d
+	HsY50xlXRpu0W7G6G5qtUzc698IQ3Lcd6633KQiZUAhyZfCFXgOOZuI6qNejeRxSRh8a/rv8yAY
+	Ju42lzTi7jtasEkXtBUW4RJPOxL7BgiSQDIi
+X-Received: by 2002:a05:600c:3b8b:b0:4bd:be32:98b2 with SMTP id 5b1f17b1804b1-4bdcf891323mr137255755e9.9.1798122516188;
+        Thu, 24 Dec 2026 06:28:36 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a620sm6314309f8f.2.2026.12.24.06.28.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 06:28:35 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Tristan Madani <tristan@talencesecurity.com>
+Subject: [PATCH 0/2] perf: Fix ctx->task use-after-free in two callers of task_function_call()
+Date: Thu, 24 Dec 2026 14:28:25 +0000
+Message-ID: <20261224142827.762700-1-tristmd@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,83 +108,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tcpm_vdm_discovery_work() repeats the step of the Alt Mode discovery
-which was interrupted when the port enters a ready state again. Two of
-its steps build the Discover Modes Message with the SVID list of one
-entity and the index into the list of the other:
+From: Tristan Madani <tristan@talencesecurity.com>
 
-- In VDM_DISCOVERY_PARTNER_MODES the Message goes to the port partner
-  over SOP, but the SVID is taken from modep_prime->svids[] (the list
-  reported by the cable plug) with the partner's svid_index.
-- In VDM_DISCOVERY_CABLE_MODES the Message goes to the cable plug over
-  SOP', but the index into the plug's list is the partner's svid_index.
+Commit 6f85bca6e8f03 ("perf: Fix use-after-free read of ctx->task in
+event_function_call()") fixed the stale ctx->task dereference in
+event_function_call() but did not touch two other callers of
+task_function_call() that have the same pattern: loading ctx->task
+without a reference and passing it to task_function_call(), which reads
+task_cpu() in a retry loop.
 
-The SVIDs of the cable plug are only discovered once all modes of the
-partner have been enumerated, so the plug's list is still empty when
-the first case runs: the partner is asked for the modes of SVID 0x0000,
-which it did not report. The partner answers with NAK, and the NAK
-handler moves on to the next SVID, so the modes of the partner SVID
-whose discovery was interrupted are lost. In the second case, unless
-the two indexes happen to be equal, the plug is asked for a SVID other
-than the one whose discovery was interrupted. If that SVID is in the
-plug's list, the modes it returns are stored under the interrupted
-SVID, as svdm_consume_modes() takes the SVID from the local list;
-otherwise the SVID sent is one the plug did not report, and the modes
-of the interrupted SVID are lost. If the partner reported the maximum
-number of SVIDs, the index also points past the end of the svids[]
-array.
+perf_event_context_sched_out() can swap ctx->task to another task
+without taking ctx::mutex when both contexts are clones.  The original
+task can then exit and be freed while the pointer is still in use.
 
-Both cases are reached when the port returns to a ready state with
-mode discovery in progress at that step, for example after a Soft
-Reset from the partner or from the plug, or after tcpm_ams_start()
-refused to start the DISCOVER_MODES AMS because a non-interruptible
-AMS was in progress and the Message was dropped, which is the
-situation the discovery work was added for. The first attempt of each
-step is built by tcpm_pd_svdm() and tcpm_handle_discover_mode(), which
-use the list and the index of the same entity. Do the same here.
+Patch 1 fixes perf_install_in_context(), which is reachable from
+unprivileged perf_event_open() with PERF_TYPE_SOFTWARE events.
 
-Found by code inspection.
+Patch 2 fixes perf_event_addr_filters_apply(), which is reachable
+when a PMU provides address range filters (Intel PT, ARM CoreSight).
 
-Fixes: 205dc9cb39f5 ("usb: typec: tcpm: implement retry mechanism for Discover Identity VDMs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhang Hewei <memoriaru@foxmail.com>
----
-Changes in v2:
-- Keep the assignment to msg[0] on one line in both cases, as
-  suggested by RD Babiera.
- drivers/usb/typec/tcpm/tcpm.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Tristan Madani (2):
+  perf: Fix use-after-free of ctx->task in perf_install_in_context()
+  perf: Fix use-after-free of ctx->task in
+    perf_event_addr_filters_apply()
 
-diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
-index bf7fd63..a7703e4 100644
---- a/drivers/usb/typec/tcpm/tcpm.c
-+++ b/drivers/usb/typec/tcpm/tcpm.c
-@@ -7401,8 +7401,9 @@ static void tcpm_vdm_discovery_work(struct kthread_work *work)
- 	case VDM_DISCOVERY_PARTNER_MODES:
- 		/* Not all modes have been discovered yet */
- 		if (modep->svid_index < modep->nsvids) {
--			msg[0] = VDO(modep_prime->svids[modep->svid_index], 1, svdm_version,
--				     CMD_DISCOVER_MODES);
-+			u16 svid = modep->svids[modep->svid_index];
-+
-+			msg[0] = VDO(svid, 1, svdm_version, CMD_DISCOVER_MODES);
- 		} else if (tcpm_can_communicate_sop_prime(port) && tcpm_cable_vdm_supported(port)) {
- 			tx_sop_type = TCPC_TX_SOP_PRIME;
- 			svdm_version = typec_get_cable_svdm_version(typec);
-@@ -7434,10 +7435,11 @@ static void tcpm_vdm_discovery_work(struct kthread_work *work)
- 	 */
- 	case VDM_DISCOVERY_CABLE_MODES:
- 		if (modep_prime->svid_index < modep_prime->nsvids) {
-+			u16 svid = modep_prime->svids[modep_prime->svid_index];
-+
- 			tx_sop_type = TCPC_TX_SOP_PRIME;
- 			svdm_version = typec_get_cable_svdm_version(typec);
--			msg[0] = VDO(modep_prime->svids[modep->svid_index], 1, svdm_version,
--				     CMD_DISCOVER_MODES);
-+			msg[0] = VDO(svid, 1, svdm_version, CMD_DISCOVER_MODES);
- 		} else {
- 			goto unlock;
- 		}
+ kernel/events/core.c | 47 ++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 37 insertions(+), 10 deletions(-)
+
 -- 
-2.39.5 (Apple Git-154)
+2.47.3
 
