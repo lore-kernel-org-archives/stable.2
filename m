@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798079091;
-	b=BnYYbVwPeyWvTdFSDwGD8PwtOZ7v8bu9ykIFnc/AXZqiR5OkzVn7Z+/3lsIDmUn3pkpJ
-	 oxfDCUgXm266f3wq60IHRACGenOO8xNvYe8tcjm6Fds/o2w8GkyZdjxzL5R77O8/UbHSq
-	 LctSuLmyaxEDf7ciPkmc+jCfFTC3UmKQF3a+Y0qjO0cBr0/ZFooxHcrr1PStfl+pu4yCh
-	 9fP4bdfSJA0v6BKwH5zZY2ma+KLMyyPSk8KRpl0yA/n0/AEnsSMw/M3VgCxRwZ5xphc2p
-	 ROvf2ktCTR2wrqyl8PNVoKSiOpIFGrArdDuzkB22yXYI+7O6gASs9pZeyCm9szqAhrQ==
+	t=1798079495;
+	b=QmvsWLdO4WsQWPc01pZAOXe+ZshkUPaxg7HsI/0mHciLLF+tdKz269tyu+S+MrxEJOlW
+	 7PEkN6l6puscyv6THAiOAhHXb4i9f+cJEoAD41UJ/0T67AtwFOdDz85DsVAeESP4odWIj
+	 Yx2Pniw+ZYpJWq+L5K5rXaOZdQA0LcUddtFLdDX35FEuMND9ed0VtBQuFI5WzPrYXhT+Q
+	 0rcUSv1aMayYLXwUuX7U2SceOr6Jn1zKOcEtvthJWZ93CH3qaW2mbdj4UpVMJSuYQFgme
+	 sgT2sNwZ2bCpKFzHPcIBiImXU52UTa5Yo0Qga3yAMCMnx157Mjm3f+3EJPO/I+Y0Lgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798079091;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=lKWgDBjpziD8XKoE6fkouHVwBpqmR6PrOo23ipQhnlo=;
-	b=PjcGF9kespUJulDzk63t/zPqnY2smgEmcZ1gBUC1EPVfjitxXwlfFYa5GaXH2yR7VI4/
-	 0oos/mBnNu8Pt4kiBKRJv9UvqfeTOL1l08p3Y8xUVeaLUdRV+w8xNNr4pE34US8t6ua6Z
-	 E8KZOwHCPHdj891yowDFLKRXIZBzdRJCkyZwPDUgQcUNkVjlltYxBA1R+o9qAafoOJWPf
-	 q2tkMcH4pU5ViSitkPwq1xX2fNblXMWg544stVL667zJdeM2sI+hqbhHHlvJJoZjVQo7R
-	 plPskGlNpexxY99/Y2Xbt21YliHwykQ5sXJiEHFc2dheSUn8qQu66ELnVCD6FhDcwTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798079495;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=nYyG5tYjJOQM7bjfMg0a3B7ropSmuXW+mN+iqcAWSUk=;
+	b=zBvyI2CgGIkKe+K+mI2nnSEW72px2x2SvXKA2aZIMarx2XFNyYyP1vYV8LEXIkHsj4fu
+	 X3TxKoR6lggRW6hS7mPMZZmyTHm08+1Ge1eSJwfHLgdjQE43mc2/J1i/yIkmrOwD8UP6z
+	 qLIvgJkcBDamsuezQoAXkhoas8z7b6IjlPTO4fAiN7N5BkFD4nXEgIWaoedecVbUT24/F
+	 oyU99vLQhuAP3BkS9PmYOZ3/RdicekFpgmNOwMCzD8u8o/U3SIpkuELwE08pkVasvIQ+n
+	 qWFN9r//rGDRd+VRw5bgpDgg8F9WLQRn80/Ewubc9egeO49BEFwVd/z6mT4wQtAQnXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dzrVbtT0;
-	arc=none smtp.remote-ip=95.215.58.35
-Received: from out-35.mta1.migadu.com (out-35.mta1.migadu.com [95.215.58.35])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+4CBAJI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B6D606A31A
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 02:24:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14B6D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12488606A31A;
+	Thu, 24 Dec 2026 02:31:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dzrVbtT0
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=b6A/TzAZI8BVDqEpyKLNabiJlXitq+bquuQbYON7nzw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798079089; v=1; x=1798683889;
- b=dzrVbtT0VUZDw1KsaBJI/ksZzHHMJ7wZ3DxW8AENaT6pJWUQQt1E9vl7M5bABGY8rltOcobj
- dTzybve5ZCvSSO0hv9Oz2CcorGHnGewWvoiZainkfWQVZbxQ3dn936QUGhNCihJtkoXr95aJucS
- QsrczA17/J+L+OiK9VpaWFaQ=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2643d1eaa22118bf;
-	Thu, 24 Dec 2026 02:24:49 +0000
-X-Mizu-Trace-ID: 2643d1eaa22118bf
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Wed, 23 Dec 2026 21:24:39 -0500
-Subject: [PATCH bpf v3] bpf: Charge map allocations made in ->map_alloc()
- to the creator
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+4CBAJI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C07371F000D9;
+	Thu, 24 Dec 2026 02:31:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798079494;
+	bh=nYyG5tYjJOQM7bjfMg0a3B7ropSmuXW+mN+iqcAWSUk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Z+4CBAJIhUE6ucrv/wENSdIRwBhoaWKaQr7v6b53oDm6epIINfL8QVsF5fgj1Kp3V
+	 zSL7KgPerR20lMCpUfEWkZ0tC9piLlAqFXc5hPHWcFujourIQXBItDQik1tOsyooZU
+	 72JvBszO+LUfkMxGGNXKfgodUsCVZXGI1sX8vPsGL1vSeftMraIDg8S6jqr4hZ/6r9
+	 ha2FOvvlS9NutaFKjU/C7ybIs45i7Yaib4LOcya+sf2sxp8Pmf6gJID/gGG1D2AIuZ
+	 DBQ+zIzSIgWy5cpyjdb+fb35526CGr6yxTjuGrzEp9Pzn4pPStMbiIb1YrrxylwqjL
+	 InRmGGs6+CzTA==
+Date: Thu, 24 Dec 2026 10:31:30 +0800
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Andrei Kuchynski <akuchynski@chromium.org>
+Cc: Myeonghun Pak <mhun512@gmail.com>, Benson Leung <bleung@chromium.org>,
+	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
+	Jameson Thies <jthies@google.com>,
+	Guenter Roeck <groeck@chromium.org>,
+	chrome-platform@lists.linux.dev, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org, Ijae Kim <ae878000@gmail.com>
+Subject: Re: [PATCH v3] platform/chrome: cros_ec_typec: Stop altmode work
+ during partner removal
+Message-ID: <ayyEAvAOlQayxibw@tzungbi-laptop>
+References: <20261018023438.3902617-1-mhun512@gmail.com>
+ <CAMMMRMcBT1TgmOYyYO8dJsLsdzqBiyUU4=S7XzE2zhYh_hpP_A@mail.gmail.com>
+ <CAMMMRMeA76TfQnCJN66K6+VtNGE5YG1cNi-TcVhrEJpdT9EdnA@mail.gmail.com>
+ <CAMMMRMfHBcXfgaZUsJTtjgqwiLch7C=W8RqV0QgA6MpvtoKUAg@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,140 +65,78 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-fix-bpf-map-alloc-memcg-v3-1-1c5c20c1e9cc@linux.dev>
-X-B4-Tracking: v=1; b=H4sIAGeCLGsC/4XNPQ7CMAwF4Ksgzxg1bkRaJu6BGNLEbSP1TwlER
- VXvTpSpC2J8tt/nDQJ7xwFupw08RxfcPKVQnk9gej11jM6mDFTQVRAJbN2KzdLiqBfUwzAbHHk
- 0HVZsjJBCKVVaSO3FczrN8gNSAZ5p2Lvwmv0nf4sir/7CUaBAQ8muVV1btvfBTe/1YjlmM9LRo
- d8OJadQTaWslpUs5dHZ9/0LG+U/PwsBAAA=
-To: Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- Emil Tsalapatis <emil@etsalapatis.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>
-Cc: bpf@vger.kernel.org, stable@vger.kernel.org, 
- Qiliang Yuan <qiliang.yuan@linux.dev>, Roman Gushchin <roman@kernel.org>
-X-Mailer: b4 0.13.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAMMMRMfHBcXfgaZUsJTtjgqwiLch7C=W8RqV0QgA6MpvtoKUAg@mail.gmail.com>
 
-Since BPF maps are reparented on memcg offlining, bpf_map_kmalloc_node(),
-bpf_map_alloc_percpu() and the other map allocation helpers switch to
-the memcg saved in map->objcg, and use the root memcg when it is NULL.
-map_create() saves map->objcg only after ->map_alloc() has returned.
+On Wed, Dec 23, 2026 at 03:25:43PM +0100, Andrei Kuchynski wrote:
+> On Mon, Nov 23, 2026 at 10:33 AM Andrei Kuchynski
+> <akuchynski@chromium.org> wrote:
+> >
+> > On Tue, Oct 20, 2026 at 10:21 AM Andrei Kuchynski
+> > <akuchynski@chromium.org> wrote:
+> > >
+> > > On Sun, Oct 18, 2026 at 4:34 AM Myeonghun Pak <mhun512@gmail.com> wrote:
+> > > >
+> > > > DisplayPort and Thunderbolt port altmodes queue work to deliver VDM
+> > > > responses to partner drivers. Partner altmode unregistration does not
+> > > > drain this work, so it can run while the partner driver is being removed
+> > > > and access released driver data.
+> > > >
+> > > > Look up the corresponding port altmode with typec_altmode_get_partner()
+> > > > and disable its work before unregistering the partner altmode. Keep the
+> > > > work disabled while the partner driver is removed, then clear pending
+> > > > response and DP status state before re-enabling it for a new connection.
+> > > > Use the same cleanup when list-node allocation fails after registering
+> > > > an altmode.
+> > > >
+> > > > This issue was identified as part of our ongoing research while
+> > > > reviewing kernel code.
+> > > >
+> > > > Fixes: dbb3fc0ffa95 ("platform/chrome: cros_ec_typec: Displayport support")
+> > > > Cc: stable@vger.kernel.org
+> > > > Assisted-by: LLM
+> > > > Co-developed-by: Ijae Kim <ae878000@gmail.com>
+> > > > Signed-off-by: Ijae Kim <ae878000@gmail.com>
+> > > > Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
+> > >
+> > > Tested-by: Andrei Kuchynski <akuchynski@chromium.org>
+> > > ---
+> > > > +void cros_typec_enable_altmode(const struct typec_altmode *alt, bool enable)
+> > > > +{
+> > > > +       struct cros_typec_altmode_data *adata = dev_get_drvdata(&alt->dev);
+> > > > +       struct cros_typec_dp_data *dp_data;
+> > > > +
+> > > > +       /* An altmode without its optional implementation has no work. */
+> > > > +       if (!adata)
+> > > > +               return;
+> > > > +
+> > > > +       if (!enable) {
+> > > > +               disable_work_sync(&adata->work);
+> > > > +               return;
+> > > > +       }
+> > > > +
+> > > > +       mutex_lock(&adata->lock);
+> > >
+> > > That won't be necessary, as there is no activity at the moment.
+> >
+> > Hi Myeonghun,
+> >
+> > Could you please send V4 without `mutex_lock`?
+> 
+> Hi Tzung-Bi,
+> 
+> What if we apply this patch and remove `mutex_lock` as part of
+> a subsequent fix?
 
-Everything ->map_alloc() allocates through these helpers is therefore
-charged to the root memcg instead of the creator's memcg. That includes
-the per-CPU values of preallocated per-CPU arrays and hash maps, which
-make up most of such a map. A cgroup can create per-CPU maps many times
-larger than its memory.max, and memory.stat shows no percpu usage for
-them. This was found while trying to hit the ENOMEM path of per-CPU
-array creation with a memcg limit.
+That works, though it's suboptimal and I'd prefer not to split it into
+two steps.  I'd suggest taking over the patch and sending either your
+own version or v4.
 
-Charge the current task while map->objcg has not been saved yet, as
-before the reparenting. To tell that case apart from a map created
-while BPF accounting was off, save the objcg whenever memcg is enabled
-and test memcg_bpf_enabled() in bpf_map_get_memcg() instead. Save it
-before bpf_map_alloc_id() publishes the map, so that a lookup by ID
-cannot charge the looking-up task.
+Or even simpler: if the patch looks good to you, please provide your
+Reviewed-by tag as well, and I can apply v3 while dropping the lock
+acquisition in cros_typec_enable_altmode().
 
-A saved map->objcg is never NULL, as tasks in the root memcg get the root
-objcg since commit d5aa8c1d136e ("mm: memcontrol: return root object
-cgroup for root memory cgroup") in v7.1. Older kernels lack that commit
-and need a different backport.
-
-Holding a map with 1M entries of 8-byte values from a fresh cgroup on
-a 32-CPU VM, the cgroup's memory.current reads:
-
-  map type          before (MB)  after (MB)   change
-  PERCPU_ARRAY              8.5       280.9   +3202%
-  PERCPU_HASH              48.5       321.5    +563%
-  LRU_PERCPU_HASH          80.8       353.3    +337%
-
-Fixes: 4201d9ab3e42 ("bpf: reparent bpf maps on memcg offlining")
-Cc: stable@vger.kernel.org # 7.1+
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
-Reviewed-by: Roman Gushchin <roman@kernel.org>
----
-V2 -> V3:
-- Move the dependency on d5aa8c1d136e into the commit message and add
-  Cc: stable for v7.1+ (Roman Gushchin)
-- Add Reviewed-by from Roman Gushchin
-
-V1 -> V2:
-- Save the memcg before bpf_map_alloc_id() publishes the map (Sashiko
-  review)
-
-v2: https://lore.kernel.org/r/20261222-fix-bpf-map-alloc-memcg-v2-1-07b87da48434@linux.dev
-v1: https://lore.kernel.org/r/20261221-fix-bpf-map-alloc-memcg-v1-1-c21419799ded@linux.dev
----
- kernel/bpf/syscall.c | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
-
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 91d078bb13d2d..5841b86fdb6fd 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -485,12 +485,7 @@ void bpf_map_free_id(struct bpf_map *map)
- #ifdef CONFIG_MEMCG
- static void bpf_map_save_memcg(struct bpf_map *map)
- {
--	/* Currently if a map is created by a process belonging to the root
--	 * memory cgroup, get_obj_cgroup_from_current() will return NULL.
--	 * So we have to check map->objcg for being NULL each time it's
--	 * being used.
--	 */
--	if (memcg_bpf_enabled())
-+	if (!mem_cgroup_disabled())
- 		map->objcg = get_obj_cgroup_from_current();
- }
- 
-@@ -502,10 +497,17 @@ static void bpf_map_release_memcg(struct bpf_map *map)
- 
- static struct mem_cgroup *bpf_map_get_memcg(const struct bpf_map *map)
- {
-+	if (!memcg_bpf_enabled())
-+		return root_mem_cgroup;
-+
- 	if (map->objcg)
- 		return get_mem_cgroup_from_objcg(map->objcg);
- 
--	return root_mem_cgroup;
-+	/*
-+	 * Charge what ->map_alloc() allocates to the task creating the map,
-+	 * as map_create() saves the memcg only after ->map_alloc() returns.
-+	 */
-+	return get_mem_cgroup_from_current();
- }
- 
- void bpf_map_memcg_enter(const struct bpf_map *map, struct mem_cgroup **old_memcg,
-@@ -1682,11 +1684,13 @@ static int map_create(union bpf_attr *attr, bpfptr_t uattr, struct bpf_common_at
- 	if (err)
- 		goto free_map;
- 
-+	bpf_map_save_memcg(map);
- 	err = bpf_map_alloc_id(map);
--	if (err)
-+	if (err) {
-+		bpf_map_release_memcg(map);
- 		goto free_map_sec;
-+	}
- 
--	bpf_map_save_memcg(map);
- 	bpf_token_put(token);
- 
- 	err = bpf_map_new_fd(map, f_flags);
-
----
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
-change-id: 20261221-fix-bpf-map-alloc-memcg-8ecc1417773d
-
-Best regards,
--- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
-
+Note: since the v7.5 merge window is currently open, we aren't applying
+new patches until v7.5-rc1 is out.
