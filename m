@@ -1,86 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798085281;
-	b=uIPYESVN2u+Uh/Jj5vnBb6+0rhZIinV8PubP9oIN6Pb7epmhILOktHph1QHmv1ArgNWW
-	 +/On/7jOOjoYvCZKJsXiq8vpjSyhCDyUf8I7IltpxsCJKShHgiQ88KUd5VUrdzve3jwzU
-	 GYITgPewcFEijxB9wStBozmTdvRNd5glkhXuwjxhRKczUmgoTLRMoXnILW2+tfqeQgkBJ
-	 7c7e2R36mq4tayhwcTjE8iAlLf68N9auWx3peXM6NrLkj8xRcQx3qRPXIoMX568kAIeZN
-	 NvTiY6NEXcCeYxovFfRhtP1eR/JOGPrvQ130QsVkzlq7oq0QhWG8asTPZIgVI+CvCtg==
+	t=1798085283;
+	b=fia0iLSlmLTNBpPPdEN4AZ6RR3ZGLNbFfrLamDxwaFheMCHvITwilpgBlYRlmXGHpDml
+	 ZY/o1YIxLV4DUjEt8JzC3CrudftaBpoI+MUMMZaY5PCopx2sVDww746FiknozYuYs1QO1
+	 j07DGVoMI8GP627pvG1jNDq5cQJvP0F7cyiY9mLI60Ik5HAeiA5/LVJMWz1AqIGLdlCPS
+	 Zss/VmdUdeYcqZL24MYOJkz+TLi73ttaOhHjWHu5+LHhDS3ywnUDLsfiBwsEHt30yw8Xd
+	 246mkh8zPak1THahmPtiz34w9f4aNwRmRkIGOt8vU5uvoD7i0cULeOfTGzxFlKMi0EQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798085281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798085283;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=kDhsuRDhriBexmnVdJEEUIk4gpkOIuevBT1VkdKPv2g=;
-	b=QPZY4Pazs+K9Q8YTgoZ6Cdv18hVQcE07wpMfr0k4L3z6Y7ucVun/36m1irmJYlQLjndS
-	 jMh68apyNuMbZYj1wrbJrKJwxgnuOWHt9edkI5rngRjlS7Zi9lKZI3FU7L0RYanFTf2Jc
-	 aZOCoG0lWmk2287QW8ryq+4e/ZWvrbBxgwQujvacHEBoaF1Y1DzjNthrq3G1wjumS6BrL
-	 k6aTUjPoj6KGoubPDCDcKpt9Gh6FZ401toMi0Ua4wozfNGYD0jFRVHyg6L33tu4fJMcWN
-	 UtEkgnCFO4+7goiO9JuvkEqkxA+ixLivotokSK3c2YVVFXHdRBU7Cdk9gHZK4HfReRw==
+	bh=gYcFUTXC0cc0z9dsollDo4zpJ91pCJeWOcDkWMnm6T4=;
+	b=nEoFxiPhCgL+1NexQup4sdBP5RPWS5Lx+/GwCpcsALLht6pG/TyxhZIxRFeY45VND0o/
+	 MEOAyhrBd4YGK3Na8Iy9ZFh7mBSsGTMkRN1+m5OlQRzlD2YoHdyLZBKrk2jykjn5BzQ+w
+	 av04L2PHo9JtqE5ToKJ3GhD9Bbsf9W8ih9/KmVvo3yxvx6hjOZW/LKxbVwPjltCmWjP37
+	 dINCo+sdcJpuSloJOfY7GeFpYfvjFDNqBJzD7szauTZN2qbmQ3E8CVzj2LKV/EDOuyFSs
+	 b3Pggv5tz7oPuBrjAZeWSAzYZ/SM7B1dO+G9BVy6s4mjEvIY5V7CGPD9HM7AaGYSB+Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTy66h79;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=al2NhKGc;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D238606A339;
-	Thu, 24 Dec 2026 04:08:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D78606A334;
+	Thu, 24 Dec 2026 04:08:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTy66h79
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=al2NhKGc
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798085280;
-	b=GwDdiBpgXjnEkH/MdR30tjbC0nkIiU1Z6DvGh5HFm3yKs7lLN5zrqI3siuI6YHD+zBqW
-	 Qh1DnFHhEcK9GxB22JdhW2gI/HprrAGnZpmRVQATxsOfw2/D/KlROc1i9HbYtYfiTGhRZ
-	 tO54RG7H7LNrEkTThaQms3QGWzx084PdR+hYo0dfDVZQ4JfYv4yl13fioCROiV3THUeqR
-	 RL0ZVJ8ZHtsHbTWFR+1G0bdJ8V9ec6PWLL1gCDEm2YptcsG+3yUNoxT3tHIb4DmdjYbrg
-	 TsYWc4eJdseyYoDZM8z7WtsW+GDnTFkxmi5YbXVJHzZStCOZW1SN3aNiB4LakN6vOig==
+	t=1798085283;
+	b=U/mIRiPZbdI6ouYwnElSlE/b+Fen3T34ZhHNmxqSxuhcbcraKg+GcGSbCeNfJH48tVkT
+	 MqEps279+ucnAZhOsQrTw3Vn+LG3FYTcmIzL5hUzV9NKSxh+hpLuZVqPbF9ImA+ZBcSeb
+	 z0svLqpMEenxugcVS5F11QuHw01Q4hv+lBX6t/WCueWwILeWIIKqiXa1CMxF155nhy2/0
+	 AM/mdD/rtaX9ZjDGoygNxvqC3PI1WaRWApnQeiREKoPd9KOQMvdunFlZ0y2MYlhUk6UeX
+	 kSK4u57h7jqrAmhKfvX2aJBZ16KnbxgK5XZMbBFBlkEKBpLQZ77/7LhJSMnk1PaxTcg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798085280;
+	c=relaxed/relaxed; t=1798085283;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=kDhsuRDhriBexmnVdJEEUIk4gpkOIuevBT1VkdKPv2g=;
-	b=HqhRMZdKcmUx0b/sxeHpCktz2drHLuEK8bQRuuYVxMIW8lmKnmnnpbKsrpkTeW/s2aT+
-	 HLxqkIxrlLzDBwm+dh2UA/BruDjh9NGndfdbAtvJX2VAGVY2yJY49mp+i/P6JubrpUvsv
-	 ceoLY8/zcfz6K8rvznQIoqpMxrSMRrNWJEGoCPMcYfejG0r8iTT8rvVjkz6H0T6uJ2rW7
-	 3MfTCa2rQ8kCZW+7x6KOKCgPH1ebI4rOY1YrukCfgpxxF7oxQ7977xD6yaQ9q3FfR/WrA
-	 9JZlCxUUnB6ud84w8CcIjdRE0o4q4Tn+Sl7Vh+rsr/69K4zm8kq9nUTnnNQj+9oi/wA==
+	bh=gYcFUTXC0cc0z9dsollDo4zpJ91pCJeWOcDkWMnm6T4=;
+	b=DvNSSiLVxv+dRAtnDtzH6ygSK5hlbbptkSKbrLgTchxWuSlL4qU1ZQeA7rg5FTBnKnd4
+	 zfET0rYQfYlSYuAMWeperVbI3MsO+KM2mbgLvfY+uyGQcQU69qlTHTDGt5VY4gEF5/jk9
+	 b/owbu49ngWRwi+MyvWWNsSJRrhF4CLKeRUu9jkUKd2qaJzsqSZWiuWkPAlP83j7F6rt1
+	 M5/UTzr4P4ep7Oi+GwXlwxFCimre4iwi+Uy9R0JD9iPmF9RvB8uwQy7GPYNFaZQ8Ku4Hf
+	 X2JClyJoG4KCxSXIHhUY0JVZju2uMld1vumJQlnm/eIFvNuQUORgdAg1D8fHHM6iBbQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4E4B61F000D9;
-	Thu, 24 Dec 2026 04:08:00 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8EDA61F000D9;
+	Thu, 24 Dec 2026 04:08:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798085280;
-	bh=kDhsuRDhriBexmnVdJEEUIk4gpkOIuevBT1VkdKPv2g=;
+	s=k20260515; t=1798085283;
+	bh=gYcFUTXC0cc0z9dsollDo4zpJ91pCJeWOcDkWMnm6T4=;
 	h=From:To:Cc:Subject:Date:Reply-To;
-	b=hTy66h79JMGnjz5HkepQVDgJoCGnAouVAHslGG0z3CyO+vTrxQmexGnGaJr57xwSi
-	 JrB40M01OwLLyIVHVroaAQx+uVm11UmZcdq1CQGMyxYxNvmpJ/wGBHuPEu05yYHTSB
-	 zjyXF96Tsewo7E7G0H1tl65WADyouCHc7DndyfgEZzhS72uUUX3Ln/saq9lO2CS+ho
-	 pSNeO9sxKjkq23s7X7FNDwSK5YHMTiFMBfwn75wcBnP3KstJhm1wz9DC6RnxtAXwfF
-	 xo2b5xP7qgQYaUwOSgsSATnI9nSinl/Zg+n4V+FgLAIIH6EcN4fcHIUy0DhPDdOg8I
-	 C+lBCilwly4dg==
+	b=al2NhKGcIDw+aNsJEVirOXbD4QcF9quyncqh7HGoekEjm+DAqOLflYs7/1N/h9oYI
+	 nti4rasGbM3iZPH0s1tyWPbO7yyZ3YFpgzKpTRXwIMEH8iMFOgtP7TwD+5k4BzwRv/
+	 IcwTInZPKhx/k6vmlUf9Etv8O8e0Ohyzilnv+vPEfCSv6kcHIYzv26ebyK6h+whhQd
+	 XBxUtjF0/raDnahOGTObNSvfCuYxi9opGkUPSKga5n6xGk3PYFUlFJ7WFxekAKwzIP
+	 w9IkaHKrtmpr64iEA5dOtUbJco6Kw9N2wF6NwG0yvZyNGOGxgEkOIh5rRlASkoKGnl
+	 Lcj2NG1/uv56g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A3EDB57337;
-	Thu, 24 Dec 2026 04:07:59 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 22D975732E;
+	Thu, 24 Dec 2026 04:08:02 +0000 (UTC)
 From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH v2] iio: buffer: protect iio_buffer_flush_hwfifo() with
- info_exist_lock
-Date: Thu, 24 Dec 2026 12:07:58 +0800
-Message-ID: <20261224040758.475-1-luob87709@gmail.com>
+To: Bodo Stroesser <bostroesser@gmail.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v2] scsi: target: tcmu: defer ring free on configure
+ failure
+Date: Thu, 24 Dec 2026 12:08:01 +0800
+Message-ID: <20261224040801.486-1-luob87709@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -93,11 +91,11 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798085278; l=2180;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798085281; l=5049;
  i=luob87709@gmail.com; h=from:subject:message-id;
- bh=yZheReTk0q+6QE+DOFrWGu2UV1YZzyx3K0K83p0ErGo=;
- b=Mc3HPycdY3tfdUXy6bjZV5hvAUVoEW1JDGMyoJAvrFr0W2wNhf4w1BN1B+EBTVCPh1FRDtMjd
- OXFxYMGNHceAXfA5nCZ1hrNnQBTNjhQJ6hwLaKw1nVEX9WVhsbVdQeG
+ bh=uxTi64FsagVtAI5XB1mwwEiiorZcuIozhl9vImKxxhw=;
+ b=ijo6A6EoEiPEqtr2yvKFtUQX+0vxrwpfMN1T7ZRKTLiww9DcGoVslbTG2Wo4In5dAbz3t8lnH
+ YszRqgbaIDvBI5stfu3scTwvslOlBSD4zLy5F/HHTMd1CsMf5/GIvKl
 X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
  pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
 X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
@@ -107,56 +105,136 @@ Reply-To: luob87709@gmail.com
 
 From: Bin Luo <luob87709@gmail.com>
 
-iio_device_unregister() disables buffers and clears indio_dev->info
-under info_exist_lock, but iio_buffer_flush_hwfifo() dereferences
-indio_dev->info->hwfifo_flush_to_buffer without holding that lock.
-A concurrent device removal during iio_buffer_read() can clear
-indio_dev->info right before that dereference and cause a NULL pointer
-dereference in iio_buffer_ready(), or invoke the flush callback while
-teardown is in progress.
+In tcmu_configure_device(), uio_register_device() exposes the UIO device
+before tcmu_send_dev_add_event() waits for userspace to handle
+TCMU_CMD_ADDED_DEVICE. Userspace can open and mmap the UIO device during
+this window, taking a reference on udev->kref via tcmu_vma_mapped().
 
-Take info_exist_lock in iio_buffer_flush_hwfifo() and check that
-indio_dev->info, hwfifo_flush_to_buffer, and iio_buffer_is_active()
-are still valid before calling the driver callback.
+If tcmu_send_dev_add_event() then fails, the err_netlink path unregisters
+the UIO device and immediately calls vfree(udev->mb_addr) even though an
+active VMA still holds udev->kref. Unregistering UIO does not revoke
+existing VMAs, so a subsequent page fault in tcmu_vma_fault() calls
+vmalloc_to_page() on the freed mb_addr, gets NULL, and crashes in
+get_page(NULL). Skipping tcmu_release() after UIO unregistration also
+leaves udev->inode stale and TCMU_DEV_BIT_OPEN set.
 
-Fixes: f4f4673b7535 ("iio: add support for hardware fifo")
-Fixes: c6f67a1f55a7 ("iio: allow userspace to flush the hwfifo with non-blocking reads")
+Unregister the UIO device before dropping the configure reference, clear
+udev->inode and TCMU_DEV_BIT_OPEN, and skip vfree(udev->mb_addr) when
+kref_read(&udev->kref) > 1 so active VMAs remain valid until unmapped
+(freed via tcmu_dev_kref_release() or on a subsequent configure). Keep
+freeing udev->data_bitmap (under udev->cmdr_lock) and info->name on
+err_netlink so configfs parameter updates continue to work once configure
+fails. Serialize tcmu_configure_device() with a TCMU_DEV_BIT_CONFIGURED
+flag to prevent concurrent enable writes from racing on udev->mb_addr
+cleanup or double-configuring the device, and return -EBUSY while an old
+VMA still holds a reference.
+
+Fixes: 7c9e7a6fe11c ("target: Add a user-passthrough backstore")
 Cc: stable@vger.kernel.org
 Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
 Changes in v2:
-- Rewrite the commit message to be shorter and clearer.
-- Summarize the prior mailing-list check below the cut line (Andy).
+- Only defer vfree(udev->mb_addr) when kref_read(&udev->kref) > 1; still
+  free udev->data_bitmap and info->name on err_netlink so configfs
+  parameter updates (max_data_area_mb, data_pages_per_blk,
+  cmd_ring_size_mb) remain allowed after a failed configure.
+- Serialize tcmu_configure_device() with TCMU_DEV_BIT_CONFIGURED
+  (test_and_set_bit_lock / clear_bit_unlock) so concurrent enable writes
+  cannot race on kref checks or vfree(udev->mb_addr).
+- Update Fixes tag to 7c9e7a6fe11c ("target: Add a user-passthrough backstore").
+- Fix Signed-off-by capitalization to Bin Luo.
 
-Prior list check: searched lore.kernel.org/linux-iio for info_exist_lock
-fixes; previous patches touched iio_disable_all_buffers() and inkern.c,
-and none touched iio_buffer_flush_hwfifo(). Verified the race is still
-present on iio/fixes-togreg and iio/testing.
+ drivers/target/target_core_user.c | 44 +++++++++++++++++++++++++++++--
+ 1 file changed, 42 insertions(+), 2 deletions(-)
 
- drivers/iio/industrialio-buffer.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/iio/industrialio-buffer.c b/drivers/iio/industrialio-buffer.c
-index 87a16d0..db7cf6a 100644
---- a/drivers/iio/industrialio-buffer.c
-+++ b/drivers/iio/industrialio-buffer.c
-@@ -82,9 +82,15 @@ static size_t iio_buffer_data_available(struct iio_buffer *buf)
- static int iio_buffer_flush_hwfifo(struct iio_dev *indio_dev,
- 				   struct iio_buffer *buf, size_t required)
- {
--	if (!indio_dev->info->hwfifo_flush_to_buffer)
-+	struct iio_dev_opaque *iio_dev_opaque = to_iio_dev_opaque(indio_dev);
-+
-+	guard(mutex)(&iio_dev_opaque->info_exist_lock);
-+	if (!indio_dev->info || !indio_dev->info->hwfifo_flush_to_buffer)
- 		return -ENODEV;
+diff --git a/drivers/target/target_core_user.c b/drivers/target/target_core_user.c
+index 481b16f..4c5af81 100644
+--- a/drivers/target/target_core_user.c
++++ b/drivers/target/target_core_user.c
+@@ -123,6 +123,7 @@ struct tcmu_dev {
+ #define TCMU_DEV_BIT_BLOCKED 2
+ #define TCMU_DEV_BIT_TMR_NOTIFY 3
+ #define TCMU_DEV_BIT_PLUGGED 4
++#define TCMU_DEV_BIT_CONFIGURED 5
+ 	unsigned long flags;
  
-+	if (!iio_buffer_is_active(buf))
-+		return 0;
+ 	struct uio_info uio_info;
+@@ -2214,9 +2215,30 @@ static int tcmu_configure_device(struct se_device *dev)
+ 	size_t data_size;
+ 	int ret = 0;
+ 
++	if (test_and_set_bit_lock(TCMU_DEV_BIT_CONFIGURED, &udev->flags))
++		return -EBUSY;
 +
- 	return indio_dev->info->hwfifo_flush_to_buffer(indio_dev, required);
++	/*
++	 * If a previous configure attempt failed while userspace still held a
++	 * mapping, defer re-enabling until all VMAs have been released.
++	 */
++	if (kref_read(&udev->kref) > 1) {
++		ret = -EBUSY;
++		goto err_configured;
++	}
++
++	/*
++	 * Pair with the release semantics of kref_put() in tcmu_vma_close()
++	 * before freeing the ring buffer kept alive from a prior failed
++	 * configure.
++	 */
++	smp_acquire__after_ctrl_dep();
++	vfree(udev->mb_addr);
++	udev->mb_addr = NULL;
++
+ 	ret = tcmu_update_uio_info(udev);
+ 	if (ret)
+-		return ret;
++		goto err_configured;
+ 
+ 	info = &udev->uio_info;
+ 
+@@ -2306,17 +2328,34 @@ static int tcmu_configure_device(struct se_device *dev)
+ 	return 0;
+ 
+ err_netlink:
+-	kref_put(&udev->kref, tcmu_dev_kref_release);
+ 	uio_unregister_device(&udev->uio_info);
++	mutex_lock(&udev->cmdr_lock);
++	udev->inode = NULL;
++	mutex_unlock(&udev->cmdr_lock);
++	clear_bit(TCMU_DEV_BIT_OPEN, &udev->flags);
++	kref_put(&udev->kref, tcmu_dev_kref_release);
++	/*
++	 * Userspace may still hold an mmap VMA referencing udev->mb_addr.
++	 * Keep the ring buffer alive until the last VMA closes (freed via
++	 * tcmu_dev_kref_release() or on a subsequent configure), while still
++	 * freeing data_bitmap and info->name so configfs updates keep working.
++	 */
++	if (kref_read(&udev->kref) > 1)
++		goto err_vzalloc;
++	smp_acquire__after_ctrl_dep();
+ err_register:
+ 	vfree(udev->mb_addr);
+ 	udev->mb_addr = NULL;
+ err_vzalloc:
++	mutex_lock(&udev->cmdr_lock);
+ 	bitmap_free(udev->data_bitmap);
+ 	udev->data_bitmap = NULL;
++	mutex_unlock(&udev->cmdr_lock);
+ err_bitmap_alloc:
+ 	kfree(info->name);
+ 	info->name = NULL;
++err_configured:
++	clear_bit_unlock(TCMU_DEV_BIT_CONFIGURED, &udev->flags);
+ 
+ 	return ret;
+ }
+@@ -2346,6 +2385,7 @@ static void tcmu_destroy_device(struct se_device *dev)
+ 
+ 	/* release ref from configure */
+ 	kref_put(&udev->kref, tcmu_dev_kref_release);
++	clear_bit_unlock(TCMU_DEV_BIT_CONFIGURED, &udev->flags);
  }
  
+ static void tcmu_unblock_dev(struct tcmu_dev *udev)
 -- 
 2.43.0
 
