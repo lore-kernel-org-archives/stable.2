@@ -1,59 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798070959;
-	b=QKNEAVFPhNTAwHREEHrnZnk8nRsefVosGAZqlM0H2TDDunzYKOPKRWiYsmgRWjkKN1mv
-	 6AxD4ZZ0s+5NPOST+g1z7w8F58yyUabwkyl3bWEa718bubbUb5YijdNUokURyBG+CyPAH
-	 dMe9e9KOAVF7O44uOtB4p65cnkh/kGSjEw99TUUUsVFqXMmXpxOetFMFdiOJNKtelcqIa
-	 Gitv4ZfSNkszjgapS6RfjezbkDwi7kZvhL7ZvWJeKG4TOeynDX24rnUw4042lpO8cQ5QZ
-	 yniNVNfwhHYjHLgY7i90Axy2AzYfBSyElcGtCOeesS0URiOkLRVW7rSnudZAypHKndw==
+	t=1798071564;
+	b=fVO1pwh3z1sdOcZxHxufPtiyN2CHsl5zqjvDiivgDPxzv9U+GPuMgO0Ef5QvwDJYTxtI
+	 6gZwNVU3CO4UkXZo+SGz2OwKEdiTnkslDuehzArHa3q9Ow4t+FPBuQaxJpvY4VRDl5vlh
+	 PvSuchJgiWbOrE7Dt9vTG1FRtESYctohwTtNlhif+DMIwur0iUi16mnsw+dFZBJwpawdN
+	 4S0smqOE5yvrgic3vr4pXIfY8gGIq43bnkpPcO4R3BCTL7EEwWQOdAwylKccyaoFwOlNH
+	 /l0pIQ+9GtWtIVQkTkF0VW5n2CsB1QW4WznU9VfoeibWHRU6fVdRiKvfTBY/orpmmhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798070959;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=PvHCG0LYd1+i9N1VzoCItGg+1BCUTgpKbG50i1qpmw4=;
-	b=1B8oYpR9gt6ipAYOHtjTzAKCn9sqQcXq+P2Cd8vHEueQXCRIjVPq78JGX8LHl4KgenM0
-	 op4HgVXPRIhltrjj0eaKcjhHlrcr6HLdbAAjFjU4LT/m+RuTBXcJsFxoMHBzwizS/Hg+I
-	 Jb7QtvcxwhQDrItJP1Oic/rLKZEl4JfR9/47SYtsVnECmIz97247EDBG7i5oxsB6VEy1r
-	 px7uKW/7qHFvpCibY3qicvm3PG8gZCtDZfreBauvhWp553dWocx04BEyU7B5iya2hPuWS
-	 zAHnQeCngvUwvjhZpawBp7oEo/b4fGMfXY5BX/WPKGRdAPbmflA4EazHmG1HF44Gzsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798071564;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=ztUXa/xibnD5Wf6SF8UFkWJ3GTaQBvnBg9LsvA3aw0o=;
+	b=3J8VUVBqbFA8wB/lS6W563AiFTH2GvGnejt+54jgIJq9XO/EOtN1IyDfiHE0S6I5Xg3H
+	 /QewxtiEwMEOs1UJVZaYdfRFBM0AuZ6PVtnUA/A68pXv0yt3EB9F0UYjZyAie0jJM7CjI
+	 n1aHOr81PcCytu2HKW1ePmqL0Dn0Ch5o0SeGjGis4alpFKK/AV0+ORm1mQ1l6thkT7mFx
+	 LBGqGAwquLxIoSd22ngEdcRziXRjzIvFp6rnxiggY9WiqQqDc9rg97cj6lcVIT1LD9gjp
+	 UtSt41npLSpvdq1/gOut6WvFRFWYlzDbjhmG/wd1Qzxow7ldm325o91Dh9v2Xp1cmGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHVtU0hD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--joshwash.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="fog+q2z/";
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE354606A31A;
-	Thu, 24 Dec 2026 00:09:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B3BC606A333
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 00:19:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B3BC606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--joshwash.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHVtU0hD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 431721F000D9;
-	Thu, 24 Dec 2026 00:09:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798070958;
-	bh=PvHCG0LYd1+i9N1VzoCItGg+1BCUTgpKbG50i1qpmw4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MHVtU0hDUp59X2JCSbD93V9tzGfr3Kj62jbNAJe48or+LXJRvS22Nx/+xsRqRtNJM
-	 qxVK4jctxXKgzje5vlAOKG7hl7XIAsWgcGP01eXHGOr50B11HJTpDiUGSMFQ/DEzzc
-	 hx4AQQGoSOmf9QPrpkNQf7EQi7KlrcvzyGl+t1fR/aSTSMu8Z+UoUOkX4ctBb13Wjq
-	 JDyGVvda3BGUEQe7x4FSnVtxAuY0jqrQfkjXCIMv0q4Rn8S6W4EcHeNW+Ij+aBgMl/
-	 I1t2hCC8ZeR3G/VFbmQbPQAe2GKxQKUmhoHdxcxZ69HnpdpVMJh77vKo6JmPnqcuZm
-	 yO8IR/EbLmaSg==
-Subject: Re: [PATCH net] net: typhoon: validate the receive descriptors before
- using them
-From: netdev-bot+sashiko@kernel.org
-To: liuc63@xiaopeng.com
-Cc: dave@thedillows.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, linqj@xiaopeng.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Thu, 24 Dec 2026 00:09:17 +0000
-Message-ID: <179807095784.179043.17624265179855758425@kernel.org>
-In-Reply-To: <20261220060905.1692872-1-liuc63@xiaopeng.com>
-References: <20261220060905.1692872-1-liuc63@xiaopeng.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fog+q2z/
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-58653e4fc00so1612114b6e.3
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 16:19:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798071563; x=1798676363; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ztUXa/xibnD5Wf6SF8UFkWJ3GTaQBvnBg9LsvA3aw0o=;
+        b=fog+q2z/XghF+Bx8T0MFuCCFp8qG+qvLHgcVg51pzPvqrAaWn1HayuafF45xyiaNG1
+         bbuRMx5XQSzIHAof5XyAEWK+9vkyBmsvKyWNwUB69YTUySaor5dz3sIaBbOGRqVkSGPV
+         vZjwHoYN72wGrqpaNFLwwXrOukvok+8Mx22hApJyYe701Asmo8CIpAGgWRs5hXMsCpn4
+         Et3t778dJvJrgeUGaHgT/Jkj0ID3JrzIf3a/wsFMkrNvkiAU+71zSNBA4A6IdNfvH6ii
+         4N5jR/qv500CmzFHJzkMuHxTV5nrLyAcUwW57uBgE3W9QIybnZ46UqYzLRFcfEGwB5B6
+         0hYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798071563; x=1798676363;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ztUXa/xibnD5Wf6SF8UFkWJ3GTaQBvnBg9LsvA3aw0o=;
+        b=N7yPiFMbKwaM3BZpb7oIKrIhX10QC+Bt5fGqwKV4BQzTo0PTXLYTFuaxP1cZKb91Aw
+         ew/HC03xk/fyV88iM1ZSftfog+bmNQd1xXy33+aV3HAMQ2TD5ceFIKEO7n9euitZp/ed
+         at+PXgS76oWK3tqvJZiN852qsxWQQFKJHT4Hu1Qj/NqmgMZxCqSOxqvQYby5qT/ZT9tI
+         cHz1PrQiWx+t3bLra4MAuC9itpmRfMkAeciV5HygoeLBxEB+4KhWwUXIysWLYTuYsgdB
+         wMX56f8aBauJZkusHlA7rZrrLX3uvQZbJbRjIvk8ZTZZU7Ve9SjHq87c39PVMKQiEtAk
+         5+8Q==
+X-Forwarded-Encrypted: i=1; AL+hErFq47d2Lhj9L4mWxMSRyCw2KxT9DI5LVPbUOwzycoxdo5tjJeGJ1/AKhUWwv47kW1QA+avmw2o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHOghI1qalqiPkyj9aqlFqQusvZLFMg/ogbE2X5ygo+NH/0qJrC
+	v857UFodwpfrtDWWh2x5yHow+LnR80HszsAGw71W8wy3Scu8Ti997iQbsAQxDmx+nfBKEM4A5ld
+	sRFB7eJNENqNHTQ==
+X-Received: from iobp14-n1.prod.google.com ([2002:a05:6602:868e:10b0:9eb:43b8:6dab])
+ (user=joshwash job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:318d:b0:571:7f0f:924f with SMTP id 5614622812f47-5899e7bd511mr6274461b6e.63.1798071562884;
+ Wed, 23 Dec 2026 16:19:22 -0800 (PST)
+Date: Wed, 23 Dec 2026 16:19:14 -0800
+In-Reply-To: <20261224001915.287248-1-joshwash@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,222 +78,151 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261224001915.287248-1-joshwash@google.com>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261224001915.287248-2-joshwash@google.com>
+Subject: [PATCH net v2 1/2] gve: Only assign IRQ affinity to online CPUs
+From: Joshua Washington <joshwash@google.com>
+To: netdev@vger.kernel.org
+Cc: Joshua Washington <joshwash@google.com>, Harshitha Ramamurthy <hramamurthy@google.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Jordan Rhee <jordanrhee@google.com>, Willem de Bruijn <willemb@google.com>, 
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Matt Olson <maolson@google.com>, 
+	Amaan Cheval <amaan.cheval@gmail.com>, Ankit Garg <nktgrg@google.com>, 
+	Simon Horman <horms@kernel.org>, Jeroen de Borst <jeroendb@google.com>, 
+	David Awogbemila <awogbemila@google.com>, Catherine Sullivan <csully@google.com>, 
+	Eugene Lee <eugenehlee@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+From: Eugene Lee <eugenehlee@google.com>
 
-Critical: 0 · High: 1 (2) · Medium: 1 · Low: 1
+gve_get_node_mask() returns cpu_all_mask when priv->numa_node is
+NUMA_NO_NODE, and gve_setup_notify_blocks() iterates node_mask without
+filtering against cpu_online_mask or holding cpus_read_lock(). As a
+result, IRQ affinities can be assigned to offline CPUs or walk past
+nr_cpu_ids if the device's NUMA node has no online CPUs.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Replace gve_get_node_mask() with gve_get_numa_cpu() to select online
+CPUs on the device's NUMA node first (wrapping within the node, and
+falling back to cpu_online_mask when NUMA_NO_NODE or the node has no
+online CPUs). Hold cpus_read_lock() while setting IRQ affinities in
+gve_setup_notify_blocks(), and split TX/RX block indices on
+priv->num_ntfy_blks / 2 to match gve_rx_idx_to_ntfy().
 
-- [High] The fix only checks the range of the device-written index.
-- [Medium] The new `idx >= RXENT_ENTRIES` branch in typhoon_rx() skips
-  the descriptor without returning any buffer to the rxBuff free ring.
-- [Low] The commit message says more than the code does and leaves out
-  context stable needs.
+This issue was found by Sashiko during review of a related XPS change
+and confirmed by code inspection but not triggered directly. The fix was
+tested on single-NUMA and multi-NUMA GCE gVNIC VMs using both GQI and
+DQO queue formats.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch
-  makes it worse.
-- [High] This problem wasn't introduced by this patch, but typhoon_rx()
-  has no read barrier between reading the device-written ready index and…
+Fixes: d991666b7b69 ("gve: make IRQ handlers and page allocation NUMA aware")
+Cc: stable@vger.kernel.org
+Reviewed-by: Jordan Rhee <jordanrhee@google.com>
+Signed-off-by: Eugene Lee <eugenehlee@google.com>
+Signed-off-by: Joshua Washington <joshwash@google.com>
+---
+Changes in v2:
+- New patch split out from v1 to assign IRQ affinities only to online
+  CPUs under cpus_read_lock(), avoiding offline CPUs and stale cached
+  masks across CPU hotplug (Sashiko).
 
---
+ drivers/net/ethernet/google/gve/gve_main.c | 49 ++++++++++++++--------
+ 1 file changed, 31 insertions(+), 18 deletions(-)
 
-net: typhoon: validate the receive descriptors before using them
-
-This commit adds two checks to typhoon_rx(). Descriptors whose buffer
-index is RXENT_ENTRIES or more are dropped. Descriptors whose frame length
-is larger than PKT_BUF_SZ are dropped too. The goal is to stop a
-misbehaving device from making the driver index past tp->rxbuffers[] or
-call skb_put() past the end of the receive buffer.
-
-> Drop descriptors that do not describe a ring entry or a buffer, in the
-> same way as the error descriptors handled above them.
-
-[Severity: Low]
-Is this accurate for the idx check? The new pkt_len > PKT_BUF_SZ branch
-calls typhoon_recycle_rx_skb(), like the TYPHOON_RX_ERROR path does. The
-new idx >= RXENT_ENTRIES branch only advances rxaddr and continues. It
-does not recycle a buffer, and nothing is logged or counted.
-
-This patch carries Fixes: and Cc: stable. Could the message also say that
-a working device can't hit either condition? The driver only ever posts
-r->virtAddr = idx with idx < RXENT_ENTRIES. typhoon_start_runtime() also
-caps the firmware frame size:
-
-typhoon_start_runtime() {
-    ...
-	INIT_COMMAND_NO_RESPONSE(&xp_cmd, TYPHOON_CMD_SET_MAX_PKT_SIZE);
-	xp_cmd.parm1 = cpu_to_le16(PKT_BUF_SZ);
-    ...
-}
-
-So the change looks like hardening against a broken or malicious device.
-
-> diff --git a/drivers/net/ethernet/3com/typhoon.c b/drivers/net/ethernet/3com/typhoon.c
-> index fadc86907ec2c..4cbedf86f9136 100644
-> --- a/drivers/net/ethernet/3com/typhoon.c
-> +++ b/drivers/net/ethernet/3com/typhoon.c
-> @@ -1666,6 +1666,10 @@ typhoon_rx(struct typhoon *tp, struct basic_ring *rxRing, volatile __le32 * read
->  	while (rxaddr != local_ready && budget > 0) {
->  		rx = (struct rx_desc *) (rxRing->ringBase + rxaddr);
->  		idx = rx->addr;
-
-[Severity: High]
-This isn't a bug introduced by this patch, but is a read barrier missing
-between the read of the ready index and the reads of the descriptor?
-
-The only barrier on this path is the rmb() at the top of typhoon_poll(),
-and it runs before the index is read. typhoon_rx() then does:
-
-	local_ready = le32_to_cpu(*ready);
-	rxaddr = le32_to_cpu(*cleared);
-	while (rxaddr != local_ready && budget > 0) {
-		rx = (struct rx_desc *) (rxRing->ringBase + rxaddr);
-		idx = rx->addr;
-
-There is no dma_rmb() between the *ready load and the loads of rx->addr,
-rx->flags, rx->frameLen, rx->rxStatus and rx->vlanTag.
-
-On weakly ordered CPUs such as arm64 or powerpc, can the descriptor loads
-complete before the index load? The driver would then see the new ready
-index together with the descriptor left from the previous pass around the
-ring.
-
-A stale descriptor like that has rx->addr < RXENT_ENTRIES and frameLen <=
-PKT_BUF_SZ, so it passes both new checks. Slot k may already have been
-posted again and still belong to the card. The driver would then unmap
-tp->rxbuffers[k] and pass it up the stack, or recycle it again. If the
-earlier refill failed, it would dereference a NULL skb instead. Either
-way, the real completion at that ring position is lost.
-
-> +		if (idx >= RXENT_ENTRIES) {
-> +			typhoon_inc_rx_index(&rxaddr, 1);
-> +			continue;
-> +		}
-
-[Severity: Medium]
-Can this skip path leak receive buffers? It returns nothing to the rxBuff
-free ring. Suppose the card used up a posted buffer and then reported it
-with a garbage rx->addr. The driver can't tell which tp->rxbuffers[k] that
-was.
-
-That slot keeps skb != NULL and its DMA mapping stays live.
-typhoon_fill_free_ring() then skips it:
-
-typhoon_fill_free_ring() {
-    ...
-		if (rxb->skb)
-			continue;
-		if (typhoon_alloc_rx_skb(tp, i) < 0)
-			break;
-    ...
-}
-
-So slot k is never posted again. Whether every bad descriptor matches a
-used-up buffer depends on the firmware. If it does, the card runs out of
-rx buffers after at most RXENT_ENTRIES such descriptors. Receive then
-stalls until the interface is brought down and up. Nothing is logged or
-counted on this path, so the stall would be hard to diagnose.
-
->  		rxb = &tp->rxbuffers[idx];
->  		skb = rxb->skb;
->  		dma_addr = rxb->dma_addr;
-
-[Severity: High]
-Can a descriptor still use a slot that holds no buffer? The new check only
-bounds idx. Any index below RXENT_ENTRIES passes, but rxb->skb can
-legitimately be NULL for an in-range slot.
-
-typhoon_alloc_rx_skb() clears the slot before it can fail:
-
-typhoon_alloc_rx_skb() {
-    ...
-	rxb->skb = NULL;
-
-	if ((ring->lastWrite + sizeof(*r)) % (RXFREE_ENTRIES * sizeof(*r)) ==
-				le32_to_cpu(indexes->rxBuffCleared))
-		return -ENOMEM;
-
-	skb = netdev_alloc_skb(tp->dev, PKT_BUF_SZ);
-	if (!skb)
-		return -ENOMEM;
-    ...
-}
-
-typhoon_recycle_rx_skb() also clears the slot when there is no room in the
-ring. If the refill in typhoon_rx() fails, rxb->dma_addr still holds the
-address that was just unmapped. Empty slots are refilled only when
-typhoon_poll() finds the free ring completely empty.
-
-Suppose the device then completes a descriptor whose rx->addr names one of
-these slots. The copybreak path does:
-
-	skb_copy_to_linear_data(new_skb, skb->data, pkt_len);
-
-and the normal path does:
-
-	new_skb = skb;
-	skb_put(new_skb, pkt_len);
-
-Both dereference a NULL skb in NAPI context.
-
-The descriptor may instead have TYPHOON_RX_ERROR set, or go through the
-new pkt_len > PKT_BUF_SZ branch. In that case typhoon_recycle_rx_skb()
-posts the stale address back to the card:
-
-	r->virtAddr = idx;
-	r->physAddr = cpu_to_le32(rxb->dma_addr);
-
-Does that give the device a DMA address that is already unmapped? That
-memory may now belong to an skb in the stack.
-
-The commit message says the patch drops descriptors that "do not describe
-a ring entry or a buffer". Should it also drop descriptors whose
-rxb->skb is NULL, like the rxb->skb check in typhoon_free_rx_rings()?
-Should rxb->dma_addr also be cleared or invalidated once the buffer is
-unmapped?
-
-> @@ -1678,6 +1682,10 @@ typhoon_rx(struct typhoon *tp, struct basic_ring *rxRing, volatile __le32 * read
->  		}
->  
->  		pkt_len = le16_to_cpu(rx->frameLen);
-> +		if (pkt_len > PKT_BUF_SZ) {
-> +			typhoon_recycle_rx_skb(tp, idx);
-> +			continue;
-> +		}
-
-[Severity: High]
-This is a pre-existing issue, but this patch adds two more paths that hit
-it. Can typhoon_rx() loop forever in NAPI softirq?
-
-The loop ends only when rxaddr == local_ready or when budget reaches 0.
-local_ready comes from *ready, which is indexes->rxHiReady or
-indexes->rxLoReady. Both live in coherent memory that the device writes,
-and neither is validated.
-
-typhoon_inc_rx_index() keeps rxaddr a multiple of sizeof(struct rx_desc),
-modulo RX_ENTRIES * sizeof(struct rx_desc). If local_ready is misaligned
-or outside that range, rxaddr never matches it. The loop then ends only
-through budget--, which runs only after netif_receive_skb().
-
-Three paths continue without using any budget: the existing
-TYPHOON_RX_ERROR path, the new idx >= RXENT_ENTRIES path, and this new
-pkt_len > PKT_BUF_SZ path. Before this patch, out-of-range idx and
-oversize descriptors went on to use budget, or crashed. Now a device that
-writes a bad ready index and fills the ring with such descriptors can keep
-the CPU looping with BH disabled.
-
-rxaddr is also seeded unchecked from *cleared and used directly as an
-offset into rxRing->ringBase.
-
-[ ... ]
-
+diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
+index 5156259232b2..2902988fd270 100644
+--- a/drivers/net/ethernet/google/gve/gve_main.c
++++ b/drivers/net/ethernet/google/gve/gve_main.c
+@@ -6,6 +6,7 @@
+ 
+ #include <linux/bitmap.h>
+ #include <linux/bpf.h>
++#include <linux/cpu.h>
+ #include <linux/cpumask.h>
+ #include <linux/etherdevice.h>
+ #include <linux/filter.h>
+@@ -502,12 +503,25 @@ static void gve_free_notify_blocks(struct gve_priv *priv)
+ 	priv->msix_vectors = NULL;
+ }
+ 
+-static const struct cpumask *gve_get_node_mask(struct gve_priv *priv)
++/* Caller must hold cpus_read_lock(). */
++static unsigned int gve_get_numa_cpu(struct gve_priv *priv, unsigned int idx)
+ {
+-	if (priv->numa_node == NUMA_NO_NODE)
+-		return cpu_all_mask;
++	const struct cpumask *node_mask;
++	unsigned int num_node_cpus = 0;
++	unsigned int cpu;
++
++	if (priv->numa_node != NUMA_NO_NODE) {
++		node_mask = cpumask_of_node(priv->numa_node);
++		num_node_cpus = cpumask_weight_and(node_mask, cpu_online_mask);
++	}
++
++	if (num_node_cpus)
++		cpu = cpumask_nth_and(idx % num_node_cpus, node_mask,
++				      cpu_online_mask);
+ 	else
+-		return cpumask_of_node(priv->numa_node);
++		cpu = cpumask_nth(idx % num_online_cpus(), cpu_online_mask);
++
++	return cpu;
+ }
+ 
+ static int gve_alloc_notify_blocks(struct gve_priv *priv)
+@@ -592,10 +606,8 @@ static void gve_teardown_notify_blocks(struct gve_priv *priv)
+ static int gve_setup_notify_blocks(struct gve_priv *priv)
+ {
+ 	const struct gve_ctrl_ops *ops = priv->ctrl_ops;
+-	const struct cpumask *node_mask;
+-	unsigned int cur_cpu;
+-	int i;
+ 	int err;
++	int i;
+ 
+ 	/* Setup Management Vector */
+ 	err = ops->setup_mgmt_irq(priv);
+@@ -605,8 +617,6 @@ static int gve_setup_notify_blocks(struct gve_priv *priv)
+ 		return err;
+ 	}
+ 
+-	node_mask = gve_get_node_mask(priv);
+-	cur_cpu = cpumask_first(node_mask);
+ 	for (i = 0; i < priv->num_ntfy_blks; i++) {
+ 		struct gve_notify_block *block = &priv->ntfy_blocks[i];
+ 		int msix_idx = gve_ntfy_to_msix_idx(priv, i);
+@@ -624,17 +634,20 @@ static int gve_setup_notify_blocks(struct gve_priv *priv)
+ 		}
+ 		block->irq = priv->msix_vectors[msix_idx].vector;
+ 		block->irq_requested = true;
+-		irq_set_affinity_and_hint(block->irq,
+-					  cpumask_of(cur_cpu));
++	}
+ 
+-		cur_cpu = cpumask_next(cur_cpu, node_mask);
+-		/* Wrap once CPUs in the node have been exhausted, or when
+-		 * starting RX queue affinities. TX and RX queues of the same
+-		 * index share affinity.
+-		 */
+-		if (cur_cpu >= nr_cpu_ids || (i + 1) == priv->tx_cfg.max_queues)
+-			cur_cpu = cpumask_first(node_mask);
++	cpus_read_lock();
++	for (i = 0; i < priv->num_ntfy_blks; i++) {
++		unsigned int idx;
++		unsigned int cpu;
++
++		/* TX and RX queues of the same index share affinity. */
++		idx = i % (priv->num_ntfy_blks / 2);
++		cpu = gve_get_numa_cpu(priv, idx);
++		irq_set_affinity_and_hint(priv->ntfy_blocks[i].irq,
++					  cpumask_of(cpu));
+ 	}
++	cpus_read_unlock();
+ 	return 0;
+ 
+ abort:
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220060905.1692872-1-liuc63%40xiaopeng.com
+2.98.0.rc2.307.g244b56dba8-goog
+
