@@ -1,53 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798075106;
-	b=DHr0bpzhlEuBKipfwxnokl76AYmD4NO7++V56JCUCRZmj2F+BH2f1+SFNheys4/7TY1r
-	 Ifn4mTwgAtJBCW4xBQP5EjUQsDFa7gQ4V72nDpVFeHQXBgFkztfMhoVgKgQ7d+d6xo+Qb
-	 dMLn+Fk7nZwVdStotD8sMo9H8r3SYBRwLhrgxzUE069PWyr3+OuvY7UVMNfzQFbubT7QW
-	 ruHImoOgYMCbHUIjl7xvqbQU124DUfs9pC7QGJhmxSkdPDk2rRZBIBWqvUhxwpNfxxXtp
-	 SYwnxlsM2rTBA2SkWc4a6L7RECnXHxhCUAuWKEMqLSbOaVYaVo0tCTqPhLXpSztc/ww==
+	t=1798075140;
+	b=eDIizotYS3ZRD0g0hKJDERg6aa27+Z64x/ezyS1p4JXQP2wRdFxQk/EkFxp/eoR656yy
+	 y6xf96Oz4qS7OGu6Su2fbgSA3yPfXDBqhGzOKQzV2V8GOTeDajpmUeW8HS4daFmbnfnfU
+	 bRsAhKlmxYIN22J78kMrPi8TnaXWZNJNZPTUlebbsbRQo1oLOl8P8pWq4gqKLsTj1fmL0
+	 HVzasgtHVFBA88/fHQkJQU2BnXzFSXUeRL8lcMC4u9iowOsK7vDXgHNB0q78FjEMusRnL
+	 HnsQ48NUgV8gxju7cE0OPfkGWdF8m6sSBfSSFesB0c5HVONlUElhgvxNIw8GyW+zdDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798075106;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=P9g+cFoMF2jZPC8U1Q1N0ElOEe3442et508VRF+zWkI=;
-	b=wdWFtUBLnjagcpNV5CZl+Ho0cUf/K2yC+bB80Ra93dZ2SMM25xGkn3NfLloVNp7lXReX
-	 lYHTC+83v99XN7GgGn4HLiwCB0BVDomhz4KODr2U40a0n7lbfFnGnriFb7cimgDDhbJtl
-	 8/mZZ9snw+kMcT7iVCrIC6oV8W98ndNDE3JnJZcsxB+Ls3KmnynuBQn1Eg6LudSA3OrXT
-	 AiRSXO05yzb6TsRJEgEk9oKwIweBjTXDWrQFohVu2ztcrtIzayzI98urbt49W1YxUZfxu
-	 XBTfa1vcWq8K2qfka0UFosY0vLx3OAPtso4wUzTE9jdmPf4CwCQgFATXJYQ/PCRe33g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798075140;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=O7DcrPAeLczSLuADViPvnJosu5a4V16k/lPFCq1N2Jg=;
+	b=UqxzOhLX3nxq1OHyWf7mC4YQM3/wjwrmEfJ+UPKAZ+vM1+uEB01K8CkXRmbFpCsJFluY
+	 p5S6UGIR5/WPk/IRSXDs4PzpfEghXGx0d2O85t19+3sUYkeVYd5l9tRSEVImru/sTS0du
+	 3LlkqlcrHXGIOc17dfh0NVTBDpW7bcb0ERCKDXHkzqc10FXyATx0YckiZZHIafbnK/zIG
+	 iyXSxXZ9INd6zHl0a7E0zI5AX0tq2nDDcRN75Fh9aQNiYa2DzDOuo+k+Mq4DjmxFH4nmj
+	 Sytbqu6627F3iGVTgDG+ZldjGakMtF1qzQ2ANrz00ns8m5IVazEo4G6uKxIqySQ3C6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB0E9606A689;
-	Thu, 24 Dec 2026 01:18:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB0E9606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.2.5.213])
-	by gateway (Coremail) with SMTP id _____8AxHNLbcixry7YrAA--.13303S3;
-	Thu, 24 Dec 2026 09:18:19 +0800 (CST)
-Received: from localhost.localdomain (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJCxOs7TcixrF_NAAA--.60009S3;
-	Thu, 24 Dec 2026 09:18:18 +0800 (CST)
-From: Bibo Mao <maobibo@loongson.cn>
-To: Huacai Chen <chenhuacai@kernel.org>
-Cc: WANG Xuerui <kernel@xen0n.name>,
-	kvm@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	cui.tao@linux.dev,
+	dmarc=fail header.from=78researchlab.com;
+	spf=none smtp.mailfrom=78researchlab.com;
+	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FkIRv05C;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C06DE606A31F
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 01:18:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C06DE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=78researchlab.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=78researchlab.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FkIRv05C
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1a2761c69fbso4272924c88.0
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 17:18:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1798075138; x=1798679938; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=O7DcrPAeLczSLuADViPvnJosu5a4V16k/lPFCq1N2Jg=;
+        b=FkIRv05CB9VlidkBPhHPljlPFHguytqXm9uqxQi7A83YJp2He/7+WXsVptdMRxukfj
+         UB668X1J5lZ0Njzctcv62R+p9Fbb7siJDiGRxOC0sjos0A1tlKF9kL9fZsIrVkZqFVcC
+         wo/IMKAih1eQ4FxgIF1bL2YZJR4rlLuFXsaE6eVTodsNeJJ5LrYknhT4qdMK9vmersVO
+         nz83Z9pL5/aYrVoJrIMhnnJRvNYMMsxZLIReUBUsj3AEpveBpvHfsv7iqi+aj2Zi2xo9
+         J7xtWDlplozThAptJXZsKKJa4TwBX5JFWai3vrRi2aWd4PNSo6phF7UVZrizCQcmnBEt
+         AnOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798075138; x=1798679938;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=O7DcrPAeLczSLuADViPvnJosu5a4V16k/lPFCq1N2Jg=;
+        b=ZzNcCJMEh9hRt+6b2wTRgPkroEyMiurpLDMiRXeUlt/DIvd5GPzmrzJopeRNEIjPlw
+         AuLPCHDDkZRFofuFnHFHiIbXzyJqQAw7Et33uAZxTB6erX1JJsI97n70VpNuBGPIe6ve
+         p8qgGGqbZIdIA7hPWw628JCbcjMZ+JbFDLdai/nlPbzI1sWbi2tCTjkTn/XYpyegqk7H
+         4l48HUoLmHYsT2wVhLNBZwcAvPY78F+FmL1Enc1pTL91gAPAaJfw06oEwqBTysWL+aDr
+         ZFjmM3c2WohGespbFj2XIZGZ3bmWx3jpQkJ5jyKieMN3fCUC8vao3BIKQyVunNIToNPE
+         PfhA==
+X-Forwarded-Encrypted: i=1; AL+hErGTXrNxluczwNzlOz/a1PWlB6s7ZNKFRZAccPkdtD4w+5gHC7gbWUR6fboVLRLCm5fpflJb3Xg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG88mL5Nk+rZN7uUx8GTCA1d4g9U2D4Xz8qNiCSPimqxs3hDmoP
+	5t/y4Tjp2adxarMdbIXTM2hQtC2qIqIN/aHyLkEyKz7kEtjENHW2awmP/RV0WwI0+jU=
+X-Gm-Gg: AZFdTZeAS6zhloInTQ8fyNJFJASnVcQocm29T1cHhZD5rfRHysXLTOOsQPW7sBa48di
+	7hg+hM0mfrDFK9X8cKaV/a8S4TZVjndLTBTOj2DNt+6enbDbqfhJTU1prBi+5PTigT9eTHnAyUU
+	eGJPR4oAPQzju+Kz8FXtptqfUmtYR8GJ4DT2juff7r37ctqwMct/iCgXSFixyqC/+t56v2q7zG7
+	dqUvt6H6aNIGe1QbnNHQShr7acVd82smGIMbWltINQ6s08NdLcN1IAzf885E2ZwfVb3CHz0bR/b
+	6HCkmgF4U5EHx+2CoecbhgyWZBVur95FvOYoxwrg89vjE96VN+YqNOglqbSOywm/HvWf0DBcp5N
+	T8fZTMcVi/rx3n8ytXgqUMBUtQOVWQHZpIOOBcmwFWYtR6pmo6e9eQBxk0+NqLyHfIW/3SMtyuJ
+	fKOrnZjdQWexBUJUEhmf2vCCkO8wkQ4hkH32P96Uvdtu3NTo1MnjBa4cwj+nIl7mhOP1hsKVISl
+	dUPWLEufMwFUdZKjCYcZSDaIrEV6ljkgySIdQYJIsNc42U3etnMS9TSPFKE6Uwz3EJ7B2V8zKFN
+	imO3PrdI0+jyZnDcFt8YymVhqW9H+Z0ZEI66SpwTJfyF2J594BzoCJfndAcBBZtedwmXaF4s3dt
+	/rC7muD1b018vZobGwQGuEw==
+X-Received: by 2002:a05:701a:69a1:10b0:1c4:a5a9:e3c4 with SMTP id a92af1059eb24-1c9b669b77fmr6513870c88.11.1798075138416;
+        Wed, 23 Dec 2026 17:18:58 -0800 (PST)
+Received: from Dellsktop.tail980dc7.ts.net (mail.purplehound.io. [59.15.227.117])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm47198514c88.0.2026.12.23.17.18.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 17:18:58 -0800 (PST)
+From: Yonghun Shin <choam2426@78researchlab.com>
+To: Dairui Zhang <zhangdairui@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	Steve French <smfrench@gmail.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Sung Byeongchan <tjdqudcks0424@naver.com>,
+	linux-cifs@vger.kernel.org,
+	Yonghun Shin <choam2426@78researchlab.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/4] LoongArch: KVM: Add lock protection with kvm_arch_flush_shadow_all()
-Date: Thu, 24 Dec 2026 09:17:58 +0800
-Message-Id: <20261224011801.2691478-2-maobibo@loongson.cn>
-X-Mailer: git-send-email 2.39.3
-In-Reply-To: <20261224011801.2691478-1-maobibo@loongson.cn>
-References: <20261224011801.2691478-1-maobibo@loongson.cn>
+Subject: [PATCH v2] ksmbd: reject durable handle reconnects through another share
+Date: Thu, 24 Dec 2026 10:18:47 +0900
+Message-ID: <20261224011847.694-1-choam2426@78researchlab.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,80 +104,184 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJCxOs7TcixrF_NAAA--.60009S3
-X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7
-	ZEXasCq-sGcSsGvfJ3UbIjqfuFe4nvWSU5nxnvy29KBjDU0xBIdaVrnUUvcSsGvfC2Kfnx
-	nUUI43ZEXa7xR_UUUUUUUUU==
 
-There is a race condition between mmu_notifier_unregister() and
-__mmu_notifier_release(). Assume two tasks, task A calling
-mmu_notifier_unregister() as a result of a filp_close() ->flush() callout,
-and the other task B calling mmu_notifier_release() from an mmput().
+A durable open that was preserved after a disconnect can be reclaimed
+through a tree connect to any share that the same user can access.
+smb2_check_durable_oplock() compares the reconnect name with the open
+only for lease-backed handles. Batch oplock handles skip that check, as
+MS-SMB2 3.3.5.9.7 specifies. ksmbd_reopen_durable_fd() then binds the
+open to the new tree connect and its share.
 
-Here add lock protection with function kvm_arch_flush_shadow_all().
+Share policy such as "read only" is checked against the tree connect of
+each request, but the access of the open was granted on the original
+share. ksmbd grants an open with write access on a read-only share and
+refuses the writes later. If that open is reconnected through a
+writable share of the same user, writes to the file on the read-only
+share succeed.
 
-Fixes: 752e2cd7b4fb ("LoongArch: KVM: Implement kvm mmu operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bibo Mao <maobibo@loongson.cn>
+Dairui Zhang reported that a durable open is not bound to its original
+share and suggested binding it; commit 783a7fc45499 ("ksmbd: fix OOB
+read and cross-share confusion in ksmbd_validate_name_reconnect()")
+checks the share path in the name validation, which only lease
+reconnects go through. Sung Byeongchan reported that batch oplock
+reconnects can rebind the open to another tree and proposed sending
+them through that validation. That was turned down, because MS-SMB2
+3.3.5.9.7 does not validate the name for them.
+
+Reject a reconnect, before the oplock and lease checks, unless the tree
+connect is to a share with the same name and the same path as the
+share of the open. The path matters after a configuration reload that
+points the share name at another directory: a batch oplock handle
+opened under the old path could otherwise be reconnected through the
+new share and written to, although the file is no longer inside that
+share. The file name is still not checked, so batch oplock reconnects
+keep the MS-SMB2 behaviour. MS-SMB2 3.3.5.9.7 does not compare the
+share of the tree connect with that of the open, for lease or batch
+oplock handles. A client reconnects through the share on which it
+opened the file (MS-SMB2 3.2.4.4), so this only refuses reconnects
+that a conforming client does not send. Samba also fails a durable
+reconnect whose share path does not match.
+
+Tested with "durable handles = yes", a read-only and a writable share,
+and a raw SMB 3.0.2 client. Cross-share DHnC and DH2C reconnects now
+fail with STATUS_OBJECT_NAME_NOT_FOUND and the file is unchanged. So
+do reconnects after a reload that points the read-only share at
+another directory and makes it writable, and the file in the old
+directory is unchanged. Same-share reconnects, and writes after a
+reconnect on the writable share, still work, also after a reload that
+changes nothing, after ksmbd.adduser and after a restart of
+ksmbd.mountd.
+
+The issue was found and this patch was written with help from an AI
+assistant.
+
+Reported-by: Dairui Zhang <zhangdairui@gmail.com>
+Link: https://lore.kernel.org/linux-cifs/20260926081335.1671600-1-zhangdairui@gmail.com/
+Reported-by: Sung Byeongchan <tjdqudcks0424@naver.com>
+Link: https://lore.kernel.org/linux-cifs/20261007074444.84875-1-tjdqudcks0424@naver.com/
+Fixes: c8efcc786146 ("ksmbd: add support for durable handles v1/v2")
+Cc: stable@vger.kernel.org # 7.3+
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Yonghun Shin <choam2426@78researchlab.com>
 ---
- arch/loongarch/kvm/mmu.c | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+Changes in v2, after Sashiko's review of v1:
+https://lore.kernel.org/linux-cifs/sashiko-outbox-285254@kernel.org/
 
-diff --git a/arch/loongarch/kvm/mmu.c b/arch/loongarch/kvm/mmu.c
-index 67e2d108800a..459a1267034c 100644
---- a/arch/loongarch/kvm/mmu.c
-+++ b/arch/loongarch/kvm/mmu.c
-@@ -285,11 +285,10 @@ static int kvm_ptw_top(kvm_pte_t *dir, phys_addr_t addr, phys_addr_t end, kvm_pt
-  * @kvm:	KVM pointer.
-  * @start_gfn:	Guest frame number of first page in GPA range to flush.
-  * @end_gfn:	Guest frame number of last page in GPA range to flush.
-- * @lock:	Whether to hold mmu_lock or not
-  *
-  * Flushes a range of GPA mappings from the GPA page tables.
-  */
--static void kvm_flush_range(struct kvm *kvm, gfn_t start_gfn, gfn_t end_gfn, int lock)
-+static void kvm_flush_range(struct kvm *kvm, gfn_t start_gfn, gfn_t end_gfn)
+- Also require the share path to match, so that a reconnect is refused
+  when a configuration reload has pointed the share name at another
+  directory. With v1, a batch oplock handle opened under the old path
+  was reconnected through the new share, and its WRITE changed the
+  file in the old directory.
+- Comparing the share config pointers, as the review suggested, would
+  break normal reconnects: ksmbd.mountd marks every share for update
+  on each reload, including ksmbd.control --reload and ksmbd.adduser,
+  so the share config object is replaced even when the share did not
+  change. With ksmbd-tools 3.5.3 and a pointer comparison, every
+  reconnect failed after a reload that changed nothing and after
+  ksmbd.adduser changed the password of another user.
+- A reload that makes a read-only share writable is not refused: a new
+  open of the same file can then write it as well.
+- v1 was sent as a reply in the bug report thread; this is a new
+  thread.
+
+v1: https://lore.kernel.org/linux-cifs/20261223015716.18278-2-choam2426@78researchlab.com/
+
+Tests: QEMU with KASAN, ksmbd-tools 3.5.3, "durable handles = yes"
+and "smb2 leases = yes", a raw SMB 3.0.2 client on the host. Each
+case with DHnC (batch oplock), DH2C (batch oplock) and DH2C (lease),
+3 runs each, on mainline 204d9a62039b alone, with v1, with v1 changed
+to compare the pointers, and with this patch. The handle is opened on
+the read-only share (made writable first for the case that makes it
+read only).
+
+- reconnect through the writable share: refused with v1, the pointer
+  comparison and this patch; alone, the batch oplock reconnects wrote
+  the read-only file
+- reconnect through the same share with no reload, after a reload
+  that changes nothing, after ksmbd.adduser and after a restart of
+  ksmbd.mountd: reconnected (WRITE refused on the read-only share),
+  except that the pointer comparison refused the reconnect after the
+  reload and after ksmbd.adduser
+- read only changed to writable and reloaded: reconnected and written
+  except with the pointer comparison; a new open wrote the file too
+- writable changed to read only and reloaded: reconnected and WRITE
+  refused, except with the pointer comparison (refused)
+- path changed to another directory, made writable and reloaded:
+  alone and with v1, the batch oplock reconnects wrote the file in
+  the old directory and the lease reconnect failed with
+  STATUS_INVALID_PARAMETER; refused with this patch and the pointer
+  comparison
+- with this patch, a symlinked parent or a bind mount in the share
+  path: same results; repointing the symlink acted as a path change
+- cifs mounts of both shares in the guest: fine on all of them
+
+No KASAN report or warning.
+
+A lease-backed reconnect through another share was already refused by
+the name check with STATUS_INVALID_PARAMETER; it now fails earlier
+with STATUS_OBJECT_NAME_NOT_FOUND. The same holds for a lease-backed
+reconnect after the share path changed.
+
+The patch is against ksmbd-for-next (14be9d75aaad) and applies as is
+to mainline 204d9a62039b, where the tests above were run. On
+ksmbd-for-next with the patch, the same cases (except the symlink and
+bind mount variants) gave the same results.
+
+7.3.y has fp->share_conf (the backport of e0386cd6498b) and the share
+vfs_path; the patch applies to 7.3.10 with an offset. There it refused
+the same reconnects as on mainline. On 7.3.10, some same-share
+reconnects that should succeed also failed with
+STATUS_OBJECT_NAME_NOT_FOUND, with and without the patch. I ran the
+sequence twice on each kernel, and the two runs failed at nearly the
+same points (27 of 120 reconnects without the patch, 15 of 108 with
+it). In a third run without the patch, with ksmbd debug messages on,
+20 of 60 failed, partly at other points, each with "Failed to get
+durable handle state" (ksmbd_lookup_durable_fd() returned no handle);
+I have not looked further. Mainline and ksmbd-for-next showed no such
+failures.
+
+Kernels without fp->share_conf cannot take this as is: a disconnected
+fp has no tcon there, so a backport would first have to record the
+share of the open in the fp.
+
+ fs/smb/server/oplock.c | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/fs/smb/server/oplock.c b/fs/smb/server/oplock.c
+index d66baf0a8..b6816e3f3 100644
+--- a/fs/smb/server/oplock.c
++++ b/fs/smb/server/oplock.c
+@@ -2755,9 +2755,27 @@ int smb2_check_durable_oplock(struct ksmbd_conn *conn,
+ 			      struct ksmbd_user *user,
+ 			      char *name)
  {
- 	int ret;
- 	kvm_ptw_ctx ctx;
-@@ -300,16 +299,14 @@ static void kvm_flush_range(struct kvm *kvm, gfn_t start_gfn, gfn_t end_gfn, int
- 	kvm_ptw_prepare(kvm, &ctx);
- 	INIT_LIST_HEAD(&ctx.list);
+-	struct oplock_info *opinfo = opinfo_get(fp);
++	struct oplock_info *opinfo;
++	bool same_share;
+ 	int ret = 0;
  
--	if (lock)
--		spin_lock(&kvm->mmu_lock);
-+	spin_lock(&kvm->mmu_lock);
- 	ret = kvm_ptw_top(kvm->arch.pgd, start_gfn << PAGE_SHIFT,
- 			  end_gfn << PAGE_SHIFT, &ctx);
++	/*
++	 * The preserved open keeps the access it was granted under the
++	 * policy of its own share.  Do not let it be reattached to a tree
++	 * connect of another share, whose policy (e.g. read only) differs,
++	 * nor to a share of the same name that a configuration reload has
++	 * pointed at another directory.
++	 */
++	spin_lock(&fp->f_lock);
++	same_share = !strcmp(fp->share_conf->name, share->name) &&
++		     path_equal(&fp->share_conf->vfs_path, &share->vfs_path);
++	spin_unlock(&fp->f_lock);
++	if (!same_share) {
++		ksmbd_debug(SMB, "Durable handle reconnect failed: share mismatch\n");
++		return -EBADF;
++	}
++
++	opinfo = opinfo_get(fp);
+ 	if (!opinfo)
+ 		return 0;
  
- 	/* Flush vpid for each vCPU individually */
- 	if (ret)
- 		kvm_flush_remote_tlbs(kvm);
--	if (lock)
--		spin_unlock(&kvm->mmu_lock);
-+	spin_unlock(&kvm->mmu_lock);
- 
- 	/*
- 	 * free pte table page after mmu_lock
-@@ -494,7 +491,7 @@ void kvm_arch_commit_memory_region(struct kvm *kvm,
- 
- void kvm_arch_flush_shadow_all(struct kvm *kvm)
- {
--	kvm_flush_range(kvm, 0, kvm->arch.gpa_size >> PAGE_SHIFT, 0);
-+	kvm_flush_range(kvm, 0, kvm->arch.gpa_size >> PAGE_SHIFT);
- }
- 
- void kvm_arch_flush_shadow_memslot(struct kvm *kvm, struct kvm_memory_slot *slot)
-@@ -503,7 +500,7 @@ void kvm_arch_flush_shadow_memslot(struct kvm *kvm, struct kvm_memory_slot *slot
- 	 * The slot has been made invalid (ready for moving or deletion), so we
- 	 * need to ensure that it can no longer be accessed by any guest vCPUs.
- 	 */
--	kvm_flush_range(kvm, slot->base_gfn, slot->base_gfn + slot->npages, 1);
-+	kvm_flush_range(kvm, slot->base_gfn, slot->base_gfn + slot->npages);
- }
- 
- bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
+
+base-commit: 14be9d75aaada119c6bf73595816040417a742dc
 -- 
-2.39.3
+2.47.3
 
