@@ -1,67 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114619;
-	b=eG5UYl/UrxMgps9kipZ858X8WF/KepAS7vsta9y+hRpaqQhERygdQ7Gq0KycQimNZnF4
-	 zZ08apTIVXREhozpZefs4CpxAiyJfMrxlF9/ApOnAudsYEYqMnL4RIKgN/UGP8XsmPHPF
-	 K76Gy/UEPQaMldWXovCOKk9QdSIIH2mGrb184GyD7cTYe5SUogkvnwyKaolY4QS4GSPUG
-	 KfSbAy891OVtFodGEvI2lUrTPS433XMaTFYUZgsvTXU/NlFDKjhrhQNASOTgxZjf3kWPV
-	 3DJnJ6s8arQG5OxPmkGr4w4S7ll5C3DRlhtwNYFW1FTl+baT439vCHDjDicGKVF7cEg==
+	t=1798115220;
+	b=v0SJn5WITCKd21Bk/omnm3rkYvHA2umuJUtKAmm2FplLvQKgNrn9SxmM146F+IRPlHgR
+	 8++DGC+TJUOJvFZ4/m4lbM0YQp/xl4wkBT8HvCM/5XErx0T7+H6mNKo4+QH8jjbLNfLCy
+	 xKCxA3ndtQkybOAFDKm1DXohzhFhPlk1dJ10616CCcUvkSFR3fvep1JswqIUtRyw9/H7R
+	 osAOB7QwFOyFU5XsfyITIhrm3QBUhdlmQtJzO3qkmh5j6YUmqAo/xcv8iim224DJ1/M3C
+	 TV2CBJcawdxoU2XvvU8AhVbeJ39PeQ+HLhv7ontfWYCBJHXsZ6RbtLe/UrP1a12thPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114619;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:
-	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:
-	 References:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=eDwCSeOMLI1AT3gRyWkiPDuq0EhPOEzB+IXohGi9uRA=;
-	b=L4dvZ5XzU6CYG53FHmyj1mEb8TAda1bjlBWvHor6SSYMnvsMxQ39kWOu9t6ewO4ZIVLr
-	 7mb+rnwL+kGQ6k3GGl6JH0ctZMgliBOQ4aEYoO1cd34zCIVu8CeU1vOXgSh0nrM7UgzT1
-	 UYDtkGa2kpm37ykTCgU2P6PKZQ/m2fATqRU8B2XyNTndcTtcVGwtHENru5Kxv2v9gusFZ
-	 PPXa2B5bojopvp4Id4NP5eeNNwIRSFOdu3vDIerndWxNsxfbU9ToaxoeGez98W99J+1O9
-	 xzHXjUde+fsussI3pB5nndpKTbrLfvUCSnKdMQ8/PlG5mKSjTLdN1Njiaf/G+qsA+tA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798115220;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=2Jscye6WV/jiPdXXnp6sfZtDQ+abaONXN6HqoY93SUE=;
+	b=cB8z1dbtwi2tDBk64l9c1LhMHurSnKFJLIsNVjudjzd2tvo3apP262AQJdwkR2CMupV3
+	 I3jVd4NbSd/eLW39g+PPk4IfF96/OR0E2BVeW6xE3Qsod+vXjwWvQPRilytbV+zNtbFPu
+	 DC+5i4Cr/UkIIEtM7YPoLo+G4tkS4+2saJPsfNkUHyPwuUZ3lObTsSB2pFH28/dIT4H7/
+	 dQ9TQNMK51pNz4nyvYb8sqwDPM68zJzB7UEGTsY9sSRlgnRJ1Z/t/o9erxuFZQq1nNEpP
+	 xdI+PBu2mWwW4GbJLsMNrrk1Zsf1a0UsQEdD61054I2/QA7aVuuI66Cu1Uei3y+Argg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=buaa.edu.cn;
-	spf=pass smtp.mailfrom=buaa.edu.cn;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F965606A680;
-	Thu, 24 Dec 2026 12:16:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F965606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=buaa.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=buaa.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=buaa.edu.cn; s=buaa; h=Received:Date:From:To:Cc:Subject:
-	In-Reply-To:References:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Message-ID; bh=DpgEOjXD9kOuuQOL54DxyvCAwlTtFKd7uys3
-	orH+Nh8=; b=Q+aLICpC1C2x5gfhk2j/AZPOcdr8kW+NiVv5wl6xyKlgVbM4+1AV
-	JnEv2OsrGhfXMRixohBFeyxHci9lnxjicU7mrK1Wvuik+OgCyiMg1UIPkq7oVUgD
-	4woKH/Q9BxinI1uFJieyxLPiGL8J25B8FAziCj+CL+O+t9T/WgzVXwg=
-Received: from linwb$buaa.edu.cn ( [10.134.99.1] ) by
- ajax-webmail-coremail-app1 (Coremail) ; Thu, 24 Dec 2026 20:16:37 +0800
- (GMT+08:00)
-Date: Thu, 24 Dec 2026 20:16:37 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: "Weibin Lin" <linwb@buaa.edu.cn>
-To: "Qingfang Deng" <qingfang.deng@linux.dev>
-Cc: netdev@vger.kernel.org, linux-ppp@vger.kernel.org,
-	stable@vger.kernel.org, "Andrew Lunn" <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	"Eric Dumazet" <edumazet@kernel.org>,
-	"Jakub Kicinski" <kuba@kernel.org>,
-	"Paolo Abeni" <pabeni@redhat.com>,
-	"Jiayi Zhang" <zhangjiayi1014@gmail.com>
-Subject: Re: Re: [PATCH net 2/2] ppp: protect SIOCGPPPCSTATS against
- concurrent compressor changes
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.4-cmXT5 build
- 20240305(0ac2fdd1) Copyright (c) 2002-2026 www.mailtech.cn
- mispb-63b7ebb9-fa87-40c1-9aec-818ec5a006d9-buaa.edu.cn
-In-Reply-To: <9ddf7223-96af-41e1-ae2b-4fbdfe3d7298@linux.dev>
-References: <20261223143831.1180197-1-linwb@buaa.edu.cn>
- <20261223143831.1180197-3-linwb@buaa.edu.cn>
- <9ddf7223-96af-41e1-ae2b-4fbdfe3d7298@linux.dev>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULMZ8n0w;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC16606A31A;
+	Thu, 24 Dec 2026 12:27:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULMZ8n0w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2E101F000D9;
+	Thu, 24 Dec 2026 12:26:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798115219;
+	bh=2Jscye6WV/jiPdXXnp6sfZtDQ+abaONXN6HqoY93SUE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ULMZ8n0wuALaTPgLlojtBjnq4arzFFHIVwdoqXgW8iLjjOhmZCKXHTGy4+QSELDN3
+	 +Lrg7HA+eb17SJFJJ8RWGnbXsV4M3mA/e8ChcSxFAkZHqKY1gSvBI18V3N4Bu0dhbn
+	 Ne7UlDXm1NNfe0AUplYX2lbre8Os94+LEYX5giqmC4IXed015wSccc5CzZlf3Xelf3
+	 LFIfcmI3BgFIz2Kv6a+EA3mGE+0eCfJDND8oPbK/MNlP41JJY189XhbFudxuPDphbc
+	 HEL2be2lv+kXdq4gUbrSGXChv9mNii3iWvQUhwjL1guDTCC2Gdn99YF8MWyFgFpzog
+	 z75YzpO2vNorQ==
+Subject:
+ Re: [PATCH net v6] net: mana: Avoid waiting on dead HWC after device reset
+From: netdev-bot+sashiko@kernel.org
+To: sahilchandna@linux.microsoft.com
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, kotaranov@microsoft.com, horms@kernel.org,
+ ernis@linux.microsoft.com, gargaditya@linux.microsoft.com,
+ mawasthi@linux.microsoft.com, kees+treewide@kernel.org,
+ schakrabarti@linux.microsoft.com, leitao@debian.org,
+ linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Thu, 24 Dec 2026 12:26:58 +0000
+Message-ID: <179811521840.179043.1554590915872103767@kernel.org>
+In-Reply-To: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
+References: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,56 +69,131 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <6fa5e164.52f6.1a2a7fb5901.Coremail.linwb@buaa.edu.cn>
-X-Coremail-Locale: en_US
-X-CM-TRANSID:OCz+CgD3g8glDS1rf1kcAA--.10820W
-X-CM-SenderInfo: l2esjiatqriqpexdthxhgxhubq/1tbiAgILCGsrvHIazQAEse
-X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWxJw
-	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
-	daVFxhVjvjDU=
 
-SGkgUWluZ2ZhbmcsCgpUaGFua3MgZm9yIHRoZSByZXZpZXcgYW5kIHRoZSBwb2ludGVyLiBBZ3Jl
-ZWQgdGhhdCBTSU9DR1BQUENTVEFUUwpzaG91bGQgbm90IGJsb2NrIHRoZSBUWC9SWCBwYXRoLCBh
-bmQgc2luY2UgSmlheWkgWmhhbmcncyBwZW5kaW5nCnBhdGNoIGFscmVhZHkgYWRkcmVzc2VzIGl0
-LCBJIHdpbGwgZHJvcCBwYXRjaCAyLzIgYW5kIHJlc2VuZApwYXRjaCAxLzIgKFBQUElPQ1NNUlUp
-IHN0YW5kYWxvbmUgYXMgdjIgYWZ0ZXIgdGhlIDI0LWhvdXIgd2luZG93LgoKVGhhbmtzLApXZWli
-aW4KCgoKPiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2VzLS0tLS0KPiBGcm9tOiAiUWluZ2ZhbmcgRGVu
-ZyIgPHFpbmdmYW5nLmRlbmdAbGludXguZGV2Pgo+IFNlbmQgdGltZTpUaHVyc2RheSwgMTIvMjQv
-MjAyNiAxMTo1NToyNwo+IFRvOiAiV2VpYmluIExpbiIgPGxpbndiQGJ1YWEuZWR1LmNuPiwgbmV0
-ZGV2QHZnZXIua2VybmVsLm9yZywgbGludXgtcHBwQHZnZXIua2VybmVsLm9yZwo+IENjOiBzdGFi
-bGVAdmdlci5rZXJuZWwub3JnLCAiQW5kcmV3IEx1bm4iIDxhbmRyZXcrbmV0ZGV2QGx1bm4uY2g+
-LCAiRGF2aWQgUyAuIE1pbGxlciIgPGRhdmVtQGRhdmVtbG9mdC5uZXQ+LCAiRXJpYyBEdW1hemV0
-IiA8ZWR1bWF6ZXRAa2VybmVsLm9yZz4sICJKYWt1YiBLaWNpbnNraSIgPGt1YmFAa2VybmVsLm9y
-Zz4sICJQYW9sbyBBYmVuaSIgPHBhYmVuaUByZWRoYXQuY29tPiwgIkppYXlpIFpoYW5nIiA8emhh
-bmdqaWF5aTEwMTRAZ21haWwuY29tPgo+IFN1YmplY3Q6IFJlOiBbUEFUQ0ggbmV0IDIvMl0gcHBw
-OiBwcm90ZWN0IFNJT0NHUFBQQ1NUQVRTIGFnYWluc3QgY29uY3VycmVudCBjb21wcmVzc29yIGNo
-YW5nZXMKPiAKPiBIaSwKPiAKPiBPbiAyMDI2LzEyLzIzIDIyOjM4LCBXZWliaW4gTGluIHdyb3Rl
-Ogo+ID4gSW4gcHBwX25ldF9zaW9jZGV2cHJpdmF0ZSgpLCBTSU9DR1BQUENTVEFUUyByZWFkcyBw
-cHAtPnhjX3N0YXRlIC8KPiA+IHBwcC0+eGNvbXAgYW5kIHBwcC0+cmNfc3RhdGUgLyBwcHAtPnJj
-b21wIGFuZCBpbnZva2VzIHRoZWlyIGNvbXBfc3RhdCAvCj4gPiBkZWNvbXBfc3RhdCBjYWxsYmFj
-a3Mgd2l0aG91dCBob2xkaW5nIHBwcF94bWl0X2xvY2soKSBvcgo+ID4gcHBwX3JlY3ZfbG9jaygp
-Lgo+ID4KPiA+IENvbmN1cnJlbnRseSwgUFBQSU9DU0NPTVBSRVNTIChwcHBfc2V0X2NvbXByZXNz
-KCkpIG9yIHBwcF9jY3BfY2xvc2VkKCkKPiA+IGNhbiByZXBsYWNlIG9yIGNsZWFyIHBwcC0+eGNf
-c3RhdGUgLyBwcHAtPnJjX3N0YXRlIHVuZGVyIHBwcF94bWl0X2xvY2soKQo+ID4gLyBwcHBfcmVj
-dl9sb2NrKCkgYW5kIHRoZW4gaW1tZWRpYXRlbHkgZnJlZSB0aGUgb2xkIHN0YXRlIHZpYQo+ID4g
-Y29tcF9mcmVlKCkgLyBkZWNvbXBfZnJlZSgpIGFuZCBkcm9wIHRoZSBjb21wcmVzc29yIG1vZHVs
-ZSByZWZlcmVuY2UgdmlhCj4gPiBtb2R1bGVfcHV0KCkuIEJlY2F1c2UgcHBwX25ldF9zaW9jZGV2
-cHJpdmF0ZSgpIHJ1bnMgdW5kZXIgcnRubF9sb2NrKCkKPiA+IHdoaWxlIHBwcF9pb2N0bCgpIHJ1
-bnMgdW5kZXIgcHBwX211dGV4LCB0aGUgdHdvIHBhdGhzIGFyZSBjb21wbGV0ZWx5Cj4gPiB1bnN5
-bmNocm9uaXplZCwgcmVzdWx0aW5nIGluIGEgc2xhYi11c2UtYWZ0ZXItZnJlZSB3aGVuIFNJT0NH
-UFBQQ1NUQVRTCj4gPiBkZXJlZmVyZW5jZXMgdGhlIGZyZWVkIGNvbXByZXNzb3Igc3RhdGU6Cj4g
-Pgo+ID4gICAgQlVHOiBLQVNBTjogc2xhYi11c2UtYWZ0ZXItZnJlZSBpbiB6X2NvbXBfc3RhdHMr
-MHhmNy8weDEwMAo+ID4gICAgUmVhZCBvZiBzaXplIDQwIGF0IGFkZHIgZmZmZjg4ODAwOTk0ZGI3
-OCBieSB0YXNrIHJhY2UxLzg4Cj4gPiAgICBDYWxsIFRyYWNlOgo+ID4gICAgIHpfY29tcF9zdGF0
-cysweGY3LzB4MTAwCj4gPiAgICAgcHBwX25ldF9zaW9jZGV2cHJpdmF0ZSsweDYxMi8weDdmMAo+
-ID4gICAgIGRldl9pZnNpb2MrMHgxMWFjLzB4MTU5MAo+ID4gICAgIGRldl9pb2N0bCsweDE1OC8w
-eGU0MAo+ID4gICAgIHNvY2tfaW9jdGwrMHg0OWMvMHg1ODAKPiA+Cj4gPiBUYWtlIHBwcF94bWl0
-X2xvY2socHBwKSBhcm91bmQgdGhlIHhjb21wLT5jb21wX3N0YXQoKSBjYWxsIGFuZAo+ID4gcHBw
-X3JlY3ZfbG9jayhwcHApIGFyb3VuZCB0aGUgcmNvbXAtPmRlY29tcF9zdGF0KCkgY2FsbCwga2Vl
-cGluZwo+ID4gY29weV90b191c2VyKCkgb3V0c2lkZSB0aGUgc3BpbmxvY2tzLiBBbGwgY29tcHJl
-c3NvciBjb21wX3N0YXQgYW5kCj4gPiBkZWNvbXBfc3RhdCBjYWxsYmFja3MgKHBwcF9kZWZsYXRl
-IGFuZCBwcHBfbXBwZSkgb25seSBjb3B5IHN0cnVjdAo+ID4gY29tcHN0YXQgd2l0aG91dCBzbGVl
-cGluZyBvciB0YWtpbmcgbG9ja3MuCj4gCj4gU1RBVFMgY2FsbCBzaG91bGQgbm90IGJsb2NrIHRo
-ZSBUWCBhbmQgUlggcGF0aC4gU2VlOgo+IAo+IGh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL25ldGRl
-di8yMDI2MTIxNzA5MDUyOC4zOTkzMDYyLTItemhhbmdqaWF5aTEwMTRAZ21haWwuY29tLwo+IAo+
-IEJlc3QgcmVnYXJkcywKPiAKPiBRaW5nZmFuZwo=
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] mana_drain_tx_cqs()
+  (drivers/net/ethernet/microsoft/mana/mana_en.c) computes `timeout =…
+- [Medium] The patch cuts the TX drain deadline from 120 s to a single 5
+  s window shared by all queues (MANA_TX_DRAIN_TIMEOUT).
+
+--
+
+net: mana: Avoid waiting on dead HWC after device reset
+
+This patch replaces the sleep-based TX drain in mana_dealloc_queues() with
+synchronous TX CQ polling under one shared 5 second deadline. If sends are
+still outstanding after that, the device is reset. A successful reset marks
+the HWC dead, so mana_hwc_send_request() fails fast and mana_fence_rqs()
+and the SHM teardown handshake are skipped.
+
+> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> index 735c771a2fb15..9ab441b653089 100644
+> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+
+[ ... ]
+
+> @@ -3806,19 +3812,60 @@ int mana_attach(struct net_device *ndev)
+>  	return 0;
+>  }
+>  
+> +#define MANA_TX_DRAIN_TIMEOUT	(5 * HZ)
+
+[Severity: Medium]
+Is 5 seconds long enough for a healthy but throttled device to complete
+the sends it already has queued?
+
+The commit message says:
+
+  The 5 seconds is not based on a hardware limit: in testing under
+  load, the outstanding completions had all arrived within about
+  100 ms.
+
+When this deadline expires, mana_dealloc_queues() calls
+mana_gd_dev_reset(). That does a function level reset via pcie_flr(),
+and on success hwc_dead is set.
+
+The driver supports a bandwidth clamp down to 100 Mbps through
+mana_shaper_set()->mana_set_bw_clamp(). Also, mana_start_xmit() leaves
+XDP frames out of BQL (cb->xdp). So an SQ can fill up to tx_queue_size,
+which can be as large as MAX_TX_BUFFERS_PER_QUEUE (16384).
+
+As an example, 16384 frames of 1500 bytes is about 24 MB per queue. At
+12.5 MB/s, a few such queues need well over 5 seconds to drain.
+
+In that case, could a normal ifdown, ethtool -L/-G or MTU change on a
+throttled port reset the whole PCI function? Every vPort and mana_ib
+user on that function would lose its hardware state. Later HWC commands
+would also fail fast until the HWC is recreated.
+
+This depends on the device delaying TX completions to match the clamp,
+which can't be confirmed from the driver source. The previous 120 second
+deadline made this case much less likely.
+
+> +#define MANA_TX_DRAIN_POLL_MS	300U
+> +
+> +static int mana_drain_tx_cqs(struct mana_port_context *apc,
+> +			     struct hw_channel_context *hwc)
+> +{
+> +	unsigned long timeout = jiffies + MANA_TX_DRAIN_TIMEOUT;
+> +	unsigned int delay_ms = 1;
+> +	struct mana_cq *tx_cq;
+> +	struct mana_txq *txq;
+> +	int i, pending = 0;
+> +
+> +	while (!READ_ONCE(hwc->hwc_dead) && time_before_eq(jiffies, timeout)) {
+
+[Severity: Medium]
+Can this loop return 0 without polling the CQs even once?
+
+pending starts at 0, and the deadline is checked before the first pass.
+The task could be preempted, or the guest vCPU stalled (for example
+during host servicing), for more than 5 seconds between computing
+timeout and the first time_before_eq() check. In that case the loop
+body never runs and mana_drain_tx_cqs() returns 0.
+
+mana_dealloc_queues() then treats this as "all sends completed":
+
+    pending = mana_drain_tx_cqs(apc, hwc);
+
+    if (pending && !READ_ONCE(hwc->hwc_dead)) {
+
+As a result, mana_gd_dev_reset() is skipped and hwc_dead is not set.
+The loop that follows still unmaps and frees every SKB on
+txq->pending_skbs and forces pending_sends to 0.
+
+If the device really is stuck here, its TX buffers get unmapped without
+a reset and without any check that the device is idle. The later
+teardown commands, starting with mana_disable_vport_rx(), then wait the
+full hwc_timeout with RTNL held.
+
+The old code checked atomic_read(&txq->pending_sends) again after its
+wait loop, whether or not the timeout had expired. Would a do/while, or
+computing the return value from pending_sends after the loop, close
+this gap?
+
+> +		if (pending) {
+
+[ ... ]
+
+> +		if (!pending)
+> +			break;
+> +	}
+> +
+> +	return pending;
+> +}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221092651.1743799-1-sahilchandna%40linux.microsoft.com
