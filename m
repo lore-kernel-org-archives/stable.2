@@ -1,79 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798114266;
-	b=eajwwNmjDYkhx8Ey+/cQvEcegK6FAMQ00QY1U9M1Uy+suo2JRkLdycmjJLYxl7bV3vGZ
-	 Mo5xiL9edUOKRPOPtBtmvVfHE4XBikVbnQc+NXEg61T8O8OUh1cqYzapR8sqw81gbntNZ
-	 b7VtvjlV+WMBGZe454JhGSb1cZWDXtWVWunnPg0yjdZGnhMdMq1ncbhyuv+v2evlokrLB
-	 neKOGbfRdAS5FJuh27Sf9IA/itxwfB9XDXUDZSvOZJOxfGGJhjpIiao4tJuRIBoD5ornD
-	 RglMYyaf/WlNU9yZm8W6vyamnPIFn9gCeaoIRS+8itZWhxkkkndCtOptjcHP0CsiM6g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114266;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gKSG71uMAqQPYqY+BEpMM0aCJ9hJm7V3aLjbmKERTXo=;
-	b=ApvOsTfur0tmFwkZ7S6udcLlvti3go4MKjvN1DfBddYSXCRFxnzLhkzxkWskxU1VDwbj
-	 WqbAcoWVInZSgOHgK05Bh3/YRTvY7KTFRIHI7cggCMMb18TVzyeokrRqvQ19A0CRFebbS
-	 Ni7jBWVhRzgllAmq1Mz0pr2YOM7qj11zhtiJE6yPOKpTreKGmnvDP/EGMPqdx9PBZrdnJ
-	 OQUPpZ5JFRwgJkVy7IG1pTS4XdGA+YwWrSBN4YffyzqwPFsKVyDFjsTVJGf15E4ya6pCe
-	 QqI/SDkXTH7DLEzaKzUl8yhbGgwQLTtV7LZDmgfcmsYdC4eqDHhCVzNWzIqWtFxle0g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1+jT2CJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02326606A338;
-	Thu, 24 Dec 2026 12:11:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1+jT2CJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798114265;
-	b=JZQPZvpGoB+Wm3Ow3RYOUG88qmWy27wd110xGUj1yeBdYrD1BdsQNQrTXx474ZWTGX4r
-	 dAUmCe7ls/Sc62ii+mf/Qmvn1VOrVPuwuR8xxE27HY9oAO4p48lg4zo0rOGjgeMQZAwqq
-	 1JSBDmb84SYa+eX4IsNr0tkKt4wb5GwdJ/gyanKdnEwR7SYLKAyGq+qJ41RxbDp2nugIl
-	 4xYbncYgG4cM7gctHi22abagjcsVkzwEK34St5ZR1mS8G8qZlZdy8yY7LTn5Y9x0L3NA1
-	 f4wILK4XomDJuME/pUbG7RZRf1Ri1Iw+H+/oNoOCY3J1rBKBtnxKFvDu7F0xvujBByg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798114265;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gKSG71uMAqQPYqY+BEpMM0aCJ9hJm7V3aLjbmKERTXo=;
-	b=xzW1BzigS1OOzZLgv1F2xqSVkxnCzaRWYtkJoRvG3k+6GjjTaHzLjOy+DU4B1OA4Yhqv
-	 RlHqXzwqp0jhMHFkRZbJk0NrWNJoyej8VKLVte+ow7ixfSsguRTJdOo838p/prdGRi3y7
-	 ezRs7WO7JVVEbosMKyRzk8ehSGUpTMvzkdboCkBWFWsA+HmMxAWFmz7JdcVYOd/zNSbJt
-	 aJwomhbQeGpUW6XqJRcaO4C4R8dNiV4ZLNdhA8OpENjRbWnERSiVPZj1skRysptbPeS9N
-	 PzRdZQc9z+B7PoM4H0BVhN1TTMO5Ur0icoBMc/Xl1TCSvwNHNV2DwlZuCl0PP+JUUCg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3110E1F000D9;
-	Thu, 24 Dec 2026 12:11:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798114265;
-	bh=gKSG71uMAqQPYqY+BEpMM0aCJ9hJm7V3aLjbmKERTXo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=L1+jT2CJuAFnkRAw387OnxKMgzFRbQjAcDS2CBe5Z/+Cy3Q0UVpq1PDfjDLan4pyS
-	 Q/o47JcJzpunRVfX9LUSAFQA3iu+wMs9UHPegAeI40Ydm5efInxUUWzcK8mpVmCgsW
-	 iwVAt5W2R2aKMXISuAzkL/mu46fnI9MQpTEkIrGPRM0372Sb/wiM3YO5Mr4jioRYiL
-	 UDXHskzSd86Di8wd1QwKa/dVNA52Dc0Bk/dZ3PkgEbNXSHz/WDQT2WzxBQTliuSjK6
-	 2s54hUNDgybyN8FNJeSx3462rCBxYqm2f4+vmPhmQjGSrDLWDziI5RhYs5XJJrin6N
-	 dM/k1vSmdq6kw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AC4585751F;
-	Thu, 24 Dec 2026 12:11:04 +0000 (UTC)
-From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Thu, 24 Dec 2026 21:11:04 +0900
-Subject: [PATCH 1/2] xfs: set the incore file sizes when recovering a
- mapping exchange
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798114619;
+	b=eG5UYl/UrxMgps9kipZ858X8WF/KepAS7vsta9y+hRpaqQhERygdQ7Gq0KycQimNZnF4
+	 zZ08apTIVXREhozpZefs4CpxAiyJfMrxlF9/ApOnAudsYEYqMnL4RIKgN/UGP8XsmPHPF
+	 K76Gy/UEPQaMldWXovCOKk9QdSIIH2mGrb184GyD7cTYe5SUogkvnwyKaolY4QS4GSPUG
+	 KfSbAy891OVtFodGEvI2lUrTPS433XMaTFYUZgsvTXU/NlFDKjhrhQNASOTgxZjf3kWPV
+	 3DJnJ6s8arQG5OxPmkGr4w4S7ll5C3DRlhtwNYFW1FTl+baT439vCHDjDicGKVF7cEg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798114619;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:
+	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:
+	 References:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=eDwCSeOMLI1AT3gRyWkiPDuq0EhPOEzB+IXohGi9uRA=;
+	b=L4dvZ5XzU6CYG53FHmyj1mEb8TAda1bjlBWvHor6SSYMnvsMxQ39kWOu9t6ewO4ZIVLr
+	 7mb+rnwL+kGQ6k3GGl6JH0ctZMgliBOQ4aEYoO1cd34zCIVu8CeU1vOXgSh0nrM7UgzT1
+	 UYDtkGa2kpm37ykTCgU2P6PKZQ/m2fATqRU8B2XyNTndcTtcVGwtHENru5Kxv2v9gusFZ
+	 PPXa2B5bojopvp4Id4NP5eeNNwIRSFOdu3vDIerndWxNsxfbU9ToaxoeGez98W99J+1O9
+	 xzHXjUde+fsussI3pB5nndpKTbrLfvUCSnKdMQ8/PlG5mKSjTLdN1Njiaf/G+qsA+tA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=buaa.edu.cn;
+	spf=pass smtp.mailfrom=buaa.edu.cn;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F965606A680;
+	Thu, 24 Dec 2026 12:16:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F965606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=buaa.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=buaa.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=buaa.edu.cn; s=buaa; h=Received:Date:From:To:Cc:Subject:
+	In-Reply-To:References:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Message-ID; bh=DpgEOjXD9kOuuQOL54DxyvCAwlTtFKd7uys3
+	orH+Nh8=; b=Q+aLICpC1C2x5gfhk2j/AZPOcdr8kW+NiVv5wl6xyKlgVbM4+1AV
+	JnEv2OsrGhfXMRixohBFeyxHci9lnxjicU7mrK1Wvuik+OgCyiMg1UIPkq7oVUgD
+	4woKH/Q9BxinI1uFJieyxLPiGL8J25B8FAziCj+CL+O+t9T/WgzVXwg=
+Received: from linwb$buaa.edu.cn ( [10.134.99.1] ) by
+ ajax-webmail-coremail-app1 (Coremail) ; Thu, 24 Dec 2026 20:16:37 +0800
+ (GMT+08:00)
+Date: Thu, 24 Dec 2026 20:16:37 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: "Weibin Lin" <linwb@buaa.edu.cn>
+To: "Qingfang Deng" <qingfang.deng@linux.dev>
+Cc: netdev@vger.kernel.org, linux-ppp@vger.kernel.org,
+	stable@vger.kernel.org, "Andrew Lunn" <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	"Eric Dumazet" <edumazet@kernel.org>,
+	"Jakub Kicinski" <kuba@kernel.org>,
+	"Paolo Abeni" <pabeni@redhat.com>,
+	"Jiayi Zhang" <zhangjiayi1014@gmail.com>
+Subject: Re: Re: [PATCH net 2/2] ppp: protect SIOCGPPPCSTATS against
+ concurrent compressor changes
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.4-cmXT5 build
+ 20240305(0ac2fdd1) Copyright (c) 2002-2026 www.mailtech.cn
+ mispb-63b7ebb9-fa87-40c1-9aec-818ec5a006d9-buaa.edu.cn
+In-Reply-To: <9ddf7223-96af-41e1-ae2b-4fbdfe3d7298@linux.dev>
+References: <20261223143831.1180197-1-linwb@buaa.edu.cn>
+ <20261223143831.1180197-3-linwb@buaa.edu.cn>
+ <9ddf7223-96af-41e1-ae2b-4fbdfe3d7298@linux.dev>
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,100 +71,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-xfs-exchmaps-recovery-sizes-v1-1-6a888d5dd4c2@samsung.com>
-References: <20261224-xfs-exchmaps-recovery-sizes-v1-0-6a888d5dd4c2@samsung.com>
-In-Reply-To: <20261224-xfs-exchmaps-recovery-sizes-v1-0-6a888d5dd4c2@samsung.com>
-To: Carlos Maiolino <cem@kernel.org>
-Cc: linux-xfs@vger.kernel.org, Dave Chinner <dgc@kernel.org>, 
- "Darrick J. Wong" <djwong@kernel.org>, Kyuwon Cho <kyuwon.cho@skku.edu>, 
- pdaejun@gmail.com, stable@vger.kernel.org, 
- Daejun Park <daejun7.park@samsung.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798114263; l=2937;
- i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=eQf+WAeD0RahphgzpwjiwueFB9lQeCl8892GiS+4BMc=;
- b=x1pQ+WieUD4zqk6mLlBtxwu3l3LeNBkL18DQYwMJQ70Zi7VmZN1wxhBcAX37lr0ShO8MMMVYN
- +2efH2YEP5oDXRCEoHDyT2cCzWUSP3B3pVwDScia0LZA8WJDxFfExWu
-X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
- pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
-X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
- auth_id=1122
-X-Original-From: Daejun Park <daejun7.park@samsung.com>
-Reply-To: daejun7.park@samsung.com
-Content-Transfer-Encoding: 7bit
+Message-ID: <6fa5e164.52f6.1a2a7fb5901.Coremail.linwb@buaa.edu.cn>
+X-Coremail-Locale: en_US
+X-CM-TRANSID:OCz+CgD3g8glDS1rf1kcAA--.10820W
+X-CM-SenderInfo: l2esjiatqriqpexdthxhgxhubq/1tbiAgILCGsrvHIazQAEse
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWxJw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-From: Daejun Park <daejun7.park@samsung.com>
-
-When log recovery finishes an exchange that sets the file sizes, it only
-updates the ondisk sizes. Inactivation then uses the stale incore size
-to trim the file that grew. This frees exchanged data, even after an
-XFS_EXCHANGE_RANGE_DSYNC exchange that returned success.
-
-Set the incore sizes too, as the ioctl and online repair do.
-
-Cc: stable@vger.kernel.org # v6.10
-Fixes: 966ceafc7a43 ("xfs: create deferred log items for file mapping exchanges")
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
----
-Tested by shutting down right after a DSYNC exchange and by killing the
-VM. The file that grew lost data on the base and none with the patch.
-
-Setting the sizes before the exchange finishes is safe. Recovery keeps
-the inodes on the VFS LRU, and if it fails, it shuts the log down before
-they are evicted. An injected -ENOSPC from xfs_trans_alloc() lost no
-data.
-
-With this patch alone, the mount still fails if the logged intent starts
-beyond the new EOF of the file that shrinks. Patch 2 fixes that.
-
-The old comment said that IRECOVERY prevents the trimming. It is only
-set on unlinked inodes, so I corrected the comment.
----
- fs/xfs/xfs_exchmaps_item.c | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
-
-diff --git a/fs/xfs/xfs_exchmaps_item.c b/fs/xfs/xfs_exchmaps_item.c
-index 5b39085d53..7d37ce501b 100644
---- a/fs/xfs/xfs_exchmaps_item.c
-+++ b/fs/xfs/xfs_exchmaps_item.c
-@@ -379,11 +379,10 @@ xfs_xmi_item_recover_intent(
- 	int				error;
- 
- 	/*
--	 * Grab both inodes and set IRECOVERY to prevent trimming of post-eof
--	 * mappings and freeing of unlinked inodes until we're totally done
--	 * processing files.  The ondisk format of this new log item contains
--	 * file handle information, which is why recovery for other items do
--	 * not check the inode generation number.
-+	 * Grab both inodes and set IRECOVERY to prevent freeing of unlinked
-+	 * inodes until we're totally done processing files. The ondisk format
-+	 * of this new log item contains file handle information, which is why
-+	 * recovery for other items do not check the inode generation number.
- 	 */
- 	error = xlog_recover_iget_handle(mp, xlf->xmi_inode1, xlf->xmi_igen1,
- 			&ip1);
-@@ -418,10 +417,17 @@ xfs_xmi_item_recover_intent(
- 	*ipp2 = ip2;
- 	xmi = xfs_exchmaps_init_intent(req);
- 
--	/* Restore intended file sizes from recovered logged item */
-+	/*
-+	 * Restore intended file sizes from recovered logged item. The exchange
-+	 * only updates the ondisk sizes. Set the incore sizes here, or
-+	 * inactivation after recovery will free the mappings beyond the old
-+	 * EOF.
-+	 */
- 	if (req->flags & XFS_EXCHMAPS_SET_SIZES) {
- 		xmi->xmi_isize1 = xlf->xmi_isize1;
- 		xmi->xmi_isize2 = xlf->xmi_isize2;
-+		i_size_write(VFS_I(ip1), xmi->xmi_isize1);
-+		i_size_write(VFS_I(ip2), xmi->xmi_isize2);
- 	}
- 
- 	xfs_defer_add_item(dfp, &xmi->xmi_list);
-
--- 
-2.43.0
-
-
+SGkgUWluZ2ZhbmcsCgpUaGFua3MgZm9yIHRoZSByZXZpZXcgYW5kIHRoZSBwb2ludGVyLiBBZ3Jl
+ZWQgdGhhdCBTSU9DR1BQUENTVEFUUwpzaG91bGQgbm90IGJsb2NrIHRoZSBUWC9SWCBwYXRoLCBh
+bmQgc2luY2UgSmlheWkgWmhhbmcncyBwZW5kaW5nCnBhdGNoIGFscmVhZHkgYWRkcmVzc2VzIGl0
+LCBJIHdpbGwgZHJvcCBwYXRjaCAyLzIgYW5kIHJlc2VuZApwYXRjaCAxLzIgKFBQUElPQ1NNUlUp
+IHN0YW5kYWxvbmUgYXMgdjIgYWZ0ZXIgdGhlIDI0LWhvdXIgd2luZG93LgoKVGhhbmtzLApXZWli
+aW4KCgoKPiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2VzLS0tLS0KPiBGcm9tOiAiUWluZ2ZhbmcgRGVu
+ZyIgPHFpbmdmYW5nLmRlbmdAbGludXguZGV2Pgo+IFNlbmQgdGltZTpUaHVyc2RheSwgMTIvMjQv
+MjAyNiAxMTo1NToyNwo+IFRvOiAiV2VpYmluIExpbiIgPGxpbndiQGJ1YWEuZWR1LmNuPiwgbmV0
+ZGV2QHZnZXIua2VybmVsLm9yZywgbGludXgtcHBwQHZnZXIua2VybmVsLm9yZwo+IENjOiBzdGFi
+bGVAdmdlci5rZXJuZWwub3JnLCAiQW5kcmV3IEx1bm4iIDxhbmRyZXcrbmV0ZGV2QGx1bm4uY2g+
+LCAiRGF2aWQgUyAuIE1pbGxlciIgPGRhdmVtQGRhdmVtbG9mdC5uZXQ+LCAiRXJpYyBEdW1hemV0
+IiA8ZWR1bWF6ZXRAa2VybmVsLm9yZz4sICJKYWt1YiBLaWNpbnNraSIgPGt1YmFAa2VybmVsLm9y
+Zz4sICJQYW9sbyBBYmVuaSIgPHBhYmVuaUByZWRoYXQuY29tPiwgIkppYXlpIFpoYW5nIiA8emhh
+bmdqaWF5aTEwMTRAZ21haWwuY29tPgo+IFN1YmplY3Q6IFJlOiBbUEFUQ0ggbmV0IDIvMl0gcHBw
+OiBwcm90ZWN0IFNJT0NHUFBQQ1NUQVRTIGFnYWluc3QgY29uY3VycmVudCBjb21wcmVzc29yIGNo
+YW5nZXMKPiAKPiBIaSwKPiAKPiBPbiAyMDI2LzEyLzIzIDIyOjM4LCBXZWliaW4gTGluIHdyb3Rl
+Ogo+ID4gSW4gcHBwX25ldF9zaW9jZGV2cHJpdmF0ZSgpLCBTSU9DR1BQUENTVEFUUyByZWFkcyBw
+cHAtPnhjX3N0YXRlIC8KPiA+IHBwcC0+eGNvbXAgYW5kIHBwcC0+cmNfc3RhdGUgLyBwcHAtPnJj
+b21wIGFuZCBpbnZva2VzIHRoZWlyIGNvbXBfc3RhdCAvCj4gPiBkZWNvbXBfc3RhdCBjYWxsYmFj
+a3Mgd2l0aG91dCBob2xkaW5nIHBwcF94bWl0X2xvY2soKSBvcgo+ID4gcHBwX3JlY3ZfbG9jaygp
+Lgo+ID4KPiA+IENvbmN1cnJlbnRseSwgUFBQSU9DU0NPTVBSRVNTIChwcHBfc2V0X2NvbXByZXNz
+KCkpIG9yIHBwcF9jY3BfY2xvc2VkKCkKPiA+IGNhbiByZXBsYWNlIG9yIGNsZWFyIHBwcC0+eGNf
+c3RhdGUgLyBwcHAtPnJjX3N0YXRlIHVuZGVyIHBwcF94bWl0X2xvY2soKQo+ID4gLyBwcHBfcmVj
+dl9sb2NrKCkgYW5kIHRoZW4gaW1tZWRpYXRlbHkgZnJlZSB0aGUgb2xkIHN0YXRlIHZpYQo+ID4g
+Y29tcF9mcmVlKCkgLyBkZWNvbXBfZnJlZSgpIGFuZCBkcm9wIHRoZSBjb21wcmVzc29yIG1vZHVs
+ZSByZWZlcmVuY2UgdmlhCj4gPiBtb2R1bGVfcHV0KCkuIEJlY2F1c2UgcHBwX25ldF9zaW9jZGV2
+cHJpdmF0ZSgpIHJ1bnMgdW5kZXIgcnRubF9sb2NrKCkKPiA+IHdoaWxlIHBwcF9pb2N0bCgpIHJ1
+bnMgdW5kZXIgcHBwX211dGV4LCB0aGUgdHdvIHBhdGhzIGFyZSBjb21wbGV0ZWx5Cj4gPiB1bnN5
+bmNocm9uaXplZCwgcmVzdWx0aW5nIGluIGEgc2xhYi11c2UtYWZ0ZXItZnJlZSB3aGVuIFNJT0NH
+UFBQQ1NUQVRTCj4gPiBkZXJlZmVyZW5jZXMgdGhlIGZyZWVkIGNvbXByZXNzb3Igc3RhdGU6Cj4g
+Pgo+ID4gICAgQlVHOiBLQVNBTjogc2xhYi11c2UtYWZ0ZXItZnJlZSBpbiB6X2NvbXBfc3RhdHMr
+MHhmNy8weDEwMAo+ID4gICAgUmVhZCBvZiBzaXplIDQwIGF0IGFkZHIgZmZmZjg4ODAwOTk0ZGI3
+OCBieSB0YXNrIHJhY2UxLzg4Cj4gPiAgICBDYWxsIFRyYWNlOgo+ID4gICAgIHpfY29tcF9zdGF0
+cysweGY3LzB4MTAwCj4gPiAgICAgcHBwX25ldF9zaW9jZGV2cHJpdmF0ZSsweDYxMi8weDdmMAo+
+ID4gICAgIGRldl9pZnNpb2MrMHgxMWFjLzB4MTU5MAo+ID4gICAgIGRldl9pb2N0bCsweDE1OC8w
+eGU0MAo+ID4gICAgIHNvY2tfaW9jdGwrMHg0OWMvMHg1ODAKPiA+Cj4gPiBUYWtlIHBwcF94bWl0
+X2xvY2socHBwKSBhcm91bmQgdGhlIHhjb21wLT5jb21wX3N0YXQoKSBjYWxsIGFuZAo+ID4gcHBw
+X3JlY3ZfbG9jayhwcHApIGFyb3VuZCB0aGUgcmNvbXAtPmRlY29tcF9zdGF0KCkgY2FsbCwga2Vl
+cGluZwo+ID4gY29weV90b191c2VyKCkgb3V0c2lkZSB0aGUgc3BpbmxvY2tzLiBBbGwgY29tcHJl
+c3NvciBjb21wX3N0YXQgYW5kCj4gPiBkZWNvbXBfc3RhdCBjYWxsYmFja3MgKHBwcF9kZWZsYXRl
+IGFuZCBwcHBfbXBwZSkgb25seSBjb3B5IHN0cnVjdAo+ID4gY29tcHN0YXQgd2l0aG91dCBzbGVl
+cGluZyBvciB0YWtpbmcgbG9ja3MuCj4gCj4gU1RBVFMgY2FsbCBzaG91bGQgbm90IGJsb2NrIHRo
+ZSBUWCBhbmQgUlggcGF0aC4gU2VlOgo+IAo+IGh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL25ldGRl
+di8yMDI2MTIxNzA5MDUyOC4zOTkzMDYyLTItemhhbmdqaWF5aTEwMTRAZ21haWwuY29tLwo+IAo+
+IEJlc3QgcmVnYXJkcywKPiAKPiBRaW5nZmFuZwo=
