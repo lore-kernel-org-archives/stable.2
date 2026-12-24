@@ -1,61 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798134004;
-	b=C8dmcbx8d/t0E85ntQ83pXMsSyjKmJ04D5e68nYz6DIZTnneJYq8VY9uwSXKfysgarT+
-	 519qqmHZ8j4nsLdjDD8Gt/eD119/DIkVm1z4+3ZXT0an57yr72wDzTfy+BmwstaUJ7n3K
-	 WuaarmW4LW7IW2otK6NMXdR942ZxVuuNOpicWstVMDcymjFZFz7NFOLAq1Rwl13EmdONm
-	 glUCiEUqw3z+nrjJ+abeieqzhS1gGP4b3qHFsGsquenR42j3TDGOpsxiI4xaEOFRR5Bqd
-	 vuC0mngs9LlQnH77koHY4jX4Zr3tXL4cgVbMm/qj2XiazxJmq1P15FJjCq1zM8BJCwg==
+	t=1798134250;
+	b=07Py4V3MKXAronht/wquZz/xlzJRnYWxqwoQ/zj3Wfo/kEIb1iQ30cYHDaf2Kng9D7Mr
+	 +30kCGogiMmuhvarEFLN7yVyiw2i7iHPIzNJoyBZJiK7nC5WSvLFdK5Y99ZtCiuYiSySy
+	 sCI/jq1sSRmhKMhTyMCVEOQMoTFEepeE49w8bs1x9rWvVGULjXb+zyfn5a0EkJvmMZg08
+	 8N0ieN1AseWdf6HOyi1F+Q2uWqglBq8FxGaaTzAV5iHnNGTqePhnzjyvF0rxYH2yP3Bsk
+	 uzmsD/WB3R8UOkCF7w9/n9k61exKe25PCeqP+U+nlcru1KB/UNTo15vNrmk8+CCu1qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798134004;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=pi+nIvgRMxQtoOB9Dr8xj6TkdnHWyVSYqDtjRNLXP4w=;
-	b=jLImLOPZXiT45zgscEZULxw5acvy+/yrO42wQSgSDsx7n8a3s4W10Mfn4ljDKTNQqYR4
-	 fLxsHn4zRa9a72H8+tQVkhm9x7Es9kN/xF2bNvV99B+JVeMK25c04Bj56JLoN2iBwRZi1
-	 lXLS/6fKSPb1KtgGjHyG90zPqSpYZrOtlbaqf+0j5qMiuCanD8iBR8RNLTq3z4iT80o51
-	 9eKv/Go9O6uWXlQKDf/zKLYB65Y2fUF9/Kc/T8W1kd4dvrh7dqfcnAqMCA4oIYhKcTI+k
-	 atFcWhZ2EutGdRvw8EuVrtxZ/KXjL6l1rJqGYHPHbk/Kz4RMvDhMv4CCAKLMq7W9Vyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798134250;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=DszAcgCx76uzPp4kAoUifNT6bqQkzdYtIMYgSt05LXE=;
+	b=x3wMxRAfRtX/33MrKr5r/bmBSv2JPZ4oliOD+xeWSSVdWGP4pak+3YrUCtkmffEoSZnO
+	 Bq080iLlzVIB+08bPV64Y+mcai65HNuwhrE+vWqpoufK1AtqnzCVYNCOr1GZlWEnRv4rv
+	 UTFkFIlQi7TCafPqM4MMqhB4vp+kX5N050FHNKJYrRFZWSdOBlByEKVrkrBizb9FvXLzV
+	 DbugTI1aZrD5M1xrBCuSUPUMliin4IxsgJ8s5UHYJu430i4ZR8mHb+sgAIdu9HjLD8PGy
+	 13hKHkj/mF+tJl2AMy1q6hGoYU/Kl725a/LFIm2AAPlujnnE3FTKiNWyrWeCLKPtD2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qYZRgjps;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=JlgYzykf;
+	arc=none smtp.remote-ip=109.224.244.117
+Received: from mail-244117.protonmail.ch (mail-244117.protonmail.ch [109.224.244.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E68606A31A;
-	Thu, 24 Dec 2026 17:40:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3E68606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D16E6606A334
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 17:44:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D16E6606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qYZRgjps
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=pi
-	+nIvgRMxQtoOB9Dr8xj6TkdnHWyVSYqDtjRNLXP4w=; b=qYZRgjpsvBlDmGmlZO
-	GkmyPQMGPLkZXElyDxaIDgPqAYrBQ086KVZcKNznfSKtUgMebN/8pXKxcMzSfn5p
-	ZkMKyy3LIreRDS07IvHtndAziDJA9lVbvTcNiW9PSilZS5DMcyX6VG5z6xftZ0Jd
-	dTPPdUX49RgjEPX1VvdEeAzVs=
-Received: from user-ThinkStation-P920.. (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgDXHyTVWC1rcw69Mw--.1751S2;
-	Fri, 25 Dec 2026 01:39:34 +0800 (CST)
-From: Forest Huang <foresthhys@163.com>
-To: Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>
-Cc: Baokun Li <libaokun@linux.alibaba.com>,
-	Jan Kara <jack@suse.cz>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	linux-ext4@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ext4: roll back inode body after xattr update failure
-Date: Fri, 25 Dec 2026 01:39:33 +0800
-Message-ID: <20261224173933.2976765-1-foresthhys@163.com>
-X-Mailer: git-send-email 2.45.2
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=JlgYzykf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1798134245; x=1798393445;
+	bh=DszAcgCx76uzPp4kAoUifNT6bqQkzdYtIMYgSt05LXE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=JlgYzykfVtePezT2eHTNrVvAQAEdd0hQdeuLs32Obhg+mhVfhr8WAm/cwvpo+/MYT
+	 H7oVedxO9/I13PvtVg2Onj+RdvKIGTKZQZgnaf8m6rrnNGHzL92V+c8x17XIl9MA6i
+	 ipSxZXrIo1+H7KzC2efveYjaSlQARcr1sDpkN+kqkIWS05bjoUc6mVdPGN8c3pwVe0
+	 SrZY4PtF9LB7lrWnwmSLSWUngDmtI/1/lu+DOfzPMpb3/nIpIOV1oRe/EqF+M79yGc
+	 FdhedW1re3pp8DJMlkKBOyMcihTh2jWCQOiNlpXTT+EMZbPLzAiMV9W1JHJODaZqlz
+	 Sm26tGkmK38Xw==
+Date: Thu, 24 Dec 2026 17:43:58 +0000
+To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
+From: Yun Wang <arsenova@a7snv.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev, Zhao Li <enderaoelyther@gmail.com>
+Subject: [PATCH 6.12.y 0/4] Bluetooth: hci_serdev: fix hang when unbinding during setup
+Message-ID: <20261224174346.3616894-1-arsenova@a7snv.com>
+In-Reply-To: <2026-12-23-1-daily-reply-0005@kernel.org>
+References: <20261215115054.4052254-1-arsenova@a7snv.com> <2026-12-23-1-daily-reply-0005@kernel.org>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 829124647be6b6b4c800ecc505aa9190bfd61ace
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,353 +64,59 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PSgvCgDXHyTVWC1rcw69Mw--.1751S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWfJF4xZw4xGr1DGrykZFy3CFg_yoWkXr18pF
-	W3K34kAw45WryqgF40kr1UZ3Wa93ZrGr4UZrWxK34rAF1jqrn7tFyrtr1UCF4Yvr4kWa1q
-	qF4DGw1UZanxK3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07bU9N3UUUUU=
-X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC8hZxeGstWNYitAAA3z
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-When replacing an external xattr with a value that fits in the inode
-body, ext4_xattr_set_handle() updates the inode body before removing the
-old external entry. If the external update fails, the modified inode
-body remains in the buffer without an inode checksum update. A retry
-can then report success, and removing the inode-body entry can expose
-the old external value again.
+These are the backports for 6.12.y, on top of 6.12.123.
 
-Roll back the inode-body xattr data, cached xattr state, and inline-data
-offset on failure. Keep the new and old EA inode references for the
-whole update and undo their reference and quota changes when the
-operation fails.
+6.12.123 has 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in
+hci_uart_unregister_device()"). It fixes the oops I reported, but now
+unbinding hci_uart_qca while the controller setup is still running can
+hang forever. Patch 4 fixes that and needs patches 2 and 3. Patch 1
+keeps hci_qca from writing to the serial port after it is closed; 7.3
+and 6.18 already have it.
 
-Fixes: ac27a0ec112a ("[PATCH] ext4: initial copy of files from ext3")
-Cc: stable@vger.kernel.org
-Signed-off-by: Forest Huang <foresthhys@163.com>
+Tested on 6.12.123 in arm64 QEMU with KASAN and lockdep, hci_uart_qca
+bound to an emulated WCN3990 on a serdev UART. Boots that hung while
+unbinding during setup:
 
----
+  Unbinds per boot                    6.12.123   with the series
+  10, at fixed delays after bind       2 of 8         0 of 8
+  14, aimed at the baudrate change     4 of 4         0 of 4
 
-Environment:
-- Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24.
-- Kernel: Linux 7.4.0-rc7, x86-64, KASAN-enabled out-of-tree KVM
-  build.
-- Compiler: GCC 14.2.0, Ubuntu LLD 19.1.1.
+Unbinding after setup works too, in 3 boots with the series: adapter up,
+adapter down, HCI socket and "ibs" debugfs file held open, and 10
+bind/unbind cycles.
 
-Testing:
-- Unmodified kernel: the first xattr shrink returned ENOSPC; a retry
-  returned success, and removing the attribute resurrected the old
-  200-byte value.
-- Patched kernel: the first xattr shrink returned ENOSPC and the retry
-  also returned ENOSPC; false success and stale-value resurrection were
-  not observed.
-- ext4_xattr_test: 21/21 tests passed.
-- Full KUnit run with fs/ext4/.kunitconfig: 562/562 tests passed.
-- checkpatch --strict: 0 errors, 0 warnings, 0 checks.
+The older use-after-free I mentioned on December 15 is still there:
+qca_serdev_remove() powers the chip off while setup may be reopening the
+port. KASAN reported it in 1 of 15 boots without the series and in 0 of
+15 with it. Michael McAllister's pending series "Bluetooth: qca: Power
+off WCN3950 safely" (v4) [1] fixes it.
 
-Reproducer, config, and logs: 
-https://gist.github.com/ForestHYS/b96e22b8a3c8c2fff0e903f74c8c0d66
+The backports and the tests were done with the help of an AI assistant
+(Claude).
 
-The patch was prepared with assistance from AI.
+[1] https://lore.kernel.org/all/179571958163.81221.3368253997777320112.wcn3=
+950-poweroff-v4-0@michaelmcallister.org/
 
-diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
-index 277731c424a0..ff63345e841e 100644
---- a/fs/ext4/xattr.c
-+++ b/fs/ext4/xattr.c
-@@ -1647,18 +1647,29 @@ static struct inode *ext4_xattr_inode_lookup_create(handle_t *handle,
-  */
- #define EXT4_XATTR_BLOCK_RESERVE(inode)	min(i_blocksize(inode)/8, 1024U)
- 
-+struct ext4_xattr_ibody_undo {
-+	void			*data;
-+	size_t			size;
-+	struct inode		*old_ea_inode;
-+	size_t			old_ea_inode_size;
-+	struct inode		*new_ea_inode;
-+	u16			inline_off;
-+	bool			had_xattr;
-+};
-+
- static int ext4_xattr_set_entry(struct ext4_xattr_info *i,
- 				struct ext4_xattr_search *s,
- 				handle_t *handle, struct inode *inode,
- 				struct inode *new_ea_inode,
--				bool is_block)
-+				bool is_block,
-+				struct ext4_xattr_ibody_undo *undo)
- {
- 	struct ext4_xattr_entry *last, *next;
- 	struct ext4_xattr_entry *here = s->here;
- 	size_t min_offs = s->end - s->base, name_len = strlen(i->name);
- 	int in_inode = i->in_inode;
- 	struct inode *old_ea_inode = NULL;
--	size_t old_size, new_size;
-+	size_t old_size, new_size, old_ea_inode_size;
- 	int ret;
- 
- 	/* Space used by old and new values. */
-@@ -1755,13 +1766,26 @@ static int ext4_xattr_set_entry(struct ext4_xattr_info *i,
- 			goto out;
- 		}
- 
--		/* We are ready to release ref count on the old_ea_inode. */
--		ret = ext4_xattr_inode_dec_ref(handle, old_ea_inode);
--		if (ret)
--			goto out;
-+		old_ea_inode_size = le32_to_cpu(here->e_value_size);
-+
-+		/*
-+		 * The inode body may still be changed again by the external
-+		 * xattr block update.  Defer dropping the old reference until
-+		 * the entire xattr update succeeds so a failure can leave the
-+		 * original entry valid.
-+		 */
-+		if (undo) {
-+			undo->old_ea_inode = old_ea_inode;
-+			undo->old_ea_inode_size = old_ea_inode_size;
-+			old_ea_inode = NULL;
-+		} else {
-+			/* We are ready to release ref count on the old_ea_inode. */
-+			ret = ext4_xattr_inode_dec_ref(handle, old_ea_inode);
-+			if (ret)
-+				goto out;
- 
--		ext4_xattr_inode_free_quota(inode, old_ea_inode,
--					    le32_to_cpu(here->e_value_size));
-+			ext4_xattr_inode_free_quota(inode, old_ea_inode, old_ea_inode_size);
-+		}
- 	}
- 
- 	/* No failures allowed past this point. */
-@@ -1994,7 +2018,8 @@ ext4_xattr_block_set(handle_t *handle, struct inode *inode,
- 			}
- 			ea_bdebug(bs->bh, "modifying in-place");
- 			error = ext4_xattr_set_entry(i, s, handle, inode,
--					     ea_inode, true /* is_block */);
-+					     ea_inode, true /* is_block */,
-+					     NULL);
- 			ext4_xattr_block_csum_set(inode, bs->bh);
- 			unlock_buffer(bs->bh);
- 			if (error == -EFSCORRUPTED)
-@@ -2063,7 +2088,7 @@ ext4_xattr_block_set(handle_t *handle, struct inode *inode,
- 	}
- 
- 	error = ext4_xattr_set_entry(i, s, handle, inode, ea_inode,
--				     true /* is_block */);
-+				     true /* is_block */, NULL);
- 	if (error == -EFSCORRUPTED)
- 		goto bad_block;
- 	if (error)
-@@ -2301,9 +2326,97 @@ int ext4_xattr_ibody_find(struct inode *inode, struct ext4_xattr_info *i,
- }
- EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_xattr_ibody_find);
- 
--int ext4_xattr_ibody_set(handle_t *handle, struct inode *inode,
--				struct ext4_xattr_info *i,
--				struct ext4_xattr_ibody_find *is)
-+static int ext4_xattr_ibody_undo_start(struct inode *inode,
-+				       struct ext4_iloc *iloc,
-+				       struct ext4_xattr_ibody_undo *undo)
-+{
-+	struct ext4_inode *raw_inode;
-+	struct ext4_xattr_ibody_header *header;
-+	void *end;
-+
-+	if (!EXT4_INODE_HAS_XATTR_SPACE(inode))
-+		return 0;
-+
-+	raw_inode = ext4_raw_inode(iloc);
-+	header = IHDR(inode, raw_inode);
-+	end = ITAIL(inode, raw_inode);
-+	undo->size = end - (void *)header;
-+	undo->data = kmemdup(header, undo->size, GFP_NOFS);
-+	if (!undo->data)
-+		return -ENOMEM;
-+
-+	undo->had_xattr = ext4_test_inode_state(inode, EXT4_STATE_XATTR);
-+	undo->inline_off = EXT4_I(inode)->i_inline_off;
-+	return 0;
-+}
-+
-+static void
-+ext4_xattr_ibody_undo_restore(struct inode *inode,
-+			      struct ext4_iloc *iloc,
-+			      struct ext4_xattr_ibody_undo *undo)
-+{
-+	struct ext4_inode *raw_inode;
-+
-+	if (!undo->data)
-+		return;
-+
-+	raw_inode = ext4_raw_inode(iloc);
-+	memcpy(IHDR(inode, raw_inode), undo->data, undo->size);
-+	if (undo->had_xattr)
-+		ext4_set_inode_state(inode, EXT4_STATE_XATTR);
-+	else
-+		ext4_clear_inode_state(inode, EXT4_STATE_XATTR);
-+	EXT4_I(inode)->i_inline_off = undo->inline_off;
-+}
-+
-+static void ext4_xattr_ibody_undo_abort(handle_t *handle,
-+					struct inode *inode,
-+					struct ext4_xattr_ibody_undo *undo)
-+{
-+	if (undo->new_ea_inode) {
-+		int error;
-+
-+		error = ext4_xattr_inode_dec_ref(handle, undo->new_ea_inode);
-+		if (error)
-+			ext4_warning_inode(undo->new_ea_inode,
-+					   "dec ref error=%d", error);
-+		ext4_xattr_inode_free_quota(inode, undo->new_ea_inode,
-+					    i_size_read(undo->new_ea_inode));
-+		ext4_put_ea_inode(undo->new_ea_inode);
-+		undo->new_ea_inode = NULL;
-+	}
-+	if (undo->old_ea_inode) {
-+		ext4_put_ea_inode(undo->old_ea_inode);
-+		undo->old_ea_inode = NULL;
-+	}
-+}
-+
-+static int ext4_xattr_ibody_undo_commit(handle_t *handle,
-+					struct inode *inode,
-+					struct ext4_xattr_ibody_undo *undo)
-+{
-+	int error;
-+
-+	if (undo->old_ea_inode) {
-+		error = ext4_xattr_inode_dec_ref(handle, undo->old_ea_inode);
-+		if (error)
-+			return error;
-+		ext4_xattr_inode_free_quota(inode, undo->old_ea_inode,
-+					    undo->old_ea_inode_size);
-+		ext4_put_ea_inode(undo->old_ea_inode);
-+		undo->old_ea_inode = NULL;
-+	}
-+	if (undo->new_ea_inode) {
-+		ext4_put_ea_inode(undo->new_ea_inode);
-+		undo->new_ea_inode = NULL;
-+	}
-+	return 0;
-+}
-+
-+static int __ext4_xattr_ibody_set(handle_t *handle, struct inode *inode,
-+				  struct ext4_xattr_info *i,
-+				  struct ext4_xattr_ibody_find *is,
-+				  struct ext4_xattr_ibody_undo *undo)
- {
- 	struct ext4_xattr_ibody_header *header;
- 	struct ext4_xattr_search *s = &is->s;
-@@ -2331,7 +2444,7 @@ int ext4_xattr_ibody_set(handle_t *handle, struct inode *inode,
- 		*(__u32 *)s->first = 0;
- 
- 	error = ext4_xattr_set_entry(i, s, handle, inode, ea_inode,
--				     false /* is_block */);
-+				     false /* is_block */, undo);
- 	if (error) {
- 		if (ea_inode) {
- 			int error2;
-@@ -2355,9 +2468,20 @@ int ext4_xattr_ibody_set(handle_t *handle, struct inode *inode,
- 		header->h_magic = cpu_to_le32(0);
- 		ext4_clear_inode_state(inode, EXT4_STATE_XATTR);
- 	}
--	ext4_put_ea_inode(ea_inode);
-+	if (undo && ea_inode)
-+		undo->new_ea_inode = ea_inode;
-+	else
-+		ext4_put_ea_inode(ea_inode);
- 	return 0;
- }
-+
-+int
-+ext4_xattr_ibody_set(handle_t *handle, struct inode *inode,
-+		     struct ext4_xattr_info *i,
-+		     struct ext4_xattr_ibody_find *is)
-+{
-+	return __ext4_xattr_ibody_set(handle, inode, i, is, NULL);
-+}
- EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_xattr_ibody_set);
- 
- static int ext4_xattr_value_same(struct ext4_xattr_search *s,
-@@ -2422,6 +2546,7 @@ ext4_xattr_set_handle(handle_t *handle, struct inode *inode, int name_index,
- 	struct ext4_xattr_block_find bs = {
- 		.s = { .not_found = -ENODATA, },
- 	};
-+	struct ext4_xattr_ibody_undo undo = { };
- 	int no_expand;
- 	int error;
- 
-@@ -2486,10 +2611,15 @@ ext4_xattr_set_handle(handle_t *handle, struct inode *inode, int name_index,
- 	}
- 
- 	if (!value) {
--		if (!is.s.not_found)
--			error = ext4_xattr_ibody_set(handle, inode, &i, &is);
--		else if (!bs.s.not_found)
-+		if (!is.s.not_found) {
-+			error = ext4_xattr_ibody_undo_start(inode, &is.iloc, &undo);
-+			if (error)
-+				goto cleanup;
-+			error = __ext4_xattr_ibody_set(handle, inode, &i, &is,
-+						       &undo);
-+		} else if (!bs.s.not_found) {
- 			error = ext4_xattr_block_set(handle, inode, &i, &bs);
-+		}
- 	} else {
- 		error = 0;
- 		/* Xattr value did not change? Save us some work and bail out */
-@@ -2498,12 +2628,17 @@ ext4_xattr_set_handle(handle_t *handle, struct inode *inode, int name_index,
- 		if (!bs.s.not_found && ext4_xattr_value_same(&bs.s, &i))
- 			goto cleanup;
- 
-+		error = ext4_xattr_ibody_undo_start(inode, &is.iloc, &undo);
-+		if (error)
-+			goto cleanup;
-+
- 		if (ext4_has_feature_ea_inode(inode->i_sb) &&
- 		    (EXT4_XATTR_SIZE(i.value_len) >
- 			EXT4_XATTR_MIN_LARGE_EA_SIZE(inode->i_sb->s_blocksize)))
- 			i.in_inode = 1;
- retry_inode:
--		error = ext4_xattr_ibody_set(handle, inode, &i, &is);
-+		error = __ext4_xattr_ibody_set(handle, inode, &i, &is,
-+					       &undo);
- 		if (!error && !bs.s.not_found) {
- 			i.value = NULL;
- 			error = ext4_xattr_block_set(handle, inode, &i, &bs);
-@@ -2518,8 +2653,8 @@ ext4_xattr_set_handle(handle_t *handle, struct inode *inode, int name_index,
- 			error = ext4_xattr_block_set(handle, inode, &i, &bs);
- 			if (!error && !is.s.not_found) {
- 				i.value = NULL;
--				error = ext4_xattr_ibody_set(handle, inode, &i,
--							     &is);
-+				error = __ext4_xattr_ibody_set(handle, inode, &i,
-+							       &is, &undo);
- 			} else if (error == -ENOSPC) {
- 				/*
- 				 * Xattr does not fit in the block, store at
-@@ -2533,7 +2668,11 @@ ext4_xattr_set_handle(handle_t *handle, struct inode *inode, int name_index,
- 			}
- 		}
- 	}
-+	if (!error)
-+		error = ext4_xattr_ibody_undo_commit(handle, inode, &undo);
- 	if (!error) {
-+		kfree(undo.data);
-+		undo.data = NULL;
- 		ext4_xattr_update_super_block(handle, inode->i_sb);
- 		inode_set_ctime_current(inode);
- 		inode_inc_iversion(inode);
-@@ -2551,6 +2690,11 @@ ext4_xattr_set_handle(handle_t *handle, struct inode *inode, int name_index,
- 	ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_XATTR, handle);
- 
- cleanup:
-+	if (error) {
-+		ext4_xattr_ibody_undo_restore(inode, &is.iloc, &undo);
-+		ext4_xattr_ibody_undo_abort(handle, inode, &undo);
-+	}
-+	kfree(undo.data);
- 	brelse(is.iloc.bh);
- 	brelse(bs.bh);
- 	ext4_write_unlock_xattr(inode, &no_expand);
+Ibrahim Abdelkader (1):
+  Bluetooth: hci_qca: Do not write to the serial port after it is closed
+
+Michael McAllister (1):
+  Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
+
+Zhao Li (2):
+  Bluetooth: hci_serdev: serialize flush with transmit work
+  Bluetooth: hci_serdev: stop write_work before closing the port
+
+ drivers/bluetooth/hci_qca.c    | 14 +++++---
+ drivers/bluetooth/hci_serdev.c | 61 ++++++++++++++++++++++++++++------
+ 2 files changed, 61 insertions(+), 14 deletions(-)
+
+
+base-commit: 013075f5de70b3c9e3d12bd3fd15e18faad91552
+--=20
+2.98.0
+
 
