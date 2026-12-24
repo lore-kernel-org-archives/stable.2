@@ -1,96 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798153201;
-	b=dG/TnH5a0ioc+hSPpZkXjaCb9Nfdb8T9FrkAudeWoB9k0HgTzY7Kp0pYc6gEgc92wZS4
-	 C5LQOwH9HroPss4vCTCxKckZH0MIBqol6OX83RaeenOOf8oRTePRGLUBwk3MIeS80oK9y
-	 hUlve64qUyyjkoj6EME+P9+r7sapaETPonI3pHbEydWTa5FONmNZ9bM59vrweTtY+CATc
-	 M8oJHJbhtAqaMpzHrpdkPT+H+MNgv1GqUGOTfu2SDfT9cpk1CAIiD/c5QKSwJAUltkxAP
-	 Zfz34MddQj308arLYs0oPLJaOZzo5dqcFWA59LfOEjSdNuQ+XPplblXFwE6qUNoGVow==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798153201;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798154807;
+	b=bfbCJmxo9W1yHXc7zfkO6alVgPc07gSu+viLnR94Gp4ior+Rsnej62XVHJCxDdQSHB8k
+	 5sVxUXeNzqdg/LoMEGUhf2qa7Kj9nCUh3a7/eDZOyOAydTs8beZuFEF4He0lEoltJZZqo
+	 Q2XriwAbxMK0ZvTSwfNYOPk8xV8KNIslE7cjmdK9EwLzg9xNwUyyd/opfFTzAJPazV1Io
+	 RIdD86HotegtsfTCELjUrrXPtwniFRf/D5sEBwjuyBH/Gyv9dbeqtG6TOwR5r1R3p4UEX
+	 EhDXJidktnbHR+nsrC8i6WdYEY5v1FTPeJrnAAdQbI7sqYfooF/KRAAS7r+Kzwm4azw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798154807;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hcmbp8chjpQjzRlGgrUBz7nNFDzQOX3ONcZMRpOZ5jk=;
+	b=QNsJsexhpyQ39XE1O3dsx0o64t8p2VlcdxAy+ldC44/cq6i1vUpotLBvbbRTG1eYV1rL
+	 1BRg46o5n8UONDA+m1LdfnFFRE/MQp9LlyrXN9RCTM+VUrqR7faW0IXuwm8/EwKeZqSbC
+	 nijwFgdi1d5QKeLyz4tas141QfUPYEvgYkE1czAIJqdC6LXCGzgOauoY/2JDxsG7SGwzU
+	 QBvl794N3RSKJwcY4yaTbdn0OUYu0PU2fqjQX0wpHnrILs2wOc+AES/e0ddVkkgRE033h
+	 y3P1Ce0Hf4mrNg3okzStDVBwLU9VCmQlr5hOD2b60h6kSAviNJhS+O7DOedqjfJBcIQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UFKeFr8S;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6874606A31A;
+	Thu, 24 Dec 2026 23:26:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UFKeFr8S
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798154807;
+	b=T8Hy+kov7GZbsEcvCqxdtdeJ0Xnt+eM01qUZHmLogwoHnBhWzjELhvfTJATl6yJ6XHhE
+	 WdDtABhaxAhbLuvUjLkgdFVEhBWAss3VG1XVvcVESx8LstKdf+Wow3pDVBCl4BRsILTgh
+	 Qskmsrc+Nn7QRXr8M9WXmmc0q+Q8MXd6B5RHJcb0uYjY3Eag+2CYmkUb88n5vuI/Z9J6f
+	 4yBEHdj3CTXbTtDMdNHt22FJ/m0cjqUSdeyJCO2ZBvsrOiwZghYNDlnithtO0ARGG2+7x
+	 Tl97qTsXW7h0LI0FQ4L9V+silIeANlK2KUGkvkuWVeYdElhNCw5jONooAEA+DCJ9Hrw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798154807;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
 	 Content-Transfer-Encoding;
-	bh=uVHjVARfIeJMfZH+zYPyXZOMMTAGEmClz8huxwQj5ls=;
-	b=bqQb3vFkD6xyt/QLrxpnlTbrVwY7nbL8EeqTTUcRFBHmNMfXwdowW9VXQGHLaL3e4XSy
-	 eYxzlVkz5FElCjmzALQ7m02jL/es7t1xRRwREfInl0262BqivAIqJpANUDWnDcn5YK8YJ
-	 EQ9NyrTl0RjcaGy4A8KAioPLgumdwTv0W5+p57nVBJVpLcHcb/Xl4egiOGmPxcRuJybMy
-	 xJiwOab2FL/iH0+o15U/u3N89ciMLxcmvfbNtDNL0KxrNBSlDMbLr9dBPThKAFho+Ov7N
-	 hmouFJ9ru+TlQJsajQpQmOWNw1Tty1ONYkL9Xla+om6Hl7nuiezmR7lTR6rKCHcWYdg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HA+cV0WP;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	bh=hcmbp8chjpQjzRlGgrUBz7nNFDzQOX3ONcZMRpOZ5jk=;
+	b=3HhhQU5lAPlJLz/sT+ZBeRQPDgRLaLxJ5bKno6aD2wKeiFyIVx1ICSe/L8SOWGDARRJd
+	 QwxDFDQq/zYNw/rBZH9QqAAnTef7rc9yVk5QH7DCpRpfmSRUTBlIW/tDfo+795x1O+cYp
+	 IG+kc/N0Nkr3dA1svlAfHJmiQpVAD2zS+Oq+jF+L3ZtPf0xx0qqTZ1h0o6I/h8D89binD
+	 zmjSJKpKxZE1knuSknaYq19ZaVZb5OXMGMer+Pai82IU/htFhraVtPvN5lFjgoeEexmKP
+	 ItOWD9ZyqV4VZ4+nfeLU+Txkhb4llgY0tBVJo8bb9NntjJwmBU/F9Ab0lv9k16frCSg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDAAE606A31A
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 23:00:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDAAE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HA+cV0WP
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so1791068f8f.0
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 15:00:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798153199; x=1798757999; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uVHjVARfIeJMfZH+zYPyXZOMMTAGEmClz8huxwQj5ls=;
-        b=HA+cV0WPN8hQR/X+Dqclqs8T11dd4QhdIVmUaXa1+T6r9/eyZYsQ44M6hA6hMMyIph
-         5iaLNQQTdh7Oe0IMLm+BYkOzxkgsDgk7ifx+kqRAcMdh0gRPpZvXL/K/B9Fm/YVPTzgQ
-         OhCNj18kmq/kNKkmHJynoA9mKYgBnoi0xfYfgf1Y92plKE74XKucnncnZa5cbxsND8MI
-         wKb4LKoKbNBaDI9O+u3huONtTlHuMKuCsmpWf7/tirzEpbuQON0WmnSHRJb1zKFQVLBS
-         lFHQKLHy3rJkeW5nAiFpFmQfTG4YxFiscoiuhmAo3KTRBl9rylb70DXlmSte2arJoXv4
-         Nv6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798153199; x=1798757999;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uVHjVARfIeJMfZH+zYPyXZOMMTAGEmClz8huxwQj5ls=;
-        b=xojiP3tGkE/kMGVN+IX8uc8794I6WjcJywURwwt8y5xh7c59ZGaCc6kJBwt38bfJRr
-         /EcTdSN1VdXdp1sKe94hjP+eYVdLiHXhnTW75dO7eVVW+YSE5hk+0J6nkQ+fqtnOgKmD
-         19URAKzxnJft0R2L+5IPbHb5Yy0V/TNwusdLjtHBmZx0pE5c+qVBVc0S8URtBk+WPVJb
-         ZZdaJLCQJlEygaGnaxqW871XFVxQ6duS0EEx3mZ1tIV8+QTOcFyQ8U/7zhyN2eZph19R
-         qSfA/0exCkeDTJ/y952q80q0Nk7pfu4DLstURiivADCBuKDK5TLg3iGJ6WkrMrcKrA8g
-         UIoA==
-X-Forwarded-Encrypted: i=1; AL+hErGyIG/FdwWAIabVtsowKEyM0Nioe9o/JDduaKS86/tkvIZTa+bDzzonA8xujf7B4k8kf+iBAmk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMk/0giaf/EQ6UhOHENhG2BB3vk62ZMgjZclrfckAUQQjZc0Va
-	O1l+UYw/FDREwQOoKj76fqtrZzoykzkl+7LMt9pKqGtbbfnH5h8xYWet
-X-Gm-Gg: AZFdTZeKBiggkfMIPDFoFTHPrRoWSTUpMJfbKOsMxUWMmB3bMDaoMypg0yVEsM0A6y4
-	/CRbQZZ+QEuONd87NkHjqEnjEoe4ttJlhb0pXIp5jiAgpuvqqQGteeFFih8aDlaQCj3Ysrj9dJZ
-	F3ssOa0Q+rQkuZ4wfFTPCuux1qz+X9cbfDiYJqaE5lhgxFtga9ixJknq1mefhvuTw6n32Pvpkgo
-	DOBJL3r35Hk0j+SdVU5Gm/gDga5ct3GYR3XVC80GYCVNyjYc/oY1plLNph4nq4xmtsqnCau7unb
-	It5gy+QlH6b8HxSU9p/uzw+q9vG9DOUrMAo7kL9fx+l1zT/QHnBJGXkKbVs5/89HYD/SmxsP1nx
-	Cd/3iHMhWIazEschfL2kAAMjFexe4+ThYpCiij5uhXvxUsNV35vuvqkAmvZ5enA6xl9JNTfNAZ7
-	VGHzq/+eJOX9bp495KVB5hIac+x0/SlbqFV3LB3u2mBbTsqUtFKYxUoLC8G15htmUM9Rifg+lf9
-	Qwk5R8FD8BGtFol/kxuoGkQiWaWlE2m7o8REgbu02LZQ6ulRIx//FtRaAXoYgXlrvLDGJ9Bgt3J
-	37Lhz3y9JBqHzBascbBk7A3ta6OZ2pZbzIcn472KYQ8TG0k21ro6h7PeAD/3cJelE8c=
-X-Received: by 2002:a05:600c:83c4:b0:4bb:b6a5:3747 with SMTP id 5b1f17b1804b1-4bdcf8a0addmr158128685e9.18.1798153198885;
-        Thu, 24 Dec 2026 14:59:58 -0800 (PST)
-Received: from dev1.kernelcare.com ([2a01:4f8:172:1c85::2])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm482446615e9.13.2026.12.24.14.59.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 14:59:57 -0800 (PST)
-From: Andrey Misiurov <andrey.misyrov@gmail.com>
-To: Alasdair Kergon <agk@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>
-Cc: dm-devel@lists.linux.dev,
-	Jay Vadayath <jay@artiphishell.com>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Andrey Misiurov <andrey.misyrov@gmail.com>
-Subject: [PATCH] dm-raid: bound array_position by the device limit, not raid_disks
-Date: Thu, 24 Dec 2026 23:59:36 +0100
-Message-ID: <20261224225936.66668-1-andrey.misyrov@gmail.com>
-X-Mailer: git-send-email 2.43.7
+	by smtp.kernel.org (Postfix) with ESMTPS id 847301F000D9;
+	Thu, 24 Dec 2026 23:26:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798154807;
+	bh=hcmbp8chjpQjzRlGgrUBz7nNFDzQOX3ONcZMRpOZ5jk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=UFKeFr8StxzeqIFb+mYh5+2LMTppJE4NIEqG1rPRAC/BM5//YP1ye0q6jeyngr9rQ
+	 W9+lDWJBnDuNg57qcHcOR30uAGywtHMJHuduBoe7EDHJQzeAINFnc8P2bz6tIOhh0l
+	 4fy30DvQFZRHnIucqBibwfZMfuNz3d2uNP6qGECLKYtbFx/Kfyonsbof2k8Dp1lPIN
+	 QV1XSApGnKwz+y4tKFrx6aXhYLpLvRDDwwyMMlwomx7quND6sJY47RBB7EZ/g72bKv
+	 Tp0BHbj08tB1TQ7ZukKIxhYI7cLAMcZifDhD7p6T4sfLGvQJrCCh6TA74a6Cj6O1og
+	 IlxARMpQbka7Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DC1B757713;
+	Thu, 24 Dec 2026 23:26:45 +0000 (UTC)
+From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Date: Fri, 25 Dec 2026 08:26:46 +0900
+Subject: [PATCH] xfs: fix extent size hint checks for freed realtime inodes
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,67 +82,99 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261225-xfs-free-inode-hint-v1-1-c9c815d65256@samsung.com>
+X-B4-Tracking: v=1; b=H4sIADWqLWsC/x2MywqAIBAAfyX23EJrD6lfiQ5Wa+5FQyOC8N+Tj
+ jMw80LiKJxgql6IfEuS4AtQXcHmjD8YZS8MqlEDKdXjYxPayMX7sDM68Rf2oyYmMrpbWyjlGdn
+ K81/nJecPPYbD2GUAAAA=
+To: Carlos Maiolino <cem@kernel.org>
+Cc: linux-xfs@vger.kernel.org, Dave Chinner <dgc@kernel.org>, 
+ "Darrick J. Wong" <djwong@kernel.org>, pdaejun@gmail.com, 
+ stable@vger.kernel.org, Daejun Park <daejun7.park@samsung.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798154805; l=2539;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=RaXMnxj7RueAp1wwTgjM4ifU48eOtive9TtjoAMJZ/g=;
+ b=xTlQcA1umY7e2C7VocjtrVdi1YWS+7XmJtxTv5BieL+cCs0ww/el11tabCYNhAo5q6zdKPkKP
+ mxsaaib5WvuD0V15Nizw/c0p0cGJXl/QFDfl29QLSDLLNodI3k/tRpv
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+Reply-To: daejun7.park@samsung.com
+Content-Transfer-Encoding: 7bit
 
-Commit 11b5cd14c0ee ("dm-raid: bound array_position before indexing
-failed_devices") made super_init_validation() skip any @role that is
-negative or >= rs->raid_disks, to stop it from indexing past the
-failed_devices bitmap. But @role is the superblock array_position, and
-it can be a valid device number that is >= rs->raid_disks once the
-array has shrunk. dm-raid accepts a
-raid1 (or raid10-near) table with fewer legs than the superblock
-records, so a leg that sat at a high position can come back after the
-set shrinks.
+From: Daejun Park <daejun7.park@samsung.com>
 
-When it does, the new bound skips the leg: test_bit(role,
-failed_devices) is never reached, Faulty is not set, and
-super_validate() leaves In_sync set and recovery_offset untouched. The
-returning leg still carries a superblock that says it is in sync, so no
-resync runs and raid1 can serve stale data from it. Fail leg 2 of a
-3-leg raid1, write new data, then reload with 2 legs and old leg 2 at
-index 1: the leg is accepted as in-sync and its stale data is read
-back.
+Freeing a realtime inode clears the realtime flag but keeps the data and
+CoW extent size hints. If a hint is larger than half an AG, the inode
+verifier then rejects the free inode. Log recovery fails with "Bad
+dinode after recovery" and the filesystem can't be mounted. A V4
+filesystem shuts down when the inode is reused after a remount.
 
-Reject only a @role that would index out of bounds, and let a valid
-but out-of-range position fall through to the existing reposition and
-Faulty handling. MAX_RAID_DEVICES is the md device limit and the real
-upper bound for a device number.
+Nothing uses the hints of a free inode, so stop checking them.
 
-Fixes: 11b5cd14c0ee ("dm-raid: bound array_position before indexing failed_devices")
-Cc: stable@vger.kernel.org
-Signed-off-by: Andrey Misiurov <andrey.misyrov@gmail.com>
+Fixes: 7d71a671a2d9 ("xfs: verify extent size hint is valid in inode verifier")
+Fixes: 4de1a7ba4171 ("xfs: apply rt extent alignment constraints to CoW extsize hint")
+Cc: stable@vger.kernel.org # v4.18
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 ---
-Found while reviewing 11b5cd14c0ee. Reproduced on 7.4.0 with dmsetup:
-a 3-leg raid1, leg 2 failed and written, then reloaded as 2 legs with
-old leg 2 at index 1. Before: "raid device #2 now at position #1" then
-a resync; after 11b5cd14c0ee: status AA immediately, 65536 check
-mismatches, leg 1 reads back stale data.
+Reproducer, on a 1 GiB data device with 4 AGs and a realtime device:
 
-11b5cd14c0ee closed exactly the stack out-of-bounds read its fuzzer
-reproduced (array_position == 256), but a valid array_position past a
-shrunk raid_disks is a legitimate reorder case that was not exercised,
-so the new bound turned a bounds bug into a silent-data regression.
+  xfs_io -R -f -c "extsize 256m" $mnt/f
+  rm $mnt/f
+  xfs_spaceman -c "prealloc -s" $mnt	# waits for inode inactivation
+  xfs_io -x -c "shutdown -f" $mnt
+  umount $mnt; mount -o rtdev=$rtdev $dev $mnt
 
- drivers/md/dm-raid.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+xfs_repair has the same check through libxfs. After a clean unmount it
+reports "free inode N contains errors" for such an inode. A new xfs test
+follows separately.
 
-diff --git a/drivers/md/dm-raid.c b/drivers/md/dm-raid.c
---- a/drivers/md/dm-raid.c
-+++ b/drivers/md/dm-raid.c
-@@ -2420,9 +2420,12 @@ static int super_init_validation(struct raid_set *rs, struct md_rdev *rdev)
- 		 */
- 		if (!test_bit(FirstUse, &r->flags) && (r->raid_disk >= 0)) {
- 			role = le32_to_cpu(sb2->array_position);
--			/* Bound @role before it indexes the failed_devices stack bitmap. */
--			if (role < 0 || role >= rs->raid_disks)
-+			if (role < 0)
- 				continue;
-+			if (role >= MAX_RAID_DEVICES) {
-+				rs->ti->error = "Invalid array_position in superblock";
-+				return -EINVAL;
-+			}
+Without the patch the mount fails for extsize on V4 and V5, and for
+cowextsize on V5 with realtime reflink. With it all of them mount, and V4
+reuses the freed inode. No new failures in fstests -g auto, with and
+without a realtime device.
+---
+ fs/xfs/libxfs/xfs_inode_buf.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/fs/xfs/libxfs/xfs_inode_buf.c b/fs/xfs/libxfs/xfs_inode_buf.c
+index 8c9d296ebf..a981695fff 100644
+--- a/fs/xfs/libxfs/xfs_inode_buf.c
++++ b/fs/xfs/libxfs/xfs_inode_buf.c
+@@ -884,7 +884,10 @@ xfs_inode_validate_extsize(
+ 		return __this_address;
  
- 			if (role != r->raid_disk) {
- 				if (rs_is_raid10(rs) && __is_raid10_near(mddev->layout)) {
+ 	/* free inodes get flags set to zero but extsize remains */
+-	if (mode && !(hint_flag || inherit_flag) && extsize != 0)
++	if (!mode)
++		return NULL;
++
++	if (!(hint_flag || inherit_flag) && extsize != 0)
+ 		return __this_address;
+ 
+ 	if (extsize_bytes % blocksize_bytes)
+@@ -956,7 +959,10 @@ xfs_inode_validate_cowextsize(
+ 		return __this_address;
+ 
+ 	/* free inodes get flags set to zero but cowextsize remains */
+-	if (mode && !hint_flag && cowextsize != 0)
++	if (!mode)
++		return NULL;
++
++	if (!hint_flag && cowextsize != 0)
+ 		return __this_address;
+ 
+ 	if (cowextsize_bytes % blocksize_bytes)
+
+---
+base-commit: 22d6f14a698a1c2d5cc96be523c466e928016272
+change-id: 20261225-xfs-free-inode-hint-5971e11a74b3
+
+Best regards,
 -- 
-2.40.1
+Daejun Park <daejun7.park@samsung.com>
+
+
