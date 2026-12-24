@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798129270;
-	b=v8Sv08T7bwteBXEe4Kg1r3EIbAg+VBSTvBf8MyO4I3Ex8N0OO3urRLyxdR6ww7bQJmYi
-	 In8Kte9g4fKyrFb4s2IPY9PsZBRFcU8v6685o15Ry+YBAB1H5S4yQkavV9815T8MISV8v
-	 +SAOJYgaW03HLNKWmxZR3+fyg7DSQ7IAWv1H0GCx4xiv4l4/CAFZenpJxst1B7QmHJuoK
-	 zDZZXCplqwIJMqm5SrCkZ4ynC3QKS4XswO6oV2xm5EK3FoYcPEm2RN9fmHvyECDOfl9II
-	 2DicJI3BaatgCzT7mZGR539FSebGNRdmUqKrh0RqwurL+fCAqWr/qKk2ShP+v2dDAHg==
+	t=1798129391;
+	b=3cx7NIZja2PfWnKDCvaBrJSoWYO/gyZNrPy08/zfMiaf4fKUfhfYrt4CyJNvErhUpbkP
+	 Q5FhyoVqXz3FWFA1G2zQPPEqTk3+j71Dh8pPKIooRMx0L3O/JszpQRoWuN/akWkhYDWuQ
+	 qJBqboKsDiXcVfaKDq4YsUsO7tjwTPN5IuppOtR44lkzPIHMqlKAIeUC2WWAWzUZ8YRas
+	 SXkXl4h+zgyyb9cdRUZV8VHwx7cBxlz5lkak72SWCBI5SafHCSGU+f9J8f+A4B4bl/SzS
+	 3bgnkCrAasEYxlZwJC89KvmdHKjYNCr3BV9CE5MfkSe+wafttFjDXKjJ6b7bPwU7qGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798129270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798129391;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tlkk91zlIxyLaNssXC0qaVdJYExl1uUhFiuwquJ1Hw8=;
-	b=CFHaG/USP0k/LPp5T9qMgZvgTIr1Ja2BL9ICr19heSMLGNp5h4Z1Mu66xtMHAJNHkDXm
-	 RaiuTxzZ+Innq/ig66K1qF+RFWAir+7l2Xv3/8AuCZ6FZTv9DZw6cFGpHoN4joPh8rgZ8
-	 O6XpKAkhv2eiilQN6AMJx05uLfRlwABX7xr1d3ZeSDojD+1r24c1fJOvvC8zyVHmCeiUe
-	 kC0hsuz5VKXXEHIolQVU0WK2lRYEd1n47mIgSE5BoHMr7YcQrPeYac/rmfBSfLL55Lxgk
-	 7NKwUPOLzqJ9Qk9XnKZEL1gpxoim6me2SMD/pisr5fp10BirU2CkD0G+qnyq5NsCcrg==
+	bh=FkiHhNzOR8ATHgrplPvxJ4eRcUasAINC5QPiOCYfjLA=;
+	b=NuHK3DJHiqKw28VYqTq2j4QubHSPDoZggLI2YPmpnI/pO/rvsgD9kSdThumklFqwenDB
+	 VEr+kQ2BhhUOGc3RIeN4RguRCRkSzp/3z2Rz1B+TVNcQqvo3dwxwJNMg1MysucJ7MeUud
+	 Cw24XPNGOD8h7S1C55tBkgxarVskEA359FE1t+xTGMOosa8qPo7KezwDn6Mco5Q6zSCLA
+	 9arhBpRMelfd5jqDZNdGXFN+Ukq33NvUJLctCgUpCvR+X3ZNkvJ8uJ8BvM5dF1KniaA+7
+	 jPKSMr008dR+HdWfGDEhzn74fi4JEoZXywRO/JIJ1Jmc6BkM+6fsa/zw95RFb7kZ7PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bmowv0hA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAwNNFc6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D90C9606A31A
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 16:21:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26768606A31A
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 16:23:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bmowv0hA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 932221F000D9;
-	Thu, 24 Dec 2026 16:21:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAwNNFc6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7DA71F000D9;
+	Thu, 24 Dec 2026 16:23:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798129270;
-	bh=tlkk91zlIxyLaNssXC0qaVdJYExl1uUhFiuwquJ1Hw8=;
+	s=k20260515; t=1798129391;
+	bh=FkiHhNzOR8ATHgrplPvxJ4eRcUasAINC5QPiOCYfjLA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Bmowv0hADYnGNGvp6og5ZRh9oSk5iTZAOcH1xiDUBhq+SiIYmYFz25t23mGsZ+GSn
-	 VZztY1eunL/zI+FnAbPHLcz7XZ/DXFnKh/qYPh2oLcgsTsDjOKcEo9he3/I5AKT/wQ
-	 KihHYF/dnRoBAAgDAu0NDrFNRBb8o6+yq5dllubcRN+PwtpolR1KiceGAt2Mk/pN9z
-	 JPChmcRG3JBMbXN+5FahuhtqiZycDV5MIPXjxxedgwwgVpUVcpbvXipHyP37EIhBb9
-	 bIuxgM+Qy3NvHhA35hm+7AiJj2TAqabFpNRIRfCg84DYaKw2a54waVp9dE4fTeYEic
-	 O+FKDDLfdh4PA==
-Date: Thu, 24 Dec 2026 16:21:04 +0000
+	b=kAwNNFc60BMXBqeMCBaV37D1mCTcJVV/TwOli1irPEVGzVZLJlYLJb8t8rsUAKmOu
+	 Q4dc70unGdg/5lohpZmZPZyPTAPvFmUWD1elTA05v1MM9WuNJZvhYS72yQVY8jWzNv
+	 HWTpeUGXt9F/WxpT0zxgE0kyMAKfsg+jahoCBHTj9sRUU2B6OjU5eXaZ8K1DITeokd
+	 fi6Dk6+zbfdw6sgQPEBSgMB8OtMr8rcP80ehACZreNC4NkIaB16bQMCl3Lx2QHVNeh
+	 +vFEtsuvHVvkAIaO9zOOgWkSrV3k+DcIL57EYwrjDqtIRKODa/qaM17LA5L5uOO3W1
+	 4Yr0bWZGMtDxw==
+Date: Thu, 24 Dec 2026 16:23:05 +0000
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: "Liam R. Howlett" <liam@infradead.org>, 
+Cc: Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
 	Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
 	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Gregory Price <gourry@gourry.net>, linux-mm@kvack.org, 
-	Manas <manas@hacktron.ai>, stable@vger.kernel.org
-Subject: Re: [PATCH v2] mm/mmap: reset page offsets of MADV_WIPEONFORK VMAs
- on fork
-Message-ID: <ay1GX2pDJuPSkHf3@gremlin>
-References: <20261218-fix-dup-mmap-pgoff-v2-1-1f9e0e4284a8@kernel.org>
- <2e80f701-3377-4d9d-8303-d38950f29d79@kernel.org>
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	Hang Zhengyang <hang.zhengyang1010@gmail.com>, stable@vger.kernel.org, Rik van Riel <riel@surriel.com>
+Subject: Re: [PATCH v2] mm/mincore: use correct swap entry for large swapped
+ out shmem folios
+Message-ID: <ay1GwWQbBvDJjTSO@gremlin>
+References: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
+ <1e82acdf-63fc-43ce-b57e-ba9022a0b9a3@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,50 +64,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <2e80f701-3377-4d9d-8303-d38950f29d79@kernel.org>
+In-Reply-To: <1e82acdf-63fc-43ce-b57e-ba9022a0b9a3@kernel.org>
 
-On Fri, Dec 18, 2026 at 11:31:58PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/18/26 12:25, Lorenzo Stoakes (ARM) wrote:
-> > On fork, dup_mmap() clears the anon rmap of a MADV_WIPEONFORK VMA in the
-> > child, leaving it unfaulted, but retains the parent's page offsets.
+On Wed, Dec 16, 2026 at 09:31:02PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/15/26 17:46, Lorenzo Stoakes (ARM) wrote:
+> > A swapped out large shmem folio is stored in the page cache as a single
+> > multi-index entry, which however contains the swap entry of its first page
+> > only.
 > >
-> > If the parent VMA was faulted in and then mremap()'d, this violates the
-> > invariant that an unfaulted anonymous VMA has page offset equal to
-> > vma->vm_start >> PAGE_SHIFT, triggering the assert in assert_sane_pgoff()
-> > should the child VMA subsequently be split.
+> > mincore_page() as a result incorrectly looks up this entry for every page
+> > in the folio's range and checks the swap cache for the first entry only,
+> > thus misreporting residency.
 > >
-> > Reset the page offsets when clearing the anon rmap.
+> > This is an issue as the swap cache may contain only some of the folio's
+> > pages if it is partially swapped in.
 > >
-> > Since this operation is repeated in a number of places, introduce
-> > vma_reset_anon_pgoff() to abstract it.
+> > For instance, madvise(..., MADV_WILLNEED) could read in only the first page
+> > of a folio, after which mincore() reports the entire range as resident.
 > >
-> > Note that in each case, if the VMA is file-backed, the page offset must
-> > remain the same. Only pure anonymous VMAs have their page offset reset. The
-> > anonymous page offset, however, is updated each time.
+> > Fix this by introducing shmem_swap_entry() and using it in mincore_page().
 > >
-> > MAP_PRIVATE file-backed mappings also retain their page offset, as this
-> > indexes the file whilst the anonymous page offset indexes into CoW'd pages.
+> > This function looks up the entry and its order under the i_pages lock and
+> > offsets the swap entry to that of the page at the specified index.
 > >
-> > Despite my best efforts there are still 'special' VMAs - that is VDSO,
-> > VVAR, etc. - these have no file, but are not anonymous, and thus correctly
-> > retain their page offset.
+> > While here, de-duplicate shmem swap sub-entry lookup with
+> > shmem_swapin_folio() in shmem_swap_sub_entry().
 > >
-> > Add a check asserting that no VMA undergoing reset has an anonymous reverse
-> > mapping - as resetting a VMA which has folios pointing to it would be
-> > incorrect.
+> > Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+> > Reported-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+> > Closes: https://lore.kernel.org/all/20261206042154.2023282-1-hang.zhengyang1010@gmail.com/
+> > Cc: stable@vger.kernel.org
+> > Reviewed-by: Rik van Riel <riel@surriel.com>
+> > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> > ---
+> > v2:
+> > * Factored out a helper for offsetting into a large swap entry and used it in
+> >   shmem_swapin_folio(), as per Baolin.
+> > * Collected Rik's Reviewed-by, thanks.
 > >
-> > Since MAP_PRIVATE-/dev/zero is now fully anonymous there is no need for a
-> > separate vma->vm_file check.
-> >
-> > Fixes: 613562c29fa6 ("mm/vma: introduce and use vma_set_pgoff()")
-> > Reported-by: Manas <manas@hacktron.ai>
-> > Cc: stable@vger.kernel.org  # 7.3.x needs !vma->vm_file check in vma_reset_anon_pgoff()
-> > Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-> > Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+> > v1:
+> > https://lore.kernel.org/r/20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org
+> > ---
+> >  include/linux/shmem_fs.h |  1 +
+> >  mm/mincore.c             |  5 +++-
+> >  mm/shmem.c               | 66 ++++++++++++++++++++++++++++++++++++++++++++----
 >
-> Jup, looks good, thanks.
+> This is ... mostly shmem.
+>
+> So I will take this through core.git ... once we approach the new year :)
 
-Thanks, will queue in VMA tree! And test out the process a bit...
+Ah OK, was wondering if it made sense to take through the VMA tree, but
+yeah... that diffstat answers the question I think :)
 
 --
 Cheers, Lorenzo
