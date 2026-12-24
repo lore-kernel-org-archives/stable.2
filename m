@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798136907;
-	b=NifNmEGKxfR7isaQLXb3IAzmJyiyUhsmUSmPzi255/rNCbhutO/dEovYMJoBWIvxRLWU
-	 5e32FOoR0r67I3noyLGZUvphgCAqqisjRob1oMfJ/tSt9sCdqBARVLIZ1fF97NAog9QV2
-	 C+B8yFCv+T4miEN9bLLt+iVAf6+PyaSlXsGrCKjCIKeCuZLN6Me3T9RPovQ+fPo9QhQbG
-	 9kNVDJcbBDhE3t+MrEpwrOEnIzVDqvhOcVPqgE+afyBp8mN5iu7lfH7i2J+8QrM5WRoY7
-	 fvUYEMLfHXGh7/L3zqmmPm9s4AGYycXuBIPVwmuskCzHzOt1twvaa7LALBC5dApdFDQ==
+	t=1798137109;
+	b=3V0hB1HBiUmq0P+DEmIXq0QaVopyOXQbfWAOnNxXXLu9g2hFp/0xuF5MdL7Ga48vbni7
+	 9gPl1yMHLNxHXhp0w8v0C9ACSHncK04gxw5crnN/V386gslV9tfoDfDIA53ADyLGGvfac
+	 NrTFNbKzI8E1/chWTa6+vgWcgtdarj06JJBa4lGWYjRSG1+vCUEu4ui5/vj8tSx8ffEP2
+	 2xibx3gpE7JeijAY1fqj/acsDky8/xAFRsW7i56cCLbNRNiTKSEgjlUyTxX7IeGYVCqGL
+	 hey6fPx3Xvxbi4da5kZ5F54rsxJ8/nl+rlac76W8Smj13xF9T2L8e08f5EAp8OBOmkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798136907;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=1qoCZ6/3rr/K1zspEORMuh1A1WR/8r0tAY2/p9GchYE=;
-	b=wW3tNGPA+SdTPO+a1omQdxmx79tNT2zhJV94eK1u8TyDEf5rrt5C4hNVMMvZdCa4dXk7
-	 HFPUZ3P6CCWHAjHjF18eaFG72BEX7tdlallIv/zljKv7a6Qm3Md6PoMv19CDyYCnn9Kh5
-	 R/xc37FNCdpL0K/5Q3fb1ui+BSPRNh5zvBKVYpRZ5b+0nRUsEuoarylVC595J9hsubpJy
-	 4wjPb4MvND3XAGGCt8QvR3aommd6RFIgrqk0Bzc57u9bCtLGZcFJLgX0r1vpXt6QOI9Rp
-	 KKp2UwFYnrH26EdxIexnc1J+9JLnM47K4TAz5bYhuDotx+qxKOF2rWFOZ53RowKtokw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798137109;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=rU3bMHcCqp8/xlDU/Fy7+PR/iZnbzdK3/f2llmuUzuk=;
+	b=QrCRBFneBLl5Gpkc5tcE1rIS2HBpA9fJuQX8844/bDMGqE6Fn2lH7d2Juhgl/kArPdqZ
+	 ohFZWyV+FQLImnZ4CdcJi1/zRwrcj9ACMGshOx7yD4EcfIuHteH9BdG1S7lOS+uq/K4Zc
+	 RuPkKQufgmUlaK06riCx5r6+AcwAHOFF2XhxAVPAU6TlPtKKBiKmAcQhTqA/LFWO6mV++
+	 F7G5s9+pXUYTCvS5xfgNKbTxlwNOmD5zoAFR/TOTnHfS7/TbukNNa8GRy9SGwtSFaXy9L
+	 eoEvFH6YMBx9jCEK4QZwQA817/YKihO4cATKSJpE1JY2UkZRtlt9QjlYnyfybPu2YNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=softbase.tech;
-	spf=pass smtp.mailfrom=softbase.tech;
-	dkim=pass header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=T4EbmmRL;
-	arc=none smtp.remote-ip=185.70.43.171
-Received: from mail-43171.protonmail.ch (mail-43171.protonmail.ch [185.70.43.171])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ww14QB4b;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BFFF606A33F
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 18:28:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BFFF606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=softbase.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=softbase.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C701C606A31A
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 18:31:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C701C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=T4EbmmRL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=softbase.tech;
-	s=protonmail; t=1798136904; x=1798396104;
-	bh=1qoCZ6/3rr/K1zspEORMuh1A1WR/8r0tAY2/p9GchYE=;
-	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=T4EbmmRLWhZZn0cLY4hspvdMz/wy3HzvghMrxDmM5mUXUL8yDa/pRI4Ushy35g5m4
-	 NM7phmXh6jQHHGNDxJZn/fdsQIaRi6FQuaOxS2Yw9WZqJyikPi5fKU/bs0LmOqZ/ec
-	 VFPeAcbL00jouXF8x4UB+fx7zSlD71o7EZoJZroP7RASUqoAa2LV9sQAhbsckBvuJ/
-	 34+paAf0ZGjltRGwjBLyjhVZjg5N65QSPmhZK+O/6SLXgYbxpFqOlBWWmgBHvmst3y
-	 Y8bILo4skpC1VIrHtk4lwg2aVWQDURgmwBnie9lF4bZ6/ddsZk+T9tdAznKyMfzr4W
-	 tcHaLo+fjUbrA==
-X-Pm-Submission-Id: 4jwHRp6Ym6z1DF7h
-From: "Beat M. Liechti" <beat@softbase.tech>
-Date: Thu, 24 Dec 2026 19:28:16 +0100
-Subject: [PATCH v5 3/4] drm/msm/dpu: don't reassign resources on color
- management changes
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ww14QB4b
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=rU
+	3bMHcCqp8/xlDU/Fy7+PR/iZnbzdK3/f2llmuUzuk=; b=Ww14QB4bgDKwnJ4gAN
+	XMEN7Ix3arAjTO3yd/0U/JKRwQRd2PN1S94e3SfD5P1Dwzeexih7Lm3O1EZxuB6p
+	asdQU4zTKXdAbr/QUTcDVm2f3V6auxmCTJgI+tctplFAr3P8tqWBPXqSeQSGctUt
+	bj+A5/29XwL0zeKwOUWlpcwII=
+Received: from user-ThinkStation-P920.. (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgCX+TX2ZC1rl2aeNw--.52634S2;
+	Fri, 25 Dec 2026 02:31:19 +0800 (CST)
+From: Forest Huang <foresthhys@163.com>
+To: Jaegeuk Kim <jaegeuk@kernel.org>,
+	Chao Yu <chao@kernel.org>
+Cc: Eric Biggers <ebiggers@google.com>,
+	linux-f2fs-devel@lists.sourceforge.net,
+	stable@vger.kernel.org
+Subject: [PATCH] f2fs: update inode size before syncing direct writes
+Date: Fri, 25 Dec 2026 02:30:44 +0800
+Message-ID: <20261224183118.3349094-1-foresthhys@163.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,117 +61,91 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-dpu-no-resource-swap-v3-v5-3-986dfb46f037@softbase.tech>
-References: <20261224-dpu-no-resource-swap-v3-v5-0-986dfb46f037@softbase.tech>
-In-Reply-To: <20261224-dpu-no-resource-swap-v3-v5-0-986dfb46f037@softbase.tech>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Federico Amedeo Izzo <federico@izzo.pro>, 
- Zhongyuan Zhang <zhongyuan026@gmail.com>, 
- Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>, 
- Tyler Baker <tyler.baker@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, "Beat M. Liechti" <beat@softbase.tech>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgCX+TX2ZC1rl2aeNw--.52634S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJF48Ww45GFy3tFy8Gr45Wrg_yoW5AFW8pr
+	yYga15trs5K3y8Wwn7Ka18W3WFgFn7JrW7XrZ8X3WkZw1qv3WFqF1IyFyYvF45Jr93Xw1Y
+	qr4v9as5u3yDZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07bOVysUUUUU=
+X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC8hd8g2stZPeeMAAA3h
 
-Since commit 39a750ff5fc9 ("drm/msm/dpu: Add DSPP GC driver to provide
-GAMMA_LUT DRM property"), dpu_crtc_atomic_check() releases and reserves
-the hardware blocks of a CRTC whenever color_mgmt_changed is set, not
-only on a modeset. A commit that merely replaces the GAMMA_LUT or CTM
-blob of an active CRTC can therefore move that CRTC to a different
-CTL/LM pair without disabling and re-enabling the pipeline, and the
-hardware keeps scanning out through blocks the driver no longer
-considers in use.
+f2fs_dio_write_iter() updates i_size and sets FI_UPDATE_WRITE only
+after calling iomap_dio_complete().  However, iomap_dio_complete()
+invokes the filesystem end_io callback and then runs
+generic_write_sync() for writes that need synchronous completion.
 
-This is easy to hit with GNOME/mutter on a laptop driving an external
-display: closing the lid disables the eDP CRTC, and in the same atomic
-commit mutter sets new color blobs on the still active HDMI CRTC. With
-drm.debug enabled, dpu_rm_reserve() moves the HDMI CRTC from CTL_1 to
-the just released CTL_0 while its encoder is neither disabled nor
-re-enabled. A few seconds later the display SMMU reports context faults
-at the refresh rate and the external screen fills with garbage. Opening
-the lid again leads to a stream of "vblank timeout" and "frame done
-timeout" errors and the machine has to be power cycled.
+For an extending O_DIRECT write, the sync path can therefore write the
+old i_size to the inode before f2fs_dio_write_iter() publishes the new
+size.  The same ordering leaves FI_UPDATE_WRITE clear for an in-place
+O_DSYNC overwrite, which can cause f2fs_do_sync_file() to skip the
+flush needed on devices without FUA.
 
-Color management affects the topology in only one way: every mixer
-needs a DSPP when either CTM or GAMMA_LUT is set. As the DSPPs are
-always reserved together with their mixers, stop reallocating resources
-on a bare color_mgmt_changed, and instead require a full modeset in
-dpu_crtc_check_mode_changed() when CTM or GAMMA_LUT is set on a CRTC
-that has a mixer without a DSPP. This relies on mixers[].hw_dspp being
-cleared for such mixers, see the previous patch.
+Update the inode size and FI_UPDATE_WRITE in the end_io callback after
+checking for I/O errors and before iomap calls generic_write_sync().
+Retaining the existing non-OPU condition preserves when F2FS marks this
+inode for update.  This also makes the metadata state available to the
+existing synchronous write path without changing its ordering or
+completion rules.
 
-Don't set allow_modeset here: if userspace did not allow a modeset, the
-atomic core rejects the commit instead of the CRTC being silently moved
-to other blocks.
-
-The legacy gamma ioctl and the fbdev color map always allow a modeset.
-If they are used on a CRTC that has a mixer without a DSPP, the first
-update now causes one visible modeset.
-
-Fixes: 39a750ff5fc9 ("drm/msm/dpu: Add DSPP GC driver to provide GAMMA_LUT DRM property")
+Fixes: a1e09b03e6f5 ("f2fs: use iomap for direct I/O")
 Cc: stable@vger.kernel.org
-Suggested-by: Tyler Baker <tyler.baker@oss.qualcomm.com> # DSPP check on all mixers
-Assisted-by: LLM
-Signed-off-by: Beat M. Liechti <beat@softbase.tech>
+Signed-off-by: Forest Huang <foresthhys@163.com>
 ---
- drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-index 0860f7bd8..7dd39472d 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-@@ -1490,6 +1490,18 @@ static int dpu_crtc_assign_resources(struct drm_crtc *crtc,
- 	return 0;
- }
- 
-+static bool dpu_crtc_has_dspps(const struct dpu_crtc_state *cstate)
-+{
-+	int i;
-+
-+	for (i = 0; i < cstate->num_mixers; i++) {
-+		if (!cstate->mixers[i].hw_dspp)
-+			return false;
-+	}
-+
-+	return cstate->num_mixers > 0;
-+}
-+
- /**
-  * dpu_crtc_check_mode_changed: check if full modeset is required
-  * @old_crtc_state:	Previous CRTC state
-@@ -1517,6 +1529,12 @@ int dpu_crtc_check_mode_changed(struct drm_crtc_state *old_crtc_state,
- 	    (!clone_mode_requested && clone_mode_enabled))
- 		new_crtc_state->mode_changed = true;
- 
-+	/* CTM and GAMMA_LUT need a DSPP on every mixer, or other mixers */
-+	if (new_crtc_state->enable &&
-+	    (new_crtc_state->ctm || new_crtc_state->gamma_lut) &&
-+	    !dpu_crtc_has_dspps(to_dpu_crtc_state(old_crtc_state)))
-+		new_crtc_state->mode_changed = true;
-+
- 	return 0;
- }
- 
-@@ -1536,8 +1554,7 @@ static int dpu_crtc_atomic_check(struct drm_crtc *crtc,
- 	bool needs_dirtyfb = dpu_crtc_needs_dirtyfb(crtc_state);
- 
- 	/* don't reallocate resources if only ACTIVE has beeen changed */
--	if (crtc_state->mode_changed || crtc_state->connectors_changed ||
--	    crtc_state->color_mgmt_changed) {
-+	if (crtc_state->mode_changed || crtc_state->connectors_changed) {
- 		rc = dpu_crtc_assign_resources(crtc, crtc_state);
- 		if (rc < 0)
- 			return rc;
+Environment:
+- Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24.
+- Kernel: Linux 7.4.0-rc7, x86-64, KASAN-enabled VM build.
+- Compiler: GCC 14.2.0, Ubuntu LLD 19.1.1.
 
+Testing and validation:
+- Unmodified kernel: After an extending O_DIRECT|O_SYNC write, fstat()
+  reported size 4096 while both matching raw F2FS inode nodes still
+  had i_size 0.
+- Patched kernel: The raw-node scan found the updated candidate at
+  size 4096 and did not reproduce the all-stale-size condition.
+- git apply --check: PASS.
+- checkpatch --strict: 0 code errors. The only warning is that
+  the local shallow tree cannot resolve the Fixes commit id.
+- Existing single-pass verification: KVM regression PASS.
+
+Reproducer and logs:
+https://gist.github.com/ForestHYS/5084b8c72cd46d0dd9f5c925b203e008
+
+ fs/f2fs/file.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+--- a/fs/f2fs/file.c
++++ b/fs/f2fs/file.c
+@@ -5467,11 +5467,16 @@
+ static int f2fs_dio_write_end_io(struct kiocb *iocb, ssize_t size, int error,
+ 				 unsigned int flags)
+ {
+-	struct f2fs_sb_info *sbi = F2FS_I_SB(file_inode(iocb->ki_filp));
++	struct inode *inode = file_inode(iocb->ki_filp);
++	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
+ 
+ 	dec_cache_count(sbi, F2FS_DIO_WRITE);
+ 	if (error)
+ 		return error;
++	if (iocb->ki_pos + size > inode->i_size)
++		f2fs_i_size_write(inode, iocb->ki_pos + size);
++	if (!f2fs_lfs_mode(sbi))
++		set_inode_flag(inode, FI_UPDATE_WRITE);
+ 	f2fs_update_time(sbi, REQ_TIME);
+ 	f2fs_update_iostat(sbi, NULL, APP_DIRECT_IO, size);
+ 	return 0;
+@@ -5602,10 +5607,6 @@
+ 
+ 	if (ret < 0)
+ 		goto out;
+-	if (pos + ret > inode->i_size)
+-		f2fs_i_size_write(inode, pos + ret);
+-	if (!do_opu)
+-		set_inode_flag(inode, FI_UPDATE_WRITE);
+ 
+ 	if (iov_iter_count(from)) {
+ 		ssize_t ret2;
 -- 
-2.53.0
+2.43.0
 
