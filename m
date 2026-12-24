@@ -1,62 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798128302;
-	b=rgVMeDPiQgRVDwQqqpZYwitfr0Rzf17enMvgDHfKqp1Z5aTL/KsT8f0LoqE8zOuU+OVz
-	 3xokmFkV0jUnoPxohS4WlZnAA/cQGNpOu2SkRQNV950r6AM86B+A03b5AUDXDPcWPkls2
-	 81lTzPEDhX5vfgvbQZync8v/rC1Dh0YQqp9XQwpDcBEHAb4ik7TeafB9hOkNdjuipEAmt
-	 nZIGzoBv+04OhBCaLvlKV/5FOE37/Z7BqC/yC3fqWo8RJptqunoKAUNDZRLQXQtatcO98
-	 SNJrutyDIoIbLPn6TuQW0GxSC2qEqKCbBMmI3yWUrsqOuAMOeYA/QSpwehRpdsP/aTw==
+	t=1798128486;
+	b=4Cqlua3cOpNc10yMH4j3fvA/E2DP4WXVT5V6Xn2fs4JwEI/5+o2xZISWIqa4zwsDAnoV
+	 zFdfYDpIJ/GfM+SNGghaGLK/ezSjcqmd3TXQgtfSF6XDSscpC6dt6DSnl7dlC/l3dZd58
+	 CAJDbWx1IlaWhlhbudzzkNDFPNbvT8w/dcSO1wJsTvTh8O2QQ9Qhlx9SfbQmyJvv967Ei
+	 Cy13SzL7s9N5HY9JF/Uf5CLtfaLbcZOEYOoEht8rzKQkhTtsJPBh6FykveKfq4wlJixUC
+	 K690Qb5BNDN2WC4XAKF0QMknVPGYyIchpfezoDWLTP9v6Lqxfch33z+MaXVjgfVBIQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798128302;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=zQ68njHQngli2hhrjN/7k42C+682DyHl9Q+VGNtK89v3szNqAHO6BX1p86heZzepTJYh
-	 fH9qW8y4aI50ti7sO3TlcbyIAYrrEmB5/gRoXCXDRFkPKtIna8DV3MiBDfts6pxfl/oDJ
-	 jBtLIOWf7U1CJpGa2llPOcmdb6fIIvsuMLGn0WZLvKw6mpcZSY8RgrLVTHsCOKgVuQuxP
-	 /Cqoeo0xq/va/bwa4EOlpMkc4LpczDIlsaQCgGrDNB0c3nZjpOxYv8UIdjMC54LgSISjm
-	 kVt4TQ3rOYbj70BpPE65xEXEE8Cb6fK9t/yp2EcHJ4xjBzWsacHa/m7psLtSDtS6YRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798128486;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=Z+2sViKd+K6sEadCt5KHc67KrlMzyZaEAKGYQvrxmVg=;
+	b=Z+c8yOxg6fqJekmYR4NcQAZ8Xum4xzpD0o7J53Rhex2EP0kUyDvgOvTRssRWCN8hnXf8
+	 /LG+HnT58Ily7Q60FmDGmeXCxEvJjaI9esZH5+PWWU7uPMHQnkkn61rgS4aKoIu1/tphD
+	 jJ3D/lqCEM7qqd7MomKuWGhT5bkcfNff+bxwOL6WucEUY8TtaL1J/ShlqGbcXgEkcjyh8
+	 MHUnylZjynJbJ3Ams5DUvzuV1CVEYkA1uo4BGOkLkEEMAoOglDTck3wrwGnEJQuyFUpnp
+	 o1Uqloz4bop0r6lZfj76582HjrqUHvmy506Yrx+F4v9GrJNNjS9TbvLVLhbKGgQhX+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTw3OLtz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hxRPFpjf;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C32F606A31A;
-	Thu, 24 Dec 2026 16:05:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C26BB606A31A;
+	Thu, 24 Dec 2026 16:08:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C26BB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTw3OLtz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 451D11F000DA;
-	Thu, 24 Dec 2026 16:05:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798128301;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KTw3OLtzj3VlygXbrEyUjTLtmvhN8//EM5aIKfGe/3/NrVu2GNwSAtLUbS71Pa/1B
-	 7zP8LIxmNuiWcPL3wjMRCqZCM4jLhOxYF4ExEbeXYHop1FqigF1wGBnsnDrrzI+W0M
-	 fhi7a8zWuqqxCuR5Qs6xMTRyoxbDSX2MvAzApUmGhqFmzUprL2ESWdA2bulHHcSWyn
-	 fIHknqWNpCVRYLEhzBZRU2VZObGUmHhdAYtQU31WA6u2TEm19Bsn+HMmhQclS4Vhea
-	 oajRnNl0DB2JV5MYdJqfwAOp+RsOQqnk9p3uXVu2H+7ZFaM/t6A7KWp6M8VWue5IwJ
-	 0CClcd8Xne5DQ==
-From: netdev-bot+sinfo@kernel.org
-To: Liu Weibin <liuwb@xiaopeng.com>
-Cc: Vikas Gupta <vikas.gupta@broadcom.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>,
- Bhargava Chenna Marreddy <bhargava.marreddy@broadcom.com>,
- Rajashekar Hudumula <rajashekar.hudumula@broadcom.com>,
- netdev@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] net: bnge: reject an out-of-range HWRM response length
-Date: Thu, 24 Dec 2026 16:05:00 +0000
-Message-ID: <179812830083.3287.8404471010311347727@kernel.org>
-In-Reply-To: <20261224160036.3257551-1-liuwb@xiaopeng.com>
-References: <20261224160036.3257551-1-liuwb@xiaopeng.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hxRPFpjf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Z+
+	2sViKd+K6sEadCt5KHc67KrlMzyZaEAKGYQvrxmVg=; b=hxRPFpjffnUao8lFRr
+	XTmD8tCA5c73df61jGkdqj416RB+aQtFblk7IU37+ZV2LQ4OxMx+ojOsfx7HJz3C
+	AK0BQIOw1OCSeMeyrktBqzBYrdQ3DOAjFqFlfo9MLP/EFPbb0nKx305kdbmoAHiv
+	w3W7yi1vUox0sMPlnrLIaQlfk=
+Received: from liumingshu.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3n3ZCQy1r_nHqQQ--.41486S2;
+	Fri, 25 Dec 2026 00:07:40 +0800 (CST)
+From: Mingshu Liu <17868388227@163.com>
+To: netdev-bot+sinfo@kernel.org,
+	mst@redhat.com,
+	jasowangio@gmail.com,
+	eperezma@redhat.com,
+	netdev@vger.kernel.org,
+	virtualization@lists.linux.dev
+Cc: Mingshu Liu <17868388227@163.com>,
+	xuanzhuo@linux.alibaba.com,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	byu@xidian.edu.cn
+Subject: Re: [PATCH] virtio-net: ignore announce requests without GUEST_ANNOUNCE
+Date: Fri, 25 Dec 2026 00:07:27 +0800
+Message-Id: <20261224160727.77416-1-17868388227@163.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <179812733961.3287.4598153950591738642@kernel.org>
+References: <20261224154417.75606-1-17868388227@163.com> <179812733961.3287.4598153950591738642@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,22 +70,33 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3n3ZCQy1r_nHqQQ--.41486S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrKrWrArWkWrWxGw4UAryDGFg_yoW3AFX_W3
+	9rXw4rtrn5Jw48AF1UAa1IvryxJws7u3WfXrn3Xw1ft343Zw129rWqga4Fv3ZrCF4UJw1f
+	Jr1qqw4qkr1fJjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7xRu6wZUUUUUU==
+X-CM-SenderInfo: bprxmlaytymjisx6il2tof0z/xtbC6g0K8WstQ00r6AAA3X
 
-Hi!
+Hi,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+The issue was found while testing virtio-net feature and config
+combinations.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+The device offered VIRTIO_NET_F_MAC, VIRTIO_NET_F_MRG_RXBUF,
+VIRTIO_NET_F_STATUS and VIRTIO_NET_F_GUEST_CSUM. It did not offer
+VIRTIO_NET_F_GUEST_ANNOUNCE or VIRTIO_NET_F_CTRL_VQ. The config
+status field was 0xaa, so VIRTIO_NET_S_ANNOUNCE was set.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+virtnet_config_changed_work() handled that bit without checking
+GUEST_ANNOUNCE, called virtnet_ack_link_announce(), and
+virtnet_send_command_reply() hit BUG_ON(!VIRTIO_NET_F_CTRL_VQ).
+The guest oopsed.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+A device that does not negotiate GUEST_ANNOUNCE should not be able
+to crash the guest by setting this status bit. The driver should
+ignore the bit unless the feature was negotiated.
+
+Thanks,
+Mingshu Liu
+
