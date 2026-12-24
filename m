@@ -1,99 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798094418;
-	b=0in6pkcheQGgXY3OHg6elwYrXrwrjCWiYQJCNuXcH8aRodGZElxaiiBNsszqURMFVh0e
-	 cC8TVm9qnVNGqN6TlezmUvXPPsFW2n2Em0xpw80XnqKZs+Mpm33DO6+WM5SCj6ILHaeTv
-	 uEKfWoMsC43rf13dxbTMHIO8nr1Q2Y0a6PEViyns4vPo8DQxidU+pAS2aT1+zORxY5TH7
-	 QMnie1M4CoBVevF53i+6JA9Zy9Ysd5R27OeVmpaGZ89BgKgZV4/h1F3Ptec8Ryzea4WU+
-	 tket1GIy4poSQU2hC309zjPlU2okiRb1z6Xk1HpbvyRb7jkIkOCwq07fsqW3MxmBHAQ==
+	t=1798094470;
+	b=SlBjJwfkhsIWnnRoS0U8tMpiwTyXSlF57d6bDmu9JpYVOwHy/sSF8FEIxdeamYd9XVFl
+	 epBbCPcJ0SoOTHLawTuGvH837UZpwBDlbUDzHjTv7wk2tA22HYPUPpau//hDaKNdhjZiT
+	 hApSkYs4CMihNDC3Bz5beAJNLCLx5xBtISQT3L3jbwom+fdS0RRwqthaZfNFQJdoNH2LV
+	 6iciOZXoWExlxOHCdEtm2Uc2TgFiL0lR/o1J3KGTWMzjxN0Bxq41m/TYH289OiqRBJo/x
+	 69c8WRRQ4tGeZWMCldr2gCIE20EYds63yRzc0C/5KqvjwhXuvIL2rfRlUdQobuU6QDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798094418;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=KyIqxxui1DL797rCZxptGaVsmoW6QoPEiPeP5gjK5iU=;
-	b=awBCHni9rUILP406bVK+UBF63bAImBH9eol1yGY5hJvxa0q2zdgZnMrzTq2mhvsfxODC
-	 9p625b/uduYd3SfqrXyDPG1GwHc9L6mWLzQOAbgJKhWAZeF24Zd1AoFO5wF6oFuaxCNL1
-	 XiRCht2nZqKZvLocf8Dh19O3PQ9BqxEQJ8a6j1+7syvQ4sgTeGRtPgRePbxBOZlUXJNkE
-	 B2ep1rcM1wThNW5KHSBXKnkWklWi8c/OoCn8GwIGXJVfQfbO3FrX53fbMKnOYgE+gSDa4
-	 VVnuFfSjYnSMCyOJJKfx6BAxPB7DqP5XwGaj+Thji8tdTgD9xdxomSxyph4G5yemX4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798094470;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=WdnNcIVFiAhnXtMIW1I5R0vKFpTioK7CfGw+tfnXiUQ=;
+	b=3WZatGvHFpmb+M+XZuTUpx40edMClggVUTch72NBYhuCLe8lSkTb6Mq1BQwPUDXJMtXZ
+	 kOlHqDunxmfJXemObdQQOjdka4E0JBTcIX0JVRxkShH00d2y0pyu2Vol9Bi2EMGK3iQQm
+	 X1NwllK7a9yNmnVz55hQFN1lM/C2ay/ITwsFiCnp1OBA1PipxWAjWi+ADpE6GmE+n2gOG
+	 gKyOZ9VQX3iiB19dd6TuhuS1nk6ilTEdT42vmkF+AkSRqe7Fd+izV+MYToGtlTXtjRPbF
+	 zOepaCi7KAl9xHSBVf94/qrzYIO5ra7JBCdRxQzSjL3mKlVsNhoeBvLJXqjt/ctlXGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=78researchlab.com;
-	spf=none smtp.mailfrom=78researchlab.com;
-	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cWpMly+y;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ItiR79Wf;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MS8bNwUZ;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A00C5606A337
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 06:40:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A00C5606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=78researchlab.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=78researchlab.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A00C606A31A
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 06:41:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A00C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cWpMly+y
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38aa42d64daso4239931eec.0
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 22:40:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ItiR79Wf;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MS8bNwUZ
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5Sh6I742646
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 06:41:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=WdnNcIVFiAhnXtMIW1I5R0vKFpTioK7CfGw
+	+tfnXiUQ=; b=ItiR79Wfs6f4xVejPYsvTrxXErOWNPCoz3oWuCaORzUHYnQflH9
+	pGBBG6kWeRiHpVxZ/H8G3yDfGADVQPFnrLWbfJy0uKLgzklfLC8RH+3s7YU5SbUt
+	oyaxmDdkNNGsj4+MReatin2DfUWvhh2Uzm1dqgHywX4lO1d2GTeakjHU1st1O6i3
+	w/21VRuwZf2n04MMQ979UkEMyljMQnh1yQdDbBs+kz8QQmBL5U5zAShur18gVtjc
+	K4ScjX9Ccpy9B1mH+ioM8bI17lUx8sArxCCQi33vtHU99L12g262RLJlM4khC3Xo
+	wVfUIgSNMbIoiKHn5ppqOf81ZZ4S498gknw==
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrfxnjgq4-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 06:41:08 +0000 (GMT)
+Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-722196b4357so2790985eaf.3
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 22:41:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1798094417; x=1798699217; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KyIqxxui1DL797rCZxptGaVsmoW6QoPEiPeP5gjK5iU=;
-        b=cWpMly+y55EQ+W881ak+cW56h9mExGI+osADRIW6ua/eeEUl8wCuYNx8ljvNk22BPW
-         +7Z03fsSqBdnOsmN1ySJFXMJg/2VWQpzHZbQjmw/xE0oLDFrZ0pahYix/ObXefNl+O5b
-         x26XbIayJ5sP3ho6BiA04wacjKsG5bCETrXHWTgCT7jhO6k2rjsAkJMrCqF6L39rEd+2
-         lw5B8UzZds+vSPeAG/EtDjj0vsPktdezpNyG5t2+peivcUsCRZdSmeEKt7cFQuvfpiXF
-         La/w7WhctvlifbX97qnDbdLhT7fjNnLT16cp/O2DEwrcZJKgdrtNM3do7gBhvJQrYi4H
-         zpvA==
+        d=oss.qualcomm.com; s=google; t=1798094467; x=1798699267; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WdnNcIVFiAhnXtMIW1I5R0vKFpTioK7CfGw+tfnXiUQ=;
+        b=MS8bNwUZLxTc1hl+Nt9gCcxHAYInO4IRC6FdZM6rigZD1ozgA9i/VL6qtHDIQIqrik
+         noAlmG30VSIYlo+m5rFgZYobB8XvWO04N/Z0y8VDGWYD9kEhnp2cRgWQi1L9AcKXjK5+
+         LHBmm2raXL1Q2uotEbqgKl3T8+tlGifz16k4YKYAuBrwCiIQFJ0vG3rRtX7Yj0HpZaPo
+         r2dKhA2zl2z5FDqhJwj9rBop0ZU/pnoFXv7Rqa+UWaTBCTGL6FwU0W8RKu/KhYwjEMnv
+         5L37HO2qVn9BJXe2w/osznQNxWFv4Gb/p7Gq5IScj/rIu1ho9lhWTbkO2TPlNjMe5twO
+         2kgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798094417; x=1798699217;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KyIqxxui1DL797rCZxptGaVsmoW6QoPEiPeP5gjK5iU=;
-        b=fUZuQ52px3jHU3d4Zy+LFl7/ikiumwnlS5DibdXdqJHpwarVOemcy2E7WmBscic/7m
-         GyRgA+p5GcheIGMWUD1Pix3pyzdyvi8cJIUupvtl/rXwWCq3KezN+j2JtosR3K4szBBI
-         GyWIKKnGKixmMc66pmWmt1cWPsTo4lTu3vY/eEWoD48Q9nPA2b82Z6FqJnw2dAFu7XjE
-         3JZXZB+ay1ywx+XINSseOQOy09BODgOfA4/39hisqeq8GvDT+w0Z9BZjKQAAYNfp23pw
-         7Nv0M6j2Ka5wLoBwZ6uSzqRvQF5+FttFSNIOL6Hx3R5eXvu3IOOkFuGWLeKPJbrCCfvk
-         2RVg==
-X-Forwarded-Encrypted: i=1; AL+hErG0m5oKhDLK/p6lcIVc+yqjSCQZ5dZf+wyCH9zneDgyvhCLpXF5HP7KoEsLVdNhSxsSGPZeG+k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGD6dmG7jxMtZDrV7Pafw2EeINnc0OrcQJoqQiYVHaDAA0AcVNu
-	6qpfNhjE9frnaOFirp13qYWruvmLCI49kaU0uGhT8qB//pf/66bRl1IpWFFPAQRHB9M=
-X-Gm-Gg: AZFdTZf0RyCnBJQPlhSY3SIQmqLq1L42VlVIGTO4enb9P8lPudqbHtxLhUIMdho2DvZ
-	5V0rIjo5YTzbLPy75kdKAWXNp3Kku4LJxlDPfCM7PQG9rU0Oz7B+f1I3IYJgAjFGbYn87vjhZba
-	+DQ5LMWzxSpGVJiVQo79fsltewDzbP6b5Q2cFhyTz+20NGKaSuUNSLlqBmRcPV5xgp4sys8c8kp
-	sb+A4xRsAf18phdYBFKXgZnT6fAYZWzQKlNAKzLrM3mLZHgstwGz7IwEyIZgOHTtBBWNWgc9UUa
-	11hX9TZYB4JzyaMXk1N3uRf4/GGNwyLMGKamwlIQ/Ir5xtLH52KvYfLQJUsUjFgPKJBf1vJtBwB
-	lODtEoTIbmUjd2O94qA4TR8/3DCc0+4zv03cKtA2n+cAB2LlQ6cMhKB/Ph+GS7EpOkFg6eAA/yn
-	/bmB2lnVw7vw4bGIhrecPq6tyi4IDTN6BwhL2WZ95Xsikcnny+3ZndrD85i5tA1Ej9S3Il/Erbq
-	+SlXNd/LU50Ay9E1ZK0imnaGWWPI5B+5omdGK/2R4x5QzbZsLCu41f4MwlAh4N3gEZYtxJLhMyh
-	DDrro0ftbBOWeNl3zn06eU0EHh+mA2sL6M1rjKd7HWk0gwpTyzlVSFddoWES8fmZ60nCZeY7Dh6
-	2n350z7Wetl+BJZnSAC+/+g==
-X-Received: by 2002:a05:7300:6d23:b0:38d:19f9:e12f with SMTP id 5a478bee46e88-38d19f9e351mr2921190eec.23.1798094416673;
-        Wed, 23 Dec 2026 22:40:16 -0800 (PST)
-Received: from Dellsktop.tail980dc7.ts.net (mail.purplehound.io. [59.15.227.117])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a337c55sm48340787eec.10.2026.12.23.22.40.14
+        d=1e100.net; s=20260707; t=1798094467; x=1798699267;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WdnNcIVFiAhnXtMIW1I5R0vKFpTioK7CfGw+tfnXiUQ=;
+        b=YV6dTEiDTmx1uuqBxWMqyO/s5+JlLcvWaaSvC1io09302sZGGCdNVct5IUH8kS0Tyr
+         ZYHA/Xrape6XYP9vQYajt5rxHXkGap7tVOlRtHrAGRwAMkx8IQv71azKH4zrLNVuc4Xc
+         ZVPWVf9dg2ZEE7jidGsnZ08TH6t3dEloURm9BHYf6kO4mXd5hYjbxnDaHgQFPlimGjba
+         fFL24lc/VoaXXzoOhEBHQ4pLey9DXLI6j1W9v7LlNtKcqAExkQ66dietuP7/J5qhsZ+1
+         CHl4cVMXlxDEkOFKKwMTz/GWsRUOXIEIT3DoE0MvWsn5ors4LvbJGbByFyS4ZPFIjAL5
+         SATQ==
+X-Forwarded-Encrypted: i=1; AL+hErHN4GjpCVENng0Dp46f59Jju44Q3JuTFeNQUn+PD+Yybsu80s0SsqLi9nrK95S3d7JX8hAEg/w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkFLA6XBmnb1l5YEccDN1RiYFc2kDAM+y+W5II5O17B24qES2Z
+	IIs0Bb0T92W8/5gwene6NytBpMGzyx9M/WjgwYErDuBhi7i5MrWvL9PH1t2hKf9AsJRCO2YYkdW
+	6J2Dvp+01Jb4zdUJTeMWvLBWTg0umKakrKfyIjrhVmhErVwYpBnXwwk29W2o=
+X-Gm-Gg: AZFdTZdt15/u4Gnsm/xJdbCUO6+LsGdet/2DdFwjE6jhqAonB0yvWynmJcWVU4Uj+sJ
+	hyqjjuztw2G2+dSv9ndJsRZI+iLd88i5Ilztm2NK6lKJY5xEodCmGyxU37vZNGPpbZTc2nu58Mh
+	g4lpMSDEdyfdI+XU2kVWn9i9J1sNxp5ddKGIC/yhPql5HDHn5aCmmej+G4z49gIJqy0heQb2B9r
+	hE3YlaftKPgUviHd3z+fkx6lXmfhc5ud9Ean2UmQMjw1W5/Fwink711udiMxOnfiOjcq2R3q37t
+	n/FGsT9xjZLQJwSVD/lNHz6bIl//REZ17osQLRxtmh55buTfMp8ls9nCnwKYec/5pOguRc6YGnl
+	sOkbSWNNn8ILPudwKs3C7T5hkCM8G5JHNlfL5qNcgfRs4B82NsAiCb3pfHesu36/EeiMu8b5hGG
+	XHn8XUFHwm0ppgh/x91KY/4Mr8Huq2jLZ/gW9jAZigMsYO5JQ=
+X-Received: by 2002:a4a:d1e6:0:b0:737:7fc0:776a with SMTP id 006d021491bc7-73ac78ca6aemr4739142eaf.78.1798094467478;
+        Wed, 23 Dec 2026 22:41:07 -0800 (PST)
+X-Received: by 2002:a4a:d1e6:0:b0:737:7fc0:776a with SMTP id 006d021491bc7-73ac78ca6aemr4739132eaf.78.1798094467008;
+        Wed, 23 Dec 2026 22:41:07 -0800 (PST)
+Received: from hu-ggarmidi-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665512736dsm14530995a34.22.2026.12.23.22.41.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 22:40:16 -0800 (PST)
-From: Yonghun Shin <choam2426@78researchlab.com>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-cifs@vger.kernel.org,
-	Hungyu Lin <dennylin0707@gmail.com>,
-	Yonghun Shin <choam2426@78researchlab.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v4 2/2] ksmbd: require FILE_WRITE_DATA to fill holes when clearing sparse
-Date: Thu, 24 Dec 2026 15:39:58 +0900
-Message-ID: <20261224063958.52043-3-choam2426@78researchlab.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261224063958.52043-1-choam2426@78researchlab.com>
-References: <20261224063958.52043-1-choam2426@78researchlab.com>
+        Wed, 23 Dec 2026 22:41:06 -0800 (PST)
+From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+To: robin.murphy@arm.com, joro@8bytes.org, will@kernel.org,
+        Sibi Sankar <sibi.sankar@oss.qualcomm.com>
+Cc: logang@deltatee.com, krzysztof.karas@intel.com,
+        sebastian.brzezinka@intel.com, joerg.roedel@amd.com,
+        iommu@lists.linux.dev,
+        Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>,
+        stable@vger.kernel.org
+Subject: [PATCH] iommu/dma: Only restore the scatterlist entries that were prepared
+Date: Wed, 23 Dec 2026 22:41:03 -0800
+Message-Id: <20261224064103.3521954-1-gopikrishna.garmidi@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,159 +122,106 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: clBPKfsES5k1WYblVHszlo6ZNN6INjgr
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyNiBTYWx0ZWRfX7Ultj1zo3GdS
+ CvnDC2o2sJkksdi2JJZmQqln3ezGHP+wg7UkJ6j11qDGzsdUl1hmE3P2BnAnCkkWK594YmrBAXy
+ Dje9wXPmA8Zcc6hJytOokK6g4YDEAmyhQRPc0ouDleqrBHrpLaA4HO8m1cF1WcX7MqtTNigd1eC
+ JeHZPq3K+O5UZUWlsXBucNGAtCBh8TsRuR9drSn/jzdcrOKwyaRvKr6ajaLt3Vgd71JUIzk+NCc
+ 9qdEBmFDjRkNGAThG/ge2PeNqi6pHZSPd6uRz3revSKmRpryGExftgAB2bY8VwRXkNziLIANTr5
+ xV8F6y1keYeY6Adw6Xh0vAKpdX1mXBXNC3GeqImvY53092PgXoOMZZtWn4qLS8BLxCB+qyWclz5
+ 7Q6qoEyo3sBEf53rqxDG66uCI2NCCeMQJb3kT5AF3IEIdRT/1OWpMc3VlrAGM+zBovNyULksRsd
+ p9Sy4qzcMs/UQwR+vtg==
+X-Proofpoint-ORIG-GUID: clBPKfsES5k1WYblVHszlo6ZNN6INjgr
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyNiBTYWx0ZWRfXyPLBEINnmT50
+ GKMoExpMc+c7PJFwRAEyvpVYQKcWzPKcjZrXqCeCAQOj+sPGd+c1zBJlNkXE4pF85O1l9cjMzat
+ MvqcSylo1+lGi9OxojYz94FLkQwZgVs=
+X-Authority-Analysis: v=2.4 cv=J4U/fwnS c=1 sm=1 tr=0 ts=6b2cbe84 cx=c_pps
+ a=lkkFf9KBb43tY3aOjL++dA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=ZBN0mS99MAN4pFM-lhQA:9 a=k4UEASGLJojhI9HsvVT1:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 bulkscore=0 lowpriorityscore=0 priorityscore=1501
+ malwarescore=0 phishscore=0 suspectscore=0 spamscore=0 impostorscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612240026
 
-FSCTL_SET_SPARSE accepts a handle with FILE_WRITE_DATA,
-FILE_APPEND_DATA or FILE_WRITE_ATTRIBUTES access. Since commit
-25e414db7033 ("ksmbd: report holes in allocated range queries"),
-clearing the sparse attribute fills each hole of the file by writing
-zeroes with kernel_write(). A handle without FILE_WRITE_DATA access
-can therefore write file data, or write it in the wrong place:
+iommu_dma_map_sg() stashes the IOVA offset and length of each entry in
+its DMA fields and adjusts offset and length in a first pass. When that
+pass fails part way (P2PDMA not supported, or a length overflow),
+__invalidate_sg() is still run over all nents entries, and it adds
+sg_dma_address() back to s->offset and replaces s->length with
+sg_dma_len() for every one of them.
 
- - On a share with "vfs objects = acl_xattr", a user whose DACL grants
-   FILE_WRITE_ATTRIBUTES but not FILE_WRITE_DATA gets the holes
-   written, although the DACL denies the user's opens for
-   FILE_WRITE_DATA.
- - An open for attributes only is not checked against the share
-   access of other opens, so the holes are written while another open
-   denies FILE_SHARE_WRITE.
- - The holes are looked up before they are written. Data that another
-   open writes into a hole in the meantime is overwritten with zeroes,
-   although its WRITE succeeded.
- - A POSIX open that asks for FILE_APPEND_DATA but not FILE_WRITE_DATA
-   uses O_APPEND, so the zeroes are appended at the end of the file
-   instead of filling the hole.
+Entries the pass never reached still hold whatever the caller left in
+their DMA fields. For a list that was mapped and unmapped before, that
+is the old IOVA and length, so the caller gets back a list with
+corrupted offsets and lengths.
 
-MS-FSA lets FILE_WRITE_ATTRIBUTES clear the attribute; there the
-object store allocates the holes without changing data. ksmbd fills
-the holes with data writes, which FSCTL_SET_ZERO_DATA and
-FSCTL_FILE_LEVEL_TRIM already reserve for FILE_WRITE_DATA. Check for
-FILE_WRITE_DATA in ksmbd_vfs_zero_holes() as soon as SEEK_HOLE finds
-a hole before the end of the file, and fail with STATUS_ACCESS_DENIED
-otherwise. The check comes before SEEK_DATA, so that data written into
-the hole between the two lookups cannot turn the refusal into -EIO,
-and the buffer of zeroes is allocated only after it, when the first
-hole is filled. Setting the sparse attribute, and clearing it on a
-file without holes, still work with any of the three access rights.
-Clearing it on a file with holes through an attribute-only open now
-fails, while MS-FSA lets it succeed.
+Restore only the entries that were modified.
 
-The check looks at the access granted to the handle, so two cases
-remain. A POSIX open for MAXIMUM_ALLOWED | FILE_APPEND_DATA is granted
-FILE_WRITE_DATA when the user may write the file, but still uses
-O_APPEND, so clearing the attribute through it still appends the
-zeroes. This patch does not change that. And an open with
-FILE_WRITE_DATA can still overwrite data that another open writes
-into a hole while the holes are filled. Both are left for a separate
-change.
-
-Hungyu Lin's append-only patch already notes in its changelog that a
-FILE_WRITE_ATTRIBUTES handle reaches kernel_write() through
-FSCTL_SET_SPARSE, and that FSCTL_SET_SPARSE appends zeroes through a
-POSIX open that asks for FILE_APPEND_DATA together with other write
-rights.
-
-Tested in QEMU with KASAN, ksmbd on ext4 and a raw SMB2 client from
-the host. Without the patch, clearing the sparse attribute through an
-open with only FILE_WRITE_ATTRIBUTES (or a POSIX open for
-FILE_APPEND_DATA only) wrote the file in 5 of 5 runs for each case.
-With the patch it fails with STATUS_ACCESS_DENIED and the file is not
-changed, while an open with FILE_WRITE_DATA still fills the holes and
-an attribute-only open can still clear the attribute of a file without
-holes. A POSIX open for MAXIMUM_ALLOWED | FILE_APPEND_DATA appended
-the zeroes with and without the patch (5 runs each). Mounting the
-share with cifs and reading, writing, punching holes and listing work
-as before.
-
-The problem was analysed, and this patch written and tested, with the
-help of an AI assistant.
-
-Fixes: 25e414db7033 ("ksmbd: report holes in allocated range queries")
-Link: https://lore.kernel.org/linux-cifs/20261207224833.16631-1-dennylin0707@gmail.com/
-Cc: stable@vger.kernel.org # 7.3+
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Yonghun Shin <choam2426@78researchlab.com>
+Fixes: 30280eee2db1 ("iommu/dma: support PCI P2PDMA pages in dma-iommu map_sg")
+Fixes: 1c8f6308e557 ("iommu/dma: Catch scatterlist length overflows")
+Cc: stable@vger.kernel.org
+Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
 ---
-Changes in v4: none in this patch apart from the context. Sashiko
-found no issues in v3 of it:
-https://lore.kernel.org/linux-cifs/sashiko-outbox-286719@kernel.org/
+Found by reading the code with the help of an LLM.
 
-v3: https://lore.kernel.org/linux-cifs/20261224012020.792-3-choam2426@78researchlab.com/
-The changes in v2 and v3 and the answers to the earlier reviews are
-listed there.
+ drivers/iommu/dma-iommu.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Tested in QEMU with KASAN on ksmbd-for-next be8a00e8dd1c, 5 runs per
-case, with and without the series, with the cases of v1 to v3 (the
-results above). With the -EIO race test of v2 (60 s, four
-attribute-only opens while another open keeps turning the start of
-the hole into data and back): without the series, the attribute-only
-opens filled the hole and 10 requests failed with -EIO
-(STATUS_INVALID_PARAMETER); with the series, all 258315 requests got
-STATUS_ACCESS_DENIED.
-
-The series is against ksmbd-for-next (be8a00e8dd1c), where it was
-tested, and applies to v7.3.10 (not built or tested there).
-
-The reproducer went to Namjae separately with v1, not to the list.
-
- fs/smb/server/vfs.c | 24 +++++++++++++++++++-----
- 1 file changed, 19 insertions(+), 5 deletions(-)
-
-diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
-index 8e092d6f8c75..f630c459a1d1 100644
---- a/fs/smb/server/vfs.c
-+++ b/fs/smb/server/vfs.c
-@@ -1126,7 +1126,7 @@ int ksmbd_vfs_zero_holes(struct ksmbd_file *fp)
- 	struct file *f = fp->filp;
- 	const struct cred *saved_cred;
- 	loff_t size, pos = 0;
--	char *zero_buf;
-+	char *zero_buf = NULL;
- 	int err;
+diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+index 4af537120236..509cafff22ec 100644
+--- a/drivers/iommu/dma-iommu.c
++++ b/drivers/iommu/dma-iommu.c
+@@ -1433,7 +1433,7 @@ int iommu_dma_map_sg(struct device *dev, struct scatterlist *sg, int nents,
+ 	size_t iova_len = 0;
+ 	unsigned long mask = dma_get_seg_boundary(dev);
+ 	ssize_t ret;
+-	int i;
++	int i, prepared = nents;
  
- 	err = file_write_and_wait(f);
-@@ -1142,10 +1142,6 @@ int ksmbd_vfs_zero_holes(struct ksmbd_file *fp)
- 	 * reports as holes. Write zeroes into each hole so that clearing the
- 	 * sparse attribute leaves the file fully allocated.
- 	 */
--	zero_buf = kvzalloc(SZ_64K, GFP_KERNEL);
--	if (!zero_buf)
--		return -ENOMEM;
+ 	if (static_branch_unlikely(&iommu_deferred_attach_enabled)) {
+ 		ret = iommu_deferred_attach(dev, domain);
+@@ -1481,6 +1481,7 @@ int iommu_dma_map_sg(struct device *dev, struct scatterlist *sg, int nents,
+ 			continue;
+ 		default:
+ 			ret = -EREMOTEIO;
++			prepared = i;
+ 			goto out_restore_sg;
+ 		}
+ 
+@@ -1490,7 +1491,7 @@ int iommu_dma_map_sg(struct device *dev, struct scatterlist *sg, int nents,
+ 		s_length = iova_align(iovad, s_length + s_iova_off);
+ 		if (overflows_type(s_length, s->length)) {
+ 			ret = -EOVERFLOW;
 -
- 	saved_cred = override_creds(f->f_cred);
- 	while (pos < size) {
- 		loff_t data, hole;
-@@ -1158,6 +1154,16 @@ int ksmbd_vfs_zero_holes(struct ksmbd_file *fp)
- 			goto out;
++			prepared = i + 1;
+ 			goto out_restore_sg;
  		}
+ 		s->length = s_length;
+@@ -1518,7 +1519,7 @@ int iommu_dma_map_sg(struct device *dev, struct scatterlist *sg, int nents,
+ 			 */
+ 			if (check_add_overflow(prev->length, pad_len, &new_prev_len)) {
+ 				ret = -EOVERFLOW;
+-
++				prepared = i + 1;
+ 				goto out_restore_sg;
+ 			}
  
-+		/*
-+		 * Filling a hole writes file data. FSCTL_SET_SPARSE also takes
-+		 * a handle that may only write attributes or append, so check
-+		 * for FILE_WRITE_DATA here as for the other data writes.
-+		 */
-+		if (!(fp->daccess & FILE_WRITE_DATA_LE)) {
-+			err = -EACCES;
-+			goto out;
-+		}
-+
- 		data = vfs_llseek(f, hole, SEEK_DATA);
- 		if (data == -ENXIO) {
- 			data = size;
-@@ -1171,6 +1177,14 @@ int ksmbd_vfs_zero_holes(struct ksmbd_file *fp)
- 			goto out;
- 		}
- 
-+		if (!zero_buf) {
-+			zero_buf = kvzalloc(SZ_64K, GFP_KERNEL);
-+			if (!zero_buf) {
-+				err = -ENOMEM;
-+				goto out;
-+			}
-+		}
-+
- 		pos = hole;
- 		while (pos < data) {
- 			ssize_t written;
+@@ -1552,7 +1553,7 @@ int iommu_dma_map_sg(struct device *dev, struct scatterlist *sg, int nents,
+ out_free_iova:
+ 	iommu_dma_free_iova(domain, iova, iova_len, NULL);
+ out_restore_sg:
+-	__invalidate_sg(sg, nents);
++	__invalidate_sg(sg, prepared);
+ out:
+ 	if (ret != -ENOMEM && ret != -EREMOTEIO)
+ 		return -EINVAL;
 -- 
-2.47.3
+2.34.1
 
