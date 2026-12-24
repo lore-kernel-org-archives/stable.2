@@ -1,60 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798140894;
-	b=z+J/lhluvMtgfS88/z/UjBBmy12/V6HIKY4f/3p110ZBwhPY8zsmlBLjwNEf6JSN/Z4p
-	 8pr/c3zJlk/7NCv30qa25bExVCoyuHUTb4Ozet4GDTT8HinEnWaEECS6WIWyVaXsBRkP6
-	 bZBVntKF+TDLbnVlImRLFXKFilfVyqUs9Fc81C9ZTnCBRtXeG1L/abZkXoiy5f1Ic4qBM
-	 ZqlJBezRgHGYtVTDnVROr0K1s697nfGC98oq7DoAq2VF5nBXv9OU8C8xUEMhJunCEieoZ
-	 CvHHhhlW/wfSHBaPrGZ72ttOqyckDOaqyMEa+g4Iu9LXWzYys2AKpqw5Cejp97NHU1g==
+	t=1798141382;
+	b=uSCU26Ad0swFteZRR0Yrxe0lDasou0GozXIZWHGUXEOPg7KLKQUBZ30VLmmMvvFFesPy
+	 x3OVjZYL0RUe9ddcgfV3182WzK8Kwfs/Y6MUQCI9oGxswW0E/nlej7obRI+WhiL6+WWot
+	 MdjecX6sYcy5YmmixWcvGFAoEuow3LbqjTgvur/lrs2eNQ6tuCoCNiME1dp4Ro23fZhLk
+	 //EgcOLuyMTrapG+LwfvZEguHXznDHxef2A7jLUrjiSGMmoNbZPphGyCHWSSx/qQA+aLO
+	 yeEXlqQ48sZVNKttYJ4v80pKSUgKM6GYOaCqU9EM7yaCoZXUWra3+z4xqqIv7ZBAZfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798140894;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=9bTF/CO5FPPjMc94ZNGwNYX/n/+mBjwXlaj2JIrfxfE=;
-	b=jKhvsSuyUYYsFMzwS94jDSwM9B+VTEBxpYe71PBkx3BPx+PnISXPqR7qqF207QHqlv08
-	 26RLYh0tLEtghwlCBrlgrjvBEmVBjmUqwadJLz848oGG5hA9KMcdXXsealIOqt9TJT7kc
-	 HsGsyBM8qx2/0GweibZ8Y/JHfNuKpBOfbvIp/uK8YLXuDJW7HFwinnYnoVbYCL00BgXEG
-	 3VMl1I03RU8HEfjrKFtnvtJEFzNHqm8MtHnNhSGFA9j4Y0tXhy6otNct9MDVyX8/m/DQM
-	 LFullomGTbHH/aciEMC/Km642DVRce3/TK0jr0hDjnIQjSxikI9AEQJstbY9PEE8lCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798141382;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=N449WyJh7qs1OO/voRi/iJO5ft4+0MYmJ8z2rI9gFgQ=;
+	b=2TptVdWUT3EPUyw6QoXfAO3QEMDXT9yh82b5g5w14/pqKlwp4vmIcU/t0EKZ3vaXlkcs
+	 BvbX4SuUjrEOSqYnyNcEPqXwKWvJp2sA927hOErPhJvug1BAFKQ1zpOlNKx1bKvS4iMWY
+	 +S8EyTVPFWRsq8Uz1rSQNc8qTHJsRLQWA9oVqwza8UVI85akQHhp04KfA6d+qsvkvyCpF
+	 esco3/xaX3m/M5NEioub0rGfnc7mKr8xuFis9vFxx1o9/1zMQZngXeV1DpTDCWMAZbqBn
+	 uCDpd0fx/ffRRY/YNOawk0DmbyQrmIhbXm6qdaTEPRmLkXCB2ZvwXlnCmrAVInmMaLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MI6jkZgJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=nRErkFkd;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3461606A31A;
-	Thu, 24 Dec 2026 19:34:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B4F606A31F
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 19:43:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41B4F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MI6jkZgJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAFD41F000D9;
-	Thu, 24 Dec 2026 19:34:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798140894;
-	bh=9bTF/CO5FPPjMc94ZNGwNYX/n/+mBjwXlaj2JIrfxfE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MI6jkZgJLiIOIC3jiTPzAXC9E2QzfuiK0F2NJJvegit2aPcssRf+VuFZv1Q/Ywhfq
-	 TFAShsnCiX1NhBdmO0KqLztKD3vlRFKwpsvTxeeRPXQWcT4+R89ZKOf4lPjcZoD7Dy
-	 MknntsEc1/UypRgz57qdMj1CMBmXel9D5QedSK/OzknFQrkJ5MIdIHb4p9f4j4RCcs
-	 d0IIZJSlYguuyXMkP+KLrx618v0/YsF8KQJSaZJwxsb/H8T7rdbd+KtloVuA94ZV2Q
-	 d5niy4TUz0HM/pd1s49+UzDin0jYgN9szzDDw0ChXoz0VCnS8yo2wcUv+denrtujc1
-	 TPWyEduA7RtPw==
-Subject:
- Re: [PATCH net] atm: add sock_orphan() in vcc_destroy_socket() to prevent UAF
-From: netdev-bot+sashiko@kernel.org
-To: sid753855@gmail.com
-Cc: 3chas3@gmail.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- linux-atm-general@lists.sourceforge.net, netdev@vger.kernel.org,
- stable@vger.kernel.org
-Date: Thu, 24 Dec 2026 19:34:53 +0000
-Message-ID: <179814089336.179043.12474289909716233982@kernel.org>
-In-Reply-To: <20261222073241.492-1-sid753855@gmail.com>
-References: <20261222073241.492-1-sid753855@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=nRErkFkd
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a456f1491so1359811eec.1
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 11:43:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=asu.edu; s=google; t=1798141381; x=1798746181; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=N449WyJh7qs1OO/voRi/iJO5ft4+0MYmJ8z2rI9gFgQ=;
+        b=nRErkFkdeft6iV5P9E+kNAU7FrKSZ6hu22hSwEL53FnMv730YXfumuGkl0o4nEkn0N
+         ev60rg+8wBYtmbCh8fivw3sKZkbE+foYpTluiZZHBFhfW1BJNa+toovH9HTboT3/mKSS
+         sugSu7HJM0OjZ5AUyqBUqtYmfNIkWNzHZRdddFV0Sie/d1k8Ylq6tn+9joI9tJy+67Jx
+         aOCMyhqIGMv/JAlnxLEDA7RJyN1Zj3WLjvq32Evw/VujptpEcA4Jng5BWHFuUpJUIkDQ
+         4dkSRux9xXrWoh1vMxOCNsTS0wFaFMJbjpoSncMMp19gsHyejRW2tK8zofu3qzHwDEzV
+         /0mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798141381; x=1798746181;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=N449WyJh7qs1OO/voRi/iJO5ft4+0MYmJ8z2rI9gFgQ=;
+        b=HvGPKLAGITUOIpQfBfHaEVVVQo/i+cZv1hsi0XM5KUaE67E1JRNKVt7lQ+BpNlaG67
+         hTDpOB73otY7UFxCo5chNmxAPj/eBvpiMQV9e9Py+AYGBAJmIu1UFzHYlkz4WjOs/g1R
+         lhcz5gIl7fuBIcLULstTfXS/l+valkeS5hzK7rAVV+JlueGgEV/jsmSHz/avyzP0ADTc
+         TR2WPU/l4TlJC041p4dppCVfi7VVOWhX9jNeHVtNWX5d+VUSaA66eDv/WraZuqwWs67N
+         mrJZYmPZ+LoktSiUY2+pV6TMR8xRUz0ajy8IrSNjgmPgjkk3/uxfDnmL3zaiHUe2l0qP
+         3klg==
+X-Forwarded-Encrypted: i=1; AL+hErG8Xs+XB2f3TGsgPrJt2SIEIDMWxaybWmETbMSfqZRsYW8yKhMDkDUJbfnEg1Mm3Y9fZ09iFm4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGPeEJZMXsP/Yqh3WjTMAhC4w9x3jduwNHFRyqhooHYEQ8s1LQY
+	Urv0Nqz83dGNOOiwAf0YWMrWRTRYrCKgtRGrmF19ufy4MeFRUVTa4msBJqqtek3URA==
+X-Gm-Gg: AZFdTZdKYN07IiDv9K3aJMXXp7MRzH2DWm6PnpxB360+chQhEnCTJHN+vZAIstf8qZk
+	qCkNRpaxjVZ/5WJtOP2PskcL+cGjgOM+AkIY0ELCA6g+FuxFC97XCfiK+4+0APmt6jeWLXDBSjt
+	kQ4mxzev46bri5CHPv2l3GmZPPVU9IgDZ/abUmUZWTH3R5R47nrfasV+RDu0i7f0UCfS5qczdRm
+	LXtsv5NVao5DzoS+8qSuR77fmSexmJhJys/KRYACuDlZt4tEltHjsYwgnWmjhEHmYQ3dgPsMNtD
+	d1QpTwu0C3/PhVppApACUke3/+9DdwF5WrnmPpiGCiidponQtzFz3qDy3gAmHNxayudrF8PIAOd
+	Cok2HGHmFreT2qsuckwCEYpqcBWj8KMGmDAvoxqO3pq7YZi5039uKgyXW3g253l9ihbk2z15db7
+	saxn6X0n1h3yLx6UvRht3hXIDZiCbAngIZdVdjpFSUjijD8mwpMEfklhLhwAH87NGL7+L7/TNkJ
+	WdOr6yquVGbN7Rb08WIMU62lcxjSoIaLgtuHdkLE7ckbmUcWXUiG7lVFYD/NpFIr3Umr3bzyZNO
+	h3+wL79rbjzlnuY/P76dZBOLqzDb42BtugGV8hgrLSM3Ana2HDVqrDmaRFKdIXZSERNXUt6ocz1
+	BMWJ64fNYlSI=
+X-Received: by 2002:a05:7300:5383:b0:38a:cbdb:36a2 with SMTP id 5a478bee46e88-38b277cf0c5mr14000502eec.24.1798141381286;
+        Thu, 24 Dec 2026 11:43:01 -0800 (PST)
+Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d15cbd6dcsm13115931eec.5.2026.12.24.11.43.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 11:43:01 -0800 (PST)
+From: Xiang Mei <xmei5@asu.edu>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	co+300a988eece0cda0@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	stable@vger.kernel.org
+Subject: [PATCH net] xfrm: do not let xfrm4_transport_finish() return -EINVAL
+Date: Thu, 24 Dec 2026 12:42:59 -0700
+Message-ID: <20261224194259.3815118-1-xmei5@asu.edu>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,201 +106,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On !CONFIG_NETFILTER builds xfrm4_transport_finish() returns
+-iph->protocol to ask its caller to resubmit the decapsulated skb as that
+protocol.  The IPsec protocol multiplexers in net/ipv4/xfrm4_protocol.c
+read a handler return of -EINVAL as "this handler did not take the
+packet", and EINVAL is 22, so an inner protocol of 22 makes the resubmit
+directive indistinguishable from a decline.  The loop then passes an skb
+that xfrm_input() has already consumed to the next handler, which reads a
+stale XFRM_SPI_SKB_CB() and dereferences an attacker-controlled offset in
+xfrm_input_state_lookup().
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 1
+xfrm_input() always consumes the skb, so it must never return a value that
+means "declined".  Skip the shortcut for that one protocol number; the
+packet is still delivered, via the xfrm4_rcv_encap_finish() path below.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+  BUG: unable to handle page fault for address: ffffed102419c754
+  #PF: supervisor read access in kernel mode
+  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+  CPU: 1 UID: 1000 PID: 199 Comm: exploit Not tainted 7.4.0+ #32
+  RIP: 0010:xfrm_input_state_lookup (./include/net/xfrm.h:2008 net/xfrm/xfrm_state.c:1258)
+  Call Trace:
+   <IRQ>
+   xfrm_input (net/xfrm/xfrm_input.c:595)
+   xfrm4_rcv_encap (net/ipv4/xfrm4_protocol.c:84)
+   xfrm4_udp_encap_rcv (net/ipv4/xfrm4_input.c:168)
+   udp_queue_rcv_one_skb (net/ipv4/udp.c:2461)
+   udp_queue_rcv_skb (net/ipv4/udp.c:2501)
+   udp_unicast_rcv_skb (net/ipv4/udp.c:2650)
+   udp_rcv (net/ipv4/udp.c:2727)
+   ip_protocol_deliver_rcu (net/ipv4/ip_input.c:207)
+   ip_local_deliver (net/ipv4/ip_input.c:268)
+   ip_rcv (net/ipv4/ip_input.c:623)
+   __netif_receive_skb_one_core (net/core/dev.c:6504)
+   ...
+   process_backlog
+   __napi_poll
+   net_rx_action
+   handle_softirqs
+   </IRQ>
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-- [High] In net/atm/raw.c, atm_pop_raw() still has a use-after-free on
-  the struct sock itself when TX completion races with close().
-- [Medium] Even with the patch, the exact scenario in the commit message
-  (TX completes after close()) still produces a kernel WARNING and…
-- [Low] The commit message names no in-tree driver that can reach the
-  bug.
+Cc: stable@vger.kernel.org
+Fixes: 3328715e6c1f ("xfrm4: Add IPsec protocol multiplexer")
+Reported-by: co+300a988eece0cda0@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
+---
+A PoC triggers the crash on a stock latest upstream kernel.
 
---
+ net/ipv4/xfrm4_input.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-atm: add sock_orphan() in vcc_destroy_socket() to prevent UAF
-
-This patch adds sock_orphan() at the end of vcc_destroy_socket(), so
-sk->sk_wq and sk->sk_socket are cleared before the socket inode is freed.
-The goal is that a TX completion arriving after close() finds a NULL wait
-queue instead of dereferencing freed memory. That path is
-atm_pop_raw() -> sk->sk_write_space() -> vcc_write_space().
-
-> Reproduced on v7.4.0+ with KASAN using a fake ATM device that
-> delays TX completion:
-
-[Severity: Low]
-Which in-tree driver can reach this path?
-
-The in-tree ATM drivers seem to pop outstanding TX skbs synchronously in
-their close paths. usbatm_cancel_send() pops the queued skbs and then
-handles current_skb under tasklet_disable():
-
-drivers/usb/atm/usbatm.c:usbatm_cancel_send() {
-    ...
-	tasklet_disable(&instance->tx_channel.tasklet);
-	if ((skb = instance->current_skb) && (UDSL_SKB(skb)->atm.vcc == vcc)) {
-		...
-	}
-	tasklet_enable(&instance->tx_channel.tasklet);
-    ...
-}
-
-solos-pci pclose() pops the queued skbs, queues PKT_PCLOSE on the same
-per-port FIFO and waits for it. As far as I can tell, an in-flight DMA
-skb in card->tx_skb[port] can only be popped late if that wait times out:
-
-drivers/atm/solos-pci.c:pclose() {
-    ...
-	if (!wait_event_timeout(card->param_wq, !skb_shared(skb), 5 * HZ))
-		dev_warn(&card->dev->dev,
-			 "Timeout waiting for VCC close on port %d\n", port);
-    ...
-}
-
-It can also happen if the alloc_skb() for the PCLOSE header fails and
-pclose() returns without waiting:
-
-	skb = alloc_skb(sizeof(*header), GFP_KERNEL);
-	if (!skb) {
-		dev_warn(&card->dev->dev, "Failed to allocate sk_buff in pclose()\n");
-		return;
-	}
-
-The reproducer depends on a fake device that pops TX skbs after ->close()
-has returned. Could the commit message name the in-tree path that can
-reach this, or say that only misbehaving or out-of-tree drivers are
-affected? That would help when evaluating the Cc: stable tag.
-
-> diff --git a/net/atm/common.c b/net/atm/common.c
-> index 81195727fa18b..488d309b48118 100644
-> --- a/net/atm/common.c
-> +++ b/net/atm/common.c
-> @@ -190,6 +190,7 @@ static void vcc_destroy_socket(struct sock *sk)
->  	}
->  
->  	vcc_remove_socket(sk);
-> +	sock_orphan(sk);
->  }
-
-[Severity: High]
-Does this fully close the use-after-free reachable from atm_pop_raw()?
-
-sock_orphan() stops vcc_write_space() from following a stale sk->sk_wq.
-However, atm_pop_raw() still drops the skb's whole wmem charge before it
-calls sk->sk_write_space():
-
-net/atm/raw.c:atm_pop_raw() {
-    ...
-	atm_return_tx(vcc, skb);
-	dev_kfree_skb_any(skb);
-	sk->sk_write_space(sk);
-}
-
-atm_return_tx() subtracts the full acct_truesize from sk_wmem_alloc and
-keeps no reference. Once it returns, nothing pins the sock.
-
-Could this interleaving free the sock while atm_pop_raw() is still using
-it?
-
-CPU0 (driver TX completion)      CPU1 (close)
-atm_pop_raw()
-  atm_return_tx()
-    sk_wmem_alloc: 1 + T -> 1
-                                 vcc_release()
-                                   vcc_destroy_socket()
-                                     sock_orphan()
-                                   sock_put()
-                                     sk_free()
-                                       sk_wmem_alloc: 1 -> 0
-                                       __sk_free()
-  sk->sk_write_space(sk)
-    vcc_write_space()
-      vcc_writable()
-
-ATM does not set SOCK_RCU_FREE, so the sock is freed right away. The
-rcu_read_lock() in vcc_write_space() does not help here.
-
-CPU0 would then load the sk->sk_write_space pointer from freed memory.
-vcc_writable() would also read vcc->qos.txtp.max_sdu, sk->sk_wmem_alloc
-and sk->sk_sndbuf from it.
-
-sock_wfree() avoids this race. It keeps one unit of sk_wmem_alloc across
-the callback and calls __sk_free() if the final subtract reaches zero:
-
-net/core/sock.c:sock_wfree() {
-    ...
-		/*
-		 * Keep a reference on sk_wmem_alloc, this will be released
-		 * after sk_write_space() call
-		 */
-		WARN_ON(refcount_sub_and_test(len - 1, &sk->sk_wmem_alloc));
-		sk_write_space(sk);
-		len = 1;
-	}
-	/*
-	 * if sk_wmem_alloc reaches 0, we must finish what sk_free()
-	 * could not do because of in-flight packets
-	 */
-	if (refcount_sub_and_test(len, &sk->sk_wmem_alloc))
-		__sk_free(sk);
-}
-
-The commit assumes a TX completion that is not synchronized with
-->close(). Under that assumption, does atm_pop_raw() need the same
-pattern before the commit message's claim holds? The claim is that "any
-later skb destructor or write-space callback finds a NULL wait queue and
-skips the wakeup safely".
-
-[Severity: Medium]
-Separately, what happens in the exact scenario from the commit message,
-where the TX completion arrives after vcc_release() has finished?
-
-vcc_create() sets sk_wmem_alloc to SK_WMEM_ALLOC_BIAS, and
-atm_account_tx() adds skb->truesize for each TX skb. On close,
-vcc_release()->sock_put()->sk_free() only drops the bias:
-
-net/core/sock.c:sk_free() {
-	/*
-	 * We subtract one from sk_wmem_alloc and can know if
-	 * some packets are still in some tx queue.
-	 * If not null, sock_wfree() will call __sk_free(sk) later
-	 */
-	if (refcount_dec_and_test(&sk->sk_wmem_alloc))
-		__sk_free(sk);
-}
-
-ATM TX skbs never use sock_wfree(), though. vcc_sendmsg() uses plain
-alloc_skb() plus atm_account_tx(). The late completion goes through
-atm_pop_raw()->atm_return_tx():
-
-include/linux/atmdev.h:atm_return_tx() {
-	WARN_ON_ONCE(refcount_sub_and_test(ATM_SKB(skb)->acct_truesize,
-					   &sk_atm(vcc)->sk_wmem_alloc));
-}
-
-For the last outstanding skb, doesn't this take sk_wmem_alloc to zero,
-fire the WARN_ON_ONCE() and then never call __sk_free()? In that case
-vcc_sock_destruct() never runs, and the sock leaks along with the netns,
-cred and memcg references it holds. The sk->sk_write_space() call that
-follows is only memory-safe because of that leak.
-
-Also, by the time this late pop arrives, vcc_destroy_socket() has already
-called module_put(vcc->dev->ops->owner) and atm_dev_put(vcc->dev).
-
-With this patch applied, wouldn't the fake-device reproducer still hit
-this warning, which crashes the machine under panic_on_warn? The
-underlying problem, a driver calling vcc->pop() after ->close() has
-returned, looks unchanged.
-
+diff --git a/net/ipv4/xfrm4_input.c b/net/ipv4/xfrm4_input.c
+index f6f2a8ef3f88..eea188b74e18 100644
+--- a/net/ipv4/xfrm4_input.c
++++ b/net/ipv4/xfrm4_input.c
+@@ -55,7 +55,7 @@ int xfrm4_transport_finish(struct sk_buff *skb, int async)
+ 	iph->protocol = XFRM_MODE_SKB_CB(skb)->protocol;
+ 
+ #ifndef CONFIG_NETFILTER
+-	if (!async)
++	if (!async && -iph->protocol != -EINVAL)
+ 		return -iph->protocol;
+ #endif
+ 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222073241.492-1-sid753855%40gmail.com
+2.43.0
+
