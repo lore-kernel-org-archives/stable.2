@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798083693;
-	b=RaSxWEIb8xYyE9kEskZpaSEIvTO0uMK3bW0vUHagshmuSSrlsgSX6f4h0FjD5SXglTW4
-	 01uN4xWMburs2l+QDrphCfVc5VDO99Ej/ZMe1+pWTgMjINu6xyZmNmyXkDjwhbeU3rP5Q
-	 64AHvEJBPv2fq8CzjXE3tB8TRjAA11txM1FBppbIu5wx3+nwJ5JbmP9NNTx34v0If3IOP
-	 LpRgONoLCk0gQJSDh+146tzHMOaA3tkF0YjP5N0HbAQEjeRbuLOGP1kllshax+OaWbprt
-	 1OdRgcFuj+0NH7EXNlkmrioJmBAvNoIi1y1pfScQgP0JRabGlDSmD7SzEW3AL6A7BCw==
+	t=1798083694;
+	b=jpDt2BbK3DtBcAqqmONPFyGvdlalqt98AtbiaEC8APXcovPdAXhSkGJ9Bv8aUuiTDzA5
+	 RSXF0FVFs0wzs5tXvJuVoK0eF6stjlO5OmgUOE5E6cOYOJn9RSxd/ZZUrWQQZVLORAzzF
+	 BNgAfUjLc9p8PEis1DkCyo+ZtOpFyp4tnjlpTIQjg1MqtnVldfnVkjnOenYi3WdJR5PXq
+	 hLktKa5Tcc5yYTyxrWxo04PkxJ1ZC1yU6Jf9muvS+OXyAo/SWIdZfGAhTJ0dNI2J314x9
+	 cHHkNy39uav9hiapHhaZKoINchaHK3HqA7rPoUkpziRXJkTVUySOO9LCc+bhOkYE1rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798083693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798083694;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=fzki+PSqE7RGpUbNc4ci2cLekhyqOP4eN/Jda00/kRY=;
-	b=spxJhFHYF3ufCLVWZQSBXpZWdSKxz9zSSzfjGcHsq3xiGOT/jPN8/ni7XTvcHlHw51md
-	 I5K+rP0ak5D0NxjZEPyn0WI5QzNfnLwqlh8LB9CTotrIieYQKrwBOIjYrCGp1Hyc1JD0a
-	 7Oo1Hij3jOeahHepeA4iBIDG6dP7Ayk+pm9MeC4Wo8B2ThIcxKhHBXblnvg9lrMp1uVD8
-	 vEUoVLtgzWHafQOQcrcPyunTnpvcV8iiFJkg2q6a9pk0HbHrbSJwp3n0/GO/FZ+TdjjsE
-	 c/j3ZN8HWEq38YEZJqeZWdzCEJsD1aJT3myhW2GipYTGj5yAS3BiHWuqxrSFEeNgn5Q==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RbMXLm3fM2e/3wEkkSEQU1NCcd7QY0D8nBw8lZMVSbM=;
+	b=0XTfBqF0G0Wb+pkNNPtZoM/SIdIQkdtgLQZO42uIvQl2jCGX9GyMwMo0aI7ynJapcAnq
+	 HjJytpNiAOh0WFaS5GUE7EzXOs6JmqVl16jNk+ZDHpBWcFhE6RBCeXZZuLhuVYjEImUiw
+	 iA/U2Vc9gFQChABCmyQ3E773IQt/6voVcuTHq8Yj+2QEHFt5HUDzv+nlA6607BqhgE8zt
+	 /hjK1YPG2BQHQ/LX3JG+o7jPtn/PafDBnrytf317biTMqybhikvRtyn+fwc5JvdKh82hS
+	 hMPpG1IIxi0dN8ovqCx5NDaTj1vd6k0IDvQYKaW8ZqX5j2AwZ4XdkgiZFQnsZh29CRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpZCX4uO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=das7EYTl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70273606A333;
-	Thu, 24 Dec 2026 03:41:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B1DA606A333;
+	Thu, 24 Dec 2026 03:41:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpZCX4uO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 058B91F000D9;
-	Thu, 24 Dec 2026 03:41:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=das7EYTl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51AA61F000DA;
+	Thu, 24 Dec 2026 03:41:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798083693;
-	bh=fzki+PSqE7RGpUbNc4ci2cLekhyqOP4eN/Jda00/kRY=;
+	s=k20260515; t=1798083694;
+	bh=RbMXLm3fM2e/3wEkkSEQU1NCcd7QY0D8nBw8lZMVSbM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HpZCX4uO9JJbs4VVHe+2GKDOv8/qOMJvpCYqLLf08vJ+vhp49GrHoOqV/tyMA4++Y
-	 BX4OmPmeC2z5+tVjUgrJ34oc8QWqH2purP4WntjPSKKpOGprlYSYdKWwqoW/XPG/JS
-	 2t7JJ9ahLpSI60XhHzofxulE1PnZr3ujk+U6uIKyFsbAM/oOGsQtFkqvSewIqAbWwq
-	 wPt6s+I6FV2npBBkGjW+Yf3nG+F8706v1Pe2C1LNXmEzaYexpiT6lVKGwfJ8DFIlod
-	 IKOSDy05rmeapzZS6CEtGyPjcEEibpvjiM7D1GkEIy/9Ra4lXrFd2cWD3DF6FXt3jA
-	 6tTQbGPHvtA0w==
+	b=das7EYTlSP8aWfqMOlhGesC50fIQuPrZqkPvugwcEJjyClqfhNwgf9fj13e7oYfO/
+	 wie7dJyO2kExeSlZEb9S8fqAzRz5J3YUVoCeJq6ehX7j4aGgTdR6xNTSjSmQTtcLmz
+	 fjIhrU60Pt0VREfCjZWwVBL6vrLfU7YTcv0rTpkR81IsxJmw/VJeDq+6ABuZDD5Zcu
+	 TYzuRdJiKl2KRqPpwx533htzLtBn+daJUvAxX7zTWMV7TXB7/FvAOSzrgRptVD8UE9
+	 WT08atM/t/7W/1I0RHnfen9KdViMnWhdivmQ969uYyG2nkMTs29PjP1WCsYvNa2hqC
+	 yx1G+/R9PzsEQ==
 From: Sasha Levin <sashal@kernel.org>
-To: Marton Toth <marton@martontoth.dev>,
-	Zijun Hu <zijun.hu@oss.qualcomm.com>
+To: Ng Tian Xun <luckilystar08@gmail.com>,
+	=?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Nass?= <frederic.nass@clyso.com>,
+	Ming Lei <tom.leiming@gmail.com>
 Cc: Sasha Levin <sashal@kernel.org>,
-	Thomas Zeitlhofer <thomas.zeitlhofer+lkml@ze-it.at>,
-	Greg KH <gregkh@linuxfoundation.org>,
-	luiz.von.dentz@intel.com,
-	stable@vger.kernel.org,
-	patches@lists.linux.dev,
-	linux-bluetooth@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [PATCH 7.3 0291/1005] Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data path
-Date: Wed, 23 Dec 2026 22:41:22 -0500
-Message-ID: <2026-12-23-1-daily-reply-0003@kernel.org>
+	Jens Axboe <axboe@kernel.dk>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	linux-block@vger.kernel.org,
+	regressions@lists.linux.dev,
+	=?UTF-8?q?Th=C3=A9ophile=20Bastian?= <contact@tobast.fr>,
+	stable@vger.kernel.org
+Subject: Re: [REGRESSION] block: lseek()+read() on one block device is serialized across processes since c0e473a0d226
+Date: Wed, 23 Dec 2026 22:41:23 -0500
+Message-ID: <2026-12-23-1-daily-reply-0004@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <1796755965.e9e408db17dc@martontoth.dev>
-References: <1796755965.e9e408db17dc@martontoth.dev>
+In-Reply-To: <179749028162.97412.6182481918615916230@gmail.com>
+References: <179749028162.97412.6182481918615916230@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,17 +67,15 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 07:52:45PM +0100, Marton Toth wrote:
-> The retry (#386) is rejected the same way. Transport_Unit_Size is the
-> only field 3efdadae3a25 changes, so this older Intel firmware refuses 0
-> there regardless of what the spec says. A spec-compliant default still
-> needs a fallback for these controllers, e.g. a quirk or retrying with
-> the previous values on 0x12.
+On Thu, Dec 17, 2026 at 06:51:21AM +0000, Ng Tian Xun wrote:
+> I reproduced this on x86-64 and arm64 and confirmed that Frédéric's
+> change restores parallel buffered reads.
 
-The quirk is in mainline now, set for 8087:0a2b, 8087:0aa7 and 8087:0a2a.
-Queued for 7.4, 7.3, 6.18 and 6.12, thanks.
+The fix is in mainline now as "block: don't take i_rwsem in
+blkdev_llseek()". Queued for 7.4, 7.3, 6.18, 6.12, 6.6 and 6.1, thanks.
 
 -- 
 Thanks,
