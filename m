@@ -1,117 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798094470;
-	b=SlBjJwfkhsIWnnRoS0U8tMpiwTyXSlF57d6bDmu9JpYVOwHy/sSF8FEIxdeamYd9XVFl
-	 epBbCPcJ0SoOTHLawTuGvH837UZpwBDlbUDzHjTv7wk2tA22HYPUPpau//hDaKNdhjZiT
-	 hApSkYs4CMihNDC3Bz5beAJNLCLx5xBtISQT3L3jbwom+fdS0RRwqthaZfNFQJdoNH2LV
-	 6iciOZXoWExlxOHCdEtm2Uc2TgFiL0lR/o1J3KGTWMzjxN0Bxq41m/TYH289OiqRBJo/x
-	 69c8WRRQ4tGeZWMCldr2gCIE20EYds63yRzc0C/5KqvjwhXuvIL2rfRlUdQobuU6QDQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798094470;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=WdnNcIVFiAhnXtMIW1I5R0vKFpTioK7CfGw+tfnXiUQ=;
-	b=3WZatGvHFpmb+M+XZuTUpx40edMClggVUTch72NBYhuCLe8lSkTb6Mq1BQwPUDXJMtXZ
-	 kOlHqDunxmfJXemObdQQOjdka4E0JBTcIX0JVRxkShH00d2y0pyu2Vol9Bi2EMGK3iQQm
-	 X1NwllK7a9yNmnVz55hQFN1lM/C2ay/ITwsFiCnp1OBA1PipxWAjWi+ADpE6GmE+n2gOG
-	 gKyOZ9VQX3iiB19dd6TuhuS1nk6ilTEdT42vmkF+AkSRqe7Fd+izV+MYToGtlTXtjRPbF
-	 zOepaCi7KAl9xHSBVf94/qrzYIO5ra7JBCdRxQzSjL3mKlVsNhoeBvLJXqjt/ctlXGg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ItiR79Wf;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MS8bNwUZ;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798095048;
+	b=BUIAhmkX2/kUdi2qqQhLzCefG19wE4Q/PR0kumZETcBE3MqwzsEqxwDBWZTphGG+iM/4
+	 nrRvPtUZXRrR8N9L4eXFP0AFHsK5L8eYR3Ko5uGlPqtPXeX5UkotlS6VWRA52ejRx8GYa
+	 abRsjf38PBMTnqxJsplBe7WsXlH/+ssBagp6Nw8dr4k25uuSx1xSU2MlxM9wZqdJ0i0hj
+	 9v/Jx0GhtIsOmjMFJxF0dKFyKyCl/tNiJ+opSH77AHwKqlFj9zUBfoZKHQb4aAlmZxJyh
+	 fPE/uBWbIpEOBXGysC8iEX19uwRxmDfNn4m7Iu4edkkjM0VXUUJAycbdsEATUVtQgQw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798095048;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qpNMfM5kF5f5j2qfn33jaM7yRfZIfLssGRkEERjB4QQ=;
+	b=mGZW8hhJNdKNYiq9kLPWCkudvfEfAHn0I/lfp21QRGOgeZ81nqEddrwJ/LQeetf+t/o/
+	 JjyxqrwHRi4Y7Mw/mPstudUfC4xsJPRGc9gpXOF9u/iarHekqreJkFPnthssuBBEnoSpa
+	 H2jbFf5cHUO2GipLWooXd5cz6+v1E1cTy6VLFJBRBzEEp6Apbvvo9jlxHiMOg9zBCiwxj
+	 tsKZxbBwElao3jfVq9hw7hl5LX4hgIXl0gKUFq2uKxwT6BHT692rouhQeVcFQmOFtvhuG
+	 vWvkJKyxVF95NE9//BBBVt+nzJfEZIai9P6UQtk8QaY3flNRl1p4vh3h7WLtpNtyDpg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ve5SryOQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5207A606A31A;
+	Thu, 24 Dec 2026 06:50:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ve5SryOQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798095047;
+	b=nz3WTa0UcNZ3EX43EXPbRUl10lKrsGVYdgCSfjKeYr7cKOyzXAIM20TS5JOqY1y1pDyH
+	 ofVZmKUQJW9OUTjJwpYrk9TO9taIYUAcMahoiBw4SR/7sfDLH2hFNarJAr4PgcbLzb5Xe
+	 YU0v0n0BAEzr99pXXGtvdZKN+g2wwOCgNAjjA1h6+UXzpjTTjjm6mclQ5b7aQfC6NgMlH
+	 0Vmbj6irvr5C3yGIwWuBIVIs++hGxmPeoeZt6si6Mss2foVyxiW9jE35QjI7/Sy//O2Zc
+	 mP7MYHiYbJZCn0DMcMMdEdM6LKzub9E7H2Y0Y6w+Jg4xOY62KFimohDD1GsvH26goVg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798095047;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qpNMfM5kF5f5j2qfn33jaM7yRfZIfLssGRkEERjB4QQ=;
+	b=GCbloLYFf8SMIi7jZxJpDOJWQ8Bvolo+gdeEgYioxY4eF+4D35vWx3RocSDa2p+UHSpR
+	 WuZ2NZg7sBB2MuXxkBzwlhwgA05YxF4H0s9jrI7hsnrDnzYsjC/MqUGwJx6eAsZ4i/2Z0
+	 A5aGbEso4Z5gaG5lMxP31SuHkIwJwT0TyA4mNiWY7rt8Pxc2OLATLDuC2maz+JSRqJSA4
+	 Nlu8ZazuQh2Gb4Z9LA63ORKryCE06DOntLJruZD8JDbTamax9KNg+AgByqWe9+EyfPX4d
+	 GA8ImHskWSd20bwnIIg0gmhqKYvNdxlJA3eylllnNYsqa/xtG1rbCJLGRri3xOFZUPA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A00C606A31A
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 06:41:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A00C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ItiR79Wf;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MS8bNwUZ
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5Sh6I742646
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 06:41:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=WdnNcIVFiAhnXtMIW1I5R0vKFpTioK7CfGw
-	+tfnXiUQ=; b=ItiR79Wfs6f4xVejPYsvTrxXErOWNPCoz3oWuCaORzUHYnQflH9
-	pGBBG6kWeRiHpVxZ/H8G3yDfGADVQPFnrLWbfJy0uKLgzklfLC8RH+3s7YU5SbUt
-	oyaxmDdkNNGsj4+MReatin2DfUWvhh2Uzm1dqgHywX4lO1d2GTeakjHU1st1O6i3
-	w/21VRuwZf2n04MMQ979UkEMyljMQnh1yQdDbBs+kz8QQmBL5U5zAShur18gVtjc
-	K4ScjX9Ccpy9B1mH+ioM8bI17lUx8sArxCCQi33vtHU99L12g262RLJlM4khC3Xo
-	wVfUIgSNMbIoiKHn5ppqOf81ZZ4S498gknw==
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrfxnjgq4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 06:41:08 +0000 (GMT)
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-722196b4357so2790985eaf.3
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 22:41:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798094467; x=1798699267; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WdnNcIVFiAhnXtMIW1I5R0vKFpTioK7CfGw+tfnXiUQ=;
-        b=MS8bNwUZLxTc1hl+Nt9gCcxHAYInO4IRC6FdZM6rigZD1ozgA9i/VL6qtHDIQIqrik
-         noAlmG30VSIYlo+m5rFgZYobB8XvWO04N/Z0y8VDGWYD9kEhnp2cRgWQi1L9AcKXjK5+
-         LHBmm2raXL1Q2uotEbqgKl3T8+tlGifz16k4YKYAuBrwCiIQFJ0vG3rRtX7Yj0HpZaPo
-         r2dKhA2zl2z5FDqhJwj9rBop0ZU/pnoFXv7Rqa+UWaTBCTGL6FwU0W8RKu/KhYwjEMnv
-         5L37HO2qVn9BJXe2w/osznQNxWFv4Gb/p7Gq5IScj/rIu1ho9lhWTbkO2TPlNjMe5twO
-         2kgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798094467; x=1798699267;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WdnNcIVFiAhnXtMIW1I5R0vKFpTioK7CfGw+tfnXiUQ=;
-        b=YV6dTEiDTmx1uuqBxWMqyO/s5+JlLcvWaaSvC1io09302sZGGCdNVct5IUH8kS0Tyr
-         ZYHA/Xrape6XYP9vQYajt5rxHXkGap7tVOlRtHrAGRwAMkx8IQv71azKH4zrLNVuc4Xc
-         ZVPWVf9dg2ZEE7jidGsnZ08TH6t3dEloURm9BHYf6kO4mXd5hYjbxnDaHgQFPlimGjba
-         fFL24lc/VoaXXzoOhEBHQ4pLey9DXLI6j1W9v7LlNtKcqAExkQ66dietuP7/J5qhsZ+1
-         CHl4cVMXlxDEkOFKKwMTz/GWsRUOXIEIT3DoE0MvWsn5ors4LvbJGbByFyS4ZPFIjAL5
-         SATQ==
-X-Forwarded-Encrypted: i=1; AL+hErHN4GjpCVENng0Dp46f59Jju44Q3JuTFeNQUn+PD+Yybsu80s0SsqLi9nrK95S3d7JX8hAEg/w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGkFLA6XBmnb1l5YEccDN1RiYFc2kDAM+y+W5II5O17B24qES2Z
-	IIs0Bb0T92W8/5gwene6NytBpMGzyx9M/WjgwYErDuBhi7i5MrWvL9PH1t2hKf9AsJRCO2YYkdW
-	6J2Dvp+01Jb4zdUJTeMWvLBWTg0umKakrKfyIjrhVmhErVwYpBnXwwk29W2o=
-X-Gm-Gg: AZFdTZdt15/u4Gnsm/xJdbCUO6+LsGdet/2DdFwjE6jhqAonB0yvWynmJcWVU4Uj+sJ
-	hyqjjuztw2G2+dSv9ndJsRZI+iLd88i5Ilztm2NK6lKJY5xEodCmGyxU37vZNGPpbZTc2nu58Mh
-	g4lpMSDEdyfdI+XU2kVWn9i9J1sNxp5ddKGIC/yhPql5HDHn5aCmmej+G4z49gIJqy0heQb2B9r
-	hE3YlaftKPgUviHd3z+fkx6lXmfhc5ud9Ean2UmQMjw1W5/Fwink711udiMxOnfiOjcq2R3q37t
-	n/FGsT9xjZLQJwSVD/lNHz6bIl//REZ17osQLRxtmh55buTfMp8ls9nCnwKYec/5pOguRc6YGnl
-	sOkbSWNNn8ILPudwKs3C7T5hkCM8G5JHNlfL5qNcgfRs4B82NsAiCb3pfHesu36/EeiMu8b5hGG
-	XHn8XUFHwm0ppgh/x91KY/4Mr8Huq2jLZ/gW9jAZigMsYO5JQ=
-X-Received: by 2002:a4a:d1e6:0:b0:737:7fc0:776a with SMTP id 006d021491bc7-73ac78ca6aemr4739142eaf.78.1798094467478;
-        Wed, 23 Dec 2026 22:41:07 -0800 (PST)
-X-Received: by 2002:a4a:d1e6:0:b0:737:7fc0:776a with SMTP id 006d021491bc7-73ac78ca6aemr4739132eaf.78.1798094467008;
-        Wed, 23 Dec 2026 22:41:07 -0800 (PST)
-Received: from hu-ggarmidi-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665512736dsm14530995a34.22.2026.12.23.22.41.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 22:41:06 -0800 (PST)
-From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-To: robin.murphy@arm.com, joro@8bytes.org, will@kernel.org,
-        Sibi Sankar <sibi.sankar@oss.qualcomm.com>
-Cc: logang@deltatee.com, krzysztof.karas@intel.com,
-        sebastian.brzezinka@intel.com, joerg.roedel@amd.com,
-        iommu@lists.linux.dev,
-        Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>,
-        stable@vger.kernel.org
-Subject: [PATCH] iommu/dma: Only restore the scatterlist entries that were prepared
-Date: Wed, 23 Dec 2026 22:41:03 -0800
-Message-Id: <20261224064103.3521954-1-gopikrishna.garmidi@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 395E91F000D9;
+	Thu, 24 Dec 2026 06:50:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798095047;
+	bh=qpNMfM5kF5f5j2qfn33jaM7yRfZIfLssGRkEERjB4QQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Ve5SryOQOABn6w4w/517ryZ2g5mh00Q8NbhL52rckYTUZFRYP5uGL4OtQkOULJ8vH
+	 EacZgH7mUxbuUora0a8hDPiu8m/dz3JEoTsNqVy16IjO1LiUJS6QZ3BvwL4Rdu+8Ki
+	 Ht9L8sT2rv0mC7y/nS5MJiyh2fL2W2bYzFfZSohgzlo7aiaYlJanu6WLS7ux/0bA7x
+	 IC/CHLO/8CXOMS05mrpOXP41LyRBrtHRssfTqgKfjFYMQfeJtAoDtHQotT4w1s5WNx
+	 0iLPgxJDhkP1bQwOWgx7y2MAtOWqUkzX06g0r29J8T821Q9u8EWLJuYK3ANNRs/fn1
+	 FA6JAmO3/q3oQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B758D573B9;
+	Thu, 24 Dec 2026 06:50:46 +0000 (UTC)
+From: Yihan Yang via B4 Relay <devnull+yihany5.illinois.edu@kernel.org>
+Date: Thu, 24 Dec 2026 00:50:34 -0600
+Subject: [PATCH] KVM: Flush the pending dirty ring batch when bailing on a
+ signal
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -121,107 +83,146 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: clBPKfsES5k1WYblVHszlo6ZNN6INjgr
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyNiBTYWx0ZWRfX7Ultj1zo3GdS
- CvnDC2o2sJkksdi2JJZmQqln3ezGHP+wg7UkJ6j11qDGzsdUl1hmE3P2BnAnCkkWK594YmrBAXy
- Dje9wXPmA8Zcc6hJytOokK6g4YDEAmyhQRPc0ouDleqrBHrpLaA4HO8m1cF1WcX7MqtTNigd1eC
- JeHZPq3K+O5UZUWlsXBucNGAtCBh8TsRuR9drSn/jzdcrOKwyaRvKr6ajaLt3Vgd71JUIzk+NCc
- 9qdEBmFDjRkNGAThG/ge2PeNqi6pHZSPd6uRz3revSKmRpryGExftgAB2bY8VwRXkNziLIANTr5
- xV8F6y1keYeY6Adw6Xh0vAKpdX1mXBXNC3GeqImvY53092PgXoOMZZtWn4qLS8BLxCB+qyWclz5
- 7Q6qoEyo3sBEf53rqxDG66uCI2NCCeMQJb3kT5AF3IEIdRT/1OWpMc3VlrAGM+zBovNyULksRsd
- p9Sy4qzcMs/UQwR+vtg==
-X-Proofpoint-ORIG-GUID: clBPKfsES5k1WYblVHszlo6ZNN6INjgr
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyNiBTYWx0ZWRfXyPLBEINnmT50
- GKMoExpMc+c7PJFwRAEyvpVYQKcWzPKcjZrXqCeCAQOj+sPGd+c1zBJlNkXE4pF85O1l9cjMzat
- MvqcSylo1+lGi9OxojYz94FLkQwZgVs=
-X-Authority-Analysis: v=2.4 cv=J4U/fwnS c=1 sm=1 tr=0 ts=6b2cbe84 cx=c_pps
- a=lkkFf9KBb43tY3aOjL++dA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=ZBN0mS99MAN4pFM-lhQA:9 a=k4UEASGLJojhI9HsvVT1:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 bulkscore=0 lowpriorityscore=0 priorityscore=1501
- malwarescore=0 phishscore=0 suspectscore=0 spamscore=0 impostorscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612240026
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-k262-v1-1-ea98a5ce3d37@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIALnALGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyMT3WwjMyPdZBNTE5Mk45REQ4skJaDSgqLUtMwKsDHRsbW1AKPduTp
+ WAAAA
+X-Change-ID: 20261224-k262-c4544b3da18b
+To: pbonzini@redhat.com
+Cc: kvm@vger.kernel.org, seanjc@google.com, stable@vger.kernel.org, 
+ Yihan Yang <yihany5@illinois.edu>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798095046; l=5132;
+ i=yihany5@illinois.edu; s=20261202; h=from:subject:message-id;
+ bh=rlVs8MrjwIuFH2/D/hnovbpm5/PvJ9oNNV0R0RNEV9E=;
+ b=xkPGHTMUeqC4CIT5k5RMs/7l5zVEA/cRd2y07pM86NwjllLuXOn+BxKHHlTH4kt04jabD05ZX
+ 1IpU6vm23d5BEFKmYRUaHiMGDLDK3yAX+6Va3deHaNpaAbRyiGwu3Vn
+X-Developer-Key: i=yihany5@illinois.edu; a=ed25519;
+ pk=ARRu2uE58lMxOa0a0T9PhX70oHN1wkRQMsWDfHrM3tE=
+X-Endpoint-Received: by B4 Relay for yihany5@illinois.edu/20261202 with
+ auth_id=1716
+X-Original-From: Yihan Yang <yihany5@illinois.edu>
+Reply-To: yihany5@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-iommu_dma_map_sg() stashes the IOVA offset and length of each entry in
-its DMA fields and adjusts offset and length in a first pass. When that
-pass fails part way (P2PDMA not supported, or a length overflow),
-__invalidate_sg() is still run over all nents entries, and it adds
-sg_dma_address() back to s->offset and replaces s->length with
-sg_dma_len() for every one of them.
+From: Yihan Yang <yihany5@illinois.edu>
 
-Entries the pass never reached still hold whatever the caller left in
-their DMA fields. For a list that was mapped and unmapped before, that
-is the old IOVA and length, so the caller gets back a list with
-corrupted offsets and lengths.
+kvm_dirty_ring_reset() consumes a harvested entry (clears its flags,
+advances reset_index and counts it in *nr_entries_reset) before the
+entry's gfn is re-protected: gfns are collected in a batch, and the
+batch is passed to kvm_reset_dirty_gfn() only when the next entry
+cannot be merged into it, or by the final flush after the loop.  The
+last batch is therefore always left for the final flush.
 
-Restore only the entries that were modified.
+Commit 49005a2a3d2a ("KVM: Bail from the dirty ring reset flow if a
+signal is pending") added a "return -EINTR" at the top of the loop.
+That return skips the final flush, so if a signal is pending once at
+least one entry has been consumed, the gfns in the current batch are
+never re-protected, even though their entries are already marked
+invalid and included in the count.  kvm_vm_ioctl_reset_dirty_pages()
+then returns that count to userspace, which has no way to tell that
+some of the entries it harvested were not reset: their flags are
+already 0, and the -EINTR itself is not passed on.
 
-Fixes: 30280eee2db1 ("iommu/dma: support PCI P2PDMA pages in dma-iommu map_sg")
-Fixes: 1c8f6308e557 ("iommu/dma: Catch scatterlist length overflows")
+Documentation/virt/kvm/api.rst says that after KVM_RESET_DIRTY_RINGS
+"the kernel will reprotect those collected GFNs", and VMMs rely on it:
+the page contents are read after the reset, and later writes are
+expected to show up in the ring again.  For the dropped gfns the SPTEs
+stay writable (or, with PML, keep their Dirty bit), so later guest
+writes to those pages are not pushed to the ring until something else
+write-protects or zaps the SPTE.  A VMM doing live migration can
+therefore miss dirty pages and send stale page contents to the
+destination.
+
+Break out of the loop instead, so that the final flush handles the
+pending batch, and return -EINTR after it.
+kvm_vm_ioctl_reset_dirty_pages() still stops at the first ring that
+returns an error and still returns the number of entries that were
+consumed; with this change, every one of those entries has also been
+re-protected.
+
+Not changed here: if the signal arrives before all harvested entries
+are consumed, the ioctl returns fewer entries than userspace harvested.
+The remaining entries stay harvested and are reset by the next call,
+so nothing is lost, but a VMM that requires the count to match what it
+harvested (QEMU asserts this) still fails that check.
+
+Found by checking the dirty ring reset, extracted to user space and
+ported to Verus, against the property that every entry counted by the
+reset has been passed to kvm_arch_mmu_enable_log_dirty_pt_masked().
+In the extracted code, a signal arriving after some entries were
+consumed left their gfns without re-protection; with this change no
+consumed entry is left out in the same tests.
+
+Tool use: this problem was found, and this patch and its changelog
+were drafted, by an AI coding agent (Claude Opus) with the user-space
+checks described above.  The patch was compiled and checked with
+checkpatch.pl.
+
+Reproduced in a VM (QEMU TCG, nested SVM; not real hardware): an L1
+kernel at b40f3b02 runs KVM (kvm_amd), with npt=1 and npt=0.  A
+stress test that dirties 512 pages per pass for 90 s while sending a
+signal to the resetting thread about every microsecond saw 20 to 81
+interrupted resets per run, and in every run guest writes in later
+passes went unlogged, starting after 1 or 2 interrupted resets.
+Without signals no write was missed.  With this patch, runs with 44
+and 43 interrupted resets missed none.  These numbers come from this
+artificial signal rate under TCG and say nothing about how often a
+real VMM hits the window.
+
+Fixes: 49005a2a3d2a ("KVM: Bail from the dirty ring reset flow if a signal is pending")
 Cc: stable@vger.kernel.org
-Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+Signed-off-by: Yihan Yang <yihany5@illinois.edu>
 ---
-Found by reading the code with the help of an LLM.
+ virt/kvm/dirty_ring.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
- drivers/iommu/dma-iommu.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+diff --git a/virt/kvm/dirty_ring.c b/virt/kvm/dirty_ring.c
+index e8ea7b1fe..fbd0c55c7 100644
+--- a/virt/kvm/dirty_ring.c
++++ b/virt/kvm/dirty_ring.c
+@@ -126,6 +126,7 @@ int kvm_dirty_ring_reset(struct kvm *kvm, struct kvm_dirty_ring *ring,
+ 	u64 cur_offset, next_offset;
+ 	unsigned long mask = 0;
+ 	struct kvm_dirty_gfn *entry;
++	int r = 0;
+ 
+ 	/*
+ 	 * Ensure concurrent calls to KVM_RESET_DIRTY_RINGS are serialized,
+@@ -136,8 +137,14 @@ int kvm_dirty_ring_reset(struct kvm *kvm, struct kvm_dirty_ring *ring,
+ 	lockdep_assert_held(&kvm->slots_lock);
+ 
+ 	while (likely((*nr_entries_reset) < INT_MAX)) {
+-		if (signal_pending(current))
+-			return -EINTR;
++		/*
++		 * Don't return directly, harvested entries that were already
++		 * consumed may still be pending in the current batch.
++		 */
++		if (signal_pending(current)) {
++			r = -EINTR;
++			break;
++		}
+ 
+ 		entry = &ring->dirty_gfns[ring->reset_index & (ring->size - 1)];
+ 
+@@ -227,7 +234,7 @@ int kvm_dirty_ring_reset(struct kvm *kvm, struct kvm_dirty_ring *ring,
+ 
+ 	trace_kvm_dirty_ring_reset(ring);
+ 
+-	return 0;
++	return r;
+ }
+ 
+ void kvm_dirty_ring_push(struct kvm_vcpu *vcpu, u32 slot, u64 offset)
 
-diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
-index 4af537120236..509cafff22ec 100644
---- a/drivers/iommu/dma-iommu.c
-+++ b/drivers/iommu/dma-iommu.c
-@@ -1433,7 +1433,7 @@ int iommu_dma_map_sg(struct device *dev, struct scatterlist *sg, int nents,
- 	size_t iova_len = 0;
- 	unsigned long mask = dma_get_seg_boundary(dev);
- 	ssize_t ret;
--	int i;
-+	int i, prepared = nents;
- 
- 	if (static_branch_unlikely(&iommu_deferred_attach_enabled)) {
- 		ret = iommu_deferred_attach(dev, domain);
-@@ -1481,6 +1481,7 @@ int iommu_dma_map_sg(struct device *dev, struct scatterlist *sg, int nents,
- 			continue;
- 		default:
- 			ret = -EREMOTEIO;
-+			prepared = i;
- 			goto out_restore_sg;
- 		}
- 
-@@ -1490,7 +1491,7 @@ int iommu_dma_map_sg(struct device *dev, struct scatterlist *sg, int nents,
- 		s_length = iova_align(iovad, s_length + s_iova_off);
- 		if (overflows_type(s_length, s->length)) {
- 			ret = -EOVERFLOW;
--
-+			prepared = i + 1;
- 			goto out_restore_sg;
- 		}
- 		s->length = s_length;
-@@ -1518,7 +1519,7 @@ int iommu_dma_map_sg(struct device *dev, struct scatterlist *sg, int nents,
- 			 */
- 			if (check_add_overflow(prev->length, pad_len, &new_prev_len)) {
- 				ret = -EOVERFLOW;
--
-+				prepared = i + 1;
- 				goto out_restore_sg;
- 			}
- 
-@@ -1552,7 +1553,7 @@ int iommu_dma_map_sg(struct device *dev, struct scatterlist *sg, int nents,
- out_free_iova:
- 	iommu_dma_free_iova(domain, iova, iova_len, NULL);
- out_restore_sg:
--	__invalidate_sg(sg, nents);
-+	__invalidate_sg(sg, prepared);
- out:
- 	if (ret != -ENOMEM && ret != -EREMOTEIO)
- 		return -EINVAL;
+---
+base-commit: dac9b004693f68b02a2848ead4a70c190233fdb2
+change-id: 20261224-k262-c4544b3da18b
+
+Best regards,
 -- 
-2.34.1
+Yihan Yang <yihany5@illinois.edu>
+
 
