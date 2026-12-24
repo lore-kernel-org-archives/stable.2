@@ -1,61 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798101877;
-	b=MzwPF6fi8nvN6tAOP1uttEZlALCN4ITl+gkXX+e72Er8aGaeEKJx7JOSpaSBUNDqiJOG
-	 C5sFPessBtnF9PNNNb3QCI0jVbI/VROpXg1oUy4KEKo2ulL9Gh+Xhg8qWuSoX5K4o486y
-	 c+504dU6eSQR19IuCo2bmWQKdB9wgVXjtm55TzQ4+juAqeGymLW2csh2mWGCsNoSenHk0
-	 tKVQs8B42U/iR1yLRQKarhEI8oLyw51yZ4B0lIVObNc1UMVHVe6hXIQ+WUgMeeqRq+zwM
-	 l1t8uuKEd4bp4nlltyzAMOTLN1pqqZdTSZOOYL15aw5wHCGH9Bp17m0rU5kA08WSpJg==
+	t=1798101975;
+	b=yStYv1NdPyplufyO+EIniF5qqFzWB/YQo/9X+yFGTXMrtNFi2NOyWbHRFtftkQPymDbv
+	 9BuaPd20Hj+0/b+rLvAkkJVcyGeXS+cAK1Oj/oZ5WBEXshQHcCNC86gXRpssT1vmH2DZm
+	 JjvfMYhgFVGAUeax/hUBm1hW67k27IT7IltgOSX1lMSm+YBjveqCWtdW+4zlv2SEnetMV
+	 FabB21s1Zr8sjxT/dzMM5bl7+k34xALfid6Do+/Ldrxopj+taS4omnTRER2qmvf27Ludn
+	 1kFtbht+tuSpck5V3qvXBrYPpqHzPV4e025x/VfzlITj5ji6Y3/WliM9CMv4ZUoZ0wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798101877;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
-	b=tgg6vd1C2TruVmaWlWddK6W2xYm73FaB67+sw5Oui4A/NVRPtWq922krO2RDx3lGWqNw
-	 773cc6Ld8F3hsghS80MSTGIV1QuzDrpSTqIof16MxjdBrsaGpwX+4jXAbcSoDC5oVYoeO
-	 zk3AUVb7nu11q/mBRCQ1A5+qqwwkdtnV/HU7wpHsywdTmnK1n5oEvOzU1JH0qLUttFIX0
-	 WdoYw8F3pyuyHYtk6AnRyY/sXZIbZRVPuLVCYVgMfFeXCJMCGa6dE0RILEeilUAJsHyJq
-	 do5BW9lQQkzg7yMXCPDSpfaXU+bMjXiTjOUcxpFVJvXOkTeTF0bAHFh63EhUvKHR5vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798101975;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Z1pbJm/MEaBGwLf8phC3d7wWyIhZyxN0+H71J8NQkQY=;
+	b=p4eRp4Mufpj0RbVhQcw/mtwFecsX1HBhJC0t5DyHkb2sH3JtXaykJU3kODnoMPy++6rW
+	 zG2l/Sh/UUSvuOaizsPuvUXy9uC01jkBKaa0MEvBYdlJyJkVMnjY4rh1GugYKMkVRypt6
+	 nfg76x+1u66di1atRaFekpX8burNPPiVM420HF70llfV2v+QMVgTLziCXReYgzjqA51P6
+	 EKvGPlhO8es1hHMrafrFHJ4PvhI3BM3h5bdg8Scs3Q+kKG2O/fV7JgusuzgOdY51vxjUp
+	 t3PJmfocl43xc3dfArBFgjnuhbi77uTXkex9xxQNgYfyBGN/oEkN2TpiUtclqfqoA1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RgjHumwQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N2+1rf64;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EFC6606A31A;
-	Thu, 24 Dec 2026 08:44:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76371606A31A;
+	Thu, 24 Dec 2026 08:46:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76371606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RgjHumwQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83D711F000D9;
-	Thu, 24 Dec 2026 08:44:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798101877;
-	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RgjHumwQIeevMrCc9r6tHHL39vShKW5Fdj+KcB95VRx1gdil4uR6yTeIFrelzFuyY
-	 /CkDTdW/TRfF5PYwP/5r5gmArsJh+LAxkDxrYyiX0IDF5VobE//3NipehoTnP31atB
-	 gkQr9LGYfLySfsmnF4HwQ8Yp8upKnmXpwHGA5IL3EMdhn/VzWm+rAPHzD+69qSbnaM
-	 LdPFSiOPozy+k9IxVPcmSDyOcZAqHGweAGvJAddnvP+V8E5FnLHgS9gtHkvcw8BF7/
-	 sWjX0eZneQ+Ki0yrunzRmPieQOtnZtiXCHexSBwO47jz+Yrww+ZJiyZ0JbHvgdpQDx
-	 FckL+StFPCuig==
-From: netdev-bot+sinfo@kernel.org
-To: Guo Zihao <guozh23@xiaopeng.com>
-Cc: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net v3] net: slicoss: reject transmit completions that
- name an invalid buffer
-Date: Thu, 24 Dec 2026 08:44:36 +0000
-Message-ID: <179810187608.3287.1347052888376211537@kernel.org>
-In-Reply-To: <20261224083823.2951452-1-guozh23@xiaopeng.com>
-References: <20261224083823.2951452-1-guozh23@xiaopeng.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N2+1rf64
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798101974; x=1829637974;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=Z1pbJm/MEaBGwLf8phC3d7wWyIhZyxN0+H71J8NQkQY=;
+  b=N2+1rf64aIUZom4g+EBSHw9ovsgc38rNe0ZEZhLyxeQgTCqcYVay4Y/1
+   h3ctzBh5JLib0N+cGax3s/+u7pA8cvh02wMAzG+XUgH/n58trywfs1fa5
+   np6IcZZwJzoRcqdQjWL2zAMPxgLmAC/d+FJNhBPQYx9z9dg0lUx+ru5c6
+   YktLYPraiQg7jKWNWplJNxySM3gAUVUDogI8zU95FrHIPLy1uxNuSMREt
+   vKzTGqe0oV2FvxkmSrBIi6tyIzFH9ggJMsK8BIFdizyydrECfP5YdTI4Y
+   ibjMNm+XPCK1A+HlEG6XK0S8xl0X5Eo3zebtp4Al6zL8m+IV+9dqorG30
+   w==;
+X-CSE-ConnectionGUID: WJVTouYkQmO9ReeNl1CPFg==
+X-CSE-MsgGUID: cqIJCt00SoeXJvXumh5D1g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7217745"
+X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
+   d="scan'208";a="7217745"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 00:46:13 -0800
+X-CSE-ConnectionGUID: Z6Vfur4vRtWqpSUcoPo2+w==
+X-CSE-MsgGUID: wzw5XHDmSYinBKomP7Lz/g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
+   d="scan'208";a="21422355"
+Received: from faizal-nuc12wski7.png.intel.com ([10.107.255.69])
+  by fmviesa013.fm.intel.com with ESMTP; 24 Dec 2026 00:46:12 -0800
+From: KhaiWenTan <khai.wen.tan@linux.intel.com>
+To: Rodolfo Giometti <giometti@enneenne.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Thomas Gleixner <tglx@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	david.zage@intel.com,
+	weifeng.voon@intel.com,
+	hong.aun.looi@intel.com,
+	christopher.s.hall@intel.com,
+	khai.wen.tan@intel.com,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 0/5] pps: generators: fix races in enable, disable and removal
+Date: Fri, 25 Dec 2026 00:59:17 +0800
+Message-ID: <20261224170008.2261788-1-khai.wen.tan@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,26 +85,44 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi!
+This series addresses races that can leave userspace waiting for events
+after a PPS generator becomes unavailable. On Intel Timed I/O (TIO)
+hardware, a disable request can also hang, or an enable request can
+succeed without restarting PPS output after a missed pulse.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Patch 1 serializes sysfs callbacks with ioctls so that an enable or
+disable request cannot race with another request's state update.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Patch 2 rejects new opens after source removal and makes poll() report
+a hangup and an error on existing file descriptors.
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+Patch 3 clears the source and wakes blocked event readers if
+registration fails after the character device becomes visible to
+userspace.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Patch 4 cancels the TIO timer before taking the spinlock needed by the
+timer callback, avoiding a deadlock when disabling the generator.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+Patch 5 leaves the PPS generator core as the sole owner of
+pps_gen->enabled. The TIO driver tracks the hardware state separately
+under its own spinlock. If the timer callback stops output after a
+missed pulse, the next enable request can restart it even if the core
+still records the generator as enabled.
+
+Voon Weifeng (5):
+  pps: generators: serialize sysfs callbacks with ioctls
+  pps: generators: reject opens and report a hangup after removal
+  pps: generators: handle character device registration failure
+  pps: generators: cancel TIO timer outside spinlock
+  pps: generators: stop TIO driver from writing pps_gen->enabled
+
+ drivers/pps/generators/pps_gen.c     | 20 ++++++++++++++++++--
+ drivers/pps/generators/pps_gen_tio.c | 23 +++++++++++++++--------
+ drivers/pps/generators/sysfs.c       | 13 +++++++++++--
+ 3 files changed, 44 insertions(+), 12 deletions(-)
+
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.43.0
+
