@@ -1,82 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798124298;
-	b=JpVwy6Q5i3DodFNESk48l4EDXZfSXFDB1CSTB3q26/FV8fXkRSvFKawye+epg7BKLDQc
-	 6J1iH4+3DkL0Z8kniZDC2eTgaixx4pOo1t0tiVmVV+Qq0VcQPplYI23S52BGvrc8XgQfs
-	 o8wIGHamWTdf034IJhanlRwGOdB60THNP6xQWN5SAy84k6XLFwGRKMgwyFYovyzTcf55Y
-	 LkD80TDzOiYFDAwuPFqky/FJykq1lmsuQI1r04YN3jjhFOuNm4dzT+V+8jsk0RduppUZJ
-	 KfEyjQAs6hYx4bsoeV9uhY+gDk5RZI0UZ/KlYyUGcXQwmRusfmOjK+JGBv1aQu3/z5g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798124298;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=OeDZ3boTW8FbK5zxRWq073p68MFILG/jZ5ZNaisDegI=;
-	b=DfaXC0YrpVofFc8v4uH0j5N9AQ+04euknk6EydyFlS/1WVkgsaZGZeHosmCcSXQ1C81j
-	 CaSGsuOpyNghXMNum/qQRdVDkaXxn7m5iMZ6AGznS612KvCoBx0TWxsJpZ46XNXz+PaAc
-	 SQdHmu+visrhtD4HegQh0EncEWkwsB5iUBLHuh+1Xa6jfwehFsknh0czGYvWVm/0gu9s+
-	 LsapZWz3/6MdIdJJE8dwJk2DFhlZpF5o8tw0o7atJIObBx2tt5+M9qRH6BP2QsFKVUlkT
-	 Pa2eRgZvIPbeX6iwiZy1jLUJVusQ1vy+6+k6KIi77pyzx1Wfm258DO890CwtZ1lLw6Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=buMrJuFi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798124639;
+	b=s44sdZP0NOaL1EiuSSI+JYLjPE5w3R81l+QbXtZHCgBj/BO1hFelE9cJvKMXuS4HYgXt
+	 ae4xWuaqNsimT/ZCMK4G5YbyAIHQi1gSpN125jkFeLl9h8ZwYh7UQmkb1xgRYW1Ziu2du
+	 paJV1XvlNtt21GWDWyy35CnQUSkdW5U2wWxjGxIGxBIaZeiKU3tJc4puC5kK/TEjRNeGM
+	 iyEm/6NVB+OXh10b+AfteQnqqMsy7icFWDH9P36YH9Lt6EOTEHsyrKKL+NpQ7RRni7FvG
+	 7yXRUx9OV9Hky0tXPMFqV4jAXKnu6uioix6Xcuie2m0YC0eMO/jIk+38KxbOf5m8VEQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798124639;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=av7vh2EY2B8LRW3tWKC7hNsvMBK/ZdJ0xjQF2MC3t2I=;
+	b=vD6UBYjkE5H0gmlxerSpW/YVjPlxWLvF/SwAeLDJJxdCswuusReiB7od46ZC+xH6DMnX
+	 LQPtFqQ8sHmVd1vaJBJMWfO8SItQBumkL6XGjNvshInKBJLnwfvRKTa1DKQRWkv+g24CJ
+	 mhkSQPQuGloZN+XfD9gdIZ7fvpORhNg1IbJOVBSWJgiBxCb5oBRa6FO491nDxMSKJf/jY
+	 pXSpZ4dcFNkGmNUUGQpjZISmHMZKwnth5S2VjU+INm7df8ku0W2n1foPHUatZ7H82D22a
+	 nAEamigWFKziVTCwdj363SvP95QdBEFDAvwCzCeH1XGbQ0ITK7BQeAvcbVKBUmJhS1A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ZjdXQC5y;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22AEA606A31A;
-	Thu, 24 Dec 2026 14:58:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22AEA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68FFF606A31F
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 15:03:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68FFF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=buMrJuFi
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 23EDA200D7B;
-	Thu, 24 Dec 2026 15:58:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1798124294;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OeDZ3boTW8FbK5zxRWq073p68MFILG/jZ5ZNaisDegI=;
-	b=buMrJuFiVd69NQLkbJyDGrau+8/uojnsPLLPLNYN99JRG9SBg5/ktQPU6yIbRoASY+kBZr
-	DIbFFC8l0YUPNk/PDbiUhjgnWLCjSv0zQSrM3hlZ/KWPokU8yeTuLTFuYAtoX9AIrLtxPD
-	GcvNFQPcPVds2qNXPtUypxh5x18vKgJNF/kVQ/+dNfKQhBhzoxD3UezTe2XaN8L5QhqPu7
-	D3Kk/QP2yDla163G5qOohXFkOw3rehICxyZRcNsPhuwXy9T+cGlSwTRQMNpaj+zfp/jlwL
-	ZeGPKAht5z7KoA0l8/CvzJHgpEi052SM24oOlek2kyqza1wfz0H9Ez+PGGDGig==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1798124294; a=rsa-sha256;
-	cv=none;
-	b=K7jObkKsUjESnCRjeIctRCA9LCOdlXBBaNMxrdkLRmGye6nNchsqQ1S4GcyvITEQfICINu
-	oqpGpXpMYrnUvDHxh4FRC4XY0GKiI4Yh5PR53dQ9ntq/qdWHYpeCMTd8EDQUwzfM0u3e0+
-	64r2Oryo8Sbiu3mrCTmb+dBdUpKS5DnmV6F/s5E4h8EQrGWVny2c3kYwQaX+GmaFPeO/eU
-	g2EhRoucpl2k//GsSx24j40KHjCDK/7Ec17XPUomWJ1N16eOM/zj5X9gL6lAVfazoxg1uX
-	D832I9XNRSfyfqShd8nziFB2yyUgqOWUTbsM011duCqwE147cXlj4FnKFBxgfg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1798124294;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OeDZ3boTW8FbK5zxRWq073p68MFILG/jZ5ZNaisDegI=;
-	b=K42MyYGmGK6LqyzgjgosL5lwe8Me2WybDnBtgTrfyCsbtLq3xTZdGaT/tL18gB+foGgmmy
-	eETWrU5BwrpHeaybs97cKay7myDZamk6QuklyEpNoxIgb0yuA57EdQGo0hhbYa7CehEQJv
-	3t7ECN7OGHkztM07gget5a2A0mD7gM7Svlhs5dXDZKWkb1n5peu50df5u4lTc+AQ0vfUeo
-	V7MK+2ZZsr3kBJU8FADok0DzM8e371M/y7c50IMu7xj/r6zqgPphHf7HLeBDaz81ZWAOaW
-	KAy5qor3mGtMx7mF0wwaCdRqYeb/OuO8uPC1bMTcAnITgj/+RC9oQ1TTLSfyJA==
-Date: Thu, 24 Dec 2026 15:58:13 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Noriaki Nakagawa <n.nakagawa@rt-net.jp>
-Cc: mailhol@kernel.org, linux-can@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] can: gs_usb: add VID/PID for the RT Corporation
- RT-candleLightFD
-Message-ID: <20261224-stereotyped-capybara-of-stamina-d06118-mkl@pengutronix.de>
-References: <20261224104413.11444-1-n.nakagawa@rt-net.jp>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ZjdXQC5y
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so1961472c88.0
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 07:03:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1798124637; x=1798729437; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=av7vh2EY2B8LRW3tWKC7hNsvMBK/ZdJ0xjQF2MC3t2I=;
+        b=ZjdXQC5yPVcOxjmdMG7NVWJV1xo0rwVlj9qfstCSmSQsnYGMZMp4TUym6rVh+FNc24
+         VqbrqH2z4+FbRBbBTdra7KCpmj+LLSW8JtMK9XPAfxPZ/DxeoP8AwTHS1+9UZ98FMHg5
+         usWe4NuBWaJrikYNgHtABiqms6VaimrcpjJgCTpoINrXJHWizsmA6fspDcCBz/5Lotsw
+         L5LD/DFxjXWPRBKtr9wlhjoZ7Kv6ts4F+inVOnZe2Ba859IvZAD/L5QniikbhYg7HDeB
+         FQxLE2N4WBU7gOOUwHmQk7ytVnq1tTcq3sn2Jsw0PlLoLwlViluLfTsqICs2FuYD7q1L
+         pWwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798124637; x=1798729437;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=av7vh2EY2B8LRW3tWKC7hNsvMBK/ZdJ0xjQF2MC3t2I=;
+        b=C955ylLaAd0gxK4/PQ/O3THSuzn6sKnNDTpJW4SUqids8wQmJQkKUJ3BHODwSoiT6G
+         AcAm0sJtzZfgvb1D0t0mYuRTFFnz5dVO+7RuEzGHVs1VU3mIbBXz4bGDZtFQgFsV5gcy
+         8h1LjvKybMqB+1/pfxfkXN2iCr6e2mUAv1LQt+fA+8xryefCoU9tq/Qd8Zo5wkm3/KDP
+         cwhXaFTTZU1xp7vJFJki22lyNIVBr4OX3QPlP8SZOIlJH0xOvo3rcW0p0MIx7oIYF1e0
+         RW4fWvzlhBjxhZI2TqInQ4KhE2TlGHjahihqIuKZglv9gtDrAjA8ymTE7AXhYB0sHo8X
+         WW2A==
+X-Forwarded-Encrypted: i=1; AL+hErECazCcMIpL7QRVKtgy+HjPcfqgmiMTtiA1jDLqugLJvOxju9Z0sW4+7SMfl0HOF5PbTDjpjCI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFM7+wrfFq0GP+F8o4h2I0zWldBT4IRpxrIoVRYa8B8gGLjgyZH
+	z1JlC9zlmn/teRc5u4lnLTNMeldlgbsEaazTbSHRa1SdJIwjwsfJ66WWu7TuhJ5AIAE=
+X-Gm-Gg: AZFdTZcRvlzo+R5JdfzWSrJ2sASKEMQKy0cVxoB7en7lmampi2slr84X9LuyHkUVrYA
+	Wm/GMLZvIrm8Fwm2D/SQdfu31DlpBaffz5IxylZHqRjrwOYPxNwzTZiL1PWQomWFukkLUXfPvF+
+	afVJRkr9GXKdLj1sclah6y4f23KoPZO9F5Q9k2iDvl7dDKRrVd7XyLn3RHhPXpEtxPIjK969VgU
+	Xl/goFdxBoha+ze6B1pGJqgeToRojBRipk2yno41BYgHA3tbxfE8ZXL7Sy85RtkPAsftcXNn9g6
+	t+78lsQGZAfc4045xpu0YAfhlM6RaMwLUievK+G6hZi2zSZ8nhVSE3oYX470pjhHKbzFZENzYDd
+	6CXUh/nXKdvYOeTBvfbLmSM9wMlsi7Ah+sP8QKg5f4io3Nm3yKVbswMz7Fo4cSj2pn8Xk90F8bE
+	HvLa6M2U6w410jvsxzWz0eYhPjdRal7Md/GBQTdDsLld/rJXFjS0RWMUzNxrQvy5HV5qmgCJrDj
+	vttUF8a9hL1mA9325s82KAfZmh2/g/mn7j79TfGlHHmCFGAmDiRp2453jj/bqqLF0wGd67Z66UF
+	M32XOjN06xOI3q0czyoC9nq998gMAN4xymVVFMzZ0namPfc2/0XlIi8QNEK7fQN95DW7zuiG0Z5
+	9EvxHFWh8gHUiDtlEZMZHYxv1zGGbA7TIm73KrYY3ZdhTaun671TMH4qDBYS0ue8S7smlN2mV
+X-Received: by 2002:a05:701b:2304:b0:1c4:b62b:d6c4 with SMTP id a92af1059eb24-1c9b8b325f9mr8768222c88.25.1798124637116;
+        Thu, 24 Dec 2026 07:03:57 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18c351sm49501053c88.3.2026.12.24.07.03.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 07:03:56 -0800 (PST)
+Message-ID: <f37b4994-9b6a-4367-b7c6-3118d1ae5c34@kernel.dk>
+Date: Thu, 24 Dec 2026 08:03:55 -0700
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,59 +93,21 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="dcyrpjj5pkb2x32m"
-Content-Disposition: inline
-In-Reply-To: <20261224104413.11444-1-n.nakagawa@rt-net.jp>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.12.y 1/2] io_uring: avoid normal tw intermediate
+ fallback
+To: Cygnus Qiu <eritque-arcus@ikuyo.dev>, stable@vger.kernel.org
+Cc: gregkh@linuxfoundation.org, sashal@kernel.org, asml.silence@gmail.com,
+ io-uring@vger.kernel.org
+References: <20261224082720.40000-1-eritque-arcus@ikuyo.dev>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <20261224082720.40000-1-eritque-arcus@ikuyo.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+Thanks, I added both of these to my 6.12-stable queue.
 
---dcyrpjj5pkb2x32m
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] can: gs_usb: add VID/PID for the RT Corporation
- RT-candleLightFD
-MIME-Version: 1.0
+-- 
+Jens Axboe
 
-On 24.12.2026 19:44:04, Noriaki Nakagawa wrote:
-> Add the USB VID/PID of the RT Corporation RT-candleLightFD, a USB to
-> CAN FD adapter based on the STM32G0B1 which runs a derivative of the
-> candleLight firmware.
-
-Interesting. Is this product available to buy? Is the firmware open
-source?
-
-> Tested by applying the same change to the v6.18.34 driver: the adapter
-> is now probed without registering the ID via new_id, and only the CAN
-> interface is bound, not the DFU interface. On the current development
-> tree the change has been compile-tested only.
->
-> The patch, this changelog and the test script were prepared with the
-> help of an AI coding assistant (Claude, claude-opus-5-6).
->
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Noriaki Nakagawa <n.nakagawa@rt-net.jp>
-
-Applied to linux-can.
-
-regards,
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---dcyrpjj5pkb2x32m
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCay0zAwAKCRDMOmT6rpmt
-0hfRAQCR4V2p7fKpR/WjFErOu84eWhxHAAHlMpeH1IiZUtCHdAEA3ALz+4taAq68
-T2schdfcIuBJZP6u9Da3SYio8eYBoQs=
-=DXqD
------END PGP SIGNATURE-----
-
---dcyrpjj5pkb2x32m--
