@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798109531;
-	b=lCJV55U8p1ISzdxS4J4xU5qsU+jmo5PKRxsNXktHaMgr94tlydY7MFs7s2itnymi5d/l
-	 fLzkrAZ4ZUF+GB2J2WdsAbWKPZm4ncLaLECzdg/VmF5Gwfv7Gmfx8vxPnzhrydSRfe5we
-	 UvtxDKb8mbR1UxycM7usis/+tq0T57wGl2fSQ+l9zlkWGxmciDsxes0Hcu8u7XYbdUoQK
-	 /DK3xQN2W1xMoEgzpbyVwSpeJAhyitW4dB7SXYx498ECj/G3bG1rxUFNLSwWIJHjE2pth
-	 Zb5LZ2Y2zj/fWbyrJyB3AXE0PymuIyhLE1GROkGSF2h+4S172NL2fyT6FUS8isza+dA==
+	b=gZRpXNNIYViXRpxNiKuly3ouyszm99Y+FswdLUdX6UDqPrdQK5/oKRXs5ilBTuGFNJXY
+	 NpmQbiwuv1EexnDgmfRXE/Fx7clbNPJoPufqXOuZWpQ72P0ryr/Fuv8O5wZ+EWwyLKZWi
+	 zZ2JYJ2LWiytOLGd76sqV5bK28ELcHUbaE7J16Aucr31Krccz+kUT0jHlt68zAgy9i+AA
+	 E1e1vAHbEec9TSw59PYID1FDlmqx+SsPcjhTXbk35gkF/NrmIiV1y5FSJFni4usMSWFd4
+	 yYtuaWPaAcKEqVpwTJHK+JIeDVKYjzGiF5mq/RTQAzyjOFcZSOO1Hsb8OLHNYzW65Vg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798109531;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BAbpE9Dt8GybZ9KVtf3qVhEEaGLI7XCcHT5DHWVZ1as=;
-	b=bAKnzrGcymu9QJj2DM0uOWKDZay2rfjpZ8P95tSQQmgP8+VL85EK97RoxN+nW67onKfb
-	 7onHVI9dgaMN1oABO1AeAsWVuLx5KghGXfWiuel8gq/g9BNaL5bH/5ClApxvL7x/f3q9n
-	 YDLFqoeFA4XFwI9W0Kd/bxZ52YJtItNkb1LkJCDjXY8CcEKgZiOsY5+6CWj3A1o2FyIvN
-	 4mFOz7EVgTyBk1xkYUfVOe5zdqZIG8+nvoyXdzbFPGzSGvj1GOVeAHYvd8Tm8PuIZP5s7
-	 w/pzrNO7b4aGu3Y1NpMg7kp7Niw3LjfcQ1OsXI6t2BEcoqZ76gWdkjzdClovaO+LPdQ==
+	bh=tszfSbCI2vVukwVzBXNlo9ol9IImH6X2sgzle+ZYy58=;
+	b=RmXEfs2WRxEf5nSibidqtpwW5r/AzJy8LYZ7sSujwtxGQN5f6m+k6Sh45P+rpl+DsWu4
+	 yPf13V9sdb4j58EJw5msxjh3Q27roSPleOz05C8c+VZcG+JlI+KwrQSTOomVposNN8G1o
+	 O5Afmei/tnWeZoDdqLfEpputfb+CAD17g2+2IGgvu3eqGi5ljQl1H0LwRodVa18e4rk+w
+	 ihtdkNH/SjrEbgKhMIdERNyCF97WSIjnd2kj+IahF3lH5ZAY/XFjTBlmBsTmoI24tDdLz
+	 TiTP7fYwEnc4LKlrSzLPWDauN0s4auF5tyAfXgiqFpc+QkE9AuPEkTv3XhDKBQfWkpg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6AwJa1V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mYkYgcp3;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8089C606A32A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 925E3606A337;
 	Thu, 24 Dec 2026 10:52:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6AwJa1V
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mYkYgcp3
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798109531;
-	b=Szfem7q3beSu2WdLAfYzQEaE/3hu7agW/KrQDJOtjyPlSdVR2bio23G3LV6tlT6iF3fw
-	 +32NpLeqRkcBHkapkhuDG3EShXo1oVHzWyV9EpZOTOmSz9NC7Ssos5foK7WPNaF92kIMz
-	 47oscax8WY9UbQUEFOSUvlbmo5vRM3YlezGvzdPQ1yhNZ9PdTvKnSJjxbPsRQohKte1HX
-	 Wvb82U+7S6sdgQEq1TBsulxwHNdOXr6N6UBMMB2dl8ElGX7M8IhfUCHBCZw2EB7wqFvJQ
-	 EBA7BbrWgOwGga8/PTnvqWWxaJpfr7Qzw67gXrFtCCzI8h2uZDYvPIfjLXec9Y9Fuyw==
+	b=pwnejJ03x/GeYrHrmzb5LEXLGGoHZ2mrmgQuxnqt/7/WTz5Z7cAOICg+kX2Of4zSLZz4
+	 50b1caDShbDojvAgfWHMXANM0DnL3q7f4mpPsk7ZwtqpcKk+6RwfZ/UwF0filF1CEFiXN
+	 ieCu3xKtpVbe8rmAlzq+pZlubyQjP1/gzsO1+64N2gcGL6pKD0iXrePzHrBNr8k89ivXY
+	 3mjpqJOUreSNFnkhKfBv1HCeXaUCu05q16sJyG0V3JXUJPrX2+WtBUHoVk4aPuSM7d5TF
+	 AUBeGGhCmJVO5mTS7CqzCLs6Urx1TlhXo2ekY3az8UBwMD3U12f0o8MuLWdl3O8UqlA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798109531;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BAbpE9Dt8GybZ9KVtf3qVhEEaGLI7XCcHT5DHWVZ1as=;
-	b=dyM5u8b2b+cDK8/BfyYFvuqtgc5SRPa/kuM0WoFKi6doveNFF0Gktac2HlnMrxYEi7gO
-	 7ycy/CO4vqJEocYh3BMpsTZV1RiynsM9uiQLVpyQdxWmiAR9JJR2FQAsa9bEfEFTbGKpw
-	 PryQUiBcACrkC3XlzPJVje6H+cHssj1PFOWDANX0kiWKChsA+Iqbti3vTz8HGz8gfpLpa
-	 yBFd568BxEMyFGDmILIqNXgEsPJZA1xUU+m6Tzorz9jK0epw707ZR+ErA84hmqMP/khSR
-	 1+Fk16orWI+qmHIKjKF96H7mePC7y4cAs6jAXgeDiZsdJ9fH7RlhlvQOeS0MN/+gaAA==
+	bh=tszfSbCI2vVukwVzBXNlo9ol9IImH6X2sgzle+ZYy58=;
+	b=Y6B9eVOaTC5vwnbJy6vccX9GoguardTIPK8DBUUkv+81mohdZFOSG2I/eZkWICZDRXa7
+	 4RnNm41FHA5SpQBZo2FjNd29zUyfovTwwsujy+0VaZvYZNF6CBpLJka44wBviUG4UYFNx
+	 qG90Wmw0DzYTihWGA7sbOlBICis2KjiXf2FcDukEo081pCD3GJyc4DvVA6RCq+xNpZwoc
+	 eJ7+DI7nggYCHCClahrVEu39ZF54zvv5hV9b+jKzdZzXfojhsfh9aahkaa5CaLfdUip7g
+	 lQXyvNxOYC3LPcmtfL/1XlU6H2karJFcDI5+M37lwyT+ZEvnFeYZgyEa7YOvNStoMpw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 990FF1F000DB;
+	by smtp.kernel.org (Postfix) with ESMTPS id DBDAB1F000DE;
 	Thu, 24 Dec 2026 10:52:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798109531;
-	bh=BAbpE9Dt8GybZ9KVtf3qVhEEaGLI7XCcHT5DHWVZ1as=;
+	bh=tszfSbCI2vVukwVzBXNlo9ol9IImH6X2sgzle+ZYy58=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=O6AwJa1Vlja6nRGGE/+Vo5K2zXBZN0BRmCr2F5HMc+iQ+8VwQTCVbnJyZNjJ3IW8K
-	 0RmL8D8sJ0yrXukxJ8cfvFdu3ItHah4uTpEA9i/WJoVw7askFTb44ReuuOQxDJLykt
-	 VmrvVVRNVNOeetKvzIUytk6aSgPBqkQVMCCUf1a/Mbq7EDnF6AmPTcSOYj7/qxkTJq
-	 EvQy4xYfVNBjYPrjEk7OE7zPkKrCZO6H0mPB/BTkDWnsQQGzvtO/MpAHujMdxSiRA1
-	 tw1O7ZOx/QTSuUbCS9UoSPYJgd7YatuRizbpzBgNVVBzARSK0xgluMWZS3q6AujHFB
-	 Crt3b4JFnNwpQ==
+	b=mYkYgcp3DJWjWwbsLDAlbdZrgjVMA/bcpwu862PdaC2MZq3xQ7Xn4qzDsHEJ3s4vz
+	 PachlA9ToWE7nKd7I9vfry+X3YXRLo1wS67/bSPhq1qcIcja1gNHjb+CFDL3VR2mO0
+	 RJNCfWVQqZD7DDySBVi9jrXYFllOQbLFkJs2kSHY0LadmylliFbqlyGrPm4aPHlbXo
+	 ljl5BdBw6WdCc0uZFYxrEMI7AUs6cj0YWlDsIEzgbMp+lIPPUtxqQlD22SkF8sxlLW
+	 AJU0Ru5815uYtSWi+sd6UQ1G6mBfloljMOLmGWMDlQujnWuBgToJeJx8s7CZUyNp0n
+	 mU1VGf71au1vA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 22A92574E1;
+	by lkml.kernel.org (Postfix) with ESMTP id 67410574E5;
 	Thu, 24 Dec 2026 10:52:10 +0000 (UTC)
 From: Alexandre Rapaille via B4 Relay <devnull+alexandre.rapaille.org@kernel.org>
-Date: Thu, 24 Dec 2026 11:52:12 +0100
-Subject: [PATCH v2 3/4] media: iris: hold back input queued during a Gen1
- decoder drain
+Date: Thu, 24 Dec 2026 11:52:13 +0100
+Subject: [PATCH v2 4/4] media: iris: don't restart Gen1 decoding when the
+ sequence is unchanged
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-iris-gen1-seq-unchanged-v2-3-82cafe095ddd@rapaille.org>
+Message-Id: <20261224-iris-gen1-seq-unchanged-v2-4-82cafe095ddd@rapaille.org>
 References: <20261224-iris-gen1-seq-unchanged-v2-0-82cafe095ddd@rapaille.org>
 In-Reply-To: <20261224-iris-gen1-seq-unchanged-v2-0-82cafe095ddd@rapaille.org>
 To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
@@ -98,11 +98,11 @@ Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
  linux-arm-msm@vger.kernel.org, Alexandre Rapaille <alexandre@rapaille.org>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798109530; l=5460;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798109530; l=3549;
  i=alexandre@rapaille.org; s=20261217; h=from:subject:message-id;
- bh=M1OsuXXd8fqZkh/EbzItDN1LxMQDI34B+D+8a2xy23U=;
- b=JbLIR2SSYbDSjo6oVZEdPyrTLhYPpe1ej88/jwuj1gupLCm/LkKfKA8AiiNCWgx3FqHfnEw8q
- p7oJctM0D7KC+vKF5w/zBIod9st54vliUTi3lcQ4JOWY9HGCykRQoJn
+ bh=9mKOAGsXTEOVgBOlZy7kStWi07aS7qyU1foM7ZtQxw0=;
+ b=6sAzV764tat/WwSbDSIMmLenLnpI6FKHcuoNhWkRtB4W6k07S5B5QdjlITnboEnqS7UugrGn6
+ IOSpFojvXfADcg8+Vgnp3KmWao10msJ1YQbfBbnFIkLkZxG+QvDGYA3
 X-Developer-Key: i=alexandre@rapaille.org; a=ed25519;
  pk=SaLC/j5p+yNXMkrUy/JE8hQ/gRhbC7dbu+v3DWxafn8=
 X-Endpoint-Received: by B4 Relay for alexandre@rapaille.org/20261217 with
@@ -113,135 +113,94 @@ Content-Transfer-Encoding: 7bit
 
 From: Alexandre Rapaille <alexandre@rapaille.org>
 
-A client playing streams back to back may queue the next one after
-V4L2_DEC_CMD_STOP, before V4L2_DEC_CMD_START. The decoder has to accept
-it, but must not process it yet. The driver passes it on at once, and the
-Gen1 firmware starts decoding it while the driver flushes the end of the
-previous stream. Frames get lost, the decoder stalls, and sometimes the
-flush never completes.
+When the firmware reports a new sequence while decoding, the driver
+flushes and makes the client restart capture, even when nothing has
+changed. On Agatti with Gen1 firmware, for VP9 at some sizes, restarting
+capture makes the firmware report a new sequence again on the next
+frame. A 1280x720 video decodes 3 frames, then the firmware crashes.
 
-Hold the new input in the driver until the client resumes after the LAST
-buffer, with V4L2_DEC_CMD_START or by restarting the capture queue. Let
-the flush finish first, then queue it.
+Compare the new size, crop, colors and buffer count with the current
+setup. If nothing really changed and the buffers are sufficient, just
+send CONTINUE without a flush, similar to Qualcomm's downstream driver.
 
-Fixes: d09100763bed ("media: iris: add support for drain sequence")
-Cc: stable@vger.kernel.org
+Fixes: 84e17adae3e3 ("media: iris: add support for dynamic resolution change")
+Fixes: e53f8feb2e40 ("media: iris: implement support for the Agatti platform")
+Cc: stable@vger.kernel.org # 7.4
 Signed-off-by: Alexandre Rapaille <alexandre@rapaille.org>
 ---
- drivers/media/platform/qcom/iris/iris_instance.h |  2 ++
- drivers/media/platform/qcom/iris/iris_vb2.c      |  5 +++++
- drivers/media/platform/qcom/iris/iris_vdec.c     | 22 ++++++++++++++++++++--
- drivers/media/platform/qcom/iris/iris_vdec.h     |  1 +
- 4 files changed, 28 insertions(+), 2 deletions(-)
+ .../platform/qcom/iris/iris_hfi_gen1_response.c    | 49 ++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
 
-diff --git a/drivers/media/platform/qcom/iris/iris_instance.h b/drivers/media/platform/qcom/iris/iris_instance.h
-index 771269e705d9..dca4f06b1c1e 100644
---- a/drivers/media/platform/qcom/iris/iris_instance.h
-+++ b/drivers/media/platform/qcom/iris/iris_instance.h
-@@ -56,6 +56,7 @@ struct iris_hfi_session_ops;
-  * @metadata_idx: index for metadata buffer
-  * @codec: codec type
-  * @last_buffer_dequeued: a flag to indicate that last buffer is sent by driver
-+ * @hold_input: hold back new input after a Gen1 drain, until resume or OUTPUT streamoff
-  * @last_buf_ns: start time of received input buffer for current one second FPS window
-  * @frame_counter: input buffer counter for current one second FPS window
-  * @frame_rate: frame rate of current instance
-@@ -104,6 +105,7 @@ struct iris_inst {
- 	u32				metadata_idx;
- 	u32				codec;
- 	bool				last_buffer_dequeued;
-+	bool				hold_input;
- 	u64				last_buf_ns;
- 	u32				frame_counter;
- 	u32				frame_rate;
-diff --git a/drivers/media/platform/qcom/iris/iris_vb2.c b/drivers/media/platform/qcom/iris/iris_vb2.c
-index 8faf709c26c1..17203717fdc6 100644
---- a/drivers/media/platform/qcom/iris/iris_vb2.c
-+++ b/drivers/media/platform/qcom/iris/iris_vb2.c
-@@ -204,6 +204,8 @@ int iris_vb2_start_streaming(struct vb2_queue *q, unsigned int count)
- 			ret = iris_queue_internal_deferred_buffers(inst, BUF_DPB);
- 			if (!ret)
- 				ret = iris_queue_deferred_buffers(inst, BUF_OUTPUT);
-+			if (!ret)
-+				ret = iris_vdec_release_input(inst);
- 		}
- 	} else {
- 		if (inst->state == IRIS_INST_STREAMING) {
-@@ -244,6 +246,9 @@ void iris_vb2_stop_streaming(struct vb2_queue *q)
- 	    !V4L2_TYPE_IS_CAPTURE(q->type))
- 		goto exit;
- 
-+	if (V4L2_TYPE_IS_OUTPUT(q->type))
-+		inst->hold_input = false;
-+
- 	ret = iris_session_streamoff(inst, q->type);
- 	if (ret)
- 		goto exit;
-diff --git a/drivers/media/platform/qcom/iris/iris_vdec.c b/drivers/media/platform/qcom/iris/iris_vdec.c
-index ae7b32dbb3fa..37248e7932c4 100644
---- a/drivers/media/platform/qcom/iris/iris_vdec.c
-+++ b/drivers/media/platform/qcom/iris/iris_vdec.c
-@@ -448,7 +448,7 @@ int iris_vdec_qbuf(struct iris_inst *inst, struct vb2_v4l2_buffer *vbuf)
- 		iris_set_ts_metadata(inst, vbuf);
- 
- 	q = v4l2_m2m_get_vq(inst->m2m_ctx, vb2->type);
--	if (!vb2_is_streaming(q)) {
-+	if (!vb2_is_streaming(q) || (buf->type == BUF_INPUT && inst->hold_input)) {
- 		buf->attr |= BUF_ATTR_DEFERRED;
- 		return 0;
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+index b41f60dcc0b5..b4683c9609d6 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+@@ -172,9 +172,46 @@ static void iris_hfi_gen1_read_changed_params(struct iris_inst *inst,
  	}
-@@ -474,6 +474,17 @@ int iris_vdec_qbuf(struct iris_inst *inst, struct vb2_v4l2_buffer *vbuf)
- 	return iris_queue_buffer(inst, buf);
  }
  
-+/* queue the input held back since V4L2_DEC_CMD_STOP, once the drain is over */
-+int iris_vdec_release_input(struct iris_inst *inst)
++static bool iris_hfi_gen1_seq_unchanged(struct iris_inst *inst,
++					const struct v4l2_pix_format_mplane *old_ip,
++					const struct v4l2_pix_format_mplane *old_op,
++					const struct iris_hfi_rect_desc *old_crop,
++					u32 old_fw_min_count)
 +{
-+	if (!inst->hold_input || inst->sub_state & IRIS_INST_SUB_DRAIN)
-+		return 0;
++	if (memcmp(&inst->fmt_src->fmt.pix_mp, old_ip, sizeof(*old_ip)))
++		return false;
 +
-+	inst->hold_input = false;
++	if (memcmp(&inst->fmt_dst->fmt.pix_mp, old_op, sizeof(*old_op)))
++		return false;
 +
-+	return iris_queue_deferred_buffers(inst, BUF_INPUT);
++	if (memcmp(&inst->crop, old_crop, sizeof(*old_crop)))
++		return false;
++
++	return inst->fw_min_count == old_fw_min_count;
 +}
 +
- int iris_vdec_start_cmd(struct iris_inst *inst)
++static void iris_hfi_gen1_skip_drc(struct iris_inst *inst)
++{
++	int ret;
++
++	ret = inst->hfi_session_ops->session_resume_drc(inst, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
++	if (ret) {
++		iris_vb2_queue_error(inst);
++		iris_inst_change_state(inst, IRIS_INST_ERROR);
++		return;
++	}
++
++	/* undo iris_inst_sub_state_change_drc() */
++	iris_inst_change_sub_state(inst, IRIS_INST_SUB_DRC | IRIS_INST_SUB_INPUT_PAUSE, 0);
++}
++
+ static void iris_hfi_gen1_event_seq_changed(struct iris_inst *inst,
+ 					    struct hfi_msg_event_notify_pkt *pkt)
  {
- 	const struct iris_hfi_session_ops *hfi_ops = inst->hfi_session_ops;
-@@ -549,7 +560,11 @@ int iris_vdec_start_cmd(struct iris_inst *inst)
++	struct v4l2_pix_format_mplane old_ip = inst->fmt_src->fmt.pix_mp;
++	struct v4l2_pix_format_mplane old_op = inst->fmt_dst->fmt.pix_mp;
++	struct iris_hfi_rect_desc old_crop = inst->crop;
++	u32 old_fw_min_count = inst->fw_min_count;
+ 	struct hfi_session_flush_pkt flush_pkt;
+ 	u32 num_properties_changed;
+ 	int ret;
+@@ -200,6 +237,18 @@ static void iris_hfi_gen1_event_seq_changed(struct iris_inst *inst,
  
- 	inst->last_buffer_dequeued = false;
+ 	iris_hfi_gen1_read_changed_params(inst, pkt);
  
--	return iris_inst_change_sub_state(inst, clear_sub_state, 0);
-+	ret = iris_inst_change_sub_state(inst, clear_sub_state, 0);
-+	if (ret)
-+		return ret;
++	/*
++	 * Nothing changed, just continue. On Agatti, a capture restart makes the
++	 * firmware send this event again for VP9 at some sizes.
++	 */
++	if (pkt->event_data1 == HFI_EVENT_DATA_SEQUENCE_CHANGED_SUFFICIENT_BUF_RESOURCES &&
++	    inst->state == IRIS_INST_STREAMING &&
++	    iris_hfi_gen1_seq_unchanged(inst, &old_ip, &old_op, &old_crop,
++					old_fw_min_count)) {
++		iris_hfi_gen1_skip_drc(inst);
++		return;
++	}
 +
-+	return iris_vdec_release_input(inst);
- }
+ 	if (inst->state != IRIS_INST_ERROR && !(inst->sub_state & IRIS_INST_SUB_FIRST_IPSC)) {
  
- int iris_vdec_stop_cmd(struct iris_inst *inst)
-@@ -561,5 +576,8 @@ int iris_vdec_stop_cmd(struct iris_inst *inst)
- 	if (ret)
- 		return ret;
- 
-+	/* Gen1 firmware doesn't pause after a drain, it would decode new input right away */
-+	inst->hold_input = !hfi_ops->session_resume_drain;
-+
- 	return iris_inst_change_sub_state(inst, 0, IRIS_INST_SUB_DRAIN);
- }
-diff --git a/drivers/media/platform/qcom/iris/iris_vdec.h b/drivers/media/platform/qcom/iris/iris_vdec.h
-index 5123d2a340e1..8451911b3b7e 100644
---- a/drivers/media/platform/qcom/iris/iris_vdec.h
-+++ b/drivers/media/platform/qcom/iris/iris_vdec.h
-@@ -18,6 +18,7 @@ void iris_vdec_src_change(struct iris_inst *inst);
- int iris_vdec_streamon_input(struct iris_inst *inst);
- int iris_vdec_streamon_output(struct iris_inst *inst);
- int iris_vdec_qbuf(struct iris_inst *inst, struct vb2_v4l2_buffer *vbuf);
-+int iris_vdec_release_input(struct iris_inst *inst);
- int iris_vdec_start_cmd(struct iris_inst *inst);
- int iris_vdec_stop_cmd(struct iris_inst *inst);
- 
+ 		flush_pkt.shdr.hdr.size = sizeof(struct hfi_session_flush_pkt);
 
 -- 
 2.43.0
