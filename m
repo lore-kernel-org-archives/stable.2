@@ -1,90 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798117863;
-	b=mb3s4/H4ysxD+dTEqmadfPRQRalNbzezTVmJHtLu8TlLhnOaw1o87ZFGulPbEbF+Qjrh
-	 Nf1dIc3UzoxdNMj4pCodekGqK7Zfw453BrjbGAs1HvekCb+jP1nodH18WiW2LQwE98nRE
-	 vS8MgmSGZyCy+KlDLS3cNI90mKsHfTB9kUaEcdGY+5nZ7NDGjdcjPePore4nLnKVe7taN
-	 weFNTRlhBnDptDiB9ecXkHMk/YJzdgTEgJAhqM/FRVvEmYy082JIrPAWDUhlsTGYmmlAm
-	 5tQprn/qSap2skriYWA6iBV3leRkhFi2AvjThgBzdd2l/tbLdEh5MKcxRATJLuWcAIA==
+	t=1798118162;
+	b=lIxeIPeSQw0HSBvuQPFfzmE26q/AdiylaU1jb7X5z+5W4kDlyt0tfxtZqILrJcMyNxS7
+	 0mWyeF3gHBCFyzG9YMNCjkK3OfKGRf7AhT8NsS0IqJWsfK7jQ+OTfiViUUkMue+Qv9dES
+	 wWqqNP9mWOKh9SXKBmSiuM+9CYAxZev87d624+wO73IYbiyIeGfBSBXE18CxQpGHg06f/
+	 5kqbmcxUfLSnRrp4H2mJ0WE7lM7yFwKVRI3DtgDXZ3ntbjMzQTr4Nfyc3IRFVe0ab0Fbt
+	 HipAdXuqf1KO/k2d3sih08f9vuu44a1EurgKcPIl8ZFCBsAbcB14rEmEk4TgXThnTVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798117863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798118162;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/rnq7ipvc31owtJAaaGuMgYfUU/49D1mtDZ/ge+FjSk=;
-	b=MTyn9HZ5FMkBc3NCyy0CrsYxW3gQF/RvPK+fe0ecFg53VX8g/yoGeoiNTDxllU5WdUX+
-	 qpWRctfLBq9rMtLDDC9g/aJOvvvLVX4lJBHGrAcmjlH1fIqkHCzSx/DaVUNWiaNp5+eaS
-	 Xe1Dt6kOxF2JrK1B9dPb1Z4qyHuPdJCt13g8NztcRz0DVjLg1v4q+L4OlGCzbxGGUYMss
-	 7Z0EzukILNcX01rNtCq9gdwgbzdVCFHQiospJSi0ioUYZDYa+tck5il0lCIf2icu6Tfmj
-	 mQg2/gx0GMk5j06VNwwyKdkmEb4zQfnsqaoZ5KnRgkE5YLDMF3V2cXM/i0XwG1EXLxQ==
+	bh=F2sx8RnBg6txPWKmR0/3rjoBp3jSDQ6mt/gu93l9fUs=;
+	b=qKqS0YDEm8QJsZggTY8Rm40V+DT9SaYO59Wl7B8FhmmUZdGJCJHUYmF6qN6rGLky9W1t
+	 yxJdnIWROFL30ZvW+CY8o/3ge4zn6X0Axhc5ju3TWLFWG1aUzSr1bibe7U1SAHStFd2q5
+	 v4Jn4qmHujc6Yanz9MktM9YNqHAZWMCcXdr0mIw4El7ffVYC6UDphdpLzLfdX1h5AzqyT
+	 W8ZqjsEEetZMTed9PN/qkd2sVctWlnNTD++M47pJnmcMZNo2d6vpnZ7wS4fxhHX660Hi0
+	 kNPM50vbGBak+txyZSJihD2uAoCZCL5nExn+lGf3z4AT34xN3+3si+76/enhwIX8tYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Wr+dwuh4;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=StRiyRrl;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A76606A320
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 13:11:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89A76606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4C1C606A31A
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 13:16:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4C1C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Wr+dwuh4
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c50aaad19fbso329972666b.0
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 05:11:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=StRiyRrl
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1a8387e58so2510402a12.0
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 05:16:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798117862; x=1798722662; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/rnq7ipvc31owtJAaaGuMgYfUU/49D1mtDZ/ge+FjSk=;
-        b=Wr+dwuh44ZXW1iyrbx4nA5jd4pHFY5AiAyyi4pg7mgfYwj31a2Ea9XOapSbtzAMdAP
-         oWU8sAgeNhl+3PzONaOX9UvnkCZGNfZbr5hBc7b8nOdK+GLH05pUEbJOqjHDVQnyJsH/
-         7u5NniRfYoLCVy1Z+HwrerM+au/HpUNz/RthQMvVUv1yF0SQKLygE72g900tLaKRy22h
-         /yt+TZAnLadqzZzjDnmAQz+0W9M9gI3sbHmclgnmk8mdIU8zGZjvqT4cEhLbGCJLW54O
-         7bOdl9QXU7WC4kN9W2t86Vzx9QZj6w+NZ8NQHdUkc4nUHcX23isBL1+90fcIsQp86T2N
-         mlQQ==
+        d=gmail.com; s=20260707; t=1798118161; x=1798722961; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=F2sx8RnBg6txPWKmR0/3rjoBp3jSDQ6mt/gu93l9fUs=;
+        b=StRiyRrl0F5XE6oL21IL1IsvyBOugMKvr4yqgWKL0n6VpxnF6wBRZKbI6OmqptFhqS
+         K3GvAnTz6JlRkmGXE2Y5v4Q2XE8+VBTlZi9N2BG6pSUw/4B9XsLTw96f41XX7NPwXngp
+         jL9vrD6hpb426UMorBXO50Wih7cr8C0dTQs+AydC6GPecHiHmqhpGsKLeUkueFToY4PN
+         1RAj+vrCF6Z1talY4DIHMRJvjZOBEY6tcf3UdOc9+2JaJ1EDX47IbvsQH6gzDv2awDJ0
+         fD5d6wJtKSFo8CRpS8z8i4iN6qOmZNqlZfFbrkIWzujF3x0ro9WB80VJ6mysWfFv5pg5
+         8JoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798117862; x=1798722662;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798118161; x=1798722961;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/rnq7ipvc31owtJAaaGuMgYfUU/49D1mtDZ/ge+FjSk=;
-        b=doJnV860Viakjcs3hFsI795QSVYzfy4NOiX4f5rqWFOWvA3QsygneWzlQg6hEmYjvG
-         DJoy92M9yGHfNBs6X25A0bffzSSZBhrdWksbKuI8NVpaiDecQDRNrS26WBBOCRfzRixy
-         nxZG/cbD8DcmdMNCvmil1uq1xCL2cPQk/1xjJk9MNvJ+BV0Q2et7WiJE0WUdy2BsWqIC
-         23jTOEhF4TDQ2KZDHBtAf1+uVoAEEDTySft/TRgAwke4wN7dWJkzHYQKZ3RAwSPZy9s9
-         b3DMg/h4tLmgPSkjBOTAj9MJ1eYR2cZt1upFk/7xdiQMv3c1OR50revYAdGJ+iTD78VA
-         qIqQ==
-X-Forwarded-Encrypted: i=1; AL+hErF0bvY/TMqwwILLibBY9YrfJXZrtbsOQfi+GWvF+/DuVHMnFI78XgBm8/2+O5ds9Llha6BJniw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFfUVfchmBkAOoQzq6VG1UM2cKmDgyiS73wG4aIwD0MWFWD54ER
-	XRWxf/aMMK+SrRQanpUrYifjnZl4OftjS5qsIM+7kRpt+lYu4UEffL3L9Xicvw5Sx0s=
-X-Gm-Gg: AZFdTZdFoS2mkP5Y6JFAN3qVt7k6k2CI6PWTcbwZkdYSsXUAf2pdG9mRoMw89auWTJN
-	xZZSB4rjWG3FDUoXx5xlWUpYGk3bUZ2MZflZDNaru21bqn7a2f/sKEkvuS9yWQKWwzL2d3j5aol
-	1Qw/f0eNnSSVjSlQ2LtBY0LHgggyNifDR1n7Dq/fowPOWOZnZtW/HimHseAwpvI8vScxmL8H+Qq
-	wTgS+70Fn8hrZIXs2XBKKIMf6LgG+MA7N91hifhlHNxfsuw/OUII05kjCHr86Fz76GyUY5mNDks
-	bWoEOeABAHHZkqxlymSChgDa1wsajofnhn8e9b32A4hv7DahCio9pVx7F8FQJBh05x1ZnEZ9QJQ
-	wYJOYEz216+9QGpX0KKKuwNfC7wrlPwtURqa0QAQ7XtMPcix/ZXjct2xKT8tAcVd3E0/Ldqt7QS
-	iCFQI7PlZrXlrQqBqD+Hy75WA2SwXJ/JRqWFFJAtXtWIKSJctHOgbnR2aZKtGUaCjrFTDhVCLAI
-	5T42ZLuxHe16kxEh5usaW22nJ3G43bsA6Gtdu4CSQi+manmNPSOit5a3SFFhkN4z8vaOlqE6Jha
-	4jAVKhUHfsW0NfOhMgxv5IxsAyZPw0MmHFMsXFNz4HB6se9WlbUCEovEa+7NIqqLEvbTPuI3edg
-	6JuCNVczAm+plc1LmvX9AUGyY84O71R/IAnWJwn7o30+h2HHbVCI8N0KJA0vt1XC7KEPDX5FpKP
-	EtjliroECLWxhicj8nbJw8Twy7AU6S
-X-Received: by 2002:a17:907:3f0a:b0:c56:79cf:1b13 with SMTP id a640c23a62f3a-c59ea801fcfmr585992966b.14.1798117861548;
-        Thu, 24 Dec 2026 05:11:01 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f245d9c3a2sm13141531b3a.0.2026.12.24.05.10.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 05:11:00 -0800 (PST)
-Message-ID: <a474ac94-77bc-4b4b-9256-616f1ad7ba58@clyso.com>
-Date: Thu, 24 Dec 2026 14:10:53 +0100
+        bh=F2sx8RnBg6txPWKmR0/3rjoBp3jSDQ6mt/gu93l9fUs=;
+        b=Yo1l/xwEcZJN2XDiCqYSYuroK0h7bTU+t57sxDiYs8sM3X/p990tIkyPG8NHvLxdnl
+         AYV79j5rEZT7C45ewMTtPnN/he1DMMi2VRA6tNo3JNGRYSryn16e6+vGDGLu+OeGD6lC
+         c+nHX8dSiXSgUSy7FBfKeF764VrSIrI3KZlNULa2JxEzkx5jgv9r0jDs0R/PWaDYCKu1
+         J/YWMy9xOy2CB5YHAi4ijeOaxaL86Va5FD5YJcJCGPCQGMlkbGfOvg/qs7O4Uwr5YKxh
+         35DpAUmXhTEGKwhrJAjcOVfcmIZlKi3l0BWAax7AkpYk80HY0K3MddKk0v+gQrgmquQA
+         xqKQ==
+X-Forwarded-Encrypted: i=1; AL+hErFpI9qZTL+NJc42Zd4icXZBcZY4WDzt1F7FcPFA5kFhf9UiVNuFp0XqsfFa1e1qQdzcI0CQF2E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZNfTm1G87xTvWx0p+FOX6URc+kdC1IbCM4G66pCt7xrJPvZBY
+	EFzgW5Vq4WmvH8Dn1cAqo+hKktoAeRGo9s7gPpYUCwbDVGWJym24DNno
+X-Gm-Gg: AZFdTZe/7hVy5D+7cW6a3ksEF+4wZOf12GGhOwdLP7G2fyvwBVE82bzrUu/Cy4zXSum
+	+A30hgkugziy/iQfgUbKZVTspVA4zjuEdPeVoAwjEDoZcxTilvUsRtE2qj8t0AVpbdde3VnzYA6
+	cDB7kCM/zo9uphf1Sm3bc2xVXC5gwvEFzNxTzpQWP6Cl7ZJPZCXP7ECGiYKJRDiaj+srkrTFZNF
+	rSCwhBtI2jrZa1j2cquhiNeNkg6HQjCtFW7pCOi5tu2M8bWzSNVAvLJKr5KTZG039z4FBnvnxB4
+	6Hy8ag3d9m8zPhh3AET7YfWq1CFIcT4DmFEwyMeHd+lI+N0bdMztHq4pLrbuxAdN6HlJFqbrJQl
+	rRW6O4YeJrJwHLhXynk5BtYAcX0YohDwstMoRDqTd2Kykwj9msCiOtOKVwWIdWf32DlgQzcuK5K
+	3u3azWIOLPDJFM0ChokN/W3MyN8TlOgncm7w0N4mf866wGYODpD6dkO9jpIXfG3xR7ICKRDOq+u
+	kOq+oPdmbWa2gfdesouvSM34lQfSXTq8KTJnJ3hd3YCs20MQvTq7+9TMexPhdxAUOsX3aRoCNOM
+	kQG9Gh3etcj66zridcpeRJZE4Ejy2hhsk7POufGIVvlxtDA6f2wOtsac9KU7
+X-Received: by 2002:a17:90b:1c09:b0:3ba:d4f:77e8 with SMTP id 98e67ed59e1d1-3bbbbbcc91dmr7922747a91.67.1798118160909;
+        Thu, 24 Dec 2026 05:16:00 -0800 (PST)
+Received: from openbsd-7-1.localdomain ([159.196.181.23])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6a30cf5sm29575121a91.2.2026.12.24.05.15.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 05:16:00 -0800 (PST)
+From: bcoles <bcoles@gmail.com>
+To: netfilter-devel@vger.kernel.org
+Cc: pablo@netfilter.org,
+	fw@strlen.de,
+	coreteam@netfilter.org,
+	netdev@vger.kernel.org,
+	Brendan Coles <bcoles@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] netfilter: nf_tables: do not leak an address in NFTA_SET_TYPE
+Date: Fri, 25 Dec 2026 00:15:46 +1100
+Message-ID: <20261224131546.80436-1-bcoles@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,81 +98,140 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ceph: fix inode refcount leak in queue_realm_cap_snaps()
-To: Junwoong Doh <jdoh.kernel@gmail.com>, Ilya Dryomov <idryomov@gmail.com>,
- Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Jeff Layton <jlayton@kernel.org>, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261222062729.1905662-1-jdoh.kernel@gmail.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261222062729.1905662-1-jdoh.kernel@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+From: Brendan Coles <bcoles@gmail.com>
 
+nf_tables_fill_set_info() reports a set's backend by formatting the
+backend's ops pointer with %ps. That pointer addresses a const global in
+.rodata, and kallsyms holds no non-text symbols unless
+CONFIG_KALLSYMS_ALL is set, so the lookup fails and %ps falls back to
+printing the raw address. NFTA_SET_TYPE then carries a kernel virtual
+address instead of a backend name. With CONFIG_KALLSYMS unset the
+fallback applies to every %ps and the attribute always carries an
+address.
 
-On 12/22/26 7:27 AM, Junwoong Doh wrote:
-> queue_realm_cap_snaps() walks realm->inodes_with_caps and takes a reference
-> to each inode with igrab(). That reference is kept in lastinode and dropped
-> only on the next iteration or after the loop. However, if the capsnap
-> allocation fails, the function returns from inside the loop without
-> dropping it, so the inode stays pinned and can never be evicted.
-> 
-> Fix this by adding iput(lastinode) to the early return path taken when the
-> capsnap allocation fails.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 1ab36c9dfa01 ("ceph: allocate capsnap memory outside of ceph_queue_cap_snap()")
-> Signed-off-by: Junwoong Doh <jdoh.kernel@gmail.com>
-> ---
->   fs/ceph/snap.c | 1 +
->   1 file changed, 1 insertion(+)
-> 
-> diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
-> index 895968ab6a1f..177efb218075 100644
-> --- a/fs/ceph/snap.c
-> +++ b/fs/ceph/snap.c
-> @@ -749,6 +749,7 @@ static void queue_realm_cap_snaps(struct ceph_mds_client *mdsc,
->   				pr_err_client(cl,
->   					"ENOMEM allocating ceph_cap_snap on %p\n",
->   					inode);
-> +				iput(lastinode);
->   				return;
->   			}
->   		}
+The address is not an arbitrary pointer. ops is the first member of
+struct nft_set_type, so it is the address of the backend's own global,
+and a set created without NFTA_SET_DESC leaves desc.size at zero, which
+both hash backends decline in their estimate() so that
+nft_select_set_ops() settles on nft_set_rhash_type. Subtracting a
+per-build offset therefore yields the kernel image base.
 
-Hi Junwoong,
+The dump is reachable without privilege. nfnetlink_rcv() gates on
+netlink_net_capable(CAP_NET_ADMIN), which resolves to ns_capable()
+against the socket's network namespace, so an unprivileged user
+namespace satisfies it. kptr_restrict governs %pK and does not apply.
 
-The fix is correct. I tested it with an injected capsnap allocation
-failure on a KASAN + lockdep kernel. Without the patch, umount reports
-"Busy inodes after unmount" and then hits the BUG in
-generic_shutdown_super(). With the patch, umount is clean, including the
-case where this iput() drops the last reference.
+Only emit the attribute when the pointer resolved to a name, as
+net/can/proc.c does for the same idiom since commit b98179a6e194
+("can: proc: remove pointers from CAN specific proc output").
+Userspace must already tolerate the attribute's absence, since every
+kernel before the Fixes: commit below omits it. NFTA_SET_COUNT is
+unaffected.
 
-The same return has a second problem from 1ab36c9dfa01. It skips all
-the remaining inodes in the realm, not only the one that failed, so the
-snapshot gets their post-snapshot data. I wrote 'A' to six files and
-left them dirty, took a snapshot, then overwrote the files with 'B'.
-When the first allocation failed, all six files read 'B' in the
-snapshot.
+Fixes: 0014af802193 ("netfilter: nf_tables: export set count and backend name to userspace")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Brendan Coles <bcoles@gmail.com>
+---
 
-Continuing the loop fixes both problems and restores the behaviour
-before 1ab36c9dfa01, where only the failed inode is affected (1/6 in
-the same test):
+Found with assistance from Claude Opus 5 (Anthropic), which read the
+nf_tables source and spotted the %ps fallback. The claims above and
+below were then checked against the tree and confirmed by booting the
+kernels named, rather than taken on the model's word.
 
-			if (!capsnap) {
-				pr_err_client(cl,
-					"ENOMEM allocating ceph_cap_snap on %p\n",
-					inode);
-				spin_lock(&realm->inodes_with_caps_lock);
-				continue;
-			}
+Affected configurations:
 
-Could you fix this at the same time in this patch.
+  NF_TABLES=y,  KALLSYMS_ALL unset  -> kernel image base, byte exact
+  NF_TABLES=m,  KALLSYMS_ALL unset  -> module RODATA allocation
+  KALLSYMS unset                    -> unconditional, every %ps
+  KALLSYMS_ALL=y                    -> symbol name, nothing disclosed
 
+CONFIG_KALLSYMS_ALL has no Kconfig default and depends on DEBUG_KERNEL.
+The in-tree defconfigs for x86_64, i386, arm64 and ppc64 set it, so
+those are unaffected; riscv and s390 defconfigs leave it unset. Note
+NF_TABLES is tristate, so CONFIG_MODULES=n forces it to y for any
+kernel that wants nftables, and the goals that remove module support
+also tend to remove kallsyms data; the two conditions are correlated
+rather than independent.
 
-Thanks,
-- Xiubo
+On how common this is: general-purpose distributions build nf_tables as
+a module and set KALLSYMS_ALL, so the combination is unusual there, and
+the module case discloses only the module's own allocation. The builds
+most likely to leave kallsyms data out are embedded, appliance and
+single-purpose images, which are correspondingly hard to survey, so I
+cannot say how large the affected population is. One confirmed case
+follows; I make no claim beyond it.
 
+Talos Linux v1.15.0 (released 2026-12-23, kernel 7.3.10) ships
+CONFIG_KALLSYMS=y, CONFIG_KALLSYMS_ALL unset, CONFIG_NF_TABLES=y,
+CONFIG_NF_TABLES_INET=y, CONFIG_USER_NS=y, CONFIG_NET_NS=y and
+CONFIG_RANDOMIZE_BASE=y, read from the config embedded in their
+released vmlinuz-amd64. Booting that kernel unmodified and reading the
+attribute as an unprivileged user gives, over five boots:
+
+  _text                 NFTA_SET_TYPE         delta
+  0xffffffff98000000    0xffffffff9a50e188    0x250e188
+  0xffffffff95400000    0xffffffff9790e188    0x250e188
+  0xffffffffa5800000    0xffffffffa7d0e188    0x250e188
+  0xffffffff83400000    0xffffffff8590e188    0x250e188
+  0xffffffffa8a00000    0xffffffffaaf0e188    0x250e188
+
+The delta is constant while the base moves, so the attribute discloses
+the running image base exactly.
+
+0014af802193 is an ancestor of v7.3, so this is in the 7.3 longterm
+series. That matters if the affected builds are, as the configuration
+shape suggests, mostly embedded and appliance kernels, since those
+track longterm releases rather than mainline.
+
+The same construct was fixed in CAN by commit b98179a6e194 ("can: proc:
+remove pointers from CAN specific proc output"), v7.4-rc2:
+
+	/* %ps falls back to the raw text address when the symbol
+	 * can not be resolved (KALLSYMS=n, stripped module symbols)
+	 */
+	snprintf(symcheck, sizeof(symcheck), "%ps", r->func);
+	if (strncmp(symcheck, "0x", 2))
+		seq_printf(m, "  %ps\n", r->func);
+	else
+		seq_puts(m, "  (unknown)\n");
+
+That changelog gives the reasoning directly: "exposing kernel addresses
+was acceptable when this code was written the times have changed".
+nf_tables_fill_set_info() has the identical construct, and this patch is
+the same change applied there.
+
+A #ifdef CONFIG_KALLSYMS guard, as used in
+net/netfilter/nfnetlink_hook.c, would not be sufficient here: the
+leaking case is CONFIG_KALLSYMS=y with CONFIG_KALLSYMS_ALL unset.
+
+A more thorough fix would give the backend a name rather than deriving
+one from a pointer. struct nft_set_type carries no name field today,
+which is presumably why %ps was used; adding one would take the pointer
+out of the path and make the reported name independent of the kallsyms
+configuration. Happy to do that instead if preferred.
+
+A reproducer is available if it would be useful.
+
+ net/netfilter/nf_tables_api.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
+--- a/net/netfilter/nf_tables_api.c
++++ b/net/netfilter/nf_tables_api.c
+@@ -5051,7 +5051,13 @@ nf_tables_fill_set_info(struct sk_buff *skb, const struct nft_set *set)
+ 	 */
+ 	DEBUG_NET_WARN_ON_ONCE(ret >= sizeof(str));
+ 
+-	if (nla_put_string(skb, NFTA_SET_TYPE, str))
++	/* %ps prints the raw address when the symbol cannot be resolved,
++	 * which is the case for a .rodata symbol unless CONFIG_KALLSYMS_ALL
++	 * is set, and for every symbol if CONFIG_KALLSYMS is unset. Omit the
++	 * attribute rather than disclose a kernel address.
++	 */
++	if (strncmp(str, "0x", 2) &&
++	    nla_put_string(skb, NFTA_SET_TYPE, str))
+ 		return -EMSGSIZE;
+ 
+ 	nelems = nft_set_userspace_size(set->ops, atomic_read(&set->nelems));
