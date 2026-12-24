@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798109530;
-	b=bNlGVd/ZAB9QCfaWU+sUaLxenwJSsbDcih/d2iduXgFr/szXdfoJ3iL8PmNEq9RICQnB
-	 yZL4liRAVaSXJU7XEgKZEfiGhNIgCIxjniTtu8Ern1K4ImxiXDHjVo/Yo6aib+QVZ/QoB
-	 PfZANYcrWcamoN3c2X83v6yPlbVSwgT+O0x5pF+K2NICENxR7btVG1x2eVCroRyr3cUIP
-	 7pBHXD5PrIHE1mB1QiSgqogiJ4Gv4O/1pDsmxPdoYPJ6knrPDsPZ27hD6bG+cWSBgdHi5
-	 LcCUJl7Kf4rbJDY+G1Kr6LXWpgcSpozf3ByRA6Fgc1OPs73qLO7VIdeDcSa0Iuxvxzg==
+	t=1798109842;
+	b=of15u1WjxyOY2zCX4Z6FZWPEckidh7uTig6AucVSK/s/xKbU9mB8xjREvc4csUYe2J0E
+	 Ld9QJjW26qXjo+uAa94nMX7UQ46fpDY9ecyn6BBDDBZBsge/8gIKGJuRbELrp6B5scehl
+	 9P4YKcNUVwAq0V0qfVBUtiIC+47FF+/Y5/IWc5Q0Np50kZqzyv6Vo/OBqErkvBd/yw5dv
+	 9R5HZFUKnbjEWqDujg4SP7avcyF4eWNEaaik2gyAdn83IYfr9jTTYJu5b9dJd0JAXY1rM
+	 d/9cfGimFPpFqkXdMH47FZwr30P/lGy+aYqfdciy0D/CK1+XGDyG0VsfQPOCR/X/a4Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109530;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=wUXwYtUx2e6LroTn0Pc19kRNCFqLjDepnpbMKfqB+r8=;
-	b=SwDAmKNDDb2wkf1C1M9dBaNHoRdxYKceyUN7rqWUtFBwDOuVT6gVTJb4hFKj491z/Oax
-	 NX0KuNxkzIxlDCwv7lAaG7U9qor1V4kslZ93njKyeDQLZ0MS436LWkXKGvqmF+stCgzFy
-	 xu5GtXGlvwZGuR7OaWvMfeTP4H6QgsVomsVcV2BaJaS9xCqHCEQU2K+JErD4vkPimF+tK
-	 IyjZ92D2cYX+yncXgRoMx+VP+khXasBJeRdH/xQPIEp1dfh9V+ak85D26P8g9dBpax7ut
-	 SKmzg3Dkz0CRuYUPQqtyzdTAzBLejMjkuHDecDyjYQKP37/svdT0Pb3DtSlInM6aLzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109842;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qxHnbh54pTuKRLYonHIKafcVTWphYZNKHiMEMDM2CBw=;
+	b=yz2gEiTrOkFLt4FHhw6nIwrnh/e3Rd1JCGHxLqpp8b38ZVBHfY8i2rPskoQ9bsyQq3nm
+	 5UdX3bzyZFujv+D9XPST1i9PFhyUPt0U6wnChpza14vHM9pJmNOJFZCuZ0U3Z2aZFQCwP
+	 QysRIid9MRtgE53+iT6yL+dte6INfXRckIOGPAUeE3GNseuAAYT3uM9fMgDRyNhEfMAMD
+	 PoOiT63pp5gTZ/2E0iLtoaXuAjlgQQCAiAeDU5IYO5n1o4j2XtypyKyOj5xQwKhuctfKP
+	 v/15PozFTUhBzBEQhD6fduy0v1B4XD5+ud2qeskCj2hVE6kE+avp/0t4Hiz26zq6teQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8fny07r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f427YMNo;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE42F606A31A;
-	Thu, 24 Dec 2026 10:52:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A592606A322;
+	Thu, 24 Dec 2026 10:57:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8fny07r
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f427YMNo
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798109530;
-	b=BvwrvVVpTxbW5gfGZG3eNPWGhg547XNz9bPEw6eTBcNVViK4yt6eEUZfyGjHh//zn0WM
-	 rzkBO5rB8bV6HaCVSxZlvMhL4P45LeNp8IhABaR8q2S/WeOZn8V20y0C8e9louRROZ2H7
-	 nolyAdCgRy9euhXSrFwL4HwWULfBb7IvQKXdcMrH2BiiISdZz32nCF8bQ4gi+YgpsZ8TS
-	 vaOjP7rjUioebiIWI8h9KebmvSoXu6iXNc1d2A5osF0ErNaMcoMyehDATuRMHJ0t5nEYt
-	 huvFr3xTjne33GZ4RnXEa+FRq8YPtZSuj23CzgM6o7zU5lOgs4iMjhmHXGeHhbkhNOQ==
+	t=1798109842;
+	b=Dw7L4wcTEqxUha1RAFnv3qFokjvbsGRapxvyHdqBJLqdGv4nC14RaK0NRurvSdrdmK77
+	 +EymVsyuOEzRB/xKBX2wnLddXdg4OW8j7zMzfj9ZNgP/hb+96eML5MsD7wnKKjzvMM/1D
+	 dneCSOw6Gt4X06o/XZJEimegwVQiOepUMyZmXlWO9rhVQBhlTSujrIFIBXA94D6uEieOJ
+	 pO+z4BkaBLVH734nN98WB4Yn7TQY9jtPaDmO/HMSlhIZY4Lg4d2t+hGigZjDp6rxjAEwF
+	 pxTwupaFybPwy3/ABXvy/If4IL31nJp31nLOJz+v1c6fn0e16Phez/nKmyNwXMIGrfA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798109530;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=wUXwYtUx2e6LroTn0Pc19kRNCFqLjDepnpbMKfqB+r8=;
-	b=NIfEJyE5MFMq4bK6bX1/fWybh04F5cObN4gmpL83Wx6N1wpZJG6nZQBvefj1IdUHtOhs
-	 roYzM+1OLsSeQoOxFmkBHrBwtvVuNX0G6t8upeBLFJX932sr6+68P4GWzCONOXN6dSUen
-	 dp3ELFHv9QLWzhHV74DpR9wRWUgFBOaoFu7mCXzXl2tYFVo26H3IzGD+DhDbPVOZjsoMx
-	 7iHW61JvUXbB61JvlC0AcqI8VD7xpLn7C5YXtwv0sM3izh7JfSRyWh8Pob9B0XJg4oZDB
-	 oSh2IayxNfEVq66k9T+El7DeQmfpWYYIbZT+KzSBtAnyC1XEDb0zubzO/1jnK+Z1MsQ==
+	c=relaxed/relaxed; t=1798109842;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=qxHnbh54pTuKRLYonHIKafcVTWphYZNKHiMEMDM2CBw=;
+	b=F6DfU1c2xXl8qnJc1XZJ3i7Y2RH3gERJ1ADe9sGwPDbUEyWTxfwT58GsdtsAfOFd/0Ku
+	 6rdItG32E97G1i0VM3nvqcATv0QUXp2NZ44smSKRZg5X7fZGPm0RMqsmUqNfYPtDTmAg/
+	 mfZ3eg181x+ISDZQ4xQPYC7z3lzdOmDftKVnUpQF9NdGmUkwIJT57xHcd53yQLX9V/9hU
+	 pZXDW7nqv9ukTFYQMSqSLHNAB97fbaycGp2XNsRxvM3CYdT80XOfgw3UO+Azi5HveluU5
+	 yg7FINTiSZdD6M0GAe7PzWQZ3vOrKy6xolNHGH1qKjxtf2uuI2bCipMTZQW0ilwERwA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9A9051F000DA;
-	Thu, 24 Dec 2026 10:52:09 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 983EB1F008B4;
+	Thu, 24 Dec 2026 10:57:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798109530;
-	bh=wUXwYtUx2e6LroTn0Pc19kRNCFqLjDepnpbMKfqB+r8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=e8fny07rrgtWMT3jfXTvOap367SdQvbFXeDQbDldAbvGarR2YojyLvaOH2JFOnwiU
-	 /D9z2ojxXMXVwyddCMB2Cd68NWNQ1Yb4HhH3+TU8oFBh9qJ0ZOkcLnVoYj56tE7STG
-	 LPIbpyjEjtnOL3Lu0axEUYWWtqbyI7x+ymj/RgM71GOMgZaLC2T4yOF3MxxaaqcWlT
-	 cf+dazAwhVaZzB9hrNVks9YmIKVUn8KUO9Lmhv/ecvLrw8IqQkU6Mtu+iCQdG+iYAm
-	 xHqT5f+tcneGLHhZD0yik7/VKLd02zToY4I82SqXRLZx4P6U/40UwxfXsBlovEEpqd
-	 qqYqFsDHz8bFw==
+	s=k20260515; t=1798109842;
+	bh=qxHnbh54pTuKRLYonHIKafcVTWphYZNKHiMEMDM2CBw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=f427YMNofg75wft/tiKvz9ONgdKaO/8BdyDeixlroR6Ld3eSevJFfzmzxyJkrkYY3
+	 1u+IptwLXewDPN5X6jvODcrS+EiyGxqeTImuJ6tsEOPGF6+4JZnl208EuX6fsdA6k4
+	 Aa31alTmVFrW8nMzZ7h/gceetkcuk4y3dmjjCqlhDl/qWK9hw9kVSylprZj3Ja/qoq
+	 8wN7/R6iTAyOScZL1ziCPgQiA2jwLupkaF3EJvsYeKD3O729j6aeD4nD+lOBzcJynm
+	 plqC6zqEgPzY/WHVK+x1HChVNmNUPCWYHuLp/qVIpO73odLkUgrKM9w+rqZk5qErg1
+	 qkRQ7WABdhXDA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E7D31574D9;
-	Thu, 24 Dec 2026 10:52:08 +0000 (UTC)
-From: Alexandre Rapaille via B4 Relay <devnull+alexandre.rapaille.org@kernel.org>
-Subject: [PATCH v2 0/4] media: iris: fix Gen1 decoder drains and unneeded
- restarts
-Date: Thu, 24 Dec 2026 11:52:09 +0100
-Message-Id: <20261224-iris-gen1-seq-unchanged-v2-0-82cafe095ddd@rapaille.org>
+	by lkml.kernel.org (Postfix) with ESMTP id E403A574B9;
+	Thu, 24 Dec 2026 10:57:20 +0000 (UTC)
+From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Date: Thu, 24 Dec 2026 19:57:21 +0900
+Subject: [PATCH] f2fs: don't wait for the EOF block if it is not on disk
+ yet
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,96 +84,145 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-f2fs-append-nowait-v1-1-2fe31f1ccc76@samsung.com>
+X-B4-Tracking: v=1; b=H4sIAJD6LGsC/x3MMQqAMAxA0atIZgM2FEWvIg7VJpqlllZUEO9uc
+ XzD/w9kTsoZhuqBxKdm3UOBqStYNhdWRvXFQA21hsiikGR0MXLwGPbL6YEyW8vcd2JmDyWMiUX
+ vfzpO7/sB75Is3mQAAAA=
+To: Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>
+Cc: Jan Prusakowski <jprusakowski@google.com>, 
+ linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
+ pdaejun@gmail.com, stable@vger.kernel.org, 
+ Daejun Park <daejun7.park@samsung.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798109840; l=4736;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=T5HXvh1xqsYS6Vt1qyQ0VuhlNYlcclArlOeELiDsYp8=;
+ b=OiT8TWx8ahh1E+n6ToUi8BBdvU0xMoPYvxOOQECJOgLyXjX4IPDJd49NpJdQgQbOYBr+kllZW
+ KHANR/MhpX6D49iY4pVM7n0MsFiZ3Z6bEntiga/dWg1q76CCztM68Pi
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+Reply-To: daejun7.park@samsung.com
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAFn5LGsC/4WOQQ6CMBBFr0K6doxtBRJX3sOwKGWAMaSFDhAN4
- e62cACX7+fPm78JxkDI4pFtIuBKTN5FUJdM2N64DoGayELdVCGV0kCBGDp0EhgnWNzZasCgLXN
- l77kulIjXY8CWPof5VZ3MS/1GOyddatSGEepgoiJFi/MTHFn8I1OhJ559+B7bVplE/2esEiTox
- hgt27bMJT6DGQ0NA1596ES17/sPCtNnbfQAAAA=
-X-Change-ID: 20261223-iris-gen1-seq-unchanged-aec752c45362
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Hans Verkuil <hverkuil@kernel.org>, 
- Stefan Schmidt <stefan.schmidt@linaro.org>
-Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, linux-media@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, Alexandre Rapaille <alexandre@rapaille.org>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798109530; l=2832;
- i=alexandre@rapaille.org; s=20261217; h=from:subject:message-id;
- bh=frhUZpx1K/A2Pzo77rKWxjMdXomMG78mHzmxpbrJNzM=;
- b=TJKwjAcxoWrroDOh8mHcY8WaJHlOQVez4q1DVn6UCdH4NJAH3OzwpogPvK7cwSl0SMaLnknMK
- 5S1VZOBErvlA5e3e5YbXiQLtcUs3Kbf2//8wM/yJLgGP4BLS2Ciel7W
-X-Developer-Key: i=alexandre@rapaille.org; a=ed25519;
- pk=SaLC/j5p+yNXMkrUy/JE8hQ/gRhbC7dbu+v3DWxafn8=
-X-Endpoint-Received: by B4 Relay for alexandre@rapaille.org/20261217 with
- auth_id=1906
-X-Original-From: Alexandre Rapaille <alexandre@rapaille.org>
-Reply-To: alexandre@rapaille.org
 
-Patch 4 is v1. In the middle of a video the Gen1 firmware may report a new
-sequence when nothing really changed. The driver now just sends CONTINUE,
-without a flush. Before that, a 1280x720 VP9 video crashed the firmware
-after 3 frames on the Arduino UNO Q.
+From: Daejun Park <daejun7.park@samsung.com>
 
-While testing it, I found that videos played back to back (STOP, START,
-next video) fail too:
+Growing a file from an unaligned size writes the EOF block and waits, so
+that old data behind the EOF cannot show up after a crash. This makes
+every small append synchronous, in every fsync_mode.
 
-- The firmware is done with the second video, but the driver doesn't send a
-  LAST buffer, so the client waits forever (patch 1).
-- The driver flushes and gets the DPBs back, but never sends them again, so
-  the firmware can't decode the next video (patch 2).
-- A video queued before START reaches the firmware during the flush, and
-  frames get lost (patch 3).
+A reserved block has no old data on disk. Zero its tail in the page cache
+and leave it to normal writeback.
 
-Patch 4 needs the other three: on top of Dmitry's series [1], it alone
-turned lost frames into a stall in that case.
+Blocks that are on disk still wait, and so do compressed and pinned files.
+As with any new block, old data can show up if the power fails while its
+first write is in flight.
 
-Tested on the UNO Q only, on next-20261221. Videos played back to back
-failed every time and now pass 28 out of 28. Some other drain cases still
-fail as before, for example VP9 when the client ends the drain by
-restarting the capture queue.
+Write requests until the last call returns, in a QEMU guest with a virtio
+disk:
 
-Dmitry, this overlaps with your series [1]. I can rebase on it if you
-prefer.
+  workload                                    before    after
+  20,000 appends of 100 bytes                 19,948        8
+  100 bytes every 10 ms for 60 s               5,687       67
+  5,000 inserts, growing SQLite WAL,
+  synchronous=normal, no auto-checkpoint      10,522        2
+  5,000 appends of 100 bytes + fdatasync      19,929   19,929
 
-[1] https://lore.kernel.org/r/20261218-iris-gen1-fixes-v2-0-5eaaf1d8b652@oss.qualcomm.com
-
-Signed-off-by: Alexandre Rapaille <alexandre@rapaille.org>
+Fixes: 5eced87b7d19 ("f2fs: fix to zero post-EOF data when extending file size")
+Fixes: fda0c0dcefc2 ("f2fs: do f2fs_zero_post_eof_page for all the time")
+Cc: stable@vger.kernel.org
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 ---
-Assisted by Claude to find the bugs and write these patches.
+In a QEMU guest with an NVMe SSD behind the virtio disk, the median 100
+byte append without fsync() fell from 15 us to 1 us. With an fsync() after
+every 100 appends the guest did 67,900 appends per second instead of 38,700
+(median of 8 runs). With one after every 10 or every single append the rate
+stayed the same. generic/794 passes, and fstests in the default mode, with
+mode=lfs and with fsync_mode=strict show no new failure. They ran with my
+other pending f2fs fixes applied.
 
-Changes in v2:
-- Split the unreadable comparison into a helper with one memcmp() per
-  struct and early returns (Bryan)
-- Drop the vb2_get_num_buffers() check, which could race with
-  VIDIOC_REMOVE_BUFS and VIDIOC_CREATE_BUFS (Sashiko)
-  https://sashiko.dev/#/patchset/20261223-iris-gen1-seq-unchanged-v1-1-3daa31ff751e@rapaille.org?part=1
-- New patches 1-3
-- Link to v1: https://patch.msgid.link/20261223-iris-gen1-seq-unchanged-v1-1-3daa31ff751e@rapaille.org
+Once the block has been written, an append into it still writes and waits,
+as in the last row. So does growing a compressed or pinned file.
+
+This also applies to fsync_mode=strict. The base writes the block before it
+changes the size. Without that, four cases get weaker. Other newly written
+blocks have the first three problems today.
+
+- Data in the block that was never synced can read as zeros after a crash
+  that keeps the larger size.
+
+- If the first write of the block fails, the call that grew the file has
+  already returned success. A later call such as fsync() returns the error.
+  Old data can then show up in the whole block, today only before the old
+  EOF. An O_DIRECT write that falls back to a buffered write also returns
+  success.
+
+- If a checkpoint, or a sync of another range of the file, completes while
+  that write is in flight and the power fails, the whole block can hold old
+  data.
+
+- A store behind the EOF through a shared mapping that races with
+  ftruncate() or F2FS_IOC_MOVE_RANGE can stay visible in the larger file.
+  With write() and fallocate() it can today.
+
+Jan Prusakowski's pending "f2fs: zero post-EOF data regardless of
+fsync_mode when extending file size" never waits when a write starts at the
+EOF. This patch still does if the block is on disk.
+
+The patch looks the block up again because fill_zero() does not return its
+address. Passing it up through the helpers would make the backport larger.
+
+Commit fda0c0dcefc2 is in the dev branch. Both commits in Fixes: are marked
+for stable.
+---
+ fs/f2fs/file.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+index 6993c30162..d8a1fb35a2 100644
+--- a/fs/f2fs/file.c
++++ b/fs/f2fs/file.c
+@@ -43,6 +43,7 @@ static int do_zero_post_eof_page(struct inode *inode, loff_t new_size)
+ {
+ 	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
+ 	loff_t old_size = i_size_read(inode);
++	struct dnode_of_data dn;
+ 	unsigned int offset, len;
+ 	pgoff_t bidx;
+ 	int err;
+@@ -67,6 +68,23 @@ static int do_zero_post_eof_page(struct inode *inode, loff_t new_size)
+ 	err = fill_zero(inode, bidx, offset, len);
+ 	if (err)
+ 		return err;
++
++	/*
++	 * A block that is still only reserved has no old data on disk, so
++	 * normal writeback can take care of it. A compressed cluster can have
++	 * data on disk behind a reserved block, and fallocate() on a pinned
++	 * file gives a reserved block an address without writing it.
++	 */
++	if (!f2fs_compressed_file(inode) && !f2fs_is_pinned_file(inode)) {
++		set_new_dnode(&dn, inode, NULL, NULL, 0);
++		err = f2fs_get_dnode_of_data(&dn, bidx, LOOKUP_NODE);
++		if (err)
++			return err;
++		f2fs_put_dnode(&dn);
++		if (dn.data_blkaddr == NEW_ADDR)
++			return 0;
++	}
++
+ 	return filemap_write_and_wait_range(inode->i_mapping,
+ 				old_size, old_size + len - 1);
+ }
 
 ---
-Alexandre Rapaille (4):
-      media: iris: return a LAST buffer for every decoder drain
-      media: iris: requeue the DPBs when V4L2_DEC_CMD_START ends a drain
-      media: iris: hold back input queued during a Gen1 decoder drain
-      media: iris: don't restart Gen1 decoding when the sequence is unchanged
-
- .../platform/qcom/iris/iris_hfi_gen1_response.c    | 54 ++++++++++++++++++++++
- drivers/media/platform/qcom/iris/iris_instance.h   |  2 +
- drivers/media/platform/qcom/iris/iris_vb2.c        |  5 ++
- drivers/media/platform/qcom/iris/iris_vdec.c       | 37 ++++++++++++++-
- drivers/media/platform/qcom/iris/iris_vdec.h       |  1 +
- drivers/media/platform/qcom/iris/iris_vidc.c       |  3 ++
- 6 files changed, 100 insertions(+), 2 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261223-iris-gen1-seq-unchanged-aec752c45362
+base-commit: 7b9e3243d8c3b553e14c283d111f274308f8975a
+change-id: 20261224-f2fs-append-nowait-fb44ee97f1bd
 
 Best regards,
---  
-Alexandre Rapaille <alexandre@rapaille.org>
+-- 
+Daejun Park <daejun7.park@samsung.com>
 
 
