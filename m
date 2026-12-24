@@ -1,61 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798108015;
-	b=E9tzG3LyqgZYl/j4dWNSizVfouHMJL1iGef6CvGfOWmHurPxHD3U9NYcxI8PRe5vrtfw
-	 iK/7CT8ZXoE1YHwCfmQiG4xnM3LCQXBTqE7/15e+OnxL559XQHqJErLQl4QBUYWFO8Ddc
-	 cIwS+l6GMs6+92E/+gRFQ7OGFwFs67wiDp/YBOfrmS+/nKGJZDXip9I/1aEm36JfKsNeg
-	 C9N5bNy0r6+B6jTDRh7R5/qSCaIYVMBPA2j/glvTD/9RG001ep1gGA23QiwpAvj0dO20V
-	 uVlvbFrbCWGW8fZO7ox6SGyBetW8lL35QSYUHwAjVOhAFcrlWRM1vndDnvp8JyZnwNQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108015;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-ZohoMailClient;
-	bh=bgtYZ+a2kzyRiN24U8POs0Z/8KNs65GnqCaoDTq8l0c=;
-	b=u6zEEcdlf0Ic9WWquTpNGb98Xj61FcJg3zSfUx8EZZ1KEtcQdfauBf5iEZETXDotFPMs
-	 NnD/qhnmUjZBGHqy/euT6rnHn0PKoE16gBcAbu2z7zo/NlCFSn9ZPe30y5yJ+gd8OCpnX
-	 h3JY9JdYDryBHqXJb7tOiSEWlx5ZD1e61zowr/WYID4T7lXzHYJZ/9Tw6fvy8qumySPrM
-	 NRZCqZLfdx936lFqqkbspXJIOsxHIoz+ptXFDCIdC9y83it6BD2Vh312sNv3/mqAoc91l
-	 K1Eh5wT95GplYrHZEEs+ADjmClbfNg1gspBd3B3M6szjbK9kqLDfKvK5f17Wii9fWFQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lucianonery.dev;
-	spf=pass smtp.mailfrom=lucianonery.dev;
-	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=b0huD+ZE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.18
-Received: from sender-op-o18.zoho.eu (sender-op-o18.zoho.eu [136.143.169.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798108170;
+	b=2XB3WB8PcrY9RdMwZuPoHQh0utrwJp3+rGQgdvwTvvXpGya7oMNv7FjegTgNSZTFqZPh
+	 ASn7tdkm+yxir9QgmNthixNAmvF1HPjU0l01rWmQ1bQW0gxahoKYRQjydmnasr+3JlmkF
+	 8dYaNz5SXaPkFSvvmSVU6VEv40n/eGjRVN768JNBm553w4QF2WR8K+mwZA8bKVGEjwqBS
+	 c18ZFaRIUDC9xpjNHG+LRyN//cRFWhbdySE5nnDyrNfXLDovvDlUzC7lrIqfOt98uqqO+
+	 pzDo6eunBFazymY2ZpnJaN2PHtLOxQyPT3bCtSVZtbzH5waQs6rXSzSCTjvYVe6gnrA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798108170;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=rI5DlWveSoUuS3Cpexw2bmZkFHRKWGxRCABLOOiGOTo=;
+	b=BEjLurz3r6yiOlmCWU7vu8B5XSBJg1xS43vvFamN3hUrDTeBdsFkFwIHN5iMnTHARJDW
+	 pYlyYmYLo5qBUsVZPx3FTO25rWhqVBWcyECa8J1oleIkyBJvmsCNh4/OdTmZ2omD88sV+
+	 EPyGc/f65++3rS+l5X558F17/cxoUqEgvY+wnkCy9LJcOigEvP9QxINzYMZ7TfBISQ6K+
+	 fDbyrhJpLhFZNA3OFJLAKoiVzfFz4U3mt3RAbm7e9va2ehfBCMAhTqESbuq9I6nnc7OtF
+	 pDIUWDm//5yvk5CLlVmT4ohHoCwiGWN+gXhFVT4ofJs/M/CZjXd60TspnHjyV92tHqw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--khtsai.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TrrMPnJE;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88183606A339;
-	Thu, 24 Dec 2026 10:26:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88183606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D61D606A320
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 10:29:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D61D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--khtsai.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=b0huD+ZE
-ARC-Seal: i=1; a=rsa-sha256; t=1798107992; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=F8oLPYXFr93jSAjdVoTpLuAEiSWzcbzDoDebGEQ7wDTIr1F2T3r3IZkBjf+vrjuD+TSKr/GwaneX8KWPNaPKiluVuAyBA8JADhBnpLCFphN3FpyrPzi8jxsqN1wG8VlxDWjewChlj0H0nyPcC5qJnUA8P8ukwM4xDjWmWUb0DEg=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1798107992; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=bgtYZ+a2kzyRiN24U8POs0Z/8KNs65GnqCaoDTq8l0c=; 
-	b=Og+MTAr7s1GUDJms5KkJG5Yu5VoRdiaT+lC+lJbcM4ShBty7nuEQ/xObFD7VhWPaNQfVwWWFHdmU3AIbYvfcvN+/TZ4WDvX00iZWybzKDyM01+X2ptB8NcEK7FRHE2432jggG2oxgJwMF1s7vpUcwwzrWz/tj+GP5XPPzFYW8lQ=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=lucianonery.dev;
-	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
-	dmarc=pass header.from=<luciano@lucianonery.dev>
-DKIM-Signature: a=rsa-sha256; b=b0huD+ZEbfwvESmGLfMjFaLmLixehfRgbqeWO+MIr2ZP5K+IYHXXFnLI5oIDsnLrupPqHtxlLDvQj5hW72n01Elj45SqQztnKyLcqV7eTV+SyH2oozm1Pkp+y9GlxRDZ1vpp91J2gMwbJd+orEE0TBanakjsCR5jpmPSoIyJP0Q=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=bgtYZ+a2kzyRiN24U8POs0Z/8KNs65GnqCaoDTq8l0c=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 179810799015684.44098756767482;
-	Thu, 24 Dec 2026 11:26:30 +0100 (CET)
-From: Luciano Nery <luciano@lucianonery.dev>
-To: linux@roeck-us.net
-Cc: linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] hwmon: (max6620) Limit the fan target count to its register width
-Date: Thu, 24 Dec 2026 10:26:29 +0000
-Message-ID: <20261224102629.1988131-1-luciano@lucianonery.dev>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TrrMPnJE
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f71fe5dfaaso39046985ad.0
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 02:29:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798108169; x=1798712969; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rI5DlWveSoUuS3Cpexw2bmZkFHRKWGxRCABLOOiGOTo=;
+        b=TrrMPnJEZrXc1w5CrIT1oDq5uweDqaq2cyAa75Sj2aP9Ar03aAPStxP8wVCqMi4KkE
+         KrjdZKdfsNLnSwMrE7rBFvNUB6w4njK6yNKbcq16/jmRJ0vZ6PIcsq6xZES/rae3KqN5
+         hcumfmp92L8/BNPz1wEdBJCfGfK6KJtbmwNvK/1+frLu/1fREveo7CItWJ7igKV5jN+k
+         YIWX9LvUJQ57I5HDwJlC0Ykgdfp4lp1sT8Sr8gc7uWFG+8UjsxlwG1DQKv87cnjOYVdj
+         84EzGz3JteCssohDTP0x2dm1DvKPUi4mnTWdkPE3X2+dCMrQU7aqDl/sdWmg99cv/hx9
+         HbEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798108169; x=1798712969;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rI5DlWveSoUuS3Cpexw2bmZkFHRKWGxRCABLOOiGOTo=;
+        b=SvqMDrWb9Csza8FVwc+5zv+dKhLq27Uq7mKSByQgTcc/kgBlRZeam8D9gnVMW+/n4N
+         vMaBOG35G01UsFBkJbbevt9y8DidZQNBCglrk8V7MnGRVattoyGpTl1Gj1MZe/DTWVoF
+         nD8ry/yEZwGWrxo1UMXrjzNZD8vupdPaegnP12CnojgHehiF5ZBrtvV4FHujCgUFsjUR
+         xfQRUmDzxybSy/FdOwYkYfBO+BybyyiW66J9kJa/T6ERn+k9jc0NfV5OoSm7Ep1vPpkf
+         6ZUBb6a275X04Vpd0Qe0oDbdQ043Rje8wdAL1SOVeFmNUstBlAhADr65Ed98mWRlddCe
+         YmKQ==
+X-Forwarded-Encrypted: i=1; AL+hErGk8y5bjPyPgg9acbd6R9EFb/TrCsLYBX3IUmt5ol15uGStcyRtw9+rR2myLpy37YJvJ2YSt7c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXaIs8nUFjiRNBYcCPRAt72DI5gL1NbWMT7k6Hr5TyRg/Hz7rF
+	nMBXr3iy/F3CfG/K8zVMoUCgGUB5OZyfPWLLLZxJeKgL+Hk5vd544p8njt1cCG//U9TOIHT0p+9
+	29h9HAQ==
+X-Received: from plbkz4.prod.google.com ([2002:a17:902:f9c4:b0:2f0:4f60:5499])
+ (user=khtsai job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:e54d:b0:2f5:5da4:1160
+ with SMTP id d9443c01a7336-2f77236153fmr88464925ad.45.1798108169298; Thu, 24
+ Dec 2026 02:29:29 -0800 (PST)
+Date: Thu, 24 Dec 2026 18:29:16 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,75 +76,55 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAPvzLGsC/yXMQQqDMBBA0avIrDvQhBCLVxEXnWSiU6iGjLYF8
+ e6N7fIt/t9BuQgrdM0OhV+isswV5tJAmO7zyCixGuzVemOtQ3KoWTC+MTJtY1LMT7wFnxwTGR9 aqGkunOTz2/bD37rRg8N6vuA4vn7TxSx4AAAA
+X-Change-Id: 20261224-b4-spi-dw-debugfs-pm-8c6f4ebb16c7
+X-Developer-Key: i=khtsai@google.com; a=ed25519; pk=abA4Pw6dY2ZufSbSXW9mtp7xiv1AVPtgRhCFWJSEqLE=
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798108167; l=1200;
+ i=khtsai@google.com; s=20250916; h=from:subject:message-id;
+ bh=gsAlx3nMGTRbyim9cLQePqKdABtM/ALtiC8sTohrIg0=; b=pujylZflni1sliPua42cDcWl6tm5pKJxnHVfyPbsN4GpBuWK9nWjBvGdA9He3LMYhZ4L3lBma
+ HMbOWWuuV0JCO525vZsfyTe0Gy5hzg2Zae5VoqhEzw3A0hXFgaUsHpi
+X-Mailer: b4 0.15.2
+Message-ID: <20261224-b4-spi-dw-debugfs-pm-v1-1-6f4241676750@google.com>
+Subject: [PATCH] spi: dw: wire up debugfs regset device for runtime PM
+From: Kuen-Han Tsai <khtsai@google.com>
+To: Mark Brown <broonie@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Serge Semin <Sergey.Semin@baikalelectronics.ru>
+Cc: linux-spi@vger.kernel.org, stable@vger.kernel.org, 
+	Kuen-Han Tsai <khtsai@google.com>
+Content-Type: text/plain; charset="utf-8"
 
-The target TACH count has 11 bits, but the count computed from the
-requested speed can be larger, and the excess bits are dropped when it is
-written. The fan is then told to run at a different, usually much higher
-speed than requested: with fan1_div set to 32, writing 3000 to
-fan1_target programs a count of 573 instead of 2621, which is 13724 RPM.
-The default divisor of 2 is affected at 240 RPM, the lowest speed the
-driver accepts, where the programmed count is 0.
+Set dws->regset.dev to dws->ctlr->dev.parent so debugfs_regset32_show()
+resumes the controller before reading registers, avoiding bus errors or
+hangs when the controller is runtime-suspended. This matches the parent
+device already managed by the SPI core via ctlr->auto_runtime_pm.
 
-A count of 0x7ff is not a speed either. According to the datasheet it
-makes the drive voltage go to 0 V immediately, to shut down the fan.
-
-Limit the count to 0x7fe, which selects the slowest speed that the
-divisor can express.
-
-The bug was found with the help of an AI coding assistant, which also
-helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
-Opus 5.6 subagents.
-
-Tested in QEMU with i2c-stub only, not on real hardware.
-
-Fixes: e8ac01e5db32 ("hwmon: Add Maxim MAX6620 hardware monitoring driver")
+Fixes: 8378449d1f79 ("spi: dw: Use regset32 DebugFS method to create regdump file")
 Cc: stable@vger.kernel.org
-Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
+Signed-off-by: Kuen-Han Tsai <khtsai@google.com>
 ---
-pls dont judge me for the AI, I already got another model, but I didn't
-want to throw away the limits we got for Christmas and already had
+ drivers/spi/spi-dw-core.c | 1 +
+ 1 file changed, 1 insertion(+)
 
- drivers/hwmon/max6620.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/hwmon/max6620.c b/drivers/hwmon/max6620.c
-index 3e935d80817f..80188492e6e8 100644
---- a/drivers/hwmon/max6620.c
-+++ b/drivers/hwmon/max6620.c
-@@ -27,6 +27,7 @@
- #include <linux/i2c.h>
- #include <linux/init.h>
- #include <linux/jiffies.h>
-+#include <linux/minmax.h>
- #include <linux/module.h>
- #include <linux/slab.h>
- 
-@@ -96,6 +97,9 @@
- #define FAN_RPM_MIN	240
- #define FAN_RPM_MAX	30000
- 
-+/* The target count has 11 bits, and 0x7ff would stop the fan */
-+#define MAX6620_TARGET_MAX	0x7fe
-+
- static const u8 config_reg[] = {
- 	MAX6620_REG_CONF_FAN0,
- 	MAX6620_REG_CONF_FAN1,
-@@ -148,7 +152,9 @@ static u8 max6620_fan_div_from_reg(u8 val)
- 
- static u16 max6620_fan_rpm_to_tach(u8 div, int rpm)
- {
--	return (60 * div * MAX6620_CLOCK_FREQ) / (rpm * MAX6620_PULSE_PER_REV);
-+	int tach = (60 * div * MAX6620_CLOCK_FREQ) / (rpm * MAX6620_PULSE_PER_REV);
-+
-+	return min(tach, MAX6620_TARGET_MAX);
+diff --git a/drivers/spi/spi-dw-core.c b/drivers/spi/spi-dw-core.c
+index bdab590a579d..ccb91b6d384a 100644
+--- a/drivers/spi/spi-dw-core.c
++++ b/drivers/spi/spi-dw-core.c
+@@ -87,6 +87,7 @@ static void dw_spi_debugfs_init(struct dw_spi *dws)
+ 	dws->regset.regs = dw_spi_dbgfs_regs;
+ 	dws->regset.nregs = ARRAY_SIZE(dw_spi_dbgfs_regs);
+ 	dws->regset.base = dws->regs;
++	dws->regset.dev = dws->ctlr->dev.parent;
+ 	debugfs_create_regset32("registers", 0400, dws->debugfs, &dws->regset);
  }
  
- static int max6620_fan_tach_to_rpm(u8 div, u16 tach)
 
-base-commit: 9a88e54b751d5e6e155aee61bcae29cef695724c
--- 
-2.47.3
+---
+base-commit: fa5ccd654e4616f0527885235aeb9e6e1cdec22e
+change-id: 20261224-b4-spi-dw-debugfs-pm-8c6f4ebb16c7
+
+Best regards,
+--  
+Kuen-Han Tsai <khtsai@google.com>
 
