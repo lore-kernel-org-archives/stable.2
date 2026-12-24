@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798145774;
-	b=xubomIEd6TgeFJcCgDNREfUTIrksTLeRGMfEGc+tim/s23GewBWSS/FyTdXI31r5YpmP
-	 iv9NJBRShrf0hHur64BRFeBTsB1QS0znhLREbnCmyWJNUvfgmAHsHdQnvsmrzUsyjCXmp
-	 W/BHWooiOIlXoASz+DTUmovnQzDQud2DXoOjHp9o6izjoBsdvwCMMdWmXyqOtv2tcndtF
-	 nydfQgFFLz3l4HPHtjKd3fOEVWGWT9ZLouqgZXpcDxiSVBp30nBfSIQ8vY7YFIBIvBeIi
-	 V0dY4LPF9R45Fl9QZNpNgABv7851EVB4hukNuyaWbqRAW0dtvyQEXlnNkXOeySfYLvw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798145774;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=OQY7HdaKn/8EPxuWuUGq9FLTL74PW2/XJQdbKm+7GXM=;
-	b=Bp8WJZmSbrwgi3piWpbXXAiajojSX1nKSlKWqqgVogKnOhZGRs+4c22+6jkSeaGUTAHA
-	 +A7u0927Cz2HNvCv9Os/Mi0m6gzYuo8tuqQuX4BNoKbg4XCSvanG+bCBDx/iXcnSB9ZGj
-	 QwiO/CQX7fZk84y+1GIiKdfoE6PgG+F4ASo0f3XYwUv0Vo7EDrQjeAQ3KTsGLUcyNYxA0
-	 md1HzOisN/FawyLt/pJfHkg+tiIPWjtmf87rE9T2sAGd4fJVPZT+fZaQhLIGBAZboMm5D
-	 6BRymHeF899Iz0/Wk63hYbgQQ4URfyfmcjDPr7cQW549tkcrSfIKJDqZb5m1vDDr6XA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lx7QH8KB;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798146141;
+	b=Oiu5PfsALvpfU7aIAXQLx7IC8AVJD2jgm/NhbfxjTAoeUe4R+Hvy4zopNRvJDu6BfRvk
+	 q2IACobaCQMDU70qa8ckJCi6ev7g3f1h2vKghL+YAR0uceOJIVa5l3DtYjluYa9iMXgxE
+	 tsOuJXWI8O9s7C+JpVM5wbv3UC3N6WKDZRl9ucaOx8xxl7i08yNGeJ2QFuRdXQ06pZJyR
+	 u2oFJ7LXcDPKMjI+e87qF55hVlvfQPnJcFJAnYtYn5VCHhv29QhILWA7X7QWJN3Wrnv+K
+	 5Jv6RfaZDGKwkAVu6H5RpQh75CgP19qU2U57T2uaprHwvrbREJuMiI2gbhGNJMDA2pg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798146141;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Lrm9rDGhIoOuMvZxBkLzf5aDiLGwNHjiPD+Xc5FMGHo=;
+	b=lreWCT9coO2lgHRVlsi7jkTewY8R0NzwrQfo0qDcdvYU1KWj2ha7BcTE4r3i5D2BRYyU
+	 4nCAt12UIPZRosHKy6P94iFJpDnFSj7Rs2PIVomA3cN75oqlo/1Mj03HZTLxlfmTAAecV
+	 mC3JrqabRk0tyn2IWCRaWxj0PfVhS2i3bX/mpPa9Bflafe0l0hyCiIhkYpN00K97XHfu4
+	 5kPvPVL/GzxeD96QtCtp76SQWvl8hci0J9qDG0mJPsBJyKR5PHGLl8ZxcLXRatuORMGrB
+	 F5hu0DhnfJNvornpep9xDfujCh4fN80FgXc/iQRxte2HzIgf1/8jHeGWefDRlx5MTSg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vn4sR9eu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DFB4606A31F
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 20:56:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DFB4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64CF6606A326;
+	Thu, 24 Dec 2026 21:02:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lx7QH8KB
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso30317055e9.1
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 12:56:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798145772; x=1798750572; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OQY7HdaKn/8EPxuWuUGq9FLTL74PW2/XJQdbKm+7GXM=;
-        b=Lx7QH8KBhquPQS79DgOQkD6OYcng34w/c6OumWs6rvUEw1Y224wdnUjEOk1pNvPdWk
-         MQAoNtbpgKE0vMPl0VAJOZ2oGAeTuiSASJ+rQGdCiRePUGcwNNjg/qcBQnO9yZti4OVg
-         naJZ3zbazmCtgFLinPLrRs9BP7oWi6KrI7jZ5X1p6J1Z2mbisnafQNZOOFWowCdk0MYI
-         VvFPi5liAD+f1LEcm+kTLkj24WYX9etOEML4uDDnFmZVujGi4yqGTGzxR0qno9vweVoQ
-         yQIdU1rSL1PwH2wn3asUt9mG3htA9puBUc7C5jdi12Mic0p0K/uKeFwNLph4W2ggH8/G
-         CDzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798145772; x=1798750572;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OQY7HdaKn/8EPxuWuUGq9FLTL74PW2/XJQdbKm+7GXM=;
-        b=WdrPFvlKXN1tJeJa+iktjMQVDtwFhpdOEMvFQJoS+QTHzU1XBhbpQeh4UxNrQq0a/w
-         lho8v5Jt9zv7RsSXhoOAQY/vClmmLzf2wnNToerPG3PPJWvewbrbSleYjMrIQ9nXrw8S
-         JT/I8W9mwkB00My6AMsxJssedoX7LyOMa0tq4rJjmLcmpkcoPPgMPCJYI69ZilB+qetO
-         l2rfc0YOA0orb6/R4dxKwUguNJWgIQJgrfDOUezKPYAayYAdXJ8E8hsMqFFhmc7xjgy4
-         OYSbmI/ZXjim7826GaZW9n4z32cJU9RU+Ml/ZYPcMB3DKrscpgzxPd0ejv8bGlfOLo8s
-         6QNg==
-X-Forwarded-Encrypted: i=1; AL+hErG4pRSkVRuHDWeHaqSdjqqjcS2eDEev3zzbhB0Lblw+hnsqwzpYKefqtVbCCduuWt4UbHaIUcM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHbfmEa7izOWLfrK9j5/pg8QSSTJPPICEpLRLGb7ZGfhl/18h90
-	7CCbDyFiXX9c9rMD603dqzRoWu8BaYvD+BJ+/QWaYio5eaie5qo3QhIg
-X-Gm-Gg: AZFdTZd9RCS8np586ZOzMBL8AO+n3mOVh0RAePU8NoaRLjST01Ww5PGVjQqP9Je2uXd
-	siYfowZjlydV+WWrZwuEuThnHCd/vjfruJ7MnOgm8V1ot+KbKaIzMd9L7cCx/21JJRMP9i3a4sK
-	XGmFgQj0zDJy+Se6BcaO9kqc6PBfiY9EzzlXlupFtpUiUiKE9nSze8elbDma1S1dVIopGr0vaPT
-	56qOlayppyy8XLDAokpUWaZcSdo+EB2Sn8CuvIE1qpxRyeBdiHAwvmQ0esUP1Jp4lfVDytFL4DW
-	GUNjKXYYNTYbZ26tVAUt9U1teQk/sRF7bydvkfC4sgGpuPV5C40nM/h83K9Z0eLirNlR0hm97B/
-	GuMLkOdxDIpVJJRkGy/DL8+o3o2rarlLIGFL7RwLAraaSecCMcbA8Ik5/nmC+c6WALHQ1eYKSSj
-	asJCorSZPJ1kOQ9PEjQS8nBlnru4BVgCbsk9RtokOcS3rFMhU3J4gOUTd3e+eRqU6qXwul6QO8W
-	4StDERGDmLfmJ34zFJTjVCoMUusiRiaVt1ZChLun04tBcIBN4kYDuWHWe0bob6WjUon1jX8xuoM
-	xUlCqk543Pt05QyxON+HBp1XAw3T8Rcuq71o9AJboVWteXOSfFSAN8AOoPdDfJbunHxxsBS6lEJ
-	1z8xBfWoDqeVF7aJp6g0wguI8M81Y6hf8PTom9unSfqgC/10k2fVRfBwHxXSB5O1EJij6vEI8nL
-	rugLwjZTMuEmlg34lEUUBRtlQ7bIYXveS/eJRs1h14p06+aQzTW8EVQM8JCfawoNKboEH6i9XYJ
-	34cOgvjuENA51dnETkiw8fs
-X-Received: by 2002:a05:600c:3e87:b0:4bd:945e:e134 with SMTP id 5b1f17b1804b1-4bdcf8cfb56mr162529705e9.25.1798145771931;
-        Thu, 24 Dec 2026 12:56:11 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-28cc-b446-46e9-8104.ipv6.o2.cz. [2a00:1028:8388:a84e:28cc:b446:46e9:8104])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a20esm379870235e9.11.2026.12.24.12.56.11
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 24 Dec 2026 12:56:11 -0800 (PST)
-From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] powerpc/module_32: Fix the debug message about a relative jump
-Date: Thu, 24 Dec 2026 21:56:09 +0100
-Message-ID: <20261224205609.40642-1-pepe.schlehofer@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vn4sR9eu
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798146141;
+	b=SULt7XYUNK5hMiDevHzcA93nAbjyGcztF4xJuImwgcwYhV0hhi2T7DY8N8xHjr8J2cUa
+	 n8h1kiCrXV3eSsRNezxBi+lKLpxLK/3PIC5rhAUN4wWWZ+J6qvxI8WB8hcU1qyAST1Egt
+	 vR42G8cyEXp+AQ3p3+6q2GwkiBcNSwwv+O8JCvVdf1NUOublUWRSCDe2tUMLEG9Tsc6rk
+	 ggMNYSTCDcrp2D2RIkWGOT0dK932s9wmsD++Ysd/gHzDyLOzfHhsxH/S0ZOPY8jmYhgu9
+	 VZbXInCXQodZu/80OGIq160oGLrOtw8QS5EIVf+vDXNENIruV+IHbLUmB6ZdggaQo0w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798146141;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Lrm9rDGhIoOuMvZxBkLzf5aDiLGwNHjiPD+Xc5FMGHo=;
+	b=Mtff90If+mIYz4Edc7dtCr98Ox+9ygxMcr3QS4t8lxNV473T7O0swfW1g6fNQEXzikpc
+	 wl5POeYugZjTtOV8MPjcu2B3qEtZClJ++2c6hM18ExnqJ8n1zSGa720iuoskoEvOvMg0g
+	 546YCQ82ARnk5vxvmL8sWcKzoiJ34AQ4DPuTjSm0r/6TqIM9YIB+teJExMjYG+QGgM/k2
+	 wk262XbVtX48bowOlwQBGwac89ofJT1eyySy8W14ggENN91JKWKKuMXjmC4i6Spa9o4+g
+	 XV0DFlIdNBSjRmjRtmqTPYRduU/FmcYteRmW1JMEvp+CWWmexUxAW4S2VRfL/C7/F9g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 906DB1F000DA;
+	Thu, 24 Dec 2026 21:02:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798146141;
+	bh=Lrm9rDGhIoOuMvZxBkLzf5aDiLGwNHjiPD+Xc5FMGHo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Vn4sR9eu159oHHFRzckWE7cRqAvkukTEReYtp/QXq63A+RA0M9ileZrW0zFap9nxT
+	 9HGFBRgbvbWxiWE4XWMWfG1hBtHPZEI2ee/esm1CvParTb2gG8N3j6y9mQRGJecSIs
+	 /v3lu+ggc4bB9e9cJT/CV+RDc6nEfXmtdUDFlxXw6GKOyr0zy1aGbD5GxSPFBc5/Ec
+	 6GOTbGmpnrq8Q98owLmGf6hvPoPe37p2lfrMKOwAkY08XxpYDXh7ZZyZcXGiu2rr6l
+	 fhdCYY+tzSRgq91TkYfhI1swW93K9hsvA/UVVIzrNywxDA7r2lRn8Yo656LpCxoJKx
+	 QqKGaUktuczbQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 208D6576A7;
+	Thu, 24 Dec 2026 21:02:20 +0000 (UTC)
+From: Ruiqi Liu via B4 Relay <devnull+Pnut.vip.qq.com@kernel.org>
+Date: Fri, 25 Dec 2026 05:02:19 +0800
+Subject: [PATCH] regulator: rk808: Use write-masked is_enabled for RK806
+ LDOs
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,44 +83,120 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261225-b4-rk806-ldo-is-enabled-v1-1-87e33e2ce3be@vip.qq.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWM0QrCMAxFf2Xk2UBX1iH+iviQtpmLzk6SKcLYv
+ 7vq47ncc1YwVmGDU7OC8ltM5rJDe2ggjVSujJJ3Bu9833ofMHao96PrccoziiEXihNn5C65RC6
+ FkAfY7afyIJ9f+Xz5s73ijdNSc/URyRijUkljnR5kCyts2xcDLmQGlAAAAA==
+X-Change-ID: 20261225-b4-rk806-ldo-is-enabled-e4c0ca0c55df
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ Shengfei Xu <xsf@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, 
+ linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, 
+ Ruiqi Liu <Pnut@vip.qq.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798146139; l=4037;
+ i=Pnut@vip.qq.com; s=20261224; h=from:subject:message-id;
+ bh=k942xcHDGKzido7eW6jPyvphRNmGo0LjfWodZZjbk68=;
+ b=+ooppXBkeiE+2pkyIoYvtm7fh9zI2v0F/W45K76YN4RcxMPDfhL2BjcQEpzTSWFV1MqEswKS3
+ JTop9HQ6tgKBEhJs4v+Gn07ta1GOPgpAUGpDHqwTjAsQDHIBgLeaokF
+X-Developer-Key: i=Pnut@vip.qq.com; a=ed25519;
+ pk=CdIoF9l3A1vHgPJXQ58zcWntxB44bGqWSczMOfSm8Xk=
+X-Endpoint-Received: by B4 Relay for Pnut@vip.qq.com/20261224 with
+ auth_id=1990
+X-Original-From: Ruiqi Liu <Pnut@vip.qq.com>
+Reply-To: Pnut@vip.qq.com
+Content-Transfer-Encoding: 7bit
 
-With the debug messages of module_32.c turned on, loading of a module
-ends with an Oops:
+From: Ruiqi Liu <Pnut@vip.qq.com>
 
-  BUG: Unable to handle kernel data access on read at 0x0104acfc
-  NIP [c0016504] apply_relocate_add+0x27c/0x50c
+All RK806 regulators (DCDC1-10, NLDO1-5, and PLDO1-6) use write-masked
+enable registers (RK806_POWER_EN0..5), where bits [7:4] are
+self-clearing write-enable mask bits that always read back as zero and
+bits [3:0] hold the enable state. Because RK806_POWER_EN0..5 are marked
+volatile in the RK806 regmap and RK806_REGULATOR() sets both
+enable_mask and enable_val to BIT(ctrl_bit) | BIT(4 + ctrl_bit),
+regulator_is_enabled_regmap() compares (val & enable_mask) against
+enable_val and unconditionally returns 0.
 
-The message uses a part of the address of the instruction as a pointer.
-Print only the target and take it from branch_target(), which is right
-for a jump back too. The messages above already show the address and the
-instruction.
+While rk806_ops_dcdc already uses rk8xx_is_enabled_wmsk_regmap(), both
+rk806_ops_nldo and rk806_ops_pldo were wired to
+regulator_is_enabled_regmap(). As a result, all RK806 NLDO and PLDO
+regulators always report disabled, which also causes the regulator core
+to skip voltage ramp settling delays in _regulator_do_set_voltage(),
+bypass unused-regulator cleanup in regulator_late_cleanup(), and return
+0 from regulator_is_enabled().
 
-Fixes: e0c2ef43210b ("powerpc/modules: Use PPC_LI macros instead of opencoding")
+Switch rk806_ops_nldo and rk806_ops_pldo to
+rk8xx_is_enabled_wmsk_regmap() to match rk806_ops_dcdc.
+
+Fixes: f991a220a447 ("regulator: rk808: add rk806 support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
 ---
- arch/powerpc/kernel/module_32.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Testing (Cool Pi CM5 GenBook RK3588, 7.3.10-edge-reg23 carrying this
+patch and the orthogonal suspend_*_state sysfs fix, 2 boots:
+initial boot + warm reboot, sampled past 30s regulator_late_cleanup):
+- Static / compile:
+  * make ARCH=arm64 W=1 drivers/regulator/rk808-regulator.o: 0 warnings.
+  * scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks.
+- RED (unpatched 7.3.10-edge, stock DTB):
+  * All 10/10 RK806 DCDCs (dcdc-reg1..10) report state=enabled.
+  * All 11/11 RK806 LDOs (nldo-reg1..5, pldo-reg1..6) erroneously
+    report state=disabled despite regulator-always-on and active users.
+- GREEN (patched 7.3.10-edge-reg23, Boot 1 + Warm Reboot 2):
+  * All 11/11 RK806 LDOs (nldo-reg1..5: vdd_0v75_s3, vdd_ddr_pll_s0,
+    avdd_0v75_s0, vdd_0v85_s0, vdd_0v75_s0; pldo-reg1..6: avcc_1v8_s0,
+    vcc_1v8_s0, avdd_1v2_s0, vcc_3v3_s0, vccio_sd_s0, pldo6_s3) flip
+    disabled -> enabled on both boots; all 10/10 DCDCs remain enabled.
+  * Zero unexpected regulator_late_cleanup() disables (all 11 RK806
+    LDOs declare regulator-always-on in rk3588-coolpi-cm5.dtsi).
+  * Full subsystem non-regression sweep across both boots (Wi-Fi,
+    Bluetooth, NVMe, eMMC, eDP/backlight PWM, Panthor GPU/panvk,
+    ES8316 audio, i2c-hid touchpad, cw2015 battery, dc-charger, lid
+    GPIO, USB hubs): 0 regressions, 0 failed units, 0 Oops/BUG/SError.
 
-diff --git a/arch/powerpc/kernel/module_32.c b/arch/powerpc/kernel/module_32.c
-index 61152deff..58bb13e4c 100644
---- a/arch/powerpc/kernel/module_32.c
-+++ b/arch/powerpc/kernel/module_32.c
-@@ -266,9 +266,8 @@ int apply_relocate_add(Elf32_Shdr *sechdrs,
- 
- 			pr_debug("Location after: %08X.\n",
- 			       *(uint32_t *)location);
--			pr_debug("ie. jump to %08X+%08X = %08X\n",
--				 *(uint32_t *)PPC_LI((uint32_t)location), (uint32_t)location,
--				 (*(uint32_t *)PPC_LI((uint32_t)location)) + (uint32_t)location);
-+			pr_debug("ie. jump to %08lX\n",
-+				 branch_target(location));
- 			break;
- 
- 		case R_PPC_REL32:
+Tool-assisted development disclosure (per
+Documentation/process/generated-content.rst):
+- Root-cause audit, patch authoring, static/compile validation, and
+  live RK3588 hardware-in-the-loop verification: Antigravity CLI
+  (Gemini Neon).
+- Independent adversarial bit-mask, code, and raw HIL log audit:
+  Antigravity CLI (Gemini Carbon, High).
+---
+ drivers/regulator/rk808-regulator.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
--- 
-2.54.0 (Apple Git-157)
+diff --git a/drivers/regulator/rk808-regulator.c b/drivers/regulator/rk808-regulator.c
+index 3e51a758c..f4a7b0415 100644
+--- a/drivers/regulator/rk808-regulator.c
++++ b/drivers/regulator/rk808-regulator.c
+@@ -975,7 +975,7 @@ static const struct regulator_ops rk806_ops_nldo = {
+ 
+ 	.enable			= regulator_enable_regmap,
+ 	.disable		= regulator_disable_regmap,
+-	.is_enabled		= regulator_is_enabled_regmap,
++	.is_enabled		= rk8xx_is_enabled_wmsk_regmap,
+ 
+ 	.set_ramp_delay		= regulator_set_ramp_delay_regmap,
+ 
+@@ -994,7 +994,7 @@ static const struct regulator_ops rk806_ops_pldo = {
+ 
+ 	.enable			= regulator_enable_regmap,
+ 	.disable		= regulator_disable_regmap,
+-	.is_enabled		= regulator_is_enabled_regmap,
++	.is_enabled		= rk8xx_is_enabled_wmsk_regmap,
+ 
+ 	.set_ramp_delay		= regulator_set_ramp_delay_regmap,
+ 
+
+---
+base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
+change-id: 20261225-b4-rk806-ldo-is-enabled-e4c0ca0c55df
+
+Best regards,
+--  
+Ruiqi Liu <Pnut@vip.qq.com>
+
 
