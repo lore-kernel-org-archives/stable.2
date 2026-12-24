@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798135873;
-	b=0+4+DyhTt0wqvYu5z23Zx1glel55lnLyx/ULfg0XNklPIAu3TzW6FUXpsErPxbADWt2J
-	 e+CkEQYUTmnLXBSenLijaOePbFhOn2Iw78KSfBOk+eGUX32GAdSZdIAin+G9oZ22CO+Mg
-	 mfVRWiyIU2mtKAA7DbIRVHYnQTarE8XFwua+55JBPjgN1EzurTP0tJxTp7vgvrLFD/AN+
-	 yuUWCNcpWHC0V6kTKj9lbxRe+91Lrupyear6ZEu+S3xRqSVtGX/Xx3cYL5eYrNp3sYD6O
-	 O9ChVheN0WunrvZMOXiVGRAlV+J7XSIRd/3cRYr8Y3fp9cOJ71guOXLqpMpJJt5j9xg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798135873;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=e59a9hQKdEfV8+sn+PQPxfzkfNVYc65ZAsiWHRmuMgk=;
-	b=JoJ4LUqHza0pbOU2jNJzcnqZjHnL64nPsCknS51eUx2hljK2+YfSa7KboBE5XVY91ZBb
-	 /wjppJoBnXzhZcDzHM2TSC8jaPbJ31Yxch7xsLRanLmQMaqdmboZoWqXRGc9PeA+efngR
-	 zmAsj1OH67soKRrBtLBYLrYBRWom046m689kxvcSElizuVSbA9i9PyOoiIV6hM9fRni8m
-	 UUMoh8k0xOAPB4gdm0OZdXe30qPd/ge3lpAtaVE8o4SUgHRp5WKSZGlNfYXQ9NqcXpB/c
-	 r+ztvj+4I8HCWdny55iMHJZt+E1oo/TOWneDednkxx00WKSPPjgH543YkW85pgx0O7g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iL7nv848;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798136234;
+	b=JpJnNFDn4NgnR42dibZqSp+oNipOF+Zaa/w477/jeS72fjUCZn5vneICuOnqOGTbSAt+
+	 PWeJhTIu9fsD34YvkTN133bAZLZkEL5Fbg4fsRRgsk7LfJAwVZQYG4poImBoTqFOXehGd
+	 JyDT8a5JfpD8atIevukBwEsRPJxn/qX6nPJhjY8q9pt6D/Kqt70EK0syL0EbFIQK6cKBP
+	 8ce7bARps8Hrjv6d8RZ599aahozu225PLm3GtzlZ9CdnREGcMyRS8izzDrpUpROBJmjDw
+	 G/TAlfzJxIvTIpLicjJd+mseuzfBANjwR7NaAe+slnWOmvRpbvFk57NqIdltL3yq7rQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798136234;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=RdsLPNWdTK1z28iwgoNFg/ee2dnXj2afnlfFDffk/MM=;
+	b=sgNGJgcu4hJmsiK8eWxdmvb2pu/vQDI42DG5rilvjn/wVHxpxZaHxn7xnphg2Uh8kJmZ
+	 UAli3rsIUyiD62zjGv2/wytr9rRP4qP+dRpPe/LGlKZnB81hNQ7pfYNg5eD5xUzu1aXPD
+	 JZIElclWxt+fMxzItTgNsXD4DSJcB0CFxIXJeUrtFvKzh9r3eMkEiuh6nWYEJWwyr0gcF
+	 BCoqd/YOQ6qeoTOfY34yGHNhtzERFbMRSWPwBOajRuIuFCydZ+Bhb937Pb+R/3Q8sFqAH
+	 gfI8E/oogSFZ/cNmHQIPrpdNYzWlTfX/NliOvl9FM+PPs0vd4b5V5b0S7e5KueYvyMA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aVEr2pbM;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4870606A322
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 18:11:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4870606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 886CF606A31A
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 18:17:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 886CF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iL7nv848
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b92f9a2d8dso12798337b3.1
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 10:11:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798135872; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CXzN8fAyQVkEYsB7mM/mrautk8CSwxVADh9iKxB50Y6xvEqufMo0+deHIkcANtaHxn
-         zPy3MqSKdwSVZ5ODF38uJ9mYWykqJ6EXTuQvEn8JirIEpiadD+PgqdyCPFGom6EFbHrA
-         NqhupUA++UtB2ekX5l1tJuRUiPJ1X5abKr1AkkfSiflSlNn+pb/KIfJLx2U/uJ565uWx
-         2qq89LB9cRve76ISSOXqAPqX3t62F1NSmhAW2dAYKvh4XHvmu7qhTcQog9Zcb7GK4Rop
-         MSR9DgVpXIQvfY+unBldB8o6mVf8TyQBoS6yIBLZ38dcvVdxm47yHy9lRmw5HevkXmY7
-         sYcg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=e59a9hQKdEfV8+sn+PQPxfzkfNVYc65ZAsiWHRmuMgk=;
-        fh=HM/tHllqhJKugrE+vXTTAKt1BvLqNRyvjlrpmaottVU=;
-        b=E8R784gv98J7aX8AW5SguNDY2THlnWewk0l45T/EvvufHN9bpsWYGIPn4Ual5Wcfc+
-         CnlFmpSOuWgQ3PEAugwI4Tnb/isn42iplxuYs9lWiNTQdJw1zHCCOuGr4XbwC2hh3aGQ
-         oeEYAkKN3csQlrQK1pAyQjq2Kyc2NYt0l3MRy+qQhcHwNJoyS5UEBvSANIs+dqSdw/8x
-         4APu34Lrc6bGn2MGNDSL4F77G7YZ6PsiA6nMhi0ISLgdzqKI9lf4XsU1E9Euf+oq65Ut
-         XLUd+JwpAragSXfYfwK0FjvAUYKIOgfVxaVYQiCcp/qX0DMtXTqwHNgI+Q8qV1rzB1lp
-         E1yQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798135872; x=1798740672; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=e59a9hQKdEfV8+sn+PQPxfzkfNVYc65ZAsiWHRmuMgk=;
-        b=iL7nv848tueVXtia8tjMAJmSYGP4hgAN/HwTVUa95Q663L4Ber/ph6fecsneuxiM3Z
-         OtXWEEUOMTFcOwMkpU7sN350in98CuQQb0nv66TgKbKfTTneTPac1bCIzIc1Tz5uIOAh
-         m3Qys/vaBXBIc6UQUVbNBMStbQ0eV+FexANd2/bl6B/bjecin8nkH5gYLyPxvFtNe8bA
-         rY4gosiqxXDaUIMqu/aYu2QzEAZuVYd6mkI3lrGIP1qK3AHZqHhWmJJ7DEk6gTpr3whK
-         PQYwo2HYjL5grb/9zd71/qNRw7f9YvSl9vzGM+okuN+wOC+zhWNO9evzIFS1aTEWSohU
-         nA8Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798135872; x=1798740672;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e59a9hQKdEfV8+sn+PQPxfzkfNVYc65ZAsiWHRmuMgk=;
-        b=apspUENL/ysuGuZFrapcgnxZXc+IjEExfQuGkqRRi3lpOTjxmBJxEsnnGTEtPSlRaY
-         pw50LYVM+YXtB13x1tw6hIxk7koqe+UgBlZr5jgbGR2v5c5EFfY8Ykh8cSaTCdBWGsWu
-         HRwqAFcf5572owjGsYvVE+cK6DhWeybLeHVCQFZRUbbJ4b0remERH3rPYPno9EXdNoz8
-         HNnUC9yDX6J1LJIb7YA3HGq4iBKZwbTXjZZ0wrOmY8fKuJJSWblakkQPyXVf33k8Urkl
-         zbU8yGddKok55Lqk66iOyjxAd6Y7gDeVm3YPelhYTZmeOGbMS6hNZmwc92loMry7JOwq
-         y+5w==
-X-Forwarded-Encrypted: i=1; AL+hErHPVlRhx2QuUQEqo7yrd8h9UzAKldOYnv91re6XFH7MK5qEKQSXd4HR+0Mh3GkB9jh4wdufmzg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5pdvwjEZXTqQklPdUbpI8kwGbQjz70ZH7/6J+ol3ROl5gbCDs
-	Pj1pZzY/vleIzxtcwLJ+OjE2/iZi+IH4RgdIB9WhUQkzcmRtwurV6X8KavGeRFtUY8YBZgiuj4b
-	stjgMSg3bxiTo+wQ7eZgv3QwcvF/CTXY=
-X-Gm-Gg: AZFdTZe7Xjl8+v3tRyeKDne8K53CsrGMREN0uY+fhkkixHJ8hPidOIfmHvkdYNYK8oz
-	bXyamMKrP1A3dSqIA7zWvLoSBptmJPaxGnoY+1VgvKq1gsTQxaOo+sPEb2QimAfb07R3ZwUA6J2
-	Hz/Sy9JrHPU0E6fJqYnxq2WUxuAK6S6KkICq6DQP/KE8qaB5iO2CToAIrINXMQ2tCc5tClDCW9w
-	pvp8Pjt/dhc1g8cU+DbblUQOwaXJhG2XzqrvmTEvENNEM/her70fBRuWijI7UXFWT14CuQY7U59
-	TlUVMzhIG2m5RyKHJpvuZTGCIuOlq4lG+iV2Deq/yaQBKg29V0Fgv52GDtsJ5BFyy56tegNMHao
-	9M6/tPnsU5Q5kpCmgzbn9mB0RouMku7elPu6LpU2jnw9ZFVoR1mmn/eRl3uB17LjU0vUSVIKnjm
-	sMq796eeOq4Qi7DT0=
-X-Received: by 2002:a05:690c:3349:b0:8b9:cc9:eb1f with SMTP id
- 00721157ae682-8b911a7829dmr37110537b3.28.1798135871788; Thu, 24 Dec 2026
- 10:11:11 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aVEr2pbM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Rd
+	sLPNWdTK1z28iwgoNFg/ee2dnXj2afnlfFDffk/MM=; b=aVEr2pbMViz/F9DoAr
+	CLwYLi/YL9Yh2jcEQp2kZPWg4fY5+3vtn4ekNyKhq9FpVdVYpPDLrRzD3zR9hniG
+	tHpsh+0rqCQ7os0pvZtNhbwWAYEAMGmAeNSJKbvMMbOdgMoaibqFniLSntxF7gBD
+	LA0/NR8B5TZba5wcYEqHzf3o8=
+Received: from user-ThinkStation-P920.. (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wBXRjiMYS1rj6xMRQ--.59617S2;
+	Fri, 25 Dec 2026 02:16:45 +0800 (CST)
+From: Forest Huang <foresthhys@163.com>
+To: Jaegeuk Kim <jaegeuk@kernel.org>,
+	Chao Yu <chao@kernel.org>
+Cc: linux-f2fs-devel@lists.sourceforge.net,
+	stable@vger.kernel.org
+Subject: [PATCH] f2fs: validate parent link count before removing directories
+Date: Fri, 25 Dec 2026 02:16:43 +0800
+Message-ID: <20261224181644.3216820-1-foresthhys@163.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,68 +60,108 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223190050.2063989-2-bestswngs@gmail.com> <20261224053439.95347-1-mjambigi@linux.ibm.com>
-In-Reply-To: <20261224053439.95347-1-mjambigi@linux.ibm.com>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Thu, 24 Dec 2026 10:10:35 -0800
-X-Gm-Features: Aa3M54p22imoVNrOfbQUwTkMzv2Zev3m3ym1PmusVRAE_-onK00YXBYJ2lbnR9w
-Message-ID: <CANgPUi3y2Y2wGyhdNnYu0rSTF7z1KL6t3T-jvLmgeVBotgV0YQ@mail.gmail.com>
-Subject: Re: [PATCH net v2] net/smc: reject CDC messages after connection teardown
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>
-Cc: "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>, 
-	Sidraya Jayagond <sidraya@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>, 
-	Wen Gu <guwen@linux.alibaba.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, linux-rdma@vger.kernel.org, 
-	linux-s390@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wBXRjiMYS1rj6xMRQ--.59617S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGFW3Ww4kCw1DGw1rJryfXrb_yoWrJr1fpa
+	yYk34UKr4UtrWfXws2vF4kAFyY9a4kWay5GF95Cw18Aw10gr1qqF1xKF1aqF47Krs5Ja4j
+	qF42vay8uayUXaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07bnsjbUUUUU=
+X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC0A2hqGstYY2jWgAA3H
 
-On Wed, Dec 23, 2026 at 9:34=E2=80=AFPM Mahanta Jambigi <mjambigi@linux.ibm=
-.com> wrote:
->
-> On Wed, Dec 23, 2026 at 11:00:51 -0800, Weiming Shi wrote:
-> > diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-> > index 32d6d03df321..499a2473b79b 100644
-> > --- a/net/smc/smc_cdc.c
-> > +++ b/net/smc/smc_cdc.c
-> > @@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, =
-struct smc_cdc_msg *cdc)
-> >       sock_hold(&smc->sk);
-> >       bh_lock_sock(&smc->sk);
-> > -     smc_cdc_msg_recv_action(smc, cdc);
-> > +     if (!smc->conn.freed)
-> > +             smc_cdc_msg_recv_action(smc, cdc);
-> >       bh_unlock_sock(&smc->sk);
-> >       sock_put(&smc->sk); /* no free sk in softirq-context */
-> >  }
->
-> This closes the reported rmb_desc UAF, but the failover_validation path
-> still bypasses the new guard. smc_cdc_rx_handler() calls
-> smc_cdc_msg_validate() directly for those messages, and that function can
-> queue abort_work without checking conn->freed.
->
-> In the close path, smc_conn_free() holds lock_sock() and calls
-> cancel_work_sync(&conn->abort_work). If smc_cdc_msg_validate() queues the
-> work before the cancel, the work can be cancelled without running, leakin=
-g
-> the sock_hold() taken in smc_cdc_msg_validate(). If it is already running=
-,
-> smc_conn_abort_work() blocks on lock_sock() and cancel_work_sync() waits
-> for it, which deadlocks.
->
-> Can you cover this path too, or clarify that it is out of scope?
+Directory link counts include the parent and the '.' entry.  A live
+directory must therefore have an i_nlink greater than two before
+removing a child directory, overwriting an existing directory, or moving
+one out.  __do_unlink() currently validates the child inode but not its
+parent, while rename and cross rename update parent link counts without
+checking that a decrement is valid.
 
-It's out of scope here, since checking conn->freed there still wouldn't
-avoid the abort_work deadlock. I'll clarify the scope in v3.
+If a corrupted or otherwise inconsistent inode arrives with i_nlink
+equal to two, two such operations can reduce a connected parent from
+two links to zero.  The inode can then be treated as unlinked and
+deleted during eviction, including the root inode.  A further decrement
+can underflow the unsigned link count.
 
->
-> > Reported-by: Xiang Mei <xmei5@asu.edu>
->
-> Please add a Closes: or Link: tag with the report URL here.
+Reject these operations when a directory parent cannot sustain the
+decrement, and mark the filesystem as needing fsck.  Check before
+changing directory entries or link counts so that the operation leaves
+the on-disk namespace untouched.  A valid parent directory has at least
+three links before losing a child directory, so this does not affect
+valid filesystems.
 
-Sorry, there is no public URL.
+Fixes: 6b4ea0160ae2 ("f2fs: add core directory operations")
+Fixes: 57397d86c62d ("f2fs: add inode operations for special inodes")
+Fixes: 32f9bc25cbda ("f2fs: support ->rename2()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Forest Huang <foresthhys@163.com>
+---
 
-Thanks,
-Weiming Shi
+Environment:
+- Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24.
+- Kernel: Linux 7.4.0-rc7, x86-64, KASAN-enabled VM build.
+- Compiler: GCC 14.2.0, Ubuntu LLD 19.1.1.
+
+Testing and validation:
+- git apply --check: PASS.
+- checkpatch --strict: 0 errors, 0 warnings, 0 checks.
+- Incremental kernel build: PASS.
+- Unmodified kernel: With the persisted parent link count set to 2,
+  removing children drove a live connected directory to i_nlink 0 and
+  triggered drop_nlink() WARNING.
+- Patched kernel: rmdir returned EUCLEAN and F2FS reported the invalid
+  parent i_nlink before decrementing it.
+- Patched kernel: both same-parent directory replacement and cross-parent
+  directory rename returned EUCLEAN without changing the namespace.
+
+Reproducer and logs:
+https://gist.github.com/ForestHYS/7e7297fe5eb0fd485512a85348420bcb
+
+The patch was prepared with assistance from AI.
+
+ fs/f2fs/namei.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/fs/f2fs/namei.c b/fs/f2fs/namei.c
+index ce5d536d892b..2668589d59c6 100644
+--- a/fs/f2fs/namei.c
++++ b/fs/f2fs/namei.c
+@@ -593,6 +593,12 @@
+ 	if (!de)
+ 		return IS_ERR(dentry_block) ? PTR_ERR(dentry_block) : 0;
+ 
++	if (S_ISDIR(inode->i_mode) && unlikely(dir->i_nlink <= 2)) {
++		f2fs_warn(sbi, "%s: directory inode (ino=%llx) has invalid parent i_nlink",
++			  __func__, dir->i_ino);
++		goto corrupted;
++	}
++
+ 	if (unlikely(inode->i_nlink == 0)) {
+ 		f2fs_warn(sbi, "%s: inode (ino=%llx) has zero i_nlink",
+ 			  __func__, inode->i_ino);
+@@ -1050,6 +1056,13 @@
+ 		}
+ 	}
+ 
++	if (old_is_dir && (old_dir != new_dir || new_inode) &&
++	    unlikely(old_dir->i_nlink <= 2)) {
++		err = -EFSCORRUPTED;
++		set_sbi_flag(sbi, SBI_NEED_FSCK);
++		goto out_dir;
++	}
++
+ 	if (new_inode) {
+ 		if (IS_DEVICE_ALIASING(new_inode)) {
+ 			err = -EPERM;
+@@ -1258,6 +1271,12 @@
+ 				old_dir_entry != new_dir_entry) {
+ 		old_nlink = old_dir_entry ? -1 : 1;
+ 		new_nlink = -old_nlink;
++		if ((old_nlink < 0 && unlikely(old_dir->i_nlink <= 2)) ||
++		    (new_nlink < 0 && unlikely(new_dir->i_nlink <= 2))) {
++			err = -EFSCORRUPTED;
++			set_sbi_flag(sbi, SBI_NEED_FSCK);
++			goto out_new_dir;
++		}
+ 		err = -EMLINK;
+ 		if ((old_nlink > 0 && old_dir->i_nlink >= F2FS_LINK_MAX) ||
+ 			(new_nlink > 0 && new_dir->i_nlink >= F2FS_LINK_MAX))
+
