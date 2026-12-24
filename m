@@ -1,113 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798112928;
-	b=q2CK+MDpX+i4qu7ywkPpJA7nH9vgzsmiKTLbmCrqd5igtQ8zjZVYv4wnS+BBogPyBHRr
-	 ItsQbfvYujHon/dA3PKDJ+bnT3RMxlir3PkcCmvW38G7A6kzgZOa8pDeh1ltekb04fJ04
-	 qr2eumW+6weNBO4pyh25/hLVoqbdfC1Sz+IQs1ZbNIET/vBdGZuKYMUNL06MU55boBsbX
-	 dj42tW4UaIm2Z9Zcb5/rAzJFkpNTcM7venh5h+OPZeYdVjxeIV7Yj2M+SrAT4cZhrlxcw
-	 coLrukShFDquDtPK7s5wOKDfLCpR8ji+ldCmPdy9WrvW8G2eJSXb6oChNajl29SAAiA==
+	t=1798113350;
+	b=PcartejRUzhyJtV2xPyFCdIrV46BSdDfERN02RvtRtTPCeuIPqgEE84OyKxvaCjSa8/U
+	 ZehuVKe3BWiU2dcmuYIAmCGcdNohczwcR4rSl06VhB3GxE1JQq9Jn4m/mF5HisnFpJaLc
+	 txD8UD0A6N9+SoHnqpjKWGH5B4L+Nn2tC20o21ZivhNklBk/AMNqGbbw/kRNunQbAo5NY
+	 2tHv9ScmmceZWdHwBHGuuhQuDeLEPD5r1ZTwVjSICF3viKdF5W2BYAVBA3lIrTHVlgED/
+	 QeyxyjwZ7IdM3gtm7OKj0Y9VqNuIxx9yN6djXIAYjzYdZszDq2GifHExy5I5nhgmI+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798112928;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=yNQ5k7Lo30MwkSwQyBzcU8mW0pHsnfJOU/RU7YgkDD8=;
-	b=rYKwTr0GajmfTe0JRyQVRBwggbuEgmXR+vJ2+/dxsHl8MEpOHfn89VtiE90mkFs5b6jM
-	 fZi1yfCik1P4TFwsEA6Hcs2or6R0Ied8F4vD18z7oCcY+FmFI6wjc/qHWAswkXsurrLIx
-	 WAAJealeoPmnsq7U05vZiBLRXn/4JzTRTImd2gUDLnTNIINJ+J06XPtKtwZb6YP+V8rlk
-	 aSh0g0jZUms4owWtwSceBNraXP2BKUOyLkxDHKxRPIbovpz4sAxrVXdP5Q10TN9oWnO3e
-	 YZjq6O8d7TGIeq1xFdgDSWoZEIPh4waL6rOGxsqV83YR4p6eZOzJuuMeJMTTsjK1Y9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798113350;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ViS0K4jkNhYCeZXZdFMbN1oLdmjTnnhzUtNCSbAD3P4=;
+	b=2z3+95uyjONqj74i/jf2GszDvyeBtZrFvdLAaESwU1ATyk0pru/KT7/d6vJiTIL/eKA0
+	 cuj66oCG8g7QeLblBMLuDibaT3JvhxHXe1CC3orDTKcvDqr9dzjLk3j2JtJWLYQdbfm82
+	 ZQWqAZiD/wBW65pZQY1x389iGpZRpMvxwGOdTmHtEjaCvtzOcc5gUqjVbJRE3dd2XELzZ
+	 z9vyUDuK9IhLpFuREwPnTW1pg/hS1zW3xNwY6DYr2FqskV6Qt0Al5hddc6d5zDqDUyXA1
+	 PlzI4i24Z6HUi9UfhqrAtTIb2WlyxuzLSV3MnzXOPQxugHVx0XgE+07yAwcBMGgC8kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=juTLNxDk;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W7e+G3J9;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRH2XzFI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C7A8606A333
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 11:48:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C7A8606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA0BE606A31A;
+	Thu, 24 Dec 2026 11:55:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=juTLNxDk;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W7e+G3J9
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO93fqL2756193
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 11:48:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	yNQ5k7Lo30MwkSwQyBzcU8mW0pHsnfJOU/RU7YgkDD8=; b=juTLNxDk7BoD6L0j
-	180dumI+ae297X8nvjZydtwFEHklcIVMepkjnSmHowQdxyWC8Fh9YSDnwCoVkrnl
-	sUIWDwEARXzFPtqss1K0gGVd7lnFLWV5cuWO3iYIiPR5QS9PfdF/YvwxHyuhOTym
-	4eE/aMqMpDsLY5iRsOp6X8BcW3H1OrxQ4LVxvnEkN2RGRT8lMo3voVjJX4NwJghL
-	3fm26LlXh6otIAhRIQ1gO22Urirl+7qBPaPhBn0rnEufIW6l0pFLnX+RkQ/wArW8
-	lyU8eAtn70v4C/PJEwCqsO1VYLbJq8uTVmzJitP1vg7+eVPOzMvxt0dGnuo9xg52
-	c5IlDA==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrnw72be3-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 11:48:46 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38aa7b42477so4579845eec.1
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 03:48:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798112926; x=1798717726; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yNQ5k7Lo30MwkSwQyBzcU8mW0pHsnfJOU/RU7YgkDD8=;
-        b=W7e+G3J9E7Pr6S8zu89PKLhE7O3Nbhsc/XkFrtr4yhH8zW4Vzl1CuizqPP+nqFJ2E0
-         C0LP1ZypKMjVh+qBSJJODTK8wmtGyuFvpUti0hbfD8LCpa0mpJDhXdgGPTPHf8MgUXCQ
-         kFLFTfS9GLflwVoFUhvlLN1fAwxaBN5JTDUKXFGf6SnGpKWmtZv5AR62D02Zd7iW5yZk
-         mRuA32rb+YWU8hjtkr4ZuZzrGMdD79ecFceghQ5tGuWi96CqfIZNFqPOchJf2Xr2oiLt
-         pYBNFCkJ4ZOOHZfQESqcfeJeFQx+3HIen28R9+A755T8SJDtLUpKoWL508Jl8SvRizFw
-         P0yg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798112926; x=1798717726;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yNQ5k7Lo30MwkSwQyBzcU8mW0pHsnfJOU/RU7YgkDD8=;
-        b=FGbzpPyf4lK5A5v8luGpN9wGtACzjUejOGkDdx/rnLCK74A7TQOJvpsGjXVwFPy1Jn
-         fFSlP9cantNRLdt3CXXcdv47zDRrGCniKF4Kmod/p0WWqoigwCui8JKY+9/gCD4WKIYu
-         3dCZkG/2NQXUgbh1KJnyIzEVc9guCiBf/s52ovu06iGHxJriT9/M2ZVpzMTad+t6nlPa
-         IqlkhS1Tl869iyVyPrAS7WOcfpOZHda3VMFK0vrcdFtQi2BQO012OOYZDsZQs+JWhT0O
-         9vN6VIh6Y1SrHnkDN8CAO0nGBFl98W/0SgzUmy+17qxkwnB7tW8KKxEsxlvlqvVpB07C
-         DJCw==
-X-Forwarded-Encrypted: i=1; AL+hErFoW2Gl6SqXHmo9eHOvnEFRZRjtNXW9aMaO3MBG+3e4DfRgTMkcjFu7nF4o50mYZT7yQmYfvTo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEtjR7IERbX8JbN875IVRCj8Ma2FAmlD9upvDoE5lLkHGRNMRVM
-	reTFrUvEMbrXnn0DYFUXNCGoYCaUET3BCNYjKoadb3Dzg0bENCiXZr9GrSFzVjpD0XSgzsfhz61
-	17faGCcfbFcaYPE1RFwmBsUupTlbniWBwqXLel3fuA9RAx7/cd3uMU4QyjJk=
-X-Gm-Gg: AZFdTZfdCByyqZSNwXcePScnnXyMwHws2KJMQdcQl8stAOU9FRTFGhQydHs9gU5bYLg
-	3Nduzpjdobo7RFod8MDeA+CIjDucXIISpkPESltNJgJwuTDbDTiaYk559J3KlrwtNTRGKB2b9vv
-	LSd8T/MhQ60ft1dGvnCWkF1cTVEdNDTVoZjLFxg4r4xDeFZyxGe4K0iwmuiy5hSiUPmQfvGh4dl
-	FB9Hg0AMep7aVne8uwzWfP1EW49LiUrHNL2RIX7bUxZGJTqKP7pW8Bn7vIFY+8kBbSO2cNMqhPt
-	lFwyGdLUHbcBrO5VzHFLisd4wvG07QR7LSzUSotngsP7Wn4HmxiwSzqkzmbmXLXKjUQ18bRCuFU
-	ABKTbTdeWEUrxX+7Lp6MQ7GgAwlM0/gEU/DDDq0J54QF7kANovZB8ZBSMfiDhWOgXJjwnuYDjL5
-	L8qAywZKAzaAzF3Wn3IJY=
-X-Received: by 2002:a05:7300:434b:b0:38a:d694:e9b1 with SMTP id 5a478bee46e88-38b27905224mr11311640eec.18.1798112925906;
-        Thu, 24 Dec 2026 03:48:45 -0800 (PST)
-X-Received: by 2002:a05:7300:434b:b0:38a:d694:e9b1 with SMTP id 5a478bee46e88-38b27905224mr11311616eec.18.1798112925422;
-        Thu, 24 Dec 2026 03:48:45 -0800 (PST)
-Received: from hu-vgarodia-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm6405806eec.12.2026.12.24.03.48.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 03:48:45 -0800 (PST)
-From: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
-Date: Thu, 24 Dec 2026 17:17:39 +0530
-Subject: [PATCH v9 2/4] iommu: Use resource_size_t for reserved region
- length
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRH2XzFI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 575D61F000D9;
+	Thu, 24 Dec 2026 11:55:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798113349;
+	bh=ViS0K4jkNhYCeZXZdFMbN1oLdmjTnnhzUtNCSbAD3P4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gRH2XzFIB0IlKXn/erMNOonn4USqYUmnLIuXb5fyTmaWGdd8qw3fJB8noPs873KeT
+	 S35LuI6zkmea3jTxcNvaiRuPQQgC8y+jXz9vFhbtsh7Nm/pywp70mbsm7qVGQjmVJ5
+	 gVT9UtoVn8VIwcZgg2MP7bT12aL9V0gNMLNwhG23zgupj9sUAWngil2pJcbggu+J5f
+	 vjjQwPIwfGdphc3k9KfVDMHf4rrNAOmalEyFd+DnTRB0ozIXhA6GTOJ9KvKHY80eVG
+	 DoA6zSAruxuZtUik9JUw/I9uYYKo7A8ef33IDBt8Px1ZGHrxZVsqExxn2k3BYojuyM
+	 sEQlyTLvaboBQ==
+Subject: Re: [PATCH net v3 1/4] vxlan: fix multicast join rollback and
+ group-used checks
+From: netdev-bot+sashiko@kernel.org
+To: luowentao077@gmail.com
+Cc: netdev@vger.kernel.org, jbenc@redhat.com, fmancera@suse.de,
+ guwen@linux.alibaba.com, dust.li@linux.alibaba.com, hangbin.liu@linux.dev,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, kuniyu@google.com,
+ idosch@nvidia.com, razor@blackwall.org, roopa@nvidia.com, aroulin@nvidia.com,
+ petrm@nvidia.com, antonio@openvpn.net, ecree.xilinx@gmail.com,
+ stable@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 24 Dec 2026 11:55:47 +0000
+Message-ID: <179811334788.179043.2588362689499549910@kernel.org>
+In-Reply-To: <b4ed5625-4af6-429b-93bd-c8e81348b156@gmail.com>
+References: <b4ed5625-4af6-429b-93bd-c8e81348b156@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -117,239 +67,130 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-add_iommu_ranges-v9-2-9bf2b7ef71c7@oss.qualcomm.com>
-References: <20261224-add_iommu_ranges-v9-0-9bf2b7ef71c7@oss.qualcomm.com>
-In-Reply-To: <20261224-add_iommu_ranges-v9-0-9bf2b7ef71c7@oss.qualcomm.com>
-To: "Joerg Roedel (AMD)" <joro@8bytes.org>,
-        Vasant Hegde <vasant.hegde@amd.com>,
-        Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-        David Woodhouse <dwmw2@infradead.org>,
-        Lu Baolu <baolu.lu@linux.intel.com>,
-        Jean-Philippe Brucker <jpb@kernel.org>, Rob Herring <robh@kernel.org>,
-        Saravana Kannan <saravanak@kernel.org>,
-        Tomasz Nowicki <tomasz.nowicki@caviumnetworks.com>,
-        Eric Auger <eric.auger@redhat.com>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Joerg Roedel <jroedel@suse.de>,
-        Srinath Mannam <srinath.mannam@broadcom.com>,
-        Oza Pawandeep <quic_poza@quicinc.com>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Bjorn Helgaas <bhelgaas@google.com>,
-        Alex Williamson <alex@shazbot.org>,
-        Marek Szyprowski <m.szyprowski@samsung.com>,
-        Simon Song <xinmengs@nvidia.com>, Danilo Krummrich <dakr@kernel.org>
-Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
-        virtualization@lists.linux.dev, devicetree@vger.kernel.org,
-        kvm@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-media@vger.kernel.org,
-        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org,
-        Krzysztof Kozlowski <krzk@kernel.org>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798112895; l=7421;
- i=vikash.garodia@oss.qualcomm.com; s=20241104; h=from:subject:message-id;
- bh=Etx/tU+Qfrd/oRuTTvGdclBbAwDIFBpNXd2VhJch4LY=;
- b=BRBbQq4dvP4ITYLR4uttV8VoU/WmlIyxzzILRF8uIVSrJDRdVhU0GYZpfv5Wvz+O4wKyq3v3n
- GReELNaWZb/Bqc4jSb3Trh3ft+RuOpRr4BorB/HhcxizGkCTb1siVvs
-X-Developer-Key: i=vikash.garodia@oss.qualcomm.com; a=ed25519;
- pk=LY9Eqp4KiHWxzGNKGHbwRFEJOfRCSzG/rxQNmvZvaKE=
-X-Proofpoint-GUID: uptkqnqT-mqfsweEZxHq143xy7UF7yh2
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA0NiBTYWx0ZWRfX+aLMMFd7ZwJk
- +wF5vrhoYmVukk+hNbbaWC536WUTkGqcNVf52ZwgM1jc7Xzfi22tIgg+Dvibs5P4reVQW2oQcsh
- lKvN3F+ydyDbZbPSZbxzEdqZQ0ybK9KylzXKVT9xmq9x2PBNEhZrWIVOSWcXQJqsp9JB4MNnlOf
- HYHQwkQ4CDXgIB63oWPl+7FtZY94+GTY9oLyawfRvmq0/BCEzy2XMpwnT9U2nb7Y/EqBS+QFPhS
- CoSmZKEFO1W1BMnutfbDjnc9Lz9QSKnrYw8lbrARRSRKG8RFpT70e5I6A/krHBJdIFfIocp8p7n
- t+qvKs5+Ssue7goIjf67IYLrg0LKAtTBoQQMvblacFHodusY1QgmrA2elc546ssSvSuKxjlzg6A
- V61/jMMyjeEhEDkq5kcVUD8i9CmD4p4BmCNBgslvNBe8R7NgV85uiHKWGCo55hUulaJb2au7tDO
- LDr0idUTcwuZqVBUmHA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA0NiBTYWx0ZWRfXzHGGUG67RyZe
- BoqeTrT/jgHEYVehMiqHiAF0Eu6Beva5XX8lRG/uwvi9cdpl5whC+4NExYvPrTjkkVmANCi2cxe
- 91Vf9h2z/TtXVDk0TRJmMcFWY9vx084=
-X-Proofpoint-ORIG-GUID: uptkqnqT-mqfsweEZxHq143xy7UF7yh2
-X-Authority-Analysis: v=2.4 cv=dNQzC+Zb c=1 sm=1 tr=0 ts=6b2d069f cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=OYu7oO-Aqzh5uGTkRJkA:9 a=QEXdDO2ut3YA:10
- a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 clxscore=1015 impostorscore=0 adultscore=0
- malwarescore=0 phishscore=0 lowpriorityscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240046
 
-On 32-bit systems with LPAE, physical addresses are 64-bit. A reserved
-region can be larger than 4GiB, but its length is stored as size_t,
-which is only 32-bit there. The length gets truncated.
-Use resource_size_t for the length so it matches the width of
-phys_addr_t and holds the full size of the region.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Fixes: 2b20cbba3390 ("iommu: iommu_alloc_resv_region")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/d223ee9f-b262-408a-a201-8b16d310bbe0@oss.qualcomm.com
-Cc: stable@vger.kernel.org
-Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
-Co-developed-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Signed-off-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
----
- drivers/iommu/amd/iommu.c       | 2 +-
- drivers/iommu/intel/iommu.c     | 2 +-
- drivers/iommu/iommu.c           | 2 +-
- drivers/iommu/of_iommu.c        | 4 ++--
- drivers/iommu/virtio-iommu.c    | 2 +-
- drivers/of/address.c            | 2 +-
- drivers/vfio/vfio_iommu_type1.c | 2 +-
- include/linux/iommu.h           | 4 ++--
- include/linux/of_address.h      | 2 +-
- 9 files changed, 11 insertions(+), 11 deletions(-)
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
-index 82217d28f12b5632e82f8e3ad904b15f0fcaf92a..3c49f5020e76ac410fffbe398070c85c7334a24b 100644
---- a/drivers/iommu/amd/iommu.c
-+++ b/drivers/iommu/amd/iommu.c
-@@ -3202,7 +3202,7 @@ static void amd_iommu_get_resv_regions(struct device *dev,
- 
- 	list_for_each_entry(entry, &pci_seg->unity_map, list) {
- 		int type, prot = 0;
--		size_t length;
-+		resource_size_t length;
- 
- 		if (devid < entry->devid_start || devid > entry->devid_end)
- 			continue;
-diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-index e4bfa1a4ad363b786855137ba86f08c6846948c8..ad52260361c5cbad6ee9f48238cff383b8dd310e 100644
---- a/drivers/iommu/intel/iommu.c
-+++ b/drivers/iommu/intel/iommu.c
-@@ -3565,7 +3565,7 @@ static void intel_iommu_get_resv_regions(struct device *device,
- 			struct device *type_dev = device;
- 			struct iommu_resv_region *resv;
- 			enum iommu_resv_type type;
--			size_t length;
-+			resource_size_t length;
- 
- 			if (i_dev != device &&
- 			    !is_downstream_to_pci_bridge(device, i_dev)) {
-diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-index ad84d450eb926ba41e23ecd95d28c887cd535cf1..51c346b7c71728e85473da11b776b2e02dec234f 100644
---- a/drivers/iommu/iommu.c
-+++ b/drivers/iommu/iommu.c
-@@ -3087,7 +3087,7 @@ void iommu_put_resv_regions(struct device *dev, struct list_head *list)
- EXPORT_SYMBOL(iommu_put_resv_regions);
- 
- struct iommu_resv_region *iommu_alloc_resv_region(phys_addr_t start,
--						  size_t length, int prot,
-+						  resource_size_t length, int prot,
- 						  enum iommu_resv_type type,
- 						  gfp_t gfp)
- {
-diff --git a/drivers/iommu/of_iommu.c b/drivers/iommu/of_iommu.c
-index a18bb60f6f3dfdba853b6e16dd2a8616f6a731c7..5c266511db78910d6fd221af5437cecff4931c22 100644
---- a/drivers/iommu/of_iommu.c
-+++ b/drivers/iommu/of_iommu.c
-@@ -170,7 +170,7 @@ int of_iommu_configure(struct device *dev, struct device_node *master_np,
- static enum iommu_resv_type __maybe_unused
- iommu_resv_region_get_type(struct device *dev,
- 			   struct resource *phys,
--			   phys_addr_t start, size_t length)
-+			   phys_addr_t start, resource_size_t length)
- {
- 	phys_addr_t end = start + length - 1;
- 
-@@ -246,7 +246,7 @@ void of_iommu_get_resv_regions(struct device *dev, struct list_head *list)
- 				struct iommu_resv_region *region;
- 				enum iommu_resv_type type;
- 				phys_addr_t iova;
--				size_t length;
-+				resource_size_t length;
- 
- 				if (of_dma_is_coherent(dev->of_node))
- 					prot |= IOMMU_CACHE;
-diff --git a/drivers/iommu/virtio-iommu.c b/drivers/iommu/virtio-iommu.c
-index ec30e02048a58215881457944d7b17dbe2caae3f..3956f2cd15e863a45634756a32f66d3a84cd6884 100644
---- a/drivers/iommu/virtio-iommu.c
-+++ b/drivers/iommu/virtio-iommu.c
-@@ -483,7 +483,7 @@ static int viommu_add_resv_mem(struct viommu_endpoint *vdev,
- 			       struct virtio_iommu_probe_resv_mem *mem,
- 			       size_t len)
- {
--	size_t size;
-+	resource_size_t size;
- 	u64 start64, end64;
- 	phys_addr_t start, end;
- 	struct iommu_resv_region *region = NULL, *next;
-diff --git a/drivers/of/address.c b/drivers/of/address.c
-index f6aceaea4a48609b69bc9c4e1f7d49440aacd71b..1716c784d2b5a5e641e5f78b80670800c92c2a03 100644
---- a/drivers/of/address.c
-+++ b/drivers/of/address.c
-@@ -655,7 +655,7 @@ EXPORT_SYMBOL(of_translate_dma_address);
-  * Returns a pointer to the cell immediately following the translated DMA region.
-  */
- const __be32 *of_translate_dma_region(struct device_node *dev, const __be32 *prop,
--				      phys_addr_t *start, size_t *length)
-+				      phys_addr_t *start, resource_size_t *length)
- {
- 	struct device_node *parent __free(device_node) = __of_get_dma_parent(dev);
- 	u64 address, size;
-diff --git a/drivers/vfio/vfio_iommu_type1.c b/drivers/vfio/vfio_iommu_type1.c
-index 7723682c9b8995feedd88c6d31ecf349286cf355..26dd8226edc3d107ef6c6f943471163c1b3ba78f 100644
---- a/drivers/vfio/vfio_iommu_type1.c
-+++ b/drivers/vfio/vfio_iommu_type1.c
-@@ -164,7 +164,7 @@ vfio_iommu_find_iommu_group(struct vfio_iommu *iommu,
-  */
- 
- static struct vfio_dma *vfio_find_dma(struct vfio_iommu *iommu,
--				      dma_addr_t start, size_t size)
-+				      dma_addr_t start, resource_size_t size)
- {
- 	struct rb_node *node = iommu->dma_list.rb_node;
- 
-diff --git a/include/linux/iommu.h b/include/linux/iommu.h
-index ef5043752a3651419679316c5a20cdf049efeaba..1d8f9381a358ec2309503bfe2866f08a1f236b2b 100644
---- a/include/linux/iommu.h
-+++ b/include/linux/iommu.h
-@@ -306,7 +306,7 @@ enum iommu_resv_type {
- struct iommu_resv_region {
- 	struct list_head	list;
- 	phys_addr_t		start;
--	size_t			length;
-+	resource_size_t		length;
- 	int			prot;
- 	enum iommu_resv_type	type;
- 	void (*free)(struct device *dev, struct iommu_resv_region *region);
-@@ -968,7 +968,7 @@ extern void iommu_set_default_passthrough(bool cmd_line);
- extern void iommu_set_default_translated(bool cmd_line);
- extern bool iommu_default_passthrough(void);
- extern struct iommu_resv_region *
--iommu_alloc_resv_region(phys_addr_t start, size_t length, int prot,
-+iommu_alloc_resv_region(phys_addr_t start, resource_size_t length, int prot,
- 			enum iommu_resv_type type, gfp_t gfp);
- extern int iommu_get_group_resv_regions(struct iommu_group *group,
- 					struct list_head *head);
-diff --git a/include/linux/of_address.h b/include/linux/of_address.h
-index 0cff9036539168b0cf2826ee34417738a4836ace..ae6d96c8c110adad966f2c1bad2cbefaf55e5c57 100644
---- a/include/linux/of_address.h
-+++ b/include/linux/of_address.h
-@@ -56,7 +56,7 @@ static inline int of_range_count(const struct of_range_parser *parser)
- extern u64 of_translate_dma_address(struct device_node *dev,
- 				    const __be32 *in_addr);
- extern const __be32 *of_translate_dma_region(struct device_node *dev, const __be32 *addr,
--					     phys_addr_t *start, size_t *length);
-+					     phys_addr_t *start, resource_size_t *length);
- 
- #ifdef CONFIG_OF_ADDRESS
- extern u64 of_translate_address(struct device_node *np, const __be32 *addr);
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] vxlan_multicast_join() in drivers/net/vxlan/vxlan_multicast.c
+  now leaves the default group whenever vxlan_multicast_join_vnigrp()…
+
+--
+
+vxlan: fix multicast join rollback and group-used checks
+
+This patch fixes four bugs in the per-VNI multicast join and rollback
+handling in vxlan_multicast.c. The rollback in
+vxlan_multicast_join_vnigrp() is now guarded by vgood and
+vxlan_group_used(), and vxlan_group_used() now uses the family of the
+group being checked. vxlan_multicast_join() also leaves cfg->remote_ip
+when vxlan_multicast_join_vnigrp() fails and no other device is using it.
+
+> diff --git a/drivers/net/vxlan/vxlan_multicast.c b/drivers/net/vxlan/vxlan_multicast.c
+> index a5ef6f66f00d4..fc43f14afd97b 100644
+> --- a/drivers/net/vxlan/vxlan_multicast.c
+> +++ b/drivers/net/vxlan/vxlan_multicast.c
+
+[ ... ]
+
+> @@ -263,10 +270,15 @@ int vxlan_multicast_join(struct vxlan_dev *vxlan)
+>  			return ret;
+>  	}
+>  
+> -	if (cfg->flags & VXLAN_F_VNIFILTER)
+> -		return vxlan_multicast_join_vnigrp(vxlan, cfg);
+> +	if (cfg->flags & VXLAN_F_VNIFILTER) {
+> +		ret = vxlan_multicast_join_vnigrp(vxlan, cfg);
+> +		if (ret && vxlan_addr_multicast(&cfg->remote_ip) &&
+> +		    !vxlan_group_used(vn, vxlan, 0, NULL, 0))
+> +			vxlan_igmp_leave(vxlan, &cfg->remote_ip,
+> +					 cfg->remote_ifindex);
+> +	}
+
+[Severity: Medium]
+This new leave runs for both callers of vxlan_multicast_join(), so it
+also runs from vxlan_changelink(). In that path, can it leave a running
+device with no membership for its default group?
+
+In vxlan_changelink(), new_cfg has already been applied and the device
+is still up when the join runs:
+
+drivers/net/vxlan/vxlan_core.c:vxlan_changelink() {
+    ...
+	vxlan_config_apply(dev, new_cfg, lowerdev, vxlan->net, true,
+			   lowerdev_changed);
+
+	if (change_igmp &&
+	    (vxlan_addr_multicast(&new_cfg->remote_ip) ||
+	     (new_cfg->flags & VXLAN_F_VNIFILTER))) {
+		int join_err = vxlan_multicast_join(vxlan);
+
+		if (join_err)
+			err = join_err;
+	}
+
+	return err;
+}
+
+Suppose the default group joins and a later per-VNI join fails. That
+can happen with -ENOBUFS once the socket reaches
+net.ipv4.igmp_max_memberships, or with -ENODEV. The new branch then
+leaves the default group, and changelink returns the error. The device
+stays up with cfg->remote_ip still set to that group, so BUM traffic
+for the default group would stop arriving.
+
+Retrying the same changelink wouldn't rejoin either. change_igmp only
+depends on a change to remote_ip or remote_ifindex:
+
+	change_igmp = vxlan->dev->flags & IFF_UP &&
+		      (rem_ip_changed ||
+		       cfg->remote_ifindex != conf.remote_ifindex);
+
+As far as I can tell, only bouncing the device or changing the group
+again brings the membership back.
+
+Before this patch, the membership stayed with a running device whose
+cfg still pointed at the group. It was released later by
+vxlan_stop()->vxlan_multicast_leave() or by the next changelink's
+vxlan_multicast_leave(). Both treat -EADDRNOTAVAIL as success.
+
+Given that, is this part of the commit message accurate?
+
+    On a shared socket (or in vxlan_changelink()), the socket remains open
+    and the membership leaks.
+
+The only path that leaks seems to be the vxlan_open() failure path on a
+shared socket. There, vxlan_sock_release() runs and no running device
+tracks the group any more:
+
+drivers/net/vxlan/vxlan_core.c:vxlan_open() {
+    ...
+	ret = vxlan_multicast_join(vxlan);
+	if (ret) {
+		vxlan_sock_release(vxlan);
+		return ret;
+	}
+    ...
+}
+
+Should the default-group leave be limited to the vxlan_open() failure
+path? Otherwise, the changelink failure handling and the commit message
+need to agree. The message also doesn't say that a failed changelink now
+drops the default group membership.
+
+>  
+> -	return 0;
+> +	return ret;
+>  }
+>  
+>  int vxlan_multicast_leave(struct vxlan_dev *vxlan)
 
 -- 
-2.34.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/7818c9ae-07d8-4156-b2d1-98e220c3b11c%40gmail.com
