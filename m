@@ -1,74 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.45.249
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798079075;
-	b=YO0i+4brbqQvSLDzso4pmcha6hTs+hBrJrjCZLcOx4ksLfmhNZIiNGmIJIwC9ip9SEX0
-	 lu1P0Ruu6ITJwGh/CnLjtKmIA0Ku3JQsykQw69zc+qCMEtg/bzQ2dnSdy/jIsHdxU0WOZ
-	 fU9/61TfO3QMYt2yWsNr4izHo4AYIZfi75pETqcLyhFIALLGUpkQODoZyIr+8SaLkrBqn
-	 YhyPVq7cxIfBT7QE4jIqX9kGtA9nn7HY09nyNltT96WI10LGCuTHzyAgTWkCz5BTy1C6r
-	 ErEGG4mH4nFTRqgYsQLLJaJwTpIm7jLTdQRw1rQlRKhpRxE00wI2Kp/uCIuVhdk0SFw==
+	t=1798079091;
+	b=BnYYbVwPeyWvTdFSDwGD8PwtOZ7v8bu9ykIFnc/AXZqiR5OkzVn7Z+/3lsIDmUn3pkpJ
+	 oxfDCUgXm266f3wq60IHRACGenOO8xNvYe8tcjm6Fds/o2w8GkyZdjxzL5R77O8/UbHSq
+	 LctSuLmyaxEDf7ciPkmc+jCfFTC3UmKQF3a+Y0qjO0cBr0/ZFooxHcrr1PStfl+pu4yCh
+	 9fP4bdfSJA0v6BKwH5zZY2ma+KLMyyPSk8KRpl0yA/n0/AEnsSMw/M3VgCxRwZ5xphc2p
+	 ROvf2ktCTR2wrqyl8PNVoKSiOpIFGrArdDuzkB22yXYI+7O6gASs9pZeyCm9szqAhrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798079075;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=pw6VqVdvKgmQdUa1DVZOJxYYcaQ9OSQfbdSY5gX73KU=;
-	b=5e9az8X8oSMCLM2mfcgU5BdJrgyq6QtfKdfG1JhkyxU4eE2O/iLaxCz8M1nM6ZUzk2yX
-	 uCNsUln0dOqZNKsMDmmZj4WtiwkAmZVzk9qypRkf6VwIhv5KDBzP0/y3JJQy+EpWJk/ql
-	 OghpmsXHRC2CEB/AVCNzQzyo2UrYDh82yz+6LY+KayDsOG/qoQ5ZuSfIhV0KPZFAZj0be
-	 r9AieL4zMT0tQoqZVD2Fwq7xga6Dw0fQWxkbjHmju9FxBO96RnjH+hYbqbs8qiDqxi90W
-	 pFaV7xNAgYi0GxnpeWx07gTroxRJFu0MA6al1K9dGvUuZF7H8JPOeRe183RN/VaYL1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798079091;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=lKWgDBjpziD8XKoE6fkouHVwBpqmR6PrOo23ipQhnlo=;
+	b=PjcGF9kespUJulDzk63t/zPqnY2smgEmcZ1gBUC1EPVfjitxXwlfFYa5GaXH2yR7VI4/
+	 0oos/mBnNu8Pt4kiBKRJv9UvqfeTOL1l08p3Y8xUVeaLUdRV+w8xNNr4pE34US8t6ua6Z
+	 E8KZOwHCPHdj891yowDFLKRXIZBzdRJCkyZwPDUgQcUNkVjlltYxBA1R+o9qAafoOJWPf
+	 q2tkMcH4pU5ViSitkPwq1xX2fNblXMWg544stVL667zJdeM2sI+hqbhHHlvJJoZjVQo7R
+	 plPskGlNpexxY99/Y2Xbt21YliHwykQ5sXJiEHFc2dheSUn8qQu66ELnVCD6FhDcwTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hitachi.com;
-	spf=pass smtp.mailfrom=hitachi.com;
-	dkim=pass header.d=hitachi.com header.i=@hitachi.com header.a=rsa-sha256 header.s=hitachi-com-20240118 header.b=G1PL6oS5;
-	arc=none smtp.remote-ip=139.138.45.249
-Received: from esa.hc514-86.ap.iphmx.com (esa.hc514-86.ap.iphmx.com [139.138.45.249])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dzrVbtT0;
+	arc=none smtp.remote-ip=95.215.58.35
+Received: from out-35.mta1.migadu.com (out-35.mta1.migadu.com [95.215.58.35])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36D57606A31A;
-	Thu, 24 Dec 2026 02:24:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36D57606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hitachi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hitachi.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B6D606A31A
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 02:24:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14B6D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=hitachi.com header.i=@hitachi.com header.a=rsa-sha256 header.s=hitachi-com-20240118 header.b=G1PL6oS5
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=hitachi.com; i=@hitachi.com; q=dns/txt;
-  s=hitachi-com-20240118; t=1798079074;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=ddfTCSQRyeDMv/iM/uL4i2ilKQoISZYGMS2hcJSA4AE=;
-  b=G1PL6oS5gEHbsiGOh7H7OZdHFgAFt5JhNyQgCW8l1cFiE8mcHQ6/Y/In
-   YojeW550HcKryia9sRLFLF+jsS7VZjFN7Wf7L88x/Re91wvX5ha+OFua/
-   rE9FXEWBw0LHJzGYdeh2Y4EcfdEvZt5KKptnlKBpk5FvrTpvnH8BEdAIC
-   g=;
-X-CSE-ConnectionGUID: hUTz/ImEQLiMChB80is4Ew==
-X-CSE-MsgGUID: 3QkcNCV1QEuUQdrC+C1yow==
-X-IronPort-AV: E=Sophos;i="6.29,123,1794873600"; 
-   d="scan'208";a="558768445"
-Received: from unknown (HELO mlsv6.hitachi.co.jp) ([20.18.96.97])
-  by ob1.hc514-86.ap.iphmx.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 24 Dec 2026 02:24:26 +0000
-Received: from mfgw10.hitachi.co.jp (unknown [10.178.97.247])
-	by mlsv6.hitachi.co.jp (Postfix) with ESMTP id B9735404F29;
-	Thu, 24 Dec 2026 11:24:23 +0900 (JST)
-Received: from bandara-OptiPlex-5070.yrl.intra.hitachi.co.jp
- ([133.144.234.40])
-	by mfgw10.hitachi.co.jp with ESMTP
-	id gYVDx43rWQV4BgYVDxtlQx; Thu, 24 Dec 2026 11:24:23 +0900
-From: Takuo Koguchi <takuo.koguchi.sw@hitachi.com>
-To: stable@vger.kernel.org
-Cc: Frederic Weisbecker <frederic@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Boqun Feng <boqun.feng@gmail.com>,
-	rcu@vger.kernel.org,
-	cip-dev@lists.cip-project.org
-Subject: [PATCH 6.1.y] rcu: Fix racy re-initialization of irq_work causing hangs
-Date: Thu, 24 Dec 2026 11:24:16 +0900
-Message-Id: <20261224022416.30554-1-takuo.koguchi.sw@hitachi.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dzrVbtT0
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=b6A/TzAZI8BVDqEpyKLNabiJlXitq+bquuQbYON7nzw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798079089; v=1; x=1798683889;
+ b=dzrVbtT0VUZDw1KsaBJI/ksZzHHMJ7wZ3DxW8AENaT6pJWUQQt1E9vl7M5bABGY8rltOcobj
+ dTzybve5ZCvSSO0hv9Oz2CcorGHnGewWvoiZainkfWQVZbxQ3dn936QUGhNCihJtkoXr95aJucS
+ QsrczA17/J+L+OiK9VpaWFaQ=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2643d1eaa22118bf;
+	Thu, 24 Dec 2026 02:24:49 +0000
+X-Mizu-Trace-ID: 2643d1eaa22118bf
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Wed, 23 Dec 2026 21:24:39 -0500
+Subject: [PATCH bpf v3] bpf: Charge map allocations made in ->map_alloc()
+ to the creator
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,152 +60,140 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261223-fix-bpf-map-alloc-memcg-v3-1-1c5c20c1e9cc@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAGeCLGsC/4XNPQ7CMAwF4Ksgzxg1bkRaJu6BGNLEbSP1TwlER
+ VXvTpSpC2J8tt/nDQJ7xwFupw08RxfcPKVQnk9gej11jM6mDFTQVRAJbN2KzdLiqBfUwzAbHHk
+ 0HVZsjJBCKVVaSO3FczrN8gNSAZ5p2Lvwmv0nf4sir/7CUaBAQ8muVV1btvfBTe/1YjlmM9LRo
+ d8OJadQTaWslpUs5dHZ9/0LG+U/PwsBAAA=
+To: Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>
+Cc: bpf@vger.kernel.org, stable@vger.kernel.org, 
+ Qiliang Yuan <qiliang.yuan@linux.dev>, Roman Gushchin <roman@kernel.org>
+X-Mailer: b4 0.13.0
 
-From: Frederic Weisbecker <frederic@kernel.org>
+Since BPF maps are reparented on memcg offlining, bpf_map_kmalloc_node(),
+bpf_map_alloc_percpu() and the other map allocation helpers switch to
+the memcg saved in map->objcg, and use the root memcg when it is NULL.
+map_create() saves map->objcg only after ->map_alloc() has returned.
 
-[ Upstream commit 61399e0c5410567ef60cb1cda34cca42903842e3 ]
+Everything ->map_alloc() allocates through these helpers is therefore
+charged to the root memcg instead of the creator's memcg. That includes
+the per-CPU values of preallocated per-CPU arrays and hash maps, which
+make up most of such a map. A cgroup can create per-CPU maps many times
+larger than its memory.max, and memory.stat shows no percpu usage for
+them. This was found while trying to hit the ENOMEM path of per-CPU
+array creation with a memcg limit.
 
-RCU re-initializes the deferred QS irq work everytime before attempting
-to queue it. However there are situations where the irq work is
-attempted to be queued even though it is already queued. In that case
-re-initializing messes-up with the irq work queue that is about to be
-handled.
+Charge the current task while map->objcg has not been saved yet, as
+before the reparenting. To tell that case apart from a map created
+while BPF accounting was off, save the objcg whenever memcg is enabled
+and test memcg_bpf_enabled() in bpf_map_get_memcg() instead. Save it
+before bpf_map_alloc_id() publishes the map, so that a lookup by ID
+cannot charge the looking-up task.
 
-The chances for that to happen are higher when the architecture doesn't
-support self-IPIs and irq work are then all lazy, such as with the
-following sequence:
+A saved map->objcg is never NULL, as tasks in the root memcg get the root
+objcg since commit d5aa8c1d136e ("mm: memcontrol: return root object
+cgroup for root memory cgroup") in v7.1. Older kernels lack that commit
+and need a different backport.
 
-1) rcu_read_unlock() is called when IRQs are disabled and there is a
-   grace period involving blocked tasks on the node. The irq work
-   is then initialized and queued.
+Holding a map with 1M entries of 8-byte values from a fresh cgroup on
+a 32-CPU VM, the cgroup's memory.current reads:
 
-2) The related tasks are unblocked and the CPU quiescent state
-   is reported. rdp->defer_qs_iw_pending is reset to DEFER_QS_IDLE,
-   allowing the irq work to be requeued in the future (note the previous
-   one hasn't fired yet).
+  map type          before (MB)  after (MB)   change
+  PERCPU_ARRAY              8.5       280.9   +3202%
+  PERCPU_HASH              48.5       321.5    +563%
+  LRU_PERCPU_HASH          80.8       353.3    +337%
 
-3) A new grace period starts and the node has blocked tasks.
-
-4) rcu_read_unlock() is called when IRQs are disabled again. The irq work
-   is re-initialized (but it's queued! and its node is cleared) and
-   requeued. Which means it's requeued to itself.
-
-5) The irq work finally fires with the tick. But since it was requeued
-   to itself, it loops and hangs.
-
-Fix this with initializing the irq work only once before the CPU boots.
-
-Fixes: b41642c87716 ("rcu: Fix rcu_read_unlock() deadloop due to IRQ work")
-Reported-by: kernel test robot <oliver.sang@intel.com>
-Closes: https://lore.kernel.org/oe-lkp/202508071303.c1134cce-lkp@intel.com
-Signed-off-by: Frederic Weisbecker <frederic@kernel.org>
-Reviewed-by: Joel Fernandes <joelagnelf@nvidia.com>
-Signed-off-by: Neeraj Upadhyay (AMD) <neeraj.upadhyay@kernel.org>
-[ Takuo Koguchi: backported to 6.1.y; 6.1.y names the field defer_qs_pending
-  and has rcu_spawn_one_boost_kthread() in rcutree_prepare_cpu() ]
-Signed-off-by: Takuo Koguchi <takuo.koguchi.sw@hitachi.com>
+Fixes: 4201d9ab3e42 ("bpf: reparent bpf maps on memcg offlining")
+Cc: stable@vger.kernel.org # 7.1+
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+Reviewed-by: Roman Gushchin <roman@kernel.org>
 ---
-This is a backport of an upstream fix that is in 6.12.y (b672daa89d1a8,
-v6.12.43) but not in 6.1.y (checked up to v6.1.196).
+V2 -> V3:
+- Move the dependency on d5aa8c1d136e into the commit message and add
+  Cc: stable for v7.1+ (Roman Gushchin)
+- Add Reviewed-by from Roman Gushchin
 
-6.1.191 got 6b552ffd21f9b ("rcu: Fix rcu_read_unlock() deadloop due to
-IRQ work", upstream b41642c87716) without the follow-up fix 61399e0c5410,
-which has "Fixes: b41642c87716". Since then, 6.1.y can hang on a CPU
-that has no irq_work self-IPI, exactly as the upstream changelog says.
+V1 -> V2:
+- Save the memcg before bpf_map_alloc_id() publishes the map (Sashiko
+  review)
 
-b41642c87716 is the fix for CVE-2025-39744, so anyone taking 6.1.191+
-for that CVE also gets this hang on such CPUs; other stable branches
-(6.6, 6.12) took both commits together.
+v2: https://lore.kernel.org/r/20261222-fix-bpf-map-alloc-memcg-v2-1-07b87da48434@linux.dev
+v1: https://lore.kernel.org/r/20261221-fix-bpf-map-alloc-memcg-v1-1-c21419799ded@linux.dev
+---
+ kernel/bpf/syscall.c | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-What we saw: an AM437x board (single Cortex-A9; ARM multi-platform SMP
-kernel that runs as UP via SMP_ON_UP, so arch_irq_work_has_interrupt()
-is false), 6.1.193 with PREEMPT_RT and RCU_BOOST. Every boot stopped
-12-35 s after start, without any oops, stall warning or console output
-(also with ignore_loglevel and rcu_cpu_stall_timeout=10); SysRq gave no
-output. 6.1.189 boots fine. 6.1.193 on a dual-core Cortex-A15 board
-(own config, has the self-IPI) does not hang.
-
-Testing (6.1.193-rt base):
-- reverting 6b552ffd21f9b (and its follow-up d36d8a7cf0e1d) -> boots fine
-- reverting only d36d8a7cf0e1d -> still hangs (2/2)
-- 6.1.193 + this backport -> no hang in 2 RAM boots, 2 flash boots,
-  20 reboots plus an 8 h soak, and 15 power cycles.
-We tested PREEMPT_RT only; we did not test a non-RT PREEMPT_RCU kernel.
-
-The change is the same 9 lines as upstream and the 6.12.y backport. It
-did not apply as is: 6.1.y names the field defer_qs_pending (from
-stable d36d8a7cf0e1d), and the context in rcutree_prepare_cpu() differs
-(rcu_spawn_one_boost_kthread()).
-Applies cleanly to v6.1.196. Built for ARM (ARCH_MULTI_V7, SMP,
-SMP_ON_UP, PREEMPT_RT, RCU_BOOST) with no new warnings.
-
-cip-dev: linux-6.1.y-cip and -cip-rt are affected the same way (seen on
-v6.1.193-cip63-rt33).
-
- kernel/rcu/tree.c        | 2 ++
- kernel/rcu/tree.h        | 1 +
- kernel/rcu/tree_plugin.h | 8 ++++++--
- 3 files changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
-index d39d7efdaf798..0c0c549ca9e2e 100644
---- a/kernel/rcu/tree.c
-+++ b/kernel/rcu/tree.c
-@@ -4205,6 +4205,8 @@ int rcutree_prepare_cpu(unsigned int cpu)
- 	rdp->rcu_iw_gp_seq = rdp->gp_seq - 1;
- 	trace_rcu_grace_period(rcu_state.name, rdp->gp_seq, TPS("cpuonl"));
- 	raw_spin_unlock_irqrestore_rcu_node(rnp, flags);
-+
-+	rcu_preempt_deferred_qs_init(rdp);
- 	rcu_spawn_one_boost_kthread(rnp);
- 	rcu_spawn_cpu_nocb_kthread(cpu);
- 	WRITE_ONCE(rcu_state.n_online_cpus, rcu_state.n_online_cpus + 1);
-diff --git a/kernel/rcu/tree.h b/kernel/rcu/tree.h
-index e5f74554e3e60..b690620d1d2ec 100644
---- a/kernel/rcu/tree.h
-+++ b/kernel/rcu/tree.h
-@@ -442,6 +442,7 @@ static int rcu_print_task_exp_stall(struct rcu_node *rnp);
- static void rcu_preempt_check_blocked_tasks(struct rcu_node *rnp);
- static void rcu_flavor_sched_clock_irq(int user);
- static void dump_blkd_tasks(struct rcu_node *rnp, int ncheck);
-+static void rcu_preempt_deferred_qs_init(struct rcu_data *rdp);
- static void rcu_initiate_boost(struct rcu_node *rnp, unsigned long flags);
- static void rcu_preempt_boost_start_gp(struct rcu_node *rnp);
- static bool rcu_is_callbacks_kthread(struct rcu_data *rdp);
-diff --git a/kernel/rcu/tree_plugin.h b/kernel/rcu/tree_plugin.h
-index 9958f73d7ee10..c68e5ee1600e4 100644
---- a/kernel/rcu/tree_plugin.h
-+++ b/kernel/rcu/tree_plugin.h
-@@ -690,8 +690,6 @@ static void rcu_read_unlock_special(struct task_struct *t)
- 			    cpu_online(rdp->cpu)) {
- 				// Get scheduler to re-evaluate and call hooks.
- 				// If !IRQ_WORK, FQS scan will eventually IPI.
--				rdp->defer_qs_iw =
--					IRQ_WORK_INIT_HARD(rcu_preempt_deferred_qs_handler);
- 				rdp->defer_qs_pending = DEFER_QS_PENDING;
- 				irq_work_queue_on(&rdp->defer_qs_iw, rdp->cpu);
- 			}
-@@ -831,6 +829,10 @@ dump_blkd_tasks(struct rcu_node *rnp, int ncheck)
- 	}
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index 91d078bb13d2d..5841b86fdb6fd 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -485,12 +485,7 @@ void bpf_map_free_id(struct bpf_map *map)
+ #ifdef CONFIG_MEMCG
+ static void bpf_map_save_memcg(struct bpf_map *map)
+ {
+-	/* Currently if a map is created by a process belonging to the root
+-	 * memory cgroup, get_obj_cgroup_from_current() will return NULL.
+-	 * So we have to check map->objcg for being NULL each time it's
+-	 * being used.
+-	 */
+-	if (memcg_bpf_enabled())
++	if (!mem_cgroup_disabled())
+ 		map->objcg = get_obj_cgroup_from_current();
  }
  
-+static void rcu_preempt_deferred_qs_init(struct rcu_data *rdp)
-+{
-+	rdp->defer_qs_iw = IRQ_WORK_INIT_HARD(rcu_preempt_deferred_qs_handler);
-+}
- #else /* #ifdef CONFIG_PREEMPT_RCU */
+@@ -502,10 +497,17 @@ static void bpf_map_release_memcg(struct bpf_map *map)
  
- /*
-@@ -1030,6 +1032,8 @@ dump_blkd_tasks(struct rcu_node *rnp, int ncheck)
- 	WARN_ON_ONCE(!list_empty(&rnp->blkd_tasks));
+ static struct mem_cgroup *bpf_map_get_memcg(const struct bpf_map *map)
+ {
++	if (!memcg_bpf_enabled())
++		return root_mem_cgroup;
++
+ 	if (map->objcg)
+ 		return get_mem_cgroup_from_objcg(map->objcg);
+ 
+-	return root_mem_cgroup;
++	/*
++	 * Charge what ->map_alloc() allocates to the task creating the map,
++	 * as map_create() saves the memcg only after ->map_alloc() returns.
++	 */
++	return get_mem_cgroup_from_current();
  }
  
-+static void rcu_preempt_deferred_qs_init(struct rcu_data *rdp) { }
-+
- #endif /* #else #ifdef CONFIG_PREEMPT_RCU */
+ void bpf_map_memcg_enter(const struct bpf_map *map, struct mem_cgroup **old_memcg,
+@@ -1682,11 +1684,13 @@ static int map_create(union bpf_attr *attr, bpfptr_t uattr, struct bpf_common_at
+ 	if (err)
+ 		goto free_map;
  
- /*
++	bpf_map_save_memcg(map);
+ 	err = bpf_map_alloc_id(map);
+-	if (err)
++	if (err) {
++		bpf_map_release_memcg(map);
+ 		goto free_map_sec;
++	}
+ 
+-	bpf_map_save_memcg(map);
+ 	bpf_token_put(token);
+ 
+ 	err = bpf_map_new_fd(map, f_flags);
+
+---
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+change-id: 20261221-fix-bpf-map-alloc-memcg-8ecc1417773d
+
+Best regards,
 -- 
-2.34.1
+Qiliang Yuan <qiliang.yuan@linux.dev>
 
