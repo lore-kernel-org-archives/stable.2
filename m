@@ -1,93 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798096051;
-	b=ZtCYj0OXXEb/wgknob6rui4WIqnNN9FimCI5ZwwpQs6ZWlAwP6JYa6nsCfxX5j5TX7cJ
-	 3LVCRNAtWyiqO+g4LEK7dQMkFx8WiATiaAXwP655ag5QnBvPQbsQoYl7hpIcLO536fASr
-	 a9fcCceUVmdHF38ViG4Rmwpupb3V/b4D1Ge/UepIm9/7NU+B7QFywXpULtdYNXq4eMiNc
-	 jXbDISI2uaIjn0RECSqLaViMds7AoYhvrnca7AW096bNR3hnxnp/Dx1WwPefsZ6W6oC5J
-	 nZHV2I8u/IIWttOsrq+mRA5SqMBoWRTpRpEkUz7+8P6+hQm8v5QpcOowyDB4OSW7OBw==
+	t=1798096173;
+	b=bZySLGAy+Qzx1IxHmu9JfyvaK76TLvFUStbNZUqGlAyCWS5MLShzM6AnXjkgOkzPTwB+
+	 xQpzYlJ9jG1VquXx9j1yDp2aqBsqYdmG5DfZ2weabK1LdgtAnga4yfJlZjUEqvLhZDhtX
+	 tEhslSIRC5ohEqZHwI0sCVSO9W9/5PxjMN1z+PkH7sJKz9FbR3wBFUuF3hlUnfHZU3zH4
+	 n+WQySC3H/rxSKQRjyRsuQcY3dtNVwrUei9qdbTw4aCSuFdCdPurrZuTkpd+o028juyKk
+	 PYMnEcQZozxnUEos9/ANdRSmmYIyMPpvrqJILsSbLO/55zAuXtxiF2hM0SjKhjdqCJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798096051;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=/SubA6Jn1bYKPs4vahtEZaIbKwpnBK+ng45K/qfTbzk=;
-	b=g9Uw95MSUQgo67h6S0S4h9mdS+2CWD6OTA+2F/9X0gZKeD1K8aBRn+9ZZs3xI+leZ3R9
-	 vitEm19oCAKyh7FyDJ0++WWKKhzhHKrwmBD4GMis0Q/s+L0ccZk8eqraxn2sBiMb2erfK
-	 wL2PQjDLf8diZp1Dur1QBVuBjC/uOv1qgh1fPdgi+O/YR+iicRf37Zt7ZgzesWtBQ5tD3
-	 U6kZd0B5tf4nKDuXJrexvNRKg4bVX++YsWFkXiNwopYVkYEcr6gj9EK/6b1aRqcA1mjNg
-	 pvqRF4hCLDGOd/0KAHk4drgoy5UO82KGihoagTW3EtdNYWYzOJnPUFPr9Tq+zdKmtmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798096173;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=f+BI6rn2lgy9BFlzr3SxYlhbC0RE/aqBZM/PlDbrGBo=;
+	b=AbjMDrNmb3RE0GcX/j2fcZzCy918a2V5PF7Dz8s0HFgi50tl/DUNCI50OrepgmLip/Td
+	 VSD2ANOEMg5H2GR2F8IrnkIl/wpKV5IvOPEOizx1xHEHKctwHSYCKVeKf9ZKqwCcYdT0H
+	 rEF6Yg6Uf7wA9zaEWFs4c4J3BLZq5TJe3WEGkx7g2iVrOmpBilTHRdab9StnDeIBx5zum
+	 jjX2laU53scHcP7Sn2yQwkFkTsE3jyzeeoPRZc2KLu1CXOUMKlwudgi3pqZlNK48ohMHj
+	 PzB0Hxbxvu8yQuVqv6O8OP1ddJ5zQhKjyZ7fhz5npNxFFjcBVwPoU5VgZT8s7v6VwEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=d8yKrbBx;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EstvEqKs;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31040606A31A;
-	Thu, 24 Dec 2026 07:07:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31040606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7401606A31F
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 07:09:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7401606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=d8yKrbBx
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5UKWb1461818;
-	Thu, 24 Dec 2026 07:07:24 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=/SubA6Jn1bYKPs4va
-	htEZaIbKwpnBK+ng45K/qfTbzk=; b=d8yKrbBx3K06+cuARSToYX7kFZinzX+JL
-	/h1n2Do+Li5NznWjZneOKPeNFiV3y5NtBlfGN6U64819/S92aNl9RKWj3KdmN7v6
-	dHnhR83Bzxla11IUX1953XOIWhWkxP69fE21vroXg16avRMxE16W9pfU7WFwFXJq
-	GqSCB0TrNfGiqSyitce2Kqgb+z3ivWVmkbRsVNKg/PDiR2SI7BQPjzma0o4lMWb6
-	UIheXNqrPDnzG7bsPJAEGBhhTTNs//TuVgK/B1stUvD8VydkFqIxiTys9e39wYNa
-	mWStZqrETT9PSES2WaDEQXdr4KtZM+Y85AqO4XrvEBhInp9qGM6Kw==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmkn2bm-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 24 Dec 2026 07:07:23 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5YNmE298733;
-	Thu, 24 Dec 2026 07:07:23 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp5rh76yq-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 24 Dec 2026 07:07:23 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BO77LPb32965136
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 24 Dec 2026 07:07:22 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7ED6D58068;
-	Thu, 24 Dec 2026 07:07:21 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3C32C5805C;
-	Thu, 24 Dec 2026 07:07:15 +0000 (GMT)
-Received: from mahanta-jambigi.ibm.com (unknown [9.43.108.104])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 24 Dec 2026 07:07:14 +0000 (GMT)
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-To: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
-        kuba@kernel.org, pabeni@redhat.com, alibuda@linux.alibaba.com,
-        dust.li@linux.alibaba.com, sidraya@linux.ibm.com
-Cc: hidayath@linux.ibm.com, pasic@linux.ibm.com, horms@kernel.org,
-        tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
-        netdev@vger.kernel.org, linux-s390@vger.kernel.org,
-        linux-rdma@vger.kernel.org, mjambigi@linux.ibm.com,
-        stable@vger.kernel.org
-Subject: [PATCH net 4/4] net/smc: bound the link failover cursor advance
-Date: Thu, 24 Dec 2026 12:36:27 +0530
-Message-ID: <20261224070622.31858-10-mjambigi@linux.ibm.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261224070622.31858-6-mjambigi@linux.ibm.com>
-References: <20261224070622.31858-6-mjambigi@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EstvEqKs
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8b271e573adso1231178b3a.2
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 23:09:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798096172; x=1798700972; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=f+BI6rn2lgy9BFlzr3SxYlhbC0RE/aqBZM/PlDbrGBo=;
+        b=EstvEqKslf6a28lr/aPmLsCNeE5hP3ujEguxwC+Ja/upMmeXfEwwV+SrRvQ0mUVaO0
+         sDjgLDKtGjnsOwbqE0nTciV6cErEk/sMkzQmvoCYhxasUtV9x9QwL4mEs2CMx3AqimkL
+         g4jE9hN1V+HGlCPP2Gm7w1FcZQYReTpnxnU461awVOoifH7ZL+uLfo3cr9JiWmpNcFjY
+         PaZ/u+QCMjem8rfHBeUfB5iO+Q9K2tNrPGkVxcS3irs/MkSffk27q32cC9AF6dF+WEqF
+         ihGln+QMvd+yMs3h87Q8t0L6PSshZ3hsROTa4lY/7k5nGXTSLdTJNnEqD0/l+5cu8GSC
+         0nvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798096172; x=1798700972;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=f+BI6rn2lgy9BFlzr3SxYlhbC0RE/aqBZM/PlDbrGBo=;
+        b=QVR09sToRDlnOci6b563ZumOdWrKSsz1MJfRY+1ZMhFZRJe85Z0FrdQp+yJzxM5vNm
+         kAup97ww5xYQCAWdgVQlTnqK0E+thkp8Y8EI/5pcGdxy3eCXiKb/FBywYGCJWZdcJDxa
+         jxZ2FkhTMtKFWVd4eAPLRwKD6pt12/tBXrpYmVVq+fnq5hsLFvhqf1wj7ZW0Z3uT0wq4
+         car0l4YamO74SD4g/D7w3sxSbd3dHdl4oGrdSv7QXJQNyHt+l/d01+DofT6OPhJ66x0o
+         Hsz0ZrEGfdvWnU7sfUTlsThCTxmuIP1RuWXwStOa2lzKBt9lOVtjsjvVhsBiC90/H8i0
+         cLYw==
+X-Forwarded-Encrypted: i=1; AL+hErEqvXHfm/fN7A6K2+B98bqeV0N1r19zTK1vvRK4c0MNNeH8iwsc3jWE24sVtOm7egQeYdIRLcU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGo8nQEvGvOtLXdCRezv6UUHzkM5CFZrDnCkAh1RQIMK5knbkq
+	o9LCxXdtGTC2T+RfQnuUCRF7pWeX5N6RdL2X8V+lSqKR9TwLI4GVqbMy
+X-Gm-Gg: AZFdTZd2+/3T0WnHpWDZam6xXbOsgu7y169BDMzWEzbvCCJpPLV6hT1jhsyH0GVOWxi
+	QPezsILZbCLx+Kac4jB+JPa/8JxocsrFPBxtoSIshZs0FgqvGKY7v2TwNKCz2ZTxkaXME9qoooO
+	33ulVlAsJmOgLldNLLhsQ6ikPc3rZ+doiw4gh+GAJUnV/jmxcvLfTxhssE0cIPpIZfCK44SJ/PU
+	J0SyD2+JzoMAEnq7+mE5VfUwr6sZ7TmN7bg6naa1f+kYFSXDI4BAFcU7DM372J1rwX2UxMwU98o
+	Q4G/EXZXMRhYU3jvgQY/0aj1l4Vef/lqUeJY0I2KtIE8NoGxe3ShtIDas3DpqnBIfJe76+dh+2z
+	qq9josDAFkSy13zLyhyx4IO23JSiEJUnzybn9J+J/rWYA73P8MSmeNAURp6h1FHP9+AiYJAex+K
+	y4KO+cd0m03lDYC39XF9X6JTyovHB50gm6JI4pDBu90fNgIWksKrAcMfFevizSYkOiHxRVKMeEh
+	xjoBzyNQZ+Fs0fLxNRkQKsTm/crCuJecliyKsySTEMkcBgfFVSsASq4pSpzYSkDH9spgiaZK/Ks
+	6+rP6p2StOQDrLDj8V0tTdXdxQGWerhWXAmqQYxUURRRYBuu0e4PB9ZcOpByLRHkBHvjnHVN9JX
+	C3LWvvYFZU3EB4xMI+JGw6EcvKMQdAS9/5Q==
+X-Received: by 2002:a05:6a00:3d54:b0:8df:75ac:24d7 with SMTP id d2e1a72fcca58-8f274dad175mr7575511b3a.48.1798096171827;
+        Wed, 23 Dec 2026 23:09:31 -0800 (PST)
+Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246253116sm12520087b3a.25.2026.12.23.23.09.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 23:09:31 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>,
+	Christian Gromm <christian.gromm@microchip.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-kernel@vger.kernel.org,
+	Danish Khateeb <danishkhateeb03@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/3] most: cdev: fix use-after-free when closing a removed device
+Date: Thu, 24 Dec 2026 12:39:20 +0530
+Message-ID: <20261224070922.153945-2-danishkhateeb03@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261224070922.153945-1-danishkhateeb03@gmail.com>
+References: <20261224070922.153945-1-danishkhateeb03@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,204 +102,217 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: KRsYTEUxt4AT7vmv8BLAZ4W0aJiSXPsi
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyNyBTYWx0ZWRfX1Zp6mxb55ZQW
- VXVPSwzqinvXT6CA5fXcDm1rYoAOc4AliaBmxyz8cLFydYcsYKdYyN3NdRaRt7DnbxysZUwCLUL
- JqmQK+ncThkbjmrcyov3c/F5O2LQwSQ=
-X-Proofpoint-ORIG-GUID: G6e-YBENKvIRqICpaMZn30oZYO5M1MOq
-X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b2cc4ac cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=2oaR5VGgVHoiW1kxu4wA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyNyBTYWx0ZWRfX2F1ZBQLPc9kp
- Dl0gejWLVMrD1JizMIGl5l5x9aAw16JzW6bApz2pHX9YXMZqhY1uLRe4dDT67a4TnI694K5OMwu
- NePST+r4itFfr4WTvGT2f19W5UAnKgHzi3Ju+Z/c5N5h3/b7v8JNlEJ73n0t2GdVpzE189R801+
- SaSSwLi26edgq6owJoMMuODtBW0UgsS1Judett28R1ddkpedASE0uNy42HBZCZl51CoCIly1tsY
- 60nwJv8ecFkS0vKAWAaM8yVBbJPZQVD3OQj9SKWxLXqEoTlbSVSRyIqgf7EP77A8qSKGCFV643U
- uN0mF2HPScmFoMKwKv8Aa9wyDQFaNq/PhJWLE5Q+cGhONTTC867sZR9g2yqb7QerRIES5bDN5Oe
- KIMuJ74mZok9CQX4dSMvTxEvmr4hrngXf2b5HjLAIExlZUdUjFGCIZIVePNVnLQW2j1WZhg75Fo
- GwGWXQc7x/Z2H8rEDkw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 impostorscore=0 priorityscore=1501 malwarescore=0
- adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240027
 
-Link failover can rewind the send cursors while completions from the old
-link are still arriving. smc_switch_cursor() compares the peer consumer
-cursor with local_tx_ctrl_fin using smc_curs_comp(), which misorders
-them across the wrap rollover, and advances the send cursors by a
-peer-supplied distance. A forged or stale cursor can move tx_curs_sent
-and tx_curs_fin past tx_curs_prep and inflate sndbuf_space. A completion
-left over from the old link can also move a fin cursor backward and
-credit the same bytes twice.
+When a MOST interface is removed while its character device is still
+open, comp_disconnect_channel() leaves struct comp_channel around and
+comp_close() frees it on the last close. The cdev is embedded in that
+struct, and __fput() still calls cdev_put() on it after ->release() has
+returned:
 
-Use a signed wrap-safe distance, cap the catch-up by tx_curs_prep, and
-bound the credit. Compute peer_rmbe_space with the same distance, and
-serialize completion accounting with the link switch so a completion
-cannot move a fin cursor backward or past the data actually sent.
+  BUG: KASAN: slab-use-after-free in cdev_put+0x17/0x30
+  Read of size 8 at addr ffff888008b8e4d0 by task all/79
+   cdev_put+0x17/0x30
+   __fput+0x278/0x390
+   fput_close_sync+0x107/0x120
+   __do_sys_close+0x39/0x70
+  Allocated by task 78:
+   comp_probe+0x89/0x400 [most_cdev]
+   most_add_link+0xc7/0x100 [most_core]
+  Freed by task 79:
+   comp_close+0x8e/0xa0 [most_cdev]
+   __fput+0x23e/0x390
 
-Found by manual code audit and validated with cursor and RDMA arithmetic
-models; no kernel selftest exercises this path. The series builds with
-W=1. Runtime testing covered SMC-D and SMC-R network transfers, SMC-D
-loopback, and SMC-R loopback, all with zero retransmits. SMC-D DMB
-no-copy and SMC-R link failover were not exercised.
+Embed the struct device in struct comp_channel and register it together
+with the cdev using cdev_device_add(). The cdev then holds a reference
+to the device, and the channel is freed from the device's release
+function once the last user is gone. This also covers an open() that
+races with the removal, which could find the channel already freed.
 
-Fixes: c6f02ebeea3a ("net/smc: switch connections to alternate link")
+As cdev_device_add() makes the device visible to user space, call it
+last in comp_probe(), after the channel has been set up. Free the minor
+number when the cdev is removed, so that the release function only
+touches the channel itself.
+
+Fixes: 9bc79bbcd0c5 ("Staging: most: add MOST driver's aim-cdev module")
 Cc: stable@vger.kernel.org
-Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
 ---
- net/smc/smc_cdc.c  | 18 ++++++++++--
- net/smc/smc_core.c | 68 ++++++++++++++++++++++++++++------------------
- 2 files changed, 56 insertions(+), 30 deletions(-)
 
-diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-index e7c32ce..458d8bc 100644
---- a/net/smc/smc_cdc.c
-+++ b/net/smc/smc_cdc.c
-@@ -36,13 +36,24 @@ static void smc_cdc_tx_handler(struct smc_wr_tx_pend_priv *pnd_snd,
- 	sndbuf_desc = conn->sndbuf_desc;
- 	smc = container_of(conn, struct smc_sock, conn);
- 	bh_lock_sock(&smc->sk);
--	if (!wc_status && sndbuf_desc) {
-+	spin_lock_bh(&conn->send_lock);
-+	if (!wc_status && sndbuf_desc &&
-+	    smc_curs_valid_advance(sndbuf_desc->len, &conn->tx_curs_fin,
-+				   &cdcpend->cursor) &&
-+	    smc_curs_valid_advance(sndbuf_desc->len, &cdcpend->cursor,
-+				   &conn->tx_curs_sent) &&
-+	    smc_curs_valid_advance(conn->peer_rmbe_size,
-+				   &conn->local_tx_ctrl_fin,
-+				   &cdcpend->p_cursor) &&
-+	    smc_curs_valid_advance(conn->peer_rmbe_size, &cdcpend->p_cursor,
-+				   &conn->local_tx_ctrl.prod)) {
- 		diff = smc_curs_diff(sndbuf_desc->len,
- 				     &cdcpend->conn->tx_curs_fin,
- 				     &cdcpend->cursor);
- 		/* sndbuf_space is decreased in smc_sendmsg */
- 		smp_mb__before_atomic();
--		atomic_add(diff, &cdcpend->conn->sndbuf_space);
-+		smc_atomic_add_bounded(&cdcpend->conn->sndbuf_space, diff,
-+				       sndbuf_desc->len);
- 		/* guarantee 0 <= sndbuf_space <= sndbuf_desc->len */
- 		smp_mb__after_atomic();
- 		smc_curs_copy(&conn->tx_curs_fin, &cdcpend->cursor, conn);
-@@ -50,6 +61,7 @@ static void smc_cdc_tx_handler(struct smc_wr_tx_pend_priv *pnd_snd,
- 			      conn);
- 		conn->tx_cdc_seq_fin = cdcpend->ctrl_seq;
- 	}
-+	spin_unlock_bh(&conn->send_lock);
+Notes:
+    Tested in a VM with KASAN and lockdep, using a test-only module that
+    registers a fake MOST interface, since I don't have the hardware.
+    Opening the device, removing the interface and closing the device hits
+    the report above without this patch, and is clean with it.
+    
+    With the series applied, unloading most_cdev right after removing a link
+    is also clean with CONFIG_DEBUG_KOBJECT_RELEASE=y, and so are the error
+    paths in comp_probe(), which I tested by forcing failures.
+    
+    An LLM was used to help with this patch.
+
+ drivers/most/most_cdev.c | 80 +++++++++++++++++++++-------------------
+ 1 file changed, 42 insertions(+), 38 deletions(-)
+
+diff --git a/drivers/most/most_cdev.c b/drivers/most/most_cdev.c
+index 5df508d8d60a..7177eb53f60e 100644
+--- a/drivers/most/most_cdev.c
++++ b/drivers/most/most_cdev.c
+@@ -34,12 +34,12 @@ struct comp_channel {
+ 	wait_queue_head_t wq;
+ 	spinlock_t unlink;	/* synchronization lock to unlink channels */
+ 	struct cdev cdev;
+-	struct device *dev;
++	struct device class_dev;	/* parent of cdev, its release frees us */
++	struct device *dev;		/* &class_dev, NULL once disconnected */
+ 	struct mutex io_mutex;
+ 	struct most_interface *iface;
+ 	struct most_channel_config *cfg;
+ 	unsigned int channel_id;
+-	dev_t devno;
+ 	size_t mbo_offs;
+ 	DECLARE_KFIFO_PTR(fifo, typeof(struct mbo *));
+ 	int access_ref;
+@@ -94,16 +94,18 @@ static void destroy_cdev(struct comp_channel *c)
+ {
+ 	unsigned long flags;
  
- 	if (atomic_dec_and_test(&conn->cdc_pend_tx_wr)) {
- 		/* If user owns the sock_lock, mark the connection need sending.
-@@ -438,7 +450,7 @@ static void smc_cdc_msg_recv_action(struct smc_sock *smc,
- 						smc_curs_valid_advance(conn->peer_rmbe_size,
- 								       &local_fin, &prod_now);
- 					if (can_catch_up) {
--							cons_diff = smc_curs_diff(conn->peer_rmbe_size,
-+						cons_diff = smc_curs_diff(conn->peer_rmbe_size,
- 									 &prod_now,
- 									 &rx_ctrl.cons);
- 						catch_up = min(cons_diff,
-diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-index 2cf0491..f1ec228 100644
---- a/net/smc/smc_core.c
-+++ b/net/smc/smc_core.c
-@@ -1041,47 +1041,61 @@ static int smc_write_space(struct smc_connection *conn)
- 	int buffer_len = conn->peer_rmbe_size;
- 	union smc_host_cursor prod;
- 	union smc_host_cursor cons;
--	int space;
-+	s64 used;
- 
- 	smc_curs_copy(&prod, &conn->local_tx_ctrl.prod, conn);
- 	smc_curs_copy(&cons, &conn->local_rx_ctrl.cons, conn);
--	/* determine rx_buf space */
--	space = buffer_len - smc_curs_diff(buffer_len, &cons, &prod);
--	return space;
-+	/* determine rx_buf space; the signed distance handles the
-+	 * 0xffff -> 0x0000 wrap rollover
-+	 */
-+	used = smc_curs_signed_diff(buffer_len, &cons, &prod);
-+	if (used < 0)
-+		used = 0;
-+	else if (used > buffer_len)
-+		used = buffer_len;
-+	return (int)(buffer_len - used);
+-	device_destroy(&most_cdev_class, c->devno);
+-	cdev_del(&c->cdev);
++	cdev_device_del(&c->cdev, &c->class_dev);
++	ida_free(&comp.minor_id, MINOR(c->class_dev.devt));
+ 	spin_lock_irqsave(&ch_list_lock, flags);
+ 	list_del(&c->list);
+ 	spin_unlock_irqrestore(&ch_list_lock, flags);
  }
  
- static int smc_switch_cursor(struct smc_sock *smc, struct smc_cdc_tx_pend *pend,
- 			     struct smc_wr_buf *wr_buf)
+-static void destroy_channel(struct comp_channel *c)
++static void comp_channel_release(struct device *dev)
  {
- 	struct smc_connection *conn = &smc->conn;
--	union smc_host_cursor cons, fin;
-+	union smc_host_cursor cons, fin, prep, prod, sent;
-+	s64 diff;
- 	int rc = 0;
--	int diff;
+-	ida_free(&comp.minor_id, MINOR(c->devno));
++	struct comp_channel *c = container_of(dev, struct comp_channel,
++					      class_dev);
++
+ 	kfifo_free(&c->fifo);
+ 	kfree(c);
+ }
+@@ -165,13 +167,9 @@ static int comp_close(struct inode *inode, struct file *filp)
+ 	spin_lock(&c->unlink);
+ 	c->access_ref = 0;
+ 	spin_unlock(&c->unlink);
+-	if (c->dev) {
++	if (c->dev)
+ 		stop_channel(c);
+-		mutex_unlock(&c->io_mutex);
+-	} else {
+-		mutex_unlock(&c->io_mutex);
+-		destroy_channel(c);
+-	}
++	mutex_unlock(&c->io_mutex);
+ 	return 0;
+ }
  
--	smc_curs_copy(&conn->tx_curs_sent, &conn->tx_curs_fin, conn);
-+	smc_curs_copy(&sent, &conn->tx_curs_fin, conn);
- 	smc_curs_copy(&fin, &conn->local_tx_ctrl_fin, conn);
--	/* set prod cursor to old state, enforce tx_rdma_writes() */
--	smc_curs_copy(&conn->local_tx_ctrl.prod, &fin, conn);
-+	smc_curs_copy(&prod, &fin, conn);
- 	smc_curs_copy(&cons, &conn->local_rx_ctrl.cons, conn);
-+	smc_curs_copy(&prep, &conn->tx_curs_prep, conn);
- 
--	if (smc_curs_comp(conn->peer_rmbe_size, &cons, &fin) < 0) {
--		/* cons cursor advanced more than fin, and prod was set
--		 * fin above, so now prod is smaller than cons. Fix that.
--		 */
--		diff = smc_curs_diff(conn->peer_rmbe_size, &fin, &cons);
--		smc_curs_add(conn->sndbuf_desc->len,
--			     &conn->tx_curs_sent, diff);
--		smc_curs_add(conn->sndbuf_desc->len,
--			     &conn->tx_curs_fin, diff);
--
--		smp_mb__before_atomic();
--		atomic_add(diff, &conn->sndbuf_space);
--		smp_mb__after_atomic();
--
--		smc_curs_add(conn->peer_rmbe_size,
--			     &conn->local_tx_ctrl.prod, diff);
--		smc_curs_add(conn->peer_rmbe_size,
--			     &conn->local_tx_ctrl_fin, diff);
-+	/* cons comes off the wire. Catch up no further than tx_curs_prep,
-+	 * which a conforming peer has not read past and no failover
-+	 * rewinds. The signed distance handles the wrap rollover.
-+	 */
-+	diff = smc_curs_signed_diff(conn->peer_rmbe_size, &fin, &cons);
-+	if (diff > 0) {
-+		diff = min(diff,
-+			   smc_curs_signed_diff(conn->sndbuf_desc->len,
-+						&sent, &prep));
-+		if (diff > 0) {
-+			smc_curs_advance(conn->sndbuf_desc->len, &sent, (u32)diff);
-+			smc_curs_advance(conn->peer_rmbe_size, &prod, (u32)diff);
-+			smc_curs_copy(&conn->tx_curs_sent, &sent, conn);
-+			smc_curs_copy(&conn->tx_curs_fin, &sent, conn);
-+			smc_curs_copy(&conn->local_tx_ctrl.prod, &prod, conn);
-+			smc_curs_copy(&conn->local_tx_ctrl_fin, &prod, conn);
-+			smp_mb__before_atomic();
-+			smc_atomic_add_bounded(&conn->sndbuf_space, (int)diff,
-+					       conn->sndbuf_desc->len);
-+			smp_mb__after_atomic();
-+		}
-+	}
-+	if (diff <= 0) {
-+		/* set prod cursor to old state, enforce tx_rdma_writes() */
-+		smc_curs_copy(&conn->tx_curs_sent, &sent, conn);
-+		smc_curs_copy(&conn->local_tx_ctrl.prod, &prod, conn);
+@@ -317,8 +315,8 @@ static const struct file_operations channel_fops = {
+  * @iface: pointer to interface instance
+  * @channel_id: channel index
+  *
+- * This frees allocated memory and removes the cdev that represents this
+- * channel in user space.
++ * This removes the cdev that represents this channel in user space. The channel
++ * object is freed once the last file is closed.
+  */
+ static int comp_disconnect_channel(struct most_interface *iface, int channel_id)
+ {
+@@ -336,11 +334,9 @@ static int comp_disconnect_channel(struct most_interface *iface, int channel_id)
+ 	if (c->access_ref) {
+ 		stop_channel(c);
+ 		wake_up_interruptible(&c->wq);
+-		mutex_unlock(&c->io_mutex);
+-	} else {
+-		mutex_unlock(&c->io_mutex);
+-		destroy_channel(c);
  	}
- 	/* recalculate, value is used by tx_rdma_writes() */
- 	atomic_set(&smc->conn.peer_rmbe_space, smc_write_space(conn));
++	mutex_unlock(&c->io_mutex);
++	put_device(&c->class_dev);
+ 	return 0;
+ }
+ 
+@@ -438,40 +434,48 @@ static int comp_probe(struct most_interface *iface, int channel_id,
+ 		goto err_remove_ida;
+ 	}
+ 
+-	c->devno = MKDEV(comp.major, current_minor);
+-	cdev_init(&c->cdev, &channel_fops);
+-	c->cdev.owner = THIS_MODULE;
+-	retval = cdev_add(&c->cdev, c->devno, 1);
+-	if (retval < 0)
+-		goto err_free_c;
+ 	c->iface = iface;
+ 	c->cfg = cfg;
+ 	c->channel_id = channel_id;
+ 	c->access_ref = 0;
+ 	spin_lock_init(&c->unlink);
++	init_waitqueue_head(&c->wq);
++	mutex_init(&c->io_mutex);
+ 	INIT_KFIFO(c->fifo);
+ 	retval = kfifo_alloc(&c->fifo, cfg->num_buffers, GFP_KERNEL);
+ 	if (retval)
+-		goto err_del_cdev_and_free_channel;
+-	init_waitqueue_head(&c->wq);
+-	mutex_init(&c->io_mutex);
++		goto err_free_c;
++
++	/* From here on, comp_channel_release() frees the channel */
++	device_initialize(&c->class_dev);
++	c->class_dev.class = &most_cdev_class;
++	c->class_dev.devt = MKDEV(comp.major, current_minor);
++	c->class_dev.release = comp_channel_release;
++	cdev_init(&c->cdev, &channel_fops);
++	c->cdev.owner = THIS_MODULE;
++	retval = dev_set_name(&c->class_dev, "%s", name);
++	if (retval)
++		goto err_put_device;
++
++	c->dev = &c->class_dev;
+ 	spin_lock_irqsave(&ch_list_lock, cl_flags);
+ 	list_add_tail(&c->list, &channel_list);
+ 	spin_unlock_irqrestore(&ch_list_lock, cl_flags);
+-	c->dev = device_create(&most_cdev_class, NULL, c->devno, NULL, "%s", name);
+ 
+-	if (IS_ERR(c->dev)) {
+-		retval = PTR_ERR(c->dev);
+-		goto err_free_kfifo_and_del_list;
+-	}
+-	kobject_uevent(&c->dev->kobj, KOBJ_ADD);
++	/* The cdev holds a device reference until the last file is closed */
++	retval = cdev_device_add(&c->cdev, &c->class_dev);
++	if (retval)
++		goto err_del_list;
++	kobject_uevent(&c->class_dev.kobj, KOBJ_ADD);
+ 	return 0;
+ 
+-err_free_kfifo_and_del_list:
+-	kfifo_free(&c->fifo);
++err_del_list:
++	spin_lock_irqsave(&ch_list_lock, cl_flags);
+ 	list_del(&c->list);
+-err_del_cdev_and_free_channel:
+-	cdev_del(&c->cdev);
++	spin_unlock_irqrestore(&ch_list_lock, cl_flags);
++err_put_device:
++	put_device(&c->class_dev);
++	goto err_remove_ida;
+ err_free_c:
+ 	kfree(c);
+ err_remove_ida:
+@@ -532,7 +536,7 @@ static void __exit most_cdev_exit(void)
+ 
+ 	list_for_each_entry_safe(c, tmp, &channel_list, list) {
+ 		destroy_cdev(c);
+-		destroy_channel(c);
++		put_device(&c->class_dev);
+ 	}
+ 	unregister_chrdev_region(comp.devno, CHRDEV_REGION_SIZE);
+ 	ida_destroy(&comp.minor_id);
 -- 
-2.50.1 (Apple Git-155)
+2.98.0
 
