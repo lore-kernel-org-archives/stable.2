@@ -1,79 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798103346;
-	b=ZEWAnKGimkFIKdVIv6B5U66i0DKu0MyFh9FoHAmfxSl4I1PZHBxp9Qcz+7FqVACR3Xa0
-	 D6sQrkFB0bsg1ulU4qGjwrriUqJ5mWDLyLZRLPdQebfns9iALc86VtmlBpTiV1PzOOr+X
-	 1Nm/0Swo4MsaqD0/RmVFbperid+dZCdYUJm78wS9uzzmHNrt9NgVY1i0XBAAQdODFnJDx
-	 UuZuR1RvyebWO12nZXD4CFDQHEY7NPEYbD82NGU2q81ywM+sumZosVNM5KMM8uVC/bjdT
-	 +WoWH6CX/vkUW6aE6ZTzUjKErR5k4AUPNtdyP0SrYtLVDIR46cERFynGkNlE1sRcdrw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798103346;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hI3KK16wY0p4beHy/PMRr5C8EftD84MvOKgGAGguTpA=;
-	b=R+eQNRB7JxPv/uOS0DsbQR4QO+/w0IHYWqBhV5D1mMZUCNz1C/4ABoDfzyrvCoK8oS2h
-	 EJ+YZVrl/UgFNFIGf651ZKENiAveMZyOeCVFJiO4ygFFp/BD2GzPTsv0jlJETe0r6I7et
-	 Kk3Qghz+Ka5o+BV2qxL8IcJ2wAEfvpUy0Dlx1ok1XMIEtfTP22Ei8CoEGw7wAGMBrsMub
-	 hKj3skPuovgzd9guukuWb2DY3F6iDUyn2DLTurWWPiUYN5uLUy4vylB2OPFw8liebiRyo
-	 AnLBolpwxI3w3vrwuL2UINaui7gGdHtsVNJEoHi5zQMm1ejwMcDh0lcEv6jI9ofPl1w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBLjQZjl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D333606A31A;
-	Thu, 24 Dec 2026 09:09:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBLjQZjl
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798103346;
-	b=mkhpkx1H2QX4SkWaFND6U4ALh8YQcV6CYuqWuwhBOPGnx1aPW9VpjmwlSaDJImvdCAom
-	 QcyexgiA0CH3rDGLVaNw6agTcHEGXvb1UrObBAaap6lwWMBQqWf+zt2lSjX7KglO9BBn4
-	 JbLoDI5g1YkS4s1UjsSpY1e4N0+el+YLm/9ZOSRRKyO4RGmw2Cy6RnJSpw3091ogcZ3d+
-	 AwBME1d1rv7mkQWXAt01nzkw1Nl7MoPUs4S/HHthd7ajOU4lP+HoXP2dr55XEPm90HQaU
-	 DYtSfBoVtyiPg6TPa+SuB1LrMmUKOX+AEcbO5GDig68tvsAQs6ES0Y35UmrE9ivJsgg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798103346;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hI3KK16wY0p4beHy/PMRr5C8EftD84MvOKgGAGguTpA=;
-	b=WlcGkWq0zAYvB0ZnKydI6Ph8/eH56lhhxw0I/y3xH+ymOn8koDouwPsSWjr59MSVDnbC
-	 wNvce7B5R8Xxd69Xy9pJWXVJg+WHfbISEsYK4rR40tJAsPvZ8VaIp9AvzCMwKfv5Om54e
-	 O4EoCAcUVpYY58T7VsMYnVTf/iLjrBy3oe36szSVTXfVHx5ePoiRZp3oxU7zS8pRKtlbA
-	 Zeb5SG05RNesPU2UX84G2/gwQOS7Cbphr4+l9D9SQqLWh8/tzuoTfSIXDKyRLScDK5UQs
-	 ajOWFL7pMd7wNngLiYwqtDsyoiq+FFzJw+M77lBtvh+ScrKmF364uJ4hj1+4CqnmG4Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798103497;
+	b=avhwYpmAwA8bjdf2gRM/mnEIEyBGM6cs9bhkH/KUC7FD6SoOV85zW4Y3eVeNeLau1ivW
+	 mktgCDo1hqrjYUQutG97GMPTp8JNuoLNY8zQQ2F4Snfbxcs8wAyD0iNhehi+uM2S7ns9y
+	 Kc4kDUnXcSYeZmSDXd7c1iYxs8l5Uo6pLYJqzMW3qBQY7VB4g/iiLA0vWJ8hs7dlsNmtg
+	 D74LgTtD1vw/oMw39lfCnpoP16vrkRrjlNmirXM02viT/7edbJBdj0XUV3JXUAOP2Hnm0
+	 +cCBO9ks7ZrlatPMssqvq3VWN77DwiHqjIDGZcbxTvhMmjP4tjbGqR8vmSMvhtMhQgQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798103497;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=G1P/Q6S+ZYbrUlJcegZ7osTPKX4G5TDTsZTqwz3hOQA=;
+	b=ayCd/CNzZhlbiHl3OGYkFXyhf8cf8yiBPUCihXF9iJOnmpSB0rTVMJ1nf/6Z1GLkmcp/
+	 e10ueIPXSHB4gomOl6nkazrVj6o8ZhPpzpObkJbrcMb3sKPSuaAak85dOqtNj4/6Je4mw
+	 QUg/+XZeOvmjEWsVUm+JiacOuAVLUnRPTlEL8xQbbvPqchaqIi+xP4GYZ1YnIJeM+pQtK
+	 bIRIWZ0StCmj8yl9SABNz2VG6pldrFWvYeNnmN1XnCKm9kAnR9cWDDzbhEI/1HhvP8aGg
+	 X9gkiF4XPYijv0AWPP9ZmMSdZAnRm4P3Pmv2vkDTbyN2jtlIrBVEWD4MGZD2r7Q2jtg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bolDo7Ei;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7CFB01F000D9;
-	Thu, 24 Dec 2026 09:09:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798103346;
-	bh=hI3KK16wY0p4beHy/PMRr5C8EftD84MvOKgGAGguTpA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=hBLjQZjlb0exSVDGz+7sDXDBGedyrJHIA/M2G6WqH5XIshUJLmmYRIICUrrnbkv6b
-	 ekXnf+z7mO9Y4Pmq4wcSuFWofcqv+33qnwwGFrU1DBijQ4ZLvIStoSS01GEAXqKzVn
-	 ps5gM6dLtAE94ZI/DGsbt3M+24m66DnxcFp5Dn0W7Fr8d6brcGTm1oBzXSjN8n1OAi
-	 5Q6XffjoxoBurDQlOhl3Ef6CpBFf4JLmpa6wzVmdBEIg0DjmZqHi5hqE1pGMwux996
-	 6RKtE10FDG+XWlYEYBtURklt+Y5IFq+PGaD1EMYvhjAvgFWNhE+8xkVhHbkhYU2RpC
-	 al3s7qmMCPdFw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CEB0E57457;
-	Thu, 24 Dec 2026 09:09:04 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Thu, 24 Dec 2026 09:09:02 +0000
-Subject: [PATCH net] ppp: do not overwrite the frag_list of multilink
- fragments
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1448F606A31A
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 09:11:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1448F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bolDo7Ei
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e62bd929acso1291162b3a.1
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 01:11:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798103496; x=1798708296; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G1P/Q6S+ZYbrUlJcegZ7osTPKX4G5TDTsZTqwz3hOQA=;
+        b=bolDo7Ei345InRomxmeZTHwMuQCzrPTDIEHWTuhnWqBEStLF5LekKqs9KmNr4BEU/W
+         M4iXmCXbiLbo43TPoAVS60xaJDVuR0VpHd2BC3h/cFehlamPC6MH90+9l3Q6mULEyDjf
+         sqUZte9+TTcUkkz0/oUeLGLRtuCcyOSLUvLXW7Bl2xeSXXcYnjXxTOL7t0asYG4Lud6k
+         QcvPaiMIZbxo3GpQXXoy5R0LbAiwc1wM4fpYD3aWf6PkDOxSf66Lstg0V1F2w8ISWvQC
+         8hmPT172PxtIiogjxQo8cZaBnUtjKHL2m8Su8rK7JImIkBrxZEmd0k2FQrgLlV8VbVU5
+         tVAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798103496; x=1798708296;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G1P/Q6S+ZYbrUlJcegZ7osTPKX4G5TDTsZTqwz3hOQA=;
+        b=NeagEPnr5Z33Hbzt8X87zi/5NEVyUPBbBY04cN2RKbJcPYPobsccB7DPTPe0R9LTww
+         MJjBeQV9BNADfcCWfdWDNDE2gXRC8SiNPpw/xjZSF13JvNUZHMxYTr1TH2HUbzPjz+8Z
+         V0Zjg8GdlV2NQSqYXIG5kvwc4aQsrImz/AMGGeowI+7Eclzxvop1y1TXa8OjLafcpTUt
+         VzsVDVN4JnXoapD3x3crn+5esCZFjcky5R32LbcY4PitfJzDW+YBzg+SdS0THSC9m8js
+         QsIj1kJWtCnK0FM7I78DLjSp0cmw3ksJbZfzEemuI3ex19fJUdjEPF1lzbos5OHoLiHx
+         tQHA==
+X-Forwarded-Encrypted: i=1; AL+hErFW01EiIG+sgWPeaZ/fneBCvBieiOJbaRlk9Q0wZpln+hjBDjsSw/G/sHraTOYj/u/46njioXo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGDBKGrsHJ6lEs8aVNRcG1JHhLsmK61++LcEO5HwlzKmwoRtX1T
+	RGFwYxQmqyZzV+bY9GA4RBZRhv7XCUuVnUrVZluN93/MutIEzq83vZYL
+X-Gm-Gg: AZFdTZd6sYTOAtLFJq0CHkUsbUMDob+tKXJU3opS0lMTBGohGbGPMfsrqb9e6PuICLu
+	6tvNmxFzG69hNz3kq+f2Go7SLb1q8Z12FNVa1tjOhoVPkXYPqL6oLivbpwbcTThq4XtUCMNLvEQ
+	Wpd+jllontQmZ+MWvbxcc2WgQMTP9f6K7f6+hqNHvH1bcnT/Ze1tGsVEoDB7fP6ZV0+kHc7ieBv
+	SSEkja6jIJ2d0Bmzy7Rvvn6sZn3nqc3ZgCRwLSBS6crPf0EGH4if+xu/Et357anKk4G6A3QN/Cn
+	dSlpqBnaoURB4tJXO0J3qZoyHKH8IZGmD1waPEW2kSdPP+mqrzF70JVTD2YibTDWATG3DsV5MJB
+	e5G3t3YHz4PzTjPqBjJg3h+1G5fqVF3Nk0QBOSWi8EzZd74xvzPQbBeaCQUcUIMVCW4Jyg6KvMS
+	0MwFu6lwOykGejcBVw7DcPAeKxt17CPL+BFnXjVAsnLwmUkKBlLYK7Bn4IfzQ98K14mO8chm1v6
+	iZN5MQD9pS2dtj3ps9u5gwBswRhusoHHenKt8tMUw8L2KlHSKPjd4SFOfz1uYFbUsuU5JVaTS1M
+	K45A7xTdwfyJLo6ShOs7LvuVoSh01w5Oa270lbNN24TTO7W2Fwj/XwrYGwx8kvdbZcgJysEPYuh
+	Hfl/k/5irct8j
+X-Received: by 2002:a17:90b:4b03:b0:3b9:ba40:2815 with SMTP id 98e67ed59e1d1-3bbbb7c6cfemr7264917a91.53.1798103496277;
+        Thu, 24 Dec 2026 01:11:36 -0800 (PST)
+Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b5c49esm27520912a91.16.2026.12.24.01.11.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 01:11:35 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Pauli Virtanen <pav@iki.fi>,
+	jabla3000@duck.com,
+	linux-bluetooth@vger.kernel.org,
+	regressions@lists.linux.dev,
+	Danish Khateeb <danishkhateeb03@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] Bluetooth: hci_sync: Fix LE link drop when remote features are slow
+Date: Thu, 24 Dec 2026 14:41:29 +0530
+Message-ID: <20261224091129.416082-1-danishkhateeb03@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,104 +100,75 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-ppp-mp-v1-1-87254b45932a@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyMT3YKCAt3cAl2ztOQkMwtjI1MDE0sloOKCotS0zAqwQdFKeaklSrE
- QweLSpKzU5BKQEUq1tQAgiJdwbwAAAA==
-X-Change-ID: 20261224-ppp-mp-6fcb68325049
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Paul Mackerras <paulus@ozlabs.org>
-Cc: Qingfang Deng <qingfang.deng@linux.dev>, linux-ppp@vger.kernel.org, 
- netdev@vger.kernel.org, stable@vger.kernel.org, 
- James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798103344; l=2882;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=uNpGjP5860GtVYYHxhRzCzKWKHsfu70iMxTro7TA91s=;
- b=9zniERpDkvxRMYdHxV3RavXilX9AzTRqcWYJHSZJRrtQ/ZG/rG/Eab6zWR2vL1pDYJJmp+tGq
- cbEe7Fy9CEEAG67ssWDdh+yg3/9OowHdETkV0BpcIbukP+Hs7VYwgjN
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: James Sawyer <james@jamessawyer.co.uk>
+Since v6.19 the host waits for the answer to LE Read Remote Features and
+drops auto-connected and incoming links if it takes more than 2 seconds.
+Older kernels had no such limit.
 
-ppp_mp_reconstruct() rebuilds a packet by storing the second and later
-fragments in the frag_list of the first one. It assumes that this list is
-empty. It is not when the first fragment arrived in an outer packet that
-was itself reassembled by IP defragmentation, for example with L2TP over
-UDP: its own data is then on the frag_list.
+Devices with a high peripheral latency can take longer, for example a
+mouse while a second LE link is up. They end up in a loop of connecting
+and being disconnected.
 
-The old list is overwritten, but skb->len still counts its bytes. When the
-packet is forwarded to a device without NETIF_F_FRAGLIST, skb_linearize()
-runs out of data and the kernel panics:
+On timeout, treat the link as connected instead, as is already done when
+encryption finishes first. The features are still stored when they
+arrive.
 
-  kernel BUG at net/core/skbuff.c:3058!
-  RIP: 0010:__pskb_pull_tail+0xe3/0x550
-  Call Trace:
-   __skb_linearize
-   validate_xmit_skb
-   ip_forward
-  Kernel panic - not syncing: Fatal exception in interrupt
-
-The PPP peer controls the fragmentation of the outer packets, so an
-authenticated peer can trigger this when multilink is enabled and was
-negotiated.
-
-Linearize such fragments when they are received. Also unclone the skb,
-because ppp_mp_reconstruct() writes to its shared info.
-
-Reproduced over L2TPv2 in a VM on mainline as of 22 December 2026, also
-with a CHAP-authenticated pppd session, and on a distribution 7.0 kernel.
-With this patch the same packets are delivered intact. A reproducer is
-available to maintainers on request.
-
-This issue was found and the fix written with AI assistance (Claude).
-
-Fixes: 212bfb9e94e8 ("ppp: Reconstruct fragmented packets using frag lists instead of copying.")
+Fixes: a106e50be74b ("Bluetooth: HCI: Add support for LL Extended Feature Set")
+Reported-by: jabla3000@duck.com
+Closes: https://lore.kernel.org/linux-bluetooth/C3390118-87EF-411C-9D13-C56A46A07815.1@smtp-inbound1.duck.com/
+Link: https://github.com/bluez/bluez/issues/3068
 Cc: stable@vger.kernel.org
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
 ---
-Tested on commit 82b2a2eebc with KASAN, using network namespaces in one VM.
-Fragment list support was turned off on the outgoing veth device, because
-veth has it and physical NICs generally do not. PPTP and L2TPv3 use the
-same receive path but were not tested.
----
- drivers/net/ppp/ppp_generic.c | 7 +++++++
- 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
-index bf8885314465..4a2f31c71511 100644
---- a/drivers/net/ppp/ppp_generic.c
-+++ b/drivers/net/ppp/ppp_generic.c
-@@ -2703,6 +2703,13 @@ ppp_receive_mp_frame(struct ppp *ppp, struct sk_buff *skb, struct channel *pch)
- 	if (!pskb_may_pull(skb, mphdrlen + 1) || ppp->mrru == 0)
- 		goto err;		/* no good, throw it away */
+Notes:
+    Tested in a VM with KASAN and lockdep, using BlueZ's emulated controller
+    changed to answer late:
+    - Auto-connect with ATT on top, answer after 2.5 s or never: the link was
+      dropped after 2 s every time, now it stays up and ATT works. Same with
+      LE Read All Remote Features.
+    - a106e50be74b drops the link too, its parent doesn't.
+    - "L2CAP LE Server - Success" in l2cap-tester with a 2.5 s answer failed
+      8 out of 8 times, now it always passes.
+    - mgmt-, l2cap-, smp- and 6lowpan-tester give the same results as before.
+      Some iso-tester broadcast receiver tests time out now and then, with and
+      without this patch.
+    
+    Not tested on real hardware. jabla, could you try it with your mouse?
+    
+    Not fixed here: after such a timeout the old request stays in
+    hdev->req_skb until another command completes. A Disconnect sent before
+    that still ends the link at once, but the host waits up to 2 s for it.
+    
+    An LLM was used to help with this patch.
+
+ net/bluetooth/hci_sync.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 1213df28abd8..f73631f705c3 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -8675,6 +8675,16 @@ static void le_read_features_complete(struct hci_dev *hdev, void *data, int err)
  
-+	/* ppp_mp_reconstruct() chains the following fragments on the frag_list
-+	 * of the first one: it must be empty and not shared with a clone.
-+	 */
-+	if (skb_unclone(skb, GFP_ATOMIC) ||
-+	    (skb_has_frag_list(skb) && skb_linearize(skb)))
-+		goto err;
+ 	bt_dev_dbg(hdev, "err %d", err);
+ 
++	/* The link is up, only the answer is late */
++	if (err == -ETIMEDOUT) {
++		hci_dev_lock(hdev);
++		if (hci_conn_valid(hdev, conn) && conn->state == BT_CONFIG) {
++			conn->state = BT_CONNECTED;
++			hci_connect_cfm(conn, 0x00);
++		}
++		hci_dev_unlock(hdev);
++	}
 +
- 	/* Decode sequence number and begin/end bits */
- 	if (ppp->flags & SC_MP_SHORTSEQ) {
- 		seq = ((skb->data[2] & 0x0f) << 8) | skb->data[3];
+ 	hci_conn_drop(conn);
+ 	hci_conn_put(conn);
+ }
 
----
-base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
-change-id: 20261224-ppp-mp-6fcb68325049
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
-
+base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
+-- 
+2.98.0
 
