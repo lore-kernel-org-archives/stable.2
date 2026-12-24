@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.157.23.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798120125;
-	b=e4FEvJVZ2Wr+ONdX8Ct87o/3+1WDVxQxFZotcsZD7iFHwxDGwB8hBU1ydP7rNeygYq8L
-	 2fBo3WtR4KeGMN7QUiEmLrqsne8re75/AR3RUUy9mi4UHqMnoQXgtJfMN5Y+/VJfnvp+u
-	 1/NG8sPZVhUhPQc0HyHnvPm2p6xQ/1RRENbtQ34GjJufinDzu2nCFTMDxrIUzUuONKDub
-	 IRYybPHbUPGI/Ze5lTllRO/f/Wd5eV6dynsT1CgqYRkFm9Up8PUSLWL1dPSjy+IC1dxi1
-	 +C6YYqQOEa4jTnsiHKrnMFQa87nXcZIsWApbM/pUzdPzSuTHZ+idcXuOoZ5Qr05eQsQ==
+	t=1798120167;
+	b=3+8knhlN7NJmt8gKBBjMGO6L/w2hzQNBjo3ZK0pw36xTgGwKtUaHYn9h/Xrh5+RhXBZc
+	 GQXcmqyRvgqgdjRWoXktHqbJomffBDqaDsTwB84Ko0A/T+ymOpQ39dDLpIRskDsEpvvgG
+	 ygxIArMSVMIDB+UpyUS+EFC8N5TD8HloSLa1aG08idX1uvRi6dg5G0WUqackB5TgZ11iO
+	 cyBV9RRPA2wAamIJcO+UU6m9+bkW09NGknrFHtslckrqTgkkJzlvJj/XvIPs6RYQq6jPV
+	 MCaga6nq6W2uT5gGf7qe2bqOp6udTPM0Yolb0v30o32bWBFNtkQJ7+bvdxftc+hXEPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798120125;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798120167;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
-	bh=emT+23mXpmXXztgAMXfFDyqwGu3S1vaykcZhLFnI/Fw=;
-	b=QRuXiLeNtRR0BZre/ngP6Y3sCWgdH0e+pITSUAi8kw5gKNztpw1fsRvo3eV7sESo3SL1
-	 lUmSb9P3EGRd+E9TY6kNGbc6iYtuTuQDnLeLqVlTq4Tf6IqmCoiyzhca/Wvf4bEeo5983
-	 +7GNWIgmYD+oLnPNCWlFBT3lIj0G48hSt/5ZNf7VcLnDpYo3113YpJ4Fs8RhoBLXZHwDd
-	 xs0eydirpIn4vwvM4+X5I/QkGIxzNgFhNJPFDgiQIhXwVyfr9wyDnBcP0KzR9y4kYIHdM
-	 Nx4xVfAi/YfSkaRply0uEOZX8vaPDvbGMQ2cA7ZfUHBSWgI2j1/QeSJXDGI5BsJFeyw==
+	bh=6x844CbYO2FiMmWOccrpTCdbjhHv/BXLoSKbUTJ8PH4=;
+	b=JW//IdZBOSz9caUxQrbsi1/2L3UUYxCg6ZPT+jRQ8gB5zibiDQjHWpomfvkvsOrSOiLY
+	 Cxa5E7n4ALAryHwU6wESNUAAdVce8EDMLE6JAgxzBgzvwYtonPps83WwjZ+nw7Oa9qdoG
+	 ljn23BGSMV97pIIlv7Ak5X0jL1kyrYasxBt6xfC9+3iV8rNsqGaSvKcPZ8xItENQaNz0W
+	 HUisrFjnTg9Qou978tzqJ3JpQidijBaI3l4b+YXd7mTqvivIDkQwnajlOOPKkmQaED7KZ
+	 4DbkSvd/V9WhYGt1oEAeqnJDaSuM5MN/SysEssHPNNZsRej4NdIkbtznaJ1/K6WUvbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=paragon-software.com;
 	spf=pass smtp.mailfrom=paragon-software.com;
-	dkim=pass header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=TCAwLpYt;
+	dkim=pass header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=m6+MatrY;
 	arc=none smtp.remote-ip=35.157.23.187
 Received: from relayaws-01.paragon-software.com (relayaws-01.paragon-software.com [35.157.23.187])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55752606A31A;
-	Thu, 24 Dec 2026 13:48:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55752606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A289606A31A;
+	Thu, 24 Dec 2026 13:49:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A289606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=paragon-software.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paragon-software.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=TCAwLpYt
+	dkim=pass (1024-bit key) header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=m6+MatrY
 Received: from relayfre-01.paragon-software.com (relayfre-01.paragon-software.com [176.12.100.13])
-	by relayaws-01.paragon-software.com (Postfix) with ESMTPS id D73511D06;
-	Thu, 24 Dec 2026 13:49:18 +0000 (UTC)
+	by relayaws-01.paragon-software.com (Postfix) with ESMTPS id F078F1D06;
+	Thu, 24 Dec 2026 13:50:00 +0000 (UTC)
 Authentication-Results: relayaws-01.paragon-software.com;
-	dkim=pass (1024-bit key; unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.b=TCAwLpYt;
+	dkim=pass (1024-bit key; unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.b=m6+MatrY;
 	dkim-atps=neutral
 Received: from dlg2.mail.paragon-software.com (vdlg-exch-02.paragon-software.com [172.30.1.105])
-	by relayfre-01.paragon-software.com (Postfix) with ESMTPS id 85A692182;
-	Thu, 24 Dec 2026 13:48:42 +0000 (UTC)
+	by relayfre-01.paragon-software.com (Postfix) with ESMTPS id 927AF2182;
+	Thu, 24 Dec 2026 13:49:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=paragon-software.com; s=mail; t=1798120122;
-	bh=emT+23mXpmXXztgAMXfFDyqwGu3S1vaykcZhLFnI/Fw=;
+	d=paragon-software.com; s=mail; t=1798120164;
+	bh=6x844CbYO2FiMmWOccrpTCdbjhHv/BXLoSKbUTJ8PH4=;
 	h=Date:Subject:To:CC:References:From:In-Reply-To;
-	b=TCAwLpYtrkCAnuglHlwyqm74Qx0+fJIY8WntAtqUElo2Z75wuurO1gqCOHZS62elS
-	 Op9BcF5mOTaIUe1jqJQFPV9PbB7D53gZXZBmliIOzuEMy9fqC3doX6/Iq3sc5qoN70
-	 krTQAmumIFhjPYnu00u4tJMpv90BFtpmBRgCvWoo=
+	b=m6+MatrY3aj2aGC4bx+Ag9PT8+tODEgzqgbKl90cRTOwQAqqho3p2SzqahnJC2Qrz
+	 +9YuS2kc6fls7ezCNpk6OlXEVVeNtLxPAWbLQU+8oUBJQYnC9gCStMTDvY/AZCWv0b
+	 LerHZpT4JUdfPtIs4mzCWwmpJ94kBjslkqk0fJxc=
 Received: from [192.168.80.128] (172.30.20.168) by
  vdlg-exch-02.paragon-software.com (172.30.1.105) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2375.7; Thu, 24 Dec 2026 16:48:41 +0300
-Message-ID: <11360131-d129-42e4-a532-497a9c920009@paragon-software.com>
-Date: Thu, 24 Dec 2026 14:48:39 +0100
+ 15.1.2375.7; Thu, 24 Dec 2026 16:49:23 +0300
+Message-ID: <9eefc6d5-86d9-4b98-b593-e6b0b1dbadc8@paragon-software.com>
+Date: Thu, 24 Dec 2026 14:49:21 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,61 +65,102 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] fs/ntfs3: check the next index entry header in
- check_index_header()
-To: Andrey Misiurov <amisiurov@cloudlinux.com>
-CC: <ntfs3@lists.linux.dev>, ZhengYuan Huang <gality369@gmail.com>,
-	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-References: <20261207032624.2697939-1-amisiurov@cloudlinux.com>
- <20261207032624.2697939-3-amisiurov@cloudlinux.com>
+Subject: Re: [PATCH] ntfs3: check split point bounds before copying the split
+ entry
+To: Andrey Misiurov <andrey.misyrov@gmail.com>
+CC: <ntfs3@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+References: <20261006131029.2503576-1-andrey.misyrov@gmail.com>
 Content-Language: en-US
 From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-In-Reply-To: <20261207032624.2697939-3-amisiurov@cloudlinux.com>
+In-Reply-To: <20261006131029.2503576-1-andrey.misyrov@gmail.com>
 Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 7bit
 X-ClientProxiedBy: vdlg-exch-02.paragon-software.com (172.30.1.105) To
  vdlg-exch-02.paragon-software.com (172.30.1.105)
 
-On 12/7/26 04:26, Andrey Misiurov wrote:
+On 10/6/26 15:10, Andrey Misiurov wrote:
 
-> check_index_header() walks the index entries and checks that the
-> current entry ends inside hdr->used. After moving to the next entry it
-> reads that header without checking that it fits. If a non-last entry
-> ends exactly at hdr->used and hdr->used equals bytes, the next
-> iteration reads past the end of the buffer.
+> indx_insert_into_buffer() copies the split entry before checking that
+> its on-disk size fits in the index buffer. A crafted image makes the
+> copy read past the end of the buffer:
 >
-> Check that the next entry header fits inside hdr->used before reading
-> it.
+>    BUG: KASAN: slab-out-of-bounds in indx_insert_into_buffer+0x49c/0x1310 [ntfs3]
+>    Read of size 4352 at addr ffff888172fcc760 by task touch/970
+>    CPU: 0 UID: 0 PID: 970 Comm: touch Not tainted 6.12.88+deb13-amd64 #1
+>    Call Trace:
+>     <TASK>
+>     dump_stack_lvl+0x110/0x1a0
+>     print_report+0x237/0x77f
+>     kasan_report+0xdc/0x140
+>     kasan_check_range+0x30f/0x350
+>     __asan_memcpy+0x33/0xb0
+>     indx_insert_into_buffer+0x49c/0x1310 [ntfs3]
+>     indx_insert_entry+0x14b/0x480 [ntfs3]
+>     ntfs_create_inode+0x2016/0x4b20 [ntfs3]
+>     </TASK>
 >
-> Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
+>    Allocated by task 970:
+>     __kmalloc_noprof+0x349/0x6c0
+>     indx_read+0x75c/0xc20 [ntfs3]
+>
+>    The buggy address belongs to the cache kmalloc-4k of size 4096
+>    The buggy address is located 1888 bytes inside of that object
+>
+> Do the check before the allocation and the copy.
+>
+> Fixes: 82cae269cfa9 ("fs/ntfs3: Add initialization of super block")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Andrey Misiurov <amisiurov@cloudlinux.com>
+> Signed-off-by: Andrey Misiurov <andrey.misyrov@gmail.com>
 > ---
-> Found by code inspection next to patch 1. Not reproduced: this path
-> runs only during journal replay. Build-tested only.
+>   fs/ntfs3/index.c | 20 ++++++++++----------
+>   1 file changed, 10 insertions(+), 10 deletions(-)
 >
->   fs/ntfs3/fslog.c | 2 ++
->   1 file changed, 2 insertions(+)
+> diff --git a/fs/ntfs3/index.c b/fs/ntfs3/index.c
+> --- a/fs/ntfs3/index.c
+> +++ b/fs/ntfs3/index.c
+> @@ -1899,12 +1899,6 @@
+>                  return -EINVAL;
 >
-> diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-> index bb8d40b..80af6e3 100644
-> --- a/fs/ntfs3/fslog.c
-> +++ b/fs/ntfs3/fslog.c
-> @@ -2692,6 +2692,8 @@ bool check_index_header(const struct INDEX_HDR *hdr, size_t bytes)
->                          return false;
+>          sp_size = le16_to_cpu(sp->size);
+> -       up_e = kmalloc(sp_size + sizeof(u64), GFP_NOFS);
+> -       if (!up_e)
+> -               return -ENOMEM;
+> -       memcpy(up_e, sp, sp_size);
+> -
+> -       /* Make a copy for undo. */
+>          used1 = le32_to_cpu(hdr1->used);
 >
->                  de_off += esize;
-> +               if (size_add(de_off, min_de) > used)
-> +                       return false;
->          }
+>          /*
+> @@ -1913,13 +1907,19 @@
+>           * that (PtrOffset(hdr1, sp) + sp_size) exceeds used1. Without this
+>           * guard the u32 'used = used1 - to_copy - sp_size' underflows and
+>           * the subsequent memmove count becomes a near-4-GiB value,
+> -        * triggering an out-of-bounds kernel write.
+> +        * triggering an out-of-bounds kernel write. The memcpy below also
+> +        * reads sp_size bytes starting at sp, so the check has to happen
+> +        * before it.
+>           */
+> -       if (PtrOffset(hdr1, sp) + sp_size > used1) {
+> -               err = -EINVAL;
+> -               goto out;
+> -       }
+> +       if (PtrOffset(hdr1, sp) + sp_size > used1)
+> +               return -EINVAL;
 >
->          return true;
-> --
-> 2.43.7
+> +       up_e = kmalloc(sp_size + sizeof(u64), GFP_NOFS);
+> +       if (!up_e)
+> +               return -ENOMEM;
+> +       memcpy(up_e, sp, sp_size);
+> +
+> +       /* Make a copy for undo. */
+>          hdr1_saved = kmemdup(hdr1, used1, GFP_NOFS);
+>          if (!hdr1_saved) {
+>                  err = -ENOMEM;
 
 Hello,
 
-This patch (2/2) is applied, thanks.
+Your patch is applied, thanks.
 
 Regards,
 Konstantin
