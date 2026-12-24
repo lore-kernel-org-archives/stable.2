@@ -1,100 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.45.249
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798078886;
-	b=Ak5Dpv4JfGbtglBBa8rcm80nI22rGIB3swSwPPkRp3WFFrzMfSOVkxRCSsuw8QcnX9U4
-	 7eIMMmp7qHcBXxi5QUeV4iNH/d+wm82nwnARFPgasskRhDjdxPI7OzQqKCB29xMk5Em/e
-	 2jTFJkT0j8FnXdtmHPMBU+7x4NDdpt0szfo6Dlg50tpX+1omh7I1CCto7jDC3tjsJf94p
-	 Vrgm7ieKWrWfF5PSk+CXZMZWnnVgTMamAmlTLpqtZrD+R7lVXIa+jVopmea13/4Ro4YjH
-	 bAywPnRuPZkOdgaX0ogAFYNGDoDRf8Em5sOqDDhirQo4VuWixKr+icq6CvgUP8PCpfw==
+	t=1798079075;
+	b=YO0i+4brbqQvSLDzso4pmcha6hTs+hBrJrjCZLcOx4ksLfmhNZIiNGmIJIwC9ip9SEX0
+	 lu1P0Ruu6ITJwGh/CnLjtKmIA0Ku3JQsykQw69zc+qCMEtg/bzQ2dnSdy/jIsHdxU0WOZ
+	 fU9/61TfO3QMYt2yWsNr4izHo4AYIZfi75pETqcLyhFIALLGUpkQODoZyIr+8SaLkrBqn
+	 YhyPVq7cxIfBT7QE4jIqX9kGtA9nn7HY09nyNltT96WI10LGCuTHzyAgTWkCz5BTy1C6r
+	 ErEGG4mH4nFTRqgYsQLLJaJwTpIm7jLTdQRw1rQlRKhpRxE00wI2Kp/uCIuVhdk0SFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798078886;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+gQcxgfaMH/DzdnAWT+YaYZY2zzIGn+myVsB66zfdhI=;
-	b=1I2LNba/gMGbfpcbYYsjHNoAZuKQzzpf4/peJWNwv9gz+lWyoEK8flNMOPsiAvidZMH7
-	 F1yTsg4Hoe2LRUGI0wc70t4K4QwJXFbkn2TkltMn0xLkaLVr7Nc7ojq24YRpRLuQKDjQ0
-	 1tDJXmPQST8kIM9UqCahlMb/Yh7cO/pjWuYwakXnkixd0oyUaZYKeEyRixPHDwtFm0/sY
-	 BQ9nS2MpObvsc3IGzl1/o1XEKh15WVK8jb18Z7QMBl1Cqr/LbrBxP+bGrtOInINlfrGZo
-	 Wrr1a8+rYXDBmwQEoAehx1MMbZjpaO+9/xmAYu1aG1oYH8XJNQfj+HDQ0BmXdc8DQDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798079075;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=pw6VqVdvKgmQdUa1DVZOJxYYcaQ9OSQfbdSY5gX73KU=;
+	b=5e9az8X8oSMCLM2mfcgU5BdJrgyq6QtfKdfG1JhkyxU4eE2O/iLaxCz8M1nM6ZUzk2yX
+	 uCNsUln0dOqZNKsMDmmZj4WtiwkAmZVzk9qypRkf6VwIhv5KDBzP0/y3JJQy+EpWJk/ql
+	 OghpmsXHRC2CEB/AVCNzQzyo2UrYDh82yz+6LY+KayDsOG/qoQ5ZuSfIhV0KPZFAZj0be
+	 r9AieL4zMT0tQoqZVD2Fwq7xga6Dw0fQWxkbjHmju9FxBO96RnjH+hYbqbs8qiDqxi90W
+	 pFaV7xNAgYi0GxnpeWx07gTroxRJFu0MA6al1K9dGvUuZF7H8JPOeRe183RN/VaYL1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A6jM+kNp;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=hitachi.com;
+	spf=pass smtp.mailfrom=hitachi.com;
+	dkim=pass header.d=hitachi.com header.i=@hitachi.com header.a=rsa-sha256 header.s=hitachi-com-20240118 header.b=G1PL6oS5;
+	arc=none smtp.remote-ip=139.138.45.249
+Received: from esa.hc514-86.ap.iphmx.com (esa.hc514-86.ap.iphmx.com [139.138.45.249])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF39B606A31F
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 02:21:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF39B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36D57606A31A;
+	Thu, 24 Dec 2026 02:24:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36D57606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hitachi.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hitachi.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A6jM+kNp
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e9cec84da4so1666687b3a.3
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 18:21:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798078885; x=1798683685; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+gQcxgfaMH/DzdnAWT+YaYZY2zzIGn+myVsB66zfdhI=;
-        b=A6jM+kNp3cTAdMeMkmiMhWvLfwfQ6Q7L4VZobhWg6CRETjML59o3lq9rpVmp9adLPO
-         NZjGPBygAg6GFWfk+QtK5aNo+ah3YjezPvesdUYtS1FTOAMPW8T9IH4XVU0H0yORpg2F
-         uOgIcCpmro30WLHbLr0t6QyNlT4dqV8g3+xrQj+BOEHU8rpk4u1ugP4U9ZfRIpMQ5yEr
-         udDSKC5PFrsLmotZNczEsO3EW8cMPTc9dHWqJJv/7hRJo0rjHgEhKA1q3pMlqIwEPD/O
-         aX9A1SsFVCl7dRHqVzWSS5RxguOhe1VBltIIRxMcsI7z5OiLgm2mekv4XOJa9UHtzngq
-         /c8Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798078885; x=1798683685;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+gQcxgfaMH/DzdnAWT+YaYZY2zzIGn+myVsB66zfdhI=;
-        b=J4Ds68/45dMtWqtt5ScI2Qdyx4/pQVHaI8V2hKtEBXfn0KMG3TugosDhiHnoVXbzU1
-         lPIfyY8FdjeQKNnKKsq4vkVTjdgS4YhjUFotytphtBWroHsaBBasXGHBcDOYxAzSWMIy
-         +c9A6dOWhji5XvyUErcM444BazjhN8GySryYuuRtArX6NE3lzAm6dM84GUTrXteG0RSZ
-         5mHKD5X4jasG0GTx804NsS7VtxVoijAp4a1sOQlVUzXZ8WViuOGUni20kylCoDdaSuGQ
-         txwC5405brQkwoXf8kMPc+wJCnXm6FiLlX8RjQ+wdJ4nZwZ25fc27y3d8NxM4AfyXsPR
-         7qZQ==
-X-Forwarded-Encrypted: i=1; AL+hErH7KFsYKEImbEHhBQxSisvOj+hGgjk5gwna5actN7YBw4bnYRX1eFYqNSN6BpzIn91ZTQfF3FU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFa69l8LzPXy/RxYleAzn6NVe6ZIjW73mvYbW/c35MlFrDQhDZl
-	n8lTBcPajzcN6XJAh+//uktr7HcaNjC4Zs76WY/oWieBtF1zpq2E4tM7
-X-Gm-Gg: AZFdTZcyosI2PZIh6A4aKBTTb+IH6ur8aRTQADi+YCvhZY+Zwp270W7ga7yYISOOGkM
-	FbnrzyvQJO8x6VrpcXmAmASo+wNgcEh04remsQKSWZ9cnD6CNU0Ei26VWcLCqg8GmqkUnI+Y0Xl
-	O3AlxK+XpnZGrt2eJRhZNEtIH/4RGki5SMf7KG/u8mCUMWUkbbl2ZGOpmfwHYeo+AE+rJNroMqS
-	eTjMI0/rOZD8LuadVsVur4cNZvOgYT/m7913L0gCtxEiWVIlCxiGa1Lksft8ESyHtfU+dQH5w8n
-	68OSxLvsG32PXwhQuPjOgztCgRiwpJGde36nmmuIDNbLeOQLUFjaDkJQJh75hTARbZk05CjInIa
-	f5fYOfT65Fs2VhBxedR3RYpmYQiTela74xhrCSqW5YNc+oX95TAqPsI3SYmBjaQU+GrWg2/hFDY
-	7563Hc4cxbcMbKPQ7MLDhBVrDdxZYKRFbmhCEzlr1m/Mg2feRK5Gj5a0abvogyDHq2jxaZ8aYCH
-	zbhY81irB6sBb2GF3XLmLPTNO5qv2SbtZn95nauO7rucEt+IEytN43G3RpqyKGzK5ATXJub0QNb
-	xRb9afR7ebplxu85NsVuB1+6lz9gtZKoBWI8IA46+60P3BEeWGfymcx/1vYAdaZr+ni98i6xXbh
-	oCWQymA6LwvNs2eYZ2kWeJOLYRx5KIA/zBAXwOsyAPQj9XYjGPBxd1Jce8LkaVfAAN0VqNRJAuv
-	eP
-X-Received: by 2002:a17:90b:5590:b0:3bb:761f:5051 with SMTP id 98e67ed59e1d1-3bbbaeb7afdmr7010337a91.4.1798078884867;
-        Wed, 23 Dec 2026 18:21:24 -0800 (PST)
-Received: from Dangel ([119.67.6.144])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba3ab9bf0sm8821194a91.2.2026.12.23.18.21.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 18:21:24 -0800 (PST)
-From: Hyeonwoo So <sid753855@gmail.com>
-To: linkinjeon@kernel.org
-Cc: senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org,
-	sid753855@gmail.com
-Subject: [PATCH v14 1/1] ksmbd: strip NFS mode ACEs from non-POSIX SDs to block SUID injection
-Date: Thu, 24 Dec 2026 11:21:13 +0900
-Message-ID: <20261224022113.517-2-sid753855@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261224022113.517-1-sid753855@gmail.com>
-References: <20261221051409.1009-1-sid753855@gmail.com>
- <20261224022113.517-1-sid753855@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=hitachi.com header.i=@hitachi.com header.a=rsa-sha256 header.s=hitachi-com-20240118 header.b=G1PL6oS5
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=hitachi.com; i=@hitachi.com; q=dns/txt;
+  s=hitachi-com-20240118; t=1798079074;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=ddfTCSQRyeDMv/iM/uL4i2ilKQoISZYGMS2hcJSA4AE=;
+  b=G1PL6oS5gEHbsiGOh7H7OZdHFgAFt5JhNyQgCW8l1cFiE8mcHQ6/Y/In
+   YojeW550HcKryia9sRLFLF+jsS7VZjFN7Wf7L88x/Re91wvX5ha+OFua/
+   rE9FXEWBw0LHJzGYdeh2Y4EcfdEvZt5KKptnlKBpk5FvrTpvnH8BEdAIC
+   g=;
+X-CSE-ConnectionGUID: hUTz/ImEQLiMChB80is4Ew==
+X-CSE-MsgGUID: 3QkcNCV1QEuUQdrC+C1yow==
+X-IronPort-AV: E=Sophos;i="6.29,123,1794873600"; 
+   d="scan'208";a="558768445"
+Received: from unknown (HELO mlsv6.hitachi.co.jp) ([20.18.96.97])
+  by ob1.hc514-86.ap.iphmx.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 24 Dec 2026 02:24:26 +0000
+Received: from mfgw10.hitachi.co.jp (unknown [10.178.97.247])
+	by mlsv6.hitachi.co.jp (Postfix) with ESMTP id B9735404F29;
+	Thu, 24 Dec 2026 11:24:23 +0900 (JST)
+Received: from bandara-OptiPlex-5070.yrl.intra.hitachi.co.jp
+ ([133.144.234.40])
+	by mfgw10.hitachi.co.jp with ESMTP
+	id gYVDx43rWQV4BgYVDxtlQx; Thu, 24 Dec 2026 11:24:23 +0900
+From: Takuo Koguchi <takuo.koguchi.sw@hitachi.com>
+To: stable@vger.kernel.org
+Cc: Frederic Weisbecker <frederic@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Boqun Feng <boqun.feng@gmail.com>,
+	rcu@vger.kernel.org,
+	cip-dev@lists.cip-project.org
+Subject: [PATCH 6.1.y] rcu: Fix racy re-initialization of irq_work causing hangs
+Date: Thu, 24 Dec 2026 11:24:16 +0900
+Message-Id: <20261224022416.30554-1-takuo.koguchi.sw@hitachi.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,230 +80,150 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-smb2_create_sd_buffer() unconditionally passes posix_open=true to
-set_info_sec(), which allows any authenticated SMB2 client to inject
-SUID/SGID/sticky bits on newly created files via the SD_BUFFER create
-context, even without negotiating POSIX extensions.
+From: Frederic Weisbecker <frederic@kernel.org>
 
-When posix_open is true, parse_dacl() honours sid_unix_NFS_mode ACEs
-(ACCESS_ALLOWED, num_subauth == 3), applies the full 07777 mask and
-returns early, leaving the ACE in sd for ksmbd_sd_encode() to persist
-in security.NTACL.  On a non-POSIX create this has four effects:
+[ Upstream commit 61399e0c5410567ef60cb1cda34cca42903842e3 ]
 
-  1. SUID/SGID/sticky bits reach the inode via notify_change().
-  2. parse_dacl() returns early, skipping all subsequent Windows ACEs
-     and leaving cf_acls/cf_dacls empty.
-  3. Inherited POSIX ACLs are removed by ksmbd_vfs_remove_acl_xattrs()
-     without replacements.
-  4. The NFS mode ACE is stored in security.NTACL, letting
-     build_sec_desc() return it verbatim on SMB2_QUERY_INFO so a cifs
-     client mounted with modefromsid reads back the SUID bits, and
-     smb_inherit_dacl() propagates it to children.
+RCU re-initializes the deferred QS irq work everytime before attempting
+to queue it. However there are situations where the irq work is
+attempted to be queued even though it is already queued. In that case
+re-initializing messes-up with the irq work queue that is about to be
+handled.
 
-Thread the actual posix_ctxt from smb2_open() through
-smb2_create_sd_buffer() and set_info_sec() into parse_sec_desc() and
-parse_dacl().  Add a strip_nfs_mode flag, set only when type_check &&
-!posix_open (i.e. non-POSIX CREATE), so the SET_INFO path is not
-affected.
+The chances for that to happen are higher when the architecture doesn't
+support self-IPIs and irq work are then all lazy, such as with the
+following sequence:
 
-When strip_nfs_mode is set and parse_dacl() sees NFS mode ACEs, it
-skips applying the mode and strips the matching ACEs from sd->aces[].
-When stripping removes every ACE, the DACL is marked absent so
-set_info_sec() skips storing the SD while still applying any
-owner/group the client set.
+1) rcu_read_unlock() is called when IRQs are disabled and there is a
+   grace period involving blocked tasks on the node. The irq work
+   is then initialized and queued.
 
-This was found with AI assistance.
+2) The related tasks are unblocked and the CPU quiescent state
+   is reported. rdp->defer_qs_iw_pending is reset to DEFER_QS_IDLE,
+   allowing the irq work to be requeued in the future (note the previous
+   one hasn't fired yet).
 
-Fixes: cb19d0ef4513 ("ksmbd: apply POSIX mode ACEs in security updates")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
+3) A new grace period starts and the node has blocked tasks.
+
+4) rcu_read_unlock() is called when IRQs are disabled again. The irq work
+   is re-initialized (but it's queued! and its node is cleared) and
+   requeued. Which means it's requeued to itself.
+
+5) The irq work finally fires with the tick. But since it was requeued
+   to itself, it loops and hangs.
+
+Fix this with initializing the irq work only once before the CPU boots.
+
+Fixes: b41642c87716 ("rcu: Fix rcu_read_unlock() deadloop due to IRQ work")
+Reported-by: kernel test robot <oliver.sang@intel.com>
+Closes: https://lore.kernel.org/oe-lkp/202508071303.c1134cce-lkp@intel.com
+Signed-off-by: Frederic Weisbecker <frederic@kernel.org>
+Reviewed-by: Joel Fernandes <joelagnelf@nvidia.com>
+Signed-off-by: Neeraj Upadhyay (AMD) <neeraj.upadhyay@kernel.org>
+[ Takuo Koguchi: backported to 6.1.y; 6.1.y names the field defer_qs_pending
+  and has rcu_spawn_one_boost_kthread() in rcutree_prepare_cpu() ]
+Signed-off-by: Takuo Koguchi <takuo.koguchi.sw@hitachi.com>
 ---
- fs/smb/server/smb2pdu.c |  7 ++--
- fs/smb/server/smbacl.c  | 74 +++++++++++++++++++++++++++++++++++------
- fs/smb/server/smbacl.h  |  3 +-
- 3 files changed, 69 insertions(+), 15 deletions(-)
+This is a backport of an upstream fix that is in 6.12.y (b672daa89d1a8,
+v6.12.43) but not in 6.1.y (checked up to v6.1.196).
 
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 7539955cc29..9a3f673200c 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -4128,7 +4128,8 @@ static int smb2_creat(struct ksmbd_work *work,
- 
- static int smb2_create_sd_buffer(struct ksmbd_work *work,
- 				 struct smb2_create_req *req,
--				 const struct path *path)
-+				 const struct path *path,
-+				 bool posix_open)
- {
- 	struct create_context *context;
- 	struct smb_ntsd *pntsd;
-@@ -4148,7 +4149,7 @@ static int smb2_create_sd_buffer(struct ksmbd_work *work,
- 	/* parse_sec_desc() refuses a length shorter than the SD header */
- 	pntsd = smb2_context_data(context);
- 	return set_info_sec(work->conn, work->tcon, path, pntsd,
--			    le32_to_cpu(context->DataLength), true, true, true);
-+			    le32_to_cpu(context->DataLength), true, posix_open, true);
+6.1.191 got 6b552ffd21f9b ("rcu: Fix rcu_read_unlock() deadloop due to
+IRQ work", upstream b41642c87716) without the follow-up fix 61399e0c5410,
+which has "Fixes: b41642c87716". Since then, 6.1.y can hang on a CPU
+that has no irq_work self-IPI, exactly as the upstream changelog says.
+
+b41642c87716 is the fix for CVE-2025-39744, so anyone taking 6.1.191+
+for that CVE also gets this hang on such CPUs; other stable branches
+(6.6, 6.12) took both commits together.
+
+What we saw: an AM437x board (single Cortex-A9; ARM multi-platform SMP
+kernel that runs as UP via SMP_ON_UP, so arch_irq_work_has_interrupt()
+is false), 6.1.193 with PREEMPT_RT and RCU_BOOST. Every boot stopped
+12-35 s after start, without any oops, stall warning or console output
+(also with ignore_loglevel and rcu_cpu_stall_timeout=10); SysRq gave no
+output. 6.1.189 boots fine. 6.1.193 on a dual-core Cortex-A15 board
+(own config, has the self-IPI) does not hang.
+
+Testing (6.1.193-rt base):
+- reverting 6b552ffd21f9b (and its follow-up d36d8a7cf0e1d) -> boots fine
+- reverting only d36d8a7cf0e1d -> still hangs (2/2)
+- 6.1.193 + this backport -> no hang in 2 RAM boots, 2 flash boots,
+  20 reboots plus an 8 h soak, and 15 power cycles.
+We tested PREEMPT_RT only; we did not test a non-RT PREEMPT_RCU kernel.
+
+The change is the same 9 lines as upstream and the 6.12.y backport. It
+did not apply as is: 6.1.y names the field defer_qs_pending (from
+stable d36d8a7cf0e1d), and the context in rcutree_prepare_cpu() differs
+(rcu_spawn_one_boost_kthread()).
+Applies cleanly to v6.1.196. Built for ARM (ARCH_MULTI_V7, SMP,
+SMP_ON_UP, PREEMPT_RT, RCU_BOOST) with no new warnings.
+
+cip-dev: linux-6.1.y-cip and -cip-rt are affected the same way (seen on
+v6.1.193-cip63-rt33).
+
+ kernel/rcu/tree.c        | 2 ++
+ kernel/rcu/tree.h        | 1 +
+ kernel/rcu/tree_plugin.h | 8 ++++++--
+ 3 files changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
+index d39d7efdaf798..0c0c549ca9e2e 100644
+--- a/kernel/rcu/tree.c
++++ b/kernel/rcu/tree.c
+@@ -4205,6 +4205,8 @@ int rcutree_prepare_cpu(unsigned int cpu)
+ 	rdp->rcu_iw_gp_seq = rdp->gp_seq - 1;
+ 	trace_rcu_grace_period(rcu_state.name, rdp->gp_seq, TPS("cpuonl"));
+ 	raw_spin_unlock_irqrestore_rcu_node(rnp, flags);
++
++	rcu_preempt_deferred_qs_init(rdp);
+ 	rcu_spawn_one_boost_kthread(rnp);
+ 	rcu_spawn_cpu_nocb_kthread(cpu);
+ 	WRITE_ONCE(rcu_state.n_online_cpus, rcu_state.n_online_cpus + 1);
+diff --git a/kernel/rcu/tree.h b/kernel/rcu/tree.h
+index e5f74554e3e60..b690620d1d2ec 100644
+--- a/kernel/rcu/tree.h
++++ b/kernel/rcu/tree.h
+@@ -442,6 +442,7 @@ static int rcu_print_task_exp_stall(struct rcu_node *rnp);
+ static void rcu_preempt_check_blocked_tasks(struct rcu_node *rnp);
+ static void rcu_flavor_sched_clock_irq(int user);
+ static void dump_blkd_tasks(struct rcu_node *rnp, int ncheck);
++static void rcu_preempt_deferred_qs_init(struct rcu_data *rdp);
+ static void rcu_initiate_boost(struct rcu_node *rnp, unsigned long flags);
+ static void rcu_preempt_boost_start_gp(struct rcu_node *rnp);
+ static bool rcu_is_callbacks_kthread(struct rcu_data *rdp);
+diff --git a/kernel/rcu/tree_plugin.h b/kernel/rcu/tree_plugin.h
+index 9958f73d7ee10..c68e5ee1600e4 100644
+--- a/kernel/rcu/tree_plugin.h
++++ b/kernel/rcu/tree_plugin.h
+@@ -690,8 +690,6 @@ static void rcu_read_unlock_special(struct task_struct *t)
+ 			    cpu_online(rdp->cpu)) {
+ 				// Get scheduler to re-evaluate and call hooks.
+ 				// If !IRQ_WORK, FQS scan will eventually IPI.
+-				rdp->defer_qs_iw =
+-					IRQ_WORK_INIT_HARD(rcu_preempt_deferred_qs_handler);
+ 				rdp->defer_qs_pending = DEFER_QS_PENDING;
+ 				irq_work_queue_on(&rdp->defer_qs_iw, rdp->cpu);
+ 			}
+@@ -831,6 +829,10 @@ dump_blkd_tasks(struct rcu_node *rnp, int ncheck)
+ 	}
  }
  
- static int ksmbd_acls_fattr(struct smb_fattr *fattr,
-@@ -5480,7 +5481,7 @@ int smb2_open(struct ksmbd_work *work)
- 		if (posix_acl_rc)
- 			ksmbd_debug(SMB, "inherit posix acl failed : %d\n", posix_acl_rc);
++static void rcu_preempt_deferred_qs_init(struct rcu_data *rdp)
++{
++	rdp->defer_qs_iw = IRQ_WORK_INIT_HARD(rcu_preempt_deferred_qs_handler);
++}
+ #else /* #ifdef CONFIG_PREEMPT_RCU */
  
--		rc = smb2_create_sd_buffer(work, req, &path);
-+		rc = smb2_create_sd_buffer(work, req, &path, posix_ctxt);
- 		if (rc && rc != -ENOENT)
- 			goto err_out;
+ /*
+@@ -1030,6 +1032,8 @@ dump_blkd_tasks(struct rcu_node *rnp, int ncheck)
+ 	WARN_ON_ONCE(!list_empty(&rnp->blkd_tasks));
+ }
  
-diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
-index 25a7e3c5e66..30e98324bdb 100644
---- a/fs/smb/server/smbacl.c
-+++ b/fs/smb/server/smbacl.c
-@@ -385,7 +385,8 @@ static bool smb_sid_equal(const struct smb_sid *a, const struct smb_sid *b)
- static int parse_dacl(const struct mnt_idmap *idmap,
- 		      struct ksmbd_sd *sd,
- 		      const struct smb_sid *pownersid,
--		      const struct smb_sid *pgrpsid, struct smb_fattr *fattr)
-+		      const struct smb_sid *pgrpsid, struct smb_fattr *fattr,
-+		      bool strip_nfs_mode)
- {
- 	int i, ret;
- 	u16 num_aces = 0;
-@@ -431,10 +432,12 @@ static int parse_dacl(const struct mnt_idmap *idmap,
- 		if (ace->type == ACCESS_ALLOWED &&
- 		    ace->sid->num_subauth == 3 &&
- 		    !(compare_sids(ace->sid, &sid_unix_NFS_mode))) {
--			fattr->cf_mode =
--				le32_to_cpu(ace->sid->sub_auth[2]);
-+			if (!strip_nfs_mode) {
-+				fattr->cf_mode =
-+					le32_to_cpu(ace->sid->sub_auth[2]);
-+				nfs_mode_found = true;
-+			}
- 			fattr->cf_posix_mode = true;
--			nfs_mode_found = true;
- 		} else if (pownersid && smb_sid_equal(ace->sid, pownersid)) {
- 			acl_mode = access_flags_to_mode(fattr,
- 							cpu_to_le32(ace->mask),
-@@ -499,7 +502,34 @@ static int parse_dacl(const struct mnt_idmap *idmap,
- 				((acl_mode & 0700) >> 6) | 0004;
- 		}
- 	}
--	if (fattr->cf_posix_mode) {
-+	/*
-+	 * On non-POSIX creates, strip NFS mode ACEs from sd so
-+	 * ksmbd_sd_encode() does not persist them in security.NTACL.
-+	 * Only ACCESS_ALLOWED ACEs with exactly 3 sub-authorities are
-+	 * stripped; ACCESS_DENIED NFS mode ACEs used by modefromsid
-+	 * clients are left intact.  When stripping removes all ACEs,
-+	 * mark the DACL absent so set_info_sec() skips storing it.
-+	 */
-+	if (strip_nfs_mode && fattr->cf_posix_mode) {
-+		unsigned int j = 0;
++static void rcu_preempt_deferred_qs_init(struct rcu_data *rdp) { }
 +
-+		for (i = 0; i < sd->num_aces; i++) {
-+			if (sd->aces[i].type == ACCESS_ALLOWED &&
-+			    sd->aces[i].sid->num_subauth == 3 &&
-+			    !compare_sids(sd->aces[i].sid,
-+					  &sid_unix_NFS_mode))
-+				continue;
-+			if (j != i)
-+				sd->aces[j] = sd->aces[i];
-+			j++;
-+		}
-+		sd->num_aces = j;
-+		if (!j) {
-+			fattr->cf_posix_mode = false;
-+			sd->dacl = KSMBD_ACL_ABSENT;
-+		}
-+	}
-+	if (nfs_mode_found) {
- 		ret = 0;
- 		goto out;
- 	}
-@@ -772,7 +802,8 @@ static void set_mode_dacl(const struct mnt_idmap *idmap,
+ #endif /* #else #ifdef CONFIG_PREEMPT_RCU */
  
- /* Convert CIFS ACL to POSIX form */
- int parse_sec_desc(const struct mnt_idmap *idmap, struct smb_ntsd *pntsd,
--		   int acl_len, struct smb_fattr *fattr, struct ksmbd_sd **psd)
-+		   int acl_len, struct smb_fattr *fattr, struct ksmbd_sd **psd,
-+		   bool strip_nfs_mode)
- {
- 	int rc = 0;
- 	const struct smb_sid *owner_sid_ptr = NULL, *group_sid_ptr = NULL;
-@@ -830,7 +861,8 @@ int parse_sec_desc(const struct mnt_idmap *idmap, struct smb_ntsd *pntsd,
- 	if (pntsd_type & DACL_PROTECTED)
- 		sd->control |= DACL_PROTECTED;
- 
--	rc = parse_dacl(idmap, sd, owner_sid_ptr, group_sid_ptr, fattr);
-+	rc = parse_dacl(idmap, sd, owner_sid_ptr, group_sid_ptr, fattr,
-+			strip_nfs_mode);
- 	if (rc)
- 		return rc;
- 
-@@ -1478,7 +1510,8 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
- 	fattr.cf_gid = INVALID_GID;
- 	fattr.cf_mode = inode->i_mode;
- 
--	rc = parse_sec_desc(idmap, pntsd, ntsd_len, &fattr, &sd);
-+	rc = parse_sec_desc(idmap, pntsd, ntsd_len, &fattr, &sd,
-+			    type_check && !posix_open);
- 	if (rc)
- 		goto out;
- 	if (fattr.cf_posix_mode && !dacl_requested) {
-@@ -1486,8 +1519,11 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
- 		fattr.cf_mode = inode->i_mode;
- 	}
- 	if (fattr.cf_posix_mode && !posix_open) {
--		rc = -EOPNOTSUPP;
--		goto out;
-+		if (!type_check) {
-+			rc = -EOPNOTSUPP;
-+			goto out;
-+		}
-+		fattr.cf_posix_mode = false;
- 	}
- 
- 	/*
-@@ -1520,7 +1556,23 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
- 		newattrs.ia_mode = (inode->i_mode & ~0777) |
- 				   (fattr.cf_mode & 0777);
- 
--	ksmbd_vfs_remove_acl_xattrs(idmap, path);
-+	/*
-+	 * On CREATE, if stripping removed every ACE and the DACL is now
-+	 * absent:
-+	 *  - If neither owner nor group was supplied, return -ENOENT so
-+	 *    smb2_open() takes the normal inheritance path.
-+	 *  - Otherwise skip ACL removal so inherited POSIX ACLs are
-+	 *    preserved; owner/group still apply via notify_change().
-+	 */
-+	if (type_check && sd->dacl == KSMBD_ACL_ABSENT) {
-+		if (uid_eq(fattr.cf_uid, INVALID_UID) &&
-+		    gid_eq(fattr.cf_gid, INVALID_GID)) {
-+			rc = -ENOENT;
-+			goto out;
-+		}
-+	} else {
-+		ksmbd_vfs_remove_acl_xattrs(idmap, path);
-+	}
- 	rc = mnt_want_write(path->mnt);
- 	if (rc)
- 		goto out;
-diff --git a/fs/smb/server/smbacl.h b/fs/smb/server/smbacl.h
-index b14bbae6ab4..5bf93216110 100644
---- a/fs/smb/server/smbacl.h
-+++ b/fs/smb/server/smbacl.h
-@@ -84,7 +84,8 @@ struct posix_acl_state {
- };
- 
- int parse_sec_desc(const struct mnt_idmap *idmap, struct smb_ntsd *pntsd,
--		   int acl_len, struct smb_fattr *fattr, struct ksmbd_sd **psd);
-+		   int acl_len, struct smb_fattr *fattr, struct ksmbd_sd **psd,
-+		   bool strip_nfs_mode);
- int build_sec_desc(const struct mnt_idmap *idmap, struct smb_ntsd **pntsd,
- 		   const struct ksmbd_sd *ppntsd, int addition_info,
- 		   __u32 *secdesclen, struct smb_fattr *fattr);
+ /*
 -- 
-2.53.0
+2.34.1
 
