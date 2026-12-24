@@ -1,102 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798141382;
-	b=uSCU26Ad0swFteZRR0Yrxe0lDasou0GozXIZWHGUXEOPg7KLKQUBZ30VLmmMvvFFesPy
-	 x3OVjZYL0RUe9ddcgfV3182WzK8Kwfs/Y6MUQCI9oGxswW0E/nlej7obRI+WhiL6+WWot
-	 MdjecX6sYcy5YmmixWcvGFAoEuow3LbqjTgvur/lrs2eNQ6tuCoCNiME1dp4Ro23fZhLk
-	 //EgcOLuyMTrapG+LwfvZEguHXznDHxef2A7jLUrjiSGMmoNbZPphGyCHWSSx/qQA+aLO
-	 yeEXlqQ48sZVNKttYJ4v80pKSUgKM6GYOaCqU9EM7yaCoZXUWra3+z4xqqIv7ZBAZfg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798141382;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=N449WyJh7qs1OO/voRi/iJO5ft4+0MYmJ8z2rI9gFgQ=;
-	b=2TptVdWUT3EPUyw6QoXfAO3QEMDXT9yh82b5g5w14/pqKlwp4vmIcU/t0EKZ3vaXlkcs
-	 BvbX4SuUjrEOSqYnyNcEPqXwKWvJp2sA927hOErPhJvug1BAFKQ1zpOlNKx1bKvS4iMWY
-	 +S8EyTVPFWRsq8Uz1rSQNc8qTHJsRLQWA9oVqwza8UVI85akQHhp04KfA6d+qsvkvyCpF
-	 esco3/xaX3m/M5NEioub0rGfnc7mKr8xuFis9vFxx1o9/1zMQZngXeV1DpTDCWMAZbqBn
-	 uCDpd0fx/ffRRY/YNOawk0DmbyQrmIhbXm6qdaTEPRmLkXCB2ZvwXlnCmrAVInmMaLA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=nRErkFkd;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.109
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798141718;
+	b=VlFOnQbmhgTn+sggEYXoEO5YiLi1QFBJtEtnnw5/RwU4q5CZCgGisSb7cTy6lvdWZuGl
+	 sNSkhbvqJ5LfgjxmDA8qWlWK/4tuB+iB5qJoj5UPlRZRXLNIwlrJVA23samzqNcKBTFGn
+	 w/CrTTnE+q6YCQk18Li+WxhXthWCJt+ZhAq7LimtfLQFI162/CBmFOhB+3JTNhDMeDXme
+	 buZl8XadzxjvvIt+En65dzdGRDdUPlFYvsKjQrR+5w1LuNpoO+MBR01L00mmNbCC52oYe
+	 g37WHNWQQjQtKVk/KxoqEJckuzUiMUsoozylMJBJuhFh4CWs3QvrpcCx0H8dGvH3/Bg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798141718;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient;
+	bh=hPaYjIQSPfAqeKN0awkp4h4xV6zHQl+0IWdQejhS60A=;
+	b=uu0YxYe/18nkp/nFDTgqSJcpk/fn+u7ysshcr4DcGKv2IwiY33beRUDSbEvzo+jXEVEf
+	 e/CCjjf1IwORhj+wznGXjzPLHSIGYA1pWOutmMdI9YFLCamdkffo8hTsQ4OhObD40XoP6
+	 qy8KNcqzK2wayDjTAHnsq79/bT6wHPBwWn+LBtYlBID/GYpeomfZlaMz/zqOhSbbBVbb9
+	 5altkDsMjGmBhR8z32ZfpZTY7F8tRSEHXjVtDWxJor7CQpzbeLYfkYfH1h7nDEV0juK43
+	 Ef5oamH4x5oqm9S5lo995k/DZhPt2QHRSqDz4prD2uGdN1/EO29ofQO0JlkaQZLt0ag==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bmak.me;
+	spf=pass smtp.mailfrom=bmak.me;
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=ed+CEikN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.109
+Received: from sender5-pp-e109.zoho.com (sender5-pp-e109.zoho.com [165.173.182.109])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B4F606A31F
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 19:43:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41B4F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD677606A320;
+	Thu, 24 Dec 2026 19:48:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD677606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=nRErkFkd
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a456f1491so1359811eec.1
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 11:43:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1798141381; x=1798746181; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=N449WyJh7qs1OO/voRi/iJO5ft4+0MYmJ8z2rI9gFgQ=;
-        b=nRErkFkdeft6iV5P9E+kNAU7FrKSZ6hu22hSwEL53FnMv730YXfumuGkl0o4nEkn0N
-         ev60rg+8wBYtmbCh8fivw3sKZkbE+foYpTluiZZHBFhfW1BJNa+toovH9HTboT3/mKSS
-         sugSu7HJM0OjZ5AUyqBUqtYmfNIkWNzHZRdddFV0Sie/d1k8Ylq6tn+9joI9tJy+67Jx
-         aOCMyhqIGMv/JAlnxLEDA7RJyN1Zj3WLjvq32Evw/VujptpEcA4Jng5BWHFuUpJUIkDQ
-         4dkSRux9xXrWoh1vMxOCNsTS0wFaFMJbjpoSncMMp19gsHyejRW2tK8zofu3qzHwDEzV
-         /0mw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798141381; x=1798746181;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=N449WyJh7qs1OO/voRi/iJO5ft4+0MYmJ8z2rI9gFgQ=;
-        b=HvGPKLAGITUOIpQfBfHaEVVVQo/i+cZv1hsi0XM5KUaE67E1JRNKVt7lQ+BpNlaG67
-         hTDpOB73otY7UFxCo5chNmxAPj/eBvpiMQV9e9Py+AYGBAJmIu1UFzHYlkz4WjOs/g1R
-         lhcz5gIl7fuBIcLULstTfXS/l+valkeS5hzK7rAVV+JlueGgEV/jsmSHz/avyzP0ADTc
-         TR2WPU/l4TlJC041p4dppCVfi7VVOWhX9jNeHVtNWX5d+VUSaA66eDv/WraZuqwWs67N
-         mrJZYmPZ+LoktSiUY2+pV6TMR8xRUz0ajy8IrSNjgmPgjkk3/uxfDnmL3zaiHUe2l0qP
-         3klg==
-X-Forwarded-Encrypted: i=1; AL+hErG8Xs+XB2f3TGsgPrJt2SIEIDMWxaybWmETbMSfqZRsYW8yKhMDkDUJbfnEg1Mm3Y9fZ09iFm4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPeEJZMXsP/Yqh3WjTMAhC4w9x3jduwNHFRyqhooHYEQ8s1LQY
-	Urv0Nqz83dGNOOiwAf0YWMrWRTRYrCKgtRGrmF19ufy4MeFRUVTa4msBJqqtek3URA==
-X-Gm-Gg: AZFdTZdKYN07IiDv9K3aJMXXp7MRzH2DWm6PnpxB360+chQhEnCTJHN+vZAIstf8qZk
-	qCkNRpaxjVZ/5WJtOP2PskcL+cGjgOM+AkIY0ELCA6g+FuxFC97XCfiK+4+0APmt6jeWLXDBSjt
-	kQ4mxzev46bri5CHPv2l3GmZPPVU9IgDZ/abUmUZWTH3R5R47nrfasV+RDu0i7f0UCfS5qczdRm
-	LXtsv5NVao5DzoS+8qSuR77fmSexmJhJys/KRYACuDlZt4tEltHjsYwgnWmjhEHmYQ3dgPsMNtD
-	d1QpTwu0C3/PhVppApACUke3/+9DdwF5WrnmPpiGCiidponQtzFz3qDy3gAmHNxayudrF8PIAOd
-	Cok2HGHmFreT2qsuckwCEYpqcBWj8KMGmDAvoxqO3pq7YZi5039uKgyXW3g253l9ihbk2z15db7
-	saxn6X0n1h3yLx6UvRht3hXIDZiCbAngIZdVdjpFSUjijD8mwpMEfklhLhwAH87NGL7+L7/TNkJ
-	WdOr6yquVGbN7Rb08WIMU62lcxjSoIaLgtuHdkLE7ckbmUcWXUiG7lVFYD/NpFIr3Umr3bzyZNO
-	h3+wL79rbjzlnuY/P76dZBOLqzDb42BtugGV8hgrLSM3Ana2HDVqrDmaRFKdIXZSERNXUt6ocz1
-	BMWJ64fNYlSI=
-X-Received: by 2002:a05:7300:5383:b0:38a:cbdb:36a2 with SMTP id 5a478bee46e88-38b277cf0c5mr14000502eec.24.1798141381286;
-        Thu, 24 Dec 2026 11:43:01 -0800 (PST)
-Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d15cbd6dcsm13115931eec.5.2026.12.24.11.43.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 11:43:01 -0800 (PST)
-From: Xiang Mei <xmei5@asu.edu>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	co+300a988eece0cda0@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
+	dkim=pass (1024-bit key, unprotected) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=ed+CEikN
+ARC-Seal: i=1; a=rsa-sha256; t=1798141694; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=YpMkUUibNr13HtjjB6rTFcY+vue/Qxc1eVka5cXFr75zUBv3RlTwD+qNBAu+6DTyJjeKlrfhYxdOGndiCazBorfXo/7XqBTPHkUVhPQwF/0mR/Hn1z2RonJ0R7TJix5mr+Vj2de0J3JfdrX6PWBwvgMlQNodhZ+NCeaiV8XyrXI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798141694; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=hPaYjIQSPfAqeKN0awkp4h4xV6zHQl+0IWdQejhS60A=; 
+	b=jtv2feCbeKQyLglGe0zSFXZwNLUzvjMGkr+Ndg63O1rKtDJ9QNdpd04ecgTtXzdZBSxQteco2gcJpIfXLVeCt6iXr77X0e4PLGAbs0yRqwcQghw9kat6j5ZyErxlGfa+ROSRRlfHaagwe6zKPLPSNXjvvXeppyWThjeH69dk7tg=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=bmak.me;
+	spf=pass  smtp.mailfrom=brian@bmak.me;
+	dmarc=pass header.from=<brian@bmak.me>
+DKIM-Signature: a=rsa-sha256; b=ed+CEikNygZ5/1Lhq/yZia3X1d55Xs43lL0vujKzhjlHW6T/x1jdWpSiQVLEyqY0zd+kDXUeuQQ4PfeODjlVCaFt1N3Eafpl+2B3wBWZRHUoO9IL1Ef+qhslzqH3iyfQdcI0SLnnqD9r9OEkjEJYD24a8HK2NEB2FY2Y+ylEp/A=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=hPaYjIQSPfAqeKN0awkp4h4xV6zHQl+0IWdQejhS60A=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798141692644692.9053774229825;
+	Thu, 24 Dec 2026 11:48:12 -0800 (PST)
+Date: Thu, 24 Dec 2026 11:48:10 -0800
+From: Brian Mak <brian@bmak.me>
+To: Jingyi Sun <1045704958@qq.com>
+Cc: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+	David Hildenbrand <david@kernel.org>, Pavee Zheng <pavee.zheng@gmail.com>, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
 	stable@vger.kernel.org
-Subject: [PATCH net] xfrm: do not let xfrm4_transport_finish() return -EINVAL
-Date: Thu, 24 Dec 2026 12:42:59 -0700
-Message-ID: <20261224194259.3815118-1-xmei5@asu.edu>
-X-Mailer: git-send-email 2.43.0
+Subject: Re: [PATCH RESEND] riscv: mm: make pud_leaf() only care about the
+ leaf bits
+Message-ID: <ay10-UVMJblwp4hf@bmak.me>
+References: <tencent_7367D11A5AF64E6FDC8F74BD2A6884C6E009@qq.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,71 +68,75 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <tencent_7367D11A5AF64E6FDC8F74BD2A6884C6E009@qq.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/298.138.61
+X-ZohoMailClient: External
 
-On !CONFIG_NETFILTER builds xfrm4_transport_finish() returns
--iph->protocol to ask its caller to resubmit the decapsulated skb as that
-protocol.  The IPsec protocol multiplexers in net/ipv4/xfrm4_protocol.c
-read a handler return of -EINVAL as "this handler did not take the
-packet", and EINVAL is 22, so an inner protocol of 22 makes the resubmit
-directive indistinguishable from a decline.  The loop then passes an skb
-that xfrm_input() has already consumed to the next handler, which reads a
-stale XFRM_SPI_SKB_CB() and dereferences an attacker-controlled offset in
-xfrm_input_state_lookup().
+On Thu, Dec 10, 2026 at 07:23:39PM +0800, Jingyi Sun wrote:
+> Since commit c3cc2a4a3a23 ("riscv: Add support for PUD THP"), riscv can
+> map huge PUDs, e.g. 1G pfnmaps of VFIO BARs. mprotect(PROT_NONE) on such
+> a mapping goes through change_huge_pud(), which writes back
+> pud_modify(pud, PAGE_NONE). PAGE_NONE does not have _PAGE_PRESENT, and
+> pud_leaf() requires pud_present(), so afterwards pud_leaf() and
+> pud_trans_huge() return false for an entry that still maps 1G.
+> 
+> Core mm then treats the leaf entry as a pointer to a PMD table:
+> 
+> - munmap(): zap_pud_range() skips zap_huge_pud(), and
+>   pud_none_or_clear_bad() reports "bad pud 00000001000001e2." and clears
+>   the entry.
+> 
+> - mprotect() back to PROT_READ|PROT_WRITE: change_pud_range() calls
+>   change_pmd_range(), which uses the physical address of the 1G mapping
+>   as a PMD table. For a BAR that address is not in the linear map, so
+>   the kernel takes a paging fault at 0xff60000380000000 (the linear map
+>   alias of the BAR) and oopses:
+> 
+>     epc : change_protection+0x498/0xf74
+>      ra : change_protection+0x2e4/0xf74
+>     [<ffffffff80263f4e>] change_protection+0x498/0xf74
+>     [<ffffffff80264c18>] mprotect_fixup+0x1ee/0x32c
+>     [<ffffffff80264f96>] __riscv_sys_mprotect+0x240/0x344
+> 
+> pmd_present() already treats _PAGE_PROT_NONE as present, so PMD-sized
+> mappings are fine. x86 had the same problem with PUDs and fixed it in
+> commit 144bb0aee33a ("mm/x86: make pud_leaf() only care about PSE bit"):
+> PROT_NONE entries must still be reported as leaves. Do the same for
+> riscv and only check _PAGE_LEAF in pud_leaf(). pud_present() is left
+> alone, so pud_access_permitted() and GUP-fast still reject PROT_NONE
+> PUDs.
+> 
+> Reproduced in QEMU (riscv64 virt, Sv57) on v7.3-rc2 and on mainline as
+> of 2026-11-19 (v7.4-rc3+), with an ivshmem-plain device (2G BAR) bound
+> to vfio-pci in no-IOMMU mode. The reproducer mmaps the first 1G of BAR2
+> at a 1G-aligned address and touches it; vfio-pci dynamic debug shows
+> vfio_pci_mmap_huge_fault() with order 18 returning VM_FAULT_NOPAGE.
+> Then:
+> 
+> - mprotect(PROT_NONE) + munmap(): "bad pud" in 3/3 runs, 0/3 with this
+>   patch;
+> - mprotect(PROT_NONE) + mprotect(PROT_READ|PROT_WRITE) + access: oops in
+>   3/3 runs, 0/3 with this patch (the data is read back and written
+>   normally);
+> - mprotect(PROT_READ) + munmap(): no "bad pud" (control).
+> 
+> x86_64 with the same reproducer shows neither problem.
+> 
+> The issue was found with a research static analyzer for
+> cross-architecture inconsistencies and confirmed with the QEMU
+> reproducer described above.
+> 
+> Fixes: c3cc2a4a3a23 ("riscv: Add support for PUD THP")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jingyi Sun <1045704958@qq.com>
 
-xfrm_input() always consumes the skb, so it must never return a value that
-means "declined".  Skip the shortcut for that one protocol number; the
-packet is still delivered, via the xfrm4_rcv_encap_finish() path below.
+Seems Pavee Zheng has a series that would also fix this a bit more
+broadly:
 
-  BUG: unable to handle page fault for address: ffffed102419c754
-  #PF: supervisor read access in kernel mode
-  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-  CPU: 1 UID: 1000 PID: 199 Comm: exploit Not tainted 7.4.0+ #32
-  RIP: 0010:xfrm_input_state_lookup (./include/net/xfrm.h:2008 net/xfrm/xfrm_state.c:1258)
-  Call Trace:
-   <IRQ>
-   xfrm_input (net/xfrm/xfrm_input.c:595)
-   xfrm4_rcv_encap (net/ipv4/xfrm4_protocol.c:84)
-   xfrm4_udp_encap_rcv (net/ipv4/xfrm4_input.c:168)
-   udp_queue_rcv_one_skb (net/ipv4/udp.c:2461)
-   udp_queue_rcv_skb (net/ipv4/udp.c:2501)
-   udp_unicast_rcv_skb (net/ipv4/udp.c:2650)
-   udp_rcv (net/ipv4/udp.c:2727)
-   ip_protocol_deliver_rcu (net/ipv4/ip_input.c:207)
-   ip_local_deliver (net/ipv4/ip_input.c:268)
-   ip_rcv (net/ipv4/ip_input.c:623)
-   __netif_receive_skb_one_core (net/core/dev.c:6504)
-   ...
-   process_backlog
-   __napi_poll
-   net_rx_action
-   handle_softirqs
-   </IRQ>
-  Kernel panic - not syncing: Fatal exception in interrupt
+https://lore.kernel.org/all/20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com/
 
-Cc: stable@vger.kernel.org
-Fixes: 3328715e6c1f ("xfrm4: Add IPsec protocol multiplexer")
-Reported-by: co+300a988eece0cda0@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
----
-A PoC triggers the crash on a stock latest upstream kernel.
-
- net/ipv4/xfrm4_input.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/net/ipv4/xfrm4_input.c b/net/ipv4/xfrm4_input.c
-index f6f2a8ef3f88..eea188b74e18 100644
---- a/net/ipv4/xfrm4_input.c
-+++ b/net/ipv4/xfrm4_input.c
-@@ -55,7 +55,7 @@ int xfrm4_transport_finish(struct sk_buff *skb, int async)
- 	iph->protocol = XFRM_MODE_SKB_CB(skb)->protocol;
- 
- #ifndef CONFIG_NETFILTER
--	if (!async)
-+	if (!async && -iph->protocol != -EINVAL)
- 		return -iph->protocol;
- #endif
- 
--- 
-2.43.0
-
+Thanks,
+Brian
