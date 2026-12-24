@@ -1,67 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.128
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798123962;
-	b=Bv5JBwzZ7X0K39GcP1zzRb7BteMeuIu1o689qFJPCZcZKaLXyXNAoLtFsc0E7Jhqfj+u
-	 Am+RTqxiAi9LKQrsZcYTrGGV6QJsZZoD6Tr3lEQ+Gg5wXEaCyDVIHP3Pr+6P3sve95g6m
-	 9ys2nGbwH3WSuaPtHRkyBK76JDQSt+ra9EEWG6iKSK9jIqPimt2IsvyN673Y/ZY2hBndt
-	 fuC9nAvpnbdQ+nA50v1AQ2dlAUdTYxvRzSU0FXm4e705L/+nTLeHMUdvniwYVhsE0SIzc
-	 VlCmcXp2sGeY/ztE4TMO+6yHU8QLfBS+/WBfrxBXiaFYg/xwnf045hkosSmhI5C3y/A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798123962;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=wvOty0MbqvBh27NIdQKJSNbA7YoR/Y/NzyesWxG7V2c=;
-	b=TH5g7sqRv1GXN9cNSuulQqBP5fi7pC+CPmyTix2Mtz5GiCWWjgdxlSp6SJH8+onDg7p+
-	 vcm9jvesjwLVlww30+DmpqQynUdnFh+rVDINSQ2hXXfYPKpVYyG6flecok4EN743RatTW
-	 BQxvJJmyQ9nnQyd2uMsBIFb7Kjv+Cs1wSodc+bNK4NFLTvOyFuqrJos4eUyXy0ekcKxeH
-	 zC5ioIZORf3FlMvc+FthdaGMGtWycgwZyKHV4tbemy8uFkIo2bw6/xPat1xPqSQkY5G3l
-	 ctaHGLPy5XxB/O5wwVIVIiS1SSv1QavdWLvbi1CyvtJQ6ujwVj0wHtU5T03QosyBF7g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=smail.nju.edu.cn;
-	spf=pass smtp.mailfrom=smail.nju.edu.cn;
-	dkim=pass header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=hijJgSuL;
-	arc=none smtp.remote-ip=54.254.200.128
-Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798124193;
+	b=5Eja3dzGA/zdtap000+10KnZFvo08CNSMFKOPCu4goPJyRJLNj7AUcd30mgjqWiBbTLl
+	 xEu2LsTzNz6trSXpQiU/vO10TLMx/xmRzJakmIzk02SzpCn89tA5e8mhxrqdBwMno7tA8
+	 1upZzuDaJPJOrEAYXzIK4uqZK+OiVY0+58H4culsrCzuw/FpmJuYJVPZfA2uoRvm3hgF+
+	 dvTtvEK6nVPDWJku+G1719L/huOyj9iZzUKjp15fNRELtxIZkZlEOL24bmN3vU59S2T08
+	 /H0I4AiJ8zGugr+8bEWsA5he1cUuMxEmWP4q7GfFy5ROd7VQPT0GjKWvU2/FIwRKsDw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798124193;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type;
+	bh=NRYzr5gxrXTskK/sHeje9xb9fR10fNihNUknH6QlGZo=;
+	b=yIe1OxzKJ7Rcl47js7U5oetvW0YysH5ib+4q53UMbzzsKB6gWjuFkZn18F/D2oi6R+vX
+	 pwiZJwhl7XIoTbfpKu60VkRS0/PV1qpwsacYzGLSX9Rk542frFpiDii0X55L7cvHDSDlc
+	 ePk1kut+tVw5nCmzpJucurfLcIw9uKeMy+pOVyLOjfMTCfxW0oFmR2DcD6R9JNJY/P845
+	 a1FKdQe4nibU3MZH/3NPGU3f+irsGT4Z2rU/8OauSJO76bEc48ivRy7efR5B+eY6HPyt9
+	 WC3xpKuLq+od1X02NqOEiLsSQaPrhWHNFoj+X+wZ+Mqi2sWSV9P6xmM73ELs/9SovTA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JQ8Zq6ZV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
+Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1B89606A321;
-	Thu, 24 Dec 2026 14:52:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1B89606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=smail.nju.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=smail.nju.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE20D606A320
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 14:56:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE20D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=hijJgSuL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
-	s=iohv2404; t=1798123875;
-	bh=wvOty0MbqvBh27NIdQKJSNbA7YoR/Y/NzyesWxG7V2c=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=hijJgSuL0zrzVHLZTdUpYYsaJIRIiRjBLE91z4FHq/EPCGkjxGDxiJOLqm3uut6aB
-	 l0/KWUiJ/+ENsaiHN5inHYM1Z+5ZLym7EvPyndA/weMuMDq3I5AvyYVbC1uJcHh3ah
-	 gx/alE4LcQJ3mLRN14qRL/XNEc6xUUBWl7YlNWTE=
-X-QQ-mid: esmtpgz14t1798123870t770c8656
-X-QQ-Originating-IP: TAbGxZ8J5Ilmcs1JfxHGcAKM1x8e2t5gneVNbp4PGNY=
-Received: from hepeiyang-vm.wu.lxd ( [36.152.24.145])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 24 Dec 2026 22:51:07 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 12483243697949252016
-EX-QQ-RecipientCnt: 7
-From: Peiyang He <peiyang_he@smail.nju.edu.cn>
-To: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>
-Cc: Phil Sutter <phil@nwl.cc>,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	Peiyang He <peiyang_he@smail.nju.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH nf] netfilter: nf_tables: unbind offloaded chains in __nft_release_hook()
-Date: Thu, 24 Dec 2026 22:50:47 +0800
-Message-ID: <C1B67144849223C0+20261224145047.226785-1-peiyang_he@smail.nju.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JQ8Zq6ZV
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3c29300ebadso21773551fa.3
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 06:56:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798124191; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Y/lnY4K7+kFOBPJoFhpQJyjB8kzJX5MVqfiVuGfLYYaI2K7kxmdBDOeZMnWlbNlz24
+         fBhtoqnUUaeJg3cYgH06Qk+9vxwpbiU43ZorD9WSOycjUuZkuFuajAc/7Nk6N/T7Sm84
+         qH5TKLvquo7O6QzZje5CUzNTV6ne0nBM+/fNSEpsPWYZZCp4yFeH000e39UTIlz+TvkQ
+         hxDyVHLTeR00APcpLf/G1ec2GIWUfwGyUbY/o7pSdUFDEDBbrlP/9Ilbhwa9AfwY60CU
+         cI9vWuKmelU6F/j5D8svpOT8XPJdZT4WCpntS13dP1J7JYTsbjQuZmSWSwPTmoa0IhiO
+         ZbeA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=NRYzr5gxrXTskK/sHeje9xb9fR10fNihNUknH6QlGZo=;
+        fh=XZlsC/1bSIXry/nSwUDzfWTtFWywKFN911FzEkFsBjs=;
+        b=cP9d3Y65pr2vw6Zesf3xwg5hKV5EdZcIVORjUq3gr3ubpE3mWkVAZsw7QMXovmpoVM
+         EGKiGmwbCX5EDoK6iFR8n0kS1oQMXM32zSklQm98+LtIUlUABU+IFTvO3ADIvCz6hO2E
+         GWUGPFhW5wHe/QPCfyKR8Hq8bdazhonv2DOW4cZ5W45Qg3UCLi5dW1qsbsSARGRRAzJ4
+         rkqaui7JP3Ms1Unk6/+DA0CYT8axcz3wfOAAZCfSTPrhIF2kCAx9SwexqfWAMkyFoojL
+         xSVNeIhgzXC5zmQNwB9cjECn+A5cOFOC/uEBN5ewV2x2D8Dc9kK4MuEPxz7UdY6GBDby
+         bigQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798124191; x=1798728991; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NRYzr5gxrXTskK/sHeje9xb9fR10fNihNUknH6QlGZo=;
+        b=JQ8Zq6ZVq0SdII0TrGiFskG4bGz+wZpfecSxTow3pZe99PLMCX4cc5pDhLuV04pIEk
+         rzjBCTdBUv/LhXPit12tsP/kbGsX0ORKPSq9x3Jbo7RlHWX15x9fWAv48wZ2IqZeI1tj
+         UZTFPDXgihZpFnj2TOmKXufQxrc/9Lj94kNZmLzfvmHIJsmUQUH09+0bjzlveF+7wv2g
+         /Vcms05PhrLnWPCTbApkwYCf7p8YW2FiSMaveYigi63pwj1biGpPjkIFF7jnVI0faN+s
+         ELWTEYFuLw+J7PTjwA/AukfLvZAkpto1f4GfbyjOG9+Lp5olCglqxZBf2VGTt4L3AOpZ
+         6iqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798124191; x=1798728991;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=NRYzr5gxrXTskK/sHeje9xb9fR10fNihNUknH6QlGZo=;
+        b=x9OFeoNjIxHFZghLzZVavfveLm6tqcDx9r2zYhIeRMXbI/KMPyDhkK/vS6mbUF37xh
+         +UWTdP25EJ4rbxt70HOKxZzmFOaDPrQbqLEvJHSs2+CwbfqoGG/AfwNlS1DLPN+JOfIY
+         6ozrEvOU8GuYW+Apib6MOhZLNRaxsa8mNnuJSnoN4Pfj+oJvRtRoUT2Uk/4MN+pLwkch
+         bJFYsAnunjqeiVSDkw7PV2xNtAziezWh8wAeEMTSH5lCMi2mv14YFjWMD711DKFD7Yp2
+         xlOW8zDbJaaQ+vVpWdVHslt4Kte0MEB9WTeokq4A2q+BkAjMlpjIIGIRErRJnu+JzmTh
+         NCJg==
+X-Forwarded-Encrypted: i=1; AL+hErGtvpaw6egt7NEWDtAiBaYFDzZWqKPjOwRZwVoRq/Ux1/dJhADxPeW3u9z02s9DODaBIq2ALAs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF29eGaV/Rs2HjhQisOO+uET8ERv9+jryX5A54hQAwuiJZXkIGs
+	qhcU+RcQ6kEcsU5m75YcB44OUjiQp8FVY3C7+TGm++lx2wx0aIWPkzSpytTijEEYWcvt7zer0XT
+	U5oY9FgD7geQWyykkPgdFxCAWN1W0RugcqvtX
+X-Gm-Gg: AZFdTZdUukwNS34pxZKlR0Y8VbrZW9XmvRFFfoBSFXzge/ge7WfRhvRsWX1Dcn8WvO8
+	nbILf1YWNGPoTcHZhSOmIe4BhsThy7afd5PmVNsgKkMVFByRGamsRjTXYTgX0vGCr02Sv3MpnyJ
+	yryPeQk5A8NDNgc4GUsPfm0Kr811REq2SBr0ZSir2Nd3S65paB/+9atGhC/zjRekZasdnxE2zSf
+	nJEqZg6p7jWQhzqAoarkftBXiYgru1wbbRpewkcybH6xVxnF4Wn6gyslt/B86vVK7uD+GhgbeSc
+	yzQXmxFIIR3i0dU3hPbmS1aoy7UZV2dhjQlTQvUaAXloe2k18cHdg2M6/CW8f+apN2aRpiW4q3T
+	s7pTg/ylTzHXHfTx5Hro5GAw6PrvpDHtqKeNDS5ZPj0H4f0ZBbMuAgECPiA==
+X-Received: by 2002:a05:651c:2106:b0:3bc:cff7:2e8f with SMTP id
+ 38308e7fff4ca-3c25367e384mr23119851fa.9.1798124190811; Thu, 24 Dec 2026
+ 06:56:30 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 24 Dec 2026 09:56:30 -0500
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 24 Dec 2026 14:56:05 +0000
+From: "#" <andrey.vd@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,124 +106,76 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
-X-QQ-XMAILINFO: Mn6sU2dhbGGPpEJbSdjlhw5yVpUuOlT1TtFnuHk2J26biOIW8i8dTFyE
-	KWUVlBPRw5epmTI8SOMXjL6UOPSE2uk0mIz/wuraRKNXE+EteJRmFI2VaCkq/WmiLTlj6MG
-	tespSWTltScCe5p5SZNlE66uIypdeF2ukIBAE51/ilGudBlnDISZsb6L4FGtMRaLcETDxNv
-	mqvLTm311P1MumUUcMaV2Nq0ikr45SIbTkm8NCadIHsedDkwdjYJgQHIS82dx+Fp+elXNUO
-	eRw7dfjlMsCzGPoEXnP0WotANs8n1upG/D0kCgoLAwckecDKE5FgKaGgTQyyNr/rIL4tAZL
-	FcBT4qsqcB+QsRfNbflMymT6efwcQwYdV9xnix2hfeebWbWJnlwNTexxhm6qArHmZd4nrL0
-	jfk5n1gL9jPDOcN7NLvABvwbqlpKxpMUzE3seVa7Y/fJA2dsc9HfYY4jz5vlOYt5WbHErva
-	MnVPbyovH9SLb6Ws0fbsRTz3Aiy7vOpXBDASDFwS5xwA5HNgMxvMvyut4ouK6Xa5bgWAwRM
-	Gp337tNCJQatKdJekhJ/huwB/qeeeXpsVbNBh0l/nW26iOU/0diw1GntdKNMx6HzD+bf5qA
-	OEvagg5pCDPFO51BhJEVRktXk2vCsJeZuK6bhXVKAPIMksn0p6afS1PVUMicl0XUFKAZm3Q
-	q/PWlQo+0shSVfBLucmo2BzigWGBaxgOHM3XDPrzo2iCLP0RIUFc0L0gnCKvMpWJq1TqDd4
-	zg24IdWSB7HjJ1sJkO1RGVqLiz50bmp0RCM5Xs4D3MEiKJjjsDPU8VKgATUUTvkJlc10b4Z
-	46p9kSdU0qkhD4uK8ai5DpzOaGTwfwS9Idwht4B06rQAKvVyZT7g3Bd5pi+MEazfJL6JH/1
-	mPq3bgoDD71dyenUwt5rA5EUF8VsjLrk/mmN3E1C+YrO+jdN46vYNlsChWf+8rrt1evYsrY
-	TMlSsJXvsa7RYVjWHRm92K2frSULkEByhqRLem/72kW5cPqcjx+jb546MjeHpTY2aD3ira3
-	bOpALescyCwoQGrl2vhC6w6pa6k8m+OJkxZibYSCfqrKdKcp8Y
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-X-QQ-RECHKSPAM: 0
+Date: Thu, 24 Dec 2026 09:56:30 -0500
+X-Gm-Features: Aa3M54ojbqp_i1lMrpIzQ9d7j0oa9M7KZraUQjy1SOQvVxc0rNThgozbQgJQyps
+Message-ID: <CAH5G9bCRmYMA0jY1VQhjWw=K5yW33NRJkvViuZyJ0feXJqO7SA@mail.gmail.com>
+Subject: [PATCH] leds: trigger: netdev: restrict notifier to init_net
+To: lee@kernel.org, pavel@kernel.org
+Cc: griffin@kroah.com, linux-leds@vger.kernel.org, netdev@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-When a base chain with NFT_CHAIN_HW_OFFLOAD is created in an
-NFPROTO_NETDEV table, nft_flow_rule_offload_commit() binds a flow block
-callback to each attached netdev at transaction commit, regardless of
-NFT_TABLE_F_DORMANT. During normal deletion via NFT_MSG_DELCHAIN,
-nft_flow_rule_offload_commit() invokes nft_flow_offload_chain() with
-FLOW_BLOCK_UNBIND to tear down the offloaded rules and remove the flow
-block callbacks from the driver.
+From: Andrey Vdovicenko <andrey.vd@gmail.com>
 
-However, unlike flowtables in the same function, __nft_release_hook()
-only calls __nf_tables_unregister_hook() for each chain and never
-unbinds hardware offload blocks. This path is reached when a
-non-persistent table owned by a netlink socket is released in
-nft_rcv_nl_event() on socket close, or when a network namespace exits
-in nf_tables_pre_exit_net() for tables without an owner. The subsequent
-call to __nft_release_table() frees the base chain while its flow block
-callbacks remain registered in the driver. This leaks the flow block
-callbacks and any offloaded rules, causes subsequent FLOW_BLOCK_BIND
-attempts on the same device to fail with -EBUSY, or -EEXIST in drivers
-that reject duplicate bindings, and leaves dangling basechain pointers
-in indirect flow block callbacks and flow_indir_dev_list entries.
+set_device_name() resolves the monitored interface exclusively in
+&init_net via dev_get_by_name(&init_net, device_name), but
+netdev_trig_activate() registers a global netdevice notifier that
+receives events from all network namespaces.
 
-Make nft_flow_offload_chain() non-static and call it with
-FLOW_BLOCK_UNBIND in __nft_release_hook() for NFT_CHAIN_HW_OFFLOAD
-chains in NFPROTO_NETDEV tables before __nf_tables_unregister_hook()
-releases the chain's hooks.
+When a container runtime (e.g. Podman, Docker, LXC) or `ip netns`
+creates a virtual interface inside a non-init namespace whose name
+matches a monitored host interface (commonly "eth0"), the NETDEV_REGISTER
+or NETDEV_CHANGENAME event matches trigger_data->device_name and
+replaces trigger_data->net_dev with the container's interface.
 
-This bug was discovered by manual code inspection after observing
-that syscalls expected to succeed kept failing during Syzkaller
-fuzzing. The bug itself does not trigger a crash or warning that
-Syzkaller can detect.
+This breaks hardware-offloaded LED validation (validate_net_dev()),
+overwrites supported_link_modes so link speed sysfs attributes
+disappear, and when the container stops, NETDEV_UNREGISTER clears
+trigger_data->net_dev to NULL, leaving the host LED permanently off
+until device_name is rewritten.
 
-To reproduce:
+Use register_netdevice_notifier_net(&init_net, ...) and
+unregister_netdevice_notifier_net(&init_net, ...) so the trigger only
+receives events for devices in init_net, matching the existing
+dev_get_by_name(&init_net, ...) lookup and avoiding unnecessary
+notifier callbacks for container namespaces.
 
-  1. Create a netdevsim device via /sys/bus/netdevsim/new_device.
-  2. Open a NETLINK_NETFILTER socket and sendmsg() a batch with
-     NFT_MSG_NEWTABLE using NFPROTO_NETDEV and NFT_TABLE_F_OWNER
-     without NFT_TABLE_F_PERSIST, and NFT_MSG_NEWCHAIN for an ingress
-     base chain with NFT_CHAIN_HW_OFFLOAD on that device.
-  3. close() the socket to release the table via NETLINK_URELEASE.
-  4. Repeat step 2 from a new socket on the same device; the commit
-     fails with -EBUSY, while another netdevsim device succeeds.
+When a monitored device is moved out of init_net into another
+namespace via dev_change_net_namespace(), the kernel emits
+NETDEV_UNREGISTER in the old namespace (init_net) before moving it, so
+trigger_data->net_dev is still released cleanly.
 
-Fixes: c9626a2cbdb2 ("netfilter: nf_tables: add hardware offload support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
+Fixes: 06f502f57d0d ("leds: trigger: Introduce a NETDEV trigger")
+Signed-off-by: Andrey Vdovicenko <andrey.vd@gmail.com>
 ---
- include/net/netfilter/nf_tables_offload.h | 2 ++
- net/netfilter/nf_tables_api.c             | 6 +++++-
- net/netfilter/nf_tables_offload.c         | 4 ++--
- 3 files changed, 9 insertions(+), 3 deletions(-)
+ drivers/leds/trigger/ledtrig-netdev.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/include/net/netfilter/nf_tables_offload.h b/include/net/netfilter/nf_tables_offload.h
-index 14c427891..99547b8e2 100644
---- a/include/net/netfilter/nf_tables_offload.h
-+++ b/include/net/netfilter/nf_tables_offload.h
-@@ -103,6 +103,8 @@ int nft_flow_rule_offload_commit(struct net *net);
- 	memset(&(__reg)->mask, 0xff, (__reg)->len);
- 
- bool nft_chain_offload_support(const struct nft_base_chain *basechain);
-+int nft_flow_offload_chain(struct nft_chain *chain, u8 *ppolicy,
-+			   enum flow_block_command cmd);
- 
- int nft_offload_init(void);
- void nft_offload_exit(void);
-diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
-index b184c739c..426072616 100644
---- a/net/netfilter/nf_tables_api.c
-+++ b/net/netfilter/nf_tables_api.c
-@@ -12047,8 +12047,12 @@ static void __nft_release_hook(struct net *net, struct nft_table *table)
- 	struct nft_flowtable *flowtable;
- 	struct nft_chain *chain;
- 
--	list_for_each_entry(chain, &table->chains, list)
-+	list_for_each_entry(chain, &table->chains, list) {
-+		if (table->family == NFPROTO_NETDEV &&
-+		    chain->flags & NFT_CHAIN_HW_OFFLOAD)
-+			nft_flow_offload_chain(chain, NULL, FLOW_BLOCK_UNBIND);
- 		__nf_tables_unregister_hook(net, table, chain, true);
-+	}
- 	list_for_each_entry(flowtable, &table->flowtables, list)
- 		__nft_unregister_flowtable_net_hooks(net, flowtable,
- 						     &flowtable->hook_list,
-diff --git a/net/netfilter/nf_tables_offload.c b/net/netfilter/nf_tables_offload.c
-index 48b9e58e0..38391a9ac 100644
---- a/net/netfilter/nf_tables_offload.c
-+++ b/net/netfilter/nf_tables_offload.c
-@@ -497,8 +497,8 @@ static int nft_flow_block_chain(struct nft_base_chain *basechain,
- 	return err;
- }
- 
--static int nft_flow_offload_chain(struct nft_chain *chain, u8 *ppolicy,
--				  enum flow_block_command cmd)
-+int nft_flow_offload_chain(struct nft_chain *chain, u8 *ppolicy,
-+			   enum flow_block_command cmd)
+diff --git a/drivers/leds/trigger/ledtrig-netdev.c
+b/drivers/leds/trigger/ledtrig-netdev.c
+index 5b01324..e93acf7 100644
+--- a/drivers/leds/trigger/ledtrig-netdev.c
++++ b/drivers/leds/trigger/ledtrig-netdev.c
+@@ -775,7 +775,7 @@ static int netdev_trig_activate(struct
+led_classdev *led_cdev)
+
+ 	led_set_trigger_data(led_cdev, trigger_data);
+
+-	rc = register_netdevice_notifier(&trigger_data->notifier);
++	rc = register_netdevice_notifier_net(&init_net, &trigger_data->notifier);
+ 	if (rc)
+ 		kfree(trigger_data);
+
+@@ -786,7 +786,7 @@ static void netdev_trig_deactivate(struct
+led_classdev *led_cdev)
  {
- 	struct nft_base_chain *basechain;
- 	u8 policy;
+ 	struct led_netdev_data *trigger_data = led_get_trigger_data(led_cdev);
+
+-	unregister_netdevice_notifier(&trigger_data->notifier);
++	unregister_netdevice_notifier_net(&init_net, &trigger_data->notifier);
+
+ 	cancel_delayed_work_sync(&trigger_data->work);
+
 -- 
-2.43.0
+2.56.1.windows.2
