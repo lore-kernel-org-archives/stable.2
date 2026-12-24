@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798136234;
-	b=JpJnNFDn4NgnR42dibZqSp+oNipOF+Zaa/w477/jeS72fjUCZn5vneICuOnqOGTbSAt+
-	 PWeJhTIu9fsD34YvkTN133bAZLZkEL5Fbg4fsRRgsk7LfJAwVZQYG4poImBoTqFOXehGd
-	 JyDT8a5JfpD8atIevukBwEsRPJxn/qX6nPJhjY8q9pt6D/Kqt70EK0syL0EbFIQK6cKBP
-	 8ce7bARps8Hrjv6d8RZ599aahozu225PLm3GtzlZ9CdnREGcMyRS8izzDrpUpROBJmjDw
-	 G/TAlfzJxIvTIpLicjJd+mseuzfBANjwR7NaAe+slnWOmvRpbvFk57NqIdltL3yq7rQ==
+	t=1798136524;
+	b=kNWYy5eQA35tHwio7JaL3UaRl1TUjkTWXCvIxnyey6epv4575xf7PvFmpRXolgW2G4rI
+	 jJfv2vfqHyJV2iiTokMyyIhBql3ri32i1XfnSwRzJNxA3DYaKQoMnGyVhMfLu2fBe98pB
+	 IaRT09+n81LFm7XQAuAIjaSh6f4AEzxPKEG1PSl5qh+8AuPvK1vhsFARtICyezTUhPJdZ
+	 nbntbtmgFdrWIQVgoY3UI+3vT9PbcOTrEeCaC51ZQL6+QN88hp33nxSP5m/+WwYvvaltX
+	 extQ6dN8gy43SYl0heygDwIRwHkAtRvlY6N+UMepZQtmiBLoyJcYGFMsZDtOQ2HuTjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798136234;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=RdsLPNWdTK1z28iwgoNFg/ee2dnXj2afnlfFDffk/MM=;
-	b=sgNGJgcu4hJmsiK8eWxdmvb2pu/vQDI42DG5rilvjn/wVHxpxZaHxn7xnphg2Uh8kJmZ
-	 UAli3rsIUyiD62zjGv2/wytr9rRP4qP+dRpPe/LGlKZnB81hNQ7pfYNg5eD5xUzu1aXPD
-	 JZIElclWxt+fMxzItTgNsXD4DSJcB0CFxIXJeUrtFvKzh9r3eMkEiuh6nWYEJWwyr0gcF
-	 BCoqd/YOQ6qeoTOfY34yGHNhtzERFbMRSWPwBOajRuIuFCydZ+Bhb937Pb+R/3Q8sFqAH
-	 gfI8E/oogSFZ/cNmHQIPrpdNYzWlTfX/NliOvl9FM+PPs0vd4b5V5b0S7e5KueYvyMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798136524;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oi7Rg545PLCI4PQ8PMU/EcNe0rSWa430PHh6yoeA+BA=;
+	b=XTLl+6+O4NEwgXwCkAqbBuAn47ZixZTLdUWPjZzUHEO/Rwswv47QpefzlAaRIYl0sPLW
+	 KjCg28L8YvqdXGtrJMoJVHSqg0khKGI0DaoWqFVWjG/7+up12xugFiFOECTmdGWxUC5HM
+	 1YLXH34rqkGm4pQa+29mSg5Y7oGJyFzqOU20lgxUF6aysX8AMO9DAf1eWTv8lP91ew+z9
+	 2EDfd/4I0gZsu37Unf2yBXSdisTj4DrIGAjrrF24Tn6erbeKfyhxFp9aRfKIgOvjjGeho
+	 BBz4sNXDysnUl3Ga2hLezEWK1kO0XnHGE0rCLI7kJPhEdNUryLVdGsZhH/zufNRIhlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aVEr2pbM;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=opensec.in;
+	spf=pass smtp.mailfrom=opensec.in;
+	dkim=pass header.d=opensec-in.20260707.gappssmtp.com header.i=@opensec-in.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LelN513k;
+	arc=none smtp.remote-ip=209.85.160.45
+Received: from mail-oa1-f45.google.com (mail-oa1-f45.google.com [209.85.160.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 886CF606A31A
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 18:17:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 886CF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 232BA606A31A
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 18:22:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 232BA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=opensec.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensec.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aVEr2pbM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Rd
-	sLPNWdTK1z28iwgoNFg/ee2dnXj2afnlfFDffk/MM=; b=aVEr2pbMViz/F9DoAr
-	CLwYLi/YL9Yh2jcEQp2kZPWg4fY5+3vtn4ekNyKhq9FpVdVYpPDLrRzD3zR9hniG
-	tHpsh+0rqCQ7os0pvZtNhbwWAYEAMGmAeNSJKbvMMbOdgMoaibqFniLSntxF7gBD
-	LA0/NR8B5TZba5wcYEqHzf3o8=
-Received: from user-ThinkStation-P920.. (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wBXRjiMYS1rj6xMRQ--.59617S2;
-	Fri, 25 Dec 2026 02:16:45 +0800 (CST)
-From: Forest Huang <foresthhys@163.com>
-To: Jaegeuk Kim <jaegeuk@kernel.org>,
-	Chao Yu <chao@kernel.org>
-Cc: linux-f2fs-devel@lists.sourceforge.net,
+	dkim=pass (2048-bit key) header.d=opensec-in.20260707.gappssmtp.com header.i=@opensec-in.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LelN513k
+Received: by mail-oa1-f45.google.com with SMTP id 586e51a60fabf-46556b9e02cso2394603fac.1
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 10:22:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=opensec-in.20260707.gappssmtp.com; s=20260707; t=1798136523; x=1798741323; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oi7Rg545PLCI4PQ8PMU/EcNe0rSWa430PHh6yoeA+BA=;
+        b=LelN513kiJQHvJrd9xM4W+kXiu76AVzWe81fRysGe3uYk0tRDT3GUZ4/aDcmPZQ68l
+         Mlz+0R52M8tAo/XsI5zLqSLZceb8twPOlCYbT8Yiy7HZ6EwVrBjUb7Li+3YoQB0vIQzy
+         4TcqxS8qf93djEvIE9VVKLLSVNuDmE8dCqLLWDy6m4VzL6KLDzMZv3v9UFDfT36GaU3Z
+         iFjJ9/l+Q8vcmC/+XU4wytj/UmoSBpge3HJUVsDls5/Pr1sSwtqbpWFrvNEOmJUFVojT
+         dWD9x63/6OdIJctcoOYytptQ0ZLJQrsIfR0D74nEaC3eFE+5e6REDZZUuVYWmmllIft6
+         VD4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798136523; x=1798741323;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oi7Rg545PLCI4PQ8PMU/EcNe0rSWa430PHh6yoeA+BA=;
+        b=mjMwPYZV2AL6VhmkbzEgApxgz9S41ZWTrQAPap6gK+VPffSY0aCPgQFKRfdx1taj0g
+         gTMHhfcvUifrsSuBrwagg6JsRfFZ8DSfAUw19l3uqxmljFW1m+uOlsOeB3X0MPv+GXmP
+         HyCRCcpDsWKqPkpP3VcJe5BTi/uM9FRpaLGUXGaQkZYFbyVDjkwUPoPodsgPelxMbvPR
+         /nXUw/np1uMY8iMZKj2GRC3gbecoTYDIWBkhiz5bsNgytfon5MVadSMIBl924CLRqymU
+         Ilph79eZP7PuFXPcoqC8M5aQ3liiC6zoBOjboAt2v6HDv4Zpx1aPDr7qImzv15NNkVG5
+         BuIQ==
+X-Forwarded-Encrypted: i=1; AL+hErEo3aoZXceTGsifqZTC1ZT3tUFGePg9rnlXyMiHtlNHRakkd8un/Mu1fMhzvv9zOKivXoK/j7E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBTBT/MtrgeVsqcBWUurKnSnzxxLEo6+CXvvedeBJBQ7++303n
+	S6B86c96D7UPUjdyxafTYX6r2YqASOAcwYQnEmyZwaSjK5G0zOlggc27oIeaCP0gLGj6
+X-Gm-Gg: AZFdTZc97lG6jn2BwNs6o4ZQVatjf/gC6rZLtnqmGiW0u5Gpl1xH2UEmtq2F8H5EIMn
+	EIyvUrdi77PLY01uqEPWmy+RPW4UQQsfUMxEZU0uPxb+g1nyRjj806RbQLbueiaMTwHS4yUhpPA
+	m9aIT9H8OiwKYjwohamFP3QAwPvVFeQGP52eCqS9RFb34pH3/SuIkIQjJHE9V0EFmUWxH05SQck
+	nY4tOXcH6+7uKumgomBi0yyzHpLJyCIYbeOlzgqNXztHd5s1fXmMSNfqEaqeUQXKohUbuOosnk6
+	EKMGRT+lSZCKhNrAhp84KWBY/59EKd3F3GMdBoIhNjjBhH3AtMN7nzuXaEZ0JKj6z6WylZKO6l/
+	ZRsksh49xsBmaO/BW4o/xvsdhyQh5qM0f8H2e4n9K67dSTO8EhO8ssTTRQt3/Jq9rU+RAiwDF31
+	6309dNbjj+QtjVUU2e5u8Dk5b8zyth7ZL1UHImFhqzfDEWkVlZyzfLMUQCDmo5BUZeDjNHi8NEK
+	R42/36R7L5YuDrvLF0GIQXib+a+zu5TolFW3f3TVBeclulrGJLKsTBdbZbs1jbjUuoQYt3ibTdj
+	ScqQ1+jztCARLBvA2ymzzPqoSpAvyStBxWlRvnn4xKdRTB6eLJpxaJvwrd0052SWJIUaSKIoBJT
+	FBreNmLHTHoMYytA=
+X-Received: by 2002:a05:6870:3189:b0:4e1:9e43:ba52 with SMTP id 586e51a60fabf-51a77bf6c80mr6782316fac.22.1798136522713;
+        Thu, 24 Dec 2026 10:22:02 -0800 (PST)
+Received: from m66706.contaboserver.net (m66706.contaboserver.net. [207.244.246.6])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-519b4a6e261sm8843146fac.11.2026.12.24.10.21.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 10:22:01 -0800 (PST)
+From: "Kushal Khemka (OpenSec)" <security@opensec.in>
+To: netdev@vger.kernel.org
+Cc: cel@kernel.org,
+	kernel-tls-handshake@lists.linux.dev,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	"Kushal Khemka (OpenSec)" <security@opensec.in>,
 	stable@vger.kernel.org
-Subject: [PATCH] f2fs: validate parent link count before removing directories
-Date: Fri, 25 Dec 2026 02:16:43 +0800
-Message-ID: <20261224181644.3216820-1-foresthhys@163.com>
-X-Mailer: git-send-email 2.45.2
+Subject: [PATCH net] net/handshake: require CAP_NET_ADMIN to join the tlshd multicast group
+Date: Thu, 24 Dec 2026 12:21:47 -0600
+Message-ID: <20261224182148.3562938-1-security@opensec.in>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,107 +104,88 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wBXRjiMYS1rj6xMRQ--.59617S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGFW3Ww4kCw1DGw1rJryfXrb_yoWrJr1fpa
-	yYk34UKr4UtrWfXws2vF4kAFyY9a4kWay5GF95Cw18Aw10gr1qqF1xKF1aqF47Krs5Ja4j
-	qF42vay8uayUXaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07bnsjbUUUUU=
-X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC0A2hqGstYY2jWgAA3H
 
-Directory link counts include the parent and the '.' entry.  A live
-directory must therefore have an i_nlink greater than two before
-removing a child directory, overwriting an existing directory, or moving
-one out.  __do_unlink() currently validates the child inode but not its
-parent, while rename and cross rename update parent link counts without
-checking that a decrement is valid.
+Any local user can join the "tlshd" multicast group. The kernel takes
+any listener on this group as a sign that a handshake agent is running,
+and then waits for that agent to answer.
 
-If a corrupted or otherwise inconsistent inode arrives with i_nlink
-equal to two, two such operations can reduce a connected parent from
-two links to zero.  The inode can then be treated as unlinked and
-deleted during eviction, including the root inode.  A further decrement
-can underflow the unsigned link count.
+On an NFS server without tlshd, each AUTH_TLS call then holds an nfsd
+thread for 5 seconds instead of failing at once. If the server has few
+nfsd threads, a few calls per second slow down NFS for all clients.
 
-Reject these operations when a directory parent cannot sustain the
-decrement, and mark the filesystem as needing fsck.  Check before
-changing directory entries or link counts so that the operation leaves
-the on-disk namespace untouched.  A valid parent directory has at least
-three links before losing a child directory, so this does not affect
-valid filesystems.
+ACCEPT and DONE already need CAP_NET_ADMIN, so a listener without it can
+never act as an agent. Require CAP_NET_ADMIN to join the group as well.
+l2tp got the same change in commit 41055751bb7b ("l2tp: require
+CAP_NET_ADMIN to join the l2tp multicast group").
 
-Fixes: 6b4ea0160ae2 ("f2fs: add core directory operations")
-Fixes: 57397d86c62d ("f2fs: add inode operations for special inodes")
-Fixes: 32f9bc25cbda ("f2fs: support ->rename2()")
+genl.c is generated from the netlink spec, but ynl_gen_c ignores flags
+on multicast groups. Add the flag to the spec and teach ynl_gen_c to
+emit it.
+
+Reproduced on an unmodified mainline kernel with 8 nfsd threads and no
+tlshd. uid 1000 joined the group and made 4 AUTH_TLS calls per second,
+while another client ran GETATTR in a loop:
+
+                     nfsd threads waiting   slowest GETATTR
+  before this patch  8 of 8                 3.5 s
+  with this patch    0 of 8                 0.02 s
+
+With 16 nfsd threads on the same machine only 8 were waiting, and the
+other client saw no delay.
+
+With this patch, joining the group as uid 1000 fails with EPERM. tlshd
+running as root still works, and a mount with xprtsec=tls succeeds. The
+handshake KUnit tests were not run for this change.
+
+Fixes: 3b3009ea8abb ("net/handshake: Create a NETLINK service for handling handshake requests")
 Cc: stable@vger.kernel.org
-Signed-off-by: Forest Huang <foresthhys@163.com>
+Signed-off-by: Kushal Khemka (OpenSec) <security@opensec.in>
 ---
+ Documentation/netlink/specs/handshake.yaml | 1 +
+ net/handshake/genl.c                       | 2 +-
+ tools/net/ynl/pyynl/ynl_gen_c.py           | 5 ++++-
+ 3 files changed, 6 insertions(+), 2 deletions(-)
 
-Environment:
-- Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24.
-- Kernel: Linux 7.4.0-rc7, x86-64, KASAN-enabled VM build.
-- Compiler: GCC 14.2.0, Ubuntu LLD 19.1.1.
-
-Testing and validation:
-- git apply --check: PASS.
-- checkpatch --strict: 0 errors, 0 warnings, 0 checks.
-- Incremental kernel build: PASS.
-- Unmodified kernel: With the persisted parent link count set to 2,
-  removing children drove a live connected directory to i_nlink 0 and
-  triggered drop_nlink() WARNING.
-- Patched kernel: rmdir returned EUCLEAN and F2FS reported the invalid
-  parent i_nlink before decrementing it.
-- Patched kernel: both same-parent directory replacement and cross-parent
-  directory rename returned EUCLEAN without changing the namespace.
-
-Reproducer and logs:
-https://gist.github.com/ForestHYS/7e7297fe5eb0fd485512a85348420bcb
-
-The patch was prepared with assistance from AI.
-
- fs/f2fs/namei.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
-
-diff --git a/fs/f2fs/namei.c b/fs/f2fs/namei.c
-index ce5d536d892b..2668589d59c6 100644
---- a/fs/f2fs/namei.c
-+++ b/fs/f2fs/namei.c
-@@ -593,6 +593,12 @@
- 	if (!de)
- 		return IS_ERR(dentry_block) ? PTR_ERR(dentry_block) : 0;
+diff --git a/Documentation/netlink/specs/handshake.yaml b/Documentation/netlink/specs/handshake.yaml
+index 0498ada2dd97..6c55e5b8a42a 100644
+--- a/Documentation/netlink/specs/handshake.yaml
++++ b/Documentation/netlink/specs/handshake.yaml
+@@ -140,3 +140,4 @@ mcast-groups:
+       name: none
+     -
+       name: tlshd
++      flags: [uns-admin-perm]
+diff --git a/net/handshake/genl.c b/net/handshake/genl.c
+index 26e3efec64ca..9b7576b0d515 100644
+--- a/net/handshake/genl.c
++++ b/net/handshake/genl.c
+@@ -44,7 +44,7 @@ static const struct genl_split_ops handshake_nl_ops[] = {
  
-+	if (S_ISDIR(inode->i_mode) && unlikely(dir->i_nlink <= 2)) {
-+		f2fs_warn(sbi, "%s: directory inode (ino=%llx) has invalid parent i_nlink",
-+			  __func__, dir->i_ino);
-+		goto corrupted;
-+	}
-+
- 	if (unlikely(inode->i_nlink == 0)) {
- 		f2fs_warn(sbi, "%s: inode (ino=%llx) has zero i_nlink",
- 			  __func__, inode->i_ino);
-@@ -1050,6 +1056,13 @@
- 		}
- 	}
+ static const struct genl_multicast_group handshake_nl_mcgrps[] = {
+ 	[HANDSHAKE_NLGRP_NONE] = { "none", },
+-	[HANDSHAKE_NLGRP_TLSHD] = { "tlshd", },
++	[HANDSHAKE_NLGRP_TLSHD] = { "tlshd", .flags = GENL_MCAST_CAP_NET_ADMIN, },
+ };
  
-+	if (old_is_dir && (old_dir != new_dir || new_inode) &&
-+	    unlikely(old_dir->i_nlink <= 2)) {
-+		err = -EFSCORRUPTED;
-+		set_sbi_flag(sbi, SBI_NEED_FSCK);
-+		goto out_dir;
-+	}
-+
- 	if (new_inode) {
- 		if (IS_DEVICE_ALIASING(new_inode)) {
- 			err = -EPERM;
-@@ -1258,6 +1271,12 @@
- 				old_dir_entry != new_dir_entry) {
- 		old_nlink = old_dir_entry ? -1 : 1;
- 		new_nlink = -old_nlink;
-+		if ((old_nlink < 0 && unlikely(old_dir->i_nlink <= 2)) ||
-+		    (new_nlink < 0 && unlikely(new_dir->i_nlink <= 2))) {
-+			err = -EFSCORRUPTED;
-+			set_sbi_flag(sbi, SBI_NEED_FSCK);
-+			goto out_new_dir;
-+		}
- 		err = -EMLINK;
- 		if ((old_nlink > 0 && old_dir->i_nlink >= F2FS_LINK_MAX) ||
- 			(new_nlink > 0 && new_dir->i_nlink >= F2FS_LINK_MAX))
+ struct genl_family handshake_nl_family __ro_after_init = {
+diff --git a/tools/net/ynl/pyynl/ynl_gen_c.py b/tools/net/ynl/pyynl/ynl_gen_c.py
+index 3fdf5efb618a..cc9579e23a7e 100755
+--- a/tools/net/ynl/pyynl/ynl_gen_c.py
++++ b/tools/net/ynl/pyynl/ynl_gen_c.py
+@@ -3140,7 +3140,10 @@ def print_kernel_mcgrp_src(family, cw):
+     for grp in family.mcgrps['list']:
+         name = grp['name']
+         grp_id = c_upper(f"{family.ident_name}-nlgrp-{name}")
+-        cw.p('[' + grp_id + '] = { "' + name + '", },')
++        flags = ''
++        if 'uns-admin-perm' in grp.get('flags', []):
++            flags = ' .flags = GENL_MCAST_CAP_NET_ADMIN,'
++        cw.p('[' + grp_id + '] = { "' + name + '",' + flags + ' },')
+     cw.block_end(';')
+     cw.nl()
+ 
+
+base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+-- 
+2.53.0
 
