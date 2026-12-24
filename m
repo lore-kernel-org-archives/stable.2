@@ -1,94 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798118162;
-	b=lIxeIPeSQw0HSBvuQPFfzmE26q/AdiylaU1jb7X5z+5W4kDlyt0tfxtZqILrJcMyNxS7
-	 0mWyeF3gHBCFyzG9YMNCjkK3OfKGRf7AhT8NsS0IqJWsfK7jQ+OTfiViUUkMue+Qv9dES
-	 wWqqNP9mWOKh9SXKBmSiuM+9CYAxZev87d624+wO73IYbiyIeGfBSBXE18CxQpGHg06f/
-	 5kqbmcxUfLSnRrp4H2mJ0WE7lM7yFwKVRI3DtgDXZ3ntbjMzQTr4Nfyc3IRFVe0ab0Fbt
-	 HipAdXuqf1KO/k2d3sih08f9vuu44a1EurgKcPIl8ZFCBsAbcB14rEmEk4TgXThnTVg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798118162;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798118442;
+	b=lqBQYgGsxFhUv6/aYrwk1UVHznIXOIzbCo+AnrD1RmiP4HzLgyJgSsAH2sUwe+rKmwRv
+	 KhQFbRF3ZIee5ZwEiTf2FjYZWC/VJfFELYCPrbqyJVW0uHnfPBwv6Cn4MMTBuXGFnhqpM
+	 dyG67atxMY8CkPJLG2+D1yh/yMjz0JWN5rrqr0VQLilyBTI73myoBE2mntVvAbaD1V0JG
+	 yWhtebb3t+0Xb2E0SGts/L4gerj0W5vYAfFRLfLNx6NaVIYNqF0WeXG/L7EFUV1sOcMYM
+	 iCjM7rjBAghTwwyyltsRw/KqoqVy026tQzDTLK4ZkJ6fhISP0QjjCo7Eo2sROoAw9uA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798118442;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=F2sx8RnBg6txPWKmR0/3rjoBp3jSDQ6mt/gu93l9fUs=;
-	b=qKqS0YDEm8QJsZggTY8Rm40V+DT9SaYO59Wl7B8FhmmUZdGJCJHUYmF6qN6rGLky9W1t
-	 yxJdnIWROFL30ZvW+CY8o/3ge4zn6X0Axhc5ju3TWLFWG1aUzSr1bibe7U1SAHStFd2q5
-	 v4Jn4qmHujc6Yanz9MktM9YNqHAZWMCcXdr0mIw4El7ffVYC6UDphdpLzLfdX1h5AzqyT
-	 W8ZqjsEEetZMTed9PN/qkd2sVctWlnNTD++M47pJnmcMZNo2d6vpnZ7wS4fxhHX660Hi0
-	 kNPM50vbGBak+txyZSJihD2uAoCZCL5nExn+lGf3z4AT34xN3+3si+76/enhwIX8tYw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=kLAUSkLY3fNwXwLG3JtwDqztNCRSaXR/s4SkEzYFD3w=;
+	b=v/DZzDOgGngFy/FsxZbndzI3Qz8c+hBIfGNVbYU33i9qf+G+8Ey1Jio+LtORLdOYCSL4
+	 bplNuRGpCOLMIM8Amo8OidDgfS30oYLsH5mJPHXXjBSLplm1EnPsJdsKdbp7w0yUjtXRb
+	 jHnYLQ5V/Yxfmm7wuxpfpYBx6qES/BO7aes/sGrbg9sdjr1AvPYXgUoZ2QRehCHGpo8At
+	 i/SxGEoA0I3cTfz23raaH0ZyvT9tG74N3BkOPcKWCoYyxKPqu/1nJBefks++cAbPFO+JV
+	 u50Dgk865vhjoruxfNfRSsFGzQM/KVTgnfiIGOYZmwJOWAKI/HqbrWu6l3h763TOJPw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=StRiyRrl;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ECfuo6am;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
+Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4C1C606A31A
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 13:16:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4C1C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A0C606A31F
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 13:20:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A0C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=StRiyRrl
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1a8387e58so2510402a12.0
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 05:16:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ECfuo6am
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c5c022939aso1775205e87.3
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 05:20:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798118441; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HYiTd3kjISNqAdxgDUTACnoBsrOyulf3xgZYV+brxAEeDpwRflAGRbz8m4KDTQvAod
+         UzZXGy3NgRuECs4JWf7K/gYZbDqYBmvFw4ZtCT1AKDXGefG2l2BkyZoH90w2LtoDbzO9
+         VXNuF4uJZiTtCSqnrgxzjKIVZXXb2JybNJ2D9dGqXh2LrkYn1wQSwRD1ALgslx5ZQ+Bb
+         xaTU4V6x1IEwvtoDI2s5+Deo9h8eDvccYmfza8TNAVhukYdl6jQor7zYbuJhgsAy8nkh
+         VfD8g1qFNb8rsc84X7Wy5h79tCr8cz0xg7ul8RFf0Rj/R+l3fKE1BNTgHZh/DmNb9u5P
+         V5Vw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=kLAUSkLY3fNwXwLG3JtwDqztNCRSaXR/s4SkEzYFD3w=;
+        fh=R/MQbxJj0ekc3Jn1/Dk2QMVyj285I7sZXA+WFHFTwMs=;
+        b=KGlcfrPnRqEQlzotTyiyr5wZIGqq3mVQrEYC0nPVvL8X03gw7AhwNtOGsLNgzE8Apf
+         8yp7zBFXWOnyH3V8QQbo0ltwJtZ5ekEMleDGzrk1OELeCXexlr0cycOml/u5fTf6L/cK
+         nsibzIJA0RwLYjMkvGSYhaTc5guKtBPNV/PXq3VShVZlmoQBRpTnlBKr9XpgUhNYuSbg
+         IpnJMMmc/QTllOK1IjzvgcV3+dqQ01URlFyoZXw94Bu6xu0RoKIZa2uTyEyUv1k/uBo2
+         Z+tGCASxOUInZlQw1iYLmSJ6ObM3b6PpcHbOsIFacWw0xHrRsGUTE/PyfrqsjmkzKtQV
+         qudg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798118161; x=1798722961; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=F2sx8RnBg6txPWKmR0/3rjoBp3jSDQ6mt/gu93l9fUs=;
-        b=StRiyRrl0F5XE6oL21IL1IsvyBOugMKvr4yqgWKL0n6VpxnF6wBRZKbI6OmqptFhqS
-         K3GvAnTz6JlRkmGXE2Y5v4Q2XE8+VBTlZi9N2BG6pSUw/4B9XsLTw96f41XX7NPwXngp
-         jL9vrD6hpb426UMorBXO50Wih7cr8C0dTQs+AydC6GPecHiHmqhpGsKLeUkueFToY4PN
-         1RAj+vrCF6Z1talY4DIHMRJvjZOBEY6tcf3UdOc9+2JaJ1EDX47IbvsQH6gzDv2awDJ0
-         fD5d6wJtKSFo8CRpS8z8i4iN6qOmZNqlZfFbrkIWzujF3x0ro9WB80VJ6mysWfFv5pg5
-         8JoA==
+        d=gmail.com; s=20260707; t=1798118441; x=1798723241; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kLAUSkLY3fNwXwLG3JtwDqztNCRSaXR/s4SkEzYFD3w=;
+        b=ECfuo6am+ZvJ/hZ4dl+rECvdstA8iCzP7Euvrq+W9frdb/dymWDEFGv1yt3u7hMHuF
+         CLhFAwwgD5clEGSibICQWKb9aTFgQ/DXCTue+4mg58/eiUuzDEJY1d3tkZ/1Ztx/VBkP
+         VLkaHVZ+UfTP4WkiARSPD7UZjY8daoXdwC5WO4fCHkMJZc2dsXcU4xYAHWGxPClDNMaU
+         n6aLMzkH0hHJ8gu/FQvEsuKtFde3zmdetVwuSvPUE3IaC8cb3PceB59YI3eFayVVwHr5
+         mU3DrKO6jKKUUxijIL781u5U6nEC49Uu36c9GQ0UNhTpU+cJ9c57xGosXjLmP02/KEpL
+         SyhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798118161; x=1798722961;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=F2sx8RnBg6txPWKmR0/3rjoBp3jSDQ6mt/gu93l9fUs=;
-        b=Yo1l/xwEcZJN2XDiCqYSYuroK0h7bTU+t57sxDiYs8sM3X/p990tIkyPG8NHvLxdnl
-         AYV79j5rEZT7C45ewMTtPnN/he1DMMi2VRA6tNo3JNGRYSryn16e6+vGDGLu+OeGD6lC
-         c+nHX8dSiXSgUSy7FBfKeF764VrSIrI3KZlNULa2JxEzkx5jgv9r0jDs0R/PWaDYCKu1
-         J/YWMy9xOy2CB5YHAi4ijeOaxaL86Va5FD5YJcJCGPCQGMlkbGfOvg/qs7O4Uwr5YKxh
-         35DpAUmXhTEGKwhrJAjcOVfcmIZlKi3l0BWAax7AkpYk80HY0K3MddKk0v+gQrgmquQA
-         xqKQ==
-X-Forwarded-Encrypted: i=1; AL+hErFpI9qZTL+NJc42Zd4icXZBcZY4WDzt1F7FcPFA5kFhf9UiVNuFp0XqsfFa1e1qQdzcI0CQF2E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZNfTm1G87xTvWx0p+FOX6URc+kdC1IbCM4G66pCt7xrJPvZBY
-	EFzgW5Vq4WmvH8Dn1cAqo+hKktoAeRGo9s7gPpYUCwbDVGWJym24DNno
-X-Gm-Gg: AZFdTZe/7hVy5D+7cW6a3ksEF+4wZOf12GGhOwdLP7G2fyvwBVE82bzrUu/Cy4zXSum
-	+A30hgkugziy/iQfgUbKZVTspVA4zjuEdPeVoAwjEDoZcxTilvUsRtE2qj8t0AVpbdde3VnzYA6
-	cDB7kCM/zo9uphf1Sm3bc2xVXC5gwvEFzNxTzpQWP6Cl7ZJPZCXP7ECGiYKJRDiaj+srkrTFZNF
-	rSCwhBtI2jrZa1j2cquhiNeNkg6HQjCtFW7pCOi5tu2M8bWzSNVAvLJKr5KTZG039z4FBnvnxB4
-	6Hy8ag3d9m8zPhh3AET7YfWq1CFIcT4DmFEwyMeHd+lI+N0bdMztHq4pLrbuxAdN6HlJFqbrJQl
-	rRW6O4YeJrJwHLhXynk5BtYAcX0YohDwstMoRDqTd2Kykwj9msCiOtOKVwWIdWf32DlgQzcuK5K
-	3u3azWIOLPDJFM0ChokN/W3MyN8TlOgncm7w0N4mf866wGYODpD6dkO9jpIXfG3xR7ICKRDOq+u
-	kOq+oPdmbWa2gfdesouvSM34lQfSXTq8KTJnJ3hd3YCs20MQvTq7+9TMexPhdxAUOsX3aRoCNOM
-	kQG9Gh3etcj66zridcpeRJZE4Ejy2hhsk7POufGIVvlxtDA6f2wOtsac9KU7
-X-Received: by 2002:a17:90b:1c09:b0:3ba:d4f:77e8 with SMTP id 98e67ed59e1d1-3bbbbbcc91dmr7922747a91.67.1798118160909;
-        Thu, 24 Dec 2026 05:16:00 -0800 (PST)
-Received: from openbsd-7-1.localdomain ([159.196.181.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6a30cf5sm29575121a91.2.2026.12.24.05.15.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:16:00 -0800 (PST)
-From: bcoles <bcoles@gmail.com>
-To: netfilter-devel@vger.kernel.org
-Cc: pablo@netfilter.org,
-	fw@strlen.de,
-	coreteam@netfilter.org,
-	netdev@vger.kernel.org,
-	Brendan Coles <bcoles@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] netfilter: nf_tables: do not leak an address in NFTA_SET_TYPE
-Date: Fri, 25 Dec 2026 00:15:46 +1100
-Message-ID: <20261224131546.80436-1-bcoles@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1798118441; x=1798723241;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=kLAUSkLY3fNwXwLG3JtwDqztNCRSaXR/s4SkEzYFD3w=;
+        b=BWqNuLoieKtHVeq9uINmgcTcl5Dx2WVyeN+aIzTxa9BYiSg9vLr/rwk3Wzh0CPoBcs
+         stPdpdhj4Qfz6uJ2ZGdAPgcYzxIA0XcBZ+t8h1BjCYpsYfWjHKiXXR1DLqyCbb9F0nIQ
+         o7/I8NivOpSHsF5qaiobagevBWPYswViBQ68hVDjTH4xhdbBVa1UgIY6iKldu/voNYD6
+         x0K+mYYDOGw/gVPp1+ZzvbjmnRc2cY1cvWixQXvZiVxRKRqQykfmO2ZM4ve0rHT0EPJ8
+         aYCWkjLIORlKi+bdrXGZr6xPQf52QpO8kn+BhBSFKLy4qFYX3fneJokFFu//n/RSBYyF
+         4zXA==
+X-Forwarded-Encrypted: i=1; AL+hErFDLHqp10DiL3UQeWKSqFfFIBAYkuWvIhFIGjxd+CH5/nzpIAOUAN6gq/rNZsAlDpWqOkOYV/k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG55OH3wShfbdJiTfuuirMt4I45sApAp7zB7n7Q+PPn+uNU7HW4
+	kOShGQeo6M9qf/EWUW5jn7+063e2RfF8KTg6N9eLPLD7UcEKNP0g8GwV2kM61ypOT4XQA8+qfkM
+	jYRRQWMEXQzfwJ+rFG2DlDZSViT2zmGs=
+X-Gm-Gg: AZFdTZeQuS4DZF83qGnLdfXKu97DaPL2zoJthHqSsteGNdt/WMtt9dknPVLcVrUKsF2
+	4OPkx6HfKCz+Wokn4MLNj4hbYokJ+QQdJ7lJuGFXU5Z0QjIr/C5UgRwMYU9OKq3IFxlBQONo7vZ
+	j6/O9LIYg2G8aRpjW6PJz2PwNEHW3T+xBlvXT5Yo8Tt3SqYZC7Yla/MRYs9OfTQPqRnyjFcPbCu
+	wifvmgucfsiuE5ugnGxofcotjEhwszXl4i5sTNrK3Qog+MX9rB4UOWcB2bFp7H71/32Qwegr6aR
+	+yv0y7JYh0fKOBk4o860yUuvKYz4D8uCkPYJqlccGOzK0gNqhRfBCAgZwZo39lF8XrvPFYt2XsO
+	dl5bRPqR37Yhdz2pTGwI9Zy1XNZd0W1Frskhw8G6cjTiY2kVcNx9AL7L/tphlrWRTOL2cfxZ6Cx
+	POpI5To0H1PPYQj6tAxsb6okmswXdAc+O0ihYJy+0vVopWTf4eqvf92diiivKrQk5CjYpw7ubh6
+	f/MoAqooFEDkjY8vtcWb/IS3KDp67nOpTKYGPNd5m3Tu+Vj7EFyf6f0HteWJLFFP/UG/SXPc2GO
+	5A==
+X-Received: by 2002:a05:6512:1307:b0:5c3:b41f:8d6b with SMTP id
+ 2adb3069b0e04-5c5c3851b03mr1536380e87.0.1798118440392; Thu, 24 Dec 2026
+ 05:20:40 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,140 +104,149 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Hadi Khan <hadikhan31415@gmail.com>
+Date: Thu, 24 Dec 2026 13:20:29 +0000
+X-Gm-Features: Aa3M54rJGXiWs6mFOr4kczyvfLOD-IgNJxWAWtfMcZchkgJvkNmMgF26O3jDlt0
+Message-ID: <CANkcRSy3bxEJSy2VghGj4TWnBK0R0Gm__G-17RcOaPaWRtweuQ@mail.gmail.com>
+Subject: amd_pmf: NPU metrics query lets SMU write to the wrong physical
+ address (panic); please expedite f2101e0f5d68 for stable
+To: Shyam-sundar.S-k@amd.com, ilpo.jarvinen@linux.intel.com, 
+	awal.nova@gmail.com
+Cc: hansg@kernel.org, lizhi.hou@amd.com, platform-driver-x86@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Brendan Coles <bcoles@gmail.com>
+Hi,
 
-nf_tables_fill_set_info() reports a set's backend by formatting the
-backend's ops pointer with %ps. That pointer addresses a const global in
-.rodata, and kallsyms holds no non-text symbols unless
-CONFIG_KALLSYMS_ALL is set, so the lookup fails and %ps falls back to
-printing the raw address. NFTA_SET_TYPE then carries a kernel virtual
-address instead of a backend name. With CONFIG_KALLSYMS unset the
-fallback applies to every %ps and the attribute always carries an
-address.
+The bug fixed by f2101e0f5d68 ("platform/x86/amd/pmf: Fix memory leak in
+NPU metrics query") is more serious than the leak it describes. It can
+also make the SMU write the metrics table to an unrelated physical
+address. On my laptop that overwrote two live dentries, and the kernel
+later panicked in __d_lookup_rcu().
 
-The address is not an arbitrary pointer. ops is the first member of
-struct nft_set_type, so it is the address of the backend's own global,
-and a set created without NFTA_SET_DESC leaves desc.size at zero, which
-both hash backends decline in their estimate() so that
-nft_select_set_ops() settles on nft_set_rhash_type. Subtracting a
-per-build offset therefore yields the kernel image base.
+The commit is tagged for stable, but v7.3.11 and v7.4 still have the
+bug. Could it be picked up soon for 7.3.y and 7.4.y? It applies cleanly
+to v7.3.11 (dry run only; I have not tested a patched kernel).
 
-The dump is reachable without privilege. nfnetlink_rcv() gates on
-netlink_net_capable(CAP_NET_ADMIN), which resolves to ns_capable()
-against the socket's network namespace, so an unprivileged user
-namespace satisfies it. kptr_restrict governs %pK and does not apply.
+System
+------
+HP ZBook Ultra G1a 14, BIOS X89 01.06.02
+Ryzen AI MAX+ PRO 395 (family 1Ah model 70h, root complex 1022:1507)
+Kernel 7.2.6 (Ubuntu mainline build), booted with iommu=pt
+Taint OE: VirtualBox and AMD uProf modules were loaded
+Uptime at the panic: about 6 days
 
-Only emit the attribute when the pointer resolved to a name, as
-net/can/proc.c does for the same idiom since commit b98179a6e194
-("can: proc: remove pointers from CAN specific proc output").
-Userspace must already tolerate the attribute's absence, since every
-kernel before the Fixes: commit below omits it. NFTA_SET_COUNT is
-unaffected.
+Cause
+-----
+In 7.2.6, amd_pmf_get_smu_metrics() calls amd_pmf_set_dram_addr(dev,
+true) for every NPU metrics query. That allocates a new buffer and sends
+its address to the SMU in two separate commands, high half first.
+metrics_mutex is held, but amd_pmf_get_smu_info(), which runs from the
+Smart PC worker, sends SET_TRANSFER_TABLE without taking it. dev->lock
+only covers a single command. This interleaving is therefore possible:
 
-Fixes: 0014af802193 ("netfilter: nf_tables: export set count and backend name to userspace")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Brendan Coles <bcoles@gmail.com>
----
+  NPU metrics query                    Smart PC worker
+  -----------------                    ---------------
+  dev->buf = new buffer
+  SET_DRAM_ADDR_HIGH (new)
+                                       SET_TRANSFER_TABLE
+                                         SMU writes to new high:old low
+  SET_DRAM_ADDR_LOW (new)
 
-Found with assistance from Claude Opus 5 (Anthropic), which read the
-nf_tables source and spotted the %ps fallback. The claims above and
-below were then checked against the tree and confirmed by booting the
-kernels named, rather than taken on the model's word.
+Evidence from the vmcore
+------------------------
+Physical addresses of the 512-byte devres allocations (the table starts
+at +0x38), with the 32-bit counter found at +0x104 in each:
 
-Affected configurations:
+  old buffer      0x4_34adc200    counter 82592925
+  new buffer      0x7_90539400    page not saved in the dump
+  stray write     0x7_34adc200    counter 82592927
+  next buffer     0x3_bea13400    counter 82592928
 
-  NF_TABLES=y,  KALLSYMS_ALL unset  -> kernel image base, byte exact
-  NF_TABLES=m,  KALLSYMS_ALL unset  -> module RODATA allocation
-  KALLSYMS unset                    -> unconditional, every %ps
-  KALLSYMS_ALL=y                    -> symbol name, nothing disclosed
+The stray address is the new buffer's high half with the old buffer's
+low half. The devres list confirms the order: old->next and next->prev
+both point to the new buffer.
 
-CONFIG_KALLSYMS_ALL has no Kconfig default and depends on DEBUG_KERNEL.
-The in-tree defconfigs for x86_64, i386, arm64 and ppc64 set it, so
-those are unaffected; riscv and s390 defconfigs leave it unset. Note
-NF_TABLES is tristate, so CONFIG_MODULES=n forces it to y for any
-kernel that wants nftables, and the goals that remove module support
-also tend to remove kallsyms data; the two conditions are correlated
-rather than independent.
+The stray write landed in a page of the dentry slab cache. It has no
+devres header; only the table contents were written. The 272 bytes from
+0x734adc238 cover the dentries at 0x734adc240 and 0x734adc300. The other
+dentries in that page look intact.
 
-On how common this is: general-purpose distributions build nf_tables as
-a module and set KALLSYMS_ALL, so the combination is unusual there, and
-the module case discloses only the module's own allocation. The builds
-most likely to leave kallsyms data out are embedded, appliance and
-single-purpose images, which are correspondingly hard to survey, so I
-cannot say how large the affected population is. One confirmed case
-follows; I make no claim beyond it.
+The oops registers match the second one:
 
-Talos Linux v1.15.0 (released 2026-12-23, kernel 7.3.10) ships
-CONFIG_KALLSYMS=y, CONFIG_KALLSYMS_ALL unset, CONFIG_NF_TABLES=y,
-CONFIG_NF_TABLES_INET=y, CONFIG_USER_NS=y, CONFIG_NET_NS=y and
-CONFIG_RANDOMIZE_BASE=y, read from the config embedded in their
-released vmlinuz-amd64. Booting that kernel unmodified and reading the
-attribute as an unprivileged user gives, over five boots:
+  R11 = 0x04ec449f    overwritten d_seq (the counter above)
+  RAX = 0x04f303e8    overwritten d_hash.next, then dereferenced
 
-  _text                 NFTA_SET_TYPE         delta
-  0xffffffff98000000    0xffffffff9a50e188    0x250e188
-  0xffffffff95400000    0xffffffff9790e188    0x250e188
-  0xffffffffa5800000    0xffffffffa7d0e188    0x250e188
-  0xffffffff83400000    0xffffffff8590e188    0x250e188
-  0xffffffffa8a00000    0xffffffffaaf0e188    0x250e188
+The page holding the first dentry in that hash chain was not saved, so
+I could not follow the chain itself to the damaged entry.
 
-The delta is constant while the base moves, so the attribute discloses
-the running image base exactly.
+The saved pages contain 741,539 of these tables. All are in kmalloc-512
+except the stray one. User, page cache and free pages were excluded from
+the dump, so it cannot rule out other stray writes there.
 
-0014af802193 is an ancestor of v7.3, so this is in the 7.3 longterm
-series. That matters if the affected builds are, as the configuration
-shape suggests, mostly embedded and appliance kernels, since those
-track longterm releases rather than mainline.
+If the counter ticks every 2 ms, which fits the uptime, the write
+happened about four days before the panic. Affected systems may
+therefore crash long after the write, in unrelated code.
 
-The same construct was fixed in CAN by commit b98179a6e194 ("can: proc:
-remove pointers from CAN specific proc output"), v7.4-rc2:
+What the fix does and does not cover
+------------------------------------
+As I read it, f2101e0f5d68 also closes this hole: with one buffer, both
+halves of the address stay the same.
 
-	/* %ps falls back to the raw text address when the symbol
-	 * can not be resolved (KALLSYMS=n, stripped module symbols)
-	 */
-	snprintf(symcheck, sizeof(symcheck), "%ps", r->func);
-	if (strncmp(symcheck, "0x", 2))
-		seq_printf(m, "  %ps\n", r->func);
-	else
-		seq_puts(m, "  (unknown)\n");
+amd_pmf_get_smu_info() in current mainline still uses dev->buf and sends
+SET_TRANSFER_TABLE without metrics_mutex on these platforms. That no
+longer looks able to misdirect the write, but a query and the worker can
+still clear or refill the buffer while the other is copying it. Taking
+metrics_mutex there, as amd_pmf_get_smu_info_v2() already does, would
+close that too.
 
-That changelog gives the reasoning directly: "exposing kernel addresses
-was acceptable when this code was written the times have changed".
-nf_tables_fill_set_info() has the identical construct, and this patch is
-the same change applied there.
+Reproducing
+-----------
+I have no reproducer. It needs something polling NPU sensors through
+DRM_IOCTL_AMDXDNA_GET_INFO while Smart PC is active. I have not
+identified which program was polling here. The machine also panicked on
+8 and 12 December, but those dumps are gone, so I cannot say whether the
+cause was the same.
 
-A #ifdef CONFIG_KALLSYMS guard, as used in
-net/netfilter/nfnetlink_hook.c, would not be sufficient here: the
-leaking case is CONFIG_KALLSYMS=y with CONFIG_KALLSYMS_ALL unset.
+I still have the vmcore and can extract more from it. I would rather not
+post it publicly, as it contains kernel memory from my machine.
 
-A more thorough fix would give the backend a name rather than deriving
-one from a pointer. struct nft_set_type carries no name field today,
-which is presumably why %ps was used; adding one would take the pointer
-out of the path and make the reported name independent of the kallsyms
-configuration. Happy to do that instead if preferred.
+The dump analysis and this report were prepared with the help of an AI
+assistant (Claude).
 
-A reproducer is available if it would be useful.
+Oops
+----
+BUG: unable to handle page fault for address: 0000000004f303e4
+#PF: supervisor read access in kernel mode
+#PF: error_code(0x0000) - not-present page
+Oops: Oops: 0000 [#1] SMP NOPTI
+CPU: 3 UID: 1000 PID: 837436 Comm: python3.14 Kdump: loaded Tainted: G
+          OE       7.2.6-070206-generic #202609141300 PREEMPT(lazy)
+Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+Hardware name: HP HP ZBook Ultra G1a 14 inch Mobile Workstation
+PC/8D01, BIOS X89 Ver. 01.06.02 08/26/2026
+RIP: 0010:__d_lookup_rcu+0x57/0x130
+RSP: 0018:ffffd446affafb98 EFLAGS: 00010206
+RAX: 0000000004f303e8 RBX: 0000000b1752adcb RCX: 0000000000000000
+RDX: ffff8e233d200000 RSI: ffffd446affafc40 RDI: ffff8e078dc186c0
+RBP: ffffd446affafbb0 R08: 0000000000000000 R09: 0000000000000000
+R10: ffff8e078dc186c0 R11: 0000000004ec449f R12: ffffd446affafc74
+R13: ffff8e05c42a02a7 R14: ffffd446affafd70 R15: ffffd446affafc30
+CR2: 0000000004f303e4 CR3: 00000007c75cd000 CR4: 0000000000f50ef0
+Call Trace:
+ <TASK>
+ lookup_fast+0x32/0x170
+ path_lookupat+0xf9/0x2b0
+ filename_lookup+0xf3/0x210
+ ? __check_object_size+0x86/0xf0
+ vfs_statx+0x79/0x160
+ __do_sys_newstat+0x61/0xc0
+ __x64_sys_newstat+0x16/0x20
+ x64_sys_call+0x11e8/0x2390
+ do_syscall_64+0xde/0x580
+ ? do_syscall_64+0x95/0x580
+ entry_SYSCALL_64_after_hwframe+0x76/0x7e
+ </TASK>
 
- net/netfilter/nf_tables_api.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
---- a/net/netfilter/nf_tables_api.c
-+++ b/net/netfilter/nf_tables_api.c
-@@ -5051,7 +5051,13 @@ nf_tables_fill_set_info(struct sk_buff *skb, const struct nft_set *set)
- 	 */
- 	DEBUG_NET_WARN_ON_ONCE(ret >= sizeof(str));
- 
--	if (nla_put_string(skb, NFTA_SET_TYPE, str))
-+	/* %ps prints the raw address when the symbol cannot be resolved,
-+	 * which is the case for a .rodata symbol unless CONFIG_KALLSYMS_ALL
-+	 * is set, and for every symbol if CONFIG_KALLSYMS is unset. Omit the
-+	 * attribute rather than disclose a kernel address.
-+	 */
-+	if (strncmp(str, "0x", 2) &&
-+	    nla_put_string(skb, NFTA_SET_TYPE, str))
- 		return -EMSGSIZE;
- 
- 	nelems = nft_set_userspace_size(set->ops, atomic_read(&set->nelems));
+Thanks,
+Hadi Khan
