@@ -1,59 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798127370;
-	b=I+Ff46H4odIZ2s1cWZQ6mXchCj2S8XPekoW7ErRhfKQYst8M+hLw0Dkqz572xpv707fk
-	 X6FiQ5aSjLZzBDjL7XgDZQwA5d+VAwfvS/KEMyG/xJGf7xhfQVcJWDwA+UGyJvmaUQGnH
-	 SESbE18vY7GEtHbkRzIc806KZ5O8e+ND/HQZ2mPg0Q8cOondOrFnjADekVC9Ego1fHbXS
-	 HSA+0iy4TTkPLZYOMUNSLVvlDfRz3s1cNtcb4SW30kiLMocoxWbgsZOcY7z490nRx5z8p
-	 1t0b5S5D+dv+DNO6p6lc+MBnQsJt0BR6he219SId+f8+8FcBm3uTzdp5u+vKFxCiHdQ==
+	t=1798128043;
+	b=JNu4A1Vz/UPhM/SOINv+VzZZSQ9nRWfid7I6VOjk0IVygezT33uP/RBE627MPel1FOcq
+	 +Mz3GW+51ARC8T8xU9MGhsl55VAXXSpHV85lrX+LE+cclVQXQljxUbZ02xYTsUIm1QYRC
+	 x/pu5PpUEuUinBle04uffqRE6nC8c75V1Nz48F2M5zOLbDnR95kf6sV6jJaTdmYjz4uhf
+	 8KcKDX9YPWMVRI/4BEeNKEjY/CYa+cDHVcmzbvIh7TtyzarTBu/6HpbC+vYxQXf33UhYg
+	 lCf7l4Eo4HGNssOTB0BvLDx+BmwZctnp7y0QcGZJi17f0SFlCt9KmaYXWpv/S+TWhjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798127370;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=NGMxcwSui7pOnpueSqd9FGiu6k4ZnL0CxwyeLKaBMsU=;
-	b=ERfZX6QOwnu0CGC1Tw+hJ4kk0s73SgaF656xEWPGskeyAiuDFqeL5bdjxPSucHJyfysJ
-	 EGExkMQWKf31k2XbwM8qHG1YfykG7NFU/40UrO1mbacAQWvQO4QuGO9zkTWZbXUGvuMx2
-	 Wx6wulAcRe3IXmI/xMDv5QpsO750EWrF3tgkqaQFI7FUdJ0vDC/eLSk7Sy9MSoKcH5se7
-	 Rxjq3bYIeVmEMnD+yH7GaOlOqNxbOpHheX5A4JLcBTr0qmOC+xF1pdO8kh4X0pnj/2t30
-	 I+vjOtqgGoqazIiqyuQiBBYA85AF+zY/7P5U8lMbSfnt7KefjqlkS2rGzwbbXtoaa2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798128043;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DHX1eEIXYcjJ8LxgoYRtyJi375pSs9U3H1GDXfKR6FE=;
+	b=TOvkeoNEd+cm9X+Icli+6rX82ZdeKjkvC4oaXS/TQZ1TPn02pbctMIBtFlRKnPyUrNP/
+	 K+w1fNStCu5GAB6z+ezK0Z9tTf4+En6Itb4OU9VWIYmyK3Pj8zDl7M8FcXqpVqVMF46h4
+	 PMG+SS39VouqfkijbG0MbV1qYYAC9QMf7vuMX3mop64+NhCSvzhpU02iy6MIOiYw8jmsc
+	 9Im2U1/31r/wI9orB0UCM4PzeM06/m1dfANhx9pNu4Z04z7E65uvyD7NzIq8hSmZw/63t
+	 G7MNbdRSolDEmpFUy0TWz5zZqSxpUiHM3hxzca1wl0mxkPgREwL/3XEeROKFgX57bjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oi5Xkn6L;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=QXkP1erD;
+	arc=none smtp.remote-ip=115.124.28.5
+Received: from out28-5.mail.aliyun.com (out28-5.mail.aliyun.com [115.124.28.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF4A606A31A;
-	Thu, 24 Dec 2026 15:49:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EB4D606A31F;
+	Thu, 24 Dec 2026 16:00:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EB4D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oi5Xkn6L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D307A1F000D9;
-	Thu, 24 Dec 2026 15:49:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798127370;
-	bh=NGMxcwSui7pOnpueSqd9FGiu6k4ZnL0CxwyeLKaBMsU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=oi5Xkn6LycS6l0qUn/verCnR9MatoLhVj9nsW0L59g4UxTWLMKsGQuVUiRtdenknN
-	 1neBPhEFOGo99c4A+RERUrQhEMnoR+fPeQVmPLJG34EtnLfWPbcy+1DvG2v6mHK+Qj
-	 Ky/4iqMmGVEdi+E+Y8Zi2J27Ka1O1bv9Ge1ZKsSLwSuKF2V+6/s47Wdfs7Vqo9uAkp
-	 zAcM6pdU6p24npy6dDnI5aYdC0Jv0isnhZ7BLI1J2ka837f5Gk19eQYBtiNIEDVTEg
-	 Zief50jycA1/lrT+3bl3g+XAsLyLolRBZDhVqOIJ0A5oNNPtAQRfzcoMl997T7ts0j
-	 HfVkN79vVwQpg==
-Subject: Re: [PATCH net v2] net: slicoss: make the firmware size checks match
- what the loader reads
-From: netdev-bot+sashiko@kernel.org
-To: guozh23@xiaopeng.com
-Cc: LinoSanfilippo@gmx.de, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Thu, 24 Dec 2026 15:49:29 +0000
-Message-ID: <179812736943.179043.4495664667307590023@kernel.org>
-In-Reply-To: <20261222034708.2095714-1-guozh23@xiaopeng.com>
-References: <20261222034708.2095714-1-guozh23@xiaopeng.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=QXkP1erD
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1798128037; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=DHX1eEIXYcjJ8LxgoYRtyJi375pSs9U3H1GDXfKR6FE=;
+	b=QXkP1erDlDyjiBfvFAOWDCinuJhm6aJthQJBvrKsXDlKCur+Zm+Qhp0XkJzDEGcw5TLPGwi16bJmFvXoJTP4mdZ0pmAmrdUAY8+sA5oYVRLcKqy4fC6K2fI/+IomHOo7rRdTct2VyADZG1Kq753OmVEFvXK9vzhl9dwEx49yJWk=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436273|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00716351-0.000548962-0.992288;FP=10183837611290412732|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam011083006203;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.kVMeV7C_1798128036;
+Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kVMeV7C_1798128036 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 25 Dec 2026 00:00:37 +0800
+From: Liu Weibin <liuwb@xiaopeng.com>
+To: Vikas Gupta <vikas.gupta@broadcom.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Bhargava Chenna Marreddy <bhargava.marreddy@broadcom.com>,
+	Rajashekar Hudumula <rajashekar.hudumula@broadcom.com>,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] net: bnge: reject an out-of-range HWRM response length
+Date: Fri, 25 Dec 2026 00:00:36 +0800
+Message-ID: <20261224160036.3257551-1-liuwb@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,184 +66,86 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+__hwrm_send_ctx() accesses the valid bit at resp + resp_len - 1, where
+resp_len comes from firmware and is never checked against the one-page
+BNGE_HWRM_RESP_RESERVED buffer.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+A zero length points before the buffer, lengths below sizeof(struct
+output) point into the response header, and a length larger than the
+page points past it.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The completion ring path writes the valid bit without checking it first,
+and the polling path reads it before failing. Short lengths make the
+valid bit overlap the response header, and long lengths access outside
+the buffer.
 
-- [Medium] net: slicoss: signed int idx overflow in firmware loaders
-- [Low] In slic_load_firmware()
-  (drivers/net/ethernet/alacritech/slicoss.c), the new skip in the…
-- [Low] The patch changes the data written to SLIC_REG_WCS in the
-  SLIC_WCS_COMPARE pass of slic_load_firmware() for every section after…
-- [Low] The commit message says that 'With the corrected loaders both
-  images are rejected'.
+Reject lengths below sizeof(struct output) or above the response buffer
+before forming the pointer.
 
---
+No hardware testing was possible; verified with a userspace replica of
+the affected code path in QEMU.
 
-net: slicoss: make the firmware size checks match what the loader reads
+Fixes: 7037d1d89796 ("bng_en: Add firmware communication mechanism")
+Cc: stable@vger.kernel.org
+Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+---
 
-This commit changes the rcv-sequencer firmware size check to count 5
-bytes per instruction. It also widens the main firmware datalen sum to
-u64 and drops the dword pre-fetch from both download passes of
-slic_load_firmware(), which now advances the read index past sections
-skipped in the compare pass.
+v2:
+ - reject response lengths below sizeof(struct output)
+ - cast the upper-bound comparison to u32 for 64K-page builds
 
-> With the corrected loaders both images are rejected, and the reads stay
-> inside the two shipped main firmware images (gbdownload.sys, 98324 bytes,
-> and oasisdownload.sys, 81940 bytes, both exactly datalen long) and the two
-> sequencer images (2564 bytes each).
+ .../net/ethernet/broadcom/bnge/bnge_hwrm.c    | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-[Severity: Low]
-For the 68-byte main image, is the "rejected" part accurate?
-
-With one 56-byte section, slic_load_firmware() computes:
-
-    datalen = numsects * 8 + 4 + sectsize[0] = 8 + 4 + 56 = 68
-
-The patch keeps this check:
-
-	if (datalen > fw->size) {
-
-68 > 68 is false, and 68 bytes also passes the SLIC_FIRMWARE_MIN_SIZE (64)
-check. So the corrected loader seems to accept this image. It then reads
-offsets 12..68, which is in bounds.
-
-The rejection only seems to hold for the 64-byte sequencer image, where
-codelen = 60 > (64 - 4) / 5 = 12.
-
-Could the message say that the main image is now read within bounds,
-rather than rejected?
-
-> diff --git a/drivers/net/ethernet/alacritech/slicoss.c b/drivers/net/ethernet/alacritech/slicoss.c
-> index 9456ffd5067e8..04b90d7785ae3 100644
-> --- a/drivers/net/ethernet/alacritech/slicoss.c
-> +++ b/drivers/net/ethernet/alacritech/slicoss.c
-
-[ ... ]
-
-> @@ -1193,21 +1191,22 @@ static int slic_load_firmware(struct slic_device *sdev)
->  	for (sect = 0; sect < numsects; sect++) {
->  		unsigned int ssize = sectsize[sect] >> 3;
->  
-> -		instr = slic_read_dword_from_firmware(fw, &idx);
-
-[Severity: Low]
-For every section after the first, this changes the words written to
-SLIC_REG_WCS in the SLIC_WCS_COMPARE pass. Should the commit message say
-so?
-
-Before this patch, the second pass did a pre-read at the top of each
-section, skipped sections included. The last read of each inner loop was
-never used. As a result, section k >= 1 was compared against data shifted
-by one dword. If section 0 was skipped, section 1 was compared against
-section 0's code starting at its second dword.
-
-After this patch, section k is compared against the same bytes the load
-pass wrote.
-
-The commit message presents this as a bounds fix ("advance the read index
-by the section size when the second pass skips a section whose start
-address is below 0x8000"). It doesn't say that the verify-mode
-instruction stream sent to the hardware is now different, or why the new
-stream is correct. The patch is tagged for stable and was "Not tested on
-real hardware". Could the message describe this change?
-
->  		base = sectstart[sect];
-> -		if (base < 0x8000)
-> +		if (base < 0x8000) {
-> +			idx += sectsize[sect];
-> +			continue;
-> +		}
-
-[Severity: Medium]
-Can idx go negative here with a very large firmware image?
-
-The size checks are now done in 64 bits: datalen is u64 in
-slic_load_firmware(), and codelen is compared against
-(fw->size - 4) / 5 in slic_load_rcvseq_firmware(). But the read cursor
-is still a signed 32-bit int everywhere: idx in both loaders, code_start,
-and the offset argument of slic_read_dword_from_firmware().
-
-On a 64-bit kernel with fw->size > INT_MAX, both checks can pass while
-the offsets still to be read exceed INT_MAX. idx then wraps negative,
-either in slic_read_dword_from_firmware():
-
-	idx += 4;
-	*offset = idx;
-
-or in the new idx += sectsize[sect] when a large section is skipped.
-The next read sign-extends the offset:
-
-	memcpy(&val, fw->data + *offset, sizeof(val));
-
-and reads up to 2 GiB before the start of the firmware buffer. That can
-oops, or send unrelated kernel memory to the card through SLIC_REG_WCS.
-slic_load_rcvseq_firmware() has the same problem in its download loop,
-including the fw->data[idx] access.
-
-Plain uncompressed files are capped at INT_MAX by the firmware loader,
-but fw_decompress_zstd(), fw_decompress_xz_pages() and the sysfs
-fallback in firmware_data_write() set the size without such a cap.
-
-This needs a privileged user to install a bogus image of more than
-2 GiB, so it is a robustness problem rather than a security one, and the
-int cursor predates this patch. But since the patch aims to make the
-size checks match what the loaders read, should the cursor be fixed too?
-
-Would it work to make idx, code_start and the offset argument of
-slic_read_dword_from_firmware() size_t, to match fw->size? Or would you
-rather reject images above some sane maximum size up front?
-
-[Severity: Low]
-Does this skip advance idx by the same amount as the loops?
-
-In both passes, the inner loop runs ssize = sectsize[sect] >> 3 times and
-reads two dwords each time. A processed section therefore moves idx by
-sectsize[sect] & ~7, while this skip moves it by the full sectsize[sect].
-
-The only check on the section sizes is the total:
-
-	if (datalen > fw->size) {
-
-So nothing requires sectsize to be a multiple of 8. Take numsects = 2,
-sectstart[0] < 0x8000, sectsize[0] = 8k + 4 and sectstart[1] >= 0x8000.
-The load pass writes section 1 starting at code_start + 8k, but the
-compare pass reads it starting at code_start + 8k + 4.
-
-The reads stay in bounds, but every compare word for section 1 would be
-one dword off from what was loaded. The shipped images appear to use
-section sizes that are multiples of 8, so only malformed images would hit
-this.
-
-Would idx += ssize * 8 keep the skip in step with the loops?
-
->  
->  		for (addr = 0; addr < ssize; addr++) {
->  			/* write out instruction address */
->  			slic_write(sdev, SLIC_REG_WCS,
->  				   SLIC_WCS_COMPARE | (base + addr));
->  			/* write out instruction to low addr */
-> -			slic_write(sdev, SLIC_REG_WCS, instr);
-> -			instr = slic_read_dword_from_firmware(fw, &idx);
-> +			slic_write(sdev, SLIC_REG_WCS,
-> +				   slic_read_dword_from_firmware(fw, &idx));
->  			/* write out instruction to high addr */
-> -			slic_write(sdev, SLIC_REG_WCS, instr);
-> -			instr = slic_read_dword_from_firmware(fw, &idx);
-> +			slic_write(sdev, SLIC_REG_WCS,
-> +				   slic_read_dword_from_firmware(fw, &idx));
->  		}
->  	}
-
-[ ... ]
-
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c b/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c
+index 80231286d29a..36a10ebe2141 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c
+@@ -285,6 +285,19 @@ static void bnge_hwrm_req_dbg(struct bnge_dev *bd, struct input *req)
+ 			dev_err((bd)->dev, fmt, __VA_ARGS__);       \
+ 	} while (0)
+ 
++static bool bnge_hwrm_resp_len_ok(struct bnge_dev *bd,
++				  struct bnge_hwrm_ctx *ctx,
++				  u16 len, u32 req_type)
++{
++	if (len < sizeof(struct output) || (u32)len > BNGE_HWRM_RESP_RESERVED) {
++		bnge_hwrm_err(bd, ctx, "Invalid hwrm resp len %u: 0x%x\n",
++			      len, req_type);
++		return false;
++	}
++
++	return true;
++}
++
+ static int __hwrm_send_ctx(struct bnge_dev *bd, struct bnge_hwrm_ctx *ctx)
+ {
+ 	u32 doorbell_offset = BNGE_GRCPF_REG_CHIMP_COMM_TRIGGER;
+@@ -370,6 +383,10 @@ static int __hwrm_send_ctx(struct bnge_dev *bd, struct bnge_hwrm_ctx *ctx)
+ 			goto exit;
+ 		}
+ 		len = le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
++		if (!bnge_hwrm_resp_len_ok(bd, ctx, len, req_type)) {
++			rc = -EIO;
++			goto exit;
++		}
+ 		valid = ((u8 *)ctx->resp) + len - 1;
+ 	} else {
+ 		__le16 seen_out_of_seq = ctx->req->seq_id; /* will never see */
+@@ -414,6 +431,11 @@ static int __hwrm_send_ctx(struct bnge_dev *bd, struct bnge_hwrm_ctx *ctx)
+ 			goto exit;
+ 		}
+ 
++		if (!bnge_hwrm_resp_len_ok(bd, ctx, len, req_type)) {
++			rc = -EIO;
++			goto exit;
++		}
++
+ 		/* Last byte of resp contains valid bit */
+ 		valid = ((u8 *)ctx->resp) + len - 1;
+ 		for (j = 0; j < BNGE_HWRM_FIN_WAIT_USEC; ) {
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222034708.2095714-1-guozh23%40xiaopeng.com
+2.50.1
