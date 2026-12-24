@@ -1,48 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798116548;
-	b=lP9srRcQdjptHwuuFMbAhqQ9HBdEYuuQSYa+MlLAAXfOar1TF4LwewVWd++ZYmdH6pRP
-	 rQrjkDg/9YKIJR3MvPiDASyQdx6GVEPcrGiq64EHSFKeVxgs3pLdhW5lMDTkVfb/g0Qwr
-	 aG6fO7JRNny/irVaQ21cqyRVNUVGE8ebMLoslG2BE7AUvEO+IDyGDzGOXwTAWq+k57HXM
-	 BwHi36aZS4LUVhDlUf43H3qG/dz4mFSZ0zM6tox/VrDC6uOUwT4KVn+8pmmOPm0siOCOF
-	 hxSHcimDEy/5F/g5cDxk+iyDaPuFCd3cUOVHt+joqBIc4n1QR1109lh0iRhhwWtqlEw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798116548;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=+i1TZt7EfInWinhokM1n9o+rgxTZxLAKr8fgD7UGKro=;
-	b=cTliD6N0wI5e5ESSqU6aLVctM/V5g5z33HiQjRWkUyX48CHUtLALH37mB9EOc5vI5daX
-	 sM3iR3oAfMqWnyLyuydwo7s36c25IbsBaoWUe27h2hkAkc3SMsbFLWNat+K/AiL7oJzbE
-	 PD2HZuDVDA7WiEhKj0RZWBYCIATwefImLtu9RSRb97oUFYrXNzIwn/Z/eALgO/JKaE42k
-	 BNdrtqYBrK5B9+1zJR27SjVJaf1NlPRbFn+VkhusiWhXjZiFjjdmLkLqWWtrmrGkJMcAg
-	 LpCcsGUiObN+ZIJk1PuvTz5waVRZgL/6LdfPuJwsUaJ4FtMf/awRQJKvFgN5Lp2JQgA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUbpNS78;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798116637;
+	b=UUAiL8dcp5vqsj4g6jjFFWv1IY3/4bi1hoIHjzhYca+yT3IGfC2SfdVbDfBUh+/q3wid
+	 A/YfPaxGZQsT4B0blLJv+a0JsdKv47wo6PNXOGhKiBYRxgeSS4I51b2XkHO7C0SyeYp+k
+	 f2hAQAkcEpizOJTHlJBefqsVbKbUlSQFoi2w9uDKdBszWSTcPPUFiK4Nm31kyiE81pf1s
+	 waX6W34K9A1aoKx3uKP+2gut6/qOigxr8bbEDdC1LOHIWB1qpaGVe2t1bICar9Kqlwlf9
+	 RUWUO/THeA+VmFScEM477APJYuNv0ec+BSVwlA+4wDFyNnCnY4VWe4oHlEe4Een4rbw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798116637;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=nxcVqmSYtw9HhTIYPb66zSip0IBXIZSaSdO5YIE9EZQ=;
+	b=B/zrg0TOBLEyy6JwEPtMuG9GPeG8pvX/MZudfggnhI/b46HL0+1fG9/lO63S8QBqt3nY
+	 zP4ZVoSK+spBe/kzy07Q7pJH3pRUaxAmV/sgRdQrvVCR+i7NJs+6T0yaDuttCte8CU85d
+	 z3OYwnAWsO1c3xknMfK5f6vLAAo3lO9OE1UrXjdao6sg4mlU/FY4iLdLrC5LuE+QP1fSE
+	 7UqR46wc41BIzpVTpn6arM7dPYy/aydVsDT/RSGR9Qrp0kkSQTHSu6e9QCpIfU1Id3mbH
+	 QOR7sInd7DmBVgEpGpqIOuVUPeEqT8Gg2TXXLYhvlaOxtCW+HdHHplFSHjRtHKPN/oQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHUP6NdO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0997606A31A;
-	Thu, 24 Dec 2026 12:49:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 981C1606A327;
+	Thu, 24 Dec 2026 12:50:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUbpNS78
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E6901F000D9;
-	Thu, 24 Dec 2026 12:49:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHUP6NdO
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798116637;
+	b=VBng9r0MCfjR+D+4Kt3YkJCC28yGT8YaUnb98fn57qt2R5nK2PP1j1E1AERC2G1dDVLH
+	 oNGz4iOp9R83xuSt9zoDT4GaiD9+re6vNZp078rECvrYqT5c/0uzseRu4G9xQ2nAT2zoc
+	 IPqIrFiVFyREgnkZq0Onnp5iAL187KTv3yOqftF5QwBGAsF4QOgTPuYMbczu+2srZ9+JE
+	 ksxdU/JwQupCdAIx7W72nxhrPQu+7WHAW4PGz9chezeFnHg2KVM8Iq8KaG4PK/asOU7xJ
+	 jOJX1MOMo8PRCdf0ddP7/SYmX+D4pm1XAeT8bL7puFYXP0dPsaUhYDBP8Jcuv9R1YZA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798116637;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=nxcVqmSYtw9HhTIYPb66zSip0IBXIZSaSdO5YIE9EZQ=;
+	b=JdsUnsfvLi+5TAdmuEehSLSNmrLJJquL1IjlFkouUanAZMmlFZf1PwfQHn6gx30cxAK1
+	 WSKejZciY66uljzsE3sVJ69RQ3nC87ytPpEG3u+n7UavFqDCvC0cKwPaYxyW0PVM/Pug+
+	 7uXLBkeA1sdqiYtk5PH+WtcSDGAUz0COnNV5XMwDt+vDWPN0kbY8AWOnw2osfLr/sEZfK
+	 yiCZM2CtkKUbBnAR4vhb5CI075MXhyR7CNJltAZk1oJfPrxMI/2iE8bfDLRxLbH+LDoUS
+	 FExYB/Ukl+Kp97n2TVWblG91Tbx4C0n1NTwR8b9Erg6Sck2yMYxxtJtlBGilWI8pKKg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E8DD81F000DB;
+	Thu, 24 Dec 2026 12:50:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798116548;
-	bh=+i1TZt7EfInWinhokM1n9o+rgxTZxLAKr8fgD7UGKro=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=XUbpNS78bHr88XLZueYGlnGf/PnQ+NRICMQD9jUB6gHOkxgxMpzSGCTNbo1e803vA
-	 kHmjUiponDMndZPJfNCLdqeJXXYkc3ac+d5sLqpPHDNbQ0ZPWyJmTG5qbm4cEl4Ptj
-	 XTwa6r8HtmNgVYLhwCfN/cEst7vV4cYM+eGPWh4Yaqd0Y3z+lOWoZVeHfra48MZzT2
-	 M8CEq+i9pplRUar9qjWOW+oCVEKhErMNeddxCYaF+KFAI5wPa5/jExkkqS5dyHkL9y
-	 zZOchiRCxkms3UwkYv7Bp439VUYiMJoZDwpjfmwaPDAPlnmkyMIDKBD5rdp0YUOfD/
-	 9tWghrsMqSlfQ==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 023D73C5139D;
-	Thu, 24 Dec 2026 12:49:05 +0000 (GMT)
+	s=k20260515; t=1798116637;
+	bh=nxcVqmSYtw9HhTIYPb66zSip0IBXIZSaSdO5YIE9EZQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=MHUP6NdOg7lQGeh6qZ1Zx0/OdMWL9vlYD9dpwLCprCQtmohflkz63AI2Pb/U1nL9p
+	 XzG9EP2zDv5fnPcPOeNu5Yewmf2ZAvdMM1zbkwzD19iCumTK4252+bd/y14O2GzW+I
+	 7VRiS6IKVp277M9yqHqIsmE9mgH6D3wjN7nuAcnTk0ao/aVRjKa6ESnrFLUJHR6hfF
+	 hBZ050L9enBJ1Bz0cqcHUo0cLu942sCvMSLLPtN2ETj0wCChBsTQjZMCixHmkQAlj6
+	 YMJT8heSrHkNRnQgWBRv+0snxtWi22Z3/PzgqBpetd4sXI5IjTKIRXBqnpAm2GMbUb
+	 N0k8oUPlLjdvA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4003357539;
+	Thu, 24 Dec 2026 12:50:36 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Subject: [PATCH rdma-next 0/2] RDMA/siw: do not complete a READ twice after
+ a rejected header
+Date: Thu, 24 Dec 2026 12:50:30 +0000
+Message-Id: <20261224-siw-reject-hdr-v1-0-98df58bda6af@jamessawyer.co.uk>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,43 +86,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 1/2] component: release match data on add failure
-From: Mark Brown <broonie@kernel.org>
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org, 
- Mark Brown <broonie@kernel.org>, Srinivas Kandagatla <srini@kernel.org>, 
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, dri-devel@lists.freedesktop.org, 
- driver-core@lists.linux.dev, linux-sound@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261206024833.37825-2-zhiqizhangg@gmail.com>
-References: <20261206024833.37825-1-zhiqizhangg@gmail.com>
- <20261206024833.37825-2-zhiqizhangg@gmail.com>
-Date: Thu, 24 Dec 2026 12:49:00 +0000
-Message-Id: <179811654063.962067.7740418254421464829.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=610; i=broonie@kernel.org;
- h=from:subject:message-id; bh=A3uWtRx/DH1D/UQYGpc5Rw2cry9Pbw6EmbDSvAhsvv4=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ1Rfb6FkwJnXm26+gfDecQ4Z2RzxK+t3ZG5c3eUz55R
- ekhQYFJHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZiI+TtGhlYGu1k8EiutAsWu
- +6/4mGExca7u1s05q0WuqHtur1Z6do+R4eXcee8Pbp9rVxO7q+hxw8+jbt/nL95y9luB4NLfSXM
- iFnMDAA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMzQrCQAwGX6XkbMANVcRXEQ/782kjuEpStVD67
+ m71OAwzMzlM4XTsZjK81fVRG4RNR3mI9QrW0phkK/sg0rPrhw035JGHYhx6SYeEuIshU4uehot
+ Ov+GJrNwjV0wjnf/KX2kt1yEtyxfay+AjfQAAAA==
+X-Change-ID: 20261224-siw-reject-hdr-142b8bea5a1c
+To: Bernard Metzler <bernard.metzler@linux.dev>, 
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
+Cc: Michael Bommarito <michael.bommarito@gmail.com>, 
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798116635; l=1354;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=naZjRQLfbK/j/vdV6H2a1eP7hHlyEzY0An71dWp/cTk=;
+ b=zHVCj73eKYXx0F6Dz49059HXZVkSfDhhAp+ldeGdd7N5GaDd9uCAlqCz8cj89mypk3kP1rjm0
+ 0h6TxMMCUWyCwa5JQTINXunR7vnaAEKBjJkZxRrgv+Qq8i6/u/iZVyF
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
 
-> component_match_add_release() transfers ownership of compare_data to the
-> component core so the release callback can drop it when the match list is
-> destroyed.
+A peer can make siw complete one RDMA READ twice by sending a header that
+siw_get_hdr() rejects while another message is unfinished. With nvmet-rdma
+this corrupts memory, and the peer does not need to be an allowed host.
+There are two ways to get there, one per patch.
 
-> Release the compare data on add failure and make
-> component_master_add_with_match() return the stored error when it receives
-> an ERR_PTR match list.
+Tested on mainline commit 82b2a2eebc with KASAN, using a raw iWARP peer and
+nvmet-rdma on siw. Both cases gave a use-after-free and a double free before
+the series and no reports after it. Complete READs still work.
 
-It loos like people working on a bunch of the existing drivers (pm4125,
-wcd937x and wcd939x at least) noticed this issue already and added
-handling in the drivers.  If we add this without updating them then
-we'll cause double poots there.
+The first case was also reproduced between two machines on an Ubuntu 7.0
+kernel. There the peer needs a read depth of 1 and two commands, because
+siw_sq_flush() was only called with a pending transmit before commit
+eac80b6c55ca ("RDMA/siw: Flush the ORQ when CLOSING or TERMINATE moves to
+ERROR").
 
--- 
-Mark Brown <broonie@kernel.org>
+The reproducer is not posted here. I can send it privately to a maintainer.
+
+---
+James Sawyer (2):
+      RDMA/siw: Complete the interrupted message, not the rejected header
+      RDMA/siw: Check mpa_len before switching the receive context
+
+ drivers/infiniband/sw/siw/siw_qp_rx.c | 36 ++++++++++++++++++-----------------
+ 1 file changed, 19 insertions(+), 17 deletions(-)
+---
+base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
+change-id: 20261224-siw-reject-hdr-142b8bea5a1c
+
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
+
+
