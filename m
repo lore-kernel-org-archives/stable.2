@@ -1,55 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.208
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798081134;
-	b=NqDgjQUu8PtoQMSvNn5lHXS2wIRFaZ5/O7f14bzTcFPhc1Xs7PWHe4buBIzWHilxfO3z
-	 HcDdGTZb/tzyZxBK7kx3481eqNTcnTwAQWNJNZeHxyNeVw6fFFJwnvjTT0vIHq6FXdcZV
-	 76SXTaj8/DggdNMwOthr4xGG0frF3qjV5+W31QAcynRyp59yxQQ9i/cqPTPihf5dceU8s
-	 ltz3EQevr+COzNQTfyHromBGp1v5gw9FN9jK88esDgK7GolLPCAEZ+349mokdJa/ok0+0
-	 NqZkuj1CP+3mtHpSgHXGMvNRFDBVvMqvTDiLU/PQNLbEBymhGZTXlRPFVoJ7FQ4Y3LQ==
+	t=1798081368;
+	b=Ua8EMnhHO1qqHN/qmLnPIC1NoooHwItavd908tmVfKIdmLP3ls6bAYLT+Mjme8ehyi63
+	 i+fUdDuIwXafLojrtWHo4I2v/Cx9QqCL92LGMFznASxztgWG3OWr2rZFRavfd/wP2AJet
+	 CgQu2yYA1TkvAL0BcD2LB5tO0ggMfTb6QGLSKxoDjOnCgTe9U8LnqI+LMu+lCPKqeZKfo
+	 VRbFTFlOkKcoaa3UNU3/yz7R2zwu+Guoc1oPcC/RLcWIY/RMuoAvOdOBEgfRxcLhsS7MG
+	 LJHMzVq5QR24vN/eppmX2XUjZ9rkYQKRMHWpzl8ivPhlkQFyE0N+DaJ18agog8tJOWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798081134;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=rLyPTVT8PEjDAVogzbcZa2qaK4B7XkCpaV+j3wty5Xo=;
-	b=sPhq0WrLaamJzB3Ww5UmOsdrQxy5QMoRCuPSAf9Vu/XZw3zVVWW0Fu8UklT2H0a+OOgW
-	 TDQHvcsxCoSnZjv60DUf8jrTyz3dk32QPrqHw/kOhBEjK7ZzgBwoVFA5EspbhoyBjY4G9
-	 mbn3BMJuRPVEIfC69fyHTNDSXT0Fxs1Nu+eXBcTS1uHI0B/vzaA3gbekN7Ae3huaUw7zG
-	 agpyXcPgmn4FskUrVUVYPdzAvmNiuAdGImWyCrkxKLgYg/w25Pl18rGjoZFtNVDSggQG3
-	 6gNMu2Cn98QJpuiskN074BOzncvYlifNXkGOK5H4om+1kC1vpGZzD01rpgwFziic0vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798081368;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=y9DtojXxSiGnELXKgSgiaCvbcZw9mV+NiCFdd2TMzEQ=;
+	b=YWMPFiO4YfZ1dPLnjr6DPXI0YN2U3S8oiQlzm7G8z79ka3K2dCdq+N1ulIvGDZ0mt6tE
+	 Ci4A4KUs1v/CQUsV/f4CmuSM0LdsL1F65yDJn/7birJtBXYzLWveJtXK8+uBOxXVQQBbR
+	 DhpzS81JbtU0dqreO4kChzMVeWLyEPw/cYgUy5+83Yhn2WHfK+pAOriCRFF+iydwHn6j0
+	 /PU0jtfSGth4FwmX9dlxo5iafv4y9gpE7sSM1z2bdW/rcKMudgflfgHCImC4eY6uK01IA
+	 3bzaU56AG0jjKW50TiSKat/wFAiaW/tMRULBj+Yc/IXOkevoAQ3jjxhA/baGNclA28w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ke7lkpx6;
-	arc=none smtp.remote-ip=95.215.58.208
-Received: from out-208.mta1.migadu.com (out-208.mta1.migadu.com [95.215.58.208])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WbiJUvZY;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17898606A31A
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 02:58:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17898606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CAF2606A31F
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 03:02:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CAF2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ke7lkpx6
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=3pHlRIDs3usSpGbg2hEsJI4ZYeHFfkM6m5N1Q3nTt9U=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798081131; v=1; x=1798685931;
- b=ke7lkpx6f+vNhCwyzTRuBQsnBr79ejAzd3MhAoHwPDxbMj+YVaP6gyTxpNwPRFqNip8uRLVK
- jNHB8uLSkJrJgilxvdUiMQNzcmU4LiVTjrrRGq1yBruBtj/btlaAhOCh9rVcpqwCrbRg4UEAUTE
- 4ZoZJlMIJC5e/67f2QsMP93c=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 59ccc4f1fe76df9f;
-	Thu, 24 Dec 2026 02:58:50 +0000
-X-Mizu-Trace-ID: 59ccc4f1fe76df9f
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Wed, 23 Dec 2026 21:58:45 -0500
-Subject: [PATCH] tracing: Ignore NMI entry and exit in the irqsoff tracer
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WbiJUvZY
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f721f49a7eso14799915ad.1
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 19:02:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798081367; x=1798686167; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=y9DtojXxSiGnELXKgSgiaCvbcZw9mV+NiCFdd2TMzEQ=;
+        b=WbiJUvZYGgwSyQdu2yGihefaIwSplnKZGaUGCxjuZbQTSR5R1pUmczLLukghV/R1xB
+         xujeQ+QWcAFDAcF1EYFs9KPENYSoH/CRoKHmkV+95JxJVdQtbukUuEux6UqGdZeTSL0P
+         44U0i/N3TC17YLm2ItmpUqIYQoevqGVfW01vPgK/GadtodZ5XG9ftXbYA7XKhPS2dHBH
+         Rk1ApbbQF3FrsXoxF1WZtmYC7rzHs4lk0qjJQKKwjNH8shCcqEQkI4X12sHxSBcANbok
+         4pQ1KIXQYoSpQ/IEAMZMfmBKzuAX9AqwadNIM4vdOiZudRe0fSMJYxYE7urbkpBNuczd
+         QjwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798081367; x=1798686167;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=y9DtojXxSiGnELXKgSgiaCvbcZw9mV+NiCFdd2TMzEQ=;
+        b=FBVJnFsfcfyG6LHNZV5gKN9oYkkAOi4S4T10MNrCWjH3X02da3Tjd1CLQ6ndx24irQ
+         n1L3zfA/W1BoSQM14TXi5RKz0O1cul/spsahf2fr7fUblSIxLA4SDQfUHi6FpOS9DQxM
+         KFWGL37Nhr5Atc5UFrw01FgpopAkO8HlEQdcK7EE9frhbJBo2rYjUVwx5VEJV+tlgcs1
+         CM7gPv7trCKrqAdbxS0myxsIS5wVIUQomWjTPg6jDHedLxsxK+UVIblKlHYrKEQ/vspM
+         8kpaZuqHRbA3O2F60H/WdDjRBWZF/ps+rSDIhqBKmPdUZ9TayxW+vFESwaA7PFTraGbk
+         Whfw==
+X-Forwarded-Encrypted: i=1; AL+hErGhLdtwpsFgs9VbIjXoWlaF0cw7uIPjKNSCEmWwfK8Cb1ito1rYAt1xMFAYHi108qehfqJROts=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEnEjlP3NZhn9eFreGM2GTlN36hiCeAYji/hVT3Ul8Oy2ZJ/FwX
+	j9kPlswwqSQycFViQimNucY7e1vjOfnv67Lgo0XWBPyA3KqIG4D/1tbY
+X-Gm-Gg: AZFdTZeVzttNVUgyFD/kfBMbw+ugbc2AFAaN1Ombx0LC5Voiu3SkuFz6N9ImeybgcLB
+	Lfr/s4+gDgq0tejGtZSXqK70ubsXSFccVvMlWXo+/Ym5eBUzXp3Iqt/up9BsBh1rG8Em1cAztPL
+	b1BELdDsqgrMbw4LQ/mG8C0uTt6wSfol4/58cdnpfN+h4PFqIEfNiXGgVBVCOZOV/7ZHdiwXTqm
+	WPisMdMVZzMkKBnJWoPjrdfXdabBNB8YfiDH6zKd5j1ydnd5xjhcHpk1vWl3YilmJCZ/sz94/4j
+	sjpT4nVnioxLwAXYO5/suOV20Rf0VUAtgChAXtOe4Vc/K/xQ1EPzMnfXWzWkY1JOk5IOHAm5le1
+	ZT3dcWJ7gv1UNlDw96WOwIORWCsNmJWNw8GWkZ86az7SOD9tlk5nS5SJDVew+oEHinDw05SLh2m
+	dIcS9ClCNGTW/0bpamGMAOyFqRZ0f0qXhmOJRtwIerx5sRTbZWnGFJpMxD9FlAnXi2Ic2vGGYVG
+	pEFOosK/IhqxjQzm+AfWZA9LLahYEhfIcccVRd3qhMaRgKM+TWnCdRTNkvCK4HIEleZJQXzJP2O
+	nYbBbAFsBqA3roG7hQ24XT8fWllWAOAQOZ3sWvqYtHq6AuHsMGzdEV5WzFuBNVacQS6fPPV/Z34
+	ulw6h74cR8FTsDsfv+Q==
+X-Received: by 2002:a17:902:f687:b0:2f7:495d:e07d with SMTP id d9443c01a7336-2f77237ae3fmr57008155ad.16.1798081366914;
+        Wed, 23 Dec 2026 19:02:46 -0800 (PST)
+Received: from FLYINGPENG-MC2.tencent.com ([43.132.141.24])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5963a6ff9sm101485945ad.23.2026.12.23.19.02.42
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 19:02:46 -0800 (PST)
+From: Peng Hao <flyingpenghao@gmail.com>
+X-Google-Original-From: Peng Hao <flyingpeng@tencent.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: Sascha Bischoff <Sascha.Bischoff@arm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	stable@vger.kernel.org,
+	Zenghui Yu <zenghui.yu@linux.dev>
+Subject: [PATCH v2] KVM: arm64: vgic-v3: Check VCBPR in VMCR, not in the guest's operand
+Date: Thu, 24 Dec 2026 11:00:12 +0800
+Message-ID: <20261224030239.65282-1-flyingpeng@tencent.com>
+X-Mailer: git-send-email 2.47.0
+In-Reply-To: <aywlEY8K6JjbMtHb@kernel.org>
+References: <aywlEY8K6JjbMtHb@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,185 +111,40 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-bug-irqsoff-nmi-v1-1-756ff0a9bf07@linux.dev>
-X-B4-Tracking: v=1; b=H4sIAGSKLGsC/x3MTQ5AMBBA4avIrE3CVPxdRSyUac1C0YZIGnfXW
- H6L9yIE9sIB+iyC51uC7C6hzDOY18lZRlmSgQqqSyKF+rIo/gy7Meg2wXbmrqFC10pVkKrDs5H
- nPw7j+353kq27YQAAAA==
-To: Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- Andy Lutomirski <luto@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Ingo Molnar <mingo@kernel.org>, Peter Zijlstra <peterz@infradead.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Content-Transfer-Encoding: 8bit
 
-The irqsoff tracer times the sections that run with interrupts disabled.
-NMI entry and exit report interrupts going off and on to it, so an NMI
-that hits with interrupts enabled starts a section of its own.
+Commit 4a03431b742b ("KVM: arm64: gic-v3: Switch vGIC-v3 to use
+generated ICH_VMCR_EL2") rewrote __vgic_v3_write_bpr1() and in the
+process introduced a bug by extracting the CBPR bit from the wrong
+variable. Just fix it.
 
-NMI exit reports interrupts as on again only if lockdep saw them on before
-the NMI. Without CONFIG_PROVE_LOCKING the section stays open after the NMI
-returns, and the tracer reports a latency for code that ran with
-interrupts enabled. With CONFIG_PROVE_LOCKING the section ends, but the
-tracer takes max_trace_lock in NMI context to record it:
-
-  WARNING: inconsistent lock state
-  inconsistent {INITIAL USE} -> {IN-NMI} usage.
-  (max_trace_lock){..-.}-{2:2}, at: check_critical_timing+0xa8/0x440
-
-This is a false positive, since NMI exit doesn't call the tracer if the
-NMI hit with interrupts disabled, as they are while the lock is held. But
-it turns lockdep off and hides later problems.
-
-Don't start or stop a section in NMI context. An NMI that hits with
-interrupts disabled still counts towards the section it interrupts. The
-preemptirqsoff tracer already behaves this way, as preempt_count() is
-never zero in an NMI. Without lockdep, tracing_irq_cpu stays set after the
-NMI, so record that an NMI set it and start the next section regardless.
-
-The largest latency reported in 40 runs of 2 seconds each, with a busy
-loop on all 32 CPUs, perf sampling cycles at 100 Hz and
-CONFIG_PROVE_LOCKING disabled:
-
-                              before   after   change
-  median (us)                    995     301     -70%
-  runs starting at NMI entry      36       0    -100%
-
-Fixes: 3ffdfdcec1ba ("x86/entry: Move paranoid irq tracing out of ASM code")
-Fixes: ba1f2b2eaa2a ("x86/entry: Fix NMI vs IRQ state tracking")
+Fixes: 4a03431b742b ("KVM: arm64: gic-v3: Switch vGIC-v3 to use generated ICH_VMCR_EL2")
 Cc: stable@vger.kernel.org
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+Reviewed-by: Marc Zyngier <maz@kernel.org>
+Reviewed-by: Zenghui Yu <zenghui.yu@linux.dev>
+Signed-off-by: Peng Hao <flyingpeng@tencent.com>
 ---
-This leaves the irq_disable and irq_enable tracepoints of NMI entry and exit
-alone. A change to those was discussed in [1].
+v2:
+ - Trim the commit message (Marc)
+ - Cc the author of the offending commit and the people from get_maintainer.pl
+ - Add Reviewed-by
 
-[1] https://lore.kernel.org/r/20250625120823.60600-1-gmonaco@redhat.com
----
- kernel/trace/trace_irqsoff.c    |  8 +++++---
- kernel/trace/trace_preemptirq.c | 42 +++++++++++++++++++++++++++--------------
- 2 files changed, 33 insertions(+), 17 deletions(-)
+ arch/arm64/kvm/hyp/vgic-v3-sr.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/trace/trace_irqsoff.c b/kernel/trace/trace_irqsoff.c
-index 17673905907c0..487ef5c825529 100644
---- a/kernel/trace/trace_irqsoff.c
-+++ b/kernel/trace/trace_irqsoff.c
-@@ -631,18 +631,20 @@ static void irqsoff_tracer_stop(struct trace_array *tr)
+diff --git a/arch/arm64/kvm/hyp/vgic-v3-sr.c b/arch/arm64/kvm/hyp/vgic-v3-sr.c
+index 2dfb5ff9db57..227c078c2e99 100644
+--- a/arch/arm64/kvm/hyp/vgic-v3-sr.c
++++ b/arch/arm64/kvm/hyp/vgic-v3-sr.c
+@@ -903,7 +903,7 @@ static void __vgic_v3_write_bpr1(struct kvm_vcpu *vcpu, u32 vmcr, int rt)
+ 	u64 val = vcpu_get_reg(vcpu, rt);
+ 	u8 bpr_min = __vgic_v3_bpr_min();
  
- #ifdef CONFIG_IRQSOFF_TRACER
- /*
-- * We are only interested in hardirq on/off events:
-+ * We are only interested in hardirq on/off events. Skip those from NMI
-+ * entry and exit: they are not always paired, and max_trace_lock must not
-+ * be taken in NMI context.
-  */
- void tracer_hardirqs_on(unsigned long a0, unsigned long a1)
- {
--	if (!preempt_trace(preempt_count()) && irq_trace())
-+	if (!preempt_trace(preempt_count()) && irq_trace() && !in_nmi())
- 		stop_critical_timing(a0, a1);
- }
- NOKPROBE_SYMBOL(tracer_hardirqs_on);
+-	if (FIELD_GET(ICH_VMCR_EL2_VCBPR, val))
++	if (FIELD_GET(ICH_VMCR_EL2_VCBPR, vmcr))
+ 		return;
  
- void tracer_hardirqs_off(unsigned long a0, unsigned long a1)
- {
--	if (!preempt_trace(preempt_count()) && irq_trace())
-+	if (!preempt_trace(preempt_count()) && irq_trace() && !in_nmi())
- 		start_critical_timing(a0, a1);
- }
- NOKPROBE_SYMBOL(tracer_hardirqs_off);
-diff --git a/kernel/trace/trace_preemptirq.c b/kernel/trace/trace_preemptirq.c
-index b63e3558948f7..060567e1e158b 100644
---- a/kernel/trace/trace_preemptirq.c
-+++ b/kernel/trace/trace_preemptirq.c
-@@ -47,9 +47,33 @@
- #endif
- 
- #ifdef CONFIG_TRACE_IRQFLAGS
-+enum {
-+	TRACING_IRQS_ON,
-+	TRACING_IRQS_OFF,
-+	TRACING_IRQS_OFF_NMI,
-+};
-+
- /* Per-cpu variable to prevent redundant calls when IRQs already off */
- static DEFINE_PER_CPU(int, tracing_irq_cpu);
- 
-+static __always_inline void tracing_irqs_off(unsigned long a0, unsigned long a1)
-+{
-+	int state = this_cpu_read(tracing_irq_cpu);
-+
-+	if (state == TRACING_IRQS_OFF)
-+		return;
-+
-+	/*
-+	 * NMI exit may leave the state set. The irqsoff tracer ignores NMIs,
-+	 * so call it again the next time IRQs go off.
-+	 */
-+	this_cpu_write(tracing_irq_cpu,
-+		       in_nmi() ? TRACING_IRQS_OFF_NMI : TRACING_IRQS_OFF);
-+	tracer_hardirqs_off(a0, a1);
-+	if (state == TRACING_IRQS_ON)
-+		trace(irq_disable, TP_ARGS(a0, a1));
-+}
-+
- /*
-  * Like trace_hardirqs_on() but without the lockdep invocation. This is
-  * used in the low level entry code where the ordering vs. RCU is important
-@@ -61,7 +85,7 @@ void trace_hardirqs_on_prepare(void)
- 	if (this_cpu_read(tracing_irq_cpu)) {
- 		trace(irq_enable, TP_ARGS(CALLER_ADDR0, CALLER_ADDR1));
- 		tracer_hardirqs_on(CALLER_ADDR0, CALLER_ADDR1);
--		this_cpu_write(tracing_irq_cpu, 0);
-+		this_cpu_write(tracing_irq_cpu, TRACING_IRQS_ON);
- 	}
- }
- EXPORT_SYMBOL(trace_hardirqs_on_prepare);
-@@ -72,7 +96,7 @@ void trace_hardirqs_on(void)
- 	if (this_cpu_read(tracing_irq_cpu)) {
- 		trace(irq_enable, TP_ARGS(CALLER_ADDR0, CALLER_ADDR1));
- 		tracer_hardirqs_on(CALLER_ADDR0, CALLER_ADDR1);
--		this_cpu_write(tracing_irq_cpu, 0);
-+		this_cpu_write(tracing_irq_cpu, TRACING_IRQS_ON);
- 	}
- 
- 	lockdep_hardirqs_on_prepare();
-@@ -89,12 +113,7 @@ NOKPROBE_SYMBOL(trace_hardirqs_on);
-  */
- void trace_hardirqs_off_finish(void)
- {
--	if (!this_cpu_read(tracing_irq_cpu)) {
--		this_cpu_write(tracing_irq_cpu, 1);
--		tracer_hardirqs_off(CALLER_ADDR0, CALLER_ADDR1);
--		trace(irq_disable, TP_ARGS(CALLER_ADDR0, CALLER_ADDR1));
--	}
--
-+	tracing_irqs_off(CALLER_ADDR0, CALLER_ADDR1);
- }
- EXPORT_SYMBOL(trace_hardirqs_off_finish);
- NOKPROBE_SYMBOL(trace_hardirqs_off_finish);
-@@ -102,12 +121,7 @@ NOKPROBE_SYMBOL(trace_hardirqs_off_finish);
- void trace_hardirqs_off(void)
- {
- 	lockdep_hardirqs_off(CALLER_ADDR0);
--
--	if (!this_cpu_read(tracing_irq_cpu)) {
--		this_cpu_write(tracing_irq_cpu, 1);
--		tracer_hardirqs_off(CALLER_ADDR0, CALLER_ADDR1);
--		trace(irq_disable, TP_ARGS(CALLER_ADDR0, CALLER_ADDR1));
--	}
-+	tracing_irqs_off(CALLER_ADDR0, CALLER_ADDR1);
- }
- EXPORT_SYMBOL(trace_hardirqs_off);
- NOKPROBE_SYMBOL(trace_hardirqs_off);
-
----
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
-change-id: 20261223-bug-irqsoff-nmi-8ce9720b6334
-
-Best regards,
+ 	/* Enforce BPR limiting */
 -- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
+2.43.7
 
