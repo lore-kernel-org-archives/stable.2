@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798119107;
-	b=tlS9PSJ91//gqUzXOUtWk5Cp22Xy8rlanEGeA7P5U5+sxAZzN95Ujx2GYwXNak98tmfL
-	 gJlzSeNXFMohcpYpYmfZt9xRl65sZHIgeQg87nV6Qqtzv/YWtjQXpi4z81/Gh74/09aBt
-	 LewLgsb00KgHh5ikkD7gpbwlmFkloosZDlw0R8WbGfp585KNruJZpX/KOI5J0mkANVC2X
-	 DpmdmJrJbadXRE/78dC1tbw+1raC0EvqicEqak88UErqcbqAtAHDls7t3JI9f05IKVlOJ
-	 4u8VmM4biS2zaNgMDZFFHCdcByjmsRzC0SZaHI1q7BzzFaomNfMWB7q6uAITAT8reTQ==
+	b=cSrEvn/lZcNhTg6u+PRIC3U0JR4os08YQ/2bhGiY6tQWo7ZumdZnU4DAMcyEDwUgDp/H
+	 5Bcyt567X1eJcraX4ngnj3AEOOxAnC7z1ZZIsvQ3AA3eJ8I1nHxSiDtUKGdJvahheLNPN
+	 fcvhIu3kL9DIqs/F1sKiqaSeHVI7cBo2X9YVRwlgSf64PlZvAnS/PWnD+GmFV4K8g/9HP
+	 IFo7uLDspRHCacdDWgSofhqQm7Splh37tFcIDNYpq4LonPHG9BRcfRVjxx/O2uMaXczTE
+	 W8Lu4W4pLdoat3yp998fCQNCkJfgduDYsW25AK60Wwlbm6EDYBaIUpEUcCVwYqhz/Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798119107;
 	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mAIferIsXuhhxlriJpKsGsBvvTNDRKIsWnExTCoH9WU=;
-	b=iYh69XiC+o3N+mDamKmwrCB0dP3UUqcfVU57EgeYR4XplTtcQeXKziCdSymowURgIu6Z
-	 TzD2UGBMbfG20xHXv5Xkr28OOwrqkNvxT/z9dDJVu2ZECYhU7vk86o2ehd5F1LtFNbHQF
-	 XLJtI0befbhu+iAZGsZOU5OF73sUARBkMWYqplmIp82rNzfsVFBC2+FQ19HJ7e4xs+Oui
-	 8nzjnTyAEuBSCXp1V2HJXyeZD9lsLETApr6othLy8Zqgz0ef2rg0Nl/rgmj3MTDQ7NVOE
-	 mUJPnunqbRddOWbNpi9Bpyud6Qn9wIH4GY8SyqKqMAXpsNp5IGoG0Tco2Z7/J98UhPA==
+	bh=C6sYbE/tcXcEENn+3JcGdXEWck3VYs9XbvyoXdL1mNc=;
+	b=kCZKb8BoIgoKYWu5clHfb7mfluT7wpYzQVCwXvOYXrJDixExu4TCUPMkfAypBVaoPUeD
+	 kOMK0gaVDFeBavNIlMazqXr2PU/gBZdbRP4tumi3fAMpZyRKPje1QDwEO6J7ZG3Xv3DfI
+	 bDB1VIMdgjZ4sBHZHY45M4pJXpjBiLsE9vC0b9DxXyI4jJBSqrP80slb370vNI7uK0ao7
+	 Tv2m9+T3s0yaQPutOdxvJfRjXiA1rBHQEQhNGKVa9wkqv/htc2OkgMbf78qAG/hhgQLVj
+	 WjRzNBMzi2seUYTiVQ44Yeev8xaZ5yvmNFs7cDjAPLF7Tzy1YtGzZIliNlgIdyAN+YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kD8pi4O+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CoH0kJzx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 513D0606A31F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35068606A31A;
 	Thu, 24 Dec 2026 13:31:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kD8pi4O+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C20881F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CoH0kJzx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C556E1F000DA;
 	Thu, 24 Dec 2026 13:31:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798119107;
-	bh=mAIferIsXuhhxlriJpKsGsBvvTNDRKIsWnExTCoH9WU=;
+	bh=C6sYbE/tcXcEENn+3JcGdXEWck3VYs9XbvyoXdL1mNc=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=kD8pi4O+gaOgnycaYOzMWYJ2cwSPHo0ahbxJ8Z7H0gpwig8PUQG584tDa7h8EpSTh
-	 d9lXFLsmncndGpFkS2aNs0tfiqXPqTzTS76G7F9Bz8ULAGPy6cJji5aV0tqpVrksAj
-	 Qpo4VOBdpBW00EmcZs6N9eR/kUEtBupNQuGWhijrDjuXssDZyZWeO6pvjQ5v1qMQ5j
-	 +ZCMnQlZMWqfiTmhC9qshg/8QWBeSv97TeQz6c6dPYuCrZRq/5XqMovFWN4+Dx20mN
-	 PtLubyeOOz2Be62eBUC+n/pk0o8PFULo3GCl2lhq4Rw77Z9+Mgal6eRWLyhF8WoQ5/
-	 MxUO3goyvvpvQ==
+	b=CoH0kJzxJJLOnSp0bWO+sSqvXJFu1CKPTqjECAr0+rmF/3+g0+O3Ld3C5RKFRNWbz
+	 7ZcFUvPVu0QNlDfYhMplvW5YTWIguh8BWa7aoKqUDZiDkDmonBjh/DCcHLGrkE5aE1
+	 7kHnK8uiI0Xvp0CDuNRSaZZ1OHPHFGu6Rr0qKRJky82TG6pJ0lvZz6Ye6pSBebHxKm
+	 mPO9eAKJxluHS7ijcLh0MLCt4S8SOhEFk+T6OFmNj1e3g5U+4uo2PMDYfi9e+zTEgI
+	 kPx9a3ihGlcmXa6k4EQvmtdYB3k4yfzzSaOSbAhai2JBUvx0nqcTzZC5+JY3ErMzPf
+	 cffV8c2xXD6CQ==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id D51593CD041B;
+	by traversing.sirena.org.uk (Postfix) with ESMTP id D71EB3CD041C;
 	Thu, 24 Dec 2026 13:31:43 +0000 (GMT)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -54,52 +54,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 1/2] regulator: core: Drain forwarded event work on
- unregister and error
+Subject: Re: [PATCH v3 2/2] regulator: core: Defer supply cleanup on
+ set_machine_constraints() error
 From: Mark Brown <broonie@kernel.org>
 To: Lee Jones <lee@kernel.org>
 Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Hemanth Selam <hemanth.selam@gmail.com>, 
- Oleksij Rempel <o.rempel@pengutronix.de>, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261213173303.3561761-2-lee@kernel.org>
+ Douglas Anderson <dianders@chromium.org>, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261213173303.3561761-3-lee@kernel.org>
 References: <20261213173303.3561761-1-lee@kernel.org>
- <20261213173303.3561761-2-lee@kernel.org>
+ <20261213173303.3561761-3-lee@kernel.org>
 Date: Thu, 24 Dec 2026 13:31:42 +0000
-Message-Id: <179811910252.962067.2464781068156777242.b4-review@b4>
+Message-Id: <179811910252.962067.11319595173097326684.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1043; i=broonie@kernel.org;
- h=from:subject:message-id; bh=Cfjh4IjOtNkgk8y7kj6khUgm3UV/2YAm1NZcoTuTE70=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ15fafXPY9OKEvzVNcwffBkWL7mQe+f7MxtLpT98S1R
- W9/QXlERykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACaieI/hn9afqSkzQxfoi209
- lsSzKvf4jeOd/ufrij0qZvg7PhaOaWX47xXSvv7y5K4QmWkJ3+J4buTbCCV0zd65tu3m4YMhpvV
- zuAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=906; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=0LBMkSC0eUzl+88Ad83Ter0FwBVHID4T8zUIOapsqVU=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ15fZv8Hth2szKcGS9RseqwufzpRbdar7jUS7xiH+X+
+ PTZ7xwjO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCR7wkM/4zL7wRN5Lh76Nqy
+ W1dSWH2qHs1ZP6VyzqT1O+r5KrtXvupmZGjJ5BJU8q1yVnjtpvOsqkfqirGLRsCsGRdmMX68kp/
+ rzgoA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-> In regulator_register(), the wash error path releases rdev->supply and
-> drops the device reference without calling
-> unregister_regulator_event_forwarding(), leaving a dangling notifier
-> attached to the supply chain after rdev is freed.
+> Leave rdev->supply intact on failure so the callers tear down event
+> forwarding and release the supply under the proper locking, and remove
+> the now-unused forward declaration of _regulator_put().
 
-> +static struct regulator *regulator_teardown_supply(struct regulator_dev *rdev)
-> +{
-> +	struct regulator *supply;
-> +
-> +	regulator_lock(rdev);
-> +	WRITE_ONCE(rdev->unregistered, true);
-> +	supply = rdev->supply;
-> +	unregister_regulator_event_forwarding(rdev);
+> @@ -1667,11 +1666,8 @@ static int set_machine_constraints(struct regulator_dev *rdev,
+>  			ret = (is_locked
+>  			       ? _regulator_enable(rdev->supply, NULL)
+>  			       : regulator_enable(rdev->supply));
+> -			if (ret < 0) {
+> -				_regulator_put(rdev->supply);
+> -				rdev->supply = NULL;
+> +			if (ret < 0)
+>  				return ret;
+> -			}
+>  			supply_enabled = true;
 
-This waits for the supplier's blocking notifier chain while holding the
-child regulator's mutex.  If the supply is shared and a driver does
-something like a regulator_disable() from the notifier it'll end up with
-regulator_list_mutex.  If something else comes in and tries to walk all
-the regulators (like regulator_summary) and get the child mutex we'll
-deadlock.
-
-We probably need to pull the child out of the shared datastructures
-before we clean up the notifications.
+I think this needs more attention in the error handling paths, if a
+consumer is probing in the window after something failed our local idea
+of what constraints_pending was might not be accurate.  We probably need
+to lock and recheck everything before we do any cleanup.
 
 -- 
 Mark Brown <broonie@kernel.org>
