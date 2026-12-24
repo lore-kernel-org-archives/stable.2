@@ -1,168 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.122
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798094168;
-	b=1Bt4x0TeU048Mfgjy/k4PpqLWvFBBXAwSjitjkfHNy8z8ZE55lq6g6ZmVGC16d55I9L2
-	 ZCEdjQgukdQPITn0kHbogOIUM8Z7vfCSGaMYmlmUiGfWuKAj1bn55Dre3o+ApC5cU0+ve
-	 z5pV0IIx0MZZTeJSSZ9b+o18VNWsr+JVfx5LTWDfnsgKueOetJcJ1hK/UClWkDqZfFNyG
-	 g4E9Dy1Yu4Z+9daQFCdW3Bh/vsP2Yoev+opOiE4PnVc6RjMFuPRtrbiGtd4/0AcJRdOd6
-	 NMtT7p0KOfotFm8O33qRLHlqSw9ZacuFbg+m33q7mUpTF62ib4nH3Q5rqMtGgT0mdFA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798094168;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4XRAfrlCXvMTxlUcf6wj45hwy+q6Iy3nofOocQgC2Zk=;
-	b=LNc/9WJbjeWWlqz2KJlUsgNtYxYkb6uhMXouW5EWEvG25jeR5M5P7BnU0H6doW+Kbt0h
-	 DMOPJfFxTro1PwtiPVR4aZIWvHjXA8/GbkXcdZREgaGqWFEE3Sa3C+Kke+C+hYOAw1ENd
-	 Z8cSHyIHIEW0df49HQaOn/OWK5USPaqonGa7xoHQL6I5ZG7FPH1Jq0i1NKvsKZA7mG6fk
-	 4S/QdtasxETc8VWnQjaHjjmJXyVZ8Wxk9AHea/7K1ZbkoYkPE9iG4qCbfZKTAWm+6I/6Z
-	 54jUHKAYhD1YbT/5AWOEVW2XfeGWEqmBzP7gIJNFC09wq60335CHQLWhpqqk6RW9BAQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=genesyslogic.com.tw;
-	spf=pass smtp.mailfrom=genesyslogic.com.tw;
-	dkim=pass header.d=genesyslogic.com.tw header.i=@genesyslogic.com.tw header.a=rsa-sha256 header.s=selector2 header.b=G72xs3gq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.122
-Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazon11023122.outbound.protection.outlook.com [40.107.44.122])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798094416;
+	b=uAAOys5zb17X39NnWNH0fIsr8x5KAfNnXZTD32lfqiyYVAszTlhscSg1ImKqGoalaspI
+	 G2c5f0vPy6+Vz3lB2kkaWGowZAr5DJfBAmrZf6/3pPxaMU96F5l413+LlYUJzhp1G/hKr
+	 6On1p4Iv2hKJk6PbJh7EzlBKE5EYB0h9udrZ9WSPGlVuZjZVp3S0LUNMXP4GzI+WUmkXg
+	 2oN8/2CWkOS2n1IJQ5riN0z7VpseG42rQ4iqjwsa0JLfK1xe/ExGYwVOdbEPoCuOT3Fxf
+	 ysBZfmTGMnTfPn09efHJnIwUrzx6Tm3Ye+rZWOZp5aPdTkqDRlq8S63NWNAx+zsHpoQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798094416;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=F7AiIZFQotpWarjABdIz9bylpWeURrtyVci6uQwsZCM=;
+	b=yx2YUMxAHZSnv7ZKyPjGclAvACpUiHYVuCGGsfAkLhho4cu8sJRhJZhnPKzqWtmm0CYJ
+	 vV78lh75IO2hwWLGQSQLN/hxrgiNsIpx8EsavQJaGTHMyuTPwr/oOsB8n03fJki2lQuPT
+	 svX54F876AnXg+D/egsPcDwuyWXMlP4VkMki+bxcqTL5BBaQFdyhad5r5m8dzSs1XVe2A
+	 A2XMTkSYJbRBUK5ltaNyLOE8SgUq7NaSVF4aOQSYkkSthed5fkbKyGUalxvrTQh9IqA5N
+	 ZEPiTK0fII1NxeEaCiTc75d8SMH71aJN4C1bGNVYPEGgG2Id4BwzedfXZeYjy6aMoYA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=78researchlab.com;
+	spf=none smtp.mailfrom=78researchlab.com;
+	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ja5YGesU;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13690606A31A;
-	Thu, 24 Dec 2026 06:36:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13690606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=genesyslogic.com.tw
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=genesyslogic.com.tw
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E9E606A31F
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 06:40:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72E9E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=78researchlab.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=78researchlab.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=genesyslogic.com.tw header.i=@genesyslogic.com.tw header.a=rsa-sha256 header.s=selector2 header.b=G72xs3gq
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=U8LOjurBHZd8YCKeS6qMhjKeEvb5mCKlLGE1zUpUPgfH+PIzjXmXgtJJ8OIs0CMGGXe3QyE0LM6AN3GZE6rSgSPnIv597K7G6AlT+WgiHQvLVa/guIS7WgR2Eabk1uOaaLrDPdz1dp8xBl+k/SW6wd8ElrMzkY3wpWU9boqoYvf6KiLCxx9yY9TiY8TDYuYJIpI6Bd2F9CJdFG34OIa7plhCHQBkstGo+tjPsrP9ilHPTgAt9T+/0FYI9gPu0v6vRiEZ/mPDw1fk7zWbc3YC0ThH+Hj+jRZT5yJTNxmRkvMp9o0fGdebiqyeuRjrWhn8TnHQIYZeeOCJGEFvv8wvsg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4XRAfrlCXvMTxlUcf6wj45hwy+q6Iy3nofOocQgC2Zk=;
- b=V/4Egn5xSus3ndGCc+g3yNIqEiIwU8dbUmYbAZcrvt7w+eKsUWg/JjIWKSQ+kwP2rUuDU/YhubAdHrnyHYDO2d39LobvmwkGyB7PWp5qlh69qga+kLUT4MnjEKPrS5UEIJb1jVgKRp6HQZbHkSYVLge2OktuUhygXxfjX3ZO/aFZasyFP2XbcCwxkZch0h5/URxR019abSPmLDStl/EsRajRgHkk2nxobe0Yl7NV4x2FaFSpZmBAkx7FOnx3YGpgOo8nYvDUZT4g37lUumjJWS3Pl92fg8riN+Jk3RsipfB0vRAZp9AuO9A3PvIArjvk2JDOwR+2vzAeyLnrFbYZCw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=genesyslogic.com.tw; dmarc=pass action=none
- header.from=genesyslogic.com.tw; dkim=pass header.d=genesyslogic.com.tw;
- arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=genesyslogic.com.tw;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4XRAfrlCXvMTxlUcf6wj45hwy+q6Iy3nofOocQgC2Zk=;
- b=G72xs3gq94yzpCHgAYpJs3gf/7RjApzx/wzQmuSwpyzYTZPzcMZQZROolH3qWY5bo6W7mU8jKfsOFr766hgSkwvOYjc0449G+Z9EyrLbcUov6t8xDvGVQz10+cNNuILvj5IMujbDcxjgNS3NIWlbryc4+g8q4Pw2weMAgky1wWJEKaqWaDa3AtOw9VLg/vex7aezxdBn11XkmrnHBUaDPAIsmHsvgSWv1TaKbkmCGQu8mTmONTIKz2AQutnBgF09sL7vbXiNr4ZTQBkM1yo64MHjwFhWIdZgaqGLtDLKjKqVECyxhuVAuHA1H/GYzD1SeWWC8K1CnrN+x+JAsimefQ==
-Received: from TYZPR01MB4260.apcprd01.prod.exchangelabs.com
- (2603:1096:400:1c0::6) by PUZPR01MB4691.apcprd01.prod.exchangelabs.com with
- HTTP via P2P; Thu, 24 Dec 2026 06:36:02 +0000
-Received: from TYZPR01MB4260.apcprd01.prod.exchangelabs.com
- ([fe80::7c4:a145:8415:c272]) by TYZPR01MB4260.apcprd01.prod.exchangelabs.com
- ([fe80::7c4:a145:8415:c272%6]) with mapi id 15.21.0731.011; Thu, 24 Dec 2026
- 06:36:02 +0000
-From: =?utf-8?B?QmVuQ2h1YW5nW+iOiuaZuumHj10=?=
-	<Ben.Chuang@genesyslogic.com.tw>
-To: Athira Palliprath <palliprath@chromium.org>
-CC: Adrian Hunter <adrian.hunter@intel.com>,
-	=?utf-8?B?U2VhbkhZQ2hlblvpmbPlrqPku7Bd?= <SeanHY.Chen@genesyslogic.com.tw>,
-	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>, Sven van Ashbrook
-	<svenva@chromium.org>, Tomasz Figa <tfiga@chromium.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>, Seth Coulter
-	<seth.coulter5@gmail.com>, "ulfh@kernel.org" <ulfh@kernel.org>
-Subject: RE: [PATCH v2] mmc: sdhci-pci-gli: GL9763E: Fix LPM ordering and
- restore hw settings on resume
-Thread-Topic: [PATCH v2] mmc: sdhci-pci-gli: GL9763E: Fix LPM ordering and
- restore hw settings on resume
-Thread-Index:
- AQHdgWZbxeZO61pux0KQpGc1vaRj0LdJQxHAgAMrrQCABHdSkIAAHLCAgAHW9PCAAUpAAIAXbl7AgABHs/A=
-Date: Thu, 24 Dec 2026 06:36:02 +0000
-Message-ID:
- <TYZPR01MB4260DFCDDD97AF15F820D0D2D726A@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
-References: <20261201-gl9763e-lpm-ordering-v2-1-85e6bfac7f62@chromium.org>
- <TYZPR01MB42608E41EAF3CEFF8C611B7FD74B2@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
- <CAMdUbCNRWm6RTmAF3Hj319ri1Sg_pnoHku_BTzEZwiz9SBr6qA@mail.gmail.com>
- <TYZPR01MB426037CC656711F45A2818EED7572@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
- <CAMdUbCPA4uk-ZyRGaKJZwLvpBtpJEdjkYZD0qwUF7EPTci8D=Q@mail.gmail.com>
- <TYZPR01MB4260BE328B5DBEB196641F90D7562@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
- <CAMdUbCMzPm3WeEj5XVtK3q2fFdB3EU3=RC50423szfjWexieBw@mail.gmail.com>
- <TYZPR01MB4260ECA60B323AB785030D8BD726A@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
-In-Reply-To:
- <TYZPR01MB4260ECA60B323AB785030D8BD726A@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=genesyslogic.com.tw;
-x-ms-traffictypediagnostic: TYZPR01MB4260:EE_|PUZPR01MB4691:EE_
-x-ms-publictraffictype: Email
-client-request-id: 5b9dd9d5-5487-4c71-ac92-809429cc89f8
-request-id: 436d3950-bb33-4f87-8702-08df61882dcd
-x-ms-office365-filtering-correlation-id: 436d3950-bb33-4f87-8702-08df61882dcd
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|261223233116899003|1800799024|23010399003|376014|366016|22082099003|18002099003|38070700021|261028144727099003|10067099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261022075727099003|261026140227099003|261026121527099003|261022105027099003|6133799003|4143699003|56012099006|5023799004;
-x-microsoft-antispam-message-info:
- 5dUABGBvpA+7iGYlcknxpTzlQtblmO/nX92wCT9ZMLVXJn2BjV4LS+C0EzKwj7wZzXnEi0hA5u/kVKES+2j2EioCszqZF1yRBgD73CNYqoPjYaKbtZ4SzOcITa6FtW9+GFT/r0IepAHezA1edmK0q/S5jQvnRyYeB9gSXyaKWSOvzGU3y+efEgpRlToEPDpO54czwxDQjNTqJrujc35J4LNPnSvMtff5buumFr4FwZBJ8+axGIXas/Ph3xTbwzEknpHpeiHJCU2mzt1pI/4oyvyhFvEy5ZjkpTnOMoL2Jj/gWmsCJJw1go43BNGhJw8jFNxAcYgXqhW2ZtMaK8NbXuMEb3pKsdAYRBLmSrRtDAVsdnDRA9lzGqccS8d/ux1cEkdgAUfJAl6jEoivBcybhQbi0xF07/YHQFMUk+8LX22vuQOh+ov7fpmQZMbtJZv50O7lNb7R5XUcAdEYCN3iGun3GwXpjYG4zo1twWvuj4z6aKVVqnXFLaqmTN0ArXvoWLlQJtRi7QSZ0GwN6UbRRadknhyolLcUvujPcbxXClRJYcQtcWPCV9BP9RR4XO1gV8H2440COGxh1XsQS/9OpKfQzNsyxIbUaR6c3j/eXA8OisQ8Vv3aGXtn/LXFCuGT+frz9uCw7yq/fdFo/luZos/iCZBXLAEGpoHwSCXUpIo605uESNtF8W0g4b0byikyOwRZSrtwMgNIRWvlWHNx+miG3bN6CcuCXw5XgAmFEEI=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:zh-tw;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(1800799024)(23010399003)(376014)(366016)(22082099003)(18002099003)(38070700021)(261028144727099003)(10067099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261022075727099003)(261026140227099003)(261026121527099003)(261022105027099003)(6133799003)(4143699003)(56012099006)(5023799004);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?V1FnbWdwVncwVnU3Y1UyQ2s0VTdiV3kvK1BvN2ErT01CVVJseGdybEpFYWJK?=
- =?utf-8?B?Y21vakdHRzVDeHp0b3JWUGozaVlRM0JTMlYvanFZUjRwRXlYbTFPZWVrMVpk?=
- =?utf-8?B?MWk2Y2wvQVJ2YS9kUEhFUmhxd0RmMmZCVzNsK0lVUGRsNlZWNEN6enhoc3pF?=
- =?utf-8?B?U2RYcWtzWkRUZDI5U3NHNjdUcUhhdzRQUENoNzdyZllyTzdvR0JSMjNYTlVj?=
- =?utf-8?B?OHVYeEVPbGs1M1d0OEY4eDMxbThoeUtrTlpadHRQeXN3eUJKTU5uSytyMjJC?=
- =?utf-8?B?bUVkSHZQYUVSUUxDWmh2TjRqZDNNVmliZFVadlNLWlJzeVowdnlVSXkxRkYr?=
- =?utf-8?B?YjdXL3o2a21CbHAxdVFCcjhFUTN5cFBuYkROVzhwVVIwanR5eEtuN05FMWFy?=
- =?utf-8?B?K2dwdG9ZaXd0cU9naklvVWN4TFJsQXVQNnVaL1N4L0JQempic09OWE1uazVR?=
- =?utf-8?B?SjIyaDQwRzNVR1EzWUpYZEFFc25FNlRCUVV6dFNJZVJmNXB6UWcrKzVESXN6?=
- =?utf-8?B?Z1Z4U3R6OUxRenRaRi9TRWp3aUxOVXdzWU00Y29SbWpoNy9sSFJXQlFPbWcz?=
- =?utf-8?B?RmdIR21OaisxQURkOUpCb1NuRjFKZlE0NDh3TEY3Tm1NSVdwQnpod0tXbzh1?=
- =?utf-8?B?SVBKT056UGdYb2l6WHRId3VoMjdJNGUvSm1kOXA4REJ0My9Oa041LzY5OXM0?=
- =?utf-8?B?ZXNMcEVCWkgvUWRjOUNzVnhieUt1L3h1L25Sdk5BWEhTSnJ2TzFYSXhoWTJS?=
- =?utf-8?B?Qk9nVHZFbVhUcjRlNGhlQjJSUDBscVRVYmo3UDFhTnJFdWNSQy9EQWd2NFBH?=
- =?utf-8?B?TXZSS0pYK2RSQ1A3aFJmbFFoamR5d1RmZUptZjRZL29GbWRJOGlxUUJUaEZo?=
- =?utf-8?B?VkI1Z3R6Q1JmR1pvclZRVDBYTzNsYWE1NW5ldWM4N2pvS21kREtUZWZ0NEhr?=
- =?utf-8?B?RXEvQ2w5T0lhQnNNTlBnTS9teDVtenl2dlZUNXdnSk9scElHWTFGZGNJMVAy?=
- =?utf-8?B?THFud2k1VDFsb1VOcmFQMW43c1dMVm9RYU1pRXRaR3MrTkVPZ1Zhdncyd0VF?=
- =?utf-8?B?SEdYL0RrajZkdmNiUytHQ0RuK3huQWJlZlhqQkh2MGlnNFNuNnI0YzRramRM?=
- =?utf-8?B?Unp5Slh0YVRYaEpxNm5vUzZteVVWTFJDbCttSXE5V1NTSEJVYlZSWVBtK2N4?=
- =?utf-8?B?QTVrd0k2bDdaaWh5VGRyQ1lpU3hWaHNkVkdTZ0I4V1h4K2o0eFhXek9MQm9u?=
- =?utf-8?B?VXNpckI0clY2NlVTTkRHUUU4N0dpOGJOczlsQzRFQWRFaUVOdGQ4c0FvYkMz?=
- =?utf-8?B?N2JGNmFmTkVSajY5bUt6RzNQclVXSEtnVXg5S3F3NUhhTUNXcFlONzNSY294?=
- =?utf-8?B?dlJ6UC9JZlRRby9FelhNSGJYVkJ4KzJRZzg0SEVzQnh5V0FSNWRhaG84dUxm?=
- =?utf-8?B?STNqWStVN0FaRDM1T01ncTl1c3FRR0N1QitBVGNxY1NCSE0vT09SRmFxaytE?=
- =?utf-8?B?dEtZV3RaTjl2L2daSzBHa2ZrNGhseXhkYjZrd2luZFVuT2FMYWp0aEpJZlFl?=
- =?utf-8?B?V1lQd1Z1TTk4NFJpRWJ3QkE0bG1ObXlPYWRqZExOT2xqc3NXeFRhWVlaSjg0?=
- =?utf-8?B?bDJkR2ZPeTVOQW5Ta2h2V1lOMGlYSWtCRy9iQ1llSGdGL0grVDIrd2NVNGV4?=
- =?utf-8?B?TXQwaDR5dFVEWUIrQ0xjMlZBU08vOXgvclhXcENBZFRKZERTYUtYU3N5citF?=
- =?utf-8?B?Mjd2NEhjOXBLdTJ1dVl3aVVvNzZWb0QxVmhJQWpyQmVSOVFKUysvdG5yVXY2?=
- =?utf-8?B?cjZKQlhPME5EZTUyQXhDblhxWTZCVmo2UjBQRTdRUXdGZURVbnhRd3Z5NTI4?=
- =?utf-8?B?K0FQZkVyT1FGNGZuNGdOZk1ubTg3ODRaZlBMM255ZDl6YzYwMWVUN0Fmb2dF?=
- =?utf-8?B?b0RwU3hxYTRNNEhYZVZFRTJNRzNBcGJleDRua0ZWMVpOc2taVllIRDdsMk1K?=
- =?utf-8?B?anVPb3FTUFoxR2gxTUdyTmZUUlNWeDVzeTRHMjlmZnFhdVZQUGdFc3dpV1dE?=
- =?utf-8?B?OUsyWEQxc0M3RnZFN0ZGbjdMV1BveS9YcWNJaWtLV1lDWTJSRzZmNjF6aXR4?=
- =?utf-8?B?NXNxMGJLZGxINzVNblBsVlY4MWFKWER6OUhWVWNXUStMTEovSWkxQ0twNjM0?=
- =?utf-8?B?aWJXbk9veHpVWi9hbnVIZy9OTDNzdkRWRkY2MjY2cEsyd28vSGdKTWt3WWFq?=
- =?utf-8?B?ZU1kQmxiY2lTTHpHb0N0MWU2Y1hGVUpqaXg2d0tKV0lwblJacEVPTFY5UXdp?=
- =?utf-8?B?VU8rbldCbnFGL1k4ekxxVDgwL1FwRkdEeXViVUc2bGExeTZhUEhtL3ByYU4x?=
- =?utf-8?Q?CsiKSK+ojG69iHoY=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ja5YGesU
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a2a394335so3551136eec.1
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 22:40:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1798094414; x=1798699214; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=F7AiIZFQotpWarjABdIz9bylpWeURrtyVci6uQwsZCM=;
+        b=ja5YGesUZiWjq22DMvBFCoWxck7xAn+dbDN44csOxt9exf+2OUvnsFHp9o3B88KL7f
+         rCHGK9bUwHwoGCDwpYHnuHnht8Y5RE/PzNHehkS8qQX2o8undzYBgQaowzAb1w0azOzy
+         3XMFhYjuJiiPjDQA1a4R6QbaPLZwTz2K2PheVYA69SwOik53jooaXGxL/pR06iKZlv3H
+         QcBzi09prGhRY29lgkqUNP44HVSS8U6n1pxIx87OP48mAP7MDMnyEpFuGm1wcqdphG2w
+         aAiyX/i3h+giP1LItSCz+5eCpkZgm1X/GrnVCeO8uyXxLra5EVItfzKohn9jFKR3isP8
+         4xkA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798094414; x=1798699214;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=F7AiIZFQotpWarjABdIz9bylpWeURrtyVci6uQwsZCM=;
+        b=iUcXU7rSAaPRzFuaKhUzl0dH49TI1QGzBEq/j5fpdXzeVYWmkdjk/JFiedJM5P+icy
+         asf05IB5JVGNLOqWMfxZqII+agiNGBQXB7bAABgqAP6gNjkAJHVBvJCLOJweXKRi5ztQ
+         OcWWL5dE9DHkp/7XB2Js5j1+KqypUEZ7v7AC10NyKE+i0UjeW+5m1e6hL9is/FWqnTVO
+         D9A9eTdxHqqXVRynWXy2omtkRyoh2LnMeqnqJ0zJX/Qo8XxuPvry908978Alzq2rgf6E
+         YAaJ40/qwmSOqxkVkfXUua4s2LZChGuoxKzb1DZcXD0YneDU9iVrX5XwWtmgDtP8Hzdk
+         s7iQ==
+X-Forwarded-Encrypted: i=1; AL+hErGTpLOoEYH6IodOzjXrDDYA8K1nmhYIYGvcEKTvgAf2i/VveuXoimJypMyGHrD1bPqNpeC2QrY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmDe9vg19ndvOkQ/V5YTXCRLaBvpY3Dic5ZOdHHKKSSlamE9YY
+	yCpxY22vkVlGLtW2zCAKfGo95WeXLHHfqWxRCsdWfoSZ1enZzDLJ0nJPGtFJsJNPp3o=
+X-Gm-Gg: AZFdTZe+LUevtZ7rX5GT0QgpwY3GYZiElMNCgt5NePbRo27gOJ06bMi8miTmxbQGHhx
+	ap3ItRn9Scj+M87MPBCcVN5SCS30Yw6Ie6E7abwyzVjqiBGB24ZUq7oB4LTZrLB24OwnkFrZgjQ
+	Gk73HiLJRAFuAXo99sJdbKu58SbYbvaX3LsmG15xln2Yj6CfKizKGlLOsNC9ENI1FusnVheOUic
+	TH+Ato0IY2ZEbUA9pMChh4DoouJevetBh7/OiuU8ukoYtK4u8GskFRzVluZ1bhoVP9hFoTT8u6G
+	4ZWCYn51Z2L6sO7WXKZOH1xf4wWZ6DLE9DJuCOGz7jWQ5XLvduocclBCp413Ek1vVAtiNuh/AKM
+	kgVeH4NY9r1O2TaWQeKQO65Es9vEyDTc2dyZ2x1cuJbAmsWwIBMTa/3zdYT34gAIA+nXiaFY9kE
+	NYobODFOOtkSQ/2hGxLzaOvzUKqmDpKSA3QVsB6L44zxaZL1zVC0y+Mj7ZMUj7ymf5/XeuMyZYE
+	8D3dsyUMmTpWi5uBQsTfKgsEeQ7WvJV79oRyJ9SqwL93l4IjppmbeDdhe0hrhV6TVHAth2FNq9I
+	ZiSFm1UpXj7ZDdpxG0f7Kl83qKrLidl1HPQZEgvZi+vU+uDRxGYAPAzkz6hEBztEh/+HWUSfAkm
+	WZd9S1AleznrfrJj1m80FjA==
+X-Received: by 2002:a05:7300:578b:b0:38a:8823:f54b with SMTP id 5a478bee46e88-38b277d112fmr10869098eec.30.1798094414349;
+        Wed, 23 Dec 2026 22:40:14 -0800 (PST)
+Received: from Dellsktop.tail980dc7.ts.net (mail.purplehound.io. [59.15.227.117])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a337c55sm48340787eec.10.2026.12.23.22.40.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 22:40:13 -0800 (PST)
+From: Yonghun Shin <choam2426@78researchlab.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	linux-cifs@vger.kernel.org,
+	Hungyu Lin <dennylin0707@gmail.com>,
+	Yonghun Shin <choam2426@78researchlab.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v4 1/2] ksmbd: keep the file position of a handle out of f_pos
+Date: Thu, 24 Dec 2026 15:39:57 +0900
+Message-ID: <20261224063958.52043-2-choam2426@78researchlab.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261224063958.52043-1-choam2426@78researchlab.com>
+References: <20261224063958.52043-1-choam2426@78researchlab.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -172,89 +103,179 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: genesyslogic.com.tw
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYZPR01MB4260.apcprd01.prod.exchangelabs.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 436d3950-bb33-4f87-8702-08df61882dcd
-X-MS-Exchange-CrossTenant-originalarrivaltime: 24 Dec 2026 06:36:02.1584
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 4e753840-bf6b-40a1-9645-185818deeb52
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: Bnjpwrr4MgIiIt1EsKrJBufCxBTkH96GwO/oLjLQ+/ZGsgNsPLEdN+v6LhkpkZqz6TavYQN3zMzNP/TbuHHBqEBA51lLej2VOUndgOGPhTI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PUZPR01MB4691
+Content-Transfer-Encoding: 8bit
 
-DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogQmVuQ2h1YW5nW+iOiuaZ
-uumHj10gPEJlbi5DaHVhbmdAZ2VuZXN5c2xvZ2ljLmNvbS50dz4NCj4gU2VudDogVGh1cnNkYXks
-IERlY2VtYmVyIDI0LCAyMDI2IDEwOjAzIEFNDQo+IFRvOiBBdGhpcmEgUGFsbGlwcmF0aCA8cGFs
-bGlwcmF0aEBjaHJvbWl1bS5vcmc+DQo+IENjOiBBZHJpYW4gSHVudGVyIDxhZHJpYW4uaHVudGVy
-QGludGVsLmNvbT47IFNlYW5IWUNoZW5b6Zmz5a6j5LuwXSA8U2VhbkhZLkNoZW5AZ2VuZXN5c2xv
-Z2ljLmNvbS50dz47DQo+IGxpbnV4LW1tY0B2Z2VyLmtlcm5lbC5vcmc7IFN2ZW4gdmFuIEFzaGJy
-b29rIDxzdmVudmFAY2hyb21pdW0ub3JnPjsgVG9tYXN6IEZpZ2EgPHRmaWdhQGNocm9taXVtLm9y
-Zz47DQo+IGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc7IHN0YWJsZUB2Z2VyLmtlcm5lbC5v
-cmc7IFNldGggQ291bHRlciA8c2V0aC5jb3VsdGVyNUBnbWFpbC5jb20+OyB1bGZoQGtlcm5lbC5v
-cmcNCj4gU3ViamVjdDogUkU6IFtQQVRDSCB2Ml0gbW1jOiBzZGhjaS1wY2ktZ2xpOiBHTDk3NjNF
-OiBGaXggTFBNIG9yZGVyaW5nIGFuZCByZXN0b3JlIGh3IHNldHRpbmdzIG9uIHJlc3VtZQ0KPg0K
-Pg0KPiA+IC0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQo+ID4gRnJvbTogQXRoaXJhIFBhbGxp
-cHJhdGggPHBhbGxpcHJhdGhAY2hyb21pdW0ub3JnPg0KPiA+IFNlbnQ6IFdlZG5lc2RheSwgRGVj
-ZW1iZXIgOSwgMjAyNiAxMjoxMiBQTQ0KPiA+IFRvOiBCZW5DaHVhbmdb6I6K5pm66YePXSA8QmVu
-LkNodWFuZ0BnZW5lc3lzbG9naWMuY29tLnR3Pg0KPiA+IENjOiBBZHJpYW4gSHVudGVyIDxhZHJp
-YW4uaHVudGVyQGludGVsLmNvbT47IFNlYW5IWUNoZW5b6Zmz5a6j5LuwXSA8U2VhbkhZLkNoZW5A
-Z2VuZXN5c2xvZ2ljLmNvbS50dz47DQo+ID4gbGludXgtbW1jQHZnZXIua2VybmVsLm9yZzsgU3Zl
-biB2YW4gQXNoYnJvb2sgPHN2ZW52YUBjaHJvbWl1bS5vcmc+OyBUb21hc3ogRmlnYSA8dGZpZ2FA
-Y2hyb21pdW0ub3JnPjsNCj4gPiBsaW51eC1rZXJuZWxAdmdlci5rZXJuZWwub3JnOyBzdGFibGVA
-dmdlci5rZXJuZWwub3JnOyBTZXRoIENvdWx0ZXIgPHNldGguY291bHRlcjVAZ21haWwuY29tPjsg
-dWxmaEBrZXJuZWwub3JnDQo+ID4gU3ViamVjdDogUmU6IFtQQVRDSCB2Ml0gbW1jOiBzZGhjaS1w
-Y2ktZ2xpOiBHTDk3NjNFOiBGaXggTFBNIG9yZGVyaW5nIGFuZCByZXN0b3JlIGh3IHNldHRpbmdz
-IG9uIHJlc3VtZQ0KPiA+DQo+ID4gSGkgQmVuLA0KPiA+DQo+ID4gVGhhbmtzIGZvciBjb25maXJt
-aW5nIHRoZSAweDg4OCBiZWhhdmlvciBhbmQgZm9yIGJlaW5nIG9rYXkgd2l0aCBoYW5kbGluZw0K
-PiA+IGl0IGluIGEgc2VwYXJhdGUgZm9sbG93LXVwIHBhdGNoIQ0KPiA+DQo+ID4gT24gVHVlLCBE
-ZWMgOCwgMjAyNiBhdCAzOjI4IFBNIEJlbkNodWFuZ1vojormmbrph49dDQo+ID4gPEJlbi5DaHVh
-bmdAZ2VuZXN5c2xvZ2ljLmNvbS50dz4gd3JvdGU6DQo+ID4gPiBJIGhhdmVuJ3Qgbm90aWNlZCBh
-bnkgb2J2aW91cyBpc3N1ZXMgd2l0aCB0aGUgdjIgY2hhbmdlcy4NCj4gPiA+IENvdWxkIHlvdSBh
-bHNvIGNvbmZpcm0gd2hldGhlciB0aGUgUENJZSBjb25maWd1cmF0aW9uDQo+ID4gPiBzcGFjZSBo
-YXMgYmVlbiB2ZXJpZmllZCB0byBiZSBwcm9wZXJseSByZXN0b3JlZCBhZnRlcg0KPiA+ID4gRDNj
-b2xkIHJlc3VtZT8NCj4gPg0KPiA+IE9uIGJvdGggc3lzdGVtIHJlc3VtZSAocGNpX3BtX3Jlc3Vt
-ZV9ub2lycSgpKSBhbmQgcnVudGltZSByZXN1bWUNCj4gPiAocGNpX3BtX3J1bnRpbWVfcmVzdW1l
-KCkpLCB0aGUgUENJIGNvcmUgcnVucyBwY2lfcG1fZGVmYXVsdF9yZXN1bWVfZWFybHkoKQ0KPiA+
-IC0+IHBjaV9yZXN0b3JlX3N0YXRlKCkgdG8gcmVzdG9yZSBzdGFuZGFyZCBQQ0kvUENJZSBjb25m
-aWcgc3BhY2UgKEJBUnMsDQo+ID4gUENJX0NPTU1BTkQsIFBDSWUgY2FwYWJpbGl0eSwgTVNJLCBl
-dGMuKSBiZWZvcmUgZ2w5NzYzZV9yZXN1bWUoKSBvcg0KPiA+IGdsOTc2M2VfcnVudGltZV9yZXN1
-bWUoKSBpcyBpbnZva2VkLiBPdXIgcGF0Y2ggdGhlbiByZXN0b3JlcyB0aGUgR0w5NzYzRQ0KPiA+
-IHZlbmRvciBjb25maWcgcmVnaXN0ZXJzIChBWElfUkVRLCBIUzQwMF9TTE9XLCBMMURMWSwgSFM0
-MDBfUlhETFkpIGFuZCB0aGUNCj4gPiBBRVIgcmVwbGF5LXRpbWVyLXRpbWVvdXQgbWFzayB2aWEg
-Z2w5NzYzZV9od19zZXR0aW5nKCkgcmlnaHQgYWZ0ZXINCj4gPiBkaXNhYmxpbmcgTFBNIG5lZ290
-aWF0aW9uLg0KPiA+DQo+ID4gT24gaGFyZHdhcmUgKGJyeWEvdGFuaWtzIENocm9tZWJvb2sgd2l0
-aCBkM2NvbGRfYWxsb3dlZD0xKSwgSSB2ZXJpZmllZA0KPiA+IGFjcm9zcyAxMHggczJpZGxlICsg
-MzIgTUIgZGlyZWN0IEkvTyBjeWNsZXMgdGhhdCBQQ0llIGNvbmZpZyBzcGFjZSwNCj4gPiAweDhh
-MCwgMHg4ZTAsIGFuZCB0aGUgQUVSIHJlcGxheS10aW1lci10aW1lb3V0IG1hc2sgcmVtYWluIGlu
-dGFjdCB3aXRoDQo+ID4gemVybyBJL08gZXJyb3JzLiBUbyBiZSBjb21wbGV0ZWx5IHRyYW5zcGFy
-ZW50LCBvdXIgYnJ5YS90YW5pa3MgdGVzdCB1bml0DQo+ID4gdHlwaWNhbGx5IHN0YXlzIGluIEQz
-aG90IGR1cmluZyBzMmlkbGUgcmF0aGVyIHRoYW4gY3V0dGluZyBWY2MgaW4gdGhlIGxhYiwNCj4g
-PiBzbyB3aGlsZSBzdGFuZGFyZCBzMmlkbGUgYW5kIHJ1bnRpbWUgRDNob3Qgd2VyZSB0ZXN0ZWQg
-ZGlyZWN0bHkgb24NCj4gPiBoYXJkd2FyZSwgdGhlIGZ1bGwgVmNjLW9mZiBEM2NvbGQgcmVzdG9y
-ZSBwYXRoIGlzIHZlcmlmaWVkIGJ5IGluc3BlY3RpbmcNCj4gPiB0aGUgUENJIGNvcmUgKyBkcml2
-ZXIgcmVzdW1lIHNlcXVlbmNlIGFib3ZlLg0KPiA+DQo+ID4gQmVzdCByZWdhcmRzLA0KPiA+IEF0
-aGlyYQ0KPg0KPiBIaSBBdGhpcmEsDQo+DQo+IFRoYW5rcyBmb3IgdGhlIGRldGFpbGVkIGV4cGxh
-bmF0aW9uIGFuZCBmb3IgY2xhcmlmeWluZw0KPiB0aGUgRDNjb2xkIHRlc3Rpbmcgc2NvcGUuDQo+
-DQo+IEkgaGF2ZSBubyBmdXJ0aGVyIGNvbW1lbnRzIG9uIHRoZSB2MiBjaGFuZ2VzLg0KPg0KPiBC
-ZXN0IHJlZ2FyZHMsDQo+IEJlbiBDaHVhbmcNCg0KSGkgQXRoaXJhLA0KDQpIZXJlIGlzIG15IFJl
-dmlld2VkLWJ5IHRhZzoNCg0KUmV2aWV3ZWQtYnk6IEJlbiBDaHVhbmcgPGJlbi5jaHVhbmdAZ2Vu
-ZXN5c2xvZ2ljLmNvbS50dz4NCg0KQmVzdCByZWdhcmRzLA0KQmVuIENodWFuZw0KX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX18NCg0KR2VuZXN5cyBMb2dpYyBFbWFpbCBDb25maWRlbnRp
-YWxpdHkgTm90aWNlOg0KVGhpcyBtYWlsIGFuZCBhbnkgYXR0YWNobWVudHMgbWF5IGNvbnRhaW4g
-aW5mb3JtYXRpb24gdGhhdCBpcyBjb25maWRlbnRpYWwsIHByb3ByaWV0YXJ5LCBwcml2aWxlZ2Vk
-IG9yIG90aGVyd2lzZSBwcm90ZWN0ZWQgYnkgbGF3LiBUaGUgbWFpbCBpcyBpbnRlbmRlZCBzb2xl
-bHkgZm9yIHRoZSBuYW1lZCBhZGRyZXNzZWUgKG9yIGEgcGVyc29uIHJlc3BvbnNpYmxlIGZvciBk
-ZWxpdmVyaW5nIGl0IHRvIHRoZSBhZGRyZXNzZWUpLiBJZiB5b3UgYXJlIG5vdCB0aGUgaW50ZW5k
-ZWQgcmVjaXBpZW50IG9mIHRoaXMgbWFpbCwgeW91IGFyZSBub3QgYXV0aG9yaXplZCB0byByZWFk
-LCBwcmludCwgY29weSBvciBkaXNzZW1pbmF0ZSB0aGlzIG1haWwuDQoNCklmIHlvdSBoYXZlIHJl
-Y2VpdmVkIHRoaXMgZW1haWwgaW4gZXJyb3IsIHBsZWFzZSBub3RpZnkgdXMgaW1tZWRpYXRlbHkg
-YnkgcmVwbHkgZW1haWwgYW5kIGltbWVkaWF0ZWx5IGRlbGV0ZSB0aGlzIG1lc3NhZ2UgYW5kIGFu
-eSBhdHRhY2htZW50cyBmcm9tIHlvdXIgc3lzdGVtLiBQbGVhc2UgYmUgbm90ZWQgdGhhdCBhbnkg
-dW5hdXRob3JpemVkIHVzZSwgZGlzc2VtaW5hdGlvbiwgZGlzdHJpYnV0aW9uIG9yIGNvcHlpbmcg
-b2YgdGhpcyBlbWFpbCBpcyBzdHJpY3RseSBwcm9oaWJpdGVkLg0KX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX18NCg0KR2VuZXN5cyBMb2dpYyB3aWxsIHBhcnRpY2lwYXRlIGluIENFUyAy
-MDI3IChKYW51YXJ5IDYtOSwgMjAyNykuIFZpc2l0IG91ciBib290aCBhdCAzNjEyMyBpbiB0aGUg
-U291dGggSGFsbCAyLCBMYXMgVmVnYXMuDQpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-Xw0K
+ksmbd uses f_pos of the struct file of a handle as its
+CurrentByteOffset: READ and WRITE leave it after the data they
+transfer, FilePositionInformation sets it, and FilePositionInformation
+and FileAllInformation report it. But ksmbd also looks up holes with
+vfs_llseek() on that struct file, which moves f_pos: in
+ksmbd_vfs_zero_holes() when the sparse attribute is cleared, and in
+ksmbd_vfs_query_allocated_ranges(). So these requests move the
+position the client sees. While the holes are filled,
+FilePositionInformation reports the end of the hole being filled, and
+afterwards the file size instead of the position set before.
+
+The following change refuses to clear the attribute through an open
+without FILE_WRITE_DATA once a hole is found. A position left at that
+hole would show its offset through FilePositionInformation to an open
+for FILE_WRITE_ATTRIBUTES only, which FSCTL_QUERY_ALLOCATED_RANGES
+refuses.
+
+Keep the position in struct ksmbd_file instead, as stream handles
+already do with stream.pos, and leave f_pos to the VFS. The lookups
+then no longer change the position the client sees, and nothing has
+to save and restore f_pos or open the file again. The new field is an
+atomic64_t: READ, WRITE and FilePositionInformation update it without
+a common lock, as they did f_pos, and a 64-bit value must not tear on
+32-bit.
+
+For a directory, FilePositionInformation used to report and set the
+f_pos that the directory enumeration also uses. It now reports and
+sets the new field and no longer moves the enumeration.
+
+This patch was written and tested with the help of an AI assistant.
+
+Fixes: 25e414db7033 ("ksmbd: report holes in allocated range queries")
+Cc: stable@vger.kernel.org # 7.3+
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Yonghun Shin <choam2426@78researchlab.com>
+---
+Changes in v4, after Sashiko's review of v3:
+https://lore.kernel.org/linux-cifs/sashiko-outbox-286718@kernel.org/
+
+- v3 looked up the holes through a second struct file opened with
+  dentry_open(). The review found that the open ran before
+  override_creds(), that a read-only open can fail where the handle
+  works (write-only handles, SELinux, NFS, FUSE), that it has side
+  effects (cache invalidation, lease breaks, fanotify permission
+  events) and that each request queued a deferred fput(). This version
+  opens nothing and does not touch ksmbd_vfs_zero_holes(): it keeps
+  the position in struct ksmbd_file, as the review suggested.
+- This also covers FSCTL_QUERY_ALLOCATED_RANGES, which v3 left for a
+  separate patch.
+- Title changed from "ksmbd: do not move the file position when
+  clearing sparse".
+
+v3: https://lore.kernel.org/linux-cifs/20261224012020.792-2-choam2426@78researchlab.com/
+
+Tested in QEMU with KASAN (ext4, raw SMB2 client) on ksmbd-for-next
+be8a00e8dd1c, 5 runs per case, comparing the base tree, this patch
+alone and the series:
+
+- An open with FILE_WRITE_DATA only at position 4096, 256 MiB hole, a
+  FilePositionInformation query every 5 ms while the holes are filled:
+  without the patch the queries reported the end of the hole, then the
+  file size, and the position stayed at the file size. With the patch
+  and with the series, every query reported 4096.
+- Bursts of SET_SPARSE(0) and position queries on one attribute-only
+  open at 4096 for 20 s, also for an acl_xattr user whose DACL grants
+  attribute rights only. With the series every SET_SPARSE(0) found
+  the hole and was refused, and none of about 580000 queries per case
+  reported anything but 4096 (none of about 118000 with a test-only
+  msleep(2) right after SEEK_HOLE). With this patch alone the first
+  request of each run filled the hole, so only the queries of the
+  first burst overlapped the lookups; they reported 4096. Without the
+  patch that first request moved the position to the file size.
+- FSCTL_QUERY_ALLOCATED_RANGES at position 4096: without the patch the
+  position became the file size, with the patch it stayed 4096.
+- READ and WRITE (also a POSIX FILE_APPEND_DATA open writing at the
+  end), setting a valid and an invalid position, FileAllInformation, a
+  stream handle, and a durable handle reconnected from a new
+  connection showed the same positions with and without the patch.
+- A directory handle: without the patch FilePositionInformation
+  reported the readdir offsets of ext4 (9223372036854775807 at the
+  end), and setting it to 0 restarted the enumeration. With the patch
+  it reports 0 or the value set, and setting it to 0 did not restart
+  the enumeration.
+- A cifs mount (write, read back, fallocate -p, truncate, rename, ls,
+  rm) worked the same. No KASAN report or warning.
+
+FSCTL_QUERY_ALLOCATED_RANGES on a sparse file has moved the position
+since ksmbd was added; the Fixes tag names the commit that made the
+SET_SPARSE path and dense files do it, and older trees are not marked.
+On a directory handle that request still moves the enumeration, as
+before; this patch does not change that.
+
+Cc stable because 2/2 depends on this patch. Both apply to v7.3.10
+with git am (not built or tested there).
+
+ fs/smb/server/smb2pdu.c   | 8 +++++---
+ fs/smb/server/vfs.c       | 4 ++--
+ fs/smb/server/vfs_cache.h | 5 +++++
+ 3 files changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index 54c955c40185..0888639227ee 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -7718,7 +7718,8 @@ static int get_file_all_info(struct ksmbd_work *work,
+ 	file_info->EASize = 0;
+ 	file_info->AccessFlags = fp->daccess;
+ 	if (ksmbd_stream_fd(fp) == false)
+-		file_info->CurrentByteOffset = cpu_to_le64(fp->filp->f_pos);
++		file_info->CurrentByteOffset =
++			cpu_to_le64(atomic64_read(&fp->pos));
+ 	else
+ 		file_info->CurrentByteOffset = cpu_to_le64(fp->stream.pos);
+ 	file_info->Mode = fp->coption;
+@@ -8070,7 +8071,8 @@ static void get_file_position_info(struct smb2_query_info_rsp *rsp,
+ 
+ 	file_info = (struct smb2_file_pos_info *)rsp->Buffer;
+ 	if (ksmbd_stream_fd(fp) == false)
+-		file_info->CurrentByteOffset = cpu_to_le64(fp->filp->f_pos);
++		file_info->CurrentByteOffset =
++			cpu_to_le64(atomic64_read(&fp->pos));
+ 	else
+ 		file_info->CurrentByteOffset = cpu_to_le64(fp->stream.pos);
+ 
+@@ -9581,7 +9583,7 @@ static int set_file_position_info(struct ksmbd_file *fp,
+ 	}
+ 
+ 	if (ksmbd_stream_fd(fp) == false)
+-		fp->filp->f_pos = current_byte_offset;
++		atomic64_set(&fp->pos, current_byte_offset);
+ 	else {
+ 		if (current_byte_offset > XATTR_SIZE_MAX)
+ 			current_byte_offset = XATTR_SIZE_MAX;
+diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
+index 47681d3f3be2..8e092d6f8c75 100644
+--- a/fs/smb/server/vfs.c
++++ b/fs/smb/server/vfs.c
+@@ -396,7 +396,7 @@ int ksmbd_vfs_read(struct ksmbd_work *work, struct ksmbd_file *fp, size_t count,
+ 		return nbytes;
+ 	}
+ 
+-	filp->f_pos = *pos;
++	atomic64_set(&fp->pos, *pos);
+ 	ksmbd_counter_add(KSMBD_COUNTER_READ_BYTES, (s64)nbytes);
+ 	return nbytes;
+ }
+@@ -592,7 +592,7 @@ int ksmbd_vfs_write(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 		goto out;
+ 	}
+ 
+-	filp->f_pos = *pos;
++	atomic64_set(&fp->pos, *pos);
+ 	*written = err;
+ 	err = 0;
+ 	if (sync) {
+diff --git a/fs/smb/server/vfs_cache.h b/fs/smb/server/vfs_cache.h
+index 3abe70de2ce6..8566fadad012 100644
+--- a/fs/smb/server/vfs_cache.h
++++ b/fs/smb/server/vfs_cache.h
+@@ -140,6 +140,11 @@ struct ksmbd_file {
+ 	char				app_instance_id[16];
+ 
+ 	struct stream			stream;
++	/*
++	 * CurrentByteOffset of a handle that is not a stream. It is kept
++	 * apart from filp->f_pos, which vfs_llseek() moves.
++	 */
++	atomic64_t			pos;
+ 	struct list_head		node;
+ 	struct list_head		blocked_works;
+ 	struct list_head		lock_list;
+-- 
+2.47.3
+
