@@ -1,100 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798100368;
-	b=b1b9xjPWC8QA9EUnaQNKSTWHY+ni/Qho6Gi282U64klSUi2SPKNP9srx+bQzeynLJT2H
-	 FFMo4+mZ89HXldqmWUuLqLOkSK7S2iDBLDFbh+g7HaSTh8PEA+MNirz2a0YGuNopgqcQo
-	 SURiIcdmWv6cGc5ynzh5fsqN1Fx6jKiKinDGHCQGLZju+7CkEyZEI7wlfHQq8BUv+NhM+
-	 0FDDIyv2IJtG2wAwVQ49xAuPWxggjZg9gJyrBzj2LZuiWeQBqa29wOdkXeAmCCFARDBzL
-	 CCgLCmHbEmU4l8ZQP2u5SFZWsW3img7mvkNge084QLlNlRKffSWUwiEoh6Hh5jg6E1g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798100368;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nGl52TeKyQwP+scTmG8eYAgMPF9+V7ty0RM2hJRsdE4=;
-	b=L6KhF3zKxRwN1eykWOziT7oSApnFt59jv6vIUFb7LQCAaIdB8dVb9qD2L4tJNidlwfDZ
-	 xhqsmVeXdGA0qk0p6c4ZXUiZyjBYFwhN+sohXxPbZZsPr/w+X88/6ktpNr/E2w/hbH8IW
-	 kBCIV+4DDdkN/fbrZ0sLxk9i+LYzGKEcY+NbvEODmatCAIzlyOgBttpxSYrJ7j2kLgmG2
-	 7WFQa5QupdsIyCGpVZK0yYbnlPQU0FHawLWh8DiqpVbeUjCIIJ00DEy0CUR99s49n/XkF
-	 vpMMkmRR+0cFYg1xxwXd9McXBpShGLPt+oqWlFOf4UbNKvz9IWGNNHd25NYNiIyZf5Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sdw2tnUK;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798100850;
+	b=FlEmmHQy0NDC0pOEC5Q92BTBdZdpz2L7zYijBRQ93YDeC4nvoYEL1GzEUuUWiVHrw8gI
+	 fQmNJ8YXmm4f8lA8I1fmexpGMZFFAPUtue+nNR/F38FH2fvPJpfe1fM5HlkehCaDNdFJY
+	 Vw9DEXa0bWzON6FOuzSnmFiKHKJLS4cp7hH7rP9tXxSMuj6o0OravhtpYTunySNgWKCyQ
+	 uoG40peqK5y/nKEdHfspg1Ve4u5Ha5gRYUjShqMCDfpL50e7UiRhV6vi1DnYWXPvV0W78
+	 WsVmy1Oh03aWf9dQonzbWTmDFr4bcG02C80KwWh+gXvCZ1D/PzNisLe7kZZKehvVRRw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798100850;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=SqI+wz4ao4ty09D+cGmNynPKol91ctDHF8Z9qiFuEro=;
+	b=uQt6WMvpaYzg/oFroExJ8TAIeVP2hRd8tnvfG0fDErxWkoykusx/6yMswfglNc/Q6NgN
+	 vKSZJfp/blmtb1ShCQrg3D3GxlJ7jWdRtfqDfpFtnmSEU1q1RY65e9fnB5akT0tsqiuZ8
+	 8yjWwlqcSWOXAwvak0RSm5KyaSRj6jBVZ3L3ILFjLoSjit5FcjE3Vr7iyO3mVJMmLp6Au
+	 IeHLGGUNaZqRULvT38BRvxEsbazdtRb+FqtC+IQl6AvatBr8r+zBfaUN7FenghOCG1xJH
+	 IfH0X5R+x9uVjvehGnq3lMVXkXcGA8EDUBoPeh0mFQrfVsr/gag8Or4f2c1ekiB/Irg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ikuyo.dev;
+	spf=pass smtp.mailfrom=ikuyo.dev;
+	dkim=pass header.d=ikuyo.dev header.i=@ikuyo.dev header.a=rsa-sha256 header.s=s1 header.b=rr0LAspP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A348606A31F
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 08:19:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A348606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49C35606A31F;
+	Thu, 24 Dec 2026 08:27:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49C35606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ikuyo.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikuyo.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sdw2tnUK
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce4444892a7so1068374a12.2
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 00:19:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798100367; x=1798705167; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nGl52TeKyQwP+scTmG8eYAgMPF9+V7ty0RM2hJRsdE4=;
-        b=sdw2tnUK1feX4E+jdJ9WYOLHjUIfd4JKBF14Y2Jp4UK2bB6ByuSQsdgUNZrhhZOFhI
-         9Gn/6bpb2u0uKLQo5I7ZzsY4k7ZmhZ0SDrAscFwV9qGXVEB4Yc0TsaV1K+D6J2xCEhRW
-         il40ourbzt86UaoLFSRerDLyXw3ZZLG5t380IQQiqPKcZAZCqpSwNaidNMcQqRq7hRbN
-         twOhjwZqhytHx2HF8jrcnCRgbq+CPsOD13LSaU3MpTYV9du3P1gYyGAfB7jJTQTQX8NG
-         nePeCh8CBvo9oDkZu/GtyMIlLK0n3+hzyYgkyvpQFuroFHjUmRiLs/ehECsR5FT5MyOJ
-         3XSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798100367; x=1798705167;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nGl52TeKyQwP+scTmG8eYAgMPF9+V7ty0RM2hJRsdE4=;
-        b=UIqQ1Zf8R7ABUzlkCG79zYsh6l3+7zDSHC5w94gf+52Fl3xlgWmXJX10G949xXR5yH
-         HId8J9XofgeUQxT4rmUKtq0mli4uQS85LUeCus6aRkcurMM3iF6HcDObF/FtqtNigyDC
-         FMp6Sm9IVkGlqXP+me7dvaLZa7CiqUAfeWTFUHf8qGV3xCcQOI5/qlnNKafNPzNxjwUT
-         z+LDPhbOO8jYSl8XppWW2vugxK4M/0a0Ti0J4XwtUXT1DNdzjPfH2I9ybBxQD5QFFv2x
-         6ONi2e8yj1smS2rLiPTOSokTccYuEyvYXfmyRxqdkEo9wwe5ML8KnS3rMB+XsMtw8d9r
-         EyUA==
-X-Forwarded-Encrypted: i=1; AL+hErHbZTeO6BZM7wibceg7nxQJWIIk4qVfQnTXa6aewBs6du4HThoDhkZsXUZO1ydq/PmDE5ZqvLs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFyL9zczcOJfcx9e70g8a1/WVFN/EvnyidA+Ngn+Y/OslfMwQ0T
-	vYmC7pvY+3FuhvTQ1gcme8YlTUXfFOsAkUzphkKyl/OEcSU43RlrjwOx
-X-Gm-Gg: AZFdTZeeg/UIWhepBShYIGSTdEob1MUf6yTeaiq04QQfqlJVXW1RjWD5g6xtTXJcS8K
-	OxzFiFnZvstIyKkbXzpHkD7uTi9eCQXM3Lw2fNVO7Mae/8dtfE09r5BNt9OoAoRqwAwxvuO3Mi3
-	uPcaPsLvFqFZh4ept9vsV0wRHbw23nwcFBSpm4uJI9n2QPbVT9QTssmP+MMbzooVBNwLi0DlJDP
-	OWbDgWnv9IGOBaobCXn3xQvx6WwPBKqkkQ14w8dW/hMDNLO+j1ChFFoRvS69PgMzu+/NU17y4C6
-	zVsg4F6VQyvQFvGW3qxSA9YkFVDn9rRrcHPg3aTWlTH/MKT+0ASGxTyjzyxxWL68PCbz5pVZH4S
-	1AiCaH6mTRLvWZNb14iN86lbXx6kvWpgxcN+jTPF1b2VX6yHnNMQZFmYVkgNZ7TJFnx3L0/BMxy
-	SqZ8/kDUYr1guE5GkQ9VW+M0t1IpFSFmdBkFAeUn/p/c2UH3/v8Hu0axLg9Jrhuj0IKlFRlg/Br
-	wTPgqlX4KcZHE6cBozz92vkoBA5hRLHPOvYQ1mlfbxakWbiG8HB9pOv8ruV00+K6Zf06bSf8EKH
-	NtDxciDMlFRpbWiGakPIx+Pe787vqW51eOGDij+GTO+1t3w8fJ9+HmKjTzg/Ngw48Jzuj4P8T0F
-	tNlEwvUTSQxF4
-X-Received: by 2002:a05:6a21:32a0:b0:42f:cdd0:a000 with SMTP id adf61e73a8af0-430dc83fc61mr8476977637.19.1798100367389;
-        Thu, 24 Dec 2026 00:19:27 -0800 (PST)
-Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d153851sm13538139a12.19.2026.12.24.00.19.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 00:19:26 -0800 (PST)
-From: Danish Khateeb <danishkhateeb03@gmail.com>
-To: Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>
-Cc: Guido Torresani <guidotorresani@gmail.com>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	linux-kernel@vger.kernel.org,
-	Danish Khateeb <danishkhateeb03@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] smb: client: fix ESTALE for open files that are reparse points
-Date: Thu, 24 Dec 2026 13:49:19 +0530
-Message-ID: <20261224081919.360041-1-danishkhateeb03@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key, unprotected) header.d=ikuyo.dev header.i=@ikuyo.dev header.a=rsa-sha256 header.s=s1 header.b=rr0LAspP
+ARC-Seal: i=1; a=rsa-sha256; t=1798100843; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=UbjAffIB0bLvZSevKO3/fyo4zxb0MVIt+KoaNgc4HI5/+sSeklEKIH8vd9XvQ5dwnS0Sz6IebIEoO96CSCQ+0ja1Nmj6plqvrXJ/dfWgKuvFg66gJNQDhTybEQFI0Ase+eRW2WtrBsdgcJuqLppvO9TYhJDJqmCFmqCnCX/41XI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798100843; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=SqI+wz4ao4ty09D+cGmNynPKol91ctDHF8Z9qiFuEro=; 
+	b=cJOLvne7i8+Uffo5qZzlOzXgPfm7kAVLERjhzReQ2QN/LlVQJaL4UZHXSim5TPB/pbfRfkjfJMfIaVPqwEBWwbkvQttKesxH24Kj9jlSduDJIdCQ+haus71neg6ev60/QhQGyugZtTG6UldcRR5mmGm/q4uwefZm6IBIioQdy08=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=ikuyo.dev;
+	spf=pass  smtp.mailfrom=eritque-arcus@ikuyo.dev;
+	dmarc=pass header.from=<eritque-arcus@ikuyo.dev>
+DKIM-Signature: a=rsa-sha256; b=rr0LAspPVd8FLJpcT+gGIra0TJ0Q9UOOcb5oDwpn0N/ebg53odt5aVSMKO9zz01kse01twK9JlcS+X+YjE1SOLkEaVZoHjA+J4jXxUp2NoQz5GGWw1dLnAtdX+bQopRbI4ye4lN0x07wHvP7pwGegt0GeWVUretr7K07x8EqGXnclFiUXuxy7bvZ00Gvbr8ecFkoIWkRepThtymqOrSwWUH3zsTMx2p6W2FiotCARCnZGLmPbYBHYvQfEZu9sNlVABypVav5pp8TqrMWwFsOce4kg1eBMMIr+dQyjD6k7chBLCKuaFMS9HpSVlLK0l9qfY2/Wa1wvb2LkAlnNq8syw==; c=relaxed/relaxed; s=s1; d=ikuyo.dev; v=1; bh=SqI+wz4ao4ty09D+cGmNynPKol91ctDHF8Z9qiFuEro=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798100842099356.3586348671049;
+	Thu, 24 Dec 2026 00:27:22 -0800 (PST)
+From: Cygnus Qiu <eritque-arcus@ikuyo.dev>
+To: stable@vger.kernel.org
+Cc: gregkh@linuxfoundation.org,
+	sashal@kernel.org,
+	axboe@kernel.dk,
+	asml.silence@gmail.com,
+	io-uring@vger.kernel.org
+Subject: [PATCH 6.12.y 1/2] io_uring: avoid normal tw intermediate fallback
+Date: Thu, 24 Dec 2026 03:27:19 -0500
+Message-ID: <20261224082720.40000-1-eritque-arcus@ikuyo.dev>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,67 +68,110 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Many applications can't open files from a Dropbox folder on a Windows
-share, because seeking to the end fails:
+From: Pavel Begunkov <asml.silence@gmail.com>
 
-  $ python3 -c 'import os; print(os.lseek(os.open("file.pdf", 0), 0, 2))'
-  OSError: [Errno 116] Stale file handle
+commit af0a2ffef0e6d23412dd55df29f5caef8f3583f2 upstream.
 
-lseek() revalidates the open file with cifs_get_file_info(), which
-doesn't query the reparse tag and leaves it 0. That stands for an SMB1
-symlink, so the file type no longer matches the inode. mmap() fails the
-same way with cache=loose or cache=none.
+When a DEFER_TASKRUN io_uring is terminating it requeues deferred task
+work items as normal tw, which can further fallback to kthread
+execution. Avoid this extra step and always push them to the fallback
+kthread.
 
-Use IO_REPARSE_TAG_INTERNAL instead, so that a regular file stays one.
-Also keep the tag that is stored in the inode, otherwise the next
-readdir drops the dentry of the open file.
-
-Fixes: 5f71ebc41294 ("smb: client: parse reparse point flag in create response")
-Reported-by: Guido Torresani <guidotorresani@gmail.com>
-Closes: https://lore.kernel.org/all/CAMGM_r5qOOpcLemZwNqeeGaHAsSdDeTx+mr7EM69ACifnRaDJQ@mail.gmail.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
+Signed-off-by: Pavel Begunkov <asml.silence@gmail.com>
+Link: https://lore.kernel.org/r/d1cd472cec2230c66bd1c8d412a5833f0af75384.1730772720.git.asml.silence@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[ On 6.12 this also fixes a use-after-free and a NULL dereference that
+  an unprivileged user can trigger, both since 0617bb500bfa
+  ("io_uring/msg_ring: improve handling of target CQE posting").
+  io_move_task_work_from_local() queues the work through the submitter's
+  task context. An exec can free that context without waiting for the
+  work, and task_work_run() then reads and calls through the freed
+  struct io_uring_task. If the exec came first, the pointer is NULL and
+  the ring's exit work oopses. Repeated, the NULL dereference stops all
+  ring teardown and lets that user run the machine out of memory.
+  Found with afb-afl, an LLM-driven kernel audit/repro pipeline; this
+  note was drafted with LLM assistance.
+  Conflict: io_llist_xchg() above io_fallback_tw() exists only here and
+  is kept. ]
+Signed-off-by: Cygnus Qiu <eritque-arcus@ikuyo.dev>
 ---
+6.13 and later have the fix.
 
-Notes:
-    I don't have a Windows server, so I tested in a VM against ksmbd,
-    changed to report some files as reparse points with a cloud tag. The
-    calls above fail without the patch and work with it, on SMB 2.1, 3.0
-    and 3.1.1 with cache=strict, loose and none. They also work on the
-    parent of 5f71ebc41294 and fail on that commit. Files, symlinks and
-    special files on a Samba share behave as before.
-    
-    Guido, could you check that this fixes your Dropbox folder?
-    
-    An LLM was used to help with this patch.
+Tested on 6.12.124-rc1 (88bfeac880bb) in QEMU as an unprivileged user,
+without a namespace or a special mount. Without the series the NULL
+dereference oopses in 3 of 3 runs each with and without KASAN, and KASAN
+reports the use-after-free in 4 of 4 runs; without KASAN it has no visible
+effect. With both patches the same runs are clean. On stock Debian 13
+(6.12.122) the repeated NULL dereference ends in a panic in 4 of 4 runs.
+All 272 liburing tests (KASAN, PROVE_LOCKING, 3 CPUs) give the same result
+before and after, without a kernel warning: 223 pass, 44 skip, 5 fail.
+Reproducers are available on request.
 
- fs/smb/client/inode.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ io_uring/io_uring.c | 21 ++++++++++-----------
+ io_uring/io_uring.h |  2 +-
+ 2 files changed, 11 insertions(+), 12 deletions(-)
 
-diff --git a/fs/smb/client/inode.c b/fs/smb/client/inode.c
-index 2027f951d025..bca968f3de65 100644
---- a/fs/smb/client/inode.c
-+++ b/fs/smb/client/inode.c
-@@ -1020,6 +1020,9 @@ cifs_get_file_info(struct file *filp)
- 		if (data.symlink_target) {
- 			data.reparse_point = true;
- 			data.reparse.tag = IO_REPARSE_TAG_SYMLINK;
-+		} else {
-+			/* Unknown tag, 0 would mean SMB1 symlink */
-+			data.reparse.tag = IO_REPARSE_TAG_INTERNAL;
- 		}
- 		path = build_path_from_dentry(dentry, page);
- 		if (IS_ERR(path)) {
-@@ -1052,6 +1055,7 @@ cifs_get_file_info(struct file *filp)
- 	 * revalidation.
- 	 */
- 	fattr.cf_uniqueid = CIFS_I(inode)->uniqueid;
-+	fattr.cf_cifstag = CIFS_I(inode)->reparse_tag;
- 	fattr.cf_flags |= CIFS_FATTR_NEED_REVAL;
- 	/* if filetype is different, return error */
- 	rc = cifs_fattr_to_inode(inode, &fattr, false);
-
-base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index c27b0b3c4e7c..c47cf938682e 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -1108,9 +1108,8 @@ static inline struct llist_node *io_llist_xchg(struct llist_head *head,
+ 	return xchg(&head->first, new);
+ }
+ 
+-static __cold void io_fallback_tw(struct io_uring_task *tctx, bool sync)
++static __cold void __io_fallback_tw(struct llist_node *node, bool sync)
+ {
+-	struct llist_node *node = llist_del_all(&tctx->task_list);
+ 	struct io_ring_ctx *last_ctx = NULL;
+ 	struct io_kiocb *req;
+ 
+@@ -1137,6 +1136,13 @@ static __cold void io_fallback_tw(struct io_uring_task *tctx, bool sync)
+ 	}
+ }
+ 
++static void io_fallback_tw(struct io_uring_task *tctx, bool sync)
++{
++	struct llist_node *node = llist_del_all(&tctx->task_list);
++
++	__io_fallback_tw(node, sync);
++}
++
+ struct llist_node *tctx_task_work_run(struct io_uring_task *tctx,
+ 				      unsigned int max_entries,
+ 				      unsigned int *count)
+@@ -1318,16 +1324,9 @@ void io_req_task_work_add_remote(struct io_kiocb *req, struct io_ring_ctx *ctx,
+ 
+ static void __cold io_move_task_work_from_local(struct io_ring_ctx *ctx)
+ {
+-	struct llist_node *node;
++	struct llist_node *node = llist_del_all(&ctx->work_llist);
+ 
+-	node = llist_del_all(&ctx->work_llist);
+-	while (node) {
+-		struct io_kiocb *req = container_of(node, struct io_kiocb,
+-						    io_task_work.node);
+-
+-		node = node->next;
+-		io_req_normal_work_add(req);
+-	}
++	__io_fallback_tw(node, false);
+ }
+ 
+ static bool io_run_local_work_continue(struct io_ring_ctx *ctx, int events,
+diff --git a/io_uring/io_uring.h b/io_uring/io_uring.h
+index 1cdfc5725e01..730e32b06b6c 100644
+--- a/io_uring/io_uring.h
++++ b/io_uring/io_uring.h
+@@ -132,7 +132,7 @@ static inline void io_lockdep_assert_cq_locked(struct io_ring_ctx *ctx)
+ 		 * Not from an SQE, as those cannot be submitted, but via
+ 		 * updating tagged resources.
+ 		 */
+-		if (ctx->submitter_task->flags & PF_EXITING)
++		if (percpu_ref_is_dying(&ctx->refs))
+ 			lockdep_assert(current_work());
+ 		else
+ 			lockdep_assert(current == ctx->submitter_task);
 -- 
-2.98.0
+2.56.1
 
