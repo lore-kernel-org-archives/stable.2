@@ -1,60 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798135756;
-	b=DblU9Jsv+tHhnC/wOBouXNdY7Qr/ISkM/o26ygwZ0CfXCfXTZzYpke52EaEkXLfPhKmO
-	 hZCJBowK7elgy+v8g2L3aNamdppDle2z2tRbwuhxc7yN0e5hALYEkrFiGsnqMBB7uj9VN
-	 GVkOvdVsCzy8YVIsPqH5941Z+o3Qe7OJrfiqkGvj5MRpzkN84MLrvn1csTClxLt0YlkO5
-	 92S4ySdXWV6DDC4irrhb94BXRbrlXHuUVZ80MJDhAEt5CBSyMMsZytfRMIRSr80QTbfVJ
-	 vIC+Lams4rM71GFtBXrIJSRoSj7Z8tj8aNH9n9M9d8WUGW8M5mAxBaQ90O32JpMFBNQ==
+	t=1798135783;
+	b=YH+co9cLH3mll9tqyX2/EC1z5tKGOwMmNQWYqXqFedBtTuk0mcYzjoRqtlOoOulGc4GO
+	 ZlS+2sT25tkGNDvyiqCEUFVYHfjYQKzX9a8G26TfM9yE1yn2Ajo1cxvLDPcr4YTqG+5Pd
+	 5mSojZHp7GGg84/6PPVjqYqksGS1WoTl7mmlXcj8xCLKuy6b/WtSoNYoCndK6NuuojlLz
+	 gw8B+yKovGa4nuvrZhMf5mlRnn3znXy3vrPcspm2M8rJWXbyansoy9htB1PinssqZJF5B
+	 8HHfjWz0JAx3gJZfwiAIgnR80Ip6xQl/nCw8pceN5Y85+PhbMK1nU31yQ+NhqXwZorw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798135756;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=4NCShBs+R9ajNEtPs+QP5sa3TePHClLtKjHoTG5qE8k=;
-	b=sYtG/UgXH8IZz9h3aLOoXw9Ev5swNcgGJ6xmxDn/EnhiaVjRrjpViJg2E9cLekonHl+c
-	 zcAkDCX/U3aSCMfemvCS0j0ocHs2dB1d1ILwzoj0yElM8zZRm1fpS30iNW1ZOR+i038zz
-	 LOWoG9juuLfInjAmbjFD+ID3PmIqDIruguNUSMo9swu6agORDkzUErz7ur9BYWYClSt+c
-	 XGhWj9OkFgPt4f1EjBub8Ww0nZjNAM3VjtqqNW2Qj5jqh5vu0TbtR0KQKI3hRk4pec5ev
-	 orI6KiZZu0UgDfqoZXd3Cc8e+Uirje3how/VWiPV4Ud1ltkqUPfgJVS4H4M0/8ekrSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798135783;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MZgHMorfbC22AUI2fnLcsbkH7iQLnFyhiFVaMF4xzT0=;
+	b=AU5C9oE6s2618j+hlEkOYyoQPwzPrBG6KtOLEvRfhxZfyxUVYsngRUAtf+oTA7E7pzOa
+	 g4sNSra8/sZOw8lCcoWo4AaZYIE41IPLh59p76aQH/A0Ed3ts+8n0LHfONS60dM8KsCQA
+	 i6ke2iy4WvD0sGGQl2ExCPQfqyCLTbgp8p/2ClBbPIcRFszdo+qEXxjgWYtKcYR2xOj2p
+	 KpOC7bnnXBr96xaO9OJKBmNGxOqmCe/sbtKdHs/JFb0Dtonqh2KnyZJ4RitBfnTZ6XMPm
+	 OoNyXZO35Ig1nLb5KQbN8H15TRO5tBoCJfGoLcdkrhASeMSqkX50YtbgMUtuEAuf5+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=dOWlFh7d;
-	arc=none smtp.remote-ip=109.224.244.22
-Received: from mail-24422.protonmail.ch (mail-24422.protonmail.ch [109.224.244.22])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZMBGOfn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB429606A326
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 18:09:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB429606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F19606A322;
+	Thu, 24 Dec 2026 18:09:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=dOWlFh7d
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1798135752; x=1798394952;
-	bh=4NCShBs+R9ajNEtPs+QP5sa3TePHClLtKjHoTG5qE8k=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=dOWlFh7dUuIIv8PICsANmcGnn64HoDSHF/feRc6rdg1lr3iGuPe/A7CmhlEo07L3k
-	 bL4ayyN4EdImD2Cete+0EKuvW9QvQ3xrBRa/MJd5PJGJmTIZt2VhZ8hUxfM853xUxC
-	 Vw1qHyYtRIoEjc1ExuPvHtA9BRsmnRNyBaM5g4nL9eUyA3zySzmkZYKy9/IagR/tBy
-	 gtwusbjDrrCRBp2XEx3KAd7kSflT+87efPt7VdD/MlIi6nRxpb+A0PHFyQQDvl2vQD
-	 PjJwRBaQId5/h9OFgy7yAtBYVT1zj4br9WgNBr/s1zmqvZVezIp4j9hzxrOhT33p4N
-	 sym1Y/TEyXDyw==
-Date: Thu, 24 Dec 2026 18:09:05 +0000
-To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
-From: Yun Wang <arsenova@a7snv.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev
-Subject: [PATCH 6.1.y 2/2] Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
-Message-ID: <20261224180843.4019872-3-arsenova@a7snv.com>
-In-Reply-To: <20261224180843.4019872-1-arsenova@a7snv.com>
-References: <20261215115054.4052254-1-arsenova@a7snv.com> <2026-12-23-1-daily-reply-0005@kernel.org> <20261224180843.4019872-1-arsenova@a7snv.com>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: f8b9eb2007213b786a66d870ae24159916347d3d
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZMBGOfn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B2571F000DA;
+	Thu, 24 Dec 2026 18:09:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798135783;
+	bh=MZgHMorfbC22AUI2fnLcsbkH7iQLnFyhiFVaMF4xzT0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PZMBGOfnhkahN/Eu4etJnFaPoWSPoWD8dvUoJ7NMG+BPdlOyJAsSTMZYAdJwux49V
+	 GnzUrGqI+dZYFFAtxQmG3Q8av8hh3WWrQHzrjf0S9iEBHtNebmbhPTCqHN0BRqfICR
+	 L+ft3OCZhCjA2Tq3yQVlCo9qJRWCE9hmW3saH4CrRLLwa4PHtnDjHGC4fnM3nQsvu5
+	 4NNYtzukVZ5jwT5TC3AfmRdFkli0kFnFMcJMuhEfn0SfvP/LUUr3g3UWz1APfF8Zyf
+	 7eP8RxTcjVvBUH2zQ6PyyJlfIz4oYEPXfrvRTGsHYpV/iU52lPynmnXX0JMXAlC5Sk
+	 +WAKzU0uzOTCw==
+Date: Thu, 24 Dec 2026 19:09:39 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: siddarth@nexthop.ai
+Cc: Michal Simek <michal.simek@amd.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH] i2c: xiic: don't fail a read whose data is already in
+ the RX FIFO
+Message-ID: <ay1fzk3dZKRPTqN7@zenone.zhora.eu>
+References: <20261005-i2c-xiic-rx-fifo-v1-1-0177ac5f72d7@nexthop.ai>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,98 +58,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261005-i2c-xiic-rx-fifo-v1-1-0177ac5f72d7@nexthop.ai>
 
-From: Michael McAllister <me@michaelmcallister.org>
+Hi Siddarth,
 
-commit 0b70f26a31f3ffd2e4fa3f29f23a0da86dcb1bf5 upstream.
+On Mon, Oct 05, 2026 at 06:50:57PM +0000, Siddarth Chilukuri via B4 Relay wrote:
+> From: Siddarth Chilukuri <siddarth@nexthop.ai>
+> 
+> When the controller is the master receiver, TX_ERROR is set once the
+> core has NACKed the last byte ("transmit complete" in PG090). We have
+> seen xiic_process() run with TX_ERROR set but RX_FULL not yet set,
+> while the RX FIFO already holds all of the remaining bytes of the
+> message.
+> 
+> xiic_process() treats TX_ERROR without RX_FULL as an error, so in this
+> case it reinitializes the core, the data in the FIFO is lost, and the
+> read returns -EIO even though it finished on the bus. The next read on
+> the same adapter can also return stale data without reporting an error.
+> 
+> Fix this by checking the RX FIFO in the error path. If the message is
+> a read, there was no arbitration loss, and the FIFO has all of the
+> remaining bytes, handle it the same way as RX_FULL and complete the
+> message. Since IISR is toggle-on-write, only clear RX_FULL if it was
+> actually set.
+> 
+> We found this on a system with several AXI IIC controllers in one PCIe
+> FPGA that share an interrupt. It only happens when at least two
+> controllers are busy at the same time. With 12 QSFP-DD modules being
+> read in parallel for 480 seconds, the failures went from 2083 -EIO and
+> 1158 reads with wrong data (out of 11.2M reads) to none.
+> 
+> Fixes: e1d5b6598cdc ("i2c: Add support for Xilinx XPS IIC Bus Interface")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Siddarth Chilukuri <siddarth@nexthop.ai>
 
-Unregister frees hu->tx_skb before hci_unregister_dev() waits for an
-in-flight HCI close or reset. That path can still flush the same frame,
-causing a use-after-free or double free.
+pushed to i2c/i2c.
 
-Unregister HCI first, before clearing protocol readiness and cancelling
-write_work. Skip the HCI flush and close callbacks during unregister;
-the transport teardown frees the frame and closes the protocol and port
-once setup and HCI close have finished.
-
-Flush controller TX after stopping UART work, before protocol and port
-close, so previously accepted bytes are discarded rather than drained.
-
-Fixes: 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in hci_uart=
-_unregister_device()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Michael McAllister <me@michaelmcallister.org>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ ee43bade37c4 and 62fd917f6d2d are not in this tree, they need
-  disable_work(). Put the HCI_UNREGISTER check into hci_uart_flush() and
-  hci_uart_close() as they are here. ]
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Yun Wang <arsenova@a7snv.com>
----
- drivers/bluetooth/hci_serdev.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/bluetooth/hci_serdev.c b/drivers/bluetooth/hci_serdev.=
-c
-index 33ccf87623ea..2289b56846d0 100644
---- a/drivers/bluetooth/hci_serdev.c
-+++ b/drivers/bluetooth/hci_serdev.c
-@@ -97,6 +97,9 @@ static int hci_uart_flush(struct hci_dev *hdev)
-=20
- =09BT_DBG("hdev %p serdev %p", hdev, hu->serdev);
-=20
-+=09if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
-+=09=09return 0;
-+
- =09if (hu->tx_skb) {
- =09=09kfree_skb(hu->tx_skb); hu->tx_skb =3D NULL;
- =09}
-@@ -142,6 +145,9 @@ static int hci_uart_close(struct hci_dev *hdev)
-=20
- =09BT_DBG("hdev %p", hdev);
-=20
-+=09if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
-+=09=09return 0;
-+
- =09if (!test_bit(HCI_UART_PROTO_READY, &hu->flags))
- =09=09return 0;
-=20
-@@ -400,6 +406,10 @@ void hci_uart_unregister_device(struct hci_uart *hu)
- =09/* Wait for init_ready to finish to prevent registration races */
- =09cancel_work_sync(&hu->init_ready);
-=20
-+=09/* Drain HCI setup before clearing protocol readiness. */
-+=09if (test_bit(HCI_UART_REGISTERED, &hu->flags))
-+=09=09hci_unregister_dev(hdev);
-+
- =09proto_ready =3D test_bit(HCI_UART_PROTO_READY, &hu->flags);
- =09if (proto_ready) {
- =09=09/* Clear HCI_UART_PROTO_READY under the write lock so a
-@@ -421,16 +431,16 @@ void hci_uart_unregister_device(struct hci_uart *hu)
- =09cancel_work_sync(&hu->write_work);
-=20
- =09/* Free any partially transmitted frame left over by write_work now
--=09 * that the transmit path is fully quiesced. hci_uart_close() would
--=09 * skip hci_uart_flush() because HCI_UART_PROTO_READY is cleared.
-+=09 * that the transmit path is fully quiesced. The HCI close and flush
-+=09 * callbacks leave transport teardown to us during unregister.
- =09 */
- =09if (hu->tx_skb) {
- =09=09kfree_skb(hu->tx_skb);
- =09=09hu->tx_skb =3D NULL;
- =09}
-=20
--=09if (test_bit(HCI_UART_REGISTERED, &hu->flags))
--=09=09hci_unregister_dev(hdev);
-+=09if (proto_ready)
-+=09=09serdev_device_write_flush(hu->serdev);
-=20
- =09/* Close the protocol before freeing hdev (intrinsically purges queues)=
-.
- =09 * Some protocol close handlers (e.g. qca_close) may still access the
---=20
-2.98.0
-
-
+Thanks,
+Andi
