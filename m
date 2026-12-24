@@ -1,63 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798103220;
-	b=hh0hmpJKiWz29+2acdnqTir3tRXbSH/RrS2hztYFbiPuwzsAMzqHWYQ9W3n074qyIQPn
-	 M6PW4a0WPeGE04X86bgNtEiSo509iy+j2IzZkpfhY7g0X8A8YfsGE6BVuWeAVX4DO36zT
-	 xMtCDtRV5UzF55E40AYQi4anT8SVy6EadWoME4WPNLwiNH0w+Xufm54O4j/1iaLI4fMLg
-	 ZESSL7gTbguQmHcBB95a8cdhu/Ik5OiqlNWLO92+ILTBUbpwEn/W+klB308CeNEHGbXfT
-	 Dh/iumm88Zwm3Pd2nGCNj0zYynShVhUWD9a1madyEWVIov392RziMtfpodJ85hn2nLQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798103220;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=uSS1Oslec5t7PYfGlF6O/BD1cDg+vxlVLFROvXMvMHc=;
-	b=31T0n2DhI/fvchi2xOpmtKvCglxZUH+xTzuzJKEP9KNpLrmg1ZwLZAvuf74mjvSnTU2G
-	 WpUrL1cG1WxcKltdgQ7/rHkd7VbgaAsSjSkKore+ilbjTB787LmMQ8clniOO9Uqc4ec9M
-	 MHsPBVn6Xlgt/2DixnsK4qaYfzJgXQfBQhgshd0luddVXBh2+HOcvhlcNegswKkE3HIhS
-	 wY0O+CkOvz4+pH4ISWS7lWo6UwYeGkiVjhpQinDEIpzImjqR5TKC5rMx/lDvd6g7CYvnA
-	 1nZX2lTVbhQqEkIz+bJietg4NBp+dxTz8EpS8sL5VOuPBynopJ6mkHEnGxHJ52pawaw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=irWxUZ3X;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798103346;
+	b=ZEWAnKGimkFIKdVIv6B5U66i0DKu0MyFh9FoHAmfxSl4I1PZHBxp9Qcz+7FqVACR3Xa0
+	 D6sQrkFB0bsg1ulU4qGjwrriUqJ5mWDLyLZRLPdQebfns9iALc86VtmlBpTiV1PzOOr+X
+	 1Nm/0Swo4MsaqD0/RmVFbperid+dZCdYUJm78wS9uzzmHNrt9NgVY1i0XBAAQdODFnJDx
+	 UuZuR1RvyebWO12nZXD4CFDQHEY7NPEYbD82NGU2q81ywM+sumZosVNM5KMM8uVC/bjdT
+	 +WoWH6CX/vkUW6aE6ZTzUjKErR5k4AUPNtdyP0SrYtLVDIR46cERFynGkNlE1sRcdrw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798103346;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hI3KK16wY0p4beHy/PMRr5C8EftD84MvOKgGAGguTpA=;
+	b=R+eQNRB7JxPv/uOS0DsbQR4QO+/w0IHYWqBhV5D1mMZUCNz1C/4ABoDfzyrvCoK8oS2h
+	 EJ+YZVrl/UgFNFIGf651ZKENiAveMZyOeCVFJiO4ygFFp/BD2GzPTsv0jlJETe0r6I7et
+	 Kk3Qghz+Ka5o+BV2qxL8IcJ2wAEfvpUy0Dlx1ok1XMIEtfTP22Ei8CoEGw7wAGMBrsMub
+	 hKj3skPuovgzd9guukuWb2DY3F6iDUyn2DLTurWWPiUYN5uLUy4vylB2OPFw8liebiRyo
+	 AnLBolpwxI3w3vrwuL2UINaui7gGdHtsVNJEoHi5zQMm1ejwMcDh0lcEv6jI9ofPl1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBLjQZjl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D333606A31A;
+	Thu, 24 Dec 2026 09:09:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBLjQZjl
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798103346;
+	b=mkhpkx1H2QX4SkWaFND6U4ALh8YQcV6CYuqWuwhBOPGnx1aPW9VpjmwlSaDJImvdCAom
+	 QcyexgiA0CH3rDGLVaNw6agTcHEGXvb1UrObBAaap6lwWMBQqWf+zt2lSjX7KglO9BBn4
+	 JbLoDI5g1YkS4s1UjsSpY1e4N0+el+YLm/9ZOSRRKyO4RGmw2Cy6RnJSpw3091ogcZ3d+
+	 AwBME1d1rv7mkQWXAt01nzkw1Nl7MoPUs4S/HHthd7ajOU4lP+HoXP2dr55XEPm90HQaU
+	 DYtSfBoVtyiPg6TPa+SuB1LrMmUKOX+AEcbO5GDig68tvsAQs6ES0Y35UmrE9ivJsgg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798103346;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hI3KK16wY0p4beHy/PMRr5C8EftD84MvOKgGAGguTpA=;
+	b=WlcGkWq0zAYvB0ZnKydI6Ph8/eH56lhhxw0I/y3xH+ymOn8koDouwPsSWjr59MSVDnbC
+	 wNvce7B5R8Xxd69Xy9pJWXVJg+WHfbISEsYK4rR40tJAsPvZ8VaIp9AvzCMwKfv5Om54e
+	 O4EoCAcUVpYY58T7VsMYnVTf/iLjrBy3oe36szSVTXfVHx5ePoiRZp3oxU7zS8pRKtlbA
+	 Zeb5SG05RNesPU2UX84G2/gwQOS7Cbphr4+l9D9SQqLWh8/tzuoTfSIXDKyRLScDK5UQs
+	 ajOWFL7pMd7wNngLiYwqtDsyoiq+FFzJw+M77lBtvh+ScrKmF364uJ4hj1+4CqnmG4Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE029606A31A;
-	Thu, 24 Dec 2026 09:06:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE029606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=irWxUZ3X
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=uS
-	S1Oslec5t7PYfGlF6O/BD1cDg+vxlVLFROvXMvMHc=; b=irWxUZ3Xt1gNJPuogA
-	9LSb/Fl5dgqkeJS8J6KKPQ9GgC8z7gD6bd+u7pdrVPZLLPTX9qcdQIaGC570pInv
-	0bfPY1DOHQRCsUY2nr/EhctcfmWlohw3MBU/+exGMCOUJQWslGYLdoqSyukF90Pn
-	pGPoBFwUQYrrlqUI7MdzIpNjI=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3H9aV4CxrY++JSA--.12663S2;
-	Thu, 24 Dec 2026 17:06:29 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: "Anthony L. Nguyen" <anthony.l.nguyen@intel.com>,
-	Przemyslaw Kitszel <przemyslaw.kitszel@intel.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v3] e1000e: close interface if reopen fails after offline self-test
-Date: Thu, 24 Dec 2026 17:06:28 +0800
-Message-ID: <20261224090628.230682-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 7CFB01F000D9;
+	Thu, 24 Dec 2026 09:09:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798103346;
+	bh=hI3KK16wY0p4beHy/PMRr5C8EftD84MvOKgGAGguTpA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=hBLjQZjlb0exSVDGz+7sDXDBGedyrJHIA/M2G6WqH5XIshUJLmmYRIICUrrnbkv6b
+	 ekXnf+z7mO9Y4Pmq4wcSuFWofcqv+33qnwwGFrU1DBijQ4ZLvIStoSS01GEAXqKzVn
+	 ps5gM6dLtAE94ZI/DGsbt3M+24m66DnxcFp5Dn0W7Fr8d6brcGTm1oBzXSjN8n1OAi
+	 5Q6XffjoxoBurDQlOhl3Ef6CpBFf4JLmpa6wzVmdBEIg0DjmZqHi5hqE1pGMwux996
+	 6RKtE10FDG+XWlYEYBtURklt+Y5IFq+PGaD1EMYvhjAvgFWNhE+8xkVhHbkhYU2RpC
+	 al3s7qmMCPdFw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CEB0E57457;
+	Thu, 24 Dec 2026 09:09:04 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Thu, 24 Dec 2026 09:09:02 +0000
+Subject: [PATCH net] ppp: do not overwrite the frag_list of multilink
+ fragments
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,179 +83,104 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H9aV4CxrY++JSA--.12663S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3AF1UKFyDXr1rtw4xKr4DJwb_yoW3GF4kpF
-	4UK3yDtrn5trnrXwn7Z3W8GF95Aa1fta95GF4a93sIkFy5J3WFgrW7KFWj9F4Uuws7Xr9r
-	Kr1DZ3WxCr1DJ3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jjNtsUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RVDk2ss4JW+SAAA3s
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-ppp-mp-v1-1-87254b45932a@jamessawyer.co.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyMT3YKCAt3cAl2ztOQkMwtjI1MDE0sloOKCotS0zAqwQdFKeaklSrE
+ QweLSpKzU5BKQEUq1tQAgiJdwbwAAAA==
+X-Change-ID: 20261224-ppp-mp-6fcb68325049
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Paul Mackerras <paulus@ozlabs.org>
+Cc: Qingfang Deng <qingfang.deng@linux.dev>, linux-ppp@vger.kernel.org, 
+ netdev@vger.kernel.org, stable@vger.kernel.org, 
+ James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798103344; l=2882;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=uNpGjP5860GtVYYHxhRzCzKWKHsfu70iMxTro7TA91s=;
+ b=9zniERpDkvxRMYdHxV3RavXilX9AzTRqcWYJHSZJRrtQ/ZG/rG/Eab6zWR2vL1pDYJJmp+tGq
+ cbEe7Fy9CEEAG67ssWDdh+yg3/9OowHdETkV0BpcIbukP+Hs7VYwgjN
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 7bit
 
-In e1000_diag_test(), the offline self-test calls e1000e_close()
-directly (keeping IFF_UP and netif_running() set so routes and
-addresses survive a normal self-test) and later calls e1000e_open()
-without checking its return value.
+From: James Sawyer <james@jamessawyer.co.uk>
 
-If e1000e_open() fails, rings are left freed (and on err_req_irq the
-PM QoS request is also removed), IRQs remain released (from the initial
-self-test close or IRQ setup failure), and NAPI remains disabled, while
-IFF_UP and netif_running() remain set. A subsequent e1000e_close() (from
-ifdown, unregister_netdev(), or another offline self-test) or other
-netif_running()-gated paths (e1000_set_ringparam(), e1000_change_mtu(),
-e1000e_reinit_locked(), suspend) then call e1000e_down() on an
-already-closed adapter: hanging in napi_synchronize() under RTNL on SMP,
-faulting in e1000_clean_tx_ring()/e1000_clean_rx_ring() on !SMP
-(use-after-free on dangling buffer_info or NULL dereference), and
-double-tearing down IRQs, NAPI, and PM QoS.
+ppp_mp_reconstruct() rebuilds a packet by storing the second and later
+fragments in the frag_list of the first one. It assumes that this list is
+empty. It is not when the first fragment arrived in an outer packet that
+was itself reassembled by IP defragmentation, for example with L2TP over
+UDP: its own data is then on the frag_list.
 
-Check the return value of e1000e_open() in e1000_diag_test(). On
-failure, log the error, mark ETH_TEST_FL_FAILED, call netif_close()
-under the RTNL lock already held by dev_ethtool() (rather than
-dev_close(), since dev_ethtool() already calls netdev_lock_ops()) so
-IFF_UP and netif_running() are cleared, and set if_running = false.
-Setting if_running = false lets execution fall through to the existing
-if (!if_running) block at the end of e1000_diag_test(), which runs
-e1000e_reset() with !netif_running() to power down the PHY and handles
-AMT hardware control release (if FLAG_HAS_AMT is set) after
-netif_close() instead of calling e1000e_release_hw_control() directly
-before netif_close(). (Note: on err_req_irq, the pre-existing
-e1000e_open() unwind still calls e1000e_release_hw_control() before
-returning.)
+The old list is overwritten, but skb->len still counts its bytes. When the
+packet is forwarded to a device without NETIF_F_FRAGLIST, skb_linearize()
+runs out of data and the kernel panics:
 
-Track open state with __E1000_OPEN (set at the end of e1000e_open(),
-tested and cleared at the start of e1000e_close()) so the ndo_stop()
-callback invoked by netif_close() becomes a safe no-op when
-e1000e_open() already unwound, without interfering with suspend/resume
-or reset paths where __E1000_DOWN is set while rings, NAPI, and PM QoS
-remain active. Also clear ring->buffer_info to NULL after vfree() in
-e1000e_setup_tx_resources() and e1000e_setup_rx_resources() error paths.
+  kernel BUG at net/core/skbuff.c:3058!
+  RIP: 0010:__pskb_pull_tail+0xe3/0x550
+  Call Trace:
+   __skb_linearize
+   validate_xmit_skb
+   ip_forward
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1);
-runtime-tested in QEMU (x86_64 SMP, -device e1000e, KASAN + lockdep)
-with clean and fault-injected modules; not tested on real Intel
-hardware.
+The PPP peer controls the fragmentation of the outer packets, so an
+authenticated peer can trigger this when multilink is enabled and was
+negotiated.
 
-Fixes: d5ea45da1f04 ("e1000e: call ndo_stop() instead of dev_close() when running offline selftest")
+Linearize such fragments when they are received. Also unclone the skb,
+because ppp_mp_reconstruct() writes to its shared info.
+
+Reproduced over L2TPv2 in a VM on mainline as of 22 December 2026, also
+with a CHAP-authenticated pppd session, and on a distribution 7.0 kernel.
+With this patch the same packets are delivered intact. A reproducer is
+available to maintainers on request.
+
+This issue was found and the fix written with AI assistance (Claude).
+
+Fixes: 212bfb9e94e8 ("ppp: Reconstruct fragmented packets using frag lists instead of copying.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 ---
-Changes in v3:
-- Remove the premature e1000e_release_hw_control() call before
-  netif_close() and set if_running = false after netif_close() so the
-  existing if (!if_running) block powers down the PHY via
-  e1000e_reset() with !netif_running() and releases AMT control after
-  netif_close() completes (reported by Sashiko AI review [Medium]).
-- Add a stable backport note: on stable trees without netif_close()
-  (e.g., 6.12 and older), the equivalent call under RTNL is
-  dev_close() (noted by netdev-bot+sashiko [Low]).
-- v2: https://lore.kernel.org/r/20261220084649.83189-1-zihengw03@163.com
+Tested on commit 82b2a2eebc with KASAN, using network namespaces in one VM.
+Fragment list support was turned off on the outgoing veth device, because
+veth has it and physical NICs generally do not. PPTP and L2TPv3 use the
+same receive path but were not tested.
+---
+ drivers/net/ppp/ppp_generic.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Changes in v2:
-- Fix the root cause by checking e1000e_open() failure in
-  e1000_diag_test(), calling netif_close(), and gating e1000e_close()
-  on __E1000_OPEN instead of only adding NULL guards in ring free
-  helpers (reported by Sashiko AI review).
-- Keep buffer_info = NULL cleanup on ring setup error paths, update the
-  crash-site description accurately, and point Fixes: to d5ea45da1f04.
-- Leave the pre-existing e1000e_open() err_req_irq RX-disable-before-
-  free ordering issue for a separate patch.
-- v1: https://lore.kernel.org/r/20261214132621.227871-1-zihengw03@163.com
-
-QEMU (x86_64 SMP, -device e1000e, KASAN + lockdep) runtime test
-details (zero KASAN, lockdep, or oops reports):
-- Unmodified v3 module: up -> offline self-test (IFF_UP=1) -> down ->
-  up -> down -> rmmod (PASS).
-- Fault-injected v3 module (failing e1000e_open() at err_setup_tx,
-  err_setup_rx, and err_req_irq): offline self-test marked
-  ETH_TEST_FL_FAILED and cleared IFF_UP=0 in all 3 cases; follow-up
-  ifdown, sringparam, MTU 1400/1500, second offline self-test, re-up,
-  and rmmod all succeeded; e1000_power_down_phy() ran under
-  !netif_running() (PHY_POWERDOWN_CALLS=8 across the test sequence).
-
- drivers/net/ethernet/intel/e1000e/e1000.h   |  3 ++-
- drivers/net/ethernet/intel/e1000e/ethtool.c | 13 +++++++++++--
- drivers/net/ethernet/intel/e1000e/netdev.c  |  7 +++++++
- 3 files changed, 20 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/e1000e/e1000.h b/drivers/net/ethernet/intel/e1000e/e1000.h
-index 63ebe00376f5..aa45c615352e 100644
---- a/drivers/net/ethernet/intel/e1000e/e1000.h
-+++ b/drivers/net/ethernet/intel/e1000e/e1000.h
-@@ -476,7 +476,8 @@ enum e1000_state_t {
- 	__E1000_TESTING,
- 	__E1000_RESETTING,
- 	__E1000_ACCESS_SHARED_RESOURCE,
--	__E1000_DOWN
-+	__E1000_DOWN,
-+	__E1000_OPEN
- };
+diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
+index bf8885314465..4a2f31c71511 100644
+--- a/drivers/net/ppp/ppp_generic.c
++++ b/drivers/net/ppp/ppp_generic.c
+@@ -2703,6 +2703,13 @@ ppp_receive_mp_frame(struct ppp *ppp, struct sk_buff *skb, struct channel *pch)
+ 	if (!pskb_may_pull(skb, mphdrlen + 1) || ppp->mrru == 0)
+ 		goto err;		/* no good, throw it away */
  
- enum latency_range {
-diff --git a/drivers/net/ethernet/intel/e1000e/ethtool.c b/drivers/net/ethernet/intel/e1000e/ethtool.c
-index 6f45a37b17d4..41b86564b8ca 100644
---- a/drivers/net/ethernet/intel/e1000e/ethtool.c
-+++ b/drivers/net/ethernet/intel/e1000e/ethtool.c
-@@ -1854,8 +1854,17 @@ static void e1000_diag_test(struct net_device *netdev,
- 		e1000e_reset(adapter);
- 
- 		clear_bit(__E1000_TESTING, &adapter->state);
--		if (if_running)
--			e1000e_open(netdev);
-+		if (if_running) {
-+			int err = e1000e_open(netdev);
++	/* ppp_mp_reconstruct() chains the following fragments on the frag_list
++	 * of the first one: it must be empty and not shared with a clone.
++	 */
++	if (skb_unclone(skb, GFP_ATOMIC) ||
++	    (skb_has_frag_list(skb) && skb_linearize(skb)))
++		goto err;
 +
-+			if (err) {
-+				e_err("Failed to reopen interface after offline test: %d\n",
-+				      err);
-+				eth_test->flags |= ETH_TEST_FL_FAILED;
-+				netif_close(netdev);
-+				if_running = false;
-+			}
-+		}
- 	} else {
- 		/* Online tests */
- 
-diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-index 6f85dab5c55c..c4955da29830 100644
---- a/drivers/net/ethernet/intel/e1000e/netdev.c
-+++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-@@ -2370,6 +2370,7 @@ int e1000e_setup_tx_resources(struct e1000_ring *tx_ring)
- 	return 0;
- err:
- 	vfree(tx_ring->buffer_info);
-+	tx_ring->buffer_info = NULL;
- 	e_err("Unable to allocate memory for the transmit descriptor ring\n");
- 	return err;
- }
-@@ -2422,6 +2423,7 @@ int e1000e_setup_rx_resources(struct e1000_ring *rx_ring)
- 	}
- err:
- 	vfree(rx_ring->buffer_info);
-+	rx_ring->buffer_info = NULL;
- 	e_err("Unable to allocate memory for the receive descriptor ring\n");
- 	return err;
- }
-@@ -4734,6 +4736,8 @@ int e1000e_open(struct net_device *netdev)
- 
- 	e1000e_trigger_lsc(adapter);
- 
-+	set_bit(__E1000_OPEN, &adapter->state);
-+
- 	return 0;
- 
- err_req_irq:
-@@ -4767,6 +4771,9 @@ int e1000e_close(struct net_device *netdev)
- 	struct pci_dev *pdev = adapter->pdev;
- 	int count = E1000_CHECK_RESET_COUNT;
- 
-+	if (!test_and_clear_bit(__E1000_OPEN, &adapter->state))
-+		return 0;
-+
- 	while (test_bit(__E1000_RESETTING, &adapter->state) && count--)
- 		usleep_range(10000, 11000);
- 
--- 
-2.43.0
+ 	/* Decode sequence number and begin/end bits */
+ 	if (ppp->flags & SC_MP_SHORTSEQ) {
+ 		seq = ((skb->data[2] & 0x0f) << 8) | skb->data[3];
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+---
+base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+change-id: 20261224-ppp-mp-6fcb68325049
+
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
+
 
