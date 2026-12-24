@@ -1,100 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798084613;
-	b=XAYiSTtrYP67gkeQvcsIDxbgxWu8eSQXAJnA01/l9bB0gR16MD9xdLsB59scHJFrjPi8
-	 nEzN8Ew7TWL+nWAi5eAd0g1mCdiRqIXcUdiSmJPodkqHHxtd/jVRlvBi0k++WUn9ek/iN
-	 axsqtyqJLkhJsnreRWHjOuAbe2Wgdi85sf9YarTSJTvmOVfbH8m9V4JaVPJSBWDkhl9yb
-	 b87kOdd+wjbBVBmn+3flmdDIjcBhOAZHWxlWRuE4KQcS+Bp5OeixowN/yd6E6TxQtOhoa
-	 4t31l8NbYcDd90cS8hrsjZSFnLTO+BgkEZLMzqFjXFuBzt3wECI8VPQ1vOMlolHCLlg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798084613;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=8AducH9Mjj01g0+WQ+77UphmDrvbRWqck3egfOXoBpw=;
-	b=bHTAj+coKUAfBU/WduT+v/8LLs5XB97i2/CgAVn11bt7KfTxaJLkFtwNIR5w4iuSv6U9
-	 5D0nc0yAc9PFuCz4jxRD5YTmTaS9NBBI588GYuqWUVXnEtyB4da8o99kRiw9tmqFska7S
-	 mqy6R/2iXYCs+ubV/tqNWhkcwnbSKc3afSF9G8gakn5FzkfwLsJvTXr6evR6yZ3Pq4PnK
-	 igeP13+wbpI0OXuWZv66XLbW9a7+AGAh1fCmSRXPj/KqDoyYC+zbguC0d1QULQTZxiArV
-	 HvEQwstCRzLBcEtCpIPBkFwfJP0iqpdaY/BI/HnnB5IJJV2y8dEDgb4fbhyMUl+wzKg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gRr17elu;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.21
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798084971;
+	b=y+MEXUgbH/5QAvAVW/ZIpcF3g58YaV6AUBBEbDK+OFOfSwt20yP4+P1KpxJ/HIUpL7vU
+	 NeKfWw1MUD7buaW+7eqkdr+WIUOOuLsmm+yKX7EkOa8bXDpCKIm+WvVEqTdj6BO3HTCmO
+	 /HpkecEnkiP32GP7NuISUFH8IXXF6JFFTuK7nSMW91iREyfF41Z3QTxiKlGJUMYeI3nP0
+	 /7xmlx3kjbAKyhLeZ1YgztZX3ZIc1R/o/CpzqzYiY+eltXQl6NwWpl46u9IJXfonP4GzX
+	 gzh01sJJWd0tSFmy7tRWCpJz2Yc5JM3RztQC65CUU8oTa8U/B/G+crqN9CdHvtyHNfA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798084971;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=QpjoVVTmcSTuaUrADOQ6a0KWX1d3wf5FoV6ChwPykNE=;
+	b=S6F4p++Td07uxJjDio9jQuiuaK1L+U7CM2eV0HtARV6zpZ7SvyW6YMVdIssHEvfz5N+z
+	 Lh+DzGxOe6REE2hUdlCJVPMzOZoOJsOkeN+z1+fL22Yh6okilHcutvIS/3n8svrbK9uYY
+	 1Rne0IYb/CFtpqWkIYnrr7qPIlqzaVAOMg9+dhMl3vgfNcv8PVaJCQ3H6jV/GkK3OLz91
+	 1HJBWwF/7B/b0WwvMRJpg+awwRZGV3RyzZWve3KqVryqrk1UQnxvTOmFmtY5M9XZXt4ld
+	 QN5Rnk4Et30vz42XEKPwuJoeBuPvKbyvPM2SEwfbZ3+lxZH+qK4MglD7Pp4HtnRMwwA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G1ApJtrI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 228FF606A31F
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 03:56:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 228FF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC20D606A31A;
+	Thu, 24 Dec 2026 04:02:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC20D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gRr17elu
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8f22973cad1so1262708b3a.2
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 19:56:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G1ApJtrI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798084611; x=1798689411; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8AducH9Mjj01g0+WQ+77UphmDrvbRWqck3egfOXoBpw=;
-        b=gRr17eluHI4HyodXcHvdrM3gcIAmgCV0QrSOfv8LFZMLK1wc2CrPavXmJfx1KA+oSn
-         ssPmUel1qcTA2nBpVEMh1t8zxETmkpxhotf3ZWuH2wJkc/99/MaTY+6vzmNAjJPgSLOd
-         D30M3J6mDlma/8ESGNmdjRTcmm4+WN+MB6SSudp1IMqdiEQynFcZ6/IPENbvtHRh79CG
-         nI/jv/9JpCxK3a9K8JP1muBmm5iZKRnZeARDtTng8SfeE9oR2It71y4DlcMR+aBHSbpV
-         gXcyV0WdDDiA1VLPblaUcQlWYynEh2oTaJabGaCNqvL40yLAV5KJAFIhQhGM3OuMeuhd
-         06wA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798084611; x=1798689411;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8AducH9Mjj01g0+WQ+77UphmDrvbRWqck3egfOXoBpw=;
-        b=WNPAjZcYFGaFFQXbOptP9u64pqUPrkeeYBUvbGKPi3KEQrdkAiQ37NiSa+aXSzhVxE
-         3rFRPoSIL1e/c+xcY5IA1IJbr4bCt2QpP5dOjUb7S29nWa7C6Ha13dp6DMktoEh4kZBE
-         VkwD7t6F2fUZsbOiL+tFfluHAd88IYCyXhp1pVR7VUvHi4eHN0V8cur01NFDbiq8mdGj
-         iuFmeEgG97vFLY/bclATNOj0f7IPpc/RXRctz1Hk4grbjSEevhpcqe+fx5E9CC3SnjsF
-         sIWY2GOvDgn2XBXeQVDsFf9c5MBOXsUEwE8PaQ/NYkfnk3PnBJ+Zr7CYqkwf+PPhJLXZ
-         oqXg==
-X-Forwarded-Encrypted: i=1; AL+hErEHISTrxN0vouyNtGQDG8JP3oWI2OHlEPupvrwfaDrrAW1LwiNMGXjcxEFDPvUcU5U1mKJOq+k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGiE9Mhu4uDSLUYDLOiNrThzv33hsVW2GD47Yv8MFQRphVIT3DL
-	Cw6vHU17RKGthir/SlaeZZmh3fooBXF8jBmIZHCNa+QNNDxqd/GY3lu1u6Uf8Nny
-X-Gm-Gg: AZFdTZca1xTLF66ZnoZs4m0r99c5oYq3gHEEqWHZUacAAndUhrzb+jj/SZOqTWxJgJH
-	kqQgyhDRLfBPPvQUbGmcKvSLx5FjWY/Bgc2oG3oRrWuZ0UOctKu/Z7zA/o55TYRMgF51tt1hjDp
-	cpTxZXdGZuyB1aQ16KLfpxNku+xGysnNK/NgEixNIbnpx/EmsjigUBQE/1qJNKPYhiLj8R1PHMz
-	6l0HP/YifxZVDvkaGygAO5w0Qh5p90ln7tsPspzhXNrOSo6B7pOoZ8FMttYL3FgtfwAyCdMQ993
-	uxu/ZILOx8snn8lekdJ+dXGgAOVFqHdhdNP54QrphK5edQLZH+pY46q8hoy8/1NbrVKJdd/QxMN
-	Lt/tivqFL1ojyUuCY2IRuVB3JOj53Nabl0gsuYHkCSDhss6mfWF5UOe4hgTRfjvBFpX0obrRgk8
-	MCUkuiSSrRW8cb6oV5SH7trT5rbv8mNqXjQuIZJbgjR7EyQCO4K8Qi+I3nPao1jo7E9yOdRYozH
-	4uX2MN4dIfcLbheN1ncZ9l/ODqdV3QK64DiqkZpvxJfKq7lmE7So22VR6OmU8jYYFTUVOLjRO6p
-	5dHw8gGeusAR2uD0+UKpWnd8Bd2cbJ8nkYBEE9hV9OONGPCXTkmeD5v4TmmTBY4MBSaRPG0Xhmd
-	jeM0DR5vcSDo5Ql8P36IJbozPa9eeXz/pPDoUzgiivJ+a+P6y0SeYOI2JXcc7+tu3B2wS0IUYcb
-	tB
-X-Received: by 2002:a17:90b:4cc4:b0:3b5:c654:bd84 with SMTP id 98e67ed59e1d1-3bbbbbc8b13mr6860869a91.60.1798084611242;
-        Wed, 23 Dec 2026 19:56:51 -0800 (PST)
-Received: from Dangel ([119.67.6.144])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c27e43c6sm24253211a91.12.2026.12.23.19.56.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 19:56:50 -0800 (PST)
-From: Hyeonwoo So <sid753855@gmail.com>
-To: linkinjeon@kernel.org
-Cc: senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org,
-	sid753855@gmail.com
-Subject: [PATCH v18 1/1] ksmbd: strip NFS mode ACEs from non-POSIX SDs to block SUID injection
-Date: Thu, 24 Dec 2026 12:56:32 +0900
-Message-ID: <20261224035632.501-2-sid753855@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261224035632.501-1-sid753855@gmail.com>
-References: <20261221051409.1009-1-sid753855@gmail.com>
- <20261224035632.501-1-sid753855@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798084971; x=1829620971;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=QpjoVVTmcSTuaUrADOQ6a0KWX1d3wf5FoV6ChwPykNE=;
+  b=G1ApJtrI0g341Pt+UyHnaZt8lFE/S3vQltdMrYk+sRtUD888BMUkP8P0
+   vIGmoVbU8yo9/s2EQ8o7QWOuIczYv+w/GpQ9cevQ0ylwb6DNLbDy7S1gP
+   jXppcX8EdSWfjQiJPk3Vq4cLLrE0c0sj7+fzoQ/aVwRKNo84ExTfgYwDz
+   Yw+9KJDzSA1fGfuFtuo2o1MM/Ri7hhM0TTkyofvKXb7MajQ06PR1qxhhH
+   uTkGMpiC3ROY0ffJP75lrOhoZ1Y8yK0Ql7sy7WNNsTF+5K/ItZi0zJGDb
+   5Ek3X8GHUhwpBetj2w9hqAKAQMTrpkzr5BgYLbHZBY4q549cuofFWWEI/
+   Q==;
+X-CSE-ConnectionGUID: f9butaGuTeKgn5qZP1xrxA==
+X-CSE-MsgGUID: uvdXzBuLS6yQu1UgxBqFLQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7337162"
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="7337162"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 20:02:50 -0800
+X-CSE-ConnectionGUID: dLB8soSlRgy4Mqm8ikmyyQ==
+X-CSE-MsgGUID: oNqoW/lmSGiWadDC11gM0A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="19515194"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+  by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 20:02:50 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 23 Dec 2026 20:02:49 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Wed, 23 Dec 2026 20:02:49 -0800
+Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.13) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 23 Dec 2026 20:02:49 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TK/A/efFaMaMBeTKX5dHbTJV4ShnVIfKnhGZ8928jIyftYUTncYnbzTbeNSrql3KUZk3OMFcpSISMZm/U7/HtBYYWXlUCRxXYVV1T++jp2Kh2oZUzNE/5g0bkgAZHViWTie1VTGabc/rkAGJ5P0We1wQkouirt8iKIzQykeruzEyoDv1j5t3AKZ9S2bhnERygzxTBjf1xj4tAyyuS7oe1mEMIyrY08Bj/Rr1kn04bfYGz3EkFgDozqWVVJF4x8S6OgxarhG4SbSIz8zt0cdSMRaL11XQJUmZwkYppvfPn+A3UswD6wdfF6Vi5W6tam5bI+l5Mu/l4KE9EZsE2rQ/6w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=QpjoVVTmcSTuaUrADOQ6a0KWX1d3wf5FoV6ChwPykNE=;
+ b=Bd3FsJ+3g9aJHPEbqwVC7sXPcQmZWnmlRurZS4LfKxAiVKs3IuOQCY8Ly7LkVKkuGH20ISkAIMV4IWVLXcz2vgHOsdCh45dGiENyED50wuZfSM8w69mMhy+QyNZbwwSxP3BkbwuEbP58r3vEWXUyl2dLXiczN+L+I+6ng6hXvAzLcutuwAthBN1SE7cDIA0VZsEtAiGxQ+r8rxuQleo0HYOP1Nq2G75QXfHDOgux1vwsCTTHQM2elca2GabymCNaDI5edlNBSSF5rRmG4zlmH7lUWbgrooc8Nwhnx9nHW8PVGj03OIPqNEZ4frKfAemA83vPnAPU4/tTEEdxtVmKCA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CH3PR11MB435924.namprd11.prod.outlook.com
+ (2603:10b6:610:34a::8) by PH9PR11MB016272.namprd11.prod.outlook.com
+ (2603:10b6:510:3eb::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
+ 2026 04:02:46 +0000
+Received: from CH3PR11MB435924.namprd11.prod.outlook.com
+ ([fe80::1696:c90e:60af:a0cd]) by CH3PR11MB435924.namprd11.prod.outlook.com
+ ([fe80::1696:c90e:60af:a0cd%5]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
+ 04:02:46 +0000
+Date: Wed, 23 Dec 2026 20:02:41 -0800
+From: Peter Fang <peter.fang@intel.com>
+To: <moe@flashbots.net>
+CC: Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe
+	<rick.p.edgecombe@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>,
+	Erdem Aktas <erdemaktas@google.com>, Tom Lendacky <thomas.lendacky@amd.com>,
+	Dan Williams <djbw@kernel.org>, Kuppuswamy Sathyanarayanan
+	<sathyanarayanan.kuppuswamy@linux.intel.com>, Xiaoyao Li
+	<xiaoyao.li@intel.com>, Jun Miao <jun.miao@intel.com>, <x86@kernel.org>,
+	<linux-coco@lists.linux.dev>, <kvm@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: Re: [PATCH v4 0/2] virt: tdx-guest: Fix and speed up the wait for a
+ Quote
+Message-ID: <ayyZYWl65tBm0lht@intel.com>
+References: <20261125-tdx-guest-quote-poll-v4-0-d89f26854b88@flashbots.net>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-tdx-guest-quote-poll-v4-0-d89f26854b88@flashbots.net>
+X-ClientProxiedBy: SJ0PR13CA0082.namprd13.prod.outlook.com
+ (2603:10b6:a03:2c4::27) To CH3PR11MB435924.namprd11.prod.outlook.com
+ (2603:10b6:610:34a::8)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,257 +138,90 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PR11MB435924:EE_|PH9PR11MB016272:EE_
+X-MS-Office365-Filtering-Correlation-Id: c9481d6a-107d-4e32-e4db-08df6172c469
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|56012099006|11063799006|6133799003|261009223027099003|261009221227099003|18002099003|22082099003|261102123227099003|261026121527099003|261022105027099003|261021123027099003|261021121427099003|261026140227099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: DCT3ezbeUamriEIHKxEWd6TG3J4F+eNhGZ3xcc7qr4NelvcCduKP9fD3TFOxUp7H2WhqMwLozM+pMJtqMz9UvJtYQFEERSh5up7YK2oCcFkWJt4BmfJGDctGBBHOX7wXNAC6NSpFfYN4HBrvkhe6/5fnDVs+/aknDeKOpOus4Ch0iZwVSvd2wDZdMq8RkLT8c4Y47nYEkePTUrxLUiK01RkI4jnU9Lt+rC14Jx31+WeHr+BuP7cdTF9T2FSRuZVCMi7khZvROrfHi+JOw4hoEb9o27AIuXDDf60otTVED+SILyXqwhMKBG3ohnuHqbN/7mr6NprOSO0X0ZbZB8ni4Eh+G+SsrZsVkmQXue0YrxSUP8Q+n+ZQD0QSakZC7bF6BoICU3rwLjlpWnCCrcX1vs7bgLItyVQOQGj2adUNReR/OMt0bimjlvrO84ZJVllcdozVc8FPRGYh0a6otWptZw1JFXKtLu8nETVaHD+8wzlp1Ethr9MlY5S1aahUu0H+5A2UxsT00V0Cno6eOipLF8/nmzy88sMP6Hcir5bbHf3W9Hl0AsLEyT8sZ77HO57Lpm3miOH64CwVnaq/yNG4cEf7eq9AgSG+42n0bkFEb3KAQ5rUpZYI8RuoA/2Z+Fmv
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB435924.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(56012099006)(11063799006)(6133799003)(261009223027099003)(261009221227099003)(18002099003)(22082099003)(261102123227099003)(261026121527099003)(261022105027099003)(261021123027099003)(261021121427099003)(261026140227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?WmGhD+J0ycrsc9rW3ox0mAaNrnj+VklbnbVHt5edWpX4dQ0fPCWRoogRbJ38?=
+ =?us-ascii?Q?Ufvb9mYjhR5PFc4a9sqVbqZv8PfVE8XxHIFTnMqBut7O5fpwUVjMLiC6NnIM?=
+ =?us-ascii?Q?qOutOI85f2bqMOz1rmGyk+YfsF+VEigrZAHAXJ/KdGp6KSTOErAdqRKwqP6y?=
+ =?us-ascii?Q?QCMRq6USlyGIhtYg2IvgGgn5MIC8H4QdWt5L0zKNBk7KqN4Xl5vNfHE7IM5O?=
+ =?us-ascii?Q?/uzL8BUIcIBRxS+minWZQ5edJI6q5KGYPRKqva4thd0B9BanafXY+0vNHp/s?=
+ =?us-ascii?Q?z0PJi4omMbob7g/eErttvCb/DjXmsMcZ7JWudK+BwecIswo4hR5pxOKJwBIt?=
+ =?us-ascii?Q?Qh0D3iZEPnibbA4ZrDuruoOl+pgnTxUxqD2zPset9mSUGUnm0Jn2UFmsI/OA?=
+ =?us-ascii?Q?AJaUzpUSxXeY5a9Wm9CN1APmMC1U4oEqqlKn1yUBCuoPFBIgeI08w00mXyf2?=
+ =?us-ascii?Q?Q5E6ciSQPDsa9omMFCrmJlZVvFNzVjgzAL7UdFxiKT/CRBIWvT9HgRg4rQHB?=
+ =?us-ascii?Q?oLt60qf7XjluEyqEAt1VMWNaLvvX0zpGDkE+HsRypJlToKhzc8tE4I/FJXUa?=
+ =?us-ascii?Q?U0wmyv+s7+ch+kvmhl1HlW74goe5mzxTeDK33VyaD6ua90vKOPN8CQb6+FDM?=
+ =?us-ascii?Q?s43ozNIhnf9PyiR4xQxU5WGhQkkpmX9Cdk1I/dWelLLUgfcB0ReD5g+vYsBy?=
+ =?us-ascii?Q?TTuHTnhagdBEPFy78aFz0fOi2SecKWr+GnLqRq3WJXamwpZbK1HhWoXFe41h?=
+ =?us-ascii?Q?khNI7p/KOqnTNMmcPZOJMn+Rsny+0dOa/QOo8ofbJw6GBLfG4JKQ7II5Y9QH?=
+ =?us-ascii?Q?bhOMmIxSoRNajDcumt8LMVlgttcyIBRHLenhirBmDNHDfOH9KRRglBYHH75Z?=
+ =?us-ascii?Q?t/6LiwhJzfQDCCaH1UalZgeoF98Q/ShiKnUbdNtld0APlxP0dudK3aUvarfA?=
+ =?us-ascii?Q?jrwUOKtMiLUayF1C5PF3cBsV28M+p30TJ0vExJhcbR1xV2CuupZZtj8I7sIJ?=
+ =?us-ascii?Q?nNHB5+PGRSmIe2GAA1kce/h1bbP3pzEsHrkggKh3hu33SOY+wOvEw6nPlCe0?=
+ =?us-ascii?Q?yvd8S1qcsB3AXZ8sw6bcrOF3Sr/pHCGvLwzOG5vvbnO0rHz0d0qOH2L2hGIh?=
+ =?us-ascii?Q?tEDNmrYQESgqQ9qQAOnDTesardnjj8nZxLDVx40EXdb9Vg7PmkGDP3fGVxUw?=
+ =?us-ascii?Q?/cJD8UJASHTx5M8T4Zdj5b3g2+CdREw+JPItupOqzdWbca2QqMx+gUadPSHp?=
+ =?us-ascii?Q?i7yQF+wjGIt2VJ6Zm2mLY6y03IHhTzx7mp41Vm/TSS2nVVUPXIhyeIx/ClrE?=
+ =?us-ascii?Q?e2qiU/HmzsdyR3elIeOselq1pXXzG9L8mzZbQvxjkp2922PAUcpgk4fGpzzY?=
+ =?us-ascii?Q?wwaUKXYxOPhsOjaKK9o+pVd/YoXRnN5wfuuzWI4wEKwBgxcI+fSVfFdotrKQ?=
+ =?us-ascii?Q?GMSrk1gRG6btGhghSNxV45iOuAJ+6+mT35fEu1Xa4ySKjq6tN1Waxjn3DDpl?=
+ =?us-ascii?Q?N+q4BjR8Bkm0qbTnRsNDWB6k5ROYGW6nMgla+tjVGQKwcKsZ5lSMcDX2QZm5?=
+ =?us-ascii?Q?EeC/AWVqErsn3k8OMe57O4Qp7jzBsxe1KIwFshxTNkExo4NJ6n94GPPQLm5w?=
+ =?us-ascii?Q?FZwLb9GvZaV2BjOk1tVEMjtUrVqcysAiJoKCMzoWO52cHS9wv7IISGr5gzVa?=
+ =?us-ascii?Q?xvLyrzpCh0fKZjMMMvA8MKoRuLlv3/eyH81NIzZ09Cv3Ph1WmC3571vp/9VM?=
+ =?us-ascii?Q?WuHBJNSjFQ=3D=3D?=
+X-Exchange-RoutingPolicyChecked: d3tbCIFvJ9zS6tZ/ARQlfmBgXqgsN3owXh4Q0oF56HyYy06hUB3tdmW1daDShrhGKVA1RAv03eJJEeFJa3Lx4jtilDZLBSVqfQQ10fxTgdL6IwZGUpSiR1spP7z7wsj8w7xZBND7WUyns24gSu69CB5/Q3G2U/q/u8NAEleB/JagyZRtFWFIDGuAvRxj4SAg3fwBMOGUBvanuhpkq2fl7BEvg1qIRbzLUZ4YKF1S98lSe/P3LupWKrk++0EAouEGaH4miH7HNUoL/IX3/SEvnEyAGgqWMPidgBZokT8rTiUgXhdCudUjJrhdFFbG/YT4WmrEwyHkhemjbVfvTPepaA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: c9481d6a-107d-4e32-e4db-08df6172c469
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB435924.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 04:02:46.0436
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ezVBiEkf7zlsi6d8xmr7z7zZObppZwqHJpz/+QMabNXhyVSX9dYWpyBmaFUapEULA9qKsfniHEfyzG3OLDN6Rw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH9PR11MB016272
+X-OriginatorOrg: intel.com
 
-smb2_create_sd_buffer() unconditionally passes posix_open=true to
-set_info_sec(), which allows any authenticated SMB2 client to inject
-SUID/SGID/sticky bits and persist NFS mode ACEs via the SD_BUFFER
-create context, even when the POSIX extensions are not negotiated.
+On Wed, Nov 25, 2026 at 02:11:49PM +0000, Moe Mahhouk via B4 Relay wrote:
+> Getting a TDX Quote takes at least one second, because
+> wait_for_quote_completion() sleeps a full second before each status
 
-Thread the actual posix_ctxt from smb2_open() through
-smb2_create_sd_buffer() -> set_info_sec() -> parse_sec_desc() ->
-parse_dacl() so that non-POSIX CREATE requests strip
-ACCESS_ALLOWED NFS mode ACEs instead of applying them or storing
-them in security.NTACL.
+Apologies for the slow response... This fell through the cracks for me.
 
-When stripping removes every ACE and DACL_PROTECTED is not set,
-set_info_sec() applies only the client-supplied owner/group (if
-any) and returns -ENOENT so smb2_open() runs DACL inheritance.
-Mode changes and ACL removal are skipped to preserve inherited
-POSIX ACLs and S_ISGID.  When DACL_PROTECTED is set, the empty
-protected DACL is stored and inheritance is blocked.
+This sentence is imprecise, as previously pointed out by Xiaoyao [1].
 
-For originally absent DACLs (DACL_PRESENT not set), the same
-early-return path applies; owner/group SIDs are not parsed in
-this case so notify_change() is skipped.
+[1] https://lore.kernel.org/all/7a832e5c-eaff-426f-adff-7935be265bbd@intel.com/
 
-Additionally, fix smb2_open() to pass the inode UID/GID to
-smb_inherit_dacl() instead of the session UID/GID, so inherited
-CREATOR_OWNER and CREATOR_GROUP ACEs are granted to the file
-owner/group rather than the session user.
+> check, while a local Quote Generation Service answers in a few
+> milliseconds. Patch 2 rechecks the status every 10 ms instead.
+> 
+> In v1, Kiryl noticed that the same loop gets a real timeout wrong.
+> Patch 1 fixes that on its own, so that it can be backported; patch 2
+> then replaces the loop.
+> 
+> The GHCI SetupEventNotifyInterrupt mechanism would avoid polling
+> altogether, but it relies on the VMM implementing that service. This
+> series keeps the existing polling model, which works with any VMM.
+> 
+> Jun Miao posted a patch for the same latency in September [1]. It polls
+> every 2 ms with read_poll_timeout() and lowers the timeout to 1 s. This
+> series keeps the 30 s timeout. Patch 1 is needed for released kernels
+> either way.
 
-Cc: stable@vger.kernel.org
-Fixes: cb19d0ef4513 ("ksmbd: apply POSIX mode ACEs in security updates")
-Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
----
- fs/smb/server/smb2pdu.c | 11 ++---
- fs/smb/server/smbacl.c  | 96 ++++++++++++++++++++++++++++++++++++-----
- fs/smb/server/smbacl.h  |  3 +-
- 3 files changed, 94 insertions(+), 16 deletions(-)
+This talks about a different series but does not mention what this
+series does (the fixed 10ms approach). It is only mentioned in the
+changelog. And IMO it'd be great to see a comparison of these two
+series and reasons why this one is preferred.
 
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 7539955cc29..f0dadde1efd 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -4128,7 +4128,8 @@ static int smb2_creat(struct ksmbd_work *work,
- 
- static int smb2_create_sd_buffer(struct ksmbd_work *work,
- 				 struct smb2_create_req *req,
--				 const struct path *path)
-+				 const struct path *path,
-+				 bool posix_open)
- {
- 	struct create_context *context;
- 	struct smb_ntsd *pntsd;
-@@ -4148,7 +4149,7 @@ static int smb2_create_sd_buffer(struct ksmbd_work *work,
- 	/* parse_sec_desc() refuses a length shorter than the SD header */
- 	pntsd = smb2_context_data(context);
- 	return set_info_sec(work->conn, work->tcon, path, pntsd,
--			    le32_to_cpu(context->DataLength), true, true, true);
-+			    le32_to_cpu(context->DataLength), true, posix_open, true);
- }
- 
- static int ksmbd_acls_fattr(struct smb_fattr *fattr,
-@@ -5480,15 +5481,15 @@ int smb2_open(struct ksmbd_work *work)
- 		if (posix_acl_rc)
- 			ksmbd_debug(SMB, "inherit posix acl failed : %d\n", posix_acl_rc);
- 
--		rc = smb2_create_sd_buffer(work, req, &path);
-+		rc = smb2_create_sd_buffer(work, req, &path, posix_ctxt);
- 		if (rc && rc != -ENOENT)
- 			goto err_out;
- 
- 		if (rc == -ENOENT) {
- 			if (test_share_config_flag(work->tcon->share_conf,
- 						   KSMBD_SHARE_FLAG_ACL_XATTR)) {
--				rc = smb_inherit_dacl(conn, &path, sess->user->uid,
--						      sess->user->gid);
-+				rc = smb_inherit_dacl(conn, &path, i_uid_read(d_inode(path.dentry)),
-+						      i_gid_read(d_inode(path.dentry)));
- 			}
- 			if (rc) {
- 				if (posix_acl_rc)
-diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
-index 25a7e3c5e66..17c01bd83d5 100644
---- a/fs/smb/server/smbacl.c
-+++ b/fs/smb/server/smbacl.c
-@@ -385,7 +385,8 @@ static bool smb_sid_equal(const struct smb_sid *a, const struct smb_sid *b)
- static int parse_dacl(const struct mnt_idmap *idmap,
- 		      struct ksmbd_sd *sd,
- 		      const struct smb_sid *pownersid,
--		      const struct smb_sid *pgrpsid, struct smb_fattr *fattr)
-+		      const struct smb_sid *pgrpsid, struct smb_fattr *fattr,
-+		      bool strip_nfs_mode)
- {
- 	int i, ret;
- 	u16 num_aces = 0;
-@@ -431,10 +432,12 @@ static int parse_dacl(const struct mnt_idmap *idmap,
- 		if (ace->type == ACCESS_ALLOWED &&
- 		    ace->sid->num_subauth == 3 &&
- 		    !(compare_sids(ace->sid, &sid_unix_NFS_mode))) {
--			fattr->cf_mode =
--				le32_to_cpu(ace->sid->sub_auth[2]);
-+			if (!strip_nfs_mode) {
-+				fattr->cf_mode =
-+					le32_to_cpu(ace->sid->sub_auth[2]);
-+				nfs_mode_found = true;
-+			}
- 			fattr->cf_posix_mode = true;
--			nfs_mode_found = true;
- 		} else if (pownersid && smb_sid_equal(ace->sid, pownersid)) {
- 			acl_mode = access_flags_to_mode(fattr,
- 							cpu_to_le32(ace->mask),
-@@ -499,7 +502,38 @@ static int parse_dacl(const struct mnt_idmap *idmap,
- 				((acl_mode & 0700) >> 6) | 0004;
- 		}
- 	}
--	if (fattr->cf_posix_mode) {
-+	/*
-+	 * On non-POSIX creates, strip NFS mode ACEs from sd so
-+	 * ksmbd_sd_encode() does not persist them in security.NTACL.
-+	 * Only ACCESS_ALLOWED ACEs with exactly 3 sub-authorities are
-+	 * stripped; ACCESS_DENIED NFS mode ACEs used by modefromsid
-+	 * clients are left intact.  When stripping removes all ACEs
-+	 * and DACL_PROTECTED is not set, mark the DACL absent so
-+	 * set_info_sec() returns -ENOENT for inheritance.  When
-+	 * DACL_PROTECTED is set, keep the DACL present (empty) so
-+	 * the protected empty DACL is stored and inheritance is blocked.
-+	 */
-+	if (strip_nfs_mode && fattr->cf_posix_mode) {
-+		unsigned int j = 0;
-+
-+		for (i = 0; i < sd->num_aces; i++) {
-+			if (sd->aces[i].type == ACCESS_ALLOWED &&
-+			    sd->aces[i].sid->num_subauth == 3 &&
-+			    !compare_sids(sd->aces[i].sid,
-+					  &sid_unix_NFS_mode))
-+				continue;
-+			if (j != i)
-+				sd->aces[j] = sd->aces[i];
-+			j++;
-+		}
-+		sd->num_aces = j;
-+		if (!j) {
-+			fattr->cf_posix_mode = false;
-+			if (!(sd->control & DACL_PROTECTED))
-+				sd->dacl = KSMBD_ACL_ABSENT;
-+		}
-+	}
-+	if (nfs_mode_found) {
- 		ret = 0;
- 		goto out;
- 	}
-@@ -772,7 +806,8 @@ static void set_mode_dacl(const struct mnt_idmap *idmap,
- 
- /* Convert CIFS ACL to POSIX form */
- int parse_sec_desc(const struct mnt_idmap *idmap, struct smb_ntsd *pntsd,
--		   int acl_len, struct smb_fattr *fattr, struct ksmbd_sd **psd)
-+		   int acl_len, struct smb_fattr *fattr, struct ksmbd_sd **psd,
-+		   bool strip_nfs_mode)
- {
- 	int rc = 0;
- 	const struct smb_sid *owner_sid_ptr = NULL, *group_sid_ptr = NULL;
-@@ -830,7 +865,8 @@ int parse_sec_desc(const struct mnt_idmap *idmap, struct smb_ntsd *pntsd,
- 	if (pntsd_type & DACL_PROTECTED)
- 		sd->control |= DACL_PROTECTED;
- 
--	rc = parse_dacl(idmap, sd, owner_sid_ptr, group_sid_ptr, fattr);
-+	rc = parse_dacl(idmap, sd, owner_sid_ptr, group_sid_ptr, fattr,
-+			strip_nfs_mode);
- 	if (rc)
- 		return rc;
- 
-@@ -1478,7 +1514,8 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
- 	fattr.cf_gid = INVALID_GID;
- 	fattr.cf_mode = inode->i_mode;
- 
--	rc = parse_sec_desc(idmap, pntsd, ntsd_len, &fattr, &sd);
-+	rc = parse_sec_desc(idmap, pntsd, ntsd_len, &fattr, &sd,
-+			    type_check && !posix_open);
- 	if (rc)
- 		goto out;
- 	if (fattr.cf_posix_mode && !dacl_requested) {
-@@ -1486,8 +1523,11 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
- 		fattr.cf_mode = inode->i_mode;
- 	}
- 	if (fattr.cf_posix_mode && !posix_open) {
--		rc = -EOPNOTSUPP;
--		goto out;
-+		if (!type_check) {
-+			rc = -EOPNOTSUPP;
-+			goto out;
-+		}
-+		fattr.cf_posix_mode = false;
- 	}
- 
- 	/*
-@@ -1503,6 +1543,42 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
- 			goto out;
- 	}
- 
-+	/*
-+	 * On CREATE, if the DACL is absent (either because DACL_PRESENT
-+	 * was not set, or because stripping removed every NFS mode ACE
-+	 * without DACL_PROTECTED), return -ENOENT so smb2_open() runs
-+	 * DACL inheritance.  When stripping was the cause, apply any
-+	 * client-supplied owner/group first; for an originally absent
-+	 * DACL these remain unset and notify_change() is skipped.
-+	 * Mode changes and ACL removal are skipped to preserve inherited
-+	 * POSIX ACLs and S_ISGID.
-+	 */
-+	if (type_check && sd->dacl == KSMBD_ACL_ABSENT) {
-+		newattrs.ia_valid = ATTR_CTIME;
-+		if (!uid_eq(fattr.cf_uid, INVALID_UID)) {
-+			newattrs.ia_valid |= ATTR_UID;
-+			newattrs.ia_uid = fattr.cf_uid;
-+		}
-+		if (!gid_eq(fattr.cf_gid, INVALID_GID)) {
-+			newattrs.ia_valid |= ATTR_GID;
-+			newattrs.ia_gid = fattr.cf_gid;
-+		}
-+		if (newattrs.ia_valid & ~ATTR_CTIME) {
-+			rc = mnt_want_write(path->mnt);
-+			if (rc)
-+				goto out;
-+			inode_lock(inode);
-+			rc = notify_change(idmap, path->dentry,
-+					   &newattrs, NULL);
-+			inode_unlock(inode);
-+			mnt_drop_write(path->mnt);
-+			if (rc)
-+				goto out;
-+		}
-+		rc = -ENOENT;
-+		goto out;
-+	}
-+
- 	newattrs.ia_valid = ATTR_CTIME;
- 	if (!uid_eq(fattr.cf_uid, INVALID_UID)) {
- 		newattrs.ia_valid |= ATTR_UID;
-diff --git a/fs/smb/server/smbacl.h b/fs/smb/server/smbacl.h
-index b14bbae6ab4..5bf93216110 100644
---- a/fs/smb/server/smbacl.h
-+++ b/fs/smb/server/smbacl.h
-@@ -84,7 +84,8 @@ struct posix_acl_state {
- };
- 
- int parse_sec_desc(const struct mnt_idmap *idmap, struct smb_ntsd *pntsd,
--		   int acl_len, struct smb_fattr *fattr, struct ksmbd_sd **psd);
-+		   int acl_len, struct smb_fattr *fattr, struct ksmbd_sd **psd,
-+		   bool strip_nfs_mode);
- int build_sec_desc(const struct mnt_idmap *idmap, struct smb_ntsd **pntsd,
- 		   const struct ksmbd_sd *ppntsd, int addition_info,
- 		   __u32 *secdesclen, struct smb_fattr *fattr);
--- 
-2.53.0
-
+> 
+> [1] https://lore.kernel.org/all/20260917102202.750895-1-jun.miao@intel.com/
+> 
