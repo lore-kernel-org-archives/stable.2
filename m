@@ -1,90 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.91
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798105823;
-	b=dU18p9Xl6g0uvjwesre1/6dESTImiVgrm3KcMMRAHIvk3Rv0hqR1MkPhCi+qlJEBX+Qn
-	 XWg/i5L0sd/VkKY7sr666+Z6mwC49+paP3Pcs0y/pW5O0ZAprPZz1OsIffbaz+kqAGTAi
-	 tAlR5k9zqicENKosV46PFtjDrjGQbaNONP3xJJXlOSFfHVIp6z4UDv7rF86XNgBTeQrM6
-	 czNMyHsGwYy2nlVDW+0B0wSy69yYqB/8LFlF5ytfylzsJeXWB5p49hCKATHTESviqSOPq
-	 ugKqiwO/nO7leGKWy1tNla7XGI4jNqMXrxeDsKaVjj3OpE53OpJjuw1cd4FRXXx4PKA==
+	t=1798105857;
+	b=p2go8ODvYcyjCZ/BPn/WjbBPbsK+J9lx7ApGf9HqDemGfahu9NvmhrtRhFBka2Jp/2Xp
+	 Yi6DUyubXcBYABLej4LTVcxkX1luTVbUwoYxSY2HfMgk4/ms3wFxBWVpMtepJC7PKe+z0
+	 Jln0mqDX3LitF5gdeFLKiaPRO1+dJDshM3YWNV+3fsiSq8XfkLrbNpZKITkjiqX8Ivy4i
+	 iPMYtnWrYG23Cjg1q5+YiVbbBTHZsX3qj/QjMhCWWebgHb1ICe01zxZZXfOV4nw58xrlL
+	 v0b9il/j+CYI9YX59nSc/c8rz4mxE7kVllIKj2PbzeYZrxNvODo1huclZZ1f+bSfshg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798105823;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=PKER8qfhVG0pdEzuZHxPtC5EHBiJtvib6UUC5DuqteM=;
-	b=0o59L41ZXfr1OUYqc3YkXZ9mSYMEwjqLruO6wcueeWjItIFThZT9UjyXJsTZz8dL+bWN
-	 zMJiWGH0u133cTGidKPVapA3XvaF8QoTqCuyMdbOxVRvXRFWYus2xsY4zr30tz+q3O9Yn
-	 iz6KgsrS4O09fuzWBYxdCbjVzSWhYaXADBmkJgVbmOkoTbKlC5RSYE5Nr41CDPW1mM1+N
-	 jhGyYjTRwdvoum1zOzvURGKznAFrJADHLiekqB1XI7SO6uupqb9h9nQvkV5UwB6okZXYE
-	 BtwkMyCxSbOCWhCyY0YKvcDZrFYEnLqih84J4MqW/kcpErrTqvxZ+W8KnLlvaDb0AKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798105857;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:Cc:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lMhS0fNjKmx+ZeLGQXyGPfFafWL28hNOY1LamehMrtU=;
+	b=fE7hzQTUEAbcse0M9rWGINo6BYzKKQ4688T4683q8ZAHu1jZI/csjVkoo5oRbmYz4p0r
+	 Pn+ZFmePMT5Ijy5XRrEBwQv/RThwbXZBnqIh/9Sk+XewUEVkhCu4dMSUxkfl7x2gFd9NR
+	 3vnR2xmLvkryPZ0zcIc5h7Jio2i5INft2mftElyfiq8RrHG02RcwzuKqdsq0eH7Py+wjP
+	 RyHQBZ6TuCb/HaPNA/IO060u6qKG8mbPY6LaNoJH/wGUPJk55p4W4AwxsQx2ZX2297L/X
+	 3rUYXGBHOPz03BGmkcx/isKGvO2V4lJQhImzyAr3yiWQlV+zsUolTuYy0orBEvutA/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=wSOSXgEB;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dmarc=pass header.from=exposition.systems;
+	spf=pass smtp.mailfrom=cf-bounce.exposition.systems;
+	dkim=pass header.d=exposition.systems header.i=@exposition.systems header.a=rsa-sha256 header.s=cf-bounce header.b=Q8cPKWT5;
+	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=iMA9DhI2;
+	arc=none smtp.remote-ip=104.30.16.91
+Received: from bg-jb.cloudflare-smtp.net (bg-jb.cloudflare-smtp.net [104.30.16.91])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A39A6606A31F
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 09:50:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A39A6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FD1606A33B
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 09:50:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7FD1606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=exposition.systems
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.exposition.systems
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=wSOSXgEB
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f13ac1b5e1so1590639f8f.2
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 01:50:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1798105821; x=1798710621; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PKER8qfhVG0pdEzuZHxPtC5EHBiJtvib6UUC5DuqteM=;
-        b=wSOSXgEB+4ycLFTsPmHr0lPcSsyopUMPHo1LMU9R0Qh1/8s5yk8eY1tkoaCcBdbsvv
-         r/+L5SvaRUexAZtwxxJ0kJBJqsud6LcuVeMOeolxavnugkPezcy0wLPiUZSLDf9HdX48
-         4zbk1+iw3cCgg3loWGe6g4pgHr/qz/Cmc0ISLeIftSpsQhnVv54BBNik/Pl1q7mCWoB4
-         UDIP69Aj2nszJ8n2meGabobFq4pwNuslhkrHdpMS9ZmJ7fqKnY87KfPKi9mn1KtaMbyo
-         wD3RfGvExW3YENaM08L3TCSz8WDhixtjgqPXxuF378ktlpw3FVGJ9+fV4y5NAuxHHGcd
-         S1kg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798105821; x=1798710621;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=PKER8qfhVG0pdEzuZHxPtC5EHBiJtvib6UUC5DuqteM=;
-        b=sx1CQ2P+RYSNVvsec/cX4V4yEDbgiNb0PfEA6JS9a71/fdwfY8xiyoc81Gq+ecIpM8
-         XA4sjuWLDQWaxXhEtEWbbtsh2BQoHqKEBZg6nmbSNzcVtqe9ghzNZyJRjsMuDSitn6aC
-         cgEHSfqAh9WzeDrjG68vF24Jhp5hKRvm69xWnlJ1WPag2itr8mv3wqDcb396bYGh1g5O
-         ejDuMam5jypo6HUW/r9TXEImQi8HXmUlhgliyrnlVCijIL46kOsLM555BDGfWSHmqgJM
-         zWi39IECCJ7slTZxdiLq3twaDUPL3vDfrg75njCn8fuUeF4ishgO30oKK/NApeYyNhvv
-         5P4w==
-X-Forwarded-Encrypted: i=1; AL+hErExTsC6jloUacDTKlH5XCoS5AhZqrgNvNto87YAp9YIAUEzIIm2+ot3phUnH8iTHV40vAL3lc0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3BjaSVxlWHlbEuSTxgKqLlTHDGtNAVqdI1N8kl6bVntOQrX/E
-	Lq2Ye5b1dMoFFygsj4IW5tD+D9ChVIKCVq/yfCRrUdNO7SX0owYCFixFjqVveDCnLbu/IGtFn4A
-	D3kUD
-X-Gm-Gg: AZFdTZfHd4tnKE0hpCp5MlF9o91GbQXBRmSMBfXNsqUE2bDCaLg+lUZT1AX022oaoWM
-	C5Cyv/e4mP0OzW9vnGeOLsZavWalCZ+j+9waV/pVMVGl+LBxJv9o7Fi2cL+aXIQlkkmsqEV2K+1
-	olkKUofZ/NrvmQ/0lhnvbCQwiqB2VrWzvi8ghJ7WNlWTjIZ8bcOgHKcRvCq+LaFSjzqbSgsxRUs
-	RZbhQeXyYtWGmHhPVBByJi8xRrVnnfWC8si4IWTBfILv9HDo1GoMsCJFONUOmbZwW2hPGLbiVm7
-	7vA6Vh/Ff9i6FP6YVDk8AQMpVRc1UAw0hcnDMfp9ps5bUwNK5DXgUdLXQwkjBcru6s7Gx9oflFI
-	pV0YXj+sxGerXOByCtR/AfP/YOM0mOLlIFdaDmB8sqWCFM/sWH11CNhiAzLkkA6Am1x2sCiv/R9
-	Flf5g69gXO10EqX5FJMrXQIr2ShubnTvIdjQMVqKAzODWInQxrpDYVVzNnu3FwfCWqrMy9mX2g/
-	8xuy7tyjhVbWBYBQLJB20TiRJr5yVcAo8onB30+nTWTYm5dw3sYH8Jnumh36/fZTgDG/NW8QlSp
-	QCwnUeyVOLjIDg21nyqnahj57xQJCBLgIRSeDWMQzzUfjAvg3jJH7uBF1AwPMzHdS49Q6ZyK4Ij
-	3+PDWO9WgS4aiF9+pvM4guyrNPjkK+q/QEerfhs6dz7BYQfHp
-X-Received: by 2002:a05:6000:18a7:b0:4ef:1733:990 with SMTP id ffacd0b85a97d-4f00dc01f9bmr16109728f8f.33.1798105820987;
-        Thu, 24 Dec 2026 01:50:20 -0800 (PST)
-Received: from alchark-surface.localdomain (bba-83-110-133-2.alshamil.net.ae. [83.110.133.2])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a372csm10678877f8f.16.2026.12.24.01.50.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 01:50:20 -0800 (PST)
-From: Alexey Charkov <alchark@flipper.net>
-Date: Thu, 24 Dec 2026 13:50:17 +0400
-Subject: [PATCH] ASoC: nau8822: Disable the supplies after unregistering
- the component
+	dkim=pass (2048-bit key) header.d=exposition.systems header.i=@exposition.systems header.a=rsa-sha256 header.s=cf-bounce header.b=Q8cPKWT5;
+	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=iMA9DhI2
+DKIM2-Signature: i=1; m=1; t=1798105856; d=exposition.systems; mf=PGIxYXVr
+	bHAybWdvZGJ0NHl1cjVnamtza3JtZ2JwNmVpMmdpc3l0ZWxmZnZwZGJ3amdhZXFAY2YtYm91
+	bmNlLmV4cG9zaXRpb24uc3lzdGVtcz4=; rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:e08IauqjqgPiFz9iC8wszxcgE2j983/LmQ1DpOhs5ldpLu6NOAUD
+	kShOgrjvr2bKeVSix7xuBXPpsuioJ4+YUKBY3o/C5gLlmzZcbY46FRbNv6DgisNHZwxY9xZC
+	wnEDVDZoT/c6uuLvB5v6GHDQk7J5MVIprm9XkDtT8AveHsEkqM4yKQMwwme2f6K4gMRaXjar
+	6/WU3/iWHcrLIX61DmdEzlkXXfkkv+QjvmnQoAkCK7W5DjT/0Tf7Pd2aH8KedL3Tw6F0+FSH
+	SWXO6uV+rWUeEChXD+qBSujUa6lO7SarWtrkV/x8jBPeduB1haxT6VJuxGQGoqlYThU54jNb
+	mA==;
+Message-Instance: m=1; h=sha256:mMzcp9OoLeRI8J6dL5N1w6cvhAbWC5Juyhb1GW5Y
+	Y/A=:QHnZzG2QrCaDt8UvExSDeVBxsJ1tFHY7kncJ6Jt0psM=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=exposition.systems; c=relaxed/relaxed;
+	h=References:In-Reply-To:Cc:To:Subject:Date:From:Feedback-ID:from:reply-to
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1798105856; x=1798710656; bh=
+	lMhS0fNjKmx+ZeLGQXyGPfFafWL28hNOY1LamehMrtU=; b=Q8cPKWT5Hy0FVbPRKjv0sUgaQrM
+	YLABk8/ouxBCLDQ3M+GIODPCqQRCN1yJUgzYaIGIeCuCpiK7ivf5eYh9HLob+wCkiDYWUpkmAWT
+	aSU8IkYmA8yIr+92wCx4VIwtAPU0vni9ciBTmAhZJJZYrHUteCnoNDFFwkJ16jQklnQwCZiH5BA
+	kNOi2DSwSfyUb02E2eDa+wRhEmPdbczzYpIgQb6AA70rzVxn0ng6lTXWdEjzLKAizMK7vQKFhmv
+	obTMc1Fdq1LdyFLaQbx29ZK2Zy3D94Yel4Dd4EGM33aCxdvMQCNZHQUB3OfwyceO5c4JxJ2PiCO
+	BZG2tFSM6H3uwvA==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
+	h=References:In-Reply-To:Cc:To:Subject:Date:From:Feedback-ID:from:reply-to
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1798105856; x=1798710656; bh=
+	lMhS0fNjKmx+ZeLGQXyGPfFafWL28hNOY1LamehMrtU=; b=iMA9DhI2Bwrh4Nm9tkvAkWUFJAK
+	aAggFFLWpAiZFgbxuEiXv8//QfzhFSVDUxjE5Xq3nGG0FEzqy4yVHJfPhoskv1HEjqK9fqcE+in
+	5ZD/H+vtWbtX6KLhIJ8hzkMimN0S5TrSLWhTHHJzx/co17rIz/OQwzEfNa+VH/DeJgeEH2HsDol
+	v3QX5GdnG+aPssDnVuBxpCwgFOMixGaGJftM5vNzCuQe73CZme3732VT4t7ocEjRORHHXXg+Nbo
+	l36I19clYzN2b+sdJxW3qYRr7F/kEgJBgEzm/2jZ26DMzbMeuLLfRjaFF6QJeAkkT0xq1E/iGsx
+	wsZhlQyYPTLlcfg==;
+Feedback-ID: exposition.systems:5:5:Cloudflare
+From: "Scott Moeller" <disclosure@exposition.systems>
+Message-ID: <QvQPEQoQrHhQqnvYDtqlWwxPVWyVZ3a037iT@exposition.systems>
+Date: Thu, 24 Dec 2026 09:50:47 +0000
+Subject: [PATCH 1/3] md/raid5-ppl: fix recovery when the newest PPL ends the
+ log
+To: song@kernel.org, yukuai@fygo.io
+Cc: magiclinan@didiglobal.com, nixiao@fygo.io, linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <PVGPbcZciVcvvw7C07TG8NvsEab6emF1M37W@exposition.systems>
+References: <PVGPbcZciVcvvw7C07TG8NvsEab6emF1M37W@exposition.systems>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,115 +88,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-nau8822-disable-supplies-v1-1-a2e6712b89d1@flipper.net>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAyA4VcZORuwYZvVVxEPTRc1MmpprAhj7
- 76qx+/w/wuYFBWDU7dAkbeaPlOD23UQ7yHdBHVqBtrT6Ih6TKF6T4STWuBZ0GrOczsgH30/uMj
- jITC0PBe56ue3Pl/+tsoPia/vD9Z1A04DkH18AAAA
-X-Change-ID: 20261224-nau8822-disable-supplies-b98451cb67ab
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, stable@vger.kernel.org, 
- Alexey Charkov <alchark@flipper.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2828; i=alchark@flipper.net;
- h=from:subject:message-id; bh=DxTVT40fNb45VfHC1t/s8l9De99X7p9aVmmHFKNirnQ=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWTrvLp7zoDjP9fTj3NtOhP7r/jfv5V961rgn62+QkFdG
- 7tlJ6y91DGRhUGMi8FSTJFl7rcltlON+Gbt8vD4CjOHlQlkiLRIAwMQsDDw5SbmlRrpGOmZahvq
- GRrpGOsYMXBxCsBUJzcy/FMSr1MT57o/V9dKJHuTtPe3rNXPZxlzRi/+9nvX0xstjiGMDI3aZ6/
- N4wgzle2PW5DGlRnuKn52atd93c/3dt3ieRlziRsA
-X-Developer-Key: i=alchark@flipper.net; a=openpgp;
- fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The supplies are disabled in .remove(), but the component is registered
-with devm and is therefore only unregistered after .remove() returns.
-Tearing down the card then writes to the power management registers of
-an unpowered codec, and every one of those writes fails.
+ppl_load_distributed() stops at the first header that is invalid or older
+than the previous one, and then restores pplhdr_offset to the newest
+valid header.
 
-Disable the supplies from a devm action registered right after enabling
-them, so that they go off only once the component is gone.
+If the newest PPL is the last one that fits in the log, the loop ends
+through its while condition instead, and pplhdr_offset already points
+past that PPL. ppl_recover() then reads the partial parity from the wrong
+place, the checksum does not match and the entry is skipped.
 
-Fixes: f8e7cd48e5b3 ("ASoC: codecs: nau8822: add support for supply regulators")
+If a data disk is also missing, its data is then reconstructed from stale
+parity, and reads return wrong data for blocks that were not being
+written at the time of the crash.
+
+Restore the offset in this case too.
+
+Fixes: 675dc2ccc27c ("raid5-ppl: Recovery support for multiple partial pari=
+ty logs")
 Cc: stable@vger.kernel.org
-Signed-off-by: Alexey Charkov <alchark@flipper.net>
+Signed-off-by: Scott Moeller <disclosure@exposition.systems>
 ---
- sound/soc/codecs/nau8822.c | 27 +++++++++++++--------------
- 1 file changed, 13 insertions(+), 14 deletions(-)
+Reproduced on md-7.5 in QEMU: a 3-disk array with the default 1 MiB PPL,
+filled so that the last PPL ends the log. The parity write of the last
+stripe is dropped with dm-flakey before a reset, and the array is then
+started without one data disk. Without this patch, a block on the missing
+disk reads back wrong. With it, the entry is recovered and the block is
+correct.
 
-diff --git a/sound/soc/codecs/nau8822.c b/sound/soc/codecs/nau8822.c
-index 9814d3b88724..0fa981cd2834 100644
---- a/sound/soc/codecs/nau8822.c
-+++ b/sound/soc/codecs/nau8822.c
-@@ -1187,6 +1187,13 @@ static const struct regmap_config nau8822_regmap_config = {
- 	.num_reg_defaults = ARRAY_SIZE(nau8822_reg_defaults),
- };
- 
-+static void nau8822_disable_supplies(void *data)
-+{
-+	struct nau8822 *nau8822 = data;
-+
-+	regulator_bulk_disable(NAU8822_NUM_SUPPLIES, nau8822->supplies);
-+}
-+
- static int nau8822_i2c_probe(struct i2c_client *i2c)
- {
- 	struct device *dev = &i2c->dev;
-@@ -1224,34 +1231,27 @@ static int nau8822_i2c_probe(struct i2c_client *i2c)
- 	if (ret)
- 		return dev_err_probe(dev, ret, "Failed to enable regulators\n");
- 
-+	ret = devm_add_action_or_reset(dev, nau8822_disable_supplies, nau8822);
-+	if (ret)
-+		return ret;
-+
- 	fsleep(100);
- 
- 	/* Reset the codec */
- 	ret = regmap_write(nau8822->regmap, NAU8822_REG_RESET, 0x00);
- 	if (ret != 0) {
- 		dev_err(&i2c->dev, "Failed to issue reset: %d\n", ret);
--		goto err_reg;
-+		return ret;
+Prepared with help from an LLM.
+
+ drivers/md/raid5-ppl.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/md/raid5-ppl.c b/drivers/md/raid5-ppl.c
+index 2e459d4c6..c9bd1e1c9 100644
+--- a/drivers/md/raid5-ppl.c
++++ b/drivers/md/raid5-ppl.c
+@@ -1146,6 +1146,9 @@ static int ppl_load_distributed(struct ppl_log *log)
+ 		pplhdr_offset +=3D PPL_HEADER_SIZE >> 9;
  	}
- 
- 	ret = devm_snd_soc_register_component(dev, &soc_component_dev_nau8822,
- 						&nau8822_dai, 1);
- 	if (ret != 0) {
- 		dev_err(&i2c->dev, "Failed to register CODEC: %d\n", ret);
--		goto err_reg;
-+		return ret;
- 	}
- 
- 	return 0;
--
--err_reg:
--	regulator_bulk_disable(NAU8822_NUM_SUPPLIES, nau8822->supplies);
--	return ret;
--}
--
--static void nau8822_i2c_remove(struct i2c_client *i2c)
--{
--	struct nau8822 *nau8822 = i2c_get_clientdata(i2c);
--
--	regulator_bulk_disable(NAU8822_NUM_SUPPLIES, nau8822->supplies);
- }
- 
- static const struct i2c_device_id nau8822_i2c_id[] = {
-@@ -1274,7 +1274,6 @@ static struct i2c_driver nau8822_i2c_driver = {
- 		.of_match_table = of_match_ptr(nau8822_of_match),
- 	},
- 	.probe = nau8822_i2c_probe,
--	.remove = nau8822_i2c_remove,
- 	.id_table = nau8822_i2c_id,
- };
- module_i2c_driver(nau8822_i2c_driver);
-
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261224-nau8822-disable-supplies-b98451cb67ab
-
-Best regards,
---  
-Alexey Charkov <alchark@flipper.net>
+=20
++	if (pplhdr && pplhdr =3D=3D prev_pplhdr)
++		pplhdr_offset =3D prev_pplhdr_offset;
++
+ 	/* no valid ppl found */
+ 	if (!pplhdr)
+ 		ppl_conf->mismatch_count++;
 
