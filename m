@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798072059;
-	b=Dkjt6jqVBlwwcGd7iSzO7rAa1ZtfOdKyevIpOcP+llqOc1jRz0N6p00tmSJ75Uul8hlt
-	 kIc8mdYC4GnmzoRrDNQyUDgEopRFVm1RcT4vQroCRSRTx3X0nrthznn3CJB7OEnom9Pm7
-	 mdnYvrMd8Ec6ictnRpAk8lMSYezF7it7EkOeC52ZLXzo+pYCOsgTSXoN0v18vImB88Jjh
-	 SYTAl0Bf40/SO/XLAUtp7f2FjYU/KFwF3+FAXhr0ZUiAR+SS4AjQPO5XJmp0T/bmlhq/D
-	 f289wO+od6yWN1oLhf3tTG8aPExyu7Vw0oz2XLds/OVFBm7ppVfqTmTvz/TWAP7zFSw==
+	t=1798072094;
+	b=0JUsZqqu8M2VRwq3RvoHhLxOmuTnbCECCVqLwiA/iRM3tjq67SSr33hA5Ao95Vst7+8U
+	 EZp9p6V9IQ/KXbNZUeVd2JeYXF4g2mf0lMSllSszpnKtnj8FDfC0rOkomSTaSnVtd3kBH
+	 sqxBXXxTmW348GJxE0dGj1aGBTljXDvGaVXCYDgskZ+Ek6z/TxFUym1WLiPp6pfbt0WG0
+	 q46aI4OBaXvmfTxd3jpobnixUZPjwNG8qpzPjdl+8V/osedRXx/qLFezqkqerB91CerX4
+	 UPQdjN8vtfYlYAXQJV75Gd0rr7tux5yaa4xMEEuzhWG9RtDKcDN2uxmKXK3JB+sMNDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798072059;
-	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
-	 Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=bYIRP25Q9E9UIIiUCSk3dknv2wixcGYyFhW+dNoFClE=;
-	b=HeH3O8edjXNA/oHjHapgUvHnkTTDVy9sUiTlM3exe4qjFi2Yf3H/MSCzpJ76gKivxEq5
-	 k1wmMNsORMILYwCd49xysv+4fgSTQFszLgiWWHsKGO1Gujd+5rlXeOT7EGuM90tDl7I3O
-	 kb61miG6C9BVtc6BSBet0q3F03blcMz+F22s4q13/+na/ICdTKRlBZwmuRUGIFljvq9eY
-	 KZqBqoq1267qDjwgjHPBnF7O02qhYW7qZ5hQX7SYueuOuPmuNLe0cWadxtSrOc6sQ+829
-	 1i9YNtqW8Ws9V4VBSpswnB6Rrb4Q6ZuL0RpHlYKZir0d7D6A8Z6dta+xAMVJmaBcDdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798072094;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=TJsyyWAwqNmtg1l1NyYXSRajIxgRvysvs7JfsMLkWjo=;
+	b=AC3kP6iHWjNZ+TuGFTeIBb8wa9V1UEVDFTJyBjHLIqtM0wq4LRN5Tt1KzuJhp1pJO3Vh
+	 zyVarvGah925Cp22iZEXIrfgaFS1jh2qQ7U3WZzDC0BSuC8+IGxYyYB54FyEwLLOO5KBO
+	 Zst5zdFh2RySiYoLrEBGN7K9SzjkaWsc/MhhUZMwKt8mhHLSWRRQmbY5oHl8/2pts/JrZ
+	 XrBy6D8GhVt7Aen42hrkA08JvXsqlutu8SHbrcmLy4DhjWOH58yQ2VvZVSmVSsnbTNrRX
+	 xJnPV6vYW1keUns3l138/fCFpjLJaNMUJnn1RMV9k3lmHQqWydotz3OGizz/IhmoI+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l/A5nPkU";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d4LzFzUG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D643B606A68A;
-	Thu, 24 Dec 2026 00:27:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A28C7606A31A;
+	Thu, 24 Dec 2026 00:28:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l/A5nPkU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59FBC1F000D9;
-	Thu, 24 Dec 2026 00:27:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d4LzFzUG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9E7E1F000D9;
+	Thu, 24 Dec 2026 00:28:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798072059;
-	bh=bYIRP25Q9E9UIIiUCSk3dknv2wixcGYyFhW+dNoFClE=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=l/A5nPkUGPBKQbJ9A9in6JwAtO+HcO5ctPtYnHvCmaACA8I635v/wKUMDgFonQ1ZR
-	 8J+BHEgGrTVdOGRATsA6YgYuPvf0SbW51giFLBypdxK1AW2vOZ7ynN5U9urBoKfbRg
-	 JNqcSXj2uFn9T4N3Y+KtaJicp31FxUZHARBJ1W9uIFmCLhPuSHLCn9nkL2NkYfG2R1
-	 uqSMcpPp9OneLxLzK7TBFcC9av4/nV1SJ98qEDSDOJQ6MvBJ83MKR9QzaCCX3vnbQy
-	 bzbWgziT0tbqgfXssd53Ra5RWmV2vyRP8NwUlHYDAG5jWZ53Vk3ZzmjKfGaaXd9kvn
-	 zYNsFQCtxvF1Q==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 9330F3C1C986;
-	Thu, 24 Dec 2026 00:27:37 +0000 (GMT)
-From: Mark Brown <broonie@kernel.org>
-To: linux-sound@vger.kernel.org, lgirdwood@gmail.com, perex@perex.cz, 
- Quan Sun <m202672221@hust.edu.cn>
-Cc: tiwai@suse.com, geert+renesas@glider.be, 
- kuninori.morimoto.gx@renesas.com, khanh.le.xr@renesas.com, 
- peter.ujfalusi@ti.com, briannorris@chromium.org, stable@vger.kernel.org
-In-Reply-To: <20261221092433.3016793-1-m202672221@hust.edu.cn>
-References: <20261221092433.3016793-1-m202672221@hust.edu.cn>
-Subject: Re: [PATCH] ASoC: ak4613/ak4619/ak4642: use the saved regmap in
- system suspend/resume
-Message-Id: <179806054413.962067.4060891144804379589.b4-ty@b4>
-Date: Wed, 23 Dec 2026 21:15:44 +0000
+	s=k20260515; t=1798072094;
+	bh=TJsyyWAwqNmtg1l1NyYXSRajIxgRvysvs7JfsMLkWjo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=d4LzFzUGSb7VWxdnQeeajEDLWYOBrWMAMrNsOmrryICeb7AoMoGycAeWbNxZGlo+m
+	 KcotS8Z2o+CALpp9RPNXqEgTamrxYQ8UW6kZLwFktUIyUAOaQ5cY5B6FHallhxXA2h
+	 wLglg23r/uZJX3gMbfoXMOuSD5wtAs3MnvmqOATxj5BUTgFU8ex19JtcmxxWotGM4L
+	 5fA5YqhkK+WnZertZaZ/SvbgQbwgS0/uP48wrsEyvyw4FgqMjK/bpnWb0rZ0GYJaQz
+	 9W8gLeWVmhmVYqvHcLtz6pRCxMoeCQ9AEl929AFwnGk0U9VuTI7lRf8Wizdh271eeR
+	 4inQqxsQSseOA==
+Subject: Re: [PATCH net 1/2] net_failover: Initialize stats_lock in
+ net_failover_create()
+From: netdev-bot+sashiko@kernel.org
+To: runyu.xiao@seu.edu.cn
+Cc: sridhar.samudrala@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, jianhao.xu@seu.edu.cn,
+ stable@vger.kernel.org
+Date: Thu, 24 Dec 2026 00:28:13 +0000
+Message-ID: <179807209324.179043.3840796653772653561@kernel.org>
+In-Reply-To: <20261220102809.4083760-2-runyu.xiao@seu.edu.cn>
+References: <20261220102809.4083760-2-runyu.xiao@seu.edu.cn>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,46 +64,52 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1160; i=broonie@kernel.org;
- h=from:subject:message-id; bh=tQirm0Xf//RmScixHMMECH5yLZ71DjY/IfmQf/CYeOA=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ10n6u67x/UF62/LK2hv/KhZl33DZ2ztI0FN1XIHlCY
- WWyCv/3jlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEzk3XRGhts7ws21G44Kl315
- k1h55Ebj7w+b9og//BKs+1nTy3zNwiCG/x6rMs98rejIYHTcfEztdmPvBC+llc/nKkp9inU62Dt
- XlxkA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, 21 Dec 2026 17:24:33 +0800, Quan Sun wrote:
-> ASoC: ak4613/ak4619/ak4642: use the saved regmap in system suspend/resume
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Applied to
+Low priority / nit picks for your consideration:
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+- [Low] The committed changelog makes its test claims depend on two
+  changes it never identifies.
 
-Thanks!
+--
 
-[1/1] ASoC: ak4613/ak4619/ak4642: use the saved regmap in system suspend/resume
-      https://git.kernel.org/broonie/sound/c/3e092e3b6370
+net_failover: Initialize stats_lock in net_failover_create()
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+This commit adds a spin_lock_init() call for nfo_info->stats_lock in
+net_failover_create(), before register_netdev() runs. Without it,
+net_failover_get_stats() takes an uninitialized lock during registration,
+and lockdep reports a non-static key warning and turns itself off.
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+> Discovered and verified at runtime in QEMU on x86_64 7.4.0-rc6 with
+> CONFIG_PROVE_LOCKING=y and -device virtio-net-pci,failover=on. Before
+> this patch, boot immediately hit the non-static key warning above and
+> turned lockdep off; with this patch (and patch 2/2 plus the
+> failover_unregister() fix), lockdep stayed enabled (debug_locks=1) with
+> zero warnings across boot, VLAN add/del, and PCI unbind.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+[Severity: Low]
+This isn't a bug, but the test claims here rely on two changes that the
+changelog never identifies.
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+After this is applied, the subject has no series marker, so "patch 2/2"
+points at nothing in git history. Within the series it looks like it means
+"net_failover: Use rtnl_dereference() in RTNL-protected paths".
 
-Thanks,
-Mark
+"The failover_unregister() fix" is not part of this series either. It is
+not named by subject, commit id or Link: tag.
 
+This patch carries Cc: stable. Could a stable backporter take those two
+changes to be prerequisites?
+
+As far as I can tell, the code change does not depend on them. stats_lock
+is only taken and released in net_failover_get_stats(), and the new
+spin_lock_init() in net_failover_create() runs before register_netdev().
+
+Could the changelog either name the related fixes explicitly, or move the
+series-specific test notes below the --- line?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220102809.4083760-1-runyu.xiao%40seu.edu.cn
