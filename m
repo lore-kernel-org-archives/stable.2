@@ -1,99 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798075235;
-	b=UaR6kHN3kLd3kKsdsyWXCL7luDXcBNPm5mPxnYdYMlcEPyPPpuulBwMwuR6Br6cGQtd5
-	 hseWtrFfkunBlJwUl7OkqwxUz61Z/Ds2zAoBasvb32UzCn3mEK0oiAft5R3M7+0iSwGZL
-	 88qOAD0zT6B7odGF5zbiPUJVeKZkQQxfejQIbjnn3hVxnzOcjEBacGtY89yr59JuI/1eV
-	 MRUSfuEjlVpwfWuBZORJEZ8T3D6yLehcIUUjVQbKAJqpQxHLTEyrkTBG9uDA29YAA4eIm
-	 zkYie1Lzs0Q5ohWuovdqOWjAgHE0z6bl3f5gU8MPmxTiVfWD98Tdn2adGsR25oP9jGw==
+	t=1798075809;
+	b=KFkRniU/vkmraDrndPu6Out0ywJIXYy3fYTEix8okpxA2PsRoisACzeXG50vTf1DaQqL
+	 d5J2i9TT0PT+kuaGgL5WUGLrYOin7+CdQxeJEhBOQ+gqnv47GWPLyNEvbq4afYgucqrTE
+	 pwys51MguNqLtIlyugHfwr9EngBMga8zzvrX4dL2nFA9hlUH57GTi9x80hftKRLanZhfL
+	 +xnTEidbebwd03BYUrYr8cwgihpTFiI41CSfarPU6L7xsakln1QuigW9oc4R/ETSwuXZt
+	 7a9eUHefZX3V6jBu6U85EjANGhMQAS9WdyUDpTLJ7UaTo/FLJ+of4R5BNVCqyEWE69Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798075235;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798075809;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ljahcbdw7Q2Nq9h8UBvTW47tjzl82PrgiyXZPerAWWY=;
-	b=bdYHKbLgNPv6moOmVljUOs0elLs8f64ZwLS3JLAYddg2JtaI/7eFsxuQdCBT4scFb/3o
-	 tIjT0lwqvRKkbv0KyJ18XE/khC+YZji3fwNQUD8wU794ftpVsB+fmLACYvFf/oylbeWtn
-	 gVkUnp5TuYCbhvXwBRywprZN58djcMSEkrKvpVL7tUXQZNu6wBMd2hK80yU2qEaEHqybk
-	 n1qY1ZG0Zv16/siKhGtqYnlLeHcpRGMvhOqVb2Tlz2MaP15Y8+PJGpdw3Ok5rpqfdCYxP
-	 ZRLTytvBYZzvcx3bNsReq4pnXURAJPEKVO6aazLx7GsAnleWZmoEj1l51soxStDfjEw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=mMu+ryPCozmgYEngU8z7Jh7wUaGV0teBQzN50J9hUrY=;
+	b=wYNhLKD3uxsg5I218qY4X5o93cXp6d9i51JSZtYuct4aYph4WGENDT2hDKVoAv0DmiU+
+	 mUS53uGJuGyC2UVcuzS9BBt/gb8GmhazU81KSRwu+tvyZRQbEU0/PgK+WIHfkCqTVn/0F
+	 Yud3VOmWiiiZkr5JYEtu6IRTmnOdyc7Bcf05AKalmSEAQUQ/jUpb+5fL4y5wlFbuO8kcd
+	 m/3m+QvjLx/WTnZN8gzdNkLVfQoEIiA9+nc1j1iEFySM6TImp73fFIC7WRm8ZcYQifhYr
+	 rFuxfhfQQ//Z3YwMeqfb04YNfFDefymC4efMWI5umHnbOYwRtVIcrP0S+1ODmRjx34g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=78researchlab.com;
-	spf=none smtp.mailfrom=78researchlab.com;
-	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Ah7uTu+y;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dzSOltsL;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32514606A31A
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 01:20:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32514606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=78researchlab.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=78researchlab.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF7F7606A336
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 01:30:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF7F7606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Ah7uTu+y
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38acbc73b74so2519334eec.0
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 17:20:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dzSOltsL
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so22921595e9.2
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 17:30:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1798075234; x=1798680034; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ljahcbdw7Q2Nq9h8UBvTW47tjzl82PrgiyXZPerAWWY=;
-        b=Ah7uTu+yVTpreZf4gQbghxP7kPcOQdbomLUfU2z7uenJEUHzLStJT35SBf9ioCboKV
-         BGKx4ej39BvgHGUzbmm0eF8rAjLQUV2V1zg8YgJ5nxQCWZ1V23cvPv0mT4towfTqSKN9
-         ERkaGBrgQc42I6CBaXcrHS2H2ePGYGmwQ6I7UISvnIc8XOKq1pvDaApHjvdb3Er3mM8S
-         t6e7H/ac45mVjLEwD+ExsBRUzsJv3lIYqjcytG3y1QQ7XGY+U4WxiWNKk+OaWkJo3d9a
-         wE1xmNuqq7uMwahVY4xu1rpAcIi5yzEpsxNyypsNEJkiKd3VOnoAQilK7iNgQnIzmyR4
-         G4wA==
+        d=gmail.com; s=20260707; t=1798075807; x=1798680607; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mMu+ryPCozmgYEngU8z7Jh7wUaGV0teBQzN50J9hUrY=;
+        b=dzSOltsL11pLm9M6IzvfGsRQp2SC4lXjLsUdbHchbvbHF+ZOnNhA/MPB28OiZfW4RE
+         xl+VWW9Cb1+YpZ6PSt0ofIIOwA1ZFqSnTv3eDzwdOA43t5yUhQq7/c2HfVfZzzv8dD8E
+         ESCBuSUvWufzp7J60vjci3go8c89Yc3JWI5aEHLF5M8zfCMzQ9ToAS0BvZKf/1Df08Xk
+         6GZXH6DFYLGkOGIbCw+2NSoL/ZIxsdRppk25bjYZ7jJsBQo+IK5iJmUjatxaOl/s52cC
+         NlpyrxSWBhm1y2lxiTt5ZYCkX6eLhlaBRnSQE5dfC8+RiJP2pSXpZF3ZSucBGDgCyYj2
+         DPzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798075234; x=1798680034;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ljahcbdw7Q2Nq9h8UBvTW47tjzl82PrgiyXZPerAWWY=;
-        b=stwpfJay2HwLtk/BkGSOoci8Di9U+5GupWmf8IolSpWsghqyRCjtfzQCUwb/Tds9ne
-         vcpw/fMbN1BiZbrerMaIbs1azG1GXqeOPa8uRTjmP1lMED1x9uYn3VmlweCBxAY+t+MG
-         wOwa8H0RX4sR5VCUmNhsmieJ6K6XZmTE9iEgS7i+XhIEa2DK9HBgFAsyiSvwgBQUAR97
-         4oMivwTO+T5P4MqZrjJz187E0A7zOjjUBzKgCnJLox8jBlmUtYJvMkVCcY0p/GvWUDqF
-         3Cn62isyylSwIwPf0Cj2oZOx3iTdhE6d8wSm9Sz+0grA8+VRLl2JI1gWE+wSgJ9oM3/f
-         BQzg==
-X-Forwarded-Encrypted: i=1; AL+hErHwfNt3aKoPtLqzSnFKIG+549zvj9UoDcLaxCM1Ze5MjV+rcLp/Yf75gjtyaNlk3yrx2AdKFw8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRXrIss1Jg0H8ykPFyboTROIt0S45tek08sR40JkhOzkYbBTbC
-	kmEiOfmPO/0q3ydq4BmYE2b+mRH4bnKO2ADxVAOaYCXnKd0CjNEBHEjYQxNVwbMeKYo=
-X-Gm-Gg: AZFdTZfW7vQV9T3A5vnyQQpIizvm5UoDxLq9Vxo1EFmeLqxdbDp/OGwe4V9+2g1DQD7
-	Kh8KoSRyfJfZDJXfl/XHTEesXp66/BOzs8W2GGJ90jaivCS63P+TTNH9pnwLzNkfAdZGpgqoobV
-	DkTOuwd5ctFKsKJjabFOUcMYyFYAI5TvRXjgsFdcy/FsIqR/bCURJZ9qeeyX5tjP8hbn2pYFdYy
-	UUqdg7c3N/OGYljpg8A4V3Nrf4aMqj0DZkoBzbuINiEnoW/gBCXXIR0ofzsRIgSIjo0eQvyqwGX
-	4AImYqGzSJP7eJlOqhwi3UCtZaLEUCCNcCs/ejSRRgWV+XZZmRFMoLNoj4rV9GcgHZjv6sspZV4
-	s18HwgOlS+BMF/DSCgbu+UcPqpNL9cq/mH24vhiuHDTbd2DoL4CQWlKU3mz6TOMBSYDOlJtKEBI
-	6K7mfbZBSM3MgYOtaMQ9w92XNw/XVw3pFqksrCfQC9Fo0+/AkKTCxfVX7MzIOqgqDdPuGXHx4Hk
-	XC3ql0tmmsav67Um9Qn6PNXKlJpxG8YadxkyAP/t5JRQX59DtjMD2ZBe5pA8cof+btrAXC4Jt/1
-	tgtinaNhE+J4/Eu81ejcZs4MNOycvjor8auHBmQ6q23/GGA92+53wAiPLqQvZb+LNM4d1+mWYH9
-	fPSYgums4OLFZ9/Iyi1Ut/w==
-X-Received: by 2002:a05:7300:a199:b0:38a:4653:4fd6 with SMTP id 5a478bee46e88-38b27addb65mr11195278eec.15.1798075234219;
-        Wed, 23 Dec 2026 17:20:34 -0800 (PST)
-Received: from Dellsktop.tail980dc7.ts.net (mail.purplehound.io. [59.15.227.117])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm8304547eec.8.2026.12.23.17.20.32
+        d=1e100.net; s=20260707; t=1798075807; x=1798680607;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mMu+ryPCozmgYEngU8z7Jh7wUaGV0teBQzN50J9hUrY=;
+        b=iLflWhq24XfjEwvtbiAcKQRcL9E52G9Vxc1gRIfPqFKEkMUysNmbku9qH/j7WJBW+m
+         CnmfMu2lakrohZNS4vK4tt8QWIthxwio3WHfn71I8uGq5Xw+sYkGLba9uQG0oBqJWxH6
+         UAiLzZl/B75RY/8cDMkNVxVxOuTsO7z6ushSsh1NNJlvsuqnRosGE9bWipDcEhS0eK2o
+         PfNE+n1NCqfHf9eW6uBGubPQ/N1JadfCElBWQpSsXTWTgfDx/ns42F/CHj1pOVD1untW
+         JiiojGnvudCHHsMVpjfOnBHCIuReTnntkTnOMaXXG6hWq7zznvOcFSdyT855WF6TaYd3
+         rhCA==
+X-Forwarded-Encrypted: i=1; AL+hErHLFsx4nCktxzXJDuSEqyyAuX9RBAmIcFwy3K0sum2mUN/xPP9R9Mk1uZNKPnQAUA4HouWoqRQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8saAKTdJfnl4nJBNycaU1OWdM3HUiJ1cBo/H6vgpkFHSysrZD
+	betMosvjGU0/WVkUxV9aGnRUYJVRB7NdGdZiCf7hNyE3ADQyYIWbQHs=
+X-Gm-Gg: AZFdTZf3Lpi24I9d8CvcFpU8kBoA3JrQPDQwsqst2Dp+HhQVUvcD809t2x35ek+rHjF
+	rVUjiGfCnlFBxu+Hlmgwq7ZfTT1USYM2EV6EyJ5PQjT1RJ0hepyafKQbdjv7jiPMB5Pztkfn21n
+	OMvCnfi+mVveETIJq9NSNcpxs9Fr128v4yxyDqUDHFSdSScTUp3hnRzln0yakc/5tNNOGfgymmP
+	lpLknxCX4SBEesH1ynZBIchQ4LLFVvpQ5lBim3ug4tj6pHMnWuQjY5ZC/2+72NhSDcUN9fIiuwm
+	Q7DsvuXrLjYpPjszPE01bd/KYi/fKrEvHGTuE9uNSylw+4t4cj4mTHICRs0jW05HPLJhBTsLTN5
+	uk/lHl8QYPH8HlQtnO7sMscGwsxlvKg3AQFhUCDqYKb9bXNHw/MjFAskKqZH7y7gwMQiATkGE+S
+	H+mgw2qiMnYFhB4/rJ3UdIYEPBJgqzfOv+RYkwp9NNJ0+KWfAs2z1SHHDYmMFC8L+2E6YazmVrh
+	ye3SCErrvt/9LKcZLKMDk2EsC3VjM7dVaWc/qlBUBPyayYLiZqgKRk+7ml2pSWSclSpIFF64u51
+	Vt0Pof06yzkhlJJScHulAepHzJY+BVV+H22+
+X-Received: by 2002:a05:600c:870e:b0:4bd:8248:bb01 with SMTP id 5b1f17b1804b1-4bdcf8ce606mr118573805e9.20.1798075807097;
+        Wed, 23 Dec 2026 17:30:07 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm396382845e9.3.2026.12.23.17.30.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 17:20:33 -0800 (PST)
-From: Yonghun Shin <choam2426@78researchlab.com>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-cifs@vger.kernel.org,
-	Hungyu Lin <dennylin0707@gmail.com>,
-	Yonghun Shin <choam2426@78researchlab.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] ksmbd: require FILE_WRITE_DATA to fill holes when clearing sparse
-Date: Thu, 24 Dec 2026 10:20:20 +0900
-Message-ID: <20261224012020.792-3-choam2426@78researchlab.com>
+        Wed, 23 Dec 2026 17:30:06 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+To: Chanwoo Choi <chanwoo@kernel.org>,
+	MyungJoo Ham <myungjoo.ham@samsung.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Yaohan Li <shunsheng1218@gmail.com>,
+	Tristan Madani <tristan@talencesecurity.com>
+Subject: Re: [PATCH 0/5] extcon: cancel wq_detcable delayed work on driver unbind
+Date: Thu, 24 Dec 2026 01:29:58 +0000
+Message-ID: <20261224012958.2464580-1-tristmd@gmail.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261224012020.792-1-choam2426@78researchlab.com>
-References: <20261224012020.792-1-choam2426@78researchlab.com>
+In-Reply-To: <20261020154119.2568395-1-tristmd@gmail.com>
+References: <20261020154119.2568395-1-tristmd@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,214 +102,22 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FSCTL_SET_SPARSE accepts a handle with FILE_WRITE_DATA,
-FILE_APPEND_DATA or FILE_WRITE_ATTRIBUTES access. Since commit
-25e414db7033 ("ksmbd: report holes in allocated range queries"),
-clearing the sparse attribute fills each hole of the file by writing
-zeroes with kernel_write(). A handle without FILE_WRITE_DATA access
-can therefore write file data, or write it in the wrong place:
+From: Tristan Madani <tristan@talencesecurity.com>
 
- - On a share with "vfs objects = acl_xattr", a user whose DACL grants
-   FILE_WRITE_ATTRIBUTES but not FILE_WRITE_DATA gets the holes
-   written, although the DACL denies the user's opens for
-   FILE_WRITE_DATA.
- - An open for attributes only is not checked against the share
-   access of other opens, so the holes are written while another open
-   denies FILE_SHARE_WRITE.
- - The holes are looked up before they are written. Data that another
-   open writes into a hole in the meantime is overwritten with zeroes,
-   although its WRITE succeeded.
- - A POSIX open that asks for FILE_APPEND_DATA but not FILE_WRITE_DATA
-   uses O_APPEND, so the zeroes are appended at the end of the file
-   instead of filling the hole.
+Hi Chanwoo, MyungJoo,
 
-MS-FSA lets FILE_WRITE_ATTRIBUTES clear the attribute; there the
-object store allocates the holes without changing data. ksmbd fills
-the holes with data writes, which FSCTL_SET_ZERO_DATA and
-FSCTL_FILE_LEVEL_TRIM already reserve for FILE_WRITE_DATA. Check for
-FILE_WRITE_DATA in ksmbd_vfs_zero_holes() as soon as SEEK_HOLE finds
-a hole before the end of the file, and fail with STATUS_ACCESS_DENIED
-otherwise. The check comes before SEEK_DATA, so that data written into
-the hole between the two lookups cannot turn the refusal into -EIO,
-and the buffer of zeroes is allocated only after it, when the first
-hole is filled. Setting the sparse attribute, and clearing it on a
-file without holes, still work with any of the three access rights.
-Clearing it on a file with holes through an attribute-only open now
-fails, while MS-FSA lets it succeed.
+Friendly ping on this series from October.
 
-The check looks at the access granted to the handle, so two cases
-remain. A POSIX open for MAXIMUM_ALLOWED | FILE_APPEND_DATA is granted
-FILE_WRITE_DATA when the user may write the file, but still uses
-O_APPEND, so clearing the attribute through it still appends the
-zeroes. This patch does not change that. And an open with
-FILE_WRITE_DATA can still overwrite data that another open writes
-into a hole while the holes are filled. Both are left for a separate
-change.
+Yaohan Li independently reproduced the max14577 issue on v7.4-rc1 with
+KASAN and confirmed the fix (80 slab-use-after-free reports without the
+patch, 0 with it applied):
 
-Hungyu Lin's append-only patch already notes in its changelog that a
-FILE_WRITE_ATTRIBUTES handle reaches kernel_write() through
-FSCTL_SET_SPARSE, and that FSCTL_SET_SPARSE appends zeroes through a
-POSIX open that asks for FILE_APPEND_DATA together with other write
-rights.
+  Tested-by: Yaohan Li <shunsheng1218@gmail.com>
 
-Tested in QEMU with KASAN, ksmbd on ext4 and a raw SMB2 client from
-the host. Without the patch, clearing the sparse attribute through an
-open with only FILE_WRITE_ATTRIBUTES (or a POSIX open for
-FILE_APPEND_DATA only) wrote the file in 5 of 5 runs for each case.
-With the patch it fails with STATUS_ACCESS_DENIED and the file is not
-changed, while an open with FILE_WRITE_DATA still fills the holes and
-an attribute-only open can still clear the attribute of a file without
-holes. A POSIX open for MAXIMUM_ALLOWED | FILE_APPEND_DATA appended
-the zeroes with and without the patch (5 runs each). Mounting the
-share with cifs and reading, writing, punching holes and listing work
-as before.
+Any feedback or concerns on the remaining 4 patches?
 
-The problem was analysed, and this patch written and tested, with the
-help of an AI assistant.
-
-Fixes: 25e414db7033 ("ksmbd: report holes in allocated range queries")
-Link: https://lore.kernel.org/linux-cifs/20261207224833.16631-1-dennylin0707@gmail.com/
-Cc: stable@vger.kernel.org # 7.3+
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Yonghun Shin <choam2426@78researchlab.com>
----
-Changes in v3, after Sashiko's review of v2:
-https://lore.kernel.org/linux-cifs/sashiko-outbox-285793@kernel.org/
-
-- The hole lookups now use a separate struct file (1/2), so a refused
-  request does not move the f_pos of the handle at any point. The
-  saved f_pos of v2 that a second SET_SPARSE(0) could restore last is
-  gone.
-- The check is still made right after SEEK_HOLE. The review notes
-  that an open with neither FILE_READ_DATA nor FILE_WRITE_DATA learns
-  from STATUS_ACCESS_DENIED or STATUS_SUCCESS whether a sparse file
-  has a hole before its end. That is right. ksmbd answers
-  FileStandardInformation for any open, so such an open already sees
-  AllocationSize and EndOfFile (135168 and 16908288 for the test
-  file), which often shows a hole, but not always: a 4 KiB hole in a
-  128 KiB file gave 131072 for both, and blocks allocated past EOF
-  hide a hole as well. So the result of the request does tell such an
-  open something new in those cases. Checking before the lookup would
-  close that, but would also refuse to clear the attribute of a file
-  without holes, which MS-FSA allows with FILE_WRITE_ATTRIBUTES
-  alone. I kept the check where it is; I can move it to the start if
-  you prefer that.
-- The review also says the writeback runs before the refusal. It
-  does: file_write_and_wait() comes first for every SET_SPARSE(0) on a
-  sparse file, as before this series. FileStandardInformation runs the
-  same file_write_and_wait() for any open (get_file_allocation_stat()),
-  so this gives such an open nothing new.
-- With the -EIO race test of v2 (60 s, four attribute-only opens
-  while another open keeps turning the start of the hole into data and
-  back), all 336619 requests got STATUS_ACCESS_DENIED.
-
-v2: https://lore.kernel.org/linux-cifs/20261223080136.18925-3-choam2426@78researchlab.com/
-
-The changes in v2 are listed there.
-v1: https://lore.kernel.org/linux-cifs/20261223010436.484-1-choam2426@78researchlab.com/
-
-Tests (5 runs per case, 204d9a62039b alone, with v1, with v2 and with
-this series; the cases of v1, with the results reported for v1):
-attribute-only open with another open denying FILE_SHARE_WRITE, with
-and without a concurrent WRITE into the hole; the same on an acl_xattr
-share for a user whose DACL grants attribute rights only; POSIX
-FILE_APPEND_DATA and MAXIMUM_ALLOWED | FILE_APPEND_DATA opens; a
-FILE_WRITE_DATA open with and without a concurrent WRITE; an
-attribute-only open on a file without holes; no FSCTL. A cifs mount
-(write, read back, fallocate -p, truncate, rename, ls, rm) worked on
-all four kernels. No KASAN report or warning.
-
-Hungyu's notes are in his v2 (the FILE_WRITE_ATTRIBUTES path) and
-since his v3 (the append path); that patch refuses the former for
-append-only files only and leaves the latter. It does not mention the
-DACL, share-mode and race effects above. His v2:
-https://lore.kernel.org/linux-cifs/20261121182313.43201-1-dennylin0707@gmail.com/
-
-From the code, GENERIC_WRITE or GENERIC_ALL together with
-FILE_APPEND_DATA is in the same position as
-MAXIMUM_ALLOWED | FILE_APPEND_DATA (not tested). If you prefer, the
-check could also refuse a POSIX O_APPEND handle (fp->posix_append in
-ksmbd-for-next); I have not tested that.
-
-Related: cc57232cae23 added the access check to FSCTL_SET_SPARSE,
-3c707d4b3f92 added FILE_APPEND_DATA to it, and 3320ba068198 made
-FSCTL_SET_ZERO_DATA require FILE_WRITE_DATA.
-
-Allocating the holes with vfs_fallocate() instead of writing zeroes
-would match MS-FSA and also close the race that remains for
-FILE_WRITE_DATA opens. 25e414db7033 writes zeroes because SEEK_DATA
-reports unwritten extents as holes (see the comment in
-ksmbd_vfs_zero_holes()), so this patch does not change that.
-
-The series is against ksmbd-for-next (14be9d75aaad) and applies to
-mainline 204d9a62039b, where it was tested, and to v7.3.10 (not built
-or tested there).
-
-The reproducer went to Namjae separately with v1, not to the list.
-
- fs/smb/server/vfs.c | 26 +++++++++++++++++++-------
- 1 file changed, 19 insertions(+), 7 deletions(-)
-
-diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
-index 3d5936686292..06637531d2c9 100644
---- a/fs/smb/server/vfs.c
-+++ b/fs/smb/server/vfs.c
-@@ -1127,7 +1127,7 @@ int ksmbd_vfs_zero_holes(struct ksmbd_file *fp)
- 	struct file *seek_filp;
- 	const struct cred *saved_cred;
- 	loff_t size, pos = 0;
--	char *zero_buf;
-+	char *zero_buf = NULL;
- 	int err;
- 
- 	err = file_write_and_wait(f);
-@@ -1155,12 +1155,6 @@ int ksmbd_vfs_zero_holes(struct ksmbd_file *fp)
- 	 * reports as holes. Write zeroes into each hole so that clearing the
- 	 * sparse attribute leaves the file fully allocated.
- 	 */
--	zero_buf = kvzalloc(SZ_64K, GFP_KERNEL);
--	if (!zero_buf) {
--		fput(seek_filp);
--		return -ENOMEM;
--	}
--
- 	saved_cred = override_creds(f->f_cred);
- 	while (pos < size) {
- 		loff_t data, hole;
-@@ -1173,6 +1167,16 @@ int ksmbd_vfs_zero_holes(struct ksmbd_file *fp)
- 			goto out;
- 		}
- 
-+		/*
-+		 * Filling a hole writes file data. FSCTL_SET_SPARSE also takes
-+		 * a handle that may only write attributes or append, so check
-+		 * for FILE_WRITE_DATA here as for the other data writes.
-+		 */
-+		if (!(fp->daccess & FILE_WRITE_DATA_LE)) {
-+			err = -EACCES;
-+			goto out;
-+		}
-+
- 		data = vfs_llseek(seek_filp, hole, SEEK_DATA);
- 		if (data == -ENXIO) {
- 			data = size;
-@@ -1186,6 +1190,14 @@ int ksmbd_vfs_zero_holes(struct ksmbd_file *fp)
- 			goto out;
- 		}
- 
-+		if (!zero_buf) {
-+			zero_buf = kvzalloc(SZ_64K, GFP_KERNEL);
-+			if (!zero_buf) {
-+				err = -ENOMEM;
-+				goto out;
-+			}
-+		}
-+
- 		pos = hole;
- 		while (pos < data) {
- 			ssize_t written;
--- 
-2.47.3
-
+Thanks,
+Tristan
