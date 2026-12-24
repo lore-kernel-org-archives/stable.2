@@ -1,62 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798135342;
-	b=brZtSQ2vWAFJvcICh3vrLs/iiB9R+p7s7Fdfnc/t6MLLBTgY7qkQOoUAYtLKIU3I9UHe
-	 HFf3jAitdOCitHv24PVRfKu5abMpWjrPOm/p6cW672lauugPsqe7m2xuXp+5h7VIDJ2WB
-	 tbGzS5aOYYNUUCUbHEGE4LgZZnHQjvZGGssNrTvaTskCyfBVjErEJy3uwI6JEYv53pqDj
-	 FLIGCDsN2BonMSTTVY2jJXXX1ssUgRw4jqGazTt+J7NJhAXkZAITdOdVjVyM8Gfw9otwK
-	 L4hF5gzffdYqoddPYhwhPGRqRke52K0kcH3M2SLz6crXd3GsScnBhJmDvjpRBg+vSdA==
+	t=1798135431;
+	b=Xd+dCfrSdyM/TlMXhQfsVR2DsTe18LWQLOpPLMj+ok+OHx+Agt3OMD2gM0OasvEQFBT6
+	 Z/VjTu9nPNTKxPRhwIWoTAAF8lqBUmUkHAvqcTZUNdPfseqmVBjwu2GgxfM9Rv84RncB2
+	 WQUjhrfe/HpVEdRqQ/boy+wBe3LMxQ8zUUIFBZGMXSYduf0n/ZCxxTnjNPXy7XhLR1Jvp
+	 uWuVvzoZa52h9vkGv/FiiSwbkiCuin5/2TXb+aW88T1ZYRZJbwaJ09sKcJe2qrQr1ilqE
+	 dwoeZF/9HVC+VU5WDqwpgibCy1skLY424SDpryDLaBekPdZcpZfc4R6jQH1egCYNBAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798135342;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=F8AETpA9I95ilf0AdnfCemOUEO3d5hHF7HhljkDzDNs=;
-	b=MiiHcCmlQWeQ/S5flZ51NBw4Q1vaNPtId2RjC8U0+jpdp8HBQNpfT6gn5qH3zyc3VCfM
-	 GHkX5LM5pNfRpE9U6Frva7C1KBW2Jh0Hle8A3gDJ0Dyzaph7wFcEH6SENS1T7pIYK5/A1
-	 62F/X7zZLy6W8QrL550qLsk8o8auZtLfpWPSJPrtBnc6mypFOuz8zBicj4Uc/MvC3mh1T
-	 D3HkLuMfELSZfif7sIAQF1Oe0trW7jxHHd554gkaGXE+EUXWrBROMKs/sMg7ZGnVBymgt
-	 ad7Z7nan777kqbIbOBR/kwZAKm3pyITK7htcGMMYkV2gb2KlcBkiHTIc2xVPksf+TUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798135431;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kHWyDtBCTEAgvCAIQ/Pph+sdr+26LDYlcEu1Jqx09oQ=;
+	b=DVcsM2m6cC0BHnpTxYxUJgWqL4rb0Zqr4rWUWfT5wi85ooTrq0Fi+7RE4mU8QPk8Y2Ae
+	 ROJFyte0yiVsj1cEkUlEMLN6MGEEBlDODpIDiJU9ckp/O3u+Ilc3nTY5yZkyTEMiwe11u
+	 S8v40lFLt1HjxNChAMiqhQUA5tHT3Wzcxbr6f1SsaCUTTZ2tzqp4to3Os6y2gig4N5QJ7
+	 6DtG38zGQx9J6RtEzy4QmwCopeb4Z+lI5Bmq+tlpFHEjKKMBWMyB2ExQuV4eiWmgHNnW6
+	 6L83K4k0hNTNmpi3A4nEiVa2pLq2lp5km5x6lvJ6ZasuAqwuGleYS9D7lSYqkdYgeDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qYV6GmU0;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=XsDXtN5c;
+	arc=none smtp.remote-ip=109.224.244.22
+Received: from mail-24422.protonmail.ch (mail-24422.protonmail.ch [109.224.244.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B04606A31A;
-	Thu, 24 Dec 2026 18:02:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36B04606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34FDE606A32A
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 18:03:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34FDE606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qYV6GmU0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=F8
-	AETpA9I95ilf0AdnfCemOUEO3d5hHF7HhljkDzDNs=; b=qYV6GmU0r/3IgR+twg
-	Xb2CxJsvl9ftMOrYRAtsthC04dwyU7ZafKoE3duQ3OyFCONMFy/efli0GYZQtPIH
-	xNFO6vW77/Vl6m90JpIt78x2gbiMpP8iMWLshPomx/95kNwKJZ9g6G19Digz+di/
-	20eMW3u1YMiAwKQcDpwtxtBNA=
-Received: from user-ThinkStation-P920.. (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3l4AKXi1rXV9KRQ--.57152S2;
-	Fri, 25 Dec 2026 02:01:47 +0800 (CST)
-From: Forest Huang <foresthhys@163.com>
-To: Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>
-Cc: Baokun Li <libaokun@linux.alibaba.com>,
-	Jan Kara <jack@suse.cz>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	Tao Ma <boyu.mt@taobao.com>,
-	linux-ext4@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ext4: fix inline data creation race
-Date: Fri, 25 Dec 2026 02:01:09 +0800
-Message-ID: <20261224180146.3171463-1-foresthhys@163.com>
-X-Mailer: git-send-email 2.45.2
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=XsDXtN5c
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1798135428; x=1798394628;
+	bh=kHWyDtBCTEAgvCAIQ/Pph+sdr+26LDYlcEu1Jqx09oQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=XsDXtN5cVMxWD5Tx4OUh40ysvNjsvFmGthwySFN8d4xZtnFo/PKRjNLEnLetNGJTH
+	 a4Tp2VJHnnsgsbWW10Hc+QoFMFG5j9JmXhw6/Lpa63WgSPZVTcrbo0xELEuWHonnzu
+	 LlfTom/j11LtqNDnsID42bMsPt5kytWADDFfAZzHDLBKG152NdjarkHnEI3q6J6/et
+	 ZXvi5unjd8/0g/6lozvnItgY9r72cMLX4MchGcATZf2NEzM1m1hFuBtet5qkdHs56/
+	 50WEntY6MF5NwXoXiU3H4dpBCWv9o6ySKAXWHfA7qirgVZpYdZmQuAq/CuixQeA+V8
+	 NB3ToKU/2o6DA==
+Date: Thu, 24 Dec 2026 18:03:43 +0000
+To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
+From: Yun Wang <arsenova@a7snv.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev
+Subject: [PATCH 6.6.y 0/2] Bluetooth: hci_serdev: fix hang when unbinding during setup
+Message-ID: <20261224180335.3999269-1-arsenova@a7snv.com>
+In-Reply-To: <2026-12-23-1-daily-reply-0005@kernel.org>
+References: <20261215115054.4052254-1-arsenova@a7snv.com> <2026-12-23-1-daily-reply-0005@kernel.org>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 87886f7789a74649036258a12d1e3337e257e8dd
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,84 +64,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3l4AKXi1rXV9KRQ--.57152S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWrWkAw4fWF48KFW8Kry8Krg_yoW5Ar1Upa
-	9Ykwn0kw4qqa4vgFZ7K34jvryjvan3G3y5Wa4DK34DAF1UuF1IgF15Ka45ZF17KrWkZa1Y
-	qFWjvrWrWa98GrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07bnhL8UUUUU=
-X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC8gu-xmstXgtQ5QAA3m
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-When ext4 creates inline data, it clears the extent flag before
-setting EXT4_INODE_INLINE_DATA.  A concurrent read can observe the
-inode as an indirect block mapped inode during this window and
-interpret ei->i_data as block pointers.  The in-memory i_data array
-still contains the extent header initialized when the inode was
-allocated, even though the on-disk inode block area is cleared here.
+These are the backports for 6.6.y, on top of 6.6.166.
 
-Such a read can access unrelated filesystem blocks and cache the bogus
-mapping in the extent status tree.  A subsequent write while
-converting the inode out of inline data can then use that cached
-mapping and overwrite the unrelated block.  Invalid block numbers can
-also trigger filesystem shutdown.
+6.6.166 has 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in
+hci_uart_unregister_device()"). It fixes the oops I reported, but now
+unbinding hci_uart_qca while the controller setup is still running can
+hang forever. Patch 2 fixes that. Upstream it comes after ee43bade37c4
+("Bluetooth: hci_serdev: serialize flush with transmit work") and
+62fd917f6d2d ("Bluetooth: hci_serdev: stop write_work before closing the
+port"). Both need disable_work(), which 6.6.y does not have, so patch 2
+is adapted to work without them. Patch 1 keeps hci_qca from writing to
+the serial port after it is closed; 7.3 and 6.18 already have it.
 
-Take i_data_sem for write while changing the in-memory mapping state
-and clear ei->i_data along with the on-disk block area.  Set the
-inline data flag before clearing the extent flag so readers that do
-not take i_data_sem will not mistake the transitional state for an
-indirect block mapping.  This follows the locking and state transition
-ordering used when destroying inline data.
+Tested on 6.6.166 in arm64 QEMU with KASAN and lockdep, hci_uart_qca
+bound to an emulated WCN3990 on a serdev UART. Boots that hung while
+unbinding during setup:
 
-Fixes: 67cf5b09a46f ("ext4: add the basic function for inline data support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Forest Huang <foresthhys@163.com>
+  Unbinds per boot                    6.6.166    with the series
+  10, at fixed delays after bind       1 of 8         0 of 8
+  14, aimed at the baudrate change     4 of 4         0 of 4
 
----
+Unbinding after setup works too, in 3 boots with the series: adapter up,
+adapter down, HCI socket and "ibs" debugfs file held open, and 10
+bind/unbind cycles.
 
-Environment:
-- Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24.
-- Kernel: Linux 7.4.0-rc7, x86-64, KASAN-enabled VM build.
-- Compiler: GCC 14.2.0, Ubuntu LLD 19.1.1.
+Unbinding during setup can leave the regulators on and print a warning
+from _regulator_put(), because setup turns them on again after the
+driver has turned them off. Before 21139b3ac62a that was so too. 6.6.166
+did not do it in my tests (0 of 15 boots), because setup fails there
+when it is interrupted; with the series setup can finish again, and the
+warning is back (12 of 15 boots). Powering off in qca_close(), as
+upstream does since 9ff5ff0b9175 ("Bluetooth: hci_qca: Fix BT not
+getting powered-off on rmmod"), makes it go away. That is not part of
+this series.
 
-Testing:
-- Unmodified kernel: The race PoC made an unprivileged pread() return
-  the planted marker from physical block 62218 at round 766.
-- Patched kernel: The race run printed progress through round 9900 and
-  did not observe the physical-block marker.
+The older use-after-free I mentioned on December 15 is still there:
+qca_serdev_remove() powers the chip off while setup may be reopening the
+port. KASAN reported it in 1 of 15 boots without the series and in 1 of
+15 with it. Michael McAllister's pending series "Bluetooth: qca: Power
+off WCN3950 safely" (v4) [1] fixes it.
 
-Reproducer and logs:
-https://gist.github.com/ForestHYS/dc39d733530d8da9d3ee66ab0b7b5bcc
+The backports and the tests were done with the help of an AI assistant
+(Claude).
 
- fs/ext4/inline.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+[1] https://lore.kernel.org/all/179571958163.81221.3368253997777320112.wcn3=
+950-poweroff-v4-0@michaelmcallister.org/
 
-The patch was prepared with assistance from AI.
+Ibrahim Abdelkader (1):
+  Bluetooth: hci_qca: Do not write to the serial port after it is closed
 
-diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
-index acdc65ce4796..cea3fec5be17 100644
---- a/fs/ext4/inline.c
-+++ b/fs/ext4/inline.c
-@@ -327,16 +327,19 @@ static int ext4_create_inline_data(handle_t *handle,
- 		goto out;
- 	}
- 
-+	down_write(&EXT4_I(inode)->i_data_sem);
- 	memset((void *)ext4_raw_inode(&is.iloc)->i_block,
- 		0, EXT4_MIN_INLINE_DATA_SIZE);
-+	memset(EXT4_I(inode)->i_data, 0, EXT4_MIN_INLINE_DATA_SIZE);
- 
- 	EXT4_I(inode)->i_inline_off = (u16)((void *)is.s.here -
- 				      (void *)ext4_raw_inode(&is.iloc));
- 	EXT4_I(inode)->i_inline_size = len + EXT4_MIN_INLINE_DATA_SIZE;
--	ext4_clear_inode_flag(inode, EXT4_INODE_EXTENTS);
- 	ext4_set_inode_flag(inode, EXT4_INODE_INLINE_DATA);
-+	ext4_clear_inode_flag(inode, EXT4_INODE_EXTENTS);
- 	get_bh(is.iloc.bh);
- 	error = ext4_mark_iloc_dirty(handle, inode, &is.iloc);
-+	up_write(&EXT4_I(inode)->i_data_sem);
- 
- out:
- 	brelse(is.iloc.bh);
--- 
-2.45.2
+Michael McAllister (1):
+  Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
+
+ drivers/bluetooth/hci_qca.c    | 14 ++++++++++----
+ drivers/bluetooth/hci_serdev.c | 18 ++++++++++++++----
+ 2 files changed, 24 insertions(+), 8 deletions(-)
+
+
+base-commit: 92d8838b168bf8ed26c1ac4cc2704287f121cb75
+--=20
+2.98.0
+
 
