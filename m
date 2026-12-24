@@ -1,101 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798105562;
-	b=dZg/b9CDPYfiK9gOcPH/xT8KnRZ02f/opnJt0T06Ne1bQVLyqTxa3tTOkTDJsME15YD+
-	 AFy78A83Nnw12udXx8VoD3HjoILHK3QD2/aniyJRf95XsOMurUzEbpcPSGX05F1bp0Z6y
-	 LE1o9OQhPD1oHycAs6wd7IljO8XgekoCUmd22oR2aQEl530En3YO2SNu/MmOdDg9N52+h
-	 e0ADloopESEBDVaALMXYr4qdZioEGDkVyZ4LFddJO7Jwn3r5WsL365e2787ioP3KNs6EO
-	 jN8x14BLV6sj5COgmmlFxNygpJhARhb9RTPR3kto1S4M+nbj/zst6xxFA0w+SkycvkA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798105562;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798105823;
+	b=dU18p9Xl6g0uvjwesre1/6dESTImiVgrm3KcMMRAHIvk3Rv0hqR1MkPhCi+qlJEBX+Qn
+	 XWg/i5L0sd/VkKY7sr666+Z6mwC49+paP3Pcs0y/pW5O0ZAprPZz1OsIffbaz+kqAGTAi
+	 tAlR5k9zqicENKosV46PFtjDrjGQbaNONP3xJJXlOSFfHVIp6z4UDv7rF86XNgBTeQrM6
+	 czNMyHsGwYy2nlVDW+0B0wSy69yYqB/8LFlF5ytfylzsJeXWB5p49hCKATHTESviqSOPq
+	 ugKqiwO/nO7leGKWy1tNla7XGI4jNqMXrxeDsKaVjj3OpE53OpJjuw1cd4FRXXx4PKA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798105823;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Zgaf+uhSnLKKGI6V37Q7B6soPTrki1DPbr5RTYGTAB8=;
-	b=WFBFLAWzH2m7s2CbUEAYVC8T+BnPUbF+x+drR+tfRNlFmLeyz+2mYdtmdsXNGdwOYOnh
-	 HzZPFymDf6msZhExDF2Wjo/aG3cnv/hZmjdNE5Gr+oL0UiLrU6M84k9rBBhWkDsD+UeRN
-	 a3Z0cgwXFxZv2ogRC3rnx/Xq0XOy+d8zyHP/mEOkxYZ1K8oXkamcvmr9eupsym5JW0eSA
-	 TH7X313XKzMRZ9Io91fP5u4JmcMtOhbsFwV2IP/c0B6UgFc06q0j0wwV7p2OfYPecqfbq
-	 itV5M/DEEvkak9urLsdRbRvM24e3myrM74Vc4cao4z7KcLbDXQCaVqSVNZrqO/ZIWAg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dBzbWbDq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=PKER8qfhVG0pdEzuZHxPtC5EHBiJtvib6UUC5DuqteM=;
+	b=0o59L41ZXfr1OUYqc3YkXZ9mSYMEwjqLruO6wcueeWjItIFThZT9UjyXJsTZz8dL+bWN
+	 zMJiWGH0u133cTGidKPVapA3XvaF8QoTqCuyMdbOxVRvXRFWYus2xsY4zr30tz+q3O9Yn
+	 iz6KgsrS4O09fuzWBYxdCbjVzSWhYaXADBmkJgVbmOkoTbKlC5RSYE5Nr41CDPW1mM1+N
+	 jhGyYjTRwdvoum1zOzvURGKznAFrJADHLiekqB1XI7SO6uupqb9h9nQvkV5UwB6okZXYE
+	 BtwkMyCxSbOCWhCyY0YKvcDZrFYEnLqih84J4MqW/kcpErrTqvxZ+W8KnLlvaDb0AKg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=wSOSXgEB;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD5B2606A320
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 09:46:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD5B2606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A39A6606A31F
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 09:50:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A39A6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dBzbWbDq
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b8f6f6b224so24241717b3.1
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 01:46:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798105561; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PEqBt52vrPpnOkvSsp3atHx3k4hjksmqJh6urZmgK7mXBstcOsWcEOQ9N3mSCnwxfA
-         gCXppuvCTmyT+kWyBGEeE4w2/kDIEatH5zFFL+83tPaaOcr3xZ2CpmmbgtVeBrvATxzU
-         OUAfXEbxc+XVCupgkXYVLjcu1o/n4uZF4RSOiDteZks29EozegpHx09q860YQqFa1jq5
-         a+dRQ72UB51GVm/b/xTBbU5fbMpaoTVzGSzOJMzBxIPzaAE8T4KUOQ47ucurtL5qIC58
-         8Lu6c5T2MvMnnbJaJWUWe3HnlwB+h4+cj38DKoAZ+PMuNyN9PgErERKzOs/5fx4vxXx3
-         aGQA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Zgaf+uhSnLKKGI6V37Q7B6soPTrki1DPbr5RTYGTAB8=;
-        fh=rQS1eKyXZ1orJ5lft0fdIMgnEiCN0b5aJqqG3e1+Rr0=;
-        b=CChbLhA+jyaWZioV1cSnih4H2mwgK3LNWwaV2QDy3VvPjmXFLHME6WgbFtpt9pl4yU
-         5NKBbZ4vuQi1LGoiubJteTnVPM+kU3F8ZjDGY6KFvOoiyCQhHftOXEUoQFxo9XDlG6I6
-         Q5LdewRmcICQxpya8in1/QivjhMo9DTo0JdOCiLdTfqPrwdcIF8cGDnA1LTNbxtxwxAi
-         V9RmRYSFC2BFnmLzY+3lQNBauDtN5V+kbtOvr+fBpyt03pnKpOE1M5laIB8zgnVc4hqO
-         M0Fy0LAFZND1SPtGVSH3qJ27bhE1Aop1zc62Y40jvXmQfpI54XOZ9k2KedzdopBMn2hA
-         k/0A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=wSOSXgEB
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f13ac1b5e1so1590639f8f.2
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 01:50:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798105561; x=1798710361; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Zgaf+uhSnLKKGI6V37Q7B6soPTrki1DPbr5RTYGTAB8=;
-        b=dBzbWbDqPZPQtnnG2tBsm/y1FBUcc73hsOzyi66rvY5VF/BpOCOuaLvZVrdcm07Mik
-         AuyvbIqeJeitdU+9Czn+Z6eJUFGFCetLm3IRMdDvjCU3tB2hCcskdsoezjvc6hDLRYX3
-         TEEln3Qq4f4Gjetf3/z5o84dYnHTHP9jNqDmsC8SdwG+OddQ+GUBNijA8QdNjt2a/sat
-         F7S9YqPgAPhv9yI+yDBZqIGFNPzOwd4XpcZDsphD80Jh6vn2x4FU6Voj/U1NA4FkBLLj
-         Ynb1ZOvckcr2YT6Z07s3gnYcVOM41xCbR1CucieBxFaYT3p4BYjWxe49SxC7KvMSrSGv
-         YwQQ==
+        d=flipper.net; s=google; t=1798105821; x=1798710621; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=PKER8qfhVG0pdEzuZHxPtC5EHBiJtvib6UUC5DuqteM=;
+        b=wSOSXgEB+4ycLFTsPmHr0lPcSsyopUMPHo1LMU9R0Qh1/8s5yk8eY1tkoaCcBdbsvv
+         r/+L5SvaRUexAZtwxxJ0kJBJqsud6LcuVeMOeolxavnugkPezcy0wLPiUZSLDf9HdX48
+         4zbk1+iw3cCgg3loWGe6g4pgHr/qz/Cmc0ISLeIftSpsQhnVv54BBNik/Pl1q7mCWoB4
+         UDIP69Aj2nszJ8n2meGabobFq4pwNuslhkrHdpMS9ZmJ7fqKnY87KfPKi9mn1KtaMbyo
+         wD3RfGvExW3YENaM08L3TCSz8WDhixtjgqPXxuF378ktlpw3FVGJ9+fV4y5NAuxHHGcd
+         S1kg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798105561; x=1798710361;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Zgaf+uhSnLKKGI6V37Q7B6soPTrki1DPbr5RTYGTAB8=;
-        b=c7ohxtY4iLKd/H8YTt1CV4E0BME0CKrKOrMZzR+WyZb7xacMYYwRrJBFK51M58yyOc
-         eIB8V0Oe95jcfXoDKTQvqBdtesAjYXZnDdlMc8HkJDazAbn0wvvjGQ+k+lrDJZM6y6hB
-         eA5dWz/FWbCGBombByCk/Z7b+6wClkZVvt1S2MPUrpxI+MI9ylyA15WhiN2JUs0I7kmH
-         BVgBS4Xl5jWWVC774552X0QZHVqm4k07znxTKT9yaId7uGZcyIKt24BL7vNjNW1+85+f
-         E91SS78gbPGN6VQ1XoPFcyFOnEcMO/mgUUheeb1kqQf+QJbzYcEzxj3TuTx2l7RKr+Wf
-         wkbA==
-X-Forwarded-Encrypted: i=1; AL+hErEwdewWoUJBTGoOF/Epk0Q/8JugeAU/4luuXElBPJcdmwrBUkF225B+puao1RPb6G7oAa5wmkE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFD76MzF07n7wtPAdIY4Fni7of80yi88iQ10RydYvkTdxx6SrWh
-	UTyF/K64lNeukUm6+F3GkggN2LT53F5RHFL/pU1v6z7YiT+rXT8o7MM1h2MxypcLaacm2v5qS/L
-	bU5ibPspvZcbeyumVEczQ5RvAKwvRqow=
-X-Gm-Gg: AZFdTZcXFCxrsn0SXTujSeCu+DhgQ3r8eB6IEdsmjSliK3juvORrTNvMtGRwnY92ify
-	KsK/HqumrXeIvO00EpvCnywrPGZtiKH5nI1T4RME8pmGL6B8QbBHvQPTA3DTBo7v2bFtX/uo0ZD
-	MznpVVxeKveGo07S502ns+e/dkYPYalF+MilPS9GFulcMDRpagKoX9bgfJQCjrfydXmV/Gp6ePQ
-	td17+kKH9rW0u+x/EJlUJiAtHrbPDyvipyY04BrMJS24fuCCD/nk/r3DHkIh8nzjW7jcYtDgTFu
-	AEwseUx8ES/GjwFN2Yo1beuopMNII2caRtBRqyPcKvoeWRmM7vtMSzKOoDEdhsFHn7xjqDLjZAZ
-	UO+nhJMQ8etD24ZFygTS1yO/J1a91DgjoO1dK6DL/Q5LSPtJPlJMG62ePrXBaeynXb8TuXoyIEX
-	tCMb9AdOf5QBuW6Go=
-X-Received: by 2002:a05:690c:fd0:b0:8b4:c989:d936 with SMTP id
- 00721157ae682-8b91936b817mr25643397b3.63.1798105560806; Thu, 24 Dec 2026
- 01:46:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798105821; x=1798710621;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=PKER8qfhVG0pdEzuZHxPtC5EHBiJtvib6UUC5DuqteM=;
+        b=sx1CQ2P+RYSNVvsec/cX4V4yEDbgiNb0PfEA6JS9a71/fdwfY8xiyoc81Gq+ecIpM8
+         XA4sjuWLDQWaxXhEtEWbbtsh2BQoHqKEBZg6nmbSNzcVtqe9ghzNZyJRjsMuDSitn6aC
+         cgEHSfqAh9WzeDrjG68vF24Jhp5hKRvm69xWnlJ1WPag2itr8mv3wqDcb396bYGh1g5O
+         ejDuMam5jypo6HUW/r9TXEImQi8HXmUlhgliyrnlVCijIL46kOsLM555BDGfWSHmqgJM
+         zWi39IECCJ7slTZxdiLq3twaDUPL3vDfrg75njCn8fuUeF4ishgO30oKK/NApeYyNhvv
+         5P4w==
+X-Forwarded-Encrypted: i=1; AL+hErExTsC6jloUacDTKlH5XCoS5AhZqrgNvNto87YAp9YIAUEzIIm2+ot3phUnH8iTHV40vAL3lc0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3BjaSVxlWHlbEuSTxgKqLlTHDGtNAVqdI1N8kl6bVntOQrX/E
+	Lq2Ye5b1dMoFFygsj4IW5tD+D9ChVIKCVq/yfCRrUdNO7SX0owYCFixFjqVveDCnLbu/IGtFn4A
+	D3kUD
+X-Gm-Gg: AZFdTZfHd4tnKE0hpCp5MlF9o91GbQXBRmSMBfXNsqUE2bDCaLg+lUZT1AX022oaoWM
+	C5Cyv/e4mP0OzW9vnGeOLsZavWalCZ+j+9waV/pVMVGl+LBxJv9o7Fi2cL+aXIQlkkmsqEV2K+1
+	olkKUofZ/NrvmQ/0lhnvbCQwiqB2VrWzvi8ghJ7WNlWTjIZ8bcOgHKcRvCq+LaFSjzqbSgsxRUs
+	RZbhQeXyYtWGmHhPVBByJi8xRrVnnfWC8si4IWTBfILv9HDo1GoMsCJFONUOmbZwW2hPGLbiVm7
+	7vA6Vh/Ff9i6FP6YVDk8AQMpVRc1UAw0hcnDMfp9ps5bUwNK5DXgUdLXQwkjBcru6s7Gx9oflFI
+	pV0YXj+sxGerXOByCtR/AfP/YOM0mOLlIFdaDmB8sqWCFM/sWH11CNhiAzLkkA6Am1x2sCiv/R9
+	Flf5g69gXO10EqX5FJMrXQIr2ShubnTvIdjQMVqKAzODWInQxrpDYVVzNnu3FwfCWqrMy9mX2g/
+	8xuy7tyjhVbWBYBQLJB20TiRJr5yVcAo8onB30+nTWTYm5dw3sYH8Jnumh36/fZTgDG/NW8QlSp
+	QCwnUeyVOLjIDg21nyqnahj57xQJCBLgIRSeDWMQzzUfjAvg3jJH7uBF1AwPMzHdS49Q6ZyK4Ij
+	3+PDWO9WgS4aiF9+pvM4guyrNPjkK+q/QEerfhs6dz7BYQfHp
+X-Received: by 2002:a05:6000:18a7:b0:4ef:1733:990 with SMTP id ffacd0b85a97d-4f00dc01f9bmr16109728f8f.33.1798105820987;
+        Thu, 24 Dec 2026 01:50:20 -0800 (PST)
+Received: from alchark-surface.localdomain (bba-83-110-133-2.alshamil.net.ae. [83.110.133.2])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a372csm10678877f8f.16.2026.12.24.01.50.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 01:50:20 -0800 (PST)
+From: Alexey Charkov <alchark@flipper.net>
+Date: Thu, 24 Dec 2026 13:50:17 +0400
+Subject: [PATCH] ASoC: nau8822: Disable the supplies after unregistering
+ the component
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,59 +94,115 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223191903.2113888-3-bestswngs@gmail.com> <179805383129.3287.10813347224467306489@kernel.org>
-In-Reply-To: <179805383129.3287.10813347224467306489@kernel.org>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Thu, 24 Dec 2026 17:45:25 +0800
-X-Gm-Features: Aa3M54qI2Tmu-mT6WUpismV6sMiYNQ7ob9nRtxXTc4elCnqtSmV3I9aRElR_cjk
-Message-ID: <CANgPUi1+WEn4HhM+52=zXCjOaE4u0hcXe=gWXW9vpajA4f6Ndg@mail.gmail.com>
-Subject: Re: [PATCH net v2] net: mpls: keep transport offsets valid across
- label changes
-To: netdev-bot+sinfo@kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	co+b3e1928dd33a1bd6@bugs.sh, Xiang Mei <xmei5@asu.edu>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261224-nau8822-disable-supplies-v1-1-a2e6712b89d1@flipper.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAyA4VcZORuwYZvVVxEPTRc1MmpprAhj7
+ 76qx+/w/wuYFBWDU7dAkbeaPlOD23UQ7yHdBHVqBtrT6Ih6TKF6T4STWuBZ0GrOczsgH30/uMj
+ jITC0PBe56ue3Pl/+tsoPia/vD9Z1A04DkH18AAAA
+X-Change-ID: 20261224-nau8822-disable-supplies-b98451cb67ab
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, stable@vger.kernel.org, 
+ Alexey Charkov <alchark@flipper.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2828; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=DxTVT40fNb45VfHC1t/s8l9De99X7p9aVmmHFKNirnQ=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWTrvLp7zoDjP9fTj3NtOhP7r/jfv5V961rgn62+QkFdG
+ 7tlJ6y91DGRhUGMi8FSTJFl7rcltlON+Gbt8vD4CjOHlQlkiLRIAwMQsDDw5SbmlRrpGOmZahvq
+ GRrpGOsYMXBxCsBUJzcy/FMSr1MT57o/V9dKJHuTtPe3rNXPZxlzRi/+9nvX0xstjiGMDI3aZ6/
+ N4wgzle2PW5DGlRnuKn52atd93c/3dt3ieRlziRsA
+X-Developer-Key: i=alchark@flipper.net; a=openpgp;
+ fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 
-On Thu, Dec 24, 2026 at 3:23=E2=80=AFAM <netdev-bot+sinfo@kernel.org> wrote=
-:
->
-> Hi!
->
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
->
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
->
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
+The supplies are disabled in .remove(), but the component is registered
+with devm and is therefore only unregistered after .remove() returns.
+Tearing down the card then writes to the power management registers of
+an unpowered codec, and every one of those writes fails.
 
+Disable the supplies from a devm action registered right after enabling
+them, so that they go off only once the component is gone.
 
-Hi,
+Fixes: f8e7cd48e5b3 ("ASoC: codecs: nau8822: add support for supply regulators")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alexey Charkov <alchark@flipper.net>
+---
+ sound/soc/codecs/nau8822.c | 27 +++++++++++++--------------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
 
-The issue was actually triggered and resulted in a crash, rather than
-being only theoretical. The crash log was included in the v1 patch:
+diff --git a/sound/soc/codecs/nau8822.c b/sound/soc/codecs/nau8822.c
+index 9814d3b88724..0fa981cd2834 100644
+--- a/sound/soc/codecs/nau8822.c
++++ b/sound/soc/codecs/nau8822.c
+@@ -1187,6 +1187,13 @@ static const struct regmap_config nau8822_regmap_config = {
+ 	.num_reg_defaults = ARRAY_SIZE(nau8822_reg_defaults),
+ };
+ 
++static void nau8822_disable_supplies(void *data)
++{
++	struct nau8822 *nau8822 = data;
++
++	regulator_bulk_disable(NAU8822_NUM_SUPPLIES, nau8822->supplies);
++}
++
+ static int nau8822_i2c_probe(struct i2c_client *i2c)
+ {
+ 	struct device *dev = &i2c->dev;
+@@ -1224,34 +1231,27 @@ static int nau8822_i2c_probe(struct i2c_client *i2c)
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "Failed to enable regulators\n");
+ 
++	ret = devm_add_action_or_reset(dev, nau8822_disable_supplies, nau8822);
++	if (ret)
++		return ret;
++
+ 	fsleep(100);
+ 
+ 	/* Reset the codec */
+ 	ret = regmap_write(nau8822->regmap, NAU8822_REG_RESET, 0x00);
+ 	if (ret != 0) {
+ 		dev_err(&i2c->dev, "Failed to issue reset: %d\n", ret);
+-		goto err_reg;
++		return ret;
+ 	}
+ 
+ 	ret = devm_snd_soc_register_component(dev, &soc_component_dev_nau8822,
+ 						&nau8822_dai, 1);
+ 	if (ret != 0) {
+ 		dev_err(&i2c->dev, "Failed to register CODEC: %d\n", ret);
+-		goto err_reg;
++		return ret;
+ 	}
+ 
+ 	return 0;
+-
+-err_reg:
+-	regulator_bulk_disable(NAU8822_NUM_SUPPLIES, nau8822->supplies);
+-	return ret;
+-}
+-
+-static void nau8822_i2c_remove(struct i2c_client *i2c)
+-{
+-	struct nau8822 *nau8822 = i2c_get_clientdata(i2c);
+-
+-	regulator_bulk_disable(NAU8822_NUM_SUPPLIES, nau8822->supplies);
+ }
+ 
+ static const struct i2c_device_id nau8822_i2c_id[] = {
+@@ -1274,7 +1274,6 @@ static struct i2c_driver nau8822_i2c_driver = {
+ 		.of_match_table = of_match_ptr(nau8822_of_match),
+ 	},
+ 	.probe = nau8822_i2c_probe,
+-	.remove = nau8822_i2c_remove,
+ 	.id_table = nau8822_i2c_id,
+ };
+ module_i2c_driver(nau8822_i2c_driver);
 
-https://lore.kernel.org/netdev/20261011041436.1424222-2-bestswngs@gmail.com=
-/
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261224-nau8822-disable-supplies-b98451cb67ab
 
-It was omitted from v2. If the maintainers or reviewers would like to
-reproduce the issue, I can also provide the reproduction script.
+Best regards,
+--  
+Alexey Charkov <alchark@flipper.net>
 
-Thanks,
-Weiming
