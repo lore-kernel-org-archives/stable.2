@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798149072;
-	b=dGXARpxguruHUT5EhSN42X96MHhedYxgIUg9u7xUIXoVcoW5DqQX1ikiHNT0CyNwq663
-	 xsH/1Fhag7+6rexkuOAXetuU+sbFgmuetr7h5dhjK/W4hkfoac8fZgWr0yMwHSqTx7tNl
-	 a7CbHVltrRvZdjL67vTfIPpGJ9XgZdgm1XXIr1r7cuR7LZnUJjkMKFlx2oSP/Lm8BwwjO
-	 DwuQ81TkGeiBml96Bl7wwXwIhtUrEkOfvJEAsRQ0KS9GTrB6uohdAEiUeBJdKIQiyvpDk
-	 5WmdH0Qf1T02Mo/LTOi0+g9jEmlmNhcFiZ7IFOb2J9UvdcH88Z7VmElJJ4jlt1uzcNQ==
+	t=1798149074;
+	b=B0Ic6IF5mj0YO+7PJW0bg1vdIydQrt+guCsssuzQXuBylvZ4hMs+mn+PBM/LEVY4CUgA
+	 KBBsDyB0rG9lBtvJIdvrNqCAOj4rj5UEaB3eo2c1Q0/cjthvErroxfCWTN+xhl7mu0QrU
+	 BXspu4+02dPkwyN79HP+dIoljNbsZdp5BfojW0zY1dAu8tyoIca1Uik6CWEnxTpIgydXg
+	 DhHjL1Efmj1KQcb/SoBrdlBvpi15a5h2ISl3jgcqOBAqD36rRNVa0NPALtCV4Y3uf+jZp
+	 SSjxCALVnghum3ywJOg3+tEjfMe4Vb/dALVB3Ua+VLKrhXuLeotlFCKzaPEB1KIu6Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798149072;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798149074;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=AADGKBXZ3gcSA24Q9WQnbBTrLp5AKRBeQvhVOoUyZac=;
-	b=j5ZCNabV1oVzDFVFF9UGcA+EGbZ+P3zLH53764sUq/bBYW09PGgn+aJ7ZsW275X/KeRj
-	 OnrOWYNxCPg5ac/LfF5IGMaLAJyRip6cZGUlbH2jnwv0nEZ0aKrVwCRg3XxuzwRjHCkUa
-	 NZrDYPf0A0b2mh79fpWx+PoSrbuyI2v0FY8yXHn+r/gxth0I8K+T+0gFwJbLbJRpqGJgB
-	 nyFX7/YcAfakL5YRMGfGn1GG+EDnnhcME2TZqd8kC5ah4cA4OLLQHrmdYNpRfh/kLyHJB
-	 ANFk3IBOp1pXpvEP4M08VrndZbbZGQ5J4dh/pSkxJ6C7SkQ65SRtK3WBXReULNA5WZQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NyRXY3A0vbuLuqIinyD9LAogbEq70e5dlj9SbsJJ5pA=;
+	b=LLwNbUjFFaCINGTDHruRL3enuQc2r4ASy9nD7E8ckUSJPusmnfZZt/QscUN7peoJHiwV
+	 aQxrH5zDgDf2e2zp9otLTTrd7il1xcniAYvPjQkT9HKGuoLsWfay5CjNTUiFUZCm/K5iz
+	 76TA5doc0b3+LaMDFrK83qXr4bFxaDcqX3eyafCeq0XxNJvizHDXdvnLSJ69ukzsWbG9W
+	 PSwS6qhZZ2BxD3evyD1VkX7Pl2NI+T1eKcZEeBRtaExGeKVaOQFPW63or2vPW0QHxOvtY
+	 NASNbbMqpaJKbQ3HAjleFk3/ldORUtKBHh/LgNIQc7lCQ6qZaT9OraPBvJqTJM9eVPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mE+LUill;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGiU0E5B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4836606A338;
-	Thu, 24 Dec 2026 21:51:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07AB3606A320;
+	Thu, 24 Dec 2026 21:51:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mE+LUill
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32F001F000DB;
-	Thu, 24 Dec 2026 21:51:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGiU0E5B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 949B91F000D9;
+	Thu, 24 Dec 2026 21:51:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798149072;
-	bh=AADGKBXZ3gcSA24Q9WQnbBTrLp5AKRBeQvhVOoUyZac=;
+	s=k20260515; t=1798149073;
+	bh=NyRXY3A0vbuLuqIinyD9LAogbEq70e5dlj9SbsJJ5pA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mE+LUillYh1YvLWibYUOEuZqxdDnPyIqJV+sH7hjLCQvCf3/3zHpQvXbLuw8YOS+9
-	 CO/iDQJ7+sKh+BOaomMd+iW/S43R640j9EDpPGsc1hNJCR/I0f4FzfXNwlgyDGrLSe
-	 LMG6Y7C+SSIwrg1JhNPZ8XBwt9aZ+9GguYSooydrCcwAXXPKRTgYphuPr4R/4r8gz9
-	 +wJ1sb7m+pjMacJbjPI1ETqnv1Tj6aH1JZMo9Mgs2BtTan8R4xy18M9xPgHvViNekG
-	 tn52NzkUKdZ6x1CTB+I1t48Ea9HfOv7UmYS+5ZjBin4zBw6/l72GGmDqYfO7uF45Mb
-	 mB9RA3/ys6BNA==
+	b=lGiU0E5Bfr3eIQFOXhWyOyODlUuEzELibY4s3lPUj4kIZMPBpeaY3Nx2R4PrWzQZm
+	 KNpK6Q6O2YPruCherDBqeeoFmyZnAHSVdZfn83HNaPhbHtPAdWY6MOx+dHRyqDOmoE
+	 REcT/BKHoZCE9hANOCdcQEETt+XI+CvDNGeTCZ6NLzL9YxXg01javrg9vZXLzZs1cj
+	 vFZu7ieF5xyR1g/yd/Z68TwTWTqfBvEyNc5B5oJwBXlFUTgidQ/j2Gp39P780brQVu
+	 yst+lDH0EUFSzUYEKJ7qWrXWMHtlwg6r9xpO7u8QGOV1ZgjEIZuTd/CNyKkPehsQlB
+	 WOXHHKb/eCAuQ==
 From: Sasha Levin <sashal@kernel.org>
-To: Chuck Lever <cel@kernel.org>,
-	Greg KH <greg@kroah.com>,
-	Mike Snitzer <snitzer@kernel.org>
+To: =?UTF-8?q?=D0=90=D0=BB=D0=B5=D0=BA=D1=81=D0=B5=D0=B9=20=D0=92=D0=BE=D1=80=D0=BE=D0=BD=D0=BE=D0=B2?= <alex0plays007@gmail.com>
 Cc: Sasha Levin <sashal@kernel.org>,
+	patches@lists.linux.dev,
 	stable@vger.kernel.org,
-	linux-nfs@vger.kernel.org,
-	Jeff Layton <jlayton@kernel.org>,
-	NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>
-Subject: Re: [PATCH 6.6.y 6.12.y 6.18.y] NFSD: Fix a dentry reference leak in nfsd_unlink()
-Date: Thu, 24 Dec 2026 16:51:02 -0500
-Message-ID: <2026-12-24-1-daily-reply-0006@kernel.org>
+	Zhang Heng <zhangheng@kylinos.cn>,
+	Takashi Iwai <tiwai@suse.de>,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/realtek: Fix quiet speakers on HP 250 G6
+Date: Thu, 24 Dec 2026 16:51:03 -0500
+Message-ID: <2026-12-24-1-daily-reply-0007@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <5d95ddc2-2a4e-486a-ac36-42d532b426b4@app.fastmail.com>
-References: <5d95ddc2-2a4e-486a-ac36-42d532b426b4@app.fastmail.com>
+In-Reply-To: <CADv=UDdSxi0YCUSkA0dnF_xQeE3K21GQ_HKPM39t+HygqS6SEg@mail.gmail.com>
+References: <CADv=UDdSxi0YCUSkA0dnF_xQeE3K21GQ_HKPM39t+HygqS6SEg@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,15 +66,21 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 23, 2026 at 09:48:46AM -0500, Chuck Lever wrote:
-> Hi Greg, where do we stand with this?
+On Wed, Dec 23, 2026 at 10:15:20PM +0200, Алексей Воронов wrote:
+> 2) With .chained = true, .chain_id = ALC269_FIXUP_HP_MUTE_LED_MIC1:
+>    - speakers: fixed, same coefficients;
+>    - mute LED: works again, follows Master mute and zero volume.
 >
-> Applying those seven patches to v6.18 might work, but the older two
-> LTS kernels should get Mike's surgical fix, IMO.
+> So please take the chained version for stable:
 
-Queued Mike's fix for 6.18, 6.12 and 6.6, thanks.
+Thanks for testing this.
+
+We can't carry something in stable that isn't upstream, so I'll drop
+this one for now. Please send the chained fix to Takashi with a Fixes:
+tag and Cc: stable, and we'll pick up both once it lands.
 
 -- 
 Thanks,
