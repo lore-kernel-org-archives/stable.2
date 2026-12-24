@@ -1,79 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798109842;
-	b=of15u1WjxyOY2zCX4Z6FZWPEckidh7uTig6AucVSK/s/xKbU9mB8xjREvc4csUYe2J0E
-	 Ld9QJjW26qXjo+uAa94nMX7UQ46fpDY9ecyn6BBDDBZBsge/8gIKGJuRbELrp6B5scehl
-	 9P4YKcNUVwAq0V0qfVBUtiIC+47FF+/Y5/IWc5Q0Np50kZqzyv6Vo/OBqErkvBd/yw5dv
-	 9R5HZFUKnbjEWqDujg4SP7avcyF4eWNEaaik2gyAdn83IYfr9jTTYJu5b9dJd0JAXY1rM
-	 d/9cfGimFPpFqkXdMH47FZwr30P/lGy+aYqfdciy0D/CK1+XGDyG0VsfQPOCR/X/a4Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109842;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qxHnbh54pTuKRLYonHIKafcVTWphYZNKHiMEMDM2CBw=;
-	b=yz2gEiTrOkFLt4FHhw6nIwrnh/e3Rd1JCGHxLqpp8b38ZVBHfY8i2rPskoQ9bsyQq3nm
-	 5UdX3bzyZFujv+D9XPST1i9PFhyUPt0U6wnChpza14vHM9pJmNOJFZCuZ0U3Z2aZFQCwP
-	 QysRIid9MRtgE53+iT6yL+dte6INfXRckIOGPAUeE3GNseuAAYT3uM9fMgDRyNhEfMAMD
-	 PoOiT63pp5gTZ/2E0iLtoaXuAjlgQQCAiAeDU5IYO5n1o4j2XtypyKyOj5xQwKhuctfKP
-	 v/15PozFTUhBzBEQhD6fduy0v1B4XD5+ud2qeskCj2hVE6kE+avp/0t4Hiz26zq6teQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f427YMNo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A592606A322;
-	Thu, 24 Dec 2026 10:57:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f427YMNo
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798109842;
-	b=Dw7L4wcTEqxUha1RAFnv3qFokjvbsGRapxvyHdqBJLqdGv4nC14RaK0NRurvSdrdmK77
-	 +EymVsyuOEzRB/xKBX2wnLddXdg4OW8j7zMzfj9ZNgP/hb+96eML5MsD7wnKKjzvMM/1D
-	 dneCSOw6Gt4X06o/XZJEimegwVQiOepUMyZmXlWO9rhVQBhlTSujrIFIBXA94D6uEieOJ
-	 pO+z4BkaBLVH734nN98WB4Yn7TQY9jtPaDmO/HMSlhIZY4Lg4d2t+hGigZjDp6rxjAEwF
-	 pxTwupaFybPwy3/ABXvy/If4IL31nJp31nLOJz+v1c6fn0e16Phez/nKmyNwXMIGrfA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798109842;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798109919;
+	b=fPJN+s3O8BGrHGws1z29qdCRqk68xkkfWjlETnBq8yRL/1Afr5hLj8MWdO0czjPiS+GG
+	 dR/f7JCbs5hFlJFzXlky6wq+nfLpq35Z9jxnhGRRSG4D3xh9jAj09uZmLBNttlKP2yzfj
+	 S95M7X6YLFEwWpUGydrTWfJPAzYQWXOJ9HD4aps2lV93QhB0y+JfBVuIucJ+TIIBPEDrb
+	 DxHIywbnZ6UPslKEKN202dKmO0IUk1Qm59ZDRS9113cklQ9VvpHCfjjadOIYyFShEnCHB
+	 nweThzlyNP5C7PJzUKM9f9/HhC2PB/e9RKYsFBRs09DSXph8cJNYpQUIF1+8QaxLjwQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109919;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qxHnbh54pTuKRLYonHIKafcVTWphYZNKHiMEMDM2CBw=;
-	b=F6DfU1c2xXl8qnJc1XZJ3i7Y2RH3gERJ1ADe9sGwPDbUEyWTxfwT58GsdtsAfOFd/0Ku
-	 6rdItG32E97G1i0VM3nvqcATv0QUXp2NZ44smSKRZg5X7fZGPm0RMqsmUqNfYPtDTmAg/
-	 mfZ3eg181x+ISDZQ4xQPYC7z3lzdOmDftKVnUpQF9NdGmUkwIJT57xHcd53yQLX9V/9hU
-	 pZXDW7nqv9ukTFYQMSqSLHNAB97fbaycGp2XNsRxvM3CYdT80XOfgw3UO+Azi5HveluU5
-	 yg7FINTiSZdD6M0GAe7PzWQZ3vOrKy6xolNHGH1qKjxtf2uuI2bCipMTZQW0ilwERwA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	bh=hqR1Zc2DdGG2hc3pAHM/bJ0IrKLzsuoutzE8kdnb+Zg=;
+	b=uo4oSbSjfNfFUwVViYqJslV+IMjj9PPGzhvimgpgZoG3q0pdugpeiALZEyqXM0pXOCH/
+	 CQMymRVCKlTjzC4SpbvMwr4ZPoFPtVawc0isnhPmxum1FrZPwSlc75v0NYCVMBVv4ujlK
+	 NYxnNCYk9dFzDwVaCaM0bwUKl/voSE1C7y4Uwuj4WKXjaggBFkqUuyPTXLAuj0UjqDfjl
+	 l1G6X0lVllWC/dV2VYQGq3C8esH1m5x+WElti4LD2lCEm8CvoOZa2XOsqbO+nqtcyRslO
+	 AiLoqdWvJCK8ZsFd0PY+3ipcZwLzxLeXN8qfzhtsXwdB0ard7FK1SnHF3G2y7P8vHOA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sU+Ge5kt;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 983EB1F008B4;
-	Thu, 24 Dec 2026 10:57:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798109842;
-	bh=qxHnbh54pTuKRLYonHIKafcVTWphYZNKHiMEMDM2CBw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=f427YMNofg75wft/tiKvz9ONgdKaO/8BdyDeixlroR6Ld3eSevJFfzmzxyJkrkYY3
-	 1u+IptwLXewDPN5X6jvODcrS+EiyGxqeTImuJ6tsEOPGF6+4JZnl208EuX6fsdA6k4
-	 Aa31alTmVFrW8nMzZ7h/gceetkcuk4y3dmjjCqlhDl/qWK9hw9kVSylprZj3Ja/qoq
-	 8wN7/R6iTAyOScZL1ziCPgQiA2jwLupkaF3EJvsYeKD3O729j6aeD4nD+lOBzcJynm
-	 plqC6zqEgPzY/WHVK+x1HChVNmNUPCWYHuLp/qVIpO73odLkUgrKM9w+rqZk5qErg1
-	 qkRQ7WABdhXDA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E403A574B9;
-	Thu, 24 Dec 2026 10:57:20 +0000 (UTC)
-From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Thu, 24 Dec 2026 19:57:21 +0900
-Subject: [PATCH] f2fs: don't wait for the EOF block if it is not on disk
- yet
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51828606A31A
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 10:58:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51828606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sU+Ge5kt
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso1412667a91.1
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 02:58:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798109918; x=1798714718; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hqR1Zc2DdGG2hc3pAHM/bJ0IrKLzsuoutzE8kdnb+Zg=;
+        b=sU+Ge5ktBjDww/ODxFhCdP++l2H6h3ndLz/1c+IZRMFPOHJNMLtTGG4dEUR/660c0v
+         bfmEQffXOTea0TNx+s972aRXoOcehO/QtLwsclFhvO+po8UW/aK+6EP7h8S6hrT3U/9l
+         tzN8471VkkFsGkQ17Hl1dF4SiE20N8iEA1ZFCsjXvMjZcQKs8s+Ds6mUTGESJdK5liXk
+         uRYkvE93Eaj23zloXNpDEu4if2riUcu9UjlMta/Q8LqpUd682XMIFxhDv/1AGS2cVclv
+         idS2rktvQeGfMFiEmbYe93DayySsq2Yiyo9Nzy1HyI13tieIq/qFVEK+D3nZ+aHjYxqC
+         qCmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798109918; x=1798714718;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hqR1Zc2DdGG2hc3pAHM/bJ0IrKLzsuoutzE8kdnb+Zg=;
+        b=vPfjVs3GtWNyiproXWW76Y8Jzx9RfeWBLXPS4uAtd3o1An/ENggvkoC+ro7QRofxgD
+         hUPwaUI2kNWOCSUm1SEWupCX81QyTJXp+EERAZopx/2ETWztb2MWeKnaR0knWAFCc4HW
+         yCZYZ9gqtuGqMrpchmkPutRlrIO078gzN0p73fqzYfccRmjIjzsrvbcmlVEwgAo9qc/k
+         U/zjz+xHkuzX8MWNoC9do/BFQj4y3TH8pDWyKyhwtodOUEo4e05xtqeVFwjqcPhE+XdH
+         Zu8wHvJyQZlUjIv9KTslk+pgW3BlDNdZD1XRajCg1STZ8BL32bfaruWifYCsc7PkrMbz
+         dTPA==
+X-Forwarded-Encrypted: i=1; AL+hErElSjex6f1NAKZUP4GQqG7BRytAev0pSG1vrb6wyaHM552RMjr/azcnY+Lxi4YB57vtJoqZHRU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFwPJbv0cLqMvE/th+4/2hRGR4ZaWX6xuAS+rLNUib1WSAfekEG
+	aslqMDQoySXsoRG83B6m1q/jQ3UZX00fauklXlpjmr0WXM6OYhIzlhCV
+X-Gm-Gg: AZFdTZdF8y39h2bo2CUUnxG2TljNZeQFqGVbtsioTlgvsa8BrXEYobz2cr1u6Fhurqj
+	FD1C8iEMPorPLdYLA68mdE7jDlUpJrWV229ckgATRrxLdF3diNG4ue5EEIcyOvtCMKy+nA/e8Gm
+	HlhqjLCjyyKmOxaZET3O7hYpbkulfpaWYdSLlgQNS3TkAKS/I8vr/e0NGT0yVG3pQlMJrfHFDbO
+	YK67+cUs2/7A9FJLy5wRziD0SSjQcPEaX2//BE1R8h2d4ldVr2/ly/1aPCLmFQcD/aq4TpOBB32
+	sPSZOM4Ir4S92jhdeeB+Pk0Y/MDE5icuuLxtMy0m99RNRvsw23VZIObLPtn1g2sBJmO3J8vES6b
+	TuDvXGelihCOTQYAUaQeyHBk7HVXnslzwEg64f03UwpFFS8r7WW9AJgUIZaoQAQ/4DnN6BLcvEk
+	J9P36dXsDU/6wb7VT/BRb9ikQENDEdelEvUxkybJoVpDOgbqliLq/kYjRa7rspCB417VS0WdaPI
+	XpZwAJImWS/0bBbPW1HqYGB2GdLCFlVzJ1SkXKoVwcaJi1FMII6N8f1S/fmI+TXpTGlvCr5wXT3
+	K6Fe7bwTkrlGHHAGHxbJMoo2ZwEEIjDlvQzlWwFNGqWDK75N2GhMT/YJURV3m/X+icseWFCuePo
+	KdwdcjR6fkmZA
+X-Received: by 2002:a17:90b:1809:b0:3bb:47bc:e88a with SMTP id 98e67ed59e1d1-3bbbb6b6092mr6830123a91.52.1798109917564;
+        Thu, 24 Dec 2026 02:58:37 -0800 (PST)
+Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm18322200a91.4.2026.12.24.02.58.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 02:58:36 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: Willem de Bruijn <willemb@google.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Gal Pressman <gal@nvidia.com>,
+	Alice Mikityanska <alice.kernel@fastmail.im>,
+	Alexander Duyck <alexanderduyck@fb.com>,
+	Daniel Zahka <daniel.zahka@gmail.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Phan Son <sonunix@gmail.com>,
+	kernel-team@meta.com,
+	netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	regressions@lists.linux.dev,
+	Danish Khateeb <danishkhateeb03@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
+Date: Thu, 24 Dec 2026 16:28:26 +0530
+Message-ID: <20261224105826.501365-1-danishkhateeb03@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,146 +111,152 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-f2fs-append-nowait-v1-1-2fe31f1ccc76@samsung.com>
-X-B4-Tracking: v=1; b=H4sIAJD6LGsC/x3MMQqAMAxA0atIZgM2FEWvIg7VJpqlllZUEO9uc
- XzD/w9kTsoZhuqBxKdm3UOBqStYNhdWRvXFQA21hsiikGR0MXLwGPbL6YEyW8vcd2JmDyWMiUX
- vfzpO7/sB75Is3mQAAAA=
-To: Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>
-Cc: Jan Prusakowski <jprusakowski@google.com>, 
- linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
- pdaejun@gmail.com, stable@vger.kernel.org, 
- Daejun Park <daejun7.park@samsung.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798109840; l=4736;
- i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=T5HXvh1xqsYS6Vt1qyQ0VuhlNYlcclArlOeELiDsYp8=;
- b=OiT8TWx8ahh1E+n6ToUi8BBdvU0xMoPYvxOOQECJOgLyXjX4IPDJd49NpJdQgQbOYBr+kllZW
- KHANR/MhpX6D49iY4pVM7n0MsFiZ3Z6bEntiga/dWg1q76CCztM68Pi
-X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
- pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
-X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
- auth_id=1122
-X-Original-From: Daejun Park <daejun7.park@samsung.com>
-Reply-To: daejun7.park@samsung.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Daejun Park <daejun7.park@samsung.com>
+UDP GSO packets sent through a tunnel such as VXLAN can arrive with a
+wrong checksum and get dropped. The reporter sees this with QUIC from a
+VM on a host with an ixgbe NIC.
 
-Growing a file from an unaligned size writes the EOF block and waits, so
-that old data behind the EOF cannot show up after a crash. This makes
-every small append synchronous, in every fsync_mode.
+The tunnel code and the drivers expect the checksum of a GSO_PARTIAL skb
+to cover the whole skb, like for TCP. Since the commits below it only
+covers one segment. Intel NICs and fbnic then send a wrong inner
+checksum. For NICs that calculate that one themselves, the outer
+checksum is wrong.
 
-A reserved block has no old data on disk. Zero its tail in the page cache
-and leave it to normal writeback.
+Cover the whole skb again, and keep only uh->len at one segment. mpnic
+relies on the changed checksum, so adjust it too.
 
-Blocks that are on disk still wait, and so do compressed and pinned files.
-As with any new block, old data can show up if the power fails while its
-first write is in flight.
-
-Write requests until the last call returns, in a QEMU guest with a virtio
-disk:
-
-  workload                                    before    after
-  20,000 appends of 100 bytes                 19,948        8
-  100 bytes every 10 ms for 60 s               5,687       67
-  5,000 inserts, growing SQLite WAL,
-  synchronous=normal, no auto-checkpoint      10,522        2
-  5,000 appends of 100 bytes + fdatasync      19,929   19,929
-
-Fixes: 5eced87b7d19 ("f2fs: fix to zero post-EOF data when extending file size")
-Fixes: fda0c0dcefc2 ("f2fs: do f2fs_zero_post_eof_page for all the time")
+Fixes: 5f17ae0f595a ("udp: gso: Fix handling checksum in __udp_gso_segment")
+Fixes: 78effd896eee ("udp: Fix UDP length on last GSO_PARTIAL segment")
+Reported-by: Phan Son <sonunix@gmail.com>
+Closes: https://lore.kernel.org/netdev/CAMTpurBvr-ebHNMB-KF_JD9O2sWL6ydvoqB45uVw8cfZcA4eRA@mail.gmail.com/
 Cc: stable@vger.kernel.org
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
 ---
-In a QEMU guest with an NVMe SSD behind the virtio disk, the median 100
-byte append without fsync() fell from 15 us to 1 us. With an fsync() after
-every 100 appends the guest did 67,900 appends per second instead of 38,700
-(median of 8 runs). With one after every 10 or every single append the rate
-stayed the same. generic/794 passes, and fstests in the default mode, with
-mode=lfs and with fsync_mode=strict show no new failure. They ran with my
-other pending f2fs fixes applied.
 
-Once the block has been written, an append into it still writes and waits,
-as in the last row. So does growing a compressed or pinned file.
+Notes:
+    b10b446ce7ad, which the report names, still works. It breaks with
+    5f17ae0f595a.
+    
+    Tested with KASAN and igb in QEMU, changed to segment like the 82576
+    datasheet describes. UDP GSO with 1200 byte segments, 2490 packets each
+    over VXLAN (IPv4 and IPv6), GRE with checksum, and from a bridged netns
+    over VXLAN:
+    - Before: only the 120 packets that are not segmented by the NIC arrive.
+      Same when the NIC ignores the inner checksum from the driver, because
+      then the outer one is wrong.
+    - After: all arrive in both cases. TCP over VXLAN and plain UDP work
+      before and after.
+    
+    I also ran the TSO functions of ixgbe, i40e, ice, fbnic and mpnic on such
+    skbs, and the inner checksum they prepare is now correct in all five.
+    udpgso.sh passes.
+    
+    Not tested on real hardware. Son, could you try it on your ixgbe host?
+    
+    VXLAN packets that are segmented a second time in software, after
+    GSO_PARTIAL, have a wrong outer checksum with and without this patch.
+    
+    The mpnic part is only needed since its UDP segmentation offload was
+    added (6617d7ba6ea8), so stable kernels don't need it.
+    
+    An LLM was used to help with this patch.
 
-This also applies to fsync_mode=strict. The base writes the block before it
-changes the size. Without that, four cases get weaker. Other newly written
-blocks have the first three problems today.
+ drivers/net/ethernet/meta/mpnic/mpnic_txrx.c |  7 +++----
+ net/ipv4/udp_offload.c                       | 20 +++++++++++++++++---
+ 2 files changed, 20 insertions(+), 7 deletions(-)
 
-- Data in the block that was never synced can read as zeros after a crash
-  that keeps the larger size.
-
-- If the first write of the block fails, the call that grew the file has
-  already returned success. A later call such as fsync() returns the error.
-  Old data can then show up in the whole block, today only before the old
-  EOF. An O_DIRECT write that falls back to a buffered write also returns
-  success.
-
-- If a checkpoint, or a sync of another range of the file, completes while
-  that write is in flight and the power fails, the whole block can hold old
-  data.
-
-- A store behind the EOF through a shared mapping that races with
-  ftruncate() or F2FS_IOC_MOVE_RANGE can stay visible in the larger file.
-  With write() and fallocate() it can today.
-
-Jan Prusakowski's pending "f2fs: zero post-EOF data regardless of
-fsync_mode when extending file size" never waits when a write starts at the
-EOF. This patch still does if the block is on disk.
-
-The patch looks the block up again because fill_zero() does not return its
-address. Passing it up through the helpers would make the backport larger.
-
-Commit fda0c0dcefc2 is in the dev branch. Both commits in Fixes: are marked
-for stable.
----
- fs/f2fs/file.c | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
-
-diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-index 6993c30162..d8a1fb35a2 100644
---- a/fs/f2fs/file.c
-+++ b/fs/f2fs/file.c
-@@ -43,6 +43,7 @@ static int do_zero_post_eof_page(struct inode *inode, loff_t new_size)
- {
- 	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
- 	loff_t old_size = i_size_read(inode);
-+	struct dnode_of_data dn;
- 	unsigned int offset, len;
- 	pgoff_t bidx;
- 	int err;
-@@ -67,6 +68,23 @@ static int do_zero_post_eof_page(struct inode *inode, loff_t new_size)
- 	err = fill_zero(inode, bidx, offset, len);
- 	if (err)
- 		return err;
-+
-+	/*
-+	 * A block that is still only reserved has no old data on disk, so
-+	 * normal writeback can take care of it. A compressed cluster can have
-+	 * data on disk behind a reserved block, and fallocate() on a pinned
-+	 * file gives a reserved block an address without writing it.
+diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+index c5b606e39090..b3ec16421b80 100644
+--- a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
++++ b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+@@ -255,26 +255,25 @@ mpnic_tx_lso(struct mpnic_ring *ring, struct sk_buff *skb, __le64 *meta,
+ 	struct skb_shared_info *shinfo;
+ 	unsigned int l4len, hdrlen;
+ 	unsigned char *l4hdr;
++	__be16 payload_len;
+ 
+ 	if (skb_cow_head(skb, 0))
+ 		return true;
+ 
+ 	shinfo = skb_shinfo(skb);
+ 	l4hdr = skb_checksum_start(skb);
++	payload_len = cpu_to_be16(skb->len - skb_checksum_start_offset(skb));
+ 
+ 	if (hdrs->l4_type == MPNIC_TWD_L4_TYPE_TCP) {
+ 		struct tcphdr *tcph = (struct tcphdr *)l4hdr;
+-		__be16 payload_len;
+ 
+ 		l4len = __tcp_hdrlen(tcph);
+-		payload_len = cpu_to_be16(skb->len -
+-					  skb_checksum_start_offset(skb));
+ 		csum_replace_by_diff(&tcph->check, (__force __wsum)payload_len);
+ 	} else {
+ 		struct udphdr *udph = (struct udphdr *)l4hdr;
+ 
+ 		l4len = sizeof(*udph);
+-		csum_replace_by_diff(&udph->check, (__force __wsum)udph->len);
++		csum_replace_by_diff(&udph->check, (__force __wsum)payload_len);
+ 	}
+ 
+ 	*meta |= cpu_to_le64(FIELD_PREP(MPNIC_TWD_L4_HLEN, l4len / 4) |
+diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
+index 8c77f6f95fb1..5823a8f768f8 100644
+--- a/net/ipv4/udp_offload.c
++++ b/net/ipv4/udp_offload.c
+@@ -488,8 +488,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 	unsigned int mss;
+ 	bool copy_dtor;
+ 	__sum16 check;
++	__be16 oldlen;
+ 	int ret = 0;
+ 	u16 newlen;
++	u16 len;
+ 
+ 	mss = skb_shinfo(gso_skb)->gso_size;
+ 	if (gso_skb->len <= sizeof(*uh) + mss)
+@@ -545,6 +547,14 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 						  ip_hdr(gso_skb)->daddr, 0);
+ 	}
+ 
++	/* With GSO_PARTIAL, uh->len is the length of one segment, but the
++	 * checksum covers the whole skb.
 +	 */
-+	if (!f2fs_compressed_file(inode) && !f2fs_is_pinned_file(inode)) {
-+		set_new_dnode(&dn, inode, NULL, NULL, 0);
-+		err = f2fs_get_dnode_of_data(&dn, bidx, LOOKUP_NODE);
-+		if (err)
-+			return err;
-+		f2fs_put_dnode(&dn);
-+		if (dn.data_blkaddr == NEW_ADDR)
-+			return 0;
-+	}
++	if (skb_shinfo(gso_skb)->gso_type & SKB_GSO_PARTIAL)
++		oldlen = htons(gso_skb->len);
++	else
++		oldlen = udp_hdr(gso_skb)->len;
 +
- 	return filemap_write_and_wait_range(inode->i_mapping,
- 				old_size, old_size + len - 1);
- }
+ 	skb_pull(gso_skb, sizeof(*uh));
+ 
+ 	/* clear destructor to avoid skb_segment assigning it to tail */
+@@ -573,7 +583,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 
+ 	/* compute checksum adjustment based on old length versus new */
+ 	newlen = sizeof(*uh) + mss;
+-	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
++	if (skb_is_gso(segs))
++		mss *= skb_shinfo(segs)->gso_segs;
++	check = csum16_add(csum16_sub(uh->check, oldlen),
++			   htons(sizeof(*uh) + mss));
+ 
+ 	for (;;) {
+ 		if (copy_dtor) {
+@@ -601,9 +614,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 	/* Unless skb fits perfectly as GSO_PARTIAL, the trailing
+ 	 * segment may not be full MSS, account for that in the checksum
+ 	 */
++	len = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
+ 	if (!skb_is_gso(seg))
+-		newlen = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
+-	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
++		newlen = len;
++	check = csum16_add(csum16_sub(uh->check, oldlen), htons(len));
+ 
+ 	udp_set_len_short(uh, newlen);
+ 	uh->check = check;
 
----
-base-commit: 7b9e3243d8c3b553e14c283d111f274308f8975a
-change-id: 20261224-f2fs-append-nowait-fb44ee97f1bd
-
-Best regards,
+base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
 -- 
-Daejun Park <daejun7.park@samsung.com>
-
+2.98.0
 
