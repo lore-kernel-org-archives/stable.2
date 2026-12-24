@@ -1,64 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798108005;
-	b=IDsWosJ3I0Kef/kOHI6vHSGLTT/CkpNnHQG+q0wMXgP19dFQcQB+spLqeYxG6f5LtX1M
-	 tEs8jIpKEE7TTeDTnKzH8OagQE606dPvBBpU/uxNLR8rJWIbEPG4o28vmc2nuzzu4e0su
-	 BtklIDIJGPSA00ms+G9Y426eyXkgpgcbNxOjfB3wxbhmc2R7wqzToxI56mFOgPVTTYzRN
-	 K+fIobMq8R863u9arwZGsrMVtXcVV6eJUaAFjh330tjqR9piX7XE2bQshovZ/DzfVXw3g
-	 h6eOq03uAyNBHcEY/qs0+ht9hDxEcPlrt6kNtyUdoT1lzyZu9s8OZKZujjlUawUsvWg==
+	t=1798108006;
+	b=YbPqkaXOzj+WQBgNc3mIlIL3OWi/Qv/q1A0viedA+3EWc3IcmUp+KiYoVZFBPlt4VR+w
+	 vt1Pu/AM9hjafy4QjC6nsrLgBd1YnbEUeaAY7KfjlZ+b9opn5D+UMZGitCHQkdJ8Kxd1R
+	 XfNu/CVAFVJB2bYrkwlbJD0qixd433CXXPArtdOQMPqyIVLBEbKhQt7BOjBpixX0tGRzn
+	 k00t8JrqBxylZ+RoSng7ciEuy6CaDaRlIzhB28znOzCehe1E+zKo6wpvjIRVChdwQy53t
+	 az6xiIRFL2WcpZRrz1a3agJeljozCzjmxSEHNlggSQ4h6Hc5AJsQmKK+Cro9aMrfTuQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108005;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798108006;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-ZohoMailClient;
-	bh=Ot6CcYGxOtYT/H5lKhC+8g/9THq18kn775Bbf1jbDmc=;
-	b=ISVpRK6NsBZyApm6OQSHTm82i5q50fQpFrhzCYepJNKV6uELiWYacwybrXt8dDav2vs6
-	 x7wLSvkro7uuyLuF5LtyQQaq5O05MawYHHvN2dEok/EJB3Zc0/0eehMXZ3sNh1duQQCNB
-	 A4TZ+KTFPlhVWI9ePO8tmM79BsrMcEwcuhAm1V7dfY8KoP+X/X43Kgyfkqkz4kbWnSXfJ
-	 oLS2hX0dkqemzHb0qKJrjcjEQvVXB0J/LuNgGRf76/GGl6FnW58JXFzCXQaHuBQ1a6j7w
-	 ktwuyeoPPl+x3IT6z+kCz7i0RMW0/ipikfB/UkHSbgIfyVsPRCizMeNHunmKvZJtIAQ==
+	bh=otX4sxUSfI25vkR2N/VaRlBt3XBbCQtLDODDfi0ybtQ=;
+	b=fzLd1uDODXgwCo04a7xZ3SKCEZhMhHg0IA4dT/jrx5aCbhzQWNxsyhOymRVaQuSCoTis
+	 +eXtFinmA98Y4qp2W/XQIJdFh//jMhrU3VCp0uDmp2wrI7Q6+25RybhY25SxU/KRebq3j
+	 38CTdLABdRkHUiAfOtT0thSG6lyoX8Of/QmQtepy241LGhJFNCcHlQactcz13vKbmPgsF
+	 zzB8OmtepsOIKWHMMMn1eTjmRXG1wbv5zRGSeJ3JYSDxV7l+a62p+M0Kj+CFBj0dvwLS1
+	 v1hd8mPysd4qxM8poQj5Fxd2FfoNpQBcasjkhcxs1ITWIDeOdDpD/507Ka97ma2UdhQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lucianonery.dev;
 	spf=pass smtp.mailfrom=lucianonery.dev;
-	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b="J2/dWM5P";
+	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=e8DdsK6z;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
 Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6460A606A31A;
-	Thu, 24 Dec 2026 10:26:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6460A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FEF606A31F;
+	Thu, 24 Dec 2026 10:26:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33FEF606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=J2/dWM5P
-ARC-Seal: i=1; a=rsa-sha256; t=1798107992; cv=none; 
+	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=e8DdsK6z
+ARC-Seal: i=1; a=rsa-sha256; t=1798107989; cv=none; 
 	d=zohomail.eu; s=zohoarc; 
-	b=HBzv93A1rzDn6lZo6Fejaq7//VQXciNm1cWs6rfoeqHid5HpzSKlluMEI9aO/58Tq6vsf4WgEjYNCUqX5XN5wFi43nznnfwjFIV+HO/lWdsoREr1hDztGi06/TcssjIX9gZz5Y3sP6N1+6/adyhfBpx4b/BCP9BaylRDOWnX43I=
+	b=KRyzloLu03NdGJuQGkYKbQwjYXWgjoSmZoSLHaXtTe9szzudQNLWB7OJwExkLFzsNImsdpzsTgqUJ9y9ZiRz55Pk029JpmVYyyX7UZ0U10/T6CkWgplyKeRJG8tZrg3rJtSb4u2vPgWi9wnaC/DrXanowihTWLHk9PLCNE72MqU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1798107992; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Ot6CcYGxOtYT/H5lKhC+8g/9THq18kn775Bbf1jbDmc=; 
-	b=hSPeNBJ9U44k9h684wXFOuvA425H2/ebsIy5dZ1GQX9nb08XiwWYPGibJZjmxHG6HTvMPEU0Tph5xMtE7GlPenXihlv/+0reInFmRtBHeycEDucKwtZrdk7dXnto2sigMR/S1FdodBSqIOklolrbp5NO+PjkSPqzZIlxUqp5Opw=
+	t=1798107989; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=otX4sxUSfI25vkR2N/VaRlBt3XBbCQtLDODDfi0ybtQ=; 
+	b=iaIsPDsb4iah6zOeYLuogyUwwLoxJA+0+hpF7rl97mQsWcY3F9CGkcPgAVPuF7VJR6BDljTcahZLUDroAx3uzgxWnI9v+hS8RyrJsu3SQTtkZyfPxtRhRxY1iFL+sBcnLkVwdIiLJ26IZIYTysrKZYy+nkGeAGoYo16TQ0czsRA=
 ARC-Authentication-Results: i=1; mx.zohomail.eu;
 	dkim=pass  header.i=lucianonery.dev;
 	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
 	dmarc=pass header.from=<luciano@lucianonery.dev>
-DKIM-Signature: a=rsa-sha256; b=J2/dWM5PRbumlDE3RuZEU5wGkdTPPVPyMEUNkUNCG2zRVDqw6ucj+5Duwko85r4HcZdJhwfJrcWbbPrkLxL+HTXea4c09RWUlkg0F95oXK4L2ucpRHAEXZ126swBGvxg+BJ5VEl+Zrk+MotXb6S3Gqw2Q7kwv4lTT4vB3SGR01c=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=Ot6CcYGxOtYT/H5lKhC+8g/9THq18kn775Bbf1jbDmc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1798107991523668.7329686669152;
-	Thu, 24 Dec 2026 11:26:31 +0100 (CET)
+DKIM-Signature: a=rsa-sha256; b=e8DdsK6z5luFAeZOjyGDG24Nfg3BZTeH6dXICugc6J3Zh42v/b/ayZnsYiIF7k4QEMFnqR36ikuXqmxbvmQCdHvwR9Jemlf7LLDonceFuelo8p0jrV7FyRbofz7ex8sB83rylLs2rOCU0SCdj8Ql9fbjiuYMn+n6Bgc4QB8sCmM=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=otX4sxUSfI25vkR2N/VaRlBt3XBbCQtLDODDfi0ybtQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1798107988874811.2175283978828;
+	Thu, 24 Dec 2026 11:26:28 +0100 (CET)
 From: Luciano Nery <luciano@lucianonery.dev>
-To: ariana.lazar@microchip.com,
-	jic23@kernel.org
-Cc: dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	linux-iio@vger.kernel.org,
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: liubaolin12138@163.com,
+	ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] iio: dac: mcp47feb02: fix powerdown state read back at probe
-Date: Thu, 24 Dec 2026 10:26:30 +0000
-Message-ID: <20261224102630.1988169-1-luciano@lucianonery.dev>
+Subject: [PATCH] ntfs: fix mft_zone_multiplier being rejected on first mount
+Date: Thu, 24 Dec 2026 10:26:28 +0000
+Message-ID: <20261224102628.1988111-1-luciano@lucianonery.dev>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -72,45 +70,55 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-ZohoMailClient: External
 
-At probe the driver reads the power-down bits of each channel, but it
-derives the powerdown flag from the mode index, which is the register
-value minus one. For a channel that is powered down with 1 kOhm to
-ground, the default mode, the index is 0, so out_voltageY_powerdown reads
-0 although the output is off. This happens when the driver is bound again
-while the chip keeps its state.
+Mounting with mft_zone_multiplier set to 2, 3 or 4 always fails:
 
-Use the register value instead.
+  # mount -t ntfs -o mft_zone_multiplier=2 /dev/loop0 /mnt
+  ntfs: ntfs_parse_param(): Cannot change mft_zone_multiplier on remount.
+
+ntfs_init_fs_context() sets the multiplier to its default of 1 before
+the options are parsed, so the check that is meant to refuse a change on
+remount sees a nonzero value on the first mount too, and only accepts 1.
+
+Do the check only when reconfiguring, and compare with the value the
+mounted volume uses.
 
 The bug was found with the help of an AI coding assistant, which also
 helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
 Opus 5.6 subagents.
 
-Tested in QEMU with i2c-stub by powering the channel down in each mode
-and binding the driver again, not on real hardware.
+Tested in QEMU on an image made with mkntfs. With this change the values
+1 to 4 can be mounted and show up in /proc/mounts, changing the value on
+remount is still refused, and remounting with the same value or without
+the option works.
 
-Fixes: bf394cc80369 ("iio: dac: adding support for Microchip MCP47FEB02")
+Fixes: 6251f0b0de7d ("ntfs: update super block operations")
 Cc: stable@vger.kernel.org
 Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
 ---
 pls dont judge me for the AI, I already got another model, but I didn't
 want to throw away the limits we got for Christmas and already had
 
- drivers/iio/dac/mcp47feb02-core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/ntfs/super.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/iio/dac/mcp47feb02-core.c b/drivers/iio/dac/mcp47feb02-core.c
-index 30c23df6294e..a395e97a9cac 100644
---- a/drivers/iio/dac/mcp47feb02-core.c
-+++ b/drivers/iio/dac/mcp47feb02-core.c
-@@ -879,7 +879,7 @@ static int mcp47feb02_init_ctrl_regs(struct mcp47feb02_data *data)
- 
- 		pd_tmp = field_get(MCP47FEB02_VREF_PD_MASK(i), pd_ch);
- 		data->chdata[i].powerdown_mode = pd_tmp ? (pd_tmp - 1) : pd_tmp;
--		data->chdata[i].powerdown = !!(data->chdata[i].powerdown_mode);
-+		data->chdata[i].powerdown = !!pd_tmp;
- 	}
- 
- 	return 0;
+diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
+index a939484a01ae..1a172be72ae1 100644
+--- a/fs/ntfs/super.c
++++ b/fs/ntfs/super.c
+@@ -178,9 +178,11 @@ static int ntfs_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ 		}
+ 		break;
+ 	case Opt_mft_zone_multiplier:
+-		if (vol->mft_zone_multiplier && vol->mft_zone_multiplier !=
++		if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE &&
++		    NTFS_SB(fc->root->d_sb)->mft_zone_multiplier !=
+ 				result.int_32) {
+-			ntfs_error(vol->sb, "Cannot change mft_zone_multiplier on remount.");
++			ntfs_warning(fc->root->d_sb,
++				     "Cannot change mft_zone_multiplier on remount.");
+ 			return -EINVAL;
+ 		}
+ 		if (result.int_32 < 1 || result.int_32 > 4) {
 
 base-commit: 9a88e54b751d5e6e155aee61bcae29cef695724c
 -- 
