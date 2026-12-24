@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798072094;
-	b=0JUsZqqu8M2VRwq3RvoHhLxOmuTnbCECCVqLwiA/iRM3tjq67SSr33hA5Ao95Vst7+8U
-	 EZp9p6V9IQ/KXbNZUeVd2JeYXF4g2mf0lMSllSszpnKtnj8FDfC0rOkomSTaSnVtd3kBH
-	 sqxBXXxTmW348GJxE0dGj1aGBTljXDvGaVXCYDgskZ+Ek6z/TxFUym1WLiPp6pfbt0WG0
-	 q46aI4OBaXvmfTxd3jpobnixUZPjwNG8qpzPjdl+8V/osedRXx/qLFezqkqerB91CerX4
-	 UPQdjN8vtfYlYAXQJV75Gd0rr7tux5yaa4xMEEuzhWG9RtDKcDN2uxmKXK3JB+sMNDA==
+	t=1798072095;
+	b=s8zOL3QfnAuOU4SnerVmR9BpE67CzijZaPXfUSl3V4Tkz6NyMqNy3UTWdEv2JRHIjfh1
+	 XokMKOr/OxKT7+kJ01NIJ/pU//r9xG5Mm1kWq4OJq+J3rE5XXRwoEKZp7Ub8HWldqDsD7
+	 8+JT7jlTP8wOVfljbg1CbYjHpo8Jujo+bLyaXuohlQin0A89h/zxXksMUJS3bXiOG3cgY
+	 8dX2KYwQLX2TaL3ITNTwr+OHnqM/DIg+/zI/1Lb0uCUI8iHzYKHUsI+KhH+iBgH5FS3Co
+	 EPQcDEXxXkM2LItmuQIiK0rrGTG9rr4NJh4l5XSUXmEKnTs0nFazgljklgMV4B2cG8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798072094;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798072095;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=TJsyyWAwqNmtg1l1NyYXSRajIxgRvysvs7JfsMLkWjo=;
-	b=AC3kP6iHWjNZ+TuGFTeIBb8wa9V1UEVDFTJyBjHLIqtM0wq4LRN5Tt1KzuJhp1pJO3Vh
-	 zyVarvGah925Cp22iZEXIrfgaFS1jh2qQ7U3WZzDC0BSuC8+IGxYyYB54FyEwLLOO5KBO
-	 Zst5zdFh2RySiYoLrEBGN7K9SzjkaWsc/MhhUZMwKt8mhHLSWRRQmbY5oHl8/2pts/JrZ
-	 XrBy6D8GhVt7Aen42hrkA08JvXsqlutu8SHbrcmLy4DhjWOH58yQ2VvZVSmVSsnbTNrRX
-	 xJnPV6vYW1keUns3l138/fCFpjLJaNMUJnn1RMV9k3lmHQqWydotz3OGizz/IhmoI+w==
+	bh=iHemmekAF0Ivnsl4sCNmuGEnmuCWOWyH8PXvtwyjB98=;
+	b=SYGV2sJSHh2YW3fuVEhnT7jrOGiSb0zYTy7KU4MK8dtu+0OC0c5vaEJAZT5HIzELx3Wl
+	 R4ZmRLJzlnHoOJDmsF5gKzGJOGcrE/j4dTaUe40M1ZR4w026KO10azjZ24aw1wyztMOdT
+	 +KMn9+FCEclVZcrZSpi00QUVYCJ7QbxGTi3kGo4cY25Nn3Rkr/14BflZgc9gGz7jL3J/Q
+	 IgRdih60uXNlwbuKlP2GDKUlzhFwpnpqbDhGjMCnvX42GXr9EHaPEic4RaSpG42f0jRFt
+	 nsPN0+5UeaXbXvfRl0pIXPs48qoJNLzmt04/PyTQp2z0JFfDKMga1PQXTgcH5QW/BBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d4LzFzUG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTMpQAJ7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A28C7606A31A;
-	Thu, 24 Dec 2026 00:28:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E7F606A681;
+	Thu, 24 Dec 2026 00:28:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d4LzFzUG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9E7E1F000D9;
-	Thu, 24 Dec 2026 00:28:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTMpQAJ7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF7E11F000D9;
+	Thu, 24 Dec 2026 00:28:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798072094;
-	bh=TJsyyWAwqNmtg1l1NyYXSRajIxgRvysvs7JfsMLkWjo=;
+	s=k20260515; t=1798072095;
+	bh=iHemmekAF0Ivnsl4sCNmuGEnmuCWOWyH8PXvtwyjB98=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=d4LzFzUGSb7VWxdnQeeajEDLWYOBrWMAMrNsOmrryICeb7AoMoGycAeWbNxZGlo+m
-	 KcotS8Z2o+CALpp9RPNXqEgTamrxYQ8UW6kZLwFktUIyUAOaQ5cY5B6FHallhxXA2h
-	 wLglg23r/uZJX3gMbfoXMOuSD5wtAs3MnvmqOATxj5BUTgFU8ex19JtcmxxWotGM4L
-	 5fA5YqhkK+WnZertZaZ/SvbgQbwgS0/uP48wrsEyvyw4FgqMjK/bpnWb0rZ0GYJaQz
-	 9W8gLeWVmhmVYqvHcLtz6pRCxMoeCQ9AEl929AFwnGk0U9VuTI7lRf8Wizdh271eeR
-	 4inQqxsQSseOA==
-Subject: Re: [PATCH net 1/2] net_failover: Initialize stats_lock in
- net_failover_create()
+	b=YTMpQAJ7isPOt2iGOzERlyzcH1FXRurUG0CbB4eNNoAYMzr3c50xBCHtqbndWmwO5
+	 aIXD/0hjdQlLNCzBgaguIjI5M5pxoNeVoCVnpu6mUmcttDSo9ga2vlrTfV32Mh7seL
+	 JAmI41LREt//7ku1SnLBmbj6w6mXbznDHl/5bY/afMcaXlbeUS75GNrAPXtSKws9X7
+	 Hd5pJKATkr6CCmHy2IhzpO6bxBD2Nlf4NNgEqtJ8sFXNcbKTP8u8GhvhGsgIKPD5dy
+	 +cGwC1rjto6ClR+0D8kezH9PcLhgqZ0iq7WXog/R3jPpOpqHkUM0SJd8c/Wei37z6R
+	 PuLMOvneyVozg==
+Subject: Re: [PATCH net 2/2] net_failover: Use rtnl_dereference() in
+ RTNL-protected paths
 From: netdev-bot+sashiko@kernel.org
 To: runyu.xiao@seu.edu.cn
 Cc: sridhar.samudrala@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org, jianhao.xu@seu.edu.cn,
  stable@vger.kernel.org
-Date: Thu, 24 Dec 2026 00:28:13 +0000
-Message-ID: <179807209324.179043.3840796653772653561@kernel.org>
-In-Reply-To: <20261220102809.4083760-2-runyu.xiao@seu.edu.cn>
-References: <20261220102809.4083760-2-runyu.xiao@seu.edu.cn>
-X-sashiko-severity: Low
+Date: Thu, 24 Dec 2026 00:28:14 +0000
+Message-ID: <179807209441.179043.11342353351700849928@kernel.org>
+In-Reply-To: <20261220102809.4083760-3-runyu.xiao@seu.edu.cn>
+References: <20261220102809.4083760-3-runyu.xiao@seu.edu.cn>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -65,51 +65,147 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
 
-- [Low] The committed changelog makes its test claims depend on two
-  changes it never identifies.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix is incomplete and the commit message claims more than it
+  does.
+
+Pre-existing issues:
+- [High] This patch did not introduce this problem, but it is a reachable
+  use-after-free with the same root cause.
 
 --
 
-net_failover: Initialize stats_lock in net_failover_create()
+net_failover: Use rtnl_dereference() in RTNL-protected paths
 
-This commit adds a spin_lock_init() call for nfo_info->stats_lock in
-net_failover_create(), before register_netdev() runs. Without it,
-net_failover_get_stats() takes an uninitialized lock during registration,
-and lockdep reports a non-static key warning and turns itself off.
+This patch changes rcu_dereference() to rtnl_dereference() in
+net_failover_vlan_rx_add_vid(), net_failover_vlan_rx_kill_vid(),
+net_failover_compute_features() and net_failover_destroy(). It also takes
+rtnl_lock() earlier in net_failover_destroy(), before the
+failover->failover_dev dereference. The goal is to remove the suspicious
+RCU usage warnings seen under CONFIG_PROVE_RCU.
 
-> Discovered and verified at runtime in QEMU on x86_64 7.4.0-rc6 with
-> CONFIG_PROVE_LOCKING=y and -device virtio-net-pci,failover=on. Before
-> this patch, boot immediately hit the non-static key warning above and
-> turned lockdep off; with this patch (and patch 2/2 plus the
-> failover_unregister() fix), lockdep stayed enabled (debug_locks=1) with
-> zero warnings across boot, VLAN add/del, and PCI unbind.
+> diff --git a/drivers/net/net_failover.c b/drivers/net/net_failover.c
+> index 9ed10ac78db93..6d294346237e0 100644
+> --- a/drivers/net/net_failover.c
+> +++ b/drivers/net/net_failover.c
 
-[Severity: Low]
-This isn't a bug, but the test claims here rely on two changes that the
-changelog never identifies.
+[ ... ]
 
-After this is applied, the subject has no series marker, so "patch 2/2"
-points at nothing in git history. Within the series it looks like it means
-"net_failover: Use rtnl_dereference() in RTNL-protected paths".
+> @@ -798,13 +798,13 @@ void net_failover_destroy(struct failover *failover)
+>  	if (!failover)
+>  		return;
+>  
+> -	failover_dev = rcu_dereference(failover->failover_dev);
+> +	rtnl_lock();
+> +
+> +	failover_dev = rtnl_dereference(failover->failover_dev);
+>  	nfo_info = netdev_priv(failover_dev);
+>  
+>  	netif_device_detach(failover_dev);
+>  
+> -	rtnl_lock();
+> -
+>  	slave_dev = rtnl_dereference(nfo_info->primary_dev);
+>  	if (slave_dev)
+>  		failover_slave_unregister(slave_dev);
 
-"The failover_unregister() fix" is not part of this series either. It is
-not named by subject, commit id or Link: tag.
+[Severity: High]
+Is the unbind path really free of RCU warnings after this change?
 
-This patch carries Cc: stable. Could a stable backporter take those two
-changes to be prerequisites?
+Further down, net_failover_destroy() calls failover_unregister(failover)
+while holding only rtnl_lock(). That function still reads the same field
+with a plain rcu_dereference():
 
-As far as I can tell, the code change does not depend on them. stats_lock
-is only taken and released in net_failover_get_stats(), and the new
-spin_lock_init() in net_failover_create() runs before register_netdev().
+net/core/failover.c:failover_unregister() {
+	...
+	failover_dev = rcu_dereference(failover->failover_dev);
+	...
+}
 
-Could the changelog either name the related fixes explicitly, or move the
-series-specific test notes below the --- line?
+No rcu_read_lock() is held on this path, and holding rtnl_mutex does not
+satisfy rcu_read_lock_held().
+
+With CONFIG_PROVE_RCU, wouldn't every teardown still print a suspicious
+RCU usage warning? That covers virtio-pci unbind through
+virtnet_remove()->net_failover_destroy()->failover_unregister(), and the
+virtnet_probe() error paths as well.
+
+failover_get_bymac() in the same file already reads this field with
+rtnl_dereference().
+
+The commit message says:
+
+    Before this patch, all seven dereference sites triggered "WARNING:
+    suspicious RCU usage" during device registration, VLAN add/del (ip
+    link add/del type vlan id 10), and virtio-pci unbind. After applying
+    this patch, all operations completed with zero RCU or lockdep
+    warnings (debug_locks=1).
+
+The companion patch "net_failover: Initialize stats_lock in
+net_failover_create()" says its zero-warning result also needed "the
+failover_unregister() fix". That change is not in this two-patch series
+and is not in the tree.
+
+This patch is tagged for stable. Should failover_unregister() also be
+converted to rtnl_dereference() in this series? If not, could the commit
+message mention the dependency?
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. The
+same root cause shows up in the data path, in net_failover_select_queue():
+
+drivers/net/net_failover.c:net_failover_select_queue() {
+	...
+	primary_dev = rcu_dereference(nfo_info->primary_dev);
+	if (primary_dev) {
+		const struct net_device_ops *ops = primary_dev->netdev_ops;
+
+		if (ops->ndo_select_queue)
+			txq = ops->ndo_select_queue(primary_dev, skb, sb_dev);
+		else
+			txq = netdev_pick_tx(primary_dev, skb, NULL);
+	...
+}
+
+Can this run without any RCU read-side section held? With
+PACKET_QDISC_BYPASS, packet_xmit() does:
+
+	return dev_direct_xmit(skb, packet_pick_tx_queue(skb));
+
+packet_pick_tx_queue() calls ops->ndo_select_queue() from preemptible
+process context (tpacket_snd()/packet_snd() via sendmsg). This happens
+before __dev_direct_xmit() disables BH. Nothing on this path takes
+rcu_read_lock() or holds a reference on the slave device.
+
+Meanwhile, unregistering the primary VF (the normal hot-unplug flow during
+live migration) runs net_failover_slave_unregister():
+
+	RCU_INIT_POINTER(nfo_info->primary_dev, NULL);
+	...
+	dev_put(slave_dev);
+
+The synchronize_net() calls in unregister_netdevice_many_notify() do not
+wait for a reader that is outside any RCU read-side section.
+
+On CONFIG_PREEMPT_RCU kernels, could a sender be preempted right after
+loading primary_dev? If the slave is freed in that window, the sender
+would then read primary_dev->netdev_ops from freed memory and make an
+indirect call through it.
+
+On the regular __dev_queue_xmit()->netdev_core_pick_tx() path, only
+rcu_read_lock_bh() is held. That keeps the object alive, but it does not
+satisfy the lockdep check in rcu_dereference(). So PROVE_RCU would also
+warn on multi-queue transmit through the failover device.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220102809.4083760-1-runyu.xiao%40seu.edu.cn
