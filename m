@@ -1,89 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798124639;
-	b=s44sdZP0NOaL1EiuSSI+JYLjPE5w3R81l+QbXtZHCgBj/BO1hFelE9cJvKMXuS4HYgXt
-	 ae4xWuaqNsimT/ZCMK4G5YbyAIHQi1gSpN125jkFeLl9h8ZwYh7UQmkb1xgRYW1Ziu2du
-	 paJV1XvlNtt21GWDWyy35CnQUSkdW5U2wWxjGxIGxBIaZeiKU3tJc4puC5kK/TEjRNeGM
-	 iyEm/6NVB+OXh10b+AfteQnqqMsy7icFWDH9P36YH9Lt6EOTEHsyrKKL+NpQ7RRni7FvG
-	 7yXRUx9OV9Hky0tXPMFqV4jAXKnu6uioix6Xcuie2m0YC0eMO/jIk+38KxbOf5m8VEQ==
+	t=1798125445;
+	b=SU/5cIxdjXtE2LCMnY4UWop8XzP1O6daZBsmJ6jg9xKEsSoyXdZ5B5fAcBoYUuc9ZaAe
+	 uPEs8YKiAjqHz2SIBeaupk357m+RO12IThbCWKkV3y312WNuza35yO1WdmkBPtAZi9Bb1
+	 sgsq75zYhcocZqFgtc1fCj+QTex66vB1VgnwK3/3dTJIu8ET97iEjLAtB+1V1DJBhW3PE
+	 DLI5ZlAAjZqkujSif46Zn81bh9S2POW2zxNdiKTJo2vl/gffCR/vBlzPyHTVq9t2tmkWS
+	 J+aWVVIa3Q5xJGgA5TQETF9qmJbthkFV+vyjfxey0Is/pHhR/mLW2D4/cghquE3B42g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798124639;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=av7vh2EY2B8LRW3tWKC7hNsvMBK/ZdJ0xjQF2MC3t2I=;
-	b=vD6UBYjkE5H0gmlxerSpW/YVjPlxWLvF/SwAeLDJJxdCswuusReiB7od46ZC+xH6DMnX
-	 LQPtFqQ8sHmVd1vaJBJMWfO8SItQBumkL6XGjNvshInKBJLnwfvRKTa1DKQRWkv+g24CJ
-	 mhkSQPQuGloZN+XfD9gdIZ7fvpORhNg1IbJOVBSWJgiBxCb5oBRa6FO491nDxMSKJf/jY
-	 pXSpZ4dcFNkGmNUUGQpjZISmHMZKwnth5S2VjU+INm7df8ku0W2n1foPHUatZ7H82D22a
-	 nAEamigWFKziVTCwdj363SvP95QdBEFDAvwCzCeH1XGbQ0ITK7BQeAvcbVKBUmJhS1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798125445;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=3/gwHFEZORViiiEDllPqGLwEEer21r8a6cz6Hv2qmdg=;
+	b=0JWtJ4JH/AjXP5VmuE8NIRPBN1PxzE94nINBoaAiFg2RS1h0ZyaGe2AS64gWNTS5W743
+	 jw4ckp9uaKPxckJJ3T0QYeMZe47HwlYlhDFOOzRmFo/a57FetHmZwE9SEFSCFuJ+JgTTw
+	 bkt674sWwYLn4tOKYgcekkbRzrx+oxvgDDYu+5/rQK+cleikxuuU4B4/FOLSChrNOEEZ8
+	 0vlnGc4nIvPC2irNHZLvwmYDA5k+FsqmdKX7Fvj+WBtS+vlWxaShPMhjTisN02O6hQEmI
+	 USXhVbNkhUz9A0fZ0ZFzgLGbsaECoM72ZVx94gE2xxULLiX9C/bx/QNa550lZ2aPLYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ZjdXQC5y;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pAxZ16e8;
+	arc=none smtp.remote-ip=95.215.58.217
+Received: from out-217.mta1.migadu.com (out-217.mta1.migadu.com [95.215.58.217])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68FFF606A31F
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 15:03:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68FFF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D52E606A31A
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 15:17:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D52E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ZjdXQC5y
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so1961472c88.0
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 07:03:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798124637; x=1798729437; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=av7vh2EY2B8LRW3tWKC7hNsvMBK/ZdJ0xjQF2MC3t2I=;
-        b=ZjdXQC5yPVcOxjmdMG7NVWJV1xo0rwVlj9qfstCSmSQsnYGMZMp4TUym6rVh+FNc24
-         VqbrqH2z4+FbRBbBTdra7KCpmj+LLSW8JtMK9XPAfxPZ/DxeoP8AwTHS1+9UZ98FMHg5
-         usWe4NuBWaJrikYNgHtABiqms6VaimrcpjJgCTpoINrXJHWizsmA6fspDcCBz/5Lotsw
-         L5LD/DFxjXWPRBKtr9wlhjoZ7Kv6ts4F+inVOnZe2Ba859IvZAD/L5QniikbhYg7HDeB
-         FQxLE2N4WBU7gOOUwHmQk7ytVnq1tTcq3sn2Jsw0PlLoLwlViluLfTsqICs2FuYD7q1L
-         pWwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798124637; x=1798729437;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=av7vh2EY2B8LRW3tWKC7hNsvMBK/ZdJ0xjQF2MC3t2I=;
-        b=C955ylLaAd0gxK4/PQ/O3THSuzn6sKnNDTpJW4SUqids8wQmJQkKUJ3BHODwSoiT6G
-         AcAm0sJtzZfgvb1D0t0mYuRTFFnz5dVO+7RuEzGHVs1VU3mIbBXz4bGDZtFQgFsV5gcy
-         8h1LjvKybMqB+1/pfxfkXN2iCr6e2mUAv1LQt+fA+8xryefCoU9tq/Qd8Zo5wkm3/KDP
-         cwhXaFTTZU1xp7vJFJki22lyNIVBr4OX3QPlP8SZOIlJH0xOvo3rcW0p0MIx7oIYF1e0
-         RW4fWvzlhBjxhZI2TqInQ4KhE2TlGHjahihqIuKZglv9gtDrAjA8ymTE7AXhYB0sHo8X
-         WW2A==
-X-Forwarded-Encrypted: i=1; AL+hErECazCcMIpL7QRVKtgy+HjPcfqgmiMTtiA1jDLqugLJvOxju9Z0sW4+7SMfl0HOF5PbTDjpjCI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFM7+wrfFq0GP+F8o4h2I0zWldBT4IRpxrIoVRYa8B8gGLjgyZH
-	z1JlC9zlmn/teRc5u4lnLTNMeldlgbsEaazTbSHRa1SdJIwjwsfJ66WWu7TuhJ5AIAE=
-X-Gm-Gg: AZFdTZcRvlzo+R5JdfzWSrJ2sASKEMQKy0cVxoB7en7lmampi2slr84X9LuyHkUVrYA
-	Wm/GMLZvIrm8Fwm2D/SQdfu31DlpBaffz5IxylZHqRjrwOYPxNwzTZiL1PWQomWFukkLUXfPvF+
-	afVJRkr9GXKdLj1sclah6y4f23KoPZO9F5Q9k2iDvl7dDKRrVd7XyLn3RHhPXpEtxPIjK969VgU
-	Xl/goFdxBoha+ze6B1pGJqgeToRojBRipk2yno41BYgHA3tbxfE8ZXL7Sy85RtkPAsftcXNn9g6
-	t+78lsQGZAfc4045xpu0YAfhlM6RaMwLUievK+G6hZi2zSZ8nhVSE3oYX470pjhHKbzFZENzYDd
-	6CXUh/nXKdvYOeTBvfbLmSM9wMlsi7Ah+sP8QKg5f4io3Nm3yKVbswMz7Fo4cSj2pn8Xk90F8bE
-	HvLa6M2U6w410jvsxzWz0eYhPjdRal7Md/GBQTdDsLld/rJXFjS0RWMUzNxrQvy5HV5qmgCJrDj
-	vttUF8a9hL1mA9325s82KAfZmh2/g/mn7j79TfGlHHmCFGAmDiRp2453jj/bqqLF0wGd67Z66UF
-	M32XOjN06xOI3q0czyoC9nq998gMAN4xymVVFMzZ0namPfc2/0XlIi8QNEK7fQN95DW7zuiG0Z5
-	9EvxHFWh8gHUiDtlEZMZHYxv1zGGbA7TIm73KrYY3ZdhTaun671TMH4qDBYS0ue8S7smlN2mV
-X-Received: by 2002:a05:701b:2304:b0:1c4:b62b:d6c4 with SMTP id a92af1059eb24-1c9b8b325f9mr8768222c88.25.1798124637116;
-        Thu, 24 Dec 2026 07:03:57 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18c351sm49501053c88.3.2026.12.24.07.03.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 07:03:56 -0800 (PST)
-Message-ID: <f37b4994-9b6a-4367-b7c6-3118d1ae5c34@kernel.dk>
-Date: Thu, 24 Dec 2026 08:03:55 -0700
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pAxZ16e8
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=jGZrcaoz7qORN9SxL579a9R/7lTIUkjQmG5YY/EOyio=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798125442; v=1; x=1798730242;
+ b=pAxZ16e8aMK2CIuRBKegW6OmXEMHFqOQ0xnselBgUvtJVc0E+IhDbED/As9NTn0eDslrw68H
+ 0fDi5OfFnQLoPIVBwvq7TkbhplLfye6T8WWUd7oaCC2QfLSPYA9WjWStZK6S4WMgdLOJVgURaD1
+ 9Sz3ryWd/bkB4+L0d8N5EME8=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f647d07e9989da7a;
+	Thu, 24 Dec 2026 15:17:22 +0000
+X-Mizu-Trace-ID: f647d07e9989da7a
+X-Migadu-Flow: FLOW_OUT
+From: baolin.liu@linux.dev
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev,
+	Baolin Liu <liubaolin@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] ntfs: allow negating boolean mount options
+Date: Thu, 24 Dec 2026 23:17:14 +0800
+Message-ID: <20261224151715.665766-1-baolin.liu@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,21 +65,73 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.12.y 1/2] io_uring: avoid normal tw intermediate
- fallback
-To: Cygnus Qiu <eritque-arcus@ikuyo.dev>, stable@vger.kernel.org
-Cc: gregkh@linuxfoundation.org, sashal@kernel.org, asml.silence@gmail.com,
- io-uring@vger.kernel.org
-References: <20261224082720.40000-1-eritque-arcus@ikuyo.dev>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261224082720.40000-1-eritque-arcus@ikuyo.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Thanks, I added both of these to my 6.12-stable queue.
+From: Baolin Liu <liubaolin@kylinos.cn>
 
+ntfs_parse_param() checks result.boolean with explicit enable/disable
+branches for show_sys_files, showmeta, case_sensitive, sys_immutable,
+hide_dot_files, windows_names, acl, and discard, but ntfs_parameters[]
+declares them with fsparam_flag() instead of fsparam_flag_no(). As a
+result, their negated forms (such as noacl and nodiscard) are rejected
+as unknown mount parameters and the disable branches are unreachable.
+
+Switch these positive boolean options to fsparam_flag_no(), and accept
+noacl when CONFIG_NTFS_FS_POSIX_ACL is disabled while continuing to
+reject acl with -EINVAL.
+
+This fixes "mount -o noacl" failures observed while running xfstests
+generic/696.
+
+Fixes: 6251f0b0de7d ("ntfs: update super block operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
+---
+ fs/ntfs/super.c | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
+index 71c62314c226..8b345467fffa 100644
+--- a/fs/ntfs/super.c
++++ b/fs/ntfs/super.c
+@@ -116,18 +116,18 @@ static const struct fs_parameter_spec ntfs_parameters[] = {
+ 	fsparam_string("nls",			Opt_nls),
+ 	fsparam_string("iocharset",		Opt_charset),
+ 	fsparam_enum("errors",			Opt_errors, ntfs_param_enums),
+-	fsparam_flag("show_sys_files",		Opt_show_sys_files),
+-	fsparam_flag("showmeta",		Opt_show_meta),
+-	fsparam_flag("case_sensitive",		Opt_case_sensitive),
++	fsparam_flag_no("show_sys_files",	Opt_show_sys_files),
++	fsparam_flag_no("showmeta",		Opt_show_meta),
++	fsparam_flag_no("case_sensitive",	Opt_case_sensitive),
+ 	fsparam_flag("disable_sparse",		Opt_disable_sparse),
+ 	fsparam_s32("mft_zone_multiplier",	Opt_mft_zone_multiplier),
+ 	fsparam_u64("preallocated_size",	Opt_preallocated_size),
+-	fsparam_flag("sys_immutable",		Opt_sys_immutable),
++	fsparam_flag_no("sys_immutable",	Opt_sys_immutable),
+ 	fsparam_flag("nohidden",		Opt_nohidden),
+-	fsparam_flag("hide_dot_files",		Opt_hide_dot_files),
+-	fsparam_flag("windows_names",		Opt_check_windows_names),
+-	fsparam_flag("acl",			Opt_acl),
+-	fsparam_flag("discard",			Opt_discard),
++	fsparam_flag_no("hide_dot_files",	Opt_hide_dot_files),
++	fsparam_flag_no("windows_names",	Opt_check_windows_names),
++	fsparam_flag_no("acl",			Opt_acl),
++	fsparam_flag_no("discard",		Opt_discard),
+ 	fsparam_flag("sparse",			Opt_sparse),
+ 	fsparam_flag("nocase",			Opt_nocase),
+ 	fsparam_enum("native_symlink",		Opt_native_symlink, ntfs_native_symlink_enums),
+@@ -244,6 +244,8 @@ static int ntfs_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ 			fc->sb_flags &= ~SB_POSIXACL;
+ 		break;
+ #else
++		if (!result.boolean)
++			break;
+ 		return -EINVAL;
+ #endif
+ 	case Opt_discard:
+
+base-commit: ac9b790b8ed2d225382caa0d815b68bcdf4bac1e
 -- 
-Jens Axboe
+2.53.0
 
