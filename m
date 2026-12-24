@@ -1,107 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798081368;
-	b=Ua8EMnhHO1qqHN/qmLnPIC1NoooHwItavd908tmVfKIdmLP3ls6bAYLT+Mjme8ehyi63
-	 i+fUdDuIwXafLojrtWHo4I2v/Cx9QqCL92LGMFznASxztgWG3OWr2rZFRavfd/wP2AJet
-	 CgQu2yYA1TkvAL0BcD2LB5tO0ggMfTb6QGLSKxoDjOnCgTe9U8LnqI+LMu+lCPKqeZKfo
-	 VRbFTFlOkKcoaa3UNU3/yz7R2zwu+Guoc1oPcC/RLcWIY/RMuoAvOdOBEgfRxcLhsS7MG
-	 LJHMzVq5QR24vN/eppmX2XUjZ9rkYQKRMHWpzl8ivPhlkQFyE0N+DaJ18agog8tJOWQ==
+	t=1798081809;
+	b=fnsBsQg5PvTniEV6KJk6xh0K5bqpjYgqJhWE88Cz7x0yrjK80WYfTVka5mLWWvc2fG9W
+	 I2+0Kt8nX/Qajk6m3DPmL09pKuL0TEBdD578HNLDX3kdlgP+Z7HZyTtv2n9q4el0eTTzm
+	 D05y7bbURwRwGsyXj+3/A0cHN4THpiqCfOvbZyWKxSuTsGFrgQ8jM9Hav8fM71hH7j76T
+	 vpPgonGupHHxVinrRXPJvrxwaSQneOk01WhZ4sp0jYNkGbU/LBy1fq/PHNP3jPtmlwyez
+	 DmdggNHNMfE0Wyhqknc351p+5RjdEzS5PSV7/qbsXRDt66XG3RgVD5eEDfkWjIkZlbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798081368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798081809;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=y9DtojXxSiGnELXKgSgiaCvbcZw9mV+NiCFdd2TMzEQ=;
-	b=YWMPFiO4YfZ1dPLnjr6DPXI0YN2U3S8oiQlzm7G8z79ka3K2dCdq+N1ulIvGDZ0mt6tE
-	 Ci4A4KUs1v/CQUsV/f4CmuSM0LdsL1F65yDJn/7birJtBXYzLWveJtXK8+uBOxXVQQBbR
-	 DhpzS81JbtU0dqreO4kChzMVeWLyEPw/cYgUy5+83Yhn2WHfK+pAOriCRFF+iydwHn6j0
-	 /PU0jtfSGth4FwmX9dlxo5iafv4y9gpE7sSM1z2bdW/rcKMudgflfgHCImC4eY6uK01IA
-	 3bzaU56AG0jjKW50TiSKat/wFAiaW/tMRULBj+Yc/IXOkevoAQ3jjxhA/baGNclA28w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HZL6vIQINNsq1DRHxayASnS9lMC82P6psOLqyhSNaX0=;
+	b=jL3aWlP+ibrpdedh+ZzCMKApEkcDNHGAYu8Z8h3lOO4CqwOxF4XqNKSTy52Tmu9RilIa
+	 /31p8t4fXI4Sc7pjKDU8YqtbR6d3/fkbX/ALw9U0XUczd3MCjGHRrllaY3mPZBO419S2r
+	 udZZlxrkHuwlm2ELb6bhXEoEpSAmgb5AlRYotWDcjxMJj27lnExdC4Y7EAyV1sa4yB9an
+	 mK0+fcgKlHFG75FORz0URzo3qrNlKs7/f2Vci1ShRiQnS5XSPo6/Ujf5Kx+zjUPFifMB+
+	 cpIGgKdY6iZUYTUhoOpjhi/GATt/99qlh+Sm9ix/xMN4D2MTBgga9GmWpi2rt+C9ieg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WbiJUvZY;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gRJr8bCC;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CAF2606A31F
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 03:02:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CAF2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5F09606A31F
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 03:10:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5F09606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WbiJUvZY
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f721f49a7eso14799915ad.1
-        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 19:02:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gRJr8bCC
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso1457643a12.0
+        for <stable@vger.kernel.org>; Wed, 23 Dec 2026 19:10:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798081367; x=1798686167; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798081808; x=1798686608; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=y9DtojXxSiGnELXKgSgiaCvbcZw9mV+NiCFdd2TMzEQ=;
-        b=WbiJUvZYGgwSyQdu2yGihefaIwSplnKZGaUGCxjuZbQTSR5R1pUmczLLukghV/R1xB
-         xujeQ+QWcAFDAcF1EYFs9KPENYSoH/CRoKHmkV+95JxJVdQtbukUuEux6UqGdZeTSL0P
-         44U0i/N3TC17YLm2ItmpUqIYQoevqGVfW01vPgK/GadtodZ5XG9ftXbYA7XKhPS2dHBH
-         Rk1ApbbQF3FrsXoxF1WZtmYC7rzHs4lk0qjJQKKwjNH8shCcqEQkI4X12sHxSBcANbok
-         4pQ1KIXQYoSpQ/IEAMZMfmBKzuAX9AqwadNIM4vdOiZudRe0fSMJYxYE7urbkpBNuczd
-         QjwQ==
+        bh=HZL6vIQINNsq1DRHxayASnS9lMC82P6psOLqyhSNaX0=;
+        b=gRJr8bCC6irfH74nH/r1TKfS1nNGAddwza1KDKpWx2HLFZLkEyW8di6+bth+OcaoLl
+         t51MPmzDKEHbjYr13VbHkBjXAhuLblmhl7V3ZGJ59wsgk7Em0eCceKNzMEnnzyqeEAdY
+         AC42QaVKGzZKd6GJ/7+uEiIoIhX1qDqYUKHtOoI6belgh43FnATTEUU5oIOl2tDuHY7n
+         wL7Qs4nAPGltfrq6YYoWYWx/k5LudzOm1bGi8wIuT0GQaYZIOLT3UvcXftEiVMimrQvw
+         OTmEg/GNUI9i0f1WSnWcIvaZmRc62LZsDKfhsE+z1rHnAYjikM3OcLji+ibXGPu8hJ8K
+         IuVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798081367; x=1798686167;
+        d=1e100.net; s=20260707; t=1798081808; x=1798686608;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=y9DtojXxSiGnELXKgSgiaCvbcZw9mV+NiCFdd2TMzEQ=;
-        b=FBVJnFsfcfyG6LHNZV5gKN9oYkkAOi4S4T10MNrCWjH3X02da3Tjd1CLQ6ndx24irQ
-         n1L3zfA/W1BoSQM14TXi5RKz0O1cul/spsahf2fr7fUblSIxLA4SDQfUHi6FpOS9DQxM
-         KFWGL37Nhr5Atc5UFrw01FgpopAkO8HlEQdcK7EE9frhbJBo2rYjUVwx5VEJV+tlgcs1
-         CM7gPv7trCKrqAdbxS0myxsIS5wVIUQomWjTPg6jDHedLxsxK+UVIblKlHYrKEQ/vspM
-         8kpaZuqHRbA3O2F60H/WdDjRBWZF/ps+rSDIhqBKmPdUZ9TayxW+vFESwaA7PFTraGbk
-         Whfw==
-X-Forwarded-Encrypted: i=1; AL+hErGhLdtwpsFgs9VbIjXoWlaF0cw7uIPjKNSCEmWwfK8Cb1ito1rYAt1xMFAYHi108qehfqJROts=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEnEjlP3NZhn9eFreGM2GTlN36hiCeAYji/hVT3Ul8Oy2ZJ/FwX
-	j9kPlswwqSQycFViQimNucY7e1vjOfnv67Lgo0XWBPyA3KqIG4D/1tbY
-X-Gm-Gg: AZFdTZeVzttNVUgyFD/kfBMbw+ugbc2AFAaN1Ombx0LC5Voiu3SkuFz6N9ImeybgcLB
-	Lfr/s4+gDgq0tejGtZSXqK70ubsXSFccVvMlWXo+/Ym5eBUzXp3Iqt/up9BsBh1rG8Em1cAztPL
-	b1BELdDsqgrMbw4LQ/mG8C0uTt6wSfol4/58cdnpfN+h4PFqIEfNiXGgVBVCOZOV/7ZHdiwXTqm
-	WPisMdMVZzMkKBnJWoPjrdfXdabBNB8YfiDH6zKd5j1ydnd5xjhcHpk1vWl3YilmJCZ/sz94/4j
-	sjpT4nVnioxLwAXYO5/suOV20Rf0VUAtgChAXtOe4Vc/K/xQ1EPzMnfXWzWkY1JOk5IOHAm5le1
-	ZT3dcWJ7gv1UNlDw96WOwIORWCsNmJWNw8GWkZ86az7SOD9tlk5nS5SJDVew+oEHinDw05SLh2m
-	dIcS9ClCNGTW/0bpamGMAOyFqRZ0f0qXhmOJRtwIerx5sRTbZWnGFJpMxD9FlAnXi2Ic2vGGYVG
-	pEFOosK/IhqxjQzm+AfWZA9LLahYEhfIcccVRd3qhMaRgKM+TWnCdRTNkvCK4HIEleZJQXzJP2O
-	nYbBbAFsBqA3roG7hQ24XT8fWllWAOAQOZ3sWvqYtHq6AuHsMGzdEV5WzFuBNVacQS6fPPV/Z34
-	ulw6h74cR8FTsDsfv+Q==
-X-Received: by 2002:a17:902:f687:b0:2f7:495d:e07d with SMTP id d9443c01a7336-2f77237ae3fmr57008155ad.16.1798081366914;
-        Wed, 23 Dec 2026 19:02:46 -0800 (PST)
-Received: from FLYINGPENG-MC2.tencent.com ([43.132.141.24])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5963a6ff9sm101485945ad.23.2026.12.23.19.02.42
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 19:02:46 -0800 (PST)
-From: Peng Hao <flyingpenghao@gmail.com>
-X-Google-Original-From: Peng Hao <flyingpeng@tencent.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
+        bh=HZL6vIQINNsq1DRHxayASnS9lMC82P6psOLqyhSNaX0=;
+        b=XfVxlwEX0FXJzzEFhbLP+3tl99CoUvxh5T2Uxa8zw+y4NOQaHY6Jmi74Bb4so2MukQ
+         WAmsuFEhR2nhMNCHpnJuWYnpN939G5mqUPSU75evGbCLi9zOhtClV2c7PVc8MIuslrXJ
+         jNB4qnwNpQ/cw1WUE8gmtK1Q++YIop2YAk26w82Lm8zQVxvkICkcAXuXP1BJwpoI4bT/
+         SrslwaFfDLI4Koa+8F5myoyg5DGgt9cSgxCOLX+byVjmrrHm9yEySNxuvFQyOQc811qm
+         p9VhxA3APvfPPqT49+Hh91lVzuWE0qJb1Qjufurd2pFUYl4R2zi73Y3Y2OpmvN5Il29U
+         TPYg==
+X-Forwarded-Encrypted: i=1; AL+hErEiy201BzixWYWCvFP6qtToj/nNqze8jYLJE8yiUjUU3pgd64C+NYJ6QKZelDS1wj+z+7OXXhA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpcGqTVpIQrG5WrXZ8vhwDycfRxZFNb91MlaUqxEKIWwOixNmE
+	OX4aa2ljGdDkMV77kvMqHSIicYybuja6qumxLxNPGsCNna/gcG9ez7YB
+X-Gm-Gg: AZFdTZfyFbX9ZgYX7IlYfNyj7MQx+fvqVAzw3WAZ3D/FhY+xVmdeJFMg3Mcjyy5jGc2
+	s7UNL/1mGvSlJm06BEzK/48jSuefNolk//x6DaM73L2YMQB6C+xQuR4u4SR2mM+t00PqbCB1TRc
+	Kdh4rP7yKrhur2zIhXyBNIMpYZKhfOpQCULYt256rRTZtnyqqpsSPXhDEgw/E6WcY8nTyPNRR4v
+	znCl6u/D8GHmUI/5SWm779VaZxc0An+WM2PezDGSpTQE0WR8Cd0KABdCpyEZeg9vYCNmPLDG1vi
+	x4pQbu6FiYIg0Tm9HhhiCEetjlb8BbLCTYDg/Ej8QDZPyD3c43ebRllwi77iZM44oR4hVn1V4Bt
+	BPFH+FDpNt6KLCtkteLANxbATTqjd0gEb1EJAqvD6jT+pm01xHfGFXdtc5cq2oK48jENeX1uWnM
+	V1xew4MgNKs06K3it7L6dkeTKEiHZeAyWfOKv+BSe6wLDmB1dxn2Jytfzvtq3DlRH/YXUvHqpyD
+	VIyoZvawFYkezvSkWkwWSsUPlj2yLAQM2HFJVmXG8Qrkznbr40r8+1SS2H1QN0htqoNAdfAAL7Q
+	gaJoZwdJUufEbXo6i/pPf9F5TA/qzON4gvjQjPxHVUvJ6GUhGj4M1K4DDq0ywC1W8dLOHiKpnKO
+	1F1XKvqxG6JHFekMCliqTAkkZFr2XKud91GgTGAllxEzpum55+fJTz8M=
+X-Received: by 2002:a17:90b:6c8:b0:3b5:c68f:3325 with SMTP id 98e67ed59e1d1-3bbbbbc88a4mr6137588a91.61.1798081808159;
+        Wed, 23 Dec 2026 19:10:08 -0800 (PST)
+Received: from Dangel ([119.67.6.144])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bae938e379sm12190783a91.4.2026.12.23.19.10.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 19:10:07 -0800 (PST)
+From: Hyeonwoo So <sid753855@gmail.com>
+To: linkinjeon@kernel.org
+Cc: senozhatsky@chromium.org,
+	tom@talpey.com,
+	chenxiaosong@chenxiaosong.com,
+	linux-cifs@vger.kernel.org,
 	stable@vger.kernel.org,
-	Zenghui Yu <zenghui.yu@linux.dev>
-Subject: [PATCH v2] KVM: arm64: vgic-v3: Check VCBPR in VMCR, not in the guest's operand
-Date: Thu, 24 Dec 2026 11:00:12 +0800
-Message-ID: <20261224030239.65282-1-flyingpeng@tencent.com>
-X-Mailer: git-send-email 2.47.0
-In-Reply-To: <aywlEY8K6JjbMtHb@kernel.org>
-References: <aywlEY8K6JjbMtHb@kernel.org>
+	sid753855@gmail.com
+Subject: [PATCH v16 0/1] ksmbd: fix SUID/SGID injection via SD_BUFFER create context
+Date: Thu, 24 Dec 2026 12:09:53 +0900
+Message-ID: <20261224030954.506-1-sid753855@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221051409.1009-1-sid753855@gmail.com>
+References: <20261221051409.1009-1-sid753855@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -113,38 +104,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 4a03431b742b ("KVM: arm64: gic-v3: Switch vGIC-v3 to use
-generated ICH_VMCR_EL2") rewrote __vgic_v3_write_bpr1() and in the
-process introduced a bug by extracting the CBPR bit from the wrong
-variable. Just fix it.
+v16:
+ - Skip ATTR_MODE when type_check && sd->dacl == KSMBD_ACL_ABSENT so
+   notify_change() does not clear an inherited S_ISGID bit (Sashiko).
+ - Fixed comments: owner/group apply only when explicitly supplied by
+   the client; the absent-DACL path now also covers SDs whose DACL was
+   originally absent (DACL_PRESENT clear), not just stripped ones.
 
-Fixes: 4a03431b742b ("KVM: arm64: gic-v3: Switch vGIC-v3 to use generated ICH_VMCR_EL2")
-Cc: stable@vger.kernel.org
-Reviewed-by: Marc Zyngier <maz@kernel.org>
-Reviewed-by: Zenghui Yu <zenghui.yu@linux.dev>
-Signed-off-by: Peng Hao <flyingpeng@tencent.com>
----
+v15:
+ - Apply owner/group via notify_change() first, then return -ENOENT
+   so smb2_open() runs DACL inheritance (Sashiko).
+
+v13-v14:
+ - Incremental fixes for the -ENOENT vs skip trade-off.
+
+v12:
+ - Added early -ENOENT return before ksmbd_vfs_remove_acl_xattrs()
+   when stripping empties the DACL (Namjae, Sashiko).
+
+v11:
+ - Restored smb2pdu.c and smbacl.h changes missing from v10.
+ - Fixed Fixes trailer: cb19d0ef4513, not 818336c6eff7.
+
+v9:
+ - Replaced posix_open parameter with strip_nfs_mode (Namjae).
+
+v8:
+ - Reverted to original ACE-matching criteria.
+
+v3-v7:
+ - Iterative fixes for parse_dacl() and set_info_sec().
+
 v2:
- - Trim the commit message (Marc)
- - Cc the author of the offending commit and the people from get_maintainer.pl
- - Add Reviewed-by
+ - Rebased onto kernel.org ksmbd-for-next HEAD.
 
- arch/arm64/kvm/hyp/vgic-v3-sr.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Hyeonwoo So (1):
+  ksmbd: strip NFS mode ACEs from non-POSIX SDs to block SUID injection
 
-diff --git a/arch/arm64/kvm/hyp/vgic-v3-sr.c b/arch/arm64/kvm/hyp/vgic-v3-sr.c
-index 2dfb5ff9db57..227c078c2e99 100644
---- a/arch/arm64/kvm/hyp/vgic-v3-sr.c
-+++ b/arch/arm64/kvm/hyp/vgic-v3-sr.c
-@@ -903,7 +903,7 @@ static void __vgic_v3_write_bpr1(struct kvm_vcpu *vcpu, u32 vmcr, int rt)
- 	u64 val = vcpu_get_reg(vcpu, rt);
- 	u8 bpr_min = __vgic_v3_bpr_min();
- 
--	if (FIELD_GET(ICH_VMCR_EL2_VCBPR, val))
-+	if (FIELD_GET(ICH_VMCR_EL2_VCBPR, vmcr))
- 		return;
- 
- 	/* Enforce BPR limiting */
--- 
-2.43.7
+ fs/smb/server/smb2pdu.c |  7 ++---
+ fs/smb/server/smbacl.c  | 93 +++++++++++++++++++++++++++++++++--------
+ fs/smb/server/smbacl.h  |  3 +-
+ 3 files changed, 80 insertions(+), 23 deletions(-)
 
+--
+2.53.0
