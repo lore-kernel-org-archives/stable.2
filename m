@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798146138;
-	b=K87yEGzob7W0ycgtUtUCpFt+YmcazB6QT2rbHAp+uOWFt/wwdF2k8+nUAtVlH2aMO38R
-	 rRrRN4h0PdxG3BBeMsYwkI6bxXlDQuKFQqddQmNFq7hXFOKRHSXeI3ktm/qrrfvAIj4mp
-	 mCIEx6rMtxgEAgFL7ESDpfMPr3A509IzQ6QGRZXgiau2XK0j8yGB7NlxjhfU5tsEYH/MX
-	 NRru/6513ulZrNUhf7rMjW4e7AfjmSoL6TAsQ3D5XPy38zmp1uscBulEd2j1v4FyWk0xp
-	 TW5+/DLRngNQoUoK+46glJichabR0q4W/BZy4axqVfh6lImd//4lGbDec2TYphA8jYQ==
+	t=1798146144;
+	b=L6dxtJzL75RWz+/3qxzlovYPYgZokUDC44gKCD2ITF92SybLXL/WKPE4POTvAFcdfxSN
+	 upkTWZRpfL7fk7NDtirWnr5Od+iTuwiM3zbZjmp18Vc/8S+vZUz4zIKOZsUgeZhtiSi+8
+	 rqSAIN/iHozQzxLdPvg8qDvaTlsiUhIF9dsk9835zZtoRBHM8Scfml0EDy1cLCKM7qHOr
+	 UUc20fVg6iapNPgd/uGrVJHDnanjN4qolkmhI6KG0jc9R+VuoWwRut4WbM3dVt2UYuZ6y
+	 iqN03yIP39IHCI4I/rC5jlTjJxQfBxsqdKYezeETgZK3UotqaiIEvGZYX9tKw5nWPpA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798146138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798146144;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FfFGU0loUz8YWq7tgaZPU39GV33buKZlDMfkBnyYHM0=;
-	b=zpWTWj2UzNlnxsllrxjO9mYrr8KOSsmpCsmbGa5Ji1NNZ3Mp1Tg+EUgZLb5yKdmtKhGm
-	 2THthLzERpHvQwp3SXvkz0fqwBhqwTz8DiJCeKdyvlYMPMBSelxaYdSjaxU2uivvcgKnN
-	 Y02hcfJajSPfu47wSqIVeazLFZOSZnUMlFGDwbc4R+5+rBquFfQ0RMri7ZcvH+kjD8wsZ
-	 8mP6TY7kweejcZlmME6J4YAxRGPfOG/3OxC+bgR6/oC3GrnI3NSjPioCD0mcTub4YlaVu
-	 2aHRQ7qS0Hv0FnIpNYw/QKQsegpTessZyIden6UgAlvUA3qf+BFfLUKHlXC6RWOaavA==
+	bh=enYTgqRMBubwOajayfwb/T4oYPS0bZZGJH61mepK82E=;
+	b=O2duAeBduyUxTWfWIPXf/DpB32SWlqdg1hQImsTf4C5IS5tKxEn7ysx/MjY62CVbB2QU
+	 1CUouCdkCGqT4+cZyQJcJmCyuIbyd36SJUTCFLzO7WEv9TZECnwhncfwI4VH1LX4zzOb9
+	 YoFKbZPss72gZ8LNo+MKcOotlXf+V4pKHWSagMfRADEpbTqF52uHAc4QA/gDaesxGpS7K
+	 vPvAaFjOos+rRY0ZfB5fCt6iQRPVhtyqOKDO+PPhXFwQxYvvUHrWKl6lVBmFuJFCV/p94
+	 yV8QkiFuJzGkjPeInQae1jOUkrpcaRcEMTe5D6eGW+ruv5afIrGVo2nNo3oOtXpIlzA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/5xGmN0";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aItyf1/z";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66712606A31A;
-	Thu, 24 Dec 2026 21:02:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E49606A31A;
+	Thu, 24 Dec 2026 21:02:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/5xGmN0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aItyf1/z
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798146137;
-	b=ILQEhivpSaWQ2ZA2l4bl/VRWqATksueRQT7L53sC0ko11Xn/k5+OXVlTumZyB4rRTjgB
-	 R74Sh71ZNIg6G88Gikfarh0IzxSzbabQg4g3ecBV3F/Up4c4vz51fXm4R9faiPccHyaOQ
-	 D3d2gwHrtPSp3bhN3IRfz5iI7RqRAS2fmyeB3HM10El0Zdqjt/vuI4c+KYZRpjTsJyx2z
-	 LplUf828afSb37LTiPXZbP7I02DQyqWfnvg+bCA7KWA5VdmfpFJP6uno/Ji/Js6M+CQZB
-	 w1ySoTT2KQ4Piy3UBmxAgjacKJtD4yZyXNCCBZDeUSfSodqNrjgNk00b/JBCoX8xOWA==
+	t=1798146144;
+	b=wp1Uegp9D45hX0i3roAj+06AWLe3z/gENlao7VQvn7ltqSETQVE5ipM9n7XB9UpVaRmJ
+	 a0TUON8SYORdDJXK62YO56/1roNmtuodKq2CvsyQO87yXOSSv1gwaj7b/6IlKq4Hd1CAQ
+	 xL1c5fKHA3fMWLB/kakqZqflIQBZJzPokft5ZaksfhjblQSipvwemX421dCQnS5ZhPpWQ
+	 tTqvS/WdquuoGg+82SP1cUDzZL4mVUpTuxWTSX83/jQp32MSx1A8JXZRymuqIOwJ4qxrM
+	 uf3bY2jOFq5+JOe6lTOF8E6Ax7dAXdo89vTK4MV6t66L9ZrJUmOgZiygFAMFTJZqOBA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798146137;
+	c=relaxed/relaxed; t=1798146144;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FfFGU0loUz8YWq7tgaZPU39GV33buKZlDMfkBnyYHM0=;
-	b=OOsz0GAFklme10XgboGFnn7SuoXaNixPDTcp4SGmnA9Qs43Vf1AEBEsYoa1T6OH9VuW/
-	 b5R412Pnw8aNnBJjna/yspblEsQUfOnXYDF4kYbxETK2bnWL/BtufN7TkUCgLHvEw/qtE
-	 Qt3Q8/ug5G2sY5dwyIVlmsCAnu5ZvPUtMbd53o2+OXITZar/llUOMsB67VufkpbqJN4qw
-	 x/s2mN1jh0KRl/Mcszc7X9Fa4OAxM5oXN/AVh/d8UxHVDhfTtmuskT25UbV/CUwvthDnE
-	 zW/DUlzpQLzq6hkV0mULJ9k2kh9xcpe5uj771ZEmKuwqpfbI2cNdSvZFYjsEIhCFSrA==
+	bh=enYTgqRMBubwOajayfwb/T4oYPS0bZZGJH61mepK82E=;
+	b=D4JlczIMQOPanuaeMMYv+ZL3IFxvWgEYoWIyzLYqqy6mgJa6s7+CxVccKbjR+7SsvB+C
+	 ievOmsKhI5vF7MAunE9HCAviqu4DR8ImuLUCWx/cuigaJmc0KDu6T0YiO17hgru1je4WX
+	 O9vdvN2GuBvVL1AImvn9aX2pFQLbKIkt4LDS9aYZpunszl+hmchJNnuQtNgaNHaMP/Vzb
+	 aBLGEaoNqNSQZ/6U4Cj2XsIG0YFjDU12GQSsv8y27W7N2BEy2e5lx+mwBBSfm9hR8obqk
+	 UNeE50b+330zbABmeQdv6y8vJrsSLC9rp1vHIBAu7IHAKc4JXaEPLIbxpdVykGPxKvw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 26AC71F000D9;
-	Thu, 24 Dec 2026 21:02:17 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A2A201F000DC;
+	Thu, 24 Dec 2026 21:02:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798146137;
-	bh=FfFGU0loUz8YWq7tgaZPU39GV33buKZlDMfkBnyYHM0=;
+	s=k20260515; t=1798146144;
+	bh=enYTgqRMBubwOajayfwb/T4oYPS0bZZGJH61mepK82E=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=O/5xGmN0w1yiPp8VavLdjDLQR1m+e8YnbHjw+3qgv1v/jcyESILmA1DtUsazoSNYl
-	 aD0M7EVrdF7Iw/ihCAMC9F+ag34JUKtH+v9dNbIoyYiicYxQHgYyF+EOg3UOJEsweI
-	 7Tcf5R0eD7s0QN4+Vpgcy5V7ClAWZw0Wfrs+GHviK3Rj+ADVeLPLNLCvHhq/SVoTqH
-	 WAyjtaBYL/Dxdj/4yK4PS+HL8izrxKjXXFzlearp2qFc6MghqZCoNObbx9hAFhxrJq
-	 7YFtjyDT//VqWj6Vaabhh588EenAlznPVSynFjYQ7QgBgAkf/zAprjnf1pVUzfiBPV
-	 Egxt+NQWERf/w==
+	b=aItyf1/z5CcdZ+Bmo2626iEuOGvHxjhSNFF8L3mah9XKLvT4yricUs/AazUk14G+z
+	 gVz0w+eVtS8irOXC2HfEuEjWAgMTJYCTVMMaaba86mYUr3Ja/gPrcaFUD/R4UlNHrm
+	 +M07cSA0/XxMETzS/rvwGYvlj8Q1AaMYDYIOHyZGy5UQudlA0Tqee+TtlzbnoUU17V
+	 Q85RtmcroeGyTmsHwjKJXE7dC3dNlQXZfygn/JTMrLy3ecYizarDoGepgA/PLrPqgG
+	 /DLS6OEAxi+0jL71KZHoknvnH6WFmq08sRb/mmF/kJDQui5OmZd9svAKWCODNHkaNV
+	 pOPqAS+EB4dIg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 70A7D576AE;
-	Thu, 24 Dec 2026 21:02:16 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 32837576A7;
+	Thu, 24 Dec 2026 21:02:23 +0000 (UTC)
 From: Ruiqi Liu via B4 Relay <devnull+Pnut.vip.qq.com@kernel.org>
-Date: Fri, 25 Dec 2026 05:02:15 +0800
-Subject: [PATCH] regulator: of: Use node parameter in of_get_regulator()
- fallback
+Date: Fri, 25 Dec 2026 05:02:22 +0800
+Subject: [PATCH] regulator: core: Fix suspend_*_state sysfs output
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,23 +83,21 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-b4-regulator-of-get-node-v1-1-60bbd92f572d@vip.qq.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWMQQ7CMAwEv1L5jKXUKT3wFcQhSd02CBJkpwip6
- t9J4DirndlBWSIrXLodhN9RY04V+lMHYXVpYYxTZSBDY090Rj+g8LI9XMmCecaFC6Y8MY5k2Zr
- BULAOqv4SnuPnl77e/qybv3Mordce3imjF5fC2qan08ICx/EFMNO3d5UAAAA=
-X-Change-ID: 20261225-b4-regulator-of-get-node-623e30402c3a
+Message-Id: <20261225-b4-regulator-suspend-state-show-v1-1-36791028a08f@vip.qq.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWNQQ7CMAwEv1L5jCUSoAS+gjjEjWmDIKnsBJCq/
+ p0WjjNazU6gLJEVzs0Ewq+oMacFzKaBbvCpZ4xhYbBb2xprD0h7FO7rw5csqFVHTgG1+MKoQ36
+ jc+bodqElohMslVH4Fj+/h8v1z1rpzl1Zs+uCvDKS+NQNq3p6LSwwz18RxqFGnAAAAA==
+X-Change-ID: 20261225-b4-regulator-suspend-state-show-881783d6bbb9
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
-Cc: Chen-Yu Tsai <wenst@chromium.org>, 
- Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Heiko Stuebner <heiko@sntech.de>, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- stable@vger.kernel.org, Ruiqi Liu <Pnut@vip.qq.com>
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Ruiqi Liu <Pnut@vip.qq.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798146135; l=5206;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798146142; l=5251;
  i=Pnut@vip.qq.com; s=20261224; h=from:subject:message-id;
- bh=K8jjLAH954LGJfBJVJu3FRHwPzz3cGB9jN0rKicVkqM=;
- b=pc5xC7BNJ8ZklBdDeorKmFo9k64OyxQNTQlj/G7RBn3n2kTG+iRrPEqHXfnnHwKELutChEJQc
- t/Xmw/Twn6LDlkgC/uJlla86ZOkQ4CVE4i9zF+D8wTQP3FWBsvkLwlO
+ bh=zKcBsYcybHsJv03ha8hrA6ucfScN87merqeBGHcHXVw=;
+ b=UzbB3TIcIjlKjzkomBiuAvo3zstFvjWwoVPRE+8xl/dvZ3gk/SKPhgUSNCc5rGu/CSmyZWWQ0
+ ffFyVXluWDnAQaCD1nTmVjCSS0OCfJbKHHdRxbNSvC+3mYWa7ZXLbRE
 X-Developer-Key: i=Pnut@vip.qq.com; a=ed25519;
  pk=CdIoF9l3A1vHgPJXQ58zcWntxB44bGqWSczMOfSm8Xk=
 X-Endpoint-Received: by B4 Relay for Pnut@vip.qq.com/20261224 with
@@ -111,111 +108,129 @@ Content-Transfer-Encoding: 7bit
 
 From: Ruiqi Liu <Pnut@vip.qq.com>
 
-Commit 5441b6975adc ("regulator: Add of_regulator_get_optional() for
-pure DT regulator lookup") added a separate device_node parameter to
-of_get_regulator() and updated the initial dev_dbg() and
-of_parse_phandle() calls to use @node instead of dev->of_node, but
-missed the fallback of_get_child_regulator() call and the failure
-dev_dbg() message.
+Commit 72069f9957a1 ("regulator: leave one item to record whether
+regulator is enabled") encoded struct regulator_state.enabled as
+DO_NOTHING_IN_SUSPEND (-1), DISABLE_IN_SUSPEND (0), and
+ENABLE_IN_SUSPEND (1), matching regulator_print_state() (>0 for
+"enabled", 0 for "disabled", <0 for "unknown").
 
-When callers such as devm_of_regulator_get() or
-of_regulator_get_optional() pass a child device_node that does not have
-the requested "<supply>-supply" property, of_get_child_regulator()
-walks all children of dev->of_node instead of @node and silently
-returns the first sibling's supply. For example, on RK3588
-rockchip-pm-domain, power-domain@13 (pd_vcodec) omits domain-supply
-and instead of falling back to the dummy regulator, silently binds to
-a sibling domain's supply (vdd_gpu_s0 on power-domain@12, or
-vdd_npu_s0 on power-domain@8 when enabled), causing VPU decode to
-toggle the GPU or NPU buck regulator.
+Commit 3edd79cf5a44 ("regulator: Fix 'do-nothing' value for regulators
+without suspend state") shifted these values to
+DO_NOTHING_IN_SUSPEND (0), DISABLE_IN_SUSPEND (1), and
+ENABLE_IN_SUSPEND (2) so zero-initialized constraints default to doing
+nothing, but missed updating suspend_mem_state_show(),
+suspend_disk_state_show(), and suspend_standby_state_show(). As a
+result, all three sysfs attributes report "enabled" for
+DISABLE_IN_SUSPEND and "disabled" for DO_NOTHING_IN_SUSPEND instead of
+the "enabled", "disabled", and "unknown" strings documented in
+Documentation/ABI/testing/sysfs-class-regulator.
 
-Passing dev == NULL, which is permitted since @dev is only used for
-dev_printk() messages, also triggers a NULL pointer dereference on
-dev->of_node if the direct property lookup misses.
+Add a dedicated regulator_print_suspend_state() helper that decodes
+ENABLE_IN_SUSPEND, DISABLE_IN_SUSPEND, and DO_NOTHING_IN_SUSPEND
+explicitly, leaving regulator_print_state() unchanged for state_show().
 
-Use @node in both of_get_child_regulator() and the failure dev_dbg()
-message.
-
-Fixes: 5441b6975adc ("regulator: Add of_regulator_get_optional() for pure DT regulator lookup")
+Fixes: 3edd79cf5a44 ("regulator: Fix 'do-nothing' value for regulators without suspend state")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
 ---
-Testing (Cool Pi CM5 GenBook RK3588, 7.3.10-edge + this patch, with
-of_regulator.dyndbg=+p):
+Testing (Cool Pi CM5 GenBook RK3588, 7.3.10-edge-reg23 carrying this
+patch and the orthogonal RK806 LDO is_enabled fix, 2 boots:
+initial boot + warm reboot):
 - Static / compile:
-  * make ARCH=arm64 W=1 drivers/regulator/of_regulator.o: 0 warnings.
+  * make ARCH=arm64 W=1 drivers/regulator/core.o: 0 warnings; verified
+    arm64 disassembly of suspend_{mem,disk,standby}_state_show() and
+    unchanged state_show().
   * scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks.
-- RED (unpatched 7.3.10-edge, stock DTB):
-  * vdd_gpu_s0 open_count=3 (mali + pd_gpu + hijacking pd_vcodec);
-    regulator-dummy has no power-controller-domain consumer.
-  * H.264/H.265/VP9 hardware decode (rkvdec0 -> pd_vcodec) increments
-    vdd_gpu_s0 num_users 1 -> 2 -> 1.
-- RED (unpatched 7.3.10-edge, DTB with &pd_npu domain-supply and
-  vdd_npu_s0 minus regulator-always-on, rocket unloaded so vdd_npu_s0
-  is disabled/users=0):
-  * pd_vcodec migrates to vdd_npu_s0 (open_count=2 with rocket
-    unloaded, 3 with rocket loaded); every H.264/H.265/VP9 decode
-    toggles vdd_npu_s0 disabled(0) -> enabled(1) -> disabled(0).
-- GREEN (patched 7.3.10-edge-regfix, stock DTB):
-  * dmesg captures:
-      rockchip-pm-domain fd8d8000.power-management:power-controller:
-        Looking up domain-supply property in node
-        /power-management@fd8d8000/power-controller/power-domain@13
-        failed
-      rockchip-pm-domain fd8d8000.power-management:power-controller:
-        supply domain not found, using dummy regulator
-  * vdd_gpu_s0 open_count drops 3 -> 2; regulator-dummy gains
-    power-controller-domain (open_count 7 -> 8).
-  * 6-codec VPU hardware decode (H.264/H.265/VP9/AV1/VP8/MPEG-2,
-    60/60 bit-exact frames each, 0 dmesg errors): vdd_gpu_s0 stays
-    enabled(675000uV,users=1) strictly throughout while regulator-dummy
-    transitions 8 -> 9 -> 8 on H.264/H.265/VP9.
-- GREEN (patched 7.3.10-edge-regfix, rebuilt DTB with &pd_npu enabled
-  and vdd_npu_s0 minus regulator-always-on):
-  * vdd_npu_s0 open_count drops 3 -> 2 (with rocket loaded) and 2 -> 1
-    (with rocket unloaded, state=disabled, num_users=0).
-  * Rocket 3-core runtime PM, 200-1000 MHz / 700-850 mV DVFS, DRM BO
-    IOCTLs, and Mesa Teflon delegate load all pass.
-  * With rocket unloaded (vdd_npu_s0=disabled, users=0), all 6 VPU
-    decoders decode 60/60 bit-exact frames with 0 dmesg errors while
-    vdd_npu_s0 remains disabled(700000uV,users=0) and vdd_gpu_s0
-    remains enabled(675000uV,users=1) before, during, and after every
-    decode (regulator-dummy transitions 8 -> 9 -> 8 on H.264/H.265/VP9).
-  * modprobe rocket cleanly restores all 3 cores and /dev/accel/accel0.
+- RED (unpatched 7.3.10-edge, stock DTB, 36 regulators):
+  * 18/18 regulator-off-in-suspend rails report
+    suspend_mem_state=enabled (inverted).
+  * 6/6 regulator-on-in-suspend rails report suspend_mem_state=enabled.
+  * 12/12 rails without regulator-state-mem report
+    suspend_mem_state=disabled (wrong).
+  * 36/36 rails without regulator-state-{disk,standby} report
+    suspend_disk_state=disabled and suspend_standby_state=disabled.
+- GREEN (patched 7.3.10-edge-reg23, Boot 1 + Warm Reboot 2, 36/36):
+  * 18/18 regulator-off-in-suspend rails flip
+    suspend_mem_state: enabled -> disabled.
+  * 6/6 regulator-on-in-suspend rails remain suspend_mem_state=enabled.
+  * 12/12 rails without regulator-state-mem flip
+    suspend_mem_state: disabled -> unknown.
+  * 36/36 rails without regulator-state-{disk,standby} flip both
+    suspend_disk_state and suspend_standby_state: disabled -> unknown.
+  * 100% 1-to-1 match against rk3588-coolpi-cm5.dtsi +
+    rk3588-coolpi-cm5-genbook.dts; state_show() unaffected; 0 failed
+    units, 0 Oops/BUG/SError across both boots.
 
 Tool-assisted development disclosure (per
 Documentation/process/generated-content.rst):
-- Root-cause discovery during RK3588 hardware testing, patch authoring,
-  and live hardware-in-the-loop verification: Antigravity CLI (Gemini
-  Neon).
-- Independent adversarial caller, code, and raw HIL log audit:
+- Root-cause audit, patch authoring, static/compile validation, and
+  live RK3588 hardware-in-the-loop verification: Antigravity CLI
+  (Gemini Neon).
+- Independent adversarial ABI, code, and raw HIL log audit:
   Antigravity CLI (Gemini Carbon, High).
 ---
- drivers/regulator/of_regulator.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/regulator/core.c | 25 +++++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/regulator/of_regulator.c b/drivers/regulator/of_regulator.c
-index 81d4f8b64..f009c9bdd 100644
---- a/drivers/regulator/of_regulator.c
-+++ b/drivers/regulator/of_regulator.c
-@@ -625,11 +625,11 @@ static struct device_node *of_get_regulator(struct device *dev, struct device_no
- 	if (regnode)
- 		return regnode;
- 
--	regnode = of_get_child_regulator(dev->of_node, prop_name);
-+	regnode = of_get_child_regulator(node, prop_name);
- 	if (regnode)
- 		return regnode;
- 
--	dev_dbg(dev, "Looking up %s property in node %pOF failed\n", prop_name, dev->of_node);
-+	dev_dbg(dev, "Looking up %s property in node %pOF failed\n", prop_name, node);
- 	return NULL;
+diff --git a/drivers/regulator/core.c b/drivers/regulator/core.c
+index 14422cfe8..0d998cad2 100644
+--- a/drivers/regulator/core.c
++++ b/drivers/regulator/core.c
+@@ -885,13 +885,26 @@ static ssize_t suspend_standby_mode_show(struct device *dev,
  }
+ static DEVICE_ATTR_RO(suspend_standby_mode);
+ 
++static ssize_t regulator_print_suspend_state(char *buf, int state)
++{
++	switch (state) {
++	case ENABLE_IN_SUSPEND:
++		return sysfs_emit(buf, "enabled\n");
++	case DISABLE_IN_SUSPEND:
++		return sysfs_emit(buf, "disabled\n");
++	case DO_NOTHING_IN_SUSPEND:
++	default:
++		return sysfs_emit(buf, "unknown\n");
++	}
++}
++
+ static ssize_t suspend_mem_state_show(struct device *dev,
+ 				      struct device_attribute *attr, char *buf)
+ {
+ 	struct regulator_dev *rdev = dev_get_drvdata(dev);
+ 
+-	return regulator_print_state(buf,
+-			rdev->constraints->state_mem.enabled);
++	return regulator_print_suspend_state(buf,
++					     rdev->constraints->state_mem.enabled);
+ }
+ static DEVICE_ATTR_RO(suspend_mem_state);
+ 
+@@ -900,8 +913,8 @@ static ssize_t suspend_disk_state_show(struct device *dev,
+ {
+ 	struct regulator_dev *rdev = dev_get_drvdata(dev);
+ 
+-	return regulator_print_state(buf,
+-			rdev->constraints->state_disk.enabled);
++	return regulator_print_suspend_state(buf,
++					     rdev->constraints->state_disk.enabled);
+ }
+ static DEVICE_ATTR_RO(suspend_disk_state);
+ 
+@@ -910,8 +923,8 @@ static ssize_t suspend_standby_state_show(struct device *dev,
+ {
+ 	struct regulator_dev *rdev = dev_get_drvdata(dev);
+ 
+-	return regulator_print_state(buf,
+-			rdev->constraints->state_standby.enabled);
++	return regulator_print_suspend_state(buf,
++					     rdev->constraints->state_standby.enabled);
+ }
+ static DEVICE_ATTR_RO(suspend_standby_state);
  
 
 ---
 base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
-change-id: 20261225-b4-regulator-of-get-node-623e30402c3a
+change-id: 20261225-b4-regulator-suspend-state-show-881783d6bbb9
 
 Best regards,
 --  
