@@ -1,86 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798122914;
-	b=0QsT9H6Gag9Meywa5MewgCruU8wj/lZk7245ghCFzsnWNuc33t+1LzEr4JUOd7hs7WsY
-	 aMX7agNt/8AUNwKQdgAwAbd1nl6pmwwYjKaoKjsxzsWF/4dzGoBK1joojKG8SXptpWCNM
-	 7LZefW+wc7Ej/6plaoWFkSykB6doVQLUo88o4nmdmn3ySeCoS5DW1WtkJnJgMJNcIiPKm
-	 27gP5D5ZPTdxvoO1yloiBkfQN9YZns3kGxaAKDpNuZLWAtRm+3+XpsxXRRxjL4/CB4axR
-	 +Nife787N5tipocJ09r4sbVV0zlvWEdazB1rulnovoOWF8PxTHTjhH5S9ekjF3g65pQ==
+	t=1798122916;
+	b=XjUMhIs4zLsw5LwOvkXVWYq2tyFkKTXBt0mNXR0bYmhf0bSep7h5JDIiwBg80Agk6SrQ
+	 5l542eLeKoEwv1Hoy0UXGufnxr3PS0DgfKXvk27r3XnkCQ34gfXuRV3DqJdnnBiGZbSeC
+	 N039LHEErMGRHQ1PWxeTdD6bFlVVSguatsjKCvcY4E7JnnlOBJBULtfLXd25PWWoYQEAr
+	 zsihk6MIBF0fXMDwE7H/7kyFkTfVdAHQzwy5aHqS3rNGKji9M+s8AIH3gfm4wFNFfg9v8
+	 OR9ahwspmbcC7AFfT4BgHjg3dJPooTT1t1WyUINQ6812Zf18Vfj4RJRcqfgt8YmOArg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798122914;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798122916;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FeMX3TFBcNcv2SKl6okx74vjQC8R4gPLIBOBYYNmx/c=;
-	b=DU+RdPdWS6bEjDI4CYqtw+JsXVh+16k6ShAo6LVAXNk9ORgyJET+hW1TiMz7rAAjMizC
-	 vsZFu/Rlztz6cMm8U06JOTn/TE+Bax0+x8acdPZTrHQPRsrsyhM1VYkFuNE1hY1nDiYbK
-	 bASMjDBPQ0BzgpQGm75EHEm1boCAC3BGOy1qQZzaGKzjjp0F3Cbjvd2qc6P+RC68QeBH7
-	 VK/1YrXQPDZV4176eI2omvQcbSQqm7y3p2UZuPUHQduN+vB7a3Ul/o9+OeYSKOXNt2bjV
-	 FWkCouYlU5bXO1l5eglGc7rpW0Qnt3jo1lDV7lZW2t/8+LILYQkXT8XqeOg0UhuHbAA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=gHfppwhMhSjJZtpMRt3Nn0yyojv9g4xJykqxoy1MTqA=;
+	b=x5LRkbPipuEhxr7PeGE3/mp2XgMo4zgK6fbH7hX/c1je1t/SJZQgNZauQ+PWN11PnQt9
+	 cN0EWhnbBRSB1TgbgOlARHxM/ZQaXDRjsqzsA54JGiKkZ5tYauQd2LfAgRFF3HGHFsqnH
+	 0kwsnqg5WW3J1aWXiVwPFeNh6tqboGrpMigiXp6fppCny8uKTdZMcPDT6+TakxUI1QnVu
+	 fhNC6RlwqfStcMmgFaCYRRUDjYzQ6XS7+uWUQh3GYgFi9Ajdzzx1jchrKRcOvBekEj+5+
+	 45f/ZLybHa5Ertd6fEHeD5RJcKpcmf1ctE6dOzUHfcuT0JF8eMdT8NsE6La+/E8Rc5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=tuxon.dev;
 	spf=pass smtp.mailfrom=tuxon.dev;
-	dkim=pass header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=jlg4786K;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=j4+tdXDf;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05233606A320
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 14:35:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05233606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0655606A31A
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 14:35:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0655606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tuxon.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxon.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=jlg4786K
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso1873198f8f.3
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 06:35:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=j4+tdXDf
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso20601335e9.0
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 06:35:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tuxon.dev; s=google; t=1798122912; x=1798727712; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FeMX3TFBcNcv2SKl6okx74vjQC8R4gPLIBOBYYNmx/c=;
-        b=jlg4786Ktu2jxA4+TIRD3h9L9YjnLbS3XLrJUI0DGcpTjmsmmTuTdc4lsne9IZVrXr
-         JW0mUJlYh1vwuHlkwgw47xRSB0QnyyLqPtRQWhKXdHdNrjJ8k2JM3TXMq4Ki+NIi3+XJ
-         +nIiNBEs0er2bDftdZ9W6xbzJudD0BT2zU4BNCr8ahGNMymVPtFi1wr98rJ4VcO5uEdK
-         Aqjxy+VEOL1yDqTC9PkHW99l2ytIktO/aYPEbSNNxsPjPK23ZmKejunevKFMjTZLgN1x
-         EiAvDmz5LL9nMaoIGeR0t8PP5Gt2nMBIn/ZK5a0jCPqSVnqxJVMnuts4u5YOqaZCU8UB
-         U4UA==
+        d=tuxon.dev; s=google; t=1798122914; x=1798727714; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gHfppwhMhSjJZtpMRt3Nn0yyojv9g4xJykqxoy1MTqA=;
+        b=j4+tdXDfLe/kfw6umq/BBh5zQD5vlhuOmB+gI0fOM57esulvJzP8oMXor9ZR9JMmdN
+         PfK4M2Gt1soPn9iwK1GN5QoLfVBqQ+afjMIHpGGYNNqzuY2XFjGvufay2cEZYRJO1w5C
+         tWnxfEsu00Cj1DUHIT3GqYJSWWGE7HuH1nkYF9eehKWlJaqS7jLmdUXl+1t5E//kpg8W
+         kVN1ncsj5u6V7C7XkbCLwpeeouce3l1dQdv1byOT/GhrhAbz4M1wwPp4CV1PPirYwhYv
+         26BR2QeKXLgAjO4UNxQaavbAsDtyjewmJpH+TRsEcmVNcfU61uqVyae7UM3GSUxd1It7
+         RcHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798122912; x=1798727712;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FeMX3TFBcNcv2SKl6okx74vjQC8R4gPLIBOBYYNmx/c=;
-        b=08T+pUo+Cv5mYdnXkElYOcTDqkfrIs3uMgkDU0YX/JIt4otcVhDpDoWYXgKM6dDcox
-         ah1kf4sEFdO9OQcFyA00Tu5LvuOWrMMhjuTuULwnrv1tmBA6Z2+ounEe5C2V/fFRJBgW
-         1D1qkFsVb6KdiTP8Y7aey34oqn1kI0g/6j3OyOiNT7xF7oEtrR8apOjax//XkOUF2pCU
-         rxCne1QXjc7Hs+5wcJqLwkLndKPd3vpiIWcl+dxTmGG2ifq2XmTgdu3AaVCk05kjSdk5
-         mPZvHTS+4mrJfrjlcx4bGsPvXVHWrcWvuU075orgmX15OI09Gn9uPL3E7H9t0pgVSEZ4
-         mqWA==
-X-Forwarded-Encrypted: i=1; AL+hErGvdpd+xxiuFW3AuPpCSMXNVp8jZoxfhDTBjEa+XhRF8E33kqyeLnL6wj4zgUggnwAdntE1gz4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHTPQV1N7/TDHr1eRsJcCA5SGg6mZK8vHjZYTHtJ5tpcXIeLjeJ
-	sJT7HG//V1H0B3Pg9xFLsWr1kZiHEMs42CqwBiXGN7GvYB8Zg3IDgO4RGk7AeJodgh8=
-X-Gm-Gg: AZFdTZe+usBDVxbhvgZ+/Yuxtx+LSRquOm5GpWTDtl6R0JjC+xR0jBZEaqr9tptfyNt
-	2ozwt5QLeFufGzrrQAfC5LDJyue0VrGXR32akVqlmYUKeXC0UYkrJwFTH7rjh482oIIpnPXo+Jr
-	vkJTOA9I/aJYzw714C9sAR1roQNiGaryVOcsebZz5AHc0LGT+lLs1tWvxXmEAz9fxdjD7yrr8gr
-	zg17Z9mgOHV/t+vbRyn7CU597AskDJfDGOpdCCqi9Mw6hGCKJfI1xcZILKPXMLYQQS4rfMiw1nn
-	INJTcXmmTxWtYghKmsKYORl1DPOVYclQ+PEN0aPKOGoip+DBQgBnqXT8HTKjt2x8j9qDbGgg3KU
-	DYB6YUZ1z6HmNzljzfqCplHVA2XXL2V7QXzEBw1sAQ7dQlkXAQUcvxdpEF+Vw6eIgQ7jW+YySIg
-	6UbVfzZdJViNbIV8wxpkRYTocaew6PAotj+yEYlSmqJf+RLIpcVE0bC8jB9KYtQU6KE6yR4oeK8
-	onPJtH2Bax+T9Nkc3KqZRVw6BPily1EusXeIoN563SHOyNa0t5xEXgwZVqCmO6etVwsgf/fAF0G
-	2vPui5TnmbKX1ik92/R19G+dOtrLRPQpIeC8yWw6c/+057GI/mwaJu1H4SIaPxREgnZ1Kz7s6Bg
-	a4UlBWQnJy+51aapXcAHtMLLj+yM=
-X-Received: by 2002:a05:6000:4283:b0:4f1:5210:8d0a with SMTP id ffacd0b85a97d-4f152108ea2mr2576220f8f.2.1798122912339;
-        Thu, 24 Dec 2026 06:35:12 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798122914; x=1798727714;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gHfppwhMhSjJZtpMRt3Nn0yyojv9g4xJykqxoy1MTqA=;
+        b=QAB3S27XhSB+zm1Izzb/gO2CvzFYPZ/DggcsXZMyB6ODVCTMUkbauWXiVqEdrXGBG7
+         l2UI9TKCJKAupRxBWScSh7ftXXMCvKOD3Ppz0QWYBr7tVHR8hCovnleZaEnYr6lEIBBd
+         xWBUeKwjZp0O05s40CSJxJemeYEUr2DJySs3It7se0+3tPQAK+xjFRqtDzrG0sUaM8JD
+         YV/I1AD1rHv/JYOnBrhyQXeK4dd0EqbSzV3bMSCWxS6VZgjUKomAns+tH0GVdnPWRay4
+         iP5tF4+yEE8Rc+I9Ed3jlBf2+nWgwEBNYexn47sk3EHODB4uDASMIfoofljLEggtLeaP
+         1otg==
+X-Forwarded-Encrypted: i=1; AL+hErHvWgTXR6vCmGppo16Sk9V4ZuO3gPOtaArzZfCdOUuXa5ZQlp7IY6lmtPQuFbIurJKTMtIzvVE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFwdBLngnSBnl1Ue12ahSmMoRIsBGmvaA4iiwRV7YZA3dYPWeYe
+	HfrtSXfpzw8o8imWlRKGX3n7XSjvh67tW4RpQ4qGRgqGBTRYD6fiTpEGldn8EITYBdU=
+X-Gm-Gg: AZFdTZfzhgblVsysTrRtRVAB8KbdO0NjS4NQO9HQu1hryVgnZP62ktfxGa2ITHUTIvC
+	UsM4o1eCIL03dQIiKE9gjYn+ohEymlrxpyd6WpCN27UAaxCoJPXoQ9wWRSO2DyLZZ5pyrwRIYsi
+	Ya+REVEbYx+WTmRdbJCZH9gQOtMXi+w5wyxmv0d6K34vd9Vd9pS9JWsVyDmjPa4Hy30E/uSluBG
+	WhQNFr1duhm/8rGlEuPQaq8qxssk3m1zoPycBC5A9ZCKcpA/H5VQH72riQNcLjh2c5jbH57hZYR
+	5o4xWQYR7yGIirlvLBVp+Yiar7knrS5c1uSlGKe6SIxjn4lQ9HcclQn2lAjG55Ycpms27+ifxCB
+	X0BUDV7MT5s13I0IclzX5tlZH6wxcoCAvFw0Ot36iM6GeTY6PoZaZDuY4qF+xou7llO8Pfw2yp/
+	x067rmJxL9QyYVJFmXaqjO17i0YZEUzAwnFJT/BLp6Z1+52hvmXnQ/vBp1WgGTlW+/DS8Vvwclo
+	OfshB25q7eqfzJhvyISD9pPV+MAsXn2oN3dgKsElagX5SjjyN5y/T8OZt6C8WBTgFLctn8Vj7m4
+	HtJIpcLkqn0Q57eUY5LJmyvUBhO34eHdXhFMO9yMBKAjOw6ojL46T93avdzqlZQll/d3e2Q7vvf
+	gM90/88ZpLmASdr8CRck1DrpICBY=
+X-Received: by 2002:a05:600c:4e08:b0:4bc:36a1:e30e with SMTP id 5b1f17b1804b1-4bdcf8bffbfmr146974555e9.31.1798122914205;
+        Thu, 24 Dec 2026 06:35:14 -0800 (PST)
 Received: from claudiu-TUXEDO-InfinityBook-Pro-AMD-Gen9.. ([2a02:2f04:6106:d400:dc87:53ff:bc66:8841])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff4c22bf5sm20929326f8f.54.2026.12.24.06.35.10
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff4c22bf5sm20929326f8f.54.2026.12.24.06.35.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 06:35:11 -0800 (PST)
+        Thu, 24 Dec 2026 06:35:13 -0800 (PST)
 From: Claudiu Beznea <claudiu.beznea@tuxon.dev>
 X-Google-Original-From: Claudiu Beznea <claudiu.beznea@kernel.org>
 To: biju.das.jz@bp.renesas.com,
@@ -96,9 +94,9 @@ Cc: claudiu.beznea@tuxon.dev,
 	linux-sound@vger.kernel.org,
 	linux-renesas-soc@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 1/6] ASoC: renesas: rz-ssi: Fix channel swap
-Date: Thu, 24 Dec 2026 16:34:42 +0200
-Message-ID: <20261224143447.519469-2-claudiu.beznea@kernel.org>
+Subject: [PATCH 2/6] ASoC: renesas: rz-ssi: Fix period elapsed reporting with a single period
+Date: Thu, 24 Dec 2026 16:34:43 +0200
+Message-ID: <20261224143447.519469-3-claudiu.beznea@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261224143447.519469-1-claudiu.beznea@kernel.org>
 References: <20261224143447.519469-1-claudiu.beznea@kernel.org>
@@ -111,205 +109,72 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 
-Commit 52a525011cb8 ("ASoC: renesas: rz-ssi: Fix channel swap issue in full
-duplex mode") fixed the channel swap issue by detecting full duplex when
-both streams are open. The first triggered stream only records that it was
-triggered (one_stream_triggered), so that both TX and RX streams are
-enabled together when the second one is triggered.
+In PIO mode rz_ssi_pointer_update() reports a period by comparing the
+index of the current period, buffer_pos / period_size, with the index
+saved at the previous report. With a single period per buffer, which
+rz_ssi_pcm_hardware allows (periods_min = 1), buffer_pos always stays
+below period_size, so the index is always 0 and snd_pcm_period_elapsed()
+is never called. The application is never woken up and its read or
+write eventually fails with -EIO.
 
-The problem with this approach is that it allows only full duplex for the
-linked streams or half duplex. Some applications may fail with this
-approach (e.g. alsabat).
+Count the frames transferred in the current period instead, and report
+a period each time a whole one has been transferred.
 
-The channel swap issue that commit 52a525011cb8 ("ASoC: renesas: rz-ssi:
-Fix channel swap issue in full duplex mode") addressed comes from the TX
-start in DMA mode. As shown in Figure 35.25 "Generation Timing of Transmit
-Data Empty Interrupt" of the RZ/G3S hardware manual Rev.1.30, setting
-SSIFCR.TIE enables the transmit data empty request, which triggers the DMA
-transfers to the TX FIFO. TEN is set right after TIE, so if the DMA has
-only queued the left sample by then, the transmitter sends it in the left
-slot, the right slot underruns, and the right sample that follows goes out
-in the next left slot. From then on every sample is sent one slot late,
-i.e. the channels are swapped.
-
-Another problem that leads to channel swaps is reconfiguring the SSIF
-before it has actually started. The RZ/G3S HW manual, Rev.1.30, section
-35.4.1.1 Control Register (SSICR), note 2, explicitly states: "For example,
-after enabling operation, make sure that SSISR.IIRQ = 0 and after disabling
-operation, make sure that SSISR.IIRQ = 1".
-
-When switching to full duplex, the SSIF goes from one direction active (TX
-or RX), to stopped, and then to TX+RX active. This is most visible with
-linked PCM streams, where the second trigger arrives a few microseconds
-after the first one. Without waiting for SSISR.IIRQ = 0 after enabling
-TX/RX, the stop issued by the second trigger may see SSISR.IIRQ still set
-from before the start and proceed while the SSIF is still starting.
-Experimentally, this leads to channel swaps. Wait for SSISR.IIRQ = 0 after
-enabling TX/RX, as the manual requires.
-
-In DMA mode, wait for at least one whole frame to be in the TX FIFO before
-enabling the transmitter. Also, after enabling TX/RX, wait for the SSIF to
-actually start (SSISR.IIRQ = 0) before continuing. With the root cause
-fixed, start a stream immediately, even when the other one is already
-running, as was done before commit 52a525011cb8 (“ASoC: renesas: rz-ssi:
-Fix channel swap issue in full duplex mode”).
-
-Another problem with full-duplex is that rz_ssi_start() reads SSICR at the
-beginning and writes the value back after adding the interrupt enables of
-the new stream. When a stream is started while the other one is already
-running (half to full duplex transition), the value read still has TEN or
-REN of the running stream set, as it is never cleared. The first SSICR
-write therefore re-enables the running direction, and SSIFCR, including the
-TFRST/RFRST FIFO reset bits, is written right after it while the SSI is not
-idle.
-
-According to the RZ/G3S hardware manual Rev.1.30, section 35.4.1.3 "FIFO
-Control Register (SSIFCR)", note 1, the FIFO reset bits may only be changed
-while the SSI is idle. Changing them while TX/RX is enabled, doesn't
-guarantee the operation.
-
-For this clear TEN/REN from the cached SSICR value and set it back only
-with the last SSICR write, once both FIFOs are configured.
-
-Fixes: 52a525011cb8 ("ASoC: renesas: rz-ssi: Fix channel swap issue in full duplex mode")
+Fixes: 03e786bd4341 ("ASoC: sh: Add RZ/G2L SSIF-2 driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 ---
- sound/soc/renesas/rz-ssi.c | 68 +++++++++++++++++---------------------
- 1 file changed, 31 insertions(+), 37 deletions(-)
+ sound/soc/renesas/rz-ssi.c | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
 diff --git a/sound/soc/renesas/rz-ssi.c b/sound/soc/renesas/rz-ssi.c
-index b9ce2a8c4885..8bdffb48df4d 100644
+index 8bdffb48df4d..2dde30a20b5c 100644
 --- a/sound/soc/renesas/rz-ssi.c
 +++ b/sound/soc/renesas/rz-ssi.c
-@@ -132,12 +132,6 @@ struct rz_ssi_priv {
- 	bool bckp_rise;	/* Bit clock polarity (SSICR.BCKP) */
- 	bool dma_rt;
+@@ -89,7 +89,7 @@ struct rz_ssi_stream {
+ 	struct rz_ssi_priv *priv;
+ 	struct snd_pcm_substream *substream;
+ 	int fifo_sample_size;	/* sample capacity of SSI FIFO */
+-	int period_counter;	/* for keeping track of periods transferred */
++	int period_frames;	/* current frame position in the period */
+ 	int buffer_pos;		/* current frame position in the buffer */
+ 	int running;		/* 0=stopped, 1=running */
  
--	struct {
--		bool tx_active;
--		bool rx_active;
--		bool one_stream_triggered;
--	} dup;
--
- 	/* Full duplex communication support */
- 	struct {
- 		unsigned int rate;
-@@ -342,17 +336,19 @@ static void rz_ssi_set_idle(struct rz_ssi_priv *ssi)
- static int rz_ssi_start(struct rz_ssi_priv *ssi, struct rz_ssi_stream *strm)
+@@ -202,7 +202,7 @@ static void rz_ssi_stream_init(struct rz_ssi_stream *strm,
+ 			       struct snd_pcm_substream *substream)
  {
- 	bool is_play = strm->substream->stream == SNDRV_PCM_STREAM_PLAYBACK;
-+	struct rz_ssi_stream *other = is_play ? &ssi->capture : &ssi->playback;
- 	bool is_full_duplex;
--	u32 ssicr, ssifcr;
-+	u32 ssicr, ssifcr, tmp;
+ 	rz_ssi_set_substream(strm, substream);
+-	strm->period_counter = 0;
++	strm->period_frames = 0;
+ 	strm->buffer_pos = 0;
  
--	is_full_duplex = ssi->dup.tx_active && ssi->dup.rx_active;
-+	is_full_duplex = rz_ssi_is_stream_running(other);
- 	ssicr = rz_ssi_reg_readl(ssi, SSICR);
- 	ssifcr = rz_ssi_reg_readl(ssi, SSIFCR);
- 	if (!is_full_duplex) {
- 		ssifcr &= ~0xF;
--	} else if (ssi->dup.one_stream_triggered) {
-+	} else {
- 		rz_ssi_reg_mask_setl(ssi, SSICR, SSICR_TEN | SSICR_REN, 0);
- 		rz_ssi_set_idle(ssi);
-+		ssicr &= ~(SSICR_TEN | SSICR_REN);
- 		ssifcr &= ~SSIFCR_FIFO_RST;
+ 	strm->oerr_num = 0;
+@@ -442,7 +442,6 @@ static void rz_ssi_pointer_update(struct rz_ssi_stream *strm, int frames)
+ {
+ 	struct snd_pcm_substream *substream = strm->substream;
+ 	struct snd_pcm_runtime *runtime;
+-	int current_period;
+ 
+ 	if (!strm->running || !substream || !substream->runtime)
+ 		return;
+@@ -455,10 +454,10 @@ static void rz_ssi_pointer_update(struct rz_ssi_stream *strm, int frames)
+ 	if (strm->buffer_pos == runtime->buffer_size)
+ 		strm->buffer_pos = 0;
+ 
+-	current_period = strm->buffer_pos / runtime->period_size;
+-	if (strm->period_counter != current_period) {
++	strm->period_frames += frames;
++	if (strm->period_frames >= runtime->period_size) {
++		strm->period_frames %= runtime->period_size;
+ 		snd_pcm_period_elapsed(strm->substream);
+-		strm->period_counter = current_period;
  	}
- 
-@@ -380,22 +376,39 @@ static int rz_ssi_start(struct rz_ssi_priv *ssi, struct rz_ssi_stream *strm)
- 	rz_ssi_reg_writel(ssi, SSICR, ssicr);
- 	rz_ssi_reg_writel(ssi, SSIFCR, ssifcr);
- 
-+	if ((is_play || is_full_duplex) && rz_ssi_is_dma_enabled(ssi)) {
-+		unsigned int channels = ssi->hw_params_cache.channels;
-+		int ret;
-+
-+		/* Wait for the DMA to transfer at least a frame in the TX FIFO. */
-+		ret = readl_poll_timeout_atomic(ssi->base + SSIFSR, tmp,
-+						((tmp >> SSIFSR_TDC_SHIFT) & SSIFSR_TDC_MASK) >=
-+						 channels,
-+						1, 100);
-+
-+		if (ret) {
-+			dev_err(ssi->dev, "DMA failed to fill the TX FIFO, TDC=%u\n",
-+				(tmp >> SSIFSR_TDC_SHIFT) & SSIFSR_TDC_MASK);
-+			return ret;
-+		}
-+	}
-+
- 	/* Clear all error flags */
- 	rz_ssi_reg_mask_setl(ssi, SSISR,
- 			     (SSISR_TOIRQ | SSISR_TUIRQ | SSISR_ROIRQ |
- 			      SSISR_RUIRQ), 0);
- 
- 	strm->running = 1;
--	if (!is_full_duplex) {
--		ssicr |= is_play ? SSICR_TEN : SSICR_REN;
--		rz_ssi_reg_writel(ssi, SSICR, ssicr);
--	} else if (ssi->dup.one_stream_triggered) {
-+	if (is_full_duplex)
- 		ssicr |= SSICR_TEN | SSICR_REN;
--		rz_ssi_reg_writel(ssi, SSICR, ssicr);
--		ssi->dup.one_stream_triggered = false;
--	} else {
--		ssi->dup.one_stream_triggered = true;
--	}
-+	else
-+		ssicr |= is_play ? SSICR_TEN : SSICR_REN;
-+
-+	rz_ssi_reg_writel(ssi, SSICR, ssicr);
-+
-+	if (readl_poll_timeout_atomic(ssi->base + SSISR, tmp,
-+				      !(tmp & SSISR_IIRQ), 1, 100))
-+		dev_warn_ratelimited(ssi->dev, "timeout waiting for SSI start\n");
- 
- 	return 0;
- }
-@@ -791,29 +804,11 @@ static int rz_ssi_dai_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
- 	return 0;
  }
  
--static int rz_ssi_startup(struct snd_pcm_substream *substream,
--			  struct snd_soc_dai *dai)
--{
--	struct rz_ssi_priv *ssi = snd_soc_dai_get_drvdata(dai);
--
--	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
--		ssi->dup.tx_active = true;
--	else
--		ssi->dup.rx_active = true;
--
--	return 0;
--}
--
- static void rz_ssi_shutdown(struct snd_pcm_substream *substream,
- 			    struct snd_soc_dai *dai)
- {
- 	struct rz_ssi_priv *ssi = snd_soc_dai_get_drvdata(dai);
- 
--	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
--		ssi->dup.tx_active = false;
--	else
--		ssi->dup.rx_active = false;
--
- 	ssi->dmas[substream->stream] = NULL;
- }
- 
-@@ -909,7 +904,6 @@ static const u64 rz_ssi_dai_selectable_formats =
- 
- static const struct snd_soc_dai_ops rz_ssi_dai_ops = {
- 	.probe		= rz_ssi_dai_probe,
--	.startup	= rz_ssi_startup,
- 	.shutdown	= rz_ssi_shutdown,
- 	.trigger	= rz_ssi_dai_trigger,
- 	.set_fmt	= rz_ssi_dai_set_fmt,
 -- 
 2.43.0
 
