@@ -1,70 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798108417;
-	b=CRGrOIsZ4xT0YHz/Etjg/zn/AI93nyJNVhFDbbfFB3zAsxFqpXZXWltHWmU6DTyV3DtY
-	 FV3N4q/7XdTeALGMvPSPqjytIb6JP1VK8VujQ7BGank7v+biw7GatHjtX4d1LPLjYRCh8
-	 ocTmgcSxVc1ZANoG0eZC8dKJdrs5Q3ERWYJGKTVXBv6L2wcKXdVkYv9RPGil9D4vGc5ht
-	 PycufsrNLaintr4ZhDWCCV3fkx0LLA6dFA4UtPh4zJE5uw0VRisdiqiKczVBnTaJjpZ9s
-	 OKGXl6sU85gxllI7QWYxj+mpWd4BR5IX94t2KS/TvQcRyyso+h5TjbpzvHxoqCkol7A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108417;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=yX3/M4ffj7hqfQZGeriNjRx4b0QbhoAIh80YBDg8Y7s=;
-	b=M8jAHjX/PGbUnTI366A6cBRrfIOtGRK755zOKuxMpqBFANXPBTze8JY1gWKQi0mQvB1K
-	 WEBoIP/tiQnaiy5SCCimM6dGX0v2d0dVJkqBXzppoZkdVoTVehQK629uduFPYt4hdmuMq
-	 DDML2FOlFUWid22h49GaUM6kmGhvUI5LBtMBdMEwAwFwr2nyCwu5/JT7lPiYqTEg7X0Xv
-	 VaJ975CqzNBeTL4kqe/m6HDZw1hpZRIM83YP766X6HhlfVHluE1UJAgw0lDvRF5rk+zOT
-	 UyKAmKJndlhZjFPcTQbyLM7IrpOD4De2MtCzpyZDkbRoDwrDcp70VwrwLfJRZKSGzTg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lucianonery.dev;
-	spf=pass smtp.mailfrom=lucianonery.dev;
-	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=R02HIyxC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
-Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798109069;
+	b=QfbVIUGPC+5mJG2uAWKBsp2g3HotH2iIq4Uv9m+awRBYheNsEZJ/DUitOA9KZjVDMNrE
+	 ke6UGtoN23wm8R82EjYRWYzmHJqDhe6we7dHWUkGqcHMT9U3fbkovx4FLzUjLK51fCfkP
+	 4pCwFkkb4KM6y4O9PdqNVyFNTMtOFDcribG/Ou+9r8ijcvVrT5sCK0vgESt7nEudj9R4A
+	 m6znjdpyiqbPibcneVEaJ28my2Ek99fmn3BGamdlmdJWETRCsvBuZ/lMu0AAaOZVILvgt
+	 orymtCk7bRN60ftL/HmOsH94D4EK1ExpwZFhxKD5/+K4zl7hkt5vxTBu14Sw81L44ig==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109069;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ly6Hi8xpK1hAD2cTlTHcNmOAEd36H7glfp+F7M+RB7A=;
+	b=1HonStYtsSw1nNGoKazTdwz53s+7auC8e2xL71OC+Gh+kDVmQsfrsErQGOpyEfURf34p
+	 w/Eawgskn9e0laz3yn3D0F/L4rrcAft5TPL5cEzlKoItI0KhSpWyZTeb2C59567z9kwdH
+	 tgpsklZX34CJTZtRvw7J9LkF21jT8vt+nw51ENGXyx0+eyZlgD37JRZcFPNXfn4YDVSBB
+	 idtV0Kff/zlmR4Z1bQp44TifA+JVMghNq4XLHjx/raV8kDqzMQh96L4m2dhVy3Pzq9sL9
+	 nL4PJ7AdYk+SAEqy6mCE76hRV28KrtEReASSPtCut3YSpYmUPAKwrt+bd/VnODfr5ew==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rt-net.jp;
+	spf=pass smtp.mailfrom=rt-net.jp;
+	dkim=pass header.d=rt-net.jp header.i=@rt-net.jp header.a=rsa-sha256 header.s=google header.b=WJxgMLJd;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4A6B606A31F;
-	Thu, 24 Dec 2026 10:33:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4A6B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 946F9606A31A
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 10:44:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 946F9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rt-net.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rt-net.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=R02HIyxC
-ARC-Seal: i=1; a=rsa-sha256; t=1798108400; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=IQEB2GL3mqheEeKfDamodiwXJIDcJK8e8bqyV6RyKH828DDFt3wSrQgDI3EPvJpKQ1jxBTToiDIdPcur0R1iUW2tj3xaqnaanFh5KvdzCJTzdUFnPmoZJH//3ujoMO/dxWWRGVkV34t401WJS6qLhCobpt3oUI2c1or3rcKO5P8=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1798108400; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=yX3/M4ffj7hqfQZGeriNjRx4b0QbhoAIh80YBDg8Y7s=; 
-	b=jd4hC171qxppupNKjihz7YGHIapY7ajbZOuE5Qtg8qMTc5oqV4ujZAZ2OqbasQkpPxGLIx7BIqttB0Z91J5vZgMQCbRJSfjeec9/ZZh/ujqX3Foc2C15geTCXuV6Le8HvgL8uCzeqR2cbXVeCLZWKpxvbDi2Zm05FIE29rvgxUo=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=lucianonery.dev;
-	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
-	dmarc=pass header.from=<luciano@lucianonery.dev>
-DKIM-Signature: a=rsa-sha256; b=R02HIyxC18ZcLBXKc5hU/kVaxno5GI0UNGiFTfaqWyrcgwpQANY2vyoeVOsrCCVS438N23+qoomsg60YSKhDvDORYSRouLCyutOsBW8sZH+dLAcrGp8lRuAqMhFOFUxdBZ+d6SZMJOHUXPp1xEeiIZKtR4eWlxS/LoIWHP1q5f4=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=yX3/M4ffj7hqfQZGeriNjRx4b0QbhoAIh80YBDg8Y7s=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1798108398410538.1248393966462;
-	Thu, 24 Dec 2026 11:33:18 +0100 (CET)
-From: Luciano Nery <luciano@lucianonery.dev>
-To: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com
-Cc: justin.iurman@gmail.com,
-	andrea.mayer@uniroma2.it,
-	willemb@google.com,
-	horms@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=rt-net.jp header.i=@rt-net.jp header.a=rsa-sha256 header.s=google header.b=WJxgMLJd
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38ab8092b33so4353477eec.1
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 02:44:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rt-net.jp; s=google; t=1798109067; x=1798713867; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ly6Hi8xpK1hAD2cTlTHcNmOAEd36H7glfp+F7M+RB7A=;
+        b=WJxgMLJdQqgz/L7d7lUtXjENvSZrDJ0gZOvVk88UgSvXyzP9ZyFMaQXBqaKXIHXMmy
+         aKPew3Oqqs70xvhUj5yu3lofp3JUTtsDOtWakOGFv22ryRt7OxWJ7nCVlzEtIYgO49Sn
+         MF/yiy8Qr2fcIbCjRNCu1u5khuhqQLYAefCw8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798109067; x=1798713867;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ly6Hi8xpK1hAD2cTlTHcNmOAEd36H7glfp+F7M+RB7A=;
+        b=Q29c1Jk0GNcgsyh6WoqiTQxNFCHkIIOmHJBevyA7WVX2LwQn/Kb51G9SU/jgmkcSDG
+         wRpdPRMH75sHUo+z1t2EwjRChTrlyrQVtnwioDsWfEGAOz6CTD0UNXWFhoJohMhxwduO
+         A6XMmczQSYnbt5UIGqRLLEa0Kac2Tuai21oAM0E5xiCJhosDNIus68yHWdJtrhQH2juH
+         C0uVA3Y1TKE9p/0bJofofLCfrH8CBHKvB3XmJpb7jj/VW9sM7WZhxGLIPShgNnJZ3PQi
+         FecBMhgxa3A2oSCGOG4H2frTFuzsxzZIS9reHTZtIDbitM5v+u4+4AYwOIq9snOMHKjD
+         lQ/A==
+X-Forwarded-Encrypted: i=1; AL+hErGHZIxv9QOL9pEjr1muN4HixlTp9gh41a4aOoiyB4vyhqimgHGS02Kypf+G2RLpBq0d9fpKcFc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKsrhY3ytUSiG7EcXToJlsU0ZACDmr+a6di3vsvsir83YFXLLY
+	+Yvb5/YSRGAxGurxyKq4vMLDEJlXnSeQ8JXWR0RPXvPOc4ZYjs7mUcnSy3KEuFLbpl61ZKBdJq5
+	DG4Vr
+X-Gm-Gg: AZFdTZc8Wp9TPzW1tkTv8fRxToZWROVNDPTXc25brf9OdiUyM9QheGnTKVik/OImHcI
+	CZbIkxnThrJ6H5kSRhbwZmzXHBonpGytn4CEWw+LYV62p9wKNlRQOheE7XO0xcebTVJv3tyjMZk
+	Gkwh4nXeCtIHlBnv2biipsJV24NLGJyZaMvYQizXRlvoQ0xJi7im6ZKsDMEKHchw/V8J2AhE+u8
+	AhA7DrrlE+MFBWYVfgUISXY2GDlsRD2Rdp3nTFi7vX+rfz+w6mOillPWosFKYHKooLiCWA0jEMk
+	EjtLDFMEwMgglGJFUIHkxB/zSfyrOjevbDzqLNrZ4ryzMnzynAdCDJ7FJbh870ul4bJ1sB1WYrQ
+	a3z56WR6K8t2yOk1HSdn611pugsgolcd0//HH8VkzwMYcw2/6SGsqo9vMkN2UTN9GJz3nTT65Qk
+	zP8IfM/2Bq5rFvAOj7t/WrlCWTZn1g8Gp8v7309b3myK/fXz9uj0njYwd3q7RXbvZdF4KU4wUEJ
+	GTBcagdzBip5hptSuihBZ5XvXOr4stda1GRRiBCIpuxZ0MBg0vcaZc8AGYFrdvNW2s2h9h1s3sG
+	ogs8h4RTkUJZNkKBwrfITY2rvh+ckyfneb77k/QZbbdgdStIKoacQyErIuh0cgpHqUmUyA/CoEA
+	Yx2whD3fx2W9WA/fRO0HLtd/V/A==
+X-Received: by 2002:a05:7300:f60b:b0:387:4916:5f2c with SMTP id 5a478bee46e88-38b27958d57mr11186537eec.31.1798109066518;
+        Thu, 24 Dec 2026 02:44:26 -0800 (PST)
+Received: from raspberrypi.flets-east.jp ([2001:f70:f61:7a00:e65f:1ff:fe91:395c])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394451sm52797268eec.26.2026.12.24.02.44.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 02:44:26 -0800 (PST)
+From: Noriaki Nakagawa <n.nakagawa@rt-net.jp>
+To: mkl@pengutronix.de,
+	mailhol@kernel.org
+Cc: linux-can@vger.kernel.org,
+	Noriaki Nakagawa <n.nakagawa@rt-net.jp>,
 	stable@vger.kernel.org
-Subject: [PATCH net 1/2] ipv6: ioam6: fix entries missing from namespace and schema dumps
-Date: Thu, 24 Dec 2026 10:33:15 +0000
-Message-ID: <20261224103316.1996102-2-luciano@lucianonery.dev>
+Subject: [PATCH] can: gs_usb: add VID/PID for the RT Corporation RT-candleLightFD
+Date: Thu, 24 Dec 2026 19:44:04 +0900
+Message-ID: <20261224104413.11444-1-n.nakagawa@rt-net.jp>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261224103316.1996102-1-luciano@lucianonery.dev>
-References: <20261224103316.1996102-1-luciano@lucianonery.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,105 +96,52 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
 
-ioam6_genl_dumpns() and ioam6_genl_dumpsc() take the next entry from the
-hash table walk before they know that it fits in the skb. When it does
-not fit, the walk has already moved past it, so the next call continues
-with the entry after it. One entry is lost at every skb boundary, and the
-dump still reports success.
+Add the USB VID/PID of the RT Corporation RT-candleLightFD, a USB to
+CAN FD adapter based on the STM32G0B1 which runs a derivative of the
+candleLight firmware.
 
-Peek at the entry instead, and only advance the walk once the entry is in
-the skb.
+Tested by applying the same change to the v6.18.34 driver: the adapter
+is now probed without registering the ID via new_id, and only the CAN
+interface is bound, not the DFU interface. On the current development
+tree the change has been compile-tested only.
 
-Also return -EMSGSIZE when genlmsg_put() fails, as that only means that
-the skb is full. The current -ENOMEM ends the whole dump with an error.
+The patch, this changelog and the test script were prepared with the
+help of an AI coding assistant (Claude, claude-opus-5-6).
 
-The bug was found with the help of an AI coding assistant, which also
-helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
-Mythos 5.2 subagents.
-
-It was validated on an unmodified kernel in QEMU, with a script that
-adds entries over generic netlink in a new network namespace, dumps them
-and compares the IDs:
-
-  entries                 receive buffer   dumped before   after
-  1500 namespaces         32 KB            1499            1500
-  1500 namespaces         4 KB             146, -ENOMEM    1500
-  100 1020-byte schemas   32 KB            97              100
-  100 1020-byte schemas   8 KB             88              100
-
-Fixes: 8c6f6fa67726 ("ipv6: ioam: IOAM Generic Netlink API")
 Cc: stable@vger.kernel.org
-Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
+Signed-off-by: Noriaki Nakagawa <n.nakagawa@rt-net.jp>
 ---
-pls dont judge me for the AI, I already got another model, but I didn't
-want to throw away the limits we got for Christmas and already had
+ drivers/net/can/usb/gs_usb.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
- net/ipv6/ioam6.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
+index 2561bb0fb..f28e8a743 100644
+--- a/drivers/net/can/usb/gs_usb.c
++++ b/drivers/net/can/usb/gs_usb.c
+@@ -46,6 +46,9 @@
+ #define USB_CANNECTIVITY_VENDOR_ID 0x1209
+ #define USB_CANNECTIVITY_PRODUCT_ID 0xca01
+ 
++#define USB_RT_CANDLELIGHTFD_VENDOR_ID 0x2b72
++#define USB_RT_CANDLELIGHTFD_PRODUCT_ID 0x0016
++
+ /* Timestamp 32 bit timer runs at 1 MHz (1 µs tick). Worker accounts
+  * for timer overflow (will be after ~71 minutes)
+  */
+@@ -1821,6 +1824,8 @@ static const struct usb_device_id gs_usb_table[] = {
+ 				      USB_XYLANTA_SAINT3_PRODUCT_ID, 0) },
+ 	{ USB_DEVICE_INTERFACE_NUMBER(USB_CANNECTIVITY_VENDOR_ID,
+ 				      USB_CANNECTIVITY_PRODUCT_ID, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(USB_RT_CANDLELIGHTFD_VENDOR_ID,
++				      USB_RT_CANDLELIGHTFD_PRODUCT_ID, 0) },
+ 	{} /* Terminating entry */
+ };
+ 
 
-diff --git a/net/ipv6/ioam6.c b/net/ipv6/ioam6.c
-index 943861a5581e..5151eb6ee619 100644
---- a/net/ipv6/ioam6.c
-+++ b/net/ipv6/ioam6.c
-@@ -208,7 +208,7 @@ static int __ioam6_genl_dumpns_element(struct ioam6_namespace *ns,
- 
- 	hdr = genlmsg_put(skb, portid, seq, &ioam6_genl_family, flags, cmd);
- 	if (!hdr)
--		return -ENOMEM;
-+		return -EMSGSIZE;
- 
- 	data32 = be32_to_cpu(ns->data);
- 	data64 = be64_to_cpu(ns->data_wide);
-@@ -277,7 +277,7 @@ static int ioam6_genl_dumpns(struct sk_buff *skb, struct netlink_callback *cb)
- 	rhashtable_walk_start(iter);
- 
- 	for (;;) {
--		ns = rhashtable_walk_next(iter);
-+		ns = rhashtable_walk_peek(iter);
- 
- 		if (IS_ERR(ns)) {
- 			if (PTR_ERR(ns) == -EAGAIN)
-@@ -296,6 +296,9 @@ static int ioam6_genl_dumpns(struct sk_buff *skb, struct netlink_callback *cb)
- 						  IOAM6_CMD_DUMP_NAMESPACES);
- 		if (err)
- 			goto done;
-+
-+		/* Only move on once the entry is in the skb */
-+		rhashtable_walk_next(iter);
- 	}
- 
- 	err = skb->len;
-@@ -401,7 +404,7 @@ static int __ioam6_genl_dumpsc_element(struct ioam6_schema *sc,
- 
- 	hdr = genlmsg_put(skb, portid, seq, &ioam6_genl_family, flags, cmd);
- 	if (!hdr)
--		return -ENOMEM;
-+		return -EMSGSIZE;
- 
- 	if (nla_put_u32(skb, IOAM6_ATTR_SC_ID, sc->id) ||
- 	    nla_put(skb, IOAM6_ATTR_SC_DATA, sc->len, sc->data))
-@@ -463,7 +466,7 @@ static int ioam6_genl_dumpsc(struct sk_buff *skb, struct netlink_callback *cb)
- 	rhashtable_walk_start(iter);
- 
- 	for (;;) {
--		sc = rhashtable_walk_next(iter);
-+		sc = rhashtable_walk_peek(iter);
- 
- 		if (IS_ERR(sc)) {
- 			if (PTR_ERR(sc) == -EAGAIN)
-@@ -482,6 +485,9 @@ static int ioam6_genl_dumpsc(struct sk_buff *skb, struct netlink_callback *cb)
- 						  IOAM6_CMD_DUMP_SCHEMAS);
- 		if (err)
- 			goto done;
-+
-+		/* Only move on once the entry is in the skb */
-+		rhashtable_walk_next(iter);
- 	}
- 
- 	err = skb->len;
+base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
 -- 
 2.47.3
 
