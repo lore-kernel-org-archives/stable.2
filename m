@@ -1,88 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798117302;
-	b=b772eJmPaDt9NPGD35P7CuaLa8ZNbRNJDcB9XdP39p0Brgl/z6kpXGHsXQe0ed+K4Kft
-	 CvTofhGBebmmfvnhPP3jwU9Ac7To1sjK6s5jepsBct5iUd/y+ETDqAB/haclzhiG8ztSv
-	 XEvBqnqrKosnFSGptf7GZHF7dvhzBfZVC1uyQe2fYyoPiYIwU+tm1dDUfp563tB9RAO0A
-	 z6PdSoVRGcfaiXt1JJNadhVj/VZm/YbL5hFddwe9k6qmJJxlgOKv1MmD+sMDXlBG/ICc8
-	 YKOKzkewWuKrhS7U2Bth4S8tbhzzW/xOG47Tr/Vcz0veDu7SQ0fsr7G75SR2SFB3PJA==
+	t=1798117378;
+	b=GMgAsYFas7xVcv40V7zcSSEs87uh58Lf5rzYd4NElb2I75ll1w3FFnvfmIcxp9u0Yh9o
+	 /mAmOQZ5tjyRzAwOkg8eLydjvzx7wD39P9Funr4mhXtFErugEq2HJKmqNYroi+dqWJxWO
+	 /5rrbN9/lQWv0RAWVrT4QsJB1rb86RjrzpAaaHNsctkQYHbaomIR8cBsdBPBAB4+z3SPn
+	 +g9A7qa1nPFLgN+hp+mlRNtlHxC/EGPXIZsNvnH2O8zUcq4r53pE7vdwM54YS3IIAua3K
+	 XlmtiWtVYsyQPWMvS4QXGqmbYUY/FB0me32BcEaZTm1CNaYQzsOA7rhuBFAZBAXBgQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798117302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798117378;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2dHvLKgXX1MGigxCSRG/sw3V+B3J70dnUfSHBaRTjfM=;
-	b=hOkJud5Mk0YI4iUxiqCtiosnd3XexiYIZ5K2MPfgh96lBB3wR2fRh/2saipJHPjGXxeF
-	 bAUZlXXZ7xLsItaZoVzhM6xbvewCuBzjUIJYWGaQVTPhRLoIzrugqAdDDU4kd/hNj40jw
-	 wEuipBygo9yEu5cYfI6vPda5GMzfTp1dPT8KW9ekTOK/Iz2ScKhg4vVl8hFD2YKLZUEcR
-	 X/K/AcZ8AZO6tK2NKI5TKOhz/C8jTse/H7vZtHZWYdbxObiz1UNSpFi53T5tH03pCuXxW
-	 7E6QIa2eY6YuzSLj/+azUC39AvNKjyLDt34loL5FEfu5O6s6Ka1D3zvFwNfz/gwLwpw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IhTfzv9tyWLFuRUZkbO8nZ5UxRgU/MTrMQ+YeiF5kr0=;
+	b=TxWsBlUAJvOQ3xmXvm4gc7r7ca1GbNzUS4sMcGIifvLulcXbN1rjZuUCsNytgCh9kBD5
+	 umSFRUkm/4Hwi0TYnEuY6GB+x2sqqZsyivYRP9FAvx1Jk8LdfX5dLZieLNWCIkEUg2Cka
+	 iaJal3+5CdmzBoxg+XDcHRRw4cc2kBeTPHokgNakMQy4/xqNJP6jxgWXJ2ZLzHfyBRlet
+	 nJAITvF1uLXw0qtaGjJV+Qq3dTVDCHrB4Y+GaB80Yfdt8pNxTEMc6H7CS5J5GVQthW+Mt
+	 U0l/X8ac3rH89k65GCndgfcrkIZ/FZTbQppi22kn2k0pqJti930TYANjBLt2Ah4tfJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Nr7jlE0p;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c2l8xJIR;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C3B606A322
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 13:01:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3C3B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2B82606A31F
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 13:02:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2B82606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Nr7jlE0p
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso27027545e9.3
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 05:01:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c2l8xJIR
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a456f1491so600574eec.1
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 05:02:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798117300; x=1798722100; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2dHvLKgXX1MGigxCSRG/sw3V+B3J70dnUfSHBaRTjfM=;
-        b=Nr7jlE0pWWnBUPxDP8MVuBINlkXE2Oi/e2rHtv4Asfhja5uWOBT07WJjJNOkOIYcPZ
-         5zJv3wPVkr6G5g90sBK8sarCiqRn9WxWhPvLMUKC10Yt8dzfSInmByob5ejsvz8r8QqW
-         8rhdDly13qr6K0ldzv8v6zgj0zv57bATS+lVejTYSzs8dZmg7x5VWIhtd2ZBaawqawUz
-         8rEA6pshLCGJNhBCa5R1D9s6+Zcbxvca4rdyVC/tEGFZQEBH8hTynMCUp00P/NGwOP2G
-         45KA14Ra+CbTlVpz/cEtH1HO3hWf3W7Dovqz89xhbkXfA23T9JjuOdoWXm1KyUZA0lHB
-         JTfQ==
+        d=gmail.com; s=20260707; t=1798117377; x=1798722177; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IhTfzv9tyWLFuRUZkbO8nZ5UxRgU/MTrMQ+YeiF5kr0=;
+        b=c2l8xJIRwqKugTJxhgtf/fbAkvnb3aLNl2ul8k7Gur3T5DIw7MeGjPP+gff9KU0R9u
+         7cchmK3lmup+JWEnXNppe9+DB7eqflXpINCoMITx/1FdwY1bVhJNm8XTrpNVtKSaAuK+
+         +HdwEPAjkivXBzunWoDTSwO3gp9ErMtGy7rdm43FX5OPs7ZKhvLnH73Bzyyi0Ee8Ro1u
+         jZ28PZUhAsgWnmTCo7D4dS8r1xe+zCj/XqRZfSr/uYwNTFHfjvH07HT9mAb0EouheV+Z
+         q4wPDtHGVBnlSFwrlrhPxZkQfJoTsw0EpZ/Uo5YKnBKoiYAm2u98kDqFnbtARD0YGm78
+         CsIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798117300; x=1798722100;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798117377; x=1798722177;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2dHvLKgXX1MGigxCSRG/sw3V+B3J70dnUfSHBaRTjfM=;
-        b=Crmu/Gj4zQdzq0IZxckoNybB7FaqM6SHr6b32KNCV6diqu46z9bZPz/5HtPVCZogA+
-         A7cjUT71n/3HXCSjLSaSDDEVAYnia7L4bZRWsS3ej1yck9BaLeq1VPhMmb3CX5xQJ7MD
-         cCyT+mg/DG5A72erL6Q+XbDOGeuVGPU3OZ3qFVDmDS7AiEQ1hG/wHhrapuHlWGNcAVTD
-         3DoO4pAB3MuMPLXZIdVGQ/VNbwcLwu7PN61Kbk5V0EOHBxcXyvdLLmshrPf+9drA7pyh
-         gXs9G6DQtXRnaDruM/ECJG9fzu88yuwOMhSPzlJDd66xj8iCOHdvzzh4XDX0oQDRM3A7
-         rHzw==
-X-Gm-Message-State: AB4q+uFvTlgIF6bN+wuDTEW2hi+Hp1Jeowm8+Yy25Oi82YeE8aY1k03n
-	WmXaJraB8h4hYjQcua6V4EW38xJY3NXnp9JUMLzRAudJnUOOa4S6NsRtU1pfbB1+1RU=
-X-Gm-Gg: AZFdTZcGSPVDsE3HLTLj/HtS5Cyd9W5eDRcj/ZCdR4CFWa2J1h6B4Uqm7BGX73hflg5
-	KcUOZqzZu/A3+I4E79kTSgGi26uajU4ywUUG77UwbYNjaanuu9x1NmocvLm/b5kxACPwGs99w0m
-	9BXywRm5Cp0LlNvuXt8Vs8hI3CkAxa7E9XSdCHELt6ka++htT/QWMj07D13sGwRMdghOoALvSeU
-	47wD9juKUGrhN1h/iElbXh1glWYckog3SoUMkA7njLDRZuqXaVx1AqhaXZX1r7Ts9f5S5IjEXUE
-	pSU6dG7nEpghIZWJeDbr2sB5rRkm6phi+NnEpcRA+uM33Eg15wDryfaa5L382YOUncy297sG3O0
-	lvGvfQ+Klx6aMhBdpCKvaLE4ty8g8B48dLZpUvYzKFufyarTqo0QkptIuPUKVOLdGaxwngQOMyf
-	zEoRByewGZp2g8rshFZyHvc809W+XIAFasZzj0YIfsZOGZ/yy0j1gEc5V75X5Jn+dUxg2+AuvuU
-	94sKBYtlboVn/wzD2nhyXGnmD+c09meoZHxnh7Lim6k9vhZrIIaNUA1irotFgIfP1CIFtVsyGNQ
-	AnLTnNOiF7MSaAq5NRS8xi3F3f3/85uOiHU3YD6j2DkTWWZjYtI2Q7OSwbp021ZCNJEut5DOzq1
-	CoEunXduC6h6Kq+u9usU14HQcFQDTzyO795DS4H6xwkZgZfG3mS0vWQSnrbItsfKcatpIiHhPGU
-	HRbazb3I4=
-X-Received: by 2002:a05:600c:4e0b:b0:4bd:9a29:3cee with SMTP id 5b1f17b1804b1-4bdcf8f1f22mr152742425e9.34.1798117299854;
-        Thu, 24 Dec 2026 05:01:39 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59abee659sm113116865ad.46.2026.12.24.05.01.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 05:01:38 -0800 (PST)
-Message-ID: <081d0808-9f2f-4495-be77-77b691e75ad7@clyso.com>
-Date: Thu, 24 Dec 2026 14:01:31 +0100
+        bh=IhTfzv9tyWLFuRUZkbO8nZ5UxRgU/MTrMQ+YeiF5kr0=;
+        b=Z2v1CNNRVZnC8dg2H4cU7PaqfdS6JFGF+BVEWJHarK5/ObBAbfjL0l5SsMCTi85iA1
+         yrHlAGUGZJmtn1xigQaxxqpb6wLWQhawqwVIMIADT8YVzhmlshl7UxA8Vu4TFm146F9t
+         riweMxB3Ke3P3UdC+NRjiOdgdMmeV/36orc80Xh+gg6SzY4yyctzstHm9JgFksybkXDU
+         +l5lf9So2xM+woyaJvin2T2Kc0HMhT2Cv6fu8GazbW8AnRHw4jNrBi+uNgG3tDYb3oSe
+         BUMFkUAfJycSLPkkEJb9XwWGSP+JwQdaEcuoy2/HGXRL1Pe2ANE43ky099DBnTPv9ZKO
+         8tJA==
+X-Forwarded-Encrypted: i=1; AL+hErHFnW+EA2KzEf8kkxO5kNp4YBxnhw4+I/tLcAJPOg8q6l+k1AjpHKp+JbAdZtKwd00pdeHUFfM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWoVrYVIwj09Hq99zdHhdL2MCBTGR7MZ7o7484aIKU9hrvmVhJ
+	+v4dZbReSwnIyFPeHW6mOWNKSkFE4UQktHmDnNQcW+glnLdXe1g+T8GM
+X-Gm-Gg: AZFdTZfFAyIWYjS8YhuXTRS87XsQTLWhQERmJ4TcyrJcEiVVcDR/hjNYNeGELgWHqhX
+	G/zaLzODlOVM2tWpzL+ihHHrx7KraC3Xza+/N7LL682f8AKacgX1tKjudlh0gZ8LeaMB5eWDgda
+	ePwhD/ErckeIGHyZXLb+JxyMABAGS79JwyoBRbAMgMtIFZ1+arLyRjMiuG54rk4P/rKSie3gB7r
+	oz23XcPzvp4h9IWe0pu7wSmjbwpXTiov3s3NLNcehxsrSfmQIhmxGzJqZ656X64FggZvIjtcdGq
+	q2tRkwwESx7dwlRVATGBJlXihqmzmgni4zLiG21RadiX6apZK5ezyMDf+XFSwlaGgK6chPHHI2O
+	YBpDbFhnXhP6rHAF/HTDepmX/ElrOffxtYVoIB4Rw6cxmuOWt+t4hw0P37vx7BqXTzdVICl1puK
+	eS61a8F/QgdcRXDxlbwC6lbgf/RJn1OZGstrjxIFOyjbth6I18RmEw7sj5Cm52jLAq46Aj8EBN9
+	LKprn3aC4sfk/g5z+vrIj7m/WyBPdIT9Izt53uUtbvzrDH5s+DCyopRJwxMu2fdcZANmKzCHk+D
+	NOpc0wjaoq0Ib3QsBxbiQ8rZm94XdJD9ehC/9vnYEOyLbq/vbLicnmxUzh0tbiZP8B9PDZ/m2ju
+	7klF59wczh8EXFQ+50wGxy68=
+X-Received: by 2002:a05:7300:72c8:b0:386:688:7f25 with SMTP id 5a478bee46e88-38b182df476mr11959363eec.18.1798117376525;
+        Thu, 24 Dec 2026 05:02:56 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm7110923eec.12.2026.12.24.05.02.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 05:02:56 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] udp: derive tunnel GSO outer header length from entry mac_header
+Date: Thu, 24 Dec 2026 05:02:29 -0800
+Message-ID: <20261224130228.2545831-2-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,54 +102,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] ceph: clamp the MDS result in ceph_async_create_cb()
-To: Max Kellermann <max.kellermann@ionos.com>, idryomov@gmail.com,
- amarkuze@redhat.com, ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: 8bit
+
+__skb_udp_tunnel_segment() calculates the outer header length to push back
+onto each segment after inner segmentation returns, measuring from the
+outermost frame start to the parent skb's current MAC header.
+
+When a UDP tunnel (e.g. VXLAN-GPE or Geneve) is stacked with NSH in either
+order, that span includes the NSH header too, even though NSH GSO already
+restores its own header on each segment. Pushing the NSH length a second
+time can underflow skb->head and wrap the 16-bit MAC header offset, causing
+out-of-bounds header writes.
+
+Calculate this tunnel's outer header length from its entry MAC offset
+before running inner segmentation.
+
+Discovered by Sashiko while reviewing the matching GRE GSO fix [1], and
+compile-tested only.
+
+Fixes: c411ed854584 ("nsh: add GSO support")
 Cc: stable@vger.kernel.org
-References: <20261221134958.810317-1-max.kellermann@ionos.com>
- <20261221134958.810317-4-max.kellermann@ionos.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261221134958.810317-4-max.kellermann@ionos.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Link: https://lore.kernel.org/netdev/179809259157.179043.1785032580392231265@kernel.org/ # [1]
+Signed-off-by: Weiming Shi <bestswngs@gmail.com> 
+---
+ net/ipv4/udp_offload.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Hi Max,
+diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
+index 8c77f6f95fb1..f6d29e82370d 100644
+--- a/net/ipv4/udp_offload.c
++++ b/net/ipv4/udp_offload.c
+@@ -241,6 +241,9 @@ static struct sk_buff *__skb_udp_tunnel_segment(struct sk_buff *skb,
+ 			features |= NETIF_F_HW_CSUM;
+ 	}
+ 
++	outer_hlen = skb->mac_header - mac_offset;
++	udp_offset = outer_hlen - tnl_hlen;
++
+ 	/* segment inner packet. */
+ 	segs = gso_inner_segment(skb, features);
+ 	if (IS_ERR_OR_NULL(segs)) {
+@@ -251,8 +254,6 @@ static struct sk_buff *__skb_udp_tunnel_segment(struct sk_buff *skb,
+ 
+ 	gso_partial = !!(skb_shinfo(segs)->gso_type & SKB_GSO_PARTIAL);
+ 
+-	outer_hlen = skb_tnl_header_len(skb);
+-	udp_offset = outer_hlen - tnl_hlen;
+ 	skb = segs;
+ 	do {
+ 		unsigned int len;
 
-On 12/21/26 2:49 PM, Max Kellermann wrote:
-> ceph_async_create_cb() passes the server-controlled head->result to
-> mapping_set_error() without a range check; values outside the errno
-> range trigger the WARN in errseq_set().  Use ceph_mdsc_reply_result()
-> like ceph_mdsc_wait_request() does.
-> 
-> Fixes: 9a8d03ca2e2c ("ceph: attempt to do async create when possible")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
-> ---
->   fs/ceph/file.c | 3 +--
->   1 file changed, 1 insertion(+), 2 deletions(-)
-> 
-> diff --git a/fs/ceph/file.c b/fs/ceph/file.c
-> index b3e6da844762..5aa7ea0e693c 100644
-> --- a/fs/ceph/file.c
-> +++ b/fs/ceph/file.c
-> @@ -622,8 +622,7 @@ static void ceph_async_create_cb(struct ceph_mds_client *mdsc,
->   	struct dentry *dentry = req->r_dentry;
->   	struct inode *dinode = d_inode(dentry);
->   	struct inode *tinode = req->r_target_inode;
-> -	int result = req->r_err ? req->r_err :
-> -			le32_to_cpu(req->r_reply_info.head->result);
-> +	int result = req->r_err ? req->r_err : ceph_mdsc_reply_result(req);
->   
->   	WARN_ON_ONCE(dinode && tinode && dinode != tinode);
->   
+base-commit: a970e67a3d506df5cde346100bfa6a81ff32ca72
+-- 
+2.56.1
 
-Tested the same way with the async create reply: the WARNs are gone and
-fdatasync() of the parent returns EIO.
-
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
-
-Thanks
-- Xiubo
