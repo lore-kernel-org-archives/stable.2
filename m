@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798119134;
-	b=o65wBhHS7vodf2OYnkspXoq4++mJVNbYBm+KjGgpsUSSBrDAUzGfT+tIMDkQT9P+0Lkx
-	 V4Efp+Y7Uf7pBBDzPa4WLV8IoFYOLUPyiCYnUwpR46ry0BflwyP8Sf17K9Fh7vsbMQ8YP
-	 UkFo1JNjX5hGSzNqOx4fWW8cUIPmKwvZHAdY/DNX3ly+EwChIeVm3Pm2AKzPX/Iu0wY3M
-	 FURo+aORNnHdXJbQucdRVqA3joBk5WMkCvhqLSdd98EH5aI3Cqp5zCUZN5ea4ShKPEbqU
-	 Js7EF8aiHnOosl310hEW5vHL/Q2g6JIPHPpmiiHStbi3LTpAVWkVTtyeKRFStRrfdUQ==
+	b=qn0slXMTb+kGsDh/oacM82FLU3bIqJ6qe+LNonZt1IBLxnuRW0cURxLkxi6mENalDoUM
+	 BU3UVF/Jso+H2IUHcHjShf5gcbHQnRYSI0YHNjX/pR3d2wHPU/xouxLWjrlAgtuXxlnUA
+	 t8kVXpW9gteW1e1O2t4NNk7gKMQw5Z/FAjt+9/8ryz2HAnzyO7SpQe5r4z0Ceu5g9xWTr
+	 JZaqsGlwZhMNYhHJ9cB8vp27pO7J4NUy2acRSfTtf91NVi5IQjOsIaGPkBj7sF/NX3Nlu
+	 Gl1XpUubdbWnzKsViNno1h0dnkNH5IR3OlVYN8Ep6xJFroJccK5Hm1zMpYW3u1e4/7w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798119134;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+Yh6hFxAsoTgxxfUr2+h4F2AEiah1QT3xUyer6oJruI=;
-	b=gasx/NOcvuumwE5A2kY/iFoz9UgFFGBT50WleagNYk1Z/8C0/PSHQ4cu1VvzbBWoevnh
-	 4fGXr8jxllrsyeDCrxROjuPhWstXT1UQoevd+lnP9vSgEDXtqNSlhyKVgtFDWb8aq6Aa8
-	 1mO6dCVMdRCz5FK+ckulGc41DYbftJM2GZz8wIXO8aNCvNcAF0mo/D8NK8Sh+zC5LAMXQ
-	 3iffJKEk+u16BRFEbKmYPZU9v8rb9edNSr/RNPXx5Kj+Y0WJ779gFS7VmhckiB9uhl1kK
-	 9lSFksIjg3WUP/Q/8Xnfg7pxsczU7eadqrXpihlcyYfmlAeeGMF3TxfiEnrJdMgno5w==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=u8b0LaeP6nvzIBoEx/TmTh5GFM/A3j67uU5GNzAnOto=;
+	b=YNFAjb15ap6LS7AChFCAogwXcCn/F2v948p3O9f2VCx96vGcu7iJFwtCkdSMdhYSwmU2
+	 yATKa4ndfF8TTKKEswrpmaw6/cUrhYdg1V9VH1zQNouBoxAjhpU73w2Ge6lzuIZjhmjjf
+	 vofLTJNOaKiI93/oE7kJpH0RUe77nFc3SxxHqeW6eZHOYMpHpxQJK4b9GIsX+Hw76kCJn
+	 gLQIK7ah+IpKTzF3XIoA/oIrZy4Zavk2OcSy0vf5MqJfXYXE6xo2EqiTfljHjIX64Dl+G
+	 jJOW6oYu8M1NEbYHVPRQ+rtMAh/kVfhG5oqDZt4RTc2SLfQKzWAIoV3tduBugaGDLjg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8gGcZAq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IY1C1KzX;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D2E606A334;
-	Thu, 24 Dec 2026 13:32:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16077606A31A;
+	Thu, 24 Dec 2026 13:32:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8gGcZAq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IY1C1KzX
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798119134;
-	b=lMK9LVmQjlMJ4R883sgTcW83jdiCJj2dozYFeZ2eekdnM/kn+ZxyFZA4C6xh3OYO2RRe
-	 M5UeuJWgQCyW0rdNIDk3zd6ZwJolLeLCOWaVujLAJwgR6VfzyR+PWtmrR9XV4XVUPfnuo
-	 /Qz9GXdKThzSpWjCTukzqNQfonAKEKl1aryj9YB5D2ekgO6erKW7xpoqkMjsitMVtNc6w
-	 l8MKfon/QiFHvAHsY78MA5oIiKPSbqxUMg009MmbpjP7zQvmH6lu6GjyB1c/xts7TGlbs
-	 H3y1NhgQY3dx9dPt/yN5cJ8SntzXxCJSEJqqyHGDZbaDpbudiXsCIoHxgO9D5Ip9ggg==
+	t=1798119133;
+	b=LHJd9F+5nF1Byq6LCfOw1jEm1u7KjJOfZuu86ARs8/o36S4z1EnHhmqAf5Jvi40UJXTk
+	 Eo1KGeZ5Rijj9hkzWLAFyZCu+p6qf2uBeqbBiDZjq5T2wB6TZdMRlC6DQ8rdpsLgC1a17
+	 NQq9C0h4XPjG30CXsDnKT9B7xk2rhtyAk7ioI/Hr5HTBm1QGQ8dGIpxq9WdsYFx9CNz2h
+	 2UoOoLNgw0gwtKWSh+KXjQA+D4PgALaProKoZd8ZVPwz+w245/yR1JJNvFMlpmQ9+RPvb
+	 XeA7DVva+MyQGZn43rIZhwk1L41/P93kzZHc6GMeVBnfW6WFzegUsMm2xF7Q1frrMpQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798119134;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+Yh6hFxAsoTgxxfUr2+h4F2AEiah1QT3xUyer6oJruI=;
-	b=Bs/qA5vU6WCLa9n2HT9djvGqWK7Ab8J7ROsOfS+9ckq+8LVxCX+0UfcdQ3JgEqi6sUAT
-	 hGJKZ0KTwx/P0x63AVZN1uYFk+kPMOJH+VQ8aIq5BugGH5/ZBXW+8DhSHEiQpWIy3mErN
-	 S557XwHyU8l0O3WMSCQOVpFFJHFkujovGTYbdtSzwCGSYkeUDkdgyeU78HdJqYonSYFVe
-	 sa0I4yPaEhYpbrSv5v5UVqeLT7dP6VKFrhe2CU98j2tB8tm4LOFkVw81jcywuM27Lr1Ao
-	 5QBa+qIhLx6Puc8eYowT+MxDbsSe2w/4VZUHpKTR7XnDwrvv6je2//AQX7+4JoKimOA==
+	c=relaxed/relaxed; t=1798119133;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=u8b0LaeP6nvzIBoEx/TmTh5GFM/A3j67uU5GNzAnOto=;
+	b=WsXhwmHQoIUgquhVYB0EYRvn6RVIDqGzn+mcDQ7paaZBvAPgqCE3JQRjribqjzc9GUix
+	 b1z/uWd4WGNF03MG5I8BCYcDxQiI7KYR7gwSb4lFQlX5iTRV3aFRwiOmkxkElrRRh1JUm
+	 /i6mnWEtvIafgJGR9YmbTnUMZOBUHwYjwrf6I8G/xoqduHxeQr2r+pfjVa0qUU1Jb/Z60
+	 Es2kD7QdpNvPzxnTC29Lt7WwNwS1V2AHiHShecMsIISCqKOr4/l2Zdh9Ww68O+RxeBYKs
+	 92MqHehMr1IbeSUIDiMF7C/XHh89WRJaPA3DiGVvfAl+MxSNTlbOCP8meet6ZlgM6tg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 109501F000DC;
-	Thu, 24 Dec 2026 13:32:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798119134;
-	bh=+Yh6hFxAsoTgxxfUr2+h4F2AEiah1QT3xUyer6oJruI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=a8gGcZAqKZFntBQmBINkexTo9s7e2rNwNiw1dIoTTfoiMfp788uT2jD9bsHN2/TuI
-	 6w7Fbw4sMp3FALAZRbxHITZG5Z1BU8Acwpkn0x5QG6PUOD5Zkg5vg78isBDCzckmL3
-	 J9ojhzcwayiqCPGraMWVqfcPG1Wfmq2mgMmcsmDb0vwFCrgdtCDMvi0I57QwW+tTJx
-	 bdPuEcikm/rF8gmgs7LggKR9bTXUlbjDj7RYlKTooSwRtWEqjJDrUxIwaOo5U8N3RG
-	 iuAfjKJocmJZ3j3SYiPkVIXXqrRo3NXhP3SOwoLYU3tD5aO0tfuyeOkdbJp+nnjPGv
-	 izDO4TZ3vzc1g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 90F145757D;
+	by smtp.kernel.org (Postfix) with ESMTPS id 3F4181F000D9;
 	Thu, 24 Dec 2026 13:32:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798119133;
+	bh=u8b0LaeP6nvzIBoEx/TmTh5GFM/A3j67uU5GNzAnOto=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=IY1C1KzXFRXYHdXk3DoXeovqa420q/mw+BfAX+73s+RHFXtHbetzWo4OIvADas6lk
+	 shO/Z7UzUeQW3lvvNC9lN+0cQAttCiNPjhQ7UDt/worINp0MJYvTvh+9tDc8tzvvCH
+	 vwnf/zgYnS2l9ldbBrlCe+8Oc28uGRHpdnDHgU9I94aIEaXujXOxw+ezlSweKSK+85
+	 mzSAWZ+d6lf5IDR2b+yQFViPJ86nLQt81+M7AeFO6eFdWVwh1aVUTsHGF1lzKtIF/+
+	 3o4Ha7qqnQ0Ipbs5Gdzganb9B0cSgGCub38H5h7/YvxsR0E0qC+knuMBGaUsP2+I5E
+	 uaYJRi2N07ZAA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 92A3E5756A;
+	Thu, 24 Dec 2026 13:32:12 +0000 (UTC)
 From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Thu, 24 Dec 2026 13:32:11 +0000
-Subject: [PATCH rdma-next 2/2] RDMA/siw: Flush outstanding work when
- closing the connection
+Subject: [PATCH rdma-next 0/2] RDMA/siw: flush all outstanding READs on
+ error and close
+Date: Thu, 24 Dec 2026 13:32:09 +0000
+Message-Id: <20261224-siw-flush-reads-v1-0-b850c41c4194@jamessawyer.co.uk>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,71 +85,67 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-siw-flush-reads-v1-2-b850c41c4194@jamessawyer.co.uk>
-References: <20261224-siw-flush-reads-v1-0-b850c41c4194@jamessawyer.co.uk>
-In-Reply-To: <20261224-siw-flush-reads-v1-0-b850c41c4194@jamessawyer.co.uk>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QrCMAwAf2Xk2cBayhR/RXzo2mSLaJVk08HYv
+ 1vd43HcrWCkQgbnZgWlt5g8SwV3aCCNsQyEkiuDb33nvA9o8kG+zzaiUsyGoeNwbGNiPjmo1Uu
+ JZfkfL6D5EbHQMsF1Vzb3N0rT7wjb9gVh7KjdfgAAAA==
+X-Change-ID: 20261224-siw-flush-reads-46f470acff81
 To: Bernard Metzler <bernard.metzler@linux.dev>, 
  Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
 Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
  stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798119132; l=1702;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798119132; l=1497;
  i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=lvRw0m2U5wGyde/yK3KFQb21Yp7NvpRf2R52U5ntR6U=;
- b=1FO7XeBlA6HX3yHEKfGv6EsA5wZ8JUvWurNn1EAuQ/k5lm3oUNpm52iigt9hpzjXeh8KsyLE5
- 9vZQQ92eGQ8DRIYj3BqnGsqfY+8TbBg4MATH9Dvgj5+bLmXUi+ptjgZ
+ bh=odh+fhlG0dDoy4d+hBm3QVXPGVd+KblXoUui9i9SrPM=;
+ b=pE6WO/vN8y0XTnaqhppHRzkC3LETA4BuD32iJdwN72BIcHu0m0QXzEj59P5YJm8qtzL0KBg+k
+ ROuIBFBe3skCQzoC/MDDudbMqPypsO60lRsbPY+HsKTztrlztG7C9/u
 X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
  pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
 X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
  auth_id=1733
 X-Original-From: James Sawyer <james@jamessawyer.co.uk>
 Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
 
-From: James Sawyer <james@jamessawyer.co.uk>
+An RDMA READ that waits for its response can be left without a completion
+when an earlier READ fails, or when the connection is closed. nvmet-rdma
+then waits forever in nvmet_sq_destroy(). A peer can cause this before it is
+accepted as a host, and one worker is lost per connection.
 
-On the move from RTS to CLOSING, siw_qp_nextstate_from_rts() should go
-to ERROR and flush if the SQ or the ORQ is not empty, as its comment
-says. It only checks the current TX WQE. That is idle again once a READ
-Request is sent, so READs waiting for a response are not completed until
-the consumer moves the QP to ERROR.
+There are two causes, one per patch. Both patches are needed.
 
-nvmet-rdma waits for its READs in nvmet_sq_destroy() before it calls
-ib_drain_qp(), so its release worker waits forever if it disconnects
-with a READ outstanding.
+Tested with a raw iWARP peer and nvmet-rdma on siw. The peer fails one READ
+while a second one is outstanding. All kernels except the Ubuntu one had
+KASAN enabled. Connections that left a stuck worker:
 
-Check the SQ and the ORQ too.
+  mainline 82b2a2eebc     3 of 3
+  Ubuntu 7.0.0-56         5 of 5
+  patch 1 only            8 of 20
+  both patches            0 of 20
 
-With a peer that fails one READ while a second one is outstanding, 8 of
-20 connections left a stuck worker with only the previous patch, and
-none of 20 with both.
+Complete READs still work.
 
-This issue was found and the fix written with AI assistance (Claude).
+I found this while testing the series below. The two series are independent
+and apply in either order.
 
-Fixes: f29dd55b0236 ("rdma/siw: queue pair methods")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+Link: https://lore.kernel.org/r/20261224-siw-reject-hdr-v1-0-98df58bda6af@jamessawyer.co.uk
+
+The reproducer is not posted here. I can send it privately to a maintainer.
+
 ---
- drivers/infiniband/sw/siw/siw_qp.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+James Sawyer (2):
+      RDMA/siw: Advance the ORQ when a READ completes in error
+      RDMA/siw: Flush outstanding work when closing the connection
 
-diff --git a/drivers/infiniband/sw/siw/siw_qp.c b/drivers/infiniband/sw/siw/siw_qp.c
-index 31e7a6b4dd03..65815f8d2942 100644
---- a/drivers/infiniband/sw/siw/siw_qp.c
-+++ b/drivers/infiniband/sw/siw/siw_qp.c
-@@ -686,7 +686,9 @@ static int siw_qp_nextstate_from_rts(struct siw_qp *qp,
- 		 * and wait for the socket state change upcall to
- 		 * come back closed.
- 		 */
--		if (tx_wqe(qp)->wr_status == SIW_WR_IDLE) {
-+		if (tx_wqe(qp)->wr_status == SIW_WR_IDLE &&
-+		    (!qp->attrs.sq_size || siw_sq_empty(qp)) &&
-+		    (!qp->attrs.orq_size || siw_orq_empty(qp))) {
- 			qp->attrs.state = SIW_QP_STATE_CLOSING;
- 		} else {
- 			qp->attrs.state = SIW_QP_STATE_ERROR;
+ drivers/infiniband/sw/siw/siw_qp.c    | 4 +++-
+ drivers/infiniband/sw/siw/siw_qp_rx.c | 8 +++++++-
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+---
+base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
+change-id: 20261224-siw-flush-reads-46f470acff81
 
--- 
-2.98.0
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
 
 
