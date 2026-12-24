@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798137124;
-	b=JZ31pV7SdyEHq6sBM70QtyjRI5CY6bqjXUA1LaroqQ+mpDfgOOz9BwY5hbGd0taz8wlX
-	 0LfBSb3zy+AwTC9Brk0IG6lEUM4CXFuVTqMvdFvIAXMPxQ6/kJjJYC9sVYOaqenHhgeTH
-	 vs4tw7w/mR3796r9MJ7H5u2h7WTJefjHK/aO++3CxrGA7WNnfUE7j4vFZvdY2m8SzQ8f3
-	 52RBa0QJIuwW9Wx075egbKCZY9Aq9yxjjYwcGBj/XCnn2oy1b+UnUYSJVcK54KnOvWLPW
-	 HVkc+/H6XydXaROat9s7d5blAbGaaqRSAhRP0NIJk4FDvfIbeg7Smm1+A8KpI0yrC7A==
+	t=1798137630;
+	b=GHZ2Q//v2Yjc/ldRbWuPwTdZQJA4Gkj/xK3OLUlF4qXaev+9Mps5BQvZ431wgMLy2R9r
+	 YbYIRe0D4c2bZEa8i31Svc3peNsLf6hWh/jUc6ZcZcXjk4wm9ymwnvmaoWo+zSB5/Za2Q
+	 Rkv2k05/TmhqIgGAvUom/ZpTEIx6OXML5Lzx4oT5hswlj0aEwj0EbHDxg0sxshycxs1AU
+	 VTEJW06qwEDFyJsFQwey1qgGgjH1aITZzyniDr5aVzoFh605AFQk87l9ib4ATsIAmjweQ
+	 mw/AJKROeC6kmE08kg52fjtOtn0ry9dILBlTF/7xEGz5IwPB2VjeG2s1l+2vAscc7qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798137124;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798137630;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ogGevWGMGAwc0U9etksRaCYjNwIPnw5iFIGnd/7ujH4=;
-	b=Pb74Os6V3/7ymANzejsExvY4ElL8QZ/OVskaz328H5aERHLHUpmz5UnE7bF5khoecXWX
-	 ljMp9/SvFa9z+pkaxxIlRY8OycRACv90PNilhUjQzjzrOfeeIp5Os3QV3bgzJJP4zPEy/
-	 okhgyWGie2P5sc8OCnFPIXmCCOuOlX5zxlog9P1NOAmvpJzeNa4UKe7irnG99Kf53Qb3h
-	 V/NlF1q07hH6BPt6mOb61rZNqVXwrxaVErf/+GUESI5fRwJHjvs/ohYGnteU0F6Nrx+Y7
-	 DoQzSe8bQouo+DDoxtRo3ThzABbCWwhxuN3f9i+9CKNlHW8m9TIz7NREKEQC5bOVufw==
+	bh=2omSp79LU/Sfjg1Su9nynBoZCzwbKvo80x+/I8+SdHM=;
+	b=lYVQXSU5WzgFcTT2/qw96P9Gj0PKL8HNwgYnNt7oruRh72NrfoaLtyjfiP0Lmjbt6naw
+	 ln41uzacdQLRSnHnAdQjXfB2xz6Gmf4lpmbH7UxUvl3i1Rk81utp9O/Pe+2cZSdquvSKj
+	 9y4RbfSvCCrcJPn9dw6xk6/r1flyXJJO2igJ77LBHQzD2PVnztqJ6uY0rcNfxlUOKQHGu
+	 PRDJmOwAIAePinS9DWnvIHmPboJ+vpBZ/8XDOkvB0gttxSYfiHjiQP4D6aO9M7bF60YPT
+	 4P0RI0bpUxutsTUZTYD0mrJerFQS5onIGDBfV7L5KoRwg6o1efI/GQPcUQOBxoDJEDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=opensec.in;
 	spf=pass smtp.mailfrom=opensec.in;
-	dkim=pass header.d=opensec-in.20260707.gappssmtp.com header.i=@opensec-in.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lvlPX9zB;
-	arc=none smtp.remote-ip=209.85.161.42
-Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
+	dkim=pass header.d=opensec-in.20260707.gappssmtp.com header.i=@opensec-in.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cOl9zLXz;
+	arc=none smtp.remote-ip=209.85.210.48
+Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1248606A31A
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 18:32:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1248606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7347606A31F
+	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 18:40:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7347606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=opensec.in
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensec.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=opensec-in.20260707.gappssmtp.com header.i=@opensec-in.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lvlPX9zB
-Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-71e0105c82aso1538545eaf.0
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 10:32:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=opensec-in.20260707.gappssmtp.com header.i=@opensec-in.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cOl9zLXz
+Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-865e37abe77so2081792a34.2
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 10:40:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=opensec-in.20260707.gappssmtp.com; s=20260707; t=1798137123; x=1798741923; darn=vger.kernel.org;
+        d=opensec-in.20260707.gappssmtp.com; s=20260707; t=1798137628; x=1798742428; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ogGevWGMGAwc0U9etksRaCYjNwIPnw5iFIGnd/7ujH4=;
-        b=lvlPX9zB9Ze+9BWlD7a5kuwiBpF7EF/7ne5gwFF7TB2QkJzGMQ11U1acCnhZ+6USvQ
-         OYHkr93wAvpqX7GsU5DLGuNjE0m1aFI6aeDyqwozUIz7xsb1rAbkBiWvujCV0StxnD+2
-         Ks+aFH6KFpnodePNIXnw+hpBXSO2kcnNSfFmKg/ohaEF9Q05W5ag8nAs3YMjjjETblkn
-         NZNsfDzmBHJwVxttYInvl6aztZBoVjyJcZVGmItY/gh+CL0fEtQhgdl0uPHXKYRum7v/
-         0wuZBgvhO4fjszRM0ZDEofqbl45ch3TU0QovyYbNk7mxax5MtQtsBF6qFqSH2duUz+X8
-         Tu5Q==
+        bh=2omSp79LU/Sfjg1Su9nynBoZCzwbKvo80x+/I8+SdHM=;
+        b=cOl9zLXzdceLPUbKBbz44bpNtqJgeaLvRY3OGYmLTDRVzIV6Wu+S9W5c5PXgeOeGll
+         L/GhW093T/3Jle4ZS/CyAKRTA7xorl2P2Q3y6JGI9G+YnqlpRQktMfzTpsmTwJH4yisi
+         hhbT7CgrYOPEO4lXRVYL4vUC0vgeNqcglVznStYNMTLHaQh/9GRgT4VdZr6R/QGrPgwS
+         FxyxqMz+/cFVXom8GyJv0A6bcwWEiHw22kwZl85sYna3T2EIdKyv07p8L+2QxcPh6E0F
+         wiJYsq0fUqA2NnrVzIf4DmZgxJ3NVz+9ies9rszuzutkUXaiH2vfLIjFmUYKVxyBwcdB
+         vxQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798137123; x=1798741923;
+        d=1e100.net; s=20260707; t=1798137628; x=1798742428;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ogGevWGMGAwc0U9etksRaCYjNwIPnw5iFIGnd/7ujH4=;
-        b=CrA4BygNv3njvFdhp45kujqI2Nv9JL0QvMSggOmN8lhmjS3/y/y5R9QrOrS7geZEAS
-         f/UfCRkRyWH6UB1IBcku+gce64O4pM26AzCufMkTfnvZjxAR7X7JAkWXYgv5VxyYS7vZ
-         a1IiONDJp0TVpZ452Wl1AIr/lUM9WrgghJvgeAZlWNndQHekxO+FcwWHuyfCfVen5Lkl
-         h+Wz+204hEZJ4jSTZXUxnMnmxG77B/5iDmABLwoTMipdHjLodmhn9D4IORMKl9ITpEqG
-         t6f1+F5Ng2x5eNJNH2JDv0jJCKxTZTVVTr65jbkpNOwnb99IVWEct/Zd0Su6lXrk9mzG
-         V1og==
-X-Forwarded-Encrypted: i=1; AL+hErHuPLTedrU6wXqbwn/AzIV6SolZpu0rzm7kQWYR9yw4dW8qve790+mx5ScMZjKTPDi9HsNP7M0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGxYDd7dEX8R3x8UnBg6cL6Tla23Qdqau0V6xZTybqbkJJrVO6E
-	w49MHBt/qHlk+2UbwZx+ZXBo+fF+Lu7f3tEHRnK32eqNhJN2VGCd6rBjIvwX+JWHFRP1
-X-Gm-Gg: AZFdTZeUPy71oNA+Xf5bN8inzt4Vwb+cW2o72paoELMLs/eir5pvMyPZ1BoJgmymQf1
-	uBoXbx2u6UxzE8Eevh1/SzMrOM1gPmDXIsCl2p7zobH2xqFbVFVzM4DHQpevbl78Vv7vXeD3ksM
-	YQIXyPdy700hItPMz0tibcpNkwAmERDq+YlAwX/2eI9NHQ7g0BgxOsWCB6wARSkZpnnSDD3tvsh
-	A5l19ko0OEh60/HJiXd9BWxys7qmU8ak/D+Dcui9Fz5s4nc8HX5MRJnXaBE2FvIRS2JKEY+RZtQ
-	G49PlOkzmAaqRs0d2HFTkW68Fqw3NIprlQ+yf3MNlIGlYWQxbXWxccduSEhAg1JqfpPOx8igTEP
-	HsDnYpfLCPzR3clmqBDTuBooJUNNvOkMsAUFJvQS6WXryXRey1JRA86sb+kW87I7pC8YgRZeQFW
-	UlmUIW7Hge1oqpaFbx8ypXK9qSTS9sUl9qyz6jhthJBXCFIKiMxdqO/1JS3f07Q0ahnaKrZKr1c
-	Vip6nJyV0Y8okngjgW0GX4yTR/vJMnaQ737r48ok4x0sHpRswRX5URRU/yoneMpO7muLXlE0OQF
-	FZmBLNKMFeauciFrdWDt9tMFb57dqdag1mX9c83qpivuMQTv/W3XyF0LTSKnj4U9uYovFwy5nF7
-	WHFtfkXKEehXnIaU=
-X-Received: by 2002:a05:6820:2d49:b0:731:3ae8:93ad with SMTP id 006d021491bc7-73ac6f273c1mr6989573eaf.60.1798137122624;
-        Thu, 24 Dec 2026 10:32:02 -0800 (PST)
+        bh=2omSp79LU/Sfjg1Su9nynBoZCzwbKvo80x+/I8+SdHM=;
+        b=NSxoYMFVZJBkP+lPFIQvNwfAy3dDsyR1s1P3+nsxgpzaJmq+6hmP9RZgk9R82PgHRK
+         FWbBrrVmbs3HgjWZrFdY5/B9SrdEwwkcE8DkCH+52oMV3deUWf3FCHXnJnPpIOsWFGfk
+         DOW6kE4igOTvi6P19t4APUGgkpSTucWKtIS1EOU/OUb/uHQfg5PiZ/wA4XhJG7MHHioA
+         f4gQyCE7FNAk5MBOshB9qkmfBpfi+hxO8yRXatIluUK6icAcy/mz8Khwf5vZxLzl0/9s
+         S2EkULdwFgVlIX+v/8CdSPVVrUGWqeRy8xwv3+tbFGYcYUdx7HNzu2K0Ut9oj4tFcEBN
+         GdIg==
+X-Forwarded-Encrypted: i=1; AL+hErFK/toKgWt3ZCWBYyz/4CIgzTntwXpQvym8nebXUH0RTVhuXoyNtNpTsQOLvwNbcSokacga1Ys=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF87/e1OPqxdQq7FWrt8N8m/Cb2MuhYxKJteen7QgUWW9oFybdp
+	ZwySfRJyatoVHL4xUbLmpcXj/iUfp2Tcz6otJBfe/ZlKsjuKJlzeySnTXmfyEa0fxKuY
+X-Gm-Gg: AZFdTZdDruHQFEhBw54B3ZLaQ7tgV3ZgysHXFcDChS5fTa2ACLgdlYUkBC8h+wgyR1b
+	5gYtKkzYxdVmR4CkFOocOlMbIG7BwIV+Bsw7z5XPeyZb4Oylx0tVaVqb9SA+CTQxhmlDLWvDsJv
+	mDBss/t96rhO57uyqiAUgjyZuEEFsmK0N0dYXJajtukIB0fUYFiUo0iklgeb8ikkzXt8GisL2Dt
+	yFnsCXwviJ6CHZ1cLhayvzyiM06Vfm/sU6VoOQ+f8O1+/2fVT4WZy+cv+WvDAGiv/rP1SCoXf0T
+	niKlUDJCKPtRAN/DC4ggincMGX7q4GGRPtVUxZqN/qd2BBz9S1u5QVJ+eQRHiUg9DPhUJ7VDiU0
+	ONE3XEMhAURQlE3IlH/u6+H5cPH8VHYYlR/V+iIfq134LXStq2wZXBi9fp79aqNfn6ko8dsp8OP
+	dK9xORB96voI86EwO+Q+olV3NPGgWtFue6W7B8W+ACbyeaSvAw+K5iplXFlaAmHXo6Tai073xkA
+	eKVVH3X+hL//1x2MJp/A1Mz8rPuvcw1fS9gW0F0Veg242Uzepb2phe9mmVViDmvu4s6RrSZRf7a
+	zoWEcN1Pbji3BwX6DCmRV8BX1oHp14rW7ooHkWRlQ9epuwy1wUuTktPiUylsTjJLuAwXNKzhuor
+	Wn6sOi17RnQzyy6Y0
+X-Received: by 2002:a05:6830:2b12:b0:85c:4897:f2ff with SMTP id 46e09a7af769-866840406a3mr8655074a34.25.1798137628431;
+        Thu, 24 Dec 2026 10:40:28 -0800 (PST)
 Received: from m66706.contaboserver.net (m66706.contaboserver.net. [207.244.246.6])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6a89f9c8sm13421760eaf.12.2026.12.24.10.31.59
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d200eb5sm17982314a34.20.2026.12.24.10.40.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 10:32:01 -0800 (PST)
+        Thu, 24 Dec 2026 10:40:26 -0800 (PST)
 From: "Kushal Khemka (OpenSec)" <security@opensec.in>
-To: tytso@mit.edu,
-	linux-ext4@vger.kernel.org
-Cc: adilger.kernel@dilger.ca,
-	libaokun@linux.alibaba.com,
-	jack@suse.cz,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com,
-	brauner@kernel.org,
+To: pc@manguebit.org,
+	linux-cifs@vger.kernel.org
+Cc: linkinjeon@kernel.org,
+	ronniesahlberg@gmail.com,
+	sprasad@microsoft.com,
+	tom@talpey.com,
+	bharathsm@microsoft.com,
+	dhowells@redhat.com,
+	samba-technical@lists.samba.org,
 	"Kushal Khemka (OpenSec)" <security@opensec.in>,
 	stable@vger.kernel.org
-Subject: [PATCH] ext4: refuse unwritten extents in ext4_ind_migrate()
-Date: Thu, 24 Dec 2026 12:31:54 -0600
-Message-ID: <20261224183154.4092583-1-security@opensec.in>
+Subject: [PATCH] smb: client: check the length of RDMA read responses
+Date: Thu, 24 Dec 2026 12:40:22 -0600
+Message-ID: <20261224184022.251474-1-security@opensec.in>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -105,67 +105,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-"chattr -e" on an unwritten extent can lose blocks. They stay marked as
-used but belong to no file, and only a forced e2fsck gives them back.
+On an SMB Direct mount, the client believes any length that the server
+puts into a read response, even if it is larger than the request.
 
-ext4_ind_migrate() uses the raw ee_len as the length of the extent. For
-an unwritten extent this value is 0x8000 too large. If the extent starts
-just below logical block 2^32, start + len - 1 wraps to a small number
-and passes the EXT4_NDIR_BLOCKS check. The function then clears i_data,
-the copy loop does not run, and nothing frees the blocks.
+For a read done with an MR, cifs_readv_receive() takes the length from
+the DataRemaining field. The bounds check that follows only covers data
+inside the response itself, so the length is added to the subrequest
+unchecked. netfs then marks folios as read that belong to later
+requests, although those requests are still in flight.
 
-An indirect map cannot describe unwritten blocks, so return -EOPNOTSUPP
-for them. Also use ext4_ext_get_actual_len() to read the length.
+These folios can be dropped from the page cache and reused while the
+server can still write to them by RDMA. The false length can also crash
+netfs_read_collection_worker() when it retries a read.
 
-To reproduce, as a normal user on ext4 with 4k blocks:
+Fail the read if the server reports more data than was asked for.
 
-  touch a
-  fallocate -n -o $((0xffff7ff9*4096)) -l 32768 a
-  chattr -e a
-  rm a
+Reproduced with an unmodified client on mainline, over software RDMA
+(rxe), against a ksmbd server changed to send a false length. Data from
+the server ended up in 512 private pages of another process on the
+client. In a second test, with rsize=65536 and rasize=16777216, the
+client hit a general protection fault in iov_iter_revert().
 
-chattr should refuse this, but it succeeds, and df shows 8 blocks less.
-One extent can lose up to 32767 blocks, so in a loop an unprivileged
-user can use up the free space without owning any files. Enforced quota
-stops this at the limit.
+With this patch, both reads fail with an I/O error, no private page
+changes and there is no crash. A normal file still reads correctly. It
+was not tested on RDMA hardware.
 
-Reproduced on an unmodified mainline kernel. With this patch, chattr
-fails with "Operation not supported" and no blocks are lost. chattr -e
-on a small written file still works, and the ext4_migrate KUnit tests
-pass.
-
-Fixes: 996bb9fddd5b ("ext4: support simple conversion of extent-mapped inodes to use i_blocks")
+Fixes: 74dcf418fe34 ("CIFS: SMBD: Read correct returned data length for RDMA write (SMB read) I/O")
 Cc: stable@vger.kernel.org
 Signed-off-by: Kushal Khemka (OpenSec) <security@opensec.in>
 ---
-Christian's pending "ext4: don't fail FS_IOC_SETFLAGS after applying it"
-changes the same function and keeps the raw ee_len, so one of the two
-patches will need a small rebase:
-https://lore.kernel.org/linux-ext4/20261130-work-ext4-setflags_migrate-v1-2-80f1875cfadc@kernel.org/
+ fs/smb/client/transport.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
- fs/ext4/migrate.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
+index ea1f4fe42..c47a15292 100644
+--- a/fs/smb/client/transport.c
++++ b/fs/smb/client/transport.c
+@@ -1347,6 +1347,13 @@ cifs_readv_receive(struct TCP_Server_Info *server, struct mid_q_entry *mid)
+ 	use_rdma_mr = rdata->mr;
+ #endif
+ 	data_len = server->ops->read_data_length(buf, use_rdma_mr);
++	if (use_rdma_mr &&
++	    data_len > rdata->subreq.len - rdata->subreq.transferred) {
++		/* more than we asked the server to write */
++		rdata->result = smb_EIO2(smb_eio_trace_read_rsp_malformed,
++					 data_len, rdata->subreq.len);
++		return cifs_readv_discard(server, mid);
++	}
+ 	if (!use_rdma_mr) {
+ 		if (check_add_overflow(data_offset, data_len, &end_off) ||
+ 		    end_off > buflen) {
 
-diff --git a/fs/ext4/migrate.c b/fs/ext4/migrate.c
-index 807bd30341e6..1f39dd93c37e 100644
---- a/fs/ext4/migrate.c
-+++ b/fs/ext4/migrate.c
-@@ -680,7 +680,12 @@ int ext4_ind_migrate(struct inode *inode)
- 	if (eh->eh_entries == 0)
- 		blk = len = start = end = 0;
- 	else {
--		len = le16_to_cpu(ex->ee_len);
-+		/* An indirect map cannot describe unwritten blocks */
-+		if (ext4_ext_is_unwritten(ex)) {
-+			ret = -EOPNOTSUPP;
-+			goto errout;
-+		}
-+		len = ext4_ext_get_actual_len(ex);
- 		blk = ext4_ext_pblock(ex);
- 		start = le32_to_cpu(ex->ee_block);
- 		end = start + len - 1;
-
-base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
+base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
 -- 
 2.53.0
 
