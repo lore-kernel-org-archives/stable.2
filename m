@@ -1,92 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109069;
-	b=QfbVIUGPC+5mJG2uAWKBsp2g3HotH2iIq4Uv9m+awRBYheNsEZJ/DUitOA9KZjVDMNrE
-	 ke6UGtoN23wm8R82EjYRWYzmHJqDhe6we7dHWUkGqcHMT9U3fbkovx4FLzUjLK51fCfkP
-	 4pCwFkkb4KM6y4O9PdqNVyFNTMtOFDcribG/Ou+9r8ijcvVrT5sCK0vgESt7nEudj9R4A
-	 m6znjdpyiqbPibcneVEaJ28my2Ek99fmn3BGamdlmdJWETRCsvBuZ/lMu0AAaOZVILvgt
-	 orymtCk7bRN60ftL/HmOsH94D4EK1ExpwZFhxKD5/+K4zl7hkt5vxTBu14Sw81L44ig==
+	t=1798109289;
+	b=K7TvLK/dfcCLbQxWbxozRmKgtC73GyQV+ZYKy42XV08nyYqsDTZe4NPYxhM/xqrM7nps
+	 JZP//ufJbDOhsMP6s6wL7Fse3BWhFhYZEFmegVKb+3m1CEr0UPPOS2QA7PIIxnc2YfwsN
+	 3DR5PoDyByjVu6IzcyzcSlKZD+fdo0pAtOarl0thlZm/+sRHSu8jdHL9sm33xQkEnaulZ
+	 gKklGa/ssPvflg4oBFdtq3Oo+nNJeEzMET2o2D0W2oc/MSbqZK6PnpSs+DXBAGNt+Dxbe
+	 nTI8SmkIQRTZowSEW9eHjJTJPWFgYuHFMu/p/z1/xDSKRwWlqI+Df8w1VCuaXcYE8kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109069;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ly6Hi8xpK1hAD2cTlTHcNmOAEd36H7glfp+F7M+RB7A=;
-	b=1HonStYtsSw1nNGoKazTdwz53s+7auC8e2xL71OC+Gh+kDVmQsfrsErQGOpyEfURf34p
-	 w/Eawgskn9e0laz3yn3D0F/L4rrcAft5TPL5cEzlKoItI0KhSpWyZTeb2C59567z9kwdH
-	 tgpsklZX34CJTZtRvw7J9LkF21jT8vt+nw51ENGXyx0+eyZlgD37JRZcFPNXfn4YDVSBB
-	 idtV0Kff/zlmR4Z1bQp44TifA+JVMghNq4XLHjx/raV8kDqzMQh96L4m2dhVy3Pzq9sL9
-	 nL4PJ7AdYk+SAEqy6mCE76hRV28KrtEReASSPtCut3YSpYmUPAKwrt+bd/VnODfr5ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109289;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=ns5vpVBTz02IywUSjNAzSba9MPYugVkrLiW2ZCRxLI0=;
+	b=1eLO19nS8zP5G8XfahbrVy82t2kRcGdvd8c8zwR1nM2e1pEJD3VUe/c69fp8C7y51qhN
+	 vUvSPQp/LnVEoWpr86QjI4pJ3gNFNo76C9BXg86Yc11rIZiCwG6a7wEYMR/rDu+WgHp8N
+	 +GZZWxU0AG9lyAU0HT8V7d6jR+cuPhDvUDPSmzy49SeRc6Sc9i1cUKS0v+2wt7NHHkocd
+	 5gAZgArpQNTSJP7OPRFRPFQTzcrIV5zsDf2NjsPFwMTrDowuS9dGX6qWUSD6TNVKucBfE
+	 wSH4gR7O0zK7Rz+gCsBaFmlek+3Oa3giC4o+NY001eqMxGjdsBmUN02XaEEQYTEA8/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rt-net.jp;
-	spf=pass smtp.mailfrom=rt-net.jp;
-	dkim=pass header.d=rt-net.jp header.i=@rt-net.jp header.a=rsa-sha256 header.s=google header.b=WJxgMLJd;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=linux.spacemit.com;
+	spf=none smtp.mailfrom=linux.spacemit.com;
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=Sb3AHmYH;
+	arc=none smtp.remote-ip=54.92.39.34
+Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 946F9606A31A
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 10:44:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 946F9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rt-net.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rt-net.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BD2E606A31A;
+	Thu, 24 Dec 2026 10:48:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BD2E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rt-net.jp header.i=@rt-net.jp header.a=rsa-sha256 header.s=google header.b=WJxgMLJd
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38ab8092b33so4353477eec.1
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 02:44:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rt-net.jp; s=google; t=1798109067; x=1798713867; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ly6Hi8xpK1hAD2cTlTHcNmOAEd36H7glfp+F7M+RB7A=;
-        b=WJxgMLJdQqgz/L7d7lUtXjENvSZrDJ0gZOvVk88UgSvXyzP9ZyFMaQXBqaKXIHXMmy
-         aKPew3Oqqs70xvhUj5yu3lofp3JUTtsDOtWakOGFv22ryRt7OxWJ7nCVlzEtIYgO49Sn
-         MF/yiy8Qr2fcIbCjRNCu1u5khuhqQLYAefCw8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798109067; x=1798713867;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ly6Hi8xpK1hAD2cTlTHcNmOAEd36H7glfp+F7M+RB7A=;
-        b=Q29c1Jk0GNcgsyh6WoqiTQxNFCHkIIOmHJBevyA7WVX2LwQn/Kb51G9SU/jgmkcSDG
-         wRpdPRMH75sHUo+z1t2EwjRChTrlyrQVtnwioDsWfEGAOz6CTD0UNXWFhoJohMhxwduO
-         A6XMmczQSYnbt5UIGqRLLEa0Kac2Tuai21oAM0E5xiCJhosDNIus68yHWdJtrhQH2juH
-         C0uVA3Y1TKE9p/0bJofofLCfrH8CBHKvB3XmJpb7jj/VW9sM7WZhxGLIPShgNnJZ3PQi
-         FecBMhgxa3A2oSCGOG4H2frTFuzsxzZIS9reHTZtIDbitM5v+u4+4AYwOIq9snOMHKjD
-         lQ/A==
-X-Forwarded-Encrypted: i=1; AL+hErGHZIxv9QOL9pEjr1muN4HixlTp9gh41a4aOoiyB4vyhqimgHGS02Kypf+G2RLpBq0d9fpKcFc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEKsrhY3ytUSiG7EcXToJlsU0ZACDmr+a6di3vsvsir83YFXLLY
-	+Yvb5/YSRGAxGurxyKq4vMLDEJlXnSeQ8JXWR0RPXvPOc4ZYjs7mUcnSy3KEuFLbpl61ZKBdJq5
-	DG4Vr
-X-Gm-Gg: AZFdTZc8Wp9TPzW1tkTv8fRxToZWROVNDPTXc25brf9OdiUyM9QheGnTKVik/OImHcI
-	CZbIkxnThrJ6H5kSRhbwZmzXHBonpGytn4CEWw+LYV62p9wKNlRQOheE7XO0xcebTVJv3tyjMZk
-	Gkwh4nXeCtIHlBnv2biipsJV24NLGJyZaMvYQizXRlvoQ0xJi7im6ZKsDMEKHchw/V8J2AhE+u8
-	AhA7DrrlE+MFBWYVfgUISXY2GDlsRD2Rdp3nTFi7vX+rfz+w6mOillPWosFKYHKooLiCWA0jEMk
-	EjtLDFMEwMgglGJFUIHkxB/zSfyrOjevbDzqLNrZ4ryzMnzynAdCDJ7FJbh870ul4bJ1sB1WYrQ
-	a3z56WR6K8t2yOk1HSdn611pugsgolcd0//HH8VkzwMYcw2/6SGsqo9vMkN2UTN9GJz3nTT65Qk
-	zP8IfM/2Bq5rFvAOj7t/WrlCWTZn1g8Gp8v7309b3myK/fXz9uj0njYwd3q7RXbvZdF4KU4wUEJ
-	GTBcagdzBip5hptSuihBZ5XvXOr4stda1GRRiBCIpuxZ0MBg0vcaZc8AGYFrdvNW2s2h9h1s3sG
-	ogs8h4RTkUJZNkKBwrfITY2rvh+ckyfneb77k/QZbbdgdStIKoacQyErIuh0cgpHqUmUyA/CoEA
-	Yx2whD3fx2W9WA/fRO0HLtd/V/A==
-X-Received: by 2002:a05:7300:f60b:b0:387:4916:5f2c with SMTP id 5a478bee46e88-38b27958d57mr11186537eec.31.1798109066518;
-        Thu, 24 Dec 2026 02:44:26 -0800 (PST)
-Received: from raspberrypi.flets-east.jp ([2001:f70:f61:7a00:e65f:1ff:fe91:395c])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394451sm52797268eec.26.2026.12.24.02.44.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 02:44:26 -0800 (PST)
-From: Noriaki Nakagawa <n.nakagawa@rt-net.jp>
-To: mkl@pengutronix.de,
-	mailhol@kernel.org
-Cc: linux-can@vger.kernel.org,
-	Noriaki Nakagawa <n.nakagawa@rt-net.jp>,
-	stable@vger.kernel.org
-Subject: [PATCH] can: gs_usb: add VID/PID for the RT Corporation RT-candleLightFD
-Date: Thu, 24 Dec 2026 19:44:04 +0900
-Message-ID: <20261224104413.11444-1-n.nakagawa@rt-net.jp>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key, unprotected) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=Sb3AHmYH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1798109276;
+	bh=ns5vpVBTz02IywUSjNAzSba9MPYugVkrLiW2ZCRxLI0=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=Sb3AHmYHIfnZAWUEyxgSNfySMslM8CPWvnGEAz2O09YUk9Y5ronSSWplSy/Zm0alH
+	 6uUTOF9E8NvuXyk0yN0ERAdcKFvBgaIbN+6AzkDbc2+bedhrILoQGHwAU+fVb0RDKZ
+	 4sVY29UTBbLa50TiwKWPxHw9raTgz2PKrH9NovYM=
+X-QQ-mid: zesmtpsz8t1798109272ta4a5fbb9
+X-QQ-Originating-IP: FEaySuHO6uS01h/TDGWs/dtgRrZ3HVP5WgZPK7xRYFI=
+Received: from snode2 ( [120.237.158.181])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Thu, 24 Dec 2026 18:47:49 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 14907187023779536828
+EX-QQ-RecipientCnt: 15
+From: Liwen Wu <liwen.wu@linux.spacemit.com>
+To: sunilvl@oss.qualcomm.com,
+	rafael@kernel.org
+Cc: sunilvl@ventanamicro.com,
+	lenb@kernel.org,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	wang.yechao255@zte.com.cn,
+	zhanjie9@hisilicon.com,
+	linux-acpi@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Liwen Wu <liwen.wu@linux.spacemit.com>
+Subject: [PATCH] ACPI: RISC-V: Remove obsolete IRQ check in cpc_read_ffh()
+Date: Thu, 24 Dec 2026 18:47:48 +0800
+Message-ID: <015480A9144297EB+20261224104748.2349861-1-liwen.wu@linux.spacemit.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,52 +79,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpsz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: OEEyPyoJxn7862tsfEfJFfxA3rFxSnMrYQAxBZ46VMe16z1td7oM042z
+	eWYQERlCKPxISeDcocTkrEYMeJzW8k0ZGKscLxPcQRBUn9gyD0kxFtzGOggdRbWo6Y0qfKi
+	xLO63xAvQzrVQ1kU2gGZEZO8V0gAYco314nrnUfW7N7f9Kq0v5QBMpfZmf9iUV0IWeVwRYF
+	Wd1m6zl88oiGu6HhG1kVZmxk+W+0NhHj6R+TsEi4SQxSh1egZeVGn72RgeGOsZ9ehjQFuW/
+	pE0Hx4dvJIXXf/SRyP1VfoGbi1ebXtGULpsz3HU5S3MZX35hIFFbvZCf/5iXtf+Eki/z02R
+	QfWmmhvIxxK15j6vr5mdDpsIwGbhxGatPTJGuPxOssQjwjp/ZTWaTSKGri5aNDt+XKtjI6n
+	efW7t4oYauHuGEwVW37lJ4jI2aJ+H+edZbaxrLvtM2FIrTNkseeATk1Fc5Bfps+dKZE3LIt
+	UUGlxcP5JjI4AJN+pvPFtMJGHGCeImMGdPA3dtyj5fC5b5id3ZKPe5XXrJxW+E4YiSw+j3+
+	aff1repGX/zHbu2AbD7BTLq410aXcqtqYAwbpksaRZCpF6zXap9CRsD6taYqDL0f4YzaQx2
+	aFvzIuM/+8AtO0PsDESCUhzP/H97uV7elH/ZntLcGTsM4BpN6b9cO7SfvsV6/TcLaUmpFzQ
+	cY01CHlRIMp2daQtOdiKgDp5QZ8s2zH76qoQ50h5R6r6e1lQQm04Wmmu+sRvOIuxh5jJZ7K
+	IDvQ+emiV2yEnNd6L7B7ODdXAG/8Joz/aOWPcboA6V+S9cSwJ+7Qdy+LKhKhxLHw7N86RPk
+	6PcWrNiR+PUxlwKEIxDv91UdbbEhtqrRYSACNUEJ93WH4sDogMCpDTNZfnxxC2USNcgWwuJ
+	EWkfXikXna17eDqDEIGEy5VeGq1SlFnUU3aYHOUF1l5i6OXGLtsCjfX9fy6ZFdlxYoghkHr
+	WrTl5iXwIwO4Bs8y6QB8B4jGT+x8+YElqsJxQAwd5C5Bg+yl1zXG9ubSDh0EPuVXi9ga+XL
+	Nu9+UDKs+v4JUkjX594cDa/jCZllFiSC5KPry/cuB3LWL1EZGq
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-RECHKSPAM: 0
 
-Add the USB VID/PID of the RT Corporation RT-candleLightFD, a USB to
-CAN FD adapter based on the STM32G0B1 which runs a derivative of the
-candleLight firmware.
+Commit fcd035659dae ("ACPI: RISC-V: Fix false warning in
+cppc_read_ffh() for same-CPU reads") added support for local FFH
+reads with IRQs disabled. However, the original IRQ check remains
+in place, causing cpc_read_ffh() to return -EPERM before reaching
+the new local read paths.
 
-Tested by applying the same change to the v6.18.34 driver: the adapter
-is now probed without registering the ID via new_id, and only the CAN
-interface is bound, not the DFU interface. On the current development
-tree the change has been compile-tested only.
+This prevents CPPC FIE from reading FFH feedback counters from the
+scheduler tick. On a SpacemiT V100 server, the resulting warning
+flood during poweroff prevents the system from shutting down.
 
-The patch, this changelog and the test script were prepared with the
-help of an AI coding assistant (Claude, claude-opus-5-6).
+Remove the obsolete check as both the SBI and CSR read paths
+already reject cross-CPU accesses with IRQs disabled.
 
+Fixes: fcd035659dae ("ACPI: RISC-V: Fix false warning in cppc_read_ffh() for same-CPU reads")
 Cc: stable@vger.kernel.org
-Signed-off-by: Noriaki Nakagawa <n.nakagawa@rt-net.jp>
+Signed-off-by: Liwen Wu <liwen.wu@linux.spacemit.com>
 ---
- drivers/net/can/usb/gs_usb.c | 5 +++++
- 1 file changed, 5 insertions(+)
+Tested on a SpacemiT V100 RISC-V server with 80 CPUs. With this
+patch applied, CPPC FIE works correctly and the system powers off
+normally.
 
-diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-index 2561bb0fb..f28e8a743 100644
---- a/drivers/net/can/usb/gs_usb.c
-+++ b/drivers/net/can/usb/gs_usb.c
-@@ -46,6 +46,9 @@
- #define USB_CANNECTIVITY_VENDOR_ID 0x1209
- #define USB_CANNECTIVITY_PRODUCT_ID 0xca01
+ drivers/acpi/riscv/cppc.c | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/drivers/acpi/riscv/cppc.c b/drivers/acpi/riscv/cppc.c
+index 6eff147..774816a 100644
+--- a/drivers/acpi/riscv/cppc.c
++++ b/drivers/acpi/riscv/cppc.c
+@@ -99,9 +99,6 @@ int cpc_read_ffh(int cpu, struct cpc_reg *reg, u64 *val)
+ 	struct sbi_cppc_data data;
+ 	int ret;
  
-+#define USB_RT_CANDLELIGHTFD_VENDOR_ID 0x2b72
-+#define USB_RT_CANDLELIGHTFD_PRODUCT_ID 0x0016
-+
- /* Timestamp 32 bit timer runs at 1 MHz (1 µs tick). Worker accounts
-  * for timer overflow (will be after ~71 minutes)
-  */
-@@ -1821,6 +1824,8 @@ static const struct usb_device_id gs_usb_table[] = {
- 				      USB_XYLANTA_SAINT3_PRODUCT_ID, 0) },
- 	{ USB_DEVICE_INTERFACE_NUMBER(USB_CANNECTIVITY_VENDOR_ID,
- 				      USB_CANNECTIVITY_PRODUCT_ID, 0) },
-+	{ USB_DEVICE_INTERFACE_NUMBER(USB_RT_CANDLELIGHTFD_VENDOR_ID,
-+				      USB_RT_CANDLELIGHTFD_PRODUCT_ID, 0) },
- 	{} /* Terminating entry */
- };
- 
-
-base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
--- 
-2.47.3
-
+-	if (WARN_ON_ONCE(irqs_disabled()))
+-		return -EPERM;
+-
+ 	if (FFH_CPPC_TYPE(reg->address) == FFH_CPPC_SBI) {
+ 		if (!cppc_ext_present)
+ 			return -EINVAL;
