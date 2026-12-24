@@ -1,65 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798100856;
-	b=E9hHbaZR8bNP9+07WTxxj2cfVCUMwuooaEbeCKHvB0jP+jDZ2HHJpcy82ltIbKgfnuhG
-	 7yy7FpninNJJz9dUBMMhmY51/DY9DoojoG3nuPoNCAI1yU6rVAAnbYbGkazm998/HdxXf
-	 SAgvad1l02bk4grWsrqCe0YCwZyN1+PDUUrGXkUo9qTZLDXJ7egbiAMjrJQgdE648gIJ7
-	 HO6vYKXHpog1p6eff0hYTStbnyJTQbMr103AdxkRLj+isLKE66bfYmvn88qdkLKeIjy1o
-	 lqSNduUxcs/ylmPhDxHXcRUsrhVYBca4rZonURAeTxhz6tLpDpw3taQ7y4kypzZrZig==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798100856;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.3
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798101515;
+	b=M/ZmfCbzI2631M78YZolTxS1gDf/O8akdtvmuaiHZPn5S1FbZ2uH+qdPwqPqTea/r9n4
+	 +PqeSxrmljyNkwit0ocjmFq+MMKPdd9WU0xyHme5q6afE3G2u/IBwUHge+8QMhDRFAj0s
+	 VixYYDY8mqSa23LRkUc4bb6PikSaUB3M4NehKNQ8hUkr6CbciWey1PWDNdli/5brXsLn5
+	 5J7Th/zfV9ycC/8My2Txe6tR2vLqCRivA9tGiyRUIRKP8U1qOO43LZDgs4wkhQYwm9iXO
+	 XhMbmbSx6zTja66OeKqjGkVmuUvFEoOjyIZZzY6ju6avaoptC2bzPeyMvkCZMyohYtw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798101515;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=EeFLRPSfNCqFMLT22/GJ8odGuYTthKforlq12UlKXbg=;
-	b=A4GkEpMh6AOUlkXSK/Qtmzos/zjKwbARJC2+rW7/MJJDgo/7xCVHQfAu34uRUG0cpkad
-	 mC2ZCV6g+ypwoFGxzWy0wLnfBa9IVrpC10whZuc9wqguJylu4t4WRcAlPiGBkFpvxRqER
-	 M7gM9tC+83LlCrIXKqSGxs3bBdHsHB/76A94GWSEissrtTQwKn/+LvSrFcM5YLIyosN8U
-	 oeJsQ4P2TfFmYrkn7sTG2dyJ99Yr59gqnEGcVactwTqFf1ICOq6BPQpfTthjvv9khH/uf
-	 FtYjNUO40t66B9m7aPZIuljqs5/q0t1fZXngnglbGMR39iD0XT79ZXBmBQEyjXGE6Ig==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ikuyo.dev;
-	spf=pass smtp.mailfrom=ikuyo.dev;
-	dkim=pass header.d=ikuyo.dev header.i=@ikuyo.dev header.a=rsa-sha256 header.s=s1 header.b=aJRoiyeW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
+	bh=waafCKhHKLvqmYSIDxXjLD4+JgQe80xE6scNtSwrCvo=;
+	b=MQ21L6HOhGa2JymBNOolJ7B3To0toFeQj18Jbqo1lN8T+aWfEomlXfHgCMu5dhQNfTeo
+	 bbCZwkhnOr4CSR0Ks7SmmktrSm8MUIljmAwYhZ87aywm+9FWxgqpS3picNl9HOd92W3Fd
+	 kQf0HUwiGxrhdiJqtzACB0ZxhgZdBLYAx4M7nwgM9AswcMRph3AFlugQhoPQ0MOutoxbk
+	 Eb2CusrqU/wPMzIExoa3tRJvxzez5Lqa5MduTn6GwggUtHAU/cf4xqtV40i0Wz2pg00as
+	 DUVYWBfMQT7IZEGOeN4KeFMoIaaZOdrZmtdSYnFKtKgAbw7O8svZTyWeonRW4YRaBIA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lfVGT40S;
+	arc=none smtp.remote-ip=115.124.28.3
+Received: from out28-3.mail.aliyun.com (out28-3.mail.aliyun.com [115.124.28.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7BBC606A31A;
-	Thu, 24 Dec 2026 08:27:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7BBC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ikuyo.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikuyo.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23ADC606A31A;
+	Thu, 24 Dec 2026 08:38:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23ADC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ikuyo.dev header.i=@ikuyo.dev header.a=rsa-sha256 header.s=s1 header.b=aJRoiyeW
-ARC-Seal: i=1; a=rsa-sha256; t=1798100845; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=NhU6dzv7I5Ao7F3q7XKhjatcECaorYYOpcu/ipPpadwa6KxUHPhWnohckjFoNNYg3cFoR5JR68MlcmhER5lHl2aqyfe3W7zGo2Zx+6SEJZxieXF5l5OP5hbjFkNzHFyq82S9wl8N3e5Goy2hTpdcNgVFEUFUYeCBgMr1E4D3kBM=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798100845; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=EeFLRPSfNCqFMLT22/GJ8odGuYTthKforlq12UlKXbg=; 
-	b=IpeRiakf02mFKlIK9DEjuvCNkzri6BvOdlWDWBxlM1/ql66VELPSgDh6lwSyOIqCEmSoCtCk1WqxWTVbLjBgX+OVq4pYgXnWeKvV+eJIPeGEaTn9jbnI57lsmoeQOrKTdmZYsfLixk6oRMzgPqRxLj8iBjP19rK8Sb4curBq0uc=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=ikuyo.dev;
-	spf=pass  smtp.mailfrom=eritque-arcus@ikuyo.dev;
-	dmarc=pass header.from=<eritque-arcus@ikuyo.dev>
-DKIM-Signature: a=rsa-sha256; b=aJRoiyeWOwWC/zNUWcbAPcbd5N3vHU6B3PuaBHTZzmBgt5NLJCB8TuBuU7x5GECdEO6s8XFGJE8v21HDqM6xfAa1UZ/oZPk16KPwwlssExsqvUcqvB+X1GJ/23uCyh2fjM9x0Y118kKUtjm8Wqud/7+4Cv5C0k8C/85bCZk5RBkf2AkA4WgJnMxPAXA01zvKSSqD/Mtw2N2Gigy0K8RYYDdzva88Z/axvqu6IMh9m09QogaNnE5k6U6PenEbzQAShEFaKdoiXCP4p5fJyIc+BFHoIN5V7BNYbEylLuWQ0VM7IjyfVyfe98qwGnWfJJYv9MulyF0j7TpO4p31G9T5Cw==; c=relaxed/relaxed; s=s1; d=ikuyo.dev; v=1; bh=EeFLRPSfNCqFMLT22/GJ8odGuYTthKforlq12UlKXbg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 17981008432261014.9040894104041;
-	Thu, 24 Dec 2026 00:27:23 -0800 (PST)
-From: Cygnus Qiu <eritque-arcus@ikuyo.dev>
-To: stable@vger.kernel.org
-Cc: gregkh@linuxfoundation.org,
-	sashal@kernel.org,
-	axboe@kernel.dk,
-	asml.silence@gmail.com,
-	io-uring@vger.kernel.org
-Subject: [PATCH 6.12.y 2/2] io_uring: silence false positive warnings
-Date: Thu, 24 Dec 2026 03:27:20 -0500
-Message-ID: <20261224082720.40000-2-eritque-arcus@ikuyo.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261224082720.40000-1-eritque-arcus@ikuyo.dev>
-References: <20261224082720.40000-1-eritque-arcus@ikuyo.dev>
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lfVGT40S
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1798101505; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=waafCKhHKLvqmYSIDxXjLD4+JgQe80xE6scNtSwrCvo=;
+	b=lfVGT40SM5yISR9eAc1HWblSAX0cMa/ubzkUi7AYoHLfIFet+1+LWreAKLpur58ypX8UAN6SNRybujIGqNmJsk1RU0uxDYZ3xQgPBeCIukAK8xncHxFs6qGb/JXGQhdqr2mBPEJxBVef2MudlCwnPYBHtwQ6pypBO6SfNhn8gjs=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.3545168|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00655629-0.000871161-0.992573;FP=15633644917961027446|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032106048;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kV8uTVa_1798101503;
+Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kV8uTVa_1798101503 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Thu, 24 Dec 2026 16:38:24 +0800
+From: Guo Zihao <guozh23@xiaopeng.com>
+To: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v3] net: slicoss: reject transmit completions that name an invalid buffer
+Date: Thu, 24 Dec 2026 16:38:23 +0800
+Message-ID: <20261224083823.2951452-1-guozh23@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,53 +67,119 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Pavel Begunkov <asml.silence@gmail.com>
+slic_next_compl_idx() derives the transmit buffer index from the status
+descriptor the device writes:
 
-commit 60495b08cf7a6920035c5172a22655ca2001270b upstream.
+        idx = (le32_to_cpu(stat->hnd) & 0xffff) - 1;
 
-If we kill a ring and then immediately exit the task, we'll get
-cancellattion running by the task and a kthread in io_ring_exit_work.
-For DEFER_TASKRUN, we do want to limit it to only one entity executing
-it, however it's currently not an issue as it's protected by uring_lock.
+The value is only compared against SLIC_INVALID_STAT_DESC_IDX, so only a
+low field of zero is rejected.  Every other result up to 65534 is returned
+as an index into txq->txbuffs[], which holds SLIC_NUM_TX_DESCS entries, and
+slic_xmit_complete() then unmaps the DMA address stored there and frees the
+skb pointer stored there.
 
-Silence lockdep assertions for now, we'll return to it later.
+The handles are written by the driver in slic_init_tx_queue() as i + 1 for
+i in 0 .. SLIC_NUM_TX_DESCS - 1, so a device that behaves correctly only
+echoes a value that maps into the ring.  An index that does not name a ring
+entry can only come from faulty or malicious hardware.
 
-Reported-by: syzbot+1bcb75613069ad4957fc@syzkaller.appspotmail.com
-Signed-off-by: Pavel Begunkov <asml.silence@gmail.com>
-Link: https://lore.kernel.org/r/7e5f68281acb0f081f65fde435833c68a3b7e02f.1736257837.git.asml.silence@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ On 6.12 the previous patch brings in the change of
-  io_lockdep_assert_cq_locked() that this one corrects. ]
-Signed-off-by: Cygnus Qiu <eritque-arcus@ikuyo.dev>
+Return SLIC_SKIP_STAT_DESC_IDX for such an index and have
+slic_xmit_complete() warn about it and continue draining the status ring,
+in the same way as it already does for a completion that has no skb.  A
+low field of zero, whose computed index is 0xffffffff, now takes this path
+too instead of ending the loop.
+
+The out of range index is produced by a userspace copy of
+slic_xmit_complete(), not by real hardware.  Given a status descriptor
+with hnd = 0x101, that copy indexes txbuffs[256] and is reported by
+AddressSanitizer:
+
+  ERROR: AddressSanitizer: heap-buffer-overflow
+  READ of size 8
+  0 bytes to the right of 10240-byte region
+
+Fixes: 60c140df15db ("net: ethernet: slicoss: add slicoss gigabit ethernet driver")
+Cc: stable@vger.kernel.org
+Reviewed-by: Weibin Liu <liuwb@xiaopeng.com>
+Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
 ---
- io_uring/io_uring.h | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+v3: Limit the whole completion loop to SLIC_MAX_TX_COMPLETIONS iterations
+    instead of counting only the completed frames, so the skip path added
+    here and the pre-existing no-skb path cannot keep slic_xmit_complete()
+    running (Sashiko).
 
-diff --git a/io_uring/io_uring.h b/io_uring/io_uring.h
-index 730e32b06b6c..26f281997248 100644
---- a/io_uring/io_uring.h
-+++ b/io_uring/io_uring.h
-@@ -121,6 +121,9 @@ static inline void io_lockdep_assert_cq_locked(struct io_ring_ctx *ctx)
- #if defined(CONFIG_PROVE_LOCKING)
- 	lockdep_assert(in_task());
+v2: Report an out of range completion index as SLIC_SKIP_STAT_DESC_IDX and in
+    slic_xmit_complete() warn about it and keep draining the ring, instead of
+    returning SLIC_INVALID_STAT_DESC_IDX (which ends the loop) and losing the
+    completions behind it (Sashiko).  Also say in the commit message that the
+    handle is written by the driver, so only faulty hardware triggers this,
+    and that the ASan report comes from a userspace copy.
+
+ drivers/net/ethernet/alacritech/slic.h    |  1 +
+ drivers/net/ethernet/alacritech/slicoss.c | 18 ++++++++++++++----
+ 2 files changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ethernet/alacritech/slic.h b/drivers/net/ethernet/alacritech/slic.h
+index f5bb2d9a61be8..0ca4d89f90d5f 100644
+--- a/drivers/net/ethernet/alacritech/slic.h
++++ b/drivers/net/ethernet/alacritech/slic.h
+@@ -264,6 +264,7 @@
  
-+	if (ctx->flags & IORING_SETUP_DEFER_TASKRUN)
-+		lockdep_assert_held(&ctx->uring_lock);
+ #define SLIC_NUM_STAT_DESC_ARRAYS	4
+ #define SLIC_INVALID_STAT_DESC_IDX	0xffffffff
++#define SLIC_SKIP_STAT_DESC_IDX		0xfffffffe
+ 
+ #define SLIC_UPR_LSTAT			0
+ #define SLIC_UPR_CONFIG			1
+diff --git a/drivers/net/ethernet/alacritech/slicoss.c b/drivers/net/ethernet/alacritech/slicoss.c
+index c1949ca060ca8..a793f9c1a21a1 100644
+--- a/drivers/net/ethernet/alacritech/slicoss.c
++++ b/drivers/net/ethernet/alacritech/slicoss.c
+@@ -90,6 +90,8 @@ static unsigned int slic_next_compl_idx(struct slic_device *sdev)
+ 		return SLIC_INVALID_STAT_DESC_IDX;
+ 
+ 	idx = (le32_to_cpu(stat->hnd) & 0xffff) - 1;
++	if (idx >= SLIC_NUM_TX_DESCS)
++		idx = SLIC_SKIP_STAT_DESC_IDX;
+ 	/* reset desc */
+ 	stat->hnd = 0;
+ 	stat->status = 0;
+@@ -347,15 +349,23 @@ static void slic_xmit_complete(struct slic_device *sdev)
+ 	unsigned int frames = 0;
+ 	unsigned int bytes = 0;
+ 	unsigned int idx;
++	unsigned int i;
+ 
+-	/* Limit processing to SLIC_MAX_TX_COMPLETIONS frames to avoid that new
+-	 * completions during processing keeps the loop running endlessly.
++	/* Limit processing to SLIC_MAX_TX_COMPLETIONS iterations so that the
++	 * completions arriving during processing, including the skipped ones,
++	 * cannot keep the loop running endlessly.
+ 	 */
+-	do {
++	for (i = 0; i < SLIC_MAX_TX_COMPLETIONS; i++) {
+ 		idx = slic_next_compl_idx(sdev);
+ 		if (idx == SLIC_INVALID_STAT_DESC_IDX)
+ 			break;
+ 
++		if (unlikely(idx == SLIC_SKIP_STAT_DESC_IDX)) {
++			if (net_ratelimit())
++				netdev_warn(dev, "invalid tx completion idx\n");
++			continue;
++		}
 +
- 	if (ctx->flags & IORING_SETUP_IOPOLL) {
- 		lockdep_assert_held(&ctx->uring_lock);
- 	} else if (!ctx->task_complete) {
-@@ -132,9 +135,7 @@ static inline void io_lockdep_assert_cq_locked(struct io_ring_ctx *ctx)
- 		 * Not from an SQE, as those cannot be submitted, but via
- 		 * updating tagged resources.
- 		 */
--		if (percpu_ref_is_dying(&ctx->refs))
--			lockdep_assert(current_work());
--		else
-+		if (!percpu_ref_is_dying(&ctx->refs))
- 			lockdep_assert(current == ctx->submitter_task);
- 	}
- #endif
+ 		txq->done_idx = idx;
+ 		buff = &txq->txbuffs[idx];
+ 
+@@ -373,7 +383,7 @@ static void slic_xmit_complete(struct slic_device *sdev)
+ 
+ 		dev_kfree_skb_any(buff->skb);
+ 		buff->skb = NULL;
+-	} while (frames < SLIC_MAX_TX_COMPLETIONS);
++	}
+ 	/* make sure xmit sees the new value for done_idx */
+ 	smp_wmb();
+ 
 -- 
-2.56.1
+2.50.1
 
