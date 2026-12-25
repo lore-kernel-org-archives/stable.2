@@ -1,47 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798179514;
-	b=srbCvKO9bUEislTjHjuA1VNERoV9+ahJjJRprZOTTdMlsUZSmfB1xUr+74ewbdZStmcD
-	 8QPUG3d435/tKD+1i85pi/7aSz3Pdol+S0BVDVCxsco0zLdzF6+07mAG3WwQwYDVIRjTB
-	 Nyq3pd87GZPIg6OWKE6Vc/1WPlmlVxpQbsG5+iTMI9b2tCrEEtmYm68fPmCJJeX2h7hkg
-	 Ujak/LCHisrWBCyl4j8UuVhlPgrXBu2at043eEf+TsCDhXsHD6iGKkAEoR2Uf2KEgwN3M
-	 c8tpSG10DT9G97sahegg9upW/UQ0Tww0bP9ix7BEyN4wrQHMh+8OdRckobezkUZGVyg==
+	t=1798179643;
+	b=EHmb7Hv6QwGSgmXJD06yjcS2XSiDya96eRuIZ8C/mFwytMdmv3mYCiIt9hIO1L83remF
+	 Ajn6N7en4wJlzo9GLO+3Hwo1se+oZ5D8HClsmMbiJkgyWAYXfIUZAwy7vmWQxZBVVMBHs
+	 6Q/GdYLbX2gugMBLVg/cBSDVELk772cBNAYZ3C1f7UOcF6tiNTTMD5M7yh0R1SbXiC1I3
+	 ocx1dgBNPZDGH68bqU7ROWNsOIsKfWp4cA2hrsTesqP7CQ28i+vCa46t2VVSlEpsQiDG1
+	 K7dWkTDKJchMSiyHTeIIAvr+s3yjfLrGHjgdUHKpwuu9IwxSuuBXWNvouHpn5x885jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798179514;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=L42yho2pQcCND9KXz0JloERWisLAF+HfQfGrLRaT41c=;
-	b=houGl0/UWdMDgO14sUkH2E+PurUwOVRICWiceaN+lNrnBD8kVDkRMphPzaUC9avesUEH
-	 4j+/IdOPND++eTJt+Wdmt+2SLewM2vNsEGXncMwAAuvVlo1gNb0nQTjwEzV+V3V/YlzKt
-	 tujBk/otzuFe+8fbzpqVw1gfPdyhtmez3Fdabp3/XvZWH1jmWM7A1OdIyDGH1WQlU0EI3
-	 V+wmiiCQfOAlX0r364YyxlLse3Ty/t2KlvfPog7Ew8FtUERK1VNHbWxAlquINgASXDsEO
-	 6vlNfeXlPgQEs8lzd6b2h6QUaGemm6fUY7Mrgt9OjMSQd7WfpWf/GGPZFuqPL0ZBQNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798179643;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=w6N+B0D2pXLt0fAdsRsmqaHq8CalOD1+S3uXe4jNb1k=;
+	b=prH4W7Ge2AIk5R69GsezfjNTftQWbKKXcLGAjxZ59j4ms5KheGjyI3IRHgXrHrhkkyZU
+	 xYzoJf1Tl0nnxpY4d3SZmhgeT3pxXNDiedYhHN9GYYZMXfcZVBhcpBYsHTR3KCk+uSOt8
+	 YuIogVhBU4Prrflni4RBPxzt730ucbFOOg8HfQ0iMyZAd3raer8hLGc1owlwm+DAhevQP
+	 jl5AnRnusynrP2AXlnedjEze9kwR3pmy+NlgNOWVU+eaGFGCzJu3sxmx0um6fD1qbqhlv
+	 r1Okr6bujYvDG6e7hu3mknzb2CBD3Ce4lxXNhVL1Mu5Yrzud95LGO4ef89PPrhA7l0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.112
-Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=d7zyFcH5;
+	arc=none smtp.remote-ip=115.124.30.130
+Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3928606A31A;
-	Fri, 25 Dec 2026 06:18:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3928606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.198])
-	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jwb9w50F4z1xs4;
-	Fri, 25 Dec 2026 14:17:24 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id EE59340574;
-	Fri, 25 Dec 2026 14:18:21 +0800 (CST)
-Received: from [10.174.179.19] (unknown [10.174.179.19])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgB3YZirCi5riLO9CQ--.46672S3;
-	Fri, 25 Dec 2026 14:18:21 +0800 (CST)
-Message-ID: <29d1c3a9-344b-4a07-ae09-e1300deaa6e9@huaweicloud.com>
-Date: Fri, 25 Dec 2026 14:18:19 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B69606A31A;
+	Fri, 25 Dec 2026 06:20:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2B69606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=d7zyFcH5
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798179638; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=w6N+B0D2pXLt0fAdsRsmqaHq8CalOD1+S3uXe4jNb1k=;
+	b=d7zyFcH5zja/olT6SSg6ogQ/wquw3q/zXcJgi52ZJBNI0boNGmrBlWSP9RoOenQchwFGWP+dgf4pN8cGFwBbS1WUe7gG8Vc3pkygzTIfelfiL5QBqTdqdqSiTkS/4+eSlKIhogQPcHzizhUsdSC+c73Jyq3XuweSp4rR1lrHyVk=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037045043;MF=zoutao@linux.alibaba.com;NM=1;PH=DS;RN=11;SR=0;TI=SMTPD_---0XIayP7F_1798179636;
+Received: from localhost.localdomain(mailfrom:zoutao@linux.alibaba.com fp:SMTPD_---0XIayP7F_1798179636 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 25 Dec 2026 14:20:38 +0800
+From: Tao Zou <zoutao@linux.alibaba.com>
+To: netdev@vger.kernel.org
+Cc: edumazet@kernel.org,
+	ncardwell@google.com,
+	kuniyu@google.com,
+	davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	stable@vger.kernel.org,
+	Tao Zou <zoutao@linux.alibaba.com>
+Subject: [PATCH 0/1] tcp_bbr: fix a connection stuck forever in PROBE_RTT
+Date: Fri, 25 Dec 2026 14:20:34 +0800
+Message-Id: <20261225062035.28489-1-zoutao@linux.alibaba.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,107 +67,89 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ext4: fix setting the corrupted flags of a block group
-To: daejun7.park@samsung.com
-Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
- Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
- Ojaswin Mujoo <ojaswin@linux.ibm.com>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Wang Shilong <wangshilong1991@gmail.com>, linux-ext4@vger.kernel.org,
- linux-kernel@vger.kernel.org, pdaejun@gmail.com, stable@vger.kernel.org
-References: <20261225-mb-corrupt-bit-v1-1-f725725e9fa1@samsung.com>
-Content-Language: en-US
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-In-Reply-To: <20261225-mb-corrupt-bit-v1-1-f725725e9fa1@samsung.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:cCh0CgB3YZirCi5riLO9CQ--.46672S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxJF17XrWfurWDAF4xXrWkZwb_yoW5GFy3pr
-	9rGw1Ygr18Wrn7Wr47W3y8JFy8Jw1Iyw4rWr9a93WYqrW3Gw13Cr47Ka4DW3Z8Wrs7Wa13
-	WFy5K34xZ342vrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2z280aVCY1x
-	0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
-	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
-	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS
-	14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
-	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8
-	ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x
-	0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_
-	Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU1
-	7KsUUUUUU==
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
+Content-Transfer-Encoding: 8bit
 
-On 12/25/2026 7:30 AM, Daejun Park via B4 Relay wrote:
-> From: Daejun Park <daejun7.park@samsung.com>
-> 
-> ext4_mark_group_bitmap_corrupted() sets its flags in bb_state with
-> ext4_test_and_set_bit(), which is meant for on-disk bitmaps. All other
-> users of bb_state use the native helpers, such as test_bit().
-> 
-> On big-endian it sets a bit that no check reads. For example, ext4 keeps
-> allocating from a group in which it has found a double free.
-> 
-> On most architectures ext4_test_and_set_bit() is not atomic either. Two
-> tasks can both subtract the free count of the same group. Commit
-> 9af0b3d12577 ("ext4: fix race when setting the bitmap corrupted flag")
-> was meant to prevent this. The helper can also undo a concurrent change
-> of another flag, such as EXT4_GROUP_INFO_NEED_INIT_BIT.
-> 
-> Use test_and_set_bit().
-> 
-> Fixes: 9af0b3d12577 ("ext4: fix race when setting the bitmap corrupted flag")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Zhang Yi <yi.zhang@huawei.com>
-> Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+This series fixes a BBR v1 connection that can stay in PROBE_RTT
+forever after a long idle period.
 
-Thanks for picking this up!
+How it happens:
 
-Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
+ - A BBR connection enters PROBE_RTT and drains to 4 packets in
+   flight. At that point probe_rtt_done_stamp is set to
+   tcp_jiffies32 + 200ms.
+ - The connection then goes idle. Pure ACKs do not reach the
+   congestion control and BBR arms no timer, so nothing checks the
+   stamp.
+ - More than 2^31 jiffies later (24.8 days with HZ=1000) data flows
+   again. The 32-bit after() comparison in bbr_check_probe_rtt_done()
+   now reports that the exit time has not arrived yet, and it keeps
+   doing so on every later check. cwnd stays capped at 4 packets.
 
-> ---
-> On s390x under QEMU, 12 ext4 KUnit tests fail without this patch and all
-> pass with it. On x86_64 they pass either way. Stress tests on x86_64 with
-> 4 CPUs hit both races without the patch, and neither with it.
-> 
-> Zhang Yi sent the same fix for the free count race in 2018:
-> https://lore.kernel.org/1545297741-49408-1-git-send-email-yi.zhang@huawei.com
-> ---
->  fs/ext4/super.c | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
-> 
-> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-> index 880f664d6c..434ed50d95 100644
-> --- a/fs/ext4/super.c
-> +++ b/fs/ext4/super.c
-> @@ -1167,16 +1167,16 @@ void ext4_mark_group_bitmap_corrupted(struct super_block *sb,
->  	if (!grp || !gdp)
->  		return;
->  	if (flags & EXT4_GROUP_INFO_BBITMAP_CORRUPT) {
-> -		ret = ext4_test_and_set_bit(EXT4_GROUP_INFO_BBITMAP_CORRUPT_BIT,
-> -					    &grp->bb_state);
-> +		ret = test_and_set_bit(EXT4_GROUP_INFO_BBITMAP_CORRUPT_BIT,
-> +				       &grp->bb_state);
->  		if (!ret)
->  			percpu_counter_sub(&sbi->s_freeclusters_counter,
->  					   grp->bb_free);
->  	}
->  
->  	if (flags & EXT4_GROUP_INFO_IBITMAP_CORRUPT) {
-> -		ret = ext4_test_and_set_bit(EXT4_GROUP_INFO_IBITMAP_CORRUPT_BIT,
-> -					    &grp->bb_state);
-> +		ret = test_and_set_bit(EXT4_GROUP_INFO_IBITMAP_CORRUPT_BIT,
-> +				       &grp->bb_state);
->  		if (!ret && gdp) {
->  			int count;
->  
-> 
-> ---
-> base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
-> change-id: 20261224-mb-corrupt-bit-36305d456178
-> 
-> Best regards,
+What we observed:
+
+ - Three long-lived connections had been in this state for 37.7 days.
+ - "ss -einm" showed cwnd:4 with an RTT of about 1.7ms.
+ - bpftrace showed probe_rtt_done_stamp=2773861472 while jiffies was
+   1736590318: once the difference is truncated to 32 bits, the stamp
+   is 1037271154 ticks "ahead" of jiffies.
+
+The patch stores the stamp as a 64-bit jiffies value and compares it
+with get_jiffies_64(), since the time between recording it and
+checking it is unbounded. On 64-bit builds sizeof(struct bbr) is
+unchanged at 104 bytes, the ICSK_CA_PRIV_SIZE limit.
+
+Testing: arm64 defconfig build with CONFIG_TCP_CONG_BBR=y, with no new
+warnings. The patch applies cleanly to v4.19 and later. The patched
+kernel has not yet been run on an affected connection.
+
+A similar issue that this series does not fix
+
+bbr_update_min_rtt() relies on the same kind of 32-bit comparison to
+decide whether the min_rtt filter has expired:
+
+  filter_expired = after(tcp_jiffies32,
+                         bbr->min_rtt_stamp + bbr_min_rtt_win_sec * HZ);
+
+BBR intends min_rtt_us to be the lowest RTT seen in the last
+bbr_min_rtt_win_sec seconds (10), so that the estimate can follow a
+path whose RTT increases. min_rtt_stamp is refreshed only when
+min_rtt_us is updated or when PROBE_RTT ends, so it goes stale while
+a connection is idle. If the connection resumes more than 2^31 jiffies
+after the last refresh, filter_expired wrongly evaluates to false:
+PROBE_RTT is not entered, and min_rtt_us keeps its old value unless a
+sample lower than that value arrives.
+
+Possible consequences, from reading the code (we have not observed
+this case):
+
+ - It ends by itself after at most 2^31 jiffies (24.8 days with
+   HZ=1000), because filter_expired evaluates to true again once
+   tcp_jiffies32 has moved far enough past the stale stamp.
+ - During that time the connection is not capped and is not held in
+   PROBE_RTT, but cwnd is sized with the stale min_rtt_us. If the path
+   RTT did not change, nothing is visible. If the path RTT grew by
+   more than 2x while the connection was idle, cwnd is too small for
+   the path and we estimate throughput at roughly 2/k of what the path
+   allows, where k is the factor by which the RTT grew.
+
+So this is a degradation that is bounded in time but can last for
+weeks. We have limited this series to the problem we observed. Since
+this part comes from reading the code rather than from an observation,
+we would like to ask:
+
+ - Is the analysis above correct?
+ - Do you agree that the problem exists?
+ - If so, should it be fixed in this series as a second patch that
+   makes min_rtt_stamp a 64-bit value, or handled separately?
+
+We are happy to send a follow-up patch either way.
+
+Tao Zou (1):
+  tcp_bbr: fix a connection stuck forever in PROBE_RTT
+
+ net/ipv4/tcp_bbr.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+-- 
+2.39.5 (Apple Git-154)
 
