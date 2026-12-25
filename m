@@ -1,137 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.209.58
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798225877;
-	b=o/qacmtlpMc/PkEdAU5lsWoyHOpRUywCjIwl7rA87O6CcwoeIZtPdnkOpMe/V9vrOncC
-	 5Zc8xBFgTVdiIemW6gqqnPaxqo/NUabGSHwG1DK9prm4jpqoLTnf8mNoAA5r6xnp7t3wL
-	 Kw5L9wG07EvG7I4ikMgZBP+rVuw0M/NaYCKllFYdGQsHew15+seGmVaNoVu8sjxM7Tf5h
-	 MY2t+VxygLMM9vXoDbOJ+Nn5ilOwiqMMv11XlikWAwzZaoIT/f9irJ/dLvFcJHxrnxXMd
-	 zOMIS72yPjfBwzCN1zZrP70uXmIP0MmWWUIEhRiF4KELI5JQza+S1jzqsTJdIno9s7Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798225877;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ew3iSu4BTGOg+e/hHKUpO4XZJBtZSkemZByMwvO3jE0=;
-	b=T+16ShhvAe2j8x8K5xXsRnT+06hKAILFBYW9PBLsBjVR370ZhmP+zkswjqZXC9K6jdkb
-	 YPxE3SNumQX/oIKOAezWgFgF/Gd4+JLH48zyy+HpneChLO4uoZfvwq9a342z6+GPf5/oZ
-	 vOyCV6nUSkYX9nuIGIAM/WcnDDhUHwtVN5KdlADHe4e8pHdySksq9tslSoG+41FI1aI8s
-	 TXtfiqFX5WZ8hYaEo9uEwIWViu+FyrsOrVkMIEF+aez6IMH64/ivj+m/O73sSc0gzdMcv
-	 5KbEh7ydcT5Vpb4kcpMbOP5YAy8RUkUS17k0U//zv48pLpHPodOeUCUxHxz0tnds2ng==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arescorporation.com;
-	spf=pass smtp.mailfrom=arescorporation.com;
-	dkim=pass header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=hHxTi6nQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.209.58
-Received: from USG02-CY1-obe.outbound.protection.office365.us (mail-cy1usg02on0058.outbound.protection.office365.us [23.103.209.58])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798227194;
+	b=WrIOJ+k0KhvrFCSJt3weo42DtETmiJ5Gm4yDAosx/2OsaiCfJwwlKcCcmFqRvm1KA1M4
+	 aPgPwhz9WSxBbeJ+iHAjSqkWqS9brG6yMF6mgrbZMtMG/0jcGffGomOYRlA+QT8RYVcT2
+	 y1jkQeKeZdPtRFOeKBEBJdOqo77VTFfuj3lxRlGJwprl2mRo9+lRprY42ByPSofI/dJ75
+	 2SkAZnE51NR2YMKeYZbC/3x6mA4E60uhXJ0f9r1cZj8t9VqzmhwPNeWsRQBF1kcyyT8Ms
+	 XCPOkIrNNaSQAJhHDprRjYzjCqEQ6R7usTF1q2QuBGt7rSNaUkEcSCe0WkvbUPS2Fgg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798227194;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eKgadd+KOSFSj6gyaj4xA+6ZTlm6gVF/HD8N/xwRdec=;
+	b=rsCgaOKw6gzfWBjoTx1pV5/2gbdXV8ks51EeQBuTTG0GOJrFTaeNASIfB5qhBuvT3JTz
+	 qX2iMcbmcFe8lz57Z7k2Ctw0dukaKTJyhIx6yqk8m8PDmyOCma2u4PrJg/GCNmPbF22Kc
+	 sOmk6hpTCsKYIXtsox0TtwteLn2WhMyLr5IziO9yo2rYoG/nn8Jw5MBAesT46qA7kOkhM
+	 s25dNaEl5fMDhLUmve6NMTTEWr+ZjUNyVR+C2tiztVv4jJb7Ilf8vGnKABtRaoik0fwUg
+	 J0el+T3PvLsK2C/Eua1Jh1Hi31OGCH8WqAWt378IbKRKiKuzWBNSahsWGdDSsZqMfDQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gBs6WrrS;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5226606A31A;
-	Fri, 25 Dec 2026 19:11:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5226606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arescorporation.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arescorporation.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69FDF606A31A
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:33:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69FDF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=hHxTi6nQ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector5401; d=microsoft.com; cv=none;
- b=vwIW9II50jGNRXhxVFEKrIt2FmssRJ7J+fFo6n8O9jVW76y4EkT1doeJTNDt44d1XTDZXYWf1gt7mG/NgTjC20cBO/OfmFGkenAc7YSgJET1rXTpX06LrjUR3C8EEzCdLeB+TlDCUSTk7A6cB/bcNkGoRtrxInHjBT9S93evJtooatHc4F8iwquDFiMt8aQmYzRwmejmrlCvB+DSG/ejE896KMPMu0N7j5dU2ZvE4awpMVoPQ0Y0GcL/ebOfQdAFUewCyM7Zg1Wi8Xy+nzyIqNVtS65EfLtdefBMixiVn3k1Byr1iZjq9Jne1LGTsM/6mj6FcYyy7wNno+JQpP8+FQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector5401;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ew3iSu4BTGOg+e/hHKUpO4XZJBtZSkemZByMwvO3jE0=;
- b=EKup/C7SDWWTRGnAJI6J06P75kMubP79hCr058vNGsOLFWR2BRtACD63yfnL+Ln+W+Q0vYnTzS8TMTPXcClIZSoXK8XeG8PFoyhME3BtbMjMfI+2XT8zHYikSV+OMEuTj8r7mvyNWkss2IF13GbtCrSisy+ti9G4mY+Q1SPFYjOIahTDDlIEybGkmr4kRr78VQr8JTs61b8HTb6q5CwCDsw+0PhXtWcwz4RBTdX5zTfKSydo5/PDFTreo/iCW3IGPfw3Noox70oXTbSLKHjGF/eZs0YwbIz20pRikCFa+bVsExXA2IUV0IQRxlkBfbMY4WzeBC46CGYZ+1+sJdiNJg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arescorporation.com; dmarc=pass action=none
- header.from=arescorporation.com; dkim=pass header.d=arescorporation.com;
- arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arescorporation.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ew3iSu4BTGOg+e/hHKUpO4XZJBtZSkemZByMwvO3jE0=;
- b=hHxTi6nQTBgh3HIgKWW9RSz9OSElnxigFciSse9iaYDgja0CAFrg8eZZRB3y+VAkYLl0DACO0jYCDBj1Uy7JCk4ZFQjCGing7sLv2wsoanFE9qlCAhfx9AUeid9S1bMv6oovFYhpGB8TxAnEJwuMka1H4nKFhivW+BVEzdMRRjSMCfnowHkejcgaikqTWFUzR5KyY8nnH5ifb9OalMmpzV1JsGWLr9EFxGx/AAXvDyjh0n8K8OBEpIOJX+UUeOOQo9Hu7+lv7l3U8PtVkx2QKN0Ob5w3/gxU5+qhwpLEbJm7r7LCR6xURsj6jAaBmhAsVjA2qyDHzj9/cnh2bObKHg==
-Received: from PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:18f::12)
- by PH3P110MB3057.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:1e9::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.19; Fri, 25 Dec
- 2026 19:11:08 +0000
-Received: from PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
- ([fe80::b13:b5ad:6cef:718f]) by PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
- ([fe80::b13:b5ad:6cef:718f%4]) with mapi id 15.21.0709.020; Fri, 25 Dec 2026
- 19:11:08 +0000
-From: Daniel Owens <dowens@arescorporation.com>
-To: "jikos@kernel.org" <jikos@kernel.org>, "bentiss@kernel.or"
-	<bentiss@kernel.or>
-CC: "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH] HID: roccat: add timeout budgets to busy-status polling loops
-Thread-Topic: [PATCH] HID: roccat: add timeout budgets to busy-status polling
- loops
-Thread-Index: Ad2UozWqzGkV4R2STdGiR11y3h4miQ==
-Date: Fri, 25 Dec 2026 19:11:08 +0000
-Message-ID:
- <PH1P110MB1363D2EFBE2B880223CED285DA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=arescorporation.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PH1P110MB1363:EE_|PH3P110MB3057:EE_
-x-ms-office365-filtering-correlation-id: 508f78b0-af57-434c-b191-08df62bad4f7
-x-ms-exchange-senderadcheck: 1
-x-microsoft-antispam:
- BCL:0;ARA:13230040|41320700013|366016|261223233116899003|23010399003|1800799024|56012099006|6133799003|261009223027099003|18002099003|261026121527099003|261022075727099003|261026140227099003|261028144727099003|261021121427099003|38070700021|261021135927099003|261022105027099003|10067099003|261102123227099003;
-x-microsoft-antispam-message-info:
- KlOhXwvxMTHYUmHXbASySJzuj94u4icRaulY9VHC2LhFE732QssBT7qs4tfzhEemyx8NtvIoh9udSCst9jYIeh03sYzypgTZvBVAObeWrVsALeEpkJtR9Kcv6FqTPE++005NbMzBJkJCZ2z+NV+99BQXALjvinRinvvAIiqU/4CtJzRfBbSd21+8gMXfGxeEzuFeoCaEJ58IR4fYmPM/DnuWNrdZUxqNGReLxfAVZ00PRNO9DRaHTxUekwHjdsVJWr3Z/AWuOyA92sT2GxoketnkeP9pHtIkNXPz8uGMs/n52MwSceRd62EmuyL3O7uD/Sol/sAtWb6HLBe040WZzgqQae1h6JKkvRCyUGh+hQ7HhAlp1Y7LV8+6p+4/EhGIhXN9+wb000KE9/YBEfZXzt86V/HrdMlRFmQHDdSJUkZCOWAbjpmZq2AiJ+aJ3x7Fh+/HK2vF1D5dPhIiupzYGDfWZIwMLiYGeNBzjLgbbUri0kzWKGpOzP5f3jFh3W96bmx4qqpfsSv+DrzY7UvVWWmOUJpjb+nn13X0jdnORRwRN+BdEpCQDGPLdBAZd8N+ZMe5PjO553xQiGifoY5ZOhm+ygP1pvBaUvDmnQ5G10nv508xliCZkJ31CKW1GGrQge5bijq7L5suNPf3eLj8G7FkgF2nRTMSrqIlcvkutWs6SBUbpHVRvWPVtDeA1nu7Ciht0xYvRInXaBCGrlS5b4GsrpyFEwYlxA+tCjAqhGs=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(41320700013)(366016)(261223233116899003)(23010399003)(1800799024)(56012099006)(6133799003)(261009223027099003)(18002099003)(261026121527099003)(261022075727099003)(261026140227099003)(261028144727099003)(261021121427099003)(38070700021)(261021135927099003)(261022105027099003)(10067099003)(261102123227099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?QyVwMG6jphXjp2k/n+3xuYEYUI1Gzcb3JwDtyK0nzICV/NzXFMuU9oDzNLAH?=
- =?us-ascii?Q?YBfCj2SKpjGedl6yIskQLMnQd6dK79+N19GNkpK+ypQiIZLEEA/Z0N8pEIr2?=
- =?us-ascii?Q?Bs7kWR/aoHabwjdvUG9pBBZXBOZZRvxXnwvcjkHVCzD4rjD8rwehleU2yXbU?=
- =?us-ascii?Q?HtbqG33UfidI9ZwfbAKV/Fb60/97WkcOfAirfn1Y313fjbJFmu5rlM62fKl5?=
- =?us-ascii?Q?9vagyvz4Cqfstq6PTr9+g349ACtF7wDzaZn5Ggd57+P2J+MA8F7JqRvlQDy1?=
- =?us-ascii?Q?hKdAOu4g/dTXn2VongkywA2fco/ypXCOHt+zfn7cNJXYrYFj6ne2/FrPtBkO?=
- =?us-ascii?Q?Hxlz4rhHtWRsoI4qNrqNjTo7Hh+BlJyTr4oFnyTTuAnnQgLa3LpVfJ/UrZQw?=
- =?us-ascii?Q?qYFwHSiUx7AwNcFaVVsW154wz2MPzwFrJ7Gt9TNjJ8Ub+etQjPaYbI8mBQfk?=
- =?us-ascii?Q?DJ8QhA/QWsImg0PtORrrRmWA9k8PFyOz+OGlH9GSqGszR9xZ01c7pMzjzHKK?=
- =?us-ascii?Q?TSxefXLfKh9DwAPj3OmwjLbOH4/zbxfI20rneXfGSZe3VgTPBHujaVInuFp/?=
- =?us-ascii?Q?m8r/4EfGc17Xvn3vTqKvRw0Ro3qwTO1/e2scN0oi+4NE5bc0VipYWA1oSQ67?=
- =?us-ascii?Q?fHQQjelhVXj18YK1/SAP9urC5wwLJiQgyQGmkfHY3BIrvkKx/Ws8LvzCxW4u?=
- =?us-ascii?Q?JgfCf0nfIynsRTheiUQ5/Vbj8S6+UZydP4h8law5p9pXp0lrEdWp1tNtp0O8?=
- =?us-ascii?Q?T/fu93QChrdSqpjySzbZB0EMOxZlAXJNtfQ9jh/04hhrDnDVu3bPMLU4d2Uo?=
- =?us-ascii?Q?kRpHa90sWdYn6X14QSI/f8jR53bP4B4cERiDXgxRLNk9o5ik+Gd8Wx92Zt7f?=
- =?us-ascii?Q?w6VTgqUczXkBM8IlxPCHh7gEYNZZ/PweqVKVzfN4MGZm9N8C+l28pav+gsL1?=
- =?us-ascii?Q?J1y9N0L9UVC4FBxCZD8Rj8pUV/+l5ODCI2ty9iGxkwNEKHeDlZqCY6UPdiM5?=
- =?us-ascii?Q?jIAkDOibKUKis9wpecsKL+SAgSHqzHh4iqywi3Q2J4w4v0upT7/2XujP7xjj?=
- =?us-ascii?Q?OgdOMH8O7xsOKJrFhJvd3USyGfbk+PXv1sFXPvkTomMD8gPbgNdCY8xrsJgZ?=
- =?us-ascii?Q?I+PkTTGbMJ6D7WHNDD9nau09P3JxtcuuSul0ejc30+nz22R8PFgurePZjUFh?=
- =?us-ascii?Q?kXup808S6UfWAKZVIrpU/REGpv2AWltktTxOVUOEEhXs7Tvf/Hvt3sbnAIwB?=
- =?us-ascii?Q?IAIvn1iwuDwuWpHCTlePiF2ZVXX60rkNB/VU4tlmbZX1MjNcht+/gQZMpmM6?=
- =?us-ascii?Q?uI+8idm9gsTBYhDbjibRpTPuYtQFT0fk5O+i+uK3kUzg6j/oKbVuevu2H84z?=
- =?us-ascii?Q?wymDqbDwqLieTs+pjcyauAJ35O0CfNoTFV36BfVr2w84Maq4BqvFlWPjmfur?=
- =?us-ascii?Q?GoUH3NTJT9VeAkd1hmcBGfws+Ed2/9ThYfdUe0oP+PbyCSLWYKP58791gLdG?=
- =?us-ascii?Q?DL/1rO+e5lbZi8w6KFqmZfCCf4b3FwEtiukAFN6PmB2sgyJER7XRhz5Mwpzv?=
- =?us-ascii?Q?kLd8LGr8E7tusJqi6E7ujD97+7czJ1vIRPJy2RCmRjRnFQMMeKEjDwnO39np?=
- =?us-ascii?Q?t+oPWgpyYvHhexgdOrasVyigTrWu+H6a/SxNYglEStxkmfOV0Xopxe/oixRK?=
- =?us-ascii?Q?ydHSIQ=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gBs6WrrS
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33fb4680717so5128746eec.1
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 11:33:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798227193; x=1798831993; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eKgadd+KOSFSj6gyaj4xA+6ZTlm6gVF/HD8N/xwRdec=;
+        b=gBs6WrrSkit/gW6voNtmVehpIwA0F59JdVYhHDUdz4EEJ9T7LfNtozdAxARv89etwY
+         vu3RQUiJ/PpGl9ZT8Bg4GaTAzfKFdlxA7nKHXOsL+LVv11XaszNHkpUjLoJpkUgVxyUP
+         aFqDEysOkDWfqBFxw0qnhRVw3N0d2fbkfScIah2Cn2UuMGVfdG3u/Q53Ieo3QAR7bnRI
+         K0Re9mOTSNNrInvDvKS8040mOyUW+OIi4dlRvnrKYAVpR1rE+Y5wcv1c7nV11oy1dDan
+         o+4njV8vFIoMP8HxqH4SzwVPGoR2UWftqY7m4PAaJj4FaJ79hvK73k8l/fWEb/zji0+c
+         SAAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798227193; x=1798831993;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eKgadd+KOSFSj6gyaj4xA+6ZTlm6gVF/HD8N/xwRdec=;
+        b=zkPt9w08onag/gI90/qF2YvU8foUKQTyxopuAPGrgPwacwDwkIcnLx89KhMmxPWl2I
+         iADE1MkZiopvOHuSeS/4TNIOg4zW1aN0D+Tlreg3TFaht1MTw0SLxoJX6OrKQFeue8hc
+         KVSSMJD3r5n6R79HTUjIYznr/mGKeQIqFlygT4lw6BfeKuCpeY6HfAIVmlMRm6/HXoFE
+         VIVyciyXlzIpYuAXiuQC/jE8wOcURnbCWI0iy/suaoddQUUF1G/2OztKyd2GMwqPujzR
+         sAVmaH1Ail4RJ4PIez2w/YhdDJXri9vla3MgwdvSNDhc9+/I7qtlpnZyCtzK5pPq74I9
+         jiPw==
+X-Forwarded-Encrypted: i=1; AL+hErHuWBGLlQFIId9M8n9Pino58wKLqNzVUBp1be5OfD0K7B+AEvcIh8T0A/a0Wl7TPmzgc3s40jE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrOL6Wx8xnmPWoGY4WwYUy9p0fMOLrH/Jrcpvt9nWjWBRtfbri
+	7Dodt4rU4XYgkiVpMXblXAa+cB8w4fTKOI2Ym6QKFqm/xTgWcrM7ErE=
+X-Gm-Gg: AZFdTZfdiUrR2FV5C3PzwwLbwdACTjF+VjDyTZKG45rPVNXYT1rexmC+h87RxY5JUR2
+	89SSKlOsNoxOvIN4DhvG+Xr8i4w2UDsQMNWat8ENPI3nDd1ro0YVC7s1eL96ZaHo3snOjG5mau/
+	Xr4cwIKPRm/lKvkaSQkH6oLV/lRzkG/1y3UIAf0eV/sMYRZOGwjrpZgAGqcUvvnBE2Bk2g2IpxP
+	hD+mSKr+hlqaX3C1z3kGhG3zjqth1y4PBj01cu1N550PUGzglY7yan50W03UAC3EeV6RFLtgsVa
+	5ell38YPAjmML/lnxoix1E93t7oF/ho3p01TqTWE7ETT7Sm50XQv4w0OZzcoj7huAqs2axSrAV7
+	rB1RnpzoPjnLu/TiI85PH78haT/NBK1I/6HHp1/iQU0b9KD+1JR+ZVXQ+Ghn7a4Ye6bHkjcw1/k
+	hrVrglFWCdo0VNuMIcFro6awLthFc3AZNE01yW8dU4n7sJRG+FJnShrcNnYxdmsjcCzE/2OCslN
+	liYEakYqZpvNKbsX3aE1NHD2SQ/hrpOKBtg1fF7Ye2dbvU6j7ZWWwMhoR2TItxz90b8SWxp/rlw
+	5CiMXznXSnUc07uDa+IJaoRIO+4ZTDh/WQ7dh+zMSkQZj6g4jYUzUPRF6zvJRMEVtKS6m1AWIAW
+	vREJLr3j1DRiM
+X-Received: by 2002:a05:7300:6c2b:b0:389:cbb7:257f with SMTP id 5a478bee46e88-38b27aa668cmr18630587eec.26.1798227193462;
+        Fri, 25 Dec 2026 11:33:13 -0800 (PST)
+Received: from MalHyuk.localdomain ([211.201.32.99])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm15075082eec.11.2026.12.25.11.33.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 11:33:12 -0800 (PST)
+From: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
+To: John Johansen <john.johansen@canonical.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>
+Cc: Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E . Hallyn" <serge@hallyn.com>,
+	apparmor@lists.ubuntu.com,
+	linux-security-module@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] apparmor: fix use-after-free in find_attach() after the xattr check
+Date: Sat, 26 Dec 2026 04:33:07 +0900
+Message-ID: <20261225193307.970107-1-malhyuk97@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -141,113 +101,132 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: arescorporation.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 508f78b0-af57-434c-b191-08df62bad4f7
-X-MS-Exchange-CrossTenant-originalarrivaltime: 25 Dec 2026 19:11:08.6227
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 8fb73d9b-8318-4520-b9be-149aab393ed5
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH3P110MB3057
+Content-Transfer-Encoding: 8bit
 
-roccat_common2_receive_control_status() in drivers/hid/hid-roccat-common.c
-and kone_check_write() in drivers/hid/hid-roccat-kone.c poll a
-device-reported status field in a loop using msleep() with no retry limit
-or wall-clock timeout.
+When a profile has xattr conditions, find_attach() takes a reference on
+that profile, drops the RCU read lock and calls aa_xattrs_match(), which
+can sleep. It then retakes the lock and, if ns->revision did not change,
+continues the walk from profile->base.list.next.
 
-A malicious or malfunctioning USB device that keeps reporting BUSY holds
-the calling task in TASK_UNINTERRUPTIBLE (D) state indefinitely while
-holding the per-device mutex, leaving user-space sysfs/ioctl callers
-unkillable and triggering hung-task warnings or panics.
+An unchanged revision does not mean that the list position is still good:
 
-Add jiffies-based deadline bounds to both polling loops and return
--ETIMEDOUT when the budget expires.
+ - ns_rmdir_op() removes a namespace and all its profiles without
+   changing ns->revision.
 
-Reported by Daniel Owens of ARES, Ron Edgerson of Amtrust, Cory Dunn
-of Citizens Bank, Logan Coulson of RSM
+ - aa_remove_profiles() and aa_replace_profiles() change ns->revision
+   before they modify the lists. A walk that reads the revision after
+   that point and sleeps while the lists are modified sees no change.
 
+The reference keeps the current profile alive, but not the next one. When
+the namespace goes away, the walk reads a freed profile. When a child
+profile is inherited, __replace_profile() moves it to the list of the new
+parent, so the walk continues on that list, does not find the head it
+started from and uses the new parent's list head as a profile.
+
+root removes a policy namespace with rmdir while a uid 1000 task in that
+namespace executes a file on a FUSE mount, and the FUSE server delays the
+getxattr reply by 2 seconds:
+
+  BUG: KASAN: slab-use-after-free in find_attach+0xebd/0x1490
+  Read of size 8 at addr ffff8881041e0538 by task exploit/78
+  Call Trace:
+   find_attach+0xebd/0x1490
+   profile_transition+0x3c5/0x1970
+   apparmor_bprm_creds_for_exec+0x11ed/0x21b0
+   security_bprm_creds_for_exec+0x2d/0x40
+   bprm_execve+0x3ce/0x1360
+  Last potentially related work creation:
+   call_rcu+0xd/0x10
+   aa_label_kref+0x97/0xd0
+   __remove_profile+0x4cd/0x680
+   __aa_profile_list_release+0x77/0xc0
+   destroy_ns.part.0+0x5b/0x410
+   __aa_remove_ns+0xe4/0x1b0
+   ns_rmdir_op+0x43f/0x830
+
+After retaking the RCU read lock, check that the profile can still be
+reached from the list head, and restart the walk if it cannot. If it can,
+its next pointer is safe to follow for the rest of the RCU read section.
+
+Found with an LLM-assisted code audit.
+
+Fixes: 8c62ed27a12c ("apparmor: fix aa_xattrs_match() may sleep while holding a RCU lock")
 Cc: stable@vger.kernel.org
-Reported-by: Daniel Owens <dowens@arescorporation.com>
-Signed-off-by: Daniel Owens <dowens@arescorporation.com>
+Signed-off-by: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
 ---
+Tested in QEMU on 19ccdec18fd3 with KASAN: namespace rmdir,
+namespace removal through .remove, and profile replacement that inherits a
+child profile all crash without this patch and are quiet with it. The last
+two need the revision to be read while the removal or replacement is
+running. The policy had 402 and 41 top-level profiles to make that window
+longer. No delay was added to the kernel. Replacing a profile in a loop
+for 5 seconds while three tasks execute the matching file is quiet too,
+and profiles with xattr conditions still attach only when the value
+matches.
 
+The crashes also happen with "apparmor: hold candidate profile reference
+during attachment lookup" applied. That patch fixes a different problem.
+This one applies with or without it.
 
-diff --git a/drivers/hid/hid-roccat-common.c b/drivers/hid/hid-roccat-commo=
-n.c
---- a/drivers/hid/hid-roccat-common.c
-+++ b/drivers/hid/hid-roccat-common.c
-@@ -69,8 +69,18 @@
- 	ROCCAT_COMMON_CONTROL_STATUS_CRITICAL_NEW =3D 4,
- };
-=20
-+/*
-+ * Wall-clock budget for the status poll below. A device answers BUSY whil=
-e
-+ * it commits the data it was sent and the loop backs off 500 msecs betwee=
-n
-+ * polls, so this allows roughly 50 polls before a device that never answe=
-rs
-+ * OK is given up on.
-+ */
-+#define ROCCAT_COMMON_CONTROL_TIMEOUT_MS	30000
-+
- static int roccat_common2_receive_control_status(struct usb_device *usb_de=
-v)
- {
-+	unsigned long deadline =3D jiffies +
-+			msecs_to_jiffies(ROCCAT_COMMON_CONTROL_TIMEOUT_MS);
- 	int retval;
- 	struct roccat_common2_control control;
-=20
-@@ -101,7 +111,10 @@
- 			return -EINVAL;
- 		}
-=20
--	} while (1);
-+	} while (!time_after(jiffies, deadline));
-+
-+	dev_err(&usb_dev->dev, "device is still busy, giving up\n");
-+	return -ETIMEDOUT;
+ security/apparmor/domain.c | 30 +++++++++++++++++++++++++++++-
+ 1 file changed, 29 insertions(+), 1 deletion(-)
+
+diff --git a/security/apparmor/domain.c b/security/apparmor/domain.c
+index af9e843..76f32ac 100644
+--- a/security/apparmor/domain.c
++++ b/security/apparmor/domain.c
+@@ -374,6 +374,32 @@ out:
+ 	return ret;
  }
-=20
- int roccat_common2_send_with_status(struct usb_device *usb_dev,
-diff --git a/drivers/hid/hid-roccat-kone.c b/drivers/hid/hid-roccat-kone.c
---- a/drivers/hid/hid-roccat-kone.c
-+++ b/drivers/hid/hid-roccat-kone.c
-@@ -103,12 +103,21 @@
- }
-=20
- /*
-+ * Wall-clock budget for the write check below. The mouse answers within
-+ * 50 msecs (see below), so this is far more than a working device needs
-+ * and only stops one that keeps answering "not finished yet" forever.
+ 
++/**
++ * on_profile_list - check that a profile is still reachable from a list head
++ * @profile: profile to look for  (NOT NULL)
++ * @head: profile list to walk  (NOT NULL)
++ *
++ * After sleeping, a list position is only good if it can be reached from
++ * @head again: @profile may have been removed, or moved to another list by
++ * __replace_profile().
++ *
++ * Requires: rcu_read_lock held, and kept held while continuing from @profile
++ *
++ * Returns: true if @profile is on @head
 + */
-+#define KONE_CHECK_WRITE_TIMEOUT_MS	10000
++static bool on_profile_list(const struct aa_profile *profile,
++			    struct list_head *head)
++{
++	struct aa_profile *pos;
 +
-+/*
-  * Checks success after writing data to mouse
-  * On success returns 0
-  * On failure returns errno
-  */
- static int kone_check_write(struct usb_device *usb_dev)
- {
-+	unsigned long deadline =3D jiffies +
-+			msecs_to_jiffies(KONE_CHECK_WRITE_TIMEOUT_MS);
- 	int retval;
- 	uint8_t data;
-=20
-@@ -129,7 +138,12 @@
- 		 * "not finished yet, but it looks good"
- 		 * So check again after a moment.
- 		 */
--	} while (data =3D=3D 3);
-+	} while (data =3D=3D 3 && !time_after(jiffies, deadline));
-+
-+	if (data =3D=3D 3) {
-+		dev_err(&usb_dev->dev, "still busy when checking write\n");
-+		return -ETIMEDOUT;
++	list_for_each_entry_rcu(pos, head, base.list) {
++		if (pos == profile)
++			return true;
 +	}
-=20
- 	if (data =3D=3D 1) /* everything alright */
- 		return 0;
++
++	return false;
++}
++
+ /**
+  * find_attach - do attachment search for unconfined processes
+  * @path: path of file in question (NOT NULL)
+@@ -441,6 +467,7 @@ restart:
+ 
+ 				if (attach->xattr_count) {
+ 					long rev = READ_ONCE(ns->revision);
++					bool on_list;
+ 
+ 					if (!aa_get_profile_not0(profile))
+ 						goto restart;
+@@ -448,8 +475,9 @@ restart:
+ 					ret = aa_xattrs_match(path, profile,
+ 							      state);
+ 					rcu_read_lock();
++					on_list = on_profile_list(profile, head);
+ 					aa_put_profile(profile);
+-					if (rev !=
++					if (!on_list || rev !=
+ 					    READ_ONCE(ns->revision))
+ 						/* policy changed */
+ 						goto restart;
+-- 
+2.43.0
+
