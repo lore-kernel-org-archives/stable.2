@@ -1,50 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798161974;
-	b=Db76chTRGI/9ARKDFhSU7x7X6gRaloR9PGZ2raETE9yMB6MTBSGyPL7MyigT6C4w7xVG
-	 +CMY0JovhQyXVLMxg14uko4SM2LO+kqF93n8jIdk/N2gj6DM6tzLqHzGtxk0zd606cYrN
-	 iYz5U9t2pP6bkaHaj/kotWwDSSPaaclXNHkFDMil/rsGBlNFtF/oAoMe/U6bLLejhs+f3
-	 b43B9rt+Hpfv0QZd15NBG3ReVx0pEEQnBlbUf6O4mZO/slWD8UmwLepUZ57ezKjRPu7Re
-	 54SZkCXstRW96qi4P1MOx9JUTRASw8hWwm+6RxCZv992C3sKfYxBFu9t6PMhEKHtI9w==
+	t=1798161981;
+	b=eCcBsXenFcn7Jp+AHf+C69W63Z1U1o6wOMb5WXcXVC29JEMxSuaXOE6JHCskdamkX5YM
+	 2iM1XusgFt4Jt2Y/+LFuJ0581jLyKbCF0blDkYIOTyER2HQtdbS/0bD3viH9pz/B/tic0
+	 0LTzYbgTci19vgK12maaiUtHIhsjDHA144ojX5gtTYFGsop/4GHRWxVv9L9bcYBEuTtfP
+	 nm7IagNamkbCH0/P5cK1B3rlUKk/0ibUMikaQyXtpeKiBEdI51aT9ZTD+PXpwxpAvNbyA
+	 cFa3C1uqpLBlm05E1VU4IjQbHdQqkzEoVFmkDK9Ogbdi8K2QaN2kYA5oi5RqecU7x7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798161974;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=r14VkehZx8cp7Y69/MTF5E3r8MPtBwZNkKogrrxWjZI=;
-	b=IsIlH3MySSCd6SuTNg6VjVKt5kWA51FErzmfmafNOU2gEPK/rskNvS2v9rA9OX5+A990
-	 UCKEM4x40OwwccPaXSAeXEzAO01SwJZaztXP6zm7TcUNzwq58yfyu5Dvx4355yRuRpWJ9
-	 1tliv2reWLd/TfFDO17KqK+oR5loOn69bSVvf75Hjg8yd2QWlUp41j/3NjXeMVhlorQyY
-	 p9IJi48FRm8xxT9/E4AhueKIJMIM5l3C5zUzqTOCyuZFN2KcLrMDM3qIx5He3xogxWdj4
-	 v/ul0u1QSy6xqSGPjk84hyzIQeJRVpgNvpexwiBk6rkhqm46z8awnYcxr76IXYqjeTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798161981;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=Ra6E7RYE1u65TPG0kGjH/XFPqfsZeg/sQgWwwVUig5I=;
+	b=ZsjAqB6Tx5xJ36HlkPe7RqO5gtyyI86JUAzm/spBQaVW7dszWqI2PpcDoa5LXMHgwIig
+	 UI/7ZUZtzJYiaElBHR1mpRsFHq8vFf+fjUMiRkAqrAO5blkd/S5zXz4q6WMY/y2CTUANT
+	 Hc5qyXaj3Z3ozCrP9H4IGfhkgMWw69lz2JkU5w9L3KuMNmLJi3KXDCqBTsdk2/v8vbARq
+	 6itRJS0g7uxDGL+FOPS7kMJWG79lfEckdQnCCpxP9m5y/ADj1nCNQo58+AGVA+tIw9Ifm
+	 SvHx/IcSm02Zo54VjrxfY2MpsgonvaG5rWA7ABlesnIXFXLzGzY2KS6KSmN4jfsLffg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RVNDcMi7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogZ6cka2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 986B1606A31A;
-	Fri, 25 Dec 2026 01:26:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7E1606A31A
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 01:26:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RVNDcMi7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261601F000DA;
-	Fri, 25 Dec 2026 01:26:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798161974;
-	bh=r14VkehZx8cp7Y69/MTF5E3r8MPtBwZNkKogrrxWjZI=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=RVNDcMi7t4Dm0pNZKBIS7WTdKFIT2GrZC+1KspD0c7M1z7mj6du2qX0Kjm/gIX8SL
-	 tw0KE4pRZgsLtSgy+osaNxop/0uc4TitixOvA/0lQPsl2PPNwcaZuFMVZ+mldqrtjC
-	 RlIKvrVqTvmAguhKWVRG8Hqt+s9NNwA0B2h1K2C8=
-Date: Thu, 24 Dec 2026 17:26:13 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
-	joseph.qi@linux.alibaba.com,jlbec@evilplan.org,heming.zhao@suse.com,
-	co+a87f9952fe94a8d8@bugs.sh,xmei5@asu.edu,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261223005851.2879646-1-xmei5@asu.edu>
-References: <20261223005851.2879646-1-xmei5@asu.edu>
-Subject: + ocfs2-bound-namelen-in-dlm_master_requery_handler.patch added to mm-nonmm-unstable branch
-Message-Id: <20261225012614.261601F000DA@smtp.kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogZ6cka2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4445B1F000DB
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 01:26:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798161981;
+	bh=Ra6E7RYE1u65TPG0kGjH/XFPqfsZeg/sQgWwwVUig5I=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ogZ6cka2oZc/40NDAz9g/ChEcWE9j02WBp5I5Rx/UyZ0T5oBTh34Q7s2gws0Kq0Rg
+	 Efd+z2mA7nsnFHq0RcjKaEXyQ9DejhHgVZUHzN3iv/VjmDa9LZoG/mV/bSn2Gte/Us
+	 /9CkSb9hFNTxFpy88gk2+r930rHzFqD5TlfUhuWcPt/lGs9/5Q6FMElU46HRfaaqIW
+	 rYwmC7Zopqmvx6GOOhYveO7aa+G9ushY0YHXY8wuo0rFS5On9PpjRbFKmVigdt8u9a
+	 V0R7wdMxDcACMyOHaH/PIN/wdra7p/g0Oxq4O3IRDJb6hPQjp2z9QgdJtRv6Km7v0N
+	 eHWFBRbvJ/DXw==
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6d6133ee1c4so1259995a12.3
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 17:26:21 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErENulo7zwU03fU2HQxtyeL9RiVkuZXCavZ9VGGEgvvEXOVCSRhdUiNcXaZfw+uy6+XCE7MbAnU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGs0msW7V143ks4ibgp/ViJyy4DcPv/XKZ5C//v7IITkR+WKKU+
+	nQ4AIJ2ny3wNBF6/Xb0gtf8jauX4Y5Yxg5HOTDmGa9lmrnvGY+gXZWqqYoJg6r9aKNRWXHZHn0v
+	XdGukps4DpIr+xpkATJYo4dgq8S8b6m0=
+X-Received: by 2002:a05:6402:2422:b0:6bd:2ed4:d103 with SMTP id
+ 4fb4d7f45d1cf-6d2ffabbd70mr5819875a12.33.1798161979971; Thu, 24 Dec 2026
+ 17:26:19 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,91 +58,56 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261224011903.712-1-choam2426@78researchlab.com>
+In-Reply-To: <20261224011903.712-1-choam2426@78researchlab.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Fri, 25 Dec 2026 10:26:06 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd__wc15nDhF2Z9bYrTxe8HvioYkWQa0F1OUXYrB4Gu5KQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rEJ2_m7qjaz4Ah_yHsYfQ_9F7uA2GKJMg91kryqkGDOwEg3e7AuDElfGM
+Message-ID: <CAKYAXd__wc15nDhF2Z9bYrTxe8HvioYkWQa0F1OUXYrB4Gu5KQ@mail.gmail.com>
+Subject: Re: [PATCH v2] ksmbd: apply the remaining byte-range lock checks per open
+To: Yonghun Shin <choam2426@78researchlab.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-
-The patch titled
-     Subject: ocfs2: bound namelen in dlm_master_requery_handler
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     ocfs2-bound-namelen-in-dlm_master_requery_handler.patch
-
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-bound-namelen-in-dlm_master_requery_handler.patch
-
-This patch will later appear in the mm-nonmm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: Xiang Mei <xmei5@asu.edu>
-Subject: ocfs2: bound namelen in dlm_master_requery_handler
-Date: Tue, 22 Dec 2026 17:58:51 -0700
-
-dlm_master_requery_handler() reads req->namelen, a u8 that comes straight
-off the wire, and uses it as a length over req->name[], which is
-O2NM_MAX_NAME_LEN (64) bytes:
-
-	hash = dlm_lockid_hash(req->name, req->namelen);
-	res = __dlm_lookup_lockres(dlm, req->name, req->namelen, hash);
-
-Nothing bounds it first, so a node in the domain can set namelen to 255
-and make the receiver read 191 bytes past the end of the array.  req->name
-sits at offset 32 of the o2net receive page, a whole alloc_page(), so the
-read stays inside the allocation and trips neither a fault nor KASAN.
-
-The protocol maximum is DLM_LOCKID_NAME_MAX, and dlm_do_master_requery()
-only ever sends res->lockname.len, which cannot exceed it, so conforming
-requery traffic is unaffected.  Reject an oversized name, as the other
-o2dlm receive handlers already do; this one is the exception.
-
-Return DLM_LOCK_RES_OWNER_UNKNOWN rather than an error: it is the reply
-the handler already gives for a name it does not know, and
-dlm_do_master_requery() does BUG_ON(status < 0) on anything other than
--ENOMEM, so returning an error would panic the sender.
-
-Link: https://patch.msgid.link/20261223005851.2879646-1-xmei5@asu.edu
-Fixes: 6714d8e86bf4 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: <co+a87f9952fe94a8d8@bugs.sh>
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
-Cc: Heming Zhao <heming.zhao@suse.com>
-Cc: <stable@vger.kernel.org>
-
- fs/ocfs2/dlm/dlmrecovery.c |    7 +++++++
- 1 file changed, 7 insertions(+)
-
---- a/fs/ocfs2/dlm/dlmrecovery.c~ocfs2-bound-namelen-in-dlm_master_requery_handler
-+++ a/fs/ocfs2/dlm/dlmrecovery.c
-@@ -1718,6 +1718,13 @@ int dlm_master_requery_handler(struct o2
- 		return master;
- 	}
- 
-+	if (req->namelen > DLM_LOCKID_NAME_MAX) {
-+		mlog(ML_ERROR, "%s: invalid name length %u in master requery\n",
-+		     dlm->name, req->namelen);
-+		dlm_put(dlm);
-+		return master;
-+	}
-+
- 	hash = dlm_lockid_hash(req->name, req->namelen);
- 
- 	spin_lock(&dlm->spinlock);
-_
-
-Patches currently in -mm which might be from xmei5@asu.edu are
-
-ocfs2-bound-namelen-in-dlm_master_requery_handler.patch
-
+> @@ -2207,23 +2207,23 @@ int ksmbd_vfs_copy_file_ranges(struct ksmbd_work *work,
+>
+>         smb_break_all_levII_oplock(work, dst_fp, 1);
+>
+> -       if (!work->tcon->posix_extensions) {
+> -               for (i = 0; i < chunk_count; i++) {
+> -                       src_off = le64_to_cpu(chunks[i].SourceOffset);
+> -                       dst_off = le64_to_cpu(chunks[i].TargetOffset);
+> -                       len = le32_to_cpu(chunks[i].Length);
+> +       for (i = 0; i < chunk_count; i++) {
+> +               src_off = le64_to_cpu(chunks[i].SourceOffset);
+> +               dst_off = le64_to_cpu(chunks[i].TargetOffset);
+> +               len = le32_to_cpu(chunks[i].Length);
+>
+> -                       if (!ksmbd_vfs_copy_range_valid(src_off, len) ||
+> -                           !ksmbd_vfs_copy_range_valid(dst_off, len))
+> -                               return -E2BIG;
+> +               if (!ksmbd_vfs_copy_range_valid(src_off, len) ||
+> +                   !ksmbd_vfs_copy_range_valid(dst_off, len))
+> +                       return -E2BIG;
+>
+> -                       if (check_lock_range(src_fp->filp, src_off,
+> -                                            src_off + len - 1, READ))
+> -                               return -EAGAIN;
+> -                       if (check_lock_range(dst_fp->filp, dst_off,
+> -                                            dst_off + len - 1, WRITE))
+> -                               return -EAGAIN;
+> -               }
+> +               if (!src_fp->is_posix_ctxt &&
+> +                   check_lock_range(src_fp->filp, src_off,
+> +                                    src_off + len - 1, READ))
+> +                       return -EAGAIN;
+What about alternate data streams? check_lock_range() would pick up
+locks on the default stream. This already happens on non-POSIX trees,
+but this patch extends the problem to POSIX-enabled trees. Could you
+handle streams as ksmbd_vfs_read() and ksmbd_vfs_write() do? The same
+applies to dst_fp.
+Thanks for the patch.
