@@ -1,97 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798217668;
-	b=Kw4NzDMR6Wh+bvxWUu/aS/gfGPukXybMhZhqJC1jLvHojk8KBNwvPmsDRBtDYt3VCZsW
-	 kvT4BWz/8shDr9eTKTw+2H60zLqjdCpbhOpx+zwSd7C/JxIinjQvOvo482Y8+EkdTDMc/
-	 LGGgTo9NTKFhRQnfoCswv19Wc7KVDYoYkreSv6rIo6PcvE3cijzgJW7pHeNn2d5d3epVx
-	 NbHi/6M9vkriJYILY0wsa8f9dVC0sqGkKZqPQWJ4BNrVXivt4MKLy4UyGankcQ/+VJ1Ab
-	 wTc0XADwNX7uLZLVaa1+H90ZJiveKT+XNhnSgoFDvJS807kIZ8kcFUWxDt+ELBKyOdQ==
+	t=1798218218;
+	b=Ev9MUR2J/qihZv0/TGi3Ce/G1xCWGjVzxTU+UknkHphwEDEsCU4+fLXgeC2oyp/I2NB1
+	 ddbAZFhGhLz5NgI8Mf4O75ni9X2fTPrL9xv0sZoRRKC39+H3vFktjJMSaLgsodk7ggdxI
+	 tAlFuXA0CAzXbOUnZsgM19QRMbY30BHgQiDkkzj5epW5uk3panKJRGCUYX+jjwpiunMy/
+	 5lx0BVPw1xJTsOUrV+yglKew9KnHUBk0F+0Cn+WF01AFMCu52A9AXkdRHy/UWs5mSidjk
+	 oyKX49khCtBf0nmNpR8nlilkfPhQrbSvBWb1VrVfl8VUTmlSYbypJyl7Hu5YgLSfUwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798217668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798218218;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AYHZMRi7nW6hJiNPqDu+czxvoA8rbGI6h/q5c0qCL4s=;
-	b=zwc8KhJvWGestrrKM/3IJ41MOcie+lViAoof5SvuZZhnNpSQHqg4vyJCvPrhhUDPlNef
-	 wkkBQt5+XSKrMs5zvccfBign4ZZFobFHE8bIxM/bsEl8/MUd3y/a4nSSXIjfPiA9kmuWV
-	 +WXrLwTLOgztpLOjGMHITJtYLRZn2XrDKo9w6rCCO6ZIb1Ab/ITfweIADsTV3uJ5aAmWa
-	 1yoxsSyvOwPrMTJBMdD9gumQRg8odjqMQnR1LCXgumZOTX2jDJrj2IKes+rtcfgVcMyzD
-	 Qfj03vWbtydGeQvqPgVBXBhSIu8uImPGqQwhX8rnWvPpUaR92a+AGVHVcDQ5WhmW+aA==
+	bh=qOIYtcD7qTvfY2mNMJTBMaWnWuYHvK9VB0nKcEDTLXU=;
+	b=tSTFgj4egOOi8S1Y4cVAfLnNqiBRCYGtnnmQab45iEH2WhWMjnq1WeRMhVbwjtwi58ar
+	 hqah052hqmQwE/udJJwbK8fMVt5ktXnkMLetJRnhegWDVr6HQ0zSSxsNRzUPq3w8RjpQo
+	 qqNSzxdzqY+uKazt6HO6CSZZ3DuNZ1mN4qGuI8gVxGk1T/B5Gt6UyCGW6yB9JJNS/UR1c
+	 0M0koDzXH8zmxl8WcCRa2ZpZ4Yy1zv8r/6MOkuyLBOCUKvcSnwp7ubjhl53MwITZUNqfm
+	 kq7CZ8hdlHjDSgQXwLYFZCRdF9nZU9vCDDHPVxBSBaEP2ImWhQdjDHfyStM6oTUTqQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FltviCgh;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RmE6m0BV;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B70606A31F
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 16:54:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9B70606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6D94606A320
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 17:03:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6D94606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FltviCgh
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so34132295e9.2
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 08:54:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RmE6m0BV
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-387486ad5abso6610812eec.0
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 09:03:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798217666; x=1798822466; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798218217; x=1798823017; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AYHZMRi7nW6hJiNPqDu+czxvoA8rbGI6h/q5c0qCL4s=;
-        b=FltviCghS/xpXa1YKNT+ywjpmeeogYUrscJ3VHI6x37HPKgIqyw31BTa0a+TgNcc8v
-         wVK9j1/N3bBM6HouJBSislem0cUq49IuzgzCzpIy6x0zBgvDtBHKD3pQLvIOu9gKWPnW
-         X7olFrY6mK4/u+FMO/yQzpdMQRLq4uXWu8dlDkMmq+oHYUyDp1booT4YkHgVTvHIVBRh
-         P9tM5NSuSU4X6LyN8PquHrmV20VRB/J/iedr++EBQt0QeDQaHdDxyctZlqim0KnQ/d22
-         NzYZ1mQUDTY/WanQ6/Mv1xsRNQUAUb3MNRMS1U1ZijEz/v5ji3sd5ire/J9YjykUo4of
-         moXA==
+        bh=qOIYtcD7qTvfY2mNMJTBMaWnWuYHvK9VB0nKcEDTLXU=;
+        b=RmE6m0BV0V6zYX42UlOPqB/4ONdGaVFJhggGuaXpRSUCVWdEVuc9LR36NQRiWoyPsC
+         5SBp0IQ3ExXD1pusVJ2C+p+HqAIw/t3QkLTAfEMDXTiucp5rnpvcxrIqwd6S2uw/Y3wI
+         +eXSreml5JCmTYwQYHlXsCbU1tNqrtO76UHQ9P/+JP3dwJF5++/l4dqslINl1MdeipyD
+         vbKXVX6/0oh9MtbiGYtNlLEkAZQ7UGGil7qXFxVG/tqEAc2DH3z6IdQmGjzej19CPbPv
+         QkZ0+oQydlCuRlttrzLuZv3Qi4TmiBwOUl2HuLEaPGhwUBdwfcP7D0N3gxPeQzUH+/08
+         DsJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798217666; x=1798822466;
+        d=1e100.net; s=20260707; t=1798218217; x=1798823017;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AYHZMRi7nW6hJiNPqDu+czxvoA8rbGI6h/q5c0qCL4s=;
-        b=v4pCSnYQ+BenA8IWjoC7JYGiTMGBgdH7FQrHnvQK6hUndY4UnOgIe7Ec15eLcZ/EMh
-         TZPYWQbja9NR7KmxFT9sRQIKX5XPEwcP23ZaMQxoTwLQsMhnSOv+qdGIglwPFReBOLaH
-         VoMLQXiSB38ihIZbo7E+NL96O50MJO5yk/RhULgzm/3Clk8etjvR3eilZXNTSTFHpyjV
-         /FmTbzJdDAmdwgKZqzUneigXaHP2QjEXLYhDTwn/EJrBvMhBKhalvaSQjb/xHoza3dJY
-         DnwMQdPr2Md3caZX919mMiTWbWHWqFo8mVGgRjEzdaTGqkMfo6JVVRK3SrrWAVclySAF
-         /a7A==
-X-Forwarded-Encrypted: i=1; AL+hErFkuz/xKsyaNviF9G9WxqOslPOzMcs5qXdGLHhertD8KDaUZoa0PaZu0erThyJG+q/XrDEqTj4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHBMHHgC7XqdCTyH0MYqC9EImPcXr9F/YiIpZ9fpYbAeyAvUFM/
-	yOCQD4ZyrTT4JAQlwieGjBG7Ho3RfGR36UlBIzBzyXhkkHT58u6EKjn0
-X-Gm-Gg: AZFdTZevHZMez+co7iiFODyePy9yyXE2HcCzp5NLaco51XXcAL+QfzBwLAi3/VbJdex
-	3BNCTlwIV0acUhAIRExgDPTeX08Z1ZFaB9crz0mNbBoZbZ4YYmL9neUbX13zL3w7MR8heCek4fN
-	QncFkVHKQYVwU6lwHb3G40g3jeexZZ1ro03zFV3jz/DDXarWLAKSVTozrkuqm6YsMba0h+ECtvx
-	wQ53ibydPNOuvfTzXP9Sj30NK1EcYbQXACoykt0i3F7s8KOX1YzysVyiMHSbf6Wz57C1kwIpttV
-	AKN8GUpKWx2eCov59GkmaYZgnz6mqCc2RXcszGsVshOjei9r1enjfTgH5pskmIhDUk1M+a1vewt
-	5IocRip1jwVkituOlOkBihSKxqO05+lU6xsvLE1cvW5wIzMaz4WHz/U+hwB6GdRLDZ6lGTaKSZa
-	I9ZViy8WFUyCyGCDdyUxk7QWs+dIWDvi/iqxlpgSOvqaK9GK/b9QWvEM2y5Ye3tIVVp+xEyrX/s
-	4rxGsk84yy2nH+DVq8PFMgutZxZL6Lus/FSzqvfGiW10xecWlSNZKGIetxWhzi2qaSzedkUB/T9
-	Z1pS8eDt/YKtkyH2n6KEddr38brEm/Sx+uhqLvVc9wnYQrliPJj+jEGZ1zcXDFbNJ2okFtPQn0z
-	n8IBTiJ9L6NMLaW0cdXAz0CmA6LqItBc5yiQJKixc5MO4uZc=
-X-Received: by 2002:a05:600c:c096:b0:4bd:a39f:2316 with SMTP id 5b1f17b1804b1-4bdcf8c0371mr172582325e9.12.1798217666141;
-        Fri, 25 Dec 2026 08:54:26 -0800 (PST)
-Received: from localhost.localdomain ([2a02:587:9813:fd00:d0ca:e4ae:eed6:ebb9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm506398535e9.11.2026.12.25.08.54.23
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 08:54:25 -0800 (PST)
-From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
-To: linkinjeon@kernel.org
-Cc: senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	linux-cifs@vger.kernel.org,
+        bh=qOIYtcD7qTvfY2mNMJTBMaWnWuYHvK9VB0nKcEDTLXU=;
+        b=m1I2VNEcZoTr+5rqnxpfHxcK0pMzcqD/0Mbb554S+G8hhvLQnFGHhZ7BTtQkuTpOaP
+         GgWe5wh61ayZK5vf1GNptuB+UuVa+tspkrcYyV2rtz8ZuqOBbO/RvgW0ROOmq8Bq4eTm
+         FPi67w9eLb9AuT/ww+sohMZoc8XDInuKPSmPnVihuSswLO65bFBlfERGyU3FwbHrxwGn
+         Le7gNFGjBMiEHGLF2QQCPg+HGocJaCdmo1nXXLDL9fMSkrOUhGJjncyKANSJNrAqLm7P
+         rOv0WopQ7+z4TZwEuqB37vCPNoA0BdQCiQbAaonQBHY2Nra8ZEJteZaNjVb/fvGrIgRe
+         rDVQ==
+X-Forwarded-Encrypted: i=1; AL+hErEIpON5YTkTPZFxGlJf7JQpkkCTCnz8yg+pUe/7oCzsdCQCgeq4UXMBfIW35MDGz+fBPjM3foQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxJxgcN6t0juK3Alnp9qqu5FVNTu9X/f2gOtsyYrJZ24qy/Iw6
+	KdGqchLJUyId4wFtZPO0IP+RJOOYg6uVrxMJc/53Ta8YJ6Z4vGN1Pyw=
+X-Gm-Gg: AZFdTZfTy9DPqeq35V9kMxjaJ99/z6zmAeqSQfwKLH3/1Goo0pTCvuKDGLmW77LaG1g
+	yblgj6Vb04jav45pLb+jGg3MtZxzC4aaREQO0DLj8ZzSta9X1BraiV2PHbvOq19+u48a7O6OmfO
+	1hTycpVSekxsE/MK4ETtDwztdhAOTTn9WVS8N+j8+vs7o8V/zghmsUW0UVObryPnUTwahaQCKa9
+	qZ+BLR+KuW3ouI27oWdWcm+CmSk/Jlq4Y+DFHXcDyeBR5gSa4LMKLh4M/OanrCnQj3eImi/La1o
+	cfnP5WVe2jS8owN12JClcqhDPa7e1a3XIDk9rEnGX3LXY2rqzKdPUkB0mjBkCEzOv4UxvSJfPqk
+	4dVHQtL1iwtaFw2nqqOK0EUsVnvPozP2sSMANYskj7Ot8cMC4qGj3N7fIRgraTdLryYd4XKKzSu
+	AsayRiLqmR7H08N6YYAt6+Rlj49ONQ3MDuoVWt2xTOdH/QlAaQaLfUMRVSxXq0wM27rPalpoHoI
+	tImT+fHk48ip09M/AfVWM25b/4YFf2/hWSwxyDLTfSK7vBRKQQpMHXrR4qa4Jz1Om1T2YNWoD2+
+	3GsmlrBQwg70FFtp+S6GTcxXEN054kSimJwag0JHDI9KmPTvD7a38pv6h5A=
+X-Received: by 2002:a05:7300:2d06:b0:389:cc60:a569 with SMTP id 5a478bee46e88-38b180cdf07mr19094702eec.3.1798218216860;
+        Fri, 25 Dec 2026 09:03:36 -0800 (PST)
+Received: from localhost.localdomain ([144.90.86.58])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm31302827eec.16.2026.12.25.09.03.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 09:03:36 -0800 (PST)
+From: Ibrahim Zain <zeroxjacks@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	Neill Kapron <nkapron@google.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] ksmbd: do not grant access for a deny ACE
-Date: Fri, 25 Dec 2026 18:54:17 +0200
-Message-ID: <20261225165417.70173-2-mike.michalo@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261225165417.70173-1-mike.michalo@gmail.com>
-References: <20261225165417.70173-1-mike.michalo@gmail.com>
+Subject: [PATCH v2 1/2] usb: gadget: f_printer: keep the io requests reachable across disable
+Date: Fri, 25 Dec 2026 19:03:34 +0200
+Message-Id: <20261225170335.1019-2-zeroxjacks@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261225170335.1019-1-zeroxjacks@gmail.com>
+References: <20261225170335.1019-1-zeroxjacks@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,271 +100,140 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a DACL is set, parse_dacl() maps its ACEs to mode bits and to POSIX
-ACL entries. For a deny ACE, it takes the bits that the ACE does not name
-and stores them as granted.
+printer_write() takes a request off tx_reqs, drops dev->lock and copies
+the data into it.  If the interface goes away during that copy,
+printer_reset_interface() sets dev->interface to -1, and the writer
+returns -ENODEV through out_disabled with the request on neither
+tx_reqs nor tx_reqs_active.  tx_complete() only returns requests that
+were queued, and printer_func_unbind() frees only the requests it finds
+on a list, so the request and its buffer are lost.  After q_len of them
+tx_reqs stays empty and a blocking write sleeps in tx_wait with nothing
+left to wake it.
 
-So "deny Everyone: Delete", which names no mode bit, gives others rwx. A
-0600 file becomes 0607. On a share without "vfs objects = acl_xattr",
-where only the mode and the POSIX ACL are checked, any user of the share
-who is not in the file's group can then read and write it. Likewise,
-denying Everyone the right to write lets others read, and a deny ACE for
-a named user becomes an entry that always includes read. A callback deny
-ACE, which smb_check_perm_dacl() treats as a denial, is mapped like an
-allow ACE.
+Put the request back on tx_reqs before returning, and wake tx_wait so a
+poller that saw the free list empty is not left asleep.
 
-Never grant a bit because of a deny ACE. Take the bits it names away from
-a later allow ACE for the same SID. Without an allow ACE, the owner, the
-group and others keep their current bits except for the denied ones, and
-a named user gets the bits of others except for the denied ones.
+That alone is not enough.  printer_func_unbind() walks and frees
+tx_reqs without taking any lock, so the requeue can land inside the
+drain and write through a request the drain has already freed.  If it
+lands after the drain, the request stays on the list of a printer_dev
+that configfs keeps across an unbind, and the next bind to another UDC
+adds its own requests around it; the old UDC's usb_request is then
+passed to the new UDC's endpoint.  Take lock_printer_io in
+printer_func_unbind() for the whole teardown.  That is the mutex that
+printer_write(), printer_read() and printer_poll() already hold while
+they use these lists, and printer_write() takes it before dev->lock, so
+the lock order does not change.  Unbind can then wait for a writer or a
+reader that is inside a copy; such a copy is a single chunk of at most
+USB_BUFSIZE bytes, so the wait is short unless the user page being
+copied to or from never faults in, and a page like that already stops
+every other operation on the device, because they all take the same
+mutex.  printer_func_disable() has already set dev->interface to -1, so
+a write that starts after the drain returns -ENODEV at its first check
+instead of taking a request, and the free list is empty when the next
+bind allocates from it.
 
-If the file has a POSIX ACL, the group bits of i_mode are the ACL mask, so
-take the current bits of the group from its own entry.
+Waiting in teardown means the file operations must not wait for
+something only the interface could deliver.  printer_read() sleeps on
+rx_wait until rx_buffers is non-empty, with lock_printer_io held, and a
+disable puts nothing there: rx_complete() sees -ESHUTDOWN and returns
+the request to rx_reqs, so the reader wakes, finds its condition still
+false and sleeps again, and the teardown would wait for it forever.
+printer_write() waits on tx_wait the same way.  Test dev->interface in
+both conditions, and wake both queues from printer_reset_interface(),
+so that losing the interface ends the wait instead of extending it.
 
-A deny ACE for Everyone still does not limit the owner, the group or a
-named user with an allow ACE.
+The same window exists on the read side: printer_read() drops a request
+that it took off rx_buffers when it sees dev->interface < 0.  That
+loses the request, and enough of them drain the receive pool the same
+way; it corrupts no list, and it is left for a separate change.
 
-Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Fixes: e587a7633dfe ("usb: gadget: printer: fix races against disable")
 Cc: stable@vger.kernel.org
-Signed-off-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+Signed-off-by: Ibrahim Zain <zeroxjacks@gmail.com>
 ---
-v2:
-- Use the group's own ACL entry, not the ACL mask, as its current bits.
-- Default ACL: a user with only deny ACEs gets no more than others.
-- A deny ACE for another user never adds read for the owner.
-- Look up named users once per ACE instead of twice.
-- Rebase on the current ksmbd-for-next.
-The first four are from the Sashiko review of v1.
+ drivers/usb/gadget/function/f_printer.c | 32 ++++++++++++++++++++++---
+ 1 file changed, 29 insertions(+), 3 deletions(-)
 
- fs/smb/server/smbacl.c | 147 +++++++++++++++++++++++++++++------------
- 1 file changed, 103 insertions(+), 44 deletions(-)
-
-diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
-index aeb8168829f..642a98a8677 100644
---- a/fs/smb/server/smbacl.c
-+++ b/fs/smb/server/smbacl.c
-@@ -140,7 +140,7 @@ static void smb_copy_sid(struct smb_sid *dst, const struct smb_sid *src)
-  * bits to set can be: S_IRWXU, S_IRWXG or S_IRWXO ie 00700 or 00070 or 00007
-  */
- static umode_t access_flags_to_mode(struct smb_fattr *fattr, __le32 ace_flags,
--				    int type)
-+				    bool deny)
- {
- 	__u32 flags = le32_to_cpu(ace_flags);
- 	umode_t mode = 0;
-@@ -155,15 +155,12 @@ static umode_t access_flags_to_mode(struct smb_fattr *fattr, __le32 ace_flags,
- 		mode = 0444;
- 	if ((flags & GENERIC_WRITE) || (flags & FILE_WRITE_RIGHTS)) {
- 		mode |= 0222;
--		if (S_ISDIR(fattr->cf_mode))
-+		if (S_ISDIR(fattr->cf_mode) && !deny)
- 			mode |= 0111;
- 	}
- 	if ((flags & GENERIC_EXECUTE) || (flags & FILE_EXEC_RIGHTS))
- 		mode |= 0111;
+diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
+index 0fa632d..cafad1d 100644
+--- a/drivers/usb/gadget/function/f_printer.c
++++ b/drivers/usb/gadget/function/f_printer.c
+@@ -492,7 +492,8 @@ printer_read(struct file *fd, char __user *buf, size_t len, loff_t *ptr)
  
--	if (type == ACCESS_DENIED_ACE_TYPE || type == ACCESS_DENIED_OBJECT_ACE_TYPE)
--		mode = ~mode;
--
- 	ksmbd_debug(SMB, "access flags 0x%x mode now %04o\n", flags, mode);
+ 		/* Sleep until data is available */
+ 		wait_event_interruptible(dev->rx_wait,
+-				(likely(!list_empty(&dev->rx_buffers))));
++				(likely(!list_empty(&dev->rx_buffers)) ||
++				 unlikely(dev->interface < 0)));
+ 		spin_lock_irqsave(&dev->lock, flags);
+ 		if (dev->interface < 0)
+ 			goto out_disabled;
+@@ -631,7 +632,8 @@ printer_write(struct file *fd, const char __user *buf, size_t len, loff_t *ptr)
  
- 	return mode;
-@@ -382,6 +379,70 @@ static bool smb_sid_equal(const struct smb_sid *a, const struct smb_sid *b)
- 	return a->num_subauth == b->num_subauth && !compare_sids(a, b);
+ 		/* Sleep until a write buffer is available */
+ 		wait_event_interruptible(dev->tx_wait,
+-				(likely(!list_empty(&dev->tx_reqs))));
++				(likely(!list_empty(&dev->tx_reqs)) ||
++				 unlikely(dev->interface < 0)));
+ 		spin_lock_irqsave(&dev->lock, flags);
+ 		if (dev->interface < 0)
+ 			goto out_disabled;
+@@ -685,8 +687,17 @@ printer_write(struct file *fd, const char __user *buf, size_t len, loff_t *ptr)
+ 			return -EAGAIN;
+ 		}
+ 
+-		if (dev->interface < 0)
++		/*
++		 * The interface went away while the lock was dropped for the
++		 * copy.  Hand the request back so that unbind, which holds
++		 * lock_printer_io while it drains the list, frees it, and
++		 * wake a poller that saw the free list empty.
++		 */
++		if (dev->interface < 0) {
++			list_add(&req->list, &dev->tx_reqs);
++			wake_up_interruptible(&dev->tx_wait);
+ 			goto out_disabled;
++		}
+ 
+ 		list_add(&req->list, &dev->tx_reqs_active);
+ 
+@@ -894,6 +905,10 @@ static void printer_reset_interface(struct printer_dev *dev)
+ 	dev->out_ep->desc = NULL;
+ 	dev->interface = -1;
+ 	spin_unlock_irqrestore(&dev->lock, flags);
++
++	/* release a reader or a writer that is waiting on the interface */
++	wake_up_interruptible(&dev->rx_wait);
++	wake_up_interruptible(&dev->tx_wait);
  }
  
-+/*
-+ * Apply an ACE to the permission bits of one class (0700, 0070 or 0007).
-+ * The first allow ACE of a class sets its bits, except for those that an
-+ * earlier deny ACE names. Without an allow ACE, the class keeps its current
-+ * bits, except for the denied ones.
-+ */
-+static void set_class_mode(umode_t cur_mode, umode_t class, umode_t ace_mode,
-+			   bool deny, umode_t *mode, umode_t *allowed,
-+			   umode_t *denied)
-+{
-+	if (*allowed & class)
-+		return;
-+
-+	if (deny) {
-+		*denied |= ace_mode & class;
-+		ace_mode = cur_mode;
-+	} else {
-+		*allowed |= class;
-+	}
-+	*mode = (*mode & ~class) | (ace_mode & class & ~*denied);
-+}
-+
-+/*
-+ * The same for a named user. perms.deny stays set until an allow ACE for the
-+ * user is found. If there is none, set_denied_users() sets the bits.
-+ */
-+static void set_user_perms(struct posix_acl_state *state, kuid_t uid,
-+			   u32 perms, bool deny)
-+{
-+	struct posix_user_ace_state *user = state->users->aces;
-+	int i;
-+
-+	for (i = 0; i < state->users->n; i++, user++) {
-+		if (uid_eq(user->uid, uid))
-+			break;
-+	}
-+
-+	if (i == state->users->n) {
-+		user->uid = uid;
-+		state->users->n++;
-+	} else if (!user->perms.deny) {
-+		return;
-+	}
-+
-+	if (deny) {
-+		user->perms.deny |= perms;
-+	} else {
-+		user->perms.allow = (perms | 0004) & ~user->perms.deny;
-+		user->perms.deny = 0;
-+	}
-+}
-+
-+/* A user with deny ACEs only has the bits of others, except the denied ones */
-+static void set_denied_users(struct posix_acl_state *state, u32 other)
-+{
-+	struct posix_user_ace_state *user = state->users->aces;
-+	int i;
-+
-+	for (i = 0; i < state->users->n; i++, user++) {
-+		if (user->perms.deny)
-+			user->perms.allow = other & ~user->perms.deny;
-+	}
-+}
-+
- static int parse_dacl(const struct mnt_idmap *idmap,
- 		      struct ksmbd_sd *sd,
- 		      const struct smb_sid *pownersid,
-@@ -393,9 +454,10 @@ static int parse_dacl(const struct mnt_idmap *idmap,
- 	struct ksmbd_ace *ace;
- 	struct posix_acl_entry *cf_pace, *cf_pdace;
- 	struct posix_acl_state acl_state, default_acl_state;
--	umode_t mode = 0, acl_mode;
-+	umode_t mode = 0, acl_mode, allowed = 0, denied = 0;
- 	bool owner_found = false, group_found = false, others_found = false;
--	bool nfs_mode_found = false;
-+	bool nfs_mode_found = false, deny;
-+	umode_t cur_mode = (fattr->cf_mode & ~0070) | fattr->cf_group_mode;
+ /* Change our operational Interface. */
+@@ -1452,6 +1467,15 @@ static void printer_func_unbind(struct usb_configuration *c,
  
- 	num_aces = sd->num_aces;
- 	if (num_aces <= 0)
-@@ -429,6 +491,11 @@ static int parse_dacl(const struct mnt_idmap *idmap,
- 		if (nfs_mode_found)
- 			continue;
+ 	dev = func_to_printer(f);
  
-+		deny = ace->type == ACCESS_DENIED_ACE_TYPE ||
-+		       ace->type == ACCESS_DENIED_CALLBACK_ACE_TYPE;
-+		acl_mode = access_flags_to_mode(fattr, cpu_to_le32(ace->mask),
-+						deny);
++	/*
++	 * printer_write() can hold one of these requests off the free
++	 * list, with dev->lock dropped, for as long as copy_from_user()
++	 * takes.  It puts the request back before it drops
++	 * lock_printer_io, so wait for that here and keep new writers
++	 * out until the requests are gone.
++	 */
++	mutex_lock(&dev->lock_printer_io);
 +
- 		if (ace->type == ACCESS_ALLOWED &&
- 		    ace->sid->num_subauth == 3 &&
- 		    !(compare_sids(ace->sid, &sid_unix_NFS_mode))) {
-@@ -439,37 +506,18 @@ static int parse_dacl(const struct mnt_idmap *idmap,
- 			}
- 			fattr->cf_posix_mode = true;
- 		} else if (pownersid && smb_sid_equal(ace->sid, pownersid)) {
--			acl_mode = access_flags_to_mode(fattr,
--							cpu_to_le32(ace->mask),
--							ace->type);
--			acl_mode &= 0700;
--
--			if (!owner_found) {
--				mode &= ~(0700);
--				mode |= acl_mode;
--			}
-+			set_class_mode(cur_mode, 0700, acl_mode, deny, &mode,
-+				       &allowed, &denied);
- 			owner_found = true;
- 		} else if ((pgrpsid && smb_sid_equal(ace->sid, pgrpsid)) ||
- 			   ace->sid->sub_auth[ace->sid->num_subauth - 1] ==
- 			    DOMAIN_USER_RID_LE) {
--			acl_mode = access_flags_to_mode(fattr,
--							cpu_to_le32(ace->mask),
--							ace->type);
--			acl_mode &= 0070;
--			if (!group_found) {
--				mode &= ~(0070);
--				mode |= acl_mode;
--			}
-+			set_class_mode(cur_mode, 0070, acl_mode, deny, &mode,
-+				       &allowed, &denied);
- 			group_found = true;
- 		} else if (smb_sid_equal(ace->sid, &sid_everyone)) {
--			acl_mode = access_flags_to_mode(fattr,
--							cpu_to_le32(ace->mask),
--							ace->type);
--			acl_mode &= 0007;
--			if (!others_found) {
--				mode &= ~(0007);
--				mode |= acl_mode;
--			}
-+			set_class_mode(cur_mode, 0007, acl_mode, deny, &mode,
-+				       &allowed, &denied);
- 			others_found = true;
- 		} else if (smb_sid_equal(ace->sid, &creator_owner)) {
- 			continue;
-@@ -480,8 +528,10 @@ static int parse_dacl(const struct mnt_idmap *idmap,
- 		} else {
- 			struct smb_fattr temp_fattr;
+ 	device_destroy(&usb_gadget_class, MKDEV(major, dev->minor));
  
--			acl_mode = access_flags_to_mode(fattr, cpu_to_le32(ace->mask),
--							ace->type);
-+			/* E.g. a right to delete, which no mode bit stands for */
-+			if (deny && !acl_mode)
-+				continue;
-+
- 			temp_fattr.cf_uid = INVALID_UID;
- 			ret = sid_to_id(idmap, ace->sid, SIDOWNER, &temp_fattr);
- 			if (ret || uid_eq(temp_fattr.cf_uid, INVALID_UID)) {
-@@ -490,16 +540,12 @@ static int parse_dacl(const struct mnt_idmap *idmap,
- 				continue;
- 			}
- 
--			acl_state.owner.allow = ((acl_mode & 0700) >> 6) | 0004;
--			acl_state.users->aces[acl_state.users->n].uid =
--				temp_fattr.cf_uid;
--			acl_state.users->aces[acl_state.users->n++].perms.allow =
--				((acl_mode & 0700) >> 6) | 0004;
--			default_acl_state.owner.allow = ((acl_mode & 0700) >> 6) | 0004;
--			default_acl_state.users->aces[default_acl_state.users->n].uid =
--				temp_fattr.cf_uid;
--			default_acl_state.users->aces[default_acl_state.users->n++].perms.allow =
--				((acl_mode & 0700) >> 6) | 0004;
-+			acl_mode &= 0007;
-+			set_user_perms(&acl_state, temp_fattr.cf_uid, acl_mode,
-+				       deny);
-+			/* A deny ACE for another user is not about the owner */
-+			if (!deny)
-+				acl_state.owner.allow = acl_mode | 0004;
- 		}
+ 	/* Remove Character Device */
+@@ -1486,6 +1510,8 @@ static void printer_func_unbind(struct usb_configuration *c,
+ 		printer_req_free(dev->out_ep, req);
  	}
- 	/*
-@@ -538,6 +584,19 @@ static int parse_dacl(const struct mnt_idmap *idmap,
- 		goto out;
- 	}
+ 	usb_free_all_descriptors(f);
++
++	mutex_unlock(&dev->lock_printer_io);
+ }
  
-+	/* The owner keeps the current bits if only deny ACEs name other users */
-+	if (acl_state.users->n && !acl_state.owner.allow)
-+		acl_state.owner.allow = (cur_mode & 0700) >> 6;
-+
-+	default_acl_state.owner = acl_state.owner;
-+	memcpy(default_acl_state.users, acl_state.users,
-+	       struct_size(acl_state.users, aces, acl_state.users->n));
-+
-+	/* Without an ACE for Everyone, the default ACL gives others nothing */
-+	acl_mode = others_found ? mode : cur_mode;
-+	set_denied_users(&acl_state, acl_mode & 0007);
-+	set_denied_users(&default_acl_state, mode & 0007);
-+
- 	if (owner_found) {
- 		/* The owner must be set to at least read-only. */
- 		acl_state.owner.allow = ((mode & 0700) >> 6) | 0004;
+ static struct usb_function *gprinter_alloc(struct usb_function_instance *fi)
 -- 
-2.43.0
+2.34.1
 
