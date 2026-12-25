@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798173106;
-	b=cshsNdwok1N7464r/bRqjuSVXme1Ps2DvRTsp4RbpoRGaAJKx52Hglw0U4eS1nqJh80M
-	 D7dNygwW02I2WkXBUZDZbU/jBTFEQMyyCbMFwVYScYlvOZaDrv/H8/ZL+c2ompAbUMOyC
-	 WT32/9mzN3uojOqQ+fMHFQ0OtzaAOGETNzUNEp+OtN3ukYur5GyQbZDnCIgWM8lvY3e3b
-	 46ZgpbkAqo6FGj/7t4oeUGn0ijXV07EkwqduUqqggiMaTrE4YRAhJCwig+I4Hdpb+Qbph
-	 wEGWrppXMNJkuPMAP8DCAy2GKI3ZcW3qJ3ynqq25oIvaz7JjQeW2xP8bFOW+HjHRp1Q==
+	t=1798173107;
+	b=j4ayy2AqsTlHfOHBScVkNUIx3wtuZtZ88bGx7dgGoBbyQoyQNGsKFUbD4XJomH7AjsoJ
+	 /Ny8tu9nlmL6hZE7bPKQx8eUREdOR6jU9E7iEgCrZramg4Ei/3AQH/gaBuwxVvaKxlFPM
+	 1KwVtjbdo0XKOoXUQE69Fv1rDCLsspoPFNPocBk+JKBdNzrBE4tfc9ty9G1471txlvdkl
+	 Mfb8oSwTWv1yMZ0r/yY49ILMeX6cQSuC9VmP451hJuwItuoUHO53LhFaN/oV+xyLWkyS+
+	 FCuwIPNH/GWiG0kXWw+unqMq613PdTfV8sN3b2cqCmv31j31YiIYLLvZwkAz6aL+GrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798173106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798173107;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=/sy6nWD0wo5WvDR9SfvFlbHNXrg1a8Fh+imWQmbq8I0=;
-	b=TRXynGzLA3V1idFxve7RYDRSyPcXhDirOjkdci0SdjUIpaoDNIfwQrbcTw5I08FXwD7u
-	 b0gx8lFllRWkCJj4riw+2G1WNHjxgp7M76jp0/oM0Gdw3k3g1q+pHk3jsdNCANv/o3VVH
-	 OTvA8TAkEz0Wou4YfexvyJ4WqgZHdyphGK11+CicXuZ7ZpktwliDvwOyzDXYOhIF8vZa6
-	 GYDiLAbJ5H0a9VoyfSLpPBvZbx3MjEEYf8VRvEZev6xcb70suk69PXPqRL9SE9x7MScwb
-	 0VvutlGk8Jm3QfPsBUzbNAKPzBkWcCfgeEQDJ6SAayPXCLEcWlCjHQsCPzTGzhKFjUg==
+	bh=onYF5CTxaDIluKqAQkGS7cJn1og64tZnm/DJ+88wbk0=;
+	b=bFVI0eLhT+exCe7XVPjUCGPwcetAquCP8elnOvUuBJaVKLBrlhaTrg5MeGntV6ieiQJ0
+	 KQ0hvi0OTfIBHFmD+SB6OyJ8EA2bpqb9KVIookxZgdQMCudCPRtDy9LJkvTa4iq+7VNQu
+	 nLydlOSXuwnfi2evcRGlfcUKPYuOg/jyCvmm3ps/bBmCDC8SIUU1JERu4t4iDYid33bq1
+	 v8+Lo/8mYmsygh1YViYKAEqBWpTGXuqJ/hmY5VbMTrVYuZCxV9RC2ZCrXiPh0nSVGy3ZR
+	 f7X0oUZstRYRZcVXMTd3JIAaFLUJ99VqMqhw36excyLPThn/aFbwRy4rDLmIAfc3Z/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZHbKhqB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZspDse2M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87599606A321;
-	Fri, 25 Dec 2026 04:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F66E606A683;
+	Fri, 25 Dec 2026 04:31:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZHbKhqB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 852C81F00AEA;
-	Fri, 25 Dec 2026 04:31:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZspDse2M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A64BA1F00AF1;
+	Fri, 25 Dec 2026 04:31:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798173106;
-	bh=/sy6nWD0wo5WvDR9SfvFlbHNXrg1a8Fh+imWQmbq8I0=;
+	s=k20260515; t=1798173107;
+	bh=onYF5CTxaDIluKqAQkGS7cJn1og64tZnm/DJ+88wbk0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fZHbKhqBiv7s862pBs4CbbAmOuwYfLeQ4aqhZoWabPMUoVxOoPnuaE6Fwuj2GzGyO
-	 i6VmG6UpFQ2xwJRQFgCgIktoT4rM/RVOHYzVN+xFOs8VOeuT283DDmtHaS/w6EJbFv
-	 dgJEM51NRdYey9LIct5SSnpMecIOB/H3YNbITNP+pgFlU9JwaslqeNpUu5JVWVxdxY
-	 qW4/4WRNjf2pkoD2rtqeCt0z3m+MLXKsYtCBx6XEbznv+DFkDJnnyG4oAHx8PmGkJj
-	 eQnjdbq9ml8l8Yj2os2v2gyx8vyWksOy5kEFQwRMDf4K/etelIugWYl19gFCYiI4OS
-	 wWNnRZqxRboNA==
-Subject: Re: [PATCH v4 08/10] can: ucan: Validate error and RTR frame lengths
- in ucan_rx_can_msg()
+	b=ZspDse2Mf5p91/Il5z3XA6RAa+MswgBydXmCmLsFutwafKUQvAvz66pCfum60QVzp
+	 /SLjvdlTFAAbjem4qBvdLlFvLeMcx8SpowPNB5JKxWMlV7YtuBWs0W+MCpLWDCTnyx
+	 +0kAAUOyqLGR9vKUTFh7yda8I8V0QUwQk9gIV3gmMro/amPRP3LJjQbCMh07Pi1gOU
+	 rkuYcdskPTqhwjjVP5lhqg1R9uSrEQalyaW92dwYYsh7ClLStYLqYkbSlT6XnRXFov
+	 KBcymyTuCOvYHx7DpeDOTE86COd2tbU1zLIfI1LMD+IQ94SXuxXN5k1C1ZS97svDF8
+	 BHmMK2b8GxGyQ==
+Subject: Re: [PATCH v4 10/10] can: ems_usb: Call close_candev() before
+ ems_usb_write_mode() on close
 From: netdev-bot+sashiko@kernel.org
 To: lee@kernel.org
 Cc: mkl@pengutronix.de, mailhol@kernel.org, pengpeng@iscas.ac.cn,
  haas@ems-wuensche.com, davem@davemloft.net, wg@grandegger.com,
  linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
  stable@vger.kernel.org, kuba@kernel.org
-Date: Fri, 25 Dec 2026 04:31:45 +0000
-Message-ID: <179817310512.3130.5364717168487920860@kernel.org>
-In-Reply-To: <20261223143500.2034586-9-lee@kernel.org>
-References: <20261223143500.2034586-9-lee@kernel.org>
-X-sashiko-severity: Medium
+Date: Fri, 25 Dec 2026 04:31:46 +0000
+Message-ID: <179817310624.3130.106392274171106128@kernel.org>
+In-Reply-To: <20261223143500.2034586-11-lee@kernel.org>
+References: <20261223143500.2034586-11-lee@kernel.org>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -65,10 +65,10 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 (1) · High: 0 (1) · Medium: 2 · Low: 0 (2)
+Critical: 0 (2) · High: 1 (2) · Medium: 0 (4) · Low: 0 (1)
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,270 +76,323 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] In ucan_rx_can_msg() (drivers/net/can/usb/ucan.c), a truncated
-  error frame is now always delivered with cf->len = CAN_ERR_DLC (8) and…
-- [Medium] The new drop path in ucan_rx_can_msg()
-  (drivers/net/can/usb/ucan.c:611-618) discards RTR frames that are too…
+- [High] The race this patch describes, restart work against a
+  synchronous command on dev->tx_msg_buffer, is closed in…
 
 Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but
-  ucan_open() (drivers/net/can/usb/ucan.c) does not call close_candev()…
+- [Critical] This problem wasn't introduced by this patch, but the error
+  path of ems_usb_open() can lead to a use-after-free of the CAN restart…
+- [Critical] This problem wasn't introduced by this patch, but the
+  restart worker can race with TX URB completions on priv->echo_skb[],…
 - [High] This problem wasn't introduced by this patch, but
-  ucan_handle_error_frame() (drivers/net/can/usb/ucan.c) loses bus-off…
-- [Low] This problem wasn't introduced by this patch, but two struct
-  comments in drivers/net/can/usb/ucan.c disagree with the wire format…
-- [Low] This problem wasn't introduced by this patch, but for non-error,
-  non-RTR frames ucan_can_cc_dlc2len() passes the 16-bit payload length…
+  ems_usb_control_cmd() sends 19 bytes of uninitialized kernel stack to…
+- [High] This problem wasn't introduced by this patch, but
+  ems_usb_start_xmit() leaks 16 to 24 bytes of stale kernel memory to…
+- [Medium] This problem wasn't introduced by this patch, but other CAN
+  USB drivers have the same ordering defect.
+- [Medium] This problem wasn't introduced by this patch, but
+  ems_usb_close() never sets dev->can.state to CAN_STATE_STOPPED.
+- [Medium] This problem wasn't introduced by this patch, but
+  ems_usb_set_mode(CAN_MODE_START) discards a failure from…
+- [Medium] This problem wasn't introduced by this patch, but
+  ems_usb_start_xmit() leaks a TX context when usb_submit_urb() fails.
+- [Low] This problem wasn't introduced by this patch, but if the final
+  ems_usb_write_mode(dev, SJA1000_MOD_RM) in ems_usb_close() fails, the…
 
 --
 
-can: ucan: Validate error and RTR frame lengths in ucan_rx_can_msg()
+can: ems_usb: Call close_candev() before ems_usb_write_mode() on close
 
-This commit adds payload length checks to the ucan receive path so that short
-error frames and short RTR frames no longer cause reads past the end of the
-USB message. Error frames are now always delivered with a length of
-CAN_ERR_DLC and zero-filled data where bytes are missing. Non-error RTR
-frames without a DLC byte are dropped with a ratelimited warning.
+This commit moves close_candev() ahead of netif_stop_queue() and
+ems_usb_write_mode() in ems_usb_close(). The CAN restart work is then
+cancelled before the final reset mode command uses dev->tx_msg_buffer.
 
-> diff --git a/drivers/net/can/usb/ucan.c b/drivers/net/can/usb/ucan.c
-> index 744d5ee5ec40f..7804697462679 100644
-> --- a/drivers/net/can/usb/ucan.c
-> +++ b/drivers/net/can/usb/ucan.c
+Closes: https://sashiko.dev/#/bug/linux-4a4b564c-5831-4ca4-ab7b-5bebfad960f4
 
-[ ... ]
-
-> @@ -502,7 +502,7 @@ static bool ucan_handle_error_frame(struct ucan_priv *up,
->  		new_state = CAN_STATE_BUS_OFF;
+> diff --git a/drivers/net/can/usb/ems_usb.c b/drivers/net/can/usb/ems_usb.c
+> index cd68d7e8e7851..c0426720d576f 100644
+> --- a/drivers/net/can/usb/ems_usb.c
+> +++ b/drivers/net/can/usb/ems_usb.c
+> @@ -928,14 +928,14 @@ static int ems_usb_close(struct net_device *netdev)
+>  	/* Stop polling */
+>  	unlink_all_urbs(dev);
 >  
->  	/* controller problems, details in data[1] */
-> -	if (canid & CAN_ERR_CRTL) {
-> +	if ((canid & CAN_ERR_CRTL) && payload_len > 1) {
->  		u8 d1 = m->msg.can_msg.data[1];
+> +	close_candev(netdev);
+> +
 
 [Severity: High]
-This is a pre-existing issue, but can ucan_handle_error_frame() in
-drivers/net/can/usb/ucan.c lose a bus-off event when the device sets both
-CAN_ERR_BUSOFF and CAN_ERR_CRTL in one error frame?
+Can the race described in the commit message still happen in the open path?
 
-The bus-off state is selected first:
+ems_usb_start() in drivers/net/can/usb/ems_usb.c submits the RX URBs first,
+and then sends several synchronous commands through the same unlocked
+dev->tx_msg_buffer:
 
-	if (canid & CAN_ERR_BUSOFF)
-		new_state = CAN_STATE_BUS_OFF;
+	err = ems_usb_control_cmd(dev, CONTR_CAN_MESSAGE | CONTR_CONT_ON);
+	...
+	err = ems_usb_control_cmd(dev, CONTR_CAN_STATE | CONTR_CONT_ON);
+	...
+	err = ems_usb_control_cmd(dev, CONTR_BUS_ERROR | CONTR_CONT_ON);
+	...
+	err = ems_usb_write_mode(dev, SJA1000_MOD_NORMAL);
 
-If payload_len > 1 and data[1] has any state bit set, this block then
-replaces it with a less severe state without looking at new_state:
+If restart_ms is small and the device reports bus-off while one of these
+commands is outstanding, this sequence looks possible:
 
-	if (d1 & CAN_ERR_CRTL_ACTIVE)
-		new_state = CAN_STATE_ERROR_ACTIVE;
+ems_usb_open()                        restart worker
+  ems_usb_start()
+    ems_usb_control_cmd()
+      ems_usb_command_msg()
+        usb_bulk_msg() waits
+                                      can_restart()
+                                        ems_usb_set_mode()
+                                          ems_usb_write_mode()
+                                            ems_usb_command_msg()
+                                              memcpy() to tx_msg_buffer
 
-	if (d1 & (CAN_ERR_CRTL_RX_WARNING | CAN_ERR_CRTL_TX_WARNING))
-		new_state = CAN_STATE_ERROR_WARNING;
+The controller is in reset mode for most of this window, so well behaved
+hardware would have to send a stale or initial bus-off report. can_bus_off()
+does not check whether open has finished, though.
 
-	if (d1 & (CAN_ERR_CRTL_RX_PASSIVE | CAN_ERR_CRTL_TX_PASSIVE))
-		new_state = CAN_STATE_ERROR_PASSIVE;
+A retried open also looks exposed at its first
+ems_usb_write_mode(dev, SJA1000_MOD_RM), because a failed open leaves the RX
+URBs running.
 
-The CAN_STATE_BUS_OFF case in the later switch is then never reached, so
-bus_off is not incremented and can_bus_off() is not called. The carrier stays
-on and no automatic restart is scheduled.
-
-A manual restart is refused as well, since can_restart_now() returns -EBUSY
-when priv->state is not CAN_STATE_BUS_OFF.
-
-Documentation/networking/can_ucan_protocol.rst says the device does not
-recover from bus-off automatically. Would the interface then stay unusable
-until it is closed and reopened?
-
-Should the data[1] state bits be ignored once CAN_STATE_BUS_OFF has been
-selected?
-
-[ ... ]
-
-> @@ -580,10 +580,13 @@ static void ucan_rx_can_msg(struct ucan_priv *up, struct ucan_message_in *m)
->  		return;
->  	}
->  
-> +	payload_len = len - (UCAN_IN_HDR_SIZE + sizeof(m->msg.can_msg.id));
-> +
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but two struct comments in
-drivers/net/can/usb/ucan.c disagree with the wire format used here.
-
-The formula in struct ucan_can_msg leaves out the one-byte subtype field, so
-it gives a result one larger than payload_len:
-
-	/* note DLC is computed by
-	 *    msg.len - sizeof (msg.len)
-	 *            - sizeof (msg.type)
-	 *            - sizeof (msg.can_msg.id)
-	 */
-
-The comment in struct ucan_message_in says can_msg applies only when
-CAN_RTR_FLAG is clear:
-
-	/* CAN Frame received
-	 * (type == UCAN_IN_RX)
-	 * && ((msg.can_msg.id & CAN_RTR_FLAG) == 0)
-	 */
-
-but ucan_can_cc_dlc2len() reads can_msg.dlc when that flag is set.
-
-Could these comments be updated to match the code?
-
->  	/* handle error frames */
->  	canid = le32_to_cpu(m->msg.can_msg.id);
->  	if (canid & CAN_ERR_FLAG) {
-> -		bool busstate_changed = ucan_handle_error_frame(up, m, canid);
-> +		bool busstate_changed = ucan_handle_error_frame(up, m, canid,
-> +								payload_len);
+Would it make sense to serialize ems_usb_command_msg() and the active_params
+update, for example with a mutex, in addition to the cancellation on close?
 
 [Severity: Critical]
-This is a pre-existing issue, but can the restart work armed from this call
-outlive the netdev private data if ucan_open() fails?
+This is a pre-existing issue, but can the restart worker race with TX URB
+completions on priv->echo_skb[] and cause a use-after-free or double free of
+an echo skb?
 
-When restart_ms is non-zero, a bus-off transition arms priv->restart_work:
+can_restart() in drivers/net/can/dev/dev.c flushes the echo skbs without
+locking, on the assumption that nothing is in flight:
 
-ucan_read_bulk_callback()
-  ucan_rx_can_msg()
-    ucan_handle_error_frame()
-      can_bus_off()
-        schedule_delayed_work(&priv->restart_work, ...)
+	/* No synchronization needed because the device is bus-off and
+	 * no messages can come in or go out.
+	 */
+	can_flush_echo_skb(dev);
 
-ucan_open() calls open_candev() and then submits the RX URBs one at a time in
-ucan_submit_rx_urbs(). An early URB can complete while later ones are still
-being submitted.
+ems_usb does not kill its TX URBs on bus-off, so a completion can run at the
+same time:
 
-If that URB carries a CAN_ERR_CRTL frame with CAN_ERR_CRTL_ACTIVE followed by
-a CAN_ERR_BUSOFF frame, the state goes from CAN_STATE_STOPPED to
-CAN_STATE_ERROR_ACTIVE to CAN_STATE_BUS_OFF, and can_bus_off() is called.
+restart worker                        TX URB completion
+can_restart()                         ems_usb_write_bulk_callback()
+  can_flush_echo_skb()                  can_get_echo_skb()
+    kfree_skb(priv->echo_skb[i]);
+                                          reads the non-NULL slot and
+                                          uses the freed skb
+    priv->echo_skb[i] = NULL;
 
-If a later usb_submit_urb() then fails, for example during unplug, the error
-path does not call close_candev():
+With the new order in ems_usb_close(), unlink_all_urbs() still forces TX
+completions before close_candev() cancels the work, so the window remains
+during close.
 
-drivers/net/can/usb/ucan.c:ucan_open() {
-	...
-	ret = ucan_submit_rx_urbs(up, urbs);
-	if (ret)
-		goto err_stop;
-	...
-}
+Could close kill the RX URBs, cancel restart_work, kill the TX URBs, and then
+flush the echo skbs?
 
-so the cancel_delayed_work_sync() in close_candev() is skipped.
+The runtime bus-off case would also need the TX URBs quiesced before the
+flush, or locking around echo_skb[].
 
-ucan_disconnect() does not cancel the work either. The interface was never
-marked up, so unregister_candev() does not call ucan_close(), and
-free_candev() then frees the private data.
+[Severity: Critical]
+This isn't a bug introduced by this patch, but can the error path in
+ems_usb_open() lead to a use-after-free of the CAN restart work?
 
-Can can_restart_work() then run and dereference the freed can_priv?
+If ems_usb_start() fails after submitting the RX URBs, for example because a
+control command stalls or times out, it returns without killing them.
+ems_usb_open() in drivers/net/can/usb/ems_usb.c then only does this:
 
-Would calling close_candev() when ucan_submit_rx_urbs() fails fix this?
+	err = ems_usb_start(dev);
+	if (err) {
+		...
+		close_candev(netdev);
 
-[ ... ]
+		return err;
+	}
 
-> @@ -604,6 +607,15 @@ static void ucan_rx_can_msg(struct ucan_priv *up, struct ucan_message_in *m)
->  				    canid, canid_mask);
->  
->  		canid &= canid_mask;
-> +
-> +		if ((canid & CAN_RTR_FLAG) &&
-> +		    payload_len < sizeof(m->msg.can_msg.dlc)) {
-> +			if (net_ratelimit())
-> +				netdev_warn(up->netdev,
-> +					    "invalid RTR frame len: %d\n",
-> +					    len);
-> +			return;
-> +		}
+The RX URBs keep resubmitting themselves. With restart_ms set, a later
+bus-off CAN_STATE message can arm restart_work again after it was cancelled:
 
-[Severity: Medium]
-Should this new drop path in ucan_rx_can_msg() in drivers/net/can/usb/ucan.c
-increment stats->rx_errors and stats->rx_length_errors?
+ems_usb_read_bulk_callback()
+  ems_usb_rx_err()
+    can_bus_off()
+      schedule_delayed_work(&priv->restart_work, ...)
 
-When a non-error RTR frame arrives with payload_len == 0, the frame is
-discarded and the only trace is a ratelimited message, so some drops may not
-be recorded anywhere.
+If the device is then unplugged, ndo_stop is not called because the interface
+never came up. ems_usb_disconnect() frees the memory while the work may still
+be pending or running:
 
-include/uapi/linux/if_link.h describes rx_length_errors as:
+	kfree(dev->tx_msg_buffer);
 
-	@rx_length_errors: Number of packets dropped due to invalid length.
+	free_candev(dev->netdev);
 
-and says rx_errors must include those events.
+A retried open also overwrites rxbuf[] and rxbuf_dma[] while the old URBs are
+live, which leaks the old coherent buffers. It fails with -EBUSY if intr_urb
+is still active.
 
-gs_usb_get_rx_data_length() in drivers/net/can/usb/gs_usb.c counts short
-frames in both:
-
-	stats->rx_errors++;
-	stats->rx_length_errors++;
-
-The older "invalid input message len" return earlier in ucan_rx_can_msg()
-has the same omission.
-
->  	}
->  
->  	/* allocate skb */
-> @@ -614,12 +626,16 @@ static void ucan_rx_can_msg(struct ucan_priv *up, struct ucan_message_in *m)
->  	/* fill the can frame */
->  	cf->can_id = canid;
->  
-> -	/* compute DLC taking RTR_FLAG into account */
-> -	cf->len = ucan_can_cc_dlc2len(&m->msg.can_msg, len);
-> -
-> -	/* copy the payload of non RTR frames */
-> -	if (!(cf->can_id & CAN_RTR_FLAG) || (cf->can_id & CAN_ERR_FLAG))
-> -		memcpy(cf->data, m->msg.can_msg.data, cf->len);
-> +	/* compute DLC taking RTR_FLAG and ERR_FLAG into account */
-> +	if (cf->can_id & CAN_ERR_FLAG) {
-> +		cf->len = CAN_ERR_DLC;
-> +		memcpy(cf->data, m->msg.can_msg.data,
-> +		       min_t(u16, payload_len, CAN_ERR_DLC));
+Should this error path call unlink_all_urbs() before close_candev(), as
+ems_usb_close() does?
 
 [Severity: Medium]
-Can this report error counters to userspace that the device never sent?
+This is a pre-existing issue in files this patch does not touch, but do other
+CAN USB drivers need the same reordering?
 
-In ucan_rx_can_msg() in drivers/net/can/usb/ucan.c, cf->can_id takes the
-device's error class bits unmasked, and cf->len is now always CAN_ERR_DLC. If
-CAN_ERR_CNT is set and payload_len is less than 8, one or both of data[6] and
-data[7] stay at zero.
+These close functions send the controller stop command before close_candev()
+cancels restart_work:
 
-include/uapi/linux/can/error.h defines that bit as meaning the counters are
-present:
+drivers/net/can/usb/ucan.c:ucan_close()
+	ret = ucan_ctrl_command_out(up, UCAN_COMMAND_STOP, 0, 0);
 
-	#define CAN_ERR_CNT          0x00000200U /* TX error counter / data[6] */
-						 /* RX error counter / data[7] */
+drivers/net/can/usb/usb_8dev.c:usb_8dev_close()
+	err = usb_8dev_cmd_close(priv);
 
-Zero is a valid counter value, so a reader can't tell that the bytes were
-missing. Before this patch, cf->len for a non-RTR error frame came from the
-message length, which did show that.
+drivers/net/can/usb/nct6694_canfd.c:nct6694_canfd_close()
+	nct6694_canfd_stop(ndev);
 
-Should CAN_ERR_CNT be cleared from cf->can_id when payload_len is less than
-CAN_ERR_DLC?
+If a bus-off restart is pending or running at that point, can it restart the
+controller after the stop command and wake the TX queue again?
 
-> +	} else {
-> +		cf->len = ucan_can_cc_dlc2len(&m->msg.can_msg, len);
+>  	netif_stop_queue(netdev);
+>  
+>  	/* Set CAN controller to reset mode */
+>  	if (ems_usb_write_mode(dev, SJA1000_MOD_RM))
+>  		netdev_warn(netdev, "couldn't stop device");
 
 [Severity: Low]
-This isn't a bug introduced by this patch, but is cf->len computed correctly
-here when a non-error, non-RTR message has 256 or more payload bytes?
+This is a pre-existing issue, but if this ems_usb_write_mode() call in
+ems_usb_close() (drivers/net/can/usb/ems_usb.c) fails or times out while the
+device stays connected, can the controller remain active on the CAN bus with
+the interface down?
 
-ucan_can_cc_dlc2len() in drivers/net/can/usb/ucan.c passes the 16-bit payload
-length to can_cc_dlc2len(), which casts it to u8 before clamping:
+The failure is only logged, and ems_usb_close() returns 0.
 
-	#define can_cc_dlc2len(dlc)	(min_t(u8, (dlc), CAN_MAX_DLEN))
+ems_usb_write_mode() also updates the cached mode before the device has
+accepted the command, so the two can differ until the next mode change:
 
-A payload length of 256 gives cf->len = 0 and 257 gives cf->len = 1, instead
-of 8. The same value is added to rx_bytes.
+	dev->active_params.msg.can_params.cc_params.sja1000.mode = mode;
 
-ucan_read_bulk_callback() only checks len against the remaining
-urb->actual_length, so such a message can get here if the bulk endpoint's
-max packet size is large enough, for example 512.
+	return ems_usb_command_msg(dev, &dev->active_params);
 
-Could payload_len be clamped before the u8 conversion, or oversized messages
-be rejected?
+Would a retry be worthwhile here?
 
-> +		if (!(cf->can_id & CAN_RTR_FLAG))
-> +			memcpy(cf->data, m->msg.can_msg.data, cf->len);
-> +	}
+[Severity: Medium]
+This isn't a bug introduced by this patch, but should ems_usb_set_mode() in
+drivers/net/can/usb/ems_usb.c return the error when the same helper fails
+during a bus-off restart?
 
-[ ... ]
+	case CAN_MODE_START:
+		if (ems_usb_write_mode(dev, SJA1000_MOD_NORMAL))
+			netdev_warn(netdev, "couldn't start device");
+
+		if (netif_queue_stopped(netdev))
+			netif_wake_queue(netdev);
+		break;
+
+If usb_bulk_msg() times out or returns -EPIPE here, the queue is woken and 0
+is returned. can_restart() in drivers/net/can/dev/dev.c then counts the
+restart as successful and never reaches its recovery branch:
+
+	err = priv->do_set_mode(dev, CAN_MODE_START);
+	if (err) {
+		netdev_err(dev, "Restart failed, error %pe\n", ERR_PTR(err));
+		netif_carrier_off(dev);
+
+The carrier stays on although the MOD_NORMAL command failed.
+
+[Severity: High]
+This is a pre-existing issue, but does ems_usb_control_cmd() in
+drivers/net/can/usb/ems_usb.c send uninitialized kernel stack to the device?
+
+	struct ems_cpc_msg cmd;
+
+	cmd.type = CPC_CMD_TYPE_CONTROL;
+	cmd.length = CPC_MSG_HEADER_LEN + 1;
+
+	cmd.msgid = 0;
+
+	cmd.msg.generic[0] = val;
+
+ems_usb_command_msg() copies msg->length + CPC_MSG_HEADER_LEN bytes, which is
+23 bytes here, and only 4 of them are initialized. The other 19 bytes are
+ts_sec, ts_nsec and the rest of the generic[] payload.
+
+ems_usb_start() does this three times on each successful open. Builds with
+INIT_STACK_ALL_ZERO hide the problem.
+
+Could cmd be zero-initialized?
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can ems_usb_start_xmit() in
+drivers/net/can/usb/ems_usb.c send stale kernel memory to the device with
+every CAN frame?
+
+The TX buffer is allocated without zeroing:
+
+	buf = usb_alloc_coherent(dev->udev, size, GFP_ATOMIC, &urb->transfer_dma);
+
+Only msg->type, msg->length, can_msg.id, can_msg.length and up to cf->len
+data bytes are then written, but the full size is transmitted:
+
+	usb_fill_bulk_urb(urb, dev->udev, usb_sndbulkpipe(dev->udev, 2), buf,
+			  size, ems_usb_write_bulk_callback, context);
+
+That leaves 16 to 24 of the 31 bytes uninitialized: the CPC header, msgid,
+ts_sec, ts_nsec, unused data bytes and tail padding.
+
+When the buffer comes from a DMA pool, some of those bytes overlap the
+struct dma_block free list metadata in mm/dmapool.c, so parts of a kernel
+pointer and a DMA address may be included. init_on_alloc hides this when it
+is enabled.
+
+Could the buffer be zeroed after allocation?
+
+[Severity: Medium]
+This is a pre-existing issue, but does ems_usb_start_xmit() in
+drivers/net/can/usb/ems_usb.c leak a tx_contexts[] slot when usb_submit_urb()
+fails, for example with -ENOMEM?
+
+The slot is claimed before submission:
+
+	context->echo_index = i;
+
+The error branch releases everything else, but does not set echo_index back
+to MAX_TX_URBS:
+
+	err = usb_submit_urb(urb, GFP_ATOMIC);
+	if (unlikely(err)) {
+		can_free_echo_skb(netdev, context->echo_index, NULL);
+
+		usb_unanchor_urb(urb);
+		usb_free_coherent(dev->udev, size, buf, urb->transfer_dma);
+
+		atomic_dec(&dev->active_tx_urbs);
+
+The completion handler never runs for a URB that was not submitted, so the
+slot stays in use until unlink_all_urbs() runs.
+
+After 10 such failures, every transmit takes the "couldn't find free context"
+branch and returns NETDEV_TX_BUSY without stopping the queue.
+
+>  
+> -	close_candev(netdev);
+> -
+>  	return 0;
+>  }
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but should ems_usb_close() in
+drivers/net/can/usb/ems_usb.c set dev->can.state to CAN_STATE_STOPPED before
+returning?
+
+The only place the driver assigns that state is ems_usb_probe(). After the
+interface is brought down, can_fill_info() in drivers/net/can/dev/netlink.c
+still exports the last operational state:
+
+	nla_put_u32(skb, IFLA_CAN_STATE, state) ||
+
+So after ip link set canX down, ip -details link show canX can keep reporting
+ERROR_ACTIVE, ERROR_WARNING or BUS_OFF. Other drivers such as usb_8dev, ucan,
+mcba_usb and esd_usb set CAN_STATE_STOPPED when stopping.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223143500.2034586-1-lee%40kernel.org
