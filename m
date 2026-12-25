@@ -1,79 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798220186;
-	b=dG84f/JXGECvZtnX6UySuWgm565a+ZnTWBl5Q2SlSvZykY6HOT7a+7Wx3JcYMttCGq84
-	 YvhgvRgUya0Ey1OUE1qYgn5rbqqlvWxuBbFG5eb7I+GtIq0jagAO6UhV3dkt38AHxiffr
-	 iY+vUO8b4OCy7SNJwHr8AjbqSf2fMFBGuNqJoV9+FlWxlA0IaH5IHAm6lTlz+4kLs3rhG
-	 PfSlPNMnO9aZ64X4Yj/ek+DfYGwLokVgMNZ9KqNJccczITp8SjvkhpVbk0tX+sjtniSkQ
-	 HanCW/TW6+W4XcQDS6DITwO4Q7Z+ki8HPeTdURAElydWBmgf6gpD8xXXJ1bXheu8cCw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798220186;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qODz2iUIBHrxy5e8Y/Bmvac13CuPzQtV542ZBqNYeaY=;
-	b=ITr5MwGeWf5XTr95jgBxNPu5Lw+LfzOd/jf4BIeD/RTKkR4bA7f7P4GwLkY3XzJ83nO5
-	 cBzk9lb5SPi5Vi9SYQBT7ZmDvhtOKM3g6TTBheCcs56eyM7r3nAlKIj+1f3UfE0Tjik8z
-	 8+4/U2hVJMffABQd8XShe0FR4CvExg/4pl3Pt3XbE/eluIo6DmODHUkyoq9n2BFzWAS2d
-	 a7TzG9/NRHdiXli57YygGwLILDsflY5f4me1v+MhVmgecQyN4eYEaOuQttX+mZqW7Ldhs
-	 ogAu02NjcUjRQLsWvh9GHnFtVgLdqFmsDgqz2XB8yrNsBkdr6jE4VrYYUdHS54ZLQiQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xsjpu9Nq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D6B606A31A;
-	Fri, 25 Dec 2026 17:36:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xsjpu9Nq
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798220186;
-	b=svxYfabYqJVLbD6Gy+3L/+XFZQ1iqyo4onqIOwdnlOovRbCn9ilkSNcEWD4HPipp33oD
-	 Z21KqMn0u3F443mE34cE08D4u4ujfM4wgV7FBwLNhJB6AHmVWfsdYfkBhJf20fxl038SW
-	 sI7pprCbimEdr2gToqZMFaGkrw8CEB8y5Bvv2GaJArp4m4mEfkk+FOvOF5pWrqB/fEoSK
-	 0brZd9ijj989JntTYIAL35FcSy5QnY0XTQ5mNP3c8I5gij4P/mEnmeEu1F9y5+LEAuO+V
-	 QFI7Nr/KQ0hp4CWbPeJcOzJFn/dTOOxzJHwJee8SOWacXq6LL7VzNA1UQGrfPKGv6Sw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798220186;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qODz2iUIBHrxy5e8Y/Bmvac13CuPzQtV542ZBqNYeaY=;
-	b=Ku3NAuq7Ko+HJrz5xvXis2Pgp8v9/2UGRjq8sP1ISjwuYHELvFGnzpSCFrgBKM1UcuZh
-	 A95ZxUCcAYl9iMtxEH96VJpuzImpFQp97pv8c3ojB6ua6Gl1fdE4oPpmc6u0FHsH9JXQO
-	 xvfoJdv6DpVy75ETK2YH2ntUagTjBfoDHq15dTlHf9GtRATCJhNWpYp6a5DjD5TetY/hw
-	 tAdxToWkA4NURLCivx2PNWK4Px7W9Po3wlVe1J3JmgpcWuZvmNmfYgln9yMKpIN0J2+lH
-	 Dy+mk2pSlHRfO9ZVvMpcpaOnexpevepbxz5jHvGIV8IIq3dmCVjG0OItQsOkrZM/mMw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798221220;
+	b=rlUhr/V1yDbyJHvuYj3g7qq43/Ath6e6qu3Og24FSl/pjcT3rz/uapB4tnOV/hbSsBgY
+	 V5aQ5MAvsqCTTqYHzr9VF1Eq08ZL54p3JIHWNeGLRMJw8Pu6tt9nveb5oQAA01PS94du3
+	 xlNkEdlr2xtqLLUk9QrqljucK+W/6WUL2Ka8ivOloxK2WHk1kUbT6F618nfM8G4WxcfcD
+	 2olJpivo1XJhAPN1w8laqgrtC64e1ymTZCTNo8sv7iVSBazYYEp4KIYp6AccoO0Ipabox
+	 HS+YnLiIjRFXYfC6BX3CmjQVTBVJ/9VD/Xwu1ZS06HEGth9avxd9GJ46Tq2Wz+AcLFA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798221220;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=7kqR1l/b5h7Wi99PaJcjcRUmORihko36wA+LNd1GnUE=;
+	b=buHpJMcHvw+hneRvBOsCAkDw24/rAiMCj/DED2dmRliK8l6M8bUwjJUeIfPKHfozgZXK
+	 YuVKqPmsDpZh7P2YWUJoPw/DL5cfOchJIUUss4GKBsuObc1QqTzQJxxvnuhoy7awssr4v
+	 UNozPRHCAnDmvmxwKhoI3M2C9B74tFabN2ZqwxcTrusIrZkGtak3npAl9eFjv/agTKr08
+	 AfyWTQWWSki0QJA1K73aj9ZuaSWhthgAtLTLyQgo6/XcEAjT4yuwiS8UVbdc3Mxb9+Imh
+	 Qp3mOoTQjpvXZE0nQedD+rjTuJ+VM7qw8VKoSEVn+pcDGEL2qQhvb7jF8KWzoH2euPg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MuUASfqt;
+	arc=none smtp.remote-ip=209.85.219.53
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5C6241F000D9;
-	Fri, 25 Dec 2026 17:36:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798220186;
-	bh=qODz2iUIBHrxy5e8Y/Bmvac13CuPzQtV542ZBqNYeaY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Xsjpu9NqiE2hWDTLpnja7qcEseLg5Q/fd/ge3WKo9PeGavb4jGkxO+Tn4Z09XTf4V
-	 JMZGttmSv7ikadltGHI0NiAJ2gCmqSdZvyHy8woXkIQARYLO7QU0o4c9gMNZVU/qh1
-	 Zb3ay1FGzNrWZ3wJY17Mb8PoJGYZksCZDJdIXm7cDYFKvaPeUT0KeOb4WVk6R+qEM1
-	 LKTWrG7ZH3Kew5PgNtkUdCLUUOu9OyXzTJVIPHFj15TAMz5gglTciMBnCzzRyMwclx
-	 TSF2p7pGHuiGmTsCTPSzd5X7p32sQUWWoA3EaPbQcxBn6nwplX6j/djl0vpQDbd3mG
-	 3wzcwJKIwsPSw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E31F557A01;
-	Fri, 25 Dec 2026 17:36:24 +0000 (UTC)
-From: Ruiqi Liu via B4 Relay <devnull+Pnut.vip.qq.com@kernel.org>
-Date: Sat, 26 Dec 2026 01:36:22 +0800
-Subject: [PATCH] drm/rockchip: vop2: Preserve LAYERSEL_REGDONE_SEL on
- unchanged VPs
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A01B2606A324
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 17:53:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A01B2606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MuUASfqt
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-923e1902276so29186746d6.1
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 09:53:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798221219; x=1798826019; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7kqR1l/b5h7Wi99PaJcjcRUmORihko36wA+LNd1GnUE=;
+        b=MuUASfqtlNfYJ1hE+Z0kMEAmqoUgSCuHlNPF+BsvjOVgBxDFYvYCcCYFbDeftjleOI
+         K9fHonwPlyzrz83upDTeRphboCSySC+ICDYX6RVQfxqCEqiLHX61zwzDZE1uLKoHaG3r
+         Lxw6GOhxvwUDMaY5QaVdepprLrHdfeSGhMGab7bmW/Z0WAhU4uRJWqqYOoGuKcYk7QMA
+         d6Y54RjUyo9Zi70RQYW2YPYraboPBJJNRUAhaBn9HJBqm70V2nRB7fSVx9hhodJPx+ty
+         EvqCyNCqstyAu733kon6x6Fr9NbiBd/wczM4+dP7IH3jRAfQUtCMPBVAJrFaYgv3osHM
+         Im7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798221219; x=1798826019;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7kqR1l/b5h7Wi99PaJcjcRUmORihko36wA+LNd1GnUE=;
+        b=WYHzdMIgUDIPRTT9rftmpVEnWw2X/Ly/DPb86NOo4z4tLSOGT7UO3zyM7BR9SirWsY
+         eirUDSLqtxnX0DfVMA+edqGiMfbnzO/+YWjrOGFkM02AjuhuBq6WPklVdlLJk4tsNcyW
+         6jCCwqy20l4dZZcP3VGuklXpZ2D++dlnEqJbveD+o/FvpkPNbsG2fHk/FBCkOnS30Il7
+         umsG4WsyVALnRSbvz60D5K9bRsovphc+WngL67QtocuWxV9+D376+EzHSOrVXn/Yee08
+         D/apxbbztWMZpueQB9xS7RlUAePofBrQ0Jt3hJgbVMjtDK1zjclPr9ycOnnvUUtbFkDZ
+         j3zQ==
+X-Forwarded-Encrypted: i=1; AL+hErE36JnS8QVCS1MrdJrBuLwoxnfnm2JcHWCZlK6hYaSPC8YVBCUKNwvqUVtNvpaeXxIo4iP8oCw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6DiHr41U0BM7x6rSljM53Zlq74mbTF/TZ5fBZpNvWD46/BlO9
+	MDpY7IyIv2ZectcmnpLzcr/TQzpidQXdxAdDV9/pybxoiTuWjZxajRUTpkeRLg==
+X-Gm-Gg: AZFdTZdnlg4cD0pOmVBYwvom+Ee8Fu7qa+I43IEp5OjWscRZlyFzE7JQy7/owiA1EWb
+	IaY8Ma5GnfIhnuC4QmXzxikfgInHGv1VXVZ6DYhxJaS/R9MVrAvJDRbZOkbHqF26rylPsbo8dnd
+	wUJIzGZ9MbhAkRRqYqLyCkKdNAIT0QBElM3YqaCKijFNMLLW0Lh/vRXDChPTAL+OHMvu4TnUFbC
+	cSDvwRq9DxM2cZcClI0rZtggN2XftB1N6kfMtl87udw1lTfDAGv/7g+9M/BC96nQP5lzmeMtmfq
+	qha4leccIuCT6I8IJoVtxJHHsYeE+Bj7toavzKwinjnM5YpZn4NTSWRuyj9ksKDptiSSPGLlCHH
+	Csd0cEMUbrLYjb6hrFjtx6JoQHA9dc5RecgH+H6ZC8hHC+yuWyJLnuZ5swrZUgqn52yBDSyBsK8
+	uxtyZtmIX05JALkARrntOhaIaYxNXYToRSAaUcEyK2yCRB1pHVmhRDfjz/gK/aDVrB/ToqrvZaj
+	0Y88qEe6ONgnXDVMrcSf6xdAjZ70MQmOha6/23kAqZC628cZEBA2UD8BRy1i2pwIOQG1245gx6O
+	Wb26HLrQZ5t2sxOrGsfqo59/eiymnjfoA5qI9EYgU6AQx6a+LvBSRK9AXR4msreJXlNgW3UZtb+
+	pVSBs+ZUmG3X3WXGJZBDt6ppRz6YPVknYt6b8pZnuop/acRATL5pnJCtVlVRqFkoO6OZDRjA0KP
+	FndycSSm+LIhbJOk6i8zc+VqSPy0R+Hd6QXYDdqoqLb4zfMw==
+X-Received: by 2002:a05:6214:27ec:b0:924:9382:1582 with SMTP id 6a1803df08f44-9249fb7c321mr238828556d6.1.1798221218498;
+        Fri, 25 Dec 2026 09:53:38 -0800 (PST)
+Received: from localhost.localdomain ([172.58.126.79])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9249eee1920sm104564436d6.1.2026.12.25.09.53.37
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 25 Dec 2026 09:53:38 -0800 (PST)
+From: Dongwon Shin <dongwon.shin@gmail.com>
+X-Google-Original-From: Dongwon Shin <Dongwon.Shin@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org,
+	Dongwon Shin <Dongwon.Shin@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH rtw-next 1/3] wifi: rtlwifi: check RX buffer descriptor before reading the frame
+Date: Fri, 25 Dec 2026 12:53:31 -0500
+Message-ID: <20261225175333.40665-2-Dongwon.Shin@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261225175333.40665-1-Dongwon.Shin@gmail.com>
+References: <20261225175333.40665-1-Dongwon.Shin@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,173 +101,54 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-b4-vop2-layersel-regdone-sel-v1-1-da94304db9cb@vip.qq.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWM2wqCQBRFf0XOcwfGSYT6lehhLjudsFHOUSnEf
- 8+pt702i7WRQhKUrtVGgjVpGvMB9ami0LvcgVM8mKyxbW1ty77hdZwsD+4DUQws6OKYwWXHpml
- NgDUXc6YjMQke6f3L3+5/1sU/EebSLIZ3CvbicujL9XI6Q2jfv45q8syZAAAA
-X-Change-ID: 20261226-b4-vop2-layersel-regdone-sel-d4460ce20903
-To: Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
- Damon Ding <damon.ding@rock-chips.com>, 
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Ruiqi Liu <Pnut@vip.qq.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798220184; l=6386;
- i=Pnut@vip.qq.com; s=20261224; h=from:subject:message-id;
- bh=3w2wPYe+wpHWQGR3cLX3SlJEsgMOWwkRb2YerDlQf7w=;
- b=ozEKwNmmH5jn7bQyE1MXd+i6F6rsrmD2qDd/kGDE1EsuX1wvQqSZfGLnQY5Y5L2J2rA4ASlmp
- +yBsON+OCpRA6UWEskr7rljnZcCkhwMV5jiOJ6KrQoQXnnn6UG217tE
-X-Developer-Key: i=Pnut@vip.qq.com; a=ed25519;
- pk=CdIoF9l3A1vHgPJXQ58zcWntxB44bGqWSczMOfSm8Xk=
-X-Endpoint-Received: by B4 Relay for Pnut@vip.qq.com/20261224 with
- auth_id=1990
-X-Original-From: Ruiqi Liu <Pnut@vip.qq.com>
-Reply-To: Pnut@vip.qq.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Ruiqi Liu <Pnut@vip.qq.com>
+rx_check_dma_ok() is meant to wait until the device has completed the RX
+buffer descriptor. It is called only after the buffer has been unmapped
+and query_rx_desc() has parsed the RX descriptor in it, which is too late
+to protect either of them.
 
-In rk3568_vop2_setup_layer_mixer(), RK3568_OVL_CTRL__LAYERSEL_REGDONE_SEL
-is cleared unconditionally to 0 (VP0) near the start of the function,
-while FIELD_PREP(RK3568_OVL_CTRL__LAYERSEL_REGDONE_SEL, vp->id) is only
-applied when layer_sel or port_sel changes, and ovl_ctrl is then written
-back unconditionally.
+Call it before the buffer is unmapped. Only rtl8192ee uses this callback.
 
-As a result, whenever another video port runs setup_layer_mixer() with
-unchanged layer_sel and port_sel before a pending RK3568_OVL_LAYER_SEL
-update has latched on its owning VP's VSYNC -- for instance during
-.atomic_begin() of a second active CRTC in the same multi-CRTC atomic
-commit before .atomic_flush() runs on the first, or on a subsequent page
-flip on another CRTC -- it overwrites LAYERSEL_REGDONE_SEL back to VP0.
+The problem was found and the patch was written with an AI assistant
+(Claude Opus 5.6).
 
-When VP0 is disabled (no VSYNC or REG_CFG_DONE), the pending
-RK3568_OVL_LAYER_SEL configuration never latches into active hardware and
-stays stuck at its prior value (such as the reset value 0x76543210), while
-vop2->old_layer_sel already records the new value. Every subsequent frame
-then sees layer_sel == vop2->old_layer_sel and never re-arms
-LAYERSEL_REGDONE_SEL, leaving the newly enabled VP outputting only its
-black background indefinitely (seen on RK3588 with eDP active on VP2,
-VP0 disabled, and DP hot-plugged on VP1). Even when VP0 is active, the
-pending latch is misdirected to VP0's VSYNC instead of the owning VP.
-
-Only clear and update RK3568_OVL_CTRL__LAYERSEL_REGDONE_SEL when
-layer_sel or port_sel actually changes, wait for any pending
-RK3568_OVL_LAYER_SEL latch from another VP before switching
-LAYERSEL_REGDONE_SEL on either change, and skip the redundant
-RK3568_OVL_LAYER_SEL write when layer_sel is unchanged.
-
-Fixes: 3e89a8c68354 ("drm/rockchip: vop2: Fix the update of LAYER/PORT select registers when there are multi display output on rk3588/rk3568")
+Fixes: 38506ecefab9 ("rtlwifi: rtl_pci: Start modification for new drivers")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
+Signed-off-by: Dongwon Shin <Dongwon.Shin@gmail.com>
 ---
-Testing (Cool Pi CM5 GenBook, RK3588):
-- Static / compile:
-  * scripts/checkpatch.pl --strict: 0 errors, 0 style warnings, 0 checks
-    (1 shallow-clone UNKNOWN_COMMIT_ID warning on Fixes: 3e89a8c68354).
-  * make ARCH=arm64 W=1 drivers/gpu/drm/rockchip/rockchip_vop2_reg.o
-    (GCC 14.2.0): 0 warnings, 0 errors.
-  * patch --dry-run --fuzz=0 verified clean against live drm-misc-next
-    (0 hunk drift).
-- Live physical hardware verification (Armbian 7.3.10-edge-rockchip64,
-  VP0 disabled, VP2 driving eDP-1 1920x1080@60, VP1 driving DP-1 over
-  USB-C DP Alt-Mode to 1920x1080@60 monitor, stock dw-dp.ko):
-  * Before fix (stock rockchipdrm.ko): DP-1 trained and active at
-    1920x1080@60 with OVL_PORT_SEL=0xa0647531, yet OVL_LAYER_SEL
-    remained stuck at hardware reset 0x76543210 (Cluster1 routed to
-    disabled VP0's mixer stage) and external monitor displayed solid
-    black; manually latching OVL_LAYER_SEL to 0x76543120 immediately
-    illuminated the external monitor.
-  * After fix (patched rockchipdrm.ko loaded from initramfs with
-    unmodified stock dw-dp.ko): clean boot + hot-plug + 180-degree
-    USB-C hot-flip across both orientations (reverse and normal)
-    automatically latched OVL_CTRL=0x40000000, OVL_LAYER_SEL=0x76543120,
-    and OVL_PORT_SEL=0xa0647531 with RGB101010_1X30 on DP-1 and
-    output_mode=0xf (10-bit) + XR30 AFBC on both displays, 0 wait
-    layer/port_mux timeouts in dmesg, and visual
-    confirmation of immediate desktop illumination on both orientations.
+ drivers/net/wireless/realtek/rtlwifi/pci.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-Tool-assisted development disclosure (per
-Documentation/process/generated-content.rst):
-- Hardware register diffing, root-cause analysis, patch authoring,
-  static/compile checks, and live RK3588 HIL verification:
-  Antigravity CLI (Gemini Neon).
-- Independent blind pre-submission audit:
-  Antigravity CLI (Gemini Carbon).
----
- drivers/gpu/drm/rockchip/rockchip_vop2_reg.c | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
-index c44648e1b..e138c6e1b 100644
---- a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
-@@ -2142,6 +2142,7 @@ static void rk3568_vop2_setup_layer_mixer(struct vop2_video_port *vp)
- 	unsigned int ofs;
- 	u32 ovl_ctrl;
- 	u32 cfg_done;
-+	bool ovl_sel_changed;
- 	int i;
- 	struct vop2_video_port *vp0 = &vop2->vps[0];
- 	struct vop2_video_port *vp1 = &vop2->vps[1];
-@@ -2151,7 +2152,6 @@ static void rk3568_vop2_setup_layer_mixer(struct vop2_video_port *vp)
- 	mutex_lock(&vop2->ovl_lock);
- 	ovl_ctrl = vop2_readl(vop2, RK3568_OVL_CTRL);
- 	ovl_ctrl &= ~RK3568_OVL_CTRL__LAYERSEL_REGDONE_IMD;
--	ovl_ctrl &= ~RK3568_OVL_CTRL__LAYERSEL_REGDONE_SEL;
+diff --git a/drivers/net/wireless/realtek/rtlwifi/pci.c b/drivers/net/wireless/realtek/rtlwifi/pci.c
+index 4c29d9596..269d22529 100644
+--- a/drivers/net/wireless/realtek/rtlwifi/pci.c
++++ b/drivers/net/wireless/realtek/rtlwifi/pci.c
+@@ -714,6 +714,12 @@ static void _rtl_pci_rx_interrupt(struct ieee80211_hw *hw)
+ 				return;
+ 		}
  
- 	if (vcstate->yuv_overlay)
- 		ovl_ctrl |= RK3568_OVL_CTRL__YUV_MODE(vp->id);
-@@ -2283,7 +2283,10 @@ static void rk3568_vop2_setup_layer_mixer(struct vop2_video_port *vp)
- 	 *    of the new VP.
- 	 */
- 
--	if (layer_sel != vop2->old_layer_sel && atv_layer_sel != vop2->old_layer_sel) {
-+	ovl_sel_changed = layer_sel != vop2->old_layer_sel ||
-+			  port_sel != vop2->old_port_sel;
++		/* Must come before the buffer is unmapped and read */
++		if (rtlpriv->use_new_trx_flow)
++			rtlpriv->cfg->ops->rx_check_dma_ok(hw,
++							   (u8 *)buffer_desc,
++							   hw_queue);
 +
-+	if (ovl_sel_changed && atv_layer_sel != vop2->old_layer_sel) {
- 		cfg_done = vop2_readl(vop2, RK3568_REG_CFG_DONE);
- 		cfg_done &= (BIT(vop2->data->nr_vps) - 1);
- 		cfg_done &= ~BIT(vp->id);
-@@ -2294,8 +2297,10 @@ static void rk3568_vop2_setup_layer_mixer(struct vop2_video_port *vp)
- 			rk3568_vop2_wait_for_layer_cfg_done(vop2);
- 	}
+ 		/* Reaching this point means: data is filled already
+ 		 * AAAAAAttention !!!
+ 		 * We can NOT access 'skb' before 'pci_unmap_single'
+@@ -729,11 +735,6 @@ static void _rtl_pci_rx_interrupt(struct ieee80211_hw *hw)
+ 		rtlpriv->cfg->ops->query_rx_desc(hw, &stats,
+ 						 &rx_status, (u8 *)pdesc, skb);
  
--	if (layer_sel != vop2->old_layer_sel || port_sel != vop2->old_port_sel)
-+	if (ovl_sel_changed) {
-+		ovl_ctrl &= ~RK3568_OVL_CTRL__LAYERSEL_REGDONE_SEL;
- 		ovl_ctrl |= FIELD_PREP(RK3568_OVL_CTRL__LAYERSEL_REGDONE_SEL, vp->id);
-+	}
- 	vop2_writel(vop2, RK3568_OVL_CTRL, ovl_ctrl);
+-		if (rtlpriv->use_new_trx_flow)
+-			rtlpriv->cfg->ops->rx_check_dma_ok(hw,
+-							   (u8 *)buffer_desc,
+-							   hw_queue);
+-
+ 		len = rtlpriv->cfg->ops->get_desc(hw, (u8 *)pdesc, false,
+ 						  HW_DESC_RXPKT_LEN);
  
- 	if (port_sel != vop2->old_port_sel) {
-@@ -2305,8 +2310,10 @@ static void rk3568_vop2_setup_layer_mixer(struct vop2_video_port *vp)
- 		rk3568_vop2_wait_for_port_mux_done(vop2);
- 	}
- 
--	vop2->old_layer_sel = layer_sel;
--	vop2_writel(vop2, RK3568_OVL_LAYER_SEL, layer_sel);
-+	if (layer_sel != vop2->old_layer_sel) {
-+		vop2->old_layer_sel = layer_sel;
-+		vop2_writel(vop2, RK3568_OVL_LAYER_SEL, layer_sel);
-+	}
- 
- 	mutex_unlock(&vop2->ovl_lock);
- }
-
----
-base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
-change-id: 20261226-b4-vop2-layersel-regdone-sel-d4460ce20903
-
-Best regards,
---  
-Ruiqi Liu <Pnut@vip.qq.com>
-
+-- 
+2.53.0
 
