@@ -1,84 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798199213;
-	b=pCPd+xqS3msZB6/VWOGIMOmdQOnvaMORCkKaMhOUZmYfJbQCoFCL51Afgsfl1LcceRVM
-	 nq5B9LQm2QsWadZwlPx95D8DaLUAGMsUBcESZhBqtygqEiH1qEvEHa1W5J4Pf/jvfTRXG
-	 MnkOW3YAVGptgumWlaPv1QswHCypfDKRO8dB4d5b9gLFHOmxFpoiSi3KkhX0YPLsML7gg
-	 miohQXWpOzdsZ43jxj0rXoopFJiBjxHpbwI0pbVyXkRxGq8pDIAGXWaHppJjV4q24rd31
-	 KL6d1Hofwy8jujnYfqEMtitBygcb8BEeKZPjVR40+VaKkT2WNteg8zCdZWLoT2RK9pg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798199213;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:To:Cc:Message-Id:
-	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=FfbMbK+W78s4DS9EM9u4gxsgZ6OmOz4Ao+A9NSgiXi4=;
-	b=FdTiv+vKYAJPN7EgX+Kwh3+nhEsf1fpLWMfKSdetEVpK9hugSRso4zCrr8/UIULGIoP1
-	 3xmoog6+9GsnVn9Hi2+25BU5fKL4cn8tIVHiu8IWsBwIdA0eWhOrOXHYAfpTO49U6NYyq
-	 K9VdJ82YDQpW1yBOYg97KDlp5Xl1MVPR0rb/q0LqR0yJj80K24YdZ3ox00vaLTEczwW1v
-	 OTr+EEZXMRLhIt3xVJp1IlthGcR+p55yZ5l/p//AmMPVkSGILHSTvQonm5iZ0QQ3Lqwho
-	 QoyZeMzBNUPqG6NFiEcF9wjsgfkUayVbIxCsUsae1DUGWBeBArwOLB1EMKct4CGhJog==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVYCrU0+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B523D606A31A;
-	Fri, 25 Dec 2026 11:46:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVYCrU0+
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798199213;
-	b=lfglXZ2Rk7+imh2GT6yfoq0WA59vofjw8MyrZZaTe87v80edAN2TB9k+0amd7jZ/Z7Ae
-	 2Q+QcJXud0kxj2uS6QTvncDafafbQs5qdhXp9Pp7LZKeNhG9uaKR35bNkWOGomaGH3jHi
-	 HR915Zp2vB/H30lCjS6Svc4MgkN8NsmaSaBSXRbF3YeN8P4zLWLF3QGCdqMhY3fwAze/s
-	 zD+N6iNB6F+nov5ZSo2UtGRgohGJyUx05WnY+40XSE0BDrDOWBL8BOL8bNq2qy5a+Qb74
-	 uzR0AFG+yP4s+P5EVjdK9ndi/pM2bP01S8wpwu6XF2elXQF4jcnjAHnGoB7+lghzjuQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798199213;
-	h=DKIM-Signature:Received:From:Subject:Date:To:Cc:Message-Id:X-Mailer:
-	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=FfbMbK+W78s4DS9EM9u4gxsgZ6OmOz4Ao+A9NSgiXi4=;
-	b=polQOaKdqpxYpPVMPlBgq6jgHMwnXTKqMVgLqOdSyd9lcm9OjhKbmOO9spQOO9/Vxtkr
-	 FuPhT+wU7nw/ssfFmi7vDONG3gVQflUxtIkhvqsYjT7OGsruSNNAcJAg2SKbe3bpZtRHG
-	 df+tS4ZycmtFBRbLtHXnwC+5ev6fgl6aFVGtzRE46msQjnKABhTj3sT9brED0JGgohxtw
-	 DTRFF5+KCVaiLfA5WQW/xHnPPMvr7XnFn8RTOSyRZgUCtfzUHzWYg6ulNtxXJsOfjJxAY
-	 C7uI/pnGw7LRSsJfbHp2oy9fUhWCxkmkLkJvSpCphsYDAWMf3NR3mAWNi2uYNv71Ziw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798200047;
+	b=FIdMUxha1P8Yxf3PKl1vUVclgVdn0Yr4VgsnHIyuKCMqMZ9v+2W0PRkMDvpOalsSgk5e
+	 U5YQLzr+2hF1dD2622dF0JIVMbODCIDJZOVkSC6Tgr+yb4koYAJH6pAL40bvXt8yKE53F
+	 dPYXA6ACjHh2gvrvy1yqhjxQMUZtvOQqnyekyGZHQE9jf7tA5czDqhbtTQmPB9A3EwJ2j
+	 /AgQ04rcLKlZia4jaQFmejAOdz4Qe+/vNVf25TE4HsEWRkQbRGNWqZTOzpVmy4xYHnJ5z
+	 fv70HyCnPVF4kwQfoUQcXJ3Pyzfw15xMm6+gKgdj90we0nqgR8ulkAN1sCfLJWr34Jw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798200047;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=MeWt4kQywX9vZ1nadItAy0AxplqiQTad9fCkb6Xow58=;
+	b=TN9v/zqyM+aaWA3UYem10f/c1K/SZrNnUzdtX1efi0YOqcDFqJQv91sp//XNQ8B5Pl3Q
+	 7gFaVijyasjUVyfx804HHuw3xbNnGGp3omxjSjEj0WJ6FrnpkCWuwyrhY7SEJ/0Q45uLU
+	 OsL+Zq2qObWY7kVq5mtQBLx8QXQJtbGR4EQLGzxJI3VCETISUf8zmMrARWp00vfaYoxMa
+	 UwMjOaQ8DRhaV5Sp8hw1A7UU5+9xo1h0CYsT0qYo/YlU1I8vnOVQk+FxXDhVDcTuOtGVf
+	 87Nyvs1dr7CAmgLEqlHmtR+cFOH8y/ByFYQ5RxfwILKZN3lxQD56T6zK9yROX0TdepA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b="EBWoR9/h";
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B3EF21F000D9;
-	Fri, 25 Dec 2026 11:46:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798199213;
-	bh=FfbMbK+W78s4DS9EM9u4gxsgZ6OmOz4Ao+A9NSgiXi4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=JVYCrU0+N4mF3oEGULPfOOFNt0Mye1685KNxtqyzp3mw3GuV38Nud7Bu0otewcemB
-	 qBcsmsZ2pFpcQpwNOaTElClbfgw8tJketuqVTtqEu0rLVMR/bePfEjoyx3b82NOlCc
-	 4dk/YIg0nLIK+qqmuEXT/12GXOL5yCabwvH6i3ZFgEL+TT4Lh9zbpz5U/nkpfQkKJQ
-	 mf7a0fx/iiAiw4/aMdr0VW+yK75G6T7XK90vFLpYoxBsT/Dl3htIz/qNF6lvIXvH3n
-	 4ie8e8iWUOeUtlVvaa7i7SNmX+aC2pLBEF6GrmLAEgjaq8ddzt90qrP/qnhhRRwtJQ
-	 h6o+dWnbcXGnA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 106FD57936;
-	Fri, 25 Dec 2026 11:46:52 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-Subject: [PATCH] leds: trigger: pattern: Reject zero-duration step tuples
-Date: Fri, 25 Dec 2026 19:46:51 +0800
-To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>, 
- Martin Kurbanov <mmkurbanov@salutedevices.com>, linux-leds@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Message-Id: <20261225114651.400-1-luob87709@gmail.com>
-X-Mailer: b4 0.16.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81217606A31A;
+	Fri, 25 Dec 2026 12:00:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81217606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=EBWoR9/h
+Received: from killaraus.ideasonboard.com (81-175-209-152.bb.dnainternet.fi [81.175.209.152])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E766E34;
+	Fri, 25 Dec 2026 12:57:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1798199857;
+	bh=rqDh9bUZIIX29tsA3qst6aix7N+xUKh5K4FsyVYsgLU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=EBWoR9/hnBmdcTVt4piKZcdHmIHBF8aj7VEStRe5hzVApW32+1YPo8SEIbheoHXAd
+	 wPUDRO6KHW0mJEjrE5BC1Wa3pLd8D/j+KDzyDG8h1mWuWM57zUMbhtdYxv73sTwCVP
+	 8h0j88jI8LOnO62C3BDNO+AhDXBhDviBQNyeWDQs=
+Date: Fri, 25 Dec 2026 14:00:33 +0200
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Suryansh Sijwali <suryanshss1011@gmail.com>
+Cc: stable@vger.kernel.org, regressions@lists.linux.dev,
+	linux-media@vger.kernel.org, sashal@kernel.org,
+	gregkh@linuxfoundation.org, niklas.soderlund+renesas@ragnatech.se,
+	hverkuil+cisco@kernel.org, lars@metafoo.de, mchehab@kernel.org
+Subject: Re: [REGRESSION] media: adv7180: progressive mode no longer
+ programmed in 6.1.y, 6.6.y and 6.12.y
+Message-ID: <20261225120033.GB70098@killaraus.ideasonboard.com>
+References: <CADM8ODZZZErUQZ1E2f6zawOxaAr-qkEs0rpCqeqUH0Q6_ytjew@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -88,93 +63,69 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798199211; l=2439;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=wiljVTJ1JIJ+BokptO1YxVVNBDQx2ghhUtWAafYY/Y8=;
- b=uLNIhZu/rScHc5se5Z+V2op83S4+PU7kj0BeaGvrh8nzlH87qa/z8HCQ9a76e3KC7opsNxmRO
- 98gLB7YF/GjDVHKgV0j0WA1A5fW8xcys4shZwey+ho0NKTgXTZOH2io
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CADM8ODZZZErUQZ1E2f6zawOxaAr-qkEs0rpCqeqUH0Q6_ytjew@mail.gmail.com>
 
-From: Bin Luo <luob87709@gmail.com>
+On Thu, Dec 24, 2026 at 11:04:36PM -0500, Suryansh Sijwali wrote:
+> Hi,
+> 
+> In 6.1.y, 6.6.y and 6.12.y, setting the adv7180 subdev field to
+> V4L2_FIELD_NONE no longer switches an I2P-capable chip (ADV7280,
+> ADV7282 and their -M variants) to progressive output. The driver
+> reports progressive, but the chip keeps sending interlaced video until
+> the next suspend/resume. Mainline and 6.18.y are not affected.
+> 
+> Cause: the backport of 46c1e7814d1c ("media: adv7180: Do not write
+> format to device in set_fmt"). It removes the register write from
+> .set_fmt because ".s_stream callback already calls
+> adv7180_set_field_mode()". That is true in mainline, where
+> f55cd3798af8 ("media: adv7180: Power down decoder when configuring the
+> device") and the patches around it come first. They were not
+> backported, so in these branches .s_stream only sets a flag.
+> 
+> 91c5d7c84927 ("media: adv7180: Only validate format in querystd") has
+> the same problem: after VIDIOC_SUBDEV_QUERYSTD the chip stays in
+> autodetect, because nothing programs the selected standard again at
+> stream start.
+> 
+>               set_fmt     querystd    first release
+>   6.1.y    b24f9769693d  a19feb139702  v6.1.159
+>   6.6.y    20e3fe278b2f  98dfcb4c287b  v6.6.117
+>   6.12.y   115a068cd28c  f6405d5ea261  v6.12.58
+> 
+> I do not have the hardware. I reproduced this in QEMU with the real
+> driver bound to i2c-stub, reading back the registers it wrote. So this
+> shows what the driver writes, not what a real chip outputs. ADV7282-M,
+> VPP registers 0x55/0x5b/0xa3 after S_FMT with field=none, then stream
+> on:
+> 
+>   v6.1.196, v6.6.166, v6.12.123        00 80 70  (interlaced)
+>   the same with both commits reverted  80 00 00  (progressive)
+>   mainline a79543c10b20                80 00 00  (progressive)
+> 
+> VID_SEL (0x02) after QUERYSTD, then stream on: 0x04 (autodetect) on
+> the three releases, 0x54 (NTSC, as selected) with the reverts and on
+> mainline.
+> 
+> Reverting both commits, querystd first, is clean on all three releases
+> and builds without warnings. The alternative is to backport the
+> patches that 46c1e7814d1c relies on, which is a larger change. I can
+> send the reverts or the test setup if that helps.
+> 
+> #regzbot introduced: 20e3fe278b2f
+> 
+> I found this while working on a tool that merges stable updates into
+> vendor kernels. Claude Opus 5.6 (an AI model) assisted with finding
+> and testing it.
+> 
+> If this leads to a fix, I would appreciate being credited in the commit:
+> 
+> Reported-by: Suryansh Sijwali <suryanshss1011@gmail.com>
 
-When pattern_trig_timer_common_function() processes a step change
-(curr->brightness == next->brightness), it restarts the timer with
-curr->delta_t. Commit aa172ba73948 ("leds: trigger: pattern: Add support
-for hrtimer") added PATTERN_TYPE_HR using a hardirq hrtimer that calls
-hrtimer_forward_now(&data->hrtimer, ms_to_ktime(interval)) and returns
-HRTIMER_RESTART.
+I don't credit AI models.
 
-Because pattern_trig_store_patterns_string() accepts delta_t == 0 for
-every tuple, writing a zero-duration step pattern such as "0 0 0 0" to
-hr_pattern causes hrtimer_forward_now() to clamp the 0 interval to
-hrtimer_resolution (1 ns) and re-arm continuously in hardirq context,
-locking up the CPU (e.g., triggering "clocksource: Watchdog remote CPU
-read timed out").
-
-Validate software patterns before starting the timer by walking the
-reachable tuple sequence from index 0 and returning -EINVAL if any
-reachable step-change tuple has delta_t == 0. Valid step-change pairs
-like "0 100 0 0 255 100 255 0" (where the zero-duration second tuple is
-skipped) and gradual dimming patterns like "0 100 255 0" remain accepted.
-
-Fixes: aa172ba73948 ("leds: trigger: pattern: Add support for hrtimer")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/leds/trigger/ledtrig-pattern.c | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
-
---- a/drivers/leds/trigger/ledtrig-pattern.c
-+++ b/drivers/leds/trigger/ledtrig-pattern.c
-@@ -167,6 +167,30 @@
- 	return HRTIMER_RESTART;
- }
- 
-+static int pattern_trig_validate_sw_pattern(struct pattern_trig_data *data)
-+{
-+	unsigned int i, curr = 0;
-+
-+	for (i = 0; i < data->npatterns; i++) {
-+		unsigned int next = (curr + 1) % data->npatterns;
-+
-+		if (data->patterns[curr].brightness ==
-+		    data->patterns[next].brightness) {
-+			if (!data->patterns[curr].delta_t)
-+				return -EINVAL;
-+
-+			if (!data->patterns[next].delta_t)
-+				curr = (curr + 2) % data->npatterns;
-+			else
-+				curr = next;
-+		} else {
-+			curr = next;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
- static int pattern_trig_start_pattern(struct led_classdev *led_cdev)
- {
- 	struct pattern_trig_data *data = led_cdev->trigger_data;
-@@ -183,6 +207,9 @@
- 	if (data->npatterns < 2)
- 		return -EINVAL;
- 
-+	if (pattern_trig_validate_sw_pattern(data))
-+		return -EINVAL;
-+
- 	data->delta_t = 0;
- 	data->curr = data->patterns;
- 	data->next = data->patterns + 1;
 -- 
-2.43.0
+Regards,
 
-
+Laurent Pinchart
