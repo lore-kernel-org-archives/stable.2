@@ -1,93 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798168900;
-	b=wQlehgJ85FrtDRKGy3Kmdl8ewcTrC/jJlJiorzX2pgZ4ZMvYGcLYOtDaGJ9jdbR8l8tF
-	 XrA7fO88B5M0NxdHsT9+c5RSFS6qmMq9xb77hepUzwKAacGtNS5+H5HwvqdYFTTqCfua3
-	 Xnce0FGiWtFKPYAHDlKLrlMhZECeh6PBM2QsH4lKDrtwGjgzE6iWKPMqE7PqYK6s514zq
-	 Ui/2eQFAWKIhB5hWkAfbsuyNZv6xcH+ijUFF/In7nUV7Vg0+UNjHzJp2wx+PmLrkn8A1S
-	 blMrbpwh4Oh1j9TmpI0eeHRLq4CE5B9q2px3JBzLP0RfRRcScl9a/vvclIgDP/+lScQ==
+	t=1798169291;
+	b=0lhnOSc2zllKQ22vWsRUcFU7/9m62jtkk+eJYUm7joHScEt5WBgCaurDERd0fTzr6Oko
+	 /jG7+E/tAB7CWCIw5Na2fliepqy10rWvFUaL1+dupByGjw3mYMuT3igMQ4+9wD560ENR2
+	 i2qjfmtsiIkwtZfA6jKZfcNBhsutRg5cEmt7xaoCQjzWe6a1Rne/dllnbVubZhncbmIvO
+	 Vu4KUbPTwr8BmMwZ6DeHS9uOEbaIAKhvGVMrDerFLliOWm5ys3BR/onRObCmamg8ekqhX
+	 qXjIUVB0Rg8bi7mRkF1WkO7yrzrHvPFkNOCjcZ/w+QGDM4zK5KVfnfzAulfHBnG4IpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798168900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798169291;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1vAMcr88mLia33LlHhPVbo1xawdoKrVPXWRL9TXb8kg=;
-	b=2orL26YXdJmnVdEyzHJYRO2/c6ssOYECDu9Ex8hpnRrdV1TPXAvB6R3a0/zywT/BN/2K
-	 guqRC379rKhxMP6N4bzznDtPwiR5QsB98hoGjAWfWMkunGpxApQOQIWtLZLgwirdm2liV
-	 /PzBeoUODqkB/c//QtuLXK45yOQ8aycLS5rFAoe9kTdxxtmQy5drFZGnHa61MtPcIfLHp
-	 XPVrOozQi/dJhZnlGJ4OxiQC/zU7a6RY1/9kcKfofwsrc0oR9oZLLF062fnpUFLR+In0j
-	 HtZsE21m4xGBYu2jyNonvC1apyG91HR6yAkcePbVM1MXMJTiv/A7O1p73xJTn/QibbQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mq4H4FGrbG850CgOFUockdYUK1uRSIMBkHMv4XGLMPI=;
+	b=WVIbLv6pa3ho9w3n9LJ/mgFGNBIh5eOU28/dGLB83n3def6FTgYPNKgCYSWNc/TNl3I1
+	 rZk4Ny3VVYIxect2ISS3Gje+qdC7qkeUONO/X7eKnwEOC7VEZH+hOQxU/xkZemfL9NzcK
+	 xyLGpYKDH5eRVQL2yt8vAg36JnXxB0+vWwRCHEe15Qh8r/v9IpLZXxEl9YAZVcmBYXyK/
+	 mAyMmzl5o3ej8fAVkUK2yrsHdrZ0+J6aUWdgl7qZN224k4mqqZn2s6vL+N5C22nYGieTN
+	 QG6Qez/OlylgaZaXGLL52CwoaNk2ehYho7XeiI0KVCCHG1RcQfTafn148vdt1OEzP4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=furiosa.ai;
-	spf=none smtp.mailfrom=furiosa.ai;
-	dkim=pass header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=Y0iZXJm3;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="y5g77x0/";
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8278E606A31A
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 03:21:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8278E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=furiosa.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=furiosa.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48AF5606A31A
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 03:28:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48AF5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=Y0iZXJm3
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38aa42d64daso5351302eec.0
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 19:21:40 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y5g77x0/
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso30451585e9.3
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 19:28:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=furiosa.ai; s=google; t=1798168900; x=1798773700; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1vAMcr88mLia33LlHhPVbo1xawdoKrVPXWRL9TXb8kg=;
-        b=Y0iZXJm31qncLtXSPEtcAdYKnqvzlXOUaupSsMUdfJ6LGtriJSj7B4o28zBSD977+S
-         KbmCzIei84TEqTx0mNWXiXY1xRU8P8UkT0pNwabK8phqp+V0Dc7+yYvpGS8mHvvsNbiX
-         L3FhvDbjfdUJ1PtCIKYOtSqwTNdK65+9FJKbg=
+        d=gmail.com; s=20260707; t=1798169289; x=1798774089; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mq4H4FGrbG850CgOFUockdYUK1uRSIMBkHMv4XGLMPI=;
+        b=y5g77x0/rChpSkin9kSqEg0rKdP8ktcyWO2p/CpOx8H11JRNxptjLW+mWxYS2RvmtD
+         2aJoNVlK6fG/CfpqLFQrE1ZCLcxoG7DRPBLD0PRINK/mva2Fxs2FQ3VDw18IIKt025rc
+         T0d8XOiaM7p/GLBoxDgOj1i1Tq8y1EkfMIPGUuDP9FXRP0str6958X6e6sgIqRbWnYX3
+         B29ov3+XgaBn2f8h4clB4LGo5l58vswCXUTE6NwKjS/Ek2xSeg0Jg65XBhaEcgWeUeJC
+         fnIrgWEpveOtSQzfrUoXsgTTEaNm7gbTQkxRY7A1JoPrl5em9zhTAzH9b9EfZN0a+Ue/
+         I3OA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798168900; x=1798773700;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1vAMcr88mLia33LlHhPVbo1xawdoKrVPXWRL9TXb8kg=;
-        b=e6Euz32inmtBsABoeotm17QFmhaIp2rhyRraDmg/9uRmpTf3Z/qASBOOaaCc+eVROy
-         mV2fiWrv1aaTsBoEBz/VZWG04Vvav/1QfDBGaYh7WGHjWUulZoaqUiWf4DoxHCAbXcTo
-         pqOjc81TRd6NeI+5OdqLHQ/Bxe1aDlV0Dv1eik8iqJl3S5ffaBlfHc309Z2pS6c/kHAA
-         Q2XUoqEELkWFBlZnWtlkt+onjQERaRk2/L+LoHIgTqzw0O5Gm4SSYXKAVrlLpkzFBJvW
-         fgm309yib0DcqSgrUGXbjH/koVjQ3/3Aj4WU4FZSVIDjGvm+FUx0qArxYjDsfgwkqSIW
-         Fbkg==
-X-Forwarded-Encrypted: i=1; AL+hErGvS/uX3F7EPjKPPc/n8j9jJUMHRcxa3O6YSibxBjOX3YbEiaU4AaYGU5Fb+PGyMhfdTJQrbxA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTsFNdSwEM0G6zvUlkO9sp0XtzgdoP3AEViA2M+TAnCeWaIlJB
-	uW0ox1qDKQJlrFp3jwHSPi88NTL2/YfZ2r3YwkHBefrnLuDpDvFiYrkhgoUpyntY3sw=
-X-Gm-Gg: AZFdTZcczpAxafOH+YsWIuVoBm/zlQBhqo6NYQlTheZrnTslBfEJIB13zOigd72TvM5
-	kKlqi99H83jIPgxDzZ2VixgfVNV1O4P9X2rQ0a3FuG0eluvbFPF4pay4eh4hAmixk/w4BeHqnTn
-	AtsjjgUHnPNZZwwakVqDthvx04jkkntd7TgfjFJEnwZJQ74lrEQufimp4JVvy891y/Rne2L5BDK
-	MRrf6CW6J7JTtFX5UYrCkklgVOVyqTkHe+56+/32AYSZ5HOkKuGR3+DduZieOgqggm1kQD2dPSu
-	3JaufJ5DDJmhP78LGNRC5lK+utKcqUzgHocwJ2dPeTIJfEOKbzmYO4d6fFgWGcqwvfYOAskw2xx
-	Fk+pM6MUobx/6xguPn+L/yxXTfWQnWad/+nRGq+uDyKXNz7VorC5zBWOQL3lR+w6s59TXcs1stO
-	vipVjUWJsAhnB7D2r+FBN5B9GXzsQulswMbRvYbrf9O7m8pS+ES+kcl5B3cpcVM6K1Pnz/DNk5O
-	p+NS7sH/ZC4qwI6lU+RLdtgNNUwsXeez1e3VAm/2pneuFwu073Kke3bQTIJC62ZCTfiLcmhvy+X
-	UWmx8TrKBR0d19v54fcBFVorDEgKaEHXVA2FuyG/0faIMCnTGxGVimneGc4Zh6uTKmke03dmRJw
-	4yyVuG3LZ5RKkvWqx78uW1uTKTcHLUb2IuSVQU+WxrGpAlOnCeaGux55vW834aHqi/zAM
-X-Received: by 2002:a05:7300:7312:b0:369:1401:c5c2 with SMTP id 5a478bee46e88-38b27835644mr13656827eec.26.1798168899637;
-        Thu, 24 Dec 2026 19:21:39 -0800 (PST)
-Received: from smc-tnrt2-11.nest.netbird.furiosa.in ([221.149.27.193])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3652besm58156275eec.19.2026.12.24.19.21.38
+        d=1e100.net; s=20260707; t=1798169289; x=1798774089;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mq4H4FGrbG850CgOFUockdYUK1uRSIMBkHMv4XGLMPI=;
+        b=i/4PzhMQV1DMqlL8m90K5cQn3x0f6BmNAAgsh7xZyJxCHzcUgwL+r0AJ316rxERKVx
+         rSGHPC35a9Ir1Ps8shW2Vor0QHs7ScdiE3iEh4wYhx8dOYmPs6q+6l4MJmHZeKbTahUh
+         r36ZF1IMw/NY0KPYz9jF/pUYUf8qPjK1V5gTvRsDcpxBN7otV713dM1YUo09RuGgKlH1
+         4rrGhUaktNH6NLyFVYAFnR+OMaVWKyuzJKP5Z9pq/ICrxtq2pIqz1Ia4VfG8dGEcgeJ4
+         BG1kVXErjoV4bcG6y9niXC5Y7KplJoQDzC12TBJhPYGrSbf/lhj5D3OQbKrAzlKxdlaG
+         z8QQ==
+X-Forwarded-Encrypted: i=1; AL+hErFMh3Y48Xoe0NhOPJoe1JSxAvVlkfChsnky8u5bS24C+CZqGe4uefMjhh+L7wmO1+3SWJt1HW8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFG2p1iwR8Gp9OIhMbemprn/G6JCSVUU6W4Fuh0ZwRlthNO4EWa
+	qyIGUnAD+ItR8+qzB7llU7HNx0TCBfjQyCDpM07BJFD3lRq1xhQ7j/dY
+X-Gm-Gg: AZFdTZenD2tz607MfqIWp9XwE6Xuuto8W4FgXmWMrQX8UKeatJMFvd1aWyHiaGdvfz+
+	r5eiw/AocUNaIC+uv/YpqSMdlqIo55bYW/2ztQTrzDIA5FHhmZdIZnYPeacvWR+YEgyYsz4gpjp
+	ae5TIoaFPkfM0oGgu2VteMuhZLeLyxSj+2E/NgocChTKmbMfSvuK0OF6hfPj43rWX02ohwRlVrZ
+	ksOP9fKP8ejNz426Mgulfvoy2Pu9VXJlXSxED/zUJyg0ukNTUKBt3y6U7Fl5b2yHGsAo7QqgDAz
+	WmsSDkoj9OJqAVNMubDyoBUKfy53VHmWhQ82D0x8qftDDgz5VUy5OCrO7kquGiUHM2M84hoA/Lq
+	ec+BoQdl7ZkvHIiC5jgkZDL0heLjDrLPw964qC83OasZ/Z0/4uKZoVxMVEIf7+UCCxJI2aftIn+
+	zu+aIwIzS65tCwd6HNRwuneYPjoTA8+oGX8hyrPn1ILkLAsLCtyo8FeGLCSV2h7manWZR8AsPph
+	XSgy5cwtHA9V6fX0Q2m+S8xCrREn1+DY3jJFB628JSIQE4auGWob3aiuX32eMhJGkhQ7O7/faQP
+	d+q9hrROfeNOM/dCBy0kbsbTokubFo6jfhpCv4iNiVQIOsOH5BniB7FgA0HBisiL4UmHSrDB8ht
+	IHRlIcLxbk0FXeyTs1wcVbwHOT/MhCr3afQ==
+X-Received: by 2002:a05:600d:82e3:b0:4bd:d38b:41fa with SMTP id 5b1f17b1804b1-4bdd38b463dmr168900325e9.24.1798169289366;
+        Thu, 24 Dec 2026 19:28:09 -0800 (PST)
+Received: from sebokgyul (20014C4E32CDF6001DBA4CC705D27875.dsl.pool.telekom.hu. [2001:4c4e:32cd:f600:1dba:4cc7:5d2:7875])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8187493sm22567515f8f.33.2026.12.24.19.28.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 19:21:39 -0800 (PST)
-From: Sidong Yang <sidong.yang@furiosa.ai>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Hui Peng <benquike@gmail.com>,
-	io-uring@vger.kernel.org,
-	Sidong Yang <sidong.yang@furiosa.ai>,
+        Thu, 24 Dec 2026 19:28:09 -0800 (PST)
+From: Gyula Sebok <gyula.sbk@gmail.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	Gyula Sebok <gyula.sbk@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 2/2] io_uring/timeout: post the CQE before starting the next link
-Date: Fri, 25 Dec 2026 12:21:31 +0900
-Message-ID: <20261225032131.1539912-2-sidong.yang@furiosa.ai>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261225032131.1539912-1-sidong.yang@furiosa.ai>
-References: <20261225032131.1539912-1-sidong.yang@furiosa.ai>
+Subject: [PATCH] drm/amdgpu: bring back the bo list mutex
+Date: Fri, 25 Dec 2026 04:27:00 +0100
+Message-ID: <20261225032700.373286-1-gyula.sbk@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,49 +103,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If a linked timeout fires, it takes a reference to the request that it
-times out, and holds it until io_req_task_link_timeout() has run. If that
-request completes in the meantime, io_req_task_complete() sees the
-additional reference and leaves the completion to the last put. For a
-linked timeout that is io_put_req(), which starts the next link first and
-only then has io_free_req() complete the request.
+The bo list entries still hold the hmm range of each userptr BO. When two
+threads submit with the same list they overwrite and free each other's
+range, and we end up with a use-after-free or a NULL pointer dereference.
 
-With a chain of A -> LINK_TIMEOUT -> B, B can hence be issued, and its CQE
-posted, before the CQE of A. For NOPs with a timeout that expires while
-the completion of A is pending, the CQEs come in as LINK_TIMEOUT, B, A.
-
-io_wq_put_work() deals with the same case by checking REQ_F_CQE_SKIP, which
-is set if the CQE has been posted already. Do the same in io_put_req(). If
-the CQE is still pending, the next link is started when the request is
-freed after posting it.
-
-Fixes: 5530a5102e3c ("io_uring: post io-wq completions from the last request reference")
-Cc: stable@vger.kernel.org # 7.4
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Sidong Yang <sidong.yang@furiosa.ai>
+Fixes: a300c90f0090 ("drm/amdgpu: Remove the bo list mutex")
+Cc: stable@vger.kernel.org
+Signed-off-by: Gyula Sebok <gyula.sbk@gmail.com>
 ---
- io_uring/timeout.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/io_uring/timeout.c b/io_uring/timeout.c
-index 8be4627831ed..b5408ba44257 100644
---- a/io_uring/timeout.c
-+++ b/io_uring/timeout.c
-@@ -88,7 +88,13 @@ static inline bool io_is_timeout_noseq(struct io_kiocb *req)
- static inline void io_put_req(struct io_kiocb *req)
- {
- 	if (req_ref_put_and_test(req)) {
--		io_queue_next(req);
-+		/*
-+		 * Only continue the link from here if the completion has been
-+		 * posted. If not, io_free_req() completes the request, and the
-+		 * next link follows after the CQE.
-+		 */
-+		if (req->flags & REQ_F_CQE_SKIP)
-+			io_queue_next(req);
- 		io_free_req(req);
- 	}
+Notes:
+    Tested on an RX 6900 XT in a VM, with KASAN and lockdep. My reproducer
+    crashed the unpatched kernel in all five runs, with the patch five runs
+    were clean. I can send the reproducer off-list.
+    
+    I also forced errors in amdgpu_cs_parser_bos() and amdgpu_cs_submit(), and
+    the list was still usable after each of them.
+    
+    Not a clean revert, amdgpu_cs_ioctl() frees the ranges on errors now and
+    the unlock has to come after that.
+    
+    I can move the fields into the parser instead if you prefer that.
+
+ drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.c | 2 ++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h | 3 +++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c      | 5 +++++
+ 3 files changed, 10 insertions(+)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.c
+index ce1d08f112a8..15b0a703fdc0 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.c
+@@ -47,6 +47,7 @@ static void amdgpu_bo_list_free(struct kref *ref)
+ 	amdgpu_bo_list_for_each_entry(e, list)
+ 		amdgpu_bo_unref(&e->bo);
+ 
++	mutex_destroy(&list->bo_list_mutex);
+ 	kvfree(list);
  }
+ 
+@@ -127,6 +128,7 @@ amdgpu_bo_list_create(struct amdgpu_device *adev, struct drm_file *filp,
+ 
+ 	trace_amdgpu_cs_bo_status(list->num_entries, total_size);
+ 
++	mutex_init(&list->bo_list_mutex);
+ 	return list;
+ 
+ error_free:
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h
+index bde912150824..53ffe3d6af6e 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h
+@@ -50,6 +50,9 @@ struct amdgpu_bo_list {
+ 	unsigned first_userptr;
+ 	unsigned num_entries;
+ 
++	/* protects range, user_invalidated and bo_va in the entries */
++	struct mutex bo_list_mutex;
++
+ 	struct amdgpu_bo_list_entry entries[] __counted_by(num_entries);
+ };
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
+index 71e2b83faa12..044b63a3e9c4 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
+@@ -911,6 +911,8 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
+ 	else
+ 		list = p->bo_list;
+ 
++	mutex_lock(&list->bo_list_mutex);
++
+ 	/* Get userptr backing pages. If pages are updated after registered
+ 	 * in amdgpu_gem_userptr_ioctl(), amdgpu_cs_list_validate() will do
+ 	 * amdgpu_ttm_backend_bind() to flush and invalidate new pages
+@@ -1026,6 +1028,7 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
+ 		amdgpu_hmm_range_free(e->range);
+ 		e->range = NULL;
+ 	}
++	mutex_unlock(&list->bo_list_mutex);
+ 	return r;
+ }
+ 
+@@ -1405,6 +1408,7 @@ static int amdgpu_cs_submit(struct amdgpu_cs_parser *p,
+ 	amdgpu_vm_move_to_lru_tail(p->adev, &fpriv->vm);
+ 
+ 	mutex_unlock(&p->adev->notifier_lock);
++	mutex_unlock(&p->bo_list->bo_list_mutex);
+ 	return 0;
+ }
+ 
+@@ -1523,6 +1527,7 @@ int amdgpu_cs_ioctl(struct drm_device *dev, void *data, struct drm_file *filp)
+ 		amdgpu_hmm_range_free(e->range);
+ 		e->range = NULL;
+ 	}
++	mutex_unlock(&parser.bo_list->bo_list_mutex);
+ error_fini:
+ 	amdgpu_cs_parser_fini(&parser);
+ 	return r;
 -- 
-2.43.0
+2.56.1
 
