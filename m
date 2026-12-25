@@ -1,129 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798157381;
-	b=26He+9MokRUlwKhYS9g1wIYQ3yWeyHYN4boDo/G7eY/r553yP6WgUTeupjGBkqTK6rhu
-	 VeOs2Xaycjk6NO6rOaKNBH2SUBU3KHcq8Y5x01gpitEgyKbdk9lgGTIJrahZssN5+lqj7
-	 7plLTtmNPw3U4l/+48h41QfMEy4rTaXt/ZpoiMMCf6FeAypl/ml/NBoRQz4AYlRm2Imli
-	 JdFcVVY+YTRVFV3mve4cOPx17Mb3cJynBAoHcjpOGEJg1/kpR9hraP4d8lh74Xx51aXfu
-	 BtHjQz/fvc5OynrStuegvDcENoLUhoWUxQg0OFv8VoSwyMHYnv6A0qOt2SLTZdmms7Q==
+	t=1798157759;
+	b=i92G7lMAWXiWMeWewSL00DGgYQPjLfO0rW6OdgfyXn00Ej3Bkzp8UlipE3yXIugbVODx
+	 oz9fRKWeWw2oQL1iRK07zAX5GBImnffOXXuZgBizGzk12QLM+dPGIasNrDKX/F8AKeMZA
+	 1vtnp2uGupJ/dUIaXfjIxZRnste8H7pGooYdntnCg0RgfVuFELYNx2nX6mrdKHM5EqRp1
+	 2QMnbaLmU4JCv6OhgTjxgJXHzwZgHTJhDKLBCE+lsGYi07k3eCdPBUOpprmee2DSmQyVB
+	 9aKbNWBQzZrGhSYcN4ps4uDLeocz+7lFcsrnyOYn9vCSvc2iyS+WaGTuitMXGDNK+LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798157381;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=jsVKLSCEMzh0vRs1RMOu4eFMMG7NVkeJ83JtbRCo6QA=;
-	b=O4abRYFUswCXCaCMERWo34c1F6DqlyfRYxBgRK/caeL5aDgYKnCkb00cW794hImInkOA
-	 HuWwAH3FQ+zS/tXhLvacsgo279ovQMWRo7qCmsIUg8aMFyo/uWeprjnxnGA10/rGtTpXG
-	 UZncB4XSluJ2PVrsyxnH/4z6bSvUEeXF4OkhWfAzTggPxfIm6Km5Cyw3EHceJ9wy9CaXi
-	 RncriWA8roryoFcMFa0jOODM+ZLWI0ENvvqfhq5Ekzm6m6eXTq9Qi0yn1LZli+q0z074H
-	 iMzLQvn1FFNX6xcQH1CR4DQsVkCCUC7wudEqKWZ8YHiA7AEccHoy9kh8xbFAu+eQdWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798157759;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=iWFQOl31uJVROynz7lTsb8PXZZ68EXtp4PEKS4EVnpA=;
+	b=brxc5OLGRX0up4Qcd69KGegpT+2B19BS9B7wgpAoymnJkjSA2lONcu8GAToZaY0fz5nI
+	 IPXhO59JZ6UR+S1eOhbih+0j1jAK/Ww7lfb9FmbxUnJ49RE3jwJ81afRWtFwaVYjupVU6
+	 HWFrNFLDbEcIjLWlkrTkvqBNcl3Fxb63HFdtlqp4ZhyeLMNttuLSwZ+pAL+BEX8oS1D/+
+	 Ag1CD/ZwHrRhZZRsfzCGDJCX1OYhUJUJEJPb8fNli90EBddOfM77sblT0icCJxVbmZ/Pk
+	 kpLk7l95JeomJkiY0VAKtxN4wdx+QNO3/TQcWEBN6vr9h4jISiqrQlBCl8bInxC/Xmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=FogPP+Ig;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OQKxef8s;
-	arc=none smtp.remote-ip=103.168.172.153
-Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXci03yz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 584DE606A33D
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 00:09:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 584DE606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94365606A31A;
+	Fri, 25 Dec 2026 00:15:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=FogPP+Ig;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OQKxef8s
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 9007E1400290
-	for <stable@vger.kernel.org>; Thu, 24 Dec 2026 19:09:39 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Thu, 24 Dec 2026 19:09:39 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1798157379; x=
-	1798243779; bh=jsVKLSCEMzh0vRs1RMOu4eFMMG7NVkeJ83JtbRCo6QA=; b=F
-	ogPP+IgTgcFY0zyPTqv/qow3OGqxASoTOtnQXlQTVwHXaQrhmokywUk9NRYK6Ifq
-	XVqLd91Vuk4wkJWV6zunqnusTIXwhb4B1h1jn6wxd6E8NWuSRXgqnhoi01lzqDVZ
-	nqsJxrN7/YNRHB8h73iKn89nkAkC18B/naRAiVRxUqUyo+Xkuw5DVTRnNkzRlvhf
-	J5v59nXYMqE5t5/y3x3Db7dvp49aJjUge2nQzOglKv/TLkUVZPDubrzeVIs+J/ss
-	VLUo4XI1y5/0WP6GBY/xM67KAu9FDSIv9X6N9rake8f2TGbXRErL+T9XmL1nhYXg
-	d2Co0p5479Iqn97JRsEug==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1798157379; x=1798243779; bh=j
-	sVKLSCEMzh0vRs1RMOu4eFMMG7NVkeJ83JtbRCo6QA=; b=OQKxef8sDff5/WEtf
-	d4yUJATqJPKpvDRuD0Wj+u64N8U0MUeKtZPCBXVGgIbPtkiabNUn+A16kn/hwwj5
-	IW1JbpsM1jkY0g01H869lOAwiiSYwOHqKbekAHxdO2fpk0UEBuBWelbTiGkyJtOT
-	BUtuujJDwV2gT3K854k+RNzpSofaK81evLZwDAYLfpWCCo7jieGOVtJlO29Q4JQ4
-	VrzTcRVfozjp47Y9qcHEuJDE+VWUJ+yHWnY6nGSkPRUr242AHe536boLMUYaMZjw
-	lSikNfRBcZJxcLIwK/cTkLuIBGKG26L6zLBbXwyrKeOIG0b1SVVIw/ZGbtooXef6
-	4ZCdw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798157379; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:Sm0Gu0vosjYV4B8iUTNsTud1tD3fuQRBoYd88dMywcLctOW
-	tqWAfFbVOnbJLKeB8JJ/M0qbSNfi2UPCwfAiGHM9Q/+mWAAMAw4lfwBWnGpmsu4t
-	cH5vl01hjTlstwo4unQd8b7R6xmSXBwAUzlycA2xLbfTvqe+sBdtea8fBWTal6bT
-	HWWQYLjo0d8eQBFHbpUVhoPtvjwCTDM69cpaLUh1/H6IP0Tfmfrrboz4yUCWVhTg
-	xF7WYg7QHAaoFGy/SFM8JWFSgjCfHOLYq5UW//Tx/Vl6TCjt2Bz7SI9ctr/J3u9Q
-	OSi9lzEyhqe+BPT8fB05uWE52ioo+Y10cg0+9wA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:YX5ep0xBjdStDy+Th259MTZ3ACdfKXIpGaQdyw5rBQU=:jsVKLSCEMzh0vRs1RMOu4eFMMG7NVkeJ83JtbRCo6QA=;
-X-ME-Sender: <xms:QrQta137dtTahVb4j4qXK4p05HENhFccgNGzFvvMhFnFpbKY9HIY-g>
-    <xme:QrQta6Uasx5iWqyIkTU53oH1OHxQcvR5u1jWCvBhgzm_lD3Lndr20HL6KroN7P78f
-    3gYAC9lzuFlPhHtWC0cnDs3E9HMNIaIOjBi4j-StKvkE-l-nBAWljed>
-X-ME-Received: <xmr:QrQta_PZnJka2MKxZ9UUypPIdtKv9CmBpaJYzECwj9mbFAOlfM3Vh5QJ4y2WbyKx>
-X-ME-Proxy-Cause: dmFkZTEeyIjGIHvW1tmF2iPVK60vGhaNX3Z68v+YqeciU04SKuYvzW/lkJXC3B1NXNW8B/
-    2wTwJJG0tYGe2OkLHHifceb+aDx/AiJU1simkEqNWE/zBCwHUdqjlsZXXUXrozAmg4/S7+
-    fORnV1ZFkW+Cw/e99THlag5WCcchLaXXpZ42209HFQvGeb/CrBMUvS9OU3tCb9Ye4V1o4K
-    OfkIYj41Z5Rr2HxIj3GJQ7fukJaG4Gg5amyw91jHgWhz4KJiv8DRJ/iftYlmpIpyVGiFXC
-    Db1G6FFf/JvwJ10ZeC3F9Sse2cyE+10WQdw72us3fp1Ckn92Q3ZKZr1b+Uk4fLe5bChlqk
-    xrH7X9UTMxJq/o9xvsq1AuviTw+HSP9IQ8Y/KfUBI0KT8MQtb6EDZHZBN4zZ0bUg7kp2bO
-    grqOVBuueWFlqdJtkNeaAULHKsiIeBWPRsC+x9oxinREVL2p8Bz1DucNqJXktK2KDTGI/M
-    Ogi8aXti+rXr28nUzXz/u5cyjAVnpXvkke+kDFfcFrqBYNEexguRrmeLM8R25h8YPGMcyq
-    67CVCroOqGPvD2oJ57TQGTUSRxEZlB3bfS2NNeS5tnTFqf8BqbIztXrBKwy/8JrMDfbwJW
-    1qNXgHMIIAM6hNAyVQTjiaSzYIwypIeMLy9l90KdYvj7HYP1NkIsUN/dcqCg
-X-ME-Proxy: <xmx:QrQta13xgfA1ECSH6kYtiR358gMGxic7N8lWKwtThr35LoqKAkltpA>
-    <xmx:QrQta7RttB3mhqVD37YTcFYulcjExHTpLVvSMitx3LSSGa04sAEOiA>
-    <xmx:QrQta4nYg7fnSsntwACygxhGgu6jD8ClCGzzyhn6zEUUCYpu4TcVMA>
-    <xmx:QrQta8OBS8xeOrnzOLPWXONS5DMdcGcdCYrWT4VcyHnR8QBGAdfFHA>
-    <xmx:Q7Qta_t9msT-6uncmL8rHrBCEz243fMdXQu4fhJRKVqy1Bkk3mAeh87r>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 24 Dec 2026 19:09:37 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: Yonghun Shin <choam2426@78researchlab.com>
-Cc: Dairui Zhang <zhangdairui@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Sung Byeongchan <tjdqudcks0424@naver.com>,
-	linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>
-Subject: Re: [PATCH v2] ksmbd: reject durable handle reconnects through another share
-Date: Thu, 24 Dec 2026 18:09:21 -0600
-Message-ID: <20261225000921.1815016-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261224011847.694-1-choam2426@78researchlab.com>
-References: <20261224011847.694-1-choam2426@78researchlab.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXci03yz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 975541F000D9;
+	Fri, 25 Dec 2026 00:15:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798157759;
+	bh=iWFQOl31uJVROynz7lTsb8PXZZ68EXtp4PEKS4EVnpA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gXci03yzfWJGJVWK3OeXW5nwzQvkyBoCUBgZ+caK3ATggLJFWNRrxhUasuhQzUqdq
+	 sHMjPxejZjkII9VKwQ6KFwiW4NFVsbIb2uOoGunMa39Ras2douZoHBVuU6P/uFB/NI
+	 xzIH6mCAYBHnYPNe3gjQHGPE+E5SwbNr9GTCAajEnm6QTveYd4aXDQIJE53p4x79EF
+	 9Vn2J7n43nGiDA0JOalcPd/BVrT0J7y77JiRMuOuq+LtqRZAiLVCddHp5gt9bnCfm5
+	 ZiXZmfpZ94fMjk8Bhx8Ft+g6D/LNVHjwC2ISWHoC0IooiwnKX+NfV2onQ017xtB79I
+	 F3iQke0wkNk6A==
+Subject:
+ Re: [PATCH net] vxlan: cap the headroom inherited from the lower device
+From: netdev-bot+sashiko@kernel.org
+To: xmei5@asu.edu
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, co+f777b57e052ecd7e@bugs.sh,
+ stable@vger.kernel.org
+Date: Fri, 25 Dec 2026 00:15:58 +0000
+Message-ID: <179815775817.179043.13943823604814365959@kernel.org>
+In-Reply-To: <20261222001522.2075833-1-xmei5@asu.edu>
+References: <20261222001522.2075833-1-xmei5@asu.edu>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -133,6 +64,113 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Reviewed-by: Ian Bridges <icb@fastmail.org>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
+
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix is incomplete.
+
+--
+
+vxlan: cap the headroom inherited from the lower device
+
+This patch caps the needed_headroom that vxlan_config_apply() inherits
+from the lower device, using ip_tunnel_limit_headroom(). It also widens
+the local accumulator to unsigned int. The aim is to stop a bridge plus
+veth feedback loop from growing needed_headroom until the 16-bit skb
+header offsets truncate.
+
+> diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
+> index d11028b374721..d3e219d8104ec 100644
+> --- a/drivers/net/vxlan/vxlan_core.c
+> +++ b/drivers/net/vxlan/vxlan_core.c
+
+[ ... ]
+
+> @@ -4061,7 +4061,7 @@ static void vxlan_config_apply(struct net_device *dev,
+>  	if (flags & VXLAN_F_COLLECT_METADATA)
+>  		flags |= VXLAN_F_IPV6;
+>  	needed_headroom += vxlan_headroom(flags);
+> -	dev->needed_headroom = needed_headroom;
+> +	dev->needed_headroom = ip_tunnel_limit_headroom(needed_headroom);
+
+[Severity: High]
+Does this fully close the loop described in the commit message? The
+amplifier is in the bridge and veth code, and neither puts a bound on
+the value it propagates:
+
+net/bridge/br_if.c:update_headroom() {
+	list_for_each_entry(p, &br->port_list, list)
+		netdev_set_rx_headroom(p->dev, new_hr);
+
+	br->dev->needed_headroom = new_hr;
+}
+
+drivers/net/veth.c:veth_set_rx_headroom() {
+    ...
+	new_hr = max(priv->requested_headroom, peer_priv->requested_headroom);
+	dev->needed_headroom = new_hr;
+	peer->needed_headroom = new_hr;
+    ...
+}
+
+Other upper devices still inherit the lower device's headroom and add a
+fixed amount with no cap:
+
+net/8021q/vlan_dev.c:vlan_dev_init() {
+    ...
+	dev->needed_headroom = real_dev->needed_headroom + VLAN_HLEN;
+    ...
+}
+
+vlan_transfer_features() does the same thing on every NETDEV_FEAT_CHANGE
+of the real device. drivers/net/macsec.c:macsec_set_head_tail_room()
+does this:
+
+	dev->needed_headroom = real_dev->needed_headroom + needed_headroom;
+
+Using only VLANs, with no vxlan device, this sequence looks like it
+works:
+
+  1. Enslave veth A to br0.
+  2. Create VLAN V1 on A (h+4) and enslave it. update_headroom() sets A
+     and br0 to h+4.
+  3. Create V2 on A (h+8) and enslave it. A and br0 become h+8.
+  4. Delete V1. del_nbp() only recomputes when the departing port's
+     headroom equals br0's (h+4 != h+8), so nothing shrinks.
+  5. Recreate V1 (now h+12), enslave it, delete V2, and repeat.
+
+Each round adds 4 to the headroom with no nesting, so MAX_NEST_DEV never
+applies.
+
+Macsec cannot be created on the enslaved A, because macsec_newlink()
+returns -EBUSY when a foreign rx_handler is present. It can be created
+on A's un-enslaved peer B, though, because veth mirrors the headroom
+onto both peers. That gives a feeder that adds 32 per round.
+
+Once br0, A or B reaches about 65520, LL_RESERVED_SPACE() reaches 65536.
+At that point the failures listed in the commit message look reachable
+again:
+
+  - neigh_resolve_output() passes a negative skb_network_offset() to
+    __skb_pull(), and eth_header() then faults.
+  - packet_rcv() leaks uninitialized headroom to an AF_PACKET reader.
+
+Creating veth, bridge and VLAN devices only needs CAP_NET_ADMIN in the
+netns, which an unprivileged user namespace provides.
+
+Would it make more sense to cap the value where it propagates, for
+example in update_headroom(), veth_set_rx_headroom() or
+netdev_set_rx_headroom()? Another option would be a cap in every driver
+that inherits needed_headroom, not only in vxlan.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222001522.2075833-1-xmei5%40asu.edu
