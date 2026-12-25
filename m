@@ -1,80 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798183394;
-	b=hA6pvvzbyd92ZzwUMnDUBjdacuW4RW/ZUKmV+xG/Ke0LRjpBPPBzb76CpK9RQlaoF8Uu
-	 jflhJlUEFBzemq6jcRdldgHMksN3haGMtQ57aBnlR8lH/RaGaGB6iaeclpnvlWdj9YRyb
-	 RK2vWzCc1Q1IzoN7fqjlkU8fEp9CWaaTAmwDihZX7ShP4SpMv6qZJXnZlni98yoodrBVJ
-	 fJ9k0CngFGpZ2oKrYAu6/Xuid+125ko+la3SuxkTPUz8enf3Zo7rTkMr9JfOYwEOndJCl
-	 6EJ32KvCMXo3slRJr+MGXgNeYREYDz7emrNRdMIUz7P+AZ7oWw9Od0b6MMrFTib6Ycg==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.229.8
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798184374;
+	b=EghGHDHeQ9Kekhjj2aLmTPZGUhxy7CJ2X+187N83sWA8SBAhRiUt6hjNHwF0pSDDaI65
+	 DHTlMf56jH8Ad4LNpkKTZM4JK+NmU0rJ9LMkD84G9lEBGBvg/YZjsXebIg0PaZcpd4k8O
+	 AaMQoHfInwGLneRUA79hnAjU+9sO1eyhvKArET1dsiit4MIcKTAIs3uGZ48ZniTMQcUJS
+	 3Kc9Gnk5tLmWn8mqNBjm5zreRBLpf0uryFThEdlgwFmQbSYik9UGggyQ12siSVJ60nIId
+	 df5yk6QrikxeTO5O6VtbaggOzHGrPtpDr5qkElBRLEjsP31t1u7Kmgfd/QqKzbbqCEQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798183394;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=I68e1WvKA3B82prvQR+wF/gjI7Rzetdp9T8ISLKduL4=;
-	b=gjFXk2Ra9Xw6wTW771qCp9Os37EXPenmMppsfZLuogjg1oRk9JVqeY6VvYB6sEE8AqNU
-	 l5vBjn3+1zV/AOqgs/cMmWNdGgqTEJsGQNzh3ojoTtifweVVsYsKDnFPLskRuQXvF0RHI
-	 4fuGPVsBdhHgOjgP/wtnx9iXWI/6AvGS9JRvv0yD5mHUbWretV9RDFT8ShnDm1Hgtz1+/
-	 1bQ+88eQro99G77OTfkibPvPNHn29SsUgpM1NXr0Rr03srjCVbchO+3UsqJONoi/r0E55
-	 TS8SECH2fwxXft/IAgJMBJMby6sZVJnd+lI9mNae2fQm6mVXqzVwLLHToEp0mE28Rbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798184374;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Z/f5vwa5oTbfqLPKFkt6aqNsbUSKHGiE4loQmE+7xLU=;
+	b=kQ4w3h5dzVf6QsXU2JRPslukX9eKPAZQPsFjwGhZ87X5vVWuIwmNUKFfkeBXzmzxaCvm
+	 STPS/8GV+4yoPJBF0y9QgeSjbIAp9Jj+AOsRp5k6LNS7Eo81k3fzp4CCvIC6cxNbhnvXQ
+	 ss0CmkRHjJ2uHmnH3CYW5qOr67blMPP9ZTnBp8vM12wlbUoJL0CfBN+ARfJEP5cC4g7/O
+	 FLoGyC1xkyaCSJXZjvSQdQrrExs2acxUgOLCRHQqY06Om9Vi1fxbnd+XvYuxdRNfN8XEk
+	 gcDgmoN4yVXenLOAnztzn6ONp2VEpJz0GmV57XQEOIjNhAUMmd60u8gKh5UNjv+xOZQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYBcqYTQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1688606A31F;
-	Fri, 25 Dec 2026 07:23:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYBcqYTQ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798183393;
-	b=H7VQYW58TyWNTQmPAb2d7/SEx9BsjieuCYQ98X9V5of3WHL2iDlFm4ziF5/7YhUdyY/j
-	 lYozt79Pd1+COpYfEsyBhhWXqigRTdTS44lSiAJRmiOr6XRGqenV88LbslDjuoFcylA6j
-	 hfxkp8rFX2snmH1LCUsYGsSDXspcjPT6S0GPHpVhqRLecG2sGhwzVOam0NQ6puggx95tV
-	 pdh1+cgNKfwhqWJGZREJknYdTTGzXGdeNFFWlWTVoym2tHv/QXOPyUbnbz602obfqL+Aq
-	 jLSmqcNysRpOSm3jV2QXw3ySJWvMcVOk3cmUYOQomWHu/pJ6Zm4fr7MROVlS8ZCVvrA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798183393;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=I68e1WvKA3B82prvQR+wF/gjI7Rzetdp9T8ISLKduL4=;
-	b=bmtXCaV1r9pt+7668myMZ9yXqX+WhY6w6+IT/oLUONP602Uv/50jFgYSdOJHaABHcRa8
-	 ajr4E6RaJOvhMyUAynHlu7g7O8eV6xYXH9eRx3OXhyfXyu4kF0NdliZeB6YHmvMrZE47J
-	 ZJGV8n2mEq1Dkp91ee2Pg3dM0cXfF+huQiz5cx78wMcLqURMaccZWcJlwpvRyK6iTIl14
-	 YnsnOurBUCjibEXhoWq7bsiIMlpVDW2K3TyEGWaMkzq0GcerXRtIduKscJfxNGoaKfstM
-	 t7oIKlqJwej1TeMbjrsB9/WKEFYDBgaGUEaOWYApibYfTlyCd9UYM+KOnTT1kGw1K+g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bTCVhrUJ;
+	arc=fail smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 106A21F000D9;
-	Fri, 25 Dec 2026 07:23:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798183393;
-	bh=I68e1WvKA3B82prvQR+wF/gjI7Rzetdp9T8ISLKduL4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=RYBcqYTQNyLOaD2Bj+a33zDmVXvoCRpCkMtNVU7QhKBk0CoXes1EODZB0Z9Hq+3Wb
-	 BfsLlpWYkJS9kUVyxqamgGRdUGuDvyqmrxJk/cYFjXdRuGXgCURxqLG4Hk/sFK3LrR
-	 EaugIpMWeN8HjOujGANiGv4toEnzBWzHebQmFNYxmDqWi9fRBCWz9G7fAZTc4NIHAL
-	 j2l3L8A3BiZMk0fG8ggZLhmGtybW40FxkswBRXNJWe66Cv1SFqC0zVqn3tEikk2Yc5
-	 +k1w1rKPtQpZsSkVyQrrweIWJyE2G6T2Zes9R/yEJ/DXGUuQYF+I0kZQw/asU9CWnP
-	 ijWxLf0tQo5YA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 637A25789F;
-	Fri, 25 Dec 2026 07:23:12 +0000 (UTC)
-From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Subject: [PATCH 00/10] xfs: fix log recovery when new writes have
- overwritten the tail
-Date: Fri, 25 Dec 2026 16:23:10 +0900
-Message-Id: <20261225-xfs-log-recovery-fixes-v1-0-7845129e2819@samsung.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A02DF606A320
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 07:39:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A02DF606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bTCVhrUJ
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38741546de9so1269710eec.0
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 23:39:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798184373; cv=none;
+        d=google.com; s=arc-20260327;
+        b=E/CAz6ipAGf1eQe9x5PQWvbwNnHRe5jTpe6WnDKfrhNSG98xo7yPUe4bPXKuxKiVze
+         Pwr+O77ku9P+telgmr5MEYhCnLKfQbYhUgGZ+OEKEe6+xnH088YYOxoB0ZeSut1unWV2
+         OGGQ++g0IhABuaFhQiq6c/nA4qp5MRiTbbIY/4tcYb2ATe1vdhFRPuDybJPwuGewscMK
+         N3HVwLG338ag335n7av7W+lch5VimsgWrrb0GU91RCCFCNl7KQKjRJGrbPlX2NmlCaws
+         ZY9US7M6/JPngH07emZli9j59KcIMDIvoNhhqcwUWZqpQVPS7+dqn1tjqUpCApHxTwX7
+         resw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Z/f5vwa5oTbfqLPKFkt6aqNsbUSKHGiE4loQmE+7xLU=;
+        fh=awgPiv0phBFFPZDc73lf0snIAKcDeWFK15cs9EWqj6M=;
+        b=VXqUSTiKPTY0NwGHKxR2/neCLVQ1wQ/Nw2kPCfTUX1q7aYlpanh4dTAfoqyGKHcuTM
+         l4xZpYD7CvIHf+6SkegJjZsjXHB175b1C/FP3ro64s+xo0w4S6o8eQe0831wthYKy0E5
+         bci0V00uP32d3KcH+9K205McenpOkRJS+RlJAcWUD4ugA99PJpS9MkWw9njdPIvwKO2T
+         WnKhXUIgREEWPAiDRHOljxTSQWth5FSqJOjVXdhR0AX4R9xHmlEFqyE2YImtdjmZu1A5
+         jnTlykcq1yrKln53Ce8bFCXDVird46pHxjZWjdecAlrPwrrzMB9/F/wdeSSwqpV1ZzvT
+         HqEQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798184373; x=1798789173; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z/f5vwa5oTbfqLPKFkt6aqNsbUSKHGiE4loQmE+7xLU=;
+        b=bTCVhrUJFe9KtuUPF/91HDhhrYDJuK+HGUqksS9KWWrJx94enY2X6PWWqCi+hs1yyK
+         GZVbYt6+kFW/NP8EObAbaddcZkQSkAVrbxQvyraymfmXnB4C0NrkHo8U1u50BZcv0Hef
+         0dTUGpCUg3szIxISYd3Uwn41Wjyw2o9R1z+b/bGoaqOeeHNZpZVV0PYx+uDMb5CUMSJB
+         xPO1NM8ifCKVwtNJGJJMFI8zIqK6pM7r1aKkpg4u5BoYkJHoYORsqiScVXd33hUDWB5C
+         5SWhEeusCe5Mk2/+AS5FfBjspxjiWH0fFE7yIqy4nC0sUVVcx0Su6cAldvAhIM3oLelm
+         GGZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798184373; x=1798789173;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Z/f5vwa5oTbfqLPKFkt6aqNsbUSKHGiE4loQmE+7xLU=;
+        b=qAI6CTOtnKs/rLeq/DJBDOXZqEbZWRp0Noz0A6In+XBsCFb523QNNhPqsAcwPEQCgk
+         3g+5w7kgzJ5kVQJC2wMo2J6UxX/eHl3PUOCrAGoOgKa934kjn3KXtNoK8SCGzod+K+mp
+         iejVt7JhyevgDHVhP6WcQ09OorknzyxIXrUBCmfiPaTiPiCd3Oft79R3nhk4JRHUAHkY
+         YyVyXYWCAt0hQXFUyyuR9L7UmekbBeEkv+NwVEn1supkuSLGb0xzRV2JXL1EQmmnZxOS
+         5yKzFEZSuWtlgarmXgaFIoX/dbZ/+K4qayZ+QHvTQyA87esu0mmi6udMK/H567fPZFae
+         RNiQ==
+X-Forwarded-Encrypted: i=1; AL+hErFm2AngdQhmjsGZf6ovdIFLwJD1dAPUNRovNZZ6eRsmV2zstRUa0hQ1VFNeN4IhQnTbURlBlFM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMNEeoSs/gmd/qkNgO6ua3H8lqzVXs7t5PpCzVFDudH6d6TT5M
+	429UIj81S6p5LLJRJycQeI4Xxj9W2t/U40xVUFUDRnyFN/iFIbNt9iEjgHVNw4I0wL+4zEZMppp
+	uswpHpxKZhIzHXjC0CgIWPms4Dw11ZKc=
+X-Gm-Gg: AZFdTZfsNqZuEgo2nwA5hA5LxjRM9knLTVowlPoPeBEW0tviOVH/FXG4Xp57rjtDXMD
+	B8rbMqg54hTpgyWY/ELszzl/iKvkWTZrsaUTPmvAoQPQzsWW4R/ajjZTeWuqIf7aRv3xbEOu7Hk
+	+LlpDdyw2iy9KsnT2YFj92h5R4Pmc7R39+JBNK8siIwvrldnS+nAQgXddrHbsqEbvuaeXpcRbQX
+	AI6RWfWkToFFYnQZtqo9cZv1UemgZWf39wCg1J2EWFKC+oUVywO+m3cIj5APzFZVuTq9TqX4OBu
+	YUQfbCAFK3WVmUGS+uFe2TUUzFAuVyNKuMsj/gD/zATgrxgCMeb+BmM9eLSlFUvUZqDHaREDJEX
+	fY92+lwyYyDRyEEYBRuSHdSjhYjamxyc5cZ+5x9Gn/b9B7X3ns83M9V40zc9hjzw0VEnxJdqE/F
+	u0r11jZNgGjxTDIfT4082JFM89HQiI4WnT5aZDkhImL8rh+w==
+X-Received: by 2002:a05:7022:29c:20b0:1b2:366a:e7d1 with SMTP id
+ a92af1059eb24-1c9b837494bmr10390377c88.32.1798184372557; Thu, 24 Dec 2026
+ 23:39:32 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,76 +104,159 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAN4ZLmsC/x3L3QpAQBBA4VfRXJti/IRXkQvWYEpWM7WRvLvN5
- dfpPGCswgZd8oByEBN/RORpAm4bj5VR5migjOqcqMJrMdz9isrOB9YbF7nYsHFTS+VUU5ERxPl
- U/kN8++F9P+9zZMFoAAAA
-To: Carlos Maiolino <cem@kernel.org>
-Cc: linux-xfs@vger.kernel.org, Brian Foster <bfoster@redhat.com>, 
- Ravi Singh <ravising@redhat.com>, Dave Chinner <dgc@kernel.org>, 
- Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, 
- eadavis@qq.com, alhouseenyousef@gmail.com, 
- syzbot+b7dfbed0c6c2b5e9fd34@syzkaller.appspotmail.com, pdaejun@gmail.com, 
- stable@vger.kernel.org, Daejun Park <daejun7.park@samsung.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798183391; l=2109;
- i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=tmsuSvfTiQqlmWS5zBMahmMyCDtpnaqw0jqxt9R4i0Q=;
- b=sq4OrBK/LrA86Tuuyn2W2AN4ow2pQ3hbXjgcx79if1I1aeGeprfZa5dNSQ4HhWGiOaAv9W5JZ
- Sl8I/TW098VBU4Awo+rMg3nSJYwzihYdYdCqlFS6n/2QV8Dhr+AEzHA
-X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
- pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
-X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
- auth_id=1122
-X-Original-From: Daejun Park <daejun7.park@samsung.com>
-Reply-To: daejun7.park@samsung.com
+References: <20261225023530.75263-1-cnfourt@gmail.com>
+In-Reply-To: <20261225023530.75263-1-cnfourt@gmail.com>
+From: Mark Anthony Agarro <markanthonyagarro@gmail.com>
+Date: Fri, 25 Dec 2026 02:39:20 -0500
+X-Gm-Features: Aa3M54qeEsxyTp9ai9d5qGRywpQcIMKjv8br2s0bh0OsoGcDzQrzVDndZ_F-8Ik
+Message-ID: <CAD-8RTCb2hCYLNaPGnAedwuFqfE2YFjHEwpEKvVkAaxTXxZBCA@mail.gmail.com>
+Subject: Re: [PATCH] wifi: mt76: mt7921: fix use-after-free in CSA worker
+To: linux-wireless@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 
-Log writes in flight at a crash can overwrite old records at the tail of
-the log. When recovery then finds the wrong head or tail, the mount
-fails, or it succeeds with fsynced changes lost or metadata corrupt. The
-same happens if a crash tears a 4k log sector, or if the log has records
-of different sizes.
+I exercised this on MT7921-family hardware (MT7922 / mt7921e) via the
+morrownr/mt76 out-of-tree build (same driver code), kernel 7.4.0-rc4.
 
-Patches 1 to 3 refuse logs that recovery would get wrong. The others find
-the right head and tail and clear the records past the head. Patches 8 to
-10 belong together.
+With the patch applied I triggered an in-place channel switch from the AP.
+The station followed it with no deauth and the same BSSID (i.e. a real
+channel switch, not a reconnect):
 
-Patch 9 moves the tail check past the second xlog_check_unmount_rec()
-call, which Brian Foster and Ravi Singh are discussing [1]. Patch 8 lets
-a lost log write at any distance from the head drop the changes after it.
+before:
+# iw dev wlp7s0 info | grep channel
+channel 85 (6375 MHz), width: 160 MHz, center1: 6345 MHz
+# iw dev wlp7s0 link
+Connected to aa:f8:ff:96:5d:e1 (on wlp7s0)
+SSID: UniFi_UCG_UX7
+freq: 6375.0
+signal: -34 dBm
+tx bitrate: 2401.9 MBit/s 160MHz HE-MCS 11 HE-NSS 2
 
-I tested crash states made with dm-log-writes, dm-delay, shutdown and
-copies of a mounted device, also with crc=0 and 4k log sectors. The base
-kernel does not mount many of them, or loses changes. With this series,
-all recover except the logs from the text below patch 9.
+after:
+# iw dev wlp7s0 info | grep channel
+channel 169 (6795 MHz), width: 160 MHz, center1: 6825 MHz
+# iw dev wlp7s0 link
+Connected to aa:f8:ff:96:5d:e1 (on wlp7s0)
+SSID: UniFi_UCG_UX7
+freq: 6795.0
+signal: -40 dBm
+tx bitrate: 2401.9 MBit/s 160MHz HE-MCS 11 HE-NSS 2
 
-fstests -g auto shows no new failure, except one EBUSY from umount in
-xfs/217. It did not repeat in three runs.
+dmesg was cleared before the switch; across the switch the driver logged
+nothing and there was no splat:
 
-[1] https://lore.kernel.org/r/ayPxqxMPIxFqAwrQ@bfoster
+# dmesg -C ; <AP channel change> ; dmesg | \
+grep -ciE 'WARNING|KASAN|BUG:|call trace|use-after|refcount'
+0
 
----
-Daejun Park (10):
-      xfs: never replay a log record that is newer than the head
-      xfs: fail the mount if the tail of a dirty log is at its head
-      xfs: fail the mount if the last log record contains its own tail
-      xfs: fix clearing of an unaligned stale log block
-      xfs: read all blocks of an unaligned log read
-      xfs: factor out reading a log record header
-      xfs: recover log records of different sizes
-      xfs: handle more than eight unflushed iclogs in log recovery
-      xfs: use cycle numbers to find an overwritten log tail
-      xfs: clear all stale log blocks that recovery finds
+AP side (hostapd on the station's VAP) issued the switch:
 
- fs/xfs/xfs_log_recover.c | 674 +++++++++++++++++++++++++++--------------------
- 1 file changed, 391 insertions(+), 283 deletions(-)
----
-base-commit: 22d6f14a698a1c2d5cc96be523c466e928016272
-change-id: 20261225-xfs-log-recovery-fixes-8cb924b62302
+wifi2ap13: IEEE 802.11 driver had channel switch:
+iface->freq=6375, freq=6795, ht=1, ... cf1=6745
+wifi2ap13: CTRL-EVENT-CHANNEL-SWITCH freq=6795 ht_enabled=1
+ch_offset=1 ch_width=320 MHz cf1=6745 cf2=0 is_dfs0=0 dfs=0
 
-Best regards,
--- 
-Daejun Park <daejun7.park@samsung.com>
+and its station table kept the same entry (association time continuous,
+not reset), confirming the client rode the switch rather than
+reassociating:
 
+# wlanconfig wifi2ap13 list sta
+ADDR AID CHAN ... ASSOCTIME ...
+ac:f2:3c:7e:09:bd 1 169 ... 00:06:28 ...
 
+So the added mt7921_add_chanctx()/mt7921_remove_chanctx() mutex did not
+deadlock on the connect or channel-switch paths, and mt7921_csa_work()
+completed cleanly.
+
+Caveat: this is a single switch on a non-KASAN kernel, so I did not force
+the concurrent-teardown window the patch addresses -- it confirms the CSA
+path runs cleanly with the fix rather than reproducing the race itself.
+
+Tested-by: Mark Anthony Agarro <markanthonyagarro@gmail.com>
+
+On Thu, Dec 24, 2026 09:35 PM, Gris Ge <cnfourt@gmail.com> wrote:
+>
+> `mt7921_csa_work()` reads `dev->new_ctx` under `dev->mt76.mutex`, but
+> `mt7921_add_chanctx()` and `mt7921_remove_chanctx()` update the pointer
+> without holding that mutex. The worker therefore races with a concurrent
+> teardown: mac80211 frees the reserved channel context (calling
+> `drv_remove_chanctx()`) before `drv_abort_channel_switch()` cancels the
+> worker, so it can use a context that was just cleared and freed.
+>
+> `mt7921_channel_switch_rx_beacon()` is serialized with the writers by the
+> wiphy mutex; the worker is not.
+>
+> Protect `dev->new_ctx` with `dev->mt76.mutex` in add_chanctx() and
+> remove_chanctx(), and validate it under the lock in `mt7921_csa_work()`.
+> Keep a local pointer so the context can neither become NULL nor be freed
+> while it is being used.
+>
+> `mt76_connac_mcu_uni_set_chctx()` tolerates a NULL context by falling
+> back to the current phy chandef, so this race does not always crash, but
+> it can still dereference a freed context and silently program the wrong
+> channel.
+>
+> Fixes: 8aa2f59260eb ("wifi: mt76: mt7921: introduce CSA support")
+> Cc: stable@vger.kernel.org # 6.14+
+> Signed-off-by: Gris Ge <cnfourt@gmail.com>
+> ---
+> Compile-tested only; I do not have MT7921 hardware to exercise the CSA path.
+> Reference: https://lore.kernel.org/linux-wireless/20261025140123.12056-1-cnfourt@gmail.com/
+>
+>  drivers/net/wireless/mediatek/mt76/mt7921/main.c | 14 +++++++++++++-
+>  1 file changed, 13 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/main.c b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
+> index 9b13e9c25cf3..6a575a2763f0 100644
+> --- a/drivers/net/wireless/mediatek/mt76/mt7921/main.c
+> +++ b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
+> @@ -1394,7 +1394,10 @@ mt7921_add_chanctx(struct ieee80211_hw *hw,
+>  {
+>         struct mt792x_dev *dev = mt792x_hw_dev(hw);
+>
+> +       mutex_lock(&dev->mt76.mutex);
+>         dev->new_ctx = ctx;
+> +       mutex_unlock(&dev->mt76.mutex);
+> +
+>         return 0;
+>  }
+>
+> @@ -1404,8 +1407,10 @@ mt7921_remove_chanctx(struct ieee80211_hw *hw,
+>  {
+>         struct mt792x_dev *dev = mt792x_hw_dev(hw);
+>
+> +       mutex_lock(&dev->mt76.mutex);
+>         if (dev->new_ctx == ctx)
+>                 dev->new_ctx = NULL;
+> +       mutex_unlock(&dev->mt76.mutex);
+>  }
+>
+>  static void
+> @@ -1501,6 +1506,7 @@ static int mt7921_switch_vif_chanctx(struct ieee80211_hw *hw,
+>
+>  void mt7921_csa_work(struct work_struct *work)
+>  {
+> +       struct ieee80211_chanctx_conf *ctx;
+>         struct mt792x_vif *mvif;
+>         struct mt792x_dev *dev;
+>         struct ieee80211_vif *vif;
+> @@ -1512,8 +1518,14 @@ void mt7921_csa_work(struct work_struct *work)
+>         vif = container_of((void *)mvif, struct ieee80211_vif, drv_priv);
+>
+>         mt792x_mutex_acquire(dev);
+> +       ctx = dev->new_ctx;
+> +       if (!ctx) {
+> +               mt792x_mutex_release(dev);
+> +               return;
+> +       }
+> +
+>         ret = mt76_connac_mcu_uni_set_chctx(mvif->phy->mt76, &mvif->bss_conf.mt76,
+> -                                           dev->new_ctx);
+> +                                           ctx);
+>         mt792x_mutex_release(dev);
+>
+>         ieee80211_chswitch_done(vif, !ret, 0);
+> --
+> 2.98.0
+>
