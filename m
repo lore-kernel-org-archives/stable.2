@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798238286;
-	b=hHcdjgDc6JS5k6vpHdEeItofurHnC6uSLYqz8BWZti3DGBawjN4BATFK82Q6hMs7nV7V
-	 Oygkpd9cfqTsZ1vifb8jA7pSHKDYCPaSX8Tghh54u+DD6w9eXL07cEuZncUZUNq8T37xS
-	 LZXwZtinfIShubxZj/nlPnHHQBv8WfeUUllxY7TxnP0ZEx2g/WLQ5AkeWnCHl/u0GlBIC
-	 rXgaFrec9z2M3XVgCkKW4wdiPEzl8Gg0kcZvoJWW69D6X6Ye8KTy1DI8Ct3yjKxOkJzh4
-	 fa1QoLG/DBxc/LE60TCaJWF31c+TBb2MODpmD3In5NDIGVHZX1cG68bLNeedii4lWwQ==
+	t=1798238727;
+	b=l9dRkcz9AuDhtypAbVZF10Ou+o5cpfICPIG+vc21e0RfwnJngTuwghT8jNuWA6ofLKhx
+	 YntoSnQGa1p3yeegPivTpJTbp6tsmDvdS206s/K0uRVIhy6YY9u04c6OLO+MnGUJmBdCW
+	 T2PlxUT/19r8sWWOMSwxYTt6EUEq4lwoxFYoNQtkDqbYMXO3JXPyeBCA4fS0/dRt0yGEg
+	 eKDZ8knMWOOqR1GJGyD4xXBx6sKfrno3S/8oG40cpginOmi/pnb18KMz4SdVfXNBXLsqs
+	 SLMlZ/OA/54hRKfTHBLISVrwBvA3Y6sElj5q5RPXclLaXdg5mhmVMb4eV87dfxUmmhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798238286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798238727;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
-	bh=ApNhcM66PnQOHiLyon0A8WR+ZQBf1ZYdumZVXXc7Mog=;
-	b=W+n9VBGgwhwiDUdWX2pFBeMWyQ/a8wLvFgBSlrUdbg9dRQ93ZI5LPLjK/EGnCEs957DM
-	 UfLRifJdPz9q/HWfqKaXltxtmpKwIkCfP+QkWwhPve/P213wX3iaAhoYro9ExWHZnMXGS
-	 /1qRZjN79z4SHxWKrRNaGQ2rkBltO3O9an9MxjzO+DhRGCneDmsi0vJj89uew6jvZ+0Nk
-	 RkKCSVMMoEMsJScGwG4/x5JqbhOU7KvKT8rHDaTeXGtcMoKAi7eO6nUwB20WBAuxdEAKU
-	 tcBQ8xVsml4uRmjQbbBRJ0Rh8woquBppyZFdKV03ZXi4zQJjDntByVO9+LEtBlKD/2Q==
+	bh=9ggRmcA2ToauXU43GUNq81VreCZP9JE8Yh2RFzyhegM=;
+	b=bGht224VPMaSMWAFTz7GVXCZnKjtdXUCrVm2FFnfSQWPXEbQrL7Tqbl9/0UfbVesclrd
+	 gm+Nj/fNWpiwkymnb3+4L7Djp5Fg0ylPCbI+PuET6ZbRdpT29DeiyYCPxIV1049sMRfKl
+	 iHaeZ57wEt6oHcxpZhkzxasd9hAqCDanb1xb9B5LRBLlJUDxCyybPBdau13hV7OE9700G
+	 a7fpoJIcC0KZGIUGzoYG6ABsQWZj/w8LpXmpTDdI4NOKeez7eAN4pttIiMQjn1qeV6rFf
+	 sOXTYFTF2qABC2lC8AFT4Q/MGJT/ILnSLnj+yYIdtggIC1VcRbICUceQuseeB31CelQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=molgen.mpg.de;
 	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=TtTCGPSB;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=HGyU4QG2;
 	arc=none smtp.remote-ip=141.14.17.11
 Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F13C606A31A;
-	Fri, 25 Dec 2026 22:38:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F13C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44247606A31F;
+	Fri, 25 Dec 2026 22:45:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44247606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=TtTCGPSB
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=HGyU4QG2
 Received: from abreu.localdomain (dynamic-077-011-039-177.77.11.pool.telefonica.de [77.11.39.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 738474C14F521F;
-	Fri, 25 Dec 2026 23:37:52 +0100 (CET)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id C854A4C14F521F;
+	Fri, 25 Dec 2026 23:45:07 +0100 (CET)
 From: Paul Menzel <pmenzel@molgen.mpg.de>
 To: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	"John W. Linville" <linville@tuxdriver.com>,
 	Reinette Chatre <reinette.chatre@intel.com>
 Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
 	stable@vger.kernel.org,
 	linux-wireless@vger.kernel.org
-Subject: [PATCH] wifi: iwlwifi: dvm: Report channel switches that are not started
-Date: Fri, 25 Dec 2026 23:37:37 +0100
-Message-ID: <20261225223738.343632-1-pmenzel@molgen.mpg.de>
+Subject: [PATCH] wifi: iwlwifi: dvm: Stop the thermal timers in the right order
+Date: Fri, 25 Dec 2026 23:44:58 +0100
+Message-ID: <20261225224459.344258-1-pmenzel@molgen.mpg.de>
 X-Mailer: git-send-email 2.55.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -60,103 +61,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798238272; 
+	t=1798238708; 
 	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=ApNhcM66PnQOHiLyon0A8WR+ZQBf1ZYdumZVXXc7Mog=; 
-	b=TtTCGPSB05URiU0T4Nyi/OrtLoFj0Ks8+99mZ+SfwUbAOqSb0jYtqob7gRCP/dz33UL2rVSSHnBt
-	6/hU3vawXZiG2GIw3kvdJxOEaVaO7P0tzsHdLp0bGekddR7Bt6pO6HVFo0DRLJMawoVziufoGVRSMT
-	LzBch+MBBUOkKkWsnspZU7PIJzvsoDmA1pfhIIHuo8SOtugG/X9md1sb0e9Oixk0o6kV07Cj5mBoLd
-	pB7aj9yVjBh+u0rSaak3N3nDorb2fsgKsdbgnUIsWP2yDvx79fSIhLu5xhg+GVNFj7xBs0+cHHSqav
-	K/W2YJ3yxDNgZtqyl2IQGgZo3HS7PszQ==
+	bh=9ggRmcA2ToauXU43GUNq81VreCZP9JE8Yh2RFzyhegM=; 
+	b=HGyU4QG2z/a2hL1Wq9FHYWnziiN5YBhRotfV+Sp3E7M+dxo1nG81w/oIo9crRv1KZUpmsn/cyVYG
+	IiiGhIohhAdM0xtwveHrQ5ULCiiddOLJgBev98fk8T/tTrfxVArL7TJMx/S5JoTBUmwM5sJ1C3Jocw
+	Z/s/cW18BzM/WVqX3i+7hQUdD4a4Y+V5JGXROd0JVWiMbcZMO36hnjPIR7+mB1AGBDpFRWrRIhmxa3
+	rWtw6519DBJrUnnoBY41Bmjq4X0tHSYOgsWkuAb5ar7p3o+FlTWoXYeoK+asd0QkYQx/OLzmviTI/z
+	YT5fZwSDWzeVMnMwVZOtDt/JMKbqVL7w==
 
-A driver with a channel_switch operation has to call
-ieee80211_chswitch_done() for every channel switch, as mac80211 does not
-schedule its own work to finish the switch then.
+iwl_tt_exit() stops ct_kill_exit_tm before ct_kill_waiting_tm. But when
+ct_kill_waiting_tm expires, it starts ct_kill_exit_tm. If that happens
+between the two calls, ct_kill_exit_tm is still running when the driver
+frees its data, and expires five seconds later in freed memory.
 
-iwlagn_mac_channel_switch() only does so if the firmware command fails.
-It silently returns if the device is scanning, if an earlier switch is
-still pending, if the BSS context is not associated, if the primary
-channel does not change, and on devices without a set_channel_switch()
-operation (100, 105, 135, 1000, 2000 and 2030 series).
+For this, the device has to report a critical temperature less than
+300 ms before the driver is unloaded, and the timer has to expire in the
+short time between the two calls. This has not been observed.
 
-mac80211 then considers the switch active. The transmit queues stay
-blocked if the access point asked for that in the announcement, and the
-beacon and connection monitoring is off, so that the lost connection is
-not even detected if the access point moved to the other channel.
+Stop ct_kill_waiting_tm first. Cancel the work items before both timers,
+because they can start them, too.
 
-Report the failure in all these cases. mac80211 then drops the
-connection, and userspace can connect again with the new channel
-configuration. Do not report success for an unchanged primary channel:
-The announcement was about a new width or about not transmitting, and
-the driver did neither. If only the width changes, mac80211 already
-disconnected before, but only when it saw the new width in a beacon
-(`changed bandwidth in beacon to incompatible one`). Now it does so when
-the switch is announced.
+Tested on Lenovo ThinkPad SL300 with Intel WiFi Link 5100 on a kernel with
+KASAN and lockdep: 20 module reloads, connecting, iperf3, power save and
+group key changes work without kernel reports. The problem itself was not
+reproduced on hardware. iwl_tt_exit() and the handler of
+ct_kill_waiting_tm, extracted from the source, were also run in userspace,
+with the timer expiring before each step. Without the patch,
+ct_kill_exit_tm is left running in one of the cases, and with it in none.
 
-Use the interface mac80211 passed in also for the existing report, which
-is the one mac80211 started the switch for.
-
-Calling ieee80211_chswitch_done() with the mutex held is fine, as for a
-failure it only queues a wiphy work, and the existing call did the same.
-
-If the AP announces a switch to another channel while a WiFi Link 5100
-is scanning, no data gets through for at least 40 s, when the test
-ended, and the station still counts as connected. With this change, it
-is connected on the new channel again after about 8 s.
-
-Tested on ThinkPad SL300 with Intel WiFi Link 5100 and hostapd,
-chan_switch from channel 149 to 157 during a scan, three times without
-and three times with the patch, with the same result each time. A switch
-without a scan still works without a disconnect. The driver functions,
-extracted from the source and run in userspace with stubs for the rest
-of the kernel, report the failure exactly once in all the cases listed
-above, and nothing if the switch is started. Without the patch only the
-failing command is reported.
-
-Fixes: 79d07325502e ("iwlwifi: support channel switch offload in driver")
+Fixes: 7812b16730cc ("iwlwifi: reliable entering of critical temperature state")
 Cc: stable@vger.kernel.org
 Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
 ---
 
 Notes:
-    This patch and its message were written with an LLM (claude-opus-5-6, Claude Code),
-    which also found the problem in a review of the driver.
+    This patch and its message were written with an LLM (claude-opus-5-6,
+    Claude Code), which also found the problem in a review of the driver.
     
-    il4965_mac_channel_switch() in iwlegacy has the same early returns, and is not
-    changed here.
+    Built with W=1 on x86_64. The hardware test was done together with other
+    fixes for this driver.
+    
+    By the time iwl_tt_exit() runs on unload, mac80211 has stopped the
+    device and the workqueue is flushed, so I found no way for the work items
+    to be a problem today. Their order is only changed to be safe.
 
- drivers/net/wireless/intel/iwlwifi/dvm/mac80211.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/net/wireless/intel/iwlwifi/dvm/tt.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/dvm/mac80211.c b/drivers/net/wireless/intel/iwlwifi/dvm/mac80211.c
-index e83bf615c1617..2c09391dd28a3 100644
---- a/drivers/net/wireless/intel/iwlwifi/dvm/mac80211.c
-+++ b/drivers/net/wireless/intel/iwlwifi/dvm/mac80211.c
-@@ -931,6 +931,7 @@ static void iwlagn_mac_channel_switch(struct ieee80211_hw *hw,
- 	 * This needs a lot of work.
- 	 */
- 	struct iwl_rxon_context *ctx = &priv->contexts[IWL_RXON_CTX_BSS];
-+	bool started = false;
- 	u16 ch;
+diff --git a/drivers/net/wireless/intel/iwlwifi/dvm/tt.c b/drivers/net/wireless/intel/iwlwifi/dvm/tt.c
+index a414eb7c24460..c16d2b4009bcd 100644
+--- a/drivers/net/wireless/intel/iwlwifi/dvm/tt.c
++++ b/drivers/net/wireless/intel/iwlwifi/dvm/tt.c
+@@ -636,13 +636,13 @@ void iwl_tt_exit(struct iwl_priv *priv)
+ {
+ 	struct iwl_tt_mgmt *tt = &priv->thermal_throttle;
  
- 	IWL_DEBUG_MAC80211(priv, "enter\n");
-@@ -990,10 +991,15 @@ static void iwlagn_mac_channel_switch(struct ieee80211_hw *hw,
- 	if (priv->lib->set_channel_switch(priv, ch_switch)) {
- 		clear_bit(STATUS_CHANNEL_SWITCH_PENDING, &priv->status);
- 		priv->switch_channel = 0;
--		ieee80211_chswitch_done(ctx->vif, false, 0);
-+	} else {
-+		started = true;
- 	}
+-	/* stop ct_kill_exit_tm timer if activated */
+-	timer_delete_sync(&priv->thermal_throttle.ct_kill_exit_tm);
+-	/* stop ct_kill_waiting_tm timer if activated */
+-	timer_delete_sync(&priv->thermal_throttle.ct_kill_waiting_tm);
++	/* the work items can start both timers */
+ 	cancel_work_sync(&priv->tt_work);
+ 	cancel_work_sync(&priv->ct_enter);
+ 	cancel_work_sync(&priv->ct_exit);
++	/* ct_kill_waiting_tm can start ct_kill_exit_tm, so stop it first */
++	timer_delete_sync(&priv->thermal_throttle.ct_kill_waiting_tm);
++	timer_delete_sync(&priv->thermal_throttle.ct_kill_exit_tm);
  
- out:
-+	/* mac80211 has no timeout and waits until the switch is completed */
-+	if (!started)
-+		ieee80211_chswitch_done(vif, false, 0);
-+
- 	mutex_unlock(&priv->mutex);
- 	IWL_DEBUG_MAC80211(priv, "leave\n");
- }
+ 	if (priv->thermal_throttle.advanced_tt) {
+ 		/* free advance thermal throttling memory */
 
 base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
