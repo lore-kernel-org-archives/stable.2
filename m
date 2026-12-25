@@ -1,55 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798160549;
-	b=gpCKCSUhpzbgdv2rJPoskMrcVWGfYYGHu+0ot6c9/OuRrMQbOgIt/ivNzbmuLcf/hY2B
-	 BqW3qQW+v9t6N+famnqIH9oGdu+/7L38TKaeoXbIaRq9P1xj8/dtEaT0XFowZWumuKOo2
-	 McgNbOK09iMQ22aQwnkFAP6R99HbLdVXQL5/tE7E2wg9sBq9H2Lq7Wswug5RkoR/hlvti
-	 xg4wJqIRK2H0vwTlO8cooF3idwqp+iV8RidxZSbsqgRLChnX5mXMVkdJtkEcvOilL705R
-	 8rvzB2wzVCl01coJ6FBv5fJWJV/RA9I9vf3R6XmDMaGZI1+mdg7+Cn2glrA1JXTXUQQ==
+	t=1798161974;
+	b=Db76chTRGI/9ARKDFhSU7x7X6gRaloR9PGZ2raETE9yMB6MTBSGyPL7MyigT6C4w7xVG
+	 +CMY0JovhQyXVLMxg14uko4SM2LO+kqF93n8jIdk/N2gj6DM6tzLqHzGtxk0zd606cYrN
+	 iYz5U9t2pP6bkaHaj/kotWwDSSPaaclXNHkFDMil/rsGBlNFtF/oAoMe/U6bLLejhs+f3
+	 b43B9rt+Hpfv0QZd15NBG3ReVx0pEEQnBlbUf6O4mZO/slWD8UmwLepUZ57ezKjRPu7Re
+	 54SZkCXstRW96qi4P1MOx9JUTRASw8hWwm+6RxCZv992C3sKfYxBFu9t6PMhEKHtI9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798160549;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=oYZ6iLFM9lJALQLwFgCSwIXLLhfi+eUZkeTAHQoYFl0=;
-	b=CS6Kosz1wZDboy7lcAnxCBXfJMiHq7NNo97z1WSNYftEUo5fYq53SQ31fxp9SF7D/Aax
-	 0/FS/rVIfQp64sI53aYJeph/fnvuiljRXLxKkrxIWiKwJNE90LspIC6g/5rVWK9G0Jrt5
-	 ualmIdmAo8t1VwIrCCusoNftHaIC1p+9ZHLsIB6r4jzMq24QchGaEnJTRUPMkVnD9ED2k
-	 jk6xVNRCXSYJpbB+i4K5W+hZhda5yD3FXkbmSi20zBJ3/63jNg1GErSRGKa+ObORHXE8Q
-	 4wGYWbqXBKCD9KjogodsqErONebcJQ6Sjxh3EuzARwMDCoj+V+Y7YKu1PoTqkeTlYIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798161974;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=r14VkehZx8cp7Y69/MTF5E3r8MPtBwZNkKogrrxWjZI=;
+	b=IsIlH3MySSCd6SuTNg6VjVKt5kWA51FErzmfmafNOU2gEPK/rskNvS2v9rA9OX5+A990
+	 UCKEM4x40OwwccPaXSAeXEzAO01SwJZaztXP6zm7TcUNzwq58yfyu5Dvx4355yRuRpWJ9
+	 1tliv2reWLd/TfFDO17KqK+oR5loOn69bSVvf75Hjg8yd2QWlUp41j/3NjXeMVhlorQyY
+	 p9IJi48FRm8xxT9/E4AhueKIJMIM5l3C5zUzqTOCyuZFN2KcLrMDM3qIx5He3xogxWdj4
+	 v/ul0u1QSy6xqSGPjk84hyzIQeJRVpgNvpexwiBk6rkhqm46z8awnYcxr76IXYqjeTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmqDECzJ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RVNDcMi7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4846606A31F
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 01:02:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 986B1606A31A;
+	Fri, 25 Dec 2026 01:26:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmqDECzJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6766D1F000E8
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 01:02:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798160549;
-	bh=oYZ6iLFM9lJALQLwFgCSwIXLLhfi+eUZkeTAHQoYFl0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=SmqDECzJlUVnljoktu6eEvV9daCO/mTPV5VWEmgxTwIJVON+j8mLAo7IlDCJwU+OD
-	 A1jyp7eHQyZNUqs6S0bMFzZFsriojkaDHwIVzX+USro3jVjGgEcecLwIiNS+AprjKf
-	 A1uuJEm3B2dFyz+3+plNyPseOl9m/VMX49u8YnjSFBQQFIJ3a4a5vnWBdc1Q9hyXBJ
-	 UvFLnp8qiWDuXIQ4ydn8KhcqqahTt2j2vwBMw1smkLajrYYzkGbcz1vlcVYRM/diIt
-	 FElxG8eK2W2O2EfAwvpQ+N5JNbzr4AseArvBsUqRe+kbNRjIL0w2/AFAsByaLMiRdp
-	 oJ3xIYUmGlEug==
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6d5bb99907aso1711034a12.3
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 17:02:29 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH2EELry2ahQ34On0ZcwPyUqY5KGNtW1kAvhVEbg8mZYvTh3FVqUIunj3YrEFVSJBvCm4SxzRs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFT5qZmEIKIvolGbsdnPP5f1odmvCmEcq2y0+S3fn/v9bBdLzM9
-	gWRgwoihTvgKqo/e6p6D6p+BTKFy04GEknxph+qbHh0ZJuE2vVbb0gwRpZOyDt69mmWwRWMmxDf
-	xq0Iwp6nph3X92c9s6T3Q2L0i0jpw6oI=
-X-Received: by 2002:a05:6402:2410:b0:6d1:c8a5:cad1 with SMTP id
- 4fb4d7f45d1cf-6d2ffda14e8mr5737127a12.26.1798160548030; Thu, 24 Dec 2026
- 17:02:28 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RVNDcMi7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261601F000DA;
+	Fri, 25 Dec 2026 01:26:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798161974;
+	bh=r14VkehZx8cp7Y69/MTF5E3r8MPtBwZNkKogrrxWjZI=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=RVNDcMi7t4Dm0pNZKBIS7WTdKFIT2GrZC+1KspD0c7M1z7mj6du2qX0Kjm/gIX8SL
+	 tw0KE4pRZgsLtSgy+osaNxop/0uc4TitixOvA/0lQPsl2PPNwcaZuFMVZ+mldqrtjC
+	 RlIKvrVqTvmAguhKWVRG8Hqt+s9NNwA0B2h1K2C8=
+Date: Thu, 24 Dec 2026 17:26:13 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
+	joseph.qi@linux.alibaba.com,jlbec@evilplan.org,heming.zhao@suse.com,
+	co+a87f9952fe94a8d8@bugs.sh,xmei5@asu.edu,akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261223005851.2879646-1-xmei5@asu.edu>
+References: <20261223005851.2879646-1-xmei5@asu.edu>
+Subject: + ocfs2-bound-namelen-in-dlm_master_requery_handler.patch added to mm-nonmm-unstable branch
+Message-Id: <20261225012614.261601F000DA@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,87 +53,91 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261224011847.694-1-choam2426@78researchlab.com>
-In-Reply-To: <20261224011847.694-1-choam2426@78researchlab.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Fri, 25 Dec 2026 10:02:15 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd-2KL1pO7Qo1baF2Fv=E3ajbX9idSyM2eUC=HUSvKo14Q@mail.gmail.com>
-X-Gm-Features: Aa3M54q_un0DnU5y7AJRJ4JwU0f849SvjiFR5oCbUzPcnV6fI3DZNa9wDJLFpW0
-Message-ID: <CAKYAXd-2KL1pO7Qo1baF2Fv=E3ajbX9idSyM2eUC=HUSvKo14Q@mail.gmail.com>
-Subject: Re: [PATCH v2] ksmbd: reject durable handle reconnects through
- another share
-To: Yonghun Shin <choam2426@78researchlab.com>
-Cc: Dairui Zhang <zhangdairui@gmail.com>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Tom Talpey <tom@talpey.com>, ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
-	Steve French <smfrench@gmail.com>, Paulo Alcantara <pc@manguebit.org>, 
-	Sung Byeongchan <tjdqudcks0424@naver.com>, linux-cifs@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 24, 2026 at 10:19=E2=80=AFAM Yonghun Shin
-<choam2426@78researchlab.com> wrote:
->
-> A durable open that was preserved after a disconnect can be reclaimed
-> through a tree connect to any share that the same user can access.
-> smb2_check_durable_oplock() compares the reconnect name with the open
-> only for lease-backed handles. Batch oplock handles skip that check, as
-> MS-SMB2 3.3.5.9.7 specifies. ksmbd_reopen_durable_fd() then binds the
-> open to the new tree connect and its share.
->
-> Share policy such as "read only" is checked against the tree connect of
-> each request, but the access of the open was granted on the original
-> share. ksmbd grants an open with write access on a read-only share and
-> refuses the writes later. If that open is reconnected through a
-> writable share of the same user, writes to the file on the read-only
-> share succeed.
->
-> Dairui Zhang reported that a durable open is not bound to its original
-> share and suggested binding it; commit 783a7fc45499 ("ksmbd: fix OOB
-> read and cross-share confusion in ksmbd_validate_name_reconnect()")
-> checks the share path in the name validation, which only lease
-> reconnects go through. Sung Byeongchan reported that batch oplock
-> reconnects can rebind the open to another tree and proposed sending
-> them through that validation. That was turned down, because MS-SMB2
-> 3.3.5.9.7 does not validate the name for them.
->
-> Reject a reconnect, before the oplock and lease checks, unless the tree
-> connect is to a share with the same name and the same path as the
-> share of the open. The path matters after a configuration reload that
-> points the share name at another directory: a batch oplock handle
-> opened under the old path could otherwise be reconnected through the
-> new share and written to, although the file is no longer inside that
-> share. The file name is still not checked, so batch oplock reconnects
-> keep the MS-SMB2 behaviour. MS-SMB2 3.3.5.9.7 does not compare the
-> share of the tree connect with that of the open, for lease or batch
-> oplock handles. A client reconnects through the share on which it
-> opened the file (MS-SMB2 3.2.4.4), so this only refuses reconnects
-> that a conforming client does not send. Samba also fails a durable
-> reconnect whose share path does not match.
->
-> Tested with "durable handles =3D yes", a read-only and a writable share,
-> and a raw SMB 3.0.2 client. Cross-share DHnC and DH2C reconnects now
-> fail with STATUS_OBJECT_NAME_NOT_FOUND and the file is unchanged. So
-> do reconnects after a reload that points the read-only share at
-> another directory and makes it writable, and the file in the old
-> directory is unchanged. Same-share reconnects, and writes after a
-> reconnect on the writable share, still work, also after a reload that
-> changes nothing, after ksmbd.adduser and after a restart of
-> ksmbd.mountd.
->
-> The issue was found and this patch was written with help from an AI
-> assistant.
->
-> Reported-by: Dairui Zhang <zhangdairui@gmail.com>
-> Link: https://lore.kernel.org/linux-cifs/20260926081335.1671600-1-zhangda=
-irui@gmail.com/
-> Reported-by: Sung Byeongchan <tjdqudcks0424@naver.com>
-> Link: https://lore.kernel.org/linux-cifs/20261007074444.84875-1-tjdqudcks=
-0424@naver.com/
-> Fixes: c8efcc786146 ("ksmbd: add support for durable handles v1/v2")
-> Cc: stable@vger.kernel.org # 7.3+
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Yonghun Shin <choam2426@78researchlab.com>
-Applied it with Ian's tag to #ksmbd-for-next.
-Thanks!
+
+The patch titled
+     Subject: ocfs2: bound namelen in dlm_master_requery_handler
+has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+     ocfs2-bound-namelen-in-dlm_master_requery_handler.patch
+
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-bound-namelen-in-dlm_master_requery_handler.patch
+
+This patch will later appear in the mm-nonmm-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
+
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
+
+------------------------------------------------------
+From: Xiang Mei <xmei5@asu.edu>
+Subject: ocfs2: bound namelen in dlm_master_requery_handler
+Date: Tue, 22 Dec 2026 17:58:51 -0700
+
+dlm_master_requery_handler() reads req->namelen, a u8 that comes straight
+off the wire, and uses it as a length over req->name[], which is
+O2NM_MAX_NAME_LEN (64) bytes:
+
+	hash = dlm_lockid_hash(req->name, req->namelen);
+	res = __dlm_lookup_lockres(dlm, req->name, req->namelen, hash);
+
+Nothing bounds it first, so a node in the domain can set namelen to 255
+and make the receiver read 191 bytes past the end of the array.  req->name
+sits at offset 32 of the o2net receive page, a whole alloc_page(), so the
+read stays inside the allocation and trips neither a fault nor KASAN.
+
+The protocol maximum is DLM_LOCKID_NAME_MAX, and dlm_do_master_requery()
+only ever sends res->lockname.len, which cannot exceed it, so conforming
+requery traffic is unaffected.  Reject an oversized name, as the other
+o2dlm receive handlers already do; this one is the exception.
+
+Return DLM_LOCK_RES_OWNER_UNKNOWN rather than an error: it is the reply
+the handler already gives for a name it does not know, and
+dlm_do_master_requery() does BUG_ON(status < 0) on anything other than
+-ENOMEM, so returning an error would panic the sender.
+
+Link: https://patch.msgid.link/20261223005851.2879646-1-xmei5@asu.edu
+Fixes: 6714d8e86bf4 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: <co+a87f9952fe94a8d8@bugs.sh>
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: <stable@vger.kernel.org>
+
+ fs/ocfs2/dlm/dlmrecovery.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
+
+--- a/fs/ocfs2/dlm/dlmrecovery.c~ocfs2-bound-namelen-in-dlm_master_requery_handler
++++ a/fs/ocfs2/dlm/dlmrecovery.c
+@@ -1718,6 +1718,13 @@ int dlm_master_requery_handler(struct o2
+ 		return master;
+ 	}
+ 
++	if (req->namelen > DLM_LOCKID_NAME_MAX) {
++		mlog(ML_ERROR, "%s: invalid name length %u in master requery\n",
++		     dlm->name, req->namelen);
++		dlm_put(dlm);
++		return master;
++	}
++
+ 	hash = dlm_lockid_hash(req->name, req->namelen);
+ 
+ 	spin_lock(&dlm->spinlock);
+_
+
+Patches currently in -mm which might be from xmei5@asu.edu are
+
+ocfs2-bound-namelen-in-dlm_master_requery_handler.patch
+
