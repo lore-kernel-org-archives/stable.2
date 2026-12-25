@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798217663;
-	b=CBRvVPYOFAXN+OrxVAMZqA0uuYMo8uPH9iMO6iycCWPZqGIQxdMcWaDD25rMLwc1mHNz
-	 IfMss3l4chYQEOy5CbXpg3g2UaG4wAKntmzgXwyT4bGNqJojqaiRrTpzAYGy8fkTf3duz
-	 8yEp5kYlkyFpSV2WOj9hWTL1Rd0vhCwDpkaYC9yCSuD/ShTzD0u4aTxrjG8vKa2d7VhHk
-	 1oJDzRM1oWI3JmEqq9WnChF4BOzd5XHFV67rAr6AB5G+N+POxwmMejscQp70whGF2eF2t
-	 cEWAOjwxJVg2F7rsQj33bVsfCJ7ghtgLLFVgKH5ysUT/4wCj6/3q8vDJamfclJC/rwg==
+	t=1798217668;
+	b=Kw4NzDMR6Wh+bvxWUu/aS/gfGPukXybMhZhqJC1jLvHojk8KBNwvPmsDRBtDYt3VCZsW
+	 kvT4BWz/8shDr9eTKTw+2H60zLqjdCpbhOpx+zwSd7C/JxIinjQvOvo482Y8+EkdTDMc/
+	 LGGgTo9NTKFhRQnfoCswv19Wc7KVDYoYkreSv6rIo6PcvE3cijzgJW7pHeNn2d5d3epVx
+	 NbHi/6M9vkriJYILY0wsa8f9dVC0sqGkKZqPQWJ4BNrVXivt4MKLy4UyGankcQ/+VJ1Ab
+	 wTc0XADwNX7uLZLVaa1+H90ZJiveKT+XNhnSgoFDvJS807kIZ8kcFUWxDt+ELBKyOdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798217663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798217668;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UwQ4CP9FwJB2Va3u99XDbyHm3BbyARTDjV9NScKo3ZQ=;
-	b=ei72d+5LuZg6vp9qfunzYdz8HLeG+cCLuagqHQNWDXkaif5Dvc99UxVOHef+p9Stwu4I
-	 XsPb6V5HACvrDKcBqwTJNakJYuUxsOfnBEtCvXHG+lvja/7yCh5SMojerCO0hwMQhHh4j
-	 CUfDbPAmQJRw7h364xCIMSCEwpl0olSv3lXZmEj0DxdRVqOrsHFFpOGzpx1jw0KC9Ut4h
-	 nevZrf7pOHFDhk02tKYmWuzgTYKF1agOFR2oGQYjzFLrFb8xrAtVd9W/WeRUsoCPx2V8B
-	 ZEym1LQ387Wj1a0ZXYtVw+7NYzk7VH6Nw5WMtIGWQKdvLzFZ6DId5b+ILaBT27W4zlA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=AYHZMRi7nW6hJiNPqDu+czxvoA8rbGI6h/q5c0qCL4s=;
+	b=zwc8KhJvWGestrrKM/3IJ41MOcie+lViAoof5SvuZZhnNpSQHqg4vyJCvPrhhUDPlNef
+	 wkkBQt5+XSKrMs5zvccfBign4ZZFobFHE8bIxM/bsEl8/MUd3y/a4nSSXIjfPiA9kmuWV
+	 +WXrLwTLOgztpLOjGMHITJtYLRZn2XrDKo9w6rCCO6ZIb1Ab/ITfweIADsTV3uJ5aAmWa
+	 1yoxsSyvOwPrMTJBMdD9gumQRg8odjqMQnR1LCXgumZOTX2jDJrj2IKes+rtcfgVcMyzD
+	 Qfj03vWbtydGeQvqPgVBXBhSIu8uImPGqQwhX8rnWvPpUaR92a+AGVHVcDQ5WhmW+aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d8f3U5tv;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FltviCgh;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4226F606A31A
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 16:54:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4226F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B70606A31F
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 16:54:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9B70606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d8f3U5tv
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so27207385e9.0
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 08:54:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FltviCgh
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so34132295e9.2
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 08:54:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798217661; x=1798822461; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UwQ4CP9FwJB2Va3u99XDbyHm3BbyARTDjV9NScKo3ZQ=;
-        b=d8f3U5tvkh2mwDvkhfXPt8DSZGHh1xrDlL2jlpX85fM2ttvmcqmysJMiLBMFs2XJXk
-         DVs+a3uEF/WevOpoVS7w4a0xV3wVDKelqLAR/s0/pQgedIzDgaRQV1VLohU2irV/cjra
-         QmOoGihLk/c9cSxkUBceYtPsbMbavTaivUKAz9shGK7EZqwiBSZlH6XUlbV6PMZZIomr
-         XWO8LfA1eMZg/GaSEQ6heV4hq15tjmTngsI+UgftqKh71RiUdb5teFHnwdMxKh/av4yz
-         h6spFN3+puvTRVsGQcWtaOleUuPOvFMaJfHWHwLxfUbwGsuwIww+A2600BIrHPqIkAyQ
-         xXkA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798217661; x=1798822461;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798217666; x=1798822466; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UwQ4CP9FwJB2Va3u99XDbyHm3BbyARTDjV9NScKo3ZQ=;
-        b=kurV1v0aKilBJZnrYMDX6V2XTfB0wv7EeqrEzKVdpGLBp71alSOVUMvKZ/QxshMrZN
-         0EQsd7avAL6hH8ExXCbj8x2RqVgE7095L3srafTg+2XhXBbDdCiW4rMHD5CE7wyd5DDR
-         0QUpjDzKbsx2a66zBFj5l4UUEXDcA4oSyy8GjXYso2g208RSKXz6v+vypVghoTfACqpK
-         jBh+70Fh62Xv2zT4SBhJXaPsyVqwBVJRAzaU6GBC7cPU+rsxS78uJd4sscalIlgEnZR3
-         sSgKyUdN/9TagnYOZ1wZouwxRPHmhpvvk6HDKVeXIpu1Mvqqg8SqjnqJKjtD+doZwurw
-         +lPQ==
-X-Forwarded-Encrypted: i=1; AL+hErFNvlzuVwo0iIMHc+PthkKmVDS8hC7nVwLVybSiuDdWk+5V4rv26ONjogLg1856SX/rs2tQZek=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9SQ5Pc3RJ0y5dKuo4kVXzAvCu7Mdx5WfPjNB0eXnq1rESg+ec
-	ND+SZbolT3ZONWgCJN44K7UVK/0MaMRIeLxx8XA+wWTBLFHHYalsvWphmAWhH5RT
-X-Gm-Gg: AZFdTZdFGlTmkG0VHLhRs6og8GxHessbjFHVeVMfj58TunOXHmCESeuGnnZTfsHkZYa
-	XTiN5pCmhW8MDuOlY8Gme/SWyTfjAdwc5lhvCwMa5NbqMCXFPvtZkYZmc7cYd3svK6co1ydx8kD
-	ZiHoM1R9iXHXRGM47ZQkMMj5QY8+30DbVlI4UaVtk22Ey2A1JqHc0v7b+YUebh8qy56uXhNR0Wj
-	jgwQ3fMaItA+dKoXY+3v/zc0aqZ9b0KDtgk/sx1Tq8tUf0VgDgqbueTmucrRftJ+xs8af1EzYAF
-	qIOm0eQgGCXLsFrN3HqFsX4sTVbKPJvWUx7W+1Z5A2HAXp4dno7Bh3NIYtL+0ncnq1ywibPQFQt
-	P+n8arAVFsuUnWsIaEZv2R/akt0jQk16iulQE1t9lfKBwaKvR0sb+rzW/Xd4jFQjJdGUBraPYGS
-	coVi00kB3maQ5/73Nbn1LrbkQuM1/CUWd4fWoo3EiGpXvo7du2/N5ecrmoRIDUahyktmRU4L1vN
-	hLhCnlyzrMAYOfpdlc6PrMKYPM+o98SbIC8d4Q+OMH8M3obz/Hos2xa3DbZ6Tuyz2Vs9KitjYB8
-	yqkU12cXtzEEZot3isHtg/VwrrZhe28YfdLV1fvQYYF6FkprgfxlIw5ULTFsBd7vfVBQU4GN3+a
-	T9S7ZPhIVPfQpmqlKCK3thbXlzM3oHOA7f8I3UCmJSTk1BAU=
-X-Received: by 2002:a05:600c:3e85:b0:4bd:803c:837 with SMTP id 5b1f17b1804b1-4bdcf8cc201mr209303375e9.17.1798217661532;
-        Fri, 25 Dec 2026 08:54:21 -0800 (PST)
+        bh=AYHZMRi7nW6hJiNPqDu+czxvoA8rbGI6h/q5c0qCL4s=;
+        b=FltviCghS/xpXa1YKNT+ywjpmeeogYUrscJ3VHI6x37HPKgIqyw31BTa0a+TgNcc8v
+         wVK9j1/N3bBM6HouJBSislem0cUq49IuzgzCzpIy6x0zBgvDtBHKD3pQLvIOu9gKWPnW
+         X7olFrY6mK4/u+FMO/yQzpdMQRLq4uXWu8dlDkMmq+oHYUyDp1booT4YkHgVTvHIVBRh
+         P9tM5NSuSU4X6LyN8PquHrmV20VRB/J/iedr++EBQt0QeDQaHdDxyctZlqim0KnQ/d22
+         NzYZ1mQUDTY/WanQ6/Mv1xsRNQUAUb3MNRMS1U1ZijEz/v5ji3sd5ire/J9YjykUo4of
+         moXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798217666; x=1798822466;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AYHZMRi7nW6hJiNPqDu+czxvoA8rbGI6h/q5c0qCL4s=;
+        b=v4pCSnYQ+BenA8IWjoC7JYGiTMGBgdH7FQrHnvQK6hUndY4UnOgIe7Ec15eLcZ/EMh
+         TZPYWQbja9NR7KmxFT9sRQIKX5XPEwcP23ZaMQxoTwLQsMhnSOv+qdGIglwPFReBOLaH
+         VoMLQXiSB38ihIZbo7E+NL96O50MJO5yk/RhULgzm/3Clk8etjvR3eilZXNTSTFHpyjV
+         /FmTbzJdDAmdwgKZqzUneigXaHP2QjEXLYhDTwn/EJrBvMhBKhalvaSQjb/xHoza3dJY
+         DnwMQdPr2Md3caZX919mMiTWbWHWqFo8mVGgRjEzdaTGqkMfo6JVVRK3SrrWAVclySAF
+         /a7A==
+X-Forwarded-Encrypted: i=1; AL+hErFkuz/xKsyaNviF9G9WxqOslPOzMcs5qXdGLHhertD8KDaUZoa0PaZu0erThyJG+q/XrDEqTj4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBMHHgC7XqdCTyH0MYqC9EImPcXr9F/YiIpZ9fpYbAeyAvUFM/
+	yOCQD4ZyrTT4JAQlwieGjBG7Ho3RfGR36UlBIzBzyXhkkHT58u6EKjn0
+X-Gm-Gg: AZFdTZevHZMez+co7iiFODyePy9yyXE2HcCzp5NLaco51XXcAL+QfzBwLAi3/VbJdex
+	3BNCTlwIV0acUhAIRExgDPTeX08Z1ZFaB9crz0mNbBoZbZ4YYmL9neUbX13zL3w7MR8heCek4fN
+	QncFkVHKQYVwU6lwHb3G40g3jeexZZ1ro03zFV3jz/DDXarWLAKSVTozrkuqm6YsMba0h+ECtvx
+	wQ53ibydPNOuvfTzXP9Sj30NK1EcYbQXACoykt0i3F7s8KOX1YzysVyiMHSbf6Wz57C1kwIpttV
+	AKN8GUpKWx2eCov59GkmaYZgnz6mqCc2RXcszGsVshOjei9r1enjfTgH5pskmIhDUk1M+a1vewt
+	5IocRip1jwVkituOlOkBihSKxqO05+lU6xsvLE1cvW5wIzMaz4WHz/U+hwB6GdRLDZ6lGTaKSZa
+	I9ZViy8WFUyCyGCDdyUxk7QWs+dIWDvi/iqxlpgSOvqaK9GK/b9QWvEM2y5Ye3tIVVp+xEyrX/s
+	4rxGsk84yy2nH+DVq8PFMgutZxZL6Lus/FSzqvfGiW10xecWlSNZKGIetxWhzi2qaSzedkUB/T9
+	Z1pS8eDt/YKtkyH2n6KEddr38brEm/Sx+uhqLvVc9wnYQrliPJj+jEGZ1zcXDFbNJ2okFtPQn0z
+	n8IBTiJ9L6NMLaW0cdXAz0CmA6LqItBc5yiQJKixc5MO4uZc=
+X-Received: by 2002:a05:600c:c096:b0:4bd:a39f:2316 with SMTP id 5b1f17b1804b1-4bdcf8c0371mr172582325e9.12.1798217666141;
+        Fri, 25 Dec 2026 08:54:26 -0800 (PST)
 Received: from localhost.localdomain ([2a02:587:9813:fd00:d0ca:e4ae:eed6:ebb9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm506398535e9.11.2026.12.25.08.54.20
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm506398535e9.11.2026.12.25.08.54.23
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 08:54:21 -0800 (PST)
+        Fri, 25 Dec 2026 08:54:25 -0800 (PST)
 From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
 To: linkinjeon@kernel.org
 Cc: senozhatsky@chromium.org,
@@ -85,10 +86,12 @@ Cc: senozhatsky@chromium.org,
 	chenxiaosong@chenxiaosong.com,
 	linux-cifs@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] ksmbd: do not turn the ACL mask into group permissions
-Date: Fri, 25 Dec 2026 18:54:16 +0200
-Message-ID: <20261225165417.70173-1-mike.michalo@gmail.com>
+Subject: [PATCH v2 2/2] ksmbd: do not grant access for a deny ACE
+Date: Fri, 25 Dec 2026 18:54:17 +0200
+Message-ID: <20261225165417.70173-2-mike.michalo@gmail.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261225165417.70173-1-mike.michalo@gmail.com>
+References: <20261225165417.70173-1-mike.michalo@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,134 +103,271 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If a file has a POSIX ACL, the group bits of i_mode are the ACL mask, not
-the permissions of the owning group. set_info_sec() removes the old ACL
-and then sets the old i_mode again. If no new ACL is in place by then,
-the mask becomes the permissions of the owning group.
+When a DACL is set, parse_dacl() maps its ACEs to mode bits and to POSIX
+ACL entries. For a deny ACE, it takes the bits that the ACE does not name
+and stores them as granted.
 
-This happens when a client sets a DACL with an ACE for the group and
-sends no group SID with it. The new ACL then has an ACL_GROUP entry
-without a valid gid, so set_posix_acl() refuses it. On a file with
-"group::---" and "mask::rwx", even "allow group: Read" then lets the
-group read and write the file.
+So "deny Everyone: Delete", which names no mode bit, gives others rwx. A
+0600 file becomes 0607. On a share without "vfs objects = acl_xattr",
+where only the mode and the POSIX ACL are checked, any user of the share
+who is not in the file's group can then read and write it. Likewise,
+denying Everyone the right to write lets others read, and a deny ACE for
+a named user becomes an entry that always includes read. A callback deny
+ACE, which smb_check_perm_dacl() treats as a denial, is mapped like an
+allow ACE.
 
-Use the group of the file if there is no group SID. If no new ACL was
-set, use the permissions that the owning group had.
+Never grant a bit because of a deny ACE. Take the bits it names away from
+a later allow ACE for the same SID. Without an allow ACE, the owner, the
+group and others keep their current bits except for the denied ones, and
+a named user gets the bits of others except for the denied ones.
+
+If the file has a POSIX ACL, the group bits of i_mode are the ACL mask, so
+take the current bits of the group from its own entry.
+
+A deny ACE for Everyone still does not limit the owner, the group or a
+named user with an allow ACE.
 
 Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
 Cc: stable@vger.kernel.org
 Signed-off-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
 ---
 v2:
-- New patch, for a problem found while checking the Sashiko review of v1.
+- Use the group's own ACL entry, not the ACL mask, as its current bits.
+- Default ACL: a user with only deny ACEs gets no more than others.
+- A deny ACE for another user never adds read for the owner.
+- Look up named users once per ACE instead of twice.
+- Rebase on the current ksmbd-for-next.
+The first four are from the Sashiko review of v1.
 
- fs/smb/server/smbacl.c | 48 +++++++++++++++++++++++++++++++++++++++++-
- fs/smb/server/smbacl.h |  1 +
- 2 files changed, 48 insertions(+), 1 deletion(-)
+ fs/smb/server/smbacl.c | 147 +++++++++++++++++++++++++++++------------
+ 1 file changed, 103 insertions(+), 44 deletions(-)
 
 diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
-index 75ad9a6148f..aeb8168829f 100644
+index aeb8168829f..642a98a8677 100644
 --- a/fs/smb/server/smbacl.c
 +++ b/fs/smb/server/smbacl.c
-@@ -1490,6 +1490,41 @@ static unsigned int smb_parent_derived_rights(struct ksmbd_conn *conn,
- 	return rights & want;
+@@ -140,7 +140,7 @@ static void smb_copy_sid(struct smb_sid *dst, const struct smb_sid *src)
+  * bits to set can be: S_IRWXU, S_IRWXG or S_IRWXO ie 00700 or 00070 or 00007
+  */
+ static umode_t access_flags_to_mode(struct smb_fattr *fattr, __le32 ace_flags,
+-				    int type)
++				    bool deny)
+ {
+ 	__u32 flags = le32_to_cpu(ace_flags);
+ 	umode_t mode = 0;
+@@ -155,15 +155,12 @@ static umode_t access_flags_to_mode(struct smb_fattr *fattr, __le32 ace_flags,
+ 		mode = 0444;
+ 	if ((flags & GENERIC_WRITE) || (flags & FILE_WRITE_RIGHTS)) {
+ 		mode |= 0222;
+-		if (S_ISDIR(fattr->cf_mode))
++		if (S_ISDIR(fattr->cf_mode) && !deny)
+ 			mode |= 0111;
+ 	}
+ 	if ((flags & GENERIC_EXECUTE) || (flags & FILE_EXEC_RIGHTS))
+ 		mode |= 0111;
+ 
+-	if (type == ACCESS_DENIED_ACE_TYPE || type == ACCESS_DENIED_OBJECT_ACE_TYPE)
+-		mode = ~mode;
+-
+ 	ksmbd_debug(SMB, "access flags 0x%x mode now %04o\n", flags, mode);
+ 
+ 	return mode;
+@@ -382,6 +379,70 @@ static bool smb_sid_equal(const struct smb_sid *a, const struct smb_sid *b)
+ 	return a->num_subauth == b->num_subauth && !compare_sids(a, b);
  }
  
 +/*
-+ * The permission bits of the owning group. With a POSIX ACL, the group bits of
-+ * i_mode are the mask, which can have more bits than the group's own entry.
++ * Apply an ACE to the permission bits of one class (0700, 0070 or 0007).
++ * The first allow ACE of a class sets its bits, except for those that an
++ * earlier deny ACE names. Without an allow ACE, the class keeps its current
++ * bits, except for the denied ones.
 + */
-+static umode_t owning_group_mode(struct inode *inode)
++static void set_class_mode(umode_t cur_mode, umode_t class, umode_t ace_mode,
++			   bool deny, umode_t *mode, umode_t *allowed,
++			   umode_t *denied)
 +{
-+	umode_t mode = inode->i_mode & 0070;
-+	struct posix_acl_entry *pa, *pe;
-+	struct posix_acl *acl;
++	if (*allowed & class)
++		return;
 +
-+	acl = get_inode_acl(inode, ACL_TYPE_ACCESS);
-+	if (!acl)
-+		return mode;
-+	if (IS_ERR(acl))
-+		return 0;
-+
-+	FOREACH_ACL_ENTRY(pa, acl, pe) {
-+		if (pa->e_tag == ACL_GROUP_OBJ)
-+			mode &= pa->e_perm << 3;
++	if (deny) {
++		*denied |= ace_mode & class;
++		ace_mode = cur_mode;
++	} else {
++		*allowed |= class;
 +	}
-+	posix_acl_release(acl);
-+	return mode;
++	*mode = (*mode & ~class) | (ace_mode & class & ~*denied);
 +}
 +
-+/* Name the file's group in the ACL_GROUP entry that has no gid yet */
-+static void set_acl_group(struct posix_acl *acl, kgid_t gid)
++/*
++ * The same for a named user. perms.deny stays set until an allow ACE for the
++ * user is found. If there is none, set_denied_users() sets the bits.
++ */
++static void set_user_perms(struct posix_acl_state *state, kuid_t uid,
++			   u32 perms, bool deny)
 +{
-+	struct posix_acl_entry *pa, *pe;
++	struct posix_user_ace_state *user = state->users->aces;
++	int i;
 +
-+	FOREACH_ACL_ENTRY(pa, acl, pe) {
-+		if (pa->e_tag == ACL_GROUP && !gid_valid(pa->e_gid))
-+			pa->e_gid = gid;
++	for (i = 0; i < state->users->n; i++, user++) {
++		if (uid_eq(user->uid, uid))
++			break;
++	}
++
++	if (i == state->users->n) {
++		user->uid = uid;
++		state->users->n++;
++	} else if (!user->perms.deny) {
++		return;
++	}
++
++	if (deny) {
++		user->perms.deny |= perms;
++	} else {
++		user->perms.allow = (perms | 0004) & ~user->perms.deny;
++		user->perms.deny = 0;
 +	}
 +}
 +
- int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
- 		 const struct path *path, struct smb_ntsd *pntsd, int ntsd_len,
- 		 bool type_check, bool posix_open,
-@@ -1499,7 +1534,7 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
- 	struct ksmbd_sd *sd = NULL;
- 	size_t store_len;
- 	u8 *store = NULL;
--	bool store_sd;
-+	bool store_sd, acl_set = false;
- 	struct smb_fattr fattr = {{0}};
- 	struct inode *inode = d_inode(path->dentry);
- 	const struct mnt_idmap *idmap = mnt_idmap(path->mnt);
-@@ -1508,6 +1543,7 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
- 	fattr.cf_uid = INVALID_UID;
- 	fattr.cf_gid = INVALID_GID;
- 	fattr.cf_mode = inode->i_mode;
-+	fattr.cf_group_mode = owning_group_mode(inode);
- 
- 	rc = parse_sec_desc(idmap, pntsd, ntsd_len, &fattr, &sd,
- 			    type_check && !posix_open);
-@@ -1598,8 +1634,13 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
- 
- 	/* Update posix acls */
- 	if (IS_ENABLED(CONFIG_FS_POSIX_ACL) && fattr.cf_dacls) {
-+		/* An SD without a group SID does not change the group */
-+		set_acl_group(fattr.cf_acls, inode->i_gid);
-+		set_acl_group(fattr.cf_dacls, inode->i_gid);
++/* A user with deny ACEs only has the bits of others, except the denied ones */
++static void set_denied_users(struct posix_acl_state *state, u32 other)
++{
++	struct posix_user_ace_state *user = state->users->aces;
++	int i;
 +
- 		rc = set_posix_acl(idmap, path->dentry,
- 				   ACL_TYPE_ACCESS, fattr.cf_acls);
-+		acl_set = !rc;
- 		if (rc < 0)
- 			ksmbd_debug(SMB,
- 				    "Set posix acl(ACL_TYPE_ACCESS) failed, rc : %d\n",
-@@ -1614,6 +1655,11 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
++	for (i = 0; i < state->users->n; i++, user++) {
++		if (user->perms.deny)
++			user->perms.allow = other & ~user->perms.deny;
++	}
++}
++
+ static int parse_dacl(const struct mnt_idmap *idmap,
+ 		      struct ksmbd_sd *sd,
+ 		      const struct smb_sid *pownersid,
+@@ -393,9 +454,10 @@ static int parse_dacl(const struct mnt_idmap *idmap,
+ 	struct ksmbd_ace *ace;
+ 	struct posix_acl_entry *cf_pace, *cf_pdace;
+ 	struct posix_acl_state acl_state, default_acl_state;
+-	umode_t mode = 0, acl_mode;
++	umode_t mode = 0, acl_mode, allowed = 0, denied = 0;
+ 	bool owner_found = false, group_found = false, others_found = false;
+-	bool nfs_mode_found = false;
++	bool nfs_mode_found = false, deny;
++	umode_t cur_mode = (fattr->cf_mode & ~0070) | fattr->cf_group_mode;
+ 
+ 	num_aces = sd->num_aces;
+ 	if (num_aces <= 0)
+@@ -429,6 +491,11 @@ static int parse_dacl(const struct mnt_idmap *idmap,
+ 		if (nfs_mode_found)
+ 			continue;
+ 
++		deny = ace->type == ACCESS_DENIED_ACE_TYPE ||
++		       ace->type == ACCESS_DENIED_CALLBACK_ACE_TYPE;
++		acl_mode = access_flags_to_mode(fattr, cpu_to_le32(ace->mask),
++						deny);
++
+ 		if (ace->type == ACCESS_ALLOWED &&
+ 		    ace->sid->num_subauth == 3 &&
+ 		    !(compare_sids(ace->sid, &sid_unix_NFS_mode))) {
+@@ -439,37 +506,18 @@ static int parse_dacl(const struct mnt_idmap *idmap,
+ 			}
+ 			fattr->cf_posix_mode = true;
+ 		} else if (pownersid && smb_sid_equal(ace->sid, pownersid)) {
+-			acl_mode = access_flags_to_mode(fattr,
+-							cpu_to_le32(ace->mask),
+-							ace->type);
+-			acl_mode &= 0700;
+-
+-			if (!owner_found) {
+-				mode &= ~(0700);
+-				mode |= acl_mode;
+-			}
++			set_class_mode(cur_mode, 0700, acl_mode, deny, &mode,
++				       &allowed, &denied);
+ 			owner_found = true;
+ 		} else if ((pgrpsid && smb_sid_equal(ace->sid, pgrpsid)) ||
+ 			   ace->sid->sub_auth[ace->sid->num_subauth - 1] ==
+ 			    DOMAIN_USER_RID_LE) {
+-			acl_mode = access_flags_to_mode(fattr,
+-							cpu_to_le32(ace->mask),
+-							ace->type);
+-			acl_mode &= 0070;
+-			if (!group_found) {
+-				mode &= ~(0070);
+-				mode |= acl_mode;
+-			}
++			set_class_mode(cur_mode, 0070, acl_mode, deny, &mode,
++				       &allowed, &denied);
+ 			group_found = true;
+ 		} else if (smb_sid_equal(ace->sid, &sid_everyone)) {
+-			acl_mode = access_flags_to_mode(fattr,
+-							cpu_to_le32(ace->mask),
+-							ace->type);
+-			acl_mode &= 0007;
+-			if (!others_found) {
+-				mode &= ~(0007);
+-				mode |= acl_mode;
+-			}
++			set_class_mode(cur_mode, 0007, acl_mode, deny, &mode,
++				       &allowed, &denied);
+ 			others_found = true;
+ 		} else if (smb_sid_equal(ace->sid, &creator_owner)) {
+ 			continue;
+@@ -480,8 +528,10 @@ static int parse_dacl(const struct mnt_idmap *idmap,
+ 		} else {
+ 			struct smb_fattr temp_fattr;
+ 
+-			acl_mode = access_flags_to_mode(fattr, cpu_to_le32(ace->mask),
+-							ace->type);
++			/* E.g. a right to delete, which no mode bit stands for */
++			if (deny && !acl_mode)
++				continue;
++
+ 			temp_fattr.cf_uid = INVALID_UID;
+ 			ret = sid_to_id(idmap, ace->sid, SIDOWNER, &temp_fattr);
+ 			if (ret || uid_eq(temp_fattr.cf_uid, INVALID_UID)) {
+@@ -490,16 +540,12 @@ static int parse_dacl(const struct mnt_idmap *idmap,
+ 				continue;
+ 			}
+ 
+-			acl_state.owner.allow = ((acl_mode & 0700) >> 6) | 0004;
+-			acl_state.users->aces[acl_state.users->n].uid =
+-				temp_fattr.cf_uid;
+-			acl_state.users->aces[acl_state.users->n++].perms.allow =
+-				((acl_mode & 0700) >> 6) | 0004;
+-			default_acl_state.owner.allow = ((acl_mode & 0700) >> 6) | 0004;
+-			default_acl_state.users->aces[default_acl_state.users->n].uid =
+-				temp_fattr.cf_uid;
+-			default_acl_state.users->aces[default_acl_state.users->n++].perms.allow =
+-				((acl_mode & 0700) >> 6) | 0004;
++			acl_mode &= 0007;
++			set_user_perms(&acl_state, temp_fattr.cf_uid, acl_mode,
++				       deny);
++			/* A deny ACE for another user is not about the owner */
++			if (!deny)
++				acl_state.owner.allow = acl_mode | 0004;
  		}
  	}
+ 	/*
+@@ -538,6 +584,19 @@ static int parse_dacl(const struct mnt_idmap *idmap,
+ 		goto out;
+ 	}
  
-+	/* The old ACL is gone. Without a new one, its mask must not stay. */
-+	if (!acl_set && !fattr.cf_posix_mode)
-+		newattrs.ia_mode = (newattrs.ia_mode & ~0070) |
-+				   fattr.cf_group_mode;
++	/* The owner keeps the current bits if only deny ACEs name other users */
++	if (acl_state.users->n && !acl_state.owner.allow)
++		acl_state.owner.allow = (cur_mode & 0700) >> 6;
 +
- 	inode_lock(inode);
- 	rc = notify_change(idmap, path->dentry, &newattrs, NULL);
- 	inode_unlock(inode);
-diff --git a/fs/smb/server/smbacl.h b/fs/smb/server/smbacl.h
-index 5bf93216110..b9f90f0de2d 100644
---- a/fs/smb/server/smbacl.h
-+++ b/fs/smb/server/smbacl.h
-@@ -44,6 +44,7 @@ struct smb_fattr {
- 	kuid_t	cf_uid;
- 	kgid_t	cf_gid;
- 	umode_t	cf_mode;
-+	umode_t	cf_group_mode;	/* group bits without the POSIX ACL mask */
- 	bool	cf_posix_mode;
- 	__le32 daccess;
- 	struct posix_acl *cf_acls;
-
-base-commit: d22e11cbcd39ef6febc060dd043a0c98518c5b65
++	default_acl_state.owner = acl_state.owner;
++	memcpy(default_acl_state.users, acl_state.users,
++	       struct_size(acl_state.users, aces, acl_state.users->n));
++
++	/* Without an ACE for Everyone, the default ACL gives others nothing */
++	acl_mode = others_found ? mode : cur_mode;
++	set_denied_users(&acl_state, acl_mode & 0007);
++	set_denied_users(&default_acl_state, mode & 0007);
++
+ 	if (owner_found) {
+ 		/* The owner must be set to at least read-only. */
+ 		acl_state.owner.allow = ((mode & 0700) >> 6) | 0004;
 -- 
 2.43.0
 
