@@ -1,89 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798173260;
-	b=lJRZ1oH79i4v5R22tAH7tYJ9Ae9y7IOsRLefiwvlsoXbARB6PVtvoxVgNAefQ9IXdkYk
-	 2oWI5GzH5k2ehquHuzH+l8n2JVp3z9lcPvRFJS6G7G3riwbalsK8nR8ROO1Pqtlr9AEGn
-	 987WnIEzmJ4RKb99Sr3wC1K9ljoQfoF4xX1epG1AlXq+Vs8x2LpPcoLfNpOJCRVP00UGY
-	 otzQgbKWIDB5ZAum1FZVDX3RtNqhLIO3jtAWVYup+6S8GMGe9+O07W1TsR7WTnsDqQmTH
-	 cWM50JurxpzRThBF2buSXPX7o4giP6sszGtqB/Lpk9pn6G1cYq248h5ot8GxCOY8f9w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798173260;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798174277;
+	b=f2nGYHRP76yAsW335J0e7t/c0xDNvfh3+17B1EAqwybzxWS3KBYnRGiHQtWOuIzPX9uC
+	 bWvQIxBeED4CdajraLbPHyFSRTXreY7kG/Zm7r8jw/RAlwoyK2G89SAEsXuyYoX0DhLhv
+	 uZXptreOAgv80/FTR2TItpkloHoopin8r5RfykME5IT/G+UMpyxAecq5JaXUZmiTG8xPf
+	 L8JWajyDU2TZMxMNQLNJyLFr+mgSiNU9VdIEYqUneOFujAXPsXozk6yAFX2ZY5yLcbKJp
+	 fe5HMv+RWseF8xBYA/LsehmGfsBSVLxv6Jd+v7C15XexCvSrntkzgpe+pb4Bqfy+hCg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798174277;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:To:Cc:Message-Id:
+	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
 	 Content-Transfer-Encoding;
-	bh=ENAa72D6sErN19OIJ10VMW7NxydYKoh/hXZnWeSgjVY=;
-	b=dfl2KNrzbs9greSwvDvV3QGAZxLsmNDPdtN9loQDnSmf/qeH8M8AYbFa7bVBuxmSaSp5
-	 wqqUcwjdTuGhacgfvBS7GlfMnGCtvo4gkOXyUvkU14Mo6d69ruu71v+bq06rf5+7GDvPH
-	 0sPNXZ8eXXI/PcpZO3F72yy5zDzxc+oif24fkGk2+5fxowpaxGA9cBQN6BgerMSo1T+A6
-	 dqiiEa9oHn2GJQ/xVY5740TfkqFubHzgbKP04scAjgvJUmnl/xahOHG7B3n7ZtiGEoGh7
-	 lc+iD3zfQWzP07sTb+3niw/xO9gcFH7ZY6pNYBLTcYSdAsKkNpVB7iWLbwqI5QcsQrA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=CUsOYFNR;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	bh=HyoQddlt4FHY7SRrlKwiFF8CwSh63+qbp7qKZtT+IRk=;
+	b=BSvnECGDLzx+cE7U7q7JucqC4pnrfFXXDMKfBjXyLiy5HnpD1pSjwP9CzFFZ0zUfdE1s
+	 kDajJ6cg71NtLYki2RMj4f+41/l6ZQ5+/zOKD2QguINvQ4LFbmIPcphfSRz1r0jXP7ccc
+	 OSS32sS77wUJcqf67qx8Qm8nzRpYJA2HhRgfzAnf74hPduuhX7VTkS7UhO2xR5KqZJ3MQ
+	 TdXKGtmuJRSz1h1uXcmC4M36Op/e18ruU6x5YMdEqmVSdoLuOQ3weJU36LSDzgzU7roGj
+	 EzTb3ZxR6KCJHNmZDVPICSiLKsDi1wkfunBOYeotru3mKsDZRSE6OE6EG+yQd27pHOQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRcnKw7m;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A351606A33D;
+	Fri, 25 Dec 2026 04:51:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRcnKw7m
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798174276;
+	b=bViDvt7fzNfBxuo3nCD7Rte7zSnsUlgiYBoyBPKucXc1LO73/Ke+xeoR29JHQqyl4eCu
+	 XfSbxhUquA1sAy7Wrp0WRMUbQSj7TmGc86xDk0EDjcqivczdURbykMw9/zb5PpUV+pf6v
+	 K3mgbLE3fEpwPHWABA0u8ALGEeHMX/finXKFKZ2AFUkVf66v2oF5jmjMgIeGoj8nkcdIg
+	 byGwfhFPpIAuaTbhUy9qpMgV/SwyFWPLXhqXyEMy3YvMY0gW35ujJiwEZy7P9LaD/IzN/
+	 /ATJKUzVQAJLrmkG2a9pGA/X9t2+PBgPvUts0M++1vuH/dBjT5i41GMtaV8V1IFCOHA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798174276;
+	h=DKIM-Signature:Received:From:Subject:Date:To:Cc:Message-Id:X-Mailer:
+	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=HyoQddlt4FHY7SRrlKwiFF8CwSh63+qbp7qKZtT+IRk=;
+	b=RTiSATvB+Nutzgx8zDNuDdYiKzJy52vqVZjw+KNXutfCFkHwqp6vvG7XZV/Cq/5q+KYC
+	 6DvpXaaSLD2uTe8Mw+ZWwBFBIx7s7P0PBw9y2ux9vi0sXL2sZGu0+smDy1bA1TKED9d4+
+	 gc0pYhb3FtojGalMibbU0RmfAOGd7OlN1uj0ruCSMNLIDaCmiqJkaiMZCOhu8H5MiQ5Kb
+	 M0Dwis/nwy9uhaz0d5zoKVXGDjMwfrbsOcSTGyMLLglGXAMkpa4rGh6eVQoO1YuNsJPmo
+	 abMK2D5jmslvZWz7KgeelRRYwXiQYfElYVI9es4YXEOL/Xp4eS6mr3xHnBvPsSV8LNA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B826606A31F
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 04:34:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B826606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=CUsOYFNR
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-49d05d51553so23782565e9.2
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 20:34:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798173258; x=1798778058; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ENAa72D6sErN19OIJ10VMW7NxydYKoh/hXZnWeSgjVY=;
-        b=CUsOYFNRu71xb2dW/vewbE0qUksv+26pdL9iWUcCxJnTm/1ufd1k7k2QVJgqNHJDSo
-         358J7CXkX55RGCs6Yw/wXwczqsF8VPcufiIoNdfZx7N4AUbrhrUz1smWm6xlQvi2fWWO
-         iNSdhOAy5AA6kIB9Q0rdTHfKzxZEWZUykPtnJVtQyTcqGJ8UOG2xhoDMiaPtPeB2rdJ8
-         fqZnKwdpYVU+L7Ltz+qdEy1owmODZ7sJ+Q940XfTIIK95H6Kl7tr+K7yD2vDDrze1WIl
-         qcLScOpgbZUVuZfKndQ/HBYEK6E++o+vodssxuSDd4VdTs393EMnAJXkobxUmHXIOaP+
-         kp9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798173258; x=1798778058;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ENAa72D6sErN19OIJ10VMW7NxydYKoh/hXZnWeSgjVY=;
-        b=2LWbMVuwjjVClZI88KNWEtflNcKvbPFJVLAEtH9EjjXKclN45cW7zjmMWAUz+9iR8F
-         6BPF4RZv4me5czmqBVFU+Bg4Kp/x/gmCS0OorQgRR1WQaIw9BKynBV7UkD/GSIR93RZ3
-         Zqf0lbsqzv8M+tq7BDE/RLjmb0y7DesvLalxksu8uW2cJEWSQy/J59d8lBcoHLYQjkMF
-         o8CkIcBCObwlXO/DkDglPNaWBqiwlzmcqxx2UYSQPTdIQf4OaGcJteCXoDDIH1ECIxmt
-         Ikto69YRxODSLZaYAyLlzCmLhDWudnSwSkOpn2+XGNjJmKLnS4GzRTbjE8FjXPfjMBiO
-         ZgLg==
-X-Forwarded-Encrypted: i=1; AL+hErETT7s5SZpInw306ZjEJ19CIVSLBTDvYHTCFdn8faqheis5G0CgHxMb9PDMcpob6sklE1HNetU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHgqANSCkswfSECb0HPBWsu7ZIQSjXgkWUJDyO8QVZcB+4fDGa3
-	Gw2EXZHj+ZmT9iGCPsQ3kTw0aW4mqHLJua2cZ5G4t+UFO/yvM8DMtEvRo/x867+zoAc=
-X-Gm-Gg: AZFdTZfhw/JtpTMmU1s082i7rfMq4XD+C6+SiDgbdsNNcc9wCn77jz0+LD20NHLBL/y
-	cLk8n9KIjfDPMJ1AvAJklbIlPvThwGqYQasVwofBaEDfIBZaGRCEhHC9SlbhYEKYxece/Tp4lK1
-	awdq/qbNyaI3tpgDJVuilPZ4gNprh7hdZC625hSsNAPygMg5/afLXOY4i2AL1Q9LVZvkjKx3ZOi
-	WWCS/Jk712pgXrYb0rhD12+nf+DPrehJUkz6NK7nDgkXyHgllzYDQBCgHS4U/rodPYBPWl3lF+h
-	VQfK4JbvI3/idQnLYysXI9NWsCqryQVOhN8S69SpB49jfQe2S+3CWcwQ5+KaU/lZqBE/3rslp0u
-	8vRkC6y0V+mTdg0MeHb1aOO3FqMF3pOFJo2bzdW37EE0WxskgCe1QldQvfs5Clw81yplbO+6Bso
-	o/zTAQLVGDuNs+T5AiGLGrT7b4nVZtxEPrxRuHl3hHrw/9rRdNgDBp2n8uIiF7Kbmpdt4mpPMl+
-	c5LW+5NCpOwvxk+gJsGBiTox1x30HFK07vMVhw1CdLSQsui02d1mNmBvVtgrEXruDDcEBbM1OPX
-	80q1fSLlqFDsPs93qltpCYRW25HDbqKIJ0LMU95yRUQQvLVjXI8RUv0p68Dd4sG4zcFNwKZUQWy
-	5M6nxWlGqka/zou4L3dq3e6mqnrZ6CTV0
-X-Received: by 2002:a05:600c:c096:b0:4bd:c6db:18ab with SMTP id 5b1f17b1804b1-4bdcf8c0893mr150358435e9.14.1798173258038;
-        Thu, 24 Dec 2026 20:34:18 -0800 (PST)
-Received: from [192.168.1.5] ([112.22.227.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb815599a7sm24186946a91.5.2026.12.24.20.34.14
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 20:34:17 -0800 (PST)
-Message-ID: <217f2083-5c7c-4f37-be70-6f1953faa7a6@clyso.com>
-Date: Fri, 25 Dec 2026 05:31:20 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 5AD431F000D9;
+	Fri, 25 Dec 2026 04:51:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798174276;
+	bh=HyoQddlt4FHY7SRrlKwiFF8CwSh63+qbp7qKZtT+IRk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=GRcnKw7mD8nmGCWo5q9FuBNgFAteKc716SJR5rSnZneKHeAfp7VOSBRYAHWj6f5wI
+	 D8xv884mE6E8lr/bH2OTbqVd9u4ktr4HnELY76VtKw3UFLxO4kiIaDu7p5vlkCHl8g
+	 yKMLzxHxZX+k5R2SBMRIEpqcKm3FsJ75j95lWYPQUhYDEiyQGENMoMTDPbYwgEX0ZP
+	 juofsMhItlbNHjAApMv/p7KselEulYYY7mP2AGVSBGY9UJYjNJnj+atO7pg3r39jKI
+	 lS9qa9CjKldfgBZHVjX1e+IMheolukAQmoLERWev8QRv7Spl2wBZ3/ZlWJXHrLqbmB
+	 cYcnjeqCBazXw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A76345782B;
+	Fri, 25 Dec 2026 04:51:15 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+Subject: [PATCH] scsi: target: iscsi: Read sk_user_data and orig_data_ready
+ under sk_callback_lock
+Date: Fri, 25 Dec 2026 12:51:14 +0800
+To: "Martin K. Petersen" <mkp@kernel.org>
+Cc: Mike Christie <michael.christie@oracle.com>, 
+ Dmitry Bogdanov <d.bogdanov@yadro.com>, target-devel@vger.kernel.org, 
+ linux-scsi@vger.kernel.org, stable@vger.kernel.org
+Message-Id: <20261225045114.375-1-luob87709@gmail.com>
+X-Mailer: b4 0.16.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,141 +89,88 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] ceph: fix deadlock bugs by making iput() calls
- asynchronous
-To: Max Kellermann <max.kellermann@ionos.com>, idryomov@gmail.com,
- amarkuze@redhat.com, ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: Mateusz Guzik <mjguzik@gmail.com>, stable@vger.kernel.org
-References: <20261221115027.700069-1-max.kellermann@ionos.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261221115027.700069-1-max.kellermann@ionos.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798174274; l=2621;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=tUEq5kyIDURXg7FWGan8WE8fNPuXO1ExV3P62GM0vfE=;
+ b=WBOW/SF6QsubXW3FaWh0KjlPumymKHGvSUZ1nwmbE5MAU8vQ8p8H8wpeVS7P0I9BWChMCh1GI
+ PacIyxmKL27BrulWhqrvvGXidvawz2i93rcqSXZtdpXq2R/7RSil0dM
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 Content-Transfer-Encoding: 7bit
 
-Hi Max,
+From: Bin Luo <luob87709@gmail.com>
 
-I tested v3 on top of ceph-client testing (52117d176e39) with KASAN and
-lockdep enabled, on vstart clusters.  Test-only hooks widened the race
-windows and reported every eviction that ran in the messenger or
-writeback workers.
+iscsi_target_sk_data_ready() has two lock-ordering bugs against concurrent
+socket callback setup and teardown:
 
-The patch fixes the first deadlock from the changelog: on the base
-kernel I get the same stack (inode_wait_for_writeback() below
-ceph_put_wrbuffer_cap_refs()) and later sync calls hang; with v3 the
-inode is evicted by a worker and everything goes on.  A last reference
-dropped in finish_netfs_read() is also evicted by a worker now, no
-longer by the messenger.  (I did not reproduce the second deadlock
-itself on the base kernel.)
+First, it reads conn = sk->sk_user_data before acquiring sk_callback_lock,
+then checks sk->sk_user_data instead of conn under the lock. If
+iscsi_target_set_sock_callbacks() installs sk->sk_user_data concurrently,
+conn can remain NULL and be dereferenced when testing conn->login_flags.
 
-I found two problems that need a change, and some evictions that still
-run in the messenger.
+Second, when LOGIN_FLAGS_READ_ACTIVE is already set, it releases
+sk_callback_lock before reading and invoking conn->orig_data_ready. Once
+the lock is dropped, iscsi_target_do_login_rx() on its error path can
+restore the socket callbacks, clear sk->sk_user_data, and free conn,
+leaving iscsi_target_sk_data_ready() to dereference a freed iscsit_conn.
 
- > @@ -1693,6 +1697,8 @@ static void ceph_kill_sb(struct super_block *s)
- >  	}
- >
- >  	mdsc->stopping = CEPH_MDSC_STOPPING_FLUSHED;
- > +	/* drain inode references from last message/IO handlers */
- > +	flush_fs_workqueues(fsc);
- >  	kill_anon_super(s);
+Match iscsi_target_sk_state_change() by reading sk->sk_user_data and
+caching conn->orig_data_ready while holding sk_callback_lock, then calling
+the cached callback after releasing the lock.
 
-1) ceph_kill_sb(): this flush is too early for mdsc->delayed_work.
+Fixes: d381a8010a05 ("iscsi-target: Add login negotiation multi-plexing support")
+Fixes: 1c130ae00b76 ("iscsi-target: make sure to wake up sleeping login worker")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+ drivers/target/iscsi/iscsi_target_nego.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-delayed_work() is still active here; it is only cancelled in
-ceph_mdsc_close_sessions(), called from ceph_put_super().  If
-check_delayed_caps_list() holds an inode while evict_inodes() runs and
-then drops the last reference, that reference now goes to iput_list, and
-nobody flushes the list before generic_shutdown_super() checks for busy
-inodes:
+--- a/drivers/target/iscsi/iscsi_target_nego.c
++++ b/drivers/target/iscsi/iscsi_target_nego.c
+@@ -382,17 +382,21 @@
+ 
+ static void iscsi_target_sk_data_ready(struct sock *sk)
+ {
+-	struct iscsit_conn *conn = sk->sk_user_data;
++	struct iscsit_conn *conn;
++	void (*orig_data_ready)(struct sock *sk);
+ 	bool rc;
+ 
+ 	trace_sk_data_ready(sk);
+-	pr_debug("Entering iscsi_target_sk_data_ready: conn: %p\n", conn);
+ 
+ 	write_lock_bh(&sk->sk_callback_lock);
+-	if (!sk->sk_user_data) {
++	conn = sk->sk_user_data;
++	if (!conn) {
+ 		write_unlock_bh(&sk->sk_callback_lock);
+ 		return;
+ 	}
++	pr_debug("Entering iscsi_target_sk_data_ready: conn: %p\n", conn);
++	orig_data_ready = conn->orig_data_ready;
++
+ 	if (!test_bit(LOGIN_FLAGS_READY, &conn->login_flags)) {
+ 		write_unlock_bh(&sk->sk_callback_lock);
+ 		pr_debug("Got LOGIN_FLAGS_READY=0, conn: %p >>>>\n", conn);
+@@ -406,9 +410,9 @@
+ 	if (test_and_set_bit(LOGIN_FLAGS_READ_ACTIVE, &conn->login_flags)) {
+ 		write_unlock_bh(&sk->sk_callback_lock);
+ 		pr_debug("Got LOGIN_FLAGS_READ_ACTIVE=1, conn: %p >>>>\n", conn);
+-		if (iscsi_target_sk_data_ready == conn->orig_data_ready)
++		if (iscsi_target_sk_data_ready == orig_data_ready)
+ 			return;
+-		conn->orig_data_ready(sk);
++		orig_data_ready(sk);
+ 		return;
+ 	}
+ 
+-- 
+2.43.0
 
-   VFS: Busy inodes after unmount of ceph (ceph)
-   kernel BUG at fs/super.c:731!
 
-(the BUG is due to CONFIG_BUG_ON_DATA_CORRUPTION=y).
-
-With a test delay of 4 s between igrab() and the put in
-check_delayed_caps_list(), the first umount crashed in all 3 runs with
-v3.  The base kernel passed 6 of 6 umounts with the same delay, because
-iput() evicts the inode before cancel_delayed_work_sync() returns.  So
-this is a regression, although the window is small without the delay.
-
-Flushing once more in ceph_put_super() fixes it here (3 of 3 umounts):
-
-	ceph_mdsc_close_sessions(fsc->mdsc);
-+	/* the delayed work may have deferred a last reference */
-+	ceph_flush_inode_workqueue(fsc);
-
- > @@ -2052,7 +2052,7 @@ static int remove_session_caps_cb(struct inode 
-*inode, int mds, void *arg)
- >  	if (invalidate)
- >  		ceph_queue_invalidate(inode);
- >  	while (iputs--)
- > -		iput(inode);
- > +		ceph_iput_async(inode);
- >  	return 0;
- >  }
-
-2) remove_session_caps_cb(): "iputs" can be one too many.  That bug is
-not from your patch, but the patch makes it fatal.
-
-ceph_purge_inode_cap() counts a reference for dirty/flushing caps
-whenever i_flushing_item is on a list.  __ceph_flush_snaps() also puts
-the inode on that list for a cap snap flush alone, and then no such
-reference exists.  If the session is removed in that state, one put too
-many is done.
-
-On the base kernel I saw no visible effect in this test.  With v3, both
-this put and the one in ceph_iterate_session_caps() can see i_count == 1,
-so the same i_iput_node is added to iput_list twice.  If ceph_iput_work()
-has not run in between, the node points to itself and the work never
-ends:
-
-   BUG: KASAN: slab-use-after-free in ceph_iput_async+0x9e/0x790 [ceph]
-
-ceph_iput_work() then loops with a failing queue_work() (about 2.4
-million times per second), i_count goes far below zero, and the mount and
-umount hang.  I first hit such an endless loop in a umount/evict loop
-that did not target this bug (recover_session=clean, client evicted by
-the MDS).  I then reproduced it by dropping a FLUSHSNAP_ACK, evicting
-the client and starting ceph_iput_work() 50 ms late.
-
-Counting the reference only if there are dirty or flushing caps fixes
-it; with that, the same test passes:
-
-+		/* held while dirty or flushing caps: __ceph_mark_dirty_caps() */
-+		put_dirty_ref = ci->i_dirty_caps || ci->i_flushing_caps;
-  ...
--	if (dirty_dropped)
-+	if (put_dirty_ref)
-  		++iputs;
-
-This should be a separate patch that goes in before yours.
-
- > -	iput(req->r_target_inode);
- > -	iput(req->r_new_inode);
- > +	ceph_iput_async(req->r_target_inode);
- > +	ceph_iput_async(req->r_new_inode);
- >  	if (req->r_dentry)
- >  		dput(req->r_dentry);
- >  	if (req->r_old_dentry)
-
-3) ceph_mdsc_release_request(): these two dput() calls can still evict
-an inode in the messenger when the request holds the last reference to
-the dentry.
-
-In a 45 s mixed workload with regular cache drops, 593 of 8447 evictions
-still ran in the messenger with v3 (base: 1048 of 1180).  The stacks
-came from here and from the dput() calls in handle_lease(), the latter
-with s_mutex held.  After a session reset, shrink_dcache_parent() in
-send_mds_reconnect() does the same, also with s_mutex held.
-
-I saw only the evictions there, not a deadlock, and they are not new.
-But the changelog says that the calls which may come through the
-messenger are converted, so please either cover these as well or mention
-them as remaining.  Note that it is not enough to pin the dentry's own
-inode around dput(): I tried that, and dput() still evicted an inode in
-the messenger from ceph_mdsc_release_request().
-
-Thanks,
-Xiubo
