@@ -1,101 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798196096;
-	b=WbwUAbesTm0gfm5MFwpGIXpj845y+WFJl768z3A9MaWHTxNaqRYtUaEiUjVsoU366sbV
-	 QqN0r80qcYdXP5vmq1yoXWW4k4AylEwPc5r21+BTX2jrBaOvgOc0sRebL+ia35W+kpby8
-	 zY7Y7NT/dlC7sIuIcVFQkF2Uw6mydeuAJsfWjX+qCt4XDHQP4QhDCQX7+SkXpkoCKL6Go
-	 wxlttqS9sEpc5fmudpMqYupIt+MDnUJWiztDWlrAPrUgN99POsG1GKZYJ5qz7UW1GiU7g
-	 b6lfNL3e1nu11Tuoyw/QiwWyUOpq7A9OnUcxVx5AmpNPSatMC7rBR8jHL1xOaDSe85Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798196096;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nb6Tn6w6gBiWOCtXB019HRC3hYmyCQfGlfSWaeR6gcI=;
-	b=I0VypR/FFSSnjVj4TLYVUwcU+0s/14tmmx9Cm22tvEGp8T7JcYSjKZSj2UAsIqGLjEv4
-	 wMW5X7QVNOTMJQIFDb8hs9/xDpNgeTRiHv7JYMRdAJNLr8qgmnp2wT3uX+XqyH2q+K+0i
-	 VQCzlaV1HbRfwR3WiXQ4LiW4YpUhIanqBYxOGmAOApck2OjWTc1AKM6J+PyXaDh4+wUOs
-	 AvYptZKqf12PHbGFvICUDn4/R5DOnwCMQbc/OYLSG/FTNLIeFUEgOzoMCropnR2SeKPfa
-	 KssfqI1GyJ4oYRZAFKp4VSsBX8sLLJdhm22eaP5cbxAquEyORwVsqGlsjIpinKcAamA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uv6Gt8EC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.84
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798196584;
+	b=PULoHxg6RmONkTAdu4voVpS9Uej/rlZT44oxJ8ZLyPBjUlZs/H2v0gx9jlb+rwf+JbXR
+	 rT8yNen99zVHWmjSYMUNg7wQOTV5p8u1eEzZVd3TyeqAI0498217CqDBu76gFaut9+X4z
+	 ScMb4hbD4EH+BHMas7Xq8bK/sxXfC+NQlJHwB7yYLb5RQVqaGJ7/L6nkULruUEyrbX6kf
+	 gjb3lDBTKuyRwz6GtdGoMXCQbm12h9mogpwawMKaL3ofVWOjT2/tE6R+iIzip/wt7r8ni
+	 7wlj6qnrQb9pTMIUTNvb57UzZE078Qe/RDgC6nZgfTgbT7q9jPF8bZSpL7D4Wyzne4g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798196584;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:Cc:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=bTsPvJ7Bt1yp6bAEeO570tGEgCh+uuIGmuMoT/2UNik=;
+	b=v0KwGe1t3n5DwkfXzIbRUYl/8IRsAtaHi4Xw5VzoqmeGjEIjgocdgX/46bnKp8IN5lUm
+	 7SDH0ReVfxAOJuC3BvpwXIXCnPW8NtML0vaVNVZdyeV0TS2+Rkbxajq+N5vnn3zQciOT1
+	 jU3Ek/40xU2vae3PNjZVrhonPlRe/qWORdANTt5W7USOeqdC7MN5gH95J5EqtR1LJjkk5
+	 o0aXU6ugk5g2YOZc4TRvlnCJK0otI8CIDgi/UJrRsv9sq85nofJaaqn0Wcfi1+TJ0QRR4
+	 m//Rx5Qr100IeA0YNCE57w2wXyaeqbMmiacqN8wDOZKgDOd7ND5137y8R8urJ5w4RSA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=exposition.systems;
+	spf=pass smtp.mailfrom=cf-bounce.exposition.systems;
+	dkim=pass header.d=exposition.systems header.i=@exposition.systems header.a=rsa-sha256 header.s=cf-bounce header.b=IIGwWj4s;
+	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=fdhN5v6z;
+	arc=none smtp.remote-ip=104.30.16.84
+Received: from bg-ie.cloudflare-smtp.net (bg-ie.cloudflare-smtp.net [104.30.16.84])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C811606A320
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 10:54:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C811606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A278606A329
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 11:03:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A278606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=exposition.systems
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.exposition.systems
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uv6Gt8EC
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38af265f23cso7136745eec.1
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 02:54:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798196095; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WYobJDzsvaKweZHVU5RJYO2c2m/cZFmu0Db0V11x6BIPeJLi3tBkX5OPZJdrKRxdK3
-         pqYNBUhicpZhD3sjjynhFw7WjJauaqRqjFVylGa/nhLFHnk4bqVPYu73GdvKnq0CpQ5l
-         iTV+0TT6MBevPzJqWpQnOtYLrVN8hslP9Y0CPJ2DeS0kU9R0Gz6qbXDjqUNzk/o1mBRh
-         GA7jrKxHaLoIcJFZIys9zoK//rwqkPNAlsPZHNN2i4ZipAjejvHKXRaWhnMqdBtmwHxX
-         vFgoGpJRNE2B5BdWQYrFh7YnCruivfupl2x2U2q70gXuXJDe8wQhXW8TX/YaS/cXlbCM
-         3HZA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=nb6Tn6w6gBiWOCtXB019HRC3hYmyCQfGlfSWaeR6gcI=;
-        fh=bvVntqgF998oBmdYvo/cZ/xsajbnEgIw6Bhucjy7xyQ=;
-        b=YVibOl+XwcVNZma7fwMmn8akzb2BckqS5AYg7nm1DCPqOpGL03q9Yb3fUiSYMBZ27r
-         42M929V1rmmUrxMb8QAkW9g/0yrEZ1aVT6er/LBlB8sXgS6Tl4BQzU9FRo4YZkk8Zu97
-         Vm4QYh7uB9w+DrGTYvNi0GE2QB0xXDl8rcMYlJdrvHYtj7B6bNpkhiKdM/MmQiUEyvO3
-         7Q9jYX9TSOBf2Bd6i9b3iAcicjpC1dhXJVBmCwdwj/kBx3BDg3b6GcMdjfGvxnDSYaKZ
-         0u98OQMEVV6olq5zmV08psEf8WLSRPtktHCyqLBJ+7l4HnHc6XxkGKfxtwxV0g8pVih0
-         Iw7g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798196095; x=1798800895; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nb6Tn6w6gBiWOCtXB019HRC3hYmyCQfGlfSWaeR6gcI=;
-        b=Uv6Gt8EC+Hhaf4TmsgLgCUWeSCRY79VnzhS6IqcV6xpkpNbitzSWKEPHM8U2Jdkh+D
-         zOqaYJhVWXHAJYRwl4vD9znU6liWra5aCmYrKpETJyDjrPDHzdzJDAzsjk+Kz0LfhEsR
-         8DG5FsdRr65ClWOL33BhVK4NXu9+53yAToj9Po/gvtmr5GLLy3slHrjT/8Vetaty1/xC
-         z1uThQwhfGobfzwUiufC3FNAr+L0AFR+ce1hYLKXaMchcBbdyyR5vL8Gv9KtiukT1Gc+
-         Wi9VDbU5Zq81lfhNC21dWd/d1wss98ds2dKJaohWV3oVvd3BSLKbBxEI0UuQD1uz53uf
-         VyfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798196095; x=1798800895;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nb6Tn6w6gBiWOCtXB019HRC3hYmyCQfGlfSWaeR6gcI=;
-        b=Td9e7YDFj+JroC6Qf8TmLJdQYsEBGopNXgFj3R7UcZV0O6hhVV8NumTiefFQZ03LyL
-         tq420fURWgAOjBhiYGO6DrIcHSkzHiopgEbxRK4Q6R3zuPn0PuPh1K/AZE9bQ3VPJ0u/
-         oDfZkFYwWeGbZpHcHpFrPGNJ86Rj+nsjh0R4H2wakvD6fHtHdysOKqjNDMv+N+WiEiQE
-         5JdO+WktbZoy1jPTIHESnjasB0bEujpWUT4f4qiJAHgNLlsPjnx23Nj5GhETOpIFI53i
-         bFAX6B0GDKvLCdgU3yxdUZW6dOxilxEtgOfTzUggjRX4hI3X0OG34pLbQuEU8hnYm57w
-         RoiA==
-X-Forwarded-Encrypted: i=1; AL+hErGJQNWcJDFROSYfnh8YY4jbprQJGvawOTEchcGAIeOYuUC6CGN8QFBxiqORHqGGDfoEBwfUWVY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uExV4gt5ycMr/HjqDVMQkUPS8nXmoyqjON6gHYvfSOYXLxyFWZH
-	T+xUslkvuAOovynDV8PnSc1xCYzickhNTXJExKNPlYNhEQ+1rumTFIcKtJDFIJ03vJKilaf2fsj
-	WQWtVuWTxe6OVg/ADWS4O41mSLCb2qVTm5CcV
-X-Gm-Gg: AZFdTZe0RF3cmTDDmpRQdwS0pohyp/YgIXldAWiv790V1crJCJDT4G97C3qi2/KQDnL
-	ZBq9cEbb8HEjRRSKAXPTzf+km5kSZ0XmkpPPirsLRdiaZ/OIHuUdVV/xhYoWAMzFEuOwjfELfnN
-	N7ast5xgx4R3OkbEBFgS37pImOOgFyMA8JA1DutMruZ9cBLUvYmttEo5VKuIPsk+FxNZN2l+L7x
-	3wuyV7MO86GlRKtU2NhfullV8Q3Hh7mmP9D2V3MtwVT1x942cdcqwuvFXMJOmhG4goAcHvvQeuE
-	0Dtu2kLTTm/Yo3VoJaEHEFIl5jS55Fk6QVbF8FLu79DnEIb3sGly2mjNSSglGKZtPPT+rkEFF7p
-	kneIcc86UfRk8Y+Y8gaw1DcrnScETRZbA5r43RLz1bsAsblk3CXo6oxXAaoRUPjE5H5rDb3Fy1L
-	ZeRW9o9ijYDigJBI+wV7k301W7hYCMyhO+wQBFnJ+Bz/WeNZVp8Vw=
-X-Received: by 2002:a05:7300:a90c:b0:386:9f89:aa80 with SMTP id
- 5a478bee46e88-38b142e5dacmr17023553eec.0.1798196095449; Fri, 25 Dec 2026
- 02:54:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=exposition.systems header.i=@exposition.systems header.a=rsa-sha256 header.s=cf-bounce header.b=IIGwWj4s;
+	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=fdhN5v6z
+DKIM2-Signature: i=1; m=1; t=1798196583; d=exposition.systems; mf=PGIxYXVr
+	bW50N3l3ZHZscDNwazZoendqZGM1dXV5a3FlM2ptdDV0Yzd0M21hbTVoampoZ2FAY2YtYm91
+	bmNlLmV4cG9zaXRpb24uc3lzdGVtcz4=; rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:WY1VeukVpxIaz0lJ/adNJcRkBS2XYliYC3A3Il1TsGE6SZERFxe1
+	5U65XEtvD3LDVLaXQlRhznK3DBmjBJ+2mY7n/63gqu+y6eFY3PvVtpLqNoxN5jsM7lZBioK9
+	EJ1uRBPeJvwXDlpFZ/mov+NNsJbffYYGHS9wbAjhgFVEm9M8s/I9ovYHvMlwWyaWRWCH+xtd
+	JCkt6HOdW7s1SxUPv91wyPZeN7JqFMQ0XFkRp2BnYjeo81/CyG7hA8/VL4NYbaihNLuic0Z/
+	sdjjkFSKXnrIBxc6aCdZAzBkQ3KhKdlRoZ7QmUMCMEJFICsX4jK7uunlGnFBStz2sFqX21Vh
+	uA==;
+Message-Instance: m=1; h=sha256:lb29guK58xKxmChVos+u45UpPIOfDq75FG1H3OTO
+	6IM=:AoAyLf19bEshKAsSizj6l13xeAB58vBgTaWwgMlxtQs=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=exposition.systems; c=relaxed/relaxed;
+	h=References:In-Reply-To:Cc:To:Subject:Date:From:Feedback-ID:from:reply-to
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1798196583; x=1798801383; bh=
+	bTsPvJ7Bt1yp6bAEeO570tGEgCh+uuIGmuMoT/2UNik=; b=IIGwWj4sR3U5RhgtKDDBU0ba4uM
+	Xe3Km2uD070myX+INxKyN49semYjKLiYPG38rwqanBj0wKhpwi7wKfnRdaE9cNShTW68e845TR6
+	2/BIU4gZ01aomRI2T+WDkMakTB42ha/hIwaDFNySOoeiV1FFIufcYJ4PtFG7NCFqED/VerTVVJm
+	PzMuV50Auvg+KVpFKEN/1iaWHm9eH7rgntjdnC9jvWXzuP8+qwaZ/243Ndl1MdYN1wPfkNObc7G
+	R95Aw9B077UMlNeEbftlf5SEWiIrrI12c1a9xOFXPP/GSdXIMCxWINtk4eIJEwrvPoXqEVv05/X
+	pfUcznibVyXCL0w==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
+	h=References:In-Reply-To:Cc:To:Subject:Date:From:Feedback-ID:from:reply-to
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1798196583; x=1798801383; bh=
+	bTsPvJ7Bt1yp6bAEeO570tGEgCh+uuIGmuMoT/2UNik=; b=fdhN5v6zHxDgMdQRzm5flkVbTJq
+	mfe8+YT/hVsFsS4Uk2uB2HgSRdsa6CRuo6Bpce7Stk/v/17a7SX7KI4Ig+47/MYLKTwtYbMtKrV
+	62m48IPF0dR61si7LmQFNN4I2zBt70zd3FFnM4F8m5FTk2Xw7S7E+DHwGxYvXeZs6MlYzqSj2mH
+	yFAT4qCFDctICPjc7YbpqMOWZSwetwFI4OmQNercL5tGsHbPiuBl5zaemrINtl9//o/T1/MCVYm
+	pElOQBiB3sEti/y6AgDkaA01BevQsfDkiLcJtWjTNUPe968FP6DdzJqP51XwikAI+PWEWIAfU3X
+	0g5WeZlIsJgkrCw==;
+Feedback-ID: exposition.systems:5:5:Cloudflare
+From: "Scott Moeller" <disclosure@exposition.systems>
+Message-ID: <rs66bZZiSnI8eDphDKIYiPFFG1SRNmDaKx7F@exposition.systems>
+Date: Fri, 25 Dec 2026 11:02:53 +0000
+Subject: [PATCH v2 1/2] md/raid5-ppl: fix recovery when the newest PPL is at
+ the end of the log
+To: song@kernel.org, yukuai@fygo.io
+Cc: magiclinan@didiglobal.com, nixiao@fygo.io, linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <AjjwrVDW3Sfj49PDiv1mHsCSsYidu1rIwwJO@exposition.systems>
+References: <AjjwrVDW3Sfj49PDiv1mHsCSsYidu1rIwwJO@exposition.systems>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,81 +88,74 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224102310.1983759-1-luciano@lucianonery.dev>
-In-Reply-To: <20261224102310.1983759-1-luciano@lucianonery.dev>
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Fri, 25 Dec 2026 12:54:44 +0200
-X-Gm-Features: Aa3M54pumCjjgbu-58Mfho4v73ws0za3H-EHpnWRAdLIOa3znnPhxX-XvrV2Geg
-Message-ID: <CAPVz0n3u-csFs8weieONaJn6ZQEOY1dRvBuDBCePS41U_DmASw@mail.gmail.com>
-Subject: Re: [PATCH] Input: isa1200 - accept a missing "pwms" property
-To: Luciano Nery <luciano@lucianonery.dev>
-Cc: dmitry.torokhov@gmail.com, linusw@kernel.org, linux-input@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-=D1=87=D1=82, 24 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 12:2=
-3 Luciano Nery <luciano@lucianonery.dev> =D0=BF=D0=B8=D1=88=D0=B5:
->
-> The binding allows a device that has a clock and "imagis,period-ns"
-> instead of a PWM, and ste-ux500-samsung-janice.dts and
-> ste-ux500-samsung-gavini.dts describe the chip that way. The driver
-> handles this case by treating -ENODEV and -EINVAL from devm_pwm_get() as
-> "no PWM", but on a device tree node without "pwms" the PWM core returns
-> -ENOENT, so probe fails whenever CONFIG_PWM is enabled:
->
->   isa1200 0-0049: error -2: getting PWM
->
-> With CONFIG_PWM disabled the stub returns -ENODEV and probe succeeds.
-> u8500_defconfig leaves CONFIG_PWM off, but multi_v7_defconfig turns it
-> on.
->
-> Treat -ENOENT as "no PWM" as well.
->
-> The bug was found with the help of an AI coding assistant, which also
-> helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
-> Sonnet 5.6 subagents.
->
-> Tested in QEMU with i2c-stub and a device tree node that has a clock and
-> no "pwms": the driver fails to probe without this change, and binds and
-> registers its input device with it. Not tested on real hardware.
->
-> Fixes: 8fc62e1d7429 ("Input: isa1200 - new driver for Imagis ISA1200")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
-> ---
-> pls dont judge me for the AI, I already got another model, but I didn't
-> want to throw away the limits we got for Christmas and already had
->
+ppl_load_distributed() gets the end of the log wrong in two ways.
 
-Hilarious, this made my day.
+If the newest PPL is the last one that fits, the loop ends through its
+while condition and pplhdr_offset already points past that PPL.
+ppl_recover() then reads the partial parity from the wrong place, the
+checksum does not match and the entry is skipped. If a data disk is also
+missing, its data is then reconstructed from stale parity, and reads
+return wrong data for blocks that were not being written at the time of
+the crash.
 
->  drivers/input/misc/isa1200.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/drivers/input/misc/isa1200.c b/drivers/input/misc/isa1200.c
-> index 8885c13c57d5..5d1477acdc60 100644
-> --- a/drivers/input/misc/isa1200.c
-> +++ b/drivers/input/misc/isa1200.c
-> @@ -314,7 +314,7 @@ static int isa1200_of_probe(struct i2c_client *client=
-)
->         isa->pwm =3D devm_pwm_get(dev, NULL);
->         if (IS_ERR(isa->pwm)) {
->                 err =3D PTR_ERR(isa->pwm);
-> -               if (err =3D=3D -ENODEV || err =3D=3D -EINVAL)
-> +               if (err =3D=3D -ENODEV || err =3D=3D -EINVAL || err =3D=
-=3D -ENOENT)
+The loop also never reads a header in the last 4 KiB of the log. The PPL
+of a full stripe write has no partial parity, so it fits there. It is
+missed and the PPL before it is taken as the newest. If that is also a
+full stripe PPL, the array is marked clean although the parity of the
+newest stripe is stale. If not, its partial parity is read from the wrong
+place, which normally ends in a resync. Fixing only the offset would lose
+that resync, so both need to be fixed together.
 
-This seems to be valid, your model did good. Pls apply Linus's
-comment, with that
+Restore the offset after the loop and check the last header as well.
 
-Reviewed-by: Svyatoslav Ryhel <clamor95@gmail.com>
+Fixes: 675dc2ccc27c ("raid5-ppl: Recovery support for multiple partial pari=
+ty logs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Scott Moeller <disclosure@exposition.systems>
+---
+Changes since v1:
+- Also check the last header in the log. With v1, a full stripe PPL there
+  was missed and the older PPL before it was replayed (Sashiko).
 
->                         isa->pwm =3D NULL;
->                 else
->                         return dev_err_probe(dev, err, "getting PWM\n");
->
-> base-commit: 9a88e54b751d5e6e155aee61bcae29cef695724c
-> --
-> 2.47.3
->
+Tested on md-7.5 in QEMU with a 3-disk array and the default 1 MiB PPL,
+filled up to its end. The last parity write is dropped with dm-flakey
+before a reset.
+- Newest PPL has partial parity, array started without one data disk: a
+  block on the missing disk reads back wrong before, correct after.
+- Last two PPLs are full stripe ones: no resync and mismatch_cnt 8
+  before, recovered after.
+- Only the last PPL is a full stripe one: resync before, no resync and
+  mismatch_cnt 8 with v1, recovered with v2.
+
+Prepared with help from an LLM.
+
+ drivers/md/raid5-ppl.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/md/raid5-ppl.c b/drivers/md/raid5-ppl.c
+index 2e459d4c6..83ebabd88 100644
+--- a/drivers/md/raid5-ppl.c
++++ b/drivers/md/raid5-ppl.c
+@@ -1082,7 +1082,7 @@ static int ppl_load_distributed(struct ppl_log *log)
+ 	}
+=20
+ 	/* searching ppl area for latest ppl */
+-	while (pplhdr_offset < rdev->ppl.size - (PPL_HEADER_SIZE >> 9)) {
++	while (pplhdr_offset <=3D rdev->ppl.size - (PPL_HEADER_SIZE >> 9)) {
+ 		if (!sync_page_io(rdev,
+ 				  rdev->ppl.sector - rdev->data_offset +
+ 				  pplhdr_offset, PAGE_SIZE, page, REQ_OP_READ,
+@@ -1146,6 +1146,9 @@ static int ppl_load_distributed(struct ppl_log *log)
+ 		pplhdr_offset +=3D PPL_HEADER_SIZE >> 9;
+ 	}
+=20
++	if (pplhdr && pplhdr =3D=3D prev_pplhdr)
++		pplhdr_offset =3D prev_pplhdr_offset;
++
+ 	/* no valid ppl found */
+ 	if (!pplhdr)
+ 		ppl_conf->mismatch_count++;
+
