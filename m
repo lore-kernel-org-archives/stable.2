@@ -1,92 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798206363;
-	b=Q/4vd/iUhSAIkUk8VPp4AO90GifPam/LptHkA6njRLBLuuNXCNBJsl0W++NPCHVb3LmN
-	 08lmXIYGMIDYF6O8V/ExvV3ZKwq8NrrX0C8R9OMJbMGa095PharPmQ6LD5JZ2ZA1nlqE0
-	 /QffWWuC1D19YU7Lklj8fTQ9ag4MXSOmuxJrd5NI+P01fu5o69x77MtAe0kG/e2hSHbC3
-	 7gTEj1nNxPoO1GVpuqvrS5EFIvlcpd/p7mv+IFFjiu+F/ULSUJVDGfvamHrdhFhhgM8Ee
-	 9us8TTPBvs1eCuXFz615t5uuUahF0XiwKEAx5AkYgxL88oEFtWEasMd23n35Gw3mepA==
+	t=1798206455;
+	b=KYc9qhcwszgEWL08DaVaZNTO/1LEvaiowvOckIsJcWK5WTrZ+0iBjEhsNCRcLR34wIPF
+	 ZJuns4Gz7G3roIABlWksmbh/OPGFqnv+u5vVvfSeRKnJFUJW5xn8E3Di3AxhMkSti+/du
+	 U96X7KG1SYJIIRmxOF6l6I2RQLvzPSCDbi72j5hKdICKwNjM6zUZUnmMESjvqRAYvGSkv
+	 V4EPYSd54PZsy5LFwy4MjcWk7QRGIrzboj2SJWkns52FbSBqCg/gWcUxj8r/7r3+r68vI
+	 q8O0lN4norybsehnopqpnnuAgdiwFU0f0H2gDGqbXyRg1uGlELHrNmJILukg1GZh8FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798206363;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=yWyjm7+1Fz1z75W9J99Hktk9THW1RH3HWWpsSPhI7dc=;
-	b=Pm5+TUdT2e8n+zJS6ZKS2XKtnymFKn+E3/dZ73wRDeZBaQrrQFj5Mv6qo7OThizvq7GX
-	 M5sj1vrIrh6fsyTwSI5PFaHac5GbYeQv6kb6s3+MzTPPdw7vamtYR3RDDT/f1vS1d/4mC
-	 iNnNBPxZlDSrFoUtUa20TwkS6ON3yTNwscaGiL3v+Z71fMDT6/9gr9SXEenKEgI8BI/CR
-	 dwi2N3Gb89joHYTZ5S6aP4x5oKzFAXZmU1fNhAiIKlAN+WqgeE9moPv2CO1phbMBkNWRJ
-	 ngQMbWj8nXnNbaZ08VQePFlL+ZLUDWa3G5I7byEESL4GDPQxls/7hYD5oj+BJa1ysyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798206455;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=f1qizU7nkvqxKIId1elCzSViIrRJ5O/1T7Zkq7sBH5E=;
+	b=EnU1vKCi8y7uj0LNTEt55aLjTOz/PxF2r9BkzvbrOeYs48HwEw7KQoMRYb/MwCWrYqYe
+	 PuBNX5H30P9o8YOacLPTmpr39/8qZvRsxBUBwv2H+6HqClokKuybVtV4cViydCbKbgV+g
+	 Di89zFdnzvPfX6OXCjjvbSlwLUizs2wdllx+g1A8qItHSnjNeRfQ+2Ce3uXE30edCJpzw
+	 toHUqzpEIN0+n84yInCpD1xiu4Wm/3iyxcp9hivMRZYkZOn60B/9iJjHmOfWX2SIhudyW
+	 +tpoxc9ZaXsXsWRn9TnuvFY75LY8KBDuaJ79PaYdzT1sO8LkUjqwdnfWk8N3jyLcd9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V6PZ0+UT;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cRkwgYYH;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aYV7zvy2;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B298606A31A
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 13:46:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B298606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22E08606A31A
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 13:47:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22E08606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V6PZ0+UT
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so4997715c88.1
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 05:46:02 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cRkwgYYH;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aYV7zvy2
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BPCB4ah3420966
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 13:47:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	f1qizU7nkvqxKIId1elCzSViIrRJ5O/1T7Zkq7sBH5E=; b=cRkwgYYHnl2itKjD
+	ZU6ntZpmGXLJlTi+rafOfUmTB0/6c+kxt7mxPScF9ywNaJuwCYVu37CkcCVxHWip
+	6CnGol+hPoZ5FKbBVUS/gJUSQSCETl5Nt3qkedoFMPWsvO4wKvHQk7MuTm/cnRHj
+	UGkwU/f9Sju0FpCFY518jaBybQs2gNBRZi8Ns1TZ9oT+vvLXhPqPMEUYvVo8Pivs
+	/DD1Vl0sOOe+HGpEaR5tG0F31FqvsBOAM9xj+z4sGNXbYTjP9IJtfLjiDy0Aplom
+	NLu2yq2jpUYWN/tEXBetC5EyJ3pPdMscMwtwaOe9XU0J3RR58yxzrwj2d42N4TSB
+	VYgPng==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jsk46ru6w-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 13:47:34 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e2c860dbd2so2464041b3a.1
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 05:47:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798206362; x=1798811162; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yWyjm7+1Fz1z75W9J99Hktk9THW1RH3HWWpsSPhI7dc=;
-        b=V6PZ0+UTGxbaslycs2HCceuK1FiciTswCghWxN/Nxqz47TAQgA7ckpM63OxYy2PHah
-         XS5lggIfAhtpCnOhG0zNIRuhUaZopYyJh6GXBaGtPUJ8QOn6NA96HF8jbVefmu+cw94Q
-         RJrgisyjVBnFTe1tOtOA/BcbPCNo9xAPynW4JZEePqg7flBJz5Y12f3cUkcSbH0b9xQo
-         AkdJF6hPcIwRcCtmToTSWNJV3BZEo29xEUylNfRjd92rCKtKrv24K1yLIUEZ9mriQ9J8
-         C2LBwIBwl4SwYjCaXyN5BwszlpoEMTWxnGWxuvwcRUtaUeBt6MIe2rrf1ua76OyEnCXn
-         EWvg==
+        d=oss.qualcomm.com; s=google; t=1798206453; x=1798811253; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=f1qizU7nkvqxKIId1elCzSViIrRJ5O/1T7Zkq7sBH5E=;
+        b=aYV7zvy2Qnrin6lBK+XqygeEFsRdpMhZStG1ho72cDKWGKQ0dr8KMoNmdhFZp3xXsx
+         4CqmZhgzvH9lpm4RuKjtVbjw59qduQptsqubn5G9E01NizjCg7xD5+ZTo+Um+N2j5zCB
+         ni2Do7FmZgJEQx7c/zJrBU8kMvT/ewzJl6md9mKKk7Wwb5q+QVM9IwI3IZB+XBPWRkDd
+         cksw4qzV2FSkOxA2a4wRm392kNpm5L+H9mWlN91LLbgtSg/OksEJL4rngVR73185Uerr
+         5qcN10bQiOD39cUxorFhtPZkR3DGF2aUNsoB/VwQ6S4ZrpW3aD10hFEvL2neb5bsThKT
+         fdgw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798206362; x=1798811162;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798206453; x=1798811253;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yWyjm7+1Fz1z75W9J99Hktk9THW1RH3HWWpsSPhI7dc=;
-        b=jcYwOBTfj/oiffw7RKkgF9BySdhpjsf4TTplBBCQ+3qZd9gayiockgOofPDfgTDdQm
-         jJcr0rHVKFYMqTbHyERTjqfR6A0YmO9d1Cj4J3CIeELIxKdu/homoFa8HVTKcOw/oVtT
-         PtyOSylto5T1oPvOp+0L3UE+g6wvCeguuaVzjSepbeeMl3QmpnOmvx8Gekucm3kJDdrr
-         o/JpcwkBpsU3YmI1OI/tvruhR8sDutUS3JLefzGqo2z+48hHu5QT7kykClI2THOGD/uV
-         pF0KtgJmJ1VpAhP+45dN+ZuOTPU+2bqvo4vPc7eQDDcpNYiZakT1vvOLFAuNJYPv3cuF
-         xTFA==
-X-Gm-Message-State: AB4q+uEDKu9v3xxg1gkFaFZtmLCabmikjfe7KnC1qN6tdgl+ooDANM5d
-	b2AS8iT+tOrT7BC641zNust8gmcSoNI8dnpL2AbEIGLPmnFewjsJx9VardmlQhQ2vrc=
-X-Gm-Gg: AZFdTZfzxvdfpB/EOuEs/Zk8k/UTKdovMznJqhEPGbIB7YqUZpC6oirWpPZnmOiZxm7
-	F/RN3BoxU7/l82wr+dTEfYylnHl9jhCBe7nQgmyyv5+9mnZNHFcKpNLlGaXZLNJxTBvzMmHY7HZ
-	r3RXaS1VyUrunXBjAiMnfKoXrmCdYEU3TW6DetsDuWUZd7vSsj760HMI5ZgADEs7qp50N50A3hk
-	AQ8jCArTS1GgJgwfAvB8290n+pnqsvxcNRKo9k+QJqXMrbcmqWg9wPDED7P3cHhd3iB3Sp+w88H
-	lmJR0m6/YL2C2lfc6eQpbc/bAtZb+evFueE+MROGUQpTahSTnek0sLH7oFsoOFp1Yx/uVNo7xTP
-	GfqErAqz0CKV5PZ98HBm/WOGMw+cIUFY7CMVKRKIL+F2Dnstz0vVDp71eI1Il9sbdSxoMLGYTlP
-	CgOn/O6HohXygL70n6sVl30AV+3NqQghz/fLyUsjk2cMH0pXmYKFjTkKEmCEG+U8fZGdJLopyQc
-	Sadqav9TVhPV2uvwUCszhBoaOaqR2vem9pnjQWBsa6f7VahqHmREEkDywSgH+q621pK+b04A7Bg
-	iYYneoRccpQ/9ePCLHUarqqtqxJ6mBKgGPoRAkzBR2WbY5JJ1y+EB2md/gUfYwqwXzBJEKf+0NE
-	OYK0=
-X-Received: by 2002:a05:701a:cc01:10b0:19a:20d3:a3d6 with SMTP id a92af1059eb24-1c9b26d2bf3mr10978301c88.1.1798206361411;
-        Fri, 25 Dec 2026 05:46:01 -0800 (PST)
-Received: from braia-desktop.tail4f0134.ts.net ([2804:30c:2737:df00:5f52:bfca:4498:c227])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c49572fea9sm48368865c88.4.2026.12.25.05.45.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 05:46:01 -0800 (PST)
-From: Gunnar Peiter Batschauer <gunnarpb@gmail.com>
-To: stable@vger.kernel.org
-Cc: Fangzhi Zuo <jerry.zuo@amd.com>,
-	Roman Li <roman.li@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Sasha Levin <sashal@kernel.org>,
-	amd-gfx@lists.freedesktop.org
-Subject: Please apply d19964f7f912 ("drm/amd/display: reject invalid per-mode FreeSync timing") to 7.4.y and 7.3.y
-Date: Fri, 25 Dec 2026 10:44:18 -0300
-Message-ID: <20261225134418.7632-1-gunnarpb@gmail.com>
-X-Mailer: git-send-email 2.98.0
+        bh=f1qizU7nkvqxKIId1elCzSViIrRJ5O/1T7Zkq7sBH5E=;
+        b=jM31mFDbKKAXm01X6nVYQA38G3GFpH6+s/yo5i76A9aL+LsEeIryCxuMYDOj+fwLDO
+         yrvLgDzwiZ/CcxzFIUNGUFhCGQUADJsNlRlasUVtLeLtisdG/PdhRcuoHIYNKzBlwwqE
+         41EnMUAx0WAK1wKIuGlltXWk8+l6+tMn92dKzfpvq/BIz3z+8K178/nDrJDIs34leG4S
+         nksmpVoAtv2bm8U9+RkC5Py3Nr3yQs4CRQ+nLQFNfpS6ZnCkDyCUPfgPkZizBW+VuK9C
+         AVPl96myedSQSX+k9er/eRbSWoYjNEpv+saBuqy9AfuEdcjtvo4SRLtOm313p3t7DgSD
+         g4+w==
+X-Forwarded-Encrypted: i=1; AL+hErHDNG3q5TAk65aOuI64hXz0F8Ms24K5DePwaDeHxaDbks7nRPiCOKiPsb9Fs2/aFihX0M7JtqI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0FjO1kGcnVuTKsyu+BlzaA7YtivV6+o5EGDSYi3i3eEzAC43a
+	8y/NPSlOoenf3n7aAUUL4VWCxpyogIAFGy6qj9Qy2CT1nLL0/+5ylkl07mr8TU/9JKPqxiHuQk6
+	0XegFPFj7HIkBfvRl+iSm/xK5dwlWcMIebgKI5ilFTmwcTvDgGPAxShv7Q80txdWMerU=
+X-Gm-Gg: AZFdTZfTAZjMLefEwwrApcugzZJcVCS6LoRHgQjNOMAEuD0lZ8jR9SHkxbPlF5fT3Gf
+	4bqqxJ7sZTrh8EM5kpS2MNZT8q8G3NWzMfnC6Wh5JZaza8D0jV3uJdtrqSwUm0jLWCDCGJpeYFP
+	GejzxyJz/glzk/a2hfCKL5WDe3GE9MLepT0W40qrGKsV7sCNNT99p9wDfsZFk4Ayz9oJw/fj0t4
+	2m+oe8JRb4E52+2CEa/1hO8l8aNvKxIpvSeMOHAZ8iNsXtHLUV/dNNKlIfjWfCyJu7OmmJYZZnI
+	fZHpf7GSO36mI1BhHgfUWHBF5AfkAwRuibfAD6U1LGcKYDC7o2NzdddNk1MTji97sTTjKkXgXNZ
+	1QZs8gknE1ZXcYRpwInnVn5BG6TZMqjwLa19Lh1A/MpsN6x8+5Qvb/6MwU3zSP06VPXDSsf5xTP
+	VhKdZF89BRvXQVFgko/6Pgi4DdkHv8APlmr4ABMR4RQqlhc0l+J0n+maBV
+X-Received: by 2002:a05:6a00:2905:b0:8df:ec3b:5970 with SMTP id d2e1a72fcca58-8f274c06ccdmr6629711b3a.3.1798206453408;
+        Fri, 25 Dec 2026 05:47:33 -0800 (PST)
+X-Received: by 2002:a05:6a00:2905:b0:8df:ec3b:5970 with SMTP id d2e1a72fcca58-8f274c06ccdmr6629694b3a.3.1798206452864;
+        Fri, 25 Dec 2026 05:47:32 -0800 (PST)
+Received: from [10.133.33.248] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462928c5sm14888136b3a.51.2026.12.25.05.47.30
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 25 Dec 2026 05:47:32 -0800 (PST)
+Message-ID: <59edb899-8ea9-479d-87a6-a45b974a5b9d@oss.qualcomm.com>
+Date: Fri, 25 Dec 2026 21:47:27 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,40 +116,172 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] cpufreq: Fix boost_freq_req not dropping to non-boost max
+ on disable
+To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>, rafael@kernel.org,
+        viresh.kumar@linaro.org
+Cc: linux-pm@vger.kernel.org, christian.loehle@arm.com, pierre.gondois@arm.com,
+        ananthu.cv@oss.qualcomm.com, stable@vger.kernel.org,
+        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+References: <20261225062658.117675-1-jiangtianfeng@linux.alibaba.com>
+Content-Language: en-US
+From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+In-Reply-To: <20261225062658.117675-1-jiangtianfeng@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDA1NCBTYWx0ZWRfX6Gwh6y4GN7g4
+ P+g48rwHTQVf0e0BnITzrHGEV06H8vDNMiLrftRqYJZYieLRF6kFNRQ7b1s7Xpia1fn0txwwDng
+ qVY3YGNhWPZDE0flU2bZq+kIC8q1ijc=
+X-Authority-Analysis: v=2.4 cv=Urf2pOwB c=1 sm=1 tr=0 ts=6b2e73f6 cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=SRrdq9N9AAAA:8 a=ErVK7Npb_xnI3U7i_5sA:9
+ a=QEXdDO2ut3YA:10 a=2VI0MkxyNR6bbpdq8BZq:22
+X-Proofpoint-GUID: QWEx8aAT5umSuz5xb05r_cPUUs24C2KV
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDA1NCBTYWx0ZWRfXyETeW2Ltchqj
+ CtOI6gu+6KKvpxrfsw7fVhl5isjdBW4tTwlPckg7y4gAQtQx3g76Vn8sKwwXpO8AJJPQG+pZjCn
+ H3MfevuM3EkICFVxgkLYrj6xJbkOnZ0p1OG4hF/kTj2aSYPESiByMGB9oA2thC/qz3sNzlh3cci
+ xTn65W9W6znFlKzNfDQ7eIm02XIL9BulkTtTUvRWSwUmPF7ozmkWw4VR3g3fz6pPy1B1bFpB0tg
+ Yu/qUUyojKd3l1zhiGC6s1AwCI4luki4OMJ2tYVKd1NmSqy1V70MpZliiMUPGvDvOUejpkcXQAj
+ qdNvy8i+oYM8m4QXMDggUbgilrmsaECIkYylwSaZgQu2MuqSDLueSnSw7nNJlcleGzsjtaYs9TY
+ MBg3QP7DVac3GBgNApfw1rr1xcmJNkuHGV2kG3H6KLTx0vIhbPRBeqOgmRX87ihjN8bwEi/r0T6
+ ckEqUt6uP4zoABVsZ3g==
+X-Proofpoint-ORIG-GUID: QWEx8aAT5umSuz5xb05r_cPUUs24C2KV
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-25_04,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 priorityscore=1501 adultscore=0 clxscore=1015
+ lowpriorityscore=0 spamscore=0 phishscore=0 suspectscore=0 bulkscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612250054
 
-Hi,
+On 12/25/2026 2:26 PM, Jiangtian Feng wrote:
+> policy_set_boost() updates boost_freq_req from policy->cpuinfo.max_freq
+> after invoking the driver's set_boost() callback.  For drivers using
+> cpufreq_boost_set_sw(), that callback calls
+> cpufreq_frequency_table_cpuinfo(), which only raises cpuinfo.max_freq
+> (to preserve driver-set values above the table maximum, as introduced
+> by 538b0188da46).  After boost is disabled, cpuinfo.max_freq therefore
+> still holds the previous boost ceiling, so boost_freq_req is updated
+> to the stale boost value instead of the non-boost maximum.
+> 
+> On a subsequent limit refresh, cpufreq_set_policy() reads the aggregated
+> QoS maximum (which includes boost_freq_req) and can restore policy->max
+> to the boost ceiling even though boost is now disabled.
+> 
+> For cpufreq_boost_set_sw() users, compute the boost ceiling directly
+> from the frequency table when boost entries are present, instead of
+> trusting the one-way-guarded cpuinfo.max_freq.  On enable, use the
+> highest table frequency (including boost entries); on disable, use the
+> highest non-boost frequency.  When no non-boost entries exist (all-boost
+> table), fall back to the full table maximum.  Policies with a private
+> set_boost() callback, without a frequency table, or without boost
+> entries keep using cpuinfo.max_freq, preserving the behavior of CPPC,
+> amd-pstate and acpi-cpufreq (MSR).
+> 
+> This is an alternative implementation of the fix proposed by Ananthu C V
+> in the schedutil boost-frequency series, without adding a max_base_freq
+> field to struct cpufreq_cpuinfo.
 
-(Resending as plain text, the stable list rejected my first mail.)
+This duplicates Ananthu's v6 1/3 [1]: it fixes the same bug, under the
+same Fixes tag.
 
-Please consider this mainline commit for 7.4.y and 7.3.y:
+It also misses rcpufreq_dt, whose ->set_boost is a Rust trampoline
+rather than cpufreq_boost_set_sw(), so the bug remains there.
 
-  d19964f7f9128c3df499c8ce603991ee23163468
-  ("drm/amd/display: reject invalid per-mode FreeSync timing")
+So I think this can be dropped.
 
-It fixes a regression from e4dca268eea6 ("drm/amd/display: Restore
-FreeSync VCP code check for HDMI/PCON sinks"), which is in v7.4 and was
-backported to 7.3.y as 69c40b908412 (first released in 7.3.6). The fix
-has a Fixes: tag for that commit, but it is not in 7.3.11.
 
-The regression: FreeSync/VRR is no longer available on HDMI displays
-whose EDID has no FreeSync VCP code. My TV (Samsung QN90C, AMD VSDB
-version 2, 48-144 Hz) is affected on an RX 5600 XT (Navi 10) over native
-HDMI.
+[1] 
+https://lore.kernel.org/all/20261224-schedutil-boost-frequency-handling-v6-0-25e79e59ffb1@oss.qualcomm.com/
 
-HDMI connector vrr_capable property on the same system:
 
-  6.18.68 (CachyOS LTS)              1
-  7.3.10  (Arch)                     0
-  7.4     (kernel.org, unpatched)    0
-  7.4     + d19964f7f912             1
 
-The commit applies to v7.4 and v7.3.11 with offsets and some fuzz in
-amdgpu_dm_freesync.c. I compiled and tested it on 7.4 only. With it, VRR
-turns on in a fullscreen game and the refresh rate varies again (60 to
-75 Hz measured from the vblank counter, in a 144 Hz mode).
+> 
+> Link: https://lore.kernel.org/all/20260929-schedutil-boost-frequency-handling-v3-2-68de169498c7@oss.qualcomm.com/
+> Fixes: 6e39ba4e5a82 ("cpufreq: Add boost_freq_req QoS request")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+> ---
+> Validation:
+> - Build: W=1 drivers/cpufreq/cpufreq.o on ARM64, no warnings.
+> - Direct production-function A/B harness (56 checks):
+>    - Base arm: boost_freq_req stays at 3000000 and policy.max resurrects
+>      to 3000000 after mixed-table boost disable (2 failures).
+>    - Fixed arm: 28/28 PASS, covering mixed-table enable/disable/refresh,
+>      user-cap interaction, no-boost-table, CPPC-like no-table,
+>      private-callback preservation and all-boost disable failure paths.
+> - Independent adversarial review: no Critical/High findings.
+> 
+>   drivers/cpufreq/cpufreq.c | 38 +++++++++++++++++++++++++++++++++++++-
+>   1 file changed, 37 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+> index 48b2ccaa8c0b..f20d00fd325b 100644
+> --- a/drivers/cpufreq/cpufreq.c
+> +++ b/drivers/cpufreq/cpufreq.c
+> @@ -581,6 +581,7 @@ static ssize_t show_local_boost(struct cpufreq_policy *policy, char *buf)
+>   
+>   static int policy_set_boost(struct cpufreq_policy *policy, bool enable)
+>   {
+> +	unsigned int max_freq;
+>   	int ret;
+>   
+>   	lockdep_assert_held_write(&policy->rwsem);
+> @@ -596,7 +597,42 @@ static int policy_set_boost(struct cpufreq_policy *policy, bool enable)
+>   		return ret;
+>   	}
+>   
+> -	ret = freq_qos_update_request(&policy->boost_freq_req, policy->cpuinfo.max_freq);
+> +	if (cpufreq_driver->set_boost == cpufreq_boost_set_sw &&
 
-More details: https://github.com/CachyOS/linux-cachyos/issues/1267
+The "set_boost == cpufreq_boost_set_sw" check misses rcpufreq_dt.
 
-Thanks,
-Gunnar Peiter Batschauer
+
+> +	    policy->freq_table) {
+> +		struct cpufreq_frequency_table *pos;
+> +		unsigned int max_base = 0, max_all = 0;
+> +		bool has_boost = false;
+> +
+> +		/*
+> +		 * cpufreq_boost_set_sw() updates cpuinfo.max_freq via
+> +		 * cpufreq_frequency_table_cpuinfo(), which only raises
+> +		 * the field to preserve driver-set values above the
+> +		 * table maximum.  After boost disable the field may
+> +		 * therefore still hold the previous boost ceiling.
+> +		 * Compute the correct ceiling from the table instead.
+> +		 */
+> +		cpufreq_for_each_valid_entry(pos, policy->freq_table) {
+> +			if (pos->flags & CPUFREQ_BOOST_FREQ)
+> +				has_boost = true;
+> +			if (pos->frequency > max_all)
+> +				max_all = pos->frequency;
+> +			if (!(pos->flags & CPUFREQ_BOOST_FREQ) &&
+> +			    pos->frequency > max_base)
+> +				max_base = pos->frequency;
+> +		}
+> +
+> +		if (has_boost) {
+> +			max_freq = enable ? max_all : max_base;
+> +			if (!max_freq)
+> +				max_freq = max_all;
+> +		} else {
+> +			max_freq = policy->cpuinfo.max_freq;
+> +		}
+> +	} else {
+> +		max_freq = policy->cpuinfo.max_freq;
+> +	}
+> +
+> +	ret = freq_qos_update_request(&policy->boost_freq_req, max_freq);
+>   	if (ret < 0) {
+>   		policy->boost_enabled = !policy->boost_enabled;
+>   		cpufreq_driver->set_boost(policy, policy->boost_enabled);
+
+
+-- 
+Thx and BRs,
+Zhongqiu Han
