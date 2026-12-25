@@ -1,57 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798186048;
-	b=wsslD3w4hTsXubupRPCEXFspD9sY0iFVNIq/zVF43xt5dXtAmDQU9kJbh4Qzh/HMp2VY
-	 q0tOIJkLP+DQzWAZQf/hQmC74GLkjB9bnoQTqt4jvWdDmbCmx5pG8yfdqeu/pB0KVDRHE
-	 qeEeETXsUbd3SZJWa3+KwcdOnS6Bcq/8/d2I1uieniWRAZrfuL/z8uhFLRA9CrcCNMsyF
-	 zhPko92l/w+m21zTYUoQzW2x1T4Q2Lf/vH2vpmhy+M4VDh3FHrm50R49X/e/t66Q0EiwM
-	 uQHj3n5wY2AF1BDWqLJlNptWpMj8kmXlOyNIpWW/EyVOlGqiNrhTezgj+gM7YBALFiA==
+	t=1798186935;
+	b=B4OhwIiJHPvV/DG7uYqdtYgw58NeLsRsrx8kkPi9jtzvGJeW81aJlBMqZwCIif2iJ/Xw
+	 fOvRqP+5KDEwMJnIlKCNsx0kJNoPShi6ByAP+BIoB/8V6HLU2ldGX0ymUOSRKCn+H54lx
+	 PeuuqhF6Nu4bH2P9tdWJsDadT0+Bcxf5o5XdBPHMW+XRDy0JxP8KrI3A7vmQRaQW30/XJ
+	 YHIQe8d/aaQoVgODafwiCzLHVhFJSt8vy07T0t3wJ5SS/M7ugWtq8Wyu2WCwsEg/w1PNN
+	 G1omhL0cFYdglbfvWO46ehgZV4wRCbI4yKSAashzbzyMdizRhvxc9KUirmhpnCK/hDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798186048;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=GZ7sKRXw128WreNuXMSccTkSUbeMDhSro/4oEypOpuY=;
-	b=w9ih/KhLfoQ1Jk1GwKAIXOFg+p8jTuAsF7ito76EhsOUB/N2X4/8ut8NU1wAFJS1++42
-	 Eo3PXEg9KRNR/YHc8XDBpcmnIZS1ajgIXyOHKdjeBu4OC69Rt03y4FshAJqnR5icG286I
-	 ekVJOgQb8QrEgbzPE0kO3idsCcoRwvBvUzk43kRdfR1BvWnrFHw1eef1TsS256xBOvFrL
-	 offkFtZy0ar0SUm8RHl9XN0pZ9upKbCC9GR/6yUmFLOvH3ImyYsc5GP1NbIMxNHU+uTaC
-	 bU8YI4XelY45Oe9whx6roC12B9vhcFl2mmXI9PDIgOpQFk4Iv59BaKEfIwWG9x+zFNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798186935;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=B6IYjigIBFHvRKhCc1L+X9O+3XcLu1i7L9tIqVqCz5U=;
+	b=EotWxZCbyWYTfEubluWfHVwf9Ejd94lk1qrwXWw9sausaj7+clbPDNr5QRaCRj8HKfRz
+	 wNJzDz/IloWkJ2XQq8344JhpJvr6n5VgpByWzTdan/vZohXBUlUWUgWs7T+AGTq+FXpsU
+	 VUSDsMPipQtXbiMoxlNmkgB7JdmBIngIqkxYzXyKAcwLdZI8eHi/CZNbiGUWDfWYO+imj
+	 TrKCge9boA+1U2yB2GEOpEvE6Leuc+IogJgGZOsaUj5B+ECsTXHyeYJNlznIP2iW533O6
+	 5pRXJM8Bp4a/QCrSb2saseQyRT5ib+uejYvt4wdoiSmNNNqTlFFvm8NimEui9GmWVUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=c7N+UwjF;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mgRDoduq;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5953606A31A;
-	Fri, 25 Dec 2026 08:07:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5953606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30074606A320
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 08:22:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30074606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=c7N+UwjF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=GZ7sKRXw128WreNuXMSccTkSUbeMDhSro/4oEypOpuY=;
-	b=c7N+UwjFmkVWAIUH3hiVVO9fufpxacPNQeNqSHoLFYSIhHLhApWdB83g2MMTLn
-	L1UAWWI0JnBmkY3EEYfkRqXQjSofmkPjEUMA1u2dneEOHtOqJmPQX2JVDHwPBN9K
-	+9GPVZSacmld9JJ1yJQt6B/yjfrdMcXZhzB+wK/WGxJQc=
-Received: from linux-media-ov8858-submit.eml (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD31SIVJC5rpD69RA--.431S2;
-	Fri, 25 Dec 2026 16:06:45 +0800 (CST)
-From: Sun Xiaoyi <sunxiaoyinjust@163.com>
-To: linux-media@vger.kernel.org
-Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
-    Nicholas Roth <nicholas@rothemail.net>,
-    Sakari Ailus <sakari.ailus@linux.intel.com>,
-    Mauro Carvalho Chehab <mchehab@kernel.org>,
-    stable@vger.kernel.org
-Subject: [PATCH] media: i2c: ov8858: Update the exposure range on mode changes
-Date: Fri, 25 Dec 2026 16:04:27 +0800
-Message-ID: <20261225080427.9c4ce4cfb9-1-sunxiaoyinjust@163.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mgRDoduq
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f76f7542edso24713785ad.1
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 00:22:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798186934; x=1798791734; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=B6IYjigIBFHvRKhCc1L+X9O+3XcLu1i7L9tIqVqCz5U=;
+        b=mgRDoduqXBy6VSRf+p+oaXr/5aLszHXDU1QO3v1uNoLpDiiEfcryph4oQD78jihCUV
+         c4o2dulJ/0+1p9d/+AsSZmhnPehwGtMoazRKcHVHYpwrlhIkWDQAa3q5gIOKRe2tMCYP
+         awJJyfBtiGAphPprVNlcu6AKyA6iXuX/25P00neEI69z0NVoj9y8NFNyGNrMFeVVtYm5
+         yF2b9NGG3hGXyjksya0B6N6bSHKSxgLwTMbP4RqeR2X7pjtAMY/95e4gUgUHspbAGOfa
+         zhNQGqxdpwfXE/fumJv1qJ+OnQYg63A5hZyTivSNOz5I40cKl2N4NkUXrQLBR3kLGC2B
+         PZ7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798186934; x=1798791734;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=B6IYjigIBFHvRKhCc1L+X9O+3XcLu1i7L9tIqVqCz5U=;
+        b=pRPmtJYWOWChZMAUcMNzbL6lrni3FP9lIMjPWmJLF/3dYMoYWrYZH2rfdRxmE6YXMv
+         H0uzIRBzzOvoNRoBHtT5fo6/4YAVppuH5IqMN5u9jeBVkQy3OSdwy19BK9vaoolOkmNK
+         0nmBLfXsbgthinRGuLmDb03pPfYwAf16PradWws9NYWP5Rs+CQnxOqvml/Bq7wpxV+TN
+         pkRhzVB0Apkk96a5746btb3vDfYXLaBk2wtINBpk6xP5sKq/Ba9KvBPhk80XovcybnOF
+         XU8fTD5qU2t3QFCE4Y7fuHF48XJ9gMX1jRK7M29h4LQP8hABHolZANpyJHgcYJqTHRRd
+         o6Sw==
+X-Forwarded-Encrypted: i=1; AL+hErGCRWDysTrJtv3sQvzL19yvSSnQ8Z6JqsHQanM/hq3mGuwOM8CALQeZsppxtr9bbv1Buu1zjO4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG++3zwNbYopnPYUOd5ZgpOb8GHYbjHBaUVRnTsT9X9zuZpbsFE
+	BuTuWfJlN8El6VHsTibUlT5Zsv02BcZnGTo0brsRLhTGvyJ3CqGXydw=
+X-Gm-Gg: AZFdTZdygsZSa5ZueYF+9JNHLh2zsqHhXnHq2wg7HaILCeWe8l+rgszmL2N+AW/uDms
+	cnEtGRU66eELqCRP9GPaVwM4ycyXoHjUbkVfVW539Cm+6t/p47bPYpIYRQrfRF7rBlyGCBIMApB
+	zlHYPYrsT2VQZpUwBqTIhtAu5bSRRDXJY5mvO0AzRbZeZ+AYcui9KM/g9CcrEjGSJt5e6+0N7Nh
+	UvO8CSNQyvhbWiVK3eljQWVQ2/ZBvGbtRtVfCyuF+W6JneHT7fIJk7naZhvpvkOoLV1+mRR07pA
+	g10V+iZN3X37Fc/9zScD8jOWWgcH1RRN0NMeGOoR/fYUGwkwwm0ZJ6x4COLeRXvRkFFP/W7LJdq
+	PfeJYci31UkboBz2CW3sB6OnTf3eWnNMOpAWVenO7v0dUS94sfDSu58U1ib6eKa5ELf8yrxBGVl
+	sc32gqCM+R0V3bxyCYiS0sQFnILoKqrNBR4RTnxkrvUb5sSMVYuMMNz6YdE81L+2K8OFS0LS3Jw
+	ZRjVaINIIAlJq+1sGuEMnTYBPC9fnCCSz6LAUWSa5gARqq2TdkhHuRQhZ+ke4dZMP8FF1/W6jJQ
+	9PbqGWLVHzH1WcbOM6VccM4eq9YORWjQKh08PcbyQeujny7BVDrVIKkhd1tQeaoYs0A/5VS+N94
+	=
+X-Received: by 2002:a17:903:230f:b0:2f7:1d93:623a with SMTP id d9443c01a7336-2f7723824c7mr92547715ad.52.1798186934245;
+        Fri, 25 Dec 2026 00:22:14 -0800 (PST)
+Received: from main-desktop ([49.216.225.133])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f72cf31eaesm103693725ad.17.2026.12.25.00.22.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 00:22:13 -0800 (PST)
+From: Jhong-Ken Chen <kenny.kuo.fs@gmail.com>
+To: johannes@sipsolutions.net
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jhong-Ken Chen <kenny.kuo.fs@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH wireless] wifi: mac80211: don't build A-MSDUs on slow-path frames
+Date: Fri, 25 Dec 2026 16:21:44 +0800
+Message-ID: <20261225082144.553604-1-kenny.kuo.fs@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,87 +97,74 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:_____wD31SIVJC5rpD69RA--.431S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWw4ftryDWFWDCFWruw4rXwb_yoW5Cr1rpr
-	sayF1YyryUWrW7Xa17Xw4xJF1Yvas5GFsrGr1vyan8ur4agr12yryxKan8AFyDKr93Aa47
-	Z3Z0yrWxCanF9w7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcb18UUUUU=
-X-CM-SenderInfo: xvxq5xpdr1x0hmxv3qqrwthudrp/xtbCzhV0tmsuJBWTDgAA3w
+Content-Transfer-Encoding: 8bit
 
-Switching from 3264x2448 to 1632x1224 leaves the exposure limit at
-2468 lines. With 24 lines of vertical blanking, the new limit should
-be 1224 + 24 - 4 = 1244 lines.
+ieee80211_amsdu_aggregate() appends to the last queued frame of a flow
+and assumes that the header of that frame has the length given by
+fast_tx->hdr_len. This isn't true if the frame was queued by the slow
+path: fast_tx->hdr_len includes the space for the IV, but on the slow
+path the IV is only inserted by the encrypt handler after dequeue.
 
-ov8858_set_fmt() updates the VBLANK range, but relies on the VBLANK
-control callback to update the exposure range. The current VBLANK
-value of 24 is still valid in the smaller mode, so the control core
-keeps it and does not call ov8858_set_ctrl().
+Both kinds of frames can meet in one flow queue when a station leaves
+powersave. fast_tx is cleared while it sleeps, so its frames are queued
+by the slow path, and further data can arrive on the fast path after it
+wakes up, but before the driver has emptied the queue.
 
-Update the exposure range explicitly after adjusting VBLANK for the
-active format. Use the new mode's height and the resulting VBLANK
-value to compute the maximum. Also use the new mode's default
-exposure, as the old default of 2464 lines exceeds the new maximum.
+ieee80211_amsdu_prepare_head() then puts the first subframe header 8
+bytes too far (with CCMP), behind the LLC/SNAP header. The receiver
+takes the SNAP header for the DA, and the last two bytes of the real DA
+for the subframe length.
 
-Fixes: e14d3ac81bd2 ("media: i2c: Add driver for OmniVision OV8858")
+This was seen with rtw88 (RTL8822BE) in AP mode. A Pixel 6a acknowledges
+such frames and drops them, so their data is lost. A Pixel 10 that gets a
+large one (2296 bytes; 1504 bytes did no harm) stops receiving anything,
+including beacons, although it still acknowledges frames. It typically
+loses its connection about 50 seconds later.
+
+Only aggregate onto frames that were queued by the fast path.
+
+The cause was found and the patch and this description were written with
+Claude Opus 5.6, from a capture of the transmitted frames taken during a
+stall.
+
+Fixes: bb42f2d13ffc ("mac80211: Move reorder-sensitive TX handlers to after TXQ dequeue")
 Cc: stable@vger.kernel.org
-Signed-off-by: Sun Xiaoyi <sunxiaoyinjust@163.com>
+Assisted-by: LLM
+Signed-off-by: Jhong-Ken Chen <kenny.kuo.fs@gmail.com>
 ---
-Tested on an RK3568 with a two-lane OV8858 R2A using V4L2 subdevice
-format and control ioctls on Linux 7cd8495c0f16 with and without
-this patch. A temporary bridge exposed the sensor subdevice node.
+Tested on 7.3.10 with an RTL8822BE AP (CCMP) and a Pixel 10, with bursts
+of small UDP packets forwarded to the phone as it wakes up, 25 seconds
+per run, and a monitor interface on the AP:
 
-An ACTIVE request for 1920x1080 selected 1632x1224 in both cases.
-The table shows exposure control values in lines with VBLANK at 24.
+  before: 28 malformed A-MSDUs in one run, the phone stopped receiving
+  after:  none in three runs (about 17800 good A-MSDUs), and none in one
+          run with a Pixel 6a (about 8500 good A-MSDUs)
 
-                  Maximum   Default   Current
-  Before             2468      2464      2464
-  After              1244      1232      1244
+Injecting a single A-MSDU with the same wrong layout also stops the Pixel
+10, while a correct one of the same size doesn't. The patch was not run on
+wireless.git itself, but the changed function is the same there. I can
+send the reproducer on request.
 
-Additional checks on the patched kernel
+ net/mac80211/tx.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-- With VBLANK set to 100, switching to 1632x1224 preserved an
-  exposure of 1000 lines. Repeating the switch with 1321 lines
-  clamped the exposure to 1320.
-- Switching back to 3264x2448 raised VBLANK from 20 to 24 and
-  restored the exposure maximum to 2468 and the default to 2464.
-- At the maximum frame length of 32767 lines, both modes reported
-  a maximum exposure of 32763 lines.
-- VBLANK requests one line outside each mode's range were clamped
-  to the nearest limit. TRY left the active controls unchanged.
-
-Runtime PM reported the sensor as suspended. Streaming and actual
-exposure were not tested.
-
- drivers/media/i2c/ov8858.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/media/i2c/ov8858.c b/drivers/media/i2c/ov8858.c
-index 97448fa75a26..7f9ee57f3455 100644
---- a/drivers/media/i2c/ov8858.c
-+++ b/drivers/media/i2c/ov8858.c
-@@ -1416,7 +1416,7 @@ static int ov8858_set_fmt(struct v4l2_subdev *sd,
- {
- 	struct ov8858 *ov8858 = sd_to_ov8858(sd);
- 	const struct ov8858_mode *mode;
--	s64 h_blank, vblank_def;
-+	s64 h_blank, vblank_def, exposure_max;
+diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
+index 77d0325..200540f 100644
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -3607,6 +3607,13 @@ static bool ieee80211_amsdu_aggregate(struct ieee80211_sub_if_data *sdata,
+ 	if (!head || skb_is_gso(head))
+ 		goto out;
  
- 	mode = v4l2_find_nearest_size(ov8858_modes, ARRAY_SIZE(ov8858_modes),
- 				      width, height, fmt->format.width,
-@@ -1443,7 +1443,12 @@ static int ov8858_set_fmt(struct v4l2_subdev *sd,
- 				 OV8858_VTS_MAX - mode->height, 1,
- 				 vblank_def);
++	/* A frame queued by the slow path (e.g. while the station slept) has
++	 * no room for the IV yet, so fast_tx->hdr_len doesn't fit it.
++	 */
++	if (!(IEEE80211_SKB_CB(head)->control.flags &
++	      IEEE80211_TX_CTRL_FAST_XMIT))
++		goto out;
++
+ 	orig_truesize = head->truesize;
+ 	orig_len = head->len;
  
--	return 0;
-+	/* The frame height can change without a change in VBLANK. */
-+	exposure_max = mode->height + ov8858->vblank->val -
-+		       OV8858_EXPOSURE_MARGIN;
-+	return __v4l2_ctrl_modify_range(ov8858->exposure, OV8858_EXPOSURE_MIN,
-+					exposure_max, OV8858_EXPOSURE_STEP,
-+					mode->exp_def);
- }
- 
- static int ov8858_enum_frame_sizes(struct v4l2_subdev *sd,
 
+base-commit: f6d1bb828be5f391126146200bc99f4b4ad0fee3
