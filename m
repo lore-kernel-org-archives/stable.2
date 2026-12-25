@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798228708;
-	b=DciCGK/uYLS/1YelLgxbh9PgJqZ3zzIZxmOytmkYWxY0OcD94qbEiMnHvAHoJaP3FGED
-	 QnVQ6H9kjTeE3f03S5KiZGiZUNYrygItjg7XNKS3W6/5QroZ+y0prOKotpsbmBNdiDHam
-	 g4F6cmXNTDYfvgbl7kmsWV0ZjKjoxLDzAG6MRt6EJ/rvANpHOZ4+lTZ/q2gm3gdxKHfXk
-	 mhQW4lcFmKXBhkNruyjx2t1q1EgEz3j9b+X116Qg/DS93Hp5GGx/p1Tl5fQXaEDR/JUia
-	 lQuSLQuaSI5sMDYap34wv8o31FMGosd3cYjQyUpM0TAq0lCKjzAX6TD1SidviAeFe0w==
+	t=1798228711;
+	b=dW8xuxtNCu6fzlL++8f+UCxqZq9aZDnKgXN4LV9PGB47vdVz24iXMMqp/wct3Dkp0ZCF
+	 KYvCrdjALQqtUhgnRGL0N+bsayFYtI5UyU2QYZO7yDzcrGuQ3Hy9YkM8bQWhGSaD+qSB9
+	 bogoatDWV7zcQS9ThhdqcvG97crw4YcY60wbC9pVtunk50NDY++980FNgnCCohAsWqlv0
+	 WkrMZAu3SV6ROps4a9nz42E1FzEYId3vm9CxyuGOodrfLG/37t/Xdoad0vpSDhnKFPQbL
+	 kMw8Bn5cbrgSSRYnNLDykfP9qvZkaRA0laytxVZDpaQlpBHmst+wgKk6hC+XPBHUzDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798228708;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798228711;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=iX13pKfqME82kuB31sOz4iqUNs80g49YzUuSuIbIwCI=;
-	b=o0pWa5mqXnpP1j9qXNjs8kShGVGXVPqVDUHHYeCgYRxyTjQ5FVAu2ecBVEUCu3ndqzfs
-	 w5wF1vYGwxJ6leDS5r1fsL8xQqT8lkq0Kfn2r058gb1IGN4mSGVReBCvITHYJ5hYyvqrg
-	 ixBL6H9QMIIWApEx+czKlImpuhoVXrtIQlg6aNCfl33gxHQ+mn5345AWW4eMlqR8ujZ2p
-	 0aWwlGFKZA8bT1660S9obKxrUBv+ez5KAUp3T7M7b3dSUW00Em9TZr4GHZNpSRWoo/Isa
-	 PDKhbk8yFOJFYUm94WRIdeD139Til1aXhKdhrjvzt9YBJC0ICVbwoYLHjalG5+Lgmgg==
+	bh=PqgwapPPF0uHa2HrBkZ6rrhY4ucwqdGGp02jNB6gdlg=;
+	b=Ka5RCsoJzNQvMxjk/D4KV9hl9dWxzJ4GAFlU4phhaTqn3S1L2jKF0kTBsyCbJ7jwQo0c
+	 sz2mu1vXZ0ISZAQc4fw74W8F3KFZ7BRHaQTvzuqh2u89KEw1t3n/zMnU/XxLTaEoppnMC
+	 uDIkQ15qMFNWyRMCygmrEfUMPV6JGGkHZozustIX8LZ2K2bsyZq9AdypjnmSCmr3vXWFv
+	 TEdETytDJDxcvqb2CutczcU2bdITL0bqL0XIQCNpPneIPgx1p9p3+rsfatPlLdOwBIedJ
+	 onvKw/miOMdZ9UFYXSyEoJPDUaYXr4WNkVh7dXzr3UW2PGXrZreiv9oSBh3RdA5dR2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RnKyCGq7;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmJlDdAd;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D7B606A320
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:58:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95D7B606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 647E7606A31F
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:58:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 647E7606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RnKyCGq7
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3bb7f66702fso1683379a91.2
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 11:58:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmJlDdAd
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce3f051738eso2215965a12.2
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 11:58:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798228708; x=1798833508; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798228711; x=1798833511; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=iX13pKfqME82kuB31sOz4iqUNs80g49YzUuSuIbIwCI=;
-        b=RnKyCGq75COXyG5prR5YRH0NadCQSjjGuHpEI/k/3LVyaVf5r0Vu+rOuchwwNU0/KJ
-         xU/LJjPJLfa2E4mM18cH95Nyf61jnEO/aRwoJjgbIldUHLkkLm1qEleYLSFo+Z3VKaDI
-         pZ8fL8nhCdFW63hmxlH07iQxGAnayn4NKL4FBeHBhJxKfNzL3Slw2/6LfsuyUDDBqCNm
-         D4c2LluJWZxKzpBLY8jXHfkcuy9A3BPhgMmRTt6ThglpyPrZ03Fu71oxh+EgwIKvHDD4
-         az/caQ8U86W2z0UDgSlTVsyxKP587k3y2VY39FTOE0AGv4cXnTJPsC3M7dsetFvJokic
-         g8RQ==
+        bh=PqgwapPPF0uHa2HrBkZ6rrhY4ucwqdGGp02jNB6gdlg=;
+        b=ZmJlDdAdtBcUgyn2lEYjp+/gQLJX59HAEOmT5Bb+7w8Ar26AMFmIuRqptYiinojLGe
+         wjbmGupd0/+3Wt0w+URXGZUmq719DqxrGe54CJpneqTTs0HV5gmLZ4CgQISRAbdMdbDb
+         Xpdp/bN/ITEfYkfp9F+mMnRhDKHa0vIKJnKczv5BeUxPoGlVV5xBTAJKCoHyXX3i4Skx
+         6vNINeIlg7nHCzswY7+eZoBatgft7YK5w98/eICRkox6/nmL4zTUifJrQ7WaKypPVvqU
+         JUzn96AVvWWkmxLEFRqtvKwHZGzzbF/0/lf4Z540wfkImv3e47VTc0WIojGvJ1iHGmJ0
+         m7+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798228708; x=1798833508;
+        d=1e100.net; s=20260707; t=1798228711; x=1798833511;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iX13pKfqME82kuB31sOz4iqUNs80g49YzUuSuIbIwCI=;
-        b=SAOLzR2A6X3pBkYmLG8WyrKUDITCA9+dScwSq/A3/h4UYQfjiyllzThjrol2l+s604
-         vgnvw5foRx8E9Bs6ZPpBJcxCEC5/8hhszewUOvJJr7vGthxH5Xi0LOgLGyOv1N9YccyL
-         feg3VtFSQTpUe4jBwFSk69OrOwt7GWcVmfxec/xJmjWnXpuWTz7NpWM2rhsKZWYHNITV
-         JQMpiTEhGQmiOkfO18VzOksK4BGavWM7Q7UEDQ4e6KXmdiCzix+1tvOaEsMGR4zwJVBT
-         mipVAkHxcyHR2Q/lDhNjZ4obK0kpfmMCNPrNsdjBwI0+yQv5yTHPXXeJR1WoM67EGf4p
-         rnyQ==
-X-Forwarded-Encrypted: i=1; AL+hErGmUIEkiX0yEtnCp/Ck7b8vbRHmlD7h/rtBOMkg00VVyO6d8r3KshvaByF2vApgcILndrBI6zI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9306MkUs/88BuNL4QvC+xpmWjkECW8YMNdBO92GKzhw68g2Cf
-	DsrxVmqmnq3v0nOBkMPngc6+DSrJR5oZnJ5sakNfztGHlCmALbRUYf8=
-X-Gm-Gg: AZFdTZftOz4/SrhKgatl9QLQXmYgoNWb8WhVDtzJx5emOpoaJPk5/WrbDNmXYccfjtl
-	ofEwexmiZh9QGZb+Nce9rimky2kToHkaXbR83VXe2WHmeKQ7uQcne4UP30GUJL+j+56NBXF7Q12
-	xj+mGWde2agizb4lDZaM2O3SZy26RORfm+w7lPBzaSNrLyZjz0CMFiun9bhNq2XHpsdu0lfV2eh
-	QxTKod7Jm9JKNyi/ETDy/AqLTgR6GOymH7924zZ7VhgP8E7nO7Sxy1cZIP723dfkb4Gac5GLCdE
-	NES2/mxQ7WtoSwWKiLAghGCRS3wnTm91U6kfhwV1kYieC+UwjQt9fpGtFOnysBL8t7winjpOX+t
-	LlOvfT53XoQU5G7kIPUAoObxvNXmd18+YhQmJS2QakFSUUVEoBPXBiSijt0KwEyt0GCNn42FdKH
-	nKkfUJjk81x7fs4qR0edFYBkAqP2C1jJtyHsKF2UX4k5HGtxcCXSPUsCcqgZCvCtyjecEfL42Kb
-	369m3/Q5aR2YrW968RwDMsjQRXLcP5ig9uW1tEfVYzFsvvjjEIgQDJNX+8BOgMEARzaItyp0nCj
-	CJyN6r4j6/8DxfqTSpU8jj4M1BAR1FQ6TSRu9VgROkgSpb/6Q77Xfc1zpCQFXwuYYtML8PZLr3i
-	TmCFtG37Qpk4Ht6jVgDCJx+q8Q/QI+5A=
-X-Received: by 2002:a17:90b:58cc:b0:3bb:fd77:b9ee with SMTP id 98e67ed59e1d1-3bbfd77bd64mr5829934a91.45.1798228707920;
-        Fri, 25 Dec 2026 11:58:27 -0800 (PST)
+        bh=PqgwapPPF0uHa2HrBkZ6rrhY4ucwqdGGp02jNB6gdlg=;
+        b=H5+2PkFGOQfZFKIR+3pMNfOOw1k/DcDSx6kOVb25H6avSwMP3DTbirKAwejpp+AQ6n
+         atpCJh4zfaQoeJDpdFsQuGomoiwxFHeqvgPoQVmN38TDCagBw9AiB5XL89goIzhOQFW+
+         RtALFFuCX34sAXSUcePEb2Qk+PefXUigXXpbPhI+CaZRYfCL0OzVBzkc5C+E//4sbgqt
+         HwmfMGj+y24JlV3U/CQKsPrmKixp++Cd+zBDbh6HIhwd07LOCW+dltwBq/TIMUa1T3Ga
+         XXzWy8KmRR+7hxDpyE4YmcuhU7IS6N3N9W76x7e8JZaCK23eRbJ/w1rijgwEcLiqjlhq
+         /PYw==
+X-Forwarded-Encrypted: i=1; AL+hErHi9E1u/7QBIweRwsKC2brHv9o9GWu6EU6MkNdRrhfXmprjc/6QD67DYARQXbbu7Cu+u4LkSfc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBZICOzr+bupJLiJXq4p2F/IOoIQip170ril+HfFfTQC4mTc6t
+	S10pynk5ys/Ozi2rmzZRjPcCOQ9AlljqYaO27ADus3b41e2aYKh74Iw8Z7RnsS8ERIJZoqk=
+X-Gm-Gg: AZFdTZeSlzku9ReIokqgJNzVKdelyJHlLJiQeEQaTu3p6hgkF9amRmUhfO8GuxaWgCh
+	B8L6gFGcOI4tnINB6KjC2ZNIgAgX4BGVatbUyQGticwl1vnj6OncQs2FSboQ8Uu+AVCPuKuAlgn
+	hmHhVbjSdNEkdx2ZiwVXHzjPBie4Z6qdVpWglNbuZ+i0iNtyAgFwg6B+PZVBy1FxTewOiHdUYK+
+	WlONQ+i5ecAEL/2FyRTOa4367z0HQFD4N1mx765yyOAjTw/L09DYanvZS6sPHPsrkkqAPhQF7Xa
+	eTdxOCJ6aI23g8IgobxQHSbZ/DedusOa46Gz+5H22/c5m25DkomdJFaz3aZ2ohTwqPqpymmokja
+	J4DGPMoc5OW4VPXUlnQSXe/TFGBntCBHxUhB9PccdYWm0dfLPk/T8EmcxqF3YNG2GYucXfBUrFK
+	oxDpQlKtnpfXmrWInBV72GZ6o9uosOZ7RyahQVvAA+xmL/An81DJLTEhLrQQG8LO/rCoBpMhyFu
+	Y4WUefbDCiuWpEWk7ttP+hCkxCBxwTBz/hZfSFS5TkRProRvTIl1fdxZihmY6/e/S74TSZs7A+t
+	T28G6D4h3vKfadhmpG+LvUVyPTBMjZsvecw6Fyg9nUKCfRId8FP0fZtjsj+n4C1vfpvhBvzJmcV
+	m//JwTUDW7kDGYmNzGeVS68QKP72JyP9o
+X-Received: by 2002:a05:6a20:7f8f:b0:41c:35da:cd4 with SMTP id adf61e73a8af0-430dda1962bmr11421190637.60.1798228710601;
+        Fri, 25 Dec 2026 11:58:30 -0800 (PST)
 Received: from [127.0.0.1] (ec2-44-250-209-150.us-west-2.compute.amazonaws.com. [44.250.209.150])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6f38fab0sm29160058a91.1.2026.12.25.11.58.27
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143acbsm15506990a12.11.2026.12.25.11.58.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 11:58:27 -0800 (PST)
+        Fri, 25 Dec 2026 11:58:30 -0800 (PST)
 From: Ibrahim Zein <zeroxjacks@gmail.com>
 To: gregkh@linuxfoundation.org
 Cc: linux-usb@vger.kernel.org, Neill Kapron <nkapron@google.com>, stable@vger.kernel.org
-Subject: [PATCH v4 3/4] usb: gadget: f_printer: clear the receive request that unbind frees
+Subject: [PATCH v4 4/4] usb: gadget: f_printer: report the disconnect to pollers
 Date: Fri, 25 Dec 2026 21:58:19 +0200
-Message-ID: <1798228699.9063-4-zeroxjacks@gmail.com>
+Message-ID: <1798228699.4490-5-zeroxjacks@gmail.com>
 In-Reply-To: <1798228699.3530-1-zeroxjacks@gmail.com>
 References: <1798224336.9820-1-zeroxjacks@gmail.com> <1798228699.3530-1-zeroxjacks@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
@@ -100,82 +100,82 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-printer_func_unbind() frees dev->current_rx_req but leaves the pointer,
-dev->current_rx_bytes and dev->current_rx_buf in the printer_dev, and
-configfs keeps that structure across an unbind for the next bind.  A
-read that stops with data left in the buffer, on a short copy or at the
-end of the loop, leaves all three set, so the first read after a rebind
-takes the freed request and the stale count, finds data that no longer
-exists, and copies to userspace from the freed buffer before adding the
-freed request to rx_reqs.
+printer_poll() tests dev->interface before it registers with poll_wait(),
+and the status it returns after that is built from the lists alone.  The
+interface can go away in between, with dev->lock dropped, so this call
+can report a device that can no longer be written to as writable, and
+the write that follows fails with -ENODEV.  The registration is also
+what brings a caller that is asleep in poll(2) back to this function
+when the queue is woken, and printer_reset_interface() now wakes both
+queues, so the second test is where that caller learns that the
+interface is gone.  Test dev->interface under dev->lock before returning
+the status, and report the disconnect the way the early test does.
 
-Clear all three where the request is freed, under dev->lock as
-printer_read() reads them.
+Use wake_up_interruptible_all() for the two wakes as well.  The fd can
+be duplicated and added to more than one epoll instance with
+EPOLLEXCLUSIVE, and wake_up_interruptible() passes nr_exclusive = 1, so
+__wake_up_common() stops after the first exclusive waiter and leaves the
+other epoll instances asleep on a device that is gone.
 
-The three fields and the free that does not clear them came in with the
-driver itself, and moved into this file unchanged when the function was
-factored out.
-
-Fixes: 25a010c8c1a5 ("USB: add Printer Gadget Driver")
+Fixes: 7f2ca14d2f9b ("usb: gadget: function: printer: Interface is disabled and returns error")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ibrahim Zein <zeroxjacks@gmail.com>
 ---
- drivers/usb/gadget/function/f_printer.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-Note for review: the receive side is where the runtime evidence is.  With
-usblp on the host side and the gadget bound, a priming O_NONBLOCK read on
-/dev/g_printer0 returns -EAGAIN, which is needed because setup_rx_reqs()
-only runs from printer_read() and printer_poll(); the host then writes 256
-bytes, and the gadget reads 64 of them, which leaves current_rx_req set
-with data still pending.  Unbinding the UDC frees that request in
-printer_func_unbind().  Rebinding and reading again, on a kernel without
-the series, gives a KASAN slab-use-after-free in _copy_to_user() called
-from printer_read(), with the object allocated in printer_func_bind() and
-freed in printer_func_unbind().  With the series the same sequence is
-clean and the read returns -EAGAIN.
-
-That run had all four patches applied, not this one on its own, because
-this patch depends on the unbind rewrite in patch 1.  It is the only patch
-that touches current_rx_req, current_rx_bytes and current_rx_buf, so the
-result is attributable to it, but the run does not isolate it.
-
+ drivers/usb/gadget/function/f_printer.c | 32 ++++++++++++++++++-------
+ 1 file changed, 24 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
-index cad7b8c..f8735eb 100644
+index f8735eb..02d5560 100644
 --- a/drivers/usb/gadget/function/f_printer.c
 +++ b/drivers/usb/gadget/function/f_printer.c
-@@ -1487,7 +1487,7 @@ static void printer_func_unbind(struct usb_configuration *c,
- 		struct usb_function *f)
- {
- 	struct printer_dev	*dev;
--	struct usb_request	*req, *next;
-+	struct usb_request	*cur, *req, *next;
- 	unsigned long		flags;
- 	LIST_HEAD(tx_reqs);
- 	LIST_HEAD(rx_reqs);
-@@ -1527,6 +1527,10 @@ static void printer_func_unbind(struct usb_configuration *c,
- 	list_splice_init(&dev->tx_reqs, &tx_reqs);
- 	list_splice_init(&dev->rx_reqs, &rx_reqs);
- 	list_splice_init(&dev->rx_buffers, &rx_reqs);
-+	cur = dev->current_rx_req;
-+	dev->current_rx_req = NULL;
-+	dev->current_rx_bytes = 0;
-+	dev->current_rx_buf = NULL;
+@@ -805,12 +805,25 @@ printer_poll(struct file *fd, poll_table *wait)
+ 	poll_wait(fd, &dev->tx_wait, wait);
+ 
+ 	spin_lock_irqsave(&dev->lock, flags);
+-	if (likely(!list_empty(&dev->tx_reqs)))
+-		status |= EPOLLOUT | EPOLLWRNORM;
+ 
+-	if (likely(dev->current_rx_bytes) ||
+-			likely(!list_empty(&dev->rx_buffers)))
+-		status |= EPOLLIN | EPOLLRDNORM;
++	/*
++	 * The interface can go away after the check above, with dev->lock
++	 * dropped, and printer_reset_interface() wakes both queues to bring
++	 * a caller that is asleep in poll(2) back here.  Test dev->interface
++	 * again before returning the status, and report the disconnect the
++	 * way the check above does instead of the readiness of a device that
++	 * can no longer be written to.
++	 */
++	if (dev->interface < 0) {
++		status = EPOLLERR | EPOLLHUP;
++	} else {
++		if (likely(!list_empty(&dev->tx_reqs)))
++			status |= EPOLLOUT | EPOLLWRNORM;
++
++		if (likely(dev->current_rx_bytes) ||
++				likely(!list_empty(&dev->rx_buffers)))
++			status |= EPOLLIN | EPOLLRDNORM;
++	}
+ 
  	spin_unlock_irqrestore(&dev->lock, flags);
  
- 	list_for_each_entry_safe(req, next, &tx_reqs, list) {
-@@ -1534,8 +1538,8 @@ static void printer_func_unbind(struct usb_configuration *c,
- 		printer_req_free(dev->in_ep, req);
- 	}
+@@ -929,10 +942,13 @@ static void printer_reset_interface(struct printer_dev *dev)
+ 	/*
+ 	 * A reader or a writer that is waiting for the interface to come
+ 	 * back has to see it go, and printer_func_unbind() waits for the
+-	 * file operations to finish.
++	 * file operations to finish.  The fd can be in more than one epoll
++	 * instance registered with EPOLLEXCLUSIVE, and a plain
++	 * wake_up_interruptible() stops after the first exclusive waiter,
++	 * so wake every waiter.
+ 	 */
+-	wake_up_interruptible(&dev->rx_wait);
+-	wake_up_interruptible(&dev->tx_wait);
++	wake_up_interruptible_all(&dev->rx_wait);
++	wake_up_interruptible_all(&dev->tx_wait);
+ }
  
--	if (dev->current_rx_req != NULL)
--		printer_req_free(dev->out_ep, dev->current_rx_req);
-+	if (cur)
-+		printer_req_free(dev->out_ep, cur);
- 
- 	list_for_each_entry_safe(req, next, &rx_reqs, list) {
- 		list_del(&req->list);
+ /* Change our operational Interface. */
 -- 
 2.34.1
 
