@@ -1,50 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798166932;
-	b=fUpYcVS+S8f2TKVsC+TIo0AVNNl6NMCG+xYioRjsJYxgsG+Lq3n1X8eE2AjYbKjN71Au
-	 2RQ5GvV3YXeqvB0UDCsa9MmlpEk8yzQSU5du6FMnD6pzY0VMDp3jIKjNIB6PJnkZwY6iz
-	 44Jlyq//v1/fqLP58jB4WetBlnC18j4YVYFmLUT/CZUV/v9RQfm8rXM9Fdai3ATkLcX7N
-	 QnazY76OXhA+ciMTAoAHqAO7Pq1q71C6auG/PYlKA+yyxUQ7rb5oR6LWzbJuXkxAZL888
-	 /mrVwh6ry7bJ3S8vdfZfDiaBgolQmtP/bfDzu13IFzxUan2TLQzitLMLq78oHMGdn5w==
+	t=1798167329;
+	b=yjQ0vXD6714+fBBQBS4+/y/bQuug5zKrmenVE17dSvGfelnYHCH95APkkk243QViuyqq
+	 0hNc6w/hWoH+Fgvtv85zCCe9CoYpBcGtwWHmPqrI+yC7xh9vu2uDx7NpYI4TniCC6tUFs
+	 L3odO2NTYRQitY9Pk1WWNCROZGwxh3hLnPwlPmzLcOcA2RhjUTCbZgVwFhX3OBwreVc4n
+	 OWjfNIEFNc7J39t2DP0M0D7DpQpoEHFdCSmJBqsn4ua/TvLgpBOMM5KYjslr0v+xzLuAw
+	 iR9fBnTRsSLyoSCDCygqwmU1Y/jPczX/pLShEVlA2QS5UiF31gGgxyPcblo2Aaw+KaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798166932;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=l62P2CON3krfT1myBgDM3ABpWp9M6c4wdGbvmsUEnGA=;
-	b=hN22p3o/3Spi+deXL+mks4GUJ0n2nxUppUlCbVr6N4mE/S6yB6HW9RxXpFfDiBtle5zX
-	 ywrTAss7YO09ClXJXW1cMHSaYGCTvMuHPRVJEFA+Kbe09auZ4NnZQ05nMVtoCQFYDBBk/
-	 8B7MDaS+YnAm8Jlf8VXmnjFYq6eqyxxL324qMk+tkvSdoDAcHtzp16yHYhgUGAF1vot+K
-	 JdBq1wsJ+xzlhOm4buZVYvhF44Rm6t6JHl4H+84yqN692RwCVqjSTMEMPoEMk5VPcs7hi
-	 4LD3CejPwEf1IS6PBd/HjNZdFvgdqlg+J2S5QDR1IBCAOtLFj2GcM+u5kh1PgZ0FLdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798167329;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EtPzbVpOqjl+nBvS/+LDWgPNFEjnyuctb1a9szLRF3A=;
+	b=Wdc5JaZz2P4D8a7r0BsoCB9/d0jVhHijSae8dfC7u4Xp5SS6Hfq7z2eMVBNyXtgoh0vV
+	 LjlKMKR5ao4XRLLRzScWi8pfKzS1eei2e8JCpap8GfSZspAjoh9ErUFdbziHFcb1WALJR
+	 vtu20KUCDTuDEiYKFPcrmOzO9B0YFOOSrpxg/advV+qyc033vv10y3kf+7ktiLAZWDZIg
+	 Eg8KDkHc+apXriYwmBYxC+FWMj2nywclbHwwAf1v8YyAWN/jd+6VjuwkWTd30Li5LOoSh
+	 xPosrz4V/Yn0QyzkFeUC6M2lA9ugerCY8YBqQ49y55LvmnK07f06LQ7QcKvIgnX8ljg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MrSI0Y8k;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=VJhQYk5q;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75DDA606A686;
-	Fri, 25 Dec 2026 02:48:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75DDA606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCC56606A31F
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 02:55:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCC56606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MrSI0Y8k
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=l62P2CON3krfT1myBgDM3ABpWp9M6c4wdGbvmsUEnGA=;
-	b=MrSI0Y8ks0FaEAQJPq/5WGwRPgOB8jHVbBoBbE/GCSeylI1T3KzUMhesZJPzLj
-	5AF1jDyyGCoKrXP3rt9cc89vmnycNgfCwXP5dm6y1OniZuWTbOPp8raJmyNmuvxD
-	91cP+QQSwGst81G3rfFQS9tHPX2bDmOceqsgTvTrnoNkg=
-Received: from [IPV6:2409:8950:6ed:703:72fe:cbf9:848d:f482] (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3_9pz2S1rP0tRQg--.33790S2;
-	Fri, 25 Dec 2026 10:48:20 +0800 (CST)
-Message-ID: <033d7c34-4346-4af3-944a-8133e616d23e@163.com>
-Date: Fri, 25 Dec 2026 10:48:19 +0800
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=VJhQYk5q
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so19329765e9.3
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 18:55:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1798167326; x=1798772126; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EtPzbVpOqjl+nBvS/+LDWgPNFEjnyuctb1a9szLRF3A=;
+        b=VJhQYk5qT84R7eCOI5yRy1ueB5Lt0PYcIOFG8qRyV1wb9bI+V/1GZxVRpPmR0Uoib5
+         xzoyZDhNcwfOTgg27npVbJ1CHMK9iwi7g3iepJqDnnK/wXZOYt6IAN069lGELiPhORuc
+         4lCbhdm5o7rNOEKVKLwI9GUalO8uhqmZPW15OgtVRR365WGUYPXHi86eM+5k+dvfGMxo
+         Bgu+APlZsXyMkmFEXthslK0phl3oT2hZlaX80vrash440ZwzB81rJ6v4pJ2ITnSD32V3
+         0A9vw2uqxzQoyG042JWRjzR1SgnfTICnB2wKYs17y4Di7w/TfN2fBN+Pes9C0twZh4x4
+         vLlg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798167326; x=1798772126;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EtPzbVpOqjl+nBvS/+LDWgPNFEjnyuctb1a9szLRF3A=;
+        b=APeWKAzCMYQKoOk95pOZXvbXTUSa6Qgs44QAhd2i22OepXkGrJQTVw3JQoDx6W7RMJ
+         WyqUZAz04x3Qq0RsZw1MeTqDTgv302p4B0rRZKXssoaoBw8vjd9XQLK3tyjLt9poBYcD
+         hiNF5AQ8vgW5+6uTEN749vuA/1Rj7dH8J0sOfOYM9m4l2aPqOA64MHBXflmgC4LKWnBJ
+         bXvCM+veayo4SfrlAsbAdHR9t6vs1I+YiMwnykQHEb8EV6fvpO21AEjLZOpcSkXl5vWN
+         NGBgkIgxoPuOIP9vrr4eKA5hBxMngXRlXaUh6mYGiptywtBXevw8gev98ewVViw2Dd3K
+         1KJQ==
+X-Forwarded-Encrypted: i=1; AL+hErHYEVbekfU6jwfGP4QZIag0uOXVRRaCvOK0Kkf4i096jcFNW/0mWItMDBYLLzig4bLpb697H6k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJ4udGYb9A+JX1YUQWVAXLuA6LYG4ZL9Fp3Ow4ekjDU7f2fVLl
+	MEgDMsPco/50aYnypOO/x1tuC/Kp1pf8S1WkrsAW32uTL0S4rQ2bjMtNW53ki71ewV4=
+X-Gm-Gg: AZFdTZdkbWyJHtCxa10nl8s3Hir+WIsLNil2iQE5h6tDw2lZaOq6nXWA64ZloJc+i15
+	vPtv2GbqvMztu9VyfV4dDCaKuJhdAIw1bEamEaftrLurP5g110a5CAfCTFwvDd1DENs9Kq3VIqs
+	vjDYPAdQhCwRfV+V0E5MOoA5kQnI1CKocQzJBBnSiYUOiQTdL2hYnMjD8y/XICTflQzAoWuDdDO
+	25CnCd80sHf2XpjbgpCkn4Un/2q8tE0yphVlT3CxI7jiN5CcGW7Jcs9r/jNL36uxIq4xbYYLL1W
+	GhJdrJOXlWZ9PEhbl11E1KVN0eKBgd/hVXR0w7GjHVagitiZCmJ1U4EcBiCLcVSnSWBCANmEMx3
+	ZxavGwNxnJ0rgZ51TVKZu47I0H10oGQGxCsxjDv+SORmn79seGCev6cL5DToOaMaQvLlD//wFZU
+	yDPGCpCVXyWSyyfY0RVwD0ZsUrdiWVhWrof1b7QHG89y6zapfDjDHNZDrDlojGJplQl7kfG+6a/
+	kRP69GevcC6vLScdYb/WqC4yDffSQ975hql7XEGXIgytoeYnZiuc9ruzPjOoBkuXv1+72aRi6w7
+	RrH1R+amUbw5fd7XmZSO2zCZACVdY5kuL8JkRV/WstNQZ24f9WgEoSH7pGKZssF8AwEUzLHSPM/
+	ieZxz9dfTWxgpr754IdXZkzl1AwxOhoHr
+X-Received: by 2002:a05:600c:4e45:b0:4bd:c9a2:a608 with SMTP id 5b1f17b1804b1-4bdcf8e4b2dmr180415905e9.32.1798167325971;
+        Thu, 24 Dec 2026 18:55:25 -0800 (PST)
+Received: from [192.168.1.5] ([112.22.227.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f727ade693sm104206125ad.12.2026.12.24.18.55.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 18:55:25 -0800 (PST)
+Message-ID: <76db71cb-f07c-4393-b075-164f642f4c73@clyso.com>
+Date: Fri, 25 Dec 2026 03:54:12 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,90 +94,99 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ntfs: fix mft_zone_multiplier being rejected on first
- mount
-To: Luciano Nery <luciano@lucianonery.dev>, linkinjeon@kernel.org,
- hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261224102628.1988111-1-luciano@lucianonery.dev>
+Subject: Re: [PATCH] ceph: do not clobber writeback error in ceph_fsync()
+To: Daolong Zhang <dlzhangak@isoftstone.com>,
+ Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <1798096834.6B2CC7BE.002.4jw0dC023Dz3jxb@fangwg01>
 Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261224102628.1988111-1-luciano@lucianonery.dev>
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <1798096834.6B2CC7BE.002.4jw0dC023Dz3jxb@fangwg01>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3_9pz2S1rP0tRQg--.33790S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZF48CFW7ZrWDJFyDtr4fKrg_yoW5Xry3pr
-	WfXw15Aws7XFW3Kas2ka1rt3WFvws7JFyY9F92gw47Jw1kJry7ta4UtF18uF48urn7Xa1j
-	qry8tFy7WayUZa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U4v3nUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hS5hGst2XTydgAA3s
+Content-Transfer-Encoding: 7bit
 
+Hi Daolong,
 
-
-在 2026/12/24 18:26, Luciano Nery 写道:
-> Mounting with mft_zone_multiplier set to 2, 3 or 4 always fails:
+On 12/24/26 8:20 AM, Daolong Zhang wrote:
+> In ceph_fsync(), file_write_and_wait_range() writes back dirty pages,
+> records its return value in 'ret', and advances file->f_wb_err (consuming
+> any writeback error such as -ENOSPC or -EIO).
 > 
->    # mount -t ntfs -o mft_zone_multiplier=2 /dev/loop0 /mnt
->    ntfs: ntfs_parse_param(): Cannot change mft_zone_multiplier on remount.
+> However, for non-datasync fsync(), ceph_fsync() immediately overwrites
+> 'ret' with the return value of ceph_wait_on_async_create(inode). When
+> ceph_wait_on_async_create() returns 0 (the common case), the writeback
+> error returned by file_write_and_wait_range() is lost, and the final
+> file_check_and_advance_wb_err() call also returns 0 because the error
+> was already consumed, causing fsync() to silently return 0 (success)
+> despite data writeback failure.
 > 
-> ntfs_init_fs_context() sets the multiplier to its default of 1 before
-> the options are parsed, so the check that is meant to refuse a change on
-> remount sees a nonzero value on the first mount too, and only accepts 1.
+> Store the return value of ceph_wait_on_async_create() in 'err' and only
+> assign it to 'ret' if 'ret' is not already an error.
 > 
-> Do the check only when reconfiguring, and compare with the value the
-> mounted volume uses.
-> 
-> The bug was found with the help of an AI coding assistant, which also
-> helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
-> Opus 5.6 subagents.
-> 
-> Tested in QEMU on an image made with mkntfs. With this change the values
-> 1 to 4 can be mounted and show up in /proc/mounts, changing the value on
-> remount is still refused, and remounting with the same value or without
-> the option works.
-> 
-> Fixes: 6251f0b0de7d ("ntfs: update super block operations")
+> Fixes: 891f3f5a6a06 ("ceph: add infrastructure for waiting for async create to complete")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
+> Link: https://tracker.ceph.com/issues/80704
+> Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
 > ---
-> pls dont judge me for the AI, I already got another model, but I didn't
-> want to throw away the limits we got for Christmas and already had
+>   fs/ceph/caps.c | 7 +++++--
+>   1 file changed, 5 insertions(+), 2 deletions(-)
 > 
->   fs/ntfs/super.c | 6 ++++--
->   1 file changed, 4 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
-> index a939484a01ae..1a172be72ae1 100644
-> --- a/fs/ntfs/super.c
-> +++ b/fs/ntfs/super.c
-> @@ -178,9 +178,11 @@ static int ntfs_parse_param(struct fs_context *fc, struct fs_parameter *param)
->   		}
->   		break;
->   	case Opt_mft_zone_multiplier:
-> -		if (vol->mft_zone_multiplier && vol->mft_zone_multiplier !=
-> +		if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE &&
-> +		    NTFS_SB(fc->root->d_sb)->mft_zone_multiplier !=
->   				result.int_32) {
-> -			ntfs_error(vol->sb, "Cannot change mft_zone_multiplier on remount.");
-> +			ntfs_warning(fc->root->d_sb,
-> +				     "Cannot change mft_zone_multiplier on remount.");
->   			return -EINVAL;
->   		}
->   		if (result.int_32 < 1 || result.int_32 > 4) {
-> 
-> base-commit: 9a88e54b751d5e6e155aee61bcae29cef695724c
+> diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
+> index 83d98c6d27d5..9eebc8bc0162 100644
+> --- a/fs/ceph/caps.c
+> +++ b/fs/ceph/caps.c
+> @@ -2705,9 +2705,12 @@ int ceph_fsync(struct file *file, loff_t start, loff_t end, int datasync)
+>   	if (datasync)
+>   		goto out;
+>   
+> -	ret = ceph_wait_on_async_create(inode);
+> -	if (ret)
+> +	err = ceph_wait_on_async_create(inode);
+> +	if (err) {
+> +		if (!ret)
+> +			ret = err;
+>   		goto out;
+> +	}
+>   
 
-Hi Luciano,
-    Thanks for the patch.
-    I tried it in QEMU on an mkntfs image: the values 1 to 4 now mount
-and show up in /proc/mounts, where the current code only takes 1.
-Remounting with a different value is still refused, and remounting with
-the same value or without the option works. An out-of-range value such
-as 5 used to fail the mount; with the patch it mounts with the default
-of 1, as the warning there says.
+Thanks for the patch.
 
-Looks good to me, thanks.
+This hunk is right.  I tested it on the testing branch with the data
+pool over its quota: without the patch fsync() returns 0, with it
+-ENOSPC.  It also fixes fsync() of a directory after a failed async
+unlink (tested with an injected -EIO reply and async unlink forced on).
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Tested-by: Baolin Liu <liubaolin@kylinos.cn>
+But the same function can still lose the error a bit further down:
+
+	if (err < 0)
+		ret = err;
+
+If a signal interrupts the wait for the cap flush, -ERESTARTSYS replaces
+the writeback error in 'ret'.  That error is already consumed from
+f_wb_err, so the restarted fsync() returns 0.
+
+I reproduced this with your patch applied: write(), exceed the quota,
+SIGSTOP the MDS, fchmod(), fsync(), then interrupt it with a signal
+(SA_RESTART handler, or just SIGSTOP/SIGCONT) and resume the MDS.
+
+This on top of your patch fixes it, fsync() then returns -ENOSPC:
+
+-	if (err < 0)
++	if (err < 0 && !ret)
+  		ret = err;
+
+It is an older bug, from f4b97866223b ("ceph: track and report error of
+async metadata operation").  Could you fix it too, in a v2 or as a
+second patch with its own Fixes: tag?
+
+
+Thanks,
+Xiubo
+
+
+
+>   	dirty = try_flush_caps(inode, &flush_tid);
+>   	doutc(cl, "dirty caps are %s\n", ceph_cap_string(dirty));
 
