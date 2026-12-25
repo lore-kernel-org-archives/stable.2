@@ -1,87 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798198014;
-	b=CNB8maOs6u23x+wj2GgOASF1z85D2ersfzZrFNVWJEWdxDHY5Y6XX+3ETwUYHsX07lgt
-	 2Wf0IsaKDOkdj3un0i0dJ7e2bc8c7AVprxCRG90WEPsPZFVLfti64jFVBrhu4KZDK8aZj
-	 7QpVrSKgZ9QNRs+V0c2PSY7xUd6k0pkvIvNTpsq0AtRVvzGxnpjRJa2dZBMHGpkdWK32G
-	 xX5cGBgmHDQU5Y980ffbuOlKa+lXAkn2YTIDUJ2VtvE9brE/6cZ2eD1EKlRhmJQyEYWHO
-	 7BApi/kVm2nIPMgFHH7AJwuWRD0Euz84D4mGxMx3qsGIf9ACNAvjMSHRqebnxbIRKJw==
+	t=1798198029;
+	b=urhzeaoVYjIwbIqTSBPQXwucngRnouFy3x7xBVLRVD1rRpEG/mBbdltRZVKNkevsqJ+5
+	 ecVwRo/Shev3kvIaDX5honT8LJ60uifJIHs4iB9o/XO+pBH5rq1ssOuIBYvDKqOLDPhap
+	 o/YDCTapTTrEnpl3RTaMXq8jNBZLuCmiRn3zKd4S24HOfZ7nzOD5IH2iA4DPFfi6aWN9A
+	 pbpjJUwVneqrh9w9rhd6FOV5u/VKRdB1fgfdj67GJyuQ+cRpu5wfXwHME7cIrVuv1RBEo
+	 8hrqpwNIO1+JA6fHbDzoGE3cEhNyhQWNlmnSyCD2r43HjgmiaUZ9rswBlp3/IGiSamA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798198014;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=vYYjtpWZhsSuakz0bXWfbjA7mm6O0AC4+hzVb8yl9Jo=;
-	b=PhEZiFs7353Pros2bGNgmTEB4VLNCuUxx+TMY9pY+JBhEY1A9/jpNmezcxMCVsENYlfK
-	 yZ2EV+QrVlVbsc5W9CMzHxW9AcmDALlqDHEcRbtCcea6eJH+Pa1wwukeb6K9CdRpZY6Yn
-	 LcwKmeBe8jIFOS/1R/i1rmQcRJz28rkZCony/z6RxuVrgh+MFrLPY+9PPjsdKVlP5yki4
-	 QxRiXtjb1SjTphXyB+8IblZLsgFHW3xGB0vRFX1RbRaJkVourZXr1dap7JQ8LiIAQP5HX
-	 yqLE7pzDEJamp0pFHsGXOZ2VzlfwB5L05QMdBlsz9/TsmEn2lY6nZh9ccahKqR3WtbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798198029;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5PzkcqRWdSJl9+wo1DhwLGmA7K62r5NtCxqWimzszAU=;
+	b=UK7jCmtvRmr5OYrC1GEPX/y1lkAh7Q4zzdxlSIiX8yXRr6F9EVzLjuVGQDsPACVIPzIF
+	 Q2X7DnSRD/l3WxBGdKeMFYO4dpFDj+sDpAFvPuwEcugBItUj5VV3VyaJVpKK8gEyjC3I3
+	 N9fQylYBhDINIKXcfz7zsvVGfL7ZTLZ6JZxBhXa2f7aeMS95XVjdDu2dY6caWD87D4f5G
+	 9LzYMQ4jlWAH/bUQO9r/qk63TdSo4IEyE5ghRdu0R6ao1OtXUFD8naI69ol0+dUVIJhYj
+	 XGjkccNvuVoffRby4Vkrz6MlaqvMUvyIJAWRvvRrK5bx37OhFcz7DMeGOxhgYEAXfDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ENzkFa0y;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=J8rbrxob;
+	arc=none smtp.remote-ip=185.70.43.100
+Received: from mail-43100.protonmail.ch (mail-43100.protonmail.ch [185.70.43.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68DDF606A322
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 11:26:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68DDF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED34606A31F
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 11:27:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AED34606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ENzkFa0y
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798198012;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vYYjtpWZhsSuakz0bXWfbjA7mm6O0AC4+hzVb8yl9Jo=;
-	b=ENzkFa0yPbKmV5OGtvyK+NCepA5QDdPw5fKsnD9qXAoyZIP9oTVQTvMx6MD+HkihphJvdb
-	djepswrMWjKJbt1gS2NkA1mJgS6PPsMLjBPJz0gtMJoVuUcI/6/2qHeCCSc994tYicGIy9
-	uRjqHyMizWs+vxYB9uxJQQorA4rPIFM=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-177-u3VjJ9r8PHyVW1OxTrdehQ-1; Fri,
- 25 Dec 2026 11:26:46 +0000
-X-MC-Unique: u3VjJ9r8PHyVW1OxTrdehQ-1
-X-Mimecast-MFC-AGG-ID: u3VjJ9r8PHyVW1OxTrdehQ_1798198003
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 66FB819560AA;
-	Fri, 25 Dec 2026 11:26:43 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id ECB801955E80;
-	Fri, 25 Dec 2026 11:26:38 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Fri, 25 Dec 2026 12:26:43 +0100 (CET)
-Date: Fri, 25 Dec 2026 12:26:37 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Nikolai Dokutovich <ndokutovich@gmail.com>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Ravi Bangoria <ravi.bangoria@linux.ibm.com>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] uprobes: Fix 32-bit aliasing in valid_ref_ctr_vma()
-Message-ID: <ay5S7Ut7I6FIDExM@redhat.com>
-References: <20261215221652.95-1-ndokutovich@gmail.com>
- <20261215234716.26-1-ndokutovich@gmail.com>
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=J8rbrxob
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798198026; x=1798457226;
+	bh=5PzkcqRWdSJl9+wo1DhwLGmA7K62r5NtCxqWimzszAU=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=J8rbrxobxbx4TxRb8VjCHuEsFV/9KUxT8gQKbdIngKKIqqoUTG/oaUpfuWUPMLfsD
+	 t0XRRFrv50nuZZa52JuaEj87nM7n37+Q8e+APm+pvwykStNkVBg3FXoflucg7Q8cLa
+	 ADX9JTw0/oxw1VE7+RSQH50j97liuE0XzvYYvDzC+HZxBbBaqPd04sPVJYFZtHefqD
+	 gj3TFYVKX638TYmsSPreQEo9CLPV9KL1gDcxkcFZ6JtwYRsYU3mBPuslkSeQzeTCWI
+	 NfFFPS+quwqKmkvN4pL3DDdq8fQ7L6Uk/S8zzHfxrdI66a7HumEdFlCjaFMic89lLA
+	 iKCDunvEbkLCg==
+Date: Fri, 25 Dec 2026 11:26:59 +0000
+To: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Ryan Prinz <rc4d5a@protonmail.com>, Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v3 1/2] pkcs7: Fix digest export for ML-DSA signatures
+Message-ID: <20261225112638.3254756-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: 287729bf76f48f91e962f26cc553acdd1f3d99ea
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -91,33 +61,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215234716.26-1-ndokutovich@gmail.com>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/16, Nikolai Dokutovich wrote:
->
-> +	/*
-> +	 * Compare page offsets instead of shifting vm_pgoff into a loff_t:
-> +	 * on 64-bit vm_pgoff can be large enough to overflow the shift.
-> +	 */
-> +	ref_pgoff = (u64)uprobe->ref_ctr_offset >> PAGE_SHIFT;
-> +	pgoff = vma_start_pgoff(vma);
-> +	return ref_pgoff >= pgoff &&
-> +	       ref_pgoff - pgoff < vma_pages(vma);
+pkcs7_get_digest() hands callers the digest of a message's content.
+Its only in-tree caller, ima_collect_modsig(), checks module hashes
+against the binary blacklist with it.
 
-Perhaps
+Since f3eccecd782d ("pkcs7: Allow the signing algo to do whatever
+digestion it wants itself"), ->m holds the data to be verified for
+signature algorithms that digest the data themselves, such as ML-DSA,
+rather than a content digest: the raw content when the message has no
+authenticatedAttrs, or the re-tagged signedAttrs blob when it does.
+pkcs7_get_digest() consequently returns -EINVAL in the former case
+("No digest available") and the signedAttrs blob in the latter, which
+is not a digest of the content.
 
-	return ref_pgoff >= vma_start_pgoff(vma) &&
-	       ref_pgoff < vma_end_pgoff(vma);
+With authenticatedAttrs, pkcs7_digest() has already verified the
+messageDigest attribute against the digest it computed over the
+content, so return the attribute value in that case: it is the content
+digest under the signer's digest algorithm.  Without authenticatedAttrs
+there is no content digest, and -EINVAL is still returned as before.
 
-will look more readable?
+For algorithms that don't take the data directly, the exported digest
+is unchanged.
 
-vma_end_pgoff() can't overflow afaics, do_mmap() returns -EOVERFLOW if
-(pgoff + (len >> PAGE_SHIFT)) < pgoff.
+Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever digestio=
+n it wants itself")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+---
+v3:
+ - Resending unchanged together with a reworked patch 2/2.
 
-Either way,
+v2:
+ - Resending unchanged together with a reworked patch 2/2.
 
-Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Verified dynamically in QEMU against the current tree with a
+detached ML-DSA-65 message signed by OpenSSL 3.6.5 with signedAttrs:
+pkcs7_get_digest() returned the 107-byte re-tagged signedAttrs blob
+under the signer's sha256 instead of the content's sha256.  With this
+change applied, it returns the 32-byte sha256 content digest instead.
+The certificate in the message verifies.
+
+AI Disclosure: An AI assistant was used to assist with the analysis
+and testing. I have verified the issue, the fix, and the test results
+myself and take responsibility for this contribution, per
+Documentation/process/coding-assistants.rst.
+
+ crypto/asymmetric_keys/pkcs7_verify.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git i/crypto/asymmetric_keys/pkcs7_verify.c w/crypto/asymmetric_keys=
+/pkcs7_verify.c
+index dc9b69478a52..1a44b70ed9d3 100644
+--- i/crypto/asymmetric_keys/pkcs7_verify.c
++++ w/crypto/asymmetric_keys/pkcs7_verify.c
+@@ -156,8 +156,20 @@ int pkcs7_get_digest(struct pkcs7_message *pkcs7, cons=
+t u8 **buf, u32 *len,
+ =09=09=09=09 * intermediate digest. */
+ =09}
+=20
+-=09*buf =3D sinfo->sig->m;
+-=09*len =3D sinfo->sig->m_size;
++=09/*
++=09 * For a signature algorithm that digests the data itself (e.g.
++=09 * ML-DSA), ->m holds the signed data rather than a digest of the
++=09 * content.  With authenticatedAttrs, the content digest has already
++=09 * been checked against the messageDigest attribute, so return that
++=09 * instead of the signed data.
++=09 */
++=09if (sinfo->sig->algo_takes_data && sinfo->msgdigest) {
++=09=09*buf =3D sinfo->msgdigest;
++=09=09*len =3D sinfo->msgdigest_len;
++=09} else {
++=09=09*buf =3D sinfo->sig->m;
++=09=09*len =3D sinfo->sig->m_size;
++=09}
+=20
+ =09i =3D match_string(hash_algo_name, HASH_ALGO__LAST,
+ =09=09=09 sinfo->sig->hash_algo);
+--=20
+2.51.2
 
