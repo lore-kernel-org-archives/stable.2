@@ -1,91 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798209169;
-	b=NVPTxhceL9M7UMGs0aTYgY/aXrOtHB0rW2NQV9sfIKv0tgU8Lir/vCE0sU7pB+7yG9j+
-	 I8Rerq3CwUWlSUrg+yf7uhRY8zRpcnASL+oHwZOTtA+1g09CfyEqowFhIfAtPwkTai2E0
-	 JJyCPhyMgi2YpIeZMCTeXxYn4rgIQJuw0M2lzLPSrHRPf08LRTHJIilPNEH9tmki3buZA
-	 btBP9dpCWK1AtKoLs6JKGieNMCinx+p+SSHSxKnXq//n7x7oyZP+c1WCG2Ih7DLextZFs
-	 dsVEA3FrZeU6rfr6PKyH6gcUejLdWEKqBL7iV2YTaLopq2S6eBKNEDDVojBG1sgQySQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798209169;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2zi2lxdqWsH+HBkgMpmtRWd+5gcFlne3ohlNB8jTWX0=;
-	b=4hzIHankcUVqZnxuynJ0O7NmDM2/jpyQ77Yco7t0R5FamriKrJ34DDYtFNkg01QjQxQD
-	 g+X+RvDxBvLUUsnLmLMFuAQdZSoC7zYlv84QXSWHy7fK4G2dmRfqFHvqbXprkL6jsq/Ro
-	 dI6nC3mmfPmBMlJTzQrSL53GbH9bPll5WuO/O7kRsJuQwhd73xiHTX/L98FiVGoLx4Yk+
-	 T/nlXZlQWS+O7P4FgxPKXSpPgN9V0RJuC6BLfpmVL4R83zMHF04JjZN7FoF2v+QL1r/jx
-	 7EtcfBxGT8fjTX83DWr4sUKrWvhjttq7g/17qF8jCaKz/cIup6zKquSD+YO5YnvUKTA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hartkopp.net;
-	spf=fail smtp.mailfrom=hartkopp.net;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=pkyIj27T;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=SvebYRzH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.51
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.51])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798209497;
+	b=pyV3HM95nIMzbPLNM1QmfmY59kaP8/jlgo+RbXLEmHDx88tj4v6CR+xGTXuFCkqohMnF
+	 uVGegM3SCxov5GhiLnBGFxCQj0s22W7LoU7kAlGyS9mz0InfjMBw2hIs/NryfoC+jkNN/
+	 DCPAxyulTEwO9kZSfSZvRTExJMF3yfHeQVk4sa3T1MPlpdy8BL4gKJ13eeZu7flY/ecHu
+	 fpUsd9nMaq1nML8ez21IeOqfaoM5AjX7yo6C6Q1fk8Mwg+3pS9VL3cgYsFYNsTd9v8AS5
+	 Js5pyw5RNvTPpaC+tv9dkWOeyLlrdJOvI/Ey7fGNMrlnS43bfH7XFI7a6zF0trYMC9Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798209497;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=uy1vE0By06Hh8SdWC8b4sRsXQHsXvqsrBbryUgyRIk8=;
+	b=hjk2I9x5KxjNBXK67sSgltq/kxV21JhSIzjEFW7sxjIMozaWLTZPxEr4g5kl8PTLwWSq
+	 f3uVjAWr+GeoG3w+3SsYXdKIIZ90SzCshQDtnTxN0gE2fLulNtnP4TTcUfflRtLOimZ6n
+	 RFTfp7fdWkCPWlF5M3M0EZtIhXbcMcTI6Jh+s3SlD1OiEBkt/bROjzn3dI4wEARdLhQDv
+	 t+/dICu49FW1yJLxZ031GY+w6x/z19VRklKfogjp9NvlTYLwtBbj/GLdLly7fsWdC4eTA
+	 Y+nksIS3wA6YP5F/N9aBWrkPxzZvVay6fdUPDE3lx4Z5ZsJ3PTMwWcZ2iYXXSNJGX7g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oZWLrJ9+;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD7F606A321;
-	Fri, 25 Dec 2026 14:32:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AD7F606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E85B606A31A
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 14:38:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E85B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=pkyIj27T;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=SvebYRzH
-ARC-Seal: i=1; a=rsa-sha256; t=1798209159; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=Qpw0zCitzFdIoMKOB5zZPsHQ9DupzJz3Z/t8XmXB5GjqMDQVthwkBcZGgdel+pq7m+
-    QzhhUQZLicVSvP6aT1Y67m2dRAlRpkkLUA0IGXWcGTM8o5N0IE0Pl9qqc2ArSvQnD5DP
-    hkyonVQ6OSTH7+fHIpjqDsDYewJO3C8TeydkY8Y0QnSwq0TZdo3sM/ivHPSVyQQpcKQA
-    Ft7AP1IkYlvEc3LUjU87LXcDEFWO4sBSpa4gACowhTj83VyZxvxi+/oOQx3uzqQoor9J
-    F2OBx2SHy6NeaHOBLolkhEbQr07tse/Svm2z2eXjzaujX8+LMP0hM72iJf3/2Q6qFcci
-    aPBA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1798209159;
-    s=strato-dkim-0002; d=strato.com;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=2zi2lxdqWsH+HBkgMpmtRWd+5gcFlne3ohlNB8jTWX0=;
-    b=UuscSezbNwFo5pvdDTFsuCiUsi9RPlektYoPXQ2rFPjnXZjxxMpWYiag+zZGXDvFJO
-    y0s5ghzimjOFteNvB7QvhqTJ5lA88SluQ6neq6Rocinumbidf6i0QatZk68LH0OweAsw
-    h6qHB2vi724J2+JIJVowXv/b9lTnftdZdsTXO/veQsPMh61gNgputDZ76SNfBlhZ8W0g
-    lXyj+fUlsPCqeApZCgjjNFiaaKYl16m4lMZB+Lq75bhcV6QsaDTCyKLnM7/lKoPzozeP
-    BOjLUbdL0Ko549+JVJ+mMqh9n1+Ct0yn8XXfkjViDA++dvP8p047YSMIRlX0hfTeTXzB
-    wG1w==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1798209159;
-    s=strato-dkim-0002; d=hartkopp.net;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=2zi2lxdqWsH+HBkgMpmtRWd+5gcFlne3ohlNB8jTWX0=;
-    b=pkyIj27TIjkvsMKsbLjaJJ/dxICOfjpb6LveNV5VZTFl7Dd0uIJqsMBoXA3HHL7+eB
-    5w37+QR0dn6CMqzjXsBJbxBlIS7d2/9BIYab7ibOo2ZF8WneWlnFhmYQZmE1N1/mrt1G
-    1XK9une5uf7+18sG24NyqwG11clQSNLrEZZRbpBdVK6oaF+6aNGxS0yxl/1tf4ChJM0p
-    U/OGZnnT6GVHNeVOKx8g/8s2PCelmfocMsHPWlv67YEs1Hlr1+Ns3dVdgAseHzU7jboV
-    Mgn2tYi0wDVKXEWwAEoiKMQv9tQoVAdfPPYxyCWqW/SVRmOyh+nypH7WOP/LwUAa+6dr
-    b3QA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1798209159;
-    s=strato-dkim-0003; d=hartkopp.net;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=2zi2lxdqWsH+HBkgMpmtRWd+5gcFlne3ohlNB8jTWX0=;
-    b=SvebYRzHOvqIK57au/JHbP7Rb68/17ZG6iWxE0DkZiGYRpkAtII9RqeaUOlLllWtE+
-    p+m8swXCxMmYTS4xJJCQ==
-X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
-Received: from [IPV6:2a00:6020:4a38:6810::989]
-    by smtp.strato.de (RZmta 55.6.9 AUTH)
-    with ESMTPSA id K2124d2BPEWcDN5
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
-	(Client did not present a certificate);
-    Fri, 25 Dec 2026 15:32:38 +0100 (CET)
-Message-ID: <6ba70ccd-af89-4726-979d-b8a31796de6a@hartkopp.net>
-Date: Fri, 25 Dec 2026 15:32:38 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oZWLrJ9+
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4f13ac1b76bso1523739f8f.1
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 06:38:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798209495; x=1798814295; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uy1vE0By06Hh8SdWC8b4sRsXQHsXvqsrBbryUgyRIk8=;
+        b=oZWLrJ9+rbgFLWTdNetYeDa7Zf7cQgfG1FYC2sfsd/wPjOMEr4JayJ1kcvKc5uZbKt
+         CUIrjhcgTEk//dnlfnFkZvaTvC2fsuMX9D+UpH3BCQyXFYWzCg40t297e2BFEgth+78p
+         dqVT4bIO9ra4b494kHbZOU/3ARCPE+6llH7I2Dc8RgpdmcW2B+goLt/eaiGcocnRXD5s
+         CC7p5FRyajK9IR5xg8sXkDgbOFekKcHQtn0kCejflP96FrxighxDD1XsFt9QnUK0DWwl
+         DhE7tfYygsvHVpbV8XfjIJeeR8/y1q5cUfpWYL/MDjtyrG2Xh6VDJrcQi+Sj4ZpKU/2A
+         VJVg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798209495; x=1798814295;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uy1vE0By06Hh8SdWC8b4sRsXQHsXvqsrBbryUgyRIk8=;
+        b=xAtP6GMywICe4uBnfYlNEdNgHvmxkUh2nwMWfyeQPke7JKqAleCdc+KqX5DQffLCCt
+         p1bvrLYVhJoxorjo382Sh8krsIA3cK/Si0hfN5Ff5vl5pFO5OZUq4kjTJujJNFOFyj4O
+         5lMiH51LyAWKDY1DSzp46wXV+Gqhxpn7r1wb81rIMgiY6Zt0hXjA4UNCZ1gM7DcdvQBH
+         IG0n3ArubR0Va3FS01qsOB3qDEmHCYvA+mYn2U8cDD6LZnztnRy/FvmOOEwX+QF5hJJt
+         4xt1fpbWFhkp+8FDb+KxZPgcFq2rP4MKwMJmvMR/QpqO74PnVljGbCFrcu/y4Nvlfipk
+         +vfA==
+X-Gm-Message-State: AB4q+uEwssizTiKFFqxIbHe6fzo1rbVZ+6GW4sOypnF4hmA/Szm2zNi8
+	ZlIrsLASUJpZ2IBQk376vadiBrxoVKVo1vR1AVQ1qaCR5WnO4v/KYVpeQHwKRj2IXr0=
+X-Gm-Gg: AZFdTZcqTMzfBErcD2d9YVonRPZiC/8Fxnq2w07u77Y9C5Tm8wKjSyJJlKRRZlOKrPM
+	YlAuAFkFfMtHaL+ALCMgCxS51H4JIU9fRXDk2+ATdq0pX/p1hqRXXiKxTReGfQovCrdV2fbDI0D
+	RgpMaBgLxOzMGYc/IgwK3YS/V536UIC8SzMXrRKWl/B/PaSKBb/jwx3XdVfGj8s7l6bt8JlKC8n
+	lUayrEZXVrSmKjUlETAq+SQCnctwFSF17FZvNpmD0mTDdNtI+SviUQ5BLQCNEVn3tEolmAwOF4L
+	FbGfrssIkiWgLHINPXcCHIAJajnAJNjyyM32KUqp+m+OKacIwSB2IQJzATEkBFCHKD6YHm2864b
+	E1nkvi/qf9AWypRkR3LmpiNkq8n1rrBktk8dCtue65rUUW0rj5uxK4GoNzsISYZ7hP1D3XCT24n
+	6XwxzYas/jJr4UA7P6rwDKx077XMpRlzRTOJYf46Rqcp/fYlYRtI29Lynm3v/IWHOizVjEawHg5
+	Lu1knnjugM2cmx34qU39JwCihQu+V5372nojyPIwNmlab0CH8AmeNCarav2FFLJV8Ranfw1OcIx
+	ltfc1gbMWRLOb1b0j8uV0LiVvut6A7qnNQhY92IczsoPrCWBEU0a8Bid4HG2cv3mEc7HMr+j7wT
+	g1MWQVRwlMOefkcJTBNYuvafR8W6AzTk5GInJWIILser/B8j3EbDvSFYyZpysxrDxORMe89T6vb
+	lLV9F7eFptvhwJvnkywH6dzrLAIwquOQm1YbpZBd8D0HQHgrrPlR+HMg+xefOFvghEg5okuvND8
+	dA=
+X-Received: by 2002:a05:6000:2c13:b0:4f1:5b81:4dd9 with SMTP id ffacd0b85a97d-4f15b8156c4mr2349049f8f.22.1798209494957;
+        Fri, 25 Dec 2026 06:38:14 -0800 (PST)
+Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-19f7-25d3-f5b2-5961.ipv6.o2.cz. [2a00:1028:8388:a84e:19f7:25d3:f5b2:5961])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efce5163f6sm33979241f8f.46.2026.12.25.06.38.14
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 25 Dec 2026 06:38:14 -0800 (PST)
+From: Josef Schlehofer <pepe.schlehofer@gmail.com>
+To: stable@vger.kernel.org
+Cc: linux-wireless@vger.kernel.org,
+	pkshih@realtek.com,
+	rtl8821cerfe2@gmail.com,
+	mehmet.fide@gmail.com
+Subject: [PATCH 6.12.y 0/4] wifi: rtw88: usb: fix a permanent RX stall
+Date: Fri, 25 Dec 2026 15:38:09 +0100
+Message-ID: <20261225143813.23176-1-pepe.schlehofer@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,184 +97,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH can v2 1/2] can: vxcan: set can_iif and reset the hop
- counter only across namespaces
-To: "Benjamin Aregger (HESS AG)" <benjamin.aregger@kognetwork.ch>,
- Marc Kleine-Budde <mkl@pengutronix.de>, Vincent Mailhol <mailhol@kernel.org>
-Cc: Shuah Khan <shuah@kernel.org>,
- Luca Niederhauser <luca.niederhauser@joluna.ch>,
- linux-kernel@vger.kernel.org, linux-can@vger.kernel.org,
- linux-kselftest@vger.kernel.org, stable@vger.kernel.org
-References: <20261224205231.1118914-1-benjamin.aregger@kognetwork.ch>
- <20261224205231.1118914-2-benjamin.aregger@kognetwork.ch>
-Content-Language: en-US
-From: Oliver Hartkopp <socketcan@hartkopp.net>
-In-Reply-To: <20261224205231.1118914-2-benjamin.aregger@kognetwork.ch>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Benjamin,
+Hi,
 
-On 24.12.26 21:52, Benjamin Aregger (HESS AG) wrote:
-> A CAN frame carries the index of the interface it first appeared on
-> (can_iif in the CAN skb extension) and the number of can-gw jobs that have
-> routed it (can_gw_hops). vxcan_xmit() hands the frame to the peer, which
-> usually lives in another network namespace. It starts the hop counter and
-> the skb UID afresh on every crossing, and it leaves can_iif as it is.
-> 
-> can_can_gw_rcv() in the peer's namespace compares that index with the
-> index of a job's destination device:
-> 
-> 	/* is sending the skb back to the incoming interface not allowed? */
-> 	if (!(gwj->flags & CGW_FLAGS_CAN_IIF_TX_OK) &&
-> 	    csx->can_iif == gwj->dst.dev->ifindex)
-> 		return;
-> 
-> The two numbers belong to two namespaces, so the check goes wrong both
-> ways:
-> 
->   - If the index of the interface the frame was sent on equals the index
->     of the job's destination device, every frame is dropped. The job
->     stays at "0 handled 0 dropped 0 deleted" and no message says why.
->     With containers this is easy to hit: a new namespace hands out the
->     indexes 2, 3, 4, ... and the first interfaces of a host have such
->     indexes too.
-> 
->   - A job from a bus back to the vxcan pair does not recognise the frames
->     that came from that pair. With echo enabled on the job towards the bus
->     (cangw -e) and can-gw loaded with max_hops of 2 or more, every sender
->     receives its own frames back. With the default of one hop the frame is
->     deleted by the hop limit instead.
-> 
-> Set can_iif to the peer's index when the frame enters another namespace.
-> In that namespace the peer is the interface the frame first appeared on.
-> That also holds for a frame that comes back into a namespace it has left:
-> it enters as a new frame. Jobs that route a frame in a circle through two
-> namespaces are not stopped by max_hops, as the hop counter starts afresh
-> in each namespace. Until now the stale index stopped such a circle when a
-> job was about to send the frame to the interface it was first sent on.
-> With this patch it no longer does.
-> 
-> Leave can_iif alone when both ends are in one namespace. The index is
-> valid there, and the check stops a frame that a socket sent on one end
-> from being routed back to that end by a job from the other one.
-> 
-> Also reset the hop counter only when the frame enters another namespace.
-> The reset gives the frame a clean start in each namespace. With both ends
-> in one namespace it defeats max_hops instead: with one job from a bus to
-> one end of the pair and one job from the other end back to the first end,
-> a single frame circulates until an end of the pair goes down. The hops
-> are now counted across such a pair, so the jobs on both sides of it share
-> one hop limit, and a frame that is routed on both sides needs max_hops of
-> at least 2. A private hop limit (cangw -l) of the second job no longer
-> applies to such a frame, as can-gw only looks at it on the first hop of a
-> frame. The skb UID still starts afresh on every crossing: it is not part
-> of the loop protection.
-> 
-> Reproducer (root, iproute2 and can-utils):
-> 
-> 	modprobe can-gw
-> 	ip netns add gw; ip netns add box
-> 	ip -n gw link add dev bus0 type vcan
-> 	ip -n gw link set bus0 up
-> 	ip -n gw link add dev pair0 type vxcan peer name can0 netns box
-> 	ip -n gw link set pair0 up
-> 	ip -n box link set can0 up
-> 	ip netns exec gw cangw -A -s pair0 -d bus0
-> 	ip netns exec box cansend can0 123#00
-> 	ip netns exec gw cangw -L
+please consider these four mainline commits for 6.12.y.
 
-This commit message has become very long.
-Better concentrate on documenting the problem and how it is fixed.
-The reproducer can be omitted IMO as you can reference your new selftest.
+On USB, rtw88 keeps four receive URBs in flight and allocates a new
+32 kB buffer before it submits one again. When the allocation fails, the
+URB is dropped without a message. After four failures the adapter
+receives nothing until the driver is loaded again.
 
-Best regards,
-Oliver
+I hit this on a Turris Omnia with a TP-Link Archer T4U v3 (RTL8822BU) in
+AP mode. The network stayed visible, but no client could connect. The
+chip had 88 packets waiting, xHCI had no receive transfer queued, and
+the log had no receive error. The router runs Turris OS, which is based
+on OpenWrt 24.10, with the driver from 6.12.96 on a 6.6 kernel. The code
+that drops the URB is the same in 6.12.y.
 
-> 
-> bus0 in "gw" and can0 in "box" both get index 2, and the job shows
-> "0 handled 0 dropped 0 deleted". With one more interface created in "box"
-> before the pair, the frame is forwarded.
-> 
-> The dropped frames were seen in real use, in a setup that bridges the CAN
-> interfaces of a host into containers with vxcan pairs and cangw jobs: the
-> frames of one container never reached the bus while those of the others
-> did. The commands above reproduce it on an unmodified kernel. The
-> returned frames and the loop in one namespace turned up while this was
-> analysed and the fix tested. The fix was tested with these commands and
-> with the net/can selftests, including the one added by the next patch,
-> which covers all three.
-> 
-> Kernels up to 6.19 keep the index in the skb headroom
-> (can_skb_prv(skb)->ifindex), which clones share, and the gateway hands
-> one frame to several jobs. There the frame has to be copied with
-> skb_copy() in place of skb_clone() before the index is set, and the hop
-> counter is skb->csum_start.
-> 
-> The AI coding assistant Claude Code (models Claude Fable 5.2 and Claude
-> Opus 5.6) was used to locate the cause and to write the first version of
-> this fix and this description. The code of this version is the one Oliver
-> Hartkopp proposed in the review, which also moves the reset of the hop
-> counter.
-> 
-> Fixes: a8f820a380a2 ("can: add Virtual CAN Tunnel driver (vxcan)")
-> Reported-by: Luca Niederhauser <luca.niederhauser@joluna.ch>
-> Suggested-by: Oliver Hartkopp <socketcan@hartkopp.net>
-> Link: https://lore.kernel.org/linux-can/c589afaf-7ace-4055-b2c8-2dac4bc6bae7@hartkopp.net/
-> Cc: <stable@vger.kernel.org> # see patch description, needs adjustments for <= 6.19
-> Signed-off-by: Benjamin Aregger (HESS AG) <benjamin.aregger@kognetwork.ch>
-> ---
-> 
-> Notes:
->      Changes in v2:
->       - The code is Oliver Hartkopp's version from the review of v1: the hop
->         counter is reset only when the namespace changes, in the block that
->         sets can_iif, and the peer's namespace and index are read with
->         dev_net_rcu() and READ_ONCE(), which also answers the data race
->         Sashiko reported.
->       - No IFF_UP check for the race Sashiko describes: the peer is closed
->         and synchronize_net() has run before its namespace and index change,
->         and netif_rx() drops frames for a device that is not running.
->       - The description covers the hop counter in one namespace and the
->         frames that come back into a namespace. The test setup and the
->         tested versions moved here. New subject.
->      
->      v1: https://lore.kernel.org/linux-can/20261223182614.3041744-2-benjamin.aregger@kognetwork.ch/
->      
->      Tested in QEMU/KVM on x86-64 with vcan and vxcan, without CAN hardware:
->      on kernels built from the net tree, and with only vxcan.ko rebuilt on
->      the mainline builds from kernel.ubuntu.com of 7.4 and 7.3.11 (this
->      patch) and of 6.18.70, 6.12.123, 6.6.166 and 6.1.196 (the variant for
->      <= 6.19). The problem was first seen on a distribution kernel based on
->      6.12. The numbers are in the cover letter.
-> 
->   drivers/net/can/vxcan.c | 12 +++++++++---
->   1 file changed, 9 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/net/can/vxcan.c b/drivers/net/can/vxcan.c
-> index 51148a81d..8475e2830 100644
-> --- a/drivers/net/can/vxcan.c
-> +++ b/drivers/net/can/vxcan.c
-> @@ -77,11 +77,17 @@ static netdev_tx_t vxcan_xmit(struct sk_buff *oskb, struct net_device *dev)
->   		goto out_unlock;
->   	}
->   
-> -	/* reset CAN GW hop counter */
-> -	csx->can_gw_hops = 0;
-> -	/* start with new CAN skb UID in the other namespace */
-> +	/* start with a new CAN skb UID for the peer */
->   	csx->can_skb_uid = 0;
->   
-> +	/* reset the hop counter and update the incoming interface only
-> +	 * when crossing network namespace boundaries
-> +	 */
-> +	if (!net_eq(dev_net_rcu(dev), dev_net_rcu(peer))) {
-> +		csx->can_gw_hops = 0;
-> +		csx->can_iif = READ_ONCE(peer->ifindex);
-> +	}
-> +
->   	skb->pkt_type   = PACKET_BROADCAST;
->   	skb->dev        = peer;
->   	skb->ip_summed  = CHECKSUM_UNNECESSARY;
+Patch 3 fixes it. It reuses the buffers and tries again later when an
+allocation fails. It needs patches 1 and 2, which come from the same
+series. Patch 4 fixes an out-of-bounds read in patch 1 and is already
+marked for stable.
+
+Mehmet Fide asked for patch 2 alone in October [1]. The request was
+dropped, because 6.12.y does not need it without patch 3. It came from a
+6.12.112 tree with its own backport of patch 3. There an RTL8822CU in AP
+mode gave an RCU splat without patch 2 and ran clean with it.
+
+Patches 2 to 4 are unchanged. In patch 1 one line stays and the context
+is adjusted, because 6.12 has no rtw_rx_query_rx_desc().
+
+Run-tested on my router since 25 December with patches 1, 3 and 4. Its
+6.6 kernel has no WQ_BH, so the RX work stays on the old workqueue there.
+The whole series is build-tested on 6.12.123 for arm and arm64.
+
+6.6.y has the same bug, but needs more changes.
+
+Josef
+
+[1] https://lore.kernel.org/all/20261005145604.134614-1-mehmet.fide@gmail.com/
+
+Bitterblue Smith (3):
+  wifi: rtw88: usb: Copy instead of cloning the RX skb
+  wifi: rtw88: Handle C2H_ADAPTIVITY in rtw_fw_c2h_cmd_handle()
+  wifi: rtw88: usb: Preallocate and reuse the RX skbs
+
+Maoyi Xie (1):
+  wifi: rtw88: usb: reject oversized RX packets
+
+ drivers/net/wireless/realtek/rtw88/fw.c  |   7 +-
+ drivers/net/wireless/realtek/rtw88/usb.c | 133 +++++++++++++++++------
+ drivers/net/wireless/realtek/rtw88/usb.h |   3 +
+ 3 files changed, 106 insertions(+), 37 deletions(-)
+
+-- 
+2.54.0 (Apple Git-157)
 
