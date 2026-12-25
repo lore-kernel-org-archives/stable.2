@@ -1,112 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798206455;
-	b=KYc9qhcwszgEWL08DaVaZNTO/1LEvaiowvOckIsJcWK5WTrZ+0iBjEhsNCRcLR34wIPF
-	 ZJuns4Gz7G3roIABlWksmbh/OPGFqnv+u5vVvfSeRKnJFUJW5xn8E3Di3AxhMkSti+/du
-	 U96X7KG1SYJIIRmxOF6l6I2RQLvzPSCDbi72j5hKdICKwNjM6zUZUnmMESjvqRAYvGSkv
-	 V4EPYSd54PZsy5LFwy4MjcWk7QRGIrzboj2SJWkns52FbSBqCg/gWcUxj8r/7r3+r68vI
-	 q8O0lN4norybsehnopqpnnuAgdiwFU0f0H2gDGqbXyRg1uGlELHrNmJILukg1GZh8FQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798206455;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=f1qizU7nkvqxKIId1elCzSViIrRJ5O/1T7Zkq7sBH5E=;
-	b=EnU1vKCi8y7uj0LNTEt55aLjTOz/PxF2r9BkzvbrOeYs48HwEw7KQoMRYb/MwCWrYqYe
-	 PuBNX5H30P9o8YOacLPTmpr39/8qZvRsxBUBwv2H+6HqClokKuybVtV4cViydCbKbgV+g
-	 Di89zFdnzvPfX6OXCjjvbSlwLUizs2wdllx+g1A8qItHSnjNeRfQ+2Ce3uXE30edCJpzw
-	 toHUqzpEIN0+n84yInCpD1xiu4Wm/3iyxcp9hivMRZYkZOn60B/9iJjHmOfWX2SIhudyW
-	 +tpoxc9ZaXsXsWRn9TnuvFY75LY8KBDuaJ79PaYdzT1sO8LkUjqwdnfWk8N3jyLcd9Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cRkwgYYH;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aYV7zvy2;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798209169;
+	b=NVPTxhceL9M7UMGs0aTYgY/aXrOtHB0rW2NQV9sfIKv0tgU8Lir/vCE0sU7pB+7yG9j+
+	 I8Rerq3CwUWlSUrg+yf7uhRY8zRpcnASL+oHwZOTtA+1g09CfyEqowFhIfAtPwkTai2E0
+	 JJyCPhyMgi2YpIeZMCTeXxYn4rgIQJuw0M2lzLPSrHRPf08LRTHJIilPNEH9tmki3buZA
+	 btBP9dpCWK1AtKoLs6JKGieNMCinx+p+SSHSxKnXq//n7x7oyZP+c1WCG2Ih7DLextZFs
+	 dsVEA3FrZeU6rfr6PKyH6gcUejLdWEKqBL7iV2YTaLopq2S6eBKNEDDVojBG1sgQySQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798209169;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2zi2lxdqWsH+HBkgMpmtRWd+5gcFlne3ohlNB8jTWX0=;
+	b=4hzIHankcUVqZnxuynJ0O7NmDM2/jpyQ77Yco7t0R5FamriKrJ34DDYtFNkg01QjQxQD
+	 g+X+RvDxBvLUUsnLmLMFuAQdZSoC7zYlv84QXSWHy7fK4G2dmRfqFHvqbXprkL6jsq/Ro
+	 dI6nC3mmfPmBMlJTzQrSL53GbH9bPll5WuO/O7kRsJuQwhd73xiHTX/L98FiVGoLx4Yk+
+	 T/nlXZlQWS+O7P4FgxPKXSpPgN9V0RJuC6BLfpmVL4R83zMHF04JjZN7FoF2v+QL1r/jx
+	 7EtcfBxGT8fjTX83DWr4sUKrWvhjttq7g/17qF8jCaKz/cIup6zKquSD+YO5YnvUKTA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hartkopp.net;
+	spf=fail smtp.mailfrom=hartkopp.net;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=pkyIj27T;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=SvebYRzH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.51
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22E08606A31A
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 13:47:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22E08606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD7F606A321;
+	Fri, 25 Dec 2026 14:32:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AD7F606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cRkwgYYH;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aYV7zvy2
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BPCB4ah3420966
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 13:47:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	f1qizU7nkvqxKIId1elCzSViIrRJ5O/1T7Zkq7sBH5E=; b=cRkwgYYHnl2itKjD
-	ZU6ntZpmGXLJlTi+rafOfUmTB0/6c+kxt7mxPScF9ywNaJuwCYVu37CkcCVxHWip
-	6CnGol+hPoZ5FKbBVUS/gJUSQSCETl5Nt3qkedoFMPWsvO4wKvHQk7MuTm/cnRHj
-	UGkwU/f9Sju0FpCFY518jaBybQs2gNBRZi8Ns1TZ9oT+vvLXhPqPMEUYvVo8Pivs
-	/DD1Vl0sOOe+HGpEaR5tG0F31FqvsBOAM9xj+z4sGNXbYTjP9IJtfLjiDy0Aplom
-	NLu2yq2jpUYWN/tEXBetC5EyJ3pPdMscMwtwaOe9XU0J3RR58yxzrwj2d42N4TSB
-	VYgPng==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jsk46ru6w-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 13:47:34 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e2c860dbd2so2464041b3a.1
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 05:47:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798206453; x=1798811253; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=f1qizU7nkvqxKIId1elCzSViIrRJ5O/1T7Zkq7sBH5E=;
-        b=aYV7zvy2Qnrin6lBK+XqygeEFsRdpMhZStG1ho72cDKWGKQ0dr8KMoNmdhFZp3xXsx
-         4CqmZhgzvH9lpm4RuKjtVbjw59qduQptsqubn5G9E01NizjCg7xD5+ZTo+Um+N2j5zCB
-         ni2Do7FmZgJEQx7c/zJrBU8kMvT/ewzJl6md9mKKk7Wwb5q+QVM9IwI3IZB+XBPWRkDd
-         cksw4qzV2FSkOxA2a4wRm392kNpm5L+H9mWlN91LLbgtSg/OksEJL4rngVR73185Uerr
-         5qcN10bQiOD39cUxorFhtPZkR3DGF2aUNsoB/VwQ6S4ZrpW3aD10hFEvL2neb5bsThKT
-         fdgw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798206453; x=1798811253;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=f1qizU7nkvqxKIId1elCzSViIrRJ5O/1T7Zkq7sBH5E=;
-        b=jM31mFDbKKAXm01X6nVYQA38G3GFpH6+s/yo5i76A9aL+LsEeIryCxuMYDOj+fwLDO
-         yrvLgDzwiZ/CcxzFIUNGUFhCGQUADJsNlRlasUVtLeLtisdG/PdhRcuoHIYNKzBlwwqE
-         41EnMUAx0WAK1wKIuGlltXWk8+l6+tMn92dKzfpvq/BIz3z+8K178/nDrJDIs34leG4S
-         nksmpVoAtv2bm8U9+RkC5Py3Nr3yQs4CRQ+nLQFNfpS6ZnCkDyCUPfgPkZizBW+VuK9C
-         AVPl96myedSQSX+k9er/eRbSWoYjNEpv+saBuqy9AfuEdcjtvo4SRLtOm313p3t7DgSD
-         g4+w==
-X-Forwarded-Encrypted: i=1; AL+hErHDNG3q5TAk65aOuI64hXz0F8Ms24K5DePwaDeHxaDbks7nRPiCOKiPsb9Fs2/aFihX0M7JtqI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0FjO1kGcnVuTKsyu+BlzaA7YtivV6+o5EGDSYi3i3eEzAC43a
-	8y/NPSlOoenf3n7aAUUL4VWCxpyogIAFGy6qj9Qy2CT1nLL0/+5ylkl07mr8TU/9JKPqxiHuQk6
-	0XegFPFj7HIkBfvRl+iSm/xK5dwlWcMIebgKI5ilFTmwcTvDgGPAxShv7Q80txdWMerU=
-X-Gm-Gg: AZFdTZfTAZjMLefEwwrApcugzZJcVCS6LoRHgQjNOMAEuD0lZ8jR9SHkxbPlF5fT3Gf
-	4bqqxJ7sZTrh8EM5kpS2MNZT8q8G3NWzMfnC6Wh5JZaza8D0jV3uJdtrqSwUm0jLWCDCGJpeYFP
-	GejzxyJz/glzk/a2hfCKL5WDe3GE9MLepT0W40qrGKsV7sCNNT99p9wDfsZFk4Ayz9oJw/fj0t4
-	2m+oe8JRb4E52+2CEa/1hO8l8aNvKxIpvSeMOHAZ8iNsXtHLUV/dNNKlIfjWfCyJu7OmmJYZZnI
-	fZHpf7GSO36mI1BhHgfUWHBF5AfkAwRuibfAD6U1LGcKYDC7o2NzdddNk1MTji97sTTjKkXgXNZ
-	1QZs8gknE1ZXcYRpwInnVn5BG6TZMqjwLa19Lh1A/MpsN6x8+5Qvb/6MwU3zSP06VPXDSsf5xTP
-	VhKdZF89BRvXQVFgko/6Pgi4DdkHv8APlmr4ABMR4RQqlhc0l+J0n+maBV
-X-Received: by 2002:a05:6a00:2905:b0:8df:ec3b:5970 with SMTP id d2e1a72fcca58-8f274c06ccdmr6629711b3a.3.1798206453408;
-        Fri, 25 Dec 2026 05:47:33 -0800 (PST)
-X-Received: by 2002:a05:6a00:2905:b0:8df:ec3b:5970 with SMTP id d2e1a72fcca58-8f274c06ccdmr6629694b3a.3.1798206452864;
-        Fri, 25 Dec 2026 05:47:32 -0800 (PST)
-Received: from [10.133.33.248] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462928c5sm14888136b3a.51.2026.12.25.05.47.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 25 Dec 2026 05:47:32 -0800 (PST)
-Message-ID: <59edb899-8ea9-479d-87a6-a45b974a5b9d@oss.qualcomm.com>
-Date: Fri, 25 Dec 2026 21:47:27 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=pkyIj27T;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=SvebYRzH
+ARC-Seal: i=1; a=rsa-sha256; t=1798209159; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=Qpw0zCitzFdIoMKOB5zZPsHQ9DupzJz3Z/t8XmXB5GjqMDQVthwkBcZGgdel+pq7m+
+    QzhhUQZLicVSvP6aT1Y67m2dRAlRpkkLUA0IGXWcGTM8o5N0IE0Pl9qqc2ArSvQnD5DP
+    hkyonVQ6OSTH7+fHIpjqDsDYewJO3C8TeydkY8Y0QnSwq0TZdo3sM/ivHPSVyQQpcKQA
+    Ft7AP1IkYlvEc3LUjU87LXcDEFWO4sBSpa4gACowhTj83VyZxvxi+/oOQx3uzqQoor9J
+    F2OBx2SHy6NeaHOBLolkhEbQr07tse/Svm2z2eXjzaujX8+LMP0hM72iJf3/2Q6qFcci
+    aPBA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1798209159;
+    s=strato-dkim-0002; d=strato.com;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=2zi2lxdqWsH+HBkgMpmtRWd+5gcFlne3ohlNB8jTWX0=;
+    b=UuscSezbNwFo5pvdDTFsuCiUsi9RPlektYoPXQ2rFPjnXZjxxMpWYiag+zZGXDvFJO
+    y0s5ghzimjOFteNvB7QvhqTJ5lA88SluQ6neq6Rocinumbidf6i0QatZk68LH0OweAsw
+    h6qHB2vi724J2+JIJVowXv/b9lTnftdZdsTXO/veQsPMh61gNgputDZ76SNfBlhZ8W0g
+    lXyj+fUlsPCqeApZCgjjNFiaaKYl16m4lMZB+Lq75bhcV6QsaDTCyKLnM7/lKoPzozeP
+    BOjLUbdL0Ko549+JVJ+mMqh9n1+Ct0yn8XXfkjViDA++dvP8p047YSMIRlX0hfTeTXzB
+    wG1w==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1798209159;
+    s=strato-dkim-0002; d=hartkopp.net;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=2zi2lxdqWsH+HBkgMpmtRWd+5gcFlne3ohlNB8jTWX0=;
+    b=pkyIj27TIjkvsMKsbLjaJJ/dxICOfjpb6LveNV5VZTFl7Dd0uIJqsMBoXA3HHL7+eB
+    5w37+QR0dn6CMqzjXsBJbxBlIS7d2/9BIYab7ibOo2ZF8WneWlnFhmYQZmE1N1/mrt1G
+    1XK9une5uf7+18sG24NyqwG11clQSNLrEZZRbpBdVK6oaF+6aNGxS0yxl/1tf4ChJM0p
+    U/OGZnnT6GVHNeVOKx8g/8s2PCelmfocMsHPWlv67YEs1Hlr1+Ns3dVdgAseHzU7jboV
+    Mgn2tYi0wDVKXEWwAEoiKMQv9tQoVAdfPPYxyCWqW/SVRmOyh+nypH7WOP/LwUAa+6dr
+    b3QA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1798209159;
+    s=strato-dkim-0003; d=hartkopp.net;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=2zi2lxdqWsH+HBkgMpmtRWd+5gcFlne3ohlNB8jTWX0=;
+    b=SvebYRzHOvqIK57au/JHbP7Rb68/17ZG6iWxE0DkZiGYRpkAtII9RqeaUOlLllWtE+
+    p+m8swXCxMmYTS4xJJCQ==
+X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
+Received: from [IPV6:2a00:6020:4a38:6810::989]
+    by smtp.strato.de (RZmta 55.6.9 AUTH)
+    with ESMTPSA id K2124d2BPEWcDN5
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Fri, 25 Dec 2026 15:32:38 +0100 (CET)
+Message-ID: <6ba70ccd-af89-4726-979d-b8a31796de6a@hartkopp.net>
+Date: Fri, 25 Dec 2026 15:32:38 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -117,171 +96,183 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] cpufreq: Fix boost_freq_req not dropping to non-boost max
- on disable
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>, rafael@kernel.org,
-        viresh.kumar@linaro.org
-Cc: linux-pm@vger.kernel.org, christian.loehle@arm.com, pierre.gondois@arm.com,
-        ananthu.cv@oss.qualcomm.com, stable@vger.kernel.org,
-        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-References: <20261225062658.117675-1-jiangtianfeng@linux.alibaba.com>
+Subject: Re: [PATCH can v2 1/2] can: vxcan: set can_iif and reset the hop
+ counter only across namespaces
+To: "Benjamin Aregger (HESS AG)" <benjamin.aregger@kognetwork.ch>,
+ Marc Kleine-Budde <mkl@pengutronix.de>, Vincent Mailhol <mailhol@kernel.org>
+Cc: Shuah Khan <shuah@kernel.org>,
+ Luca Niederhauser <luca.niederhauser@joluna.ch>,
+ linux-kernel@vger.kernel.org, linux-can@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, stable@vger.kernel.org
+References: <20261224205231.1118914-1-benjamin.aregger@kognetwork.ch>
+ <20261224205231.1118914-2-benjamin.aregger@kognetwork.ch>
 Content-Language: en-US
-From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-In-Reply-To: <20261225062658.117675-1-jiangtianfeng@linux.alibaba.com>
+From: Oliver Hartkopp <socketcan@hartkopp.net>
+In-Reply-To: <20261224205231.1118914-2-benjamin.aregger@kognetwork.ch>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDA1NCBTYWx0ZWRfX6Gwh6y4GN7g4
- P+g48rwHTQVf0e0BnITzrHGEV06H8vDNMiLrftRqYJZYieLRF6kFNRQ7b1s7Xpia1fn0txwwDng
- qVY3YGNhWPZDE0flU2bZq+kIC8q1ijc=
-X-Authority-Analysis: v=2.4 cv=Urf2pOwB c=1 sm=1 tr=0 ts=6b2e73f6 cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=SRrdq9N9AAAA:8 a=ErVK7Npb_xnI3U7i_5sA:9
- a=QEXdDO2ut3YA:10 a=2VI0MkxyNR6bbpdq8BZq:22
-X-Proofpoint-GUID: QWEx8aAT5umSuz5xb05r_cPUUs24C2KV
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDA1NCBTYWx0ZWRfXyETeW2Ltchqj
- CtOI6gu+6KKvpxrfsw7fVhl5isjdBW4tTwlPckg7y4gAQtQx3g76Vn8sKwwXpO8AJJPQG+pZjCn
- H3MfevuM3EkICFVxgkLYrj6xJbkOnZ0p1OG4hF/kTj2aSYPESiByMGB9oA2thC/qz3sNzlh3cci
- xTn65W9W6znFlKzNfDQ7eIm02XIL9BulkTtTUvRWSwUmPF7ozmkWw4VR3g3fz6pPy1B1bFpB0tg
- Yu/qUUyojKd3l1zhiGC6s1AwCI4luki4OMJ2tYVKd1NmSqy1V70MpZliiMUPGvDvOUejpkcXQAj
- qdNvy8i+oYM8m4QXMDggUbgilrmsaECIkYylwSaZgQu2MuqSDLueSnSw7nNJlcleGzsjtaYs9TY
- MBg3QP7DVac3GBgNApfw1rr1xcmJNkuHGV2kG3H6KLTx0vIhbPRBeqOgmRX87ihjN8bwEi/r0T6
- ckEqUt6uP4zoABVsZ3g==
-X-Proofpoint-ORIG-GUID: QWEx8aAT5umSuz5xb05r_cPUUs24C2KV
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-25_04,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 adultscore=0 clxscore=1015
- lowpriorityscore=0 spamscore=0 phishscore=0 suspectscore=0 bulkscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612250054
 
-On 12/25/2026 2:26 PM, Jiangtian Feng wrote:
-> policy_set_boost() updates boost_freq_req from policy->cpuinfo.max_freq
-> after invoking the driver's set_boost() callback.  For drivers using
-> cpufreq_boost_set_sw(), that callback calls
-> cpufreq_frequency_table_cpuinfo(), which only raises cpuinfo.max_freq
-> (to preserve driver-set values above the table maximum, as introduced
-> by 538b0188da46).  After boost is disabled, cpuinfo.max_freq therefore
-> still holds the previous boost ceiling, so boost_freq_req is updated
-> to the stale boost value instead of the non-boost maximum.
+Hi Benjamin,
+
+On 24.12.26 21:52, Benjamin Aregger (HESS AG) wrote:
+> A CAN frame carries the index of the interface it first appeared on
+> (can_iif in the CAN skb extension) and the number of can-gw jobs that have
+> routed it (can_gw_hops). vxcan_xmit() hands the frame to the peer, which
+> usually lives in another network namespace. It starts the hop counter and
+> the skb UID afresh on every crossing, and it leaves can_iif as it is.
 > 
-> On a subsequent limit refresh, cpufreq_set_policy() reads the aggregated
-> QoS maximum (which includes boost_freq_req) and can restore policy->max
-> to the boost ceiling even though boost is now disabled.
+> can_can_gw_rcv() in the peer's namespace compares that index with the
+> index of a job's destination device:
 > 
-> For cpufreq_boost_set_sw() users, compute the boost ceiling directly
-> from the frequency table when boost entries are present, instead of
-> trusting the one-way-guarded cpuinfo.max_freq.  On enable, use the
-> highest table frequency (including boost entries); on disable, use the
-> highest non-boost frequency.  When no non-boost entries exist (all-boost
-> table), fall back to the full table maximum.  Policies with a private
-> set_boost() callback, without a frequency table, or without boost
-> entries keep using cpuinfo.max_freq, preserving the behavior of CPPC,
-> amd-pstate and acpi-cpufreq (MSR).
+> 	/* is sending the skb back to the incoming interface not allowed? */
+> 	if (!(gwj->flags & CGW_FLAGS_CAN_IIF_TX_OK) &&
+> 	    csx->can_iif == gwj->dst.dev->ifindex)
+> 		return;
 > 
-> This is an alternative implementation of the fix proposed by Ananthu C V
-> in the schedutil boost-frequency series, without adding a max_base_freq
-> field to struct cpufreq_cpuinfo.
+> The two numbers belong to two namespaces, so the check goes wrong both
+> ways:
+> 
+>   - If the index of the interface the frame was sent on equals the index
+>     of the job's destination device, every frame is dropped. The job
+>     stays at "0 handled 0 dropped 0 deleted" and no message says why.
+>     With containers this is easy to hit: a new namespace hands out the
+>     indexes 2, 3, 4, ... and the first interfaces of a host have such
+>     indexes too.
+> 
+>   - A job from a bus back to the vxcan pair does not recognise the frames
+>     that came from that pair. With echo enabled on the job towards the bus
+>     (cangw -e) and can-gw loaded with max_hops of 2 or more, every sender
+>     receives its own frames back. With the default of one hop the frame is
+>     deleted by the hop limit instead.
+> 
+> Set can_iif to the peer's index when the frame enters another namespace.
+> In that namespace the peer is the interface the frame first appeared on.
+> That also holds for a frame that comes back into a namespace it has left:
+> it enters as a new frame. Jobs that route a frame in a circle through two
+> namespaces are not stopped by max_hops, as the hop counter starts afresh
+> in each namespace. Until now the stale index stopped such a circle when a
+> job was about to send the frame to the interface it was first sent on.
+> With this patch it no longer does.
+> 
+> Leave can_iif alone when both ends are in one namespace. The index is
+> valid there, and the check stops a frame that a socket sent on one end
+> from being routed back to that end by a job from the other one.
+> 
+> Also reset the hop counter only when the frame enters another namespace.
+> The reset gives the frame a clean start in each namespace. With both ends
+> in one namespace it defeats max_hops instead: with one job from a bus to
+> one end of the pair and one job from the other end back to the first end,
+> a single frame circulates until an end of the pair goes down. The hops
+> are now counted across such a pair, so the jobs on both sides of it share
+> one hop limit, and a frame that is routed on both sides needs max_hops of
+> at least 2. A private hop limit (cangw -l) of the second job no longer
+> applies to such a frame, as can-gw only looks at it on the first hop of a
+> frame. The skb UID still starts afresh on every crossing: it is not part
+> of the loop protection.
+> 
+> Reproducer (root, iproute2 and can-utils):
+> 
+> 	modprobe can-gw
+> 	ip netns add gw; ip netns add box
+> 	ip -n gw link add dev bus0 type vcan
+> 	ip -n gw link set bus0 up
+> 	ip -n gw link add dev pair0 type vxcan peer name can0 netns box
+> 	ip -n gw link set pair0 up
+> 	ip -n box link set can0 up
+> 	ip netns exec gw cangw -A -s pair0 -d bus0
+> 	ip netns exec box cansend can0 123#00
+> 	ip netns exec gw cangw -L
 
-This duplicates Ananthu's v6 1/3 [1]: it fixes the same bug, under the
-same Fixes tag.
+This commit message has become very long.
+Better concentrate on documenting the problem and how it is fixed.
+The reproducer can be omitted IMO as you can reference your new selftest.
 
-It also misses rcpufreq_dt, whose ->set_boost is a Rust trampoline
-rather than cpufreq_boost_set_sw(), so the bug remains there.
-
-So I think this can be dropped.
-
-
-[1] 
-https://lore.kernel.org/all/20261224-schedutil-boost-frequency-handling-v6-0-25e79e59ffb1@oss.qualcomm.com/
-
-
+Best regards,
+Oliver
 
 > 
-> Link: https://lore.kernel.org/all/20260929-schedutil-boost-frequency-handling-v3-2-68de169498c7@oss.qualcomm.com/
-> Fixes: 6e39ba4e5a82 ("cpufreq: Add boost_freq_req QoS request")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+> bus0 in "gw" and can0 in "box" both get index 2, and the job shows
+> "0 handled 0 dropped 0 deleted". With one more interface created in "box"
+> before the pair, the frame is forwarded.
+> 
+> The dropped frames were seen in real use, in a setup that bridges the CAN
+> interfaces of a host into containers with vxcan pairs and cangw jobs: the
+> frames of one container never reached the bus while those of the others
+> did. The commands above reproduce it on an unmodified kernel. The
+> returned frames and the loop in one namespace turned up while this was
+> analysed and the fix tested. The fix was tested with these commands and
+> with the net/can selftests, including the one added by the next patch,
+> which covers all three.
+> 
+> Kernels up to 6.19 keep the index in the skb headroom
+> (can_skb_prv(skb)->ifindex), which clones share, and the gateway hands
+> one frame to several jobs. There the frame has to be copied with
+> skb_copy() in place of skb_clone() before the index is set, and the hop
+> counter is skb->csum_start.
+> 
+> The AI coding assistant Claude Code (models Claude Fable 5.2 and Claude
+> Opus 5.6) was used to locate the cause and to write the first version of
+> this fix and this description. The code of this version is the one Oliver
+> Hartkopp proposed in the review, which also moves the reset of the hop
+> counter.
+> 
+> Fixes: a8f820a380a2 ("can: add Virtual CAN Tunnel driver (vxcan)")
+> Reported-by: Luca Niederhauser <luca.niederhauser@joluna.ch>
+> Suggested-by: Oliver Hartkopp <socketcan@hartkopp.net>
+> Link: https://lore.kernel.org/linux-can/c589afaf-7ace-4055-b2c8-2dac4bc6bae7@hartkopp.net/
+> Cc: <stable@vger.kernel.org> # see patch description, needs adjustments for <= 6.19
+> Signed-off-by: Benjamin Aregger (HESS AG) <benjamin.aregger@kognetwork.ch>
 > ---
-> Validation:
-> - Build: W=1 drivers/cpufreq/cpufreq.o on ARM64, no warnings.
-> - Direct production-function A/B harness (56 checks):
->    - Base arm: boost_freq_req stays at 3000000 and policy.max resurrects
->      to 3000000 after mixed-table boost disable (2 failures).
->    - Fixed arm: 28/28 PASS, covering mixed-table enable/disable/refresh,
->      user-cap interaction, no-boost-table, CPPC-like no-table,
->      private-callback preservation and all-boost disable failure paths.
-> - Independent adversarial review: no Critical/High findings.
 > 
->   drivers/cpufreq/cpufreq.c | 38 +++++++++++++++++++++++++++++++++++++-
->   1 file changed, 37 insertions(+), 1 deletion(-)
+> Notes:
+>      Changes in v2:
+>       - The code is Oliver Hartkopp's version from the review of v1: the hop
+>         counter is reset only when the namespace changes, in the block that
+>         sets can_iif, and the peer's namespace and index are read with
+>         dev_net_rcu() and READ_ONCE(), which also answers the data race
+>         Sashiko reported.
+>       - No IFF_UP check for the race Sashiko describes: the peer is closed
+>         and synchronize_net() has run before its namespace and index change,
+>         and netif_rx() drops frames for a device that is not running.
+>       - The description covers the hop counter in one namespace and the
+>         frames that come back into a namespace. The test setup and the
+>         tested versions moved here. New subject.
+>      
+>      v1: https://lore.kernel.org/linux-can/20261223182614.3041744-2-benjamin.aregger@kognetwork.ch/
+>      
+>      Tested in QEMU/KVM on x86-64 with vcan and vxcan, without CAN hardware:
+>      on kernels built from the net tree, and with only vxcan.ko rebuilt on
+>      the mainline builds from kernel.ubuntu.com of 7.4 and 7.3.11 (this
+>      patch) and of 6.18.70, 6.12.123, 6.6.166 and 6.1.196 (the variant for
+>      <= 6.19). The problem was first seen on a distribution kernel based on
+>      6.12. The numbers are in the cover letter.
 > 
-> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-> index 48b2ccaa8c0b..f20d00fd325b 100644
-> --- a/drivers/cpufreq/cpufreq.c
-> +++ b/drivers/cpufreq/cpufreq.c
-> @@ -581,6 +581,7 @@ static ssize_t show_local_boost(struct cpufreq_policy *policy, char *buf)
->   
->   static int policy_set_boost(struct cpufreq_policy *policy, bool enable)
->   {
-> +	unsigned int max_freq;
->   	int ret;
->   
->   	lockdep_assert_held_write(&policy->rwsem);
-> @@ -596,7 +597,42 @@ static int policy_set_boost(struct cpufreq_policy *policy, bool enable)
->   		return ret;
+>   drivers/net/can/vxcan.c | 12 +++++++++---
+>   1 file changed, 9 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/net/can/vxcan.c b/drivers/net/can/vxcan.c
+> index 51148a81d..8475e2830 100644
+> --- a/drivers/net/can/vxcan.c
+> +++ b/drivers/net/can/vxcan.c
+> @@ -77,11 +77,17 @@ static netdev_tx_t vxcan_xmit(struct sk_buff *oskb, struct net_device *dev)
+>   		goto out_unlock;
 >   	}
 >   
-> -	ret = freq_qos_update_request(&policy->boost_freq_req, policy->cpuinfo.max_freq);
-> +	if (cpufreq_driver->set_boost == cpufreq_boost_set_sw &&
-
-The "set_boost == cpufreq_boost_set_sw" check misses rcpufreq_dt.
-
-
-> +	    policy->freq_table) {
-> +		struct cpufreq_frequency_table *pos;
-> +		unsigned int max_base = 0, max_all = 0;
-> +		bool has_boost = false;
-> +
-> +		/*
-> +		 * cpufreq_boost_set_sw() updates cpuinfo.max_freq via
-> +		 * cpufreq_frequency_table_cpuinfo(), which only raises
-> +		 * the field to preserve driver-set values above the
-> +		 * table maximum.  After boost disable the field may
-> +		 * therefore still hold the previous boost ceiling.
-> +		 * Compute the correct ceiling from the table instead.
-> +		 */
-> +		cpufreq_for_each_valid_entry(pos, policy->freq_table) {
-> +			if (pos->flags & CPUFREQ_BOOST_FREQ)
-> +				has_boost = true;
-> +			if (pos->frequency > max_all)
-> +				max_all = pos->frequency;
-> +			if (!(pos->flags & CPUFREQ_BOOST_FREQ) &&
-> +			    pos->frequency > max_base)
-> +				max_base = pos->frequency;
-> +		}
-> +
-> +		if (has_boost) {
-> +			max_freq = enable ? max_all : max_base;
-> +			if (!max_freq)
-> +				max_freq = max_all;
-> +		} else {
-> +			max_freq = policy->cpuinfo.max_freq;
-> +		}
-> +	} else {
-> +		max_freq = policy->cpuinfo.max_freq;
+> -	/* reset CAN GW hop counter */
+> -	csx->can_gw_hops = 0;
+> -	/* start with new CAN skb UID in the other namespace */
+> +	/* start with a new CAN skb UID for the peer */
+>   	csx->can_skb_uid = 0;
+>   
+> +	/* reset the hop counter and update the incoming interface only
+> +	 * when crossing network namespace boundaries
+> +	 */
+> +	if (!net_eq(dev_net_rcu(dev), dev_net_rcu(peer))) {
+> +		csx->can_gw_hops = 0;
+> +		csx->can_iif = READ_ONCE(peer->ifindex);
 > +	}
 > +
-> +	ret = freq_qos_update_request(&policy->boost_freq_req, max_freq);
->   	if (ret < 0) {
->   		policy->boost_enabled = !policy->boost_enabled;
->   		cpufreq_driver->set_boost(policy, policy->boost_enabled);
+>   	skb->pkt_type   = PACKET_BROADCAST;
+>   	skb->dev        = peer;
+>   	skb->ip_summed  = CHECKSUM_UNNECESSARY;
 
-
--- 
-Thx and BRs,
-Zhongqiu Han
