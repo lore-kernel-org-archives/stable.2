@@ -1,85 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798174277;
-	b=f2nGYHRP76yAsW335J0e7t/c0xDNvfh3+17B1EAqwybzxWS3KBYnRGiHQtWOuIzPX9uC
-	 bWvQIxBeED4CdajraLbPHyFSRTXreY7kG/Zm7r8jw/RAlwoyK2G89SAEsXuyYoX0DhLhv
-	 uZXptreOAgv80/FTR2TItpkloHoopin8r5RfykME5IT/G+UMpyxAecq5JaXUZmiTG8xPf
-	 L8JWajyDU2TZMxMNQLNJyLFr+mgSiNU9VdIEYqUneOFujAXPsXozk6yAFX2ZY5yLcbKJp
-	 fe5HMv+RWseF8xBYA/LsehmGfsBSVLxv6Jd+v7C15XexCvSrntkzgpe+pb4Bqfy+hCg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798174277;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:To:Cc:Message-Id:
-	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=HyoQddlt4FHY7SRrlKwiFF8CwSh63+qbp7qKZtT+IRk=;
-	b=BSvnECGDLzx+cE7U7q7JucqC4pnrfFXXDMKfBjXyLiy5HnpD1pSjwP9CzFFZ0zUfdE1s
-	 kDajJ6cg71NtLYki2RMj4f+41/l6ZQ5+/zOKD2QguINvQ4LFbmIPcphfSRz1r0jXP7ccc
-	 OSS32sS77wUJcqf67qx8Qm8nzRpYJA2HhRgfzAnf74hPduuhX7VTkS7UhO2xR5KqZJ3MQ
-	 TdXKGtmuJRSz1h1uXcmC4M36Op/e18ruU6x5YMdEqmVSdoLuOQ3weJU36LSDzgzU7roGj
-	 EzTb3ZxR6KCJHNmZDVPICSiLKsDi1wkfunBOYeotru3mKsDZRSE6OE6EG+yQd27pHOQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRcnKw7m;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A351606A33D;
-	Fri, 25 Dec 2026 04:51:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRcnKw7m
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798174276;
-	b=bViDvt7fzNfBxuo3nCD7Rte7zSnsUlgiYBoyBPKucXc1LO73/Ke+xeoR29JHQqyl4eCu
-	 XfSbxhUquA1sAy7Wrp0WRMUbQSj7TmGc86xDk0EDjcqivczdURbykMw9/zb5PpUV+pf6v
-	 K3mgbLE3fEpwPHWABA0u8ALGEeHMX/finXKFKZ2AFUkVf66v2oF5jmjMgIeGoj8nkcdIg
-	 byGwfhFPpIAuaTbhUy9qpMgV/SwyFWPLXhqXyEMy3YvMY0gW35ujJiwEZy7P9LaD/IzN/
-	 /ATJKUzVQAJLrmkG2a9pGA/X9t2+PBgPvUts0M++1vuH/dBjT5i41GMtaV8V1IFCOHA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798174276;
-	h=DKIM-Signature:Received:From:Subject:Date:To:Cc:Message-Id:X-Mailer:
-	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=HyoQddlt4FHY7SRrlKwiFF8CwSh63+qbp7qKZtT+IRk=;
-	b=RTiSATvB+Nutzgx8zDNuDdYiKzJy52vqVZjw+KNXutfCFkHwqp6vvG7XZV/Cq/5q+KYC
-	 6DvpXaaSLD2uTe8Mw+ZWwBFBIx7s7P0PBw9y2ux9vi0sXL2sZGu0+smDy1bA1TKED9d4+
-	 gc0pYhb3FtojGalMibbU0RmfAOGd7OlN1uj0ruCSMNLIDaCmiqJkaiMZCOhu8H5MiQ5Kb
-	 M0Dwis/nwy9uhaz0d5zoKVXGDjMwfrbsOcSTGyMLLglGXAMkpa4rGh6eVQoO1YuNsJPmo
-	 abMK2D5jmslvZWz7KgeelRRYwXiQYfElYVI9es4YXEOL/Xp4eS6mr3xHnBvPsSV8LNA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798175059;
+	b=qNC46fxwVBfhO3onrCqq1FOhLUmpqse3sRk4EHGa1jFMxPNRth9uU/gpdsJ/VZsXOcy5
+	 hOrx3It3d8Zn6CGFiuEjkpijjZ38SV9aI8GzLJiHeKEIiVf1kYga+orY1I/scRof0Su/v
+	 +iGSTqUEANHlOZ3KvzYZOldgn2iw5IOZJMEWxfWGXXrCD0g5hDBgNQZ0uT+7i9GxqBn35
+	 tay1iFiEv3r3XYAb3r0i8+6e0/31KxOojC2mlrdz3UuV5UN4iWC2zqHXnWmB1FbZziBPM
+	 4Sh1sQpWmBsWgbjR2i4ekd151C/+fQxMU1cdLfAFQD2YjW9MqYs6gp7cJ82N3vJgNWw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798175059;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=TDrYi/LlhWiarZIGF4gw2Thc5cecLLh62Zg6U+F/dvA=;
+	b=COZ59Nc5F6c99/STuORm2j0phOK2CeiVzvfQs/BvnK4n7J0H8KgvCz8wtPQMGyN8PE/O
+	 ejorcFDrQ9N9o1asnsGeKCJqmwXsaK9YDBCbGhGc3/TI64hays/yJ1qwY+NC892AMR05x
+	 PUsz4wMmgoOgrTMlh597sumn7ETgynD8qGqARouVo5/j7blggK1SSWuXozPVOZuOdjBxz
+	 WtBBXHAwGC/Neid1viQMIpORBHA+GOWko70OiHUergMxbCxczZls4/53CyFF/G1WMXFcH
+	 rKClgnReVvmXxiBnWTPHsqo78Cdu5HLkDQn+nElJdQc9iZR2w6C44SS0eJsnOOV2mWA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FY8Rp+iU;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5AD431F000D9;
-	Fri, 25 Dec 2026 04:51:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798174276;
-	bh=HyoQddlt4FHY7SRrlKwiFF8CwSh63+qbp7qKZtT+IRk=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=GRcnKw7mD8nmGCWo5q9FuBNgFAteKc716SJR5rSnZneKHeAfp7VOSBRYAHWj6f5wI
-	 D8xv884mE6E8lr/bH2OTbqVd9u4ktr4HnELY76VtKw3UFLxO4kiIaDu7p5vlkCHl8g
-	 yKMLzxHxZX+k5R2SBMRIEpqcKm3FsJ75j95lWYPQUhYDEiyQGENMoMTDPbYwgEX0ZP
-	 juofsMhItlbNHjAApMv/p7KselEulYYY7mP2AGVSBGY9UJYjNJnj+atO7pg3r39jKI
-	 lS9qa9CjKldfgBZHVjX1e+IMheolukAQmoLERWev8QRv7Spl2wBZ3/ZlWJXHrLqbmB
-	 cYcnjeqCBazXw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A76345782B;
-	Fri, 25 Dec 2026 04:51:15 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-Subject: [PATCH] scsi: target: iscsi: Read sk_user_data and orig_data_ready
- under sk_callback_lock
-Date: Fri, 25 Dec 2026 12:51:14 +0800
-To: "Martin K. Petersen" <mkp@kernel.org>
-Cc: Mike Christie <michael.christie@oracle.com>, 
- Dmitry Bogdanov <d.bogdanov@yadro.com>, target-devel@vger.kernel.org, 
- linux-scsi@vger.kernel.org, stable@vger.kernel.org
-Message-Id: <20261225045114.375-1-luob87709@gmail.com>
-X-Mailer: b4 0.16.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54584606A31F
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 05:04:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54584606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FY8Rp+iU
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8b271e573adso1540257b3a.2
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 21:04:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798175059; x=1798779859; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TDrYi/LlhWiarZIGF4gw2Thc5cecLLh62Zg6U+F/dvA=;
+        b=FY8Rp+iUrEJi4GjSgXrOxUeb18wFDh5SI+hOIoailOv6RHl6kUnR+VNc1dcvpLgMiQ
+         9IEN70tK8CNGN/5AIwDT4dz3mAFZxjJHOziOmfj6jFr224Ar7BJzmJ7ZU/JmSU7UJ3Xh
+         jvdJUOzbUPiUg2ButM+oY1D3U5lLEf8O5mmJux7eNLT7nsVXHcO9FRiLbGzSmxR1OzMz
+         +/XswcJ0Wyo29/XpeD285p7Ggy0PzHJLVHO5L3nfFRRsE4/SfKs+CJCkQDUqjS4wPjgZ
+         kV+x7KjAr3jCoaBEHIGWNLGfE4lFDjYJ8rcGMQanQYRROKE2CgpFYKBfhrUK3RCQbtIX
+         lEdQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798175059; x=1798779859;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TDrYi/LlhWiarZIGF4gw2Thc5cecLLh62Zg6U+F/dvA=;
+        b=vUjDZbPaI7xxKRCktrjLvrqSmd3/lpyK/tB29enyORbAUlLonpoKQ6YOHWEE8HCjBk
+         2eUlqN7h8xhGzMkWPbj6nnZdPzZ5pmZLvb8cVuAqV1qWoemlPPLhwvGurCx9CO2tWmnI
+         5jcYJli+EF7oYV0eoCUtAema4guX7qo53ZWt4hPiDXO5mtjZwraVD1JXtVCn+ev3yfMJ
+         Z1hPQ8vGm98cIE1J2Mj7uSSCuJ6VMIqOwqezku0UNodOF6KbTy1PqdVPhUYJ4qx27jwG
+         bugeNOUzAYQbhbcNPLr+RRYFwObvpGlM3HOVCAKw4OHmKldwWQwoJgmfluqYZV1/qzZT
+         uGmQ==
+X-Forwarded-Encrypted: i=1; AL+hErF143w0ECLBWuzH3DT7oZ/aDeGMi4YyiCC/tZ1bCLQI+ehIw7LwXsS5Qv86A8wxqVDUfkm28tg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFqumF22CIWn/GpFUveZfxJtwFQO7uPd8excO1b07nfZ/eMkK17
+	6lJQ46Guw8gjThUjgAiFPtNmtjRye72P191jyCibagloPjYxGGOoaxX6
+X-Gm-Gg: AZFdTZdbHVVrHFt/ERJhP44ZRwMCmpw/FaQSjw6idFO13WlmfH4EMUWY9fWX8uOAZf0
+	ufLCfuvKgeWU80J43zDfvGgTHaanm+SaEd3uQC96rGAUGrgh+DayN7paQvmdaDxFuVF/ONxbsvT
+	ZdzuyykxTwx202aPETHBi9EGYksSiRZ9KXWm+OG+zhOjdagiFZZrIrq16Q4QUu3Ly9EO2UCF5jZ
+	pqj4cB9nS7NWGZY8oWAumWfmTU4gaaVrCSo3n7Xkl+zfGMufGan/M/vw/gGf62tImF001+mY1ru
+	9/VN0Oiqi2Nv+7Ak0LohZdKfW/RB2kK3i3VBFD1epIHy7QQ78bMkzjTzDpgx1KBkNgTyVK3HjAS
+	uK9BzQQ127jMu3PCHs1EpFMRtFAR8SpRYrK3vcsEBNxS/jLiN4fQ0Zx7+2Dgr5eikusAf7YxWik
+	BSenJzw63pvvs3hS3+AE1qaC1Y5+5MI3dQtblrcb6sfmhGnrtVl873l24SgN+/M6ZHUoOHtxJ9H
+	uIr9nBHNr1QMm/x2pbLDHQVtjuoH1o5xkReFQ1hvp/Z0/ahHFmc7/5sWEEeVRiWfEsKUfrTG2HL
+	SBmgzn+3FUNuIOpAbqRneTo7vcOH9vDxrq+PXWbBWCwff59Z5cuPnWVl0BVxYjCj0dQosv/YhOU
+	NpatNcTLN/67HNwKbZgvo85GaqK+YUn985vnSCy5aZEIBBUd1fmfOo1A=
+X-Received: by 2002:a05:6a00:3685:b0:8df:9f99:edf2 with SMTP id d2e1a72fcca58-8f274c64f7fmr8494009b3a.16.1798175058510;
+        Thu, 24 Dec 2026 21:04:18 -0800 (PST)
+Received: from Dangel ([119.67.6.144])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246264551sm14170401b3a.30.2026.12.24.21.04.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 21:04:18 -0800 (PST)
+From: Hyeonwoo So <sid753855@gmail.com>
+To: ms@dev.tdt.de,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com
+Cc: horms@kernel.org,
+	linux-x25@vger.kernel.org,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org,
+	sid753855@gmail.com
+Subject: [PATCH net v4] x25: call sock_orphan() in x25_release() for every socket state
+Date: Fri, 25 Dec 2026 14:03:38 +0900
+Message-ID: <20261225050338.513-1-sid753855@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221145751.1143-1-sid753855@gmail.com>
+References: <20261221145751.1143-1-sid753855@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,88 +106,65 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798174274; l=2621;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=tUEq5kyIDURXg7FWGan8WE8fNPuXO1ExV3P62GM0vfE=;
- b=WBOW/SF6QsubXW3FaWh0KjlPumymKHGvSUZ1nwmbE5MAU8vQ8p8H8wpeVS7P0I9BWChMCh1GI
- PacIyxmKL27BrulWhqrvvGXidvawz2i93rcqSXZtdpXq2R/7RSil0dM
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Bin Luo <luob87709@gmail.com>
+x25_release() only calls sock_orphan() in the STATE_1/STATE_3/STATE_4
+path.  When the socket is in STATE_0, STATE_2 or STATE_5, the function
+jumps to out: and skips sock_orphan().  This leaves sk->sk_wq and
+sk->sk_socket pointing at the about-to-be-freed socket inode.
 
-iscsi_target_sk_data_ready() has two lock-ordering bugs against concurrent
-socket callback setup and teardown:
+After x25_release() returns, any path that still holds a reference to
+the sock and later invokes sk->sk_write_space() will dereference the
+stale sk->sk_wq pointer, causing a slab-use-after-free in
+sock_inode_cache.  One such path is LAPB: lapb_kick() clones skbs
+charged to the socket via skb_set_owner_w(), and when the LAPB ack
+arrives after close, the clone's destructor (sock_wfree) calls
+sk->sk_write_space() -> sock_def_write_space() ->
+rcu_dereference(sk->sk_wq) on freed memory.
 
-First, it reads conn = sk->sk_user_data before acquiring sk_callback_lock,
-then checks sk->sk_user_data instead of conn under the lock. If
-iscsi_target_set_sock_callbacks() installs sk->sk_user_data concurrently,
-conn can remain NULL and be dereferenced when testing conn->login_flags.
+Move sock_orphan() before the switch statement so it runs
+unconditionally for every socket state.
 
-Second, when LOGIN_FLAGS_READ_ACTIVE is already set, it releases
-sk_callback_lock before reading and invoking conn->orig_data_ready. Once
-the lock is dropped, iscsi_target_do_login_rx() on its error path can
-restore the socket callbacks, clear sk->sk_user_data, and free conn,
-leaving iscsi_target_sk_data_ready() to dereference a freed iscsit_conn.
+Tested on v7.4.0+ with KASAN enabled.
 
-Match iscsi_target_sk_state_change() by reading sk->sk_user_data and
-caching conn->orig_data_ready while holding sk_callback_lock, then calling
-the cached callback after releasing the lock.
+  BUG: KASAN: slab-use-after-free in sock_def_write_space+0x94/0x120
+  Read of size 8 at addr ffff888006960388 by task swapper/0/0
+  Call Trace:
+   sock_def_write_space+0x94/0x120
+   sock_wfree+0x124/0x130
+   skb_release_head_state+0xa0/0x1a0
+   kfree_skb_reason+0x85/0x1c0
+   lapb_frames_acked+0x65/0xd0
 
-Fixes: d381a8010a05 ("iscsi-target: Add login negotiation multi-plexing support")
-Fixes: 1c130ae00b76 ("iscsi-target: make sure to wake up sleeping login worker")
+This was found with AI assistance.
+
+Fixes: 4becb7ee5b3d ("net/x25: Fix x25_neigh refcnt leak when x25 disconnect")
 Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
+Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
 ---
- drivers/target/iscsi/iscsi_target_nego.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ net/x25/af_x25.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/target/iscsi/iscsi_target_nego.c
-+++ b/drivers/target/iscsi/iscsi_target_nego.c
-@@ -382,17 +382,21 @@
+diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
+index b15046beb6c..eed6969c2b3 100644
+--- a/net/x25/af_x25.c
++++ b/net/x25/af_x25.c
+@@ -710,6 +710,7 @@ static int x25_release(struct socket *sock)
  
- static void iscsi_target_sk_data_ready(struct sock *sk)
- {
--	struct iscsit_conn *conn = sk->sk_user_data;
-+	struct iscsit_conn *conn;
-+	void (*orig_data_ready)(struct sock *sk);
- 	bool rc;
+ 	sock_hold(sk);
+ 	lock_sock(sk);
++	sock_orphan(sk);
+ 	switch (x25->state) {
  
- 	trace_sk_data_ready(sk);
--	pr_debug("Entering iscsi_target_sk_data_ready: conn: %p\n", conn);
- 
- 	write_lock_bh(&sk->sk_callback_lock);
--	if (!sk->sk_user_data) {
-+	conn = sk->sk_user_data;
-+	if (!conn) {
- 		write_unlock_bh(&sk->sk_callback_lock);
- 		return;
- 	}
-+	pr_debug("Entering iscsi_target_sk_data_ready: conn: %p\n", conn);
-+	orig_data_ready = conn->orig_data_ready;
-+
- 	if (!test_bit(LOGIN_FLAGS_READY, &conn->login_flags)) {
- 		write_unlock_bh(&sk->sk_callback_lock);
- 		pr_debug("Got LOGIN_FLAGS_READY=0, conn: %p >>>>\n", conn);
-@@ -406,9 +410,9 @@
- 	if (test_and_set_bit(LOGIN_FLAGS_READ_ACTIVE, &conn->login_flags)) {
- 		write_unlock_bh(&sk->sk_callback_lock);
- 		pr_debug("Got LOGIN_FLAGS_READ_ACTIVE=1, conn: %p >>>>\n", conn);
--		if (iscsi_target_sk_data_ready == conn->orig_data_ready)
-+		if (iscsi_target_sk_data_ready == orig_data_ready)
- 			return;
--		conn->orig_data_ready(sk);
-+		orig_data_ready(sk);
- 		return;
+ 		case X25_STATE_0:
+@@ -739,7 +740,6 @@ static int x25_release(struct socket *sock)
+ 			goto out;
  	}
  
+-	sock_orphan(sk);
+ out:
+ 	release_sock(sk);
+ 	sock_put(sk);
 -- 
-2.43.0
-
+2.53.0
 
