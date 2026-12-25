@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.208.61
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.209.58
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798225344;
-	b=njjIwfQ6/Uh4O4RvGkpjKwO9neWT4SGGk3lkmwn171RJtfIBcCXjIHy0niKquBGe47Vc
-	 MFcmSU6vTGk1cAc+kEr/CxODJbaeq+hXnORLpeIN96qTF8Dq3uiRsvjaX12mXH12dAl11
-	 D339gkmxJlVM7jf18lESQGpjCOyyxZBCnudDeobyYOPxOC63mZlqX/PsBTPkLbA8XWLqu
-	 jas57jqx7/3XR8dKlim9FwNkpNnkjdS/tprNbpPh+45SO4IdnYm42dSJg4Igho4VTUuh1
-	 i7xkV+oSa6x+21fsuPTgOuS0YtSTJ1PXlUgmCsXm+XtqVP7DKIcH79tfi5UWLIx7oLg==
+	t=1798225878;
+	b=hTs7KBGJnDbKoXslfH0mqayu6mb6kV/Izhr2wGTm3Xb8GfMYRPzmbFrHPleXaxGCkUdj
+	 WYmN6JkFRdpW0utloxdViHX+qOM/0vLqK9h7idf826vVkJCmKQF6XPDiGul4tpROmExSl
+	 HFR831dOf829V0jOqKnvqBtx+ZBmxfESnta/3VgS94Z+Oc9WYTBCZnl8x8xqU8MHW2J98
+	 lo4EAKiRcKLFLXEOoQ2dDnfi2hySkyYdW9mpmLPtp0CeLvj9VDLUgFVIneGIREN8kxlwn
+	 rMT+1+QkMaWnXwk5B73tUtMCyL7Ja47xhf1b0xnJJpQh7WL4k1eeedZby5y8cp9QH/Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798225344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798225878;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
 	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
 	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
@@ -24,34 +24,34 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-fromentityheader:
 	 X-MS-Exchange-CrossTenant-id:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=k2sOzndAxdFqotHVChZDYyFpC2v94hJbQG7i7kkOVnM=;
-	b=10yBLVSmxNqRlHed9tOVM0a+DU6FiNpNJRUOgTQ63F3prpFnMdTbpcADYJ2rq54QOkIs
-	 nwKq9RBR0Eo7KbD5+iXGQrzmHezookz4xY3DOUphfC/MAN4IHdUT3gy4GLGIP5adVzn6L
-	 OW1Du6xZ+VnkoaW7Sph7Jcz7x6mKpWkKo7eDTw7jsUjh1B3pYi6DyAW0TYWZtulxrN+nw
-	 +FVQwNp+ZMyME2gyirk2dicjFwGWtqNN+JI0/QM+zUgHmqc2HydgDyzOSaM3wWfw9CtBT
-	 F27Aowuw0g6WG1jjUx8fByAouml9ioY/OiJdGqDA6Y6rHyixAL5qYq0PBZ73LfeBlkw==
+	bh=+IaA+aIc1MSytK0us9mxcu1d1dWP+XFwITFiaYQCAds=;
+	b=nR4w+NuKeyrAG62JmuSVVSgusS06FGGDwPVNlu02cbsES4I2H1xN1KwuX3HIhxWFf0Ka
+	 6uSHrn2X835QkLFAhzfOFccuic2qP0QMAjuBF5cJJjF8IftOQLtlK/GxvrIIA2XcCZ1ea
+	 timgrUv15qYaDOkmO3Wd2IDTpy0ilWcYkLkb+HE8Ye85B7SVftnLxCHaLbcbGL9eHc97A
+	 6kF8Sj89Xz4uFkNUMredU7iyRD21kTrtz8rS/8BO6fDFgCc/PNpj57U0OuJB+Zboul4m4
+	 KU71cfDuIx0e+rOWlyQvH3JuUcwfWPD3TwjOAb6zdphpozrikSf7pjEReRJE9lVOB9Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arescorporation.com;
 	spf=pass smtp.mailfrom=arescorporation.com;
-	dkim=pass header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=R6zhG3HV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.208.61
-Received: from USG02-BN3-obe.outbound.protection.office365.us (mail-bn3usg02on0061.outbound.protection.office365.us [23.103.208.61])
+	dkim=pass header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=r42cwefX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.209.58
+Received: from USG02-CY1-obe.outbound.protection.office365.us (mail-cy1usg02on0058.outbound.protection.office365.us [23.103.209.58])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 047E8606A31F;
-	Fri, 25 Dec 2026 19:02:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 047E8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A08606A322;
+	Fri, 25 Dec 2026 19:11:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2A08606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arescorporation.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arescorporation.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=R6zhG3HV
+	dkim=pass (2048-bit key, unprotected) header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=r42cwefX
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector5401; d=microsoft.com; cv=none;
- b=AnWUIoA47BEkEcIr2IlEL+8+QASxeOi1A5ztO5ZuRDo9FJcCFYoiDKC3CI3B0x0AGxgA+SCE5XpFlAhNOVSav9Q+CgFOfbcGsa4RMC5kGvnL7ObYKj4a/Ota7tstvn0ZHUkW6/3vVvjiEeufkGVSNsd3ZaQfM0+EK8MhnAPLQFgc4dLxTaTHvZYy7+NSlRofeul81/1PWFamcXpl4avQwhc0P8d1gIjxTFrBAh0faihlCTVclH/AG55oYXzkWIQwQPzVgLUpIbW7n/MSIsMu0jTyqt699iIJHOJG7dILKnG2p7ZuVz9XogjuSGH1PLM9PY/NKgM6xIo852mbZQ56TA==
+ b=yFA97euQzjTiHic54ta6FMOVGLgU+hXcN94t1Hx7FS0wwBCIFMyjH+CqmdDWWSJt/xh2pGpz9K+prbC8T5X1LUttmXZ6/uvhIgBQD9DKh/JsoEey06ZhQWoK7WPwtsC+KHQIXpyQa829+KA0yG58L2GaX+k24GgMCO6eJh9mu70pbwyjQZCdbXmTXQx6Q/F/hGff1t0/TzO+1L69/d39jGDRijYYMc+oooSs0GAGsz0DqgUps+bhaHNb/DiTltcewK8GQubkCxr0qX92YiERsJMe9W0ZbAjxk8cEYNsXhLBsnujOzTx+5FRS73fYeYQRWylVMgkpwpe5cu2ukOGfXQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector5401;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=k2sOzndAxdFqotHVChZDYyFpC2v94hJbQG7i7kkOVnM=;
- b=poxyull1nCI/WbcyklQO/lc5hIisgJPWlvJGcQJlRQlx9lsQ6BVniBNtwoH+KonjkTdMXRWpU2uZd+/EOAaNZvruR9LEr2AfP5GZIoPVd/DqK2zDj2mgEZS65Oe11jxrmsFXVLlVo03EaY1Ab22fIiDbmt7MBOow7aWSGXwGvMEbAkgVDRWkleMa5Jx4TbTRV6QEREsUoW2cdz1d5oGBW33WC9jWGeWnVaPDmNd7yhIGqmy0qiWRr7YowtguR34fCXb/lFrDGOjWo7F6VmGNYauKWQegqSFubBYgW57IlNJ61zQ6baCAWYiNXwhumYXyPjSB7gga2Oce6SJ6kDAfTA==
+ bh=+IaA+aIc1MSytK0us9mxcu1d1dWP+XFwITFiaYQCAds=;
+ b=WnmbWpZvWVc8dSmfwehup66VNUBESO7ogMGSEG15sXBC0xJZYrwZwaGRKJRW0sOCly5+bJ4ZijIGz5DpWkJMGNGQJ/oEYh8y/Z2n+4hL+93sOSmcZabArJJPtqY73GFg/S9VD+gDeYQel/50OlPgJUX4t7TNhcuWli14YzMZPmf4iJwEz/j7aC3v7mgufW1xWxGAJ6bPH949AnrFDDMRtrnWRx5Xm+NeXZQzvpkz0Kk1Zkm7tz4W/SFRJQ1i2M8oxeMVSVztCQ8OmBmain3gNxMTkXHFPzoTUUn8xFGXJOVm/F382hUmi1z4NtbbbEjbOFctfklhclM8G9qaAqYPtw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=arescorporation.com; dmarc=pass action=none
  header.from=arescorporation.com; dkim=pass header.d=arescorporation.com;
@@ -59,31 +59,34 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arescorporation.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=k2sOzndAxdFqotHVChZDYyFpC2v94hJbQG7i7kkOVnM=;
- b=R6zhG3HV7pL0hN/S25IehroV6CvOGDH5EE1GTY/Jn1/2bOy05dKOEXe+lD9773v3KmikojoKN8s+diSpqjbFUmI7zHow0dY1hsq1ka/GOpZKBeNU2bq1F3BOsvZnc6FVoDFCHWZaH3i2K8QTUmCJvuERclVAa8fRVVu49/CjWIrEyovfVboCG1bkc8NeDiC29uYIhxF8WmfTzalK3/bbOI9OK9vuIQO0TgRO75WUghlOR2G+uHiC5DnbBaTwIs3GzIFMNUWHzTRKR+SbjRwEHC0Z1/Ffyt9J5kg+cn0b8fP1eTMjo7PhvR9oCIaihWD6cdPXZm1qo8R4q3/TZu8LXg==
+ bh=+IaA+aIc1MSytK0us9mxcu1d1dWP+XFwITFiaYQCAds=;
+ b=r42cwefX1iHDlOskvDLOZ5b1yttwusv5PwZlsAu+bPq7PaW9r11WLE6J1ml0rhN6cJ5nrG+Zb4vGXq6JE0oiSpYWuvoi7XmUzaaDpRmNjdNo3Ixo5OEtcFtIq2yvldFpKwL5aGN2C+gnDNv/S+gcisSlVsxHOSfITk6opXWcmsu8jCUtTjKZj/CoNp4Gxrm7JksUvkfxCSoXLQAr71Bv4bP3xngZ+cwOWN/dynrb3eDuJK+Xf3gk8HE8FKDXRpA4yjIqQSvX0crCJ+UwF33mNex0sM0wNg3fsB3JgQKFoFAv3fiGJIfSLXM41b8GwwpohljJHUWMf0Q9GztaH5zLAw==
 Received: from PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:18f::12)
- by BN8P110MB2516.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:4c0::9) with
+ by PH3P110MB3057.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:1e9::18) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.22; Fri, 25 Dec
- 2026 19:02:10 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.19; Fri, 25 Dec
+ 2026 19:11:13 +0000
 Received: from PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
  ([fe80::b13:b5ad:6cef:718f]) by PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
  ([fe80::b13:b5ad:6cef:718f%4]) with mapi id 15.21.0709.020; Fri, 25 Dec 2026
- 19:02:10 +0000
+ 19:11:13 +0000
 From: Daniel Owens <dowens@arescorporation.com>
-To: "linux-nvme@lists.infradead.org" <linux-nvme@lists.infradead.org>
-CC: "kbusch@kernel.org" <kbusch@kernel.org>, "hch@lst.de" <hch@lst.de>,
-	"sagi@grimberg.me" <sagi@grimberg.me>, "hare@kernel.org" <hare@kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH] nvme-auth: validate controller DH public value length and
- range
-Thread-Topic: [PATCH] nvme-auth: validate controller DH public value length
- and range
-Thread-Index: Ad2Uob+L2/D5QCQATlGWsqXsq4izEw==
-Date: Fri, 25 Dec 2026 19:02:09 +0000
+To: "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
+	"stern@rowland.harvard.edu" <stern@rowland.harvard.edu>,
+	"mdharm-usb@one-eyed-alien.net" <mdharm-usb@one-eyed-alien.net>
+CC: "usb-storage@lists.one-eyed-alien.net"
+	<usb-storage@lists.one-eyed-alien.net>, "linux-usb@vger.kernel.org"
+	<linux-usb@vger.kernel.org>, "stable@vger.kernel.org"
+	<stable@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH] usb: storage: add timeout budgets to alauda and freecom
+ status polling
+Thread-Topic: [PATCH] usb: storage: add timeout budgets to alauda and freecom
+ status polling
+Thread-Index: Ad2Uo1zBGQacFwYSS7a2AcqwTRQtvA==
+Date: Fri, 25 Dec 2026 19:11:13 +0000
 Message-ID:
- <PH1P110MB13636450853444008437E9C8DA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
+ <PH1P110MB1363D29B82C1F2EBAD07F87DDA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach:
@@ -91,46 +94,46 @@ X-MS-TNEF-Correlator:
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=arescorporation.com;
 x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PH1P110MB1363:EE_|BN8P110MB2516:EE_
-x-ms-office365-filtering-correlation-id: b1fa72bc-a952-4863-6933-08df62b993f9
+x-ms-traffictypediagnostic: PH1P110MB1363:EE_|PH3P110MB3057:EE_
+x-ms-office365-filtering-correlation-id: 5b9cadfe-80ac-4b33-d90d-08df62bad7d2
 x-ms-exchange-senderadcheck: 1
 x-microsoft-antispam:
- BCL:0;ARA:13230040|261223233116899003|1800799024|41320700013|366016|23010399003|38070700021|18002099003|261102130727099003|261028144727099003|261022105027099003|10067099003|261021121427099003|261026121527099003|261026140227099003|261102123227099003|261022075727099003|261009223027099003|6133799003|5023799004|56012099006;
+ BCL:0;ARA:13230040|41320700013|366016|261223233116899003|23010399003|1800799024|56012099006|6133799003|261009223027099003|18002099003|261022075727099003|261026140227099003|261028144727099003|261021121427099003|38070700021|261021135927099003|261022105027099003|10067099003|261102123227099003;
 x-microsoft-antispam-message-info:
- 5OkhP/+HPCYtBGl69pWjx6EyMYXOkQyiT43whyNcgG+kZ6PQrVptLPTqqu4pBJRjnvEuvrH1RIw2ElFtONcGkJ+S9vTjrpff/jWVypdsdJ/teKfFN5Uf2QA/aW+AdfYUIzgYZhx+h/5TI39xjec1TcuaaQju54zWPV73sJmjSIyGytrZOQEnk9qBv/izBv1+0aIT+CFm4ULnpp5hC32ofK9A0Nh/cxscU7XTX4ICRYFXg9juA728qiS5JHArGqw6PpIztbXitwZ6pgEKztqf1iYmYpSZAlYr5GcveQeLPghr1zHGrckLICU8Rf0V8sqjmf4kVFZw5o1Cs0vq6TZMcUZ+UyuLI3aYNnUhGGxZ0qEEV9jB1Km2oxk80+xZD+Q2UVvIfQ9dh4UVASxUpgTMwaeeCBWGi0TiA8siGvS3eU3e7IY+C1VOffnZ1z5EGsjSZpqOt90//JxVbE2pQIpD1its3+QJgdzjPRriH7R4WbjvhBu9eNvEK1SjwvtaqK7hdi36/ETQURmDmTnQxweVUmZ8iZ9vk2wdR3Q2TxCoLDcnfbKv1Be/bF0Ybe2QATUMPeIdSCoXUz4dp+f79s41hvdC/dqMIDH4hITTeAr0NaYvTHv77FCF9smVBgGFCZs3kahyZBwueHk28wtme0BltpCrwhaBSV493gx58pRLXcw=
+ GXDk1grTMQymZD5rmfGuazj1H0BCQaBtxnfKmBBgMlyVmcOEC0CL6wyqfe7x9b8ao+1edXL4YwWeyzX5po5PwcydOS5siAeKCaLDtfVCz3EyzX7+lsyChlXdS0BwwEqvW4GsvMk3aSPxKUKE+GMAf8Ck7pTuaeA68mBdnAIzCQGvRGzQJFHLXGM0zTJIKBdwQfON/NVoplrOGaPTlQEpWtnlTSGGUCRNaFSHIuC8y3P1AOl83CuAxs6/LUbA1vV+u06PIno6fuw0rg6LEfBBh0AGpAKrFIl2RnUs8BoIugIbmidQ0S4KPjA1jqzS6HyAGvqL2gqO7KF+gQm8HVXI5oUeg44GeGoGI8fUV8RYe04FXtaltCRzhY8g0ckGe5+MnD1oHnM3up6t16eGTS1SOWxReyzorLZrCiIku2RII9zJVj5eaYc67/UM49SlbBh6WSkiVf7Di2Os5J8Jm5ks7V2Od4etLqpWRw8UNWmbOQN/QiafYQT2gwZW1wdZk9h+pyCwnsDTy/MOLbM8OSfZOw990h3r50oUG+82lptC8bsRKB4zCDTS6wXQ8SSICFCl3cwcip+t0874fid8yEvUEmFYoNuXwRB4tkSWqtVxzcSM302XwiMMrBnZb1TXp6mao/x2lF6vc9o6yPI7wKDEDgqBddLYkdwiY1anWFCFYlE03CQoCY9YVB/LeL2fjt2hKALGfq5TxR+Uxva5sAK6npK/YNBO+OwJKxb/FRCQua8=
 x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(1800799024)(41320700013)(366016)(23010399003)(38070700021)(18002099003)(261102130727099003)(261028144727099003)(261022105027099003)(10067099003)(261021121427099003)(261026121527099003)(261026140227099003)(261102123227099003)(261022075727099003)(261009223027099003)(6133799003)(5023799004)(56012099006);DIR:OUT;SFP:1101;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(41320700013)(366016)(261223233116899003)(23010399003)(1800799024)(56012099006)(6133799003)(261009223027099003)(18002099003)(261022075727099003)(261026140227099003)(261028144727099003)(261021121427099003)(38070700021)(261021135927099003)(261022105027099003)(10067099003)(261102123227099003);DIR:OUT;SFP:1101;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?T1Y2pLWbUXADd/x7c3flWILk5MCh71FEQjXN/Q3350y3IIUtwhOyq22ICL9C?=
- =?us-ascii?Q?g6rag6vFWiV9EIk8bOyaaGnSn3/qYDyvUX7YolydzODR2GHhORSCqqkDzaQV?=
- =?us-ascii?Q?gHvt6Owhv2iG3MwbbjQn5WZ6WjxoJfDpTkacK55JzHgAI4dQ7PH+kzB1x16u?=
- =?us-ascii?Q?E2LMFvcRMdVbkJd3B1LfkxFsyfAXdKphSAz0X6MpNPgzmlPNw+VLjhQWdtGO?=
- =?us-ascii?Q?p3QGo0nsul0KXykgrXyULnYTECFYhsa78BloLwSVMp2DYR2kryxIg6kBo621?=
- =?us-ascii?Q?6kiOHplvY1I6nNwK4oZBD42PN4figUsXb5DpKGkRFG6f4oxWY3MbK5jtgLM3?=
- =?us-ascii?Q?zNSc88Aloe0D1V+RMUYR7kv0BY/Lf9JF3uUOpOZoK9c0hq/VQb0jgD9XoboQ?=
- =?us-ascii?Q?gRDgHI+WPL9G2MfG+gMks2ulJt8wN6DcHhKil8YLbEImfPeVWtzKQR0moiiw?=
- =?us-ascii?Q?gObDB+NWwcE1FSxIkfC8l9HZkempyvemLpqs8NarXg3u7MX3RLkkQICIOJKs?=
- =?us-ascii?Q?Ux8Sii4PprnDzoL4/wNaH8GO8sxrsPYdoFyOiAKZhWiK5VwbGLHWlUp895Ih?=
- =?us-ascii?Q?mvzJP1C7xGUe3kxzWwsbcgr2QIedLZ/f52KY4LK6sieQUy/+Nlnao3qEvEqn?=
- =?us-ascii?Q?GMT8bOCJuS+UXDwKwlPWisjY19B8I5xKpO220/GKU271zdromw2xo2bhfJLL?=
- =?us-ascii?Q?5xqnsSSfcZvrZgkWLRV3SszhpbHo61bWCa2A9bQKRE7RQyK6/CNpWUVWclv+?=
- =?us-ascii?Q?wuTH6uCbIYoqILtW6TIu13EKoJHSY8alFkxQR3UMhJRMhxVc0Q4vGi/+uiKm?=
- =?us-ascii?Q?baSfrTz8FknBqSzKpbskUDINQCS3AiwlGY2STH7VOmzrV6YH+BOihtftykaR?=
- =?us-ascii?Q?dmKDofRBWaLJ7qSgKvEkRbMtdL16pJBDqNI+Ws+UwfPgToJsnImtj4uAFADz?=
- =?us-ascii?Q?RWyfLxG3/nrI1vmKm0p+7A8e8H+GXh70Vhz/I99VhlcMG5WzBIjusqUVtmt4?=
- =?us-ascii?Q?cLmAa1sCOXbv3HVEZ6whW291wxXTsSTsmwaYLXiXseshV9xgtBKZ3KuxXk55?=
- =?us-ascii?Q?AEMA+mQA28WN2O9rX+iqYH41jQdNTLrnYXM6ZNVtcakEfUyj9vPAxSd9vVm9?=
- =?us-ascii?Q?t5OJIlAzGkNZU/+XRxk6V0NIObzsl8AwooffC504g5SG6qAU56hvpmxTpYQl?=
- =?us-ascii?Q?v4m354JH5pKHrYihYnBFV4XYg5k8Q4bQMpKvx/lttBPRVoG7MlNQalzlhdXc?=
- =?us-ascii?Q?8J4PucBqIRtNlBbTLbPE6kPuQ2mI+F7UhyRSa8ZG44L8vfi1VQsmv6Mhlt5d?=
- =?us-ascii?Q?vtgjZDqBh71OhxOJ/xfORxwon38Lo01cV6qvbO/7nLK5oWI+R5EKmukUboEN?=
- =?us-ascii?Q?IP6cYX0p3eDDWGcsyvNzCS6FougAuR/1A0Fq6fX1AoDA0sP1Mh6zXQoV99J0?=
- =?us-ascii?Q?laetpe/x+3bxM0NS8ifhxHwNJ/6K5hH1GEZUmzwwmeeOhAgOouSTHrp11Psq?=
- =?us-ascii?Q?qyaGZJs7+4NjEVuxLOu/77Ukfpr6A5uZF21/vlvEHEK19jlV624+Px0zZ4Kn?=
- =?us-ascii?Q?elDagWXsfUoObjjfVxqD1DY0lTFGJ99h4+jCd8r+UBvBAe290BFf+kpiI2uy?=
- =?us-ascii?Q?DU3DdCOFZx5gLXThQs1kavn1iUkwcka14hjXDTXR+T/QbX6iTFy7cLBPfy/O?=
- =?us-ascii?Q?UCd69A=3D=3D?=
+ =?us-ascii?Q?mZYrxydxUpTUwolJkJW5Hvhx9LAtnv7/H8Yo9uSxYAQq4wzaOWeZJszVK85G?=
+ =?us-ascii?Q?F4Ty2qgLCzTAvivpzedI0K3VqCyrsntzytnv5446h4RSccB7+x5rjYClv4o2?=
+ =?us-ascii?Q?zi/YwcJNpJU4l5gEDjtj83F7flk3LuIc44ryNXnJWu8DYTcp0Y9WclAWjM8T?=
+ =?us-ascii?Q?q+HbzJdG8tx0syiPDmAcyWSiCSa8/pyqzZUr/rXz5HCdSQUblv+iExh7mAwF?=
+ =?us-ascii?Q?KIjIYhSnv8q0PCMbgn9f0yWGuVkxkcJeC6clup5kdS53owtq4/LPV5WKdpEE?=
+ =?us-ascii?Q?BnQdhtTzZoWxrZEDQ0dk3V2d7POWUFFaQviyIDre6bUNFPG+6pCU8fEKDyZI?=
+ =?us-ascii?Q?W389qquc2rjB9gfMVNQkkD3B1WCWjghcY3VHqorbpPyWRIoDlox6shONQnuS?=
+ =?us-ascii?Q?9puQG22RJLcKLOPoOxD8K+ggmHyuymtMEKRFcjd62Y7Y+10tIwDGjKJXVINn?=
+ =?us-ascii?Q?6wh5qqo3oosTsmfzildO2RVTLzwMtMZkM4ETFfmiLKsVyn7qyTYNxlWoY1KQ?=
+ =?us-ascii?Q?MSK9LX11gbdPg280FbNc+GpyLudFinUN2ihBQGo/QDmxTiE73kMD9lpapVLZ?=
+ =?us-ascii?Q?Ta2MBHWSewkpca+YJ7ZOc7wuPro9m9oza7RceHOvhjtp69XmrRFpANSSD+mV?=
+ =?us-ascii?Q?A6oaJ6Eu5VqmzVg1CVz9bMPh7l0Vvf14IAU4I1U/2afw1JO1D8JEORhlQAzq?=
+ =?us-ascii?Q?q7/SBCyR5JT98OHjndg9Mgv151SaQvuAJG3LZyzcXWmeab8GD7BMs7kINhSW?=
+ =?us-ascii?Q?xdBTsbTVhoaQJ+lO9Hh/tJRjdjzcXTbVSeJ0SegMg05/PGMgq2EzVnsIEK/b?=
+ =?us-ascii?Q?RyzRuJ1Io7Qy9p02joBQSxT9h6JM7bQjqp2BXw7kdFFKd0jTEvkYTyKFmTnt?=
+ =?us-ascii?Q?1WsoT5VIAD0fOQDVDsx/JFlr6/0Qvxf3mBHsQ6yjz1nnsp3lhCKjr8QaqHZC?=
+ =?us-ascii?Q?9f3A2LKAKXqITUf3mUdsYQBbegCQixDmMKQs1pOWu9qnOwFSvIgXvq5vOjWc?=
+ =?us-ascii?Q?jp0TQBq7Bwk5iqaIO3WguQ/3Uv8vxPVzb/12mmh8Js3i6Lu8MmUQU5NcIfvj?=
+ =?us-ascii?Q?nVvglad4aejS6V6IOZ7bSQFZXN3l+lt3hhJbn5pZESaXuttO+O1sdHOP1RqO?=
+ =?us-ascii?Q?O9orFHH1Cs1FnC59Hs9zm0lrjObzRnIh5iqzoJxpN20UPPa9S1LYYWvihbq2?=
+ =?us-ascii?Q?gv8d471fUqNDM4SeBHG/oua4qPdOqUlQn+TZsWFUjgT/FIaQ+sKFDBvWX1qM?=
+ =?us-ascii?Q?jOgm9I0l+vbcghOuCfGkbq2KUdVmL2HExPFssbRm3oJeV/Qp9v5ea/1WM0En?=
+ =?us-ascii?Q?oY5hhUGqSWpVnQ9fiLAPOshL8pnWrOG0sCMsngnixZQQNjKx7t6mDrbnUltE?=
+ =?us-ascii?Q?D+8Cm1IrZ527G/vTbKdFuW/gd+hbrMMMOBIa83Ac6raD47QGOGLJPcWn7Bcl?=
+ =?us-ascii?Q?OessTz/03OM5vgFQVVCOor/i4094MCAB6H93Es6PYwopGLxBMA0bOZYgK6dG?=
+ =?us-ascii?Q?JR4yekiCCQSp6h8nvpvRHcBh36K7xIw/ywp8vUUgLE/R8qceIw5VKV7BSXTo?=
+ =?us-ascii?Q?pBFAbW3Ys/XiwhWgcmAlafBgMF/iTgykeofA6kcJun8UUbmk/EdkRFeWuT1k?=
+ =?us-ascii?Q?5bGpwCEkwq1Ec00orGGnR04ftOK2x4YHFVDrEqn2mXtqjJcPCbawcn6Ma1pF?=
+ =?us-ascii?Q?d+DMsQ=3D=3D?=
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
@@ -145,158 +148,102 @@ MIME-Version: 1.0
 X-OriginatorOrg: arescorporation.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: b1fa72bc-a952-4863-6933-08df62b993f9
-X-MS-Exchange-CrossTenant-originalarrivaltime: 25 Dec 2026 19:02:10.0818
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5b9cadfe-80ac-4b33-d90d-08df62bad7d2
+X-MS-Exchange-CrossTenant-originalarrivaltime: 25 Dec 2026 19:11:13.4231
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 8fb73d9b-8318-4520-b9be-149aab393ed5
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN8P110MB2516
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH3P110MB3057
 
-Per NVM Express Base Specification Revision 2.3, section 8.3.5.5.3, when
-a non-null Diffie-Hellman (DH) group is selected during DH-HMAC-CHAP
-authentication, the host must verify the controller-supplied DH public
-value and reject the challenge with AUTH_Failure2 (incorrect payload) if
-the value is invalid, including when it equals 0, 1, or p - 1.
+alauda_init_media() in drivers/usb/storage/alauda.c and
+freecom_transport() in drivers/usb/storage/freecom.c poll a
+device-supplied status byte inside an unbounded msleep() loop with no
+retry limit or timeout budget.
 
-Currently, drivers/nvme/host/auth.c only checks that the total payload
-fits within CHAP_BUF_SIZE, without verifying that dhvlen matches the
-negotiated DH group's exact key size. Furthermore,
-nvme_auth_gen_session_key() passes the peer public value directly to
-crypto_kpp_compute_shared_secret(), whose software DH implementation
-(crypto/dh.c) only enforces public-key range checks when fips_enabled
-is set.
+A malicious or malfunctioning USB device that holds the busy/not-ready
+status bit set indefinitely pins the usb-storage control thread in
+TASK_UNINTERRUPTIBLE (D) state for the lifetime of the attachment,
+stalling the SCSI queue and triggering hung-task warnings or panics.
 
-On non-FIPS systems, a malicious or compromised controller can supply a
-degenerate public value (such as 0, 1, or p - 1) and force the computed
-shared secret and resulting session key to collapse to a fixed,
-attacker-predictable constant regardless of the host's ephemeral private
-key.
-
-Fix this by:
-1. Verifying in drivers/nvme/host/auth.c before session key derivation
-   that chap->ctrl_key_len equals chap->host_key_len (the negotiated DH
-   group byte length), rejecting mismatches with
-   NVME_AUTH_DHCHAP_FAILURE_INCORRECT_PAYLOAD.
-2. Unconditionally validating in nvme_auth_gen_session_key() that
-   public_key_len matches crypto_kpp_maxsize(dh_tfm) and rejecting
-   degenerate public values (0, 1) and degenerate shared secrets
-   (0, 1, or equal to the peer public value, which catches p - 1).
+Bound alauda_init_media() with a 5-second jiffies deadline and bound
+freecom_transport() with the SCSI request's own timeout budget, returning
+USB_STOR_TRANSPORT_ERROR if the deadline expires.
 
 Reported by Daniel Owens of ARES, Ron Edgerson of Amtrust, Cory Dunn
 of Citizens Bank, Logan Coulson of RSM
 
-Link: https://seclists.org/fulldisclosure/2026/Dec/58
 Cc: stable@vger.kernel.org
 Reported-by: Daniel Owens <dowens@arescorporation.com>
 Signed-off-by: Daniel Owens <dowens@arescorporation.com>
 ---
 
-diff --git a/drivers/nvme/common/auth.c b/drivers/nvme/common/auth.c
---- a/drivers/nvme/common/auth.c
-+++ b/drivers/nvme/common/auth.c
-@@ -11,6 +11,7 @@
- #include <linux/unaligned.h>
- #include <crypto/dh.h>
- #include <crypto/sha2.h>
-+#include <crypto/utils.h>
- #include <linux/nvme.h>
- #include <linux/nvme-auth.h>
-=20
-@@ -414,6 +415,21 @@
+
+diff --git a/drivers/usb/storage/alauda.c b/drivers/usb/storage/alauda.c
+--- a/drivers/usb/storage/alauda.c
++++ b/drivers/usb/storage/alauda.c
+@@ -377,16 +377,31 @@
  }
- EXPORT_SYMBOL_GPL(nvme_auth_gen_pubkey);
 =20
-+/*
-+ * Return true if the big-endian value @val is 0 or 1, the two Diffie-Hell=
-man
-+ * values whose powers do not depend on the exponent at all.
+ /*
++ * Wall-clock budget for waiting on the media-ready bit. Reporting ready i=
+s
++ * a short hardware operation, so this is generous for a working reader an=
+d
++ * stops one that never reports ready from polling for the lifetime of the
++ * command.
 + */
-+static bool nvme_auth_dh_degenerate(const u8 *val, size_t val_len)
-+{
-+	size_t i;
++#define ALAUDA_READY_TIMEOUT_MS		5000
 +
-+	for (i =3D 0; i + 1 < val_len; i++)
-+		if (val[i])
-+			return false;
-+
-+	return val_len !=3D 0 && val[val_len - 1] <=3D 1;
-+}
-+
- /**
-  * nvme_auth_gen_session_key() - Generate an ephemeral session key
-  * @dh_tfm: Diffie-Hellman transform with local private key already set
-@@ -453,6 +469,29 @@
- 	}
++/*
+  * Examines the media and deduces capacity, etc.
+  */
+ static int alauda_init_media(struct us_data *us)
+ {
++	unsigned long deadline =3D jiffies +
++			msecs_to_jiffies(ALAUDA_READY_TIMEOUT_MS);
+ 	unsigned char *data =3D us->iobuf;
+ 	int ready =3D 0;
+ 	const struct alauda_card_info *media_info;
+ 	unsigned int num_zones;
 =20
- 	dh_secret_len =3D crypto_kpp_maxsize(dh_tfm);
+ 	while (ready =3D=3D 0) {
++		if (time_after(jiffies, deadline)) {
++			usb_stor_dbg(us, "Media never became ready\n");
++			return USB_STOR_TRANSPORT_ERROR;
++		}
 +
-+	/*
-+	 * NIST SP 800-56A rev3, sec. 5.6.2.3.2 requires the peer's public value
-+	 * to be validated to lie in the range 2 <=3D y <=3D p - 2, but the gener=
-ic
-+	 * Diffie-Hellman implementation only does so when fips_enabled is set.
-+	 * Without it a peer can pick a degenerate public value and force the
-+	 * session key, and with it the channel binding of the DH-HMAC-CHAP
-+	 * exchange, to a value it can predict without knowing the local private
-+	 * key.  The group prime is not reachable through the kpp API, so
-+	 * enforce what can be enforced without it: the public value has to be
-+	 * exactly as wide as the negotiated group and must not be 0 or 1.
-+	 */
-+	if (public_key_len !=3D dh_secret_len) {
-+		pr_warn("%s: public key missized (%zu !=3D %zu)\n",
-+			__func__, public_key_len, dh_secret_len);
-+		return -EINVAL;
-+	}
-+
-+	if (nvme_auth_dh_degenerate(public_key, public_key_len)) {
-+		pr_warn("%s: degenerate public key\n", __func__);
-+		return -EINVAL;
-+	}
-+
- 	dh_secret =3D kzalloc(dh_secret_len, GFP_KERNEL);
- 	if (!dh_secret)
- 		return -ENOMEM;
-@@ -476,6 +515,19 @@
+ 		msleep(20);
 =20
- 	if (ret)
- 		goto out_free_secret;
+ 		if (alauda_get_media_status(us, data) !=3D USB_STOR_XFER_GOOD)
+diff --git a/drivers/usb/storage/freecom.c b/drivers/usb/storage/freecom.c
+--- a/drivers/usb/storage/freecom.c
++++ b/drivers/usb/storage/freecom.c
+@@ -226,6 +226,7 @@
+ 	int result;
+ 	unsigned int partial;
+ 	int length;
++	unsigned long deadline =3D jiffies + scsi_cmd_to_rq(srb)->timeout;
+=20
+ 	fcb =3D (struct freecom_cb_wrap *) us->iobuf;
+ 	fst =3D (struct freecom_status *) us->iobuf;
+@@ -276,10 +277,21 @@
+ 	 * command that only waits for the interrupt and then sends status,
+ 	 * without having to send a new ATAPI command to the device.
+ 	 *
++	 * Re-reading the status is therefore how a legitimately long command
++	 * is waited out, so the only safe bound on it is the command's own
++	 * SCSI timeout: once that has passed the error handler is going to
++	 * abort the command anyway, while a bridge that never clears
++	 * FCM_STATUS_BUSY would otherwise keep this thread polling forever.
++	 *
+ 	 * NOTE: There is some indication that a data transfer after a timeout
+ 	 * may not work, but that is a condition that should never happen.
+ 	 */
+ 	while (fst->Status & FCM_STATUS_BUSY) {
++		if (time_after(jiffies, deadline)) {
++			usb_stor_dbg(us, "Bridge still BUSY, giving up\n");
++			return USB_STOR_TRANSPORT_ERROR;
++		}
 +
-+	/*
-+	 * Sec. 5.7.1.1 likewise requires the computed secret to be rejected
-+	 * if it is 0, 1 or p - 1.  A secret identical to the peer's public
-+	 * value is what the latter, the non-trivial element of the subgroup
-+	 * of order two, yields for an odd private key.
-+	 */
-+	if (nvme_auth_dh_degenerate(dh_secret, dh_secret_len) ||
-+	    !crypto_memneq(dh_secret, public_key, dh_secret_len)) {
-+		pr_warn("%s: degenerate shared secret\n", __func__);
-+		ret =3D -EINVAL;
-+		goto out_free_secret;
-+	}
-=20
- 	ret =3D nvme_auth_hash(hash_id, dh_secret, dh_secret_len, sess_key);
-=20
-diff --git a/drivers/nvme/host/auth.c b/drivers/nvme/host/auth.c
---- a/drivers/nvme/host/auth.c
-+++ b/drivers/nvme/host/auth.c
-@@ -616,6 +616,20 @@
- 	}
-=20
- gen_sesskey:
-+	/*
-+	 * The controller's public value has to be exactly as wide as the
-+	 * negotiated DH group.  This cannot be validated while parsing the
-+	 * challenge itself, as crypto_kpp_maxsize() only returns the group
-+	 * size once the private key has been set above.
-+	 */
-+	if (chap->ctrl_key_len !=3D chap->host_key_len) {
-+		dev_warn(ctrl->device,
-+			 "qid %d: invalid DH value length %d, expected %d\n",
-+			 chap->qid, chap->ctrl_key_len, chap->host_key_len);
-+		chap->status =3D NVME_AUTH_DHCHAP_FAILURE_INCORRECT_PAYLOAD;
-+		return -EPROTO;
-+	}
-+
- 	chap->sess_key_len =3D chap->hash_len;
- 	chap->sess_key =3D kmalloc(chap->sess_key_len, GFP_KERNEL);
- 	if (!chap->sess_key) {
+ 		usb_stor_dbg(us, "20 second USB/ATAPI bridge TIMEOUT occurred!\n");
+ 		usb_stor_dbg(us, "fst->Status is %x\n", fst->Status);
