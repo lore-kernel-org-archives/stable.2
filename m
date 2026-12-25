@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798167421;
-	b=mN0xm88hZa1InBQa9+mkbUUqXxogZiuFY+yYYQW6u0h18h6/ok7Q8y+99vqaq/wNM587
-	 29X6aIiE/PWZNnjxWmzx7XIpF/KHVZ2h6BKCwqhJnLot7QLHgeuh1Pa9k/9McGLQRwt9G
-	 Ex2ktK8tR+P8qfEmJAYdCRxodMrn7Ln6RkeuBItKHqeIWDXwH44+XxUiWyr2DC1fsUnG3
-	 o9sC/65uQNdATWpQ0TQj5RlnLCvWjP5XdmyraMAxhxzDVODnB4RpqFEKypGJwHGGfbDim
-	 kU7ExU+i9y1MCnlN4tVf7a6C6Ytk/rRmPOeSVaaRcfIHRybFeKQZdUBLU8Zh7wAxiTQ==
+	t=1798167631;
+	b=LVbkgLPaea+2zue9JLEJoNqgjAkIY5+bo3yHaxbR+TxzebOLhc11lt3sGOlNopLpWCxY
+	 On+bT3bbud6G1668lQpUSENOQM0q0XgaIyo9LVee8Bhsyzbo76VRSB0l5pyf1PmSLZU3j
+	 48md4EuEAGgC/fPv41Y9CrAYOBI0umacfLat4DbgR1d0agciwlEBNovXTT12ITnXyWx+D
+	 d68iRNNadhAx1EkSTR/KZL1rK2v4+vt9pU/Q2f7w71ThZi82vnFtP4ojWWK5ZUebQXa/5
+	 uOsL+b3jPQ+T1HjX8r6yf5J0K8Dmrf5Wb3QzaUV6Wyc1sCjh/K5otW1SzCrikIwlw5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798167421;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=3pmxnoqmzurpYkgXhWPMdGKEr3l9drkZowu1ZKS22BA=;
-	b=j5A/UORIrjz9lmTevx63i4EGwuOrxN9sqJ3YnPEP51TzzbjPeq73HUnYwuZFqE80BfO+
-	 lGABQ3qDExNs0J7ns0GxTJUKYbi3UgRel4eKRJYwHH8AL/OfhaylPSri6RO92qX3yQnUN
-	 e9/7Slb6mdrS1KkcK2RtI4q1NCOiOKh1bz4TYDuHbAH0Lfrg1mgSSKujYFqeAi+4tEtSx
-	 CJipQ1ynyg9Plp2vNskYeVMV6B5P1T4xLZJH9PqE3PamEOfVtt8kw4pPwAhrcVYz3dS1S
-	 lcJtO+123siVRGlBHysVjdnFX9YtapWmPBL0VU3m2F0VrvYXzu8+82nPYRbQFvdMquQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798167631;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=wpmwDBFlnNBWzlfIKUxWEpSr52wwvVOKlMY0evMYq9w=;
+	b=t3MNI+LytY4vT7zqud1nQ/o6Kbf9NR6odBFkns3/Hf0j8cH/CFMHt/a0l25+eOY0YM/a
+	 DLwFISih4em3hNpo9vDyCUuOVXaLFRozmhY8J5RReQRC0OlZmGcMwu06GOd2PJtD4Gxyd
+	 g/tEkfzBlVAzSWXc2mh4chDHTQhD0t1l71fNQyrmqDwVtQztxxkzNufC8PT29uyEcoFZk
+	 ybyBTJJUlv1wCvoRUwd8jEsmsPNkESSPXZJhBzfqGnsJiQuK5q2rt3QFHDlRt0/RFae/X
+	 sBAHkS2AibmLkWRUZviGryyR+eONoKZfDLa1uNvNVzyfVq3zfVOj3kCvlRKJMGP4ybQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AOSvGVie;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AorFu7GE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFC7A606A324;
-	Fri, 25 Dec 2026 02:56:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFC7A606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD4C606A339;
+	Fri, 25 Dec 2026 03:00:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AOSvGVie
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=3p
-	mxnoqmzurpYkgXhWPMdGKEr3l9drkZowu1ZKS22BA=; b=AOSvGVieaMrGqITLJ2
-	jNd2kIWkVdOPGVELeGF2i2PqQ9SdIwtb+ge9oTA8KQgiouGMuRWrEJSBMs03bCXG
-	IKjlU9thT7esdkGYG5wVQOHUlsqahPigRf5efNMM8DIYsleQGEwBlEijZMzQXgPC
-	CQW10ql+L3FiCoonrr6mGxIXs=
-Received: from user-ThinkStation-P920.. (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3_8xs2y1rcnSTRA--.42988S2;
-	Fri, 25 Dec 2026 10:56:45 +0800 (CST)
-From: Forest Huang <foresthhys@163.com>
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] fs: only set MAY_APPEND for writable opens
-Date: Fri, 25 Dec 2026 10:56:44 +0800
-Message-ID: <20261225025644.1429379-1-foresthhys@163.com>
-X-Mailer: git-send-email 2.45.2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AorFu7GE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6EBF1F000D9;
+	Fri, 25 Dec 2026 03:00:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798167631;
+	bh=wpmwDBFlnNBWzlfIKUxWEpSr52wwvVOKlMY0evMYq9w=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=AorFu7GENeZoN2lx6I5PPSiNjOx7vHKFcjJoRrP1Aw4loJRZzO0GbPnT9V1K48MNT
+	 D/QrwJ+V6a0FmlDPsVte3/DFhR3SdDmWGzsAbcJ67rufdDLAUxuYUaSRjM4y8T2ftk
+	 c3HrQ4n4prrjy7HlybovFeSfhzWGeQNbXPwBHnGfCFyOutEbtctUDxlK+QVoNCCt9M
+	 YJtTcdnnJ8cBc6HQZHdpSrhgnBtV4Op6o9sy8COQq79/PY7qIJhL+uCUZou+tPZS3X
+	 Hvnx61i7Fo3iyVDrxSiSI5GfStsfiJxw4ny19jTvX8VFtZnkq22aRkoibCgHnhhgJ6
+	 RvJWRJ9d5sLSg==
+Subject: Re: [PATCH net v2 3/4] rxrpc: Fix leak of conn ref if a CHALLENGE is
+ queued for an aborted conn
+From: netdev-bot+sashiko@kernel.org
+To: ihopenre@gmail.com
+Cc: netdev@vger.kernel.org, linux-afs@lists.infradead.org, dhowells@redhat.com,
+ marc.dionne@auristor.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Fri, 25 Dec 2026 03:00:30 +0000
+Message-ID: <179816763046.179043.14987933483929895700@kernel.org>
+In-Reply-To: <20261222115807.289718-4-ihopenre@gmail.com>
+References: <20261222115807.289718-4-ihopenre@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,79 +64,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3_8xs2y1rcnSTRA--.42988S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXryxtr4fZr48uF1UuryxuFg_yoW5Ar15pa
-	95GFyYkFsYgFyUCwn29a4I9ay09an7Gr4xWw1qgryjyr1Y9r1DKr92gr12g3y2qr93tw1a
-	qr42q34DJw48WFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jmbyAUUUUU=
-X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC8g44P2st22765wAA3V
 
-build_open_flags() adds MAY_APPEND whenever O_APPEND is specified,
-even when the requested access mode does not include MAY_WRITE.  This
-allows an O_RDONLY | O_APPEND open to reach inode_permission() without
-a write permission check, but passes MAY_READ | MAY_APPEND to later
-LSM hooks.  In particular, IMA rules matching the exact MAY_READ mask
-no longer match, so measurement or appraisal can be skipped.  It also
-violates the inode_permission() contract that MAY_APPEND must be
-accompanied by MAY_WRITE.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-For O_TRUNC | O_APPEND, treating the access as append is also
-incorrect: truncation requires general write access, and LSMs can
-consequently check only append permission before the later truncate
-operation fails.
+Low priority / nit picks for your consideration:
 
-Set MAY_APPEND only for write-capable opens that do not truncate.
-This keeps append-only LSM checks for the operations that actually
-append, while read-only opens retain their original access mask and
-truncating opens are checked as writes.
+- [Low] rxrpc: avoid self-referential conn ref on conn->rx_queue
+  CHALLENGE skbs
 
-Cc: stable@vger.kernel.org
-Signed-off-by: Forest Huang <foresthhys@163.com>
----
+--
 
-Environment:
-- Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24.
-- Kernel: Linux 7.4.0-rc7, x86-64, KASAN-enabled VM build.
-- Compiler: GCC 14.2.0, Ubuntu LLD 19.1.1.
+> diff --git a/net/rxrpc/conn_event.c b/net/rxrpc/conn_event.c
+> --- a/net/rxrpc/conn_event.c
+> +++ b/net/rxrpc/conn_event.c
+> @@ -407,6 +420,17 @@ void rxrpc_process_connection(struct work_struct *work)
+>  	if (__rxrpc_use_local(conn->local, rxrpc_local_use_conn_work)) {
+>  		rxrpc_do_process_connection(conn);
+>  		rxrpc_unuse_local(conn->local, rxrpc_local_unuse_conn_work);
+> +	} else {
+> +		struct sk_buff *skb;
+> +
+> +		/* The local endpoint is going away, so nothing will process
+> +		 * these packets.  Drop them or a CHALLENGE would pin the conn.
+> +		 */
+> +		while ((skb = skb_dequeue(&conn->rx_queue))) {
+> +			if (rxrpc_skb(skb)->hdr.type == RXRPC_PACKET_TYPE_CHALLENGE)
+> +				rxrpc_put_challenge_conn(conn, skb);
+> +			rxrpc_free_skb(skb, rxrpc_skb_put_conn_work);
+> +		}
+>  	}
+>  }
+>  
 
-Testing:
-- The verifier uses two distinct files so IMA's inode measurement cache
-  cannot suppress the second observation.  A child process drops to
-  uid/gid 65534 before reading either file.
-- Unmodified kernel: With a MAY_READ IMA measurement rule, the ordinary
-  O_RDONLY open added a measurement (3->4), while the independent
-  O_RDONLY|O_APPEND file added none (4->4).
-- Patched kernel: Using the same configuration and initramfs, the
-  ordinary O_RDONLY open added a measurement (3->4), and the independent
-  O_RDONLY|O_APPEND file also added one (4->5).
-- Both KVM runs used the same verified configuration and frozen
-  initramfs, passed the IMA policy-interface preflight check, and
-  completed without a KASAN report or kernel BUG/oops.
-- git apply --check: PASS.
-- checkpatch --strict: no code-style or diff errors.  It only warns that
-  the stable@vger.kernel.org request suggests a Fixes: tag.  None is
-  added because the relevant permission logic predates the available
-  Git history.
+[Severity: Low]
+This isn't a bug, but does a CHALLENGE that goes onto conn->rx_queue
+need to hold a ref on the connection at all?
 
-Reproducer and logs:
-https://gist.github.com/ForestHYS/563510f35fb13e898b570d3e8a65f1d2
+rxrpc_post_challenge() sets sp->chall.conn with rxrpc_get_connection()
+before it decides where the packet is going.  If the packet is then
+passed to rxrpc_post_packet_to_conn(), the conn owns a queue holding an
+skb that in turn pins the conn.  That cycle is what makes the leak
+possible, and it is why both the aborted case in rxrpc_process_event()
+and the new drain loop in rxrpc_process_connection() have to drop the
+ref by hand.  Any early exit added later would have to do the same.
 
- fs/open.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Only the OOB paths appear to read sp->chall.conn (oob.c, recvmsg.c and
+the rxgk/rxkad kernel query/respond helpers).  rxrpc_process_event() and
+the respond_to_challenge() implementations it calls are given conn
+directly.  RESPONSE packets already sit on the same queue without a ref,
+relying on rxrpc_clean_up_connection() to call cancel_work_sync() on
+conn->processor before it purges conn->rx_queue.
 
-diff --git a/fs/open.c b/fs/open.c
-index 56371de4d2b4..32ef4bc3b042 100644
---- a/fs/open.c
-+++ b/fs/open.c
-@@ -1330,6 +1330,6 @@ inline int build_open_flags(const struct open_how *how, struct open_flags *op)
- 	/* Allow the LSM permission hook to distinguish append
- 	   access from general write access. */
--	if (flags & O_APPEND)
-+	if ((acc_mode & MAY_WRITE) && !(flags & O_TRUNC) && (flags & O_APPEND))
- 		acc_mode |= MAY_APPEND;
- 
- 	op->acc_mode = acc_mode;
+Dropping the ref from within conn->processor also means that, if it is
+the last one, rxrpc_put_connection() sees the work item as busy and has
+to punt the teardown to conn->destructor on the system workqueue.
+
+Would it be simpler to take the ref only when the CHALLENGE is handed to
+rxrpc_notify_socket_oob(), and drop it there if the packet doesn't get
+queued?  It looks like that would remove the need for
+rxrpc_put_challenge_conn() and for this drain loop.  Or is there a
+reason the packets on conn->rx_queue need their own ref?
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222115807.289718-1-ihopenre%40gmail.com
