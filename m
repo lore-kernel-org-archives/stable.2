@@ -1,56 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798166345;
-	b=RDKDAYDtRqVWHiJ0u29Zf1YFUF6BfWtTIAgQZ4Cu/ocbf93PuKNvZMOkfXQ23ykai16q
-	 0BO/YfEdc3EbOytzs8mHG3IdRw8xIKpuW2iBqX+Gv2YgL0DvriDCDkJfbqaO4sudPI8ml
-	 vfy9M8rILwFUsee+x6yGtyeqkT1uKdGF3SFVdvVzcMDBGs5RpMeyiCjw1mU31SQCt+t2Y
-	 9VLZYsXgKqH0GGyLbernUSzq9qCxM9DGpb4ba82dXAKXNof8lVX4OPP7p/O91u1B1KQIQ
-	 0vcNy0vwgeZaYphbagos3k/7Dc8Abdx0FhLXmqPaC/KsiA4v01bXCMOQDzekXLUvp1Q==
+	t=1798166932;
+	b=fUpYcVS+S8f2TKVsC+TIo0AVNNl6NMCG+xYioRjsJYxgsG+Lq3n1X8eE2AjYbKjN71Au
+	 2RQ5GvV3YXeqvB0UDCsa9MmlpEk8yzQSU5du6FMnD6pzY0VMDp3jIKjNIB6PJnkZwY6iz
+	 44Jlyq//v1/fqLP58jB4WetBlnC18j4YVYFmLUT/CZUV/v9RQfm8rXM9Fdai3ATkLcX7N
+	 QnazY76OXhA+ciMTAoAHqAO7Pq1q71C6auG/PYlKA+yyxUQ7rb5oR6LWzbJuXkxAZL888
+	 /mrVwh6ry7bJ3S8vdfZfDiaBgolQmtP/bfDzu13IFzxUan2TLQzitLMLq78oHMGdn5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798166345;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=x2JrzX972q5HK6XyWyC7ljwsJYu2V3rWtvz53Q6Gw3o=;
-	b=ENqNt6whXMIpuEhMuL6fJu3iukgjpy+nab7oYLMk3SYPi7y42jGZ6v8e1V/7CcSvYCLz
-	 PQ9JUsOYeDUFGPRxKhV+qMm03okXxaGsKgkofQY4Uoq1HS+WmJxIUy/HvDxZiq4G9z5EQ
-	 Ic1OFphKY1pfKvqTbbiXK3nWL5H1W7NxTXe6AygSu5VIqAekOK48XOUCx3xoCBKwuWU0c
-	 Gt6w12xbOH0FNnE3UTCdTPYaijsUzvxU5BYaym99icfsXll+ff30ZDZJCTETcpru7hnkO
-	 vQm/nc1CicOVdMlCKbnGiK7OjyxwWy4dGFgsQT5mjpSdvfJ/yJgfV/k0C9g2dESM18g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798166932;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=l62P2CON3krfT1myBgDM3ABpWp9M6c4wdGbvmsUEnGA=;
+	b=hN22p3o/3Spi+deXL+mks4GUJ0n2nxUppUlCbVr6N4mE/S6yB6HW9RxXpFfDiBtle5zX
+	 ywrTAss7YO09ClXJXW1cMHSaYGCTvMuHPRVJEFA+Kbe09auZ4NnZQ05nMVtoCQFYDBBk/
+	 8B7MDaS+YnAm8Jlf8VXmnjFYq6eqyxxL324qMk+tkvSdoDAcHtzp16yHYhgUGAF1vot+K
+	 JdBq1wsJ+xzlhOm4buZVYvhF44Rm6t6JHl4H+84yqN692RwCVqjSTMEMPoEMk5VPcs7hi
+	 4LD3CejPwEf1IS6PBd/HjNZdFvgdqlg+J2S5QDR1IBCAOtLFj2GcM+u5kh1PgZ0FLdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F2E10606A31A;
-	Fri, 25 Dec 2026 02:39:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E10606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=x2JrzX972q
-	5HK6XyWyC7ljwsJYu2V3rWtvz53Q6Gw3o=; b=odK93nUzhZToBeq09VGAkUXq9/
-	/UZuuUvOOcVp/CT7eD2nAn3Xk+vjdoX3ToNbEDd0Ekd8IH2BcAbQvXAtIuvaNlhk
-	li0GaDz3WDBsG5vShdCKJMKast4vF5zZRUOf/JnAvD16v03zHdQXR1lWC+TOlxq4
-	oERaqib6I4DaIKpqg=
-Received: from stu.xidian.edu.cn (unknown [113.200.174.124])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkB2_P4x1y1r0kU7AA--.38752S2;
-	Fri, 25 Dec 2026 10:38:41 +0800 (CST)
-From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>
-Cc: John Garry <john.garry@linux.dev>,
-	Jason Yan <yanaijie@huawei.com>,
-	linux-scsi@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Shuo Qin <23159100078@stu.xidian.edu.cn>
-Subject: [PATCH v4] scsi: libsas: Bound the host name copy in manufacturer information
-Date: Fri, 25 Dec 2026 10:38:40 +0800
-Message-Id: <20261225023840.179926-1-26031212453@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MrSI0Y8k;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75DDA606A686;
+	Fri, 25 Dec 2026 02:48:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75DDA606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MrSI0Y8k
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=l62P2CON3krfT1myBgDM3ABpWp9M6c4wdGbvmsUEnGA=;
+	b=MrSI0Y8ks0FaEAQJPq/5WGwRPgOB8jHVbBoBbE/GCSeylI1T3KzUMhesZJPzLj
+	5AF1jDyyGCoKrXP3rt9cc89vmnycNgfCwXP5dm6y1OniZuWTbOPp8raJmyNmuvxD
+	91cP+QQSwGst81G3rfFQS9tHPX2bDmOceqsgTvTrnoNkg=
+Received: from [IPV6:2409:8950:6ed:703:72fe:cbf9:848d:f482] (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3_9pz2S1rP0tRQg--.33790S2;
+	Fri, 25 Dec 2026 10:48:20 +0800 (CST)
+Message-ID: <033d7c34-4346-4af3-944a-8133e616d23e@163.com>
+Date: Fri, 25 Dec 2026 10:48:19 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,85 +54,91 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ntfs: fix mft_zone_multiplier being rejected on first
+ mount
+To: Luciano Nery <luciano@lucianonery.dev>, linkinjeon@kernel.org,
+ hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261224102628.1988111-1-luciano@lucianonery.dev>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261224102628.1988111-1-luciano@lucianonery.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkB2_P4x1y1r0kU7AA--.38752S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxCr15Kw4rArW8XFW3ZF1DKFg_yoW5XrWxpF
-	Z5CFy2g3yUtr1xKanrWa17AasYv3W8JFyDGFWjk3s5ZryxXryqv34vkF4YyFn8tw1xuFWj
-	vF4vqF1Yka4rZ37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9l14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8JV
-	W8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
-	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
-	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I
-	648v4I1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4UMxAIw28IcxkI7VAKI48JMx
-	C20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAF
-	wI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20x
-	vE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v2
-	0xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxV
-	WUJVW8JbIYCTnIWIevJa73UjIFyTuYvjfUOTmhUUUUU
-X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUSBWstMmNZdAAAsq
+X-CM-TRANSID:_____wD3_9pz2S1rP0tRQg--.33790S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZF48CFW7ZrWDJFyDtr4fKrg_yoW5Xry3pr
+	WfXw15Aws7XFW3Kas2ka1rt3WFvws7JFyY9F92gw47Jw1kJry7ta4UtF18uF48urn7Xa1j
+	qry8tFy7WayUZa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U4v3nUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hS5hGst2XTydgAA3s
 
-The SMP REPORT MANUFACTURER INFORMATION response copies eight bytes
-from the SCSI host template name. If the name is shorter than the
-vendor ID field, memcpy() can read past the end of the string, as
-reported by KASAN.
 
-Use memcpy_and_pad() with ASCII space (' ') padding so only the
-available bytes of shost->hostt->name are read and any remaining bytes
-in the 8-byte left-aligned ASCII VENDOR IDENTIFICATION field (bytes
-12..19) are padded with ASCII space (20h), per T10 SAS-2 section
-10.4.3.4 ("REPORT MANUFACTURER INFORMATION function") and SPC-4
-section 4.4.1 ("ASCII and UTF-8 data format").
 
-Found while testing with syzkaller in QEMU. Compile-tested on x86-64
-with W=1 (no physical hardware).
+在 2026/12/24 18:26, Luciano Nery 写道:
+> Mounting with mft_zone_multiplier set to 2, 3 or 4 always fails:
+> 
+>    # mount -t ntfs -o mft_zone_multiplier=2 /dev/loop0 /mnt
+>    ntfs: ntfs_parse_param(): Cannot change mft_zone_multiplier on remount.
+> 
+> ntfs_init_fs_context() sets the multiplier to its default of 1 before
+> the options are parsed, so the check that is meant to refuse a change on
+> remount sees a nonzero value on the first mount too, and only accepts 1.
+> 
+> Do the check only when reconfiguring, and compare with the value the
+> mounted volume uses.
+> 
+> The bug was found with the help of an AI coding assistant, which also
+> helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
+> Opus 5.6 subagents.
+> 
+> Tested in QEMU on an image made with mkntfs. With this change the values
+> 1 to 4 can be mounted and show up in /proc/mounts, changing the value on
+> remount is still refused, and remounting with the same value or without
+> the option works.
+> 
+> Fixes: 6251f0b0de7d ("ntfs: update super block operations")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
+> ---
+> pls dont judge me for the AI, I already got another model, but I didn't
+> want to throw away the limits we got for Christmas and already had
+> 
+>   fs/ntfs/super.c | 6 ++++--
+>   1 file changed, 4 insertions(+), 2 deletions(-)
+> 
+> diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
+> index a939484a01ae..1a172be72ae1 100644
+> --- a/fs/ntfs/super.c
+> +++ b/fs/ntfs/super.c
+> @@ -178,9 +178,11 @@ static int ntfs_parse_param(struct fs_context *fc, struct fs_parameter *param)
+>   		}
+>   		break;
+>   	case Opt_mft_zone_multiplier:
+> -		if (vol->mft_zone_multiplier && vol->mft_zone_multiplier !=
+> +		if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE &&
+> +		    NTFS_SB(fc->root->d_sb)->mft_zone_multiplier !=
+>   				result.int_32) {
+> -			ntfs_error(vol->sb, "Cannot change mft_zone_multiplier on remount.");
+> +			ntfs_warning(fc->root->d_sb,
+> +				     "Cannot change mft_zone_multiplier on remount.");
+>   			return -EINVAL;
+>   		}
+>   		if (result.int_32 < 1 || result.int_32 > 4) {
+> 
+> base-commit: 9a88e54b751d5e6e155aee61bcae29cef695724c
 
-Fixes: b98e66fa0b68 ("[SCSI] libsas: add host SMP processing")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
----
-Changes in v4:
-- Add T10 SAS-2 section 10.4.3.4 and SPC-4 section 4.4.1 references
-  for the space-padded ASCII VENDOR IDENTIFICATION field, as suggested
-  by John Garry. No code changes.
+Hi Luciano,
+    Thanks for the patch.
+    I tried it in QEMU on an mkntfs image: the values 1 to 4 now mount
+and show up in /proc/mounts, where the current code only takes 1.
+Remounting with a different value is still refused, and remounting with
+the same value or without the option works. An out-of-range value such
+as 5 used to fail the mount; with the patch it mounts with the default
+of 1, as the warning there says.
 
-Changes in v3:
-- Space-pad unused bytes in the VENDOR IDENTIFICATION field with ' '
-  using memcpy_and_pad() per the SAS/SPL specification, as pointed out
-  by Martin K. Petersen. Dropped John Garry's Reviewed-by tag due to
-  the change.
+Looks good to me, thanks.
 
-Changes in v2:
-- Use memcpy() with min(strlen(...), SAS_EXPANDER_VENDOR_ID_LEN)
-  instead of memcpy_and_pad(..., 0), as suggested by John Garry.
-
-v3: https://lore.kernel.org/linux-scsi/20261222023136.22692-1-26031212453@stu.xidian.edu.cn/
-v2: https://lore.kernel.org/linux-scsi/179764674802.5948.15185438668387031531@stu.xidian.edu.cn/
-v1: https://lore.kernel.org/linux-scsi/179758374445.5948.6748716032853142323@stu.xidian.edu.cn/
-
- drivers/scsi/libsas/sas_host_smp.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/scsi/libsas/sas_host_smp.c b/drivers/scsi/libsas/sas_host_smp.c
-index 2ecb85356..e71c5b633 100644
---- a/drivers/scsi/libsas/sas_host_smp.c
-+++ b/drivers/scsi/libsas/sas_host_smp.c
-@@ -267,8 +267,9 @@ void sas_smp_host_handler(struct bsg_job *job, struct Scsi_Host *shost)
- 
- 	case SMP_REPORT_MANUF_INFO:
- 		resp_data[2] = SMP_RESP_FUNC_ACC;
--		memcpy(resp_data + 12, shost->hostt->name,
--		       SAS_EXPANDER_VENDOR_ID_LEN);
-+		memcpy_and_pad(resp_data + 12, SAS_EXPANDER_VENDOR_ID_LEN,
-+			       shost->hostt->name, strlen(shost->hostt->name),
-+			       ' ');
- 		memcpy(resp_data + 20, "libsas virt phy",
- 		       SAS_EXPANDER_PRODUCT_ID_LEN);
- 		reslen = 64;
--- 
-2.34.1
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Tested-by: Baolin Liu <liubaolin@kylinos.cn>
 
