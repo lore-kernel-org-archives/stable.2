@@ -1,93 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798228711;
-	b=dW8xuxtNCu6fzlL++8f+UCxqZq9aZDnKgXN4LV9PGB47vdVz24iXMMqp/wct3Dkp0ZCF
-	 KYvCrdjALQqtUhgnRGL0N+bsayFYtI5UyU2QYZO7yDzcrGuQ3Hy9YkM8bQWhGSaD+qSB9
-	 bogoatDWV7zcQS9ThhdqcvG97crw4YcY60wbC9pVtunk50NDY++980FNgnCCohAsWqlv0
-	 WkrMZAu3SV6ROps4a9nz42E1FzEYId3vm9CxyuGOodrfLG/37t/Xdoad0vpSDhnKFPQbL
-	 kMw8Bn5cbrgSSRYnNLDykfP9qvZkaRA0laytxVZDpaQlpBHmst+wgKk6hC+XPBHUzDg==
+	t=1798229805;
+	b=Kod1ch/HbTMKkvz1Uqity1eAyuS9GDtdFnGZ718f1EH2ZHYyKLv3P1XK+XMX9B+yEhOH
+	 0SmplCCjS3nALBzzdHazVVf+m+75FsHZe5+LpHyz/eQGpyGiUjTIiTirPrO/LvUI/OUAj
+	 Vv3HW090gdos6GKIOHdP8AKTaZUhpLRQSutfGkbcCmXZzh6Av5ExpuR4zCQJNR72fK1mQ
+	 R0NEQWYI/XDr+56b7ekNteEg82otIAnAE/sQCbVXJmAZyPfdtjZ3SrWbOaiK64RV+DSRW
+	 c1gU+s4pHUjCMoao04qret5F+u1ZsM05DXO1ReM6mV8KW8moedKBN7xbY1h22QGRPNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798228711;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798229805;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=PqgwapPPF0uHa2HrBkZ6rrhY4ucwqdGGp02jNB6gdlg=;
-	b=Ka5RCsoJzNQvMxjk/D4KV9hl9dWxzJ4GAFlU4phhaTqn3S1L2jKF0kTBsyCbJ7jwQo0c
-	 sz2mu1vXZ0ISZAQc4fw74W8F3KFZ7BRHaQTvzuqh2u89KEw1t3n/zMnU/XxLTaEoppnMC
-	 uDIkQ15qMFNWyRMCygmrEfUMPV6JGGkHZozustIX8LZ2K2bsyZq9AdypjnmSCmr3vXWFv
-	 TEdETytDJDxcvqb2CutczcU2bdITL0bqL0XIQCNpPneIPgx1p9p3+rsfatPlLdOwBIedJ
-	 onvKw/miOMdZ9UFYXSyEoJPDUaYXr4WNkVh7dXzr3UW2PGXrZreiv9oSBh3RdA5dR2w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UvZuOUqaEFft312khLR59Y5ua/fqoPGKB6JtRe+5abc=;
+	b=lXxt2jKnWNeFABUne06ezDazhO29kSENTZYPQrVA+v8Oy/wEdiBVOYhQ3lx+LnNHdNAG
+	 zHf07yzR/nBMruv6hG6tfiUZ7tCwFUhbcBYN45bPB27BCpTiWshEQrv8JSzS9vU26gbdB
+	 RyTpn5YnChVuYQXrd62jXajfnvmLT11w0yZva9reXzFMJfaq41sakMsI7yAfZLLyocoM4
+	 7NZ2Z/waLlbCxmWf4pPLsLbJJ6SBDIZVATXJmJ/dvLKCglxxwxuzh9D0NOSzmAk+yNIbo
+	 qz8WlLt4EG4rw8CrnIpYmlNQ9Ypwmga54Xh6NjubDlp0hqzGWUaC2VxVMvU9GUMfehA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmJlDdAd;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lHUNpkga;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 647E7606A31F
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:58:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 647E7606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4815C606A321
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 20:16:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4815C606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmJlDdAd
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce3f051738eso2215965a12.2
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 11:58:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lHUNpkga
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38aa42d64daso6056330eec.0
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 12:16:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798228711; x=1798833511; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=PqgwapPPF0uHa2HrBkZ6rrhY4ucwqdGGp02jNB6gdlg=;
-        b=ZmJlDdAdtBcUgyn2lEYjp+/gQLJX59HAEOmT5Bb+7w8Ar26AMFmIuRqptYiinojLGe
-         wjbmGupd0/+3Wt0w+URXGZUmq719DqxrGe54CJpneqTTs0HV5gmLZ4CgQISRAbdMdbDb
-         Xpdp/bN/ITEfYkfp9F+mMnRhDKHa0vIKJnKczv5BeUxPoGlVV5xBTAJKCoHyXX3i4Skx
-         6vNINeIlg7nHCzswY7+eZoBatgft7YK5w98/eICRkox6/nmL4zTUifJrQ7WaKypPVvqU
-         JUzn96AVvWWkmxLEFRqtvKwHZGzzbF/0/lf4Z540wfkImv3e47VTc0WIojGvJ1iHGmJ0
-         m7+A==
+        d=gmail.com; s=20260707; t=1798229804; x=1798834604; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UvZuOUqaEFft312khLR59Y5ua/fqoPGKB6JtRe+5abc=;
+        b=lHUNpkgafm2uNYNBCAl1FSZaqa7uZ3VvsZY7LLxc4vind7xe3X9C32kQd4ss3WZSCT
+         7sOAwC/gah6YbVIgZVd6nYKKWMDPY0kyD2QZtXNK4zN+VAcpCU60I7+a5T7DEzOHZeN/
+         QXSqnlyJFU/GhL53N6q7X2J0TyYwpZlioju6reL1rtoslPVx31WcqdZzQdQp960gakza
+         sedaFL96bQYoU6YC0+QDSGng8ctArB8Usj4QW/zxVfu1DsrmpcfjhdVLf/o4oqcvQFjH
+         vUQLh2ZYY29NfgGBaqEd3sbEG0raHUyzno0weP0wiesAgq/RbNPFwQQAV9fGG2Cc5XXd
+         +G2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798228711; x=1798833511;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PqgwapPPF0uHa2HrBkZ6rrhY4ucwqdGGp02jNB6gdlg=;
-        b=H5+2PkFGOQfZFKIR+3pMNfOOw1k/DcDSx6kOVb25H6avSwMP3DTbirKAwejpp+AQ6n
-         atpCJh4zfaQoeJDpdFsQuGomoiwxFHeqvgPoQVmN38TDCagBw9AiB5XL89goIzhOQFW+
-         RtALFFuCX34sAXSUcePEb2Qk+PefXUigXXpbPhI+CaZRYfCL0OzVBzkc5C+E//4sbgqt
-         HwmfMGj+y24JlV3U/CQKsPrmKixp++Cd+zBDbh6HIhwd07LOCW+dltwBq/TIMUa1T3Ga
-         XXzWy8KmRR+7hxDpyE4YmcuhU7IS6N3N9W76x7e8JZaCK23eRbJ/w1rijgwEcLiqjlhq
-         /PYw==
-X-Forwarded-Encrypted: i=1; AL+hErHi9E1u/7QBIweRwsKC2brHv9o9GWu6EU6MkNdRrhfXmprjc/6QD67DYARQXbbu7Cu+u4LkSfc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHBZICOzr+bupJLiJXq4p2F/IOoIQip170ril+HfFfTQC4mTc6t
-	S10pynk5ys/Ozi2rmzZRjPcCOQ9AlljqYaO27ADus3b41e2aYKh74Iw8Z7RnsS8ERIJZoqk=
-X-Gm-Gg: AZFdTZeSlzku9ReIokqgJNzVKdelyJHlLJiQeEQaTu3p6hgkF9amRmUhfO8GuxaWgCh
-	B8L6gFGcOI4tnINB6KjC2ZNIgAgX4BGVatbUyQGticwl1vnj6OncQs2FSboQ8Uu+AVCPuKuAlgn
-	hmHhVbjSdNEkdx2ZiwVXHzjPBie4Z6qdVpWglNbuZ+i0iNtyAgFwg6B+PZVBy1FxTewOiHdUYK+
-	WlONQ+i5ecAEL/2FyRTOa4367z0HQFD4N1mx765yyOAjTw/L09DYanvZS6sPHPsrkkqAPhQF7Xa
-	eTdxOCJ6aI23g8IgobxQHSbZ/DedusOa46Gz+5H22/c5m25DkomdJFaz3aZ2ohTwqPqpymmokja
-	J4DGPMoc5OW4VPXUlnQSXe/TFGBntCBHxUhB9PccdYWm0dfLPk/T8EmcxqF3YNG2GYucXfBUrFK
-	oxDpQlKtnpfXmrWInBV72GZ6o9uosOZ7RyahQVvAA+xmL/An81DJLTEhLrQQG8LO/rCoBpMhyFu
-	Y4WUefbDCiuWpEWk7ttP+hCkxCBxwTBz/hZfSFS5TkRProRvTIl1fdxZihmY6/e/S74TSZs7A+t
-	T28G6D4h3vKfadhmpG+LvUVyPTBMjZsvecw6Fyg9nUKCfRId8FP0fZtjsj+n4C1vfpvhBvzJmcV
-	m//JwTUDW7kDGYmNzGeVS68QKP72JyP9o
-X-Received: by 2002:a05:6a20:7f8f:b0:41c:35da:cd4 with SMTP id adf61e73a8af0-430dda1962bmr11421190637.60.1798228710601;
-        Fri, 25 Dec 2026 11:58:30 -0800 (PST)
-Received: from [127.0.0.1] (ec2-44-250-209-150.us-west-2.compute.amazonaws.com. [44.250.209.150])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143acbsm15506990a12.11.2026.12.25.11.58.30
+        d=1e100.net; s=20260707; t=1798229804; x=1798834604;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UvZuOUqaEFft312khLR59Y5ua/fqoPGKB6JtRe+5abc=;
+        b=2RmKqLov0bqwyPYmPuso1va4WzJ1/PWGEmL4LT/h1qsOHvPz9W6AAnP6g3kGdCmUq8
+         EyDzAMwclUrBhyk0Rxj2OJpPygFowi+CEi2HI4tIzARWCcPg99fTpS82r98y+klzZCbY
+         4GPn2d2eCNxGI7AxwN3999RfYS6SYylZMcgRFZx4kcoGE3eadn1/opjqyWDDCnK64eFQ
+         KuWHFAk6wJ6clxAKxR4l7MP9+aDng/Qm87bwfrM6jZB+CmOgeNBxNSuWXs8e5RQcWfeL
+         Knyd9LVARpUe+xZUfeNXoxh3qty/Q5mgGDd6xIWgchAWlUbsDwgQAnkO5IfPsDPWXFIB
+         moyQ==
+X-Forwarded-Encrypted: i=1; AL+hErH9bdR4qgfbCPORWFxijCfy6D7gEogZWMTd5OL52wfPuyQB/FtnSn7KrSOHxCKi+JW4I7AtyNM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzxziEUotQvHimIBl3kvxRd7QlactkLW6zBafmOpjDOI/Yl7Rv
+	Pw2195wLNfXpfEfbb66XVeq2XpJSmj3imSapRnlgzDHhBkEjq0trZIU=
+X-Gm-Gg: AZFdTZcyKMvamytPMJjNBIMWqymyTr9xtfoFaybE6YlurDaiDAZ4jkJPWae3BMqxxJH
+	e7byNP9qJCzP0trXak/Ppl2FTLXTii7MLaiQEPIKMOA4bAgaHynVrlVQW/MsL2tELlpmDpaT5jw
+	NO+z/ZCShxx3TQ38PDhEBNrzSCgrFzpJgUHH+286m9mSr1/0aFKD4SVT3LiaIbfR1fDLXUwldkK
+	Dk/1vuFFV2CBTjfJEUac0Wg0QmUfSkeSefCUDF5JUF8kKyCcmla51gvouDsFbN8pCiOAgwFAGEq
+	pcfkXEEe3pxBtupz3o2/1pjdLWbiUvctS7IKn8bA7z3jrHgVqGryMEOWUJumVQJvvXgm4YJ+AgV
+	X0veQFxsRsC5+gjw1feglALszXGiaHc7dVxjvGnPMuSuasBzRPA7Ky9N6WSq7fHyD4HV9v3z/1f
+	bjtyZD9ZAd6Bt4RjIhvnhxs/jkpsycB3li+z616/eEfp7ZPPL/KL8/lkcxt4pnKoR08l2vu427C
+	q349dqunpB9RG5XiOF8J3AVK8UW1srKiBjiBZnaoTECZAb9V0Hb7R2XLxNauPPr91k3OVZvXFyZ
+	Xh/U2WH1X85Ve8r5gfij7vKmCQTu6crVuUVt15+t1uZpKWNns696xtES2gZUlTYW7rKUkaQV01g
+	1Dk/VotprPInd
+X-Received: by 2002:a05:7300:d507:b0:386:a8a1:9855 with SMTP id 5a478bee46e88-38b1487aeb9mr18333958eec.1.1798229804243;
+        Fri, 25 Dec 2026 12:16:44 -0800 (PST)
+Received: from MalHyuk.localdomain ([211.201.32.99])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm31044718eec.1.2026.12.25.12.16.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 11:58:30 -0800 (PST)
-From: Ibrahim Zein <zeroxjacks@gmail.com>
-To: gregkh@linuxfoundation.org
-Cc: linux-usb@vger.kernel.org, Neill Kapron <nkapron@google.com>, stable@vger.kernel.org
-Subject: [PATCH v4 4/4] usb: gadget: f_printer: report the disconnect to pollers
-Date: Fri, 25 Dec 2026 21:58:19 +0200
-Message-ID: <1798228699.4490-5-zeroxjacks@gmail.com>
-In-Reply-To: <1798228699.3530-1-zeroxjacks@gmail.com>
-References: <1798224336.9820-1-zeroxjacks@gmail.com> <1798228699.3530-1-zeroxjacks@gmail.com>
+        Fri, 25 Dec 2026 12:16:43 -0800 (PST)
+From: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Ming Lei <tom.leiming@gmail.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K . Petersen" <mkp@kernel.org>,
+	linux-block@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] sbitmap: Fix out-of-bounds access when racing with sbitmap_resize()
+Date: Sat, 26 Dec 2026 05:16:39 +0900
+Message-ID: <20261225201639.1058200-1-malhyuk97@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,86 +102,229 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-printer_poll() tests dev->interface before it registers with poll_wait(),
-and the status it returns after that is built from the lists alone.  The
-interface can go away in between, with dev->lock dropped, so this call
-can report a device that can no longer be written to as writable, and
-the write that follows fails with -ENODEV.  The registration is also
-what brings a caller that is asleep in poll(2) back to this function
-when the queue is woken, and printer_reset_interface() now wakes both
-queues, so the second test is where that caller learns that the
-interface is gone.  Test dev->interface under dev->lock before returning
-the status, and report the disconnect the way the early test does.
+__map_depth() uses sb->map_nr to find the last word and returns
+sb->depth - (index << sb->shift) for it. sbitmap_resize() updates the two
+fields one after the other, and scsi_change_queue_depth() and kyber call
+it while bits are being allocated. When the bitmap shrinks, __map_depth()
+can see the old map_nr together with the new depth. The subtraction then
+wraps and the callers treat the word as almost 4G bits long.
 
-Use wake_up_interruptible_all() for the two wakes as well.  The fd can
-be duplicated and added to more than one epoll instance with
-EPOLLEXCLUSIVE, and wake_up_interruptible() passes nr_exclusive = 1, so
-__wake_up_common() stops after the first exclusive waiter and leaves the
-other epoll instances asleep on a device that is gone.
+With a scsi_debug disk, root switching queue_depth between 192 and 1 and
+uid 1000 reading device_busy from sysfs:
 
-Fixes: 7f2ca14d2f9b ("usb: gadget: function: printer: Interface is disabled and returns error")
+  BUG: KASAN: slab-out-of-bounds in __bitmap_weight+0xc1/0xe0
+  Read of size 8 at addr ffff88810166d300 by task exploit/76
+  Call Trace:
+   __bitmap_weight+0xc1/0xe0
+   __sbitmap_weight+0xa7/0x1d0
+   sbitmap_weight+0x18/0x30
+   sdev_show_device_busy+0x18/0x40
+
+If the last word is full, sbitmap_get() can also return a bit behind the
+end of the map, and freeing that bit writes out of bounds. With uid 1000
+reading from the disk instead:
+
+  BUG: KASAN: slab-out-of-bounds in scsi_device_unbusy+0x171/0x310
+  Write of size 8 at addr ffff8881016bb340 by task exploit/113
+
+The per-word depth that was removed in the commit below was never larger
+than a word. Calculate the depth of a word from the total depth alone,
+limit it to the size of a word and return 0 for words behind the end.
+
+Read sb->depth only once per allocation or iteration, so that a resize in
+the middle cannot make sbitmap_find_bit() give up before it has looked at
+all words.
+
+Found with an LLM-assisted code audit.
+
+Fixes: 3301bc53358a ("lib/sbitmap: kill 'depth' from sbitmap_word")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ibrahim Zein <zeroxjacks@gmail.com>
+Signed-off-by: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
 ---
- drivers/usb/gadget/function/f_printer.c | 32 ++++++++++++++++++-------
- 1 file changed, 24 insertions(+), 8 deletions(-)
+v2:
+ - read sb->depth once in sbitmap_find_bit(), __sbitmap_queue_get_batch()
+   and __sbitmap_for_each_set(). With v1 an allocation that started in a
+   word behind the new end could fail although the bitmap was empty
+   (reported by Sashiko AI review).
+v1: https://lore.kernel.org/all/20261225193303.970026-1-malhyuk97@gmail.com/
 
-diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
-index f8735eb..02d5560 100644
---- a/drivers/usb/gadget/function/f_printer.c
-+++ b/drivers/usb/gadget/function/f_printer.c
-@@ -805,12 +805,25 @@ printer_poll(struct file *fd, poll_table *wait)
- 	poll_wait(fd, &dev->tx_wait, wait);
+Tested on a79543c10b20 with KASAN and PROVE_LOCKING: both tests from the
+changelog run without a report, and the sbitmap KUnit tests pass. I have
+not tested kyber.
+
+ include/linux/sbitmap.h | 32 ++++++++++++++++++++++++--------
+ lib/sbitmap.c           | 33 +++++++++++++++++++++++----------
+ 2 files changed, 47 insertions(+), 18 deletions(-)
+
+diff --git a/include/linux/sbitmap.h b/include/linux/sbitmap.h
+index c06c4bd92..2f0322722 100644
+--- a/include/linux/sbitmap.h
++++ b/include/linux/sbitmap.h
+@@ -170,12 +170,27 @@ struct sbitmap_queue {
+ int sbitmap_init_node(struct sbitmap *sb, unsigned int depth, int shift,
+ 		      gfp_t flags, int node, bool round_robin, bool alloc_hint);
  
- 	spin_lock_irqsave(&dev->lock, flags);
--	if (likely(!list_empty(&dev->tx_reqs)))
--		status |= EPOLLOUT | EPOLLWRNORM;
- 
--	if (likely(dev->current_rx_bytes) ||
--			likely(!list_empty(&dev->rx_buffers)))
--		status |= EPOLLIN | EPOLLRDNORM;
-+	/*
-+	 * The interface can go away after the check above, with dev->lock
-+	 * dropped, and printer_reset_interface() wakes both queues to bring
-+	 * a caller that is asleep in poll(2) back here.  Test dev->interface
-+	 * again before returning the status, and report the disconnect the
-+	 * way the check above does instead of the readiness of a device that
-+	 * can no longer be written to.
-+	 */
-+	if (dev->interface < 0) {
-+		status = EPOLLERR | EPOLLHUP;
-+	} else {
-+		if (likely(!list_empty(&dev->tx_reqs)))
-+			status |= EPOLLOUT | EPOLLWRNORM;
++/*
++ * sbitmap internal helper: number of bits that word @index has in a bitmap of
++ * @depth bits, 0 if the word is past the end. sbitmap_resize() can change
++ * sb->depth at any time, so users that need more than one value have to read
++ * it once and derive everything from that.
++ */
++static inline unsigned int __sbitmap_word_depth(const struct sbitmap *sb,
++						unsigned int depth,
++						unsigned int index)
++{
++	unsigned int start = index << sb->shift;
 +
-+		if (likely(dev->current_rx_bytes) ||
-+				likely(!list_empty(&dev->rx_buffers)))
-+			status |= EPOLLIN | EPOLLRDNORM;
-+	}
- 
- 	spin_unlock_irqrestore(&dev->lock, flags);
- 
-@@ -929,10 +942,13 @@ static void printer_reset_interface(struct printer_dev *dev)
- 	/*
- 	 * A reader or a writer that is waiting for the interface to come
- 	 * back has to see it go, and printer_func_unbind() waits for the
--	 * file operations to finish.
-+	 * file operations to finish.  The fd can be in more than one epoll
-+	 * instance registered with EPOLLEXCLUSIVE, and a plain
-+	 * wake_up_interruptible() stops after the first exclusive waiter,
-+	 * so wake every waiter.
- 	 */
--	wake_up_interruptible(&dev->rx_wait);
--	wake_up_interruptible(&dev->tx_wait);
-+	wake_up_interruptible_all(&dev->rx_wait);
-+	wake_up_interruptible_all(&dev->tx_wait);
++	if (depth <= start)
++		return 0;
++	return min(depth - start, 1U << sb->shift);
++}
++
+ /* sbitmap internal helper */
+ static inline unsigned int __map_depth(const struct sbitmap *sb, int index)
+ {
+-	if (index == sb->map_nr - 1)
+-		return sb->depth - (index << sb->shift);
+-	return 1U << sb->shift;
++	return __sbitmap_word_depth(sb, READ_ONCE(sb->depth), index);
  }
  
- /* Change our operational Interface. */
+ /**
+@@ -237,20 +252,21 @@ static inline void __sbitmap_for_each_set(struct sbitmap *sb,
+ 					  unsigned int start,
+ 					  sb_for_each_fn fn, void *data)
+ {
++	unsigned int sb_depth = READ_ONCE(sb->depth);
+ 	unsigned int index;
+ 	unsigned int nr;
+ 	unsigned int scanned = 0;
+ 
+-	if (start >= sb->depth)
++	if (start >= sb_depth)
+ 		start = 0;
+ 	index = SB_NR_TO_INDEX(sb, start);
+ 	nr = SB_NR_TO_BIT(sb, start);
+ 
+-	while (scanned < sb->depth) {
++	while (scanned < sb_depth) {
+ 		unsigned long word;
+ 		unsigned int depth = min_t(unsigned int,
+-					   __map_depth(sb, index) - nr,
+-					   sb->depth - scanned);
++					   __sbitmap_word_depth(sb, sb_depth, index) - nr,
++					   sb_depth - scanned);
+ 
+ 		scanned += depth;
+ 		word = sb->map[index].word & ~sb->map[index].cleared;
+@@ -274,7 +290,7 @@ static inline void __sbitmap_for_each_set(struct sbitmap *sb,
+ 		}
+ next:
+ 		nr = 0;
+-		if (++index >= sb->map_nr)
++		if ((++index << sb->shift) >= sb_depth)
+ 			index = 0;
+ 	}
+ }
+diff --git a/lib/sbitmap.c b/lib/sbitmap.c
+index 3ec95c95a..84404b46b 100644
+--- a/lib/sbitmap.c
++++ b/lib/sbitmap.c
+@@ -206,18 +206,19 @@ static int sbitmap_find_bit_in_word(struct sbitmap_word *map,
+ }
+ 
+ static unsigned int __map_depth_with_shallow(const struct sbitmap *sb,
++					     unsigned int depth,
+ 					     int index,
+ 					     unsigned int shallow_depth)
+ {
+ 	u64 shallow_word_depth;
+ 	unsigned int word_depth, reminder;
+ 
+-	word_depth = __map_depth(sb, index);
+-	if (shallow_depth >= sb->depth)
++	word_depth = __sbitmap_word_depth(sb, depth, index);
++	if (shallow_depth >= depth)
+ 		return word_depth;
+ 
+ 	shallow_word_depth = word_depth * shallow_depth;
+-	reminder = do_div(shallow_word_depth, sb->depth);
++	reminder = do_div(shallow_word_depth, depth);
+ 
+ 	if (reminder >= (index + 1) * word_depth)
+ 		shallow_word_depth++;
+@@ -231,11 +232,21 @@ static int sbitmap_find_bit(struct sbitmap *sb,
+ 			    unsigned int alloc_hint,
+ 			    bool wrap)
+ {
++	/* A concurrent sbitmap_resize() must not change the depth halfway. */
++	unsigned int sb_depth = READ_ONCE(sb->depth);
++	unsigned int map_nr = DIV_ROUND_UP(sb_depth, 1U << sb->shift);
+ 	unsigned int i;
+ 	int nr = -1;
+ 
+-	for (i = 0; i < sb->map_nr; i++) {
+-		unsigned int depth = __map_depth_with_shallow(sb, index,
++	/* @index may come from a hint that is older than the resize */
++	if (index >= map_nr) {
++		index = 0;
++		alloc_hint = 0;
++	}
++
++	for (i = 0; i < map_nr; i++) {
++		unsigned int depth = __map_depth_with_shallow(sb, sb_depth,
++							      index,
+ 							      shallow_depth);
+ 
+ 		if (depth)
+@@ -248,7 +259,7 @@ static int sbitmap_find_bit(struct sbitmap *sb,
+ 
+ 		/* Jump to next index. */
+ 		alloc_hint = 0;
+-		if (++index >= sb->map_nr)
++		if (++index >= map_nr)
+ 			index = 0;
+ 	}
+ 
+@@ -513,7 +524,7 @@ unsigned long __sbitmap_queue_get_batch(struct sbitmap_queue *sbq, int nr_tags,
+ 					unsigned int *offset)
+ {
+ 	struct sbitmap *sb = &sbq->sb;
+-	unsigned int hint, depth;
++	unsigned int hint, depth, map_nr;
+ 	unsigned long index, nr;
+ 	int i;
+ 
+@@ -521,14 +532,16 @@ unsigned long __sbitmap_queue_get_batch(struct sbitmap_queue *sbq, int nr_tags,
+ 		return 0;
+ 
+ 	depth = READ_ONCE(sb->depth);
++	map_nr = DIV_ROUND_UP(depth, 1U << sb->shift);
+ 	hint = update_alloc_hint_before_get(sb, depth);
+ 
+ 	index = SB_NR_TO_INDEX(sb, hint);
+ 
+-	for (i = 0; i < sb->map_nr; i++) {
++	for (i = 0; i < map_nr; i++) {
+ 		struct sbitmap_word *map = &sb->map[index];
+ 		unsigned long get_mask;
+-		unsigned int map_depth = __map_depth(sb, index);
++		unsigned int map_depth = __sbitmap_word_depth(sb, depth,
++							       index);
+ 		unsigned long val;
+ 
+ 		sbitmap_deferred_clear(map, 0, 0, 0);
+@@ -554,7 +567,7 @@ unsigned long __sbitmap_queue_get_batch(struct sbitmap_queue *sbq, int nr_tags,
+ 		}
+ next:
+ 		/* Jump to next index. */
+-		if (++index >= sb->map_nr)
++		if (++index >= map_nr)
+ 			index = 0;
+ 	}
+ 
 -- 
-2.34.1
-
+2.43.0
 
