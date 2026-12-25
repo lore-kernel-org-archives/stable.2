@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798196631;
-	b=xlTHxpqZhbQitFbMndzoqU1uZbvSud4QUgiSGiu9GW9s5ILu153VPbwEGoVEn7XyQEZf
-	 Gh5Ai603EcWhEQGPvl7GdKMJ2ignvjHpkt6o0HppMUPP8QxXCBG1TPP++2FXTic4l8RHI
-	 5X+gVXX8aiWifwmtzyOX2S1IfMKIuE3OOsTxnb0C8LeBhE2hYmSbANC3eayVJ1rk2YAGN
-	 5LuNLddJCJtIxZZb0o71ShNbGNst8dCUAG+b7hxfgUuGgRTyY7nyyWhwda3lJ8a1sMMok
-	 LD/b0IqAQ7qQDMAOjY91LaSMu1jay7sfdN/qPnWCuBKHhepdL5Wnn1jpgUaYCm02wRg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798196631;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4ydkoeuSkmRIcSx15ujc0ayNjRovIc/M97QWyUmvNmo=;
-	b=ifdm77SdHBQxqf0bIOVm+OfvHly2MofOEtTVo8yUNg43aIvQdntaDbHj3Gumu2lCzWsJ
-	 zj7TRC5eExFTHrDvx4Si96O4Kj3jpP2yCOVpgOdjoKq+9iyxEbMAJa/lfq59S4qlX8MIa
-	 E+vY37qoc/FnUHs6qlJSM3b0Fhhd6LPTUzz1HavUhiMY5oYGZk+PpZ7w5b/53vzTlZMI2
-	 kBZgMTL25+0ndS890vWyBrrl1gOPJnH1H0kJoxe2/1CdhFIWG4Bhb35mleiriSJZ6dXTD
-	 aACCbcri/ijxf1hoktjseXSFN5FHdH4r9pnAj+vLnJHK/6bVm00uD2rQ0iXLDdX0i5g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXU4UGoM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CDE3606A31A;
-	Fri, 25 Dec 2026 11:03:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXU4UGoM
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798196630;
-	b=LjVY7GA3AkNRoBypRV7jyI03yG12+xl19Mm57MuKDVRkiD172G2UGSLRqmhZHtRR/8Qa
-	 a4ZulWIEqyt2gU0YFhxBZPxSR4yACSDKxHuCXta7tK0/wNmcjAFB83akDxMyG1s+WF8rd
-	 XGFvDd3alwirhwSAvSrG5SbdJR8yQG/UElIwpdc/lUcmtMNr5zKjftj2+Z85CiL+ivHTT
-	 6eh5jjJM04IRgiKqEHEF0e/PDPXUQjC9sX0BdT50EtV4cr4oJeWGrb0aIBgl2z6qPSSGX
-	 aObgy70VmnZvgV6AG7dwQBS4H8FqW/DnSp1uManqfiK7jcZfG0OFXc+zGFEMGsfBS+w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798196630;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4ydkoeuSkmRIcSx15ujc0ayNjRovIc/M97QWyUmvNmo=;
-	b=TzPWfr9FQNnmANOFFxuGQMZgNgHgWfohmppgZb0dyzeKW2uZREXYvbmncs7XJTjtc20v
-	 kpEkfQEOiLsiMahRU3bHozCkuhrWIO8I+UIN73kUPTtmjE6Ld02V987gcddiLcPCTSled
-	 NZNSmmsiIN+gw7buRehvH4eAUVw0Ls3tJFx3XT0IPkf4Edir7EllmsuohLgF/9qSgRTlJ
-	 cyzdjLe18wrlcpqkt7NClOufP0Pnsb5ug1a7dnvxmaxBfvpmVNWL0z20SiQz50GylCb7N
-	 G/N2ojM8ZCElj69+8nuarxV50yIOoAbzk1OwxxpL6Wo7OlVqAi08V0XSGj4vg59AQRg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798197309;
+	b=mMB8DyjrXyFBRqDVYPTIORbHAgjMtrd+7b4Uc8DFH6XMLQWVA0YJaiermoa8mo4yIPwE
+	 i816+mtOYcehoyiBUZ/zJL9YFQuDhC9C/z1FaKSfLJ5KW6KjKe6SiQiArZ6UtsxBzgQo9
+	 ivCDjEUWJ7vS/9kOdn1wuclI7BiPHmVCr28OqqQIH4oqzwCsVRNM7BLyQu3dq35vs1CV2
+	 JCTgHOwqOxe4DrZv+G9LwDr/yOcevQEdomeibbwPJFGtzAZgJ2aQ8VADsQXgnB1trnNZ6
+	 ziXDnpIkNvcIlDk/NOOYo7bPl5GZabdNakmyqEGwUXgtBTjkdCvMOge7X20pyqjMDnw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798197309;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2vMFlgvg+zh5FWjRmY5ZMRB4TL7DUJ+cOLbacP5dbrk=;
+	b=c1GZaLdPZeVlutlA9j7fEg/HY8rFk7D8OL1j4T3Wt3xZk9Jvp+jhi1Ij6guyBlC0f0q+
+	 yARq6uoSVi4AQ9IpqW6ETNS40nbqRY9ucJ8xBfkqX4+ChCnVt0QC9362CH1Gx+sFPTL2E
+	 ZUL0an51rBcsd+mFPlw7qnsRfDeEJ8c8uXSTh3+ddG97vLHZIv5cZNsZR9NMk166S691p
+	 aq54dq7mV74APVJMWeFQ4cIFtIZTJ53mXH2FtFzWYCDqLA5tkD2VhikvlxrRSoxifU6u6
+	 219kcBznpRMN0wVTuK5fau1fTKdwZfUDWML3R5b9m2pKXRFXWJ65Z/PecIB3+KRnXQw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0AEDF1F000D9;
-	Fri, 25 Dec 2026 11:03:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798196630;
-	bh=4ydkoeuSkmRIcSx15ujc0ayNjRovIc/M97QWyUmvNmo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=JXU4UGoM0vyVK+1WsUUL2M1e6k1jnh0Rgm+77/w3BT+1uQ77jhySFVYq/09Vhbo7E
-	 33i2ZCt3LjEfAy5nsrNH1tOBXVtNoJ/jWePcYVu57UgSlis/HLPyBJ54UHLy0kAb6s
-	 mKr2HnmGeG57KnL/xNpzncxzWXnnWk+CDQ5HJD8kQdRN5Ed05haOwqpFfOcQ8IWLUY
-	 sarjUJj8JIn1YZWmi+xPfR9aOip860V1mjA6i0Nm+E0MMsg2sAYKAFwpThZN+UEWno
-	 +d5PWwquigcHYpaxIdV2EPAayUuVZOoH11dqHAEkQWa4KyKsgSkMZdR1uG8N2ThLTe
-	 mC/Hw41fKhfTg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 64FBE57924;
-	Fri, 25 Dec 2026 11:03:49 +0000 (UTC)
-From: Malcolm Macdonald via B4 Relay <devnull+malcmacd.gmail.com@kernel.org>
-Date: Fri, 25 Dec 2026 22:02:43 +1100
-Subject: [PATCH v2] usb: gadget: u_ether: Clear stale is_suspend flag on
- connect
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01AEC606A31A;
+	Fri, 25 Dec 2026 11:15:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01AEC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 6e77b42c005411f29a56ed5b684f684d-20261225
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:aeaab5f2-21b0-408b-9443-5f5cebbb9efc,IP:0,U
+	RL:70,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:70
+X-CID-META: VersionHash:7db8b62,CLOUDID:c4fdbeb869314c36e7d01fa58919e9e5,BulkI
+	D:nil,BulkQuantity:0,SF:80|81|82|83|102|136|865|898,TC:nil,Content:0|15|50
+	|99,EDM:-3|-100,IP:nil,URL:11|14|99|82|1,File:nil,RT:nil,Bulk:nil,QS:nil,B
+	EC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_UPP,TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 6e77b42c005411f29a56ed5b684f684d-20261225
+X-User: liwang@kylinos.cn
+Received: from [10.42.16.85] [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <liwang@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
+	with ESMTP id 1207494373; Fri, 25 Dec 2026 19:15:03 +0800
+Message-ID: <0a3395a9-69de-4d02-953d-a7946e6bc81b@kylinos.cn>
+Date: Fri, 25 Dec 2026 19:14:59 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,128 +62,116 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-u_ether-stale-suspend-v2-1-4704321614a5@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7RhapBhX3sMQ09IBaoCSTiEaw
- t0FPIDLl7z//gJMwRHDLVkg0OzY+WEDeUqgavXQEDq7MchUKiHTK05Pii0F5Kg7Qp54pMFiRnT
- RmcozqgvYtmOg2r2P7qP8MU/mRVXcY7vROo4+fI7jWezev49ZoEBTKGGNMrXV+b3ptevOle+hX
- Nf1C7t7l4LMAAAA
-X-Change-ID: 20261208-u_ether-stale-suspend-3ee4a3653ef7
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Neill Kapron <nkapron@google.com>
-Cc: linux-usb@vger.kernel.org, Elson Roy Serrao <quic_eserrao@quicinc.com>, 
- stable@vger.kernel.org, Malcolm Macdonald <malcmacd@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798196628; l=4716;
- i=malcmacd@gmail.com; s=b4-relay; h=from:subject:message-id;
- bh=txQ+4XeU9PVotgap4Rpa4oMhdSQ4lee2fWDUkAW28sE=;
- b=wAfbnBo82zBQZKcw+3wzXD4lsQ7LMxDfaPAt/qmA33l0n+YrUBGrmbvEdPMVj3ljIf7TWw55O
- sB87bv+50wgDF/nCYE29B4L4tO1HJF9IS77MJUxwhuaIwXa1vRonm+k
-X-Developer-Key: i=malcmacd@gmail.com; a=ed25519;
- pk=lNfzs8hyfkJEtisQEVZrLloLvayK2UW73syodewlHPE=
-X-Endpoint-Received: by B4 Relay for malcmacd@gmail.com/b4-relay with
- auth_id=1785
-X-Original-From: Malcolm Macdonald <malcmacd@gmail.com>
-Reply-To: malcmacd@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] virtiofs: wait for pending release requests on
+ submount unmount
+To: samridh@modal.com, Miklos Szeredi <miklos@szeredi.hu>,
+ German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>
+Cc: =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+ Greg Kurz <gkurz@redhat.com>, Zhihao Cheng <chengzhihao1@huawei.com>,
+ fuse-devel@lists.linux.dev, virtualization@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+References: <20261221-samridh-virtiofs-submount-release-v2-1-9066c8b75b0f@modal.com>
+Content-Language: en-GB
+From: Li Wang <liwang@kylinos.cn>
+In-Reply-To: <20261221-samridh-virtiofs-submount-release-v2-1-9066c8b75b0f@modal.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Malcolm Macdonald <malcmacd@gmail.com>
+Hi Samridh,
 
-gether_suspend() sets link->is_suspend on every bus suspend, also while
-the link is down, and only gether_resume() and gether_disconnect() clear
-it. f_ecm calls gether_disconnect() from ecm_disable() only when the
-data endpoints are enabled, that is, only when the host had selected
-alternate setting 1 of the data interface.
+On 22/12/2026 10:33, Samridh via B4 Relay wrote:
+> From: Samridh <samridh@modal.com>
+> 
+> iput() called from fuse_release_end() can Oops if the super block has
+> already been destroyed. Only the last mount of a connection waits for
+> its requests before shutdown, so release requests on virtiofs are
+> synchronous at close.
+> 
+> Readahead holds its own reference to the fuse_file, though. If the file
+> is closed while readahead is in flight, fuse_readpages_end() drops the
+> last reference and an asynchronous release is sent. Nothing waits for
+> it when a submount is unmounted. The READ reply can also arrive after
+> the unmount and fault.
+> 
+> Count the release requests holding an inode of each fuse_mount and make
+> the unmount of any mount but the last wait for them. Only connections
+> with auto_submounts can have such a mount, so only they keep the count.
+> 
+> I wrote this patch with help from an AI coding assistant (Claude Code),
+> then reviewed and tested it.
+> 
+> Fixes: bf109c64040f ("fuse: implement crossmounts")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Samridh <samridh@modal.com>
+> ---
+> Changes in v2:
+> - Count only on auto_submounts connections, so other FUSE mounts do
+>   not touch the counter (Sashiko).
+> - Link to v1: https://patch.msgid.link/20261218-samridh-virtiofs-submount-release-v1-1-ae2e196b38a3@modal.com
+> ---
+>  fs/fuse/file.c   | 15 +++++++++++++++
+>  fs/fuse/fuse_i.h |  3 +++
+>  fs/fuse/inode.c  |  9 +++++++++
+>  3 files changed, 27 insertions(+)
+> 
+> diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+> index f20982e2aa37..2917744a1efe 100644
+> --- a/fs/fuse/file.c
+> +++ b/fs/fuse/file.c
+> @@ -94,12 +94,23 @@ static struct fuse_file *fuse_file_get(struct fuse_file *ff)
+>  	return ff;
+>  }
+>  
+> +/* Only a submount of an auto_submounts connection waits for these */
+> +static struct fuse_mount *fuse_release_mount(struct inode *inode)
+> +{
+> +	if (!inode || !get_fuse_conn(inode)->auto_submounts)
+> +		return NULL;
+> +	return get_fuse_mount(inode);
+> +}
+> +
+>  static void fuse_release_end(struct fuse_args *args, int error)
+>  {
+>  	struct fuse_release_args *ra = container_of(args, typeof(*ra), args);
+> +	struct fuse_mount *fm = fuse_release_mount(ra->inode);
+>  
+>  	iput(ra->inode);
+>  	kfree(ra);
+> +	if (fm && atomic_dec_and_test(&fm->num_release))
+> +		wake_up_var(&fm->num_release);
 
-So if the bus suspends while the data interface is at alt 0, and the
-host then resets the device instead of resuming it, the flag survives
-the reset. When the host enumerates the device again and selects alt 1,
-gether_connect() starts the link with is_suspend still set.
-eth_start_xmit() then stops the queue and returns NETDEV_TX_BUSY for
-the first packet, and the wakeup it requests cannot help because the
-bus is not suspended: the gadget sends no network traffic until the
-host happens to suspend and resume the bus.
+The wakeup action is only required when a release waiter truly exists, 
+as mentioned further down.
 
-This is the normal sequence when the host computer boots with the
-gadget attached: the firmware enumerates the device without using the
-network, the bus goes idle during the hand-over, and the OS resets the
-device. It can also be reproduced on a running Linux host by unbinding
-cdc_ether (which selects alt 0), letting the device runtime-suspend and
-toggling the port's "disable" attribute.
+>  }
+>  
+>  static void fuse_file_put(struct fuse_file *ff, bool sync)
+> @@ -318,6 +329,7 @@ static void fuse_prepare_release(struct fuse_inode *fi, struct fuse_file *ff,
+>  {
+>  	struct fuse_conn *fc = ff->fm->fc;
+>  	struct fuse_release_args *ra = &ff->args->release_args;
+> +	struct fuse_mount *fm;
+>  
+>  	if (fuse_is_passthrough(ff))
+>  		fuse_passthrough_release(ff, fi ? fuse_inode_backing(fi) : NULL);
+> @@ -356,6 +368,9 @@ static void fuse_prepare_release(struct fuse_inode *fi, struct fuse_file *ff,
+>  	 * synchronous, so we are fine with not doing igrab() here.
+>  	 */
+>  	ra->inode = sync ? NULL : igrab(&fi->inode);
+> +	fm = fuse_release_mount(ra->inode);
+> +	if (fm)
+> +		atomic_inc(&fm->num_release);
 
-The host selects the alternate setting with a control request, so the
-bus is active whenever gether_connect() runs. Clear the flag there,
-unless the function is in USB 3 function suspend: a SuperSpeed host can
-suspend just this function (SetFeature(FUNCTION_SUSPEND)) with the link
-in U0 and still select an alternate setting, and then is_suspend belongs
-to that function suspend and is cleared by its resume. USB 2 bus suspend
-never sets func_suspended, so it does not change the case above.
+If readahead or writeback still holds ff, RELEASE is deferred past
+close. Count that case so a non-last submount unmount can wait. 
+A normal close with ff->count == 1 sends RELEASE here should not
+be counted. Otherwise, every virtiofs file close will unconditionally 
+goes through this atomic variable increment and decrement flow.
 
-Tested on an out-of-tree board (Apple A5, dwc2 at high speed, ECM + ACM
-composite gadget) running 6.12, whose u_ether code is the same in this
-area: with the reproduction above, the network stayed dead (0 of 10
-pings answered) until a bus suspend and resume; with this patch it
-answered at once (10 of 10).
+For virtiofs, asynchronous completion paths such as readahead and writeback 
+should also be modified to call fuse_file_put synchronously.
 
-Also tested on a Raspberry Pi Zero 2 W (dwc2, ECM + ACM configfs gadget)
-with the Raspberry Pi OS 6.18.60 kernel and the same reproduction: the
-network stayed dead 5 out of 5 times without this patch (the kernel's own
-module and a rebuild of the same source), and answered 6 out of 6 times
-with it (v1 and v2). The USB 3 function suspend case was not tested: both
-boards are USB 2 only.
-
-This change was developed with an AI coding assistant (Anthropic's
-Claude, run through Hermes Agent): it traced the bug, wrote the fix and
-this changelog, and ran the tests described above on the hardware.
-
-Fixes: 0a1af6dfa077 ("usb: gadget: f_ecm: Add suspend/resume and remote wakeup support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Malcolm Macdonald <malcmacd@gmail.com>
----
-Not done: runtime tests were on 6.12 (Apple A5, out of tree) and
-6.18.60 (Raspberry Pi OS on a Pi Zero 2 W), not on usb-next. On usb-next
-(d6ed2c3c5bb6) the change was only compile-tested: x86_64, W=1, no new
-warnings. USB 3 function suspend (func_suspended) is not tested: both
-boards are high speed only.
----
-Changes in v2:
-- Keep is_suspend when the function is in USB 3 function suspend
-  (func_suspended): a SuperSpeed host can select an alternate setting
-  while only the function is suspended, and its function resume clears
-  the flag (Sashiko).
-- Retested on the Pi Zero 2 W (5 of 5 stuck without, 6 of 6 fine with
-  v1 and v2); the changelog says the USB 3 case is untested.
-- Link to v1: https://patch.msgid.link/20261208-u_ether-stale-suspend-v1-1-b761db6bfda5@gmail.com
----
- drivers/usb/gadget/function/u_ether.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/drivers/usb/gadget/function/u_ether.c b/drivers/usb/gadget/function/u_ether.c
-index 1e93cbdfa..9b63661fb 100644
---- a/drivers/usb/gadget/function/u_ether.c
-+++ b/drivers/usb/gadget/function/u_ether.c
-@@ -1179,6 +1179,14 @@ struct net_device *gether_connect(struct gether *link)
- 
- 		spin_lock(&dev->lock);
- 		dev->port_usb = link;
-+		/*
-+		 * The host has just selected this link, so the bus is active:
-+		 * drop an is_suspend left by a bus suspend that came while the
-+		 * link was down and was followed by a reset, not a resume. A
-+		 * USB 3 function suspend keeps it: its resume will clear it.
-+		 */
-+		if (!link->func.func_suspended)
-+			link->is_suspend = false;
- 		if (netif_running(dev->net)) {
- 			if (link->open)
- 				link->open(link);
-
----
-base-commit: d6ed2c3c5bb60dc173b2edf38044695b6aefedd2
-change-id: 20261208-u_ether-stale-suspend-3ee4a3653ef7
-
-Best regards,
---  
-Malcolm Macdonald <malcmacd@gmail.com>
-
-
+Thanks,
+Li Wang
