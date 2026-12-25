@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798173107;
-	b=j4ayy2AqsTlHfOHBScVkNUIx3wtuZtZ88bGx7dgGoBbyQoyQNGsKFUbD4XJomH7AjsoJ
-	 /Ny8tu9nlmL6hZE7bPKQx8eUREdOR6jU9E7iEgCrZramg4Ei/3AQH/gaBuwxVvaKxlFPM
-	 1KwVtjbdo0XKOoXUQE69Fv1rDCLsspoPFNPocBk+JKBdNzrBE4tfc9ty9G1471txlvdkl
-	 Mfb8oSwTWv1yMZ0r/yY49ILMeX6cQSuC9VmP451hJuwItuoUHO53LhFaN/oV+xyLWkyS+
-	 FCuwIPNH/GWiG0kXWw+unqMq613PdTfV8sN3b2cqCmv31j31YiIYLLvZwkAz6aL+GrQ==
+	t=1798173105;
+	b=kpZxkbscdjnbdEbQhMI9ES7GpcuM3Thkb7yYn+XD1WobUvgebs28TQ8379mk2MZD3+2z
+	 xbgLQzCp2rfwFuJdFMWMWq8VcjqAjucAMCA7wkU9T/iJyvrmAhYqyWO+MalT4or8cJlj6
+	 HMCvOwQEqVeLP3jgze7jBYusCOXef8G9cqcCGZKScK2XxaergZ5gaist5b8e2JwlmyBVM
+	 iIFDG8HVZCtRPHMsNmY4bXBXEbq8t0RCyRJPiyGB1pygo0DjDB1va7yhCfTRFArqf6dkU
+	 yH3M19xMjrQ+G/I7fEETcu/wrQC8IDp9IiCjY/lnQNVh+g6GxdjNnm+UQbALMugJH9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798173107;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798173105;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=onYF5CTxaDIluKqAQkGS7cJn1og64tZnm/DJ+88wbk0=;
-	b=bFVI0eLhT+exCe7XVPjUCGPwcetAquCP8elnOvUuBJaVKLBrlhaTrg5MeGntV6ieiQJ0
-	 KQ0hvi0OTfIBHFmD+SB6OyJ8EA2bpqb9KVIookxZgdQMCudCPRtDy9LJkvTa4iq+7VNQu
-	 nLydlOSXuwnfi2evcRGlfcUKPYuOg/jyCvmm3ps/bBmCDC8SIUU1JERu4t4iDYid33bq1
-	 v8+Lo/8mYmsygh1YViYKAEqBWpTGXuqJ/hmY5VbMTrVYuZCxV9RC2ZCrXiPh0nSVGy3ZR
-	 f7X0oUZstRYRZcVXMTd3JIAaFLUJ99VqMqhw36excyLPThn/aFbwRy4rDLmIAfc3Z/g==
+	bh=S8qaWWuaSmmdhPfTW3t3egyxpcA05xiMsCnehy0WBgI=;
+	b=Zg7ZmDrCvb6HKyEvrPE1/71i3YniVpZAAFUh/LW0vB6nJ/GgbOK+anXeaIkyzbj2WqEo
+	 OtoEO907HfhbRX6L0kKafH+dOwXWuqAhEcZuueSPPy43es8vqJAwEDDaTzATYRW2JBQox
+	 qS3AXhfXxWdASXMGpNupNr+UGrrA1nNO3MmbWIN14D3QL8nK58/3MpmwzpuwTwlLDX+Pg
+	 c52j9Mce8sxvU/aLWKVtX052Kp7DijiYt9d2lxslLALOeqq4voEu3p4gpMlspH3KpwlaK
+	 TJKumiULxswoNxO1TEkrHJJs7M0fGzFidw39s+thlI2VuKzfzATJlVWdAxW7ouZlGcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZspDse2M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1c2Q2sI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F66E606A683;
-	Fri, 25 Dec 2026 04:31:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B0C606A33B;
+	Fri, 25 Dec 2026 04:31:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZspDse2M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A64BA1F00AF1;
-	Fri, 25 Dec 2026 04:31:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1c2Q2sI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59B961F00AEA;
+	Fri, 25 Dec 2026 04:31:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798173107;
-	bh=onYF5CTxaDIluKqAQkGS7cJn1og64tZnm/DJ+88wbk0=;
+	s=k20260515; t=1798173104;
+	bh=S8qaWWuaSmmdhPfTW3t3egyxpcA05xiMsCnehy0WBgI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZspDse2Mf5p91/Il5z3XA6RAa+MswgBydXmCmLsFutwafKUQvAvz66pCfum60QVzp
-	 /SLjvdlTFAAbjem4qBvdLlFvLeMcx8SpowPNB5JKxWMlV7YtuBWs0W+MCpLWDCTnyx
-	 +0kAAUOyqLGR9vKUTFh7yda8I8V0QUwQk9gIV3gmMro/amPRP3LJjQbCMh07Pi1gOU
-	 rkuYcdskPTqhwjjVP5lhqg1R9uSrEQalyaW92dwYYsh7ClLStYLqYkbSlT6XnRXFov
-	 KBcymyTuCOvYHx7DpeDOTE86COd2tbU1zLIfI1LMD+IQ94SXuxXN5k1C1ZS97svDF8
-	 BHmMK2b8GxGyQ==
-Subject: Re: [PATCH v4 10/10] can: ems_usb: Call close_candev() before
- ems_usb_write_mode() on close
+	b=S1c2Q2sIfenPldvFUuQN04OBLQpk5E/vt7j9RJ4eNziBb8oiot3eCgfa00SvONVF4
+	 AtYBVl/wXbY+MqXvicdRYGfmu0B5V17L0LPtMifgmJKhl1H1kEEQztXWiZC6PN4qRS
+	 RSDD16oOlDpjjMLGTWZE8YsM6ALAvsQontXkTrnf15JretYisR6+gD08uP1AIsvjdL
+	 rTcdWRcPZQLZ9WSB48vsfX+tgAY5333KqKXs+xaWCDThRFqQO9tT0at3Si8tgm4e1d
+	 aE9hPzVKZTGeGTiV7UuUf6N6vD3eoRnJ7zbZzeJKOGC7MYACGXalyn1FBy/9trHIXD
+	 YCH4vxcCABDKw==
+Subject: Re: [PATCH v4 07/10] can: kvaser_pciefd: Bound DMA word index against
+ DMA buffer size
 From: netdev-bot+sashiko@kernel.org
 To: lee@kernel.org
 Cc: mkl@pengutronix.de, mailhol@kernel.org, pengpeng@iscas.ac.cn,
  haas@ems-wuensche.com, davem@davemloft.net, wg@grandegger.com,
  linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
  stable@vger.kernel.org, kuba@kernel.org
-Date: Fri, 25 Dec 2026 04:31:46 +0000
-Message-ID: <179817310624.3130.106392274171106128@kernel.org>
-In-Reply-To: <20261223143500.2034586-11-lee@kernel.org>
-References: <20261223143500.2034586-11-lee@kernel.org>
-X-sashiko-severity: High
+Date: Fri, 25 Dec 2026 04:31:43 +0000
+Message-ID: <179817310390.3130.1109327661019396965@kernel.org>
+In-Reply-To: <20261223143500.2034586-8-lee@kernel.org>
+References: <20261223143500.2034586-8-lee@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -68,7 +68,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 (2) · High: 1 (2) · Medium: 0 (4) · Low: 0 (1)
+Critical: 0 · High: 0 (2) · Medium: 1 (2) · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,323 +76,239 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The race this patch describes, restart work against a
-  synchronous command on dev->tx_msg_buffer, is closed in…
+- [Medium] In kvaser_pciefd_read_packet()
+  (drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c), the patch…
 
 Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but the error
-  path of ems_usb_open() can lead to a use-after-free of the CAN restart…
-- [Critical] This problem wasn't introduced by this patch, but the
-  restart worker can race with TX URB completions on priv->echo_skb[],…
 - [High] This problem wasn't introduced by this patch, but
-  ems_usb_control_cmd() sends 19 bytes of uninitialized kernel stack to…
+  kvaser_pciefd_stop() can free TX echo skbs while the interrupt handler…
 - [High] This problem wasn't introduced by this patch, but
-  ems_usb_start_xmit() leaks 16 to 24 bytes of stale kernel memory to…
-- [Medium] This problem wasn't introduced by this patch, but other CAN
-  USB drivers have the same ordering defect.
+  kvaser_pciefd_stop() calls netdev_reset_queue() without synchronizing…
 - [Medium] This problem wasn't introduced by this patch, but
-  ems_usb_close() never sets dev->can.state to CAN_STATE_STOPPED.
+  kvaser_pciefd_read_packet() compares the record's `size` word with the…
 - [Medium] This problem wasn't introduced by this patch, but
-  ems_usb_set_mode(CAN_MODE_START) discards a failure from…
-- [Medium] This problem wasn't introduced by this patch, but
-  ems_usb_start_xmit() leaks a TX context when usb_submit_urb() fails.
-- [Low] This problem wasn't introduced by this patch, but if the final
-  ems_usb_write_mode(dev, SJA1000_MOD_RM) in ems_usb_close() fails, the…
+  kvaser_pciefd_receive_irq() ignores the error returned by…
 
 --
 
-can: ems_usb: Call close_candev() before ems_usb_write_mode() on close
-
-This commit moves close_candev() ahead of netif_stop_queue() and
-ems_usb_write_mode() in ems_usb_close(). The CAN restart work is then
-cancelled before the final reset mode command uses dev->tx_msg_buffer.
-
-Closes: https://sashiko.dev/#/bug/linux-4a4b564c-5831-4ca4-ab7b-5bebfad960f4
-
-> diff --git a/drivers/net/can/usb/ems_usb.c b/drivers/net/can/usb/ems_usb.c
-> index cd68d7e8e7851..c0426720d576f 100644
-> --- a/drivers/net/can/usb/ems_usb.c
-> +++ b/drivers/net/can/usb/ems_usb.c
-> @@ -928,14 +928,14 @@ static int ems_usb_close(struct net_device *netdev)
->  	/* Stop polling */
->  	unlink_all_urbs(dev);
->  
-> +	close_candev(netdev);
-> +
-
-[Severity: High]
-Can the race described in the commit message still happen in the open path?
-
-ems_usb_start() in drivers/net/can/usb/ems_usb.c submits the RX URBs first,
-and then sends several synchronous commands through the same unlocked
-dev->tx_msg_buffer:
-
-	err = ems_usb_control_cmd(dev, CONTR_CAN_MESSAGE | CONTR_CONT_ON);
-	...
-	err = ems_usb_control_cmd(dev, CONTR_CAN_STATE | CONTR_CONT_ON);
-	...
-	err = ems_usb_control_cmd(dev, CONTR_BUS_ERROR | CONTR_CONT_ON);
-	...
-	err = ems_usb_write_mode(dev, SJA1000_MOD_NORMAL);
-
-If restart_ms is small and the device reports bus-off while one of these
-commands is outstanding, this sequence looks possible:
-
-ems_usb_open()                        restart worker
-  ems_usb_start()
-    ems_usb_control_cmd()
-      ems_usb_command_msg()
-        usb_bulk_msg() waits
-                                      can_restart()
-                                        ems_usb_set_mode()
-                                          ems_usb_write_mode()
-                                            ems_usb_command_msg()
-                                              memcpy() to tx_msg_buffer
-
-The controller is in reset mode for most of this window, so well behaved
-hardware would have to send a stale or initial bus-off report. can_bus_off()
-does not check whether open has finished, though.
-
-A retried open also looks exposed at its first
-ems_usb_write_mode(dev, SJA1000_MOD_RM), because a failed open leaves the RX
-URBs running.
-
-Would it make sense to serialize ems_usb_command_msg() and the active_params
-update, for example with a mutex, in addition to the cancellation on close?
-
-[Severity: Critical]
-This is a pre-existing issue, but can the restart worker race with TX URB
-completions on priv->echo_skb[] and cause a use-after-free or double free of
-an echo skb?
-
-can_restart() in drivers/net/can/dev/dev.c flushes the echo skbs without
-locking, on the assumption that nothing is in flight:
-
-	/* No synchronization needed because the device is bus-off and
-	 * no messages can come in or go out.
-	 */
-	can_flush_echo_skb(dev);
-
-ems_usb does not kill its TX URBs on bus-off, so a completion can run at the
-same time:
-
-restart worker                        TX URB completion
-can_restart()                         ems_usb_write_bulk_callback()
-  can_flush_echo_skb()                  can_get_echo_skb()
-    kfree_skb(priv->echo_skb[i]);
-                                          reads the non-NULL slot and
-                                          uses the freed skb
-    priv->echo_skb[i] = NULL;
-
-With the new order in ems_usb_close(), unlink_all_urbs() still forces TX
-completions before close_candev() cancels the work, so the window remains
-during close.
-
-Could close kill the RX URBs, cancel restart_work, kill the TX URBs, and then
-flush the echo skbs?
-
-The runtime bus-off case would also need the TX URBs quiesced before the
-flush, or locking around echo_skb[].
-
-[Severity: Critical]
-This isn't a bug introduced by this patch, but can the error path in
-ems_usb_open() lead to a use-after-free of the CAN restart work?
-
-If ems_usb_start() fails after submitting the RX URBs, for example because a
-control command stalls or times out, it returns without killing them.
-ems_usb_open() in drivers/net/can/usb/ems_usb.c then only does this:
-
-	err = ems_usb_start(dev);
-	if (err) {
-		...
-		close_candev(netdev);
-
-		return err;
-	}
-
-The RX URBs keep resubmitting themselves. With restart_ms set, a later
-bus-off CAN_STATE message can arm restart_work again after it was cancelled:
-
-ems_usb_read_bulk_callback()
-  ems_usb_rx_err()
-    can_bus_off()
-      schedule_delayed_work(&priv->restart_work, ...)
-
-If the device is then unplugged, ndo_stop is not called because the interface
-never came up. ems_usb_disconnect() frees the memory while the work may still
-be pending or running:
-
-	kfree(dev->tx_msg_buffer);
-
-	free_candev(dev->netdev);
-
-A retried open also overwrites rxbuf[] and rxbuf_dma[] while the old URBs are
-live, which leaks the old coherent buffers. It fails with -EBUSY if intr_urb
-is still active.
-
-Should this error path call unlink_all_urbs() before close_candev(), as
-ems_usb_close() does?
-
-[Severity: Medium]
-This is a pre-existing issue in files this patch does not touch, but do other
-CAN USB drivers need the same reordering?
-
-These close functions send the controller stop command before close_candev()
-cancels restart_work:
-
-drivers/net/can/usb/ucan.c:ucan_close()
-	ret = ucan_ctrl_command_out(up, UCAN_COMMAND_STOP, 0, 0);
-
-drivers/net/can/usb/usb_8dev.c:usb_8dev_close()
-	err = usb_8dev_cmd_close(priv);
-
-drivers/net/can/usb/nct6694_canfd.c:nct6694_canfd_close()
-	nct6694_canfd_stop(ndev);
-
-If a bus-off restart is pending or running at that point, can it restart the
-controller after the stop command and wake the TX queue again?
-
->  	netif_stop_queue(netdev);
->  
->  	/* Set CAN controller to reset mode */
->  	if (ems_usb_write_mode(dev, SJA1000_MOD_RM))
->  		netdev_warn(netdev, "couldn't stop device");
-
-[Severity: Low]
-This is a pre-existing issue, but if this ems_usb_write_mode() call in
-ems_usb_close() (drivers/net/can/usb/ems_usb.c) fails or times out while the
-device stays connected, can the controller remain active on the CAN bus with
-the interface down?
-
-The failure is only logged, and ems_usb_close() returns 0.
-
-ems_usb_write_mode() also updates the cached mode before the device has
-accepted the command, so the two can differ until the next mode change:
-
-	dev->active_params.msg.can_params.cc_params.sja1000.mode = mode;
-
-	return ems_usb_command_msg(dev, &dev->active_params);
-
-Would a retry be worthwhile here?
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but should ems_usb_set_mode() in
-drivers/net/can/usb/ems_usb.c return the error when the same helper fails
-during a bus-off restart?
-
-	case CAN_MODE_START:
-		if (ems_usb_write_mode(dev, SJA1000_MOD_NORMAL))
-			netdev_warn(netdev, "couldn't start device");
-
-		if (netif_queue_stopped(netdev))
-			netif_wake_queue(netdev);
-		break;
-
-If usb_bulk_msg() times out or returns -EPIPE here, the queue is woken and 0
-is returned. can_restart() in drivers/net/can/dev/dev.c then counts the
-restart as successful and never reaches its recovery branch:
-
-	err = priv->do_set_mode(dev, CAN_MODE_START);
-	if (err) {
-		netdev_err(dev, "Restart failed, error %pe\n", ERR_PTR(err));
-		netif_carrier_off(dev);
-
-The carrier stays on although the MOD_NORMAL command failed.
-
-[Severity: High]
-This is a pre-existing issue, but does ems_usb_control_cmd() in
-drivers/net/can/usb/ems_usb.c send uninitialized kernel stack to the device?
-
-	struct ems_cpc_msg cmd;
-
-	cmd.type = CPC_CMD_TYPE_CONTROL;
-	cmd.length = CPC_MSG_HEADER_LEN + 1;
-
-	cmd.msgid = 0;
-
-	cmd.msg.generic[0] = val;
-
-ems_usb_command_msg() copies msg->length + CPC_MSG_HEADER_LEN bytes, which is
-23 bytes here, and only 4 of them are initialized. The other 19 bytes are
-ts_sec, ts_nsec and the rest of the generic[] payload.
-
-ems_usb_start() does this three times on each successful open. Builds with
-INIT_STACK_ALL_ZERO hide the problem.
-
-Could cmd be zero-initialized?
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can ems_usb_start_xmit() in
-drivers/net/can/usb/ems_usb.c send stale kernel memory to the device with
-every CAN frame?
-
-The TX buffer is allocated without zeroing:
-
-	buf = usb_alloc_coherent(dev->udev, size, GFP_ATOMIC, &urb->transfer_dma);
-
-Only msg->type, msg->length, can_msg.id, can_msg.length and up to cf->len
-data bytes are then written, but the full size is transmitted:
-
-	usb_fill_bulk_urb(urb, dev->udev, usb_sndbulkpipe(dev->udev, 2), buf,
-			  size, ems_usb_write_bulk_callback, context);
-
-That leaves 16 to 24 of the 31 bytes uninitialized: the CPC header, msgid,
-ts_sec, ts_nsec, unused data bytes and tail padding.
-
-When the buffer comes from a DMA pool, some of those bytes overlap the
-struct dma_block free list metadata in mm/dmapool.c, so parts of a kernel
-pointer and a DMA address may be included. init_on_alloc hides this when it
-is enabled.
-
-Could the buffer be zeroed after allocation?
-
-[Severity: Medium]
-This is a pre-existing issue, but does ems_usb_start_xmit() in
-drivers/net/can/usb/ems_usb.c leak a tx_contexts[] slot when usb_submit_urb()
-fails, for example with -ENOMEM?
-
-The slot is claimed before submission:
-
-	context->echo_index = i;
-
-The error branch releases everything else, but does not set echo_index back
-to MAX_TX_URBS:
-
-	err = usb_submit_urb(urb, GFP_ATOMIC);
-	if (unlikely(err)) {
-		can_free_echo_skb(netdev, context->echo_index, NULL);
-
-		usb_unanchor_urb(urb);
-		usb_free_coherent(dev->udev, size, buf, urb->transfer_dma);
-
-		atomic_dec(&dev->active_tx_urbs);
-
-The completion handler never runs for a URB that was not submitted, so the
-slot stays in use until unlink_all_urbs() runs.
-
-After 10 such failures, every transmit takes the "couldn't find free context"
-branch and returns NETDEV_TX_BUSY without stopping the queue.
-
->  
-> -	close_candev(netdev);
+can: kvaser_pciefd: Bound DMA word index against DMA buffer size
+
+This commit bounds the word index used to parse the RX DMA buffer by the
+buffer size in 32-bit words rather than bytes. It also checks that the header,
+timestamp and data payload fit in the buffer before they are read. For
+Classical CAN frames the payload length is now computed with can_cc_dlc2len().
+
+Closes: https://sashiko.dev/#/bug/linux-b4602a33-ccf2-4d0b-af53-0cbf67d122f1
+
+> diff --git a/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c b/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c
+> index a0597db720864..26cd04e789a56 100644
+> --- a/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c
+> +++ b/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c
+
+[ ... ]
+
+> @@ -1577,13 +1581,24 @@ static int kvaser_pciefd_read_packet(struct kvaser_pciefd *pcie, int *start_pos,
+>  	type = FIELD_GET(KVASER_PCIEFD_PACKET_TYPE_MASK, p->header[1]);
+>  	switch (type) {
+>  	case KVASER_PCIEFD_PACK_TYPE_DATA:
+> -		ret = kvaser_pciefd_handle_data_packet(pcie, p, &buffer[pos]);
+>  		if (!(p->header[0] & KVASER_PCIEFD_RPACKET_RTR)) {
+> +			u8 dlc = FIELD_GET(KVASER_PCIEFD_RPACKET_DLC_MASK,
+> +					   p->header[1]);
+>  			u8 data_len;
 > -
->  	return 0;
->  }
+> -			data_len = can_fd_dlc2len(FIELD_GET(KVASER_PCIEFD_RPACKET_DLC_MASK,
+> -							    p->header[1]));
+> -			pos += DIV_ROUND_UP(data_len, 4);
+> +			int nr_words;
+> +
+> +			if (p->header[1] & KVASER_PCIEFD_RPACKET_FDF)
+> +				data_len = can_fd_dlc2len(dlc);
+> +			else
+> +				data_len = can_cc_dlc2len(dlc);
+> +			nr_words = DIV_ROUND_UP(data_len, 4);
+> +			if (pos + nr_words > max_pos)
+> +				return -EIO;
+> +
+> +			ret = kvaser_pciefd_handle_data_packet(pcie, p, &buffer[pos]);
 
 [Severity: Medium]
-This isn't a bug introduced by this patch, but should ems_usb_close() in
-drivers/net/can/usb/ems_usb.c set dev->can.state to CAN_STATE_STOPPED before
-returning?
+This is a pre-existing issue, but can a record whose size word is smaller than
+its DLC implies still be delivered to the network stack here?
 
-The only place the driver assigns that state is ems_usb_probe(). After the
-interface is brought down, can_fill_info() in drivers/net/can/dev/netlink.c
-still exports the last operational state:
+The new check bounds the payload by the end of the DMA buffer, not by the
+record's own size. That size is only compared after the handler has run, later
+in kvaser_pciefd_read_packet():
 
-	nla_put_u32(skb, IFLA_CAN_STATE, state) ||
+	if (unlikely((*start_pos + size) != pos))
+		return -EIO;
 
-So after ip link set canX down, ip -details link show canX can keep reporting
-ERROR_ACTIVE, ERROR_WARNING or BUS_OFF. Other drivers such as usb_8dev, ucan,
-mcba_usb and esd_usb set CAN_STATE_STOPPED when stopping.
+For example, take a record near the start of the buffer with size 7 and a
+header that says FDF with DLC 15. nr_words is 16 and passes the max_pos check.
+
+kvaser_pciefd_handle_data_packet() then copies 64 bytes, 56 of them from
+beyond the record, updates the RX statistics and calls netif_rx(). Only after
+that does the size check return -EIO.
+
+ACK, status and flush records also take effect before the size check.
+
+Since nr_words is now known before dispatch, could the expected end position
+be compared with *start_pos + size before calling the handler?
+
+> +			pos += nr_words;
+
+[Severity: Medium]
+Is it confirmed that the hardware writes exactly two payload words for
+Classical CAN frames with a raw DLC of 9..15?
+
+For non-RTR frames without KVASER_PCIEFD_RPACKET_FDF,
+kvaser_pciefd_read_packet() previously advanced pos by the can_fd_dlc2len()
+length, which is 3..16 words for these DLC values. It now always advances by
+2 words.
+
+The size check at the end of the function is strict, so at most one of the two
+strides can match what the device writes:
+
+	if (unlikely((*start_pos + size) != pos))
+		return -EIO;
+
+If the device sizes the payload from the raw DLC, each such frame would now
+return -EIO without logging. The later records in that DMA buffer would then
+be dropped for all channels, because kvaser_pciefd_receive_irq() ignores the
+error and rearms the buffer.
+
+The in-driver hint for a two word layout is kvaser_pciefd_prepare_tx_packet(),
+but that covers the TX FIFO rather than the RX DMA record.
+
+The commit message describes this as a payload length calculation:
+
+    compute the payload length with
+    can_cc_dlc2len() matching kvaser_pciefd_handle_data_packet() so raw
+    Classical CAN DLC values 9..15 under CAN_CTRLMODE_CC_LEN8_DLC clamp to
+    8 bytes (2 words) rather than 12..64 bytes.
+
+It doesn't mention that the packet stride changes too. The RX path also
+doesn't test ctrlmode here, so any node on the bus can reach this by sending a
+Classical frame with DLC 9..15.
+
+Could the record layout be confirmed with Kvaser or on hardware, and the
+stride change and its basis be described in the commit message or split into
+its own patch?
+
+> +		} else {
+> +			ret = kvaser_pciefd_handle_data_packet(pcie, p, &buffer[pos]);
+>  		}
+>  		break;
+>  
+> @@ -1640,7 +1655,7 @@ static int kvaser_pciefd_read_buffer(struct kvaser_pciefd *pcie, int dma_buf)
+>  
+>  	do {
+>  		res = kvaser_pciefd_read_packet(pcie, &pos, dma_buf);
+> -	} while (!res && pos > 0 && pos < KVASER_PCIEFD_DMA_SIZE);
+> +	} while (!res && pos > 0 && pos < KVASER_PCIEFD_DMA_SIZE / sizeof(__le32));
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can an -EIO from
+kvaser_pciefd_read_packet() leave a TX queue stopped until the interface is
+closed and reopened?
+
+The loop in kvaser_pciefd_read_buffer() ends on the first error, and
+kvaser_pciefd_receive_irq() ignores the result and rearms the buffer:
+
+	kvaser_pciefd_read_buffer(pcie, 0);
+	iowrite32(KVASER_PCIEFD_SRB_CMD_RDB0, srb_cmd_reg); /* Rearm buffer */
+
+Any later records in that buffer are lost, including TX ACK, EFLUSH_ACK and
+STATUS records for every channel.
+
+If a TX ACK is lost, kvaser_pciefd_handle_ack_packet() ignores all of the ACKs
+that follow it, because ack_idx no longer matches:
+
+	if (echo_idx != (can->ack_idx & (can->can.echo_skb_max - 1)))
+		return 0;
+
+kvaser_pciefd_tx_avail() then falls to 0 and stays there. The driver has no
+ndo_tx_timeout handler to recover.
+
+The two new -EIO returns in kvaser_pciefd_read_packet() feed the same silent
+path. Commit 6d820b81c4dc ("can: kvaser_pciefd: Continue parsing DMA buf after
+dropped RX") addressed this for dropped RX frames, but kept the behavior for
+packet corruption.
+
+>  
+>  	/* Report ACKs in this buffer to BQL en masse for correct periods */
+
+[Severity: High]
+This is a pre-existing issue, but can the ACK records parsed by this loop use
+an echo skb that kvaser_pciefd_stop() is freeing?
+
+If the controller flush doesn't complete within KVASER_PCIEFD_WAIT_TIMEOUT,
+kvaser_pciefd_stop() records the error and carries on with the teardown:
+
+	if (!wait_for_completion_timeout(&can->flush_comp,
+					 KVASER_PCIEFD_WAIT_TIMEOUT)) {
+		netdev_err(can->can.dev, "Timeout during stop\n");
+		ret = -ETIMEDOUT;
+	} else {
+	...
+	close_candev(netdev);
+
+The board-wide SRB receive interrupt is still enabled at that point, and
+nothing calls synchronize_irq(). With TX frames outstanding and a delayed
+interrupt handler, could this happen?
+
+CPU0
+kvaser_pciefd_handle_ack_packet()
+    skb = can->can.echo_skb[echo_idx];
+
+CPU1
+kvaser_pciefd_stop()
+    close_candev()
+        can_flush_echo_skb()
+            kfree_skb(priv->echo_skb[i]);
+
+CPU0
+    kvaser_pciefd_set_skb_timestamp(pcie, skb, p->timestamp);
+    len = can_get_echo_skb(can->can.dev, echo_idx, &frame_len);
+
+The timestamp would be written to a freed skb. can_flush_echo_skb() clears the
+slot only after kfree_skb(), so can_get_echo_skb() could also pick up the
+freed pointer and free the skb a second time.
+
+[Severity: High]
+This is also a pre-existing issue, but can the deferred BQL report in
+kvaser_pciefd_read_buffer() run after kvaser_pciefd_stop() has reset the
+queue?
+
+kvaser_pciefd_handle_ack_packet() only accumulates completed_tx_bytes. The
+total is reported by netif_subqueue_completed_wake() once the whole DMA buffer
+has been parsed.
+
+On the flush timeout path, kvaser_pciefd_stop() calls netdev_reset_queue()
+while the SRB interrupt is still live. With CONFIG_BQL enabled:
+
+CPU0
+kvaser_pciefd_handle_ack_packet()
+    can->completed_tx_bytes += frame_len;
+
+CPU1
+kvaser_pciefd_stop()
+    netdev_reset_queue(netdev);
+
+CPU0
+kvaser_pciefd_read_buffer()
+    netif_subqueue_completed_wake()
+        dql_completed()
+
+At that point num_queued and num_completed are both 0 and count is non-zero,
+so this check in dql_completed() would fire in the interrupt handler:
+
+	BUG_ON(count > num_queued - dql->num_completed);
+
+Would calling synchronize_irq() before the reset, and also blocking or
+ignoring later ACKs for the channel on the timeout path, avoid this?
+
+>  	for (i = 0; i < pcie->nr_channels; ++i) {
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223143500.2034586-1-lee%40kernel.org
