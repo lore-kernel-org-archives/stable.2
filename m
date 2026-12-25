@@ -1,108 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798166158;
-	b=Ujxd0IwCCaqM6Wtx1TbZYghnmk1DDnYCe7OBLAOO6M4jSjzewXNGq/3XO2b9dHAy2+in
-	 bFTO1bf5QREadjXT8O2gEwq0LrcUkDfKfoMYTNuUt7A6AZn1cH4k+K7zLQuOpRr7Uucsr
-	 liEyPzG31O6MeZky00Yf5wEbJeJWzj7qrrXYbB3tr0THG+6zwsu9Slv4aGefYNOsXbIEP
-	 6983DSH+WUrfeBKlmTipJmIDUz2i8sNoV6uvdd4m2fQ8IPqxU9mHgL0N53JQSBwMqFjfD
-	 89nmyJlmmKtNVsiId7PQT9vi/UEva5AqM3f8hgkNbPR9ncJ54n/5qcEAikfoZfqGYxA==
+	t=1798166345;
+	b=RDKDAYDtRqVWHiJ0u29Zf1YFUF6BfWtTIAgQZ4Cu/ocbf93PuKNvZMOkfXQ23ykai16q
+	 0BO/YfEdc3EbOytzs8mHG3IdRw8xIKpuW2iBqX+Gv2YgL0DvriDCDkJfbqaO4sudPI8ml
+	 vfy9M8rILwFUsee+x6yGtyeqkT1uKdGF3SFVdvVzcMDBGs5RpMeyiCjw1mU31SQCt+t2Y
+	 9VLZYsXgKqH0GGyLbernUSzq9qCxM9DGpb4ba82dXAKXNof8lVX4OPP7p/O91u1B1KQIQ
+	 0vcNy0vwgeZaYphbagos3k/7Dc8Abdx0FhLXmqPaC/KsiA4v01bXCMOQDzekXLUvp1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798166158;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=E93lkHn5AIivabH5o49N5gbXfHQFpNRdd0lUAW34DCE=;
-	b=LOq0Pp0Lbb61ImCwkMrUnIGmtTFRr+91mz7pRREs+o1uYIBEyruFL8qxiW9Rnn17P9eF
-	 HuCLezfxHRRk6icBa3FDRKQWyC+7OzjFaW+BxHmZC683M0L0AWWpqeBb5JGGHlW2g6UhY
-	 UaTDvDy2H/OgUFOPfU7KDSKMW04qR8Y+FP43YrKA3CLjV7UXi+rErahR3TyAJzD+CrWI6
-	 4X2r2XpqUEU7mtRQXrchOxVw+RAWApYoNWNJcFDUTIDNV88WrCgiejMvkgvofJec9bB1Y
-	 Hl0AHYM+AhpYkZ04tALSU860bPZvaQ97q90JXBnrZz1nptv2wDX+WXRt2/ifYvSrqig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798166345;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=x2JrzX972q5HK6XyWyC7ljwsJYu2V3rWtvz53Q6Gw3o=;
+	b=ENqNt6whXMIpuEhMuL6fJu3iukgjpy+nab7oYLMk3SYPi7y42jGZ6v8e1V/7CcSvYCLz
+	 PQ9JUsOYeDUFGPRxKhV+qMm03okXxaGsKgkofQY4Uoq1HS+WmJxIUy/HvDxZiq4G9z5EQ
+	 Ic1OFphKY1pfKvqTbbiXK3nWL5H1W7NxTXe6AygSu5VIqAekOK48XOUCx3xoCBKwuWU0c
+	 Gt6w12xbOH0FNnE3UTCdTPYaijsUzvxU5BYaym99icfsXll+ff30ZDZJCTETcpru7hnkO
+	 vQm/nc1CicOVdMlCKbnGiK7OjyxwWy4dGFgsQT5mjpSdvfJ/yJgfV/k0C9g2dESM18g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QWLKUG4j;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEAB4606A31A
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 02:35:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEAB4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QWLKUG4j
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38ab8092b33so5206138eec.1
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 18:35:56 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F2E10606A31A;
+	Fri, 25 Dec 2026 02:39:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E10606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798166156; x=1798770956; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E93lkHn5AIivabH5o49N5gbXfHQFpNRdd0lUAW34DCE=;
-        b=QWLKUG4jL1/7xxzX3CVnvFBTARcYmwl+hgAeQqiMWPa+EercRv66SuGTsL7l7QtYLy
-         AlkPwNuj9bM7BX3rK3d1VKKpY0Ae9MRbKG2Uu3uU1j0Jkm9j7YA0zACpQfkKBeM41+64
-         qf6NFEHQM1Z8qfHkZ3OYxiR4Druv9u8Y4jH6/S9NXCxPqBskW+tjUYA78VHNvk/gomNO
-         i7r55xaDuTOfZaZcV+E0k2tIE7haUsGFY8lFpEcEjRrZhoRE9SuZGHp7mNlkSkO2jS0e
-         FUnES9IR+Mybo+Oo/7Zzj/IbsHu9C0o14zkHRzXHZ+9+F6v47fVMJu1RNqlNaUkGn5Yi
-         MSkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798166156; x=1798770956;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=E93lkHn5AIivabH5o49N5gbXfHQFpNRdd0lUAW34DCE=;
-        b=XS9FUMCt8zmk/7TKzbzzTem5IzKMdZHmUstvmao+fsihr9e0zJzR6PPFFM7xAB709q
-         bsrMZIDIEtZ/oxeYXTWhdZsde46fH63SF3SVo1F9NSjd15uHpFFwVtuQsIYP7TWsyd0Y
-         z9OBipKNWyoy8qwsobvNu0adeBZGr+l1pHQpGph9IGz4M4bwkBVN2DovqpMA+0zuy2cH
-         weAAcxODoJOPbM5oxeRS5tmEkVxcc4ucwSvn3I7+fhWu7sjprrzCLVOFr/bIUJi8I6WA
-         tbBP+oQIWjw2vmYI6mJcKtvd7IXTWXC5dVW0ptUU42z0wGwQHGY3FBV8w58z/29H5Xeh
-         iukQ==
-X-Forwarded-Encrypted: i=1; AL+hErGTi6glIOTK7BQPuwBC6qozhMvd2EcNgA5gyxp8xaIp3fAMxJdC/QdD/MjZ05Rd5rJg0w7mqNs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrenoc/7kYanfC/L9wymKhDNlKQTl3WqX+PSQin8bbmdfK87tt
-	+DOeikFzK4wiMhkdzA9nGDn0/apg32drywUDBStvals9wPgWaNYxQQB9
-X-Gm-Gg: AZFdTZd1ITklZVSUaLmJsOESDFhTi/q39rvn3HEtMbWDZo70KeQu6jBo3koefbZmNBL
-	GGVEHNsbsCKaaheaHWZShWuQaJsNAAlx4HFK2gqhRUaPYAXi8K4hNfv5wPwqPpON6YFplOoQ/lD
-	I2rzhZ8T4dtzlII9UhdXQ/irE+wqM/hRKT2ejf6tiR/u+pEdXJuGzCHxiJptgm6mAooXWo7TIp6
-	pBGKUTc5eYFFNxnqJ7HxiQXd+pVJ6F646J0gerkXDANs7DGNgnZwBmzzTntz0NuYMu3CL53Ve00
-	pm+YLyWw5DxQqLFnaL4eO9YiLPpx0neujVpQhAnlkEPSfvQrZI35+fjWb0PB8LwVVdRR9T5lGpG
-	tIB4zL9a4RUxlAR1Owv1akH3cEyIeZlCn0mSHcxo4u/ZwdnM+qJOLifkI+lG04LaKq0pqOR26XI
-	dhUdrVbZexg43K8WvgJTxpZTLo9OG710oVesfwdPc0B5l7odMfeIY/PZ4AhHV7nnfrti+Er5xHI
-	xVpNMnnRAfMd8IxACdUBV93bBNZgidrHYhlBK2LWUz8H0GsFzlneVWMmblwsg9ei6RYEngGobIr
-	TFas/uewAKtnA6KjESjY0js0t703Z6G3pRiA85mro2yn8pZNnOOj3imrqQ2mvG0UvSv7aKTn2Wn
-	AK91GtNFAyrUfYDT3ztiIm2OzM+YBBnknQkC9VHuA0kDNSljNIg1isJw0
-X-Received: by 2002:a05:7300:2148:b0:38d:1c2:d945 with SMTP id 5a478bee46e88-38d01c2dae6mr13476081eec.17.1798166155658;
-        Thu, 24 Dec 2026 18:35:55 -0800 (PST)
-Received: from Gris-Laptop.cdoffice.cucloud.cn ([112.193.201.195])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm52647896c88.9.2026.12.24.18.35.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 18:35:55 -0800 (PST)
-From: Gris Ge <cnfourt@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Gris Ge <cnfourt@gmail.com>,
-	Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Devin Wittmayer <lucid_duck@justthetip.ca>,
-	JB Tsai <jb.tsai@mediatek.com>,
-	Quan Zhou <quan.zhou@mediatek.com>,
-	Charlie-cy Wu <charlie-cy.wu@mediatek.corp-partner.google.com>,
-	Mark Anthony Agarro <markanthonyagarro@gmail.com>,
-	Leon Yen <leon.yen@mediatek.com>,
-	Ming Yen Hsieh <mingyen.hsieh@mediatek.com>,
-	linux-wireless@vger.kernel.org,
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=x2JrzX972q
+	5HK6XyWyC7ljwsJYu2V3rWtvz53Q6Gw3o=; b=odK93nUzhZToBeq09VGAkUXq9/
+	/UZuuUvOOcVp/CT7eD2nAn3Xk+vjdoX3ToNbEDd0Ekd8IH2BcAbQvXAtIuvaNlhk
+	li0GaDz3WDBsG5vShdCKJMKast4vF5zZRUOf/JnAvD16v03zHdQXR1lWC+TOlxq4
+	oERaqib6I4DaIKpqg=
+Received: from stu.xidian.edu.cn (unknown [113.200.174.124])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkB2_P4x1y1r0kU7AA--.38752S2;
+	Fri, 25 Dec 2026 10:38:41 +0800 (CST)
+From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: John Garry <john.garry@linux.dev>,
+	Jason Yan <yanaijie@huawei.com>,
+	linux-scsi@vger.kernel.org,
+	stable@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH] wifi: mt76: mt7921: fix use-after-free in CSA worker
-Date: Fri, 25 Dec 2026 10:35:28 +0800
-Message-ID: <20261225023530.75263-1-cnfourt@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	Bin Yu <byu@xidian.edu.cn>,
+	Shuo Qin <23159100078@stu.xidian.edu.cn>
+Subject: [PATCH v4] scsi: libsas: Bound the host name copy in manufacturer information
+Date: Fri, 25 Dec 2026 10:38:40 +0800
+Message-Id: <20261225023840.179926-1-26031212453@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -113,87 +61,84 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkB2_P4x1y1r0kU7AA--.38752S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxCr15Kw4rArW8XFW3ZF1DKFg_yoW5XrWxpF
+	Z5CFy2g3yUtr1xKanrWa17AasYv3W8JFyDGFWjk3s5ZryxXryqv34vkF4YyFn8tw1xuFWj
+	vF4vqF1Yka4rZ37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9l14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8JV
+	W8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
+	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
+	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I
+	648v4I1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4UMxAIw28IcxkI7VAKI48JMx
+	C20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAF
+	wI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20x
+	vE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v2
+	0xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxV
+	WUJVW8JbIYCTnIWIevJa73UjIFyTuYvjfUOTmhUUUUU
+X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUSBWstMmNZdAAAsq
 
-`mt7921_csa_work()` reads `dev->new_ctx` under `dev->mt76.mutex`, but
-`mt7921_add_chanctx()` and `mt7921_remove_chanctx()` update the pointer
-without holding that mutex. The worker therefore races with a concurrent
-teardown: mac80211 frees the reserved channel context (calling
-`drv_remove_chanctx()`) before `drv_abort_channel_switch()` cancels the
-worker, so it can use a context that was just cleared and freed.
+The SMP REPORT MANUFACTURER INFORMATION response copies eight bytes
+from the SCSI host template name. If the name is shorter than the
+vendor ID field, memcpy() can read past the end of the string, as
+reported by KASAN.
 
-`mt7921_channel_switch_rx_beacon()` is serialized with the writers by the
-wiphy mutex; the worker is not.
+Use memcpy_and_pad() with ASCII space (' ') padding so only the
+available bytes of shost->hostt->name are read and any remaining bytes
+in the 8-byte left-aligned ASCII VENDOR IDENTIFICATION field (bytes
+12..19) are padded with ASCII space (20h), per T10 SAS-2 section
+10.4.3.4 ("REPORT MANUFACTURER INFORMATION function") and SPC-4
+section 4.4.1 ("ASCII and UTF-8 data format").
 
-Protect `dev->new_ctx` with `dev->mt76.mutex` in add_chanctx() and
-remove_chanctx(), and validate it under the lock in `mt7921_csa_work()`.
-Keep a local pointer so the context can neither become NULL nor be freed
-while it is being used.
+Found while testing with syzkaller in QEMU. Compile-tested on x86-64
+with W=1 (no physical hardware).
 
-`mt76_connac_mcu_uni_set_chctx()` tolerates a NULL context by falling
-back to the current phy chandef, so this race does not always crash, but
-it can still dereference a freed context and silently program the wrong
-channel.
-
-Fixes: 8aa2f59260eb ("wifi: mt76: mt7921: introduce CSA support")
-Cc: stable@vger.kernel.org # 6.14+
-Signed-off-by: Gris Ge <cnfourt@gmail.com>
+Fixes: b98e66fa0b68 ("[SCSI] libsas: add host SMP processing")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
 ---
-Compile-tested only; I do not have MT7921 hardware to exercise the CSA path.
-Reference: https://lore.kernel.org/linux-wireless/20261025140123.12056-1-cnfourt@gmail.com/
+Changes in v4:
+- Add T10 SAS-2 section 10.4.3.4 and SPC-4 section 4.4.1 references
+  for the space-padded ASCII VENDOR IDENTIFICATION field, as suggested
+  by John Garry. No code changes.
 
- drivers/net/wireless/mediatek/mt76/mt7921/main.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+Changes in v3:
+- Space-pad unused bytes in the VENDOR IDENTIFICATION field with ' '
+  using memcpy_and_pad() per the SAS/SPL specification, as pointed out
+  by Martin K. Petersen. Dropped John Garry's Reviewed-by tag due to
+  the change.
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/main.c b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-index 9b13e9c25cf3..6a575a2763f0 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-@@ -1394,7 +1394,10 @@ mt7921_add_chanctx(struct ieee80211_hw *hw,
- {
- 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
+Changes in v2:
+- Use memcpy() with min(strlen(...), SAS_EXPANDER_VENDOR_ID_LEN)
+  instead of memcpy_and_pad(..., 0), as suggested by John Garry.
+
+v3: https://lore.kernel.org/linux-scsi/20261222023136.22692-1-26031212453@stu.xidian.edu.cn/
+v2: https://lore.kernel.org/linux-scsi/179764674802.5948.15185438668387031531@stu.xidian.edu.cn/
+v1: https://lore.kernel.org/linux-scsi/179758374445.5948.6748716032853142323@stu.xidian.edu.cn/
+
+ drivers/scsi/libsas/sas_host_smp.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/scsi/libsas/sas_host_smp.c b/drivers/scsi/libsas/sas_host_smp.c
+index 2ecb85356..e71c5b633 100644
+--- a/drivers/scsi/libsas/sas_host_smp.c
++++ b/drivers/scsi/libsas/sas_host_smp.c
+@@ -267,8 +267,9 @@ void sas_smp_host_handler(struct bsg_job *job, struct Scsi_Host *shost)
  
-+	mutex_lock(&dev->mt76.mutex);
- 	dev->new_ctx = ctx;
-+	mutex_unlock(&dev->mt76.mutex);
-+
- 	return 0;
- }
- 
-@@ -1404,8 +1407,10 @@ mt7921_remove_chanctx(struct ieee80211_hw *hw,
- {
- 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
- 
-+	mutex_lock(&dev->mt76.mutex);
- 	if (dev->new_ctx == ctx)
- 		dev->new_ctx = NULL;
-+	mutex_unlock(&dev->mt76.mutex);
- }
- 
- static void
-@@ -1501,6 +1506,7 @@ static int mt7921_switch_vif_chanctx(struct ieee80211_hw *hw,
- 
- void mt7921_csa_work(struct work_struct *work)
- {
-+	struct ieee80211_chanctx_conf *ctx;
- 	struct mt792x_vif *mvif;
- 	struct mt792x_dev *dev;
- 	struct ieee80211_vif *vif;
-@@ -1512,8 +1518,14 @@ void mt7921_csa_work(struct work_struct *work)
- 	vif = container_of((void *)mvif, struct ieee80211_vif, drv_priv);
- 
- 	mt792x_mutex_acquire(dev);
-+	ctx = dev->new_ctx;
-+	if (!ctx) {
-+		mt792x_mutex_release(dev);
-+		return;
-+	}
-+
- 	ret = mt76_connac_mcu_uni_set_chctx(mvif->phy->mt76, &mvif->bss_conf.mt76,
--					    dev->new_ctx);
-+					    ctx);
- 	mt792x_mutex_release(dev);
- 
- 	ieee80211_chswitch_done(vif, !ret, 0);
+ 	case SMP_REPORT_MANUF_INFO:
+ 		resp_data[2] = SMP_RESP_FUNC_ACC;
+-		memcpy(resp_data + 12, shost->hostt->name,
+-		       SAS_EXPANDER_VENDOR_ID_LEN);
++		memcpy_and_pad(resp_data + 12, SAS_EXPANDER_VENDOR_ID_LEN,
++			       shost->hostt->name, strlen(shost->hostt->name),
++			       ' ');
+ 		memcpy(resp_data + 20, "libsas virt phy",
+ 		       SAS_EXPANDER_PRODUCT_ID_LEN);
+ 		reslen = 64;
 -- 
-2.98.0
+2.34.1
 
