@@ -1,63 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798194711;
-	b=liPnMYtVTr9kSQeM91dzw2zW2fLhSByQXJ2UUQMHEFJC9S8pqxWdZPELU+cFWL30RIQ7
-	 hrZdOeLEDnKv86CtSPVTxiRkpIhsQ5C108+6YCUtPmpnxWjAAEARP7i2ZUDB9MsAauRx6
-	 jQudYUKfnBfEMTFvSw9LgyfcAerD4DHNRzoSZb2k9m/Dbx9EIShMlRaB+A8Xv9V1jB1+0
-	 lYS8RC6jcwvb2kJ/MRmkYeUHA0KAIS5KfQ7+Pcyrg45n9G/AiCI0KRarZi1cFIDVINpDw
-	 suf5RvdEKay+xQznVXwAxofCJcj74C0zDge+llRMbSZ5ZLx0N6CEC1MEhAhfBW6tPkA==
+	t=1798194755;
+	b=l17wDmaWzXIVoKOP1ynCuTK49jZQV8s4Qf3hiWdt6OkM4YLJ/5yfAYVRYGlm0J7ITW5g
+	 S4gAKc1+9ApgD4msSWVPnvpPWoLsJNFWCCD94vaZvodSSGfT1j/JGFY9QVEoWd8DknunA
+	 VaRjNyNOQYY0pvZFOtTiiZIs3ACGTeO43bDDLFo85WgCEyID+H4Nulrp+i9OqSzawHlEQ
+	 cuua9V+AIzwqbALpXUxK1h6vmziqLrM0UmlIwbdbvulSLw/fB03inPn6Rz/T0A4eCnmM4
+	 uzVm48wsWmQ3IiSZDhCJnqeH6eLQS3H3AXv7w3RRnBA5rsN+QurlChwWzRB2uXrYNfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798194711;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=yScFseJiVZ5dUXbaKfxnb/IYk8cQ3tnh+7AohvOKYoI=;
-	b=O+sP2OLS4z0Q+jieoZGxwiZgf3kRVT6XW5ZjsfMk847UdxHaVa5n4kq1f7OUlS9W8UBI
-	 qCTZjuOcHhZInxK2o5uFv9Fmni0l4UuJSMwaLrB1I9emk3h8JRcrqQnvMn7RqQQ1HWgkH
-	 suv9GAylcpRlDgPR8FT09yorLvATnJWFcZ6JIGxxwvHqQuQ9/tH26iLE/NxAHHiQ2vw6r
-	 JsHdaY6D+wAehFKVjyWQccJCSxyfcEn5BN5dYZrkQM8vquIjvw5ixHkxLXzhVZ5acMuRg
-	 F6NBcYttQEEQBm340F1n1+PFVnh+PiMdtzSYfiZZZ2+Kjd4z+XuO3RtDV2E7/NO5CNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798194755;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=gjn40dVi4BRCyjYRd7wYuZ9Frg+m1TNOMUlL4JEoJ+I=;
+	b=iEyrhfNIWCQtuCPjDAj7hr+baBYU6L2Qc8yBzk3qZweAzRDmbvyaLAt05PMZFz+Fp+Dt
+	 ELgfJbCXZLSIFIy2VQJfISysbgzt9kzaho5JtuSndZbrPWzNnbLKrZ1yIWzD9UOfEueIO
+	 WIkV4XzwqwH23wyPPQ5VdznPcjrNqtqbmjHoS3r2a+5njHBFupEnGdimjwvtr8SUcxgk+
+	 bBwBJtnarF6CLb7Ixc54WkgVJx0sVXYuX8RgNSuQCi0X7IzC1i1NQ5IQ6h8O0ft76JlHX
+	 nI3l+iDXCuciBttb94CtUSnY6l0HBJJnDVxL8OzeTLXsgvIPEC2Zv+VAIDw4yUuOydQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LI5NqkuC;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VE+XNRkW;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDAC606A31A;
-	Fri, 25 Dec 2026 10:31:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBDAC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B3E606A323
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 10:32:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3B3E606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LI5NqkuC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=yS
-	cFseJiVZ5dUXbaKfxnb/IYk8cQ3tnh+7AohvOKYoI=; b=LI5NqkuCBklPx+ZeCt
-	8bVCsmn3es7rZot3NpCtEiRxvrQZWS/JANs74TQ3Wt/CXxhkbXzSszm62IwAm17r
-	cqbBVF8qKElFQ8bprYn7E9f46fG1BLhPqEjjp3rcC7RAPMmPNIx2zvSyaWXleUqZ
-	sb3k+0kqEJOVX130NXu8+KLPs=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgD376PvRS5rZ4elNw--.61969S4;
-	Fri, 25 Dec 2026 18:31:13 +0800 (CST)
-From: "Li Youhong" <dayou5941@163.com>
-To: song@kernel.org,
-	yukuai@fygo.io
-Cc: magiclinan@didiglobal.com,
-	xiao@kernel.org,
-	linux-raid@vger.kernel.org,
-	Li Youhong <liyouhong@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 13/14] md/raid10: use the data IO offset for bad block accounting
-Date: Fri, 25 Dec 2026 18:30:55 +0800
-Message-Id: <20261225103056.825906-3-dayou5941@163.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261225103056.825906-1-dayou5941@163.com>
-References: <20261225102000.793218-1-dayou5941@163.com>
- <20261225103056.825906-1-dayou5941@163.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VE+XNRkW
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-15ea896ddc8so4103908c88.0
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 02:32:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798194754; x=1798799554; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gjn40dVi4BRCyjYRd7wYuZ9Frg+m1TNOMUlL4JEoJ+I=;
+        b=VE+XNRkWMQJVMqz42YmXae1LorMPff4bw1GCwaBOGXXg3HApMEkfNv7M6TrL2ymZeR
+         0+He/5zF40SSSgr1jUgjdp/S0cNcCA+J1KJdw9mi7RfWfDKjvSR3ZN2WhrYzad5rHMcS
+         /6mZhtssWB7v5ZU8lurzcTt1UPAoyH49phq3ef0D1NNTTTHrRU9rNwYmh4QXucfasVbI
+         7FYxu6szCVeduSgzr3n/FcP1Oar1Xw3AeOujCyVT9izPTNDIxTMq7SaAGPUwFkm/BiUq
+         Ao4iX2ehJXcdoUtQlzBSCyjoGRRG1Tek3yUlzjUPK41O+ltOG/LqIbhBriOLVmakD0F6
+         RYlA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798194754; x=1798799554;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gjn40dVi4BRCyjYRd7wYuZ9Frg+m1TNOMUlL4JEoJ+I=;
+        b=MGhlDrHq+RduYgxRagTr6LsYlJIvwOR9P5F4ei3oXzeH3I+XDGXiTyPswttbcvz3kP
+         lf1n+B7A3ZUWe83dTpxtUp1TCCAatiDgEzkXL5BNtSaeJMP1ik+WTQUhbTJUzRHG2wr2
+         e8RA8oZO1ogLHi0oo2uwuXzmHJM7CmJfnoiKqx/91xuxcn7vZsOKwMPkHCKtnNyRIwi1
+         vpOWpOK9xYnbviZGI56yhwMiOotwuwrcsL54GyfsAkkR0yJHp1ytrleSfFZXX89T7Lux
+         o4pXkO5p3kfJTueQ0LsvwLge1tisGU8fR/vEeuwoQZWr4JXwcvDrn/vukXBriFE3QBYp
+         4OWg==
+X-Forwarded-Encrypted: i=1; AL+hErEfF7j7VK7X41gS6+yv/KE3yhgYbG8oXLC2UpKI8g4VH+A3di4pSJoVzyVSM4fFo1qDkGYRYRk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpTNw+7GTHRU+o4UzK3tQAQukubbQj7z2D8cyrpelxFVkiGShX
+	9HnWKa52ND3NtgpS82dM1NIgulV25QSyxqzW3AU6S7/l8R/bf8MShy1N1GFwe41Ug7A=
+X-Gm-Gg: AZFdTZeD4C70EMj1tBGRYzTIHnt7FIBoQlNvxoyWd5jDh5eAxWThNREQ3JjC/sTHn5q
+	GVr8fi8kBIfuv94aWifMwcJWOtoqv5sYyQZYHoomIQtWxzkkldmI4mf7sK3jj97JQzRz2m7FAh5
+	2g9d5B2nfmBD2zRPvNSUHK1xeRQJC8RURfAxB17fut2hw76r2vsPyMoZy56yuB7QWGRRO2vc3rb
+	9QdIUNEtD27o/UvlgBNMApm7i9yXKYvR8O/rUtOfIY86MpqAChAwEtqQzm0OgcgRJS604Lh5qoP
+	H7j3nx6HYLFl1wpmNSFIOcJHBSVq2wS2ACEc4FS2/JXllCfQEJWfShfOq1YSnQ2X9gCvuc9E0Nf
+	V80Pxr7Q4Le1CaBoqrq+d2dtzzL0rFtvx57prDfdZ41lfN4TaILg7+8rt4mNlHFJTU+9MZcM1IJ
+	tp/jsTVTym2bp+/mgGgu36lqcMt/nzmuiSuQZL3aIb+XBkgqF7ALYmqGjLO+AG3LYX+Ye8+btb5
+	WZPG8c0aojztfBtiZ3GqEQlHogn7JVtLjKUPiphWUGYa82sa9DJNRBEfBHVnPbsG7Z+smFxv83Q
+	P+dcmNslF2O6vHAyzGk0iUAEMZjirOhb+4oXrBDm3cY3l+TBsAqRs7oF3ZKVPzEBu7XUIOfHwvY
+	siARZH5DbX7ycP0c/xHrFirbtiVfJRvo8qU4iIQ==
+X-Received: by 2002:a05:7022:b156:10b0:1b7:75f6:3212 with SMTP id a92af1059eb24-1c9b26d24a6mr9811117c88.4.1798194753952;
+        Fri, 25 Dec 2026 02:32:33 -0800 (PST)
+Received: from tmptu64w2hb.eml (209-87-93-164.client.dsl.net. [209.87.93.164])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm57450515c88.7.2026.12.25.02.32.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 02:32:33 -0800 (PST)
+From: Hanyang Zhou <justiceupholdyqm@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Potnuri Bharat Teja <bharat@chelsio.com>, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject:
+ [PATCH net v6] cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
+Date: Fri, 25 Dec 2026 18:32:28 +0800
+Message-ID: <179819474894.24688.7109767202166191650@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,289 +98,116 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgD376PvRS5rZ4elNw--.61969S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW3KF4Utw13Xw4kXryrGr47XFb_yoWDWw15pr
-	WDJa4fJrW5JFyrWa1DZrZrWr9Y934fJrWUJ39xW34xG34fK3s7tFy8XrW5WFyj9Fy3Zr1j
-	qws8urW7uwsrGFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jqv3bUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+RHzomsuRfE6zAAA3+
 
-From: Li Youhong <liyouhong@kylinos.cn>
+cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
 
-Bad blocks are stored as absolute sectors on the member disk.
-rdev_set_badblocks() and rdev_clear_badblocks() add rdev->data_offset
-or rdev->new_data_offset according to is_new. is_badblock() always
-adds rdev->data_offset, and raid10 always passes is_new 0.
+get_rxnfc() implements ETHTOOL_GRXCLSRLALL by collecting filter
+locations until the caller's array is full.  rule_cnt is the array
+capacity on entry, not the number of filters installed on the port.
 
-That is wrong while a reshape that changes the data offset is
-incomplete. A block that has already been moved is accessed at
-new_data_offset, but the bad block check and update still use
-data_offset:
+The old loop incremented index unconditionally and ignored every error
+from cxgb4_ntuple_get_filter().  Past the end of the filter table the
+helper returns -ERANGE, count never grows, and the loop keeps running
+with RTNL held.  The command is available to unprivileged users, so a
+caller that passes a rule_cnt larger than the port's filter count can
+stall the kernel on a cxgb4 port.
 
-	data_offset = 2048
-	new_data_offset = 4096
-	sector = 1000
-	IO address: 5096
-	bad block address: 3048
+adap->ethtool_filters is also dereferenced without a check.  It stays
+NULL when init_one() takes the fw_attach_fail path, when tid_init()
+fails, or when cxgb4_init_ethtool_filters() fails, while the port
+netdevs remain registered.  A plain "ethtool -n ethX" from an
+unprivileged user then oopses on ETHTOOL_GRXCLSRLCNT or
+ETHTOOL_GRXCLSRLALL.
 
-The same mismatch exists in the normal read and write paths, in
-wait_blocked_dev(), and in the read-error recovery that now issues IO
-with choose_data_offset(). A write can then clear or record a bad
-block at the old location, and a known bad block at the new location
-can be missed.
+Walk the filter table once, bounded by nentries.  Skip empty slots
+(-ENOENT) and propagate any other error.  Return -EAGAIN up front while
+CXGB4_FULL_INIT_DONE is clear, as the set and delete paths already do,
+so a device that is going down does not report an empty list as
+complete.  Return -EMSGSIZE when the caller's buffer is too small, so a
+truncated list is not reported as complete either.  Do not dereference
+a filter table that failed to initialize.
 
-Fix this problem by checking and updating bad blocks at the same data
-offset as the IO. Add helpers that take is_new, and pass is_new from
-raid10 whenever the IO uses choose_data_offset(). This includes
-fix_recovery_read_error(), where it doesn't change anything because
-recovery can't run until the reshape is finished. The other resync and
-recovery paths use data_offset directly, so they keep is_new 0.
-
-Note that this issue only exists if new_data_offset doesn't match
-data_offset.
-
-Fixes: f8c9e74ff083 ("md/raid10: Introduce 'prev' geometry to support reshape.")
+Fixes: 27ee29936443 ("cxgb4: add support to fetch ethtool n-tuple filters")
 Cc: stable@vger.kernel.org
-Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
----
- drivers/md/md.h     | 38 +++++++++++++++++++--------
- drivers/md/raid10.c | 63 +++++++++++++++++++++++++++++++--------------
- 2 files changed, 71 insertions(+), 30 deletions(-)
+Signed-off-by: Hanyang Zhou <justiceupholdyqm@gmail.com>
 
-diff --git a/drivers/md/md.h b/drivers/md/md.h
-index 50b932b568ed..c38670480b7c 100644
---- a/drivers/md/md.h
-+++ b/drivers/md/md.h
-@@ -296,33 +296,49 @@ enum flag_bits {
- 	Nonrot,			/* non-rotational device (SSD) */
- };
- 
--static inline int is_badblock(struct md_rdev *rdev, sector_t s, sector_t sectors,
--			      sector_t *first_bad, sector_t *bad_sectors)
-+static inline int is_badblock_at(struct md_rdev *rdev, sector_t s,
-+				 sector_t sectors, int is_new,
-+				 sector_t *first_bad, sector_t *bad_sectors)
- {
-+	sector_t offset = is_new ? rdev->new_data_offset : rdev->data_offset;
-+
- 	if (unlikely(rdev->badblocks.count)) {
--		int rv = badblocks_check(&rdev->badblocks, rdev->data_offset + s,
-+		int rv = badblocks_check(&rdev->badblocks, offset + s,
- 					sectors,
- 					first_bad, bad_sectors);
- 		if (rv) {
--			/* The bad range can start before data_offset */
--			if (*first_bad < rdev->data_offset) {
--				*bad_sectors -= rdev->data_offset - *first_bad;
--				*first_bad = rdev->data_offset;
-+			/* The bad range can start before offset */
-+			if (*first_bad < offset) {
-+				*bad_sectors -= offset - *first_bad;
-+				*first_bad = offset;
- 			}
--			*first_bad -= rdev->data_offset;
-+			*first_bad -= offset;
+---
+v6:
+ - resend; no code change.  v5 went through the Gmail API, which
+   re-wrapped the text body at 80 columns on delivery, so the diff
+   cannot be applied from the copy patchwork received.  This revision
+   is submitted over SMTP.  Sorry for the noise.
+
+v5:
+ - resend; no code change.  The v4 copy was line-wrapped at 80 columns
+   on the way to the list, the same way as the mv88e6xxx v3 patch, so
+   the diff did not apply.  This revision is base64-encoded; I verified
+   a self round trip and git apply against the current net-next
+   cxgb4_ethtool.c.  Sorry for the noise.
+
+v4:
+ - resend; no code change.  v3 could not be parsed because one
+   changelog line started with the word "diff", which a patch splitter
+   took for the beginning of the patch
+
+v3:
+ - return -EAGAIN up front while CXGB4_FULL_INIT_DONE is clear, so a
+   device that is going down cannot report an empty list as complete
+ - describe the unprivileged NULL pointer dereference in the message
+ - correct the testing note; the subject now covers both fixes
+
+v2:
+ - propagate errors other than -ENOENT instead of ignoring them
+ - return -EMSGSIZE when the caller's buffer is too small
+ - align From and Signed-off-by on the sending identity
+
+Correction to the v1 note: the hunk context only exists after
+8d90593fd539 (ETHTOOL_GRXFH moved to cxgb4_get_rxfh_fields()) and
+ceec168d03db (ETHTOOL_GRXRINGS moved to get_rx_ring_count()), so the
+change does not apply to v5.15; stable backports will need a rebased
+version.  v3 was checked with patch --dry-run against the
+cxgb4_ethtool.c from net at 3caa9b7e43fc (2026-12-14), and was not
+built here.  No cxgb4 hardware is available, so the hang and the oops
+are verified by code inspection only.
+
+ drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+index c72c0bcd45c80..320f791292534 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+@@ -1801,19 +1801,31 @@
+
+ 	switch (info->cmd) {
+ 	case ETHTOOL_GRXCLSRLCNT:
++		if (!adap->ethtool_filters)
++			return -EOPNOTSUPP;
+ 		info->rule_cnt =
+ 		       adap->ethtool_filters->port[pi->port_id].in_use;
+ 		return 0;
+ 	case ETHTOOL_GRXCLSRULE:
+ 		return cxgb4_ntuple_get_filter(dev, info, info->fs.location);
+ 	case ETHTOOL_GRXCLSRLALL:
++		if (!(adap->flags & CXGB4_FULL_INIT_DONE))
++			return -EAGAIN;
++		if (!adap->ethtool_filters)
++			return -EOPNOTSUPP;
+ 		info->data = adap->ethtool_filters->nentries;
+-		while (count < info->rule_cnt) {
++		if (adap->ethtool_filters->port[pi->port_id].in_use >
++		    info->rule_cnt)
++			return -EMSGSIZE;
++		for (index = 0; index < adap->ethtool_filters->nentries &&
++		     count < info->rule_cnt; index++) {
+ 			ret = cxgb4_ntuple_get_filter(dev, info, index);
+ 			if (!ret)
+ 				rules[count++] = index;
+-			index++;
++			else if (ret != -ENOENT)
++				return ret;
  		}
- 		return rv;
++		info->rule_cnt = count;
+ 		return 0;
  	}
- 	return 0;
- }
- 
--static inline int rdev_has_badblock(struct md_rdev *rdev, sector_t s,
--				    sector_t sectors)
-+static inline int is_badblock(struct md_rdev *rdev, sector_t s, sector_t sectors,
-+			      sector_t *first_bad, sector_t *bad_sectors)
-+{
-+	return is_badblock_at(rdev, s, sectors, 0, first_bad, bad_sectors);
-+}
-+
-+static inline int rdev_has_badblock_at(struct md_rdev *rdev, sector_t s,
-+				       sector_t sectors, int is_new)
- {
- 	sector_t first_bad;
- 	sector_t bad_sectors;
- 
--	return is_badblock(rdev, s, sectors, &first_bad, &bad_sectors);
-+	return is_badblock_at(rdev, s, sectors, is_new, &first_bad,
-+			      &bad_sectors);
-+}
-+
-+static inline int rdev_has_badblock(struct md_rdev *rdev, sector_t s,
-+				    sector_t sectors)
-+{
-+	return rdev_has_badblock_at(rdev, s, sectors, 0);
- }
- 
- extern bool rdev_set_badblocks(struct md_rdev *rdev, sector_t s, sector_t sectors,
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index b4050382bf4c..4b5c2bda11b6 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -71,6 +71,9 @@ static void allow_barrier(struct r10conf *conf);
- static void lower_barrier(struct r10conf *conf);
- static int _enough(struct r10conf *conf, int previous, int ignore);
- static int enough(struct r10conf *conf, int ignore);
-+static sector_t choose_data_offset(struct r10bio *r10_bio,
-+				   struct md_rdev *rdev);
-+static int r10_badblocks_is_new(struct r10bio *r10_bio, struct md_rdev *rdev);
- static sector_t reshape_request(struct mddev *mddev, sector_t sector_nr,
- 				int *skipped);
- static void reshape_request_write(struct mddev *mddev, struct r10bio *r10_bio);
-@@ -539,8 +542,9 @@ static void raid10_end_write_request(struct bio *bio)
- 			set_bit(R10BIO_Uptodate, &r10_bio->state);
- 
- 		/* Maybe we can clear some bad blocks. */
--		if (rdev_has_badblock(rdev, r10_bio->devs[slot].addr,
--				      r10_bio->sectors) &&
-+		if (rdev_has_badblock_at(rdev, r10_bio->devs[slot].addr,
-+					 r10_bio->sectors,
-+					 r10_badblocks_is_new(r10_bio, rdev)) &&
- 		    !ignore_error) {
- 			bio_put(bio);
- 			if (repl)
-@@ -783,8 +787,9 @@ static struct md_rdev *read_balance(struct r10conf *conf,
- 			continue;
- 
- 		dev_sector = r10_bio->devs[slot].addr;
--		if (is_badblock(rdev, dev_sector, sectors,
--				&first_bad, &bad_sectors)) {
-+		if (is_badblock_at(rdev, dev_sector, sectors,
-+				   r10_badblocks_is_new(r10_bio, rdev),
-+				   &first_bad, &bad_sectors)) {
- 			if (best_dist < MaxSector)
- 				/* Already have a better slot */
- 				continue;
-@@ -1077,6 +1082,11 @@ static sector_t choose_data_offset(struct r10bio *r10_bio,
- 		return rdev->new_data_offset;
- }
- 
-+static int r10_badblocks_is_new(struct r10bio *r10_bio, struct md_rdev *rdev)
-+{
-+	return choose_data_offset(r10_bio, rdev) != rdev->data_offset;
-+}
-+
- static void raid10_unplug(struct blk_plug_cb *cb, bool from_schedule)
- {
- 	struct raid1_plug_cb *plug = container_of(cb, struct raid1_plug_cb, cb);
-@@ -1296,8 +1306,10 @@ static bool wait_blocked_dev(struct mddev *mddev, struct r10bio *r10_bio)
- 			 */
- 			if (test_bit(WriteErrorSeen, &rdev->flags) &&
- 			    r10_bio->sectors &&
--			    rdev_has_badblock(rdev, dev_sector,
--					      r10_bio->sectors) < 0)
-+			    rdev_has_badblock_at(rdev, dev_sector,
-+						 r10_bio->sectors,
-+						 r10_badblocks_is_new(r10_bio,
-+								      rdev)) < 0)
- 				/*
- 				 * Mustn't write here until the bad
- 				 * block is acknowledged
-@@ -1418,8 +1430,10 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
- 			sector_t bad_sectors;
- 			int is_bad;
- 
--			is_bad = is_badblock(rdev, dev_sector, max_sectors,
--					     &first_bad, &bad_sectors);
-+			is_bad = is_badblock_at(rdev, dev_sector, max_sectors,
-+						r10_badblocks_is_new(r10_bio,
-+								     rdev),
-+						&first_bad, &bad_sectors);
- 			if (is_bad && first_bad <= dev_sector) {
- 				/* Cannot write here at all */
- 				bad_sectors -= (dev_sector - first_bad);
-@@ -2507,13 +2521,17 @@ static void fix_recovery_read_error(struct r10bio *r10_bio)
- 			 * it really is bad so there is no loss in not
- 			 * recording it yet
- 			 */
--			rdev_set_badblocks(rdev, addr, s, 0);
-+			rdev_set_badblocks(rdev, addr, s,
-+					   r10_badblocks_is_new(r10_bio, rdev));
- 
- 			if (rdev != conf->mirrors[dw].rdev) {
- 				/* need bad block on destination too */
- 				struct md_rdev *rdev2 = conf->mirrors[dw].rdev;
-+				int is_new;
-+
-+				is_new = r10_badblocks_is_new(r10_bio, rdev2);
- 				addr = r10_bio->devs[1].addr + sect;
--				ok = rdev_set_badblocks(rdev2, addr, s, 0);
-+				ok = rdev_set_badblocks(rdev2, addr, s, is_new);
- 				if (!ok) {
- 					/* just abort the recovery */
- 					pr_notice("md/raid10:%s: recovery aborted due to read error\n",
-@@ -2574,7 +2592,9 @@ static int r10_sync_page_io(struct md_rdev *rdev, sector_t sector,
- 			    int sectors, struct page *page, enum req_op op,
- 			    sector_t data_offset)
- {
--	if (rdev_has_badblock(rdev, sector, sectors) &&
-+	int is_new = data_offset != rdev->data_offset;
-+
-+	if (rdev_has_badblock_at(rdev, sector, sectors, is_new) &&
- 	    (op == REQ_OP_READ || test_bit(WriteErrorSeen, &rdev->flags)))
- 		return -1;
- 	if (sync_page_io_at(rdev, sector, sectors << 9, page, op,
-@@ -2585,7 +2605,7 @@ static int r10_sync_page_io(struct md_rdev *rdev, sector_t sector,
- 		rdev_record_write_error(rdev);
- 	}
- 	/* need to record an error - either for the block or the device */
--	rdev_set_badblocks(rdev, sector, sectors, 0);
-+	rdev_set_badblocks(rdev, sector, sectors, is_new);
- 	return 0;
- }
- 
-@@ -2634,9 +2654,11 @@ static void fix_read_error(struct r10conf *conf, struct mddev *mddev, struct r10
- 			if (rdev &&
- 			    test_bit(In_sync, &rdev->flags) &&
- 			    !test_bit(Faulty, &rdev->flags) &&
--			    rdev_has_badblock(rdev,
--					      r10_bio->devs[sl].addr + sect,
--					      s) == 0) {
-+			    rdev_has_badblock_at(rdev,
-+						 r10_bio->devs[sl].addr + sect,
-+						 s,
-+						 r10_badblocks_is_new(r10_bio,
-+								      rdev)) == 0) {
- 				atomic_inc(&rdev->nr_pending);
- 				success = sync_page_io_at(rdev,
- 							  r10_bio->devs[sl].addr +
-@@ -2666,7 +2688,7 @@ static void fix_read_error(struct r10conf *conf, struct mddev *mddev, struct r10
- 				    rdev,
- 				    r10_bio->devs[slot].addr
- 				    + sect,
--				    s, 0)) {
-+				    s, r10_badblocks_is_new(r10_bio, rdev))) {
- 				r10_bio->devs[slot].bio
- 					= IO_BLOCKED;
- 			}
-@@ -2797,7 +2819,8 @@ static void narrow_write_error(struct r10bio *r10_bio, int i)
- 		wbio->bi_opf = REQ_OP_WRITE;
- 
- 		if (submit_bio_wait(wbio) &&
--		    !rdev_set_badblocks(rdev, wsector, sectors, 0)) {
-+		    !rdev_set_badblocks(rdev, wsector, sectors,
-+					r10_badblocks_is_new(r10_bio, rdev))) {
- 			/*
- 			 * Badblocks set failed, disk marked Faulty.
- 			 * No further operations needed.
-@@ -2905,7 +2928,8 @@ static void handle_write_completed(struct r10conf *conf, struct r10bio *r10_bio)
- 				rdev_clear_badblocks(
- 					rdev,
- 					r10_bio->devs[m].addr,
--					r10_bio->sectors, 0);
-+					r10_bio->sectors,
-+					r10_badblocks_is_new(r10_bio, rdev));
- 				rdev_dec_pending(rdev, conf->mddev);
- 			} else if (bio != NULL && bio->bi_status) {
- 				fail = true;
-@@ -2918,7 +2942,8 @@ static void handle_write_completed(struct r10conf *conf, struct r10bio *r10_bio)
- 				rdev_clear_badblocks(
- 					rdev,
- 					r10_bio->devs[m].addr,
--					r10_bio->sectors, 0);
-+					r10_bio->sectors,
-+					r10_badblocks_is_new(r10_bio, rdev));
- 				rdev_dec_pending(rdev, conf->mddev);
- 			}
- 		}
 
