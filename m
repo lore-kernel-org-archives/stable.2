@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798219937;
-	b=UuVboA16mEuG/9u6SiDlrHVoLyr1KvWkMDTB6+q8/8L31baEQdsJGxdiMfn3TlBViVEa
-	 TEj9taIT51K0t5JI88scNndxT7gtrMn5adn3kJCWpgpD2S7aSBCthxfwnQpBiSf0iy/6+
-	 KkUADU6A70nqnruC2KWGbMoe/IhdTnPKr9JCMKyI3MwXFwH+co78AcMXo5Naw77/ClDuU
-	 6Ts6wuGNdy7aQNSmy7PK/oHmxFYEacq/DICosf3LlmOLsqPL0f7ONDLsGWRwxwkwomHd/
-	 glRLjJUBDDdei8ja48Hl+2pOnRHHV3AEIsDG8oFISoCUXuGiB6BW76uD6hexmMV8Ovw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798219937;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=QAQsJI5cgUAo/FDbHjcJ8XV5Yt6zlCIGDiGrFD2Ezo0=;
-	b=t0rbzAfgTiwCeZYO1mge9OnH/0LNAtiyrFkR//ti+mrjVim3O1S30x5YwsVNruznTFZR
-	 3YgTZwsqQHFwEbeHVceRG9dyvNXoWtxBlCAgq1u659GV/RMNscGaDdjhKsSauDwY9QDjH
-	 foe3bZBK7vK+FtWG2eROXUOI0qtMvXRXAJ8uOSv51QQ/OAINXYrhqvLXy05bngQITVM3H
-	 AUbU9WSeGvFHXVkpuA3TRmCL3GPFyiDXTWm6KCBxIE3FY0bHslUJgjfBuEIF2rfZRVHOs
-	 hsTD+W0WepgkumWTDrDp8aiC99uvaxb6nECAslMHCX1bOC97mJlL0FTIrYQBp18QYjw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=gDoAw7iS;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798220101;
+	b=Pa7PsezhfIcxHRjzn3FXhXL0gnO1G8ISal29bWqC0YWgrSpzEYFgqgMXPVo8RAAiTgHD
+	 lY1oZNYomxZq69HRqbLAAED1cg9DOuk1lQ2jjywKb7RyTiniDAb5p2ATIvL72GiFL+QaH
+	 5/4P97310B15H7JUMNknGErR4r80Aw/9zR9Y1xq4n/wuZBvC2f1xbMtR09LsnFR6H7ANp
+	 nWfxlKg8uyuIKh+MnbBZ6m8iAcMp6h6uzEJJCU7EpSnZg93Wnuns3cow4QqpQ8R3aV5VO
+	 irLkPtJOWIOs/mv/hecCPXKPO1JMXEb/R0y8/zH4KEdMY0M42f+3fi/oHNbGBL1F09A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798220101;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=j/NTNa/y6nKIFkAClDnK5D0DcLQ2c71nEnO/JdHpma8=;
+	b=StOHg0HDqleKwvjsH1YaJU6VyT7MoyBb63VXZvQr9pXrOuWnLvHPHTbf8eRiUghz75pS
+	 t+wpSWWBUHowYkCthfo5rG9D/+Hol1YNVErJoIqrbWRMXxyVzFXmqBYi/ddU7U1rWXqzo
+	 1zY00I/dhW13bqS34r6FqG93HVdMzZOaEGit2Z4etezQ1DzuSZSEG+F0XD0kYl1DRx/RU
+	 zsjb5hg2oXK9vR21qiQ3eDILsxNHk8IE4Yb3PuP0ZSGaOUnZYIje68Oj2WdnR4stHcaws
+	 5CFFjh7RLoJw1zN/C3chdoGbRyjChw22e3gYbIi3EwOo1jjc75dtUaZ8YB1erJbczNA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0o3ugFn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E3BE606A333;
+	Fri, 25 Dec 2026 17:35:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0o3ugFn
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798220101;
+	b=N9JcIN5/HPGEXrroAv3mLPEEukjF45MvugRkO3rbYXj+grqP4YQbHYl0rcg1evWDD5jP
+	 90QT9QaFUbV89NqeoZhDSuOsycEbsl5l1Di0+/ScOZlkmAh2dW9QcohawYtzIVmvakKk4
+	 JJcK9oEWwli4ibm8OwwhPJ486h2u5S4pauUfUOWygKXlvcfnA5rbcoJESu9PhTmEYVyuP
+	 jM6dkx9MkB8TdpGkR5QDx3wOnpRRXP7y8ONwleYeVocRP34byKi2jWepbRNJP5GGOMBzr
+	 FAmDFQh8ETluKMZv6jLcK5A15xfgnD7/F6UbO1Fo0/8j8njejBSzh6OaM9blOi1XVZg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798220101;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=j/NTNa/y6nKIFkAClDnK5D0DcLQ2c71nEnO/JdHpma8=;
+	b=UqeFH0LjpQw88JAzuiuwPbrPaoujkmPv9ifgODTnZQxgiPsqKSw9DfjssGFyFozkNOmr
+	 lBa9PgjqmWE4do1yR1t1Er2q0XMrv0AUAAsK2rhQZ6Vjm6TStK7Mtsf4jT63iYpxwlKQy
+	 bm7QIKYf6HGSmNoXcuW9sAUtBcBX50Z3HK6H4TnWC/F4G+6YxsPFUAzxSk9RTq6fCGmiP
+	 fHTSdjG5KTzKhdpUSBHmcph3p6RKYZJilhGTOVBM4He/HOc/UZR36jANFmBpUcmbPDA0f
+	 +xFjUNMIgkqC150Ceda9GtGhpvAgJEkOWZMsO9TwVky3YzBIRYEzsfKVvSBypcpalsg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 104DD606A31A
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 17:32:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 104DD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=gDoAw7iS
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38af265f23cso7591711eec.1
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 09:32:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798219936; x=1798824736; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QAQsJI5cgUAo/FDbHjcJ8XV5Yt6zlCIGDiGrFD2Ezo0=;
-        b=gDoAw7iSvElifUtS0XNq05oWxATRc7zFpt+LfbdC3z3QckAGsSMBj2fAcZ2Qg5yv6r
-         sqNtZTCB8a4Ar0M30xGGwmEbXd/p6h1I0Y1jTxq9JwYhF9sWiX63dkoZXJh4h4rzehmp
-         OrQgiDT0rLnqT91tM97XQjz6Z2UtECUrXpfZb2nShHRH2jvfDjOlXpJyHE9cOcaK2Y57
-         orT38MsrUAKgy7HQ5tCmQmZB8vr68ojs8l05CLqz5cTbwmi7jOcxg4/Jkctpl88Z/f2u
-         a9LqEUqh9CUOyLU+sBzJuy+6fvsve62WjH3xrtu3dCgvPlp1+4xsyJUo+elPtMWbzguP
-         dAjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798219936; x=1798824736;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QAQsJI5cgUAo/FDbHjcJ8XV5Yt6zlCIGDiGrFD2Ezo0=;
-        b=OXDrMwIb2xJ4vw6xmcUpE2Axzfj/e+UjHqGRGXgagGZMnXK/FgVMXWfc5m5MIHCG5D
-         6fRV8jaZgV6P+bfNfcthK1wLkjWwg93fayDFzxA6eALeJKIQlBmfEFMLc0CeLa0hSEZ2
-         68CzWfh6MUCI+6FgzJgoZa09nnaDB8pMwI73+wieOfUewzdhqAL3Lwy/MyAXCANuin7i
-         TJOYiOX1RmU2zm1YcqnOFuEjC1auXaoiwRe//v4dlNGzibLpoamcP6dEdQ25x0u+QF59
-         ceUeyocivu/7U/vEw/4DENBuQckSiruvwW5vkfhX00GfkIN9fW9slYiC3ZunUcf2Ag8w
-         /vQQ==
-X-Forwarded-Encrypted: i=1; AL+hErEh/N9Z4hV0zsUCAnLEK/4Rrni9EaUqXfh/Crceh7V23W2LedQQZt10Rct+83MLoC0CvbC7nc4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFwUKGhK0JY2KMs150Degg0Ngo3BX64aVt9+NeP4C9skobWI0Ot
-	5ejx2PbIgPwFwfbsw21v/78ZEN4iMb/mshk6+iC9NBRMFK4gE1xk8CRmomRxGiy2hISLzk/LnDR
-	8qB8HgEA=
-X-Gm-Gg: AZFdTZeU+r+wsTyw9sLm9113R5vODBi0P7aRdarjsIDfudO/+3G0AxOs4m2H//gUF0L
-	Z7amIqFTkmYTbgp0PPUhmLRFRtx19tp+vmUD1RyLKcGhMF1Vb35q56JR6rBVeoqWXb472MZnLIU
-	Yol771TXQg9LFIBmvr6Hc73JOj/WaWTu2iIAZApFiCjZ/czIIlOI8Gg+2T16liKX38UdQURtuIy
-	IvwJmpaJ/cOIVG1DumsliFNi7UvMtjnYcaZRRDrqpJowe5+dPjJX6On8FOYmfcji2D9dyBjgFVY
-	/eOJoDgkOwitFAdiDnIhSW/eOu4pZQ08y1INhUmRDKMW7uZMYxRu62gk77ruvPgsn6LeJijSHuz
-	/3i+nzHmQUTB6FSID27IIwOt5E944E2boWcoaIIeocLy7+1GtLJlidEDJz9vyK3PIfA/Q5LG2XM
-	G2Akef3pPaRLyft4lmsnd1NwK4bIiJ2kFUW+/UUDVfbipJGXEWZFA60crHn1i45TNiWYMR421Lk
-	SIs8ulvjTBPIicd9a6BF7E0vjkOxpcP8FbVvYi9a9CeXCNEWZ81cnBYUulQEB5YubWYiCarYiNi
-	NZ1Cs4pf47eEUMtjDbqz+g91O0BLMXjCPiJzBz+mvrnHzWvTCx5/IWCET/NPyQhfUblDCLx8ToA
-	9vPNi6uhWqxI/GXeZRrWg/HhO+IU6y0O/IH0ozs2bnXzevnr8ywaPzun6jubqa2h2D/NODgAzAQ
-	==
-X-Received: by 2002:a05:7022:299:10b0:1a0:b8f5:872d with SMTP id a92af1059eb24-1c9b38321f4mr11040066c88.4.1798219936008;
-        Fri, 25 Dec 2026 09:32:16 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb45204sm60289329c88.6.2026.12.25.09.32.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 09:32:15 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Sidong Yang <sidong.yang@furiosa.ai>
-Cc: Hui Peng <benquike@gmail.com>, io-uring@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261225032131.1539912-1-sidong.yang@furiosa.ai>
-References: <20261225032131.1539912-1-sidong.yang@furiosa.ai>
-Subject: Re: [PATCH 1/2] io_uring: don't get stuck on a 32b CQE in a 2
- entry CQE_MIXED ring
-Message-Id: <179821993524.52138.9495029729159071544.b4-ty@b4>
-Date: Fri, 25 Dec 2026 10:32:15 -0700
+	by smtp.kernel.org (Postfix) with ESMTPS id 314321F000D9;
+	Fri, 25 Dec 2026 17:35:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798220101;
+	bh=j/NTNa/y6nKIFkAClDnK5D0DcLQ2c71nEnO/JdHpma8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=o0o3ugFnqYfxSM200nRJAaZg24EYRu1KJzpWOIopOc9VKF8RaoWM5JqnFK+AUeNSE
+	 U9GsBZj7Tk3z2yje/aEwnJRpOotu4U/zwduo+b6XuGnDE8BC19NDPZVpn5r/BdKD9C
+	 /kPGp9TIrifWyiNZJwyT4ZWKEAX0MryKq/TRY9BbB6tTO6/DUI8qXKQDB667zAGmVB
+	 sBmVuzDh/WEum61sl2VbbbWOjggSHlOsdIvD8BteU6hciyHcLQYo8OIQ6a/VvWlutq
+	 sRDPlKrq1DjJVI1FCcas0NbydWaGHx1GlB/hu6i3vKLn6x76yXhvRo1Qc1mIc1SDCC
+	 vliDShtF9KGbg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B178F57A07;
+	Fri, 25 Dec 2026 17:34:59 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Fri, 25 Dec 2026 17:34:57 +0000
+Subject: [PATCH rdma-next v2 2/4] RDMA/siw: Check mpa_len before switching
+ the receive context
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,34 +84,103 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261225-siw-reject-hdr-v2-2-f1aee2357498@jamessawyer.co.uk>
+References: <20261225-siw-reject-hdr-v2-0-f1aee2357498@jamessawyer.co.uk>
+In-Reply-To: <20261225-siw-reject-hdr-v2-0-f1aee2357498@jamessawyer.co.uk>
+To: Bernard Metzler <bernard.metzler@linux.dev>, 
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
+Cc: Michael Bommarito <michael.bommarito@gmail.com>, 
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798220098; l=3089;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=KcyQoUADkHREuMxZHv6WskfmhxHPYFWIAVip8+rvS6U=;
+ b=epDLeip8AfFG1kBb3/prmP79ghv+r5b86ZIKaBQA586U4u+SZwOOLCXo0Ig3sBIqobVHhv38r
+ UG7DAZ2cGOaCkHAWJLGf9cnaSbmNhWwOWU1j/6xkMUGXJwuRBGBUox5
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
 
-On Fri, 25 Dec 2026 12:21:30 +0900, Sidong Yang wrote:
-> A 32b CQE doesn't fit in the last entry of a CQE_MIXED ring, a dummy CQE
-> is posted there first. Since commit 4f3c75125533 ("io_uring: check for
-> room before posting the dummy skip CQE") that is only done if 3 entries
-> are free, one for the dummy CQE and two for the 32b CQE.
-> 
-> A ring can have just 2 CQ entries, which is what setting up a CQE_MIXED
-> ring with a single SQ entry gives. If a 32b CQE is posted when the tail is
-> at the second entry, the check fails no matter how much the application
-> reaps. The CQE goes to the overflow list and is never flushed. As pending
-> overflows force later CQEs to overflow too, no completion is ever posted
-> to that ring again.
-> 
-> [...]
+From: James Sawyer <james@jamessawyer.co.uk>
 
-Applied to io_uring-7.5, thanks!
+siw_get_hdr() rejects a too short mpa_len after set_rx_fpdu_context()
+but before the check for intersecting messages. An unfinished message
+of the same type is then completed with the opcode of the rejected
+header.
 
-[1/2] io_uring: don't get stuck on a 32b CQE in a 2 entry CQE_MIXED ring
-      commit: b8d0f9b9c426a4a647e4292f1ac5c79f8f5d0244
-[2/2] io_uring/timeout: post the CQE before starting the next link
-      commit: d59d080b706162750e685b1c94bbedec2396fed7
+A peer can complete one RDMA READ, send two WRITE segments without the
+LAST flag to the sink of another READ, then a READ RESPONSE header with
+a short mpa_len. siw_rdmap_complete() handles the WRITE as a READ and
+completes the stale SQE of the first READ again. With nvmet-rdma this
+is a use-after-free and a double free under KASAN, also with the
+previous patch applied.
 
-Best regards,
+Do the check with the other header checks, before the receive context
+changes. The opcode and mpa_len are already present at that point.
+
+This issue was found and the fix written with AI assistance (Claude).
+
+Fixes: 0ce1bc9e46ec ("RDMA/siw: Reject MPA FPDU length underflow before signed receive math")
+Cc: stable@vger.kernel.org
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+---
+ drivers/infiniband/sw/siw/siw_qp_rx.c | 29 ++++++++++++++---------------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/infiniband/sw/siw/siw_qp_rx.c b/drivers/infiniband/sw/siw/siw_qp_rx.c
+index d4a680322471..2aba075d70d1 100644
+--- a/drivers/infiniband/sw/siw/siw_qp_rx.c
++++ b/drivers/infiniband/sw/siw/siw_qp_rx.c
+@@ -1072,6 +1072,20 @@ static int siw_get_hdr(struct siw_rx_stream *srx)
+ 					   RDMAP_ECODE_OPCODE, 0);
+ 			return -EINVAL;
+ 		}
++		/*
++		 * Peer-controlled mpa_len must not underflow srx->fpdu_part_rem
++		 * in siw_tcp_rx_data(); a negative value flows as a signed copy
++		 * length into siw_check_mem() and skb_copy_bits().
++		 */
++		if (unlikely(be16_to_cpu(c_hdr->mpa_len) + MPA_HDR_SIZE <
++			     iwarp_pktinfo[opcode].hdr_len)) {
++			pr_warn_ratelimited("siw: short mpa_len %u for opcode %u (hdr_len %u)\n",
++					    be16_to_cpu(c_hdr->mpa_len), opcode,
++					    iwarp_pktinfo[opcode].hdr_len);
++			siw_init_terminate(rx_qp(srx), TERM_ERROR_LAYER_LLP,
++					   LLP_ETYPE_MPA, LLP_ECODE_FPDU_START, 0);
++			return -EINVAL;
++		}
+ 		siw_dbg_qp(rx_qp(srx), "new header, opcode %u\n", opcode);
+ 	} else {
+ 		opcode = __rdmap_get_opcode(c_hdr);
+@@ -1099,21 +1113,6 @@ static int siw_get_hdr(struct siw_rx_stream *srx)
+ 			return -EAGAIN;
+ 	}
+ 
+-	/*
+-	 * Peer-controlled mpa_len must not underflow srx->fpdu_part_rem
+-	 * in siw_tcp_rx_data(); a negative value flows as a signed copy
+-	 * length into siw_check_mem() and skb_copy_bits().
+-	 */
+-	if (unlikely(be16_to_cpu(c_hdr->mpa_len) + MPA_HDR_SIZE <
+-		     iwarp_pktinfo[opcode].hdr_len)) {
+-		pr_warn_ratelimited("siw: short mpa_len %u for opcode %u (hdr_len %u)\n",
+-				    be16_to_cpu(c_hdr->mpa_len), opcode,
+-				    iwarp_pktinfo[opcode].hdr_len);
+-		siw_init_terminate(rx_qp(srx), TERM_ERROR_LAYER_LLP,
+-				   LLP_ETYPE_MPA, LLP_ECODE_FPDU_START, 0);
+-		return -EINVAL;
+-	}
+-
+ 	/*
+ 	 * DDP/RDMAP header receive completed. Check if the current
+ 	 * DDP segment starts a new RDMAP message or continues a previously
+
 -- 
-Jens Axboe
-
+2.98.0
 
 
