@@ -1,60 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798173105;
-	b=kpZxkbscdjnbdEbQhMI9ES7GpcuM3Thkb7yYn+XD1WobUvgebs28TQ8379mk2MZD3+2z
-	 xbgLQzCp2rfwFuJdFMWMWq8VcjqAjucAMCA7wkU9T/iJyvrmAhYqyWO+MalT4or8cJlj6
-	 HMCvOwQEqVeLP3jgze7jBYusCOXef8G9cqcCGZKScK2XxaergZ5gaist5b8e2JwlmyBVM
-	 iIFDG8HVZCtRPHMsNmY4bXBXEbq8t0RCyRJPiyGB1pygo0DjDB1va7yhCfTRFArqf6dkU
-	 yH3M19xMjrQ+G/I7fEETcu/wrQC8IDp9IiCjY/lnQNVh+g6GxdjNnm+UQbALMugJH9g==
+	t=1798173260;
+	b=lJRZ1oH79i4v5R22tAH7tYJ9Ae9y7IOsRLefiwvlsoXbARB6PVtvoxVgNAefQ9IXdkYk
+	 2oWI5GzH5k2ehquHuzH+l8n2JVp3z9lcPvRFJS6G7G3riwbalsK8nR8ROO1Pqtlr9AEGn
+	 987WnIEzmJ4RKb99Sr3wC1K9ljoQfoF4xX1epG1AlXq+Vs8x2LpPcoLfNpOJCRVP00UGY
+	 otzQgbKWIDB5ZAum1FZVDX3RtNqhLIO3jtAWVYup+6S8GMGe9+O07W1TsR7WTnsDqQmTH
+	 cWM50JurxpzRThBF2buSXPX7o4giP6sszGtqB/Lpk9pn6G1cYq248h5ot8GxCOY8f9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798173105;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=S8qaWWuaSmmdhPfTW3t3egyxpcA05xiMsCnehy0WBgI=;
-	b=Zg7ZmDrCvb6HKyEvrPE1/71i3YniVpZAAFUh/LW0vB6nJ/GgbOK+anXeaIkyzbj2WqEo
-	 OtoEO907HfhbRX6L0kKafH+dOwXWuqAhEcZuueSPPy43es8vqJAwEDDaTzATYRW2JBQox
-	 qS3AXhfXxWdASXMGpNupNr+UGrrA1nNO3MmbWIN14D3QL8nK58/3MpmwzpuwTwlLDX+Pg
-	 c52j9Mce8sxvU/aLWKVtX052Kp7DijiYt9d2lxslLALOeqq4voEu3p4gpMlspH3KpwlaK
-	 TJKumiULxswoNxO1TEkrHJJs7M0fGzFidw39s+thlI2VuKzfzATJlVWdAxW7ouZlGcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798173260;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ENAa72D6sErN19OIJ10VMW7NxydYKoh/hXZnWeSgjVY=;
+	b=dfl2KNrzbs9greSwvDvV3QGAZxLsmNDPdtN9loQDnSmf/qeH8M8AYbFa7bVBuxmSaSp5
+	 wqqUcwjdTuGhacgfvBS7GlfMnGCtvo4gkOXyUvkU14Mo6d69ruu71v+bq06rf5+7GDvPH
+	 0sPNXZ8eXXI/PcpZO3F72yy5zDzxc+oif24fkGk2+5fxowpaxGA9cBQN6BgerMSo1T+A6
+	 dqiiEa9oHn2GJQ/xVY5740TfkqFubHzgbKP04scAjgvJUmnl/xahOHG7B3n7ZtiGEoGh7
+	 lc+iD3zfQWzP07sTb+3niw/xO9gcFH7ZY6pNYBLTcYSdAsKkNpVB7iWLbwqI5QcsQrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1c2Q2sI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=CUsOYFNR;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B0C606A33B;
-	Fri, 25 Dec 2026 04:31:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B826606A31F
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 04:34:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B826606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1c2Q2sI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59B961F00AEA;
-	Fri, 25 Dec 2026 04:31:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798173104;
-	bh=S8qaWWuaSmmdhPfTW3t3egyxpcA05xiMsCnehy0WBgI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=S1c2Q2sIfenPldvFUuQN04OBLQpk5E/vt7j9RJ4eNziBb8oiot3eCgfa00SvONVF4
-	 AtYBVl/wXbY+MqXvicdRYGfmu0B5V17L0LPtMifgmJKhl1H1kEEQztXWiZC6PN4qRS
-	 RSDD16oOlDpjjMLGTWZE8YsM6ALAvsQontXkTrnf15JretYisR6+gD08uP1AIsvjdL
-	 rTcdWRcPZQLZ9WSB48vsfX+tgAY5333KqKXs+xaWCDThRFqQO9tT0at3Si8tgm4e1d
-	 aE9hPzVKZTGeGTiV7UuUf6N6vD3eoRnJ7zbZzeJKOGC7MYACGXalyn1FBy/9trHIXD
-	 YCH4vxcCABDKw==
-Subject: Re: [PATCH v4 07/10] can: kvaser_pciefd: Bound DMA word index against
- DMA buffer size
-From: netdev-bot+sashiko@kernel.org
-To: lee@kernel.org
-Cc: mkl@pengutronix.de, mailhol@kernel.org, pengpeng@iscas.ac.cn,
- haas@ems-wuensche.com, davem@davemloft.net, wg@grandegger.com,
- linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, kuba@kernel.org
-Date: Fri, 25 Dec 2026 04:31:43 +0000
-Message-ID: <179817310390.3130.1109327661019396965@kernel.org>
-In-Reply-To: <20261223143500.2034586-8-lee@kernel.org>
-References: <20261223143500.2034586-8-lee@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=CUsOYFNR
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-49d05d51553so23782565e9.2
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 20:34:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1798173258; x=1798778058; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ENAa72D6sErN19OIJ10VMW7NxydYKoh/hXZnWeSgjVY=;
+        b=CUsOYFNRu71xb2dW/vewbE0qUksv+26pdL9iWUcCxJnTm/1ufd1k7k2QVJgqNHJDSo
+         358J7CXkX55RGCs6Yw/wXwczqsF8VPcufiIoNdfZx7N4AUbrhrUz1smWm6xlQvi2fWWO
+         iNSdhOAy5AA6kIB9Q0rdTHfKzxZEWZUykPtnJVtQyTcqGJ8UOG2xhoDMiaPtPeB2rdJ8
+         fqZnKwdpYVU+L7Ltz+qdEy1owmODZ7sJ+Q940XfTIIK95H6Kl7tr+K7yD2vDDrze1WIl
+         qcLScOpgbZUVuZfKndQ/HBYEK6E++o+vodssxuSDd4VdTs393EMnAJXkobxUmHXIOaP+
+         kp9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798173258; x=1798778058;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ENAa72D6sErN19OIJ10VMW7NxydYKoh/hXZnWeSgjVY=;
+        b=2LWbMVuwjjVClZI88KNWEtflNcKvbPFJVLAEtH9EjjXKclN45cW7zjmMWAUz+9iR8F
+         6BPF4RZv4me5czmqBVFU+Bg4Kp/x/gmCS0OorQgRR1WQaIw9BKynBV7UkD/GSIR93RZ3
+         Zqf0lbsqzv8M+tq7BDE/RLjmb0y7DesvLalxksu8uW2cJEWSQy/J59d8lBcoHLYQjkMF
+         o8CkIcBCObwlXO/DkDglPNaWBqiwlzmcqxx2UYSQPTdIQf4OaGcJteCXoDDIH1ECIxmt
+         Ikto69YRxODSLZaYAyLlzCmLhDWudnSwSkOpn2+XGNjJmKLnS4GzRTbjE8FjXPfjMBiO
+         ZgLg==
+X-Forwarded-Encrypted: i=1; AL+hErETT7s5SZpInw306ZjEJ19CIVSLBTDvYHTCFdn8faqheis5G0CgHxMb9PDMcpob6sklE1HNetU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHgqANSCkswfSECb0HPBWsu7ZIQSjXgkWUJDyO8QVZcB+4fDGa3
+	Gw2EXZHj+ZmT9iGCPsQ3kTw0aW4mqHLJua2cZ5G4t+UFO/yvM8DMtEvRo/x867+zoAc=
+X-Gm-Gg: AZFdTZfhw/JtpTMmU1s082i7rfMq4XD+C6+SiDgbdsNNcc9wCn77jz0+LD20NHLBL/y
+	cLk8n9KIjfDPMJ1AvAJklbIlPvThwGqYQasVwofBaEDfIBZaGRCEhHC9SlbhYEKYxece/Tp4lK1
+	awdq/qbNyaI3tpgDJVuilPZ4gNprh7hdZC625hSsNAPygMg5/afLXOY4i2AL1Q9LVZvkjKx3ZOi
+	WWCS/Jk712pgXrYb0rhD12+nf+DPrehJUkz6NK7nDgkXyHgllzYDQBCgHS4U/rodPYBPWl3lF+h
+	VQfK4JbvI3/idQnLYysXI9NWsCqryQVOhN8S69SpB49jfQe2S+3CWcwQ5+KaU/lZqBE/3rslp0u
+	8vRkC6y0V+mTdg0MeHb1aOO3FqMF3pOFJo2bzdW37EE0WxskgCe1QldQvfs5Clw81yplbO+6Bso
+	o/zTAQLVGDuNs+T5AiGLGrT7b4nVZtxEPrxRuHl3hHrw/9rRdNgDBp2n8uIiF7Kbmpdt4mpPMl+
+	c5LW+5NCpOwvxk+gJsGBiTox1x30HFK07vMVhw1CdLSQsui02d1mNmBvVtgrEXruDDcEBbM1OPX
+	80q1fSLlqFDsPs93qltpCYRW25HDbqKIJ0LMU95yRUQQvLVjXI8RUv0p68Dd4sG4zcFNwKZUQWy
+	5M6nxWlGqka/zou4L3dq3e6mqnrZ6CTV0
+X-Received: by 2002:a05:600c:c096:b0:4bd:c6db:18ab with SMTP id 5b1f17b1804b1-4bdcf8c0893mr150358435e9.14.1798173258038;
+        Thu, 24 Dec 2026 20:34:18 -0800 (PST)
+Received: from [192.168.1.5] ([112.22.227.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb815599a7sm24186946a91.5.2026.12.24.20.34.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 20:34:17 -0800 (PST)
+Message-ID: <217f2083-5c7c-4f37-be70-6f1953faa7a6@clyso.com>
+Date: Fri, 25 Dec 2026 05:31:20 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,251 +93,141 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] ceph: fix deadlock bugs by making iput() calls
+ asynchronous
+To: Max Kellermann <max.kellermann@ionos.com>, idryomov@gmail.com,
+ amarkuze@redhat.com, ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: Mateusz Guzik <mjguzik@gmail.com>, stable@vger.kernel.org
+References: <20261221115027.700069-1-max.kellermann@ionos.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261221115027.700069-1-max.kellermann@ionos.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi Max,
 
-Critical: 0 · High: 0 (2) · Medium: 1 (2) · Low: 0
+I tested v3 on top of ceph-client testing (52117d176e39) with KASAN and
+lockdep enabled, on vstart clusters.  Test-only hooks widened the race
+windows and reported every eviction that ran in the messenger or
+writeback workers.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The patch fixes the first deadlock from the changelog: on the base
+kernel I get the same stack (inode_wait_for_writeback() below
+ceph_put_wrbuffer_cap_refs()) and later sync calls hang; with v3 the
+inode is evicted by a worker and everything goes on.  A last reference
+dropped in finish_netfs_read() is also evicted by a worker now, no
+longer by the messenger.  (I did not reproduce the second deadlock
+itself on the base kernel.)
 
-- [Medium] In kvaser_pciefd_read_packet()
-  (drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c), the patch…
+I found two problems that need a change, and some evictions that still
+run in the messenger.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  kvaser_pciefd_stop() can free TX echo skbs while the interrupt handler…
-- [High] This problem wasn't introduced by this patch, but
-  kvaser_pciefd_stop() calls netdev_reset_queue() without synchronizing…
-- [Medium] This problem wasn't introduced by this patch, but
-  kvaser_pciefd_read_packet() compares the record's `size` word with the…
-- [Medium] This problem wasn't introduced by this patch, but
-  kvaser_pciefd_receive_irq() ignores the error returned by…
+ > @@ -1693,6 +1697,8 @@ static void ceph_kill_sb(struct super_block *s)
+ >  	}
+ >
+ >  	mdsc->stopping = CEPH_MDSC_STOPPING_FLUSHED;
+ > +	/* drain inode references from last message/IO handlers */
+ > +	flush_fs_workqueues(fsc);
+ >  	kill_anon_super(s);
 
---
+1) ceph_kill_sb(): this flush is too early for mdsc->delayed_work.
 
-can: kvaser_pciefd: Bound DMA word index against DMA buffer size
+delayed_work() is still active here; it is only cancelled in
+ceph_mdsc_close_sessions(), called from ceph_put_super().  If
+check_delayed_caps_list() holds an inode while evict_inodes() runs and
+then drops the last reference, that reference now goes to iput_list, and
+nobody flushes the list before generic_shutdown_super() checks for busy
+inodes:
 
-This commit bounds the word index used to parse the RX DMA buffer by the
-buffer size in 32-bit words rather than bytes. It also checks that the header,
-timestamp and data payload fit in the buffer before they are read. For
-Classical CAN frames the payload length is now computed with can_cc_dlc2len().
+   VFS: Busy inodes after unmount of ceph (ceph)
+   kernel BUG at fs/super.c:731!
 
-Closes: https://sashiko.dev/#/bug/linux-b4602a33-ccf2-4d0b-af53-0cbf67d122f1
+(the BUG is due to CONFIG_BUG_ON_DATA_CORRUPTION=y).
 
-> diff --git a/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c b/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c
-> index a0597db720864..26cd04e789a56 100644
-> --- a/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c
-> +++ b/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c
+With a test delay of 4 s between igrab() and the put in
+check_delayed_caps_list(), the first umount crashed in all 3 runs with
+v3.  The base kernel passed 6 of 6 umounts with the same delay, because
+iput() evicts the inode before cancel_delayed_work_sync() returns.  So
+this is a regression, although the window is small without the delay.
 
-[ ... ]
+Flushing once more in ceph_put_super() fixes it here (3 of 3 umounts):
 
-> @@ -1577,13 +1581,24 @@ static int kvaser_pciefd_read_packet(struct kvaser_pciefd *pcie, int *start_pos,
->  	type = FIELD_GET(KVASER_PCIEFD_PACKET_TYPE_MASK, p->header[1]);
->  	switch (type) {
->  	case KVASER_PCIEFD_PACK_TYPE_DATA:
-> -		ret = kvaser_pciefd_handle_data_packet(pcie, p, &buffer[pos]);
->  		if (!(p->header[0] & KVASER_PCIEFD_RPACKET_RTR)) {
-> +			u8 dlc = FIELD_GET(KVASER_PCIEFD_RPACKET_DLC_MASK,
-> +					   p->header[1]);
->  			u8 data_len;
-> -
-> -			data_len = can_fd_dlc2len(FIELD_GET(KVASER_PCIEFD_RPACKET_DLC_MASK,
-> -							    p->header[1]));
-> -			pos += DIV_ROUND_UP(data_len, 4);
-> +			int nr_words;
-> +
-> +			if (p->header[1] & KVASER_PCIEFD_RPACKET_FDF)
-> +				data_len = can_fd_dlc2len(dlc);
-> +			else
-> +				data_len = can_cc_dlc2len(dlc);
-> +			nr_words = DIV_ROUND_UP(data_len, 4);
-> +			if (pos + nr_words > max_pos)
-> +				return -EIO;
-> +
-> +			ret = kvaser_pciefd_handle_data_packet(pcie, p, &buffer[pos]);
+	ceph_mdsc_close_sessions(fsc->mdsc);
++	/* the delayed work may have deferred a last reference */
++	ceph_flush_inode_workqueue(fsc);
 
-[Severity: Medium]
-This is a pre-existing issue, but can a record whose size word is smaller than
-its DLC implies still be delivered to the network stack here?
+ > @@ -2052,7 +2052,7 @@ static int remove_session_caps_cb(struct inode 
+*inode, int mds, void *arg)
+ >  	if (invalidate)
+ >  		ceph_queue_invalidate(inode);
+ >  	while (iputs--)
+ > -		iput(inode);
+ > +		ceph_iput_async(inode);
+ >  	return 0;
+ >  }
 
-The new check bounds the payload by the end of the DMA buffer, not by the
-record's own size. That size is only compared after the handler has run, later
-in kvaser_pciefd_read_packet():
+2) remove_session_caps_cb(): "iputs" can be one too many.  That bug is
+not from your patch, but the patch makes it fatal.
 
-	if (unlikely((*start_pos + size) != pos))
-		return -EIO;
+ceph_purge_inode_cap() counts a reference for dirty/flushing caps
+whenever i_flushing_item is on a list.  __ceph_flush_snaps() also puts
+the inode on that list for a cap snap flush alone, and then no such
+reference exists.  If the session is removed in that state, one put too
+many is done.
 
-For example, take a record near the start of the buffer with size 7 and a
-header that says FDF with DLC 15. nr_words is 16 and passes the max_pos check.
+On the base kernel I saw no visible effect in this test.  With v3, both
+this put and the one in ceph_iterate_session_caps() can see i_count == 1,
+so the same i_iput_node is added to iput_list twice.  If ceph_iput_work()
+has not run in between, the node points to itself and the work never
+ends:
 
-kvaser_pciefd_handle_data_packet() then copies 64 bytes, 56 of them from
-beyond the record, updates the RX statistics and calls netif_rx(). Only after
-that does the size check return -EIO.
+   BUG: KASAN: slab-use-after-free in ceph_iput_async+0x9e/0x790 [ceph]
 
-ACK, status and flush records also take effect before the size check.
+ceph_iput_work() then loops with a failing queue_work() (about 2.4
+million times per second), i_count goes far below zero, and the mount and
+umount hang.  I first hit such an endless loop in a umount/evict loop
+that did not target this bug (recover_session=clean, client evicted by
+the MDS).  I then reproduced it by dropping a FLUSHSNAP_ACK, evicting
+the client and starting ceph_iput_work() 50 ms late.
 
-Since nr_words is now known before dispatch, could the expected end position
-be compared with *start_pos + size before calling the handler?
+Counting the reference only if there are dirty or flushing caps fixes
+it; with that, the same test passes:
 
-> +			pos += nr_words;
++		/* held while dirty or flushing caps: __ceph_mark_dirty_caps() */
++		put_dirty_ref = ci->i_dirty_caps || ci->i_flushing_caps;
+  ...
+-	if (dirty_dropped)
++	if (put_dirty_ref)
+  		++iputs;
 
-[Severity: Medium]
-Is it confirmed that the hardware writes exactly two payload words for
-Classical CAN frames with a raw DLC of 9..15?
+This should be a separate patch that goes in before yours.
 
-For non-RTR frames without KVASER_PCIEFD_RPACKET_FDF,
-kvaser_pciefd_read_packet() previously advanced pos by the can_fd_dlc2len()
-length, which is 3..16 words for these DLC values. It now always advances by
-2 words.
+ > -	iput(req->r_target_inode);
+ > -	iput(req->r_new_inode);
+ > +	ceph_iput_async(req->r_target_inode);
+ > +	ceph_iput_async(req->r_new_inode);
+ >  	if (req->r_dentry)
+ >  		dput(req->r_dentry);
+ >  	if (req->r_old_dentry)
 
-The size check at the end of the function is strict, so at most one of the two
-strides can match what the device writes:
+3) ceph_mdsc_release_request(): these two dput() calls can still evict
+an inode in the messenger when the request holds the last reference to
+the dentry.
 
-	if (unlikely((*start_pos + size) != pos))
-		return -EIO;
+In a 45 s mixed workload with regular cache drops, 593 of 8447 evictions
+still ran in the messenger with v3 (base: 1048 of 1180).  The stacks
+came from here and from the dput() calls in handle_lease(), the latter
+with s_mutex held.  After a session reset, shrink_dcache_parent() in
+send_mds_reconnect() does the same, also with s_mutex held.
 
-If the device sizes the payload from the raw DLC, each such frame would now
-return -EIO without logging. The later records in that DMA buffer would then
-be dropped for all channels, because kvaser_pciefd_receive_irq() ignores the
-error and rearms the buffer.
+I saw only the evictions there, not a deadlock, and they are not new.
+But the changelog says that the calls which may come through the
+messenger are converted, so please either cover these as well or mention
+them as remaining.  Note that it is not enough to pin the dentry's own
+inode around dput(): I tried that, and dput() still evicted an inode in
+the messenger from ceph_mdsc_release_request().
 
-The in-driver hint for a two word layout is kvaser_pciefd_prepare_tx_packet(),
-but that covers the TX FIFO rather than the RX DMA record.
-
-The commit message describes this as a payload length calculation:
-
-    compute the payload length with
-    can_cc_dlc2len() matching kvaser_pciefd_handle_data_packet() so raw
-    Classical CAN DLC values 9..15 under CAN_CTRLMODE_CC_LEN8_DLC clamp to
-    8 bytes (2 words) rather than 12..64 bytes.
-
-It doesn't mention that the packet stride changes too. The RX path also
-doesn't test ctrlmode here, so any node on the bus can reach this by sending a
-Classical frame with DLC 9..15.
-
-Could the record layout be confirmed with Kvaser or on hardware, and the
-stride change and its basis be described in the commit message or split into
-its own patch?
-
-> +		} else {
-> +			ret = kvaser_pciefd_handle_data_packet(pcie, p, &buffer[pos]);
->  		}
->  		break;
->  
-> @@ -1640,7 +1655,7 @@ static int kvaser_pciefd_read_buffer(struct kvaser_pciefd *pcie, int dma_buf)
->  
->  	do {
->  		res = kvaser_pciefd_read_packet(pcie, &pos, dma_buf);
-> -	} while (!res && pos > 0 && pos < KVASER_PCIEFD_DMA_SIZE);
-> +	} while (!res && pos > 0 && pos < KVASER_PCIEFD_DMA_SIZE / sizeof(__le32));
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but can an -EIO from
-kvaser_pciefd_read_packet() leave a TX queue stopped until the interface is
-closed and reopened?
-
-The loop in kvaser_pciefd_read_buffer() ends on the first error, and
-kvaser_pciefd_receive_irq() ignores the result and rearms the buffer:
-
-	kvaser_pciefd_read_buffer(pcie, 0);
-	iowrite32(KVASER_PCIEFD_SRB_CMD_RDB0, srb_cmd_reg); /* Rearm buffer */
-
-Any later records in that buffer are lost, including TX ACK, EFLUSH_ACK and
-STATUS records for every channel.
-
-If a TX ACK is lost, kvaser_pciefd_handle_ack_packet() ignores all of the ACKs
-that follow it, because ack_idx no longer matches:
-
-	if (echo_idx != (can->ack_idx & (can->can.echo_skb_max - 1)))
-		return 0;
-
-kvaser_pciefd_tx_avail() then falls to 0 and stays there. The driver has no
-ndo_tx_timeout handler to recover.
-
-The two new -EIO returns in kvaser_pciefd_read_packet() feed the same silent
-path. Commit 6d820b81c4dc ("can: kvaser_pciefd: Continue parsing DMA buf after
-dropped RX") addressed this for dropped RX frames, but kept the behavior for
-packet corruption.
-
->  
->  	/* Report ACKs in this buffer to BQL en masse for correct periods */
-
-[Severity: High]
-This is a pre-existing issue, but can the ACK records parsed by this loop use
-an echo skb that kvaser_pciefd_stop() is freeing?
-
-If the controller flush doesn't complete within KVASER_PCIEFD_WAIT_TIMEOUT,
-kvaser_pciefd_stop() records the error and carries on with the teardown:
-
-	if (!wait_for_completion_timeout(&can->flush_comp,
-					 KVASER_PCIEFD_WAIT_TIMEOUT)) {
-		netdev_err(can->can.dev, "Timeout during stop\n");
-		ret = -ETIMEDOUT;
-	} else {
-	...
-	close_candev(netdev);
-
-The board-wide SRB receive interrupt is still enabled at that point, and
-nothing calls synchronize_irq(). With TX frames outstanding and a delayed
-interrupt handler, could this happen?
-
-CPU0
-kvaser_pciefd_handle_ack_packet()
-    skb = can->can.echo_skb[echo_idx];
-
-CPU1
-kvaser_pciefd_stop()
-    close_candev()
-        can_flush_echo_skb()
-            kfree_skb(priv->echo_skb[i]);
-
-CPU0
-    kvaser_pciefd_set_skb_timestamp(pcie, skb, p->timestamp);
-    len = can_get_echo_skb(can->can.dev, echo_idx, &frame_len);
-
-The timestamp would be written to a freed skb. can_flush_echo_skb() clears the
-slot only after kfree_skb(), so can_get_echo_skb() could also pick up the
-freed pointer and free the skb a second time.
-
-[Severity: High]
-This is also a pre-existing issue, but can the deferred BQL report in
-kvaser_pciefd_read_buffer() run after kvaser_pciefd_stop() has reset the
-queue?
-
-kvaser_pciefd_handle_ack_packet() only accumulates completed_tx_bytes. The
-total is reported by netif_subqueue_completed_wake() once the whole DMA buffer
-has been parsed.
-
-On the flush timeout path, kvaser_pciefd_stop() calls netdev_reset_queue()
-while the SRB interrupt is still live. With CONFIG_BQL enabled:
-
-CPU0
-kvaser_pciefd_handle_ack_packet()
-    can->completed_tx_bytes += frame_len;
-
-CPU1
-kvaser_pciefd_stop()
-    netdev_reset_queue(netdev);
-
-CPU0
-kvaser_pciefd_read_buffer()
-    netif_subqueue_completed_wake()
-        dql_completed()
-
-At that point num_queued and num_completed are both 0 and count is non-zero,
-so this check in dql_completed() would fire in the interrupt handler:
-
-	BUG_ON(count > num_queued - dql->num_completed);
-
-Would calling synchronize_irq() before the reset, and also blocking or
-ignoring later ACKs for the channel on the timeout path, avoid this?
-
->  	for (i = 0; i < pcie->nr_channels; ++i) {
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223143500.2034586-1-lee%40kernel.org
+Thanks,
+Xiubo
