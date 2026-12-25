@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798173101;
-	b=AGMeAqHCyKwOuyvfWhQpBxqjlKcZXRwy2HtiwhiX478XFJp1BgN5nrq7E377vgA3+0CY
-	 7LtpGzN7IpuSYtGFj3DHL25N5UC5nWdH6f0J3OQ2BG3VVlIQ3hm2y5EdHbSJstgibL0pd
-	 jaNzocusAo0C0jCUA6j/qI/ZSMX7dhxPKFbSRzOfqkfr4IHnVXgYZ4ehHff+VSMtNoGBP
-	 LvbU/fNHQA4BmUdtDZ0E4DfHBFjBReL3tJ9f+HvfsQ3iHRdozP697Xd5MVexrjPJMGGUq
-	 M2J3GHI1JHHGIqTpZx6Mbjxdbvrln7LLGnOCXUpEeTrRelMIpsBWsFl4qZ+GaP1ekHg==
+	t=1798173102;
+	b=jQ7FdBkopvWk7jBqYnabZqCRenGS5WgxA3vZf/eVRAqQIwDeFJ9vzKzpbkELVs85RXky
+	 YodXLwKmchY3OdKufjuhk5vd+CC96m4uQVzjKhhHnxUHyd8OlZNxiJaPBgMHDBTH2Dbpt
+	 VYcFzyBNwnp7qSL4lq6JA6MymPc+dUGHI0dAr9OelB1uTPZfRnF1eVlqC10ZmJg3ejB/f
+	 HrvZO/CYZN1W4MoF4tUcngrolIrYMcG3aR2IKhTLpEGITstnkUdrwgvxiuVhIJsKcEqTF
+	 3AhiJ3nufJlt/F+MmISVSmuxveRRwXXJGmZGXmA3Dkc75E3h389Gzxn+wo6cuD7ngpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798173101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798173102;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=lED8jcE/P433w7c9T1AlnUT4RB5mr6AJpwANwWYSdLU=;
-	b=1BeYx7onpRGRRaSDSPA5PeuiKPycbA5x6BT8fXQheI7bZHpkPyEmqnCz8WsBasMAMEDC
-	 KTjzvl3459nrY0URrStb/undYpxrZ2+MIADg3V3fVB+IQe3/oZRze4KnyKTVuHQvuADNx
-	 G/uy5tmFUhftZZpYX/58O/bbCv/fxo303erxZUzAhV2KipThVHtNeUFLTFkDPVkRVMy4k
-	 hwfs9849jTIj73EScX2S84L1XGhH/kvbaKvg2uPclN46iohQnMpEf083bFWd72oH1oxb2
-	 ZVMtfMgs8yBzcuU9aXOFVAiMRW3zjS3DB/w/gcOWGglIK33o40FEXb8LsgU+Bz4TThw==
+	bh=yQnzTNceJ0aNSCNFdVC42lNwI6547roJL6ZBNPISets=;
+	b=ePdpUES4KX5DTdhBNc8nqCaNgNIXrSqWG3J5+8hEQOFqY59/HHgRT7+2LTwbQrYtRJLt
+	 DG7IkJLC2eObnKiXY1+Rl8hmFhCbpculSIFBusUBP0PqXYugwy49Yl51Zs5g6vc14zaJE
+	 4rCkOAgKw0jlx2sQy0AyMLwJipSTqq27gS87Vll+VUwjil/ne/l+47I12q+j96AW9DJo1
+	 f2CowiA/M5nHyRvFPFddXrPDx+tS9pqQflIz1AOLwyhj+K2OeaMQMj+Xp0LsGcDz0Fjn5
+	 S2bCsczDMHq2sQAoz05pfUOB5NGuGT+6bS3Fs7TUAWfQUke8b3A6mD2IhhA9ybU0r6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMcv0Z4Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mW/kxLHB";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D26FF606A689;
-	Fri, 25 Dec 2026 04:31:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C512D606A338;
+	Fri, 25 Dec 2026 04:31:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMcv0Z4Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5AF01F000D9;
-	Fri, 25 Dec 2026 04:31:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mW/kxLHB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00D431F000D9;
+	Fri, 25 Dec 2026 04:31:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798173101;
-	bh=lED8jcE/P433w7c9T1AlnUT4RB5mr6AJpwANwWYSdLU=;
+	s=k20260515; t=1798173102;
+	bh=yQnzTNceJ0aNSCNFdVC42lNwI6547roJL6ZBNPISets=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=aMcv0Z4Ya+mZxHKklRlhALk1Lv2NEDbdL63YwGQYHt8hDGlCgWxdKfbG+yd51Q5hu
-	 vW+BzMMAa+CWaR4W4rgQDAeN5xYF8ifNrDM0O0rzvHFcKsx1Y+ba+eRJt/bRj9/16s
-	 tUcruoVJF7URAroPncTLlZybHHc1X4doEGPeALQ4TwYrzQYv0B3SCewO9XnkJdR9J1
-	 /R9aGp9Dr51AM8lXjkR5/vgEip4EwnQnRQHl2f4vSsyN09CW+7rYqHH9rd8qyDES3r
-	 0hpXaXuh/Qu+P9mKQpe6pA+DdYJWbES9Be/k51N/OLPhf7c09lqkhpx/Ew0L9wjq2C
-	 B15PFDdS7QLsg==
-Subject: Re: [PATCH v4 04/10] can: f81604: Anchor TX URBs to urbs_anchor
+	b=mW/kxLHBEQCQ2OwzAXOI8+D+2WjMGCq4ERbkRavK6hi+PxAx/eRiEXZtL36mGdSMx
+	 GlzALPtS1dfJRuXzWULNEgcqbmf3/S2cDsmsI6dCwTEK5r5hQ3UHEaVczBr1msMSQX
+	 L2uadf8Qyp2QIRk0IUp9cV11uhRCcz9t7nm8lhxLiSJB1b78pwxCaEn3hsIer6RSP3
+	 7tD8n2tgfUTnIgHFjziZuPDqRZOd/6VmaQRRRPvpmxivO+H9seBrTKUrd3tejToKAB
+	 8pcvkLyRyu8ZnHcrQ/xtuRhjZX7fs46+pIrWDx+ioUy3U9LsnZQ8td7hbqarHzZRGB
+	 5I8vmhHUYUMaw==
+Subject: Re: [PATCH v4 05/10] can: f81604: Register URBs only on open and
+ cancel work on start error
 From: netdev-bot+sashiko@kernel.org
 To: lee@kernel.org
 Cc: mkl@pengutronix.de, mailhol@kernel.org, pengpeng@iscas.ac.cn,
  haas@ems-wuensche.com, davem@davemloft.net, wg@grandegger.com,
  linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
  stable@vger.kernel.org, kuba@kernel.org
-Date: Fri, 25 Dec 2026 04:31:40 +0000
-Message-ID: <179817310035.3130.4218603888971315896@kernel.org>
-In-Reply-To: <20261223143500.2034586-5-lee@kernel.org>
-References: <20261223143500.2034586-5-lee@kernel.org>
-X-sashiko-severity: Low
+Date: Fri, 25 Dec 2026 04:31:41 +0000
+Message-ID: <179817310156.3130.12210835130763486062@kernel.org>
+In-Reply-To: <20261223143500.2034586-6-lee@kernel.org>
+References: <20261223143500.2034586-6-lee@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -64,132 +65,208 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 (1) · High: 0 · Medium: 1 (3) · Low: 0
 
-- [Low] The commit message overstates how the bug is reached.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] Bus-off recovery through f81604_set_mode(CAN_MODE_START) now
+  calls f81604_start(netdev, false), which skips f81604_register_urbs()…
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
+- [Critical] This problem wasn't introduced by this patch, but during
+  bus-off recovery can_restart() calls can_flush_echo_skb() while the…
+- [Medium] This problem wasn't introduced by this patch, but
   f81604_read_int_callback() checks urb->actual_length before…
-- [High] This problem wasn't introduced by this patch, but bus-off
-  recovery can free the echo skb twice.
+- [Medium] This problem wasn't introduced by this patch, but a bus-off
+  restart that fails partway leaves priv->can.state as CAN_STATE_STOPPED…
+- [Medium] This problem wasn't introduced by this patch, but when
+  f81604_set_normal_mode() fails after clearing the SJA1000 MOD.RM bit,…
 
 --
 
-can: f81604: Anchor TX URBs to urbs_anchor
+can: f81604: Register URBs only on open and cancel work on start error
 
-This commit anchors the TX URB to priv->urbs_anchor in f81604_start_xmit()
-before it is submitted, and unanchors it if usb_submit_urb() fails. This lets
-f81604_unregister_urbs() kill in-flight TX URBs.
-
-> f81604_start_xmit() submits write_urb without anchoring it to
-> priv->urbs_anchor.  As a result, f81604_unregister_urbs() does not kill
-> in-flight TX URBs on close or disconnect, allowing
-> f81604_write_bulk_callback() to dereference the freed net_device after
-> free_candev().
-
-[Severity: Low]
-The code change looks correct, but is this description of the trigger
-accurate for an ordinary unplug or driver unbind?
-
-f81604_driver does not set soft_unbind, so usb_unbind_interface() in
-drivers/usb/core/driver.c disables the interface before calling
-f81604_disconnect():
-
-	if (!driver->soft_unbind || udev->state == USB_STATE_NOTATTACHED)
-		usb_disable_interface(udev, intf, false);
-
-	driver->disconnect(intf);
-
-That reaches usb_disable_endpoint(), which flushes every queued URB on the
-endpoint, anchored or not:
-
-	ep->enabled = 0;
-	usb_hcd_flush_endpoint(dev, ep);
-
-On a plain close, f81604_close() can leave the TX URB running, but it does
-not free the net_device.
-
-The use-after-free seems reachable only on narrower paths:
-
-- the failure_cleanup path in f81604_probe(), which calls
-  f81604_disconnect() directly while the endpoints are still enabled
-
-- a completion still queued on the HCD giveback BH list when the endpoint
-  flush returns
-
-Could the commit message describe these triggers instead, so that stable
-backporters can judge the impact?
+This commit adds a register_urbs flag to f81604_start() so that URBs are only
+submitted from f81604_open() and not again during bus-off recovery through
+f81604_set_mode(). It also cancels clear_reg_work and clears clear_flags when
+f81604_set_normal_mode() fails on the open path.
 
 > diff --git a/drivers/net/can/usb/f81604.c b/drivers/net/can/usb/f81604.c
-> index 22a6cfa5de9a3..fa14b6839e053 100644
+> index fa14b6839e053..e59750c76b01d 100644
 > --- a/drivers/net/can/usb/f81604.c
 > +++ b/drivers/net/can/usb/f81604.c
-> @@ -992,8 +992,10 @@ static netdev_tx_t f81604_start_xmit(struct sk_buff *skb,
+
+[ ... ]
+
+> @@ -819,13 +819,19 @@ static int f81604_start(struct net_device *netdev)
+>  	if (ret)
+>  		return ret;
 >  
->  	can_put_echo_skb(skb, netdev, 0, 0);
+> -	ret = f81604_register_urbs(priv);
+> -	if (ret)
+> -		return ret;
+> +	if (register_urbs) {
+> +		ret = f81604_register_urbs(priv);
+> +		if (ret)
+> +			return ret;
+> +	}
+
+[Severity: Medium]
+Can bus-off recovery now report success with no bulk-in or interrupt-in URBs
+left to service the port?
+
+With register_urbs false, f81604_start() in drivers/net/can/usb/f81604.c no
+longer submits any URBs, and nothing checks that the ones submitted at open
+are still queued. They can be lost while the device is still attached.
+
+f81604_read_bulk_callback() drops a bulk-in URB for good on these errors:
+
+	case -EPIPE:
+	case -EPROTO:
+	case -ESHUTDOWN:
+		return;
+
+f81604_read_int_callback() drops the only interrupt URB if resubmission
+fails, for example with -ENOMEM from xhci_urb_enqueue():
+
+	ret = usb_submit_urb(urb, GFP_ATOMIC);
+	if (!ret)
+		return;
+	usb_unanchor_urb(urb);
+
+By that point f81604_handle_can_bus_errors() may already have called
+can_bus_off() and scheduled the restart.
+
+If all bulk-in URBs are gone, the port receives nothing after the restart. If
+the interrupt URB is gone, TX stalls after one frame, because
+f81604_start_xmit() stops the queue for every frame and
+f81604_write_bulk_callback() does not wake it on success. Either state lasts
+until the interface is taken down and up.
+
+The old unconditional registration replaced lost URBs as a side effect of the
+duplicate URB bug, and the commit message does not mention losing that.
+
+Would it work to kill the anchored URBs and register a fresh set on restart,
+or to replenish only the missing ones?
+
 >  
+>  	ret = f81604_set_normal_mode(priv);
+>  	if (ret) {
+> -		f81604_unregister_urbs(priv);
+> +		if (register_urbs) {
+> +			f81604_unregister_urbs(priv);
+> +			cancel_work_sync(&priv->clear_reg_work);
+> +			priv->clear_flags = 0;
+> +		}
+>  		return ret;
+>  	}
 
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-bus-off recovery free the echo skb stored here twice?
+[Severity: Medium]
+This is a pre-existing issue, but should this error path in f81604_start()
+(drivers/net/can/usb/f81604.c) also put the controller back into reset mode?
 
-can_restart() in drivers/net/can/dev/dev.c flushes the echo skb from process
-context, on the assumption that nothing is in flight:
+f81604_set_normal_mode() takes the chip out of reset with this write:
 
-	/* No synchronization needed because the device is bus-off and
-	 * no messages can come in or go out.
-	 */
-	can_flush_echo_skb(dev);
+	ret = f81604_sja1000_write(priv, F81604_SJA1000_MOD, mod_reg);
 
-This driver does not appear to guarantee that. can_bus_off() does not kill
-the pending TX URB, and the interrupt URB keeps running.
+It then reads MOD back and writes IER. If either of those USB control
+transfers fails, for example with -ETIMEDOUT or -EPROTO, an error is returned
+with the controller already active.
 
-can_flush_echo_skb() in drivers/net/can/dev/skb.c then has an unlocked window
-between the free and the clear:
+On the open path, the cleanup here and close_candev() in f81604_open() do not
+touch the hardware. The controller then stays on the bus and acknowledges
+traffic, unless in listen-only mode, while the interface is reported as down.
+
+On the restart path, can_restart() only turns the carrier off. One part of
+this is new: since this patch no longer kills the URBs there, received frames
+can keep being delivered after a restart that was reported as failed.
+
+Could a best-effort f81604_set_reset_mode() call be added here?
+
+>  
+> @@ -872,7 +878,7 @@ static int f81604_set_mode(struct net_device *netdev, enum can_mode mode)
+>  
+>  	switch (mode) {
+>  	case CAN_MODE_START:
+> -		ret = f81604_start(netdev);
+> +		ret = f81604_start(netdev, false);
+
+[Severity: Critical]
+This isn't a bug introduced by this patch, but can the echo skb be used after
+free, or freed twice, during bus-off recovery?
+
+Before reaching f81604_set_mode(), can_restart() in drivers/net/can/dev/dev.c
+calls can_flush_echo_skb() while the TX and interrupt URBs are still live.
+can_flush_echo_skb() in drivers/net/can/dev/skb.c frees the skb before it
+clears the slot, and no lock is held:
 
 	if (priv->echo_skb[i]) {
 		kfree_skb(priv->echo_skb[i]);
 		priv->echo_skb[i] = NULL;
 
-If the TX URB completes with an error such as -EPROTO or -EPIPE in that
-window, can the same skb be freed again?
+With a frame in flight at bus-off, a completion on another CPU can pick up the
+same pointer:
 
+CPU0
 can_restart()
   can_flush_echo_skb()
     kfree_skb(priv->echo_skb[0])
-                              f81604_write_bulk_callback()
-                                can_free_echo_skb(netdev, 0, NULL)
-                                  dev_kfree_skb_any(skb)
-    priv->echo_skb[0] = NULL
 
-f81604_handle_tx() looks able to do the same, if a further interrupt packet
-moves priv->can.state out of CAN_STATE_BUS_OFF and also reports
-F81604_SJA1000_IRQ_TI.
+CPU1, before the slot is cleared
+f81604_write_bulk_callback()		TX URB failed, e.g. -EPROTO
+  can_free_echo_skb(netdev, 0, NULL)	second free
 
-f81604_close() has a variant of this race, because it calls close_candev()
-before f81604_unregister_urbs(). That variant is fixed later in the series by
-"can: f81604: Unregister URBs before close_candev() and cancelling work", but
-the restart path is still exposed at the end of the series.
+or
+f81604_read_int_callback()
+  f81604_handle_tx()
+    can_get_echo_skb(netdev, 0, NULL)	freed skb passed to netif_rx()
 
-> +	usb_anchor_urb(write_urb, &priv->urbs_anchor);
->  	ret = usb_submit_urb(write_urb, GFP_ATOMIC);
->  	if (ret) {
-> +		usb_unanchor_urb(write_urb);
->  		netdev_err(netdev, "%s: failed to resubmit tx bulk urb: %pe\n",
->  			   __func__, ERR_PTR(ret));
->  
+The CAN_STATE_BUS_OFF check ahead of f81604_handle_tx() does not appear to
+prevent the second case. An interrupt packet with both EI and TI set and the
+bus-off status bit clear makes f81604_handle_can_bus_errors() move the state
+out of bus-off first.
 
-[Severity: High]
-This isn't a bug introduced by this patch, but can
-f81604_read_int_callback() in the same file keep resubmitting a failing
-interrupt URB?
+There is also a case that needs no concurrency. If an old TX URB fails after
+the restart has reused slot 0, its callback frees the echo skb of the new
+frame.
 
-The callback checks urb->actual_length before urb->status:
+The same race in f81604_close() is resolved later in this series by "can:
+f81604: Unregister URBs before close_candev() and cancelling work". The
+restart path still looks exposed at the end of the series, since the
+state_lock added there is only taken inside f81604_set_mode(), after
+can_restart() has already flushed the slot.
+
+[Severity: Medium]
+This is a pre-existing issue, but can a restart that fails partway leave the
+interface refusing any later manual restart?
+
+In drivers/net/can/usb/f81604.c, f81604_set_reset_mode() sets
+CAN_STATE_STOPPED early in f81604_start(), and f81604_set_normal_mode() sets
+CAN_STATE_ERROR_ACTIVE before its final IER write. If a later USB control
+transfer fails, f81604_set_mode() returns the error without restoring
+CAN_STATE_BUS_OFF.
+
+can_restart() then only calls netif_carrier_off(). With restart_ms set to 0,
+the next manual restart is rejected in can_restart_now():
+
+	if (priv->state != CAN_STATE_BUS_OFF)
+		return -EBUSY;
+
+This happens even if the USB error was transient, so the interface needs a
+down/up cycle to recover. Should the bus-off state be restored when
+f81604_start() fails on this path?
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but it affects the interrupt URB
+that restart now relies on. Should f81604_read_int_callback() in
+drivers/net/can/usb/f81604.c check urb->status before urb->actual_length?
 
 	if (urb->actual_length < sizeof(*data)) {
 		netdev_warn(netdev, "%s: short int URB: %u < %zu\n",
@@ -198,34 +275,27 @@ The callback checks urb->actual_length before urb->status:
 	}
 
 	switch (urb->status) {
-	case 0: /* success */
-		break;
-
-	case -ENOENT:
+	...
 	case -EPIPE:
 	case -EPROTO:
 	case -ESHUTDOWN:
 		return;
 
-An interrupt URB that fails with -EPROTO, -EPIPE or -ESHUTDOWN normally
-completes with actual_length 0. It would then take the short-packet branch
-and never reach the status cases that are meant to stop resubmission.
+A transfer that fails with -EPROTO, -EPIPE or -ESHUTDOWN and carries fewer
+than sizeof(*data) bytes takes the short URB branch and is resubmitted, so
+the cases meant to stop on those errors are never reached.
 
-After an unplug, this looks like it repeats until the hub driver marks the
-device gone. If the endpoint keeps stalling with -EPIPE, there is no
-driver-side exit from the loop.
+Each pass also prints a netdev_info() and a netdev_warn() message without rate
+limiting. Can a failing or malicious device keep this cycling and flood the
+kernel log until it is disconnected or the interface is closed?
 
-Each pass also prints one netdev_info() and one netdev_warn() from completion
-context, and neither is rate limited.
+Short packets with status 0 trigger the same warning on every poll.
 
-Similar loops were fixed in other CAN USB drivers. Commit c7f33023308f ("can:
-mcba_usb: cancel urb on -EPROTO") notes that resubmitting these URBs can
-"cause stalls, especially on slower CPUs", and commit bd352e1adfe0 ("can:
-ems_usb: cancel urb on -EPIPE and -EPROTO") made the same change in an
-interrupt URB callback.
+>  		if (!ret && netif_queue_stopped(netdev))
+>  			netif_wake_queue(netdev);
+>  		break;
 
-Should the status switch run before the length check, as it already does in
-f81604_read_bulk_callback()? The code is unchanged at the end of the series.
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223143500.2034586-1-lee%40kernel.org
