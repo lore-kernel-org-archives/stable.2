@@ -1,66 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798237561;
-	b=5I6CpH3KsDE92LdE22R9xGkUtN0c/deZ+S1+ezE61BfstHe9vT/cjbOatJ9LtilBMjJr
-	 yteI+qSpEzvap27LJJTJVRBiNjbGLRHeC6urVkG57lWSV2W7Lbn6Jozm0s3qY9WO6wy9+
-	 cpHqnE2dA1kToZl/F+BPp2tLkam1zdS3CvnHozsALMcwZPZF0y/ptjF+YzDFak7l46KbX
-	 D3k4Ku4QOwvEhLaPNLOdw+lKhDzsK9DjzymufcCUbfI0FVEW63NFvoQPCtZNANBvLLpNQ
-	 YfYo8ulUSUw3QgH3FGgL2YIZd8n2TzVqurMFNxLk2ewfKLamvappiQkJNufp1yfOtpQ==
+	b=KPptWozi/B3EKo2H/v8hqodX4pn8lcglUNynUt2pbeQy0AEjoxzy/wYgOCFI4GZomxKO
+	 uvlAVRHbyJ5wswLJyE9/dC237VCPKsZduVQupaarBj9d5v0Or7mT8085mzJVOjV3A1tka
+	 NoNMsxNHoW3/qXVU9NnkXEKHRHQLmE425fpIQxtaDA3xixpamiRbY/HAJcKjTStIEJS7T
+	 T3S430Qj6hEFq+66e0qKNzy8aVX2336KGhQvZ2bRCkToCSM1QkT6AVLUIUBTGGUiqHmOm
+	 9ZvVrkcsPSZ9hxU8+nX7EK2ocf/cgMxIUp5AJedCoeUVllmhVKXzt28TFI8ifmjHrRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798237561;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mcilwIuX+zAXEJwq+urQOD65i0+cwzUiHlsA60dczrE=;
-	b=OzvP2pNaFgc9uCpKhUBKL/4zV4McvpLW4y3ge7pa/Cewm3O+dcl6gRzvBhxFcsgosrDM
-	 xMLpvfEhOEUI7FCp1uZpKln3Kh3n3WhrNulAiDH6hw9C7OBSfxwFL0bx5V8KeWw17XSkr
-	 FqQTUS0GRHbhu3GFHfzWsUMhhNOb8V9q3G/5otwfNfZSMpxL4wVB3uaGfqmGRPuMh/D6X
-	 MT+TtXTgIMwlYX7VsMCPyyQ05hhMRgiRVRvm/7UsLeFux44Yb2dATozav9U33hj+6894p
-	 lUb/Twda5XE3ExbwyrSJA04RMzRpSgSFkNBfL1A7PmDAQtepoVhf7zUhjpj1en3Zlcw==
+	bh=O4QLks9lBVs29DQDgTFBaRo1tr37ghicOKE+FVA4I80=;
+	b=Ei9uoupIAXkM82jHaNSa9AsTS25lXMOTlvApu4L/fNyR51W1drmZz+VHy8W+Ub6kPXE2
+	 0WZXCxJIBpquKFk5xGPGLRnWQWLrBdVO06u2fL20q1POhNXcPo+IdNEjv0o+ukFPtyYzf
+	 CvxTMktMBB8eu95Dyox0eJZekC6Bkhveq3//GK8yx9hOFuC9qydgNtltrfPVvm4n+D0z7
+	 8LaPilCM8qfBdVe2OY4T0TorI5kq03rSoez8CCqbwGHNzh8uLSuAvwsz1FR2xJ6+5vczL
+	 v/FW22QkeD5hgYOCdUbwLZoiBpSvuDVUVcQoGJ2EZkklGksPuPTbho7g07vQ5gnjF7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqEUV61D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X1S/6KLU";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E87A4606A31A;
-	Fri, 25 Dec 2026 22:26:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB984606A333;
+	Fri, 25 Dec 2026 22:26:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqEUV61D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAAC11F000D9;
-	Fri, 25 Dec 2026 22:25:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1S/6KLU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62BFD1F000DA;
+	Fri, 25 Dec 2026 22:26:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798237560;
-	bh=mcilwIuX+zAXEJwq+urQOD65i0+cwzUiHlsA60dczrE=;
+	s=k20260515; t=1798237561;
+	bh=O4QLks9lBVs29DQDgTFBaRo1tr37ghicOKE+FVA4I80=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jqEUV61DkAJlCm4ttf6mBGObWyaviYlVJfhRAA82kz5pXqgOKlm6jq2dyXrwWhwZN
-	 bMT9UiGyE1wF+rRMMb3IvmwAY/PPrPcDq3rod6fagPSyKBrYBSLufITNZgj6Qk1RZi
-	 8H1ndVkfBGd9Sq2BZU6bivi6OxJHarlpDUEULq/tzAmVrgjH2uVrniXcQKdrVgpBFI
-	 TmfWvUtJbPMOgXjkahahUHlR587lA+HyoSN8PP3Tk6cz1HiT7caM6tBnMtlwwAYciE
-	 4Cnksb/875YvBzZ3g6nGqL1NNYdImyd5l0pea8UilCWY7tZ9R111WjTx/cXbWr9PWh
-	 mh5lK+088/gFA==
+	b=X1S/6KLUQiXAU4Gq5FahwuBazBf9HXDzqszKf2dIIzyipafobEaipqMJDa87cNrk6
+	 BUaitw+hnoOEVBGJyMt6c7pMi46b6QQ24ISYhJdwiR2JXrO9REyD8QSo4EQ1Ar1/E/
+	 j0ALt59wb0dKuZayjGJ0p7d9wrareE64fv+jSfGoPWcXGR561RqWm33C6pKf7iwu9Q
+	 WFJHq52lauqR3oNSKT/oPpQiK0jcJKCligtxLZeVdyywr0irTwsWoZI9DbG8tmFsdM
+	 K6wCGfbX8+ll3bLpNT7pTJ6pFsjkcTmKThQKLK6u4T4w8UcXb+cmPj0kY4hiAtKD9f
+	 R2mwdnDgY4VKg==
 From: Sasha Levin <sashal@kernel.org>
-To: Yun Wang <arsenova@a7snv.com>,
-	stable@vger.kernel.org
+To: Hadi Khan <hadikhan31415@gmail.com>,
+	Shyam-sundar.S-k@amd.com,
+	ilpo.jarvinen@linux.intel.com,
+	awal.nova@gmail.com
 Cc: Sasha Levin <sashal@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	ZhaoJinming <zhaojinming@uniontech.com>,
-	Michael McAllister <me@michaelmcallister.org>,
-	Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>,
-	linux-bluetooth@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Zhao Li <enderaoelyther@gmail.com>
-Subject: Re: [PATCH 6.12.y 0/4] Bluetooth: hci_serdev: fix hang when unbinding during setup
-Date: Fri, 25 Dec 2026 17:25:48 -0500
-Message-ID: <2026-12-25-1-daily-reply-r2-0001@kernel.org>
+	hansg@kernel.org,
+	lizhi.hou@amd.com,
+	platform-driver-x86@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: amd_pmf: NPU metrics query lets SMU write to the wrong physical address (panic); please expedite f2101e0f5d68 for stable
+Date: Fri, 25 Dec 2026 17:25:49 -0500
+Message-ID: <2026-12-25-1-daily-reply-r2-0002@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261224174346.3616894-1-arsenova@a7snv.com>
-References: <20261224174346.3616894-1-arsenova@a7snv.com>
+In-Reply-To: <CANkcRSy3bxEJSy2VghGj4TWnBK0R0Gm__G-17RcOaPaWRtweuQ@mail.gmail.com>
+References: <CANkcRSy3bxEJSy2VghGj4TWnBK0R0Gm__G-17RcOaPaWRtweuQ@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,33 +66,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 24, 2026 at 05:43:58PM +0000, Yun Wang wrote:
-> 6.12.123 has 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in
-> hci_uart_unregister_device()"). It fixes the oops I reported, but now
-> unbinding hci_uart_qca while the controller setup is still running can
-> hang forever. Patch 4 fixes that and needs patches 2 and 3. Patch 1
-> keeps hci_qca from writing to the serial port after it is closed; 7.3
-> and 6.18 already have it.
+On Thu, Dec 24, 2026 at 01:20:29PM +0000, Hadi Khan wrote:
+> The commit is tagged for stable, but v7.3.11 and v7.4 still have the
+> bug. Could it be picked up soon for 7.3.y and 7.4.y? It applies cleanly
+> to v7.3.11 (dry run only; I have not tested a patched kernel).
 
-Thanks for the backports and the testing.
-
-Patch 2 folds in the hci_serdev.c hunk of 45e28b01e4d0 ("Bluetooth:
-hci_qca: Don't use the serdev port after a failed reopen") and leaves
-out its hci_qca.c half, so a failed reopen on 6.12 still leaves
-HCI_UART_PROTO_READY set on a closed port. 6.18 and 7.3 took that commit
-whole, as a dependency of 62fd917f6d2d ("Bluetooth: hci_serdev: stop
-write_work before closing the port").
-
-Could you send a v2 of the 6.12 series that takes the hci_qca commit
-whole first, instead of folding its hunk into patch 2?
-
-The 6.6 and 6.1 series wait for the 6.12 v2, since newer trees go first.
-No need to resend them unless you change them.
-
-I also queued 54334774f6fa ("Bluetooth: hci_serdev: serialize receive
-callbacks with protocol teardown") for 6.12, 6.6 and 6.1. It touches
-hci_uart_receive_buf() only, so your v2 can sit on top of it or beside
-it.
+Queued for 7.4 and 7.3, thanks.
 
 -- 
 Thanks,
