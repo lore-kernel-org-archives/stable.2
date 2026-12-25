@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798164084;
-	b=ALqKgHU/0lUKavfHC7V1t3dvHmORNs+DmxmHzCdf5o0nza3x1fdHMJLCzbBtyuHF39Rj
-	 wQRBZZ+g1j6bPf+4GkqtwOZbBGez+o1Tkqtnx5rfuAqQObXG/Fw/WKUhzF0na1uQgKUrW
-	 cgtVE6qEflIdFlasl1T2bf8s4BgrhVXg7SsxKezOzNnkFNaUKIj5BD4zr7RhLHUir89LV
-	 lrnY6QseuLlWGYU/LYBR7ZohV3Wt//5MDWG+JM1ywGM9u2ZlwXlPPt4AT3/8Uw5pewmmX
-	 y3hdnotXG2WDnnw5KyYtuyDJKy75OWHsrROYAYNvy8x5A5rJ+G3fFoN1yKt9EclFtDg==
+	t=1798165697;
+	b=tFxLXl9oEjf5nVRVFKnNBJ4L4cmy3B8+/Nwi02xmN8nejUq3wNiOqChBQ+39wkrBKci4
+	 x29V+M4JBmIktX4xGsCllaXmFGmmIG/AhtaHkB4ELcRn6v/jrTLSv78MDy+ge1Muq7iR+
+	 Sw79l3Tutb7Nhj3oa6b9jxO0cnK3ExVIUL5BcCGMjVG+MTPqoLYQf9asFa0eb23gVIp8I
+	 7r0TA0ubU0Z9DYtAmDI3Jbg7sSDWslazNPUfL9XXecAPw2MUGANR6uXRLpB3qAIL1M2On
+	 nGY063ZHdorEDDdV2m7PpAD+1f6LAs/5p2ycpQiyAuxnT/LQd2Ogc/ovmswsHmVzxCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798164084;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=v7mn/fU+YZqgKG/O9cqYrjKPqoM/zfp4xtsXyjEDI7E=;
-	b=x+L17ogW6/45NJNYpVQviuhNk0q8WlViNDKGjSAmOEzl9F1ahH0slyE0DcLk3lZpzjjE
-	 rNt1Pxai71UW2lW3eHQTZ6Y5W3w5n/vdQT4nwSM/A1KiVA4gGfJ1bWsFpMu6PzvA++RHH
-	 ErJXtxTGLCCaGWxd6Oc/9RPoGO16epcqKPSRsvHhvM8EGSNkH7p+DLWPsGJgCBswQt3bL
-	 lj9hj3GsdvsqXTZ0ztwGYkWwURkNamlY9y5O8tL5edfZ0kTkTgIZmcmfFaf8ODH3tBJbm
-	 KxGb1d84+uAjngjo8bO4jHfOmlxXsPHQZR2pn6TqxeYW1oQVJ+gTUIVAZVpfpvSuAYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798165697;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ipEFaqp8+OfnMcUwGZhTzGjMMrkK/gPe+ZJMiUdmx/M=;
+	b=UA5ptRJ/ZC/YKToQF1ZcmURwRK2zoy3mDxyz/Z8aXYlUYCa+B3nxFNU2l+V0fa5XF/a0
+	 7ezoBQQAgjqwydw+9cmJPO2t08Z39QSjYZdKXBmuWlqv8z747sQA5tBtwKaTKJLPLn91t
+	 BuwKMuWW5LQPYqVAX6iCZetnvlc33DKPwpomJ6Q0memwtvIvX4bf3pZqo6ytB/Pgv4K6S
+	 szFnGKH7G0WOz8GyhxWHn4vFBgfsL9S9VLGlK6HCH82p47/QR9H+UmvIEjLq3UBaa3v6j
+	 QZzAxZN3Rt8HV8vetDlwHgWKpPDcsiF1FOCZ6IqSVNHbNMDWvBm32h1pZFvgGt2N14w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJ7xakYn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KaYkU6uv;
+	arc=none smtp.remote-ip=95.215.58.102
+Received: from out-102.mta1.migadu.com (out-102.mta1.migadu.com [95.215.58.102])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE68C606A31A
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 02:01:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE63606A31F
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 02:28:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAE63606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJ7xakYn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB5E81F000DD
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 02:01:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798164083;
-	bh=v7mn/fU+YZqgKG/O9cqYrjKPqoM/zfp4xtsXyjEDI7E=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=JJ7xakYncELCpacu6rTRems+vgupbeXM36THjDgCaFtu2yXCFiU5xGdhElEz4BnKR
-	 cFddXAdszdTkCOD8PznDCht147NYBEyrv0m9KycBJtpkfblxUFtAu6JwkvmfeNs0zh
-	 YnjzcuFADG4DBDkT1vkUiFz0tqtADXvZ5DVnFQrtf1ltxqGD1DuBQJZJoly3oc35oM
-	 SEGSo0l0hpdFFPf6yyuAKPJKXkPZg2ZTZHG4ZgPqeXYomK4i5rQ4ElfR+1n2pD7Bni
-	 mgLGvMbznVJxyHqDpSgXaqRy1BRC0uMIrHSF6cCmGgA7joG+H56g/hQONxKw9/WL4c
-	 M2lz2rj1FU0lg==
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c559930c761so413637166b.2
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 18:01:23 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFlp8l0R3dlwBJjYT+0pJftWqiE5Wh3tueDcFeNCB8LrpWHvUf3wbxEKQbgkhnK4Hx5XvfoiNg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uExkv5YP+d+yo2Ct3pBWa8jLRzeGSfqIB4prg6CZUFi7jEbw+HV
-	yMMT2bRz6uOKF2RdaTxTU9Mrbl0mmX458ZcdAiYXGCStTmIanwcmsFEVpkjRq4dDWKfk12KhUV2
-	bBNPwYGUj+4m5/2DaYkiV7umkpxICvIc=
-X-Received: by 2002:a05:6402:1d4e:b0:6bd:2fdd:4d2d with SMTP id
- 4fb4d7f45d1cf-6d300d10ffdmr5786233a12.45.1798164082517; Thu, 24 Dec 2026
- 18:01:22 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KaYkU6uv
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=fbTZozX2she3xAGPlluAzU5uL3IwH5JwuLR3qtkI/Dc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798165694; v=1; x=1798770494;
+ b=KaYkU6uvjCpsiXaJuOTyfWifzfSznwhyDb+F0VH+Ux7GUVEI3NDx1XyndAvrG4/OzPC2N8Cg
+ f+fFhD70/lHwcatD/LFZkUy4ewvtGn9eJsoG8eG+/V1KAPjV7F0ZrYxPsaaCA8zYgtBcx0gdWJo
+ Caaa8Hgw/y9BK5Jkq//AlnnA=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a84e41471de603d6;
+	Fri, 25 Dec 2026 02:28:13 +0000
+X-Mizu-Trace-ID: a84e41471de603d6
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <e665cd56-11e4-4f52-9b3c-33f5f95ffbab@linux.dev>
+Date: Fri, 25 Dec 2026 10:28:05 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,56 +58,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221051409.1009-1-sid753855@gmail.com> <20261224044045.511-1-sid753855@gmail.com>
- <20261224044045.511-2-sid753855@gmail.com>
-In-Reply-To: <20261224044045.511-2-sid753855@gmail.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Fri, 25 Dec 2026 11:01:08 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd8H6dmSTY=3rfGF+dye9ZdN8r5oABLv8KQr_G7sqLETwg@mail.gmail.com>
-X-Gm-Features: Aa3M54pqiqvYdx3GpiWIl40azRRVLSS7d4D9YguzdrtzDMmnjmX7VALOKa0Sr3k
-Message-ID: <CAKYAXd8H6dmSTY=3rfGF+dye9ZdN8r5oABLv8KQr_G7sqLETwg@mail.gmail.com>
-Subject: Re: [PATCH v20 1/1] ksmbd: strip NFS mode ACEs from non-POSIX SDs to
- block SUID injection
-To: Hyeonwoo So <sid753855@gmail.com>
-Cc: senozhatsky@chromium.org, tom@talpey.com, chenxiaosong@chenxiaosong.com, 
-	linux-cifs@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] net: initialize ICMP error queue opt_stats
+To: Weiming Shi <bestswngs@gmail.com>, David Ahern <dsahern@kernel.org>,
+ Ido Schimmel <idosch@nvidia.com>, "David S . Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A . R . Silva" <gustavoars@kernel.org>
+Cc: netdev@vger.kernel.org, linux-hardening@vger.kernel.org,
+ bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+ co+beaa1ed2d7aaec16@bugs.sh, Ido Schimmel <idosch@idosch.org>,
+ Hangbin Liu <hangbin.liu@linux.dev>, Xiang Mei <xmei5@asu.edu>,
+ stable@vger.kernel.org
+References: <20261222190014.1231546-2-bestswngs@gmail.com>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <20261222190014.1231546-2-bestswngs@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 24, 2026 at 1:41=E2=80=AFPM Hyeonwoo So <sid753855@gmail.com> w=
-rote:
->
-> smb2_create_sd_buffer() unconditionally passes posix_open=3Dtrue to
-> set_info_sec(), which allows any authenticated SMB2 client to inject
-> SUID/SGID/sticky bits and persist NFS mode ACEs via the SD_BUFFER
-> create context, even when the POSIX extensions are not negotiated.
->
-> Thread the actual posix_ctxt from smb2_open() through
-> smb2_create_sd_buffer() -> set_info_sec() -> parse_sec_desc() ->
-> parse_dacl() so that non-POSIX CREATE requests strip
-> ACCESS_ALLOWED NFS mode ACEs instead of applying them or storing
-> them in security.NTACL.
->
-> When stripping removes every ACE and DACL_PROTECTED is not set,
-> set_info_sec() applies only the client-supplied owner/group (if
-> any) and returns -ENOENT so smb2_open() runs DACL inheritance.
-> Mode changes and ACL removal are skipped to preserve inherited
-> POSIX ACLs and S_ISGID.  When DACL_PROTECTED is set, the empty
-> protected DACL is stored and inheritance is blocked.
->
-> For originally absent DACLs (DACL_PRESENT not set), the same
-> early-return path applies; owner/group SIDs are not parsed in
-> this case so notify_change() is skipped.
->
-> Additionally, fix smb2_open() to pass the inode UID/GID through
-> the mount idmap (i_uid_into_vfsuid/i_gid_into_vfsgid) to
-> smb_inherit_dacl() instead of the session UID/GID, so inherited
-> CREATOR_OWNER and CREATOR_GROUP ACEs are granted to the file
-> owner/group rather than the session user, correctly on idmapped
-> mounts.
->
+
+
+On 12/23/26 3:00 AM, Weiming Shi wrote:
+> ip_icmp_error() and ipv6_icmp_error() clone a received ICMP skb before
+> building its error queue entry.  skb_clone() preserves the complete control
+> buffer, while the IP receive paths initialize only the portion aliased by
+> sock_exterr_skb::header.  The two functions initialize ee, addr_offset, and
+> port, but leave the final byte containing opt_stats and unused untouched.
+> A TCX classifier can leave bpf_skb_data_end::data_end across that byte,
+> forging opt_stats and making __sock_recv_timestamp() pass skb->len bytes
+> from skb->data to put_cmsg().  For a non-linear ICMP skb, this reads beyond
+> its linear head.
+> 
+> Use memset_after(serr, 0, header) in both functions to zero everything
+> after the saved IP control-buffer header, and drop the now-redundant
+> zeroing of ee_pad and ee_data.
+> 
+>   usercopy: Kernel memory exposure attempt detected from SLUB object
+>             'skbuff_small_head' (offset 72, size 59964)!
+>   kernel BUG at mm/usercopy.c:102!
+>   Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+>   RIP: usercopy_abort (mm/usercopy.c:102)
+>   Call Trace:
+>    __check_heap_object (mm/slub.c:8146)
+>    __check_object_size (mm/usercopy.c:258)
+>    put_cmsg (net/core/scm.c:276)
+>    __sock_recv_timestamp (net/socket.c:1061)
+>    ip_recv_error (net/ipv4/ip_sockglue.c:550)
+>    udp_recvmsg (net/ipv4/udp.c:2034)
+>    inet_recvmsg (net/ipv4/af_inet.c:896)
+>    sock_recvmsg (net/socket.c:1159)
+>    ____sys_recvmsg (net/socket.c:2918)
+>    ___sys_recvmsg (net/socket.c:2961)
+>    __sys_recvmsg (net/socket.c:2993)
+>    do_syscall_64 (arch/x86/entry/syscall_64.c:94)
+>    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:130)
+>   Kernel panic - not syncing: Fatal exception
+> 
+> With HARDENED_USERCOPY enabled, the reproducer aborted the unpatched kernel
+> on its first packet.  With runtime usercopy checks disabled and KASAN left
+> in report mode, the same recvmsg() returned 59,964 control-message data
+> bytes sourced past a 704-byte skb head.  Beyond offset 1,024, 58,932 bytes
+> differed from the prefilled userspace marker, including 6,288 nonzero
+> bytes.  The patched build completed 2,000 packets under both configurations
+> without a forged SCM_TIMESTAMPING_OPT_STATS message or sanitizer report.
+> Networking selftests were not run.
+> 
+> Fixes: 4ef1b2869447 ("tcp: mark skbs with SCM_TIMESTAMPING_OPT_STATS")
 > Cc: stable@vger.kernel.org
-> Fixes: cb19d0ef4513 ("ksmbd: apply POSIX mode ACEs in security updates")
-> Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
-Applied it to #ksmbd-for-next.
-Thanks!
+> Reported-by: <co+beaa1ed2d7aaec16@bugs.sh>
+> Suggested-by: Ido Schimmel <idosch@idosch.org>
+> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+
