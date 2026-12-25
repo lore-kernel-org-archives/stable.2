@@ -1,61 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798180037;
-	b=5Ug1lCVi2xCElRmyb3OhXlCgTTcVQk7PkdIxQDPLJJNEqQWODy6HoJ/zNvduKc8wCKeO
-	 w4LZMEA/U4LjS8NuX6GaNwuL000H247CvgGvIWHE0ybb5YffxBauzukhpusunrYFm25y7
-	 IBha02q1Z1CFz0nUJv7oj+DIlTo18lGAxQo7ojOJxSLfrdxkROkrIAaz6Zp9rQcmHyo26
-	 fNFuUOSMsqJ/GlGf3mAUP2e02mKXF/G56P/6h3bhRsJg7qjkd38y7zTFeUGS1QKDATsxY
-	 ua+AZwajur5FC+lQV4c1ZxHp1dRLZ79zLBQpPuvg/DPGIArli+NqpuUThPB1PcaO15Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798180037;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=e/5Kgxv0Xiuy+PDZbQbs25huzv6xEJFWjJBQ88Grng0=;
-	b=vDZofRAsMULX69jq2ni/g+/f7E/47AGV7+ymu7KVcaLVd4oisvoU+exAvuXSEX7/IwyX
-	 qPWx2r7MVKsg3kfxoJaPkNkGWCxUnmsjehovaxXXjwvERgLWXX9p08m2ff6Q4Fy1tafJ7
-	 Bzi8ue2/7jVwZcMHfEliiCm7s9+IGx9zt6xigCg75ZBS6+Qq9NdEBxJ2wYiYwxGSDEmPa
-	 6/K5qy2jUAnWr+/VNJp06GdC0yqmrNLpGr+izRcSq5gKGwREzfFT9Gf+WHDM5wU6/l4Li
-	 rF7nmipFCTtG2DUY/qyBoO95azEYDTFGde2XRGG2eLJle/LBe/2M3vCGWZ15ZKdprBw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="EbPbQkb/";
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798180445;
+	b=mo5hKJNYLGGke/SKEkrB9i1JMr5yTi0qYSccQeXF42QAoKlx+XozAw55RSp9IDBsKtMr
+	 uNz7OM4LxM1wbE1jSFqNTP7ivzWth+VPUhpaOQxfcgfnoiZnOCu6PACiJcaVpxCrQh1wK
+	 khH0cLu753MKztAs2LTxQVMnHcJDWfDwGXSBPSJCnXceEWFqdjylGGKSl4b6sAItPgVFP
+	 IIY7QbxvMiDQ1wRegOXYO9V6ZE1m0myZpCIa6aHY8jOhIJdJ7s9Xq1eJlihD73Qy1jUi8
+	 TyeIseIY2vdg+jmClXtRjFsVobxow19AcOY3rJrzrpqA+FKhdizSwbleL7NQ4Sx7QDA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798180445;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zcaLyMiM8/dD/RytsTyPCFYS2LPLuSqGN6pcgnCDe7Q=;
+	b=etfP+Koqy61r2w4NnZ5Lg5YLPoSlrlbLwJ0X6yPFR76gMHpGGvMwr0zApx5L7KiLpf+Z
+	 BbV7YmT52vz94WbubzIed6yJq50AWysOTIasgI6mwQ+7YE2IsnU1B0ryNM2+xrJqV5C48
+	 FSfii/2zgRcKuJNZ9Y5KJFBAAIv8Mza2Hq8oCOa/8b79qVUHVcDjRR2tIsIJIbgcHJYnr
+	 48PNp00kcaMzNyUivaKVIolorLOuV0LPhXF89rag8D+62lSDpf5K/6tjOf1sBs9rH4UzC
+	 oRTST/1SxAcNLHJVVa3zjBN4QTe7BZn+6T2fbWiUlTEQooKpS2Exz1sPoOfOXaM12dg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhAoQLsb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54DF606A31A;
+	Fri, 25 Dec 2026 06:34:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhAoQLsb
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798180445;
+	b=odbqcA9wUHWxwniTVwpqBdS/NBXZsfLyoNajNiAYMR7DbvDlp7SiqQ3rJ6n1jomPbObo
+	 tbbE+ZqmtsOnOQQYSvIeIbUIrFG2EW9r/iiifariXgv3CsFNRgnUU4niBDGM78vkYHn/O
+	 5wwfRL9xGcJI1bY8tEGum3UZy/2sNH5hNNj9xPayTqJkNWe377nP9OvExEP2H8J5lPjdZ
+	 PHGujQS6Hr2Lo+Nxm13qGdZ/moRxBSRwsbE89dvNxFx/K+rQ94QfykKD2OzHUEa9yKQF2
+	 QULBwgJ7tZ1CjImu9OrdVh/SOqWwcEVKaFYnx41ZSUse+5dPlbfisjiBZwrcOEzBl5g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798180445;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zcaLyMiM8/dD/RytsTyPCFYS2LPLuSqGN6pcgnCDe7Q=;
+	b=0yw+Se3GANi7Sr9IY/U7hfrTlUbnorrDZRTDb1qzcJjBQzYRNpkV8wPQ785pEtRERA9D
+	 w0y17sLqpd0lIOFruu7lg2NkLr1Dxy0IJvW0OsCJo3KUvX+rfXHaFF7OF4syz7W3vj5Nx
+	 slVwefWAgG/5t3ho6isUL0j2hJ0D1x0eLIVnKWXSwJhdkG+LudwYRBHBln7CWeblI7W/s
+	 g8D+Ya7Kj5/v5KTLaWqr//BzuTbPOAKi03iFPQR2AOiwxIlluh4bM58EDCdtHJcI6fnft
+	 VIA7wD4v9Ph9mmVzgjTJCwV0hDiFvtVOrS5JObh8R6KXfmp+UHtOLB63jtH9FJccpJQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9982E606A31A;
-	Fri, 25 Dec 2026 06:27:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9982E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=EbPbQkb/
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798180031; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=e/5Kgxv0Xiuy+PDZbQbs25huzv6xEJFWjJBQ88Grng0=;
-	b=EbPbQkb/zohTR8S8GxgVWo3dMur6HqNbB0N4/dar5DYCwccVtlpIlY8CiyBLaCOL3yC8qF0/+zQdBV2DUtkJ7hVD4DgKriU4FFfd+gY/ZW3fmVYyTNfZOPf4mC5GOmVv42LsvXjtUmwid4GkUNAV91wFBPoW1UK7bCiXsu5PwSg=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XIapOOY_1798180020;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIapOOY_1798180020 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 25 Dec 2026 14:27:11 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: rafael@kernel.org,
-	viresh.kumar@linaro.org
-Cc: linux-pm@vger.kernel.org,
-	zhongqiu.han@oss.qualcomm.com,
-	christian.loehle@arm.com,
-	pierre.gondois@arm.com,
-	ananthu.cv@oss.qualcomm.com,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] cpufreq: Fix boost_freq_req not dropping to non-boost max on disable
-Date: Fri, 25 Dec 2026 14:26:58 +0800
-Message-ID: <20261225062658.117675-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
+	by smtp.kernel.org (Postfix) with ESMTPS id F3EB21F000DA;
+	Fri, 25 Dec 2026 06:34:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798180445;
+	bh=zcaLyMiM8/dD/RytsTyPCFYS2LPLuSqGN6pcgnCDe7Q=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=XhAoQLsbGoNZNeLLxl1cbrIkBpJi9q0AD135qIXs2g2lcJgAlMmJ3ft+lu7YqXEw8
+	 WLhkKvhTyh0FGHR/plh1OWDIoQ+vZgJe4JPddarA3pVq/vzpssZYR+z6GXmbkx3BUW
+	 +UiXyC/XrbdCkf345HJRWw3/nQV7gcgjUQ8s3p3L+X5aqanPgZEEA7GRS8ys8SHQXa
+	 +3YUCGDdmpPPAUUv5oapW2Po57FTwk5jlVKBGxLd8pefWB73gucyw60m+GPvZ9s2wr
+	 7X/iH1D6mnIbJJPXBu42QaHt2VbCg9wEANgpHwqaMOhFNdmPuClhZ8b2s59k6RvmlU
+	 Kzw0KtJqKR4wQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8577657850;
+	Fri, 25 Dec 2026 06:34:04 +0000 (UTC)
+From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
+Date: Fri, 25 Dec 2026 13:34:04 +0700
+Subject: [PATCH v3] usb: chipidea: host: Bounce pre-mapped URBs properly
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,109 +82,139 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261225-chipidea-premapped-urb-v3-1-3feb5d62db16@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0K6toa2oaAr72FctNMWxog0LTQaw
+ t2luGFjXL7Mn/dmEm1AG8m5mEmwCSMOzxXEoSDQqWdrKZqVCS+5ZJw1FDr0aKyiPtheeW8NnYK
+ mWgIoUQrDHZD1eb06fG3i6+3LcdJ3C2O25UWHcRzCeysnlnd/I4lRRsGBZJWoedlUl7ZX+DjC0
+ JMcSXyvOf3U8KypNVPOSSEN32uWZfkA2Ms3jBUBAAA=
+X-Change-ID: 20261218-chipidea-premapped-urb-b6cca303d2fc
+To: Xu Yang <xu.yang_2@nxp.com>, Peter Chen <peter.chen@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Dmitry Osipenko <digetx@gmail.com>, Thierry Reding <treding@nvidia.com>, 
+ Peter Geis <pgwipeout@gmail.com>
+Cc: =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
+ Xu Yang <xu.yang_2@oss.nxp.com>, linux-usb@vger.kernel.org, 
+ linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Alexandre Hamamdjian <azkali.limited@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798180443; l=4069;
+ i=azkali.limited@gmail.com; s=20260510; h=from:subject:message-id;
+ bh=Obq03Jq/tT2AReG1NCtVZW54PEVFLHiKUZMPEbaRB0A=;
+ b=LKfdmhNb1xzC8+D6YeOxE1RHAW42zco4l4BJ+3wvpc//lz/n8qewBAJ5gkshovvVBV8jFlGRn
+ HY4oWaKCdcdD5JZpFavSWa2BYbm5Q/Zkw453rANTVRUwDPyjCz5yf9P
+X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
+ pk=I0Z0IdCdQJqNGX+FQUnXhrHg950u3cM6Xzz3YT6JOyQ=
+X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20260510 with
+ auth_id=774
+X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Reply-To: azkali.limited@gmail.com
+Content-Transfer-Encoding: 7bit
 
-policy_set_boost() updates boost_freq_req from policy->cpuinfo.max_freq
-after invoking the driver's set_boost() callback.  For drivers using
-cpufreq_boost_set_sw(), that callback calls
-cpufreq_frequency_table_cpuinfo(), which only raises cpuinfo.max_freq
-(to preserve driver-set values above the table maximum, as introduced
-by 538b0188da46).  After boost is disabled, cpuinfo.max_freq therefore
-still holds the previous boost ceiling, so boost_freq_req is updated
-to the stale boost value instead of the non-boost maximum.
+From: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-On a subsequent limit refresh, cpufreq_set_policy() reads the aggregated
-QoS maximum (which includes boost_freq_req) and can restore policy->max
-to the boost ceiling even though boost is now disabled.
+With URB_NO_TRANSFER_DMA_MAP the controller uses urb->transfer_dma, so
+replacing urb->transfer_buffer with a bounce buffer changes nothing: the
+transfer still goes to the original buffer, and for IN the untouched
+bounce buffer is then copied over the received data.
 
-For cpufreq_boost_set_sw() users, compute the boost ceiling directly
-from the frequency table when boost entries are present, instead of
-trusting the one-way-guarded cpuinfo.max_freq.  On enable, use the
-highest table frequency (including boost entries); on disable, use the
-highest non-boost frequency.  When no non-boost entries exist (all-boost
-table), fall back to the full table maximum.  Policies with a private
-set_boost() callback, without a frequency table, or without boost
-entries keep using cpuinfo.max_freq, preserving the behavior of CPPC,
-amd-pstate and acpi-cpufreq (MSR).
+This breaks the SHIELD Portable (Tegra114) gamepad: its 14-byte HID
+reports never change.
 
-This is an alternative implementation of the fix proposed by Ananthu C V
-in the schedutil boost-frequency series, without adding a max_base_freq
-field to struct cpufreq_cpuinfo.
+Check the alignment of transfer_dma for these URBs and drop the flag
+while the bounce buffer is in place, so the core maps it. transfer_dma
+and the flag are restored afterwards. Pre-mapped URBs without a CPU
+address or with an sg table are left alone.
 
-Link: https://lore.kernel.org/all/20260929-schedutil-boost-frequency-handling-v3-2-68de169498c7@oss.qualcomm.com/
-Fixes: 6e39ba4e5a82 ("cpufreq: Add boost_freq_req QoS request")
+Fixes: fc53d5279094 ("usb: chipidea: tegra: Support host mode")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
 ---
-Validation:
-- Build: W=1 drivers/cpufreq/cpufreq.o on ARM64, no warnings.
-- Direct production-function A/B harness (56 checks):
-  - Base arm: boost_freq_req stays at 3000000 and policy.max resurrects
-    to 3000000 after mixed-table boost disable (2 failures).
-  - Fixed arm: 28/28 PASS, covering mixed-table enable/disable/refresh,
-    user-cap interaction, no-boost-table, CPPC-like no-table,
-    private-callback preservation and all-boost disable failure paths.
-- Independent adversarial review: no Critical/High findings.
+Tested on the NVIDIA SHIELD Portable (Tegra114, roth) on v7.4-rc7:
+the built-in gamepad reports stick and button state again.
 
- drivers/cpufreq/cpufreq.c | 38 +++++++++++++++++++++++++++++++++++++-
- 1 file changed, 37 insertions(+), 1 deletion(-)
+I wrote v1. The v2 rework and v3 review updates were drafted with an AI
+assistant; I reviewed them and tested them on the device.
+---
+Changes in v3:
+- Rename original_flags to no_dma_map_flag since only
+  URB_NO_TRANSFER_DMA_MAP is saved.
+- Restore urb->transfer_dma and URB_NO_TRANSFER_DMA_MAP unconditionally
+  in ci_hdrc_free_dma_aligned_buffer().
+- Link to v2: https://patch.msgid.link/20261219-chipidea-premapped-urb-v2-1-c7b1aff636d2@gmail.com
 
-diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index 48b2ccaa8c0b..f20d00fd325b 100644
---- a/drivers/cpufreq/cpufreq.c
-+++ b/drivers/cpufreq/cpufreq.c
-@@ -581,6 +581,7 @@ static ssize_t show_local_boost(struct cpufreq_policy *policy, char *buf)
+Changes in v2:
+- Bounce unaligned pre-mapped URBs instead of skipping all of them
+- Fixes tag points at the commit that added the bounce code
+- New subject, was "Do not bounce pre-mapped URBs"
+- Link to v1: https://patch.msgid.link/20261218-chipidea-premapped-urb-v1-1-cfc615372085@gmail.com
+---
+ drivers/usb/chipidea/host.c | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/usb/chipidea/host.c b/drivers/usb/chipidea/host.c
+index 3862aebccb23..746c4ba13f1f 100644
+--- a/drivers/usb/chipidea/host.c
++++ b/drivers/usb/chipidea/host.c
+@@ -32,6 +32,8 @@ struct ehci_ci_priv {
  
- static int policy_set_boost(struct cpufreq_policy *policy, bool enable)
+ struct ci_hdrc_dma_aligned_buffer {
+ 	void *original_buffer;
++	dma_addr_t original_dma;
++	unsigned int no_dma_map_flag;
+ 	u8 data[];
+ };
+ 
+@@ -397,6 +399,8 @@ static void ci_hdrc_free_dma_aligned_buffer(struct urb *urb, bool copy_back)
+ 	temp = container_of(urb->transfer_buffer,
+ 			    struct ci_hdrc_dma_aligned_buffer, data);
+ 	urb->transfer_buffer = temp->original_buffer;
++	urb->transfer_dma = temp->original_dma;
++	urb->transfer_flags |= temp->no_dma_map_flag;
+ 
+ 	if (copy_back && usb_urb_dir_in(urb)) {
+ 		size_t length;
+@@ -415,11 +419,20 @@ static void ci_hdrc_free_dma_aligned_buffer(struct urb *urb, bool copy_back)
+ static int ci_hdrc_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
  {
-+	unsigned int max_freq;
- 	int ret;
+ 	struct ci_hdrc_dma_aligned_buffer *temp;
++	bool aligned;
  
- 	lockdep_assert_held_write(&policy->rwsem);
-@@ -596,7 +597,42 @@ static int policy_set_boost(struct cpufreq_policy *policy, bool enable)
- 		return ret;
- 	}
- 
--	ret = freq_qos_update_request(&policy->boost_freq_req, policy->cpuinfo.max_freq);
-+	if (cpufreq_driver->set_boost == cpufreq_boost_set_sw &&
-+	    policy->freq_table) {
-+		struct cpufreq_frequency_table *pos;
-+		unsigned int max_base = 0, max_all = 0;
-+		bool has_boost = false;
+ 	if (urb->num_sgs || urb->sg || urb->transfer_buffer_length == 0)
+ 		return 0;
+-	if (IS_ALIGNED((uintptr_t)urb->transfer_buffer, 4)
+-	    && IS_ALIGNED(urb->transfer_buffer_length, 4))
 +
-+		/*
-+		 * cpufreq_boost_set_sw() updates cpuinfo.max_freq via
-+		 * cpufreq_frequency_table_cpuinfo(), which only raises
-+		 * the field to preserve driver-set values above the
-+		 * table maximum.  After boost disable the field may
-+		 * therefore still hold the previous boost ceiling.
-+		 * Compute the correct ceiling from the table instead.
-+		 */
-+		cpufreq_for_each_valid_entry(pos, policy->freq_table) {
-+			if (pos->flags & CPUFREQ_BOOST_FREQ)
-+				has_boost = true;
-+			if (pos->frequency > max_all)
-+				max_all = pos->frequency;
-+			if (!(pos->flags & CPUFREQ_BOOST_FREQ) &&
-+			    pos->frequency > max_base)
-+				max_base = pos->frequency;
-+		}
-+
-+		if (has_boost) {
-+			max_freq = enable ? max_all : max_base;
-+			if (!max_freq)
-+				max_freq = max_all;
-+		} else {
-+			max_freq = policy->cpuinfo.max_freq;
-+		}
++	if (urb->transfer_flags & URB_NO_TRANSFER_DMA_MAP) {
++		if (!urb->transfer_buffer || urb->sgt)
++			return 0;
++		aligned = IS_ALIGNED(urb->transfer_dma, 4);
 +	} else {
-+		max_freq = policy->cpuinfo.max_freq;
++		aligned = IS_ALIGNED((uintptr_t)urb->transfer_buffer, 4);
 +	}
 +
-+	ret = freq_qos_update_request(&policy->boost_freq_req, max_freq);
- 	if (ret < 0) {
- 		policy->boost_enabled = !policy->boost_enabled;
- 		cpufreq_driver->set_boost(policy, policy->boost_enabled);
--- 
-2.47.3
++	if (aligned && IS_ALIGNED(urb->transfer_buffer_length, 4))
+ 		return 0;
+ 
+ 	temp = kmalloc(sizeof(*temp) + ALIGN(urb->transfer_buffer_length, 4), mem_flags);
+@@ -431,7 +444,10 @@ static int ci_hdrc_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
+ 		       urb->transfer_buffer_length);
+ 
+ 	temp->original_buffer = urb->transfer_buffer;
++	temp->original_dma = urb->transfer_dma;
++	temp->no_dma_map_flag = urb->transfer_flags & URB_NO_TRANSFER_DMA_MAP;
+ 	urb->transfer_buffer = temp->data;
++	urb->transfer_flags &= ~URB_NO_TRANSFER_DMA_MAP;
+ 	urb->transfer_flags |= URB_ALIGNED_TEMP_BUFFER;
+ 
+ 	return 0;
+
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261218-chipidea-premapped-urb-b6cca303d2fc
+
+Best regards,
+--  
+Alexandre Hamamdjian <azkali.limited@gmail.com>
+
 
