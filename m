@@ -1,55 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798161981;
-	b=eCcBsXenFcn7Jp+AHf+C69W63Z1U1o6wOMb5WXcXVC29JEMxSuaXOE6JHCskdamkX5YM
-	 2iM1XusgFt4Jt2Y/+LFuJ0581jLyKbCF0blDkYIOTyER2HQtdbS/0bD3viH9pz/B/tic0
-	 0LTzYbgTci19vgK12maaiUtHIhsjDHA144ojX5gtTYFGsop/4GHRWxVv9L9bcYBEuTtfP
-	 nm7IagNamkbCH0/P5cK1B3rlUKk/0ibUMikaQyXtpeKiBEdI51aT9ZTD+PXpwxpAvNbyA
-	 cFa3C1uqpLBlm05E1VU4IjQbHdQqkzEoVFmkDK9Ogbdi8K2QaN2kYA5oi5RqecU7x7w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798161981;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=Ra6E7RYE1u65TPG0kGjH/XFPqfsZeg/sQgWwwVUig5I=;
-	b=ZsjAqB6Tx5xJ36HlkPe7RqO5gtyyI86JUAzm/spBQaVW7dszWqI2PpcDoa5LXMHgwIig
-	 UI/7ZUZtzJYiaElBHR1mpRsFHq8vFf+fjUMiRkAqrAO5blkd/S5zXz4q6WMY/y2CTUANT
-	 Hc5qyXaj3Z3ozCrP9H4IGfhkgMWw69lz2JkU5w9L3KuMNmLJi3KXDCqBTsdk2/v8vbARq
-	 6itRJS0g7uxDGL+FOPS7kMJWG79lfEckdQnCCpxP9m5y/ADj1nCNQo58+AGVA+tIw9Ifm
-	 SvHx/IcSm02Zo54VjrxfY2MpsgonvaG5rWA7ABlesnIXFXLzGzY2KS6KSmN4jfsLffg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogZ6cka2;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798162568;
+	b=5BPDJdyDUZul7ceICMVpJ9DqSHotdW+/gqdgwtf86fn6aJ1kn3Usx6ashR4JFIwRthwq
+	 8cgyA+50Xn6862mmxESmnKLQqaOthnZqQtzQ6JphwW86NhrvwzcWrDiLHQGZNu0UhrjoQ
+	 qm1ciIgl9cyTbUOw3+PisXUV7QypXDIGTKQG2rqzKGG/Pfk/eQTRiTSozzh12uKUWsltW
+	 jj1tOj+3eX0SDc8bJ/6zjRrUbYSxMgu06+fr1z2ZqbRPofgb8x4RaaaFqS3wx8W1te6RS
+	 82GvVc+0G9h90yQwvCgJM2IUsaxxZztDgK7eUmDnkQxAEj4eFwWvW+TZYZRbysjNmhw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798162568;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=7uSjRzt8PLl9MFzcV+iOeLE0BUli13MOdyGJ4DwUIM0=;
+	b=VY6z2VRcvwu/7gOa/+Oh/prQSWNRWkS4cNTog7+L/nIdilggag2KMnWCbDlfNuT2qnUY
+	 CQFYahnc7JPIL4ugYHeCl2i1d0NdZMY9fwHebcB76qs2LpwiHh+PFNftvB5y/FUV862OJ
+	 XMDJZrCS3prbNvCkojAFL4iZBf5jkBIzbhGcBz3kDnOn0P99zTLbVlu2E/ZRSEQxlcILs
+	 BVFF0t0UgBJ2EHFIAL1io9fXcnGA+bbSNwaaDV7WVe3x36CGaNuOoLLXNjaAXHeYW3T88
+	 INESfB6ywZnO/81nnLNrJL1v0763ntCFHTlzhAA0yxHx4gKcCcTk2fTSwtn2znXkk0A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItbzdmSO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7E1606A31A
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 01:26:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81684606A31A;
+	Fri, 25 Dec 2026 01:36:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogZ6cka2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4445B1F000DB
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 01:26:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItbzdmSO
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798162568;
+	b=KpZxZN5rlcYvF2N5dzhwHGYkJ9qC4qJGTMeKqeq8yBdPRcsQicbdFJRtYgTTRsoG53es
+	 OgucbwKizxpbnYJxpVyPA0kZ85OcQT13ZitIn4VshdO3jculUfUC0w+eMGSsylmJGVtLd
+	 14QlGVx78CeRnW0JJIArLQu28AiwV1YWjI9OJnqu7Co00NxTU/2Rio7gwygQT1ZIr/QbH
+	 F18KqUxFsm1dI7r8oPVfARKfebiT4x7lST7uZ9vfT/VAPxEwY66r6541KX3IgVj8pom45
+	 snItmiPkh3H+szRVSxJWWquw3lIDHHan+l5g4Ts5hoy8cu4D7+mQCc5OdKTxr/fnWrw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798162568;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=7uSjRzt8PLl9MFzcV+iOeLE0BUli13MOdyGJ4DwUIM0=;
+	b=gvEbW7Eqr94ayGZry0f/I+CWW4j3wtx2j2xsKi6fRmy++blF+vliJgdkd+SG8834LrnV
+	 Bi3/BZI2gWL3IwbSL9suRqvPtLvf2I3zC3BozZYGQiOVPjFOlZu+s/XXHNoA8/SaS6So8
+	 cR1JMM9NawkHQpa16Q3OqXAJIT45iQT3SqUmBI0hrhHulsG4J+cVIIsG1izYWlvmgG1WP
+	 DF7rSis1l6ZpDttfIHswy+AQ6CYDojGYuWJHulQO0GkVwqWkpPQxAL1shklZ0JA+MQpy9
+	 Df7MOnfW4I8cVU1PTVzGVPOZtVdM6fUcT5waC0EJJryNiBNULxVQd7JyOZMvuwHYVsg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 544E41F000DA;
+	Fri, 25 Dec 2026 01:36:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798161981;
-	bh=Ra6E7RYE1u65TPG0kGjH/XFPqfsZeg/sQgWwwVUig5I=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ogZ6cka2oZc/40NDAz9g/ChEcWE9j02WBp5I5Rx/UyZ0T5oBTh34Q7s2gws0Kq0Rg
-	 Efd+z2mA7nsnFHq0RcjKaEXyQ9DejhHgVZUHzN3iv/VjmDa9LZoG/mV/bSn2Gte/Us
-	 /9CkSb9hFNTxFpy88gk2+r930rHzFqD5TlfUhuWcPt/lGs9/5Q6FMElU46HRfaaqIW
-	 rYwmC7Zopqmvx6GOOhYveO7aa+G9ushY0YHXY8wuo0rFS5On9PpjRbFKmVigdt8u9a
-	 V0R7wdMxDcACMyOHaH/PIN/wdra7p/g0Oxq4O3IRDJb6hPQjp2z9QgdJtRv6Km7v0N
-	 eHWFBRbvJ/DXw==
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6d6133ee1c4so1259995a12.3
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 17:26:21 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErENulo7zwU03fU2HQxtyeL9RiVkuZXCavZ9VGGEgvvEXOVCSRhdUiNcXaZfw+uy6+XCE7MbAnU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGs0msW7V143ks4ibgp/ViJyy4DcPv/XKZ5C//v7IITkR+WKKU+
-	nQ4AIJ2ny3wNBF6/Xb0gtf8jauX4Y5Yxg5HOTDmGa9lmrnvGY+gXZWqqYoJg6r9aKNRWXHZHn0v
-	XdGukps4DpIr+xpkATJYo4dgq8S8b6m0=
-X-Received: by 2002:a05:6402:2422:b0:6bd:2ed4:d103 with SMTP id
- 4fb4d7f45d1cf-6d2ffabbd70mr5819875a12.33.1798161979971; Thu, 24 Dec 2026
- 17:26:19 -0800 (PST)
+	s=k20260515; t=1798162568;
+	bh=7uSjRzt8PLl9MFzcV+iOeLE0BUli13MOdyGJ4DwUIM0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ItbzdmSOQPitDO2zbp+uXTkkdzETBXfPw+VKfItdoP42mDuJ+1DAzYFQNnAEvvhJf
+	 ZxyUs8/VORBI+u/1HK8PwaQXaLbpt/VKL+zpBp+y66SYM7vokclK7j/h87GOIocq+G
+	 wPY7L0+AU8uy4rr4/lWZec9uzFK/mGh+zAFeDTDdp3RzapXOTjRBHKbWioKu7ppvuL
+	 RE+j4b3EjLyCnB/QBV4xoX8qH2V2ICJJZ3skiFuGt5EeGhNU4uzSo37n0w89OR90SX
+	 dzTDGm7tQJdhre7F1ZKHYvBwWtoVV/FRfdsjinHlH/6VrqLHRMAxUPz+zsNlK1wO2A
+	 Yx8GtJ7SVMnmQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A61A657797;
+	Fri, 25 Dec 2026 01:36:06 +0000 (UTC)
+From: Jing Lin via B4 Relay <devnull+kayano050408.gmail.com@kernel.org>
+Subject: [PATCH v12 0/5] usb: gadget: gadgetfs: fix ep0 request lifetime
+ and control races
+Date: Fri, 25 Dec 2026 10:35:35 +0900
+Message-Id: <20261225-gadgetfs-ep0-v12-0-91590e57938d@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,55 +84,150 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224011903.712-1-choam2426@78researchlab.com>
-In-Reply-To: <20261224011903.712-1-choam2426@78researchlab.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Fri, 25 Dec 2026 10:26:06 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd__wc15nDhF2Z9bYrTxe8HvioYkWQa0F1OUXYrB4Gu5KQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rEJ2_m7qjaz4Ah_yHsYfQ_9F7uA2GKJMg91kryqkGDOwEg3e7AuDElfGM
-Message-ID: <CAKYAXd__wc15nDhF2Z9bYrTxe8HvioYkWQa0F1OUXYrB4Gu5KQ@mail.gmail.com>
-Subject: Re: [PATCH v2] ksmbd: apply the remaining byte-range lock checks per open
-To: Yonghun Shin <choam2426@78researchlab.com>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAGfILWsC/33NTQ6CMBAF4KuQrq3pDLSCK+9hXJR2gBr5CUWiI
+ dxdiguNRpdv8r43E/PUO/JsH02sp9F51zZLANxEzFS6KYk7uxwYClQAqHipbUlD4Tl1ghcGUcp
+ YSL2TbCFdT4W7rXvH0zP7a34mM4SN0KicH9r+vj4cs9D7MT1mXPAU8kQlRpFK4FDW2l22pq1Zm
+ B5B/NMgAtfWKpsZbQi/OLw4An5yWLiOc8gSlQpr5Tuf5/kBjniPNzkBAAA=
+X-Change-ID: 20261126-gadgetfs-ep0-fc2255305a75
+To: Neill Kapron <nkapron@google.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Alan Stern <stern@rowland.harvard.edu>, linux-usb@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com, 
+ stable@vger.kernel.org, Jing Lin <kayano050408@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798162565; l=6386;
+ i=kayano050408@gmail.com; s=20261106-gadgetfs-gmail;
+ h=from:subject:message-id;
+ bh=u2tdrcwZTG8QyFAZswZU0tbOpKSEgFo2pDwvo+BNneM=;
+ b=JYAIS4N22TT+cuLMGjoMbUjnPdZILYkv1qd9/MYruipQ7KBw02SWwcmVwQmDEphyaxSVfJFHD
+ CZVjKdxOBFRAmg8PILQLA/lRtB4eZydmBP3DlF62CRXe8aowjPY8OdH
+X-Developer-Key: i=kayano050408@gmail.com; a=ed25519;
+ pk=DtAI52kU3F0sVbAiS4n+5b4UKMnVF398eKHlj3H9KBY=
+X-Endpoint-Received: by B4 Relay for
+ kayano050408@gmail.com/20261106-gadgetfs-gmail with auth_id=1433
+X-Original-From: Jing Lin <kayano050408@gmail.com>
+Reply-To: kayano050408@gmail.com
 
-> @@ -2207,23 +2207,23 @@ int ksmbd_vfs_copy_file_ranges(struct ksmbd_work *work,
->
->         smb_break_all_levII_oplock(work, dst_fp, 1);
->
-> -       if (!work->tcon->posix_extensions) {
-> -               for (i = 0; i < chunk_count; i++) {
-> -                       src_off = le64_to_cpu(chunks[i].SourceOffset);
-> -                       dst_off = le64_to_cpu(chunks[i].TargetOffset);
-> -                       len = le32_to_cpu(chunks[i].Length);
-> +       for (i = 0; i < chunk_count; i++) {
-> +               src_off = le64_to_cpu(chunks[i].SourceOffset);
-> +               dst_off = le64_to_cpu(chunks[i].TargetOffset);
-> +               len = le32_to_cpu(chunks[i].Length);
->
-> -                       if (!ksmbd_vfs_copy_range_valid(src_off, len) ||
-> -                           !ksmbd_vfs_copy_range_valid(dst_off, len))
-> -                               return -E2BIG;
-> +               if (!ksmbd_vfs_copy_range_valid(src_off, len) ||
-> +                   !ksmbd_vfs_copy_range_valid(dst_off, len))
-> +                       return -E2BIG;
->
-> -                       if (check_lock_range(src_fp->filp, src_off,
-> -                                            src_off + len - 1, READ))
-> -                               return -EAGAIN;
-> -                       if (check_lock_range(dst_fp->filp, dst_off,
-> -                                            dst_off + len - 1, WRITE))
-> -                               return -EAGAIN;
-> -               }
-> +               if (!src_fp->is_posix_ctxt &&
-> +                   check_lock_range(src_fp->filp, src_off,
-> +                                    src_off + len - 1, READ))
-> +                       return -EAGAIN;
-What about alternate data streams? check_lock_range() would pick up
-locks on the default stream. This already happens on non-POSIX trees,
-but this patch extends the problem to POSIX-enabled trees. Could you
-handle streams as ksmbd_vfs_read() and ksmbd_vfs_write() do? The same
-applies to dst_fp.
-Thanks for the patch.
+This series fixes the ep0 request lifetime on unbind, setup_abort state
+races, lost completed control-OUT transfers and control-IN copy races,
+event counter underflow, and the const cast in gadgetfs_setup().
+
+1/5 tracks active ep0 requests, removes dynamic ep0 request buffer
+    allocation and clean_req(), unlocks dev->lock around
+    usb_ep_set_halt(), protects dev->gadget_registered under dev->lock,
+    and dequeues and waits (with a 1-second timeout) before freeing
+    dev->req in gadgetfs_unbind().
+2/5 fixes setup_abort tracking across ep0_poll(), gadgetfs_disconnect(),
+    gadgetfs_suspend(), ep0_read() waits, and gadgetfs_setup().
+3/5 saves newly arriving SETUP packets in dev->pending_setup while ep0
+    is busy, while ep0_read() or ep0_write() is copying to or from
+    dev->rbuf, or while a completed control-OUT payload has not yet been
+    read, and replays them once ep0 is idle.
+4/5 dequeues ep0 events before dropping dev->lock for copy_to_user() to
+    prevent dev->ev_next underflow.
+5/5 removes the const cast on ctrl->wLength in gadgetfs_setup().
+
+The setup() callback runs in atomic context and may not sleep, so a
+mutex cannot serialize it against ep0_read() and ep0_write(); shared ep0
+state remains protected by dev->lock.
+
+---
+Changes in v12:
+- Drop v11 2/6 (per-write memdup_user() in ep0_write()); instead guard
+  ep0_write()'s copy_from_user() on dev->rbuf with dev->ep0_copying and
+  the SETUP deferral/replay path in 3/5, and transition dev->state to
+  STATE_DEV_CONNECTED before copying without holding udc_usage across
+  user copies (1/5, 3/5).
+- Reject len > sizeof(dev->rbuf) in setup_req() and drop clean_req() and
+  dev->ep0_req_buf since gadgetfs_setup() already clamps transfers to
+  RBUF_SIZE (1/5).
+- Avoid leaving dev->ep0_req_queued set for 0-length requests so UDCs
+  that never invoke req->complete() for delayed-status requests do not
+  wedge ep0; track 0-length submissions in dev->ep0_zlp_queued while
+  serializing usb_ep_queue() with dev->ep0_submitting, dequeue a raced
+  0-length request before replaying pending_setup, and add a 1-second
+  timeout to the unbind wait (1/5, 3/5).
+- Protect dev->gadget_registered with dev->lock, release dev->lock
+  around usb_ep_set_halt() via halt_ep0(), only wake dev->wait from
+  ep0_complete() on STATE_DEV_UNBOUND, call setup_req(..., 0) and drop
+  the redundant dev->state != STATE_DEV_SETUP check in gadgetfs_setup(),
+  discard queued GADGETFS_SETUP events on unbind, and keep
+  dev->state = STATE_DEV_CONNECTED before queue_ep0_req() in ep0_read()'s
+  0-length ACK path so disconnect/unbind cannot be clobbered and a fast
+  follow-up SETUP does not falsely trigger setup_abort (1/5).
+- Report EPOLLIN | EPOLLOUT (without clearing setup_abort) in ep0_poll()
+  and EPOLLHUP | EPOLLERR in STATE_DEV_UNBOUND (returning -ESRCH from
+  O_NONBLOCK ep0_read() once events are drained), remove the redundant
+  local state variable in ep0_read(), use wait_event_interruptible_lock_irq(),
+  clarify the ep0_check_abort() comment, and discard GADGETFS_SETUP and
+  record setup_abort on GADGETFS_SUSPEND (1/5, 2/5).
+- Simplify pending-setup replay in 3/5 (remove setup_generation and the
+  extra generation checks), allow STATE_DEV_SETUP in replay, serialize
+  replay and setup with dev->ep0_setup_active, clear dev->setup_pending
+  on disconnect even from STATE_DEV_UNCONNECTED and on suspend/unbind,
+  and abort ep0_write() if suspend/disconnect/unbind happens during
+  copy_from_user() (3/5).
+- Link to v11: https://patch.msgid.link/20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com
+
+Changes in v11:
+- Declare ep0_req_queued and the new ep0 state flags as 1-bit bitfields
+  in struct dev_data, and drop unrelated whitespace changes across the
+  series (1/6, 4/6, 5/6).
+- Drop the unused ep parameter from clean_req(), unify ep0 completion
+  handling in ep0_complete() via setup_out_pending instead of adding
+  dev_req_complete(), and simplify the buffer allocation check in
+  setup_req() (1/6, 2/6, 4/6).
+- Avoid returning -EBUSY from gadgetfs_setup() when dev->ep0_req_queued
+  is set so ep0 is NAKed rather than halted, and defer and replay setups
+  arriving while dev->ep0_req_queued is active alongside unread
+  control-OUT payloads (1/6, 4/6).
+- Clear setup_abort unconditionally on generation mismatch in
+  ep0_write(), drop the redundant !dev->setup_in check, and prepare
+  dev->req through setup_req() instead of open-coding the busy checks
+  and request fields (2/6, 4/6).
+- Link to v10: https://patch.msgid.link/20261126-gadgetfs-ep0-v10-0-8add6d9cace2@gmail.com
+
+Changes in v10:
+- Re-check setup_abort and dev->state in ep0_read() after waking from
+  the event wait before jumping to scan: (3/6).
+- Track the active control-OUT request with dev->setup_out_generation so
+  ep0_complete() ignores requests superseded before completion, and
+  check setup_generation in the ep0_read() control-OUT wait path (4/6).
+- Recheck dev->state and dev->setup_generation after queue_ep0_req()
+  re-acquires dev->lock in gadgetfs_do_setup(), increment
+  setup_generation on disconnect and unbind, and verify generation and
+  state before calling usb_ep_set_halt() in ep0_process_pending_setup()
+  (4/6).
+- Link to v9: https://patch.msgid.link/20261126-gadgetfs-ep0-v9-0-81b464c6e641@gmail.com
+
+To: Neill Kapron <nkapron@google.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Alan Stern <stern@rowland.harvard.edu>
+Cc: linux-usb@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com
+Cc: stable@vger.kernel.org
+Signed-off-by: Jing Lin <kayano050408@gmail.com>
+
+---
+Jing Lin (5):
+      usb: gadget: gadgetfs: fix ep0 request lifetime on unbind
+      usb: gadget: gadgetfs: fix ep0 setup_abort tracking and reporting
+      usb: gadget: gadgetfs: NAK new setups while ep0 buffer is in use
+      usb: gadget: gadgetfs: prevent ep0 event counter underflow
+      usb: gadget: gadgetfs: avoid writing through the const setup pointer
+
+ drivers/usb/gadget/legacy/inode.c | 681 ++++++++++++++++++++++++++++----------
+ 1 file changed, 498 insertions(+), 183 deletions(-)
+---
+base-commit: 90d6263e867be7089b3d3323bef8d2accd327c77
+change-id: 20261126-gadgetfs-ep0-fc2255305a75
+
+Best regards,
+--  
+Jing Lin <kayano050408@gmail.com>
+
+
