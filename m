@@ -1,99 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798209498;
-	b=MYGWnxUvN4lpbDN17aq3a0fraL/HrTAWkykZEpcnd7u+ylBOicW1RpM3vCVWDPlLbvH7
-	 EXxpoaLEm/qGp0JZyTgF6Jeed13YVFp2MqBpJJXE1VPU3nHDHJiiyRbJF5QzeimRQrY01
-	 PI5JfUnV0p8BlQKNEmJfNgh2uTHj2rj3vfm94zAMGUFuL8qpeGJmEkkeMYc9puhbl/hEk
-	 q+d5H4cMv43z/EMVfCNsfytt+Hk/3IyvnwEAKUdhJYOPIpE8IwZD5/Ij4QgDE+ErMZgh/
-	 Nf4RS2dkakaKiwlN+YXvruKn++9CD1aa0V81DK0+NLi3APvgESonIq9//YBwZT3OHIA==
+	t=1798210064;
+	b=XVtHiNgfbM5dtp97Tw55Cc3Xc1P+4bBQbX1hTzmkvqEu6rAd0qiRQ3jM4L8j2QgbSoOB
+	 Z2L9exgOIiRfIpRTUDo87ftq9swrmlrVJcRjB2tR+fwfI5ca1MshrfuVmsOYjUzerVFRa
+	 CDizNJd4HDWLulb2FkG80LlTwLg72nppaZVf+hxhZ1d1mm9eBVN7BJuHklbelQpflrPMB
+	 xNHvptq7WYzHI6e6mAE7kKIkephT3x5OJ4DMQvdBSmGBOO39v2W1dJX7ACUichLplkoIr
+	 5vUbJIE4pi/zHGnp3hl3q4vwZkeG5cKYz6CxgXHf8eOlTYa7dJKVYbr9tcCHZieiMYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798209498;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798210064;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=x3gkeSnEVnbPr8X6crnxxuc0wXnjQlpl1m46IbWuH2Y=;
-	b=Eanix2/wwPNJJ11t4y7n6pvdGAKg9psMA6Zv7NrMMLZ7kC+acueGStFHPtDLXkOXdrx2
-	 4z1WS3OEHaPVubSr9ncGHb3PlHt/YP6bLjS3AmdVoVV6aQ5KskDR2W12g6xnKC4OWOWUh
-	 qlzKMSrgPZe9+VnqCVMPMcHjnSlbu9mtuH1i3AYaz0Pgim0VD18Kp+jjTy4uqIPZ+IadG
-	 DQqo6rS8311GikMIW+UkJgigzSo+BxaET48+X3kyFoYu8V/Eql1eicVf2hcvJta2vFz0G
-	 n5D6hG10bJbw2+u3aLnzYlKR6yi1q9CjI3pPgJCNZCBo/KgsHsRH5LqoV2BJwOtDz4Q==
+	bh=JOHpgFOed1drUe7DxB5W1lE5NqSLQKNaVnONDjmMkMs=;
+	b=2+CT/Syns5hfTGg2tXyj1a8V/GoOs3LvYIjna9PNceUbGp2HCTe3NjyisPEUsEFd6Pzz
+	 deVEg3z+OIDlZxkbXoyMFu3FbQHgvR+MrmIffNfHtgatTKc6Z+TLP3tYv8uVAwciIIJ3i
+	 U+YjZEqptCY9AwExFqC0rBl6E5/ycNgNHXytrEPXI0q5d8DzqFa7I0cW839yVMdbL0yp8
+	 ylVl1/Xz8XPBK/DEbLxPNgz3wvJTZWSAZEaKj8k/SwLq83UKaIEEXSP1IlnScKfhGrOVf
+	 L4RSwUodIGWNFN4+GpCJzHyCIsgxBTp4ev+Rx487DD2NqksgQBa/fuJ6/nwyrQdzGrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xUTA+kwd;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PJDhfRXd;
+	arc=none smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EB3B606A684
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 14:38:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EB3B606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C85E606A320
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 14:47:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C85E606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xUTA+kwd
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdd1aca78bso22286585e9.3
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 06:38:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PJDhfRXd
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b90daf44d5so34221057b3.2
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 06:47:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798209497; x=1798814297; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=x3gkeSnEVnbPr8X6crnxxuc0wXnjQlpl1m46IbWuH2Y=;
-        b=xUTA+kwdvswRxGX5jusRc3Ne3Px3NODfikhHMaMls+sy/b2IcwSz2/sTP1Q8YYp7q1
-         vQ7yx+Vp/FSBKhXW5tUSdsSVxVAbJHzER7JgKJBcPhQ/N6h7DDCc6eTfaekmIHfqzdvI
-         cqGHN6ACZwN6Z+04wnqqgB2Jd/H9tzabj0NjW1L4OPsPJbedyRvCC/buFatxu08D2q+5
-         lW1pZToyiQsBIeNRNkXnVQNh2/yHnSu3sKDQ/Eq3RawWExYPKNkNcqgNnQG/zq6XhA7a
-         IBuSnm9hzmWtJJ1aT00R04PpLo+H0aku+g68vlW6JA4eqGR3RtSG+B2xr7jvCf2AAP6W
-         ouWQ==
+        d=gmail.com; s=20260707; t=1798210063; x=1798814863; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JOHpgFOed1drUe7DxB5W1lE5NqSLQKNaVnONDjmMkMs=;
+        b=PJDhfRXdW33Gem6yFEgouttMGkrQHYqVE0I8z+H9ClcQssmUybGSN+F0O8De0YpFcf
+         s8kzOru+vW18a99A1h1wUyBDJLcNhiG0FF0KCMm0Af5wQmPFpkeckHuYC4iCGaUzY3YJ
+         l18kt2RVFUlxVtA2LlwsaepcO1BQbki3kNkF0t9mvtLoxpMqU4LbHZxNl21StlSviyuc
+         imQNUkg0v713U7vIflnMXApAbu1wjW/DjUP+K7H8PTF3F4p5IsszMGiod05VrL+AOww4
+         lgPTivdusfgVsFK8dFHxoTwTGsvq/QXVX7MrFKSx8Kr+I17YPwMI/x422YB34xTWZ8fz
+         3Iqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798209497; x=1798814297;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=x3gkeSnEVnbPr8X6crnxxuc0wXnjQlpl1m46IbWuH2Y=;
-        b=vzL1lZQifwXMc8rPPp41thS2Me0zhYqsvLn+a+jdLVUioM+RCKX1Y0YwpmLvoMsoI8
-         7OXnRCqB9VB1TMwuwtkDSgq4KOdHcFdDhbN0hyNjdgqvzMwfqn94xXv3GpU87ROkVW4n
-         XyUP7RiIEJAhRDIRdLDipo0zwImxZXKq7xkKXxua2EFXXIlhFJLpUxwzRNk37RrrEYa9
-         2Am2ejfyy82kj1LHqlDR+ATqc+Rr8lbJkL3Sb/GLLgkeL2oeh2oOOfgoEb7LmbzNzqp3
-         Dh+T3w2s6nTsYSUGdHf6JUuoxkEFZSZXDQqD4Vsk1LlsHBHsh5+P18smXkD9ew13zB+Z
-         KMjw==
-X-Gm-Message-State: AB4q+uFxS51w8lP9lyXkxowtN/H8B/1WLBJtQAsRY++gT13ODSSx1gxu
-	EobuLMj2uJ/FOY4/iNlJdGNUNdkPF9hBhcd4Ph4y2FtYmsGMdo0JUot/kdJtGK7YR/k=
-X-Gm-Gg: AZFdTZeXs+Q7wDgQirxk4yDoOzELOEAIigr+n315XQBljmz+hvEGQk+w1kezly+YQYG
-	AEJPclI6FHzbVYTXpRYNm2yI2NNVQi8d7E2SEduxXnRJIDV9zKcGEfAJXo3TTbu53BPXf0yFZVY
-	0sEWJ2hO2v8UQVbp8YgjCuoxK7KtfZhZzo+ChbBIuE7GwfDjMFGqIQZJ4D1ur7jmUl4c0OBumv6
-	hQ9rnfonEZIS+7sAwUxgMp3dBBE5ZXFKnYUwwa1OA14TyaadHp/YDU3gGmrY4kshMcMBZGaQR0q
-	D4Hf2XdRb8ubZ7Rzelo2wym0IPiQoelfou1AWiJd/mHqS/Iqe6pBK1iZgQRyzuXcXNsUylUrPRt
-	DDRP6hREsN71DvIimZL+Bl0XRfa7m2xFXekvMqUdK/dRWI+PN+t6ue9iVcZnnpiNJZS0GnC1cBn
-	D5TRQxoaWIwChP0pAU2nl3VGARHI7zpaN4/YJkxPkPue03El84aTNJNyOnd2eR8TxE+BFBgAE+v
-	4MCvdPn4UtpYam4CiOnyiU7WeE8aMoWr38T8da9yGEJQyn1ey/YCSjnt8lVatJAah6Y7k0T9GbG
-	09i8V+njLopl59TgWeYCcv+lQIvnyswEfVDt0C4zk/tna2Mrl4XzPEEnIKtfQZBu+Lo1TEYjk+g
-	qMx8IlplN93JlT7uc7lKuxs6aMv8UCT/EJjSmevyr2gjDJVo/ewmeT9B4EUKYVXZcgT3USCHW3H
-	8aogtepLa+sYGTkccXCuBn+6AWfRqOou+Rn3es4ixjENG7gCwOi9k8ydsJYn7p9BvsM+Jbcirb3
-	cs=
-X-Received: by 2002:a05:6000:290a:b0:4ef:eff8:61f with SMTP id ffacd0b85a97d-4effe8b8e33mr21916041f8f.39.1798209496935;
-        Fri, 25 Dec 2026 06:38:16 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-19f7-25d3-f5b2-5961.ipv6.o2.cz. [2a00:1028:8388:a84e:19f7:25d3:f5b2:5961])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efce5163f6sm33979241f8f.46.2026.12.25.06.38.16
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 06:38:16 -0800 (PST)
-From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: stable@vger.kernel.org
-Cc: linux-wireless@vger.kernel.org,
-	pkshih@realtek.com,
-	rtl8821cerfe2@gmail.com,
-	mehmet.fide@gmail.com,
-	Maoyi Xie <maoyixie.tju@gmail.com>,
-	Luka Gejak <luka.gejak@linux.dev>
-Subject: [PATCH 6.12.y 4/4] wifi: rtw88: usb: reject oversized RX packets
-Date: Fri, 25 Dec 2026 15:38:13 +0100
-Message-ID: <20261225143813.23176-5-pepe.schlehofer@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261225143813.23176-1-pepe.schlehofer@gmail.com>
-References: <20261225143813.23176-1-pepe.schlehofer@gmail.com>
+        d=1e100.net; s=20260707; t=1798210063; x=1798814863;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JOHpgFOed1drUe7DxB5W1lE5NqSLQKNaVnONDjmMkMs=;
+        b=qTFRLndCVKeVV47RuD0y69ojuN1hLgztFuJAMY9cCJXbexr8YC3618w1v0thO/kTgT
+         qIgt4HRClqMifyiCa82i3KVn2Wfo7T/bOHAxg+I+n7QS8lTr8pKymSqIOgFzpQoK6cmW
+         0oW4A7t0uq4GNc/wnr84+1W/HbFhnXSyYO9/uM3WtfWkYg+j1oIfLW/RT2OKdpSs/UII
+         quPjwh6PavBYSy+C0yT/IpI/l1x9bNeRMpJHGxfDZKtQg6fKJLfuVoZp05N7o9qK6D6m
+         6Gsx6PgqHCy5YRtYc144ndB7m74/fdv/s7yKhps6fKZPMFgSBzL3B6ob17wRF6ijT31S
+         i3Vg==
+X-Forwarded-Encrypted: i=1; AL+hErG5K0o6vUWkxXPyZKCncRmPk4o64LF5Ad6/LD7X/QSrkD4xwWDwazcaA/TuktYhdzflrzJBlb0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGxVtY3DHqiozKbkxm952vxBLNkh2J3pKjIUtkIJrGC9Qy++kWg
+	2M4ar1DuAfVT5Iwr9r07SrS0oxztwPfbVl6tMLKXbL4aJVp3sFd3tk1h
+X-Gm-Gg: AZFdTZdfNiZ+Pj7cr4kxDStC3F9PhplDbdX1Ahj9nOjyMpLUJWBbneE4Z8DxOkYoXKL
+	Q+h7mtAcKixmtfqHCSVrnPM7+HYeThNa6SS2q5r6KhkIcnjyhwG0aUGbvXgGpJpyR+FH/arG3ZR
+	KxkT/hqWiIhhpf+77QNBE+cBLgnrQu6pRQ/7seeokKHXy4iALaqKD8OevwsXgp0qcPV6zeOoYsF
+	gfxuqM5X0rEdrdzy9XKI03nWCU1/9kBGoGQRy+QgDnzlHUPCd5ziMHXlXIMiOHjOr4MH4LhwWnG
+	reyoyt0VG2fJzeGlReZJmlC2B6JZVUQWNLrpshEB5VVpa/w61IU4+s0qVAMj7NP7cCWIYvXXLAt
+	n65+D0mnQ6tCJY8N912Um4lzYCLJHOghNVakeNcFalXQklKPL2ucf7DfsX9DV9RU/v1tV1zeRcy
+	fy+OIeauFEZD9Z3EZkoCir6dLA+0dhnCd0AWyZlMILHi6VQtrt0SAzgzOmOXqQoDAe4SK1Zpcpa
+	cPEaDxjTZ8gV0D7x2LLaYnoN1eTEl2tn0dTJSMXdrMjUDrnrJG05z3B6OrY3B2hssnefLNwU/FO
+	3fxig+9JOP4J/DjAoH9A3BXQQExlq688WIQICpaIQwbw75MgvF2I5S/T
+X-Received: by 2002:a05:690c:e3ec:b0:8b3:8c44:26df with SMTP id 00721157ae682-8b9192629demr47583887b3.34.1798210063164;
+        Fri, 25 Dec 2026 06:47:43 -0800 (PST)
+Received: from jdoh-CompSec.. ([141.223.124.60])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2ecff74sm91024367b3.25.2026.12.25.06.47.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 06:47:41 -0800 (PST)
+From: Junwoong Doh <jdoh.kernel@gmail.com>
+To: Ilya Dryomov <idryomov@gmail.com>,
+	Alex Markuze <amarkuze@redhat.com>,
+	Xiubo Li <xiubo.li@clyso.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Jeff Layton <jlayton@kernel.org>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Junwoong Doh <jdoh.kernel@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ceph: fix early return in queue_realm_cap_snaps() if capsnap alloc fails
+Date: Fri, 25 Dec 2026 23:47:06 +0900
+Message-Id: <20261225144706.3042936-1-jdoh.kernel@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,51 +102,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
+queue_realm_cap_snaps() walks realm->inodes_with_caps. For each inode, it
+takes a reference with igrab(), drops realm->inodes_with_caps_lock, and
+calls ceph_queue_cap_snap().
 
-commit 2ca95fcd555e2c1732b0401204f7ec3220813e87 upstream.
+Before commit 1ab36c9dfa01 ("ceph: allocate capsnap memory outside of
+ceph_queue_cap_snap()"), the capsnap was allocated inside
+ceph_queue_cap_snap(). An allocation failure affected only that inode, and
+the loop went on to the next one. The commit moved the allocation into the
+loop of queue_realm_cap_snaps() and made the function return on failure.
+However, returning from inside the loop causes two problems.
 
-rtw_usb_rx_handler() checks pkt_len + pkt_offset of each aggregated RX
-packet only against max_skb_len. If a corrupted descriptor claims more
-than the bytes left in the URB, skb_put_data() reads up to about 11 KB
-past the received data.
+First, the inode reference is leaked. The reference taken by igrab() is
+kept in lastinode and dropped only on the next iteration or after the loop.
+The early return skips both, so the inode stays pinned and can never be
+evicted.
 
-Stop the walk when a packet does not fit in the rest of the URB.
+Second, a single allocation failure now affects every remaining inode in
+the realm instead of one. ceph_queue_cap_snap() is not called for them, so
+data written after the snapshot can show up in the snapshot.
 
-Found with a CodeQL-based static analysis tool that we are developing.
-Reproduced in a userspace harness under AddressSanitizer. Not tested on
-hardware.
+Fix it by retaking the spinlock and continuing the loop instead of
+returning. The reference is then dropped on the next iteration or after the
+loop as usual, and only the inode with allocation failure is skipped, as
+before the commit.
 
-Fixes: e9048e2935f7 ("wifi: rtw88: usb: Copy instead of cloning the RX skb")
 Cc: stable@vger.kernel.org
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
-Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20261128055454.4121906-1-maoyixie.tju@gmail.com
-Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+Fixes: 1ab36c9dfa01 ("ceph: allocate capsnap memory outside of ceph_queue_cap_snap()")
+Suggested-by: Xiubo Li <xiubo.li@clyso.com>
+Signed-off-by: Junwoong Doh <jdoh.kernel@gmail.com>
 ---
- drivers/net/wireless/realtek/rtw88/usb.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+Changes in v2:
+- Change the subject.
+- v1 adds iput(lastinode) before return, but it only resolves the first
+  problem, so remove it. Retake the lock and continue the loop instead of
+  returning, in order to resolve both problems. (Xiubo Li)
+- Link to v1: https://lore.kernel.org/all/20261222062729.1905662-1-jdoh.kernel@gmail.com/
 
-diff --git a/drivers/net/wireless/realtek/rtw88/usb.c b/drivers/net/wireless/realtek/rtw88/usb.c
-index 4ac1dc0..27304d7 100644
---- a/drivers/net/wireless/realtek/rtw88/usb.c
-+++ b/drivers/net/wireless/realtek/rtw88/usb.c
-@@ -705,6 +705,13 @@ static void rtw_usb_rx_handler(struct work_struct *work)
- 				goto skip_packet;
+ fs/ceph/snap.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
+index 895968ab6a1f..bc7dd20fd738 100644
+--- a/fs/ceph/snap.c
++++ b/fs/ceph/snap.c
+@@ -749,7 +749,8 @@ static void queue_realm_cap_snaps(struct ceph_mds_client *mdsc,
+ 				pr_err_client(cl,
+ 					"ENOMEM allocating ceph_cap_snap on %p\n",
+ 					inode);
+-				return;
++				spin_lock(&realm->inodes_with_caps_lock);
++				continue;
  			}
- 
-+			if (unlikely(rx_desc + skb_len > rx_skb->data + rx_skb->len)) {
-+				rtw_dbg(rtwdev, RTW_DBG_USB,
-+					"oversized RX packet: %u, %td bytes left\n",
-+					skb_len, rx_skb->data + rx_skb->len - rx_desc);
-+				break;
-+			}
-+
- 			skb = alloc_skb(skb_len, GFP_ATOMIC);
- 			if (!skb) {
- 				rtw_dbg(rtwdev, RTW_DBG_USB,
+ 		}
+ 		capsnap->cap_flush.is_capsnap = true;
 -- 
-2.54.0 (Apple Git-157)
+2.34.1
 
