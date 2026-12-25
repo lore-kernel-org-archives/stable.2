@@ -1,54 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798165697;
-	b=tFxLXl9oEjf5nVRVFKnNBJ4L4cmy3B8+/Nwi02xmN8nejUq3wNiOqChBQ+39wkrBKci4
-	 x29V+M4JBmIktX4xGsCllaXmFGmmIG/AhtaHkB4ELcRn6v/jrTLSv78MDy+ge1Muq7iR+
-	 Sw79l3Tutb7Nhj3oa6b9jxO0cnK3ExVIUL5BcCGMjVG+MTPqoLYQf9asFa0eb23gVIp8I
-	 7r0TA0ubU0Z9DYtAmDI3Jbg7sSDWslazNPUfL9XXecAPw2MUGANR6uXRLpB3qAIL1M2On
-	 nGY063ZHdorEDDdV2m7PpAD+1f6LAs/5p2ycpQiyAuxnT/LQd2Ogc/ovmswsHmVzxCA==
+	t=1798166048;
+	b=2xj/k496R45FeZ9yxHrJcVMmxHByMKS5A44GxVB5OYNtddTjP0UBoWvbjEEgaFmSggE5
+	 b/UIdmtJQRTwSgI4ChwryU0uwau121/z63Ate4f7hIW+hVS4PSexz25H2stCvwBmmqvrQ
+	 fvjsfrRku0/LMcDJr9sHIttLC15YprPn4rLV+gvuaY2jlrCLLmsNJZ6HRrV6Awi+ligXB
+	 WAYbmi0PPTAS6tUo3094PwDNueql1u2dnGSuhqV+rN6YD8VJ0W5f75hbVNi0yjg5Hm91T
+	 rh9TnEOS0MgCag6uXSN2vjmwJtDreWzafSvWRiNaG1Gjz1LaklajarJYS09i5Hr/GCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798165697;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ipEFaqp8+OfnMcUwGZhTzGjMMrkK/gPe+ZJMiUdmx/M=;
-	b=UA5ptRJ/ZC/YKToQF1ZcmURwRK2zoy3mDxyz/Z8aXYlUYCa+B3nxFNU2l+V0fa5XF/a0
-	 7ezoBQQAgjqwydw+9cmJPO2t08Z39QSjYZdKXBmuWlqv8z747sQA5tBtwKaTKJLPLn91t
-	 BuwKMuWW5LQPYqVAX6iCZetnvlc33DKPwpomJ6Q0memwtvIvX4bf3pZqo6ytB/Pgv4K6S
-	 szFnGKH7G0WOz8GyhxWHn4vFBgfsL9S9VLGlK6HCH82p47/QR9H+UmvIEjLq3UBaa3v6j
-	 QZzAxZN3Rt8HV8vetDlwHgWKpPDcsiF1FOCZ6IqSVNHbNMDWvBm32h1pZFvgGt2N14w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798166048;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Xw+/7czkyu6R4O6BE1kvxDR9kp7caXlukN3+ZGyO05g=;
+	b=WJfhLLQ4EfMP+ESxHddo4puF/HahwEqOIbXJ8/m7Gl8q7kmZ+stXCn3Anf1uiWrYv2Tz
+	 3HOp6135OuSWZo1fsXAysQ1oHsLmiUpwr0Fm+d2OKtNU9zpoy/2Mjp9H30SJoGyXoRX+i
+	 E8Bnz6iYgndQbosn/khDiw2fBDxVDqfsK9Lz6NWxaqDbIFQgRI3c/h4ekiIrf+RX5msGw
+	 ZBinffgw1TA3twLLiYvTi+0eijACWsTws79NNwl5mC4jLwBmUP2uY8pou8Rmg3It9H+lm
+	 rC1tUv+eoUFbohvzSN8h1YFSrNQ+MlUdozvWJzojyHIxAF5vPW/l0CFy9G9dFzkzB9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KaYkU6uv;
-	arc=none smtp.remote-ip=95.215.58.102
-Received: from out-102.mta1.migadu.com (out-102.mta1.migadu.com [95.215.58.102])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE63606A31F
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 02:28:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAE63606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KaYkU6uv
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=fbTZozX2she3xAGPlluAzU5uL3IwH5JwuLR3qtkI/Dc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798165694; v=1; x=1798770494;
- b=KaYkU6uvjCpsiXaJuOTyfWifzfSznwhyDb+F0VH+Ux7GUVEI3NDx1XyndAvrG4/OzPC2N8Cg
- f+fFhD70/lHwcatD/LFZkUy4ewvtGn9eJsoG8eG+/V1KAPjV7F0ZrYxPsaaCA8zYgtBcx0gdWJo
- Caaa8Hgw/y9BK5Jkq//AlnnA=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a84e41471de603d6;
-	Fri, 25 Dec 2026 02:28:13 +0000
-X-Mizu-Trace-ID: a84e41471de603d6
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <e665cd56-11e4-4f52-9b3c-33f5f95ffbab@linux.dev>
-Date: Fri, 25 Dec 2026 10:28:05 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8974606A320
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 02:34:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2CDE1F000DE
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 02:34:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798166042;
+	bh=Xw+/7czkyu6R4O6BE1kvxDR9kp7caXlukN3+ZGyO05g=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ayEfiXeTsDs8n44r0f2zBp861u+Dv+R1oXQxsR4bzw6Lj5CZ2Bnprx8cJaycGzraB
+	 wHJzKOMBLQjDKv80ANLAz0lP4l/r14tD82wac3zqXx1kwdYm0wte7fPk4rFd4umywy
+	 P5mj2SDlTgNtHjNGPU+y0NihXbbQ094hDzyDQEUabcDTKihzAZ94ijEPTBMy02RD4l
+	 Ns3f8gYKzda2Q3/qpmQFwagLh25oF/rtFINeOUBK0Uspm6xhPYgZO0gtd5hsqczLAW
+	 8G18p8Po/v8gvyHeGccb5cJeSnb7Etym1AS28DsX9y6O6lBE3rt5vmkuHBJn6EEF9M
+	 k/z+ftoShJU/Q==
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so3995836a12.2
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 18:34:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHMHatAfftYLse/Qf2I1IMo4O/Lm9Y6gG1herznzIBEBo5kMRlfel7whaSTHgXuvr24OhYwd8c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGyDcj9rY13HpAbj+7skTw6Ch6/skhfxZT1iiryb8QECjMiUvyN
+	Ib2bJX6QSun+YlNRvc5sIk53jGq8IGMAPzDd9lxonIfk0a+HtBuXtRCTSzhv9zDpP2qdAwFCvKu
+	wekuyLX9Tg0lyUJRKCupjbNJrs0OC2Uw=
+X-Received: by 2002:a05:6402:241d:b0:6d1:c40a:d1b6 with SMTP id
+ 4fb4d7f45d1cf-6d2ffabd32fmr6382366a12.31.1798166041334; Thu, 24 Dec 2026
+ 18:34:01 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,77 +56,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] net: initialize ICMP error queue opt_stats
-To: Weiming Shi <bestswngs@gmail.com>, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A . R . Silva" <gustavoars@kernel.org>
-Cc: netdev@vger.kernel.org, linux-hardening@vger.kernel.org,
- bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
- co+beaa1ed2d7aaec16@bugs.sh, Ido Schimmel <idosch@idosch.org>,
- Hangbin Liu <hangbin.liu@linux.dev>, Xiang Mei <xmei5@asu.edu>,
- stable@vger.kernel.org
-References: <20261222190014.1231546-2-bestswngs@gmail.com>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <20261222190014.1231546-2-bestswngs@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261224102628.1988111-1-luciano@lucianonery.dev>
+In-Reply-To: <20261224102628.1988111-1-luciano@lucianonery.dev>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Fri, 25 Dec 2026 11:33:48 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9VOXG75A4JxD=97O_yr0uVmDhbTbiMN-we6Z5TG1sN9A@mail.gmail.com>
+X-Gm-Features: Aa3M54phYgy7JvqCRG7-UC9K5g2W9FhU_pweK_87o43QvaONXS5uwsX51N8rE10
+Message-ID: <CAKYAXd9VOXG75A4JxD=97O_yr0uVmDhbTbiMN-we6Z5TG1sN9A@mail.gmail.com>
+Subject: Re: [PATCH] ntfs: fix mft_zone_multiplier being rejected on first mount
+To: Luciano Nery <luciano@lucianonery.dev>
+Cc: hyc.lee@gmail.com, liubaolin12138@163.com, ntfs@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-
-On 12/23/26 3:00 AM, Weiming Shi wrote:
-> ip_icmp_error() and ipv6_icmp_error() clone a received ICMP skb before
-> building its error queue entry.  skb_clone() preserves the complete control
-> buffer, while the IP receive paths initialize only the portion aliased by
-> sock_exterr_skb::header.  The two functions initialize ee, addr_offset, and
-> port, but leave the final byte containing opt_stats and unused untouched.
-> A TCX classifier can leave bpf_skb_data_end::data_end across that byte,
-> forging opt_stats and making __sock_recv_timestamp() pass skb->len bytes
-> from skb->data to put_cmsg().  For a non-linear ICMP skb, this reads beyond
-> its linear head.
-> 
-> Use memset_after(serr, 0, header) in both functions to zero everything
-> after the saved IP control-buffer header, and drop the now-redundant
-> zeroing of ee_pad and ee_data.
-> 
->   usercopy: Kernel memory exposure attempt detected from SLUB object
->             'skbuff_small_head' (offset 72, size 59964)!
->   kernel BUG at mm/usercopy.c:102!
->   Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
->   RIP: usercopy_abort (mm/usercopy.c:102)
->   Call Trace:
->    __check_heap_object (mm/slub.c:8146)
->    __check_object_size (mm/usercopy.c:258)
->    put_cmsg (net/core/scm.c:276)
->    __sock_recv_timestamp (net/socket.c:1061)
->    ip_recv_error (net/ipv4/ip_sockglue.c:550)
->    udp_recvmsg (net/ipv4/udp.c:2034)
->    inet_recvmsg (net/ipv4/af_inet.c:896)
->    sock_recvmsg (net/socket.c:1159)
->    ____sys_recvmsg (net/socket.c:2918)
->    ___sys_recvmsg (net/socket.c:2961)
->    __sys_recvmsg (net/socket.c:2993)
->    do_syscall_64 (arch/x86/entry/syscall_64.c:94)
->    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:130)
->   Kernel panic - not syncing: Fatal exception
-> 
-> With HARDENED_USERCOPY enabled, the reproducer aborted the unpatched kernel
-> on its first packet.  With runtime usercopy checks disabled and KASAN left
-> in report mode, the same recvmsg() returned 59,964 control-message data
-> bytes sourced past a 704-byte skb head.  Beyond offset 1,024, 58,932 bytes
-> differed from the prefilled userspace marker, including 6,288 nonzero
-> bytes.  The patched build completed 2,000 packets under both configurations
-> without a forged SCM_TIMESTAMPING_OPT_STATS message or sanitizer report.
-> Networking selftests were not run.
-> 
-> Fixes: 4ef1b2869447 ("tcp: mark skbs with SCM_TIMESTAMPING_OPT_STATS")
+On Thu, Dec 24, 2026 at 7:26=E2=80=AFPM Luciano Nery <luciano@lucianonery.d=
+ev> wrote:
+>
+> Mounting with mft_zone_multiplier set to 2, 3 or 4 always fails:
+>
+>   # mount -t ntfs -o mft_zone_multiplier=3D2 /dev/loop0 /mnt
+>   ntfs: ntfs_parse_param(): Cannot change mft_zone_multiplier on remount.
+>
+> ntfs_init_fs_context() sets the multiplier to its default of 1 before
+> the options are parsed, so the check that is meant to refuse a change on
+> remount sees a nonzero value on the first mount too, and only accepts 1.
+>
+> Do the check only when reconfiguring, and compare with the value the
+> mounted volume uses.
+>
+> The bug was found with the help of an AI coding assistant, which also
+> helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
+> Opus 5.6 subagents.
+>
+> Tested in QEMU on an image made with mkntfs. With this change the values
+> 1 to 4 can be mounted and show up in /proc/mounts, changing the value on
+> remount is still refused, and remounting with the same value or without
+> the option works.
+>
+> Fixes: 6251f0b0de7d ("ntfs: update super block operations")
 > Cc: stable@vger.kernel.org
-> Reported-by: <co+beaa1ed2d7aaec16@bugs.sh>
-> Suggested-by: Ido Schimmel <idosch@idosch.org>
-> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-
+> Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
+Applied it to #ntfs-next.
+Thanks!
