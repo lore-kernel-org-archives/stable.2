@@ -1,141 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.208.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798235742;
-	b=xD0bRwiibPFbKXg6wiaeVod4PyUZbRN+bRx7orP+GlZYMMTArwFs9WzzvextNYdzhHh9
-	 3QSUuz9DrPYUXBd7hnl4OqkwJ6uQG1gaBRU+ZiA75yS87iSKHxZrZlZdeXuTKWq7Hs09u
-	 nAdiD4JShU1gPv3OXu9v0O7MoseomTXF6RhEYX0H8+2kbZCFkMujOH0q4pkNJXtXtM1yn
-	 UhMt+V+Us981NRR6TRwSyiOaDU0pzKTpJchmGBAM+OeBZpI+6P/XkIQkpTRZvwf5qiS7/
-	 3C1Zym6L53VQuBPlYNLBbTM5FrRO6y7FQuulKVurZQ9QePOXIUluXF1GTKVY6dy5rcQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798235742;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=9JIjnn5FkzJP6Mry16643PYWhAYLt+p7ZgwZtFDJ1dc=;
-	b=3D/0nOs7KBYaNHcnOYPOgOBc8FR7pQc7Aa+BF+75I3GDT/Dp9mY2nb+zA7ssKrL8nrol
-	 KlTvC0bJieoD50rsPmfasiUeIZLMf9ekXH/ViL83pNzAfuBSoW/JXSqlE2EtnOL+Li/Jc
-	 wi4c2QEnhxtsE5n6hpXRVamYxehv6Xbx1Ve3IJhbuo+0flVpUrAdqZN0jLZXlpXHhNZ0t
-	 avvu3lSZZpJIjL46JfV+1T9k8Vesi2ZTWs/WqRqjcEOm9GtVVXkOLCJzkNRuTdG3v5UFl
-	 +LlW1Ayze5pfdK6sV/L+KbutkIY1Cm/umF1I5Wb2ti/+YF5egYviUrdIXLVCUpR2rYw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arescorporation.com;
-	spf=pass smtp.mailfrom=arescorporation.com;
-	dkim=pass header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=WUYxu57Z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.208.41
-Received: from USG02-BN3-obe.outbound.protection.office365.us (mail-bn3usg02on0041.outbound.protection.office365.us [23.103.208.41])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798235802;
+	b=CTRYcECTdAIuejnPtKEc7jI6C1sN0XYsoSKq1n0STXUtQlmCvE3XuY0QrhVv4weU3NJc
+	 tcQdL7cy9wYcXzYB0NMe141yirUp+EY3RWGTEW0yMF8ISxK9zwPKYX6TsSutTzfimYofU
+	 ztWq3wuCi3WjS8/qe/ritBtKEnZNGddvdQt4ykCfj84bHwblzWfQxxjcUa+efo7hoT1Sg
+	 ZezhV/XlXWSAE/VO4liaN494InDeCK0G/Bh277U7P9WChutXAhmq/CWV59pi0TvIzl/GP
+	 nl1p76h2oEbHwROLhp/qdO/wVAX6CtIJh32XJlGBbE1EIJJEWZ6WyZOURh/QZbsyy/Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798235802;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=/CDW5emPrZ7Iw4r6hlfbPDeEuqZQg/8E5q0BEzqDrcM=;
+	b=G+SXUnpDbAECQjrv7X3FJdmqoGdHI9LroyNivdKYAeSxPSCfzt/o0fxHLfgu1BE2ucMO
+	 Bb54qHvuMaCwMhnliUUN9aE5ZGBu4nOZFdS5kDyTkrZEnyhqVTQQfaw9rmHNhHSvL3fBH
+	 fUmdfBjWfbR5wt9AIAjV4oBBPfeznxdri8i9loRXLnbTM3utAkJ7qgmTbmz6f9bgsWs6R
+	 TE2jqN5Q2sHgdh3eZCp8ays0LdsXYFbgP6dV9PkCYeP1dmuT4bPC1FXhwxajPI98bo/4/
+	 V9aUPQiW4pqmJ0G1dRnosPsdI4dWNtiZRy5+TBjk5QGcoz70p9lDxF9bxgRzoqy+Hvw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K0Nn27xN;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 356CA606A31A;
-	Fri, 25 Dec 2026 21:55:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 356CA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arescorporation.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arescorporation.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE3B0606A31F
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 21:56:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE3B0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=WUYxu57Z
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector5401; d=microsoft.com; cv=none;
- b=fqMmzkZjFt7r53YCwcZ+oRbpzIJVzwGEKbboKZEG/ZQ75p7b0WPrGxPZ6gVTnX9KB5AXtctOiQGOGA3E+2KLfayhbu19a9pmbaFjU/5SC3dHSR6OaJnV0ozT0K6WtpTulU+qqjYYwhD6l1NBDZYU4NdY4wPEQokAZtz7AB10mfxz7dDfgiqgQnidDCViKIvN5AdGDfAI/J7B5jUaETbI6x6HcJ2op7Q4wfsVnAM5Fp5AG5bKmY24dh6FD7HSpyt7Pno+VcU+ntp8/w4AMQi51knCpRI7OoPGW8zCHuN8OS+tcqXMX/a7szLjj2/jpoZaWA5gkcYTvobmZvt/CazteQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector5401;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9JIjnn5FkzJP6Mry16643PYWhAYLt+p7ZgwZtFDJ1dc=;
- b=wuXYY0dOLRDa7+4e2cPKTpbTUP1sh82wz2tj8G1bKRKsKcrNKSLoMwIa1x6nACMWgIq/rVyxzeVyz8lYalOJ5HKWo3nwUsGQkBYxBTPR20z9bYx7K+7ltN9LG+P4PU+rn4FXqg4YoXPJ/0jRNcO1ZTisZx7ffp17beGNWGpdmFkQKuG7gggXAdlh/Fx5jYXaVpXvVnDkZcbIiattCcc/hfz/AO7AI85OLf7mNVNvNQfXH+98qQbHUv01ZZ22wgTU0ibuOPipHbJyDuehYKFHr2mU+cxQm//fVT4GlQExzytvl/ZNT6G4ZSNkdyaPybAeQ37aY1i2gXiqXMOiz/8AdQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arescorporation.com; dmarc=pass action=none
- header.from=arescorporation.com; dkim=pass header.d=arescorporation.com;
- arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arescorporation.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9JIjnn5FkzJP6Mry16643PYWhAYLt+p7ZgwZtFDJ1dc=;
- b=WUYxu57ZBr7EJv7Vodn+r7y8Pk1H1RTSD1ZcZsweFv1Qp3Xiu9XDqkSk4NbTFPTq6Zw7jZWCSKSWVPPpF+WlIJtHr88pWmRmGJgui3c/Un2EVZTTO6bjNJF8esuLbLiorDLmBCQkQs5WzX9boaeXCpCbe+JcV2EX8Pqj2GmrOLnQfjBlVaHH1TaR/BobcpmZqSUp0CIc4IHf3jqp1ddjWow/ioIavVd1ORjpAnqCP++f8eL1/0cJDp2gQZkbsEAIlCQGkP+Cndglc7q4nkFnw+PAwiywh2J9NmoiuQ6cw+vQQ5QcC1lDc7wUTvFbSkNOuLlkxYaTmMNmPrGYjJERUQ==
-Received: from PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:18f::12)
- by SA1P110MB1518.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:196::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.22; Fri, 25 Dec
- 2026 21:55:35 +0000
-Received: from PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
- ([fe80::b13:b5ad:6cef:718f]) by PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
- ([fe80::b13:b5ad:6cef:718f%4]) with mapi id 15.21.0709.020; Fri, 25 Dec 2026
- 21:55:35 +0000
-From: Daniel Owens <dowens@arescorporation.com>
-To: "stern@rowland.harvard.edu" <stern@rowland.harvard.edu>,
-	"gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
-	"mdharm-usb@one-eyed-alien.net" <mdharm-usb@one-eyed-alien.net>
-CC: "usb-storage@lists.one-eyed-alien.net"
-	<usb-storage@lists.one-eyed-alien.net>, "linux-usb@vger.kernel.org"
-	<linux-usb@vger.kernel.org>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: [PATCH v2 2/2] usb: storage: freecom: bound status-polling loop with
- SCSI command timeout
-Thread-Topic: [PATCH v2 2/2] usb: storage: freecom: bound status-polling loop
- with SCSI command timeout
-Thread-Index: Ad2UupTIB0XE6PK8SZCtxIGn8VYc+w==
-Date: Fri, 25 Dec 2026 21:55:34 +0000
-Message-ID:
- <PH1P110MB13631DF74532272617BC488ADA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=arescorporation.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PH1P110MB1363:EE_|SA1P110MB1518:EE_
-x-ms-office365-filtering-correlation-id: ca4f770b-cc91-4063-c7bb-08df62d1cdc5
-x-ms-exchange-senderadcheck: 1
-x-microsoft-antispam:
- BCL:0;ARA:13230040|41320700013|261223233116899003|366016|1800799024|23010399003|56012099006|6133799003|261028144727099003|18002099003|38070700021|261022105027099003|261102123227099003|261022075727099003|261009223027099003|261021121427099003|261026140227099003|10067099003;
-x-microsoft-antispam-message-info:
- jX3uUgDlBWtSUVA5Z9Nt0ptwacwCnghBJN7UeO/AoI+09h5JHwWreZCdz8X8iIHNNmHePPOGzoIQDobPwTQxikreKY5qv7GxrPfoGzG6XZe2a9/Tvy4EPDEZIcgWIfNpRFqcSx+d3/rYiGMWRMWW4F3hMuy7hcpt2cMHkKdfUkrkfxUvI+FsorQpIKv1ndfZ9yEdP8hvQ5R7rSzAbx4akBFN9BXUuYBeI7PfDb7QudWZy0HGeRCJE4p2s5ZEwRg6m1bFpjWwQoahy4zNOst+wDzB9+9C/BxjHkRi9YkHvGb0Yfc6Ag4Hj2034e4zXfdQCsb/8jEuA70h6YnXDkmhkwhn92NMsLX7vUCCWvpdVMMpzkwRN1/bp7OXz0n8LJIbxA6szurr0jm6wrNq7/wFBZe0An7Jv0OqzHmUtgmCXjXAW9WuQ/auqnT6fm99mmP9PnZHeMENrCB6fVIqqDd+z8B+OC0b/0MYEBvx3sMO6YTXNp5XaXW5XFoTF+cYLwERzA7sMNsaVADrPImmIGsjvypxuSoAGUmIYIOG9iSaV16RHW035FmwpQJ+7ac/luQ0aAs/UPiwE+OZJ8+LZY0Vm5fWgh0IXEGo5dEYr+oMfwPyspSSs2IgRrzi3CnfYAF7K1T0mq018LuHUsC6YD0m/q+zXV5tgJpJGjxr1uEO3w10pu3ggGMRp8Bmvz1F/+cZ6nuGAy9WQLCb7Zkyet7cTPWDDzftu0gJ5ShwCpIpoYs=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(41320700013)(261223233116899003)(366016)(1800799024)(23010399003)(56012099006)(6133799003)(261028144727099003)(18002099003)(38070700021)(261022105027099003)(261102123227099003)(261022075727099003)(261009223027099003)(261021121427099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?J7csyrW77J261/uaLvyG5mPM3TiMaQMmKcOIzun4wAPnJOI5w6hEfgv5VErp?=
- =?us-ascii?Q?juJO/1mfOdPJiLpA+PpxRImgAlDqobKvZAGXwAMDmng1cRzwijx+k+JprKkz?=
- =?us-ascii?Q?D3zTUg2bBansAXp6aw9F9dOLWVBGnBd+JdCcJ2BIN2bHnLG/gDQ2av06pZny?=
- =?us-ascii?Q?v7uFkD+j0hasGuXpjIRmasYfp37XEb5bLwVAYJOx22LH3AxROA85X87uFisG?=
- =?us-ascii?Q?Xktn0gWgRa3qZEbcHp44cKsysw4KLMYbTHx/WiLTsw1XXRdDWxFMQIVUTF1I?=
- =?us-ascii?Q?amqHf9ZC1edDSPRLVVMVkziZEp5GcazI3XX0bOKnzrE3uihEhJ9ddWVVjszP?=
- =?us-ascii?Q?zWz57To2vqb2am1bsiPxnE13Og15YcxySBLPkS6o2mSunwsWNpnMLtEmBJqP?=
- =?us-ascii?Q?rLFEqzuvcEcr/wFReF2yBa2jstucHZWH/9sZcbza4KRXRODGWlVT4fQSt7oi?=
- =?us-ascii?Q?rjOrUjO9TYLsmEnj4ZVGzjVoW2WsnX5ipxibB+S+tRznNrdGOYot73d/WFQI?=
- =?us-ascii?Q?4u6PqNk7OGn5x+alFJL6ySikW7wGHXiFAtwikzNx4HaLurRY2xdUNQ2k/qT+?=
- =?us-ascii?Q?IfOyGvqBHIRoaALd6MmQtoHT6xouRrwr0PMOISlT8wYzH3L003PNpYSKPEK6?=
- =?us-ascii?Q?Z25PgZ7jJOTDluclhbpV8nbFhmgW1ONhuRnDGfAMJslL1JH/ed+W5VHKU34U?=
- =?us-ascii?Q?I+3wCBwj5JPBy1+JviDvusR6c1dHmUTeHCRwr3KEXa8nZMHIlFdD9R4E1gVU?=
- =?us-ascii?Q?ogGKuP08Vd6eg6JOLk9AJtYIOWQ64sv1BNOAMRssH2hUQTBQFDul3zGk9rCH?=
- =?us-ascii?Q?AVTEHuDRj4h+6bW/berjZbyGP4Wr66IoW+pi/V5xtId+05ZPovsP/6iiFrGm?=
- =?us-ascii?Q?JDNtB8G/6KcW3qWZWufWxvj0RFqQbprQ5R4DIt9Qm3n6l9TO1ZYkxZ0wwmRP?=
- =?us-ascii?Q?SBCX5F/BW9X73BfbZR17vnFWIZKnGoJw1ucB3PN7zzliyeN8YCK2ifUmBGiH?=
- =?us-ascii?Q?oNAGIaq9Sx88r5laFI2xPUD+tURl0Ky6nbUeNCXpUf5RY/ZBEDWl1hlK3eCZ?=
- =?us-ascii?Q?KzSF86GcgLbj4XEjStry0z5fVVGOBELJbo2vYVnhV0jK8ColnpCjIXFXfTsH?=
- =?us-ascii?Q?hkiG3kp780E4PWand23PEVgqaom5f7DqHgEFuVh3dlKUr8Cu9N36RZefcHw5?=
- =?us-ascii?Q?kTG+N50Lg6uXN2fmViTspfZ+iNHxnW+1mufkJ/WN+opisIdPG6/dX75cXl3U?=
- =?us-ascii?Q?KjLAie1o8NAH+UPVRKP0XYN7yl/X9FT265ZC6rKnzi4ZkUGbkJJF/547c7wo?=
- =?us-ascii?Q?B5gwFLDtilr1q4tL9YTG0BUyMOO+2KiY8WdyJijT2EKeDBZynLqBDssKUgKy?=
- =?us-ascii?Q?wCpUzsPuhLJ0xRFIiqo2wh5cbp8Ypx/7vJiCEOXuweSc99tbSdlP6N/qDHDI?=
- =?us-ascii?Q?WCkb92ZS50mOqAIHzJOxqVJf6jJ2VxpP/fOyWRn8o6aDIUdMa17jigYdvzz4?=
- =?us-ascii?Q?bo7pnMYb5MqwI8p8wvo4lUdEgp4TeA4dHk41Nrh2UzIxT5y6NOumqMZTNeV3?=
- =?us-ascii?Q?9h48rQGqwXnZsR7PStuUBt6QWC7Gm5/fJKBWYpSc+OSe0PrjWC9VvEB+bHkK?=
- =?us-ascii?Q?asgxU55GuZwtyrR/LhAnhNS2eJay95JtBjcgX9pghJBokmE40ULReEHYzSk5?=
- =?us-ascii?Q?aQOEFQ=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K0Nn27xN
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso3988499c88.0
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 13:56:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798235801; x=1798840601; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/CDW5emPrZ7Iw4r6hlfbPDeEuqZQg/8E5q0BEzqDrcM=;
+        b=K0Nn27xNlJqtYXp9Cq6YlTAM8nxVC5FT1s08xkiKIDaFRy+pFEjQQtZcMGx1ZEOYcR
+         I0gWGP1wBmrsOwdA/OFQz2uUAUAwirbR2tc9IwDHP12Oh+7d4igGmoMBzi9vVpDuhDRV
+         HBOdtiG54KtzbIwvw3gWs3dvz4WrcWeoLxAxNNEOJNlhfA8hpXcWcCQZH2DQmAK6HNTF
+         ++L6QEm9aPZrYD59koQwZ3Nl0u/lL+Qc7RzDdCSJWGuJVsbGn+nP2cQ++fBUWH6MDAVB
+         Xw7YTHXYch/NlNB4M86grYN19K5TceXHHJLSk1H/DI2tdZ/rdaNksvoTuPPm8vSO3dYa
+         aUaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798235801; x=1798840601;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/CDW5emPrZ7Iw4r6hlfbPDeEuqZQg/8E5q0BEzqDrcM=;
+        b=cTNsTjLkbPL/VtspF/pgcrU7nYGYrNWgj1GCZULXsXwLAac66hm1sswjcqhCkhAByb
+         UlzA05WcptmLrPtV/JYgwJVRPHCThRac0JlVEq1hgmcIiEHnucRvi8k4oawBAANHBOgr
+         tHkqKUfCrG6di6GtGszmr2+GhwByU0qCbXFceywxyp95jxJdK7vxH4QLiXAxf3SN9r3P
+         VZusaS06gcXpT08xU+KccrXTpUqvBA5GhKZy7zO1tvg3Cvxp/sGl1rF9A6dsuOfHDYCe
+         zqSdJ8OD0E82MKPISugp/7D+vm+ABsXbu/QiZWQvIMCLwFcVxoY+8WYBH2/eOZOcARG1
+         RuGw==
+X-Forwarded-Encrypted: i=1; AL+hErEDIWYjADBdNn+/GHHAktPHVNsrpo+20VDWV4q5Lfgr5QdtEOcPclup7XPp3ivX51XEhGF3IB8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH9oW8yHl5QSYR57KjODfKNk/v4eliv6zwYNvWskT+D2usmqBiu
+	JTiiIAxKsNnbn5aBPA5ZIe/WhJblYBMZYWZjvV6iw1zA0H1ahLmpeipy
+X-Gm-Gg: AZFdTZctTmCZqHqHarAoQLUkZ+Yknk2vfi2D9dH8pmZQqlQGUtpWF8bK6i2+qhOUQjO
+	Y83gkQz/9S8SIna9crYjPkzET2exKJ76+rBBpDbnNF7rcPI56aQuuOLUfytNUO4iue23uub4Jdu
+	ED5g2vQg5wzzHdsKOpDcrdo/eFezgN+GWdvt9XjvmQq1G2cNZgzI9WhftVDkNNFs0Q9LwFOEIUq
+	l0SXOpqGjYcJ8t5geSbVtQXflAA9OgeB3vro18CwRG6746F+soqliF4AEN6R4QrGywgXGO/UFst
+	oxTdJra0Jk+R4RqxvnVQV7JtC6b3TC4ZzDElID/mGOMSrfX7SNSMh8W3YHN3crxSoqfI14ugBH6
+	BJU4hl4jQdYfPmVC2BJXAdgCPjePiS664Kb4DwkPDVfj2cLp6jxYqKC5ZD4mHARkpuiNi06pZU+
+	sNEUeyB9lVw51w4es/5fX43VOl3g0jZU/atpnEYd5dOuh2jPRSyRSM7NbPdGHHX2tJqe5c66Q+Z
+	0dibQxqK3RtN5VOxAh1HkHQf84ADPzqBTZrIOcO0686OXpdAYg72Z1u4jXsXXy2oyaLmZ+xL1hv
+	tH6BKmKeGrokna22BzL2BRRDLo8bA3h/wpIojPPMGQTYsUZSFCxLecScGKrjuQhYzmlb7v+j5hd
+	Fsef2ViIyVkik3gkj8RNJCE2TAIVonlVMkqq7aQ==
+X-Received: by 2002:a05:693c:2281:b0:38a:c470:1ed7 with SMTP id 5a478bee46e88-38b181eb94bmr19179229eec.1.1798235800612;
+        Fri, 25 Dec 2026 13:56:40 -0800 (PST)
+Received: from nb-x1-03 ([181.94.226.15])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm70265465c88.11.2026.12.25.13.56.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 13:56:40 -0800 (PST)
+Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
+From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+To: Martin K. Petersen <mkp@kernel.org>
+Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v3 1/4] scsi: target: core: Only let reads pass a Write Exclusive reservation
+Date: Fri, 25 Dec 2026 18:55:36 -0300
+Message-ID: <348883b7-8133-4b5d-80f3-dd1bcf97c1f6@gmail.com>
+In-Reply-To: <fef5fe27-c0d0-4588-afc4-fea4e30a6811@gmail.com>
+References: <5813530f-317e-4164-b85d-9e03d36290b3@gmail.com> <fef5fe27-c0d0-4588-afc4-fea4e30a6811@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -145,67 +98,181 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: arescorporation.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: ca4f770b-cc91-4063-c7bb-08df62d1cdc5
-X-MS-Exchange-CrossTenant-originalarrivaltime: 25 Dec 2026 21:55:34.8973
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 8fb73d9b-8318-4520-b9be-149aab393ed5
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1P110MB1518
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-freecom_transport() in drivers/usb/storage/freecom.c polls the bridge
-status byte inside a while (fst->Status & FCM_STATUS_BUSY) loop with
-msleep(200) and no upper time bound.
+core_scsi3_pr_seq_non_holder() decides the commands that its switch does
+not list by the data direction that the fabric driver reports. Under a
+Write Exclusive reservation it lets a non-holder that is not registered
+issue every such command that does not transfer data to the device. That
+includes commands without a data transfer that change the medium, and
+DMA_BIDIRECTIONAL ones, which the ramdisk and fileio backends execute as
+writes. With TCMU, such commands (MOVE MEDIUM, ERASE, FORMAT UNIT, ...)
+go to the userspace handler unchanged.
 
-If a malfunctioning or malicious USB/ATAPI bridge never clears
-FCM_STATUS_BUSY, the usb-storage control thread remains pinned in
-TASK_UNINTERRUPTIBLE (D) state for the lifetime of the attachment,
-stalling the SCSI queue and triggering hung-task warnings.
+Reproduced on an iSCSI fileio LUN with emulate_tpws=1: initiator A writes
+a pattern and takes a Write Exclusive reservation; initiator B, not
+registered, sends WRITE SAME(16) or WRITE SAME(10) with UNMAP=1 over that
+range and no data-out buffer (expected data transfer length 0, so
+DMA_NONE). Both complete with GOOD, A reads the range back as zeros and
+the backing file no longer has those blocks allocated.
 
-Bound the status-polling loop with the SCSI request's own timeout
-budget (scsi_cmd_to_rq(srb)->timeout) and return USB_STOR_TRANSPORT_ERROR
-if the deadline expires.
+The fallback also runs for the commands that the switch has already
+refused (ret = 1), such as PERSISTENT RESERVE OUT with RESERVE or
+REGISTER AND MOVE, because only an explicit allow returns early. A
+request of that kind without data-out from an unregistered non-holder
+passes the check and fails later with a different error.
 
-Reported by Daniel Owens of ARES, Ron Edgerson of Amtrust, Cory Dunn
-of Citizens Bank, Logan Coulson of RSM
+Use the direction only for the commands that the switch leaves to it,
+and treat only DMA_FROM_DEVICE as a read, for registered and unregistered
+non-holders alike. Registered non-holders already get only
+DMA_FROM_DEVICE commands through this path, and the Registrants Only and
+All Registrants types keep allowing everything from registrants.
 
+A read for which the initiator expects no data has no data-in buffer:
+iSCSI clears the R bit when the expected data transfer length is 0, so
+such a READ(10) or READ CAPACITY(16) arrives as DMA_NONE. Unregistered
+non-holders could send it so far. Keep accepting it, now from registered
+non-holders too, for READ(6/10/12/16/32) and the SERVICE ACTION IN(16)
+actions READ CAPACITY(16), GET LBA STATUS and REPORT REFERRALS, when no
+data is transferred. The opcode alone is not enough: the ramdisk and
+fileio backends execute a READ whose direction is not DMA_FROM_DEVICE as
+a write, which here has nothing to write.
+
+Other no-data commands that the switch does not list (VERIFY, START STOP
+UNIT, SYNCHRONIZE CACHE, ...) now get RESERVATION CONFLICT from
+unregistered non-holders, as they already do from registered ones; a
+later patch allows the ones that do not change the medium.
+
+Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
 Cc: stable@vger.kernel.org
-Reported-by: Daniel Owens <dowens@arescorporation.com>
-Signed-off-by: Daniel Owens <dowens@arescorporation.com>
+Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
 ---
+ drivers/target/target_core_pr.c | 90 +++++++++++++++------------------
+ 1 file changed, 41 insertions(+), 49 deletions(-)
 
-
-diff --git a/drivers/usb/storage/freecom.c b/drivers/usb/storage/freecom.c
---- a/drivers/usb/storage/freecom.c
-+++ b/drivers/usb/storage/freecom.c
-@@ -226,6 +226,7 @@
- 	int result;
- 	unsigned int partial;
- 	int length;
-+	unsigned long deadline =3D jiffies + scsi_cmd_to_rq(srb)->timeout;
-=20
- 	fcb =3D (struct freecom_cb_wrap *) us->iobuf;
- 	fst =3D (struct freecom_status *) us->iobuf;
-@@ -276,10 +277,21 @@
- 	 * command that only waits for the interrupt and then sends status,
- 	 * without having to send a new ATAPI command to the device.
- 	 *
-+	 * Re-reading the status is therefore how a legitimately long command
-+	 * is waited out, so the only safe bound on it is the command's own
-+	 * SCSI timeout: once that has passed the error handler is going to
-+	 * abort the command anyway, while a bridge that never clears
-+	 * FCM_STATUS_BUSY would otherwise keep this thread polling forever.
-+	 *
- 	 * NOTE: There is some indication that a data transfer after a timeout
- 	 * may not work, but that is a condition that should never happen.
- 	 */
- 	while (fst->Status & FCM_STATUS_BUSY) {
-+		if (time_after(jiffies, deadline)) {
-+			usb_stor_dbg(us, "Bridge still BUSY, giving up\n");
-+			return USB_STOR_TRANSPORT_ERROR;
+diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
+index 7b0a328766..0d8452a2f8 100644
+--- a/drivers/target/target_core_pr.c
++++ b/drivers/target/target_core_pr.c
+@@ -342,7 +342,7 @@ static int core_scsi3_pr_seq_non_holder(struct se_cmd *cmd, u32 pr_reg_type,
+ 	unsigned char *cdb = cmd->t_task_cdb;
+ 	struct se_session *se_sess = cmd->se_sess;
+ 	struct se_node_acl *nacl = se_sess->se_node_acl;
+-	int other_cdb = 0;
++	int other_cdb = 0, read_cdb = 0;
+ 	int registered_nexus = 0, ret = 1; /* Conflict by default */
+ 	int all_reg = 0, reg_only = 0; /* ALL_REG, REG_ONLY */
+ 	int we = 0; /* Write Exclusive */
+@@ -515,6 +515,27 @@ static int core_scsi3_pr_seq_non_holder(struct se_cmd *cmd, u32 pr_reg_type,
+ 	case PERSISTENT_RESERVE_IN:
+ 		ret = 0; /*/ Allowed CDBs */
+ 		break;
++	case SERVICE_ACTION_IN_16:
++		switch (cdb[1] & 0x1f) {
++		case SAI_READ_CAPACITY_16:
++		case SAI_GET_LBA_STATUS:
++		case SAI_REPORT_REFERRALS:
++			read_cdb = 1;
++			break;
 +		}
++		other_cdb = 1;
++		break;
++	case READ_6:
++	case READ_10:
++	case READ_12:
++	case READ_16:
++		read_cdb = 1;
++		other_cdb = 1;
++		break;
++	case VARIABLE_LENGTH_CMD:
++		read_cdb = get_unaligned_be16(&cdb[8]) == READ_32;
++		other_cdb = 1;
++		break;
+ 	default:
+ 		other_cdb = 1;
+ 		break;
+@@ -530,42 +551,7 @@ static int core_scsi3_pr_seq_non_holder(struct se_cmd *cmd, u32 pr_reg_type,
+ 
+ 		return ret;
+ 	}
+-	/*
+-	 * Check if write exclusive initiator ports *NOT* holding the
+-	 * WRITE_EXCLUSIVE_* reservation.
+-	 */
+-	if (we && !registered_nexus) {
+-		if (cmd->data_direction == DMA_TO_DEVICE) {
+-			/*
+-			 * Conflict for write exclusive
+-			 */
+-			pr_debug("%s Conflict for unregistered nexus"
+-				" %s CDB: 0x%02x to %s reservation\n",
+-				transport_dump_cmd_direction(cmd),
+-				se_sess->se_node_acl->initiatorname, cdb[0],
+-				core_scsi3_pr_dump_type(pr_reg_type));
+-			return 1;
+-		} else {
+-			/*
+-			 * Allow non WRITE CDBs for all Write Exclusive
+-			 * PR TYPEs to pass for registered and
+-			 * non-registered_nexuxes NOT holding the reservation.
+-			 *
+-			 * We only make noise for the unregisterd nexuses,
+-			 * as we expect registered non-reservation holding
+-			 * nexuses to issue CDBs.
+-			 */
+-
+-			if (!registered_nexus) {
+-				pr_debug("Allowing implicit CDB: 0x%02x"
+-					" for %s reservation on unregistered"
+-					" nexus\n", cdb[0],
+-					core_scsi3_pr_dump_type(pr_reg_type));
+-			}
+-
+-			return 0;
+-		}
+-	} else if ((reg_only) || (all_reg)) {
++	if ((reg_only) || (all_reg)) {
+ 		if (registered_nexus) {
+ 			/*
+ 			 * For PR_*_REG_ONLY and PR_*_ALL_REG reservations,
+@@ -578,18 +564,24 @@ static int core_scsi3_pr_seq_non_holder(struct se_cmd *cmd, u32 pr_reg_type,
+ 
+ 			return 0;
+ 		}
+-       } else if (we && registered_nexus) {
+-               /*
+-                * Reads are allowed for Write Exclusive locks
+-                * from all registrants.
+-                */
+-               if (cmd->data_direction == DMA_FROM_DEVICE) {
+-                       pr_debug("Allowing READ CDB: 0x%02x for %s"
+-                               " reservation\n", cdb[0],
+-                               core_scsi3_pr_dump_type(pr_reg_type));
+-
+-                       return 0;
+-               }
++	}
++	/*
++	 * Write Exclusive non-holders may read.  Only the commands that the
++	 * switch above does not decide are judged by data direction, and
++	 * only DMA_FROM_DEVICE counts as a read: a command without a data
++	 * transfer, such as WRITE SAME with UNMAP=1, ERASE or MOVE MEDIUM,
++	 * can still change the medium.  A read for which the initiator
++	 * expects no data has no data-in buffer either (iSCSI then reports
++	 * DMA_NONE), so accept it by opcode when nothing is transferred.
++	 */
++	if (we && other_cdb &&
++	    (cmd->data_direction == DMA_FROM_DEVICE ||
++	     (read_cdb && cmd->data_direction == DMA_NONE &&
++	      !cmd->data_length))) {
++		pr_debug("Allowing READ CDB: 0x%02x for %s reservation\n",
++			 cdb[0], core_scsi3_pr_dump_type(pr_reg_type));
 +
- 		usb_stor_dbg(us, "20 second USB/ATAPI bridge TIMEOUT occurred!\n");
- 		usb_stor_dbg(us, "fst->Status is %x\n", fst->Status);
++		return 0;
+ 	}
+ 	pr_debug("%s Conflict for %sregistered nexus %s CDB: 0x%2x"
+ 		" for %s reservation\n", transport_dump_cmd_direction(cmd),
+-- 
+2.55.0
+
