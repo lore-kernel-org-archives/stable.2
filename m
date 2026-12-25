@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798173100;
-	b=oxOqTxkRWZEKFOXvF0unKEHt54z8pvCO97NTLXlBBFPxsLBF1h9Csv5OZ8Lz1IsehtVs
-	 6QpMaLVvVYfHH9J1nGjmjDgGJtZ1C1iej8ga6cYxE/xhsfLB3xIO2TuseEU+CiCFVWyc4
-	 Ys03pFxUMmOoVDA3qJQO0bTKa81EdYK3xlkkufsciztSuBCfSfBGHFDf5ntgzgxd1E4GH
-	 8JHVgckRLnoG2g+3MT+D6ZNJLVuaHBTVW/nK8ZWxYMDQTWprYpJ3K2oFHYHBcvkpfHRp5
-	 6bVnSlZv3vbPyqQNiolEt++eEDJdg9B4DNHZ268bXXSkstipVI7k8lUnX71s2+jOiPw==
+	t=1798173101;
+	b=AGMeAqHCyKwOuyvfWhQpBxqjlKcZXRwy2HtiwhiX478XFJp1BgN5nrq7E377vgA3+0CY
+	 7LtpGzN7IpuSYtGFj3DHL25N5UC5nWdH6f0J3OQ2BG3VVlIQ3hm2y5EdHbSJstgibL0pd
+	 jaNzocusAo0C0jCUA6j/qI/ZSMX7dhxPKFbSRzOfqkfr4IHnVXgYZ4ehHff+VSMtNoGBP
+	 LvbU/fNHQA4BmUdtDZ0E4DfHBFjBReL3tJ9f+HvfsQ3iHRdozP697Xd5MVexrjPJMGGUq
+	 M2J3GHI1JHHGIqTpZx6Mbjxdbvrln7LLGnOCXUpEeTrRelMIpsBWsFl4qZ+GaP1ekHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798173100;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798173101;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Cj70L+WkVFOE694O0ZWX45M6i9ygRAEy1d7s9m7WhPM=;
-	b=ZQJaqQE0bVkA2XmkBMQUoEiQl+sDL53tl30vdJn8xpocgPHBAQDQn7h8PysW/osfKvMk
-	 En0VBGSrQ8AUtNPaNoHL2JtGhoO3gTUvKC70xvtAx59pgQ+p5VRhqsbJSkRwbP6CbSMpH
-	 R5u6vP+8tyVMhJof2b214Fq5OtrVbehZ2lzrpg98w1sIN7M8oY45emHe6/s9q9YqbzP2e
-	 iuDCjnrh3/QNZN9GCXRzdYn4enC6ENqO/KFTpG+VA7ZQzr3D+XaYnm8zAz+aB/rHtEAlp
-	 RD4P+QSzH7s/9sTjy1DToOwozpYHP9QubQpJcoEl3ZZ6sQ6vuLlj+3pLbmV9YLbTiZQ==
+	bh=lED8jcE/P433w7c9T1AlnUT4RB5mr6AJpwANwWYSdLU=;
+	b=1BeYx7onpRGRRaSDSPA5PeuiKPycbA5x6BT8fXQheI7bZHpkPyEmqnCz8WsBasMAMEDC
+	 KTjzvl3459nrY0URrStb/undYpxrZ2+MIADg3V3fVB+IQe3/oZRze4KnyKTVuHQvuADNx
+	 G/uy5tmFUhftZZpYX/58O/bbCv/fxo303erxZUzAhV2KipThVHtNeUFLTFkDPVkRVMy4k
+	 hwfs9849jTIj73EScX2S84L1XGhH/kvbaKvg2uPclN46iohQnMpEf083bFWd72oH1oxb2
+	 ZVMtfMgs8yBzcuU9aXOFVAiMRW3zjS3DB/w/gcOWGglIK33o40FEXb8LsgU+Bz4TThw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYSkPTzD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMcv0Z4Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F4B606A337;
-	Fri, 25 Dec 2026 04:31:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D26FF606A689;
+	Fri, 25 Dec 2026 04:31:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYSkPTzD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A015B1F000DC;
-	Fri, 25 Dec 2026 04:31:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMcv0Z4Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5AF01F000D9;
+	Fri, 25 Dec 2026 04:31:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798173100;
-	bh=Cj70L+WkVFOE694O0ZWX45M6i9ygRAEy1d7s9m7WhPM=;
+	s=k20260515; t=1798173101;
+	bh=lED8jcE/P433w7c9T1AlnUT4RB5mr6AJpwANwWYSdLU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NYSkPTzDF5MoTCahdG0Nq544gvR1cKpwl3yQJfR341cFRRVE+0P/p36qL0EVPIhWH
-	 Rc4nOjWKcWZQ1dHVpIYUcOs1zKd65WOXSmUNBYGa9Ggdg6kos5JuJmNpjoufK1jPT3
-	 uMsxYLCxNlCg4Jocw+C6tCH7XOitZ+xHv3JU3bPsAlbi7Fk/JKTmhOYE5aU+W8oTwl
-	 cWarrZdxv4lJxbQsdwuAAN+f7WyJ3uAtHKju9aZtCJ7Zj0j7YnoHMeyrLb6KrYuUvs
-	 EKxQuIKQPkIzS1f4Lx/huASrg8K0ebAoxUu38R5Zp4zqMTYvspPwYlsK4YJC0ToxGI
-	 tpA2q8i6R+iWg==
-Subject: Re: [PATCH v4 03/10] can: hi311x: Hold hi3110_lock across
- CAN_MODE_START in hi3110_do_set_mode()
+	b=aMcv0Z4Ya+mZxHKklRlhALk1Lv2NEDbdL63YwGQYHt8hDGlCgWxdKfbG+yd51Q5hu
+	 vW+BzMMAa+CWaR4W4rgQDAeN5xYF8ifNrDM0O0rzvHFcKsx1Y+ba+eRJt/bRj9/16s
+	 tUcruoVJF7URAroPncTLlZybHHc1X4doEGPeALQ4TwYrzQYv0B3SCewO9XnkJdR9J1
+	 /R9aGp9Dr51AM8lXjkR5/vgEip4EwnQnRQHl2f4vSsyN09CW+7rYqHH9rd8qyDES3r
+	 0hpXaXuh/Qu+P9mKQpe6pA+DdYJWbES9Be/k51N/OLPhf7c09lqkhpx/Ew0L9wjq2C
+	 B15PFDdS7QLsg==
+Subject: Re: [PATCH v4 04/10] can: f81604: Anchor TX URBs to urbs_anchor
 From: netdev-bot+sashiko@kernel.org
 To: lee@kernel.org
 Cc: mkl@pengutronix.de, mailhol@kernel.org, pengpeng@iscas.ac.cn,
  haas@ems-wuensche.com, davem@davemloft.net, wg@grandegger.com,
  linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
  stable@vger.kernel.org, kuba@kernel.org
-Date: Fri, 25 Dec 2026 04:31:39 +0000
-Message-ID: <179817309923.3130.5375510840705185029@kernel.org>
-In-Reply-To: <20261223143500.2034586-4-lee@kernel.org>
-References: <20261223143500.2034586-4-lee@kernel.org>
-X-sashiko-severity: High
+Date: Fri, 25 Dec 2026 04:31:40 +0000
+Message-ID: <179817310035.3130.4218603888971315896@kernel.org>
+In-Reply-To: <20261223143500.2034586-5-lee@kernel.org>
+References: <20261223143500.2034586-5-lee@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -65,357 +64,168 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 3 (2) · Medium: 0 (3) · Low: 0 (1)
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The fix leaves an skb double-free reachable in the same bus-off
-  restart path.
-- [High] hi3110_stop() (drivers/net/can/spi/hi311x.c:540-567) never
-  cancels or flushes the driver's own priv->restart_work, so a restart…
-- [High] The reordered hi3110_stop() can still double-free the echo skb.
+- [Low] The commit message overstates how the bug is reached.
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the
-  hi3110_open() error path can deadlock.
-- [High] This problem wasn't introduced by this patch, but mcp251x has
-  the same double-free that is being fixed here.
-- [Medium] This problem wasn't introduced by this patch, but a failed
-  hardware restart is reported as successful.
-- [Medium] This problem wasn't introduced by this patch, but
-  hi3110_set_normal_mode() does not verify that the controller entered…
-- [Medium] This problem wasn't introduced by this patch, but
-  hi3110_can_probe() leaks a regulator enable when alloc_workqueue()…
-- [Low] This problem wasn't introduced by this patch, but a manual CAN
-  restart resets and reconfigures the controller twice.
+- [High] This problem wasn't introduced by this patch, but
+  f81604_read_int_callback() checks urb->actual_length before…
+- [High] This problem wasn't introduced by this patch, but bus-off
+  recovery can free the echo skb twice.
 
 --
 
-can: hi311x: Hold hi3110_lock across CAN_MODE_START in hi3110_do_set_mode()
+can: f81604: Anchor TX URBs to urbs_anchor
 
-This commit takes priv->hi3110_lock around hi3110_clean() and the restart
-state updates in hi3110_do_set_mode(), to close a double-free of priv->tx_skb
-against hi3110_tx_work_handler(). It also moves close_candev() outside the
-lock in the hi3110_open() error path, and after free_irq() in hi3110_stop().
+This commit anchors the TX URB to priv->urbs_anchor in f81604_start_xmit()
+before it is submitted, and unanchors it if usb_submit_urb() fails. This lets
+f81604_unregister_urbs() kill in-flight TX URBs.
 
-Closes: https://sashiko.dev/#/bug/linux-5c2b4914-3107-4f02-ac3f-e3a852de8e89
+> f81604_start_xmit() submits write_urb without anchoring it to
+> priv->urbs_anchor.  As a result, f81604_unregister_urbs() does not kill
+> in-flight TX URBs on close or disconnect, allowing
+> f81604_write_bulk_callback() to dereference the freed net_device after
+> free_candev().
 
-> diff --git a/drivers/net/can/spi/hi311x.c b/drivers/net/can/spi/hi311x.c
-> index 076a3efa1bfff..9a0e5caabaadc 100644
-> --- a/drivers/net/can/spi/hi311x.c
-> +++ b/drivers/net/can/spi/hi311x.c
-> @@ -388,12 +388,14 @@ static int hi3110_do_set_mode(struct net_device *net, enum can_mode mode)
+[Severity: Low]
+The code change looks correct, but is this description of the trigger
+accurate for an ordinary unplug or driver unbind?
+
+f81604_driver does not set soft_unbind, so usb_unbind_interface() in
+drivers/usb/core/driver.c disables the interface before calling
+f81604_disconnect():
+
+	if (!driver->soft_unbind || udev->state == USB_STATE_NOTATTACHED)
+		usb_disable_interface(udev, intf, false);
+
+	driver->disconnect(intf);
+
+That reaches usb_disable_endpoint(), which flushes every queued URB on the
+endpoint, anchored or not:
+
+	ep->enabled = 0;
+	usb_hcd_flush_endpoint(dev, ep);
+
+On a plain close, f81604_close() can leave the TX URB running, but it does
+not free the net_device.
+
+The use-after-free seems reachable only on narrower paths:
+
+- the failure_cleanup path in f81604_probe(), which calls
+  f81604_disconnect() directly while the endpoints are still enabled
+
+- a completion still queued on the HCD giveback BH list when the endpoint
+  flush returns
+
+Could the commit message describe these triggers instead, so that stable
+backporters can judge the impact?
+
+> diff --git a/drivers/net/can/usb/f81604.c b/drivers/net/can/usb/f81604.c
+> index 22a6cfa5de9a3..fa14b6839e053 100644
+> --- a/drivers/net/can/usb/f81604.c
+> +++ b/drivers/net/can/usb/f81604.c
+> @@ -992,8 +992,10 @@ static netdev_tx_t f81604_start_xmit(struct sk_buff *skb,
 >  
->  	switch (mode) {
->  	case CAN_MODE_START:
-> +		mutex_lock(&priv->hi3110_lock);
->  		hi3110_clean(net);
+>  	can_put_echo_skb(skb, netdev, 0, 0);
+>  
 
 [Severity: High]
-Can the echo skb still be freed twice in this same restart path? The new
-locked section starts only after can_restart() has already flushed the echo
-skbs without the driver lock:
+This is a pre-existing issue and was not introduced by this patch, but can
+bus-off recovery free the echo skb stored here twice?
 
-drivers/net/can/dev/dev.c:can_restart() {
-    ...
+can_restart() in drivers/net/can/dev/dev.c flushes the echo skb from process
+context, on the assumption that nothing is in flight:
+
 	/* No synchronization needed because the device is bus-off and
 	 * no messages can come in or go out.
 	 */
 	can_flush_echo_skb(dev);
-    ...
-	err = priv->do_set_mode(dev, CAN_MODE_START);
-    ...
-}
 
-With automatic restart enabled (restart_ms != 0), hi3110_can_ist() does not
-set force_quit on bus-off, so it keeps running and can reach:
+This driver does not appear to guarantee that. can_bus_off() does not kill
+the pending TX URB, and the interrupt URB keeps running.
 
-drivers/net/can/spi/hi311x.c:hi3110_can_ist() {
-    ...
-		if (priv->tx_busy && statf & HI3110_STAT_TXMTY) {
-			net->stats.tx_packets++;
-			net->stats.tx_bytes += can_get_echo_skb(net, 0, NULL);
-    ...
-}
+can_flush_echo_skb() in drivers/net/can/dev/skb.c then has an unlocked window
+between the free and the clear:
 
-The threaded handler holds hi3110_lock here, but can_flush_echo_skb() does
-not. If both load echo_skb[0] before either clears it, wouldn't the handler
-use an skb that was already freed, pass it to netif_rx() and free it again?
+	if (priv->echo_skb[i]) {
+		kfree_skb(priv->echo_skb[i]);
+		priv->echo_skb[i] = NULL;
 
-This needs the controller to report TXMTY while tx_busy is still set during
-bus-off. That could not be confirmed from the source, but nothing in the
-driver appears to prevent it.
+If the TX URB completes with an error such as -EPROTO or -EPIPE in that
+window, can the same skb be freed again?
 
-[Severity: High]
-This is a pre-existing issue in a sibling driver and was not introduced by
-this patch, but does mcp251x need the same fix?
-
-In drivers/net/can/spi/mcp251x.c, mcp251x_do_set_mode() calls mcp251x_clean()
-and updates can.state, restart_tx and after_suspend without holding mcp_lock.
-If a frame is queued in tx_skb during a bus-off restart, can this happen?
-
-CPU0
 can_restart()
-  mcp251x_do_set_mode()
-    mcp251x_clean()
-      dev_kfree_skb(priv->tx_skb);
+  can_flush_echo_skb()
+    kfree_skb(priv->echo_skb[0])
+                              f81604_write_bulk_callback()
+                                can_free_echo_skb(netdev, 0, NULL)
+                                  dev_kfree_skb_any(skb)
+    priv->echo_skb[0] = NULL
 
-CPU1
-mcp251x_tx_work_handler()
-  mutex_lock(&priv->mcp_lock);
-  mcp251x_clean()
-    dev_kfree_skb(priv->tx_skb);
+f81604_handle_tx() looks able to do the same, if a further interrupt packet
+moves priv->can.state out of CAN_STATE_BUS_OFF and also reports
+F81604_SJA1000_IRQ_TI.
 
-Both can load the same tx_skb pointer before either one stores NULL.
+f81604_close() has a variant of this race, because it calls close_candev()
+before f81604_unregister_urbs(). That variant is fixed later in the series by
+"can: f81604: Unregister URBs before close_candev() and cancelling work", but
+the restart path is still exposed at the end of the series.
 
-A matching fix would also need the close_candev() reordering, because
-mcp251x_open() calls close_candev() with mcp_lock held in its error path, and
-mcp251x_stop() calls it before free_irq().
-
->  		/* We have to delay work since SPI I/O may sleep */
->  		priv->can.state = CAN_STATE_ERROR_ACTIVE;
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but is a failed hardware restart
-reported as successful here?
-
-hi3110_do_set_mode() sets CAN_STATE_ERROR_ACTIVE and returns 0 before the
-hardware is touched, so can_restart() counts a successful restart and leaves
-the carrier on. The worker then ignores the results of the reset and the mode
-change:
-
-drivers/net/can/spi/hi311x.c:hi3110_restart_work_handler() {
-    ...
-		hi3110_hw_reset(spi);
-		hi3110_setup(net);
-		hi3110_clean(net);
-		hi3110_set_normal_mode(spi);
-		netif_wake_queue(net);
-    ...
-}
-
-If hi3110_hw_reset() returns an SPI error or -ENODEV, or
-hi3110_set_normal_mode() returns -EBUSY, the TX queue is still woken on a
-controller that may not be running.
-
-A later manual restart is then refused by can_restart_now() with -EBUSY,
-because can.state is no longer CAN_STATE_BUS_OFF.
-
->  		priv->restart_tx = 1;
->  		if (priv->can.restart_ms == 0)
->  			priv->after_suspend = HI3110_AFTER_SUSPEND_RESTART;
-
-[Severity: Low]
-This is a pre-existing issue, but does a manual restart reset and reconfigure
-the controller twice?
-
-When restart_ms == 0, both restart_tx and HI3110_AFTER_SUSPEND_RESTART are set
-here. hi3110_restart_work_handler() in drivers/net/can/spi/hi311x.c tests them
-in two independent blocks:
-
-	if (priv->after_suspend) {
-		hi3110_hw_reset(spi);
-		hi3110_setup(net);
-		if (priv->after_suspend & HI3110_AFTER_SUSPEND_RESTART) {
-			hi3110_set_normal_mode(spi);
-    ...
-	if (priv->restart_tx) {
-		priv->restart_tx = 0;
-		hi3110_hw_reset(spi);
-		hi3110_setup(net);
-		hi3110_clean(net);
-		hi3110_set_normal_mode(spi);
-
-So a single invocation runs the full reset sequence in both. The final state
-looks correct, but the second pass seems redundant.
-
-> +		mutex_unlock(&priv->hi3110_lock);
->  		queue_work(priv->wq, &priv->restart_work);
->  		break;
->  	default:
-> @@ -540,10 +542,9 @@ static int hi3110_stop(struct net_device *net)
->  	struct hi3110_priv *priv = netdev_priv(net);
->  	struct spi_device *spi = priv->spi;
+> +	usb_anchor_urb(write_urb, &priv->urbs_anchor);
+>  	ret = usb_submit_urb(write_urb, GFP_ATOMIC);
+>  	if (ret) {
+> +		usb_unanchor_urb(write_urb);
+>  		netdev_err(netdev, "%s: failed to resubmit tx bulk urb: %pe\n",
+>  			   __func__, ERR_PTR(ret));
 >  
-> -	close_candev(net);
-> -
->  	priv->force_quit = 1;
->  	free_irq(spi->irq, priv);
-> +	close_candev(net);
 
 [Severity: High]
-Can the echo skb flush in close_candev() still race with the driver's own work
-items? Moving it after free_irq() excludes the threaded IRQ handler, but
-hi3110_stop() does not stop priv->restart_work or priv->tx_work, and
-hi3110_lock is not held at this point.
+This isn't a bug introduced by this patch, but can
+f81604_read_int_callback() in the same file keep resubmitting a failing
+interrupt URB?
 
-For example, suppose the system suspends with a frame in flight, so tx_busy
-and echo_skb[0] are both set. hi3110_can_resume() then queues
-priv->restart_work, and userspace brings the interface down:
+The callback checks urb->actual_length before urb->status:
 
-CPU0
-hi3110_restart_work_handler()
-  mutex_lock(&priv->hi3110_lock);
-  hi3110_clean()
-    can_free_echo_skb()
-      dev_kfree_skb_any(skb);
-
-CPU1
-hi3110_stop()
-  free_irq()
-  close_candev()
-    can_flush_echo_skb()
-      kfree_skb(priv->echo_skb[i]);
-
-can_free_echo_skb() clears the slot only after freeing the skb, so can both
-CPUs free the same echo_skb[0]?
-
-Would it work to stop the core restart work first, then cancel tx_work and
-restart_work synchronously without holding hi3110_lock, and only then flush
-the echo skbs?
-
-[Severity: High]
-Can a restart still complete after hi3110_stop() has returned? close_candev()
-cancels only the delayed restart_work in struct can_priv. The separate
-restart_work in struct hi3110_priv is never cancelled or flushed here.
-
-If the core work has already run hi3110_do_set_mode(), then restart_tx is set
-and priv->restart_work is queued on priv->wq. If hi3110_stop() gets
-hi3110_lock first, the sequence looks like:
-
-hi3110_stop()
-  hi3110_hw_sleep(spi);
-  priv->can.state = CAN_STATE_STOPPED;
-  mutex_unlock(&priv->hi3110_lock);
-
-hi3110_restart_work_handler()
-  mutex_lock(&priv->hi3110_lock);
-  if (priv->restart_tx)
-    hi3110_hw_reset(spi);
-    hi3110_set_normal_mode(spi);
-    netif_wake_queue(net);
-
-Wouldn't that re-enable TX and the interrupt sources with no handler
-installed, set CAN_STATE_ERROR_ACTIVE and wake the queue of a closed
-interface?
-
-The new ordering also seems to add a way to get here. A pending core restart
-used to be cancelled on entry to hi3110_stop(), but it can now expire while
-free_irq() is waiting and queue the driver work.
-
-On driver removal, hi3110_can_remove() disables the supply before
-destroy_workqueue() drains this work:
-
-	hi3110_power_enable(priv->power, 0);
-
-	destroy_workqueue(priv->wq);
-
-Can the handler then do SPI I/O to an unpowered chip?
-
->  
->  	mutex_lock(&priv->hi3110_lock);
->  
-> @@ -792,8 +793,8 @@ static int hi3110_open(struct net_device *net)
->   out_close:
->  	hi3110_power_enable(priv->transceiver, 0);
->   out_close_candev:
-> -	close_candev(net);
->  	mutex_unlock(&priv->hi3110_lock);
-> +	close_candev(net);
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can the
-same error path deadlock in free_irq()? The out_free_irq label just above this
-hunk still calls it with hi3110_lock held:
-
-drivers/net/can/spi/hi311x.c:hi3110_open() {
-    ...
- out_free_irq:
-	free_irq(spi->irq, priv);
-	hi3110_hw_sleep(spi);
-    ...
-}
-
-hi3110_can_ist() takes the same lock before it tests force_quit:
-
-	mutex_lock(&priv->hi3110_lock);
-
-	while (!priv->force_quit) {
-
-If the level-high interrupt fires after request_threaded_irq(), and
-hi3110_hw_reset() or hi3110_set_normal_mode() then fails, free_irq() waits in
-__synchronize_irq() for a handler that is blocked on the mutex held by
-hi3110_open().
-
-mcp251x_open() in drivers/net/can/spi/mcp251x.c has a comment describing this
-deadlock. It avoids it by setting force_quit and calling free_irq() after the
-unlock. Could the same approach be used here?
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but can hi3110_open() miss a failed
-mode change and never reach this error path? It relies on the return value of
-hi3110_set_normal_mode(), which overwrites the requested mode with the
-readback before comparing:
-
-drivers/net/can/spi/hi311x.c:hi3110_set_normal_mode() {
-    ...
-	hi3110_write(spi, HI3110_WRITE_CTRL0, reg);
-
-	/* Wait for the device to enter the mode */
-	mdelay(HI3110_OST_DELAY_MS);
-	reg = hi3110_read(spi, HI3110_READ_CTRL0);
-	if ((reg & HI3110_CTRL0_MODE_MASK) != reg)
-		return -EBUSY;
-    ...
-}
-
-This only detects bits set outside the mode field. If the controller is still
-in init or sleep mode after the delay, the check passes, can.state becomes
-CAN_STATE_ERROR_ACTIVE and hi3110_open() wakes the TX queue.
-
-Should the readback be compared with the mode that was requested?
-
-[Severity: Medium]
-This is a pre-existing issue in another function and was not introduced by
-this patch, but does hi3110_can_probe() leave the vdd regulator enabled when
-alloc_workqueue() fails?
-
-drivers/net/can/spi/hi311x.c:hi3110_can_probe() {
-    ...
-	ret = hi3110_power_enable(priv->power, 1);
-	if (ret)
-		goto out_clk;
-    ...
-	if (!priv->wq) {
-		ret = -ENOMEM;
-		goto out_clk;
+	if (urb->actual_length < sizeof(*data)) {
+		netdev_warn(netdev, "%s: short int URB: %u < %zu\n",
+			    __func__, urb->actual_length, sizeof(*data));
+		goto resubmit_urb;
 	}
-    ...
- error_probe:
-	destroy_workqueue(priv->wq);
-	priv->wq = NULL;
-	hi3110_power_enable(priv->power, 0);
 
- out_clk:
-	clk_disable_unprepare(clk);
-    ...
-}
+	switch (urb->status) {
+	case 0: /* success */
+		break;
 
-The jump to out_clk skips the hi3110_power_enable(priv->power, 0) call under
-error_probe. The devm cleanup then calls regulator_put() on a regulator that
-is still enabled, which would trigger WARN_ON(regulator->enable_count) in
-_regulator_put().
+	case -ENOENT:
+	case -EPIPE:
+	case -EPROTO:
+	case -ESHUTDOWN:
+		return;
 
->  	return ret;
->  }
->
+An interrupt URB that fails with -EPROTO, -EPIPE or -ESHUTDOWN normally
+completes with actual_length 0. It would then take the short-packet branch
+and never reach the status cases that are meant to stop resubmission.
+
+After an unplug, this looks like it repeats until the hub driver marks the
+device gone. If the endpoint keeps stalling with -EPIPE, there is no
+driver-side exit from the loop.
+
+Each pass also prints one netdev_info() and one netdev_warn() from completion
+context, and neither is rate limited.
+
+Similar loops were fixed in other CAN USB drivers. Commit c7f33023308f ("can:
+mcba_usb: cancel urb on -EPROTO") notes that resubmitting these URBs can
+"cause stalls, especially on slower CPUs", and commit bd352e1adfe0 ("can:
+ems_usb: cancel urb on -EPIPE and -EPROTO") made the same change in an
+interrupt URB callback.
+
+Should the status switch run before the length check, as it already does in
+f81604_read_bulk_callback()? The code is unchanged at the end of the series.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223143500.2034586-1-lee%40kernel.org
