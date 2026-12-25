@@ -1,110 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798160341;
-	b=uLL35lXTfuOQcTUog/7fN0senIGsOMQ99yJREOZces0qxBzZIidW8JtrCKUSnU4e885/
-	 7qNZ5O4HCJR4M1dVmEwriaDUjpR3jH993AMm3hRBzPFAqVt0d1ueaB9IuVqmI7G7twTfp
-	 I+T7/Udt/DWNeFtL3kDE1S3gxRHkEX9DZ5wHH7NAyjwi2h5OH8n/0tISpkz4III0kv8Pb
-	 NZUu70VJqKpJntkdIkJym84cnFvYMs636CFQ1DEthL/F84+r70ZX4/K2xbhZSOm2pysik
-	 vT+M+zMWdjFD1N9R3dGleeH5BEL1pPpfvNsYGUMy7XSyzYp++vHJy6SwXWJWIYe3JVw==
+	t=1798160549;
+	b=gpCKCSUhpzbgdv2rJPoskMrcVWGfYYGHu+0ot6c9/OuRrMQbOgIt/ivNzbmuLcf/hY2B
+	 BqW3qQW+v9t6N+famnqIH9oGdu+/7L38TKaeoXbIaRq9P1xj8/dtEaT0XFowZWumuKOo2
+	 McgNbOK09iMQ22aQwnkFAP6R99HbLdVXQL5/tE7E2wg9sBq9H2Lq7Wswug5RkoR/hlvti
+	 xg4wJqIRK2H0vwTlO8cooF3idwqp+iV8RidxZSbsqgRLChnX5mXMVkdJtkEcvOilL705R
+	 8rvzB2wzVCl01coJ6FBv5fJWJV/RA9I9vf3R6XmDMaGZI1+mdg7+Cn2glrA1JXTXUQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798160341;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1gIIl0NjvFo2x1crf1+pTFhrkEz2iYDVVFp+jhILhGQ=;
-	b=erQGlhmow8b/7KEPRpjHjhfog7PpKFDfGHCR+c7HSWQErdcBYpUft5Bdx0GenzUm5gwx
-	 0imcyTACsPMVQa9kLyOMu5Y9nHUNWtkmyeaS+XU01fOhSwPDo55CJ6Sqcadd0ZSlOncfb
-	 Q1jvRDy0/LAzUHElmQpphZe1zQZXdXqVVD5i9VK2V+KUzcNfSVuoaJE6oNEBEWwVst71Y
-	 7AUyI7rSdFfeTFlgDP0Sa8uRxFrypF7ng9Ep27t7EnXzela9PfomSM0eVYI1Cg4VtdjCz
-	 2GXRulPeLfCsbudWL3zV83EkPC1NnklRAlD6wCBukvbQTowRIaO8CLEWR3wTcFa0qGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798160549;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=oYZ6iLFM9lJALQLwFgCSwIXLLhfi+eUZkeTAHQoYFl0=;
+	b=CS6Kosz1wZDboy7lcAnxCBXfJMiHq7NNo97z1WSNYftEUo5fYq53SQ31fxp9SF7D/Aax
+	 0/FS/rVIfQp64sI53aYJeph/fnvuiljRXLxKkrxIWiKwJNE90LspIC6g/5rVWK9G0Jrt5
+	 ualmIdmAo8t1VwIrCCusoNftHaIC1p+9ZHLsIB6r4jzMq24QchGaEnJTRUPMkVnD9ED2k
+	 jk6xVNRCXSYJpbB+i4K5W+hZhda5yD3FXkbmSi20zBJ3/63jNg1GErSRGKa+ObORHXE8Q
+	 4wGYWbqXBKCD9KjogodsqErONebcJQ6Sjxh3EuzARwMDCoj+V+Y7YKu1PoTqkeTlYIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XDvzDB5C;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmqDECzJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A1C4606A6BE
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 00:59:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A1C4606A6BE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4846606A31F
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 01:02:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XDvzDB5C
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so17008035e9.1
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 16:59:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798160340; x=1798765140; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1gIIl0NjvFo2x1crf1+pTFhrkEz2iYDVVFp+jhILhGQ=;
-        b=XDvzDB5CgpHTUjWJqIST2yNGBMAUQ9fIztoqHSFJeEWCXEyfkANaWe0Jy5BCBqGAGr
-         ycoNvuzSjezr7OYYKCOT1z353uW3NYWiBEZAnx6SvZaKUr3faLGf9XWNa0X8LZZskb15
-         hY/tSf8ekL2cw/ZefuwHV2lG69rcpAeonwZoo5mV20gy6L56dyYVn8///csr944qa2LQ
-         5XpDwLP+KbXl2xHqjVEwh9BUoa5c8D0wsdXekgIcONDmXp4GRrTFfznUinVa4L2sxJwQ
-         wGLyMmJfh7aFPKi+f45vECrZ59hNx3fsL1CsxRicKJuM6+65j4QjpMErQedzGLxkATtC
-         FNxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798160340; x=1798765140;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1gIIl0NjvFo2x1crf1+pTFhrkEz2iYDVVFp+jhILhGQ=;
-        b=rdzy0J6zUUd678xoPim4dG3f//iqRekAQkum0WfgjYeNnKwVaKxGorVhwoOGdwtlGI
-         S30ojpTImygGpuYCPdF5GIT0lUEn9dLOTMsQJOS3DTCbVht84Ooa04FnvCAMneDr8miP
-         rta80qvKvzUeFfasm54peP4xlclxaML8MLXuOI2oyRqoAdC+YTHgb2f2VneN0vIixMdM
-         /RiwoHv201tS7oQawlboJeHRugZ6cye9CDljVnXOohWVpETXL6N40C4sly4cq/BA6+7r
-         injIVmKRuFFE9WyflqE218/Rw1SVnUFAFwq0+vsKx22UsZFlJ8FRVg3O2YFHDdUYApmL
-         KwYg==
-X-Forwarded-Encrypted: i=1; AL+hErFjDoA2UYRUUMXpDj/rjkWWIOtGkcBRrYWRy1irpvSdTJXSDXv4rDk9UT/J6CWvXaKP7U5MeIo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHI+D47A/+HIK4MDZ8QPPpeEmUsie5AEVGyWELOD6lB3PyQrmOg
-	VVjQeKI2M/gl3NS3NnQDQcFsAMKs0L14oOk8KpYXWZ1EUQuZjicP4MfG
-X-Gm-Gg: AZFdTZf27x1+uBQibEeUALU0EVOBF2RaLAT3OiuOUZAGskaIZGr+bn88O9m/XaxMBoG
-	A981PZ11KIHckXDEGKkrbz+TX/nV4a5pMgkOmBOtFTIh6tHE1lgLMLmKIQT48UsVWgGhkn37Bp9
-	5x6WSMK2TtKCgjFkwXAaQG+5CPX2b/Ej2j+gg0K9fhRfDZxshq4m1GJ6zOXgG9GunrA8RTDI0pU
-	wv3deySSEDt9L1s81sRmlzTcsUFmtQbtuLErQNKt8Ym75NpP+NbBRMrGD5nqMB3/M0xAoGOHtS8
-	pndz3ylT4GgumZETDtHA9hnwbBAu/va+vHaOrKV9utthKdbvPiHtmARaW/Lg/TDWoHEo+Q+8xGB
-	K0xvPM/QNPyqrOkl5cj/mGRfinLwxdzLUy1OWPdAg5XjBHQS/dKqbtN46nPnJnZl/R8lWgyaDL3
-	sg0XsqCWXw4OdW5uun2wx5+6hYI+rEE5SF0g4NQnhVKwgYOXzoAzJsM/JaZoVAuDlwNSzgLpf+d
-	/JJDbKCwX0wSK8+o30kIQ2eIwa8ekVyFmd2o7WzLp1/eb2B1Squn90Opw0cd290RWNGy0iqhu8G
-	n9cZuWHbxdTDJxSwjAboow6PuojNGhv7tUADSWgYvjJfUuJsqdjT1JBHtzp1xfKjXKKBIU652HT
-	T+C2/HH8vi+26HgRJQj4kW5qdPQugfL4Jr2Y+FmY2Eh2mXmShQjgwC7z3Xt9Kb6e+3hLSWCvMfc
-	X8nRrlZ0NNpyhsmG7QMJbMUAgAhfpF62gKv+mOCVSlv5Z+feyRh7w5zyZBA2MwfTgmUNEG1uBIo
-	4Q=
-X-Received: by 2002:a05:600c:c83:b0:4bc:38f2:701d with SMTP id 5b1f17b1804b1-4bdcf8a0cddmr179540655e9.12.1798160339987;
-        Thu, 24 Dec 2026 16:58:59 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-28cc-b446-46e9-8104.ipv6.o2.cz. [2a00:1028:8388:a84e:28cc:b446:46e9:8104])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm511480135e9.3.2026.12.24.16.58.59
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 24 Dec 2026 16:58:59 -0800 (PST)
-From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Anatolij Gustschin <agust@denx.de>,
-	David Howells <dhowells@redhat.com>,
-	Scott Wood <oss@buserror.net>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	linuxppc-dev@lists.ozlabs.org,
-	kvm@vger.kernel.org,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 4/4] powerpc/module_32: Set the type and the flags of the .plt sections
-Date: Fri, 25 Dec 2026 01:58:54 +0100
-Message-ID: <20261225005854.61216-5-pepe.schlehofer@gmail.com>
-In-Reply-To: <20261225005854.61216-1-pepe.schlehofer@gmail.com>
-References: <20261225005854.61216-1-pepe.schlehofer@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmqDECzJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6766D1F000E8
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 01:02:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798160549;
+	bh=oYZ6iLFM9lJALQLwFgCSwIXLLhfi+eUZkeTAHQoYFl0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=SmqDECzJlUVnljoktu6eEvV9daCO/mTPV5VWEmgxTwIJVON+j8mLAo7IlDCJwU+OD
+	 A1jyp7eHQyZNUqs6S0bMFzZFsriojkaDHwIVzX+USro3jVjGgEcecLwIiNS+AprjKf
+	 A1uuJEm3B2dFyz+3+plNyPseOl9m/VMX49u8YnjSFBQQFIJ3a4a5vnWBdc1Q9hyXBJ
+	 UvFLnp8qiWDuXIQ4ydn8KhcqqahTt2j2vwBMw1smkLajrYYzkGbcz1vlcVYRM/diIt
+	 FElxG8eK2W2O2EfAwvpQ+N5JNbzr4AseArvBsUqRe+kbNRjIL0w2/AFAsByaLMiRdp
+	 oJ3xIYUmGlEug==
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6d5bb99907aso1711034a12.3
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 17:02:29 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH2EELry2ahQ34On0ZcwPyUqY5KGNtW1kAvhVEbg8mZYvTh3FVqUIunj3YrEFVSJBvCm4SxzRs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFT5qZmEIKIvolGbsdnPP5f1odmvCmEcq2y0+S3fn/v9bBdLzM9
+	gWRgwoihTvgKqo/e6p6D6p+BTKFy04GEknxph+qbHh0ZJuE2vVbb0gwRpZOyDt69mmWwRWMmxDf
+	xq0Iwp6nph3X92c9s6T3Q2L0i0jpw6oI=
+X-Received: by 2002:a05:6402:2410:b0:6d1:c8a5:cad1 with SMTP id
+ 4fb4d7f45d1cf-6d2ffda14e8mr5737127a12.26.1798160548030; Thu, 24 Dec 2026
+ 17:02:28 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -114,70 +59,86 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261224011847.694-1-choam2426@78researchlab.com>
+In-Reply-To: <20261224011847.694-1-choam2426@78researchlab.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Fri, 25 Dec 2026 10:02:15 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd-2KL1pO7Qo1baF2Fv=E3ajbX9idSyM2eUC=HUSvKo14Q@mail.gmail.com>
+X-Gm-Features: Aa3M54q_un0DnU5y7AJRJ4JwU0f849SvjiFR5oCbUzPcnV6fI3DZNa9wDJLFpW0
+Message-ID: <CAKYAXd-2KL1pO7Qo1baF2Fv=E3ajbX9idSyM2eUC=HUSvKo14Q@mail.gmail.com>
+Subject: Re: [PATCH v2] ksmbd: reject durable handle reconnects through
+ another share
+To: Yonghun Shin <choam2426@78researchlab.com>
+Cc: Dairui Zhang <zhangdairui@gmail.com>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Tom Talpey <tom@talpey.com>, ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
+	Steve French <smfrench@gmail.com>, Paulo Alcantara <pc@manguebit.org>, 
+	Sung Byeongchan <tjdqudcks0424@naver.com>, linux-cifs@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The module loader expects two empty sections for its trampolines in a
-module, .plt and .init.plt, and sets only their size. ld.lld has its own
-.plt section on 32-bit PowerPC, a writable table of addresses, and merges
-it into the one of the module:
-
-  ld.bfd: .plt  NOBITS    AX
-  ld.lld: .plt  PROGBITS  WAX
-
-With CONFIG_STRICT_MODULE_RWX no module can be loaded then:
-
-  nfnetlink: section .plt (index 7) has invalid WRITE|EXEC flags
-
-Without it, the loader copies data from the file into the table instead
-of leaving it empty, and do_plt_call() can write new entries past its
-end.
-
-Set the type and the flags too, like arm, arm64, loongarch and riscv do.
-
-Cc: stable@vger.kernel.org
-Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
----
- arch/powerpc/kernel/module_32.c | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
-
-diff --git a/arch/powerpc/kernel/module_32.c b/arch/powerpc/kernel/module_32.c
-index 61152deff..d367460a9 100644
---- a/arch/powerpc/kernel/module_32.c
-+++ b/arch/powerpc/kernel/module_32.c
-@@ -125,6 +125,7 @@ int module_frob_arch_sections(Elf32_Ehdr *hdr,
- 			      char *secstrings,
- 			      struct module *me)
- {
-+	Elf32_Shdr *plt;
- 	unsigned int i;
- 
- 	/* Find .plt and .init.plt sections */
-@@ -139,11 +140,20 @@ int module_frob_arch_sections(Elf32_Ehdr *hdr,
- 		return -ENOEXEC;
- 	}
- 
--	/* Override their sizes */
--	sechdrs[me->arch.core_plt_section].sh_size
--		= get_plt_size(hdr, sechdrs, secstrings, 0);
--	sechdrs[me->arch.init_plt_section].sh_size
--		= get_plt_size(hdr, sechdrs, secstrings, 1);
-+	/*
-+	 * Override their sizes. ld.lld merges its own writable .plt into the
-+	 * one of the module, so set the type and the flags too.
-+	 */
-+	plt = &sechdrs[me->arch.core_plt_section];
-+	plt->sh_type = SHT_NOBITS;
-+	plt->sh_flags = SHF_EXECINSTR | SHF_ALLOC;
-+	plt->sh_size = get_plt_size(hdr, sechdrs, secstrings, 0);
-+
-+	plt = &sechdrs[me->arch.init_plt_section];
-+	plt->sh_type = SHT_NOBITS;
-+	plt->sh_flags = SHF_EXECINSTR | SHF_ALLOC;
-+	plt->sh_size = get_plt_size(hdr, sechdrs, secstrings, 1);
-+
- 	return 0;
- }
- 
--- 
-2.54.0 (Apple Git-157)
-
+On Thu, Dec 24, 2026 at 10:19=E2=80=AFAM Yonghun Shin
+<choam2426@78researchlab.com> wrote:
+>
+> A durable open that was preserved after a disconnect can be reclaimed
+> through a tree connect to any share that the same user can access.
+> smb2_check_durable_oplock() compares the reconnect name with the open
+> only for lease-backed handles. Batch oplock handles skip that check, as
+> MS-SMB2 3.3.5.9.7 specifies. ksmbd_reopen_durable_fd() then binds the
+> open to the new tree connect and its share.
+>
+> Share policy such as "read only" is checked against the tree connect of
+> each request, but the access of the open was granted on the original
+> share. ksmbd grants an open with write access on a read-only share and
+> refuses the writes later. If that open is reconnected through a
+> writable share of the same user, writes to the file on the read-only
+> share succeed.
+>
+> Dairui Zhang reported that a durable open is not bound to its original
+> share and suggested binding it; commit 783a7fc45499 ("ksmbd: fix OOB
+> read and cross-share confusion in ksmbd_validate_name_reconnect()")
+> checks the share path in the name validation, which only lease
+> reconnects go through. Sung Byeongchan reported that batch oplock
+> reconnects can rebind the open to another tree and proposed sending
+> them through that validation. That was turned down, because MS-SMB2
+> 3.3.5.9.7 does not validate the name for them.
+>
+> Reject a reconnect, before the oplock and lease checks, unless the tree
+> connect is to a share with the same name and the same path as the
+> share of the open. The path matters after a configuration reload that
+> points the share name at another directory: a batch oplock handle
+> opened under the old path could otherwise be reconnected through the
+> new share and written to, although the file is no longer inside that
+> share. The file name is still not checked, so batch oplock reconnects
+> keep the MS-SMB2 behaviour. MS-SMB2 3.3.5.9.7 does not compare the
+> share of the tree connect with that of the open, for lease or batch
+> oplock handles. A client reconnects through the share on which it
+> opened the file (MS-SMB2 3.2.4.4), so this only refuses reconnects
+> that a conforming client does not send. Samba also fails a durable
+> reconnect whose share path does not match.
+>
+> Tested with "durable handles =3D yes", a read-only and a writable share,
+> and a raw SMB 3.0.2 client. Cross-share DHnC and DH2C reconnects now
+> fail with STATUS_OBJECT_NAME_NOT_FOUND and the file is unchanged. So
+> do reconnects after a reload that points the read-only share at
+> another directory and makes it writable, and the file in the old
+> directory is unchanged. Same-share reconnects, and writes after a
+> reconnect on the writable share, still work, also after a reload that
+> changes nothing, after ksmbd.adduser and after a restart of
+> ksmbd.mountd.
+>
+> The issue was found and this patch was written with help from an AI
+> assistant.
+>
+> Reported-by: Dairui Zhang <zhangdairui@gmail.com>
+> Link: https://lore.kernel.org/linux-cifs/20260926081335.1671600-1-zhangda=
+irui@gmail.com/
+> Reported-by: Sung Byeongchan <tjdqudcks0424@naver.com>
+> Link: https://lore.kernel.org/linux-cifs/20261007074444.84875-1-tjdqudcks=
+0424@naver.com/
+> Fixes: c8efcc786146 ("ksmbd: add support for durable handles v1/v2")
+> Cc: stable@vger.kernel.org # 7.3+
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Yonghun Shin <choam2426@78researchlab.com>
+Applied it with Ian's tag to #ksmbd-for-next.
+Thanks!
