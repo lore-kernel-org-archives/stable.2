@@ -1,58 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798197309;
-	b=mMB8DyjrXyFBRqDVYPTIORbHAgjMtrd+7b4Uc8DFH6XMLQWVA0YJaiermoa8mo4yIPwE
-	 i816+mtOYcehoyiBUZ/zJL9YFQuDhC9C/z1FaKSfLJ5KW6KjKe6SiQiArZ6UtsxBzgQo9
-	 ivCDjEUWJ7vS/9kOdn1wuclI7BiPHmVCr28OqqQIH4oqzwCsVRNM7BLyQu3dq35vs1CV2
-	 JCTgHOwqOxe4DrZv+G9LwDr/yOcevQEdomeibbwPJFGtzAZgJ2aQ8VADsQXgnB1trnNZ6
-	 ziXDnpIkNvcIlDk/NOOYo7bPl5GZabdNakmyqEGwUXgtBTjkdCvMOge7X20pyqjMDnw==
+	t=1798198014;
+	b=CNB8maOs6u23x+wj2GgOASF1z85D2ersfzZrFNVWJEWdxDHY5Y6XX+3ETwUYHsX07lgt
+	 2Wf0IsaKDOkdj3un0i0dJ7e2bc8c7AVprxCRG90WEPsPZFVLfti64jFVBrhu4KZDK8aZj
+	 7QpVrSKgZ9QNRs+V0c2PSY7xUd6k0pkvIvNTpsq0AtRVvzGxnpjRJa2dZBMHGpkdWK32G
+	 xX5cGBgmHDQU5Y980ffbuOlKa+lXAkn2YTIDUJ2VtvE9brE/6cZ2eD1EKlRhmJQyEYWHO
+	 7BApi/kVm2nIPMgFHH7AJwuWRD0Euz84D4mGxMx3qsGIf9ACNAvjMSHRqebnxbIRKJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798197309;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2vMFlgvg+zh5FWjRmY5ZMRB4TL7DUJ+cOLbacP5dbrk=;
-	b=c1GZaLdPZeVlutlA9j7fEg/HY8rFk7D8OL1j4T3Wt3xZk9Jvp+jhi1Ij6guyBlC0f0q+
-	 yARq6uoSVi4AQ9IpqW6ETNS40nbqRY9ucJ8xBfkqX4+ChCnVt0QC9362CH1Gx+sFPTL2E
-	 ZUL0an51rBcsd+mFPlw7qnsRfDeEJ8c8uXSTh3+ddG97vLHZIv5cZNsZR9NMk166S691p
-	 aq54dq7mV74APVJMWeFQ4cIFtIZTJ53mXH2FtFzWYCDqLA5tkD2VhikvlxrRSoxifU6u6
-	 219kcBznpRMN0wVTuK5fau1fTKdwZfUDWML3R5b9m2pKXRFXWJ65Z/PecIB3+KRnXQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798198014;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=vYYjtpWZhsSuakz0bXWfbjA7mm6O0AC4+hzVb8yl9Jo=;
+	b=PhEZiFs7353Pros2bGNgmTEB4VLNCuUxx+TMY9pY+JBhEY1A9/jpNmezcxMCVsENYlfK
+	 yZ2EV+QrVlVbsc5W9CMzHxW9AcmDALlqDHEcRbtCcea6eJH+Pa1wwukeb6K9CdRpZY6Yn
+	 LcwKmeBe8jIFOS/1R/i1rmQcRJz28rkZCony/z6RxuVrgh+MFrLPY+9PPjsdKVlP5yki4
+	 QxRiXtjb1SjTphXyB+8IblZLsgFHW3xGB0vRFX1RbRaJkVourZXr1dap7JQ8LiIAQP5HX
+	 yqLE7pzDEJamp0pFHsGXOZ2VzlfwB5L05QMdBlsz9/TsmEn2lY6nZh9ccahKqR3WtbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ENzkFa0y;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01AEC606A31A;
-	Fri, 25 Dec 2026 11:15:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01AEC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 6e77b42c005411f29a56ed5b684f684d-20261225
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:aeaab5f2-21b0-408b-9443-5f5cebbb9efc,IP:0,U
-	RL:70,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:70
-X-CID-META: VersionHash:7db8b62,CLOUDID:c4fdbeb869314c36e7d01fa58919e9e5,BulkI
-	D:nil,BulkQuantity:0,SF:80|81|82|83|102|136|865|898,TC:nil,Content:0|15|50
-	|99,EDM:-3|-100,IP:nil,URL:11|14|99|82|1,File:nil,RT:nil,Bulk:nil,QS:nil,B
-	EC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_UPP,TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 6e77b42c005411f29a56ed5b684f684d-20261225
-X-User: liwang@kylinos.cn
-Received: from [10.42.16.85] [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <liwang@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 1207494373; Fri, 25 Dec 2026 19:15:03 +0800
-Message-ID: <0a3395a9-69de-4d02-953d-a7946e6bc81b@kylinos.cn>
-Date: Fri, 25 Dec 2026 19:14:59 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68DDF606A322
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 11:26:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68DDF606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ENzkFa0y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798198012;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vYYjtpWZhsSuakz0bXWfbjA7mm6O0AC4+hzVb8yl9Jo=;
+	b=ENzkFa0yPbKmV5OGtvyK+NCepA5QDdPw5fKsnD9qXAoyZIP9oTVQTvMx6MD+HkihphJvdb
+	djepswrMWjKJbt1gS2NkA1mJgS6PPsMLjBPJz0gtMJoVuUcI/6/2qHeCCSc994tYicGIy9
+	uRjqHyMizWs+vxYB9uxJQQorA4rPIFM=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-177-u3VjJ9r8PHyVW1OxTrdehQ-1; Fri,
+ 25 Dec 2026 11:26:46 +0000
+X-MC-Unique: u3VjJ9r8PHyVW1OxTrdehQ-1
+X-Mimecast-MFC-AGG-ID: u3VjJ9r8PHyVW1OxTrdehQ_1798198003
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 66FB819560AA;
+	Fri, 25 Dec 2026 11:26:43 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id ECB801955E80;
+	Fri, 25 Dec 2026 11:26:38 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Fri, 25 Dec 2026 12:26:43 +0100 (CET)
+Date: Fri, 25 Dec 2026 12:26:37 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Nikolai Dokutovich <ndokutovich@gmail.com>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Ravi Bangoria <ravi.bangoria@linux.ibm.com>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] uprobes: Fix 32-bit aliasing in valid_ref_ctr_vma()
+Message-ID: <ay5S7Ut7I6FIDExM@redhat.com>
+References: <20261215221652.95-1-ndokutovich@gmail.com>
+ <20261215234716.26-1-ndokutovich@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,116 +91,33 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] virtiofs: wait for pending release requests on
- submount unmount
-To: samridh@modal.com, Miklos Szeredi <miklos@szeredi.hu>,
- German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>,
- Stefan Hajnoczi <stefanha@redhat.com>
-Cc: =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
- Greg Kurz <gkurz@redhat.com>, Zhihao Cheng <chengzhihao1@huawei.com>,
- fuse-devel@lists.linux.dev, virtualization@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
-References: <20261221-samridh-virtiofs-submount-release-v2-1-9066c8b75b0f@modal.com>
-Content-Language: en-GB
-From: Li Wang <liwang@kylinos.cn>
-In-Reply-To: <20261221-samridh-virtiofs-submount-release-v2-1-9066c8b75b0f@modal.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215234716.26-1-ndokutovich@gmail.com>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-Hi Samridh,
+On 12/16, Nikolai Dokutovich wrote:
+>
+> +	/*
+> +	 * Compare page offsets instead of shifting vm_pgoff into a loff_t:
+> +	 * on 64-bit vm_pgoff can be large enough to overflow the shift.
+> +	 */
+> +	ref_pgoff = (u64)uprobe->ref_ctr_offset >> PAGE_SHIFT;
+> +	pgoff = vma_start_pgoff(vma);
+> +	return ref_pgoff >= pgoff &&
+> +	       ref_pgoff - pgoff < vma_pages(vma);
 
-On 22/12/2026 10:33, Samridh via B4 Relay wrote:
-> From: Samridh <samridh@modal.com>
-> 
-> iput() called from fuse_release_end() can Oops if the super block has
-> already been destroyed. Only the last mount of a connection waits for
-> its requests before shutdown, so release requests on virtiofs are
-> synchronous at close.
-> 
-> Readahead holds its own reference to the fuse_file, though. If the file
-> is closed while readahead is in flight, fuse_readpages_end() drops the
-> last reference and an asynchronous release is sent. Nothing waits for
-> it when a submount is unmounted. The READ reply can also arrive after
-> the unmount and fault.
-> 
-> Count the release requests holding an inode of each fuse_mount and make
-> the unmount of any mount but the last wait for them. Only connections
-> with auto_submounts can have such a mount, so only they keep the count.
-> 
-> I wrote this patch with help from an AI coding assistant (Claude Code),
-> then reviewed and tested it.
-> 
-> Fixes: bf109c64040f ("fuse: implement crossmounts")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Samridh <samridh@modal.com>
-> ---
-> Changes in v2:
-> - Count only on auto_submounts connections, so other FUSE mounts do
->   not touch the counter (Sashiko).
-> - Link to v1: https://patch.msgid.link/20261218-samridh-virtiofs-submount-release-v1-1-ae2e196b38a3@modal.com
-> ---
->  fs/fuse/file.c   | 15 +++++++++++++++
->  fs/fuse/fuse_i.h |  3 +++
->  fs/fuse/inode.c  |  9 +++++++++
->  3 files changed, 27 insertions(+)
-> 
-> diff --git a/fs/fuse/file.c b/fs/fuse/file.c
-> index f20982e2aa37..2917744a1efe 100644
-> --- a/fs/fuse/file.c
-> +++ b/fs/fuse/file.c
-> @@ -94,12 +94,23 @@ static struct fuse_file *fuse_file_get(struct fuse_file *ff)
->  	return ff;
->  }
->  
-> +/* Only a submount of an auto_submounts connection waits for these */
-> +static struct fuse_mount *fuse_release_mount(struct inode *inode)
-> +{
-> +	if (!inode || !get_fuse_conn(inode)->auto_submounts)
-> +		return NULL;
-> +	return get_fuse_mount(inode);
-> +}
-> +
->  static void fuse_release_end(struct fuse_args *args, int error)
->  {
->  	struct fuse_release_args *ra = container_of(args, typeof(*ra), args);
-> +	struct fuse_mount *fm = fuse_release_mount(ra->inode);
->  
->  	iput(ra->inode);
->  	kfree(ra);
-> +	if (fm && atomic_dec_and_test(&fm->num_release))
-> +		wake_up_var(&fm->num_release);
+Perhaps
 
-The wakeup action is only required when a release waiter truly exists, 
-as mentioned further down.
+	return ref_pgoff >= vma_start_pgoff(vma) &&
+	       ref_pgoff < vma_end_pgoff(vma);
 
->  }
->  
->  static void fuse_file_put(struct fuse_file *ff, bool sync)
-> @@ -318,6 +329,7 @@ static void fuse_prepare_release(struct fuse_inode *fi, struct fuse_file *ff,
->  {
->  	struct fuse_conn *fc = ff->fm->fc;
->  	struct fuse_release_args *ra = &ff->args->release_args;
-> +	struct fuse_mount *fm;
->  
->  	if (fuse_is_passthrough(ff))
->  		fuse_passthrough_release(ff, fi ? fuse_inode_backing(fi) : NULL);
-> @@ -356,6 +368,9 @@ static void fuse_prepare_release(struct fuse_inode *fi, struct fuse_file *ff,
->  	 * synchronous, so we are fine with not doing igrab() here.
->  	 */
->  	ra->inode = sync ? NULL : igrab(&fi->inode);
-> +	fm = fuse_release_mount(ra->inode);
-> +	if (fm)
-> +		atomic_inc(&fm->num_release);
+will look more readable?
 
-If readahead or writeback still holds ff, RELEASE is deferred past
-close. Count that case so a non-last submount unmount can wait. 
-A normal close with ff->count == 1 sends RELEASE here should not
-be counted. Otherwise, every virtiofs file close will unconditionally 
-goes through this atomic variable increment and decrement flow.
+vma_end_pgoff() can't overflow afaics, do_mmap() returns -EOVERFLOW if
+(pgoff + (len >> PAGE_SHIFT)) < pgoff.
 
-For virtiofs, asynchronous completion paths such as readahead and writeback 
-should also be modified to call fuse_file_put synchronously.
+Either way,
 
-Thanks,
-Li Wang
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+
