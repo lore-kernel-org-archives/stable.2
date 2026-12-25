@@ -1,60 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798198037;
-	b=xgKkp4tGDAj5wDcDN+8p4xsex967IDR33CptnQ9MaxVsGTS29XxWjDHhewh/QGc7mH6q
-	 wJGEMfbT+Ji6FIWgQ0mfXWf1Zgt1Jmj5FFydHqiVmG/bOjV+P7hsfAQWnC9RGfvUKUxEJ
-	 SEmtn34ZnenF9AADG6Ws7VpL7hiBjzpMNZE83LiCpgReRN5sl9O5g7noZZnvuve3dCXf2
-	 FdfH1nUAJD1GG47ZhaVg2e2v143BoWmQLLYlTrjJNrJAndf+Ss0Pa6QDigZVCBGjD5lMd
-	 +x+52nBbTcEGMgcFGWACH5XIsOeiKvwYVUjw1DbfaQG1GW8N8lD/mUtndJUwp2qvu4w==
+	t=1798198109;
+	b=TZKUiFYcgd9vMY6GTArL2SErZjCfKon2M4d37dRomWMMOrkIrP2e/3kZWVnyEMjLZJn6
+	 aEuA04A9NmOK6bhu366/RDk1BFuVMSuPkXDB4F4/q43KU+/s0Ny32S5ySV2rfjc4gVbD7
+	 eg3OiWCAqxAiZZMf0YnDmir9EAbobtvI7Pi0Hykod43SEhqcmczT46djocikaafLZqTkf
+	 TG7CbCqPZWxFn+MEISFWkhwFi+y7UnpqwionJlP2h5e/wJV9btxA0SkRPVrnGSMbmn+rz
+	 FiGxTzuGFYLXFlCION6UCwZF5z2moUN7eh9Hen7VgcTQUSLdIQ5XsPKLwb+vaj2S6iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798198037;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=2FQv3V/zJ2mTdEm/1v4UPHYA8RhLyQpBahdbzB+wDyU=;
-	b=hOj/ZP6uJKuOHAUUmOhz0KuiGGi8SyBVuftzaXueulplu4SArFHMmidWouCKJBbdCfMJ
-	 OJHBzppNAFOmEEJ0KBZEvPwPGNENWc9wn42hLjfBHbQTc+PyynfTlPFZ5Q8HlZl39aLbt
-	 BpcfPo2o+4AsuMe0YC5eZtLTUhRJ1TRHVc9wlOC3II1/2f/QFEY3sv7bHzcd7e3LdxtlN
-	 Um+AgABb2GsQCidv+6fi2iPy7ZO6+49mrN4yiYU5uC18NjIEQcaTC9JzzHPcYTIdalZO7
-	 RVu3YW8KFmUjcQugJYx7aSWk+N1ScI0nNpO2/CRnvdh9y9GtB9w9sbfQw1mz+QzrtbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798198109;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=09iyWIW6819xKkQ2hwUZCKXB8XnGdJxbqixmUfi6a78=;
+	b=vmrUCXNU3fE5RyhQgcD5N+hoI609lz/GupJLUwW/lF3XTV+ncmL8s66ghNgGc9QQwV/q
+	 A4Z6vFm8D1EauRbYrSJpK2S6m5w4Yy4gqlz2If2BbV1v6QxxDBSbvXvHil6Xs/txzUU41
+	 +II6jg9z/WHxpgApief+teUj3huhisuNKAAfV3T8lqG7YwKCBVZA0A3n8+079RYApxTTe
+	 gef164QFtT/q41jusr0SJn5V+vRfAAk55fym5lNPM/T1cnvsCtG5H7BwEZkFzNrWVW/Gt
+	 H6cEZEsfX0u/FseCL0bkeEtkKX4yhLKnJ8HwVBWP7TJqcWLgKi9I1VHqPaJpvP5he0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="g3f6/Lkk";
-	arc=none smtp.remote-ip=109.224.244.18
-Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="IU60x3/F";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAC2A606A31A;
-	Fri, 25 Dec 2026 11:27:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAC2A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 818C5606A31F
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 11:28:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 818C5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=g3f6/Lkk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798198034; x=1798457234;
-	bh=2FQv3V/zJ2mTdEm/1v4UPHYA8RhLyQpBahdbzB+wDyU=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=g3f6/LkknONTlvcuauc5OJWvEnhyi+3xKa/MWQWBaLfM+NVzusNY2kSrQHtX02Emz
-	 89ixhPz+mVN1yKduSJlWylw3t9loSewvuDd5a8OroRMoeKgtEfV9g2xvOAMYneQe8y
-	 h63UaXeNCvictyimXkAPO8kxp/UEfJYxEf2pOHeo3lkaYoZMyffgmPCnKt1BLHPt8n
-	 tuEjum5CKbAjtIFFq5x8cGnzM+qdIg7QSf12tbZX/DnPP1U9i0+IC+/os+c5lwVmkQ
-	 XxBwDdb9LrvKAgMdmGNMao635meccRXWUfBdH74mzYvknVHPdIsfSkMQLrGu6MfLS1
-	 FYt+BFqgSJawg==
-Date: Fri, 25 Dec 2026 11:27:09 +0000
-To: Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
-From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: Ryan Prinz <rc4d5a@protonmail.com>, David Howells <dhowells@redhat.com>, Eric Snowberg <eric.snowberg@oracle.com>, keyrings@vger.kernel.org, linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH v3 2/2] ima: Fix blacklist fail-open for ML-DSA modsigns
-Message-ID: <20261225112638.3254756-2-rc4d5a@protonmail.com>
-In-Reply-To: <20261225112638.3254756-1-rc4d5a@protonmail.com>
-References: <20261225112638.3254756-1-rc4d5a@protonmail.com>
-Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: cd4ada276c360a37513687f9b3963f5fd175608c
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IU60x3/F
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798198107;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=09iyWIW6819xKkQ2hwUZCKXB8XnGdJxbqixmUfi6a78=;
+	b=IU60x3/Fzt6Ck9Msg3bH5e0gKjnx4mOECSRbw5CPU7u+kdOIfCoz8nAW/Yblz0e/zq1j1y
+	Nxq5F1NUPF46bQ63sXrUli6YC9I5BD7BEtV3oIgtBAlakjGBpWeb2VNkOPhFpDnTYueqC9
+	GAXFRUj27cipsucfp0u+Oc7/xl3avlk=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-504-aElOW272PP2aBaG9GcMKHg-1; Fri,
+ 25 Dec 2026 11:28:21 +0000
+X-MC-Unique: aElOW272PP2aBaG9GcMKHg-1
+X-Mimecast-MFC-AGG-ID: aElOW272PP2aBaG9GcMKHg_1798198099
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 238DC1800471;
+	Fri, 25 Dec 2026 11:28:19 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 26FFD180063D;
+	Fri, 25 Dec 2026 11:28:14 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Fri, 25 Dec 2026 12:28:18 +0100 (CET)
+Date: Fri, 25 Dec 2026 12:28:13 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Nikolai Dokutovich <ndokutovich@gmail.com>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] uprobes: Fix 32-bit offset truncation in
+ find_active_uprobe_speculative()
+Message-ID: <ay5TTb274BEuQVMZ@redhat.com>
+References: <20261215221644.79-1-ndokutovich@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,107 +91,22 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215221644.79-1-ndokutovich@gmail.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-ima_collect_modsig() asks pkcs7_get_digest() for the digest of the
-signed content but ignores its return code.  The return code is -EINVAL
-for an ML-DSA modsig without authenticatedAttrs -- the content is signed
-directly and no intermediate digest exists -- and -EBADMSG for
-multi-signer messages.  modsig->digest stays NULL.
+On 12/16, Nikolai Dokutovich wrote:
+>
+> --- a/kernel/events/uprobes.c
+> +++ b/kernel/events/uprobes.c
+> @@ -2484,8 +2484,7 @@ static struct uprobe *find_active_uprobe_speculative(unsigned long bp_vaddr)
+>  	if (!vm_file)
+>  		return NULL;
+>  
+> -	offset = (loff_t)(vma_start_pgoff(vma) << PAGE_SHIFT) +
+> -		(bp_vaddr - vma->vm_start);
+> +	offset = vaddr_to_offset(vma, bp_vaddr);
 
-ima_check_blacklist() then calls is_binary_blacklisted(NULL, 0), which
-builds the key description "bin:"; no blacklist entry can match it.
-Hash-based revocation therefore fails open for ML-DSA modsigns: a module
-whose payload hash is on the system blacklist still passes the blacklist
-check, and no blacklisted-hash measurement entry can be produced.
-Appraisal and signature verification themselves are unaffected.
-
-Fix by hashing the detached payload directly with ima_hash_algo -- the
-only algorithm IMA controls end-to-end -- so the blacklist check has a
-digest to compare.  This matches the .blacklist entries only when the
-list was generated in the same algorithm IMA is configured to appraise
-with; a list generated in any other algorithm cannot match, and the
-check fails open.
-
-Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever digestio=
-n it wants itself")
-Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
----
-v3:
- - Fail closed when hashing the detached payload fails, rather than
-   returning true with a NULL digest.
- - Note the provisioning constraint on the .blacklist algorithm.
- - Keep the fallback on every pkcs7_get_digest() error: in each one no
-   content digest was exported, so the detached payload hash is the only
-   digest available for the blacklist check.
-
-v2:
- - Hash the detached payload in ima_collect_modsig() rather than
-   reusing iint->ima_hash.
-
-Verified dynamically in QEMU with an IMA-enabled kernel
-(CONFIG_IMA_APPRAISE_MODSIG=3Dy, ima_hash=3Dsha256), a detached ML-DSA-65
-modsig without authenticatedAttrs, and the payload's sha256 compiled
-into the system blacklist.  finit_module() of the modsigned file is
-denied at the blacklist check, and a blacklisted-hash entry carrying
-the payload digest appears in the measurement list.  The same file with
-a modified payload passes the blacklist check and fails later at
-signature verification.  Repeating the same test on a pre-fix build of
-the same tree: is_binary_blacklisted() ran over no digest, the
-blacklisted module was denied only later at signature verification, and
-no blacklisted-hash entry was produced.
-
-AI Disclosure: An AI assistant was used to assist with the analysis
-and testing. I have verified the issue, the fix, and the test results
-myself and take responsibility for this contribution, per
-Documentation/process/coding-assistants.rst.
-
- security/integrity/ima/ima_modsig.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
-
-diff --git i/security/integrity/ima/ima_modsig.c w/security/integrity/ima/i=
-ma_modsig.c
-index e640a9a53508..3db45e2cb6b9 100644
---- i/security/integrity/ima/ima_modsig.c
-+++ w/security/integrity/ima/ima_modsig.c
-@@ -23,6 +23,7 @@ struct modsig {
- =09/* This digest will go in the 'd-modsig' field of the IMA template. */
- =09const u8 *digest;
- =09u32 digest_size;
-+=09u8 payload_digest[IMA_MAX_DIGEST_SIZE];
-=20
- =09/*
- =09 * This is what will go to the measurement list if the template require=
-s
-@@ -118,6 +119,26 @@ bool ima_collect_modsig(struct modsig *modsig, const v=
-oid *buf, loff_t size)
- =09/* Ask the PKCS7 code to calculate the file hash. */
- =09rc =3D pkcs7_get_digest(modsig->pkcs7_msg, &modsig->digest,
- =09=09=09      &modsig->digest_size, &modsig->hash_algo);
-+=09if (!rc)
-+=09=09return true;
-+
-+=09/*
-+=09 * No content digest was exported.  Hash the detached payload with
-+=09 * ima_hash_algo so the blacklist check still has a digest to
-+=09 * compare; fail closed if hashing itself fails.
-+=09 */
-+=09struct ima_max_digest_data hash;
-+=09struct ima_digest_data *hash_hdr =3D container_of(&hash.hdr,
-+=09=09=09=09=09struct ima_digest_data, hdr);
-+
-+=09hash.hdr.algo =3D ima_hash_algo;
-+=09hash.hdr.length =3D hash_digest_size[ima_hash_algo];
-+=09if (ima_calc_buffer_hash(buf, size, hash_hdr))
-+=09=09return false;
-+=09modsig->hash_algo =3D hash_hdr->algo;
-+=09modsig->digest_size =3D hash_hdr->length;
-+=09memcpy(modsig->payload_digest, hash_hdr->digest, hash_hdr->length);
-+=09modsig->digest =3D modsig->payload_digest;
-=20
- =09return true;
- }
---=20
-2.51.2
+Acked-by: Oleg Nesterov <oleg@redhat.com>
 
