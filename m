@@ -1,89 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798167329;
-	b=yjQ0vXD6714+fBBQBS4+/y/bQuug5zKrmenVE17dSvGfelnYHCH95APkkk243QViuyqq
-	 0hNc6w/hWoH+Fgvtv85zCCe9CoYpBcGtwWHmPqrI+yC7xh9vu2uDx7NpYI4TniCC6tUFs
-	 L3odO2NTYRQitY9Pk1WWNCROZGwxh3hLnPwlPmzLcOcA2RhjUTCbZgVwFhX3OBwreVc4n
-	 OWjfNIEFNc7J39t2DP0M0D7DpQpoEHFdCSmJBqsn4ua/TvLgpBOMM5KYjslr0v+xzLuAw
-	 iR9fBnTRsSLyoSCDCygqwmU1Y/jPczX/pLShEVlA2QS5UiF31gGgxyPcblo2Aaw+KaA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798167329;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798167336;
+	b=EEvuNWk/s6+lA6rXjV0lS+Y5lHUmfHIo0dwSQA+22zQMopSJXWa8+6B2LuHVf83lDCBv
+	 maCSnAD9kq3HcFaT1DyW936onHRP5z/MAqhmjMfh84gQft2LvHn988mNtLd7BdFWDumZX
+	 fKcp6oai8ckrt05IcREEEEZPd8rkSmbe+VlYQ39O8gVfH2gBo/Mhcxi2Qa5Fqq2pi7S99
+	 uU8FB3K2BmuVPMEtkQBD4EwRigpwa61uSRXn1shKQbtZJatA+HNc++dJies4ZQzNVL8RJ
+	 DTVP3SwqyvU3L8wJft91jhJGMYDvkz+0ztoqZL2OSJ3PWzmNl9iDH6jxzKVB8rundwg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798167336;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EtPzbVpOqjl+nBvS/+LDWgPNFEjnyuctb1a9szLRF3A=;
-	b=Wdc5JaZz2P4D8a7r0BsoCB9/d0jVhHijSae8dfC7u4Xp5SS6Hfq7z2eMVBNyXtgoh0vV
-	 LjlKMKR5ao4XRLLRzScWi8pfKzS1eei2e8JCpap8GfSZspAjoh9ErUFdbziHFcb1WALJR
-	 vtu20KUCDTuDEiYKFPcrmOzO9B0YFOOSrpxg/advV+qyc033vv10y3kf+7ktiLAZWDZIg
-	 Eg8KDkHc+apXriYwmBYxC+FWMj2nywclbHwwAf1v8YyAWN/jd+6VjuwkWTd30Li5LOoSh
-	 xPosrz4V/Yn0QyzkFeUC6M2lA9ugerCY8YBqQ49y55LvmnK07f06LQ7QcKvIgnX8ljg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=VJhQYk5q;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	 MIME-Version:From:In-Reply-To:References:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=TOO6tv4r1cqnUdYyzVvYoBQk39aY2YH+HbAEu0m7D5k=;
+	b=0PAmZJwBZ4MQTz5zCvbetOc1e30alffAfB5DGS9gE6JHHFr7rsY79P8Ve7am9lwdgk5g
+	 PIUxQNMspVDzeVc9FYY0r2ERIr93qGP2+lAURMGyDU2ETzGCCyaL26Px9l/mKF2xyZ4pe
+	 Om81Qyq1s9jDDF1C8JXH9T7lVw367/85VoriQLIiV1Zfs8GPrTWicgVaTJ9nVe7Hpp5c1
+	 HfoCV0bP8QX7BeS1RAbmoUzcgKIFznqWYN47b9JGJaOwSJur+rZXKvbsVpw+xGceOEdyF
+	 P4422Mfp/Y0NwRENaqiNgZgzOqHv34ynRMfT/9JUTVpuPJZD5lkNaqAs0QMRZKixUAA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vZnmyBVZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCC56606A31F
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 02:55:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCC56606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68DCA606A31F
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 02:55:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68DCA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=VJhQYk5q
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so19329765e9.3
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 18:55:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vZnmyBVZ
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso4581479eec.0
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 18:55:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798167334; cv=none;
+        d=google.com; s=arc-20260327;
+        b=f5TR1aO1QuekYhZZnm/NyR/UHl+zGiV5gLKf+FSVwqmC/XYnI4LTFtH/2c4B/pMtQ8
+         9wmqzRvHDYI2UhXzy1bFN9+1zMuEP3bwfTMk8UQ3H1/gWh4favlGkuW3kvndOS6LwcX+
+         1USfG0u0IDPhwLAiAsqL3qmtZe7CjaiIdCJ7kdAJLUQn2vVdYtPrTikUtwMG1lfz+tG5
+         HL1j+z1xviiTJsOcNv8PirXJ4QKZWG4V7Xb5cMbXaYbLTMhLJ+u3jyQ1JQf7ysB20lQ2
+         jJm5kUxAfgyy/ZcXoR46/NKJm/DDiBllPQOacW/78lNm9+LWTgqx8UboZZQO11h27Xjo
+         SATw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:references:in-reply-to:from
+         :mime-version:dkim-signature;
+        bh=TOO6tv4r1cqnUdYyzVvYoBQk39aY2YH+HbAEu0m7D5k=;
+        fh=+vpRMy1dlow7BytNPM0HqC1Yg3FNkTaXyFKFurI+KiQ=;
+        b=FwKQYo2pVGWtFC34QamlZNTSsTenxL9JVXkBoKYfFb2Na1oczkRb2K6FoFkedkUTpg
+         7Ge7oZtblhSNTxm6+c4SnG2HMyY7mN6ag/ZVKmxRYo1fSA+T8dtGExJuUvr0BJO1l1pT
+         UHmtudaixPThij9mRlX5RenNTo3qDg0JKIQUqRnRP3OrB3ML+lSvTRzLojo/Aw2NjiS9
+         ny2lvS2p+GqJ9EBAERJTb3629TrDzwDCkMOXShI924X9KjKBPsSAEjBpyOzbqLaH0xDw
+         3qcFMG3XRIVg7SdvBDlUxAgBrBlJJuxhuFbN0D3V+14w7Twn/CGcHoxa+3i3mgs06INP
+         5dXQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798167326; x=1798772126; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798167334; x=1798772134; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EtPzbVpOqjl+nBvS/+LDWgPNFEjnyuctb1a9szLRF3A=;
-        b=VJhQYk5qT84R7eCOI5yRy1ueB5Lt0PYcIOFG8qRyV1wb9bI+V/1GZxVRpPmR0Uoib5
-         xzoyZDhNcwfOTgg27npVbJ1CHMK9iwi7g3iepJqDnnK/wXZOYt6IAN069lGELiPhORuc
-         4lCbhdm5o7rNOEKVKLwI9GUalO8uhqmZPW15OgtVRR365WGUYPXHi86eM+5k+dvfGMxo
-         Bgu+APlZsXyMkmFEXthslK0phl3oT2hZlaX80vrash440ZwzB81rJ6v4pJ2ITnSD32V3
-         0A9vw2uqxzQoyG042JWRjzR1SgnfTICnB2wKYs17y4Di7w/TfN2fBN+Pes9C0twZh4x4
-         vLlg==
+        bh=TOO6tv4r1cqnUdYyzVvYoBQk39aY2YH+HbAEu0m7D5k=;
+        b=vZnmyBVZCfuoSELXv21CB2TVmuRFUrhc7cogOTxXMo+JvDpCTIIYSr3Ujt7nVgQi1O
+         SFr/0L/rnUVBDve9WW5bqPOg9hqpOmpjcefxTZ/8WtUZllG4Xn5kHXqOUd9dooJxArGs
+         OohQCOFDZ8oZJR0J0hQvKsirvfvSElMc89/AQ19b2A8isjAX+9tTdD/A+t752/pfhqhY
+         ruU6jyI0RyEzzN2FwAmVhOE99wByeEEQq6Eu5mWb8+D7N3gc5CTxXCT9opMlsMrMa78e
+         wrkbJsc4MbFtWVw3BtsM3kIfkjJYqSmEJxebaiPApTEcKIscOxnxLqWDmTW0WbuknrIW
+         Rzww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798167326; x=1798772126;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EtPzbVpOqjl+nBvS/+LDWgPNFEjnyuctb1a9szLRF3A=;
-        b=APeWKAzCMYQKoOk95pOZXvbXTUSa6Qgs44QAhd2i22OepXkGrJQTVw3JQoDx6W7RMJ
-         WyqUZAz04x3Qq0RsZw1MeTqDTgv302p4B0rRZKXssoaoBw8vjd9XQLK3tyjLt9poBYcD
-         hiNF5AQ8vgW5+6uTEN749vuA/1Rj7dH8J0sOfOYM9m4l2aPqOA64MHBXflmgC4LKWnBJ
-         bXvCM+veayo4SfrlAsbAdHR9t6vs1I+YiMwnykQHEb8EV6fvpO21AEjLZOpcSkXl5vWN
-         NGBgkIgxoPuOIP9vrr4eKA5hBxMngXRlXaUh6mYGiptywtBXevw8gev98ewVViw2Dd3K
-         1KJQ==
-X-Forwarded-Encrypted: i=1; AL+hErHYEVbekfU6jwfGP4QZIag0uOXVRRaCvOK0Kkf4i096jcFNW/0mWItMDBYLLzig4bLpb697H6k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJ4udGYb9A+JX1YUQWVAXLuA6LYG4ZL9Fp3Ow4ekjDU7f2fVLl
-	MEgDMsPco/50aYnypOO/x1tuC/Kp1pf8S1WkrsAW32uTL0S4rQ2bjMtNW53ki71ewV4=
-X-Gm-Gg: AZFdTZdkbWyJHtCxa10nl8s3Hir+WIsLNil2iQE5h6tDw2lZaOq6nXWA64ZloJc+i15
-	vPtv2GbqvMztu9VyfV4dDCaKuJhdAIw1bEamEaftrLurP5g110a5CAfCTFwvDd1DENs9Kq3VIqs
-	vjDYPAdQhCwRfV+V0E5MOoA5kQnI1CKocQzJBBnSiYUOiQTdL2hYnMjD8y/XICTflQzAoWuDdDO
-	25CnCd80sHf2XpjbgpCkn4Un/2q8tE0yphVlT3CxI7jiN5CcGW7Jcs9r/jNL36uxIq4xbYYLL1W
-	GhJdrJOXlWZ9PEhbl11E1KVN0eKBgd/hVXR0w7GjHVagitiZCmJ1U4EcBiCLcVSnSWBCANmEMx3
-	ZxavGwNxnJ0rgZ51TVKZu47I0H10oGQGxCsxjDv+SORmn79seGCev6cL5DToOaMaQvLlD//wFZU
-	yDPGCpCVXyWSyyfY0RVwD0ZsUrdiWVhWrof1b7QHG89y6zapfDjDHNZDrDlojGJplQl7kfG+6a/
-	kRP69GevcC6vLScdYb/WqC4yDffSQ975hql7XEGXIgytoeYnZiuc9ruzPjOoBkuXv1+72aRi6w7
-	RrH1R+amUbw5fd7XmZSO2zCZACVdY5kuL8JkRV/WstNQZ24f9WgEoSH7pGKZssF8AwEUzLHSPM/
-	ieZxz9dfTWxgpr754IdXZkzl1AwxOhoHr
-X-Received: by 2002:a05:600c:4e45:b0:4bd:c9a2:a608 with SMTP id 5b1f17b1804b1-4bdcf8e4b2dmr180415905e9.32.1798167325971;
-        Thu, 24 Dec 2026 18:55:25 -0800 (PST)
-Received: from [192.168.1.5] ([112.22.227.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f727ade693sm104206125ad.12.2026.12.24.18.55.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 18:55:25 -0800 (PST)
-Message-ID: <76db71cb-f07c-4393-b075-164f642f4c73@clyso.com>
-Date: Fri, 25 Dec 2026 03:54:12 +0100
+        d=1e100.net; s=20260707; t=1798167334; x=1798772134;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TOO6tv4r1cqnUdYyzVvYoBQk39aY2YH+HbAEu0m7D5k=;
+        b=Rjop7VMHJdnTJIlHCArxTJTiH0KaMguY0jJylFt+KoB0m8tU52GVxvDi/oPh6ji9IK
+         fl3bZbTsAgSb1QqTCGLKkJoxeH8vKPivCiqoZ3wBIM2vy0p6uDjxxkkBHPAy8tLf9QvS
+         zHoWo4yOiGQdvjbpdWzRusaGm+ELQdyj/1Yp8EFRASZgEMzQhaUbGx2cK8+MAERUAgFa
+         BtrZchnUFeMgq8nKR7ky2p05thp5HOd4qReW92SFiRLRpeLZVaIub9745Cr+lwMn4wYp
+         9fkYOHaLNK0dD4J6jqNjyWegzDBHp1iyTtSppNiXrOSfOmndfDYxA2TMzuEHa1Y4XgsT
+         Kj6A==
+X-Forwarded-Encrypted: i=1; AL+hErFN4apthGC4aoWe26rg1G74L6tfld0HZburvmCe8EpYmTEx+J9iOcKasp8KiduW0nY8eF1tIAA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6+7xU0z2WPKBoBnFhcwwuIEF74217bactxvL5xT3JEdUv4gAC
+	3PbIobWNplaam8FhRm5z8qiQlp1Zh85LqQhHSYNQf9DBBe335sg64E0qQVKIyVKHGRgf7vTmauQ
+	xRVHiGT6p0dF15/cAY+Afo9PHKYtldGs=
+X-Gm-Gg: AZFdTZeh10zoGLAy+BYGDXXFJ+wVAwg/aParhmAVBngxDzplIDHbEFu4pAFAaL8/ceJ
+	fus2xkjYMXk6O+khtAMz3tFAmWCirOdva8xzVLaoMx20vdzTKfXD37brGbBv40DpVOFu3Dmt16m
+	yAfOO8nEOPovXyuWK4I3UVmRzvwfkrSeUzo3x8tyZ2vNHIUlD/LKhnsRXWMETKriBqT7CgICyXY
+	L1T6zYQ1Ims+41hP05m3i2RCn/EFQTkL3jqx8D7A2LqGkPR4NmryJALVuvh3puY5VKhW5/d8Kix
+	ZFiW+1LVF4Bui0+Wg3nSBefYfY9jZ5CFhIOFu+6pfUA1TCYZ3tGywGAF/CzcYi6Pl6TQAXq5yKd
+	ZvnGtc5rEc/y+vUNCmEXr9gkf2uCidiJZ4MsviDTsjEcWOj0EWQ/U+j0XLg==
+X-Received: by 2002:a05:7301:1484:b0:389:e910:b742 with SMTP id
+ 5a478bee46e88-38b27960634mr15983687eec.32.1798167334404; Thu, 24 Dec 2026
+ 18:55:34 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 25 Dec 2026 02:55:33 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,100 +105,202 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ceph: do not clobber writeback error in ceph_fsync()
-To: Daolong Zhang <dlzhangak@isoftstone.com>,
- Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <1798096834.6B2CC7BE.002.4jw0dC023Dz3jxb@fangwg01>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <1798096834.6B2CC7BE.002.4jw0dC023Dz3jxb@fangwg01>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+From: =?UTF-8?B?5qynT3dlbg==?= <bobodcf@gmail.com>
+In-Reply-To: <20261225020056.40918-1-danishkhateeb03@gmail.com>
+References: <20261225020056.40918-1-danishkhateeb03@gmail.com>
+Date: Fri, 25 Dec 2026 02:55:33 +0000
+X-Gm-Features: Aa3M54qTgsG5miTlUEn9DPZvn9xLVs-_nx5vvyYRFlVqJ-2HDvVDroY_Y9VT1Tg
+Message-ID: <CAOvpnj8A9qzVnBtOZ9t0xsRSc_MWWH8ydgVtNFerjfARjB8BDQ@mail.gmail.com>
+Subject: Re: [PATCH] ALSA: rawmidi: Don't send data before it is copied from
+ user space
+To: Danish Khateeb <danishkhateeb03@gmail.com>
+Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Daolong,
+Hi Danish,
 
-On 12/24/26 8:20 AM, Daolong Zhang wrote:
-> In ceph_fsync(), file_write_and_wait_range() writes back dirty pages,
-> records its return value in 'ret', and advances file->f_wb_err (consuming
-> any writeback error such as -ENOSPC or -EIO).
-> 
-> However, for non-datasync fsync(), ceph_fsync() immediately overwrites
-> 'ret' with the return value of ceph_wait_on_async_create(inode). When
-> ceph_wait_on_async_create() returns 0 (the common case), the writeback
-> error returned by file_write_and_wait_range() is lost, and the final
-> file_check_and_advance_wb_err() call also returns 0 because the error
-> was already consumed, causing fsync() to silently return 0 (success)
-> despite data writeback failure.
-> 
-> Store the return value of ceph_wait_on_async_create() in 'err' and only
-> assign it to 'ret' if 'ret' is not already an error.
-> 
-> Fixes: 891f3f5a6a06 ("ceph: add infrastructure for waiting for async create to complete")
-> Cc: stable@vger.kernel.org
-> Link: https://tracker.ceph.com/issues/80704
-> Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
-> ---
->   fs/ceph/caps.c | 7 +++++--
->   1 file changed, 5 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
-> index 83d98c6d27d5..9eebc8bc0162 100644
-> --- a/fs/ceph/caps.c
-> +++ b/fs/ceph/caps.c
-> @@ -2705,9 +2705,12 @@ int ceph_fsync(struct file *file, loff_t start, loff_t end, int datasync)
->   	if (datasync)
->   		goto out;
->   
-> -	ret = ceph_wait_on_async_create(inode);
-> -	if (ret)
-> +	err = ceph_wait_on_async_create(inode);
-> +	if (err) {
-> +		if (!ret)
-> +			ret = err;
->   		goto out;
-> +	}
->   
+Thanks for looking into this and putting the patch together.
 
-Thanks for the patch.
+I applied it as-is to the Ubuntu 7.0.0-14.14 kernel sources, rebuilt
+snd-rawmidi with and without the change, and re-ran the same SysEx
+workload on the QEMU USB/IP loopback setup from my original report.
 
-This hunk is right.  I tested it on the testing branch with the data
-pool over its quota: without the patch fsync() returns 0, with it
--ENOSPC.  It also fixes fsync() of a directory after a failed async
-unlink (tested with an injected -EIO reply and async unlink forced on).
+It fixes the corruption here. The results below are from six paired
+runs.
 
-But the same function can still lose the error a bit further down:
+                            Before          After
+6-byte writes               94/3000 bad     0/3000 bad
+Whole-message writes         0/3000 bad     0/3000 bad
 
-	if (err < 0)
-		ret = err;
+Each batch was 16 SysEx messages (712 bytes), and every RawMIDI write
+returned the full requested count. With the patch applied, both the
+decoded usbmon data and the gadget input matched the original data
+byte for byte.
 
-If a signal interrupts the wait for the cap flush, -ERESTARTSYS replaces
-the writeback error in 'ret'.  That error is already consumed from
-f_wb_err, so the restarted fsync() returns 0.
+I also checked the performance impact. Average batch submission time
+went up by 0.6% for 6-byte writes and 12.1% for whole-message writes
+(roughly 10 us extra per message for the latter), while round-trip
+throughput for matching batches stayed within 1% either way.
 
-I reproduced this with your patch applied: write(), exceed the quota,
-SIGSTOP the MDS, fchmod(), fsync(), then interrupt it with a signal
-(SA_RESTART handler, or just SIGSTOP/SIGCONT) and resume the MDS.
+For full disclosure, I used ChatGPT-6.3 Astra to help with the initial
+investigation, code review, test implementation, and analysis of the
+results.
 
-This on top of your patch fixes it, fsync() then returns -ENOSPC:
-
--	if (err < 0)
-+	if (err < 0 && !ret)
-  		ret = err;
-
-It is an older bug, from f4b97866223b ("ceph: track and report error of
-async metadata operation").  Could you fix it too, in a v2 or as a
-second patch with its own Fixes: tag?
-
+Tested-by: Owen <bobodcf@gmail.com>
 
 Thanks,
-Xiubo
+Owen
 
 
-
->   	dirty = try_flush_caps(inode, &flush_tid);
->   	doutc(cl, "dirty caps are %s\n", ceph_cap_string(dirty));
-
+On Fri, 25 Dec 2026 07:30:56 +0530, Danish Khateeb
+<danishkhateeb03@gmail.com> wrote:
+> snd_rawmidi_kernel_write1() marks space in the output buffer as filled
+> and drops the lock before it copies the data from user space. If the
+> device is already sending, it can send the old contents of the buffer
+> instead. This was reported as corrupted SysEx messages with USB MIDI
+> when they are written in small pieces, but large writes are affected
+> too.
+>
+> Copy the data to a temporary buffer first, and then to the output buffer
+> with the lock held. A write() that fails with -EFAULT now sends nothing.
+> Before, it also sent old data.
+>
+> Fixes: 81f577542af1 ("ALSA: rawmidi: Fix race at copying & updating the position")
+> Reported-by: Owen <bobodcf@gmail.com>
+> Closes: https://lore.kernel.org/linux-sound/CAOvpnj8nB7sYR_EFw2Oc_h3RVY6s2trNY5_UePqmM3yw2eCT7Q@mail.gmail.com/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
+> ---
+>
+> Notes:
+>     Tested in a VM with KASAN and lockdep, with f_midi and snd-usb-audio
+>     connected through dummy_hcd. Batches of 712 bytes of SysEx, as in the
+>     report:
+>
+>                                   before          after
+>       usb-audio, 6 byte writes    32/2000 bad     0/2000 bad
+>       f_midi, 6 byte writes       26/2000 bad     0/2000 bad
+>
+>     If the copy from user space is made slow with userfaultfd, the data is
+>     always wrong without the patch and always correct with it.
+>
+>     Blocking, non-blocking, O_DSYNC and O_APPEND writes, the sequencer and
+>     amidi work as before.
+>
+>     snd_rawmidi_kernel_read1() has a similar window, but only when the input
+>     buffer is full and data gets lost anyway, so I left it alone.
+>
+>     Owen, could you check that this fixes it for you?
+>
+>     An LLM was used to help with this patch.
+>
+>  sound/core/rawmidi.c | 45 +++++++++++++-------------------------------
+>  1 file changed, 13 insertions(+), 32 deletions(-)
+>
+> diff --git a/sound/core/rawmidi.c b/sound/core/rawmidi.c
+> index 630d9fc8e9da..88a4b80cc679 100644
+> --- a/sound/core/rawmidi.c
+> +++ b/sound/core/rawmidi.c
+> @@ -1571,17 +1571,14 @@ int snd_rawmidi_proceed(struct snd_rawmidi_substream *substream)
+>  }
+>  EXPORT_SYMBOL(snd_rawmidi_proceed);
+>
+> -static long snd_rawmidi_kernel_write1(struct snd_rawmidi_substream *substream,
+> -				      const unsigned char __user *userbuf,
+> -				      const unsigned char *kernelbuf,
+> -				      long count)
+> +long snd_rawmidi_kernel_write(struct snd_rawmidi_substream *substream,
+> +			      const unsigned char *buf, long count)
+>  {
+>  	unsigned long flags;
+>  	long count1, result;
+>  	struct snd_rawmidi_runtime *runtime = substream->runtime;
+> -	unsigned long appl_ptr;
+>
+> -	if (!kernelbuf && !userbuf)
+> +	if (!buf)
+>  		return -EINVAL;
+>  	if (snd_BUG_ON(!runtime->buffer))
+>  		return -EINVAL;
+> @@ -1594,7 +1591,6 @@ static long snd_rawmidi_kernel_write1(struct snd_rawmidi_substream *substream,
+>  			return -EAGAIN;
+>  		}
+>  	}
+> -	snd_rawmidi_buffer_ref(runtime);
+>  	while (count > 0 && runtime->avail > 0) {
+>  		count1 = runtime->buffer_size - runtime->appl_ptr;
+>  		if (count1 > count)
+> @@ -1602,42 +1598,19 @@ static long snd_rawmidi_kernel_write1(struct snd_rawmidi_substream *substream,
+>  		if (count1 > (long)runtime->avail)
+>  			count1 = runtime->avail;
+>
+> -		/* update runtime->appl_ptr before unlocking for userbuf */
+> -		appl_ptr = runtime->appl_ptr;
+> +		memcpy(runtime->buffer + runtime->appl_ptr, buf + result, count1);
+>  		runtime->appl_ptr += count1;
+>  		runtime->appl_ptr %= runtime->buffer_size;
+>  		runtime->avail -= count1;
+> -
+> -		if (kernelbuf)
+> -			memcpy(runtime->buffer + appl_ptr,
+> -			       kernelbuf + result, count1);
+> -		else if (userbuf) {
+> -			spin_unlock_irqrestore(&substream->lock, flags);
+> -			if (copy_from_user(runtime->buffer + appl_ptr,
+> -					   userbuf + result, count1)) {
+> -				spin_lock_irqsave(&substream->lock, flags);
+> -				result = result > 0 ? result : -EFAULT;
+> -				goto __end;
+> -			}
+> -			spin_lock_irqsave(&substream->lock, flags);
+> -		}
+>  		result += count1;
+>  		count -= count1;
+>  	}
+> -      __end:
+>  	count1 = runtime->avail < runtime->buffer_size;
+> -	snd_rawmidi_buffer_unref(runtime);
+>  	spin_unlock_irqrestore(&substream->lock, flags);
+>  	if (count1)
+>  		snd_rawmidi_output_trigger(substream, 1);
+>  	return result;
+>  }
+> -
+> -long snd_rawmidi_kernel_write(struct snd_rawmidi_substream *substream,
+> -			      const unsigned char *buf, long count)
+> -{
+> -	return snd_rawmidi_kernel_write1(substream, NULL, buf, count);
+> -}
+>  EXPORT_SYMBOL(snd_rawmidi_kernel_write);
+>
+>  static ssize_t snd_rawmidi_write(struct file *file, const char __user *buf,
+> @@ -1648,6 +1621,7 @@ static ssize_t snd_rawmidi_write(struct file *file, const char __user *buf,
+>  	struct snd_rawmidi_file *rfile;
+>  	struct snd_rawmidi_runtime *runtime;
+>  	struct snd_rawmidi_substream *substream;
+> +	unsigned char *kbuf;
+>
+>  	rfile = file->private_data;
+>  	substream = rfile->output;
+> @@ -1681,8 +1655,15 @@ static ssize_t snd_rawmidi_write(struct file *file, const char __user *buf,
+>  				return result > 0 ? result : -EIO;
+>  			}
+>  		}
+> +		count1 = min(count, runtime->avail);
+>  		spin_unlock_irq(&substream->lock);
+> -		count1 = snd_rawmidi_kernel_write1(substream, buf, NULL, count);
+> +
+> +		/* data in runtime->buffer can be sent at any time */
+> +		kbuf = vmemdup_user(buf, count1);
+> +		if (IS_ERR(kbuf))
+> +			return result > 0 ? result : PTR_ERR(kbuf);
+> +		count1 = snd_rawmidi_kernel_write(substream, kbuf, count1);
+> +		kvfree(kbuf);
+>  		if (count1 < 0)
+>  			return result > 0 ? result : count1;
+>  		result += count1;
+>
+> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+> --
+> 2.98.0
