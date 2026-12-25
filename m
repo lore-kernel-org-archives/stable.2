@@ -1,98 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798227190;
-	b=Jzt9RYX64CBmOGmd6tZpt9qkINsM55BH+JSDipT+qYLg4b+4cfzc0b6AAY9A8cFvSYEp
-	 uZ4O5OR9WBk6THK2Pgkrqnyt49sIPAS5eFJheEgPHXTgT9jAqoBauMsTtl6FYpf8xUoXw
-	 sqGDp0JjysIEkkKILZKjd5wPGGRHDuQkLMXDyeyTQaTTRV5/8TzAwPcml2izl7U7m6WGe
-	 u1sYUWUle5YHC/lMHSmcgVgq/tWhKU1g5VnH6NJYpn8lGO1IXWc7dbtJpMylHO7q18cnM
-	 IhfowNzASKTUt7KODg0nf54DtcWN+lQ4jTcZ3dcqGmdOR8zUdHtNngGCeOfcDkMgJkw==
+	t=1798228140;
+	b=0C9bHIkb3uICOzkDlgNJQnnKZD3NvF5MjuIMOiL+splbi2ocF8n3a1UopArA004fhAmY
+	 od4uMv8okaeEEvlcgg2QEC6UTCqc7Jss8d3IaH+UuhpbiCrivnT+p9fDT1nb1cJq/XBjt
+	 pwsp7XCC7ueodbOpbhu9MRDKJdX+s+RM7u4XFT2R13UL4wuxGL3GjaFixW8KSGAyig8uc
+	 DdbMbHkOAdw53JotBAiyaAW/GYFfStB99OKKOWVDFn1f8LKugTwKP6GMZr0r3sreONcpS
+	 757ogJcurjD5SZfpIogQMBRukiPoDBx3QsBT4rFzNXP5OTx1/cBaJ80TEtTskv8KU9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798227190;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JGYuzuTSNzNCSJWTdYkYZo2YOSmP/fiJ1ZqH8nFne14=;
-	b=h1UsghWX6uOKIevjhLdUYY6YxHEkElW7B+crn9/QrOYl/yd/6iyC+VcRlM1qIKrXDp+j
-	 upvX3z4XNWPrYYh3PfQYPLtrAqxskWcILs6tSS5FX+C1SiRYt7WkM2uW1I2L0dUrW6qbh
-	 iGC8W8Ixr1z6acZI1afzebwI2YZpVjQEnW+XArb3Qxo/wHmgTNJKd9QEIer/auZkLCNnF
-	 5I550NYJX+9ndWEOWcFAgd758d+q41swfn9G2gkwbYW8Zoxrypyc5x0TxCJoTaGBYh5qd
-	 cDaaA+IVjKrzwAn9BYRsqL7aFuvq/2nK7u/76/nT2SN/c8Q7KERT9XvhQTcrM5PbDkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798228140;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=QDA6iHj7Nv2sW1cuqnp28jlgE9whNS6H1NxUYE0rYVw=;
+	b=MmV7RHP6kjRzL/uQix/4kFTlnwBtliaiO89bd0E2kHyze0ZBXILxz9c7x0pri0L/EORX
+	 X8xxoKBXM+IJ194RTNIsPZKrvHfpiuk17K1Jxt9WPBwftsBpGBvywExB9sORtOLHX4YN8
+	 vjoKZVimCQ3gnOycCZy4CFey39nwL9ty/K4DGw5cTZjWaxRq8etkyMd3ysaaWOudVVJ1A
+	 3VqseszLUp3+Ok5gLkUqD5Dpl6tBryGJ+C2FWBf2K6uFxqRgvj/41pkZnlLTLxNBPNS/h
+	 lnOpRFiHyXrxxHQYj6uhuX2s/bqYQ+ZYEoLWHw33/IzEuE4oSxRGGNrFlv9gvf7tJSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d5SNZDgw;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ux4cpD0g;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED6BB606A322
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:33:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED6BB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67262606A31F;
+	Fri, 25 Dec 2026 19:49:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d5SNZDgw
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38adbe81e8dso4636590eec.1
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 11:33:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798227189; x=1798831989; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JGYuzuTSNzNCSJWTdYkYZo2YOSmP/fiJ1ZqH8nFne14=;
-        b=d5SNZDgwXFCcrnQYYFwMDgIJhcXsANMOE6HvTDV8YDWj/bme+uZihF1izbADm6WMux
-         beia+yFYKU2+qqlcXA3fQFpAzu6SOrk3ZYE4wLMniEt16sHQkpGaGSwXuY0d0gPApN5L
-         dJLBPWiBqR6nbEfRrcDog0WbnycGev26vwVo5tl3dcy631xD0YP5PffKSf+tFJWkQYNK
-         87W0LCXlF0VMfpEzMNVFG4zGnQlG0faYTKfrWapU7tsr+UNXGJaHBBIthpaFiXdQP/5J
-         ngbPwgJ6Xn2zwxoKvmYKZ+5gqgpZL3+ly1zPpRJPOjMIoxYISw3fSKCZZ+HkSuhjKAvO
-         7zfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798227189; x=1798831989;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JGYuzuTSNzNCSJWTdYkYZo2YOSmP/fiJ1ZqH8nFne14=;
-        b=df1uivT75GRhIhNxp+aLt1BJqWRzC6IMztrWym599DjdOLxe9ut8my+vYjmuwg6JgL
-         mKPvV6y7K5ueeW3JWXdM2aKhDdGc/9k/TcGrTagPp5jhz8NHAutCY4QwrkoQZlDsoIUR
-         ph6qo6Oa0h29r+TWJmsu93WZdTYJuZTZsBvY9rVZsONYEO6bWqhabUuzoK6BDx+6vxc0
-         0575dXs9PVqkGUSrQZ8shZCYUTMHFxmfCeaPiT8W2buVjG4KqKNE8oat+J6tMdZsPkZA
-         wOu9IsxRAjKkYSy6IqmqR0UxsP3qZFc7Gv3pkk6IOrkNRhRRGt0g/C9DW3PTaQmTyziZ
-         RYJw==
-X-Forwarded-Encrypted: i=1; AL+hErH+LmQBsiq7cKih5VAaoEQzQF4b5Z7yzQ8RL9tSc0wwvrXyaWqc77mIlsPShr3F9OYprUIN4TA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEEJlsYQ3NandDmTaDVZ3p0tzTerY87W7ke1vQLrZXn2x83uyIc
-	GUE0kTh3L7nzcCbSLd0hAz+9wuZZZP/6ilgeshHrlGiBcGRjRDJdleArCjZAqmw=
-X-Gm-Gg: AZFdTZeVUmNL0WV/wERNK2biBwt7BOI5VW5u1UA6DDLMrKm79/L5sTvp+BYR2y9xNv0
-	yBHjFJqPU+xBRd2eBpPk/Hdm1pTgrwLfjB+lnUaaADmVV/a5Fey6gQl4urhZ+1HE6JX3gkW2RGU
-	ie+BLQHLV+8y6G64jweMNA/jx3UHb6YGgEW8g0seCoGQ1NgLnuGdXidjQ/KMYBMEYJN2h4ZEA56
-	f16mE9mEDwSHY9MM2C0yXfxXwCM6VWBM1Yzvyx4nQ/hhXZ0SJMXmtjHfBKjpyUipub0uTFUHans
-	TqXaRuk4TOXGSeU4o/Wey/JrF7MXiJfXU98QWVmo4azMDoMA3DA19fVjiTOn5jGKABTozCi24jn
-	iaPZXpnmsqJe9rASA5jWYFh0LYLDR0JKGiZj4T3oijaZ3MmdSGJhApuW5bSwa312N1cd16QVQMY
-	m9CyEjSRSIHyGL0MJnpn7a3YKOsRdaKg+pjA2SikrJ4w5me27k7EjElJLoDW/l7PzoysO1vr6EP
-	2Or7NFhoYlWsmGKWR/Y6dcuDWFyWrZ3fGkj4GVPuITXAXOrQXHieT1flQr7yjt6OuGVl52Eho2w
-	wm4vIMojDz1yoM/MXkjYTR3H4NBgLjws8Lb8Put6APaRoNLiK/MsfRT+1Oi9pFr7j/1Vn1S59pi
-	+RWJHY9/q6XgY
-X-Received: by 2002:a05:7300:d0e:b0:38a:4b1b:19e with SMTP id 5a478bee46e88-38b27839b8cmr17856755eec.24.1798227188892;
-        Fri, 25 Dec 2026 11:33:08 -0800 (PST)
-Received: from MalHyuk.localdomain ([211.201.32.99])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d20786ef2sm16488229eec.7.2026.12.25.11.33.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 11:33:08 -0800 (PST)
-From: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
-To: Jens Axboe <axboe@kernel.dk>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Ming Lei <ming.lei@redhat.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K . Petersen" <mkp@kernel.org>,
-	linux-block@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] sbitmap: Fix out-of-bounds access when racing with sbitmap_resize()
-Date: Sat, 26 Dec 2026 04:33:03 +0900
-Message-ID: <20261225193303.970026-1-malhyuk97@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ux4cpD0g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C261B1F000DB;
+	Fri, 25 Dec 2026 19:48:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798228140;
+	bh=QDA6iHj7Nv2sW1cuqnp28jlgE9whNS6H1NxUYE0rYVw=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=Ux4cpD0g9ZVDM6gNW7Jbq5uEauUrG9T5fmngZKDPHBXMMe110Rvkzm+yN4Cx4MguL
+	 RO69D3EFrecFlfKXLPPaIfYzXTt+Cq5kxRekntbOiITJvGagnjU1nR36tb8Qz915QK
+	 yawy6jULzCJAXaBkn95Bfv7HBM6ryypfUoblxJP6QsFhMmPXQLZhUjV7yRlyVlfK9x
+	 AYzRcffmeVIGZP02ihlr3JRNxnwBUXJ34G5iguMOiyOP77BlhnnvkVt5CS5InKdRHk
+	 n6+N3MT+/97HQUwh6r8FFhHq2AVASwNursWW+uAlNcJg7+8q8sAeGJfQynLeEKq/wI
+	 E1Wu6wtVXMsAg==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 01208F40066;
+	Fri, 25 Dec 2026 14:48:58 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Fri, 25 Dec 2026 14:48:59 -0500
+X-ME-Sender: <xms:qsgua2xU1LUp2HnIzp8vOvwenFl9Ghh313WMR5YrR-3ezrmvsVbj8Q>
+    <xme:qsgua9HNX4ZoH-wBduoMawRx5m0boyugDKJTWhKN2fJQpeowOYmOkyaOrIyHrAT4b
+    nflxwbGmzrDhLX9Wj4UFE-llmK_G346NsYi0XnGEOiAOV1Px2y2U3I>
+X-ME-Proxy-Cause: dmFkZTEYsA2N1ZXRnF4IcoFpCz6gXS0COchAn8n6cHW7LGsK6RVird+zzx3GRatPRklTOH
+    XFC5+CzAsZa+3PLQtdwhgePLSK+LLMH0V3+yjdN/9x+cOaCG/hweYXApNVPa0u2l1Q8YXA
+    Ieclms2fPrkTRbE3JgyIWgntbT64L+D5mr8CmUb8JDnEbEf/SoWhgrSKDGyiHIW2Lb8S66
+    SlFPJCZxmughBYpr489kF+Wjnv8QRG/BvtKwTb6GTUZhwyW/qcD+61WlXyptrKJZE2Elnp
+    6aAX6IMXP473ozFC0JEVsvtn/sLmfnXjr8vQX9mirzl0Vpv/r6eklk8mPm83Us88Rz25AF
+    GZC5nRtiwXGan/x0xC4XdKP5ByXvMwcHjmWMAvjva1yAsO1AWJZwP0+G3yzbwPk+Gh2t8y
+    WB76NGzSSFnxlo0Zk8uP3CTt9/idRlTG5KnRyjEz7XIVJT2MoXkI0RF8KqInx3zCW5okvV
+    pEaYqsTzv7qru5Bb67ww/SYYdTmP5W/ManJetpZLEHIJI8PQXGf5hyMQcTU5kg6ScebheG
+    GcCwhlpjYKN8DvQ1+JT1q5DQbPNEdI5iFPKxwMYodwiifaLU6lEIXp7PawsGzKGXaFNkSG
+    ihMqF5EVU1VQTzAYVYJkd0dk8D1QARvkTzkasLni6IoI4/dXJQsNVGBklhIw
+X-ME-Proxy: <xmx:qsgua8IxliZ2F_tOV9SNXXKLU_i780XHNNeOg8jsMWCbCGjcq1_kDg>
+    <xmx:qsgua7u6nReKCDxJ5pEJMJAcqEkQ-BGksDmgW_h4U3_aryUltdGPFg>
+    <xmx:qsguaxAXzPQbXdj6Zya3u8uA26ElhRZ_-ZP3tZchq1Fip_3847sv9w>
+    <xmx:qsgua76xPvs6E46KAXbjIlHSx4EkyW04fUcWFpM4UWAlOQD26IWOzg>
+    <xmx:qsguaxDzRS-4s08sGhsKEqpOur-TMwC36k1TcDum35AlDTF_zIpVfdc0>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id CE883780712; Fri, 25 Dec 2026 14:48:58 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,71 +77,50 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AmTNEB5sg7fV
+Date: Fri, 25 Dec 2026 14:48:33 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Salvatore Bonaccorso" <carnil@debian.org>,
+ "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>
+Cc: "Avi Weiss" <thnkslprpt@gmail.com>, "Jeff Layton" <jlayton@kernel.org>,
+ NeilBrown <neil@brown.name>,
+ "Benjamin Coddington" <bcodding@hammerspace.com>,
+ "Steve Dickson" <steved@redhat.com>,
+ "Linux kernel -stable discussions" <stable@vger.kernel.org>,
+ "Linux kernel regressions" <regressions@lists.linux.dev>,
+ linux-nfs@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <a4d63e3a-1e93-49e5-925f-4a3d7b2cd23c@slotpi15m67>
+In-Reply-To: <ayadDbOGggKFTKqj@eldamar.lan>
+References: <ayadDbOGggKFTKqj@eldamar.lan>
+Subject: Re: [regression] After backport of 702d55edc017 ("SUNRPC: wake poll waiters
+ when an empty pipe is unlinked") to at least 6.12.y and earlier:
+ "nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe" log spam
+ when nfsd shutdown
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-__map_depth() uses sb->map_nr to find the last word and returns
-sb->depth - (index << sb->shift) for it. sbitmap_resize() updates the two
-fields one after the other, and scsi_change_queue_depth() and kyber call
-it while bits are being allocated. When the bitmap shrinks, __map_depth()
-can see the old map_nr together with the new depth. The subtraction then
-wraps and the callers treat the word as almost 4G bits long.
+On Sat, Dec 19, 2026 at 04:04:45PM +0100, Salvatore Bonaccorso wrote:
+> This possibly could be fixed as well in nfs-utils, as per report in
+> https://lore.kernel.org/linux-nfs/18b45da6abb51186d62cc0f8fb559fe8fa2bd0d2.1795106790.git.bcodding@hammerspace.com/
+> but is at least percieved as regression from the above commit.
+>
+> Should it be fixed in nfs-utils or is reporting this a regression the
+> right thing?
 
-With a scsi_debug disk, root switching queue_depth between 192 and 1 and
-uid 1000 reading device_busy from sysfs:
+nfs-utils needs the fix, and reporting a kernel regression is also
+right. A kernel change made an existing nfs-utils misbehave. I count
+that as a kernel regression regardless of where the bug is.
 
-  BUG: KASAN: slab-out-of-bounds in __bitmap_weight+0xc1/0xe0
-  Read of size 8 at addr ffff88810166d300 by task exploit/76
-  Call Trace:
-   __bitmap_weight+0xc1/0xe0
-   __sbitmap_weight+0xa7/0x1d0
-   sbitmap_weight+0x18/0x30
-   sdev_show_device_busy+0x18/0x40
+The posting of 702d55edc017 does not mention any daemon that needs the
+wakeup. Its only test is epoll_wait() on an empty pipe under QEMU. I
+think 702d55edc017 should be reverted in mainline and in the stable
+trees that picked it up.
 
-If the last word is full, sbitmap_get() can also return a bit behind the
-end of the map, and freeing that bit writes out of bounds. With uid 1000
-reading from the disk instead:
+Anna, Trond, would one of you send the revert when you are back? The
+spin lasts only while nfsd is stopped, so I don't think the revert
+has to happen over the holidays.
 
-  BUG: KASAN: slab-out-of-bounds in scsi_device_unbusy+0x171/0x310
-  Write of size 8 at addr ffff8881016bb340 by task exploit/113
 
-The per-word depth that was removed in the commit below was never larger
-than a word. Calculate the depth from sb->depth alone, limit it to the
-size of a word and return 0 for words behind the end. Both tests run
-without a report after this change. I have not tested kyber.
-
-Found with an LLM-assisted code audit.
-
-Fixes: 3301bc53358a ("lib/sbitmap: kill 'depth' from sbitmap_word")
-Cc: stable@vger.kernel.org
-Signed-off-by: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
----
- include/linux/sbitmap.h | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
-
-diff --git a/include/linux/sbitmap.h b/include/linux/sbitmap.h
-index c06c4bd..b3a7425 100644
---- a/include/linux/sbitmap.h
-+++ b/include/linux/sbitmap.h
-@@ -173,9 +173,16 @@ int sbitmap_init_node(struct sbitmap *sb, unsigned int depth, int shift,
- /* sbitmap internal helper */
- static inline unsigned int __map_depth(const struct sbitmap *sb, int index)
- {
--	if (index == sb->map_nr - 1)
--		return sb->depth - (index << sb->shift);
--	return 1U << sb->shift;
-+	unsigned int start = index << sb->shift;
-+	unsigned int depth = READ_ONCE(sb->depth);
-+
-+	/*
-+	 * sbitmap_resize() can run at the same time, so @index may already be
-+	 * past the end of the bitmap.
-+	 */
-+	if (depth <= start)
-+		return 0;
-+	return min(depth - start, 1U << sb->shift);
- }
- 
- /**
 -- 
-2.43.0
-
+Chuck Lever
