@@ -1,60 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798167630;
-	b=zaETbD/zMt1lKkpcOyIfL/Vv1HVKFLncHwaSzf3mr9hB20cLsuSAllwGBlJ0bN7vrICI
-	 2VWrspoH03ZUgmrTIZQhspMKfd7FTQK9LVkuxL/z0qhAn3IULiwy4tatKa7dKWb0fuKCU
-	 qjNlyg7duL3CCOmjN/Nj13Y8F/gSJ6PC7a0EQDx+wVB/GRv2DD6wVyuXfe8Oj0erVnu3n
-	 LdxbpxC4IPw1Jq9UitJNfzcJQjZv/r07cTy3Yp/q0WdHIL7vMMcXjnZu31eBu6rwisgVx
-	 BJiwOLN72toP6LLacLi+WzhtuVWwLRVSKLX5TPj+xnGQfXvvdm+IxRpMAnCVqgmrjcg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798167630;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=k3BQkk0gddZthhN0UNBt/VrGB3U79QRnpb8MK/5Hx+I=;
-	b=W5fNBo/am3KDWO271RD9FEVX3f8RJzciT5lLwq6YpVS5nt/jwrYkcgjKhc9hn+aqW2Hm
-	 +woyA8blPhzHY+Gky04VIbk2r8Roz55TTw1DJcwA0J3Z+emWhUYAaGT3Gpx5f7OeI6a9J
-	 60Wyn1xI5K56tJwE90qsqQk3Vqu3GYEP+OHSMJDHiejMF8g7drXSmekjb90Fbk7+NIEk7
-	 C/0ble1RzX5JsTYz2kp3ai5THRdTSbm3Tp3zbxvRYmYdjPUTrz1O2T+yDnv1sPYA67nvb
-	 6NsMP3fq3VsnKi11WZEIQ3rLRqSbrKCWYZejndLkBu5f/yb4d06naFY3d48puK/6viQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiwnf6hf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798168424;
+	b=ywAv11+3YDyEBMrHyBty1Jb9SiEcTeXjqxFOgRXkm5vn1RiFlJjM7tqNKV+UusqV1Nk3
+	 Km2w5vepIdsg5I/Ew74Hj5OC8QcmbazCmiBG69GXpjsdKjfd5lgIS4469WB/5E1HMNC0/
+	 GSUx4yF8w4WVteIIR4CzSOUcbey8W+0jypLKpHkR3fTyEhlCjQFVMzj7zu8j10YtWC3Hq
+	 KeMTCJgSsTUE8Yzq4exmuRybTuG3u5pYMGr5o6+BudfWB6751d45v36uH8YRot+bzU6qL
+	 1R5byxz2N7pz2HUv/uX+G1umINBWg7En16r91QBzj4DyyziETDrvpeGULmKTgc0X2wA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798168424;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=ZCbpcNBd+rXns67PsmSOHpIMZBuyV+7cCUl3jVZJ9BE=;
+	b=vqggcxujmEkYoGnWYNx51ieyGREblTNp6b139R7RL/hDUZBkPSppXnq6d3Sx7MfJrL3C
+	 NrFriw+arzbw/0aLSAmf2EzDaY0hkpIbM9/G9SkWGtzZMua0qphv6sH8Tq0lIj2Zo1QW8
+	 RYHCH6hNGh/Vr7Ti77kwUAdZpw2eGrkCTE0qY0Cnp/o3gWM+WoHRP8iAiV5WxtSmVTY91
+	 QawjizCCR2oEr2OsskU+wLgPgHEJYIEuYAZ/GA4MrClMyJHTc2oZt3Pk+S86OQP46448g
+	 g9w9wsDBVZwfRZnFYyny6eaUOLWc2DH7WYpQPS0u7FAlaZlxU0C9KmWUBS3ATyO3CPg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NnIRyk6O;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B38E0606A31A;
-	Fri, 25 Dec 2026 03:00:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F39C6606A31A
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 03:13:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F39C6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiwnf6hf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E70F1F000DA;
-	Fri, 25 Dec 2026 03:00:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798167630;
-	bh=k3BQkk0gddZthhN0UNBt/VrGB3U79QRnpb8MK/5Hx+I=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kiwnf6hfVlq+o2owdIyiVBUh+2lVkmKK/pyVpsHySE5EhtfkLF0TzkQjgciTt28/4
-	 WMYSfG40pTWgEEzllPEzMOuL4Dhasmr536ddit69KDG+HXrmtvph2MmwVRjn9+FmF9
-	 Ql/WYQGOS7bMysmWEq/AQ9LK1URGFjUGXSYGfIEiFAia3vttCFMIkJY47dPEpNUbHr
-	 dtXM7Ugmr22qCNLlz0Xr+6tFhBb3AxqC20qhm/yPPyuxmRaA3Lk+6kQqC9UlS4gmZj
-	 7ISUflMmwERU4TUDp530GjH3avm5jJfIiWK4PyfEUYuyY83AvHG61YetqUW9DmD0ks
-	 6SKPtsl1JgJrA==
-Subject: Re: [PATCH net v2 1/4] rxrpc: Fix use-after-free of the socket in
- rxrpc_post_challenge()
-From: netdev-bot+sashiko@kernel.org
-To: ihopenre@gmail.com
-Cc: netdev@vger.kernel.org, linux-afs@lists.infradead.org, dhowells@redhat.com,
- marc.dionne@auristor.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Fri, 25 Dec 2026 03:00:29 +0000
-Message-ID: <179816762919.179043.5894214204495273382@kernel.org>
-In-Reply-To: <20261222115807.289718-2-ihopenre@gmail.com>
-References: <20261222115807.289718-2-ihopenre@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NnIRyk6O
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b91030a189so28220767b3.3
+        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 19:13:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798168423; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VpE63jVNDevQHIqJQj7AirLZLvXKppVXtyPEfMcLeVwIF5+4K/UFOdFk+Dy85cw35Q
+         lLma01A1WMiNnGeS3DwXtmuoxtxBKBFmR+RQVDwde7QclzbnzE6tZhQxCl06lmvIFLis
+         afHF3piPCAoBjWfop7j4wsvXetoc6RN2iWc/PbBU5FjD8oQoCwMqE2Hs1jXZHGoWhDdk
+         u88XSDJWROGkEdYAuiemp+kqpX7bJWRI9mLf0eBEqKFiba0W8wFj/mBIkSH/+xEoms6q
+         ItWox+jgRsNhrKDCcnPIc7SMNR3px8bZuxaP17DaJjtEPOkGPtzhWtGkeRZFU1oxyJcy
+         +bkA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=ZCbpcNBd+rXns67PsmSOHpIMZBuyV+7cCUl3jVZJ9BE=;
+        fh=RvEWwL4CdzthXqFPrJY1v5EhszSUJtREhzms1oh7XMQ=;
+        b=AMjGy4YNR1hBrCnvf+UCCfBJsE70bSdyECR4ThriOCA+kHWEhCE5mh+igeiamVow+O
+         Toyocyob0ZwfVYs/xMIk0onPukh3f2awcjwtqH92bna15ni/NtB9KSa49egbyIHgQFdZ
+         jfaU5rS/PQD4g9+bBdbs62gnBMa2buUSc8zq91UMI86aEPhD/C/HfhZeBsk12JmTSyVu
+         lfCw67PUIQsG4ahkrUHdDbSSA35P9YY+FHUw/ZV0GrAyDKEqPEGnZ7PdRCeUWQ0poxBr
+         kPQxicOw/boo6a5R2qlRygL30ZvEl8ZY/WzZKbum8DhfyCXlKrJ1wlJr2HH290x+VZiv
+         rYyA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798168423; x=1798773223; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=ZCbpcNBd+rXns67PsmSOHpIMZBuyV+7cCUl3jVZJ9BE=;
+        b=NnIRyk6O4j3z/rLmHze+Cp0gOwoN0lhVjjzAD9uMBg7jMCFUHuEk8vTLhQQMjUJuCD
+         d29WpOT4i+UntQXg4avIFAU9qg3D9X4Zwbh3lcpdksUtmU0IgxO74ZPIMomx0YKMyL5O
+         VMvGUD59sB7byWa8hJJpN6GCijptMiXTRWgx6RrV89yVYvhGKndWKFBJ4SksJ4kv/nCa
+         IVrSUs+m31UOqGAMone6qL2IWuJa4SGDczesVc39XlEATWgDUx6O3BhurlT+YKYBnDf/
+         j2SJ5hoQlfI+7IAb9/e7r4ZWB+/HnfX7BkgeET/FBfbrjVRYzIXOi+6mfFdkoTyWwYf2
+         ++Yg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798168423; x=1798773223;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZCbpcNBd+rXns67PsmSOHpIMZBuyV+7cCUl3jVZJ9BE=;
+        b=uerDICFP9TFylG/2h33pC68W5DqjKKQevgVl/7QsXOUzNCNlo9chvZOr/+XYwkovsE
+         quUab//nLIwHaoxOYzKooYSAptq/pGiB03yWo1piz0Ppy+Z/i1Se3fRAEL74dfVN9UYT
+         1xadT0xODANHnJhZKTszjyxU5FaZd1/14CET5gtfeFVrdY/+v2W5cbErr3VmQFA8gjnq
+         +7z8g9ctOtXjTiD/9pV8LyYooaE2G1RuoSK7dgX6HZShEGk2HMOW1Er6pWSkI/f+SxN3
+         ppmGDAd2wHjGp7ogQ2NE8IQ6uYORRPQmpjPiRU9/WE50eltuo51bldvg37B8ERvLUMK9
+         0c2A==
+X-Gm-Message-State: AB4q+uF+dSPNeh2Bix0lQ5uxdbwcGynjXk9YM5y6jltVlYHQqiLRNmo5
+	Gw2RW1asd9Dr7bwVNPdhqKwUIvRdZtEOY6BfPVaVQUVKKW26OUn6P5vf6eGLAwt1V4XVJbsuzxH
+	FSYF9thc78AqIgyrdHdaNiTWbm0OgZ19n1g==
+X-Gm-Gg: AZFdTZfkTlCjGOfI5n4/Ri9akqXaam6B03TRmNcR6CGHAp0MH3UvbJ33bvMgNgg6SQr
+	2KODSel8v1jmkSz6wRE7nVFASB1aqCD0ZCmrnZF0/tfxQWEGu/uBVctK1SF/6M1nvsCQzSHcDAT
+	4djNANsMJRB9t64uGMglE/KWAQvUkeIkc1IiXjZe8eBlPeqSgwfA4vvb6vsOXLOu5hxob4UzB7q
+	Jd5Jd4EQrivsQQFezMd9+UAeIJ1j6vjQy8n1Ws6Q7jPebe1CQY+uZytBC8wuZwPOPQozBzehlxj
+	GkRSWIilGSru+sdJ6gtflqDDGoI6yjWEJ5nrOvHrXYfTGJL+jW+g2D55Y2t/UvInKm2UPlx3olq
+	EbIJD6xtBKAsvXYzRDpejUX1WU3bwnCqEPjhwZxNTegXgjbDyZMYjf8eB
+X-Received: by 2002:a05:690c:79e:b0:8b9:64d:782f with SMTP id
+ 00721157ae682-8b9192596f1mr33868117b3.25.1798168422948; Thu, 24 Dec 2026
+ 19:13:42 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,190 +99,50 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+From: Chuan He <riverhe1001@gmail.com>
+Date: Fri, 25 Dec 2026 14:13:30 +1100
+X-Gm-Features: Aa3M54rOjmXf9Mk2AyUP_HI8-J3uZqIQQWBr52p5LLK-RVdRTG8EgJl85E6ldrQ
+Message-ID: <CAD7igARKCzgR_NKb9SuXy5hXTpHQ+EmorRbUXL7AgVF4UAt+Sw@mail.gmail.com>
+Subject: Backport request: 04cc4aa3617b to 6.1 and 6.6, 3d8c6f26893d to 6.6
+To: stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi,
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
+Please consider these two upstream fixes for the trees listed. In both
+cases a recent stable release backported the commit that the fix
+repairs, and the fix itself did not follow.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+1. commit 04cc4aa3617b0ed67e859f91f09de5d896a46f3a
+("drm/amdgpu: fix lifetime issue of amdgpu_vm_get_task_info_pasid()")
+CVE-2026-68245. Please apply to 6.1 and 6.6.
 
-- [Medium] rxrpc: rxrpc_post_challenge() bypasses
-  RXRPC_SOCK_MANAGE_RESPONSE on release
+6.1.191 and 6.6.160 backported b8f67b9ddf4f ("drm/amdgpu: change
+vm->task_info handling") as aa22d6c58505 and 251840f22eff. This
+brought amdgpu_vm_get_task_info_pasid() in the form that uses the vm
+after the pasid xarray lock is dropped. The fix is already in
+6.12.101, 6.18.42 and 7.1.6. In 6.1.196 and 6.6.166 the helper and
+its callers (the gmc and sdma page fault handlers, the job timeout
+handler, kfd_smi_events) are the same as upstream before the fix.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch
-  relies on it and leaves it in place.
+2. commit 3d8c6f26893d55fab218ad086719de1fc9bb86ba
+("RDMA/mlx5: Fix implicit ODP hang on parent deregistration")
+CVE-2025-21886. Please apply to 6.6.
 
---
+It fixes d3d930411ce3 ("RDMA/mlx5: Fix implicit ODP use after
+free"), which 6.6.160 backported as a306dfff6b76. The fix went to
+6.1.191 together with d3d930411ce3, and earlier to 6.12.18 and
+6.13.6, but not to 6.6. In 6.6.166 the early return in
+destroy_unused_implicit_child_mr() still leaks the reference on the
+parent MR, so deregistering the parent waits forever in
+mlx5r_deref_wait_odp_mkey().
 
-rxrpc: Fix use-after-free of the socket in rxrpc_post_challenge()
+Both commits apply to v6.1.196 and v6.6.166 as listed above without
+conflicts (for 3d8c6f26893d one blank line of context differs in 6.6).
+With gcc 12.2 and an x86_64 allmodconfig (GCC plugins off, CONFIG_WERROR
+on), the patched files and their driver directories build with no
+warnings. I do not have AMD GPU or mlx5 hardware, so I could not test
+them at runtime.
 
-The patch makes rxrpc_post_challenge() skip calls that have
-RXRPC_CALL_RELEASED set before it dereferences call->socket. This stops
-the I/O thread from reading a freed rxrpc_sock when a CHALLENGE arrives.
-In that case the kernel answers the CHALLENGE itself, so later calls on
-the connection don't stall.
-
-> diff --git a/net/rxrpc/conn_event.c b/net/rxrpc/conn_event.c
-> index 611c790bc6d0c..474db9952b117 100644
-> --- a/net/rxrpc/conn_event.c
-> +++ b/net/rxrpc/conn_event.c
-> @@ -451,6 +451,15 @@ static bool rxrpc_post_challenge(struct rxrpc_connection *conn,
->  	for (int i = 0; i < ARRAY_SIZE(conn->channels); i++) {
->  		if (conn->channels[i].call) {
->  			call = conn->channels[i].call;
-> +			/* A released call may still be on its channel, but
-> +			 * its socket may have been freed.  Let the kernel
-> +			 * respond so that the connection isn't left unsecured.
-> +			 */
-> +			if (test_bit(RXRPC_CALL_RELEASED, &call->flags)) {
-> +				respond = true;
-> +				call = NULL;
-> +				continue;
-> +			}
-
-[Severity: Medium]
-Can this bypass RXRPC_SOCK_MANAGE_RESPONSE when the call has been
-released but its socket is still open?
-
-RXRPC_CALL_RELEASED is set whenever a single call is released, not only
-when the socket is closed. For example, rxrpc_recvmsg() calls
-rxrpc_release_call() on a completed call while the socket stays in use,
-and afs_free_call() does the same through rxrpc_kernel_shutdown_call()
-while net->socket stays open.
-
-If a CHALLENGE arrives in that window, and no other channel has an
-unreleased call whose socket manages responses, could this happen?
-
-afs_free_call()
-  rxrpc_kernel_shutdown_call()
-    rxrpc_release_call()          /* sets RXRPC_CALL_RELEASED */
-
-I/O thread, before the call is disconnected from its channel
-  rxrpc_post_challenge()
-    /* loop ends with respond == true, call == NULL */
-    rxrpc_post_packet_to_conn()
-
-connection processor
-  rxrpc_process_event()
-    rxgk_respond_to_challenge_no_appdata()
-
-The kernel then sends a valid RESPONSE with empty appdata, and the
-application never sees the CHALLENGE. For kafs, that skips the
-service_id check in afs_respond_to_challenge() and leaves out
-server->cm_rxgk_appdata, which carries the callback manager token. A
-userspace socket that manages responses loses its chance to inspect or
-reject the CHALLENGE, or to supply its own appdata.
-
-The effect can outlast the released call. The connection stays in its
-bundle, and rxrpc_look_up_bundle() matches only on peer, key,
-security_level and upgrade. Later calls can therefore reuse a connection
-that was secured without the application data, and a server that
-challenges only once gives no second chance to supply it.
-
-The commit message says the CHALLENGE is answered "as it is for a socket
-that does not manage responses", but here the socket may have asked to
-manage them. Before this patch, the flag was still honoured if the
-socket was open.
-
-call->socket can't safely be dereferenced once the flag is seen, so the
-socket flag can't simply be tested here. Could the manage-response
-setting be recorded somewhere that outlives the socket, such as in the
-call or the connection, so that this case can be told apart? If so, what
-should happen to the CHALLENGE then, given your point that dropping it
-could stall later calls? Would it be better to stop the connection from
-being reused?
-
-If answering without appdata is the intended trade-off, could the commit
-message and the comment say so explicitly?
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. It
-matters here because the commit message points to rxrpc_notify_socket()
-as the model for this fix:
-
-    Fix this by skipping calls that have RXRPC_CALL_RELEASED set, as
-    rxrpc_notify_socket() does.  The flag is set before the socket can be
-    released and the socket is freed by RCU, so a call seen without the flag
-    under the RCU read lock still has a valid socket.
-
-The new check in rxrpc_post_challenge() runs inside rcu_read_lock(), so
-it follows that rule. rxrpc_notify_socket() in net/rxrpc/recvmsg.c tests
-the flag before it takes the RCU read lock:
-
-net/rxrpc/recvmsg.c:rxrpc_notify_socket() {
-    ...
-	if (test_bit(RXRPC_CALL_RELEASED, &call->flags)) {
-		rxrpc_see_call(call, rxrpc_call_see_notify_released);
-		return;
-	}
-
-	rcu_read_lock();
-
-	rx = rcu_dereference(call->socket);
-	sk = &rx->sk;
-	if (rx && sk->sk_state < RXRPC_CLOSE) {
-    ...
-			spin_lock_irqsave(&rx->recvmsg_lock, flags);
-			if (list_empty(&call->recvmsg_link)) {
-				rxrpc_get_call(call, rxrpc_call_get_notify_socket);
-				list_add_tail(&call->recvmsg_link, &rx->recvmsg_q);
-			}
-    ...
-				sk->sk_data_ready(sk);
-    ...
-}
-
-The I/O thread callers hold no outer RCU read lock:
-
-  - rxrpc_input_packet_on_conn() runs after rcu_read_unlock().
-  - rxrpc_input_call_event() is called from rxrpc_io_thread() with no
-    RCU lock held.
-
-Both can reach rxrpc_notify_socket() through rxrpc_input_data() or
-rxrpc_set_call_completion(). The call also holds no sock_hold() on
-call->socket.
-
-With CONFIG_PREEMPT_RCU, could this sequence happen?
-
-I/O thread
-rxrpc_notify_socket()
-    test_bit(RXRPC_CALL_RELEASED) -> clear
-    <preempted before rcu_read_lock()>
-
-Socket owner
-close()
-  rxrpc_release_sock()
-    rxrpc_release_calls_on_socket()   /* sets RXRPC_CALL_RELEASED */
-    sock_put()                        /* SOCK_RCU_FREE -> call_rcu() */
-
-  <grace period ends; the I/O thread is not in a read-side section>
-  __sk_destruct() frees the rxrpc_sock
-
-I/O thread resumes
-    rcu_read_lock();
-    rx = rcu_dereference(call->socket);    /* freed socket */
-    spin_lock_irqsave(&rx->recvmsg_lock, flags);
-    list_add_tail(&call->recvmsg_link, &rx->recvmsg_q);
-    sk->sk_data_ready(sk);
-
-If so, that looks like the same use-after-free class as the one fixed
-here. This time it includes writes into the freed socket and an indirect
-call through sk->sk_data_ready.
-
-Would it make sense to move the RXRPC_CALL_RELEASED test in
-rxrpc_notify_socket() inside the rcu_read_lock() section? Also, should
-the commit message stop citing rxrpc_notify_socket() as already doing
-this correctly?
-
->  			rx = rcu_dereference(call->socket);
->  			if (!rx) {
->  				call = NULL;
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222115807.289718-1-ihopenre%40gmail.com
+Thanks,
+Chuan He
