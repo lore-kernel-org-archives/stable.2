@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798221220;
-	b=rlUhr/V1yDbyJHvuYj3g7qq43/Ath6e6qu3Og24FSl/pjcT3rz/uapB4tnOV/hbSsBgY
-	 V5aQ5MAvsqCTTqYHzr9VF1Eq08ZL54p3JIHWNeGLRMJw8Pu6tt9nveb5oQAA01PS94du3
-	 xlNkEdlr2xtqLLUk9QrqljucK+W/6WUL2Ka8ivOloxK2WHk1kUbT6F618nfM8G4WxcfcD
-	 2olJpivo1XJhAPN1w8laqgrtC64e1ymTZCTNo8sv7iVSBazYYEp4KIYp6AccoO0Ipabox
-	 HS+YnLiIjRFXYfC6BX3CmjQVTBVJ/9VD/Xwu1ZS06HEGth9avxd9GJ46Tq2Wz+AcLFA==
+	t=1798221221;
+	b=ckj85Cy/31SlLS4qiiI+ldQBe8fSlusdHLsM+aocboHGr7T7P3jPwLofa81ok0SQv67Z
+	 ZQr3AkmKYNtUc9lEv1LQKTOqWLWQWCdqTdOqVwMY1TryanWpIX+C4zIjrlfXw9Ft4IwBj
+	 zQ7BStWcWmj2tpiXVwNn8woMbm66ersJYhCYpT8/+4wvuQJl8MOXeGinxsmev0B+TnYXl
+	 Qv2KutwoHVhUhJTyd8iZgNR7Sj89SaZlTO8sFc+WWpfTGz+URRyLVeVNWy8VZjZmmvVBr
+	 +j9gBx+F1OmkKCGV+HcO54qNjfgvXaGUoi749rEf85gRkxRdV/V6xUMd3RqBldeLQnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798221220;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798221221;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7kqR1l/b5h7Wi99PaJcjcRUmORihko36wA+LNd1GnUE=;
-	b=buHpJMcHvw+hneRvBOsCAkDw24/rAiMCj/DED2dmRliK8l6M8bUwjJUeIfPKHfozgZXK
-	 YuVKqPmsDpZh7P2YWUJoPw/DL5cfOchJIUUss4GKBsuObc1QqTzQJxxvnuhoy7awssr4v
-	 UNozPRHCAnDmvmxwKhoI3M2C9B74tFabN2ZqwxcTrusIrZkGtak3npAl9eFjv/agTKr08
-	 AfyWTQWWSki0QJA1K73aj9ZuaSWhthgAtLTLyQgo6/XcEAjT4yuwiS8UVbdc3Mxb9+Imh
-	 Qp3mOoTQjpvXZE0nQedD+rjTuJ+VM7qw8VKoSEVn+pcDGEL2qQhvb7jF8KWzoH2euPg==
+	bh=AdHVVzwSGpJYX2wYc91b1utgULxtVwW838eQ/GOKfDg=;
+	b=c1Mv0+yBPnsF16CZUCN/udNocGHSL6TGPKhtBqcoqmTxmvAd7sQnK7iZiArAMK/jYoRB
+	 BKzJRmeIUAJUDxdQngzyD2XevUeVplHcVM7fErh6Dv7Pzkg00btgPDNflwpPgXd2NUFeH
+	 FqJ68rWDR5lIZhbhlWGHojaqGJZwIaaUNgtID2VXYTAvW4Tgom3c0aOr1twaWkMQVu/wA
+	 od8G9Vz1RbUqCUpM/b/2zppjbVM+f2puOqcenFMESQrZQVwXm3SJe5YDRtQghHwUm6XA5
+	 pHNB5401k9MF0/3aiUJIlFQNlrgc4EzSWe7fBgySqGMM0YBwKa0cyky9dOtvcQyZxyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MuUASfqt;
-	arc=none smtp.remote-ip=209.85.219.53
-Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U9ZXSRrS;
+	arc=none smtp.remote-ip=209.85.160.170
+Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A01B2606A324
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 17:53:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A01B2606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62610606A322
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 17:53:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62610606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MuUASfqt
-Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-923e1902276so29186746d6.1
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 09:53:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U9ZXSRrS
+Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-56077e737d8so40130151cf.3
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 09:53:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798221219; x=1798826019; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798221220; x=1798826020; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7kqR1l/b5h7Wi99PaJcjcRUmORihko36wA+LNd1GnUE=;
-        b=MuUASfqtlNfYJ1hE+Z0kMEAmqoUgSCuHlNPF+BsvjOVgBxDFYvYCcCYFbDeftjleOI
-         K9fHonwPlyzrz83upDTeRphboCSySC+ICDYX6RVQfxqCEqiLHX61zwzDZE1uLKoHaG3r
-         Lxw6GOhxvwUDMaY5QaVdepprLrHdfeSGhMGab7bmW/Z0WAhU4uRJWqqYOoGuKcYk7QMA
-         d6Y54RjUyo9Zi70RQYW2YPYraboPBJJNRUAhaBn9HJBqm70V2nRB7fSVx9hhodJPx+ty
-         EvqCyNCqstyAu733kon6x6Fr9NbiBd/wczM4+dP7IH3jRAfQUtCMPBVAJrFaYgv3osHM
-         Im7w==
+        bh=AdHVVzwSGpJYX2wYc91b1utgULxtVwW838eQ/GOKfDg=;
+        b=U9ZXSRrStPSxVVPHy3ylPq5oLEzCcxwwAActOfk7KKBN+A/6V0YF1jyIKpTZUGjhMC
+         ag/3F3v3fusesdOT0I/3Bk0MxUWZUusfMTPuzPus5yI6kNF7DZgFdeFv88pfXTV9MriZ
+         UQ6yuv8jSpSJlALCxiB8nypXjN4EcwtMg+k2NWj3xpl8dgYdMHd5nu4HryYnQ3g8Ma7v
+         DIwCwLu+BfyeEhaCr8tlKDcNUI8nQNegWXXPi+kEznxci47RcS9Z7l7vz48iWL1j3/aZ
+         ddXwaEBA1JhFff6F3LRA05NeFFLeulzbqzoflbekAQPQ3orFyH/Z844JSRhs8uAgMznH
+         n/Zg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798221219; x=1798826019;
+        d=1e100.net; s=20260707; t=1798221220; x=1798826020;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7kqR1l/b5h7Wi99PaJcjcRUmORihko36wA+LNd1GnUE=;
-        b=WYHzdMIgUDIPRTT9rftmpVEnWw2X/Ly/DPb86NOo4z4tLSOGT7UO3zyM7BR9SirWsY
-         eirUDSLqtxnX0DfVMA+edqGiMfbnzO/+YWjrOGFkM02AjuhuBq6WPklVdlLJk4tsNcyW
-         6jCCwqy20l4dZZcP3VGuklXpZ2D++dlnEqJbveD+o/FvpkPNbsG2fHk/FBCkOnS30Il7
-         umsG4WsyVALnRSbvz60D5K9bRsovphc+WngL67QtocuWxV9+D376+EzHSOrVXn/Yee08
-         D/apxbbztWMZpueQB9xS7RlUAePofBrQ0Jt3hJgbVMjtDK1zjclPr9ycOnnvUUtbFkDZ
-         j3zQ==
-X-Forwarded-Encrypted: i=1; AL+hErE36JnS8QVCS1MrdJrBuLwoxnfnm2JcHWCZlK6hYaSPC8YVBCUKNwvqUVtNvpaeXxIo4iP8oCw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6DiHr41U0BM7x6rSljM53Zlq74mbTF/TZ5fBZpNvWD46/BlO9
-	MDpY7IyIv2ZectcmnpLzcr/TQzpidQXdxAdDV9/pybxoiTuWjZxajRUTpkeRLg==
-X-Gm-Gg: AZFdTZdnlg4cD0pOmVBYwvom+Ee8Fu7qa+I43IEp5OjWscRZlyFzE7JQy7/owiA1EWb
-	IaY8Ma5GnfIhnuC4QmXzxikfgInHGv1VXVZ6DYhxJaS/R9MVrAvJDRbZOkbHqF26rylPsbo8dnd
-	wUJIzGZ9MbhAkRRqYqLyCkKdNAIT0QBElM3YqaCKijFNMLLW0Lh/vRXDChPTAL+OHMvu4TnUFbC
-	cSDvwRq9DxM2cZcClI0rZtggN2XftB1N6kfMtl87udw1lTfDAGv/7g+9M/BC96nQP5lzmeMtmfq
-	qha4leccIuCT6I8IJoVtxJHHsYeE+Bj7toavzKwinjnM5YpZn4NTSWRuyj9ksKDptiSSPGLlCHH
-	Csd0cEMUbrLYjb6hrFjtx6JoQHA9dc5RecgH+H6ZC8hHC+yuWyJLnuZ5swrZUgqn52yBDSyBsK8
-	uxtyZtmIX05JALkARrntOhaIaYxNXYToRSAaUcEyK2yCRB1pHVmhRDfjz/gK/aDVrB/ToqrvZaj
-	0Y88qEe6ONgnXDVMrcSf6xdAjZ70MQmOha6/23kAqZC628cZEBA2UD8BRy1i2pwIOQG1245gx6O
-	Wb26HLrQZ5t2sxOrGsfqo59/eiymnjfoA5qI9EYgU6AQx6a+LvBSRK9AXR4msreJXlNgW3UZtb+
-	pVSBs+ZUmG3X3WXGJZBDt6ppRz6YPVknYt6b8pZnuop/acRATL5pnJCtVlVRqFkoO6OZDRjA0KP
-	FndycSSm+LIhbJOk6i8zc+VqSPy0R+Hd6QXYDdqoqLb4zfMw==
-X-Received: by 2002:a05:6214:27ec:b0:924:9382:1582 with SMTP id 6a1803df08f44-9249fb7c321mr238828556d6.1.1798221218498;
-        Fri, 25 Dec 2026 09:53:38 -0800 (PST)
+        bh=AdHVVzwSGpJYX2wYc91b1utgULxtVwW838eQ/GOKfDg=;
+        b=IFdwDankCf5tVgcYIWeLzbw4kgvweziaIrMn15SaQwe/q0rcUnXlebCJia+OcgJbpE
+         hO4SIRZZ/nv/oAiaUnULnpS7N4AXvB5IxxhfkE5VoH+zrYJ5VwRTA7Oh+qHfH28bLcb9
+         23bOsbEEsbdEn/1jJcUGaC9JMbhFaarAnO8s3z24cmXBLyVb9Q7YoeQQiFodQEjh8Iv6
+         BAsysu0GKDwTZiquLowpeRJUZO8z2t/bSkQZ+InCoD7lZ9Zg5lTM4zwptw5p+M+uZAHF
+         z0ETlhzepxZMkyinjr09EUNCwR0shFa8f8N24/R1x23gOcl9aOwYOPgk5Ex3Nr3pgvx+
+         h40Q==
+X-Forwarded-Encrypted: i=1; AL+hErGR0+O8nO9846oQ9rr8PDs1BR89SsQe33sYpA49JT+4GSSuZ0l71pkPgf2tU1bOpHZp7jJfXnI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0kghuTpJqInhNHzqULbnHz+Qxjq8tbJwK7OivIY0mxFyuYjr2
+	H3aeZc4UrD1Nr9ujiiEy9ZOtXiXbB3cVeogcVmxN7CMnlrvncGK6qURD
+X-Gm-Gg: AZFdTZfLfY66eYryMRX6njpcBTMDR1VKcFH660ccjmjg2g7teIyOg/7fGzLE+ttGUMX
+	t6ccyL4JKP+0q5HbVYIZ5vfuw+2ZwXn5ujykcXzmO2JPi2jAz2seQsdzeShqhH8aDi91CSIwAAX
+	BrZ8xCcSKHmFCqWJdgq9u37gjz3Mk7CaF2qvZ4v8Fe5j4mYeEX5TjwpuM4TrEjpTu/VGPilbyCL
+	ByPrA+LaGWuWx4W2sa3N848v5T9xW4fONzZxi7T69AEuDGaXtYm5QA2+Pbj4pDvVxonEzpdmd7W
+	h3Pm/yUeyecigRefsYrA9K4GOzQIHxn7paCn260tyiojikQNkjqGqRUiOXhfxBvXjH5z2JiH66Z
+	arSOw/sde/eBL2kpdQK9ZJszpwfcRyMQ+9btqkaKxoxbpqDrMmv5LbbqBbAk4yJXgfAC/70F1JF
+	SYVf8GzFbivDPddEM6+zZ++zfDL7DyDT9ca4RHnWOjc6rGRLPvnZN7Y4jTckkSQHZdf+zMHwIUu
+	4dayfGVhWtusWGSftFyE09nNeRvm6iKIR0NGHLb+BJmnC5dBn6ii18/GpRHlw/nR7xnEbF4S+5F
+	wrp8Hy+f8rWkPSvM12O6IQXcYAhTQt6oNj9LXrLmRWsPQ5pwm+2q4zdVeJC38Uv3oTJAaXCO7Do
+	EMdis389k7yv5VzdtqOCzp0ZT2JBy8nBKgK9HhOFkxzJ86uoEpNc2OBG9JlgayPf4Wb/I4CYFOx
+	c4CJ/TXRBJFnjFjHypoX1Y62TnyCwiepKgXInz1JFT2GE2lw==
+X-Received: by 2002:ac8:5d13:0:b0:560:45f5:ff2b with SMTP id d75a77b69052e-5608ed658f6mr193895511cf.0.1798221220356;
+        Fri, 25 Dec 2026 09:53:40 -0800 (PST)
 Received: from localhost.localdomain ([172.58.126.79])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9249eee1920sm104564436d6.1.2026.12.25.09.53.37
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9249eee1920sm104564436d6.1.2026.12.25.09.53.38
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 09:53:38 -0800 (PST)
+        Fri, 25 Dec 2026 09:53:40 -0800 (PST)
 From: Dongwon Shin <dongwon.shin@gmail.com>
 X-Google-Original-From: Dongwon Shin <Dongwon.Shin@gmail.com>
 To: Ping-Ke Shih <pkshih@realtek.com>
 Cc: linux-wireless@vger.kernel.org,
 	Dongwon Shin <Dongwon.Shin@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH rtw-next 1/3] wifi: rtlwifi: check RX buffer descriptor before reading the frame
-Date: Fri, 25 Dec 2026 12:53:31 -0500
-Message-ID: <20261225175333.40665-2-Dongwon.Shin@gmail.com>
+Subject: [PATCH rtw-next 2/3] wifi: rtlwifi: rtl8192ee: really wait for the RX buffer descriptor
+Date: Fri, 25 Dec 2026 12:53:32 -0500
+Message-ID: <20261225175333.40665-3-Dongwon.Shin@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261225175333.40665-1-Dongwon.Shin@gmail.com>
 References: <20261225175333.40665-1-Dongwon.Shin@gmail.com>
@@ -103,51 +103,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rx_check_dma_ok() is meant to wait until the device has completed the RX
-buffer descriptor. It is called only after the buffer has been unmapped
-and query_rx_desc() has parsed the RX descriptor in it, which is too late
-to protect either of them.
+rtl92ee_rx_check_dma_ok() polls the RX buffer descriptor until it is
+completed, with plain reads and without using the result. The compiler is
+free to drop all of it, and does: with GCC the function is empty, both in
+a MIPS build and in the x86-64 module of a distribution kernel
+(Ubuntu 7.0.0-48-generic).
 
-Call it before the buffer is unmapped. Only rtl8192ee uses this callback.
+The wait is needed. On an RTL8192ER in an RTL8198C based router the index
+register was sometimes ahead of the descriptor in memory: 6 of 104393
+descriptors were not completed when the driver looked at them once. With
+a wait of 1 us between two reads, none of 191768 was left incomplete, and
+at most two more reads were needed.
+
+Poll with READ_ONCE() and a delay of 1 us between two reads, for up to
+500 us, and order the reads of the frame after the descriptor.
 
 The problem was found and the patch was written with an AI assistant
 (Claude Opus 5.6).
 
-Fixes: 38506ecefab9 ("rtlwifi: rtl_pci: Start modification for new drivers")
+Fixes: b1a3bfc97cd9 ("rtlwifi: rtl8192ee: Move driver from staging to the regular tree")
 Cc: stable@vger.kernel.org
 Signed-off-by: Dongwon Shin <Dongwon.Shin@gmail.com>
 ---
- drivers/net/wireless/realtek/rtlwifi/pci.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ .../wireless/realtek/rtlwifi/rtl8192ee/trx.c  | 33 ++++++++-----------
+ drivers/net/wireless/realtek/rtlwifi/wifi.h   |  1 +
+ 2 files changed, 14 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtlwifi/pci.c b/drivers/net/wireless/realtek/rtlwifi/pci.c
-index 4c29d9596..269d22529 100644
---- a/drivers/net/wireless/realtek/rtlwifi/pci.c
-+++ b/drivers/net/wireless/realtek/rtlwifi/pci.c
-@@ -714,6 +714,12 @@ static void _rtl_pci_rx_interrupt(struct ieee80211_hw *hw)
- 				return;
- 		}
+diff --git a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
+index 658591bad..8b92c8284 100644
+--- a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
++++ b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
+@@ -429,30 +429,23 @@ bool rtl92ee_rx_query_desc(struct ieee80211_hw *hw,
+ void rtl92ee_rx_check_dma_ok(struct ieee80211_hw *hw, u8 *header_desc8,
+ 			     u8 queue_index)
+ {
+-	u8 first_seg = 0;
+-	u8 last_seg = 0;
+-	u16 total_len = 0;
+-	u16 read_cnt = 0;
+ 	__le32 *header_desc = (__le32 *)header_desc8;
++	__le32 desc;
  
-+		/* Must come before the buffer is unmapped and read */
-+		if (rtlpriv->use_new_trx_flow)
-+			rtlpriv->cfg->ops->rx_check_dma_ok(hw,
-+							   (u8 *)buffer_desc,
-+							   hw_queue);
-+
- 		/* Reaching this point means: data is filled already
- 		 * AAAAAAttention !!!
- 		 * We can NOT access 'skb' before 'pci_unmap_single'
-@@ -729,11 +735,6 @@ static void _rtl_pci_rx_interrupt(struct ieee80211_hw *hw)
- 		rtlpriv->cfg->ops->query_rx_desc(hw, &stats,
- 						 &rx_status, (u8 *)pdesc, skb);
+-	if (header_desc == NULL)
++	if (!header_desc)
+ 		return;
  
--		if (rtlpriv->use_new_trx_flow)
--			rtlpriv->cfg->ops->rx_check_dma_ok(hw,
--							   (u8 *)buffer_desc,
--							   hw_queue);
+-	total_len = (u16)get_rx_buffer_desc_total_length(header_desc);
 -
- 		len = rtlpriv->cfg->ops->get_desc(hw, (u8 *)pdesc, false,
- 						  HW_DESC_RXPKT_LEN);
+-	first_seg = (u8)get_rx_buffer_desc_fs(header_desc);
+-
+-	last_seg = (u8)get_rx_buffer_desc_ls(header_desc);
+-
+-	while (total_len == 0 && first_seg == 0 && last_seg == 0) {
+-		read_cnt++;
+-		total_len = (u16)get_rx_buffer_desc_total_length(header_desc);
+-		first_seg = (u8)get_rx_buffer_desc_fs(header_desc);
+-		last_seg = (u8)get_rx_buffer_desc_ls(header_desc);
+-
+-		if (read_cnt > 20)
+-			break;
+-	}
++	/* LS, FS and the total length stay zero until the device is done. The
++	 * index register can be ahead of the descriptor in memory.
++	 */
++	if (read_poll_timeout_atomic(READ_ONCE, desc,
++				     desc & cpu_to_le32(GENMASK(30, 15)),
++				     1, 500, false, *header_desc))
++		rtl_dbg(rtl_priv(hw), COMP_RXDESC, DBG_DMESG,
++			"RX buffer descriptor is not completed\n");
++
++	/* Read the frame only after its descriptor */
++	dma_rmb();
+ }
+ 
+ u16 rtl92ee_rx_desc_buff_remained_cnt(struct ieee80211_hw *hw, u8 queue_index)
+diff --git a/drivers/net/wireless/realtek/rtlwifi/wifi.h b/drivers/net/wireless/realtek/rtlwifi/wifi.h
+index 23697704f..e1c426975 100644
+--- a/drivers/net/wireless/realtek/rtlwifi/wifi.h
++++ b/drivers/net/wireless/realtek/rtlwifi/wifi.h
+@@ -13,6 +13,7 @@
+ #include <linux/usb.h>
+ #include <net/mac80211.h>
+ #include <linux/completion.h>
++#include <linux/iopoll.h>
+ #include <linux/bitfield.h>
+ #include "debug.h"
  
 -- 
 2.53.0
