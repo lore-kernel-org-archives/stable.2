@@ -1,92 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798224350;
-	b=O3Zli+2kIOJZtuP/IUg8CGCcdcK1L3sb2xzJKkJksOcQgsq5/Lg7btoRSdYssBTSJVFB
-	 OYbbLN4HkoEwEXXaHWkgCjiuHx4Lm/1YYMi/pGDjXngPf4f8PN3F8W0kkP2nDVcxZeTv7
-	 15iuJnUHEMU9kRPlecbrqDvlztz366FpgLaUXUFQy2vV3syV98x0nLHeKTNK8YDTmtO6k
-	 lZueQzJD07CQPzY+nNj4BR5kJN3R2k4fx/sKYs5QjFMXhPAeQp9kdLooe2De45+o0m6wg
-	 F7Tst0lU1e5W9N29pEllaJyfph+pN94LHiyA0WZhkoXjNHpegQzk0/h3ESLwUB8Z4pw==
+	t=1798224453;
+	b=XAhW9LCjqUn39jXt07BNhnpJ3pyYngILq7Vee3nfauSbv0X24tgWAdDQvgQVnLn+A6Ei
+	 SYeMoNhvWt56tyhu5osM02md7uK64kYUkCK8lslvXhy3hpeDkXfn7WlKmb/bcqLJP/jjT
+	 pT41bNUCMdAEcehJ9TJz2PprUA9YigmXGq3+7j+Ou2Iz5J1jf4Hykb+DdBY7eafCoC5BB
+	 6LtrNJV7DnzhgyMky0JbhqqRFDtINcTlGVJMhwsocqacQykNGyE5KqDi/WblAb3X8H2a+
+	 7zQy7eBuo+PgDZLRViMEjeduuLrDLVgYDK6n110p+s3xtrmqELItKgdiQhi5dBHoS5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798224350;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=dT5X+crjYGzaLJ8xAALY4nXZrdGyutfiwZC/kNHL1xw=;
-	b=cOOAKGeICCKQHTfCpySVI8AtAj5I105XhhRx5DoGDHHgmE/W3886rtVAbnFvJWJb2aSZ
-	 zYd9+Jgwx4TQm5ZrA7yNP3zxvGboh7eZcsLkYPntna7pn82bmh3w7jHNFss49k1hReSis
-	 71GbxvH3KH2H7AiJB+qDNYatg6W8XKJCyMpH4jrrRO6yR2nYQRy5HOkSs5Z6YdLTcNZ5/
-	 0uAuXjX44m6UY5P0XPUPfzQy2gH/tERsKxyWUMAUrjQHh+T5kHD6NPNSrjFrX3rMeLmzb
-	 CFxtOYuy4rivgDEsP/szZtYJyebJzF5nTj+eilCVpkkg4juIhV/1oJKuVnxnQgjc78Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798224453;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=V2lllWP4hzJhchtmdjpLBS6Y4nBmj4mtv3GNZfsA/qw=;
+	b=JTvQqF4y0RR+L0ezfhZxL75xWFMCxzNX5OEY6UpSoCQIM6q/cb54BGg0zFzivPUrr1f2
+	 gB1tslU2CVIwLnsqgRq7lefaZLzNuNjkJp7GJlhk7qXhNYtsgFlLiqPrWmjV+0vJJAl3Y
+	 ldw/Ub6TsqK5mWgx9ZAMIVhe7R91tT0j/aPi2hf+9jcqfQM4pPQghN20vTVZONfQC8mfJ
+	 iz5lnWEV2xgb6Op4Db9nEhuxO5lWFz76HuD1FRziBxvbnwT71dH5cKz3Keh1ZBgPYvNOc
+	 a/1wVo3fY77a0A6qqmmvjmFfnREkPFyutHNMKTqbg4PxqSEouGEyCStyWk3sUwhWoCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="h/C4zR2R";
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b="veJYqD8/";
+	arc=none smtp.remote-ip=212.227.17.11
+Received: from mout.web.de (mout.web.de [212.227.17.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB7F8606A31F
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 18:45:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB7F8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1962B606A31A
+	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 18:47:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1962B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h/C4zR2R
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b546061d58so2805498c88.1
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 10:45:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798224349; x=1798829149; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dT5X+crjYGzaLJ8xAALY4nXZrdGyutfiwZC/kNHL1xw=;
-        b=h/C4zR2RqYheesbOm05Hwph25tKCJNaqysJ5l3CkZ0I03knn1KH49NgAhleMJJCLwy
-         a/uj9AK33z2DXBR/xcYeCWvxod3oCW60pB6XMSb6N8QfWfhQ9fcDXeap/S/7trtHtCCg
-         tlCW0q7FyuGYDQPE8ptR2zu+fWxuGiLREMLF8KmIBk0UwIKC/g3d+YPkyBXDuQJ8soFn
-         L9duS65WZLp+EvS2wY/WudXfYFrVwXaSm82E0Id3Nvike51mbRMbvhmPmnfYHj3IyMG7
-         Ivm48zyF2yG6Z469qE17H9jdDxQw1l6NOrwnCLJDauYSS5nj6teZBUrh6tfOqpf7k8TK
-         KZyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798224349; x=1798829149;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dT5X+crjYGzaLJ8xAALY4nXZrdGyutfiwZC/kNHL1xw=;
-        b=FQGtOzssJ+B1HrxZbHsCsSmLGAh2IGCOW4wMjVKK/gE0vvrVjKbT9s2KS3Lg+UO1Wv
-         yx1cfFEp1CpqnANbw/KpvBvSU2BJ4t1jZ3eG1duMAjqZIo4xTXBhN6RJwEUEzAUC5jrs
-         lJtDPbtGA6BRTkRbskmGou7f9NXLsPUX2LnQnQ1ybrq6bPQKycQ5VkUgJx34nD8tAARs
-         kWcjvWioqUXLp6t9i4L7LgpWt+y35ll+0ylmI+ccTfS9tnfOC54ekJQV/98+xmjYIPZj
-         CAvMt9MuJbO58ofVajGUe22bvuhpE4DMO3PSLI44kc/NHhhsUMHu0AxjhOvUsWpSANfN
-         gALA==
-X-Forwarded-Encrypted: i=1; AL+hErEA7Wz7haT0aKobasxDn5ZnQUnBof9Q78KuclzhF3Hy1Y/8yYrSBUc0QiA5/9PYVUQZoNhhAw4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDID0aXzN3it+I5iLlKEb6jBGYL1geOMxu4q/B3FKw7wuan/AP
-	PfgHaVbPK1wUr7SEh3rB0hd0m8FcRrfo3GAPEB++VNG317hrj9B/wRM=
-X-Gm-Gg: AZFdTZf5JxEloK/qI7XEfh9eWviu9kkohMJm4FlA8+vVq4boBq8v77wxjtifnq5tt/I
-	1p/oYeyXbfEw4hey1J3urpvnBwWFaHpEQWtQFk8kU64+V3Z9uxI831B8NgTT230UR+JXurEKMkt
-	uW3tkSjGUqY4aBs/aFwle7TSOgtxjkY1f2VV7A8IGqOwZi/4bPjj+xwaCQWR5OQHsmEOBEjdf2k
-	MnaXiK6BJXjWHXWegmGVQrxBLkJ68mYxVQQbkH7Y5fBV1+LLwzEcSw4a/oz8UWSCyH8+1FFqvle
-	jNRpm8VtvH1YQUgv1ytUqxOlO6+/Qm1gZTX64YgA0zoE+k90RpREglIgZXgSjRkUPLLEsi1i9OJ
-	zzOGHI5m4KTJVwm/UGnJy89pX1NuLPxbEqEEBkj8W8ughoU6O3S6mScvaNx/Dgbf3jwjM9O42QV
-	W4NHJQq8f5xLqcL9XPQ67gxgCsGM9jT9O7iaYuGMlSUg81HaWMAqdHkrdMsIJMZcLMNJpPhf1Za
-	3JJTFYvswmJ8vhHFOcDPnyTTxFgPY3LFnmvfItpssI1dRwsCsOBuxbqdylAKoUcpEVSrKxMHKjT
-	pstBGIjMx6CZSAFtKPTBqFEAYp9cDlQfGDnoHO7tLJMYp0EP
-X-Received: by 2002:a05:701a:cc48:20b0:1c4:35ab:579 with SMTP id a92af1059eb24-1c9b89465f8mr11655943c88.24.1798224348748;
-        Fri, 25 Dec 2026 10:45:48 -0800 (PST)
-Received: from [127.0.0.1] ([144.90.86.123])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm58555039c88.15.2026.12.25.10.45.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 10:45:48 -0800 (PST)
-From: Ibrahim Zain <zeroxjacks@gmail.com>
-To: gregkh@linuxfoundation.org
-Cc: linux-usb@vger.kernel.org, Neill Kapron <nkapron@google.com>, stable@vger.kernel.org
-Subject: [PATCH v3 4/4] usb: gadget: f_printer: report the disconnect to pollers
-Date: Fri, 25 Dec 2026 20:45:36 +0200
-Message-ID: <1798224336.6797-5-zeroxjacks@gmail.com>
-In-Reply-To: <1798224336.9820-1-zeroxjacks@gmail.com>
-References: <1798224336.9820-1-zeroxjacks@gmail.com>
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=veJYqD8/
+DKIM2-Signature:  i=1; m=1; t=1798224450;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:Dzr+pQwc2fowzkCK4yvJpvqy1xyH
+   cSIWAxc97GlOoZAb1v4k1/BW/7I4Otcy0crxacOc1tBXsBFkK5LcqzYoouKmo/3E3IXHdtpExAx
+   rNLhMbNrFFppPkGBgCsNYLc7ysCeilGBDhBgr35eo4faNct7qVaEvTrjMdkc45NEPegR9Bwklhf
+   t6V3Llz7aezIZFhbnLRR1wahujb9JG+Zx+Uee+Gj9J7Jsxjr+xEDb4T/+onGpsO6gRGMtGpuLoo
+   ssAowtvhVQRe1HxUexrhRI0EO7zwWIqjJSC7I+hbN/6GMN1mL3N8a9Mogq0Oso1D3iGhlW5GB+S
+   v/6xJz3atAsXHw==;
+Message-Instance:  m=1;
+ h=sha256:
+   yhLaPcJlNYA92bj9aZLZjZUf15BD02bUihji3TJrHpo=:
+   ICSqk3isw2+A5U64gcpPiWoiv3dXyJG2eDUGZwfmm+M=,
+  sha512:
+   lD4DPaE5kircQz6RryNLTofd5deKtFWX6hxHB1z76IEIz+Djst9pxGkgVzeoR2meHeLPx5NcNbajgyNN9r9d7A==:
+   K/iS/TAcenLq6Iq/SY0pqwsx8H8cdaXaIh/PX3pR9SmUu0TMQZttBjzzfOoIcS6pSXHpCNSyYnCvQwz5nnyn4w==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1798224443; x=1798829243; i=markus.elfring@web.de;
+	bh=V2lllWP4hzJhchtmdjpLBS6Y4nBmj4mtv3GNZfsA/qw=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=veJYqD8/jiL9d287H+rm9odgFqRq56N2CC15k69Ao4RIwAlKlH5sgYvBw6tMSfEH
+	 p/1KVg7uNKUxJ5WkgZVabbnCmdndR4EkQn+qqdZ+tLp+xE4aN+Zm4XkfkRl18SyGj
+	 ZFy7x501a6eD2lO3LsZEySNcSJJc8T7CT/qDw2SAjaSldl/kcoHhktDKKYEVykMWh
+	 sSZrL30vSR0cijKayo8Kau6TWPX9Bi0GuBTwWXPX6LIbMpx0xoOGrWLOHt8rr9zr0
+	 G+H3XRjELWlh0h4kGIBYaTPMSF9t+ohGk7mtc6XZxuL9Q1pIuap0GJMrg7dEWcH0w
+	 ktd6Ji1SofGFtKlOog==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb105
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1MIc7b-1xbtWB3rYz-00CUo1; Fri, 25
+ Dec 2026 19:47:22 +0100
+Message-ID: <fd86f2ad-9a50-42c0-ae88-b9e292111a43@web.de>
+Date: Fri, 25 Dec 2026 19:47:21 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,82 +79,151 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+To: Bin Luo <luob87709@gmail.com>, linux-media@vger.kernel.org,
+ "Daniel W. S. Almeida" <dwlsalmeida@gmail.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: stable@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
+References: <20261225041113.392-1-luob87709@gmail.com>
+Subject: Re: [PATCH] media: vidtv: fix teardown order and feed_lock lifecycle
+ in vidtv_bridge_remove()
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261225041113.392-1-luob87709@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:l9hyMqrdJoFY8Wyo0b5oQ9QsVWiqiSV2H4sF5SWLyQaOqccY1Nn
+ nXEJIhQ3qIXgly0V5DdcE/xd3qF3iju8Bq/qHBo/YWs9G+j4ixmGOOUqIleTyyEfYstTR0L
+ Tppx8Z5Ldd+gz6XE73l+MFW2F6KGSZcSU1GwhKMp4c8ClUXLHIhZH0G0O0Q8chSaKvnY5uS
+ 5g6tyTHkUQ401BXzSOgyA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:30Pq8o7K15g=;EQv9RLl/y/C+GDBKi8Nr69kq4VL
+ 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
+ NsRAe2XBSk6WN9p
 
-printer_poll() tests dev->interface before it registers with
-poll_wait(), and after it sleeps it looks only at the lists.  A poller
-that was already asleep when the interface went away is woken by
-printer_reset_interface(), finds the free list full of requests that
-can no longer be sent, and returns EPOLLOUT; the write that follows
-fails with -ENODEV.  Test dev->interface under dev->lock after the wait
-and report the disconnect the way the early test does.
+=E2=80=A6
+> +++ b/drivers/media/test-drivers/vidtv/vidtv_bridge.c
+=E2=80=A6
+> @@ -613,14 +614,14 @@ static void vidtv_bridge_remove(struct platform_de=
+vice *pdev)
+=E2=80=A6
+> -	mutex_destroy(&dvb->feed_lock);
+> +	mutex_lock(&dvb->feed_lock);
+> +	if (dvb->streaming)
+> +		vidtv_stop_streaming(dvb);
+> +	mutex_unlock(&dvb->feed_lock);
+> =20
+> -	vidtv_stop_streaming(dvb);
+> +	dvb_dmx_release(&dvb->demux);
+=E2=80=A6
 
-Use wake_up_interruptible_all() for the two wakes as well.  The fd can
-be duplicated and added to more than one epoll instance with
-EPOLLEXCLUSIVE, and wake_up_interruptible() passes nr_exclusive = 1, so
-__wake_up_common() stops after the first exclusive waiter and leaves the
-other epoll instances asleep on a device that is gone.
+Would you become interested to apply a macro call like =E2=80=9Cscoped_gua=
+rd(mutex, &dvb->feed_lock)=E2=80=9D?
+https://elixir.bootlin.com/linux/v7.4/source/include/linux/mutex.h#L253
 
-Fixes: e587a7633dfe ("usb: gadget: printer: fix races against disable")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ibrahim Zain <zeroxjacks@gmail.com>
----
- drivers/usb/gadget/function/f_printer.c | 31 ++++++++++++++++++-------
- 1 file changed, 23 insertions(+), 8 deletions(-)
+https://elixir.bootlin.com/linux/v7.4/source/drivers/media/test-drivers/vi=
+dtv/vidtv_bridge.c#L609-L636
 
-diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
-index 96ffcd8..6cca304 100644
---- a/drivers/usb/gadget/function/f_printer.c
-+++ b/drivers/usb/gadget/function/f_printer.c
-@@ -805,12 +805,24 @@ printer_poll(struct file *fd, poll_table *wait)
- 	poll_wait(fd, &dev->tx_wait, wait);
- 
- 	spin_lock_irqsave(&dev->lock, flags);
--	if (likely(!list_empty(&dev->tx_reqs)))
--		status |= EPOLLOUT | EPOLLWRNORM;
- 
--	if (likely(dev->current_rx_bytes) ||
--			likely(!list_empty(&dev->rx_buffers)))
--		status |= EPOLLIN | EPOLLRDNORM;
-+	/*
-+	 * The interface can go away between the check above and the wait,
-+	 * and printer_reset_interface() wakes both queues so that a poller
-+	 * that was already asleep comes back here.  Report the disconnect
-+	 * the way the check above does instead of the readiness of a device
-+	 * that can no longer be written to.
-+	 */
-+	if (dev->interface < 0) {
-+		status = EPOLLERR | EPOLLHUP;
-+	} else {
-+		if (likely(!list_empty(&dev->tx_reqs)))
-+			status |= EPOLLOUT | EPOLLWRNORM;
-+
-+		if (likely(dev->current_rx_bytes) ||
-+				likely(!list_empty(&dev->rx_buffers)))
-+			status |= EPOLLIN | EPOLLRDNORM;
-+	}
- 
- 	spin_unlock_irqrestore(&dev->lock, flags);
- 
-@@ -929,10 +941,13 @@ static void printer_reset_interface(struct printer_dev *dev)
- 	/*
- 	 * A reader or a writer that is waiting for the interface to come
- 	 * back has to see it go, and printer_func_unbind() waits for the
--	 * file operations to finish.
-+	 * file operations to finish.  The fd can be in more than one epoll
-+	 * instance registered with EPOLLEXCLUSIVE, and a plain
-+	 * wake_up_interruptible() stops after the first exclusive waiter,
-+	 * so wake every waiter.
- 	 */
--	wake_up_interruptible(&dev->rx_wait);
--	wake_up_interruptible(&dev->tx_wait);
-+	wake_up_interruptible_all(&dev->rx_wait);
-+	wake_up_interruptible_all(&dev->tx_wait);
- }
- 
- /* Change our operational Interface. */
--- 
-2.34.1
-
-
+Regards,
+Markus
