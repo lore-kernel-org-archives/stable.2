@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798183394;
-	b=tXWIq75lkzExhhQfKilPpqo441FTTQ6CFa2V15OLoDpOI2KrTMjoGqd6xW8hJpUowPlr
-	 iJ6LMvgNj9anZ+5s9L7kdflH8iRqRa5a8gOkVjeYoeYq38f4vfTsAQg1wRpUX9wa1PnAT
-	 8wZh8UMKHYrxo/OFZA3FJQ98WvaAnhDj9Y4YDlKlzPkZDZ7TCD1UkTuEbCml8uzotelMw
-	 4GKHDTs5SHMdmP++6kFTjH/MW3Eel9rOcTMGqsIhJ3K+kGXl4GsdXhzEg5bV/XTLdj02y
-	 Wt0oo6onIIV4Tz3wtUREfNRuvSgQm3egZPFSnS7t6+qCll7Q+H/gOJS3INT83DrBgxA==
+	b=gKsOIDEpoBQ8rcgSYee4+JkxnezkwG0XF9lqkYVvxVQDn/3IBHDtBAnYydN6yxwEj/XX
+	 NLxGL6HGweM1EnLuPivfzLzqxPWTffl8S9jbFhNhylEFrYuCKPtc7/SmKb0J7cMjYCUmP
+	 rFmuM6xpom8y5E91qf2wzaG669cTk1iS1uknkoxfZocNnSXHIKPDFRiRf4PDtsj7W9NKc
+	 AlWOPvJCSXFw0RtsTSLwd2Cm77Fs4puDzqZ1eCeRxBOmgXycLiOdRiWSu/QW98uzrp7rz
+	 cQneGyN+2IX+edkStwRTwEGnESJ+XB8vOqEI8YMmE9EWnPtCYH4vbOjujIJ7YeY15Ew==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798183394;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GekgsdNRVA6LVZGQWwCz8MN3Ihlm7H/HrRiJ8hy+2oQ=;
-	b=a1L8jd7taFhamyJV1Nb23DyCbimf8qfMkXp4dUDKapumN23bo77qKMrMM9zdtgSBWUZj
-	 7sB0Ut+iPErm0jzXnwl3xxtCQ80lrYdOU+03ZOJAW7Gwae2z3ptGWy3l8UmFRFahWXa4G
-	 XvEo12NfaIfwzcMYazZmQBU0nr8eQUA+XSUzPqDNL2W+MBGXtAbFOd9MCmHgtZ4JwVeyM
-	 G8Vjzrjpvdid6PvIFo7jlF2rgXUn6Q9018sRaKEjC0PtD9f7pfTJzxIogbe1jOtxh2JsR
-	 dRTWme0wv9TKczvIMwSVX+RiLhKDNAvWmqNzq8cojpP2K+d9PkaxktqRy8LNx1BsIag==
+	bh=C72gE790Jv7l0nPxyFVPf+iDSuUKgVj6I79reimwJGQ=;
+	b=vNkYRdD4WAmDhdOd+bd85I85U8M7qlHYBA0Taisw3EEmxHN0/tRVL9jhJICTLwVXKaup
+	 my+AV2a9b8kJAD2x+nzwM3WF8WDLJqmhy1f2grefZ6ieBRkaFD7UGjk7DaWcfKQkwTcNc
+	 PCYq1ENDNOtpkR7vlulbxe96MsbT1reRtzQu2fObd3rNceBiSE0f1GJq6JFgbpwjZJAO1
+	 CrW574vmqOrnh32dGrlirdr0T+962nyfU9puhfV4yub6c/WxVP+4z3vIEOox3nnvUfILW
+	 r4T/mKEruyKMdf8YL1DGsrO+rQC49bCKCf3z7w4ZAVe0j2vJQtlcMcucjaQUJK7W8rA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z/QLW65A";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKU4nNNa;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66F5E606A324;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C5A606A326;
 	Fri, 25 Dec 2026 07:23:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/QLW65A
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKU4nNNa
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798183394;
-	b=gjQGeZk1fjqh5kXplkZTlWJvnc3RCo30hAWa0ogWTZuyJTZLvkoiazAeJijmXo32vyxm
-	 E3Ugb4ntPXQG6ZJF+0ZwdOOzjhgFRZOsPDo4PyiVMvx48yM1TW+941sRgKH5gKh46D/hz
-	 6WoBF2w1WpubbCYSMWjAVo2x0uPyWt1JiV7jZC/YOaAXTqVhGFd9RRkQgy4AAPmUR9D3s
-	 AcdcFbZvdUh1MZa6HN4m+/qH5h2oPPRL6v2nHfpR8gx6VI1wrhEeYSyww8CciaCO9A7BI
-	 WAisw1Ewp4k1+tdBRItv/oEpU3T1luovergA7B4OiBWjbLXXEdIdvjZ2jsY3XOyDjGQ==
+	b=PunfRCC4EyNjJgclt/9FhzepsN0uO+9i4d8jfsJJ5bq4Bmp551uuj8hPizZndZIwIpW7
+	 +KbiH0gG7yS/bJPGjcrTewdtvpqu/X7SaEhfmXNFjfFGFNWec2k/iCZbheeF5JirjwqEs
+	 wuCsXt/djXP/g0Q54YWz3NbHfPHSNri77+8jQkweLbu/zRiIlQdnuK9IBEeORDGV/nxvI
+	 KgL5xnqsnjhjQ8PsXUTGcPsMvx0o7jAkOW/pRD3UD24gI6FycO56l8do6m8trr0lSviAX
+	 c7SKy5Ke4tymrWfsmK4kUMT1+vQiysyQBwxcwrLhCa1XVKvi4IAATxxGTyOL2ozQZAQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798183394;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GekgsdNRVA6LVZGQWwCz8MN3Ihlm7H/HrRiJ8hy+2oQ=;
-	b=iRt/hXrsw3VhomygNuBtpVSxsmsc9y71p6ypnNxOepdGPxp/WKANCmr8fweC1gl3eBgv
-	 Yqws+j/g/Znpy+ID9w7ONBF8cCyxeiyb0KGylxnbONc1NNaJ7hxKuvQAM8rVfZwYDEnvl
-	 YJk6BTHfrHfoUlPZ1XZN0YO77vS8f7WZ0rXTbcJVEYClOT9w+Um/6lV/rrob812TGIMGf
-	 X+2bycVvVHKe1A0V3bHFd6mTx/nY151sZpgMpttfjB2RJf5CIANSLQAqB2gKQ2b4ZvW58
-	 KzWAkSfvvOiDJk93kj4mzOo5tj2CNvV/lmjh1/ZFZcjdeWXiOZR4GSAopH+bYX5cH0A==
+	bh=C72gE790Jv7l0nPxyFVPf+iDSuUKgVj6I79reimwJGQ=;
+	b=veZHg7tb9jfG+ZzhpjJ0zfhPP9M8Ukvl7egGWuEVw9/h61vn6qQS8MRxyTZIfsRkSd89
+	 N5piRRgsrua2VxgrINx1Fx1nWOkNSQt7yyr95wSCR31omuAa0845g88XS2wMHr99gVA3k
+	 cHy8yP6CJCd5wTv9yV7SbI+A3FJZsmIk+CBDGwyDuVi/LUpM3VuhEf7My50MXgNoIU37k
+	 mKreQXBlweeWr6/MtwyQL+cJge4AfYQAyZedSRFFcmmr1JU4ftugobj8+Vqbc90LSlo8S
+	 XLVCbpb3j5YpnZE9sWUQ7Hj8nZhWQbIYK8ii5kmszsEjbw+8nn2Px8VlTyeUZMkWofA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6F7211F000DB;
+	by smtp.kernel.org (Postfix) with ESMTPS id B7D8C1F000DE;
 	Fri, 25 Dec 2026 07:23:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798183394;
-	bh=GekgsdNRVA6LVZGQWwCz8MN3Ihlm7H/HrRiJ8hy+2oQ=;
+	bh=C72gE790Jv7l0nPxyFVPf+iDSuUKgVj6I79reimwJGQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Z/QLW65ACOapm0CBLyCb/4n/4FVFGF+bwwNLVXYxUCHkVXI4Osra2I7vE9pxAKFe7
-	 hXGTqV53zBvL5xFCT4aFJk5DBvDU0AfHayY5aA2xoBW9YVBxJyd8mWK0NeP1SoUslo
-	 kQUuDaXhcWJmpy/KP6h0C9yMc9KFnu+KXvTZO+Aul80nhikVaOSxkA1MOai7apOoHE
-	 zbsohpTEBEPDuDmfN9/PZdc88iO8WJ/LtnKRgI7K6WupTvryCSU2/EfCPEdh0y2oBz
-	 yWPD+LkepjmHv9BadK/W5lhsBKMcwbnO00fkpK33jS+Ixw1EOhlDQKyO13/lByKHor
-	 iMglpxZPu8GNw==
+	b=HKU4nNNagAfW9byWNpkORq0lHKh2mWEQnlx4sbOZNOy0hjo287Tis644yxMoknVSX
+	 HCfgI8gY6VLTqHdJsBHoo3+RJiZraWQ60PsPs3KtB+YjZ8slVOka4I0q9TfaV4KW1n
+	 BcvCIlO9v4HDQhVT8VugVUUO7dGfqZrpQfD4TBG2MCQZa8FnPs8/T5Qm9dsaz8at/A
+	 M4ThdRJX1HYaUp4jFpCWUUq4JcmFvR41A7gCG7/vbpOVOKuj1HjSxqoR7pA0+audpe
+	 eiCeAne0g3QpXCqzJ0iG/gXrfN6CxmA1enWdZGZDkHYMf/XNjCQdjEYQI1vnQZ/SVE
+	 SqtWU9Q+8NJbg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F20A4578AC;
-	Fri, 25 Dec 2026 07:23:12 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 464E0578B0;
+	Fri, 25 Dec 2026 07:23:13 +0000 (UTC)
 From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Fri, 25 Dec 2026 16:23:12 +0900
-Subject: [PATCH 02/10] xfs: fail the mount if the tail of a dirty log is at
- its head
+Date: Fri, 25 Dec 2026 16:23:13 +0900
+Subject: [PATCH 03/10] xfs: fail the mount if the last log record contains
+ its own tail
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-xfs-log-recovery-fixes-v1-2-7845129e2819@samsung.com>
+Message-Id: <20261225-xfs-log-recovery-fixes-v1-3-7845129e2819@samsung.com>
 References: <20261225-xfs-log-recovery-fixes-v1-0-7845129e2819@samsung.com>
 In-Reply-To: <20261225-xfs-log-recovery-fixes-v1-0-7845129e2819@samsung.com>
 To: Carlos Maiolino <cem@kernel.org>
@@ -95,11 +95,11 @@ Cc: linux-xfs@vger.kernel.org, Brian Foster <bfoster@redhat.com>,
  syzbot+b7dfbed0c6c2b5e9fd34@syzkaller.appspotmail.com, pdaejun@gmail.com, 
  stable@vger.kernel.org, Daejun Park <daejun7.park@samsung.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798183391; l=1714;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798183391; l=2266;
  i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=ZPHe1mTX3a/8wmt3E8oBNmIxj/X+JLP1PLCrF4Jxduw=;
- b=E2QjHb9W1FDr18mmTjayROJSAyEhqAO1sLU7yD4Wts6uoj+MPnxv6E2TJ2N2tPu1pGK8n4/Yc
- jOfadOWkd//DAMbi65srWg+pZl6E/2I2ooHIWjUbg1TBLKJwcS1uCGK
+ bh=FGI50vRBocKl8ccd+2+LLlkQoYJV8r2IaFIvSH4iSvg=;
+ b=I7qAoyGCK1oEwwds47kIGfQBI9Z24jMND1007dLI7dNTwFP2ORFGFPR51Y8KT+06qk44RPa55
+ lWXQwYdSe/sCUR/vSXwHgWi7bFbsE9sLB+7MnzzWkVWlpShfB8arLVw
 X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
  pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
 X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
@@ -110,56 +110,62 @@ Content-Transfer-Encoding: 7bit
 
 From: Daejun Park <daejun7.park@samsung.com>
 
-Recovery can find the tail of a dirty log at its head, for example if
-the log is full. It then takes the log as empty. On a read-only device,
-the mount succeeds without the changes in the log. With a corrupt tail
-LSN, this can happen on any device.
+If the last log record contains its own tail, the check for torn writes
+finds no record and starts at an uninitialized block number. Recovery
+can then drop good records, and fsynced changes are lost.
+
+A kernel can write such a record when the log is nearly full.
 
 Fail the mount instead.
 
+Reported-by: syzbot+b7dfbed0c6c2b5e9fd34@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=b7dfbed0c6c2b5e9fd34
+Suggested-by: Edward Adam Davis <eadavis@qq.com>
 Cc: <stable@vger.kernel.org> # v4.5
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 7088c4136fa1 ("xfs: detect and trim torn writes during log recovery")
 Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 ---
- fs/xfs/xfs_log_recover.c | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+cc9af5e461ea ("xfs: use null daddr for unset first bad log block") closed
+this syzbot report. But it set first_bad, and the report is about
+tmp_rhead_blk.
+
+Edward posted this check in April, and Brian asked what such a log looks
+like [1]. An iclog takes its tail LSN, and then later checkpoints fill the
+rest of it. Without the check, the mount fails later, or recovery takes a
+wrong head and loses changes.
+
+I saw such records from a running kernel on 2 MiB and 3 MiB logs with
+logbsize=256k. In my crash states, the base kernel failed the same mounts
+as this patch. The writer needs its own fix.
+
+[1] https://lore.kernel.org/r/adO_Rm7EN4vwWaYX@bfoster
+---
+ fs/xfs/xfs_log_recover.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/fs/xfs/xfs_log_recover.c b/fs/xfs/xfs_log_recover.c
-index ea4292dfb6..ad7c8a0f4e 100644
+index ad7c8a0f4e..f35d6d8e18 100644
 --- a/fs/xfs/xfs_log_recover.c
 +++ b/fs/xfs/xfs_log_recover.c
-@@ -959,6 +959,13 @@ xlog_verify_tail(
- 	if (*tail_blk != tmp_tail)
- 		*tail_blk = tmp_tail;
+@@ -1048,12 +1048,15 @@ xlog_verify_head(
+ 	tmp_buffer = xlog_alloc_buffer(log, 1);
+ 	if (!tmp_buffer)
+ 		return -ENOMEM;
+-	error = xlog_rseek_logrec_hdr(log, *head_blk, *tail_blk,
++	found = xlog_rseek_logrec_hdr(log, *head_blk, *tail_blk,
+ 				      XLOG_MAX_ICLOGS, tmp_buffer,
+ 				      &tmp_rhead_blk, &tmp_rhead, &tmp_wrapped);
+ 	kvfree(tmp_buffer);
+-	if (error < 0)
+-		return error;
++	if (found < 0)
++		return found;
++	/* No header from tail to head: the last record contains its tail. */
++	if (XFS_IS_CORRUPT(log->l_mp, !found))
++		return -EFSCORRUPTED;
  
-+	/* A dirty log is not empty. */
-+	if (XFS_IS_CORRUPT(log->l_mp, orig_tail == head_blk ||
-+				      *tail_blk == head_blk)) {
-+		error = -EFSCORRUPTED;
-+		goto out;
-+	}
-+
  	/*
- 	 * Run a CRC check from the tail to the head. We can't just check
- 	 * MAX_ICLOGS records past the tail because the tail may point to stale
-@@ -1085,17 +1092,9 @@ xlog_verify_head(
- 		 * Reset the head block to the starting block of the first bad
- 		 * log record and set the tail block based on the last good
- 		 * record.
--		 *
--		 * Bail out if the updated head/tail match as this indicates
--		 * possible corruption outside of the acceptable
--		 * (XLOG_MAX_ICLOGS) range. This is a job for xfs_repair...
- 		 */
- 		*head_blk = first_bad;
- 		*tail_blk = BLOCK_LSN(be64_to_cpu((*rhead)->h_tail_lsn));
--		if (*head_blk == *tail_blk) {
--			ASSERT(0);
--			return 0;
--		}
- 	}
- 	if (error)
- 		return error;
+ 	 * Now run a CRC verification pass over the records starting at the
 
 -- 
 2.43.0
