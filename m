@@ -1,55 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798180945;
-	b=WYvTKdffFXYCiJC+COExlVnnyaBuLsNi71E5JSrZN6cc/mWIgFXhD5oupfXeSEDzuEVE
-	 Dafrqf/kQsoYL3xu5t2BNtFihaqIGEggigMkNQ//k/+CEmjfh+x7s8IWny826xzYDwRrB
-	 oucfEmCHku4UCbn1+lXTJMZgA51w00i5Skapu3sXHMGGDQiGE79fgaa0P/5Ww50mRopAB
-	 eU5X4YiGmrL1MhCyq+7RysacOzMdiOEe3RweMN4VRmjYaffEh7QrxrGwNIwgg91eCZ1Nl
-	 rKk7WGTx8JOmeFoX371mVmFG2jJ3l8Elz1lYlqsMOTGju61mbNRpvQWAveXL6XJTZ4A==
+	t=1798181568;
+	b=Dw94eeMNm3Bc9Bj/TRs/ssLxGf/YLmIc6dikAgA2/TGJMQ0nbQmPJIPmotBdC0EVpF4u
+	 SHnB8wUk8eVEEJ5hO6wcNVDonCee98jw4B5DonV40GR7kuoPTUoFUsYQD6lMzXRB8XziO
+	 05LNtsDasJJE390aZVARHvWVXz34BlpNTv9HIhs/0G/xjPUAnBC8XV/yPEFMxmL4BP8X1
+	 UTIp4Y3OiG/Kth1cCvo8ifrNYBMBswiy2PWRTNxCUnqusYqbQSGpQBeqaMySpCd5cm2Cf
+	 dadEquq9peu/4TaOoWKFa+I/3YVH4Tp/NbeakMP3JQnqnEkeo3+RvDoqiS3lcc+z8IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798180945;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=be7GysIi44nh3vQmaWNKbBE22IS/sgoneo74TOZKICY=;
-	b=yth4n8igM7k6sanyCHKYtVaLBo2T3YVsKFhf9+pQl1RqXRstH74XQUYxEGm0czC/91mk
-	 1qgEDCdJc29Z8Xi0opK8qiEOa1SutOlXPBazbJrc/qE25ewFpVLcmaBJV5IsyogU4896c
-	 X/DAKVcNz9eAE/c/pys2DLEZRLfVj+rr47bNWn+mEvFWWFCjLLKPvtUk23DSk7PxjgslN
-	 pts0HKgkkVJ1Chr/jQq1vUBqOxVbh8Jmb6Wfl2r488Z5gYz9lvnfXlaBkLPPiHzS+L/M1
-	 lB4Kst3+yNxLVJUHg8AJicBA1iK2qubpD8SdCBq+wQ4MU502SKFXaIa3zq5kOsJj+5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798181568;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6iSEXAUgailqD5Lcv6BQik98W8CfNxq5OQvC1IqNVvM=;
+	b=n4KxqlXHf33RkQKb0tEfVPMck1YHfM6oi3KUewrCJSvl5c0SS5XXfDu4BG7hT3oMsSLb
+	 5Vtm+fNm73WIkQt7pV+ija+smvGFh6fnnMwJYJNBO6BpfvmkzRfKaNONXtIcKbHbrd5Yx
+	 wESoYtvdhtUcIOvFyfz0/WgXmC+zPZLJcyIe2QZZRL9mZHTUnixNPHceRDB4td7ThHqHs
+	 SuLYFw69kLsz8sDQAhJKYCmtNNVTD/7DOcBmSuyHeiBsDf3RmbK7O97TQ4uEW3s4sgSTm
+	 RS0VtenTkCnuPSyQkaJZSew/G8F9Y68JsCVIUqojXipT05UCvQ+ZF9NDH3xZv0nXgzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDgbHmAQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A51606A31F
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 06:42:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDgbHmAQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BB351F000E7
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 06:42:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798180945;
-	bh=be7GysIi44nh3vQmaWNKbBE22IS/sgoneo74TOZKICY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=UDgbHmAQmSjxbPIv1x5AxFiKe3eriCASqQvk5jOSbJyPhxPaC9LSpXJDzA5iv60nO
-	 ooLQN/69IPY7Yx5VSrSw8pn1pRcDCbUJdtryyZhjMYnNzKit9JEwllDZOnPFFuAAsV
-	 REF16sPa4cV3eG4Zrq3leGWLYpWY9fSbDJmZrDG3j9VpmLZ/aOQuDHYtyoBc8WAJ6F
-	 5i4h7ySAdN1xj6rvFc+ko6JfjrG8yy0cPiZd+PQUeT0J4kVyOrWrCfiGbHysYD7Bzy
-	 FBO7VtbJM8+2I5nu2pT/u7h5a8lf/Gfy55X6l2jAoObr/Pirp05f+spUy3jFLH4x9R
-	 lldhuFUEE+WXQ==
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c59b602888cso521216166b.2
-        for <stable@vger.kernel.org>; Thu, 24 Dec 2026 22:42:25 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGq479Kub2ytfMNbfMNdHudq97xZa8dgmg+675XQ815eXH+a8whtK1l2V3Hoe8TcMKbpReiG70=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFojMhPYMeumoyDOTcNEn2B8hqsRgFYYoe5x+C2hTJ6XdAVPJ7u
-	y1g+iTJPG+W0L/rmnRzl/+umFCZWwz+cSfO/7Nn4d7CPPyz+huGg8OE7+2YFhJzXFNrXEafTZr2
-	0YzEfMqKwGnHab//hEYiUTPuwpMum9IM=
-X-Received: by 2002:a17:907:9309:b0:c55:930d:ff34 with SMTP id
- a640c23a62f3a-c59ea9363e6mr690860666b.44.1798180943762; Thu, 24 Dec 2026
- 22:42:23 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73BC6606A31A;
+	Fri, 25 Dec 2026 06:52:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73BC6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: c319c058002f11f29a56ed5b684f684d-20261225
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:4e2c643a-7eb2-4476-8574-9378ac00bd81,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:4bc98df9a39ed12ad235751eec725c49,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|83|102|850|865|898,TC:nil,Content:0|15|50|99
+	,EDM:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,O
+	SA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: c319c058002f11f29a56ed5b684f684d-20261225
+X-User: zhangheng@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zhangheng@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 447526561; Fri, 25 Dec 2026 14:52:33 +0800
+From: Zhang Heng <zhangheng@kylinos.cn>
+To: Takashi Iwai <tiwai@suse.de>,
+	Oleksii Voronov <alex0plays007@gmail.com>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Sasha Levin <sashal@kernel.org>,
+	stable@vger.kernel.org,
+	Zhang Heng <zhangheng@kylinos.cn>
+Subject: Re: [PATCH] ALSA: hda/realtek: Restore mute LED on HP 250 G6
+Date: Fri, 25 Dec 2026 14:52:27 +0800
+Message-Id: <20261225065227.261655-1-zhangheng@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <179815078385.17714.12568326150446907586@gmail.com>
+References: <179815078385.17714.12568326150446907586@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,63 +74,6 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224011903.712-1-choam2426@78researchlab.com>
- <CAKYAXd__wc15nDhF2Z9bYrTxe8HvioYkWQa0F1OUXYrB4Gu5KQ@mail.gmail.com> <20261225032055.1820744-1-icb@fastmail.org>
-In-Reply-To: <20261225032055.1820744-1-icb@fastmail.org>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Fri, 25 Dec 2026 15:42:10 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd84n0uWZ2e0n0DTazX_MRvJxkPnXN+6yieOKYqBG-NCyQ@mail.gmail.com>
-X-Gm-Features: Aa3M54o4OlYcB4ZE8WNAZB8ggGtgAFFRbUmigzUMQsoUY1GWlgBNYjposZotTl4
-Message-ID: <CAKYAXd84n0uWZ2e0n0DTazX_MRvJxkPnXN+6yieOKYqBG-NCyQ@mail.gmail.com>
-Subject: Re: [PATCH v2] ksmbd: apply the remaining byte-range lock checks per open
-To: Ian Bridges <icb@fastmail.org>
-Cc: Yonghun Shin <choam2426@78researchlab.com>, 
-	Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 25, 2026 at 12:21=E2=80=AFPM Ian Bridges <icb@fastmail.org> wro=
-te:
->
-> On Fri, 25 Dec 2026 10:26:06 +0900, Namjae Jeon wrote:
-> > What about alternate data streams? check_lock_range() would pick up
-> > locks on the default stream. This already happens on non-POSIX trees,
-> > but this patch extends the problem to POSIX-enabled trees.
->
-> I can confirm this. Client A holds an exclusive lock on bytes 0-99 of
-> the default stream of "f". Client B copies bytes 0-99 of the named
-> stream "f:s" to another file with FSCTL_SRV_COPYCHUNK. On a tree with
-> the POSIX extensions, this works without the patch. With the patch, it
-> fails with STATUS_FILE_LOCK_CONFLICT. Copying to a named stream fails
-> too.
->
-> I also have a question about truncate.
->
-> The patch changes ftruncate() on Linux clients that mount without
-> the "posix" option. I tested three cases on a cifs.ko mount. All three
-> worked before the patch and now fail with -EACCES:
->
->  - Shrinking a file over a range that another client has locked.
->  - Growing a file across a range that another client has locked beyond
->    EOF.
->  - Shrinking a file over a range where the caller itself holds a shared
->    lock.
->
-> MS-SMB2 does not ask for a lock check when the file size is set. ksmbd
-> already did it for clients without the POSIX extensions. Is it intended
-> that these cases now fail on Linux clients too?
-I don't think we should extend the existing byte-range lock check to
-the cases you described. [MS-FSA] sections 2.1.5.15.1 and 2.1.5.15.5
-do not describe a byte-range lock check for FileAllocationInformation
-or FileEndOfFileInformation.
-
-Yonghun, could you leave ksmbd_vfs_truncate() unchanged in v3?
-I think we should consider removing the existing byte-range lock check
-in a separate patch.
-
-Thanks!
->
-> Thanks,
-> Ian
+Reviewed-by: Zhang Heng <zhangheng@kylinos.cn>
