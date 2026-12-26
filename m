@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798254904;
-	b=cwZEU+v4cQBioBkXeRWfMDrlBbBvFLOeSSiX6N96GFMAzqrSyV8vShnJZmJ9+fsOJonS
-	 8hkLrTM4enX9cb+xfoY+hMaDzNsiUqbnc9pmBf9C/rljEPD7Ro+7RQvww6VlWSz0EXuYS
-	 28meGbB8GOT/1ZZO/cEGAMtvwpSts1cBKKYPc8TDjtoPY9Tgae/TmhD0SlVO5dWZCimKk
-	 cjkQx/Oh+OV6brQxiwNq6Kv4xhddtNwNJi3Zm0tLtbMpeOdyWrvDiKUZxXxkKjyhZpyqU
-	 MOPgpOUFucNS+M6T3kGhlFvDE9IoGfI+XzEgWH10pz9VSVRc4zr5/CqK3zOUMWYNsaA==
+	t=1798254906;
+	b=SBuYcVf77lOpJ9NtGtiM5r1ayqmCWQLY2T04sY7EXhUaWzAvo1vY+70yjPQ/fWZY4a2k
+	 qBGBj2GBMOcmP2znHFxRrQ2K747cpoOGfR0uxm0O53bQDzZmyyBWgtJeGmKyKWDG+Ct8Z
+	 8VoJ9erbJBpmaL7MXFJ0icK6wpKQTcOhqutZpOtE0PzbF/gHc6p30kuAReSPcLFajJ95e
+	 ehZtENVm9FPWlTsj4UR4moSpUVpUGDWPqtZCEfsaxaqhvyeBz2s7lSP5Izn/uPkgQ+u3h
+	 fQ/JWBFnA8Bd+MoHgmIUCsSyk/GoTB6PLD1USX2D8w76OjCaQXs4etg8KOh4OUP+cpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798254904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798254906;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=zbTN6fYX1tJ4f3Lp3TO1b+2HpMjjG250dgtckqMXkN0=;
-	b=L8v4pVJGFoeKVuf1isxyTx1dtBAUY0B0g0U126bIG79KAeh/PX0wOTi5pOe5fGMZ9Kbs
-	 RU3bT5wMZw4hmLGljcZhFUIrapT/6wliSdZacUDFUNjV9fkVvw6zu+jG1xQtGIkPreq/c
-	 xj7uduWgj4pBDOTP0mqDGJpUUYarKN1jr2BwRV0KIyNBhtnDU6ofK19DGjF+JQ7yhTpwH
-	 4XHWNy+upn9QF4jm+lmq1D/E9uXwgIGfAhE1wgm7S/x/OTB8S7/rdnsvxEmxbd0wLjZCn
-	 EOHvNgcvyBm3bs1AQn1qL9UEpq2croyPWQXwkhAPE44KsRJAn2exw8W6kKCUj1kzESw==
+	bh=C6L2+6mF07OrL7itgJKtbOYK1mK0Fn2bQOr2nd6ZYME=;
+	b=B4H+3nzvlZC5UC7s/mf5FPIq64EHmPnLa90ZxbdxBLcZHj1pkBjglQvYbz6Iv/tY2WbE
+	 dM8LgchrKuXPFHaChP1bYqmmBSNOpN+oau6DsBfz9C0X+yyzWn7jvVsBEeRIU32jhi3JP
+	 pvdZsRXUeS2d45IMgphuGApCBPAuFrNpUSQzoBhtu69fZIkZxzpG1xpftX8g4Y/VzldcL
+	 nwllOR4lsAlUmJjCLAF357UsBpj76DDlnpcYWHwNZl9h7XCPkEfc129z6ZkNexXy1TQwE
+	 UEPo8QxlTYXaMItYNiJi81+84W5Vg7Y1iikLc8q0QroFwZ2t7It+zMwfzEcEdPr7+lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=r8szEJYk;
-	arc=none smtp.remote-ip=209.85.161.47
-Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=wnWGcBg9;
+	arc=none smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B08E4606A320
-	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 03:15:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B08E4606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D44F1606A321
+	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 03:15:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D44F1606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=r8szEJYk
-Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-7206decfbc3so2054246eaf.2
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:15:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=wnWGcBg9
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-86667bee4d4so2231930a34.2
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:15:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798254903; x=1798859703; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1798254905; x=1798859705; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zbTN6fYX1tJ4f3Lp3TO1b+2HpMjjG250dgtckqMXkN0=;
-        b=r8szEJYkMpMqKYRNHWybvLbj/7KXvv5hTxFqGwZNJUwaS3s46Qa2CwWEKSdIQ1sJ2j
-         FTlYNnGcPXevBH7q6/i14u464Zf6D3+GgW4Mgx5QTzOL5WUsbJfuql/CzvhNmN7KnaIR
-         IVR2M2VA/wKIx7S4/+3UgkvGKV2so8ajMpYDguOL8RGQHW5NkqqUx1Fjnt5dmF7+EagY
-         PTgw4R7Q2RnHEukmXau+UezwWNzJJJTalLf+DU1zouDH1CaR9ltGHOYRCZ1rFDO+vdq4
-         72khHoEzEROSdKp6F1QGunMDfnal39MR2xZuZm/dLGsKFuElEPLYB0gGTpljERRbErnR
-         +k3Q==
+        bh=C6L2+6mF07OrL7itgJKtbOYK1mK0Fn2bQOr2nd6ZYME=;
+        b=wnWGcBg9Dr37TWEYRzkO5h6tgyaHznQBEpCSjSHpnCksQwqSg1XLOabzgycEAGSa60
+         C/6dqLcYOpzO/yk3PKMNHpjDyirfNun3tHRjOvWLBxwnuWmVaM6N7gkwf7Y41/Z9yM+e
+         dxfkR1cZicoS5t6soUF64KSrPvE/FL3OlPc9/APdfAZ6a4XVtQ5tFLDfXNQIJT0l3+1X
+         8y8XpQ7FLICchYCGSACk/yErZdWjQCGi5sbDRK9KI2PptmDG15TJ5qAWRYBDjK0EbAhX
+         YYsbJKsq1n4UDxjnCkXwP9klWBBxfCzmtj6jNnhp5vNwSyFcxdfsFp1B+KlCbTfu+WfL
+         ++pg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798254903; x=1798859703;
+        d=1e100.net; s=20260707; t=1798254905; x=1798859705;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zbTN6fYX1tJ4f3Lp3TO1b+2HpMjjG250dgtckqMXkN0=;
-        b=bB3Z8yO+BhgtSjWDgRRvyCjF2oYVK7fNdcaAklMvE89kvwGDPL8r4FFsz3sNKcgBRb
-         JKyKoNWLPoww8jHU8UJLFq+5KCSzOPO7YT+K3QSpR+ijXL10e87CRtrNDz8ia/xlIG4r
-         28PNxkvMCpT03hfDGeRnUtit5oCgl4ma0qXOhpX/+LT/BoBtv2OoLuS86hj4JWVkrz2x
-         NxWzasv61cPavKhbNtMOJM52FLHLR+wPaaM6Nl3UhAlNI4Pe45f/TN+UUDIU2Bbx7cff
-         jqz7vT8lhbHhaVZri32DPvsT4TgDs7kPno8CVhzd+J6wP5ay5NHUTmwXJOxwfr77skHu
-         K1Hg==
-X-Gm-Message-State: AB4q+uGk5/PwZ3RD5huPFa+Ziq5uc9AGa782nsBwRQeOUvInyIgnflk0
-	eSklq/+SxDjf3cOQNsdGZUkmEeHR+UT64xhPzDu4bAFFhG3o0c0P//7SbbNxHV9sV2937bbE+IM
-	mjt6ZUXY=
-X-Gm-Gg: AZFdTZf0dmp9aUShBQLTo6Tn2YJowkbJEO3N/0/3vSMOqlqAJdKYOW9vJ1JMiO2B7oy
-	6y+vqpr5+CRNDygg/fFXp0ScNUb/n5KVzbsh/vHmA79GNESTX9MBDxNEdjGaqkWXaC/Q+zUJV/x
-	hXZ7IWqpt09/dX0M/58Ff7kZP68JryKNjOlN1OBJoRZ0kF/ISxtZxrza6owvZkJANSKUFlOoBHQ
-	GZ+UbFBJ/+U7T++i51XelkmPSE+3GsmJygfB/zM6b5/DtgvzhCvrTK9hpnN+pIM+ltzUygkVT2o
-	MkdUqt0AuUF1tOXJoiECiq2E7qyI3txJ0LDsKYJwhL39cW6ov7lJ9fNGtgH2GJVgSvir1R4dAAB
-	nuYsKeMOBfWyjeXpxW7v7GzwTOHqzb4SzZ4L6JVXAlnDed5qU6MTTr3TZI8j837ONCo5bGZlAib
-	g6MN/Jq8HPSpoqyvOKA1W1ABH8RvHhD8VqEA8SOW9cokQyLjBMnBJL2wNm/gSJhZrmz4E7s+h+W
-	MpW3ayOY/5Df48tbXrmEnUKTRJDKZ6Ak71Ib2xGY3Qo6KUEJ6HwG51PYcM3IGDZkJRcRhHN3Odv
-	KHPwOCWzn3Bz2NdgWAOC2KSXhTS4CKE+E3ANORcn/hF2povsL2VOQpl/167c+/2kK04QiGkHvLU
-	HZHH0ptRYRXlpg2J8GcagLqP/7soiCcadSszu75W6Pc3oMEOwzNAbhaHzvQ==
-X-Received: by 2002:a4a:eb98:0:b0:71a:fdba:b5a with SMTP id 006d021491bc7-73ac4b8e927mr7167562eaf.43.1798254902739;
-        Fri, 25 Dec 2026 19:15:02 -0800 (PST)
+        bh=C6L2+6mF07OrL7itgJKtbOYK1mK0Fn2bQOr2nd6ZYME=;
+        b=0q1DyMLQb01+4aIHJv6DY0yBoy8f3hYBrv3icLK2DPz2ev7t3EzoySCW5IOd4C2Sce
+         nP19MHdY3P21ysQzbV8CaWcNLbdk/p7/f0OHHXp/KBtLVi5KEqfM8V0zfW18xMZpf/gR
+         ekYXqKGq5HSiD3k3gHvGGDakHBPhLjhkm6zU4T8IR9pTrpp3DvOU2VA9oii9WPWR7nPS
+         Rv20vo9z/+JyC8WVLypq27IDsOuBuenBeoEk1rtfmmaBUpk2cwo5wFlH9GsrYXBeb0A8
+         hnhn+kWG5vBMCwpJG3KAYMlt2veb+ui6IHTKFUgi5LGAXB7ia1ayqZYwmnLwoCGhHvLc
+         7JsQ==
+X-Gm-Message-State: AB4q+uFMaXn1sCH8NRfaS1f0b+YXSsFcQfPjb0CBbAsysdOnzv06kVJI
+	CUedGZtIxqXsfaTzCr7YrWDhGZo9Gq1wlzyslOLexv0s+FbWoAFSROapCuNcsRO4NxMq1TsHKFO
+	AiedghWo=
+X-Gm-Gg: AZFdTZeqM6zeshBkobm01XZHZDE6MlwGMJPwf1qrrAbMVuvOtBrv4k+KoG4NPnHYX/N
+	V4ILKhQhR5qgIZ5xadkOXt0SoYZuHixyW7OF4SoX3G6GeEJi+3VPsbsDW2H5QDz5JjDIJYUbIPC
+	WYA3R0+qka4X/FzOFe8CLyw4pL9YtBTaRFKf60S06hI/wp3VhbecQWghzImAoK4DiMPQFCtYgG5
+	fqguMIZw1X+MA32lJuiEsaeSYOWXxeSA88+r8cn2jnEH/vr8vZFPWBcn9Nugzbd6mMBRET1qJ/J
+	Ii1PWXuRg3CsJXuJiR10WLZFyubFMiv40Z3j+NlKsear0BNzHGN/kcDsi4ENGpWYMu1LvWIupV5
+	eDv84FD4BjjeGvvlt5vwcgFv07zuxl28VdVxdik/KOLN5Mf6vtjO0LGbfqoI4sbNGWsDjpYM+sJ
+	eHGy7KDWBVs3/Ya0/lao101XAva35L71hZVE01RwqIV9m8X685OgzytYp/jA6sX/NzPqQZefnqJ
+	JxA+3e2yxIBg8afa4Rlysxf0T1sJOhILtfcmBY6ixV1HNy3/4q12EP/2ILxnc15FZUpFFE/t6gM
+	yFW0czqSj45bntwBTARI5XD9k5eZDE9cFvpg32OHxkqZ+nFbP6wg3SY/ZRLroBdDEopnxr66zjs
+	9sBJuSUXcw0EozRtNQAfAOmwWIt5NIaEIMx54/VSBVeUszW9/KJ6EI57gng==
+X-Received: by 2002:a05:6830:4388:b0:866:5662:43e5 with SMTP id 46e09a7af769-8668403a184mr11195562a34.18.1798254904933;
+        Fri, 25 Dec 2026 19:15:04 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866689ddabdsm16958206a34.24.2026.12.25.19.15.01
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866689ddabdsm16958206a34.24.2026.12.25.19.15.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 19:15:02 -0800 (PST)
+        Fri, 25 Dec 2026 19:15:03 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 7.3.y 14/21] io_uring/waitid: hash requests that wait for a specific pid
-Date: Sat, 26 Dec 2026 03:14:26 +0000
-Message-ID: <20261226031434.3144574-15-axboe@kernel.dk>
+Subject: [PATCH 7.3.y 15/21] io_uring: flush deferred completions in io_req_post_cqe32()
+Date: Sat, 26 Dec 2026 03:14:27 +0000
+Message-ID: <20261226031434.3144574-16-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261226031434.3144574-1-axboe@kernel.dk>
 References: <20261226031434.3144574-1-axboe@kernel.dk>
@@ -100,351 +100,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit d245d78696c9d01c7c5931510788eae9c486f367 upstream.
+Commit 90101b16b003beeddf4376b6453660b834656513 upstream.
 
-Each waitid request has its own entry on the ->wait_chldexit waitqueue
-of the task, and a child changing state runs the callback of every one
-of them. With a request pending for each of N children, that's N
-callbacks per exiting child, run with the waitqueue lock held and
-interrupts disabled.
+Unlike io_req_post_cqe(), io_req_post_cqe32() does not flush
+ctx->submit_state.compl_reqs before posting an auxiliary 32-byte CQE.
+If earlier deferred completions are queued on compl_reqs during the same
+task_work run, CQEs posted through io_req_post_cqe32() (and
+io_req_post_cqe32_overflow()) can overtake them and be observed out of
+order.
 
-Have requests that wait for a specific pid share a single waitqueue
-entry, and hash them on the pid they wait for. A child changing state
-then only looks at the requests waiting for it. A hashed request is
-linked into its bucket with the waitqueue entry it already has, hence
-the request doesn't grow.
+Flush ctx->submit_state.compl_reqs before posting, matching
+io_req_post_cqe().
 
-With 16,000 long running children and a request by pid for each, a job
-server churning short lived jobs goes from 1,900 to 27,000 jobs/sec.
-With 32 such servers in one process it goes from not making progress
-to 64,000 jobs/sec.
-
-Fixes: f31ecf671ddc ("io_uring: add IORING_OP_WAITID support")
+Fixes: ac479eac22e8 ("io_uring: add mshot helper for posting CQE32")
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- include/linux/io_uring_types.h |   1 +
- io_uring/io_uring.c            |   1 +
- io_uring/waitid.c              | 219 ++++++++++++++++++++++++++++++---
- 3 files changed, 205 insertions(+), 16 deletions(-)
+ io_uring/io_uring.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
-index 61d4a9e3549e..06c5b27d1594 100644
---- a/include/linux/io_uring_types.h
-+++ b/include/linux/io_uring_types.h
-@@ -472,6 +472,7 @@ struct io_ring_ctx {
- 	struct list_head	cq_overflow_list;
- 
- 	struct hlist_head	waitid_list;
-+	struct list_head	waitid_pids;
- 
- #ifdef CONFIG_FUTEX
- 	struct hlist_head	futex_list;
 diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index c46fe01cdadc..f5e5bc4409a2 100644
+index f5e5bc4409a2..180f61938769 100644
 --- a/io_uring/io_uring.c
 +++ b/io_uring/io_uring.c
-@@ -286,6 +286,7 @@ static __cold struct io_ring_ctx *io_ring_ctx_alloc(struct io_uring_params *p)
- 	mutex_init(&ctx->tctx_lock);
- 	ctx->submit_state.free_list.next = NULL;
- 	INIT_HLIST_HEAD(&ctx->waitid_list);
-+	INIT_LIST_HEAD(&ctx->waitid_pids);
- 	xa_init_flags(&ctx->zcrx_ctxs, XA_FLAGS_ALLOC);
- #ifdef CONFIG_FUTEX
- 	INIT_HLIST_HEAD(&ctx->futex_list);
-diff --git a/io_uring/waitid.c b/io_uring/waitid.c
-index de130a586141..91d569b8eae4 100644
---- a/io_uring/waitid.c
-+++ b/io_uring/waitid.c
-@@ -7,6 +7,7 @@
- #include <linux/fs.h>
- #include <linux/file.h>
- #include <linux/compat.h>
-+#include <linux/hash.h>
- #include <linux/io_uring.h>
+@@ -966,6 +966,9 @@ bool io_req_post_cqe32(struct io_kiocb *req, struct io_uring_cqe cqe[2])
+ 	struct io_ring_ctx *ctx = req->ctx;
+ 	bool posted;
  
- #include <uapi/linux/io_uring.h>
-@@ -31,16 +32,196 @@ struct io_waitid {
- 	struct wait_queue_head *head;
- 	struct siginfo __user *infop;
- 	struct waitid_info info;
-+	bool hashed;
- };
++	if (!wq_list_empty(&ctx->submit_state.compl_reqs))
++		__io_submit_flush_completions(ctx);
++
+ 	lockdep_assert(!io_wq_current_is_worker());
+ 	lockdep_assert_held(&ctx->uring_lock);
  
-+/*
-+ * Requests that wait for a specific pid share a single entry on the
-+ * ->wait_chldexit waitqueue and are hashed on that pid, so that a child
-+ * changing state only looks at the requests waiting for it, rather than
-+ * run a callback for every pending request. A hashed request is linked into
-+ * its bucket with its own waitqueue entry, which is otherwise unused. There's
-+ * one of these per waitqueue that the requests of a ring wait on.
-+ *
-+ * ->list and ->nr are protected by ->uring_lock, the hash table by the
-+ * waitqueue lock.
-+ */
-+struct io_waitid_pids {
-+	struct list_head	list;
-+	struct wait_queue_entry	wqe;
-+	struct wait_queue_head	*head;
-+	struct list_head	*hash;
-+	unsigned int		hash_bits;
-+	unsigned int		nr;
-+};
-+
-+#define IO_WAITID_HASH_MIN_BITS	6
-+#define IO_WAITID_HASH_MAX_BITS	16
-+
-+static void io_waitid_wake(struct io_kiocb *req);
-+
-+static struct list_head *io_waitid_pids_bucket(struct io_waitid_pids *wp,
-+						struct pid *pid)
-+{
-+	return &wp->hash[hash_ptr(pid, wp->hash_bits)];
-+}
-+
-+/* all tasks that may issue or complete a request share this */
-+static struct wait_queue_head *io_waitid_head(struct io_kiocb *req)
-+{
-+	return &req->tctx->task->signal->wait_chldexit;
-+}
-+
-+static int io_waitid_pids_wake(struct wait_queue_entry *wait,
-+			       unsigned int mode, int sync, void *key)
-+{
-+	struct io_waitid_pids *wp = container_of(wait, struct io_waitid_pids, wqe);
-+	struct task_struct *p = key;
-+	struct pid *pid = task_pid(p);
-+	struct wait_queue_entry *wqe, *tmp;
-+
-+	list_for_each_entry_safe(wqe, tmp, io_waitid_pids_bucket(wp, pid), entry) {
-+		struct wait_opts *wo = container_of(wqe, struct wait_opts, child_wait);
-+		struct io_waitid_async *iwa = container_of(wo, struct io_waitid_async, wo);
-+
-+		if (wo->wo_pid != pid)
-+			continue;
-+		if (!pid_child_should_wake(wo, p))
-+			continue;
-+		list_del_init(&wqe->entry);
-+		io_waitid_wake(iwa->req);
-+	}
-+	return 0;
-+}
-+
-+static struct list_head *io_waitid_pids_alloc_hash(unsigned int bits)
-+{
-+	struct list_head *hash;
-+	unsigned int i;
-+
-+	hash = kvmalloc_array(1U << bits, sizeof(*hash), GFP_KERNEL_ACCOUNT);
-+	if (hash) {
-+		for (i = 0; i < (1U << bits); i++)
-+			INIT_LIST_HEAD(&hash[i]);
-+	}
-+	return hash;
-+}
-+
-+/* double the table if there are more requests than buckets, best effort */
-+static void io_waitid_pids_grow(struct io_waitid_pids *wp)
-+{
-+	unsigned int i, bits = wp->hash_bits + 1;
-+	struct list_head *hash, *old;
-+
-+	if (wp->nr <= (1U << wp->hash_bits) || bits > IO_WAITID_HASH_MAX_BITS)
-+		return;
-+	hash = io_waitid_pids_alloc_hash(bits);
-+	if (!hash)
-+		return;
-+
-+	spin_lock_irq(&wp->head->lock);
-+	for (i = 0; i < (1U << wp->hash_bits); i++) {
-+		struct wait_queue_entry *wqe, *tmp;
-+
-+		list_for_each_entry_safe(wqe, tmp, &wp->hash[i], entry) {
-+			struct wait_opts *wo;
-+
-+			wo = container_of(wqe, struct wait_opts, child_wait);
-+			list_move(&wqe->entry,
-+				  &hash[hash_ptr(wo->wo_pid, bits)]);
-+		}
-+	}
-+	old = wp->hash;
-+	wp->hash = hash;
-+	wp->hash_bits = bits;
-+	spin_unlock_irq(&wp->head->lock);
-+	kvfree(old);
-+}
-+
-+static struct io_waitid_pids *io_waitid_pids_find(struct io_kiocb *req)
-+{
-+	struct wait_queue_head *head = io_waitid_head(req);
-+	struct io_waitid_pids *wp;
-+
-+	lockdep_assert_held(&req->ctx->uring_lock);
-+
-+	list_for_each_entry(wp, &req->ctx->waitid_pids, list) {
-+		if (wp->head == head)
-+			return wp;
-+	}
-+	return NULL;
-+}
-+
-+/* returns false on failure, the request then uses an entry of its own */
-+static bool io_waitid_pids_get(struct io_kiocb *req)
-+{
-+	struct io_waitid_pids *wp;
-+
-+	wp = io_waitid_pids_find(req);
-+	if (wp)
-+		goto found;
-+
-+	wp = kzalloc_obj(*wp, GFP_KERNEL_ACCOUNT);
-+	if (!wp)
-+		return false;
-+	wp->hash_bits = IO_WAITID_HASH_MIN_BITS;
-+	wp->hash = io_waitid_pids_alloc_hash(wp->hash_bits);
-+	if (!wp->hash) {
-+		kfree(wp);
-+		return false;
-+	}
-+	wp->head = io_waitid_head(req);
-+	init_waitqueue_func_entry(&wp->wqe, io_waitid_pids_wake);
-+	list_add(&wp->list, &req->ctx->waitid_pids);
-+	add_wait_queue(wp->head, &wp->wqe);
-+found:
-+	wp->nr++;
-+	io_waitid_pids_grow(wp);
-+	return true;
-+}
-+
-+static void io_waitid_pids_put(struct io_kiocb *req)
-+{
-+	struct io_waitid_pids *wp = io_waitid_pids_find(req);
-+
-+	if (WARN_ON_ONCE(!wp) || --wp->nr)
-+		return;
-+	remove_wait_queue(wp->head, &wp->wqe);
-+	list_del(&wp->list);
-+	kvfree(wp->hash);
-+	kfree(wp);
-+}
-+
- static void io_waitid_free(struct io_kiocb *req)
- {
-+	struct io_waitid *iw = io_kiocb_to_cmd(req, struct io_waitid);
- 	struct io_waitid_async *iwa = req->async_data;
- 
-+	if (iw->hashed)
-+		io_waitid_pids_put(req);
- 	put_pid(iwa->wo.wo_pid);
- 	io_req_async_data_free(req);
- }
- 
-+static void io_waitid_arm(struct io_kiocb *req)
-+{
-+	struct io_waitid *iw = io_kiocb_to_cmd(req, struct io_waitid);
-+	struct io_waitid_async *iwa = req->async_data;
-+	struct io_waitid_pids *wp;
-+
-+	iw->head = io_waitid_head(req);
-+	if (!iw->hashed) {
-+		add_wait_queue(iw->head, &iwa->wo.child_wait);
-+		return;
-+	}
-+
-+	wp = io_waitid_pids_find(req);
-+	spin_lock_irq(&iw->head->lock);
-+	list_add(&iwa->wo.child_wait.entry,
-+		 io_waitid_pids_bucket(wp, iwa->wo.wo_pid));
-+	spin_unlock_irq(&iw->head->lock);
-+}
-+
- static bool io_waitid_compat_copy_si(struct io_waitid *iw, int signo)
- {
- 	struct compat_siginfo __user *infop;
-@@ -230,8 +411,7 @@ static void io_waitid_cb(struct io_tw_req tw_req, io_tw_token_t tw)
- 		/* Don't retry if cancel found it meanwhile */
- 		ret = -ECANCELED;
- 		if (!(atomic_read(&iw->refs) & IO_WAITID_CANCEL_FLAG)) {
--			iw->head = &current->signal->wait_chldexit;
--			add_wait_queue(iw->head, &iwa->wo.child_wait);
-+			io_waitid_arm(req);
- 			ret = __do_wait(&iwa->wo);
- 			if (ret == -ERESTARTSYS) {
- 				/* retry armed, drop our ref */
-@@ -246,19 +426,10 @@ static void io_waitid_cb(struct io_tw_req tw_req, io_tw_token_t tw)
- 	io_req_task_complete(tw_req, tw);
- }
- 
--static int io_waitid_wait(struct wait_queue_entry *wait, unsigned mode,
--			  int sync, void *key)
-+/* called with the waitqueue lock held and the request off the waitqueue */
-+static void io_waitid_wake(struct io_kiocb *req)
- {
--	struct wait_opts *wo = container_of(wait, struct wait_opts, child_wait);
--	struct io_waitid_async *iwa = container_of(wo, struct io_waitid_async, wo);
--	struct io_kiocb *req = iwa->req;
- 	struct io_waitid *iw = io_kiocb_to_cmd(req, struct io_waitid);
--	struct task_struct *p = key;
--
--	if (!pid_child_should_wake(wo, p))
--		return 0;
--
--	list_del_init(&wait->entry);
- 
- 	/*
- 	 * Cancel or issue is in progress. Leave ->head alone, so that whoever
-@@ -266,13 +437,27 @@ static int io_waitid_wait(struct wait_queue_entry *wait, unsigned mode,
- 	 * before it can complete and free it.
- 	 */
- 	if (atomic_fetch_inc(&iw->refs) & IO_WAITID_REF_MASK)
--		return 1;
-+		return;
- 
- 	/* pairs with the smp_load_acquire() in io_waitid_remove_wq() */
- 	smp_store_release(&iw->head, NULL);
- 
- 	req->io_task_work.func = io_waitid_cb;
- 	__io_req_task_work_add(req, IOU_F_TWQ_IN_WAKE);
-+}
-+
-+static int io_waitid_wait(struct wait_queue_entry *wait, unsigned mode,
-+			  int sync, void *key)
-+{
-+	struct wait_opts *wo = container_of(wait, struct wait_opts, child_wait);
-+	struct io_waitid_async *iwa = container_of(wo, struct io_waitid_async, wo);
-+	struct task_struct *p = key;
-+
-+	if (!pid_child_should_wake(wo, p))
-+		return 0;
-+
-+	list_del_init(&wait->entry);
-+	io_waitid_wake(iwa->req);
- 	return 1;
- }
- 
-@@ -288,6 +473,7 @@ int io_waitid_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe)
- 	if (unlikely(!iwa))
- 		return -ENOMEM;
- 	iwa->req = req;
-+	iw->hashed = false;
- 
- 	iw->which = READ_ONCE(sqe->len);
- 	iw->upid = READ_ONCE(sqe->fd);
-@@ -329,12 +515,13 @@ int io_waitid(struct io_kiocb *req, unsigned int issue_flags)
- 	 * iw->head is valid under the ring lock, and as long as the request
- 	 * is on the waitid_list where cancelations may find it.
- 	 */
--	iw->head = &current->signal->wait_chldexit;
- 	hlist_add_head(&req->hash_node, &ctx->waitid_list);
- 
- 	init_waitqueue_func_entry(&iwa->wo.child_wait, io_waitid_wait);
- 	iwa->wo.child_wait.private = req->tctx->task;
--	add_wait_queue(iw->head, &iwa->wo.child_wait);
-+	if (iwa->wo.wo_type == PIDTYPE_PID && iwa->wo.wo_pid)
-+		iw->hashed = io_waitid_pids_get(req);
-+	io_waitid_arm(req);
- 
- 	ret = __do_wait(&iwa->wo);
- 	if (ret == -ERESTARTSYS) {
 -- 
 2.55.0
 
