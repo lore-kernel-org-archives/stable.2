@@ -1,78 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798309284;
-	b=24uJ4XEtUPDNmWi7CYDrD+XoAFI0vB1Xl0Edc+PQxXEb9MgGka5kuEW2jLCCEezjJncO
-	 7AhJuM7HJhiZa/qK9f/vMdOl1R1zaH1iRmb7GtYfcVSf7sitXH3DNdnOINk4i6BlmY05U
-	 4/4EozL3OfifjZkU0zfkJNLQOqmoDIMMalDt/etQjK2tsu49dqzF0or5cg2QmweukJ7fc
-	 XCcIP7eRKGRfgtHK34lhh2lXo+4bobeP8HZCE2lTLYtilgqnNZSHos2zLLMEtRf06PLV1
-	 lRTyKwaRqj2BKF1CPi7ysuuABd9gfl6P57cAiSninxPY1DbFhBB2uMPfd04T65Hh7dw==
+	t=1798309804;
+	b=ijyYv+vEDG4B6FDYO8NChhQYWXbmNj5TnyykS6LFCLpmIKZzNv7CW/xrscmT52ODFDeQ
+	 avCBeqvgYEz053CBdtUyvu6B1uoLzV9YAEFiM66Crz6m4fOD1QeLhLOff4TqESM+H8HZK
+	 apdlYj8UOa3KiI4HSCGaKx1Z7cVdvVH4PziPMgVyewcSiAxlPhstnljT61F583j6Te33S
+	 YR3kG+AzsnHb2DmnyCqPPFCmdxqY0A98qTHs6OJcBDpVIZ2BB7hz03ULR0ayXF1wkUZRn
+	 xQ/KJMoMOo3S3CO7Rn+vqokcD6w8QyhLhZeYTq5H4pkYXUVpfGkc8Vj04W7EtejJpwA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798309284;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=c1/vlSolCql5ck3JDDADsVyc7swdbQQ6bd0ajvDrf3w=;
-	b=k4L4DpwSTaHFMjVDA+Opa7mB4Ti/7agZdj7fk3qT8vSC3RIsOqERgk6+Qy7msCo2yyNg
-	 2l+9hGNM84FEcLQMd4wgcdL41PN/Ly772uaDmiKmDAfvUxQnQlSWSEQjXJBf/KRNiAc9Z
-	 l9Ur61mEFFcN+S+h68ToPoues0z3qh/IzfX66j0XgW/502gkFqJFxsF99LcCqi8JDtLKo
-	 iIRfAQK7hjXKvQcVNpxty89EQZGpemBfXf7I9keCQpYjaRr1SgrxscOKLMjz4R/PmY5Xq
-	 7ccHV4YwsBCYGnmHJYBxkDfnfOU67nkQCkztBvKUpusmh7n2jc0PM7UCWWhE15iHehg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798309804;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=oC5TT0B7Wxe/xQ/ZOfsd4l259mJR2tSj++uQS/azxcQ=;
+	b=wHCX6DkQh3Ju9PMyjmXRdZij64X+14PhdN/cxo+9Z5jUVyGODLSJlFIAEXdctiYlfgWy
+	 SNL8AF84csNOa04TteRE7YPacrqqYubjyUtnwGcOwvmNCNRLEJTg9xORLb02sMRFZ6BvD
+	 0AQGEovQHd2ZnO7UX0oFLUUlJuuazz3EVRgQ0xFZwRzNUoZDXPRrYA+N6kkUhyaiHEOEN
+	 DOZ8IWoyeSGIm9tFRDzGFgHhahJZdslIJN3Sq5zlBoZuPjeS/KIjYIkbEXsNtcIJtvwAD
+	 L3ZSjHzUsRcZGyHjJaqU5FF67Rw5qVEa/mBiRQ8fUbJrQDx6fLBH0TISzX38ayH9kaA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RKN02WIR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzAfc70u;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE2E606A31A;
-	Sat, 26 Dec 2026 18:21:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AFFF606A31A;
+	Sat, 26 Dec 2026 18:30:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RKN02WIR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzAfc70u
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798309284;
-	b=RjrfpOUzt1tJZp8V27EfelPWByweIlmG9vImp1Vk6Ci/jni1huU1dUanf1p//RVYjDjh
-	 VaRs9oQjmJV9IluVISuv3eM2QgiJ0m3huBOIvx8lT6S/o6QH/41Njg87KanRCcXE3wuT8
-	 tQEgZlb2DamNuCY7uGOGkf1kk2PJ+A4nBxaHaumPTzFYSli9fFqGqVFPiT1rfwvCcZnyT
-	 P0xdiwN2wu5uSMb7AFIsae55aftbSgYNtNDOwZ2VFNkVOcJ3tzZxX6ltokRg1sbyIyC72
-	 A+7WA9DVperS8vPJ7s4bfY8W6RcTU0KvebrkVz96mP3amkSBL6OgFLH7OE0GEWSGWbw==
+	t=1798309804;
+	b=Io45QA/YhCf99KSYxqTq1vtFCCjyXmNrJqQB3SN5z91Tkv3sKnirvC9DTKnx+e4cOwxX
+	 TqZbPMNIP8R46wQe98n80IuVPCF8hmmue2dPqJcfBnozFznQ0pKsLKPl3DOx1avUmBu4k
+	 esIB4U66q7fpahqP3YH1HJX/COp3q265G1kcRTJJ6MHpOgBfc0fyLnBp4dLziS6hBjWuJ
+	 d9rohtGFrU+dAEq7NulThlWrgZDgz8Vh4Tk72oTSU81Z7C0sj3DLo6B22OJJ99dEVsCkG
+	 9g5TKPBRTKIjC//Z+sWFgA9rpIkcZOUwEhOIEyoln8QK7OFym2RS89oniQb2q0zCnuw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798309284;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=c1/vlSolCql5ck3JDDADsVyc7swdbQQ6bd0ajvDrf3w=;
-	b=NuxdMVsU24MiRHJgiBS++sANyvTWm6BQnnGWdHevWCpmlI/MkgOqjLX69UYH2EIHpPrt
-	 hMrqxaCbmajNYvVlk8g1PsaaMroXj4YVp14wFvJj36Z6Na1caeWIbJxgsXdIaZgSeBwa1
-	 LlR0NCIrYwnGDZiM//RzeelB6xruJc4Y65wl/c670PR9Ftvkdwi0q1e/SYcCahlqr9JlC
-	 Lgmkse56cyasceuKhiKODlD/SYBqmTnebokthSKM1Ka12NxSQ0bEAAUadxIDzTvqqSEN/
-	 C5fPkmcvevc24bUy3/gUm4Knz8xRYQn5VO2+sB/XmdOBuq+Swnb09Oe6tOWFC8v4x5A==
+	c=relaxed/relaxed; t=1798309804;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=oC5TT0B7Wxe/xQ/ZOfsd4l259mJR2tSj++uQS/azxcQ=;
+	b=JeYzXa2CzegRVvTA1Xsy/6DGPDBFuM4RoNPJXJ6z93BdSss0pdScj9fLwJfQUQrON9aO
+	 DP6hAkvH/mqNpK/aK96zrPNhg9NXi2WCRBFIl1ztbHCQxefKdU9OlnDtwWL/sOlrvGyvu
+	 h4/gXSrncgrZhpkYy3xlzmgylkM1eD3CIgui4MevH/fmZOTEmZLaGlvt86bCjZbXYV+bo
+	 DRoSph/g6CqJmoKT89qcDxkXOj9jsPlFbVmggnvIio9cEqbQ5FEICMSYRvoeLoIs4AzWh
+	 +vl7NogSUYUJWhUncTtO/u9xkSiBSCQPXnhzlUrxDB1faNm9uJNcRC7DzZqLdWss9BQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A672B1F000D9;
-	Sat, 26 Dec 2026 18:21:23 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 71C1F1F000D9;
+	Sat, 26 Dec 2026 18:30:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798309284;
-	bh=c1/vlSolCql5ck3JDDADsVyc7swdbQQ6bd0ajvDrf3w=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=RKN02WIRbKuUeKB4/ErKk/WyYfi/4choVigCzmg5uiGVFtozmwKOjpDmNcbUnaOQP
-	 05lPvbnkjwjudruRBM6VgKG6a32z0wPLf676//bQj6AbpB1LtQjKU0UgFT/tuWqliZ
-	 HsHcoSGwtSHgnqwddWzBv1SQPPMmRiHF57OrdeQxaMYJGJLOrQlKVGAiqc2jTSJEnE
-	 JWEZVBXS8uPDBb1sUoSOQ3PoMFanNKwAqj9/NtNtWE8/VZhF+8XDYk5/5aS6h0CbTR
-	 qSEf8U1UrGGLaUKOo/jRQIu6YAJFXfqczko/o/nKDaXSjeBJRSXZ2kmGC05ADqaJYp
-	 lBfymNICy2enw==
+	s=k20260515; t=1798309804;
+	bh=oC5TT0B7Wxe/xQ/ZOfsd4l259mJR2tSj++uQS/azxcQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=fzAfc70ug+tukH1I5+gWPM5MG9pcs5Jhm6vcR64d7sSU8wharpI0KiLCcw72LEL/a
+	 l3nIbmErCSuRKxFAB0QL1AM93VsuxNJ5WMs0BkFsOmMgBVx416G01H1X+YHe1/VrzG
+	 pqtGX7YNHYQEFPhgXF7khsjvf/X/HA6Pl+F+x1C1DbW92H7TevPw5KQkS0wQCs4/E/
+	 5DtAVgHZL9/oDwnxI+8pIgWt4xSviQwu1DAi14y2Qc+pz5z0jPT/yc8vUaRS+qvh+U
+	 hYQXWljqq+ahCi6URF4pBVcj6hq2DuGE7NyC4vvQxvdoBm8+5CfZCQ2jIjbQ360u4o
+	 AeQwbJKXN9dnQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 33B5257DE7;
-	Sat, 26 Dec 2026 18:21:23 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C97F357DF4;
+	Sat, 26 Dec 2026 18:30:02 +0000 (UTC)
 From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 02:21:21 +0800
-Subject: [PATCH v2] drm/msm/a2xx: Guard GPUMMU invalidation with runtime PM
+Subject: [PATCH v2 0/2] soc: qcom: spm: Fix regulator init divide-by-zero
+ and v1.1 voltage error handling
+Date: Sun, 27 Dec 2026 02:29:59 +0800
+Message-Id: <20261227-lumia-07-qcom-spm-fixes-v2-0-777c60a4705f@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,137 +85,68 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-lumia-04-a2xx-gpummu-pm-v2-1-5f4bacd19114@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAKAFMGsC/3WNQQ6CMBBFr0K6dgwzgBBX3sOwKKXAGApNSwmGc
- HcB3bp8yf/vrcJrx9qLe7QKp2f2PA470CUSqpNDq4HrnQXFdEOKc+iDYQlxCpKWBVobjAlgDaB
- EJJXUMpGV2N/W6YaX0/wsv+xD9dJqOnTHomM/je59pmc8dr8K/a/MCAiFpqZOM8yLJnu0RnJ/V
- aMR5bZtH/fuLMTQAAAA
-X-Change-ID: 20261207-lumia-04-a2xx-gpummu-pm-1a112c3da3ab
-To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: Sean Paul <sean@poorly.run>, linux-kernel@vger.kernel.org, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- Akhil P Oommen <akhilpo@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- freedreno@lists.freedesktop.org, Jessica Zhang <jesszhan0024@gmail.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, stable@vger.kernel.org, 
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKcHMGsC/4WNTQ6CMBCFr0K6dkw7/Ikr72FYYBlgDKXYAtEQ7
+ m7BA7j88r733io8OSYvrtEqHC3s2Q4B8BQJ3VVDS8B1YIESM4WYQz8brkDm8NLWgB8NNPwmD3G
+ CcSZ1jpSgCO3R0RGE8r38sZ8fT9LTPrcbHfvJus9xvajd+/+yKJCgdHop0jrDptC31lTcn4Mly
+ m3bvkRJw+jQAAAA
+X-Change-ID: 20261227-lumia-07-qcom-spm-fixes-342360c72e42
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>, 
+ linux-arm-msm@vger.kernel.org, stable@vger.kernel.org, 
  Bin Kong <0x200kb@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798309282; l=3878;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798309801; l=1908;
  i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
- bh=RmDnyBgKJoVswq4omV6dfgD7oId6f7FQidoWcXrVwno=;
- b=NjCGsewR27TI4wkmQwEvIFymYHYl7ys3spJjq8EhHhoVPnKo4PAgCG97EOagLwfd14GhIAd90
- KnYthxXnFTRDdR95qBCCeLn0iAp4CCoaW8EL2TZFj1TjFA9PQGqjFYR
+ bh=pWULGzrvSkwVNpxwGzQO55pvVheakqU+t4s43ekRjsQ=;
+ b=iExaMCQn9l7xUKtOSyK+JzJmEuUKU8aHeANnuZlMFrg3udRqdGuclt8tzoPMxPSbUcQn4CIHt
+ XVSPFYV8Jo3BtAT2bz8GAdos7OgfghB6qpVacKYsgIEib64QvfzXu49
 X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
  pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
 X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
  auth_id=1779
 X-Original-From: Bin Kong <0x200kb@gmail.com>
 Reply-To: 0x200kb@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Bin Kong <0x200kb@gmail.com>
-
-a2xx_gpummu_map() and a2xx_gpummu_unmap() write REG_A2XX_MH_MMU_INVALIDATE
-unconditionally. When GEM buffers are mapped or unmapped before
-a2xx_hw_init() runs or while the GPU is runtime suspended, the GPU clocks
-are off and the unclocked AHB register write triggers a bus abort.
-
-Guard the TLB invalidation with pm_runtime_get_if_active() and
-pm_runtime_put(). Using pm_runtime_get_if_active() ensures TLB flushes
-still execute while the GPU remains RPM_ACTIVE during its autosuspend
-delay window, while safely skipping the register write when runtime
-suspended (since a2xx_hw_init() unconditionally invalidates the entire
-MMU on resume).
-
-Tested on Nokia Lumia 1020 (MSM8960v3 / Adreno 225, chip_id 0x02020506)
-running Sway (WLR_RENDERER=gles2), es2gears_wayland, and mpv --vo=gpu.
-
-Fixes: c2052a4e5c99 ("drm/msm: implement a2xx mmu")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Kong <0x200kb@gmail.com>
----
 Base: linux-next (next-20261221)
 
-Tool disclosure: an AI coding assistant assisted with investigating the
-Adreno 225 bring-up and drafting this patch; the fix was verified on real
-MSM8960v3 / Adreno 225 hardware (Nokia Lumia 1020 RM-875) running Linux
-6.12 and rebased onto linux-next (next-20261221).
+Two bug fixes for the SAW2 v1.1 voltage regulator path in drivers/soc/qcom/spm.c:
+1. Remove a bogus DIV_ROUND_UP() with rdesc->uV_step == 0 in
+   spm_register_regulator() that divides by zero before
+   linear_range_get_selector_high() initializes drv->volt_sel.
+2. Mask SPM_REG_STS1 with SPM_VCTL_VLVL in smp_set_vdd_v1_1(), revert
+   the SAW voltage registers on timeout so hardware stays in sync with
+   drv->volt_sel, propagate -ETIMEDOUT errors back to callers, and
+   preserve probe success when the target CPU is offline (-ENXIO).
+
+Tool disclosure: an AI coding assistant assisted with investigating
+MSM8960 SAW2 v1.1 regulator failures and drafting these patches; both
+fixes were verified on real MSM8960 hardware (Nokia Lumia 1020 RM-875)
+running Linux 6.12 and rebased onto linux-next (next-20261221).
+
 ---
 Changes in v2:
-- Use pm_runtime_get_if_active() instead of pm_runtime_get_if_in_use() so
-  TLB invalidations are not skipped during the autosuspend delay window
-  while the GPU is still RPM_ACTIVE with usage_count == 0.
-- Replace pm_runtime_mark_last_busy() + deprecated
-  pm_runtime_put_autosuspend() with pm_runtime_put().
-- Link to v1: https://patch.msgid.link/20261227-lumia-04-a2xx-gpummu-pm-v1-1-8e2fd45178f5@gmail.com
+- Patch 1: unchanged.
+- Patch 2:
+  - Revert SPM_REG_VCTL, SPM_REG_PMIC_DATA_0, and SPM_REG_PMIC_DATA_1 to
+    their pre-call values on timeout in smp_set_vdd_v1_1() so the SAW
+    registers remain in sync with the rolled-back drv->volt_sel.
+  - Handle -ENXIO from spm_set_voltage() in spm_register_regulator()
+    when the target CPU is offline (e.g. maxcpus=1), keeping init_sel
+    cached without failing probe or breaking cpuidle registration.
+- Link to v1: https://patch.msgid.link/20261227-lumia-07-qcom-spm-fixes-v1-0-1c5895d62f9c@gmail.com
+
 ---
- drivers/gpu/drm/msm/adreno/a2xx_gpummu.c | 25 +++++++++++++++++++------
- 1 file changed, 19 insertions(+), 6 deletions(-)
+Bin Kong (2):
+      soc: qcom: spm: Remove bogus DIV_ROUND_UP() with zero uV_step
+      soc: qcom: spm: Mask STS1 VLVL and propagate v1.1 voltage errors
 
-diff --git a/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c b/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c
-index e2225c5ba..508adea89 100644
---- a/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c
-+++ b/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c
-@@ -2,6 +2,7 @@
- /* Copyright (c) 2018 The Linux Foundation. All rights reserved. */
- 
- #include <linux/dma-mapping.h>
-+#include <linux/pm_runtime.h>
- 
- #include "msm_drv.h"
- #include "msm_mmu.h"
-@@ -28,6 +29,22 @@ static void a2xx_gpummu_detach(struct msm_mmu *mmu)
- {
- }
- 
-+static void a2xx_gpummu_invalidate(struct a2xx_gpummu *gpummu)
-+{
-+	struct device *dev = &gpummu->gpu->pdev->dev;
-+
-+	/*
-+	 * Avoid touching GPU AHB registers before hw_init or while runtime
-+	 * suspended; a2xx_hw_init() invalidates the entire MMU on resume.
-+	 */
-+	if (pm_runtime_get_if_active(dev) > 0) {
-+		gpu_write(gpummu->gpu, REG_A2XX_MH_MMU_INVALIDATE,
-+			  A2XX_MH_MMU_INVALIDATE_INVALIDATE_ALL |
-+			  A2XX_MH_MMU_INVALIDATE_INVALIDATE_TC);
-+		pm_runtime_put(dev);
-+	}
-+}
-+
- static int a2xx_gpummu_map(struct msm_mmu *mmu, uint64_t iova,
- 			   struct sg_table *sgt, size_t off, size_t len,
- 			   int prot)
-@@ -53,9 +70,7 @@ static int a2xx_gpummu_map(struct msm_mmu *mmu, uint64_t iova,
- 	}
- 
- 	/* we can improve by deferring flush for multiple map() */
--	gpu_write(gpummu->gpu, REG_A2XX_MH_MMU_INVALIDATE,
--		A2XX_MH_MMU_INVALIDATE_INVALIDATE_ALL |
--		A2XX_MH_MMU_INVALIDATE_INVALIDATE_TC);
-+	a2xx_gpummu_invalidate(gpummu);
- 	return 0;
- }
- 
-@@ -68,9 +83,7 @@ static int a2xx_gpummu_unmap(struct msm_mmu *mmu, uint64_t iova, size_t len)
- 	for (i = 0; i < len / GPUMMU_PAGE_SIZE; i++, idx++)
-                 gpummu->table[idx] = 0;
- 
--	gpu_write(gpummu->gpu, REG_A2XX_MH_MMU_INVALIDATE,
--		A2XX_MH_MMU_INVALIDATE_INVALIDATE_ALL |
--		A2XX_MH_MMU_INVALIDATE_INVALIDATE_TC);
-+	a2xx_gpummu_invalidate(gpummu);
- 	return 0;
- }
- 
-
+ drivers/soc/qcom/spm.c | 53 ++++++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 38 insertions(+), 15 deletions(-)
 ---
 base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261207-lumia-04-a2xx-gpummu-pm-1a112c3da3ab
+change-id: 20261227-lumia-07-qcom-spm-fixes-342360c72e42
 
 Best regards,
 --  
