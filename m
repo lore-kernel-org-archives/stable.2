@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798278800;
-	b=Nv/CvwG71lFA+a5qd3ZBxIaaTvv4zE/as6PU4Wet3m2xM6oWHcGCRA+n4XdJ98QECnC+
-	 kApQz9XWszm/5vIRHzbSw3fVzLa58ATTaNHwAps3vqjlZ1l+wQuwibYXNEsCC0q7pmkGG
-	 7184MY2aZs6odNJzg3tbys6FF26ZkRkzV088m+O/X86U6ObqhebUZdNkermZNF0RcYQeE
-	 hCLeWrwcFN0B74b/ESFAVwrt8srJk+Sb/N5olTsQSvxJ900fGtFH6gEGmZEy+5HjrJKsL
-	 CODg8QTQZjsw0r7Z0lcaDFqbOY9yC8iJOwjbGEbdDFU45l5ME46wKKT9qnKsiFKUDHw==
+	t=1798278799;
+	b=mHmxjOikmgUBBMw06ncPdT18vkvtis4eTPNaQFEVow+O9mkw/iLx58ByrwOASv+sRx/e
+	 yF21AgcSt91tT6GSqBlA2XSy+Pbsu3ewpH1K52uNJ9pgf/UwBBsKhkPNU5uzXRS+Tskye
+	 x2wwCayfEeXOw6JjjOpaGC/tZYSsbWkqvyFmYnpGtFz99sZ0M3fuA/t9nELRV5/Ny65Hg
+	 0aKG7QGL+zJBkyAexEjGYG55zmSA/nx80IQDfteQdF9QWn9PG1lxaO9Dq12NDPLPIKLo0
+	 T6g20uJvHkO3mex3KQMiH2UH3dUcInF0Xo/TRXHsAvPlQ6ZTTfZnKKUxNgks4aGyrPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798278800;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798278799;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=u3ShWZAz5hsj+6RZBu01Gj2Q/KWENwAxSh/RfnCfVbo=;
-	b=Nc+/eMsTWP7Xp+/5YsM0QhjTwj3tWIFte3tclpeVihM6JDOtNmwhZT09KozLrb3qwRSp
-	 TA1Pe3qRBvUf+IWTXuu6Euhk2ZVxWVOxAgC7quHuvi8Pi0s2wQjvIcJVQxBxEuxBfsNo9
-	 0NGmFbDayJmBZlVz+3W/QfuP8IeBsZlzWqcVCvImvOuuNhp5wgGubHbKtj0/rsuvy+Z0b
-	 LXznodREZfiHeBB70KVJ6nZZler+I1YKP3Y3p6puPk/MI9Jmv18qAbDstisa0FiEb7eaL
-	 DrGQLxNSd246ZXpkU9gxUTH853zKETB74+UYXpRMOyq+g7nI7rF4ckbYgUqhSA9POFQ==
+	bh=X9rPdZqzonI2qRrO/oLMs7J8fkycGoHM/w3lFeIjpJw=;
+	b=uI5ldH0b6vc9ZZmvDR1tBAUgVp035+PBsMKmreX3q5gSiPOPva8IXGx+Q0de3VWlJ8TY
+	 5PuIc0aMZSvMKvpaM6fVHw0aGyeyjUmprrYJXt25JbD/wTgZflEDNC6i8kBS+RhiWn4rD
+	 3gv7j/4S7rsK9TfHFrtlbqEnpQMn3PNrgjkq5kuIa6FYnThmLxq7HZFS2yUITpZF+Pya+
+	 BSfa3anWqPSXYstOKoatvXhnB56zCV0Rl22EduTCgkXCc21TS0BDhU9rUfp+a1Ys2Q7c9
+	 N4zTQHXvquHhkMdtsLEWteB2GlLkVrZgF/UfPjN62enV0E7RjRfo/Ht8uNiEh6/msYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjXgeotg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9vQOaxf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 787D9606A32C;
-	Sat, 26 Dec 2026 09:53:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjXgeotg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F59A1F000DB;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80CAA606A31A;
 	Sat, 26 Dec 2026 09:53:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9vQOaxf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69F661F000DA;
+	Sat, 26 Dec 2026 09:53:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798278800;
-	bh=u3ShWZAz5hsj+6RZBu01Gj2Q/KWENwAxSh/RfnCfVbo=;
+	s=k20260515; t=1798278799;
+	bh=X9rPdZqzonI2qRrO/oLMs7J8fkycGoHM/w3lFeIjpJw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TjXgeotgAwtFKSw/ISwvhq3BxaNlkYEbDR2vJDMu3eIa2742YWVxqTvvsAin8VqDP
-	 T6C6MbMpEvOCNID58iqETnGDzT3Ll0Ex9xxr+dIzK2CoZgkfIXiPG0AuqycKkn3Snh
-	 OZZYhqjRdWrGuZlGrRoAwJ4fLXsxaaFGhiFu+STGt6zkRbTLxNiVKNOb54PTJr+Mct
-	 LDQ4e+W9eSHmLKUCbHvUITlkqSgo8Vifm/+8pkUyWtGXt+AriCjcdwlFYgrOuG6BwB
-	 WQzpFlzRN7XdGpMGY1ko6Pv1daMrKWTLOGmdjdw8IHwk9q0lrkD8b0XvWn1/xYmb0m
-	 2rOnj5r0aUVyQ==
-Subject:
- Re: [PATCH can v2 2/2] selftests: can: add a test for vxcan with can-gw
+	b=K9vQOaxfGPoG06ysrgoxREBkibP0t77OEIbyqXZEPnyG5zxanYk7R/MtKJRLIdmBG
+	 TZ7idHKSd12L7J16FDWZP+/4Xs5GHDAsCZZGf9nk4+IZ+Kr9Qq2LO27Hn2nSrNb3Xd
+	 cgQy9rGrkPMqFkiZ6jMD9GP3luPAvdbYvcLWAEdkObpoiwqMc1eVeNqHQa+8FlMrrW
+	 RuZEseRUeztPIIf91cdfQfI5ZWHqRRFwD40MoQUtnrc4V/1O3H8+imAlH2pTW7qMZx
+	 VNzrjm+SJKybH2hC0fr21+a0lE3wfGtR7CPv7xhhQf64I6hNKUC236OlNvwxYq4Qzl
+	 aEr9/dMTvwV/A==
+Subject: Re: [PATCH can v2 1/2] can: vxcan: set can_iif and reset the hop
+ counter only across namespaces
 From: netdev-bot+sashiko@kernel.org
 To: benjamin.aregger@kognetwork.ch
 Cc: mkl@pengutronix.de, mailhol@kernel.org, socketcan@hartkopp.net,
  shuah@kernel.org, luca.niederhauser@joluna.ch, linux-kernel@vger.kernel.org,
  linux-can@vger.kernel.org, linux-kselftest@vger.kernel.org,
  stable@vger.kernel.org, kuba@kernel.org
-Date: Sat, 26 Dec 2026 09:53:19 +0000
-Message-ID: <179827879919.3130.5584712871376578748@kernel.org>
-In-Reply-To: <20261224205231.1118914-3-benjamin.aregger@kognetwork.ch>
-References: <20261224205231.1118914-3-benjamin.aregger@kognetwork.ch>
+Date: Sat, 26 Dec 2026 09:53:17 +0000
+Message-ID: <179827879792.3130.2587878797289372111@kernel.org>
+In-Reply-To: <20261224205231.1118914-2-benjamin.aregger@kognetwork.ch>
+References: <20261224205231.1118914-2-benjamin.aregger@kognetwork.ch>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +65,10 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 11 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 8
+Critical: 0 · High: 0 · Medium: 3 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,683 +76,208 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] Running test_vxcan_gw.sh can permanently delete can-gw jobs
-  that have nothing to do with the test.
-- [Medium] no_jobs_anywhere() in test_vxcan_gw.sh succeeds when 'ip netns
-  list' fails.
-- [Medium] test_vxcan_gw.sh checks for can-gw jobs and then removes the
-  global can-gw module, with nothing serializing the two steps.
-- [Low] cleanup() in test_vxcan_gw.sh does not reliably put can-gw back
-  as it was, although the commit message says the test 'leaves the…
-- [Low] The header of test_vxcan_gw.sh says that when both ends of a
-  vxcan pair are in one namespace, the interface index and the hop…
-- [Low] test_fresh_hops_in_other_netns() does not verify what its comment
-  says.
-- [Low] no_jobs_anywhere() in test_vxcan_gw.sh treats a namespace that
-  disappears during the loop as one that has jobs.
-- [Low] test_vxcan_gw.sh can take ownership of a can-gw module that
-  another process loaded.
-- [Low] test_no_return_to_sender() in test_vxcan_gw.sh can pass although
-  frames return to their sender, if packet processing is delayed.
-- [Low] selftests: can: count_received() ignores negative poll() return
-- [Low] selftests: can: add_job() ignores recv() length and reads
-  err->error
+- [Medium] vxcan_xmit() no longer resets can_gw_hops when both vxcan ends
+  are in one network namespace.
+- [Medium] On every network namespace crossing, vxcan_xmit() now
+  overwrites can_iif and also resets can_gw_hops.
+- [Medium] A can-gw job behind a same-namespace vxcan pair now silently
+  ignores its configured CGW_LIM_HOPS for frames that were already…
+- [Low] The kernel-doc for struct can_skb_ext in include/net/can.h still
+  defines can_iif as the 'ifindex of the first interface the CAN frame…
+- [Low] The comment above skb_ext_add() in vxcan_xmit() still justifies
+  the private extension copy only by the need 'to start with a fresh…
 
 --
 
-selftests: can: add a test for vxcan with can-gw
+can: vxcan: set can_iif and reset the hop counter only across namespaces
 
-This commit adds test_vxcan_gw.sh and a C helper that send CAN frames over a
-vxcan pair and let can-gw jobs route them. The test checks forwarding, that no
-frame returns to its sender, the hop counter reset across namespaces, and the
-hop limit within one namespace. It reloads can-gw with max_hops=2 when it
-finds no jobs in the namespaces it can see.
+This commit makes vxcan_xmit() set can_iif to the peer's ifindex when a frame
+enters another network namespace, so that can-gw no longer compares interface
+indexes from two different namespaces. It also limits the reset of the can-gw
+hop counter to namespace crossings, so that max_hops can stop loops across a
+vxcan pair with both ends in one namespace.
 
 Link: https://lore.kernel.org/linux-can/c589afaf-7ace-4055-b2c8-2dac4bc6bae7@hartkopp.net/
 
-> diff --git a/tools/testing/selftests/net/can/test_vxcan_gw.sh b/tools/testing/selftests/net/can/test_vxcan_gw.sh
-> new file mode 100755
-> index 0000000000000..87809e988cbfa
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/can/test_vxcan_gw.sh
-> @@ -0,0 +1,326 @@
-
-[ ... ]
-
-> +# namespace, and each namespace has its own jobs. When a frame enters another
-> +# namespace over a vxcan pair, the index has to become the one of the peer and
-> +# the hops have to start from zero. When both ends of the pair are in one
-> +# namespace, both have to stay as they are:
-
-[Severity: Low]
-Is the interface index half of this same-namespace rule covered by any of the
-tests?
-
-The only single-namespace test is test_hop_limit_in_one_netns(), which sends
-on bus0 and uses these jobs:
-
-	gw add-job bus0 enda && gw add-job endb enda
-
-can_can_gw_rcv() compares can_iif with the destination device, enda. If
-vxcan_xmit() preserves can_iif, it is the index of bus0. If vxcan_xmit()
-overwrote it with the peer's index, it would be the index of endb.
-
-Neither equals enda, so the handled and deleted counters come out the same.
-If this assignment in vxcan_xmit() moved out of the !net_eq() block, wouldn't
-all five tests still pass?
-
-	csx->can_iif = READ_ONCE(peer->ifindex);
-
-Would it make sense to add a case that sends on enda with only an endb to enda
-job, and expects both handled and deleted to be 0?
-
-[ ... ]
-
-> +test_no_return_to_sender()
-> +{
-
-[ ... ]
-
-> +	returned=$(box send-count-rx can0 "$FRAMES" "$QUIET_MS")
-> +	all_handled gw pair0 bus0
-> +	check_err $? "$(gw handled pair0 bus0) of $FRAMES frames forwarded"
-> +	[ "$returned" = 0 ]
-> +	check_err $? "$returned of $FRAMES frames returned to their sender"
+> diff --git a/drivers/net/can/vxcan.c b/drivers/net/can/vxcan.c
+> index 51148a81d1d9d..8475e283061a6 100644
+> --- a/drivers/net/can/vxcan.c
+> +++ b/drivers/net/can/vxcan.c
+> @@ -77,11 +77,17 @@ static netdev_tx_t vxcan_xmit(struct sk_buff *oskb, struct net_device *dev)
+>  		goto out_unlock;
+>  	}
+>  
+> -	/* reset CAN GW hop counter */
+> -	csx->can_gw_hops = 0;
+> -	/* start with new CAN skb UID in the other namespace */
+> +	/* start with a new CAN skb UID for the peer */
+>  	csx->can_skb_uid = 0;
 
 [Severity: Low]
-Can a failing poll() make test_no_return_to_sender() pass by mistake?
+This isn't a functional bug, but should the comment above skb_ext_add() in
+vxcan_xmit() be updated as well? It still gives only the hop counter as the
+reason for the private copy:
 
-The loop in count_received() ends on any poll() result that is not
-positive, so an error (-1) is treated like the timeout (0). The function
-then returns the count so far, usually 0, and send-count-rx prints it
-and exits with status 0.
+drivers/net/can/vxcan.c:vxcan_xmit() {
+    ...
+	/* the cloned skb points to the skb extension of the already cloned
+	 * oskb with an increased refcount. skb_ext_add() creates a copy to
+	 * separate the skb extension data which is needed to start with a
+	 * fresh can_gw_hops counter in the other namespace.
+	 */
+	csx = skb_ext_add(skb, SKB_EXT_CAN);
+    ...
+}
 
-test_no_return_to_sender() takes that 0 as proof that no frame came back
-during QUIET_MS, although the quiet period was cut short. If the gateway
-has handled all frames by the time all_handled runs, both checks pass
-and any returned frames are never counted.
+The hop counter is now reset only on a namespace crossing, while can_skb_uid
+is cleared on every transmit, so the copy is also needed for a pair within one
+namespace.
 
-The helper installs no signal handlers, so this is unlikely in a normal
-run. But the other socket calls in this file, including the recvmsg() in
-this loop, report an error with perror() and exit(1).
+Could the comment name all the fields that are modified after the copy
+(can_skb_uid, can_gw_hops and can_iif)?
 
-Could a negative return from poll() be handled the same way? The script
-would then see an empty $returned, and the check against 0 would fail
-as it should.
-
-[Severity: Low]
-Can test_no_return_to_sender() pass although frames do return, if packet
-processing is delayed?
-
-count_received() in test_vxcan_gw.c starts its quiet timeout right after the
-frames are sent, without waiting for the gateway to handle them:
-
-	while (poll(&pfd, 1, timeout_ms) > 0) {
-
-If the netif_rx() backlog only runs after QUIET_MS on a stalled system, the
-helper prints 0 and closes its receive socket. If forwarding then completes
-before all_handled reads the counter, both checks pass and the returned frames
-are never seen.
-
-If the frames are still unhandled at that point, the test fails instead, since
-all_handled is called once here and not through busywait.
-
-Could the helper keep the receive socket open until the handled counter
-reaches the expected value, and only then observe the quiet period?
-
-[ ... ]
-
-> +# As many jobs in a row as a frame has hops, so that it enters the pair with
-> +# all of them used: the job in the other namespace only routes it when the hops
-> +# start from zero there.
-> +test_fresh_hops_in_other_netns()
-> +{
-
-[ ... ]
-
-> +	gw add-job "$src" pair0 && box add-job can0 bus1
-> +	check_err $? "cannot add the gateway jobs"
-
-[Severity: Low]
-Does test_fresh_hops_in_other_netns() verify that the hops start from zero, as
-the comment above it says?
-
-can_can_gw_rcv() only rejects frames that have reached the limit:
-
-	if (csx->can_gw_hops >= max_hops) {
-
-There is a single job, can0 to bus1, in the receiving namespace. With
-max_hops=2, the value this script loads, a frame arriving with a counter of 1
-would be routed as well and the test would pass.
-
-A missing reset is still caught, but a partial one is not. Could the receiving
-namespace use a chain of max_hops jobs, with the check on the last one? If
-not, could the comment be relaxed to match what is tested?
-
-[ ... ]
-
-> +# Removing can-gw removes the jobs of every namespace. From here only the
-> +# current namespace and the named ones can be looked at.
-> +no_jobs_anywhere()
-> +{
-> +	local ns
-> +
-> +	"$test_dir/test_vxcan_gw" no-jobs || return 1
-> +	while IFS= read -r ns; do
-> +		ns=${ns% (id: *)}
-> +		ip netns exec "$ns" "$test_dir/test_vxcan_gw" no-jobs \
-> +			</dev/null || return 1
-
-[Severity: Low]
-What happens in no_jobs_anywhere() when a namespace is deleted after
-ip netns list has printed it?
-
-In that case ip netns exec fails and the function returns 1, the same result
-as for a namespace that has jobs. With run_kselftest.sh -n this can occur when
-run_in_netns() in kselftest/runner.sh runs ip netns del for a parallel test
-that has finished.
-
-In cleanup() the restore is then skipped without a message. can-gw stays
-loaded with max_hops=2, or stays loaded although it was not loaded before the
-test. At startup the reload is skipped, and with it the no-return check.
-
-Could the function check whether the namespace still exists after a failed
-exec?
-
-> +	done < <(ip netns list)
+>  
+> +	/* reset the hop counter and update the incoming interface only
+> +	 * when crossing network namespace boundaries
+> +	 */
+> +	if (!net_eq(dev_net_rcu(dev), dev_net_rcu(peer))) {
+> +		csx->can_gw_hops = 0;
 
 [Severity: Medium]
-Can this lead to the test deleting can-gw jobs that are unrelated to it?
+Can this stop existing same-namespace setups from forwarding with the default
+can-gw parameters?
 
-no_jobs_anywhere() looks at the current namespace and at those printed by
-ip netns list. Jobs in an unnamed namespace, such as a container's, are not
-seen, so the function succeeds. If can_gw was already loaded with max_hops=1,
-the setup code then removes it:
+Take a pair vx0/vx1 with both ends in one namespace, and the jobs
+bus0 -> vx0 and vx1 -> bus1:
 
-modprobe -q -r can-gw
-  cgw_module_exit()
-    unregister_pernet_subsys()
-      cangw_pernet_exit_batch()
-        cgw_remove_all_jobs(net), for every namespace
+can_can_gw_rcv()             job bus0 -> vx0
+    ncsx->can_gw_hops = csx->can_gw_hops + 1;      now 1
+vxcan_xmit()                 vx0 to vx1
+    net_eq() is true, can_gw_hops stays 1
+can_can_gw_rcv()             job vx1 -> bus1
+    if (csx->can_gw_hops >= max_hops) {            1 >= 1
+        atomic_inc(&gwj->deleted_frames);
+        return;
+    }
 
-Jobs hold no module reference, so the removal is not refused. Neither the
-reload nor cleanup() restores the jobs. No race is needed for this, a static
-configuration is enough.
+CGW_DEFAULT_HOPS is 1, so every frame routed by the first job would be deleted
+by the second one. Before this patch the reset in vxcan_xmit() was
+unconditional and these frames were forwarded.
+
+max_hops is a 0444 module parameter, so recovering means reloading can-gw with
+a higher value, which also removes the configured jobs.
 
 The commit message says:
 
-    Jobs in a namespace without a name are not seen.
+    a frame that is routed on both sides needs max_hops of at least 2
 
-but it does not say that they are destroyed. Should the test leave a module it
-did not load alone, and skip the check that needs two hops?
+but it doesn't say that setups which work today with the default stop
+forwarding after the update.
 
-[Severity: Medium]
-Does no_jobs_anywhere() also succeed when ip netns list itself fails?
-
-The exit status of a process substitution is discarded. If the command fails
-without output, read hits end of file at once and the loop returns 0. After
-partial output, the function succeeds based on only the namespaces it read.
-
-Both the startup reload and cleanup() treat that as permission to run
-modprobe -q -r can-gw, which deletes the jobs in the unchecked namespaces. The
-other failures in this function return 1.
-
-Could the list be read into a variable first, with return 1 if the command
-fails?
-
-> +}
-> +
-> +# Leave can-gw as it was found. A job holds no reference to the module: jobs
-> +# that another process adds between the check and the removal are lost.
-> +cleanup()
-> +{
-> +	cleanup_all_ns
-> +	case "$GW_MODULE" in
-> +	loaded)
-> +		no_jobs_anywhere && modprobe -q -r can-gw
-> +		;;
-> +	reloaded)
-> +		if [ ! -d /sys/module/can_gw ] ||
-> +		   { no_jobs_anywhere && modprobe -q -r can-gw; }; then
-> +			modprobe -q can-gw
-> +		fi
-> +		;;
-> +	esac
-> +}
-
-[Severity: Low]
-Does cleanup() reliably restore the original module state? The commit message
-says the test:
-
-    leaves the module as it found it: not loaded, or loaded
-    with the default.
-
-In the reloaded case, modprobe -q can-gw is run without a value, so a max_hops
-option in modprobe.d is applied instead of the value that was in use.
-
-The reload branch is only taken when max_hops is below 2, and
-cgw_module_init() clamps the minimum to 1. The original value is therefore
-always 1. Could max_hops=1 be passed explicitly here?
-
-Also, if no_jobs_anywhere or modprobe -q -r fails, the module stays loaded
-with max_hops=2. If the final modprobe fails, can-gw is left unloaded. Nothing
-is printed in either case, and the exit status was already chosen by
-exit "$EXIT_STATUS" before the trap runs.
-
-Could cleanup() at least print a warning when the restore fails?
-
-[ ... ]
-
-> +GW_MODULE=kept
-> +trap cleanup EXIT
-> +
-> +if [ ! -d /sys/module/can_gw ]; then
-> +	GW_MODULE=loaded
-> +	modprobe -q can-gw max_hops=2 2>/dev/null || GW_MODULE=kept
-
-[Severity: Low]
-Can GW_MODULE end up as loaded for a module that another process inserted?
-
-If can-gw is loaded by someone else between the /sys/module/can_gw test and
-this modprobe, modprobe still returns success because the module is already
-present, and max_hops=2 is not applied. With run_kselftest.sh -n, the
-modprobe -q can-gw in setup() of j1939_lib.sh could do that.
-
-The no-return check is then skipped because max_hops stays at 1. At exit,
-cleanup() removes the other process's module if no jobs are visible at that
-moment, for example when a J1939 test has loaded can-gw but has not added its
-jobs yet.
-
-Would modprobe --first-time help here, so that success means this script
-inserted the module?
-
-> +elif [ "$(cat "$MAX_HOPS")" -lt 2 ] && no_jobs_anywhere; then
-> +	GW_MODULE=reloaded
-> +	if modprobe -q -r can-gw 2>/dev/null; then
+Since this is tagged for stable, could that be stated explicitly for
+backporters, or could the hop counter change be split from the cross-namespace
+can_iif fix into its own patch?
 
 [Severity: Medium]
-Can jobs that are added between no_jobs_anywhere and this modprobe -r be
-silently deleted?
+Does a job behind a same-namespace pair now silently ignore its configured
+CGW_LIM_HOPS for frames that were already routed once?
 
-Nothing serializes the two steps, and the in-tree runner can start the tests
-of this directory in parallel: with run_kselftest.sh -n, run_many() in
-kselftest/runner.sh runs each test as run_in_netns &.
+can_can_gw_rcv() applies the private limit only on the first hop:
 
-test_vxcan_gw.sh                 J1939 test
-                                 modprobe -q can-gw
-no_jobs_anywhere succeeds
-                                 j1939_gw adds its jobs
-modprobe -q -r can-gw
-  cangw_pernet_exit_batch()
-    cgw_remove_all_jobs(net)
+net/can/gw.c:can_can_gw_rcv() {
+    ...
+	/* first processing of this CAN frame -> adjust to private hop limit */
+	if (gwj->limit_hops && ncsx->can_gw_hops == 1)
+		ncsx->can_gw_hops = max_hops - gwj->limit_hops + 1;
+    ...
+}
 
-The J1939 test then loses its jobs in the middle of a run. If the removal
-lands between its modprobe and its j1939_gw call, that call fails and the test
-is skipped.
+For example, with max_hops=3:
 
-The same window exists in both branches of cleanup(). The comment above
-cleanup() mentions that such jobs are lost, but nothing prevents it.
+- A first job without a private limit forwards into the pair, and
+  can_gw_hops is 1.
 
-Could the test avoid removing a shared module, or could the can-gw users in
-this directory be serialized, for example with a common lock file?
+- vxcan_xmit() keeps that value, because both ends are in one namespace.
 
-> +		modprobe -q can-gw max_hops=2
-> +	else
-> +		GW_MODULE=kept
-> +	fi
-> +fi
+- The job behind the pair has CGW_LIM_HOPS=1 and echo enabled. It increments
+  the counter to 2, so the limit is skipped.
 
-[ ... ]
+- can_send() echoes the frame on the destination, and a third job there
+  accepts it because 2 < 3.
 
-> diff --git a/tools/testing/selftests/net/can/test_vxcan_gw.c b/tools/testing/selftests/net/can/test_vxcan_gw.c
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/can/test_vxcan_gw.c
-> @@ -0,0 +1,322 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Helper of test_vxcan_gw.sh: the CAN gateway's netlink interface and raw CAN
-> + * sockets, so that the test needs nothing but ip(8).
-> + *
-> + *   test_vxcan_gw check-raw
-> + *	exit with 0 when raw CAN sockets are available and with the skip
-> + *	status of the selftests when the kernel has none
-> + *   test_vxcan_gw add-job SRC DST [echo]
-> + *	add a can-gw job that routes frames from SRC to DST
-> + *   test_vxcan_gw handled SRC DST
-> + *	print the number of frames that job has handled
-> + *   test_vxcan_gw deleted SRC DST
-> + *	print the number of frames that job has deleted at the hop limit
-> + *   test_vxcan_gw no-jobs
-> + *	exit with 0 when this namespace has no can-gw jobs
-> + *   test_vxcan_gw send IF COUNT
-> + *	send COUNT frames on IF
-> + *   test_vxcan_gw send-count-rx IF COUNT TIMEOUT_MS
-> + *	send COUNT frames on IF and print how many frames come in over IF
-> + *	until it has been quiet for TIMEOUT_MS milliseconds
-> + */
-> +
-> +#include <errno.h>
-> +#include <poll.h>
-> +#include <stdio.h>
-> +#include <stdlib.h>
-> +#include <string.h>
-> +#include <unistd.h>
-> +
-> +#include <sys/socket.h>
-> +#include <sys/uio.h>
-> +#include <net/if.h>
-> +
-> +#include <linux/can.h>
-> +#include <linux/can/gw.h>
-> +#include <linux/can/raw.h>
-> +#include <linux/netlink.h>
-> +#include <linux/rtnetlink.h>
-> +
-> +#include "kselftest.h"
-> +
-> +#define TEST_CAN_ID 0x123
-> +
-> +struct gw_request {
-> +	struct nlmsghdr nh;
-> +	struct rtcanmsg rtcan;
-> +	char attributes[64];
-> +};
-> +
-> +/* A receive buffer with the alignment of the netlink headers read from it. */
-> +union gw_reply {
-> +	struct nlmsghdr nh;
-> +	char bytes[8192];
-> +};
-> +
-> +static unsigned int ifindex_of(const char *ifname)
-> +{
-> +	unsigned int ifindex = if_nametoindex(ifname);
-> +
-> +	if (!ifindex) {
-> +		fprintf(stderr, "%s: no such interface\n", ifname);
-> +		exit(1);
-> +	}
-> +
-> +	return ifindex;
-> +}
-> +
-> +static int check_raw(void)
-> +{
-> +	int sock = socket(PF_CAN, SOCK_RAW, CAN_RAW);
-> +
-> +	if (sock >= 0) {
-> +		close(sock);
-> +		return 0;
-> +	}
-> +	if (errno == EAFNOSUPPORT || errno == EPROTONOSUPPORT) {
-> +		printf("SKIP: no raw CAN sockets (CONFIG_CAN_RAW)\n");
-> +		return KSFT_SKIP;
-> +	}
-> +	perror("CAN socket");
-> +
-> +	return 1;
-> +}
-> +
-> +static int open_can_socket(const char *ifname)
-> +{
-> +	struct sockaddr_can addr = {
-> +		.can_family = AF_CAN,
-> +		.can_ifindex = ifindex_of(ifname),
-> +	};
-> +	int sock;
-> +
-> +	sock = socket(PF_CAN, SOCK_RAW, CAN_RAW);
-> +	if (sock < 0 ||
-> +	    bind(sock, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
-> +		perror("CAN socket");
-> +		exit(1);
-> +	}
-> +
-> +	return sock;
-> +}
-> +
-> +static int open_netlink_socket(void)
-> +{
-> +	int sock;
-> +
-> +	sock = socket(AF_NETLINK, SOCK_RAW, NETLINK_ROUTE);
-> +	if (sock < 0) {
-> +		perror("netlink socket");
-> +		exit(1);
-> +	}
-> +
-> +	return sock;
-> +}
-> +
-> +static void send_frames(int sock, int count)
-> +{
-> +	struct can_frame frame = {
-> +		.can_id = TEST_CAN_ID,
-> +		.len = 1,
-> +	};
-> +	int i;
-> +
-> +	for (i = 0; i < count; i++) {
-> +		frame.data[0] = i;
-> +		if (write(sock, &frame, sizeof(frame)) != sizeof(frame)) {
-> +			perror("write");
-> +			exit(1);
-> +		}
-> +	}
-> +}
-> +
-> +/*
-> + * Count the frames that come in over the interface. A frame that another
-> + * local socket sent on it is delivered as well and carries MSG_DONTROUTE.
-> + */
-> +static int count_received(int sock, int timeout_ms)
-> +{
-> +	struct pollfd pfd = {
-> +		.fd = sock,
-> +		.events = POLLIN,
-> +	};
-> +	struct can_frame frame;
-> +	int received = 0;
-> +
-> +	while (poll(&pfd, 1, timeout_ms) > 0) {
-> +		struct iovec iov = {
-> +			.iov_base = &frame,
-> +			.iov_len = sizeof(frame),
-> +		};
-> +		struct msghdr msg = {
-> +			.msg_iov = &iov,
-> +			.msg_iovlen = 1,
-> +		};
-> +
-> +		if (recvmsg(sock, &msg, 0) < 0) {
-> +			perror("recvmsg");
-> +			exit(1);
-> +		}
-> +		if (!(msg.msg_flags & MSG_DONTROUTE))
-> +			received++;
-> +	}
-> +
-> +	return received;
-> +}
-> +
-> +static void add_attribute(struct nlmsghdr *nh, unsigned short type, __u32 value)
-> +{
-> +	struct rtattr *rta;
-> +
-> +	rta = (struct rtattr *)((char *)nh + NLMSG_ALIGN(nh->nlmsg_len));
-> +	rta->rta_type = type;
-> +	rta->rta_len = RTA_LENGTH(sizeof(value));
-> +	memcpy(RTA_DATA(rta), &value, sizeof(value));
-> +	nh->nlmsg_len = NLMSG_ALIGN(nh->nlmsg_len) + RTA_ALIGN(rta->rta_len);
-> +}
-> +
-> +static void add_job(const char *src, const char *dst, int echo)
-> +{
-> +	struct gw_request req = {
-> +		.nh.nlmsg_len = NLMSG_LENGTH(sizeof(struct rtcanmsg)),
-> +		.nh.nlmsg_type = RTM_NEWROUTE,
-> +		.nh.nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK,
-> +		.rtcan.can_family = AF_CAN,
-> +		.rtcan.gwtype = CGW_TYPE_CAN_CAN,
-> +		.rtcan.flags = echo ? CGW_FLAGS_CAN_ECHO : 0,
-> +	};
-> +	int sock = open_netlink_socket();
-> +	struct nlmsgerr *err;
-> +	union gw_reply reply;
-> +
-> +	add_attribute(&req.nh, CGW_SRC_IF, ifindex_of(src));
-> +	add_attribute(&req.nh, CGW_DST_IF, ifindex_of(dst));
-> +
-> +	if (send(sock, &req, req.nh.nlmsg_len, 0) < 0 ||
-> +	    recv(sock, &reply, sizeof(reply), 0) < 0) {
-> +		perror("netlink");
-> +		exit(1);
-> +	}
-> +	err = NLMSG_DATA(&reply.nh);
-> +	if (reply.nh.nlmsg_type != NLMSG_ERROR || err->error) {
-> +		fprintf(stderr, "adding the job from %s to %s failed: %s\n",
-> +			src, dst, strerror(-err->error));
-> +		exit(1);
-> +	}
-> +
-> +	close(sock);
-> +}
-> +
-> +/*
-> + * Go through a dump of all jobs of this namespace. Return the number of jobs
-> + * and put one counter of the job from src to dst into *value, which is left
-> + * alone when there is no such job. The counter is CGW_HANDLED or CGW_DELETED.
-> + */
-> +static int dump_jobs(__u32 src, __u32 dst, unsigned short counter, long *value)
-> +{
-> +	struct gw_request req = {
-> +		.nh.nlmsg_len = NLMSG_LENGTH(sizeof(struct rtcanmsg)),
-> +		.nh.nlmsg_type = RTM_GETROUTE,
-> +		.nh.nlmsg_flags = NLM_F_REQUEST | NLM_F_DUMP,
-> +		.rtcan.can_family = AF_CAN,
-> +	};
-> +	int sock = open_netlink_socket();
-> +	union gw_reply reply;
-> +	int jobs = 0;
-> +
-> +	if (send(sock, &req, req.nh.nlmsg_len, 0) < 0) {
-> +		perror("netlink");
-> +		exit(1);
-> +	}
-> +
-> +	for (;;) {
-> +		int len = recv(sock, &reply, sizeof(reply), 0);
-> +		struct nlmsghdr *nh = &reply.nh;
-> +
-> +		if (len <= 0) {
-> +			perror("netlink");
-> +			exit(1);
-> +		}
-> +
-> +		for (; NLMSG_OK(nh, len); nh = NLMSG_NEXT(nh, len)) {
-> +			__u32 job_src = 0, job_dst = 0, job_counter = 0;
-> +			struct rtattr *rta;
-> +			int rta_len;
-> +
-> +			if (nh->nlmsg_type == NLMSG_DONE) {
-> +				close(sock);
-> +				return jobs;
-> +			}
-> +			if (nh->nlmsg_type != RTM_NEWROUTE) {
-> +				fprintf(stderr, "cannot dump the jobs\n");
-> +				exit(1);
-> +			}
-> +
-> +			rta = (struct rtattr *)((char *)NLMSG_DATA(nh) +
-> +				NLMSG_ALIGN(sizeof(struct rtcanmsg)));
-> +			rta_len = NLMSG_PAYLOAD(nh, sizeof(struct rtcanmsg));
-> +			for (; RTA_OK(rta, rta_len);
-> +			     rta = RTA_NEXT(rta, rta_len)) {
-> +				__u32 data;
-> +
-> +				if (RTA_PAYLOAD(rta) != sizeof(data))
-> +					continue;
-> +				memcpy(&data, RTA_DATA(rta), sizeof(data));
-> +				if (rta->rta_type == CGW_SRC_IF)
-> +					job_src = data;
-> +				else if (rta->rta_type == CGW_DST_IF)
-> +					job_dst = data;
-> +				else if (rta->rta_type == counter)
-> +					job_counter = data;
-> +			}
-> +
-> +			jobs++;
-> +			if (job_src == src && job_dst == dst)
-> +				*value = job_counter;
-> +		}
-> +	}
-> +}
-> +
-> +static void print_counter(const char *src, const char *dst,
-> +			  unsigned short counter)
-> +{
-> +	long value = -1;
-> +
-> +	dump_jobs(ifindex_of(src), ifindex_of(dst), counter, &value);
-> +	if (value < 0) {
-> +		fprintf(stderr, "no job from %s to %s\n", src, dst);
-> +		exit(1);
-> +	}
-> +	printf("%ld\n", value);
-> +}
-> +
-> +int main(int argc, char **argv)
-> +{
-> +	if (argc == 2 && !strcmp(argv[1], "check-raw")) {
-> +		return check_raw();
-> +	} else if (argc >= 4 && !strcmp(argv[1], "add-job")) {
-> +		add_job(argv[2], argv[3], argc > 4 && !strcmp(argv[4], "echo"));
-> +	} else if (argc == 4 && !strcmp(argv[1], "handled")) {
-> +		print_counter(argv[2], argv[3], CGW_HANDLED);
-> +	} else if (argc == 4 && !strcmp(argv[1], "deleted")) {
-> +		print_counter(argv[2], argv[3], CGW_DELETED);
-> +	} else if (argc == 2 && !strcmp(argv[1], "no-jobs")) {
-> +		long unused;
-> +
-> +		return dump_jobs(0, 0, CGW_HANDLED, &unused) ? 1 : 0;
-> +	} else if (argc == 4 && !strcmp(argv[1], "send")) {
-> +		send_frames(open_can_socket(argv[2]), atoi(argv[3]));
-> +	} else if (argc == 5 && !strcmp(argv[1], "send-count-rx")) {
-> +		int rx_sock = open_can_socket(argv[2]);
-> +
-> +		send_frames(open_can_socket(argv[2]), atoi(argv[3]));
-> +		printf("%d\n", count_received(rx_sock, atoi(argv[4])));
-> +	} else {
-> +		fprintf(stderr, "usage: see the comment at the top of %s.c\n",
-> +			argv[0]);
-> +		return 1;
-> +	}
-> +
-> +	return 0;
-> +}
+Before this patch the job behind the pair set the counter to 3, and the third
+job deleted the frame.
+
+The first-hop condition itself is older and already affected job chains
+without vxcan, but this patch extends it to jobs behind such a pair.
+
+The commit message mentions the effect, but include/uapi/linux/can/gw.h still
+describes CGW_LIM_HOPS without any first-hop restriction:
+
+ * CGW_LIM_HOPS (length 1 byte):
+ * Limit the number of hops of this specific rule.
+
+Should the private limit still be honoured in this case, or should the uAPI
+description be updated to match?
+
+> +		csx->can_iif = READ_ONCE(peer->ifindex);
+
+[Severity: Medium]
+Can a single frame now circulate forever between two namespaces?
+
+can_gw_hops and can_iif are the only two values can_can_gw_rcv() uses to stop
+circular routes, and both are now rewritten on every namespace crossing.
+
+Take the pairs a0<->b0 and a1<->b1, with a0/a1 in namespace A, b0/b1 in
+namespace B, and distinct ifindexes. The jobs are b0 -> b1 in B and a1 -> a0
+in A:
+
+socket sends on a0           can_iif = a0
+vxcan_xmit()  a0 to b0       can_gw_hops = 0, can_iif = b0
+job b0 -> b1                 can_gw_hops = 1
+vxcan_xmit()  b1 to a1       can_gw_hops = 0, can_iif = a1
+job a1 -> a0                 passes both checks, sends on a0 again
+
+Before this patch can_iif was still a0 in the last step, and
+can_can_gw_rcv() returned here:
+
+	if (!(gwj->flags & CGW_FLAGS_CAN_IIF_TX_OK) &&
+	    csx->can_iif == gwj->dst.dev->ifindex)
+		return;
+
+Now the frame keeps going through netif_rx() until an interface goes down or a
+job is removed, and each further frame sent on a0 adds another circulating
+skb.
+
+Creating the jobs needs CAP_NET_ADMIN, but once they exist any ordinary frame
+sent on a0 starts the loop. Frames entering the circle from a third interface
+could already loop before this patch.
+
+The commit message acknowledges this:
+
+    Until now the stale index stopped such a circle when a job was about to
+    send the frame to the interface it was first sent on. With this patch it
+    no longer does.
+
+but no replacement limit is added. Would a crossing counter that is not reset
+at the namespace boundary bound this loop while keeping the can_iif fix?
 
 [Severity: Low]
-Is err->error always valid when add_job() reads it here?
+This isn't a functional bug, but should the kernel-doc for struct can_skb_ext
+in include/net/can.h be updated along with this assignment? It still says:
 
-If nlmsg_type is not NLMSG_ERROR, the condition is true without looking
-at err->error, but the fprintf() below still passes -err->error to
-strerror(). The payload is not a struct nlmsgerr in that case, so the
-message shows an unrelated errno text, or one made from uninitialized
-stack bytes if the reply was only a header.
+ * @can_iif: ifindex of the first interface the CAN frame appeared on
+ [ ... ]
+ * @can_gw_hops: can-gw CAN frame time-to-live counter
 
-The length of the reply is not checked either. add_job() only tests
-recv() for a negative value and drops the byte count, and reply is not
-initialized. After an empty or short read, even nlmsg_type and
-err->error can be stack contents. dump_jobs() in the same file checks
-len <= 0 and uses NLMSG_OK().
+With this change can_iif holds the first interface within the current network
+namespace, and can_gw_hops restarts when vxcan_xmit() moves the frame into
+another namespace.
 
-The kernel normally answers this request with a complete NLMSG_ERROR
-message, so this mostly matters when something unexpected happens, which
-is when the error text should be reliable.
+> +	}
+> +
 
-Could add_job() keep the length, check that it covers a full struct
-nlmsgerr, and report an unexpected message type separately without
-reading err->error?
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224205231.1118914-1-benjamin.aregger%40kognetwork.ch
