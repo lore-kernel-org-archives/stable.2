@@ -1,56 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798305402;
-	b=PrSuBfq/SLIa84WnHVCEaZwtK0PwZSMCYPyCDna/NJTY/abulpjLrNTjI7fZ1tw1u0p6
-	 /ix7AV8cQ6dvO51KLv/ZKs+WSiefjpmW5ANqs2FNJsrrHq/yKoGbUBaEBXAV1tEqQ8HMR
-	 mS7PQx2tDX5gcBn9vPReW4HbjSTfQQTX8yHj6/mqPa+64PSag+KvE/HYYYuT3adoQemOY
-	 HXsSudh3h09M7pv8JpFdv8cZqtLT2lyvi16kMIy3MCpqhmUX6jj3ZUqoRg+MS+g/ir8KE
-	 0ag3M+98xwpVPR/jRToResxyY0+OHE2fnFGIWpi79LFNu8N5fX8mChqo3hCGQaHjH4g==
+	t=1798305867;
+	b=yQzSfcEUnvDcCydpf1rj9FGUF4jkQBTB/if9PcHH6gAIKy/183jcqr/utaxx7dDM/Lgq
+	 MoU+otAr0hDu+xxbSceCtb8K5aov3a59jQ6LwDeUcFcS9je+OCvD28Qa+ChPKTfJCNK06
+	 ADFMwi2NyWeXwDplWr+DbX/VIB35XlUgTWqKJTXK6qqRl8mnABdUSh8A8x7wE1EZyQXx8
+	 BD6luKMW1Aaeb4GuAICsXhTaCWEAXjVGky7MdKErJuybMdFn3lgo7MnSx93S+4DOHLafp
+	 YF/mYGh22J4NGybO/XdDue3IPpB2ZXgK/krm6L9Ek7hYGDO++ugpCZiOB9Q8qNJfhhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798305402;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=cftCXp/+Ob3fnAxm3MOuF4/iM3yBXqdTdqbbklTpqKM=;
-	b=4RbamAT5qblcfkafW2QwLPJ8fmgoHIDcasunDwaTvDUHE0mCeJleVfch86d2me8YexBj
-	 IIhl6pq/rDi1alvGIyFTqy/MB0QmbkKanje/Zsk5Sdzj3+6vpDYSkZ2AyDT2KR1WUVMBD
-	 fevtNhxeDL8JzccU7STcd3Pvo4AiqcdhooInO7m11eCA5ksuoJ1vs1qkDHVoeHQhtisRe
-	 i3lvcmIsJy0EP+5QklexEHa7mXnFoVMUWyDbWKnO0QmhqKNkTcM134VyTuyVIGfCg8U4e
-	 YPmwOfv/3f3diYp/9Ata9T/xiNuUJKkybiaWzrHTDE7v8QCQ9BuDaN6fQ5lBa9LIufQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798305867;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=rz1mJ0kgQAsUJoLJ88RgLAdRj5/i6huM3hRXFZehLzI=;
+	b=tOS7hreQBeOJjO7/CSUO672kfLrMt6WfgIoWJrQnF4WsHc46IvizwaS7Pk4Gmgj8lGlx
+	 F6jx22Qb1l5CtbUKoRgtKtWhFIX2JXcDsaKD3EGa00nLGdAf09kLKM3bb1GpmePeR0jzs
+	 94JGbyodumeUMttb1bInIiFu2dKwkqoyXiSk7koXagKk20cTuugJKk5ZwbOR6j+viCQNC
+	 /kC9EZzp0WA7X2ypMc8fZQbv+J/tCroBsbJfOHDC/aRzwy4R1hwHOtfjze+/+YYiwLL2L
+	 epDAlAtU3BFMNzMwODIEE2GDhfyoMoSpkmoP7fbUIT71Y0E5jy2h/FiSBBVomJFB36w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=fCv0+AFh;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rjSVjaZX;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCBD0606A321;
-	Sat, 26 Dec 2026 17:16:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCBD0606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 211E2606A31F
+	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 17:24:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 211E2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=fCv0+AFh
-Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 25E0E5340207;
-	Sat, 26 Dec 2026 18:16:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1798305400;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=cftCXp/+Ob3fnAxm3MOuF4/iM3yBXqdTdqbbklTpqKM=;
-	b=fCv0+AFhovIA4Ov+Ey+FX7Kpwee+QJaENFgUFq+93fhdnWaxHoPfuS0ZHdEHF3jAt32e76
-	nzzNs4gCuLW4FjVQHH67dBcEM55Y+rYq74bJJxSEw9tfipUOOWII8s1cSTWi3fI0628z0Z
-	+rh9Cn+3aXRaYr8eRANLdk2+MSilgr0=
-Message-ID: <f085f3b2-0e66-49b7-a9af-4bb5b1acced1@ixit.cz>
-Date: Sat, 26 Dec 2026 18:16:39 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rjSVjaZX
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdd16d737bso35118205e9.3
+        for <stable@vger.kernel.org>; Sat, 26 Dec 2026 09:24:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798305865; x=1798910665; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rz1mJ0kgQAsUJoLJ88RgLAdRj5/i6huM3hRXFZehLzI=;
+        b=rjSVjaZXfeyP1PPdbM4Yv+tqsucQp85SuYB3jtVZ+bdGAOH84Nm4lTkVQmooFSeol6
+         SbpSGEkofDCzZMqMpqTa+TL/XJlewxVX8S2Byl2zvIHOwkKCEfaYWRO9UuPlQKGCUL8v
+         0yI5UgDHi6szark7FtFECHhQc8xbCYnXFADbnv25IwS8QIz93maQPYDEPu1gJYG/aw1q
+         X4a78OG9qsj7AW8thCcdqYArJSp1DM9c5Qeqw2ndkqOC2UGxNbuCa+7rtrwmuIf4Ws3H
+         Dfn4Hs+gS10bsv0GOYhkUdj5dwcg4neXscY0qlAUervJV+CiE8Jt+4WYvo1jzYG13nLB
+         18Rw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798305865; x=1798910665;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rz1mJ0kgQAsUJoLJ88RgLAdRj5/i6huM3hRXFZehLzI=;
+        b=c2N7PuTbdC8yi2Ti4KbRFJlof25Zb1M8epyn1t70athCvSLlRDDdMVJ4mC9hA/Pn/6
+         XmMuGW84SXtduiadjhun7LP7aAjZ66TZt4UgTAoXshxyZgiHOa8gRTI0hVA21tL2Lrj/
+         XEoXbzL4QBlLrmSbZdeFxrD1445TmgTHPE+LaD5C8vp8CLwynJNXjM70UUNDMToL62OF
+         NAVKv4C+WsfiFMUndu/5pCeaVAjsnMj0eucAUdK655e2n3DZ2KXJnUNYbgf1dFj8BCyc
+         V8cUYu/mmvzRQShnXmqstpD2yDkFpb7ZlwAbDgtSzg5DsXUmIN7i4wuOxu9CCZ/Iak3u
+         e9zw==
+X-Gm-Message-State: AB4q+uEChfSD9R2zgvQ+S1k8S4aitv/qwIAOL9BnqTjQUunXfKpKFdoz
+	IQ4OSXfVmYX0Jgoo7Ip6RzYQOMWAXyahQCrOjxuyIkK4LFwwrDZ88w/oXFLBs+JF
+X-Gm-Gg: AZFdTZeyCdRCFCNDO+ynwDvZN8q7UJ4QzdWdgkOyxcTXcj8tAfyrHFF49kWEL1wFe1i
+	CfgGPIJ3AjmoqbWaPFZ4h43L1U2VLCgU46fy7iS55ATUjwfQOwHQ6and9aC34SLImEbX7tb2C8F
+	jvOt7RZTh05gWRKt3Yx8dj62a6QEJQDFLQI+Jka8AWrw4YFfvP2ylUjz3ohy0Bv4cEh7MQIyYDz
+	R+KxllcjxMrS09plGGMJVLfDAPZ1X26M40Zx9NqDJ+nlRFU984AI2mL/O9XPbnGAaW6cYmP3tND
+	WoFdv7kyUqtu5t4bMB5z2SMrDuNkVLu8MH4PqngHJ93OiMqjJrPzeWaSmI5M8joGficnFUxs3j4
+	V0rKI13RwVd2y+ta0bsFsgWDPyFOy5OGd6mo1shUfO7ru26HhtECtkdVKyenmxAqVCwl01DMrnK
+	kj8oS31b1Gb26bPMzYy18b+LJENpc6b6kpa6U2IUw2jgys41aykMrWHktviVMNqDJ4F9dGVK1Zw
+	F0hoJ6crryVAkWC4B0CrkEelcMUD88IM6ebCIkAx1WKJFWwpGEfV2MNDE4txgM/JoMyVFtAUfqJ
+	JopSEnPQTyw7AbhaXgEgTx+pRWSZaV6p4ESNczLHaG1jMUiYoaS6cTna
+X-Received: by 2002:a05:600c:1381:b0:4bf:3357:2eef with SMTP id 5b1f17b1804b1-4bf335730e7mr435645e9.33.1798305865431;
+        Sat, 26 Dec 2026 09:24:25 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm23354543f8f.11.2026.12.26.09.24.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 09:24:24 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Josef Schlehofer <pepe.schlehofer@gmail.com>
+Cc: stable@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
+	Ping-Ke Shih <pkshih@realtek.com>,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>
+Subject: Re: [PATCH 6.12.y 0/4] wifi: rtw88: usb: fix a permanent RX stall
+Date: Sat, 26 Dec 2026 18:24:22 +0100
+Message-ID: <20261226172422.1507362-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261225143813.23176-1-pepe.schlehofer@gmail.com>
+References: <20261225143813.23176-1-pepe.schlehofer@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,78 +98,18 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: i2c: s5k3m5: Fix crop height returned by
- get_selection
-To: nemu1.2500.o.o@gmail.com,
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
- Sakari Ailus <sakari.ailus@linux.intel.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, stable@vger.kernel.org
-References: <20261215-s5k3m5-crop-height-v1-1-14caaeec6914@gmail.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20261215-s5k3m5-crop-height-v1-1-14caaeec6914@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 15/12/2026 13:48, Minase Ray via B4 Relay wrote:
-> From: Minase Ray <nemu1.2500.o.o@gmail.com>
-> 
-> s5k3m5_get_selection() assigns the mode width to the height of the
-> rectangle, so userspace gets a wrong height for both the crop rectangle
-> and the crop bounds.
-> 
-> Return the mode height instead.
-> 
-> Found by code inspection with the help of Claude Code, which also
-> drafted the fix and this message.
-> 
-> Fixes: 7d402666094c ("media: i2c: Add Samsung S5K3M5 13MP camera sensor driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
-> ---
-Reviewed-by: David Heidelberg <david@ixit.cz>
+> please consider these four mainline commits for 6.12.y.
+
+Our 6.12.123 product kernel carries backports of the same four commits,
+with functionally the same RX code as this series.
+
+AP mode on i.MX8MP (arm64, PREEMPT_RT) with an RTL8822BU and two RTL8821CU,
+2.4 and 5 GHz each: 10 rounds of connect, ping, iperf3 both ways and
+disconnect, a hostapd restart and a USB rebind. All passed, no kernel
+warning.
+
+Tested-by: Mehmet Fide <mehmet.fide@screeningeagle.com> # RTL8822BU, RTL8821CU
+
+Mehmet
