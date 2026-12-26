@@ -1,94 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798305867;
-	b=yQzSfcEUnvDcCydpf1rj9FGUF4jkQBTB/if9PcHH6gAIKy/183jcqr/utaxx7dDM/Lgq
-	 MoU+otAr0hDu+xxbSceCtb8K5aov3a59jQ6LwDeUcFcS9je+OCvD28Qa+ChPKTfJCNK06
-	 ADFMwi2NyWeXwDplWr+DbX/VIB35XlUgTWqKJTXK6qqRl8mnABdUSh8A8x7wE1EZyQXx8
-	 BD6luKMW1Aaeb4GuAICsXhTaCWEAXjVGky7MdKErJuybMdFn3lgo7MnSx93S+4DOHLafp
-	 YF/mYGh22J4NGybO/XdDue3IPpB2ZXgK/krm6L9Ek7hYGDO++ugpCZiOB9Q8qNJfhhg==
+	t=1798306056;
+	b=brZ/jeBtDUyRscq+Q6IvW2FNhdX2MwOruQLwKpwPZfiSVcfs2bmJkcr02yMrABCHucF6
+	 10UNuPQI9CsRwV3hWu8Q37bS0Gi5263h40QY0baY3Lvnmty3fVzHiU5K988hXH44shZHf
+	 F1FyeoEd2zUP96Bt7VHR3gs1EA7p4q+tRW2O8ocuVm2xP9em1YMnkbgWS2sZWH6/VnG2b
+	 7YBgbksjcJL9KEEQOV/CVDd54WhTprjFIV5C/oPYhe1j5h7CLdV5VEbZLurzPPfd6/Dl9
+	 Q/oCWgBhhycyJjQkmCPENCRUhj7mA+ANumLTL+RjNyH+rYcfrGjKRW5/GesHb7nupJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798305867;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=rz1mJ0kgQAsUJoLJ88RgLAdRj5/i6huM3hRXFZehLzI=;
-	b=tOS7hreQBeOJjO7/CSUO672kfLrMt6WfgIoWJrQnF4WsHc46IvizwaS7Pk4Gmgj8lGlx
-	 F6jx22Qb1l5CtbUKoRgtKtWhFIX2JXcDsaKD3EGa00nLGdAf09kLKM3bb1GpmePeR0jzs
-	 94JGbyodumeUMttb1bInIiFu2dKwkqoyXiSk7koXagKk20cTuugJKk5ZwbOR6j+viCQNC
-	 /kC9EZzp0WA7X2ypMc8fZQbv+J/tCroBsbJfOHDC/aRzwy4R1hwHOtfjze+/+YYiwLL2L
-	 epDAlAtU3BFMNzMwODIEE2GDhfyoMoSpkmoP7fbUIT71Y0E5jy2h/FiSBBVomJFB36w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798306056;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-MIME-Autoconverted:
+	 Content-Type;
+	bh=Ywi2UPwJErsBNYB84Uul8M0EEKkBGQ5jMUPhU2TU/JU=;
+	b=MJ4xMp1TJnSFi+mKcM4O2dcQsSaqzWu0VQHcUkBDoKmRgEsH9UbkFaaYTbQeDvBpKE9o
+	 vcMIopFG2kiM8jhg2UqTiFdbAK1r0/e8i3ucbjPJY+UQuDibSzL0jg9La16VFt2BUFoOk
+	 oH9wv93CwmhzXSQPzMHE+JQ0eD5Ktq20aXTP5gpB7SqTUtBEF6C7OnIldStIq1eWtLhlJ
+	 a2dVIN8uKvR9iWCkniS18ZW9OxpOmsdx1ENzPwE8wAOHQIv9wMyZHvCWnYkFb9BOl2eYa
+	 SM3n0DNvt4PAz3JytjqLU+LwRUhcabyCzxFQ5A9aRUEAeZNBBq95BdekNLtYIzZWAPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rjSVjaZX;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=2jWqQH1y;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=HqWMMAba;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 211E2606A31F
-	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 17:24:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 211E2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E11606A32D
+	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 17:27:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39E11606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rjSVjaZX
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdd16d737bso35118205e9.3
-        for <stable@vger.kernel.org>; Sat, 26 Dec 2026 09:24:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798305865; x=1798910665; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rz1mJ0kgQAsUJoLJ88RgLAdRj5/i6huM3hRXFZehLzI=;
-        b=rjSVjaZXfeyP1PPdbM4Yv+tqsucQp85SuYB3jtVZ+bdGAOH84Nm4lTkVQmooFSeol6
-         SbpSGEkofDCzZMqMpqTa+TL/XJlewxVX8S2Byl2zvIHOwkKCEfaYWRO9UuPlQKGCUL8v
-         0yI5UgDHi6szark7FtFECHhQc8xbCYnXFADbnv25IwS8QIz93maQPYDEPu1gJYG/aw1q
-         X4a78OG9qsj7AW8thCcdqYArJSp1DM9c5Qeqw2ndkqOC2UGxNbuCa+7rtrwmuIf4Ws3H
-         Dfn4Hs+gS10bsv0GOYhkUdj5dwcg4neXscY0qlAUervJV+CiE8Jt+4WYvo1jzYG13nLB
-         18Rw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798305865; x=1798910665;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rz1mJ0kgQAsUJoLJ88RgLAdRj5/i6huM3hRXFZehLzI=;
-        b=c2N7PuTbdC8yi2Ti4KbRFJlof25Zb1M8epyn1t70athCvSLlRDDdMVJ4mC9hA/Pn/6
-         XmMuGW84SXtduiadjhun7LP7aAjZ66TZt4UgTAoXshxyZgiHOa8gRTI0hVA21tL2Lrj/
-         XEoXbzL4QBlLrmSbZdeFxrD1445TmgTHPE+LaD5C8vp8CLwynJNXjM70UUNDMToL62OF
-         NAVKv4C+WsfiFMUndu/5pCeaVAjsnMj0eucAUdK655e2n3DZ2KXJnUNYbgf1dFj8BCyc
-         V8cUYu/mmvzRQShnXmqstpD2yDkFpb7ZlwAbDgtSzg5DsXUmIN7i4wuOxu9CCZ/Iak3u
-         e9zw==
-X-Gm-Message-State: AB4q+uEChfSD9R2zgvQ+S1k8S4aitv/qwIAOL9BnqTjQUunXfKpKFdoz
-	IQ4OSXfVmYX0Jgoo7Ip6RzYQOMWAXyahQCrOjxuyIkK4LFwwrDZ88w/oXFLBs+JF
-X-Gm-Gg: AZFdTZeyCdRCFCNDO+ynwDvZN8q7UJ4QzdWdgkOyxcTXcj8tAfyrHFF49kWEL1wFe1i
-	CfgGPIJ3AjmoqbWaPFZ4h43L1U2VLCgU46fy7iS55ATUjwfQOwHQ6and9aC34SLImEbX7tb2C8F
-	jvOt7RZTh05gWRKt3Yx8dj62a6QEJQDFLQI+Jka8AWrw4YFfvP2ylUjz3ohy0Bv4cEh7MQIyYDz
-	R+KxllcjxMrS09plGGMJVLfDAPZ1X26M40Zx9NqDJ+nlRFU984AI2mL/O9XPbnGAaW6cYmP3tND
-	WoFdv7kyUqtu5t4bMB5z2SMrDuNkVLu8MH4PqngHJ93OiMqjJrPzeWaSmI5M8joGficnFUxs3j4
-	V0rKI13RwVd2y+ta0bsFsgWDPyFOy5OGd6mo1shUfO7ru26HhtECtkdVKyenmxAqVCwl01DMrnK
-	kj8oS31b1Gb26bPMzYy18b+LJENpc6b6kpa6U2IUw2jgys41aykMrWHktviVMNqDJ4F9dGVK1Zw
-	F0hoJ6crryVAkWC4B0CrkEelcMUD88IM6ebCIkAx1WKJFWwpGEfV2MNDE4txgM/JoMyVFtAUfqJ
-	JopSEnPQTyw7AbhaXgEgTx+pRWSZaV6p4ESNczLHaG1jMUiYoaS6cTna
-X-Received: by 2002:a05:600c:1381:b0:4bf:3357:2eef with SMTP id 5b1f17b1804b1-4bf335730e7mr435645e9.33.1798305865431;
-        Sat, 26 Dec 2026 09:24:25 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm23354543f8f.11.2026.12.26.09.24.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 09:24:24 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Josef Schlehofer <pepe.schlehofer@gmail.com>
-Cc: stable@vger.kernel.org,
-	linux-wireless@vger.kernel.org,
-	Ping-Ke Shih <pkshih@realtek.com>,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>
-Subject: Re: [PATCH 6.12.y 0/4] wifi: rtw88: usb: fix a permanent RX stall
-Date: Sat, 26 Dec 2026 18:24:22 +0100
-Message-ID: <20261226172422.1507362-1-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261225143813.23176-1-pepe.schlehofer@gmail.com>
-References: <20261225143813.23176-1-pepe.schlehofer@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=2jWqQH1y;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=HqWMMAba
+DKIM-Signature: a=rsa-sha256; b=2jWqQH1ybuPDCx9SbIkajU4eGcmI0Yr30e9q8g0/3VuQMZZJ2vMcvj4OC1NNMCiMCfcNuroWacfoohKmVi35w002YTwjKdJGDccbnAwsMDIpR4jH3E/Y/T/9dpt094E0YbYfARo6p+R1AxwvuyNWUOP7FDj+49mvNhL6VcjtPXOgQZqnaVGcRWDNAL+pTfwbRSkKA51ETv/Ga6NQay774ZjWsEuio36Vmx2MBXRKeXzgql9Zw3uA7yuCrHT5cDh2/g4W90M5xZk4XVLBVOThsyL0DP/WaKaq1lznTMTC3LH9pVWHF9g5oEvbc3Z87c80opP1Gx0PzKCmBo9raTxxfg==; s=purelymail1; d=atomlin.com; v=1; bh=vqRjhghBMx7TwVJbGr9k6DsjZl3AVtJJoI8mooG/DQU=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=HqWMMAbav9sGe5cfX1HzAmWPNLoX770OGBP4ZVARRrWXD+JkTiUvoG5E4DRsljqVp820zneZ1sbWst7PNuhHcjdGmE+G49yIfVDumYwc6uBSBfvA7g3PoGl/wwdXnfll4rEnjexGTDj1uiFA/b4XWpma3s8B79iQSQ6yYH3EhTQczN0gupVdQabcBlAeQ6SMV6UJ4NhkM4ZSkk8tBkcibj5XsUivyGTRUeQqczJBAMDyoYGXJamAuKCv7YMMwhli9IyTIghBO7BsSX2UYAouiPm7yUjSgq2cR8kIq6LYBi43BMRAq/COr1KyDtYVjBkGJjWfbr6v+8Qd1DIuAM0tUw==; s=purelymail1; d=purelymail.com; v=1; bh=vqRjhghBMx7TwVJbGr9k6DsjZl3AVtJJoI8mooG/DQU=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: stable@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1477491324;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Sat, 26 Dec 2026 17:27:02 +0000 (UTC)
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: axboe@kernel.dk
+Cc: tom.leiming@gmail.com,
+	hare@suse.de,
+	dwagner@suse.de,
+	emilne@redhat.com,
+	frederic@kernel.org,
+	marco.crivellari@suse.com,
+	tj@kernel.org,
+	atomlin@atomlin.com,
+	sean@ashe.io,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v6] blk-mq: dispatch kworker to housekeeping CPU when hctx cpumask is empty
+Date: Sat, 26 Dec 2026 12:27:01 -0500
+Message-ID: <20261226172701.1185552-1-atomlin@atomlin.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,18 +71,213 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=UTF-8
 
-> please consider these four mainline commits for 6.12.y.
+Commit a46c27026da1 ("blk-mq: don't schedule block kworker on isolated
+CPUs") excluded isolated CPUs from hctx->cpumask to prevent worker
+threads from executing block work on isolated CPUs. When all CPUs mapped
+to a hardware queue are isolated (i.e. blk_mq_hctx_empty_cpumask(hctx)
+evaluates to true), blk_mq_hctx_next_cpu() returns WORK_CPU_UNBOUND with
+the intention of offloading execution.
 
-Our 6.12.123 product kernel carries backports of the same four commits,
-with functionally the same RX code as this series.
+However, kblockd_workqueue is allocated as a per-CPU workqueue
+(WQ_PERCPU). When WORK_CPU_UNBOUND is queued on a per-CPU workqueue, the
+workqueue core resolves the target CPU via raw_smp_processor_id().
+Consequently, if a task executing on a domain-isolated CPU submits I/O
+and triggers an asynchronous queue dispatch with zero delay (for
+instance, upon hardware queue congestion, tag/resource exhaustion
+returning BLK_STS_RESOURCE, or plugging), &hctx->run_work is queued
+directly onto the local isolated CPU's worker pool. This schedules the
+local per-CPU high-priority kworker (e.g. kworker/6:1H-kblockd) on
+the domain-isolated CPU. In real-time environments, an active SCHED_FIFO
+workload will starve this SCHED_NORMAL worker and stall hardware
+dispatch, while also introducing unwanted latency jitter on
+domain-isolated CPUs (e.g. via isolcpus=3Ddomain or an isolated cpuset
+partition, including when combined with nohz_full), defeating that
+commit's original objective.
 
-AP mode on i.MX8MP (arm64, PREEMPT_RT) with an RTL8822BU and two RTL8821CU,
-2.4 and 5 GHz each: 10 rounds of connect, ping, iperf3 both ways and
-disconnect, a hostapd restart and a USB rebind. All passed, no kernel
-warning.
+Introduce blk_mq_hctx_unbound_cpu() to select an online housekeeping CPU
+from housekeeping_cpumask(HK_TYPE_DOMAIN) via
+cpumask_any_and_distribute() when executing on an isolated CPU, and
+otherwise return WORK_CPU_UNBOUND. Gate the helper behind the static key
+housekeeping_overridden under CONFIG_CPU_ISOLATION so that common
+configurations without CPU isolation incur zero overhead across
+single-queue devices, hardware queues with empty cpumasks, and offline
+CPU fallback paths, while non-isolated CPUs preserve local execution
+via WORK_CPU_UNBOUND. Guard the slow-path check and cpumask selection
+with guard(preempt)() to stabilise smp_processor_id(), satisfy RCU
+dereferencing of housekeeping_cpumask(HK_TYPE_DOMAIN), and protect the
+per-CPU distribution state.
 
-Tested-by: Mehmet Fide <mehmet.fide@screeningeagle.com> # RTL8822BU, RTL8821CU
+Fixes: a46c27026da1 ("blk-mq: don't schedule block kworker on isolated CPUs=
+")
+Cc: Ming Lei <tom.leiming@gmail.com>
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: Frederic Weisbecker <frederic@kernel.org>
+Cc: Marco Crivellari <marco.crivellari@suse.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+---
+Note: As Frederic Weisbecker pointed out on v4, workqueue-level support
+(WQ_PREFER_PERCPU) is currently in development to handle isolated CPUs
+automatically, at which point kblockd_workqueue will be a candidate for
+simplification; in the meantime, this provides a minimal fix suitable
+for backporting.
 
-Mehmet
+Changes since v5:
+
+ - Rebased against block-next/block-7.5
+
+ - Clarified in the commit log that cpu_is_isolated() checks
+   HK_TYPE_DOMAIN, so the latency jitter rationale applies to
+   domain-isolated CPUs (isolcpus=3Ddomain or an isolated cpuset
+   partition, including when combined with nohz_full) rather than
+   nohz_full alone (Marco Crivellari)
+
+ - Replaced raw_smp_processor_id() with smp_processor_id() in
+   blk_mq_hctx_unbound_cpu() since preemption is already disabled by
+   guard(preempt)() (Marco Crivellari)
+
+ - Link to v5: https://lore.kernel.org/all/20261121235203.811792-1-atomlin@=
+atomlin.com/
+
+Changes since v4:
+
+ - Rebased against v7.4-rc1
+
+ - Hoisted #ifdef CONFIG_CPU_ISOLATION and
+   static_branch_unlikely(&housekeeping_overridden) into
+   blk_mq_hctx_unbound_cpu() so blk_mq_hctx_next_cpu() retains a single
+   fast-path check and non-isolated configurations avoid any RCU or
+   preemption guards across all unbound fallback paths
+
+ - Moved guard(preempt)() ahead of cpu_is_isolated(raw_smp_processor_id())
+   to prevent migration between reading the local CPU ID and selecting a
+   housekeeping CPU under CONFIG_PREEMPT_RCU, while satisfying
+   rcu_dereference_all_check() without a separate guard(rcu)()
+
+ - Consolidated the commit message summary into prose
+
+ - Link to v4: https://lore.kernel.org/lkml/20261022034737.47820-1-atomlin@=
+atomlin.com/
+
+Changes since v3:
+
+ - Create companion blktests test case (block/050) to reproduce this issue
+   and verify the fix (Daniel Wagner)
+
+ - Gate the single-queue (nr_hw_queues =3D=3D 1) check behind the static ke=
+y
+   housekeeping_overridden under CONFIG_CPU_ISOLATION to ensure the
+   common case without CPU isolation incurs zero overhead on the fast
+   path (Jens Axboe)
+
+ - Wrap the evaluation of cpu_is_isolated() inside guard(rcu)() in
+   blk_mq_hctx_unbound_cpu() to prevent an RCU lockdep warning and ensure
+   safe dereferencing of the housekeeping cpumask while concurrent cpuset
+   updates occur
+
+ - Disable preemption via guard(preempt)() around cpumask_any_and_distribut=
+e()
+   to prevent a preemption warning under CONFIG_PREEMPT_RCU and avoid
+   data races when accessing per-CPU distribution state
+
+ - Link to v3: https://lore.kernel.org/all/20261016052203.489760-1-atomlin@=
+atomlin.com/
+
+Changes since v2:
+
+ - Query housekeeping_cpumask(HK_TYPE_DOMAIN) instead of HK_TYPE_TIMER
+   to align with cpu_is_isolated(), workqueue affinity rules, and cpuset
+   isolated partitions
+
+ - Query the housekeeping cpumask under guard(rcu)() to safely handle
+   dynamic cpuset updates without lockdep warnings
+
+ - Validate that cpumask_any_and_distribute() returns a valid cpu ID
+   before returning, falling back cleanly to WORK_CPU_UNBOUND
+
+ - Link to v2: https://lore.kernel.org/lkml/20261015020225.422107-1-atomlin=
+@atomlin.com/
+
+Changes since v1:
+
+ - Introduce the blk_mq_hctx_unbound_cpu() helper to steer deferred work
+   to an online housekeeping CPU only when executing on an isolated
+   core, preserving WORK_CPU_UNBOUND and local cache locality for
+   housekeeping cores
+
+ - Apply blk_mq_hctx_unbound_cpu() across all unbound fallback paths in
+   blk_mq_hctx_next_cpu(), comprehensively covering single-queue devices
+   (nr_hw_queues =3D=3D 1), empty hardware queue cpumasks, and the offline
+   CPU fallback path.
+
+ - Elaborate in the commit log on the triggers for asynchronous queue
+   dispatch (e.g. tag exhaustion, BLK_STS_RESOURCE backpressure, and
+   plugging) and the SCHED_FIFO worker starvation hazard on isolated
+   cores
+
+ - Link to v1: https://lore.kernel.org/lkml/20261012012905.267920-1-atomlin=
+@atomlin.com/
+---
+ block/blk-mq.c | 23 +++++++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
+
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index 7fc29ee5e1ec..e16a3f9ca0dd 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -2312,6 +2312,25 @@ static bool blk_mq_hctx_empty_cpumask(struct blk_mq_=
+hw_ctx *hctx)
+         return hctx->next_cpu >=3D nr_cpu_ids;
+ }
+=20
++static inline int blk_mq_hctx_unbound_cpu(void)
++{
++#ifdef CONFIG_CPU_ISOLATION
++=09if (static_branch_unlikely(&housekeeping_overridden)) {
++=09=09int cpu;
++
++=09=09guard(preempt)();
++=09=09if (!cpu_is_isolated(smp_processor_id()))
++=09=09=09return WORK_CPU_UNBOUND;
++
++=09=09cpu =3D cpumask_any_and_distribute(housekeeping_cpumask(HK_TYPE_DOMA=
+IN),
++=09=09=09=09=09=09 cpu_online_mask);
++=09=09if (cpu < nr_cpu_ids)
++=09=09=09return cpu;
++=09}
++#endif
++=09return WORK_CPU_UNBOUND;
++}
++
+ /*
+  * It'd be great if the workqueue API had a way to pass
+  * in a mask and had some smarts for more clever placement.
+@@ -2325,7 +2344,7 @@ static int blk_mq_hctx_next_cpu(struct blk_mq_hw_ctx =
+*hctx)
+=20
+ =09/* Switch to unbound if no allowable CPUs in this hctx */
+ =09if (hctx->queue->nr_hw_queues =3D=3D 1 || blk_mq_hctx_empty_cpumask(hct=
+x))
+-=09=09return WORK_CPU_UNBOUND;
++=09=09return blk_mq_hctx_unbound_cpu();
+=20
+ =09if (--hctx->next_cpu_batch <=3D 0) {
+ select_cpu:
+@@ -2352,7 +2371,7 @@ static int blk_mq_hctx_next_cpu(struct blk_mq_hw_ctx =
+*hctx)
+ =09=09 */
+ =09=09hctx->next_cpu =3D next_cpu;
+ =09=09hctx->next_cpu_batch =3D 1;
+-=09=09return WORK_CPU_UNBOUND;
++=09=09return blk_mq_hctx_unbound_cpu();
+ =09}
+=20
+ =09hctx->next_cpu =3D next_cpu;
+--=20
+2.55.0
+
