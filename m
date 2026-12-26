@@ -1,91 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798256592;
-	b=csfJxvcwLIjPpV4GTKslQZ96HhzlEujfgqkvm3/9BLUrPxRhvPUzwgP9hdoxknRej9ku
-	 89VOMB6xTV4ZcoZWdqOD4MWXpmQc5/fxiZmlJHBqqN6yaFqGqs8VPIk1OI3bLabS3VeM7
-	 hkhAPS+K63xS3tO6XKB2yTVEw3NZetxlH1jqDmMyNVg8BHWM1Xeo7IIsMt41v4Dq280Lv
-	 ZBvMXXRIofmWbqIeTmXvsU/JtcQfBduIa3829Zc+CPe28LlpKB6CPxaN/4zwg3TpHaZKk
-	 0uF4XEVcX95qfM+4h7rlSAgpj+NsuQRobuTOMwHzsM66OJ4KoQMsmMCxxfa2jWPJzrg==
+	t=1798256593;
+	b=2Cun8KMdVhFPPFa/wjidU99lb+rp6Rup4lXkF0hreRomirl6A3VXPl+q6WDM9CL+c7Sj
+	 uR7Avux6ChO5lKJFkscw1kPw+OijwuR6pVDo4PV5U3zOooqL3w32zHZN7Okj4W78otuRf
+	 Ot64VR2G2OMUmCWN6ZCiLI/P7LgEK8Cy83eqXTh9+QHxENaFKn3FaCbPLj9pL82S11tLj
+	 Ta1LxdrgFn3BXJCOq2Zfe/5fDFAXjQgT0QPkV1aJw6EYle/m+WrgVs6O4XMYuEstj7cb1
+	 5wl4oCqBoIitqbpGKtN0WpF7SCKLtfJ9Iap+E+L8I6f9DKGuEoazsIqI1ECcFWIwylw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798256592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798256593;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=GeaWoTiWlzPVtyHd+z8UBhxRz7yzTUckXdIIUHof544=;
-	b=lwpFKtRWe8K+1rVrtvhZUcK6SU/31iKSDoBUOWNYzC7vMzihk9Jqj1ydJKNS/4YDX07I
-	 ZO+K+xem0O6w8Nv1Fcu6Ct6x4A8y5YQgj6KcB++Pbcz5DsY7LnAfoC78nOHGXdnmm8W79
-	 WoWAzgp+8mt2zrCzXRpp4wjWxFpurnkm7ukthaeVJuP+F0v+d1andzktuP5528IOBTc0C
-	 5pv6HdV/eJrFa+Vdsz+kHRUjS4djo3NWz+ddZwDe81T5E4yJM2ClM5rP9LBeEl+KK86jk
-	 a823tMBz0drPuX2KAD86zeYleuPzwwJA3XQz+EHIowLcFCgBV2+jG8K7ycxnD6nHYZw==
+	bh=HnlpbWZKF3PmKH2zigntrj5Mj8lMwywSuO4XrV86Fbo=;
+	b=ieu8XTov1G+x9YWwlG6vE4LeIMKM2KarpCRUaK2hvsIUZ6gV1jrDWNVWfva4XozPSWm5
+	 hK0gMi3I+HyLF7DlW3ccD144xbacoG9mw99ONiNgiCU+hV7VbEf3umgzj9uUSL1KM/Ois
+	 0YKwsLmreIU1nmqU6xY3wVcKEdCR6IiSHCnPxkLol+GnuIDTf4VWhfWvCm6/x6pDF2x1d
+	 LXTg9nUM3b5uYgwr2WRkrR81GHQecA3Y0cn1+RbQu2Kx+6w2PSAyMHpO4hjoysvGd4PgQ
+	 Rwmrem7YhfW7MZ/IHpccayNjtTkUIcQ6rSZLtnUePw5DXTjPikolVBV6j0jIYbGM/EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=BlmA5ei4;
-	arc=none smtp.remote-ip=209.85.210.43
-Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=FYtnfpWB;
+	arc=none smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A07E1606A326
-	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 03:43:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A07E1606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A421606A31F
+	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 03:43:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A421606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=BlmA5ei4
-Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-8665b74fb4fso2330481a34.3
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:43:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=FYtnfpWB
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-8654b652538so2629727a34.2
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:43:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798256590; x=1798861390; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1798256592; x=1798861392; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GeaWoTiWlzPVtyHd+z8UBhxRz7yzTUckXdIIUHof544=;
-        b=BlmA5ei4Ge+aGHDRDGf6TkqfzmCLsdh3kE6pwldeGKuDToC834mOoV0zKzwttACZWs
-         /lTe4KAYTADMy9QKNRMZkSfbapvr52reSpR99twppnPbIbFZjsfxinU09EdjhbC+SmrO
-         ufv1uIOQ4nyMvzlm3uXRhRM4SXLVm42E4MZ4pq8VW1y3H/C+ylrKfHZ7X66xHQkK9cyU
-         WvukU2eYY1F9L043s198wZvc4pEBe61OFw6P+pWnhWE48RvxJAlgWSllkTKRIM6CrJpC
-         uEtlF/zL+zGHhf03qDMes/ICvqbrDtEa+6KtkK6syhpDm6+EJksJexil1S2gySpekgz4
-         LoIA==
+        bh=HnlpbWZKF3PmKH2zigntrj5Mj8lMwywSuO4XrV86Fbo=;
+        b=FYtnfpWBM3+AKl8VDIpIOaIjDc1Yd8So0WlDc8yoL4IX84UheACPWduRiL8Xv3Jfm/
+         gvNWnsAKvpBC1krERRRHP9/Vztve029lsf/fBDJ03Yz0uSqChzH5jIoMFAOBB4qpOlZL
+         7S0GztZh2fndQjAGFl8/iG8Gm3Rf3UWPzutEEs4vPqhJQLqbgpBwcZAzfI4v+2H3f4VZ
+         16oTfvLbDxCKo+XZ5w8AhdoZ4yHygXxpEWTN6DFSB+Ibd1N3RvHRBoaOkFfsLQaGHpL2
+         VRs6dE6oOP3jCjF5RY1yZCzVp7u1EGGMX2UP8WwNelYajVB7iIZyoABt3O7pdB5mEhhF
+         QDqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798256590; x=1798861390;
+        d=1e100.net; s=20260707; t=1798256592; x=1798861392;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GeaWoTiWlzPVtyHd+z8UBhxRz7yzTUckXdIIUHof544=;
-        b=IX5qtLwwh3pwdPU+txbmBcZqQ60QKHR/Uh0tMH9n7e3FhbHGVFm7UAKqnk1UkX7q6h
-         lAT5INayPB090xlYidkFo8DfIktIXTTZ5vE1+umEMxrkQpLpUNvL8u2rZM+kBz4F2cu4
-         eioLVT0xEmu3cg9CxdDZLLfoLYvKdbYDZmlWNX+dX/zhezKwwHkPyS9Oyj0Nlnzu1McF
-         lbhmjibhYG34pp7TMCErJHrr39KvmbnsCMhwpufVIRjQX5A0Aw0Ibjr1XswNAujAxcf8
-         VAmCIN4flCAH0b9XgtWwWQ+7qjPJlHHP+/sB7Dnn5+Ca9b8N3H3goob5tY+jugSuWraM
-         2uug==
-X-Gm-Message-State: AB4q+uFrsJcuSiF2tlhrFdV2wTITvOFsL33wKcUXWj3wyU+BYGgEA5ww
-	7OD8tKMuuIM5kD96x8uinola7crUSfP5wCcp7gyO/sPM7z9qXn08UQmWhfwxvv5zotvOP35X6O8
-	oZrbgviA=
-X-Gm-Gg: AZFdTZdwOidZNiH2Gv/XhCFq481hqK5k5cBvdnvEavFuAFtdvOCfsM3N/VqgmRJe0o9
-	hQiOlZ2sPRBcqE5WinKP2e5t8jeNPf6cctoBAIhSrozU0TJvEhOCpTMoIL90IafRxQwohm6RYPX
-	sVs5+JBmXemHBlEkL3B/Vvn0SiZpe6ATHgMI7T2vFCvgGxbb0vQY1f4JUlV8braRoFDd0X85XvV
-	25713hRGK48o39EWixIIj2ZS5kfgYQoQ50ikXOveK19uujLPMbznTWBXdm0R0U2AbrHOt/wIuoe
-	CbaRpERs/N/+XbYOqppuFE8eD0nYCaHempOIN6a/LXWYLqv4SfkWSZJvN/riUHECfd1Ez/eocr3
-	s5tYwrpyOoIuH7gVfYLXFWAwl+uaRMnHK5ckGl9j/zt3PZhJ7FEY5EPMCYqEoZp2UZi2Yx2Vpvj
-	rpx+HICgiEqEWjzkPCV56mm0qgLXu8CpCbsdbioP5zTIXObmTjXD31CI2hlyaSYNdCCvfDm+rIJ
-	9px2ilvYwHgu1ctGG4788nw3/fxf/Jqxn9/0DQPjJoQaMWUopXq6/qRcC2KwuEzVl1hyxZTfyT5
-	hQto0RqL1BrCBWB2wVIwaNVw7DGO4NTsM6d7ng67Vnm9S4hKvNb7g5vOGiyCfPGpDXSrzyZny2h
-	kOGxlJscW5cM9Emxwy6QWL7X1rfDwZ+cBQhZ0Sb3q+CobBN+aqEf6vNijUg==
-X-Received: by 2002:a05:6830:438a:b0:862:c4ae:7ff8 with SMTP id 46e09a7af769-86683fe7ea1mr11738362a34.7.1798256590649;
-        Fri, 25 Dec 2026 19:43:10 -0800 (PST)
+        bh=HnlpbWZKF3PmKH2zigntrj5Mj8lMwywSuO4XrV86Fbo=;
+        b=C0JWH2Pl51Z28soQ4GESDwrCxhALuA6gtQxlAL82bSiLNW6+XMJy8PzATkv88nS6vI
+         wDsu13Hr9Op+IYwWFKGkjw9tRlvRg9hir1cjXxRaUj125948kUucSh/WahyZ02ZD1P3R
+         7ktUpGxmQ+NKbQxiNxKy1xYsdgFGNVL/ugIAUflavH+kVzkBd5M7J/zizq7ClnM/ccwR
+         5HypfVIP9nyypWHKs3+Rn9YkWg2itkDaPm1SbfA/nTj1M8PghtFcmHJxMqnoHEqEvXfP
+         QJ/XBTT9zx9lrTqgJNRfxCpkyghkIEZq1KAnFC8PEJgHz/JNtFnyevfa92ysR3nMGLlt
+         tmGQ==
+X-Gm-Message-State: AB4q+uEghLYJe9cPSlCJn1TR54qp78uQ3Jc2pEx8yCO8wwfDS9LgxffL
+	LDoulyCmZlUe8MDLJBVANWzZXHnvYUZhAdGldqfZ+oIEOhZFLs8ol+ZZzdV8wMi76c1PAHWhKq3
+	m3kPokb4=
+X-Gm-Gg: AZFdTZf2PRHCJn2ucTESSPZXBAB5DLpZ/CTocmuKIIccvj8o4VKtM/o3nD5rfDYTPb/
+	pdZk/VA7oGb44wELWY6xko9KSHw64IjTcRC1iwwnrCe+VSpip7c2s6JuKE5cF/aQ0xeg4wVHBrq
+	GlEXIHn7olhv2R1AqEhCe9gLXbDsyI2X+r3yRniPST4HvuL6t7d9ZBC53wobUVAk8tcj8qv9LOg
+	lWLhO8RPEEd/oYSXXbfE89gmj6oa/mAf/Ds+gy9BakNaVt/tgLs4eXiIUqjHLDiYMjnsMTLEFwO
+	/zPN7YRuQbqXjcmBOWg2jVjLaIdfyKkbffhnZMF40Yj5iyZ1TaYm3PfkygXTQXcyMI+Z2Uv9QRW
+	mfvwnJJwLmQkRVpPuVQp9/PfVFPxTDDANnVhMbM/X9vv4pjhjJjkJ3UTiLhQrYHaaSmKqAeL6Yk
+	9U6CYMnhjrHwk8NvyCDatM/orTmA3KBZ1m5podCS2x3pIDUXCAxEV7yZgHrDAsOCH+wvkxzUDsw
+	opZCWC23/+PpVqVYNVMLk1jRey8CXdR8WBNl8mmNkr7+pi8UxvyzbIlMLcUFASxzLiVC1E9bSiR
+	r/lN0J5zaLGNqmd/vwFVvdhTVgStaNgr/eBSvmzrF8r9SRjbwFWusJLdpCWuCDfRA9mGCOQZ/Ai
+	SO1SSD/QIWvFdWGDJee3BCA6SwGohAjhaPa4iECJs2N4Xgx9UlwcJIr3XNI3K5QbetaigpmBZR6
+	3chaM=
+X-Received: by 2002:a05:6830:25c2:b0:866:1217:169c with SMTP id 46e09a7af769-8668402647dmr11754773a34.5.1798256592375;
+        Fri, 25 Dec 2026 19:43:12 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8684b9773f0sm125966a34.13.2026.12.25.19.43.08
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8684b9773f0sm125966a34.13.2026.12.25.19.43.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 19:43:09 -0800 (PST)
+        Fri, 25 Dec 2026 19:43:11 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 7.4.y 19/24] io_uring/rw: don't reissue requests that were issued blocking
-Date: Sat, 26 Dec 2026 03:42:26 +0000
-Message-ID: <20261226034232.3326424-20-axboe@kernel.dk>
+Subject: [PATCH 7.4.y 20/24] io_uring/wait: clamp min_events as unsigned
+Date: Sat, 26 Dec 2026 03:42:27 +0000
+Message-ID: <20261226034232.3326424-21-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261226034232.3326424-1-axboe@kernel.dk>
 References: <20261226034232.3326424-1-axboe@kernel.dk>
@@ -100,83 +101,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Yun Wang <arsenova@a7snv.com>
+From: Yichong Chen <chenyichong@uniontech.com>
 
-Commit ca7ab4a48cb3a1349426572659d77a74f3e35eac upstream.
+Commit dfc777925f1ce3d1e990c5da2ec6f214426c87af upstream.
 
-io_rw_should_reissue() decides whether a read or write that completed
-with -EAGAIN or -EOPNOTSUPP is retried from io-wq. It uses
-io_wq_current_is_worker() to tell whether the request has already been
-issued from blocking context. That only works when ->ki_complete() runs
-in the io-wq worker that issued the request. When the completion runs
-anywhere else, for example in the block layer completion path, in the
-iomap s_dio_done_wq worker, or in a FUSE server thread answering an
-async direct I/O request, the check is false and the request is
-reissued even though the previous attempt was already a blocking one.
-If the lower layer keeps returning the same error, the request is
-reissued forever and its CQE is never posted.
+io_cqring_wait() clamps min_events with min_t(int, ...), but
+io_uring_enter() passes the u32 min_complete straight in. Anything above
+INT_MAX is negative by then, so the clamp is a no-op and
+io_should_wake() reads cq.tail + min_events as a positive distance from
+cq.tail. The wait returns 0 with no events available instead of blocking
+for the clamped count; min_complete = 0xffffffff returns immediately,
+while 1 and INT_MAX block for the timeout as expected. Clamp as unsigned,
+as io_iopoll_check() already does.
 
-Before v6.14 such completions were not reissued:
-io_rw_should_reissue() returned false outside the submitting thread
-group and outside task context, and a reissue flagged from an async
-completion was not acted upon. The two commits in the Fixes tags made
-these completions reissue from io-wq, which is what the nvme multipath
-retry from a kworker needs.
-
-The kiocb already records how the request was issued: __io_read() and
-io_write() set IOCB_NOWAIT for a nonblocking attempt and clear it for a
-blocking one. Use that instead of io_wq_current_is_worker(). A request
-that was issued nonblocking can still be reissued once from io-wq, so
-the nvme multipath case keeps working, and so does the LVM snapshot
-case, where REQ_NOWAIT bios fail with -EOPNOTSUPP while the snapshot is
-being created. That retry was restored by
-commit 927069c4ac2c ("Revert "io_uring/rw: drop -EOPNOTSUPP check in __io_complete_rw_common()"").
-IOPOLL requests keep their current behaviour.
-
-This can be reproduced with NVMe fault injection. NVME_SC_INVALID_OPCODE
-with DNR set is mapped to BLK_STS_NOTSUPP:
-
-  cd /sys/kernel/debug/nvme0n1/fault_inject
-  echo 0x02 > opcode; echo 0x01 > status; echo 1 > dont_retry
-  echo 20 > times; echo 100 > probability
-  fio --name=r --ioengine=io_uring --direct=1 --rw=read --bs=4k \
-      --size=4k --filename=/dev/nvme0n1
-
-Without this patch the single 4 KiB read uses up all 20 injected
-failures, then completes successfully, and fio reports no error; the
-loop is only bounded by the injection count. With this patch the read
-fails with -EOPNOTSUPP after two attempts, one nonblocking and one
-blocking. The same holds for an ext4 file on that device. A FUSE server
-with FUSE_ASYNC_DIO and FOPEN_DIRECT_IO that answers READ with -EAGAIN
-or -EOPNOTSUPP shows the same loop for IORING_OP_READ.
-
-Fixes: d803d123948f ("io_uring/rw: handle -EAGAIN retry at IO completion time")
-Fixes: b08e02045002 ("io_uring/rw: don't gate retry on completion context")
-Cc: stable@vger.kernel.org
-Reviewed-by: Anuj Gupta <anuj20.g@samsung.com>
-Signed-off-by: Yun Wang <arsenova@a7snv.com>
-Link: https://patch.msgid.link/20261215180229.100214-2-arsenova@a7snv.com
+Fixes: 816619782bdc ("io_uring: move min_events sanitisation")
+Signed-off-by: Yichong Chen <chenyichong@uniontech.com>
+Link: https://patch.msgid.link/20261124055416.1641002-1-chenyichong@uniontech.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- io_uring/rw.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ io_uring/wait.c | 4 ++--
+ io_uring/wait.h | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/io_uring/rw.c b/io_uring/rw.c
-index cf20597ba6a8..ba07d361d471 100644
---- a/io_uring/rw.c
-+++ b/io_uring/rw.c
-@@ -490,8 +490,9 @@ static bool io_rw_should_reissue(struct io_kiocb *req)
+diff --git a/io_uring/wait.c b/io_uring/wait.c
+index 367d49d631ec..c038b1c186b2 100644
+--- a/io_uring/wait.c
++++ b/io_uring/wait.c
+@@ -212,7 +212,7 @@ static inline int io_cqring_wait_schedule(struct io_ring_ctx *ctx,
+  * Wait until events become available, if we don't already have some. The
+  * application must reap them itself, as they reside on the shared cq ring.
+  */
+-int io_cqring_wait(struct io_ring_ctx *ctx, int min_events, u32 flags,
++int io_cqring_wait(struct io_ring_ctx *ctx, unsigned int min_events, u32 flags,
+ 		   struct ext_arg *ext_arg)
+ {
+ 	struct io_wait_queue iowq;
+@@ -220,7 +220,7 @@ int io_cqring_wait(struct io_ring_ctx *ctx, int min_events, u32 flags,
+ 	ktime_t start_time;
+ 	int ret, nr_wait;
  
- 	if (!S_ISBLK(mode) && !S_ISREG(mode))
- 		return false;
--	if ((req->flags & REQ_F_NOWAIT) || (io_wq_current_is_worker() &&
--	    !(req->flags & REQ_F_IOPOLL)))
-+	if ((req->flags & REQ_F_NOWAIT) ||
-+	    (!(req->flags & REQ_F_IOPOLL) &&
-+	     !(rw->kiocb.ki_flags & IOCB_NOWAIT)))
- 		return false;
- 	/*
- 	 * If ref is dying, we might be running poll reap from the exit work.
+-	min_events = min_t(int, min_events, ctx->cq_entries);
++	min_events = min(min_events, ctx->cq_entries);
+ 
+ 	if (!io_allowed_run_tw(ctx))
+ 		return -EEXIST;
+diff --git a/io_uring/wait.h b/io_uring/wait.h
+index eb5ae8a6fc94..07e1e9ea03cd 100644
+--- a/io_uring/wait.h
++++ b/io_uring/wait.h
+@@ -38,7 +38,7 @@ struct ext_arg {
+ 	bool iowait;
+ };
+ 
+-int io_cqring_wait(struct io_ring_ctx *ctx, int min_events, u32 flags,
++int io_cqring_wait(struct io_ring_ctx *ctx, unsigned int min_events, u32 flags,
+ 		   struct ext_arg *ext_arg);
+ int io_run_task_work_sig(struct io_ring_ctx *ctx);
+ void io_cqring_do_overflow_flush(struct io_ring_ctx *ctx);
 -- 
 2.55.0
 
