@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798263831;
-	b=010Kaa+lQFslCR8RKfnpz+lnHRoTVn0dliQcoYd1XMh+L71SvXG7hq9lPO27mhwbEX9+
-	 SFARIoAcRxPnfhwuJ8rWmw+cJ+K3nx50S+tDID9SM/+2X5flshmFkDIylFdxS8ShJwGH2
-	 qR8gTmlN6P0G+AlT+WJrNfauWbjj6TjG1kruwMRfQMBZtAbBozJgQO1j+hUOXIaEAg0uO
-	 2twkotA42bFltAKvO7fcy7J4ai8d2d54tr5EMzbGS5ur5G0+fDH59EaNYA5/UUe6JAE8E
-	 rdHdUBKY38VKTRVWE6R6nILLixuR015QUhR8vBdM+j8f9fStfUhqtPXuT3RDf+mx31Q==
+	t=1798267078;
+	b=MJc287PDJT5BZ1JDGrjd8WZvOXc7WOUwlJmmmDWr3u+zhEfE5tBQLm1EKRQu6pw62iBp
+	 DrWvlyxXawQaTgW6TNYR6WJw4IhIAedKFnHyumjktyinwUG+S6AS5+o5LGuUHOwIfqdXq
+	 N5YQHIFWY06dsHRqRSwcGaau/Iw/cbDnVTtrta16JjXAO1nWbXTDrnvRau8/F8jJK/8SI
+	 dYEvWNqdnhvu1biYpf7tMYxFZpX1kNppnf2oQ9mlun7TtIDzPoGfHbIU+/lsimryb++P1
+	 gqLhzK9F53udb1lLZd5xqMDOFPbmOJd9Z6zaJhrT5CRH/asbnZbVp5dantL8prQPn4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798263831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798267078;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=hp4V465Kj0ew/Wa/qvmMB8aNXWxrh/172CfGIRPRgAQ=;
-	b=NA8crtKsRLx2fuW3XwY5SQJBdUrjBiiFzVs/hP1EzSq9k/+qQuGCxp/UDkNTWGUD5n6r
-	 rhI2qFZFjE2uYFxZ9TdlrxBx+HYM6FfgQWJ1tN5KOHt951PhoNa5PfidS0Bpmvk8/Ztms
-	 sQFdmFnSM41alEQUKp5d/IfAEBPrbjz1yjdS0op6TFDLId/OGaUw4UZ5mxSOclKAU8RDe
-	 vY9SofdbrSLjgdQ/FuwZSmiJXQPbt9JErhpt+24oVgcRMGVtOvsa8hyPb7Tut9BpwBiYW
-	 2i1LDb1Vna55K5maOkYhHU3m91iPPJ6ZpyaUpK/qdzfmsTEXR7PtS+SVMzYyial/Zaw==
+	bh=DmkVtT9Yp1lC2G5lP89kWLB8DWXEGFf3M3HW+zp5dqo=;
+	b=rlChkqCEUXHo72mTqRTvWNv8fIyMQiKY4h7QBnFiEUpOVkopamQsVOjtwhptgzQoUTpy
+	 tfFOaoSJ67BblSC+Dbbv84ZfBNsO8+BU1kGZRhfUTgeYbzsXWa+RS73BK8NkSbJr6xurx
+	 yzSoZHymSHc1pXXZzvM88VidAczvmwcjC6fNJFLCqKymG0Q7Y6+J3nrnjkSdxPfZEP9Tu
+	 UH9+Iw5vypfCiFSiesMXZmPMKqssey19e180wNfTt5aXtDGrrw4U4/PVcfrabu0Dn5SNK
+	 ITclZvFb9CA75GzsORi4q6gO3kVUZ5JmH0UCJIZn0fOywHRJwIs3snHzr3hBSdnDp3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UlPiDmu+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7cpIP0t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 391F3606A31F;
-	Sat, 26 Dec 2026 05:43:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4870C606A31A;
+	Sat, 26 Dec 2026 06:37:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UlPiDmu+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16B2F1F000DA;
-	Sat, 26 Dec 2026 05:43:50 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7cpIP0t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 031BE1F000D9;
+	Sat, 26 Dec 2026 06:37:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798263830;
-	bh=hp4V465Kj0ew/Wa/qvmMB8aNXWxrh/172CfGIRPRgAQ=;
+	s=k20260515; t=1798267077;
+	bh=DmkVtT9Yp1lC2G5lP89kWLB8DWXEGFf3M3HW+zp5dqo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=UlPiDmu+KYBuXiwTUhzwCGAUvIlqnksKTLKWVZDMBefsA+15mFHzEYdek6dvIlHqS
-	 pQGGaKTtNwcS4LCl9kYzRPjG2c7Mml2uWSN4Ux3APBgih/KIiX/dfXEYTQHZNtZCmw
-	 tTJwcpgcBKWVx++782ZsFIdyE+5LHI2NIJ5O4x16wcsFptjQ9MXHXfGKeQo2UuRjQC
-	 iRBFfNyAqc2rMIofPvYhTcC+rnL2XgUuQ9e8eARwaWE2SrveATwL4sDl91IO1q1EoQ
-	 HwSKjdnLi88XPCxcV2cm2eWvshFwgjHVpfQIO6goewqOc68v0jpi9qJYF6gA3mpQ8c
-	 gEVDBZQH7pKrA==
-Subject: Re: [PATCH v3] can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
+	b=H7cpIP0tU9YavXD84OBUx/iW8pRNX/1UPYcjY2ai+yQTNBJ9Twiu+G0CwIkz4YNap
+	 g9KH8ud7EdivD2t+CoYmbCc2S/DlZhAmesgtTElLscMAv4rYNO91VYSfP3cLQ4W5sk
+	 BFJDb3rC6tm2rYsBgxLKjzwuuKyc5he1hn57XiJCgQ0njxFCiI4xOMe6c6UYao5ctS
+	 5dEpYxQ86srXI7AoRwUyDmKWC+gfaEeQHnSTiuVypBQfRaEPt4fgnzlVHTea0R+ojL
+	 bICKi0H2s/NJb8hf3c89jOcrxr94Ch6cOdmsTDXCdDV8lgY/XyPv0CZh9VRkydPtwM
+	 kLQNPbdu9Okzg==
+Subject: Re: [PATCH v4] can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
 From: netdev-bot+sashiko@kernel.org
 To: tristmd@gmail.com
 Cc: robin@protonic.nl, o.rempel@pengutronix.de, kernel@pengutronix.de,
- socketcan@hartkopp.net, mkl@pengutronix.de,
- penguin-kernel@I-love.SAKURA.ne.jp, linux-can@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- tristan@talencesecurity.com, kuba@kernel.org
-Date: Sat, 26 Dec 2026 05:43:49 +0000
-Message-ID: <179826382956.3130.7279680542882095911@kernel.org>
-In-Reply-To: <20261224164315.1910684-1-tristmd@gmail.com>
-References: <20261224164315.1910684-1-tristmd@gmail.com>
-X-sashiko-severity: High
+ socketcan@hartkopp.net, mkl@pengutronix.de, bigeasy@linutronix.de,
+ clrkwllms@kernel.org, rostedt@goodmis.org, linux-can@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, tristan@talencesecurity.com, kuba@kernel.org
+Date: Sat, 26 Dec 2026 06:37:56 +0000
+Message-ID: <179826707651.3130.12332808060483878828@kernel.org>
+In-Reply-To: <20261224173604.2361657-1-tristmd@gmail.com>
+References: <20261224173604.2361657-1-tristmd@gmail.com>
+X-sashiko-severity: Critical
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -65,10 +65,10 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 (1) · High: 1 · Medium: 3 · Low: 2
+Critical: 1 (1) · High: 2 (1) · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,296 +76,44 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] On PREEMPT_RT, the new hrtimer_cancel() calls under priv->lock
-  in j1939_ecu_unmap_all() can deadlock against the hrtimer softirq.
-- [Medium] The leak described in the commit message cannot happen on the
-  tree this patch applies to.
-- [Medium] Cancelling address-claim timers in j1939_ecu_unmap_all()
-  breaks address claiming across an interface down/up cycle.
-- [Medium] The new timer cancellation is not final when the last socket
-  closes while the interface is still up.
-- [Low] The Fixes: tag names the wrong commit, and the stable tag omits a
-  prerequisite.
-- [Low] The comment in j1939_ecu_timer_handler() that justifies
-  write_trylock() is now incomplete.
+- [Critical] j1939_ecu_unmap_all() in net/can/j1939/bus.c pins the ECUs
+  on priv->ecus under priv->lock (lines 120-125), drops the lock, walks…
+- [High] j1939_ecu_unmap_all() in net/can/j1939/bus.c sets ecu->addr =
+  J1939_IDLE_ADDR for every ECU on priv->ecus (line 122) before the…
+- [High] j1939_ecu_unmap_all() in net/can/j1939/bus.c cancels each
+  address-claim timer once (lines 139-140) but nothing stops the timer…
+- [Medium] The commit message and the new comment in
+  j1939_ecu_unmap_all() (net/can/j1939/bus.c lines 135-137) misdescribe…
 
 Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but the new
-  priv->ecus walk in j1939_ecu_unmap_all() is exposed to it.
+- [Critical] This problem wasn't introduced by this patch, but
+  j1939_ac_recv() (net/can/j1939/address-claim.c lines 260 and 268) and…
+- [High] This problem wasn't introduced by this patch, but the priv->lock
+  versus softirq_expiry_lock ABBA deadlock that the new comment in…
 
 --
 
 can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
 
-This patch makes j1939_ecu_unmap_all() cancel the address-claim timers of all
-ECUs on priv->ecus before it unmaps the entries in priv->ents[]. The stated
-goal is to stop a pending timer from re-mapping an ECU after the network
-device is unregistered, which would leak the ndev and priv structures.
+This commit makes j1939_ecu_unmap_all() cancel the address-claim timers of
+all ECUs on priv->ecus, so that a pending timer no longer pins the ECU, priv
+and ndev after teardown. It pins each ECU and resets its address under
+priv->lock, cancels the timers without the lock, then drops the pins and
+unmaps the remaining priv->ents[] entries.
 
-> If a pending timer fires after the network device is unregistered,
-> j1939_ecu_timer_handler() re-maps the ECU into priv->ents[], creating a
-> stale reference that leaks the ndev and priv structures when teardown
-> resumes.
+> j1939_ecu_unmap_all() iterates priv->ents[] to unmap ECUs during
+> NETDEV_UNREGISTER, but does not cancel the address-claim timers.
 
-[Severity: Medium]
-Can this leak still happen on the tree this patch applies to?
+[ ... ]
 
-Commit 9b66149381eb ("can: j1939: fix "struct j1939_ecu" refcount leak") is
-already in the base, and it added this check:
-
-net/can/j1939/bus.c:j1939_ecu_map_locked() {
-	...
-	if (!kref_read(&priv->rx_kref))
-		return;
-	...
-}
-
-On NETDEV_UNREGISTER, the unmap is reached with rx_kref already at zero:
-
-j1939_sk_netdev_event_unregister()
-  j1939_netdev_stop()
-    kref_put_mutex(&priv->rx_kref, __j1939_rx_release, ...)
-      __j1939_rx_release()
-        j1939_ecu_unmap_all()
-
-A timer firing after that point skips the mapping, and
-j1939_ecu_timer_handler() then drops the timer's own ECU reference. The
-release looks delayed until the timer fires, rather than leaked.
-
-If the handler gets priv->lock while rx_kref is still non-zero, the final
-j1939_ecu_unmap_all() removes that mapping afterwards.
-
-Is there a path that still leaks with 9b66149381eb applied? If not, could the
-commit message mention that commit and describe this change as a cleanup that
-releases the references sooner?
-
-> Fixes: 93a27b5891b8 ("can: j1939: add missing calls in NETDEV_UNREGISTER notification handler")
-> Cc: stable@vger.kernel.org
-
-[Severity: Low]
-Is this the right Fixes: target?
-
-93a27b5891b8 only added the j1939_cancel_active_session() and
-j1939_sk_netdev_event_netdown() calls to the NETDEV_UNREGISTER case in
-net/can/j1939/main.c:j1939_netdev_notify(). It did not touch
-j1939_ecu_unmap_all(), the ECU timer or the ents[] mapping.
-
-The missing cancellation seems to date from 9d71dd0c7009 ("can: add support of
-SAE J1939 protocol").
-
-Should the stable tag also note the dependency on 32ef7b4de77b ("can: j1939:
-avoid address-claim timer deadlock")? That commit changed the timer callback
-to use write_trylock(), and the new loop relies on this because it cancels the
-timer with priv->lock held.
-
-A tree with 93a27b5891b8 but without 32ef7b4de77b would match the tags here,
-and applying this patch there would add another instance of that deadlock.
-
-> diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
-> index b045d5c177e37..8140562eb9467 100644
-> --- a/net/can/j1939/bus.c
-> +++ b/net/can/j1939/bus.c
-> @@ -109,9 +109,13 @@ void j1939_ecu_unmap(struct j1939_ecu *ecu)
->  
->  void j1939_ecu_unmap_all(struct j1939_priv *priv)
->  {
-> +	struct j1939_ecu *ecu, *tmp;
->  	int i;
->  
->  	write_lock_bh(&priv->lock);
-> +	list_for_each_entry_safe(ecu, tmp, &priv->ecus, list)
-
-[Severity: Critical]
-[Finding: gpt-6-3-astra-1-4-placeholder]That last Finding tag is wrong: I wrote a made-up ID there. The correct one is gpt-6-3-astra-5-16. Please discard everything above and use only the complete report below.
-
-can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
-
-This patch makes j1939_ecu_unmap_all() cancel the address-claim timers of all
-ECUs on priv->ecus before it unmaps the entries in priv->ents[]. The stated
-goal is to stop a pending timer from re-mapping an ECU after the network
-device is unregistered, which would leak the ndev and priv structures.
-
-> If a pending timer fires after the network device is unregistered,
-> j1939_ecu_timer_handler() re-maps the ECU into priv->ents[], creating a
-> stale reference that leaks the ndev and priv structures when teardown
-> resumes.
+> The pending timer holds a kref on the ECU, keeping the ECU, priv, and
+> ndev structures pinned until the timer eventually fires.  While the
+> rx_kref guard in j1939_ecu_map_locked() prevents re-mapping after
+> teardown, the stale timer still delays resource release.
 
 [Severity: Medium]
-Can this leak still happen on the tree this patch applies to?
-
-Commit 9b66149381eb ("can: j1939: fix "struct j1939_ecu" refcount leak") is
-already in the base, and it added this check:
-
-net/can/j1939/bus.c:j1939_ecu_map_locked() {
-	...
-	if (!kref_read(&priv->rx_kref))
-		return;
-	...
-}
-
-On NETDEV_UNREGISTER, the unmap is reached with rx_kref already at zero:
-
-j1939_sk_netdev_event_unregister()
-  j1939_netdev_stop()
-    kref_put_mutex(&priv->rx_kref, __j1939_rx_release, ...)
-      __j1939_rx_release()
-        j1939_ecu_unmap_all()
-
-A timer firing after that point skips the mapping, and
-j1939_ecu_timer_handler() then drops the timer's own ECU reference. The
-release looks delayed until the timer fires, rather than leaked.
-
-If the handler gets priv->lock while rx_kref is still non-zero, the final
-j1939_ecu_unmap_all() removes that mapping afterwards.
-
-Is there a path that still leaks with 9b66149381eb applied? If not, could the
-commit message mention that commit and describe this change as a cleanup that
-releases the references sooner?
-
-> Fixes: 93a27b5891b8 ("can: j1939: add missing calls in NETDEV_UNREGISTER notification handler")
-> Cc: stable@vger.kernel.org
-
-[Severity: Low]
-Is this the right Fixes: target?
-
-93a27b5891b8 only added the j1939_cancel_active_session() and
-j1939_sk_netdev_event_netdown() calls to the NETDEV_UNREGISTER case in
-net/can/j1939/main.c:j1939_netdev_notify(). It did not touch
-j1939_ecu_unmap_all(), the ECU timer or the ents[] mapping.
-
-The missing cancellation seems to date from 9d71dd0c7009 ("can: add support of
-SAE J1939 protocol").
-
-Should the stable tag also note the dependency on 32ef7b4de77b ("can: j1939:
-avoid address-claim timer deadlock")? That commit changed the timer callback
-to use write_trylock(), and the new loop relies on this because it cancels the
-timer with priv->lock held.
-
-A tree with 93a27b5891b8 but without 32ef7b4de77b would match the tags here,
-and applying this patch there would add another instance of that deadlock.
-
-> diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
-> index b045d5c177e37..8140562eb9467 100644
-> --- a/net/can/j1939/bus.c
-> +++ b/net/can/j1939/bus.c
-> @@ -109,9 +109,13 @@ void j1939_ecu_unmap(struct j1939_ecu *ecu)
->  
->  void j1939_ecu_unmap_all(struct j1939_priv *priv)
->  {
-> +	struct j1939_ecu *ecu, *tmp;
->  	int i;
->  
->  	write_lock_bh(&priv->lock);
-> +	list_for_each_entry_safe(ecu, tmp, &priv->ecus, list)
-
-[Severity: Critical]
-This is a pre-existing issue, not introduced by this patch, but can the new
-walk of priv->ecus in j1939_ecu_unmap_all() touch a freed ECU?
-
-The final put unlinks and frees the ECU without taking priv->lock:
-
-net/can/j1939/bus.c:__j1939_ecu_release() {
-	...
-	list_del(&ecu->list);
-	netdev_put(priv->ndev, &ecu->priv_dev_tracker);
-	kfree(ecu);
-	...
-}
-
-In net/can/j1939/address-claim.c, j1939_ac_recv() and j1939_ac_fixup() both
-call j1939_ecu_put() with no lock held. For example, in j1939_ac_recv():
-
-	ecu = j1939_ecu_get_by_addr(priv, skcb->addr.sa);
-	if (ecu) {
-		skcb->addr.src_name = ecu->name;
-		j1939_ecu_put(ecu);
-	}
-
-list_for_each_entry_safe() only covers removal of the current entry by the
-walking thread, so this sequence looks possible:
-
-CPU0 (receive)
-  j1939_ac_recv() holds a temporary reference on mapped ECU B
-
-CPU2 (receive)
-  j1939_ac_process() handles a contending claim
-    j1939_ecu_unmap_locked(prev) drops the ents[] reference on B
-  priv->lock is released, and CPU0 now has the last reference
-
-CPU1
-  j1939_ecu_unmap_all() takes priv->lock
-    loads B as ecu or tmp
-
-CPU0
-  j1939_ecu_put(B)
-    list_del() and kfree() without priv->lock
-
-CPU1
-  uses B->ac_timer or B->list.next after the free
-
-Receivers can still be running here when the last socket closes with the
-interface up, because __j1939_rx_release() does not wait for a grace period
-after can_rx_unregister().
-
-Existing list users such as j1939_ecu_find_by_name_locked() have the same
-exposure. Could the final put be done under priv->lock, for example with a
-kref_put_lock() style helper?
-
-> +		j1939_ecu_timer_cancel(ecu);
-
-[Severity: High]
-On PREEMPT_RT, can this j1939_ecu_timer_cancel() call in
-j1939_ecu_unmap_all() deadlock against the hrtimer softirq?
-
-If the ECU timer callback is running, hrtimer_cancel() blocks here while
-priv->lock is held for write:
-
-kernel/time/hrtimer.c:hrtimer_cancel_wait_running() {
-	...
-	atomic_inc(&base->cpu_base->timer_waiters);
-	spin_lock_bh(&base->cpu_base->softirq_expiry_lock);
-	...
-}
-
-The hrtimer softirq holds softirq_expiry_lock while it runs soft timer
-callbacks. One of those callbacks can block on priv->lock:
-
-j1939_tp_txtimer()
-  j1939_send_one()
-    j1939_ac_fixup()
-      j1939_name_to_addr()
-        read_lock_bh(&priv->lock)
-
-The write_trylock() in j1939_ecu_timer_handler() only covers the ECU timer's
-own callback. A possible sequence is:
-
-CPU0
-  j1939_ecu_unmap_all() holds priv->lock
-    hrtimer_try_to_cancel() returns -1, the ECU handler is running on CPU1
-    delayed before atomic_inc(&timer_waiters)
-
-CPU1 (hrtimer softirq, holds softirq_expiry_lock)
-  j1939_ecu_timer_handler() fails write_trylock(), returns HRTIMER_RESTART
-  hrtimer_sync_wait_running() sees timer_waiters == 0, keeps the expiry lock
-  j1939_tp_txtimer() blocks on priv->lock
-
-CPU0
-  blocks on softirq_expiry_lock
-
-j1939_ac_process() already cancels the timer under priv->lock in the same way.
-This patch adds the pattern to the teardown and NETDEV_DOWN paths, for every
-ECU on the list.
-
-Would it work to take ECU references under the lock and cancel the timers
-after dropping it?
-
-[Severity: Medium]
-What happens to a pending address claim when the interface goes down and comes
-back up?
-
-The commit message only discusses NETDEV_UNREGISTER, but
-net/can/j1939/main.c:j1939_netdev_notify() also calls this function for
-NETDEV_DOWN, where sockets stay bound:
+Is this description complete? j1939_netdev_notify() in net/can/j1939/main.c
+also calls j1939_ecu_unmap_all() directly for NETDEV_DOWN:
 
 	case NETDEV_DOWN:
 		j1939_cancel_active_session(priv, NULL);
@@ -373,83 +121,270 @@ NETDEV_DOWN, where sockets stay bound:
 		j1939_ecu_unmap_all(priv);
 		break;
 
-If a socket bound by name has a claim pending at that point, the new loop
-cancels the timer. The ECU survives on the socket's reference with ecu->addr
-still set to the claimed address, but it is not mapped and has no timer.
+j1939_sk_netdev_event_netdown() leaves the sockets bound, so they still hold
+their rx_kref references on this path. The rx_kref guard in
+j1939_ecu_map_locked() therefore doesn't prevent re-mapping there.
 
-When the application repeats the same claim after link up, the shortcut in
-net/can/j1939/address-claim.c:j1939_ac_process() is taken and the timer is
-never restarted:
+The new comment in j1939_ecu_unmap_all() in net/can/j1939/bus.c relies on the
+same assumption to justify the lockless list walk:
+
+	 * The list is stable during this traversal: rx_kref is zero,
+	 * so no new ECUs can be mapped, and the extra kref above
+	 * prevents any ECU from being freed and unlinked.
+
+Even when rx_kref is zero, the guard only covers writes to priv->ents[]. It
+does not cover j1939_ecu_create_locked(), which adds to the priv->ecus list
+being walked.
+
+Could the commit message and the comment be updated to cover the NETDEV_DOWN
+caller, including that every link down now cancels in-progress claims and
+resets all ECU addresses?
+
+> diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
+> index b045d5c177e37..b21c504abb50b 100644
+> --- a/net/can/j1939/bus.c
+> +++ b/net/can/j1939/bus.c
+> @@ -109,9 +109,40 @@ void j1939_ecu_unmap(struct j1939_ecu *ecu)
+>  
+>  void j1939_ecu_unmap_all(struct j1939_priv *priv)
+>  {
+> +	struct j1939_ecu *ecu, *tmp;
+>  	int i;
+>  
+> +	/*
+> +	 * Pin each ECU and reset its address under the lock.  The extra
+> +	 * kref prevents j1939_ecu_timer_cancel() -> j1939_ecu_put() from
+> +	 * freeing or unlinking the ECU while we iterate locklessly below.
+> +	 */
+>  	write_lock_bh(&priv->lock);
+> +	list_for_each_entry(ecu, &priv->ecus, list) {
+> +		ecu->addr = J1939_IDLE_ADDR;
+
+[Severity: High]
+Does resetting ecu->addr here turn the unmap loop at the end of
+j1939_ecu_unmap_all() into a no-op for every mapped ECU?
+
+j1939_ecu_unmap_locked() uses ecu->addr to find the priv->ents[] slot, and
+returns early if the address isn't unicast:
+
+net/can/j1939/bus.c:j1939_ecu_unmap_locked() {
+	...
+	if (!j1939_address_is_unicast(ecu->addr))
+		return;
+	...
+	ent = &priv->ents[ecu->addr];
+	ent->ecu = NULL;
+	ent->nusers -= ecu->nusers;
+	j1939_ecu_put(ecu);
+}
+
+J1939_IDLE_ADDR is 0xfe, which is above J1939_MAX_UNICAST_ADDR (0xfd), so the
+early return is always taken. The reference taken by j1939_ecu_map_locked()
+is then never dropped, and __j1939_ecu_release() never runs its netdev_put()
+and j1939_priv_put().
+
+If an ECU has completed an address claim before the last socket closes, would
+this leak the ECU, j1939_priv and net_device references, and leave a later
+unregistration of the CAN device waiting forever in netdev_wait_allrefs_any()?
+
+On NETDEV_DOWN with sockets still bound, the stale ents[] entry also survives
+the link coming back up. A different ECU claiming that address would then
+either be rejected against the stale entry or hit "Trying to map already
+mapped ECU" in j1939_ecu_map_locked().
+
+j1939_ac_process() in net/can/j1939/address-claim.c unmaps first and changes
+the address afterwards:
+
+	if (ecu->addr != skcb->addr.sa)
+		j1939_ecu_unmap_locked(ecu);
+	ecu->addr = skcb->addr.sa;
+
+Could the same order be used here?
+
+> +		j1939_ecu_get(ecu);
+
+[Severity: Critical]
+This is a pre-existing issue, but can this j1939_ecu_get() find an ECU whose
+refcount is already zero?
+
+j1939_ac_recv() and j1939_ac_fixup() in net/can/j1939/address-claim.c call
+j1939_ecu_put() without holding priv->lock. If that is the final put,
+__j1939_ecu_release() modifies priv->ecus and frees the ECU with no lock held:
+
+	list_del(&ecu->list);
+	netdev_put(priv->ndev, &ecu->priv_dev_tracker);
+	kfree(ecu);
+
+For a remote ECU whose only reference is its mapping:
+
+CPU0
+j1939_ac_recv()
+  j1939_ecu_get_by_addr()            takes a reference, drops priv->lock
+
+CPU1
+j1939_ac_process()                   claim for the same address, lower name
+  j1939_ecu_unmap_locked(prev)       drops the mapping reference
+  j1939_ecu_put(prev)
+
+CPU0
+  j1939_ecu_put()                    final put, unlocked list_del() and kfree()
+
+This already races with users that hold priv->lock, such as
+j1939_ecu_find_by_name_locked() and the list_add_tail() in
+j1939_ecu_create_locked(). The new pin loop adds another one, which then goes
+on to walk the list without the lock.
+
+Should the final put be serialized with priv->lock, or should list users take
+references with kref_get_unless_zero() together with locked unlinking?
+
+> +	}
+> +	write_unlock_bh(&priv->lock);
+> +
+> +	/*
+> +	 * Cancel address-claim timers without holding priv->lock.
+> +	 * hrtimer_cancel() may wait for a running callback, and on
+> +	 * PREEMPT_RT that blocks on softirq_expiry_lock.  If another
+> +	 * soft hrtimer callback (e.g. j1939_tp_txtimer) tries to
+> +	 * acquire priv->lock from under the same softirq_expiry_lock,
+> +	 * holding priv->lock here would cause an ABBA deadlock.
+
+[Severity: High]
+This isn't a bug introduced by this patch, but doesn't the deadlock described
+in this comment also exist in j1939_ac_process() in
+net/can/j1939/address-claim.c?
+
+That function cancels the timer while holding priv->lock for write:
+
+	write_lock_bh(&priv->lock);
+	...
+	/* cancel pending (previous) address claim */
+	j1939_ecu_timer_cancel(ecu);
+
+On PREEMPT_RT, with ac_timer and a session txtimer on the same CPU base:
+
+CPU0
+hrtimer_run_softirq()                holds softirq_expiry_lock
+  j1939_ecu_timer_handler()          running
+
+CPU1
+j1939_ac_process()                   holds priv->lock
+  j1939_ecu_timer_cancel()
+    hrtimer_cancel()
+      hrtimer_cancel_wait_running()  blocks on softirq_expiry_lock
+
+CPU0
+  j1939_ecu_timer_handler()          write_trylock() fails, returns
+  j1939_tp_txtimer()
+    j1939_send_one()
+      j1939_ac_fixup()
+        j1939_name_to_addr()         blocks on priv->lock
+
+hrtimer_sync_wait_running() only drops the expiry lock between callbacks if
+timer_waiters is already non-zero, so CPU0 can keep holding it if CPU1
+registers as a waiter just after that check.
+
+The write_trylock() in j1939_ecu_timer_handler() only protects against that
+timer's own callback, not against other soft hrtimers on the same base. Could
+j1939_ac_process() be changed to avoid the synchronous cancel under
+priv->lock as well?
+
+> +	 *
+> +	 * The list is stable during this traversal: rx_kref is zero,
+> +	 * so no new ECUs can be mapped, and the extra kref above
+> +	 * prevents any ECU from being freed and unlinked.
+> +	 */
+> +	list_for_each_entry(ecu, &priv->ecus, list)
+> +		j1939_ecu_timer_cancel(ecu);
+
+[Severity: High]
+What prevents an address-claim timer from being re-armed after this loop has
+passed it?
+
+__j1939_rx_release() in net/can/j1939/main.c starts the ECU teardown right
+after removing the receiver:
+
+	j1939_can_rx_unregister(priv);
+	j1939_ecu_unmap_all(priv);
+
+can_rx_unregister() only does hlist_del_rcu() and call_rcu(), so a
+j1939_can_recv() already running on another CPU isn't waited for. On
+NETDEV_DOWN the receiver stays registered.
+
+That callback can still reach:
+
+j1939_ac_process()
+  j1939_ecu_timer_start()
+    j1939_ecu_get()
+    hrtimer_start()                  another 250 ms
+
+Neither j1939_ecu_create_locked() nor j1939_ecu_timer_start() checks for
+teardown, so the new timer can again pin the ECU, priv and ndev until it
+fires. On NETDEV_DOWN it can also map the ECU again after the unmap.
+
+The address reset above seems to make this easier to hit. A repeated claim
+for the same name and address no longer takes this early exit in
+j1939_ac_process(), and restarts the timer instead:
 
 	if (ecu && ecu->addr == skcb->addr.sa) {
 		...
 		goto out_ecu_put;
 	}
 
-j1939_name_to_addr() then returns J1939_IDLE_ADDR for the unmapped ECU, and
-name-based sends fail in j1939_ac_fixup() with -EADDRNOTAVAIL.
+The delay is bounded, but it is the same stale timer the commit message sets
+out to remove. Would a teardown state checked under priv->lock before
+creating ECUs or starting timers close this for both callers? An RCU grace
+period after receiver removal would only cover __j1939_rx_release().
 
-Before this patch the pending timer was left alone on NETDEV_DOWN, so it fired
-and mapped the ECU. ECUs that were already mapped at NETDEV_DOWN hit the same
-shortcut without this patch, and the change extends that to pending claims.
+> +
+> +	write_lock_bh(&priv->lock);
+> +	list_for_each_entry_safe(ecu, tmp, &priv->ecus, list)
+> +		j1939_ecu_put(ecu);
 
-Could the cancellation be limited to the final teardown in
-__j1939_rx_release(), or could the NETDEV_DOWN path also reset ecu->addr to
-J1939_IDLE_ADDR?
+[Severity: Critical]
+Can this loop drop a reference on an ECU that the first loop never pinned?
 
-[Severity: Medium]
-Can a new ac_timer be started after this loop in j1939_ecu_unmap_all() has
-finished, when the last socket closes with the interface still up?
+priv->lock is released between the pin loop and this one, and
+j1939_ecu_create_locked() adds to priv->ecus without checking rx_kref or any
+teardown state. New ECUs can appear in that window from:
 
-net/can/j1939/main.c:__j1939_rx_release() {
-	...
-	j1939_can_rx_unregister(priv);
-	j1939_ecu_unmap_all(priv);
-	...
-}
+  - j1939_ac_process(), via a j1939_can_recv() still in flight in the
+    __j1939_rx_release() path, or via the still registered receiver on
+    NETDEV_DOWN
 
-net/can/af_can.c:can_rx_unregister() uses hlist_del_rcu() and call_rcu(), and
-returns without waiting for running receivers.
+  - j1939_sk_bind() -> j1939_local_ecu_get(), when an already bound socket is
+    bound again with a new name
 
-A j1939_can_recv() already in flight on another CPU can be waiting for
-priv->lock in j1939_ac_process(). Once the lock is dropped it can call
-j1939_ecu_timer_start(), which does not check rx_kref, and nothing cancels
-that timer.
+If j1939_ac_process() adds an ECU after the cancel loop has finished:
 
-The late handler skips the mapping because rx_kref is zero, so the leak from
-the commit message does not come back. The ECU, priv and netdev references are
-held for up to about another 250 ms.
+CPU0
+j1939_ecu_unmap_all()
+  pin loop, then write_unlock_bh()
+  cancel loop finishes
 
-The timer holds no module reference and j1939_module_exit() does not drain ECU
-timers. If the module could be unloaded inside that window, the timer could
-fire into freed module text, though it is not confirmed that an unload can fit
-there.
+CPU1
+j1939_ac_process()
+  j1939_ecu_create_locked()          kref 1
+  j1939_ecu_timer_start()            kref 2
+  j1939_ecu_put()                    kref 1, owned by the timer
 
-The NETDEV_UNREGISTER path does not look exposed, since the device is closed
-and synchronize_net() is called before the notification. The ordering gap is
-also older than this patch, which narrows it.
+CPU0
+  j1939_ecu_put()                    kref 0, kfree()
 
-Would a grace period between the receiver unregister and the cancellation
-help, or a check that refuses to start the timer once rx_kref is zero?
+__j1939_ecu_release() doesn't cancel ac_timer, so would the hrtimer softirq
+then use the freed ECU when the timer expires?
 
-[Severity: Low]
-This isn't a runtime bug, but should the comment in
-net/can/j1939/bus.c:j1939_ecu_timer_handler() be updated for this new caller?
+If the ECU is added while the cancel loop is still walking the list,
+j1939_ecu_timer_cancel() can drop the last reference instead. In that case
+list_del() and kfree() run without priv->lock, and the non-safe
+list_for_each_entry() reads ecu->list.next from freed memory.
 
-	/*
-	 * j1939_ac_process() cancels this timer while holding priv->lock.
-	 * Don't block here, otherwise the timer and receive paths can
-	 * deadlock waiting for each other on different CPUs. Retry shortly
-	 * if the lock is held by the address claim writer or by a reader on
-	 * the receive path.
-	 */
+In the re-bind case the single reference belongs to the socket, so this put
+would free an ECU that the socket still expects to release later through
+j1939_local_ecu_put().
 
-j1939_ecu_unmap_all() now also cancels the timer with priv->lock held, and it
-is reached from the NETDEV_DOWN notifier and __j1939_rx_release() rather than
-from the receive path.
-
-Could the comment name this function too, or state the general rule that the
-timer may be cancelled with priv->lock held?
+Before this patch priv->lock was held across the whole function, so this
+window is new. Could the function track which ECUs it pinned and only drop
+references on those?
 
 > +
 >  	for (i = 0; i < ARRAY_SIZE(priv->ents); i++)
@@ -457,4 +392,4 @@ timer may be cancelled with priv->lock held?
 >  			j1939_ecu_unmap_locked(priv->ents[i].ecu);
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224164315.1910684-1-tristmd%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224173604.2361657-1-tristmd%40gmail.com
