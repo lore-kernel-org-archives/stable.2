@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798308704;
-	b=e+NdJjY1Do/F4u+hE+NuCwCU7IKq9Sd0CffpklHQ24RbovucPDC8vBh5Wv2o1APwV59s
-	 7nrChdeQjqG9UFvRWaCCNTT4wmxUoe60qEWFSfgkRZf/R5IAtfifSnKWHAHRaN3rEssUx
-	 NupOJLReMjycrVHDC5jE4LyUFj7kgZ3IMuRALeJOKOUtDz9bZyONYVV08Yvr/fPveWfYo
-	 MK3a+gbDPvk5uYje3vj0h9EgBRIQOQd/vrvfWxc7W1TbH8oscL71i7eAre3OiIKjkFc/i
-	 QzSAH/DIUtphpB5i52PTlkrM7EZNVr+ysaybzp5k9vywwpRspURCXkXkynXERlQ8zXw==
+	t=1798308726;
+	b=jlWgdTNx/lfmAJ+p69QDInITVnCweBv/qbD7rvBhJftBKMJnoM4b3AIaQutzE7KVPHCj
+	 TgpyUBP/TanYv+l8ePltoK0aBE/u+dTOGASDT23ebsvmw6wME9XG93fcMcmhN4oZ/Gmmt
+	 lMeGfXF770Y8I7SlSt1CxYyKVqutb2uFe/QN5q4tKRbvYMAU5yULgWREMl1PHUEUFtNqO
+	 N5ygRfhhOjdMr8SJR9yfhRLygMI53NqnZbYAf4BbaVuT9QqCE7a8bg/UrIsCF8EfgIGFo
+	 /LQjsj2v9a76trq/OHvNIRziwWXAmwJqWGuPXbtbTuKkk6tjwZD45nQoBXiBPi1FyEw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798308704;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798308726;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rV9JezKC7lOVJ5D8mrcTs53vApuY8Ir2IzerXwC3/Qc=;
-	b=jOplVB5HfswWSviyzzD5b2VOWbm3M0Hh6E0WXzWK8VtqVZX9J/l7I5Od5jK+OFaaIdZn
-	 3yGlCchnIdn557A1ZUFH+rMgpYnxeZ7KxICrhFPhaH9Te5AdHuuHo24fQiHg/FXKdhpGt
-	 izJmuAwGlLQUd5uuNjOv7HAvMwJyT/cDgI3lvK/ZoAywmStu6MGU8ZO5i/nhk3bb7HaaS
-	 NEsy5cuuuhzJEFtcgY26z458DAmJz2vYhw3s0xBCodGsD/lL7Z4FNxjeFfzlEutzJmNZp
-	 AVZfGLRXRUQbyDUzrEVrS+lpCt2QP6RLOeiwnGIC9cE2rSALRM4BP4/6GmwG9P/jkgw==
+	bh=+eaX+NxfnRbw5B/umIuMsW2tBCSVrngI/wbgLxz+VqE=;
+	b=l4t2nWp2HTLbagNyR8+ytPJZMy/DcW2c4EnIuPmcX/T0gh8BSo76jEmGYbihcRdKUTNS
+	 cKVuErPnzdBn9KY9HpRXHjq3UehX3/64bqVIRRuI09ack/9C5p5BVhBa/0wodzqAsMPHi
+	 quy5n1V1ISjOalRGYztu5LHtVtQTD5BraLVyIjdJ+V3RW7lumMFhL4OaJQ2aVdhtRkNI3
+	 RtFcrosBL0AXHtI0KtEXyEXnX2ZOD/2jG9i2h4co0dvOmWhHcoc+/oziIVf8c70WOlZ4R
+	 Y/HzipfwbQjqtqzOl0jQMRTZ6yL2jW0DssjUphXo9Y9mklfTD8XZb4cGidKRtX3LCbg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=np0Gcbc5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXXvjw+5;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D6C6606A31A;
-	Sat, 26 Dec 2026 18:11:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FD82606A31A;
+	Sat, 26 Dec 2026 18:12:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=np0Gcbc5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXXvjw+5
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798308704;
-	b=mgXxZlsRZF3eBtKOrnHbp/W38F5qKRWL69vx33xctXfGcn8ThhnnTfCvo/bkh3PfpoyR
-	 7a5DzaIlrx3CFezyKxwL1JfiH3FD2gm2Rm9sk5zC+oZBEQr21itG3bE81pbRRrV8Czmvb
-	 EgDI1WlvAD/y7hCGoWfiKrazxVgRpvTDdpxx4CQxCiisf3Uyq485+uH6//fqNOwvkAgjT
-	 ctcxB6Ovt3UQp5pjEPKqduolLDOQ6n7Kywa8XRbOEk0ZEnYA07CeuRaXuAUAxO5Nqt0dI
-	 UNg3zRwxWfBoa13I2mt6cGvJ5m4yeN6RCiAOlcCfXwHjye7nJH7MtoKfjeXzgHvPyMA==
+	t=1798308726;
+	b=hjI4F72RaHqAbImXlob3DiOJyWLtxHrPp3QHj0ZbCOQPYiRNk8oa6UGlf30gTEeaFzI8
+	 s7lIFhScMpnH7SptB9xWehL9g7L9WoL0yFkAI2wMxqoqHNaqkeQ2RkKUS3JhLYxOBzEGj
+	 oTmXqgv6gujaEkPj4XmA54FRFvWCQzZRoOOrrkoLv5Bd4oI5FZvLcTkG8Q9DbaLzB5vBA
+	 e8jVudwPoubQN/jMqQmRZHGodgbi/qciriqPa8klv1WmzMiGvHXhmjkObD3ljyQIvgA3o
+	 +2biboeBTVYJyX8FzCFhTpmn8k41/40MuiLmDamRTmGYPiTSj/H+39kilSlKGN4xdsg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798308704;
+	c=relaxed/relaxed; t=1798308726;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rV9JezKC7lOVJ5D8mrcTs53vApuY8Ir2IzerXwC3/Qc=;
-	b=pUzNT2/wJ33vhO570bEuFun69eSMroed+cWKx6/ylCX+XHougwUhaKmKuNQKrq5ltEKH
-	 tgOLKhN5sjKISwKxerzQdZy4lHvbEJVyhakOZY65yZwOCVLr6IvPTP0Ixl5Tc6QCx46br
-	 jKxZ371QqFWPc5uyOOQSYg5PD50acVeaK6/pdUqu74gSSFa+flCkNv1dqXrpzo/PANYN7
-	 jtIVOn7p4cB6qpmrsgT4Ib6sBnq9PipSRxHBVvi4BfzYZY4785AAeVULQx9Wp423wN9LR
-	 09A0JXPDhQwuRmk23Qp1F/rhHgMl0lQmpOZKgHRVJdBWNZWKRHq+7gQjerPxNYfcNeA==
+	bh=+eaX+NxfnRbw5B/umIuMsW2tBCSVrngI/wbgLxz+VqE=;
+	b=xn8tX4AvwVpcAHy7tDI8316QnIiQsjAditCrIgWcGc0ySImC3cBpeVI4BCCRNJdoiTri
+	 k2xpyCU3U6oyzNUlqFXI66yTWMxzl5R6e4ZpiLfTwNELRwXPBpDpQvGgRMoqEplqQgizU
+	 SIq+OvjRmfTTgxSd8opqnJPUr5ELp+NURIh+KKEY45qBMQZx+I4GBVlDmNTJQDwWPa62I
+	 6iwNlcTCRBteYoF2/1aepSm2aKoFILK7SC+ZnZfH88cuTKExTRunl5Dm5P3Y0KX2Z3S4b
+	 gTSHoqsBgfRoAqYn5t+7bvdsJOK9cjtfMJo5uv7ZmLwC+YB0BW1MR0t/euqCQShrnEA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9BEFF1F000D9;
-	Sat, 26 Dec 2026 18:11:43 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8937B1F000D9;
+	Sat, 26 Dec 2026 18:12:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798308704;
-	bh=rV9JezKC7lOVJ5D8mrcTs53vApuY8Ir2IzerXwC3/Qc=;
+	s=k20260515; t=1798308726;
+	bh=+eaX+NxfnRbw5B/umIuMsW2tBCSVrngI/wbgLxz+VqE=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=np0Gcbc5bxwf9d+yrkR9EqVA/qvtKuqqThY4m5rNOUt8vCdja/iyM0zlzIqrCo5aq
-	 Uild0x9fJUnuGCUzxTsf+GhmF4V8GozeST45o9Ntq4ufsL5Tm/YPJNwRwHJ03/CBJi
-	 JKHx0FBw8aC3ML5ALyB2W1y9ZdmiKrh4+vj/z3iulMxLj1GNrX7TMJYfRNNFTOp3Vo
-	 PecOKmSa3UF3klOH+RbaFXACOfMCUOzMUgs+Eqh5R0TJ4PVnSwKRqsVDd2VinCLzJr
-	 pQnWsK6oq+XhhwqiVATmyD9Lkp1/J37JL1SVi1znig3vvsmBre1SuR2TiLZhHX3VVJ
-	 HXGFE8sYBpw/g==
+	b=mXXvjw+5uLBnByaCE/NDL+HTi1gZiuothw4y1HTAeyVSGcYQ0iomsW+YLXxpDNCXa
+	 0WMnxjLkKtDqHsziBhOmV9LtixYyrLkHx9WFsyqZ6XvEVA0YnXSKSqf1VNNVFUgbYf
+	 NwthwP43S4RueKIz8Xt1xZRACG4aGU4qD9Y4nOVVeAaKrb+f0jzBGfaRwyPOwCzvQz
+	 2Lg6N4Rbk0YFQRxuq7e5qs5u4R3eX3Wu1FQ8kxivPbKB55gvDfSeBKiSSMvSEXlsmj
+	 IwCqU8GS3OpzEmAbyRw0l9F8py9ZJU6S+mjtvHZ7NLDQDq/GFzrvsysNwswOIBafDU
+	 gmcCvb5z+XHfg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2C2FD57DAB;
-	Sat, 26 Dec 2026 18:11:43 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 19D2C57DAB;
+	Sat, 26 Dec 2026 18:12:05 +0000 (UTC)
 From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 02:11:41 +0800
-Subject: [PATCH] drm/msm/mdp4: Enable MDP4 clocks in mdp4_irq_postinstall()
+Date: Sun, 27 Dec 2026 02:12:03 +0800
+Subject: [PATCH] mfd: qcom-pm8xxx: Mask stale bootloader and unmapped
+ sub-IRQs
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,26 +84,21 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-lumia-12-mdp4-irq-postinstall-v1-1-934daf634b34@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAFwDMGsC/yXMwQrCMAwA0F8ZORswtUz0V8RD22Ua6bradCKM/
- btVj+/yVlAuwgrnboXCL1GZUwPtOgh3l26MMjSD2ZuejDliXCZxSAanIVuU8sQ8a5Wk1cWIgZn
- 8yZO1dIB25MKjvH//5fq3Lv7BoX5T2LYPxdg50oEAAAA=
-X-Change-ID: 20261227-lumia-12-mdp4-irq-postinstall-cee1b9b14413
-To: Dmitry Baryshkov <lumag@kernel.org>, 
- Rob Clark <robin.clark@oss.qualcomm.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>
-Cc: freedreno@lists.freedesktop.org, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Jessica Zhang <jesszhan0024@gmail.com>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- linux-arm-msm@vger.kernel.org, Sean Paul <sean@poorly.run>, 
- stable@vger.kernel.org, Bin Kong <0x200kb@gmail.com>
+Message-Id: <20261227-lumia-13-pm8xxx-unmapped-irq-v1-1-eb05c64f3d73@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAHIDMGsC/yXMQQ7CIBAAwK80e3aTsk2k+hXjAWHbbiOIIIak6
+ d9FPc5lNsichDOcuw0SvyXLIzSoQwd2MWFmFNcM1NNREWm8Fy8G1YDRj7VWLMGbGNmhpCcaq8n
+ xxMNJj9CKmHiS+usv179zua1sX98T9v0D2FaFcoAAAAA=
+X-Change-ID: 20261227-lumia-13-pm8xxx-unmapped-irq-ac72defe3978
+To: Lee Jones <lee@kernel.org>
+Cc: mfd@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, stable@vger.kernel.org, 
+ Bin Kong <0x200kb@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798308702; l=1799;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798308724; l=3326;
  i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
- bh=AkbOq/gqAbRPBVtxalZ8G1yjfY/FSgVW65aqPIFMWyE=;
- b=ViVsXfPQAVe5sKrBl2VeSrrWh3PR4r5dhhUdqFZqJ41tpeq60YQgm1I0XejM5JaufE9Efl006
- vHcC+IwLaYyAQOteAcs7z5aU9O4JG9FYWPA+2VD6I+4PhQYCoSKZIeg
+ bh=LvwWvC35JwmynannAw9Bo5q+oY6wrrBE+Fu7FvuG3KQ=;
+ b=3H/OiEvFNnGzWmocfhyTIXFdEilq8SslM6dCC1BGYpbBCvyWUIjRE+joAGKEz9K/h4gJqqsE3
+ SQHqPI3Nr1cAWDamaOagvtmXyRDJth0WtZGvTmfQnRS4aRFdNIyG5Le
 X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
  pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
 X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
@@ -113,51 +109,92 @@ Content-Transfer-Encoding: 7bit
 
 From: Bin Kong <0x200kb@gmail.com>
 
-mdp4_irq_preinstall() and mdp4_irq_uninstall() bracket their MDP4
-interrupt register writes with mdp4_enable() and mdp4_disable(), and
-mdp5_irq_postinstall() similarly wraps mdp_irq_register() with runtime
-PM. However, mdp4_irq_postinstall() calls mdp_irq_register() without
-enabling MDP4 clocks, causing mdp4_set_irqmask() to write
-REG_MDP4_INTR_CLEAR and REG_MDP4_INTR_ENABLE while MDP4 clocks are off
-during msm_irq_install().
+Boot firmware such as UEFI on MSM8960 Lumia devices leaves PM8921
+hardware sub-IRQs (for example charger and BMS events) unmasked. Because
+the parent PM8xxx interrupt is level-triggered, any pending sub-IRQ that
+has no mapped Linux handler causes an endless interrupt storm as soon as
+pm8xxx_probe() requests the parent IRQ, starving CPU0 and locking up
+boot.
 
-Bracket mdp_irq_register() with mdp4_enable() and mdp4_disable() in
-mdp4_irq_postinstall().
+Mask and clear all PM8xxx hardware IRQ lines in pm8xxx_probe() before
+requesting the parent IRQ, mask and clear any unmapped sub-IRQ if
+generic_handle_domain_irq() returns an error in
+pm8xxx_irq_block_handler(), and return IRQ_NONE from
+pm8xxx_irq_handler() when no master bits are asserted.
 
-Tested on Nokia Lumia 1020 (MSM8960 MDP4).
+Tested on Nokia Lumia 1020 (MSM8960 + PM8921): cold boots cleanly from
+UEFI with no spurious PMIC IRQ storm.
 
-Fixes: aa80a4a5190e ("drm/msm: kexec fixes")
+Fixes: c013f0a56c56 ("mfd: Add pm8xxx irq support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Bin Kong <0x200kb@gmail.com>
 ---
 Base: linux-next (next-20261221)
 
-Tool disclosure: an AI coding assistant assisted with auditing MDP4
-clocked register accesses during IRQ installation and drafting this
-patch; verified on real MSM8960 MDP4 hardware (Nokia Lumia 1020 RM-875)
-running Linux 6.12 and rebased onto linux-next (next-20261221).
+Tool disclosure: an AI coding assistant assisted with diagnosing the
+PM8921 UEFI boot IRQ storm on MSM8960 and drafting this patch; verified
+on real PM8921 hardware (Nokia Lumia 1020 RM-875) running Linux 6.12
+and rebased onto linux-next (next-20261221).
 ---
- drivers/gpu/drm/msm/disp/mdp4/mdp4_irq.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/mfd/qcom-pm8xxx.c | 27 ++++++++++++++++++++++++++-
+ 1 file changed, 26 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/msm/disp/mdp4/mdp4_irq.c b/drivers/gpu/drm/msm/disp/mdp4/mdp4_irq.c
-index ddcdd5e87..35dcc31d2 100644
---- a/drivers/gpu/drm/msm/disp/mdp4/mdp4_irq.c
-+++ b/drivers/gpu/drm/msm/disp/mdp4/mdp4_irq.c
-@@ -51,7 +51,9 @@ int mdp4_irq_postinstall(struct msm_kms *kms)
- 	error_handler->irqmask = MDP4_IRQ_PRIMARY_INTF_UDERRUN |
- 			MDP4_IRQ_EXTERNAL_INTF_UDERRUN;
- 
-+	mdp4_enable(mdp4_kms);
- 	mdp_irq_register(mdp_kms, error_handler);
-+	mdp4_disable(mdp4_kms);
- 
+diff --git a/drivers/mfd/qcom-pm8xxx.c b/drivers/mfd/qcom-pm8xxx.c
+index f2c931339..0ce7cae13 100644
+--- a/drivers/mfd/qcom-pm8xxx.c
++++ b/drivers/mfd/qcom-pm8xxx.c
+@@ -141,7 +141,13 @@ static int pm8xxx_irq_block_handler(struct pm_irq_chip *chip, int block)
+ 	for (i = 0; i < 8; i++) {
+ 		if (bits & (1 << i)) {
+ 			pmirq = block * 8 + i;
+-			generic_handle_domain_irq(chip->irqdomain, pmirq);
++			if (generic_handle_domain_irq(chip->irqdomain, pmirq) < 0) {
++				u8 cfg = (i << PM_IRQF_BITS_SHIFT) |
++					 PM_IRQF_MASK_ALL | PM_IRQF_CLR;
++				pr_warn_ratelimited("masking unmapped pmirq %d (block %d bit %d)\n",
++						    pmirq, block, i);
++				pm8xxx_config_irq(chip, block, cfg);
++			}
+ 		}
+ 	}
  	return 0;
- }
+@@ -185,6 +191,8 @@ static irqreturn_t pm8xxx_irq_handler(int irq, void *data)
+ 
+ 	/* on pm8xxx series masters start from bit 1 of the root */
+ 	masters = root >> 1;
++	if (!masters)
++		return IRQ_NONE;
+ 
+ 	/* Read allowed masters for blocks. */
+ 	for (i = 0; i < chip->num_masters; i++)
+@@ -564,6 +572,23 @@ static int pm8xxx_probe(struct platform_device *pdev)
+ 	if (!chip->irqdomain)
+ 		return -ENODEV;
+ 
++	/*
++	 * Boot firmware may leave PM8xxx hardware IRQs unmasked. Mask and
++	 * clear all lines before registering the level-triggered parent IRQ
++	 * so an unmapped sub-IRQ cannot trigger an interrupt storm.
++	 */
++	if (data->irq_handler == pm8xxx_irq_handler) {
++		unsigned int block, bit;
++
++		for (block = 0; block < chip->num_blocks; block++) {
++			for (bit = 0; bit < 8; bit++) {
++				u8 cfg = (bit << PM_IRQF_BITS_SHIFT) |
++					 PM_IRQF_MASK_ALL | PM_IRQF_CLR;
++				pm8xxx_config_irq(chip, block, cfg);
++			}
++		}
++	}
++
+ 	rc = devm_request_irq(&pdev->dev, irq, data->irq_handler, IRQF_NO_THREAD,
+ 			      dev_name(&pdev->dev), chip);
+ 	if (rc)
 
 ---
 base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261227-lumia-12-mdp4-irq-postinstall-cee1b9b14413
+change-id: 20261227-lumia-13-pm8xxx-unmapped-irq-ac72defe3978
 
 Best regards,
 --  
