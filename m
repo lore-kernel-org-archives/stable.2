@@ -1,66 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.59
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798307374;
-	b=Sc+0DsWCtt7t1/tOKmZ6Gm2GcN9NCxCEVJ7064xkeO1FqWW9EIAHa7VFxSypMw7iqquA
-	 6Q6EJyUpsWIY7ITOVY+oRyf5Hk2wwn1sNrj54UtIP0LGcrI8VAZJtJIwqdy0jwHACWp21
-	 D3eccklzCBAnb7o8LI7XF5NsIRXinwUM5lx8R015lDQ0D2gCfy8LG+Xje1W6yu9I926SG
-	 Emv2Rt/AzpNGLVwln17+g8lBYT3qh7c2L/l8QftImDOkjTVZFoUPYoHdXBQ/E0JxgOr98
-	 re3MkwRAoN4VUpLP+kNRmkx3n4rILLfn7XEHzUu81Vd+U+Y9Z1gMUsepd4W5gFZMTyg==
+	t=1798307773;
+	b=gAAV2Melptwmnv7tLzKDmcZDtVVRVf2D7mxGfwH405S+oVHkVTQBDiuVy0Ch7JCqmXVr
+	 pU1JbPAEocmqLNNwV2B6OROPn21Gif7ImhljML/+egskV/E3c3HCQ9SZlgz+M9D9uEJ0h
+	 Of0DjPC2FJ6sB3WNYgfS6B3sdL49EHgdq6Sp5NLYVMuxa54AkdQ3iAlthhEtdf0dLWfOW
+	 o6G7yfe1HxKrciTZi/DDJ5zSro6bR4pF2jZMBe5eLENd6XAUGuRN7A3Hbds2HoVr2Jgy8
+	 uijk4OFMd1Y8RYeIBZ3URpATRsLOv8vB2V84/9oa3IKvKVzotoLqjAgLk+tNqNjsigw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798307374;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=N6BVm6QdhTMYqjd3cE/FP2VV3dHiTk1XR4qzXef9T3g=;
-	b=cevkKicn7OhHpsX0v/B5eodijTfNjrp4u4rXGCwA/xL/ODZGtj95CXB1uBm7vi1PnvGd
-	 mP2RZtyNOhrO/gYAVaSoUoub8JWM1TMcg6GdOwHBTG/R+Nemous40S2UUUOb8hGVFSWQg
-	 kzxmg4QbyR8NvOV7ZRnaAm0/ny4vPyDYk8Q9ZqovgPg5r+MpPOdb55xZtWa3FxzxCiLti
-	 Gwm+rtrJU1Bu7UqctWZcYCZxaF1wgDaI/cvCu1Ek9uykvBq3XyyySyMYhwuSzNkRtCB04
-	 hMt9oSYbBvOUf48VsnTvXpMls3CohUTBNRPwHvO3SWhW3MqEP4IchMhk0bxTAyyI1mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798307773;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=MvgIGu18nv4RM+iWi7IP3PT5IXRnP7vgLX213oCkeiw=;
+	b=tKIf+vIbwmA1DWyGkzGBXJkJga+SCPLLSmC2zziBrMgLBkw0ndV4+x6hpVczez6wivHA
+	 akD4em7Rjd2bP3DMX06B+1z0Bd1sELdL1384MuRjJQGlnL3CM0U69QsWjpTSsaT2TP9Da
+	 r0li8jx2bzX4bk09xD+RqWuHVCJXZpT0Z/heZEovSiFGjw88ysvpfFthrXkv8wyQMlljI
+	 VuevY/9WVdijHUO1LU8Ik20e15Nsq8Hb76fd4B0newWfkUGXdK6udqZrCI7X+uEUnUlVc
+	 Sl+U65VAwSQmMi5/5Us1z9/3n/+za4t3KdV9zh/OnBuD/om54Byn3NhuT4vrDgFfD+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunation.studio;
-	spf=pass smtp.mailfrom=send.lunation.studio;
-	dkim=pass header.d=lunation.studio header.i=@lunation.studio header.a=rsa-sha256 header.s=resend header.b=WOjOOQEi;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=RjPT6D5J;
-	arc=none smtp.remote-ip=23.251.234.59
-Received: from e234-59.smtp-out.ap-northeast-1.amazonses.com (e234-59.smtp-out.ap-northeast-1.amazonses.com [23.251.234.59])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=t3Rfp25n;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAAE4606A31A;
-	Sat, 26 Dec 2026 17:49:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAAE4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=lunation.studio
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.lunation.studio
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8753606A31F;
+	Sat, 26 Dec 2026 17:56:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8753606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunation.studio header.i=@lunation.studio header.a=rsa-sha256 header.s=resend header.b=WOjOOQEi;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=RjPT6D5J
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=lunation.studio; t=1798307372;
-	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=t1p22oJbBAX4Gpft1yRwXiIgo4mftKDTFUzsXGrMNMI=;
-	b=WOjOOQEiZU2l0v0XoztLYEJ6ywdrV404v1bLdDT2hjRjkUfqoEUn//KkUU2wblrF
-	0IkGgNLMim8zSd5pQY8g3jBsub5TiQC+LJA6MgT6YaWMgQKGbtG1NqlCk6qUvAr4G7u
-	t8hsqSt2qRGyGT+zqkNJTkfT0XYF1g66HIf1Oip8=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798307372;
-	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=t1p22oJbBAX4Gpft1yRwXiIgo4mftKDTFUzsXGrMNMI=;
-	b=RjPT6D5JnLheVwlAqiCwYM8WOM5DIj/vddmsBP2zvtIK9SYO2Q7SwzW1/xG6A2I6
-	O0vCyfsAkei/BjOf1pVvunFcfVCScP/iJGPWSh3igN2E12k1mbHilBRjRO0pjif8JDv
-	62I0ZjN8fyziGiN5OwQ/WJeaRycLrG69q37eL9+M=
-From: Hakana Shiomi <hakana@lunation.studio>
-To: stable@vger.kernel.org, gregkh@linuxfoundation.org, sashal@kernel.org
-Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, 
-	ridong.chen@linux.dev, lulie@linux.alibaba.com, 
-	harshit.m.mogalapalli@oracle.com, cgroups@vger.kernel.org
-Subject: =?UTF-8?Q?Please_apply_94a4acfec146_=28=22cgroup/p?=
- =?UTF-8?Q?si=3A_Set_of-=3Epriv_to_NULL_upon_file_r?=
- =?UTF-8?Q?elease=22=29_to_6=2E12=2Ey=2C_6=2E6=2Ey_?=
- =?UTF-8?Q?and_6=2E1=2Ey?=
-Message-ID: <010601a2b378dc61-abaf0e28-7afc-4f3b-a50b-d006967435f6-000000@ap-northeast-1.amazonses.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 26 Dec 2026 17:49:32 +0000
+	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=t3Rfp25n
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 826E25340770;
+	Sat, 26 Dec 2026 18:56:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1798307769;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=MvgIGu18nv4RM+iWi7IP3PT5IXRnP7vgLX213oCkeiw=;
+	b=t3Rfp25niO4QkgiryU5C82/eH5KyZ5+y09/gtWtBSVM5a4nUDq6n9bObR4LhW//L7mNSih
+	Am8BGk9BPJQyt9fikxdclY8uQwCU8ytDr7iyvFZ+r2bnFFS6B5ZqeFkbuIBKx94AN9CoTx
+	1mRon1rXKdvOT0p9inh+txCPaMSeQ3o=
+Message-ID: <18b0c791-8c48-486e-ad55-88e1cbeaccf5@ixit.cz>
+Date: Sat, 26 Dec 2026 18:56:09 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,84 +60,199 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.ap-northeast-1.5s3LUivQcKxw39YuGWUhLwgUYmgp2ZgpsuqlW0EYDcrAa3wJLWvT6iHvgUkgap+x+0eF/sqKYiGHPSbmn0SvSATEUcZKTWHjBWrQehRvrhN1ZG631LF7l1PLGbbgIo9/p7cmZrKFGmyLPXqWhFEH8fgBflTfHjHsGs03dc7+r2tyLbOrqW43u8joCiNMZQIZ:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
-X-SES-Outgoing: 2026.12.26-23.251.234.59
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] nfc: nci: ignore unexpected CORE_RESET_NTF and
+ CORE_RESET_RSP
+To: Yuchao Zhang <ndaugoing@gmail.com>, Simon Horman <horms@kernel.org>
+Cc: "David S . Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, oe-linux-nfc@lists.linux.dev,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20260927132914.24648-1-ndaugoing@gmail.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20260927132914.24648-1-ndaugoing@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Greg, Sasha,
+[...]
 
-Please apply this commit to 6.12.y, 6.6.y and 6.1.y:
+> diff --git a/net/nfc/nci/ntf.c b/net/nfc/nci/ntf.c
+> index f5c9a8ab7ec1..81ba6011c027 100644
+> --- a/net/nfc/nci/ntf.c
+> +++ b/net/nfc/nci/ntf.c
+> @@ -30,21 +30,57 @@
+>   static int nci_core_reset_ntf_packet(struct nci_dev *ndev,
+>   				     const struct sk_buff *skb)
+>   {
+> -	/* Handle NCI 2.x core reset notification */
+>   	const struct nci_core_reset_ntf *ntf;
+>   
+> -	if (skb->len < sizeof(struct nci_core_reset_ntf))
+> -		return -EINVAL;
+> +	/*
+> +	 * Return 0 on short or unhandled packets so driver-specific
+> +	 * notification hooks (such as fdp firmware patching) can still run.
+> +	 */
+> +	if (skb->len < 2)
+> +		return 0;
+>   
+> -	ntf = (struct nci_core_reset_ntf *)skb->data;
+> +	ntf = (const struct nci_core_reset_ntf *)skb->data;
+> +
+> +	/*
+> +	 * If the controller reports an unrecoverable error while a reset is
+> +	 * pending, fail the in-flight reset request.
+> +	 */
+> +	if (ntf->reset_trigger == NCI_RESET_TRIGGER_ERROR) {
+> +		if (test_and_clear_bit(NCI_RESET_PENDING, &ndev->flags))
+> +			nci_req_complete(ndev, NCI_STATUS_FAILED);
+> +		return 0;
+> +	}
+> +
+> +	/*
+> +	 * Only CORE_RESET_CMD-triggered notifications (0x02) complete a
+> +	 * pending reset request in NCI 2.0. Power-on (0x01) and proprietary
+> +	 * triggers (>= 0xA0) must not update core protocol state.
+> +	 */
+> +	if (ntf->reset_trigger != NCI_RESET_TRIGGER_RESET_CMD)
+> +		return 0;
+> +
+> +	if (!test_and_clear_bit(NCI_RESET_PENDING, &ndev->flags)) {
+> +		pr_warn_ratelimited("unexpected CORE_RESET_NTF\n");
+> +		return 0;
+> +	}
+> +
+> +	if (skb->len < offsetofend(struct nci_core_reset_ntf,
+> +				   manufacturer_specific_len)) {
+> +		nci_req_complete(ndev, NCI_STATUS_FAILED);
+> +		return 0;
+> +	}
+>   
+>   	ndev->nci_ver = ntf->nci_ver;
+>   	pr_debug("nci_ver 0x%x, config_status 0x%x\n",
+>   		 ntf->nci_ver, ntf->config_status);
+>   
+>   	ndev->manufact_id = ntf->manufact_id;
+> -	ndev->manufact_specific_info =
+> -		__le32_to_cpu(ntf->manufact_specific_info);
+> +	if (ntf->manufacturer_specific_len >= sizeof(__le32) &&
+> +	    skb->len >= sizeof(struct nci_core_reset_ntf))
+> +		ndev->manufact_specific_info =
+> +			__le32_to_cpu(ntf->manufact_specific_info);
+> +	else
+> +		ndev->manufact_specific_info = 0;
+>   
+>   	nci_req_complete(ndev, NCI_STATUS_OK);
+>   
 
-  94a4acfec14615e971eb2c9e1fa6c992c85ff6c6
-  cgroup/psi: Set of->priv to =
-NULL upon file release
+Hello Yuchao, thanks for the patch.
 
-It has been in mainline since v6.17, so 6.18.y and =
-7.3.y already have
-it.
+Would it make sense to tighten it more with (diff a top of your patch)?
+In case you sent v4, I'll take it as whole, otherwise I think I would apply this 
+on top of it after merging.
 
-a5b98009f16d ("sched/psi: fix race between file =
-release and pressure
-write"), the fix for CVE-2026-52991, depends on it. =
-That fix makes
-pressure_write() check of->priv for NULL. Without =
-94a4acfec146,
-cgroup_file_release() frees the context but leaves of->priv =
-pointing at
-it, so the check does not catch a released file and =
-pressure_write()
-uses freed memory. 6.12.114, 6.6.160 and 6.1.191 got =
-a5b98009f16d
-without it.
+David
 
-Harshit Mogalapalli pointed out this dependency =
-in May, and the fix was
-dropped from the older trees [1]. Philo Lu sent =
-both commits as a series
-in July [2]. It looks like only patch 2/2 was =
-picked up later.
+diff --git a/net/nfc/nci/ntf.c b/net/nfc/nci/ntf.c
+index 107973b476426..1166d4c680ce7 100644
+--- a/net/nfc/nci/ntf.c
++++ b/net/nfc/nci/ntf.c
+@@ -26,16 +26,18 @@
+  #include <linux/nfc.h>
 
-I tested unmodified 6.12.123, 6.6.166 and 6.1.196 with =
-KASAN (arm64,
-QEMU). One task opens memory.pressure and writes a trigger =
-while another
-writes 0 and 1 to cgroup.pressure. All three report a =
-use-after-free in
-pressure_write(). From 6.12.123:
+  /* Handle NCI Notification packets */
 
-  BUG: KASAN: slab-use-after-free in pressure_write+0x1e4/0x2c4
-  Write of size 8
-  [...]
-  Freed by:
-   kfree+0x170/0x348
-   cgroup_file_release+0x100/0x120
-   kernfs_release_file+0x10c/0x248
-   kernfs_drain_open_files+0x214/0x350
-   kernfs_drain+0x2c8/0x420
-   kernfs_show+0x194/0x270
-   cgroup_pressure_write+0x1d0/0x354
+  static int nci_core_reset_ntf_packet(struct nci_dev *ndev,
+                                      const struct sk_buff *skb)
+  {
+         const struct nci_core_reset_ntf *ntf;
++       size_t hdr_len = offsetofend(struct nci_core_reset_ntf,
++                                    manufacturer_specific_len);
 
-With only 94a4acfec146 added, the reports are gone on all three. It
-applies to all three without conflicts.
+         /*
+          * Return 0 on short or unhandled packets so driver-specific
+          * notification hooks (such as fdp firmware patching) can still run.
+          */
+         if (skb->len < 2)
+                 return 0;
 
-6.6.y also lacks fadeedd7cfc5 =
-("sched/psi: Create the psimon kthread
-outside of cgroup_mutex"), the =
-follow-up fix for a5b98009f16d that
-6.12.y and 6.1.y have. The 6.1.y =
-backport applies to 6.6.166 without
-conflicts, and the same test passes =
-with both commits.
+@@ -59,29 +61,28 @@ static int nci_core_reset_ntf_packet(struct nci_dev *ndev,
+         if (ntf->reset_trigger != NCI_RESET_TRIGGER_RESET_CMD)
+                 return 0;
 
-I used an AI assistant (Claude) to find this, run the =
-tests and draft
-this mail. I have a reproducer and can send it to you =
-privately.
+         if (!test_and_clear_bit(NCI_RESET_PENDING, &ndev->flags)) {
+                 pr_warn_ratelimited("unexpected CORE_RESET_NTF\n");
+                 return 0;
+         }
 
-[1] https://lore.kernel.org/stable/8a06c5c3-8f7a-4252-a3b1-0c0d=
-812e2654@oracle.com/
-[2] https://lore.kernel.org/stable/20260715083245.=
-32115-1-lulie@linux.alibaba.com/
+-       if (skb->len < offsetofend(struct nci_core_reset_ntf,
+-                                  manufacturer_specific_len)) {
++       if (skb->len < hdr_len ||
++           skb->len < hdr_len + ntf->manufacturer_specific_len) {
+                 nci_req_complete(ndev, NCI_STATUS_FAILED);
+                 return 0;
+         }
 
-Thanks,
-Hakana Shiomi
+         ndev->nci_ver = ntf->nci_ver;
+         pr_debug("nci_ver 0x%x, config_status 0x%x\n",
+                  ntf->nci_ver, ntf->config_status);
+
+         ndev->manufact_id = ntf->manufact_id;
+-       if (ntf->manufacturer_specific_len >= sizeof(__le32) &&
+-           skb->len >= sizeof(struct nci_core_reset_ntf))
++       if (ntf->manufacturer_specific_len >= sizeof(__le32))
+                 ndev->manufact_specific_info =
+                         __le32_to_cpu(ntf->manufact_specific_info);
+         else
+                 ndev->manufact_specific_info = 0;
+
+         nci_req_complete(ndev, NCI_STATUS_OK);
+
+         return 0;
+
+
+[...]
