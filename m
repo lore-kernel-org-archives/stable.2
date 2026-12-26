@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798319979;
-	b=P/OFygrf8SiCb3vXASfAhxOrdXlFF5G7B6YLekCU5mTG0T3SBiZrTI7QGJsh/cZYvX/y
-	 xbFxKicxP21lw+rYO7tGuKRMLVv4YUirf8a4sd2ad5B+Oz4XYV0DOhqkRl+VGUUYZejVk
-	 nsfwuUaMTroUkX47CfZhatJcVrzFJHXbBBAcdK2MRdmqPsDDpyxo1SPVSLTSZe9kQvH+d
-	 ZBNFU9Z59UByKpvqaPrg3b89SNfSO/vRomuKCA4OUZjFx6MDE7/TFvwcgZAE8VLW4TQcU
-	 M5mhBn/AvP8sUqaiZ+Xz09EQGhFbGUoSBVVYyq0c7x+mMHEtTdJKQ1VCP2cE6Mt+9Zg==
+	t=1798319981;
+	b=n3yuw/YXdCu6hSnvrsHYzieFuodjL4psZ5ypbSXPz9VgtRbOeyOfGbmYuMuRW9E2q7wV
+	 jX6Q2+tE2TtLXgKO86XmduynHwbPL3DrJ4djT00pdQqVzZESunY/qnDL3mKV0Ma6QdeQA
+	 IwmpOWzK5eKUJj0qp7r1z+0kgyY1lesQMjw0xI6xgdQQGekXTMFho/N+iWxU9Lg1yZ2uB
+	 agxC1qDGnl/lrY7fJZSXfuHPKyT8i13h/nX0NQ3JHLeaOyqRVuFWeCdLZOrLtNJShLblb
+	 2ExTn1nEDuDJIRQJ7FNuAakSPl58NSfVzYCNvzKnVGKXQAQsrACZcp3mgy/rvykHKrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798319979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798319981;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ib1TJUzIYXzjhIQDm64K42M5bSrtR60728ojfLOdI3o=;
-	b=uX5w7sYVvJW2VhzPponikDBM+wYwvz2vvIQf4sVybA9sKt8PfzhzL6U7vRUMcAXNqF9z
-	 gblX8umZxVsbeqyrWriUtPYDImGsZmoBYgRfxVTsQv5jYMblzoOMeOAjD/iu9zKUpjGk7
-	 flOF76mv4pxtB9t/qLS2WnDSt7211UoU7qt6zfLaGBn4knarWkWWlfJ4G99CPYoXPD36M
-	 IstaTZ0T0cRI0UjqYlgQUtcd6KkgwWABPrQLEJoJth+80St2ETqSMfpuqQ+DTaYhA4LQh
-	 2cQBL2jXD9tf0zjZDKh8WvEpjQuYBsA/SirqmJlKDqMruWTSzABy2oriIO5e4QgQPxw==
+	bh=XXLvFEr2XaI5u/TQFWsjkt1Y4X5e5vy8ypAi6lkcVFQ=;
+	b=K4a/TUIRFlZRdrw0qC94VOPcQJDbzfJZ4n4IQxXFo9n+cUvexxg1Ofs6bYCIoMU4wYoF
+	 pzkJ+oeAbPfceeC4T/Uo0B16w/vS7hACT5b64/2kCliIRtLiw9CApRfmxqfPch4f6Kz2r
+	 Guf4pkTzVVxV4wUFXpqP4wj5kq0/1zgZ09p6wjyACoYT+l1iRZq1KdpY6eQIvn9/cU7KY
+	 6DOqtcU5iPgbYv4PqVfNZMSa/G+YqiFOmeEZLybK53pLI79qBl5aefmZ6xSMd5moXcppv
+	 20DNfI/OBnPMFo77T6ULD44NU2XmI0Y+h8TD3k6sBG92W/lCy+m0sRj/DCUF2RptXlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ppzH7TXF;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jsTivITv;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 651F6606A31A
-	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 21:19:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 651F6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B86F606A329
+	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 21:19:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B86F606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ppzH7TXF
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so2382415f8f.0
-        for <stable@vger.kernel.org>; Sat, 26 Dec 2026 13:19:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jsTivITv
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4f14dee8137so1374180f8f.0
+        for <stable@vger.kernel.org>; Sat, 26 Dec 2026 13:19:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798319977; x=1798924777; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798319979; x=1798924779; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ib1TJUzIYXzjhIQDm64K42M5bSrtR60728ojfLOdI3o=;
-        b=ppzH7TXFDkpIcnF3PUIh/Pd9JNg3gFe8i+oeJG+LbmzHweatKuVlGNVoy2psOwNIQr
-         DYlMz1IBgJ8DPN38RiAI0vrW7BUFKoBJWwuPFlniJBsYh5kcXwC1Ias3tq9+vImRmArx
-         EHRe7zRJCsPPF3ijhMHLWoOwlPZ+AZIhcDpctNrBQZ1zmuuzdJ2eLQYGCin6GKM6F7cR
-         86Ao6RDKjJiddGGYt9ZuNw9rZutewwziiD1Hs6OzgMRDxy6ahasPasc9dLeBsBGn6dcq
-         9zbDj3ZLlH1f8hjfIJvxp23Sg4GihZRiGQUEeJzPNqPf1EwvR06pDH2+kToIY0l22JmL
-         h+/Q==
+        bh=XXLvFEr2XaI5u/TQFWsjkt1Y4X5e5vy8ypAi6lkcVFQ=;
+        b=jsTivITv0SECjrt182Zznc2Q/fQjIFFRvPPo/hVv7IneMuM/jfde3jsebmJaVQb9Ke
+         N+VZqM2iG3qSnj8f9OTMME7YZya5Ax4YUegHXBdwU6K9TBuxcXetJz9hCxwClP3PBlV/
+         o+0Q331P7U9TaBx7yfMkaFb+LzC1CmAm4yTwkPkQbV/i1bRzLU5aJZWeqa8j80X5EmiH
+         q8kCtj2DW0vXkkMAf0QP+2J8N+bvdRKHmMLEvOGJLojAeS2V3g25Sox+Gmzpr73NwmVO
+         2c+3XKGq4sX5ttziwEZ9X0/WTX45e7qtAGLKVqyRw3SmEnXojBpoKFTbW3COAB6vdAk2
+         SWDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798319977; x=1798924777;
+        d=1e100.net; s=20260707; t=1798319979; x=1798924779;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ib1TJUzIYXzjhIQDm64K42M5bSrtR60728ojfLOdI3o=;
-        b=FR2tva7iyiwOZHE8+TldvY/A7FCAnMT9VFuadh55aZN3T1EkdAZYCVENQKHVQtYmJg
-         qXaSqRMa2siZGxD5qHVWQsM+SquSGMz7ODGfsZjV0biUCBJjAHDzoyiKwkB7KERKxpi2
-         /r33owv0bk8Y10ZsJxy5e8sNfIirAHVAe+IkgfML1OQ711msew5qPn+6K5cU9eWh0aQ1
-         TEkaHGUYWn0ONkGGaRDnBOFQVzFnMODDSRSOluWKNHHQoHGt1DMq818KfWFpr77zrWjN
-         xfUyabzXISaKkM7Kiy01VnEed/3UQczlHIwjf9GSRiIC6VueSkbGiuvvsol7pA99K3zl
-         UMxQ==
-X-Forwarded-Encrypted: i=1; AL+hErFUtsKP1j+tBUALeU1IX3ZKJwBeHK0sHWmmKIMjHF8TtmWB61EsKcxF3N4KxQCOjlteWb2xIfk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZ7JANVt7RgLv3N0JF+DMEst+/jCutLQezGV8dCXCE98VkHXV5
-	rFgkV8QVNG2BDlzfmtYbUx5cwrTOrTrehQFHiZ9i0qt20Tc2AZSJAkmI
-X-Gm-Gg: AZFdTZdXpoN9WZUz48jYZH/Tu8G+ZY6O7c4vrwAWPKJ6l4/kx4u8kw9aC3IXSJSv+Gl
-	4sWtlSHUvWDDzWQH8lZf72eQDglyUzVNyM/gHsIote6+TZmAoAFWurpA3GG5FRz+Iu2dWkiwf/7
-	8W5JmeCSj6XuJ6XQf+kL5quJGAJbDH61RBjXJePNjHBEn4qVq6ovjePhxUsnVb+nvnVLjqdLVut
-	hdxGBoW26itLN14VeHPhjrTTXWTC2hcec7Y35WyGCagYSy7/tCQDaZuyhZbOH07SrQoef7wB7Q0
-	4URdek8MWlO8NQBbV6fO/erm/aI7QOXHATr8QU8DzpZ3DJIG7LsLT7zoDXkrYoH1eSGtQ6xaYvK
-	ROUK+7hpih3Kf7xTEmJ728N7z3bcCbakQdKVU4LYCrhhJnMF8CG+er6B5S3yEXahIhnUtuln/Q+
-	hKwvkesGpBQDo8/07hR2KRs97qKxzjcLlaLLArMigiJbx6k5VAYF01rfq2YZSsIJckCf3D0G6cS
-	t5sPrG1uP+ygFsJavSIU75LcU/SIY0l/hyBOZYiy1W8dCn7xfVz6onvN8zexhnB+kQm6t3yMUV+
-	TwlbRV+4vt2VQxpTvNzLiKpCxZAMAzbVocueVMfCluLCKBU7xJsKD95ml5hCExmkMgdrWbD0vE8
-	SHZw/7sAp738hunw9KZouglA9zRWQaJM=
-X-Received: by 2002:a05:6000:2511:b0:4f1:4fa6:62a1 with SMTP id ffacd0b85a97d-4f14fa66314mr12676135f8f.29.1798319976698;
-        Sat, 26 Dec 2026 13:19:36 -0800 (PST)
+        bh=XXLvFEr2XaI5u/TQFWsjkt1Y4X5e5vy8ypAi6lkcVFQ=;
+        b=qUcw7znR8dF2PmD0/uh8G91reOYz/yd3cpa9AnpQz9wo4V4LhdZDLE3AOSN+AYzt/d
+         Atbg+zSJGepckQY7kLaqlsN6MS81mq6uPu/1nopzuzXsF5lPaHjDt9MzXQQP4vBduleV
+         FdQQNl8XSaRCgzwCyKt5yuDz9JNNwFbR55zhh9LuOzTvBxlAdyJB2l+FPHVq8PIIXCoU
+         NqGS7iGJYNFI/DePEunpaXkYNmL3RKVALAGEZmrA5U40YQi5Exr5NLmB2tB51qDC/hxZ
+         lRhoVYrSabdqVrdGZwbADnFnZl78uv83taYGr4JRPkqhvMTEMQkF32oobUKbLgRBA86d
+         AMyg==
+X-Forwarded-Encrypted: i=1; AL+hErGIDQpMic0U/VXF25NZdt0mNu8rEjWmF9S9BEhE4L2FxEQBe7ffw3rQjeQedwO9BPTbb6ayCuo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFfGXBc9S3oMrxy/SQR1U35euqCLuaTwlRIBhCvtynhYNryr4uF
+	I30tes5FfVqxBdOBu92ewneDWWPCfUL6sunzFhGj2+k0dnUd70XJcLRBHNYUTtUjYzs=
+X-Gm-Gg: AZFdTZeXPs3YD2kyu1l1GEyGoBpYa65XJGaBg58kLczpbUXzr0aQk+CHL2tSjHUU/Gd
+	CgzYo/0sgO3hEMDn3nBAb+GXNVaQd94HwiVR+hhRQRYBa5DRYrzE33YIZh6z4Qn7co5zbwC9YpG
+	u6fs3Pgdl0wRYvNjAxMhvg16rsZYmuv6GKqr+2vY4/MQlwpcFcKGftAnNS+OhQKtnJRWb/vZRcT
+	047cA5BUhPlOUg0mcS41FYC3Hsumz+3CWissOMitYMVGmohjwTTht3aXoltfoqqanJ0uWqZSBue
+	J9N8K7nirlrcUdOqDBMRXvsGlmW2DzYveWb2h4EWxhtrqnxafrDr74Tm2k6jWQeTgVkVm6wA5wL
+	hs7jBO53ORXQWR4bDbUwU9mvjeklTvQ3GXguz7fF8DgHn8woGyhc+ZC5RwiwqrJ1CYrdInLKOIl
+	qeR4NF5fpVodcoq1JfacDngs9Hjat5I85aIDS+NOoVBUpWhpql5Ghj1zxBywWp+YVwhUykiImK1
+	aqfzSbQwj6Y6YwXowN4lKluZXb4AY2cQJ62HPKKKfa1vvjmSf/nJ/rZcmUJJ66Cl41Cifk6Ddpy
+	ohXGoBbWTGvrsHSRgZ87ZeZWgsVU9jdKqFp0gtYLxagKsxKfu+Wr/2EVqpU7uDis6PGfM40nnNa
+	HN7l4rnn2TSlROqPulXWdJQWwXQGaziA=
+X-Received: by 2002:a05:6000:2f89:b0:4ef:e174:88e2 with SMTP id ffacd0b85a97d-4f00dee9eb6mr24415274f8f.23.1798319979451;
+        Sat, 26 Dec 2026 13:19:39 -0800 (PST)
 Received: from localhost.localdomain (93-38-67-64.ip69.fastwebnet.it. [93.38.67.64])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef133a58cesm50850549f8f.17.2026.12.26.13.19.34
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef133a58cesm50850549f8f.17.2026.12.26.13.19.37
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 13:19:36 -0800 (PST)
+        Sat, 26 Dec 2026 13:19:39 -0800 (PST)
 From: Guido Iaquinti <guido.iaquinti@gmail.com>
 To: seanjc@google.com,
 	pbonzini@redhat.com
@@ -86,9 +86,9 @@ Cc: kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Guido Iaquinti <guido.iaquinti@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] KVM: x86/mmu: Fault on reserved bits in nested NPT PAE PDPTEs
-Date: Sat, 26 Dec 2026 22:19:23 +0100
-Message-ID: <20261226211924.49393-2-guido.iaquinti@gmail.com>
+Subject: [PATCH 2/2] KVM: x86/mmu: Reload PAE roots if a nested NPT PDPTE has changed
+Date: Sat, 26 Dec 2026 22:19:24 +0100
+Message-ID: <20261226211924.49393-3-guido.iaquinti@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261226211924.49393-1-guido.iaquinti@gmail.com>
 References: <20261226211924.49393-1-guido.iaquinti@gmail.com>
@@ -103,82 +103,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If L1's nested page tables use PAE paging, KVM reads the nested PDPTEs
-from guest memory, via nested_svm_get_tdp_pdptr(), both when it allocates
-the PAE roots and when it walks L1's NPT.  Unlike a PAE guest's PDPTEs,
-which load_pdptrs() checks, nothing checks the nested PDPTEs for reserved
-bits: FNAME(walk_addr_generic) only checks the present bit, and
-mmu_alloc_shadow_roots() shadows any present PDPTE with a visible gfn.
+KVM doesn't write-protect PDPTs, and reads nested NPT PDPTEs from guest
+memory on every walk, i.e. a nested PDPTE can change after KVM loads the
+PAE roots.  FNAME(fetch) assumes that the PAE root for the faulting
+address shadows the page directory that the walk went through, but never
+checks it:
 
-KVM thus translates L2 GPAs through a nested PDPTE with reserved bits set
-instead of synthesizing a #NPF with PFERR_RSVD_MASK.  If one of bits 63:52
-is set, the root and the walk also disagree: mmu_alloc_shadow_roots() sees
-a !visible gfn and leaves the PAE root invalid, whereas the walker drops
-those bits from the gfn and completes the walk.  FNAME(fetch) then can't
-reach the target level and hits KVM_BUG_ON(it.level != fault->goal_level),
-killing the VM (older kernels WARN).
+ - If the PDPTE wasn't present when the roots were loaded, the PAE root is
+   invalid, the shadow walk can't reach the target level, and KVM hits
+   KVM_BUG_ON(it.level != fault->goal_level), killing the VM.
 
-Check nested PDPTEs for reserved bits in the walker, and don't shadow
-PDPTEs with reserved bits, so that L1 consistently gets a #NPF with
-PFERR_RSVD_MASK.  Fill in the reserved bits mask for PAE PDPTEs with bit 7
-set, rsvd_bits_mask[1][2], which was zero, i.e. setting bit 7 hid all
-other reserved bits.
+ - If the PDPTE now points at a different page directory, KVM installs
+   SPTEs derived from that page directory in the shadow page of the old
+   one, which other PAE roots may also use, i.e. the shadow page no longer
+   reflects the page directory it shadows.
+
+Free the roots and retry the fault if the PAE root for the faulting
+address isn't valid or doesn't shadow the page directory used by the walk,
+as is already done for dummy roots.  Note, this relies on the walker
+rejecting PDPTEs with reserved bits, as KVM never shadows such PDPTEs and
+would otherwise retry the fault indefinitely.
 
 Found with property-based testing; fix written with an AI coding assistant.
 
-Fixes: 0e3223d8d00a ("KVM: x86/mmu: Use dummy root, backed by zero page, for !visible guest roots")
+Fixes: e4e517b4be01 ("KVM: MMU: Do not unconditionally read PDPTE from guest memory")
 Cc: stable@vger.kernel.org
 Signed-off-by: Guido Iaquinti <guido.iaquinti@gmail.com>
 ---
- arch/x86/kvm/mmu/mmu.c         | 11 ++++++++++-
- arch/x86/kvm/mmu/paging_tmpl.h |  5 +++++
- 2 files changed, 15 insertions(+), 1 deletion(-)
+ arch/x86/kvm/mmu/paging_tmpl.h | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index d2939eb4f50d..14fc9a55d27c 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -4231,7 +4231,14 @@ static int mmu_alloc_shadow_roots(struct kvm_vcpu *vcpu)
- 			if (!(pdptrs[i] & PT_PRESENT_MASK))
- 				continue;
- 
--			if (!kvm_vcpu_is_visible_gfn(vcpu, pdptrs[i] >> PAGE_SHIFT))
-+			/*
-+			 * Don't shadow PDPTEs that can't be used to translate
-+			 * addresses, accesses through such PDPTEs must fault so
-+			 * that KVM walks the guest's page tables and injects
-+			 * the appropriate fault.
-+			 */
-+			if (__is_rsvd_bits_set(&w->fmt, pdptrs[i], PT32E_ROOT_LEVEL) ||
-+			    !kvm_vcpu_is_visible_gfn(vcpu, pdptrs[i] >> PAGE_SHIFT))
- 				pdptrs[i] = 0;
- 		}
- 	}
-@@ -5577,6 +5584,8 @@ static void __reset_rsvds_bits_mask(struct kvm_page_format *fmt,
- 						   high_bits_rsvd |
- 						   rsvd_bits(5, 8) |
- 						   rsvd_bits(1, 2);	/* PDPTE */
-+		fmt->rsvd_bits_mask[1][2] =
-+			fmt->rsvd_bits_mask[0][2];
- 		fmt->rsvd_bits_mask[0][1] = high_bits_rsvd;	/* PDE */
- 		fmt->rsvd_bits_mask[0][0] = high_bits_rsvd;	/* PTE */
- 		fmt->rsvd_bits_mask[1][1] = high_bits_rsvd |
 diff --git a/arch/x86/kvm/mmu/paging_tmpl.h b/arch/x86/kvm/mmu/paging_tmpl.h
-index 939a10fc1110..53cc1720b405 100644
+index 53cc1720b405..0cf0d97dacaa 100644
 --- a/arch/x86/kvm/mmu/paging_tmpl.h
 +++ b/arch/x86/kvm/mmu/paging_tmpl.h
-@@ -359,6 +359,11 @@ static int FNAME(walk_addr_generic)(struct guest_walker *walker,
- 		trace_kvm_mmu_paging_element(pte, walker->level);
- 		if (!FNAME(is_present_gpte)(w, pte))
- 			goto error;
-+
-+		if (unlikely(FNAME(is_rsvd_bits_set)(&w->fmt, pte, walker->level))) {
-+			errcode = PFERR_RSVD_MASK | PFERR_PRESENT_MASK;
-+			goto error;
-+		}
- 		--walker->level;
+@@ -704,6 +704,25 @@ static int FNAME(fetch)(struct kvm_vcpu *vcpu, struct kvm_page_fault *fault,
+ 		return RET_PF_RETRY;
  	}
- #endif
+ 
++#if PTTYPE == 64
++	/*
++	 * Similarly, load new roots and retry if the PAE root for the faulting
++	 * address doesn't shadow the page directory used by the walk.  KVM
++	 * doesn't write-protect PDPTs, and reads nested NPT PDPTEs from guest
++	 * memory on every walk, i.e. a PDPTE can change after KVM loads the
++	 * roots.
++	 */
++	if (vcpu->arch.mmu->w->cpu_role.base.level == PT32E_ROOT_LEVEL) {
++		hpa_t pae_root = vcpu->arch.mmu->pae_root[(fault->addr >> 30) & 3];
++
++		if (!IS_VALID_PAE_ROOT(pae_root) ||
++		    spte_to_child_sp(pae_root)->gfn != gw->table_gfn[PT32_ROOT_LEVEL - 1]) {
++			kvm_make_request(KVM_REQ_MMU_FREE_OBSOLETE_ROOTS, vcpu);
++			return RET_PF_RETRY;
++		}
++	}
++#endif
++
+ 	for_each_shadow_entry(vcpu, fault->addr, it) {
+ 		gfn_t table_gfn;
+ 
 -- 
 2.98.0
 
