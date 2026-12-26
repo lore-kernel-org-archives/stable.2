@@ -1,49 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.21.217.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798312206;
-	b=Mj/MPXtts1xNEg/Uacvqr4zIDJ/v7EgvXryg7/OdCtvrENCeQZfO+gEIJui41WCwHlJN
-	 8WpyBwuXub5JabJFUkCVLVMWjn3wkDrAHx7pfKgvWEfpRd9SdywLU9F1sBBN94pZU9hhQ
-	 ntM0EEEsEuvzc8Zfa/CNHjwHJzBfvSMz6kQjcMt1DFh3sQ5mOs31pobz6AM7eXCIiO98Q
-	 zOaAlEzK2yOIAYvj62oBKEjdKPJnxRjpRA4lRuc/bao+r2k9m1b/1fWv6Ae+dvshyjDtJ
-	 b8TT5L/gJoFtLaw5cabGfbNzIpGTfiXort6WxBmQVxGUvG1YWIzE3uUYFWJ5YJ3h/Sw==
+	t=1798313348;
+	b=stAqtQ6mxn23D09OXNVxdy63hcYySqOGymguQFQ0hSiZk2r2q/bw5PbvzvMjXCCm5vb/
+	 WSez8UafJGHe+1H/LgJmkZJHrt5JTRWGK4SkjM5GFfPzumB6RTfk0RQDtwy9F92FTYIY8
+	 5A/GnZiy3cUBwz/j5wV0W4SXR8Hk4H+2inof0xuN7L+NVUqlGErujUBHbiLInZuivqorR
+	 okt+UnqJ8e2pD5am2oEzRxjnzEKhPotuxt3wTDlQKuIAbPkyBaTCVnvWDTxxAbi58/tR/
+	 4RP7FnBNxzvKsJmAKq4f14TnsHD2Nyq3m+P5Ztxjb32Ibn2kbJUO0ngssjUU4yqM0vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798312206;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=I4b74ZXqT5JMBpYMpYCm3tjl7X5uvoyTZ+ufP5HH0f8=;
-	b=39cmZEz4HI62NwGCKUp0N395UgjKmtL7eQ2GUcgbKaxrvNIc7ONKPgI0tq4nYuJOt6bz
-	 rTOEgAyio1VyrBCZ7gxSheErST1ePQdD+mHsWpS4mkIeJzdo4HL1+gEcOf/syGlIjUDlz
-	 CKKQPepljj8xcOVqpakDYMWAHEswGQ73F5sZ7v3ngVxDnhRaJUx/teimuXLkv8FZY4/r/
-	 GD9uPxiyM5yW1oKzo07TltzyxBSrIBuVbmh+TLKHPA9RQuBBh1DimdnoVR9gEUdSz3GJ4
-	 5qSX5XBY/JA9mp0LUZPJn9tgJEkAh/PY8VskAO0GG2U9Y8p7sPZMeTaiZtEzjTaRTWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798313348;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:Sender;
+	bh=OJdDtaWR3yJ5ZXuqQ/AzrPsrVJ4WaNnusPz3GhCu+Ns=;
+	b=ieIaRWRd/NTYnSql8nm1iWdjLbNQiAfdPVVoNvNOps2nn8K1hbkdRBFHXDOZJnveUU02
+	 +zRmYMt8fUjHk3SChPsw5PNOYFRUI0571jFD1cW0lsnerkdZhYe5Lp+6znVlpH5DBP9xp
+	 WaKU3XfrpPbUlXtW6IGSABwygX0dY1mYWV++FjuqX+TurasSjpUaLeaOA3Cgm6XcdH4ln
+	 UYLZ2LS45xc2Q6l/NYwweArdfjPPFMjVf9Xj51nu5xQgp+zTLpnjTEyI0wGCbkNovko4N
+	 o2lKBrp34Ay9KgEny+HbN1q68qFvJOfEpdQ1ia57bLqzWSkxEmMhH7yoPX8K4U2Ecfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qx+8yAuP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=hosting.lv;
+	spf=fail smtp.mailfrom=mail.hosting.lv;
+	dkim=pass header.d=hosting.lv header.i=@hosting.lv header.a=rsa-sha256 header.s=mail header.b=U4XJNGtq;
+	arc=none smtp.remote-ip=213.21.217.86
+Received: from smtp.hosting.lv (smtp.hosting.lv [213.21.217.86])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA8D606A31A;
-	Sat, 26 Dec 2026 19:10:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93DF2606A31A;
+	Sat, 26 Dec 2026 19:29:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93DF2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hosting.lv
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=mail.hosting.lv
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qx+8yAuP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C04CA1F000DA;
-	Sat, 26 Dec 2026 19:10:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798312205;
-	bh=I4b74ZXqT5JMBpYMpYCm3tjl7X5uvoyTZ+ufP5HH0f8=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Qx+8yAuPhEJVlNLrjPdr6qyFq3KtF/57wXl18gIdkAhjzih+5q0KS4D2GpNmZXCDr
-	 wVLvVJZPt7xwV4ZsIDTZ/AMyw6AmPSQwMO6xvfsNcvvLiu7ZGLz4hj1bqT6xrHzGWs
-	 C3EOoattOvXIOaQfl/3fqpFsbT26tpMUhpuL35am6Ik5mvTsJpOQsh71kbpVA8VWeM
-	 UVkAGLEyYqgrMzBp58G0JDVP9dW4X9tFMFKAivO9QWDGjG3MMCQSbJYMygYZ5GxlTz
-	 X4zfNnpRk2kc5ZlCTdQITBHnhzfjsIZoWYQCK86gFMNKlw95F/2+K2OwB1C3rQpLTO
-	 SvFBBsa4StMJQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6C1A380044F;
-	Sat, 26 Dec 2026 19:10:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=hosting.lv header.i=@hosting.lv header.a=rsa-sha256 header.s=mail header.b=U4XJNGtq
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=hosting.lv;
+	 s=mail; h=Sender:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
+	Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=OJdDtaWR3yJ5ZXuqQ/AzrPsrVJ4WaNnusPz3GhCu+Ns=; b=U4XJNGtqaPQ/Da4P1hFcWEmnmC
+	4Zk0bbHI2hW4UxZfxscNGbJgPQsosGxE7poUso87dhukiQgewmlV56oRLx0SoRYXT5edEAkIv6yWz
+	stY5R/IwfuJp8xLC9s47JO3OoguOOPFyeL9JASjBjWRipnt4egUkrAzgetj12oYaj4hg=;
+Received: from arkadi by mail.hosting.lv with local id 1xhXRR-000L1W-RJ; Sat, 26 Dec 2026 21:28:33 +0200
+From: Arkadi Shishlov <arkadi@hosting.lv>
+To: dri-devel@lists.freedesktop.org
+Cc: nouveau@lists.freedesktop.org,
+	Lyude Paul <lyude.paul@maintainer.cc>,
+	Danilo Krummrich <dakr@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	Arkadi Shishlov <arkadi.shishlov@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/nouveau/fence: let the scheduler run during the busy wait
+Date: Sat, 26 Dec 2026 21:28:30 +0200
+Message-ID: <20261226192830.1219753-1-arkadi@hosting.lv>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,46 +63,43 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: lwtunnel: bound the headroom on input
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179831220454.1000550.11934224750287516776.git-patchwork-notify@kernel.org>
-Date: Sat, 26 Dec 2026 19:10:04 +0000
-References: <20261223225613.1998114-1-eritque-arcus@ikuyo.dev>
-In-Reply-To: <20261223225613.1998114-1-eritque-arcus@ikuyo.dev>
-To: Cygnus Qiu <eritque-arcus@ikuyo.dev>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, dsahern@kernel.org, idosch@nvidia.com,
- andrea.mayer@uniroma2.it, willemb@google.com, horms@kernel.org,
- david.lebrun@uclouvain.be, carges@cloudflare.com, netdev@vger.kernel.org,
- stable@vger.kernel.org
+Sender: User Arkadi <arkadi@mail.hosting.lv>
 
-Hello:
+From: Arkadi Shishlov <arkadi.shishlov@gmail.com>
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+nouveau_fence_wait_busy() polls the fence until it signals or times out,
+normally 15 seconds, without ever giving up the CPU.  With voluntary or no
+preemption, a channel that stops making progress therefore stalls
+everything else on that CPU for the whole timeout.
 
-On Wed, 23 Dec 2026 17:56:13 -0500 you wrote:
-> lwtunnel_input() can run many times on one packet: SRv6 behaviors strip
-> headers and pass the packet to dst_input(), and its route can lead to
-> the next behavior. Nothing bounds how much they strip in total, but the
-> skb header offsets are 16 bits wide. The recursion limit does not bound
-> it either: one pass can strip 24 KiB.
-> 
-> When an offset wraps, later code computes a negative header offset or
-> length, uses it as u32 and moves skb->data out of the buffer, where the
-> kernel reads or writes. An unprivileged user can trigger this in a user
-> and network namespace, and a remote host can on some SRv6 routers.
-> 
-> [...]
+On a single-core Athlon XP with a GeForce 7300 GT (G73) the channel of an
+exiting glxgears (Mesa 21.3.9) sometimes wedges, and the machine freezes
+for 15 seconds in nouveau_channel_idle() before "failed to idle channel"
+is logged.  Booting the same kernel into full preemption removes the freeze
+but not the wait.
 
-Here is the summary with links:
-  - [net] net: lwtunnel: bound the headroom on input
-    https://git.kernel.org/netdev/net/c/79f976e8d1eb
+Call cond_resched() in the polling loop.  It only yields when another task
+is due to run.  Why the channel wedges is a separate problem.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+The issue was diagnosed and fixed with Claude.
 
+Cc: stable@vger.kernel.org
+Signed-off-by: Arkadi Shishlov <arkadi.shishlov@gmail.com>
+---
+Tested on 6.18.71 with voluntary preemption on a GeForce 7300 GT: the
+channel wedged in 7 of 8 glxgears exits and a process waking every 0.2 s
+was never delayed (longest gap 0.21 s).  Without the patch a wedge stalls
+it for about 15 s.  No other card was tested with the patch.
 
+--- a/drivers/gpu/drm/nouveau/nouveau_fence.c
++++ b/drivers/gpu/drm/nouveau/nouveau_fence.c
+@@ -314,6 +314,9 @@ nouveau_fence_wait_busy(struct nouveau_fence *fence, bool intr)
+ 			ret = -ERESTARTSYS;
+ 			break;
+ 		}
++
++		/* A wedged channel keeps us here until the timeout. */
++		cond_resched();
+ 	}
+ 
+ 	__set_current_state(TASK_RUNNING);
