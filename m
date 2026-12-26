@@ -1,92 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798284059;
-	b=mw6tuVdUuEtH+A5jukuDjB5U4TXcqHu0bYDynOry4JRdPciY8V4HALwwTsZqiaerDukO
-	 3mj2643k2WJP5Oq2gMZ229u5zTcOlgTCrZFPhaJFKzIS5J+buN1uPspJQnYYKEoDrfim8
-	 ASAFiR0pYb8Lq++S4HPTRblg1+VNiwj5YoP1CmN4z2EjgldGHCjr57oDjEzyuvn9jFwlq
-	 4m1IOsnPbh3yGG+A3dERKc6Qlqw3RMEn5lhDQEZloz7OFsxbjoBk3S1sDcLcDhNVD5IvB
-	 FnrFR1iXvgE7+dvRpWKiU8tX1sd6I4AlYo7EXpQpLZFXxL0TJeVJ/yH6Kn2Zv9dMFmQ==
+	t=1798284415;
+	b=X030P3nzxlyIeH1yTmH0yxo1dZE+6FpNvzJ56i9if64qlm90L9+SRzqS3TtwxyDITw9s
+	 7DTxZ5VJhT2pepVcxanMMU1VZ4xEeRuPMLSfT5bKh8T7PGn5r9xifM/vSt5hENZ/AFK8X
+	 NBleO168Fd7by8DSbdN4eRj/ZyfjfLsS5zbWrRPrjwzHkjdzHezhJB5f6X80BfjC3VbAs
+	 wBOrIJEmZAlHS4S21zCj0xlELiDkEVRBmB/6ML1XV5jBNZJGFnhrIfvvb/Dv8u9dpY/GU
+	 sQOgoeXHbdQnWkyBPNJs3eZmA1mUN4hSJk0UtDZ+uYnipx64iqhbJJWTKvVzldqt5sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798284059;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=5e5HMSVuwaBm4EcQoTYKR/w7MlXyi2LpmuKwiv9wm9A=;
-	b=no00hrnvQun3ISUDHqWv2o63FIIop1nVZWdi9S9usj8PLUyjqQIM+EZE0XZ4vqpz79HT
-	 8R8lZxJrh0OLEv6HB+zkmc1thOBb6xgz75kSiC1+ek6UpOL76EuCLS0/dxO/CqkPpsCve
-	 kw87EPWuqwaoAEnJTK00YqbmIM8DzRa7EobaImc1FKmvhh07OGAKP3KP1NuWqZ04cruSE
-	 fpoJOAfmKhLSN9/NMnAyQPCl8GCCvTb49G7QxCrkVI4nSR4KCEwkxJCAmUs88OoBqePWp
-	 VatElKGYlVzQR4oZM99Fe2YxGAS+CPNK123xvRBMZOsPXiUfz65rxNgv0u00bqDHmvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798284415;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=bpUNUvNIBBS3PEeuBHd0IZk6hzpHWGtUV0to/huunJ4=;
+	b=37l2+4ILB5xVpv0MRGzECiXtsCixtbEvwEJR80HFKyjMXod7eBojDKNIviq+s/5AXaZ4
+	 WFgSTcVA04g/Vv8MmfIdBm94Klj+lOdUELXs5SnpIpZbQNOzk3GXicDB4drgNzZnUhPr8
+	 oNws7qzsMnUrHKAfvC5ZVq7058/wXSnxvPy/3fJUccFuQxP8ybjU6W/lcvdrsA8GtIIUq
+	 C3HwtwRKDK+2e+vTj686kkKjo0LRydGqodV1mBJZzmhHsnFYeW0FMcroc/zMwjElmP27U
+	 toXu/YquiuRGQFrcYQICZsvBPzq7nOZhyjzxRaFMuYtrwWnK3lR9AUX8Mucu/0Qekag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zCr7FSjo;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=hv4L8ylB;
+	arc=none smtp.remote-ip=185.70.43.23
+Received: from mail-4323.protonmail.ch (mail-4323.protonmail.ch [185.70.43.23])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE693606A31A
-	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 11:20:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE693606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E05AF606A31F;
+	Sat, 26 Dec 2026 11:26:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E05AF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zCr7FSjo
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38af265f23cso8524219eec.1
-        for <stable@vger.kernel.org>; Sat, 26 Dec 2026 03:20:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798284058; x=1798888858; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5e5HMSVuwaBm4EcQoTYKR/w7MlXyi2LpmuKwiv9wm9A=;
-        b=zCr7FSjoRHjfXemciFbeYj+MJ0QSoDVZVFXn7Va3D2zK1KfMbZdpfREnATlh4HkqAI
-         8i2SW3qRT+NHjM0P6VP9BmlP6ckO60wpN8uJ8xr2R3TcepJ0nCtbesXggOlBPWWz07N+
-         mEDs8LGZv9VIAYfW1Er7Y1BgODmZx1R8ceF53N5usCSEF5CouferEZljkjd09Iv+8lfO
-         HsNy9BE7HqhhnbSYFzRhNHmQE8Z/A+7EkwoWQbFtDkjBuuQuQZhvRjTmSC9JkjXqhsTF
-         sMz7xOnZUktZJ3jNL/0pi1voKcDDiAh/s7ZDfmEmLHNh4ab7/qa2paYTWmyVsIeNbaRb
-         78GA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798284058; x=1798888858;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5e5HMSVuwaBm4EcQoTYKR/w7MlXyi2LpmuKwiv9wm9A=;
-        b=dUxKnBvVLnyp/RBZ8gXgxdsoMwExAu9xspaKHvNCfsV3b5/SH9/hU7zpcGyD7X8PJF
-         IJydA77r8IsPjWQKgH73ioDhaYued9euvDsYR3ywttflap/IQGpfYrsbteG2bUvn6qaE
-         zVd+mGMpDuaWlW02e4Dbnfv2trW6wMtnn6mID1PgZKLL5H8L3MCdkKshYN3E90+n3pe0
-         kwUvdUD0mJgFTJly05TNNMZjwf6cofqckjCJvwijl1hvlXijWubNrAP3jGI5pFKr/gvD
-         Vc9UiFOvqdeat0MyaVA4DqzBViLE+1e1miuLCda1rPlKW+Qk9/fSyc8be1bIoCn8yigZ
-         b6Ww==
-X-Forwarded-Encrypted: i=1; AL+hErEM7Y5cbO8pILMaVU3kkfPn24kC1Cg1rdGv5lS1YZTgVN+bHjaRw0qgIH/V4Rv8DQ4Wecj9KBk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGVTG1mxbciG6CQkZNibTvMjI0Fi+aFlEyI0eiiAvoeBG+AgEvu
-	jLep4mn+V6DjcRaW/j1qEWTV/0D7mU3m9G0bGA9CbDnwMWRLZnuUjEw=
-X-Gm-Gg: AZFdTZepNGS5vZ6jPeeU0cxxnkxgtOaG0G96Z1ELJTa29hS4uwfbSRLhN9Npf/pBRzh
-	sRTwXWYekWXwAwr0eSLw96g26JvK8cLyQXKht6vjw937jaQ4CVJsYUAdaq5K0KBtnViH4Qohskc
-	xG6Bl8I79VnLK8LwaPi8U/7RyYnTTyXe2Y+4KuTWxgyVi9ELJRUj1NAnW5N82S46v3rDegjkm4P
-	1avEeEy4J75CmwKEkGEXLDVbgZVUhd50oqA7Gi/DgKRg19K8ZbwBjJ4AlNXcggUwq8wp2WfxFPU
-	LRTIQmPDX/cZP95gCip+UsCDPfENwuoSUcbg78RlvgBGFQws5O7oy+XTqcGz+3rXOY6SN45kOr6
-	QpHycoilygdf/eEW7wW1Lx1tH+mc2Gj4LOqGTqbkOT/HOaET6mEE8rT21BCmhNX8STd1fqOsa3c
-	wHi5bXbMM7YbVwRC1tgHqsSMqcSTINDY4mu9S6nP795b9WrR3QRFCt85xyhTYDp2of9MlmMQChF
-	cZaa6/hRhMKthUcNihXXfK/PUfglLVfC6oNkXrpTZKf/uTEksCV8mAAPFhfZ/X5b/EXA44coexd
-	VCkUXvDKlt85GO+TOmKmkp6SPeHadI1Cz9ip975imh83sg==
-X-Received: by 2002:a05:7300:4315:b0:387:db0:ed7d with SMTP id 5a478bee46e88-38b1835871emr21008721eec.15.1798284058089;
-        Sat, 26 Dec 2026 03:20:58 -0800 (PST)
-Received: from [127.0.0.1] ([144.90.86.40])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d15cbd6dcsm28724359eec.5.2026.12.26.03.20.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 03:20:57 -0800 (PST)
-From: Ibrahim Zein <zeroxjacks@gmail.com>
-To: gregkh@linuxfoundation.org
-Cc: linux-usb@vger.kernel.org, Neill Kapron <nkapron@google.com>, stable@vger.kernel.org, Rohith Kollalsi <rohithkollalsi@google.com>
-Subject: [PATCH v8 4/4] usb: gadget: f_printer: report the disconnect to pollers
-Date: Sat, 26 Dec 2026 13:20:44 +0200
-Message-ID: <1798284044.6424-5-zeroxjacks@gmail.com>
-In-Reply-To: <1798284044.7704-1-zeroxjacks@gmail.com>
-References: <1798284044.7704-1-zeroxjacks@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=hv4L8ylB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1798284413; x=1798543613;
+	bh=bpUNUvNIBBS3PEeuBHd0IZk6hzpHWGtUV0to/huunJ4=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=hv4L8ylBMQcKfvwRM+jRYbwacrdD7fEW88aPc+0S4/p6Jw+/qNCmjwHYwH32H6Agz
+	 MlOvm7vkjkay5Z2NN7+FrHjXKEArxz+6U1tC6n9W8Scm4tJ/5xvOpYuE49GLexxMc4
+	 g8NRpoedRWkoqfvbMmNFXaLMnAedHtspxrhXfL/eq066J5gkfyAhy4h2M+3Urtrx5a
+	 Rv8Zmn3UtKyE7+vv+N02xYgQR5PTNYhMk92sr0M2ZzFN+wo1Ft3MUNqYfobUMBFtkP
+	 jEjjjInUDiwhaXpCKL5sJcj0a45RyXqyaFhwAl1RaUHx2YFp93nGd9OnCBcaYpoGyK
+	 VN16nxvvSYV6Q==
+Date: Sat, 26 Dec 2026 11:26:49 +0000
+To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
+From: Yun Wang <arsenova@a7snv.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev, Zhao Li <enderaoelyther@gmail.com>, Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+Subject: [PATCH 6.12.y v2 0/5] Bluetooth: hci_serdev: fix hang when unbinding during setup
+Message-ID: <20261226112640.1319452-1-arsenova@a7snv.com>
+In-Reply-To: <2026-12-25-1-daily-reply-r2-0001@kernel.org>
+References: <20261224174346.3616894-1-arsenova@a7snv.com> <2026-12-25-1-daily-reply-r2-0001@kernel.org>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: b04892fac45d6c21df841cac23da64273dc15ca0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,86 +64,84 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-printer_poll() tests dev->interface before it registers with poll_wait(),
-and the status it returns after that is built from the lists alone.  If
-the interface goes away in between, with dev->lock dropped, this call
-returns EPOLLOUT or EPOLLIN for a device that is gone, and the write or
-read that follows fails with -ENODEV.  Test dev->interface again under
-dev->lock before returning the status, so that this call reports the
-disconnect the way the first test does.
+These are the backports for 6.12.y, on top of 6.12.123. v2 takes
+45e28b01e4d0 ("Bluetooth: hci_qca: Don't use the serdev port after a
+failed reopen") whole, before the patches that need it, as you asked.
 
-This does not change what a caller that is already asleep in poll(2)
-sees.  The endpoint disable completes the queued requests with
--ESHUTDOWN, rx_complete() wakes the queue, and the next call to
-printer_poll() catches the disconnect at its first test.  What changes
-is the status of the call that was running when the interface went away.
+6.12.123 has 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in
+hci_uart_unregister_device()"). It fixes the oops I reported, but now
+unbinding hci_uart_qca while the controller setup is still running can
+hang forever. Patch 5 fixes that and needs patches 2 to 4. Patch 1 keeps
+hci_qca from writing to the serial port after it is closed. 7.3 and 6.18
+already have patches 1 to 4.
 
-Use wake_up_interruptible_all() for the two wakes as well.  The fd can
-be duplicated and added to more than one epoll instance with
-EPOLLEXCLUSIVE, and wake_up_interruptible() passes nr_exclusive = 1, so
-__wake_up_common() stops after the first exclusive waiter and leaves the
-other epoll instances asleep on a device that is gone.
+Tested on 6.12.123 in arm64 QEMU with KASAN and lockdep, hci_uart_qca
+bound to an emulated WCN3990 on a serdev UART. Boots that hung while
+unbinding during setup:
 
-Fixes: 7f2ca14d2f9b ("usb: gadget: function: printer: Interface is disabled and returns error")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ibrahim Zein <zeroxjacks@gmail.com>
----
- drivers/usb/gadget/function/f_printer.c | 29 +++++++++++++++++++------
- 1 file changed, 22 insertions(+), 7 deletions(-)
+  Unbinds per boot                    6.12.123   with the series
+  10, at fixed delays after bind       4 of 8         0 of 8
+  14, aimed at the baudrate change     4 of 4         0 of 4
 
-diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
-index 5278cc5..302f846 100644
---- a/drivers/usb/gadget/function/f_printer.c
-+++ b/drivers/usb/gadget/function/f_printer.c
-@@ -827,12 +827,23 @@ printer_poll(struct file *fd, poll_table *wait)
- 	poll_wait(fd, &dev->tx_wait, wait);
- 
- 	spin_lock_irqsave(&dev->lock, flags);
--	if (likely(!list_empty(&dev->tx_reqs)))
--		status |= EPOLLOUT | EPOLLWRNORM;
- 
--	if (likely(dev->current_rx_bytes) ||
--			likely(!list_empty(&dev->rx_buffers)))
--		status |= EPOLLIN | EPOLLRDNORM;
-+	/*
-+	 * The interface can go away between the check above and this point,
-+	 * with dev->lock dropped, so the status built here can describe a
-+	 * device that is gone.  Test dev->interface again before returning
-+	 * it, and report the disconnect the way the check above does.
-+	 */
-+	if (READ_ONCE(dev->interface) < 0) {
-+		status = EPOLLERR | EPOLLHUP;
-+	} else {
-+		if (likely(!list_empty(&dev->tx_reqs)))
-+			status |= EPOLLOUT | EPOLLWRNORM;
-+
-+		if (likely(dev->current_rx_bytes) ||
-+				likely(!list_empty(&dev->rx_buffers)))
-+			status |= EPOLLIN | EPOLLRDNORM;
-+	}
- 
- 	spin_unlock_irqrestore(&dev->lock, flags);
- 
-@@ -971,9 +982,13 @@ out:
- 	 * run.  Wake them even when the interface was already down: a
- 	 * SET_INTERFACE that could not bring it back leaves it down with a
- 	 * waiter asleep, and that waiter still has to leave.
-+	 *
-+	 * The fd can be in more than one epoll instance registered with
-+	 * EPOLLEXCLUSIVE, and a plain wake_up_interruptible() stops after the
-+	 * first exclusive waiter, so wake every waiter.
- 	 */
--	wake_up_interruptible(&dev->rx_wait);
--	wake_up_interruptible(&dev->tx_wait);
-+	wake_up_interruptible_all(&dev->rx_wait);
-+	wake_up_interruptible_all(&dev->tx_wait);
- }
- 
- /* Change our operational Interface. */
--- 
-2.34.1
+Unbinding after setup works too, in 3 boots with the series: adapter up,
+adapter down, HCI socket and "ibs" debugfs file held open, and 10
+bind/unbind cycles.
+
+For patch 2 I made reopening the port fail, with a test-only change in
+serdev-ttyport. On 6.12.123 and with v1, KASAN reported a use-after-free
+in all 6 boots each. It is not the NULL pointer from the commit message,
+because ttyport_open() does not clear serport->tty in 6.12.y. With v2 it
+reported nothing in 6 boots, and the adapter came up once the port could
+be opened again.
+
+The same tests also pass with 54334774f6fa ("Bluetooth: hci_serdev:
+serialize receive callbacks with protocol teardown") applied, in 14
+boots.
+
+The older race I mentioned on December 15 is still there:
+qca_serdev_remove() powers the chip off while setup may be reopening the
+port. Patch 2 makes it harder to hit: with two test-only delays that
+widen it, KASAN reported it in 1 of 32 unbinds, with v1 in 16 of 32.
+Michael McAllister's pending series "Bluetooth: qca: Power off WCN3950
+safely" (v4) [1] fixes it.
+
+The backports and the tests were done with the help of an AI assistant
+(Claude).
+
+Changes since v1 [2]:
+- Patch 2 is new. v1 had only its hci_serdev.c hunk, folded into the
+  next patch.
+- Patch 3 no longer has that hunk and now matches the upstream commit.
+- Patches 1, 4 and 5 are the same as patches 1, 3 and 4 of v1.
+
+[1] https://lore.kernel.org/all/179571958163.81221.3368253997777320112.wcn3=
+950-poweroff-v4-0@michaelmcallister.org/
+[2] https://lore.kernel.org/all/20261224174346.3616894-1-arsenova@a7snv.com=
+/
+
+Ibrahim Abdelkader (1):
+  Bluetooth: hci_qca: Do not write to the serial port after it is closed
+
+Michael McAllister (1):
+  Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
+
+Shuai Zhang (1):
+  Bluetooth: hci_qca: Don't use the serdev port after a failed reopen
+
+Zhao Li (2):
+  Bluetooth: hci_serdev: serialize flush with transmit work
+  Bluetooth: hci_serdev: stop write_work before closing the port
+
+ drivers/bluetooth/hci_qca.c    | 47 ++++++++++++++++++++------
+ drivers/bluetooth/hci_serdev.c | 61 ++++++++++++++++++++++++++++------
+ 2 files changed, 88 insertions(+), 20 deletions(-)
+
+
+base-commit: 013075f5de70b3c9e3d12bd3fd15e18faad91552
+--=20
+2.98.0
 
 
