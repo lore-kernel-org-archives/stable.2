@@ -1,89 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.232.182.215
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798320955;
-	b=apAbcqQ7szGqy3shcSEbDXbJwm3UYjIbJElY4yHWEIPScYyJP/3w/ZbeCr/7T/9OzDtl
-	 6mEXHma51kMxMpSZH6eKrlFXvKpvsRo0XZ33LkHYF7osZEIIPOHwOrxiJLyIo0g2tZkwO
-	 rQgIgw0oZSrs45jxOYNfGd4seosTr6llpDhJnVZf38bMfsZXVQ6WYInznVKemcTW1gwXv
-	 RyJJ5h5vc6rz2yVWS5VE/zAZv1Uxb6fHgVXZnoBAq+xiFPQpGjenoIQP8q654hsp1Ln/c
-	 oFb3EjnS4Gh4Z/WlKoZlxXCKHmFwwHw02DQfdlp8wTsiTydb0tKB1UUAUwGr27Yfdig==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798320955;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Get-Message-Sender-Via:
-	 X-Authenticated-Sender:X-Originating-IP:X-Spampanel-Domain:
-	 X-Spampanel-Username:X-Spampanel-Outgoing-Class:
-	 X-Spampanel-Outgoing-Evidence:X-Recommended-Action:X-Filter-ID:
-	 X-Report-Abuse-To:X-Complaints-To;
-	bh=GTHQXXYUFYsl0ZbQOjCeQ++9veKVtTqsD4A5rtg5cs0=;
-	b=vgfZg08Z7LT6Ius53IYq4WRwOA1UHv1CM0yu6MKbo0AKTd1SxOLctY7EXbAc6XV2x/O2
-	 7vgmnRsKT/f65JL82XQQrK6KHnMJatfNJ+wyEs2ivUeCmDwHVl1YGiEgJWCYKZmUWhONx
-	 8SwuN7m9OJhsLxC/35iN2aTq9J4pWYnirHfUp5iZkIpvJkas1d3S8D9+4yizRIT6+Hoan
-	 67EyK3qzmnBSGeE+TIWzUwKBLEyLPtHzSChH+14rJdML2llDH3sN54xo/roxxmEx5viK8
-	 IyP6qU7JkFCIYcrm9fHx2qupPinMUGPguL4CdkKweT2/83Cbr4YwKoJrL880zc8Z8Sg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kognetwork.ch;
-	spf=pass smtp.mailfrom=kognetwork.ch;
-	dkim=pass header.d=kognetwork.ch header.i=@kognetwork.ch header.a=rsa-sha256 header.s=default header.b=c9+PEbsT;
-	arc=none smtp.remote-ip=46.232.182.215
-Received: from out6.tophost.ch (out6.tophost.ch [46.232.182.215])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.81
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798321145;
+	b=3N0+nfSbHFKK4JNLr5hRGwlKcLqeZPbugUiBPvuUOaJWXvvPXJTlxxTstNPW4Pijoehk
+	 JqGlvfVdPngnfuoLgJQG2Uol8CYUPtgD5o3dEn1aS3EvClVWwRhLu2xOI9/mI1UlssGhO
+	 kOjP70dpDWzpvKNEXQj5H/GqV80WCgBR3pU7RM/1Hd8lXpOPa+OIpAQz483LBPDZeDYyX
+	 iTUi359mCB4r1bAjBhX07YoshW+jurpIAwo0X0qzkV6o9wTkO5MAUJw+dtt6ReeH9aKCa
+	 tPnxNZL0F7Ux2I0mpoWPgQNHm8tZgTuFtGPWLFPFs+lqkmdswhXatSWtUtYEtpI3ibw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798321145;
+	h=DMARC-Filter:Received:Received:Message-ID:Date:User-Agent:To:Cc:
+	 References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=zsm/IaEqcBQIVkpmoDXS8eaqKbPlEJhfv84NN54SCwU=;
+	b=V3EBaUrA7tpyjufGTUyzrW5aFMX2YSLgeq1LG7Cj22pzz7Ij4GRv9BrZBWaePExjSsaK
+	 DvAJfiLNPx3+XGoJSTJ0g9332g/v7cCku+O4cBAlZblfy7xCMbYXINmkWH5Zp1Xc8bN2B
+	 IWmYjpFE6zsnoSOWQoGwgIRzj5laPbCc+cqsE8xStHBV3wjYONcSTmDEltgt+KQm7M7C3
+	 dHo0aqYz7eD8tKIYq7DjPoVPDGaA+XaOz4PCYR+uSB/4FyMtZfiEmRGt/CSDlhUv+9qYq
+	 XZuFEsIyvWjNqHTukbTrJ1YDeml90q+OWd/yC1LBpCX1mJb9IJl3fgfG3MCNiWb7jyw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=elyanlabs.ai;
+	spf=pass smtp.mailfrom=elyanlabs.ai;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.81
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11021081.outbound.protection.outlook.com [52.101.57.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABDE5606A31F;
-	Sat, 26 Dec 2026 21:35:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABDE5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kognetwork.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kognetwork.ch
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kognetwork.ch header.i=@kognetwork.ch header.a=rsa-sha256 header.s=default header.b=c9+PEbsT
-Received: from srv21.tophost.ch ([193.33.128.221])
-	by filter2.tophost.ch with esmtps  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.94.2)
-	(envelope-from <benjamin.aregger@kognetwork.ch>)
-	id 1xhZQM-00CsKd-Sy; Sat, 26 Dec 2026 22:35:37 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kognetwork.ch; s=default; h=Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=GTHQXXYUFYsl0ZbQOjCeQ++9veKVtTqsD4A5rtg5cs0=; b=c9+PEbsTltNj
-	+4o+IPasl8/Bf0SPa+4pGL5bCcEEgOREpCPVcEGUknzpR5Uqi6H42e6VTd86gi7Ag5K/rKSOrdzUw
-	+CYJaHF/ba5Md8YIp0U0CwrSEXTusFlF4ZTrwcapCoY3QAOa2S5VZSpr8vc+CXg6lS0NsOccKQPXA
-	zv5DqP8RjAD05dOZLhNEFVTjTnDa/5hBH2KuxvonXOQl2UM4Q27OtkegAyZyTOCqGDKajdzZg3mht
-	YBMV6UH9B5b6ruEOesm3YRfa50fQM4eZBXKVTedYggETLQDe9GCpcShTLA5HengGE7jlHtzBINhK3
-	XtwAvEB0mf6RQbnXHmGkdg==;
-Received: from 31-45-239-77.dyn.cable.qlnet.ch ([77.239.45.31]:52002 helo=kognetwork.ch)
-	by srv21.tophost.ch with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <benjamin.aregger@kognetwork.ch>)
-	id 1xhZQN-00000009bUA-1SXf;
-	Sat, 26 Dec 2026 22:35:33 +0100
-From: "Benjamin Aregger (HESS AG)" <benjamin.aregger@kognetwork.ch>
-To: Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Oliver Hartkopp <socketcan@hartkopp.net>
-Cc: "Benjamin Aregger (HESS AG)" <benjamin.aregger@kognetwork.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Luca Niederhauser <luca.niederhauser@joluna.ch>,
-	linux-kernel@vger.kernel.org,
-	linux-can@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH can v4 1/3] can: vxcan: set can_iif and reset the hop counter only across namespaces
-Date: Sat, 26 Dec 2026 22:35:24 +0100
-Message-ID: <20261226213526.238269-2-benjamin.aregger@kognetwork.ch>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261226213526.238269-1-benjamin.aregger@kognetwork.ch>
-References: <20261226213526.238269-1-benjamin.aregger@kognetwork.ch>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86C82606A31A
+	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 21:39:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86C82606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=elyanlabs.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=elyanlabs.ai
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ySw7mkPk/pSG9Bx96k0voBUCkZ/tGNzS4Y4src4zcIlca+Mqx4Iv1+1+XZ93zEG6TmhO1zfWo7oka0lNUs706biQ1cf95jiP7/vmrnbu8wrD1Y0d1KJyYr/J61Z53bl4PhmmojdTGryWc/gzH80Yl1RVvHD3ZyZXCI/0LL7Gk54+2aoS9QqujOyuyT0KZwWkFwbh5uZqIkVGZ0SBa/QTutVxCK61enOd+FBc9IWuPvsQOAcXKsVqZ8gWTXH2greUClaaeInFjQGg/5kGT+DRx+ZK8OJcP8glC9O7DcFFr8rP12vK9xuOdi026dFkuqBw2pB/godYtnP8s6gWH9+mQQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=zsm/IaEqcBQIVkpmoDXS8eaqKbPlEJhfv84NN54SCwU=;
+ b=p5aDvU6arJmVzsgTTFGhGEJAp+1IanEjAcinZotg07vONWlFj24nWmD4PKKh71iOwY436gRKDVow0rFTOJf/C20ZHB/eqOtt7K7LYrljfZtCPnY1D7dgT8cOZsw5hCNuw9Cj+pbOtYmP/M9OTpD4ff8onWqMx8SZmuVhkBStO70kTHVobU/iB+GJAUkEmvJHrIWw3PIl1uP/Ss4Z2OBrBiOryeGrndFyTsnRQFFjDBj1q3k7B0I4QOqItnOpJ5K5y22T9uVNRrzb7xffINRrJmP9/o9+L/dVTdnUH1sTQJYJQUkcFnCU91fxgL0s/67JhEfEA5EvXKdl4GDT58HcGg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=elyanlabs.ai; dmarc=pass action=none header.from=elyanlabs.ai;
+ dkim=pass header.d=elyanlabs.ai; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=elyanlabs.ai;
+Received: from SA1PR17MB6456.namprd17.prod.outlook.com (2603:10b6:806:325::17)
+ by DS0PR17MB6728.namprd17.prod.outlook.com (2603:10b6:8:fc::6) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.14; Sat, 26 Dec 2026 21:39:00 +0000
+Received: from SA1PR17MB6456.namprd17.prod.outlook.com
+ ([fe80::868:842f:a2df:8a66]) by SA1PR17MB6456.namprd17.prod.outlook.com
+ ([fe80::868:842f:a2df:8a66%7]) with mapi id 15.21.0755.013; Sat, 26 Dec 2026
+ 21:39:00 +0000
+Message-ID: <f65d0111-3441-4415-be96-6064a96f17b2@elyanlabs.ai>
+Date: Sat, 26 Dec 2026 15:38:57 -0600
+User-Agent: Mozilla Thunderbird
+To: maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
+ chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com
+Cc: linuxppc-dev@lists.ozlabs.org, stable@vger.kernel.org
+References: <20261226-powerpc-iommu-sg-overflow-v1-1-bec6290809e2@elyanlabs.ai>
+Subject: Re: [PATCH] powerpc/iommu: Fix 32-bit overflow in SG merge size check
+Content-Language: en-US
+From: Scott Boudreaux <scott@elyanlabs.ai>
+In-Reply-To: <20261226-powerpc-iommu-sg-overflow-v1-1-bec6290809e2@elyanlabs.ai>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SN7PR04CA0118.namprd04.prod.outlook.com
+ (2603:10b6:806:122::33) To SA1PR17MB6456.namprd17.prod.outlook.com
+ (2603:10b6:806:325::17)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,147 +88,79 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Get-Message-Sender-Via: srv21.tophost.ch: authenticated_id: benjamin.aregger@kognetwork.ch
-X-Authenticated-Sender: srv21.tophost.ch: benjamin.aregger@kognetwork.ch
-X-Spampanel-Domain: smtpout.tophost.ch
-X-Spampanel-Username: 193.33.128.221
-Authentication-Results: tophost.ch; auth=pass smtp.auth=193.33.128.221@smtpout.tophost.ch
-X-Spampanel-Outgoing-Class: ham
-X-Spampanel-Outgoing-Evidence: SB/global_tokens (0.00308232721015)
-X-Recommended-Action: accept
-X-Filter-ID: 9kzQTOBWQUFZTohSKvQbgI7ZDo5ubYELi59AwcWUnuVSl3weja6f1CYlazEj59/QYTaFbIfygfWN
- uf1PS7p5mCu2SmbhJN1U9FKs8X3+Nt2aQQDG4BVFQIZ+h3dYT7MVweOcyCSJZDKiCsPrV9jkop2/
- +AJSVqYhC5zCcEuiAMWzmHBLIBcPY+VAuI0ScM9GBMmyNbDn7R5kilAhwr3KtFb3AgNUGvQRnUF+
- Lycvfx+SVUSshQka8VpEeqGYZUq9IuPUuyX6wbufSMbHCR2n0YhSnw9YyoGHx/ukuag1WKBgVwOH
- o1Q5P5UfOQIL6Ibpx+HXNdUmkiGmW/r5/KmoLL0ZFs7AIGlqJcSMQo9hh7ZMxlWmNvECMW5x4ZlZ
- lIP/Qe+bc+r9MxWEuItVKVsOcgaWZebLForKfrUVUaaaBLpr/xSif3CfLfscPZHu3S83Prrgu04P
- VFZHtUBmGzDRzG4qUbap909k6dNRcnDwstDD277fVWfJx4jr/kBOV0D3vmHac32RMftuxlmX6fDa
- uFCc4sSlvPQ5LwtENdhrUPLnxrvPUkgNaZLoRcUUNTPJ2+43UPhLGxdAKd464DpGffl34gnRzxxb
- VS051MT1UQy/9HEbj+cOrUcvX+HSofXSb0GmX1T8DCt5ILGmJK5KIu/s+CDIxrylwfCYUsu6qQ+2
- hVebeELFtoafeYOCK1D/Xm8Yo5ypGxms8UaNVJ160hT4RrcEJ78Or/OpjI/0raYw09hGF65vJrEe
- 72cYi7ay2V1zxrL+SzjLB3TMlTslTE9We6AoBNBClM4AvOMnhxzGQdeBNIkLb6r47afaw/CH+sjU
- Kbr6fz8W7NLjcOM6d81ut2Ge9V+ZtTMBKLU8EVJ7GoRPh8Cl+/2u45mzdYTZ23wuiSl6aMoQLe6C
- J3eN6jGqyCHwWoFdnJdRPVjv7gy3wL2Y4F0412ezGCyTUPan7ZV6FeDGLKEQ1965qzY7xfOfPSz/
- BCMB3HuvA4W4yAEFjO5xJREAfwokNVTSHvYbmGRK+Msakl/uV/NMq+v3+qw9vNClYbbyE5tRsRRN
- r29ocet31KkgQlKZh9NdH2SP5BD/izhqe4KWa1eowZgRyoyG7D2L6EBcWNHWBaRqbciEjUs3hXqa
- hnZsZ6ZpNmpth4oSwT/S6Uh1LPVvcyE38DrXwjmRPwwJRqVkByaAivEyAEV0PN5ZmSR/Nyh+mYVh
- ku+yEu4/dnuvy8hkeiLKd5SXzvnDO1lrbYHoyng3cz7chaESW8dxzGa/JFwoJdxjyxUmSbo6amc5
- uL9r+mZ0hAcJ9//kaTvat0uVxFmhuT0+DCxsv/y8osCBiZZieBjj/grn+KZEAhE2uKQ0rrLrXAAC
- C9VGdmQqANpIe3mmAbFRXxKF5tPxTxfD0dMN+t5ZyPyLfxRa2twg+4eJU6HdxhrsdJ1VS/Ngq2Ca
- lCDXue6X/pmlymfAPNk7PjftDBTCvx4BCSSWhwHA7rkZuZ2LovoIq+yLH6iV1ht5ApQOjNVMSDJN
- Akh4b1yfxJtAubjIvGhaNc8u3Q/5JPMGnRMFIzfnQAuSR9d2PX3LYzLAd2jMUCFKCFPbS689FjBn
- Y0BZ
-X-Report-Abuse-To: spam@filter1.tophost.ch
-X-Complaints-To: abuse@filter1.tophost.ch
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR17MB6456:EE_|DS0PR17MB6728:EE_
+X-MS-Office365-Filtering-Correlation-Id: 53e51df1-14c4-476b-fbd0-08df6398a713
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|261223233116899003|18002099003|22082099003|10067099003|261022105027099003|261026140227099003|261028144727099003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	rtV2jm2nqbKlomGyQCS4JAd4Y50M/hDPsXeBP8z7Z3NQjx++QdChfYCryh5SH2Ux4bbJC+aidoyXkEE5juSin9sI1lEsm/NSUrI3tSRPooHMulJwnqDeSMo6Sv1Ko0HZkD/DIP0rJnxSJoAD0t8ARNKOXe0M/Af63j0r2ecSTsmJ/h72J2e17ZMNack+zmEdREC8zNw75qzDSZ1SyebiyUBr97fd3NqrRzvAEUGHqVAr3XTViKPagtqRHD9CtjrTegB80xPeeD5aYFJ38JpMFM52+4vt9l5hMhiCEVmbWuEjEta0D0cd7XJpW2cOv1V0Gs+aprym7l8lH0do7CHmMVHanVz5re8QS49UJD3++hSnyQ0ztTjHqeLs0HGgDykU1rugt0MXjMeOpjwtQOuQeVS4ZzdxeVG3/RdjkuwKWkdd9O6BqOJsOTovGUFIi1DIA8Q2TgY8KBeRHr3oL5WFZs9v7ilvj3C0B0DmZLU1OR8nLuJQ1f6bjxCuz1rbqqyd8gq5sAeMuHfAI2j9BM/IeuZQGQe2lQ+7PK5SRjRM6wpKQWXpjFAZigIV1T20IaPUKBuL8u4GP7f06kSCqNR81rcl7sB9hvTMuLxqvBrIjXkNDN3z3vnfuRkYkGe+XduJS6L1hOeta8z5/SDsiI3CSeXKF2BxQ0lZ3E0SutUYnYE=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR17MB6456.namprd17.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261022105027099003)(261026140227099003)(261028144727099003)(56012099006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TWYvN2RtakhFK1RpNFJsM0oyZi9mbTBJQit3OGxRKzNYRjBtNzl1NnJ1c3Fv?=
+ =?utf-8?B?QWFlVlJjaWc1dGV2S201UTJ5REhlUk54TGlLNkxIQlhIS2JFUVQ2M3lsRjNQ?=
+ =?utf-8?B?VVU1cTl4QmUzMDRiczc0TWZ3S1N2V0Mrd3VWV0dFR0lTeGhNeTRER0h4S1pY?=
+ =?utf-8?B?SVdNSmtWYWhnMmpUditNakZ3TUtHeHFOVFlTNEhXaU1SMGphd0sxaEV5eHJN?=
+ =?utf-8?B?ZWJIR1IxNXN2QjZoMk85am9PMXFzUUpnbWVkcnFKazArVFZncFVKRmdYaHFL?=
+ =?utf-8?B?eDlZM3pGWkcwNGo5Vi9IUTdLMWtod3R6TExROHZ0b0hwZDRBU1VmUnJhb2FE?=
+ =?utf-8?B?UkM3bG12ZGpkQ1R4K2lPK1NxeFp5NzUyWlNaRmZxWUxqcVo2R3BtRmxVSXBZ?=
+ =?utf-8?B?QnRxWGlXbDAreDNJcGwrRmJXSjVPMkVUa2RoRFY4ZklLQ0hiUDAyK1dmQ0Y2?=
+ =?utf-8?B?ZEhrQmd1RUsydmtLUnZDNWpPc0xRSmhzRXhMRXU5S2t1dFRvdnpwZk9hUi80?=
+ =?utf-8?B?UWVXTldFeE9jdW1hUEtWU0dBaEJOWHUvRzFjZGpQaTZkc3dqUEthVEtoVVNh?=
+ =?utf-8?B?a054VTFWYlFZN3FVb1VaeXgyWm5kM2hnMFRySzlqZm84dWZ4ZUFGUG1mQjVH?=
+ =?utf-8?B?b0lUcjhvSHdqM0QzUGZpVkNqZFcyZzFJenVRbThQN2xVY1FJblhFeGwzSW9T?=
+ =?utf-8?B?Z2IyZ3VzbnlkOWl1NjlwRzgvMlpxTzQ2Y0grUlVFdVZldzZCSFlGRUFQdDJx?=
+ =?utf-8?B?TllnbVJGRThTd05oVnRFNERLRUhpT0s0MHhFNVJiK2VINWpnczg5NTFjWUx6?=
+ =?utf-8?B?TWI3OHZnRHlVNnBzK2pJMEQwdkpoM2xDWHBZWGVQUjA5eUZwNjVRelV2ZmpF?=
+ =?utf-8?B?RndCbDhTL3JTTEFNOE1TQ1Q0UGw0bVVocE5xWjR4ZGM3YlV6b2pBQ2YvcjFw?=
+ =?utf-8?B?dFhNVk5IMEFiZ0hTemQ5N3NzQmJ6V0h0TkFrVXlFZXZQNmxOM2FQSlJSVEt0?=
+ =?utf-8?B?RXFXY1Z1bzZacU92ODdFNUhrOVBER2ZwQ3lOR3luMnVqYm9Za1lEZXp0cEto?=
+ =?utf-8?B?UGFjV2hTTjdPR3N5eTV2dklWdnMvVzRQaGM1QlB4TVBUejlobzIyOVVyRlQ4?=
+ =?utf-8?B?d3haakc2QWYzMHRId3prSTMrZWlVOFFKaGJPaGhMTjRoQjRudVIzUDRGTlFr?=
+ =?utf-8?B?OHMxVTVkRTlFQ3ZIQysxUEJEbjhxSlpaUDM1RUZTVnpoSG8weDBUeUxNakxr?=
+ =?utf-8?B?cGZnRnh6NlVTTUpXbnVrYTRjeHF5WmpFV0pZbFJLNjBYVEZLSzFnSUQyYk1w?=
+ =?utf-8?B?L3RwaWtjSTFLZjBoNXVlRCtKZTlKd2IwVXlpQkJ5Sy9yZnh6aTd6a09PRUVt?=
+ =?utf-8?B?K1BsN3RjeHFOM1FYYWw5UUpNRGlsUXo4RThpUU5VVUxBRHg0akhPaVZ4TEdU?=
+ =?utf-8?B?UG03eFRKeTdycDluVGhFNVQ4THJQTnlBaGlpTkd1c2pTRmZ3THJ2UFN0NWZG?=
+ =?utf-8?B?REdmdy9VVFQrWCszRHZUa2JXK0NwTlNTcmRKYXJtWnFUcGh2UGJuVndxS1E1?=
+ =?utf-8?B?MlFjeGd5S1c2T2VIUFF3YjRmM0wvMzVybjhnNDE5WDFHT042Ni9uR1N6SC9D?=
+ =?utf-8?B?YlU2aWgrdGtZbmlLdThmdXhzc2YzU2JGODVqRGpHUENkOWZoS25GNm00SlN2?=
+ =?utf-8?B?QnROUUJkZUlYWTloM2lIZGJHemVyREhreGxMMHJiMXZuRnpIZWFRWVNxbUMx?=
+ =?utf-8?B?Q2dEUTJTUjhmeUl4WHpUSlJiTnFCRmdsNGZGWWVRZjZiZU1pNnBQNVRLbmFI?=
+ =?utf-8?B?T0psNzhoN2tZcnQvODhVMkVwMW8rcXhWUU44Mll0VC9qTXU5cVE3a2xXd2Vv?=
+ =?utf-8?B?MVhTTnZqQ1B4RUovMVYza1lZR2xSeWZDcng0T0lXcmRtcklqYkduZFpFazds?=
+ =?utf-8?B?bXVDUmNHM3hZMGFyL2lKNE1yY3hyS2FQVThMYllYdjA3NmRwQU1FZ0Y5NmRn?=
+ =?utf-8?B?Y0RCNUlkSmVOMFN6Mnd5WGR5T2M4REVxdmxDNkFqM1I0cDJpSHRWUjhpTFll?=
+ =?utf-8?B?a3lXampjL2pKVWttbDdWdDllOURKOTR4ODcyYUlRcFJQTnNibWVmd0habjJ5?=
+ =?utf-8?B?MXROelQrZGwvM1NqOHRxckR2UjlLUmlFV3lNbm80V0UrRC9Db1RHVEFxTjlU?=
+ =?utf-8?B?dzVnSmh0aDNhNmtPdk1pN3FNVnd3WEpBTXRJVXM5QzN2aDB4RzQ1R3VTV1Ba?=
+ =?utf-8?B?RHIxMHRQWFFpaU56VXVmalQycTBLZk0rVXRwWXQ5dGhGeFpMeDB2a2RCQ3dk?=
+ =?utf-8?B?OEtLZE00VjdWWDZsejRtRWF3Um1xaUFmcWFNQ2F5eGZ4dVc2ZEY2UT09?=
+X-OriginatorOrg: elyanlabs.ai
+X-MS-Exchange-CrossTenant-Network-Message-Id: 53e51df1-14c4-476b-fbd0-08df6398a713
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR17MB6456.namprd17.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 26 Dec 2026 21:39:00.1313
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 7c223c91-c2d5-4a20-8d04-8776ce0cd83c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Faiu/a0C09vC3w4eoWEUR7rUrJfnX1UTnWVZ1c4et0vT+Xlwei9qLwF7Uz5ubNVyvtjAP8uNzN8Yh9QPGX8iEg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR17MB6728
 
-can-gw does not send a frame back to its incoming interface (can_iif) and
-limits the number of hops (can_gw_hops). vxcan_xmit() handles both values
-wrongly:
+On 12/26/26 12:38, Scott Boudreaux wrote:
+ > Mainline a79543c10b20 with this fix also builds and boots on the same
+ > machine. I did not repeat the 80-round test there.
 
-- can_iif is kept when the frame enters another network namespace, where
-  this ifindex has no meaning. If it matches the ifindex of the
-  destination device by chance, can-gw silently drops the frame. And
-  frames can be routed back to the vxcan interface they came from (with
-  echo on the job towards the bus and max_hops >= 2).
+I have now run it there. Mainline a79543c10b20 with this patch, booted
+without iommu=novmerge so SG merging is on, passed all 80 rounds with no
+EEH freeze. That is 430 hipBLASLt tests per round on the same Talos II
+and R9700, about 66 minutes in total.
 
-- can_gw_hops is always reset, even if both ends are in the same
-  namespace. This defeats max_hops, so a frame can loop forever.
+I did not run mainline without the patch.
 
-Only when the frame enters another namespace, set can_iif to the ifindex
-of the peer and reset the hop counter. Within one namespace the hops are
-now counted across a vxcan pair, so routing on both sides of it needs
-max_hops >= 2, and a private hop limit (cangw -l) of the second job no
-longer applies. A setup that routes on both sides with the default of one
-hop stops forwarding. Loops across namespaces are not detected, as each
-namespace starts with a new incoming interface and hop counter. Until now
-the stale index stopped some of them; it no longer does.
-
-The dropped frames were observed in real use with containers connected via
-vxcan and can-gw. The other problems were found while analysing this. The
-fix was tested with the net/can selftests, including test_vxcan_gw.sh from
-the next patch, which reproduces all three problems on an unmodified
-kernel.
-
-Kernels <= 6.19 store the ifindex in the skb headroom shared by clones and
-need skb_copy() instead of skb_clone(). The hop counter is skb->csum_start.
-
-Claude Code (Claude Fable 5.2 and Claude Opus 5.6) was used to locate the
-cause and to write the first version of the fix and the description. The
-code is the one Oliver Hartkopp proposed in the review.
-
-Fixes: a8f820a380a2 ("can: add Virtual CAN Tunnel driver (vxcan)")
-Reported-by: Luca Niederhauser <luca.niederhauser@joluna.ch>
-Suggested-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Link: https://lore.kernel.org/linux-can/c589afaf-7ace-4055-b2c8-2dac4bc6bae7@hartkopp.net/
-Cc: <stable@vger.kernel.org> # see patch description, needs adjustments for <= 6.19
-Signed-off-by: Benjamin Aregger (HESS AG) <benjamin.aregger@kognetwork.ch>
----
-
-Notes:
-    v3 => v4:
-     - Shorter AI note, as Oliver asked. No change in the code.
-    
-    v2 => v3:
-     - Shorter description, as Oliver asked: the problem and how it is fixed.
-       The reproducer is gone, as the selftest of patch 2 reproduces all
-       three problems. No change in the code.
-     - It says that a setup which routes on both sides of a pair in one
-       namespace with the default of one hop stops forwarding (netdev-bot
-       on v2).
-    
-    v1 => v2:
-     - The code is Oliver Hartkopp's version from the review of v1: the hop
-       counter is reset only when the namespace changes, in the block that
-       sets can_iif, and the peer's namespace and index are read with
-       dev_net_rcu() and READ_ONCE(), which also answers the data race
-       Sashiko reported.
-     - No IFF_UP check for the race Sashiko describes: the peer is closed
-       and synchronize_net() has run before its namespace and index change,
-       and netif_rx() drops frames for a device that is not running.
-     - The description covers the hop counter in one namespace and the
-       frames that come back into a namespace. The test setup and the
-       tested versions moved here. New subject.
-    
-    v3: https://lore.kernel.org/linux-can/20261225212533.1586186-2-benjamin.aregger@kognetwork.ch/
-    v2: https://lore.kernel.org/linux-can/20261224205231.1118914-2-benjamin.aregger@kognetwork.ch/
-    v1: https://lore.kernel.org/linux-can/20261223182614.3041744-2-benjamin.aregger@kognetwork.ch/
-    
-    Tested in QEMU/KVM on x86-64 with vcan and vxcan, without CAN hardware:
-    on kernels built from the net tree, and with only vxcan.ko rebuilt on
-    the mainline builds from kernel.ubuntu.com of 7.4 and 7.3.11 (this
-    patch) and of 6.18.70, 6.12.123, 6.6.166 and 6.1.196 (the variant for
-    <= 6.19). The problem was first seen on a distribution kernel based on
-    6.12. The results are in the cover letter.
-
- drivers/net/can/vxcan.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/can/vxcan.c b/drivers/net/can/vxcan.c
-index 51148a81d..8475e2830 100644
---- a/drivers/net/can/vxcan.c
-+++ b/drivers/net/can/vxcan.c
-@@ -77,11 +77,17 @@ static netdev_tx_t vxcan_xmit(struct sk_buff *oskb, struct net_device *dev)
- 		goto out_unlock;
- 	}
- 
--	/* reset CAN GW hop counter */
--	csx->can_gw_hops = 0;
--	/* start with new CAN skb UID in the other namespace */
-+	/* start with a new CAN skb UID for the peer */
- 	csx->can_skb_uid = 0;
- 
-+	/* reset the hop counter and update the incoming interface only
-+	 * when crossing network namespace boundaries
-+	 */
-+	if (!net_eq(dev_net_rcu(dev), dev_net_rcu(peer))) {
-+		csx->can_gw_hops = 0;
-+		csx->can_iif = READ_ONCE(peer->ifindex);
-+	}
-+
- 	skb->pkt_type   = PACKET_BROADCAST;
- 	skb->dev        = peer;
- 	skb->ip_summed  = CHECKSUM_UNNECESSARY;
--- 
-2.53.0
-
+Scott
