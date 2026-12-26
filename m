@@ -1,60 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798278799;
-	b=mHmxjOikmgUBBMw06ncPdT18vkvtis4eTPNaQFEVow+O9mkw/iLx58ByrwOASv+sRx/e
-	 yF21AgcSt91tT6GSqBlA2XSy+Pbsu3ewpH1K52uNJ9pgf/UwBBsKhkPNU5uzXRS+Tskye
-	 x2wwCayfEeXOw6JjjOpaGC/tZYSsbWkqvyFmYnpGtFz99sZ0M3fuA/t9nELRV5/Ny65Hg
-	 0aKG7QGL+zJBkyAexEjGYG55zmSA/nx80IQDfteQdF9QWn9PG1lxaO9Dq12NDPLPIKLo0
-	 T6g20uJvHkO3mex3KQMiH2UH3dUcInF0Xo/TRXHsAvPlQ6ZTTfZnKKUxNgks4aGyrPw==
+	t=1798279063;
+	b=vSLtutv8D2c6lnEqbbtXBKT6RGxzTUMvl4DqQsVvM6Z6rAcjnC7+2iegevPn+lCrC/y/
+	 RpFpAM2ivNW0ySKiBywSwVQXjsHyYRfLOgysrPxM16Ixs6nK6wKxReolATi7uj9BBo8/z
+	 tQvkHyaWVgzjZqJ83IBALveKq9rTqjxdBecZXIWmyuJ2ByUqosNZsffBk3Az6QUQjS3zL
+	 TXANdhEy75fSeJDJjmxkVoRmwgqd4A3Js0pgo+n+zw74LXy41SapPPv0foH/W3XTEcq9/
+	 GCbu3Gp92V3qQ/xpXHHkObZXAMy0gztmUA7dl+XV+KyKiWkuPSURVu3JSL8WHEUge3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798278799;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=X9rPdZqzonI2qRrO/oLMs7J8fkycGoHM/w3lFeIjpJw=;
-	b=uI5ldH0b6vc9ZZmvDR1tBAUgVp035+PBsMKmreX3q5gSiPOPva8IXGx+Q0de3VWlJ8TY
-	 5PuIc0aMZSvMKvpaM6fVHw0aGyeyjUmprrYJXt25JbD/wTgZflEDNC6i8kBS+RhiWn4rD
-	 3gv7j/4S7rsK9TfHFrtlbqEnpQMn3PNrgjkq5kuIa6FYnThmLxq7HZFS2yUITpZF+Pya+
-	 BSfa3anWqPSXYstOKoatvXhnB56zCV0Rl22EduTCgkXCc21TS0BDhU9rUfp+a1Ys2Q7c9
-	 N4zTQHXvquHhkMdtsLEWteB2GlLkVrZgF/UfPjN62enV0E7RjRfo/Ht8uNiEh6/msYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798279063;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=igO+PrikV5oP4M/UCOlJaJcrkJROonOr8i54v/F7/sQ=;
+	b=LM3LRvYoPqu5tOkeGYoQXEGSQsozLaOCTmOFsPo5qg5w188LPwciDZC4CFvXd9sQxFdz
+	 GKfiDFuKLqveWPcP//D81idHmQhO8RbLq/+iWijdUPu9IcnmlRucTSvsFWTTH9qemBizx
+	 DmuKwnZ/L3QICHJBOzMTn2+0gDn5u3vC+WV12jfJFBiNmsfQ7pJFOzWPYqYb0SoXEK+FM
+	 lZKtg43czTwP4X/ca74cthiroN+a5JfTDXaIbw0PL4fbaO8LbUFCf+nyyCn/mqxFo4bb0
+	 l8RnB2WDP83t3oVZQsnHG4fhQUiav4Mh4eqey66BxK4PmmKsGNBitoHcCxNGwUgoyRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9vQOaxf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mt+LSowj;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80CAA606A31A;
-	Sat, 26 Dec 2026 09:53:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8375E606A31F
+	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 09:57:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8375E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9vQOaxf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69F661F000DA;
-	Sat, 26 Dec 2026 09:53:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798278799;
-	bh=X9rPdZqzonI2qRrO/oLMs7J8fkycGoHM/w3lFeIjpJw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=K9vQOaxfGPoG06ysrgoxREBkibP0t77OEIbyqXZEPnyG5zxanYk7R/MtKJRLIdmBG
-	 TZ7idHKSd12L7J16FDWZP+/4Xs5GHDAsCZZGf9nk4+IZ+Kr9Qq2LO27Hn2nSrNb3Xd
-	 cgQy9rGrkPMqFkiZ6jMD9GP3luPAvdbYvcLWAEdkObpoiwqMc1eVeNqHQa+8FlMrrW
-	 RuZEseRUeztPIIf91cdfQfI5ZWHqRRFwD40MoQUtnrc4V/1O3H8+imAlH2pTW7qMZx
-	 VNzrjm+SJKybH2hC0fr21+a0lE3wfGtR7CPv7xhhQf64I6hNKUC236OlNvwxYq4Qzl
-	 aEr9/dMTvwV/A==
-Subject: Re: [PATCH can v2 1/2] can: vxcan: set can_iif and reset the hop
- counter only across namespaces
-From: netdev-bot+sashiko@kernel.org
-To: benjamin.aregger@kognetwork.ch
-Cc: mkl@pengutronix.de, mailhol@kernel.org, socketcan@hartkopp.net,
- shuah@kernel.org, luca.niederhauser@joluna.ch, linux-kernel@vger.kernel.org,
- linux-can@vger.kernel.org, linux-kselftest@vger.kernel.org,
- stable@vger.kernel.org, kuba@kernel.org
-Date: Sat, 26 Dec 2026 09:53:17 +0000
-Message-ID: <179827879792.3130.2587878797289372111@kernel.org>
-In-Reply-To: <20261224205231.1118914-2-benjamin.aregger@kognetwork.ch>
-References: <20261224205231.1118914-2-benjamin.aregger@kognetwork.ch>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mt+LSowj
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so32722905e9.3
+        for <stable@vger.kernel.org>; Sat, 26 Dec 2026 01:57:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798279062; x=1798883862; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=igO+PrikV5oP4M/UCOlJaJcrkJROonOr8i54v/F7/sQ=;
+        b=mt+LSowj1NR5w30mJaj4nZ/YF+Vja5iFF2vwwZEfeSikmAvO4hC5R2QW/W2eH60xWU
+         x0SmGUfcNzoGe2b895RlDhXbjSDmcGPp4Km+PxvUwwQ1jdtZX5hdWxusdfCtrQx1VCpe
+         Ro6vobZoeRECxjdEXun4acd4FAq0hRlgMaCWvI6F+YGcuPp6LpfZYM9jqgXSKM1ZLYOu
+         R54XQ4HkauVXdfxuP1mqiGuGi+MZHhueDFbynuldXYi79zv3NWwkm5hTCyUZabWVDCMt
+         25IxhZQiE6SXJp/ivo34UqQQWG8OjcjVYDH8+RqHCmlr57WVwfKpXWDju/WBQ+HVzNw+
+         oBaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798279062; x=1798883862;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=igO+PrikV5oP4M/UCOlJaJcrkJROonOr8i54v/F7/sQ=;
+        b=eUljHAGwzuZJOhHuLkHRZO+RXfclZRTGdBwuW0ra0v6QcREAwZOzEsjLUKMGdlRdfM
+         v+A3VDW70NxTEuHMX9c7J5IjaDaGyIP0DP1vmPgUnWFzTbdtXpKZMtLdnouUXl2GPo0D
+         b4pmI9qMxTGIF3o3yD7J8ahHF8yqj5CSUckF+FhvsbGqdqMCp+35YjTe1RSJtGrL7zii
+         lqykvR58dczod5IGnzl6b7doo7NYdY4fhV22N0PXLTAU84mjjkjtHzSghGqMoEK4DjxU
+         24WSTfUX4vyQh28vAWFLjsocDWErFqq7vp9dcvxnmIzHUTVrU6g06UFMaH+LdrbdHCFH
+         fN1g==
+X-Forwarded-Encrypted: i=1; AL+hErG7CLWpxkwyTclfiTSd1uclwnzuY9UT7ZdKthYGEt3IwjEIX4bdS3m3TRuKXTlmR/B/91iZPLY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZoTMyFbXIi0RClKZt+AkaUA5SjNRzRDkjLyl4tjorUD7Jc/l8
+	aTCsy8ZnpkIdkpDfgUwn/qTQNWJmlyoMsQu6VfIyb9TJ6ELnVRMa51+x
+X-Gm-Gg: AZFdTZdYxcObLZc8/qaGfOqZy+RptZN28/KbtvVSELUjC7cbDlhddzpJ3p332oi0nmE
+	ZbzJw0ho74EjWsfATPRXCcU1b3zUyTYl8603zcSrkIVEljyARJZfLrSCdwort0Fj/NKH5cMY43V
+	xGB1v5Ma28qFcieKlniWe52mth2ToMrDeV4VuIxxgAAYdIWTCJeSYxgJQ0eW819r0TQl8S991dE
+	0sW4HJVHSU4XQf3wsI2snjGPbT6DrKr+sF9FCx9bbD3NDCNh2YP4Zho/lbpOAJCsWBAwuhr0QMn
+	PLkyo7VJ5Wo5Cfv5dysNtiNt5PGmTR459k2Ma+xTz6FPsQ00aw3rnVAnHoNjfNIYC3/LMLwyELN
+	r+IYcTUm4hqSMzeBvX967kdX6MMgzE/AxGvLSjMwYTfXvD/eIIoHkW9o5gt++KHqDsht4wZ1fFl
+	rKWfx6Hj2qfDtpncDTREpG72l4S5gNDRUnigBfNFr3O7R67BxP7k77rpjPjtt+pQ50hmepWxWPk
+	RudQtXgyBiZFZMNOTm4PyNkxpfBt7DrzNik4w0uu7870ENDWUaA08wbNawDV4R9ipAnu0E/aBGG
+	xG1gczjeeDyS1iRkd3iP308Zs5FRNAUP1AwMD0apY1Ql4WZrleKxzJ/Ra3ccdwZDI8zQgzb/bic
+	YXLwYLZd89PRut5wPXDweYWkDNDQZq9tghJg=
+X-Received: by 2002:a05:600c:6287:b0:4bd:9759:e14 with SMTP id 5b1f17b1804b1-4bdcf85c5cdmr228524225e9.4.1798279061574;
+        Sat, 26 Dec 2026 01:57:41 -0800 (PST)
+Received: from dohko.chello.ie (188-141-5-72.dynamic.upc.ie. [188.141.5.72])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm156045905e9.0.2026.12.26.01.57.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 01:57:40 -0800 (PST)
+From: David Carlier <devnexen@gmail.com>
+To: rostedt@goodmis.org,
+	mhiramat@kernel.org
+Cc: mathieu.desnoyers@efficios.com,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	David Carlier <devnexen@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] tracing: Fix inverted boot snapshot instance check
+Date: Sat, 26 Dec 2026 09:57:37 +0000
+Message-ID: <20261226095737.517185-1-devnexen@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,220 +99,31 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+tr_needs_alloc_snapshot() has its strstr() check inverted: past the first
+entry, listed instances get no boot snapshot and unlisted ones do.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 2
+Fixes: 9c1c251d670b ("tracing: Allow boot instances to have snapshot buffers")
+Cc: stable@vger.kernel.org
+Signed-off-by: David Carlier <devnexen@gmail.com>
+---
+ kernel/trace/trace_snapshot.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] vxcan_xmit() no longer resets can_gw_hops when both vxcan ends
-  are in one network namespace.
-- [Medium] On every network namespace crossing, vxcan_xmit() now
-  overwrites can_iif and also resets can_gw_hops.
-- [Medium] A can-gw job behind a same-namespace vxcan pair now silently
-  ignores its configured CGW_LIM_HOPS for frames that were already…
-- [Low] The kernel-doc for struct can_skb_ext in include/net/can.h still
-  defines can_iif as the 'ifindex of the first interface the CAN frame…
-- [Low] The comment above skb_ext_add() in vxcan_xmit() still justifies
-  the private extension copy only by the need 'to start with a fresh…
-
---
-
-can: vxcan: set can_iif and reset the hop counter only across namespaces
-
-This commit makes vxcan_xmit() set can_iif to the peer's ifindex when a frame
-enters another network namespace, so that can-gw no longer compares interface
-indexes from two different namespaces. It also limits the reset of the can-gw
-hop counter to namespace crossings, so that max_hops can stop loops across a
-vxcan pair with both ends in one namespace.
-
-Link: https://lore.kernel.org/linux-can/c589afaf-7ace-4055-b2c8-2dac4bc6bae7@hartkopp.net/
-
-> diff --git a/drivers/net/can/vxcan.c b/drivers/net/can/vxcan.c
-> index 51148a81d1d9d..8475e283061a6 100644
-> --- a/drivers/net/can/vxcan.c
-> +++ b/drivers/net/can/vxcan.c
-> @@ -77,11 +77,17 @@ static netdev_tx_t vxcan_xmit(struct sk_buff *oskb, struct net_device *dev)
->  		goto out_unlock;
->  	}
->  
-> -	/* reset CAN GW hop counter */
-> -	csx->can_gw_hops = 0;
-> -	/* start with new CAN skb UID in the other namespace */
-> +	/* start with a new CAN skb UID for the peer */
->  	csx->can_skb_uid = 0;
-
-[Severity: Low]
-This isn't a functional bug, but should the comment above skb_ext_add() in
-vxcan_xmit() be updated as well? It still gives only the hop counter as the
-reason for the private copy:
-
-drivers/net/can/vxcan.c:vxcan_xmit() {
-    ...
-	/* the cloned skb points to the skb extension of the already cloned
-	 * oskb with an increased refcount. skb_ext_add() creates a copy to
-	 * separate the skb extension data which is needed to start with a
-	 * fresh can_gw_hops counter in the other namespace.
-	 */
-	csx = skb_ext_add(skb, SKB_EXT_CAN);
-    ...
-}
-
-The hop counter is now reset only on a namespace crossing, while can_skb_uid
-is cleared on every transmit, so the copy is also needed for a pair within one
-namespace.
-
-Could the comment name all the fields that are modified after the copy
-(can_skb_uid, can_gw_hops and can_iif)?
-
->  
-> +	/* reset the hop counter and update the incoming interface only
-> +	 * when crossing network namespace boundaries
-> +	 */
-> +	if (!net_eq(dev_net_rcu(dev), dev_net_rcu(peer))) {
-> +		csx->can_gw_hops = 0;
-
-[Severity: Medium]
-Can this stop existing same-namespace setups from forwarding with the default
-can-gw parameters?
-
-Take a pair vx0/vx1 with both ends in one namespace, and the jobs
-bus0 -> vx0 and vx1 -> bus1:
-
-can_can_gw_rcv()             job bus0 -> vx0
-    ncsx->can_gw_hops = csx->can_gw_hops + 1;      now 1
-vxcan_xmit()                 vx0 to vx1
-    net_eq() is true, can_gw_hops stays 1
-can_can_gw_rcv()             job vx1 -> bus1
-    if (csx->can_gw_hops >= max_hops) {            1 >= 1
-        atomic_inc(&gwj->deleted_frames);
-        return;
-    }
-
-CGW_DEFAULT_HOPS is 1, so every frame routed by the first job would be deleted
-by the second one. Before this patch the reset in vxcan_xmit() was
-unconditional and these frames were forwarded.
-
-max_hops is a 0444 module parameter, so recovering means reloading can-gw with
-a higher value, which also removes the configured jobs.
-
-The commit message says:
-
-    a frame that is routed on both sides needs max_hops of at least 2
-
-but it doesn't say that setups which work today with the default stop
-forwarding after the update.
-
-Since this is tagged for stable, could that be stated explicitly for
-backporters, or could the hop counter change be split from the cross-namespace
-can_iif fix into its own patch?
-
-[Severity: Medium]
-Does a job behind a same-namespace pair now silently ignore its configured
-CGW_LIM_HOPS for frames that were already routed once?
-
-can_can_gw_rcv() applies the private limit only on the first hop:
-
-net/can/gw.c:can_can_gw_rcv() {
-    ...
-	/* first processing of this CAN frame -> adjust to private hop limit */
-	if (gwj->limit_hops && ncsx->can_gw_hops == 1)
-		ncsx->can_gw_hops = max_hops - gwj->limit_hops + 1;
-    ...
-}
-
-For example, with max_hops=3:
-
-- A first job without a private limit forwards into the pair, and
-  can_gw_hops is 1.
-
-- vxcan_xmit() keeps that value, because both ends are in one namespace.
-
-- The job behind the pair has CGW_LIM_HOPS=1 and echo enabled. It increments
-  the counter to 2, so the limit is skipped.
-
-- can_send() echoes the frame on the destination, and a third job there
-  accepts it because 2 < 3.
-
-Before this patch the job behind the pair set the counter to 3, and the third
-job deleted the frame.
-
-The first-hop condition itself is older and already affected job chains
-without vxcan, but this patch extends it to jobs behind such a pair.
-
-The commit message mentions the effect, but include/uapi/linux/can/gw.h still
-describes CGW_LIM_HOPS without any first-hop restriction:
-
- * CGW_LIM_HOPS (length 1 byte):
- * Limit the number of hops of this specific rule.
-
-Should the private limit still be honoured in this case, or should the uAPI
-description be updated to match?
-
-> +		csx->can_iif = READ_ONCE(peer->ifindex);
-
-[Severity: Medium]
-Can a single frame now circulate forever between two namespaces?
-
-can_gw_hops and can_iif are the only two values can_can_gw_rcv() uses to stop
-circular routes, and both are now rewritten on every namespace crossing.
-
-Take the pairs a0<->b0 and a1<->b1, with a0/a1 in namespace A, b0/b1 in
-namespace B, and distinct ifindexes. The jobs are b0 -> b1 in B and a1 -> a0
-in A:
-
-socket sends on a0           can_iif = a0
-vxcan_xmit()  a0 to b0       can_gw_hops = 0, can_iif = b0
-job b0 -> b1                 can_gw_hops = 1
-vxcan_xmit()  b1 to a1       can_gw_hops = 0, can_iif = a1
-job a1 -> a0                 passes both checks, sends on a0 again
-
-Before this patch can_iif was still a0 in the last step, and
-can_can_gw_rcv() returned here:
-
-	if (!(gwj->flags & CGW_FLAGS_CAN_IIF_TX_OK) &&
-	    csx->can_iif == gwj->dst.dev->ifindex)
-		return;
-
-Now the frame keeps going through netif_rx() until an interface goes down or a
-job is removed, and each further frame sent on a0 adds another circulating
-skb.
-
-Creating the jobs needs CAP_NET_ADMIN, but once they exist any ordinary frame
-sent on a0 starts the loop. Frames entering the circle from a third interface
-could already loop before this patch.
-
-The commit message acknowledges this:
-
-    Until now the stale index stopped such a circle when a job was about to
-    send the frame to the interface it was first sent on. With this patch it
-    no longer does.
-
-but no replacement limit is added. Would a crossing counter that is not reset
-at the namespace boundary bound this loop while keeping the can_iif fix?
-
-[Severity: Low]
-This isn't a functional bug, but should the kernel-doc for struct can_skb_ext
-in include/net/can.h be updated along with this assignment? It still says:
-
- * @can_iif: ifindex of the first interface the CAN frame appeared on
- [ ... ]
- * @can_gw_hops: can-gw CAN frame time-to-live counter
-
-With this change can_iif holds the first interface within the current network
-namespace, and can_gw_hops restarts when vxcan_xmit() moves the frame into
-another namespace.
-
-> +	}
-> +
-
-[ ... ]
-
+diff --git a/kernel/trace/trace_snapshot.c b/kernel/trace/trace_snapshot.c
+index 1d1edebf6f3f..dcbf1d13fa97 100644
+--- a/kernel/trace/trace_snapshot.c
++++ b/kernel/trace/trace_snapshot.c
+@@ -1044,7 +1044,7 @@ __init static bool tr_needs_alloc_snapshot(const char *name)
+ 		return false;
+ 
+ 	sprintf(test, "\t%s\t", name);
+-	ret = strstr(boot_snapshot_info, test) == NULL;
++	ret = strstr(boot_snapshot_info, test) != NULL;
+ 	kfree(test);
+ 	return ret;
+ }
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224205231.1118914-1-benjamin.aregger%40kognetwork.ch
+2.55.0
+
