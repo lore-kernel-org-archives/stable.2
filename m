@@ -1,93 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798254924;
-	b=mB7hVum1Y2k8quABlsaY8B2K1dX8F4YVrKqrPb1RxHPIfPuWEZtLpiN9+rOP0h5ih9JJ
-	 V4ypDAObq+WIVVBOXTm+P7bLBTK65FEkD3FtfaitH4fZyG2i6+gocQKzrWEZ/DUBFVB1v
-	 xLTDsfKiJm8UBY6FtEkhvPF+38/0AXKN2R/YoXCv0i6cTW2qjW5ebu6lq/QkkLr936wEc
-	 qGMUbeCwLp71bl6TbQkR2dUTO4udazKmlJ38uZd9LWo4ZTs2UxdeuNAFh3g3/Z3RWeLr1
-	 eli+7d8Xo5fNDSRG0aINwZhEKE937S7c/seQ9NgmXR+j9XWQZSOK6O9K0GIjnEOPpsw==
+	t=1798254926;
+	b=u9ZlS1ZG73YwbVc2XooRMoP/uLf/u4CsofwaBU7U2+osogMOY1pqdJb6hzqBLIZLCDFF
+	 6foAGGEO08KjKNj4k68nOsi4AW6Uuo7Gg50HRT2SLT2UGD4zDrDLCYbqBT9+dSLyt1Dtr
+	 zecnq0Cv2SIGsw3HQlqf6Nf/C9/bOU6bQju5ZoQiE3XWUFD/h59d03RW9Dd2k3+P6L+A6
+	 2mz6xwMBFCX3s/jX8Be5vb+UlBy1R0VDfgIWT4jzn0wNArus/vtkTwxhvMnUnRFX91yag
+	 fZNz71Bp1ONsYvb/FTfXeqMgs6sWjlai6TeAupUko3EdgMmcvc5HxxLrRNRtmW9I14w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798254924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798254926;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=IqI47FQsnnUU+oS7YRdIXopCqefb+6xdNC1RprelWvY=;
-	b=BQljkmMPqdlCc/iH2lqzvYcA9nrtX4Xn6OUEDnHHEB/cziEwF69HLMN44k2OgAC/FWhQ
-	 lCflh5uUvtyOWC0EHWImDXAbvJJyUCJKV1fa+5vzX7LtF//2H3EgRiEIv97QRW8ZF052c
-	 n2SkJ5FTJnp4ELGwnRDQavUzvYyzKH+1sQUqkApBwMbAv5NGQeqTslasxUcN9IVdg/9wf
-	 SmAawW2DQp4/OPw3ABvWjv6OeDs8vShQ7DLmek7LPNC8RNM+24lsKRHDgGxDnOJgAS3if
-	 mmW6s/B6hF1U1ns7fEG0iox3zEqmxropDhJuuLThBF77E+tPZ8jXSuD+kQ9ws1cNDdw==
+	bh=wqq3yS1m7AId1kwMhlO08VXTFdB84pIqNFyPLZ1X/ts=;
+	b=IK9xEzSuwE/cib10M52JtQ3w5sqsPhreUa6mAtL44ZkrfF/FdONEp3MLdEG8uDTPHYhB
+	 B8EaQHrV7qPIek/76U5z6K6yy4zfzuKo90gPlYgmLXb6iVxUow59pUK+bQFt11wk5WoTj
+	 x9crSDrxMNC9lPTrFSep3JoUOcFJo7IUFdZ8Wi6co1vdrQb2wZur7st1yYvKjh6uPlBVB
+	 OfbiU00zv6g9yhPmVGDbKZNvPtSRLbsc6Fh0bEsvDKy7v27bQT2fIEWG2/RSTCK9c1AsU
+	 1FhuINnABxRj7fP+bkUpFDHRoTJ78NeQGST8UbAAb9v0sY1qW0Odpfzwbln1fPDIuvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="k/uELOlj";
-	arc=none smtp.remote-ip=209.85.160.44
-Received: from mail-oa1-f44.google.com (mail-oa1-f44.google.com [209.85.160.44])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=aFpL4mRA;
+	arc=none smtp.remote-ip=209.85.161.45
+Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0511D606A31A
-	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 03:15:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0511D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 423BC606A31A
+	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 03:15:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 423BC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=k/uELOlj
-Received: by mail-oa1-f44.google.com with SMTP id 586e51a60fabf-48ed0b68895so2429859fac.1
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:15:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=aFpL4mRA
+Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-70059e4dab6so1918505eaf.3
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:15:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798254923; x=1798859723; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IqI47FQsnnUU+oS7YRdIXopCqefb+6xdNC1RprelWvY=;
-        b=k/uELOljd/c/qPdH/RWNIy+zjgnRGwM8wU/fFeXIJ3iNRr+wxnw/L6sASzwxq1zDVD
-         BigcAW0Jt4ijXXzcuaAfnzXzfLz5FihPHE+tqKu9gskSte1XEyFBTMvbbr9XbbBSdICf
-         MrtSIWfMOUDTXcwOI4WWaoNGhzfkoOOINAdGDtDyCcOTZtoooNVEKrlx47mxm3N5u/AZ
-         x4M/MDr9r00xseX0/vGAgq1bQ0pPIB8sVk6ZePRMc8lrpfcLA2nL1LttJVnCRgT5UoWl
-         jbNvHWWY4oN/mWDNxGK86z0cCKxlz8wq3JXJdeuHmvTcZ65qclU3EQ4BvmFSpPTH+36Q
-         rIxw==
+        d=kernel.dk; s=google; t=1798254925; x=1798859725; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wqq3yS1m7AId1kwMhlO08VXTFdB84pIqNFyPLZ1X/ts=;
+        b=aFpL4mRACk2esTzAR1A2dQZgxnENns1F2qK28Z2xJ+hMaezRNQR8QqlIeJddSCMj85
+         RsvmnpYiBdSVuu3q1qJvkO5BZqxSzX4mM00buPYLUU1ESBEW7j1Cq4gxkyqrBPS7bSyU
+         aFydaoyoLXbnO0G99f/SPwq32Yhjtrhe06EdogtfcupzDb0CKtL7hZg/4fBOhkYHKwp0
+         bMN9Ues3DLKsUX5jL2YNgbORwtoavQyT5zFcEQQni34xdw6jVvuWJ3BskzWV3KnZhQxS
+         wIT8eIGQO/W5D9SVIdyKU747N22CZRIgSqh0RtPz5PThukC7qpSrxRt8wMtQpG+m6eem
+         F9Rg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798254923; x=1798859723;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IqI47FQsnnUU+oS7YRdIXopCqefb+6xdNC1RprelWvY=;
-        b=qqvDso7mQ2Qpnqql+cPKZwHdiPamFdxJtXVI0zXszBLnNtc7nk6oo6eWzAedVd2Y1r
-         ZUhJrQ7oYHUyDJVuKvd6ZNB3MdZKrvExaUH8GC2dUzDlco0pLyxtganVmGcVa3gSDwny
-         bXkMQyv04ZZ0bh9vgt4GYebZUmLLxqXD96FUo5Gs86fKbvMIwUcIhDWTH93kMcpgrCSy
-         kYlZuE8560TECTfYupZkpmq+NmeWOx8RRAa5p/ZE6UYUMU68E9I2QJj7qHM0UIJnX+2f
-         O2b8rmeHpvDIid6ikilZpruyhu56VW9TBmblYC7QWWmDZ27qOyq0bQmeWo9qXbL73YFW
-         K3Qw==
-X-Gm-Message-State: AB4q+uEI9uirNCgfvxPWpEd07AFWkz/aNR1yswBG+0p2IsOuzVAGa4KK
-	moDJ02N0sD+2FHF53/JJa8Xk4NctEoOHa6z5W/Pu93qeaaEF9FEJxYfEhw/YWOEo3UM5dtifeaQ
-	k3cEpWvA=
-X-Gm-Gg: AZFdTZcKkR9e7YgH3gI4nXZDmfWgGwN3vPfATY0PF8+3bEYYKIr8De4EZj+whrA7c5R
-	incf9t14Ipz7ohQv/5dmiMI4P6ffQBphv7e/V4RTDmyNVyyklpgkQSx3inQtswADs3pb7o6tDew
-	VA8CK3ObpWgtzlUolHq30Wg1MitZOZWqG+3z1zp1GH9+2jwYxUW/+vnCP4YNubQxBzd2ARcYj/i
-	DCiRmYCdY5E9x3Ml/isdhGn+Uk2ko9wErgj/VRB2jNMrh/T+mEIKWJKcZqesGHUHH/OXNtPod3B
-	wHhgcdfaxpaGXQ6XCyZzTEPnOLZ8LBIIxXeiH2XkEN5o+zQM2KO0Tkzk7Ziq9i9bl62k/kHLMZR
-	/gV0aOIRdejeSWxAbIQ+reLC14iPm4UdgVgqIRhI6OzXT9GOgkVJ4TKUL7edtzcmiwUBWud1FEi
-	WaslaGRGdkB80fwLcbjGD9I/G4DHTm4hLdtib2oNiBcW/I3d6tqvqQqz018jIZedEVYCHxcFnsT
-	vKq4NOmG6hbG4InCVJQio2YJVuYwr9cKDa35hPdH3qPaexnRNLb6ucdAH5tUQSe/yvMTjuwHRkw
-	bcH4NnPo7VmoDb3FH3KHnZQDCLgMS2GDlKBRuCsQhBOujZCjSF1MKGMNcXABqVU4s3BYHvhGHss
-	58ufJSCRprD1zeulef4d5+kyQ40JDx59cpaW77r2Ti+c/tjBhiHIxzwJOhKXAoHe+zIfCnss9bs
-	HkLXE=
-X-Received: by 2002:a05:6870:2f0a:b0:519:c621:4eea with SMTP id 586e51a60fabf-51a7702c7f4mr11117206fac.30.1798254922968;
-        Fri, 25 Dec 2026 19:15:22 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798254925; x=1798859725;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wqq3yS1m7AId1kwMhlO08VXTFdB84pIqNFyPLZ1X/ts=;
+        b=gM+HkNC3uMHYcIiszj0jUjWRFbwH1PeqwFPEM6UCOLGMwVrHEEm+uoOlNurURtLjN9
+         MJ8EOaETVENhU8baN80B2HrY2eZ7/IHk3C2naapfZ2Ea9Tz/k2J2BvuLKuFfwyN6EXz6
+         j7FoT4oPtZ4tvDEiJIzEMDiUVPcHTpAfBTJiNicp1PP+PsfjSxh2WFDK9fJio+3tVLEh
+         W84BfcM+z2EXS3TsT+/WoBzbvc8QTnzKY542pLs/RgYzlg39FpDfLK5iuC5pMn+tCkoz
+         riAWk7x1I7olklo1tUnM/0oWX0P7FMOIjYqb4izicBvp2IssF4oqq2P8+Ios+DtwiS8U
+         Y7MQ==
+X-Gm-Message-State: AB4q+uFfRHuOrqGIBF3DyRucBZNA6Wpzj390+iX6pitpO3f5EUkU1eiX
+	BjrgOrH1tNRlh12f8Xs+7aaJduUjkDOI/k7vdWHZ8CWkyJbT80667pJQI6srPyqt0QupYz7LnTZ
+	FfOl85mQ=
+X-Gm-Gg: AZFdTZe9AH3A9ci5DV55oMW1uL2MXUWADgEVtpWzjNZh7eL6hQR2XNVwcAEC7mUvpgI
+	hvey1OmxJsf3HuW5z+WfwEenoUj4i+6CamGiGWXgABXi7ccAt08lWgwfvdcmzH8uPHEXiHsU168
+	kL/DRjaDL53whonOOEOIVsQmH6sE0LsUfoM13pgFhXREt3EKxxfwj9AseHjeMTzatiVSWmBO85w
+	aEqBbeP8O35v2jOq9V6uQpNtvQx4fkcFA5o5rzneaRfssrFgzGBjJ0i5p2rDyxaBzZs8i7d2FCb
+	wOSN7+xgo3K3b4jBYIgrUyRQzNXOLskWxgGRXFIjNXuC83xAqG4YL6bdvUUR6yVO+RIVHvCu5Mb
+	3p1gO08eOMDQbzZ/na/UsSPKsTu18sp3LhO9Q9tjJ7g7kOrAm/g2OEgNADchTQEg16N/EbBupqa
+	7cYGa/ja1oKpRmA0NpIV4LmdF0LQaFXmY05v5nV8c4H6aA8ai3sr0j60FY8qrxtWuTCIv2aebL7
+	rEXk2BohVTcA8xPbGWcvr+6lZexBCD/wNeLAIKGr+ws5GfgfSQzppIQMqm+jPz/Uh3stBIVX4s+
+	K9LS7oAaPUrx1Yz11G3ir8RAVFiBIfD3/n9m6cbl009PJVR59Ef9x4NvIhsvkekAKldQWnis4Sq
+	20DuMtubqPRPVHJvCtGGRb9vM5nA/2xj+7nc/+BNxo0DsdYc2rYqYmIUtJg==
+X-Received: by 2002:a05:6820:60a:b0:6fb:b922:8d30 with SMTP id 006d021491bc7-73abd9e0fc3mr11400626eaf.2.1798254925374;
+        Fri, 25 Dec 2026 19:15:25 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-528f7acbbb8sm770588fac.1.2026.12.25.19.15.21
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-528f7acbbb8sm770588fac.1.2026.12.25.19.15.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 19:15:21 -0800 (PST)
+        Fri, 25 Dec 2026 19:15:24 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 6.18.y 00/17] io_uring fixes for 6.18-stable
-Date: Sat, 26 Dec 2026 03:15:02 +0000
-Message-ID: <20261226031519.3145372-1-axboe@kernel.dk>
+Subject: [PATCH 6.18.y 01/17] io_uring/io-wq: don't change the io-wq CPU mask on CPU hotplug
+Date: Sat, 26 Dec 2026 03:15:03 +0000
+Message-ID: <20261226031519.3145372-2-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261226031519.3145372-1-axboe@kernel.dk>
+References: <20261226031519.3145372-1-axboe@kernel.dk>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,145 +98,159 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Greg,
+From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 
-Here are 17 io_uring patches for 6.18-stable. They all went to Linus in
-the 7.5 merge window pull, for-7.5/io_uring-20261221, merge commit
-902b6b938e50 ("Merge tag 'for-7.5/io_uring-20261221' of
-git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux").
+Commit d7b3d59c8d1e1db3ab5461d81f86dbf4f1dae075 upstream.
 
-The series applies on top of v6.18.71 plus queue-6.18 at stable-queue
-commit c658a41e171a. It also applies to v6.18.71 alone.
+The io-wq CPU hotplug callbacks set a CPU in wq->cpu_mask when it comes
+online and clear it when it goes offline, if the io-wq has a worker at
+that time. Since commit 0659e44ce739 ("io_uring/io-wq: apply the current
+cpuset to new workers"), that mask is the affinity registered with
+IORING_REGISTER_IOWQ_AFF, or all possible CPUs. So CPU hotplug changes
+the affinity:
 
-Patches 2, 13, 14 and 15 needed changes for 6.18; the [axboe: ...] note
-at the end of each says what was changed. The other patches are the
-upstream commits as they are.
+- A CPU that comes online is added to the registered mask. With CPUs
+  0-1 registered, after CPU 3 goes offline and online, a new worker has
+  Cpus_allowed_list 0-1,3. Suspend to RAM does this to every non-boot
+  CPU.
 
-Please take patches 13 and 14 together, they fix the same reissue loop.
+- A CPU that goes offline while the io-wq has a worker, and comes back
+  when it has none, is left out of the mask, registered or not.
 
-Testing: the liburing test suite (liburing-2.16-rc1-34-geda5038d) was
-run in KVM guests with PROVE_LOCKING on two kernels: v6.18.71, and
-v6.18.71 plus these patches and three more io_uring fixes that are not
-in Linus's tree yet. The patched kernel fails only tests that v6.18.71
-fails too (napi-test times out; read-mshot, read-mshot-fuse,
-ringbuf-read, send-zerocopy, timestamp and vec-regbuf fail), all from
-the test environment. v6.18.71 also fails accept-cancel-wake, buf-ring,
-recv-msgall-seqpacket, recv-mshot-fair and recv-mshot-limit; the patched
-kernel passes them. No WARNING, BUG, lockdep or KASAN report in dmesg on
-either kernel. io_uring/ builds without warnings on v6.18.71 plus
-queue-6.18 plus this series.
+The callbacks date from when io-wq had one mask per NUMA node, started
+from cpumask_of_node(). The mask now starts from cpu_possible_mask and
+needs no update on hotplug. Remove the callbacks.
 
-CVE assessment, by the io_uring maintainer:
+Fixes: 0e03496d1967 ("io-wq: use private CPU mask")
+Cc: stable@vger.kernel.org # 6.6.x: 0659e44ce739: io_uring/io-wq: apply the current cpuset to new workers
+Cc: stable@vger.kernel.org # v6.4+
+Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Link: https://patch.msgid.link/20261205104926.1213768-1-hang.zhengyang1010@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+---
+ io_uring/io-wq.c | 68 ------------------------------------------------
+ 1 file changed, 68 deletions(-)
 
-Should not get a CVE:
-  1/17 io_uring/io-wq: don't change the io-wq CPU mask on CPU hotplug
-       CPU hotplug changes the affinity of the task's own io-wq workers.
-       The cpuset is still applied to every new worker.
-  2/17 io_uring/net: restore msg_controllen on compat sendmsg retry
-       A retried compat sendmsg fails with -EINVAL. The cmsg conversion
-       only reads the caller's own memory.
-  3/17 io_uring/futex: don't fail a cancelled futexv wait that got woken
-       The links of a woken futexv wait are cancelled. Only the caller's
-       own requests are affected.
-  4/17 io_uring/kbuf: keep ring buffer selection length within
-       MAX_RW_COUNT
-       The same provided buffer is handed out twice. It is the caller's
-       own memory and its length is still checked.
-  5/17 io_uring/net: cap a non-bundle multishot recv at the remaining
-       limit
-       A multishot receive goes over the byte limit that the application
-       set, into the application's own buffer.
-  6/17 io_uring/napi: use ktime_get() to avoid 32-bit overflow in busy
-       polling
-       32-bit only: the busy poll wait spins past its deadline. It ends
-       on any signal or completion, so the task stays killable.
-  7/17 io_uring: avoid 32-bit overflow of min_wait_usec in
-       io_get_ext_arg()
-       On 32-bit, a min wait of 4.3 seconds or more wraps and the wait
-       returns early.
-  8/17 io_uring/waitid: don't copy siginfo on cancellation
-       Needs a ring shared by two processes. 24 zero bytes land in the
-       canceller's own memory, no kernel memory is involved.
-  9/17 io_uring/memmap: give ring mappings the kernel's cache colour
-       The rings don't work on CPUs with aliasing data caches. A
-       functional bug in the caller's own ring mapping.
-  10/17 io_uring: restore fixed files when pipe setup fails
-        The caller's own fixed file slots are left empty after a failed
-        IORING_OP_PIPE. The references stay balanced.
-  11/17 io_uring: flush deferred completions in io_req_post_cqe32()
-        CQEs of one ring can be posted out of order.
-  12/17 io_uring/net: cap a non-bundle multishot recv per invocation
-        Fairness between the application's own sockets. Nothing stalls.
-  13/17 io_uring: clear REQ_F_FORCE_ASYNC when reissuing a request
-        With IOSQE_ASYNC, a failing read or write is still retried. Each
-        retry waits for a new completion, nothing spins.
-  14/17 io_uring/rw: don't reissue requests that were issued blocking
-        A read or write is retried while the lower layer keeps failing
-        it. Each retry waits for a new completion, nothing spins.
-  15/17 io_uring/wait: clamp min_events as unsigned
-        The wait returns early for a min_complete above INT_MAX.
-  16/17 io_uring/net: recheck buffer exhaustion before continuing
-        bundled sends
-        A bundle send stops early, without IORING_CQE_F_MORE. Only the
-        application sees it.
-  17/17 io_uring/net: don't retry MSG_WAITALL receives on SOCK_SEQPACKET
-        Records are merged or cut short in the caller's own receive, or
-        the request waits for one more record.
-
-Colton Pawielski (1):
-  io_uring/memmap: give ring mappings the kernel's cache colour
-
-Forest Huang (1):
-  io_uring/net: recheck buffer exhaustion before continuing bundled
-    sends
-
-Hang Zhengyang (6):
-  io_uring/io-wq: don't change the io-wq CPU mask on CPU hotplug
-  io_uring/net: restore msg_controllen on compat sendmsg retry
-  io_uring/futex: don't fail a cancelled futexv wait that got woken
-  io_uring/kbuf: keep ring buffer selection length within MAX_RW_COUNT
-  io_uring/net: cap a non-bundle multishot recv at the remaining limit
-  io_uring/net: cap a non-bundle multishot recv per invocation
-
-Jens Axboe (1):
-  io_uring: flush deferred completions in io_req_post_cqe32()
-
-Jingyi Sun (2):
-  io_uring/napi: use ktime_get() to avoid 32-bit overflow in busy
-    polling
-  io_uring: avoid 32-bit overflow of min_wait_usec in io_get_ext_arg()
-
-Samridh (1):
-  io_uring/net: don't retry MSG_WAITALL receives on SOCK_SEQPACKET
-
-Shawn Shao (1):
-  io_uring: restore fixed files when pipe setup fails
-
-Tomás Senart (1):
-  io_uring/waitid: don't copy siginfo on cancellation
-
-Yichong Chen (1):
-  io_uring/wait: clamp min_events as unsigned
-
-Yun Wang (2):
-  io_uring: clear REQ_F_FORCE_ASYNC when reissuing a request
-  io_uring/rw: don't reissue requests that were issued blocking
-
- io_uring/futex.c     |  8 ++++--
- io_uring/io-wq.c     | 68 --------------------------------------------
- io_uring/io_uring.c  | 15 ++++++----
- io_uring/kbuf.c      |  2 ++
- io_uring/memmap.c    |  3 +-
- io_uring/napi.c      | 11 ++-----
- io_uring/net.c       | 41 ++++++++++++++++++++++++--
- io_uring/openclose.c | 37 +++++++++++++++++++++---
- io_uring/rw.c        |  5 ++--
- io_uring/waitid.c    | 28 ++++++------------
- 10 files changed, 103 insertions(+), 115 deletions(-)
-
+diff --git a/io_uring/io-wq.c b/io_uring/io-wq.c
+index 0d74e365d54a..1c8d9a4f3fcf 100644
+--- a/io_uring/io-wq.c
++++ b/io_uring/io-wq.c
+@@ -12,7 +12,6 @@
+ #include <linux/percpu.h>
+ #include <linux/slab.h>
+ #include <linux/rculist_nulls.h>
+-#include <linux/cpu.h>
+ #include <linux/cpuset.h>
+ #include <linux/task_work.h>
+ #include <linux/audit.h>
+@@ -122,8 +121,6 @@ struct io_wq {
+ 	atomic_t worker_refs;
+ 	struct completion worker_done;
+ 
+-	struct hlist_node cpuhp_node;
+-
+ 	struct task_struct *task;
+ 
+ 	struct io_wq_acct acct[IO_WQ_ACCT_NR];
+@@ -135,8 +132,6 @@ struct io_wq {
+ 	cpumask_var_t cpu_mask;
+ };
+ 
+-static enum cpuhp_state io_wq_online;
+-
+ struct io_cb_cancel_data {
+ 	work_cancel_fn *fn;
+ 	void *data;
+@@ -1417,12 +1412,6 @@ struct io_wq *io_wq_create(unsigned bounded, struct io_wq_data *data)
+ 	wq->task = get_task_struct(data->task);
+ 	atomic_set(&wq->worker_refs, 1);
+ 	init_completion(&wq->worker_done);
+-	ret = cpuhp_state_add_instance_nocalls(io_wq_online, &wq->cpuhp_node);
+-	if (ret) {
+-		put_task_struct(wq->task);
+-		goto err;
+-	}
+-
+ 	return wq;
+ err:
+ 	io_wq_put_hash(data->hash);
+@@ -1502,7 +1491,6 @@ static void io_wq_destroy(struct io_wq *wq)
+ 		.cancel_all	= true,
+ 	};
+ 
+-	cpuhp_state_remove_instance_nocalls(io_wq_online, &wq->cpuhp_node);
+ 	io_wq_cancel_pending_work(wq, &match);
+ 	free_cpumask_var(wq->cpu_mask);
+ 	io_wq_put_hash(wq->hash);
+@@ -1517,49 +1505,6 @@ void io_wq_put_and_exit(struct io_wq *wq)
+ 	io_wq_destroy(wq);
+ }
+ 
+-struct online_data {
+-	unsigned int cpu;
+-	bool online;
+-};
+-
+-static bool io_wq_worker_affinity(struct io_worker *worker, void *data)
+-{
+-	struct online_data *od = data;
+-
+-	if (od->online)
+-		cpumask_set_cpu(od->cpu, worker->wq->cpu_mask);
+-	else
+-		cpumask_clear_cpu(od->cpu, worker->wq->cpu_mask);
+-	return false;
+-}
+-
+-static int __io_wq_cpu_online(struct io_wq *wq, unsigned int cpu, bool online)
+-{
+-	struct online_data od = {
+-		.cpu = cpu,
+-		.online = online
+-	};
+-
+-	rcu_read_lock();
+-	io_wq_for_each_worker(wq, io_wq_worker_affinity, &od);
+-	rcu_read_unlock();
+-	return 0;
+-}
+-
+-static int io_wq_cpu_online(unsigned int cpu, struct hlist_node *node)
+-{
+-	struct io_wq *wq = hlist_entry_safe(node, struct io_wq, cpuhp_node);
+-
+-	return __io_wq_cpu_online(wq, cpu, true);
+-}
+-
+-static int io_wq_cpu_offline(unsigned int cpu, struct hlist_node *node)
+-{
+-	struct io_wq *wq = hlist_entry_safe(node, struct io_wq, cpuhp_node);
+-
+-	return __io_wq_cpu_online(wq, cpu, false);
+-}
+-
+ int io_wq_cpu_affinity(struct io_uring_task *tctx, cpumask_var_t mask)
+ {
+ 	cpumask_var_t allowed_mask;
+@@ -1626,16 +1571,3 @@ int io_wq_max_workers(struct io_wq *wq, int *new_count)
+ 
+ 	return 0;
+ }
+-
+-static __init int io_wq_init(void)
+-{
+-	int ret;
+-
+-	ret = cpuhp_setup_state_multi(CPUHP_AP_ONLINE_DYN, "io-wq/online",
+-					io_wq_cpu_online, io_wq_cpu_offline);
+-	if (ret < 0)
+-		return ret;
+-	io_wq_online = ret;
+-	return 0;
+-}
+-subsys_initcall(io_wq_init);
 -- 
 2.55.0
 
