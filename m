@@ -1,99 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798323161;
-	b=K9XKYh7Nvtm4dtJtBiy0uQIT/bYa06LGQ4AEyzlHD/8TAVqN5hXfZuikvN247gw8otor
-	 PGucnf35y2iEfvUd354+Sr2Dvo5GRH/hzFu59ZDSoak6KWNNVq6qbL8jOBjQq6dQ+WWX3
-	 KZ09Aa0woOStAQCzPq9gkm09H+rrOxBRaC/eLFJhlRnu3nj5usjK+3e6ZXGMjimx16lAw
-	 yP4Pd6hmSrjuiw4kmgAi/g5ryRDRHGW4cW6UhfaZWrF54l19y3+YvdHFyZhdO+RdUckYT
-	 mHUGqW7atzco/8sB9cjYlytZ/fxvDNLrdmwIZxnYhXb95ovzBtpIWPPlXZTZ9RofQbw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798323161;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=j8vt3Y3M+TfZfYLfug8XxcOPfjY+3Sqr2HhDE/u9EBY=;
-	b=1uyNhgcaNyeYeDb+3uOd9tN0kgcJeRsanjtPx2WAGei6RyApKeBCZgwytCTysi3Ua3eV
-	 MhFV+hSCnwmPkHqf7AjjQiVZVFtKu2Q+2VzQrz+jpKUoXLKJyNX++oDLKbhS00KPtoI03
-	 NI6wqXy+g3FYxKfB4o0/djrVBosgbvYEeag1vz6aBTr6MpAFJNcefJPNTVFZikQbIf1Ja
-	 ZbCAYYA43/P9soh1hkDOyf5A2nxAS9TYCqT0LcdBJEQj46TjVWUfdLTUnIhFNEtuAJeoK
-	 5eaj/+ffqihxtDo7/NmVejhH/LrdioS524zMLBpwkrbD3SJJLl6iRdq1G94G7ExhGDA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lYHeUj5p;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.48
-Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.189.189.57
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798323400;
+	b=cieP2bbJrMCJSadY3Gzg1HMInSqBQtPiBBA5G5JtJPyUJ2ec1KaN9lp7kUrUFEbUOfQb
+	 N2n9mcc9pvBeq3a2XNdrziM/dbmMM8OYNCFJsWg6EKXW98sAC/Oy2C2Fgi0ugViEeUtJK
+	 80n+d3SQMOAVasiLTTLxo4rlfMgteQWrc+wnXuTuhcVHvqsyQqQpvSy/6igW1THJ1uJgq
+	 1ULAEo7xs3AaY5M+e4QkmpEtXC3bU7Y8UTWOIb+llGL4BwFErm5IMKIgVmXnKjh75KblD
+	 vetxa3f3hAtV9VCnkE6wq8jfJzPwmSzKrGm1/68M1V2oIO3SyIxRLicM+NOdokRtclg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798323400;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mOXeu9p/zfli33tVIR6XoOOTPTZiJ1DVAzIffUaQ/M4=;
+	b=TqM+G5LTucjo7tkDNHxzcHsZTYX8fti9x9/T0FusvcILXbLqVonfbQh02w2K0JjftuhK
+	 49jw0YZqSBwNDs59T8wyL/CO/9nIdijRlebIONEMXVOVOqb5pJRh5r3nHREU9VvX+IRN7
+	 aYPfjR4xr+I+GLOKIhbEfIfirEjR2y9hJOgG59SBmilBFjkK16uPT2PeiDC7Qzr6IuRfN
+	 20ENphX/e6TP4WL/uuprZZ/r8oM0myqv/b3NcSKqDla4BW5CEHz2fZ4mfp93tJJihviAj
+	 ubc7ljlOlO8YomeklqkvSyWvbp9FaNy5KIQwyIhzOgRUZC57UpLeXesOU9yzMVkYysw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=ten.jp;
+	spf=pass smtp.mailfrom=ten.jp;
+	dkim=pass header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b=ZQ7Vqgni;
+	arc=none smtp.remote-ip=103.189.189.57
+Received: from b.same.jp (b.same.jp [103.189.189.57])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3408606A31F
-	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 22:12:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3408606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 032AA606A31A;
+	Sat, 26 Dec 2026 22:16:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 032AA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ten.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ten.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lYHeUj5p
-Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-86649c36fa0so3978076a34.0
-        for <stable@vger.kernel.org>; Sat, 26 Dec 2026 14:12:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798323160; cv=none;
-        d=google.com; s=arc-20260327;
-        b=T2Al/wWHIr0GqkjD5GM9u3xIbqQxUuOfJ5qdabjlmFaMWHavnwL4oR27JJjXtNLjh1
-         Ij5rImxF84h4Wd0hKshD5WRoFwfneg7JTSYMbBtMjqEmJTQ9UpzSEsS6LckZxSW8L2v8
-         OQhgfRT/lcvli2toMrWP/qZ4J+iST8i3R+Hh9e6wGicFb6uP3EjwVs2CXPFf5Wd5cUs7
-         5x2vhQKE42zGMMO8hSV5JzWudYNtub8MOcD8OgqZd0WrlzIpoBrnEZV5X8U1yccairlL
-         osyUoUkvWwzOqI03MSiMrYziZKYxRYYn8pCfJOZV5559NjqNsPb74ExvljoxWJbD4EXE
-         1uOA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=j8vt3Y3M+TfZfYLfug8XxcOPfjY+3Sqr2HhDE/u9EBY=;
-        fh=Hy3CLh1mtN1fdDBvSsRMBCwRtg92OeMHRpYoT4Uw4H0=;
-        b=GL6u77KlGCTkh0BhxuXLG+ePAiIyKDorweJkGiwx/vVs8SFdo+CL9WKHTM6whdKet8
-         IED/ciPGWKn4dB/VW0T8EqjJynL4tFgbUWvlpw4cxL6uRVclxAa24t1UHif1pLHto7h8
-         HefvMLz+9VkOEcSbiat7i1SRDodm5hsvLox/RN5rBQkeq+aLZQgkub7JaD8OUEzcMeBV
-         76t+Az99kQaWVjcx43md5gJwpVi6gCJS7FdPsfCG0X/HM8s0NsAoWBuZIfkYan8wBzNI
-         lBxdTgSk2MKtU/X8vE+NOi/Q218q/CdUCNQuwiI+MsrdrA/vniQFhvJZThBWjBMkt63Y
-         A4Zw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798323160; x=1798927960; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j8vt3Y3M+TfZfYLfug8XxcOPfjY+3Sqr2HhDE/u9EBY=;
-        b=lYHeUj5p01VeMYKzXgkFRE36BT9zH41fCjP7pgMJ5oKFzq4/dHPxJCok+ci6j8nYmM
-         22gCP7p1c9AF5rMXFrS1vMJmL+1+KlkmvmwUoeCXoifCsH1umJrt6IwbsPctSR76W0yN
-         FRXoYY2AT5Ieu+BABYTqcL6UmfwAUuxhgi6b+bSLcCukcY6H7H6avKdBJat2ZC0tAlpn
-         Wf3a7SZsTyCxjemG6dtTbo4EYNc8rUtA/Sqw3ByAxbHEf2GD+JDo29eYwPj6qJQhkfhJ
-         kEwDXooFi3sGxkGJ4kwuLOaZmtsVF7/2EFDTWew6rTY9wsgtUnqTTLpdejxzirE/lAts
-         FC2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798323160; x=1798927960;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=j8vt3Y3M+TfZfYLfug8XxcOPfjY+3Sqr2HhDE/u9EBY=;
-        b=SZT1SQ907cAfaPNiZEeEX2R7OVEUFrpd0xSGY9ggXZQIcyXmjscyO3exxt+iZ2Gd2m
-         Yk2Kn5q+MR2aff009LBIrOnn23UUHjvm0Jm44csUyKE3AzpZkT6ANa4j0n6MTrQLVWQH
-         MiAvIVHxmPQzxk3QgKMgJTC9eC9GnXdQkyKgmyoEml3hNUuazL9ADDLy6o7hR8SoVu+Y
-         JAXOVg2oOp7NYH97iXVgLvaWfvLb0zyBS1HKXEO/po1zKHMwn4PyusKltc294YhH7iEW
-         Lgjf7dKicMPGa9e2WaPtcsKCxTnDqariHm8KKuVcxjtKpruAo5KNQ8ElzLNoED4jtNYA
-         0diQ==
-X-Forwarded-Encrypted: i=1; AL+hErFQQoL/rEosUAKFTwzkWEEBUw3OEYvJy7ORregHcZT3gkVB7X9hbc2HjwBALJ/969XpIyCRH4s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7ezHP1c74s0e6RSsmxillK/uHrKLWNHxcFPxONAV3gUv1yzf3
-	6W/lKK1m91/6Gi3mGjD9ok1qzv5r0VC+Nc3QJQ27ZEYj7tjPTZOMaVo3Y/1tujLlUxZEXjl7t9P
-	AyOUnwsZC1PNkYw8JJUTOH8b/+WB39zE=
-X-Gm-Gg: AZFdTZcD7GHjlawjktOMc5ZOlviMsdym57iXcRaVCnuiVxlm6Gx/fy3bOw1orXYY5Sz
-	w0kJ1KoIV59e5p8CHMdZpRSofTMKqRE9pq9JzPlXnknwr3jEqH5YGkqOihEnI4m4YiqMM3jo/4U
-	hCW60xh9PRtqpKO/RzVaZMALTxh0E3jfysTKeP8TMxwNI/tkpGTP8kyYDzAcXwx2zXYvelBnB2G
-	VdrR+imyjconq3yUplDxDPWREC+Yq4MJK3viVhn95fZfZaoYUMX5SiadcqsAv2bVw2wFoW5G/Kq
-	zYfRh1BvUvj5UCmI7ZYIW4IJzBtIgqe7VDpUsTpcIrKAEoGrFRNPBBeaJiYLEX0mYg9mAFLrybf
-	3pGKx15CdZEaSgmaGmKlgXHFSZf7cfbLnGJf1nWMPRhlnxvxjFQnqzDLrB1OwOTqI2U1V5XzJj1
-	n2ntQkVlT6vyD5WOufF0D7aKDFgC4BwYUoUJsEJlEi6uA06IzaHSOC1EMBNeAuv2XlAz88WB7eU
-	XQXuC+dipH6
-X-Received: by 2002:a05:6830:680c:b0:85b:895:a015 with SMTP id
- 46e09a7af769-8667b123eadmr12341889a34.4.1798323159692; Sat, 26 Dec 2026
- 14:12:39 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b=ZQ7Vqgni
+Received: from b.same.jp (localhost [127.0.0.1])
+	by b.same.jp (HAKO) with ESMTP id 43DD5164C20;
+	Sun, 27 Dec 2026 07:16:26 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ten.jp; h=cc:cc
+	:content-transfer-encoding:date:from:from:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=hina;
+	 bh=mOXeu9p/zfli33tVIR6XoOOTPTZiJ1DVAzIffUaQ/M4=; b=ZQ7VqgniUlZe
+	vPCIKilCD9A+uP8n03pu97gMKjIKjuNVmw0OjgUzYWw2Ih5tIn1d8TqBvSPZRkPn
+	AS6dow/k6Ai/S2y81426jpdK0nTrcOgnLImMShfV3nKevzfdATuIdBQXLonUUbsH
+	UgDWKG4gjjTCKd0nssq30z+3Ljg65dmL3ZBHU92aSe7PwAc5yVNoO1VT7vpzxQlc
+	YFTii++VMOznmKBapLvNyVqAciT89Y10JHv1xOesr9y9/KXsjkjKNMuoelZhWMCm
+	hEJyzXLdwteF8q04OVz+0onU2h4VwICApf7Qx6xjmY0dTp1dEkPEEOaMQo6e71zD
+	8PrQr2ntPg==
+From: haru@ten.jp
+To: Sasha Levin <sashal@kernel.org>
+Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	patches@lists.linux.dev,
+	stable@vger.kernel.org,
+	ntfs3@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH AUTOSEL 7.3] fs/ntfs3: zero newly allocated clusters when the request is smaller than the frame
+Date: Sun, 27 Dec 2026 07:16:06 +0900
+Message-ID: <20261226221609.24269-1-haru@ten.jp>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261221171316.1184659-831-sashal@kernel.org>
+References: <20261221171316.1184659-831-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,223 +68,35 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: malcolm macdonald <malcmacd@gmail.com>
-Date: Sun, 27 Dec 2026 09:12:03 +1100
-X-Gm-Features: Aa3M54p2ylhATKrGWMt9cNr_bcGoL35SZEPIGAMRlQfTbRn_buTetp3dd8KfBtg
-Message-ID: <CACmSc3idUVm1rm-EAoNO6PzWz0ugpX2F9MxeNiSHGBH9_ixnmA@mail.gmail.com>
-Subject: Re: [PATCH] ext4: bound online discard scan and keep WAS_TRIMMED in FITRIM
-To: maxing.lan@bytedance.com
-Cc: tytso@mit.edu, jack@suse.cz, yi.zhang@huawei.com, 
-	libaokun@linux.alibaba.com, ojaswin@linux.ibm.com, ritesh.list@gmail.com, 
-	yebin10@huawei.com, linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-This is a reply to the patch at
-https://lore.kernel.org/all/20261222113355.1448910-1-maxing.lan@bytedance.com/
-(Gmail's web client can't put it into the thread, sorry.)
+Hi Sasha,
 
-On Tue, Dec 22, 2026 at 11:33:55AM +0800, Xing Ma wrote:
-> Because ext4_discard_work() shares this helper, online discard scans
-> past the freed extent into adjacent trailing free space, amplifying
-> discard I/O and temporarily marking unrelated free clusters used while
-> discard runs.
+please don't take this one for 7.3. With it, an O_DIRECT write can
+overwrite clusters that belong to another file.
 
-I hit this on real hardware, and your patch fixes it there. Thank you!
+I tested it on 7.3.11 in QEMU, with only this change to ntfs3. The volume
+has 4 KiB clusters, its free space is all in runs of 3 clusters, and
+ntfs-3g made the sparse file. An O_DIRECT write of 5 clusters at offset 0
+returns the full length. After a remount, clusters 3 and 4 of the file
+read as zeros, and the first two clusters of an unrelated file hold the
+data. Without the change the other files stay intact.
 
-The machine is an iPad mini 1 (32-bit ARM) running v6.12 with
-out-of-tree device support; its ext4 is unmodified. The root is ext4
-with -o discard on raw NAND, and the block driver counts the blocks it
-is told to discard. Deleting 26,655 files (4.5 GiB) at once made ext4
-discard 850 GiB in total, on a 6 GiB filesystem.
+The reason is in attr_data_get_block_locked(). When zero is set,
+attr_allocate_clusters() gets ALLOCATE_ZERO, so it allocates more than one
+fragment. It then returns the LCN of the first fragment, but the length of
+all of them. The run_lookup_entry() that corrects this is only called when
+vcn != vcn0. With this change zero is also set when vcn == vcn0, and then
+the direct write runs past the end of the first fragment.
 
-To compare, I write 500 files of 16 KiB, delete every other one, and
-then the rest. That last step frees 1000 blocks of 4 KiB. Blocks
-discarded for it, in three runs each:
+v7.4 and mainline already have the commit (4ef75fe99826), and the code
+there reads the same to me. I haven't tested those.
 
-  v6.12              159040    313488   1650992
-  v6.12 + patch        1000      1000      1000
+"fs/ntfs3: zero new clusters that a write only partly covers" from Zhan
+Xusheng [1] sets zero in more cases. With that series on 7.3.11, a direct
+write that ended in the middle of a cluster damaged three other files.
 
-I also tested the same tree on x86-64 in KVM, with lockdep and KASAN.
-There ext4 is on a loop device on tmpfs, so a discard that hits live
-data reads back as zeroes:
+I found this with Claude.
 
- - The same kind of test with 4 KiB blocks, 1 KiB blocks and 64 KiB
-   clusters (bigalloc): without the patch ext4 discards 991, 244 and
-   268 times what was freed, with it 1.00 times in all three.
- - Four threads creating, truncating, hole-punching and deleting files
-   while discards run, 3 x 90 s: all contents are correct, also after a
-   remount, e2fsck is clean, and lockdep and KASAN report nothing.
- - FITRIM: a second run has nothing left to trim, and a free extent
-   that straddles two calls, with less than minlen on either side, is
-   still trimmed in full.
+[1] https://lore.kernel.org/ntfs3/20261120133604.427285-2-zhanxusheng1024@gmail.com/
 
-The obvious one-line fix, max + 1 instead of last + 1 in
-ext4_try_to_trim_range(), also bounds online discard, but then FITRIM
-misses that straddling extent. So the separate limit is needed.
-
-The patch applied to v6.12 with offsets only. I haven't tested it on
-current mainline. I saw no difference in run time, but my tests are too
-small to show one.
-
-I used an AI coding assistant (Anthropic's Claude, run through Hermes
-Agent): it traced the bug, found this patch, wrote and ran the tests
-and drafted this mail.
-
-Tested-by: Malcolm Macdonald <malcmacd@gmail.com> # v6.12, arm and
-x86-64This is a reply to the patch at
-https://lore.kernel.org/all/20261222113355.1448910-1-maxing.lan@bytedance.com/
-(Gmail's web client can't put it into the thread, sorry.)
-
-On Tue, Dec 22, 2026 at 11:33:55AM +0800, Xing Ma wrote:
-> Because ext4_discard_work() shares this helper, online discard scans
-> past the freed extent into adjacent trailing free space, amplifying
-> discard I/O and temporarily marking unrelated free clusters used while
-> discard runs.
-
-I hit this on real hardware, and your patch fixes it there. Thank you!
-
-The machine is an iPad mini 1 (32-bit ARM) running v6.12 with
-out-of-tree device support; its ext4 is unmodified. The root is ext4
-with -o discard on raw NAND, and the block driver counts the blocks it
-is told to discard. Deleting 26,655 files (4.5 GiB) at once made ext4
-discard 850 GiB in total, on a 6 GiB filesystem.
-
-To compare, I write 500 files of 16 KiB, delete every other one, and
-then the rest. That last step frees 1000 blocks of 4 KiB. Blocks
-discarded for it, in three runs each:
-
-  v6.12              159040    313488   1650992
-  v6.12 + patch        1000      1000      1000
-
-I also tested the same tree on x86-64 in KVM, with lockdep and KASAN.
-There ext4 is on a loop device on tmpfs, so a discard that hits live
-data reads back as zeroes:
-
- - The same kind of test with 4 KiB blocks, 1 KiB blocks and 64 KiB
-   clusters (bigalloc): without the patch ext4 discards 991, 244 and
-   268 times what was freed, with it 1.00 times in all three.
- - Four threads creating, truncating, hole-punching and deleting files
-   while discards run, 3 x 90 s: all contents are correct, also after a
-   remount, e2fsck is clean, and lockdep and KASAN report nothing.
- - FITRIM: a second run has nothing left to trim, and a free extent
-   that straddles two calls, with less than minlen on either side, is
-   still trimmed in full.
-
-The obvious one-line fix, max + 1 instead of last + 1 in
-ext4_try_to_trim_range(), also bounds online discard, but then FITRIM
-misses that straddling extent. So the separate limit is needed.
-
-The patch applied to v6.12 with offsets only. I haven't tested it on
-current mainline. I saw no difference in run time, but my tests are too
-small to show one.
-
-I used an AI coding assistant (Anthropic's Claude, run through Hermes
-Agent): it traced the bug, found this patch, wrote and ran the tests
-and drafted this mail.
-
-Tested-by: Malcolm Macdonald <malcmacd@gmail.com> # v6.12, arm and
-x86-64This is a reply to the patch at
-https://lore.kernel.org/all/20261222113355.1448910-1-maxing.lan@bytedance.com/
-(Gmail's web client can't put it into the thread, sorry.)
-
-On Tue, Dec 22, 2026 at 11:33:55AM +0800, Xing Ma wrote:
-> Because ext4_discard_work() shares this helper, online discard scans
-> past the freed extent into adjacent trailing free space, amplifying
-> discard I/O and temporarily marking unrelated free clusters used while
-> discard runs.
-
-I hit this on real hardware, and your patch fixes it there. Thank you!
-
-The machine is an iPad mini 1 (32-bit ARM) running v6.12 with
-out-of-tree device support; its ext4 is unmodified. The root is ext4
-with -o discard on raw NAND, and the block driver counts the blocks it
-is told to discard. Deleting 26,655 files (4.5 GiB) at once made ext4
-discard 850 GiB in total, on a 6 GiB filesystem.
-
-To compare, I write 500 files of 16 KiB, delete every other one, and
-then the rest. That last step frees 1000 blocks of 4 KiB. Blocks
-discarded for it, in three runs each:
-
-  v6.12              159040    313488   1650992
-  v6.12 + patch        1000      1000      1000
-
-I also tested the same tree on x86-64 in KVM, with lockdep and KASAN.
-There ext4 is on a loop device on tmpfs, so a discard that hits live
-data reads back as zeroes:
-
- - The same kind of test with 4 KiB blocks, 1 KiB blocks and 64 KiB
-   clusters (bigalloc): without the patch ext4 discards 991, 244 and
-   268 times what was freed, with it 1.00 times in all three.
- - Four threads creating, truncating, hole-punching and deleting files
-   while discards run, 3 x 90 s: all contents are correct, also after a
-   remount, e2fsck is clean, and lockdep and KASAN report nothing.
- - FITRIM: a second run has nothing left to trim, and a free extent
-   that straddles two calls, with less than minlen on either side, is
-   still trimmed in full.
-
-The obvious one-line fix, max + 1 instead of last + 1 in
-ext4_try_to_trim_range(), also bounds online discard, but then FITRIM
-misses that straddling extent. So the separate limit is needed.
-
-The patch applied to v6.12 with offsets only. I haven't tested it on
-current mainline. I saw no difference in run time, but my tests are too
-small to show one.
-
-I used an AI coding assistant (Anthropic's Claude, run through Hermes
-Agent): it traced the bug, found this patch, wrote and ran the tests
-and drafted this mail.
-
-Tested-by: Malcolm Macdonald <malcmacd@gmail.com> # v6.12, arm and
-x86-64This is a reply to the patch at
-https://lore.kernel.org/all/20261222113355.1448910-1-maxing.lan@bytedance.com/
-(Gmail's web client can't put it into the thread, sorry.)
-
-On Tue, Dec 22, 2026 at 11:33:55AM +0800, Xing Ma wrote:
-> Because ext4_discard_work() shares this helper, online discard scans
-> past the freed extent into adjacent trailing free space, amplifying
-> discard I/O and temporarily marking unrelated free clusters used while
-> discard runs.
-
-I hit this on real hardware, and your patch fixes it there. Thank you!
-
-The machine is an iPad mini 1 (32-bit ARM) running v6.12 with
-out-of-tree device support; its ext4 is unmodified. The root is ext4
-with -o discard on raw NAND, and the block driver counts the blocks it
-is told to discard. Deleting 26,655 files (4.5 GiB) at once made ext4
-discard 850 GiB in total, on a 6 GiB filesystem.
-
-To compare, I write 500 files of 16 KiB, delete every other one, and
-then the rest. That last step frees 1000 blocks of 4 KiB. Blocks
-discarded for it, in three runs each:
-
-  v6.12              159040    313488   1650992
-  v6.12 + patch        1000      1000      1000
-
-I also tested the same tree on x86-64 in KVM, with lockdep and KASAN.
-There ext4 is on a loop device on tmpfs, so a discard that hits live
-data reads back as zeroes:
-
- - The same kind of test with 4 KiB blocks, 1 KiB blocks and 64 KiB
-   clusters (bigalloc): without the patch ext4 discards 991, 244 and
-   268 times what was freed, with it 1.00 times in all three.
- - Four threads creating, truncating, hole-punching and deleting files
-   while discards run, 3 x 90 s: all contents are correct, also after a
-   remount, e2fsck is clean, and lockdep and KASAN report nothing.
- - FITRIM: a second run has nothing left to trim, and a free extent
-   that straddles two calls, with less than minlen on either side, is
-   still trimmed in full.
-
-The obvious one-line fix, max + 1 instead of last + 1 in
-ext4_try_to_trim_range(), also bounds online discard, but then FITRIM
-misses that straddling extent. So the separate limit is needed.
-
-The patch applied to v6.12 with offsets only. I haven't tested it on
-current mainline. I saw no difference in run time, but my tests are too
-small to show one.
-
-I used an AI coding assistant (Anthropic's Claude, run through Hermes
-Agent): it traced the bug, found this patch, wrote and ran the tests
-and drafted this mail.
-
-Tested-by: Malcolm Macdonald <malcmacd@gmail.com> # v6.12, arm and x86-64
