@@ -1,58 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798275079;
-	b=XTaeybmlmhuClx9z7KmfgKAb08AaP7cuFSzHq0vnEPDEhYoG17xwO/jGdLqC0Uhbadri
-	 h77tnelHAucJ3wTLueEmk6eRtKAt91SaiNJ3h8RMSV4jwCIbFp2uYDcRd67s/azYJsYQ9
-	 naVmky2lm3EX/R1KSQ/PuSryi+mWpK+eNYVFS/tRgW/WLxDcOhKQSBLsWdZMpwxRo9lXN
-	 zZtXn62dBJ/2OgeH4x4vEnW4WByMOPbJ0nQ1280A5kORuES5KKmS/UxjT9PGfsKOC3JBE
-	 Pt09rMTcZy0juJJF29N3kqU4AjbztxQOvG/a79QroO1EO/9JDSGP1zeMpDAptf5ckBg==
+	t=1798278321;
+	b=p8JSJReLzvEhytKG2lMwzdqQqeewOUDvp+j6F2qmY3sxi+khkeMZ3CUr1uZeKRm39Evx
+	 NP2LWuIBs/U/qbHdwkzWBcb1ehr9VxJMhI0F8tH+3SF8P21on0PJlZZ1owoKvME974EJ5
+	 peYSiE27teUinImqhF8Dwyo2wV2HqnhC54V2G5KEhizrO7ulDLn+MzUtg1O9F3fDr7AU+
+	 g0j3ZHFlm2ZLC0EoCigU8PDA7x4giTkjuyTQ6c0exmEkrsUkdI6zjegNnZMDl+5xucqcV
+	 HqGWemYkOD/lAATQ2sOYERKvEcTvx2GKnuwubsZhUClXg/L/YJMbiR2HE2S3LzyQ49g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798275079;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=PgGtl/GIidn2/7UKP58VZeQ9EUjPU5iJeQDUZPtJZyQ=;
-	b=K+BMkS2cfjQJH+lQPYc5/i9GmUXr6Wa633tXPh8BTAKDx1K/A/xH00hJh+IcBTru9BFA
-	 pnRCX6qnGEenltQFgeLSqPddroNP+5YCvyxShGF6vkcBYaTYLNuTXElbyQ6zEMdeafjFU
-	 X9ZAPu5GhL/+WGv/6r6XDd6D49gsCi1Kyirvx9TGkbE8F6vivRKa4HvfL/xPdx+kQJzAn
-	 65ZqmyE6H1TAMpzdiZtRsaF+OhUYGAgM6TWFTQ4CnXxOGW5Sz2fGaHQrwE+Xn0A6hKN0K
-	 8c+3rjbN3OQBUHUmchRC6rsHDubNKKFWFUIe2D3RwWyy1lnFhP93WFKoSmtmqQ1mTnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798278321;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vR/po20TeZlfwZlXKJo+cEzOwEowIl3GBihPN1rmG5c=;
+	b=rReHGTyF7nkSqut3Hh3eAH/6aztjMG0wZY+jyoZsN7i05M1tKHjkvMjU2VLvDiNMO/Bp
+	 FjFO5+C3D8Hh2oToqcpcx33SNUV3sFyBgb57DBnfBIExEbUr/qyIX9kweAibemr+pPN2T
+	 tWflGXnNXuK017VE38CqUVyJnt8lA6DImaUj2i0o1MACLBiSyKNGmhXjalkickZwv2Lc0
+	 Jg9BNEum8IWT5Neg1esDH2WxkSNjUEai33/RbsVt2MTtOptxkPzOf3GJr6OCE0aMYLRai
+	 KdT2OoPRmjLyHVBgewkgT0WorSce7Kg9p/so4kbT/UOXfmDk26xBeeQ75wv+XyIGHpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jH04qesw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SJGpMm8P;
+	arc=none smtp.remote-ip=74.125.225.139
+Received: from mail-wm2-f11.google.com (mail-wm2-f11.google.com [74.125.225.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A028606A31A;
-	Sat, 26 Dec 2026 08:51:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C84606A31F
+	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 09:45:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35C84606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jH04qesw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 978941F000D9;
-	Sat, 26 Dec 2026 08:51:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798275079;
-	bh=PgGtl/GIidn2/7UKP58VZeQ9EUjPU5iJeQDUZPtJZyQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jH04qesw7CIyNiqki3vB4JKVkDTKUavk/6QF4fl6M7UCFsSQf6k89I8Ns7qoAsecz
-	 Z2w2Gjk8TjVpwOF2jMhpUQU9KS2kQBYV0lP/ArxEaO3g2UQVXBPudsBAiAZR5JM4pm
-	 NQkiXmg1q8EvlTyGaicVhvwZydSAj50ymY/mLwrgbEGWqbIDWTie6iOzjMYy80boyv
-	 6598747GfrARxhN7CXcCF/BRM0aDgLSNag6E0j3j+2A2MwQ+iSkeggmCIIAs07GPV1
-	 kw8UzAJj/OKXR31LwR6P54VvQdApZtYxNrBL2PMkg3sIUuMyQGKzlm6MI94NJnLL+r
-	 S8Bj8xH1u5JCg==
-Subject: Re: [PATCH] net: b44: validate the RX frame length before using it
-From: netdev-bot+sashiko@kernel.org
-To: liuwb@xiaopeng.com
-Cc: michael.chan@broadcom.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, stable@vger.kernel.org
-Date: Sat, 26 Dec 2026 08:51:18 +0000
-Message-ID: <179827507812.179043.4257541104768867690@kernel.org>
-In-Reply-To: <20261222084015.895975-1-liuwb@xiaopeng.com>
-References: <20261222084015.895975-1-liuwb@xiaopeng.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SJGpMm8P
+Received: by mail-wm2-f11.google.com with SMTP id 5b1f17b1804b1-4bf309e4aa6so1928115e9.1
+        for <stable@vger.kernel.org>; Sat, 26 Dec 2026 01:45:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798278319; x=1798883119; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vR/po20TeZlfwZlXKJo+cEzOwEowIl3GBihPN1rmG5c=;
+        b=SJGpMm8Pi+cqF8FGn5vvvPOkNgomaxeqVPCNAaaA6g7XekNC8bKPBXZUuUzYcbnYh8
+         XC4VOj49ZIjG7Yf0JmzAJ6EAFj95RzsYmU47epsWwogPAhwg2yEF5m8hjrCyF9kTcJc1
+         mPf6h1t8v1y3dzSidUFZ4uOx3X4mNECkKpr10iYz6l0CZSVX3kFXVtNI9Ck79TU2GE+H
+         4CUgoe8pLlgM8FLEzA+iyznTRcOIYLj9GFUqBybbYSJGZ9SI6LtHRM3b8x4eVie0e+wW
+         unCkP+C+SZQ1B3bdK+2u2y/LyW/YSWs/vOSkBkxjHLDjqjGgpdiD1zil0lYYZttzfQVn
+         KkPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798278319; x=1798883119;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vR/po20TeZlfwZlXKJo+cEzOwEowIl3GBihPN1rmG5c=;
+        b=V9/FD9dk25O0a4xLkE5vUJS3didzDurKOOYSZxVf7w2aBjGSX3RoA7gBckvtF6m9YP
+         IAUc6lR0/Drs5d2p4wtBNLeSVA4KEOyn5JeIfYTCnpzRefg4xsVZmQwwOIRGH9ozvZ9e
+         /q13vSjMbxKBlp7/F3BsACWYVHpti2AjRGF/7sMQWXeKwFKVAyy4X071GSPMI+NpHhrZ
+         fpO1gy5uB3x0J7gXVtsd6hyQiRr0nUAa8byE0qCDeAnJJUC2yjmOD8hRV9E8CA0ngjOB
+         NCR5ePvnr/LoTBAf9Z9tIpZYIJF8xS/9LQmynG9ecvWgW8JBrcVipXfmvXK7q58BxFJ5
+         zPZg==
+X-Forwarded-Encrypted: i=1; AL+hErHQw/gsLBZJ64O7Ve4fisxI1UPCHQSvck6LJXrCfPjJYYJ99CPDNvVJMu3sJEap0mXVDkfhdoo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHt8HuNXM6MwU8phA7wBCD7nY+qe1sSlCJEOJrlrR3chY1ktNp2
+	fCUW+VOKzPucDs1U9ft2z59ihDC5N5+D+MbyeR9dZfAZyxiI7iL5Q4jU
+X-Gm-Gg: AZFdTZdwp2iQZPDEw/fFumX9UyUpWWQ1BBLrxYfzTsBfZgHr/68TDlEprG/SV5CddAN
+	ZvXY2Em82EwGX8VjruJI1/YuhDulPQqIpZrt178NwHWGNIqm6oGoH9yvapmKaqaJihFg1V2QiYz
+	+b+iMe9L6QidarGmlYLo71dcZcFsE0ae9mlCgsScHI37mj2u3TiCkJZvXYuZJiSjn7r72dm7lJ8
+	U4wMAVdk1leAqBtsaDQL7zmhzfGCY4OWxi4Un+5TsUoI1UGxmWV9VPiaMSno1RVs1ZdTEUqfBM3
+	2sOnRC2IUYCZABWP8C5NNzCrIe3r3Kj5KHL18ZnuOipRbZIjOgk5539Q6lAE76L4ZT3bm7yVgjp
+	XOabF0+ADhk9c0panBuWofXR+6TX/tBgId8kpp7kaLlVuRNbkhudVcDNcSlj2zdnmRM+yO3zuS8
+	otbmn3W32i91AOmEDT3OGkf/hGZmHDJkn+N8g0wO2dBp1kO/de9mETS1u8XRIj5nrdYpDH3Hqwi
+	qm0olRStkXvTAzcLPXK4G7oDprGSTfHTy0MUz4Xsh1WLBaOc9cw52O4wFfY1+IichLe/S78Vxp0
+	8/Di8qx2kmaj8Al9P920ZpPEigeuIjgkNaoA0GN0vkw/6B8rRF4Z7wX34fWJgRqE6Itmg6OTr3a
+	jpqltB1mzSPWnkCU/oUuT7AQDGl+RHPAMyq2cgVjftg==
+X-Received: by 2002:a05:600c:474a:b0:4bd:c09f:8d95 with SMTP id 5b1f17b1804b1-4bdcf891592mr244336285e9.8.1798278319358;
+        Sat, 26 Dec 2026 01:45:19 -0800 (PST)
+Received: from bullo-XPS.. ([154.73.242.114])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm542675825e9.14.2026.12.26.01.45.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 01:45:19 -0800 (PST)
+From: Matteo Bulloni <matteo.bulloni.27@gmail.com>
+To: Mika Westerberg <westeri@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	linux-gpio@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Matteo Bulloni <matteo.bulloni.27@gmail.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	Nitin Joshi <nitjoshi@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] gpiolib: acpi: Ignore GPIO 68 interrupt on ThinkPad T14s Gen 2a
+Date: Sat, 26 Dec 2026 11:45:09 +0200
+Message-ID: <20261226094509.278691-1-matteo.bulloni.27@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,175 +104,99 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+The ThinkPad T14s Gen 2a firmware declares GPIO 68 as an edge-triggered
+interrupt in _AEI, but it uses the same pin as an output to switch the
+PrivacyGuard display filter: the HKEY SSSS method writes the output
+value bit of pin 68 (field PLEN in the DSDT, bit 22 at 0xFED81610).
+The _EVT handler for the pin only sends a Bus Check to a PCIe root
+port.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+When gpiolib registers the ACPI event, the pin is configured as an
+input and firmware writes can no longer control the filter. On machines
+with a PrivacyGuard panel the filter is then stuck on: Fn+D and
+/proc/acpi/ibm/lcdshadow change the state that the firmware reports,
+but not the panel.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Booting with gpiolib_acpi.ignore_interrupt=AMDI0030:00@68 fixes it on a
+20XGS08D00 with BIOS R1NET68W (1.38): the filter is off after boot and
+Fn+D toggles it. Add a DMI quirk for the two machine types of this
+model, 20XG and 20XF, which use the same BIOS.
 
-- [Medium] The patch still accepts RX frames shorter than an Ethernet
-  header.
-- [Medium] net: b44: b44_rx() allows frames shorter than ETH_HLEN into
-  eth_type_trans()
-- [Low] The commit message understates the impact of the u16 length wrap.
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>
+Cc: Nitin Joshi <nitjoshi@gmail.com>
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/platform-driver-x86/CAH1PsxNGVup1STj4+ZNSOP-2pruTTmQv7PwhM-i7oabpF50bgQ@mail.gmail.com/
+Link: https://bugs.launchpad.net/bugs/2044377
+Assisted-by: Claude Code (claude-fable-5-2)
+Signed-off-by: Matteo Bulloni <matteo.bulloni.27@gmail.com>
+---
 
---
+Notes:
+    Testing and limits:
+    - Tested on a 20XGS08D00 running Ubuntu's 6.8 kernel with the equivalent
+      gpiolib_acpi.ignore_interrupt=AMDI0030:00@68 parameter. I have not
+      built or booted a kernel with these quirk entries; the modified table
+      was only syntax-checked.
+    - 20XF is untested. Lenovo ships one BIOS image (R1NET) for 20XF and
+      20XG.
+    - The same BIOS image also covers the ThinkPad X13 Gen 2a (20XH, 20XJ),
+      and the same symptom is reported for it in the Launchpad bug. I left
+      it out until someone confirms the parameter on that model.
+    - Nitin Joshi has opened a Lenovo-internal ticket for a BIOS fix (see
+      the linked thread).
+    
+    Use of AI: the ACPI table analysis, this patch and its changelog were
+    prepared with an AI assistant (Claude Code) from an acpidump of my
+    machine. I reviewed the result and ran the tests on the hardware myself.
 
-net: b44: validate the RX frame length before using it
+ drivers/gpio/gpiolib-acpi-quirks.c | 32 ++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-This patch adds bounds checks on the RX descriptor length in b44_rx().
-After the zero-length retry loop, the re-read length is now also checked
-against the upper bound. Lengths too short to hold the FCS are dropped
-before the FCS is subtracted.
-
-> b44_rx() checks the upper bound of the RX frame length but not the lower
-> bound. Lengths 1-3 pass the len == 0 retry loop, then len -= 4 wraps the
-> u16 to 0xfffd-0xffff. skb_put() is then asked to append ~64 KiB to an
-> skb sized for RX_PKT_BUF_SZ bytes, triggering skb_over_panic() in NAPI
-> context.
-
-[Severity: Low]
-Is this description complete?  The skb_put() panic only happens on the
-non-copybreak branch:
-
-    if (!bp->force_copybreak && len > RX_COPY_THRESHOLD) {
-
-b44_alloc_rx_skb() sets bp->force_copybreak = 1 at runtime when it falls
-back to GFP_DMA buffers because of the chip's 1GB DMA limit. This is a
-normal condition on BCM4401 systems with more than 1GB of RAM.
-
-With force_copybreak set, a wrapped len takes the else branch instead:
-
-    copy_skb = napi_alloc_skb(&bp->napi, len);
-    ...
-    skb_put(copy_skb, len);
-    skb_copy_from_linear_data_offset(skb, RX_PKT_OFFSET,
-                                     copy_skb->data, len);
-
-For a request of about 64KiB, napi_alloc_skb() falls back to __alloc_skb(),
-and that can succeed. skb_copy_from_linear_data_offset() then reads about
-64KiB past the end of the 1566 byte RX buffer. The result goes to
-netif_receive_skb() as packet data, where AF_PACKET or bridging can expose
-it.
-
-The code change fixes this path too. Since the patch carries Cc: stable,
-could the commit message also mention this out-of-bounds read and kernel
-memory disclosure, and not only the NAPI-context panic? That would help
-stable and security triage.
-
-> diff --git a/drivers/net/ethernet/broadcom/b44.c b/drivers/net/ethernet/broadcom/b44.c
-> index f994636fbd5f1..b40dc92e6d7d6 100644
-> --- a/drivers/net/ethernet/broadcom/b44.c
-> +++ b/drivers/net/ethernet/broadcom/b44.c
-> @@ -790,12 +790,15 @@ static int b44_rx(struct b44 *bp, int budget)
-
-[ ... ]
-
->  		/* Omit CRC. */
-> -		len -= 4;
-> +		if (len <= ETH_FCS_LEN)
-> +			goto drop_it;
-> +		len -= ETH_FCS_LEN;
-
-[Severity: Medium]
-Should this lower bound also leave room for an Ethernet header?  The
-new check only guarantees that something remains after the FCS is
-stripped, so an rh->len of 5 to 17 still gets through and leaves len at
-1 to 13, which is less than ETH_HLEN.
-
-Those lengths are below RX_COPY_THRESHOLD, so b44_rx() takes the
-copybreak path:
-
-    copy_skb = napi_alloc_skb(&bp->napi, len);
-    ...
-    skb_put(copy_skb, len);
-    skb_copy_from_linear_data_offset(skb, RX_PKT_OFFSET,
-                                     copy_skb->data, len);
-    skb = copy_skb;
-    ...
-    skb->protocol = eth_type_trans(skb, bp->dev);
-
-Only len bytes of copy_skb->data are written, and the rest of the
-header area is left uninitialized.
-
-In eth_type_trans(), eth_skb_pull_mac() calls
-skb_pull_inline(skb, ETH_HLEN). That returns NULL without touching
-skb->data or skb->len because ETH_HLEN > skb->len, and nothing checks
-the result. eth_skb_pkt_type() then reads eth->h_dest, and
-eth_type_trans() reads eth->h_proto at bytes 12 and 13, which were never
-written for any of these lengths.
-
-The read stays inside the allocation, so this does not crash, but
-skb->protocol, and for the shortest frames skb->pkt_type, are derived
-from uninitialized memory. netif_receive_skb() is also handed a
-malformed skb whose MAC header was never pulled.
-
-A conforming MAC should drop runts this short, so it would take a
-faulty or emulated device to report such a length. That is also the
-case for the lengths 1-3 this patch sets out to handle. The 5 to 17
-range was not handled before this patch either, but since a lower bound
-is being added here, it would make sense to cover it as well.
-
-bgmac_dma_rx_read() in drivers/net/ethernet/broadcom/bgmac.c already
-uses the stricter minimum before it strips the FCS:
-
-    if (len < ETH_HLEN + ETH_FCS_LEN ||
-        len > BGMAC_RX_MAX_FRAME_SIZE) {
-
-Could b44_rx() test len < ETH_HLEN + ETH_FCS_LEN here instead?  That
-would cover both the u16 underflow and the short header case.
-
-[Severity: Medium]
-Is this lower bound high enough?  Descriptor lengths 5 to 17 pass every
-check in b44_rx(). Once the FCS is removed, they leave a frame of 1 to 13
-bytes, which is shorter than ETH_HLEN.
-
-Such a frame is below RX_COPY_THRESHOLD, so it takes the copybreak path:
-
-    copy_skb = napi_alloc_skb(&bp->napi, len);
-    ...
-    skb_put(copy_skb, len);
-    skb_copy_from_linear_data_offset(skb, RX_PKT_OFFSET,
-                                     copy_skb->data, len);
-    skb = copy_skb;
-    ...
-    skb->protocol = eth_type_trans(skb, bp->dev);
-    netif_receive_skb(skb);
-
-In eth_type_trans()->eth_skb_pull_mac(), skb_pull_inline(skb, ETH_HLEN)
-returns NULL without pulling, because ETH_HLEN > skb->len. The return value
-is ignored.
-
-eth_skb_pkt_type() then reads eth->h_dest, and eth_type_trans() reads
-eth->h_proto at offset 12. Both reads come from the uninitialized tailroom
-of copy_skb.
-
-Can skb->pkt_type and skb->protocol end up computed from uninitialized
-memory here? This would also pass a runt skb with skb->len < ETH_HLEN to the
-stack.
-
-MAC header parsers such as AF_PACKET's dev_parse_header() ->
-eth_header_parse() could then copy uninitialized h_source bytes to user
-space.
-
-bgmac_dma_rx_read() in drivers/net/ethernet/broadcom/bgmac.c uses the same
-RX header format. It already rejects these lengths before stripping the FCS:
-
-    if (len < ETH_HLEN + ETH_FCS_LEN ||
-        len > BGMAC_RX_MAX_FRAME_SIZE) {
-
-Would replacing the check with len < ETH_HLEN + ETH_FCS_LEN handle both the
-u16 wrap and the runt frame case?
-
->  
->  		if (!bp->force_copybreak && len > RX_COPY_THRESHOLD) {
->  			int skb_size;
-
+diff --git a/drivers/gpio/gpiolib-acpi-quirks.c b/drivers/gpio/gpiolib-acpi-quirks.c
+index 53bc3150a4bb..af0bb95d4d0d 100644
+--- a/drivers/gpio/gpiolib-acpi-quirks.c
++++ b/drivers/gpio/gpiolib-acpi-quirks.c
+@@ -403,6 +403,38 @@ static const struct dmi_system_id gpiolib_acpi_quirks[] __initconst = {
+ 			.ignore_interrupt = "AMDI0030:00@11",
+ 		},
+ 	},
++	{
++		/*
++		 * ACPI incorrectly declares GPIO 68 as an interrupt in _AEI,
++		 * although the firmware uses the pin as an output to switch
++		 * the PrivacyGuard display filter. Requesting the interrupt
++		 * configures the pin as an input and leaves the filter stuck
++		 * on.
++		 * Found in BIOS R1NET68W (1.38).
++		 * https://lore.kernel.org/platform-driver-x86/CAH1PsxNGVup1STj4+ZNSOP-2pruTTmQv7PwhM-i7oabpF50bgQ@mail.gmail.com/
++		 */
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "20XG"),
++		},
++		.driver_data = &(struct acpi_gpiolib_dmi_quirk) {
++			.ignore_interrupt = "AMDI0030:00@68",
++		},
++	},
++	{
++		/*
++		 * Same PrivacyGuard control pin on GPIO 68 as the 20XG above.
++		 * 20XF is the other machine type of the ThinkPad T14s Gen 2a
++		 * and uses the same BIOS.
++		 */
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "20XF"),
++		},
++		.driver_data = &(struct acpi_gpiolib_dmi_quirk) {
++			.ignore_interrupt = "AMDI0030:00@68",
++		},
++	},
+ 	{
+ 		/*
+ 		 * Spurious wakeups from TP_ATTN# pin
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222084015.895975-1-liuwb%40xiaopeng.com
+2.43.0
+
