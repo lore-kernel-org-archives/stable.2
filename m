@@ -1,92 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798254890;
-	b=E34aY5kbd5imtSt7GCmDFNwRhOX9p62+hYBV5fyD4UEXELuvctNGJXRmg0lm1krSFd8D
-	 34BBmPjW6314eP29wM/qhxMULbZNYoW1a0zkgMDnDjxqbuzbHXsFeHqUNLAbyG2Jb/iz2
-	 Y0Q5daDeFy8C5z9xzEsJks41AlEO884O9WW0uOLtFiHqx5H1Hwj4RQTivl0t8STzE5nDe
-	 aGRqb4VcATzsNBVF8g/n3Rd5Ej10ta7BVLCbnJMWDqhP1fTC+jGmiC5oL9tk0A4smCGeB
-	 /lGFMd6gj0xeuTfvca3FRWrB8J4gf+A16bGNHx4Xj/IzLrH/KXCHW1auDb5JLOXwfIQ==
+	t=1798254891;
+	b=X03M+UByfst+9nevVVpzLreZItYHlWKQgye/SFsV3mLF62ij5jALYfz/g3c2ArPb/ctj
+	 vMQacr3F8aQEHkT6edL5uaw+3ayd3M9nqzim2JnUjfPNMQm5ckcP9Ucorb9SO6zyDN7Sy
+	 sHLNSsjYGrIMH40CAW6fWs43gj5QzBATUBzvF2ZoT7UAacVnn6J2eoxhHHQaUaDlKuQm6
+	 dGUd7ZWiKvAuJkipvKPSLqbhdtSy/3Vr4qVy5yQzKCGsWacOEBVHuBzdXnZltOHPakvc/
+	 VKNiR7HI/3kyrh35Plo7a3ozR+r2w6j+rcb2LIFaWKwl+i8xun22jVA4fghBRTwUDeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798254890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798254891;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=UGdm5o54Mf1YDezx3YbRr0yqQK+ZxePOX2xIXTKhmD4=;
-	b=X4nSrO3BynJAXycXRZMIYkPSc/6aLDxKtnkc+EHwWjvnDMGflgc/lsu3zty/2l+7xQX2
-	 TR3A5saidsDJMC4mhd1Gdvkc+tVLweRHmUzrEWk67I2+tAaKjUkQD0kIJrZEHiDjjwzFP
-	 3Okaa/XhW40XPv8HQJBkTP4yrRp2Qwn0BtU4Ux+vTfklh6/lKf+c29aHayqPSBY7J3mGg
-	 pZHj8SYy4ANeLbXqAk+4Q3CdxVXtxysINZM6oe4LbL4PUGeOp7jYwYjM2gt1tstepJTeW
-	 vDlt1Nl5RzrhBZpkChy7yuPlViZyI32mqTxlqNi7sspfl6w02SGHDSQy0p+zvk14RrA==
+	bh=J1+IOqXRojhIHZ6qgsYlvD+EDmyemOWEKMhyY4T5SY8=;
+	b=bUD9mniYrsJPgklpKCjkazheuIaflsEAK7Py5BHsvFsPp53G/8Ip4aNX2PuXMJ4b67ne
+	 IL9xeX19voxWd1nv0lHw7ymDoYHLbAFTCrsm5n1R51Vc6d8OshMM2L5Ejgto2oYxElu/A
+	 blxXpIUhjZ+JftKwSSEzgQ17zXSUi39wmqiN7VL197GIZtB89j3UhgoiNMHiTm2wa6qWf
+	 ZWtW51Np7t0zpjiGljdWebs2l3MAudID8p9LfnmU3oYgdE0L4nCu2YLif4p4pAZZyjFWu
+	 5hXv2yPN8NGe36+l6yIC+OV03upqzyLvNjnInNKiCmglpWTHkhI6Wci1EtQ3cQ3xKpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ISqPhryk;
-	arc=none smtp.remote-ip=209.85.210.48
-Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=wwEdks7j;
+	arc=none smtp.remote-ip=209.85.210.47
+Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6924606A31F
-	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 03:14:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6924606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A682606A321
+	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 03:14:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A682606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ISqPhryk
-Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-8665dbe1d36so2480192a34.1
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:14:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=wwEdks7j
+Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-86579a5c818so2652861a34.2
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:14:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798254889; x=1798859689; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1798254890; x=1798859690; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UGdm5o54Mf1YDezx3YbRr0yqQK+ZxePOX2xIXTKhmD4=;
-        b=ISqPhryk1jjry9S9CcCSblLCyUNZ0yiOeIRmUn9+vh76dl+cjFj6Ll8d3gpxbU2jPh
-         ju3z/eLL35Fi+6uTtADNqR7uqRLy5NJ9Rb/t6LhUYgyzLyphjhJ01W00JxwbaQR+nr8S
-         49Rlznx6UUEysMhhEWDJeSzSVglqG3YjooJWMNavnt9CJm3Q73FHqYjAf5buGLuzIMy4
-         X9FEMQUc1d2JIYJxeuMlRn8bg4WeO6j57at8Oz6R5g44j76jkIyMVolrpIec5r1kAUAH
-         Kd3H041VCIY0gWCmcQqjoiOuWeXpTEkec7e7CrmTaKAwHYa9OGO1nUJ1cU4PUXOw4csw
-         UEBg==
+        bh=J1+IOqXRojhIHZ6qgsYlvD+EDmyemOWEKMhyY4T5SY8=;
+        b=wwEdks7j2NtVn4S9GYRv4OcZ3tm/SrSLuCJ7aAQAqrqxeb+I1UrHGJ0oyDqRKdFLKe
+         IFA1j16xYoUuaNAERYQZpNOiG9ljX5VP1bBcSxLQ6Sh010Zjq2Ebhl8Ilh1/gOkM85fc
+         Pr9Pqx4KX9Ulr4ymluasom5q+lIznhZyD/eNJJzGoCuvhnVmPCgf8vO+/xxvBF1JGwEr
+         HRyxPLctohQqPRNBLD5aA5adB4NtHROf21GWE4/uzRbPHtz6NrpHfQl0CWAHfL4NVnrZ
+         uoW88qv7GySRMINwJzjdgTV1nD25kdhFmU+3CSf6GbQhzCGJStjRBuES/JXfHSLbESnO
+         0Atg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798254889; x=1798859689;
+        d=1e100.net; s=20260707; t=1798254890; x=1798859690;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UGdm5o54Mf1YDezx3YbRr0yqQK+ZxePOX2xIXTKhmD4=;
-        b=rZkj8k2T9cBzDnHP3uOTo23BCzLYPoyZSmD4Exhv4Ck/V2z9Zhtb2KSxQx2sYx75yy
-         r/0MAvSiiD2j3Zc9qMr13hRsKqtoxAY7a/usNAJU4j5GZA/AJBwuCbnuOxd4fzCBjeOu
-         2/+xFQzEx/BIctePlu+A3fcM0s/rqbxxiMeDv2Vv8n7E5awhM3PhgXopff1rBddI5Q3t
-         9Ij/iuFV0vwO5jrJ8ByYXRXacxCraY99B6Pku2v5uKRWdmUDE6xnZf0uKLFyR2LaBZXF
-         SYWTLMZlRonsr9PW/JCDrOg/x2fRZ0LTlpp2liGLP5KPOPf6z7LPK03kDfnUcKgdCp1a
-         hlNA==
-X-Gm-Message-State: AB4q+uHjJtZW7FOcYHiI6V5QzHIX75n7BUiwgRozcEQfFt1cEuGg9dxl
-	YnoVfXfKeSMZHyU3u2nAQqt8OqdeXr2mbevIMDn/OcNIY0RvH7J7GTZpBX/lEnUtd0A1YCYIlbN
-	EWPHXD8c=
-X-Gm-Gg: AZFdTZeTNxDWCM6p/xzN1w9tsLt7OQT+WRCTh63Wblb8uXNhY6jtjhaEj2HwWXixOjD
-	7AW3Cg/q1YoeVJApIFv53YJQ4GsL85CfPisPZOTWBnExMpp0rtXAN1v7czrZMqmWw9THaS4J5NG
-	/CY9WC0SnhSCRtnx9ws7Y3piL+yETBYNCLdGMhcFDgN8FSvepxDI27xajePgXBsIgP03zz7IJiI
-	aZJ9KxMpy2nT8JTcY69PmVYaZzDJTqCg5/PbPD7vpRcKh8Pi/hrkFpCG3SKtXic06cM0OXajeVB
-	ZfwnLpoMr6W8z317MTwldJ4xK2owDodjc1TRHw/ZKJd1SogtLTwx5fuNlC1Jlt2iuEIxpwxv666
-	4UmFCvxR3RJZ8xuz8qGLbxieeWPu7a0cmKtKYqqlPCEoLfMumTZGXi+s3MACd10s/C0jndq8AUG
-	hUjl93iYmUV/7PHQWXYn36k3cQ9gbiwn8mhb/eFE20ElmDMIzmNBO6SKJo7lhbEEGzyghf4eYBL
-	cP2G41SgTe6qlFa9qiwnSX5zdVpUmoSxC3bDhCp5AKVskFiaxwNSZWETNtwQD0DZJjImiCSAAHx
-	ISNaH+GMBxbwu/rerjjVgk3/3x3WYcen8s9TN8Apu7mLT5kSa/l10v4CSDDuYts291mMJ6v+YhY
-	5UUoUcVqLNRwoH+MuGL2NbjnVYpUK2bZPo+vVXG1JX5FujShFGBnBOr2h4CFxe1ZNMyRHp9cktz
-	8xS3k=
-X-Received: by 2002:a05:6830:4c0d:b0:866:13c6:1fb4 with SMTP id 46e09a7af769-86683d6fd93mr10545038a34.0.1798254888730;
-        Fri, 25 Dec 2026 19:14:48 -0800 (PST)
+        bh=J1+IOqXRojhIHZ6qgsYlvD+EDmyemOWEKMhyY4T5SY8=;
+        b=kRJFHcBhzKpBPTB06fU7EnN0fZm2e/DEHkdyHVhIlc5qTzzC3Bg1cjC0DjOjnP+MAm
+         Kya2dH6z1oe3JKT8EI5XPkMZf6XMjEc68vS8u59FXqNQQBcB7+ljw6LhYY5qoMYOyAd5
+         BE+ecXLOus3Ev8pFw9gJTXxDER3Lt3/tYFYaHUujZJ1QzCG+AIjRUpiPBn22+0TV3qJb
+         FRCYfEhWiO92qh3PWdx5Ps881bjajGV+yEl6hwyeGvnss2oOZ0mMxx6L4gwMy9RFjfJz
+         eVe5qJcf5dJsmsaQ/NfdzwQuP1oIJ2CW9jA9jMUGmoX3JYDEscqe1EAZ10WZ6nPZjL0z
+         i0vA==
+X-Gm-Message-State: AB4q+uGqTx8nfH0b2u56VGOtHco6C2rFxz9ueIuNYQTJVUvRGNj+eFeU
+	0bbs66HYgm2g7wkGt8KOQcjlM0174f8ZHJVifcxHla52k+pNVf9yfhXzCXAbzQTITo+s9EFyUXt
+	rwINP9mU=
+X-Gm-Gg: AZFdTZcxrKQeZLUGszMW4KipoHIJjzZaUKOU7qC58JdMtXNzAKrj0oPjLAl2/++dYxr
+	7TgTfobUxyB2+K7AkqykMgWU6H43YmnqFk77nh0Y36FduHam/7yXqXwjt/00EPT707u4VaEBtb6
+	DgDB1OFKLdL+KoLdWVF6vPCM2EzlTM89eX2mb+EIiWzM+O6Kvyp0cT3kK11UcYnWuUxwVdWig4N
+	vpK/nEYWMV62lbvBHFcrhTZY6iJWwvnsTt/SXqSlkkM/I2RFaUspMBM83oq9eRgURaKQ45A5sPu
+	yDXUolyGXhXSgOyeVFY7WvtBpZjvh9FUOji1bGBD7rfJpZtSCfAxkKgA/D4osCzyy2V7kWZ6xi7
+	GzqfQ6LwZHfcthl0caytoGhswDWAybHens1n14dzC4pE1JkddGick4Zr176MlOP4Outg41MUjfe
+	3e6Ed5F3V78VBxssUQVy9m4bYM5sdM/09q9KENOd+4nD0ZM9cZlNB0OmbU0WWTB+jBFrxdpdmka
+	Ho/nByiKGDZE/3mTrSoUbAcqcC7M4jguwTwLsksZFgERca+53l1FWhSsOIf9rJ1Lk6LiSfcReyP
+	e5s9wkBDLk/mscLDGj8ssgge4wODHUxPvNR0Mq/dcQF5BwGnG8mj6xoOAZTg8v80BjD9IwmBrfn
+	IcSNErPwtWC65ycPyHqCrBenoyA1eEQnXlMjRm+FWkuYbkpilMc30rGtDdg==
+X-Received: by 2002:a05:6830:b14:b0:866:3709:c57 with SMTP id 46e09a7af769-86683ee8102mr11240257a34.4.1798254890409;
+        Fri, 25 Dec 2026 19:14:50 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866689ddabdsm16958206a34.24.2026.12.25.19.14.47
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866689ddabdsm16958206a34.24.2026.12.25.19.14.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 19:14:48 -0800 (PST)
+        Fri, 25 Dec 2026 19:14:49 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 7.3.y 06/21] io_uring/net: cap a non-bundle multishot recv at the remaining limit
-Date: Sat, 26 Dec 2026 03:14:18 +0000
-Message-ID: <20261226031434.3144574-7-axboe@kernel.dk>
+Subject: [PATCH 7.3.y 07/21] io_uring/zcrx: reclaim returned fallback buffers before ENOMEM
+Date: Sat, 26 Dec 2026 03:14:19 +0000
+Message-ID: <20261226031434.3144574-8-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261226031434.3144574-1-axboe@kernel.dk>
 References: <20261226031434.3144574-1-axboe@kernel.dk>
@@ -101,48 +100,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+From: Juanlu Herrero <juanlu@fastmail.com>
 
-Commit 7b60ba6c09720e1c730f759b46654713fc3091ef upstream.
+Commit 86c489ce358876d47110174b2e5f637adfc0f5b5 upstream.
 
-For IORING_OP_RECV with IORING_RECV_MULTISHOT, sqe->optlen limits the
-total number of bytes the request receives. The bundle path caps each
-receive at what is left of the limit. The non-bundle path receives up
-to sqe->len bytes into the selected buffer, or up to the buffer size if
-sqe->len is 0 or larger, so the last receive can go over the limit by
-almost a whole buffer. With sqe->len 0, a limit of 100, 4096-byte
-provided buffers and 8192 bytes queued, the request posts one 4096-byte
-CQE.
+Copy fallback can return `-ENOMEM` with an empty freelist even when
+reusable buffers are queued in the refill ring.
 
-Cap the non-bundle length the same way. On a datagram socket, the
-datagram that crosses the limit is then cut at the limit and the rest
-of it is dropped, as on the bundle path.
+Drain pending returns on an allocation miss and retry once. Drop
+`alloc_lock` before draining so buffer returns can acquire it.
 
-Found, fixed and tested by Claude Code, I handled the review process.
-
-Fixes: 0ebc9a7ecf6a ("io_uring/net: Support multishot receive len cap")
-Cc: stable@vger.kernel.org # v6.17+
-Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Link: https://patch.msgid.link/20261206042127.2023162-1-hang.zhengyang1010@gmail.com
+Link: https://github.com/jlhe97/liburing/commit/0509277390db1e25a340b7b5bf5dedb158c702f3
+Fixes: 825f2764919f ("io_uring/zcrx: implement device-less mode for zcrx")
+Cc: stable@vger.kernel.org
+Suggested-by: Yedidya Feldblum <yfeldblum@meta.com>
+Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
+Link: https://patch.msgid.link/20261123-b4-zcrx-fallback-reclaim-v1-1-17e9202cbc77@fastmail.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- io_uring/net.c | 3 +++
- 1 file changed, 3 insertions(+)
+ io_uring/zcrx.c | 39 ++++++++++++++++++++++++++-------------
+ 1 file changed, 26 insertions(+), 13 deletions(-)
 
-diff --git a/io_uring/net.c b/io_uring/net.c
-index b08608877c41..7678bc8961df 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -1211,6 +1211,9 @@ static int io_recv_buf_select(struct io_kiocb *req, struct io_async_msghdr *kmsg
- 		len = arg.out_len;
- 	} else {
- 		len = sel->val;
-+		/* if mshot limited, ensure we don't go over */
-+		if (sr->flags & IORING_RECV_MSHOT_LIM)
-+			len = min_not_zero(len, sr->mshot_total_len);
+diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
+index 9ee53a458dbf..a15d13d2a326 100644
+--- a/io_uring/zcrx.c
++++ b/io_uring/zcrx.c
+@@ -1521,17 +1521,12 @@ static void zcrx_return_buffers(netmem_ref *netmems, unsigned nr)
+ 	}
+ }
  
- 		*sel = io_buffer_select(req, &len, sr->buf_group, issue_flags);
- 		if (!sel->addr)
+-static int zcrx_flush_rq(struct io_ring_ctx *ctx, struct io_zcrx_ifq *zcrx,
+-			 struct zcrx_ctrl *ctrl)
++static void io_zcrx_flush_rq(struct io_zcrx_ifq *zcrx)
+ {
+-	struct zcrx_ctrl_flush_rq *frq = &ctrl->zc_flush;
+ 	netmem_ref netmems[ZCRX_FLUSH_BATCH];
+ 	unsigned total = 0;
+ 	unsigned nr;
+ 
+-	if (!mem_is_zero(&frq->__resv, sizeof(frq->__resv)))
+-		return -EINVAL;
+-
+ 	do {
+ 		struct zcrx_rq *rq = &zcrx->rq;
+ 
+@@ -1546,7 +1541,17 @@ static int zcrx_flush_rq(struct io_ring_ctx *ctx, struct io_zcrx_ifq *zcrx,
+ 			break;
+ 		cond_resched();
+ 	} while (nr == ZCRX_FLUSH_BATCH && total < zcrx->rq.nr_entries);
++}
++
++static int zcrx_flush_rq(struct io_ring_ctx *ctx, struct io_zcrx_ifq *zcrx,
++			 struct zcrx_ctrl *ctrl)
++{
++	struct zcrx_ctrl_flush_rq *frq = &ctrl->zc_flush;
++
++	if (!mem_is_zero(&frq->__resv, sizeof(frq->__resv)))
++		return -EINVAL;
+ 
++	io_zcrx_flush_rq(zcrx);
+ 	return 0;
+ }
+ 
+@@ -1660,20 +1665,28 @@ static struct net_iov *io_alloc_fallback_niov(struct io_zcrx_ifq *ifq)
+ {
+ 	struct net_iov *niov = NULL;
+ 	unsigned area_idx;
++	bool reclaimed = false;
+ 
+ 	if (!ifq->kern_readable)
+ 		return NULL;
+ 
+-	guard(spinlock_bh)(&ifq->alloc_lock);
+-
+-	for (area_idx = 0; area_idx < ifq->nr_areas; area_idx++) {
+-		niov = zcrx_get_free_niov(ifq->areas[area_idx]);
+-		if (niov) {
+-			page_pool_fragment_netmem(net_iov_to_netmem(niov), 1);
+-			return niov;
++retry:
++	scoped_guard(spinlock_bh, &ifq->alloc_lock) {
++		for (area_idx = 0; area_idx < ifq->nr_areas; area_idx++) {
++			niov = zcrx_get_free_niov(ifq->areas[area_idx]);
++			if (niov) {
++				page_pool_fragment_netmem(net_iov_to_netmem(niov), 1);
++				return niov;
++			}
+ 		}
+ 	}
+ 
++	if (!reclaimed) {
++		io_zcrx_flush_rq(ifq);
++		reclaimed = true;
++		goto retry;
++	}
++
+ 	return NULL;
+ }
+ 
 -- 
 2.55.0
 
