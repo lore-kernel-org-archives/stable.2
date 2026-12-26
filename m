@@ -1,92 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.63.194
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798247467;
-	b=NGI3dFUSduK6arLqP4LpXhMqUUWiT4U5RV4KZ+6KnwxWyZjYei7Kqx8A05DiZjzrc69g
-	 RQwROGU+OEdS0/wfpFaGZrAWq8LLHfesQBfxDZwJ6nr/L9swjiqAHei9oeXFQ/Hf+OLsC
-	 6n8C6oJdYP/GUJ2kTaIi5fOdk3tb4iVIz6cEd5sc0XmIg7VoR2n1Q3PChSAn7F/va2CXC
-	 HiD6WviQ5KNHHiGDC42hiVEQN/InVyrFKsXpT/heUArU9ppc4rCzs1iZdTniMC40SrSbi
-	 ZHkrvp0OCQs5UURNKatXL5Cd7LR7nOkUKL4ilX50d7nmkCmGF2NoVCbTcfjygvnwdWg==
+	t=1798248880;
+	b=OhnGGicJ1pjK6BoX2ruJFX7UusqX+Rfq9g4m2A5832AmZ/qDOEqcS5MeLd2CKLk2SvN0
+	 uYEawcdMPG9A9CRBgzVgcCdfGXhSCKDKn40b9qKlV5w48NJfButcj8TqpGUcCZsQuzXWg
+	 jL7AMp4AZqgRvzqWx6slry6WS5Brw2AuJ9RauA33leH3MiJa3BaUJIU3YkCEWdBsO73Wm
+	 myPU54zSylgR3ui0whfNT0Dv13gK7iU2/A12NQm9T1HDkomjssSTftxxa1yPxmNkWbs3Z
+	 I7xKKrb+nZqPGfLFpvJES3emcMkAN/+XgFfGPFwqKWLNs4uS18hDV9Wu4hormpiYxwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798247467;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=QOWvZpeukPo39o0Sdqvwp6pd0Y6y3xKFodLuKeT+4JM=;
-	b=YjiyPtsqDOuZ0FvhyUM2Jx8Ou+G1gGO9tjkMW4GbCkv9U/N1N9sUKbL/ntAeggHRJwza
-	 3ZSXCca9Zr2upVUQwuxde3hPEP9d/2MKeU/qizOiymoQFrhw1OWoWKww/YajKOmxw0/IE
-	 ZAK9jpV8a9cu5QtWUEv+ZAPCrfRGXg8S9SUXfFdL6AcAxXMnbqxjeAUpCn3r5sYAgddbP
-	 vrxidRI+Cc6IuLWYCQGp8aYAUJhuY71WN1LTty47T4xQSwnEa5P9dDDLK4m/iwBwPyWL5
-	 BR/ZCxGNVrH5Wl4Xpea39Y0RQ0MAxpUhfvbtLBpjbMeMLSDMPPwl8wRPTY0YvnQ9k9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798248880;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
+	 X-OQ-MSGID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VdqAFmkYptCrbUQ8IueEF1Mlst1cUUpqO/NllBDMa2A=;
+	b=pi1SRhhJHUnhmhtx/QpjQpH0iN+EwfTSad9YUt7wfLKeQ8IwwQC10btsHbxvoPMcKGY0
+	 YEG5qHqmTVfU4AqdxAg7/4P5TdYFjbaGjEpmiTeGxUkh8SgDExLxP8ebEKQkgM38tFz+k
+	 YhQbxoui7HtUfjQfX+RAV3FjvLtb8Qckwo350a8z3g2tPhG/9cohK/H+XDM4UfenuKEVl
+	 Oono6lMfXIuUWF07jQvwKZxyPorjPWfLJh4SOnnrffs4yP6eyIbZ6dPoueP+35SX3tjW8
+	 XyOf/X5xi3EoBh0ww2PECL1DyltgqHnfvzxHy4ffgbPah9jK9ImqQYgxVUhE9kIQIUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="oLDmj/rd";
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=IQli9gfV;
+	arc=none smtp.remote-ip=162.62.63.194
+Received: from out162-62-63-194.mail.qq.com (out162-62-63-194.mail.qq.com [162.62.63.194])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2996E606A31F
-	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 01:11:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2996E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBCD0606A31F
+	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 01:34:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBCD0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oLDmj/rd
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38ab58f2d41so8761617eec.0
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 17:11:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798247466; x=1798852266; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QOWvZpeukPo39o0Sdqvwp6pd0Y6y3xKFodLuKeT+4JM=;
-        b=oLDmj/rdxSbpvrq2cq8QZuVW9it7al/8+nNohOGRmd6UsSsvBQ40aqSoD7meS1q2ZH
-         8hHC6AlIlpE8Ku0If3OcSiYh/gRHS7mZhMWPKPoK4oUIFLE3celH64Pn6RefgnhUtnQB
-         KZpc93BjeHgj5Eyqk+CUtOU87UkbA5fauvIEXxPz/7JyH6zjrBaDIJ4tbVnlTPmwHNdQ
-         wb1Ed43mDLWkT4+0fFCTld2H3P3WSfRyKwoUsYCoLOAQo1e0viGisw0J3AMtYOqMndMO
-         KK/yEvrUYfDekqFgeMIMgoPWAa40E4lxlUHbHj811aJgoj5lTQBryKstptrm1VqY0ByO
-         +EHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798247466; x=1798852266;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QOWvZpeukPo39o0Sdqvwp6pd0Y6y3xKFodLuKeT+4JM=;
-        b=XFnxiy/b6TC8W/cG8rakT+cO6saAzc4KgMcam0Mqphd6ZwDgdLvqYj/wQvB5PtGlYl
-         xRt6fynEgL8ss0UXR3vNXUrK1HnVjGxiAJHepcwTDEA08Ws9yyfyOr8wqWnPqJKJi5JX
-         O3ZVeD6FxOhmHwJqysMk3uQhB05+uRH4SxfDnHvmFAapiJr6zrJK5LN9BrPDzUePJi+Q
-         BKG1zFO6kdJsbrIGRJhLwhBbK+0Zo62p/KBSv7DJPVkyU9RWoLfPUwicIZE6O6lS7JrK
-         QuEALv7OQU0Ri9+WpP1UipDGWDnZ/0N2hiq321tsD1YWlyRJXoJRKp3/ZQodIhovy8PR
-         CQDw==
-X-Forwarded-Encrypted: i=1; AL+hErGYQkFY9YmxDnqWaS+tQ1XrLaux6Nld1yHtLX+PkIuFolLBU7RbUvKs+AEOOp0Ku8Qo9MPmrKI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJvVSQ3jse+wpozQijwcBdnkw6LGmiS8I5h9f94Jk93s+CgxwE
-	D6J+ekOp/U8eRolYffHobftE624IjVtn8un9MufxNF46vwXg5TGGjD6vlFeoOLg2/g1z
-X-Gm-Gg: AZFdTZciLKE93iR4yXOelS9fhhhXiobbnchdAt8EYKSJqmkshP9ZYoSj7tipBRlE5aa
-	WqeX+tQEf4nhSoT83eCU+EKHDK7ermqMVa859l9AXAp6mdePDM3fJFaIXOHIOygpSEJ2A+V/Tvg
-	z8Bhbvxv4pcBilji9+/iFWJdpu9t46TmDXCq/97Vj6+LnqjrO4VWBj92KO2Fj/hUEZtFpX79H32
-	7yCxeBatVL+pM0hVVyOYofyPoo8k09RO4gbDPx0rPWG8itLO8idT3x83feySRF6mF7MFU6m7cWJ
-	p37vZfETl24vmKroS7OAhvl6SbcK7XAU7sZXjKoOAGbQS/UX66gAwjKBjEKI1dZZf/8kr5kEMDE
-	N/cR9u8fRH1++Ci5xaN0B3PB8TN0soH7gCW/cAKC/BcGsnQC6mx5tniKemvVb8NK1oBb2GWALOp
-	p4Ot5v75KNzSPp7iVZH+J2lwKLm7PpmFXGsfONwXP+rFUe5YEl3YCvp0FxTxgIL5k/ptBPypVKH
-	+aSyudH2H7wxDb9PF/NR3i6Y4ox8Rq5lapwWyTa5Qfrr3P1knxj11BULT+hb22a8zc522IjM99v
-	HkTg0GjGxWSuTKP9NVmvKJ7zOzr/XLlDaqk0WTu6o0hAgA==
-X-Received: by 2002:a05:7300:80d0:b0:38d:9b2:6eb4 with SMTP id 5a478bee46e88-38d09b2715fmr14550428eec.1.1798247466193;
-        Fri, 25 Dec 2026 17:11:06 -0800 (PST)
-Received: from [127.0.0.1] ([144.90.86.40])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d15cbd6dcsm24333931eec.5.2026.12.25.17.11.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 17:11:05 -0800 (PST)
-From: Ibrahim Zein <zeroxjacks@gmail.com>
-To: gregkh@linuxfoundation.org
-Cc: linux-usb@vger.kernel.org, Neill Kapron <nkapron@google.com>, stable@vger.kernel.org, Rohith Kollalsi <rohithkollalsi@google.com>
-Subject: [PATCH v7 4/4] usb: gadget: f_printer: report the disconnect to pollers
-Date: Sat, 26 Dec 2026 03:10:53 +0200
-Message-ID: <1798247453.5906-5-zeroxjacks@gmail.com>
-In-Reply-To: <1798247453.2630-1-zeroxjacks@gmail.com>
-References: <1798247453.2630-1-zeroxjacks@gmail.com>
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=IQli9gfV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798248874; bh=VdqAFmkYptCrbUQ8IueEF1Mlst1cUUpqO/NllBDMa2A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=IQli9gfVwWVxbelj7BCJ8NRFE8Jt5eHQDkhVenWA+tAQIfoQSQYIeb29BzidAGrKD
+	 rJ4RumHXVSvYnrYs3KvaihKuz8v/ljbbN/7kQN3ai0ZjWB9jBXSfa0PvxS22kFB3F1
+	 sQmuqNhPZ9GCmeJyHzx0h6a7Dsi+/wYJ4m4H/V5M=
+Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 896B526C; Sat, 26 Dec 2026 09:34:22 +0800
+X-QQ-mid: xmsmtpt1798248862tp7mkdvnc
+Message-ID: <tencent_E1857CE0A7D1F65A624EABDDB175F32A7C09@qq.com>
+X-QQ-XMAILINFO: OZMlMiGBv3y9P2KjeZZRgu/GlAPs7jyj0HG/h83PCE100UA7zV1pi7rvB3Or23
+	 hLBtmso/PiRycQEKxYXBibigMm/OY5SE1CDAEEKhu6f5PwHGLpRDMZ2nm676Lb3mpRRRzyH9B6zA
+	 0e7ixqxopcrEqwuUBiVPfN/MlA4XfgW1lOKpGpRJe8N4pGuimXmbJM1pEFMC43NWMiHc8z5kWnY7
+	 YJxS7lUeU6HxSxbVZVv4n2+wVz1SVG0lo8YYda6P6bxeozn0FxUM7nH5Lc1XXFiglCCW2DbmWw8i
+	 ez6djIDDnJotblt1OnyYMgok9RN+h66YQzUMbz9JNX+m91F0irZ0GPCdFhV2tv1s8SF403KV6/Up
+	 ydTpO/tOki82llwOica6Rj1kr9aX0QFgwjPiTqrUQo7ZA9G99iTbfJ+Klbh9v9Bf1kgGg1iVuNc8
+	 oQXs166F1bEk0moei0rL09mWfR6YpPyBdHyZCfMOMAf2jR1uAqbr+7HKmo+mvyftrbeHLCGAdysS
+	 kHoBtJb5LspnXjPURcUwwqIM+Tgd1kAI82hbhbATH568wXXB3Ga/T+lu8ZaPfdUIvUg7GWllPSqp
+	 Mp0rbQbvSGEGfy+YewNQypfu+Q1CuwqD0DdtqIBxR6xC/d3NGO++bfVbpiAsFq5+HAnlvLAqfMds
+	 VXx+NFe+N3pvD7N7bAlDelP7sKO5Tnz89+4B1mI7gIwwzqQ+7kyQVF3NJn7TdIgHBKr0h29o1WWf
+	 lIEGnoa0XmT+1qZI3CnpomQA+jI0vS9NDbYRT0Rn2pIgkvMjUm7I/whOWomWVAimJvOU11nW+t8B
+	 NKttoqsEMfyeALDWqoS1uutM62WN94lpxw9iyykT/HXVNT65mCjKx5OukjXa9afJ4kxS+dvup/KB
+	 aDJe8B2gVhYmApESrwRnMplPv/9EMngqrriHL+u2wEvTXPJYh0eiMMVYcZx7ir/U/iTL3dU+vOu0
+	 v2Erfn0aBu5mdLTTypou7EFmYdSgfO1E/C3SN7A2l2CQpAh+ASBpf57hO8E/i0GCjiCAOS40ZwF5
+	 E09mqUluBT6pUY4FaEs0uXasjcFySk4ZCGyhZpeiJhnR4gUugCEuUi5T9GKmxED2yQE19pwPl7/x
+	 O6teED
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-USESPAMBG: true
+From: Jingyi Sun <1045704958@qq.com>
+To: Brian Mak <brian@bmak.me>
+Cc: Pavee Zheng <pavee.zheng@gmail.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	David Hildenbrand <david@kernel.org>,
+	linux-riscv@lists.infradead.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Jingyi Sun <1045704958@qq.com>
+Subject: Re: [PATCH RESEND] riscv: mm: make pud_leaf() only care about the leaf bits
+Date: Sat, 26 Dec 2026 09:34:16 +0800
+X-OQ-MSGID: <20261226013416.31068-1-1045704958@qq.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <ay10-UVMJblwp4hf@bmak.me>
+References: <ay10-UVMJblwp4hf@bmak.me>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,86 +90,39 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-printer_poll() tests dev->interface before it registers with poll_wait(),
-and the status it returns after that is built from the lists alone.  If
-the interface goes away in between, with dev->lock dropped, this call
-returns EPOLLOUT or EPOLLIN for a device that is gone, and the write or
-read that follows fails with -ENODEV.  Test dev->interface again under
-dev->lock before returning the status, so that this call reports the
-disconnect the way the first test does.
+Hi Brian, Pavee,
 
-This does not change what a caller that is already asleep in poll(2)
-sees.  The endpoint disable completes the queued requests with
--ESHUTDOWN, rx_complete() wakes the queue, and the next call to
-printer_poll() catches the disconnect at its first test.  What changes
-is the status of the call that was running when the interface went away.
+Thanks for pointing out Pavee's series!
 
-Use wake_up_interruptible_all() for the two wakes as well.  The fd can
-be duplicated and added to more than one epoll instance with
-EPOLLEXCLUSIVE, and wake_up_interruptible() passes nr_exclusive = 1, so
-__wake_up_common() stops after the first exclusive waiter and leaves the
-other epoll instances asleep on a device that is gone.
+I took a closer look at [1] and agree that Pavee's series addresses the
+problem more broadly -- in addition to the change_huge_pud()/zap_pud_range()
+PROT_NONE PUD failure we reproduced on a 1G VFIO BAR, it also covers the
+1 GiB HugeTLB FOLL_FORCE livelock and wires pud_protnone() into GUP/HMM.
 
-Fixes: 7f2ca14d2f9b ("usb: gadget: function: printer: Interface is disabled and returns error")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ibrahim Zein <zeroxjacks@gmail.com>
----
- drivers/usb/gadget/function/f_printer.c | 29 +++++++++++++++++++------
- 1 file changed, 22 insertions(+), 7 deletions(-)
+Looking closely at Patch 4/5 also reminded me of an edge case in my
+standalone patch: on riscv with CONFIG_MEM_SOFT_DIRTY (SVRSW60T59B),
+_PAGE_SWP_SOFT_DIRTY borrows _PAGE_EXEC (bit 3, which is inside
+_PAGE_LEAF), so checking bare (pud_val(pud) & _PAGE_LEAF) without gating
+on (_PAGE_PRESENT | _PAGE_PROT_NONE) would misclassify a soft-dirty
+non-present PUD swap entry as a leaf.
 
-diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
-index defcff3..5be5e1b 100644
---- a/drivers/usb/gadget/function/f_printer.c
-+++ b/drivers/usb/gadget/function/f_printer.c
-@@ -806,12 +806,23 @@ printer_poll(struct file *fd, poll_table *wait)
- 	poll_wait(fd, &dev->tx_wait, wait);
- 
- 	spin_lock_irqsave(&dev->lock, flags);
--	if (likely(!list_empty(&dev->tx_reqs)))
--		status |= EPOLLOUT | EPOLLWRNORM;
- 
--	if (likely(dev->current_rx_bytes) ||
--			likely(!list_empty(&dev->rx_buffers)))
--		status |= EPOLLIN | EPOLLRDNORM;
-+	/*
-+	 * The interface can go away between the check above and this point,
-+	 * with dev->lock dropped, so the status built here can describe a
-+	 * device that is gone.  Test dev->interface again before returning
-+	 * it, and report the disconnect the way the check above does.
-+	 */
-+	if (READ_ONCE(dev->interface) < 0) {
-+		status = EPOLLERR | EPOLLHUP;
-+	} else {
-+		if (likely(!list_empty(&dev->tx_reqs)))
-+			status |= EPOLLOUT | EPOLLWRNORM;
-+
-+		if (likely(dev->current_rx_bytes) ||
-+				likely(!list_empty(&dev->rx_buffers)))
-+			status |= EPOLLIN | EPOLLRDNORM;
-+	}
- 
- 	spin_unlock_irqrestore(&dev->lock, flags);
- 
-@@ -943,9 +954,13 @@ static void printer_reset_interface(struct printer_dev *dev)
- 	 * run.  Wake them even when the interface was already down: a
- 	 * SET_INTERFACE that could not bring it back leaves it down with a
- 	 * waiter asleep, and that waiter still has to leave.
-+	 *
-+	 * The fd can be in more than one epoll instance registered with
-+	 * EPOLLEXCLUSIVE, and a plain wake_up_interruptible() stops after the
-+	 * first exclusive waiter, so wake every waiter.
- 	 */
--	wake_up_interruptible(&dev->rx_wait);
--	wake_up_interruptible(&dev->tx_wait);
-+	wake_up_interruptible_all(&dev->rx_wait);
-+	wake_up_interruptible_all(&dev->tx_wait);
- }
- 
- /* Change our operational Interface. */
--- 
-2.34.1
+At the same time, note that with Patch 4/5 making pud_present() return
+true for _PAGE_PROT_NONE, mm/memory.c:follow_pfnmap_start() currently
+checks pud_present() and pud_leaf() without rejecting pud_protnone() (as
+also flagged by sashiko-bot on Patch 4/5). That path directly intersects
+with VM_PFNMAP 1G BAR mappings revoked via mprotect(PROT_NONE).
 
+Since fixing the full pud_present()/pud_protnone() contract cleanly is
+better long-term, I am happy to hold/drop my standalone patch in favor of
+Pavee's series once the follow_pfnmap_start() PROT_NONE check is addressed
+(after the holiday freeze). I already have a QEMU riscv64 Sv57 + ivshmem
+VFIO 1G BAR reproducer set up and would be glad to test v2 of Pavee's
+series against it and provide a Tested-by.
+
+[1] https://lore.kernel.org/all/20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com/
+
+Best regards,
+Jingyi Sun
 
