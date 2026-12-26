@@ -1,91 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798254938;
-	b=v/L5gop6aSevuJ8uu0L0K2IxlMggvO4uxnqCfWQQx9mc0a+JeX+X4oDBWYuOEi46oYvu
-	 D5nqkJcOBE6SPqiVdkYA5XHT4zyDO/GxqE5Gh1tskfqx6jOro5u+gSqbY0wp7aOX9fy72
-	 ZnJ/ySufoPwKAIpsjBVLlgRJKN1QCyJviVgCZG+K3xagXKWdehh545tZQxpyiAVtuqaTU
-	 bOi6AWZ3y5BqCKbwEdSJ+0E4rjr0+fcFSbO7B7IkjGD3WEx4+5TvF5I5XRd2LL+Ztlyiy
-	 V3w6svCpds6SC8m8jKwhtVtQYaZP8sXZO1dxclOfvTbtADhQUjTGFwxAoU9CqXlSbOg==
+	t=1798254941;
+	b=C6tDk6A+bTNPfqIFutr08BQrF8635WjbgOVvegM5nVVjcDJWNoAzIPolxuZnmB+e5Gxn
+	 N2jftd+SPaUWTisFs5YHE1Zeuvxc7EqFIBidqDhmi2yQBnF7F8ddj60kF/0SNzkTyB7OB
+	 KzMzaUJzzG6Ljxic5xQa+LAYpTnWFYvqsFcyGDi5oVdHK1QzhphSxVcK8GY2+JmZi78ip
+	 5gE0SVZDCeGqwNaUEZ+HFNYHmAacyCfJ55sNYWelDgTrI5q2TGkVLdgKJ60GcVInZHc2r
+	 GtSGrqJcp8Cgwedg3cZGXK8U+DECgrbJ7HhZtapbCVbg2xFTPqp+SCMMxL+IVHgxB8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798254938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798254941;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=1cDpWGE8o5PGL90z8x8ei6Bi3lluDZGOiNRHdlOEMdY=;
-	b=wa/p//C50vfnmLmY4rDk9+k2ZVJ0deCQlvtDBACj5aTYtGoj4qIrNJPzhytsXjqCnFD2
-	 OemQe0I1GiXvuuV3EtK/ocHmBeL4bd+PCSD5XfyVVZ/U5J8FZ+GCBtt8fTQhoh1AFruYN
-	 Yl/H/DqVDZIJ4R5Wobu0FKq+ozygbbWZOI+LVCTqkd5WK3HPs60MMb91y9MpkJYXEEMcO
-	 ZyspRNGEMsP8hhYb2X3QxIba6cn1XcboTEfaNJEwL2KyHZLzrYNFWCA8RAqhuO1IfG+IO
-	 gVJj5iM6HW6fsFZ7/VqNNs4g49mfVDyyJF1DRLjW6bu+YdV6/tazG1ogw7tA5PDdZnA==
+	bh=nn0No0OO0jNUMv9iQbP8MvyNAhvSMWy11XNFYl625To=;
+	b=sMLD2E+ugFcGuzCFe1j/ldzhKCOcI5//LUh0STwmpUfyggOk6nEAFFCcUFAPpcXLg1+v
+	 Pp7bkDHMyUQI1J2DMX/Me9pUHEGkM5GtT8P6IUv0CzXeGwfgNRBIn1vK3a0IYPcG7D2ct
+	 pLKBFqiijIGeMOpCZyJwAtPALsD8WRNMJoDuae9oF/G1vriI88o52tJUX6+r045cfmqUa
+	 wnIEyEfPC3R9yxnaT9ZnJ0ks7KVdrELj5LVpmx/VNie5zMioAiyIulWCJE8+XDka+iKEc
+	 eVaAeSxqLvX+k9bhnrUosMy0NYr3QPeeg18Jt7gd/xqX2sBuGRylOUOli//Hds5xr5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=C30SzxJX;
-	arc=none smtp.remote-ip=209.85.167.177
-Received: from mail-oi1-f177.google.com (mail-oi1-f177.google.com [209.85.167.177])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=rqor+Ai+;
+	arc=none smtp.remote-ip=209.85.210.43
+Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67056606A31F
-	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 03:15:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67056606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3AB4606A31F
+	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 03:15:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3AB4606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=C30SzxJX
-Received: by mail-oi1-f177.google.com with SMTP id 5614622812f47-55650fe1f0dso2283220b6e.2
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:15:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=rqor+Ai+
+Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-86579a5c818so2653161a34.2
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:15:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798254937; x=1798859737; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1798254940; x=1798859740; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1cDpWGE8o5PGL90z8x8ei6Bi3lluDZGOiNRHdlOEMdY=;
-        b=C30SzxJXSTvsWW6cvl+/sYPybomhj/UFtO1FRt3AZoqTUZ7Ksry0ZegilQyn05ZOg1
-         xG0Vf52PFFhyViVrAR+lUQgfRfuhqI/70B+YnzAa6rKn/7/7FMcldSfbPpNS3uTJEne4
-         iPfvpDYZ2ePNPZp4+/aL1QCRUPgDOKAQdMdBGAnH2cW0FsVxfnzDsjzpflkvDwj8UyQN
-         CQ8PCTtQh4Er1PL0gboeJeK+7hBJ7hXsu93okSj1IBt5TbFp2m6b/kNswXvqpjUjjXq5
-         TCzvm3502GmcuvOhl4dM2IRbPf91WMMi8VXbQ8fWFJTOMrCw5qFBzxFop2cdTwRwntPo
-         0gyA==
+        bh=nn0No0OO0jNUMv9iQbP8MvyNAhvSMWy11XNFYl625To=;
+        b=rqor+Ai+mnRAhJ3cBZCZh0ELYzm69FxBJyXF5OQMek3r4SddjntrrBdp45a7Se7+z1
+         Bbh/GSnCCwju8HSdwOJ4vF/OJG02G3TosDlg3HcjUkbpLDGnRV/3PF3Bm8cP6CiRrj1q
+         1F6vO0Zi4iNJ29Bf5/HAlfc+l0yA/hy39zkJlgeRhKUS73JTQTbRs/q8ZmiMpqjYkc2j
+         qnjtE33+0IFMUiRuBoycpDJyMrgmeZZH1gRKt1+2qNQCaHuDFno12WmTWj9dgUP8HBBp
+         FSpRnAnNdzVpBDLcVHeo330C/YvwZkAOVATldCioM1oIHqTJvtz8HZsWQYVWBJKxSO8c
+         NFEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798254937; x=1798859737;
+        d=1e100.net; s=20260707; t=1798254940; x=1798859740;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1cDpWGE8o5PGL90z8x8ei6Bi3lluDZGOiNRHdlOEMdY=;
-        b=EzJvPTDGzCxEnHhD0VPqj+43iz68JDcxb1j8wGaMkZcl4eHk3qWr0vCtY7JXFv7u/5
-         ttQ0qzXe1USgWh+oOf0+M8me+qjPWUuFw14Cz03aDFzxAhpGM9WeC73rVora5udwasPi
-         HrZ9tC41/VkBGtIYg+jDZZRKp8hbzNYssc9tAYgIFDG1huT4JHPUyfcKYhanMBtrjDcp
-         DuD4zwB3zrMZa1biFLpw5MVv4SyK+pvc65Rqm2qHbGsmWVQNaI7+XW222lSVAKXBONOM
-         WgA/mYeXxNPwUU2IrOV2nOwCpakqBud2uFx2oWR4+ouEFsaVclQ9SbaD57vaAUDvcp8I
-         x4OA==
-X-Gm-Message-State: AB4q+uGIiIX+GMzOYvIS47hqtQSUyb8w9Hn9DVSERgUctOv80K1lqIkN
-	/gT/jKXWfi9REHZYued6TIsRbaYqGK4XP8/hXASdhzGkCiyToZ5fjzjUrotP1Nn3SxxDlUFLNlx
-	8+SnHk6k=
-X-Gm-Gg: AZFdTZeJyhHOkVQXeaz24h59bjpMAmWRBe0+nCGZvBU/mtjRhVZmnXQKt5UVoeAjcP2
-	YSknnZUx77ZedtJJDoQfGMpGuve2+Q80BAd6ZtR2vp8PFKj7UaufBFjR3Uv64AzuKdqc5LBmecr
-	1T7paY3LzxZTJ4DOO8d2XXXJDMrBgD2j883uhG38KA+ahOP1zCMyTqPcSRLYvmSPzkz5C6wRfzI
-	egWfv8yzG0IvrbO7dKGgtzRr4J7yqceN+W0wii435SjBjG0ddfZ8XX+0Who+mUyppI0m6eLAKpq
-	AraUOt4dxFJXiefQcSwQUoj5Kcumqxy8YkHN1qLkt6coX+n7bu1LHybJB/J8mWr14Dy4xLtqTA6
-	MFoLX4RL63RI1AtthFcoXk+plz5Zen3y/WwedvVD/+xnGDaM6ldS3vGXDf6FGsrBMrIVAtb2iEP
-	t6kh9NgCUwrY+4nEUnkkD6P4c5IDYFhPKsyUmm2uOnNwNZCmbHe3NU00TplpEJUUPvkM0Xb6p8O
-	ksCW9hDvnsmnElHiuSGnxJwZkk+MhfwJ75ALIqwxTwz4E7G9VqVH4Fh3R3/zkZOKocaL2A2sIKM
-	9SHxnuLntsTsTW1LkikBId6Y0NID9auRNcJn7C25svR0zavgVsNZWT2bCqZkOZvmww+GT3kRwRM
-	L3GtXzEYRYXh3Vt2lFgkGgokoL5e24jXQ1704PpwrSncr4THHdFzMeQfRkQ==
-X-Received: by 2002:a05:6808:2389:b0:586:9258:74e5 with SMTP id 5614622812f47-5899d8b531amr11250276b6e.56.1798254937406;
-        Fri, 25 Dec 2026 19:15:37 -0800 (PST)
+        bh=nn0No0OO0jNUMv9iQbP8MvyNAhvSMWy11XNFYl625To=;
+        b=pWyBc+EzcWMvqK+3HO2oA9s6k5j5yJNaPjd0mAcIQzQbR+/pcMUc326fc2L82bk6Gi
+         mROtMu3cTvZbFrvz+vSAcl8vDcqEUhqvLEnYIcdhiQrnD7ZuByx65wS40+k36sWKoE18
+         DT8CQVifp+EnwKDje/IuAZLAucuCxKc4shiX2xgGOg1rt3jXKe0b2imtnR5a84C4lqPI
+         dIlq0LYq8UEoaQbn58h7AUMl1Uw577+jXz/t19FVTuHPJjVjnnDikl7/F2qk96XsCj96
+         FZ9uV5dURrpBTyYxEcjdDlpKYLOHuuLOLyslNfnLtFZo5TARqeRLHc4nxpcS/DE8XzQp
+         0Fag==
+X-Gm-Message-State: AB4q+uH0eWOfYlYnd0wzWV4wT+1PaSG3mc1JcUNVLmpQICI+TrhOQK9q
+	AAgSRRwORu3CZMMg4/MUOGu9cWFbWLPgEMaazagO7kAetMaogdf5w343hCZuH3S+pYVXPW20kYp
+	AIYuKbWo=
+X-Gm-Gg: AZFdTZfeiNQQyVLRW+2Ze6nNcB7/H+PFZAlEvLKLnGGBOhUqPqBvnI9lNTD3341M34h
+	LzNHH0Aq8/tja9wpU11Uv4myk88+nmvMllIzU8tx3j76Go9Gi6gjfOfBhaYQCXeZw1ub97EzxV1
+	vhNEmCmm8zxQkCoIxR89UcqWPYV9HQY/OJxz9sA25v6YIKhPywRnxMTThZt98Q5AdtRjQEORQjB
+	RnQlHuup2AlNOT4eTmf2jE98cJYCzl3BYeYVcZ+gR1ZV4kVvQz+4UCPmQXiAXq8M2JqQ0jisnLa
+	urdZB8+n3GBaxzm6QqUd1MQEGGuTx2xpUL4XOTQeCuF7Z5WdwG6ka3Zk+rkmZ7gReVQyWUzWh6q
+	Qyjexa1OQgY0L4xd9Swj9YzXshhJXmYuGS+cybL9p8KAZGJNVQVKPETfDJHk7ZRh/ODqES64VsA
+	krgMxVyZ7fKepfe3+ens2mBum+w3B29uZiAr94H1tV9r6hC1YoJ9WOtLI5ZyrTMWvQrBybHGSQy
+	eC1IhaGoX0SDdoZDNU61w8SBEHT4R75L1Nyf+RyGp1k+ifMgnzUF2awHmEohna4ypYEqdmRPWTi
+	sxnHXu7x6dGcjkH8J1jLtSwvfVBIgqV7Ji8JdmOdpGmbj1RkOac3U2kf8yPNSF6i0vIcUXE7NE4
+	JBNqGOfy70uhMdvi0q7CL83w4Og/C5ylITghX7hDo59v6AmNKwUVq4s/zp2B0iKPXNMlvORY3sD
+	hNpyA=
+X-Received: by 2002:a05:6808:1909:b0:572:e8bb:4f51 with SMTP id 5614622812f47-589a3973342mr12626123b6e.56.1798254939730;
+        Fri, 25 Dec 2026 19:15:39 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-528f7acbbb8sm770588fac.1.2026.12.25.19.15.35
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-528f7acbbb8sm770588fac.1.2026.12.25.19.15.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 19:15:36 -0800 (PST)
+        Fri, 25 Dec 2026 19:15:38 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 6.18.y 06/17] io_uring/napi: use ktime_get() to avoid 32-bit overflow in busy polling
-Date: Sat, 26 Dec 2026 03:15:08 +0000
-Message-ID: <20261226031519.3145372-7-axboe@kernel.dk>
+Subject: [PATCH 6.18.y 07/17] io_uring: avoid 32-bit overflow of min_wait_usec in io_get_ext_arg()
+Date: Sat, 26 Dec 2026 03:15:09 +0000
+Message-ID: <20261226031519.3145372-8-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261226031519.3145372-1-axboe@kernel.dk>
 References: <20261226031519.3145372-1-axboe@kernel.dk>
@@ -102,84 +103,56 @@ Content-Transfer-Encoding: 8bit
 
 From: Jingyi Sun <1045704958@qq.com>
 
-Commit 2428ce5997072fa7161ca4176c4d87dee1dc7cdf upstream.
+Commit ffec39621f40c5a13e94e504f80e515ed4ada6f2 upstream.
 
-In io_uring/napi.c, net_to_ktime() converts the unsigned long value
-returned by busy_loop_current_time() back into a ktime_t via:
+In io_get_ext_arg(), min_wait_usec is a __u32 value supplied from user
+space and NSEC_PER_USEC is 1000L.  On 32-bit architectures where long is
+32 bits, multiplying min_wait_usec by NSEC_PER_USEC is evaluated in
+32-bit arithmetic before widening to ktime_t (s64).
 
-    return ns_to_ktime(t << 10);
+For any min_wait_usec >= 4294968 (~4.295 seconds), the product silently
+wraps modulo 2^32.  For example, passing min_wait_usec = 4295000 with
+ts = NULL on an unmodified 32-bit ARM kernel wraps min_time to 32704 ns
+and causes io_uring_enter() to return -ETIME after ~1 ms instead of
+waiting ~4295 ms (verified on QEMU arm vs arm64: 1 ms vs 4298 ms).
 
-On 32-bit architectures, unsigned long is 32 bits wide, so `t << 10`
-truncates the top 10 bits of `t` and wraps back to 0 every 2^32 ns
-(~4.29 seconds). Meanwhile, io_napi_blocking_busy_loop() computes the
-absolute 64-bit deadline:
+Use us_to_ktime(), which widens the microsecond argument to u64 before
+multiplying by NSEC_PER_USEC, in both the registered-wait and normal
+ext_arg paths.
 
-    iowq->napi_busy_poll_end = ktime_add(now, iowq->napi_busy_poll_dt);
-
-Because ktime_t is 64-bit, whenever `now + napi_busy_poll_dt` crosses
-the 2^32 ns boundary, `napi_busy_poll_end` exceeds 0xfffffc00 while
-net_to_ktime(busy_loop_current_time()) can never exceed 0xfffffc00.
-As a result, io_napi_busy_loop_timeout() permanently returns false,
-causing io_napi_blocking_busy_loop() to spin indefinitely inside its
-RCU read-side critical section until a signal or work arrives.
-
-Even with a 64-bit cast `(u64)t << 10`, busy_loop_current_time() itself
-truncates to 32-bit unsigned long and would still wrap every ~73 minutes
-on 32-bit kernels. Since net_to_ktime() is now only called on
-busy_loop_current_time() (which derives from ktime_get_ns()), remove
-net_to_ktime() and call ktime_get() directly.
-
-Verified on QEMU ARM32 (multi_v7): across the 4.29s boundary
-(t_before=0x3fff00 -> now=4294705152 ns, dt=200000 ns,
-end=4294905152 ns), net_to_ktime(0x400100) wrapped to 262144 ns with
-ktime_after() == 0; with ktime_get(), io_napi_busy_loop_timeout()
-reliably expires past 4.29s and matches ARM64.
-
-Fixes: 342b2e395d5f ("io_uring/napi: use ktime in busy polling")
 Cc: stable@vger.kernel.org
+Fixes: 7ed9e09e2d13 ("io_uring: wire up min batch wake timeout")
+Fixes: aa00f67adc2c ("io_uring: add support for fixed wait regions")
 Signed-off-by: Jingyi Sun <1045704958@qq.com>
-Link: https://patch.msgid.link/tencent_7E0A0621177867B4CA1680D37BF741DDE607@qq.com
+Reviewed-by: Li Zetao <lizetao1@huawei.com>
+Link: https://patch.msgid.link/tencent_7BF8BA57151B424BF0CC689D2D57A7E7EE08@qq.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- io_uring/napi.c | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ io_uring/io_uring.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/io_uring/napi.c b/io_uring/napi.c
-index 46f5854f05ef..fc3b0d5d260e 100644
---- a/io_uring/napi.c
-+++ b/io_uring/napi.c
-@@ -32,12 +32,6 @@ static struct io_napi_entry *io_napi_hash_find(struct hlist_head *hash_list,
- 	return NULL;
- }
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index b7877d43d027..55e9c5eb9791 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -3400,7 +3400,7 @@ static int io_get_ext_arg(struct io_ring_ctx *ctx, unsigned flags,
  
--static inline ktime_t net_to_ktime(unsigned long t)
--{
--	/* napi approximating usecs, reverse busy_loop_current_time */
--	return ns_to_ktime(t << 10);
--}
--
- int __io_napi_add_id(struct io_ring_ctx *ctx, unsigned int napi_id)
- {
- 	struct hlist_head *hash_list;
-@@ -132,8 +126,7 @@ static inline bool io_napi_busy_loop_timeout(struct io_wait_queue *iowq)
- {
- 	if (!iowq->napi_busy_poll_dt)
- 		return true;
--	return ktime_after(net_to_ktime(busy_loop_current_time()),
--			   iowq->napi_busy_poll_end);
-+	return ktime_after(ktime_get(), iowq->napi_busy_poll_end);
- }
- 
- /* Uses an absolute deadline, so the napi loop can be re-entered */
-@@ -199,7 +192,7 @@ __io_napi_do_busy_loop(struct io_ring_ctx *ctx,
- static void io_napi_blocking_busy_loop(struct io_ring_ctx *ctx,
- 				       struct io_wait_queue *iowq)
- {
--	ktime_t now = net_to_ktime(busy_loop_current_time());
-+	ktime_t now = ktime_get();
- 	bool (*loop_end)(void *, unsigned long) = NULL;
- 	void *loop_end_arg = NULL;
- 	bool is_stale = false;
+ 		if (w->flags & ~IORING_REG_WAIT_TS)
+ 			return -EINVAL;
+-		ext_arg->min_time = READ_ONCE(w->min_wait_usec) * NSEC_PER_USEC;
++		ext_arg->min_time = us_to_ktime(READ_ONCE(w->min_wait_usec));
+ 		ext_arg->sig = u64_to_user_ptr(READ_ONCE(w->sigmask));
+ 		ext_arg->argsz = READ_ONCE(w->sigmask_sz);
+ 		if (w->flags & IORING_REG_WAIT_TS) {
+@@ -3429,7 +3429,7 @@ static int io_get_ext_arg(struct io_ring_ctx *ctx, unsigned flags,
+ 	if (copy_from_user(&arg, uarg, sizeof(arg)))
+ 		return -EFAULT;
+ #endif
+-	ext_arg->min_time = arg.min_wait_usec * NSEC_PER_USEC;
++	ext_arg->min_time = us_to_ktime(arg.min_wait_usec);
+ 	ext_arg->sig = u64_to_user_ptr(arg.sigmask);
+ 	ext_arg->argsz = arg.sigmask_sz;
+ 	if (arg.ts) {
 -- 
 2.55.0
 
