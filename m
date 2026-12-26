@@ -1,90 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798297232;
-	b=4ZUtnZgeYTiVF0wdD4XBeFqiw3evdWKjS0kn/Tune9YZnRrgYFSHq8jHoyNinvh7/q6N
-	 jtz56xSllpMxZCx+MRr3dTqoN5Y0/uBU6eQmPrW+DuTdf830UJB4Nf57fjIU0IMSy978Z
-	 MkxR1x4SYDGf7QXzHE0mcl0xxYz+lix1/USXKazWv5PpAk38HclahgNmUHwIeMVGrPGsi
-	 EIHrlfosjXvqsrpEcrHxQeUXBDFawuPU63WnGAVrARo2JZcBBtJyWEWxMvPwi0ls/94oN
-	 T5NTq9ezrMDr/4qor5fGGdQX/Rv6JoSiJ4lALjzNfoL7rrnGjUEfyx4OL8KSzsbIEIw==
+	t=1798298732;
+	b=2i4Fz/6HqD/C0PLpV76UNeGfH7wAmAW8/KpUdBPJM9OpSfmaBvI5Kd09NUbILW/onwno
+	 Hv0N3xNezUoUcQUZoDmnYyUYWdG2CBM/iqE5LfX5hEW4huMr0H/UeMmEcmeIitnSKK6r2
+	 KItrZH5TC1P6jPfdAzrTc1xqpbs2Nz4xWZ7HvKfBM5qUizU5/kRu9fPqwMMZ58pdWzefx
+	 mf/pZXKTsTfhRJVOYjfBHQyt1wOsXYDAvtPqF2MDx4Bx+JF2WtkgHd35TYq+nWMGhq72O
+	 mCVIEneD1gHBFQuUs0TCm14juZXpxQntpCHjLYR7EJTX4zWdBRKqaMkIUMQdlTbOb5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798297232;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:Subject:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798298732;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Q/Yp/mEMmwFnPpabL0PknkhytIQJV0lbPKK6eHyxzp0=;
-	b=vSEV1LxYBQhtxSjWpgHO4uP1qFP8OaJOlvi4evkbJZOzkNDkPhe4F/lURcCmXuWfDFjy
-	 yvRi6Byg312nxlyi1cQtCHre/OF2L42a6kw3/oftccFaaiHtBp7auO07gqMH1bMjoA2Ge
-	 APTa3zSWW9BJ2ZGQr3m75SwSLDatdyJMI61QDSUO3tgHUcWOhtP+JkSOvPWQ5rtU9wO+H
-	 Acjf/FjmqPHQSEeZxx2X1BNfd1c3tXGsx5Df5Y8KvX3uR8gaE2XBHHgQzOuphPSUFOQP4
-	 XtdDKp2ZPSI4WnvRuTL+N9gcN5buEKqZRwHsFUHMTWQeTZAitNXpzyELUiUUzNraRFg==
+	bh=VuF5PsHyU+5Cu+pSNwi4LnB8rS0dbLJJ8uLOJKtXiSc=;
+	b=FVREagKmaQw3ZNk58KMtGqcqoRDDnH9wkmVfrcL+mrLjytx/Fe4indJwcSvZOaQd3NVk
+	 ppG3g0dZfDZxqGW+s9oxm03Iq+exhjkfL75h4DNUKsgUVVtp+1NwXCUmQqvDo7Z7R4xXo
+	 au3l+cFO7JxRawXnP82JM5bGQCHGY95q+M83Wi0VRo0eoKNJN/ZHB9qYFUir/GQwv52/l
+	 gTx6is7J0riKHr4uHatvviEuj39pfqaaq82lfEJ4Zqsll/p5CEs595X8D8lGSmZLSwrO8
+	 pGOwp/qUE+iYQvvslWzl7oqqseLAXGx8Dx7e1xOHs95MnbaFgfdQlW1tatdsBgvpP0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="L/WISqU2";
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=v4cTLjb2;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE090606A31F
-	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 15:00:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE090606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 530A4606A31A;
+	Sat, 26 Dec 2026 15:25:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 530A4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=L/WISqU2
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38af265f23cso8754605eec.1
-        for <stable@vger.kernel.org>; Sat, 26 Dec 2026 07:00:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798297230; x=1798902030; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:subject:references:cc:to:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q/Yp/mEMmwFnPpabL0PknkhytIQJV0lbPKK6eHyxzp0=;
-        b=L/WISqU2EAMd23Ncgjt3txe5dywXnGd5uXThcFCNtiI3YwYgxnwZtJaECA0A3/HIja
-         sWVGwlRrtEVsnKGpe201WIW1dQl0xKQ4NoLI4q4tnABiTgB0EIqRwMXBWrUto17Yw2dF
-         gehcCRMK0JSQpDfZ45O8Rz63hWElTKw9UULo5QQ7V/tyo6+wm/w5a5BI8G8wRKly4kz3
-         fLJWlHxG9gFTTVpUBy00ONrsB5P8/YnJCxSFH3IIbK2IjWSDH01+/9A5ZnMNjHYrXkTM
-         ZSJvoTU8oNvEopvSUJwLX4zE1+lIioOInREq9bIxfwv3oFw/+V0aISlaqk+jv2reb3db
-         GUwA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798297230; x=1798902030;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:subject:references:cc:to:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q/Yp/mEMmwFnPpabL0PknkhytIQJV0lbPKK6eHyxzp0=;
-        b=Do6kwUYhtyMn0DUX4gWedvdCxYZxnhXPPSlPNOqEUoq48giogk92EKV+YY/IrueyMH
-         im7dXA50ja+1p3Uw2bW1b65t3pNWRAj1VTppixVXZ0opGkSdLnQui0WKTlRodWmO15J0
-         ACnPx1czi8akRWdKs08wstnfcKmqreqgwceVFD56prTDVrBGJNBRVR4fNAB0QlRqqY+B
-         y3AEcx6vdCJwNvocaukNTFQ3sRO5yVWJf0jNO+U6QPNpq/or4LIjmsBeBL1cysDERRSD
-         fknDKN1DQp+grWLPBzzDwk4lKLELE4x3Lcf6iyJvDu2hPzEy1/o/g9qsYSKc6uRu6luG
-         VS/A==
-X-Forwarded-Encrypted: i=1; AL+hErE7mYmM0kvL0QcMMqFkMx/kE/s/5jht8MFu9G1dbjP48gtEJfOaz0O/X8NDzXDRatlr5A/ybjE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4Dm9kEEOYUQIZy+zKt+7VkAPpjkz6nQAtYL6lrcaEmwRTNvEn
-	xS1+eNzo7DM9xwVPjNOTb3OGFZuLPmyI1Uu+J+gzGQoSKda1VPoJZ6xo6FhRel/6QiedhpMR54h
-	Zg0MPJAM=
-X-Gm-Gg: AZFdTZegBEk7WfxNSyh8VFLob2PHJwD333MDIk9AhLNc36FI3FP61u8JEIw34W50xw2
-	kgok7nYYDATxDfGhYxfN5XtoZ/Bg8AoEulTwgiPWbIOcyHWovLdCF+ogBwj4tbXSTYO2gZ9j/ZW
-	tiq69+hr1w92lujqE6J+9AoM4LPjxLq4N+6ua9FFgQ3mZfqOyb5A5p83iLxz1Jcw9kxlUCXMv3R
-	MuKZ/RZXi2Jhwy4yVtbxpEhP8P8qien7rS4PdpEa/zEiJEE9zk3ZyeXPkpuU7bGhto3jNzlMLCz
-	pZa7JZaugeWeZhjyj8FYr6Hqk29KY+0THSF4ZndFBMBd+gaZukqTPaC4JSTX8M6cO3RyNR97WRL
-	d8l1HSqj/DVeC+0TYAvbNsHtE/Sg/jC26g8EXCYF9lB3UZp2ecQ9h6bTXWQt7DlwqGBS5nOx3eS
-	yUFyV3Kc/pW/Ib9T7Woehe1IpAMsUDpaf8oEyCX3O5dBdwYvhFD9IyWds+sCZoFzDP6ma+LDUY6
-	MbgjU7sbpv1WNclan51VZrTFCtwv5DJg+9Q8fI853eS9zbD91A9+T4uPd/8Rqjplh2Ifr/xijUb
-	/dd6kUgfTB2rHX3N8faPONKcj6Smz1CnFXBt39GLDZX1OHntbLIW1SwnAJgnsaEQguFgB57c9yF
-	WrqUYwJvkLgoyw6+q+iFZXVclDCIwJTd0RCuMAhHoiK50jHsyH+FdXgCpnspcWWJgEeHmOMiZ
-X-Received: by 2002:a05:7300:1888:b0:389:c27a:e550 with SMTP id 5a478bee46e88-38b27835666mr21183915eec.25.1798297229487;
-        Sat, 26 Dec 2026 07:00:29 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d20786ef2sm24085623eec.7.2026.12.26.07.00.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 26 Dec 2026 07:00:28 -0800 (PST)
-Message-ID: <8f7d5ad6-4c52-43e1-b7a6-50faa1d1eaa7@kernel.dk>
-Date: Sat, 26 Dec 2026 08:00:28 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=v4cTLjb2
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jxRHv4S9Dz1XM30r;
+	Sat, 26 Dec 2026 15:25:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1798298727; x=1800890728; bh=VuF5PsHyU+5Cu+pSNwi4LnB8
+	rS0dbLJJ8uLOJKtXiSc=; b=v4cTLjb2hjQpgUlTZH+MiNJeDE+lbeoHybKebVm6
+	cN3PU5rvrDNPHbFpO35vAyL6G4ASp9cbAqDyJ1gyxZbv5e7AVPp+1wYUoYIJDKMS
+	pEvqJmWAEPxvhTBB8GINaScirC+IZ0d+I+SPTwh+7r44aucLFxa/IA7mdqLxM/Tw
+	fbHYGiI6k9JOuNRGbsTfT9Qzu8jDdE6YumS+oDDD8/g2PxLKUt2hvqEuWspiVBmf
+	ZeuyQolcFcJjymvs5Db3IR16O8fq7gEvN/8k/UDy5Rh/UURmBI0AEtwoPcS/W2ap
+	1t00idSedpr3YWEgpaNU2hGTviHN3o5JRr3veYZJYNfZdQ==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id Z43hmguYZngn; Sat, 26 Dec 2026 15:25:27 +0000 (UTC)
+Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jxRHp34Blz1XM30n;
+	Sat, 26 Dec 2026 15:25:26 +0000 (UTC)
+Message-ID: <c905df5a-6093-481c-8043-d9d7247a9f95@acm.org>
+Date: Sat, 26 Dec 2026 07:25:25 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,70 +71,64 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-To: chenliming@kaihong.com
-Cc: linux-block@vger.kernel.org, stable@vger.kernel.org,
- john.g.garry@linux.dev
-References: <20261225103813.1913953-1-chenliming@kaihong.com>
-Subject: Re: [PATCH] null_blk: reject invalid blocksize in configfs
+Subject: Re: [PATCH 1/4] scsi: ufs: core: hold host_lock for active_uic_cmd
+ write
+To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>,
+ Stanley Jhu <stanleyjhu@google.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>, Kiwoong Kim <kwmad.kim@samsung.com>,
+ Chanwoo Lee <cw9316.lee@samsung.com>, Dolev Raviv <draviv@codeaurora.org>,
+ Sahitya Tummala <quic_stummala@quicinc.com>,
+ Stanley Chu <stanley.chu@mediatek.com>, Can Guo <quic_cang@quicinc.com>,
+ "Bao D. Nguyen" <quic_nguyenb@quicinc.com>
+Cc: linux-scsi@vger.kernel.org, Peter Griffin <peter.griffin@linaro.org>,
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Juan Yescas <jyescas@google.com>,
+ kernel-team@android.com, stable@vger.kernel.org
+References: <20261226-b4-ufs-core-fixes-v1-0-489c59519a1e@linaro.org>
+ <20261226-b4-ufs-core-fixes-v1-1-489c59519a1e@linaro.org>
 Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261225103813.1913953-1-chenliming@kaihong.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261226-b4-ufs-core-fixes-v1-1-489c59519a1e@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
 
-What follows below is an LLM review of the patch.
+On 12/26/26 12:04 AM, Andr=C3=A9 Draszik wrote:
+> Concurrent interrupt and clock-gating readers race with the unlocked
+> store to hba->active_uic_cmd and can observe the pointer before writes
+> to uic_cmd are visible.
 
-> +	if (blk_validate_block_size(dev->blocksize)) {
-> +		pr_err("invalid block size value\n");
-> +		return -EINVAL;
+This is wrong. A completion interrupt is only generated after the UIC
+command completes and writel() already guarantees that the
+hba->active_uic_cmd write completes before the register write happens
+and hence also before the completion interrupt is generated.
+
+Concurrent clock gating code should be serialized via hba->uic_cmd_mutex
+instead of the SCSI host lock.
+
+> @@ -2604,10 +2605,12 @@ ufshcd_dispatch_uic_cmd(struct ufs_hba *hba, st=
+ruct uic_command *uic_cmd)
+>   {
+>   	lockdep_assert_held(&hba->uic_cmd_mutex);
+>  =20
+> -	WARN_ON(hba->active_uic_cmd);
+>   	WARN_ON_ONCE(uic_cmd->argument2 & MASK_UIC_COMMAND_RESULT);
+>  =20
+> -	hba->active_uic_cmd =3D uic_cmd;
+> +	scoped_guard(spinlock_irqsave, &hba->host->host_lock) {
+> +		WARN_ON(hba->active_uic_cmd);
+> +		hba->active_uic_cmd =3D uic_cmd;
 > +	}
-> +
->  	return 0;
->  }
+>  =20
+>   	/* Write Args */
+>   	ufshcd_writel(hba, uic_cmd->argument1, REG_UIC_COMMAND_ARG_1);
 
-This part looks fine. blocksize=0 with memory_backed=1 hangs at power
-on without it, and fails with -EINVAL with it.
+My opinion is that the above change obfuscates the code and doesn't fix
+anything.
 
-> -	if (g_bs > PAGE_SIZE) {
-> +	if (blk_validate_block_size(g_bs)) {
-> +		pr_warn("invalid block size\n");
-> +		pr_warn("defaults block size to %u\n", SECTOR_SIZE);
-> +		g_bs = SECTOR_SIZE;
-> +	} else if (g_bs > PAGE_SIZE) {
->  		pr_warn("invalid block size\n");
->  		pr_warn("defaults block size to %lu\n", PAGE_SIZE);
->  		g_bs = PAGE_SIZE;
+Thanks,
 
-This changes what an oversized bs= does. blk_validate_block_size()
-rejects anything above BLK_MAX_BLOCK_SIZE, which is PAGE_SIZE without
-CONFIG_TRANSPARENT_HUGEPAGE and 64K with it. So without THP the
-"else if" branch can't be reached any more, and bs=8192 now gives a
-512 byte device where it used to be clamped to PAGE_SIZE. I see that
-here on x86-64 without THP:
+Bart.
 
-  null_blk.bs=8192
-  null_blk: invalid block size
-  null_blk: defaults block size to 512
 
-With THP, bs=8192 is still clamped to 4096 but bs=131072 gets 512.
-Checking the two in the other order keeps the existing clamp:
-
-	if (g_bs > PAGE_SIZE) {
-		... g_bs = PAGE_SIZE;
-	} else if (blk_validate_block_size(g_bs)) {
-		... g_bs = SECTOR_SIZE;
-	}
-
-g_bs is an int, so a negative value is caught by the first test, as it
-is today.
-
-The commit message describes the min3(dev->blocksize, ...) loops, which
-are gone in the block tree since "null_blk: keep each copy within one
-logical block". The hang is still there (null_block_span() returns 0
-for pos 0, and null_handle_discard() is unchanged), but the text should
-match the code it's applied to. The QEMU command line and the test
-environment section can go below the --- line or be dropped.
-
--- 
-Jens Axboe
 
