@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798284470;
-	b=F5zs7cgDL0At4ov10z2D9MBzcKL1gf9d7P2DR8LO+2JJ1bI7t86UAVfLjfyxE/rt5ZAn
-	 3uFpC3NqkXESI0AztuhOMwRB1v5BUyakG+UbSj1Eq1kY4eOGsGDCshq1Izc3FcSChmpqm
-	 kduk4/+fpwc9/AMudpRDFRr+I13ef3mnptMRcJQYrKRTw5wE6VRFtyLRXZ7wJ9ZC1Fzoj
-	 m6o09YiQ+g2cPqYQ7WTSfC4OGWuIsmCN3sAYUOE4Y321XKLrnFvad/lEGM+EQYooIZsVP
-	 0PCVsD++HwJi3BDI6KiaiXVrCVueY/G27eHiBA3WFZ/0iV0/8CkCoXBwNp5G7In7odw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798284470;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798284537;
+	b=etdyPRfW2/AxYPwKiZ8a0VA8cSVJXzTMWKNQkCm2iom34jITJ69TAz7nGL7IztRQlL/s
+	 czb7loi2aAFF6BTNt06+FUf1461GIzwF0b55/uKsi0ANfQs+WyRDpnhhmUySj4MA6YmaC
+	 yBfEHYiDQTnxNS434PHDnh/5NTZiBoi/QCt0sXz49I9TzdFvywpO5pFhFHaahJE8jnD6Z
+	 8EduIEWSR6q1uy/1mFRLFyKS7m/b55dKK2ov6F3FX6pr7sdJCoJnsWluNeKmQQGCS/TOj
+	 icuDoaTX0mkYDr0LSHtzZblOz1BOEmViLi+Gg25EZ5GMwsDSZedutQgUYTHECUvXLMA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798284537;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=szOc2akc5QzmPA2YgxBeISpifTmQ3NLzU65HDMdodCo=;
-	b=zZSpErVP7trgx2XXjQB/S8baG2dZ/vE0fM20+wOk6NH+acKcgD/Dn6crflKo154iIUCu
-	 RWf+NH3bXbemg7pGoQj9z2ilqCZUu+wS5eQO8axS1+LB05TWCgSOzVsH7tR7eDF/VvSu7
-	 vYtBSvG3jnT0Yk2F4FM4ATFuHFXrEcbYoKFYmcEnmj9ABxenVVrNDaHSvrigP80hB7g9Y
-	 6ZgBTEBPxVMJqQQ9VuYfHgvHzD6RLX4gmuqpS5q1R6Q84e+ysIZtvdjOR+vSQs7131w7O
-	 cYi3nkSTHSFeDpKJTMxzAO9MzBIBUxNznuHJOoVWH5AM+PvpVU11WoJkPtq95huZCag==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOcaUEgK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B306606A31A;
-	Sat, 26 Dec 2026 11:27:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOcaUEgK
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798284469;
-	b=r5Whb/kZQLNPv5TyZdmjPQhmwgWalPdab21OT5AJ6OVnf5+hDpQ68EwoP5XQkCGi1Fvh
-	 zwGjd1CF/xVHDz4cCiMcUgg87ig5RG8NtwIubXYpeEj58iAlZTwtwylVWDhsz2+6gpU69
-	 UszPHsO096Sgns5BtggycV0kxulDYt1Rl4fiNwv8J+HsHgALok2mCDS5rXvc9A7SQVflo
-	 86JX/eRhAM318naTrRhB9UvOWvmwJcBjsgrEoeVUAENqdJduES07/S69xTUWkVcc6+sJT
-	 SctKsFjqvTQRUG01KT6iuocwzznJ8WjYmRWf13ZokBPs8EJ0sHvSN0uVrAyJgvgeeuQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798284469;
-	h=DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=szOc2akc5QzmPA2YgxBeISpifTmQ3NLzU65HDMdodCo=;
-	b=Fp0DAOYHPd05rzxWe/ArLycFpo6TlvVFffoa/LJTpn/vaMDsOk2usvL911x4jsGtEFAz
-	 XhrScN+tN/mToC0KAZEf/THPE1pKfGVD2QbNM/6Vv4oixTvi/2gm03T1pUULye/CGeA2w
-	 D9FpRtV/bppQHb4hV6He9H0JqL0WT9iLFZyjgW1P/C+y+zFYeaP4S/0cQFgd8JSJFk6d0
-	 Top2R9ZM05WTVXsINJ/z76WnfiQ00ygognwtpqYxLbDn0wQrgJD4meXd5ZQkVciwRAXqm
-	 IzJM4nzqwLTiBb3ZgqhJ+S8WhQjYmOGJyZ5BUMoFuJGzJDGlvWgd8FhTzQCAlD5BuPA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	bh=3n6fXvfAPoq/vloiSCMhqvpCPOKMFO/J58sg8o9bNCg=;
+	b=XZLauvVZBDgl2oJ7dUqJxzpFVq2vpiUDJ8uxJ/XOszOlW1+VuBbhr5lqM3c5Jw8GNmUC
+	 7pwDJbhhvydRAOUdO+Xn4kVhzCzODJjrYZbd1R4yve1PW0cdx/i9T2Q519JvYFDIOmV7c
+	 37lWJUA4g0JACA/TCtJ10CLqFzsDbqkKr4FO30UjeTcwEbz87DudEjcHn9E2/ZKXd/9SW
+	 GXpH5fkm42DlRKhKV4Nl+4UgBL/4l+2RlOPiJvQe26QumQCZ9NjU467CyfX1wgEOcjeRZ
+	 FI0H7dLhVzdsqSvdNUgekfbmyeuWCFWH1aGTFkRFxf6Ihc6vevd+lbF/oJRIkZOeOcw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eh968rDS;
+	arc=none smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 052DE1F000DB;
-	Sat, 26 Dec 2026 11:27:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798284469;
-	bh=szOc2akc5QzmPA2YgxBeISpifTmQ3NLzU65HDMdodCo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=BOcaUEgK46K/rbkbHFqWvQuSpb0r0a/X2FMB48izU+lJOpyYc9UHli7ZqCQz2Nppj
-	 XQB5qT2S9r7sZuA7Git7oDXw9YyEkr3rRVKsIaXXDq/uoGAkEKaYEhkToVomoOdeaf
-	 wEGcW1WWhmRFdqi78xPWLcQnBvhn9AVOMI6gqr0WprSmSX4LhTkN8rh7GgMBnFeFDQ
-	 AzjZLiBBuoHaiv63TKOvIqpm/9rGIYTVQFelMDdMQ5WhNXgnfdp6p1CwVwxrRa0NOG
-	 vyJvajoeq+DRPuLsA2HSW7gOvOjGZJXfDBPAHiojVfeBKtwxF9wkbTsKSEa0XbpXXB
-	 dVNJjYpt4b1Ig==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 578B757BEC;
-	Sat, 26 Dec 2026 11:27:48 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 19:26:48 +0800
-Subject: [PATCH net] ovpn: disallow TCP ULP stacking on ovpn sockets
-To: Antonio Quartulli <antonio@openvpn.net>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Neal Cardwell <ncardwell@google.com>
-Cc: Ralf Lici <ralf@mandelbit.com>, Sabrina Dubroca <sd@queasysnail.net>, 
- Kuniyuki Iwashima <kuniyu@google.com>, Simon Horman <horms@kernel.org>, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Message-ID: <179828446712.377.14245712116673847307.ovpn-tcp-ulp-v1@b4>
-X-Mailer: b4 0.16.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A57D606A320
+	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 11:28:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A57D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eh968rDS
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6d353b3a710so4528943a12.1
+        for <stable@vger.kernel.org>; Sat, 26 Dec 2026 03:28:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798284536; x=1798889336; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3n6fXvfAPoq/vloiSCMhqvpCPOKMFO/J58sg8o9bNCg=;
+        b=Eh968rDSpBK2gJMb2KxvRtLdL+x1yj28XsnWc/rgGvy0VJIESoBZHyu2OXEXbWXHOL
+         ben2kE0PKbuAdvrG9rfg2gUOZPDbeDT7EG68tSDx3JxSyizXKC6IWHlcvb0oA77/LPVp
+         LtQNOZiS4WlVawpgcNbAvWzQEGO2Bg2XnvD6Bm5A7YNb2VVboEtL2hPB17udnX9oQQFO
+         x8G3TJQqQduIjpda3GBtUAK7v+UbTG1pwd3hY4fnXuKyHgkfujA3YcAMFlRBwhK62EYD
+         PU5iIaQRpXWNWPWchvdpOyW152YZIgVxZGRqIsNHfZbE07XnnKIB/+UPlrJEEzCAMLHY
+         HVAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798284536; x=1798889336;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3n6fXvfAPoq/vloiSCMhqvpCPOKMFO/J58sg8o9bNCg=;
+        b=AkC70H95jtV3GXVXXRtx29wiXrnv0TSSQWWNaEl6xmsw4JDgZpxHRjEhkwigc4RF0w
+         76ZR4M76BQUtjZJ9fz1Y4bT6mGaXRvWMtN/3hAIjol4a57TTyDNPJJwW54Vk+MREkwCW
+         5mBXlLNphhlfxOVZRoWXpTpU3wn4hywg/s/+nai93qQQkGCkLjdDx4I0UyFDGHXrb3pS
+         jtVWVjrtrBT8mSlx5mxzUV2GHTu9S0whR+5oqCEiXu9O7xZxr1/j3iA5K4lElif5CFaQ
+         8ke0xKHTSklLjD/S1NhkdvPk7sP2HC9AH3T9jlaRNUsU1VDomFa5acT3L8gH59NSMJJ5
+         h+bA==
+X-Forwarded-Encrypted: i=1; AL+hErFHv9Sgx1b6IZchKsZkhilolu0t5NXUTg18JrntmdNxhaM4oWwcrQu23RHTHbKZBzC0koGwtTw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHXEOrx7mhyEdkDPXA6ZjUkheO+ZNTbennnXgppz9FJDx9SKJ4M
+	WEzT+SV8oWWxwZD1c8slORssUFKipGH3uTpACBib+MWh0Ddi/nB8CdKI
+X-Gm-Gg: AZFdTZeFxkev6iaC7P2Xn3CMO6bFkv48VX4+GKvfOR++5lhHgN20L71h0zf6NiCOX7G
+	nzuOLejfEyBkAYhlY4t9SXQTUmRzlWdwXp5KXO6HHPvaC8ODFYfF5ezzt8+ZCFI1j3QZmvBVpNB
+	B03Zw5yJg3NvNJP3Mt6yHcpqh3p36tAJkiPdQSwgJz3Z1PwB00HVIPJFDUYnlXtNu6XKGVzyiyq
+	7k47dpZMTQ+LJtRgWL2hEFDiKYCqmQr8JztounTpbuJLE9ugesRS8+DwconjATn96QLGZg7SoTH
+	s127E/rwg1OyU7to7uQ4arz9ud62neJbleQzvnsChNEgXrJbj0SU/AjJiA+IeZUXN4pg328rm0B
+	mwO7yJnWy7js0l4OfT/GIP4AwP4XeyBeBruUF/LalKwaj4BC4FB/mT3AbAstyedilAj+mFyFA3T
+	MjNx+gMeVI39UuZkO8H/3TUt6VoHUxWhWSg8dKktkrUMVnWJG7ryYL/kmYIL8Gu1ek6lYaajXmd
+	moBp1hetxMxgBUmKWzmV9ojxRN1UfQvy+oocSDf+rKo1SiPZ7Il+uULgchSaoezpnvOIAyb1Bi1
+	mmmS1xl9j+br1smWod6N1Z29PCXyHjYTLiIN5w433HWGulb/B57Fe7A=
+X-Received: by 2002:a05:6402:2809:b0:6b4:329:109c with SMTP id 4fb4d7f45d1cf-6d2fcc61715mr7549540a12.4.1798284535482;
+        Sat, 26 Dec 2026 03:28:55 -0800 (PST)
+Received: from [10.165.118.96] ([152.233.51.39])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d15ff4d300sm5055361a12.32.2026.12.26.03.28.50
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 26 Dec 2026 03:28:53 -0800 (PST)
+Message-ID: <ac0bec20-42e1-4625-b990-9084dd85905b@gmail.com>
+Date: Sat, 26 Dec 2026 14:28:46 +0300
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,125 +92,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798284467; l=4161;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=7WjFyJzG9nqgnPbfKXHV+gtgrNnn+LlrBVfLPo7NQXA=;
- b=p3/EXrlM24PGuLi2L8bqlgRtgpH0x+AOoJ85Bf2/VcL5T6qZCCKBbuRy17bIhcZvZbRAiXjMz
- jKOwL8tqcNlCvvCaEpaQIJybCB5uo4FJ+4B3GVFDyAddQrjShi8wAaC
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 09/10] can: ems_usb: Prevent double-free of RX DMA
+ buffers in unlink_all_urbs()
+To: Lee Jones <lee@kernel.org>, Marc Kleine-Budde <mkl@pengutronix.de>,
+ Vincent Mailhol <mailhol@kernel.org>, Pengpeng Hou <pengpeng@iscas.ac.cn>,
+ Sebastian Haas <haas@ems-wuensche.com>, linux-can@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261223143500.2034586-1-lee@kernel.org>
+ <20261223143500.2034586-10-lee@kernel.org>
+Content-Language: en-US
+From: Pavel Skripkin <paskripkin@gmail.com>
+In-Reply-To: <20261223143500.2034586-10-lee@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Bin Luo <luob87709@gmail.com>
+Hi Lee,
 
-ovpn replaces sk->sk_prot on attached TCP sockets and unconditionally
-restores the saved sk_prot on detach, which is incompatible with TCP
-ULPs such as kTLS or espintcp that also install their own sk_prot and
-cleanup callbacks.
+Lee Jones <lee@kernel.org> says:
+[snip]
+> diff --git a/drivers/net/can/usb/ems_usb.c b/drivers/net/can/usb/ems_usb.c
+> index 2d31f0b86859..cd68d7e8e785 100644
+> --- a/drivers/net/can/usb/ems_usb.c
+> +++ b/drivers/net/can/usb/ems_usb.c
+> @@ -752,9 +752,13 @@ static void unlink_all_urbs(struct ems_usb *dev)
+>   
+>   	usb_kill_anchored_urbs(&dev->rx_submitted);
+>   
+> -	for (i = 0; i < MAX_RX_URBS; ++i)
+> -		usb_free_coherent(dev->udev, RX_BUFFER_SIZE,
+> -				  dev->rxbuf[i], dev->rxbuf_dma[i]);
+> +	for (i = 0; i < MAX_RX_URBS; ++i) {
+> +		if (dev->rxbuf[i]) {
+> +			usb_free_coherent(dev->udev, RX_BUFFER_SIZE,
+> +					  dev->rxbuf[i], dev->rxbuf_dma[i]);
+> +			dev->rxbuf[i] = NULL;
+> +		}
+> +	}
+>   
 
-Currently ovpn_tcp_socket_attach() only checks sk->sk_user_data, which
-ULPs leave NULL, and ovpn_tcp_build_protos() inherits tcp_setsockopt(),
-allowing a ULP to be stacked onto an ovpn TCP socket in either order.
-Attaching kTLS after ovpn and then deleting the peer clobbers
-sk->sk_prot back to tcp_prot, bypassing tls_sk_proto_close() on close,
-leaking the TLS context, and triggering WARN_ON_ONCE(sk->sk_forward_alloc)
-in inet_sock_destruct() when an open TX record is present.
+There was a similar patch [1] and as I said earlier that just papers out 
+problem. Seems like calling unlink_all_urbs() on close() is just wrong, 
+since urbs are not reallocated on open().
 
-Reject sockets that already have a ULP in ovpn_tcp_socket_attach(),
-reject TCP_ULP in a dedicated ovpn_tcp_setsockopt() wrapper, and use
-WRITE_ONCE() when swapping sk->sk_prot.  Also check
-sk->sk_prot->setsockopt under lock_sock() in __tcp_set_ulp() so a
-concurrent setsockopt(TCP_ULP) cannot race with
-ovpn_tcp_socket_attach() after loading tcp_prot.
+I don't have that device nor I have understanding of why unlinking is 
+there, so I am not sure.
 
-Fixes: 11851cbd60ea ("ovpn: implement TCP transport")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/net/ovpn/tcp.c | 20 +++++++++++++++-----
- net/ipv4/tcp_ulp.c     |  4 ++++
- 2 files changed, 19 insertions(+), 5 deletions(-)
+Yep, that patch is not making things worse, but in general open->close 
+sequence in ems is just broken
 
-diff --git a/drivers/net/ovpn/tcp.c b/drivers/net/ovpn/tcp.c
-index f6a64e0..8aac85a 100644
---- a/drivers/net/ovpn/tcp.c
-+++ b/drivers/net/ovpn/tcp.c
-@@ -209,7 +209,7 @@ void ovpn_tcp_socket_detach(struct ovpn_socket *ovpn_sock)
- 	/* restore CBs that were saved in ovpn_sock_set_tcp_cb() */
- 	sk->sk_data_ready = peer->tcp.sk_cb.sk_data_ready;
- 	sk->sk_write_space = peer->tcp.sk_cb.sk_write_space;
--	sk->sk_prot = peer->tcp.sk_cb.prot;
-+	WRITE_ONCE(sk->sk_prot, peer->tcp.sk_cb.prot);
- 
- 	/* tcp_close() may race this function and could set
- 	 * sk->sk_socket to NULL. It does so by invoking
-@@ -554,8 +554,8 @@ int ovpn_tcp_socket_attach(struct ovpn_socket *ovpn_sock,
- 	};
- 	int ret;
- 
--	/* make sure no pre-existing encapsulation handler exists */
--	if (ovpn_sock->sk->sk_user_data)
-+	/* make sure no pre-existing encapsulation handler or ULP exists */
-+	if (ovpn_sock->sk->sk_user_data || inet_csk_has_ulp(ovpn_sock->sk))
- 		return -EBUSY;
- 	rcu_assign_sk_user_data(ovpn_sock->sk, ovpn_sock);
- 
-@@ -591,10 +591,10 @@ int ovpn_tcp_socket_attach(struct ovpn_socket *ovpn_sock,
- 	ovpn_sock->sk->sk_write_space = ovpn_tcp_write_space;
- 
- 	if (ovpn_sock->sk->sk_family == AF_INET) {
--		ovpn_sock->sk->sk_prot = &ovpn_tcp_prot;
-+		WRITE_ONCE(ovpn_sock->sk->sk_prot, &ovpn_tcp_prot);
- 		ovpn_sock->sk->sk_socket->ops = &ovpn_tcp_ops;
- 	} else {
--		ovpn_sock->sk->sk_prot = &ovpn_tcp6_prot;
-+		WRITE_ONCE(ovpn_sock->sk->sk_prot, &ovpn_tcp6_prot);
- 		ovpn_sock->sk->sk_socket->ops = &ovpn_tcp6_ops;
- 	}
- 
-@@ -669,6 +669,15 @@ static __poll_t ovpn_tcp_poll(struct file *file, struct socket *sock,
- 	return mask;
- }
- 
-+static int ovpn_tcp_setsockopt(struct sock *sk, int level, int optname,
-+			       sockptr_t optval, unsigned int optlen)
-+{
-+	if (level == SOL_TCP && optname == TCP_ULP)
-+		return -EBUSY;
-+
-+	return tcp_prot.setsockopt(sk, level, optname, optval, optlen);
-+}
-+
- static void ovpn_tcp_build_protos(struct proto *new_prot,
- 				  struct proto_ops *new_ops,
- 				  const struct proto *orig_prot,
-@@ -681,6 +690,7 @@ static void ovpn_tcp_build_protos(struct proto *new_prot,
- 	new_prot->disconnect = ovpn_tcp_disconnect;
- 	new_prot->close = ovpn_tcp_close;
- 	new_prot->release_cb = ovpn_tcp_release;
-+	new_prot->setsockopt = ovpn_tcp_setsockopt;
- 	new_ops->poll = ovpn_tcp_poll;
- }
- 
-diff --git a/net/ipv4/tcp_ulp.c b/net/ipv4/tcp_ulp.c
-index b58045d..dc9d10d 100644
---- a/net/ipv4/tcp_ulp.c
-+++ b/net/ipv4/tcp_ulp.c
-@@ -136,6 +136,10 @@ static int __tcp_set_ulp(struct sock *sk, const struct tcp_ulp_ops *ulp_ops)
- 	if (icsk->icsk_ulp_ops)
- 		goto out_err;
- 
-+	err = -EBUSY;
-+	if (READ_ONCE(sk->sk_prot)->setsockopt != tcp_setsockopt)
-+		goto out_err;
-+
- 	err = -EINVAL;
- 	if (sk_has_decrypt_user(sk))
- 		goto out_err;
+>   	usb_kill_anchored_urbs(&dev->tx_submitted);
+>   	atomic_set(&dev->active_tx_urbs, 0);
+
+[1] https://lore.kernel.org/all/20261119085329.539894-1-alex@becholey.ch/
 
 
+With regards,
+Pavel Skripkin
