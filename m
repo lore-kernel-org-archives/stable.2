@@ -1,126 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798253441;
-	b=TBgDx/6x0S9QeV/RZxH08FcFGQ16wYo1xZwuPLiRAD5IqUGEDLJwWmx+aitAQucEn8uJ
-	 LpOodVpX3XEe1lZ5CfhqCrepziiVW7EJZDm0xlghB92gS+Pz0k0nEXBwk5xpHWwbIbECj
-	 8nbo5vAqnKMwytQmKWE+91k0fHQcF9JIyhRZrCXQdPh7w2k57hCikEJB3e4z7JU5sS2iK
-	 ExNuxeba+WXACjsanyMiCQf111xP2C0EfENDxNN06qn8VzXLnCH52ZC40ruTUXR9Jrpzs
-	 8L9GCEMSjw+VFjkIrCoVqfguGcdY6HsScEUPqGNHnrt1KCYeeVS8cRqj0oozmg6oTDg==
+	t=1798253912;
+	b=pgvkyc46JXYWPF1Y3up5RiYVrhAKjIOamcyYQ52neIGpNX2c+C1t8+AD/zcJTOMTtCM7
+	 0vYkNJV9JQC/hV3XPFV7VAS43ToaATGDLBcgDP9zOSQTwCvy+uuFKF61xJFQAjrTbmvQ8
+	 +PDbuBJk2zrU0JQZaJsBDQwcxoWSA0HdFFHNFIM3Gh8TlMsm9GbgGxz0y8jRUSOOZ2TS4
+	 AQSOvL2nkSkg6Ipqc2xt+nemDhK/qkF8zseUuXApbEug+y3FlD6u5MWN/OI88SxmaJ3Lv
+	 m2uBS/wjWSmsIH7GP2aPEEsW6nCvNul5yGCBURecqTUagHN8LsbBO6mi4dSP14HZyUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798253441;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=lrUC29Ukjxlmfyi8y2vApKr6prNj9IV+yyKVG730Ox0=;
-	b=bM+CTGLQvVW0JdAaJMi87lQEcrvraWy920r07v4tBe/Sc7ePtU4SS2Lv4/mLc9FoFArm
-	 RfY8xwqY0Wcbmj+zsjFlznz1WEF2va21YSXNqY9TiaXLcWQDRGoJoAo4l1i4fKHdUBxrh
-	 imaBXRUEU9rtKg0Tv5ahyM1GTcOhOQIzSTH7Nk/GeEjtwbk44msRextlq8EoidVLSt0nI
-	 V/OxbmytPi7Y1NINAUj6Nu+1mmqG4HcvmzbQcHYrDOAi6Nq5HyNZjr0nQLaPOilm+8nHV
-	 J3b7m9kKUfD7NgEZRaE7n8wLsoGUyTCifMyOBzzAh9gDslCTMlgTvIWjYCLhTc0cBMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798253912;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=yzsPqLfjQU5NbzGczHZsAOIA5C1+5ymXAWKWrR39ADk=;
+	b=OD2mjA+UsGGzt21rQUtWXW+CJJS/LhssvH/a/YWuYsMmqH2tzHp18T58d5E5fKiB/fnU
+	 +RwB3JZoBR1J3dLqSPiv/uQF+olXlvR5u7f5/i6exbHYxIAkqPWYyeJzHMtYLeXo8EEtt
+	 TYn8lNL0iQGrQ6ilGj+HBsNHSI5Xaj6zL6dw9tQ7ufpt2DYKQkKtueUTYXpWT5/LntOb4
+	 CcvrMGNunHJwElAx+dIiOxXpgR6Tk8mBzOBoxCgI9OnMJffDAMIwFJVGAU0Qcx/oSJWgV
+	 eA8moJXx6SKnpgAa5d7N43Gtp1eIq0eRixKzL3EYh9SXP9gnCmy5rE9ZA9UMIvAtDjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=LgpnJC2i;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1zAIFidx;
-	arc=none smtp.remote-ip=103.168.172.146
-Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RNLgoRh5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF50606A31F
-	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 02:50:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAF50606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB39C606A31A;
+	Sat, 26 Dec 2026 02:58:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=LgpnJC2i;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1zAIFidx
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.phl.internal (Postfix) with ESMTP id 399D3EC0415
-	for <stable@vger.kernel.org>; Fri, 25 Dec 2026 21:50:34 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Fri, 25 Dec 2026 21:50:34 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1798253434; x=
-	1798339834; bh=lrUC29Ukjxlmfyi8y2vApKr6prNj9IV+yyKVG730Ox0=; b=L
-	gpnJC2iBWgBvJG0yUSvWenS1Bk4cexDsikGcIxI/A1uOhPvyyr91iDEDBBj0uOoE
-	dMHAHB0uA+KSvuzDSC87ap5PXWLS3Q5C+PCt9X97UIugBVtJe9Ad0HGRxxZr6cO2
-	jGL4AtXxw/wiIS457yVFE6g8S08zaiv5upRx58kfeEd1edO5TwSpfmcFXVulpiOi
-	UHyAm/bybVR/UbOSSuoBtM3fPqNpHywoEL8/Uj520cwZ15lf9Qg7KCbE7gZj+vnV
-	8Uen55YXNGTfzvQj99yWEQaQbgfMaPkAwVB8P/OFOdg///flt6zkjRi46aeL4RBt
-	EgUD8alUE/y+y7kjXTnfw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1798253434; x=1798339834; bh=l
-	rUC29Ukjxlmfyi8y2vApKr6prNj9IV+yyKVG730Ox0=; b=1zAIFidxzUl8hLZha
-	2p3NAIZp0QV1Hv09Gl6P/O6CHNCJcCC1UeKlfLg489vYgxFKRT/BTF8KRgfxOzQD
-	OB90l6A89MOuOEkSySafBiMWlzbC28+qDA9zZi1w5WlzdQKqg1me1XfOR02aIPkt
-	JkzBEInTgvjvREw8WYiEfcG8J7QGwWtokeusdb2jKLNBPD/v5ky/WOQ8i/T6lxyh
-	DcszEslWAzNerxgW7HB/P65UbD7qcwPyFdUAIvmHluHXpo9DpB5kmOBD1QitXCMa
-	ZBNQO6hTmJcN9mbC9plMhZKBdAdFDeBvRwHlvOfB9eNuzJY1hd3JmgDxqdejUZRM
-	jDIkA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798253434; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:dxUyJd6vlEds/mCmReFfGfBgIFabPfkHg2o7JeR5VNsAjr/
-	KQSXs6ltOSfPIhKNNorPQZqgmA95u738pwtTFeWoiR8RrxvcLIssyC/Kb3wyTDTC
-	GEZZ4agASlbPzkTQnLIMQ5u9wgfN57uNGV6ysGxgMcdFsXSNQd7MYvlfn9WZq7pa
-	Zd65teRWDi1Pfn83nydAGt9uNEKmDZObWeua0A99LTLUpwEk/yPLsIEPKFgWLEYl
-	JQZxJo2f15316bdq6TYrtHBjB/IgGvCw8R5Fb3B98N7aA/hamFBOH963CUirl8jj
-	uqinmBZA3hhXGWuSNopYYLBVph9+Zo49SRU4XHA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:HPGN5hDDJM6m3qbBGGMlMIwQldG2sIpduYm38MBmJvE=:xViXLArbxWM05WL6fe1Y6mSyd6gvuVuKX+C7P292uSk=;
-X-ME-Sender: <xms:eSsva88KvVmCUQ7NuPTtHzfN1k1NcmUqDeCzuCdqbZ4I6Irs9X3DUA>
-    <xme:eSsva-ux8PocbhywpauRBClMcio9t70Jk2kMhczlvFcx1eO-8qyRqmPq4H5s34TSu
-    juH5ifAu8TD0udPkRWsUHobcko8x9a_1v3rFQHnmEO0NEAMhXF1Ad_qpw>
-X-ME-Received: <xmr:eSsva4pxNw-4UesZaZ-A5TTWl08s2KiNgiI5Al8UogwhssXSo-ETwSBrQQLne7x->
-X-ME-Proxy-Cause: dmFkZTE9FXHWHr16xu9Wd7Hv2WQljbrcD2sQnOYlJEvYuBhG5InnqYVr23yaVoR5zwgldp
-    xsQZ9cwwtruBC9laameP+NaCMycq50OhbPxP08JcmZqAhN4w+OExCZoAH/4fDX55iqMWrj
-    pNZPk8JJyjEJYqiwWAJkRoJTpDocxP9KWLuKwP6mlRyOzRnFcF+z67ifz53UNoFf8dzVbD
-    pScXu0a+FtzOWaY7WeMZjHF9ddAJ1XyDsMoKm89gOGwuED9Q/d7wvvAv75F2CjxbfKT56P
-    DowHvtt/qcLb9WCG5lqxCCZqnApV+45+aFaWyvnpafbHTA/VKdKfc/Z1KCMy+eS/jW6oNx
-    fW+VVsnHi62KtRLCGptIpN6GjzZ9KrLbMcBTVYKsAYj3p9Nc5GyROvHiAVz7itfUnqEtAc
-    vdaT1s4LZ5W0/XFMPbS9VjnkjFfueWeDMcPplxfZqF94Zeyrt/+i8pTxdwhGeeBRmkjCRe
-    a6xqM9dQmPjR4pBIQjdgN9NksB2s32WpWYSRPvHg76LBfDgACts5dcrf00F7LNxU5RZQjR
-    yctVUAAtx65sbSh0iCTj6an5hvuwfh/sE4+qZHPabl7wNULCYqujrRO6sXYBl2pF3tbIiS
-    YgE5jLRpaz7KnYocggCY15AT1eRY1rG+gLHU6Cr0kixsHnlW2bHvm+fJzadQ
-X-ME-Proxy: <xmx:eSsva6pRjYIHj7S7d9laCIfG2ncKkd9PaUQu7u6LrEIhN50wMRgPTQ>
-    <xmx:eSsva_bRBcWwIgUR3cMaXEPcR7TP6bW15FvGlRSY-Viqr3iJBJQbWQ>
-    <xmx:eSsvaw9KmTOhovO6zs48aWEmHZ5KjFjIC8SefTvayabTMlu2someGA>
-    <xmx:eSsva1nXv387cP_pS1Ii6Vu9C4iw1vTNTnOiFMBzoLBNpvhNxTh5BQ>
-    <xmx:eisvayTqW7yLm6f03mPZf-4H25BlcKCSZrFp_1cIdnMLwVXnKYFSWITK>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 25 Dec 2026 21:50:32 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: Yonghun Shin <choam2426@78researchlab.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>
-Subject: Re: [PATCH v2] ksmbd: bound the request buffers held per connection
-Date: Fri, 25 Dec 2026 20:50:26 -0600
-Message-ID: <20261226025026.2696864-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261224012006.772-1-choam2426@78researchlab.com>
-References: <20261224012006.772-1-choam2426@78researchlab.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RNLgoRh5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B85941F000D9;
+	Sat, 26 Dec 2026 02:58:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798253912;
+	bh=yzsPqLfjQU5NbzGczHZsAOIA5C1+5ymXAWKWrR39ADk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=RNLgoRh5Kv5U7TWvX3bPesZKAZo8/caT1JENGqgHMkA3qgng660zhkTWcoY7UlOuR
+	 8kAvVyqAJyQp1hl1zHrRnVJQFxbXF1l4ioxSwdAZ9RDjX/ScgVMNlYvR7ALy17JnCQ
+	 r4uLpocQb1WYmYrKsOyN8M2Zw+stqlnOsLJKcD1Mj9hlg+kmIMliJA8VLAQhz3VyTl
+	 jnEjEaPc5pXY13ajO3ivUHWe5fWugL0GvV2Ze0WXVtnZTRPgMwF5hvLW9nuFYw88AK
+	 dTm3cimaBTvcijIXDowEgpNw+FuVBUacThuy+HXZ4uTSy8DiLnydhZNej22zRKcBSI
+	 ENetFh6zb3Y0A==
+Subject: Re: [PATCH v2] can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
+From: netdev-bot+sashiko@kernel.org
+To: tristmd@gmail.com
+Cc: robin@protonic.nl, o.rempel@pengutronix.de, socketcan@hartkopp.net,
+ mkl@pengutronix.de, kernel@pengutronix.de, penguin-kernel@I-love.SAKURA.ne.jp,
+ linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, tristan@talencesecurity.com, kuba@kernel.org
+Date: Sat, 26 Dec 2026 02:58:31 +0000
+Message-ID: <179825391128.3130.14201959799874339655@kernel.org>
+In-Reply-To: <20261224140405.549609-1-tristmd@gmail.com>
+References: <20261224140405.549609-1-tristmd@gmail.com>
+X-sashiko-severity: Critical
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -130,131 +63,347 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Thu, 24 Dec 2026 10:20:06 +0900, Yonghun Shin wrote:
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-The test results below are from ksmbd-for-next at 77633aa6d1cd, with
-and without this patch. They come from scripts that send raw SMB2
-requests over TCP on loopback in a VM. I did not test with cifs.ko.
+Critical: 1 (1) · High: 1 · Medium: 2 · Low: 2
 
-> +	return atomic_long_read(&conn->req_bytes) >=
-> +		ksmbd_max_allowed_pdu_size(conn);
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-ksmbd_max_allowed_pdu_size() drops to 16 KiB when the connection is not
-in the GOOD state. A failed login of a user with the delay flag does
-that to the whole connection, while requests of other sessions still
-wait on it.
+- [Critical] Use-after-free introduced in j1939_ecu_unmap_all()
+  (net/can/j1939/bus.c:116-117).
+- [High] can: j1939: PREEMPT_RT lock inversion in j1939_ecu_unmap_all()
+- [Medium] Cancelling a pending address claim on NETDEV_DOWN leaves
+  ecu->addr set to the unconfirmed address (net/can/j1939/bus.c:116-117).
+- [Medium] The failure described in the commit message cannot occur in
+  the tree this patch applies to.
+- [Low] The stable metadata is misleading.
+- [Low] The comment in j1939_ecu_timer_handler()
+  (net/can/j1939/bus.c:151-157) that justifies write_trylock() names…
 
-I tested this with 200 waiting CHANGE_NOTIFY requests, which hold about
-20 KB. After the failed login, the server answered the first
-SESSION_SETUP of a new login. It did not read the second one in the 13
-seconds that I waited. The connection only returns to GOOD when that one
-is handled, so the limit stays at 16 KiB. Without the patch the new
-login succeeds and the connection works again. With 140 waiting requests
-it also works with the patch.
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but
+  j1939_ac_recv() (net/can/j1939/address-claim.c:257-268) and…
 
-Is it intended that the limit for buffers that are already held changes
-with the connection state?
+--
 
-> +		 * request worth of buffers.  The client then waits in TCP flow
-> +		 * control, and the other connections are not affected.
+can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
 
-The requests that the server has not read yet can be lost when another
-session on the same connection ends. I tested this with two sessions on
-one connection. The second session sent four 4 MiB WRITEs while the
-filesystem was frozen for three seconds. Meanwhile the user of the first
-session logged in on a new connection and named the first session in
-PreviousSessionId.
+This commit makes j1939_ecu_unmap_all() cancel the address-claim timers of
+all ECUs on the priv->ecus list before unmapping the entries in priv->ents[].
+The intent is to stop a pending timer from re-mapping an ECU after the
+network device has been unregistered.
 
-With the patch, two WRITEs succeeded. The third was checked against the
-16 KiB limit after the connection had left the GOOD state, and the
-server closed the connection with "PDU length(4194416) exceeded maximum
-allowed pdu size(16384)". The last two WRITEs were not done and got no
-reply. Without the patch the server had read all four before the first
-session ended. All four succeeded and the connection stayed open.
+> j1939_ecu_unmap_all() iterates priv->ents[] to unmap ECUs during
+> NETDEV_UNREGISTER, but does not cancel the address-claim timers on those
+> ECUs.
 
-Is it intended that the end of one session can now drop the WRITEs of
-another one?
+[ ... ]
 
-> +		if (ksmbd_conn_req_bytes_full(conn)) {
-> +			if (ksmbd_conn_peer_closed(conn))
-> +				break;
+> If a pending timer fires after the network device is unregistered,
+> j1939_ecu_timer_handler() calls j1939_ecu_map_locked() which re-maps
+> the ECU into priv->ents[]. This creates a stale reference to a freed
+> ndev, leading to a resource leak and potential further issues when
+> the priv structure is later torn down.
 
-This can leave older data in a file when a client breaks its own oplock.
-In my test the client holds a batch oplock on a file. On the same
-connection it sends two compounds of CREATE, WRITE and CLOSE for that
-file, each with a 1 MiB WRITE over SMB 2.1. The CREATEs break the oplock
-and wait for the acknowledgment. The two compounds reach the limit, so
-the server does not read what the client sends next. That is an 8 KiB
-WRITE on the first handle, which stands for the flush of cached data,
-and then the acknowledgment.
+[Severity: Medium]
+Can this sequence still happen in the tree this patch applies to?
 
-With the patch, the compounds and an open from another connection
-finished after 35 seconds, when the break timed out. The flush was
-applied after the compounds, so its 8 KiB had the old data. The
-acknowledgment was refused with STATUS_INVALID_OPLOCK_PROTOCOL. Without
-the patch everything finished within 0.2 seconds and the file had the
-new data. With 512 KiB WRITEs, which stay below the limit, it also works
-with the patch.
+Commit 9b66149381ebe9 ("can: j1939: fix "struct j1939_ecu" refcount leak")
+describes the same timer-after-unmap_all scenario, and
+j1939_ecu_map_locked() already has this guard:
 
-How should the flush and the acknowledgment get through when the
-requests at the limit are waiting for them?
+net/can/j1939/bus.c:j1939_ecu_map_locked() {
+    ...
+	if (!kref_read(&priv->rx_kref))
+		return;
+    ...
+}
 
-> +			wait_event_interruptible_timeout(conn->req_running_q,
-> +							 !ksmbd_conn_req_bytes_full(conn) ||
-> +							 !ksmbd_conn_alive(conn),
-> +							 HZ);
+On NETDEV_UNREGISTER, j1939_ecu_unmap_all() is only reached from the final
+rx_kref put:
 
-ksmbd_conn_alive() can sleep, but the condition is evaluated in
-TASK_INTERRUPTIBLE. It can call
-ksmbd_conn_has_valid_or_expired_session(), which takes sess->chann_lock
-with down_read(). I found this by reading the code and did not test it.
-It can happen on a connection that is older than 45 seconds and only has
-a session that was bound through multichannel, when its last requests
-have left req_running but not yet req_bytes. CONFIG_DEBUG_ATOMIC_SLEEP
-would warn about it.
+j1939_sk_netdev_event_unregister()
+  j1939_netdev_stop()
+    kref_put_mutex(&priv->rx_kref, __j1939_rx_release, ...)
+      __j1939_rx_release()
+        j1939_ecu_unmap_all()
 
-Is the full ksmbd_conn_alive() check needed inside the condition?
+rx_kref is already zero there, so a timer firing later maps nothing and
+drops its own reference.
 
->  	kvfree(work->request_buf);
-> +	ksmbd_conn_charge_request(work, 0);
+Is "a stale reference to a freed ndev" accurate? j1939_ecu_create_locked()
+calls netdev_hold() for each ECU, and that reference is only released in
+__j1939_ecu_release().
 
-A finished WRITE stays charged with its whole payload until
-ksmbd_conn_write() has returned for its response. This can deadlock with
-a client that sends all its requests before it reads any response.
+Re-mapping is still possible on NETDEV_DOWN, where j1939_netdev_notify()
+calls j1939_ecu_unmap_all() while rx_kref can be non-zero. That does not
+leak, because the final __j1939_rx_release() unmaps again.
 
-I tested this with six READs followed by nine WRITEs, 4 MiB each. The
-READ responses fill the socket while the client is still sending. Two
-finished WRITEs wait behind them and are still charged, so the
-connection is at the limit and the server stops reading. The client then
-blocks in send() and never gets to read the responses. Neither side can
-continue until the existing send timeout of 5 seconds expires and the
-server closes the connection. Only two of the nine WRITEs were stored.
+Cancelling the timers does stop a timer and its ECU, priv and ndev
+references from outliving teardown by up to about 250 ms, but the changelog
+does not mention this.
 
-Without the patch the server keeps reading. The client can finish
-sending and starts to read before the timeout, and all 15 requests
-succeed.
+Could the changelog mention 9b66149381ebe9 and the NETDEV_DOWN behaviour
+change, and describe a failure that remains with that commit applied?
 
-Does a finished request have to count while it waits to send its
-response?
+> Fixes: 93a27b5891b8 ("can: j1939: add missing calls in NETDEV_UNREGISTER notification handler")
+> Cc: stable@vger.kernel.org
 
-> +	.peer_closed	= smb_direct_peer_closed,
+[Severity: Low]
+Is this the right Fixes: target? 93a27b5891b8 only adds
+j1939_cancel_active_session() and j1939_sk_netdev_event_netdown() to the
+NETDEV_UNREGISTER case. It touches neither j1939_ecu_unmap_all() nor the
+address-claim timer.
 
-On SMB Direct, sending depends on receiving. I found this one by reading
-the code too and did not test it. While the handler does not read, the
-received segments stay in the reassembly queue and their buffers are not
-posted again. When the client has enough inline data to send, it can use
-up all of them. It then has no credits left to send anything, including
-new credits for the server. If the server has large inline responses to
-send at that time, the worker that is about to use the last send credit
-waits in smbdirect_connection_send_single_iter() with conn->srv_mutex
-held. The other finished requests wait for that mutex and keep their
-buffers. If these reach the limit, the handler does not start to read
-again. It looks like only the idle timeout ends this, after about two
-minutes.
+The missing cancellation seems to date from 9d71dd0c7009, which
+9b66149381ebe9 cites for the same leak.
 
-Can this happen, or is there something that prevents it?
+Should the stable request also name 32ef7b4de77b34 ("can: j1939: avoid
+address-claim timer deadlock") as a prerequisite? That commit changed
+j1939_ecu_timer_handler() from write_lock_bh() to write_trylock().
 
-Thanks,
-Ian
+If this patch is applied to a tree without it, can this deadlock?
+
+CPU1
+j1939_ecu_unmap_all()
+  write_lock_bh(&priv->lock)
+  j1939_ecu_timer_cancel()
+    hrtimer_cancel()              <- waits for the running handler
+
+CPU2
+j1939_ecu_timer_handler()
+  write_lock_bh(&priv->lock)      <- waits for CPU1
+
+The target tree already has the trylock, so it is not affected. The contents
+of the stable branches were not checked.
+
+> diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
+> index b045d5c177e37..d857e93140c8e 100644
+> --- a/net/can/j1939/bus.c
+> +++ b/net/can/j1939/bus.c
+> @@ -109,9 +109,13 @@ void j1939_ecu_unmap(struct j1939_ecu *ecu)
+>  
+>  void j1939_ecu_unmap_all(struct j1939_priv *priv)
+>  {
+> +	struct j1939_ecu *ecu;
+>  	int i;
+>  
+>  	write_lock_bh(&priv->lock);
+> +	list_for_each_entry(ecu, &priv->ecus, list)
+> +		j1939_ecu_timer_cancel(ecu);
+
+[Severity: High]
+Can this deadlock on CONFIG_PREEMPT_RT?
+
+ecu->ac_timer is set up with HRTIMER_MODE_REL_SOFT, and
+j1939_ecu_unmap_all() now calls hrtimer_cancel() on it with priv->lock
+held for writing. On PREEMPT_RT, if the callback is running,
+hrtimer_cancel() goes through hrtimer_cancel_wait_running(), which takes
+cpu_base->softirq_expiry_lock. That gives the order:
+
+  priv->lock -> softirq_expiry_lock
+
+hrtimer_run_softirq() holds softirq_expiry_lock while it runs the soft
+hrtimer callbacks, and the transport timer is one of them:
+
+hrtimer_run_softirq()             <- takes softirq_expiry_lock
+  j1939_tp_txtimer()
+    j1939_simple_txnext() or j1939_xtp_txnext_*()
+      j1939_send_one()
+        j1939_ac_fixup()
+          j1939_ecu_get_by_name()
+            read_lock_bh(&priv->lock)
+
+That is the reverse order:
+
+  softirq_expiry_lock -> priv->lock
+
+The write_trylock() in j1939_ecu_timer_handler() does not help, because
+the lock is taken by a different timer on the same CPU base:
+
+CPU0
+j1939_ecu_unmap_all()
+  write_lock_bh(&priv->lock)
+  hrtimer_cancel(&ecu->ac_timer)
+    hrtimer_try_to_cancel()       <- returns -1, callback running
+
+CPU1
+hrtimer_run_softirq()             <- holds softirq_expiry_lock
+  j1939_ecu_timer_handler()
+    write_trylock() fails, returns HRTIMER_RESTART
+  hrtimer_sync_wait_running()     <- timer_waiters still 0, lock kept
+  j1939_tp_txtimer()
+    read_lock_bh(&priv->lock)     <- waits for CPU0
+
+CPU0
+    hrtimer_cancel_wait_running()
+      spin_lock_bh(softirq_expiry_lock)   <- waits for CPU1
+
+Neither side can make progress, so the closing task and the soft hrtimer
+processing on CPU1 are both stuck. The window is narrow, but lockdep can
+report the inversion without hitting it.
+
+An unprivileged user can reach this path by closing the last J1939
+socket, via j1939_sk_release() -> j1939_netdev_stop() ->
+__j1939_rx_release(). __j1939_rx_release() does not cancel active
+transport sessions first, so a session txtimer may still be armed.
+NETDEV_DOWN also calls j1939_ecu_unmap_all().
+
+j1939_ac_process() already cancels the timer under priv->lock, so the
+inversion itself is not new, but this patch adds it to the teardown and
+NETDEV_DOWN paths.
+
+Could the timers be cancelled without holding priv->lock here, for
+example by taking a reference on each ECU under the lock and calling
+hrtimer_cancel() after dropping it? If so, what would stop a new address
+claim from re-arming a timer in between on NETDEV_DOWN, where rx_kref can
+still be non-zero? And should j1939_ac_process() be converted the same
+way?
+
+[Severity: Critical]
+Can this loop in j1939_ecu_unmap_all() (net/can/j1939/bus.c) read
+ecu->list.next from a freed ECU?
+
+For a claim from a NAME that has not been seen before, j1939_ac_process()
+creates the ECU, starts the timer and drops the creation reference:
+
+net/can/j1939/address-claim.c:j1939_ac_process() {
+    ...
+	j1939_ecu_timer_start(ecu);
+ out_ecu_put:
+	j1939_ecu_put(ecu);
+    ...
+}
+
+For the next 250 ms the armed timer holds the only reference. The ECU is on
+priv->ecus but not yet in priv->ents[].
+
+If j1939_ecu_unmap_all() runs in that window, from NETDEV_DOWN or from
+__j1939_rx_release() when the last socket closes:
+
+j1939_ecu_unmap_all()
+  j1939_ecu_timer_cancel(ecu)
+    hrtimer_cancel() returns 1
+    j1939_ecu_put(ecu)
+      __j1939_ecu_release()
+        list_del(&ecu->list);
+        kfree(ecu);
+
+list_for_each_entry() then loads ecu->list.next from the freed object. If
+that memory still holds LIST_POISON1, the next hrtimer_cancel() works on a
+bogus pointer. If it was reallocated, the loop operates on unrelated data.
+
+The same state is reachable locally by sending a claim and closing the last
+J1939 socket within 250 ms, since j1939_sk_release() calls
+j1939_local_ecu_put() before j1939_netdev_stop().
+
+Would list_for_each_entry_safe() work here?
+
+[Severity: Medium]
+What happens to an ECU that survives this cancellation in
+j1939_ecu_unmap_all() (net/can/j1939/bus.c) on NETDEV_DOWN?
+
+j1939_ac_process() stores the proposed address in ecu->addr before starting
+the timer. If the interface goes down within 250 ms of the claim, the timer
+is cancelled but ecu->addr keeps the unconfirmed address. A socket bound
+with that NAME keeps the ECU alive.
+
+When the interface comes back up and the same claim is repeated,
+j1939_ac_process() takes the early exit and does not restart the timer:
+
+net/can/j1939/address-claim.c:j1939_ac_process() {
+    ...
+	if (ecu && ecu->addr == skcb->addr.sa) {
+    ...
+		goto out_ecu_put;
+	}
+    ...
+}
+
+The ECU then stays unmapped, and j1939_ac_fixup() keeps returning
+-EADDRNOTAVAIL for sends using that NAME. This lasts until a different
+address is claimed or every socket holding the NAME releases it.
+
+Before this patch the timer still fired after NETDEV_DOWN and mapped the
+ECU, because rx_kref is non-zero while the socket is bound. ECUs that were
+already mapped at NETDEV_DOWN had the same stale address problem before this
+change.
+
+Should ecu->addr be reset to J1939_IDLE_ADDR when a pending claim is
+cancelled here?
+
+[Severity: Low]
+This isn't a bug, but should the comment in j1939_ecu_timer_handler()
+(net/can/j1939/bus.c) be updated as well? It explains the write_trylock() by
+naming only j1939_ac_process():
+
+	/*
+	 * j1939_ac_process() cancels this timer while holding priv->lock.
+	 * Don't block here, otherwise the timer and receive paths can
+	 * deadlock waiting for each other on different CPUs. Retry shortly
+	 * if the lock is held by the address claim writer or by a reader on
+	 * the receive path.
+	 */
+
+With this patch, j1939_ecu_unmap_all() also cancels the timer under
+priv->lock and relies on the same trylock. The comment could name both
+callers or state the rule generally.
+
+[Severity: Critical]
+This is a pre-existing issue and was not introduced by this patch, but can
+priv->ecus change underneath this walk even though priv->lock is held?
+
+j1939_ac_recv() and j1939_ac_fixup() (net/can/j1939/address-claim.c) drop
+their temporary ECU references without holding priv->lock, for example:
+
+net/can/j1939/address-claim.c:j1939_ac_recv() {
+    ...
+		ecu = j1939_ecu_get_by_addr(priv, skcb->addr.sa);
+		if (ecu) {
+			skcb->addr.src_name = ecu->name;
+			j1939_ecu_put(ecu);
+		}
+    ...
+}
+
+__j1939_ecu_release() neither takes nor asserts priv->lock before calling
+list_del() and kfree(). If the unlocked put is the final one:
+
+CPU1
+j1939_ac_recv()
+  j1939_ecu_get_by_addr()         <- map ref + temporary ref
+
+CPU2
+j1939_ac_process()                <- holds priv->lock
+  j1939_ecu_unmap_locked(prev)    <- drops the map ref
+
+CPU1
+  j1939_ecu_put()                 <- final put, priv->lock not held
+    __j1939_ecu_release()
+      list_del(&ecu->list);
+      kfree(ecu);
+
+Another CPU holding priv->lock in j1939_ecu_find_by_name_locked(), or in the
+new loop here, could then follow a poisoned or freed entry.
+j1939_ecu_get_by_name_locked() could also call kref_get() on an ECU whose
+refcount is already zero.
+
+list_for_each_entry_safe() would not close this race, since the saved next
+entry could be the one being freed. This was traced in the code and not
+reproduced.
+
+Could the final put be made to run under priv->lock?
+
+> +
+>  	for (i = 0; i < ARRAY_SIZE(priv->ents); i++)
+>  		if (priv->ents[i].ecu)
+>  			j1939_ecu_unmap_locked(priv->ents[i].ecu);
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224140405.549609-1-tristmd%40gmail.com
