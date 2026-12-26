@@ -1,88 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798304671;
-	b=5e4JB3bMMBinEz+3GxxIXVSp6sCduSwNT+yxnhb0taTwOqBqHeUPggFWWH/rcrlL2THz
-	 9slRzUc/G1Og9qXAi3LE08rZZ9NpCxi2b/2Kr4x897eJzqOQOfnVSMhn4goAAP7uyKR5I
-	 U7RDBV0+fwan2ekdAgjqWK0EL/qCMwvrJ0GifL9e1q0GuUHhckK9Y7rQtaJhyl3XNp+jY
-	 cUdgmDsIVcHLxyO99KD918xk7k90lGVtU0avNEdW1osPfT3zpyafK2gkWmK0FoJwuxTcH
-	 zKYdI3yhdjohQrYk8PjlhTxZDMlLLPbpw5EIOgEXhTmH2zYtYeWZ8G7mOX8qzRaFatg==
+	t=1798305376;
+	b=mEsbUmXzxlzgRTUv39tiBAdXDTlNuiPRiDaUtn88cHqNE30vmZNNWRhsh0EnnobJKDMr
+	 O1FfymVGnaZEJrCYZN+6NpRhZpNwSoqoOsOjP9rp0sK2SXLpVOWRvewy2cdhm0sc91RGh
+	 EQOS8Sck54fiBMspCjfifBbaYKQ2ftywWcq0qJs/jl7e2KUnRPiyyxOGoJlbFA3msUBYL
+	 zzZOlaHFZ/HF6Ag1KKvVuLhTfZLgTzHDbJvoabTBggR+G2D70vxYP5kYe71A6/+cP+S+r
+	 6Axh1NGWzQKoOxx0Oy1o9WSMSTt+CWyS7pEfcaW6na3AyNbD2A5/XBg03Uc5x2E1pww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798304671;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=i5uIWkxG7T9B1mxe8KcrQMjSitpykmdORQlY+KGw/88=;
-	b=1OtO4qanWaQuHsoxWMUFrM9YosOqxFFTr3w+Nv0ezENVwSwRRQAhWsSBhkCyZS0JyWPE
-	 NEmc772gcak0XoK70pUl6/mWI/yRId+DNvNQyPHRADL2FNUKD2sLABo98KoRhvHu6vanN
-	 zBLCikk9NyY2qIe10kcv+sO8gSsMwDTlR79swnxh8y9sMGOgtpN3Ajez0zafPVMw/7FoD
-	 ZuYb4y/FMH1P8tYF8ki1iVilGQb8lgOw9mbNDDVpfNXZH8m3/7w9S7xJwXLNW3UvqefN8
-	 jO6pCh2GZ+V7wBMEpeR4GItgL+6AZVR5LSR/JYhKIUp9X9igBcrmn0XcxIe/1IvA3Cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798305376;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=b96b9ZJW+NjuUfVr+ZkfeYCwkjbmu5G+ZHhzEEEr940=;
+	b=4Vv/N+0wbmMvgWzjYLruOwrmGkSx0g2NzMEWe5n1ta/2RmcrHRBbJL/oV5fLaZ/qEgrO
+	 10hhpfaOtG3399yUiCUOw6lNlq4LZUQ9nQ74s1G34QYZbP1LRnwoL/GCZJz5VEg3YeJGN
+	 Tjk7ZJX6yN3flwRGgmUFCSKIk92j5CfZu4BMyPqs3x5Y2E0CFvxxKQyCPgNDa5BTe8cf7
+	 +GSjlLp9QEdjXydIpZYCPLI2+8+u3YPPUZOu8zfRB+WuCy2uzXb6nEsODYzWNXiDb65su
+	 pqAIlOEBLh0l7S8uuXuAlAOSvOijez1ce3YxN8JXi2J/2pHniNUZb15mHP4btFWFhhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J7AKov6p;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=QPkv2uBK;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0E06606A31A;
-	Sat, 26 Dec 2026 17:04:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0E06606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 581CF606A31A;
+	Sat, 26 Dec 2026 17:16:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 581CF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J7AKov6p
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798304670; x=1829840670;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=i5uIWkxG7T9B1mxe8KcrQMjSitpykmdORQlY+KGw/88=;
-  b=J7AKov6pfHVPqXwafLouEmqp/O/jxMThlFh6nJQoEFvlZfehVPUmV+Q3
-   7uwnh6iJAF8hSRgPswOP0RLBiMPEJrlo2+iqZuS/uj2QdhPqQmqP5VvWD
-   FzTWNv1dhFgf9AjdWKX7NIfY39g9/kFkMdRbNAZffpAvvqFPVLxeUDq6C
-   5PME2+ov5qfenFysSanMQhsk4aRdFqWYBJkyqbG4r0eOxMH9IjxOXDfk6
-   /Uo5+mxgxaRZjKBQTKmrv2g6S3C4CAG4wwHmyS/4kWqePjZto3VVk1C71
-   iGLhfBy12/hN+d6Tn82jQea3EGOhKoeXaAlEWq7n7fKqNz4m8LYzrA6wB
-   w==;
-X-CSE-ConnectionGUID: 8LgvHH27ShGmvva9TBjJ5w==
-X-CSE-MsgGUID: 0a63rAnrQq212ObTKvnvrw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12007"; a="6920536"
-X-IronPort-AV: E=Sophos;i="6.29,128,1794902400"; 
-   d="scan'208";a="6920536"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 26 Dec 2026 09:04:29 -0800
-X-CSE-ConnectionGUID: xCrpMhKnTv+bnBEaJIdr2A==
-X-CSE-MsgGUID: 7V0aL4peQIKgUUcb7Yg/ag==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,128,1794902400"; 
-   d="scan'208";a="19906849"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 26 Dec 2026 09:04:26 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xhVBv-0000000031X-3wph;
-	Sat, 26 Dec 2026 17:04:23 +0000
-Date: Sat, 26 Dec 2026 18:04:16 +0100
-From: kernel test robot <lkp@intel.com>
-To: Xiang Mei <xmei5@asu.edu>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, netdev@vger.kernel.org,
-	ipsec@lists.linux.dev, linux-kernel@vger.kernel.org,
-	co+300a988eece0cda0@bugs.sh, Xiang Mei <xmei5@asu.edu>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net] xfrm: do not let xfrm4_transport_finish() return
- -EINVAL
-Message-ID: <20261226180133.94uXNOme-lkp@intel.com>
-References: <20261224194259.3815118-1-xmei5@asu.edu>
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=QPkv2uBK
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 4D3945340207;
+	Sat, 26 Dec 2026 18:16:02 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1798305362;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=b96b9ZJW+NjuUfVr+ZkfeYCwkjbmu5G+ZHhzEEEr940=;
+	b=QPkv2uBKK2qX6vMu1nNHtWVFZ8XZ14X/LkTJR+m9r/ukgy626YTFrxf5lBRt7/i38qJELh
+	CvyeZi0SPTRdPT9TfTxCffwEhczdPOxDD9c3DOD2YMo+R0bJMYch+3p2ujQaL574cHoqdm
+	3Jn1M5kq7IBHtv5OfR9TgwyvS1H89MM=
+Message-ID: <313927a6-0b40-4d36-8a1d-ef8d8c68a378@ixit.cz>
+Date: Sat, 26 Dec 2026 18:16:01 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,69 +60,78 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261224194259.3815118-1-xmei5@asu.edu>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: i2c: s5kjn1: Fix crop height returned by
+ get_selection
+To: nemu1.2500.o.o@gmail.com,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Sakari Ailus <sakari.ailus@linux.intel.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, stable@vger.kernel.org
+References: <20261215-s5kjn1-crop-height-v1-1-74fe4a391b8e@gmail.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261215-s5kjn1-crop-height-v1-1-74fe4a391b8e@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Xiang,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on net/main]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Xiang-Mei/xfrm-do-not-let-xfrm4_transport_finish-return-EINVAL/20261224-124259
-base:   net/main
-patch link:    https://lore.kernel.org/r/20261224194259.3815118-1-xmei5%40asu.edu
-patch subject: [PATCH net] xfrm: do not let xfrm4_transport_finish() return -EINVAL
-config: openrisc-randconfig-2200-20261226 (https://download.01.org/0day-ci/archive/20261226/20261226180133.94uXNOme-lkp@intel.com/config)
-compiler: or1k-linux-gcc (GCC) 12.5.0
-smatch: v0.5.0-9187-g5189e3fb
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261226180133.94uXNOme-lkp@intel.com/
-
-smatch warnings:
-net/ipv4/xfrm4_input.c:58 xfrm4_transport_finish() warn: always true condition '(-iph->protocol != -22) => (0-255 != (-22))'
-
-vim +58 net/ipv4/xfrm4_input.c
-
-    48	
-    49	int xfrm4_transport_finish(struct sk_buff *skb, int async)
-    50	{
-    51		struct xfrm_offload *xo = xfrm_offload(skb);
-    52		struct iphdr *iph = ip_hdr(skb);
-    53		struct net_device *dev = skb->dev;
-    54	
-    55		iph->protocol = XFRM_MODE_SKB_CB(skb)->protocol;
-    56	
-    57	#ifndef CONFIG_NETFILTER
-  > 58		if (!async && -iph->protocol != -EINVAL)
-    59			return -iph->protocol;
-    60	#endif
-    61	
-    62		__skb_push(skb, -skb_network_offset(skb));
-    63		iph->tot_len = htons(skb->len);
-    64		ip_send_check(iph);
-    65	
-    66		if (xo && (xo->flags & XFRM_GRO)) {
-    67			/* The full l2 header needs to be preserved so that re-injecting the packet at l2
-    68			 * works correctly in the presence of vlan tags.
-    69			 */
-    70			skb_mac_header_rebuild_full(skb, xo->orig_mac_len);
-    71			skb_reset_network_header(skb);
-    72			skb_reset_transport_header(skb);
-    73			return 0;
-    74		}
-    75	
-    76		NF_HOOK(NFPROTO_IPV4, NF_INET_PRE_ROUTING,
-    77			dev_net(dev), NULL, skb, dev, NULL,
-    78			xfrm4_rcv_encap_finish);
-    79		return 0;
-    80	}
-    81	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+On 15/12/2026 13:48, Minase Ray via B4 Relay wrote:
+> From: Minase Ray <nemu1.2500.o.o@gmail.com>
+> 
+> s5kjn1_get_selection() assigns the mode width to the height of the
+> rectangle, so userspace gets a wrong height for both the crop rectangle
+> and the crop bounds.
+> 
+> Return the mode height instead.
+> 
+> Found by code inspection with the help of Claude Code, which also
+> drafted the fix and this message.
+> 
+> Fixes: e38fd0933c75 ("media: i2c: add Samsung S5KJN1 image sensor device driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
+> ---
+Reviewed-by: David Heidelberg <david@ixit.cz>
