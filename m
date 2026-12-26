@@ -1,85 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798273711;
-	b=ahlQNcIerZq50mwpyIupgjWsTjtzIJrz/dbN2uRPrydICtr7Nx3LXL+zSOunXWguLTuS
-	 msb+XkqCjXHhk4bVzc0mviQHd+xkuHMXlDpVJhWUy17g3p9Ll5xJEFPBpufEt84e8yz9L
-	 TZn2R5D74Jz8tOC36gMKjD0/48AOqqNL7E5AsVxhll8vo8RPIdqBRarodXP3ee7TphZ4k
-	 r2INosBBQuiHBhIlnD1ZJkAKqd+s9t29yGJAKuiag+sYwkoe8BhVTTfr9U9ELvQ0BxpCc
-	 NkuH7pRaBA/o1CJR8DrDhv+gowJOeK1IRUCn1qM2Lvtfe05nl/cNYDvFW2HThlk51wQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798273711;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=Ijmty7DzKnhHQ3pbnCPfMJEpXGaxxJosIILtbnU2kQ0=;
-	b=PsOS5lXJTaTdd05zqMWak3kKRlZ5PV/06TFkJiQfZ428cmuqClpwRXVMEaDXYnVZ5nNN
-	 O8VwkaZ6bOblG0JKmxFff9yiaCy2SKI2KhHTjLiIv6JCD7CsD2zUO+gtIZ8ZZR6B1JGP9
-	 DkBrXovnMxVcBkSfp54OAlMm/9i9utU8AHC247QgTIjzp1CYZDRpGX3R686BruWAWpY8V
-	 xFnCHGl0HOtewc5Hc4foLfliPxsdmmkES1Dkdfk6TZTWqs2z4MgwtqmKcBeTl7LR16HgY
-	 jnARBcida+42tPbyNTU66R5lH1+zxu7hZs30na75gKsoFuG46Qf4cTFllFzgA2c65mg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AiYfvOeS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4146606A31A;
-	Sat, 26 Dec 2026 08:28:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AiYfvOeS
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798273711;
-	b=b7gyG3ZFBwaUNu7Mq57G4HW4dQfyWtNc9oaviZU2JQarD6+C8v67vTwe7iGotibdA4bc
-	 LsIlPBoKfsXW9qBq7RUFfV19HCZKXxeHPPL7QXUM/2XEHwZVOZCLPqmFBUjNIq1gS7KnU
-	 HBRuZ7zrU5E1WlPMqZQ17IIi2qFUjE2eSxAxZBtj0neZZfVNaOAmjwLOeyzBR5oc+AUWf
-	 Jp6acjSc+78LP9R8v4V4ZlwUFcRAbxQ9gvfBjdv2dAbh8dQa9cULVdLWoT6vNqtDxv/Nk
-	 HFIeAb1eRCr1ZcTRZSTRcJAg5mK3y8GrK8BkBCxyJBIXc/fAnRG37uDCr1bRFFe4B4Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798273711;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=Ijmty7DzKnhHQ3pbnCPfMJEpXGaxxJosIILtbnU2kQ0=;
-	b=hLDZE5+4x/H6xRiRSyuWWdyL3Z4N4LM/96mqLwRwuKxjOmz9ebADfVJt/FvngnaOknyw
-	 Gtn/tmuyNJbir4mEOuTJ2nZG8YxhrCHYxvHJElHVar7iYnL/I2x6s+1Y+cyyB7eVoS/JL
-	 VD7+Z2zRN/G3hbLATaFTZ6u7MLBAxDNbU79VH1DeN14vr3O3cz5NvLy2DvCpamkpVlHZY
-	 VdtGVse1bAsU+UI/g2rGGFS+3/DbUPxnVsOtWw6cwc1IxO8AG4H2IClQsaJ4ncuvns0Og
-	 VyUUMtbqwLXziMG+vRv1jRFjIj2Vh33rW6PkQ+yU8S/OMvGNG22ZU6DjmIc+ZXzuDLw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.48.65
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798273744;
+	b=2dXabvAVhRD0vWRYMUVuVcqslwgTVhqMFLO2J9EFWpGu3XrFjbx1/kY5CZwmFCzZYYg4
+	 1qbItMkzNslZt+UDnUxqGe96vVASDG8jx2/ggiyMCqkDTvnnW4u8m1jAvRk4RfK7i3NEV
+	 BQiubfsFEVovDOmkLG2C6FCynBmPMRVh5WxIBXNdCV88z3l0DvCSbYG4170e+JjojPXra
+	 9Cxzi+Ch4G0jIyrbmELYVlczPiR73MBToo9P1xIdFPg0mdfBTFYePpDAVQ836N3dSpxSf
+	 eAW2h1dKRgbL5KFmGvrxLARC2w5B+RvLWBlY37g4zQsS5hbYRNmSMPK6slHKoaZ+pHw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798273744;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:
+	 Feedback-ID:X-SES-Outgoing;
+	bh=BmoXqrGZ7aKtAnfJ4uT3XItZsEljSzT1+V9Fh/4Yl/c=;
+	b=PZllWa18EEzL4qnMHRpCufumeDKhEjrJs3UVIsi8+QFZ+aWKh0rCUp71fh6CRMhFS389
+	 Kr57XaOmTA67W/0w/EjT8JpJbPIVjixPMhb2EkIzZgQWsBGlJF+44crz7mT7aTvtzVDOi
+	 WVCHOj7OfAB5TMBWQnSf4nSlsnGz8ttpQ33pa+9+DkJeOPXDlWbLM54uWowGT2jPY7aPG
+	 fuHplOqdvZYMeCtD7hXa06vbfGhkVc2E86uQsd3j8OUMvm9qFaQAZuelgDYICB/1ttlw6
+	 0rAOcjA/Vcc4VmZOVpANAtkApNZ+qIAM65G5cdtu+t+igcvgD0Oj+qAf9yDbhniTegg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ahmedabdelfattah.dev;
+	spf=pass smtp.mailfrom=send.ahmedabdelfattah.dev;
+	dkim=pass header.d=ahmedabdelfattah.dev header.i=@ahmedabdelfattah.dev header.a=rsa-sha256 header.s=resend header.b=BCUdHdq4;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=VndfbB8Y;
+	arc=none smtp.remote-ip=54.240.48.65
+Received: from a48-65.smtp-out.amazonses.com (a48-65.smtp-out.amazonses.com [54.240.48.65])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 96E4C1F000D9;
-	Sat, 26 Dec 2026 08:28:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798273711;
-	bh=Ijmty7DzKnhHQ3pbnCPfMJEpXGaxxJosIILtbnU2kQ0=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=AiYfvOeSdXVqneEx0bOwWYUPCDGjYybq/KjrrmvrvCctNu1BYWk5xo2qspa/UV2We
-	 scYbYARgi4bTxHhbluf38N8ZsXXuEkkarV6eZIhxewL3dZtluGOHALakJZ+Ez3BhXh
-	 2wYdBb5z7zNxN775NlXxRZFXZN9HGzNKnqu5eiRISeYuHF9a0pWWrhCf8CvqnpsojB
-	 pZVxjJA8svECyc/K/NqcvvT7PthztBBo3YnqRtq6QP2VVh03U5otg47VzCKKyVgD5w
-	 zog9BapdQazLOSdvIQ2rBbpCMdg8BpyUZXMlUYBhUiW5sJuEYZ1rnhQftItVmVMeBC
-	 W6DoXl5MEo65g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id ECA3F57B97;
-	Sat, 26 Dec 2026 08:28:29 +0000 (UTC)
-From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
-To: boris.brezillon@collabora.com, robh@kernel.org, steven.price@arm.com, 
- adrian.larumbe@collabora.com
-Cc: maarten.lankhorst@linux.intel.com, mripard@kernel.org, 
- tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH] drm/panfrost: Init coherency features after hw_features
-Date: Sat, 26 Dec 2026 08:28:28 +0000
-Message-Id: <20261226082828.74531-1-iasnezhkov@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8C57606A322
+	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 08:29:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8C57606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ahmedabdelfattah.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.ahmedabdelfattah.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=ahmedabdelfattah.dev header.i=@ahmedabdelfattah.dev header.a=rsa-sha256 header.s=resend header.b=BCUdHdq4;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=VndfbB8Y
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=ahmedabdelfattah.dev; t=1798273742;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=LhbUeqCaTWwLacQ5JiirGvpH/mjH7GISNSCjQAeb2WQ=;
+	b=BCUdHdq4qQzUSwW9xZZlH9zjroaC/PUaxYw7IX5tBYvv4Bv1fM/P2dmiBYTH66kH
+	5ftx1eykbmWM8qGQmZMlQqY30q2rwufNHaVqq5+SDWrBnk9/KriEaP37EDxa3JipVlZ
+	lVuZ3VsFOMQTAIAlzp6AM9ikimJINfFYipzaRnVk=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1798273742;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=LhbUeqCaTWwLacQ5JiirGvpH/mjH7GISNSCjQAeb2WQ=;
+	b=VndfbB8YSKuQtVRrq3WnTvaOXBYpDPXvMYw/FQe5jn1HSGAxsQ7hO0IMZpO0yKsv
+	IqK58FMQCiV2Xea7oTXohqW9GcOAD1dmWa7MbdwYrjpwoMpfKpjmWZyL6QhVuRZugRl
+	FUn8LBerLP0+iPRpwFPRIwkExP52g2J1tTKE7Qq0=
+From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+To: stable@vger.kernel.org
+Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com, 
+	jon@nutanix.com
+Subject: Please apply 3b34d6324d1f to 6.18.y, 6.12.y, 6.6.y and 6.1.y
+Message-ID: <010001a2b177b6a2-491c2f7f-e70a-478b-816b-891c826702ec-000000@email.amazonses.com>
+Content-Transfer-Encoding: 7bit
+Date: Sat, 26 Dec 2026 08:29:02 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,105 +66,25 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798273708; l=4007;
- i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
- bh=/30DnU0izhIMFxKE3lO1OaZzfrIyEAQXZ5Kw/OWDxmU=;
- b=gDfn8KjvwjlP46fFOCkigStrTsygcDIf8bpaVJmsZu5l3Rbe7SL8VcKpufPO//mmoXTzhMqBO
- yN4x0IZNOL5CLlxzVit4+cVAhUewwqX+69IXx/sTV3Rg7WR3G/Q/PIR
-X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
- pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
-X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
- auth_id=1643
-X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
-Reply-To: iasnezhkov@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.us-east-1.uCKvsN4fow5iTxhgdfCiLkD52dLS8e5zeZeNIHIyObThYgWj6io55JEpA9Lr59BibvMHOQwybONW0pi/CZ0koY1A1i17AG2yWEV8SeTaUDUkRN5zlcaoQEhviEafOoOqtPZhQs319GE3nsx7+JZeBdmAUyq6td6+kg0Qy2oXHvo=:1.us-east-1.pAEstvQcjyhQNKGKcgSlzI7SVR8ZSG5wSmKwiz/A8Dg=:AmazonSES
+X-SES-Outgoing: 2026.12.26-54.240.48.65
 
-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+Hi,
 
-panfrost_gpu_init_features() checks HW_FEATURE_COHERENCY_REG before
-matching the model and filling pfdev->features.hw_features. Since
-hw_features is still zeroed, GPU_COHERENCY_FEATURES is never read and
-coherency_features always falls back to BIT(COHERENCY_ACE_LITE).
+please apply this mainline commit to 6.18.y, 6.12.y, 6.6.y and 6.1.y:
 
-On Bifrost and Valhall this breaks full coherency detection (affecting
-selected_coherency and skipping the perfcnt cache flush) and stops the
-Mali-G71 quirk in panfrost_gpu_init_quirks() from matching.
+  3b34d6324d1f ("vhost: use "checked" versions of get_user() and
+  put_user()")
 
-Move the coherency setup after bitmap_from_u64().
+It was sent as a speed-up, but it also adds a missing range check. The
+tag would have been:
 
-Fixes: 2396d65d94fc ("drm/panfrost: Expose the selected coherency protocol to the UMD")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
----
-Found while porting panfrost fixes to an out-of-tree driver (assisted
-by Gemini). Apply-checked against drm-misc-next and drm-misc-fixes; not
-runtime-tested on a coherent board.
+  Fixes: 030881372460 ("vhost_net: basic polling support")
 
- drivers/gpu/drm/panfrost/panfrost_gpu.c | 40 ++++++++++++-------------
- 1 file changed, 20 insertions(+), 20 deletions(-)
+It is in mainline since v7.0-rc1. It applies to 6.18.71, 6.12.123,
+6.6.166 and 6.1.196 with line offsets only. I built all four and tested
+busy polling with and without the commit.
 
-diff --git a/drivers/gpu/drm/panfrost/panfrost_gpu.c b/drivers/gpu/drm/panfrost/panfrost_gpu.c
-index 6081b27..12e93e9 100644
---- a/drivers/gpu/drm/panfrost/panfrost_gpu.c
-+++ b/drivers/gpu/drm/panfrost/panfrost_gpu.c
-@@ -267,26 +267,6 @@ static int panfrost_gpu_init_features(struct panfrost_device *pfdev)
- 	pfdev->features.thread_max_workgroup_sz = gpu_read(pfdev, GPU_THREAD_MAX_WORKGROUP_SIZE);
- 	pfdev->features.thread_max_barrier_sz = gpu_read(pfdev, GPU_THREAD_MAX_BARRIER_SIZE);
- 
--	if (panfrost_has_hw_feature(pfdev, HW_FEATURE_COHERENCY_REG))
--		pfdev->features.coherency_features = gpu_read(pfdev, GPU_COHERENCY_FEATURES);
--	else
--		pfdev->features.coherency_features = BIT(COHERENCY_ACE_LITE);
--
--	BUILD_BUG_ON(COHERENCY_ACE_LITE != DRM_PANFROST_GPU_COHERENCY_ACE_LITE);
--	BUILD_BUG_ON(COHERENCY_ACE != DRM_PANFROST_GPU_COHERENCY_ACE);
--	BUILD_BUG_ON(COHERENCY_NONE != DRM_PANFROST_GPU_COHERENCY_NONE);
--
--	if (!pfdev->coherent) {
--		pfdev->features.selected_coherency = COHERENCY_NONE;
--	} else if (pfdev->features.coherency_features & BIT(COHERENCY_ACE)) {
--		pfdev->features.selected_coherency = COHERENCY_ACE;
--	} else if (pfdev->features.coherency_features & BIT(COHERENCY_ACE_LITE)) {
--		pfdev->features.selected_coherency = COHERENCY_ACE_LITE;
--	} else {
--		drm_WARN(&pfdev->base, true, "No known coherency protocol supported");
--		pfdev->features.selected_coherency = COHERENCY_NONE;
--	}
--
- 	pfdev->features.afbc_features = gpu_read(pfdev, GPU_AFBC_FEATURES);
- 	for (i = 0; i < 4; i++)
- 		pfdev->features.texture_features[i] = gpu_read(pfdev, GPU_TEXTURE_FEATURES(i));
-@@ -362,6 +342,26 @@ static int panfrost_gpu_init_features(struct panfrost_device *pfdev)
- 	bitmap_from_u64(pfdev->features.hw_features, hw_feat);
- 	bitmap_from_u64(pfdev->features.hw_issues, hw_issues);
- 
-+	if (panfrost_has_hw_feature(pfdev, HW_FEATURE_COHERENCY_REG))
-+		pfdev->features.coherency_features = gpu_read(pfdev, GPU_COHERENCY_FEATURES);
-+	else
-+		pfdev->features.coherency_features = BIT(COHERENCY_ACE_LITE);
-+
-+	BUILD_BUG_ON(COHERENCY_ACE_LITE != DRM_PANFROST_GPU_COHERENCY_ACE_LITE);
-+	BUILD_BUG_ON(COHERENCY_ACE != DRM_PANFROST_GPU_COHERENCY_ACE);
-+	BUILD_BUG_ON(COHERENCY_NONE != DRM_PANFROST_GPU_COHERENCY_NONE);
-+
-+	if (!pfdev->coherent) {
-+		pfdev->features.selected_coherency = COHERENCY_NONE;
-+	} else if (pfdev->features.coherency_features & BIT(COHERENCY_ACE)) {
-+		pfdev->features.selected_coherency = COHERENCY_ACE;
-+	} else if (pfdev->features.coherency_features & BIT(COHERENCY_ACE_LITE)) {
-+		pfdev->features.selected_coherency = COHERENCY_ACE_LITE;
-+	} else {
-+		drm_WARN(&pfdev->base, true, "No known coherency protocol supported");
-+		pfdev->features.selected_coherency = COHERENCY_NONE;
-+	}
-+
- 	dev_info(pfdev->base.dev, "mali-%s id 0x%x major 0x%x minor 0x%x status 0x%x",
- 		 name, gpu_id, major, minor, status);
- 	dev_info(pfdev->base.dev, "features: %64pb, issues: %64pb",
--- 
-2.54.0 (Apple Git-157)
-
-
-
+Thanks,
+Ahmed
