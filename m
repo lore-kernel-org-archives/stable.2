@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798309258;
-	b=jSC2w6m5m5ascHahQv8dS1HY0HgB2rCHe1Y1vze+vKY+S5ZWQcBfkogEsa6Sze4Ah2uA
-	 Gx7N11cniwO033GjNngEZ797zbJ6zpq4tHdWOCG5XPzXiu9ljOI53/oFK76++lTqjoD21
-	 Xfx19RQCfdNdpDKJzTi0b9e0YIJOIVB6ZpAtBvD9AuywN7F/Zgxy8HxHssopDIevDY6Ar
-	 xOhcKlaTi8bc7FZyNrc1f7d7s4ZZ8QZFm03yDYHnwQOoMsYgFg9H00XBDZH4C9WM51iMy
-	 Cszd8N0l2BEQMCGNNnIWgjMe7KL+gsWTUCViAiD98ftzIqGNyyQjiIDoZhPvAsBsjAg==
+	t=1798309284;
+	b=24uJ4XEtUPDNmWi7CYDrD+XoAFI0vB1Xl0Edc+PQxXEb9MgGka5kuEW2jLCCEezjJncO
+	 7AhJuM7HJhiZa/qK9f/vMdOl1R1zaH1iRmb7GtYfcVSf7sitXH3DNdnOINk4i6BlmY05U
+	 4/4EozL3OfifjZkU0zfkJNLQOqmoDIMMalDt/etQjK2tsu49dqzF0or5cg2QmweukJ7fc
+	 XCcIP7eRKGRfgtHK34lhh2lXo+4bobeP8HZCE2lTLYtilgqnNZSHos2zLLMEtRf06PLV1
+	 lRTyKwaRqj2BKF1CPi7ysuuABd9gfl6P57cAiSninxPY1DbFhBB2uMPfd04T65Hh7dw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798309258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798309284;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SOht3FvnBSu2Wq1RCXbEOoqE5TvW90xaSAvRxdnAoxw=;
-	b=nQdrVziV3Iif3RX3Igl+fM5Uk/o+E/7naOs9NT74SY0H+MsPLxZWwRPLPGYpuYnmwZGn
-	 MJj92aAc9jV57zybtvjIzasXwAB4guZicy2Qod6gBn1a2YK5MxQp9+DxaeXQsIhQx7Q9X
-	 vMq8s/LS1ar+280bGODIfho7K5jpWpZsWrrywsM1K9lkc3z50qJKys9b//kfN9yBT2SLi
-	 z3UpTFr+6pxGvMzqP8+bys4hFaNXpUkiAvy+9SZMqbJt0u+4dzK3QeqKl0fCfLblfR01A
-	 x20Ca2B2obgxXCBiQuFs7hCT8sa7+9K9kPs5vD1kqgbTvAf0O4rc3C6tja3wojtVwrQ==
+	bh=c1/vlSolCql5ck3JDDADsVyc7swdbQQ6bd0ajvDrf3w=;
+	b=k4L4DpwSTaHFMjVDA+Opa7mB4Ti/7agZdj7fk3qT8vSC3RIsOqERgk6+Qy7msCo2yyNg
+	 2l+9hGNM84FEcLQMd4wgcdL41PN/Ly772uaDmiKmDAfvUxQnQlSWSEQjXJBf/KRNiAc9Z
+	 l9Ur61mEFFcN+S+h68ToPoues0z3qh/IzfX66j0XgW/502gkFqJFxsF99LcCqi8JDtLKo
+	 iIRfAQK7hjXKvQcVNpxty89EQZGpemBfXf7I9keCQpYjaRr1SgrxscOKLMjz4R/PmY5Xq
+	 7ccHV4YwsBCYGnmHJYBxkDfnfOU67nkQCkztBvKUpusmh7n2jc0PM7UCWWhE15iHehg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzDRG3Uj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RKN02WIR;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3313606A31A;
-	Sat, 26 Dec 2026 18:20:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE2E606A31A;
+	Sat, 26 Dec 2026 18:21:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzDRG3Uj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RKN02WIR
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798309257;
-	b=UUTztt9+AtZJ4i6v7RG6Aw6e/oLVJB5gFY5AAD3mWrppIb8QnRQLeSeXOdQdK7Jkc6M7
-	 fY6DQvAuhCYaIKx50jlR9kvRNaoqQF/pnaLa/yIWB5Eneboah3NPalwCVK5te+TkAmyB5
-	 VAVFMj51zFfYBohjE5uex9HGrYN4Vfdzt1HPymQYeXhUMnCucY/oEheEWjqe/qpY71260
-	 hxLQiB0IhoU0fmhzenmNZV/ksLUOsBboXm3UAwRpM7v3Fk6xK7qkmzWXs/CDevwXng/yo
-	 7F9NMHrfTl0nlVEjpTbiYTbdByX29i8MV6gV0pSyvHeGNLp1lAYSjYTMiatnHcfbZiw==
+	t=1798309284;
+	b=RjrfpOUzt1tJZp8V27EfelPWByweIlmG9vImp1Vk6Ci/jni1huU1dUanf1p//RVYjDjh
+	 VaRs9oQjmJV9IluVISuv3eM2QgiJ0m3huBOIvx8lT6S/o6QH/41Njg87KanRCcXE3wuT8
+	 tQEgZlb2DamNuCY7uGOGkf1kk2PJ+A4nBxaHaumPTzFYSli9fFqGqVFPiT1rfwvCcZnyT
+	 P0xdiwN2wu5uSMb7AFIsae55aftbSgYNtNDOwZ2VFNkVOcJ3tzZxX6ltokRg1sbyIyC72
+	 A+7WA9DVperS8vPJ7s4bfY8W6RcTU0KvebrkVz96mP3amkSBL6OgFLH7OE0GEWSGWbw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798309257;
+	c=relaxed/relaxed; t=1798309284;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SOht3FvnBSu2Wq1RCXbEOoqE5TvW90xaSAvRxdnAoxw=;
-	b=NvYA76a9rxrJfnADYxn21IaTeNMNCkp7OF1t9ZQmOMyrH30zc3aighcljzJrTeR7fOX9
-	 qadldPCeuzA7WQTuOBFeKNtSMpHRZ95fV+NC9LC3/nxR9zC6AIflQr35VoVdOtDqpQW0U
-	 j6jXKXDXcOr448tx9pMFWWU3P599a9+bd/1x+mJpiSOIF0VXk8GXSNYTh0wWUBgCQHIBp
-	 kohysNZxrnxuHkSSx+7VXs2tzClwsTHSvxznV3XChUBHd4Vztal+FCRh1TzdtiuuJK1Vb
-	 IQxJLjdFsdpDyTwh63FXVl+DRcNL0F8fh4tYlqGOfUxj5QrMCfrn5tDdcph4zB/RfBw==
+	bh=c1/vlSolCql5ck3JDDADsVyc7swdbQQ6bd0ajvDrf3w=;
+	b=NuxdMVsU24MiRHJgiBS++sANyvTWm6BQnnGWdHevWCpmlI/MkgOqjLX69UYH2EIHpPrt
+	 hMrqxaCbmajNYvVlk8g1PsaaMroXj4YVp14wFvJj36Z6Na1caeWIbJxgsXdIaZgSeBwa1
+	 LlR0NCIrYwnGDZiM//RzeelB6xruJc4Y65wl/c670PR9Ftvkdwi0q1e/SYcCahlqr9JlC
+	 Lgmkse56cyasceuKhiKODlD/SYBqmTnebokthSKM1Ka12NxSQ0bEAAUadxIDzTvqqSEN/
+	 C5fPkmcvevc24bUy3/gUm4Knz8xRYQn5VO2+sB/XmdOBuq+Swnb09Oe6tOWFC8v4x5A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 386201F000DA;
-	Sat, 26 Dec 2026 18:20:57 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A672B1F000D9;
+	Sat, 26 Dec 2026 18:21:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798309257;
-	bh=SOht3FvnBSu2Wq1RCXbEOoqE5TvW90xaSAvRxdnAoxw=;
+	s=k20260515; t=1798309284;
+	bh=c1/vlSolCql5ck3JDDADsVyc7swdbQQ6bd0ajvDrf3w=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=lzDRG3UjMHIFB7Gcfz0ERzJzturh0J2cyMYEPXCNvMlNp2QHmSwowL0UI4BtMYWif
-	 TW+S5aXFp/Tf0EY22EwqvIzqa/qlbIoS0nVZvD2aUei9IJG5BKEjhcVW5jvOLOrrDD
-	 7GSuIoR43Oy8qgQ/Nz8aGHcHizkrKst6m3VYkWi5UOlKpQ3xAshCyI1hw/BMlxIsf0
-	 OL27fgVBQ1Jg5xaUtrk2ekBbQzNjPuWwBzLXhA+K5Dq1OkII9BtPs48Kwo1ztApHJn
-	 Zo3rAMPpceLCU9vEfP22MFltjzdDAnHonuIUkT9RaaAdjv1EwCCimSLVMR+//EvORO
-	 kJbop4NJ3R6tg==
+	b=RKN02WIRbKuUeKB4/ErKk/WyYfi/4choVigCzmg5uiGVFtozmwKOjpDmNcbUnaOQP
+	 05lPvbnkjwjudruRBM6VgKG6a32z0wPLf676//bQj6AbpB1LtQjKU0UgFT/tuWqliZ
+	 HsHcoSGwtSHgnqwddWzBv1SQPPMmRiHF57OrdeQxaMYJGJLOrQlKVGAiqc2jTSJEnE
+	 JWEZVBXS8uPDBb1sUoSOQ3PoMFanNKwAqj9/NtNtWE8/VZhF+8XDYk5/5aS6h0CbTR
+	 qSEf8U1UrGGLaUKOo/jRQIu6YAJFXfqczko/o/nKDaXSjeBJRSXZ2kmGC05ADqaJYp
+	 lBfymNICy2enw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9028857DE8;
-	Sat, 26 Dec 2026 18:20:56 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 33B5257DE7;
+	Sat, 26 Dec 2026 18:21:23 +0000 (UTC)
 From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 02:20:53 +0800
-Subject: [PATCH v2] clk: qcom: clk-rcg: Bypass pre-divider in
- clk_rcg_bypass2_set_rate()
+Date: Sun, 27 Dec 2026 02:21:21 +0800
+Subject: [PATCH v2] drm/msm/a2xx: Guard GPUMMU invalidation with runtime PM
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,24 +83,29 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-lumia-03-clk-rcg-dsi-v2-1-d64c12aca35a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAIQFMGsC/3WNyw6CMBBFf4XM2jFtiQKu/A/Doo8pjPIwLRAN4
- d8FdOvyJPeeM0OkwBThkswQaOLIfbeCOiRga91VhOxWBiXUWSqRYTO2rFGkaJsHBluhi4zekRG
- ZkcXJa1ivz0CeX7v2Vn45juZOdthc26LmOPThvXcnue1+CfUnMUkUWCjnfJoLotxcq1Zzc7R9C
- +WyLB9nwNM1ygAAAA==
-X-Change-ID: 20261207-lumia-03-clk-rcg-dsi-fdeb07b195fa
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Bjorn Andersson <andersson@kernel.org>
-Cc: linux-clk@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>, 
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- stable@vger.kernel.org, Bin Kong <0x200kb@gmail.com>
+Message-Id: <20261227-lumia-04-a2xx-gpummu-pm-v2-1-5f4bacd19114@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAKAFMGsC/3WNQQ6CMBBFr0K6dgwzgBBX3sOwKKXAGApNSwmGc
+ HcB3bp8yf/vrcJrx9qLe7QKp2f2PA470CUSqpNDq4HrnQXFdEOKc+iDYQlxCpKWBVobjAlgDaB
+ EJJXUMpGV2N/W6YaX0/wsv+xD9dJqOnTHomM/je59pmc8dr8K/a/MCAiFpqZOM8yLJnu0RnJ/V
+ aMR5bZtH/fuLMTQAAAA
+X-Change-ID: 20261207-lumia-04-a2xx-gpummu-pm-1a112c3da3ab
+To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>
+Cc: Sean Paul <sean@poorly.run>, linux-kernel@vger.kernel.org, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ freedreno@lists.freedesktop.org, Jessica Zhang <jesszhan0024@gmail.com>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, stable@vger.kernel.org, 
+ Bin Kong <0x200kb@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798309254; l=2390;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798309282; l=3878;
  i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
- bh=kgoIm4Kg7MIYFEUU7TMtogmw52MExtXXl1geZCpvFE8=;
- b=8q9h8woLzXnRe+NGF/vJroCBOEM+jU6D8wrTJgxdeugMOUe93iIVMWR6uQOoDM0ZIHRNP258u
- 0K9x8sdhcvRBX91wKXZnvai6Wm1nHy7/qW6rQJ1eBihXYjonIf91FQW
+ bh=RmDnyBgKJoVswq4omV6dfgD7oId6f7FQidoWcXrVwno=;
+ b=NjCGsewR27TI4wkmQwEvIFymYHYl7ys3spJjq8EhHhoVPnKo4PAgCG97EOagLwfd14GhIAd90
+ KnYthxXnFTRDdR95qBCCeLn0iAp4CCoaW8EL2TZFj1TjFA9PQGqjFYR
 X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
  pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
 X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
@@ -112,61 +116,104 @@ Content-Transfer-Encoding: 7bit
 
 From: Bin Kong <0x200kb@gmail.com>
 
-clk_rcg_bypass2_determine_rate() sets req->rate equal to the parent
-rate, assuming the RCG pre-divider is bypassed (divide by 1). However,
-clk_rcg_bypass2_set_rate() reads back the pre-divider currently latched
-in NS and writes it back unchanged.
+a2xx_gpummu_map() and a2xx_gpummu_unmap() write REG_A2XX_MH_MMU_INVALIDATE
+unconditionally. When GEM buffers are mapped or unmapped before
+a2xx_hw_init() runs or while the GPU is runtime suspended, the GPU clocks
+are off and the unclocked AHB register write triggers a bus abort.
 
-If boot firmware leaves a non-unit pre-divider configured (for example,
-/8 left by Lumia UEFI on MSM8960 dsi1_byte_clk), the clock continues to
-run at a fraction of the requested rate while the clock framework
-believes it runs at the full parent rate.
+Guard the TLB invalidation with pm_runtime_get_if_active() and
+pm_runtime_put(). Using pm_runtime_get_if_active() ensures TLB flushes
+still execute while the GPU remains RPM_ACTIVE during its autosuspend
+delay window, while safely skipping the register write when runtime
+suspended (since a2xx_hw_init() unconditionally invalidates the entire
+MMU on resume).
 
-Set f.pre_div = 1 in clk_rcg_bypass2_set_rate() so the programmed divider
-matches clk_rcg_bypass2_determine_rate().
+Tested on Nokia Lumia 1020 (MSM8960v3 / Adreno 225, chip_id 0x02020506)
+running Sway (WLR_RENDERER=gles2), es2gears_wayland, and mpv --vo=gpu.
 
-Tested on Nokia Lumia 1020 (MSM8960 DSI0 command-mode display).
-
-Fixes: d8aa2beed870 ("clk: qcom: clk-rcg: Add customized clk_ops for DSI RCGs")
+Fixes: c2052a4e5c99 ("drm/msm: implement a2xx mmu")
 Cc: stable@vger.kernel.org
 Signed-off-by: Bin Kong <0x200kb@gmail.com>
 ---
 Base: linux-next (next-20261221)
 
 Tool disclosure: an AI coding assistant assisted with investigating the
-bootloader pre-divider bug and drafting this patch; the fix was verified
-on real MSM8960 hardware (Nokia Lumia 1020 RM-875) running Linux 6.12
-and rebased onto linux-next (next-20261221).
+Adreno 225 bring-up and drafting this patch; the fix was verified on real
+MSM8960v3 / Adreno 225 hardware (Nokia Lumia 1020 RM-875) running Linux
+6.12 and rebased onto linux-next (next-20261221).
 ---
 Changes in v2:
-- Drop patch 2 ("clk: qcom: clk-rcg: Round up divider in clk_rcg_esc ops")
-  after review pointed out that both clk_rcg_esc_determine_rate() /
-  clk_rcg_recalc_rate() and the sole caller dsi_calc_clk_rate_v2() use
-  truncating division, so switching clk_rcg_esc_* to DIV_ROUND_UP()
-  inflates the divider on non-exact rates and fails at pre_div_max.
-- Keep patch 1 unchanged.
-- Link to v1: https://patch.msgid.link/20261227-lumia-03-clk-rcg-dsi-v1-0-92ddf380ee8b@gmail.com
+- Use pm_runtime_get_if_active() instead of pm_runtime_get_if_in_use() so
+  TLB invalidations are not skipped during the autosuspend delay window
+  while the GPU is still RPM_ACTIVE with usage_count == 0.
+- Replace pm_runtime_mark_last_busy() + deprecated
+  pm_runtime_put_autosuspend() with pm_runtime_put().
+- Link to v1: https://patch.msgid.link/20261227-lumia-04-a2xx-gpummu-pm-v1-1-8e2fd45178f5@gmail.com
 ---
- drivers/clk/qcom/clk-rcg.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/msm/adreno/a2xx_gpummu.c | 25 +++++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/clk/qcom/clk-rcg.c b/drivers/clk/qcom/clk-rcg.c
-index 1664101e8..4c47e8b85 100644
---- a/drivers/clk/qcom/clk-rcg.c
-+++ b/drivers/clk/qcom/clk-rcg.c
-@@ -572,7 +572,7 @@ static int clk_rcg_bypass2_set_rate(struct clk_hw *hw, unsigned long rate,
- 		return ret;
+diff --git a/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c b/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c
+index e2225c5ba..508adea89 100644
+--- a/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c
++++ b/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c
+@@ -2,6 +2,7 @@
+ /* Copyright (c) 2018 The Linux Foundation. All rights reserved. */
  
- 	src = ns_to_src(&rcg->s, ns);
--	f.pre_div = ns_to_pre_div(&rcg->p, ns) + 1;
-+	f.pre_div = 1;
+ #include <linux/dma-mapping.h>
++#include <linux/pm_runtime.h>
  
- 	for (i = 0; i < num_parents; i++) {
- 		if (src == rcg->s.parent_map[i].cfg) {
+ #include "msm_drv.h"
+ #include "msm_mmu.h"
+@@ -28,6 +29,22 @@ static void a2xx_gpummu_detach(struct msm_mmu *mmu)
+ {
+ }
+ 
++static void a2xx_gpummu_invalidate(struct a2xx_gpummu *gpummu)
++{
++	struct device *dev = &gpummu->gpu->pdev->dev;
++
++	/*
++	 * Avoid touching GPU AHB registers before hw_init or while runtime
++	 * suspended; a2xx_hw_init() invalidates the entire MMU on resume.
++	 */
++	if (pm_runtime_get_if_active(dev) > 0) {
++		gpu_write(gpummu->gpu, REG_A2XX_MH_MMU_INVALIDATE,
++			  A2XX_MH_MMU_INVALIDATE_INVALIDATE_ALL |
++			  A2XX_MH_MMU_INVALIDATE_INVALIDATE_TC);
++		pm_runtime_put(dev);
++	}
++}
++
+ static int a2xx_gpummu_map(struct msm_mmu *mmu, uint64_t iova,
+ 			   struct sg_table *sgt, size_t off, size_t len,
+ 			   int prot)
+@@ -53,9 +70,7 @@ static int a2xx_gpummu_map(struct msm_mmu *mmu, uint64_t iova,
+ 	}
+ 
+ 	/* we can improve by deferring flush for multiple map() */
+-	gpu_write(gpummu->gpu, REG_A2XX_MH_MMU_INVALIDATE,
+-		A2XX_MH_MMU_INVALIDATE_INVALIDATE_ALL |
+-		A2XX_MH_MMU_INVALIDATE_INVALIDATE_TC);
++	a2xx_gpummu_invalidate(gpummu);
+ 	return 0;
+ }
+ 
+@@ -68,9 +83,7 @@ static int a2xx_gpummu_unmap(struct msm_mmu *mmu, uint64_t iova, size_t len)
+ 	for (i = 0; i < len / GPUMMU_PAGE_SIZE; i++, idx++)
+                 gpummu->table[idx] = 0;
+ 
+-	gpu_write(gpummu->gpu, REG_A2XX_MH_MMU_INVALIDATE,
+-		A2XX_MH_MMU_INVALIDATE_INVALIDATE_ALL |
+-		A2XX_MH_MMU_INVALIDATE_INVALIDATE_TC);
++	a2xx_gpummu_invalidate(gpummu);
+ 	return 0;
+ }
+ 
 
 ---
 base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261207-lumia-03-clk-rcg-dsi-fdeb07b195fa
+change-id: 20261207-lumia-04-a2xx-gpummu-pm-1a112c3da3ab
 
 Best regards,
 --  
