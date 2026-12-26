@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798256558;
-	b=4lnbaZyaMcnWa4CdiFRFpmAQsqBnf4pB7YRdUgkaCJCVcZEAqf9vsAt7BnyH18h6gg1a
-	 PmK+IS+C6dhyf+glNHRAINQFTj/aS3uNqGFJknajiR5rcWjwHBgNnPtZRX8M3P36sK+ZO
-	 +Oj7GWVLGFXprMJlvhlmIT5iLGvufOP/Ga1oiI30HZlZoO4ajQcJffRxuci2m9zDczE+x
-	 ugXF/PtvEGSMDlVu/BG2+tUToIoBn463eRfKxjWMNGEf71fCQNHa/QTbtssJioo0oKw+m
-	 11JvE1fx34Eu11g4kLsjy6RuUoF4GX30ytIRs/kXzugnSGLAgfrW5D7fVKwegEfy4NQ==
+	t=1798256560;
+	b=NTS1sxK2u+pLWag5MIqYBFpWuBSlYcagFbHcgj71EpcNB27Zq3PfX4SSxYHBxQYkuMXW
+	 goMSRZIJbDnPMwiR9n4A3faAy8XGx/SfAM959JcZOAYWWHZ7ycfUvw0CbvPnVjVB202Vo
+	 x4y5uPxPoLFuGugBKCVNkcr5y78vA3RNtaQMRavjelwLoZm2Pwgs/mbjsfOmYr1Gj3Bnz
+	 o8Xh1ZCsvF9h7giAHZ6oSzUXUyi3B7P0C01AsURJpxj9KZBgz1G9xEj161ce22nlzPHSy
+	 VrrI4CtsSOzFM4Mb/r7mTOi38X6kvpRKu+5mmOLI+D6sDDZ4HaWyzN6gh7chjZtd+fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798256558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798256560;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wKPyfQdw/7SBDyGdMYw+dIrnnzrMWUG2WDY79Ox4Yi0=;
-	b=VxzyZIacCLluCxNPLBqH/lRijPgsC6z+HiUQm2GvNPuIar6oCb5WinvXUs9ILqs/pkw1
-	 mCPRunfEMH74+exJ6lf6o28yBSeCb2k2VuU4IJs6U+flo+4YjvNnj2662IBZKTD0BchGN
-	 XTD0s7mTd6wSPiaF43uHgzIOZJ5UfGJygg7x/eHbdCVgOEVtQjpzEDMHntZsYvbwX4tg/
-	 4jkqJsmCIBcyfbzlqF+i/27GQbGjXJT5xopXK2FJLS2ilwW1/6mrfB37j4hvqJTrEMXIY
-	 3PmT4MfJjNRUfO1ON1prkG8kiT141XwYH8attHGGUUHXJzmtrFrB0h5ZDcpgVgp0z8Q==
+	bh=9jPlumvgUQaYpg0kNlHY072wCDIa8MHJfnbhFkubyMA=;
+	b=j+fxjpDMbItmcCmkMYlDge0e/yECNfXDJSqMCnMZAHAa4k11VmEyTlxB/J6lWRZoEEt+
+	 qVYWPocD2c6SRaKctOeOJK70lsaVQatH9HlcOTjAXVs1AleD38o/dUd+A44l0PA9uSibz
+	 aQKHzDZ5cMTgZD+ycRY8NpwlqoU7sNZqcB0PvHoRRNlHMI0SlPqhm8JsMhH/pMnTfS+Rg
+	 tCjDuJqFTxlrgO8cGHxaioK52CTZVWo9eKsn5hJeLAAs6N5p1Az2KGYXarlDBWcobXjhJ
+	 kL/y1RAXpVvwqwFvxSgtC92RzVmDrgsvUyulXv31kXhJgQgwT4HyRw+8/XKrwpxvIUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ZsV6fw2Z;
-	arc=none smtp.remote-ip=209.85.210.46
-Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=QwvtvRMl;
+	arc=none smtp.remote-ip=209.85.210.54
+Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E445606A31A
-	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 03:42:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E445606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B5BF606A31A
+	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 03:42:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B5BF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ZsV6fw2Z
-Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-866c0001811so787629a34.3
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:42:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=QwvtvRMl
+Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-866668b9765so1808169a34.3
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:42:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798256557; x=1798861357; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1798256559; x=1798861359; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wKPyfQdw/7SBDyGdMYw+dIrnnzrMWUG2WDY79Ox4Yi0=;
-        b=ZsV6fw2ZfxP65lTvTxKKpXjJ5NeKKirlROnaU/yDR9dNUHrTm/iTweUfCq/7j1wE/9
-         iu7m1wQggyh03aJ4+bfv3thgmWbSWj1SEDlFVe42Cpdj8SlGMTkaE732XJSOnGw5XGyu
-         5aPo+foTfY+b0+fY16fzY44xajKWuChL5BNNQkZFSh+t+n1ntp5PivW05HBPvQD8/zpf
-         iy4sLEBrC+xhy1zw6usB/A36H+tpD0vDrxcjYibquh2DkkShubOAtWYFXN5dkizhaCn9
-         4cSf2A1XCBB0kOFAWmGaVynqFPiLo9dtTVpvV+ItHWanTzMm4usLkyTN4ZA9obnvVOXv
-         e8UQ==
+        bh=9jPlumvgUQaYpg0kNlHY072wCDIa8MHJfnbhFkubyMA=;
+        b=QwvtvRMlMeCvNLT6U7u8G36H3n/txzjkvs5NIdAMbcYgjDi5G8QYFsco303U4E8ily
+         dhHgQpMxi/MXBx13WV8fvnzQnlaFqzU0mxu6jnPNm021CNCSJMs8WfvQ4QiTg3S4rXH2
+         DY/IrbcliKRQJP6w1wRMrFROsBg/CjdwDft24SqI/VlxbgD+8uwU/OgRnj3mnjywh6mI
+         VGuFN5WKqyQ0LnfooV6JHUAibjNirfO+RDfZDEq0TliOgCdpFVy4NjJ03W/TJMEYau7n
+         +eZRbdeHVhUt2RpwFipEYHmJQV17FyzSyrc/UYn5q7SnMxlp+RHbkm6xAmqdzeyLh1Q6
+         26JA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798256557; x=1798861357;
+        d=1e100.net; s=20260707; t=1798256559; x=1798861359;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wKPyfQdw/7SBDyGdMYw+dIrnnzrMWUG2WDY79Ox4Yi0=;
-        b=tkf6ua6rkbWYaMzJV6QabK59z0l9adwmr/pashj6NH2If7hIObGhdtUCQ8rqoyNoor
-         mcAX3yTZ9DuuyBxZN/63oRrrm/X28KmV+r75UTsLkiXGl4FMg9AZHBqvEp4xqODBjobY
-         ibXCRbFzEQC4oT9RHzqM6DuPiBy1zf8QBLPxFh5/D7MX4NzejRyStRZv74RXLBXObWyB
-         VQKVNLnVVlVLRmt8uBZu4DjVlLzU1n0uY19+gxrAypObK/BUvT0NMTT8u3OL6fNRUN0u
-         ioagZcy+X9BgM+yeasMmMQeYrghBo91iMq+84bWvTqSEJDGRq5ewBgOBG8cuAapkxMnA
-         YGuA==
-X-Gm-Message-State: AB4q+uFE9xvurckXAlYmKwUze0Yrd/VFSwJqKWYJKrThs0/DmnI5M+sW
-	WC6T4HzS2povOpzRoJNQU3QYDORCA+khEDaeX1dynrjeb2f36pLxbAXdRJfiD0ZYU1tz+4XTEgx
-	VeTDAQo8=
-X-Gm-Gg: AZFdTZdeprZo/7Ih2tI9X5lOK8bkpG8x7ZnIo0pvc69AvuQj/7infAE9vdhZCC1sNn5
-	L5DtLmbXMp4DPSLap5OL/SUkdPP6ywY9+QmmmiIuxZGlJwRla8DvSsnVJyq2y7qZi3+rYwQ5Pu1
-	rkpedyTNj6BqWluhw9cpL0av1haJLwq040bPAYaMCvcT46TyG+xIYxEdnn0p6+K6D9IIEaASDZg
-	+Rk4OcIBgYcLkA6HpRNIqm953Jswk/mtcypeQ63Zw7+QrfbRXYEPuqUL0w8qdIgumvTJv5X83xH
-	Kp/R7iIg/+ubCNyBGTDivPc2M6/vHo45r8mfRTQIccnL/2UruQf0s3h0S82M8dsNMiJIp3bbzh4
-	iQiLQflumOuG3zZNJGSR58BOotuupeY8MWhWv6X5KZM8zrigfjGRPHSopiIwDFqkaxkfdQZb9xA
-	NEDlUzJ8UbJTGjZB1U567XzVln24/OcQ1qum0h8U+r2vwHdVP4tHvSH7cmnToUoan4x44GaE6wu
-	SjRq0zM49h4RZ1Pwc8fOjx+9u/xQclub3qCsQzVpSZdi08VOKsEKB60/AeRZWZkrYK4dFqp846J
-	MrO/93Guqzvs8LDS6I1ERDmz6v5xlcgGEtk5UvTFFHnTfM9bJ30AN2eLsTPl2NhV1hg5wUq/i0K
-	5nkycUndFGec2Ab+7esyIUnl/mu8PuFhJY2N8IChfdlR4fpcPYEm8pQ3Xkw==
-X-Received: by 2002:a05:6830:2549:b0:866:64a4:5feb with SMTP id 46e09a7af769-86683fe09b2mr11913890a34.9.1798256557018;
-        Fri, 25 Dec 2026 19:42:37 -0800 (PST)
+        bh=9jPlumvgUQaYpg0kNlHY072wCDIa8MHJfnbhFkubyMA=;
+        b=aCdeK9A7RuLRf8PtwSh2AgdNVZMNi1xLLb1fo9Dt5frlej7i/FQ2X2TxlHg9r+Dgik
+         Ucye/tVv3fcTHC2kloft21GBwveOaYaNwcfqzvG7K0fKkDCTdlADsVxC9F7OLL15MgM6
+         wyxssjJQqwVLd/WNZH6l5eWcTSG05IYjTH65B8QtMxYzLeriFyrQuh8v+OBD6PdvSONN
+         PiyvgNqKHiCdPTRJHrQBvIui/PijYf+rySwZG01aRrKnhoe4yTwlUVcXgI5Bodduf/xL
+         /cXwBm7mBfXtCc022cT2yf3U1N4KTWNyj6nOyyeqO3RNKSdTto/lY3rv6knydLj5fWdB
+         BZ5A==
+X-Gm-Message-State: AB4q+uHi5SsX74CJHFua3+DVRsgoFLX74V0exhJPDFqmiEaL9Y425tgg
+	VUTnH0TVREh31G9GNjAdqFEweedvxnYekXh5gpvzVI9tMOu8IZ+dU+xbxfBW5Xp5Qt9i+5WpILQ
+	dluWtYBI=
+X-Gm-Gg: AZFdTZffqZPlsPZHMlDdbmbfmGA7/nChApTN4xGNM3kQ1SJskpVmbXTe3pOFifdMNZA
+	QFwxDuecmfaIiwMatMr2WCgGe0cvBLZEhr24NoWgRw/mNAWHXPHAiBHZUFL75m/VpPKgV0aW+WL
+	oduqNYPjY43uVwdtjNjdbqrFjoBqN05TQ1KD0c9vUOkZWgNOvEMdiv0De5lVcAWD+6eO0UPSv9A
+	0//LWTTM54kJ6uqLG+rTvJteorFAvhZ16U/7sf/iw6TfQTXPtUivkFmi673fXjcRnMA0iegJniP
+	6bwY4DpHofsF8coVRzwnmyFtfNr8PXEIr/SVgrfmrJRHMmduwnvpHVPrUww02SZ/rykE7C1VGdw
+	i0GbFpqRlTn/Xqs0DM9NHrQ7o3tFun1OLLmf3h/0lyokThSO+ZZwZxa9v/b46t8wsqTnXYaEEg7
+	pdLLgPwbaCx8a+67w+QRgljkVt1QUeSx0ThK1KDJuvlK33KzcxklPwjhycBBi7Wa41kXtjNcpPf
+	URWMCc4O+q6V5QNLH7bYJoSvqPADfDD61kmQHLLhazrn2joI+XhllcBBBVOVkIVGgG4W07YJU5Z
+	yfUlZKPHCZ00AuZXdNVsMBPSu16NmfGbnCotIVkFhZZmLTIIJFIlzehcZqvi8/DNZCkzTV3oOg6
+	RSkmuJDLi37nj+T7Q14pFeO31UJhws12us9UyuwOIoSSeU00EcntD5xDURA==
+X-Received: by 2002:a05:6830:2302:b0:862:a48e:24d2 with SMTP id 46e09a7af769-8668401c05bmr10553813a34.15.1798256559238;
+        Fri, 25 Dec 2026 19:42:39 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8684b9773f0sm125966a34.13.2026.12.25.19.42.35
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8684b9773f0sm125966a34.13.2026.12.25.19.42.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 19:42:36 -0800 (PST)
+        Fri, 25 Dec 2026 19:42:38 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 7.4.y 01/24] io_uring/io-wq: don't change the io-wq CPU mask on CPU hotplug
-Date: Sat, 26 Dec 2026 03:42:08 +0000
-Message-ID: <20261226034232.3326424-2-axboe@kernel.dk>
+Subject: [PATCH 7.4.y 02/24] io_uring/net: restore msg_controllen on compat sendmsg retry
+Date: Sat, 26 Dec 2026 03:42:09 +0000
+Message-ID: <20261226034232.3326424-3-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261226034232.3326424-1-axboe@kernel.dk>
 References: <20261226034232.3326424-1-axboe@kernel.dk>
@@ -102,155 +102,65 @@ Content-Transfer-Encoding: 8bit
 
 From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 
-Commit d7b3d59c8d1e1db3ab5461d81f86dbf4f1dae075 upstream.
+Commit 3a3bc24f5a20461cf439a48310acc65b66dabf95 upstream.
 
-The io-wq CPU hotplug callbacks set a CPU in wq->cpu_mask when it comes
-online and clear it when it goes offline, if the io-wq has a worker at
-that time. Since commit 0659e44ce739 ("io_uring/io-wq: apply the current
-cpuset to new workers"), that mask is the affinity registered with
-IORING_REGISTER_IOWQ_AFF, or all possible CPUs. So CPU hotplug changes
-the affinity:
+On a compat ring, a retried IORING_OP_SENDMSG or IORING_OP_SENDMSG_ZC
+with a control message can fail with -EINVAL.
 
-- A CPU that comes online is added to the registered mask. With CPUs
-  0-1 registered, after CPU 3 goes offline and online, a new worker has
-  Cpus_allowed_list 0-1,3. Suspend to RAM does this to every non-boot
-  CPU.
+The compat cmsg conversion in ____sys_sendmsg() replaces msg_controllen
+with the native length, 24 instead of 16 for one SCM_RIGHTS fd. On a
+retry, io_uring restores msg_control but not msg_controllen, so the
+conversion runs past the end of the user's control buffer.
 
-- A CPU that goes offline while the io-wq has a worker, and comes back
-  when it has none, is left out of the mask, registered or not.
+Save msg_controllen before each attempt and restore it after.
 
-The callbacks date from when io-wq had one mask per NUMA node, started
-from cpumask_of_node(). The mask now starts from cpu_possible_mask and
-needs no update on hotplug. Remove the callbacks.
-
-Fixes: 0e03496d1967 ("io-wq: use private CPU mask")
-Cc: stable@vger.kernel.org # 6.6.x: 0659e44ce739: io_uring/io-wq: apply the current cpuset to new workers
-Cc: stable@vger.kernel.org # v6.4+
+Fixes: cac9e4418f4c ("io_uring/net: save msghdr->msg_control for retries")
+Fixes: 4fe82aedeb8a ("io_uring/net: restore msg_control on sendzc retry")
+Cc: stable@vger.kernel.org
 Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Link: https://patch.msgid.link/20261205104926.1213768-1-hang.zhengyang1010@gmail.com
+Link: https://patch.msgid.link/20261205104854.1207958-2-hang.zhengyang1010@gmail.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- io_uring/io-wq.c | 68 ------------------------------------------------
- 1 file changed, 68 deletions(-)
+ io_uring/net.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/io_uring/io-wq.c b/io_uring/io-wq.c
-index 9609ae50dbd7..044b20be2bab 100644
---- a/io_uring/io-wq.c
-+++ b/io_uring/io-wq.c
-@@ -13,7 +13,6 @@
- #include <linux/percpu.h>
- #include <linux/slab.h>
- #include <linux/rculist_nulls.h>
--#include <linux/cpu.h>
- #include <linux/cpuset.h>
- #include <linux/task_work.h>
- #include <linux/audit.h>
-@@ -125,8 +124,6 @@ struct io_wq {
- 	atomic_t worker_refs;
- 	struct completion worker_done;
+diff --git a/io_uring/net.c b/io_uring/net.c
+index 1da762f68c97..10ceb1bbaaae 100644
+--- a/io_uring/net.c
++++ b/io_uring/net.c
+@@ -549,6 +549,7 @@ int io_sendmsg(struct io_kiocb *req, unsigned int issue_flags)
+ 	struct io_async_msghdr *kmsg = req->async_data;
+ 	struct socket *sock;
+ 	unsigned flags;
++	size_t controllen;
+ 	int min_ret = 0;
+ 	int ret;
  
--	struct hlist_node cpuhp_node;
--
- 	struct task_struct *task;
+@@ -567,8 +568,11 @@ int io_sendmsg(struct io_kiocb *req, unsigned int issue_flags)
+ 		min_ret = iov_iter_count(&kmsg->msg.msg_iter);
  
- 	struct io_wq_acct acct[IO_WQ_ACCT_NR];
-@@ -138,8 +135,6 @@ struct io_wq {
- 	cpumask_var_t cpu_mask;
- };
+ 	kmsg->msg.msg_control_user = sr->msg_control;
++	controllen = kmsg->msg.msg_controllen;
  
--static enum cpuhp_state io_wq_online;
--
- struct io_cb_cancel_data {
- 	work_cancel_fn *fn;
- 	void *data;
-@@ -1426,12 +1421,6 @@ struct io_wq *io_wq_create(unsigned bounded, struct io_wq_data *data)
- 	wq->task = get_task_struct(data->task);
- 	atomic_set(&wq->worker_refs, 1);
- 	init_completion(&wq->worker_done);
--	ret = cpuhp_state_add_instance_nocalls(io_wq_online, &wq->cpuhp_node);
--	if (ret) {
--		put_task_struct(wq->task);
--		goto err;
--	}
--
- 	return wq;
- err:
- 	io_wq_put_hash(data->hash);
-@@ -1549,7 +1538,6 @@ static void io_wq_destroy(struct io_wq *wq)
- 		.cancel_all	= true,
- 	};
+ 	ret = __sys_sendmsg_sock(sock, &kmsg->msg, flags);
++	/* compat cmsg conversion changes it, restore it for a retry */
++	kmsg->msg.msg_controllen = controllen;
  
--	cpuhp_state_remove_instance_nocalls(io_wq_online, &wq->cpuhp_node);
- 	io_wq_cancel_pending_work(wq, &match);
- 	free_cpumask_var(wq->cpu_mask);
- 	io_wq_put_hash(wq->hash);
-@@ -1564,49 +1552,6 @@ void io_wq_put_and_exit(struct io_wq *wq)
- 	io_wq_destroy(wq);
- }
+ 	if (ret < min_ret) {
+ 		if (ret == -EAGAIN && (issue_flags & IO_URING_F_NONBLOCK))
+@@ -1602,8 +1606,12 @@ int io_sendmsg_zc(struct io_kiocb *req, unsigned int issue_flags)
+ 		kmsg->msg.msg_flags = msg_flags;
+ 		ret = sock_sendmsg(sock, &kmsg->msg);
+ 	} else {
++		size_t controllen = kmsg->msg.msg_controllen;
++
+ 		kmsg->msg.msg_control_user = sr->msg_control;
+ 		ret = __sys_sendmsg_sock(sock, &kmsg->msg, msg_flags);
++		/* compat cmsg conversion changes it, restore it for a retry */
++		kmsg->msg.msg_controllen = controllen;
+ 	}
  
--struct online_data {
--	unsigned int cpu;
--	bool online;
--};
--
--static bool io_wq_worker_affinity(struct io_worker *worker, void *data)
--{
--	struct online_data *od = data;
--
--	if (od->online)
--		cpumask_set_cpu(od->cpu, worker->wq->cpu_mask);
--	else
--		cpumask_clear_cpu(od->cpu, worker->wq->cpu_mask);
--	return false;
--}
--
--static int __io_wq_cpu_online(struct io_wq *wq, unsigned int cpu, bool online)
--{
--	struct online_data od = {
--		.cpu = cpu,
--		.online = online
--	};
--
--	rcu_read_lock();
--	io_wq_for_each_worker(wq, io_wq_worker_affinity, &od);
--	rcu_read_unlock();
--	return 0;
--}
--
--static int io_wq_cpu_online(unsigned int cpu, struct hlist_node *node)
--{
--	struct io_wq *wq = hlist_entry_safe(node, struct io_wq, cpuhp_node);
--
--	return __io_wq_cpu_online(wq, cpu, true);
--}
--
--static int io_wq_cpu_offline(unsigned int cpu, struct hlist_node *node)
--{
--	struct io_wq *wq = hlist_entry_safe(node, struct io_wq, cpuhp_node);
--
--	return __io_wq_cpu_online(wq, cpu, false);
--}
--
- int io_wq_cpu_affinity(struct io_uring_task *tctx, cpumask_var_t mask)
- {
- 	cpumask_var_t allowed_mask;
-@@ -1673,16 +1618,3 @@ int io_wq_max_workers(struct io_wq *wq, int *new_count)
- 
- 	return 0;
- }
--
--static __init int io_wq_init(void)
--{
--	int ret;
--
--	ret = cpuhp_setup_state_multi(CPUHP_AP_ONLINE_DYN, "io-wq/online",
--					io_wq_cpu_online, io_wq_cpu_offline);
--	if (ret < 0)
--		return ret;
--	io_wq_online = ret;
--	return 0;
--}
--subsys_initcall(io_wq_init);
+ 	if (unlikely(ret < min_ret)) {
 -- 
 2.55.0
 
