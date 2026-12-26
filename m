@@ -1,90 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798308291;
-	b=rgFOujb/MfYr6j/jFWfszbjXFaQKbcZ9eh+uVb1uYe+w9+qy2J8SB0WIP17kwdXrrn6z
-	 9GsLOBFopX/P0K6c5GFgB84yeRZvYUL+UvIx+DEa2gWsPa0JAlV1c1IcWLPM5uEiiqLA8
-	 fzz4fboi7LXIw3cuVIjOmSytsc7nUteufRYuQ4k/PtN0Ej7dgW3najzzSb7BPAT2BBzzi
-	 dvNYX5VNZ9pCCk5n9nBy389TsbkV1Zzn6PBlWnmI1eQ6cA3sCtrJCqi9KHWEC29cpWooG
-	 U+tpVg+e0ZLUWk26024PkxfdMMeotU4mglZZo6pTkYMxluk7cmXjKctAlHai3TxAtoA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798308291;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:Date:X-OQ-MSGID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KtbY2vRFIFpBKAgrG1gu57OHERNcUQOy6Gd4y2eK/5U=;
-	b=JVW01fXvJiEbYeSRR1NX9xOZWUj8y4A2tw3zvpICT+aICuhRvyO11BsZHosyfZ+9qbEb
-	 Q4a5qi+ZOBYuFgrlvAexZ894NMuWRZLKQCw+nXpe4CTvmPDoymmkqZ63sHLk0nSYzpUGe
-	 8V8HgXgroA1jir/1g9mZmt9OUvSSYg6n8KJnXFkjVS4Z+NdSqVvh6DhZ7qkbnC3qlGfeA
-	 I1g/HGMZiTuKEI/DBgCbTHhd8dNlO5zuTgq9jv35K8yiJI1pXGSFxcFIdMwLNErj/MuQ7
-	 m7mX2PF6mDiwczwkGEQJr1hrtoj7qutlmscq9p3/UVILetbOLsrXh7gij6C9rvwvctA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vip.qq.com;
-	spf=pass smtp.mailfrom=vip.qq.com;
-	dkim=pass header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=jsc72sTc;
-	arc=none smtp.remote-ip=203.205.221.242
-Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798308438;
+	b=UYw+X2sWxd+0gEFX4gpbAtsV1BKnUPcXygVcjlaohAXLyQ0QWkd0JrmIWRZjIh3byD1+
+	 vlVTeeOaU5mkE4IOyt34t6H8PElEFTbSEQ4afsoZH/tVlXEiJgK4RPBhSk+ZjidsnA6hN
+	 LALPGf9cgAMzI6d//8Ik4niRJ4OczOD0Az7eKWrWstPxaEdd5f07r/uKLFCH07A0dD2Ko
+	 TOeqaO07DPRl0RPMxl8GRPz743YVIvWnS4kk3AlD+0OHRq+YCZTmGeMI1qqx+O/ws61/L
+	 GMdSUc8gd0XRtnprvFqYV/WOf0ypMdhp0/H7LpHzRMvaN2oxmfQ32NHSj8sPaHsrR3Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798308438;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=m7APX3XKp/mH0uLnwtBdNsmrTAFrcNqW1CnE3JFnzHA=;
+	b=l1ydNPZr9uKU3ITfAjEJcIsZWebBpXVr36oP157M9QjF1ZzyrM0k5prCSEhhGmt27MxT
+	 ZEDSIPMwcs17UBtGVPFW2XFa2B2grj+MGaNYvi/HWHrBQyiQD7zYPjAIp4i5Q6oe8Mkwj
+	 TYnKyApCwZFktX64D7eZHYJlnsDWFY3Rz6SWxK8Br8V59hXiT3PVfFctH5Nr/Gf8sSmD9
+	 dcTMbpe+ufHUoLEUajD8585CEJN0xNIux5T0O+gNQcln0XadFiOAHXz4lEgpESy4fDTf+
+	 9VaU3afQ5U2VfKY5t2qy68RLQRR8yAYrCpx6iWm/cu5dpPAt4c2EvUCrkXalRghT+xw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iU0KNN/Q";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31E8C606A329;
-	Sat, 26 Dec 2026 18:04:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31E8C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vip.qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vip.qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59625606A31F;
+	Sat, 26 Dec 2026 18:07:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=jsc72sTc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
-	s=s201512; t=1798308282;
-	bh=KtbY2vRFIFpBKAgrG1gu57OHERNcUQOy6Gd4y2eK/5U=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jsc72sTcocd71g7DSFo5bZAwLket6hHA8vRtll0xhiXQ8QBIo5LH0yTdH+LJAkLfn
-	 8iKxErqvbnzh8KUNndG/rLSeEbU/SeFqcVVin2QzE0P0g7lrssCcyKHMfFJtRxOIuX
-	 mRuKM6PE+BiNI0brAhDd9Ihgs7rpDEzqs/Y/IL9U=
-Received: from localhost ([122.4.102.198])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id 1270FE1B; Sun, 27 Dec 2026 02:04:39 +0800
-X-QQ-mid: xmsmtpt1798308279tgznuueg3
-Message-ID: <tencent_EAB2C2B5B07B9D4EF34D2E115911624A4708@qq.com>
-X-QQ-XMAILINFO: NGbyafB8LluuMsOUsih0ln49quFVLKsMnezssAfJTlpRi2dFaK95Rq7LB6wLo2
-	 KwuhW+sAOKa0o6zdrFuzs4jxIszmYh++zQ8Bx46NXhJ60gesbyG6O7Pzcb7lxFukGklp6VIgNziY
-	 SiFi2yfci8lwTDvzNpOdU8HG9desAQXTtP7+q/Ct4Lf3ozJMX+6VDMxlhX391dvti+k73QH81QN1
-	 F5/EehIwlQBOCqa2cJwcUxVuKcM2PAKZnTgnyfO7+9ifw3Kps31uB2VWJ8+Wk7ACLyrJSUJXhief
-	 0OYO65PWe3yBZqAoH94PbzQnJgaFzJT308wNNdA+IHNjUu33r8MqryD0Wtr5xLtSG3xsb/tAhQ3m
-	 6GoZ+I0CqsN8JXknjcGDleVa7U/ce7PaJ652uu0aKtAgcCCdOOIVgZAGfEYfXLWDQdztX/FWmHRq
-	 l1gg/6mtrKWBmfPR/uDMfdlB46t0Xz27NJo5VDv+9etbozAHNAq9IY3U+tuFzls0HcHIjhdhCI5V
-	 jxIDdECu2rjDjQ5kfqZ4IyCVXa8EIfT2aSpMXEUccjyhN48JTcvFYddDBxUA9RgwDB6OwlPUTzxo
-	 3vChgUDA07Ez7RJSwe9w8cEmUfe43M019x3zaFgRJehxUu2f+kca3vvz8KX3BRLubFutGtYgqPa0
-	 hVIaiXlEKirJoDypYPGeQR9lgLrZx71/agri/nxGZlEajV7rDmZUmhu0jJ+bIF7y3h0jIh3t9Naf
-	 3JpBQ3teiIgLBGebYSpqbnHt0Ky2wMQN5F77SSTL8mf6ep4qmgSEY+EfbiaqkXIjuG7Z/OQF6UPz
-	 ZsFQs48zgrOslcd4LSpgr0tsvVrZPUrsnNzz7qPsnJ77zlvwDBhdGFu/8IpbGxu08RbKAy6MkWVy
-	 1p5wN5qKDpgcG32rOGoJbXmCXHq/u8Syh/sspKgBNTkbXcQs5BY0NXkCerUthKnPHhKxJKcs77VO
-	 wDhwoY4hjhVDrKjl5CCsw1mnkcvEXlK8scSaWBYadAR/Gb5+nOXY8mO74Db6Jv7jzVnGvfbsnp5J
-	 1CXYs7GGNa7DHF8QqHQD5WhLaZVyxWwtKFlqnUUw==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-Sender: pnut@vip.qq.com
-Date: Sun, 27 Dec 2026 02:04:39 +0800
-X-OQ-MSGID: <9d4788e1e3ff59feda5836cdc8cabc5d@vip.qq.com>
-From: Ruiqi Liu <Pnut@vip.qq.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Sandy Huang <hjc@rock-chips.com>,
-    Heiko Stuebner <heiko@sntech.de>,
-    Andy Yan <andyshrk@163.com>,
-    Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-    Maxime Ripard <mripard@kernel.org>,
-    Thomas Zimmermann <tzimmermann@suse.de>,
-    David Airlie <airlied@gmail.com>,
-    Simona Vetter <simona@ffwll.ch>,
-    Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-    Damon Ding <damon.ding@rock-chips.com>,
-    Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-    dri-devel@lists.freedesktop.org,
-    linux-rockchip@lists.infradead.org,
-    linux-arm-kernel@lists.infradead.org,
-    linux-kernel@vger.kernel.org,
-    stable@vger.kernel.org
-Subject: Re: [PATCH] drm/rockchip: vop2: Preserve LAYERSEL_REGDONE_SEL on unchanged VPs
-In-Reply-To: <sashiko-outbox-288376@kernel.org>
-References: <20261226-b4-vop2-layersel-regdone-sel-v1-1-da94304db9cb@vip.qq.com> <sashiko-outbox-288376@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iU0KNN/Q
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798308438;
+	b=d9JbDw1f45jOkB7Qr9pgXLGMjwt605T0vvJjCAFxf+LmjOTVBpRoIXrHb2BpSmw7t594
+	 /znPB20MujbNyQaKScMsAbtbsJqIeFsNwBqfVBm6Z2DAgd1+xMtP5hsRB/jTCQR8UfJQV
+	 cOuQDV+OISa9g1T3rQZ9y+0Gb9YZuEdDjvSdIqLQp8Pgj1CTJk3IrfezUyMMs3aBZrGrq
+	 zeqG1EbsFLRxXumENWLYeROQDIYkiF1klOM65rTHvV+mQOTDskXKxU1Ox0OA0Vo+a2uRb
+	 7ZirAMkaUCmTg/X6NJvIxJVAtbZr+RatiTjDuSMUh+Eccs+evHNitxBjabOQGkVgCXw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798308438;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=m7APX3XKp/mH0uLnwtBdNsmrTAFrcNqW1CnE3JFnzHA=;
+	b=cQgSm3dbNvTFPsALDWUVmAqOMy9Dpx4u45mzSOtmkfBft4dIj0qHUAi86lYWII51vdF/
+	 Tf6otnD5VNovJgAY0GlZ6FN87xnmDehoUta7d7OiRFlIJVKaepWFjcuYqLz1jplBnkGBs
+	 M0relfE01pAzhbx37Ajv+ffQLfF666moMbNlssDT9dpywnUBmCb1J6SAvT66NXTCNAoFW
+	 Te7SRuwV2lO4qB8yvBT83TgAG60cONK6zUMetDDBPsL7XQnkGh3RPJ+dnQgLG8tfPwZlU
+	 7MUfdKwTOvEYQlog8y8udjPbeXI2FfAIPIqdNXrIZPUMLe74ZbA7lvYfuurbLW2b+RQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 77BD01F000DA;
+	Sat, 26 Dec 2026 18:07:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798308437;
+	bh=m7APX3XKp/mH0uLnwtBdNsmrTAFrcNqW1CnE3JFnzHA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=iU0KNN/QXZEIqk+2BHlgAFf1/IqYyLTzC9fWIW103/ENZcue/TynI7WY5pC84PtOQ
+	 bT9RW08Z0GwwB592WPb8VKdmgy46+GxuupxvvE8bz/cZgvdmwX/9iPraklgnodE2ze
+	 iB4xJyVGr+W9t9btonuFDsPqVzJywAoc19Crd1NoTywAgLtQ2ktOSoTNDvK2hF1o32
+	 LOGQs+4wgjy5HBVx1haJu516gTZ9n2LJkpgshcRfJMUGWplq7mONMLwoQnptn+UX7E
+	 F7vpbBJtiNjqHLQ61fImouCCBdZaQxNZMjUVojbLPP9WIzjcvuc9wFk1Sii/sOE0K9
+	 eJnDCN0E/wNHQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E963757DAC;
+	Sat, 26 Dec 2026 18:07:16 +0000 (UTC)
+From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
+Subject: [PATCH 0/2] soc: qcom: spm: Fix regulator init divide-by-zero and
+ v1.1 voltage error handling
+Date: Sun, 27 Dec 2026 02:07:08 +0800
+Message-Id: <20261227-lumia-07-qcom-spm-fixes-v1-0-1c5895d62f9c@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,33 +84,58 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAEwCMGsC/yXMQQqDMBCF4avIrDsQRzHgVcSFjWM7pVGbMUUQ7
+ 27U5cfjfxsoB2GFOtsg8F9UpjEhf2Tg3t34YpQ+GchQlRNZ/EYvHRqLPzd51NnjICsrFiUVlXG
+ WuCRI9Rz4GlLctLc1Pj/slvMO9v0AQPme23sAAAA=
+X-Change-ID: 20261227-lumia-07-qcom-spm-fixes-342360c72e42
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Bin Kong <0x200kb@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798308433; l=1195;
+ i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
+ bh=Rf53szHxDMy6e1VpWBqphsbLpquoBWmWJjXpU0KLwf4=;
+ b=ff61EK4+SHAY7H+Vq/OR4RxIDHs7KE6gVo6YKZ6IXIINZ1qvhSqKiLQt+NE4efcdrt+uFGnOc
+ 9rii7PSs1jAApqqQAZ+mJnDQZ/S5Z8roqMj7LxCnp3gSLjL5E5PhCp0
+X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
+ pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
+X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
+ auth_id=1779
+X-Original-From: Bin Kong <0x200kb@gmail.com>
+Reply-To: 0x200kb@gmail.com
 
-> Can widening this check to ovl_sel_changed cause a guaranteed 50 ms
-> busy-wait timeout on port_sel-only updates when three or more VPs are
-> active?
+Base: linux-next (next-20261221)
 
-Yes. I reproduced the extra wait in v1 with mocked register reads.
-VP0 changed only the layer mapping (0x76542130 to 0x76543120), so it
-had not set CFG_DONE yet. VP1 then changed only the Esmart1 route.
-With only BIT(2) pending, VP1 entered the layer poll. The same commit
-thread cannot reach VP0's atomic_flush() until that poll returns,
-so it can burn the full 50 ms. I haven't observed this on hardware.
+Two bug fixes for the SAW2 v1.1 voltage regulator path in drivers/soc/qcom/spm.c:
+1. Remove a bogus DIV_ROUND_UP() with rdesc->uV_step == 0 in
+   spm_register_regulator() that divides by zero before
+   linear_range_get_selector_high() initializes drv->volt_sel.
+2. Mask SPM_REG_STS1 with SPM_VCTL_VLVL in smp_set_vdd_v1_1() and
+   propagate -ETIMEDOUT errors back to spm_set_voltage_sel() and
+   spm_register_regulator().
 
-For v2 I propose reading the previous LAYERSEL_REGDONE_SEL from
-ovl_ctrl before updating it. After excluding the current VP, I would
-wait only for the previous owner's CFG_DONE bit. With this change the
-replay skips the wait and a pending update on another owning VP still
-waits.
+Tool disclosure: an AI coding assistant assisted with investigating
+MSM8960 SAW2 v1.1 regulator failures and drafting these patches; both
+fixes were verified on real MSM8960 hardware (Nokia Lumia 1020 RM-875)
+running Linux 6.12 and rebased onto linux-next (next-20261221).
 
-On RK3566/RK3568 the two-bit selector can encode 3, but there are
-only three VPs. I'd check prev_vp < nr_vps and keep the old check of
-all other valid VPs for an out-of-range value.
+---
+Bin Kong (2):
+      soc: qcom: spm: Remove bogus DIV_ROUND_UP() with zero uV_step
+      soc: qcom: spm: Mask STS1 VLVL and propagate v1.1 voltage errors
 
-Would the maintainers be comfortable with this fallback before I send
-v2?
+ drivers/soc/qcom/spm.c | 33 ++++++++++++++++++++++++---------
+ 1 file changed, 24 insertions(+), 9 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261227-lumia-07-qcom-spm-fixes-342360c72e42
 
-Thanks,
-Ruiqi
+Best regards,
+--  
+Bin Kong <0x200kb@gmail.com>
+
 
