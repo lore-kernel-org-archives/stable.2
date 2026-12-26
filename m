@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798307957;
-	b=Oyq/w59NdVp7DgneWW5uRlzSaq/gV7Ihp8WRM/OaN9lYu9RellMKT+Ni1epAA667kIQU
-	 puNd0DZv1CVGpmwdAcNH5WiN/jcKp30LtgUzhDyipNOpihBJAnVRc5eRJpcgqaBvtBOHx
-	 OzCLmwo2pkG0Xqp5B6di5mOM8KkfnEo3pVD0QS3oLvXBbz/HujqaWZJCFj8f/r1W6XpNo
-	 iArTF1JbB5L/ZPh2ObOX4cw3WNwxmCxMszIzq5yIRJO0JqJGwyRUeZX5dFVwHE/MlhInt
-	 HaBSElyj7ywnDscpjchMJvh2eIe9DhUeu36L/vZADp2dC40E3OeQRHY8MfqrUnZT7ZA==
+	t=1798308178;
+	b=nzVxpeVKD035I9HcfdrkMhvbe+OqILqCtiWVbcgN/J/Ev94b76w3sjlxglgtyrFetkNF
+	 l8prUUn5pFwCiZE0qA02YoGKjVPYbc93OqJIxkZUye1XpediNMORjP4PUcD9Exm8ZCqPR
+	 09+OTpf1l3IqGtD+Xm4nAyOTY7tsqrWTXBdPGcwp2xRFAADsO8y2Ct/9E+yAlg5RA773L
+	 pKy/lYPEDEOhBG1Q4LdGfDMG7sM/wk2xWRlsRD0pDSjCKmvTVJp2AP5ByMAUN0dmVhcvl
+	 N3ouzv1GeliClCYE9yfaP3aNvPgTasHCR6V6K7iBRnhGkzhYIPEt6fnwpTuqZnmdeDw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798307957;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798308178;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tIHv5Nkyb6G0/Sl+VuPDuC0+yA/DvP6WbTWWRvS0FjE=;
-	b=rHJUeKaH6mqzAZj8yOkZFsiFgqLGiK6xU7b7vpAXAkcD3y0lFfB/zXfAW+UYIwqrWLnv
-	 tTR3h4qb9BkP2dcA5bOy/RnFIGPMw2nYBvDCh0/zvBocIoZKdnnZUa80SEIcJRnCO7Pzm
-	 vcYF4CZLJn/PRULttlSpS1N899GghxnSUjJZr61muslFXV48QJeIdYS+QfYqBXmWHGmG5
-	 qq4thjwrgCt2FsJJCix/HuLjH6vMbXKDOFm7rfl48G1VER1TJrtmTaJriJ/OULshxgRHD
-	 t7U1h7Y3ESri1zrG/FglPvLNByoQ/JBL0ZI3U+RaTRozjnrm+IkYBvHXKFAS8dHvnFw==
+	bh=Zq5eNwwPZHd39Y7HfaSeojKPGOyY0g+H1Luov+ETl48=;
+	b=PwfV0FJMqLRSRyYAMV5+IG2ns8t4kShhuIi0FWQlrFgBYrnfqPjmaZgRDnitUkI9F23m
+	 +ayQGuyAhegHST7ax9P83npzrRcsRCR5yZQ7l+5eADDvRIAUIE6Il1voRBpJvXch/Lv3l
+	 fAKv/IRFYLs78p6FbiTe7KvyopLek4b0KKouqyqQ+apAmm4LE5xUAhZhODaDAzDE8m3Vo
+	 Lq0SEiVSN1D2M9DEnbbSNj4pLTfxhFOysvkq2FGK4LBTYBxHQvWgssfuIlAOnfc03VAmw
+	 /kVV61Us86cqFh5Hf7sMWR+KaWNf6jToMGUCABj7gVDmt301VE0+8yiiNX8ujvEo23w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSH9n7ws;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OOSK2z7j;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A330606A31A;
-	Sat, 26 Dec 2026 17:59:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C77606A31A;
+	Sat, 26 Dec 2026 18:02:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSH9n7ws
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OOSK2z7j
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798307957;
-	b=xok55yWO0SMZgX6VDxCsWujZq3yCSfToq1cBUVjTQUHoIM2oFuCMdVSaw2hLGVhDwgmK
-	 G3dK3qI1epaxjxKqUFagvPl1EOtQRSlpCL/yzRp1wT3ocaMRt62KR03Yakdfsdj3YOOZi
-	 AxvHsSGavahQ7nnySynsA4JyETUFtwks7J33TIvz83t3v4EPcXPomWqTihSWY8YJIGboQ
-	 Ri72ex06kGAooAcvVNpYIe5+bHvWXWs3Y7okbWNde+x4oe6pp6YH9HALKFvGCwqp+Ijwe
-	 U04nWb3HvOM6Igxo5IDk7qYGyClkbiJkGdXYpkTlENVdpe6TWymFfxOtqEigMZjCTNw==
+	t=1798308178;
+	b=LiymFbtopacjgw9mT4kotALIj1a38PRq4EUGeZfh1UZ+iB7B4Bhbnsp8ihkF4wbS5OnB
+	 aV8sLHvL01tQsxYE5l886plMhRbwuNIjucRHCdj0XT6nl05j2mWf0uFstTRDUHT9GKJe1
+	 k989ALai9lO4yKTeobdyWrnOuTEGBdgEhMHXHCSU7DEZ09KOKIfo+OW0CpTol4A5OGN0S
+	 BcEediy18bKberlBAkGahohhws2dp/qatVNY7Trh4TfY9VNYf6ZC+VmAPB/33kF55D3nl
+	 RWT/oH9kJxcN8KA6CK+fiIv5Z5RCHFd9rDNn/5X1nQcYMAiEIy2vCtub30Zv7nyOO2w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798307957;
+	c=relaxed/relaxed; t=1798308178;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tIHv5Nkyb6G0/Sl+VuPDuC0+yA/DvP6WbTWWRvS0FjE=;
-	b=JOsxictLZI9vCgr724TqxDqYhyJ9yBydj3GS5yC+o5z8Tq5bA1sfvSaKEb3bGOyiIyd9
-	 BktJ1CC4sCO8mBvCRsPJOumVcE/E1FGUIPx6X04tss9SgWYXnStkRbfIoF8R9vPE0fH1U
-	 3zOoWge/R+hDFwXzFv8gyxfgjcJfdk8GUqYmUDxxIdih3joyJDWCht5Rw8iwJVQMB+xN+
-	 b5AiajXs9PZ5Sy8iegaIQvqkgsnf7y7j+fCKc75cgUHSYDDjo4Qrv0i2yIWjqZ5IK6rMI
-	 zQyO9jJwn/dYxo1yx4Jo2FCtNWW37bBRZ5HOh8ULC9nbYVwMa3lbHMwBib5tibZJlSg==
+	bh=Zq5eNwwPZHd39Y7HfaSeojKPGOyY0g+H1Luov+ETl48=;
+	b=W926y2IiB/p3c5oLZcwusHSZGX3imywKhGVGWskQzaktN45wPjmfBw0YzLEyrlWmEUqx
+	 iME4+6+ckED4ofsoilBhYFCOz0h1do5ZIZf06Q/dwTUJZo/mdyXAJBH5xzI+Mpxq4MTmF
+	 w3+oZg0szhC/oi+o00qgCQDcT5O21BhGJyfFqTjaHhPj3cgXt/mqYU0ywtSzmBmEqeomK
+	 oZi+5ng1L4q6eEKW26u+gpdlwN4cWcSDVxlueix2Vw1NjDubdcI2yJrYIt6T9FYP9UraB
+	 SnNO3nF76dArLVcoWV8+tpP1lGSUYfRw8Udl+gcE2TRZS39Xy4Fu5i1u7SM7u0wLNig==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EAB931F000DA;
-	Sat, 26 Dec 2026 17:59:16 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id BA0DA1F000D9;
+	Sat, 26 Dec 2026 18:02:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798307957;
-	bh=tIHv5Nkyb6G0/Sl+VuPDuC0+yA/DvP6WbTWWRvS0FjE=;
+	s=k20260515; t=1798308178;
+	bh=Zq5eNwwPZHd39Y7HfaSeojKPGOyY0g+H1Luov+ETl48=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=VSH9n7wsL6ruOioUagRIp2tLroE8/36W5YRPOv851fe0K7fvUPiC5JuNw76EDsxtS
-	 Xe8FKat/dmGe62rml8YQkBpYQBvy3/QZ56lmHn2MhPZRaWvbdBUCzcL7oTXr1elO2P
-	 WDno7J7JQVv5zBw+MtKbWxAYZMjPj0A90OhqEjjVfEdub5M+R2cg2AgNq+yLxlzOM8
-	 AEiJpPzpg8PTipQOJOmthkYDITYEL1Zds1PSBFD7kUpOsXUrVa9f+pbNASrvw+OmIU
-	 jLRFgcPTv1aaoxlodHoSqr5slbhTlTgBiUHOtpEG16e+0giYepUa3bQoG/kuqA9gmi
-	 PzvUA0Oz2WefQ==
+	b=OOSK2z7jQvBslsPcaAhaB+gGvOYUThQstjhKX33KmUk4tzbEIdZcSQndPVNvMDGpa
+	 6UIbhO7pP6ZJelWluNDbl0U0/G7IGF14uRziS9HGaAikugZOVcfsmOaABweJwR7UY3
+	 OeVrexTN3PMwx5r7qJignTCPOVvE0eYrSEJZfRcCPSgKVLFwJVxA+GUrocpgmq9hXQ
+	 hltY20SpxOQ4woCIFBxcI0OWalWQ94HatDTPpnUkqKiuyTFItdlCd+85Nc4gXKVQZC
+	 4qHnKfRrkgOrnQtHrW94euyRNDnwP2NCMziCRGsqK0snwUwjywk1Iauw7RZ8+4Dz2T
+	 jeZuY5KLqTI4A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4B5A857DAF;
-	Sat, 26 Dec 2026 17:59:16 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1A58957D9F;
+	Sat, 26 Dec 2026 18:02:57 +0000 (UTC)
 From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 01:58:17 +0800
-Subject: [PATCH] clk: qcom: clk-hfpll: Fix inverted lock-bit poll in
- __clk_hfpll_enable()
+Date: Sun, 27 Dec 2026 02:02:52 +0800
+Subject: [PATCH] drm/msm/a2xx: Guard GPUMMU invalidation with runtime PM
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,23 +83,27 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-lumia-06-clk-hfpll-lock-v1-1-9672f899cea8@gmail.com>
-X-B4-Tracking: v=1; b=H4sIADgAMGsC/yXMQQ6CMBBA0auQWTNJaaQGrmJYlGGQkRFIS40J4
- e5WXb7F/wdEDsIR2uKAwC+Jsi4ZVVkATX65M8qQDdZYV1l7RU1P8Wgcks44jZsq6koz1n4wTDU
- 701wg11vgUd6/8637O6b+wbR/d3CeH+93zlZ7AAAA
-X-Change-ID: 20261227-lumia-06-clk-hfpll-lock-5ad0ec5e6094
-To: Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Bjorn Andersson <andersson@kernel.org>, Stephen Boyd <sboyd@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>, 
- linux-clk@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+Message-Id: <20261227-lumia-04-a2xx-gpummu-pm-v1-1-8e2fd45178f5@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAEsBMGsC/yXMwQrCMAyA4VcZORtosqHgq4iHrIszYmdprRTG3
+ n1Vj9/h/1fImkwznLsVkn4s22tpoEMH/i7LrGhTM7DjI7E74bMEE3QDCteKcywhFIwBSYjY95P
+ 0MkKrY9Kb1d/5cv07l/Gh/v3dwbbtrrWnGHsAAAA=
+X-Change-ID: 20261207-lumia-04-a2xx-gpummu-pm-1a112c3da3ab
+To: Dmitry Baryshkov <lumag@kernel.org>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, Simona Vetter <simona@ffwll.ch>, 
+ David Airlie <airlied@gmail.com>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Jessica Zhang <jesszhan0024@gmail.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
+ Sean Paul <sean@poorly.run>, Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
  stable@vger.kernel.org, Bin Kong <0x200kb@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798307949; l=2659;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798308174; l=3327;
  i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
- bh=UQF8oIySRNQtgXlxv6qaU30eIFRdGfWaRcSbKhcRb4c=;
- b=hzxymurqCGRKKitXer4RJpXZQhWuT5R1AtXQEGENSesdQsDQV0A03r4JrCss8sHEAhTJdtQ5u
- UCvft4zX6KLBJqQfen2lq21VnBYdghdo/AFpWEQ5bGNHyGDZmhOHTuF
+ bh=Z1JAsB5LRbT1iALvP02n8weiYy1bxnOPkMLu3JR8mPs=;
+ b=MuLRzM5ztXIzhnVtND1mr0hj81aj06WEI48AjYwfmm4XfctljvipRqgDx4OdgNwvjeZQWYU8E
+ caJilkH/DpOBQ+LtV2+lXe8xBOhVKvDVZJlikQRw9Uu2LulQmlvvio7
 X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
  pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
 X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
@@ -111,68 +114,94 @@ Content-Transfer-Encoding: 7bit
 
 From: Bin Kong <0x200kb@gmail.com>
 
-Commit fcfbfe373d41 ("clk: qcom: clk-hfpll: use poll_timeout macro")
-converted the do-while lock wait loop in __clk_hfpll_enable() to
-regmap_read_poll_timeout(), but kept the loop continuation condition
-!(val & BIT(hd->lock_bit)) as the exit condition.
+a2xx_gpummu_map() and a2xx_gpummu_unmap() write REG_A2XX_MH_MMU_INVALIDATE
+unconditionally. When GEM buffers are mapped or unmapped before
+a2xx_hw_init() runs or while the GPU is runtime suspended, the GPU clocks
+are off and the unclocked AHB register write triggers a bus abort.
 
-On HFPLL hardware the lock status bit reads 1 once locked (as checked by
-clk_hfpll_init()), so the inverted condition exits immediately while the
-PLL is still unlocked and enables PLL_OUTCTRL prematurely. Conversely,
-if the status bit already reads 1, it busy-waits for the full 100 ms
-timeout with interrupts disabled under spin_lock_irqsave(&h->lock).
+Guard the TLB invalidation with pm_runtime_get_if_in_use(). If the GPU is
+not active, skipping the register write is safe because a2xx_hw_init()
+unconditionally invalidates the entire MMU on resume.
 
-Furthermore, __clk_hfpll_enable() is called under spin_lock_irqsave()
-from both clk_hfpll_enable() and clk_hfpll_set_rate(), so it must use
-the atomic polling helper.
+Tested on Nokia Lumia 1020 (MSM8960v3 / Adreno 225, chip_id 0x02020506)
+running Sway (WLR_RENDERER=gles2), es2gears_wayland, and mpv --vo=gpu.
 
-Switch to regmap_read_poll_timeout_atomic() with the non-inverted
-condition (val & BIT(hd->lock_bit)) and a 1 us poll interval.
-
-Tested on Nokia Lumia 1020 (MSM8960 Krait CPUFreq with schedutil):
-eliminated 100 ms IRQ-off stalls during HFPLL frequency transitions and
-prevented enabling PLL_OUTCTRL before lock.
-
-Fixes: fcfbfe373d41 ("clk: qcom: clk-hfpll: use poll_timeout macro")
+Fixes: c2052a4e5c99 ("drm/msm: implement a2xx mmu")
 Cc: stable@vger.kernel.org
 Signed-off-by: Bin Kong <0x200kb@gmail.com>
 ---
 Base: linux-next (next-20261221)
 
-Tool disclosure: an AI coding assistant assisted with analyzing live
-ftrace/register captures on MSM8960 and drafting this patch; the fix was
-verified on real MSM8960 silicon (Nokia Lumia 1020 RM-875) running Linux
+Tool disclosure: an AI coding assistant assisted with investigating the
+Adreno 225 bring-up and drafting this patch; the fix was verified on real
+MSM8960v3 / Adreno 225 hardware (Nokia Lumia 1020 RM-875) running Linux
 6.12 and rebased onto linux-next (next-20261221).
 ---
- drivers/clk/qcom/clk-hfpll.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/msm/adreno/a2xx_gpummu.c | 26 ++++++++++++++++++++------
+ 1 file changed, 20 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/clk/qcom/clk-hfpll.c b/drivers/clk/qcom/clk-hfpll.c
-index 9e9118d24..359fdf7ba 100644
---- a/drivers/clk/qcom/clk-hfpll.c
-+++ b/drivers/clk/qcom/clk-hfpll.c
-@@ -78,12 +78,12 @@ static void __clk_hfpll_enable(struct clk_hw *hw)
- 	/* Wait for PLL to lock. */
- 	if (hd->status_reg)
- 		/*
--		 * Busy wait. Should never timeout, we add a timeout to
--		 * prevent any sort of stall.
-+		 * Busy wait inside spin_lock_irqsave(). Lock status bit reads
-+		 * 1 once locked (matching clk_hfpll_init()).
- 		 */
--		regmap_read_poll_timeout(regmap, hd->status_reg, val,
--					 !(val & BIT(hd->lock_bit)), 0,
--					 100 * USEC_PER_MSEC);
-+		regmap_read_poll_timeout_atomic(regmap, hd->status_reg, val,
-+						val & BIT(hd->lock_bit), 1,
-+						100 * USEC_PER_MSEC);
- 	else
- 		udelay(60);
+diff --git a/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c b/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c
+index e2225c5ba..185af74a7 100644
+--- a/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c
++++ b/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c
+@@ -2,6 +2,7 @@
+ /* Copyright (c) 2018 The Linux Foundation. All rights reserved. */
+ 
+ #include <linux/dma-mapping.h>
++#include <linux/pm_runtime.h>
+ 
+ #include "msm_drv.h"
+ #include "msm_mmu.h"
+@@ -28,6 +29,23 @@ static void a2xx_gpummu_detach(struct msm_mmu *mmu)
+ {
+ }
+ 
++static void a2xx_gpummu_invalidate(struct a2xx_gpummu *gpummu)
++{
++	struct device *dev = &gpummu->gpu->pdev->dev;
++
++	/*
++	 * Avoid touching GPU AHB registers before hw_init or while runtime
++	 * suspended; a2xx_hw_init() invalidates the entire MMU on resume.
++	 */
++	if (pm_runtime_get_if_in_use(dev) > 0) {
++		gpu_write(gpummu->gpu, REG_A2XX_MH_MMU_INVALIDATE,
++			  A2XX_MH_MMU_INVALIDATE_INVALIDATE_ALL |
++			  A2XX_MH_MMU_INVALIDATE_INVALIDATE_TC);
++		pm_runtime_mark_last_busy(dev);
++		pm_runtime_put_autosuspend(dev);
++	}
++}
++
+ static int a2xx_gpummu_map(struct msm_mmu *mmu, uint64_t iova,
+ 			   struct sg_table *sgt, size_t off, size_t len,
+ 			   int prot)
+@@ -53,9 +71,7 @@ static int a2xx_gpummu_map(struct msm_mmu *mmu, uint64_t iova,
+ 	}
+ 
+ 	/* we can improve by deferring flush for multiple map() */
+-	gpu_write(gpummu->gpu, REG_A2XX_MH_MMU_INVALIDATE,
+-		A2XX_MH_MMU_INVALIDATE_INVALIDATE_ALL |
+-		A2XX_MH_MMU_INVALIDATE_INVALIDATE_TC);
++	a2xx_gpummu_invalidate(gpummu);
+ 	return 0;
+ }
+ 
+@@ -68,9 +84,7 @@ static int a2xx_gpummu_unmap(struct msm_mmu *mmu, uint64_t iova, size_t len)
+ 	for (i = 0; i < len / GPUMMU_PAGE_SIZE; i++, idx++)
+                 gpummu->table[idx] = 0;
+ 
+-	gpu_write(gpummu->gpu, REG_A2XX_MH_MMU_INVALIDATE,
+-		A2XX_MH_MMU_INVALIDATE_INVALIDATE_ALL |
+-		A2XX_MH_MMU_INVALIDATE_INVALIDATE_TC);
++	a2xx_gpummu_invalidate(gpummu);
+ 	return 0;
+ }
  
 
 ---
 base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261227-lumia-06-clk-hfpll-lock-5ad0ec5e6094
+change-id: 20261207-lumia-04-a2xx-gpummu-pm-1a112c3da3ab
 
 Best regards,
 --  
