@@ -1,47 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798270606;
-	b=xNW42OmHNo98LU3a4ZSBYk6YgYrnWWQFf3PUhYc0q8UHy59QQo2U/iR9pD8c84LjYXJc
-	 1G9rqUf398vaMjsvOP+dNhU1KAbIlGa/G8yd2te0MsD8Lsx6KZg1zvYli5zGsXuRbNSsV
-	 58MxMFPDBzR+PnWNUtOovmS6e4iLC+Y5tDAnjuP4rLDkDzvmswUaJIyGgOrCi6pJ+o0Nl
-	 UtwW7zs9jqm51PLJBzrQDvafvl35KintPghaRBPHXMQqvjdY1pFuUw24DQ336wtcnp/O+
-	 LBfrDt6fuG2ofyRTFSzV2cEIWHzjxU3hagu9UkFSCxzg6CjFGvDTpPIhqAREgXuQ/Bg==
+	t=1798270744;
+	b=JsTt6nc7hpSlQI6jYNMcjkUnI3RRTkTxkWk7lCmjCOsGY96sZ6pgKUiiOvftO0Ak2AuJ
+	 oOR3Z/YKOoKTiJoA4jFz+sWqyhdNGWmSLI3UarjiGFI5zb/WDOFZDxcHNm+sAJVTflv0k
+	 h4kvrKEAaxgxkeZSgAOOSvTEx/ahNb44ntfoEpPW4jG6jr88iqXHIk66lDIVB5ksxGcKJ
+	 97JaZSZSRbi/5x/I/0k388r8y3aVwHYrUh2ERq2FYfJsmyb0erqkmN/x4Y+VU/CpWS3e3
+	 hGX8HnbM9nL6KCpe7EqG6Kbp8pWvhR1SeTEXaADcQLt1CRN/EV5V+kOQWcv+0pG9qEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798270606;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=mRP5wN7csdmeLiPaR5xnj14pGxI9awdymrDa6Wm5Teg=;
-	b=qNRZfr2k/xah2PO9jgX0wTOq6j7VMrgc2I1z55p/X/A+mNjOl2ERBSLXOzo9ThRPumyx
-	 rVDWBKKnVuuggabdSZc16iniW1WGCnqvEDh9+lDNhOhLwyTuBxZrns3jiNmH3Uoc16MJq
-	 SKcQgtIxNZepoTLHv2/B+1N0BvBMKDwrgfXoMX7w6aQB2Ge2YR+1c5qQc6jitLCiawHXt
-	 55duZB8uWJ8UiYdkWkLCzrEJ/Mu6eJUNJ0JnqxKV+HrSCZDNqjXr6R8kxxQNbBJlm2WJP
-	 0vwKkPMn1+go44ckumFzuYDfhz9GpT9NLWTmHHr8OZi7HnxknefGJOAgacLyP2jtffA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798270744;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SCW1V+BOHZtd1e/Oys3uHJW0/tgttKkZmK77x+C9PAs=;
+	b=ivi+ZHKtNs0+DQhOLlB0Fe2Y5IroznfZs6r4/7nmFWuLGHcp2INLCIb5GVVKjrLEgsix
+	 IrfG83sEXqghOEwVMjkaq8Gm50wv3Wh6iG7Xv+aVR4HdUeJ6+qUZzS4uhSHf6L/izBnoS
+	 8W5pnK0SUzeBtaCYzReGZi6sY8IWZyGJjaMYImS4/cdbVEAWmNAi9sxQLiLr/ZAZ4Grck
+	 LuDNWh7uhWk7UMrShR4m0tsxAJ0H27zo7kzko/Crq+/ySJfYoSKO4SNj+pOXOpbJm1smR
+	 EM0rsjKFkiI/2K10VkZZO5Q4vvHJw9N5EiiAXoVQW/uYROqnY9Ne6DEc5lNFXqXUZvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGlFFfYd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="J/UmjDJY";
+	arc=none smtp.remote-ip=209.85.208.179
+Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 343E9606A321;
-	Sat, 26 Dec 2026 07:36:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD024606A31A
+	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 07:39:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD024606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGlFFfYd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15B281F000D9;
-	Sat, 26 Dec 2026 07:36:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798270605;
-	bh=mRP5wN7csdmeLiPaR5xnj14pGxI9awdymrDa6Wm5Teg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=OGlFFfYd40OngVvXSHpZMZQ5Z1gaas7DdaTmxmNGyo4Gf8MX3rh5SWxE1j8rsuFu+
-	 8DR2iIxxCAwTm0M8qY/x+xW2yMvVfrImSH4wc44GQaA2HDBzZd65VMzXOg2ZtM45DC
-	 R1PgmSRlPfUVsz7UdPQB6xYgQMzK97U3i9km+DpIFOK3UXO92EQJ+r/8ZdXjq5RPWG
-	 aN8D1smz/mh04oPsM02MDHa2H9S97eV2AKuywBTOXHk2PxUSsUM5wNuGFnXwvTJquw
-	 cF2xuX4VPouHAFydDRUtTaLN0haFiOWpJw3OAHXwIBEB5pteROzuNnaAagQrALrHzo
-	 wzLnIpELPe5DQ==
-Message-ID: <d853b756-6c2f-4473-bf88-157cb944e7ec@kernel.org>
-Date: Sat, 26 Dec 2026 16:36:42 +0900
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J/UmjDJY
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3c052d47e9aso34311731fa.0
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 23:39:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798270742; x=1798875542; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SCW1V+BOHZtd1e/Oys3uHJW0/tgttKkZmK77x+C9PAs=;
+        b=J/UmjDJYHUjHnuE4l3FCJbvqQxe6VHSQXlnMoExbkKCGcKQ+T3181ytlg4l95NCY3o
+         HHp/4vSR/MkdjzRV49yPs5cwutN7bwR0drhlhArx+N81Gxt1KHKcJuUlTLX85w0F6BG2
+         B3djK79JHWkFsaxOwxe8d44D1M9R0ujRJgtvllEuP+OVY4NIXygi3Nfi8/0bPpWwEkbf
+         /xU7HEGO/Hg0nELPay5KD6QNXvn0x8Lg6vRxQaNSgVc8wPvyVttFdLwY+9B7EsMlPgxd
+         dsNiQcxl9wn42apuBdenXR5HGu+Sk43HwzRhP7RZtfmdTvIof8giNMR5J5x6pYKfikB2
+         sccw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798270742; x=1798875542;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SCW1V+BOHZtd1e/Oys3uHJW0/tgttKkZmK77x+C9PAs=;
+        b=DfrDwSGgcmkGm/8/pGk3oSHIYwgU+ep8Ed5GAwsZAMcl5fRvC7mTnIb+hf0XpcGRuT
+         iqE4na5wBzc0hPouM+lq0TsShaCHEk5YP6D/CTW0e6zODgV/35PPGZKF8rzO6egNzPq3
+         A6tGgH5KnEWJP9kxF5K/7ey2hgcntmqt0XBNDDnPkjZced6qboT1W0S/iON5l2HGmReC
+         PBbgZXU3FOYE0MDPA7TMFla+amr2rsWBVrz5Ajw3tzdH9C8Xjh7SwYPtNYZHUvQl4e30
+         mSQedeNyfLUEI3GsAbQbLqNy3cIZia8kkBWSHkHLQvZWcY3CoXYzMgKoyoJRCRsWD5An
+         xTFA==
+X-Forwarded-Encrypted: i=1; AL+hErGld+DaXjBvqI+NpD/Z9zZwMk4kMcGrFCUqlDnSy0Bo1Ef+Sg95zZLjR+GRidCmYa4ch/G1j7I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGRkhwfkGADNRXLlOgaVRqZTP+WSG4IKmBof/LXQdjfcHNnAqIb
+	sddBLuCsWuX9Aetftno1fVaENuVdg+6zSyRW6RfgiiqdvrrohFcXIgPw
+X-Gm-Gg: AZFdTZfMuerGjFXZEn8CUlNuTuCSffsOjXIfgp9TDUAk9GW4RjH43fEZ086LX9R/m3Q
+	4/VpiJKr/ND6mvdzGVyjs6V6nXv/xF+HHuH1CB9MBb+ZosrTub1TFlxPNXPL/CWq+CKLpESDP2Y
+	bjr2e8hdPg6LodRoPK2MXajvmhkJ75UJd+uRv8e/1plL7WNn2gQfhTNGhxXwuQZQMacVZ4kS9E0
+	aaxp4U0/vu7PWomRDxra1j0LSZFfDQij45xSCbuFWtrGcNtW6entDEMjueCMirPftNya2L2ignz
+	6TBXBnfqRgyrORf8RCt1MT9nF/w/8y/rCDHkua/qmLzTLtJtMkQ7ii56Gywwj/xY2vFq/pU1KuW
+	pPwYODwgGswg6BVTNxePSPWrk8TQGSq/IOdxwPrUQS5YSnZu7nm6tj/ynus+sVVsY/+uk/JFCHG
+	E8EluOhcIEL6KC2KMCIXgInP5qQUwoXgtCUJObM5osjOktPsAbIVD3hs9YiTQUZtvYf9VI8W9yg
+	76exQ8kA+AJpYnkFVY1iEroMJIe8RY9umQB7S5KMVHOf2ixp+mDoGYmGm/JRdRmk1/cQR2PKOXC
+	UnZr6jnQJ3N4Y45DvlWvcjiDslmRrHIrsrSVOEJmskasFLpA56Y=
+X-Received: by 2002:a05:6512:39d6:b0:5c5:c6e3:c99b with SMTP id 2adb3069b0e04-5c5c6e3cbe4mr2049462e87.44.1798270741595;
+        Fri, 25 Dec 2026 23:39:01 -0800 (PST)
+Received: from ice-home-ai ([92.253.236.56])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5dd1325e0sm754701e87.53.2026.12.25.23.39.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 23:39:01 -0800 (PST)
+From: Serhii Ivanov <icegood1980@gmail.com>
+To: jikos@kernel.org,
+	bentiss@kernel.org
+Cc: safinaskar@gmail.com,
+	westeri@kernel.org,
+	andriy.shevchenko@linux.intel.com,
+	linusw@kernel.org,
+	brgl@kernel.org,
+	linux-input@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Serhii Ivanov <icegood1980@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] HID: i2c-hid: Skip SET_POWER SLEEP for Cirque touchpad 0488:1036
+Date: Sat, 26 Dec 2026 09:38:59 +0200
+Message-ID: <20261226073900.106607-1-icegood1980@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,137 +104,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] null_blk: reject invalid blocksize in configfs
-To: chenliming <chenliming@kaihong.com>, axboe@kernel.dk
-Cc: linux-block@vger.kernel.org, stable@vger.kernel.org,
- john.g.garry@linux.dev
-References: <20261225103813.1913953-1-chenliming@kaihong.com>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <20261225103813.1913953-1-chenliming@kaihong.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/25/26 19:38, chenliming wrote:
-> From: Chen Liming <chenliming@kaihong.com>
-> 
-> Problem: null_validate_conf() never validated dev->blocksize.  configfs
-> accepts any unsigned value, including 0.  With memory_backed enabled,
-> powering on such a device is unsafe:
-> 
->  - null_add_dev() passes dev->blocksize into queue_limits; when it is 0,
->    blk_validate_limits() treats logical_block_size as unset and defaults
->    the exported queue limit to 512 bytes (block/blk-settings.c).
->  - The driver nevertheless keeps dev->blocksize == 0 in copy_to_nullb(),
->    copy_from_nullb(), and null_handle_discard(), so min3(dev->blocksize,
->    ...) is always 0, the loops never advance, and the CPU spins with
->    nullb->lock held and interrupts disabled in null_handle_data_transfer().
-> 
-> This regressed when commit addc3a68de85 ("null_blk: Don't bother validating
-> blocksize") removed driver-side checks in favour of the block layer, which
-> does not reject zero (it upgrades the queue view to 512 only).
-> 
-> Fix: reject invalid blocksize with blk_validate_block_size() in
-> null_validate_conf() so power-on fails before add_disk().  Default module
-> parameter bs to SECTOR_SIZE at init when invalid, same spirit as the
-> existing bs > PAGE_SIZE clamp in null_init().
-> 
-> Test environment: QEMU Standard PC (i440FX + PIIX), x86_64, 2 vCPUs, 2 GiB
-> RAM.  BusyBox initramfs with configfs and dd.  CONFIG_BLK_DEV_NULL_BLK=y,
-> CONFIG_CONFIGFS_FS=y.
-> 
-> Example QEMU:
-> 
->  qemu-system-x86_64 -m 2G -smp 2 \\
->    -kernel arch/x86/boot/bzImage \\
->    -initrd /path/to/initramfs.cpio.gz \\
->    -append "console=ttyS0 rdinit=/init nokaslr" \\
->    -nographic -no-reboot
-> 
-> Kernel versions tested:
->  Bug kernel: 7.4.0-17106-g204d9a62039b (hang reproduced).
->  Fix kernel: 7.4.0-17107-ga1ecdab600c2 after rebuilding bzImage.
-> 
-> Test steps:
-> 
-> 1) Unpatched bug kernel:
-> 
->  mount -t configfs none /sys/kernel/config
->  mkdir /sys/kernel/config/nullb/nb0
->  echo 1 > /sys/kernel/config/nullb/nb0/memory_backed
->  echo 0 > /sys/kernel/config/nullb/nb0/blocksize
->  echo 1 > /sys/kernel/config/nullb/nb0/power
-> 
->  Observed: shell hangs during disk setup or first read; CPU spins in
->  copy_from_nullb().  If the disk appears, logical_block_size sysfs reads
->  512 while "dd if=/dev/nb0 of=/dev/null bs=512 count=1" hangs.
-> 
-> 2) Patched fix kernel (repeat mkdir/memory_backed/blocksize=0, then):
-> 
->  echo 1 > /sys/kernel/config/nullb/nb0/power
-> 
->  Observed: power fails; dmesg shows "invalid block size value".  Then set
->  blocksize=512, power=1, and dd completes.
-> 
-> Fixes: addc3a68de85 ("null_blk: Don't bother validating blocksize")
-> Cc: stable@vger.kernel.org
-> Tested-by: Chen Liming <chenliming@kaihong.com>
-> Signed-off-by: Chen Liming <chenliming@kaihong.com>
-> ---
->  drivers/block/null_blk/main.c | 11 ++++++++++-
->  1 file changed, 10 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
-> index d3eef8d3bc46..d10c6ae0dbbf 100644
-> --- a/drivers/block/null_blk/main.c
-> +++ b/drivers/block/null_blk/main.c
-> @@ -1932,6 +1932,11 @@ static int null_validate_conf(struct nullb_device *dev)
->  		return -EINVAL;
->  	}
->  
-> +	if (blk_validate_block_size(dev->blocksize)) {
-> +		pr_err("invalid block size value\n");
+The Cirque touchpad 0488:1036 of the Dell Precision 7770 raises an
+interrupt when it receives SET_POWER SLEEP on system suspend, without
+being touched. As the touchpad is a wakeup source, this can abort the
+suspend:
 
-		pr_err("Invalid block size %u\n", dev->blocksize);
+  PM: Triggering wakeup from IRQ 14
+  ...
+  PM: resume from suspend-to-idle
 
-> +		return -EINVAL;
-> +	}
-> +
->  	return 0;
->  }
->  
-> @@ -2138,7 +2143,11 @@ static int __init null_init(void)
->  	unsigned int i;
->  	struct nullb *nullb;
->  
-> -	if (g_bs > PAGE_SIZE) {
-> +	if (blk_validate_block_size(g_bs)) {
-> +		pr_warn("invalid block size\n");
-> +		pr_warn("defaults block size to %u\n", SECTOR_SIZE);
+As an early wakeup also cancels systemd's suspend-then-hibernate, the
+laptop then stays on until the battery is low.
 
-		pr_err("Invalid block size %u\n", g_bs);
-		return -EINVAL;
+Commit 26dd6a5667f5 ("HID: i2c-hid: Skip SET_POWER SLEEP for Cirque
+touchpad on system suspend") fixed the same problem for 0488:1063. Use
+the same quirk for 0488:1036. With it, the interrupt count of the
+touchpad no longer increases during suspend.
 
-This is to be consistent with the debugfs side which returns an error instead of
-tricking the user into beleiving the bad config worked (because if one does not
-look at dmesg, they may not realize the default is being used).
+The cause was tracked down, and this patch and its changelog were
+written, with the help of an AI coding assistant (Claude Opus 5.6).
 
-With that fixed, feel free to add:
+Cc: stable@vger.kernel.org
+Signed-off-by: Serhii Ivanov <icegood1980@gmail.com>
+---
 
-Reviewed-by: Damien Le Moal
+Notes:
+    Tested on a Dell Precision 7770 (BIOS 1.43.0) with the patched i2c-hid
+    module on 7.3.0-23-generic (Ubuntu), touchpad wakeup enabled: suspends
+    last until the RTC alarm, with no touchpad interrupt, and touching the
+    touchpad wakes the system up. Without the patch, one of two suspends was
+    aborted after 4 seconds.
+    
+    Proposal: this may also make the gpiolib quirk for the Precision 7780
+    unnecessary, commit 2d967310c49e ("gpiolib: acpi: Add quirk for Dell
+    Precision 7780"), https://lkml.iu.edu/2512.0/04377.html
+    That quirk ignores the wakeups of a touchpad with the same ACPI ID and
+    GPIO pin (VEN_0488:00@355), so touching it cannot wake the system at all.
+    If the cause is the same, it could be removed, and the 7780 would get
+    wakeup by touchpad back.
+    
+    I have no 7780, so I cannot test this and do not include the removal.
+    Askar, could you check the product ID of your touchpad (0488:xxxx in
+    dmesg), and whether the wakeups are gone with this patch and with
+    gpiolib_acpi.ignore_wake=none@0 on the kernel command line? If the ID is
+    not 1036, it needs its own entry in i2c_hid_quirks[]. You also reported
+    wakeups after about 30 minutes, which may have another cause.
 
-> +		g_bs = SECTOR_SIZE;
-> +	} else if (g_bs > PAGE_SIZE) {
->  		pr_warn("invalid block size\n");
->  		pr_warn("defaults block size to %lu\n", PAGE_SIZE);
->  		g_bs = PAGE_SIZE;
+ drivers/hid/hid-ids.h              | 1 +
+ drivers/hid/i2c-hid/i2c-hid-core.c | 2 ++
+ 2 files changed, 3 insertions(+)
 
-This one also should probably not default to a valid value so that the user is
-aware of the bad setup...
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index 9ff3b4fa5..b3715c94f 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -359,6 +359,7 @@
+ #define USB_VENDOR_ID_CIDC		0x1677
+ 
+ #define I2C_VENDOR_ID_CIRQUE           0x0488
++#define I2C_PRODUCT_ID_CIRQUE_1036     0x1036
+ #define I2C_PRODUCT_ID_CIRQUE_1063     0x1063
+ #define I2C_PRODUCT_ID_CIRQUE_D0C1     0xD0C1
+ 
+diff --git a/drivers/hid/i2c-hid/i2c-hid-core.c b/drivers/hid/i2c-hid/i2c-hid-core.c
+index bf54c6102..dbed38e5d 100644
+--- a/drivers/hid/i2c-hid/i2c-hid-core.c
++++ b/drivers/hid/i2c-hid/i2c-hid-core.c
+@@ -138,6 +138,8 @@ static const struct i2c_hid_quirks {
+ 		 I2C_HID_QUIRK_RESET_ON_RESUME },
+ 	{ USB_VENDOR_ID_ITE, I2C_DEVICE_ID_ITE_LENOVO_LEGION_Y720,
+ 		I2C_HID_QUIRK_BAD_INPUT_SIZE },
++	{ I2C_VENDOR_ID_CIRQUE, I2C_PRODUCT_ID_CIRQUE_1036,
++		I2C_HID_QUIRK_NO_SLEEP_ON_SUSPEND },
+ 	{ I2C_VENDOR_ID_CIRQUE, I2C_PRODUCT_ID_CIRQUE_1063,
+ 		I2C_HID_QUIRK_NO_SLEEP_ON_SUSPEND },
+ 	{ I2C_VENDOR_ID_CIRQUE, I2C_PRODUCT_ID_CIRQUE_D0C1,
 
-
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-Damien Le Moal
-Western Digital Research
+2.55.0
+
