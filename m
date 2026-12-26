@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798254934;
-	b=vUSiiXQzHYkIilkRoorCjYdgbsleHxMYwHuaL+XllXjxumxXvYoe2I+JTJdvXm7JwWJA
-	 yssFRxGCv0CZ98q+mQeYPx8p1fYbK2I/ZiEm5nq0rj+fcpXdCVyaL8sTM7Z35xoNXA95E
-	 HeMUrzF8KHxTJSJo5EVVcGHRsXWzckN5LEqdpyMTl0LfY0x7Xu064W0s8xoMwW/5l75iE
-	 VeMnsJwsKcFWqms4ouMm/EJZE2a4bfKG6WXZiFI5WulZ2lhVDCnM/GsVMaMjBAvtyS7a0
-	 F52Bsss+eQxCDUJ+5JaL45E9ZDVJ1F2H+1pb/cZzGbYt9rEODh6fVf8AzGa3sRuymsw==
+	t=1798254937;
+	b=rUDg/EXBlXUTv1RpHMdVR9wXfpAQwsWHKGAExYWqCnr8cKJdzUHZYZvnYA9CEV3APjHe
+	 baVQ8DSClO73EZGVVDrqke5cWRBs6SZDHFSPY1VXlkbkuLR1n88hnKLaLOHhH//64Mwm1
+	 QXFwrqb9eoAcSyZIX7zVslTmISJ4Yk+VPlAKyARQajfIugYZxd+DXuunqEnLLHrlt9Xot
+	 09WJTVgCv9+uWXybk8Zj95qZMd04hbQ1QPzyulsNIXPg4Nu5zpOCCaoRTM4LR+Q2GryLi
+	 H7axmH+pInDf4KrFx5fva3aVOFr8/Yo1iMycNtXR2hpT2RswEPhzLNE7o5AM0Alhy4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798254934;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798254937;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=WuClcbOa6DWBnj7rfGU4jFXMV25WAlROICxEJ+Mmr48=;
-	b=5Z7ApvecXqOZlfTEG/La4Bqn62hdxCf533e0rXQ2LkTTPa3lnG9ZZgAs1sPN2syImgdh
-	 mHMULfZS8+9oNHK/zp132/vTT3cG25rO3ekGzcq275dzzzUXAhykhymsYakHc5iITPrbm
-	 Cq8hFPpgtgNIwzxxMKsi+8pDDwliHZVD7gOyxAdz5T6ueVkmMZ7fiOKrAsd3Kk6dphR58
-	 KehrzcqPVB5FsjO6oVVma0GMsm7Y5l4VW5j/vIeFlc7t0/ICUlH2P9YKIOXaLYdz8XOf+
-	 vdUzW9KH2/TkiTdOnu84IH1Kt0tfinZ3zTS9zIRBP/VB1iHSydaEh6z/YRHsl38PieA==
+	bh=jXd6H8q9tjULl8248JBa7FeFyb8JjAfNbMGlzpJgNc4=;
+	b=jBdgAvGCFQXubIVA91Hf1Ob5lEqNixWS6jfzKgSdsstF3v/vXbR9fv9cJhc1l6sgc969
+	 uk4hzluA3OjmFnGLQp0TDArALfOppWcJBKBy7jyoK7F7yd5ZutWOT1ipHhyTc3wuykLng
+	 pVSP6G5SHEwWrT8pmUBdiTBv6MxIwXzXDyAbsrQIIKZ1oCPH/ziqlRCs3ucQ8XsZP1yN3
+	 qqGe6sD82urNYwdbfORVmI4YqpRkueRtroLOaUXeDWVGx14Owjcs9KdMXw8zmt8NXIR/e
+	 TPrF6hfVxOo0GUubApTDyRDr8Dj/3KoE79Xg1LOhlu+rOdWydQS1zdlvcJnRcqBVjVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=DzmfeeF3;
-	arc=none smtp.remote-ip=209.85.161.48
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="LJ4zgAj/";
+	arc=none smtp.remote-ip=209.85.167.179
+Received: from mail-oi1-f179.google.com (mail-oi1-f179.google.com [209.85.167.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B975606A320
-	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 03:15:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B975606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27014606A321
+	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 03:15:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27014606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=DzmfeeF3
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-71dff013abaso1220713eaf.1
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:15:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=LJ4zgAj/
+Received: by mail-oi1-f179.google.com with SMTP id 5614622812f47-582f41d47d0so2246701b6e.0
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:15:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798254932; x=1798859732; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1798254935; x=1798859735; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WuClcbOa6DWBnj7rfGU4jFXMV25WAlROICxEJ+Mmr48=;
-        b=DzmfeeF3Ay1w6HzbL0XPGFajgw1v2P7GtyJEzgx0zzKP9VQXTN42kDxUUEZAdnx5Bp
-         pb2S5+dAB7bFfLteyf039rR+RQ0RFHDEcwotClHKb/Njehf8MsdL71m8aCNSwpc0VYBi
-         r+sVq10O1LuPHXyN114DZ/zs1hcwOoSjmOkukpTFPFiZwDxKaiyZRqOgUu4o8EEQr9fr
-         cmdlO5LHaCwrwzJU7c0IBdE/JSCPrlIhsLyncZoBpFPEKpIoeDXu7FGVZ3n3ihAkWfof
-         ZxjWQYmZkignDH5nlEbH2aVJZ/MRKqQf91ufZX6brSjtXpkTMUjIqbo2/Lds98IvmO6i
-         0Fdw==
+        bh=jXd6H8q9tjULl8248JBa7FeFyb8JjAfNbMGlzpJgNc4=;
+        b=LJ4zgAj/f2OiL0XEj1kF993zdaB++GwWJRzxxMiVvmoEaerJwbERA/AUPjtXpp9yXa
+         B5PxoVbhS/VOdpNdhYKFAjbGxdS5pt8TiZ71RQN4NT2v0afIARox+1tkcI2sjaXtzdN2
+         2W8AMUZm9FVTP/HpyHZUs+bgZjDBPXFEyFVjmGkkzvczXWax01HCOWl5YKPCjU45vBfG
+         ZmU20dJKtoKM8adEVRU0ZhpBEV1nOB6COHRMR3nIux2ceqGYnMS6iUb0U3E0PFbr3hVB
+         QhBFovAe9Fu/FuAhqJttdzxfLm74uGLaynK46lQIS9DgvMI0t+TcLtPLmfxrzGAA26gD
+         3NMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798254932; x=1798859732;
+        d=1e100.net; s=20260707; t=1798254935; x=1798859735;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WuClcbOa6DWBnj7rfGU4jFXMV25WAlROICxEJ+Mmr48=;
-        b=Pt3CPovTIf/8DHOLffF2L9gcyWxFhghFF9KaS2SeCtwtwnpTTVOxwM4Ckf9geUBRJy
-         blp4Kg4tTo67ixq1q19SFNzMwHXj2827E6h2FQ6BmT2X/2b4GrMUFjlJcbu6U1Y6wJDO
-         ES6cZLC9EVQLvp3q92KZJd9yEzQXAE6YIMBITkDtLwMMIBimdOrYORcVLQEWcZxEZ5tq
-         7CYvkHwdKdcvoQFtGbHXBP/Gfj9iPR6ujP7wuCVG56hPOnJkLa5UykyWO+LOmg/u/Zto
-         Mn79L5e5A0d13Z0Dm39s56LPvmTRin807ynapXFBunXCZ4FsE9aGS5Qc/mHIlu/EW0Ta
-         MYlA==
-X-Gm-Message-State: AB4q+uHq6O4MsCHiPimype2svU4V9+A0DPvsMKZ/yObut1BVW2m/jngZ
-	duJQDb6iBbIsc08uAcDHRoNOh3mgTlDEeQ9URnsK85fU63Zsq4EkVPEWfFvs/ixm5hc3og1mU7U
-	qNXdt6Zc=
-X-Gm-Gg: AZFdTZfDDPIZ6J5ju20bpdaLkzCM0l2mmKS2FA7l1qw3ggd/Be+4kHiLhCGOStulZ23
-	14ilAkE65lwngstPiZiIb+2aU/kooz9Ny1co6gca7cgBl5+DMFBSiORF4TNgC2Auys9MIt366c0
-	SY8jpU8MD5uS4RBxQIolu4w1aopzgwVnMtN/gBa6MdGDfFxmVTNf+OHQdASIVZm4qNrVxV8/Uq4
-	hJAsL06sExDPOZ/4jzw4ezK+vJFfaRqiEiMkfKX5ZgG6phYz0mq3pX5Nnyi4z9G0aF4tSvQToiM
-	BxcR1Derdogqn0ZB/txyyR9ervw74VBMmIcrnZC5SlBtZ4waH7DNTmch2Jg7cD6eiZRMpCmK6GP
-	kNqqhU3dkW0eaVK45FQiCCMxr4gr+g2t7WgTxcYdcKjHWarCSKFzmQFhKQDs/vtsS8eBt96dQUz
-	5EnyDXMIoJcxcdyZPi8Rj8CEj34GYR9D777NHbhJJ78KvfTrG2bEvRWh7aBTTQ7To6bNUWBxc8b
-	p1A03EACIIqDb63BZD3V4IRonOuR/148i46TxtLyhATToP85KmK3WSi9dTOaH4lS/tTGLw0TG7c
-	P0MQduHAiEKWTrtk5HRoYCAZ3AJ3Zf1oiTtPqy7Qqz+veuBvIzYE0xaC5dXqNc50QgexoT4NjY1
-	7nkxpargcLugCS9eUGxY9KRhrGhatiY6oWYPFUgFOa54moA43aF4a4vfqr1F096umHWmUHeqO8b
-	gR5wI=
-X-Received: by 2002:a05:6820:161f:b0:71a:e6e4:5554 with SMTP id 006d021491bc7-73abcd628f5mr10271433eaf.12.1798254932607;
-        Fri, 25 Dec 2026 19:15:32 -0800 (PST)
+        bh=jXd6H8q9tjULl8248JBa7FeFyb8JjAfNbMGlzpJgNc4=;
+        b=zDja8cidlgDa+HAsBYg9bU66hQqwmUjSqLSTkRA253ODfNhSLGjEe2dlzPKfljQWfO
+         bC9vaZjh70Y/FsoPGSTBPBK8Q7GtF4vbDSYFw+WZ8h+bq/n8lAxIb4++JrlDuquUWLRt
+         T3Dhwh48ykHrDOnPpk7XL/vbixNgL5L1JD7HvmXIMWjqsrxuJED5BeSPOFo0PcUQKGid
+         xmQhKXolSEScC1MpFW3auwn5r7AueF1m+cUQqs7KExgWJFEdDxEGodxST6yciTlUPHAr
+         o74Tjxwz2U74eSwU/gkbAXpQGg9ZY0csgMyg05jgSFoqoZOUL9NYD0YLRISK4Th4fg/P
+         3wdA==
+X-Gm-Message-State: AB4q+uHX4ghlH5VryU84cQ0XjRVa8CdY/N4GaAR8kwzNcxnaiEGvJ0Nj
+	EhKRJOk1/cUjYX+tt2LBwzZixLbJwIdt4j4O17TquO8UyCiVn+6aKoRFP7R48NB7NPTn8GBIGbb
+	iXREGkmI=
+X-Gm-Gg: AZFdTZe1kIfxylq52ri85pUMIH6UYLjY023f8SgW6dRsicQJg0nrONRzjr0Q6qIqg/m
+	dIaDm5twhe1z4SyuRtI4bgZ0eVM8uV9H85LLREdSkMChBvdggkbmE1PMj2K8ENZ9GxJfN1weACi
+	/Gn2Ie6iRJekXIKOeH3fFvKR0G4T5kTeMFwaN3Id5ZzfZX2GMGo+VePVZWA1vpgkd7NeVq12lfW
+	IGH3wiFP/ym1Pn3eEFyvhTNBW/VL4DoWtKBsCg56fn7iQbytUXZBCqmKFw71jBEH3yDxZJE14lv
+	2ATqEK/GdpP6kZYst57JXHatbQtgLqC/juasdKmipvxt18MTdhADo35eNyl9HKp0Y6mQQcvxf41
+	p0MYMuc5XsMwZTHtvdhlRPVBbtRdiA0RL5ZDugo1KfBU0ITCGbWos0EPN6lqU0Q27KKJ8btL1Xs
+	zGjQpKg4g8ajIRdITj3jP3vdILNi2yH/dtfapsqz2WEZqUONcAsG2lTh8IhOYESkwCdorMuCqSC
+	TGGCzlNh2t0IjaxemjxDcEJdqUgPN9FtVrkAwrpyGxl9b3UWb6WoxXd10Fe4AHfO7jtNeWGjP76
+	S49KcDmZxZbAHNJuAoky4DaXFtL9Is1z98GHil2TwJYKam6jy/yhJe2O7XQaL3ZVc0Q5O7wsTPn
+	TNwyBoX6+/Sh7vw9FlGZIKoENCGsefdB/xTRYKXqc1Jveg9Fzc9KbjeUw8iUIh9gsaU7sO7N/tJ
+	Y3eD8=
+X-Received: by 2002:a05:6808:15a2:b0:574:f857:6554 with SMTP id 5614622812f47-589a2727e2bmr10701223b6e.12.1798254935122;
+        Fri, 25 Dec 2026 19:15:35 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-528f7acbbb8sm770588fac.1.2026.12.25.19.15.30
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-528f7acbbb8sm770588fac.1.2026.12.25.19.15.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 19:15:31 -0800 (PST)
+        Fri, 25 Dec 2026 19:15:33 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 6.18.y 04/17] io_uring/kbuf: keep ring buffer selection length within MAX_RW_COUNT
-Date: Sat, 26 Dec 2026 03:15:06 +0000
-Message-ID: <20261226031519.3145372-5-axboe@kernel.dk>
+Subject: [PATCH 6.18.y 05/17] io_uring/net: cap a non-bundle multishot recv at the remaining limit
+Date: Sat, 26 Dec 2026 03:15:07 +0000
+Message-ID: <20261226031519.3145372-6-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261226031519.3145372-1-axboe@kernel.dk>
 References: <20261226031519.3145372-1-axboe@kernel.dk>
@@ -103,52 +103,46 @@ Content-Transfer-Encoding: 8bit
 
 From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 
-Commit b6fc5e287c18cd1c9b5480c76dd0c6f44d0dee6e upstream.
+Commit 7b60ba6c09720e1c730f759b46654713fc3091ef upstream.
 
-io_ring_buffer_select() can select a length of 2G or more: ring entries
-have a 32-bit length, and a request length of 0 takes the whole entry.
-When the buffer is committed right away, for a file that can't be polled
-or from io-wq, io_kbuf_commit() takes that length as a negative int. It
-then clears REQ_F_BUFFERS_COMMIT without moving the ring head, and the
-next selection hands out the same buffer again. With one 0x80000000-byte
-buffer in the ring, two reads of a tmpfs file with a length of 0 both
-get the same buffer ID.
+For IORING_OP_RECV with IORING_RECV_MULTISHOT, sqe->optlen limits the
+total number of bytes the request receives. The bundle path caps each
+receive at what is left of the limit. The non-bundle path receives up
+to sqe->len bytes into the selected buffer, or up to the buffer size if
+sqe->len is 0 or larger, so the last receive can go over the limit by
+almost a whole buffer. With sqe->len 0, a limit of 100, 4096-byte
+provided buffers and 8192 bytes queued, the request posts one 4096-byte
+CQE.
 
-The recv and recvmsg paths clamp the length only after the selection,
-which doesn't help a recv from io-wq. Clamp it to MAX_RW_COUNT in
-io_ring_buffer_select() instead, as io_ring_buffers_peek() already does.
-An incremental entry longer than MAX_RW_COUNT is then consumed
-MAX_RW_COUNT at a time by an early commit, as io_buffers_select() does
-for sends.
+Cap the non-bundle length the same way. On a datagram socket, the
+datagram that crosses the limit is then cut at the limit and the rest
+of it is dropped, as on the bundle path.
 
-Found by Andres Berbescu with AI assistance; fixed and tested by Claude
-Code, I handled the review process.
+Found, fixed and tested by Claude Code, I handled the review process.
 
-Suggested-by: Andres Berbescu <aberbescu@gmail.com>
-Reported-by: Andres Berbescu <aberbescu@gmail.com>
-Closes: https://lore.kernel.org/io-uring/CAAOipkZW2sfxsnbXemEdxENHr4a0rKOBGPkUn44xsNbmarZpBw@mail.gmail.com/
-Fixes: ae98dbf43d75 ("io_uring/kbuf: add support for incremental buffer consumption")
-Cc: stable@vger.kernel.org
+Fixes: 0ebc9a7ecf6a ("io_uring/net: Support multishot receive len cap")
+Cc: stable@vger.kernel.org # v6.17+
 Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Link: https://patch.msgid.link/20261206093502.2059824-1-hang.zhengyang1010@gmail.com
+Link: https://patch.msgid.link/20261206042127.2023162-1-hang.zhengyang1010@gmail.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- io_uring/kbuf.c | 2 ++
- 1 file changed, 2 insertions(+)
+ io_uring/net.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/io_uring/kbuf.c b/io_uring/kbuf.c
-index 1f95b64731dd..debc1cd2866e 100644
---- a/io_uring/kbuf.c
-+++ b/io_uring/kbuf.c
-@@ -210,6 +210,8 @@ static struct io_br_sel io_ring_buffer_select(struct io_kiocb *req, size_t *len,
- 	buf_len = READ_ONCE(buf->len);
- 	if (*len == 0 || *len > buf_len)
- 		*len = buf_len;
-+	/* ring provided buffers can be up to 4G, the commit takes an int */
-+	*len = min_t(size_t, *len, MAX_RW_COUNT);
- 	req->flags |= REQ_F_BUFFER_RING | REQ_F_BUFFERS_COMMIT;
- 	req->buf_index = READ_ONCE(buf->bid);
- 	sel.buf_list = bl;
+diff --git a/io_uring/net.c b/io_uring/net.c
+index a0be9d52ad0a..7ea1d6242d95 100644
+--- a/io_uring/net.c
++++ b/io_uring/net.c
+@@ -1209,6 +1209,9 @@ static int io_recv_buf_select(struct io_kiocb *req, struct io_async_msghdr *kmsg
+ 		len = arg.out_len;
+ 	} else {
+ 		len = sel->val;
++		/* if mshot limited, ensure we don't go over */
++		if (sr->flags & IORING_RECV_MSHOT_LIM)
++			len = min_not_zero(len, sr->mshot_total_len);
+ 
+ 		*sel = io_buffer_select(req, &len, sr->buf_group, issue_flags);
+ 		if (!sel->addr)
 -- 
 2.55.0
 
