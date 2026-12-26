@@ -1,97 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.232.182.215
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798319981;
-	b=n3yuw/YXdCu6hSnvrsHYzieFuodjL4psZ5ypbSXPz9VgtRbOeyOfGbmYuMuRW9E2q7wV
-	 jX6Q2+tE2TtLXgKO86XmduynHwbPL3DrJ4djT00pdQqVzZESunY/qnDL3mKV0Ma6QdeQA
-	 IwmpOWzK5eKUJj0qp7r1z+0kgyY1lesQMjw0xI6xgdQQGekXTMFho/N+iWxU9Lg1yZ2uB
-	 agxC1qDGnl/lrY7fJZSXfuHPKyT8i13h/nX0NQ3JHLeaOyqRVuFWeCdLZOrLtNJShLblb
-	 2ExTn1nEDuDJIRQJ7FNuAakSPl58NSfVzYCNvzKnVGKXQAQsrACZcp3mgy/rvykHKrQ==
+	t=1798320955;
+	b=apAbcqQ7szGqy3shcSEbDXbJwm3UYjIbJElY4yHWEIPScYyJP/3w/ZbeCr/7T/9OzDtl
+	 6mEXHma51kMxMpSZH6eKrlFXvKpvsRo0XZ33LkHYF7osZEIIPOHwOrxiJLyIo0g2tZkwO
+	 rQgIgw0oZSrs45jxOYNfGd4seosTr6llpDhJnVZf38bMfsZXVQ6WYInznVKemcTW1gwXv
+	 RyJJ5h5vc6rz2yVWS5VE/zAZv1Uxb6fHgVXZnoBAq+xiFPQpGjenoIQP8q654hsp1Ln/c
+	 oFb3EjnS4Gh4Z/WlKoZlxXCKHmFwwHw02DQfdlp8wTsiTydb0tKB1UUAUwGr27Yfdig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798319981;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XXLvFEr2XaI5u/TQFWsjkt1Y4X5e5vy8ypAi6lkcVFQ=;
-	b=K4a/TUIRFlZRdrw0qC94VOPcQJDbzfJZ4n4IQxXFo9n+cUvexxg1Ofs6bYCIoMU4wYoF
-	 pzkJ+oeAbPfceeC4T/Uo0B16w/vS7hACT5b64/2kCliIRtLiw9CApRfmxqfPch4f6Kz2r
-	 Guf4pkTzVVxV4wUFXpqP4wj5kq0/1zgZ09p6wjyACoYT+l1iRZq1KdpY6eQIvn9/cU7KY
-	 6DOqtcU5iPgbYv4PqVfNZMSa/G+YqiFOmeEZLybK53pLI79qBl5aefmZ6xSMd5moXcppv
-	 20DNfI/OBnPMFo77T6ULD44NU2XmI0Y+h8TD3k6sBG92W/lCy+m0sRj/DCUF2RptXlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798320955;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Get-Message-Sender-Via:
+	 X-Authenticated-Sender:X-Originating-IP:X-Spampanel-Domain:
+	 X-Spampanel-Username:X-Spampanel-Outgoing-Class:
+	 X-Spampanel-Outgoing-Evidence:X-Recommended-Action:X-Filter-ID:
+	 X-Report-Abuse-To:X-Complaints-To;
+	bh=GTHQXXYUFYsl0ZbQOjCeQ++9veKVtTqsD4A5rtg5cs0=;
+	b=vgfZg08Z7LT6Ius53IYq4WRwOA1UHv1CM0yu6MKbo0AKTd1SxOLctY7EXbAc6XV2x/O2
+	 7vgmnRsKT/f65JL82XQQrK6KHnMJatfNJ+wyEs2ivUeCmDwHVl1YGiEgJWCYKZmUWhONx
+	 8SwuN7m9OJhsLxC/35iN2aTq9J4pWYnirHfUp5iZkIpvJkas1d3S8D9+4yizRIT6+Hoan
+	 67EyK3qzmnBSGeE+TIWzUwKBLEyLPtHzSChH+14rJdML2llDH3sN54xo/roxxmEx5viK8
+	 IyP6qU7JkFCIYcrm9fHx2qupPinMUGPguL4CdkKweT2/83Cbr4YwKoJrL880zc8Z8Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jsTivITv;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=kognetwork.ch;
+	spf=pass smtp.mailfrom=kognetwork.ch;
+	dkim=pass header.d=kognetwork.ch header.i=@kognetwork.ch header.a=rsa-sha256 header.s=default header.b=c9+PEbsT;
+	arc=none smtp.remote-ip=46.232.182.215
+Received: from out6.tophost.ch (out6.tophost.ch [46.232.182.215])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B86F606A329
-	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 21:19:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B86F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABDE5606A31F;
+	Sat, 26 Dec 2026 21:35:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABDE5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kognetwork.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kognetwork.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jsTivITv
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4f14dee8137so1374180f8f.0
-        for <stable@vger.kernel.org>; Sat, 26 Dec 2026 13:19:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798319979; x=1798924779; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XXLvFEr2XaI5u/TQFWsjkt1Y4X5e5vy8ypAi6lkcVFQ=;
-        b=jsTivITv0SECjrt182Zznc2Q/fQjIFFRvPPo/hVv7IneMuM/jfde3jsebmJaVQb9Ke
-         N+VZqM2iG3qSnj8f9OTMME7YZya5Ax4YUegHXBdwU6K9TBuxcXetJz9hCxwClP3PBlV/
-         o+0Q331P7U9TaBx7yfMkaFb+LzC1CmAm4yTwkPkQbV/i1bRzLU5aJZWeqa8j80X5EmiH
-         q8kCtj2DW0vXkkMAf0QP+2J8N+bvdRKHmMLEvOGJLojAeS2V3g25Sox+Gmzpr73NwmVO
-         2c+3XKGq4sX5ttziwEZ9X0/WTX45e7qtAGLKVqyRw3SmEnXojBpoKFTbW3COAB6vdAk2
-         SWDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798319979; x=1798924779;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XXLvFEr2XaI5u/TQFWsjkt1Y4X5e5vy8ypAi6lkcVFQ=;
-        b=qUcw7znR8dF2PmD0/uh8G91reOYz/yd3cpa9AnpQz9wo4V4LhdZDLE3AOSN+AYzt/d
-         Atbg+zSJGepckQY7kLaqlsN6MS81mq6uPu/1nopzuzXsF5lPaHjDt9MzXQQP4vBduleV
-         FdQQNl8XSaRCgzwCyKt5yuDz9JNNwFbR55zhh9LuOzTvBxlAdyJB2l+FPHVq8PIIXCoU
-         NqGS7iGJYNFI/DePEunpaXkYNmL3RKVALAGEZmrA5U40YQi5Exr5NLmB2tB51qDC/hxZ
-         lRhoVYrSabdqVrdGZwbADnFnZl78uv83taYGr4JRPkqhvMTEMQkF32oobUKbLgRBA86d
-         AMyg==
-X-Forwarded-Encrypted: i=1; AL+hErGIDQpMic0U/VXF25NZdt0mNu8rEjWmF9S9BEhE4L2FxEQBe7ffw3rQjeQedwO9BPTbb6ayCuo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFfGXBc9S3oMrxy/SQR1U35euqCLuaTwlRIBhCvtynhYNryr4uF
-	I30tes5FfVqxBdOBu92ewneDWWPCfUL6sunzFhGj2+k0dnUd70XJcLRBHNYUTtUjYzs=
-X-Gm-Gg: AZFdTZeXPs3YD2kyu1l1GEyGoBpYa65XJGaBg58kLczpbUXzr0aQk+CHL2tSjHUU/Gd
-	CgzYo/0sgO3hEMDn3nBAb+GXNVaQd94HwiVR+hhRQRYBa5DRYrzE33YIZh6z4Qn7co5zbwC9YpG
-	u6fs3Pgdl0wRYvNjAxMhvg16rsZYmuv6GKqr+2vY4/MQlwpcFcKGftAnNS+OhQKtnJRWb/vZRcT
-	047cA5BUhPlOUg0mcS41FYC3Hsumz+3CWissOMitYMVGmohjwTTht3aXoltfoqqanJ0uWqZSBue
-	J9N8K7nirlrcUdOqDBMRXvsGlmW2DzYveWb2h4EWxhtrqnxafrDr74Tm2k6jWQeTgVkVm6wA5wL
-	hs7jBO53ORXQWR4bDbUwU9mvjeklTvQ3GXguz7fF8DgHn8woGyhc+ZC5RwiwqrJ1CYrdInLKOIl
-	qeR4NF5fpVodcoq1JfacDngs9Hjat5I85aIDS+NOoVBUpWhpql5Ghj1zxBywWp+YVwhUykiImK1
-	aqfzSbQwj6Y6YwXowN4lKluZXb4AY2cQJ62HPKKKfa1vvjmSf/nJ/rZcmUJJ66Cl41Cifk6Ddpy
-	ohXGoBbWTGvrsHSRgZ87ZeZWgsVU9jdKqFp0gtYLxagKsxKfu+Wr/2EVqpU7uDis6PGfM40nnNa
-	HN7l4rnn2TSlROqPulXWdJQWwXQGaziA=
-X-Received: by 2002:a05:6000:2f89:b0:4ef:e174:88e2 with SMTP id ffacd0b85a97d-4f00dee9eb6mr24415274f8f.23.1798319979451;
-        Sat, 26 Dec 2026 13:19:39 -0800 (PST)
-Received: from localhost.localdomain (93-38-67-64.ip69.fastwebnet.it. [93.38.67.64])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef133a58cesm50850549f8f.17.2026.12.26.13.19.37
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 13:19:39 -0800 (PST)
-From: Guido Iaquinti <guido.iaquinti@gmail.com>
-To: seanjc@google.com,
-	pbonzini@redhat.com
-Cc: kvm@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kognetwork.ch header.i=@kognetwork.ch header.a=rsa-sha256 header.s=default header.b=c9+PEbsT
+Received: from srv21.tophost.ch ([193.33.128.221])
+	by filter2.tophost.ch with esmtps  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.94.2)
+	(envelope-from <benjamin.aregger@kognetwork.ch>)
+	id 1xhZQM-00CsKd-Sy; Sat, 26 Dec 2026 22:35:37 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kognetwork.ch; s=default; h=Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=GTHQXXYUFYsl0ZbQOjCeQ++9veKVtTqsD4A5rtg5cs0=; b=c9+PEbsTltNj
+	+4o+IPasl8/Bf0SPa+4pGL5bCcEEgOREpCPVcEGUknzpR5Uqi6H42e6VTd86gi7Ag5K/rKSOrdzUw
+	+CYJaHF/ba5Md8YIp0U0CwrSEXTusFlF4ZTrwcapCoY3QAOa2S5VZSpr8vc+CXg6lS0NsOccKQPXA
+	zv5DqP8RjAD05dOZLhNEFVTjTnDa/5hBH2KuxvonXOQl2UM4Q27OtkegAyZyTOCqGDKajdzZg3mht
+	YBMV6UH9B5b6ruEOesm3YRfa50fQM4eZBXKVTedYggETLQDe9GCpcShTLA5HengGE7jlHtzBINhK3
+	XtwAvEB0mf6RQbnXHmGkdg==;
+Received: from 31-45-239-77.dyn.cable.qlnet.ch ([77.239.45.31]:52002 helo=kognetwork.ch)
+	by srv21.tophost.ch with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <benjamin.aregger@kognetwork.ch>)
+	id 1xhZQN-00000009bUA-1SXf;
+	Sat, 26 Dec 2026 22:35:33 +0100
+From: "Benjamin Aregger (HESS AG)" <benjamin.aregger@kognetwork.ch>
+To: Marc Kleine-Budde <mkl@pengutronix.de>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Oliver Hartkopp <socketcan@hartkopp.net>
+Cc: "Benjamin Aregger (HESS AG)" <benjamin.aregger@kognetwork.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Luca Niederhauser <luca.niederhauser@joluna.ch>,
 	linux-kernel@vger.kernel.org,
-	Guido Iaquinti <guido.iaquinti@gmail.com>,
+	linux-can@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 2/2] KVM: x86/mmu: Reload PAE roots if a nested NPT PDPTE has changed
-Date: Sat, 26 Dec 2026 22:19:24 +0100
-Message-ID: <20261226211924.49393-3-guido.iaquinti@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261226211924.49393-1-guido.iaquinti@gmail.com>
-References: <20261226211924.49393-1-guido.iaquinti@gmail.com>
+Subject: [PATCH can v4 1/3] can: vxcan: set can_iif and reset the hop counter only across namespaces
+Date: Sat, 26 Dec 2026 22:35:24 +0100
+Message-ID: <20261226213526.238269-2-benjamin.aregger@kognetwork.ch>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261226213526.238269-1-benjamin.aregger@kognetwork.ch>
+References: <20261226213526.238269-1-benjamin.aregger@kognetwork.ch>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,67 +94,146 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Get-Message-Sender-Via: srv21.tophost.ch: authenticated_id: benjamin.aregger@kognetwork.ch
+X-Authenticated-Sender: srv21.tophost.ch: benjamin.aregger@kognetwork.ch
+X-Spampanel-Domain: smtpout.tophost.ch
+X-Spampanel-Username: 193.33.128.221
+Authentication-Results: tophost.ch; auth=pass smtp.auth=193.33.128.221@smtpout.tophost.ch
+X-Spampanel-Outgoing-Class: ham
+X-Spampanel-Outgoing-Evidence: SB/global_tokens (0.00308232721015)
+X-Recommended-Action: accept
+X-Filter-ID: 9kzQTOBWQUFZTohSKvQbgI7ZDo5ubYELi59AwcWUnuVSl3weja6f1CYlazEj59/QYTaFbIfygfWN
+ uf1PS7p5mCu2SmbhJN1U9FKs8X3+Nt2aQQDG4BVFQIZ+h3dYT7MVweOcyCSJZDKiCsPrV9jkop2/
+ +AJSVqYhC5zCcEuiAMWzmHBLIBcPY+VAuI0ScM9GBMmyNbDn7R5kilAhwr3KtFb3AgNUGvQRnUF+
+ Lycvfx+SVUSshQka8VpEeqGYZUq9IuPUuyX6wbufSMbHCR2n0YhSnw9YyoGHx/ukuag1WKBgVwOH
+ o1Q5P5UfOQIL6Ibpx+HXNdUmkiGmW/r5/KmoLL0ZFs7AIGlqJcSMQo9hh7ZMxlWmNvECMW5x4ZlZ
+ lIP/Qe+bc+r9MxWEuItVKVsOcgaWZebLForKfrUVUaaaBLpr/xSif3CfLfscPZHu3S83Prrgu04P
+ VFZHtUBmGzDRzG4qUbap909k6dNRcnDwstDD277fVWfJx4jr/kBOV0D3vmHac32RMftuxlmX6fDa
+ uFCc4sSlvPQ5LwtENdhrUPLnxrvPUkgNaZLoRcUUNTPJ2+43UPhLGxdAKd464DpGffl34gnRzxxb
+ VS051MT1UQy/9HEbj+cOrUcvX+HSofXSb0GmX1T8DCt5ILGmJK5KIu/s+CDIxrylwfCYUsu6qQ+2
+ hVebeELFtoafeYOCK1D/Xm8Yo5ypGxms8UaNVJ160hT4RrcEJ78Or/OpjI/0raYw09hGF65vJrEe
+ 72cYi7ay2V1zxrL+SzjLB3TMlTslTE9We6AoBNBClM4AvOMnhxzGQdeBNIkLb6r47afaw/CH+sjU
+ Kbr6fz8W7NLjcOM6d81ut2Ge9V+ZtTMBKLU8EVJ7GoRPh8Cl+/2u45mzdYTZ23wuiSl6aMoQLe6C
+ J3eN6jGqyCHwWoFdnJdRPVjv7gy3wL2Y4F0412ezGCyTUPan7ZV6FeDGLKEQ1965qzY7xfOfPSz/
+ BCMB3HuvA4W4yAEFjO5xJREAfwokNVTSHvYbmGRK+Msakl/uV/NMq+v3+qw9vNClYbbyE5tRsRRN
+ r29ocet31KkgQlKZh9NdH2SP5BD/izhqe4KWa1eowZgRyoyG7D2L6EBcWNHWBaRqbciEjUs3hXqa
+ hnZsZ6ZpNmpth4oSwT/S6Uh1LPVvcyE38DrXwjmRPwwJRqVkByaAivEyAEV0PN5ZmSR/Nyh+mYVh
+ ku+yEu4/dnuvy8hkeiLKd5SXzvnDO1lrbYHoyng3cz7chaESW8dxzGa/JFwoJdxjyxUmSbo6amc5
+ uL9r+mZ0hAcJ9//kaTvat0uVxFmhuT0+DCxsv/y8osCBiZZieBjj/grn+KZEAhE2uKQ0rrLrXAAC
+ C9VGdmQqANpIe3mmAbFRXxKF5tPxTxfD0dMN+t5ZyPyLfxRa2twg+4eJU6HdxhrsdJ1VS/Ngq2Ca
+ lCDXue6X/pmlymfAPNk7PjftDBTCvx4BCSSWhwHA7rkZuZ2LovoIq+yLH6iV1ht5ApQOjNVMSDJN
+ Akh4b1yfxJtAubjIvGhaNc8u3Q/5JPMGnRMFIzfnQAuSR9d2PX3LYzLAd2jMUCFKCFPbS689FjBn
+ Y0BZ
+X-Report-Abuse-To: spam@filter1.tophost.ch
+X-Complaints-To: abuse@filter1.tophost.ch
 
-KVM doesn't write-protect PDPTs, and reads nested NPT PDPTEs from guest
-memory on every walk, i.e. a nested PDPTE can change after KVM loads the
-PAE roots.  FNAME(fetch) assumes that the PAE root for the faulting
-address shadows the page directory that the walk went through, but never
-checks it:
+can-gw does not send a frame back to its incoming interface (can_iif) and
+limits the number of hops (can_gw_hops). vxcan_xmit() handles both values
+wrongly:
 
- - If the PDPTE wasn't present when the roots were loaded, the PAE root is
-   invalid, the shadow walk can't reach the target level, and KVM hits
-   KVM_BUG_ON(it.level != fault->goal_level), killing the VM.
+- can_iif is kept when the frame enters another network namespace, where
+  this ifindex has no meaning. If it matches the ifindex of the
+  destination device by chance, can-gw silently drops the frame. And
+  frames can be routed back to the vxcan interface they came from (with
+  echo on the job towards the bus and max_hops >= 2).
 
- - If the PDPTE now points at a different page directory, KVM installs
-   SPTEs derived from that page directory in the shadow page of the old
-   one, which other PAE roots may also use, i.e. the shadow page no longer
-   reflects the page directory it shadows.
+- can_gw_hops is always reset, even if both ends are in the same
+  namespace. This defeats max_hops, so a frame can loop forever.
 
-Free the roots and retry the fault if the PAE root for the faulting
-address isn't valid or doesn't shadow the page directory used by the walk,
-as is already done for dummy roots.  Note, this relies on the walker
-rejecting PDPTEs with reserved bits, as KVM never shadows such PDPTEs and
-would otherwise retry the fault indefinitely.
+Only when the frame enters another namespace, set can_iif to the ifindex
+of the peer and reset the hop counter. Within one namespace the hops are
+now counted across a vxcan pair, so routing on both sides of it needs
+max_hops >= 2, and a private hop limit (cangw -l) of the second job no
+longer applies. A setup that routes on both sides with the default of one
+hop stops forwarding. Loops across namespaces are not detected, as each
+namespace starts with a new incoming interface and hop counter. Until now
+the stale index stopped some of them; it no longer does.
 
-Found with property-based testing; fix written with an AI coding assistant.
+The dropped frames were observed in real use with containers connected via
+vxcan and can-gw. The other problems were found while analysing this. The
+fix was tested with the net/can selftests, including test_vxcan_gw.sh from
+the next patch, which reproduces all three problems on an unmodified
+kernel.
 
-Fixes: e4e517b4be01 ("KVM: MMU: Do not unconditionally read PDPTE from guest memory")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guido Iaquinti <guido.iaquinti@gmail.com>
+Kernels <= 6.19 store the ifindex in the skb headroom shared by clones and
+need skb_copy() instead of skb_clone(). The hop counter is skb->csum_start.
+
+Claude Code (Claude Fable 5.2 and Claude Opus 5.6) was used to locate the
+cause and to write the first version of the fix and the description. The
+code is the one Oliver Hartkopp proposed in the review.
+
+Fixes: a8f820a380a2 ("can: add Virtual CAN Tunnel driver (vxcan)")
+Reported-by: Luca Niederhauser <luca.niederhauser@joluna.ch>
+Suggested-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Link: https://lore.kernel.org/linux-can/c589afaf-7ace-4055-b2c8-2dac4bc6bae7@hartkopp.net/
+Cc: <stable@vger.kernel.org> # see patch description, needs adjustments for <= 6.19
+Signed-off-by: Benjamin Aregger (HESS AG) <benjamin.aregger@kognetwork.ch>
 ---
- arch/x86/kvm/mmu/paging_tmpl.h | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
 
-diff --git a/arch/x86/kvm/mmu/paging_tmpl.h b/arch/x86/kvm/mmu/paging_tmpl.h
-index 53cc1720b405..0cf0d97dacaa 100644
---- a/arch/x86/kvm/mmu/paging_tmpl.h
-+++ b/arch/x86/kvm/mmu/paging_tmpl.h
-@@ -704,6 +704,25 @@ static int FNAME(fetch)(struct kvm_vcpu *vcpu, struct kvm_page_fault *fault,
- 		return RET_PF_RETRY;
+Notes:
+    v3 => v4:
+     - Shorter AI note, as Oliver asked. No change in the code.
+    
+    v2 => v3:
+     - Shorter description, as Oliver asked: the problem and how it is fixed.
+       The reproducer is gone, as the selftest of patch 2 reproduces all
+       three problems. No change in the code.
+     - It says that a setup which routes on both sides of a pair in one
+       namespace with the default of one hop stops forwarding (netdev-bot
+       on v2).
+    
+    v1 => v2:
+     - The code is Oliver Hartkopp's version from the review of v1: the hop
+       counter is reset only when the namespace changes, in the block that
+       sets can_iif, and the peer's namespace and index are read with
+       dev_net_rcu() and READ_ONCE(), which also answers the data race
+       Sashiko reported.
+     - No IFF_UP check for the race Sashiko describes: the peer is closed
+       and synchronize_net() has run before its namespace and index change,
+       and netif_rx() drops frames for a device that is not running.
+     - The description covers the hop counter in one namespace and the
+       frames that come back into a namespace. The test setup and the
+       tested versions moved here. New subject.
+    
+    v3: https://lore.kernel.org/linux-can/20261225212533.1586186-2-benjamin.aregger@kognetwork.ch/
+    v2: https://lore.kernel.org/linux-can/20261224205231.1118914-2-benjamin.aregger@kognetwork.ch/
+    v1: https://lore.kernel.org/linux-can/20261223182614.3041744-2-benjamin.aregger@kognetwork.ch/
+    
+    Tested in QEMU/KVM on x86-64 with vcan and vxcan, without CAN hardware:
+    on kernels built from the net tree, and with only vxcan.ko rebuilt on
+    the mainline builds from kernel.ubuntu.com of 7.4 and 7.3.11 (this
+    patch) and of 6.18.70, 6.12.123, 6.6.166 and 6.1.196 (the variant for
+    <= 6.19). The problem was first seen on a distribution kernel based on
+    6.12. The results are in the cover letter.
+
+ drivers/net/can/vxcan.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/can/vxcan.c b/drivers/net/can/vxcan.c
+index 51148a81d..8475e2830 100644
+--- a/drivers/net/can/vxcan.c
++++ b/drivers/net/can/vxcan.c
+@@ -77,11 +77,17 @@ static netdev_tx_t vxcan_xmit(struct sk_buff *oskb, struct net_device *dev)
+ 		goto out_unlock;
  	}
  
-+#if PTTYPE == 64
-+	/*
-+	 * Similarly, load new roots and retry if the PAE root for the faulting
-+	 * address doesn't shadow the page directory used by the walk.  KVM
-+	 * doesn't write-protect PDPTs, and reads nested NPT PDPTEs from guest
-+	 * memory on every walk, i.e. a PDPTE can change after KVM loads the
-+	 * roots.
-+	 */
-+	if (vcpu->arch.mmu->w->cpu_role.base.level == PT32E_ROOT_LEVEL) {
-+		hpa_t pae_root = vcpu->arch.mmu->pae_root[(fault->addr >> 30) & 3];
-+
-+		if (!IS_VALID_PAE_ROOT(pae_root) ||
-+		    spte_to_child_sp(pae_root)->gfn != gw->table_gfn[PT32_ROOT_LEVEL - 1]) {
-+			kvm_make_request(KVM_REQ_MMU_FREE_OBSOLETE_ROOTS, vcpu);
-+			return RET_PF_RETRY;
-+		}
-+	}
-+#endif
-+
- 	for_each_shadow_entry(vcpu, fault->addr, it) {
- 		gfn_t table_gfn;
+-	/* reset CAN GW hop counter */
+-	csx->can_gw_hops = 0;
+-	/* start with new CAN skb UID in the other namespace */
++	/* start with a new CAN skb UID for the peer */
+ 	csx->can_skb_uid = 0;
  
++	/* reset the hop counter and update the incoming interface only
++	 * when crossing network namespace boundaries
++	 */
++	if (!net_eq(dev_net_rcu(dev), dev_net_rcu(peer))) {
++		csx->can_gw_hops = 0;
++		csx->can_iif = READ_ONCE(peer->ifindex);
++	}
++
+ 	skb->pkt_type   = PACKET_BROADCAST;
+ 	skb->dev        = peer;
+ 	skb->ip_summed  = CHECKSUM_UNNECESSARY;
 -- 
-2.98.0
+2.53.0
 
